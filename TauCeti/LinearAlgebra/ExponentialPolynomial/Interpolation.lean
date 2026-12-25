@@ -10,17 +10,19 @@ public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.LinearAlgebra.End.Binomial
 
+set_option doc.verso true
+
 /-!
 # Interpolation of powers in finite dimension
 
-Let `A` be an injective endomorphism of a finite-dimensional complex vector space.
-Each linear coordinate of the powers of `A` has a regular extension to all
+Let $`A` be an injective endomorphism of a finite-dimensional complex vector space.
+Each linear coordinate of the powers of $`A` has a regular extension to all
 character values and additive parameters. The result
 applies in particular to the entries of matrix powers.
 
 ## References
 
-* D. W. Morris, *Ratner's Theorems on Unipotent Flows*, §4.3, Proposition 4.3.3 and
+* D. W. Morris, _Ratner's Theorems on Unipotent Flows_, §4.3, Proposition 4.3.3 and
   Theorem 4.3.4, pp. 131–132, for the real Jordan factors in an algebraic group.
   The interpolation argument here uses exponential polynomials.
 -/
@@ -55,8 +57,9 @@ private theorem exists_regular_of_mem {v : V} {a : ℂ} (hv : v ∈ A.maxGenEige
   rw [generator_pow_fst, generator_pow_snd, Units.val_mk0, hp]
   simp [u, _root_.smul_pow, ha]
 
-/-- For an injective endomorphism `A` of a finite-dimensional complex vector space,
-each linear coordinate `n ↦ ℓ ((A ^ n) v)` extends to a regular function on `Point`. -/
+/-- For an injective endomorphism {lean}`A` of a finite-dimensional complex vector space, each
+linear coordinate $`n \mapsto \mathcal{l} ((A^n) v)` extends to a regular function on {name}`Point`.
+-/
 theorem exists_regular_pow_apply [FiniteDimensional ℂ V] (v : V) :
     ∃ f : Point → ℂ, Regular f ∧ ∀ n : ℕ, f (generator ^ n) = ℓ ((A ^ n) v) := by
   have hv : v ∈ ⨆ a, A.maxGenEigenspace a := by

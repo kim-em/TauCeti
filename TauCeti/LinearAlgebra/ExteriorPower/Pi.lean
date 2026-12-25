@@ -8,22 +8,25 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 public import Mathlib.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior products in a product of modules
 
-For a family of modules `U i`, an exterior product of vectors of `U i` maps into the exterior
-algebra of `Πⱼ U j` along the inclusion `LinearMap.single R U i` of the `i`th factor. The product of
-such exterior products over distinct factors is again an exterior product, of the concatenated
-family, and that family is linearly independent when each of the original families is: the
-families lie in distinct factors.
+For a family of modules $`U(i)`, an exterior product of vectors of $`U(i)` maps into the exterior
+algebra of $`\Pi_j U j` along the inclusion {name}`LinearMap.single` applied to $`R`, $`U` and $`i`
+of the $`i`th factor. The product of such exterior products over distinct factors is again an
+exterior product, of the concatenated family, and that family is linearly independent when each of
+the original families is: the families lie in distinct factors.
 
 ## Main results
 
-* `TauCeti.ExteriorAlgebra.exists_linearIndependent_prod_ιMulti_single_eq_ιMulti`: the product,
-  along a list of distinct indices, of the exterior products of linearly independent families of the
-  factors is the exterior product of a linearly independent family of `Πⱼ U j` vanishing at the
-  indices off the list.
+* {forward}`TauCeti.ExteriorAlgebra.exists_linearIndependent_prod_ιMulti_single_eq_ιMulti`: the
+  product, along a list of distinct indices, of the exterior products of linearly independent
+  families of the factors is the exterior product of a linearly independent family of $`\Pi_j U j`
+  vanishing at the indices off the list.
 -/
 
 public section
@@ -35,10 +38,10 @@ variable {R ι : Type*} [CommRing R] [DecidableEq ι] {U : ι → Type*} [∀ i,
 
 namespace ExteriorAlgebra
 
-/-- Let `b i` be a linearly independent family of `n i` vectors of `U i` for each `i`. Multiplying
-the exterior products of the families `b i`, pushed into `Πⱼ U j` by the inclusions of the factors,
-along a list of distinct indices gives the exterior product of a linearly independent family of
-vectors of `Πⱼ U j` vanishing at the indices off the list. -/
+/-- Let $`b(i)` be a linearly independent family of $`n(i)` vectors of $`U(i)` for each $`i`.
+Multiplying the exterior products of the families $`b(i)`, pushed into $`\Pi_j U j` by the
+inclusions of the factors, along a list of distinct indices gives the exterior product of a linearly
+independent family of vectors of $`\Pi_j U j` vanishing at the indices off the list. -/
 theorem exists_linearIndependent_prod_ιMulti_single_eq_ιMulti {n : ι → ℕ}
     {b : (i : ι) → Fin (n i) → U i} (hb : ∀ i, LinearIndependent R (b i)) {l : List ι}
     (hl : l.Nodup) :

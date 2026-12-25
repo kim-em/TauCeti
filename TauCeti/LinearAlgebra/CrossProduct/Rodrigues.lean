@@ -14,34 +14,38 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rodrigues' rotation formula
 
-For a unit vector `u` of `ℝ³` and an angle `θ`, the rotation of a vector `x` by the angle `θ`
-about the axis `u` is given by Rodrigues' formula
+For a unit vector $`u` of $`\mathbb{R}^3` and an angle $`\theta`, the rotation of a vector $`x` by
+the angle $`\theta` about the axis $`u` is given by Rodrigues' formula
 
-`x + sin θ (u × x) + (1 - cos θ) (u × (u × x))`
+$`x + \sin \theta (u \times x) + (1 - \cos \theta) (u \times (u \times x))`
 
-(`TauCeti.rodriguesRotation`). This file records the facts about it used to recognise rotations as
-flows: it is the identity at angle `0`, it is smooth, it preserves the dot product of a vector
-with itself, at angular speed `a` it solves the linear equation `x' = (a u) × x`, and a vector is
-fixed by it exactly when `cos θ = 1` or the vector lies on the axis.
+({forward}`TauCeti.rodriguesRotation`). This file records the facts about it used to recognise
+rotations as flows: it is the identity at angle $`0`, it is smooth, it preserves the dot product of
+a vector with itself, at angular speed $`a` it solves the linear equation $`x' = (a u) \times x`,
+and a vector is fixed by it exactly when $`\cos \theta = 1` or the vector lies on the axis.
 
 ## Main definitions
 
-* `TauCeti.rodriguesRotation u θ x`: the rotation of `x` by the angle `θ` about `u`, by
-  Rodrigues' formula.
+* {forward_lean}`TauCeti.rodriguesRotation u θ x`: the rotation of $`x` by the angle $`\theta` about
+  $`u`, by Rodrigues' formula.
 
 ## Main results
 
-* `TauCeti.contDiff_rodriguesRotation`: the rotation is smooth jointly in the angle and the
+* {forward}`TauCeti.contDiff_rodriguesRotation`: the rotation is smooth jointly in the angle and the
   vector.
-* `TauCeti.rodriguesRotation_dotProduct_self`: the rotation preserves `x ⬝ᵥ x`.
-* `TauCeti.hasDerivAt_rodriguesRotation`: the rotation at angular speed `a` solves
-  `x' = (a u) × x`.
-* `TauCeti.rodriguesRotation_eq_self_iff`: a vector is fixed exactly when `cos θ = 1` or the
-  vector lies on the axis.
+* {forward}`TauCeti.rodriguesRotation_dotProduct_self`: the rotation preserves
+  {forward_lean (ns := TauCeti)}`(x : Fin 3 → ℝ) ⬝ᵥ x`.
+* {forward}`TauCeti.hasDerivAt_rodriguesRotation`: the rotation at angular speed $`a` solves
+  $`x' = (a u) \times x`.
+* {forward}`TauCeti.rodriguesRotation_eq_self_iff`: a vector is fixed exactly when
+  $`\cos \theta = 1` or the vector lies on the axis.
 
 ## References
 
@@ -59,22 +63,22 @@ namespace TauCeti
 
 variable {u : Fin 3 → ℝ}
 
-/-- The rotation of `x` by the angle `θ` about the unit vector `u`, by Rodrigues' formula
-`x + sin θ (u × x) + (1 - cos θ) (u × (u × x))`. -/
+/-- The rotation of {lean}`x` by the angle {lean}`θ` about the unit vector {lean}`u`, by Rodrigues'
+formula $`x + \sin \theta (u \times x) + (1 - \cos \theta) (u \times (u \times x))`. -/
 def rodriguesRotation (u : Fin 3 → ℝ) (θ : ℝ) (x : Fin 3 → ℝ) : Fin 3 → ℝ :=
   x + sin θ • (u ⨯₃ x) + (1 - cos θ) • (u ⨯₃ (u ⨯₃ x))
 
-/-- Rodrigues' formula for the rotation of `x` by the angle `θ` about `u`. -/
+/-- Rodrigues' formula for the rotation of {lean}`x` by the angle {lean}`θ` about {lean}`u`. -/
 theorem rodriguesRotation_def (u : Fin 3 → ℝ) (θ : ℝ) (x : Fin 3 → ℝ) :
     rodriguesRotation u θ x = x + sin θ • (u ⨯₃ x) + (1 - cos θ) • (u ⨯₃ (u ⨯₃ x)) := by
   rw [rodriguesRotation]
 
-/-- The rotation of angle `0` is the identity. -/
+/-- The rotation of angle $`0` is the identity. -/
 @[simp]
 theorem rodriguesRotation_zero (u x : Fin 3 → ℝ) : rodriguesRotation u 0 x = x := by
   simp [rodriguesRotation_def]
 
-/-- The rotation about `u` is smooth jointly in the angle and the rotated vector. -/
+/-- The rotation about {lean}`u` is smooth jointly in the angle and the rotated vector. -/
 @[fun_prop]
 theorem contDiff_rodriguesRotation (u : Fin 3 → ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n fun p : ℝ × (Fin 3 → ℝ) ↦ rodriguesRotation u p.1 p.2 := by
@@ -89,7 +93,7 @@ theorem cross_rodriguesRotation (hu : u ⬝ᵥ u = 1) (θ : ℝ) (x : Fin 3 → 
     one_smul]
   module
 
-/-- The rotation about `u` at angular speed `a` solves `x' = (a u) × x`. -/
+/-- The rotation about {lean}`u` at angular speed {lean}`a` solves $`x' = (a u) \times x`. -/
 theorem hasDerivAt_rodriguesRotation (hu : u ⬝ᵥ u = 1) (x : Fin 3 → ℝ) (a t : ℝ) :
     HasDerivAt (fun s ↦ rodriguesRotation u (a * s) x)
       ((a • u) ⨯₃ rodriguesRotation u (a * t) x) t := by
@@ -121,8 +125,8 @@ theorem rodriguesRotation_dotProduct_self (hu : u ⬝ᵥ u = 1) (θ : ℝ) (x : 
     dotProduct_comm (u ⨯₃ (u ⨯₃ x)) (u ⨯₃ x), hxw, hww, hN, hxv, hvv]
   linear_combination (x ⬝ᵥ x - (u ⬝ᵥ x) ^ 2) * sin_sq_add_cos_sq θ
 
-/-- A vector is fixed by the rotation of angle `θ` about `u` exactly when `cos θ = 1` or the
-vector lies on the axis. -/
+/-- A vector is fixed by the rotation of angle {lean}`θ` about {lean}`u` exactly when
+{lean}`cos θ = 1` or the vector lies on the axis. -/
 theorem rodriguesRotation_eq_self_iff (hu : u ⬝ᵥ u = 1) (θ : ℝ) (x : Fin 3 → ℝ) :
     rodriguesRotation u θ x = x ↔ cos θ = 1 ∨ u ⨯₃ x = 0 := by
   have hww : u ⨯₃ x ⬝ᵥ u ⨯₃ (u ⨯₃ x) = 0 := dot_cross_self u _

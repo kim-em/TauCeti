@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 
 import Mathlib.LinearAlgebra.BilinearMap
 
+set_option doc.verso true
+
 /-!
 # Indecomposability of opposite duals
 

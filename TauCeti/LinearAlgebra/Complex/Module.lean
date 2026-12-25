@@ -110,7 +110,7 @@ theorem apply_eq_re_smul_one_add_im_smul_I {F : Type*} [AddCommMonoid F] [Module
 /-- A real-linear map out of $`\mathbb{C}` is the restriction of a complex-linear map exactly when
 it sends $`I` to $`I \cdot \mathcal{l} 1`. In normed spaces, Mathlib’s
 {name (scope := "Mathlib.Analysis.Complex.Conformal")}`LinearMap.complexOfReal`
-({module -checked}`Mathlib.Analysis.Complex.Conformal`) constructs the lift in the reverse
+({Lean.Doc.module -checked}`Mathlib.Analysis.Complex.Conformal`) constructs the lift in the reverse
 direction. -/
 theorem exists_restrictScalars_eq_iff_apply_I_eq {E : Type*} [AddCommMonoid E] [Module ℝ E]
     [Module ℂ E] [CompatibleSMul ℂ E ℝ ℂ] (ℓ : ℂ →ₗ[ℝ] E) :

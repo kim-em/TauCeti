@@ -11,33 +11,37 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms positive for a positive bilinear form have positive determinant
 
-Let `W` be a finite-dimensional real vector space and `B` a bilinear form on `W` with
-`0 < B x x` for every `x ≠ 0`, for instance an inner product. If an endomorphism `T` satisfies
-`0 < B x (T x)` for every `x ≠ 0`, then `det T > 0`
-(`LinearMap.det_pos_of_forall_pos`). Neither `B` nor `T` need be symmetric: on the segment
-`T_t = (1 - t) • id + t • T`, `0 ≤ t ≤ 1`, every `T_t` is injective, since
-`B x (T_t x) = (1 - t) B x x + t B x (T x) > 0` for `x ≠ 0`, so `det T_t` does not vanish and keeps
-the sign of `det T_0 = 1`. In matrix terms, a real square matrix whose symmetric part is positive
-definite has positive determinant.
+Let $`W` be a finite-dimensional real vector space and $`B` a bilinear form on $`W` with
+$`0 < B(x, x)` for every $`x \ne 0`, for instance an inner product. If an endomorphism $`T`
+satisfies $`0 < B(x, T(x))` for every $`x \ne 0`, then $`\det T > 0`
+({forward}`LinearMap.det_pos_of_forall_pos`). Neither $`B` nor $`T` need be symmetric: on the
+segment $`T_t = (1 - t) \cdot id + t \cdot T`, $`0 \le t \le 1`, every $`T_t` is injective, since
+$`B(x, T_t(x)) = (1 - t) B(x, x) + t B(x, T(x)) > 0` for $`x \ne 0`, so $`\det T_t` does not vanish
+and keeps the sign of $`\det T_0 = 1`. In matrix terms, a real square matrix whose symmetric part is
+positive definite has positive determinant.
 
 The typical use compares two identifications of a pair of spaces of the same dimension. If
-`β : W × U → ℝ` is bilinear and `e : W ≃ U` and `φ : W → U` are linear with `0 < β x (e x)` and
-`0 < β x (φ x)` for every `x ≠ 0`, then the automorphism `e⁻¹ ∘ φ` of `W` has positive determinant
-(`LinearMap.det_pos_of_forall_pos_of_forall_pos`), so `e` and `φ` carry each orientation of `W` to
-the same orientation of `U`. For instance, two isomorphisms from the kernel of an operator onto its
-cokernel, each positive for a pairing of the kernel with the cokernel, induce the same orientation
-of its determinant line.
+$`\beta : W \times U \to \mathbb{R}` is bilinear and $`e : W \simeq U` and $`\varphi : W \to U` are
+linear with $`0 < \beta(x, e(x))` and $`0 < \beta(x, \varphi(x))` for every $`x \ne 0`, then the
+automorphism $`e^{-1} \circ \varphi` of $`W` has positive determinant
+({forward}`LinearMap.det_pos_of_forall_pos_of_forall_pos`), so $`e` and $`\varphi` carry each
+orientation of $`W` to the same orientation of $`U`. For instance, two isomorphisms from the kernel
+of an operator onto its cokernel, each positive for a pairing of the kernel with the cokernel,
+induce the same orientation of its determinant line.
 
 ## Main results
 
-* `LinearMap.det_pos_of_forall_pos`: `0 < B x x` and `0 < B x (T x)` for `x ≠ 0` give
-  `0 < det T`.
-* `LinearMap.det_pos_of_forall_pos_of_forall_pos`: two maps positive for the same pairing differ by
-  an automorphism of positive determinant.
+* {forward}`LinearMap.det_pos_of_forall_pos`: $`0 < B(x, x)` and $`0 < B(x, T(x))` for $`x \ne 0`
+  give $`0 < \det T`.
+* {forward}`LinearMap.det_pos_of_forall_pos_of_forall_pos`: two maps positive for the same pairing
+  differ by an automorphism of positive determinant.
 -/
 
 public section
@@ -49,9 +53,9 @@ namespace LinearMap
 variable {W U : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
   [AddCommGroup U] [Module ℝ U]
 
-/-- **An endomorphism positive for a positive bilinear form has positive determinant.** If
-`0 < B x x` and `0 < B x (T x)` for every `x ≠ 0`, then `0 < det T`. Neither `B` nor `T` need be
-symmetric. -/
+/-- *An endomorphism positive for a positive bilinear form has positive determinant.* If
+$`0 < B(x, x)` and $`0 < B(x, T(x))` for every $`x \ne 0`, then $`0 < \det T`. Neither {lean}`B` nor
+{lean}`T` need be symmetric. -/
 theorem det_pos_of_forall_pos (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) {T : W →ₗ[ℝ] W}
     (hB : ∀ x, x ≠ 0 → 0 < B x x) (hT : ∀ x, x ≠ 0 → 0 < B x (T x)) : 0 < T.det := by
   -- The segment `T_t = (1 - t) • id + t • T` from `id` to `T`.
@@ -83,10 +87,10 @@ theorem det_pos_of_forall_pos (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) {T : W →�
     ⟨hS₁ ▸ not_lt.1 hneg, hS₀ ▸ zero_le_one⟩
   exact hS t ht hzero
 
-/-- **Two maps positive for one pairing induce the same orientation.** For a bilinear pairing `β`
-of `W` with `U`, a linear equivalence `e : W ≃ U` and a linear map `φ : W → U` with
-`0 < β x (e x)` and `0 < β x (φ x)` for every `x ≠ 0`, the automorphism `e⁻¹ ∘ φ` of `W` has
-positive determinant. -/
+/-- *Two maps positive for one pairing induce the same orientation.* For a bilinear pairing
+{lean}`β` of {lean}`W` with {lean}`U`, a linear equivalence $`e : W \simeq U` and a linear map
+$`\varphi : W \to U` with $`0 < \beta(x, e(x))` and $`0 < \beta(x, \varphi(x))` for every
+$`x \ne 0`, the automorphism $`e^{-1} \circ \varphi` of {lean}`W` has positive determinant. -/
 theorem det_pos_of_forall_pos_of_forall_pos (β : W →ₗ[ℝ] U →ₗ[ℝ] ℝ) (e : W ≃ₗ[ℝ] U)
     {φ : W →ₗ[ℝ] U} (he : ∀ x, x ≠ 0 → 0 < β x (e x)) (hφ : ∀ x, x ≠ 0 → 0 < β x (φ x)) :
     0 < (e.symm.toLinearMap ∘ₗ φ).det :=

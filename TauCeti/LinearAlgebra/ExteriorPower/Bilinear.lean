@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 
+set_option doc.verso true
+
 /-!
 # Bilinear maps on the exterior square
 

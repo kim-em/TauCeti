@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.FixedSubmodule
 import TauCeti.LinearAlgebra.FixedSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of common fixed submodules
@@ -16,26 +19,27 @@ import TauCeti.LinearAlgebra.FixedSubmodule
 This file computes the dimension of the common fixed submodule of a finite family of commuting
 idempotent endomorphisms when each new fixed-point condition has an explicitly equivalent
 complementary eigenspace. The only input on the scalars is rank-nullity, so the results hold over
-any ring with `HasRankNullity`, such as a division ring or a commutative domain.
+any ring with {name}`HasRankNullity`, such as a division ring or a commutative domain.
 
-Over a field, the fixed space of an endomorphism `f` is the kernel of `f - 1`, and the fixed space
-of the transpose is the kernel of the transpose of `f - 1`, so the quotients by the two fixed spaces
-have the same `finrank`, that of the range of `f - 1`. In finite dimension, both fixed spaces have
-codimension the rank of `f - 1`.
+Over a field, the fixed space of an endomorphism $`f` is the kernel of $`f - 1`, and the fixed space
+of the transpose is the kernel of the transpose of $`f - 1`, so the quotients by the two fixed
+spaces have the same {name}`Module.finrank`, that of the range of $`f - 1`. In finite dimension,
+both fixed spaces have codimension the rank of $`f - 1`.
 
 ## Main results
 
-* `IsIdempotentElem.two_mul_finrank_fixedSubmodule`: an idempotent whose fixed submodule is
+* {forward}`IsIdempotentElem.two_mul_finrank_fixedSubmodule`: an idempotent whose fixed submodule is
   linearly equivalent to its kernel has a fixed submodule of half the dimension.
-* `LinearMap.finrank_fixedSubmodule_restrict`: the fixed submodule of the restriction of `f` to an
-  invariant submodule `p` has the dimension of `p ⊓ f.fixedSubmodule`.
-* `TauCeti.two_mul_finrank_iInf_fixedSubmodule_insert`: adjoining one such idempotent halves the
-  common fixed-space dimension.
-* `TauCeti.pow_card_mul_finrank_iInf_fixedSubmodule`: iterating the construction multiplies the
-  common fixed-space dimension by a power of two.
-* `LinearMap.finrank_quotient_fixedSubmodule_dualMap`: the quotients by the fixed spaces of an
-  endomorphism and of its transpose have the same `finrank`; in finite dimension, the two fixed
-  spaces have the same codimension.
+* {forward}`LinearMap.finrank_fixedSubmodule_restrict`: the fixed submodule of the restriction of
+  $`f` to an invariant submodule $`p` has the dimension of
+  $`p \sqcap \operatorname{fixedSubmodule}(f)`.
+* {forward}`TauCeti.two_mul_finrank_iInf_fixedSubmodule_insert`: adjoining one such idempotent
+  halves the common fixed-space dimension.
+* {forward}`TauCeti.pow_card_mul_finrank_iInf_fixedSubmodule`: iterating the construction multiplies
+  the common fixed-space dimension by a power of two.
+* {forward}`LinearMap.finrank_quotient_fixedSubmodule_dualMap`: the quotients by the fixed spaces of
+  an endomorphism and of its transpose have the same {name}`Module.finrank`; in finite dimension,
+  the two fixed spaces have the same codimension.
 -/
 
 public section
@@ -46,8 +50,9 @@ open Module
 
 namespace TauCeti
 
-/-- If the fixed submodule of an idempotent endomorphism `q` is linearly equivalent to the kernel
-of `q`, then it has half the dimension of the space. In infinite dimension both sides are `0`. -/
+/-- If the fixed submodule of an idempotent endomorphism {lean}`q` is linearly equivalent to the
+kernel of {lean}`q`, then it has half the dimension of the space. In infinite dimension both sides
+are $`0`. -/
 theorem _root_.IsIdempotentElem.two_mul_finrank_fixedSubmodule {K : Type*} {W : Type u} [Ring K]
     [HasRankNullity.{u} K] [AddCommGroup W] [Module K W] {q : Module.End K W}
     (hq : IsIdempotentElem q) (e : q.fixedSubmodule ≃ₗ[K] LinearMap.ker q) :
@@ -62,8 +67,8 @@ theorem _root_.IsIdempotentElem.two_mul_finrank_fixedSubmodule {K : Type*} {W : 
   -- `finrank` is `Cardinal.toNat` of the rank, which is multiplicative, also on infinite ranks.
   rw [finrank, finrank, ← h, Cardinal.toNat_mul, Cardinal.toNat_ofNat]
 
-/-- If `f` maps a submodule `p` into itself, then the fixed submodule of the restriction of `f`
-to `p` has the same dimension as `p ⊓ f.fixedSubmodule`. -/
+/-- If {lean}`f` maps a submodule {lean}`p` into itself, then the fixed submodule of the restriction
+of {lean}`f` to {lean}`p` has the same dimension as {lean}`p ⊓ f.fixedSubmodule`. -/
 theorem _root_.LinearMap.finrank_fixedSubmodule_restrict {K V : Type*} [Semiring K]
     [AddCommMonoid V] [Module K V] {f : V →ₗ[K] V} {p : Submodule K V} (hf : ∀ x ∈ p, f x ∈ p) :
     finrank K (f.restrict hf).fixedSubmodule = finrank K ↥(p ⊓ f.fixedSubmodule) := by
@@ -73,9 +78,9 @@ theorem _root_.LinearMap.finrank_fixedSubmodule_restrict {K V : Type*} [Semiring
 /-- If two endomorphisms exchange the fixed and zero eigenspaces of an idempotent inside the
 common fixed space of a commuting family, adjoining that idempotent halves the dimension.
 
-The maps `u` and `v` are stated on the ambient module so callers can supply natural operators;
-the commuting hypotheses ensure that their restrictions preserve the previous common fixed
-space. -/
+The maps {lean}`u` and {lean}`v` are stated on the ambient module so callers can supply natural
+operators; the commuting hypotheses ensure that their restrictions preserve the previous common
+fixed space. -/
 theorem two_mul_finrank_iInf_fixedSubmodule_insert
     {K ι : Type*} {V : Type u} [Ring K] [HasRankNullity.{u} K] [AddCommGroup V] [Module K V]
     [DecidableEq ι]
@@ -123,7 +128,7 @@ theorem two_mul_finrank_iInf_fixedSubmodule_insert
     hq.two_mul_finrank_fixedSubmodule e]
 
 /-- A finite family of commuting idempotent endomorphisms has common fixed-space dimension
-`2 ^ (-|t|)` times the ambient dimension when each idempotent's fixed and zero pieces are
+$`2^{-|t|}` times the ambient dimension when each idempotent's fixed and zero pieces are
 exchanged by inverse endomorphisms that commute with the other idempotents. -/
 theorem pow_card_mul_finrank_iInf_fixedSubmodule
     {K ι : Type*} {V : Type u} [Ring K] [HasRankNullity.{u} K] [AddCommGroup V] [Module K V]
@@ -181,11 +186,11 @@ theorem pow_card_mul_finrank_iInf_fixedSubmodule
 
 end TauCeti
 
-/-- **The fixed spaces of a map and of its transpose have equal finrank quotients.** For an
-endomorphism `f` of a vector space, the quotients by the fixed spaces of `f` and of its transpose
-`f.dualMap` have the same `finrank`, that of the range of `f - 1`. In finite dimension, the two
-fixed spaces therefore have the same codimension; in particular `f` fixes a hyperplane exactly when
-its transpose does. -/
+/-- *The fixed spaces of a map and of its transpose have equal finrank quotients.* For an
+endomorphism {lean}`f` of a vector space, the quotients by the fixed spaces of {lean}`f` and of its
+transpose {lean}`f.dualMap` have the same {name}`finrank`, that of the range of $`f - 1`. In finite
+dimension, the two fixed spaces therefore have the same codimension; in particular {lean}`f` fixes a
+hyperplane exactly when its transpose does. -/
 @[simp]
 theorem LinearMap.finrank_quotient_fixedSubmodule_dualMap {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] (f : V →ₗ[K] V) :

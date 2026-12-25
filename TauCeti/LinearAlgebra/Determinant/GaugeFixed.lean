@@ -7,60 +7,71 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Line
 public import TauCeti.LinearAlgebra.Prod.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge-fixed operators of a complex and their determinant lines
 
-Let `G --d₀--> B --d₁--> C` be linear maps with `d₁ ∘ d₀ = 0`: in gauge theory `d₀` is the
-infinitesimal action of the gauge group on configurations and `d₁` the linearization of a
-gauge-invariant equation. A *gauge row* is a linear map `P : B → A` such that `P ∘ d₀ : G → A` is
-bijective; for instance `P = d₀*` is the formal adjoint of `d₀` for some metric on configurations,
-and `ker P` is the corresponding slice of the gauge action. The *gauge-fixed operator* is
-`(P, d₁) : B → A × C` (`LinearMap.prod P d₁`).
+Let $`G --d_0-\to B --d_1-\to C` be linear maps with $`d_1 \circ d_0 = 0`: in gauge theory $`d_0` is
+the infinitesimal action of the gauge group on configurations and $`d_1` the linearization of a
+gauge-invariant equation. A _gauge row_ is a linear map $`P : B \to A` such that
+$`P \circ d_0 : G \to A` is bijective; for instance $`P = d_0^*` is the formal adjoint of $`d_0` for
+some metric on configurations, and $`\ker P` is the corresponding slice of the gauge action. The
+_gauge-fixed operator_ is $`(P, d_1) : B \to A \times C`
+({name}`LinearMap.prod` of $`P` and $`d_1`).
 
 This file shows that the kernel and cokernel of the gauge-fixed operator do not depend on the gauge
-row: they are the cohomology of the complex at `B` and at `C`.
+row: they are the cohomology of the complex at $`B` and at $`C`.
 
-* **The kernel.** Every `b ∈ B` splits as `b = (b - d₀ g) + d₀ g` with `P (b - d₀ g) = 0`, for the
-  unique `g` with `P (d₀ g) = P b`. Sending an element of `ker (P, d₁)` to its class is a linear
-  isomorphism `ker (P, d₁) ≃ ker d₁ ⧸ range d₀` (`LinearMap.gaugeFixedKerEquiv`), whose inverse
-  sends the class of `c` to `c - d₀ g` (`LinearMap.coe_gaugeFixedKerEquiv_symm_mk`).
-* **The cokernel.** Since `P` is onto and `B = ker P + ker d₁`, the range of `(P, d₁)` is
-  `A × range d₁` (`LinearMap.range_prod_eq_prod_top_range`), and the second coordinate is a linear
-  isomorphism `coker (P, d₁) ≃ C ⧸ range d₁` (`LinearMap.gaugeFixedCokerEquiv`). This side needs
-  only that `P ∘ d₀` is onto.
+* *The kernel.* Every $`b \in B` splits as $`b = (b - d_0 g) + d_0 g` with $`P(b - d_0(g)) = 0`, for
+  the unique $`g` with $`P(d_0(g)) = P(b)`. Sending an element of $`\ker (P, d_1)` to its class is a
+  linear isomorphism $`\ker(P, d_1) \simeq \ker d_1 / \operatorname{range} d_0`
+  ({forward}`LinearMap.gaugeFixedKerEquiv`), whose inverse sends the class of $`c` to $`c - d_0 g`
+  ({forward}`LinearMap.coe_gaugeFixedKerEquiv_symm_mk`).
+* *The cokernel.* Since $`P` is onto and $`B = \ker P + \ker d_1`, the range of $`(P, d_1)` is
+  $`A \times \operatorname{range} d_1` ({name}`LinearMap.range_prod_eq_prod_top_range`), and the
+  second coordinate is a linear isomorphism
+  $`\operatorname{coker}(P, d_1) \simeq C / \operatorname{range} d_1`
+  ({forward}`LinearMap.gaugeFixedCokerEquiv`). This side needs only that $`P \circ d_0` is onto.
 
-So for two gauge rows `P : B → A` and `Q : B → A'` the determinant lines
-`det (ker L) ⊗ (det (coker L))^*` of `L_P = (P, d₁)` and of `L_Q = (Q, d₁)` are canonically
-isomorphic (`LinearMap.gaugeFixedDetLineEquiv`), with no choice of bases or orientations. On
-kernels this isomorphism is the projection along the gauge orbits, `b ↦ b - d₀ g` with
-`Q (d₀ g) = Q b` (`LinearMap.coe_gaugeFixedKerEquiv_trans_symm_apply`), and on cokernels it is the
-identity of `C ⧸ range d₁`. The comparisons are coherent: the comparison of a row with itself is
-the identity and comparisons compose (`LinearMap.gaugeFixedDetLineEquiv_self`,
-`LinearMap.gaugeFixedDetLineEquiv_trans`). Rescaling the gauge row by a linear isomorphism
-`e : A ≃ A'`, for instance multiplying it by a positive constant or identifying imaginary with real
-functions, gives the comparison of `L_P` with `L_(e ∘ P)` that is the transport of determinant lines
-along the commuting square `(id, e × id)` (`LinearMap.gaugeFixedDetLineEquiv_comp_eq_detLineCongr`).
+So for two gauge rows $`P : B \to A` and $`Q : B \to A'` the determinant lines
+$`\det(\ker L) \otimes (\det(\operatorname{coker} L))^*` of $`L_P = (P, d_1)` and of
+$`L_Q = (Q, d_1)` are canonically isomorphic ({forward}`LinearMap.gaugeFixedDetLineEquiv`), with no
+choice of bases or orientations. On kernels this isomorphism is the projection along the gauge
+orbits, $`b \mapsto b - d_0 g` with $`Q(d_0(g)) = Q(b)`
+({forward}`LinearMap.coe_gaugeFixedKerEquiv_trans_symm_apply`), and on cokernels it is the identity
+of $`C / \operatorname{range} d_1`. The comparisons are coherent: the comparison of a row with
+itself is the identity and comparisons compose ({forward}`LinearMap.gaugeFixedDetLineEquiv_self`,
+{forward}`LinearMap.gaugeFixedDetLineEquiv_trans`). Rescaling the gauge row by a linear isomorphism
+$`e : A \simeq A'`, for instance multiplying it by a positive constant or identifying imaginary with
+real functions, gives the comparison of $`L_P` with $`L_{e \circ P}` that is the transport of
+determinant lines along the commuting square $`(id, e \times id)`
+({forward}`LinearMap.gaugeFixedDetLineEquiv_comp_eq_detLineCongr`).
 
-The determinant lines here are those of `LinearMap.detLine`; they are lines only when
-`ker d₁ ⧸ range d₀` and `C ⧸ range d₁` are finite-dimensional. In Seiberg–Witten theory this is
-the algebraic input for comparing the determinant lines of the linearized equations in two gauge
-slices, such as Taubes's charge-one slice of the large-parameter equations and the slice of the
-metric on determinant connections and spinors; the gauge rows of these slices are in
-`TauCeti.Analysis.PDE.SeibergWitten.GaugeLaplacian`.
+The determinant lines here are those of {name}`LinearMap.detLine`; they are lines only when
+$`\ker d_1 / \operatorname{range} d_0` and $`C / \operatorname{range} d_1` are finite-dimensional.
+In Seiberg–Witten theory this is the algebraic input for comparing the determinant lines of the
+linearized equations in two gauge slices, such as Taubes's charge-one slice of the large-parameter
+equations and the slice of the metric on determinant connections and spinors; the gauge rows of
+these slices are in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.GaugeLaplacian`.
 
 ## Main definitions
 
-* `LinearMap.gaugeFixedKerEquiv`: `ker (P, d₁) ≃ ker d₁ ⧸ range d₀`.
-* `LinearMap.gaugeFixedCokerEquiv`: `coker (P, d₁) ≃ C ⧸ range d₁`.
-* `LinearMap.gaugeFixedDetLineEquiv`: `det (P, d₁) ≃ det (Q, d₁)` for two gauge rows.
+* {forward}`LinearMap.gaugeFixedKerEquiv`:
+  $`\ker(P, d_1) \simeq \ker d_1 / \operatorname{range} d_0`.
+* {forward}`LinearMap.gaugeFixedCokerEquiv`:
+  $`\operatorname{coker}(P, d_1) \simeq C / \operatorname{range} d_1`.
+* {forward}`LinearMap.gaugeFixedDetLineEquiv`: $`\det (P, d_1) \simeq \det (Q, d_1)` for two gauge
+  rows.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press (1996), Chapter 4 (the
   deformation complex and its gauge-fixed operator).
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334 (the charge-one gauge slice).
 -/
 
@@ -79,7 +90,7 @@ variable {R : Type*} [Ring R] {G B A A' C : Type*} [AddCommGroup G] [Module R G]
   [AddCommGroup C] [Module R C] {d₀ : G →ₗ[R] B} {d₁ : B →ₗ[R] C} {P : B →ₗ[R] A}
   {Q : B →ₗ[R] A'}
 
-/-- The gauge correction `g` of `b`: the unique element with `P (d₀ g) = P b`. -/
+/-- The gauge correction $`g` of {lean}`b`: the unique element with $`P(d_0(g)) = P(b)`. -/
 private def gaugeCorrection (hP : Function.Bijective (P ∘ₗ d₀)) (b : B) : G :=
   (LinearEquiv.ofBijective (P ∘ₗ d₀) hP).symm (P b)
 
@@ -91,7 +102,7 @@ private theorem apply_gaugeCorrection (hP : Function.Bijective (P ∘ₗ d₀)) 
     P (d₀ (gaugeCorrection hP b)) = P b :=
   (LinearEquiv.ofBijective (P ∘ₗ d₀) hP).apply_symm_apply (P b)
 
-/-- Subtracting the gauge correction moves a cocycle `c` into the kernel of `(P, d₁)`. -/
+/-- Subtracting the gauge correction moves a cocycle {lean}`c` into the kernel of $`(P, d_1)`. -/
 private theorem sub_gaugeCorrection_mem_ker_prod (h : d₁ ∘ₗ d₀ = 0)
     (hP : Function.Bijective (P ∘ₗ d₀)) (c : ker d₁) :
     (c : B) - d₀ (gaugeCorrection hP c) ∈ ker (P.prod d₁) := by
@@ -100,7 +111,7 @@ private theorem sub_gaugeCorrection_mem_ker_prod (h : d₁ ∘ₗ d₀ = 0)
     by rw [map_sub, hd₀, mem_ker.1 c.property, sub_zero]⟩
 
 variable (d₀) in
-/-- The class map `ker (P, d₁) → ker d₁ ⧸ range d₀`. -/
+/-- The class map $`\ker(P, d_1) \to \ker d_1 / \operatorname{range} d_0`. -/
 private def gaugeFixedKerMap : ker (P.prod d₁) →ₗ[R] ker d₁ ⧸ (range d₀).comap (ker d₁).subtype :=
   ((range d₀).comap (ker d₁).subtype).mkQ ∘ₗ Submodule.inclusion (ker_prod_le_ker_right P d₁)
 
@@ -122,9 +133,9 @@ private theorem gaugeFixedKerMap_bijective (h : d₁ ∘ₗ d₀ = 0)
     refine (Submodule.Quotient.eq _).2 ?_
     simp [Submodule.mem_comap]
 
-/-- **The kernel of a gauge-fixed operator is the cohomology of the complex.** If `d₁ ∘ d₀ = 0`
-and `P ∘ d₀` is bijective, sending an element of the kernel of `(P, d₁)` to its class is a linear
-isomorphism `ker (P, d₁) ≃ ker d₁ ⧸ range d₀`. -/
+/-- *The kernel of a gauge-fixed operator is the cohomology of the complex.* If $`d_1 \circ d_0 = 0`
+and $`P \circ d_0` is bijective, sending an element of the kernel of $`(P, d_1)` to its class is a
+linear isomorphism $`\ker(P, d_1) \simeq \ker d_1 / \operatorname{range} d_0`. -/
 def gaugeFixedKerEquiv (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bijective (P ∘ₗ d₀)) :
     ker (P.prod d₁) ≃ₗ[R] ker d₁ ⧸ (range d₀).comap (ker d₁).subtype :=
   LinearEquiv.ofBijective _ (gaugeFixedKerMap_bijective h hP)
@@ -136,8 +147,8 @@ theorem gaugeFixedKerEquiv_apply (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bijec
       Submodule.Quotient.mk ⟨b, (Submodule.mem_inf.1 ((ker_prod P d₁).le b.property)).2⟩ := by
   simp [gaugeFixedKerEquiv, gaugeFixedKerMap, Submodule.inclusion_apply]
 
-/-- The inverse of `LinearMap.gaugeFixedKerEquiv` sends the class of a cocycle `c` to the slice
-representative `c - d₀ g`, where `g` is the unique element with `P (d₀ g) = P c`. -/
+/-- The inverse of {name}`LinearMap.gaugeFixedKerEquiv` sends the class of a cocycle {lean}`c` to
+the slice representative $`c - d_0 g`, where $`g` is the unique element with $`P(d_0(g)) = P(c)`. -/
 @[simp]
 theorem coe_gaugeFixedKerEquiv_symm_mk (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bijective (P ∘ₗ d₀))
     (c : ker d₁) :
@@ -151,9 +162,9 @@ theorem coe_gaugeFixedKerEquiv_symm_mk (h : d₁ ∘ₗ d₀ = 0) (hP : Function
     simp [Submodule.mem_comap]
   rw [heq, Submodule.coe_mk, gaugeCorrection_def]
 
-/-- **The comparison on kernels is the projection along the gauge orbits.** The isomorphism of
-kernels underlying `LinearMap.gaugeFixedDetLineEquiv` sends `b ∈ ker (P, d₁)` to `b - d₀ g`, where
-`g` is the unique element with `Q (d₀ g) = Q b`. -/
+/-- *The comparison on kernels is the projection along the gauge orbits.* The isomorphism of kernels
+underlying {forward}`LinearMap.gaugeFixedDetLineEquiv` sends $`b \in \ker (P, d_1)` to $`b - d_0 g`,
+where $`g` is the unique element with $`Q(d_0(g)) = Q(b)`. -/
 theorem coe_gaugeFixedKerEquiv_trans_symm_apply (h : d₁ ∘ₗ d₀ = 0)
     (hP : Function.Bijective (P ∘ₗ d₀)) (hQ : Function.Bijective (Q ∘ₗ d₀))
     (b : ker (P.prod d₁)) :
@@ -162,7 +173,7 @@ theorem coe_gaugeFixedKerEquiv_trans_symm_apply (h : d₁ ∘ₗ d₀ = 0)
   rw [LinearEquiv.trans_apply, gaugeFixedKerEquiv_apply, coe_gaugeFixedKerEquiv_symm_mk]
 
 variable (d₁ P) in
-/-- The second coordinate followed by the quotient map, `A × C → C ⧸ range d₁`. -/
+/-- The second coordinate followed by the quotient map, {lean}`A × C → C ⧸ range d₁`. -/
 private def gaugeFixedCokerMap : A × C →ₗ[R] C ⧸ range d₁ :=
   (range d₁).mkQ ∘ₗ snd R A C
 
@@ -177,9 +188,9 @@ private theorem ker_gaugeFixedCokerMap_eq (h : d₁ ∘ₗ d₀ = 0)
   ext ⟨a, c⟩
   simp [gaugeFixedCokerMap, Submodule.mem_prod]
 
-/-- **The cokernel of a gauge-fixed operator is the cokernel of `d₁`.** If `d₁ ∘ d₀ = 0` and
-`P ∘ d₀` is onto, the second coordinate induces a linear isomorphism
-`coker (P, d₁) ≃ C ⧸ range d₁`. -/
+/-- *The cokernel of a gauge-fixed operator is the cokernel of {lean}`d₁`.* If $`d_1 \circ d_0 = 0`
+and $`P \circ d_0` is onto, the second coordinate induces a linear isomorphism
+$`\operatorname{coker}(P, d_1) \simeq C / \operatorname{range} d_1`. -/
 def gaugeFixedCokerEquiv (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Surjective (P ∘ₗ d₀)) :
     ((A × C) ⧸ range (P.prod d₁)) ≃ₗ[R] C ⧸ range d₁ :=
   (Submodule.quotEquivOfEq _ _ (ker_gaugeFixedCokerMap_eq h hP)).trans
@@ -193,8 +204,8 @@ theorem gaugeFixedCokerEquiv_mk (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Surjec
     quotKerEquivOfSurjective_apply_mk]
   simp [gaugeFixedCokerMap]
 
-/-- The inverse of `LinearMap.gaugeFixedCokerEquiv` sends the class of `c` to the class of
-`(0, c)`. -/
+/-- The inverse of {name}`LinearMap.gaugeFixedCokerEquiv` sends the class of {lean}`c` to the class
+of $`(0, c)`. -/
 @[simp]
 theorem gaugeFixedCokerEquiv_symm_mk (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Surjective (P ∘ₗ d₀))
     (c : C) :
@@ -211,11 +222,12 @@ variable {R : Type*} [CommRing R] {G B A A' A'' C : Type*} [AddCommGroup G] [Mod
   [AddCommGroup A''] [Module R A''] [AddCommGroup C] [Module R C]
   {d₀ : G →ₗ[R] B} {d₁ : B →ₗ[R] C} {P : B →ₗ[R] A} {Q : B →ₗ[R] A'} {S : B →ₗ[R] A''}
 
-/-- **The determinant lines of two gauge-fixed operators.** If `d₁ ∘ d₀ = 0` and `P ∘ d₀` and
-`Q ∘ d₀` are bijective, the determinant lines `det (ker L) ⊗ (det (coker L))^*` of the gauge-fixed
-operators `(P, d₁)` and `(Q, d₁)` are canonically isomorphic: both kernels are `ker d₁ ⧸ range d₀`
-and both cokernels are `C ⧸ range d₁` (`LinearMap.gaugeFixedKerEquiv`,
-`LinearMap.gaugeFixedCokerEquiv`). -/
+/-- *The determinant lines of two gauge-fixed operators.* If $`d_1 \circ d_0 = 0` and $`P \circ d_0`
+and $`Q \circ d_0` are bijective, the determinant lines
+$`\det(\ker L) \otimes (\det(\operatorname{coker} L))^*` of the gauge-fixed operators $`(P, d_1)`
+and $`(Q, d_1)` are canonically isomorphic: both kernels are $`\ker d_1 / \operatorname{range} d_0`
+and both cokernels are {lean}`C ⧸ range d₁` ({name}`LinearMap.gaugeFixedKerEquiv`,
+{name}`LinearMap.gaugeFixedCokerEquiv`). -/
 def gaugeFixedDetLineEquiv (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bijective (P ∘ₗ d₀))
     (hQ : Function.Bijective (Q ∘ₗ d₀)) : (P.prod d₁).detLine ≃ₗ[R] (Q.prod d₁).detLine :=
   detLineCongrKerCoker ((gaugeFixedKerEquiv h hP).trans (gaugeFixedKerEquiv h hQ).symm)
@@ -235,8 +247,8 @@ theorem gaugeFixedDetLineEquiv_self (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bi
   rw [gaugeFixedDetLineEquiv_def, LinearEquiv.self_trans_symm, LinearEquiv.self_trans_symm,
     detLineCongrKerCoker_refl]
 
-/-- **The comparisons are coherent.** Comparing `(P, d₁)` with `(Q, d₁)` and then with `(S, d₁)`
-is comparing `(P, d₁)` with `(S, d₁)`. -/
+/-- *The comparisons are coherent.* Comparing $`(P, d_1)` with $`(Q, d_1)` and then with $`(S, d_1)`
+is comparing $`(P, d_1)` with $`(S, d_1)`. -/
 theorem gaugeFixedDetLineEquiv_trans (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bijective (P ∘ₗ d₀))
     (hQ : Function.Bijective (Q ∘ₗ d₀)) (hS : Function.Bijective (S ∘ₗ d₀)) :
     (gaugeFixedDetLineEquiv h hP hQ).trans (gaugeFixedDetLineEquiv h hQ hS) =
@@ -245,19 +257,19 @@ theorem gaugeFixedDetLineEquiv_trans (h : d₁ ∘ₗ d₀ = 0) (hP : Function.B
     ← detLineCongrKerCoker_trans]
   congr 1 <;> ext x <;> simp
 
-/-- The inverse of the comparison of `(P, d₁)` with `(Q, d₁)` is the comparison of `(Q, d₁)` with
-`(P, d₁)`. -/
+/-- The inverse of the comparison of $`(P, d_1)` with $`(Q, d_1)` is the comparison of $`(Q, d_1)`
+with $`(P, d_1)`. -/
 @[simp]
 theorem gaugeFixedDetLineEquiv_symm (h : d₁ ∘ₗ d₀ = 0) (hP : Function.Bijective (P ∘ₗ d₀))
     (hQ : Function.Bijective (Q ∘ₗ d₀)) :
     (gaugeFixedDetLineEquiv h hP hQ).symm = gaugeFixedDetLineEquiv h hQ hP := by
   simp [gaugeFixedDetLineEquiv_def]
 
-/-- **Rescaling the gauge row.** For a linear isomorphism `e : A ≃ A'`, the comparison of `(P, d₁)`
-with `(e ∘ P, d₁)` is the transport of determinant lines along the commuting square with the
-identity of the configurations and `e × id` on the targets. For instance multiplying the gauge row
-by a unit acts on the determinant line only through this square, which induces the identity on
-kernels and on cokernels. -/
+/-- *Rescaling the gauge row.* For a linear isomorphism $`e : A \simeq A'`, the comparison of
+$`(P, d_1)` with $`(e \circ P, d_1)` is the transport of determinant lines along the commuting
+square with the identity of the configurations and $`e \times id` on the targets. For instance
+multiplying the gauge row by a unit acts on the determinant line only through this square, which
+induces the identity on kernels and on cokernels. -/
 theorem gaugeFixedDetLineEquiv_comp_eq_detLineCongr (h : d₁ ∘ₗ d₀ = 0)
     (hP : Function.Bijective (P ∘ₗ d₀)) (e : A ≃ₗ[R] A') :
     gaugeFixedDetLineEquiv h hP (Q := e.toLinearMap ∘ₗ P) (e.bijective.comp hP) =

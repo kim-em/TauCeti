@@ -7,15 +7,18 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenspaces for tensor algebra augmentations
 
-A character of a tensor algebra `T ⊗[K] A` that fixes `T` is induced by a `K`-algebra map
-`ψ : A →ₐ[K] T`. Its joint eigenspace is determined by the action of `1 ⊗ a` for `a : A`
-(`AlgHom.mem_jointEigenspace_liftEquivRight_iff`). A semilinear map over a tensor algebra map
-transports this eigenspace by composing the character with the scalar map and the inverse
-automorphism of `A` (`LinearMap.map_mem_jointEigenspace_liftEquivRight`).
+A character of a tensor algebra $`T \otimes_{K} A` that fixes $`T` is induced by a $`K`-algebra map
+$`\psi` from $`A` to $`T`. Its joint eigenspace is determined by the action of $`1 \otimes a` for
+$`a : A` ({forward}`AlgHom.mem_jointEigenspace_liftEquivRight_iff`). A semilinear map over a tensor
+algebra map transports this eigenspace by composing the character with the scalar map and the
+inverse automorphism of $`A` ({forward}`LinearMap.map_mem_jointEigenspace_liftEquivRight`).
 -/
 
 public section
@@ -29,8 +32,8 @@ variable {K A T M : Type*} [CommSemiring K] [CommSemiring A] [CommRing T]
   [Algebra K A] [Algebra K T] [AddCommMonoid M] [Module T M] [Module (T ⊗[K] A) M]
   [IsScalarTower T (T ⊗[K] A) M]
 
-/-- For an augmentation of the tensor algebra induced by `ψ : A →ₐ[K] T`, it suffices to test
-the joint eigenvector condition on `1 ⊗ a` for `a : A`. -/
+/-- For an augmentation of the tensor algebra induced by {lean}`ψ : A →ₐ[K] T`, it suffices to test
+the joint eigenvector condition on $`1 \otimes a` for $`a : A`. -/
 theorem mem_jointEigenspace_liftEquivRight_iff (ψ : A →ₐ[K] T) {x : M} :
     x ∈ (liftEquivRight K T A T ψ).jointEigenspace T M ↔
       ∀ a : A, (1 ⊗ₜ[K] a : T ⊗[K] A) • x = ψ a • x := by
@@ -46,8 +49,9 @@ theorem mem_jointEigenspace_liftEquivRight_iff (ψ : A →ₐ[K] T) {x : M} :
         _ = (t * ψ a) • x := by rw [h, mul_smul]
     | add a b ha hb => rw [map_add, add_smul, add_smul, ha, hb]
 
-/-- Under a tensor algebra map induced by a scalar map `f` and an automorphism `σ`, a
-semilinear map takes the `ψ`-eigenspace into the `f ∘ ψ ∘ σ⁻¹`-eigenspace. -/
+/-- Under a tensor algebra map induced by a scalar map {lean}`f` and an automorphism {lean}`σ`, a
+semilinear map takes the {lean}`ψ`-eigenspace into the $`f \circ \psi \circ \sigma^{-1}`-eigenspace.
+-/
 theorem _root_.LinearMap.map_mem_jointEigenspace_liftEquivRight
     {U N : Type*} [CommRing U] [Algebra K U] [AddCommMonoid N] [Module U N]
     [Module (U ⊗[K] A) N] [IsScalarTower U (U ⊗[K] A) N]

@@ -8,61 +8,69 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior creation and contraction in the coordinates of an exterior basis
 
-Let `b` be a basis of `M` indexed by a finite linearly ordered type `I`. The exterior algebra
-`⋀ M` then has the basis `b.ExteriorAlgebra`, indexed by `Finset I`, whose vector for
-`s = {i₁ < ⋯ < iₖ}` is `b i₁ ∧ ⋯ ∧ b iₖ`, so an element of `⋀ M` is the same thing as its
-coordinate vector in `Finset I → R`. This file transports the two basic operators on `⋀ M` to
-coordinate vectors:
+Let $`b` be a basis of $`M` indexed by a finite linearly ordered type $`I`. The exterior algebra
+$`\bigwedge M` then has the basis {name}`Module.Basis.ExteriorAlgebra` of $`b`, indexed by
+{forward_lean}`Finset I`, whose vector for $`s = \{i_1 < \cdots < i_k\}` is
+$`b i_1 \land \cdots \land b i_k`, so an element of $`\bigwedge M` is the same thing as its
+coordinate vector in {forward_lean}`Finset I → R`. This file transports the two basic operators on
+$`\bigwedge M` to coordinate vectors:
 
-* **creation** `εᵢ`, left exterior multiplication by `b i`
-  (`Module.Basis.exteriorCreation`), and
-* **contraction** `ιᵢ`, contraction by the coordinate functional `b.coord i`
-  (`Module.Basis.exteriorContraction`).
+* *creation* $`\varepsilon_i`, left exterior multiplication by $`b(i)`
+  ({forward}`Module.Basis.exteriorCreation`), and
+* *contraction* $`\iota_i`, contraction by the coordinate functional {name}`Module.Basis.coord` of
+  $`b` at $`i` ({forward}`Module.Basis.exteriorContraction`).
 
-In coordinates `εᵢ` moves the coefficient of `s` to `insert i s` and `ιᵢ` moves the coefficient of
-`s` to `s.erase i`, each with the shuffle sign `TauCeti.ExteriorAlgebra.basisEraseSign` that moves
-`i` to the front (`Module.Basis.exteriorAlgebra_repr_ι_mul` in `Basis.repr` for arbitrary index
-types, and `Module.Basis.exteriorCreation_apply`, `Module.Basis.exteriorContraction_apply` for
-finite index types).
-So they depend only on the index type of the basis, not on the basis itself
-(`Module.Basis.exteriorCreation_eq_exteriorCreation`,
-`Module.Basis.exteriorContraction_eq_exteriorContraction`).
-The operators satisfy the canonical anticommutation relation `εᵢ ιⱼ + ιⱼ εᵢ = δᵢⱼ`
-(`Module.Basis.exteriorCreation_mul_exteriorContraction_add_swap`), creations anticommute among
-themselves (`Module.Basis.exteriorCreation_mul_exteriorCreation_add_swap`), so a double sum
-`∑ⱼ ∑ᵢ εⱼ εᵢ Xⱼᵢ` with symmetric coefficients vanishes
-(`Module.Basis.sum_sum_exteriorCreation_exteriorCreation_eq_zero`), and contractions anticommute
-too (`Module.Basis.exteriorContraction_mul_exteriorContraction_add_swap`). The product `εᵢ ιᵢ` is
-the occupation projection onto the coordinates `s` containing `i`
-(`Module.Basis.exteriorCreation_mul_exteriorContraction_self_apply`), so the commutator
-`⁅εᵢ, ιᵢ⁆` multiplies the coefficient of `s` by `1` if `i ∈ s` and by `-1` otherwise
-(`Module.Basis.lie_exteriorCreation_exteriorContraction_self_apply`), and `ιᵢ` is the transpose
-of `εᵢ` for the standard pairing of coordinate vectors
-(`Module.Basis.sum_exteriorCreation_apply_mul`). Hence `|ιᵢ φ|² + |εᵢ φ|² = |φ|²`
-(`Module.Basis.sum_exteriorContraction_apply_sq_add_sum_exteriorCreation_apply_sq`), and over an
-ordered ring the commutator `⁅εᵢ, ιⱼ⁆` has quadratic form bounded by `|φ|²`
-(`Module.Basis.abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le`), so a combination
-`∑ᵢⱼ Hᵢⱼ ⁅εᵢ, ιⱼ⁆` has quadratic form bounded by `(∑ᵢⱼ |Hᵢⱼ|) |φ|²`
-(`Module.Basis.abs_sum_sum_sum_smul_lie_exteriorCreation_exteriorContraction_apply_mul_le`).
-Combining the anticommutation relation with these commutators, a double sum of products `εᵢ ιⱼ`
-and `ιⱼ εᵢ` reduces to a diagonal term plus commutators
-(`TauCeti.sum_creation_contraction_of_anticommutator`).
-For an orthonormal basis of a Euclidean space the standard pairing is the induced inner product on
-`⋀ M`, so `ιᵢ` is the adjoint of `εᵢ`.
+In coordinates $`\varepsilon_i` moves the coefficient of $`s` to $`\operatorname{insert}(i, s)` and
+$`\iota_i` moves the coefficient of $`s` to {name}`Finset.erase` of $`s` and $`i`, each with the
+shuffle sign {name}`TauCeti.ExteriorAlgebra.basisEraseSign` that moves $`i` to the front
+({forward}`Module.Basis.exteriorAlgebra_repr_ι_mul` in
+{name (full := Module.Basis.repr)}`Basis.repr` for arbitrary index types, and
+{forward}`Module.Basis.exteriorCreation_apply`, {forward}`Module.Basis.exteriorContraction_apply`
+for finite index types). So they depend only on the index type of the basis, not on the basis itself
+({forward}`Module.Basis.exteriorCreation_eq_exteriorCreation`,
+{forward}`Module.Basis.exteriorContraction_eq_exteriorContraction`). The operators satisfy the
+canonical anticommutation relation $`\varepsilon_i \iota_j + \iota_j \varepsilon_i = \delta_{ij}`
+({forward}`Module.Basis.exteriorCreation_mul_exteriorContraction_add_swap`), creations anticommute
+among themselves ({forward}`Module.Basis.exteriorCreation_mul_exteriorCreation_add_swap`), so a
+double sum $`\sum_j \sum_i \varepsilon_j \varepsilon_i X_{ji}` with symmetric coefficients vanishes
+({forward}`Module.Basis.sum_sum_exteriorCreation_exteriorCreation_eq_zero`), and contractions
+anticommute too ({forward}`Module.Basis.exteriorContraction_mul_exteriorContraction_add_swap`). The
+product $`\varepsilon_i \iota_i` is the occupation projection onto the coordinates $`s` containing
+$`i` ({forward}`Module.Basis.exteriorCreation_mul_exteriorContraction_self_apply`), so the
+commutator $`[\varepsilon_i, \iota_i]` multiplies the coefficient of $`s` by $`1` if $`i \in s` and
+by $`-1` otherwise ({forward}`Module.Basis.lie_exteriorCreation_exteriorContraction_self_apply`),
+and $`\iota_i` is the transpose of $`\varepsilon_i` for the standard pairing of coordinate vectors
+({forward}`Module.Basis.sum_exteriorCreation_apply_mul`). Hence
+$`|\iota_i \varphi|^2 + |\varepsilon_i \varphi|^2 = |\varphi|^2`
+({forward}`Module.Basis.sum_exteriorContraction_apply_sq_add_sum_exteriorCreation_apply_sq`), and
+over an ordered ring the commutator $`[\varepsilon_i, \iota_j]` has quadratic form bounded by
+$`|\varphi|^2`
+({forward}`Module.Basis.abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le`), so a
+combination $`\sum_{ij} H_{ij} [\varepsilon_i, \iota_j]` has quadratic form bounded by
+$`\left(\sum_{ij} |H_{ij}|\right) |\varphi|^2`
+({forward}`Module.Basis.abs_sum_sum_sum_smul_lie_exteriorCreation_exteriorContraction_apply_mul_le`).
+Combining the anticommutation relation with these commutators, a double sum of products
+$`\varepsilon_i \iota_j` and $`\iota_j \varepsilon_i` reduces to a diagonal term plus commutators
+({forward}`TauCeti.sum_creation_contraction_of_anticommutator`). For an orthonormal basis of a
+Euclidean space the standard pairing is the induced inner product on $`\bigwedge M`, so $`\iota_i`
+is the adjoint of $`\varepsilon_i`.
 
-Coordinate vectors are what one differentiates: a differential form on `ℝⁿ` is a function with
-values in the coordinate space `Finset (Fin n) → ℝ`, a finite-dimensional normed space, and the
-exterior derivative, its formal adjoint and their deformations are sums of these operators applied
-to partial derivatives.
+Coordinate vectors are what one differentiates: a differential form on $`\mathbb{R}^n` is a function
+with values in the coordinate space {forward_lean}`Finset (Fin n) → ℝ`, a finite-dimensional normed
+space, and the exterior derivative, its formal adjoint and their deformations are sums of these
+operators applied to partial derivatives.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, §6.1.
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), §2, for the
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, §6.1.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), §2, for the
   creation and annihilation operators on forms.
 -/
 
@@ -77,9 +85,10 @@ section Repr
 variable {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M] [LinearOrder I]
   (b : Module.Basis I R M)
 
-/-- **The coordinates of an exterior creation in `Basis.repr`**: the `s`-coordinate of
-`ι (b i) * x` in `b.ExteriorAlgebra` is `basisEraseSign i s • repr x (s.erase i)` when
-`i ∈ s`, and `0` otherwise. -/
+/-- *The coordinates of an exterior creation in {name}`Basis.repr`*: the {lean}`s`-coordinate of
+$`\iota(b(i)) \cdot x` in {lean}`b.ExteriorAlgebra` is
+{lean}`basisEraseSign i s • b.ExteriorAlgebra.repr x (s.erase i)` when $`i \in s`, and $`0`
+otherwise. -/
 theorem exteriorAlgebra_repr_ι_mul (i : I) (x : _root_.ExteriorAlgebra R M) (s : Finset I) :
     b.ExteriorAlgebra.repr (_root_.ExteriorAlgebra.ι R (b i) * x) s =
       if i ∈ s then basisEraseSign i s • b.ExteriorAlgebra.repr x (s.erase i) else 0 := by
@@ -111,31 +120,32 @@ end Repr
 variable {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M] [LinearOrder I] [Fintype I]
   (b : Module.Basis I R M)
 
-/-- **Exterior creation in coordinates**: left exterior multiplication by `b i` on `⋀ M`, written in
-the coordinates of the exterior basis `b.ExteriorAlgebra`. -/
+/-- *Exterior creation in coordinates*: left exterior multiplication by {lean}`b i` on
+$`\bigwedge M`, written in the coordinates of the exterior basis {lean}`b.ExteriorAlgebra`. -/
 noncomputable def exteriorCreation (i : I) : Module.End R (Finset I → R) :=
   b.ExteriorAlgebra.equivFun.conj (LinearMap.mulLeft R (ExteriorAlgebra.ι R (b i)))
 
-/-- **Exterior contraction in coordinates**: contraction by the coordinate functional `b.coord i`
-on `⋀ M`, written in the coordinates of the exterior basis `b.ExteriorAlgebra`. -/
+/-- *Exterior contraction in coordinates*: contraction by the coordinate functional
+{lean}`b.coord i` on $`\bigwedge M`, written in the coordinates of the exterior basis
+{lean}`b.ExteriorAlgebra`. -/
 noncomputable def exteriorContraction (i : I) : Module.End R (Finset I → R) :=
   b.ExteriorAlgebra.equivFun.conj (contractLeft (Q := (0 : QuadraticForm R M)) (b.coord i))
 
-/-- Exterior creation in coordinates is conjugate to left multiplication by `b i`. -/
+/-- Exterior creation in coordinates is conjugate to left multiplication by {lean}`b i`. -/
 theorem exteriorCreation_equivFun (i : I) (x : _root_.ExteriorAlgebra R M) :
     b.exteriorCreation i (b.ExteriorAlgebra.equivFun x) =
       b.ExteriorAlgebra.equivFun (ExteriorAlgebra.ι R (b i) * x) := by
   simp [exteriorCreation, LinearEquiv.conj_apply]
 
-/-- Exterior contraction in coordinates is conjugate to contraction by `b.coord i`. -/
+/-- Exterior contraction in coordinates is conjugate to contraction by {lean}`b.coord i`. -/
 theorem exteriorContraction_equivFun (i : I) (x : _root_.ExteriorAlgebra R M) :
     b.exteriorContraction i (b.ExteriorAlgebra.equivFun x) =
       b.ExteriorAlgebra.equivFun (contractLeft (Q := (0 : QuadraticForm R M)) (b.coord i) x) := by
   simp [exteriorContraction, LinearEquiv.conj_apply]
 
-/-- **The coordinates of an exterior creation**: the coefficient of `s` in `εᵢ φ` is the coefficient
-of `s.erase i` in `φ`, with the sign that moves `i` to the front of `s`, when `i ∈ s`, and zero
-otherwise. -/
+/-- *The coordinates of an exterior creation*: the coefficient of {lean}`s` in
+$`\varepsilon_i \varphi` is the coefficient of {lean}`s.erase i` in {lean}`φ`, with the sign that
+moves {lean}`i` to the front of {lean}`s`, when $`i \in s`, and zero otherwise. -/
 @[simp]
 theorem exteriorCreation_apply (i : I) (φ : Finset I → R) (s : Finset I) :
     b.exteriorCreation i φ s = if i ∈ s then basisEraseSign i s • φ (s.erase i) else 0 := by
@@ -143,9 +153,9 @@ theorem exteriorCreation_apply (i : I) (φ : Finset I → R) (s : Finset I) :
   rw [exteriorCreation_equivFun, Basis.equivFun_apply]
   exact b.exteriorAlgebra_repr_ι_mul i x s
 
-/-- **The coordinates of an exterior contraction**: the coefficient of `s` in `ιᵢ φ` is the
-coefficient of `insert i s` in `φ`, with the sign that moves `i` to the front of `insert i s`, when
-`i ∉ s`, and zero otherwise. -/
+/-- *The coordinates of an exterior contraction*: the coefficient of {lean}`s` in $`\iota_i \varphi`
+is the coefficient of {lean}`insert i s` in {lean}`φ`, with the sign that moves {lean}`i` to the
+front of {lean}`insert i s`, when $`i \notin s`, and zero otherwise. -/
 @[simp]
 theorem exteriorContraction_apply (i : I) (φ : Finset I → R) (s : Finset I) :
     b.exteriorContraction i φ s =
@@ -171,20 +181,20 @@ theorem exteriorContraction_apply (i : I) (φ : Finset I → R) (s : Finset I) :
       · rfl
     · simp
 
-/-- **Exterior creation in coordinates does not depend on the basis**: it only moves coefficients
-between index sets, with shuffle signs (`Module.Basis.exteriorCreation_apply`). -/
+/-- *Exterior creation in coordinates does not depend on the basis*: it only moves coefficients
+between index sets, with shuffle signs ({name}`Module.Basis.exteriorCreation_apply`). -/
 theorem exteriorCreation_eq_exteriorCreation {M' : Type*} [AddCommGroup M'] [Module R M']
     (b' : Module.Basis I R M') (i : I) : b.exteriorCreation i = b'.exteriorCreation i :=
   LinearMap.ext fun φ ↦ funext fun s ↦ by simp only [exteriorCreation_apply]
 
-/-- **Exterior contraction in coordinates does not depend on the basis**: it only moves
-coefficients between index sets, with shuffle signs (`Module.Basis.exteriorContraction_apply`). -/
+/-- *Exterior contraction in coordinates does not depend on the basis*: it only moves coefficients
+between index sets, with shuffle signs ({name}`Module.Basis.exteriorContraction_apply`). -/
 theorem exteriorContraction_eq_exteriorContraction {M' : Type*} [AddCommGroup M'] [Module R M']
     (b' : Module.Basis I R M') (i : I) : b.exteriorContraction i = b'.exteriorContraction i :=
   LinearMap.ext fun φ ↦ funext fun s ↦ by simp only [exteriorContraction_apply]
 
-/-- **The canonical anticommutation relation**: `εᵢ ιⱼ + ιⱼ εᵢ` is the identity when `i = j` and
-zero otherwise. -/
+/-- *The canonical anticommutation relation*: $`\varepsilon_i \iota_j + \iota_j \varepsilon_i` is
+the identity when $`i = j` and zero otherwise. -/
 theorem exteriorCreation_mul_exteriorContraction_add_swap (i j : I) :
     b.exteriorCreation i * b.exteriorContraction j +
         b.exteriorContraction j * b.exteriorCreation i =
@@ -200,7 +210,8 @@ theorem exteriorCreation_mul_exteriorContraction_add_swap (i j : I) :
     simp
   · simp
 
-/-- **Exterior creations anticommute**: `εᵢ εⱼ + εⱼ εᵢ = 0`. -/
+/-- *Exterior creations anticommute*:
+$`\varepsilon_i \varepsilon_j + \varepsilon_j \varepsilon_i = 0`. -/
 theorem exteriorCreation_mul_exteriorCreation_add_swap (i j : I) :
     b.exteriorCreation i * b.exteriorCreation j + b.exteriorCreation j * b.exteriorCreation i =
       0 := by
@@ -210,8 +221,8 @@ theorem exteriorCreation_mul_exteriorCreation_add_swap (i j : I) :
     ← mul_assoc, ← add_mul, ExteriorAlgebra.ι_add_mul_swap, zero_mul, map_zero,
     LinearMap.zero_apply]
 
-/-- A double sum `∑ⱼ ∑ᵢ εⱼ εᵢ Xⱼᵢ` with symmetric coefficients vanishes, since creations
-anticommute and square to zero. -/
+/-- A double sum $`\sum_j \sum_i \varepsilon_j \varepsilon_i X_{ji}` with symmetric coefficients
+vanishes, since creations anticommute and square to zero. -/
 theorem sum_sum_exteriorCreation_exteriorCreation_eq_zero (X : I → I → Finset I → R)
     (hX : ∀ i j, X i j = X j i) :
     ∑ j, ∑ i, b.exteriorCreation j (b.exteriorCreation i (X j i)) = 0 := by
@@ -225,7 +236,7 @@ theorem sum_sum_exteriorCreation_exteriorCreation_eq_zero (X : I → I → Finse
     rw [← hx, exteriorCreation_equivFun, exteriorCreation_equivFun, ← mul_assoc,
       ExteriorAlgebra.ι_sq_zero, zero_mul, map_zero]
 
-/-- **Exterior contractions anticommute**: `ιᵢ ιⱼ + ιⱼ ιᵢ = 0`. -/
+/-- *Exterior contractions anticommute*: $`\iota_i \iota_j + \iota_j \iota_i = 0`. -/
 theorem exteriorContraction_mul_exteriorContraction_add_swap (i j : I) :
     b.exteriorContraction i * b.exteriorContraction j +
         b.exteriorContraction j * b.exteriorContraction i =
@@ -235,8 +246,8 @@ theorem exteriorContraction_mul_exteriorContraction_add_swap (i j : I) :
   simp only [LinearMap.add_apply, mul_apply_eq_comp, exteriorContraction_equivFun, ← map_add,
     contractLeft_comm (b.coord i) (b.coord j), neg_add_cancel, map_zero, LinearMap.zero_apply]
 
-/-- **The occupation projection**: `εᵢ ιᵢ` keeps the coefficients of the index sets containing `i`
-and kills the others. -/
+/-- *The occupation projection*: $`\varepsilon_i \iota_i` keeps the coefficients of the index sets
+containing {lean}`i` and kills the others. -/
 theorem exteriorCreation_mul_exteriorContraction_self_apply (i : I) (φ : Finset I → R)
     (s : Finset I) :
     (b.exteriorCreation i * b.exteriorContraction i) φ s = if i ∈ s then φ s else 0 := by
@@ -247,8 +258,8 @@ theorem exteriorCreation_mul_exteriorContraction_self_apply (i : I) (φ : Finset
       smul_smul, ← sq, Int.units_sq, one_smul]
   · rfl
 
-/-- **The commutator `⁅εᵢ, ιᵢ⁆`** multiplies the coefficient of an index set by `1` if it contains
-`i` and by `-1` otherwise. -/
+/-- *The commutator $`[\varepsilon_i, \iota_i]`* multiplies the coefficient of an index set by $`1`
+if it contains {lean}`i` and by $`-1` otherwise. -/
 theorem lie_exteriorCreation_exteriorContraction_self_apply (i : I) (φ : Finset I → R)
     (s : Finset I) :
     ⁅b.exteriorCreation i, b.exteriorContraction i⁆ φ s = if i ∈ s then φ s else -φ s := by
@@ -258,8 +269,8 @@ theorem lie_exteriorCreation_exteriorContraction_self_apply (i : I) (φ : Finset
   have hp := b.exteriorCreation_mul_exteriorContraction_self_apply i φ s
   split_ifs at hp ⊢ <;> linear_combination 2 * hp - h
 
-/-- `ιᵢ` is the transpose of `εᵢ` for the standard pairing `∑ s, φ s * ψ s` of coordinate
-vectors. -/
+/-- $`\iota_i` is the transpose of $`\varepsilon_i` for the standard pairing {lean}`∑ s, φ s * ψ s`
+of coordinate vectors. -/
 theorem sum_exteriorCreation_apply_mul (i : I) (φ ψ : Finset I → R) :
     ∑ s, b.exteriorCreation i φ s * ψ s = ∑ s, φ s * b.exteriorContraction i ψ s := by
   classical
@@ -282,9 +293,10 @@ theorem sum_exteriorCreation_apply_mul (i : I) (φ ψ : Finset I → R) :
     rw [Finset.insert_erase hs, Units.smul_def, Units.smul_def, zsmul_eq_mul, zsmul_eq_mul]
     ring
 
-/-- **Creation and contraction split the squared norm.** For the standard pairing of coordinate
-vectors, `|ιᵢ φ|² + |εᵢ φ|² = |φ|²`: this is the canonical anticommutation relation
-`εᵢ ιᵢ + ιᵢ εᵢ = 1` paired with `φ`, since `ιᵢ` is the transpose of `εᵢ`. -/
+/-- *Creation and contraction split the squared norm.* For the standard pairing of coordinate
+vectors, $`|\iota_i \varphi|^2 + |\varepsilon_i \varphi|^2 = |\varphi|^2`: this is the canonical
+anticommutation relation $`\varepsilon_i \iota_i + \iota_i \varepsilon_i = 1` paired with {lean}`φ`,
+since $`\iota_i` is the transpose of $`\varepsilon_i`. -/
 theorem sum_exteriorContraction_apply_sq_add_sum_exteriorCreation_apply_sq (i : I)
     (φ : Finset I → R) :
     ∑ s, b.exteriorContraction i φ s ^ 2 + ∑ s, b.exteriorCreation i φ s ^ 2 = ∑ s, φ s ^ 2 := by
@@ -300,11 +312,14 @@ theorem sum_exteriorContraction_apply_sq_add_sum_exteriorCreation_apply_sq (i : 
   refine Finset.sum_congr rfl fun s _ ↦ ?_
   rw [← add_mul, ← Pi.add_apply, h, sq]
 
-/-- **The quadratic form of the commutator `⁅εᵢ, ιⱼ⁆` is bounded by the squared norm.** For
-coordinates in an ordered ring, `|⟨⁅εᵢ, ιⱼ⁆ φ, φ⟩| ≤ |φ|²` for the standard pairing. Indeed
-`⟨⁅εᵢ, ιⱼ⁆ φ, φ⟩ = ⟨ιⱼ φ, ιᵢ φ⟩ - ⟨εⱼ φ, εᵢ φ⟩`, and `|ιₖ φ|² + |εₖ φ|² = |φ|²` for `k = i, j`.
-This bounds the quadratic form only: for `i ≠ j` the operator `⁅εᵢ, ιⱼ⁆ = 2 εᵢ ιⱼ` is not a
-contraction. -/
+/-- *The quadratic form of the commutator $`[\varepsilon_i, \iota_j]` is bounded by the squared
+norm.* For coordinates in an ordered ring,
+$`|\langle [\varepsilon_i, \iota_j] \varphi, \varphi \rangle| \le |\varphi|^2` for the standard
+pairing. Indeed
+$`\langle [\varepsilon_i, \iota_j] \varphi, \varphi \rangle = \langle \iota_j \varphi, \iota_i \varphi \rangle - \langle \varepsilon_j \varphi, \varepsilon_i \varphi \rangle`,
+and $`|\iota_k \varphi|^2 + |\varepsilon_k \varphi|^2 = |\varphi|^2` for $`k = i, j`. This bounds
+the quadratic form only: for $`i \ne j` the operator
+$`[\varepsilon_i, \iota_j] = 2 \varepsilon_i \iota_j` is not a contraction. -/
 theorem abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le [LinearOrder R]
     [IsStrictOrderedRing R] (i j : I) (φ : Finset I → R) :
     |∑ s, ⁅b.exteriorCreation i, b.exteriorContraction j⁆ φ s * φ s| ≤ ∑ s, φ s ^ 2 := by
@@ -330,10 +345,10 @@ theorem abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le [LinearOrd
   rw [key, abs_le]
   constructor <;> linarith
 
-/-- **The quadratic form of a weighted sum of commutators `⁅εᵢ, ιⱼ⁆` is bounded by the
-weights.** For coordinates in an ordered ring and any coefficients `Hᵢⱼ`,
-`|⟨∑ᵢⱼ Hᵢⱼ ⁅εᵢ, ιⱼ⁆ φ, φ⟩| ≤ (∑ᵢⱼ |Hᵢⱼ|) |φ|²`, by the triangle inequality and the bound for the
-quadratic form of a single commutator. -/
+/-- *The quadratic form of a weighted sum of commutators $`[\varepsilon_i, \iota_j]` is bounded by
+the weights.* For coordinates in an ordered ring and any coefficients $`H_{ij}`,
+$`\left|\left\langle \sum_{ij} H_{ij} [\varepsilon_i, \iota_j] \varphi, \varphi \right\rangle\right| \le \left(\sum_{ij} |H_{ij}|\right) |\varphi|^2`,
+by the triangle inequality and the bound for the quadratic form of a single commutator. -/
 theorem abs_sum_sum_sum_smul_lie_exteriorCreation_exteriorContraction_apply_mul_le
     [LinearOrder R] [IsStrictOrderedRing R] (H : I → I → R) (φ : Finset I → R) :
     |∑ s, (∑ i, ∑ j, H i j • ⁅b.exteriorCreation i, b.exteriorContraction j⁆ φ) s * φ s| ≤
@@ -358,11 +373,12 @@ namespace TauCeti
 
 variable {R V I : Type*} [CommRing R] [AddCommGroup V] [Module R V] [Fintype I] [DecidableEq I]
 
-/-- **A frame identity for creation and contraction operators.** For families `εᵢ`, `ιⱼ` of
-operators satisfying the canonical anticommutation relation `εᵢ ιⱼ + ιⱼ εᵢ = δᵢⱼ`, such as
-`Module.Basis.exteriorCreation` and `Module.Basis.exteriorContraction`, the double sum of
-`εᵢ ιⱼ (Zᵢⱼ + Wᵢⱼ) + ιⱼ εᵢ (Zᵢⱼ - Wᵢⱼ)` is the diagonal `∑ᵢ Zᵢᵢ` plus the commutators
-`⁅εᵢ, ιⱼ⁆` applied to `Wᵢⱼ`. -/
+/-- *A frame identity for creation and contraction operators.* For families $`\varepsilon_i`,
+$`\iota_j` of operators satisfying the canonical anticommutation relation
+$`\varepsilon_i \iota_j + \iota_j \varepsilon_i = \delta_{ij}`, such as
+{name}`Module.Basis.exteriorCreation` and {name}`Module.Basis.exteriorContraction`, the double sum
+of $`\varepsilon_i \iota_j (Z_{ij} + W_{ij}) + \iota_j \varepsilon_i (Z_{ij} - W_{ij})` is the
+diagonal $`\sum_i Z_{ii}` plus the commutators $`[\varepsilon_i, \iota_j]` applied to $`W_{ij}`. -/
 theorem sum_creation_contraction_of_anticommutator (ε κ : I → Module.End R V)
     (hcar : ∀ i j, ε i * κ j + κ j * ε i = if i = j then 1 else 0) (Z W : I → I → V) :
     ∑ i, ∑ j, ε i (κ j (Z i j + W i j)) + ∑ i, ∑ j, κ j (ε i (Z i j - W i j)) =

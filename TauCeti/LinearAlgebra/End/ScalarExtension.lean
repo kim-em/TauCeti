@@ -9,43 +9,48 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of endomorphisms of a scalar extension
 
-Let `M` be a module over a commutative semiring `R`, and let `f : A →ₐ[R] B` be a morphism from
-an `R`-algebra `A` to a commutative `R`-algebra `B`. Scalar extension of `M` is compared by the
-`f`-semilinear map
+Let $`M` be a module over a commutative semiring $`R`, and let an $`R`-algebra morphism $`f` from
+$`A` to $`B` be a morphism from an $`R`-algebra $`A` to a commutative $`R`-algebra $`B`. Scalar
+extension of $`M` is compared by the $`f`-semilinear map
 
-```text
+```
 LinearMap.rTensor M f.toLinearMap : A ⊗[R] M → B ⊗[R] M.
 ```
 
-An `A`-linear endomorphism of `A ⊗[R] M` transports along this comparison to a unique
-`B`-linear endomorphism of `B ⊗[R] M`. This file constructs that transport, `mapValue`, proves
-that the transport square characterizes it, and records that it is additive and multiplicative
-in the endomorphism, and functorial in the value algebra. It also transports the two
-compatibilities needed for monoidal arguments: naturality in `M` and the tensor comparison
-`(A ⊗ M) ⊗[A] (A ⊗ N) ≃ A ⊗ (M ⊗ N)`. The scalar-endomorphism, polynomial-evaluation,
-and tensor-comparison results additionally require `A` to be commutative.
+An $`A`-linear endomorphism of $`A \otimes_{R} M` transports along this comparison to a unique
+$`B`-linear endomorphism of $`B \otimes_{R} M`. This file constructs that transport,
+{forward (full := Module.End.mapValue)}`mapValue`, proves that the transport square characterizes
+it, and records that it is additive and multiplicative in the endomorphism, and functorial in the
+value algebra. It also transports the two compatibilities needed for monoidal arguments: naturality
+in $`M` and the tensor comparison
+$`(A \otimes M) \otimes_{A} (A \otimes N) \simeq A \otimes (M \otimes N)`. The scalar-endomorphism,
+polynomial-evaluation, and tensor-comparison results additionally require $`A` to be commutative.
 
-The name follows `AlgHom.mapValue`, which transports an algebra-valued point along a
-morphism of value algebras; the two are compatible in
-`TauCeti.Comodule.rTensor_comp_endOfPoint`.
+The name follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints")}`AlgHom.mapValue`, which
+transports an algebra-valued point along a morphism of value algebras; the two are compatible in
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.PointsAction")}`TauCeti.Comodule.rTensor_comp_endOfPoint`.
 
 ## Main declarations
 
-* `TauCeti.rTensor_lcoeff_one_X_smul`: extracting the coefficient of `X` inverts multiplying
-  the comparison map `A ⊗[R] M → A[X] ⊗[R] M` by `X`.
-* `Module.End.mapValue`: the transported endomorphism.
-* `Module.End.mapValue_comp_rTensor`: the defining transport square.
-* `Module.End.eq_mapValue`: the transport square characterizes the transport.
-* `Module.End.mapValue_algebraMap`: transport preserves scalar endomorphisms.
-* `Module.End.mapValue_aeval`: polynomial evaluation commutes with transport.
-* `Module.End.mapValueRingHom`: the transport as a ring homomorphism.
-* `Module.End.mapValueGL`: the transport on general linear groups.
-* `Module.End.baseChange_comp_mapValue`: transport preserves naturality in the module.
-* `Module.End.distribBaseChange_comp_mapValue`: transport preserves the tensor
+* {forward}`TauCeti.rTensor_lcoeff_one_X_smul`: extracting the coefficient of $`X` inverts
+  multiplying the comparison map $`A \otimes_{R} M \to A[X] \otimes_{R} M` by $`X`.
+* {forward}`Module.End.mapValue`: the transported endomorphism.
+* {forward}`Module.End.mapValue_comp_rTensor`: the defining transport square.
+* {forward}`Module.End.eq_mapValue`: the transport square characterizes the transport.
+* {forward}`Module.End.mapValue_algebraMap`: transport preserves scalar endomorphisms.
+* {forward}`Module.End.mapValue_aeval`: polynomial evaluation commutes with transport.
+* {forward}`Module.End.mapValueRingHom`: the transport as a ring homomorphism.
+* {forward}`Module.End.mapValueGL`: the transport on general linear groups.
+* {forward}`Module.End.baseChange_comp_mapValue`: transport preserves naturality in the module.
+* {forward}`Module.End.distribBaseChange_comp_mapValue`: transport preserves the tensor
   comparison.
 -/
 
@@ -61,7 +66,8 @@ variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 variable [CommSemiring A] [Algebra R A] [CommSemiring B] [Algebra R B]
 
 open Polynomial in
-/-- The coefficient of `X` in `X • t`, for `t` in `A ⊗[R] M` viewed in `A[X] ⊗[R] M`, is `t`. -/
+/-- The coefficient of {name}`X` in $`X \cdot t`, for {lean}`t` in $`A \otimes_{R} M` viewed in
+$`A[X] \otimes_{R} M`, is {lean}`t`. -/
 theorem rTensor_lcoeff_one_X_smul (t : A ⊗[R] M) :
     ((lcoeff A 1).restrictScalars R).rTensor M
       ((X : A[X]) • (IsScalarTower.toAlgHom R A A[X]).toLinearMap.rTensor M t) = t := by
@@ -84,9 +90,9 @@ section Semiring
 
 variable [Semiring A] [Algebra R A]
 
-/-- Base change of an endomorphism of a scalar extension along a morphism `f : A →ₐ[R] B` of
-value algebras: the unique `B`-linear endomorphism of `B ⊗[R] M` compatible with `φ` along the
-comparison map. -/
+/-- Base change of an endomorphism of a scalar extension along a morphism {lean}`f : A →ₐ[R] B` of
+value algebras: the unique {lean}`B`-linear endomorphism of $`B \otimes_{R} M` compatible with
+{lean}`φ` along the comparison map. -/
 noncomputable def mapValue (f : A →ₐ[R] B) (φ : Module.End A (A ⊗[R] M)) :
     Module.End B (B ⊗[R] M) :=
   LinearMap.liftBaseChange B
@@ -120,7 +126,7 @@ theorem mapValue_rTensor_apply (f : A →ₐ[R] B) (φ : Module.End A (A ⊗[R] 
   LinearMap.congr_fun (mapValue_comp_rTensor f φ) z
 
 /-- The transport square characterizes base change of an endomorphism: the comparison map
-generates `B ⊗[R] M` over `B`. -/
+generates $`B \otimes_{R} M` over {lean}`B`. -/
 theorem eq_mapValue (f : A →ₐ[R] B) (φ : Module.End A (A ⊗[R] M))
     (ψ : Module.End B (B ⊗[R] M))
     (h : ψ.restrictScalars R ∘ₗ LinearMap.rTensor M f.toLinearMap =
@@ -173,7 +179,7 @@ noncomputable def mapValueRingHom (f : A →ₐ[R] B) :
   map_zero' := mapValue_zero f
   map_add' := mapValue_add f
 
-/-- The bundled base-change homomorphism acts by `mapValue`. -/
+/-- The bundled base-change homomorphism acts by {name}`mapValue`. -/
 @[simp]
 theorem mapValueRingHom_apply (f : A →ₐ[R] B) (φ : Module.End A (A ⊗[R] M)) :
     mapValueRingHom f φ = mapValue f φ := by
@@ -206,8 +212,8 @@ theorem mapValue_comp (f : A →ₐ[R] B) (g : B →ₐ[R] C) (φ : Module.End A
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.restrictScalars_apply, hrt,
     mapValue_rTensor_apply]
 
-/-- Base change preserves naturality in the module: a square over `A` transports to the
-corresponding square over `B`. -/
+/-- Base change preserves naturality in the module: a square over {lean}`A` transports to the
+corresponding square over {lean}`B`. -/
 theorem baseChange_comp_mapValue (f : A →ₐ[R] B) (u : M →ₗ[R] N)
     (φ : Module.End A (A ⊗[R] M)) (ψ : Module.End A (A ⊗[R] N))
     (h : u.baseChange A ∘ₗ φ = ψ ∘ₗ u.baseChange A) :
@@ -256,8 +262,8 @@ theorem mapValue_id (φ : Module.End A (A ⊗[R] M)) :
   refine (eq_mapValue (AlgHom.id R A) φ φ ?_).symm
   simp [LinearMap.rTensor_id]
 
-/-- Base change preserves the tensor comparison: a tensor-compatibility square over `A`
-transports to the corresponding square over `B`. -/
+/-- Base change preserves the tensor comparison: a tensor-compatibility square over {lean}`A`
+transports to the corresponding square over {lean}`B`. -/
 theorem distribBaseChange_comp_mapValue (f : A →ₐ[R] B)
     (φ : Module.End A (A ⊗[R] M)) (ψ : Module.End A (A ⊗[R] N))
     (χ : Module.End A (A ⊗[R] (M ⊗[R] N)))

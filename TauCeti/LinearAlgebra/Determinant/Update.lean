@@ -7,12 +7,15 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso true
+
 /-!
 # The determinant after replacing a basis vector
 
-Cramer's rule for a basis `a` relative to a background basis `b` gives
-`b.det a * a.coord i x = b.det (Function.update a i x)`. This pointwise form of
-`Module.Basis.det_smul_mk_coord_eq_det_update` lets us compare coordinates in bases
+Cramer's rule for a basis $`a` relative to a background basis $`b` gives
+$`\det_b(a) \cdot \operatorname{coord}_{a,i}(x) = \det_b(\operatorname{update}(a, i, x))`.
+This pointwise form of
+{name}`Module.Basis.det_smul_mk_coord_eq_det_update` lets us compare coordinates in bases
 that differ in one vector.
 -/
 
@@ -22,8 +25,8 @@ namespace Module.Basis
 
 variable {ι R M : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Cramer's rule in a background basis `b`. Replacing the `i`-th vector of `a` by `x`
-multiplies the determinant by the `i`-th coordinate of `x` in `a`. -/
+/-- Cramer's rule in a background basis {lean}`b`. Replacing the {lean}`i`-th vector of {lean}`a` by
+{lean}`x` multiplies the determinant by the {lean}`i`-th coordinate of {lean}`x` in {lean}`a`. -/
 theorem det_mul_coord_eq_det_update (b a : Basis ι R M) (i : ι) (x : M) :
     b.det a * a.coord i x = b.det (Function.update a i x) := by
   have ha : Basis.mk a.linearIndependent a.span_eq.ge = a := by

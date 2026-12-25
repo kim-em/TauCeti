@@ -11,54 +11,63 @@ public import Mathlib.RingTheory.Finiteness.Projective
 public import TauCeti.LinearAlgebra.End.Split
 import TauCeti.LinearAlgebra.Determinant.Basic
 import Mathlib.LinearAlgebra.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of endomorphisms of finite projective modules
 
-Mathlib's `LinearMap.det` is the determinant of an endomorphism of a module with a finite basis,
-and is `1` on every other module. This file defines the determinant
-`LinearMap.projectiveDet : Module.End R M →* R` of an endomorphism of a finite projective module
-`M`, that is, of a finite locally free module, which need not be free.
+Mathlib's {name}`LinearMap.det` is the determinant of an endomorphism of a module with a finite
+basis, and is $`1` on every other module. This file defines the determinant
+{forward}`LinearMap.projectiveDet`, a monoid homomorphism from {name}`Module.End` $`R` $`M` to $`R`,
+of an endomorphism of a finite projective module $`M`, that is, of a finite locally free module,
+which need not be free.
 
-Choose a free module `F` of finite rank with linear maps `π : F →ₗ[R] M` and `σ : M →ₗ[R] F` such
-that `π ∘ₗ σ = id`. Then `F` is the internal direct sum of the image `σ(M) ≅ M` and the kernel of
-`π`, and the endomorphism `σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π)` of `F` is `f` on the first summand and the
-identity on the second. Its determinant does not depend on `F`, `π` and `σ`
-(`LinearMap.projectiveDet_eq_det_of_comp_eq_id`), by the Weinstein–Aronszajn identity
-`det (1 + X ∘ₗ Y) = det (1 + Y ∘ₗ X)` for linear maps `X` and `Y` between free modules of finite
-rank (`LinearMap.det_one_add_comp_comm`). This determinant is `projectiveDet f`. Its image in a
-localization `R_𝔭`, over which `M_𝔭` is free, is the determinant of the matrix of `f_𝔭` in a basis
-(`LinearMap.projectiveDet_baseChange` and `LinearMap.projectiveDet_eq_det`), so it agrees with the
-determinant defined through local trivializations.
+Choose a free module $`F` of finite rank with linear maps $`\pi` ($`R`-linear from $`F` to $`M`) and
+$`\sigma` ($`R`-linear from $`M` to $`F`) such that $`\pi \circ \sigma = \operatorname{id}`. Then
+$`F` is the internal direct sum of the image $`\sigma(M) \cong M` and the kernel of $`\pi`, and the
+endomorphism $`\sigma \circ f \circ \pi + (1 - \sigma \circ \pi)` of $`F` is $`f` on the first
+summand and the identity on the second. Its determinant does not depend on $`F`, $`\pi` and
+$`\sigma` ({forward}`LinearMap.projectiveDet_eq_det_of_comp_eq_id`), by the Weinstein–Aronszajn
+identity $`\det(1 + X \circ Y) = \det(1 + Y \circ X)` for linear maps $`X` and $`Y` between free
+modules of finite rank ({name}`LinearMap.det_one_add_comp_comm`). This determinant is
+{forward (full := LinearMap.projectiveDet)}`projectiveDet` $`f`. Its image in a localization
+$`R_{\mathfrak{p}}`, over which $`M_{\mathfrak{p}}` is free, is the determinant of the matrix of
+$`f_{\mathfrak{p}}` in a basis ({forward}`LinearMap.projectiveDet_baseChange` and
+{forward}`LinearMap.projectiveDet_eq_det`), so it agrees with the determinant defined through local
+trivializations.
 
-The determinant is multiplicative, agrees with `LinearMap.det` on free modules, commutes with
+The determinant is multiplicative, agrees with {name}`LinearMap.det` on free modules, commutes with
 arbitrary base change, is invariant under conjugation by linear equivalences, and detects
 invertibility. It is the determinant underlying the norm of a finite locally free algebra,
-`Algebra.projectiveNorm`.
+{name (scope := "TauCeti.RingTheory.Norm.Projective")}`Algebra.projectiveNorm`.
 
 ## Main definitions
 
-* `LinearMap.projectiveDet`: the determinant of an endomorphism of a finite projective module.
+* {forward}`LinearMap.projectiveDet`: the determinant of an endomorphism of a finite projective
+  module.
 
 ## Main results
 
-* `LinearMap.projectiveDet_eq_det_of_comp_eq_id`: `projectiveDet f` is the determinant of
-  `σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π)` for every splitting `π ∘ₗ σ = id` through a free module of finite
-  rank.
-* `LinearMap.projectiveDet_comp` and `LinearMap.projectiveDet_id`: the determinant is
-  multiplicative.
-* `LinearMap.projectiveDet_eq_det`: on a free module of finite rank, `projectiveDet` is
-  `LinearMap.det`.
-* `LinearMap.projectiveDet_baseChange`: the determinant commutes with base change along any
+* {forward}`LinearMap.projectiveDet_eq_det_of_comp_eq_id`:
+  {forward (full := LinearMap.projectiveDet)}`projectiveDet` $`f` is the determinant of
+  $`\sigma \circ f \circ \pi + (1 - \sigma \circ \pi)` for every splitting
+  $`\pi \circ \sigma = \operatorname{id}` through a free module of finite rank.
+* {forward}`LinearMap.projectiveDet_comp` and {forward}`LinearMap.projectiveDet_id`: the determinant
+  is multiplicative.
+* {forward}`LinearMap.projectiveDet_eq_det`: on a free module of finite rank,
+  {forward (full := LinearMap.projectiveDet)}`projectiveDet` is {name}`LinearMap.det`.
+* {forward}`LinearMap.projectiveDet_baseChange`: the determinant commutes with base change along any
   ring homomorphism.
-* `LinearMap.projectiveDet_conj`: the determinant is invariant under conjugation by a linear
-  equivalence.
-* `LinearMap.isUnit_iff_isUnit_projectiveDet`: an endomorphism is invertible if and only if its
-  determinant is a unit.
+* {forward}`LinearMap.projectiveDet_conj`: the determinant is invariant under conjugation by a
+  linear equivalence.
+* {forward}`LinearMap.isUnit_iff_isUnit_projectiveDet`: an endomorphism is invertible if and only if
+  its determinant is a unit.
 
 ## References
 
-* O. Goldman, *Determinants in projective modules*, Nagoya Math. J. 18 (1961), 27–36.
+* O. Goldman, _Determinants in projective modules_, Nagoya Math. J. 18 (1961), 27–36.
 * The Stacks Project, Tag 0BIF (the norm of a finite locally free algebra).
 -/
 
@@ -100,20 +109,21 @@ section Projective
 
 variable [Module.Projective R M]
 
-/-- The **determinant** of an endomorphism `f` of a finite projective module `M`: for a free module
-`F` of finite rank with `π : F →ₗ[R] M` and `σ : M →ₗ[R] F` such that `π ∘ₗ σ = id`, it is the
-determinant of the endomorphism `σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π)` of `F`, which is `f` on `σ(M)` and
-the identity on `ker π`. It does not depend on the choice of `F`, `π` and `σ`
-(`projectiveDet_eq_det_of_comp_eq_id`), and it is `LinearMap.det` when `M` is free
-(`projectiveDet_eq_det`). -/
+/-- The *determinant* of an endomorphism $`f` of a finite projective module {lean}`M`: for a free
+module $`F` of finite rank with $`\pi` ($`R`-linear from $`F` to $`M`) and $`\sigma` ($`R`-linear
+from $`M` to $`F`) such that $`\pi \circ \sigma = \operatorname{id}`, it is the determinant of the
+endomorphism $`\sigma \circ f \circ \pi + (1 - \sigma \circ \pi)` of $`F`, which is $`f` on
+$`\sigma(M)` and the identity on $`\ker \pi`. It does not depend on the choice of $`F`, $`\pi` and
+$`\sigma` ({forward}`projectiveDet_eq_det_of_comp_eq_id`), and it is {name}`LinearMap.det` when
+{lean}`M` is free ({forward}`projectiveDet_eq_det`). -/
 noncomputable def projectiveDet : Module.End R M →* R :=
   have h := Module.Finite.exists_comp_eq_id_of_projective R M
   LinearMap.det.comp (splitEnd h.choose_spec.choose h.choose_spec.choose_spec.choose
     h.choose_spec.choose_spec.choose_spec.2.2)
 
-/-- The determinant `projectiveDet f` is the determinant of `σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π)`, for any
-free module `F` of finite rank with linear maps `π : F →ₗ[R] M` and `σ : M →ₗ[R] F` such that
-`π ∘ₗ σ = id`. -/
+/-- The determinant {lean}`projectiveDet f` is the determinant of
+{lean}`σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π)`, for any free module {lean}`F` of finite rank with linear maps
+{lean}`π : F →ₗ[R] M` and {lean}`σ : M →ₗ[R] F` such that {lean}`π ∘ₗ σ = id`. -/
 theorem projectiveDet_eq_det_of_comp_eq_id {F : Type*} [AddCommGroup F] [Module R F]
     [Module.Free R F] [Module.Finite R F] (π : F →ₗ[R] M) (σ : M →ₗ[R] F) (h : π ∘ₗ σ = id)
     (f : Module.End R M) :
@@ -145,13 +155,13 @@ theorem projectiveDet_comp (f g : Module.End R M) :
     projectiveDet (f ∘ₗ g) = projectiveDet f * projectiveDet g :=
   projectiveDet.map_mul f g
 
-/-- The determinant of the identity is `1`. -/
+/-- The determinant of the identity is $`1`. -/
 @[simp]
 theorem projectiveDet_id : projectiveDet (id : Module.End R M) = 1 :=
   projectiveDet.map_one
 
 /-- The determinant of an endomorphism of a finite projective module commutes with base change:
-the determinant of `f.baseChange A` is the image of the determinant of `f`. -/
+the determinant of {lean}`f.baseChange A` is the image of the determinant of {lean}`f`. -/
 @[simp]
 theorem projectiveDet_baseChange (A : Type*) [CommRing A] [Algebra R A] (f : Module.End R M) :
     projectiveDet (f.baseChange A) = algebraMap R A (projectiveDet f) := by
@@ -187,7 +197,8 @@ theorem isUnit_iff_isUnit_projectiveDet (f : Module.End R M) :
 
 end Projective
 
-/-- On a free module of finite rank, `projectiveDet` is the determinant `LinearMap.det`. -/
+/-- On a free module of finite rank, {name}`projectiveDet` is the determinant {name}`LinearMap.det`.
+-/
 @[simp]
 theorem projectiveDet_eq_det [Module.Free R M] (f : Module.End R M) :
     projectiveDet f = LinearMap.det f := by

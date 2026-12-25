@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Algebra.Exact.Split
 public import TauCeti.LinearAlgebra.ExteriorPower.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wedge product along a submodule does not depend on the section
 
-Let `F` be a finitely generated submodule of a module `M` over a domain `R`, of rank at most `p`,
-and let `s` be a section of the quotient map `M → M ⧸ F`. Through the splitting
-`F × M ⧸ F ≃ M`, `(x, y) ↦ x + s y` (`Submodule.prodEquivOfSection`), the wedge product
-`TauCeti.exteriorPower.wedgeTensor` gives a map `⋀ᵖ F ⊗ ⋀^q (M ⧸ F) → ⋀ⁿ M`, `p + q = n`,
+Let $`F` be a finitely generated submodule of a module $`M` over a domain $`R`, of rank at most
+$`p`, and let $`s` be a section of the quotient map $`M \to M / F`. Through the splitting
+$`F \times M / F \simeq M`, $`(x, y) \mapsto x + s y` ({name}`Submodule.prodEquivOfSection`), the
+wedge product {name}`TauCeti.exteriorPower.wedgeTensor` gives a map
+$`\bigwedge^p F \otimes \bigwedge^q (M / F) \to \bigwedge^n M`, $`p + q = n`,
 
-`(x₁ ∧ ⋯ ∧ x_p) ⊗ (y₁ ∧ ⋯ ∧ y_q) ↦ x₁ ∧ ⋯ ∧ x_p ∧ s y₁ ∧ ⋯ ∧ s y_q`.
+$`(x_1 \land \cdots \land x_p) \otimes (y_1 \land \cdots \land y_q) \mapsto x_1 \land \cdots \land x_p \land s y_1 \land \cdots \land s y_q`.
 
-When `⋀ⁿ M` is torsion-free, this map does not depend on `s`: two sections differ by a map into
-`F`, and moving factors by vectors of `F` does not change an exterior product that already has
-`rank F` factors in `F` (`Submodule.ιMulti_eq_of_sub_mem`).
+When $`\bigwedge^n M` is torsion-free, this map does not depend on $`s`: two sections differ by a
+map into $`F`, and moving factors by vectors of $`F` does not change an exterior product that
+already has $`\operatorname{rank} F` factors in $`F` ({name}`Submodule.ιMulti_eq_of_sub_mem`).
 
 ## Main results
 
-* `TauCeti.exteriorPower.prodEquivOfSection_wedgeTensor_eq`: the map is the same for any two
-  sections.
+* {forward}`TauCeti.exteriorPower.prodEquivOfSection_wedgeTensor_eq`: the map is the same for any
+  two sections.
 -/
 
 public section
@@ -40,9 +44,11 @@ open scoped TensorProduct
 variable {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
   (F : Submodule R M) [Module.Finite R F] {s s' : M ⧸ F →ₗ[R] M}
 
-/-- **Independence of the section**: for a finitely generated submodule `F` of rank at most `p`
-and sections `s, s'` of `M → M ⧸ F`, the maps `x ⊗ y ↦ x ∧ s y` and `x ⊗ y ↦ x ∧ s' y`,
-`⋀ᵖ F ⊗ ⋀^q (M ⧸ F) → ⋀ⁿ M`, agree when `⋀ⁿ M` is torsion-free. -/
+/-- *Independence of the section*: for a finitely generated submodule {lean}`F` of rank at most
+{lean}`p` and sections $`s, s'` of $`M \to M / F`, the maps $`x \otimes y \mapsto x \land s y` and
+$`x \otimes y \mapsto x \land s' y`, $`\bigwedge^p F \otimes \bigwedge^q (M / F) \to \bigwedge^n M`,
+agree when $`\bigwedge^n M` is torsion-free.
+-/
 theorem prodEquivOfSection_wedgeTensor_eq (hs : F.mkQ ∘ₗ s = LinearMap.id)
     (hs' : F.mkQ ∘ₗ s' = LinearMap.id) {p q n : ℕ} [Module.IsTorsionFree R (⋀[R]^n M)]
     (hp : Module.finrank R F ≤ p) (hpq : p + q = n) (t : ⋀[R]^p F ⊗[R] ⋀[R]^q (M ⧸ F)) :

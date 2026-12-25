@@ -66797,3 +66797,987 @@ TauCeti/RepresentationTheory/Homological/GroupCohomology/CyclicAutomorphism.lean
 TauCeti/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.lean: {'math': 220, 'name': 21, 'todo': 28, 'forward': 31, 'lean': 78, 'tactic': 4} tables=0 remaining=14 todo=28 long=0
 TauCeti/RepresentationTheory/Homological/GroupCohomology/Tame/Relation.lean: {'math': 66, 'todo': 10, 'forward': 4, 'forward_lean': 1, 'lean': 20} tables=0 remaining=7 todo=10 long=0
 TauCeti/RepresentationTheory/Homological/GroupHomology/ChangeOfGroups.lean: {'todo': 6, 'math': 34, 'name': 14, 'forward': 9, 'lean': 13} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/DimensionShift.lean: {'math': 12, 'todo': 2, 'name': 5, 'forward': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/DirectSums.lean: {'math': 6, 'todo': 5, 'forward': 3, 'lean': 7, 'name': 5} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Coinflation.lean: {'math': 47, 'todo': 4, 'name': 5, 'forward': 5, 'lean': 10} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Conjugation.lean: {'math': 37, 'todo': 12, 'forward': 5, 'name': 2, 'lean': 28} tables=0 remaining=9 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/GroupCohomology/SurfaceGroup/CupPairing.lean: {'math': 104, 'forward_lean': 1, 'todo': 26, 'name': 5, 'forward': 17, 'lean': 41} tables=0 remaining=11 todo=26 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/ConfigurationComplex.lean: {'math': 95, 'todo': 29, 'forward_lean': 2, 'forward': 19, 'name': 3, 'attr': 1, 'lean': 61} tables=0 remaining=24 todo=29 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Finiteness.lean: {'math': 16, 'todo': 1, 'name': 1, 'forward': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Induced/Tensor.lean: {'math': 20, 'todo': 5, 'name': 1, 'forward': 4, 'lean': 5} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Induced/Basic.lean: {'todo': 11, 'math': 10, 'name': 2, 'forward': 4, 'lean': 1} tables=0 remaining=3 todo=11 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/DirectedUnion.lean: {'math': 35, 'todo': 12, 'forward': 11, 'name': 4, 'lean': 14} tables=0 remaining=10 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Flat.lean: {'math': 41, 'todo': 4, 'name': 3, 'module': 1, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/ExteriorSquare.lean: {'math': 31, 'todo': 15, 'forward': 7, 'name': 1, 'lean': 15} tables=0 remaining=4 todo=15 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Functoriality.lean: {'todo': 13, 'math': 35, 'name': 3, 'forward': 15, 'lean': 28} tables=0 remaining=8 todo=13 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/InnerConjugation.lean: {'math': 5, 'todo': 1, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/HomologicalCommutator.lean: {'math': 68, 'todo': 12, 'forward': 7, 'lean': 20} tables=0 remaining=2 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Hyperhomology.lean: {'math': 57, 'todo': 14, 'forward': 14, 'lean': 17} tables=0 remaining=2 todo=14 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.lean: {'math': 57, 'name': 12, 'todo': 8, 'forward': 8, 'lean': 32, 'tactic': 3} tables=0 remaining=4 todo=8 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/InfiniteCyclic.lean: {'math': 68, 'forward': 14, 'todo': 12, 'name': 5, 'module-unchecked': 1, 'module': 2, 'lean': 10} tables=0 remaining=6 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/FrameComplex.lean: {'math': 58, 'todo': 6, 'name': 1, 'module': 1, 'forward': 7, 'lean': 8} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/LocallyFinite.lean: {'math': 21, 'name': 1, 'forward': 6, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Naturality.lean: {'math': 3, 'name': 6, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/LongExactSequence.lean: {'name': 1, 'math': 15, 'todo': 8, 'forward': 3, 'lean': 12} tables=0 remaining=6 todo=8 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/LeftInhomogeneousChains.lean: {'math': 35, 'todo': 16, 'forward': 8, 'name': 3, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=8 todo=16 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Orbits.lean: {'math': 12, 'todo': 1, 'name': 4, 'lean': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Resolution.lean: {'math': 12, 'todo': 4, 'forward': 2, 'name': 3, 'lean': 7} tables=0 remaining=0 todo=4 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Permutation.lean: {'math': 53, 'todo': 2, 'name': 4, 'forward': 8, 'forward_lean': 1, 'lean': 14} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/LowDegree.lean: {'module': 1, 'math': 52, 'forward': 10, 'todo': 12, 'lean': 10, 'name': 1} tables=0 remaining=1 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Shapiro.lean: {'math': 35, 'todo': 5, 'name': 4, 'forward': 6, 'lean': 12} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Relative.lean: {'todo': 27, 'math': 28, 'forward': 18, 'lean': 13, 'name': 5} tables=0 remaining=7 todo=27 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/RelativeBarH1.lean: {'todo': 23, 'math': 52, 'forward': 4, 'lean': 14} tables=0 remaining=4 todo=23 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Stability/RelativeHomology.lean: {'math': 13, 'todo': 13, 'name': 3, 'lean': 3, 'forward': 4} tables=0 remaining=3 todo=13 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Transfer/Abelianization.lean: {'math': 28, 'name': 5, 'todo': 3, 'forward': 3, 'lean': 11} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Transfer/Hall.lean: {'forward': 1, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Stability/FrameSpectralSequence.lean: {'math': 48, 'name': 6, 'todo': 5, 'forward': 8} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/ReducedSchurMultiplier.lean: {'math': 106, 'todo': 15, 'name': 3, 'forward': 12, 'lean': 24} tables=0 remaining=10 todo=15 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Transfer/Delta.lean: {'math': 15, 'todo': 2, 'forward': 2, 'lean': 9} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Transfer/Basic.lean: {'math': 22, 'todo': 9, 'name': 3, 'forward': 9, 'lean': 9} tables=0 remaining=0 todo=9 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Transfer/Naturality.lean: {'math': 12, 'todo': 1, 'forward': 1, 'lean': 6, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Transfer/Trans.lean: {'math': 12, 'todo': 1, 'forward': 1, 'lean': 7, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Stability/Degree.lean: {'todo': 15, 'name': 5, 'math': 65, 'forward': 11, 'lean': 7} tables=0 remaining=0 todo=15 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Augmentation.lean: {'math': 16, 'module': 1, 'forward': 3, 'todo': 3, 'lean': 5} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Connecting/GroupCohomology.lean: {'forward': 6, 'lean': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/Resolution.lean: {'forward': 17, 'name': 13, 'todo': 7, 'math': 30, 'lean': 22} tables=0 remaining=7 todo=7 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Corestriction/Naturality.lean: {'math': 2, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Connecting/LowDegree.lean: {'math': 9, 'name': 1, 'module': 1, 'forward': 1, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Bockstein.lean: {'math': 39, 'name': 1, 'module': 1, 'forward': 4, 'todo': 2, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Character.lean: {'math': 29, 'todo': 6, 'lean': 4, 'forward': 6, 'name': 3} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Corestriction/ConnectingMap.lean: {'math': 14, 'forward': 5, 'lean': 6, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/GroupHomology/Stability/CoefficientSystem.lean: {'todo': 38, 'math': 100, 'forward': 33, 'name': 6, 'forward_lean': 3, 'lean': 16} tables=0 remaining=8 todo=38 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Connecting/GroupHomology.lean: {'math': 34, 'todo': 13, 'name': 5, 'forward': 8, 'lean': 3} tables=0 remaining=4 todo=13 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Associativity.lean: {'math': 15, 'forward': 5, 'todo': 2, 'lean': 13, 'name': 3} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/ChangeOfGroup.lean: {'todo': 11, 'math': 38, 'forward': 16, 'name': 4, 'lean': 25} tables=0 remaining=3 todo=11 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Coinduced.lean: {'math': 54, 'todo': 24, 'forward': 9, 'lean': 28, 'name': 8} tables=0 remaining=3 todo=24 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Automorphism.lean: {'math': 125, 'name': 3, 'module': 1, 'forward': 15, 'todo': 1, 'lean': 28} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/OneCocycles.lean: {'forward': 1, 'math': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/ChangeOfGroup.lean: {'todo': 1, 'math': 14, 'name': 1, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Corestriction.lean: {'math': 11, 'forward': 1, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/GradedComm.lean: {'math': 33, 'forward': 7, 'todo': 2, 'name': 2, 'lean': 11} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/ModTwo.lean: {'math': 27, 'todo': 7, 'name': 1, 'forward': 2, 'lean': 3} tables=0 remaining=5 todo=7 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/DegreeZero.lean: {'math': 40, 'todo': 2, 'forward': 8, 'lean': 7, 'name': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Functoriality.lean: {'math': 42, 'todo': 2, 'name': 4, 'forward': 4, 'lean': 24} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Periodicity.lean: {'math': 44, 'name': 6, 'forward': 4, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/CharacterCarry.lean: {'math': 34, 'todo': 10, 'name': 4, 'forward': 5, 'lean': 14} tables=0 remaining=4 todo=10 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Character.lean: {'math': 67, 'name': 2, 'todo': 11, 'forward': 7, 'lean': 2} tables=0 remaining=5 todo=11 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Restriction/Basic.lean: {'forward': 1, 'math': 1, 'name': 3, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Restriction/AllDegrees.lean: {'math': 7, 'forward': 1, 'todo': 1, 'lean': 7, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Cyclic.lean: {'math': 56, 'todo': 13, 'name': 2, 'forward': 4, 'lean': 16} tables=0 remaining=6 todo=13 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Restriction/NegativeZero.lean: {'name': 4, 'todo': 1, 'tactic': 1, 'math': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Restriction/PositiveZero.lean: {'todo': 1, 'math': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Delta.lean: {'math': 60, 'name': 8, 'forward': 8, 'todo': 2, 'lean': 51} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/TrivialInt.lean: {'math': 2, 'todo': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Unit.lean: {'math': 6, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/ZeroLeft.lean: {'math': 5, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/RingCoefficients.lean: {'math': 27, 'name': 9, 'module': 1, 'forward': 12, 'todo': 3, 'lean': 11} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/Product.lean: {'math': 60, 'todo': 11, 'forward': 19, 'name': 14, 'lean': 30, 'forward_lean': 1, 'tactic': 1} tables=0 remaining=8 todo=11 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/DirectedUnion.lean: {'math': 19, 'todo': 7, 'forward': 4, 'name': 1, 'lean': 3} tables=0 remaining=5 todo=7 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/FiniteGeneration.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/TateTheorem.lean: {'math': 68, 'forward': 4, 'name': 3, 'lean': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Finite.lean: {'forward': 3, 'todo': 2, 'math': 16, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/DimensionShift.lean: {'math': 17, 'todo': 10, 'forward': 4, 'name': 3, 'lean': 21} tables=0 remaining=5 todo=10 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/TateNakayama.lean: {'math': 94, 'forward': 4, 'todo': 5, 'name': 10, 'lean': 24} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/CyclicTrivial.lean: {'math': 61, 'name': 11, 'forward': 7, 'todo': 3, 'module': 1, 'lean': 34} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Inflation.lean: {'math': 4, 'forward': 4, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Linear.lean: {'math': 9, 'todo': 2, 'forward': 2, 'name': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/HomologySequence.lean: {'math': 45, 'forward': 9, 'name': 2, 'lean': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Filtration.lean: {'math': 70, 'todo': 35, 'forward': 4, 'lean': 27, 'name': 1} tables=0 remaining=32 todo=35 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/IsoCriterion.lean: {'math': 38, 'forward': 4, 'todo': 7, 'name': 1, 'lean': 21} tables=0 remaining=2 todo=7 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/NegativeCorestriction.lean: {'math': 22, 'forward': 6, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Lattice.lean: {'math': 40, 'module-unchecked': 1, 'name': 3, 'forward': 1, 'lean': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Permutation/Augmentation.lean: {'math': 8, 'todo': 3, 'name': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Functoriality.lean: {'todo': 14, 'math': 56, 'module': 1, 'name': 31, 'forward': 27, 'lean': 49} tables=0 remaining=9 todo=14 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/LowDegree.lean: {'math': 59, 'todo': 12, 'name': 6, 'forward': 9, 'lean': 7} tables=0 remaining=9 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean: {'math': 79, 'todo': 13, 'module': 1, 'name': 6, 'forward': 18, 'attr': 1, 'lean': 21} tables=0 remaining=6 todo=13 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Permutation/Lattice.lean: {'math': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Cup/ZModCoefficients.lean: {'math': 157, 'name': 6, 'forward': 21, 'todo': 18, 'lean': 26} tables=0 remaining=17 todo=18 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/NakayamaRim.lean: {'math': 63, 'name': 7, 'forward': 4, 'todo': 1, 'lean': 18} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Negation.lean: {'math': 73, 'forward_lean': 1, 'todo': 5, 'name': 7, 'forward': 10, 'lean': 18} tables=0 remaining=1 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Permutation/Basic.lean: {'math': 50, 'todo': 7, 'forward': 11, 'lean': 3} tables=0 remaining=1 todo=7 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Pi.lean: {'math': 34, 'todo': 15, 'forward': 7, 'name': 6, 'lean': 4} tables=0 remaining=5 todo=15 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/PrimaryComponent.lean: {'math': 27, 'todo': 8, 'forward': 8, 'name': 4, 'lean': 15} tables=0 remaining=0 todo=8 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Periodic.lean: {'math': 77, 'todo': 12, 'module': 1, 'name': 30, 'forward': 29, 'lean': 43} tables=0 remaining=6 todo=12 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Projective/Basic.lean: {'math': 100, 'todo': 28, 'name': 5, 'forward': 10, 'lean': 30} tables=0 remaining=8 todo=28 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/Boundary.lean: {'math': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/Trans.lean: {'math': 7, 'name': 6, 'forward': 3, 'lean': 17} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/AllDegrees.lean: {'math': 6, 'forward': 4, 'todo': 2, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/Abelianization.lean: {'math': 21, 'todo': 13, 'name': 3, 'forward': 3, 'lean': 8} tables=0 remaining=2 todo=13 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Shapiro.lean: {'math': 16, 'todo': 6, 'name': 2, 'forward': 4, 'lean': 14} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Projective/Kernel.lean: {'math': 28, 'name': 2, 'todo': 1, 'forward': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/SplittingModule.lean: {'math': 46, 'name': 4, 'forward': 2, 'todo': 1, 'lean': 11} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/RelationModule.lean: {'math': 23, 'todo': 14, 'forward': 3, 'lean': 12, 'name': 1} tables=0 remaining=1 todo=14 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/Delta.lean: {'math': 17, 'todo': 11, 'forward': 4, 'name': 5, 'lean': 13} tables=0 remaining=3 todo=11 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/TransferQuotient.lean: {'math': 37, 'todo': 5, 'forward': 9, 'name': 10, 'lean': 13} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/Positive.lean: {'module': 1, 'math': 16, 'name': 7, 'todo': 15, 'forward': 7, 'lean': 17} tables=0 remaining=6 todo=15 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/Restriction/Basic.lean: {'math': 68, 'todo': 9, 'module': 3, 'name': 6, 'forward': 22, 'lean': 18} tables=0 remaining=3 todo=9 long=0
+TauCeti/RepresentationTheory/Induction/Artin/Corollary.lean: {'math': 5, 'todo': 1, 'forward': 3, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Homological/TateCohomology/TrivialityCriterion.lean: {'math': 33, 'forward': 4, 'todo': 6, 'name': 1, 'lean': 26} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/Induction/Artin/Spanning.lean: {'math': 14, 'forward': 4, 'name': 4, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Artin/PermutationIdentity.lean: {'math': 16, 'todo': 4, 'name': 5, 'forward_lean': 1, 'forward': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/AlmostConjugate.lean: {'math': 28, 'name': 4, 'todo': 3, 'forward': 7, 'lean': 25} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Artin/Basic.lean: {'math': 16, 'todo': 1, 'forward_lean': 1, 'module': 2, 'name': 5, 'forward': 6, 'lean': 12} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Artin/Modular.lean: {'math': 22, 'name': 1, 'forward': 3, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/BaseChange.lean: {'name': 2, 'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Artin/HigmanProjective/ModuleProjective.lean: {'math': 39, 'todo': 6, 'name': 4, 'forward': 1, 'lean': 11} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/ImageAlgebra.lean: {'math': 84, 'todo': 6, 'name': 5, 'module': 1, 'forward': 11, 'lean': 5} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/Induction/Artin/HigmanProjective.lean: {'math': 45, 'name': 6, 'todo': 9, 'forward_lean': 2, 'forward': 2, 'lean': 24} tables=0 remaining=8 todo=9 long=0
+TauCeti/RepresentationTheory/Induction/Brauer/Characterization.lean: {'math': 8, 'forward': 2, 'name': 2, 'module': 2, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/BalancedExtension.lean: {'todo': 18, 'math': 23, 'forward': 1, 'lean': 35, 'name': 12} tables=0 remaining=18 todo=18 long=0
+TauCeti/RepresentationTheory/Induction/Brauer/Induction.lean: {'math': 8, 'todo': 3, 'name': 2, 'module': 1, 'forward': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Brauer/FieldOfDefinition.lean: {'name': 5, 'math': 9, 'forward': 3, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/CharTwist.lean: {'todo': 9, 'math': 10, 'name': 6, 'forward': 4, 'module': 1, 'tactic': 3, 'lean': 4} tables=0 remaining=4 todo=9 long=1
+TauCeti/RepresentationTheory/Induction/Character.lean: {'forward': 9, 'name': 11, 'lean': 24, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Brauer/DegreeZero.lean: {'todo': 4, 'math': 18, 'forward': 7, 'lean': 5, 'name': 6} tables=0 remaining=3 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Alternating/Classification.lean: {'math': 9, 'forward': 1, 'todo': 1, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Alternating/Basic.lean: {'todo': 7, 'name': 8, 'module': 2, 'math': 13, 'forward_lean': 2, 'forward': 2} tables=0 remaining=2 todo=7 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Alternating/FixedConstituents.lean: {'todo': 1, 'math': 8, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Alternating/Restriction.lean: {'math': 8, 'lean': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Alternating/Standard.lean: {'todo': 2, 'math': 11, 'name': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/CharacterPackets.lean: {'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Alternating/SymmetricFour.lean: {'math': 9, 'name': 6, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Brauer/PSection.lean: {'math': 64, 'name': 3, 'todo': 4, 'forward': 7, 'lean': 25} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Classes.lean: {'math': 15, 'name': 5, 'todo': 3, 'module': 1, 'forward': 4, 'lean': 14} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Basic.lean: {'math': 11, 'todo': 2, 'name': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/ClassFunction.lean: {'math': 48, 'todo': 22, 'forward': 31, 'module-unchecked': 4, 'name': 11, 'lean': 65} tables=0 remaining=14 todo=22 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Decomposition.lean: {'math': 21, 'todo': 3, 'module': 3, 'name': 2, 'forward': 2, 'lean': 16} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Equivalence.lean: {'math': 13, 'todo': 1, 'forward_lean': 1, 'forward': 6, 'lean': 20, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Correspondence.lean: {'math': 48, 'name': 5, 'forward': 5, 'todo': 3, 'lean': 41} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Basic.lean: {'math': 57, 'todo': 5, 'forward': 25, 'name': 20, 'module': 2, 'module-unchecked': 2, 'forward_lean': 1, 'lean': 58, 'tactic': 4} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/DegreeRatio.lean: {'math': 61, 'todo': 2, 'name': 5, 'forward': 3, 'lean': 15} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Basic.lean: {'todo': 58, 'forward': 66, 'math': 72, 'name': 30, 'module-unchecked': 1, 'tactic': 3, 'lean': 85} tables=0 remaining=16 todo=58 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Dimension.lean: {'math': 80, 'todo': 7, 'module-unchecked': 1, 'forward': 6, 'lean': 14, 'name': 6} tables=0 remaining=4 todo=7 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Cyclic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Endomorphism.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Gauge.lean: {'math': 1, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Commutant.lean: {'todo': 1, 'math': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Conjugacy.lean: {'todo': 1, 'lean': 2, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Functor.lean: {'math': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/CrossedProduct.lean: {'todo': 3, 'forward': 1, 'lean': 2, 'math': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/FiniteDimensional.lean: {'math': 2, 'name': 1, 'todo': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Module.lean: {'math': 7, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/FullFaithful.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Multiplicity.lean: {'math': 7, 'todo': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Evaluation.lean: {'todo': 1, 'math': 10, 'name': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Naturality.lean: {'math': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Reconstruction/Section.lean: {'name': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/NonabelianH1.lean: {'math': 6, 'todo': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Splitting.lean: {'forward': 1, 'todo': 1, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Restriction.lean: {'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/OuterAction.lean: {'math': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Section.lean: {'math': 4, 'lean': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Unit/Basic.lean: {'math': 3, 'forward': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Reconstruction/Basic.lean: {'name': 2, 'todo': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Extension/Unit/Module.lean: {'math': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/FullInertia.lean: {'math': 19, 'forward': 1, 'lean': 10, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Injectivity.lean: {'math': 17, 'name': 1, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Obstruction/Naturality.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/LiesOver.lean: {'math': 11, 'name': 2, 'todo': 1, 'forward': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/ProjectiveExtension.lean: {'lean': 2, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/PrimeIndex.lean: {'todo': 1, 'lean': 6, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Coinvariants.lean: {'todo': 1, 'forward_lean': 1, 'name': 3, 'math': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/PGL.lean: {'math': 31, 'todo': 1, 'forward': 6, 'lean': 12, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Orbit/Basic.lean: {'math': 35, 'name': 10, 'todo': 4, 'module': 5, 'forward_lean': 1, 'forward': 9, 'module-unchecked': 2, 'lean': 29} tables=0 remaining=3 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Orbit/Index.lean: {'math': 29, 'todo': 3, 'forward': 20, 'module': 2, 'name': 7, 'module-unchecked': 1, 'lean': 29} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Surjectivity.lean: {'math': 24, 'module': 2, 'todo': 2, 'forward': 1, 'name': 3, 'lean': 23} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Cyclotomic/Basic.lean: {'math': 10, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Obstruction/Basic.lean: {'math': 44, 'todo': 9, 'name': 5, 'forward': 15, 'lean': 30} tables=0 remaining=9 todo=9 long=0
+TauCeti/RepresentationTheory/Induction/CoindProjection.lean: {'todo': 31, 'math': 47, 'module-unchecked': 1, 'name': 43, 'forward': 17, 'attr': 1, 'tactic': 1, 'lean': 10} tables=0 remaining=23 todo=31 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/ProjectiveCorrespondence.lean: {'math': 95, 'name': 5, 'todo': 11, 'forward': 8, 'lean': 36} tables=0 remaining=11 todo=11 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/Multiplicity.lean: {'math': 81, 'module': 5, 'todo': 14, 'forward_lean': 2, 'name': 13, 'forward': 21, 'module-unchecked': 2, 'lean': 49, 'tactic': 1} tables=0 remaining=9 todo=14 long=0
+TauCeti/RepresentationTheory/Induction/Determinant/Range.lean: {'todo': 11, 'math': 6, 'name': 2, 'forward': 2, 'lean': 5} tables=0 remaining=7 todo=11 long=0
+TauCeti/RepresentationTheory/Induction/Determinant/Basic.lean: {'math': 30, 'todo': 10, 'name': 7, 'forward': 3, 'lean': 5} tables=0 remaining=5 todo=10 long=0
+TauCeti/RepresentationTheory/Induction/Clifford/TensorFactorization.lean: {'math': 97, 'name': 4, 'forward': 14, 'todo': 4, 'module-unchecked': 1, 'lean': 43} tables=0 remaining=3 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/Cyclotomic/SplittingField.lean: {'math': 28, 'forward': 1, 'todo': 1, 'name': 5, 'forward_lean': 1, 'lean': 22} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Cyclotomic/Completion.lean: {'math': 36, 'todo': 1, 'forward_lean': 1, 'name': 2, 'forward': 2, 'lean': 9} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/DimensionShift.lean: {'math': 6, 'todo': 21, 'forward': 22, 'name': 1, 'lean': 16} tables=0 remaining=4 todo=21 long=0
+TauCeti/RepresentationTheory/Induction/Eigenvector.lean: {'math': 49, 'todo': 23, 'forward': 7, 'lean': 33, 'forward_lean': 1, 'name': 1} tables=0 remaining=18 todo=23 long=0
+TauCeti/RepresentationTheory/Induction/DoubleCosetPairing.lean: {'math': 79, 'todo': 14, 'forward': 11, 'name': 6, 'lean': 66} tables=0 remaining=6 todo=14 long=0
+TauCeti/RepresentationTheory/Induction/ExceptionalCharacter.lean: {'math': 86, 'name': 9, 'todo': 10, 'forward': 19, 'lean': 17} tables=0 remaining=8 todo=10 long=0
+TauCeti/RepresentationTheory/Induction/Conjugate.lean: {'math': 67, 'todo': 86, 'forward': 47, 'module': 2, 'name': 76, 'module-unchecked': 1, 'lean': 62, 'attr': 2, 'forward_lean': 3, 'tactic': 2} tables=0 remaining=58 todo=86 long=0
+TauCeti/RepresentationTheory/Induction/FiniteDimensional/Adjunction.lean: {'name': 10, 'forward': 4, 'todo': 5, 'lean': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/Induction/FiniteDimensional/Projection.lean: {'math': 5, 'name': 10, 'module': 1, 'todo': 8, 'forward': 3, 'lean': 2} tables=0 remaining=6 todo=8 long=0
+TauCeti/RepresentationTheory/Induction/FiniteDimensional/Unit.lean: {'math': 10, 'todo': 3, 'name': 11, 'module-unchecked': 1, 'forward': 5, 'lean': 4} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/FiniteDimensional/LeftCoset.lean: {'math': 17, 'todo': 7, 'name': 8, 'forward': 1, 'lean': 9} tables=0 remaining=5 todo=7 long=0
+TauCeti/RepresentationTheory/Induction/IndexTwo.lean: {'math': 21, 'name': 3, 'forward': 5, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/IndHom.lean: {'todo': 11, 'math': 18, 'forward': 6, 'name': 14, 'module': 1, 'lean': 3} tables=0 remaining=2 todo=11 long=0
+TauCeti/RepresentationTheory/Induction/FrobeniusReciprocity.lean: {'math': 18, 'todo': 1, 'name': 19, 'forward': 11, 'forward_lean': 2, 'lean': 23} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/FiniteDimensional/Imprimitivity.lean: {'math': 45, 'todo': 3, 'forward': 3, 'lean': 18} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/LinearCharacter.lean: {'math': 8, 'name': 3, 'todo': 5, 'forward': 2, 'lean': 5} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Biproduct.lean: {'math': 5, 'name': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/InnerConjugation.lean: {'todo': 29, 'math': 36, 'forward': 5, 'module': 1, 'name': 9, 'tactic': 3, 'attr': 1, 'lean': 23} tables=0 remaining=21 todo=29 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Endomorphism.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/LiesOver.lean: {'todo': 2, 'math': 17, 'name': 3, 'forward': 9, 'lean': 22} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Inertia.lean: {'math': 33, 'todo': 22, 'name': 10, 'forward': 16, 'lean': 31} tables=0 remaining=21 todo=22 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Hom.lean: {'math': 1, 'todo': 2, 'name': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/FiniteDimensional/Basic.lean: {'todo': 15, 'forward': 15, 'name': 36, 'module': 3, 'forward_lean': 1, 'math': 5, 'module-unchecked': 2, 'lean': 26, 'tactic': 7, 'attr': 2} tables=0 remaining=11 todo=15 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/IdentityComponent.lean: {'math': 6, 'name': 2, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Naturality.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Quaternion/Real.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Dihedral.lean: {'forward_lean': 2, 'math': 29, 'name': 11, 'todo': 4, 'forward': 6, 'module': 1, 'lean': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Quaternion/Basic.lean: {'todo': 3, 'forward_lean': 1, 'name': 2, 'lean': 1, 'math': 5, 'forward': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Ideal.lean: {'math': 72, 'todo': 4, 'forward': 28, 'name': 10, 'module-unchecked': 2, 'lean': 29} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Reducible.lean: {'name': 6, 'math': 8, 'todo': 2, 'module-unchecked': 1, 'module': 1, 'forward': 3, 'lean': 7} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Decomposition.lean: {'math': 37, 'todo': 39, 'name': 13, 'forward': 20, 'lean': 28} tables=0 remaining=22 todo=39 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Representative.lean: {'math': 11, 'todo': 1, 'forward': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Irreducible.lean: {'math': 20, 'name': 8, 'todo': 11, 'forward': 16, 'tactic': 1, 'lean': 7} tables=0 remaining=6 todo=11 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Split.lean: {'todo': 5, 'forward': 3, 'lean': 6, 'name': 1, 'math': 2} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/LinearCharacter.lean: {'math': 41, 'todo': 15, 'name': 5, 'forward': 5, 'module-unchecked': 1, 'lean': 14, 'tactic': 2} tables=0 remaining=12 todo=15 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Intertwining.lean: {'math': 48, 'todo': 18, 'forward': 14, 'name': 10, 'lean': 20} tables=0 remaining=11 todo=18 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Sufficient.lean: {'math': 9, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Topology.lean: {'math': 11, 'todo': 5, 'forward': 2, 'lean': 4} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Supplement.lean: {'math': 24, 'todo': 1, 'forward': 1, 'name': 1, 'lean': 14} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/NormalPairing.lean: {'math': 3, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/SymmetricThree/Restriction.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Basic.lean: {'math': 54, 'todo': 61, 'forward': 27, 'name': 28, 'module-unchecked': 1, 'lean': 54, 'tactic': 1} tables=0 remaining=48 todo=61 long=0
+TauCeti/RepresentationTheory/Induction/QuotientCharacters.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/Monomial.lean: {'math': 38, 'todo': 3, 'name': 6, 'forward': 2, 'lean': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/SymmetricThree/Basic.lean: {'math': 48, 'name': 10, 'todo': 9, 'lean': 5, 'module': 1, 'forward': 7} tables=0 remaining=5 todo=9 long=0
+TauCeti/RepresentationTheory/Induction/PointStabilizer.lean: {'math': 41, 'forward_lean': 2, 'name': 5, 'todo': 3, 'forward': 10, 'module': 2, 'lean': 15, 'tactic': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/Restriction.lean: {'name': 22, 'math': 20, 'forward': 6, 'todo': 8, 'attr': 1, 'lean': 15} tables=0 remaining=6 todo=8 long=0
+TauCeti/RepresentationTheory/Induction/ShintaniDescent.lean: {'math': 54, 'todo': 8, 'name': 4, 'forward': 1, 'module': 1, 'link': 2, 'lean': 18} tables=0 remaining=5 todo=8 long=0
+TauCeti/RepresentationTheory/Induction/Mackey/Subgroup.lean: {'math': 71, 'todo': 58, 'forward': 33, 'name': 18, 'module': 3, 'link': 2, 'lean': 72} tables=0 remaining=54 todo=58 long=0
+TauCeti/RepresentationTheory/Induction/PElementary.lean: {'math': 69, 'todo': 2, 'forward': 20, 'lean': 84, 'name': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Induction/Permutation.lean: {'math': 62, 'todo': 36, 'module': 1, 'forward': 14, 'name': 22, 'lean': 43, 'forward_lean': 2} tables=0 remaining=31 todo=36 long=0
+TauCeti/RepresentationTheory/Induction/Projection.lean: {'todo': 34, 'math': 50, 'name': 33, 'forward': 18, 'module-unchecked': 1, 'forward_lean': 2, 'tactic': 11, 'lean': 12} tables=0 remaining=22 todo=34 long=0
+TauCeti/RepresentationTheory/Induction/Spanning.lean: {'math': 56, 'forward': 21, 'name': 22, 'todo': 6, 'module-unchecked': 5, 'module': 1, 'lean': 45, 'forward_lean': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/RepresentationTheory/Induction/Transitivity.lean: {'name': 41, 'todo': 41, 'math': 34, 'forward': 23, 'attr': 10, 'tactic': 8, 'lean': 29} tables=0 remaining=32 todo=41 long=0
+TauCeti/RepresentationTheory/Induction/Primitive.lean: {'math': 157, 'todo': 13, 'name': 6, 'forward': 25, 'lean': 73} tables=0 remaining=10 todo=13 long=0
+TauCeti/RepresentationTheory/Intertwining/ProjectedPairing.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining/Adic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining/DirectSum.lean: {'math': 10, 'todo': 3, 'forward': 5, 'name': 7, 'lean': 20} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Induction/VirtualCharacter.lean: {'math': 5, 'name': 6, 'forward': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/IntegralGenerator.lean: {'math': 24, 'forward': 2, 'lean': 23} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining/Cancellation.lean: {'math': 26, 'forward': 2, 'name': 2, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining/Semilinear.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining/ScaledProduct.lean: {'todo': 2, 'lean': 7, 'math': 4} tables=0 remaining=3 todo=2 long=0
+TauCeti/RepresentationTheory/Intertwining/Center.lean: {'math': 63, 'forward': 8, 'todo': 1, 'lean': 15} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Induction/TwistedRoot.lean: {'math': 34, 'todo': 15, 'forward_lean': 2, 'forward': 2, 'name': 4, 'link': 2, 'lean': 18} tables=0 remaining=14 todo=15 long=0
+TauCeti/RepresentationTheory/Intertwining/Span.lean: {'forward': 2, 'math': 2, 'name': 1, 'lean': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Intertwining/Trace.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining/SymmetricProjection.lean: {'math': 4, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Induction/TrivialIntersection.lean: {'math': 58, 'name': 9, 'todo': 9, 'forward': 9, 'lean': 15} tables=0 remaining=6 todo=9 long=0
+TauCeti/RepresentationTheory/Inflation.lean: {'todo': 15, 'math': 51, 'forward': 7, 'lean': 28, 'tactic': 12, 'name': 10} tables=0 remaining=14 todo=15 long=0
+TauCeti/RepresentationTheory/Intertwining/Tprod.lean: {'math': 37, 'name': 2, 'todo': 7, 'forward': 4, 'lean': 5} tables=0 remaining=4 todo=7 long=0
+TauCeti/RepresentationTheory/Intertwining/Splitting.lean: {'math': 30, 'todo': 10, 'name': 1, 'forward': 2, 'lean': 11} tables=0 remaining=6 todo=10 long=0
+TauCeti/RepresentationTheory/Intertwining/Translate.lean: {'math': 10, 'todo': 6, 'forward': 1, 'link': 1, 'lean': 9} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/Intertwining/Transport.lean: {'math': 13, 'todo': 2, 'name': 4, 'forward': 2, 'lean': 8} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Intertwining/Subgroup.lean: {'math': 40, 'todo': 3, 'forward': 3, 'lean': 12, 'name': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/InvariantForm/BaseChange.lean: {'math': 2, 'name': 4, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/InvariantForm/InnerProduct.lean: {'name': 1, 'forward': 6, 'lean': 5, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Intertwining.lean: {'name': 11, 'math': 47, 'todo': 32, 'forward': 39, 'lean': 62} tables=0 remaining=20 todo=32 long=0
+TauCeti/RepresentationTheory/Induction/TrivialSubgroup.lean: {'math': 54, 'todo': 54, 'forward': 35, 'name': 11, 'lean': 71} tables=0 remaining=15 todo=54 long=0
+TauCeti/RepresentationTheory/InversePullback.lean: {'math': 3, 'todo': 1, 'name': 1, 'forward': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/InvariantForm/SumOfConjugates.lean: {'todo': 5, 'math': 10, 'forward': 8, 'name': 3, 'lean': 6} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/InvariantForm/Hermitian.lean: {'todo': 10, 'math': 25, 'name': 11, 'module-unchecked': 2, 'lean': 22, 'forward': 10} tables=0 remaining=7 todo=10 long=0
+TauCeti/RepresentationTheory/InvariantForm/Invariants.lean: {'math': 34, 'todo': 3, 'forward': 9, 'name': 1, 'lean': 10} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Invariants/Semisimple.lean: {'math': 16, 'name': 1, 'todo': 3, 'forward': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/InvariantForm/Squares.lean: {'math': 18, 'todo': 3, 'name': 14, 'module-unchecked': 1, 'forward': 5, 'module': 1, 'lean': 5} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute.lean: {'forward': 7, 'todo': 4, 'module-unchecked': 1, 'math': 9, 'lean': 16, 'name': 4, 'tactic': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/BaseChange.lean: {'math': 13, 'forward': 2, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/Hypergeometric.lean: {'math': 14, 'todo': 10, 'forward': 2, 'name': 1, 'lean': 5} tables=0 remaining=0 todo=10 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/RankOne.lean: {'math': 35, 'todo': 1, 'name': 2, 'forward': 3, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/Independence.lean: {'math': 20, 'name': 5, 'todo': 6, 'forward': 8, 'lean': 3} tables=0 remaining=1 todo=6 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/OfGL.lean: {'todo': 2, 'name': 2, 'math': 31, 'forward': 8, 'lean': 22} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/Restriction.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Irreducible.lean: {'math': 41, 'todo': 8, 'forward': 39, 'name': 15, 'lean': 47} tables=0 remaining=4 todo=8 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/MatrixCoefficient.lean: {'math': 46, 'todo': 18, 'name': 1, 'forward': 5, 'lean': 4} tables=0 remaining=2 todo=18 long=0
+TauCeti/RepresentationTheory/InvariantForm/StructureMap.lean: {'math': 76, 'name': 5, 'todo': 11, 'module': 5, 'module-unchecked': 2, 'forward': 9, 'lean': 26} tables=0 remaining=11 todo=11 long=0
+TauCeti/RepresentationTheory/Irreducible/Dual.lean: {'todo': 2, 'math': 1, 'forward': 1, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/Residual.lean: {'math': 27, 'todo': 9, 'forward': 5, 'lean': 14} tables=0 remaining=3 todo=9 long=0
+TauCeti/RepresentationTheory/Irreducible/Absolute/Rigidity.lean: {'math': 37, 'todo': 1, 'forward': 8, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/InvariantForm/Normalizer.lean: {'math': 86, 'name': 8, 'forward': 25, 'todo': 9, 'lean': 84} tables=0 remaining=5 todo=9 long=0
+TauCeti/RepresentationTheory/Irreducible/ExternalTensor.lean: {'math': 59, 'name': 7, 'forward': 6, 'todo': 6, 'lean': 19} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/InvariantForm.lean: {'math': 86, 'todo': 30, 'forward': 54, 'tactic': 2, 'name': 24, 'lean': 85, 'module-unchecked': 2} tables=0 remaining=24 todo=30 long=0
+TauCeti/RepresentationTheory/Irreducible/ConjugatePow.lean: {'math': 70, 'todo': 13, 'forward': 5, 'link': 2, 'name': 5, 'lean': 26} tables=0 remaining=8 todo=13 long=0
+TauCeti/RepresentationTheory/Invariants.lean: {'todo': 48, 'name': 25, 'math': 137, 'lean': 136, 'forward': 67} tables=0 remaining=41 todo=48 long=0
+TauCeti/RepresentationTheory/Irreducible/PairwiseCommute.lean: {'math': 3, 'name': 4, 'module': 2, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Irreducible/FiniteIndex.lean: {'math': 9, 'name': 1, 'todo': 5, 'forward': 1, 'lean': 4} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/Irreducible/NormalRestriction.lean: {'math': 26, 'todo': 1, 'forward': 1, 'lean': 10} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Irreducible/Spanning.lean: {'todo': 10, 'math': 15, 'name': 5, 'forward': 2, 'lean': 12} tables=0 remaining=2 todo=10 long=0
+TauCeti/RepresentationTheory/Irreducible/UnipotentRestriction.lean: {'math': 43, 'name': 1, 'lean': 22, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Iwahori/Basic.lean: {'math': 35, 'todo': 15, 'forward': 5, 'lean': 11} tables=0 remaining=13 todo=15 long=0
+TauCeti/RepresentationTheory/Iwahori/Parahoric/DetChar.lean: {'todo': 13, 'math': 27, 'name': 2, 'module': 1, 'forward': 1, 'link': 1, 'lean': 7} tables=0 remaining=12 todo=13 long=0
+TauCeti/RepresentationTheory/Irreducible/ReducibilityDepth.lean: {'math': 81, 'name': 2, 'todo': 5, 'lean': 20, 'forward': 4} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Isotypic.lean: {'math': 46, 'name': 5, 'todo': 7, 'module-unchecked': 1, 'forward': 8, 'lean': 24} tables=0 remaining=3 todo=7 long=0
+TauCeti/RepresentationTheory/Iwahori/Parahoric/Character.lean: {'math': 40, 'todo': 22, 'forward_lean': 1, 'forward': 5, 'link': 1, 'lean': 18, 'name': 1} tables=0 remaining=16 todo=22 long=0
+TauCeti/RepresentationTheory/Isotypic/Decomposition.lean: {'math': 80, 'todo': 4, 'forward': 13, 'lean': 28, 'name': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/RepresentationTheory/Iwahori/Parahoric/Shift.lean: {'math': 21, 'todo': 4, 'module-unchecked': 1, 'forward': 1, 'link': 2, 'lean': 4} tables=0 remaining=3 todo=4 long=0
+TauCeti/RepresentationTheory/Jacquet.lean: {'math': 17, 'todo': 9, 'name': 1, 'forward': 2} tables=0 remaining=7 todo=9 long=0
+TauCeti/RepresentationTheory/Iwahori/Parahoric/Descent.lean: {'math': 108, 'todo': 13, 'forward': 3, 'link': 2, 'lean': 12} tables=0 remaining=9 todo=13 long=0
+TauCeti/RepresentationTheory/KLR/BraidPolynomial.lean: {'todo': 7, 'math': 15, 'forward': 1, 'lean': 1} tables=0 remaining=7 todo=7 long=0
+TauCeti/RepresentationTheory/Iwahori/Parahoric/ParahoricType.lean: {'math': 46, 'todo': 11, 'forward': 7, 'lean': 23} tables=0 remaining=7 todo=11 long=0
+TauCeti/RepresentationTheory/KLR/BaseChange.lean: {'todo': 10, 'math': 9, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=8 todo=10 long=0
+TauCeti/RepresentationTheory/KLR/Concatenation/Grading.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/CentralScalars.lean: {'math': 11, 'forward_lean': 1, 'forward': 2, 'lean': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Content/BaseChange.lean: {'todo': 1, 'math': 5, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Iwahori/Parahoric/Swap.lean: {'math': 64, 'todo': 13, 'name': 4, 'forward': 2, 'lean': 8, 'forward_lean': 1} tables=0 remaining=11 todo=13 long=0
+TauCeti/RepresentationTheory/KLR/Concatenation/Basic.lean: {'math': 24, 'todo': 2, 'module-unchecked': 1, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Content/GradedFinite.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Content/DegreeFiltration.lean: {'math': 9, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Concatenation/Spanning.lean: {'math': 36, 'name': 4, 'todo': 10, 'forward_lean': 1, 'forward': 2} tables=0 remaining=2 todo=10 long=0
+TauCeti/RepresentationTheory/KLR/Content/Grading.lean: {'math': 11, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Content/Concatenation.lean: {'math': 24, 'forward': 1, 'lean': 7, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Content/Scalars.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/CrossingDegree.lean: {'math': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/CoefficientGrading.lean: {'math': 65, 'name': 11, 'forward': 4, 'todo': 7, 'lean': 15} tables=0 remaining=1 todo=7 long=0
+TauCeti/RepresentationTheory/KLR/Content/Spanning.lean: {'math': 12, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Content/Restrict.lean: {'math': 50, 'todo': 3, 'forward': 4, 'lean': 22, 'name': 8} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Content/Basic.lean: {'todo': 19, 'math': 41, 'forward': 3, 'lean': 35, 'name': 1} tables=0 remaining=15 todo=19 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Concatenation/Grading.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Concatenation/Basic.lean: {'math': 14, 'lean': 5, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/BaseChange.lean: {'math': 15, 'todo': 6, 'forward': 3, 'module': 1, 'lean': 10} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Basic.lean: {'math': 20, 'forward': 4, 'todo': 3, 'module-unchecked': 1, 'lean': 4, 'name': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/BaseChange.lean: {'todo': 1, 'math': 2, 'forward': 1, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/CoefficientGrading.lean: {'math': 16, 'name': 6, 'forward': 10, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Concatenation/Spanning.lean: {'math': 19, 'name': 2, 'forward_lean': 1, 'todo': 2, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/CoefficientGrading.lean: {'math': 2, 'todo': 1, 'name': 2, 'module': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Content/Induction.lean: {'math': 103, 'todo': 7, 'name': 8, 'forward': 7, 'lean': 18, 'tactic': 2} tables=0 remaining=3 todo=7 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Basic.lean: {'math': 44, 'forward': 5, 'todo': 3, 'lean': 17, 'name': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Decomposition.lean: {'math': 26, 'todo': 5, 'name': 4, 'forward': 2, 'lean': 6} tables=0 remaining=1 todo=5 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Composite.lean: {'math': 41, 'todo': 10, 'name': 3, 'forward': 1, 'lean': 4} tables=0 remaining=7 todo=10 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Concatenation.lean: {'math': 73, 'forward': 7, 'lean': 19, 'todo': 3, 'name': 4, 'forward_lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Composite.lean: {'math': 74, 'todo': 20, 'forward': 8, 'module-unchecked': 1, 'name': 21, 'forward_lean': 1, 'lean': 10, 'attr': 2, 'tactic': 1} tables=0 remaining=18 todo=20 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Basic.lean: {'math': 129, 'todo': 34, 'module-unchecked': 1, 'name': 6, 'forward': 9, 'lean': 13} tables=0 remaining=16 todo=34 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/GradedFinite.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/HomogeneousFibre.lean: {'math': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Pairing.lean: {'math': 5, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Grading.lean: {'math': 13, 'lean': 2, 'tactic': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Induction/Composite.lean: {'todo': 1, 'name': 1, 'lean': 3, 'math': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Projectives.lean: {'math': 5, 'todo': 4, 'module': 1, 'lean': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Induction.lean: {'math': 12, 'todo': 10, 'name': 2} tables=0 remaining=6 todo=10 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/IdempotentLift.lean: {'math': 32, 'todo': 2, 'name': 3, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Induction/Pairing.lean: {'todo': 8, 'forward': 5, 'math': 32, 'name': 1, 'forward_lean': 1, 'lean': 2} tables=0 remaining=0 todo=8 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/DegreeFiltration.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Induction/Power.lean: {'math': 13, 'todo': 3, 'lean': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Vanishing.lean: {'math': 6, 'todo': 3, 'name': 2, 'lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Induction/Idempotent.lean: {'math': 57, 'todo': 11, 'forward': 4, 'module-unchecked': 1, 'name': 4, 'lean': 7} tables=0 remaining=3 todo=11 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Finite.lean: {'todo': 3, 'math': 1, 'name': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Restrict.lean: {'math': 36, 'name': 9, 'todo': 3, 'forward': 4, 'lean': 16} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Projective.lean: {'math': 20, 'todo': 11, 'forward_lean': 3, 'name': 3, 'forward': 3} tables=0 remaining=2 todo=11 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/DistinctColours.lean: {'math': 50, 'todo': 2, 'name': 1, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/GradedFinite.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Induction/Basic.lean: {'math': 58, 'todo': 21, 'name': 7, 'forward': 4, 'forward_lean': 2, 'lean': 10, 'tactic': 2} tables=0 remaining=7 todo=21 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Grading.lean: {'math': 4, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/HomogeneousFibre/Basic.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/DividedPower.lean: {'math': 55, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Functors.lean: {'math': 48, 'forward': 15, 'todo': 2, 'name': 22, 'forward_lean': 1, 'attr': 10, 'tactic': 4, 'lean': 16} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Holonomy.lean: {'math': 2, 'name': 1, 'forward': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/HomogeneousFibre/Grading.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/IdempotentLift.lean: {'todo': 1, 'math': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/OneStrand.lean: {'math': 11, 'forward': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Action.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Rescale.lean: {'todo': 3, 'math': 6, 'name': 2, 'forward': 1, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Relabel.lean: {'math': 11, 'todo': 2, 'forward': 1, 'name': 2, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Annihilator.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Coefficients.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Cokernel.lean: {'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/Basic.lean: {'math': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Integral.lean: {'math': 34, 'todo': 4, 'forward': 4, 'lean': 10} tables=0 remaining=0 todo=4 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/Cokernel.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Projective.lean: {'math': 23, 'name': 3, 'todo': 14, 'forward_lean': 2, 'forward': 4, 'module-unchecked': 1} tables=0 remaining=5 todo=14 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/Composite.lean: {'math': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/Grading.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/ReverseMap.lean: {'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/Target.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Content/Scalars.lean: {'math': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Finite.lean: {'math': 5, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Evaluation.lean: {'math': 12, 'lean': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Grading.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/GradedPresentation.lean: {'math': 4, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Composite.lean: {'math': 75, 'forward': 3, 'name': 5, 'todo': 2, 'lean': 10} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Differential.lean: {'math': 60, 'todo': 1, 'forward': 7, 'lean': 11} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Summands.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Scalar/Action.lean: {'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Induced.lean: {'math': 7, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Scalar/Basic.lean: {'math': 10, 'todo': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Polynomial.lean: {'math': 6, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/MapGrading.lean: {'math': 16, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/SingleColour/Matrix.lean: {'todo': 6, 'math': 7, 'name': 1, 'forward_lean': 1} tables=0 remaining=0 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Modules.lean: {'forward': 4, 'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/SingleColour/Basic.lean: {'math': 12, 'todo': 2, 'forward': 3, 'lean': 9, 'name': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Symmetries/Basic.lean: {'math': 14, 'name': 3, 'forward': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/ReverseMap.lean: {'math': 31, 'forward': 4, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Restrict.lean: {'math': 22, 'todo': 5, 'forward': 2, 'name': 3, 'lean': 13} tables=0 remaining=2 todo=5 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Symmetries/Grading.lean: {'math': 1, 'name': 2, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DegreeFiltration/Grading.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DegreeFiltration/Basic.lean: {'math': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DegreeFiltration/Symbols.lean: {'math': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DiagramForm/Rational.lean: {'lean': 2, 'math': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DegreeFiltration/Spanning.lean: {'math': 15, 'forward': 2, 'name': 2, 'lean': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DegreeFiltration/AssociatedGraded.lean: {'math': 16, 'name': 3, 'todo': 13, 'forward': 4, 'lean': 9} tables=0 remaining=9 todo=13 long=0
+TauCeti/RepresentationTheory/KLR/Filtered.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/DotConjugation.lean: {'math': 16, 'todo': 1, 'name': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/DividedPower/Grading.lean: {'todo': 9, 'math': 29, 'forward': 1, 'name': 3, 'module': 1} tables=0 remaining=3 todo=9 long=0
+TauCeti/RepresentationTheory/KLR/GradedFinite.lean: {'math': 12, 'forward_lean': 1, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Cyclotomic/Vanishing.lean: {'math': 66, 'todo': 6, 'forward': 5, 'name': 4, 'lean': 17} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/DisconnectedColours.lean: {'math': 45, 'todo': 29, 'forward': 9, 'name': 5, 'lean': 1} tables=0 remaining=10 todo=29 long=0
+TauCeti/RepresentationTheory/KLR/DividedPower/Basic.lean: {'math': 77, 'todo': 15, 'name': 2, 'forward': 5, 'lean': 10} tables=0 remaining=6 todo=15 long=0
+TauCeti/RepresentationTheory/KLR/OneStrand.lean: {'math': 7, 'forward': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Holonomy.lean: {'math': 5, 'name': 3, 'todo': 8, 'forward': 4, 'lean': 1} tables=0 remaining=5 todo=8 long=0
+TauCeti/RepresentationTheory/KLR/DividedPower/Word.lean: {'math': 79, 'todo': 11, 'forward': 6, 'name': 2, 'lean': 6, 'tactic': 1} tables=0 remaining=0 todo=11 long=0
+TauCeti/RepresentationTheory/KLR/DiagramForm/Basic.lean: {'math': 107, 'todo': 8, 'name': 3, 'forward': 18, 'lean': 7} tables=0 remaining=3 todo=8 long=0
+TauCeti/RepresentationTheory/KLR/Noetherian.lean: {'math': 23, 'forward': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Basic.lean: {'forward': 3, 'todo': 2, 'math': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/GradedSimple.lean: {'math': 37, 'name': 4, 'forward': 6, 'todo': 6, 'lean': 19} tables=0 remaining=1 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/Grading.lean: {'math': 30, 'todo': 6, 'name': 3, 'forward': 2, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Content.lean: {'math': 9, 'todo': 1, 'forward_lean': 1, 'name': 3, 'lean': 7} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Rees.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Restrict.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/PBW.lean: {'math': 35, 'name': 5, 'forward': 9, 'todo': 5, 'lean': 6} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Specialization.lean: {'forward_lean': 1, 'name': 2, 'math': 5, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Universal/Filtered.lean: {'forward': 1, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Homogeneous.lean: {'math': 17, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Universal/Homogeneous.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Universal/Basic.lean: {'forward_lean': 2, 'math': 2, 'todo': 1, 'forward': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Universal/Grading.lean: {'math': 2, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Braid.lean: {'todo': 4, 'math': 4, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Rescale.lean: {'math': 10, 'todo': 18, 'forward': 4, 'lean': 11, 'name': 1} tables=0 remaining=18 todo=18 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Centralizer/Basic.lean: {'name': 1, 'todo': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Parameters/Holonomy.lean: {'todo': 25, 'math': 49, 'name': 3, 'forward': 16, 'tactic': 1, 'lean': 2} tables=0 remaining=15 todo=25 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Components.lean: {'math': 2, 'todo': 7, 'forward': 1, 'lean': 3} tables=0 remaining=7 todo=7 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Filtration.lean: {'math': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Centralizer/Content.lean: {'forward_lean': 1, 'todo': 1, 'name': 2, 'module': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/CrossingWord/Grading.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Dimension.lean: {'math': 4, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/CrossingWord/Basic.lean: {'todo': 1, 'name': 2, 'math': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Factors.lean: {'module': 1, 'todo': 5, 'math': 4, 'name': 1} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Independence.lean: {'todo': 2, 'math': 5, 'name': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Content/Independence.lean: {'forward': 1, 'math': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Content/Basic.lean: {'forward_lean': 1, 'todo': 3, 'name': 2, 'module-unchecked': 1, 'math': 1, 'lean': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Filtered.lean: {'math': 2, 'todo': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Grading.lean: {'math': 11, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Relations.lean: {'math': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/PolynomialNilCoxeter/Basic.lean: {'math': 6, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Relabel/Grading.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/PolynomialNilCoxeter/Grading.lean: {'math': 2, 'todo': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Projectives.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/PolynomialNilCoxeter/Content.lean: {'math': 3, 'forward_lean': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Rescale/Grading.lean: {'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/InvariantFree.lean: {'math': 18, 'todo': 6, 'forward_lean': 1, 'forward': 3, 'name': 3, 'lean': 5} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/Relabel/Basic.lean: {'math': 13, 'todo': 7, 'forward': 2, 'module-unchecked': 1, 'lean': 4} tables=0 remaining=5 todo=7 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Adjacent.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Polynomial/Representation.lean: {'todo': 8, 'math': 28, 'name': 1, 'lean': 7} tables=0 remaining=7 todo=8 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Basic.lean: {'todo': 1, 'math': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Presentation.lean: {'todo': 5, 'math': 30, 'forward': 3, 'module-unchecked': 1, 'lean': 8, 'name': 2} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Grading.lean: {'math': 2, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Locality.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Rescale/Basic.lean: {'math': 27, 'todo': 17, 'name': 2, 'forward': 2, 'lean': 11} tables=0 remaining=8 todo=17 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Evaluation.lean: {'math': 3, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Scalars.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Contraction.lean: {'todo': 12, 'math': 18, 'forward': 1, 'lean': 2} tables=0 remaining=12 todo=12 long=0
+TauCeti/RepresentationTheory/KLR/Sequence.lean: {'forward_lean': 1, 'todo': 2, 'math': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/ResolutionIntertwiner/Word.lean: {'math': 7, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Serre/Disconnected.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Scalars.lean: {'math': 8, 'todo': 6, 'forward': 3, 'name': 3} tables=0 remaining=0 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/SingleColour/Grading.lean: {'math': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/KLR/Serre/Grading.lean: {'math': 14, 'todo': 4, 'lean': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/KLR/UniversalCoefficients/Basic.lean: {'forward': 2, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Symmetries/Grading.lean: {'math': 2, 'name': 1, 'forward': 1, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/KLR/Spanning.lean: {'todo': 3, 'math': 20, 'forward': 4, 'name': 3, 'lean': 6} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/KLR/Symmetries/Basic.lean: {'todo': 12, 'math': 4, 'forward': 2, 'name': 2, 'module-unchecked': 1, 'lean': 5} tables=0 remaining=8 todo=12 long=0
+TauCeti/RepresentationTheory/KLR/UniversalCoefficients/Filtered.lean: {'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Symmetries/Duality.lean: {'todo': 9, 'math': 16, 'module': 1, 'name': 1, 'forward': 1} tables=0 remaining=4 todo=9 long=0
+TauCeti/RepresentationTheory/KLR/UniversalCoefficients/Homogeneous.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/UniversalCoefficients/Grading.lean: {'math': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/KLR/Restrict.lean: {'math': 52, 'todo': 6, 'forward': 13, 'lean': 20, 'name': 6} tables=0 remaining=2 todo=6 long=0
+TauCeti/RepresentationTheory/KLR/SingleColour/Basic.lean: {'math': 40, 'todo': 11, 'forward': 15, 'name': 9, 'lean': 12} tables=0 remaining=7 todo=11 long=0
+TauCeti/RepresentationTheory/KLR/Serre/Basic.lean: {'math': 90, 'todo': 43, 'forward': 13} tables=0 remaining=24 todo=43 long=0
+TauCeti/RepresentationTheory/KLR/UniversalCoefficients/PolynomialExtension.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LSPath/Central/Shift.lean: {'math': 19, 'todo': 6, 'forward_lean': 1, 'forward': 3, 'lean': 5, 'name': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/LSPath/Concatenation.lean: {'todo': 2, 'math': 24, 'forward': 6, 'lean': 27, 'name': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/LSPath/CappedReflection.lean: {'todo': 7, 'math': 7, 'name': 3, 'forward': 4, 'module-unchecked': 1, 'lean': 32} tables=0 remaining=6 todo=7 long=0
+TauCeti/RepresentationTheory/LSPath/Crystal/Character.lean: {'math': 21, 'forward': 3, 'todo': 17, 'name': 2, 'lean': 1} tables=0 remaining=1 todo=17 long=0
+TauCeti/RepresentationTheory/LSPath/Central/Crystal.lean: {'todo': 10, 'math': 7, 'name': 7, 'forward': 10, 'lean': 4} tables=0 remaining=1 todo=10 long=0
+TauCeti/RepresentationTheory/LSPath/Crystal/Decomposition.lean: {'todo': 26, 'math': 17, 'forward': 2, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=26 long=0
+TauCeti/RepresentationTheory/LSPath/ConvexHull.lean: {'math': 29, 'todo': 31, 'name': 3, 'forward': 5, 'lean': 3} tables=0 remaining=4 todo=31 long=0
+TauCeti/RepresentationTheory/LSPath/Height.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LSPath/Central/Transport.lean: {'math': 29, 'todo': 30, 'name': 7, 'forward': 15, 'lean': 13} tables=0 remaining=0 todo=30 long=0
+TauCeti/RepresentationTheory/LSPath/Crystal/Basic.lean: {'todo': 9, 'math': 41, 'name': 10, 'forward': 17, 'module-unchecked': 1, 'lean': 17} tables=0 remaining=8 todo=9 long=0
+TauCeti/RepresentationTheory/LSPath/Highest.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LSPath/Crystal/Demazure.lean: {'todo': 23, 'math': 19, 'name': 5, 'forward': 4, 'lean': 5} tables=0 remaining=0 todo=23 long=0
+TauCeti/RepresentationTheory/LSPath/ChainSimplex.lean: {'todo': 29, 'math': 33, 'forward': 21, 'lean': 26} tables=0 remaining=2 todo=29 long=0
+TauCeti/RepresentationTheory/LSPath/LinearMap.lean: {'name': 2, 'module': 1, 'todo': 5, 'math': 1, 'lean': 8} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/LSPath/RationalChain.lean: {'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LSPath/Crystal/Normal.lean: {'todo': 34, 'math': 16, 'forward': 13, 'name': 17, 'lean': 24} tables=0 remaining=10 todo=34 long=0
+TauCeti/RepresentationTheory/LSPath/Crystal/Operations.lean: {'module': 2, 'math': 22, 'name': 10, 'forward': 19, 'todo': 17, 'lean': 20} tables=0 remaining=12 todo=17 long=0
+TauCeti/RepresentationTheory/LSPath/PartialInverse.lean: {'math': 25, 'todo': 5, 'forward': 4, 'name': 2, 'lean': 21} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/LSPath/Integrality.lean: {'name': 3, 'math': 50, 'module-unchecked': 1, 'todo': 13, 'forward': 2, 'lean': 18} tables=0 remaining=5 todo=13 long=0
+TauCeti/RepresentationTheory/LSPath/OrbitStable.lean: {'todo': 15, 'math': 36, 'name': 3, 'forward': 7, 'lean': 29} tables=0 remaining=3 todo=15 long=0
+TauCeti/RepresentationTheory/LSPath/Realization/Basic.lean: {'forward': 7, 'math': 5, 'name': 4, 'todo': 3, 'lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/LSPath/Realization/Faithful.lean: {'forward': 4, 'math': 1, 'lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LSPath/Basic.lean: {'todo': 78, 'math': 74, 'name': 7, 'forward': 32, 'lean': 18} tables=0 remaining=5 todo=78 long=0
+TauCeti/RepresentationTheory/LSPath/Linked.lean: {'todo': 11, 'name': 3, 'math': 48, 'forward': 20, 'lean': 22} tables=0 remaining=0 todo=11 long=0
+TauCeti/RepresentationTheory/LSPath/PLPath.lean: {'math': 70, 'todo': 6, 'forward': 31, 'module-unchecked': 1, 'lean': 22, 'name': 9} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/LSPath/Lower.lean: {'math': 62, 'todo': 26, 'name': 9, 'forward': 2, 'module': 1, 'lean': 15} tables=0 remaining=4 todo=26 long=0
+TauCeti/RepresentationTheory/LSPath/Raise.lean: {'math': 54, 'todo': 22, 'name': 10, 'forward': 6, 'module': 1, 'lean': 16} tables=0 remaining=5 todo=22 long=0
+TauCeti/RepresentationTheory/LSPath/Distinguished.lean: {'todo': 43, 'math': 79, 'forward': 20, 'module-unchecked': 1, 'name': 4, 'lean': 65} tables=0 remaining=9 todo=43 long=0
+TauCeti/RepresentationTheory/LSPath/SimpleRootString.lean: {'todo': 9, 'math': 28, 'forward': 10, 'name': 5, 'lean': 3} tables=0 remaining=9 todo=9 long=0
+TauCeti/RepresentationTheory/LSPath/Stretch.lean: {'forward': 1, 'lean': 2, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/LSPath/StringLength.lean: {'math': 31, 'todo': 6, 'name': 4, 'module': 1, 'forward': 6, 'lean': 12} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/LSPath/Subdivision.lean: {'forward': 3, 'math': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/LSPath/Tensor.lean: {'todo': 3, 'math': 2} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/LSPath/Word.lean: {'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LSPath/Weight.lean: {'todo': 2, 'math': 3, 'name': 1, 'forward': 7, 'lean': 8} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/LSPath/Reparametrization.lean: {'todo': 16, 'math': 60, 'forward_lean': 4, 'name': 12, 'forward': 19, 'lean': 39} tables=0 remaining=16 todo=16 long=0
+TauCeti/RepresentationTheory/LSPath/Simplex/TypeATwo.lean: {'math': 19, 'name': 15, 'forward_lean': 3, 'module': 1, 'todo': 18, 'lean': 16, 'forward': 10} tables=0 remaining=8 todo=18 long=0
+TauCeti/RepresentationTheory/LSPath/WallHit.lean: {'todo': 9, 'math': 47, 'name': 4, 'forward': 13, 'lean': 11} tables=0 remaining=7 todo=9 long=0
+TauCeti/RepresentationTheory/LSPath/Simplex/BruhatComplex.lean: {'todo': 38, 'math': 10, 'forward': 22, 'module-unchecked': 1, 'lean': 38, 'name': 20} tables=0 remaining=18 todo=38 long=0
+TauCeti/RepresentationTheory/LSPath/RootOperator.lean: {'math': 118, 'todo': 10, 'forward': 25, 'name': 7, 'module-unchecked': 2, 'lean': 34} tables=0 remaining=5 todo=10 long=0
+TauCeti/RepresentationTheory/LevelForms/Action.lean: {'math': 15, 'todo': 1, 'link': 2, 'lean': 13} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/LSPath/Similarity.lean: {'math': 82, 'todo': 19, 'name': 13, 'forward': 36, 'lean': 80} tables=0 remaining=8 todo=19 long=0
+TauCeti/RepresentationTheory/LeftRegular.lean: {'todo': 24, 'math': 55, 'forward': 14, 'name': 4, 'lean': 31} tables=0 remaining=20 todo=24 long=0
+TauCeti/RepresentationTheory/Lattice.lean: {'math': 69, 'name': 7, 'forward': 6, 'todo': 3, 'lean': 23} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/LSPath/Simplex/Basic.lean: {'math': 49, 'todo': 48, 'name': 38, 'forward': 28, 'forward_lean': 1, 'lean': 56} tables=0 remaining=26 todo=48 long=0
+TauCeti/RepresentationTheory/Level/LocalOperators.lean: {'math': 65, 'todo': 36, 'forward': 18, 'module': 1, 'link': 2, 'lean': 48, 'name': 9} tables=0 remaining=30 todo=36 long=0
+TauCeti/RepresentationTheory/Level/Algebra.lean: {'math': 65, 'todo': 51, 'name': 5, 'forward_lean': 3, 'forward': 18, 'link': 2, 'module': 1, 'lean': 85} tables=0 remaining=36 todo=51 long=0
+TauCeti/RepresentationTheory/LevelForms/Free.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LevelForms/InnerProduct.lean: {'math': 3, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LevelForms/L2.lean: {'math': 8, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LevelForms/Kernel.lean: {'todo': 1, 'link': 1, 'math': 3, 'lean': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/LevelForms/Branching.lean: {'lean': 6, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/LevelForms/GroupAlgebra.lean: {'lean': 5} tables=0 remaining=1 todo=0 long=0
+TauCeti/RepresentationTheory/LevelForms/Petersson.lean: {'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/LevelForms/CyclicCodimension.lean: {'math': 4, 'todo': 2, 'link': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/LevelForms/ClassSum.lean: {'math': 6, 'todo': 5, 'link': 2, 'lean': 5} tables=0 remaining=2 todo=5 long=0
+TauCeti/RepresentationTheory/LevelForms/IntegralKernel.lean: {'todo': 5, 'math': 10, 'forward': 3, 'link': 3, 'lean': 4} tables=0 remaining=2 todo=5 long=0
+TauCeti/RepresentationTheory/Lie/Abelian.lean: {'math': 11, 'name': 1, 'forward_lean': 1, 'forward': 2, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Lie/Ado/PositiveCharacteristic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Lie/Ado/Quotient.lean: {'math': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LevelForms/Dimension.lean: {'math': 45, 'todo': 25, 'name': 5, 'forward': 7, 'lean': 12} tables=0 remaining=9 todo=25 long=0
+TauCeti/RepresentationTheory/Lie/CofiniteKernel.lean: {'todo': 5, 'math': 9, 'forward': 2, 'lean': 2} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/Lie/EnvelopingExtension/Basic.lean: {'todo': 2, 'math': 17, 'name': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Lie/EnvelopingExtension/Nilpotent.lean: {'math': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Lie/Ado/ArbitraryField.lean: {'todo': 8, 'name': 10, 'math': 15, 'forward_lean': 2, 'forward': 7} tables=0 remaining=7 todo=8 long=0
+TauCeti/RepresentationTheory/LevelForms/Basic.lean: {'math': 71, 'todo': 27, 'forward': 13, 'name': 3, 'lean': 36} tables=0 remaining=18 todo=27 long=0
+TauCeti/RepresentationTheory/Lie/AdNilpotent.lean: {'math': 35, 'todo': 6, 'forward': 6, 'lean': 5, 'name': 3} tables=0 remaining=6 todo=6 long=0
+TauCeti/RepresentationTheory/Lie/FiniteTarget.lean: {'math': 7, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Lie/Ado/CharP.lean: {'math': 38, 'todo': 9, 'name': 1, 'forward': 4, 'lean': 7} tables=0 remaining=5 todo=9 long=0
+TauCeti/RepresentationTheory/Lie/Heisenberg.lean: {'math': 6, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Lie/Ado/FiniteQuotient.lean: {'todo': 13, 'math': 44, 'name': 4, 'forward': 2, 'lean': 5} tables=0 remaining=7 todo=13 long=0
+TauCeti/RepresentationTheory/Lie/MatrixTarget.lean: {'todo': 2, 'math': 3, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Lie/Separation.lean: {'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LinHom/AsAlgebraHom.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Lie/NilpotentFaithful.lean: {'math': 3, 'name': 1, 'module': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LinHom/Irreducible.lean: {'math': 8, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LieHom.lean: {'todo': 7, 'math': 13, 'forward': 3, 'lean': 7} tables=0 remaining=7 todo=7 long=0
+TauCeti/RepresentationTheory/LinHom/External.lean: {'todo': 2, 'math': 4, 'forward': 1, 'name': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Lie/Ado/CharacteristicZero.lean: {'math': 43, 'todo': 7, 'name': 6, 'forward': 3, 'lean': 33} tables=0 remaining=7 todo=7 long=0
+TauCeti/RepresentationTheory/LinHom/SubgroupSum.lean: {'math': 20, 'todo': 4, 'forward': 1, 'lean': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/LinearCharacter/BaseChange.lean: {'todo': 2, 'math': 1, 'forward': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Descent.lean: {'math': 9, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Lie/InnerTwist.lean: {'math': 43, 'todo': 12, 'name': 1, 'forward': 4, 'lean': 18} tables=0 remaining=5 todo=12 long=0
+TauCeti/RepresentationTheory/Lie/EnvelopingExtension/Nilrepresentation.lean: {'todo': 13, 'math': 51, 'name': 2, 'forward': 6, 'lean': 64} tables=0 remaining=12 todo=13 long=0
+TauCeti/RepresentationTheory/LinHom/EndTensor.lean: {'math': 39, 'name': 3, 'module': 1, 'todo': 2, 'forward': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/LinHom/Basic.lean: {'math': 75, 'name': 4, 'todo': 8, 'forward': 7, 'lean': 30} tables=0 remaining=3 todo=8 long=0
+TauCeti/RepresentationTheory/LinearCharacter/OrderTwo.lean: {'math': 5, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Extension.lean: {'math': 21, 'todo': 13, 'forward': 15, 'lean': 35, 'name': 2} tables=0 remaining=10 todo=13 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Basic.lean: {'math': 55, 'todo': 12, 'forward': 30, 'name': 9, 'lean': 39} tables=0 remaining=11 todo=12 long=0
+TauCeti/RepresentationTheory/LinearCharacter/NormalSubgroup.lean: {'math': 42, 'todo': 1, 'forward': 5, 'lean': 36} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Filtration/Lattice.lean: {'math': 71, 'todo': 6, 'name': 2, 'forward': 6, 'lean': 47} tables=0 remaining=6 todo=6 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Filtration/Purity.lean: {'math': 68, 'todo': 10, 'name': 2, 'forward': 5, 'lean': 22} tables=0 remaining=9 todo=10 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Intertwining.lean: {'todo': 3, 'math': 82, 'name': 2, 'forward': 7, 'lean': 27} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Filtration/Basic.lean: {'math': 124, 'todo': 12, 'forward': 22, 'lean': 48, 'name': 1} tables=0 remaining=10 todo=12 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.lean: {'math': 108, 'todo': 34, 'name': 5, 'forward': 19, 'lean': 36} tables=0 remaining=22 todo=34 long=0
+TauCeti/RepresentationTheory/LinearCharacter/QuadraticCoset.lean: {'math': 6, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Maschke.lean: {'math': 11, 'name': 5, 'todo': 2, 'forward': 4, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/LinearCharacter/WeightSpace.lean: {'todo': 2, 'math': 15, 'forward': 6, 'lean': 18} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Tensor.lean: {'todo': 13, 'math': 8, 'forward': 4, 'lean': 5, 'name': 8} tables=0 remaining=6 todo=13 long=0
+TauCeti/RepresentationTheory/LinearCharacter/Semisimple.lean: {'math': 15, 'todo': 7, 'name': 1, 'forward': 4, 'lean': 4} tables=0 remaining=7 todo=7 long=0
+TauCeti/RepresentationTheory/Matrix/Lattice.lean: {'math': 22, 'todo': 12, 'forward': 6, 'forward_lean': 1, 'link': 1, 'lean': 12, 'name': 2} tables=0 remaining=8 todo=12 long=0
+TauCeti/RepresentationTheory/MillerGroup.lean: {'math': 23, 'todo': 12, 'forward': 10, 'name': 15, 'forward_lean': 2, 'module-unchecked': 1} tables=0 remaining=2 todo=12 long=0
+TauCeti/RepresentationTheory/MatrixCoefficients.lean: {'math': 19, 'todo': 4, 'name': 1, 'forward': 11, 'lean': 22} tables=0 remaining=0 todo=4 long=0
+TauCeti/RepresentationTheory/ModularData/CategoricalBalancing.lean: {'name': 1, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/ModularData/Defs.lean: {'forward': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Mirabolic/Kirillov/InfiniteSlope.lean: {'math': 66, 'todo': 15, 'name': 7, 'forward': 5, 'lean': 4} tables=0 remaining=0 todo=15 long=0
+TauCeti/RepresentationTheory/MotionGroup/CircleModel.lean: {'math': 8, 'todo': 3, 'forward_lean': 1, 'forward': 1, 'name': 1, 'lean': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/ModularData/LevelBound.lean: {'math': 44, 'todo': 2, 'name': 2, 'forward': 5, 'lean': 15} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/ModularData/Verlinde.lean: {'math': 18, 'todo': 20, 'forward': 8, 'lean': 13, 'name': 2} tables=0 remaining=19 todo=20 long=0
+TauCeti/RepresentationTheory/MirrorStructure.lean: {'math': 79, 'name': 2, 'todo': 18, 'forward': 8, 'lean': 8} tables=0 remaining=15 todo=18 long=0
+TauCeti/RepresentationTheory/MotionGroup/Irreducible.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/McKay/Matrix.lean: {'math': 96, 'todo': 13, 'forward': 16, 'name': 2, 'lean': 14} tables=0 remaining=2 todo=13 long=0
+TauCeti/RepresentationTheory/ModularData/NumericalInput.lean: {'math': 43, 'forward': 19, 'forward_lean': 1, 'todo': 20, 'lean': 8, 'name': 6} tables=0 remaining=14 todo=20 long=0
+TauCeti/RepresentationTheory/MotionGroup/Translation.lean: {'math': 6, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/ModularData/RankTwo.lean: {'math': 84, 'forward_lean': 8, 'todo': 10, 'name': 5, 'forward': 11, 'lean': 16} tables=0 remaining=0 todo=10 long=0
+TauCeti/RepresentationTheory/MotionGroup/Realization.lean: {'math': 7, 'todo': 3, 'name': 2, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/ModularData/TypeA1.lean: {'math': 54, 'todo': 22, 'forward_lean': 17, 'forward': 16, 'name': 6, 'lean': 20} tables=0 remaining=17 todo=22 long=0
+TauCeti/RepresentationTheory/Multiplier/Basic.lean: {'math': 35, 'todo': 6, 'forward': 3, 'lean': 7} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/MotionGroup/MatrixElement.lean: {'math': 21, 'todo': 8, 'forward_lean': 1, 'forward': 4, 'lean': 4} tables=0 remaining=2 todo=8 long=0
+TauCeti/RepresentationTheory/Modular/SplittingSystem.lean: {'math': 78, 'forward_lean': 8, 'todo': 5, 'forward': 3, 'lean': 27, 'name': 3} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/Multiplier/QuasiRegular.lean: {'math': 31, 'name': 2, 'todo': 1, 'forward': 4, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/MulDefectTwist.lean: {'math': 77, 'todo': 10, 'forward': 12, 'lean': 23} tables=0 remaining=7 todo=10 long=0
+TauCeti/RepresentationTheory/NormInvariants.lean: {'name': 3, 'todo': 4, 'forward': 2} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Mirabolic/FiniteVectors.lean: {'math': 174, 'todo': 43, 'name': 3, 'forward': 16, 'lean': 30} tables=0 remaining=3 todo=43 long=0
+TauCeti/RepresentationTheory/Multiplier/Coboundary.lean: {'math': 39, 'name': 2, 'todo': 4, 'forward': 4, 'lean': 20} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/NearAdequacy.lean: {'lean': 25, 'math': 17, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/NormSplit/BaseChange.lean: {'todo': 5, 'math': 15, 'forward': 1, 'lean': 16} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Multiplier/Rep.lean: {'math': 52, 'name': 7, 'forward': 13, 'todo': 14, 'lean': 20} tables=0 remaining=5 todo=14 long=0
+TauCeti/RepresentationTheory/NormSplit/Basic.lean: {'math': 36, 'todo': 7, 'forward': 6, 'lean': 17} tables=0 remaining=3 todo=7 long=0
+TauCeti/RepresentationTheory/NormSplit/PGroup.lean: {'math': 23, 'todo': 5, 'forward': 3, 'lean': 13} tables=0 remaining=1 todo=5 long=0
+TauCeti/RepresentationTheory/NormSplit/Projective.lean: {'math': 19, 'todo': 5, 'module': 1, 'name': 2, 'forward': 3, 'lean': 5} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/NormSplit/Permutation.lean: {'math': 24, 'todo': 3, 'name': 1, 'forward': 2, 'lean': 9} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/NormDeformation/Basic.lean: {'todo': 68, 'math': 119, 'forward': 9, 'lean': 36, 'name': 2} tables=0 remaining=14 todo=68 long=0
+TauCeti/RepresentationTheory/OfGL/Invariants.lean: {'todo': 2, 'math': 26, 'forward': 6, 'lean': 9} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/OfGL.lean: {'math': 44, 'todo': 21, 'forward': 11, 'name': 7, 'lean': 20} tables=0 remaining=12 todo=21 long=0
+TauCeti/RepresentationTheory/OfGL/Involution.lean: {'todo': 1, 'math': 51, 'forward': 4, 'lean': 6, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/NormSplit/Higman.lean: {'math': 83, 'todo': 17, 'forward_lean': 7, 'forward': 14, 'link': 2, 'lean': 47, 'name': 6} tables=0 remaining=13 todo=17 long=0
+TauCeti/RepresentationTheory/Mirabolic/Kirillov/Functions.lean: {'math': 225, 'todo': 88, 'forward': 27, 'lean': 50, 'name': 1} tables=0 remaining=23 todo=88 long=0
+TauCeti/RepresentationTheory/Normalizer.lean: {'math': 44, 'todo': 12, 'forward': 20, 'name': 2, 'lean': 37} tables=0 remaining=6 todo=12 long=0
+TauCeti/RepresentationTheory/NormDeformation/Logarithm.lean: {'todo': 60, 'math': 117, 'name': 6, 'forward': 6, 'lean': 52, 'forward_lean': 1} tables=0 remaining=26 todo=60 long=0
+TauCeti/RepresentationTheory/OfGL/SpecialLinear.lean: {'math': 68, 'name': 4, 'todo': 4, 'forward': 6, 'lean': 5} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/NormSplit/EquivariantCount.lean: {'math': 70, 'name': 4, 'todo': 15, 'forward_lean': 2, 'forward': 3, 'link': 1, 'lean': 64} tables=0 remaining=9 todo=15 long=1
+TauCeti/RepresentationTheory/OddSupported.lean: {'math': 72, 'todo': 29, 'forward': 16, 'lean': 118, 'name': 1} tables=0 remaining=27 todo=29 long=0
+TauCeti/RepresentationTheory/OfMulAction/Coset/GroupAlgebraIdeal.lean: {'math': 5, 'forward': 1, 'todo': 3, 'lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/OfMulAction/BaseChange.lean: {'math': 14, 'name': 3, 'todo': 4, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/BaseChange.lean: {'math': 21, 'todo': 8, 'name': 3, 'forward': 2, 'lean': 7} tables=0 remaining=3 todo=8 long=0
+TauCeti/RepresentationTheory/OfMulAction/Charpoly.lean: {'math': 12, 'todo': 10, 'forward': 6, 'name': 3, 'forward_lean': 1, 'lean': 22} tables=0 remaining=5 todo=10 long=0
+TauCeti/RepresentationTheory/OfMulAction/CharEigenspace.lean: {'math': 32, 'todo': 9, 'name': 6, 'forward': 6, 'lean': 14} tables=0 remaining=6 todo=9 long=0
+TauCeti/RepresentationTheory/OfMulAction/Coset/Lift.lean: {'math': 48, 'todo': 5, 'name': 2, 'forward': 7, 'lean': 19} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/OfMulAction/Biset/Product.lean: {'math': 39, 'todo': 26, 'name': 7, 'forward': 3, 'lean': 18} tables=0 remaining=11 todo=26 long=0
+TauCeti/RepresentationTheory/OfMulAction/Coset/Transfer.lean: {'math': 66, 'name': 2, 'forward': 17, 'todo': 3, 'lean': 21} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/OfMulAction/Biset/Tensor.lean: {'math': 54, 'todo': 22, 'forward': 4, 'lean': 23, 'name': 4} tables=0 remaining=8 todo=22 long=0
+TauCeti/RepresentationTheory/OfModule.lean: {'math': 55, 'todo': 22, 'forward': 18, 'module-unchecked': 1, 'lean': 15, 'name': 6, 'forward_lean': 1} tables=0 remaining=18 todo=22 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/OrbitBasis.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/ScalarExtension.lean: {'math': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/Map.lean: {'math': 11, 'todo': 8, 'name': 1, 'forward': 4, 'lean': 6} tables=0 remaining=7 todo=8 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/HeckeSum.lean: {'math': 41, 'forward': 5, 'todo': 20, 'name': 1, 'lean': 9} tables=0 remaining=16 todo=20 long=0
+TauCeti/RepresentationTheory/OfMulAction/CharTwist.lean: {'math': 83, 'todo': 8, 'name': 12, 'forward': 26, 'lean': 45} tables=0 remaining=8 todo=8 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/Normal.lean: {'math': 32, 'name': 2, 'todo': 12, 'forward': 8, 'lean': 10} tables=0 remaining=7 todo=12 long=0
+TauCeti/RepresentationTheory/OfMulAction/OrbitBasis.lean: {'name': 1, 'forward': 5, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/Basic.lean: {'math': 82, 'name': 11, 'todo': 10, 'forward': 16, 'lean': 25} tables=0 remaining=6 todo=10 long=0
+TauCeti/RepresentationTheory/OfMulAction/Trace.lean: {'forward': 1, 'todo': 1, 'lean': 3, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/Transpose.lean: {'math': 21, 'name': 2, 'todo': 11, 'forward': 8, 'lean': 4} tables=0 remaining=5 todo=11 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/DoubleCoset.lean: {'math': 41, 'todo': 44, 'name': 4, 'forward': 11, 'lean': 25} tables=0 remaining=28 todo=44 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/Level.lean: {'math': 55, 'todo': 30, 'name': 7, 'forward': 5, 'lean': 16} tables=0 remaining=7 todo=30 long=0
+TauCeti/RepresentationTheory/OrbitSpace.lean: {'math': 27, 'todo': 6, 'name': 8, 'forward': 6, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=6 todo=6 long=0
+TauCeti/RepresentationTheory/PeriodRing/Corestriction.lean: {'todo': 6, 'math': 5, 'link': 2, 'lean': 3} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/PGroupInvariants.lean: {'math': 21, 'forward': 7, 'todo': 4, 'module-unchecked': 1, 'lean': 22, 'name': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/RepresentationTheory/OfMulAction.lean: {'math': 151, 'todo': 23, 'forward_lean': 2, 'name': 7, 'forward': 32, 'lean': 84, 'attr': 1, 'tactic': 1} tables=0 remaining=22 todo=23 long=0
+TauCeti/RepresentationTheory/OfMulAction/Hecke/Invariants.lean: {'math': 87, 'todo': 57, 'name': 9, 'forward': 5, 'lean': 39, 'tactic': 1} tables=0 remaining=14 todo=57 long=0
+TauCeti/RepresentationTheory/PeriodRing/ChangeOfRing.lean: {'math': 36, 'todo': 18, 'lean': 34, 'name': 4} tables=0 remaining=10 todo=18 long=0
+TauCeti/RepresentationTheory/PeriodRing/Cocycle/Inflation.lean: {'todo': 11, 'math': 34, 'name': 14, 'module': 1, 'forward': 16, 'lean': 23} tables=0 remaining=10 todo=11 long=0
+TauCeti/RepresentationTheory/PeriodRing/Cocycle/Comparison.lean: {'todo': 18, 'math': 31, 'forward_lean': 1, 'forward': 3, 'name': 3, 'link': 2, 'lean': 45} tables=0 remaining=15 todo=18 long=0
+TauCeti/RepresentationTheory/PeriodRing/Descent.lean: {'math': 34, 'todo': 7, 'name': 2, 'forward': 5, 'lean': 20} tables=0 remaining=3 todo=7 long=0
+TauCeti/RepresentationTheory/OfMulAction/QuotientToInvariants.lean: {'math': 86, 'name': 4, 'forward': 6, 'lean': 49} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/PeriodRing/Dual.lean: {'math': 12, 'name': 3, 'forward': 4, 'todo': 5, 'link': 2, 'lean': 22} tables=0 remaining=2 todo=5 long=0
+TauCeti/RepresentationTheory/PeriodRing/Cocycle/Basic.lean: {'math': 60, 'todo': 20, 'forward': 13, 'link': 3, 'name': 4, 'lean': 56} tables=0 remaining=12 todo=20 long=0
+TauCeti/RepresentationTheory/PeriodRing/EndomorphismComparison.lean: {'math': 16, 'todo': 8, 'forward_lean': 2, 'forward': 1, 'name': 6, 'lean': 35} tables=0 remaining=8 todo=8 long=0
+TauCeti/RepresentationTheory/PeriodRing/EigenQuotient.lean: {'math': 29, 'name': 3, 'forward': 4, 'todo': 6, 'link': 2, 'lean': 7} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/PeriodRing/Filter/Basis.lean: {'name': 2, 'math': 16, 'forward': 3, 'todo': 2, 'link': 2, 'lean': 12} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/PeriodRing/DworkDescent.lean: {'math': 26, 'todo': 14, 'name': 1, 'lean': 42} tables=0 remaining=12 todo=14 long=0
+TauCeti/RepresentationTheory/PeriodRing/BaseChange.lean: {'todo': 18, 'math': 61, 'forward_lean': 7, 'forward': 39, 'name': 28, 'lean': 60} tables=0 remaining=12 todo=18 long=0
+TauCeti/RepresentationTheory/PeriodRing/Filter/Factor.lean: {'math': 18, 'todo': 17, 'forward': 5, 'name': 7, 'forward_lean': 3, 'lean': 16} tables=0 remaining=17 todo=17 long=0
+TauCeti/RepresentationTheory/PeriodRing/Filter/Basic.lean: {'math': 31, 'todo': 21, 'forward': 22, 'name': 5, 'link': 2, 'lean': 39} tables=0 remaining=16 todo=21 long=0
+TauCeti/RepresentationTheory/PeriodRing/Filter/CharacterTwist.lean: {'todo': 7, 'math': 36, 'forward_lean': 1, 'forward': 4, 'link': 2, 'lean': 26} tables=0 remaining=5 todo=7 long=0
+TauCeti/RepresentationTheory/PeriodRing/Admissible.lean: {'math': 106, 'todo': 27, 'name': 22, 'forward': 26, 'link': 2, 'lean': 80, 'attr': 1, 'tactic': 2} tables=0 remaining=24 todo=27 long=0
+TauCeti/RepresentationTheory/PeriodRing/FixedBasis.lean: {'math': 32, 'name': 2, 'todo': 5, 'forward': 3, 'link': 1, 'lean': 11} tables=0 remaining=2 todo=5 long=0
+TauCeti/RepresentationTheory/PeriodRing/Filter/Bilinear.lean: {'math': 48, 'todo': 8, 'forward': 6, 'link': 3, 'name': 3, 'lean': 24} tables=0 remaining=4 todo=8 long=0
+TauCeti/RepresentationTheory/PeriodRing/Filter/SubgroupBasis.lean: {'todo': 45, 'math': 45, 'name': 2, 'forward': 8, 'forward_lean': 1, 'lean': 14} tables=0 remaining=45 todo=45 long=0
+TauCeti/RepresentationTheory/PeriodRing/GradedTwist.lean: {'math': 54, 'todo': 25, 'forward': 4, 'lean': 33} tables=0 remaining=22 todo=25 long=0
+TauCeti/RepresentationTheory/PeriodRing/InvariantColumns.lean: {'math': 63, 'todo': 32, 'forward': 19, 'name': 9, 'module': 1, 'link': 3, 'lean': 48} tables=0 remaining=26 todo=32 long=0
+TauCeti/RepresentationTheory/PeriodRing/PeriodMatrix.lean: {'math': 9, 'name': 1, 'forward': 2, 'todo': 1, 'link': 2, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/Equiv.lean: {'todo': 16, 'math': 16, 'forward': 2, 'lean': 6} tables=0 remaining=16 todo=16 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/Subobject.lean: {'module': 1, 'todo': 6, 'math': 12, 'link': 2, 'lean': 12} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/ChangeOfRing.lean: {'todo': 12, 'math': 35, 'name': 3, 'forward': 3, 'lean': 7} tables=0 remaining=9 todo=12 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/WeilPair.lean: {'math': 29, 'todo': 18, 'name': 2, 'forward': 2, 'lean': 6} tables=0 remaining=17 todo=18 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/Ops.lean: {'module': 1, 'todo': 6, 'forward': 4, 'math': 23, 'link': 2, 'name': 1, 'lean': 12} tables=0 remaining=3 todo=6 long=0
+TauCeti/RepresentationTheory/PeriodRing/LatticeAdmissibility.lean: {'math': 20, 'todo': 13, 'name': 1, 'forward': 3, 'forward_lean': 1, 'lean': 13} tables=0 remaining=12 todo=13 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/Pairing.lean: {'module': 1, 'math': 49, 'name': 3, 'forward': 3, 'todo': 5, 'link': 2, 'lean': 23} tables=0 remaining=1 todo=5 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/BaseChange.lean: {'todo': 12, 'math': 36, 'name': 10, 'forward_lean': 5, 'forward': 6, 'lean': 15} tables=0 remaining=8 todo=12 long=0
+TauCeti/RepresentationTheory/PeriodRing/Pi.lean: {'math': 22, 'todo': 16, 'name': 17, 'forward_lean': 3, 'forward': 14, 'link': 2, 'lean': 18} tables=0 remaining=7 todo=16 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/Inertia.lean: {'math': 47, 'todo': 15, 'forward': 5, 'link': 2, 'lean': 34, 'forward_lean': 1} tables=0 remaining=9 todo=15 long=0
+TauCeti/RepresentationTheory/PeriodRing/Transport.lean: {'math': 4, 'todo': 6, 'lean': 6} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/PeriodRing/Regular.lean: {'math': 48, 'todo': 8, 'forward': 11, 'module-unchecked': 1, 'lean': 35} tables=0 remaining=8 todo=8 long=0
+TauCeti/RepresentationTheory/PeriodRing/Twist.lean: {'math': 12, 'todo': 6, 'forward': 12, 'link': 2, 'lean': 12, 'name': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/RepresentationTheory/PeriodRing/Subrepresentation.lean: {'math': 30, 'name': 3, 'forward': 5, 'link': 2, 'todo': 2, 'lean': 8} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/PeriodRing/LinearExtension/Basic.lean: {'todo': 24, 'math': 57, 'forward': 2, 'lean': 72, 'name': 5, 'forward_lean': 1} tables=0 remaining=9 todo=24 long=0
+TauCeti/RepresentationTheory/PermutationModule.lean: {'math': 13, 'todo': 8, 'name': 11, 'forward': 5, 'module': 1, 'lean': 5} tables=0 remaining=6 todo=8 long=0
+TauCeti/RepresentationTheory/PeriodRing/Restrict.lean: {'todo': 16, 'math': 21, 'forward': 14, 'lean': 37, 'name': 4} tables=0 remaining=7 todo=16 long=0
+TauCeti/RepresentationTheory/PeriodRing/ScalarCharacter.lean: {'math': 30, 'todo': 17, 'forward': 6, 'name': 2, 'link': 2, 'lean': 17} tables=0 remaining=11 todo=17 long=0
+TauCeti/RepresentationTheory/PolynomialDensity.lean: {'math': 13, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Pi/Basic.lean: {'name': 3, 'math': 15, 'todo': 15, 'forward': 5, 'lean': 22} tables=0 remaining=15 todo=15 long=0
+TauCeti/RepresentationTheory/PermutationForm.lean: {'math': 30, 'todo': 7, 'name': 8, 'forward': 17, 'forward_lean': 1, 'module-unchecked': 2, 'lean': 2} tables=0 remaining=4 todo=7 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/CommonExtension.lean: {'math': 6, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/ProjectionLoss.lean: {'math': 7, 'todo': 7, 'lean': 2} tables=0 remaining=3 todo=7 long=0
+TauCeti/RepresentationTheory/Pi/External.lean: {'math': 32, 'todo': 13, 'name': 2, 'forward': 9, 'lean': 52} tables=0 remaining=12 todo=13 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Finite.lean: {'math': 7, 'lean': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Linearization.lean: {'math': 3, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/DeterminantNormalization.lean: {'math': 32, 'todo': 6, 'forward': 2, 'name': 1, 'lean': 2} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Degree.lean: {'math': 22, 'todo': 2, 'name': 3, 'forward': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Basic.lean: {'math': 66, 'todo': 6, 'forward': 15, 'name': 9, 'lean': 37} tables=0 remaining=6 todo=6 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/PGL/Basic.lean: {'forward': 6, 'math': 13, 'lean': 7, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/PrincipalSeries/GL2.lean: {'math': 76, 'todo': 22, 'name': 2, 'forward_lean': 6, 'forward': 10, 'lean': 20} tables=0 remaining=11 todo=22 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/PGL/Lifting.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/PGL/SchurMultiplier.lean: {'math': 6, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/RepresentationGroup/Basic.lean: {'math': 2, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/RepresentationGroup/Lifting.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/PrincipalSeries/GL2/GKModule.lean: {'math': 85, 'todo': 26, 'forward_lean': 6, 'name': 5, 'forward': 5, 'lean': 13} tables=0 remaining=6 todo=26 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/PGL/CentralIsogeny/SchurMultiplier.lean: {'math': 30, 'todo': 2, 'name': 4, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Polarization.lean: {'math': 121, 'todo': 19, 'name': 2, 'forward': 11, 'lean': 55} tables=0 remaining=4 todo=19 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/PGL/CentralIsogeny.lean: {'math': 39, 'todo': 15, 'forward': 7, 'name': 4, 'lean': 7} tables=0 remaining=11 todo=15 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/RootsOfUnity.lean: {'math': 8, 'todo': 5, 'forward': 1, 'lean': 4} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/PGL/CentralIsogeny/PrescribedRestriction.lean: {'math': 26, 'todo': 10, 'forward': 4, 'module': 1, 'lean': 11, 'name': 1} tables=0 remaining=8 todo=10 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Torsion.lean: {'math': 6, 'forward': 1, 'name': 1, 'todo': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Transgression.lean: {'math': 3, 'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Extension.lean: {'todo': 11, 'math': 73, 'module': 1, 'forward': 24, 'name': 29, 'lean': 27, 'tactic': 1} tables=0 remaining=11 todo=11 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/Twist.lean: {'math': 28, 'todo': 13, 'forward': 3, 'lean': 17} tables=0 remaining=12 todo=13 long=0
+TauCeti/RepresentationTheory/ProjectiveRepresentation/SchurMultiplier.lean: {'math': 44, 'todo': 7, 'forward': 22, 'name': 17, 'module': 2, 'lean': 29, 'tactic': 1} tables=0 remaining=6 todo=7 long=0
+TauCeti/RepresentationTheory/Pseudoreflection.lean: {'math': 31, 'todo': 8, 'forward': 11, 'module-unchecked': 1, 'lean': 18} tables=0 remaining=3 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/Acyclic/TopologicalSort.lean: {'forward': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Acyclic/Basic.lean: {'forward': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Acyclic/FinitePaths.lean: {'module': 1, 'name': 2, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Acyclic/Forest.lean: {'name': 1, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Kernel.lean: {'math': 7, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Acyclic/PathAlgebra.lean: {'todo': 2, 'math': 2, 'module': 1, 'forward': 6, 'name': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Biserial.lean: {'todo': 2, 'math': 9, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Acyclic/TitsForm.lean: {'math': 13, 'name': 4, 'forward': 2, 'todo': 1, 'module': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Radical/Vertex.lean: {'math': 5, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Vertex.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Radical/Basic.lean: {'math': 3, 'todo': 3, 'name': 2, 'tactic': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Radical/Layer.lean: {'math': 5, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/QuaternionicStructure.lean: {'math': 41, 'todo': 10, 'module-unchecked': 4, 'forward': 5, 'lean': 7} tables=0 remaining=5 todo=10 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Basic.lean: {'math': 31, 'todo': 13, 'forward': 18, 'name': 6, 'lean': 5} tables=0 remaining=11 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/AffineD/Basic.lean: {'todo': 7, 'math': 22, 'forward_lean': 8, 'module-unchecked': 1, 'forward': 8, 'name': 1, 'lean': 11} tables=0 remaining=1 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE8/Basic.lean: {'todo': 4, 'forward': 1, 'module-unchecked': 1, 'name': 3} tables=0 remaining=0 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/ExtQuiver.lean: {'math': 45, 'todo': 20, 'name': 3, 'forward': 6, 'lean': 19} tables=0 remaining=20 todo=20 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE6/Basic.lean: {'todo': 8, 'forward': 9, 'forward_lean': 2, 'module-unchecked': 1, 'name': 7, 'lean': 6} tables=0 remaining=2 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/AffineD/FiniteRepType.lean: {'todo': 3, 'forward_lean': 5, 'forward': 11, 'math': 5, 'name': 5, 'attr': 1, 'lean': 19} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE7/Basic.lean: {'todo': 11, 'forward': 10, 'forward_lean': 7, 'name': 7, 'lean': 6} tables=0 remaining=2 todo=11 long=0
+TauCeti/RepresentationTheory/Quiver/AdmissibleIdeal/Presentation.lean: {'math': 51, 'todo': 11, 'name': 4, 'forward': 7, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=11 todo=11 long=0
+TauCeti/RepresentationTheory/QuasiIdempotent.lean: {'math': 50, 'todo': 27, 'forward': 7, 'name': 1, 'lean': 19} tables=0 remaining=21 todo=27 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE8/FiniteRepType.lean: {'todo': 3, 'math': 6, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE8/Deletion.lean: {'math': 10, 'name': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Existence.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/LeftAlmostSplit.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Mesh.lean: {'math': 6, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Quiver.lean: {'name': 1, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/A2/Translation.lean: {'math': 13, 'forward_lean': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Multiplicity.lean: {'math': 9, 'forward': 1, 'name': 2, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Realization.lean: {'math': 3, 'todo': 3, 'name': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/A2/Basic.lean: {'math': 16, 'forward': 1, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Recovery.lean: {'math': 4, 'todo': 4, 'name': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Sequence.lean: {'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE6/FiniteRepType.lean: {'todo': 30, 'name': 19, 'forward': 10, 'math': 44, 'attr': 1, 'module': 1, 'tactic': 2, 'lean': 29} tables=0 remaining=4 todo=30 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE8/Zigzag.lean: {'math': 33, 'lean': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AuslanderReiten/Translation.lean: {'todo': 2, 'name': 3, 'forward': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/D4/PathAlgebra.lean: {'math': 4, 'todo': 1, 'name': 1, 'forward': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/AffineE7/FiniteRepType.lean: {'todo': 29, 'name': 19, 'forward': 8, 'math': 74, 'lean': 43} tables=0 remaining=3 todo=29 long=0
+TauCeti/RepresentationTheory/Quiver/D4/Basic.lean: {'math': 14, 'module-unchecked': 2, 'forward': 10, 'name': 5, 'forward_lean': 3, 'lean': 5, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/CompatibleEnd.lean: {'math': 32, 'todo': 14, 'forward_lean': 1, 'forward': 12, 'lean': 12} tables=0 remaining=9 todo=14 long=0
+TauCeti/RepresentationTheory/Quiver/D4/FiniteRepType.lean: {'math': 8, 'name': 5, 'todo': 2, 'forward': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/E8/ExtEuler.lean: {'math': 11, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/E8/Basic.lean: {'math': 20, 'lean': 4, 'module-unchecked': 1, 'forward': 8, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/E8/EulerForm.lean: {'math': 20, 'lean': 4, 'todo': 3, 'forward': 4} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/D4/EulerForm.lean: {'math': 61, 'todo': 12, 'forward': 8, 'lean': 4} tables=0 remaining=3 todo=12 long=0
+TauCeti/RepresentationTheory/Quiver/DiagramCoalgebra/Basic.lean: {'math': 62, 'todo': 52, 'forward': 9, 'lean': 37, 'name': 4} tables=0 remaining=36 todo=52 long=0
+TauCeti/RepresentationTheory/Quiver/DiagramCoalgebra/Universal.lean: {'todo': 56, 'math': 33, 'forward': 20, 'name': 24, 'lean': 47} tables=0 remaining=42 todo=56 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Correspondence.lean: {'name': 2, 'forward': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/DimensionVector.lean: {'forward': 6, 'module-unchecked': 1, 'name': 4, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/PathAlgebra.lean: {'name': 4, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Basic.lean: {'forward': 7, 'name': 5, 'module': 1, 'forward_lean': 1, 'todo': 1, 'lean': 9} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Embedding.lean: {'math': 9, 'name': 1, 'forward': 3, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Obstructions.lean: {'name': 5, 'todo': 5, 'forward_lean': 2, 'forward': 6, 'lean': 7, 'math': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Orientation.lean: {'name': 7, 'forward': 6, 'math': 5, 'lean': 26, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Gabriel.lean: {'math': 13, 'forward': 6, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/ExtendedDynkin.lean: {'forward_lean': 1, 'name': 7, 'todo': 16, 'math': 5, 'forward': 4, 'lean': 9} tables=0 remaining=0 todo=16 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/TwoCycle.lean: {'math': 3, 'forward': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/EulerForm.lean: {'forward': 8, 'math': 30, 'todo': 15, 'lean': 10, 'name': 7} tables=0 remaining=3 todo=15 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/PosDef.lean: {'math': 4, 'forward': 5, 'name': 15, 'todo': 2, 'module': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/FirstArrow.lean: {'math': 27, 'module-unchecked': 1, 'forward': 9, 'todo': 13, 'name': 10, 'lean': 2} tables=0 remaining=6 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Reflection.lean: {'math': 14, 'forward_lean': 1, 'forward': 8, 'name': 3, 'lean': 20} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Cycle.lean: {'math': 39, 'todo': 12, 'forward': 7, 'name': 14, 'module': 2, 'lean': 18} tables=0 remaining=10 todo=12 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/AffineSubgraph.lean: {'name': 12, 'forward_lean': 6, 'math': 52, 'forward': 6, 'lean': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/GenericLocus.lean: {'forward': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Basic.lean: {'forward_lean': 4, 'math': 8, 'todo': 8, 'forward': 13, 'name': 2, 'lean': 3} tables=0 remaining=7 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Centralizer.lean: {'math': 10, 'todo': 5, 'forward': 7, 'lean': 26} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/AdjacentRank.lean: {'math': 35, 'forward_lean': 6, 'name': 5, 'forward': 3, 'todo': 3, 'lean': 25} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Restriction.lean: {'forward': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/FiniteRepType/Tree.lean: {'todo': 29, 'name': 12, 'math': 21, 'forward': 2, 'forward_lean': 2, 'module': 1, 'lean': 10} tables=0 remaining=0 todo=29 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/RankTable.lean: {'math': 1, 'todo': 4, 'forward': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/BlockCoordinates.lean: {'math': 70, 'todo': 5, 'name': 1, 'forward': 9, 'lean': 26, 'forward_lean': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Simultaneous.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Image.lean: {'math': 17, 'todo': 6, 'forward_lean': 7, 'forward': 12, 'lean': 25, 'name': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/PathRank.lean: {'math': 28, 'todo': 6, 'forward_lean': 1, 'name': 1, 'forward': 6, 'lean': 27} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Reconstruction.lean: {'math': 24, 'todo': 2, 'forward': 13, 'lean': 20} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Space.lean: {'forward': 15, 'math': 8, 'forward_lean': 3, 'todo': 1, 'module-unchecked': 1, 'lean': 10, 'name': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Shift.lean: {'math': 28, 'forward': 11, 'todo': 1, 'lean': 11} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Truncation.lean: {'math': 2, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Transpose.lean: {'forward': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/ArrowSpace.lean: {'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/GradedPair/Standard.lean: {'math': 30, 'todo': 13, 'forward': 13, 'forward_lean': 3, 'lean': 40} tables=0 remaining=12 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/A2/Graded.lean: {'math': 22, 'todo': 8, 'name': 1, 'forward_lean': 1} tables=0 remaining=0 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/CartanMap.lean: {'forward_lean': 1, 'math': 1, 'todo': 8, 'name': 1, 'forward': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Injective.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Irreducible.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/A2/Basic.lean: {'math': 46, 'name': 3, 'todo': 9, 'forward': 9, 'lean': 1, 'module-unchecked': 1} tables=0 remaining=1 todo=9 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/EulerForm.lean: {'math': 25, 'todo': 3, 'forward_lean': 6, 'forward': 7, 'name': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Basic.lean: {'math': 11, 'forward_lean': 10, 'todo': 8, 'module-unchecked': 6, 'forward': 29, 'name': 22, 'lean': 11, 'attr': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/PathAlgebra.lean: {'math': 11, 'todo': 5, 'module': 1, 'name': 1, 'forward': 3} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Radical.lean: {'forward': 4, 'name': 5, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/FiniteRepType.lean: {'math': 33, 'todo': 9, 'forward': 8, 'name': 14, 'module': 2, 'attr': 2, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=0 todo=9 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/AlmostSplit.lean: {'math': 72, 'todo': 5, 'module': 2, 'forward': 14, 'name': 7} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Indecomposable.lean: {'math': 60, 'todo': 7, 'name': 20, 'lean': 11, 'forward': 15, 'module-unchecked': 2, 'module': 1, 'forward_lean': 1} tables=0 remaining=2 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Line.lean: {'math': 49, 'forward': 19, 'todo': 18, 'name': 9, 'module-unchecked': 1, 'attr': 1, 'module': 1, 'lean': 25, 'forward_lean': 1} tables=0 remaining=2 todo=18 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Reflection.lean: {'todo': 54, 'math': 24, 'module': 2, 'forward': 5, 'name': 8, 'lean': 1, 'module-unchecked': 1} tables=0 remaining=46 todo=54 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/UpperTriangular/Representation.lean: {'math': 2, 'forward': 5, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/LastArrow.lean: {'math': 18, 'module-unchecked': 2, 'forward': 6, 'todo': 7, 'name': 7, 'tactic': 1, 'lean': 1, 'attr': 1} tables=0 remaining=1 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/MaximalPart.lean: {'math': 9, 'forward_lean': 4, 'todo': 1, 'forward': 10, 'lean': 29} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Translate.lean: {'math': 9, 'todo': 2, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/ContainCount.lean: {'math': 38, 'forward_lean': 7, 'forward': 5, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/UpperTriangular/Basic.lean: {'math': 14, 'todo': 1, 'name': 12, 'forward_lean': 4, 'forward': 6, 'lean': 2, 'attr': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Kronecker/Representation.lean: {'forward': 20, 'module-unchecked': 2, 'math': 4, 'todo': 3, 'attr': 2, 'name': 15, 'lean': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/CutWeight.lean: {'math': 14, 'forward_lean': 14, 'todo': 3, 'forward': 11, 'lean': 33, 'name': 5} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/Truncation.lean: {'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/GridPath.lean: {'math': 67, 'forward_lean': 8, 'forward': 13, 'lean': 17, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/EndpointPoset.lean: {'math': 20, 'todo': 1, 'forward_lean': 17, 'forward': 8, 'lean': 25} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/OneLoop/Basic.lean: {'todo': 1, 'math': 1, 'module-unchecked': 2, 'forward': 3, 'name': 2, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/OneLoop/PolynomialModule.lean: {'math': 2, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/OneLoop/Truncation.lean: {'math': 2, 'lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/OneLoop/PathAlgebra.lean: {'name': 5, 'math': 3, 'forward': 5, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/OneLoop/Classification.lean: {'math': 6, 'todo': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Augmentation.lean: {'math': 5, 'todo': 1, 'module': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/BaseChange/TensorProduct.lean: {'math': 3, 'todo': 2, 'module-unchecked': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/BaseChange.lean: {'todo': 3, 'math': 4, 'forward': 1, 'module-unchecked': 1, 'lean': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Multisegment/Basic.lean: {'math': 52, 'lean': 94, 'name': 12, 'forward_lean': 6, 'forward': 27, 'todo': 5} tables=0 remaining=4 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Coordinates.lean: {'math': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Corner.lean: {'math': 3, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/ModuleDecomposition.lean: {'math': 49, 'todo': 29, 'forward': 19, 'name': 8, 'module-unchecked': 3, 'forward_lean': 2, 'lean': 24, 'attr': 1} tables=0 remaining=18 todo=29 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/BimoduleResolution/Grading.lean: {'math': 5, 'todo': 4, 'lean': 3} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Betti.lean: {'math': 30, 'name': 2, 'forward': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Cyclic/Basic.lean: {'todo': 3, 'math': 12, 'forward': 6, 'lean': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedExtEuler/Admissible.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/OneLoop/FiniteRepType.lean: {'todo': 19, 'math': 54, 'forward': 16, 'name': 13, 'module': 3, 'attr': 1, 'lean': 17} tables=0 remaining=3 todo=19 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedExtEuler/CartanMatrix.lean: {'math': 10, 'todo': 6, 'name': 3, 'forward': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/BacktrackRelator.lean: {'math': 101, 'todo': 7, 'forward': 4, 'forward_lean': 2, 'name': 2, 'lean': 20} tables=0 remaining=4 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Derivation.lean: {'math': 29, 'todo': 14, 'forward': 10, 'lean': 6, 'tactic': 1, 'name': 2} tables=0 remaining=15 todo=14 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedExtEuler/ExtComparison.lean: {'name': 1, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedExtEuler/Pairing.lean: {'math': 9, 'todo': 2, 'name': 1, 'forward_lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedCartanMatrix.lean: {'math': 52, 'todo': 7, 'name': 3, 'forward': 6, 'lean': 4} tables=0 remaining=2 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedExtEuler/Value.lean: {'todo': 3, 'math': 2} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Cyclic/Derivative.lean: {'math': 62, 'todo': 13, 'forward': 11, 'lean': 48} tables=0 remaining=5 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedExtEuler/ForgetGrading.lean: {'math': 23, 'todo': 7, 'module': 1, 'name': 6, 'forward': 2, 'lean': 2} tables=0 remaining=6 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedResolutionClass.lean: {'todo': 7, 'forward': 1} tables=0 remaining=2 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GolodShafarevich.lean: {'math': 82, 'todo': 16, 'name': 2, 'forward': 2, 'module': 2, 'lean': 24} tables=0 remaining=10 todo=16 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Monomial/Basic.lean: {'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Monomial/Basis.lean: {'lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedProjective.lean: {'todo': 6, 'math': 35, 'forward': 7, 'lean': 5} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Map.lean: {'todo': 10, 'math': 5, 'forward': 21, 'module-unchecked': 1, 'lean': 4, 'name': 10, 'tactic': 2} tables=0 remaining=10 todo=10 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Basic.lean: {'todo': 31, 'math': 56, 'name': 43, 'module': 1, 'forward': 29, 'forward_lean': 3, 'module-unchecked': 1, 'attr': 1, 'lean': 49, 'tactic': 4} tables=0 remaining=27 todo=31 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/InverseTranslate.lean: {'math': 11, 'todo': 20, 'name': 1, 'forward': 2, 'lean': 7} tables=0 remaining=10 todo=20 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/BimoduleResolution/Basic.lean: {'todo': 76, 'math': 126, 'forward': 22, 'lean': 23, 'name': 6, 'tactic': 2} tables=0 remaining=21 todo=76 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/GradedSimple.lean: {'todo': 26, 'math': 67, 'forward': 16, 'name': 9, 'module-unchecked': 2, 'lean': 14} tables=0 remaining=6 todo=26 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Grading.lean: {'todo': 16, 'math': 44, 'module': 1, 'forward': 27, 'name': 15, 'forward_lean': 1, 'lean': 54, 'tactic': 1} tables=0 remaining=12 todo=16 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Opposite/Quiver.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Quadratic/Orthogonal.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Opposite/Basic.lean: {'forward': 1, 'tactic': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Opposite/Graded.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Quadratic/Grading.lean: {'name': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Relative/DegreeTwo.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/OfArrows.lean: {'math': 5, 'todo': 4, 'forward': 1, 'name': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Relative/ArrowDual.lean: {'lean': 1, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Projective.lean: {'math': 8, 'todo': 4, 'forward': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Relative/QuadraticDual.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Relative/Tensor.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Rescale.lean: {'name': 2, 'math': 2, 'todo': 1, 'forward': 8, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/Actions.lean: {'math': 3, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Relative/Pairing.lean: {'forward': 2, 'forward_lean': 1, 'lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/Complex.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Quadratic/Dual.lean: {'math': 19, 'todo': 15, 'name': 3, 'forward': 14, 'forward_lean': 1, 'lean': 12} tables=0 remaining=14 todo=15 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/Cone.lean: {'math': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/RelationIdeal.lean: {'math': 51, 'todo': 13, 'forward': 5, 'name': 1, 'lean': 2} tables=0 remaining=9 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/PathsInto.lean: {'math': 38, 'todo': 5, 'forward': 13, 'lean': 64, 'name': 2} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/Grading.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/DGBimodule.lean: {'todo': 1, 'math': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Truncation.lean: {'math': 7, 'forward': 1, 'lean': 4, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Yoneda/Boundary.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/TrivialCoeff.lean: {'todo': 4, 'math': 4, 'module-unchecked': 2, 'forward': 6, 'lean': 3, 'tactic': 1, 'name': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Yoneda/Basic.lean: {'math': 4, 'todo': 2, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Symmetrify.lean: {'forward_lean': 2, 'math': 3, 'name': 4, 'todo': 14, 'forward': 7, 'lean': 7} tables=0 remaining=13 todo=14 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Yoneda/Corner.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/Yoneda/Right.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/A1/SelfInjective.lean: {'math': 3, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/A1/Basic.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/Basic.lean: {'math': 38, 'todo': 41, 'name': 5, 'module-unchecked': 2, 'forward': 12, 'lean': 14} tables=0 remaining=12 todo=41 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/D4/InducedSubgraph.lean: {'math': 7, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/A2/SelfInjective.lean: {'math': 12, 'name': 3, 'module': 1, 'forward': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/D4/CyclicQuotient.lean: {'math': 14, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/D4/KoszulDefect.lean: {'math': 6, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/SelfInjective.lean: {'name': 2, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/A2/Basic.lean: {'math': 28, 'forward': 2, 'name': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/StandardResolution.lean: {'todo': 33, 'math': 61, 'forward': 13, 'lean': 14, 'name': 2} tables=0 remaining=19 todo=33 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/FiniteDimensional.lean: {'math': 8, 'name': 2, 'module': 1, 'forward_lean': 1, 'todo': 2, 'forward': 4, 'lean': 9} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/D4/Basic.lean: {'math': 46, 'lean': 6, 'name': 3, 'todo': 1, 'forward': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/PathAlgebra/SemifreeResolution/Hom.lean: {'todo': 29, 'math': 63, 'name': 7, 'forward': 14, 'lean': 32} tables=0 remaining=6 todo=29 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/Basis.lean: {'math': 12, 'module': 1, 'name': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/Multiplication.lean: {'math': 10, 'todo': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/Defect.lean: {'math': 9, 'todo': 2, 'forward': 1, 'lean': 5} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/CyclicQuotient.lean: {'math': 32, 'todo': 3, 'name': 2, 'module': 1, 'forward': 6, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/Basic.lean: {'math': 50, 'todo': 6, 'name': 3, 'module': 1, 'forward': 8, 'lean': 8} tables=0 remaining=5 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/D4/SelfInjective.lean: {'math': 87, 'lean': 11, 'name': 4, 'forward': 14, 'module': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/CyclicQuotient.lean: {'math': 105, 'forward': 23, 'todo': 19, 'forward_lean': 3, 'name': 3, 'lean': 94} tables=0 remaining=11 todo=19 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/KoszulDefect.lean: {'math': 8, 'module': 2, 'name': 1, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/NormalForm.lean: {'math': 12, 'todo': 1, 'name': 1, 'module': 1, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/NormalForm.lean: {'math': 7, 'name': 1, 'forward': 1, 'module-unchecked': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/BadCharacteristic.lean: {'math': 16, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/TopDegree.lean: {'math': 18, 'module': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/ForkTopPower.lean: {'math': 18, 'name': 4, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/ForkCorner.lean: {'math': 15, 'name': 3, 'todo': 6, 'module-unchecked': 1} tables=0 remaining=4 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/TopDegree.lean: {'math': 24, 'todo': 2, 'forward': 6, 'lean': 8, 'name': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Admissible.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/Words.lean: {'math': 20, 'name': 2, 'module': 1, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeE/BadCharacteristic.lean: {'math': 15, 'forward_lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/Basis.lean: {'math': 75, 'name': 4, 'todo': 5, 'forward_lean': 6, 'lean': 9, 'module-unchecked': 1, 'forward': 3} tables=0 remaining=5 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/Basic.lean: {'math': 68, 'name': 4, 'module': 1, 'todo': 12, 'forward': 5, 'lean': 18} tables=0 remaining=12 todo=12 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/BaseChange/Basic.lean: {'todo': 3, 'name': 3, 'math': 5, 'lean': 1, 'forward': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeE/CharacteristicThree.lean: {'math': 28, 'name': 3, 'module-unchecked': 2, 'forward_lean': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeD/CyclicQuotient.lean: {'math': 76, 'todo': 3, 'name': 4, 'module': 2, 'forward': 6, 'lean': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeA/SelfInjective.lean: {'math': 85, 'todo': 4, 'name': 2, 'forward_lean': 1, 'forward': 8, 'lean': 11} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/BaseChange/TensorProduct.lean: {'math': 4, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeE/CharacteristicFive.lean: {'math': 45, 'name': 4, 'module-unchecked': 2, 'todo': 4, 'lean': 5, 'forward': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Affine.lean: {'math': 29, 'todo': 7, 'forward_lean': 1, 'name': 6, 'forward': 3, 'lean': 10} tables=0 remaining=0 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/GradedOrientation.lean: {'forward': 2, 'lean': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Bipartite.lean: {'math': 25, 'todo': 1, 'forward_lean': 1, 'name': 2, 'forward': 3, 'lean': 8} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/GradedResolution.lean: {'todo': 1, 'math': 3, 'forward': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/CyclicQuotient.lean: {'math': 15, 'name': 3, 'forward': 17, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/GraphOrientation.lean: {'name': 7, 'math': 4, 'forward': 6, 'forward_lean': 1, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Grading.lean: {'name': 8, 'todo': 2, 'forward': 15, 'math': 7, 'lean': 11} tables=0 remaining=2 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Gauge.lean: {'math': 42, 'todo': 9, 'name': 8, 'forward': 6, 'module-unchecked': 1, 'lean': 23} tables=0 remaining=5 todo=9 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Cycle.lean: {'math': 55, 'todo': 5, 'name': 5, 'forward': 3, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/HilbertSeries/NonTree.lean: {'math': 8, 'module': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/HilbertSeries/NonDynkin.lean: {'math': 18, 'name': 2, 'module': 2, 'todo': 4, 'forward': 2, 'lean': 7} tables=0 remaining=0 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Isomorphism.lean: {'name': 4, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Basic.lean: {'math': 74, 'forward_lean': 5, 'todo': 20, 'forward': 30, 'name': 8, 'lean': 59, 'tactic': 3} tables=0 remaining=8 todo=20 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/HilbertSeries/FiniteDimensional.lean: {'math': 58, 'name': 4, 'todo': 6, 'module-unchecked': 1, 'forward': 5, 'lean': 6} tables=0 remaining=2 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeE/Basic.lean: {'math': 127, 'forward_lean': 1, 'name': 9, 'module': 1, 'todo': 9, 'forward': 12, 'lean': 18} tables=0 remaining=5 todo=9 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/InducedSubgraph.lean: {'math': 28, 'name': 7, 'forward': 17, 'todo': 2, 'forward_lean': 1, 'lean': 24, 'tactic': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Koszul/Complex.lean: {'math': 52, 'forward_lean': 2, 'name': 2, 'forward': 5, 'todo': 2, 'module': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/InfiniteDimensional.lean: {'math': 43, 'name': 5, 'todo': 3, 'forward': 11, 'module-unchecked': 1, 'lean': 26, 'forward_lean': 2} tables=0 remaining=0 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/HilbertSeries/ZigzagCartan.lean: {'math': 50, 'name': 5, 'todo': 13, 'forward': 9, 'module-unchecked': 1, 'lean': 24} tables=0 remaining=1 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Opposite.lean: {'math': 5, 'forward': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Koszul/NonDynkin.lean: {'math': 18, 'todo': 13, 'forward': 9, 'name': 1, 'module': 1, 'lean': 13, 'forward_lean': 1} tables=0 remaining=0 todo=13 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Koszul/Defect.lean: {'math': 57, 'name': 2, 'todo': 4, 'forward': 4, 'lean': 17} tables=0 remaining=1 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/HilbertSeries/Basic.lean: {'math': 146, 'forward': 16, 'module': 1, 'todo': 7, 'lean': 19, 'name': 2} tables=0 remaining=1 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/NonTree.lean: {'math': 16, 'module': 1, 'name': 5, 'todo': 6, 'forward': 4, 'lean': 9, 'forward_lean': 2} tables=0 remaining=0 todo=6 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ADE/TypeE/CyclicQuotient.lean: {'math': 178, 'todo': 2, 'module': 2, 'name': 5, 'forward': 18} tables=0 remaining=1 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/MomentMap.lean: {'math': 52, 'forward_lean': 1, 'todo': 17, 'forward': 7, 'lean': 8, 'name': 1} tables=0 remaining=13 todo=17 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Koszul/Superadditive.lean: {'math': 54, 'todo': 11, 'module-unchecked': 2, 'forward': 4, 'lean': 23, 'forward_lean': 1} tables=0 remaining=1 todo=11 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Orientation.lean: {'math': 34, 'name': 8, 'todo': 9, 'forward': 17, 'module': 1, 'lean': 25, 'tactic': 3} tables=0 remaining=6 todo=9 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/PathAlgebra.lean: {'math': 18, 'todo': 22, 'forward_lean': 1, 'name': 4, 'forward': 8, 'lean': 9, 'tactic': 1} tables=0 remaining=11 todo=22 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Cycle.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Grading.lean: {'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/ReverseArrowGrading.lean: {'module': 1, 'lean': 8, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Augmentation.lean: {'math': 4, 'todo': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Resolution.lean: {'math': 17, 'todo': 1, 'module': 2, 'lean': 3, 'name': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/SelfInjective.lean: {'math': 19, 'forward': 2, 'lean': 14, 'todo': 4, 'name': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Corner.lean: {'math': 48, 'todo': 2, 'forward': 7, 'module-unchecked': 1, 'lean': 6} tables=0 remaining=0 todo=2 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/GraphGrading.lean: {'name': 2, 'math': 5, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/AnticyclicWeight.lean: {'math': 44, 'todo': 7, 'name': 2, 'forward': 1, 'lean': 11} tables=0 remaining=4 todo=7 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Affine/Tree.lean: {'math': 33, 'todo': 3, 'name': 2, 'forward': 1, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Affine/D.lean: {'math': 59, 'todo': 5, 'name': 2, 'forward': 5, 'lean': 5} tables=0 remaining=3 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless.lean: {'math': 56, 'forward_lean': 3, 'todo': 8, 'name': 4, 'forward': 17, 'lean': 28, 'module-unchecked': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Resolution.lean: {'name': 6, 'todo': 5, 'math': 4, 'tactic': 1, 'lean': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/Necklace.lean: {'math': 26, 'forward_lean': 4, 'todo': 3, 'forward': 10, 'module-unchecked': 1, 'lean': 12, 'name': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/RepresentationTheory/Quiver/Reflection/Acyclic.lean: {'forward': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Sinkless.lean: {'math': 31, 'module-unchecked': 1, 'todo': 8, 'forward': 2, 'forward_lean': 2, 'name': 2, 'lean': 4} tables=0 remaining=2 todo=8 long=0
+TauCeti/RepresentationTheory/Quiver/Reflection/Admissible.lean: {'name': 4, 'module': 1, 'forward': 10, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/RepresentationTheory/Quiver/Preprojective/Signless/MatrixRepresentation.lean: {'math': 41, 'todo': 18, 'name': 6, 'forward': 18, 'lean': 32} tables=0 remaining=0 todo=18 long=0

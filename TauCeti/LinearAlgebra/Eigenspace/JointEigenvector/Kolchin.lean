@@ -12,6 +12,9 @@ import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 import TauCeti.LinearAlgebra.Trace.Nondegenerate
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolchin's common fixed vector theorem
@@ -27,17 +30,18 @@ fixed tensor by applying a base-field linear functional to its scalar coefficien
 
 ## Main results
 
-* `Representation.exists_common_fixed_vector_of_isUnipotent`: Kolchin's common fixed vector
+* {forward}`Representation.exists_common_fixed_vector_of_isUnipotent`: Kolchin's common fixed vector
   theorem.
-* `Representation.exists_fixed_submodule_finrank_eq_one_of_isUnipotent`: the equivalent
+* {forward}`Representation.exists_fixed_submodule_finrank_eq_one_of_isUnipotent`: the equivalent
   fixed-line form.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §4.8, Theorem. Its proof is the one used here: pass to an
-  irreducible submodule, span `End V` by Burnside, and kill `g - 1` with the trace pairing.
-* T. A. Springer, *Linear Algebraic Groups*, Proposition 2.4.12, the same statement in the
-  conjugate-into-`Uₙ` form, by the same argument.
+* A. Borel, _Linear Algebraic Groups_, §4.8, Theorem. Its proof is the one used here: pass to an
+  irreducible submodule, span $`\operatorname{End} V` by Burnside, and kill $`g - 1` with the trace
+  pairing.
+* T. A. Springer, _Linear Algebraic Groups_, Proposition 2.4.12, the same statement in the
+  conjugate-into-$`U_n` form, by the same argument.
 -/
 
 public section
@@ -105,7 +109,7 @@ private theorem _root_.Representation.exists_common_fixed_vector_of_isUnipotent_
   have hfixed := LinearMap.congr_fun (htrivial g) x
   exact congrArg Subtype.val hfixed
 
-/-- **Kolchin's common fixed vector theorem.** If every element of a monoid acts unipotently on a
+/-- *Kolchin's common fixed vector theorem.* If every element of a monoid acts unipotently on a
 nonzero finite-dimensional vector space over a field, then the monoid fixes a nonzero vector. -/
 theorem _root_.Representation.exists_common_fixed_vector_of_isUnipotent
     [FiniteDimensional K V] [Nontrivial V]

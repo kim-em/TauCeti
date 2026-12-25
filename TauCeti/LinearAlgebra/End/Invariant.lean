@@ -19,58 +19,67 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Algebra.Module.Projective.Schanuel
 import TauCeti.LinearAlgebra.LinearMap.Range
 import TauCeti.LinearAlgebra.Submodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms on invariant subspaces and quotients
 
-For an endomorphism `g` of a module `M` and a `g`-invariant submodule `W` (an element of Mathlib's
-`g.invtSubmodule`), `g` induces endomorphisms of `W` and of `M ⧸ W`. A map intertwining two
-endomorphisms pulls invariant submodules back to invariant submodules, and over any ring it
-matches the invariant submodules containing its kernel with those in its range.
-The annihilator of a `g`-invariant subspace is invariant under the transpose of `g`.
+For an endomorphism $`g` of a module $`M` and a $`g`-invariant submodule $`W` (an element of
+Mathlib's {name}`Module.End.invtSubmodule` of $`g`), $`g` induces endomorphisms of $`W` and of
+$`M / W`. A map intertwining two endomorphisms pulls invariant submodules back to invariant
+submodules, and over any ring it matches the invariant submodules containing its kernel with those
+in its range. The annihilator of a $`g`-invariant subspace is invariant under the transpose of $`g`.
 
-The block upper triangular endomorphism `Module.End.blockTriangular a b x` of `V × W`, the map
-`(v, w) ↦ (a v + x w, b w)`, leaves `A × B` invariant when `a` preserves `A`, `b` preserves `B` and
-`x` maps `B` into `A`.
+The block upper triangular endomorphism {forward}`Module.End.blockTriangular` applied to $`a`, $`b`
+and $`x` of $`V \times W`, the map $`(v, w) \mapsto (a v + x w, b w)`, leaves $`A \times B`
+invariant when $`a` preserves $`A`, $`b` preserves $`B` and $`x` maps $`B` into $`A`.
 
 ## Main definitions
 
-* `Module.End.invtRestrict g hW`, `Module.End.invtQuot g hW`: the endomorphisms that `g` induces on
-  a `g`-invariant submodule `W` and on `M ⧸ W`.
-* `Module.End.invtSubmoduleEquiv e he`: bijection between `g₁.invtSubmodule` and
-  `g₂.invtSubmodule` induced by an intertwining semilinear equivalence `e`.
+* {forward}`Module.End.invtRestrict` applied to $`g` and a proof hW of invariance,
+  {forward}`Module.End.invtQuot` applied to $`g` and hW: the endomorphisms that $`g` induces on a
+  $`g`-invariant submodule $`W` and on $`M / W`.
+* {forward}`Module.End.invtSubmoduleEquiv` applied to $`e` and an intertwining proof he: bijection
+  between the invariant submodules of $`g_1` and the invariant submodules of $`g_2` induced by an
+  intertwining semilinear equivalence $`e`.
 
 ## Main results
 
-* `Submodule.comap_mem_invtSubmodule`: the preimage of an invariant submodule under an
+* {forward}`Submodule.comap_mem_invtSubmodule`: the preimage of an invariant submodule under an
   intertwining map is invariant.
-* `LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp`: the range of an injective map `j` is
-  `g`-invariant exactly when `g ∘ j = j ∘ a` for some endomorphism `a` of the source;
-  `LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp_of_projective` is the same for any `j`
-  with projective source.
-* `LinearMap.sum_invtSubmodule_comap`: preimage under an intertwining map is a bijection from the
-  invariant submodules in its range to those containing its kernel.
-* `Submodule.dualAnnihilator_mem_invtSubmodule`,
-  `Submodule.dualCoannihilator_mem_invtSubmodule`: annihilators exchange the submodules invariant
-  under `g` and under its transpose.
-* `Module.End.prod_mem_invtSubmodule_blockTriangular`: `A × B` is invariant under a block map
-  whose diagonal blocks preserve `A` and `B` and whose upper right block maps `B` into `A`.
-* `Module.End.exists_sylvester_eq`: on a Fitting component `C = ker T` of `g` (with `T` commuting
-  with everything that commutes with `g`, and `C` complementary to `range T`), the Sylvester map
-  `y ↦ g|_C ∘ y - y ∘ g|_{V / C}` on `Hom(V / C, C)` is surjective.
+* {forward}`LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp`: the range of an injective
+  map $`j` is $`g`-invariant exactly when $`g \circ j = j \circ a` for some endomorphism $`a` of the
+  source; {forward}`LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp_of_projective` is the
+  same for any $`j` with projective source.
+* {forward}`LinearMap.sum_invtSubmodule_comap`: preimage under an intertwining map is a bijection
+  from the invariant submodules in its range to those containing its kernel.
+* {forward}`Submodule.dualAnnihilator_mem_invtSubmodule`,
+  {forward}`Submodule.dualCoannihilator_mem_invtSubmodule`: annihilators exchange the submodules
+  invariant under $`g` and under its transpose.
+* {forward}`Module.End.prod_mem_invtSubmodule_blockTriangular`: $`A \times B` is invariant under a
+  block map whose diagonal blocks preserve $`A` and $`B` and whose upper right block maps $`B` into
+  $`A`.
+* {forward}`Module.End.exists_sylvester_eq`: on a Fitting component $`C = \ker T` of $`g` (with $`T`
+  commuting with everything that commutes with $`g`, and $`C` complementary to
+  $`\operatorname{range}(T)`), the Sylvester map $`y \mapsto g|_C \circ y - y \circ g|_{V / C}` on
+  $`\operatorname{Hom}(V / C, C)` is surjective.
 
 ## References
 
-* Adapted from `src/Lib/LocalGL/Green/HallAlgebra.lean` in grh-lean
+* Adapted from the file src/Lib/LocalGL/Green/HallAlgebra.lean in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.StableSubspace.endOnSub`, `New.StableSubspace.endOnQuot`, `New.StableSubspace.comap`,
-  `New.StableSubspace.sum_comap` and `New.fintypeStableSubspace`, here
-  stated for `Mathlib`'s `Module.End.invtSubmodule` and with the invariant block first. The
-  annihilator lemmas are the invariance steps of the commutativity proof of the `CommRing`
-  instance on `New.Hall` there.
+  the source's restriction and quotient endomorphisms of a stable subspace, its pullback of
+  stable subspaces, its lemma on pullbacks of sums and its finiteness instance for stable
+  subspaces, here
+  stated for Mathlib's {name}`Module.End.invtSubmodule` and with the invariant block first. The
+  annihilator lemmas are the invariance steps of the commutativity proof of the {name}`CommRing`
+  instance on New.Hall there.
 * Adapted from grh-lean as above: the injectivity of the Sylvester map on a Fitting component,
-  from the proof of `New.Hall.IsCuspidal.exists_charpoly_eq_pow` in
-  `src/Lib/LocalGL/Green/CuspidalFunctions.lean`.
+  from the proof of the source's lemma that a cuspidal element's characteristic polynomial is a
+  power, in
+  the file src/Lib/LocalGL/Green/CuspidalFunctions.lean.
 -/
 
 public section
@@ -82,24 +91,24 @@ section Semiring
 variable {R M M' : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M']
   [Module R M'] {g : Module.End R M} {g' : Module.End R M'}
 
-/-- The restriction of `g` to a `g`-invariant submodule `W`. -/
+/-- The restriction of {lean}`g` to a {lean}`g`-invariant submodule {lean}`W`. -/
 def Module.End.invtRestrict (g : Module.End R M) {W : Submodule R M}
     (hW : W ∈ g.invtSubmodule) : Module.End R W :=
   g.restrict ((Module.End.mem_invtSubmodule_iff_forall_mem_of_mem g).1 hW)
 
-/-- `Module.End.invtRestrict` is `LinearMap.restrict`. -/
+/-- {name}`Module.End.invtRestrict` is {name}`LinearMap.restrict`. -/
 theorem Module.End.invtRestrict_def {W : Submodule R M} (hW : W ∈ g.invtSubmodule) :
     g.invtRestrict hW = g.restrict ((Module.End.mem_invtSubmodule_iff_forall_mem_of_mem g).1 hW) :=
   (rfl)
 
-/-- The restriction of `g` to `W` acts as `g`. -/
+/-- The restriction of {lean}`g` to {lean}`W` acts as {lean}`g`. -/
 @[simp]
 theorem Module.End.coe_invtRestrict_apply {W : Submodule R M} (hW : W ∈ g.invtSubmodule)
     (x : W) : (g.invtRestrict hW x : M) = g x :=
   (rfl)
 
-/-- The preimage of a `g'`-invariant submodule under a map intertwining `g` with `g'` is
-`g`-invariant. -/
+/-- The preimage of a {lean}`g'`-invariant submodule under a map intertwining {lean}`g` with
+{lean}`g'` is {lean}`g`-invariant. -/
 theorem Submodule.comap_mem_invtSubmodule (p : M →ₗ[R] M') (hp : ∀ x, p (g x) = g' (p x))
     {U : Submodule R M'} (hU : U ∈ g'.invtSubmodule) : U.comap p ∈ g.invtSubmodule :=
   (Module.End.mem_invtSubmodule _).2 fun x hx ↦ by
@@ -107,8 +116,9 @@ theorem Submodule.comap_mem_invtSubmodule (p : M →ₗ[R] M') (hp : ∀ x, p (g
 
 -- `g` is bound after `j` in the next two lemmas: an endomorphism is itself a `LinearMap`, so dot
 -- notation on `j` would otherwise fill `g`.
-/-- The range of an injective linear map `j` is invariant under `g` exactly when `g ∘ j = j ∘ a` for
-some endomorphism `a` of the source, which is then the action of `g` in the coordinates `j`. -/
+/-- The range of an injective linear map {lean}`j` is invariant under {lean}`g` exactly when
+$`g \circ j = j \circ a` for some endomorphism $`a` of the source, which is then the action of
+{lean}`g` in the coordinates {lean}`j`. -/
 theorem LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp (j : M' →ₗ[R] M)
     (hj : Function.Injective j) {g : Module.End R M} :
     LinearMap.range j ∈ g.invtSubmodule ↔ ∃ a : Module.End R M', g ∘ₗ j = j ∘ₗ a := by
@@ -117,9 +127,9 @@ theorem LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp (j : M' →ₗ
   let e := LinearEquiv.ofInjective j hj
   exact ⟨e.symm.toLinearMap ∘ₗ g.restrict h ∘ₗ e.toLinearMap, LinearMap.ext fun x ↦ by simp [e]⟩
 
-/-- The range of a linear map `j` with projective source is invariant under `g` exactly when
-`g ∘ j = j ∘ a` for some endomorphism `a` of the source. Unless `j` is injective, `a` need not be
-unique. -/
+/-- The range of a linear map {lean}`j` with projective source is invariant under {lean}`g` exactly
+when $`g \circ j = j \circ a` for some endomorphism $`a` of the source. Unless {lean}`j` is
+injective, $`a` need not be unique. -/
 theorem LinearMap.range_mem_invtSubmodule_iff_exists_comp_eq_comp_of_projective
     [Module.Projective R M'] (j : M' →ₗ[R] M) {g : Module.End R M} :
     LinearMap.range j ∈ g.invtSubmodule ↔ ∃ a : Module.End R M', g ∘ₗ j = j ∘ₗ a := by
@@ -142,26 +152,27 @@ section Ring
 variable {R M M' : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
   {g : Module.End R M} {g' : Module.End R M'}
 
-/-- The endomorphism of `M ⧸ W` induced by `g`, for a `g`-invariant submodule `W`. -/
+/-- The endomorphism of $`M / W` induced by {lean}`g`, for a {lean}`g`-invariant submodule
+{lean}`W`. -/
 def Module.End.invtQuot (g : Module.End R M) {W : Submodule R M}
     (hW : W ∈ g.invtSubmodule) : Module.End R (M ⧸ W) :=
   W.mapQ W g ((Module.End.mem_invtSubmodule g).1 hW)
 
-/-- `Module.End.invtQuot` is `Submodule.mapQ`. -/
+/-- {name}`Module.End.invtQuot` is {name}`Submodule.mapQ`. -/
 theorem Module.End.invtQuot_def {W : Submodule R M} (hW : W ∈ g.invtSubmodule) :
     g.invtQuot hW = W.mapQ W g ((Module.End.mem_invtSubmodule g).1 hW) :=
   (rfl)
 
-/-- The map induced on `M ⧸ W` sends the class of `x` to the class of `g x`. -/
+/-- The map induced on $`M / W` sends the class of {lean}`x` to the class of {lean}`g x`. -/
 @[simp]
 theorem Module.End.invtQuot_mk {W : Submodule R M} (hW : W ∈ g.invtSubmodule) (x : M) :
     g.invtQuot hW (Submodule.Quotient.mk x) = Submodule.Quotient.mk (g x) :=
   (rfl)
 
 open scoped Classical in
-/-- For a map `p` intertwining `g` with `g'`, preimage under `p` is a bijection from the
-`g'`-invariant submodules in the range of `p` to the `g`-invariant submodules containing the kernel
-of `p`. -/
+/-- For a map {lean}`p` intertwining {lean}`g` with {lean}`g'`, preimage under {lean}`p` is a
+bijection from the {lean}`g'`-invariant submodules in the range of {lean}`p` to the
+{lean}`g`-invariant submodules containing the kernel of {lean}`p`. -/
 theorem LinearMap.sum_invtSubmodule_comap {β : Type*} [AddCommMonoid β]
     [Fintype g.invtSubmodule] [Fintype g'.invtSubmodule]
     (p : M →ₗ[R] M') (hp : ∀ x, p (g x) = g' (p x)) (f : g.invtSubmodule → β) :
@@ -187,7 +198,8 @@ section Dual
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {g : Module.End R M}
 
-/-- The annihilator of a `g`-invariant submodule is invariant under the transpose of `g`. -/
+/-- The annihilator of a {lean}`g`-invariant submodule is invariant under the transpose of
+{lean}`g`. -/
 theorem Submodule.dualAnnihilator_mem_invtSubmodule {W : Submodule R M}
     (hW : W ∈ g.invtSubmodule) : W.dualAnnihilator ∈ Module.End.invtSubmodule g.dualMap := by
   refine (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem _).2 fun φ hφ ↦
@@ -195,8 +207,8 @@ theorem Submodule.dualAnnihilator_mem_invtSubmodule {W : Submodule R M}
   simpa using (Submodule.mem_dualAnnihilator _).1 hφ _
     ((Module.End.mem_invtSubmodule_iff_forall_mem_of_mem _).1 hW w hw)
 
-/-- The common zeros of a submodule invariant under the transpose of `g` form a `g`-invariant
-submodule. -/
+/-- The common zeros of a submodule invariant under the transpose of {lean}`g` form a
+{lean}`g`-invariant submodule. -/
 theorem Submodule.dualCoannihilator_mem_invtSubmodule {W : Submodule R (Dual R M)}
     (hW : W ∈ Module.End.invtSubmodule g.dualMap) : W.dualCoannihilator ∈ g.invtSubmodule := by
   refine (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem _).2 fun v hv ↦
@@ -206,7 +218,7 @@ theorem Submodule.dualCoannihilator_mem_invtSubmodule {W : Submodule R (Dual R M
 
 end Dual
 
-/-! ### Block upper triangular endomorphisms -/
+/-! # Block upper triangular endomorphisms -/
 
 namespace Module.End
 
@@ -215,8 +227,9 @@ section BlockTriangular
 variable {R V W : Type*} [Semiring R] [AddCommMonoid V] [Module R V] [AddCommMonoid W]
   [Module R W]
 
-/-- If `A` is `a`-invariant, `B` is `b`-invariant and `x` maps `B` into `A`, then `A × B` is
-invariant under the block map `(v, w) ↦ (a v + x w, b w)`. -/
+/-- If {lean}`A` is {lean}`a`-invariant, {lean}`B` is {lean}`b`-invariant and {lean}`x` maps
+{lean}`B` into {lean}`A`, then $`A \times B` is invariant under the block map
+$`(v, w) \mapsto (a v + x w, b w)`. -/
 theorem prod_mem_invtSubmodule_blockTriangular {a : Module.End R V} {b : Module.End R W}
     {x : W →ₗ[R] V} {A : Submodule R V} {B : Submodule R W} (hA : A ∈ a.invtSubmodule)
     (hB : B ∈ b.invtSubmodule) (hx : B ≤ A.comap x) :
@@ -229,15 +242,15 @@ theorem prod_mem_invtSubmodule_blockTriangular {a : Module.End R V} {b : Module.
 
 end BlockTriangular
 
-/-! ### The Sylvester map on a Fitting component -/
+/-! # The Sylvester map on a Fitting component -/
 
 section Sylvester
 
 variable {k V : Type*} [Field k] [AddCommGroup V] [Module k V] [Module.Finite k V]
 
-/-- Let `T` commute with every map commuting with `g`, with `C = ker T` complementary to
-`range T` (a Fitting component). Then the Sylvester map `y ↦ g|_C ∘ y - y ∘ g|_{V / C}` is
-injective, hence surjective. -/
+/-- Let {lean}`T` commute with every map commuting with {lean}`g`, with $`C = \ker T` complementary
+to $`\operatorname{range}(T)` (a Fitting component). Then the Sylvester map
+$`y \mapsto g|_C \circ y - y \circ g|_{V / C}` is injective, hence surjective. -/
 theorem exists_sylvester_eq {g T : Module.End k V} {C : Submodule k V}
     (hC : C ∈ g.invtSubmodule) (hCT : LinearMap.ker T = C) (hN : IsCompl C (LinearMap.range T))
     (hT : ∀ Y : Module.End k V, Commute Y g → Commute Y T) (x : (V ⧸ C) →ₗ[k] C) :
@@ -270,8 +283,8 @@ theorem exists_sylvester_eq {g T : Module.End k V} {C : Submodule k V}
 
 end Sylvester
 
-/-- A `σ`-semilinear equivalence intertwining `g₁` and `g₂` induces a bijection between their
-invariant submodules via `Submodule.orderIsoMapComap`. -/
+/-- A {lean}`σ`-semilinear equivalence intertwining {lean}`g₁` and {lean}`g₂` induces a bijection
+between their invariant submodules via {name}`Submodule.orderIsoMapComap`. -/
 def invtSubmoduleEquiv {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂]
     {σ : R₁ →+* R₂} {σ' : R₂ →+* R₁} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
     {V₁ V₂ : Type*} [AddCommMonoid V₁] [Module R₁ V₁] [AddCommMonoid V₂] [Module R₂ V₂]
@@ -287,8 +300,8 @@ def invtSubmoduleEquiv {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂]
       have hgy : g₁ x = y := e.injective (by simpa [he x] using hyx.symm)
       simpa [hgy] using hy
 
-/-- The underlying submodule of `Module.End.invtSubmoduleEquiv e he W` is
-`W.val.map e.toLinearMap`. -/
+/-- The underlying submodule of {lean}`Module.End.invtSubmoduleEquiv e he W` is
+{lean}`W.val.map e.toLinearMap`. -/
 @[simp]
 theorem invtSubmoduleEquiv_apply {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂]
     {σ : R₁ →+* R₂} {σ' : R₂ →+* R₁} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
@@ -297,8 +310,8 @@ theorem invtSubmoduleEquiv_apply {R₁ R₂ : Type*} [Semiring R₁] [Semiring R
     (e : V₁ ≃ₛₗ[σ] V₂) (he : ∀ x, e (g₁ x) = g₂ (e x)) (W : g₁.invtSubmodule) :
     (invtSubmoduleEquiv e he W).val = W.val.map e.toLinearMap := (rfl)
 
-/-- The underlying submodule of `(Module.End.invtSubmoduleEquiv e he).symm W` is
-`W.val.comap e.toLinearMap`. -/
+/-- The underlying submodule of {lean}`(Module.End.invtSubmoduleEquiv e he).symm W` is
+{lean}`W.val.comap e.toLinearMap`. -/
 @[simp]
 theorem invtSubmoduleEquiv_symm_apply {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂]
     {σ : R₁ →+* R₂} {σ' : R₂ →+* R₁} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]

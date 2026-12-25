@@ -12,36 +12,42 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 import Mathlib.RingTheory.SimpleModule.Rank
 import TauCeti.LinearAlgebra.ExteriorPower.Pi
 import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of finite products
 
 For two finite-dimensional spaces the determinant line of a product is the tensor product of the
-determinant lines, `det U ⊗ det W ≃ det (U × W)` (`TauCeti.detLineProdEquiv`), and exchanging the
-factors costs the sign `(-1) ^ (dim U * dim W)`
-(`TauCeti.detLineCongr_prodComm_detLineProdEquiv`). This file treats a finite family of spaces
-`U i`.
+determinant lines, $`\det U \otimes \det W \simeq \det (U \times W)`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.DirectSum")}`TauCeti.detLineProdEquiv`), and
+exchanging the factors costs the sign $`(-1)^{\dim U \cdot \dim W}`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.DirectSum")}`TauCeti.detLineCongr_prodComm_detLineProdEquiv`).
+This file treats a finite family of spaces $`U(i)`.
 
-An enumeration `e : Fin n ≃ ι` of the index set orders the family, and gives the **ordered
-determinant isomorphism**
+An enumeration {forward_lean (ns := TauCeti)}`e : Fin n ≃ ι` of the index set orders the family, and
+gives the *ordered determinant isomorphism*
 
-`⨂ᵢ det (U i) ≃ det (Πᵢ U i)` (`TauCeti.detLinePiOrderedEquiv`),
+$`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))` ({forward}`TauCeti.detLinePiOrderedEquiv`),
 
-with the unordered tensor product `PiTensorProduct`. It sends `⨂ᵢ ωᵢ` to the exterior product
-`ω_{e 0} ∧ ⋯ ∧ ω_{e (n - 1)}` of the images of the `ωᵢ` under the inclusions `U i → Πⱼ U j`,
-in the order of `e` (`TauCeti.coe_detLinePiOrderedEquiv_tprod`). Listing the factors in the order
-of a permutation `σ` instead multiplies it by the Koszul sign `σ.koszulSign` of the dimensions
-(`Equiv.Perm.koszulSign`), the product of `(-1) ^ (dim U i * dim U j)` over the pairs of factors
-whose order `σ` reverses (`TauCeti.detLinePiOrderedEquiv_perm_trans`). This is the permutation law
-of ordered determinant lines. The ordered isomorphism is natural for isomorphisms of the factors
-(`TauCeti.detLineCongr_piCongrRight_detLinePiOrderedEquiv`).
+with the unordered tensor product {name}`PiTensorProduct`. It sends $`\bigotimes_i \omega_i` to the
+exterior product $`\omega_{e 0} \land \cdots \land \omega_{e (n - 1)}` of the images of the
+$`\omega_i` under the inclusions $`U i \to \Pi_j U j`, in the order of $`e`
+({forward}`TauCeti.coe_detLinePiOrderedEquiv_tprod`). Listing the factors in the order of a
+permutation $`\sigma` instead multiplies it by the Koszul sign $`\operatorname{koszulSign}(\sigma)`
+of the dimensions ({name}`Equiv.Perm.koszulSign`), the product of
+$`(-1)^{\dim(U, i) \cdot \dim(U, j)}` over the pairs of factors whose order
+$`\sigma` reverses ({forward}`TauCeti.detLinePiOrderedEquiv_perm_trans`).
+This is the permutation law of ordered determinant lines. The ordered isomorphism is natural for
+isomorphisms of the factors ({forward}`TauCeti.detLineCongr_piCongrRight_detLinePiOrderedEquiv`).
 
-When every `U i` has even dimension all these signs are `+1`, and the isomorphism needs no ordering
-at all: the isomorphism `TauCeti.detLinePiEquiv` sends `⨂ᵢ ωᵢ` to the exterior product of the
-images of the `ωᵢ` computed in the center of the exterior algebra, without an enumeration, and it
-agrees with the ordered isomorphism of every enumeration
-(`TauCeti.detLinePiEquiv_eq_detLinePiOrderedEquiv`). Elements of even exterior degree are central
-(`TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even`).
+When every $`U(i)` has even dimension all these signs are $`+1`, and the isomorphism needs no
+ordering at all: the isomorphism {forward}`TauCeti.detLinePiEquiv` sends $`\bigotimes_i \omega_i` to
+the exterior product of the images of the $`\omega_i` computed in the center of the exterior
+algebra, without an enumeration, and it agrees with the ordered isomorphism of every enumeration
+({forward}`TauCeti.detLinePiEquiv_eq_detLinePiOrderedEquiv`). Elements of even exterior degree are
+central ({name}`TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even`).
 
 This is how orientations of finitely many spaces, for instance the tangent spaces of the moduli
 spaces of the components of a configuration of pseudoholomorphic curves, or the kernel and
@@ -51,23 +57,25 @@ the moduli of complex-oriented components, it does not.
 
 ## Main results
 
-* `TauCeti.detLinePiOrderedEquiv`: for an enumeration `e` of the index set, the isomorphism
-  `⨂ᵢ det (U i) ≃ det (Πᵢ U i)`, with value `TauCeti.coe_detLinePiOrderedEquiv_tprod`.
-* `TauCeti.detLinePiOrderedEquiv_perm_trans`: reordering the factors by `σ` multiplies it by the
-  Koszul sign of `σ` on the dimensions of the factors.
-* `TauCeti.detLineCongr_piCongrRight_detLinePiOrderedEquiv`: it is natural for isomorphisms of the
-  factors.
-* `TauCeti.detLinePiEquiv`: for even-dimensional `U i`, the order-free isomorphism
-  `⨂ᵢ det (U i) ≃ det (Πᵢ U i)`.
-* `TauCeti.detLinePiEquiv_eq_detLinePiOrderedEquiv`, `TauCeti.coe_detLinePiEquiv_tprod`: it is the
-  ordered isomorphism of any enumeration of the index set.
+* {forward}`TauCeti.detLinePiOrderedEquiv`: for an enumeration $`e` of the index set, the
+  isomorphism $`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))`, with value
+  {forward}`TauCeti.coe_detLinePiOrderedEquiv_tprod`.
+* {forward}`TauCeti.detLinePiOrderedEquiv_perm_trans`: reordering the factors by $`\sigma`
+  multiplies it by the Koszul sign of $`\sigma` on the dimensions of the factors.
+* {forward}`TauCeti.detLineCongr_piCongrRight_detLinePiOrderedEquiv`: it is natural for isomorphisms
+  of the factors.
+* {forward}`TauCeti.detLinePiEquiv`: for even-dimensional $`U(i)`, the order-free isomorphism
+  $`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))`.
+* {forward}`TauCeti.detLinePiEquiv_eq_detLinePiOrderedEquiv`,
+  {forward}`TauCeti.coe_detLinePiEquiv_tprod`: it is the ordered isomorphism of any enumeration of
+  the index set.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -86,8 +94,9 @@ section Ordered
 
 variable [∀ i, FiniteDimensional K (U i)] [Fintype ι] {n : ℕ}
 
-/-- The multilinear map `(ωₖ)ₖ ↦ ω₀ ∧ ⋯ ∧ ω_{n - 1}` from the determinant lines of the `U (e k)`
-to that of `Πᵢ U i`, through the inclusions of the factors, in the order of `Fin n`. -/
+/-- The multilinear map $`(\omega_k)_k \mapsto \omega_0 \land \cdots \land \omega_{n - 1}` from the
+determinant lines of the $`U(e(k))` to that of $`\Pi_i U i`, through the inclusions of the factors,
+in the order of {lean}`Fin n`. -/
 private def detLinePiOrderedMultilinear (e : Fin n ≃ ι) :
     ((k : Fin n) → detLine K (U (e k))) →ₘₗ[K] detLine K ((i : ι) → U i) :=
   ((MultilinearMap.mkPiAlgebraFin K n (ExteriorAlgebra K ((i : ι) → U i))).compLinearMap
@@ -105,9 +114,9 @@ private theorem coe_detLinePiOrderedMultilinear_apply (e : Fin n ≃ ι)
         (x k : ExteriorAlgebra K (U (e k)))).prod :=
   MultilinearMap.mkPiAlgebraFin_apply (R := K) _
 
-/-- `PiTensorProduct.lift (detLinePiOrderedMultilinear K U e)` is bijective: it is a map between
-lines (`LinearMap.bijective_of_ne_zero`), nonzero on the tensor product of the exterior products
-of bases. -/
+/-- {lean}`PiTensorProduct.lift (detLinePiOrderedMultilinear K U e)` is bijective: it is a map
+between lines ({name}`LinearMap.bijective_of_ne_zero`), nonzero on the tensor product of the
+exterior products of bases. -/
 private theorem bijective_lift_detLinePiOrderedMultilinear (e : Fin n ≃ ι) :
     Function.Bijective (PiTensorProduct.lift (detLinePiOrderedMultilinear K U e)) := by
   set f := PiTensorProduct.lift (detLinePiOrderedMultilinear K U e)
@@ -132,19 +141,21 @@ private theorem bijective_lift_detLinePiOrderedMultilinear (e : Fin n ≃ ι) :
         simp [Function.comp_def, ExteriorAlgebra.map_apply_ιMulti]
     _ = 0 := by rw [hf, LinearMap.zero_apply, ZeroMemClass.coe_zero]
 
-/-- **The ordered determinant line of a finite product.** For an enumeration `e : Fin n ≃ ι` of the
-index set, the determinant line of `Πᵢ U i` is the tensor product of the determinant lines of the
-`U i`: `⨂ᵢ det (U i) ≃ det (Πᵢ U i)`. It sends `⨂ᵢ ωᵢ` to the exterior product
-`ω_{e 0} ∧ ⋯ ∧ ω_{e (n - 1)}` of the images of the `ωᵢ` under the inclusions of the factors
-(`TauCeti.coe_detLinePiOrderedEquiv_tprod`). Changing the enumeration changes it by a Koszul sign
-(`TauCeti.detLinePiOrderedEquiv_perm_trans`). -/
+/-- *The ordered determinant line of a finite product.* For an enumeration {lean}`e : Fin n ≃ ι` of
+the index set, the determinant line of $`\Pi_i U i` is the tensor product of the determinant lines
+of the $`U(i)`: $`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))`. It sends
+$`\bigotimes_i \omega_i` to the exterior product
+$`\omega_{e 0} \land \cdots \land \omega_{e (n - 1)}` of the images of the $`\omega_i` under the
+inclusions of the factors ({forward}`TauCeti.coe_detLinePiOrderedEquiv_tprod`). Changing the
+enumeration changes it by a Koszul sign ({forward}`TauCeti.detLinePiOrderedEquiv_perm_trans`). -/
 def detLinePiOrderedEquiv (e : Fin n ≃ ι) :
     (⨂[K] i, detLine K (U i)) ≃ₗ[K] detLine K ((i : ι) → U i) :=
   PiTensorProduct.reindex K (fun i ↦ detLine K (U i)) e.symm ≪≫ₗ
     LinearEquiv.ofBijective _ (bijective_lift_detLinePiOrderedMultilinear K U e)
 
-/-- `TauCeti.detLinePiOrderedEquiv K U e` sends `⨂ᵢ ωᵢ` to the exterior product of the images of
-the `ωᵢ` under the inclusions of the factors, in the order of `e`. -/
+/-- {lean}`TauCeti.detLinePiOrderedEquiv K U e` sends $`\bigotimes_i \omega_i` to the exterior
+product of the images of the $`\omega_i` under the inclusions of the factors, in the order of
+{lean}`e`. -/
 @[simp]
 theorem coe_detLinePiOrderedEquiv_tprod (e : Fin n ≃ ι) (x : (i : ι) → detLine K (U i)) :
     (detLinePiOrderedEquiv K U e (⨂ₜ[K] i, x i) : ExteriorAlgebra K ((i : ι) → U i)) =
@@ -152,10 +163,12 @@ theorem coe_detLinePiOrderedEquiv_tprod (e : Fin n ≃ ι) (x : (i : ι) → det
         (x (e k) : ExteriorAlgebra K (U (e k)))).prod := by
   simp [detLinePiOrderedEquiv, coe_detLinePiOrderedMultilinear_apply]
 
-/-- **The permutation law of ordered determinant lines.** Listing the factors in the order
-`e (σ 0), …, e (σ (n - 1))` instead of `e 0, …, e (n - 1)` multiplies the ordered determinant
-isomorphism by the Koszul sign `σ.koszulSign` of the dimensions of the factors: the product of the
-signs `(-1) ^ (dim U i * dim U j)` over the pairs of factors whose order `σ` reverses. -/
+/-- *The permutation law of ordered determinant lines.* Listing the factors in the order
+$`e (\sigma 0), \ldots, e (\sigma (n - 1))` instead of $`e 0, \ldots, e (n - 1)` multiplies the
+ordered determinant isomorphism by the Koszul sign
+{lean}`σ.koszulSign (fun k ↦ finrank K (U (e k)))` of the dimensions of the factors: the product
+of the signs $`(-1)^{\dim(U, i) \cdot \dim(U, j)}` over the pairs of factors whose order
+{lean}`σ` reverses. -/
 theorem detLinePiOrderedEquiv_perm_trans (σ : Equiv.Perm (Fin n)) (e : Fin n ≃ ι)
     (t : ⨂[K] i, detLine K (U i)) :
     detLinePiOrderedEquiv K U (σ.trans e) t =
@@ -186,11 +199,11 @@ theorem detLinePiOrderedEquiv_symm_perm_trans (σ : Equiv.Perm (Fin n)) (e : Fin
     LinearEquiv.apply_symm_apply, smul_smul]
   simp [← Int.cast_mul, ← Units.val_mul]
 
-/-- **Naturality of `TauCeti.detLinePiOrderedEquiv`.** For isomorphisms `g i : U i ≃ V i` of the
-factors, the isomorphism `det (Πᵢ U i) ≃ det (Πᵢ V i)` induced by their product takes
-`detLinePiOrderedEquiv K U e t` to `detLinePiOrderedEquiv K V e` of the image of `t` under the
-tensor product of the isomorphisms `det (U i) ≃ det (V i)` induced by the `g i`, for the same
-enumeration `e`. -/
+/-- *Naturality of {name}`TauCeti.detLinePiOrderedEquiv`.* For isomorphisms $`g i : U i \simeq V i`
+of the factors, the isomorphism $`\det(\Pi_i(U, i)) \simeq \det(\Pi_i(V, i))` induced by their
+product takes {lean}`detLinePiOrderedEquiv K U e t` to {lean}`detLinePiOrderedEquiv K V e` of the
+image of {lean}`t` under the tensor product of the isomorphisms $`\det(U(i)) \simeq \det(V(i))`
+induced by the $`g(i)`, for the same enumeration {lean}`e`. -/
 theorem detLineCongr_piCongrRight_detLinePiOrderedEquiv {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)] [∀ i, FiniteDimensional K (V i)]
     (g : ∀ i, U i ≃ₗ[K] V i) (e : Fin n ≃ ι) (t : ⨂[K] i, detLine K (U i)) :
@@ -216,8 +229,9 @@ end Ordered
 
 section Even
 
-/-- The inclusion `det (U i) → ⋀ (Πⱼ U j)` induced by the inclusion of the `i`th factor, with
-values in the center of the exterior algebra since `U i` has even dimension. -/
+/-- The inclusion $`\det(U(i)) \to \bigwedge(\Pi_j U(j))` induced by the inclusion of the
+{lean}`i`th factor, with values in the center of the exterior algebra since {lean}`U i` has even
+dimension. -/
 private def detLineSingle (h : ∀ i, Even (finrank K (U i))) (i : ι) :
     detLine K (U i) →ₗ[K] Subalgebra.center K (ExteriorAlgebra K ((i : ι) → U i)) where
   toFun x := ⟨ExteriorAlgebra.map (LinearMap.single K U i) (x : ExteriorAlgebra K (U i)),
@@ -247,8 +261,8 @@ private theorem coe_prod_detLineSingle_mem (h : ∀ i, Even (finrank K (U i)))
 
 variable [∀ i, FiniteDimensional K (U i)] [Fintype ι] {n : ℕ}
 
-/-- The multilinear map `(ωᵢ)ᵢ ↦ ∏ᵢ ωᵢ` from the determinant lines of the `U i` to that of
-`Πᵢ U i`, the product being taken in the center of the exterior algebra. -/
+/-- The multilinear map $`(\omega_i)_i \mapsto \prod_i \omega_i` from the determinant lines of the
+$`U(i)` to that of $`\Pi_i U i`, the product being taken in the center of the exterior algebra. -/
 private def detLinePiMultilinear (h : ∀ i, Even (finrank K (U i))) :
     ((i : ι) → detLine K (U i)) →ₘₗ[K] detLine K ((i : ι) → U i) :=
   ((Subalgebra.center K _).val.toLinearMap.compMultilinearMap
@@ -257,9 +271,9 @@ private def detLinePiMultilinear (h : ∀ i, Even (finrank K (U i))) :
     simpa [MultilinearMap.mkPiAlgebra_apply, Module.finrank_pi_fintype] using
       coe_prod_detLineSingle_mem K U h x Finset.univ
 
-/-- `PiTensorProduct.lift (detLinePiMultilinear K U h)` is the ordered determinant isomorphism of
-every enumeration `e` of the index set: the product in the center of the exterior algebra may be
-computed in the order of `e`. -/
+/-- {lean}`PiTensorProduct.lift (detLinePiMultilinear K U h)` is the ordered determinant isomorphism
+of every enumeration {lean}`e` of the index set: the product in the center of the exterior algebra
+may be computed in the order of {lean}`e`. -/
 private theorem lift_detLinePiMultilinear (h : ∀ i, Even (finrank K (U i))) (e : Fin n ≃ ι) :
     PiTensorProduct.lift (detLinePiMultilinear K U h) = (detLinePiOrderedEquiv K U e).toLinearMap :=
   PiTensorProduct.ext <| MultilinearMap.ext fun x ↦ Subtype.ext <| by
@@ -269,27 +283,28 @@ private theorem lift_detLinePiMultilinear (h : ∀ i, Even (finrank K (U i))) (e
       MultilinearMap.mkPiAlgebra_apply, ← e.prod_comp, ← List.prod_ofFn, AlgHom.toLinearMap_apply,
       map_list_prod, List.map_ofFn, Function.comp_def, Subalgebra.coe_val, coe_detLineSingle_apply]
 
-/-- **The determinant line of a product of even-dimensional spaces.** If every `U i` has even
-dimension, the determinant line of `Πᵢ U i` is the tensor product of the determinant lines of the
-`U i`, over the unordered index set: `⨂ᵢ det (U i) ≃ det (Πᵢ U i)`. It sends `⨂ᵢ ωᵢ` to the
-exterior product of the images of the `ωᵢ` under the inclusions of the factors, which may be
-taken in any order (`TauCeti.coe_detLinePiEquiv_tprod`). -/
+/-- *The determinant line of a product of even-dimensional spaces.* If every $`U(i)` has even
+dimension, the determinant line of $`\Pi_i U i` is the tensor product of the determinant lines of
+the $`U(i)`, over the unordered index set: $`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))`. It
+sends $`\bigotimes_i \omega_i` to the exterior product of the images of the $`\omega_i` under the
+inclusions of the factors, which may be taken in any order
+({forward}`TauCeti.coe_detLinePiEquiv_tprod`). -/
 def detLinePiEquiv (h : ∀ i, Even (finrank K (U i))) :
     (⨂[K] i, detLine K (U i)) ≃ₗ[K] detLine K ((i : ι) → U i) :=
   LinearEquiv.ofBijective (PiTensorProduct.lift (detLinePiMultilinear K U h)) <| by
     rw [lift_detLinePiMultilinear K U h (Fintype.equivFin ι).symm]
     exact LinearEquiv.bijective _
 
-/-- For even-dimensional factors, the order-free isomorphism `TauCeti.detLinePiEquiv` is the
+/-- For even-dimensional factors, the order-free isomorphism {name}`TauCeti.detLinePiEquiv` is the
 ordered determinant isomorphism of every enumeration of the index set. -/
 theorem detLinePiEquiv_eq_detLinePiOrderedEquiv (h : ∀ i, Even (finrank K (U i)))
     (e : Fin n ≃ ι) : detLinePiEquiv K U h = detLinePiOrderedEquiv K U e :=
   LinearEquiv.toLinearMap_injective (lift_detLinePiMultilinear K U h e)
 
-/-- **The permutation law for even-dimensional factors.** `TauCeti.detLinePiEquiv` sends `⨂ᵢ ωᵢ` to
-the exterior product of the images of the `ωᵢ` under the inclusions of the factors, taken in the
-order of any enumeration `e` of the index set. In particular this product does not depend on
-`e`. -/
+/-- *The permutation law for even-dimensional factors.* {name}`TauCeti.detLinePiEquiv` sends
+$`\bigotimes_i \omega_i` to the exterior product of the images of the $`\omega_i` under the
+inclusions of the factors, taken in the order of any enumeration {lean}`e` of the index set. In
+particular this product does not depend on {lean}`e`. -/
 theorem coe_detLinePiEquiv_tprod (h : ∀ i, Even (finrank K (U i)))
     (x : (i : ι) → detLine K (U i)) (e : Fin n ≃ ι) :
     (detLinePiEquiv K U h (⨂ₜ[K] i, x i) : ExteriorAlgebra K ((i : ι) → U i)) =

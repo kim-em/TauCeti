@@ -12,43 +12,54 @@ public import TauCeti.Algebra.Module.LinearMap.CompHom
 import TauCeti.Algebra.Module.LinearMap.End
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a commuting scalar action
 
-Let `V` be a module over a commutative ring `E` with a commuting action of a semiring `k`. Each
-`a ∈ k` acts on `V` by an `E`-linear map, so `a ↦ det_E(a | V)` is a monoid homomorphism
-`k →* E`. This is the shape of the reflex norm of a CM type, `N_{k,Φ}(a) = det_E(a | V)`.
+Let $`V` be a module over a commutative ring $`E` with a commuting action of a semiring $`k`. Each
+$`a \in k` acts on $`V` by an $`E`-linear map, so $`a \mapsto \det_E(a | V)` is a monoid
+homomorphism from $`k` to $`E`. This is the shape of the reflex norm of a CM type,
+$`N_{k,\Phi}(a) = \det_E(a | V)`.
 
 ## Main definitions
 
-* `TauCeti.smulDet E k V`: the monoid homomorphism `a ↦ det_E(a | V)`.
-* `TauCeti.baseChangeModule C k E V`: the action of `E` on `k ⊗_C V` through `V`.
-* `TauCeti.baseChangeBasis κ β`: the basis `κ_i ⊗ β_j` of `k ⊗_C V` over `E`.
+* {forward}`TauCeti.smulDet` $`E` $`k` $`V`: the monoid homomorphism $`a \mapsto \det_E(a | V)`.
+* {forward}`TauCeti.baseChangeModule` $`C` $`k` $`E` $`V`: the action of $`E` on $`k \otimes_C V`
+  through $`V`.
+* {forward}`TauCeti.baseChangeBasis` $`κ` $`β`: the basis $`\kappa_i \otimes \beta_j` of
+  $`k \otimes_C V` over $`E`.
 
 ## Main results
 
-* `TauCeti.smulDet_congr`: it depends only on the isomorphism class of `V`.
-* `TauCeti.smulDet_eq_symm_apply_of_map_smul`: a `σ`-semilinear isomorphism `V' ≃ V` changes it by
-  `σ⁻¹`.
-* `TauCeti.smulDet_eq_pow_of_smul_eq`: if `a` acts on a free module as `c ∈ E`, then
-  `det_E(a | V) = c ^ dim_E V`.
-* `TauCeti.smulDet_prod`: the determinant on `V × W` is the product of the determinants, since
-  `a` acts on `V × W` componentwise (`DistribSMul.toLinearMap_prod`); `TauCeti.smulDet_pi` is the
-  version for a finite family.
-* `TauCeti.smulDet_self`: for an `E`-algebra `k` acting on itself, it is the norm `Nm_{k/E}`.
+* {forward}`TauCeti.smulDet_congr`: it depends only on the isomorphism class of $`V`.
+* {forward}`TauCeti.smulDet_eq_symm_apply_of_map_smul`: a $`\sigma`-semilinear isomorphism
+  $`V' \simeq V` changes it by $`\sigma^{-1}`.
+* {forward}`TauCeti.smulDet_eq_pow_of_smul_eq`: if $`a` acts on a free module as $`c \in E`, then
+  $`\det_E(a | V) = c ^ {\dim_E V}`.
+* {forward}`TauCeti.smulDet_prod`: the determinant on $`V \times W` is the product of the
+  determinants, since $`a` acts on $`V \times W` componentwise
+  ({name}`DistribSMul.toLinearMap_prod`); {forward}`TauCeti.smulDet_pi` is the version for a finite
+  family.
+* {forward}`TauCeti.smulDet_self`: for an $`E`-algebra $`k` acting on itself, it is the norm
+  $`\operatorname{Nm}_{k/E}`.
 
 ## Base change
 
-Let `V` be a module over `E` with a commuting action of a commutative ring `C`, and `k` a
-commutative `C`-algebra. Then `E` acts on `k ⊗_C V` through `V` (`TauCeti.baseChangeToModuleEnd`,
-the module structure `TauCeti.baseChangeModule`), commuting with `k`, and a basis `κ` of `k` over
-`C` and a basis `β` of `V` over `E` give the basis `κ_i ⊗ β_j` of `k ⊗_C V` over `E`
-(`TauCeti.baseChangeBasis`). In it the identity
-`det_E(a | k ⊗_C V) = det_E(Nm_{k/C}(a) | V)` is computed (`TauCeti.smulDet_baseChange`, in
-`TauCeti.LinearAlgebra.Determinant.SMul.BaseChange.Norm`). If `C`, `k`, `E` and `V` are
-compatible algebras and modules over a further ring `F`, the action of `F` on `k ⊗_C V` through
-`k` forms a scalar tower with that of `E` (`TauCeti.isScalarTower_baseChangeModule`).
+Let $`V` be a module over $`E` with a commuting action of a commutative ring $`C`, and $`k` a
+commutative $`C`-algebra. Then $`E` acts on $`k \otimes_C V` through $`V`
+({forward}`TauCeti.baseChangeToModuleEnd`, the module structure
+{forward}`TauCeti.baseChangeModule`), commuting with $`k`, and a basis $`\kappa` of $`k` over $`C`
+and a basis $`\beta` of $`V` over $`E` give the basis $`\kappa_i \otimes \beta_j` of
+$`k \otimes_C V` over $`E` ({forward}`TauCeti.baseChangeBasis`). In it the identity
+$`\det_E(a | k \otimes_C V) = \det_E(\operatorname{Nm}_{k/C}(a) | V)` is computed
+({name (scope := "TauCeti.LinearAlgebra.Determinant.SMul.BaseChange.Norm")}`TauCeti.smulDet_baseChange`,
+in {module -checked}`TauCeti.LinearAlgebra.Determinant.SMul.BaseChange.Norm`). If $`C`, $`k`, $`E`
+and $`V` are compatible algebras and modules over a further ring $`F`, the action of $`F` on
+$`k \otimes_C V` through $`k` forms a scalar tower with that of $`E`
+({forward}`TauCeti.isScalarTower_baseChangeModule`).
 -/
 
 public section
@@ -60,8 +71,8 @@ namespace TauCeti
 variable (E : Type*) [CommRing E] (k : Type*) [Semiring k] (V : Type*) [AddCommGroup V]
   [Module E V] [Module k V] [SMulCommClass E k V]
 
-/-- **The determinant of the scalar action.** For an `E`-module `V` with a commuting action of a
-semiring `k`, the map `a ↦ det_E(a | V)`. -/
+/-- *The determinant of the scalar action.* For an {lean}`E`-module {lean}`V` with a commuting
+action of a semiring {lean}`k`, the map $`a \mapsto \det_E(a | V)`. -/
 noncomputable def smulDet : k →* E :=
   haveI : SMulCommClass k E V := .symm E k V
   LinearMap.det.comp (DistribMulAction.toModuleEnd E V)
@@ -73,7 +84,8 @@ theorem smulDet_apply (a : k) :
 
 variable {E k V}
 
-/-- If `a ∈ k` acts on a free `E`-module `V` as `c ∈ E`, then `det_E(a | V) = c ^ dim_E V`. -/
+/-- If $`a \in k` acts on a free {lean}`E`-module {lean}`V` as $`c \in E`, then
+$`\det_E(a | V) = c ^ {\dim_E V}`. -/
 theorem smulDet_eq_pow_of_smul_eq [Module.Free E V] {a : k} {c : E}
     (h : ∀ v : V, a • v = c • v) :
     smulDet E k V a = c ^ Module.finrank E V := by
@@ -81,9 +93,9 @@ theorem smulDet_eq_pow_of_smul_eq [Module.Free E V] {a : k} {c : E}
   have hc : DistribSMul.toLinearMap E V a = c • LinearMap.id := LinearMap.ext h
   rw [smulDet_apply, hc, LinearMap.det_smul, LinearMap.det_id, mul_one]
 
-/-- **Independence of the module.** Isomorphic `E`-modules with commuting `k`-actions have the same
-determinant of the scalar action: a `k`-linear isomorphism `V ≃ W` intertwining the actions of `E`
-gives `det_E(a | V) = det_E(a | W)`. -/
+/-- *Independence of the module.* Isomorphic {lean}`E`-modules with commuting {lean}`k`-actions have
+the same determinant of the scalar action: a {lean}`k`-linear isomorphism $`V \simeq W` intertwining
+the actions of {lean}`E` gives $`\det_E(a | V) = \det_E(a | W)`. -/
 theorem smulDet_congr {W : Type*} [AddCommGroup W] [Module E W] [Module k W]
     [SMulCommClass E k W] (e : V ≃ₗ[k] W) (he : ∀ (c : E) (v : V), e (c • v) = c • e v) :
     smulDet E k V = smulDet E k W := by
@@ -108,7 +120,7 @@ theorem smulDet_prod {W : Type*} [AddCommGroup W] [Module E W] [Module k W] [SMu
 
 /-- The determinant of the scalar action on a finite product of finite free modules is the product
 of the determinants on the factors. This is the dependent-family version of
-`TauCeti.smulDet_prod`. -/
+{name}`TauCeti.smulDet_prod`. -/
 theorem smulDet_pi {ι : Type*} [Fintype ι] {W : ι → Type*} [∀ i, AddCommGroup (W i)]
     [∀ i, Module E (W i)] [∀ i, Module k (W i)] [∀ i, SMulCommClass E k (W i)]
     [∀ i, Module.Free E (W i)] [∀ i, Module.Finite E (W i)] (a : k) :
@@ -118,8 +130,9 @@ theorem smulDet_pi {ι : Type*} [Fintype ι] {W : ι → Type*} [∀ i, AddCommG
   rw [← LinearMap.det_piMap]
   exact congrArg LinearMap.det (LinearMap.ext fun v ↦ funext fun i ↦ by simp)
 
-/-- **The determinant of multiplication is the norm.** For an algebra `k` over `E`, the
-determinant over `E` of multiplication by `a ∈ k` on `k` is the norm `Nm_{k/E}(a)`. -/
+/-- *The determinant of multiplication is the norm.* For an algebra {lean}`k` over {lean}`E`, the
+determinant over {lean}`E` of multiplication by $`a \in k` on {lean}`k` is the norm
+$`\operatorname{Nm}_{k/E}(a)`. -/
 @[simp]
 theorem smulDet_self (k : Type*) [Ring k] [Algebra E k] :
     smulDet E k k = Algebra.norm E :=
@@ -127,9 +140,10 @@ theorem smulDet_self (k : Type*) [Ring k] [Algebra E k] :
     rw [smulDet_apply, Algebra.norm_apply]
     exact congrArg LinearMap.det (LinearMap.ext fun x ↦ by simp)
 
-/-- **A semilinear twist changes the determinant of the scalar action by `σ⁻¹`.** If a
-`k`-linear isomorphism `e : V' ≃ V` satisfies `e (c • v) = σ c • e v` for a ring automorphism
-`σ` of `E`, then `det_E(a | V') = σ⁻¹(det_E(a | V))` for every `a ∈ k`. -/
+/-- *A semilinear twist changes the determinant of the scalar action by $`\sigma^{-1}`.* If a
+{lean}`k`-linear isomorphism $`e : V' \simeq V` satisfies $`e (c \cdot v) = \sigma c \cdot e v` for
+a ring automorphism {lean}`σ` of {lean}`E`, then $`\det_E(a | V') = \sigma^{-1}(\det_E(a | V))` for
+every $`a \in k`. -/
 theorem smulDet_eq_symm_apply_of_map_smul {V' : Type*} [AddCommGroup V'] [Module E V']
     [Module k V'] [SMulCommClass E k V'] (σ : E ≃+* E) (e : V' ≃ₗ[k] V)
     (he : ∀ (c : E) (v : V'), e (c • v) = σ c • e v) (a : k) :
@@ -171,8 +185,9 @@ section BaseChangeToModuleEnd
 variable (C k E V : Type*) [CommRing C] [CommRing k] [Algebra C k] [Semiring E]
   [AddCommGroup V] [Module E V] [Module C V] [SMulCommClass E C V]
 
-/-- `E` acts on `k ⊗_C V` through `V`: `c (x ⊗ v) = x ⊗ c v`. This is the action of `E` on `V`
-(`Module.toModuleEnd`) followed by the base change `Module.End.baseChangeHom`. -/
+/-- {lean}`E` acts on $`k \otimes_C V` through {lean}`V`: $`c (x \otimes v) = x \otimes c v`. This
+is the action of {lean}`E` on {lean}`V` ({name}`Module.toModuleEnd`) followed by the base change
+{name}`Module.End.baseChangeHom`. -/
 noncomputable def baseChangeToModuleEnd : E →+* Module.End k (k ⊗[C] V) :=
   (Module.End.baseChangeHom C k V).toRingHom.comp (Module.toModuleEnd C V)
 
@@ -188,7 +203,9 @@ section BaseChange
 variable (C k E V : Type*) [CommRing C] [CommRing k] [Algebra C k] [CommRing E]
   [AddCommGroup V] [Module E V] [Module C V] [SMulCommClass E C V]
 
-/-- The module structure of `k ⊗_C V` over `E` given by `TauCeti.baseChangeToModuleEnd`. -/
+/-- The module structure of $`k \otimes_C V` over {lean}`E` given by
+{name}`TauCeti.baseChangeToModuleEnd`.
+-/
 noncomputable abbrev baseChangeModule : Module E (k ⊗[C] V) :=
   Module.compHom _ (baseChangeToModuleEnd C k E V)
 
@@ -201,8 +218,8 @@ attribute [local instance] smulCommClass_baseChangeModule
 
 variable {C k E V}
 
-/-- Under `TauCeti.baseChangeModule`, `c ∈ E` acts on `k ⊗_C V` as the base change of its action
-on `V`. -/
+/-- Under {name}`TauCeti.baseChangeModule`, $`c \in E` acts on $`k \otimes_C V` as the base change
+of its action on {lean}`V`. -/
 theorem toLinearMap_baseChangeModule (c : E) :
     DistribSMul.toLinearMap k (k ⊗[C] V) c = (DistribSMul.toLinearMap C V c).baseChange k := by
   rw [DistribSMul.toLinearMap_compHom, baseChangeToModuleEnd_apply]
@@ -213,8 +230,9 @@ theorem baseChangeModule_smul_tmul (c : E) (x : k) (v : V) :
   rw [← DistribSMul.toLinearMap_apply k, toLinearMap_baseChangeModule]
   simp
 
-/-- The coordinates `k ⊗_C V ≃ (ι →₀ V)` in a basis `κ` of `k` over `C`, that is
-`TensorProduct.equivFinsuppOfBasisLeft κ`, are `E`-linear. -/
+/-- The coordinates $`k \otimes_C V \simeq (\iota \to_0 V)` in a basis {lean}`κ` of {lean}`k` over
+{lean}`C`, that is {name}`TensorProduct.equivFinsuppOfBasisLeft` applied to {lean}`κ`, are
+{lean}`E`-linear. -/
 noncomputable def baseChangeFinsuppEquiv {ι : Type*} [DecidableEq ι] (κ : Module.Basis ι C k) :
     k ⊗[C] V ≃ₗ[E] (ι →₀ V) :=
   { TensorProduct.equivFinsuppOfBasisLeft κ with
@@ -245,7 +263,8 @@ theorem baseChangeFinsuppEquiv_symm_apply {ι : Type*} [DecidableEq ι] (κ : Mo
   (rfl)
 
 open scoped Classical in
-/-- The basis `κ_i ⊗ β_j` of `k ⊗_C V` over `E` (`TauCeti.baseChangeBasis_apply`). -/
+/-- The basis $`\kappa_i \otimes \beta_j` of $`k \otimes_C V` over {lean}`E`
+({forward}`TauCeti.baseChangeBasis_apply`). -/
 noncomputable def baseChangeBasis {ι n : Type*} (κ : Module.Basis ι C k)
     (β : Module.Basis n E V) : Module.Basis (ι × n) E (k ⊗[C] V) :=
   ((Finsupp.basis fun _ ↦ β).reindex (Equiv.sigmaEquivProd _ _)).map
@@ -276,8 +295,8 @@ variable {F C k E V : Type*} [CommRing F] [CommRing C] [CommRing k] [CommRing E]
 -- `V`; at low priority, `F` acts through `k` (`TensorProduct.leftModule`).
 attribute [local instance 100] baseChangeModule
 
-/-- The `F`-module structure of `k ⊗_C V` coming from `k` is compatible with the action of `E`
-through `V` (`TauCeti.baseChangeModule`). -/
+/-- The {lean}`F`-module structure of $`k \otimes_C V` coming from {lean}`k` is compatible with the
+action of {lean}`E` through {lean}`V` ({name}`TauCeti.baseChangeModule`). -/
 theorem isScalarTower_baseChangeModule : IsScalarTower F E (k ⊗[C] V) where
   smul_assoc t c w := by
     induction w with

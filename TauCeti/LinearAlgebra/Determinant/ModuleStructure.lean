@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Determinant.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines under a change of module structure
 
-The determinant line `det (ker f) ⊗ (det (N ⧸ range f))^*` of a linear map `f : M → N`
-(`LinearMap.detLine`) depends on the additive group and module structures of `M` and `N` through
-the kernel, the cokernel and the exterior powers built from them. The same map can be read with two
-module structures on `M` and `N` that are equal but are not the same term: for a subspace of a
-normed space, the additive group structure induced by its norm and the one of a submodule. Their
-determinant lines are then the same type up to definitional unfolding, but `LinearMap.detLine` is
-an abbreviation, so the elaborator compares the two types by unfolding it rather than by comparing
-the structures, and that comparison can be very expensive.
+The determinant line $`\det(\ker f) \otimes (\det(N / \operatorname{range} f))^*` of a linear map
+$`f : M \to N` ({name}`LinearMap.detLine`) depends on the additive group and module structures of
+$`M` and $`N` through the kernel, the cokernel and the exterior powers built from them. The same map
+can be read with two module structures on $`M` and $`N` that are equal but are not the same term:
+for a subspace of a normed space, the additive group structure induced by its norm and the one of a
+submodule. Their determinant lines are then the same type up to definitional unfolding, but
+{name}`LinearMap.detLine` is an abbreviation, so the elaborator compares the two types by unfolding
+it rather than by comparing the structures, and that comparison can be very expensive.
 
-`LinearMap.detLineCongrOfHEq` identifies the two determinant lines from equalities of the
+{forward}`LinearMap.detLineCongrOfHEq` identifies the two determinant lines from equalities of the
 structures and of the maps, checked one at a time. It is the identity once the structures are the
-same (`LinearMap.detLineCongrOfHEq_rfl`) and is compatible with inverses and composition
-(`LinearMap.detLineCongrOfHEq_symm`, `LinearMap.detLineCongrOfHEq_trans`).
+same ({forward}`LinearMap.detLineCongrOfHEq_rfl`) and is compatible with inverses and composition
+({forward}`LinearMap.detLineCongrOfHEq_symm`, {forward}`LinearMap.detLineCongrOfHEq_trans`).
 
 ## Main definitions
 
-* `LinearMap.detLineCongrOfHEq`: the identification of the determinant lines of one map read with
-  two equal module structures.
+* {forward}`LinearMap.detLineCongrOfHEq`: the identification of the determinant lines of one map
+  read with two equal module structures.
 -/
 
 public section
@@ -45,12 +48,12 @@ variable {R M N : Type*} [CommRing R] {i₁ i₂ i₃ : AddCommGroup M}
   {f₂ : @LinearMap R R _ _ (RingHom.id R) M N i₂.toAddCommMonoid j₂.toAddCommMonoid m₂ n₂}
   {f₃ : @LinearMap R R _ _ (RingHom.id R) M N i₃.toAddCommMonoid j₃.toAddCommMonoid m₃ n₃}
 
-/-- **The determinant lines of one map under two module structures.** If the additive group and
-module structures `(i₁, m₁)` and `(i₂, m₂)` of `M`, and `(j₁, n₁)` and `(j₂, n₂)` of `N`, are equal,
-and `f₁` and `f₂` are the same map read with them, then the determinant lines of `f₁` and `f₂` are
-identified. The hypotheses compare the structures one at a time; for structures that agree only up
-to definitional unfolding each is typically `rfl`, while the determinant lines themselves are
-expensive to compare directly. -/
+/-- *The determinant lines of one map under two module structures.* If the additive group and module
+structures $`(i_1, m_1)` and $`(i_2, m_2)` of {lean}`M`, and $`(j_1, n_1)` and $`(j_2, n_2)` of
+{lean}`N`, are equal, and {lean}`f₁` and {lean}`f₂` are the same map read with them, then the
+determinant lines of {lean}`f₁` and {lean}`f₂` are identified. The hypotheses compare the structures
+one at a time; for structures that agree only up to definitional unfolding each is typically
+{name}`rfl`, while the determinant lines themselves are expensive to compare directly. -/
 def detLineCongrOfHEq (hM : i₁ = i₂) (hmM : HEq m₁ m₂) (hN : j₁ = j₂) (hmN : HEq n₁ n₂)
     (hf : HEq f₁ f₂) :
     @LinearMap.detLine R _ M N i₁ m₁ j₁ n₁ f₁ ≃ₗ[R] @LinearMap.detLine R _ M N i₂ m₂ j₂ n₂ f₂ := by

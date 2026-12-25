@@ -14,52 +14,60 @@ import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.RingTheory.TensorProduct.Pi
 import TauCeti.Algebra.Module.LocalizedModule.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a module tensored with a localization
 
-Localizing a module at a submonoid of non-zero-divisors does not change its rank over the base
-ring (`IsLocalizedModule.finrank_eq`), and tensoring with the localization `A` of `R` is such a
-localization (`IsLocalization.tensorProduct_isLocalizedModule`). Mathlib states this for
-`A ⊗[R] M`; this file records the same formula for `M ⊗[R] A`, the form in which a
-rationalization `M ⊗[ℤ_p] ℚ_p` of a `ℤ_p`-module is written. Since `M ⊗[R] A` is an `A`-module
-on which `R` acts through `A`, its `R`-rank is also its `A`-rank; for `A` a field this is the
-dimension of the vector space `M ⊗[R] A`.
+Localizing a module at a submonoid of non-zero-divisors does not change its rank over the base ring
+({name}`IsLocalizedModule.finrank_eq`), and tensoring with the localization $`A` of $`R` is such a
+localization ({name}`IsLocalization.tensorProduct_isLocalizedModule`). Mathlib states this for
+$`A \otimes_{R} M`; this file records the same formula for $`M \otimes_{R} A`, the form in which a
+rationalization $`M \otimes_{\mathbb{Z}_p} \mathbb{Q}_p` of a $`\mathbb{Z}_p`-module is written.
+Since $`M \otimes_{R} A` is an $`A`-module on which $`R` acts through $`A`, its $`R`-rank is also
+its $`A`-rank; for $`A` a field this is the dimension of the vector space $`M \otimes_{R} A`.
 
 Conversely, over a domain the rank detects isomorphisms after passing to the field of fractions:
 an injective linear map between finite modules of the same rank becomes an injective map between
 vector spaces of the same finite dimension after tensoring with the field of fractions, hence an
 isomorphism. This is how an integral lattice of full rank in a module computes its
-rationalization. The map may be linear over any `R`-algebra `A`, and its rationalization is then
-`A`-linear for the module structure of `TensorProduct.AlgebraTensorModule` on the left factor.
+rationalization. The map may be linear over any $`R`-algebra $`A`, and its rationalization
+{name}`TensorProduct.AlgebraTensorModule.rTensor` is then $`A`-linear for the module structure
+{name}`TensorProduct.leftModule` on the left factor.
 
-In the other direction, an `A`-linear map of rationalizations `M ⊗ Q → N ⊗ Q` becomes integral
-after multiplying by a non-zero-divisor of `R`, provided `M` is finitely generated over `A` and
-`N` is torsion-free. So a rational embedding of lattices restricts, after scaling, to an integral
-embedding.
+In the other direction, an $`A`-linear map of rationalizations $`M \otimes Q \to N \otimes Q`
+becomes integral after multiplying by a non-zero-divisor of $`R`, provided $`M` is finitely
+generated over $`A` and $`N` is torsion-free. So a rational embedding of lattices restricts, after
+scaling, to an integral embedding.
 
 A finitely generated module over a domain contains a free submodule of full rank whose quotient is
-torsion. This repackages Mathlib's `exists_linearIndepOn_smul_mem_span`, which selects a linearly
-independent subfamily of a generating family, with `Fin n`-indexing and the rank equality, the
-latter read off `rank_quotient_add_rank_of_isDomain`.
+torsion. This repackages Mathlib's {name}`exists_linearIndepOn_smul_mem_span`, which selects a
+linearly independent subfamily of a generating family, with {forward_lean}`Fin n`-indexing and the
+rank equality, the latter read off {name}`rank_quotient_add_rank_of_isDomain`.
 
 ## Main results
 
-* `TauCeti.IsLocalization.finrank_tensorProduct`: `finrank R (M ⊗[R] A) = finrank R M` for a
-  localization `A` of `R` at a submonoid of non-zero-divisors.
-* `TauCeti.IsFractionRing.rTensor_bijective_of_injective_of_finrank_eq`: an injective linear map
-  `f : M → N` with `N` finite and `finrank R M = finrank R N` over a domain `R` becomes bijective
-  after tensoring with the field of fractions of `R`.
-* `TauCeti.IsFractionRing.tmul_one_injective`: a torsion-free module embeds in its
+* {forward}`TauCeti.IsLocalization.finrank_tensorProduct`:
+  $`\operatorname{finrank}(R, M \otimes_{R} A) = \operatorname{finrank}(R, M)` for a localization
+  $`A` of $`R` at a submonoid of non-zero-divisors.
+* {forward}`TauCeti.IsFractionRing.rTensor_bijective_of_injective_of_finrank_eq`: an injective
+  linear map $`f : M \to N` with $`N` finite and
+  $`\operatorname{finrank}(R, M) = \operatorname{finrank}(R, N)` over a domain $`R` becomes
+  bijective after tensoring with the field of fractions of $`R`.
+* {forward}`TauCeti.IsFractionRing.tmul_one_injective`: a torsion-free module embeds in its
   rationalization.
-* `TauCeti.IsFractionRing.exists_linearMap_tmul_one_eq_smul`: a multiple of an `A`-linear map of
-  rationalizations by a non-zero-divisor is the rationalization of an `A`-linear map.
-* `TauCeti.IsFractionRing.exists_injective_linearMap_of_injective`: an injective `A`-linear map of
-  rationalizations of torsion-free modules gives an injective `A`-linear map of the modules.
-* `Module.Finite.exists_injective_linearMap_pi_of_isTorsionFree`: a finite torsion-free module
-  over a domain embeds into a finite free module by clearing denominators in a rational basis.
-* `TauCeti.exists_linearIndependent_smul_mem_span`: a finitely generated module over a domain
-  contains a free submodule of full rank with torsion quotient.
+* {forward}`TauCeti.IsFractionRing.exists_linearMap_tmul_one_eq_smul`: a multiple of an $`A`-linear
+  map of rationalizations by a non-zero-divisor is the rationalization of an $`A`-linear map.
+* {forward}`TauCeti.IsFractionRing.exists_injective_linearMap_of_injective`: an injective
+  $`A`-linear map of rationalizations of torsion-free modules gives an injective $`A`-linear map of
+  the modules.
+* {forward}`Module.Finite.exists_injective_linearMap_pi_of_isTorsionFree`: a finite torsion-free
+  module over a domain embeds into a finite free module by clearing denominators in a rational
+  basis.
+* {forward}`TauCeti.exists_linearIndependent_smul_mem_span`: a finitely generated module over a
+  domain contains a free submodule of full rank with torsion quotient.
 -/
 
 public section
@@ -89,11 +97,12 @@ variable {R : Type*} [CommRing R] [IsDomain R] (Q : Type*) [CommRing Q] [Algebra
   {M N : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N] [Module.Finite R N]
 
-/-- **Full-rank injections become isomorphisms over the field of fractions.** Let `R` be a domain
-with field of fractions `Q`, and `f : M → N` an injective `A`-linear map, for an `R`-algebra `A`,
-where `N` is finite over `R` and `M` has the same rank as `N`. Then `f ⊗ 𝟙 Q` is bijective: it is
-injective because `Q` is flat over `R`, and it is an injective map between `Q`-vector spaces of
-the same finite dimension. -/
+/-- *Full-rank injections become isomorphisms over the field of fractions.* Let {lean}`R` be a
+domain with field of fractions {lean}`Q`, and $`f : M \to N` an injective {lean}`A`-linear map, for
+an {lean}`R`-algebra {lean}`A`, where {lean}`N` is finite over {lean}`R` and {lean}`M` has the same
+rank as {lean}`N`. Then $`f \otimes 𝟙 Q` is bijective: it is injective because {lean}`Q` is flat
+over {lean}`R`, and it is an injective map between {lean}`Q`-vector spaces of the same finite
+dimension. -/
 theorem rTensor_bijective_of_injective_of_finrank_eq (f : M →ₗ[A] N)
     (hf : Function.Injective f) (h : Module.finrank R M = Module.finrank R N) :
     Function.Bijective (TensorProduct.AlgebraTensorModule.rTensor R Q f) := by
@@ -129,8 +138,8 @@ variable {R : Type*} [CommRing R] (Q : Type*) [CommRing Q] [Algebra R Q] [IsFrac
   {M N : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- A torsion-free module embeds in its rationalization: `m ↦ m ⊗ 1` is injective, since it is the
-localization of `M` at the non-zero-divisors of `R`. -/
+/-- A torsion-free module embeds in its rationalization: $`m \mapsto m \otimes 1` is injective,
+since it is the localization of {lean}`M` at the non-zero-divisors of {lean}`R`. -/
 theorem tmul_one_injective [Module.IsTorsionFree R M] :
     Function.Injective fun m : M ↦ m ⊗ₜ[R] (1 : Q) := by
   have h := (IsLocalizedModule.injective_iff_isRegular R⁰
@@ -138,11 +147,12 @@ theorem tmul_one_injective [Module.IsTorsionFree R M] :
       fun c ↦ IsRegular.isSMulRegular (isRegular_iff_mem_nonZeroDivisors.mpr c.property)
   simpa [Function.comp_def] using h
 
-/-- **Clearing denominators of a rational map.** Let `R` have field of fractions `Q`, let `A` be an
-`R`-algebra, and let `φ : M ⊗ Q → N ⊗ Q` be `A`-linear, where `M` is finitely generated over `A`
-and `N` is torsion-free over `R`. Then some multiple `s • φ` by a non-zero-divisor `s` of `R` is
-the rationalization of an `A`-linear map `f : M → N`, in the sense that
-`f m ⊗ 1 = s • φ (m ⊗ 1)`. -/
+/-- *Clearing denominators of a rational map.* Let {lean}`R` have field of fractions {lean}`Q`, let
+{lean}`A` be an {lean}`R`-algebra, and let $`\varphi : M \otimes Q \to N \otimes Q` be
+{lean}`A`-linear, where {lean}`M` is finitely generated over {lean}`A` and {lean}`N` is torsion-free
+over {lean}`R`. Then some multiple $`s \cdot \varphi` by a non-zero-divisor $`s` of {lean}`R` is the
+rationalization of an {lean}`A`-linear map $`f : M \to N`, in the sense that
+$`f m \otimes 1 = s \cdot \varphi (m \otimes 1)`. -/
 theorem exists_linearMap_tmul_one_eq_smul [Module.Finite A M] [Module.IsTorsionFree R N]
     (φ : M ⊗[R] Q →ₗ[A] N ⊗[R] Q) :
     ∃ s ∈ R⁰, ∃ f : M →ₗ[A] N, ∀ m, f m ⊗ₜ[R] (1 : Q) = s • φ (m ⊗ₜ 1) := by
@@ -160,9 +170,10 @@ theorem exists_linearMap_tmul_one_eq_smul [Module.Finite A M] [Module.IsTorsionF
     (g := ι) (tmul_one_injective Q) (φ ∘ₗ (TensorProduct.AlgebraTensorModule.mk R A M Q).flip 1)
   exact ⟨s, s.property, f, fun m ↦ by simpa [ι, Submonoid.smul_def] using congr($hf m)⟩
 
-/-- **Rational embeddings of lattices come from integral ones.** If `M` is finitely generated over
-the `R`-algebra `A`, both `M` and `N` are torsion-free over `R`, and some `A`-linear map of
-rationalizations `M ⊗ Q → N ⊗ Q` is injective, then so is some `A`-linear map `M → N`. -/
+/-- *Rational embeddings of lattices come from integral ones.* If {lean}`M` is finitely generated
+over the {lean}`R`-algebra {lean}`A`, both {lean}`M` and {lean}`N` are torsion-free over {lean}`R`,
+and some {lean}`A`-linear map of rationalizations $`M \otimes Q \to N \otimes Q` is injective, then
+so is some {lean}`A`-linear map $`M \to N`. -/
 theorem exists_injective_linearMap_of_injective [Module.Finite A M] [Module.IsTorsionFree R M]
     [Module.IsTorsionFree R N] (φ : M ⊗[R] Q →ₗ[A] N ⊗[R] Q) (hφ : Function.Injective φ) :
     ∃ f : M →ₗ[A] N, Function.Injective f := by
@@ -199,11 +210,11 @@ namespace TauCeti
 
 variable {A M : Type*} [CommRing A] [IsDomain A] [AddCommGroup M] [Module A M]
 
-/-- A finitely generated module `M` over a domain contains a free submodule `F` of
-the rank of `M` with `M ⧸ F` torsion: some nonzero `c` multiplies `M` into `F`.
+/-- A finitely generated module {lean}`M` over a domain contains a free submodule $`F` of
+the rank of {lean}`M` with $`M / F` torsion: some nonzero $`c` multiplies {lean}`M` into $`F`.
 
-This repackages Mathlib's `exists_linearIndepOn_smul_mem_span` with `Fin n`-indexing and the
-rank equality. -/
+This repackages Mathlib's {name}`exists_linearIndepOn_smul_mem_span` with
+{forward_lean}`Fin n`-indexing and the rank equality. -/
 theorem exists_linearIndependent_smul_mem_span [Module.Finite A M] :
     ∃ (n : ℕ) (v : Fin n → M) (c : A), LinearIndependent A v ∧ c ≠ 0 ∧
       (∀ m : M, c • m ∈ Submodule.span A (Set.range v)) ∧ Module.finrank A M = n := by

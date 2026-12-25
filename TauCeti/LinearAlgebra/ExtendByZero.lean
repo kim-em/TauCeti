@@ -7,24 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear extension of coordinate functions by zero
 
-Mathlib's `Function.ExtendByZero.linearMap` along an injective index map `e` evaluates at `e i`
-to the `i`-th coordinate. Along `Fin.castSucc` it views `M^N` as the coordinate hyperplane of
-`M^(N + 1)` with vanishing last coordinate, `v ↦ Fin.snoc v 0`; `Fin.init` inverts it, and it
-commutes with forgetting the first coordinate, `Fin.tail`.
-Along any injective index map `e`, restriction `LinearMap.funLeft` along `e` inverts the
-extension by zero, giving a linear equivalence with the submodule of functions vanishing outside
-the range of `e`.
-Along `Fin.succ` it is the coordinate shift `e_i ↦ e_(i + 1)`, which together with the first
-basis vector `e₀ = Pi.single 0 1` splits `R^(N + 1)`: every vector is its first coordinate times
-`e₀` plus the shift of its tail. Along the inclusion `Subtype.val` of a subtype, the extension
-takes the value of the coordinate on the subtype and vanishes off it
-(`Function.ExtendByZero.linearMap_val_apply`); the extension of the restriction of a function `v`
-to a set `s` agrees with `v` on `s`, and for a finset `s` a sum over the coordinates of an
-extension by zero reduces to a sum over `s`.
+Mathlib's {name}`Function.ExtendByZero.linearMap` along an injective index map $`e` evaluates at
+$`e(i)` to the $`i`-th coordinate. Along {name}`Fin.castSucc` it views $`M^N` as the coordinate
+hyperplane of $`M^{N + 1}` with vanishing last coordinate,
+$`v \mapsto \operatorname{Fin.snoc}(v, 0)`; {name}`Fin.init` inverts it, and it commutes with
+forgetting the first coordinate, {name}`Fin.tail`. Along any injective index map $`e`, restriction
+{name}`LinearMap.funLeft` along $`e` inverts the extension by zero, giving a linear equivalence with
+the submodule of functions vanishing outside the range of $`e`. Along {name}`Fin.succ` it is the
+coordinate shift $`e_i \mapsto e_{i + 1}`, which together with the first basis vector
+$`e_0 = \operatorname{Pi.single}(0, 1)` splits $`R^{N + 1}`: every vector is its first
+coordinate times $`e_0` plus the shift of its tail. Along the inclusion {name}`Subtype.val` of a
+subtype, the extension takes the value of the coordinate on the subtype and vanishes off it
+({forward}`Function.ExtendByZero.linearMap_val_apply`); the extension of the restriction of a
+function $`v` to a set $`s` agrees with $`v` on $`s`, and for a finset $`s` a sum over the
+coordinates of an extension by zero reduces to a sum over $`s`.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace Function.ExtendByZero
 
 variable (R : Type*) {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- Extension by zero along an injective index map evaluates at `e i` to the `i`-th
+/-- Extension by zero along an injective index map evaluates at {lean}`e i` to the {lean}`i`-th
 coordinate. -/
 theorem linearMap_apply_of_injective {ι κ : Type*} {e : ι → κ} (he : Injective e)
     (v : ι → M) (i : ι) : linearMap R M e v (e i) = v i :=
@@ -92,7 +95,8 @@ noncomputable def linearEquivRange {ι κ : Type*} {e : ι → κ} (he : Injecti
     (linearEquivRange R he).symm v i = v.val (e i) := by
   rw [linearEquivRange, LinearEquiv.ofLeftInverse_symm_apply, LinearMap.funLeft_apply]
 
-/-- Extension by zero from a set `s` of the restriction of `v` to `s` agrees with `v` on `s`. -/
+/-- Extension by zero from a set {lean}`s` of the restriction of {lean}`v` to {lean}`s` agrees with
+{lean}`v` on {lean}`s`. -/
 theorem linearMap_val_apply_of_domRestrict_eq {α : Type*} {s : Set α} {g : s → M} {v : α → M}
     (hv : s.domRestrict v = g) {a : α} (ha : a ∈ s) : linearMap R M Subtype.val g a = v a := by
   rw [linearMap_apply, Function.extend_val_apply ha, ← hv, Set.domRestrict_apply]
@@ -105,14 +109,14 @@ theorem linearMap_val_apply {α : Type*} {p : α → Prop} [DecidablePred p] (v 
   · exact linearMap_apply_of_injective R Subtype.val_injective v ⟨a, h⟩
   · exact linearMap_apply_of_notMem_range R v (by simpa using h)
 
-/-- Extension by zero along an injective index map sends the basis vector at `i` to the basis
-vector at `e i`. -/
+/-- Extension by zero along an injective index map sends the basis vector at {lean}`i` to the basis
+vector at {lean}`e i`. -/
 theorem linearMap_single {ι κ : Type*} [DecidableEq ι] [DecidableEq κ] {e : ι → κ}
     (he : Injective e) (i : ι) (a : M) : linearMap R M e (Pi.single i a) = Pi.single (e i) a :=
   he.extend_single i a
 
-/-- Along the inclusion of a finset `s`, a sum over all coordinates of an extension by zero
-reduces to a sum over `s`, when the summands vanish at the coordinate `0`. -/
+/-- Along the inclusion of a finset {lean}`s`, a sum over all coordinates of an extension by zero
+reduces to a sum over {lean}`s`, when the summands vanish at the coordinate $`0`. -/
 theorem sum_linearMap_val_apply {ι N : Type*} [Fintype ι] [AddCommMonoid N] {s : Finset ι}
     {F : ι → M → N} (hF : ∀ i, F i 0 = 0) (v : s → M) :
     ∑ i, F i (linearMap R M ((↑) : s → ι) v i) = ∑ i : s, F i (v i) := by
@@ -121,8 +125,8 @@ theorem sum_linearMap_val_apply {ι N : Type*} [Fintype ι] [AddCommMonoid N] {s
   exact Finset.sum_congr rfl fun i _ ↦ by
     rw [linearMap_apply_of_injective R Subtype.val_injective]
 
-/-- Extension by zero along `e' ∘ e` is the composite of the extensions, provided the outer map
-`e'` is injective; the inner map `e` may be arbitrary. -/
+/-- Extension by zero along $`e' \circ e` is the composite of the extensions, provided the outer map
+{lean}`e'` is injective; the inner map {lean}`e` may be arbitrary. -/
 theorem linearMap_comp {ι κ η : Type*} {e : ι → κ} {e' : κ → η} (he' : Injective e') :
     linearMap R M (e' ∘ e) = linearMap R M e' ∘ₗ linearMap R M e := by
   ext v : 1
@@ -136,25 +140,25 @@ theorem linearMap_id {ι : Type*} : linearMap R M (id : ι → ι) = LinearMap.i
 
 variable {N : ℕ}
 
-/-- Taking the initial segment undoes the extension by zero along `Fin.castSucc`. -/
+/-- Taking the initial segment undoes the extension by zero along {name}`Fin.castSucc`. -/
 @[simp]
 theorem init_linearMap_castSucc (v : Fin N → M) :
     Fin.init (linearMap R M Fin.castSucc v) = v := by
   funext i
   rw [Fin.init, linearMap_apply_of_injective R (Fin.castSucc_injective N)]
 
-/-- The extension by zero along `Fin.castSucc` vanishes at the last coordinate. -/
+/-- The extension by zero along {name}`Fin.castSucc` vanishes at the last coordinate. -/
 theorem linearMap_castSucc_last (v : Fin N → M) :
     linearMap R M Fin.castSucc v (Fin.last N) = 0 := by
   simp
 
-/-- The extension by zero along `Fin.castSucc` appends a zero last coordinate. -/
+/-- The extension by zero along {name}`Fin.castSucc` appends a zero last coordinate. -/
 theorem linearMap_castSucc_apply (v : Fin N → M) :
     linearMap R M Fin.castSucc v = Fin.snoc v 0 := by
   rw [← Fin.snoc_init_self (linearMap R M Fin.castSucc v), init_linearMap_castSucc,
     linearMap_castSucc_last]
 
-/-- Forgetting the first coordinate commutes with the extension by zero along `Fin.castSucc`,
+/-- Forgetting the first coordinate commutes with the extension by zero along {name}`Fin.castSucc`,
 which appends a zero last coordinate. -/
 theorem tail_linearMap_castSucc (v : Fin (N + 1) → M) :
     Fin.tail (linearMap R M Fin.castSucc v) = linearMap R M Fin.castSucc (Fin.tail v) := by
@@ -163,7 +167,7 @@ theorem tail_linearMap_castSucc (v : Fin (N + 1) → M) :
   induction i using Fin.lastCases <;> simp [Fin.tail, Fin.succ_castSucc, -Fin.castSucc_succ]
 
 variable {R} in
-/-- Every vector of `R^(N + 1)` is its first coordinate times `e₀` plus the shift of its tail. -/
+/-- Every vector of $`R^{N + 1}` is its first coordinate times $`e_0` plus the shift of its tail. -/
 theorem eq_smul_single_zero_add_linearMap_succ_tail (w : Fin (N + 1) → R) :
     w = w 0 • Pi.single 0 1 + linearMap R R Fin.succ (Fin.tail w) := by
   funext i

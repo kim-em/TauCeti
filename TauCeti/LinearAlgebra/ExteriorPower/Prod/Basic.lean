@@ -10,47 +10,60 @@ public import Mathlib.LinearAlgebra.ExteriorPower.WedgePairing
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.Algebra.DirectSum.Component
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of a product
 
-For modules `M` and `N`, the wedge product `a ⊗ b ↦ a ∧ b` maps `⋀ᵖ M ⊗ ⋀^q N` to
-`⋀ⁿ (M × N)` whenever `p + q = n`. These maps are the bigraded pieces of Mathlib's algebra
-isomorphism `ExteriorAlgebra.prodEquivTensor` between `⋀ (M × N)` and the graded tensor product of
-`⋀ M` and `⋀ N`. Restricting that isomorphism to degree `n` gives the exterior sum comparison
-`⋀ⁿ (M × N) ≃ ⨁ᵢ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` for arbitrary modules over a commutative ring, the module form of
-the sum formula `λⁿ(x + y) = ∑ᵢ λⁱ(x) λⁿ⁻ⁱ(y)` for exterior powers. Its inverse is ordered: it
-wedges the factor from `M` before the factor from `N`. Exchanging the two factors therefore
-introduces the Koszul sign `(-1) ^ (p q)`, while iterating the wedge products over a product of
-three modules does not depend on the bracketing. Compatibility with scalar extension is in
-`TauCeti.LinearAlgebra.ExteriorPower.Prod.BaseChange`.
+For modules $`M` and $`N`, the wedge product $`a \otimes b \mapsto a \land b` maps
+$`\bigwedge^p M \otimes \bigwedge^q N` to $`\bigwedge^n (M \times N)` whenever $`p + q = n`. These
+maps are the bigraded pieces of Mathlib's algebra isomorphism
+{name}`ExteriorAlgebra.prodEquivTensor` between $`\bigwedge (M \times N)` and the graded tensor
+product of $`\bigwedge M` and $`\bigwedge N`. Restricting that isomorphism to degree $`n` gives the
+exterior sum comparison
+$`\bigwedge^n (M \times N) \simeq \bigoplus_i \bigwedge^i M \otimes \bigwedge^{n-i} N` for arbitrary
+modules over a commutative ring, the module form of the sum formula
+$`\lambda^n(x + y) = \sum_i \lambda^i(x) \lambda^{n-i}(y)` for exterior powers. Its inverse is
+ordered: it wedges the factor from $`M` before the factor from $`N`. Exchanging the two factors
+therefore introduces the Koszul sign $`(-1)^{p q}`, while iterating the wedge products over a
+product of three modules does not depend on the bracketing. Compatibility with scalar extension is
+in {module -checked}`TauCeti.LinearAlgebra.ExteriorPower.Prod.BaseChange`.
 
 ## Main declarations
 
-* `TauCeti.exteriorPower.wedgeTensor`: the wedge product `⋀ᵖ M ⊗ ⋀^q N → ⋀ⁿ (M × N)`.
-* `TauCeti.exteriorPower.map_prodComm_wedgeTensor_tmul`: exchanging the factors of `M × N`
-  carries `a ∧ b` to `(-1) ^ (p q) (b ∧ a)`.
-* `TauCeti.exteriorPower.map_prodAssoc_comp_wedgeTensor`: the iterated wedge products
-  `(a ∧ b) ∧ c` and `a ∧ (b ∧ c)` agree under `(M × N) × P ≃ M × (N × P)`.
-* `TauCeti.exteriorPower.sum_coe_wedgeTensor_map_proj`: the degree-`n` component of an element
-  of `⋀ (M × N)` is the sum of the wedge products of its bidegree-`(i, n - i)` components.
-* `TauCeti.exteriorPower.map_fst_comp_map_inl`, `TauCeti.exteriorPower.map_fst_comp_wedgeLeft`
-  and `TauCeti.exteriorPower.map_inl_comp_map_fst_zero`: the `⋀ M`-component `⋀ fst` of
-  `⋀ (M × N)` is a retraction of `⋀ inl`, kills `(0, x) ∧ b` for `b ∈ ⋀ M`, and in degree zero
-  is inverse to `⋀ inl`.
-* `TauCeti.exteriorPower.prodEquivTensor`: the degree-`n` exterior sum comparison
-  `⋀ⁿ (M × N) ≃ ⨁ᵢ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N`, `i = 0, …, n`.
-* `TauCeti.exteriorPower.prodEquivTensor_symm_lof_tmul_ιMulti`: its inverse sends a tensor of
-  pure wedges to the concatenated wedge, the `M` factors first.
-* `TauCeti.exteriorPower.prodEquivTensor_map_prodMap`: naturality in both modules.
-* `TauCeti.exteriorPower.prodEquivTensor_zero_ιMulti`, `prodEquivTensor_one_ιMulti`: in degrees
-  zero and one it is the unit comparison and the direct sum comparison.
-* `ExteriorAlgebra.ι_prod_eq_map_inl_add_map_inr`: in `⋀ (M × N)`, a vector is the sum of the
-  images of its two components.
+* {forward}`TauCeti.exteriorPower.wedgeTensor`: the wedge product
+  $`\bigwedge^p M \otimes \bigwedge^q N \to \bigwedge^n (M \times N)`.
+* {forward}`TauCeti.exteriorPower.map_prodComm_wedgeTensor_tmul`: exchanging the factors of
+  $`M \times N` carries $`a \land b` to $`(-1)^{p q} (b \land a)`.
+* {forward}`TauCeti.exteriorPower.map_prodAssoc_comp_wedgeTensor`: the iterated wedge products
+  $`(a \land b) \land c` and $`a \land (b \land c)` agree under
+  $`(M \times N) \times P \simeq M \times (N \times P)`.
+* {forward}`TauCeti.exteriorPower.sum_coe_wedgeTensor_map_proj`: the degree-$`n` component of an
+  element of $`\bigwedge (M \times N)` is the sum of the wedge products of its
+  bidegree-$`(i, n - i)` components.
+* {forward}`TauCeti.exteriorPower.map_fst_comp_map_inl`,
+  {forward}`TauCeti.exteriorPower.map_fst_comp_wedgeLeft` and
+  {forward}`TauCeti.exteriorPower.map_inl_comp_map_fst_zero`: the $`\bigwedge M`-component
+  $`\bigwedge \operatorname{fst}` of $`\bigwedge (M \times N)` is a retraction of
+  $`\bigwedge \operatorname{inl}`, kills $`(0, x) \land b` for $`b \in \bigwedge M`, and in degree
+  zero is inverse to $`\bigwedge \operatorname{inl}`.
+* {forward}`TauCeti.exteriorPower.prodEquivTensor`: the degree-$`n` exterior sum comparison
+  $`\bigwedge^n (M \times N) \simeq \bigoplus_i \bigwedge^i M \otimes \bigwedge^{n-i} N`,
+  $`i = 0, \ldots, n`.
+* {forward}`TauCeti.exteriorPower.prodEquivTensor_symm_lof_tmul_ιMulti`: its inverse sends a tensor
+  of pure wedges to the concatenated wedge, the $`M` factors first.
+* {forward}`TauCeti.exteriorPower.prodEquivTensor_map_prodMap`: naturality in both modules.
+* {forward}`TauCeti.exteriorPower.prodEquivTensor_zero_ιMulti`,
+  {forward (full := TauCeti.exteriorPower.prodEquivTensor_one_ιMulti)}`prodEquivTensor_one_ιMulti`:
+  in degrees zero and one it is the unit comparison and the direct sum comparison.
+* {forward}`ExteriorAlgebra.ι_prod_eq_map_inl_add_map_inr`: in $`\bigwedge (M \times N)`, a vector
+  is the sum of the images of its two components.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society, 2013, Chapter I, §3 (the sum formula for
   exterior powers of a direct sum).
 -/
@@ -68,7 +81,8 @@ namespace exteriorPower
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
 variable (R M N) in
-/-- The wedge product `⋀ᵖ M ⊗ ⋀^q N → ⋀ⁿ (M × N)`, `a ⊗ b ↦ a ∧ b`, for `p + q = n`. -/
+/-- The wedge product $`\bigwedge^p M \otimes \bigwedge^q N \to \bigwedge^n (M \times N)`,
+$`a \otimes b \mapsto a \land b`, for $`p + q = n`. -/
 def wedgeTensor (p q n : ℕ) (h : p + q = n) :
     ⋀[R]^p M ⊗[R] ⋀[R]^q N →ₗ[R] ⋀[R]^n (M × N) :=
   (LinearEquiv.ofEq _ _ (by rw [h])).toLinearMap ∘ₗ
@@ -76,7 +90,8 @@ def wedgeTensor (p q n : ℕ) (h : p + q = n) :
       (_root_.exteriorPower.map p (LinearMap.inl R M N))
       (_root_.exteriorPower.map q (LinearMap.inr R M N)))
 
-/-- `wedgeTensor` sends `a ⊗ b` to the product of the images of `a` and `b` in `⋀ (M × N)`. -/
+/-- {name}`wedgeTensor` sends $`a \otimes b` to the product of the images of {lean}`a` and {lean}`b`
+in $`\bigwedge (M \times N)`. -/
 @[simp]
 theorem coe_wedgeTensor_tmul (p q n : ℕ) (h : p + q = n) (a : ⋀[R]^p M) (b : ⋀[R]^q N) :
     (wedgeTensor R M N p q n h (a ⊗ₜ b) : ExteriorAlgebra R (M × N)) =
@@ -84,7 +99,8 @@ theorem coe_wedgeTensor_tmul (p q n : ℕ) (h : p + q = n) (a : ⋀[R]^p M) (b :
         ExteriorAlgebra.map (LinearMap.inr R M N) b := by
   simp [wedgeTensor]
 
-/-- On pure exterior products, `wedgeTensor` concatenates the left and right vector families. -/
+/-- On pure exterior products, {name}`wedgeTensor` concatenates the left and right vector families.
+-/
 @[simp]
 theorem wedgeTensor_tmul_ιMulti (p q n : ℕ) (h : p + q = n) (u : Fin p → M) (v : Fin q → N) :
     wedgeTensor R M N p q n h
@@ -95,8 +111,8 @@ theorem wedgeTensor_tmul_ιMulti (p q n : ℕ) (h : p + q = n) (u : Fin p → M)
   apply Subtype.ext
   simp [coe_wedgeTensor_tmul, ExteriorAlgebra.ιMulti_mul_ιMulti]
 
-/-- `wedgeTensor` intertwines the tensor product of exterior-power maps with the exterior power
-of the product map. -/
+/-- {name}`wedgeTensor` intertwines the tensor product of exterior-power maps with the exterior
+power of the product map. -/
 theorem map_prodMap_comp_wedgeTensor {M' N' : Type*} [AddCommGroup M'] [Module R M']
     [AddCommGroup N'] [Module R N'] (f : M →ₗ[R] M') (g : N →ₗ[R] N')
     (p q n : ℕ) (h : p + q = n) :
@@ -111,7 +127,7 @@ theorem map_prodMap_comp_wedgeTensor {M' N' : Type*} [AddCommGroup M'] [Module R
   simp only [LinearMap.comp_apply, TensorProduct.map_tmul, _root_.exteriorPower.coe_map,
     coe_wedgeTensor_tmul, map_mul, ← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map, hinl, hinr]
 
-/-- Pointwise form of `map_prodMap_comp_wedgeTensor`. -/
+/-- Pointwise form of {name}`map_prodMap_comp_wedgeTensor`. -/
 theorem map_prodMap_wedgeTensor_apply {M' N' : Type*} [AddCommGroup M'] [Module R M']
     [AddCommGroup N'] [Module R N'] (f : M →ₗ[R] M') (g : N →ₗ[R] N')
     (p q n : ℕ) (h : p + q = n) (z : ⋀[R]^p M ⊗[R] ⋀[R]^q N) :
@@ -120,9 +136,10 @@ theorem map_prodMap_wedgeTensor_apply {M' N' : Type*} [AddCommGroup M'] [Module 
         (TensorProduct.map (_root_.exteriorPower.map p f) (_root_.exteriorPower.map q g) z) :=
   DFunLike.congr_fun (map_prodMap_comp_wedgeTensor f g p q n h) z
 
-/-- **Graded symmetry of the ordered wedge products.** Exchanging the two factors of `M × N`
-carries `a ∧ b` to `(-1) ^ (p q) (b ∧ a)` for `a ∈ ⋀ᵖ M` and `b ∈ ⋀^q N`. For `M = N = R` in
-degree two it sends `(1, 0) ∧ (0, 1)` to `-((1, 0) ∧ (0, 1))`. -/
+/-- *Graded symmetry of the ordered wedge products.* Exchanging the two factors of $`M \times N`
+carries $`a \land b` to $`(-1)^{p q} (b \land a)` for $`a \in \bigwedge^p M` and
+$`b \in \bigwedge^q N`. For $`M = N = R` in degree two it sends $`(1, 0) \land (0, 1)` to
+$`-((1, 0) \land (0, 1))`. -/
 theorem map_prodComm_wedgeTensor_tmul (p q n : ℕ) (h : p + q = n) (a : ⋀[R]^p M)
     (b : ⋀[R]^q N) :
     _root_.exteriorPower.map n (LinearEquiv.prodComm R M N).toLinearMap
@@ -142,9 +159,10 @@ section assoc
 
 variable {P : Type*} [AddCommGroup P] [Module R P]
 
-/-- **Associativity of the ordered wedge products.** Under `(M × N) × P ≃ M × (N × P)`, the
-wedge product `(a ∧ b) ∧ c` formed in two steps through `⋀^(p + q) (M × N)` agrees with
-`a ∧ (b ∧ c)` formed through `⋀^(q + r) (N × P)`. -/
+/-- *Associativity of the ordered wedge products.* Under
+$`(M \times N) \times P \simeq M \times (N \times P)`, the wedge product $`(a \land b) \land c`
+formed in two steps through $`\bigwedge^{p + q} (M \times N)` agrees with $`a \land (b \land c)`
+formed through $`\bigwedge^{q + r} (N \times P)`. -/
 theorem map_prodAssoc_comp_wedgeTensor (p q r n : ℕ) (h : p + q + r = n) :
     _root_.exteriorPower.map n (LinearEquiv.prodAssoc R M N P).toLinearMap ∘ₗ
         wedgeTensor R (M × N) P (p + q) r n h ∘ₗ
@@ -168,9 +186,10 @@ theorem map_prodAssoc_comp_wedgeTensor (p q r n : ℕ) (h : p + q + r = n) :
     coe_wedgeTensor_tmul, map_mul, ← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map, h₁, h₂, h₃,
     mul_assoc]
 
-/-- Pointwise form of `map_prodAssoc_comp_wedgeTensor`: for `a ∈ ⋀ᵖ M`, `b ∈ ⋀^q N` and
-`c ∈ ⋀ʳ P`, the iterated wedge products `(a ∧ b) ∧ c` and `a ∧ (b ∧ c)` correspond under
-`(M × N) × P ≃ M × (N × P)`. -/
+/-- Pointwise form of {name}`map_prodAssoc_comp_wedgeTensor`: for $`a \in \bigwedge^p M`,
+$`b \in \bigwedge^q N` and $`c \in \bigwedge^r P`, the iterated wedge products
+$`(a \land b) \land c` and $`a \land (b \land c)` correspond under
+$`(M \times N) \times P \simeq M \times (N \times P)`. -/
 theorem map_prodAssoc_wedgeTensor_tmul (p q r n : ℕ) (h : p + q + r = n) (a : ⋀[R]^p M)
     (b : ⋀[R]^q N) (c : ⋀[R]^r P) :
     _root_.exteriorPower.map n (LinearEquiv.prodAssoc R M N P).toLinearMap
@@ -181,9 +200,9 @@ theorem map_prodAssoc_wedgeTensor_tmul (p q r n : ℕ) (h : p + q + r = n) (a : 
 
 end assoc
 
-/-- In degree `n`, the wedge products of the bidegree-`(i, n - i)` components of an element of
-`⋀ M ⊗ ⋀ N` add up to the degree-`n` component of its image in `⋀ (M × N)` under
-`ExteriorAlgebra.prodEquivTensor`. -/
+/-- In degree {lean}`n`, the wedge products of the bidegree-$`(i, n - i)` components of an element
+of $`\bigwedge M \otimes \bigwedge N` add up to the degree-{lean}`n` component of its image in
+$`\bigwedge (M \times N)` under {name}`ExteriorAlgebra.prodEquivTensor`. -/
 theorem sum_coe_wedgeTensor_map_proj (n : ℕ) (y : ExteriorAlgebra R M ⊗[R] ExteriorAlgebra R N) :
     ∑ i : Fin (n + 1), (wedgeTensor R M N i (n - i) n (by omega)
         (TensorProduct.map (homogeneousProj (fun k ↦ ⋀[R]^k M) i)
@@ -229,20 +248,23 @@ theorem sum_coe_wedgeTensor_map_proj (n : ℕ) (y : ExteriorAlgebra R M ⊗[R] E
             simp [this]
           · simp [hi]
 
-/-- The `⋀ M`-component of `a ∈ ⋀ M ⊆ ⋀ (M × N)` is `a`. -/
+/-- The $`\bigwedge M`-component of $`a \in \bigwedge M \subseteq \bigwedge (M \times N)` is $`a`.
+-/
 theorem map_fst_comp_map_inl (n : ℕ) :
     _root_.exteriorPower.map n (LinearMap.fst R M N) ∘ₗ
         _root_.exteriorPower.map n (LinearMap.inl R M N) = LinearMap.id := by
   rw [← _root_.exteriorPower.map_comp, LinearMap.fst_comp_inl, _root_.exteriorPower.map_id]
 
-/-- The `⋀ M`-component of `e ∧ b` is zero, for `e = (0, x)` and `b ∈ ⋀ M ⊆ ⋀ (M × N)`. -/
+/-- The $`\bigwedge M`-component of $`e \land b` is zero, for $`e = (0, x)` and
+$`b \in \bigwedge M \subseteq \bigwedge (M \times N)`. -/
 theorem map_fst_comp_wedgeLeft (x : N) (n : ℕ) :
     _root_.exteriorPower.map (n + 1) (LinearMap.fst R M N) ∘ₗ
         (ExteriorAlgebra.wedgeLeft (LinearMap.inr R M N x) n ∘ₗ
           _root_.exteriorPower.map n (LinearMap.inl R M N)) = 0 :=
   LinearMap.ext fun b ↦ Subtype.ext <| by simp
 
-/-- In degree zero, `⋀ (M × N)` has no `N`-part: `⋀⁰ inl ∘ ⋀⁰ fst = id`. -/
+/-- In degree zero, $`\bigwedge (M \times N)` has no {lean}`N`-part:
+$`\bigwedge^0 \operatorname{inl} \circ \bigwedge^0 \operatorname{fst} = \operatorname{id}`. -/
 theorem map_inl_comp_map_fst_zero :
     _root_.exteriorPower.map 0 (LinearMap.inl R M N) ∘ₗ
         _root_.exteriorPower.map 0 (LinearMap.fst R M N) = LinearMap.id := by
@@ -252,13 +274,13 @@ theorem map_inl_comp_map_fst_zero :
     LinearMap.id_apply]
   exact congrArg _ (Subsingleton.elim _ _)
 
-/-! ### The degree-`n` exterior sum comparison -/
+/-! ### The degree-$`n` exterior sum comparison -/
 
 section prodEquivTensor
 
 variable (R M N) in
-/-- The bidegree-`(i, n - i)` components of the image of `⋀ⁿ (M × N)` under
-`ExteriorAlgebra.prodEquivTensor`, collected into a direct sum. -/
+/-- The bidegree-$`(i, n - i)` components of the image of $`\bigwedge^n (M \times N)` under
+{name}`ExteriorAlgebra.prodEquivTensor`, collected into a direct sum. -/
 private def toDirectSum (n : ℕ) :
     ⋀[R]^n (M × N) →ₗ[R] ⨁ i : Fin (n + 1), ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N :=
   (DirectSum.linearEquivFunOnFintype R _ _).symm.toLinearMap ∘ₗ
@@ -268,7 +290,8 @@ private def toDirectSum (n : ℕ) :
       (ExteriorAlgebra.prodEquivTensor R M N).toLinearMap ∘ₗ (⋀[R]^n (M × N)).subtype
 
 variable (R M N) in
-/-- The wedge products `⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N → ⋀ⁿ (M × N)`, summed over `i`. -/
+/-- The wedge products $`\bigwedge^i M \otimes \bigwedge^{n-i} N \to \bigwedge^n (M \times N)`,
+summed over $`i`. -/
 private def ofDirectSum (n : ℕ) :
     (⨁ i : Fin (n + 1), ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N) →ₗ[R] ⋀[R]^n (M × N) :=
   DirectSum.toModule R _ _ fun i ↦ wedgeTensor R M N i (n - i) n (by omega)
@@ -317,34 +340,36 @@ private theorem toDirectSum_ofDirectSum (n : ℕ)
         rw [ha, TensorProduct.zero_tmul, DirectSum.lof_eq_of, DirectSum.of_eq_of_ne _ _ _ hji]
 
 variable (R M N) in
-/-- The degree-`n` exterior sum comparison `⋀ⁿ (M × N) ≃ ⨁ᵢ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N`, the sum running over
-`i = 0, …, n`. It is the degree-`n` part of Mathlib's `ExteriorAlgebra.prodEquivTensor`: the `i`th
-component of the image of `x` is the bidegree-`(i, n - i)` component of
-`ExteriorAlgebra.prodEquivTensor x` (`prodEquivTensor_apply`). The inverse sends `a ⊗ b` in the
-`i`th summand to the wedge product `a ∧ b` in `⋀ⁿ (M × N)`, the factor from `M` first
-(`coe_prodEquivTensor_symm_lof_tmul`, `prodEquivTensor_symm_lof_tmul_ιMulti`). -/
+/-- The degree-{lean}`n` exterior sum comparison
+$`\bigwedge^n (M \times N) \simeq \bigoplus_i \bigwedge^i M \otimes \bigwedge^{n-i} N`, the sum
+running over $`i = 0, \ldots, n`. It is the degree-{lean}`n` part of Mathlib's
+{name}`ExteriorAlgebra.prodEquivTensor`: the $`i`th component of the image of $`x` is the
+bidegree-$`(i, n - i)` component of the image of $`x` under
+{name}`ExteriorAlgebra.prodEquivTensor` ({forward}`prodEquivTensor_apply`). The inverse sends
+$`a \otimes b` in the $`i`th summand to the wedge product $`a \land b`
+in $`\bigwedge^n (M \times N)`, the factor from {lean}`M` first ({forward}`coe_prodEquivTensor_symm_lof_tmul`, {forward}`prodEquivTensor_symm_lof_tmul_ιMulti`). -/
 def prodEquivTensor (n : ℕ) :
     ⋀[R]^n (M × N) ≃ₗ[R] ⨁ i : Fin (n + 1), ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N :=
   .ofLinearMap (toDirectSum R M N n) (ofDirectSum R M N n)
     (LinearMap.ext (toDirectSum_ofDirectSum n)) (LinearMap.ext (ofDirectSum_toDirectSum n))
 
-/-- The `i`th component of `prodEquivTensor x` is the bidegree-`(i, n - i)` component of the image
-of `x` under `ExteriorAlgebra.prodEquivTensor`. -/
+/-- The {lean}`i`th component of {forward_lean}`prodEquivTensor x` is the bidegree-$`(i, n - i)`
+component of the image of {lean}`x` under {name}`ExteriorAlgebra.prodEquivTensor`. -/
 theorem prodEquivTensor_apply (n : ℕ) (x : ⋀[R]^n (M × N)) (i : Fin (n + 1)) :
     prodEquivTensor R M N n x i = TensorProduct.map (homogeneousProj (fun k ↦ ⋀[R]^k M) i)
       (homogeneousProj (fun k ↦ ⋀[R]^k N) (n - i))
       ((GradedTensorProduct.of R _ _).symm (ExteriorAlgebra.prodEquivTensor R M N x)) :=
   (rfl)
 
-/-- The inverse of `prodEquivTensor` is the sum of the wedge products `wedgeTensor`. -/
+/-- The inverse of {name}`prodEquivTensor` is the sum of the wedge products {name}`wedgeTensor`. -/
 theorem prodEquivTensor_symm_lof (n : ℕ) (i : Fin (n + 1))
     (t : ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N) :
     (prodEquivTensor R M N n).symm (DirectSum.lof R _ _ i t) =
       wedgeTensor R M N i (n - i) n (by omega) t :=
   DirectSum.toModule_lof R _ _
 
-/-- The inverse of `prodEquivTensor` sends `a ⊗ b` to the wedge product of `a` and `b`, the factor
-from `M` first. -/
+/-- The inverse of {name}`prodEquivTensor` sends $`a \otimes b` to the wedge product of {lean}`a`
+and {lean}`b`, the factor from {lean}`M` first. -/
 @[simp]
 theorem coe_prodEquivTensor_symm_lof_tmul (n : ℕ) (i : Fin (n + 1)) (a : ⋀[R]^(i : ℕ) M)
     (b : ⋀[R]^(n - i) N) :
@@ -354,8 +379,9 @@ theorem coe_prodEquivTensor_symm_lof_tmul (n : ℕ) (i : Fin (n + 1)) (a : ⋀[R
         ExteriorAlgebra.map (LinearMap.inr R M N) b := by
   rw [prodEquivTensor_symm_lof, coe_wedgeTensor_tmul]
 
-/-- The ordered pure-wedge formula: the inverse of `prodEquivTensor` sends
-`(m₁ ∧ ⋯ ∧ mᵢ) ⊗ (m'₁ ∧ ⋯ ∧ m'ₙ₋ᵢ)` to `(m₁, 0) ∧ ⋯ ∧ (mᵢ, 0) ∧ (0, m'₁) ∧ ⋯ ∧ (0, m'ₙ₋ᵢ)`. -/
+/-- The ordered pure-wedge formula: the inverse of {name}`prodEquivTensor` sends
+$`(m_1 \land \cdots \land m_i) \otimes (m'_1 \land \cdots \land m'_{n-i})` to
+$`(m_1, 0) \land \cdots \land (m_i, 0) \land (0, m'_1) \land \cdots \land (0, m'_{n-i})`. -/
 @[simp]
 theorem prodEquivTensor_symm_lof_tmul_ιMulti (n : ℕ) (i : Fin (n + 1)) (m : Fin i → M)
     (m' : Fin (n - i) → N) :
@@ -365,9 +391,10 @@ theorem prodEquivTensor_symm_lof_tmul_ιMulti (n : ℕ) (i : Fin (n + 1)) (m : F
         (LinearMap.inr R M N ∘ m') ∘ Fin.cast (by omega)) := by
   rw [prodEquivTensor_symm_lof, wedgeTensor_tmul_ιMulti]
 
-/-- The ordered pure-wedge formula for `prodEquivTensor`: it sends
-`(m₁, 0) ∧ ⋯ ∧ (mᵢ, 0) ∧ (0, m'₁) ∧ ⋯ ∧ (0, m'ₙ₋ᵢ)` to `(m₁ ∧ ⋯ ∧ mᵢ) ⊗ (m'₁ ∧ ⋯ ∧ m'ₙ₋ᵢ)` in the
-`i`th summand. -/
+/-- The ordered pure-wedge formula for {name}`prodEquivTensor`: it sends
+$`(m_1, 0) \land \cdots \land (m_i, 0) \land (0, m'_1) \land \cdots \land (0, m'_{n-i})` to
+$`(m_1 \land \cdots \land m_i) \otimes (m'_1 \land \cdots \land m'_{n-i})` in the {lean}`i`th
+summand. -/
 theorem prodEquivTensor_ιMulti_append (n : ℕ) (i : Fin (n + 1)) (m : Fin i → M)
     (m' : Fin (n - i) → N) :
     prodEquivTensor R M N n (_root_.exteriorPower.ιMulti R n (Fin.append
@@ -380,8 +407,9 @@ section map
 
 variable {M' N' : Type*} [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
 
-/-- Naturality of the inverse of `prodEquivTensor`: for linear maps `f : M → M'` and
-`g : N → N'`, it intertwines the sum of the maps `⋀ⁱ f ⊗ ⋀ⁿ⁻ⁱ g` with `⋀ⁿ (f × g)`. -/
+/-- Naturality of the inverse of {name}`prodEquivTensor`: for linear maps $`f : M \to M'` and
+$`g : N \to N'`, it intertwines the sum of the maps $`\bigwedge^i f \otimes \bigwedge^{n-i} g` with
+$`\bigwedge^n (f \times g)`. -/
 theorem map_prodMap_prodEquivTensor_symm (f : M →ₗ[R] M') (g : N →ₗ[R] N') (n : ℕ)
     (y : ⨁ i : Fin (n + 1), ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N) :
     _root_.exteriorPower.map n (f.prodMap g) ((prodEquivTensor R M N n).symm y) =
@@ -395,8 +423,9 @@ theorem map_prodMap_prodEquivTensor_symm (f : M →ₗ[R] M') (g : N →ₗ[R] N
     rw [← DirectSum.lof_eq_of R, prodEquivTensor_symm_lof, map_prodMap_wedgeTensor_apply,
       DirectSum.lmap_lof, prodEquivTensor_symm_lof]
 
-/-- Naturality of `prodEquivTensor`: for linear maps `f : M → M'` and `g : N → N'`, it intertwines
-`⋀ⁿ (f × g)` with the sum of the maps `⋀ⁱ f ⊗ ⋀ⁿ⁻ⁱ g`. -/
+/-- Naturality of {name}`prodEquivTensor`: for linear maps $`f : M \to M'` and $`g : N \to N'`, it
+intertwines $`\bigwedge^n (f \times g)` with the sum of the maps
+$`\bigwedge^i f \otimes \bigwedge^{n-i} g`. -/
 @[simp]
 theorem prodEquivTensor_map_prodMap (f : M →ₗ[R] M') (g : N →ₗ[R] N') (n : ℕ)
     (x : ⋀[R]^n (M × N)) :
@@ -408,8 +437,8 @@ theorem prodEquivTensor_map_prodMap (f : M →ₗ[R] M') (g : N →ₗ[R] N') (n
 
 end map
 
-/-- In degree zero, `prodEquivTensor` is the unit comparison `R ≃ R ⊗ R`: it sends the empty
-wedge to the tensor product of the empty wedges. -/
+/-- In degree zero, {name}`prodEquivTensor` is the unit comparison $`R \simeq R \otimes R`: it sends
+the empty wedge to the tensor product of the empty wedges. -/
 theorem prodEquivTensor_zero_ιMulti (v : Fin 0 → M × N) :
     prodEquivTensor R M N 0 (_root_.exteriorPower.ιMulti R 0 v) =
       DirectSum.lof R _ _ (0 : Fin 1)
@@ -418,8 +447,9 @@ theorem prodEquivTensor_zero_ιMulti (v : Fin 0 → M × N) :
   apply Subtype.ext
   simp
 
-/-- In degree one, `prodEquivTensor` is the direct sum comparison: it sends `(m, m')` to `1 ⊗ m'`
-in the summand `⋀⁰ M ⊗ ⋀¹ N` plus `m ⊗ 1` in the summand `⋀¹ M ⊗ ⋀⁰ N`. -/
+/-- In degree one, {name}`prodEquivTensor` is the direct sum comparison: it sends $`(m, m')` to
+$`1 \otimes m'` in the summand $`\bigwedge^0 M \otimes \bigwedge^1 N` plus $`m \otimes 1` in the
+summand $`\bigwedge^1 M \otimes \bigwedge^0 N`. -/
 theorem prodEquivTensor_one_ιMulti (v : Fin 1 → M × N) :
     prodEquivTensor R M N 1 (_root_.exteriorPower.ιMulti R 1 v) =
       DirectSum.lof R _ _ (0 : Fin 2) (_root_.exteriorPower.ιMulti R 0 ![] ⊗ₜ
@@ -443,8 +473,9 @@ namespace ExteriorAlgebra
 
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- In the exterior algebra of `M × N`, a vector `ξ` is the sum of the images of its components:
-`ι ξ = ⋀ inl (ι ξ.1) + ⋀ inr (ι ξ.2)`. -/
+/-- In the exterior algebra of $`M \times N`, a vector {lean}`ξ` is the sum of the images of its
+components:
+{lean}`ι R ξ = map (LinearMap.inl R M N) (ι R ξ.1) + map (LinearMap.inr R M N) (ι R ξ.2)`. -/
 theorem ι_prod_eq_map_inl_add_map_inr (ξ : M × N) :
     ι R ξ = map (LinearMap.inl R M N) (ι R ξ.1) + map (LinearMap.inr R M N) (ι R ξ.2) := by
   simp only [map_apply_ι, LinearMap.inl_apply, LinearMap.inr_apply, ← map_add, Prod.mk_add_mk,

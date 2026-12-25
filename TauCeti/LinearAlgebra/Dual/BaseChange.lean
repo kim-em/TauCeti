@@ -14,68 +14,78 @@ import Mathlib.LinearAlgebra.Contraction
 import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation after scalar extension
 
 This file defines the canonical pairing between the scalar extensions of a module and its linear
-dual. It sends an `R`-linear functional extended to `A` to the corresponding `A`-linear functional
-on the scalar extension of its domain. For a finite projective module, this map is an equivalence.
-For an arbitrary base-change map, a nonzero functional remains nonzero when the scalar extension
-is faithful, as recorded by `IsBaseChange.toDual_ne_zero`.
+dual. It sends an $`R`-linear functional extended to $`A` to the corresponding $`A`-linear
+functional on the scalar extension of its domain. For a finite projective module, this map is an
+equivalence. For an arbitrary base-change map, a nonzero functional remains nonzero when the scalar
+extension is faithful, as recorded by {forward}`IsBaseChange.toDual_ne_zero`.
 
 ## Main declarations
 
-* `TauCeti.Module.Dual.baseChangeEvaluation`: the canonical scalar-extended evaluation map.
-* `Module.Dual.baseChangeEvaluation_tmul_eq_smul`: evaluation at `a ⊗ φ` is `a` times
-  the base change of `φ`.
-* `TauCeti.Module.Dual.baseChangeEvaluation_one_tmul`: evaluation at a scalar-extended
+* {forward}`TauCeti.Module.Dual.baseChangeEvaluation`: the canonical scalar-extended evaluation map.
+* {forward}`Module.Dual.baseChangeEvaluation_tmul_eq_smul`: evaluation at $`a \otimes \varphi` is
+  $`a` times the base change of $`\varphi`.
+* {forward}`TauCeti.Module.Dual.baseChangeEvaluation_one_tmul`: evaluation at a scalar-extended
   functional with coefficient one is its base change.
-* `TauCeti.Module.Dual.baseChangeEvaluation_tmul`: its value on two pure tensors.
-* `AlgHom.baseChangeEvaluation_rTensor`: naturality of evaluation in the scalar algebra.
-* `Module.Dual.baseChangeEvaluation_one_tmul_baseChange`: naturality of evaluation
+* {forward}`TauCeti.Module.Dual.baseChangeEvaluation_tmul`: its value on two pure tensors.
+* {forward}`AlgHom.baseChangeEvaluation_rTensor`: naturality of evaluation in the scalar algebra.
+* {forward}`Module.Dual.baseChangeEvaluation_one_tmul_baseChange`: naturality of evaluation
   with respect to a base-changed linear map.
-* `LinearMap.baseChangeEvaluation_comp_baseChange_dualMap`: naturality of
-  `baseChangeEvaluation` with respect to dual maps.
-* `LinearMap.map_range_baseChange_dualMap_le`: `baseChangeEvaluation` maps the range of a
-  base-changed dual map into the range of the dual of the base-changed map.
-* `Module.Dual.baseChange_rTensor`: base change of a functional is compatible with a change of
-  coefficients `A ⟶ B`.
-* `Module.Dual.baseChange_apply_one_tmul`, `Module.Dual.baseChange_apply_toAddMonoidHom_mk_one`,
-  `Module.Dual.baseChange_apply_one`: the value of a base-changed functional at `1 ⊗ m`, at
-  `(TensorProduct.mk ℤ A M 1).toAddMonoidHom m`, and at the unit of a base-changed algebra.
-* `LinearMap.tensorComponent_distribBaseChange`: contracting a scalar-extended tensor by a
+* {forward}`LinearMap.baseChangeEvaluation_comp_baseChange_dualMap`: naturality of
+  {forward (full := TauCeti.Module.Dual.baseChangeEvaluation)}`baseChangeEvaluation` with respect to
+  dual maps.
+* {forward}`LinearMap.map_range_baseChange_dualMap_le`:
+  {forward (full := TauCeti.Module.Dual.baseChangeEvaluation)}`baseChangeEvaluation` maps the range
+  of a base-changed dual map into the range of the dual of the base-changed map.
+* {forward}`Module.Dual.baseChange_rTensor`: base change of a functional is compatible with a change
+  of coefficients $`A \longrightarrow B`.
+* {forward}`Module.Dual.baseChange_apply_one_tmul`,
+  {forward}`Module.Dual.baseChange_apply_toAddMonoidHom_mk_one`,
+  {forward}`Module.Dual.baseChange_apply_one`: the value of a base-changed functional at
+  $`1 \otimes m`, at the integral tensor $`1 \otimes_{\mathbb{Z}} m` (the image of $`m` under the
+  additive map underlying {name}`TensorProduct.mk` over $`\mathbb{Z}`), and at the unit of a
+  base-changed algebra.
+* {forward}`LinearMap.tensorComponent_distribBaseChange`: contracting a scalar-extended tensor by a
   base-changed functional is the scalar extension of the contraction.
-* `AddMonoidHom.apply_liftBaseChangeSemilinear_baseChange`: compatibility between a semilinear
-  extension of `f : X →+ V` and the base change of an integral linear form agreeing with a linear
-  form on `f(X)`.
-* `TauCeti.Module.Dual.baseChangeEvaluationEquiv`: scalar extension commutes with the dual of a
-  finite projective module.
-* `TauCeti.Module.Dual.baseChangeLinearMapEquiv`: the scalar extension to `A` of the dual of a
-  finite projective module `M` is the module of linear maps `M →ₗ[R] A`.
-* `TauCeti.tangentCharactersEquiv`: flat scalar extension of the integral annihilator of a
+* {forward}`AddMonoidHom.apply_liftBaseChangeSemilinear_baseChange`: compatibility between a
+  semilinear extension of an additive monoid homomorphism $`f` from $`X` to $`V` and the base change
+  of an integral linear form agreeing with a linear form on $`f(X)`.
+* {forward}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`: scalar extension commutes with the dual
+  of a finite projective module.
+* {forward}`TauCeti.Module.Dual.baseChangeLinearMapEquiv`: the scalar extension to $`A` of the dual
+  of a finite projective module $`M` is the module of linear maps from $`M` to $`A` over $`R`.
+* {forward}`TauCeti.tangentCharactersEquiv`: flat scalar extension of the integral annihilator of a
   vector gives the additive characters that vanish on it.
-* `TauCeti.Module.Dual.baseChangeEvaluationEquiv_toLinearMap`: the underlying linear map of
-  `baseChangeEvaluationEquiv` is `baseChangeEvaluation`.
-* `LinearMap.map_range_baseChange_dualMap_eq`: when the target module is finitely generated and
-  projective, `baseChangeEvaluation` maps the range of a base-changed dual map onto the range
-  of the dual of the base-changed map.
-* `TauCeti.Module.Dual.baseChange_coord`: base-changed dual basis elements recover the
+* {forward}`TauCeti.Module.Dual.baseChangeEvaluationEquiv_toLinearMap`: the underlying linear map of
+  {forward (full := TauCeti.Module.Dual.baseChangeEvaluationEquiv)}`baseChangeEvaluationEquiv` is
+  {forward (full := TauCeti.Module.Dual.baseChangeEvaluation)}`baseChangeEvaluation`.
+* {forward}`LinearMap.map_range_baseChange_dualMap_eq`: when the target module is finitely generated
+  and projective, {forward (full := TauCeti.Module.Dual.baseChangeEvaluation)}`baseChangeEvaluation`
+  maps the range of a base-changed dual map onto the range of the dual of the base-changed map.
+* {forward}`TauCeti.Module.Dual.baseChange_coord`: base-changed dual basis elements recover the
   coordinates in the base-changed basis.
-* `TauCeti.Module.Dual.eq_of_baseChange_eq`: base changes of all dual elements jointly
+* {forward}`TauCeti.Module.Dual.eq_of_baseChange_eq`: base changes of all dual elements jointly
   separate vectors when the original module is projective.
-* `TauCeti.Module.Dual.ext_baseChangeEvaluation_one_tmul`: when `A` is projective over `R`,
-  elements of `A ⊗[R] Module.Dual R M` are determined by their `baseChangeEvaluation` values
-  on `1 ⊗ₜ m`.
-* `TauCeti.Module.Dual.eq_zero_of_forall_baseChange_eq_zero`: base changes to a fraction ring of
-  a set of functionals separating points separate points.
-* `IsBaseChange.toDualBaseChange_tmul_tmul`: the value of Mathlib's comparison
-  `IsBaseChange.toDualBaseChange` on two pure tensors, in simp normal form.
+* {forward}`TauCeti.Module.Dual.ext_baseChangeEvaluation_one_tmul`: when $`A` is projective over
+  $`R`, elements of $`A \otimes_R \operatorname{Dual}_R(M)` are determined by their
+  {forward (full := TauCeti.Module.Dual.baseChangeEvaluation)}`baseChangeEvaluation` values on
+  $`1 \otimes m`.
+* {forward}`TauCeti.Module.Dual.eq_zero_of_forall_baseChange_eq_zero`: base changes to a fraction
+  ring of a set of functionals separating points separate points.
+* {forward}`IsBaseChange.toDualBaseChange_tmul_tmul`: the value of Mathlib's comparison
+  {name}`IsBaseChange.toDualBaseChange` on two pure tensors, in simp normal form.
 
 ## References
 
-The finite-projective equivalence is assembled from Mathlib's `dualTensorHomEquiv` and
-`LinearMap.liftBaseChangeEquiv`.
+The finite-projective equivalence is assembled from Mathlib's {name}`dualTensorHomEquiv` and
+{name}`LinearMap.liftBaseChangeEquiv`.
 -/
 
 public section
@@ -91,28 +101,29 @@ variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable [CommSemiring A] [Algebra R A]
 
 /-- The canonical pairing of scalar extensions, as the map sending a scalar-extended
-`R`-linear functional to an `A`-linear functional on the scalar extension of its domain.
+{lean}`R`-linear functional to an {lean}`A`-linear functional on the scalar extension of its domain.
 
-This map needs no finiteness hypothesis; for finite projective `M` it is an equivalence, see
-`baseChangeEvaluationEquiv`. -/
+This map needs no finiteness hypothesis; for finite projective {lean}`M` it is an equivalence, see
+{forward}`baseChangeEvaluationEquiv`. -/
 def baseChangeEvaluation :
     A ⊗[R] Module.Dual R M →ₗ[A] Module.Dual A (A ⊗[R] M) :=
   (Module.Dual.baseChange A).liftBaseChange A
 
-/-- Evaluating at the pure tensor `a ⊗ φ` is `a` times the base change of `φ`. -/
+/-- Evaluating at the pure tensor $`a \otimes \varphi` is {lean}`a` times the base change of
+{lean}`φ`. -/
 theorem _root_.Module.Dual.baseChangeEvaluation_tmul_eq_smul (a : A) (φ : Module.Dual R M) :
     baseChangeEvaluation (R := R) (M := M) (A := A) (a ⊗ₜ[R] φ) =
       a • Module.Dual.baseChange A φ := by
   simp only [baseChangeEvaluation, LinearMap.liftBaseChange_tmul]
 
-/-- Evaluating at the pure tensor `1 ⊗ φ` is the base change of `φ`. -/
+/-- Evaluating at the pure tensor $`1 \otimes \varphi` is the base change of {lean}`φ`. -/
 theorem baseChangeEvaluation_one_tmul (φ : Module.Dual R M) :
     baseChangeEvaluation (R := R) (M := M) (A := A) (1 ⊗ₜ[R] φ) =
       Module.Dual.baseChange A φ := by
   simp only [baseChangeEvaluation, LinearMap.liftBaseChange_tmul, one_smul]
 
 /-- On pure tensors, scalar-extended evaluation is
-`⟨a ⊗ φ, b ⊗ m⟩ = a * b * algebraMap R A (φ m)`. -/
+$`\langle a \otimes \varphi, b \otimes m \rangle =` {lean}`a * b * algebraMap R A (φ m)`. -/
 @[simp]
 theorem baseChangeEvaluation_tmul (a b : A) (φ : Module.Dual R M) (m : M) :
     baseChangeEvaluation (R := R) (M := M) (A := A) (a ⊗ₜ[R] φ) (b ⊗ₜ[R] m) =
@@ -123,7 +134,7 @@ theorem baseChangeEvaluation_tmul (a b : A) (φ : Module.Dual R M) (m : M) :
   ac_rfl
 
 /-- Scalar-extended evaluation is natural in the scalar algebra: extending scalars along
-`f : A →ₐ[R] B` and then evaluating is `f` of the evaluation over `A`. -/
+{lean}`f : A →ₐ[R] B` and then evaluating is {lean}`f` of the evaluation over {lean}`A`. -/
 theorem _root_.AlgHom.baseChangeEvaluation_rTensor {B : Type*} [CommSemiring B] [Algebra R B]
     (f : A →ₐ[R] B) (ξ : A ⊗[R] Module.Dual R M) (v : A ⊗[R] M) :
     baseChangeEvaluation (R := R) (M := M) (A := B)
@@ -149,9 +160,9 @@ theorem _root_.Module.Dual.baseChangeEvaluation_one_tmul_baseChange
   | add s t hs ht => simpa only [map_add] using congrArg₂ (· + ·) hs ht
   | tmul a m => simp [baseChangeEvaluation_tmul]
 
-/-- Scalar-extended evaluation is natural with respect to dual maps: applying `baseChangeEvaluation`
-after the base change of `f.dualMap` agrees with applying `(f.baseChange A).dualMap` after
-`baseChangeEvaluation`. -/
+/-- Scalar-extended evaluation is natural with respect to dual maps: applying
+{name}`baseChangeEvaluation` after the base change of {lean}`f.dualMap` agrees with applying
+{lean}`(f.baseChange A).dualMap` after {name}`baseChangeEvaluation`. -/
 theorem _root_.LinearMap.baseChangeEvaluation_comp_baseChange_dualMap
     {N : Type*} [AddCommMonoid N] [Module R N] (f : M →ₗ[R] N) :
     (baseChangeEvaluation (R := R) (M := M) (A := A)).comp (f.dualMap.baseChange A) =
@@ -169,22 +180,23 @@ theorem _root_.LinearMap.map_range_baseChange_dualMap_le
   rw [← LinearMap.range_comp, f.baseChangeEvaluation_comp_baseChange_dualMap]
   exact LinearMap.range_comp_le_range _ _
 
-/-- The base change of a functional `φ` takes `1 ⊗ m` to the image of `φ m` in `A`. -/
+/-- The base change of a functional {lean}`φ` takes $`1 \otimes m` to the image of {lean}`φ m` in
+{lean}`A`. -/
 theorem _root_.Module.Dual.baseChange_apply_one_tmul (φ : Module.Dual R M) (m : M) :
     φ.baseChange A (1 ⊗ₜ[R] m) = algebraMap R A (φ m) := by
   rw [Module.Dual.baseChange_apply_tmul, Algebra.algebraMap_eq_smul_one]
 
-/-- The base change of an integral functional `φ : Module.Dual ℤ M` evaluated at
-`(TensorProduct.mk ℤ A M 1).toAddMonoidHom m` yields `(φ m : A)`. -/
+/-- The base change of an integral functional {lean}`φ : Module.Dual ℤ M` evaluated at
+{lean}`(TensorProduct.mk ℤ A M 1).toAddMonoidHom m` yields {lean}`(φ m : A)`. -/
 theorem _root_.Module.Dual.baseChange_apply_toAddMonoidHom_mk_one {M A : Type*} [AddCommGroup M]
     [CommRing A] (φ : Module.Dual ℤ M) (m : M) :
     φ.baseChange A ((TensorProduct.mk ℤ A M 1).toAddMonoidHom m) = (φ m : A) := by
   rw [LinearMap.toAddMonoidHom_coe, TensorProduct.mk_apply,
     Module.Dual.baseChange_apply_one_tmul, eq_intCast]
 
-/-- Base change of a functional is compatible with a change of coefficients `A ⟶ B`: evaluating
-the base change to `B` on the image of `v : A ⊗[R] M` is the image in `B` of the base change to
-`A` evaluated on `v`. -/
+/-- Base change of a functional is compatible with a change of coefficients $`A \longrightarrow B`:
+evaluating the base change to {lean}`B` on the image of $`v : A \otimes_{R} M` is the image in
+{lean}`B` of the base change to {lean}`A` evaluated on {lean}`v`. -/
 theorem _root_.Module.Dual.baseChange_rTensor {B : Type*} [CommSemiring B] [Algebra R B]
     [Algebra A B] [IsScalarTower R A B] (φ : Module.Dual R M) (v : A ⊗[R] M) :
     φ.baseChange B (((Algebra.linearMap A B).restrictScalars R).rTensor M v) =
@@ -206,16 +218,16 @@ theorem _root_.LinearMap.tensorComponent_distribBaseChange {N : Type*} [AddCommM
   | tmul m n => simp [TensorProduct.tmul_smul, TensorProduct.smul_tmul']
   | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
 
-/-- The base change of a functional `φ` on an `R`-algebra `S` takes the unit of `A ⊗[R] S` to
-the image of `φ 1` in `A`. -/
+/-- The base change of a functional {lean}`φ` on an {lean}`R`-algebra {lean}`S` takes the unit of
+$`A \otimes_{R} S` to the image of {lean}`φ 1` in {lean}`A`. -/
 @[simp]
 theorem _root_.Module.Dual.baseChange_apply_one {S : Type*} [Semiring S] [Algebra R S]
     (φ : Module.Dual R S) : φ.baseChange A 1 = algebraMap R A (φ 1) := by
   rw [Algebra.TensorProduct.one_def, Module.Dual.baseChange_apply_one_tmul]
 
-/-- Evaluating `F : V →ₗ[T] T` on `f.liftBaseChangeSemilinear σ z` agrees with
-`σ (Module.Dual.baseChange S φ z)` whenever `F` agrees with an integral linear form `φ` on
-`f(X)`. -/
+/-- Evaluating {lean}`F : V →ₗ[T] T` on {lean}`f.liftBaseChangeSemilinear σ z` agrees with
+{lean}`σ (Module.Dual.baseChange S φ z)` whenever {lean}`F` agrees with an integral linear form
+{lean}`φ` on $`f(X)`. -/
 theorem _root_.AddMonoidHom.apply_liftBaseChangeSemilinear_baseChange {S T X V : Type*}
     [CommRing S] [Ring T] [AddCommGroup X] [AddCommGroup V] [Module T V]
     (f : X →+ V) (σ : S →+* T) (F : V →ₗ[T] T) (φ : Module.Dual ℤ X)
@@ -257,13 +269,15 @@ theorem baseChangeEvaluationEquiv_apply (z : A ⊗[R] Module.Dual R M) :
       baseChangeEvaluation (R := R) (M := M) (A := A) z :=
   by simp only [baseChangeEvaluationEquiv, LinearEquiv.ofBijective_apply]
 
-/-- For a finite projective module `M`, the scalar extension `A ⊗[R] Module.Dual R M` of its dual
-is the module of `R`-linear maps `M →ₗ[R] A`: the pure tensor `a ⊗ φ` is sent to
-`m ↦ a * φ m` (`Module.Dual.baseChangeLinearMapEquiv_tmul_apply`). -/
+/-- For a finite projective module {lean}`M`, the scalar extension {lean}`A ⊗[R] Module.Dual R M` of
+its dual is the module of {lean}`R`-linear maps {lean}`M →ₗ[R] A`: the pure tensor
+$`a \otimes \varphi` is sent to $`m \mapsto a \cdot \varphi(m)`
+({forward}`Module.Dual.baseChangeLinearMapEquiv_tmul_apply`). -/
 noncomputable def baseChangeLinearMapEquiv : A ⊗[R] Module.Dual R M ≃ₗ[A] (M →ₗ[R] A) :=
   baseChangeEvaluationEquiv.trans (LinearMap.liftBaseChangeEquiv A).symm
 
-/-- The linear map attached to the pure tensor `a ⊗ φ` is `m ↦ a * φ m`. -/
+/-- The linear map attached to the pure tensor $`a \otimes \varphi` is
+$`m \mapsto a \cdot \varphi(m)`. -/
 @[simp]
 theorem _root_.Module.Dual.baseChangeLinearMapEquiv_tmul_apply (a : A) (φ : Module.Dual R M)
     (m : M) :
@@ -271,8 +285,9 @@ theorem _root_.Module.Dual.baseChangeLinearMapEquiv_tmul_apply (a : A) (φ : Mod
       a * algebraMap R A (φ m) := by
   simp [baseChangeLinearMapEquiv, LinearMap.liftBaseChangeEquiv_symm_apply]
 
-/-- The identification of `A ⊗[R] Module.Dual R M` with `M →ₗ[R] A` is natural in the scalar
-algebra: extending scalars along `f : A →ₐ[R] B` corresponds to post-composition with `f`. -/
+/-- The identification of {lean}`A ⊗[R] Module.Dual R M` with {lean}`M →ₗ[R] A` is natural in the
+scalar algebra: extending scalars along {lean}`f : A →ₐ[R] B` corresponds to post-composition with
+{lean}`f`. -/
 theorem _root_.AlgHom.baseChangeLinearMapEquiv_rTensor {B : Type*} [CommSemiring B]
     [Algebra R B] (f : A →ₐ[R] B) (ξ : A ⊗[R] Module.Dual R M) :
     baseChangeLinearMapEquiv (R := R) (A := B) (M := M)
@@ -284,7 +299,8 @@ theorem _root_.AlgHom.baseChangeLinearMapEquiv_rTensor {B : Type*} [CommSemiring
     simp
   | add ξ ξ' hξ hξ' => rw [map_add, map_add, hξ, hξ', map_add, LinearMap.comp_add]
 
-/-- The underlying linear map of `baseChangeEvaluationEquiv` is `baseChangeEvaluation`. -/
+/-- The underlying linear map of {name}`baseChangeEvaluationEquiv` is {name}`baseChangeEvaluation`.
+-/
 @[simp]
 theorem baseChangeEvaluationEquiv_toLinearMap :
     (baseChangeEvaluationEquiv (R := R) (A := A) (M := M)).toLinearMap =
@@ -293,7 +309,7 @@ theorem baseChangeEvaluationEquiv_toLinearMap :
 
 end FiniteProjective
 
-/-- Scalar extension of the dual of a finite projective `ℤ`-module identifies it with the
+/-- Scalar extension of the dual of a finite projective $`\mathbb{Z}`-module identifies it with the
 additive characters valued in the coefficient ring. -/
 noncomputable def baseChangeAddMonoidHomEquiv (A : Type*) [CommRing A]
     {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Projective ℤ N] :
@@ -309,9 +325,9 @@ theorem _root_.Module.Dual.baseChangeAddMonoidHomEquiv_tmul_apply {A N : Type*} 
     baseChangeAddMonoidHomEquiv A (a ⊗ₜ[ℤ] m) v = a * (m v : A) := by
   simp [baseChangeAddMonoidHomEquiv]
 
-/-- When the target module `N` is finitely generated and projective, scalar-extended evaluation
-carries the range of the base-changed dual map onto the range of the dual of the base-changed map.
-No finiteness or projectivity hypothesis is needed on the source `M`. -/
+/-- When the target module {lean}`N` is finitely generated and projective, scalar-extended
+evaluation carries the range of the base-changed dual map onto the range of the dual of the
+base-changed map. No finiteness or projectivity hypothesis is needed on the source {lean}`M`. -/
 theorem _root_.LinearMap.map_range_baseChange_dualMap_eq
     {N : Type*} [AddCommMonoid N] [Module R N] [Module.Finite R N] [Module.Projective R N]
     (f : M →ₗ[R] N) :
@@ -343,11 +359,11 @@ theorem baseChange_coord {ι : Type*} (b : Module.Basis ι R M) (i : ι) (z : A 
         _ = Module.Dual.baseChange A (b.coord i) (a ⊗ₜ[R] m) := by
           simp [Module.Basis.coord_apply, Algebra.smul_def, mul_comm]
 
-/-- If `M` is projective, the base changes of its `R`-linear functionals jointly separate vectors
-in `A ⊗[R] M`.
+/-- If {lean}`M` is projective, the base changes of its {lean}`R`-linear functionals jointly
+separate vectors in $`A \otimes_{R} M`.
 
-Since contracting against `φ` is the base change of `φ`, this is the case of
-`TensorProduct.tensor_eq_of_forall_tensorComponent_eq` with left factor `A`. -/
+Since contracting against $`\varphi` is the base change of $`\varphi`, this is the case of
+{name}`TensorProduct.tensor_eq_of_forall_tensorComponent_eq` with left factor {lean}`A`. -/
 theorem eq_of_baseChange_eq [Module.Projective R M] {x y : A ⊗[R] M}
     (h : ∀ φ : Module.Dual R M,
       Module.Dual.baseChange A φ x = Module.Dual.baseChange A φ y) : x = y := by
@@ -361,9 +377,9 @@ theorem eq_of_baseChange_eq [Module.Projective R M] {x y : A ⊗[R] M}
   rw [hcomponent, LinearMap.restrictScalars_apply, LinearMap.restrictScalars_apply]
   exact h φ
 
-/-- If a set `Φ` of `R`-linear functionals jointly separates the points of `M`, then their base
-changes to a fraction ring `K` of `R` jointly separate the points of `K ⊗[R] M`. Unlike
-`eq_of_baseChange_eq`, `M` need not be projective. -/
+/-- If a set {lean}`Φ` of {lean}`R`-linear functionals jointly separates the points of {lean}`M`,
+then their base changes to a fraction ring {lean}`K` of {lean}`R` jointly separate the points of
+$`K \otimes_{R} M`. Unlike {name}`eq_of_baseChange_eq`, {lean}`M` need not be projective. -/
 theorem eq_zero_of_forall_baseChange_eq_zero {R M K : Type*} [CommRing R] [AddCommMonoid M]
     [Module R M] [CommRing K] [Algebra R K] [IsFractionRing R K] {Φ : Set (Module.Dual R M)}
     (hΦ : ∀ m : M, (∀ φ ∈ Φ, φ m = 0) → m = 0) {v : K ⊗[R] M}
@@ -375,9 +391,9 @@ theorem eq_zero_of_forall_baseChange_eq_zero {R M K : Type*} [CommRing R] [AddCo
   rw [hm, map_zero, Submonoid.smul_def, ← algebraMap_smul K] at hv
   exact (IsLocalization.map_units K r).smul_eq_zero.mp hv
 
-/-- When `A` is projective over `R`, elements of `A ⊗[R] Module.Dual R M` are determined by their
-values under `baseChangeEvaluation` on pure tensors `1 ⊗ₜ m`, with no finiteness hypothesis on
-`M`. -/
+/-- When {lean}`A` is projective over {lean}`R`, elements of {lean}`A ⊗[R] Module.Dual R M` are
+determined by their values under {name}`baseChangeEvaluation` on pure tensors $`1 \otimes m`, with
+no finiteness hypothesis on {lean}`M`. -/
 theorem ext_baseChangeEvaluation_one_tmul [Module.Projective R A]
     {x y : A ⊗[R] Module.Dual R M}
     (h : ∀ m : M,
@@ -409,7 +425,7 @@ variable {Λ : Type*} [AddCommGroup Λ] [Module.Finite ℤ Λ] [Module.Projectiv
 variable (R : Type*) [CommRing R]
 
 /-- Pulling the tangent characters back along scalar extension gives the base change of
-the kernel of integral evaluation at `v`. -/
+the kernel of integral evaluation at {lean}`v`. -/
 theorem comap_tangentCharacters [Module.Flat ℤ R] (v : Λ) :
     (tangentCharacters R v).comap (baseChangeAddMonoidHomEquiv R).toLinearMap =
       (LinearMap.ker (Module.Dual.eval ℤ Λ v)).baseChange R := by
@@ -425,8 +441,9 @@ theorem comap_tangentCharacters [Module.Flat ℤ R] (v : Λ) :
   rw [LinearEquiv.coe_toLinearMap, hx]
   exact map_eq_zero_iff _ (TensorProduct.AlgebraTensorModule.rid ℤ R R).injective
 
-/-- Over flat coefficients, the `R`-valued characters annihilating `v` are the scalar extension
-of the integral characters annihilating `v`. In particular this applies to `ℚ`-algebras. -/
+/-- Over flat coefficients, the {lean}`R`-valued characters annihilating {lean}`v` are the scalar
+extension of the integral characters annihilating {lean}`v`. In particular this applies to
+$`\mathbb{Q}`-algebras. -/
 noncomputable def tangentCharactersEquiv [Module.Flat ℤ R] (v : Λ) :
     R ⊗[ℤ] LinearMap.ker (Module.Dual.eval ℤ Λ v) ≃ₗ[R] tangentCharacters R v :=
   (Submodule.toBaseChange.toLinearEquiv R _).trans
@@ -459,8 +476,8 @@ theorem toDual_ne_zero (h : IsBaseChange A j) (s : Module.Dual R V) (hs : s ≠ 
   simpa only [toDual_comp_apply, LinearMap.zero_apply, map_zero] using hv
 
 omit [FaithfulSMul R A] in
-/-- `IsBaseChange.toDualBaseChange_tmul` for the canonical base change `A ⊗[R] V`, evaluated on
-an arbitrary pure tensor `b ⊗ v`. -/
+/-- {name}`IsBaseChange.toDualBaseChange_tmul` for the canonical base change $`A \otimes_{R} V`,
+evaluated on an arbitrary pure tensor $`b \otimes v`. -/
 @[simp]
 theorem toDualBaseChange_tmul_tmul [Module.Free R V] [Module.Finite R V] (a : A)
     (f : Module.Dual R V) (b : A) (v : V) :

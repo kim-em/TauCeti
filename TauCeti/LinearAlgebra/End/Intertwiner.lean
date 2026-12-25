@@ -12,33 +12,38 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import TauCeti.Algebra.CentralSimple.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwiners of representations through a full endomorphism algebra
 
-Let `ρ : B ≃ₐ[K] Module.End K M` identify a `K`-algebra `B` with the full endomorphism algebra of
-a finite-dimensional vector space `M`, and let `σ : B →ₐ[K] Module.End K N` be any representation
-of `B` on a vector space `N` of the same dimension. Then `N` is a copy of `M`: there is a linear
-isomorphism `T : M ≃ N` with
+Let $`\rho`, a $`K`-algebra isomorphism from $`B` to $`\operatorname{End}_K(M)`, identify a
+$`K`-algebra $`B` with the full endomorphism algebra of a finite-dimensional vector space $`M`, and
+let $`\sigma`, a $`K`-algebra homomorphism from $`B` to $`\operatorname{End}_K(N)`, be any
+representation of $`B` on a vector space $`N` of the same dimension. Then $`N` is a copy of $`M`:
+there is a linear isomorphism $`T : M \simeq N` with
 
-  `T (ρ b x) = σ b (T x)`,
+  $`T(\rho(b)(x)) = \sigma(b)(T(x))`,
 
-and every linear map `M → N` intertwining `ρ` with `σ` is a scalar multiple of `T`. The latter
-only uses that `ρ` maps `B` onto `Module.End K M`.
+and every linear map $`M \to N` intertwining $`\rho` with $`\sigma` is a scalar multiple of $`T`.
+The latter only uses that $`\rho` maps $`B` onto $`\operatorname{End}_K(M)`.
 
 Existence is the Skolem–Noether theorem for endomorphism algebras. The composite
-`σ ∘ ρ⁻¹ : Module.End K M → Module.End K N` is injective because `Module.End K M` is a simple
-ring, and therefore bijective by comparing dimensions; Mathlib's
-`AlgEquiv.eq_linearEquivConjAlgEquiv` writes it as conjugation by some `T`. Uniqueness is Schur's
-lemma in this setting: if `T` and `U` both intertwine, then `T⁻¹ ∘ U` commutes with every `ρ b`,
-that is with all of `Module.End K M`, so it is a scalar (`Module.End.mem_center_iff`).
+$`\sigma \circ \rho^{-1} : \operatorname{End}_K(M) \to \operatorname{End}_K(N)` is injective because
+$`\operatorname{End}_K(M)` is a simple ring, and therefore bijective by comparing dimensions;
+Mathlib's {name}`AlgEquiv.eq_linearEquivConjAlgEquiv` writes it as conjugation by some $`T`.
+Uniqueness is Schur's lemma in this setting: if $`T` and $`U` both intertwine, then
+$`T^{-1} \circ U` commutes with every $`\rho b`, that is with all of $`\operatorname{End}_K(M)`, so
+it is a scalar ({name}`Module.End.mem_center_iff`).
 
 ## Main results
 
-* `AlgEquiv.exists_linearEquiv_apply_eq_apply`: a representation of the same dimension as a
+* {forward}`AlgEquiv.exists_linearEquiv_apply_eq_apply`: a representation of the same dimension as a
   full endomorphism representation is isomorphic to it.
-* `AlgHom.exists_eq_smul_of_apply_eq_apply`: intertwiners out of a representation onto a full
-  endomorphism algebra are unique up to a scalar.
+* {forward}`AlgHom.exists_eq_smul_of_apply_eq_apply`: intertwiners out of a representation onto a
+  full endomorphism algebra are unique up to a scalar.
 -/
 
 public section
@@ -50,10 +55,11 @@ namespace AlgEquiv
 variable {K B M N : Type*} [Field K] [Ring B] [Algebra K B] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N]
 
-/-- **Representations through a full endomorphism algebra are determined by their dimension.**
-If `ρ` identifies `B` with the endomorphism algebra of a finite-dimensional space `M`, then every
-representation `σ` of `B` on a space `N` of the same dimension is isomorphic to `ρ`: some linear
-isomorphism `T : M ≃ N` satisfies `T (ρ b x) = σ b (T x)`. This includes the zero space. -/
+/-- *Representations through a full endomorphism algebra are determined by their dimension.* If
+{lean}`ρ` identifies {lean}`B` with the endomorphism algebra of a finite-dimensional space
+{lean}`M`, then every representation {lean}`σ` of {lean}`B` on a space {lean}`N` of the same
+dimension is isomorphic to {lean}`ρ`: some linear isomorphism $`T : M \simeq N` satisfies
+$`T(\rho(b)(x)) = \sigma(b)(T(x))`. This includes the zero space. -/
 theorem exists_linearEquiv_apply_eq_apply [FiniteDimensional K M] [FiniteDimensional K N]
     (ρ : B ≃ₐ[K] Module.End K M) (σ : B →ₐ[K] Module.End K N)
     (h : finrank K M = finrank K N) :
@@ -83,9 +89,10 @@ namespace AlgHom
 variable {K B M N : Type*} [Field K] [Ring B] [Algebra K B] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N]
 
-/-- **Schur's lemma for a full endomorphism representation.** If `ρ` maps `B` onto the
-endomorphism algebra of `M` and `T : M ≃ N` intertwines `ρ` with a representation `σ`, then every
-linear map `U : M → N` intertwining `ρ` with `σ` is a scalar multiple of `T`. -/
+/-- *Schur's lemma for a full endomorphism representation.* If {lean}`ρ` maps {lean}`B` onto the
+endomorphism algebra of {lean}`M` and $`T : M \simeq N` intertwines {lean}`ρ` with a representation
+{lean}`σ`, then every linear map $`U : M \to N` intertwining {lean}`ρ` with {lean}`σ` is a scalar
+multiple of {lean}`T`. -/
 theorem exists_eq_smul_of_apply_eq_apply {ρ : B →ₐ[K] Module.End K M}
     (hρ : Function.Surjective ρ) (σ : B →ₐ[K] Module.End K N) {T : M ≃ₗ[K] N}
     (hT : ∀ b x, T (ρ b x) = σ b (T x)) {U : M →ₗ[K] N} (hU : ∀ b x, U (ρ b x) = σ b (U x)) :

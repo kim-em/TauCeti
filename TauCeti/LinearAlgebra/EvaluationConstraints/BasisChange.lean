@@ -8,40 +8,47 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.EvaluationConstraints
 public import TauCeti.LinearAlgebra.Matrix.IntegralShear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant changes of basis of evaluation constraint modules
 
-Let `E` be a field, `R` an `E`-algebra and `ev : ι → R →ₐ[E] E` a family of evaluations. A scalar
-matrix `M` over `E` acts on rows over `R` through `algebraMap E R`, and this action commutes with
-every evaluation: `ev j ∘ (F M) = (ev j ∘ F) M`. Hence multiplying the rows of the evaluation
-constraint module `TauCeti.evaluationConstraints ev V J` on the right by an invertible `M` gives the
-constraint module for the subspaces `V j M`, and the preimage of a constraint module under `M` is
-the constraint module for the preimages of the `V j`.
+Let $`E` be a field, $`R` an $`E`-algebra and $`\operatorname{ev}` indexed by $`\iota`, each an
+$`E`-algebra homomorphism from $`R` to $`E`, a family of evaluations. A scalar matrix $`M` over $`E`
+acts on rows over $`R` through {name}`algebraMap` from $`E` to $`R`, and this action commutes with
+every evaluation: $`ev j \circ (F M) = (ev j \circ F) M`. Hence multiplying the rows of the
+evaluation constraint module {forward}`TauCeti.evaluationConstraints` applied to
+$`\operatorname{ev}`, $`V` and $`J` on the right by an invertible $`M` gives the constraint module
+for the subspaces $`V(j)\,M`, and the preimage of a constraint module under $`M` is the constraint
+module for the preimages of the $`V(j)`.
 
 Lei, Loeffler and Zerbes use such a constant change of basis for the Coleman maps of a
 two-dimensional crystalline representation. Each character component of the image is a constraint
-module in rank two whose subspaces `V j` are lines, and a coordinate of it can be a proper ideal
-when some `V j` is a coordinate axis. After right multiplication by an integral shear
-`TauCeti.integralShear e₁ e₂ = !![1, e₂; e₁, 1]` with `e₁, e₂` chosen in an infinite ideal of the
-coefficient ring `O ⊆ E` contained in its Jacobson radical, no transformed subspace lies in a
-coordinate axis. Both coordinate projections of the transformed module are then all of `R`, and the
-shear is invertible over `O`. For `R = 𝒪_E[[X]][1/ϖ]` this is surjectivity after inverting `ϖ`;
-nothing is claimed about the integral module over `𝒪_E[[X]]`.
+module in rank two whose subspaces $`V(j)` are lines, and a coordinate of it can be a proper ideal
+when some $`V(j)` is a coordinate axis. After right multiplication by an integral shear
+{forward_lean}`TauCeti.integralShear e₁ e₂ = !![1, e₂; e₁, 1]` with $`e_1, e_2` chosen in an
+infinite ideal of the coefficient ring $`O \subseteq E` contained in its Jacobson radical, no
+transformed subspace lies in a coordinate axis. Both coordinate projections of the transformed
+module are then all of $`R`, and the shear is invertible over $`O`. For
+$`R = \mathcal{O}_E[[X]][1/\varpi]` this is surjectivity after inverting $`\varpi`; nothing is
+claimed about the integral module over $`\mathcal{O}_E[[X]]`.
 
 ## Main results
 
-* `TauCeti.comap_vecMulLinear_evaluationConstraints`: the preimage of a constraint module under a
-  scalar matrix `M` is the constraint module for the preimages of the `V j` under `M`.
-* `TauCeti.map_vecMulLinear_evaluationConstraints`: for an invertible scalar matrix `M`, the image
-  of a constraint module under `M` is the constraint module for the images of the `V j` under `M`.
-* `TauCeti.exists_integralShear_map_proj_map_vecMulLinear_evaluationConstraints_eq_top`: in
+* {forward}`TauCeti.comap_vecMulLinear_evaluationConstraints`: the preimage of a constraint module
+  under a scalar matrix $`M` is the constraint module for the preimages of the $`V(j)` under $`M`.
+* {forward}`TauCeti.map_vecMulLinear_evaluationConstraints`: for an invertible scalar matrix $`M`,
+  the image of a constraint module under $`M` is the constraint module for the images of the $`V(j)`
+  under $`M`.
+* {forward}`TauCeti.exists_integralShear_map_proj_map_vecMulLinear_evaluationConstraints_eq_top`: in
   rank two with every constraining subspace nonzero, there is an integral shear, invertible over
-  `O`, after which both coordinate projections of the constraint module are surjective.
+  $`O`, after which both coordinate projections of the constraint module are surjective.
 
 ## References
 
-* A. Lei, D. Loeffler and S. L. Zerbes, *Coleman maps and the p-adic regulator*, Algebra & Number
+* A. Lei, D. Loeffler and S. L. Zerbes, _Coleman maps and the p-adic regulator_, Algebra & Number
   Theory 5 (2011), no. 8, 1095–1131, §4A, Lemma 4.3, and §5C, Proposition 5.11 and Remark 5.12.
 -/
 
@@ -58,9 +65,9 @@ section Transport
 variable {E R ι κ κ' : Type*} [CommSemiring E] [Semiring R] [Algebra E R] [Fintype κ]
   {ev : ι → R →ₐ[E] E}
 
-/-- The preimage of the evaluation constraint module for subspaces `V j ⊆ κ' → E` under right
-multiplication by a scalar matrix `M` is the evaluation constraint module for the preimages of the
-`V j` under `M`. -/
+/-- The preimage of the evaluation constraint module for subspaces $`V j \subseteq \kappa' \to E`
+under right multiplication by a scalar matrix {lean}`M` is the evaluation constraint module for the
+preimages of the $`V(j)` under {lean}`M`. -/
 @[simp]
 theorem comap_vecMulLinear_evaluationConstraints (V : ι → Submodule E (κ' → E))
     (M : Matrix κ κ' E) (J : Finset ι) :
@@ -76,8 +83,9 @@ theorem comap_vecMulLinear_evaluationConstraints (V : ι → Submodule E (κ' �
 
 variable [DecidableEq κ]
 
-/-- The image of the evaluation constraint module under right multiplication by an invertible
-scalar matrix `M` is the evaluation constraint module for the images of the `V j` under `M`. -/
+/-- The image of the evaluation constraint module under right multiplication by an invertible scalar
+matrix {lean}`M` is the evaluation constraint module for the images of the $`V(j)` under {lean}`M`.
+-/
 theorem map_vecMulLinear_evaluationConstraints (V : ι → Submodule E (κ → E)) {M : Matrix κ κ E}
     (hM : IsUnit M) (J : Finset ι) :
     (evaluationConstraints ev V J).map (M.map (algebraMap E R)).vecMulLinear =
@@ -103,13 +111,15 @@ end Transport
 variable {E R O ι : Type*} [Field E] [CommRing R] [Algebra E R] [CommRing O] [Algebra O E]
   [Algebra O R] [IsScalarTower O E R]
 
-/-- **Rational surjectivity after an integral shear.** Let `O ⊆ E` and let `I` be an infinite
-ideal of `O` contained in its Jacobson radical, such as the maximal ideal of a local domain that is
-not a field. Consider rows in `R²` constrained at finitely many evaluations `ev j`, `j ∈ J`, with
-`ev j t = x j` for pairwise distinct `x j`, and suppose every constraining subspace `V j` is
-nonzero. Then there are `e₁, e₂ ∈ I`, with `A(e₁, e₂) = !![1, e₂; e₁, 1]` invertible over `O`,
-such that both coordinate projections of the image of the constraint module under right
-multiplication by `A(e₁, e₂)` are all of `R`. -/
+/-- *Rational surjectivity after an integral shear.* Let $`O \subseteq E` and let {lean}`I` be an
+infinite ideal of {lean}`O` contained in its Jacobson radical, such as the maximal ideal of a local
+domain that is not a field. Consider rows in $`R^2` constrained at finitely many evaluations
+$`\operatorname{ev}(j)`, $`j \in J`, with $`\operatorname{ev}(j, t) = x(j)` for pairwise distinct
+$`x(j)`, and suppose every constraining subspace $`V(j)` is nonzero. Then there are
+$`e_1, e_2 \in I`, with $`A(e_1, e_2)` =
+{forward_lean}`TauCeti.integralShear e₁ e₂ = !![1, e₂; e₁, 1]` invertible over {lean}`O`, such that
+both coordinate projections of the image of the constraint module under right multiplication by
+$`A(e_1, e_2)` are all of {lean}`R`. -/
 theorem exists_integralShear_map_proj_map_vecMulLinear_evaluationConstraints_eq_top
     (hinj : Function.Injective (algebraMap O E)) {I : Ideal O} (hI : (I : Set O).Infinite)
     (hIJ : I ≤ Ring.jacobson O) {ev : ι → R →ₐ[E] E} {t : R} {x : ι → E}

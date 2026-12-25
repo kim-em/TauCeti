@@ -9,64 +9,73 @@ public import Mathlib.Algebra.Lie.TraceForm
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.OfEnd
 import TauCeti.Algebra.Lie.ExteriorPower
 import TauCeti.LinearAlgebra.ExteriorAlgebra.AlgebraMapInv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariants of the exterior algebra of a Lie module
 
-Let `L` be a Lie algebra over a commutative ring `R` and `M` a Lie module. Each endomorphism
-`m ↦ ⁅x, m⁆` of `M` extends uniquely to a derivation of the exterior algebra `⋀ M`
-(`ExteriorAlgebra.derivationOfEnd`), which makes `⋀ M` a Lie module over `L`
-(`ExteriorAlgebra.LieAction.instLieRingModule`). The elements killed by all of these derivations
-form a subalgebra, the **Lie invariants** `(⋀ M)^L`, and its elements with zero constant term form
-its positive-degree **augmentation ideal**.
+Let $`L` be a Lie algebra over a commutative ring $`R` and $`M` a Lie module. Each endomorphism
+$`m \mapsto [x, m]` of $`M` extends uniquely to a derivation of the exterior algebra $`\bigwedge M`
+({name}`ExteriorAlgebra.derivationOfEnd`), which makes $`\bigwedge M` a Lie module over $`L`
+({name}`ExteriorAlgebra.LieAction.instLieRingModule`). The elements killed by all of these
+derivations form a subalgebra, the *Lie invariants* $`(\bigwedge M)^L`, and its elements with zero
+constant term form its positive-degree *augmentation ideal*.
 
-The derivations preserve each exterior power `⋀ᵏ M`, so the invariants are graded: an element is
-invariant exactly when each of its homogeneous components is. For a free module `M`, an
-endomorphism acts on the exterior power of degree `finrank R M` by its trace, so this exterior power
-is invariant as soon as `L` acts with trace zero, for instance when `L` is perfect. When `M` is
-finite free over a nontrivial ring this is the top exterior power.
+The derivations preserve each exterior power $`\bigwedge^k M`, so the invariants are graded: an
+element is invariant exactly when each of its homogeneous components is. For a free module $`M`, an
+endomorphism acts on the exterior power of degree $`\operatorname{finrank}(R, M)` by its trace, so
+this exterior power is invariant as soon as $`L` acts with trace zero, for instance when $`L` is
+perfect. When $`M` is finite free over a nontrivial ring this is the top exterior power.
 
-For the adjoint representation of a finite-dimensional semisimple Lie algebra `𝔤` over a field of
-characteristic zero, `(⋀ 𝔤)^𝔤` is the cohomology ring of `𝔤`. Under the quantization map
-`⋀ 𝔤 ≃ Cl(𝔤, κ)` of the Clifford algebra of the Killing form, it is identified with the commutant
-of the image of the enveloping algebra (`CliffordAlgebra.equivExterior_mem_lieInvariants_iff`),
-and its augmentation ideal `I` and the square `I * I` are the input to Kostant's space of
-primitive invariants, the orthogonal complement of `I * I` in `I` for the form induced by the
+For the adjoint representation of a finite-dimensional semisimple Lie algebra $`\mathfrak{g}` over a
+field of characteristic zero, $`(\bigwedge \mathfrak{g})^{\mathfrak{g}}` is the cohomology ring of
+$`\mathfrak{g}`. Under the quantization map
+$`\bigwedge \mathfrak{g} \simeq \operatorname{Cl}(\mathfrak{g}, \kappa)` of the Clifford algebra of
+the Killing form, it is identified with the commutant of the image of the enveloping algebra
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Invariants")}`TauCeti.CliffordAlgebra.equivExterior_mem_lieInvariants_iff`),
+and its augmentation ideal $`I` and the square $`I \cdot I` are the input to Kostant's space of
+primitive invariants, the orthogonal complement of $`I \cdot I` in $`I` for the form induced by the
 Killing form.
 
-This is the exterior counterpart of `TauCeti.SymmetricAlgebra.lieInvariants`.
+This is the exterior counterpart of
+{name (scope := "TauCeti.LinearAlgebra.SymmetricAlgebra.Lie.Module")}`TauCeti.SymmetricAlgebra.lieInvariants`.
 
 ## Main definitions
 
-* `TauCeti.ExteriorAlgebra.lieInvariants`: the subalgebra `(⋀ M)^L` of Lie invariants.
-* `TauCeti.ExteriorAlgebra.lieInvariantsAugmentation`: its augmentation ideal, the invariants
-  with zero constant term.
+* {forward}`TauCeti.ExteriorAlgebra.lieInvariants`: the subalgebra $`(\bigwedge M)^L` of Lie
+  invariants.
+* {forward}`TauCeti.ExteriorAlgebra.lieInvariantsAugmentation`: its augmentation ideal, the
+  invariants with zero constant term.
 
 ## Main results
 
-* `TauCeti.ExteriorAlgebra.toSubmodule_lieInvariants`: the invariants are the maximal trivial
-  submodule of the Lie module `⋀ M`.
-* `TauCeti.ExteriorAlgebra.ι_mem_lieInvariants_iff`: the invariants of degree one are the
-  generators of the vectors killed by `L`.
-* `TauCeti.ExteriorAlgebra.decompose_mem_lieInvariants_iff`: an element is invariant exactly when
-  all of its homogeneous components are.
-* `TauCeti.ExteriorAlgebra.exteriorPower_finrank_le_lieInvariants`: if `L` acts on a free module
-  with trace zero, the exterior power in degree `finrank R M` is invariant;
-  `TauCeti.ExteriorAlgebra.exteriorPower_finrank_le_lieInvariants_of_derivedSeries_eq_top`: this
-  holds for every free module over a perfect Lie algebra.
-* `TauCeti.ExteriorAlgebra.toSubmodule_lieInvariants_mul_lieInvariantsAugmentation_le` and
-  `TauCeti.ExteriorAlgebra.lieInvariantsAugmentation_mul_toSubmodule_lieInvariants_le`: the
-  augmentation ideal is a two-sided ideal of the invariants, `E * I ≤ I` and `I * E ≤ I`; in
-  particular `I * I ≤ I` (`TauCeti.ExteriorAlgebra.lieInvariantsAugmentation_mul_self_le`).
-* `TauCeti.ExteriorAlgebra.lieInvariantsAugmentation_eq_bot_of_subsingleton`: for `M = 0` the
-  augmentation ideal vanishes.
+* {forward}`TauCeti.ExteriorAlgebra.toSubmodule_lieInvariants`: the invariants are the maximal
+  trivial submodule of the Lie module $`\bigwedge M`.
+* {forward}`TauCeti.ExteriorAlgebra.ι_mem_lieInvariants_iff`: the invariants of degree one are the
+  generators of the vectors killed by $`L`.
+* {forward}`TauCeti.ExteriorAlgebra.decompose_mem_lieInvariants_iff`: an element is invariant
+  exactly when all of its homogeneous components are.
+* {forward}`TauCeti.ExteriorAlgebra.exteriorPower_finrank_le_lieInvariants`: if $`L` acts on a free
+  module with trace zero, the exterior power in degree $`\operatorname{finrank}(R, M)` is invariant;
+  {forward}`TauCeti.ExteriorAlgebra.exteriorPower_finrank_le_lieInvariants_of_derivedSeries_eq_top`:
+  this holds for every free module over a perfect Lie algebra.
+* {forward}`TauCeti.ExteriorAlgebra.toSubmodule_lieInvariants_mul_lieInvariantsAugmentation_le` and
+  {forward}`TauCeti.ExteriorAlgebra.lieInvariantsAugmentation_mul_toSubmodule_lieInvariants_le`: the
+  augmentation ideal is a two-sided ideal of the invariants, $`E \cdot I \le I` and
+  $`I \cdot E \le I`; in particular $`I \cdot I \le I`
+  ({forward}`TauCeti.ExteriorAlgebra.lieInvariantsAugmentation_mul_self_le`).
+* {forward}`TauCeti.ExteriorAlgebra.lieInvariantsAugmentation_eq_bot_of_subsingleton`: for $`M = 0`
+  the augmentation ideal vanishes.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*, Trans. Amer.
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_, Trans. Amer.
   Math. Soc. 63 (1948), 85--124, §§19--20.
 * B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem, the ρ-decomposition
-  `C(𝔤) = End V_ρ ⊗ C(P)`, and the `𝔤`-module structure of `⋀𝔤`*, Adv. Math. 125 (1997), 275--350.
+  $`C(\mathfrak{g}) = \operatorname{End} V_{\rho} \otimes C(P)`, and the $`\mathfrak{g}`-module
+  structure of $`\bigwedge\mathfrak{g}`*, Adv. Math. 125 (1997), 275--350.
 -/
 
 public section
@@ -80,8 +89,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
   [LieRingModule L M] [LieModule R L M]
 
-/-- The **Lie invariants** `(⋀ M)^L`: the elements of the exterior algebra killed by the derivation
-`ExteriorAlgebra.derivationOfEnd R M (LieModule.toEnd R L M x)` of every `x : L`. -/
+/-- The *Lie invariants* $`(\bigwedge M)^L`: the elements of the exterior algebra killed by the
+derivation {lean}`fun x : L => ExteriorAlgebra.derivationOfEnd R M (LieModule.toEnd R L M x)` of
+every $`x : L`. -/
 noncomputable def lieInvariants : Subalgebra R (ExteriorAlgebra R M) where
   carrier := {y | ∀ x : L,
     (derivationOfEnd R M (toEnd R L M x) : Module.End R (ExteriorAlgebra R M)) y = 0}
@@ -91,7 +101,8 @@ noncomputable def lieInvariants : Subalgebra R (ExteriorAlgebra R M) where
 
 variable {R L M}
 
-/-- Membership in the invariants: `y` is killed by the derivation of every element of `L`. -/
+/-- Membership in the invariants: {lean}`y` is killed by the derivation of every element of
+{lean}`L`. -/
 theorem mem_lieInvariants {y : ExteriorAlgebra R M} :
     y ∈ lieInvariants R L M ↔
       ∀ x : L, (derivationOfEnd R M (toEnd R L M x) : Module.End R (ExteriorAlgebra R M)) y = 0 :=
@@ -102,8 +113,8 @@ section LieAction
 open scoped _root_.ExteriorAlgebra.LieAction
 
 variable (R L M) in
-/-- **The invariants are the maximal trivial submodule** of the Lie module `⋀ M` of
-`ExteriorAlgebra.LieAction.instLieRingModule`. -/
+/-- *The invariants are the maximal trivial submodule* of the Lie module $`\bigwedge M` of
+{name}`ExteriorAlgebra.LieAction.instLieRingModule`. -/
 theorem toSubmodule_lieInvariants :
     Subalgebra.toSubmodule (lieInvariants R L M) =
       (maxTrivSubmodule R L (ExteriorAlgebra R M) : Submodule R (ExteriorAlgebra R M)) := by
@@ -114,13 +125,14 @@ theorem toSubmodule_lieInvariants :
 
 end LieAction
 
-/-- The generator `ι m` is invariant exactly when the vector `m` is killed by `L`. -/
+/-- The generator $`\iota m` is invariant exactly when the vector {lean}`m` is killed by {lean}`L`.
+-/
 @[simp]
 theorem ι_mem_lieInvariants_iff {m : M} :
     ι R m ∈ lieInvariants R L M ↔ ∀ x : L, ⁅x, m⁆ = 0 := by
   simp only [mem_lieInvariants, derivationOfEnd_ι, toEnd_apply_apply, ι_eq_zero_iff]
 
-/-- **The invariants are graded**: an element of the exterior algebra is invariant exactly when
+/-- *The invariants are graded*: an element of the exterior algebra is invariant exactly when
 each of its homogeneous components is. -/
 theorem decompose_mem_lieInvariants_iff {y : ExteriorAlgebra R M} :
     (∀ k, (DirectSum.decompose (fun i : ℕ ↦ ⋀[R]^i M) y k : ExteriorAlgebra R M) ∈
@@ -138,11 +150,11 @@ theorem decompose_mem_lieInvariants {y : ExteriorAlgebra R M} (hy : y ∈ lieInv
       lieInvariants R L M :=
   decompose_mem_lieInvariants_iff.mpr hy k
 
-/-- **The exterior power of degree `finrank R M` is invariant under a trace-free action.** If
-every element of `L` acts on the free module `M` with trace zero, then `L` kills the exterior power
-in degree `finrank R M`, on which an endomorphism acts by its trace
-(`exteriorPower.lieMap_finrank_apply`). For `M` finite free over a nontrivial ring this is the top
-exterior power. -/
+/-- *The exterior power of degree $`\operatorname{finrank}(R, M)` is invariant under a trace-free
+action.* If every element of {lean}`L` acts on the free module {lean}`M` with trace zero, then
+{lean}`L` kills the exterior power in degree $`\operatorname{finrank}(R, M)`, on which an
+endomorphism acts by its trace ({name}`exteriorPower.lieMap_finrank_apply`). For {lean}`M` finite
+free over a nontrivial ring this is the top exterior power. -/
 theorem exteriorPower_finrank_le_lieInvariants [Module.Free R M]
     (h : ∀ x : L, LinearMap.trace R M (toEnd R L M x) = 0) :
     ⋀[R]^(Module.finrank R M) M ≤ Subalgebra.toSubmodule (lieInvariants R L M) := by
@@ -151,9 +163,9 @@ theorem exteriorPower_finrank_le_lieInvariants [Module.Free R M]
   rw [hy', derivationOfEnd_apply_coe, exteriorPower.lieMap_finrank_apply, h x, zero_smul,
     ZeroMemClass.coe_zero]
 
-/-- **The exterior power of degree `finrank R M` is invariant under a perfect Lie algebra.** If
-`⁅L, L⁆ = L`, every element of `L` acts on the free module `M` with trace zero, so `L` kills the
-exterior power in degree `finrank R M`. -/
+/-- *The exterior power of degree $`\operatorname{finrank}(R, M)` is invariant under a perfect Lie
+algebra.* If $`[L, L] = L`, every element of {lean}`L` acts on the free module {lean}`M` with trace
+zero, so {lean}`L` kills the exterior power in degree $`\operatorname{finrank}(R, M)`. -/
 theorem exteriorPower_finrank_le_lieInvariants_of_derivedSeries_eq_top [Module.Free R M]
     (hL : _root_.LieAlgebra.derivedSeries R L 1 = ⊤) :
     ⋀[R]^(Module.finrank R M) M ≤ Subalgebra.toSubmodule (lieInvariants R L M) :=
@@ -162,13 +174,13 @@ theorem exteriorPower_finrank_le_lieInvariants_of_derivedSeries_eq_top [Module.F
       derivedSeries_le_lowerCentralSeries R L 1 <| hL ▸ LieSubmodule.mem_top x
 
 variable (R L M) in
-/-- The **augmentation ideal** of the invariants: the invariants with zero constant term, that is,
+/-- The *augmentation ideal* of the invariants: the invariants with zero constant term, that is,
 with zero component in exterior degree zero. -/
 noncomputable def lieInvariantsAugmentation : Submodule R (ExteriorAlgebra R M) :=
   Subalgebra.toSubmodule (lieInvariants R L M) ⊓
     LinearMap.ker (algebraMapInv : ExteriorAlgebra R M →ₐ[R] R).toLinearMap
 
-/-- Membership in the augmentation ideal: `y` is invariant and has zero constant term. -/
+/-- Membership in the augmentation ideal: {lean}`y` is invariant and has zero constant term. -/
 @[simp]
 theorem mem_lieInvariantsAugmentation {y : ExteriorAlgebra R M} :
     y ∈ lieInvariantsAugmentation R L M ↔ y ∈ lieInvariants R L M ∧ algebraMapInv y = 0 := by
@@ -186,7 +198,7 @@ theorem toSubmodule_lieInvariants_inf_exteriorPower_le {k : ℕ} (hk : k ≠ 0) 
   fun _ hy ↦ mem_lieInvariantsAugmentation.mpr
     ⟨hy.1, algebraMapInv_eq_zero_of_mem_exteriorPower hk hy.2⟩
 
-/-- **The augmentation ideal absorbs invariants on the left**: `E * I ≤ I`. -/
+/-- *The augmentation ideal absorbs invariants on the left*: $`E \cdot I \le I`. -/
 theorem toSubmodule_lieInvariants_mul_lieInvariantsAugmentation_le :
     Subalgebra.toSubmodule (lieInvariants R L M) * lieInvariantsAugmentation R L M ≤
       lieInvariantsAugmentation R L M :=
@@ -194,7 +206,7 @@ theorem toSubmodule_lieInvariants_mul_lieInvariantsAugmentation_le :
     rw [mem_lieInvariantsAugmentation] at hb ⊢
     exact ⟨mul_mem ha hb.1, by rw [map_mul, hb.2, mul_zero]⟩
 
-/-- **The augmentation ideal absorbs invariants on the right**: `I * E ≤ I`. -/
+/-- *The augmentation ideal absorbs invariants on the right*: $`I \cdot E \le I`. -/
 theorem lieInvariantsAugmentation_mul_toSubmodule_lieInvariants_le :
     lieInvariantsAugmentation R L M * Subalgebra.toSubmodule (lieInvariants R L M) ≤
       lieInvariantsAugmentation R L M :=
@@ -202,14 +214,14 @@ theorem lieInvariantsAugmentation_mul_toSubmodule_lieInvariants_le :
     rw [mem_lieInvariantsAugmentation] at ha ⊢
     exact ⟨mul_mem ha.1 hb, by rw [map_mul, ha.2, zero_mul]⟩
 
-/-- **The augmentation ideal is closed under multiplication**: `I * I ≤ I`. -/
+/-- *The augmentation ideal is closed under multiplication*: $`I \cdot I \le I`. -/
 theorem lieInvariantsAugmentation_mul_self_le :
     lieInvariantsAugmentation R L M * lieInvariantsAugmentation R L M ≤
       lieInvariantsAugmentation R L M :=
   Submodule.mul_le.mpr fun _ ha _ hb ↦ lieInvariantsAugmentation_mul_toSubmodule_lieInvariants_le <|
     Submodule.mul_mem_mul ha (lieInvariantsAugmentation_le hb)
 
-/-- For the zero module, `⋀ M` is the scalars and the augmentation ideal vanishes. -/
+/-- For the zero module, $`\bigwedge M` is the scalars and the augmentation ideal vanishes. -/
 theorem lieInvariantsAugmentation_eq_bot_of_subsingleton [Subsingleton M] :
     lieInvariantsAugmentation R L M = ⊥ :=
   (Submodule.eq_bot_iff _).mpr fun y hy ↦ by

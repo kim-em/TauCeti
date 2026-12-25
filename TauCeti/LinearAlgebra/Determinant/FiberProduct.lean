@@ -13,85 +13,104 @@ import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.Determinant.Exact.Naturality
 import TauCeti.LinearAlgebra.ExteriorPower.Prod.Basic
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of transverse fibre products
 
-Let `α : X → T` and `β : Y → T` be transverse linear maps of finite-dimensional vector spaces:
-the map `(ξ, η) ↦ α ξ - β η` from `X × Y` onto `T` is surjective. Its kernel
-`Q = {(ξ, η) | α ξ = β η}` is the fibre product `X ×_T Y`, and the short exact sequence
-`0 → Q → X × Y → T → 0` identifies determinant lines. With the sign convention
+Let $`\alpha : X \to T` and $`\beta : Y \to T` be transverse linear maps of finite-dimensional
+vector spaces: the map $`(\xi, \eta) \mapsto \alpha \xi - \beta \eta` from $`X \times Y` onto $`T`
+is surjective. Its kernel $`Q = \{(\xi, \eta) \mid \alpha \xi = \beta \eta\}` is the fibre product
+$`X \times_T Y`, and the short exact sequence $`0 \to Q \to X \times Y \to T \to 0` identifies
+determinant lines. With the sign convention
 
-`[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`
 
 this gives the isomorphism
 
-`det X ⊗ det Y ≃ det Q ⊗ det T`
+$`\det X \otimes \det Y \simeq \det Q \otimes \det T`
 
-(`TauCeti.detLineFiberProductEquiv`): the image `q ⊗ t` of `x ⊗ y` is characterized by
-`q ∧ σ t = (-1) ^ (dim Y · dim T) x ∧ y` in the exterior algebra of `X × Y`, for any linear
-section `σ` of `(ξ, η) ↦ α ξ - β η` (`TauCeti.detLineFiberProductEquiv_tmul_eq_tmul_iff`).
-Informally, `det Q` is the formal product `det X ⊗ (det T)^∨ ⊗ det Y`, with the base cancelled
-against the first factor. This is the determinant-line form of the orientation convention
-`Orientation.fiberProduct`, and the tangent-space model of the determinant lines of spaces of
-broken Morse–Bott trajectories `𝓜(C, E) ×_E 𝓜(E, D)`, which are fibre products over critical
+({forward}`TauCeti.detLineFiberProductEquiv`): the image $`q \otimes t` of $`x \otimes y` is
+characterized by $`q \land \sigma t = (-1)^{\dim Y \cdot \dim T} x \land y` in the exterior algebra
+of $`X \times Y`, for any linear section $`\sigma` of $`(\xi, \eta) \mapsto \alpha \xi - \beta \eta`
+({forward}`TauCeti.detLineFiberProductEquiv_tmul_eq_tmul_iff`). Informally, $`\det Q` is the formal
+product $`\det X \otimes (\det T)^\vee \otimes \det Y`, with the base cancelled against the first
+factor. This is the determinant-line form of the orientation convention
+{name (scope := "TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic")}`TauCeti.Orientation.fiberProduct`,
+and the tangent-space model of the determinant lines of spaces of broken Morse–Bott trajectories
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)`, which are fibre products over critical
 submanifolds.
 
-Exchanging the factors carries the fibre product of `α` and `β` to that of `β` and `α`, and on
-determinant lines this costs the sign `(-1) ^ (dim X · dim Y + dim T · (dim X + dim Y) + dim T)`
-(`TauCeti.rTensor_detLineCongr_detLineFiberProductEquiv`): `dim X · dim Y` is the Koszul sign of
-exchanging `X` and `Y`, `dim T · (dim X + dim Y)` comes from the two conventions, and `dim T` from
-the negation of the quotient map `(ξ, η) ↦ α ξ - β η`.
+Exchanging the factors carries the fibre product of $`\alpha` and $`\beta` to that of $`\beta` and
+$`\alpha`, and on determinant lines this costs the sign
+$`(-1)^{\dim X \cdot \dim Y + \dim T \cdot (\dim X + \dim Y) + \dim T}`
+({forward}`TauCeti.rTensor_detLineCongr_detLineFiberProductEquiv`): $`\dim X \cdot \dim Y` is the
+Koszul sign of exchanging $`X` and $`Y`, $`\dim T \cdot (\dim X + \dim Y)` comes from the two
+conventions, and $`\dim T` from the negation of the quotient map
+$`(\xi, \eta) \mapsto \alpha \xi - \beta \eta`.
 
-Iterated fibre products are associative with no sign (`TauCeti.detLineFiberProductEquiv_assoc`).
-For further maps `γ : Y → S` and `δ : Z → S`, carry `x ⊗ y ⊗ z` through the left bracketing,
-`x ⊗ y ↦ q₁ ⊗ t` and `q₁ ⊗ z ↦ r₁ ⊗ s`, and through the right bracketing, `y ⊗ z ↦ q₂ ⊗ s'` and
-`x ⊗ q₂ ↦ r₂ ⊗ t'`. Then the reassociation `(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)`
-(`LinearMap.fiberProductAssoc`) carries `r₁ ⊗ s ⊗ t` to `r₂ ⊗ s' ⊗ t'`. These are the
-determinant-line forms of `Orientation.map_fiberProduct_comm` and
-`Orientation.map_fiberProduct_assoc`, and the linear input for determinant lines of iterated
-broken strata `𝓜(C, E) ×_E 𝓜(E, F) ×_F 𝓜(F, D)` independent of bracketing.
+Iterated fibre products are associative with no sign
+({forward}`TauCeti.detLineFiberProductEquiv_assoc`). For further maps $`\gamma : Y \to S` and
+$`\delta : Z \to S`, carry $`x \otimes y \otimes z` through the left bracketing,
+$`x \otimes y \mapsto q_1 \otimes t` and $`q_1 \otimes z \mapsto r_1 \otimes s`, and through the
+right bracketing, $`y \otimes z \mapsto q_2 \otimes s'` and $`x \otimes q_2 \mapsto r_2 \otimes t'`.
+Then the reassociation $`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)`
+({name}`LinearMap.fiberProductAssoc`) carries $`r_1 \otimes s \otimes t` to
+$`r_2 \otimes s' \otimes t'`. These are the determinant-line forms of
+{name (scope := "TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic")}`TauCeti.Orientation.map_fiberProduct_comm`
+and
+{name (scope := "TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic")}`TauCeti.Orientation.map_fiberProduct_assoc`,
+and the linear input for determinant lines of iterated broken strata
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, F) \times_F \mathcal{M}(F, D)` independent of
+bracketing.
 
 The faces of a fibre product of manifolds with boundary are fibre products with a boundary face of
-one factor, oriented outward first. On determinant lines this is the **boundary formula**
+one factor, oriented outward first. On determinant lines this is the *boundary formula*
 
-`∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y`,
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`,
 
-stated through the outward-first isomorphisms `TauCeti.detLineTransverseEquiv`, `a ↦ v ∧ a`, of
-hyperplanes transverse to a vector. For a hyperplane `p` of `X` and a vector `v` of
-`Q = X ×_T Y` with `v.1 ∉ p`, the hyperplane `p ×_T Y` of `Q` along `v` and the hyperplane `p` of
-`X` along `v.1` intertwine the fibre product isomorphisms with no sign
-(`TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_left`). For a hyperplane `p` of
-`Y` and `v.2 ∉ p` the sign is `(-1) ^ (dim X + dim T)`
-(`TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_right`): the outward vector moves
-past `X`, and the convention `[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]` changes by
-`(-1) ^ dim T` as `dim Y` drops by one. In the exterior algebra of `X × Y`, the component of `v`
-in the other factor drops out because it is killed by a top exterior power. These are the
-determinant-line forms of `Orientation.transverse_fiberProduct_left` and
-`Orientation.transverse_fiberProduct_right`.
+stated through the outward-first isomorphisms {name}`TauCeti.detLineTransverseEquiv`,
+$`a \mapsto v \land a`, of hyperplanes transverse to a vector. For a hyperplane $`p` of $`X` and a
+vector $`v` of $`Q = X \times_T Y` with $`v_1 \notin p`, the hyperplane $`p \times_T Y` of $`Q`
+along $`v` and the hyperplane $`p` of $`X` along the first component of $`v` intertwine the fibre
+product isomorphisms with no sign
+({forward}`TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_left`). For a hyperplane
+$`p` of $`Y` and $`v_2 \notin p` the sign is $`(-1)^{\dim X + \dim T}`
+({forward}`TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_right`): the outward
+vector moves past $`X`, and the convention $`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]` changes by
+$`(-1)^{\dim T}` as $`\dim Y` drops by one. In the exterior algebra of $`X \times Y`, the component
+of $`v` in the other factor drops out because it is killed by a top exterior power. These are the
+determinant-line forms of
+{name (scope := "TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic")}`TauCeti.Orientation.transverse_fiberProduct_left`
+and
+{name (scope := "TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic")}`TauCeti.Orientation.transverse_fiberProduct_right`.
 
 ## Main definitions
 
-* `TauCeti.detLineFiberProductEquiv`: the isomorphism `det X ⊗ det Y ≃ det Q ⊗ det T` of a
-  transverse fibre product.
+* {forward}`TauCeti.detLineFiberProductEquiv`: the isomorphism
+  $`\det X \otimes \det Y \simeq \det Q \otimes \det T` of a transverse fibre product.
 
 ## Main results
 
-* `TauCeti.detLineShortExactEquiv_detLineFiberProductEquiv`: the defining identity
-  `[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`.
-* `TauCeti.detLineFiberProductEquiv_tmul_eq_tmul_iff`: the characterization of its values in the
-  exterior algebra of `X × Y`.
-* `TauCeti.rTensor_detLineCongr_detLineFiberProductEquiv`: the sign of exchanging the factors.
-* `TauCeti.detLineFiberProductEquiv_assoc`: associativity of iterated fibre products.
-* `TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_left`,
-  `TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_right`: the boundary formula.
+* {forward}`TauCeti.detLineShortExactEquiv_detLineFiberProductEquiv`: the defining identity
+  $`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`.
+* {forward}`TauCeti.detLineFiberProductEquiv_tmul_eq_tmul_iff`: the characterization of its values
+  in the exterior algebra of $`X \times Y`.
+* {forward}`TauCeti.rTensor_detLineCongr_detLineFiberProductEquiv`: the sign of exchanging the
+  factors.
+* {forward}`TauCeti.detLineFiberProductEquiv_assoc`: associativity of iterated fibre products.
+* {forward}`TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_left`,
+  {forward}`TauCeti.rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_right`: the boundary
+  formula.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (fibre products of Morse–Bott trajectory spaces
   over critical submanifolds and their orientations).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 15
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 15
   (the outward-first orientation of the boundary of an oriented manifold).
 -/
 
@@ -107,12 +126,13 @@ variable {K X Y T : Type*} [Field K] [AddCommGroup X] [Module K X] [AddCommGroup
   [AddCommGroup T] [Module K T] [FiniteDimensional K X] [FiniteDimensional K Y]
   [FiniteDimensional K T] {α : X →ₗ[K] T} {β : Y →ₗ[K] T}
 
-/-- **The determinant line of a transverse fibre product.** For transverse `α : X → T` and
-`β : Y → T`, the isomorphism `det X ⊗ det Y ≃ det Q ⊗ det T` for the fibre product
-`Q = {(ξ, η) | α ξ = β η}`, defined by the convention `[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`,
-where `[X][Y]` is `TauCeti.detLineProdEquiv` and `[Q][T]` is the subspace-first isomorphism
-`TauCeti.detLineShortExactEquiv` of `0 → Q → X × Y → T → 0`
-(`TauCeti.detLineShortExactEquiv_detLineFiberProductEquiv`). -/
+/-- *The determinant line of a transverse fibre product.* For transverse $`\alpha : X \to T` and
+$`\beta : Y \to T`, the isomorphism $`\det X \otimes \det Y \simeq \det Q \otimes \det T` for the
+fibre product $`Q = \{(\xi, \eta) \mid \alpha \xi = \beta \eta\}`, defined by the convention
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`, where $`[X][Y]` is {name}`TauCeti.detLineProdEquiv`
+and $`[Q][T]` is the subspace-first isomorphism {name}`TauCeti.detLineShortExactEquiv` of
+$`0 \to Q \to X \times Y \to T \to 0`
+({forward}`TauCeti.detLineShortExactEquiv_detLineFiberProductEquiv`). -/
 def detLineFiberProductEquiv (h : Function.Surjective (α.coprod (-β))) :
     detLine K X ⊗[K] detLine K Y ≃ₗ[K]
       detLine K (LinearMap.ker (α.coprod (-β))) ⊗[K] detLine K T :=
@@ -123,10 +143,10 @@ def detLineFiberProductEquiv (h : Function.Surjective (α.coprod (-β))) :
 
 variable (h : Function.Surjective (α.coprod (-β)))
 
-/-- **The defining identity of `TauCeti.detLineFiberProductEquiv`**,
-`[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`: the subspace-first isomorphism of
-`0 → Q → X × Y → T → 0` takes the image of `w` back to `(-1) ^ (dim Y · dim T)` times its image
-in `det (X × Y)`. -/
+/-- *The defining identity of {name}`TauCeti.detLineFiberProductEquiv`*,
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`: the subspace-first isomorphism of
+$`0 \to Q \to X \times Y \to T \to 0` takes the image of {lean}`w` back to
+$`(-1)^{\dim Y \cdot \dim T}` times its image in $`\det (X \times Y)`. -/
 @[simp]
 theorem detLineShortExactEquiv_detLineFiberProductEquiv (w : detLine K X ⊗[K] detLine K Y) :
     detLineShortExactEquiv (Submodule.injective_subtype _) (LinearMap.exact_subtype_ker_map _) h
@@ -134,9 +154,9 @@ theorem detLineShortExactEquiv_detLineFiberProductEquiv (w : detLine K X ⊗[K] 
       (-1 : K) ^ (finrank K Y * finrank K T) • detLineProdEquiv K X Y w := by
   simp [detLineFiberProductEquiv, LinearEquiv.smulOfUnit, Units.smul_def]
 
-/-- `TauCeti.detLineFiberProductEquiv h w` is the unique `z` whose image under the subspace-first
-isomorphism of `0 → Q → X × Y → T → 0` is `(-1) ^ (dim Y · dim T)` times the image of `w` in
-`det (X × Y)`. -/
+/-- {lean}`TauCeti.detLineFiberProductEquiv h w` is the unique {lean}`z` whose image under the
+subspace-first isomorphism of $`0 \to Q \to X \times Y \to T \to 0` is $`(-1)^{\dim Y \cdot \dim T}`
+times the image of {lean}`w` in $`\det (X \times Y)`. -/
 theorem detLineFiberProductEquiv_eq_iff (w : detLine K X ⊗[K] detLine K Y)
     (z : detLine K (LinearMap.ker (α.coprod (-β))) ⊗[K] detLine K T) :
     detLineFiberProductEquiv h w = z ↔
@@ -145,10 +165,12 @@ theorem detLineFiberProductEquiv_eq_iff (w : detLine K X ⊗[K] detLine K Y)
         (-1 : K) ^ (finrank K Y * finrank K T) • detLineProdEquiv K X Y w := by
   rw [← detLineShortExactEquiv_detLineFiberProductEquiv h w, EquivLike.apply_eq_iff_eq, eq_comm]
 
-/-- **The values of `TauCeti.detLineFiberProductEquiv` in the exterior algebra.** For a linear
-section `σ` of `(ξ, η) ↦ α ξ - β η`, the isomorphism takes `x ⊗ y` to `q ⊗ t` exactly when
-`q ∧ σ t = (-1) ^ (dim Y · dim T) x ∧ y` in the exterior algebra of `X × Y`, where `q`, `x` and
-`y` are included along `Q ⊆ X × Y`, `ξ ↦ (ξ, 0)` and `η ↦ (0, η)`. -/
+/-- *The values of {name}`TauCeti.detLineFiberProductEquiv` in the exterior algebra.* For a linear
+section {lean}`σ` of $`(\xi, \eta) \mapsto \alpha \xi - \beta \eta`, the isomorphism takes
+$`x \otimes y` to $`q \otimes t` exactly when
+$`q \land \sigma t = (-1)^{\dim Y \cdot \dim T} x \land y` in the exterior algebra of $`X \times Y`,
+where {lean}`q`, {lean}`x` and {lean}`y` are included along $`Q \subseteq X \times Y`,
+$`\xi \mapsto (\xi, 0)` and $`\eta \mapsto (0, \eta)`. -/
 theorem detLineFiberProductEquiv_tmul_eq_tmul_iff {σ : T →ₗ[K] X × Y}
     (hσ : α.coprod (-β) ∘ₗ σ = LinearMap.id) (x : detLine K X) (y : detLine K Y)
     (q : detLine K (LinearMap.ker (α.coprod (-β)))) (t : detLine K T) :
@@ -163,11 +185,11 @@ theorem detLineFiberProductEquiv_tmul_eq_tmul_iff {σ : T →ₗ[K] X × Y}
 
 /-! ### Exchanging the factors -/
 
-/-- **Exchanging the factors of a fibre product.** The exchange `X × Y ≃ Y × X` restricts to an
-isomorphism of the fibre product of `α` and `β` with that of `β` and `α`, and on determinant lines
-it carries `TauCeti.detLineFiberProductEquiv` for `α`, `β` to
-`(-1) ^ (dim X · dim Y + dim T · (dim X + dim Y) + dim T)` times that for `β`, `α`, after
-exchanging the factors of `det X ⊗ det Y`. -/
+/-- *Exchanging the factors of a fibre product.* The exchange $`X \times Y \simeq Y \times X`
+restricts to an isomorphism of the fibre product of {lean}`α` and {lean}`β` with that of {lean}`β`
+and {lean}`α`, and on determinant lines it carries {name}`TauCeti.detLineFiberProductEquiv` for
+{lean}`α`, {lean}`β` to $`(-1)^{\dim X \cdot \dim Y + \dim T \cdot (\dim X + \dim Y) + \dim T}`
+times that for {lean}`β`, {lean}`α`, after exchanging the factors of $`\det X \otimes \det Y`. -/
 theorem rTensor_detLineCongr_detLineFiberProductEquiv (w : detLine K X ⊗[K] detLine K Y) :
     LinearEquiv.rTensor (detLine K T)
         ((LinearEquiv.prodComm K X Y).ofSubmodules _ _
@@ -215,25 +237,27 @@ variable {Z S : Type*} [AddCommGroup Z] [Module K Z] [AddCommGroup S] [Module K 
 
 open _root_.LinearMap
 
-/-- The inclusion of the left-bracketed iterated fibre product `(X ×_T Y) ×_S Z` in
-`X × (Y × Z)`, through `(X × Y) × Z ≃ X × (Y × Z)`. -/
+/-- The inclusion of the left-bracketed iterated fibre product $`(X \times_T Y) \times_S Z` in
+$`X \times (Y \times Z)`, through $`(X \times Y) \times Z \simeq X \times (Y \times Z)`. -/
 private abbrev assocInclLeft (α : X →ₗ[K] T) (β : Y →ₗ[K] T) (γ : Y →ₗ[K] S) (δ : Z →ₗ[K] S) :
     ker ((γ ∘ₗ snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ)) →ₗ[K] X × (Y × Z) :=
   (LinearEquiv.prodAssoc K X Y Z).toLinearMap ∘ₗ
     (ker (α.coprod (-β))).subtype.prodMap (LinearMap.id : Z →ₗ[K] Z) ∘ₗ
     (ker ((γ ∘ₗ snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ))).subtype
 
-/-- The inclusion of the right-bracketed iterated fibre product `X ×_T (Y ×_S Z)` in
-`X × (Y × Z)`. -/
+/-- The inclusion of the right-bracketed iterated fibre product $`X \times_T (Y \times_S Z)` in
+$`X \times (Y \times Z)`. -/
 private abbrev assocIncl (α : X →ₗ[K] T) (β : Y →ₗ[K] T) (γ : Y →ₗ[K] S) (δ : Z →ₗ[K] S) :
     ker (α.coprod (-(β ∘ₗ fst K Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype))) →ₗ[K] X × (Y × Z) :=
   (LinearMap.id : X →ₗ[K] X).prodMap (ker (γ.coprod (-δ))).subtype ∘ₗ
     (ker (α.coprod (-(β ∘ₗ fst K Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype)))).subtype
 
-/-- The left bracketing of `TauCeti.detLineFiberProductEquiv_assoc`, read in the exterior algebra
-of `X × (Y × Z)` through `(X × Y) × Z ≃ X × (Y × Z)`: if `x ⊗ y` goes to `q₁ ⊗ t` and `q₁ ⊗ z` to
-`r₁ ⊗ s`, then `r₁ ∧ σ₁₂ s ∧ σ₁ t` is
-`(-1) ^ (dim Z · dim S + dim Z · dim T + dim Y · dim T)` times `x ∧ y ∧ z`. -/
+/-- The left bracketing of {forward}`TauCeti.detLineFiberProductEquiv_assoc`, read in the exterior
+algebra of $`X \times (Y \times Z)` through $`(X \times Y) \times Z \simeq X \times (Y \times Z)`:
+if $`x \otimes y` goes to $`q_1 \otimes t` and $`q_1 \otimes z` to $`r_1 \otimes s`, then
+$`r_1 \land \sigma_{12} s \land \sigma_1 t` is
+$`(-1)^{\dim Z \cdot \dim S + \dim Z \cdot \dim T + \dim Y \cdot \dim T}` times
+$`x \land y \land z`. -/
 private theorem assoc_left (h₁ : Function.Surjective (α.coprod (-β)))
     (h₁₂ : Function.Surjective
       ((γ ∘ₗ snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ)))
@@ -285,10 +309,11 @@ private theorem assoc_left (h₁ : Function.Surjective (α.coprod (-β)))
   simp only [smul_mul_assoc, smul_smul, ← pow_add]
   congr 1; ring
 
-/-- The right bracketing of `TauCeti.detLineFiberProductEquiv_assoc` in the exterior algebra of
-`X × (Y × Z)`: if `y ⊗ z` goes to `q₂ ⊗ s'` and `x ⊗ q₂` to `r₂ ⊗ t'`, then
-`r₂ ∧ σ₂ s' ∧ σ₂₂ t'` is `(-1) ^ (dim S · dim T + dim Q₂ · dim T + dim Z · dim S)` times
-`x ∧ y ∧ z`. -/
+/-- The right bracketing of {forward}`TauCeti.detLineFiberProductEquiv_assoc` in the exterior
+algebra of $`X \times (Y \times Z)`: if $`y \otimes z` goes to $`q_2 \otimes s'` and
+$`x \otimes q_2` to $`r_2 \otimes t'`, then $`r_2 \land \sigma_2 s' \land \sigma_{22} t'` is
+$`(-1)^{\dim S \cdot \dim T + \dim Q_2 \cdot \dim T + \dim Z \cdot \dim S}` times
+$`x \land y \land z`. -/
 private theorem assoc_right
     (h₂ : Function.Surjective (γ.coprod (-δ)))
     (h₂₂ : Function.Surjective (α.coprod (-(β ∘ₗ fst K Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype))))
@@ -333,8 +358,8 @@ private theorem assoc_right
   simp only [mul_smul_comm, smul_smul, ← pow_add, ← mul_assoc]
   congr 1; ring
 
-/-- The map `(ξ, (η, ζ)) ↦ (γ η - δ ζ, α ξ - β η)` cutting the iterated fibre product
-`X ×_T (Y ×_S Z)` out of `X × (Y × Z)`. -/
+/-- The map $`(\xi, (\eta, \zeta)) \mapsto (\gamma \eta - \delta \zeta, \alpha \xi - \beta \eta)`
+cutting the iterated fibre product $`X \times_T (Y \times_S Z)` out of $`X \times (Y \times Z)`. -/
 private abbrev assocCut (α : X →ₗ[K] T) (β : Y →ₗ[K] T) (γ : Y →ₗ[K] S) (δ : Z →ₗ[K] S) :
     X × (Y × Z) →ₗ[K] S × T :=
   (γ.coprod (-δ) ∘ₗ snd K X (Y × Z)).prod (α.coprod (-β) ∘ₗ
@@ -342,8 +367,9 @@ private abbrev assocCut (α : X →ₗ[K] T) (β : Y →ₗ[K] T) (γ : Y →ₗ
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] [FiniteDimensional K T]
   [FiniteDimensional K Z] [FiniteDimensional K S] in
-/-- The iterated fibre product `X ×_T (Y ×_S Z)`, included in `X × (Y × Z)`, is the kernel of
-`(ξ, (η, ζ)) ↦ (γ η - δ ζ, α ξ - β η)`. -/
+/-- The iterated fibre product $`X \times_T (Y \times_S Z)`, included in $`X \times (Y \times Z)`,
+is the kernel of
+$`(\xi, (\eta, \zeta)) \mapsto (\gamma \eta - \delta \zeta, \alpha \xi - \beta \eta)`. -/
 private theorem exact_assocCut :
     Function.Exact (assocIncl α β γ δ) (assocCut α β γ δ) := by
   rintro ⟨ξ, η, ζ⟩
@@ -351,10 +377,11 @@ private theorem exact_assocCut :
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] [FiniteDimensional K T]
   [FiniteDimensional K Z] [FiniteDimensional K S] in
-/-- Read through the left bracketing, lifts of `S` along a section of the cut of
-`(X ×_T Y) ×_S Z` and of `T` along a section of the cut of `X ×_T Y` lift the shear
-`(s, t) ↦ (s + γ η, t)` along `(ξ, (η, ζ)) ↦ (γ η - δ ζ, α ξ - β η)`, where `(ξ, η)` is the lift of
-`t`. -/
+/-- Read through the left bracketing, lifts of {lean}`S` along a section of the cut of
+$`(X \times_T Y) \times_S Z` and of {lean}`T` along a section of the cut of $`X \times_T Y` lift the
+shear $`(s, t) \mapsto (s + \gamma \eta, t)` along
+$`(\xi, (\eta, \zeta)) \mapsto (\gamma \eta - \delta \zeta, \alpha \xi - \beta \eta)`, where
+$`(\xi, \eta)` is the lift of $`t`. -/
 private theorem assocCut_comp_coprod_left {σ₁ : T →ₗ[K] X × Y}
     (hσ₁ : α.coprod (-β) ∘ₗ σ₁ = LinearMap.id) {σ₁₂ : S →ₗ[K] ker (α.coprod (-β)) × Z}
     (hσ₁₂ : (γ ∘ₗ snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ) ∘ₗ σ₁₂ =
@@ -374,10 +401,11 @@ private theorem assocCut_comp_coprod_left {σ₁ : T →ₗ[K] X × Y}
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] [FiniteDimensional K T]
   [FiniteDimensional K Z] [FiniteDimensional K S] in
-/-- Read through the right bracketing, lifts of `S` along a section of the cut of `Y ×_S Z` and
-of `T` along a section of the cut of `X ×_T (Y ×_S Z)` lift the block triangular map
-`(s, t) ↦ (s, t - β η)` along `(ξ, (η, ζ)) ↦ (γ η - δ ζ, α ξ - β η)`, where `(η, ζ)` is the lift
-of `s`. -/
+/-- Read through the right bracketing, lifts of {lean}`S` along a section of the cut of
+$`Y \times_S Z` and of {lean}`T` along a section of the cut of $`X \times_T (Y \times_S Z)` lift the
+block triangular map $`(s, t) \mapsto (s, t - \beta \eta)` along
+$`(\xi, (\eta, \zeta)) \mapsto (\gamma \eta - \delta \zeta, \alpha \xi - \beta \eta)`, where
+$`(\eta, \zeta)` is the lift of $`s`. -/
 private theorem assocCut_comp_coprod_right {σ₂ : S →ₗ[K] Y × Z}
     (hσ₂ : γ.coprod (-δ) ∘ₗ σ₂ = LinearMap.id) {σ₂₂ : T →ₗ[K] X × ker (γ.coprod (-δ))}
     (hσ₂₂ : α.coprod (-(β ∘ₗ fst K Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype)) ∘ₗ σ₂₂ =
@@ -394,29 +422,32 @@ private theorem assocCut_comp_coprod_right {σ₂ : S →ₗ[K] Y × Z}
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] [FiniteDimensional K T]
   [FiniteDimensional K Z] [FiniteDimensional K S] in
-/-- The inclusion of the iterated fibre product `X ×_T (Y ×_S Z)` in `X × (Y × Z)` is
-injective. -/
+/-- The inclusion of the iterated fibre product $`X \times_T (Y \times_S Z)` in
+$`X \times (Y \times Z)` is injective. -/
 private theorem injective_assocIncl : Function.Injective (assocIncl α β γ δ) :=
   (injective_prodMap (f := (LinearMap.id : X →ₗ[K] X)) Function.injective_id
     (Submodule.injective_subtype _)).comp (Submodule.injective_subtype _)
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] [FiniteDimensional K T]
   [FiniteDimensional K Z] [FiniteDimensional K S] in
-/-- Through the reassociation `(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)`, the inclusions of the two
-iterated fibre products in `X × (Y × Z)` agree. -/
+/-- Through the reassociation $`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)`, the
+inclusions of the two iterated fibre products in $`X \times (Y \times Z)` agree. -/
 private theorem assocIncl_comp_fiberProductAssoc :
     assocIncl α β γ δ ∘ₗ (fiberProductAssoc α β γ δ).toLinearMap = assocInclLeft α β γ δ :=
   LinearMap.ext fun r ↦ prodMap_subtype_fiberProductAssoc_apply r
 
-/-- **Associativity of fibre products on determinant lines.** For `α : X → T`, `β : Y → T`,
-`γ : Y → S` and `δ : Z → S`, suppose that `x ⊗ y ⊗ z` is carried through the left bracketing,
-`x ⊗ y ↦ q₁ ⊗ t` and `q₁ ⊗ z ↦ r₁ ⊗ s`, and through the right bracketing, `y ⊗ z ↦ q₂ ⊗ s'` and
-`x ⊗ q₂ ↦ r₂ ⊗ t'`, by `TauCeti.detLineFiberProductEquiv`. Then the reassociation
-`(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)` (`LinearMap.fiberProductAssoc`) carries `r₁ ⊗ s ⊗ t` to
-`r₂ ⊗ s' ⊗ t'`, with no sign: in the formal notation `[X][T]^∨[Y]`, both are
-`[X][T]^∨[Y][S]^∨[Z]`. Only transversality of the left bracketing is assumed; that of the right
-bracketing follows (`LinearMap.surjective_coprod_of_comp_left`,
-`LinearMap.surjective_coprod_neg_assoc_outer`). -/
+/-- *Associativity of fibre products on determinant lines.* For $`\alpha : X \to T`,
+$`\beta : Y \to T`, $`\gamma : Y \to S` and $`\delta : Z \to S`, suppose that
+$`x \otimes y \otimes z` is carried through the left bracketing,
+$`x \otimes y \mapsto q_1 \otimes t` and $`q_1 \otimes z \mapsto r_1 \otimes s`, and through the
+right bracketing, $`y \otimes z \mapsto q_2 \otimes s'` and $`x \otimes q_2 \mapsto r_2 \otimes t'`,
+by {name}`TauCeti.detLineFiberProductEquiv`. Then the reassociation
+$`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)` ({name}`LinearMap.fiberProductAssoc`)
+carries $`r_1 \otimes s \otimes t` to $`r_2 \otimes s' \otimes t'`, with no sign: in the formal
+notation $`[X][T]^\vee[Y]`, both are $`[X][T]^\vee[Y][S]^\vee[Z]`. Only transversality of the left
+bracketing is assumed; that of the right bracketing follows
+({name}`LinearMap.surjective_coprod_of_comp_left`,
+{name}`LinearMap.surjective_coprod_neg_assoc_outer`). -/
 theorem detLineFiberProductEquiv_assoc (h₁ : Function.Surjective (α.coprod (-β)))
     (h₁₂ : Function.Surjective
       ((γ ∘ₗ snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ)))
@@ -488,11 +519,12 @@ open _root_.LinearMap
 variable {X' Y' : Type*} [AddCommGroup X'] [Module K X'] [AddCommGroup Y'] [Module K Y']
   [FiniteDimensional K X'] [FiniteDimensional K Y'] {α' : X' →ₗ[K] T} {β' : Y' →ₗ[K] T}
 
-/-- Both boundary formulas, read in the exterior algebra of `X × Y`. Let `j : X' × Y' → X × Y` be
-a map over the identity of `T` carrying the fibre product `Q' = X' ×_T Y'` by `i` onto a hyperplane
-of `Q = X ×_T Y`, and let `v ∈ Q` lie outside it. Then the subspace-first isomorphism of
-`0 → Q → X × Y → T → 0` takes the outward-first image along `v` of the fibre-product image of `w`
-to `(-1) ^ (dim Y' · dim T)` times `v ∧ j w`. -/
+/-- Both boundary formulas, read in the exterior algebra of $`X \times Y`. Let
+$`j : X' \times Y' \to X \times Y` be a map over the identity of {lean}`T` carrying the fibre
+product $`Q' = X' \times_T Y'` by {lean}`i` onto a hyperplane of $`Q = X \times_T Y`, and let
+$`v \in Q` lie outside it. Then the subspace-first isomorphism of
+$`0 \to Q \to X \times Y \to T \to 0` takes the outward-first image along {lean}`v` of the
+fibre-product image of {lean}`w` to $`(-1)^{\dim Y' \cdot \dim T}` times $`v \land j w`. -/
 private theorem coe_detLineShortExactEquiv_rTensor_detLineFiberProductEquiv
     (hQ : Function.Surjective (α.coprod (-β))) (hQ' : Function.Surjective (α'.coprod (-β')))
     {i : ker (α'.coprod (-β')) →ₗ[K] ker (α.coprod (-β))} {j : X' × Y' →ₗ[K] X × Y}
@@ -512,9 +544,10 @@ private theorem coe_detLineShortExactEquiv_rTensor_detLineFiberProductEquiv
     detLineShortExactEquiv_detLineFiberProductEquiv, Submodule.coe_smul, map_smul, mul_smul_comm,
     Submodule.subtype_apply]
 
-/-- In the exterior algebra of `X × Y`, a vector `(ξ, η)` times the image of `x ⊗ y` in
-`det (X × Y)`, for `x` the image of an element of `det p` along a subspace `p` of `X`, is `ξ ∧ x`
-times `y`: the component `η` is killed by `y`, which has top degree. -/
+/-- In the exterior algebra of $`X \times Y`, a vector $`(\xi, \eta)` times the image of
+$`x \otimes y` in $`\det (X \times Y)`, for $`x` the image of an element of $`\det p` along a
+subspace {lean}`p` of {lean}`X`, is $`\xi \land x` times $`y`: the component $`\eta` is killed by
+$`y`, which has top degree. -/
 private theorem ι_mul_map_detLineProdEquiv_left {p : Submodule K X} (ξ : X × Y)
     (w : detLine K p ⊗[K] detLine K Y) :
     ExteriorAlgebra.ι K ξ * ExteriorAlgebra.map (p.subtype.prodMap (LinearMap.id : Y →ₗ[K] Y))
@@ -537,13 +570,16 @@ private theorem ι_mul_map_detLineProdEquiv_left {p : Submodule K X} (ξ : X × 
     rw [← mul_assoc, hcomm, smul_mul_assoc, mul_assoc, map_ι_mul_map_coe_detLine_eq_zero, mul_zero,
       smul_zero]
 
-/-- **The boundary of a fibre product along the first factor.** Let `p` be a hyperplane in `X`,
-with `α ∘ p.subtype` transverse to `β`, and let `v` be a vector of the fibre product
-`Q = X ×_T Y` with `v.1 ∉ p`, so that `p ×_T Y` is a hyperplane in `Q` not containing `v`. Then
-the outward-first isomorphisms `TauCeti.detLineTransverseEquiv` of `p ×_T Y` in `Q` along `v`
-and of `p` in `X` along `v.1` intertwine the fibre product isomorphisms
-`TauCeti.detLineFiberProductEquiv` of `p ×_T Y` and of `Q`, with no sign. This is the first term
-of the boundary formula `∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y`. -/
+/-- *The boundary of a fibre product along the first factor.* Let {lean}`p` be a hyperplane in
+{lean}`X`, with {lean}`α ∘ p.subtype` transverse to {lean}`β`, and let {lean}`v` be a vector of the
+fibre product $`Q = X \times_T Y` with the first component of $`v` not in $`p`, so that
+$`p \times_T Y` is a hyperplane in $`Q` not containing {lean}`v`. Then the outward-first
+isomorphisms {name}`TauCeti.detLineTransverseEquiv` of $`p \times_T Y` in $`Q` along {lean}`v` and
+of {lean}`p` in {lean}`X` along {lean}`v.1` intertwine the fibre product isomorphisms
+{name}`TauCeti.detLineFiberProductEquiv` of $`p \times_T Y` and of $`Q`, with no sign. This is the
+first term of the boundary formula
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`.
+-/
 theorem rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_left {p : Submodule K X}
     (h : Function.Surjective ((α ∘ₗ p.subtype).coprod (-β))) {v : ker (α.coprod (-β))}
     (hv₁ : (v : X × Y).1 ∉ p) (hp : finrank K p + 1 = finrank K X)
@@ -581,10 +617,10 @@ theorem rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_left {p : Submod
       coe_detLineProdEquiv_tmul_eq_mul, coe_detLineTransverseEquiv, map_mul,
       ExteriorAlgebra.map_id, AlgHom.id_apply, mul_assoc]
 
-/-- In the exterior algebra of `X × Y`, a vector `(ξ, η)` times the image of `x ⊗ y` in
-`det (X × Y)`, for `y` the image of an element of `det p` along a subspace `p` of `Y`, is
-`(-1) ^ dim X` times `x` times `η ∧ y`: the component `ξ` is killed by `x`, which has top degree,
-and `η` moves past `x`. -/
+/-- In the exterior algebra of $`X \times Y`, a vector $`(\xi, \eta)` times the image of
+$`x \otimes y` in $`\det (X \times Y)`, for $`y` the image of an element of $`\det p` along a
+subspace {lean}`p` of {lean}`Y`, is $`(-1)^{\dim X}` times $`x` times $`\eta \land y`: the component
+{lean}`ξ` is killed by $`x`, which has top degree, and $`\eta` moves past $`x`. -/
 private theorem ι_mul_map_detLineProdEquiv_right {p : Submodule K Y} {ξ : X × Y}
     (hξ : ξ.2 ∉ LinearMap.range p.subtype) (hp : finrank K p + 1 = finrank K Y)
     (w : detLine K X ⊗[K] detLine K p) :
@@ -609,14 +645,16 @@ private theorem ι_mul_map_detLineProdEquiv_right {p : Submodule K Y} {ξ : X ×
     rw [map_ι_mul_map_coe_detLine_eq_zero, zero_mul, zero_add, ← mul_assoc, hcomm, smul_mul_assoc,
       mul_one, mul_assoc]
 
-/-- **The boundary of a fibre product along the second factor.** Let `p` be a hyperplane in `Y`,
-with `α` transverse to `β ∘ p.subtype`, and let `v` be a vector of the fibre product
-`Q = X ×_T Y` with `v.2 ∉ p`, so that `X ×_T p` is a hyperplane in `Q` not containing `v`. Then
-the outward-first isomorphisms `TauCeti.detLineTransverseEquiv` of `X ×_T p` in `Q` along `v`
-and of `p` in `Y` along `v.2` intertwine the fibre product isomorphisms
-`TauCeti.detLineFiberProductEquiv` of `X ×_T p` and of `Q` up to the sign
-`(-1) ^ (dim X + dim T)`. This is the second term of the boundary formula
-`∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y`. -/
+/-- *The boundary of a fibre product along the second factor.* Let {lean}`p` be a hyperplane in
+{lean}`Y`, with {lean}`α` transverse to {lean}`β ∘ p.subtype`, and let {lean}`v` be a vector of the
+fibre product $`Q = X \times_T Y` with the second component of $`v` not in $`p`, so that
+$`X \times_T p` is a hyperplane in $`Q` not containing {lean}`v`. Then the outward-first
+isomorphisms {name}`TauCeti.detLineTransverseEquiv` of $`X \times_T p` in $`Q` along {lean}`v` and
+of {lean}`p` in {lean}`Y` along {lean}`v.2` intertwine the fibre product isomorphisms
+{name}`TauCeti.detLineFiberProductEquiv` of $`X \times_T p` and of $`Q` up to the sign
+$`(-1)^{\dim X + \dim T}`. This is the second term of the boundary formula
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`.
+-/
 theorem rTensor_detLineTransverseEquiv_detLineFiberProductEquiv_right {p : Submodule K Y}
     (h : Function.Surjective (α.coprod (-(β ∘ₗ p.subtype)))) {v : ker (α.coprod (-β))}
     (hv₂ : (v : X × Y).2 ∉ p) (hp : finrank K p + 1 = finrank K Y)

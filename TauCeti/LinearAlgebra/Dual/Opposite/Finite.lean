@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Finite generation of the opposite dual
 

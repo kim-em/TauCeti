@@ -15,25 +15,26 @@ import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 import TauCeti.RingTheory.Polynomial.Truncated.Module
 import Mathlib.Algebra.Algebra.Subalgebra.MulOpposite
 
+set_option doc.verso true
+
 /-!
 # Centralizer dimensions of nilpotent endomorphisms
 
-The dimension of the endomorphism centralizer of a nilpotent linear map is the sum
-of the squares of the successive increases of its kernel dimensions. These increases
-are the column lengths of its Jordan partition, so the formula is intrinsic and needs
-neither an algebraically closed field nor a selected Jordan-chain basis. In terms of the
-Jordan partition `λ` and its conjugate `λ'`, the dimension is `∑ⱼ (λ'ⱼ)²`. The same formula
-holds for the centralizer algebra of a nilpotent square matrix, with the Jordan partition of the
-corresponding endomorphism.
+The dimension of the endomorphism centralizer of a nilpotent linear map is the sum of the squares of
+the successive increases of its kernel dimensions. These increases are the column lengths of its
+Jordan partition, so the formula is intrinsic and needs neither an algebraically closed field nor a
+selected Jordan-chain basis. In terms of the Jordan partition $`\lambda` and its conjugate
+$`\lambda'`, the dimension is $`\sum_j (\lambda'_j)^2`. The same formula holds for the centralizer
+algebra of a nilpotent square matrix, with the Jordan partition of the corresponding endomorphism.
 
 The proof uses the finite-module decomposition over the truncated polynomial ring
-from `TauCeti.RingTheory.Polynomial.Truncated.Module`, together with the cyclic-block
+from {module}`TauCeti.RingTheory.Polynomial.Truncated.Module`, together with the cyclic-block
 kernel and centralizer calculations. The original scalar action on the vector space
 is retained throughout.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §6.1: centralizer dimensions from homomorphisms between Jordan blocks.
 -/
 
@@ -47,8 +48,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K 
 
 omit [Module.Finite K V] in
 /-- The centralizer of a nilpotent endomorphism of an infinite-dimensional space is
-infinite-dimensional: `w ↦ (x ↦ φ x • w)` embeds `ker f` for a nonzero functional `φ` vanishing on
-the range of `f`. -/
+infinite-dimensional: $`w \mapsto (x \mapsto \varphi x \cdot w)` embeds $`\ker f` for a nonzero
+functional $`\varphi` vanishing on the range of {lean}`f`. -/
 theorem not_finite_centralizer_of_pow_eq_zero {f : Module.End K V} {n : ℕ} (hn : f ^ n = 0)
     (hV : ¬ Module.Finite K V) : ¬ Module.Finite K (Subalgebra.centralizer K {f}) := by
   intro hfin
@@ -85,9 +86,9 @@ theorem not_finite_centralizer_of_pow_eq_zero {f : Module.End K V} {n : ℕ} (hn
 
 omit [Module.Finite K V] in
 /-- The centralizer dimension of a nilpotent endomorphism is the sum of squared
-successive kernel-dimension increases. Any bound with `f ^ n = 0` is allowed,
-including `n = 0` when the vector space is zero. For an infinite-dimensional vector space both
-sides are `0` by the `finrank` convention. -/
+successive kernel-dimension increases. Any bound with $`f^n = 0` is allowed,
+including $`n = 0` when the vector space is zero. For an infinite-dimensional vector space both
+sides are $`0` by the {name}`finrank` convention. -/
 theorem finrank_centralizer_eq_sum_sq_ker (f : Module.End K V) {n : ℕ}
     (hn : f ^ n = 0) :
     Module.finrank K (Subalgebra.centralizer K {f}) =
@@ -182,8 +183,8 @@ theorem finrank_centralizer_eq_sum_sq_ker (f : Module.End K V) {n : ℕ}
     rw [Module.finrank_of_not_finite (hpow k)]
     simp
 
-/-- **The centralizer dimension of a nilpotent endomorphism** is `∑ⱼ (λ'ⱼ)²`, the sum of the
-squares of the parts of the conjugate `λ'` of its Jordan partition `λ`. -/
+/-- *The centralizer dimension of a nilpotent endomorphism* is $`\sum_j (\lambda'_j)^2`, the sum of
+the squares of the parts of the conjugate $`\lambda'` of its Jordan partition $`\lambda`. -/
 theorem finrank_centralizer_eq_sum_sq_conjugate_jordanPartition (f : Module.End K V)
     (hf : IsNilpotent f) :
     Module.finrank K (Subalgebra.centralizer K {f}) =
@@ -206,8 +207,8 @@ namespace Matrix
 
 variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The centralizer dimension of a nilpotent matrix** is `∑ⱼ (λ'ⱼ)²`, where `λ'` is the
-conjugate of the Jordan partition of the corresponding endomorphism of `n → K`. -/
+/-- *The centralizer dimension of a nilpotent matrix* is $`\sum_j (\lambda'_j)^2`, where $`\lambda'`
+is the conjugate of the Jordan partition of the corresponding endomorphism of $`n \to K`. -/
 theorem finrank_centralizer_eq_sum_sq_conjugate_jordanPartition (X : Matrix n n K)
     (hX : IsNilpotent (toLinAlgEquiv' X)) :
     Module.finrank K (Subalgebra.centralizer K {X}) =

@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Density.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 
+set_option doc.verso true
+
 /-!
 # The topology of the density line
 
@@ -22,7 +24,7 @@ The construction adapts Li Xuanji’s implementation in Tau Ceti PR #22145.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16,
   Densities.
 -/
 
@@ -67,7 +69,7 @@ open TauCeti
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {m : ℕ}
 
-/-- Constructing a density with coefficient `c` in a fixed basis is continuous in `c`. -/
+/-- Constructing a density with coefficient $`c` in a fixed basis is continuous in $`c`. -/
 @[fun_prop]
 theorem continuous_density (b : Module.Basis (Fin m) ℝ V) : Continuous (density b) := by
   apply continuous_induced_rng.2

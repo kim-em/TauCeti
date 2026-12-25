@@ -15,44 +15,51 @@ import Mathlib.LinearAlgebra.Matrix.Transvection
 import Mathlib.RingTheory.LocalProperties.Submodule
 import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of exterior-power actions
 
-The **Sylvester–Franke theorem** computes the determinant of the action of a matrix on an exterior
-power: for an `n × n` matrix `A` over a commutative ring and `0 < r`, the `r`-th compound matrix
-`A.compound r`, the matrix of `⋀ʳ A` in the exterior-power basis, has determinant
-`det A ^ (n - 1).choose (r - 1)`. For instance `⋀ⁿ A` has determinant `det A`, and on a free
-module of rank four `⋀² A` has determinant `det A ^ 3`.
+The *Sylvester–Franke theorem* computes the determinant of the action of a matrix on an exterior
+power: for an $`n \times n` matrix $`A` over a commutative ring and $`0 < r`, the $`r`-th compound
+matrix {name}`Matrix.compound` of $`A` and $`r`, the matrix of $`\bigwedge^r A` in the
+exterior-power basis, has determinant $`\det A^{\binom{n-1}{r-1}}`. For instance $`\bigwedge^n A`
+has determinant $`\det A`, and on a free module of rank four $`\bigwedge^2 A` has determinant
+$`\det A^3`.
 
-The exponent counts the `r`-element subsets containing a given index. Indeed, for a diagonal
-matrix `diag(d)` the compound matrix is diagonal with entries `∏ i ∈ S, d i`, so its determinant
-is `∏ S, ∏ i ∈ S, d i = (∏ i, d i) ^ (n - 1).choose (r - 1)`. Since the compound matrix is
-multiplicative (the Cauchy–Binet formula `Matrix.compound_mul`), the general case over a field
-follows from the factorisation of a matrix as a product of transvections and a diagonal matrix,
-once one knows that transvections have compound matrices of determinant one. In characteristic
-other than two this holds because `A ↦ det (A.compound r)` is multiplicative and a transvection
-`t(c) = 1 + c • Eᵢⱼ` satisfies `t(2c) = t(c) ^ 2` while being conjugate to `t(2c)` by a diagonal
-matrix. The identity over every commutative ring then follows from the case of the generic matrix
-over the fraction field of `MvPolynomial (ι × ι) ℤ`, by specialisation.
+The exponent counts the $`r`-element subsets containing a given index. Indeed, for a diagonal matrix
+$`\operatorname{diag}(d)` the compound matrix is diagonal with entries $`\prod_{i \in S} d(i)`, so
+its determinant is
+$`\prod_{S} \prod_{i \in S} d(i) = \left(\prod_{i} d(i)\right)^{\binom{n-1}{r-1}}`. Since the
+compound matrix is multiplicative (the Cauchy–Binet formula {name}`Matrix.compound_mul`), the
+general case over a field follows from the factorisation of a matrix as a product of transvections
+and a diagonal matrix, once one knows that transvections have compound matrices of determinant one.
+In characteristic other than two this holds because $`A \mapsto \det(\operatorname{compound}_r(A))`
+is multiplicative and a transvection $`t(c) = 1 + c \cdot E_{ij}` satisfies $`t(2c) = t(c)^2` while
+being conjugate to $`t(2c)` by a diagonal matrix. The identity over every commutative ring then
+follows from the case of the generic matrix over the fraction field of
+{forward_lean}`MvPolynomial (ι × ι) ℤ`, by specialisation.
 
-The identity is transported to linear maps: on a free module of rank `n` the determinant
-of `exteriorPower.map r f` is `det f ^ (n - 1).choose (r - 1)`, and the same holds for
-`LinearMap.projectiveDet` on a finite projective module of constant rank `n`, by localising at
-maximal ideals. Over a commutative ring, the determinant of the exterior-power action is therefore
-a power of the original determinant, compatibly with base change.
+The identity is transported to linear maps: on a free module of rank $`n` the determinant of
+the map {name}`exteriorPower.map` induced by $`f` on the $`r`-th exterior power is
+$`\det f^{\binom{n-1}{r-1}}`, and the same holds for
+{name}`LinearMap.projectiveDet` on a finite projective module of constant rank $`n`, by localising
+at maximal ideals. Over a commutative ring, the determinant of the exterior-power action is
+therefore a power of the original determinant, compatibly with base change.
 
 ## Main results
 
-* `Matrix.det_compound`: the Sylvester–Franke theorem
-  `det (A.compound r) = det A ^ (n - 1).choose (r - 1)` for `0 < r`.
-* `LinearMap.det_exteriorPower_map`: the same for an endomorphism of a free module.
-* `LinearMap.projectiveDet_exteriorPower_map`: the same for an endomorphism of a finite projective
-  module of constant rank.
+* {forward}`Matrix.det_compound`: the Sylvester–Franke theorem
+  $`\det(\operatorname{compound}_r(A)) = \det A^{\binom{n-1}{r-1}}` for $`0 < r`.
+* {forward}`LinearMap.det_exteriorPower_map`: the same for an endomorphism of a free module.
+* {forward}`LinearMap.projectiveDet_exteriorPower_map`: the same for an endomorphism of a finite
+  projective module of constant rank.
 
 ## References
 
-* L. Tornheim, *The Sylvester–Franke theorem*, Amer. Math. Monthly 59 (1952), 389–391.
+* L. Tornheim, _The Sylvester–Franke theorem_, Amer. Math. Monthly 59 (1952), 389–391.
 -/
 
 public section
@@ -63,7 +70,8 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι] [Fintype ι]
 
-/-- The determinant of the `r`-th compound matrix, as a multiplicative map of square matrices. -/
+/-- The determinant of the {lean}`r`-th compound matrix, as a multiplicative map of square matrices.
+-/
 private noncomputable def detCompoundHom (R : Type*) [CommRing R] (r : ℕ) :
     Matrix ι ι R →* R where
   toFun A := (A.compound r).det
@@ -74,9 +82,9 @@ private theorem detCompoundHom_apply (r : ℕ) (A : Matrix ι ι R) :
     detCompoundHom R r A = (A.compound r).det :=
   rfl
 
-/-- When `2` is a unit, transvections have compound matrices of determinant one: the
-multiplicative map `A ↦ det (A.compound r)` takes the same value on `t(c)` and on its conjugate
-`t(2c) = t(c) ^ 2` by a diagonal matrix, and this value is a unit. -/
+/-- When $`2` is a unit, transvections have compound matrices of determinant one: the multiplicative
+map $`A \mapsto \det(\operatorname{compound}_r(A))` takes the same value on $`t(c)` and on its
+conjugate $`t(2c) = t(c)^2` by a diagonal matrix, and this value is a unit. -/
 private theorem det_compound_transvection (h2 : IsUnit (2 : R)) {i j : ι} (hij : i ≠ j) (c : R)
     (r : ℕ) : ((transvection i j c).compound r).det = 1 := by
   rw [← detCompoundHom_apply]
@@ -132,8 +140,8 @@ private theorem det_compound_of_two_ne_zero {K : Type*} [Field K] (h2 : (2 : K) 
     compound_diagonal, det_diagonal, det_diagonal, Set.powersetCard.prod_prod hr]
   simp only [one_mul, mul_one]
 
-/-- **The Sylvester–Franke theorem**: for `0 < r`, the `r`-th compound matrix of a square matrix
-`A` with `n` rows has determinant `det A ^ (n - 1).choose (r - 1)`. -/
+/-- *The Sylvester–Franke theorem*: for $`0 < r`, the {lean}`r`-th compound matrix of a square
+matrix {lean}`A` with $`n` rows has determinant $`\det A^{\binom{n-1}{r-1}}`. -/
 theorem det_compound (A : Matrix ι ι R) {r : ℕ} (hr : 0 < r) :
     (A.compound r).det = A.det ^ (Fintype.card ι - 1).choose (r - 1) := by
   -- The identity for the generic matrix `X` over `P = ℤ[Xᵢⱼ]`, checked in its fraction field.
@@ -162,9 +170,9 @@ open TensorProduct
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **The Sylvester–Franke theorem** for linear maps: for `0 < r`, an endomorphism `f` of a free
-module of rank `n` acts on its `r`-th exterior power with determinant
-`det f ^ (n - 1).choose (r - 1)`. In infinite rank both determinants are `1`. -/
+/-- *The Sylvester–Franke theorem* for linear maps: for $`0 < r`, an endomorphism {lean}`f` of a
+free module of rank $`n` acts on its {lean}`r`-th exterior power with determinant
+$`\det f^{\binom{n-1}{r-1}}`. In infinite rank both determinants are $`1`. -/
 theorem det_exteriorPower_map [Module.Free R M] (f : M →ₗ[R] M) {r : ℕ} (hr : 0 < r) :
     LinearMap.det (exteriorPower.map r f) = LinearMap.det f ^ (finrank R M - 1).choose (r - 1) := by
   nontriviality R
@@ -185,9 +193,9 @@ theorem det_exteriorPower_map [Module.Free R M] (f : M →ₗ[R] M) {r : ℕ} (h
     have := Module.Finite.finite_basis (b.exteriorPower r)
     exact not_finite (Set.powersetCard (Module.Free.ChooseBasisIndex R M) r)
 
-/-- **The Sylvester–Franke theorem** for finite projective modules: for `0 < r`, an endomorphism
-`f` of a finite projective module of constant rank `d` acts on its `r`-th exterior power with
-determinant `projectiveDet f ^ (d - 1).choose (r - 1)`. -/
+/-- *The Sylvester–Franke theorem* for finite projective modules: for $`0 < r`, an endomorphism
+{lean}`f` of a finite projective module of constant rank {lean}`d` acts on its {lean}`r`-th exterior
+power with determinant {lean}`projectiveDet f ^ (d - 1).choose (r - 1)`. -/
 theorem projectiveDet_exteriorPower_map [Module.Finite R M] [Module.Projective R M] {d : ℕ}
     (hd : ∀ p, rankAtStalk (R := R) M p = d) (f : Module.End R M) {r : ℕ} (hr : 0 < r) :
     projectiveDet (exteriorPower.map r f) = projectiveDet f ^ (d - 1).choose (r - 1) := by

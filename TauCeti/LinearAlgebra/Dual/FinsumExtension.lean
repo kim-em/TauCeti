@@ -10,21 +10,28 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite sums linearly to all functions
 
-The finitely supported functions `ι → K` form a subspace of all functions, and the sum `∑ᶠ` is
-linear on it. A linear functional on a subspace of a vector space extends to the whole space, so
-some linear functional on all functions `ι → K` sums the finitely supported ones
-(`TauCeti.exists_linearMap_eq_finsum`). `TauCeti.finsumExtension` is a choice of one.
+The finitely supported functions $`\iota \to K` form a subspace of all functions, and the sum
+$`\sum^{\mathrm{f}}` is linear on it. A linear functional on a subspace of a vector space extends to
+the whole space, so some linear functional on all functions $`\iota \to K` sums the finitely
+supported ones ({forward}`TauCeti.exists_linearMap_eq_finsum`). {forward}`TauCeti.finsumExtension`
+is a choice of one.
 
 ## Formalization source
 
-Generalized from `New.exists_linearMap_eq_sum` (stated for `ℂ`) in
-`leanprover-community/riemann-hypothesis` at `bc0e48a9c6`,
-`src/New/Determinant/Exchange/MatchingPartners.lean`, Apache 2.0, which descends from
-`lsernau/grh-lean`.
+Generalized from the source's lemma that the sum extends to a linear functional (stated for
+$`\mathbb{C}`) in
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+at [commit
+bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6),
+[src/New/Determinant/Exchange/MatchingPartners.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Determinant/Exchange/MatchingPartners.lean),
+Apache 2.0, which descends from [lsernau/grh-lean](https://github.com/lsernau/grh-lean).
 -/
 
 public section
@@ -33,8 +40,8 @@ namespace TauCeti
 
 variable (K : Type*) [Field K]
 
-/-- Some linear functional on all `K`-valued functions on `ι` sums every finitely supported
-function. -/
+/-- Some linear functional on all {lean}`K`-valued functions on {lean}`ι` sums every finitely
+supported function. -/
 theorem exists_linearMap_eq_finsum (ι : Type*) :
     ∃ ℓ : (ι → K) →ₗ[K] K, ∀ f : ι → K, f.support.Finite → ℓ f = ∑ᶠ i, f i := by
   classical
@@ -48,8 +55,9 @@ theorem exists_linearMap_eq_finsum (ι : Type*) :
   simp only [Pi.one_apply, smul_eq_mul, mul_one, Finsupp.ofSupportFinite_coe,
     Finsupp.ofSupportFinite_support]
 
-/-- A linear functional on all `K`-valued functions on `ι` that is the sum `∑ᶠ` on finitely
-supported functions (`TauCeti.finsumExtension_apply`). Off these functions it is a choice. -/
+/-- A linear functional on all {lean}`K`-valued functions on {lean}`ι` that is the sum
+$`\sum^{\mathrm{f}}` on finitely supported functions ({forward}`TauCeti.finsumExtension_apply`). Off
+these functions it is a choice. -/
 noncomputable def finsumExtension (ι : Type*) : (ι → K) →ₗ[K] K :=
   (exists_linearMap_eq_finsum K ι).choose
 

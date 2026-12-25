@@ -18,45 +18,53 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of modules with a basis
 
-For a left module `M` over a possibly noncommutative semiring `R`, the dual
-`Hom_R(M, R)` is a left `Rᵐᵒᵖ`-module, with scalars acting on the values on the right.
-A basis of `M` indexed by `ι` identifies this dual with the coordinate module `ι → Rᵐᵒᵖ`,
-by evaluating a functional at the basis vectors. No finiteness is assumed.
+For a left module $`M` over a possibly noncommutative semiring $`R`, the dual
+$`\operatorname{Hom}_R(M, R)` is a left $`R^{mop}`-module, with scalars acting on the values on the
+right. A basis of $`M` indexed by $`\iota` identifies this dual with the coordinate module
+$`\iota \to R^{mop}`, by evaluating a functional at the basis vectors. No finiteness is assumed.
 
 Over a commutative semiring, the dual basis of the dual basis of a finite basis is the image of
-the basis under evaluation in the double dual, and sending a basis `e` of `N` to the dual basis
-of a basis `c` of `M` identifies `N` with the dual of `M` through the dot product of
-coordinates. If a linear map `g` kills the first block of a basis `c = (c', c'')` and sends `c''`
-to the first block of a basis `e`, its dual map sends that block of the dual basis of `e` to the
-second block of the dual basis of `c`.
+the basis under evaluation in the double dual, and sending a basis $`e` of $`N` to the dual basis
+of a basis $`c` of $`M` identifies $`N` with the dual of $`M` through the dot product of
+coordinates. If a linear map $`g` kills the first block of a basis $`c = (c', c'')` and sends $`c''`
+to the first block of a basis $`e`, its dual map sends that block of the dual basis of $`e` to the
+second block of the dual basis of $`c`.
 
-The linear dual of a free module over a commutative ring has the same `finrank` as the module: for a
-finite basis it is identified with its dual (`Module.Basis.toDualEquiv`), and otherwise both
-`finrank`s are `0`. Over a field this is Mathlib's `Subspace.dual_finrank_eq`.
+The linear dual of a free module over a commutative ring has the same
+{forward_lean (ns := Module.Basis)}`finrank` as the module: for a finite basis it is identified with
+its dual ({name}`Module.Basis.toDualEquiv`), and otherwise both
+{forward_lean (ns := Module.Basis)}`finrank`s are $`0`. Over a field this is Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`Subspace.dual_finrank_eq`.
 
 ## Main definitions
 
-* `Module.Basis.oppositeDualEquiv`: a basis indexed by `ι` identifies the dual, as a module over
-  the opposite semiring, with `ι → Rᵐᵒᵖ`.
+* {forward}`Module.Basis.oppositeDualEquiv`: a basis indexed by $`\iota` identifies the dual, as a
+  module over the opposite semiring, with $`\iota \to R^{mop}`.
 
 ## Main results
 
-* `Module.Basis.sum_repr_mul_apply`: a functional is the sum of the coordinates times its values
-  at the basis vectors.
-* `Module.Basis.sum_apply_mul_apply_coord`: expanding a functional `ν` in the dual basis,
-  `Σ i, ν (b i) * D (K (b.coord i)) = D (K ν)` for a linear map `K` from the dual to the module.
-* `Module.Basis.dualBasis_dualBasis`: the double dual basis is the evaluation image of the basis.
-* `Module.Basis.equiv_dualBasis_apply_apply`: identifying a module with the dual by sending a basis
-  to a dual basis pairs vectors by the dot product of their coordinates.
-* `LinearMap.dualMap_dualBasis_castAdd_eq_natAdd`: a dual map sends blocks of dual bases of
+* {forward}`Module.Basis.sum_repr_mul_apply`: a functional is the sum of the coordinates times its
+  values at the basis vectors.
+* {forward}`Module.Basis.sum_apply_mul_apply_coord`: expanding a functional $`\nu` in the dual
+  basis, $`\sum_i \nu(b(i)) \cdot D(K(\operatorname{coord}(b, i))) = D(K(\nu))` for a linear map
+  $`K` from the dual to the module.
+* {forward}`Module.Basis.dualBasis_dualBasis`: the double dual basis is the evaluation image of the
+  basis.
+* {forward}`Module.Basis.equiv_dualBasis_apply_apply`: identifying a module with the dual by sending
+  a basis to a dual basis pairs vectors by the dot product of their coordinates.
+* {forward}`LinearMap.dualMap_dualBasis_castAdd_eq_natAdd`: a dual map sends blocks of dual bases of
   adapted bases to blocks of dual bases.
-* `TauCeti.Module.dual_finrank_eq`: `finrank R (Dual R M) = finrank R M` for a free module
-  `M`.
-* `TauCeti.Module.natCard_dual`: a finite free module and its dual have the same number of
+* {forward}`TauCeti.Module.dual_finrank_eq`:
+  $`\operatorname{finrank}(R, \operatorname{Dual}(R, M)) = \operatorname{finrank}(R, M)` for a free
+  module $`M`.
+* {forward}`TauCeti.Module.natCard_dual`: a finite free module and its dual have the same number of
   elements.
 -/
 
@@ -69,8 +77,9 @@ variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 -- The construction is Mathlib's `Module.Basis.constr` with values in `R`, viewed as an
 -- `Rᵐᵒᵖ`-linear map, followed by `MulOpposite.opLinearEquiv` in each coordinate.
 
-/-- A basis `b` of `M` identifies the dual `Hom_R(M, R)`, as a left `Rᵐᵒᵖ`-module, with the
-coordinate module `ι → Rᵐᵒᵖ`, by evaluating a functional at the basis vectors. -/
+/-- A basis {lean}`b` of {lean}`M` identifies the dual $`\operatorname{Hom}_R(M, R)`, as a left
+$`R^{mop}`-module, with the coordinate module $`\iota \to R^{mop}`, by evaluating a functional at
+the basis vectors. -/
 noncomputable def oppositeDualEquiv (b : Basis ι R M) :
     Module.Dual R M ≃ₗ[Rᵐᵒᵖ] (ι → Rᵐᵒᵖ) :=
   (b.constr Rᵐᵒᵖ (M' := R)).symm ≪≫ₗ .piCongrRight fun _ => MulOpposite.opLinearEquiv Rᵐᵒᵖ
@@ -86,8 +95,8 @@ theorem oppositeDualEquiv_symm_apply_self (b : Basis ι R M) (v : ι → Rᵐᵒ
     b.oppositeDualEquiv.symm v (b i) = (v i).unop := by
   simp [oppositeDualEquiv]
 
-/-- The value of a functional at `x` is the sum of the coordinates of `x` in a finite basis times
-the values of the functional at the basis vectors. -/
+/-- The value of a functional at {lean}`x` is the sum of the coordinates of {lean}`x` in a finite
+basis times the values of the functional at the basis vectors. -/
 theorem sum_repr_mul_apply [Fintype ι] (b : Basis ι R M) (f : M →ₗ[R] R) (x : M) :
     ∑ i, b.repr x i * f (b i) = f x := by
   conv_rhs => rw [← b.sum_repr x]
@@ -104,8 +113,9 @@ theorem dualBasis_dualBasis (b : Basis ι R M) (i : ι) :
     b.dualBasis.dualBasis i = Module.Dual.eval R M (b i) :=
   b.dualBasis.ext fun j ↦ by simp
 
-/-- Identifying `N` with the dual of `M` by sending a basis `e` of `N` to the dual basis of a basis
-`c` of `M`, reindexed along `σ`, pairs `x` with `y` by the dot product of their coordinates. -/
+/-- Identifying {lean}`N` with the dual of {lean}`M` by sending a basis {lean}`e` of {lean}`N` to
+the dual basis of a basis {lean}`c` of {lean}`M`, reindexed along {lean}`σ`, pairs {lean}`x` with
+{lean}`y` by the dot product of their coordinates. -/
 theorem equiv_dualBasis_apply_apply {κ N : Type*} [Fintype κ] [AddCommMonoid N] [Module R N]
     (e : Basis κ R N) (c : Basis ι R M) (σ : κ ≃ ι) (x : N) (y : M) :
     e.equiv c.dualBasis σ x y = e.equivFun x ⬝ᵥ (c.equivFun y ∘ σ) := by
@@ -120,8 +130,9 @@ section Comm
 
 variable {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- Expanding `ν` in the dual basis of a finite basis `b`, for a linear map `K` from the dual
-back to the module: `Σ i, ν (b i) * D (K (b.coord i)) = D (K ν)`. -/
+/-- Expanding {lean}`ν` in the dual basis of a finite basis {lean}`b`, for a linear map {lean}`K`
+from the dual back to the module:
+$`\sum_i \nu(b(i)) \cdot D(K(\operatorname{coord}(b, i))) = D(K(\nu))`. -/
 theorem sum_apply_mul_apply_coord [Fintype ι] (b : Basis ι R M) (K : Module.Dual R M →ₗ[R] M)
     (ν D : Module.Dual R M) :
     ∑ i, ν (b i) * D (K (b.coord i)) = D (K ν) := by
@@ -139,10 +150,10 @@ open Module
 variable {R B C : Type*} [CommSemiring R] [AddCommMonoid B] [Module R B] [AddCommMonoid C]
   [Module R C] (g : B →ₗ[R] C)
 
-/-- For bases `c = (c', c'')` of `B` and `e = (e', e'')` of `C` with `g` killing `c'` and sending
-`c''` to `e'`, the dual map `g^*` sends the first block of the dual basis of `e` to the second
-block of that of `c`. With `k = 0` the basis `e` is `e'`, and with `m = 0` (after renumbering
-along `Fin.cast`) the basis `c` is `c''`. -/
+/-- For bases $`c = (c', c'')` of {lean}`B` and $`e = (e', e'')` of {lean}`C` with {lean}`g` killing
+$`c'` and sending $`c''` to $`e'`, the dual map $`g^*` sends the first block of the dual basis of
+{lean}`e` to the second block of that of {lean}`c`. With $`k = 0` the basis {lean}`e` is $`e'`, and
+with $`m = 0` (after renumbering along {name}`Fin.cast`) the basis {lean}`c` is $`c''`. -/
 theorem dualMap_dualBasis_castAdd_eq_natAdd {m n k : ℕ} (c : Basis (Fin (m + n)) R B)
     (e : Basis (Fin (n + k)) R C) (hl : ∀ i, g (c (Fin.castAdd n i)) = 0)
     (hr : ∀ i, g (c (Fin.natAdd m i)) = e (Fin.castAdd k i)) (j : Fin n) :
@@ -157,8 +168,9 @@ end LinearMap
 
 namespace TauCeti.Module
 
-/-- A free module and its linear dual have the same `finrank`. If the module is not finite, both
-`finrank`s are `0` by convention. Over a field this is `Subspace.dual_finrank_eq`. -/
+/-- A free module and its linear dual have the same {name (full := Module.finrank)}`finrank`. If the
+module is not finite, both {name (full := Module.finrank)}`finrank`s are $`0` by convention. Over a
+field this is {name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`Subspace.dual_finrank_eq`. -/
 @[simp]
 theorem dual_finrank_eq (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Free R M] :

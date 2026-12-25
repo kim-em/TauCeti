@@ -12,36 +12,40 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.LocalProperties.Submodule
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials in intertwined endomorphisms
 
-A (semi)linear map `f` intertwining two endomorphisms `g` and `g₂` intertwines every polynomial
-in them: polynomial evaluation at `g₂` after `f` agrees with `f` after evaluation at `g`, with the
-coefficients transported along the ring homomorphism of `f`. This extends Mathlib's
-`Module.End.commute_pow_left_of_commute` from powers to polynomials. The linear case, where no
-transport of coefficients is needed, is `Module.End.aeval_comp_of_comp_eq`.
+A (semi)linear map $`f` intertwining two endomorphisms $`g` and $`g_2` intertwines every polynomial
+in them: polynomial evaluation at $`g_2` after $`f` agrees with $`f` after evaluation at $`g`, with
+the coefficients transported along the ring homomorphism of $`f`. This extends Mathlib's
+{name}`Module.End.commute_pow_left_of_commute` from powers to polynomials. The linear case, where no
+transport of coefficients is needed, is {forward}`Module.End.aeval_comp_of_comp_eq`.
 
 Consequently a linear map intertwining two endomorphisms with coprime minimal polynomials is zero
-(`Module.End.eq_zero_of_comp_eq_of_isCoprime_minpoly`): the minimal polynomial of the source
-endomorphism kills it, while evaluated at the target endomorphism it is invertible.
+({forward}`Module.End.eq_zero_of_comp_eq_of_isCoprime_minpoly`): the minimal polynomial of the
+source endomorphism kills it, while evaluated at the target endomorphism it is invertible.
 
-The kernel of `p(f)` is invariant under `f`, and evaluating a polynomial at the restriction of `f`
-to an invariant submodule restricts its value at `f` (`Module.End.coe_aeval_restrict_apply`). If
-`(A * B)(f) = 0` with `u * A + v * B = 1`, the idempotent `(v * B)(f)` has range the kernel of
-`A(f)` (`Module.End.range_aeval_mul_eq_ker_aeval`), and the kernels of `A(f)` and `B(f)` are
-complementary (`Module.End.isCompl_ker_aeval_of_isCoprime`). If `(A * B)(f) = 0` and `P` is
-coprime to `B`, the kernel of `P(f)` lies in that of `A(f)`
-(`Module.End.ker_aeval_le_ker_aeval_of_isCoprime`). For a family of pairwise coprime polynomials,
-the kernels of their values at `f` are independent (`Module.End.iSupIndep_ker_aeval`), and over a
-finite set of indices they span the kernel of the value of the product
-(`Module.End.iSup_ker_aeval_eq_ker_aeval_prod`).
+The kernel of $`p(f)` is invariant under $`f`, and evaluating a polynomial at the restriction of
+$`f` to an invariant submodule restricts its value at $`f`
+({forward}`Module.End.coe_aeval_restrict_apply`). If $`(A \cdot B)(f) = 0` with
+$`u \cdot A + v \cdot B = 1`, the idempotent $`(v \cdot B)(f)` has range the kernel of $`A(f)`
+({forward}`Module.End.range_aeval_mul_eq_ker_aeval`), and the kernels of $`A(f)` and $`B(f)` are
+complementary ({forward}`Module.End.isCompl_ker_aeval_of_isCoprime`). If $`(A \cdot B)(f) = 0` and
+$`P` is coprime to $`B`, the kernel of $`P(f)` lies in that of $`A(f)`
+({forward}`Module.End.ker_aeval_le_ker_aeval_of_isCoprime`). For a family of pairwise coprime
+polynomials, the kernels of their values at $`f` are independent
+({forward}`Module.End.iSupIndep_ker_aeval`), and over a finite set of indices they span the kernel
+of the value of the product ({forward}`Module.End.iSup_ker_aeval_eq_ker_aeval_prod`).
 
-Polynomial identities in an endomorphism are local on `Spec R`: a polynomial kills `f` once its
-image kills the base change of `f` to the localization at every maximal ideal
-(`Module.End.aeval_eq_zero_of_forall_baseChange_localization`). More generally, any family of
-semilinear maps with trivial common kernel intertwining endomorphisms and coefficient actions
-reflects polynomial annihilation (`Polynomial.eval₂_eq_zero_of_trivial_common_kernel`).
+Polynomial identities in an endomorphism are local on $`\operatorname{Spec} R`: a polynomial kills
+$`f` once its image kills the base change of $`f` to the localization at every maximal ideal
+({forward}`Module.End.aeval_eq_zero_of_forall_baseChange_localization`). More generally, any family
+of semilinear maps with trivial common kernel intertwining endomorphisms and coefficient actions
+reflects polynomial annihilation ({forward}`Polynomial.eval₂_eq_zero_of_trivial_common_kernel`).
 -/
 
 public section
@@ -53,9 +57,10 @@ namespace Module.End
 
 section Semiring
 
-/-- If a semilinear map `ψ : M →ₛₗ[σ] M'` intertwines endomorphisms `α` and `β` and intertwines
-coefficient ring homomorphisms `c` and `c'` along `φ : R →+* R'`, then `ψ` intertwines
-`Polynomial.eval₂ c α Q` and `Polynomial.eval₂ c' β (Q.map φ)`. -/
+/-- If a semilinear map {lean}`ψ : M →ₛₗ[σ] M'` intertwines endomorphisms {lean}`α` and {lean}`β`
+and intertwines coefficient ring homomorphisms {lean}`c` and {lean}`c'` along {lean}`φ : R →+* R'`,
+then {lean}`ψ` intertwines {lean}`Polynomial.eval₂ c α Q` and
+{lean}`Polynomial.eval₂ c' β (Q.map φ)`. -/
 theorem _root_.LinearMap.comp_eval₂_eq_eval₂_map_comp {A A' M M' R R' : Type*}
     [Semiring A] [Semiring A'] [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A' M']
     [Semiring R] [Semiring R'] {σ : A →+* A'} (ψ : M →ₛₗ[σ] M')
@@ -77,9 +82,10 @@ theorem _root_.LinearMap.comp_eval₂_eq_eval₂_map_comp {A A' M M' R R' : Type
       _ = (Polynomial.eval₂ c' β ((Polynomial.monomial n r).map φ)).comp ψ := by
             simp [Polynomial.eval₂_monomial, Module.End.mul_eq_comp, LinearMap.comp_assoc]
 
-/-- If a family of semilinear maps `ψ i : M →ₛₗ[σ i] N i` has trivial common kernel, intertwines
-`(c', β)` with `(c i ∘ φ, β' i)`, and `Q.map φ` annihilates `(c i, β' i)` for every `i`, then
-`Q` annihilates `(c', β)`. -/
+/-- If a family of semilinear maps $`\psi_i` from $`M` to $`N_i`, semilinear with respect to
+$`\sigma_i` has trivial common kernel, intertwines $`(c', \beta)` with
+$`(c i \circ \varphi, \beta' i)`, and {lean}`Q.map φ` annihilates $`(c i, \beta' i)` for every $`i`,
+then {lean}`Q` annihilates $`(c', \beta)`. -/
 theorem _root_.Polynomial.eval₂_eq_zero_of_trivial_common_kernel {R' R B M : Type*}
     [Semiring R'] [Semiring R] [Semiring B] [AddCommMonoid M] [Module B M]
     {κ : Sort*} {B' N : κ → Type*}
@@ -137,8 +143,8 @@ theorem aeval_restrict_ker_aeval (f : End R M) (p : R[X]) :
   simpa only [LinearMap.comp_apply, Submodule.coe_subtype, Submodule.coe_zero, LinearMap.zero_apply,
     LinearMap.mem_ker.1 x.property] using hx.symm
 
-/-- Evaluating a polynomial at the restriction of `f` to an invariant submodule is the
-restriction of its value at `f`. -/
+/-- Evaluating a polynomial at the restriction of {lean}`f` to an invariant submodule is the
+restriction of its value at {lean}`f`. -/
 @[simp]
 theorem coe_aeval_restrict_apply (f : End R M) {N : Submodule R M} (hN : ∀ x ∈ N, f x ∈ N)
     (p : R[X]) (x : N) : (aeval (f.restrict hN) p x : M) = aeval f p x :=
@@ -149,8 +155,9 @@ section Bezout
 
 variable {f : End R M} {A B u v : R[X]}
 
-/-- If `u * A + v * B = 1` and `(A * B)(f) = 0`, the idempotent `(v * B)(f)` has the kernel of
-`A(f)` as its range: it is the projection onto that kernel along the kernel of `B(f)`. -/
+/-- If $`u \cdot A + v \cdot B = 1` and $`(A \cdot B)(f) = 0`, the idempotent $`(v \cdot B)(f)` has
+the kernel of $`A(f)` as its range: it is the projection onto that kernel along the kernel of
+$`B(f)`. -/
 theorem range_aeval_mul_eq_ker_aeval (huv : u * A + v * B = 1) (hf : aeval f (A * B) = 0) :
     LinearMap.range (aeval f (v * B)) = LinearMap.ker (aeval f A) := by
   have hAvB : A * (v * B) = v * (A * B) := by ring
@@ -160,8 +167,8 @@ theorem range_aeval_mul_eq_ker_aeval (huv : u * A + v * B = 1) (hf : aeval f (A 
     simp [hf]
   · simpa [LinearMap.mem_ker.1 hx] using congrArg (fun g : End R M ↦ g x) (congrArg (aeval f) huv)
 
-/-- If `(A * B)(f) = 0` with `A` and `B` coprime, the kernels of `A(f)` and `B(f)` are
-complementary submodules. -/
+/-- If $`(A \cdot B)(f) = 0` with {lean}`A` and {lean}`B` coprime, the kernels of $`A(f)` and
+$`B(f)` are complementary submodules. -/
 theorem isCompl_ker_aeval_of_isCoprime (hAB : IsCoprime A B) (hf : aeval f (A * B) = 0) :
     IsCompl (LinearMap.ker (aeval f A)) (LinearMap.ker (aeval f B)) := by
   obtain ⟨u, v, huv⟩ := hAB
@@ -180,8 +187,8 @@ theorem isCompl_ker_aeval_of_isCoprime (hAB : IsCoprime A B) (hf : aeval f (A * 
 end Bezout
 
 open scoped TensorProduct in
-/-- **Local-to-global for polynomial identities.** A polynomial `p` kills `f` once its image kills
-the base change of `f` to the localization at every maximal ideal. -/
+/-- *Local-to-global for polynomial identities.* A polynomial {lean}`p` kills {lean}`f` once its
+image kills the base change of {lean}`f` to the localization at every maximal ideal. -/
 theorem aeval_eq_zero_of_forall_baseChange_localization (f : End R M) (p : R[X])
     (h : ∀ (P : Ideal R) [P.IsMaximal], aeval (f.baseChange (Localization.AtPrime P))
       (p.map (algebraMap R (Localization.AtPrime P))) = 0) :
@@ -216,8 +223,8 @@ theorem eq_zero_of_comp_eq_of_isCoprime_minpoly {f : M →ₗ[R] M₂} {g : End 
         rw [h₁, Module.End.one_eq_id, LinearMap.id_comp]
     _ = 0 := by rw [Module.End.mul_eq_comp, LinearMap.comp_assoc, hf, LinearMap.comp_zero]
 
-/-- If `(A * B)(f) = 0` and `P` is coprime to `B`, then the kernel of `P(f)` lies in the kernel
-of `A(f)`. -/
+/-- If $`(A \cdot B)(f) = 0` and {lean}`P` is coprime to {lean}`B`, then the kernel of $`P(f)` lies
+in the kernel of $`A(f)`. -/
 theorem ker_aeval_le_ker_aeval_of_isCoprime {f : End R M} {A B P : R[X]}
     (hf : aeval f (A * B) = 0) (hPB : IsCoprime P B) :
     LinearMap.ker (aeval f P) ≤ LinearMap.ker (aeval f A) := by
@@ -230,8 +237,8 @@ theorem ker_aeval_le_ker_aeval_of_isCoprime {f : End R M} {A B P : R[X]}
   rw [hA, map_add, map_mul (aeval f) b, hf]
   simp [hx]
 
-/-- For a finite family of pairwise coprime polynomials `p i`, the kernels of the `p i (f)`
-together span the kernel of `(∏ i, p i)(f)`. -/
+/-- For a finite family of pairwise coprime polynomials $`p_i`, the kernels of the $`p_i(f)`
+together span the kernel of {lean}`aeval f (∏ i ∈ s, p i)`. -/
 theorem iSup_ker_aeval_eq_ker_aeval_prod (f : End R M) {ι : Type*} {p : ι → R[X]} {s : Finset ι}
     (hp : (s : Set ι).Pairwise (IsCoprime on p)) :
     ⨆ i ∈ s, LinearMap.ker (aeval f (p i)) = LinearMap.ker (aeval f (∏ i ∈ s, p i)) := by
@@ -244,7 +251,7 @@ theorem iSup_ker_aeval_eq_ker_aeval_prod (f : End R M) {ι : Type*} {p : ι → 
       sup_ker_aeval_eq_ker_aeval_mul_of_coprime f
         (IsCoprime.prod_right fun i hi ↦ (hp.2 i hi (ne_of_mem_of_not_mem hi ha).symm).1)]
 
-/-- The kernels of the values at `f` of a family of pairwise coprime polynomials are
+/-- The kernels of the values at {lean}`f` of a family of pairwise coprime polynomials are
 independent. -/
 theorem iSupIndep_ker_aeval (f : End R M) {ι : Type*} {p : ι → R[X]}
     (hp : Pairwise (IsCoprime on p)) : iSupIndep fun i ↦ LinearMap.ker (aeval f (p i)) := by

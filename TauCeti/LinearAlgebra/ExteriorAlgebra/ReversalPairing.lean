@@ -13,47 +13,53 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 import TauCeti.LinearAlgebra.ExteriorAlgebra.End
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reversal pairing on an exterior algebra
 
-Given a linear functional `φ` on the exterior algebra `⋀ M`, the **reversal pairing** is the
-bilinear form `⟨x, y⟩ = φ (reverse x * y)`. When `φ` is the top-degree coefficient for a basis of
-`M`, this is the pairing `⟨s, t⟩ = [reverse s ∧ t]_top` that carries the invariant bilinear form of
-the spin representation: on the Fock model `S = ⋀ W` of a polarized quadratic space, both exterior
-multiplication by a vector and contraction by a functional are self-adjoint for it, so the
-Clifford action is adjoint to reversal.
+Given a linear functional $`\varphi` on the exterior algebra $`\bigwedge M`, the *reversal pairing*
+is the bilinear form $`\langle x, y\rangle = \varphi(\operatorname{reverse}(x) \cdot y)`. When
+$`\varphi` is the top-degree coefficient for a basis of $`M`, this is the pairing
+$`\langle s, t\rangle = [\operatorname{reverse}(s) \wedge t]_{\mathrm{top}}` that carries the
+invariant bilinear form of the spin representation: on the Fock model $`S = \bigwedge W` of a
+polarized quadratic space, both exterior multiplication by a vector and contraction by a functional
+are self-adjoint for it, so the Clifford action is adjoint to reversal.
 
 This file develops the pairing on the exterior algebra alone.
 
 * Exterior multiplication by a vector is always self-adjoint
-  (`ExteriorAlgebra.reversalPairing_ι_mul`), contraction by `d` is self-adjoint as soon as `φ`
-  kills every contraction by `d` (`ExteriorAlgebra.reversalPairing_contractLeft`), and the grade
-  involution is self-adjoint as soon as `φ` is invariant under it
-  (`ExteriorAlgebra.reversalPairing_involute`).
-* If `φ ∘ reverse = c • φ`, the pairing is `c`-symmetric
-  (`ExteriorAlgebra.reversalPairing_swap`).
+  ({forward}`ExteriorAlgebra.reversalPairing_ι_mul`), contraction by $`d` is self-adjoint as soon as
+  $`\varphi` kills every contraction by $`d`
+  ({forward}`ExteriorAlgebra.reversalPairing_contractLeft`), and the grade involution is
+  self-adjoint as soon as $`\varphi` is invariant under it
+  ({forward}`ExteriorAlgebra.reversalPairing_involute`).
+* If $`\varphi \circ \operatorname{reverse} = c \cdot \varphi`, the pairing is $`c`-symmetric
+  ({forward}`ExteriorAlgebra.reversalPairing_swap`).
 * For a finite free module, a surjective functional killing every contraction gives a
-  nondegenerate pairing (`ExteriorAlgebra.reversalPairing_nondegenerate`): the operators
+  nondegenerate pairing ({forward}`ExteriorAlgebra.reversalPairing_nondegenerate`): the operators
   having an adjoint form a subalgebra containing creation and contraction, hence every
   endomorphism.
-* For a basis `b` indexed by a finite linear order, the top-degree coefficient
-  `b.ExteriorAlgebra.coord Finset.univ` kills contractions, and reversal and the grade involution
-  multiply it by `(-1) ^ (n.choose 2)` and `(-1) ^ n` in rank `n`
-  (`Module.Basis.exteriorAlgebra_coord_univ_contractLeft`,
-  `Module.Basis.exteriorAlgebra_coord_univ_reverse`,
-  `Module.Basis.exteriorAlgebra_coord_univ_involute`, in
-  `TauCeti/LinearAlgebra/ExteriorAlgebra/Contraction.lean`). The resulting pairing is alternating
-  when `(-1) ^ (n.choose 2) = -1` and `n > 0`, in every characteristic
-  (`ExteriorAlgebra.isAlt_reversalPairing_coord_univ`).
-* In rank two, `⟨w₁, w₂⟩ = 1` and `⟨1, w₁ ∧ w₂⟩ = 1`
-  (`ExteriorAlgebra.reversalPairing_coord_univ_ι_zero_ι_one`,
-  `ExteriorAlgebra.reversalPairing_coord_univ_one_ι_zero_mul_ι_one`).
+* For a basis $`b` indexed by a finite linear order, the top-degree coefficient (the
+  {name}`Module.Basis.coord` of {name}`Module.Basis.ExteriorAlgebra` at {name}`Finset.univ`) kills
+  contractions, and reversal and the grade involution multiply it by
+  {forward_lean}`(-1 : ℤ) ^ Nat.choose n 2` and $`(-1)^n` in rank $`n`
+  ({name}`Module.Basis.exteriorAlgebra_coord_univ_contractLeft`,
+  {name}`Module.Basis.exteriorAlgebra_coord_univ_reverse`,
+  {name}`Module.Basis.exteriorAlgebra_coord_univ_involute`, in
+  {module}`TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction`). The resulting pairing is alternating
+  when {forward_lean}`(-1 : ℤ) ^ Nat.choose n 2 = -1` and $`n > 0`, in every characteristic
+  ({forward}`ExteriorAlgebra.isAlt_reversalPairing_coord_univ`).
+* In rank two, $`\langle w_1, w_2\rangle = 1` and $`\langle1, w_1 \land w_2\rangle = 1`
+  ({forward}`ExteriorAlgebra.reversalPairing_coord_univ_ι_zero_ι_one`,
+  {forward}`ExteriorAlgebra.reversalPairing_coord_univ_one_ι_zero_mul_ι_one`).
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter III.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter III.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -67,9 +73,9 @@ universe u v w
 
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- **The reversal pairing** attached to a functional `φ` on the exterior algebra:
-`⟨x, y⟩ = φ (reverse x * y)`. For the top-degree coefficient of a basis this is the pairing
-`[reverse x ∧ y]_top`. -/
+/-- *The reversal pairing* attached to a functional {lean}`φ` on the exterior algebra:
+$`\langle x, y\rangle = \varphi(\operatorname{reverse}(x) \cdot y)`. For the top-degree coefficient
+of a basis this is the pairing $`[\operatorname{reverse}(x) \wedge y]_{\mathrm{top}}`. -/
 noncomputable def reversalPairing (φ : Module.Dual R (ExteriorAlgebra R M)) :
     LinearMap.BilinForm R (ExteriorAlgebra R M) :=
   ((LinearMap.mul R (ExteriorAlgebra R M)).compl₁₂
@@ -89,8 +95,8 @@ theorem reversalPairing_ι_mul (m : M) (x y : ExteriorAlgebra R M) :
       reversalPairing φ x (ExteriorAlgebra.ι R m * y) := by
   simp only [reversalPairing_apply, reverse.map_mul, reverse_ι, mul_assoc]
 
-/-- Contraction by a functional `d` is self-adjoint for the reversal pairing of a functional that
-kills every contraction by `d`. -/
+/-- Contraction by a functional {lean}`d` is self-adjoint for the reversal pairing of a functional
+that kills every contraction by {lean}`d`. -/
 theorem reversalPairing_contractLeft
     (d : Module.Dual R M) (hφ : ∀ x : ExteriorAlgebra R M, φ (contractLeft d x) = 0)
     (x y : ExteriorAlgebra R M) :
@@ -116,13 +122,13 @@ theorem reversalPairing_involute (hφ : ∀ x : ExteriorAlgebra R M, φ (involut
   rw [reversalPairing_apply, reversalPairing_apply, ← hφ (reverse x * involute y),
     map_mul involute, involute_involute, reverse_involute_commute.eq]
 
-/-- If reversal multiplies `φ` by `c`, the reversal pairing is `c`-symmetric. -/
+/-- If reversal multiplies {lean}`φ` by {lean}`c`, the reversal pairing is {lean}`c`-symmetric. -/
 theorem reversalPairing_swap {c : R} (hφ : ∀ x : ExteriorAlgebra R M, φ (reverse x) = c * φ x)
     (x y : ExteriorAlgebra R M) :
     reversalPairing φ y x = c * reversalPairing φ x y := by
   rw [reversalPairing_apply, reversalPairing_apply, ← hφ, reverse.map_mul, reverse_reverse]
 
-/-- **The reversal pairing is nondegenerate** on the exterior algebra of a finite free module, for
+/-- *The reversal pairing is nondegenerate* on the exterior algebra of a finite free module, for
 a surjective functional killing every contraction. -/
 theorem reversalPairing_nondegenerate [Module.Free R M] [Module.Finite R M]
     (hφ : ∀ (d : Module.Dual R M) (x : ExteriorAlgebra R M), φ (contractLeft d x) = 0)
@@ -168,8 +174,8 @@ variable {I : Type w} [LinearOrder I] (b : Module.Basis I R M)
 
 variable [Fintype I]
 
-/-- **The top-degree reversal pairing is alternating** in rank `n > 0` whenever reversal acts on
-the top degree by `-1`, in every characteristic: it is skew, and it vanishes on the diagonal of the
+/-- *The top-degree reversal pairing is alternating* in rank $`n > 0` whenever reversal acts on
+the top degree by $`-1`, in every characteristic: it is skew, and it vanishes on the diagonal of the
 exterior basis. -/
 theorem isAlt_reversalPairing_coord_univ [Nonempty I]
     (h : (-1 : R) ^ (Fintype.card I).choose 2 = -1) :
@@ -197,14 +203,14 @@ theorem isAlt_reversalPairing_coord_univ [Nonempty I]
     ring
   · rw [LinearMap.map_smul₂, map_smul, hdiag, smul_zero, smul_zero]
 
-/-- In rank two the top-degree reversal pairing has `⟨w₁, w₂⟩ = 1`. -/
+/-- In rank two the top-degree reversal pairing has $`\langle w_1, w_2\rangle = 1`. -/
 theorem reversalPairing_coord_univ_ι_zero_ι_one (b : Module.Basis (Fin 2) R M) :
     reversalPairing (b.ExteriorAlgebra.coord Finset.univ)
       (ExteriorAlgebra.ι R (b 0)) (ExteriorAlgebra.ι R (b 1)) = 1 := by
   rw [reversalPairing_apply, reverse_ι, ← basis_pair b Fin.zero_lt_one, ← Finset.univ_fin2]
   simp [Module.Basis.coord_apply]
 
-/-- In rank two the top-degree reversal pairing has `⟨1, w₁ ∧ w₂⟩ = 1`. -/
+/-- In rank two the top-degree reversal pairing has $`\langle1, w_1 \land w_2\rangle = 1`. -/
 theorem reversalPairing_coord_univ_one_ι_zero_mul_ι_one (b : Module.Basis (Fin 2) R M) :
     reversalPairing (b.ExteriorAlgebra.coord Finset.univ)
       1 (ExteriorAlgebra.ι R (b 0) * ExteriorAlgebra.ι R (b 1)) = 1 := by

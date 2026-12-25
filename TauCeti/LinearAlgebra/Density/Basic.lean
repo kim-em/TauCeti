@@ -7,31 +7,35 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities on real vector spaces
 
-A `Density V m` is a real-valued function on `m`-tuples transforming by the absolute
-value of the determinant of an ambient linear endomorphism. In geometric applications,
-`m` is the dimension of `V`: these are signed top-dimensional densities, with no chosen
-orientation. They form a real vector space under pointwise operations.
+A $`\operatorname{Density}(V, m)` is a real-valued function on $`m`-tuples transforming by the
+absolute value of the determinant of an ambient linear endomorphism. In geometric applications, $`m`
+is the dimension of $`V`: these are signed top-dimensional densities, with no chosen orientation.
+They form a real vector space under pointwise operations.
 
-Evaluation on a basis is a linear equivalence with ℝ. Its inverse sends a scalar `c`
-to `v ↦ |b.det v| * c`. The evaluation and change-of-basis formulas include dimension
-zero. In particular, a density vanishes on dependent tuples in positive dimension,
-and a density is determined by its value on any one basis. This is the linear fibre
-used for orientation-free integration and density-valued test sections.
+Evaluation on a basis is a linear equivalence with ℝ. Its inverse sends a scalar $`c` to
+$`v \mapsto |\operatorname{det}_b(v)| \cdot c`. The evaluation and change-of-basis formulas include
+dimension zero. In particular, a density vanishes on dependent tuples in positive dimension, and a
+density is determined by its value on any one basis. This is the linear fibre used for
+orientation-free integration and density-valued test sections.
 
-Densities are transported along linear equivalences by `TauCeti.Density.map`, the analogue of
-`Orientation.map`; along an automorphism `f` the transport is scaling by `|det f|⁻¹`
-(`TauCeti.Density.map_eq_abs_det_inv_smul`). A density of degree `m` is read in an equal degree
-`m'` by Mathlib's `LinearEquiv.cast` (`TauCeti.Density.cast_apply`).
+Densities are transported along linear equivalences by {forward}`TauCeti.Density.map`, the analogue
+of {name (scope := "Mathlib.LinearAlgebra.Orientation")}`Orientation.map`; along an automorphism
+$`f` the transport is scaling by $`|\det(f)|^{-1}`
+({forward}`TauCeti.Density.map_eq_abs_det_inv_smul`). A density of degree $`m` is read in an equal
+degree $`m'` by Mathlib's {name}`LinearEquiv.cast` ({forward}`TauCeti.Density.cast_apply`).
 
 The construction adapts Li Xuanji’s implementation in Tau Ceti PR #22145.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16,
   Densities.
 -/
 
@@ -39,8 +43,8 @@ public section
 
 namespace TauCeti
 
-/-- A top-dimensional density, expressed on `m`-tuples by the absolute determinant
-transformation law. The top-dimensional case has `m = Module.finrank ℝ V`. Values may
+/-- A top-dimensional density, expressed on {lean}`m`-tuples by the absolute determinant
+transformation law. The top-dimensional case has {lean}`m = Module.finrank ℝ V`. Values may
 be negative; positivity is not part of the carrier. -/
 structure Density (V : Type*) [AddCommGroup V] [Module ℝ V] (m : ℕ) where
   /-- Evaluation on a tuple of vectors. -/
@@ -141,7 +145,7 @@ theorem density_ext (b : Module.Basis (Fin m) ℝ V) {μ ν : Density V m}
   ext v
   simp only [Density.apply_eq_abs_det_mul _ b v, h]
 
-/-- Construct a density with prescribed value `c` on a basis `b`. -/
+/-- Construct a density with prescribed value {lean}`c` on a basis {lean}`b`. -/
 noncomputable def density (b : Module.Basis (Fin m) ℝ V) (c : ℝ) : Density V m where
   toFun v := |b.det v| * c
   map_comp T v := by simp [abs_mul, mul_assoc]
@@ -178,7 +182,7 @@ theorem density_eq_density_mul (b b' : Module.Basis (Fin m) ℝ V) (c : ℝ) :
   simp [b'.det_self]
 
 /-- Top-dimensional densities form a one-dimensional vector space, including when
-`V` itself has dimension zero. -/
+{lean}`V` itself has dimension zero. -/
 theorem finrank_density (b : Module.Basis (Fin m) ℝ V) :
     Module.finrank ℝ (Density V m) = 1 := by
   rw [(densityEquiv b).finrank_eq, Module.finrank_self]
@@ -189,7 +193,7 @@ namespace TauCeti.Density
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {m : ℕ}
 
-/-- The density fibre in the dimension of `V` is finite dimensional. -/
+/-- The density fibre in the dimension of {lean}`V` is finite dimensional. -/
 noncomputable instance [FiniteDimensional ℝ V] :
     FiniteDimensional ℝ (Density V (Module.finrank ℝ V)) :=
   (Module.finBasis ℝ V).densityEquiv.symm.finiteDimensional
@@ -205,7 +209,8 @@ theorem apply_eq_zero_of_not_linearIndependent (μ : Density V m)
 
 variable {V' V'' : Type*} [AddCommGroup V'] [Module ℝ V'] [AddCommGroup V''] [Module ℝ V'']
 
-/-- The density `v ↦ μ (e⁻¹ ∘ v)` on `V'`, the underlying function of `TauCeti.Density.map`. -/
+/-- The density $`v \mapsto \mu (e^{-1} \circ v)` on {lean}`V'`, the underlying function of
+{forward}`TauCeti.Density.map`. -/
 private def mapAux (e : V ≃ₗ[ℝ] V') (μ : Density V m) : Density V' m :=
   ⟨fun v ↦ μ (e.symm ∘ v), fun T v ↦ by
     -- `e⁻¹ ∘ T = (e⁻¹ T e) ∘ e⁻¹`, and conjugation does not change the determinant.
@@ -215,8 +220,9 @@ private def mapAux (e : V ≃ₗ[ℝ] V') (μ : Density V m) : Density V' m :=
       simp
     rw [h, comp_apply, ← LinearMap.det_conj T e.symm, LinearEquiv.symm_symm]⟩
 
-/-- The transport `e_* μ` of a density along a linear equivalence `e : V ≃ V'`, a density on `V'`
-with `(e_* μ) v = μ (e⁻¹ ∘ v)`. This is the density analogue of `Orientation.map`. -/
+/-- The transport $`e_* \mu` of a density along a linear equivalence $`e : V \simeq V'`, a density
+on {lean}`V'` with $`(e_* \mu)(v) = \mu(e^{-1} \circ v)`. This is the density analogue of
+{name (scope := "Mathlib.LinearAlgebra.Orientation")}`Orientation.map`. -/
 noncomputable def map (e : V ≃ₗ[ℝ] V') : Density V m ≃ₗ[ℝ] Density V' m where
   toFun := mapAux e
   invFun := mapAux e.symm
@@ -254,8 +260,8 @@ theorem map_apply_basis_map (e : V ≃ₗ[ℝ] V') (μ : Density V m) (b : Modul
   funext i
   simp
 
-/-- Transport along an automorphism `f` of `V` scales a density by `|det f|⁻¹`; compare
-`Orientation.map_eq_det_inv_smul`. -/
+/-- Transport along an automorphism {lean}`f` of {lean}`V` scales a density by $`|\det(f)|^{-1}`;
+compare {name (scope := "Mathlib.LinearAlgebra.Orientation")}`Orientation.map_eq_det_inv_smul`. -/
 theorem map_eq_abs_det_inv_smul (f : V ≃ₗ[ℝ] V) (μ : Density V m) :
     map f μ = |LinearMap.det (f : V →ₗ[ℝ] V)|⁻¹ • μ := by
   ext v
@@ -264,8 +270,9 @@ theorem map_eq_abs_det_inv_smul (f : V ≃ₗ[ℝ] V) (μ : Density V m) :
 
 /-! ### Changes of degree -/
 
-/-- A density of degree `m` read in an equal degree `m'` through `LinearEquiv.cast`: its value on
-an `m'`-tuple `v` is its value on the `m`-tuple `v ∘ Fin.cast h`. -/
+/-- A density of degree {lean}`m` read in an equal degree {lean}`m'` through
+{name}`LinearEquiv.cast`: its value on an {lean}`m'`-tuple {lean}`v` is its value on the
+{lean}`m`-tuple {lean}`v ∘ Fin.cast h`. -/
 theorem cast_apply {m' : ℕ} (h : m = m') (μ : Density V m) (v : Fin m' → V) :
     LinearEquiv.cast (R := ℝ) (M := fun q ↦ Density V q) h μ v = μ (v ∘ Fin.cast h) := by
   subst h

@@ -9,14 +9,17 @@ import TauCeti.RepresentationTheory.Induction.Conjugate
 public import Mathlib.Algebra.Group.End
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenspaces for normal subgroups
 
-If `N` is a normal subgroup of `G`, conjugation by `g : G` permutes the characters of `N`.
-For a representation `ρ` of `G`, the operator `ρ g` carries the joint `N`-eigenspace of a
-character `χ` onto the joint eigenspace of the conjugated character
-`n ↦ χ (g⁻¹ * n * g)`.
+If $`N` is a normal subgroup of $`G`, conjugation by $`g : G` permutes the characters of $`N`.
+For a representation $`\rho` of $`G`, the operator $`\rho g` carries the joint $`N`-eigenspace of a
+character $`\chi` onto the joint eigenspace of the conjugated character
+$`n \mapsto \chi(g^{-1} n g)`.
 
 This is the representation-theoretic bridge used in the Lie--Kolchin argument. The derived
 subgroup supplies characters with nonzero joint weight spaces; normality makes the ambient group
@@ -25,21 +28,22 @@ force that permutation to be trivial.
 
 ## Main declarations
 
-* `map_iInf_eigenspace_unitHom_eq_conjNormal`: an ambient representation operator maps a
-  normal subgroup's `χ`-weight space onto the conjugated-character weight space.
-* `iInf_eigenspace_unitHom_conjNormal_ne_bot_iff`: conjugation preserves which character
-  weight spaces are nonzero.
-* `nonzeroJointWeightAction`: the resulting permutation action of the ambient group on the
-  characters having nonzero joint weight space.
-* `map_iInf_eigenspace_unitHom_eq_self_of_nonzeroJointWeightAction_eq`: a character fixed by the
-  permutation action has an ambient-invariant joint weight space.
-* `map_iInf_eigenspace_unitHom_eq_self_of_mem_ker_nonzeroJointWeightAction`: the kernel of that
-  action preserves every nonzero joint weight space.
+* {forward (full := TauCeti.map_iInf_eigenspace_unitHom_eq_conjNormal)}`map_iInf_eigenspace_unitHom_eq_conjNormal`:
+  an ambient representation operator maps a normal subgroup's $`\chi`-weight space onto the
+  conjugated-character weight space.
+* {forward (full := TauCeti.iInf_eigenspace_unitHom_conjNormal_ne_bot_iff)}`iInf_eigenspace_unitHom_conjNormal_ne_bot_iff`:
+  conjugation preserves which character weight spaces are nonzero.
+* {forward (full := TauCeti.nonzeroJointWeightAction)}`nonzeroJointWeightAction`: the resulting
+  permutation action of the ambient group on the characters having nonzero joint weight space.
+* {forward (full := TauCeti.map_iInf_eigenspace_unitHom_eq_self_of_nonzeroJointWeightAction_eq)}`map_iInf_eigenspace_unitHom_eq_self_of_nonzeroJointWeightAction_eq`:
+  a character fixed by the permutation action has an ambient-invariant joint weight space.
+* {forward (full := TauCeti.map_iInf_eigenspace_unitHom_eq_self_of_mem_ker_nonzeroJointWeightAction)}`map_iInf_eigenspace_unitHom_eq_self_of_mem_ker_nonzeroJointWeightAction`:
+  the kernel of that action preserves every nonzero joint weight space.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. E. Humphreys, *Linear Algebraic Groups*, §17.6.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §17.6.
 -/
 
 public section
@@ -70,11 +74,12 @@ private theorem map_iInf_eigenspace_unitHom_le_conjNormal (N : Subgroup G) [N.No
       rw [map_inv (MulAut.conjNormal (H := N)) g, MulAut.inv_def]
       simp only [MulEquiv.coe_toMonoidHom]
 
-/-- Let `N` be a normal subgroup of `G`. For a representation `ρ` of `G`, the operator `ρ g`
-maps the joint `N`-eigenspace of `χ` exactly onto the joint eigenspace of the conjugated
-character `n ↦ χ (g⁻¹ * n * g)`.
+/-- Let {lean}`N` be a normal subgroup of {lean}`G`. For a representation {lean}`ρ` of {lean}`G`,
+the operator {lean}`ρ g` maps the joint {lean}`N`-eigenspace of {lean}`χ` exactly onto the joint
+eigenspace of the conjugated character $`n \mapsto \chi(g^{-1} n g)`.
 
-No field, finite-dimensionality, commutativity of `N`, or semisimplicity hypothesis is needed. -/
+No field, finite-dimensionality, commutativity of {lean}`N`, or semisimplicity hypothesis is needed.
+-/
 @[simp]
 theorem map_iInf_eigenspace_unitHom_eq_conjNormal (N : Subgroup G) [N.Normal]
     (ρ : G →* Module.End K V) (g : G) (χ : N →* Kˣ) :
@@ -118,7 +123,7 @@ theorem iInf_eigenspace_unitHom_conjNormal_ne_bot_iff (N : Subgroup G) [N.Normal
 
 /-- The permutation induced by an ambient group element on the characters whose joint weight space
 for the normal subgroup is nonzero. This is the pointwise construction underlying
-`nonzeroJointWeightAction`. -/
+{forward}`nonzeroJointWeightAction`. -/
 private def nonzeroJointWeightEquiv (N : Subgroup G) [N.Normal]
     (ρ : G →* Module.End K V) (g : G) :
     {χ : N →* Kˣ // (⨅ n : N, (ρ n).eigenspace (χ n)) ≠ ⊥} ≃
@@ -147,7 +152,7 @@ def nonzeroJointWeightAction (N : Subgroup G) [N.Normal]
           (fun χ ↦ iInf_eigenspace_unitHom_conjNormal_ne_bot_iff N ρ g₁ χ)
           (fun χ ↦ iInf_eigenspace_unitHom_conjNormal_ne_bot_iff N ρ g₂ χ)).symm
 
-/-- The underlying character of the permutation action is obtained by conjugating with `g`. -/
+/-- The underlying character of the permutation action is obtained by conjugating with {lean}`g`. -/
 @[simp]
 theorem nonzeroJointWeightAction_apply_coe (N : Subgroup G) [N.Normal]
     (ρ : G →* Module.End K V) (g : G)

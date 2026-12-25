@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Algebra.Algebra.Opposite
 
+set_option doc.verso true
+
 /-!
 # Recovering module equivalences from scalar duals
 
@@ -18,12 +20,13 @@ This lets constructions involving scalar duality recover actual module isomorphi
 Conversely, a right-module equivalence transports the scalar duals in the opposite direction
 without requiring reflexivity.
 
-The construction uses Mathlib's `Module.evalEquiv` and `LinearEquiv.dualMap`; the
-equivariant pairing interface follows `LinearEquiv.dualEndRingEquiv`.
+The construction uses Mathlib's {name}`Module.evalEquiv` and {name}`LinearEquiv.dualMap`; the
+equivariant pairing interface follows
+{name (scope := "TauCeti.LinearAlgebra.Dual.End")}`LinearEquiv.dualEndRingEquiv`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section I.3.
 -/
 

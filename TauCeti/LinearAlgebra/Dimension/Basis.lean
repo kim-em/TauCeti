@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of a module from a basis
 
-This file complements Mathlib's `Module.finrank_eq_card_basis` with basis-cardinality formulas for
-`Module.finrank`, beginning with `Module.finrank_eq_two_mul_card_of_basis_sum` for a finite basis
-indexed by a doubled index type `ι ⊕ ι`.
+This file complements Mathlib's {name}`Module.finrank_eq_card_basis` with basis-cardinality formulas
+for {name}`Module.finrank`, beginning with {forward}`Module.finrank_eq_two_mul_card_of_basis_sum`
+for a finite basis indexed by a doubled index type $`\iota \oplus \iota`.
 -/
 
 public section
 
 namespace Module
 
-/-- A module with a finite basis indexed by `ι ⊕ ι` has `finrank` equal to
-`2 * Fintype.card ι`. -/
+/-- A module with a finite basis indexed by $`\iota \oplus \iota` has {name}`finrank` equal to
+{lean}`2 * Fintype.card ι`. -/
 theorem finrank_eq_two_mul_card_of_basis_sum {R M ι : Type*} [Semiring R]
     [StrongRankCondition R] [AddCommMonoid M] [Module R M] [Fintype ι]
     (b : Module.Basis (ι ⊕ ι) R M) :

@@ -9,28 +9,34 @@ public import Mathlib.Algebra.Module.Submodule.LinearMap
 public import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Finite recursion for nilpotent endomorphisms
 
-If `U ^ r = 0`, the equation `x = a + U x` has the unique solution
-`∑ j ∈ Finset.range r, (U ^ j) a`. The solution is linear in `a`, independent
+If $`U^r = 0`, the equation $`x = a + U(x)` has the unique solution
+$`\sum_{j \in \operatorname{range}(r)} U^j(a)`. The solution is linear in $`a`, independent
 of the nilpotency bound, and natural under intertwining linear maps.
 
-The proofs work over a semiring on an additive commutative monoid: neither
-subtraction nor additive cancellation is needed. In particular, the comparison
-of two independently established recursions applies to semimodule coefficients.
-Any additive submonoid preserved by the endomorphism is preserved by finite
-recursion and contains the nilpotent recursion solution whenever it contains the input.
-A finite-length filtration raised by the endomorphism supplies the nilpotence bound through
-`Module.End.pow_eq_zero_of_map_le`. No decreasingness or completeness assumption is needed
-for that finite-length criterion.
+The proofs work over a semiring on an additive commutative monoid: neither subtraction nor additive
+cancellation is needed. In particular, the comparison of two independently established recursions
+applies to semimodule coefficients. Any additive submonoid preserved by the endomorphism is
+preserved by finite recursion and contains the nilpotent recursion solution whenever it contains the
+input. A finite-length filtration raised by the endomorphism supplies the nilpotence bound through
+{name (scope := "TauCeti.LinearAlgebra.Submodule.CompleteFiltration")}`Module.End.pow_eq_zero_of_map_le`.
+No decreasingness or completeness assumption is needed for that finite-length criterion.
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/End/Recursion.lean` in Mei at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`. Original copyright and author credit are retained.
+Adapted from [Mei/LinearAlgebra/End/Recursion.lean][Recursion] in Mei at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/LinearAlgebra/End/Recursion.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/LinearAlgebra/End/Recursion.lean
+
+[Recursion]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/LinearAlgebra/End/Recursion.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -63,7 +69,7 @@ theorem finiteRecursion_mem (S : AddSubmonoid M) (hS : ∀ x ∈ S, U x ∈ S)
   exact S.sum_mem (fun j _ => (pow_apply_eq_iterate U j a).symm ▸
     Set.MapsTo.iterate (f := U) (s := S) hS j ha)
 
-/-- A nilpotency bound makes the solution operator satisfy `1 + U * S = S`. -/
+/-- A nilpotency bound makes the solution operator satisfy $`1 + U \cdot S = S`. -/
 theorem finiteRecursion_eq_one_add_mul {r : ℕ} (hU : U ^ r = 0) :
     U.finiteRecursion r = 1 + U * U.finiteRecursion r := by
   rw [finiteRecursion, add_comm 1, ← geom_sum_succ, Finset.sum_range_succ, hU, add_zero]

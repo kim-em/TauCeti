@@ -8,41 +8,51 @@ module
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenvectors of operators that commute with their adjoints
 
-Let `B` be a sesquilinear form on a vector space `V` over a field `K` with an involution `star`,
-which is *definite* in the weak sense that `B y y = 0` only for `y = 0`, and let `T`, `T'` be
-endomorphisms of `V` with `B (T y) z = B y (T' z)` that commute. Then every vector killed by a
-power of `T' - c` is an eigenvector of `T` with eigenvalue `star c`. In finite dimension over an
-algebraically closed field the generalized eigenspaces of `T'` span `V`, so `T` is
-diagonalizable, hence semisimple. A pairwise commuting family of such operators therefore has a
-basis of joint eigenvectors, and so has every finite-dimensional subspace stable under the
-operators and their adjoints, even inside an infinite-dimensional space.
+Let $`B` be a sesquilinear form on a vector space $`V` over a field $`K` with an involution
+{name}`star`, which is _definite_ in the weak sense that $`B(y, y) = 0` only for $`y = 0`, and let
+$`T`, $`T'` be endomorphisms of $`V` with $`B(T(y), z) = B(y, T'(z))` that commute. Then every
+vector killed by a power of $`T' - c` is an eigenvector of $`T` with eigenvalue
+$`\operatorname{star}(c)`. In finite dimension over an algebraically closed field the generalized
+eigenspaces of $`T'` span $`V`, so $`T` is diagonalizable, hence semisimple. A pairwise commuting
+family of such operators therefore has a basis of joint eigenvectors, and so has every
+finite-dimensional subspace stable under the operators and their adjoints, even inside an
+infinite-dimensional space.
 
 This is the spectral theorem for commuting normal operators, for a definite sesquilinear form
-instead of an inner product: neither hermitian symmetry nor positivity of `B` is used. It is the
+instead of an inner product: neither hermitian symmetry nor positivity of $`B` is used. It is the
 linear algebra behind the joint eigenvectors of the spherical Hecke operators in a unitary
 representation, whose adjoints are the Hecke operators at the conjugate place.
 
 ## Main declarations
 
-* `Module.End.apply_eq_star_smul_of_mem_maxGenEigenspace_of_adjoint`: a generalized
-  `c`-eigenvector of `T'` is a `star c`-eigenvector of `T`.
-* `Module.End.maxGenEigenspace_le_eigenspace_star_of_adjoint`: the same, as an inclusion of
+* {forward}`Module.End.apply_eq_star_smul_of_mem_maxGenEigenspace_of_adjoint`: a generalized
+  $`c`-eigenvector of $`T'` is a $`\operatorname{star}(c)`-eigenvector of $`T`.
+* {forward}`Module.End.maxGenEigenspace_le_eigenspace_star_of_adjoint`: the same, as an inclusion of
   submodules.
-* `Module.End.isSemisimple_of_adjoint`: in finite dimension over an algebraically closed field,
-  `T` is semisimple.
-* `TauCeti.iSup_iInf_eigenspace_eq_top_of_adjoint`: the joint eigenspaces of a pairwise
+* {forward}`Module.End.isSemisimple_of_adjoint`: in finite dimension over an algebraically closed
+  field, $`T` is semisimple.
+* {forward}`TauCeti.iSup_iInf_eigenspace_eq_top_of_adjoint`: the joint eigenspaces of a pairwise
   commuting family, each member commuting with an adjoint, span the space.
-* `TauCeti.iSup_inf_iInf_eigenspace_of_adjoint_of_invariant`: the same for a finite-dimensional
-  subspace stable under the family and the adjoints, with all hypotheses on the subspace only.
+* {forward}`TauCeti.iSup_inf_iInf_eigenspace_of_adjoint_of_invariant`: the same for a
+  finite-dimensional subspace stable under the family and the adjoints, with all hypotheses on the
+  subspace only.
 
-Ported from `eigenvector_of_pow_adjoint` and `IsUnitary.le_span_joint_eigenvectors` in
-`src/Lib/Weil/Unramified/SplitHecke.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), separated from the Hecke operators.
+Ported from the source's lemma on eigenvectors of powers of adjoints and the source's lemma that
+unitary families are spanned by joint eigenvectors in
+[src/Lib/Weil/Unramified/SplitHecke.lean][SplitHecke] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), separated from the Hecke operators.
+
+[SplitHecke]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Unramified/SplitHecke.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -55,9 +65,9 @@ namespace Module.End
 
 variable {B : V →ₗ⋆[K] V →ₗ[K] K} {T T' : End K V}
 
-/-- Let `B` be a sesquilinear form with `B y y = 0` only for `y = 0`, and let `T'` be adjoint to
-`T` for `B` and commute with it. Then a vector killed by a power of `T' - c` is an eigenvector of
-`T` with eigenvalue `star c`. -/
+/-- Let {lean}`B` be a sesquilinear form with $`B(y, y) = 0` only for $`y = 0`, and let {lean}`T'`
+be adjoint to {lean}`T` for {lean}`B` and commute with it. Then a vector killed by a power of
+$`T' - c` is an eigenvector of {lean}`T` with eigenvalue {lean}`star c`. -/
 theorem apply_eq_star_smul_of_mem_maxGenEigenspace_of_adjoint (hB : ∀ y, B y y = 0 → y = 0)
     (hadj : ∀ y z, B (T y) z = B y (T' z)) (hcomm : Commute T T') {c : K} {x : V}
     (hx : x ∈ T'.maxGenEigenspace c) : T x = star c • x := by
@@ -78,17 +88,17 @@ theorem apply_eq_star_smul_of_mem_maxGenEigenspace_of_adjoint (hB : ∀ y, B y y
       _ = B x (T' y - c • y) := by simp [hadj]
       _ = 0 := by simp [hkill]
 
-/-- Let `B` be a sesquilinear form with `B y y = 0` only for `y = 0`, and let `T'` be adjoint to
-`T` for `B` and commute with it. Then the generalized `c`-eigenspace of `T'` is contained in the
-`star c`-eigenspace of `T`. -/
+/-- Let {lean}`B` be a sesquilinear form with $`B(y, y) = 0` only for $`y = 0`, and let {lean}`T'`
+be adjoint to {lean}`T` for {lean}`B` and commute with it. Then the generalized {lean}`c`-eigenspace
+of {lean}`T'` is contained in the {lean}`star c`-eigenspace of {lean}`T`. -/
 theorem maxGenEigenspace_le_eigenspace_star_of_adjoint (hB : ∀ y, B y y = 0 → y = 0)
     (hadj : ∀ y z, B (T y) z = B y (T' z)) (hcomm : Commute T T') (c : K) :
     T'.maxGenEigenspace c ≤ T.eigenspace (star c) := fun _ hx ↦
   mem_eigenspace_iff.2 (apply_eq_star_smul_of_mem_maxGenEigenspace_of_adjoint hB hadj hcomm hx)
 
-/-- In finite dimension over an algebraically closed field, let `B` be a sesquilinear form with
-`B y y = 0` only for `y = 0`. An endomorphism `T` that commutes with an adjoint `T'` for `B` is
-diagonalizable: its eigenspaces span the space. -/
+/-- In finite dimension over an algebraically closed field, let {lean}`B` be a sesquilinear form
+with $`B(y, y) = 0` only for $`y = 0`. An endomorphism {lean}`T` that commutes with an adjoint
+{lean}`T'` for {lean}`B` is diagonalizable: its eigenspaces span the space. -/
 theorem iSup_eigenspace_eq_top_of_adjoint [IsAlgClosed K] [FiniteDimensional K V]
     (hB : ∀ y, B y y = 0 → y = 0) (hadj : ∀ y z, B (T y) z = B y (T' z))
     (hcomm : Commute T T') : ⨆ μ, T.eigenspace μ = ⊤ :=
@@ -96,9 +106,9 @@ theorem iSup_eigenspace_eq_top_of_adjoint [IsAlgClosed K] [FiniteDimensional K V
     (maxGenEigenspace_le_eigenspace_star_of_adjoint hB hadj hcomm c).trans
       (le_iSup (fun μ ↦ T.eigenspace μ) (star c))
 
-/-- In finite dimension over an algebraically closed field, let `B` be a sesquilinear form with
-`B y y = 0` only for `y = 0`. An endomorphism `T` that commutes with an adjoint `T'` for `B` is
-semisimple. -/
+/-- In finite dimension over an algebraically closed field, let {lean}`B` be a sesquilinear form
+with $`B(y, y) = 0` only for $`y = 0`. An endomorphism {lean}`T` that commutes with an adjoint
+{lean}`T'` for {lean}`B` is semisimple. -/
 theorem isSemisimple_of_adjoint [IsAlgClosed K] [FiniteDimensional K V]
     (hB : ∀ y, B y y = 0 → y = 0) (hadj : ∀ y z, B (T y) z = B y (T' z))
     (hcomm : Commute T T') : T.IsSemisimple :=
@@ -110,10 +120,10 @@ namespace TauCeti
 
 variable [IsAlgClosed K] {ι : Type*} {B : V →ₗ⋆[K] V →ₗ[K] K}
 
-/-- In finite dimension over an algebraically closed field, let `B` be a sesquilinear form with
-`B y y = 0` only for `y = 0`, and let `T` be a pairwise commuting family of endomorphisms, each
-`T i` commuting with an adjoint `T' i` for `B`. Then the joint eigenspaces of the family span the
-space. -/
+/-- In finite dimension over an algebraically closed field, let {lean}`B` be a sesquilinear form
+with $`B(y, y) = 0` only for $`y = 0`, and let {lean}`T` be a pairwise commuting family of
+endomorphisms, each $`T(i)` commuting with an adjoint $`T'(i)` for {lean}`B`. Then the joint
+eigenspaces of the family span the space. -/
 theorem iSup_iInf_eigenspace_eq_top_of_adjoint [FiniteDimensional K V] (T T' : ι → End K V)
     (hB : ∀ y, B y y = 0 → y = 0) (hadj : ∀ i y z, B (T i y) z = B y (T' i z))
     (hcomm : Pairwise fun i j ↦ Commute (T i) (T j)) (hcomm' : ∀ i, Commute (T i) (T' i)) :
@@ -121,11 +131,12 @@ theorem iSup_iInf_eigenspace_eq_top_of_adjoint [FiniteDimensional K V] (T T' : �
   iSup_iInf_eigenspace_eq_top_of_isSemisimple T hcomm fun i ↦
     isSemisimple_of_adjoint hB (hadj i) (hcomm' i)
 
-/-- Over an algebraically closed field, let `B` be a sesquilinear form, `T` a family of
-endomorphisms and `T' i` an adjoint of `T i` for `B` on a finite-dimensional subspace `p` that
-both families preserve. If `B y y = 0` only for `y = 0` in `p`, the `T i` commute pairwise on
-`p` and each `T i` commutes with `T' i` on `p`, then `p` is spanned by its joint eigenvectors of
-the family: it is the supremum of its intersections with the joint eigenspaces. -/
+/-- Over an algebraically closed field, let {lean}`B` be a sesquilinear form, {lean}`T` a family of
+endomorphisms and $`T'(i)` an adjoint of $`T(i)` for {lean}`B` on a finite-dimensional subspace
+{lean}`p` that both families preserve. If $`B(y, y) = 0` only for $`y = 0` in {lean}`p`, the $`T(i)`
+commute pairwise on {lean}`p` and each $`T(i)` commutes with $`T'(i)` on {lean}`p`, then {lean}`p`
+is spanned by its joint eigenvectors of the family: it is the supremum of its intersections with the
+joint eigenspaces. -/
 theorem iSup_inf_iInf_eigenspace_of_adjoint_of_invariant (T T' : ι → End K V)
     (p : Submodule K V) [FiniteDimensional K p] (hp : ∀ i, ∀ x ∈ p, T i x ∈ p)
     (hp' : ∀ i, ∀ x ∈ p, T' i x ∈ p) (hB : ∀ y ∈ p, B y y = 0 → y = 0)

@@ -14,37 +14,41 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.Order.CompactlyGenerated.Basic
 import TauCeti.Algebra.Lie.OfAssociative
 import TauCeti.LinearAlgebra.Eigenspace.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sum of the eigenspaces with non-negative eigenvalue
 
-For an endomorphism `f` of a module over an ordered commutative ring, `f.nonnegEigenspaces` is the
-sum of the eigenspaces `f.eigenspace μ` over the eigenvalues `μ ≥ 0`. The sum for `-f` is that of
-the eigenspaces of `f` with non-positive eigenvalue (`Module.End.nonnegEigenspaces_neg`). For
-`f = ad Y` with `Y` a real symmetric matrix, or more generally an element of a real reductive Lie
-algebra acting diagonalizably with real eigenvalues, these are the parabolic subalgebra attached to
-`Y` and its opposite, and the results below are the first facts about them.
+For an endomorphism $`f` of a module over an ordered commutative ring,
+{forward}`Module.End.nonnegEigenspaces` of $`f` is the sum of the eigenspaces
+$`\operatorname{eigenspace}(f, \mu)` over the eigenvalues $`\mu \ge 0`. The sum for $`-f` is that of
+the eigenspaces of $`f` with non-positive eigenvalue ({forward}`Module.End.nonnegEigenspaces_neg`).
+For $`f = \operatorname{ad}(Y)` with $`Y` a real symmetric matrix, or more generally an element of a
+real reductive Lie algebra acting diagonalizably with real eigenvalues, these are the parabolic
+subalgebra attached to $`Y` and its opposite, and the results below are the first facts about them.
 
-* Independence of the eigenspaces makes the two sums meet exactly in the kernel of `f`
-  (`Module.End.nonnegEigenspaces_inf_nonnegEigenspaces_neg`): the parabolic subalgebra of `Y`
-  meets its opposite in the centralizer of `Y`, the Levi subalgebra.
+* Independence of the eigenspaces makes the two sums meet exactly in the kernel of $`f`
+  ({forward}`Module.End.nonnegEigenspaces_inf_nonnegEigenspaces_neg`): the parabolic subalgebra of
+  $`Y` meets its opposite in the centralizer of $`Y`, the Levi subalgebra.
 * Over a linearly ordered ring every eigenvalue is either non-negative or non-positive, so the
   two sums together span the sum of all the eigenspaces
-  (`Module.End.nonnegEigenspaces_sup_nonnegEigenspaces_neg`), the whole space when `f` is
+  ({forward}`Module.End.nonnegEigenspaces_sup_nonnegEigenspaces_neg`), the whole space when $`f` is
   diagonalizable.
-* On a subspace `p` stable under `f`, in finite dimension, the part of the sum lying in `p` is the
-  sum for the restriction of `f` to `p` (`Submodule.inf_nonnegEigenspaces`). For `ad Y` this
-  computes the sum on a Lie subalgebra of matrices containing `Y`.
+* On a subspace $`p` stable under $`f`, in finite dimension, the part of the sum lying in $`p` is
+  the sum for the restriction of $`f` to $`p` ({forward}`Submodule.inf_nonnegEigenspaces`). For
+  $`\operatorname{ad}(Y)` this computes the sum on a Lie subalgebra of matrices containing $`Y`.
 * The adjoint operators of an associative algebra are derivations, so their eigenvalues add on
-  products, and the sum of the eigenspaces of `mulLeft a - mulRight a` with non-negative
-  eigenvalue is closed under multiplication
-  (`Module.End.mul_mem_nonnegEigenspaces_mulLeft_sub_mulRight`), hence under commutators. It
-  contains every element commuting with `a`
-  (`Module.End.mem_nonnegEigenspaces_mulLeft_sub_mulRight_of_commute`).
+  products, and the sum of the eigenspaces of
+  $`\operatorname{mulLeft}(a) - \operatorname{mulRight}(a)` with non-negative eigenvalue is closed
+  under multiplication ({forward}`Module.End.mul_mem_nonnegEigenspaces_mulLeft_sub_mulRight`), hence
+  under commutators. It contains every element commuting with $`a`
+  ({forward}`Module.End.mem_nonnegEigenspaces_mulLeft_sub_mulRight_of_commute`).
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Ch. VII §7.
 -/
 
@@ -56,11 +60,11 @@ section LE
 
 variable {R M : Type*} [CommRing R] [LE R] [AddCommGroup M] [Module R M]
 
-/-- The sum of the eigenspaces of `f` with non-negative eigenvalue. -/
+/-- The sum of the eigenspaces of {lean}`f` with non-negative eigenvalue. -/
 noncomputable def nonnegEigenspaces (f : End R M) : Submodule R M :=
   ⨆ (μ : R) (_ : 0 ≤ μ), f.eigenspace μ
 
-/-- The sum of the eigenspaces of `f` with non-negative eigenvalue is the supremum of these
+/-- The sum of the eigenspaces of {lean}`f` with non-negative eigenvalue is the supremum of these
 eigenspaces. -/
 theorem nonnegEigenspaces_def (f : End R M) :
     f.nonnegEigenspaces = ⨆ (μ : R) (_ : 0 ≤ μ), f.eigenspace μ :=
@@ -72,16 +76,16 @@ theorem eigenspace_le_nonnegEigenspaces (f : End R M) {μ : R} (hμ : 0 ≤ μ) 
     f.eigenspace μ ≤ f.nonnegEigenspaces :=
   le_iSup₂_of_le μ hμ le_rfl
 
-/-- The sum of the eigenspaces of `f` with non-negative eigenvalue lies in a submodule exactly when
-each of these eigenspaces does. -/
+/-- The sum of the eigenspaces of {lean}`f` with non-negative eigenvalue lies in a submodule exactly
+when each of these eigenspaces does. -/
 theorem nonnegEigenspaces_le_iff {f : End R M} {p : Submodule R M} :
     f.nonnegEigenspaces ≤ p ↔ ∀ μ, 0 ≤ μ → f.eigenspace μ ≤ p :=
   iSup₂_le_iff
 
 end LE
 
-/-- The kernel of `f`, its eigenspace of eigenvalue `0`, lies in the sum of the eigenspaces with
-non-negative eigenvalue. -/
+/-- The kernel of {lean}`f`, its eigenspace of eigenvalue $`0`, lies in the sum of the eigenspaces
+with non-negative eigenvalue. -/
 theorem ker_le_nonnegEigenspaces {R M : Type*} [CommRing R] [Preorder R] [AddCommGroup M]
     [Module R M] (f : End R M) : LinearMap.ker f ≤ f.nonnegEigenspaces :=
   (eigenspace_zero f).symm.trans_le (eigenspace_le_nonnegEigenspaces f le_rfl)
@@ -91,8 +95,8 @@ section PartialOrder
 variable {R M : Type*} [CommRing R] [PartialOrder R] [IsOrderedAddMonoid R] [AddCommGroup M]
   [Module R M]
 
-/-- The sum of the eigenspaces of `-f` with non-negative eigenvalue is the sum of the eigenspaces
-of `f` with non-positive eigenvalue. -/
+/-- The sum of the eigenspaces of $`-f` with non-negative eigenvalue is the sum of the eigenspaces
+of {lean}`f` with non-positive eigenvalue. -/
 theorem nonnegEigenspaces_neg (f : End R M) :
     (-f).nonnegEigenspaces = ⨆ (μ : R) (_ : μ ≤ 0), f.eigenspace μ := by
   refine le_antisymm (iSup₂_le fun μ hμ ↦ ?_) (iSup₂_le fun μ hμ ↦ ?_)
@@ -101,10 +105,10 @@ theorem nonnegEigenspaces_neg (f : End R M) :
   · rw [← neg_neg μ, ← eigenspace_neg]
     exact eigenspace_le_nonnegEigenspaces _ (neg_nonneg.2 hμ)
 
-/-- **The sums of the eigenspaces of `f` and of `-f` with non-negative eigenvalue meet in the
-kernel of `f`.** The eigenspaces of `f` are independent, so a sum of eigenvectors with
+/-- *The sums of the eigenspaces of {lean}`f` and of $`-f` with non-negative eigenvalue meet in the
+kernel of {lean}`f`.* The eigenspaces of {lean}`f` are independent, so a sum of eigenvectors with
 non-negative eigenvalues equals one with non-positive eigenvalues only through the eigenvalue
-`0`. -/
+$`0`. -/
 @[simp]
 theorem nonnegEigenspaces_inf_nonnegEigenspaces_neg [IsDomain R] [IsTorsionFree R M]
     (f : End R M) : f.nonnegEigenspaces ⊓ (-f).nonnegEigenspaces = LinearMap.ker f := by
@@ -129,8 +133,9 @@ section LinearOrder
 variable {R M : Type*} [CommRing R] [LinearOrder R] [IsOrderedAddMonoid R] [AddCommGroup M]
   [Module R M]
 
-/-- Every eigenvalue is non-negative or non-positive, so the sums of the eigenspaces of `f` and of
-`-f` with non-negative eigenvalue together span the sum of all the eigenspaces of `f`. -/
+/-- Every eigenvalue is non-negative or non-positive, so the sums of the eigenspaces of {lean}`f`
+and of $`-f` with non-negative eigenvalue together span the sum of all the eigenspaces of {lean}`f`.
+-/
 @[simp]
 theorem nonnegEigenspaces_sup_nonnegEigenspaces_neg (f : End R M) :
     f.nonnegEigenspaces ⊔ (-f).nonnegEigenspaces = ⨆ μ, f.eigenspace μ := by
@@ -149,9 +154,10 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **The sum of the eigenspaces of `ad a` with non-negative eigenvalue is closed under
-multiplication**, because the eigenvalues of the derivation `ad a = mulLeft a - mulRight a` add on
-products. In particular it is closed under commutators. -/
+/-- *The sum of the eigenspaces of $`\operatorname{ad}(a)` with non-negative eigenvalue is closed
+under multiplication*, because the eigenvalues of the derivation
+$`\operatorname{ad}(a) = \operatorname{mulLeft}(a) - \operatorname{mulRight}(a)` add on products. In
+particular it is closed under commutators. -/
 theorem mul_mem_nonnegEigenspaces_mulLeft_sub_mulRight [PartialOrder R] [IsOrderedAddMonoid R]
     {a x y : A}
     (hx : x ∈ nonnegEigenspaces (LinearMap.mulLeft R a - LinearMap.mulRight R a))
@@ -166,8 +172,8 @@ theorem mul_mem_nonnegEigenspaces_mulLeft_sub_mulRight [PartialOrder R] [IsOrder
   exact (LieAlgebra.eigenspace_ad_mul_le a μ ν).trans
     (eigenspace_le_nonnegEigenspaces _ (add_nonneg hμ hν))
 
-/-- An element commuting with `a` lies in the sum of the eigenspaces of `ad a` with non-negative
-eigenvalue, as an eigenvector of eigenvalue `0`. -/
+/-- An element commuting with {lean}`a` lies in the sum of the eigenspaces of
+$`\operatorname{ad}(a)` with non-negative eigenvalue, as an eigenvector of eigenvalue $`0`. -/
 theorem mem_nonnegEigenspaces_mulLeft_sub_mulRight_of_commute [Preorder R] {a x : A}
     (h : Commute a x) :
     x ∈ nonnegEigenspaces (LinearMap.mulLeft R a - LinearMap.mulRight R a) :=
@@ -181,10 +187,11 @@ namespace Submodule
 
 variable {K V : Type*} [Field K] [LE K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The non-negative eigenspaces of an endomorphism on an invariant subspace.** If `f` maps `p`
-into itself, then the part of the sum of the eigenspaces of `f` with non-negative eigenvalue that
-lies in `p` is the sum of the eigenspaces with non-negative eigenvalue of the restriction of `f`
-to `p`. This is the analogue of `Submodule.inf_genEigenspace` for that sum. -/
+/-- *The non-negative eigenspaces of an endomorphism on an invariant subspace.* If {lean}`f` maps
+{lean}`p` into itself, then the part of the sum of the eigenspaces of {lean}`f` with non-negative
+eigenvalue that lies in {lean}`p` is the sum of the eigenspaces with non-negative eigenvalue of the
+restriction of {lean}`f` to {lean}`p`. This is the analogue of {name}`Submodule.inf_genEigenspace`
+for that sum. -/
 theorem inf_nonnegEigenspaces (f : Module.End K V) (p : Submodule K V)
     (hfp : ∀ x ∈ p, f x ∈ p) :
     p ⊓ f.nonnegEigenspaces = (Module.End.nonnegEigenspaces (f.restrict hfp)).map p.subtype := by

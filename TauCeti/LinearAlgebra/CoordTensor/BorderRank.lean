@@ -11,21 +11,24 @@ import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate decompositions and border rank
 
-An approximate decomposition of a coordinate tensor `t` replaces the factor matrices of a
-decomposition by matrices with entries in the polynomial ring `F[X]`, the variable `X` playing the
-role of a small parameter `ε`. It has degree `h` and `r` terms when the sum of the `r` products of
-the columns, `∑ i, ∏ p, A p (x p) i`, is `Xʰ t x` up to higher powers of `X` at every index `x`:
-its coefficient at `Xʰ` is `t x` and its coefficients at the lower powers vanish. The border rank
-of `t` is the least number of terms of an approximate decomposition of some degree. This is the
-polynomial definition of Bini, Capovani, Lotti and Romani, valid over every commutative semiring,
-so over every field whatever its characteristic or size; the definition by Zariski closure is not
-used.
+An approximate decomposition of a coordinate tensor $`t` replaces the factor matrices of a
+decomposition by matrices with entries in the polynomial ring $`F[X]`, the variable $`X` playing the
+role of a small parameter $`\varepsilon`. It has degree $`h` and $`r` terms when the sum of the $`r`
+products of the columns, $`\sum_{i} \prod_{p} A(p, x(p), i)`, is $`X^h t x` up to higher powers of
+$`X` at every index $`x`: its coefficient at $`X^h` is $`t(x)` and its coefficients at the lower
+powers vanish. The border rank of $`t` is the least number of terms of an approximate decomposition
+of some degree. This is the polynomial definition of Bini, Capovani, Lotti and Romani, valid over
+every commutative semiring, so over every field whatever its characteristic or size; the definition
+by Zariski closure is not used.
 
-Approximate decompositions behave like decompositions. One of degree `0` is the same thing as a
+Approximate decompositions behave like decompositions. One of degree $`0` is the same thing as a
 decomposition, by the constant coefficients. Restriction keeps the degree and the number of terms.
 For the direct sum the numbers of terms add, and for the Kronecker product the degrees add and the
 numbers of terms multiply. With at least one party, the degree and the number of terms may be
@@ -33,66 +36,68 @@ raised. Consequently the border rank is at most the tensor rank and is monotone 
 and, with at least one party, it is subadditive and submultiplicative.
 
 Conversely, an approximate decomposition bounds the tensor rank, by interpolation: the coefficient
-at `X ^ h` of a product of one polynomial for each of `n` parties is a sum of products of their
-coefficients, one for each way of writing `h` as a sum of `n` degrees, and there are
-`Nat.multichoose n h` of these. So an approximate decomposition of degree `h` with `r` terms gives
-a decomposition with `Nat.multichoose n h * r` terms, and for three parties the tensor rank is at
-most `C(h + 2, 2) r`. Only the coefficients up to `X ^ h` enter, so no evaluation point is needed
-and the bound holds over every commutative semiring.
+at $`X^h` of a product of one polynomial for each of $`n` parties is a sum of products of their
+coefficients, one for each way of writing $`h` as a sum of $`n` degrees, and there are
+{forward_lean}`Nat.multichoose n h` of these. So an approximate decomposition of degree $`h` with
+$`r` terms gives a decomposition with {forward_lean}`Nat.multichoose n h * r` terms, and for three
+parties the tensor rank is at most $`\binom{h + 2}{2} r`. Only the coefficients up to $`X^h` enter,
+so no evaluation point is needed and the bound holds over every commutative semiring.
 
 A flattening groups the parties into two sets to read the tensor as a matrix. With at least
 one party, every square submatrix larger than the border rank has equal sums of even and odd
-permutation terms. Factoring out the common power of `X` from the polynomial entries lets us
+permutation terms. Factoring out the common power of $`X` from the polynomial entries lets us
 compare the two sums at constant degree over any commutative semiring.
 
 With no party a tensor is a scalar, and subadditivity and submultiplicativity need a party: over
-`ℚ` the scalar `1/2` has no approximate decomposition, so its border rank is the junk value `0`,
-while `1/2 + 1/2 = 1` has border rank `1`.
+$`\mathbb{Q}` the scalar $`1/2` has no approximate decomposition, so its border rank is the junk
+value $`0`, while $`1/2 + 1/2 = 1` has border rank $`1`.
 
 ## Main definitions
 
-* `TauCeti.CoordTensor.HasBorderDecomposition`: `t.HasBorderDecomposition h r` says that `t` has
-  an approximate decomposition of degree `h` with `r` terms.
-* `TauCeti.CoordTensor.borderRank`: the border rank.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition`:
+  {forward}`TauCeti.CoordTensor.HasBorderDecomposition` of $`t`, $`h` and $`r` says that $`t` has an
+  approximate decomposition of degree $`h` with $`r` terms.
+* {forward}`TauCeti.CoordTensor.borderRank`: the border rank.
 
 ## Main results
 
-* `TauCeti.CoordTensor.hasBorderDecomposition_zero_iff`: an approximate decomposition of degree
-  `0` is a decomposition.
-* `TauCeti.CoordTensor.HasBorderDecomposition.mono_degree`,
-  `TauCeti.CoordTensor.HasBorderDecomposition.mono_terms`: with at least one party, the degree and
-  the number of terms may be raised.
-* `TauCeti.CoordTensor.HasBorderDecomposition.of_restrictLE`: restriction keeps the degree and the
-  number of terms.
-* `TauCeti.CoordTensor.HasBorderDecomposition.add`,
-  `TauCeti.CoordTensor.HasBorderDecomposition.add_max`,
-  `TauCeti.CoordTensor.HasBorderDecomposition.mul`: approximate decompositions of the direct sum
-  and of the Kronecker product.
-* `TauCeti.CoordTensor.HasBorderDecomposition.borderRank_le`,
-  `TauCeti.CoordTensor.borderRank_le_iff`: an approximate decomposition with `r` terms bounds the
-  border rank by `r`, and with at least one party `borderRank t ≤ r` exactly when `t` has one of
-  some degree.
-* `TauCeti.CoordTensor.borderRank_le_tensorRank`,
-  `TauCeti.CoordTensor.borderRank_le_of_restrictLE`, `TauCeti.CoordTensor.borderRank_add_le`,
-  `TauCeti.CoordTensor.borderRank_mul_le`: the border rank is at most the tensor rank, monotone
-  under restriction, and, with at least one party, subadditive and submultiplicative.
-* `TauCeti.CoordTensor.HasBorderDecomposition.hasDecomposition_multichoose_mul`,
-  `TauCeti.CoordTensor.HasBorderDecomposition.tensorRank_le_multichoose_mul`: an approximate
-  decomposition of degree `h` with `r` terms gives a decomposition with
-  `Nat.multichoose n h * r` terms, `n` the number of parties.
-* `TauCeti.CoordTensor.HasBorderDecomposition.tensorRank_le_choose_mul`: for three parties, the
-  tensor rank is at most `C(h + 2, 2) r`.
-* `TauCeti.CoordTensor.card_le_borderRank_of_detp_ne`: with at least one party, a square
+* {forward}`TauCeti.CoordTensor.hasBorderDecomposition_zero_iff`: an approximate decomposition of
+  degree $`0` is a decomposition.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.mono_degree`,
+  {forward}`TauCeti.CoordTensor.HasBorderDecomposition.mono_terms`: with at least one party, the
+  degree and the number of terms may be raised.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.of_restrictLE`: restriction keeps the degree
+  and the number of terms.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.add`,
+  {forward}`TauCeti.CoordTensor.HasBorderDecomposition.add_max`,
+  {forward}`TauCeti.CoordTensor.HasBorderDecomposition.mul`: approximate decompositions of the
+  direct sum and of the Kronecker product.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.borderRank_le`,
+  {forward}`TauCeti.CoordTensor.borderRank_le_iff`: an approximate decomposition with $`r` terms
+  bounds the border rank by $`r`, and with at least one party $`\operatorname{borderRank}(t) \le r`
+  exactly when $`t` has one of some degree.
+* {forward}`TauCeti.CoordTensor.borderRank_le_tensorRank`,
+  {forward}`TauCeti.CoordTensor.borderRank_le_of_restrictLE`,
+  {forward}`TauCeti.CoordTensor.borderRank_add_le`,
+  {forward}`TauCeti.CoordTensor.borderRank_mul_le`: the border rank is at most the tensor rank,
+  monotone under restriction, and, with at least one party, subadditive and submultiplicative.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.hasDecomposition_multichoose_mul`,
+  {forward}`TauCeti.CoordTensor.HasBorderDecomposition.tensorRank_le_multichoose_mul`: an
+  approximate decomposition of degree $`h` with $`r` terms gives a decomposition with
+  {forward_lean}`Nat.multichoose n h * r` terms, $`n` the number of parties.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.tensorRank_le_choose_mul`: for three parties,
+  the tensor rank is at most $`\binom{h + 2}{2} r`.
+* {forward}`TauCeti.CoordTensor.card_le_borderRank_of_detp_ne`: with at least one party, a square
   submatrix of a flattening with unequal even and odd permutation sums has size at most
   the border rank.
-* `TauCeti.CoordTensor.card_le_borderRank_of_det_ne_zero`: over a commutative ring with at
+* {forward}`TauCeti.CoordTensor.card_le_borderRank_of_det_ne_zero`: over a commutative ring with at
   least one party, the size of any nonzero flattening minor bounds the border rank from below.
 
 ## References
 
 * D. Bini, M. Capovani, F. Romani and G. Lotti, *O(n^2.7799) complexity for n × n approximate
   matrix multiplication*, Inform. Process. Lett. 8 (1979), 234–235.
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys 5 (2013),
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys 5 (2013),
   Definition 6.1, Remark 6.2, Theorem 6.3 and Lemma 6.4.
   See also Lemma 7.1(2) for the independent slices argument over a field.
 -/
@@ -107,15 +112,16 @@ namespace CoordTensor
 
 variable {F ι : Type*} [CommSemiring F] [Fintype ι]
 
-/-- `t.HasBorderDecomposition h r`: `t` has an approximate decomposition of degree `h` with `r`
-terms, that is, there are factor matrices `A p` with entries in `F[X]` and `r` columns such that,
-for every index `x`, the polynomial `∑ i, ∏ p, A p (x p) i` has coefficient `t x` at `X ^ h` and
-coefficient `0` at every lower power of `X`. -/
+/-- {lean}`t.HasBorderDecomposition h r`: {lean}`t` has an approximate decomposition of degree
+{lean}`h` with {lean}`r` terms, that is, there are factor matrices $`A(p)` with entries in $`F[X]`
+and {lean}`r` columns such that, for every index $`x`, the polynomial
+$`\sum_{i} \prod_{p} A(p, x(p), i)` has coefficient $`t(x)` at $`X^h` and coefficient $`0` at every
+lower power of {name}`X`. -/
 def HasBorderDecomposition (t : CoordTensor F ι) (h r : ℕ) : Prop :=
   ∃ A : ∀ p, Matrix (Fin (t.dim p)) (Fin r) F[X], ∀ x,
     (∑ i, ∏ p, A p (x p) i).coeff h = t.coeff x ∧ ∀ j < h, (∑ i, ∏ p, A p (x p) i).coeff j = 0
 
-/-- Having an approximate decomposition of degree `h` with `r` terms, unfolded. -/
+/-- Having an approximate decomposition of degree {lean}`h` with {lean}`r` terms, unfolded. -/
 theorem hasBorderDecomposition_iff {t : CoordTensor F ι} {h r : ℕ} :
     t.HasBorderDecomposition h r ↔
       ∃ A : ∀ p, Matrix (Fin (t.dim p)) (Fin r) F[X], ∀ x,
@@ -123,8 +129,8 @@ theorem hasBorderDecomposition_iff {t : CoordTensor F ι} {h r : ℕ} :
           ∀ j < h, (∑ i, ∏ p, A p (x p) i).coeff j = 0 :=
   Iff.rfl
 
-/-- An approximate decomposition whose terms are indexed by a finite type `κ` is one with
-`Fintype.card κ` terms. -/
+/-- An approximate decomposition whose terms are indexed by a finite type {lean}`κ` is one with
+{lean}`Fintype.card κ` terms. -/
 theorem hasBorderDecomposition_card {κ : Type*} [Fintype κ] {t : CoordTensor F ι} {h : ℕ}
     (A : ∀ p, Matrix (Fin (t.dim p)) κ F[X])
     (hA : ∀ x, (∑ i, ∏ p, A p (x p) i).coeff h = t.coeff x ∧
@@ -134,8 +140,8 @@ theorem hasBorderDecomposition_card {κ : Type*} [Fintype κ] {t : CoordTensor F
   rw [Equiv.sum_comp (Fintype.equivFin κ).symm fun i => ∏ p, A p (x p) i]
   exact hA x
 
-/-- An approximate decomposition of degree `0` with `r` terms is the same thing as a
-decomposition with `r` terms. -/
+/-- An approximate decomposition of degree $`0` with {lean}`r` terms is the same thing as a
+decomposition with {lean}`r` terms. -/
 @[simp]
 theorem hasBorderDecomposition_zero_iff {t : CoordTensor F ι} {r : ℕ} :
     t.HasBorderDecomposition 0 r ↔ t.HasDecomposition r := by
@@ -152,8 +158,8 @@ theorem hasBorderDecomposition_zero_iff {t : CoordTensor F ι} {r : ℕ} :
     rw [hA]
     simp only [← map_prod, ← map_sum, coeff_C_zero]
 
-/-- With at least one party, an approximate decomposition of degree `h` is also one of every
-degree `h' ≥ h`, with the same number of terms. -/
+/-- With at least one party, an approximate decomposition of degree {lean}`h` is also one of every
+degree $`h' \ge h`, with the same number of terms. -/
 theorem HasBorderDecomposition.mono_degree [Nonempty ι] {t : CoordTensor F ι} {h h' r : ℕ}
     (ht : t.HasBorderDecomposition h r) (hh : h ≤ h') : t.HasBorderDecomposition h' r := by
   classical
@@ -171,8 +177,8 @@ theorem HasBorderDecomposition.mono_degree [Nonempty ι] {t : CoordTensor F ι} 
   · exact (hA x).2 _ (by omega)
   · rfl
 
-/-- With at least one party, an approximate decomposition with `r` terms is also one with every
-`r' ≥ r` terms, of the same degree. -/
+/-- With at least one party, an approximate decomposition with {lean}`r` terms is also one with
+every $`r' \ge r` terms, of the same degree. -/
 theorem HasBorderDecomposition.mono_terms [Nonempty ι] {t : CoordTensor F ι} {h r r' : ℕ}
     (ht : t.HasBorderDecomposition h r) (hr : r ≤ r') : t.HasBorderDecomposition h r' := by
   obtain ⟨A, hA⟩ := ht
@@ -182,8 +188,9 @@ theorem HasBorderDecomposition.mono_terms [Nonempty ι] {t : CoordTensor F ι} {
   rw [Fin.sum_prod_append_zero fun p => A p (x p)]
   exact hA x
 
-/-- Restriction keeps approximate decompositions: if `s` is a restriction of `t`, an approximate
-decomposition of `t` gives one of `s` of the same degree and with the same number of terms. -/
+/-- Restriction keeps approximate decompositions: if {lean}`s` is a restriction of {lean}`t`, an
+approximate decomposition of {lean}`t` gives one of {lean}`s` of the same degree and with the same
+number of terms. -/
 theorem HasBorderDecomposition.of_restrictLE [DecidableEq ι] {s t : CoordTensor F ι} {h r : ℕ}
     (hst : s.restrictLE t) (ht : t.HasBorderDecomposition h r) : s.HasBorderDecomposition h r := by
   obtain ⟨B, hB⟩ := restrictLE_iff.1 hst
@@ -200,8 +207,9 @@ theorem HasBorderDecomposition.of_restrictLE [DecidableEq ι] {s t : CoordTensor
   · simp only [(hA _).1, hB, mulVec, dotProduct, kroneckerPi_apply]
   · simp only [(hA _).2 j hj, mul_zero, Finset.sum_const_zero]
 
-/-- Approximate decompositions of `s` and `t` of the same degree `h`, with `r` and `r'` terms,
-give one of the direct sum `s + t` of degree `h` with `r + r'` terms. -/
+/-- Approximate decompositions of {lean}`s` and {lean}`t` of the same degree {lean}`h`, with
+{lean}`r` and {lean}`r'` terms, give one of the direct sum $`s + t` of degree {lean}`h` with
+$`r + r'` terms. -/
 theorem HasBorderDecomposition.add {s t : CoordTensor F ι} {h r r' : ℕ}
     (hs : s.HasBorderDecomposition h r) (ht : t.HasBorderDecomposition h r') :
     (s + t).HasBorderDecomposition h (r + r') := by
@@ -247,8 +255,9 @@ theorem HasBorderDecomposition.add {s t : CoordTensor F ι} {h r r' : ℕ}
   · rw [hpoly, Polynomial.coeff_add]
     split_ifs <;> simp only [(hA _).2 j hj, (hA' _).2 j hj, Polynomial.coeff_zero, add_zero]
 
-/-- Approximate decompositions of `s` (degree `h`, `r` terms) and of `t` (degree `h'`, `r'` terms)
-give one of the Kronecker product `s * t` of degree `h + h'` with `r * r'` terms. -/
+/-- Approximate decompositions of {lean}`s` (degree {lean}`h`, {lean}`r` terms) and of {lean}`t`
+(degree {lean}`h'`, {lean}`r'` terms) give one of the Kronecker product $`s \cdot t` of degree
+$`h + h'` with $`r \cdot r'` terms. -/
 theorem HasBorderDecomposition.mul {s t : CoordTensor F ι} {h h' r r' : ℕ}
     (hs : s.HasBorderDecomposition h r) (ht : t.HasBorderDecomposition h' r') :
     (s * t).HasBorderDecomposition (h + h') (r * r') := by
@@ -273,39 +282,39 @@ theorem HasBorderDecomposition.mul {s t : CoordTensor F ι} {h h' r r' : ℕ}
   simp only [hq, hq', coeff_X_pow_mul', le_refl, ite_true, Nat.sub_self] at h₁ h₂ ⊢
   exact ⟨by rw [mul_coeff_zero, h₁, h₂, CoordTensor.coeff_mul], fun j hj => ite_eq_right (by omega)⟩
 
-/-- With at least one party, approximate decompositions of `s` (degree `h`, `r` terms) and of `t`
-(degree `h'`, `r'` terms) give one of the direct sum `s + t` of degree `max h h'` with `r + r'`
-terms. -/
+/-- With at least one party, approximate decompositions of {lean}`s` (degree {lean}`h`, {lean}`r`
+terms) and of {lean}`t` (degree {lean}`h'`, {lean}`r'` terms) give one of the direct sum $`s + t` of
+degree {lean}`max h h'` with $`r + r'` terms. -/
 theorem HasBorderDecomposition.add_max [Nonempty ι] {s t : CoordTensor F ι} {h h' r r' : ℕ}
     (hs : s.HasBorderDecomposition h r) (ht : t.HasBorderDecomposition h' r') :
     (s + t).HasBorderDecomposition (max h h') (r + r') :=
   (hs.mono_degree (le_max_left h h')).add (ht.mono_degree (le_max_right h h'))
 
-/-- The border rank: the least `r` for which `t` has an approximate decomposition with `r` terms
-of some degree. With no party a tensor is a scalar, and the border rank of a scalar with no
-approximate decomposition is the junk value `0`. -/
+/-- The border rank: the least $`r` for which {lean}`t` has an approximate decomposition with $`r`
+terms of some degree. With no party a tensor is a scalar, and the border rank of a scalar with no
+approximate decomposition is the junk value $`0`. -/
 noncomputable def borderRank (t : CoordTensor F ι) : ℕ :=
   sInf {r | ∃ h, t.HasBorderDecomposition h r}
 
-/-- The border rank is the least `r` for which `t` has an approximate decomposition with `r` terms
-of some degree. -/
+/-- The border rank is the least $`r` for which {lean}`t` has an approximate decomposition with $`r`
+terms of some degree. -/
 theorem borderRank_def (t : CoordTensor F ι) :
     t.borderRank = sInf {r | ∃ h, t.HasBorderDecomposition h r} := by
   rw [borderRank]
 
-/-- An approximate decomposition with `r` terms bounds the border rank by `r`. -/
+/-- An approximate decomposition with {lean}`r` terms bounds the border rank by {lean}`r`. -/
 theorem HasBorderDecomposition.borderRank_le {t : CoordTensor F ι} {h r : ℕ}
     (ht : t.HasBorderDecomposition h r) : t.borderRank ≤ r :=
   Nat.sInf_le ⟨h, ht⟩
 
 /-- With at least one party, a decomposition with as many terms as the tensor rank exists, and it
-is an approximate decomposition of degree `0`. -/
+is an approximate decomposition of degree $`0`. -/
 private theorem hasBorderDecomposition_zero_tensorRank [Nonempty ι] (t : CoordTensor F ι) :
     t.HasBorderDecomposition 0 t.tensorRank :=
   hasBorderDecomposition_zero_iff.2 (tensorRank_le_iff.1 le_rfl)
 
-/-- With at least one party, `borderRank t ≤ r` exactly when `t` has an approximate decomposition
-with `r` terms of some degree. -/
+/-- With at least one party, {lean}`borderRank t ≤ r` exactly when {lean}`t` has an approximate
+decomposition with {lean}`r` terms of some degree. -/
 theorem borderRank_le_iff [Nonempty ι] {t : CoordTensor F ι} {r : ℕ} :
     t.borderRank ≤ r ↔ ∃ h, t.HasBorderDecomposition h r := by
   refine ⟨fun hr => ?_, fun ⟨_, ht⟩ => ht.borderRank_le⟩
@@ -316,7 +325,8 @@ theorem borderRank_le_iff [Nonempty ι] {t : CoordTensor F ι} {r : ℕ} :
   exact ⟨h, ht.mono_terms hr⟩
 
 /-- A tensor with an approximate decomposition has a decomposition. With no party, an approximate
-decomposition with `r` terms says that the scalar is `r` (degree `0`) or `0` (positive degree). -/
+decomposition with {lean}`r` terms says that the scalar is {lean}`r` (degree $`0`) or $`0` (positive
+degree). -/
 private theorem exists_hasDecomposition_of_hasBorderDecomposition {t : CoordTensor F ι} {h r : ℕ}
     (ht : t.HasBorderDecomposition h r) : ∃ r', t.HasDecomposition r' := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -363,8 +373,8 @@ theorem borderRank_mul_le [Nonempty ι] (s t : CoordTensor F ι) :
   obtain ⟨h', ht⟩ := borderRank_le_iff.1 (le_refl t.borderRank)
   exact (hs.mul ht).borderRank_le
 
-/-- An approximate decomposition of degree `h` with `r` terms gives a decomposition with
-`Nat.multichoose n h * r` terms, where `n` is the number of parties. -/
+/-- An approximate decomposition of degree {lean}`h` with {lean}`r` terms gives a decomposition with
+{forward_lean}`Nat.multichoose n h * r` terms, where $`n` is the number of parties. -/
 theorem HasBorderDecomposition.hasDecomposition_multichoose_mul {t : CoordTensor F ι} {h r : ℕ}
     (ht : t.HasBorderDecomposition h r) :
     t.HasDecomposition ((Fintype.card ι).multichoose h * r) := by
@@ -380,25 +390,25 @@ theorem HasBorderDecomposition.hasDecomposition_multichoose_mul {t : CoordTensor
     rw [coeff_prod]
     exact (Finset.sum_coe_sort _ fun l : ι →₀ ℕ => ∏ p, (A p (x p) i).coeff (l p)).symm
 
-/-- An approximate decomposition of degree `h` with `r` terms bounds the tensor rank by
-`Nat.multichoose n h * r`, where `n` is the number of parties. -/
+/-- An approximate decomposition of degree {lean}`h` with {lean}`r` terms bounds the tensor rank by
+{forward_lean}`Nat.multichoose n h * r`, where $`n` is the number of parties. -/
 theorem HasBorderDecomposition.tensorRank_le_multichoose_mul {t : CoordTensor F ι} {h r : ℕ}
     (ht : t.HasBorderDecomposition h r) :
     t.tensorRank ≤ (Fintype.card ι).multichoose h * r := by
   rw [tensorRank_def]
   exact Nat.sInf_le ht.hasDecomposition_multichoose_mul
 
-/-- For three parties, an approximate decomposition of degree `h` with `r` terms bounds the tensor
-rank by `C(h + 2, 2) r` (Bläser, Lemma 6.4). -/
+/-- For three parties, an approximate decomposition of degree {lean}`h` with {lean}`r` terms bounds
+the tensor rank by $`\binom{h + 2}{2} r` (Bläser, Lemma 6.4). -/
 theorem HasBorderDecomposition.tensorRank_le_choose_mul (hι : Fintype.card ι = 3)
     {t : CoordTensor F ι} {h r : ℕ} (ht : t.HasBorderDecomposition h r) :
     t.tensorRank ≤ (h + 2).choose 2 * r := by
   have := ht.tensorRank_le_multichoose_mul
   rwa [hι, Nat.multichoose_eq, show 3 + h - 1 = h + 2 by omega, Nat.choose_symm_add] at this
 
-/-- With at least one party, if the permutation sums for signs `a` and `b` differ in a square
-submatrix of a flattening, its size bounds the border rank from below. The tuples `x i`
-select the rows on parties satisfying `s` and the columns on the remaining parties. -/
+/-- With at least one party, if the permutation sums for signs {lean}`a` and {lean}`b` differ in a
+square submatrix of a flattening, its size bounds the border rank from below. The tuples $`x(i)`
+select the rows on parties satisfying {lean}`s` and the columns on the remaining parties. -/
 theorem card_le_borderRank_of_detp_ne {κ : Type*} [Nonempty ι] [Fintype κ] [DecidableEq κ]
     (t : CoordTensor F ι) (s : ι → Prop) [DecidablePred s] (x : κ → ∀ p, Fin (t.dim p))
     {a b : ℤˣ} (hd : (Matrix.of fun i j => t.coeff fun p => if s p then x i p else x j p).detp a ≠
@@ -433,7 +443,8 @@ theorem card_le_borderRank_of_detp_ne {κ : Type*} [Nonempty ι] [Fintype κ] [D
   rw [← hC, detp_map, detp_map, (isRegular_X_pow _).left he]
 
 /-- With at least one party, a nonzero minor of any flattening gives a lower bound on border rank.
-The tuples `x i` select rows on parties satisfying `s` and columns on the remaining parties. -/
+The tuples $`x(i)` select rows on parties satisfying {lean}`s` and columns on the remaining parties.
+-/
 theorem card_le_borderRank_of_det_ne_zero {R κ : Type*} [CommRing R] [Nonempty ι]
     [Fintype κ] [DecidableEq κ] (t : CoordTensor R ι) (s : ι → Prop) [DecidablePred s]
     (x : κ → ∀ p, Fin (t.dim p))

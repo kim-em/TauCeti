@@ -9,42 +9,59 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.LinearAlgebra.End.Basic
 public import TauCeti.LinearAlgebra.End.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms preserving a submodule over a base ring
 
-For a scalar tower `R → S → M` and an `R`-submodule `p : Submodule R M`, the `S`-linear
-endomorphisms of `M` mapping `p` into itself form an `R`-subalgebra
-`Submodule.endPreserving S p : Subalgebra R (Module.End S M)`. Restricting scalars to `R` and
-applying `AlgHom.restrictEnd` yields the canonical restriction homomorphism
-`Submodule.endPreservingRestrictHom S p : p.endPreserving S →ₐ[R] Module.End R p`.
+For a scalar tower $`R \to S \to M` and an $`R`-submodule $`p`, the $`S`-linear endomorphisms of
+$`M` mapping $`p` into itself form an $`R`-subalgebra {forward}`Submodule.endPreserving` applied to
+$`S` and $`p`, a {name}`Subalgebra` over $`R` of {name}`Module.End` $`S` $`M`. Restricting scalars
+to $`R` and applying {name}`AlgHom.restrictEnd` yields the canonical restriction homomorphism
+{forward}`Submodule.endPreservingRestrictHom` applied to $`S` and $`p`, an $`R`-algebra homomorphism
+from {forward}`Submodule.endPreserving` $`S` $`p` to {name}`Module.End` $`R` $`p`.
 
-Pulling `p.endPreserving S` back along an `R`-algebra action `φ : A →ₐ[R] Module.End S M` gives
-`(p.endPreserving S).comap φ`, the subalgebra of elements preserving `p` (such as an integral Hecke
-algebra acting on modular forms), with induced restriction homomorphism
-`AlgHom.restrictEndComap φ p : (p.endPreserving S).comap φ →ₐ[R] Module.End R p`.
+Pulling {forward}`Submodule.endPreserving` applied to $`S` and $`p` back along an $`R`-algebra
+action $`\varphi`, an $`R`-algebra homomorphism from $`A` to {name}`Module.End` $`S` $`M` gives
+the {name}`Subalgebra.comap` of {forward}`Submodule.endPreserving` $`S` $`p` along $`\varphi`, the
+subalgebra of elements preserving $`p` (such as an integral Hecke algebra acting on modular forms),
+with induced restriction homomorphism {forward}`AlgHom.restrictEndComap` applied to $`\varphi` and
+$`p`, an $`R`-algebra homomorphism from that subalgebra to {name}`Module.End` $`R` $`p`.
 
 ## Main definitions and results
 
-* `Submodule.endPreserving`, `Submodule.mem_endPreserving`, `Submodule.aeval_mem_endPreserving`,
-  `Submodule.iInf_endPreserving_le`: the `R`-subalgebra of `S`-linear endomorphisms preserving `p`,
-  its stability under `R`-polynomial evaluation, and its infimum monotonicity.
-* `Submodule.endPreservingRestrictHom`, `Submodule.coe_endPreservingRestrictHom_apply`:
-  restriction from `p.endPreserving S` to `Module.End R p`.
-* `AlgHom.restrictEndComap`, `AlgHom.coe_restrictEndComap_apply`: restriction of
-  `φ : A →ₐ[R] Module.End S M` on `(p.endPreserving S).comap φ` to `Module.End R p`.
-* `Subalgebra.restrictEndPreserving`, `Subalgebra.mem_restrictEndPreserving`: `R`-subalgebra of
-  `Λ`-preserving `S`-linear endomorphisms of a submodule `M` that agree on `M` with some element
-  of `A : Subalgebra R (Module.End S V)`.
+* {forward}`Submodule.endPreserving`, {forward}`Submodule.mem_endPreserving`,
+  {forward}`Submodule.aeval_mem_endPreserving`, {forward}`Submodule.iInf_endPreserving_le`: the
+  $`R`-subalgebra of $`S`-linear endomorphisms preserving $`p`, its stability under $`R`-polynomial
+  evaluation, and its infimum monotonicity.
+* {forward}`Submodule.endPreservingRestrictHom`,
+  {forward}`Submodule.coe_endPreservingRestrictHom_apply`: restriction from
+  {forward}`Submodule.endPreserving` $`S` $`p` to {name}`Module.End` $`R` $`p`.
+* {forward}`AlgHom.restrictEndComap`, {forward}`AlgHom.coe_restrictEndComap_apply`: restriction of
+  $`\varphi`, an $`R`-algebra homomorphism from $`A` to {name}`Module.End` $`S` $`M` on the
+  {name}`Subalgebra.comap` of {forward}`Submodule.endPreserving` $`S` $`p` along $`\varphi` to
+  {name}`Module.End` $`R` $`p`.
+* {forward}`Subalgebra.restrictEndPreserving`, {forward}`Subalgebra.mem_restrictEndPreserving`:
+  $`R`-subalgebra of $`\Lambda`-preserving $`S`-linear endomorphisms of a submodule $`M` that agree
+  on $`M` with some element of an $`R`-subalgebra $`A` of {name}`Module.End` $`S` $`V`.
 
 ## Attribution
 
-Adapted and generalized from `New.Patching.endPreserving` in `src/Lib/GaloisRep/Main/AllRanks.lean`
-and `New.Patching.BaseLevel.integralEnd`, `New.Patching.BaseLevel.heckeAlgebra`,
-`New.Patching.BaseLevel.heckeAction`, and `New.Patching.BaseLevel.localOperators` in
-`src/Lib/GaloisRep/TaylorWiles.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(commits `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe` and `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's New.Patching.endPreserving in
+[src/Lib/GaloisRep/Main/AllRanks.lean][AllRanks] and the source's
+New.Patching.BaseLevel.integralEnd, the source's New.Patching.BaseLevel.heckeAlgebra, the source's
+New.Patching.BaseLevel.heckeAction, and the source's New.Patching.BaseLevel.localOperators in
+[src/Lib/GaloisRep/TaylorWiles.lean][TaylorWiles] of [grh-lean](https://github.com/lsernau/grh-lean)
+(commits
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe)
+and [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[AllRanks]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean
+[TaylorWiles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/TaylorWiles.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,7 +71,8 @@ namespace Submodule
 variable {R M : Type*} [CommSemiring R] (S : Type*) [Semiring S] [AddCommMonoid M]
   [Module S M] [Module R M] [SMul R S] [SMulCommClass S R M] [IsScalarTower R S M]
 
-/-- The `R`-subalgebra of `S`-linear endomorphisms of `M` that preserve the `R`-submodule `p`. -/
+/-- The {lean}`R`-subalgebra of {lean}`S`-linear endomorphisms of {lean}`M` that preserve the
+{lean}`R`-submodule {lean}`p`. -/
 def endPreserving (p : Submodule R M) : Subalgebra R (Module.End S M) where
   carrier := {f : Module.End S M | ∀ x ∈ p, f x ∈ p}
   mul_mem' hf hg x hx := hf _ (hg x hx)
@@ -68,8 +86,8 @@ theorem mem_endPreserving {p : Submodule R M} {f : Module.End S M} :
     f ∈ p.endPreserving S ↔ ∀ x ∈ p, f x ∈ p :=
   Iff.rfl
 
-/-- If an `S`-linear endomorphism `f` preserves an `R`-submodule `p`, then so does any
-`R`-polynomial `Polynomial.aeval f P` in `f`. -/
+/-- If an {lean}`S`-linear endomorphism {lean}`f` preserves an {lean}`R`-submodule {lean}`p`, then
+so does any {lean}`R`-polynomial {lean}`Polynomial.aeval f P` in {lean}`f`. -/
 theorem aeval_mem_endPreserving {p : Submodule R M} {f : Module.End S M}
     (hf : f ∈ p.endPreserving S) (P : Polynomial R) :
     Polynomial.aeval f P ∈ p.endPreserving S := by
@@ -82,8 +100,8 @@ theorem iInf_endPreserving_le {ι : Type*} (p : ι → Submodule R M) :
   fun _ hf x hx ↦ (mem_iInf _).mpr fun i ↦
     iInf_le (fun j ↦ (p j).endPreserving S) i hf x ((mem_iInf _).mp hx i)
 
-/-- Restriction of each `p`-preserving `S`-linear endomorphism to an `R`-linear endomorphism
-of `p`. -/
+/-- Restriction of each {lean}`p`-preserving {lean}`S`-linear endomorphism to an {lean}`R`-linear
+endomorphism of {lean}`p`. -/
 def endPreservingRestrictHom (p : Submodule R M) : p.endPreserving S →ₐ[R] Module.End R p :=
   AlgHom.restrictEnd
     { (Module.End.restrictScalarsRingHom R S M).comp (p.endPreserving S).val.toRingHom with
@@ -105,7 +123,8 @@ variable {R S A M : Type*} [CommSemiring R] [Semiring S] [Semiring A] [Algebra R
   [AddCommMonoid M] [Module S M] [Module R M] [SMul R S] [SMulCommClass S R M]
   [IsScalarTower R S M]
 
-/-- Restriction of `φ : A →ₐ[R] Module.End S M` on `(p.endPreserving S).comap φ` to `p`. -/
+/-- Restriction of {lean}`φ : A →ₐ[R] Module.End S M` on {lean}`(p.endPreserving S).comap φ` to
+{lean}`p`. -/
 def restrictEndComap (φ : A →ₐ[R] Module.End S M) (p : Submodule R M) :
     (p.endPreserving S).comap φ →ₐ[R] Module.End R p :=
   (Submodule.endPreservingRestrictHom S p).comp
@@ -129,8 +148,8 @@ section RestrictEndPreserving
 variable {R S V : Type*} [CommSemiring R] [Semiring S] [AddCommMonoid V]
   [Module S V] [Module R V] [SMul R S] [SMulCommClass S R V] [IsScalarTower R S V]
 
-/-- The `R`-subalgebra of `Λ`-preserving `S`-linear endomorphisms of `M` that agree on `M` with
-some operator in `A`. -/
+/-- The {lean}`R`-subalgebra of {lean}`Λ`-preserving {lean}`S`-linear endomorphisms of {lean}`M`
+that agree on {lean}`M` with some operator in {lean}`A`. -/
 def restrictEndPreserving (A : Subalgebra R (Module.End S V)) (M : Submodule S V)
     (Λ : Submodule R V) :
     Subalgebra R ((Λ.comap (M.subtype.restrictScalars R)).endPreserving S) where

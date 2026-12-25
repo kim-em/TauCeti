@@ -19,42 +19,57 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 import TauCeti.LinearAlgebra.Matrix.Transvection.Invariant
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one coinvariants of unipotent endomorphisms
 
-`HasRankOneCoinvariants` means that the quotient by the image of the endomorphism minus
-the identity is linearly equivalent to the coefficient ring. `hasRankOneCoinvariants_congr_iff`
-shows that this property is invariant under an intertwining linear equivalence.
-On a free rank-two module,
-`hasRankOneCoinvariants_of_sq_eq_zero_of_isUnimodular` gives rank-one coinvariants when
-`u - 1` is square-zero and its image contains a unimodular vector. Over a local ring,
-`hasRankOneCoinvariants_of_primitive_unipotent` expresses primitivity as the image not being
-contained in the maximal ideal times the module. These criteria apply, for example, to the
-coinvariants of a primitive unipotent monodromy operator on a rank-two lattice.
+{forward (full := Module.End.HasRankOneCoinvariants)}`HasRankOneCoinvariants` means that the
+quotient by the image of the endomorphism minus the identity is linearly equivalent to the
+coefficient ring.
+{forward (full := Module.End.hasRankOneCoinvariants_congr_iff)}`hasRankOneCoinvariants_congr_iff`
+shows that this property is invariant under an intertwining linear equivalence. On a free rank-two
+module,
+{forward (full := Module.End.hasRankOneCoinvariants_of_sq_eq_zero_of_isUnimodular)}`hasRankOneCoinvariants_of_sq_eq_zero_of_isUnimodular`
+gives rank-one coinvariants when $`u - 1` is square-zero and its image contains a unimodular vector.
+Over a local ring,
+{forward (full := Module.End.hasRankOneCoinvariants_of_primitive_unipotent)}`hasRankOneCoinvariants_of_primitive_unipotent`
+expresses primitivity as the image not being contained in the maximal ideal times the module. These
+criteria apply, for example, to the coinvariants of a primitive unipotent monodromy operator on a
+rank-two lattice.
 
-In the other direction, `hasRankOneCoinvariants_one_iff` shows that the identity has free
-rank-one coinvariants only on a module that is itself free of rank one
-(`not_hasRankOneCoinvariants_one`), and `HasRankOneCoinvariants.mem_range_of_smul_mem_range`
-shows that free rank-one coinvariants are torsion-free over a ring without zero divisors. Hence
-a transvection `Matrix.transvection i j a`, such as `!![1, a; 0, 1]`, with `a` a nonunit of a
-domain fails the property (`not_hasRankOneCoinvariants_mulVecLin_transvection`): residual
-nontriviality of a unipotent operator, not unipotence alone, is what gives free rank-one
+In the other direction,
+{forward (full := Module.End.hasRankOneCoinvariants_one_iff)}`hasRankOneCoinvariants_one_iff` shows
+that the identity has free rank-one coinvariants only on a module that is itself free of rank one
+({forward (full := Module.End.not_hasRankOneCoinvariants_one)}`not_hasRankOneCoinvariants_one`), and
+{forward (full := Module.End.HasRankOneCoinvariants.mem_range_of_smul_mem_range)}`HasRankOneCoinvariants.mem_range_of_smul_mem_range`
+shows that free rank-one coinvariants are torsion-free over a ring without zero divisors. Hence a
+transvection {name}`Matrix.transvection` $`i`, $`j`, $`a`, such as {forward_lean}`!![1, a; 0, 1]`,
+with $`a` a nonunit of a domain fails the property
+({forward (full := Module.End.not_hasRankOneCoinvariants_mulVecLin_transvection)}`not_hasRankOneCoinvariants_mulVecLin_transvection`):
+residual nontriviality of a unipotent operator, not unipotence alone, is what gives free rank-one
 coinvariants.
 
 In general, the property forces the coinvariants to be torsion-free of rank one
-(`HasRankOneCoinvariants.isTorsionFree`, `HasRankOneCoinvariants.finrank_eq_one`), and over a
-principal ideal domain these two conditions characterise it for finitely generated modules
-(`hasRankOneCoinvariants_iff_isTorsionFree_and_finrank_eq_one`). It is preserved by extension
-of scalars along any commutative algebra (`HasRankOneCoinvariants.baseChange`), for instance a
-finite extension of discrete valuation rings.
+({forward (full := Module.End.HasRankOneCoinvariants.isTorsionFree)}`HasRankOneCoinvariants.isTorsionFree`,
+{forward (full := Module.End.HasRankOneCoinvariants.finrank_eq_one)}`HasRankOneCoinvariants.finrank_eq_one`),
+and over a principal ideal domain these two conditions characterise it for finitely generated
+modules
+({forward (full := Module.End.hasRankOneCoinvariants_iff_isTorsionFree_and_finrank_eq_one)}`hasRankOneCoinvariants_iff_isTorsionFree_and_finrank_eq_one`).
+It is preserved by extension of scalars along any commutative algebra
+({forward (full := Module.End.HasRankOneCoinvariants.baseChange)}`HasRankOneCoinvariants.baseChange`),
+for instance a finite extension of discrete valuation rings.
 
-For the elementary unipotent matrix with entry `a` above the diagonal,
-`hasRankOneCoinvariants_mulVecLin_transvection_iff` shows that the property holds exactly when `a`
-is a unit, while `Matrix.finrank_quotient_range_mulVecLin_transvection_sub_one` shows that the
-coinvariants of a transvection `Matrix.transvection i j a` on `n → O` have rank `card n - 1`
-whenever `a ≠ 0` in a domain, hence rank one on `O²`. So for a nonzero nonunit `a`, such as
-a uniformiser of a discrete valuation ring, rank one alone does not give the property.
+For the elementary unipotent matrix with entry $`a` above the diagonal,
+{forward (full := Module.End.hasRankOneCoinvariants_mulVecLin_transvection_iff)}`hasRankOneCoinvariants_mulVecLin_transvection_iff`
+shows that the property holds exactly when $`a` is a unit, while
+{name}`Matrix.finrank_quotient_range_mulVecLin_transvection_sub_one` shows that the coinvariants of
+a transvection {name}`Matrix.transvection` $`i`, $`j`, $`a` on $`n \to O` have rank
+$`\operatorname{card} n - 1` whenever $`a \ne 0` in a domain, hence rank one on $`O^2`. So for a
+nonzero nonunit $`a`, such as a uniformiser of a discrete valuation ring, rank one alone does not
+give the property.
 -/
 
 public section
@@ -67,13 +82,13 @@ section Ring
 
 variable {O T : Type*} [Ring O] [AddCommGroup T] [Module O T]
 
-/-- An endomorphism `u` has free rank-one coinvariants if the quotient by the range of
-`u - 1` is `O`-linearly equivalent to `O`. -/
+/-- An endomorphism {lean}`u` has free rank-one coinvariants if the quotient by the range of
+$`u - 1` is {lean}`O`-linearly equivalent to {lean}`O`. -/
 def HasRankOneCoinvariants (u : Module.End O T) : Prop :=
   Nonempty ((T ⧸ LinearMap.range (u - 1)) ≃ₗ[O] O)
 
-/-- `HasRankOneCoinvariants` is witnessed by an equivalence from the quotient by the range
-of `u - 1` to the coefficient ring. This is not a simp lemma so that simplification
+/-- {name}`HasRankOneCoinvariants` is witnessed by an equivalence from the quotient by the range
+of $`u - 1` to the coefficient ring. This is not a simp lemma so that simplification
 preserves the named predicate. -/
 theorem hasRankOneCoinvariants_iff {u : Module.End O T} :
     HasRankOneCoinvariants u ↔ Nonempty ((T ⧸ LinearMap.range (u - 1)) ≃ₗ[O] O) :=
@@ -95,7 +110,7 @@ theorem hasRankOneCoinvariants_congr_iff {T₂ : Type*} [AddCommGroup T₂] [Mod
   exact ⟨fun ⟨a⟩ ↦ ⟨q.symm.trans a⟩, fun ⟨a⟩ ↦ ⟨q.trans a⟩⟩
 
 /-- The identity has free rank-one coinvariants exactly when the module itself is free of rank
-one: the range of `1 - 1` is zero, so the coinvariants are the whole module. -/
+one: the range of $`1 - 1` is zero, so the coinvariants are the whole module. -/
 theorem hasRankOneCoinvariants_one_iff :
     HasRankOneCoinvariants (1 : End O T) ↔ Nonempty (T ≃ₗ[O] O) := by
   have h : LinearMap.range ((1 : End O T) - 1) = ⊥ := by
@@ -105,16 +120,16 @@ theorem hasRankOneCoinvariants_one_iff :
     fun ⟨a⟩ ↦ ⟨(Submodule.quotEquivOfEqBot _ h).trans a⟩⟩
 
 /-- The identity of a module whose rank is not one never has free rank-one coinvariants; for
-instance the coinvariants of the identity of `O²` are `O²`. -/
+instance the coinvariants of the identity of $`O^2` are $`O^2`. -/
 theorem not_hasRankOneCoinvariants_one [StrongRankCondition O] (hrank : finrank O T ≠ 1) :
     ¬ HasRankOneCoinvariants (1 : End O T) := by
   rintro h
   obtain ⟨e⟩ := hasRankOneCoinvariants_one_iff.mp h
   exact hrank (e.finrank_eq.trans (finrank_self O))
 
-/-- **Free rank-one coinvariants are torsion-free.** Over a ring without zero divisors, if
-`u` has free rank-one coinvariants and a nonzero multiple `a • x` lies in the range of `u - 1`,
-then so does `x`. -/
+/-- *Free rank-one coinvariants are torsion-free.* Over a ring without zero divisors, if {lean}`u`
+has free rank-one coinvariants and a nonzero multiple $`a \cdot x` lies in the range of $`u - 1`,
+then so does {lean}`x`. -/
 theorem HasRankOneCoinvariants.mem_range_of_smul_mem_range [NoZeroDivisors O]
     {u : End O T} (h : HasRankOneCoinvariants u) {a : O} (ha : a ≠ 0) {x : T}
     (hx : a • x ∈ LinearMap.range (u - 1)) : x ∈ LinearMap.range (u - 1) := by
@@ -152,8 +167,9 @@ theorem hasRankOneCoinvariants_iff_isTorsionFree_and_finrank_eq_one [IsDomain O]
   obtain ⟨e⟩ := nonempty_linearEquiv_of_finrank_eq_one h
   exact ⟨e.symm⟩
 
-/-- Free rank-one coinvariants are preserved by extension of scalars: if `u` has free rank-one
-coinvariants over `O`, then so does its base change to any commutative `O`-algebra `A`. -/
+/-- Free rank-one coinvariants are preserved by extension of scalars: if {lean}`u` has free rank-one
+coinvariants over {lean}`O`, then so does its base change to any commutative {lean}`O`-algebra
+{lean}`A`. -/
 theorem HasRankOneCoinvariants.baseChange {u : End O T} (A : Type*) [CommRing A] [Algebra O A]
     (h : HasRankOneCoinvariants u) : HasRankOneCoinvariants (u.baseChange A) := by
   obtain ⟨e⟩ := h
@@ -163,8 +179,8 @@ theorem HasRankOneCoinvariants.baseChange {u : End O T} (A : Type*) [CommRing A]
     ((u - 1).cokernelBaseChangeEquiv.symm.trans
       ((e.baseChange O A _ _).trans (AlgebraTensorModule.rid O A A)))⟩
 
-/-- An endomorphism `u` of a free rank-two module has free rank-one coinvariants if
-`u - 1` is square-zero and takes some vector `x` to a unimodular vector. -/
+/-- An endomorphism {lean}`u` of a free rank-two module has free rank-one coinvariants if
+$`u - 1` is square-zero and takes some vector {lean}`x` to a unimodular vector. -/
 theorem hasRankOneCoinvariants_of_sq_eq_zero_of_isUnimodular [Free O T]
     {u : End O T} (hrank : finrank O T = 2) (hsq : (u - 1) ^ 2 = 0)
     {x : T} (hx : IsUnimodular O ((u - 1) x)) : HasRankOneCoinvariants u := by
@@ -202,7 +218,7 @@ theorem hasRankOneCoinvariants_of_sq_eq_zero_of_isUnimodular [Free O T]
     ⟨(Submodule.quotEquivOfEq _ _ hker).trans ((b.coord 1).quotKerEquivOfSurjective hsurj)⟩
 
 /-- Over a commutative local ring, a free rank-two module has free rank-one coinvariants
-for `u` if `u - 1` is square-zero and its range is not contained in the maximal ideal
+for {lean}`u` if $`u - 1` is square-zero and its range is not contained in the maximal ideal
 times the module. -/
 theorem hasRankOneCoinvariants_of_primitive_unipotent [IsLocalRing O] [Free O T]
     {u : End O T} (hrank : finrank O T = 2) (hsq : (u - 1) ^ 2 = 0)
@@ -214,8 +230,8 @@ theorem hasRankOneCoinvariants_of_primitive_unipotent [IsLocalRing O] [Free O T]
 
 section Transvection
 
-/-- The elementary unipotent matrix with entry `a` above the diagonal has free rank-one
-coinvariants if and only if `a` is a unit. -/
+/-- The elementary unipotent matrix with entry {lean}`a` above the diagonal has free rank-one
+coinvariants if and only if {lean}`a` is a unit. -/
 @[simp]
 theorem hasRankOneCoinvariants_mulVecLin_transvection_iff {a : O} :
     HasRankOneCoinvariants ((Matrix.transvection (0 : Fin 2) 1 a).mulVecLin) ↔ IsUnit a := by
@@ -253,10 +269,11 @@ theorem hasRankOneCoinvariants_mulVecLin_transvection_iff {a : O} :
       fin_cases i <;> simp [hv, mul_assoc]
     exact ⟨(Submodule.quotEquivOfEq _ _ hker).trans (p.quotKerEquivOfSurjective hp)⟩
 
-/-- Over a domain, a transvection `Matrix.transvection i j a` with `i ≠ j` and `a` not a unit does
-not have free rank-one coinvariants on `n → O`. For `a` a uniformiser of a discrete valuation ring,
-the range of `u - 1` lies in the maximal ideal times `O²`, so the primitivity hypothesis of
-`hasRankOneCoinvariants_of_primitive_unipotent` cannot be dropped. -/
+/-- Over a domain, a transvection {lean}`Matrix.transvection i j a` with $`i \ne j` and {lean}`a`
+not a unit does not have free rank-one coinvariants on $`n \to O`. For {lean}`a` a uniformiser of a
+discrete valuation ring, the range of $`u - 1` lies in the maximal ideal times $`O^2`, so the
+primitivity hypothesis of {name}`hasRankOneCoinvariants_of_primitive_unipotent` cannot be dropped.
+-/
 theorem not_hasRankOneCoinvariants_mulVecLin_transvection [IsDomain O] {n : Type*} [Fintype n]
     [DecidableEq n] {i j : n} (hij : i ≠ j) {a : O} (hunit : ¬ IsUnit a) :
     ¬ HasRankOneCoinvariants (Matrix.transvection i j a).mulVecLin := by

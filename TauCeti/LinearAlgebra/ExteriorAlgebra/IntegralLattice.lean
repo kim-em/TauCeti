@@ -9,40 +9,47 @@ import TauCeti.LinearAlgebra.IntegralLattice.Basic
 
 public import Mathlib.Algebra.Module.Lattice.Full
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate integral lattice in an exterior algebra
 
-Let `b : Basis ι ℚ M`. The exterior basis `b.ExteriorAlgebra`, indexed by finite subsets of `ι`,
-defines a canonical integral form of `ExteriorAlgebra ℚ M`: take the `ℤ`-span of its basis vectors.
+Let $`b` a {name}`Module.Basis` of $`M` over $`\mathbb{Q}` indexed by $`\iota`. The exterior basis
+{name}`Module.Basis.ExteriorAlgebra` of $`b`, indexed by finite subsets of $`\iota`, defines a
+canonical integral form of the exterior algebra {name}`ExteriorAlgebra` $`\bigwedge_{\mathbb{Q}} M`:
+take the $`\mathbb{Z}`-span of its basis vectors.
 This file constructs that lattice and proves that it is closed under the exterior product.
 
 The multiplication statement is the useful point. Products of exterior basis vectors are either
 zero or another basis vector with sign given by the shuffle permutation, so multiplication does
 not introduce denominators. In particular, exterior multiplication by any basis vector preserves
 the lattice. This is the creation-operator half of the integral spinor lattice used to construct
-the simply connected type-`B` and type-`D` Chevalley carriers.
+the simply connected type-$`B` and type-$`D` Chevalley carriers.
 
 ## Main definitions and results
 
-* `TauCeti.ExteriorAlgebra.integralLattice`: the `ℤ`-span of an exterior basis.
-* `TauCeti.ExteriorAlgebra.integralLatticeBasis`: the exterior basis restricted to `ℤ`.
-* `TauCeti.ExteriorAlgebra.map_mem_integralLattice`: a linear map preserves the lattice as soon as
-  it preserves it on the exterior basis.
-* `TauCeti.ExteriorAlgebra.mem_integralLattice_iff`: membership means that every exterior-basis
-  coordinate is integral.
-* `TauCeti.ExteriorAlgebra.mul_mem_integralLattice`: the lattice is closed under multiplication.
-* `TauCeti.ExteriorAlgebra.ι_basis_mul_mem_integralLattice`: creation by a basis vector preserves
+* {forward}`TauCeti.ExteriorAlgebra.integralLattice`: the $`\mathbb{Z}`-span of an exterior basis.
+* {forward}`TauCeti.ExteriorAlgebra.integralLatticeBasis`: the exterior basis restricted to
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.ExteriorAlgebra.map_mem_integralLattice`: a linear map preserves the lattice as
+  soon as it preserves it on the exterior basis.
+* {forward}`TauCeti.ExteriorAlgebra.mem_integralLattice_iff`: membership means that every
+  exterior-basis coordinate is integral.
+* {forward}`TauCeti.ExteriorAlgebra.mul_mem_integralLattice`: the lattice is closed under
+  multiplication.
+* {forward}`TauCeti.ExteriorAlgebra.ι_basis_mul_mem_integralLattice`: creation by a basis vector
+  preserves the lattice.
+* {forward}`TauCeti.ExteriorAlgebra.contractLeft_coord_mem_integralLattice`: contraction by a dual
+  basis coordinate preserves the lattice.
+* {forward}`TauCeti.ExteriorAlgebra.involute_mem_integralLattice`: the grade involution preserves
   the lattice.
-* `TauCeti.ExteriorAlgebra.contractLeft_coord_mem_integralLattice`: contraction by a dual basis
-  coordinate preserves the lattice.
-* `TauCeti.ExteriorAlgebra.involute_mem_integralLattice`: the grade involution preserves the
-  lattice.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -54,22 +61,22 @@ universe u
 variable {M : Type u} [AddCommGroup M] [Module ℚ M]
 variable {ι : Type*} [LinearOrder ι] (b : Module.Basis ι ℚ M)
 
-/-- The coordinate `ℤ`-lattice in an exterior algebra, spanned by the exterior basis attached to
-`b`. -/
+/-- The coordinate $`\mathbb{Z}`-lattice in an exterior algebra, spanned by the exterior basis
+attached to {lean}`b`. -/
 noncomputable def integralLattice : Submodule ℤ (_root_.ExteriorAlgebra ℚ M) :=
   Submodule.span ℤ (Set.range b.ExteriorAlgebra)
 
-/-- The coordinate integral lattice is the `ℤ`-span of the exterior basis, which is the form in
-which the generic span lemmas about integral spans apply to it. The body of `integralLattice` is
-not `@[expose]`d, so downstream modules cannot reach that span by `rw [integralLattice]`; this is
-the accessor they use instead. -/
+/-- The coordinate integral lattice is the $`\mathbb{Z}`-span of the exterior basis, which is the
+form in which the generic span lemmas about integral spans apply to it. The body of
+{name}`integralLattice` is not {attr}`@[expose]`d, so downstream modules cannot reach that span by
+{tactic}`rw [integralLattice]`; this is the accessor they use instead. -/
 theorem integralLattice_eq_span :
     integralLattice b = Submodule.span ℤ (Set.range b.ExteriorAlgebra) :=
   -- `(rfl)`, not `rfl`: the body of `integralLattice` is not `@[expose]`d.
   (rfl)
 
-/-- **A linear map preserves the coordinate integral lattice as soon as it does so on the exterior
-basis**, since that basis spans the lattice. This is the shared induction behind every
+/-- *A linear map preserves the coordinate integral lattice as soon as it does so on the exterior
+basis*, since that basis spans the lattice. This is the shared induction behind every
 lattice-preservation statement below. -/
 theorem map_mem_integralLattice
     (f : _root_.ExteriorAlgebra ℚ M →ₗ[ℤ] _root_.ExteriorAlgebra ℚ M)
@@ -130,7 +137,7 @@ noncomputable local instance finiteIndexFintype : Fintype ι := Fintype.ofFinite
 noncomputable instance : Module.Finite ℤ (integralLattice b) :=
   Module.Finite.of_basis (integralLatticeBasis b)
 
-/-- The coordinate integral lattice has rank `2 ^ card ι`. -/
+/-- The coordinate integral lattice has rank {lean}`2 ^ Nat.card ι`. -/
 @[simp]
 theorem finrank_integralLattice :
     Module.finrank ℤ (integralLattice b) = 2 ^ Nat.card ι := by
@@ -188,7 +195,7 @@ theorem ι_basis_mul_mem_integralLattice (i : ι) {x : _root_.ExteriorAlgebra �
     simpa only [basis_singleton] using h
   exact mul_mem_integralLattice b hi hx
 
-/-- **The grade involution preserves the coordinate integral lattice**: it rescales each
+/-- *The grade involution preserves the coordinate integral lattice*: it rescales each
 exterior-basis vector by the sign of the parity of its index set. -/
 theorem involute_mem_integralLattice {x : _root_.ExteriorAlgebra ℚ M}
     (hx : x ∈ integralLattice b) :
@@ -214,7 +221,7 @@ theorem contractLeft_coord_basis_mem_integralLattice (i : ι) (s : Finset ι) :
   · exact zero_mem _
 
 /-- Contraction by a dual basis coordinate preserves the coordinate integral lattice. This is the
-annihilation-operator counterpart of `ι_basis_mul_mem_integralLattice`. -/
+annihilation-operator counterpart of {name}`ι_basis_mul_mem_integralLattice`. -/
 theorem contractLeft_coord_mem_integralLattice (i : ι)
     {x : _root_.ExteriorAlgebra ℚ M} (hx : x ∈ integralLattice b) :
     CliffordAlgebra.contractLeft (Q := (0 : QuadraticForm ℚ M)) (b.coord i) x ∈

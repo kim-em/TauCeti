@@ -11,6 +11,8 @@ import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Range
 import TauCeti.LinearAlgebra.Eigenspace.ZeroEndomorphism
 
+set_option doc.verso true
+
 /-!
 # Nilpotence detected by joint eigenvectors
 

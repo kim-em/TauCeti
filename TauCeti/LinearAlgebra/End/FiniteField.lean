@@ -9,34 +9,40 @@ public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Semisimple
 
 import Mathlib.FieldTheory.Finite.GaloisField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of endomorphisms annihilated by an irreducible polynomial over finite fields
 
-Let `L / k` be an extension of finite fields, and let `g : Module.End k W` be a `k`-linear
-endomorphism of a finite-dimensional `k`-vector space `W` with
-`Module.finrank k W = Module.finrank k L`. If `g` is annihilated by an irreducible polynomial
-`P : k[X]` (`Polynomial.aeval g P = 0`), then `W` becomes a vector space over `k[X]/(P)`.
-Comparing dimensions shows `[k[X]/(P) : k] ∣ [L : k]`, so `k[X]/(P)` embeds into `L` and `g` is
-conjugate via a `k`-linear equivalence `L ≃ₗ[k] W` to left multiplication `Algebra.lmul k L y` by
-some `y ∈ L`.
+Let $`L / k` be an extension of finite fields, and let $`g \in \operatorname{End}_k(W)` be a
+$`k`-linear endomorphism of a finite-dimensional $`k`-vector space $`W` with
+$`\operatorname{finrank}(k, W) = \operatorname{finrank}(k, L)`. If $`g` is annihilated by an
+irreducible polynomial $`P : k[X]` ({name}`Polynomial.aeval` $`g` $`P` $`= 0`), then $`W` becomes a
+vector space over $`k[X]/(P)`. Comparing dimensions shows $`[k[X]/(P) : k] \mid [L : k]`, so
+$`k[X]/(P)` embeds into $`L` and $`g` is conjugate via a $`k`-linear equivalence $`L \simeq_{k} W`
+to left multiplication {name}`Algebra.lmul` (with $`k`, $`L` and $`y`) by some $`y \in L`.
 
-In particular, this applies when `g` is semisimple with primary characteristic polynomial `P ^ j`.
+In particular, this applies when $`g` is semisimple with primary characteristic polynomial $`P^j`.
 
-* `Module.End.exists_conj_lmul_eq_of_aeval_eq_zero`: any endomorphism `g` annihilated by an
-  irreducible `P : k[X]` is conjugate to `Algebra.lmul k L y` for some `e : L ≃ₗ[k] W` and `y : L`.
-* `Module.End.IsSemisimple.exists_conj_lmul_eq`: specialization to semisimple `g` with
-  `g.charpoly = P ^ j`.
+* {forward}`Module.End.exists_conj_lmul_eq_of_aeval_eq_zero`: any endomorphism $`g` annihilated by
+  an irreducible $`P : k[X]` is conjugate to {name}`Algebra.lmul` (with $`k`, $`L` and $`y`) for
+  some $`e : L \simeq_{k} W` and $`y : L`.
+* {forward}`Module.End.IsSemisimple.exists_conj_lmul_eq`: specialization to semisimple $`g` with
+  $`\operatorname{charpoly}(g) = P^j`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), file `src/Lib/LocalGL/Green/CuspidalFunctions.lean` (`New.exists_conj_mulLeft_eq`).
+  PBC), file
+  [src/Lib/LocalGL/Green/CuspidalFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/CuspidalFunctions.lean)
+  (the source's conjugation lemma).
 -/
 
 public section
@@ -45,10 +51,11 @@ namespace Module.End
 
 open Polynomial Module
 
-/-- Let `L / k` be an extension of finite fields. Any `k`-linear endomorphism `g` of a
-finite-dimensional `k`-vector space `W` with `Module.finrank k W = Module.finrank k L` that is
-annihilated by an irreducible polynomial `P : k[X]` is conjugate to left multiplication
-`Algebra.lmul k L y` for some `e : L ≃ₗ[k] W` and `y ∈ L`. -/
+/-- Let $`L / k` be an extension of finite fields. Any {lean}`k`-linear endomorphism {lean}`g` of a
+finite-dimensional {lean}`k`-vector space {lean}`W` with
+{lean}`Module.finrank k W = Module.finrank k L` that is annihilated by an irreducible polynomial
+$`P : k[X]` is conjugate to left multiplication {name}`Algebra.lmul` (with $`k`, $`L` and $`y`) for
+some $`e : L \simeq_{k} W` and $`y \in L`. -/
 theorem exists_conj_lmul_eq_of_aeval_eq_zero {k L W : Type*} [Field k] [Field L] [Finite L]
     [Algebra k L] [AddCommGroup W] [Module k W] [Module.Finite k W]
     (hdim : finrank k W = finrank k L) {g : End k W} {P : k[X]} (hP : Irreducible P)
@@ -82,10 +89,11 @@ theorem exists_conj_lmul_eq_of_aeval_eq_zero {k L W : Type*} [Field k] [Field L]
   refine ⟨(t.symm.restrictScalars k).trans e₀.symm, φ (AdjoinRoot.root P), LinearMap.ext fun w ↦ ?_⟩
   simp [← h_root_L, ← t.map_smul, h_root_V]
 
-/-- Let `L / k` be an extension of finite fields. Any semisimple `k`-linear endomorphism `g` of a
-finite-dimensional `k`-vector space `W` with `Module.finrank k W = Module.finrank k L` whose
-characteristic polynomial is a power `P ^ j` of an irreducible polynomial `P : k[X]` is conjugate
-to left multiplication `Algebra.lmul k L y` for some `e : L ≃ₗ[k] W` and `y ∈ L`. -/
+/-- Let $`L / k` be an extension of finite fields. Any semisimple {lean}`k`-linear endomorphism
+{lean}`g` of a finite-dimensional {lean}`k`-vector space {lean}`W` with
+{lean}`Module.finrank k W = Module.finrank k L` whose characteristic polynomial is a power $`P^j` of
+an irreducible polynomial $`P : k[X]` is conjugate to left multiplication {name}`Algebra.lmul` (with
+$`k`, $`L` and $`y`) for some $`e : L \simeq_{k} W` and $`y \in L`. -/
 theorem IsSemisimple.exists_conj_lmul_eq {k L W : Type*} [Field k] [Field L] [Finite L]
     [Algebra k L] [AddCommGroup W] [Module k W] [Module.Finite k W]
     (hdim : finrank k W = finrank k L) {g : End k W} {P : k[X]} {j : ℕ} (hg : g.IsSemisimple)

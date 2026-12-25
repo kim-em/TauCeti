@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Local rank of the dual of a finite projective module
 
@@ -17,7 +19,7 @@ ring. This is the module-theoretic rank identity underlying preservation of rank
 duality, including over disconnected and nonreduced bases.
 
 The argument uses the scalar-extension evaluation equivalence from
-`TauCeti.LinearAlgebra.Dual.BaseChange` and Mathlib's dimension formula for linear duals.
+{module}`TauCeti.LinearAlgebra.Dual.BaseChange` and Mathlib's dimension formula for linear duals.
 -/
 
 public section

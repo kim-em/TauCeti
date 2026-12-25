@@ -8,22 +8,27 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers along a bijective change of scalars
 
-Let `S` be an `R`-algebra and `M` an `S`-module, viewed as an `R`-module by restriction. Sending
-`m₁ ∧ ⋯ ∧ mₙ` over `R` to the same wedge over `S` defines an `R`-linear comparison
-`⋀[R]^n M → ⋀[S]^n M`. It is surjective when `algebraMap R S` is, and an isomorphism when
-`algebraMap R S` is bijective. The latter case arises when a ring carries a second name, such as a
-copy of `ℂ` with a different algebra structure over a subring: the exterior powers of a module over
-the two names of the ring are then canonically identified.
+Let $`S` be an $`R`-algebra and $`M` an $`S`-module, viewed as an $`R`-module by restriction.
+Sending $`m_1 \land \cdots \land m_n` over $`R` to the same wedge over $`S` defines an $`R`-linear
+comparison $`\bigwedge_R^n M \to \bigwedge_S^n M`. It is surjective when {name}`algebraMap` from
+$`R` to $`S` is, and an isomorphism when {name}`algebraMap` from $`R` to $`S` is bijective. The
+latter case arises when a ring carries a second name, such as a copy of $`\mathbb{C}` with a
+different algebra structure over a subring: the exterior powers of a module over the two names of
+the ring are then canonically identified.
 
 ## Main definitions
 
-* `exteriorPower.restrictScalars`: the comparison `⋀[R]^n M →ₗ[R] ⋀[S]^n M`.
-* `exteriorPower.restrictScalarsEquiv`: the comparison as an isomorphism, when `algebraMap R S`
-  is bijective.
+* {forward}`exteriorPower.restrictScalars`: the comparison an $`R`-linear map from
+  $`\bigwedge_R^n M` to $`\bigwedge_S^n M`.
+* {forward}`exteriorPower.restrictScalarsEquiv`: the comparison as an isomorphism, when
+  {name}`algebraMap` from $`R` to $`S` is bijective.
 -/
 
 public section
@@ -38,7 +43,8 @@ variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M
   [Module S M] [IsScalarTower R S M]
 
 variable (R S M) in
-/-- The comparison `⋀[R]^n M → ⋀[S]^n M` sending a wedge over `R` to the same wedge over `S`. -/
+/-- The comparison {lean}`⋀[R]^n M → ⋀[S]^n M` sending a wedge over {lean}`R` to the same wedge over
+{lean}`S`. -/
 def restrictScalars (n : ℕ) : ⋀[R]^n M →ₗ[R] ⋀[S]^n M :=
   alternatingMapLinearEquiv
     { (ιMulti S n).toMultilinearMap.restrictScalars R with
@@ -49,7 +55,8 @@ theorem restrictScalars_ιMulti (n : ℕ) (m : Fin n → M) :
     restrictScalars R S M n (ιMulti R n m) = ιMulti S n m :=
   alternatingMapLinearEquiv_apply_ιMulti _ _
 
-/-- The comparison `⋀[R]^n M → ⋀[S]^n M` is surjective when `algebraMap R S` is surjective. -/
+/-- The comparison {lean}`⋀[R]^n M → ⋀[S]^n M` is surjective when {lean}`algebraMap R S` is
+surjective. -/
 theorem restrictScalars_surjective (h : Surjective (algebraMap R S)) (n : ℕ) :
     Surjective (restrictScalars R S M n) := by
   intro y
@@ -67,8 +74,8 @@ theorem restrictScalars_surjective (h : Surjective (algebraMap R S)) (n : ℕ) :
     obtain ⟨r, rfl⟩ := h s
     exact ⟨r • x, by rw [map_smul, algebraMap_smul]⟩
 
-/-- A left inverse of the comparison, for any action of `S` on `⋀[R]^n M` through which
-`algebraMap R S r` acts as `r`. -/
+/-- A left inverse of the comparison, for any action of {lean}`S` on {lean}`⋀[R]^n M` through which
+{lean}`algebraMap R S` applied to $`r` acts as $`r`. -/
 private def restrictScalarsInv (n : ℕ) [Module S (⋀[R]^n M)]
     (hs : ∀ (r : R) (z : ⋀[R]^n M), algebraMap R S r • z = r • z)
     (h : Surjective (algebraMap R S)) : ⋀[S]^n M →ₗ[S] ⋀[R]^n M :=
@@ -93,8 +100,8 @@ theorem restrictScalars_injective (h : Bijective (algebraMap R S)) (n : ℕ) :
 
 variable (h : Bijective (algebraMap R S))
 
-/-- When `algebraMap R S` is bijective, the comparison `⋀[R]^n M ≃ₗ[R] ⋀[S]^n M` sending a wedge
-over `R` to the same wedge over `S` is an isomorphism. -/
+/-- When {lean}`algebraMap R S` is bijective, the comparison {lean}`⋀[R]^n M ≃ₗ[R] ⋀[S]^n M` sending
+a wedge over {lean}`R` to the same wedge over {lean}`S` is an isomorphism. -/
 def restrictScalarsEquiv (n : ℕ) : ⋀[R]^n M ≃ₗ[R] ⋀[S]^n M :=
   .ofBijective (restrictScalars R S M n)
     ⟨restrictScalars_injective h n, restrictScalars_surjective h.2 n⟩

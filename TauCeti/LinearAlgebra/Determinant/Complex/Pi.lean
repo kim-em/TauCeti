@@ -10,52 +10,57 @@ public import TauCeti.LinearAlgebra.Determinant.Pi.Basic
 import TauCeti.LinearAlgebra.Complex.Finrank
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex orientations of determinant lines of finite products
 
-For a finite family of complex vector spaces `U i`, the determinant line of the product is the
-tensor product of the determinant lines of the factors, `⨂ᵢ det (U i) ≃ det (Πᵢ U i)`: in the
-order of an enumeration `e` of the index set (`TauCeti.detLinePiOrderedEquiv`), or without any
-order, since complex vector spaces have even real dimension (`TauCeti.detLinePiEquiv`). Each of
-these real determinant lines carries its complex orientation (`TauCeti.IsComplexPositive`). This
-file shows that the isomorphism respects them: the tensor product of complex positive elements
-of the `det (U i)` goes to a complex positive element of `det (Πᵢ U i)`, whatever the enumeration
-(`TauCeti.isComplexPositive_detLinePiOrderedEquiv_tprod`,
-`TauCeti.isComplexPositive_detLinePiEquiv_tprod`). For two factors this is
-`TauCeti.isComplexPositive_detLineProdEquiv_tmul`.
+For a finite family of complex vector spaces $`U(i)`, the determinant line of the product is the
+tensor product of the determinant lines of the factors,
+$`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))`: in the order of an enumeration $`e` of the index
+set ({name}`TauCeti.detLinePiOrderedEquiv`), or without any order, since complex vector spaces have
+even real dimension ({name}`TauCeti.detLinePiEquiv`). Each of these real determinant lines carries
+its complex orientation ({name}`TauCeti.IsComplexPositive`). This file shows that the isomorphism
+respects them: the tensor product of complex positive elements of the $`\det(U(i))` goes to a
+complex positive element of $`\det(\Pi_i(U, i))`, whatever the enumeration
+({forward}`TauCeti.isComplexPositive_detLinePiOrderedEquiv_tprod`,
+{forward}`TauCeti.isComplexPositive_detLinePiEquiv_tprod`). For two factors this is
+{name (scope := "TauCeti.LinearAlgebra.Determinant.Complex.Prod")}`TauCeti.isComplexPositive_detLineProdEquiv_tmul`.
 
 So the complex orientation of a finite product is the product of the complex orientations of its
 factors, and the product needs no order of the factors. In Taubes's count of pseudoholomorphic
-curves through finitely many points `x i`, a curve through the points is counted with the sign
-comparing an orientation of its normal determinant line with the complex orientation of the
-product `Πᵢ V (x i)` of the normal fibres at the points; for a configuration of several curves the
-fibres are grouped by the component through each point. By the results here, the complex
-orientation of `Πᵢ V (x i)` is the product of those of the fibres in any order; regrouping the
-factors by component is a complex-linear isomorphism, which preserves complex orientations
-(`TauCeti.isComplexPositive_detLineCongr_iff`), so the complex orientation of the product of the
-fibres is also the product over the components of the complex orientations of their blocks.
+curves through finitely many points $`x(i)`, a curve through the points is counted with the sign
+comparing an orientation of its normal determinant line with the complex orientation of the product
+$`\Pi_i V(x(i))` of the normal fibres at the points; for a configuration of several curves the
+fibres are grouped by the component through each point. By the results here, the complex orientation
+of $`\Pi_i V(x(i))` is the product of those of the fibres in any order; regrouping the factors by
+component is a complex-linear isomorphism, which preserves complex orientations
+({name}`TauCeti.isComplexPositive_detLineCongr_iff`), so the complex orientation of the product of
+the fibres is also the product over the components of the complex orientations of their blocks.
 
-The proof writes a complex positive element of each `det (U i)` as a positive multiple of the
-exterior product of the real family `(b₀, I • b₀, b₁, I • b₁, …)` underlying a complex basis `b`
-of `U i`. The product of these exterior products, pushed into `Πⱼ U j`, is the exterior product of
-the real family underlying the concatenation of the complex bases, which is a complex basis of
-`Πⱼ U j`.
+The proof writes a complex positive element of each $`\det(U(i))` as a positive multiple of the
+exterior product of the real family $`(b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots)` underlying a
+complex basis $`b` of $`U(i)`. The product of these exterior products, pushed into $`\Pi_j U j`, is
+the exterior product of the real family underlying the concatenation of the complex bases, which is
+a complex basis of $`\Pi_j U j`.
 
 ## Main results
 
-* `TauCeti.isComplexPositive_detLinePiOrderedEquiv_tprod`: the ordered determinant isomorphism of a
-  finite product of complex vector spaces sends complex positive factors to a complex positive
-  element.
-* `TauCeti.isComplexPositive_detLinePiEquiv_tprod`: the same for the order-free isomorphism.
+* {forward}`TauCeti.isComplexPositive_detLinePiOrderedEquiv_tprod`: the ordered determinant
+  isomorphism of a finite product of complex vector spaces sends complex positive factors to a
+  complex positive element.
+* {forward}`TauCeti.isComplexPositive_detLinePiEquiv_tprod`: the same for the order-free
+  isomorphism.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (the canonical orientation of the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (the canonical orientation of the
   determinant line of a complex-linear Fredholm operator).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -70,11 +75,11 @@ namespace TauCeti
 variable {ι : Type*} [DecidableEq ι] {U : ι → Type*} [∀ i, AddCommGroup (U i)]
   [∀ i, Module ℂ (U i)] [∀ i, Module ℝ (U i)] [∀ i, IsScalarTower ℝ ℂ (U i)]
 
-/-- For complex linearly independent families `b i` of `n i` vectors of the `U i`, multiplying
-along a list of distinct indices the exterior products of the real families underlying the `b i`,
-pushed into `Πⱼ U j` by the inclusions of the factors, gives the exterior product of the real
-family underlying a complex linearly independent family of `(l.map n).sum` vectors of `Πⱼ U j`
-vanishing at the indices off the list: the concatenation of the pushed-in `b i`. -/
+/-- For complex linearly independent families $`b(i)` of $`n(i)` vectors of the $`U(i)`, multiplying
+along a list of distinct indices the exterior products of the real families underlying the $`b(i)`,
+pushed into $`\Pi_j U j` by the inclusions of the factors, gives the exterior product of the real
+family underlying a complex linearly independent family of {lean}`(l.map n).sum` vectors of
+$`\Pi_j U j` vanishing at the indices off the list: the concatenation of the pushed-in $`b(i)`. -/
 private theorem exists_linearIndependent_prod_ιMulti_single_complexToRealFamily {n : ι → ℕ}
     {b : (i : ι) → Fin (n i) → U i} (hb : ∀ i, LinearIndependent ℂ (b i)) {l : List ι}
     (hl : l.Nodup) :
@@ -104,10 +109,11 @@ private theorem exists_linearIndependent_prod_ιMulti_single_complexToRealFamily
 
 variable [∀ i, FiniteDimensional ℝ (U i)]
 
-/-- **The ordered determinant line of a product respects complex orientations.** For complex vector
-spaces `U i` and an enumeration `e` of the finite index set, the ordered identification
-`⨂ᵢ det (U i) ≃ det (Πᵢ U i)` of real determinant lines (`TauCeti.detLinePiOrderedEquiv`) sends
-`⨂ᵢ xᵢ`, for complex positive `xᵢ`, to a complex positive element. -/
+/-- *The ordered determinant line of a product respects complex orientations.* For complex vector
+spaces $`U(i)` and an enumeration {lean}`e` of the finite index set, the ordered identification
+$`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))` of real determinant lines
+({name}`TauCeti.detLinePiOrderedEquiv`) sends $`\bigotimes_i x_i`, for complex positive $`x_i`, to a
+complex positive element. -/
 theorem isComplexPositive_detLinePiOrderedEquiv_tprod [Fintype ι] {n : ℕ} (e : Fin n ≃ ι)
     {x : (i : ι) → detLine ℝ (U i)} (hx : ∀ i, IsComplexPositive (x i)) :
     IsComplexPositive (detLinePiOrderedEquiv ℝ U e (⨂ₜ[ℝ] i, x i)) := by
@@ -143,10 +149,11 @@ theorem isComplexPositive_detLinePiOrderedEquiv_tprod [Fintype ι] {n : ℕ} (e 
   simp only [c, exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.map_apply_ιMulti,
     LinearMap.coe_single, ExteriorAlgebra.ιMulti_comp_cast, Function.comp_apply]
 
-/-- **The determinant line of a product respects complex orientations.** For complex vector spaces
-`U i` indexed by a finite set, the order-free identification `⨂ᵢ det (U i) ≃ det (Πᵢ U i)` of real
-determinant lines (`TauCeti.detLinePiEquiv`, for the even real dimensions `h` of the `U i`) sends
-`⨂ᵢ xᵢ`, for complex positive `xᵢ`, to a complex positive element. -/
+/-- *The determinant line of a product respects complex orientations.* For complex vector spaces
+$`U(i)` indexed by a finite set, the order-free identification
+$`\bigotimes_i \det(U(i)) \simeq \det(\Pi_i U(i))` of real determinant lines
+({name}`TauCeti.detLinePiEquiv`, for the even real dimensions {lean}`h` of the $`U(i)`) sends
+$`\bigotimes_i x_i`, for complex positive $`x_i`, to a complex positive element. -/
 theorem isComplexPositive_detLinePiEquiv_tprod [Fintype ι] (h : ∀ i, Even (finrank ℝ (U i)))
     {x : (i : ι) → detLine ℝ (U i)} (hx : ∀ i, IsComplexPositive (x i)) :
     IsComplexPositive (detLinePiEquiv ℝ U h (⨂ₜ[ℝ] i, x i)) := by

@@ -9,34 +9,40 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting a positive definite map `V* → V` along an injective map
+# Restricting a positive definite map $`V^* \to V` along an injective map
 
-Let `V` and `W` be vector spaces over a partially ordered field `𝕜`, such as `ℝ`, and let
-`K : V* → V` be a linear map which is symmetric, `ν (K ν') = ν' (K ν)`, and positive definite,
-`0 < ν (K ν)` for `ν ≠ 0`. Over `ℝ` and in finite dimension it is the inverse of an inner product
-on `V`, and `ν ↦ ν (K ν)` is the dual norm square on `V*`; this is how norm squares of moment maps
-are written. Let `Φ : W → V` be an injective linear map, such as the inclusion of a subspace or the
-differential of the inclusion of a Lie subgroup.
+Let $`V` and $`W` be vector spaces over a partially ordered field $`\mathbb{k}`, such as
+$`\mathbb{R}`, and let $`K : V^* \to V` be a linear map which is symmetric,
+$`\nu(K(\nu')) = \nu'(K(\nu))`, and positive definite, $`0 < \nu(K(\nu))` for $`\nu \ne 0`. Over
+$`\mathbb{R}` and in finite dimension it is the inverse of an inner product on $`V`, and
+$`\nu \mapsto \nu(K(\nu))` is the dual norm square on $`V^*`; this is how norm squares of moment
+maps are written. Let $`\Phi : W \to V` be an injective linear map, such as the inclusion of a
+subspace or the differential of the inclusion of a Lie subgroup.
 
-* A positive definite `K` is injective (`LinearMap.injective_of_posDef`). A right inverse `K` of a
-  symmetric positive definite form `B` on `V`, `B (K ν) = ν`, is a two-sided inverse and is itself
-  symmetric and positive definite
-  (`LinearMap.BilinForm.leftInverse_and_symm_and_posDef_of_rightInverse`).
-* A covector `ν` with `K ν` in the image of `Φ` is determined by its restriction `ν ∘ Φ`
-  (`LinearMap.injOn_comp_setOf_apply_mem_range`): for two such covectors, `d = ν - ν'` has
-  `K d = Φ w`, so `d (K d) = (d ∘ Φ) w`, which vanishes when the restrictions agree.
-* Restricting the symmetric positive definite form `⟨K⁻¹ ·, ·⟩` of `V` to `W` along `Φ` and
-  inverting gives a symmetric positive definite `L : W* → W` with `L (ν ∘ Φ) = w` whenever
-  `K ν = Φ w` (`LinearMap.exists_symm_posDef_apply_comp_eq`). So the norm square defined by `L`
-  on `W*` agrees with that of `K` on the covectors `ν` with `K ν ∈ Φ(W)`:
-  `(ν ∘ Φ) (L (ν ∘ Φ)) = ν (K ν)`.
-* When `K` inverts a form `B` on `V`, `K (B a) = a`, the map `Φ ∘ L` identifies `W*` with the
-  image `t` of `Φ`, inverting `q ↦ B q ∘ Φ`, and carries `l ↦ l (L l)` to `q ↦ B q q`. So a
-  closest point to the origin of a convex hull in `W*` for `L` is the restriction of a closest
-  point to the origin of the corresponding convex hull in `t` for `B`
-  (`LinearMap.mem_convexHull_and_isMinOn_setOf_comp_mem`).
+* A positive definite $`K` is injective ({forward}`LinearMap.injective_of_posDef`). A right inverse
+  $`K` of a symmetric positive definite form $`B` on $`V`, $`B(K(\nu)) = \nu`, is a two-sided
+  inverse and is itself symmetric and positive definite
+  ({forward}`LinearMap.BilinForm.leftInverse_and_symm_and_posDef_of_rightInverse`).
+* A covector $`\nu` with $`K \nu` in the image of $`\Phi` is determined by its restriction
+  $`\nu \circ \Phi` ({forward}`LinearMap.injOn_comp_setOf_apply_mem_range`): for two such covectors,
+  $`d = \nu - \nu'` has $`K d = \Phi w`, so $`d(K(d)) = (d \circ \Phi)(w)`, which vanishes when the
+  restrictions agree.
+* Restricting the symmetric positive definite form $`\langle K^{-1} \cdot, \cdot\rangle` of $`V` to
+  $`W` along $`\Phi` and inverting gives a symmetric positive definite $`L : W^* \to W` with
+  $`L (\nu \circ \Phi) = w` whenever $`K \nu = \Phi w`
+  ({forward}`LinearMap.exists_symm_posDef_apply_comp_eq`). So the norm square defined by $`L` on
+  $`W^*` agrees with that of $`K` on the covectors $`\nu` with $`K \nu \in \Phi(W)`:
+  $`(\nu \circ \Phi)(L(\nu \circ \Phi)) = \nu(K(\nu))`.
+* When $`K` inverts a form $`B` on $`V`, $`K(B(a)) = a`, the map $`\Phi \circ L` identifies $`W^*`
+  with the image $`t` of $`\Phi`, inverting $`q \mapsto B q \circ \Phi`, and carries
+  $`l \mapsto l(L(l))` to $`q \mapsto B q q`. So a closest point to the origin of a convex hull in
+  $`W^*` for $`L` is the restriction of a closest point to the origin of the corresponding convex
+  hull in $`t` for $`B` ({forward}`LinearMap.mem_convexHull_and_isMinOn_setOf_comp_mem`).
 
 These are used to pass from the norm square of the moment map of a compact Lie group to that of
 its maximal torus.
@@ -53,9 +59,9 @@ section CommRing
 variable {𝕜 V W : Type*} [CommRing 𝕜] [PartialOrder 𝕜] [AddCommGroup V] [Module 𝕜 V]
   [AddCommGroup W] [Module 𝕜 W] (K : Dual 𝕜 V →ₗ[𝕜] V) {Φ : W →ₗ[𝕜] V}
 
-/-- **A covector is determined by its restriction.** Let `K : V* → V` be positive definite and
-`Φ : W → V` linear. A covector `ν` with `K ν` in the image of `Φ` is determined by its restriction
-`ν ∘ Φ` to `W`. -/
+/-- *A covector is determined by its restriction.* Let $`K : V^* \to V` be positive definite and
+$`\Phi : W \to V` linear. A covector $`\nu` with $`K \nu` in the image of {lean}`Φ` is determined by
+its restriction $`\nu \circ \Phi` to {lean}`W`. -/
 theorem injOn_comp_setOf_apply_mem_range (hKpos : ∀ ν : Dual 𝕜 V, ν ≠ 0 → 0 < ν (K ν)) :
     Set.InjOn (fun ν : Dual 𝕜 V ↦ ν ∘ₗ Φ) {ν | K ν ∈ LinearMap.range Φ} := by
   rintro ν ⟨w, hw⟩ ν' ⟨w', hw'⟩ hνν'
@@ -65,17 +71,19 @@ theorem injOn_comp_setOf_apply_mem_range (hKpos : ∀ ν : Dual 𝕜 V, ν ≠ 0
   rw [map_sub K, ← hw, ← hw', ← map_sub, LinearMap.sub_apply] at hd
   exact (sub_self (ν' (Φ (w - w')))).not_gt (h0 ▸ hd)
 
-/-- **A positive definite map `V* → V` is injective.** If `0 < ν (K ν)` for every covector
-`ν ≠ 0`, then `K` is injective. -/
+/-- *A positive definite map $`V^* \to V` is injective.* If $`0 < \nu(K(\nu))` for every covector
+$`\nu \ne 0`, then {lean}`K` is injective. -/
 theorem injective_of_posDef (hKpos : ∀ ν : Dual 𝕜 V, ν ≠ 0 → 0 < ν (K ν)) :
     Function.Injective K := by
   refine (injective_iff_map_eq_zero K).2 fun ν hν ↦ ?_
   by_contra hne
   simpa [hν] using hKpos ν hne
 
-/-- **The inverse of a symmetric positive definite form.** Let `B` be a symmetric positive definite
-form on `V` and `K : V* → V` a right inverse of `B`, `B (K ν) = ν`. Then `K` is also a left
-inverse, `K (B a) = a`, and `K` is symmetric and positive definite. -/
+/-- *The inverse of a symmetric positive definite form.* Let {lean}`B` be a symmetric positive
+definite form on {lean}`V` and $`K : V^* \to V` a right inverse of {lean}`B`, $`B(K(\nu)) = \nu`.
+Then {lean}`K` is also a left inverse, $`K(B(a)) = a`, and {lean}`K` is symmetric and positive
+definite.
+-/
 theorem BilinForm.leftInverse_and_symm_and_posDef_of_rightInverse (B : LinearMap.BilinForm 𝕜 V)
     {K : Dual 𝕜 V →ₗ[𝕜] V} (hBs : BilinForm.IsSymm B) (hpos : ∀ a, a ≠ 0 → 0 < B a a)
     (hBK : ∀ ν, B (K ν) = ν) :
@@ -99,10 +107,10 @@ section Field
 variable {𝕜 V W : Type*} [Field 𝕜] [PartialOrder 𝕜] [AddCommGroup V] [Module 𝕜 V]
   [AddCommGroup W] [Module 𝕜 W] (K : Dual 𝕜 V →ₗ[𝕜] V) {Φ : W →ₗ[𝕜] V}
 
-/-- **Restricting a positive definite map `V* → V` along an injective map.** Let `K : V* → V` be
-symmetric and positive definite and `Φ : W → V` injective, in finite dimension. Then some
-symmetric positive definite `L : W* → W` sends the restriction `ν ∘ Φ` of a covector `ν` with
-`K ν = Φ w` to `w`. -/
+/-- *Restricting a positive definite map $`V^* \to V` along an injective map.* Let $`K : V^* \to V`
+be symmetric and positive definite and $`\Phi : W \to V` injective, in finite dimension. Then some
+symmetric positive definite $`L : W^* \to W` sends the restriction $`\nu \circ \Phi` of a covector
+$`\nu` with $`K \nu = \Phi w` to $`w`. -/
 theorem exists_symm_posDef_apply_comp_eq [FiniteDimensional 𝕜 V] [FiniteDimensional 𝕜 W]
     (hK : ∀ ν ν' : Dual 𝕜 V, ν (K ν') = ν' (K ν)) (hKpos : ∀ ν : Dual 𝕜 V, ν ≠ 0 → 0 < ν (K ν))
     (hΦ : Function.Injective Φ) :
@@ -159,13 +167,13 @@ variable {𝕜 V W : Type*} [Field 𝕜] [PartialOrder 𝕜] [AddCommGroup V] [M
   [AddCommGroup W] [Module 𝕜 W] {B : LinearMap.BilinForm 𝕜 V} {K : Dual 𝕜 V →ₗ[𝕜] V}
   {Φ : W →ₗ[𝕜] V} {t : Submodule 𝕜 V} {L : Dual 𝕜 W →ₗ[𝕜] W}
 
-/-- **Closest points along a restriction.** Let `K : V* → V` invert a form `B` on `V`,
-`K (B a) = a`, let `Φ : W → V` be a linear map with image `t`, and let `L : W* → W` be injective
-with `L (ν ∘ Φ) = w` whenever `K ν = Φ w`, as for the positive definite `L` that
-`LinearMap.exists_symm_posDef_apply_comp_eq` provides. If the restriction `B p ∘ Φ` of the
-covector of a point `p ∈ t` lies in the convex hull of a set `S ⊆ W*` and minimizes `l ↦ l (L l)`
-there, then `p` lies in the convex hull of the points `q ∈ t` with `B q ∘ Φ ∈ S` and minimizes
-`q ↦ B q q` there. -/
+/-- *Closest points along a restriction.* Let $`K : V^* \to V` invert a form {lean}`B` on {lean}`V`,
+$`K(B(a)) = a`, let $`\Phi : W \to V` be a linear map with image {lean}`t`, and let $`L : W^* \to W`
+be injective with $`L (\nu \circ \Phi) = w` whenever $`K \nu = \Phi w`, as for the positive definite
+{lean}`L` that {name}`LinearMap.exists_symm_posDef_apply_comp_eq` provides. If the restriction
+{lean}`B p ∘ Φ` of the covector of a point $`p \in t` lies in the convex hull of a set
+$`S \subseteq W^*` and minimizes $`l \mapsto l(L(l))` there, then {lean}`p` lies in the convex hull
+of the points $`q \in t` with $`B q \circ \Phi \in S` and minimizes $`q \mapsto B q q` there. -/
 theorem mem_convexHull_and_isMinOn_setOf_comp_mem (hKB : ∀ a, K (B a) = a)
     (hΦ : LinearMap.range Φ = t) (hLinj : Function.Injective L)
     (hL : ∀ (ν : Dual 𝕜 V) (w : W), K ν = Φ w → L (ν ∘ₗ Φ) = w) {S : Set (Dual 𝕜 W)} {p : t}

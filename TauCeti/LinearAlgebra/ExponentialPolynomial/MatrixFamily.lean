@@ -9,21 +9,26 @@ public import TauCeti.LinearAlgebra.ExponentialPolynomial.Interpolation
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A multiplicative family extending the powers of a matrix
 
-A family of rectangular complex matrices with regular entries is determined by
-its values at the natural powers of `generator`. Every polynomial relation among
-the entries at those samples holds throughout the family.
+A family of rectangular complex matrices with regular entries is determined by its values at the
+natural powers of
+{forward_lean (ns := TauCeti.ExponentialPolynomial.IsRegularMatrixFamily)}`generator`. Every
+polynomial relation among the entries at those samples holds throughout the family.
 
-For square matrices, multiplicativity on the samples extends to all of `Point`.
-In particular, `exists_isRegularMatrixFamily` extends the powers of an invertible
-complex matrix to a monoid homomorphism with regular entries.
+For square matrices, multiplicativity on the samples extends to all of
+{forward_lean (ns := TauCeti.ExponentialPolynomial.IsRegularMatrixFamily)}`Point`. In particular,
+{forward (full := TauCeti.ExponentialPolynomial.exists_isRegularMatrixFamily)}`exists_isRegularMatrixFamily`
+extends the powers of an invertible complex matrix to a monoid homomorphism with regular entries.
 
 ## References
 
-* D. W. Morris, *Ratner's Theorems on Unipotent Flows*, §4.3, Proposition 4.3.3 and
+* D. W. Morris, _Ratner's Theorems on Unipotent Flows_, §4.3, Proposition 4.3.3 and
   Theorem 4.3.4, pp. 131–132, for the real Jordan factors in an algebraic group.
   The interpolation argument here uses exponential polynomials.
 -/
@@ -54,7 +59,7 @@ theorem translate (hF : IsRegularMatrixFamily F) (w : Point) :
     IsRegularMatrixFamily (fun z ↦ F (z * w)) :=
   fun i j ↦ (hF i j).translate w
 
-/-- Agreement at the natural powers of `generator` determines the entire family. -/
+/-- Agreement at the natural powers of {name}`generator` determines the entire family. -/
 theorem eq_of_forall_generator_pow {G : Point → Matrix ι κ ℂ}
     (hF : IsRegularMatrixFamily F) (hG : IsRegularMatrixFamily G)
     (h : ∀ n : ℕ, F (generator ^ n) = G (generator ^ n)) (z : Point) : F z = G z :=
@@ -100,7 +105,7 @@ section Square
 
 variable [Fintype ι]
 
-/-- Multiplicativity on the natural powers of `generator` extends to all pairs of points. -/
+/-- Multiplicativity on the natural powers of {name}`generator` extends to all pairs of points. -/
 theorem IsRegularMatrixFamily.map_mul {F : Point → Matrix ι ι ℂ}
     (hF : IsRegularMatrixFamily F)
     (hs : ∀ m n : ℕ, F (generator ^ (m + n)) = F (generator ^ m) * F (generator ^ n))

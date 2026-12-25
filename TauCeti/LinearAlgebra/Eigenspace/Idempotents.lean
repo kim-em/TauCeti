@@ -7,21 +7,25 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Idempotents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of combinations of complete orthogonal idempotents
 
-Let `P` be a finite complete orthogonal family of idempotent endomorphisms of a vector space:
-`P i * P j = 0` for `i ≠ j` and `∑ i, P i = 1`. The endomorphism `f = ∑ i, c i • P i` acts on
-the range of each `P i` as the scalar `c i`, and its eigenspace at `μ` is the range of the
-idempotent `∑ i with c i = μ, P i` (`CompleteOrthogonalIdempotents.eigenspace_sum_smul`). The
-family need not be self-adjoint in any sense, and the same scalar may occur several times. This is
-how the multiplicities of the eigenvalues of `f` are read off from the ranks of the `P i`.
+Let $`P` be a finite complete orthogonal family of idempotent endomorphisms of a vector space:
+$`P(i) \cdot P(j) = 0` for $`i \ne j` and $`\sum_i P(i) = 1`. The endomorphism
+$`f = \sum_i c(i) \cdot P(i)` acts on the range of each $`P(i)` as the scalar $`c(i)`, and its
+eigenspace at $`\mu` is the range of the idempotent $`\sum_{i \,:\, c(i) = \mu} P(i)`
+({forward}`CompleteOrthogonalIdempotents.eigenspace_sum_smul`). The family need not be self-adjoint
+in any sense, and the same scalar may occur several times. This is how the multiplicities of the
+eigenvalues of $`f` are read off from the ranks of the $`P(i)`.
 
 ## Main results
 
-* `CompleteOrthogonalIdempotents.eigenspace_sum_smul`: the eigenspace of `∑ i, c i • P i` at `μ`
-  is the range of `∑ i with c i = μ, P i`.
+* {forward}`CompleteOrthogonalIdempotents.eigenspace_sum_smul`: the eigenspace of
+  $`\sum_i c(i) \cdot P(i)` at $`\mu` is the range of $`\sum_{i \,:\, c(i) = \mu} P(i)`.
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace CompleteOrthogonalIdempotents
 variable {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V] [Fintype ι]
   {P : ι → Module.End K V}
 
-/-- **Eigenspaces of an idempotent decomposition.** For a complete orthogonal family of
-idempotent endomorphisms `P`, the eigenspace of `∑ i, c i • P i` at `μ` is the range of the
-idempotent `∑ i with c i = μ, P i`. -/
+/-- *Eigenspaces of an idempotent decomposition.* For a complete orthogonal family of idempotent
+endomorphisms {lean}`P`, the eigenspace of {lean}`∑ i, c i • P i` at {lean}`μ` is the range of the
+idempotent {lean}`∑ i with c i = μ, P i`. -/
 theorem eigenspace_sum_smul [DecidableEq K] (hP : CompleteOrthogonalIdempotents P) (c : ι → K)
     (μ : K) :
     Module.End.eigenspace (∑ i, c i • P i) μ = LinearMap.range (∑ i with c i = μ, P i) := by

@@ -7,18 +7,22 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Projective.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of products and transposes on finite projective modules
 
-The determinant `LinearMap.projectiveDet` of an endomorphism of a finite projective module is
-computed through any splitting `π ∘ σ = id` off a free module of finite rank. Products of
-splittings split products, and transposes of a splitting split the dual module, so:
+The determinant {name}`LinearMap.projectiveDet` of an endomorphism of a finite projective module is
+computed through any splitting $`\pi \circ \sigma = id` off a free module of finite rank. Products
+of splittings split products, and transposes of a splitting split the dual module, so:
 
-* `LinearMap.projectiveDet_prodMap`: `det (f × g) = det f * det g`;
-* `LinearMap.projectiveDet_dualMap`: `det fᵗ = det f`.
+* {forward}`LinearMap.projectiveDet_prodMap`: $`\det (f \times g) = \det f \cdot \det g`;
+* {forward}`LinearMap.projectiveDet_dualMap`: $`\det f^t = \det f`.
 
-These extend `LinearMap.det_prodMap` and `LinearMap.det_dualMap` from free to projective modules.
+These extend {name}`LinearMap.det_prodMap` and {name}`LinearMap.det_dualMap` from free to projective
+modules.
 -/
 
 public section
@@ -30,7 +34,7 @@ namespace LinearMap
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [Module.Finite R M] [Module.Projective R M]
 
-/-- **The determinant of a product** of endomorphisms of finite projective modules is the product
+/-- *The determinant of a product* of endomorphisms of finite projective modules is the product
 of the determinants. -/
 @[simp]
 theorem projectiveDet_prodMap [Module.Finite R N] [Module.Projective R N] (f : Module.End R M)
@@ -44,7 +48,7 @@ theorem projectiveDet_prodMap [Module.Finite R N] [Module.Projective R N] (f : M
   refine congrArg LinearMap.det ?_
   ext <;> simp
 
-/-- **The determinant of the transpose** of an endomorphism of a finite projective module is its
+/-- *The determinant of the transpose* of an endomorphism of a finite projective module is its
 determinant. -/
 @[simp]
 theorem projectiveDet_dualMap (f : Module.End R M) : projectiveDet f.dualMap = projectiveDet f := by

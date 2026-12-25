@@ -8,19 +8,22 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.BaseChange
 public import TauCeti.LinearAlgebra.Determinant.Line
 import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of determinant lines
 
-For a commutative `R`-algebra `S` and a free `R`-module `V`, extension of scalars of the
-determinant line `det V = ⋀ⁿ V`, `n = dim V` (`TauCeti.detLine`), is the determinant line of the
-extension of scalars:
-`S ⊗[R] det V ≃ det (S ⊗[R] V)`, `s ⊗ (v₁ ∧ ⋯ ∧ vₙ) ↦ s • (1 ⊗ v₁) ∧ ⋯ ∧ (1 ⊗ vₙ)`
-(`TauCeti.detLineBaseChangeEquiv`), naturally in `V` for the maps of determinant lines
-`LinearMap.detLineMap` induced by linear maps between modules of the same rank. In rank zero it is
-compatible with the identifications of both lines with the scalars, so it carries the empty
-generator `1 ⊗ 1` to the empty generator
-(`TauCeti.detLineEquivOfFinrankEqZero_detLineBaseChangeEquiv_tmul`).
+For a commutative $`R`-algebra $`S` and a free $`R`-module $`V`, extension of scalars of the
+determinant line $`\det V = \bigwedge^n V`, $`n = \dim V` ({name}`TauCeti.detLine`), is the
+determinant line of the extension of scalars: $`S \otimes_{R} \det V \simeq \det (S \otimes_{R} V)`,
+$`s \otimes (v_1 \land \cdots \land v_n) \mapsto s \cdot (1 \otimes v_1) \land \cdots \land (1 \otimes v_n)`
+({forward}`TauCeti.detLineBaseChangeEquiv`), naturally in $`V` for the maps of determinant lines
+{name}`LinearMap.detLineMap` induced by linear maps between modules of the same rank. In rank zero
+it is compatible with the identifications of both lines with the scalars, so it carries the empty
+generator $`1 \otimes 1` to the empty generator
+({forward}`TauCeti.detLineEquivOfFinrankEqZero_detLineBaseChangeEquiv_tmul`).
 
 This is the operation through which a rational determinant line, for instance that of a space of
 indecomposable cohomology classes, is compared with real and complex ones: a rational line
@@ -28,15 +31,16 @@ realifies and complexifies to the line of the scalar-extended space.
 
 ## Main definitions
 
-* `TauCeti.detLineBaseChangeEquiv S V`: the isomorphism `S ⊗[R] det V ≃ det (S ⊗[R] V)`.
+* {forward}`TauCeti.detLineBaseChangeEquiv` applied to $`S` and $`V`: the isomorphism
+  $`S \otimes_{R} \det V \simeq \det (S \otimes_{R} V)`.
 
 ## Main results
 
-* `TauCeti.detLineBaseChangeEquiv_tmul_ιMulti`: its value on exterior products.
-* `TauCeti.detLineBaseChangeEquiv_baseChange_detLineMap`: naturality of the base-change
+* {forward}`TauCeti.detLineBaseChangeEquiv_tmul_ιMulti`: its value on exterior products.
+* {forward}`TauCeti.detLineBaseChangeEquiv_baseChange_detLineMap`: naturality of the base-change
   isomorphism.
-* `TauCeti.detLineEquivOfFinrankEqZero_detLineBaseChangeEquiv_tmul`: in rank zero it preserves the
-  empty generator.
+* {forward}`TauCeti.detLineEquivOfFinrankEqZero_detLineBaseChangeEquiv_tmul`: in rank zero it
+  preserves the empty generator.
 -/
 
 public section
@@ -51,9 +55,12 @@ variable {R : Type*} [CommRing R] (S : Type*) [CommRing S] [Algebra R S] [Strong
   [StrongRankCondition S] (V : Type*) [AddCommGroup V] [Module R V] [Module.Free R V]
   {W : Type*} [AddCommGroup W] [Module R W] [Module.Free R W]
 
-/-- **Determinant lines commute with extension of scalars**: for a free `R`-module `V` and a
-commutative `R`-algebra `S`, the isomorphism `S ⊗[R] det V ≃ det (S ⊗[R] V)` sending
-`s ⊗ (v₁ ∧ ⋯ ∧ vₙ)` to `s • (1 ⊗ v₁) ∧ ⋯ ∧ (1 ⊗ vₙ)` (`TauCeti.detLineBaseChangeEquiv_tmul_ιMulti`).
+/-- *Determinant lines commute with extension of scalars*: for a free {lean}`R`-module {lean}`V` and
+a commutative {lean}`R`-algebra {lean}`S`, the isomorphism
+$`S \otimes_{R} \det V \simeq \det (S \otimes_{R} V)` sending
+$`s \otimes (v_1 \land \cdots \land v_n)` to
+$`s \cdot (1 \otimes v_1) \land \cdots \land (1 \otimes v_n)`
+({forward}`TauCeti.detLineBaseChangeEquiv_tmul_ιMulti`).
 -/
 def detLineBaseChangeEquiv : S ⊗[R] detLine R V ≃ₗ[S] detLine S (S ⊗[R] V) :=
   (exteriorPower.baseChangeEquiv R V S _).trans
@@ -61,8 +68,8 @@ def detLineBaseChangeEquiv : S ⊗[R] detLine R V ≃ₗ[S] detLine S (S ⊗[R] 
 
 variable {S V}
 
-/-- In the exterior algebra, `TauCeti.detLineBaseChangeEquiv` is the extension of scalars of
-exterior algebras `ExteriorAlgebra.baseChangeEquiv`. -/
+/-- In the exterior algebra, {name}`TauCeti.detLineBaseChangeEquiv` is the extension of scalars of
+exterior algebras {name}`ExteriorAlgebra.baseChangeEquiv`. -/
 @[simp]
 theorem coe_detLineBaseChangeEquiv_tmul (s : S) (x : detLine R V) :
     (detLineBaseChangeEquiv S V (s ⊗ₜ[R] x) : ExteriorAlgebra S (S ⊗[R] V)) =
@@ -70,9 +77,9 @@ theorem coe_detLineBaseChangeEquiv_tmul (s : S) (x : detLine R V) :
   rw [detLineBaseChangeEquiv, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply]
   exact exteriorPower.coe_baseChangeEquiv_tmul S _ s x
 
-/-- `TauCeti.detLineBaseChangeEquiv` sends `s ⊗ (v₁ ∧ ⋯ ∧ vₙ)` to `s • (1 ⊗ v₁) ∧ ⋯ ∧ (1 ⊗ vₙ)`,
-for an element of the determinant line given in the exterior algebra as an exterior product
-indexed by any `Fin n`. -/
+/-- {name}`TauCeti.detLineBaseChangeEquiv` sends $`s \otimes (v_1 \land \cdots \land v_n)` to
+$`s \cdot (1 \otimes v_1) \land \cdots \land (1 \otimes v_n)`, for an element of the determinant
+line given in the exterior algebra as an exterior product indexed by any {lean}`Fin n`. -/
 theorem coe_detLineBaseChangeEquiv_tmul_of_coe_eq_ιMulti (s : S) {x : detLine R V} {n : ℕ}
     {v : Fin n → V} (hx : (x : ExteriorAlgebra R V) = ExteriorAlgebra.ιMulti R n v) :
     (detLineBaseChangeEquiv S V (s ⊗ₜ[R] x) : ExteriorAlgebra S (S ⊗[R] V)) =
@@ -81,8 +88,9 @@ theorem coe_detLineBaseChangeEquiv_tmul_of_coe_eq_ιMulti (s : S) {x : detLine R
     ExteriorAlgebra.baseChangeEquiv_symm_ιMulti_tmul R V S (fun _ => (1 : S)),
     Finset.prod_const_one, smul_tmul', smul_eq_mul, mul_one]
 
-/-- `TauCeti.detLineBaseChangeEquiv` sends `s ⊗ (v₁ ∧ ⋯ ∧ vₙ)` to `s • (1 ⊗ v₁) ∧ ⋯ ∧ (1 ⊗ vₙ)`,
-with the family reindexed along `dim_S (S ⊗ V) = dim_R V`. -/
+/-- {name}`TauCeti.detLineBaseChangeEquiv` sends $`s \otimes (v_1 \land \cdots \land v_n)` to
+$`s \cdot (1 \otimes v_1) \land \cdots \land (1 \otimes v_n)`, with the family reindexed along
+$`\dim_S (S \otimes V) = \dim_R V`. -/
 @[simp]
 theorem detLineBaseChangeEquiv_tmul_ιMulti (s : S) (v : Fin (finrank R V) → V) :
     detLineBaseChangeEquiv S V (s ⊗ₜ[R] exteriorPower.ιMulti R _ v) =
@@ -91,8 +99,9 @@ theorem detLineBaseChangeEquiv_tmul_ιMulti (s : S) (v : Fin (finrank R V) → V
   rw [detLineBaseChangeEquiv, LinearEquiv.trans_apply, exteriorPower.baseChangeEquiv_tmul_ιMulti,
     map_smul, exteriorPower.ofEq_ιMulti (finrank_baseChange (R := S)).symm]
 
-/-- **Naturality of `TauCeti.detLineBaseChangeEquiv`**: extending scalars of the map of determinant
-lines induced by `f` gives the map induced by the extension of scalars of `f`. -/
+/-- *Naturality of {name}`TauCeti.detLineBaseChangeEquiv`*: extending scalars of the map of
+determinant lines induced by {lean}`f` gives the map induced by the extension of scalars of
+{lean}`f`. -/
 theorem detLineBaseChangeEquiv_baseChange_detLineMap (f : V →ₗ[R] W)
     (h : finrank R V = finrank R W) (h' : finrank S (S ⊗[R] V) = finrank S (S ⊗[R] W)) :
     (detLineBaseChangeEquiv S W).toLinearMap ∘ₗ (f.detLineMap h).baseChange S =
@@ -100,9 +109,10 @@ theorem detLineBaseChangeEquiv_baseChange_detLineMap (f : V →ₗ[R] W)
   refine TensorProduct.AlgebraTensorModule.ext fun s x => Subtype.ext ?_
   simp [ExteriorAlgebra.map_baseChange_baseChangeEquiv]
 
-/-- **Extension of scalars preserves the empty generator**: in rank zero, where both determinant
-lines are identified with the scalars by `TauCeti.detLineEquivOfFinrankEqZero`,
-`TauCeti.detLineBaseChangeEquiv` is `s ⊗ r ↦ s * r`; in particular it sends `1 ⊗ 1` to `1`. -/
+/-- *Extension of scalars preserves the empty generator*: in rank zero, where both determinant lines
+are identified with the scalars by {name}`TauCeti.detLineEquivOfFinrankEqZero`,
+{name}`TauCeti.detLineBaseChangeEquiv` is $`s \otimes r \mapsto s \cdot r`; in particular it sends
+$`1 \otimes 1` to $`1`. -/
 theorem detLineEquivOfFinrankEqZero_detLineBaseChangeEquiv_tmul (h : finrank R V = 0)
     (h' : finrank S (S ⊗[R] V) = 0) (s : S) (x : detLine R V) :
     detLineEquivOfFinrankEqZero h' (detLineBaseChangeEquiv S V (s ⊗ₜ[R] x)) =

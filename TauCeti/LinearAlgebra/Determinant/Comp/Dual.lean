@@ -7,42 +7,49 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Comp.Basic
 public import TauCeti.LinearAlgebra.Determinant.Exact.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition law of determinant lines and dual maps
 
-For linear maps `f : M → N` and `g : N → P` between vector spaces with finite-dimensional kernels
-and cokernels, the determinant line of a composite splits as `det (g ∘ f) ≃ det f ⊗ det g`
-(`LinearMap.detLineCompEquiv`), and the determinant line of a dual map is that of the map,
-`det h^* ≃ det h` (`LinearMap.detLineDualMapEquiv`). The dual of `g ∘ f` is `f^* ∘ g^*`, so there
-are two ways to identify `det (g ∘ f)^*` with `det f ⊗ det g`: through `det (g ∘ f)^* ≃ det (g ∘ f)`
-and the composition law of `g ∘ f`, or through the composition law
-`det (f^* ∘ g^*) ≃ det g^* ⊗ det f^*` of the dual maps, followed by `det g^* ≃ det g`,
-`det f^* ≃ det f` and the exchange of the two factors. This file shows that the two agree up to
-the sign
+For linear maps $`f : M \to N` and $`g : N \to P` between vector spaces with finite-dimensional
+kernels and cokernels, the determinant line of a composite splits as
+$`\det (g \circ f) \simeq \det f \otimes \det g` ({name}`LinearMap.detLineCompEquiv`), and the
+determinant line of a dual map is that of the map, $`\det h^* \simeq \det h`
+({name}`LinearMap.detLineDualMapEquiv`). The dual of $`g \circ f` is $`f^* \circ g^*`, so there are
+two ways to identify $`\det (g \circ f)^*` with $`\det f \otimes \det g`: through
+$`\det (g \circ f)^* \simeq \det (g \circ f)` and the composition law of $`g \circ f`, or through
+the composition law $`\det (f^* \circ g^*) \simeq \det g^* \otimes \det f^*` of the dual maps,
+followed by $`\det g^* \simeq \det g`, $`\det f^* \simeq \det f` and the exchange of the two
+factors. This file shows that the two agree up to the sign
 
-`(-1) ^ ((k_f + k_{gf}) (k_{gf} + k_g) + (c_f + c_{gf}) (c_{gf} + c_g))`,
+$`(-1)^{(k_f + k_{gf}) (k_{gf} + k_g) + (c_f + c_{gf}) (c_{gf} + c_g)}`,
 
-where `k` and `c` are the dimensions of the kernels and cokernels
-(`LinearMap.detLineCompEquiv_detLineDualMapEquiv`). This is the case of algebraic dual maps; the
-continuous transpose and the Hilbert adjoint of Fredholm operators
-(`ContinuousLinearMap.detLinePrecompEquiv`, `ContinuousLinearMap.detLineAdjointEquiv`) are
-deduced from it in `TauCeti.Analysis.Fredholm.DeterminantLine.Comp.Transpose`.
+where $`k` and $`c` are the dimensions of the kernels and cokernels
+({forward}`LinearMap.detLineCompEquiv_detLineDualMapEquiv`). This is the case of algebraic dual
+maps; the continuous transpose and the Hilbert adjoint of Fredholm operators
+({name (scope := "TauCeti.Analysis.Fredholm.Transpose")}`ContinuousLinearMap.detLinePrecompEquiv`,
+{name (scope := "TauCeti.Analysis.Fredholm.Transpose")}`ContinuousLinearMap.detLineAdjointEquiv`)
+are deduced from it in {module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.Comp.Transpose`.
 
-The kernel–cokernel sequence `0 → ker g^* → ker (f^* ∘ g^*) → ker f^* → coker g^* →
-coker (f^* ∘ g^*) → coker f^* → 0` of `f^* ∘ g^*` is the dual of the kernel–cokernel sequence of
-`g ∘ f`, through `ker h^* ≃ (coker h)^*` and `coker h^* ≃ (ker h)^*` for `h = g`, `g ∘ f` and `f`,
-so this is `TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv_congr` for these two sequences.
+The kernel–cokernel sequence
+$`0 \to \ker g^* \to \ker (f^* \circ g^*) \to \ker f^* \to \operatorname{coker} g^* \to \operatorname{coker} (f^* \circ g^*) \to \operatorname{coker} f^* \to 0`
+of $`f^* \circ g^*` is the dual of the kernel–cokernel sequence of $`g \circ f`, through
+$`\ker h^* \simeq (\operatorname{coker} h)^*` and $`\operatorname{coker} h^* \simeq (\ker h)^*` for
+$`h = g`, $`g \circ f` and $`f`, so this is
+{name}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv_congr` for these two sequences.
 
 ## Main results
 
-* `LinearMap.detLineCompEquiv_detLineDualMapEquiv`: the composition law of determinant lines is
-  compatible with dual maps, up to the sign above.
+* {forward}`LinearMap.detLineCompEquiv_detLineDualMapEquiv`: the composition law of determinant
+  lines is compatible with dual maps, up to the sign above.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
-  classification*, Math. Scand. **118** (2016), 203–268, arXiv:1304.6368 (dualization of
+  classification*, Math. Scand. *118* (2016), 203–268, arXiv:1304.6368 (dualization of
   determinant lines).
 -/
 
@@ -60,15 +67,17 @@ variable {K : Type*} [Field K] {M N P : Type*} [AddCommGroup M] [Module K M] [Ad
 variable [FiniteDimensional K (ker f)] [FiniteDimensional K (ker g)]
   [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (P ⧸ range g)]
 
-/-- **The composition law of determinant lines is compatible with dual maps.** For `f : M → N` and
-`g : N → P` with finite-dimensional kernels and cokernels, and `z` in the determinant line of
-`(g ∘ f)^* = f^* ∘ g^*` (`LinearMap.dualMap_comp_dualMap`), identifying `z` with an element of
-`det f ⊗ det g` through `det (g ∘ f)^* ≃ det (g ∘ f) ≃ det f ⊗ det g` gives
-`(-1) ^ ((k_f + k_{gf}) (k_{gf} + k_g) + (c_f + c_{gf}) (c_{gf} + c_g))` times the identification
-through `det (f^* ∘ g^*) ≃ det g^* ⊗ det f^* ≃ det g ⊗ det f ≃ det f ⊗ det g`, where `k` and `c`
-denote the dimensions of kernels and cokernels. The kernel and cokernel of `g ∘ f` are
-finite-dimensional when those of `f` and `g` are; they are assumed as instances so that
-`det (g ∘ f)^* ≃ det (g ∘ f)` can be stated. -/
+/-- *The composition law of determinant lines is compatible with dual maps.* For $`f : M \to N` and
+$`g : N \to P` with finite-dimensional kernels and cokernels, and {lean}`z` in the determinant line
+of $`(g \circ f)^* = f^* \circ g^*` ({name}`LinearMap.dualMap_comp_dualMap`), identifying {lean}`z`
+with an element of $`\det f \otimes \det g` through
+$`\det (g \circ f)^* \simeq \det (g \circ f) \simeq \det f \otimes \det g` gives
+$`(-1)^{(k_f + k_{gf}) (k_{gf} + k_g) + (c_f + c_{gf}) (c_{gf} + c_g)}` times the identification
+through
+$`\det (f^* \circ g^*) \simeq \det g^* \otimes \det f^* \simeq \det g \otimes \det f \simeq \det f \otimes \det g`,
+where $`k` and $`c` denote the dimensions of kernels and cokernels. The kernel and cokernel of
+$`g \circ f` are finite-dimensional when those of {lean}`f` and {lean}`g` are; they are assumed as
+instances so that $`\det (g \circ f)^* \simeq \det (g \circ f)` can be stated. -/
 theorem detLineCompEquiv_detLineDualMapEquiv [FiniteDimensional K (ker (g ∘ₗ f))]
     [FiniteDimensional K (P ⧸ range (g ∘ₗ f))] (z : (g ∘ₗ f).dualMap.detLine) :
     f.detLineCompEquiv g ((g ∘ₗ f).detLineDualMapEquiv z) =

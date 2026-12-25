@@ -9,18 +9,21 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Eigenspaces of the transpose of an involution
 
-Let `T` be an involutive endomorphism of a module `M` over a commutative ring in which `2` is a
-unit, and let `μ` be a square root of `1`. A functional `φ` is a `μ`-eigenvector of the transpose
-`T.dualMap` exactly when it vanishes on the `-μ`-eigenspace of `T`. Thus transposition does not
-change the labels of the eigenspaces of an involution: the `μ`-eigenspace of `T.dualMap` is the
-annihilator of the opposite eigenspace of `T`. When the two eigenspaces are complementary, for
-instance for `μ = ±1`, restriction then identifies it with the dual of the `μ`-eigenspace of `T`
-(`Submodule.dualAnnihilatorEquivOfIsCompl`).
+Let $`T` be an involutive endomorphism of a module $`M` over a commutative ring in which $`2` is a
+unit, and let $`\mu` be a square root of $`1`. A functional $`\varphi` is a $`\mu`-eigenvector of
+the transpose {name}`LinearMap.dualMap` of $`T` exactly when it vanishes on the $`-\mu`-eigenspace
+of $`T`. Thus transposition does not change the labels of the eigenspaces of an involution: the
+$`\mu`-eigenspace of the transpose of $`T` is the annihilator of the opposite eigenspace of $`T`.
+When the two eigenspaces are complementary, for instance for $`\mu = \pm1`, restriction then
+identifies it with the dual of the $`\mu`-eigenspace of $`T`
+({name (scope := "TauCeti.LinearAlgebra.Dual.Annihilator")}`Submodule.dualAnnihilatorEquivOfIsCompl`).
 
-No finiteness is assumed of `M`.
+No finiteness is assumed of $`M`.
 -/
 
 public section
@@ -29,8 +32,9 @@ namespace Module.End
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- For an involution `T` over a ring in which `2` is a unit, and a square root `μ` of `1`,
-the `μ`-eigenspace of the transpose of `T` is the annihilator of the `-μ`-eigenspace of `T`. -/
+/-- For an involution {lean}`T` over a ring in which $`2` is a unit, and a square root {lean}`μ` of
+$`1`, the {lean}`μ`-eigenspace of the transpose of {lean}`T` is the annihilator of the
+$`-\mu`-eigenspace of {lean}`T`. -/
 theorem eigenspace_dualMap_eq_dualAnnihilator (h2 : IsUnit (2 : R)) {T : End R M}
     (hT : Function.Involutive T) {μ : R} (hμ : μ * μ = 1) :
     eigenspace T.dualMap μ = (eigenspace T (-μ)).dualAnnihilator := by

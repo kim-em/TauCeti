@@ -14,41 +14,44 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 import TauCeti.LinearAlgebra.CliffordAlgebra.Zero
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorPower.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant term of an exterior algebra element
 
-Mathlib's `ExteriorAlgebra.algebraMapInv : ExteriorAlgebra R M →ₐ[R] R` is the algebra
-homomorphism killing every generator; it reads off the degree-zero component, the left inverse of
-`algebraMap`. This file records how it interacts with functoriality and with the operations that the
-exterior algebra inherits from being the Clifford algebra of the zero form: induced linear maps, the
-grade involution, and reversion preserve the constant term, and contracting from the left or from
-the right against a linear functional produces the same constant term.
+Mathlib's {name}`ExteriorAlgebra.algebraMapInv` is the $`R`-algebra homomorphism
+$`\bigwedge_R M \to R` killing every generator; it reads off the degree-zero component, the left
+inverse of {name}`algebraMap`. This file records how it interacts with functoriality and with the
+operations that the exterior algebra inherits from being the Clifford algebra of the zero form:
+induced linear maps, the grade involution, and reversion preserve the constant term, and contracting
+from the left or from the right against a linear functional produces the same constant term.
 
 These are the facts that make the scalar part of a Clifford algebra, read through
-`CliffordAlgebra.equivExterior`, natural under quadratic isometries, invariant under the grade
+{name}`CliffordAlgebra.equivExterior`, natural under quadratic isometries, invariant under the grade
 involution and reversion, and cyclic.
 
 ## Main results
 
-* `ExteriorAlgebra.algebraMapInv_ι`: generators have constant term zero.
-* `ExteriorAlgebra.algebraMapInv_eq_zero_of_mem_exteriorPower`: so does every element of a
+* {forward}`ExteriorAlgebra.algebraMapInv_ι`: generators have constant term zero.
+* {forward}`ExteriorAlgebra.algebraMapInv_eq_zero_of_mem_exteriorPower`: so does every element of a
   positive exterior power.
-* `ExteriorAlgebra.algebraMap_algebraMapInv_of_mem_exteriorPower_zero`: an element of `⋀⁰ M` is
-  the scalar given by its constant term.
-* `ExteriorAlgebra.algebraMap_algebraMapInv`: for the zero module every element is the scalar given
-  by its constant term.
-* `ExteriorAlgebra.algebraMapInv_map`, `ExteriorAlgebra.algebraMapInv_involute`, and
-  `ExteriorAlgebra.algebraMapInv_reverse`: induced linear maps, the grade involution, and reversion
-  preserve the constant term.
-* `ExteriorAlgebra.algebraMapInv_contractRight`: left and right contraction against the same
-  functional have the same constant term.
-* `ExteriorAlgebra.algebraMapInv_contractLeft_contractLeft_ι_mul_ι` and
-  `exteriorPower.pairingDual_ιMulti_two_apply`: contracting a bivector with `f` and then with `g`
-  leaves as constant term its pairing with `f ∧ g`, so on `m ∧ n` the determinant
-  `f m * g n - f n * g m`.
-* `Module.Basis.exteriorAlgebra_repr_empty`: the constant term is the coordinate at the empty index
-  set in the basis `Module.Basis.ExteriorAlgebra` attached to any basis of `M`.
+* {forward}`ExteriorAlgebra.algebraMap_algebraMapInv_of_mem_exteriorPower_zero`: an element of
+  $`\bigwedge^0 M` is the scalar given by its constant term.
+* {forward}`ExteriorAlgebra.algebraMap_algebraMapInv`: for the zero module every element is the
+  scalar given by its constant term.
+* {forward}`ExteriorAlgebra.algebraMapInv_map`, {forward}`ExteriorAlgebra.algebraMapInv_involute`,
+  and {forward}`ExteriorAlgebra.algebraMapInv_reverse`: induced linear maps, the grade involution,
+  and reversion preserve the constant term.
+* {forward}`ExteriorAlgebra.algebraMapInv_contractRight`: left and right contraction against the
+  same functional have the same constant term.
+* {forward}`ExteriorAlgebra.algebraMapInv_contractLeft_contractLeft_ι_mul_ι` and
+  {forward}`exteriorPower.pairingDual_ιMulti_two_apply`: contracting a bivector with $`f` and then
+  with $`g` leaves as constant term its pairing with $`f \land g`, so on $`m \land n` the
+  determinant $`f(m) \cdot g(n) - f(n) \cdot g(m)`.
+* {forward}`Module.Basis.exteriorAlgebra_repr_empty`: the constant term is the coordinate at the
+  empty index set in the basis {name}`Module.Basis.ExteriorAlgebra` attached to any basis of $`M`.
 -/
 
 public section
@@ -66,7 +69,8 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 theorem algebraMapInv_ι (m : M) : algebraMapInv (ι R m) = 0 := by
   simp [algebraMapInv]
 
-/-- An element of a positive exterior power `⋀ⁿ M`, `n ≠ 0`, has constant term zero. -/
+/-- An element of a positive exterior power {lean}`⋀[R]^n M`, $`n \ne 0`, has constant term
+zero. -/
 theorem algebraMapInv_eq_zero_of_mem_exteriorPower {n : ℕ} (hn : n ≠ 0) {x : ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^n M) : algebraMapInv x = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
@@ -76,7 +80,7 @@ theorem algebraMapInv_eq_zero_of_mem_exteriorPower {n : ℕ} (hn : n ≠ 0) {x :
     Submodule.mul_le.mpr fun _ ⟨m, hm⟩ _ _ ↦ by simp [← hm]
   exact hle hx
 
-/-- An element of `⋀⁰ M` is the scalar given by its constant term. -/
+/-- An element of $`\bigwedge^0 M` is the scalar given by its constant term. -/
 theorem algebraMap_algebraMapInv_of_mem_exteriorPower_zero {x : ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^0 M) : algebraMap R (ExteriorAlgebra R M) (algebraMapInv x) = x := by
   rw [exteriorPower, pow_zero] at hx
@@ -84,7 +88,7 @@ theorem algebraMap_algebraMapInv_of_mem_exteriorPower_zero {x : ExteriorAlgebra 
   rw [algebraMap_leftInverse M r]
 
 /-- For the zero module the exterior algebra is the scalars: every element is the scalar given by
-its constant term, so `algebraMapInv` is also a right inverse of `algebraMap`. -/
+its constant term, so {name}`algebraMapInv` is also a right inverse of {name}`algebraMap`. -/
 theorem algebraMap_algebraMapInv [Subsingleton M] (x : ExteriorAlgebra R M) :
     algebraMap R (ExteriorAlgebra R M) (algebraMapInv x) = x := by
   obtain ⟨r, rfl⟩ := algebraMap_surjective_of_subsingleton (0 : QuadraticForm R M) x
@@ -118,8 +122,8 @@ theorem algebraMapInv_reverse (x : ExteriorAlgebra R M) :
     rw [reverse.map_mul, reverse_ι, map_mul, map_mul]
     simp
 
-/-- Contracting from the right or from the left against the same functional `d` gives the same
-constant term: both are `d` evaluated on the degree-one component. -/
+/-- Contracting from the right or from the left against the same functional {lean}`d` gives the same
+constant term: both are {lean}`d` evaluated on the degree-one component. -/
 theorem algebraMapInv_contractRight (d : Module.Dual R M) (x : ExteriorAlgebra R M) :
     algebraMapInv (contractRight x d) = algebraMapInv (contractLeft d x) := by
   induction x using CliffordAlgebra.left_induction with
@@ -129,16 +133,17 @@ theorem algebraMapInv_contractRight (d : Module.Dual R M) (x : ExteriorAlgebra R
     rw [contractRight_ι_mul, contractLeft_ι_mul]
     simp
 
-/-- **Two contractions of a product of two generators.** Contracting `m ∧ n` first with `f` and
-then with `g` leaves the constant term `f m * g n - f n * g m`, the determinant of the values of `f`
-and `g` at `m` and `n`. -/
+/-- *Two contractions of a product of two generators.* Contracting $`m \land n` first with {lean}`f`
+and then with {lean}`g` leaves the constant term {lean}`f m * g n - f n * g m`, the determinant of
+the values of {lean}`f` and {lean}`g` at {lean}`m` and {lean}`n`. -/
 @[simp]
 theorem algebraMapInv_contractLeft_contractLeft_ι_mul_ι (f g : Module.Dual R M) (m n : M) :
     algebraMapInv (contractLeft g (contractLeft f (ι R m * ι R n))) = f m * g n - f n * g m := by
   simp [contractLeft_ι_mul, contractLeft_algebraMap_mul, Algebra.smul_def, mul_comm]
 
-/-- **The pairing of `f ∧ g` with a bivector is a double contraction.** The pairing
-`exteriorPower.pairingDual` of `f ∧ g` with `x ∈ ⋀² M` is the constant term of `g ⌋ (f ⌋ x)`. -/
+/-- *The pairing of $`f \land g` with a bivector is a double contraction.* The pairing
+{name}`exteriorPower.pairingDual` of $`f \land g` with $`x \in \bigwedge^2 M` is the constant term
+of $`g \rfloor (f \rfloor x)`. -/
 theorem _root_.exteriorPower.pairingDual_ιMulti_two_apply (f g : Module.Dual R M)
     (x : ⋀[R]^2 M) :
     exteriorPower.pairingDual R M 2 (exteriorPower.ιMulti R 2 ![f, g]) x =
@@ -148,9 +153,9 @@ theorem _root_.exteriorPower.pairingDual_ιMulti_two_apply (f g : Module.Dual R 
     fun m n ↦ ?_) x
   simp [exteriorPower.pairingDual_ιMulti_ιMulti, Matrix.det_fin_two, mul_comm]
 
-/-- **The constant term is the coordinate at the empty index set** in the exterior-algebra basis
-attached to any basis `b` of `M`: every other basis vector is a product of at least one generator,
-so has constant term zero. -/
+/-- *The constant term is the coordinate at the empty index set* in the exterior-algebra basis
+attached to any basis {lean}`b` of {lean}`M`: every other basis vector is a product of at least one
+generator, so has constant term zero. -/
 @[simp]
 theorem _root_.Module.Basis.exteriorAlgebra_repr_empty {I : Type*} [LinearOrder I]
     (b : Module.Basis I R M) (x : ExteriorAlgebra R M) :

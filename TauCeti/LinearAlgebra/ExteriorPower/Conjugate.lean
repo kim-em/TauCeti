@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Complex.Conjugate
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Exterior powers of conjugate complex modules
 

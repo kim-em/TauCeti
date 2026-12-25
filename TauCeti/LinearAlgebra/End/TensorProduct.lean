@@ -12,6 +12,9 @@ public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.LinearAlgebra.Semisimple
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms of tensor products
@@ -23,17 +26,18 @@ one-sided tensor endomorphism acts componentwise.
 
 ## Main declarations
 
-* `Module.End.IsSemisimple.rTensor`: `f ⊗ 1` is semisimple when `f` is.
-* `Module.End.IsSemisimple.lTensor`: `1 ⊗ f` is semisimple when `f` is.
-* `Module.End.commute_rTensor_lTensor`: one-sided tensor endomorphisms on different factors
+* {forward}`Module.End.IsSemisimple.rTensor`: $`f \otimes 1` is semisimple when $`f` is.
+* {forward}`Module.End.IsSemisimple.lTensor`: $`1 \otimes f` is semisimple when $`f` is.
+* {forward}`Module.End.commute_rTensor_lTensor`: one-sided tensor endomorphisms on different factors
   commute.
-* `Module.End.IsSemisimple.tensorProduct`: tensor products of semisimple endomorphisms are
+* {forward}`Module.End.IsSemisimple.tensorProduct`: tensor products of semisimple endomorphisms are
   semisimple.
-* `IsNilpotent.tensorProduct_map_sub_one`: `TensorProduct.map f g - 1` is nilpotent when
-  `f - 1` and `g - 1` are nilpotent.
-* `Module.End.iSup_wordKer_lTensor_eq_top`: the family `1 ⊗ f i` is locally nilpotent when the
-  family `f i` is.
-* `LinearMap.exists_pow_lTensor_sub_one_apply_eq_zero`: `1 ⊗ u` is locally unipotent when `u` is.
+* {forward}`IsNilpotent.tensorProduct_map_sub_one`: {name}`TensorProduct.map` $`f` $`g` minus $`1`
+  is nilpotent when $`f - 1` and $`g - 1` are nilpotent.
+* {forward}`Module.End.iSup_wordKer_lTensor_eq_top`: the family $`1 \otimes f i` is locally
+  nilpotent when the family $`f(i)` is.
+* {forward}`LinearMap.exists_pow_lTensor_sub_one_apply_eq_zero`: $`1 \otimes u` is locally unipotent
+  when $`u` is.
 -/
 
 public section
@@ -49,7 +53,7 @@ universe u v w
 
 variable {K : Type u} {V : Type v} {W : Type w}
 
-/-- The right-tensor algebra homomorphism sends `f` to `f.rTensor W`. -/
+/-- The right-tensor algebra homomorphism sends {lean}`f` to {lean}`f.rTensor W`. -/
 @[simp]
 theorem _root_.Module.End.rTensorAlgHom_apply [CommSemiring K] [AddCommMonoid V] [Module K V]
     [AddCommMonoid W] [Module K W] (f : _root_.Module.End K V) :
@@ -57,7 +61,7 @@ theorem _root_.Module.End.rTensorAlgHom_apply [CommSemiring K] [AddCommMonoid V]
   apply LinearMap.ext
   exact _root_.Module.End.rTensorAlgHom_apply_apply K V W f
 
-/-- The left-tensor algebra homomorphism sends `f` to `f.lTensor V`. -/
+/-- The left-tensor algebra homomorphism sends {lean}`f` to {lean}`f.lTensor V`. -/
 @[simp]
 theorem _root_.Module.End.lTensorAlgHom_apply [CommSemiring K] [AddCommMonoid V] [Module K V]
     [AddCommMonoid W] [Module K W] (f : _root_.Module.End K W) :
@@ -81,7 +85,7 @@ section Right
 
 variable [Module.Projective K W]
 
-/-- Tensoring a semisimple endomorphism on the right with the identity of a *free* module
+/-- Tensoring a semisimple endomorphism on the right with the identity of a _free_ module
 preserves semisimplicity. -/
 private theorem _root_.Module.End.isSemisimple_rTensor_of_free {N : Type*} [AddCommGroup N]
     [Module K N]
@@ -148,7 +152,7 @@ section CommSemiring
 
 variable [CommSemiring K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- If `f - 1` and `g - 1` are nilpotent, then `TensorProduct.map f g - 1` is nilpotent. -/
+/-- If $`f - 1` and $`g - 1` are nilpotent, then {lean}`TensorProduct.map f g - 1` is nilpotent. -/
 theorem _root_.IsNilpotent.tensorProduct_map_sub_one {f : _root_.Module.End K V}
     {g : _root_.Module.End K W} (hf : IsNilpotent (f - 1)) (hg : IsNilpotent (g - 1)) :
     IsNilpotent (TensorProduct.map f g - 1) := by
@@ -199,8 +203,8 @@ section WordKer
 
 variable [CommSemiring K] [AddCommMonoid V] [Module K V] {ι : Type*}
 
-/-- If `x` is killed by all composites of `d` members of a family `f`, then `w ⊗ x` is killed by
-all composites of `d` members of the family `1 ⊗ f i`. -/
+/-- If {lean}`x` is killed by all composites of {lean}`d` members of a family {lean}`f`, then
+$`w \otimes x` is killed by all composites of {lean}`d` members of the family $`1 \otimes f i`. -/
 theorem _root_.Module.End.tmul_mem_wordKer_lTensor (W : Type*) [AddCommMonoid W] [Module K W]
     {f : ι → _root_.Module.End K V} {d : ℕ} {x : V} (hx : x ∈ Module.End.wordKer f d) (w : W) :
     w ⊗ₜ[K] x ∈ Module.End.wordKer (fun i ↦ (f i).lTensor W) d := by
@@ -212,9 +216,9 @@ theorem _root_.Module.End.tmul_mem_wordKer_lTensor (W : Type*) [AddCommMonoid W]
     rw [Module.End.mem_wordKer_succ] at hx ⊢
     exact fun i ↦ by simpa only [LinearMap.lTensor_tmul] using ih (hx i)
 
-/-- **Local nilpotence is preserved by tensoring.** If every vector of `V` is killed by all
-sufficiently long composites of members of a family `f`, then every element of `W ⊗ V` is killed
-by all sufficiently long composites of members of the family `1 ⊗ f i`. -/
+/-- *Local nilpotence is preserved by tensoring.* If every vector of {lean}`V` is killed by all
+sufficiently long composites of members of a family {lean}`f`, then every element of $`W \otimes V`
+is killed by all sufficiently long composites of members of the family $`1 \otimes f i`. -/
 theorem _root_.Module.End.iSup_wordKer_lTensor_eq_top (W : Type*) [AddCommMonoid W] [Module K W]
     {f : ι → _root_.Module.End K V} (hf : ⨆ d, Module.End.wordKer f d = ⊤) :
     ⨆ d, Module.End.wordKer (fun i ↦ (f i).lTensor W) d = ⊤ := by
@@ -232,8 +236,8 @@ section LocallyUnipotent
 
 variable [CommSemiring K] [AddCommGroup V] [Module K V]
 
-/-- **Local unipotence is preserved by tensoring.** If `u` is a locally unipotent endomorphism of
-`V`, then `1 ⊗ u` is a locally unipotent endomorphism of `W ⊗ V`. -/
+/-- *Local unipotence is preserved by tensoring.* If {lean}`u` is a locally unipotent endomorphism
+of {lean}`V`, then $`1 \otimes u` is a locally unipotent endomorphism of $`W \otimes V`. -/
 theorem _root_.LinearMap.exists_pow_lTensor_sub_one_apply_eq_zero (W : Type*) [AddCommGroup W]
     [Module K W] {u : _root_.Module.End K V} (hu : ∀ x, ∃ n : ℕ, ((u - 1) ^ n) x = 0)
     (z : W ⊗[K] V) : ∃ n : ℕ, ((u.lTensor W - 1 : _root_.Module.End K (W ⊗[K] V)) ^ n) z = 0 := by

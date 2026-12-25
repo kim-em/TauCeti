@@ -7,34 +7,41 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.End.JordanChain.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent Jordan forms with prescribed block sizes
 
-For a basis `b` of `V` indexed by `Σ i, Fin (len i)`, the *chain shift* `b.chainShift` sends
-`b ⟨i, j⟩` to `b ⟨i, j + 1⟩` and the last vector of each chain to zero. Its matrix in `b` is the
-block-diagonal matrix of nilpotent Jordan blocks of sizes `len i`, with ones just below the
-diagonal (`Module.Basis.toMatrix_chainShift`). When every `len i` is positive, the first vectors
-`b ⟨i, 0⟩` are the heads of a Jordan-chain basis of `b.chainShift`
-(`Module.Basis.jordanChainBasis`), so the Jordan partition of `b.chainShift` consists of the
-lengths `len i` (`Module.Basis.jordanPartition_chainShift_parts`). Conversely, an endomorphism
-with a Jordan-chain basis `c` is the chain shift of `c.basis`
-(`Module.End.JordanChainBasis.chainShift_basis`).
+For a basis $`b` of $`V` indexed by $`\Sigma_i \operatorname{Fin}(\operatorname{len}(i))`, the
+_chain shift_ {forward}`Module.Basis.chainShift` of $`b` sends $`b \langle i, j\rangle` to
+$`b \langle i, j + 1\rangle` and the last vector of each chain to zero. Its matrix in $`b` is the
+block-diagonal matrix of nilpotent Jordan blocks of sizes $`\operatorname{len}(i)`, with ones just
+below the diagonal ({forward}`Module.Basis.toMatrix_chainShift`). When every
+$`\operatorname{len}(i)` is positive, the first vectors $`b \langle i, 0\rangle` are the heads of a
+Jordan-chain basis of the chain shift of $`b` ({forward}`Module.Basis.jordanChainBasis`), so the
+Jordan partition of the chain shift of $`b` consists of the lengths $`\operatorname{len}(i)`
+({forward}`Module.Basis.jordanPartition_chainShift_parts`). Conversely, an endomorphism with a
+Jordan-chain basis $`c` is the chain shift of the underlying basis of $`c`
+({forward}`Module.End.JordanChainBasis.chainShift_basis`).
 
-Consequently every partition of `finrank K V` is the Jordan partition of a nilpotent endomorphism
-of `V` (`Module.End.exists_jordanPartition_eq`). Together with
-`Module.End.exists_linearEquiv_conj_eq_iff_jordanPartition_parts_eq`, the Jordan partition is a
-bijection from conjugacy classes of nilpotent endomorphisms of `V` onto the partitions of
-`finrank K V`, and each class contains a chain shift.
+Consequently every partition of $`\operatorname{finrank}(K, V)` is the Jordan partition of a
+nilpotent endomorphism of $`V` ({forward}`Module.End.exists_jordanPartition_eq`). Together with
+{name}`Module.End.exists_linearEquiv_conj_eq_iff_jordanPartition_parts_eq`, the Jordan partition is
+a bijection from conjugacy classes of nilpotent endomorphisms of $`V` onto the partitions of
+$`\operatorname{finrank}(K, V)`, and each class contains a chain shift.
 
-For the standard basis of `Fin n → R` there is the single-block form `TauCeti.finShift R n`,
-`eᵢ ↦ e_(i+1)` and `e_(n-1) ↦ 0`, given coordinatewise by `(finShift R n v) j = v (j - 1)` for
-`j ≥ 1`; it is the chain shift of the standard basis viewed as a single chain, so it is
-nilpotent (`TauCeti.isNilpotent_finShift`).
+For the standard basis of {forward_lean}`Fin n → R` there is the single-block form
+$`\operatorname{finShift}(R, n)` ({forward}`TauCeti.finShift`), $`e_i \mapsto e_{i+1}` and
+$`e_{n-1} \mapsto 0`, given coordinatewise by $`(\operatorname{finShift}(R, n, v))(j) = v(j - 1)`
+for $`j \ge 1`; it is the chain shift of the standard basis viewed as a single chain, so it is
+nilpotent
+({forward}`TauCeti.isNilpotent_finShift`).
 
 ## References
 
-* P. R. Halmos, *Finite-Dimensional Vector Spaces*, §57.
+* P. R. Halmos, _Finite-Dimensional Vector Spaces_, §57.
 -/
 
 public section
@@ -45,9 +52,9 @@ namespace Module.Basis
 
 variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {len : ι → ℕ}
 
-/-- The chain shift of a basis indexed by chains: it sends `b ⟨i, j⟩` to `b ⟨i, j + 1⟩`, and the
-last vector of each chain to zero. It is the direct sum of nilpotent Jordan blocks of sizes
-`len i`. -/
+/-- The chain shift of a basis indexed by chains: it sends $`b \langle i, j\rangle` to
+$`b \langle i, j + 1\rangle`, and the last vector of each chain to zero. It is the direct sum of
+nilpotent Jordan blocks of sizes $`\operatorname{len}(i)`. -/
 noncomputable def chainShift (b : Basis (Σ i, Fin (len i)) R M) : Module.End R M :=
   b.constr ℕ fun p => if h : (p.2 : ℕ) + 1 < len p.1 then b ⟨p.1, ⟨p.2 + 1, h⟩⟩ else 0
 
@@ -79,10 +86,11 @@ theorem pow_chainShift_basis_zero (b : Basis (Σ i, Fin (len i)) R M) (i : ι) (
     (b.chainShift ^ (j : ℕ)) (b ⟨i, ⟨0, j.pos⟩⟩) = b ⟨i, j⟩ := by
   simp
 
-/-- The first vectors `b ⟨i, 0⟩` of the chains of a basis are the heads of a Jordan-chain basis
-of its chain shift, provided every chain is nonempty. Its underlying basis is `b`
-(`Module.Basis.basis_jordanChainBasis`). The body is exposed so that the type of the underlying
-basis, which is indexed by the chain lengths, reduces to the index type of `b`. -/
+/-- The first vectors $`b \langle i, 0\rangle` of the chains of a basis are the heads of a
+Jordan-chain basis of its chain shift, provided every chain is nonempty. Its underlying basis is
+{lean}`b` ({forward}`Module.Basis.basis_jordanChainBasis`). The body is exposed so that the type of
+the underlying basis, which is indexed by the chain lengths, reduces to the index type of {lean}`b`.
+-/
 @[expose] noncomputable def jordanChainBasis (b : Basis (Σ i, Fin (len i)) R M)
     (hlen : ∀ i, 0 < len i) : b.chainShift.JordanChainBasis ι where
   len := len
@@ -129,7 +137,7 @@ namespace Module.End.JordanChainBasis
 
 variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {f : End R M}
 
-/-- An endomorphism with a Jordan-chain basis `c` is the chain shift of `c.basis`. -/
+/-- An endomorphism with a Jordan-chain basis {lean}`c` is the chain shift of {lean}`c.basis`. -/
 @[simp]
 theorem chainShift_basis (c : f.JordanChainBasis ι) : c.basis.chainShift = f :=
   c.basis.ext fun ⟨i, j⟩ => by rw [Basis.chainShift_basis, c.apply_basis]
@@ -142,8 +150,8 @@ variable {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {len :
   [Fintype ι] [DecidableEq ι]
 
 /-- The matrix of a chain shift in its basis is block diagonal, with a nilpotent Jordan block of
-size `len i` for each chain: its only nonzero entries are ones just below the diagonal of each
-block. -/
+size $`\operatorname{len}(i)` for each chain: its only nonzero entries are ones just below the
+diagonal of each block. -/
 theorem toMatrix_chainShift (b : Basis (Σ i, Fin (len i)) R M) :
     LinearMap.toMatrix b b b.chainShift =
       Matrix.of fun p q => if p.1 = q.1 ∧ (p.2 : ℕ) = q.2 + 1 then 1 else 0 := by
@@ -182,8 +190,8 @@ namespace Module.End
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- Every partition of `finrank K V` is the Jordan partition of a nilpotent endomorphism of `V`.
-This includes the empty partition of the zero space. -/
+/-- Every partition of {lean}`finrank K V` is the Jordan partition of a nilpotent endomorphism of
+{lean}`V`. This includes the empty partition of the zero space. -/
 theorem exists_jordanPartition_eq (μ : Nat.Partition (finrank K V)) :
     ∃ (f : End K V) (hf : IsNilpotent f), f.jordanPartition hf = μ := by
   let l := μ.parts.toList
@@ -205,25 +213,26 @@ namespace TauCeti
 variable {R : Type*} [Semiring R]
 
 variable (R) in
-/-- The shift `eᵢ ↦ e_(i+1)` on `Fin n → R`, with `e_(n-1) ↦ 0`: the chain shift of the standard
-basis, viewed as a single chain of length `n`. Coordinatewise, `(finShift R n v) j = v (j - 1)`
-for `j ≥ 1`, and `(finShift R n v) 0 = 0` (`TauCeti.finShift_apply`). -/
+/-- The shift $`e_i \mapsto e_{i+1}` on {lean}`Fin n → R`, with $`e_{n-1} \mapsto 0`: the chain
+shift of the standard basis, viewed as a single chain of length {lean}`n`. Coordinatewise,
+$`(\operatorname{finShift}(R, n, v))(j) = v(j - 1)` for $`j \ge 1`, and
+$`(\operatorname{finShift}(R, n, v))(0) = 0` ({forward}`TauCeti.finShift_apply`). -/
 noncomputable def finShift (n : ℕ) : Module.End R (Fin n → R) :=
   ((Pi.basisFun R (Fin n)).reindex (Equiv.uniqueSigma fun _ : Unit ↦ Fin n).symm).chainShift
 
-/-- The shift sends `eᵢ` to `e_(i+1)`, or to zero when `i = n - 1`. -/
+/-- The shift sends $`e_i` to $`e_{i+1}`, or to zero when $`i = n - 1`. -/
 theorem finShift_single_eq_dite {n : ℕ} (i : Fin n) :
     finShift R n (Pi.single i 1) = if h : (i : ℕ) + 1 < n then Pi.single ⟨i + 1, h⟩ 1 else 0 := by
   have := Basis.chainShift_basis
     ((Pi.basisFun R (Fin n)).reindex (Equiv.uniqueSigma fun _ : Unit ↦ Fin n).symm) () i
   simpa [finShift, Basis.reindex_apply, Equiv.uniqueSigma_apply] using this
 
-/-- The shift sends `eᵢ` to `e_(i+1)`. -/
+/-- The shift sends $`e_i` to $`e_{i+1}`. -/
 theorem finShift_single {n : ℕ} (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     finShift R n (Pi.single i 1) = Pi.single ⟨i + 1, hi⟩ 1 := by
   simp [finShift_single_eq_dite, hi]
 
-/-- The shift kills the last basis vector `e_(n-1)`. -/
+/-- The shift kills the last basis vector $`e_{n-1}`. -/
 theorem finShift_single_of_add_one_eq {n : ℕ} (i : Fin n) (hi : (i : ℕ) + 1 = n) :
     finShift R n (Pi.single i 1) = 0 := by
   simp [finShift_single_eq_dite, hi]
@@ -244,7 +253,7 @@ theorem finShift_apply {n : ℕ} (v : Fin n → R) (j : Fin n) :
   rw [this]
   by_cases h : (j : ℕ) = 0 <;> simp [h]
 
-/-- The shift on `Fin n → R` is nilpotent. -/
+/-- The shift on {lean}`Fin n → R` is nilpotent. -/
 theorem isNilpotent_finShift (n : ℕ) : IsNilpotent (finShift R n) :=
   Basis.isNilpotent_chainShift _
 

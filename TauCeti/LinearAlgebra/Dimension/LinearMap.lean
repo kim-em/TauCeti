@@ -13,23 +13,28 @@ import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank and finrank lemmas for linear maps
 
-* `LinearMap.rank_equiv_comp_comp`: composing a linear map `f : M →ₗ[R] N` with linear
-  equivalences on either side does not change its rank.
-* `LinearMap.lift_rank_semilinearEquiv_comp_comp`: the same for semilinear equivalences, for a
-  ring automorphism `σ` and its inverse `σ'`, across universes.
-* `LinearMap.exists_smul_mem_range_of_rank_eq`: over an integral domain `R`, a linear map
-  `f : M →ₗ[R] N` into a finite-rank module `N` (`Module.rank R N < Cardinal.aleph0`) whose range
-  has full rank (`Module.rank R (LinearMap.range f) = Module.rank R N`) has torsion cokernel, i.e.,
-  every `n : N` has a nonzero `R`-multiple in `LinearMap.range f`.
-* `LinearMap.finrank_range_lcomp`: if `f` has finite-dimensional range, the range of
-  precomposition `lcomp K U f` has dimension `finrank K (range f) * finrank K U`.
-* `LinearMap.finrank_range_le_card_sub_of_map_basis_eq_zero`: a linear map killing the vectors
-  `b i`, `i ∈ S`, of a finite basis `b` indexed by `ι` has range of dimension at most
-  `Fintype.card ι - #S`.
+* {forward}`LinearMap.rank_equiv_comp_comp`: composing an $`R`-linear map $`f : M \to N` with
+  linear equivalences on either side does not change its rank.
+* {forward}`LinearMap.lift_rank_semilinearEquiv_comp_comp`: the same for semilinear equivalences,
+  for a ring automorphism $`\sigma` and its inverse $`\sigma'`, across universes.
+* {forward}`LinearMap.exists_smul_mem_range_of_rank_eq`: over an integral domain $`R`, a linear map
+  $`f : M \to N` into a finite-rank module $`N` ($`\operatorname{rank}_R(N) < \aleph_0`) whose
+  range has full rank ($`\operatorname{rank}_R(\operatorname{range}(f)) = \operatorname{rank}_R(N)`)
+  has torsion cokernel, i.e., every $`n : N` has a nonzero $`R`-multiple in {name}`LinearMap.range`
+  of $`f`.
+* {forward}`LinearMap.finrank_range_lcomp`: if $`f` has finite-dimensional range, the range of
+  precomposition $`\operatorname{lcomp}(K, U, f)` has dimension
+  $`\operatorname{finrank}_K(\operatorname{range}(f)) \cdot \operatorname{finrank}_K(U)`.
+* {forward}`LinearMap.finrank_range_le_card_sub_of_map_basis_eq_zero`: a linear map killing the
+  vectors $`b(i)`, $`i \in S`, of a finite basis $`b` indexed by $`\iota` has range of dimension at
+  most $`\operatorname{card}(\iota) - \#S`.
 -/
 
 public section
@@ -49,8 +54,8 @@ universe u₁ u₂
 variable {N₁ : Type u₁} {N₂ : Type u₂} [AddCommMonoid N₁] [Module R N₁] [AddCommMonoid N₂]
   [Module R N₂] {σ σ' : R →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- Composing a linear map with semilinear equivalences on both sides, for a ring automorphism `σ`
-and its inverse `σ'`, does not change its rank, even across universes. -/
+/-- Composing a linear map with semilinear equivalences on both sides, for a ring automorphism
+{lean}`σ` and its inverse {lean}`σ'`, does not change its rank, even across universes. -/
 theorem lift_rank_semilinearEquiv_comp_comp (e₁ : M' ≃ₛₗ[σ] M) (e₂ : N₁ ≃ₛₗ[σ'] N₂)
     (f : M →ₗ[R] N₁) :
     Cardinal.lift.{u₁} (e₂.toLinearMap ∘ₛₗ f ∘ₛₗ e₁.toLinearMap).rank =
@@ -68,9 +73,10 @@ theorem rank_equiv_comp_comp (e₁ : M' ≃ₗ[R] M) (e₂ : N ≃ₗ[R] N') (f 
     (e₂.toLinearMap ∘ₗ f ∘ₗ e₁.toLinearMap).rank = f.rank := by
   simpa using lift_rank_semilinearEquiv_comp_comp e₁ e₂ f
 
-/-- Over an integral domain `R`, if `f : M →ₗ[R] N` is a linear map into a finite-rank module `N`
-(`Module.rank R N < Cardinal.aleph0`) with `Module.rank R (LinearMap.range f) = Module.rank R N`,
-then every `n : N` has a nonzero `R`-multiple in `LinearMap.range f`. -/
+/-- Over an integral domain {lean}`R`, if {lean}`f : M →ₗ[R] N` is a linear map into a finite-rank
+module {lean}`N` ({lean}`Module.rank R N < Cardinal.aleph0`) with
+{lean}`Module.rank R (LinearMap.range f) = Module.rank R N`, then every $`n : N` has a nonzero
+{lean}`R`-multiple in {lean}`LinearMap.range f`. -/
 theorem exists_smul_mem_range_of_rank_eq {R M N : Type*} [CommRing R] [IsDomain R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N) (h_lt : Module.rank R N < Cardinal.aleph0)
@@ -84,8 +90,8 @@ theorem exists_smul_mem_range_of_rank_eq {R M N : Type*} [CommRing R] [IsDomain 
   rw [← map_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hmem
   exact ⟨t, ht, hmem⟩
 
-/-- The rank of precomposition by `f` is the rank of `f` times the target dimension.
-Only the range of `f` needs to be finite-dimensional. -/
+/-- The rank of precomposition by {lean}`f` is the rank of {lean}`f` times the target dimension.
+Only the range of {lean}`f` needs to be finite-dimensional. -/
 theorem finrank_range_lcomp {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
     [AddCommGroup W] [Module K W] (f : V →ₗ[K] W) (U : Type*) [AddCommGroup U] [Module K U]
     [FiniteDimensional K (range f)] :
@@ -100,9 +106,9 @@ theorem finrank_range_lcomp {K V W : Type*} [Field K] [AddCommGroup V] [Module K
       f.surjective_rangeRestrict),
     Module.finrank_linearMap]
 
-/-- A linear map killing the vectors `b i`, `i ∈ S`, of a finite basis `b` indexed by `ι` has range
-of dimension at most `Fintype.card ι - #S`: the range is spanned by the images of the other basis
-vectors. -/
+/-- A linear map killing the vectors $`b(i)`, $`i \in S`, of a finite basis {lean}`b` indexed by
+{lean}`ι` has range of dimension at most {lean}`Fintype.card ι - S.card`: the range is spanned by
+the images of the other basis vectors. -/
 theorem finrank_range_le_card_sub_of_map_basis_eq_zero {R M N ι : Type*} [Semiring R]
     [StrongRankCondition R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     [Fintype ι] (b : Module.Basis ι R M) (f : M →ₗ[R] N) (S : Finset ι)

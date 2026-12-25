@@ -8,52 +8,64 @@ module
 public import Mathlib.RingTheory.Derivation.Basic
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.IntegerGrading
 import Mathlib.Algebra.TrivSqZeroExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted derivations of an exterior algebra
 
-Given a commutative `k`-algebra `S`, an `S`-module `M`, and an `S`-algebra endomorphism
-`σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M`, a `σ`-twisted derivation of
-`ExteriorAlgebra S M` over `k` is a `k`-linear endomorphism `D` obeying the `σ`-Leibniz rule
+Given a commutative $`k`-algebra $`S`, an $`S`-module $`M`, and an $`S`-algebra endomorphism
+$`\sigma` of $`\operatorname{ExteriorAlgebra}(S, M)`, a $`\sigma`-twisted derivation of
+$`\operatorname{ExteriorAlgebra}(S, M)` over $`k` is a $`k`-linear endomorphism $`D` obeying the
+$`\sigma`-Leibniz rule
 
-`D (x * y) = D x * y + σ x * D y`.
+$`D(x \cdot y) = D(x) \cdot y + \sigma(x) \cdot D(y)`.
 
-Both ordinary (`σ = AlgHom.id S _`) and graded odd (`σ = CliffordAlgebra.involute`) derivations on
-exterior algebras have this shape. Following Bourbaki (*Algebra*, Chapter III, §10), any compatible
-pair consisting of a `k`-derivation `d₀ : Derivation k S (ExteriorAlgebra S M)` in degree zero and
-a `k`-linear map `d₁ : M →ₗ[k] ExteriorAlgebra S M` in degree one extends uniquely to a `σ`-twisted
-`k`-linear derivation `liftTwistedDerivation` of `ExteriorAlgebra S M`.
+Both ordinary ($`\sigma` the identity {name}`AlgHom.id` over $`S`) and graded odd ($`\sigma` given
+by {name}`CliffordAlgebra.involute`) derivations on exterior algebras have this shape. Following
+Bourbaki (_Algebra_, Chapter III, §10), any compatible pair consisting of a $`k`-derivation $`d_0`,
+a {name}`Derivation` over $`k` from $`S` to $`\operatorname{ExteriorAlgebra}(S, M)`, in degree zero
+and a $`k`-linear map $`d_1` from $`M` to $`\operatorname{ExteriorAlgebra}(S, M)` in degree one
+extends uniquely to a $`\sigma`-twisted $`k`-linear derivation
+{forward (full := ExteriorAlgebra.liftTwistedDerivation)}`liftTwistedDerivation` of
+$`\operatorname{ExteriorAlgebra}(S, M)`.
 
 ## Main definitions
 
-* `ExteriorAlgebra.liftTwistedDerivation`: extends a compatible pair `(d₀, d₁)` to a
-  `σ`-twisted `k`-linear derivation of `ExteriorAlgebra S M`.
+* {forward}`ExteriorAlgebra.liftTwistedDerivation`: extends a compatible pair $`(d_0, d_1)` to a
+  $`\sigma`-twisted $`k`-linear derivation of $`\operatorname{ExteriorAlgebra}(S, M)`.
 
 ## Main results
 
-* `ExteriorAlgebra.liftTwistedDerivation_algebraMap`,
-  `ExteriorAlgebra.liftTwistedDerivation_ι`: action on scalars from `S` and generators from `M`.
-* `ExteriorAlgebra.liftTwistedDerivation_mul`,
-  `ExteriorAlgebra.liftTwistedDerivation_smul`: the `σ`-Leibniz and `S`-scalar Leibniz rules.
-* `ExteriorAlgebra.liftTwistedDerivation_unique`: uniqueness of a `σ`-twisted derivation
-  from its values on `S` and `M`.
-* `ExteriorAlgebra.liftTwistedDerivation_mem_integerGrading`,
-  `ExteriorAlgebra.liftTwistedDerivation_mem_exteriorPower`: grading-shift preservation
-  when `σ` preserves degree one, `d₀` has degree `r`, and `d₁` has degree `r + 1`.
+* {forward}`ExteriorAlgebra.liftTwistedDerivation_algebraMap`,
+  {forward}`ExteriorAlgebra.liftTwistedDerivation_ι`: action on scalars from $`S` and generators
+  from $`M`.
+* {forward}`ExteriorAlgebra.liftTwistedDerivation_mul`,
+  {forward}`ExteriorAlgebra.liftTwistedDerivation_smul`: the $`\sigma`-Leibniz and $`S`-scalar
+  Leibniz rules.
+* {forward}`ExteriorAlgebra.liftTwistedDerivation_unique`: uniqueness of a $`\sigma`-twisted
+  derivation from its values on $`S` and $`M`.
+* {forward}`ExteriorAlgebra.liftTwistedDerivation_mem_integerGrading`,
+  {forward}`ExteriorAlgebra.liftTwistedDerivation_mem_exteriorPower`: grading-shift preservation
+  when $`\sigma` preserves degree one, $`d_0` has degree $`r`, and $`d_1` has degree $`r + 1`.
 
 ## Implementation notes
 
-We reuse Mathlib's `TrivSqZeroExt` over a private bimodule wrapper `TwistedMod σ d₀ hd₀` on
-`ExteriorAlgebra S M`, equipped with the `σ`-twisted left action `a •> m = σ a * m` and the
-ordinary right action `m <• b = m * b` (without an `SMul S` instance, so `TrivSqZeroExt.algebra'`
-cannot fire). Equipping `TrivSqZeroExt (ExteriorAlgebra S M) (TwistedMod σ d₀ hd₀)` with the
-derivation-twisted `Algebra S` structure `s ↦ (s, d₀ s)` and applying `ExteriorAlgebra.lift` to
-`m ↦ (ι m, d₁ m)` produces an `S`-algebra homomorphism whose first projection is the identity and
-whose second projection is `liftTwistedDerivation`.
+We reuse Mathlib's {name}`TrivSqZeroExt` over a private bimodule wrapper
+$`\operatorname{TwistedMod}(\sigma, d_0, hd_0)` on $`\operatorname{ExteriorAlgebra}(S, M)`, equipped
+with the $`\sigma`-twisted left action $`a \cdot> m = \sigma(a) \cdot m` and the ordinary right
+action $`m <\cdot b = m \cdot b` (without an {forward_lean}`SMul S` instance, so
+{name}`TrivSqZeroExt.algebra'` cannot fire). Equipping
+$`\operatorname{TrivSqZeroExt}(\operatorname{ExteriorAlgebra}(S, M), \operatorname{TwistedMod}(\sigma, d_0, hd_0))`
+with the derivation-twisted {forward_lean}`Algebra S` structure $`s \mapsto (s, d_0 s)` and applying
+{name}`ExteriorAlgebra.lift` to $`m \mapsto (\iota m, d_1 m)` produces an $`S`-algebra homomorphism
+whose first projection is the identity and whose second projection is
+{forward (full := ExteriorAlgebra.liftTwistedDerivation)}`liftTwistedDerivation`.
 
 ## References
 
-* N. Bourbaki, *Algebra*, Chapter III, §10.
+* N. Bourbaki, _Algebra_, Chapter III, §10.
 -/
 
 public section
@@ -65,10 +77,13 @@ open TauCeti.ExteriorAlgebra
 variable {k S M : Type*} [CommSemiring k] [CommRing S] [Algebra k S]
   [AddCommGroup M] [Module k M] [Module S M] [IsScalarTower k S M]
 
-/-- Private bimodule wrapper on `ExteriorAlgebra S M` carrying the `σ`-twisted left action
-`a •> m = σ a * m` and ordinary right multiplication `m <• b = m * b`, omitting `SMul S` so that
-`TrivSqZeroExt.algebra'` cannot fire. The phantom parameters `_d₀` and `_hd₀` index the twisted
-`Algebra S` structure on `TrivSqZeroExt (ExteriorAlgebra S M) (TwistedMod σ d₀ hd₀)`. -/
+/-- Private bimodule wrapper on {lean}`ExteriorAlgebra S M` carrying the $`\sigma`-twisted left
+action $`a \cdot> m = \sigma(a) \cdot m` and ordinary right multiplication
+$`m <\cdot b = m \cdot b`, omitting {lean}`SMul S` so that {name}`TrivSqZeroExt.algebra'` cannot
+fire. The phantom parameters {lean}`_d₀` and {lean}`_hd₀` index the twisted {lean}`Algebra S`
+structure on
+$`\operatorname{TrivSqZeroExt}(\operatorname{ExteriorAlgebra}(S, M), \operatorname{TwistedMod}(\sigma, d_0, hd_0))`.
+-/
 private def TwistedMod (_σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (_d₀ : Derivation k S (ExteriorAlgebra S M))
     (_hd₀ : ∀ (s : S) (m : M),
@@ -95,7 +110,8 @@ private instance :
     SMulCommClass (ExteriorAlgebra S M) (ExteriorAlgebra S M)ᵐᵒᵖ (TwistedMod σ d₀ hd₀) where
   smul_comm a b m := (mul_assoc (σ a) m b.unop).symm
 
-/-- Additive equivalence identifying `ExteriorAlgebra S M` with `TwistedMod σ d₀ hd₀`. -/
+/-- Additive equivalence identifying {lean}`ExteriorAlgebra S M` with {lean}`TwistedMod σ d₀ hd₀`.
+-/
 private noncomputable def toTwistedMod (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
     (hd₀ : ∀ (s : S) (m : M),
@@ -247,14 +263,16 @@ private theorem twistedDualLift_fst (d₁ : M →ₗ[k] ExteriorAlgebra S M)
 
 end TwistedDual
 
-/-- **Extension of a compatible `(d₀, d₁)` pair to a `σ`-twisted derivation of
-`ExteriorAlgebra S M`**: given an `S`-algebra endomorphism `σ` of `ExteriorAlgebra S M`, a
-`k`-derivation `d₀ : Derivation k S (ExteriorAlgebra S M)` satisfying
-`d₀ s * ι S m = σ (ι S m) * d₀ s` on generators `m : M`, and a `k`-linear map
-`d₁ : M →ₗ[k] ExteriorAlgebra S M` satisfying `d₁ (s • m) = d₀ s * ι m + s • d₁ m` and
-`d₁ m * ι m + σ (ι m) * d₁ m = 0`, `liftTwistedDerivation` is the `k`-linear endomorphism of
-`ExteriorAlgebra S M` extending `d₀` on `S` and `d₁` on `M` and obeying
-`D (x * y) = D x * y + σ x * D y`. -/
+/-- *Extension of a compatible $`(d_0, d_1)` pair to a {lean}`σ`-twisted derivation of
+{lean}`ExteriorAlgebra S M`*: given an {lean}`S`-algebra endomorphism {lean}`σ` of
+{lean}`ExteriorAlgebra S M`, a {lean}`k`-derivation
+{lean}`d₀ : Derivation k S (ExteriorAlgebra S M)` satisfying
+$`d_0(s) \cdot \iota(S, m) = \sigma(\iota(S, m)) \cdot d_0(s)` on generators $`m : M`, and a
+{lean}`k`-linear map {lean}`d₁ : M →ₗ[k] ExteriorAlgebra S M` satisfying
+$`d_1(s \cdot m) = d_0(s) \cdot \iota(m) + s \cdot d_1(m)` and
+$`d_1(m) \cdot \iota(m) + \sigma(\iota(m)) \cdot d_1(m) = 0`, {name}`liftTwistedDerivation` is the
+{lean}`k`-linear endomorphism of {lean}`ExteriorAlgebra S M` extending {lean}`d₀` on {lean}`S` and
+{lean}`d₁` on {lean}`M` and obeying $`D(x \cdot y) = D(x) \cdot y + \sigma(x) \cdot D(y)`. -/
 noncomputable def liftTwistedDerivation (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
     (hd₀ : ∀ (s : S) (m : M),
@@ -284,7 +302,8 @@ private theorem liftTwistedDerivation_apply (σ : ExteriorAlgebra S M →ₐ[S] 
       (toTwistedMod σ d₀ hd₀).symm
         (twistedDualLift (σ := σ) (d₀ := d₀) (hd₀ := hd₀) d₁ hsmul hsq x).snd := rfl
 
-/-- On scalars `algebraMap S _ s`, `liftTwistedDerivation` acts by `d₀`. -/
+/-- On scalars $`\operatorname{algebraMap}(S, \_, s)`, {name}`liftTwistedDerivation` acts by
+{lean}`d₀`. -/
 @[simp]
 theorem liftTwistedDerivation_algebraMap (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
@@ -297,7 +316,7 @@ theorem liftTwistedDerivation_algebraMap (σ : ExteriorAlgebra S M →ₐ[S] Ext
     liftTwistedDerivation σ d₀ hd₀ d₁ hsmul hsq (algebraMap S (ExteriorAlgebra S M) s) = d₀ s := by
   rw [liftTwistedDerivation_apply, AlgHom.commutes, twistedDual_algebraMap_snd]
 
-/-- `liftTwistedDerivation` annihilates `1`. -/
+/-- {name}`liftTwistedDerivation` annihilates $`1`. -/
 @[simp]
 theorem liftTwistedDerivation_one (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
@@ -310,7 +329,7 @@ theorem liftTwistedDerivation_one (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAl
   rw [← map_one (algebraMap S (ExteriorAlgebra S M)), liftTwistedDerivation_algebraMap,
     Derivation.map_one_eq_zero]
 
-/-- On degree-one generators `ι S m`, `liftTwistedDerivation` acts by `d₁`. -/
+/-- On degree-one generators {lean}`ι S m`, {name}`liftTwistedDerivation` acts by {lean}`d₁`. -/
 @[simp]
 theorem liftTwistedDerivation_ι (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
@@ -324,7 +343,7 @@ theorem liftTwistedDerivation_ι (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlg
   rw [liftTwistedDerivation_apply, twistedDualLift, ExteriorAlgebra.lift_ι_apply]
   simp [twistedDualGenerator]
 
-/-- **The `σ`-twisted Leibniz rule** for `liftTwistedDerivation`. -/
+/-- *The {lean}`σ`-twisted Leibniz rule* for {name}`liftTwistedDerivation`. -/
 theorem liftTwistedDerivation_mul (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
     (hd₀ : ∀ (s : S) (m : M),
@@ -340,7 +359,7 @@ theorem liftTwistedDerivation_mul (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAl
     toTwistedMod_symm_smul, toTwistedMod_symm_op_smul, twistedDualLift_fst, twistedDualLift_fst,
     ← liftTwistedDerivation_apply, ← liftTwistedDerivation_apply, add_comm]
 
-/-- Scalar multiplication by `s : S` obeys `D (s • x) = d₀ s * x + s • D x`. -/
+/-- Scalar multiplication by $`s : S` obeys $`D(s \cdot x) = d_0(s) \cdot x + s \cdot D(x)`. -/
 @[simp]
 theorem liftTwistedDerivation_smul (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
@@ -355,9 +374,9 @@ theorem liftTwistedDerivation_smul (σ : ExteriorAlgebra S M →ₐ[S] ExteriorA
   rw [Algebra.smul_def, liftTwistedDerivation_mul, liftTwistedDerivation_algebraMap,
     AlgHom.commutes, ← Algebra.smul_def]
 
-/-- **Uniqueness of `liftTwistedDerivation`**: any `k`-linear map on `ExteriorAlgebra S M` that
-extends `d₀` on `S`, extends `d₁` on `M`, and satisfies the `σ`-Leibniz rule equals
-`liftTwistedDerivation`. -/
+/-- *Uniqueness of {name}`liftTwistedDerivation`*: any {lean}`k`-linear map on
+{lean}`ExteriorAlgebra S M` that extends {lean}`d₀` on {lean}`S`, extends {lean}`d₁` on {lean}`M`,
+and satisfies the {lean}`σ`-Leibniz rule equals {name}`liftTwistedDerivation`. -/
 theorem liftTwistedDerivation_unique (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
     (hd₀ : ∀ (s : S) (m : M),
@@ -377,9 +396,10 @@ theorem liftTwistedDerivation_unique (σ : ExteriorAlgebra S M →ₐ[S] Exterio
   | mul x y ihx ihy => rw [hmul, liftTwistedDerivation_mul, ihx, ihy]
   | add x y ihx ihy => rw [map_add, map_add, ihx, ihy]
 
-/-- **Integer grading shift of `liftTwistedDerivation`**: if `σ` sends generators into degree `1`,
-`d₀` lands in degree `r : ℤ`, and `d₁` lands in degree `r + 1`, then `liftTwistedDerivation` maps
-`integerGrading S M p` into `integerGrading S M (p + r)`. -/
+/-- *Integer grading shift of {name}`liftTwistedDerivation`*: if {lean}`σ` sends generators into
+degree $`1`, {lean}`d₀` lands in degree $`r : \mathbb{Z}`, and {lean}`d₁` lands in degree $`r + 1`,
+then {name}`liftTwistedDerivation` maps {lean}`integerGrading S M p` into
+{lean}`integerGrading S M (p + r)`. -/
 theorem liftTwistedDerivation_mem_integerGrading
     (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))
@@ -423,9 +443,10 @@ theorem liftTwistedDerivation_mem_integerGrading
         exact SetLike.mul_mem_graded (hσ v) ih
       exact add_mem h₁ h₂
 
-/-- **Exterior-power degree shift of `liftTwistedDerivation`**: if `σ` sends generators into
-`⋀[S]^1 M`, `d₀` lands in `⋀[S]^r M`, and `d₁` lands in `⋀[S]^(r + 1) M`, then
-`liftTwistedDerivation` maps `⋀[S]^n M` into `⋀[S]^(n + r) M`. -/
+/-- *Exterior-power degree shift of {name}`liftTwistedDerivation`*: if {lean}`σ` sends generators
+into {lean}`⋀[S]^1 M`, {lean}`d₀` lands in {lean}`⋀[S]^r M`, and {lean}`d₁` lands in
+{lean}`⋀[S]^(r + 1) M`, then {name}`liftTwistedDerivation` maps {lean}`⋀[S]^n M` into
+{lean}`⋀[S]^(n + r) M`. -/
 theorem liftTwistedDerivation_mem_exteriorPower
     (σ : ExteriorAlgebra S M →ₐ[S] ExteriorAlgebra S M)
     (d₀ : Derivation k S (ExteriorAlgebra S M))

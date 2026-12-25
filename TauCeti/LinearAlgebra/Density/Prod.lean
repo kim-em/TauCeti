@@ -10,42 +10,48 @@ public import TauCeti.LinearAlgebra.Determinant.Prod
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Basis.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities on products of vector spaces
 
-A density `μ` on a real vector space `V` with a basis of `m` vectors and a density `ν` on `W`
-with a basis of `n` vectors have a **product** `μ.prod ν`, a density on `V × W` in degree
-`m + n`. It is determined by its value on the ordered product `(b × c)` of bases `b` of `V` and
-`c` of `W`, the basis `(b 0, 0), …, (b (m - 1), 0), (0, c 0), …, (0, c (n - 1))`:
+A density $`\mu` on a real vector space $`V` with a basis of $`m` vectors and a density $`\nu` on
+$`W` with a basis of $`n` vectors have a *product* $`\operatorname{prod}(\mu, \nu)`, a density on
+$`V \times W` in degree $`m + n`. It is determined by its value on the ordered product
+$`(b \times c)` of bases $`b` of $`V` and $`c` of $`W`, the basis
+$`(b 0, 0), \ldots, (b (m - 1), 0), (0, c 0), \ldots, (0, c (n - 1))`:
 
-`(μ.prod ν) (b × c) = μ b * ν c`
+$`\operatorname{prod}(\mu, \nu)(b \times c) = \mu(b) \cdot \nu(c)`
 
-(`TauCeti.Density.prod_apply_reindex_prod`), and more generally
-`(μ.prod ν) (v × w) = μ v * ν w` for all tuples `v` of `V` and `w` of `W`
-(`TauCeti.Density.prod_apply_append`). The right side does not depend on the choice of the bases,
-because a change of product bases has the product determinant (`Module.Basis.det_prod`). The
-product is bilinear (`TauCeti.Density.prodₗ`). On top-dimensional densities it vanishes only
-when a factor does (`TauCeti.Density.prod_eq_zero_iff`), and it identifies the tensor product of
-the density lines of `V` and `W` with the density line of `V × W`
-(`TauCeti.Density.prodTensorEquiv`). This is the linear algebra behind the identification of the
-density bundle of a product manifold with the external tensor product of the density bundles of
-its factors.
+({forward}`TauCeti.Density.prod_apply_reindex_prod`), and more generally
+$`\operatorname{prod}(\mu, \nu)(v \times w) = \mu(v) \cdot \nu(w)` for all tuples $`v` of $`V` and
+$`w` of $`W` ({forward}`TauCeti.Density.prod_apply_append`). The right side does not depend on the
+choice of the bases, because a change of product bases has the product determinant
+({name}`Module.Basis.det_prod`). The product is bilinear ({forward}`TauCeti.Density.prodₗ`). On
+top-dimensional densities it vanishes only when a factor does
+({forward}`TauCeti.Density.prod_eq_zero_iff`), and it identifies the tensor product of the density
+lines of $`V` and $`W` with the density line of $`V \times W`
+({forward}`TauCeti.Density.prodTensorEquiv`). This is the linear algebra behind the identification
+of the density bundle of a product manifold with the external tensor product of the density bundles
+of its factors.
 
 The product is natural for the transport of densities along linear equivalences
-(`TauCeti.Density.map_prod_map`).
+({forward}`TauCeti.Density.map_prod_map`).
 
-The construction of the product through one choice of factor bases, and the proof that it does
-not depend on this choice, follow `Orientation.prod` in
-`TauCeti/LinearAlgebra/Orientation/Prod.lean`.
+The construction of the product through one choice of factor bases, and the proof that it does not
+depend on this choice, follow
+{name (scope := "TauCeti.LinearAlgebra.Orientation.Prod")}`Orientation.prod` in
+{module -checked}`TauCeti.LinearAlgebra.Orientation.Prod`.
 
-Following `LinearMap.det`, the product is defined to be `0` when `V` or `W` has no basis of the
-prescribed size or the degrees do not add up; then there is no top-dimensional density to
+Following {name}`LinearMap.det`, the product is defined to be $`0` when $`V` or $`W` has no basis of
+the prescribed size or the degrees do not add up; then there is no top-dimensional density to
 multiply.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16,
   Densities.
 -/
 
@@ -64,20 +70,21 @@ variable {V V' W W' : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [
 /-! ### The product of two densities -/
 
 open Classical in
-/-- The **product** of a density `μ` on `V` and a density `ν` on `W`: the density on `V × W` in
-degree `k = m + n` whose value on the ordered product of bases `b` of `V` and `c` of `W` is
-`μ b * ν c` (`TauCeti.Density.prod_apply_reindex_prod`). It is defined through one choice of such
-bases, and does not depend on it (`TauCeti.Density.prod_eq_density`). It is `0` when `V` or `W`
-has no basis of the prescribed size, or when `m + n ≠ k`. -/
+/-- The *product* of a density {lean}`μ` on {lean}`V` and a density {lean}`ν` on {lean}`W`: the
+density on $`V \times W` in degree $`k = m + n` whose value on the ordered product of bases $`b` of
+{lean}`V` and $`c` of {lean}`W` is $`\mu(b) \cdot \nu(c)`
+({forward}`TauCeti.Density.prod_apply_reindex_prod`). It is defined through one choice of such
+bases, and does not depend on it ({forward}`TauCeti.Density.prod_eq_density`). It is $`0` when
+{lean}`V` or {lean}`W` has no basis of the prescribed size, or when $`m + n \ne k`. -/
 def prod (μ : Density V m) (ν : Density W n) : Density (V × W) k :=
   if h : Nonempty (Basis (Fin m) ℝ V) ∧ Nonempty (Basis (Fin n) ℝ W) ∧ m + n = k then
     ((h.1.some.prod h.2.1.some).reindex (finSumFinEquiv.trans (finCongr h.2.2))).density
       (μ h.1.some * ν h.2.1.some)
   else 0
 
-/-- Changing the factor bases changes the product basis by the product of the two determinants,
-so the density with value `μ b * ν c` on the product of `b` and `c` does not depend on `b`
-and `c`. -/
+/-- Changing the factor bases changes the product basis by the product of the two determinants, so
+the density with value {lean}`μ b * ν c` on the product of {lean}`b` and {lean}`c` does not depend
+on {lean}`b` and {lean}`c`. -/
 private theorem density_reindex_prod_eq (μ : Density V m) (ν : Density W n)
     (b b' : Basis (Fin m) ℝ V) (c c' : Basis (Fin n) ℝ W) (h : m + n = k) :
     ((b.prod c).reindex (finSumFinEquiv.trans (finCongr h))).density (μ b * ν c) =
@@ -91,8 +98,8 @@ private theorem density_reindex_prod_eq (μ : Density V m) (ν : Density W n)
     μ.apply_eq_abs_det_mul b b', ν.apply_eq_abs_det_mul c c', abs_mul]
   ring
 
-/-- The product of densities is the density with value `μ b * ν c` on the ordered product of any
-two bases `b` of `V` and `c` of `W`. -/
+/-- The product of densities is the density with value {lean}`μ b * ν c` on the ordered product of
+any two bases {lean}`b` of {lean}`V` and {lean}`c` of {lean}`W`. -/
 theorem prod_eq_density (μ : Density V m) (ν : Density W n) (b : Basis (Fin m) ℝ V)
     (c : Basis (Fin n) ℝ W) (h : m + n = k) :
     μ.prod ν = ((b.prod c).reindex (finSumFinEquiv.trans (finCongr h))).density (μ b * ν c) := by
@@ -102,7 +109,7 @@ theorem prod_eq_density (μ : Density V m) (ν : Density W n) (b : Basis (Fin m)
   exact density_reindex_prod_eq μ ν _ b _ c h
 
 /-- Without bases of the prescribed sizes, or when the degrees do not add up, the product is
-`0`. -/
+$`0`. -/
 theorem prod_eq_zero_of_not (μ : Density V m) (ν : Density W n)
     (h : ¬(Nonempty (Basis (Fin m) ℝ V) ∧ Nonempty (Basis (Fin n) ℝ W) ∧ m + n = k)) :
     (μ.prod ν : Density (V × W) k) = 0 := by
@@ -115,16 +122,17 @@ theorem prod_apply_eq_abs_det_mul (μ : Density V m) (ν : Density W n) (b : Bas
       (μ b * ν c) := by
   rw [prod_eq_density μ ν b c h, Basis.density_apply]
 
-/-- **The product density on product bases.** On the ordered product of bases `b` of `V` and `c`
-of `W`, the product density takes the value `μ b * ν c`. -/
+/-- *The product density on product bases.* On the ordered product of bases {lean}`b` of {lean}`V`
+and {lean}`c` of {lean}`W`, the product density takes the value {lean}`μ b * ν c`. -/
 theorem prod_apply_reindex_prod (μ : Density V m) (ν : Density W n) (b : Basis (Fin m) ℝ V)
     (c : Basis (Fin n) ℝ W) (h : m + n = k) :
     μ.prod ν ((b.prod c).reindex (finSumFinEquiv.trans (finCongr h))) = μ b * ν c := by
   rw [prod_eq_density μ ν b c h, Basis.density_apply_self]
 
-/-- **The product density on product tuples.** For tuples `v` of `V` and `w` of `W`, the product
-density takes the value `μ v * ν w` on `(v 0, 0), …, (v (m - 1), 0), (0, w 0), …, (0, w (n - 1))`,
-indexed by `Fin k` for `m + n = k`. -/
+/-- *The product density on product tuples.* For tuples {lean}`v` of {lean}`V` and {lean}`w` of
+{lean}`W`, the product density takes the value {lean}`μ v * ν w` on
+$`(v 0, 0), \ldots, (v (m - 1), 0), (0, w 0), \ldots, (0, w (n - 1))`, indexed by {lean}`Fin k` for
+$`m + n = k`. -/
 theorem prod_apply_append [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] (μ : Density V m)
     (ν : Density W n) (hm : finrank ℝ V = m) (hn : finrank ℝ W = n) (h : m + n = k)
     (v : Fin m → V) (w : Fin n → W) :
@@ -151,9 +159,9 @@ theorem prod_apply_append [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] (�
   conv_rhs => rw [hv, hw, comp_apply, comp_apply]
   ring
 
-/-- Two densities on `V × W` agree if they agree on every ordered product of bases of `V` and `W`
-and, when there are no such bases or `m + n ≠ k`, agree outright. This reduces identities between
-products of densities to their values on product bases. -/
+/-- Two densities on $`V \times W` agree if they agree on every ordered product of bases of
+{lean}`V` and {lean}`W` and, when there are no such bases or $`m + n \ne k`, agree outright. This
+reduces identities between products of densities to their values on product bases. -/
 private theorem ext_prod (m n : ℕ) {ρ ρ' : Density (V × W) k}
     (h₀ : ¬(Nonempty (Basis (Fin m) ℝ V) ∧ Nonempty (Basis (Fin n) ℝ W) ∧ m + n = k) → ρ = ρ')
     (h₁ : ∀ (b : Basis (Fin m) ℝ V) (c : Basis (Fin n) ℝ W) (h : m + n = k),
@@ -228,8 +236,8 @@ theorem zero_prod (ν : Density W n) : ((0 : Density V m).prod ν : Density (V �
 theorem prod_zero (μ : Density V m) : (μ.prod (0 : Density W n) : Density (V × W) k) = 0 :=
   (prodₗ V W m n k μ).map_zero
 
-/-- When `V` and `W` have dimensions `m` and `n` and `m + n = k`, a product of densities
-vanishes only when one of its factors does. -/
+/-- When {lean}`V` and {lean}`W` have dimensions {lean}`m` and {lean}`n` and $`m + n = k`, a product
+of densities vanishes only when one of its factors does. -/
 theorem prod_eq_zero_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] (hm : finrank ℝ V = m)
     (hn : finrank ℝ W = n) (h : m + n = k) {μ : Density V m} {ν : Density W n} :
     (μ.prod ν : Density (V × W) k) = 0 ↔ μ = 0 ∨ ν = 0 := by
@@ -238,10 +246,11 @@ theorem prod_eq_zero_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] (hm
   rw [← apply_basis_eq_zero_iff _ ((b.prod c).reindex (finSumFinEquiv.trans (finCongr h))),
     prod_apply_reindex_prod, mul_eq_zero, apply_basis_eq_zero_iff, apply_basis_eq_zero_iff]
 
-/-- **The density line of a product.** For finite-dimensional `V` and `W` of dimensions `m` and
-`n` and `m + n = k`, the product of densities is a linear equivalence from the tensor product of
-the density lines of `V` and `W` onto the density line of `V × W`, sending `μ ⊗ ν` to
-`μ.prod ν` (`TauCeti.Density.prodTensorEquiv_tmul`). -/
+/-- *The density line of a product.* For finite-dimensional {lean}`V` and {lean}`W` of dimensions
+{lean}`m` and {lean}`n` and $`m + n = k`, the product of densities is a linear equivalence from the
+tensor product of the density lines of {lean}`V` and {lean}`W` onto the density line of
+$`V \times W`, sending $`\mu \otimes \nu` to $`\operatorname{prod}(\mu, \nu)`
+({forward}`TauCeti.Density.prodTensorEquiv_tmul`). -/
 def prodTensorEquiv [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] (hm : finrank ℝ V = m)
     (hn : finrank ℝ W = n) (h : m + n = k) :
     Density V m ⊗[ℝ] Density W n ≃ₗ[ℝ] Density (V × W) k :=
@@ -257,7 +266,7 @@ theorem prodTensorEquiv_tmul [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
   rw [prod_eq_density μ ν (finBasisOfFinrankEq ℝ V hm) (finBasisOfFinrankEq ℝ W hn) h]
   simp [prodTensorEquiv]
 
-/-- The inverse of `TauCeti.Density.prodTensorEquiv` on a product of densities. -/
+/-- The inverse of {name}`TauCeti.Density.prodTensorEquiv` on a product of densities. -/
 @[simp]
 theorem prodTensorEquiv_symm_prod [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (hm : finrank ℝ V = m) (hn : finrank ℝ W = n) (h : m + n = k) (μ : Density V m)

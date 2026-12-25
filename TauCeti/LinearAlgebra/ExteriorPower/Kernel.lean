@@ -10,13 +10,15 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Minor
 
+set_option doc.verso true
+
 /-!
 # The kernel of the exterior-square action
 
 An endomorphism of a free module with at least three basis vectors acts trivially on its exterior
 square exactly when it is scalar multiplication by a scalar whose square is one; in particular it
 is then an automorphism. This holds over any commutative ring, including in characteristic two.
-Without zero divisors the scalars are `±1`. The rank restriction is essential: in rank two the
+Without zero divisors the scalars are $`\pm1`. The rank restriction is essential: in rank two the
 exterior square detects only the determinant.
 
 This criterion identifies the kernel of the exterior-square realization of the six-dimensional
@@ -42,7 +44,7 @@ theorem exteriorPower_ιMulti_apply_eq_of_map_eq_id {f : M ≃ₗ[R] M}
     fin_cases i <;> simp
   simpa only [map_apply_ιMulti, LinearEquiv.coe_toLinearMap, hv, LinearMap.id_apply] using h
 
-/-- If an endomorphism acts trivially on the exterior square, it preserves every `2 × 2` minor
+/-- If an endomorphism acts trivially on the exterior square, it preserves every $`2 \times 2` minor
 cut out by a pair of linear functionals. -/
 theorem exteriorPower_pairing_eq_of_map_eq_id {f : M →ₗ[R] M}
     (hf : exteriorPower.map 2 f = LinearMap.id) (φ ψ : Module.Dual R M) (x y : M) :
@@ -77,7 +79,7 @@ theorem Module.Basis.exteriorPower_map_eq_id_iff (b : Module.Basis ι R M)
     simp [AlternatingMap.map_smul_univ, hc]
 
 /-- Over a ring without zero divisors, an endomorphism of a free module with at least three basis
-vectors acts trivially on the exterior square exactly when it is `±1`. In characteristic two
+vectors acts trivially on the exterior square exactly when it is $`\pm1`. In characteristic two
 these coincide. -/
 theorem Module.Basis.exteriorPower_map_eq_id_iff_eq_or_eq_neg_id
     [NoZeroDivisors R] (b : Module.Basis ι R M) (hι : 3 ≤ ENat.card ι) (f : M →ₗ[R] M) :

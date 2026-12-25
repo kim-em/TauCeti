@@ -8,14 +8,16 @@ module
 public import TauCeti.LinearAlgebra.ExteriorPower.ProjectiveDeterminant
 public import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
 
+set_option doc.verso true
+
 /-!
 # Duality of determinant lines
 
 The line of the dual is canonically dual to the original determinant line. The pairing
-is the sum over the rank loci of the exterior pairings. On the locus of rank `n` it pairs
-a wedge of `n` functionals with a wedge of `n` vectors by the determinant of evaluations.
+is the sum over the rank loci of the exterior pairings. On the locus of rank $`n` it pairs
+a wedge of $`n` functionals with a wedge of $`n` vectors by the determinant of evaluations.
 
-This extends `exteriorPower.pairingDualEquiv` to varying rank and gives the underlying
+This extends {name}`exteriorPower.pairingDualEquiv` to varying rank and gives the underlying
 isomorphism for the determinant representation of a contragredient.
 -/
 
@@ -64,7 +66,7 @@ private theorem surjective_detPairing :
   simp [detPairing_ofExteriorPower, hφ, ← mul_assoc, (isIdempotentElem_rankIdempotent n).eq]
 
 variable (R M) in
-/-- **The determinant line of the dual is the dual of the determinant line**, via the
+/-- *The determinant line of the dual is the dual of the determinant line*, via the
 determinant of the evaluation pairing on each rank locus. -/
 noncomputable def projectiveDeterminantDualEquiv :
     projectiveDeterminant R (Dual R M) ≃ₗ[R] Dual R (projectiveDeterminant R M) :=
@@ -79,8 +81,8 @@ theorem projectiveDeterminantDualEquiv_apply (φ : projectiveDeterminant R (Dual
           (projectiveDeterminantComponent n x) := by
   simp [projectiveDeterminantDualEquiv, detPairing, LinearMap.sum_apply]
 
-/-- On the rank-`n` pieces the pairing is the exterior pairing multiplied by the
-rank idempotent. In particular it vanishes if the rank is nowhere `n`. -/
+/-- On the rank-{lean}`n` pieces the pairing is the exterior pairing multiplied by the
+rank idempotent. In particular it vanishes if the rank is nowhere {lean}`n`. -/
 @[simp]
 theorem projectiveDeterminantDualEquiv_apply_ofExteriorPower (n : ℕ)
     (φ : ⋀[R]^n (Dual R M)) (x : ⋀[R]^n M) :

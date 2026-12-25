@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.DirectSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of maps compatible with an exhaustive filtration
 
-Let `N 0 ≤ N 1 ≤ ⋯` be an increasing sequence of submodules of `M`, and `f j : Q j → M` linear
-maps with values in `N (j + 1)`. The sum `DirectSum.toModule R ℕ M f` out of `⨁ j, Q j` is
-injective when `f j q ∈ N j` forces `q = 0`, and surjective when `N 0 = ⊥`, the filtration is
-exhaustive, and every element of `N (J + 1)` is congruent modulo `N J` to a value of `f J`.
+Let $`N 0 \le N 1 \le \cdots` be an increasing sequence of submodules of $`M`, and
+$`f j : Q j \to M` linear maps with values in $`N(j + 1)`. The sum
+{name}`DirectSum.toModule` of the maps $`f` out of $`\bigoplus j, Q j` is injective when
+$`f j q \in N j` forces $`q = 0`, and surjective when $`N 0 = \bot`, the filtration is
+exhaustive, and every element of $`N(J + 1)` is congruent modulo $`N(J)` to a value of $`f(J)`.
 
 ## Main declarations
 
-* `DirectSum.toModule_injective_of_filtration`
-* `DirectSum.toModule_surjective_of_filtration`
+* {forward}`DirectSum.toModule_injective_of_filtration`
+* {forward}`DirectSum.toModule_surjective_of_filtration`
 -/
 
 public section
@@ -32,9 +36,10 @@ section Injective
 variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M] {Q : ℕ → Type*}
   [∀ j, AddCommGroup (Q j)] [∀ j, Module R (Q j)]
 
-/-- The sum of maps `f j : Q j → M` out of the pieces of a direct sum is injective when `f j`
-lands in the `(j + 1)`-st step of an increasing filtration of `M` and `f j q ∈ N j` implies
-`q = 0`; this forces each `f j` to be injective with image meeting `N j` only in `0`. -/
+/-- The sum of maps $`f j : Q j \to M` out of the pieces of a direct sum is injective when $`f(j)`
+lands in the $`(j + 1)`-st step of an increasing filtration of {lean}`M` and $`f j q \in N j`
+implies $`q = 0`; this forces each $`f(j)` to be injective with image meeting $`N(j)` only in $`0`.
+-/
 theorem toModule_injective_of_filtration (N : ℕ → Submodule R M) (hN : Monotone N)
     (f : ∀ j, Q j →ₗ[R] M) (hmem : ∀ j q, f j q ∈ N (j + 1))
     (hzero : ∀ j q, f j q ∈ N j → q = 0) :
@@ -86,9 +91,9 @@ section Surjective
 variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M] {Q : ℕ → Type*}
   [∀ j, AddCommMonoid (Q j)] [∀ j, Module R (Q j)]
 
-/-- The sum of maps `f j : Q j → M` out of the pieces of a direct sum is surjective when the
-filtration `N` of `M` starts at `⊥`, is exhaustive, and every element of `N (J + 1)` is congruent
-modulo `N J` to a value of `f J`. -/
+/-- The sum of maps $`f j : Q j \to M` out of the pieces of a direct sum is surjective when the
+filtration {lean}`N` of {lean}`M` starts at {lean}`(⊥ : Submodule R M)`, is exhaustive, and every
+element of $`N(J + 1)` is congruent modulo $`N(J)` to a value of $`f(J)`. -/
 theorem toModule_surjective_of_filtration (N : ℕ → Submodule R M) (h0 : N 0 = ⊥)
     (htop : ⨆ j, N j = ⊤) (f : ∀ j, Q j →ₗ[R] M)
     (hsplit : ∀ J, ∀ x ∈ N (J + 1), ∃ q, x - f J q ∈ N J) :

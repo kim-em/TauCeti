@@ -12,78 +12,92 @@ public import TauCeti.Order.Hom.PowersetCard
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of a system of linear forms
 
-For `p` linear forms `l 0, …, l (p - 1)` on `R^ι`, the wedge `l 0 ∧ ⋯ ∧ l (p - 1)` is a linear form
-on `⋀^p R^ι`. Here the exterior power is read in Plücker coordinates, as the space
-`Set.powersetCard ι p → R` of `TauCeti.plucker`, so the wedge is the linear form whose coefficient
-at a `p`-subset `s` is the Plücker coordinate at `s` of the rows of coefficients of the `l a`. On
-the Plücker vector of `p` vectors it is the determinant of the matrix of values,
-**Laplace's identity**, which is the Cauchy–Binet formula
-`TauCeti.det_mul_transpose_eq_sum_plucker_mul`.
+For $`p` linear forms $`l 0, \ldots, l (p - 1)` on $`R^{\iota}`, the wedge
+$`l 0 \land \cdots \land l (p - 1)` is a linear form on $`\bigwedge^p R^{\iota}`. Here the exterior
+power is read in Plücker coordinates, as the space {forward_lean}`Set.powersetCard ι p → R` of
+{name}`TauCeti.plucker`, so the wedge is the linear form whose coefficient at a $`p`-subset $`s` is
+the Plücker coordinate at $`s` of the rows of coefficients of the $`l a`. On the Plücker vector of
+$`p` vectors it is the determinant of the matrix of values, *Laplace's identity*, which is the
+Cauchy–Binet formula {name}`TauCeti.det_mul_transpose_eq_sum_plucker_mul`.
 
-A family of forms indexed by a linearly ordered type `κ` gives a family of wedges indexed by the
-`p`-subsets of `κ`. Biorthogonality passes to the wedges: if `l i (y j) = δ i j`, then the wedge of
-the forms indexed by `T` takes the value `δ T T'` on the Plücker vector of the vectors indexed by
-`T'`. Over a field this shows that the wedges of linearly independent forms are linearly
-independent. The Plücker vectors of the `p`-subfamilies of a linearly independent family of
-vectors are independent too, by Mathlib's `exteriorPower.ιMulti_family_linearIndependent_field`.
+A family of forms indexed by a linearly ordered type $`\kappa` gives a family of wedges indexed by
+the $`p`-subsets of $`\kappa`. Biorthogonality passes to the wedges: if $`l i (y j) = \delta i j`,
+then the wedge of the forms indexed by $`T` takes the value $`\delta T T'` on the Plücker vector of
+the vectors indexed by $`T'`. Over a field this shows that the wedges of linearly independent forms
+are linearly independent. The Plücker vectors of the $`p`-subfamilies of a linearly independent
+family of vectors are independent too, by Mathlib's
+{name}`exteriorPower.ιMulti_family_linearIndependent_field`.
 
-For a basis `x 0, …, x (N - 1)` of `K^ι` and `k + p = N`, the span `TauCeti.wedgeSpan k p x` of the
-Plücker vectors of the `p`-subfamilies of `x` that meet the first `k` indices depends only on the
-span of `x 0, …, x (k - 1)`, and determines it. It is the kernel of the wedge of the last `p`
-coordinate forms of the basis, a hyperplane that misses the Plücker vector of the top block
-`x k, …, x (N - 1)`, indexed by `TauCeti.topBlock`.
+For a basis $`x 0, \ldots, x (N - 1)` of $`K^{\iota}` and $`k + p = N`, the span
+{forward}`TauCeti.wedgeSpan` $`k`, $`p`, $`x` of the Plücker vectors of the $`p`-subfamilies of $`x`
+that meet the first $`k` indices depends only on the span of $`x 0, \ldots, x (k - 1)`, and
+determines it. It is the kernel of the wedge of the last $`p` coordinate forms of the basis, a
+hyperplane that misses the Plücker vector of the top block $`x k, \ldots, x (N - 1)`, indexed by
+{name}`TauCeti.topBlock`.
 
 These are the exterior powers of a system of forms on which Schmidt's Subspace Theorem runs its
-argument in `⋀^p`: an approximation domain of the forms `l` gives one of the wedges, and the
-subspace found in `⋀^p` is converted back to a subspace of `K^ι` through `wedgeSpan`.
+argument in $`\bigwedge^p`: an approximation domain of the forms $`l` gives one of the wedges, and
+the subspace found in $`\bigwedge^p` is converted back to a subspace of $`K^{\iota}` through
+{forward (full := TauCeti.wedgeSpan)}`wedgeSpan`.
 
 ## Main definitions
 
-* `TauCeti.wedgeForm l`: the wedge of `p` linear forms, a linear form on Plücker coordinates.
-* `TauCeti.wedgeForms l p`: the wedges of a family of forms, indexed by the `p`-subsets.
-* `TauCeti.wedgeSpan k p x`: the span of the Plücker vectors of the `p`-subfamilies of `x` that
-  meet the first `k` indices.
+* {forward}`TauCeti.wedgeForm` $`l`: the wedge of $`p` linear forms, a linear form on Plücker
+  coordinates.
+* {forward}`TauCeti.wedgeForms` $`l` $`p`: the wedges of a family of forms, indexed by the
+  $`p`-subsets.
+* {forward}`TauCeti.wedgeSpan` $`k`, $`p`, $`x`: the span of the Plücker vectors of the
+  $`p`-subfamilies of $`x` that meet the first $`k` indices.
 
 ## Main results
 
-* `TauCeti.wedgeForm_plucker` and `TauCeti.plucker_pi_apply`: Laplace's identity
-  `(l 0 ∧ ⋯ ∧ l (p - 1)) (y 0 ∧ ⋯ ∧ y (p - 1)) = det (l a (y b))`, reading the Plücker coordinates
-  of `(l k (x b))_{b, k}` as the values of `wedgeForms l p` at `plucker x`.
-* `TauCeti.wedgeForms_plucker_comp_eq_ite`: biorthogonality passes to the wedges.
-* `TauCeti.linearIndependent_wedgeForms` and `TauCeti.linearIndependent_plucker_comp`: the wedges
-  of independent forms, and of independent vectors, are independent.
-* `TauCeti.mem_span_iff_forall_plucker_mem_wedgeSpan` and `TauCeti.wedgeSpan_eq_wedgeSpan_iff`:
-  the span of the wedges meeting the first `k` indices determines, and is determined by, the span
-  of the first `k` vectors.
-* `TauCeti.wedgeSpan_eq_ker`, `TauCeti.plucker_topBlock_notMem_wedgeSpan` and
-  `TauCeti.finrank_wedgeSpan_add_one`: it is the kernel of the wedge of the last `p` coordinate
-  forms, a hyperplane missing the wedge of the top block.
+* {forward}`TauCeti.wedgeForm_plucker` and {forward}`TauCeti.plucker_pi_apply`: Laplace's identity
+  $`(l 0 \land \cdots \land l (p - 1))(y 0 \land \cdots \land y (p - 1)) = \det(l a (y b))`, reading
+  the Plücker coordinates of $`(l k (x b))_{b, k}` as the values of {forward}`TauCeti.wedgeForms`
+  $`l` $`p` at $`\operatorname{plucker}(x)`.
+* {forward}`TauCeti.wedgeForms_plucker_comp_eq_ite`: biorthogonality passes to the wedges.
+* {forward}`TauCeti.linearIndependent_wedgeForms` and
+  {forward}`TauCeti.linearIndependent_plucker_comp`: the wedges of independent forms, and of
+  independent vectors, are independent.
+* {forward}`TauCeti.mem_span_iff_forall_plucker_mem_wedgeSpan` and
+  {forward}`TauCeti.wedgeSpan_eq_wedgeSpan_iff`: the span of the wedges meeting the first $`k`
+  indices determines, and is determined by, the span of the first $`k` vectors.
+* {forward}`TauCeti.wedgeSpan_eq_ker`, {forward}`TauCeti.plucker_topBlock_notMem_wedgeSpan` and
+  {forward}`TauCeti.finrank_wedgeSpan_add_one`: it is the kernel of the wedge of the last $`p`
+  coordinate forms, a hyperplane missing the wedge of the top block.
 
 ## Implementation notes
 
 The exterior power is read in coordinates because the geometry of numbers downstream works with
-forms on a coordinate space `κ → K`; Mathlib's pairing of `⋀[R]^p M` with `⋀[R]^p (Dual R M)`
-enters only through the Cauchy–Binet formula. The determinant of the system of wedges (the
-Sylvester–Franke theorem) is not needed: independence comes from a biorthogonal family. The
-description of `wedgeSpan` uses no pairing between `⋀^p` and `⋀^k` either: if a coordinate form
-`f j₀` with `j₀ ≥ k` does not vanish on `u`, putting `u` in place of `x j₀` in the top block gives
-a wedge on which the kernel form takes the value `f j₀ u`, by Cramer's rule.
+forms on a coordinate space $`\kappa \to K`; Mathlib's pairing of $`\bigwedge_R^p M` with
+$`\bigwedge_R^p \operatorname{Dual}(R, M)` enters only through the Cauchy–Binet formula. The
+determinant of the system of wedges (the Sylvester–Franke theorem) is not needed: independence comes
+from a biorthogonal family. The description of {forward (full := TauCeti.wedgeSpan)}`wedgeSpan` uses
+no pairing between $`\bigwedge^p` and $`\bigwedge^k` either: if a coordinate form $`f j_0` with
+$`j_0 \ge k` does not vanish on $`u`, putting $`u` in place of $`x j_0` in the top block gives a
+wedge on which the kernel form takes the value $`f j_0 u`, by Cramer's rule.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.2, (7.16), 7.5.30 and Lemma 7.5.33.
 
 The definitions, statements and proofs follow Ralf Stephan's
-`DiophantineApproximation/WedgeForm.lean` in
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/WedgeForm.lean),
-commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0), restated for Tau Ceti's
-`TauCeti.plucker`, over a commutative ring where the argument allows and for forms and vectors
-indexed by an arbitrary linearly ordered type.
+[DiophantineApproximation/WedgeForm.lean][WedgeForm] in
+[the rwst/Subspace-Theorems repository](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/WedgeForm.lean),
+commit [09835cb23557ae5ae0cf55a9c4ab9055f5d60338][SubspaceTheorems-09835cb] (Apache 2.0), restated
+for Tau Ceti's {name}`TauCeti.plucker`, over a commutative ring where the argument allows and for
+forms and vectors indexed by an arbitrary linearly ordered type.
+
+[WedgeForm]: https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/WedgeForm.lean
+[SubspaceTheorems-09835cb]: https://github.com/rwst/Subspace-Theorems/tree/09835cb23557ae5ae0cf55a9c4ab9055f5d60338
 -/
 
 public section
@@ -94,25 +108,26 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {ι κ : Type*} [LinearOrder ι] [LinearOrder κ] {p : ℕ}
 
-/-! ### The wedge of `p` forms -/
+/-! ### The wedge of $`p` forms -/
 
 section Fintype
 
 variable [Fintype ι]
 
-/-- **The wedge of `p` linear forms** `l 0 ∧ ⋯ ∧ l (p - 1)`, as a linear form on the Plücker
-coordinates `powersetCard ι p → R`: its coefficient at a `p`-subset `s` is the Plücker coordinate
-at `s` of the rows of coefficients `l a (Pi.single j 1)` of the forms. -/
+/-- *The wedge of {lean}`p` linear forms* $`l 0 \land \cdots \land l (p - 1)`, as a linear form on
+the Plücker coordinates {lean}`powersetCard ι p → R`: its coefficient at a {lean}`p`-subset $`s` is
+the Plücker coordinate at $`s` of the rows of coefficients {lean}`fun a j ↦ l a (Pi.single j 1)` of
+the forms. -/
 noncomputable def wedgeForm (l : Fin p → Dual R (ι → R)) : Dual R (powersetCard ι p → R) :=
   ∑ s, plucker (fun a j ↦ l a (Pi.single j 1)) s • LinearMap.proj s
 
-/-- The wedge of `p` forms evaluated on a vector of Plücker coordinates. -/
+/-- The wedge of {lean}`p` forms evaluated on a vector of Plücker coordinates. -/
 theorem wedgeForm_apply (l : Fin p → Dual R (ι → R)) (z : powersetCard ι p → R) :
     wedgeForm l z = ∑ s, plucker (fun a j ↦ l a (Pi.single j 1)) s * z s := by
   simp [wedgeForm]
 
-/-- **Laplace's identity** (Bombieri–Gubler (7.16)): the wedge of `p` forms takes the value
-`det (l a (y b))` on the Plücker vector of `p` vectors `y`. -/
+/-- *Laplace's identity* (Bombieri–Gubler (7.16)): the wedge of {lean}`p` forms takes the value
+$`\det(l(a, y(b)))` on the Plücker vector of {lean}`p` vectors {lean}`y`. -/
 @[simp]
 theorem wedgeForm_plucker (l : Fin p → Dual R (ι → R)) (y : Fin p → ι → R) :
     wedgeForm l (plucker y) = (Matrix.of fun a b ↦ l a (y b)).det := by
@@ -124,14 +139,14 @@ theorem wedgeForm_plucker (l : Fin p → Dual R (ι → R)) (y : Fin p → ι �
 
 /-! ### The wedges of a family of forms -/
 
-/-- **The wedges of a family of forms**: for each `p`-subset `T` of the index type `κ`, the wedge
-of the forms indexed by `T`, taken in increasing order. -/
+/-- *The wedges of a family of forms*: for each {lean}`p`-subset $`T` of the index type {lean}`κ`,
+the wedge of the forms indexed by $`T`, taken in increasing order. -/
 noncomputable def wedgeForms (l : κ → Dual R (ι → R)) (p : ℕ) :
     powersetCard κ p → Dual R (powersetCard ι p → R) :=
   fun T ↦ wedgeForm (l ∘ ofFinEmbEquiv.symm T)
 
-/-- The wedge of the forms indexed by `T` is the wedge of the subfamily `l ∘ T`, with `T`
-enumerated in increasing order. -/
+/-- The wedge of the forms indexed by {lean}`T` is the wedge of the subfamily $`l \circ T`, with
+{lean}`T` enumerated in increasing order. -/
 theorem wedgeForms_apply (l : κ → Dual R (ι → R)) (p : ℕ) (T : powersetCard κ p) :
     wedgeForms l p T = wedgeForm (l ∘ ofFinEmbEquiv.symm T) := (rfl)
 
@@ -142,8 +157,8 @@ theorem wedgeForms_plucker (l : κ → Dual R (ι → R)) (p : ℕ) (T : powerse
     wedgeForms l p T (plucker y) = (Matrix.of fun a b ↦ l (ofFinEmbEquiv.symm T a) (y b)).det := by
   simp [wedgeForms_apply]
 
-/-- The Plücker coordinates of a family `x` transformed coordinatewise by linear forms `l` are the
-values of the wedge forms `wedgeForms l p` at `plucker x`. -/
+/-- The Plücker coordinates of a family {lean}`x` transformed coordinatewise by linear forms
+{lean}`l` are the values of the wedge forms {lean}`wedgeForms l p` at {lean}`plucker x`. -/
 theorem plucker_pi_apply (l : κ → Dual R (ι → R)) (x : Fin p → ι → R)
     (T : powersetCard κ p) :
     plucker (fun b k ↦ l k (x b)) T = wedgeForms l p T (plucker x) := by
@@ -152,8 +167,9 @@ theorem plucker_pi_apply (l : κ → Dual R (ι → R)) (x : Fin p → ι → R)
   ext i j
   simp
 
-/-- **Biorthogonality passes to the wedges**: if `l i (y j) = δ i j`, then the wedge of the forms
-indexed by `T` takes the value `δ T T'` on the Plücker vector of the vectors indexed by `T'`. -/
+/-- *Biorthogonality passes to the wedges*: if $`l i (y j) = \delta i j`, then the wedge of the
+forms indexed by {lean}`T` takes the value $`\delta T T'` on the Plücker vector of the vectors
+indexed by {lean}`T'`. -/
 theorem wedgeForms_plucker_comp_eq_ite {l : κ → Dual R (ι → R)} {y : κ → ι → R}
     (h : ∀ i j, l i (y j) = if i = j then 1 else 0) (p : ℕ) (T T' : powersetCard κ p) :
     wedgeForms l p T (plucker (y ∘ ofFinEmbEquiv.symm T')) = if T = T' then 1 else 0 := by
@@ -175,7 +191,7 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- **The wedges of linearly independent forms are linearly independent** (Bombieri–Gubler
+/-- *The wedges of linearly independent forms are linearly independent* (Bombieri–Gubler
 7.5.30). -/
 theorem linearIndependent_wedgeForms {l : κ → Dual K (ι → K)} (hl : LinearIndependent K l)
     (p : ℕ) : LinearIndependent K (wedgeForms l p) := by
@@ -189,8 +205,8 @@ end Field
 
 end Fintype
 
-/-- **The wedges of linearly independent vectors are linearly independent**: for a linearly
-independent family `x`, the Plücker vectors of its `p`-subfamilies. -/
+/-- *The wedges of linearly independent vectors are linearly independent*: for a linearly
+independent family {lean}`x`, the Plücker vectors of its {lean}`p`-subfamilies. -/
 theorem linearIndependent_plucker_comp [Finite ι] {K : Type*} [Field K] {x : κ → ι → K}
     (hx : LinearIndependent K x) (p : ℕ) :
     LinearIndependent K fun J : powersetCard κ p ↦ plucker (x ∘ ofFinEmbEquiv.symm J) := by
@@ -202,26 +218,27 @@ theorem linearIndependent_plucker_comp [Finite ι] {K : Type*} [Field K] {x : κ
   ext J s
   simp [e, plucker_eq_repr_ιMulti, exteriorPower.ιMulti_family]
 
-/-! ### The wedges of a basis that meet the first `k` indices -/
+/-! ### The wedges of a basis that meet the first $`k` indices -/
 
 section WedgeSpan
 
 variable {N : ℕ}
 
-/-- **The span of the wedges that meet the first `k` indices** (Bombieri–Gubler, Lemma 7.5.33):
-for a family `x` of `N` vectors, the span of the Plücker vectors of the `p`-subfamilies `x ∘ J`
-whose index set `J` contains an index below `k`. -/
+/-- *The span of the wedges that meet the first {lean}`k` indices* (Bombieri–Gubler, Lemma 7.5.33):
+for a family {lean}`x` of {lean}`N` vectors, the span of the Plücker vectors of the
+{lean}`p`-subfamilies $`x \circ J` whose index set $`J` contains an index below {lean}`k`. -/
 noncomputable def wedgeSpan (k p : ℕ) (x : Fin N → ι → R) : Submodule R (powersetCard ι p → R) :=
   Submodule.span R ((fun J ↦ plucker (x ∘ ofFinEmbEquiv.symm J)) ''
     {J : powersetCard (Fin N) p | ∃ j ∈ J, (j : ℕ) < k})
 
-/-- The Plücker vector of a `p`-subfamily meeting the first `k` indices lies in `wedgeSpan`. -/
+/-- The Plücker vector of a {lean}`p`-subfamily meeting the first {lean}`k` indices lies in
+{name}`wedgeSpan`. -/
 theorem plucker_comp_mem_wedgeSpan {k : ℕ} (x : Fin N → ι → R) {J : powersetCard (Fin N) p}
     (hJ : ∃ j ∈ J, (j : ℕ) < k) : plucker (x ∘ ofFinEmbEquiv.symm J) ∈ wedgeSpan k p x :=
   Submodule.subset_span ⟨J, hJ, rfl⟩
 
-/-- `wedgeSpan` is contained in a submodule exactly when every Plücker vector of a `p`-subfamily
-meeting the first `k` indices is. -/
+/-- {name}`wedgeSpan` is contained in a submodule exactly when every Plücker vector of a
+{lean}`p`-subfamily meeting the first {lean}`k` indices is. -/
 theorem wedgeSpan_le_iff {k : ℕ} {x : Fin N → ι → R} {U : Submodule R (powersetCard ι p → R)} :
     wedgeSpan k p x ≤ U ↔
       ∀ J : powersetCard (Fin N) p, (∃ j ∈ J, (j : ℕ) < k) →
@@ -232,9 +249,9 @@ theorem wedgeSpan_le_iff {k : ℕ} {x : Fin N → ι → R} {U : Submodule R (po
 variable [Fintype ι] {K : Type*} [Field K] {x : Fin (Fintype.card ι) → ι → K}
   {f : Fin (Fintype.card ι) → Dual K (ι → K)}
 
-/-- **The span of the wedges meeting the first `k` indices is a kernel**: for a basis `x` with
-biorthogonal forms `f`, it is the kernel of the wedge of the last `p` forms `f k, …, f (N - 1)`.
-It is a hyperplane by `finrank_wedgeSpan_add_one`. -/
+/-- *The span of the wedges meeting the first {lean}`k` indices is a kernel*: for a basis {lean}`x`
+with biorthogonal forms {lean}`f`, it is the kernel of the wedge of the last {lean}`p` forms
+$`f k, \ldots, f (N - 1)`. It is a hyperplane by {forward}`finrank_wedgeSpan_add_one`. -/
 theorem wedgeSpan_eq_ker (hf : ∀ i j, f i (x j) = if i = j then 1 else 0) {k : ℕ}
     (h : k + p = Fintype.card ι) :
     wedgeSpan k p x = LinearMap.ker (wedgeForms f p (topBlock h)) := by
@@ -257,8 +274,9 @@ theorem wedgeSpan_eq_ker (hf : ∀ i j, f i (x j) = if i = j then 1 else 0) {k :
     · exact Submodule.smul_mem _ _
         (plucker_comp_mem_wedgeSpan x ((exists_lt_iff_ne_topBlock h).2 hJ))
 
-/-- For a basis `x` with biorthogonal forms `f`, a vector lies in the span of the first `k`
-vectors exactly when the wedge of the last `p` forms kills every wedge of `p` vectors through it. -/
+/-- For a basis {lean}`x` with biorthogonal forms {lean}`f`, a vector lies in the span of the first
+{lean}`k` vectors exactly when the wedge of the last {lean}`p` forms kills every wedge of {lean}`p`
+vectors through it. -/
 private theorem mem_span_iff_forall_wedgeForms_eq_zero
     (hf : ∀ i j, f i (x j) = if i = j then 1 else 0) {k : ℕ} (h : k + p = Fintype.card ι)
     (u : ι → K) :
@@ -315,10 +333,10 @@ private theorem mem_span_iff_forall_wedgeForms_eq_zero
       ha₀] at H₀
     exact hj₀ H₀
 
-/-- **The wedges meeting the first `k` indices determine the span of the first `k` vectors**
-(Bombieri–Gubler, Lemma 7.5.33): for a basis `x` and `k + p = #ι`, a vector lies in the span of
-`x 0, …, x (k - 1)` exactly when the Plücker vector of every family of `p` vectors containing it
-lies in `wedgeSpan k p x`. -/
+/-- *The wedges meeting the first {lean}`k` indices determine the span of the first {lean}`k`
+vectors* (Bombieri–Gubler, Lemma 7.5.33): for a basis {lean}`x` and {lean}`k + p = Fintype.card ι`,
+a vector lies in the span of $`x 0, \ldots, x (k - 1)` exactly when the Plücker vector of every
+family of {lean}`p` vectors containing it lies in {lean}`wedgeSpan k p x`. -/
 theorem mem_span_iff_forall_plucker_mem_wedgeSpan (hx : LinearIndependent K x) {k : ℕ}
     (h : k + p = Fintype.card ι) (u : ι → K) :
     u ∈ Submodule.span K (x '' {j | (j : ℕ) < k}) ↔
@@ -327,9 +345,10 @@ theorem mem_span_iff_forall_plucker_mem_wedgeSpan (hx : LinearIndependent K x) {
   rw [wedgeSpan_eq_ker hf h]
   exact mem_span_iff_forall_wedgeForms_eq_zero hf h u
 
-/-- **The span of the wedges meeting the first `k` indices depends only on the span of the first
-`k` vectors, and determines it** (Bombieri–Gubler, Lemma 7.5.33): for two bases `x` and `x'` and
-`k + p = #ι`, the two `wedgeSpan`s agree exactly when `x` and `x'` have the same first `k`-span. -/
+/-- *The span of the wedges meeting the first {lean}`k` indices depends only on the span of the
+first {lean}`k` vectors, and determines it* (Bombieri–Gubler, Lemma 7.5.33): for two bases {lean}`x`
+and {lean}`x'` and {lean}`k + p = Fintype.card ι`, the two {name}`wedgeSpan`s agree exactly when
+{lean}`x` and {lean}`x'` have the same first {lean}`k`-span. -/
 theorem wedgeSpan_eq_wedgeSpan_iff {x' : Fin (Fintype.card ι) → ι → K}
     (hx : LinearIndependent K x) (hx' : LinearIndependent K x') {k : ℕ}
     (h : k + p = Fintype.card ι) :
@@ -352,8 +371,8 @@ theorem wedgeSpan_eq_wedgeSpan_iff {x' : Fin (Fintype.card ι) → ι → K}
       exact Submodule.subset_span ⟨j, hjk, rfl⟩
     exact le_antisymm (key hx' hW) (key hx hW.symm)
 
-/-- **The wedge of the top block is not in the span of the others**: in particular `wedgeSpan` is
-a proper subspace. -/
+/-- *The wedge of the top block is not in the span of the others*: in particular {name}`wedgeSpan`
+is a proper subspace. -/
 theorem plucker_topBlock_notMem_wedgeSpan (hx : LinearIndependent K x) {k : ℕ}
     (h : k + p = Fintype.card ι) :
     plucker (x ∘ ofFinEmbEquiv.symm (topBlock h)) ∉ wedgeSpan k p x := by
@@ -363,8 +382,9 @@ theorem plucker_topBlock_notMem_wedgeSpan (hx : LinearIndependent K x) {k : ℕ}
 
 end WedgeSpan
 
-/-- For `k + p = N`, the wedges of an independent family of length `N` that meet the first `k`
-indices span a space of dimension `N.choose p - 1`. Only the top block is omitted. -/
+/-- For $`k + p = N`, the wedges of an independent family of length {lean}`N` that meet the first
+{lean}`k` indices span a space of dimension {lean}`N.choose p - 1`. Only the top block is omitted.
+-/
 theorem finrank_wedgeSpan_add_one [Finite ι] {K : Type*} [Field K] {N k : ℕ}
     {x : Fin N → ι → K} (hx : LinearIndependent K x) (h : k + p = N) :
     finrank K (wedgeSpan k p x) + 1 = N.choose p := by
@@ -391,7 +411,7 @@ example [Fintype ι] (l : Fin 2 → Dual R (ι → R)) (y : Fin 2 → ι → R) 
 
 /-- In `ℚ³` with `k = 1`, the wedge `e₀ ∧ (e₁ + e₂)` has a factor in the span of `e₀`, so it lies
 in the span of the wedges meeting the first index, while the top wedge `e₁ ∧ e₂` does not. A span
-of the wedges *contained in* the first `k` indices would be `0` here. -/
+of the wedges _contained in_ the first `k` indices would be `0` here. -/
 example :
     let e : Fin (Fintype.card (Fin 3)) → Fin 3 → ℚ :=
       Pi.basisFun ℚ (Fin 3) ∘ Fin.cast (Fintype.card_fin 3)

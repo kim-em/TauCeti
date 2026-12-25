@@ -14,12 +14,14 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.Group.Semiconj
 import TauCeti.LinearAlgebra.End.Centralizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Centralizer orbits on the projective line
 
 On a plane the centralizer has dimension four for a scalar operator and two otherwise.
 In the nonscalar case, every eigenline is fixed and the other lines form a single orbit.
-By `Module.End.encard_eigenlines_eq_encard_spectrum`, the complement has one point per
+By {name}`Module.End.encard_eigenlines_eq_encard_spectrum`, the complement has one point per
 distinct eigenvalue in the ground field, hence at most two points.
 The orbit is open in any T₁ topology on the projective line. No splitting or separability
 hypothesis on the characteristic polynomial is needed.

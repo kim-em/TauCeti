@@ -12,24 +12,30 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.StdBasis
 import TauCeti.LinearAlgebra.Eigenspace.Split
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizable matrices are conjugate to diagonal ones in the special linear group
 
-An endomorphism `f` of a finite-dimensional vector space is diagonalizable when its eigenspaces
-span the space, `⨆ μ, f.eigenspace μ = ⊤`; over an algebraically closed field this is the case
-exactly when `f` is semisimple (`Module.End.IsSemisimple.iSup_eigenspace_eq_top` and
-`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`), and it then has a basis of eigenvectors
-(`Module.End.exists_basis_apply_eq_smul`). This file turns that basis, for a square matrix `A`,
-into a matrix `P` of determinant one with `A * P = P * diagonal d`. So a diagonalizable matrix is
-conjugate to a diagonal matrix inside the special linear group, not merely inside the general
-linear group: a column of `P` may be rescaled by the inverse of the determinant without changing
-the eigenvector it holds.
+An endomorphism $`f` of a finite-dimensional vector space is diagonalizable when its eigenspaces
+span the space, $`\bigsqcup_{\mu} \operatorname{eigenspace}(f, \mu) = \top`; over an algebraically
+closed field this is the case exactly when $`f` is semisimple
+({name (scope := "Mathlib.LinearAlgebra.Eigenspace.Semisimple")}`Module.End.IsSemisimple.iSup_eigenspace_eq_top`
+and
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.Semisimple")}`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`),
+and it then has a basis of eigenvectors ({name}`Module.End.exists_basis_apply_eq_smul`). This file
+turns that basis, for a square matrix $`A`, into a matrix $`P` of determinant one with
+$`A \cdot P = P \cdot \operatorname{diagonal}(d)`. So a diagonalizable matrix is conjugate to a
+diagonal matrix inside the special linear group, not merely inside the general linear group: a
+column of $`P` may be rescaled by the inverse of the determinant without changing the eigenvector it
+holds.
 
 ## Main results
 
-* `Matrix.exists_mul_eq_mul_diagonal_of_iSup_eigenspace_eq_top`: a diagonalizable square matrix is
-  conjugate to a diagonal matrix by an element of the special linear group.
+* {forward}`Matrix.exists_mul_eq_mul_diagonal_of_iSup_eigenspace_eq_top`: a diagonalizable square
+  matrix is conjugate to a diagonal matrix by an element of the special linear group.
 -/
 
 public section
@@ -42,9 +48,10 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **A diagonalizable matrix is conjugate to a diagonal matrix in the special linear group**: if
-the eigenspaces of `A` span `n → K`, then `A * P = P * diagonal d` for some `P` of determinant
-one. The columns of `P` are eigenvectors of `A`, rescaled to make the determinant one.
+/-- *A diagonalizable matrix is conjugate to a diagonal matrix in the special linear group*: if the
+eigenspaces of {lean}`A` span $`n \to K`, then $`A \cdot P = P \cdot \operatorname{diagonal}(d)` for
+some $`P` of determinant one. The columns of $`P` are eigenvectors of {lean}`A`, rescaled to make
+the determinant one.
 -/
 theorem exists_mul_eq_mul_diagonal_of_iSup_eigenspace_eq_top {A : Matrix n n K}
     (hA : ⨆ μ : K, Module.End.eigenspace A.mulVecLin μ = ⊤) :

@@ -9,71 +9,80 @@ public import TauCeti.LinearAlgebra.Determinant.Exact
 public import TauCeti.LinearAlgebra.Exact
 import Mathlib.LinearAlgebra.Contraction
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of direct sums
 
-For finite-dimensional vector spaces `U` and `W`, the short exact sequence
-`0 → U → U × W → W → 0` identifies `det U ⊗ det W` with `det (U × W)`
-(`TauCeti.detLineProdEquiv`), sending `(u₁ ∧ ⋯ ∧ uₐ) ⊗ (w₁ ∧ ⋯ ∧ w_c)` to
-`(u₁, 0) ∧ ⋯ ∧ (uₐ, 0) ∧ (0, w₁) ∧ ⋯ ∧ (0, w_c)`. Exchanging the factors costs the sign
-`(-1) ^ (dim U * dim W)` (`TauCeti.detLineCongr_prodComm_detLineProdEquiv`). The isomorphism
-`TauCeti.detLineProdEquiv` is the exterior product of the images of its factors
-(`TauCeti.coe_detLineProdEquiv_tmul_eq_mul`), natural in both factors and associative without a
-sign (`TauCeti.detLineCongr_prodAssoc_detLineProdEquiv`). Together with the dual product
-`TauCeti.detLineDualProdEquiv`, this assembles the gathering isomorphism
-`TauCeti.detLineTensorDualProdEquiv` for products of pairs of determinant lines and dual
+For finite-dimensional vector spaces $`U` and $`W`, the short exact sequence
+$`0 \to U \to U \times W \to W \to 0` identifies $`\det U \otimes \det W` with $`\det (U \times W)`
+({forward}`TauCeti.detLineProdEquiv`), sending
+$`(u_1 \land \cdots \land u_a) \otimes (w_1 \land \cdots \land w_c)` to
+$`(u_1, 0) \land \cdots \land (u_a, 0) \land (0, w_1) \land \cdots \land (0, w_c)`. Exchanging the
+factors costs the sign $`(-1)^{\dim U \cdot \dim W}`
+({forward}`TauCeti.detLineCongr_prodComm_detLineProdEquiv`). The isomorphism
+{forward}`TauCeti.detLineProdEquiv` is the exterior product of the images of its factors
+({forward}`TauCeti.coe_detLineProdEquiv_tmul_eq_mul`), natural in both factors and associative
+without a sign ({forward}`TauCeti.detLineCongr_prodAssoc_detLineProdEquiv`). Together with the dual
+product {forward}`TauCeti.detLineDualProdEquiv`, this assembles the gathering isomorphism
+{forward}`TauCeti.detLineTensorDualProdEquiv` for products of pairs of determinant lines and dual
 determinant lines, which is likewise natural and associative without a sign (its commutativity is
-proved in `TauCeti.LinearAlgebra.Determinant.DirectSum.Comm`).
+proved in {module -checked}`TauCeti.LinearAlgebra.Determinant.DirectSum.Comm`).
 
-The product of two four-term exact sequences `0 → Aᵢ → Bᵢ → Cᵢ → Dᵢ → 0` is exact, and its
-isomorphism `det (B₁ × B₂) ⊗ (det (C₁ × C₂))^* ≃ det (A₁ × A₂) ⊗ (det (D₁ × D₂))^*`
-(`TauCeti.detLineFourTermEquiv`) is the product of the isomorphisms of the two sequences, read
-through `TauCeti.detLineTensorDualProdEquiv`, up to the Koszul sign
-`(-1) ^ (dim A₂ * dim (range g₁) + dim (range g₂) * dim D₁)`
-(`TauCeti.detLineFourTermEquiv_prodMap`). A Fredholm operator `T` stabilized by finitely many
-directions `D : Λ → F` has the exact sequence `0 → ker T → ker (T.coprod D) → Λ → coker T → 0`
-through which its determinant line is computed, so this product law is the step toward comparing
-the stabilized determinant line of a direct sum of operators, stabilized by the direct sum of the
+The product of two four-term exact sequences $`0 \to A_i \to B_i \to C_i \to D_i \to 0` is exact,
+and its isomorphism
+$`\det (B_1 \times B_2) \otimes (\det (C_1 \times C_2))^* \simeq \det (A_1 \times A_2) \otimes (\det (D_1 \times D_2))^*`
+({name}`TauCeti.detLineFourTermEquiv`) is the product of the isomorphisms of the two sequences, read
+through {forward}`TauCeti.detLineTensorDualProdEquiv`, up to the Koszul sign
+$`(-1)^{\dim A_2 \cdot \dim (\operatorname{range} g_1) + \dim (\operatorname{range} g_2) \cdot \dim D_1}`
+({forward}`TauCeti.detLineFourTermEquiv_prodMap`). A Fredholm operator $`T` stabilized by finitely
+many directions $`D : \Lambda \to F` has the exact sequence
+$`0 \to \ker T \to \ker (\operatorname{coprod}(T, D)) \to \Lambda \to \operatorname{coker} T \to 0`
+through which its determinant line is computed, so this product law is the step toward comparing the
+stabilized determinant line of a direct sum of operators, stabilized by the direct sum of the
 stabilizers, with those of the summands; that comparison is made in
-`TauCeti.Analysis.Fredholm.DeterminantLine.DirectSum`.
+{module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.DirectSum`.
 
 For the direct sum isomorphism of determinant lines of linear maps
-(`LinearMap.detLineProdMapEquiv`), see `TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap`.
+({name (scope := "TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap")}`TauCeti.LinearMap.detLineProdMapEquiv`),
+see {module -checked}`TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap`.
 
 ## Main declarations
 
-* `TauCeti.detLineProdEquiv`: `det U ⊗ det W ≃ det (U × W)`, the isomorphism of a short exact
-  sequence (`TauCeti.detLineProdEquiv_def`), with its value
-  `TauCeti.coe_detLineProdEquiv_tmul`, also on arbitrary lifts of the second factor
-  (`TauCeti.coe_detLineProdEquiv_tmul_snd_comp`).
-* `TauCeti.detLineCongr_prodComm_detLineProdEquiv`: exchanging the factors costs
-  `(-1) ^ (dim U * dim W)`.
-* `TauCeti.coe_detLineProdEquiv_tmul_eq_mul`: `TauCeti.detLineProdEquiv` is the exterior product
-  of the images of the factors; `TauCeti.map_prodMap_coe_detLineProdEquiv_tmul` computes its
-  image under a product map.
-* `TauCeti.detLineCongr_prodCongr_detLineProdEquiv`: naturality in both factors.
-* `TauCeti.detLineCongr_prodAssoc_detLineProdEquiv`: associativity, without a sign.
-* `TauCeti.detLineDualProdEquiv`: the isomorphism `(det V₁)^* ⊗ (det V₂)^* ≃ (det (V₁ × V₂))^*`,
-  with its value `TauCeti.detLineDualProdEquiv_tmul_apply` and its naturality
-  `TauCeti.detLineDualProdEquiv_tmul_comp_detLineCongr_prodCongr`.
-* `TauCeti.detLineDualProdEquiv_detLineEquivOfFinrankEqZero`: the trivializations of the
+* {forward}`TauCeti.detLineProdEquiv`: $`\det U \otimes \det W \simeq \det (U \times W)`, the
+  isomorphism of a short exact sequence ({forward}`TauCeti.detLineProdEquiv_def`), with its value
+  {forward}`TauCeti.coe_detLineProdEquiv_tmul`, also on arbitrary lifts of the second factor
+  ({forward}`TauCeti.coe_detLineProdEquiv_tmul_snd_comp`).
+* {forward}`TauCeti.detLineCongr_prodComm_detLineProdEquiv`: exchanging the factors costs
+  $`(-1)^{\dim U \cdot \dim W}`.
+* {forward}`TauCeti.coe_detLineProdEquiv_tmul_eq_mul`: {forward}`TauCeti.detLineProdEquiv` is the
+  exterior product of the images of the factors;
+  {forward}`TauCeti.map_prodMap_coe_detLineProdEquiv_tmul` computes its image under a product map.
+* {forward}`TauCeti.detLineCongr_prodCongr_detLineProdEquiv`: naturality in both factors.
+* {forward}`TauCeti.detLineCongr_prodAssoc_detLineProdEquiv`: associativity, without a sign.
+* {forward}`TauCeti.detLineDualProdEquiv`: the isomorphism
+  $`(\det V_1)^* \otimes (\det V_2)^* \simeq (\det (V_1 \times V_2))^*`, with its value
+  {forward}`TauCeti.detLineDualProdEquiv_tmul_apply` and its naturality
+  {forward}`TauCeti.detLineDualProdEquiv_tmul_comp_detLineCongr_prodCongr`.
+* {forward}`TauCeti.detLineDualProdEquiv_detLineEquivOfFinrankEqZero`: the trivializations of the
   determinant lines of zero-dimensional spaces multiply to that of their product.
-* `TauCeti.detLineTensorDualProdEquiv`: the isomorphism
-  `(det U₁ ⊗ (det V₁)^*) ⊗ (det U₂ ⊗ (det V₂)^*) ≃ det (U₁ × U₂) ⊗ (det (V₁ × V₂))^*`.
-* `TauCeti.detLineDualProdEquiv_assoc`,
-  `TauCeti.congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv`: like
-  `TauCeti.detLineProdEquiv`, the dual product and the gathering isomorphism are associative,
-  without a sign.
-* `TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_assoc`: the associativity of the
+* {forward}`TauCeti.detLineTensorDualProdEquiv`: the isomorphism
+  $`(\det U_1 \otimes (\det V_1)^*) \otimes (\det U_2 \otimes (\det V_2)^*) \simeq \det (U_1 \times U_2) \otimes (\det (V_1 \times V_2))^*`.
+* {forward}`TauCeti.detLineDualProdEquiv_assoc`,
+  {forward}`TauCeti.congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv`: like
+  {forward}`TauCeti.detLineProdEquiv`, the dual product and the gathering isomorphism are
+  associative, without a sign.
+* {forward}`TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_assoc`: the associativity of the
   gathering isomorphism, transported along compatible isomorphisms of the partial products.
-* `TauCeti.detLineFourTermEquiv_prodMap`: the four-term isomorphism of a product of exact
+* {forward}`TauCeti.detLineFourTermEquiv_prodMap`: the four-term isomorphism of a product of exact
   sequences is the product of the four-term isomorphisms, up to a Koszul sign.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, [arXiv:1304.6368](https://arxiv.org/abs/1304.6368) (the canonical
   isomorphisms of determinant lines and their sign conventions).
@@ -92,14 +101,17 @@ section Prod
 variable (K : Type*) [Field K] (U W : Type*) [AddCommGroup U] [Module K U] [AddCommGroup W]
   [Module K W] [FiniteDimensional K U] [FiniteDimensional K W]
 
-/-- **The determinant line of a product.** The isomorphism `det U ⊗ det W ≃ det (U × W)` of the
-short exact sequence `0 → U → U × W → W → 0`. It sends `(u₁ ∧ ⋯ ∧ uₐ) ⊗ (w₁ ∧ ⋯ ∧ w_c)` to
-`(u₁, 0) ∧ ⋯ ∧ (uₐ, 0) ∧ (0, w₁) ∧ ⋯ ∧ (0, w_c)` (`TauCeti.coe_detLineProdEquiv_tmul`). -/
+/-- *The determinant line of a product.* The isomorphism
+$`\det U \otimes \det W \simeq \det (U \times W)` of the short exact sequence
+$`0 \to U \to U \times W \to W \to 0`. It sends
+$`(u_1 \land \cdots \land u_a) \otimes (w_1 \land \cdots \land w_c)` to
+$`(u_1, 0) \land \cdots \land (u_a, 0) \land (0, w_1) \land \cdots \land (0, w_c)`
+({forward}`TauCeti.coe_detLineProdEquiv_tmul`). -/
 def detLineProdEquiv : detLine K U ⊗[K] detLine K W ≃ₗ[K] detLine K (U × W) :=
   detLineShortExactEquiv LinearMap.inl_injective Function.Exact.inl_snd LinearMap.snd_surjective
 
-/-- `TauCeti.detLineProdEquiv` is the isomorphism of determinant lines of the short exact sequence
-`0 → U → U × W → W → 0`. -/
+/-- {name}`TauCeti.detLineProdEquiv` is the isomorphism of determinant lines of the short exact
+sequence $`0 \to U \to U \times W \to W \to 0`. -/
 theorem detLineProdEquiv_def :
     detLineProdEquiv K U W =
       detLineShortExactEquiv LinearMap.inl_injective Function.Exact.inl_snd
@@ -108,9 +120,10 @@ theorem detLineProdEquiv_def :
 
 variable {K U W}
 
-/-- `TauCeti.detLineProdEquiv` sends `(u₁ ∧ ⋯ ∧ uₐ) ⊗ (w₁ ∧ ⋯ ∧ w_c)` to
-`(u₁, 0) ∧ ⋯ ∧ (uₐ, 0) ∧ (0, w₁) ∧ ⋯ ∧ (0, w_c)`, as elements of the exterior algebra of
-`U × W`. -/
+/-- {name}`TauCeti.detLineProdEquiv` sends
+$`(u_1 \land \cdots \land u_a) \otimes (w_1 \land \cdots \land w_c)` to
+$`(u_1, 0) \land \cdots \land (u_a, 0) \land (0, w_1) \land \cdots \land (0, w_c)`, as elements of
+the exterior algebra of $`U \times W`. -/
 @[simp]
 theorem coe_detLineProdEquiv_tmul (u : Fin (finrank K U) → U) (w : Fin (finrank K W) → W) :
     (detLineProdEquiv K U W (exteriorPower.ιMulti K _ u ⊗ₜ exteriorPower.ιMulti K _ w) :
@@ -122,9 +135,11 @@ theorem coe_detLineProdEquiv_tmul (u : Fin (finrank K U) → U) (w : Fin (finran
   rwa [← Function.comp_assoc, ← LinearMap.coe_comp, LinearMap.snd_comp_inr, LinearMap.id_coe,
     Function.id_comp] at h
 
-/-- `TauCeti.detLineProdEquiv` sends `(u₁ ∧ ⋯ ∧ uₐ) ⊗ (w₁ ∧ ⋯ ∧ w_c)` to
-`(u₁, 0) ∧ ⋯ ∧ (uₐ, 0) ∧ v₁ ∧ ⋯ ∧ v_c` for any lifts `vᵢ` of the `wᵢ` to `U × W`: the components of
-the `vᵢ` in `U` do not contribute, since `(u₁, 0), …, (uₐ, 0)` already span `U × 0`. -/
+/-- {name}`TauCeti.detLineProdEquiv` sends
+$`(u_1 \land \cdots \land u_a) \otimes (w_1 \land \cdots \land w_c)` to
+$`(u_1, 0) \land \cdots \land (u_a, 0) \land v_1 \land \cdots \land v_c` for any lifts $`v_i` of the
+$`w_i` to $`U \times W`: the components of the $`v_i` in {lean}`U` do not contribute, since
+$`(u_1, 0), \ldots, (u_a, 0)` already span $`U \times 0`. -/
 theorem coe_detLineProdEquiv_tmul_snd_comp (u : Fin (finrank K U) → U)
     (v : Fin (finrank K W) → U × W) :
     (detLineProdEquiv K U W (exteriorPower.ιMulti K _ u ⊗ₜ
@@ -133,10 +148,10 @@ theorem coe_detLineProdEquiv_tmul_snd_comp (u : Fin (finrank K U) → U)
   coe_detLineShortExactEquiv_tmul LinearMap.inl_injective Function.Exact.inl_snd
     LinearMap.snd_surjective u v
 
-/-- **Exchanging the factors of a product** multiplies `TauCeti.detLineProdEquiv` by
-`(-1) ^ (dim U * dim W)`: the isomorphism `det (U × W) ≃ det (W × U)` induced by the swap
-`(u, w) ↦ (w, u)` takes `detLineProdEquiv K U W t` to `(-1) ^ (dim U * dim W)` times
-`detLineProdEquiv K W U` of the exchanged tensor. -/
+/-- *Exchanging the factors of a product* multiplies {name}`TauCeti.detLineProdEquiv` by
+$`(-1)^{\dim U \cdot \dim W}`: the isomorphism $`\det (U \times W) \simeq \det (W \times U)` induced
+by the swap $`(u, w) \mapsto (w, u)` takes {lean}`detLineProdEquiv K U W t` to
+$`(-1)^{\dim U \cdot \dim W}` times {lean}`detLineProdEquiv K W U` of the exchanged tensor. -/
 theorem detLineCongr_prodComm_detLineProdEquiv (t : detLine K U ⊗[K] detLine K W) :
     (LinearEquiv.prodComm K U W).detLineCongr (detLineProdEquiv K U W t) =
       (-1 : K) ^ (finrank K U * finrank K W) •
@@ -175,9 +190,9 @@ theorem detLineCongr_prodComm_detLineProdEquiv (t : detLine K U ⊗[K] detLine K
         push_cast
         rw [mul_comm (finrank K W)]
 
-/-- **`TauCeti.detLineProdEquiv` is the exterior product.** In the exterior algebra of `U × W`, the
-image of `a ⊗ b` is the product of the images of `a` and `b` under the inclusions of `U` and
-`W`. -/
+/-- *{name}`TauCeti.detLineProdEquiv` is the exterior product.* In the exterior algebra of
+$`U \times W`, the image of $`a \otimes b` is the product of the images of {lean}`a` and {lean}`b`
+under the inclusions of {lean}`U` and {lean}`W`. -/
 theorem coe_detLineProdEquiv_tmul_eq_mul (a : detLine K U) (b : detLine K W) :
     (detLineProdEquiv K U W (a ⊗ₜ b) : ExteriorAlgebra K (U × W)) =
       ExteriorAlgebra.map (LinearMap.inl K U W) (a : ExteriorAlgebra K U) *
@@ -186,8 +201,9 @@ theorem coe_detLineProdEquiv_tmul_eq_mul (a : detLine K U) (b : detLine K W) :
   obtain ⟨t, rfl⟩ := (Module.finBasis K W).exists_smul_ιMulti_eq b
   simp [← smul_tmul', ExteriorAlgebra.map_apply_ιMulti, ExteriorAlgebra.ιMulti_mul_ιMulti]
 
-/-- The image of `TauCeti.detLineProdEquiv K U W (a ⊗ b)` under a product map `f × g` is the
-exterior product of the images of `a` along `f` and of `b` along `g`, included in `U' × W'`. -/
+/-- The image of {lean}`TauCeti.detLineProdEquiv K U W (a ⊗ₜ b)` under a product map $`f \times g`
+is the exterior product of the images of {lean}`a` along {lean}`f` and of {lean}`b` along {lean}`g`,
+included in $`U' \times W'`. -/
 theorem map_prodMap_coe_detLineProdEquiv_tmul {U' W' : Type*} [AddCommGroup U'] [Module K U']
     [AddCommGroup W'] [Module K W'] (f : U →ₗ[K] U') (g : W →ₗ[K] W') (a : detLine K U)
     (b : detLine K W) :
@@ -200,10 +216,10 @@ theorem map_prodMap_coe_detLineProdEquiv_tmul {U' W' : Type*} [AddCommGroup U'] 
   simp only [coe_detLineProdEquiv_tmul_eq_mul, map_mul, ← AlgHom.comp_apply,
     ExteriorAlgebra.map_comp_map, LinearMap.prodMap_comp_inl, LinearMap.prodMap_comp_inr]
 
-/-- **Naturality of `TauCeti.detLineProdEquiv`.** For isomorphisms `e₁ : U ≃ U'` and
-`e₂ : W ≃ W'`, the isomorphism `det (U × W) ≃ det (U' × W')` induced by `e₁ × e₂` takes
-`detLineProdEquiv K U W t` to `detLineProdEquiv K U' W'` of the image of `t` under
-`det e₁ ⊗ det e₂`. -/
+/-- *Naturality of {name}`TauCeti.detLineProdEquiv`.* For isomorphisms $`e_1 : U \simeq U'` and
+$`e_2 : W \simeq W'`, the isomorphism $`\det (U \times W) \simeq \det (U' \times W')` induced by
+$`e_1 \times e_2` takes {lean}`detLineProdEquiv K U W t` to {lean}`detLineProdEquiv K U' W'` of the
+image of {lean}`t` under $`\det e_1 \otimes \det e_2`. -/
 theorem detLineCongr_prodCongr_detLineProdEquiv {U' W' : Type*} [AddCommGroup U'] [Module K U']
     [AddCommGroup W'] [Module K W'] [FiniteDimensional K U'] [FiniteDimensional K W']
     (e₁ : U ≃ₗ[K] U') (e₂ : W ≃ₗ[K] W') (t : detLine K U ⊗[K] detLine K W) :
@@ -222,11 +238,12 @@ theorem detLineCongr_prodCongr_detLineProdEquiv {U' W' : Type*} [AddCommGroup U'
 
 variable {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **Associativity of `TauCeti.detLineProdEquiv`.** The two ways of identifying
-`(det U ⊗ det V) ⊗ det W` with the determinant line of a product of three spaces agree under the
-associator `(U × V) × W ≃ U × (V × W)`: both send `(a ⊗ b) ⊗ c` to the exterior product of the
-images of `a`, `b` and `c`. Unlike the exchange of two factors
-(`TauCeti.detLineCongr_prodComm_detLineProdEquiv`), this involves no sign. -/
+/-- *Associativity of {name}`TauCeti.detLineProdEquiv`.* The two ways of identifying
+$`(\det U \otimes \det V) \otimes \det W` with the determinant line of a product of three spaces
+agree under the associator $`(U \times V) \times W \simeq U \times (V \times W)`: both send
+$`(a \otimes b) \otimes c` to the exterior product of the images of $`a`, $`b` and $`c`. Unlike the
+exchange of two factors ({name}`TauCeti.detLineCongr_prodComm_detLineProdEquiv`), this involves no
+sign. -/
 theorem detLineCongr_prodAssoc_detLineProdEquiv
     (t : (detLine K U ⊗[K] detLine K V) ⊗[K] detLine K W) :
     (LinearEquiv.prodAssoc K U V W).detLineCongr
@@ -260,19 +277,22 @@ variable (K : Type*) [Field K] (U₁ V₁ U₂ V₂ : Type*) [AddCommGroup U₁]
   [FiniteDimensional K U₁] [FiniteDimensional K V₁] [FiniteDimensional K U₂]
   [FiniteDimensional K V₂]
 
-/-- **The dual line of a product.** The isomorphism `(det V₁)^* ⊗ (det V₂)^* ≃ (det (V₁ × V₂))^*`
-dual to `TauCeti.detLineProdEquiv`: the product of the functionals `φ₁` and `φ₂` takes the value
-`φ₁ c₁ * φ₂ c₂` at the image of `c₁ ⊗ c₂` (`TauCeti.detLineDualProdEquiv_tmul_apply`). -/
+/-- *The dual line of a product.* The isomorphism
+$`(\det V_1)^* \otimes (\det V_2)^* \simeq (\det (V_1 \times V_2))^*` dual to
+{name}`TauCeti.detLineProdEquiv`: the product of the functionals $`\varphi_1` and $`\varphi_2` takes
+the value $`\varphi_1(c_1) \cdot \varphi_2(c_2)` at the image of $`c_1 \otimes c_2`
+({forward}`TauCeti.detLineDualProdEquiv_tmul_apply`). -/
 def detLineDualProdEquiv :
     Dual K (detLine K V₁) ⊗[K] Dual K (detLine K V₂) ≃ₗ[K] Dual K (detLine K (V₁ × V₂)) :=
   dualDistribEquiv K _ _ ≪≫ₗ (detLineProdEquiv K V₁ V₂).symm.dualMap
 
 /-- The product of two tensors of a determinant line with a dual determinant line:
-`(det U₁ ⊗ (det V₁)^*) ⊗ (det U₂ ⊗ (det V₂)^*) ≃ det (U₁ × U₂) ⊗ (det (V₁ × V₂))^*`. It gathers
-the two determinant lines and the two dual lines, with no sign, and identifies them by
-`TauCeti.detLineProdEquiv` and `TauCeti.detLineDualProdEquiv`. It sends `(a₁ ⊗ φ₁) ⊗ (a₂ ⊗ φ₂)` to
-`a ⊗ φ`, where `a` is the image of `a₁ ⊗ a₂` and `φ` is the image of `φ₁ ⊗ φ₂`
-(`TauCeti.detLineTensorDualProdEquiv_tmul`). -/
+$`(\det U_1 \otimes (\det V_1)^*) \otimes (\det U_2 \otimes (\det V_2)^*) \simeq \det (U_1 \times U_2) \otimes (\det (V_1 \times V_2))^*`.
+It gathers the two determinant lines and the two dual lines, with no sign, and identifies them by
+{name}`TauCeti.detLineProdEquiv` and {name}`TauCeti.detLineDualProdEquiv`. It sends
+$`(a_1 \otimes \varphi_1) \otimes (a_2 \otimes \varphi_2)` to $`a \otimes \varphi`, where $`a` is
+the image of $`a_1 \otimes a_2` and $`\varphi` is the image of $`\varphi_1 \otimes \varphi_2`
+({forward}`TauCeti.detLineTensorDualProdEquiv_tmul`). -/
 def detLineTensorDualProdEquiv :
     (detLine K U₁ ⊗[K] Dual K (detLine K V₁)) ⊗[K] (detLine K U₂ ⊗[K] Dual K (detLine K V₂)) ≃ₗ[K]
       detLine K (U₁ × U₂) ⊗[K] Dual K (detLine K (V₁ × V₂)) :=
@@ -281,8 +301,9 @@ def detLineTensorDualProdEquiv :
 
 variable {K U₁ V₁ U₂ V₂}
 
-/-- The product of the functionals `φ₁` and `φ₂` under `TauCeti.detLineDualProdEquiv` takes the
-value `φ₁ c₁ * φ₂ c₂` at the image of `c₁ ⊗ c₂` in `det (V₁ × V₂)`. -/
+/-- The product of the functionals {lean}`φ₁` and {lean}`φ₂` under
+{name}`TauCeti.detLineDualProdEquiv` takes the value {lean}`φ₁ c₁ * φ₂ c₂` at the image of
+$`c_1 \otimes c_2` in $`\det (V_1 \times V_2)`. -/
 @[simp]
 theorem detLineDualProdEquiv_tmul_apply (φ₁ : Dual K (detLine K V₁))
     (φ₂ : Dual K (detLine K V₂)) (c₁ : detLine K V₁) (c₂ : detLine K V₂) :
@@ -291,10 +312,11 @@ theorem detLineDualProdEquiv_tmul_apply (φ₁ : Dual K (detLine K V₁))
   rw [detLineDualProdEquiv, LinearEquiv.trans_apply, LinearEquiv.dualMap_apply,
     LinearEquiv.symm_apply_apply, dualDistribEquiv_tmul_tmul, mul_comm]
 
-/-- **Trivializations of determinant lines of zero-dimensional spaces multiply.** For
-zero-dimensional `V₁` and `V₂`, the product (`TauCeti.detLineDualProdEquiv`) of the trivializations
-of `det V₁` and `det V₂` (`TauCeti.detLineEquivOfFinrankEqZero`), each the functional taking the
-value `1` at the empty exterior product, is the trivialization of `det (V₁ × V₂)`. -/
+/-- *Trivializations of determinant lines of zero-dimensional spaces multiply.* For zero-dimensional
+{lean}`V₁` and {lean}`V₂`, the product ({name}`TauCeti.detLineDualProdEquiv`) of the trivializations
+of $`\det V_1` and $`\det V_2` ({name}`TauCeti.detLineEquivOfFinrankEqZero`), each the functional
+taking the value $`1` at the empty exterior product, is the trivialization of
+$`\det (V_1 \times V_2)`. -/
 theorem detLineDualProdEquiv_detLineEquivOfFinrankEqZero (h₁ : finrank K V₁ = 0)
     (h₂ : finrank K V₂ = 0) (h : finrank K (V₁ × V₂) = 0) :
     detLineDualProdEquiv K V₁ V₂ ((detLineEquivOfFinrankEqZero h₁).toLinearMap ⊗ₜ
@@ -322,7 +344,7 @@ theorem detLineDualProdEquiv_detLineEquivOfFinrankEqZero (h₁ : finrank K V₁ 
       h0]
     simp [detLineEquivOfFinrankEqZero_ιMulti]
 
-/-- `TauCeti.detLineTensorDualProdEquiv` on pure tensors. -/
+/-- {name}`TauCeti.detLineTensorDualProdEquiv` on pure tensors. -/
 @[simp]
 theorem detLineTensorDualProdEquiv_tmul (a₁ : detLine K U₁) (φ₁ : Dual K (detLine K V₁))
     (a₂ : detLine K U₂) (φ₂ : Dual K (detLine K V₂)) :
@@ -330,10 +352,10 @@ theorem detLineTensorDualProdEquiv_tmul (a₁ : detLine K U₁) (φ₁ : Dual K 
       detLineProdEquiv K U₁ U₂ (a₁ ⊗ₜ a₂) ⊗ₜ detLineDualProdEquiv K V₁ V₂ (φ₁ ⊗ₜ φ₂) := by
   simp [detLineTensorDualProdEquiv]
 
-/-- **Naturality of `TauCeti.detLineTensorDualProdEquiv`** in the determinant-line factors. For
-isomorphisms `e₁ : U₁ ≃ U₁'` and `e₂ : U₂ ≃ U₂'`, the isomorphism induced by `e₁ × e₂` on
-`det (U₁ × U₂)` takes the image of `t` to the image of `t` under `det e₁` and `det e₂`, the dual
-factors being unchanged. -/
+/-- *Naturality of {name}`TauCeti.detLineTensorDualProdEquiv`* in the determinant-line factors. For
+isomorphisms $`e_1 : U_1 \simeq U_1'` and $`e_2 : U_2 \simeq U_2'`, the isomorphism induced by
+$`e_1 \times e_2` on $`\det (U_1 \times U_2)` takes the image of {lean}`t` to the image of {lean}`t`
+under $`\det e_1` and $`\det e_2`, the dual factors being unchanged. -/
 theorem rTensor_detLineCongr_prodCongr_detLineTensorDualProdEquiv {U₁' U₂' : Type*}
     [AddCommGroup U₁'] [Module K U₁'] [AddCommGroup U₂'] [Module K U₂'] [FiniteDimensional K U₁']
     [FiniteDimensional K U₂'] (e₁ : U₁ ≃ₗ[K] U₁') (e₂ : U₂ ≃ₗ[K] U₂')
@@ -354,10 +376,10 @@ theorem rTensor_detLineCongr_prodCongr_detLineTensorDualProdEquiv {U₁' U₂' :
       | add y y' hy hy' => simp only [tmul_add, map_add, hy, hy']
       | tmul b ψ => simp [detLineCongr_prodCongr_detLineProdEquiv]
 
-/-- **Naturality of `TauCeti.detLineDualProdEquiv`.** For isomorphisms `e₁ : V₁ ≃ V₁'` and
-`e₂ : V₂ ≃ V₂'`, the product of functionals `φ₁` on `det V₁'` and `φ₂` on `det V₂'`, pulled back
-along the isomorphism induced by `e₁ × e₂`, is the product of their pullbacks along the
-isomorphisms induced by `e₁` and `e₂`. -/
+/-- *Naturality of {name}`TauCeti.detLineDualProdEquiv`.* For isomorphisms $`e_1 : V_1 \simeq V_1'`
+and $`e_2 : V_2 \simeq V_2'`, the product of functionals {lean}`φ₁` on $`\det V_1'` and {lean}`φ₂`
+on $`\det V_2'`, pulled back along the isomorphism induced by $`e_1 \times e_2`, is the product of
+their pullbacks along the isomorphisms induced by {lean}`e₁` and {lean}`e₂`. -/
 theorem detLineDualProdEquiv_tmul_comp_detLineCongr_prodCongr {V₁' V₂' : Type*}
     [AddCommGroup V₁'] [Module K V₁'] [AddCommGroup V₂'] [Module K V₂'] [FiniteDimensional K V₁']
     [FiniteDimensional K V₂'] (e₁ : V₁ ≃ₗ[K] V₁') (e₂ : V₂ ≃ₗ[K] V₂')
@@ -374,10 +396,11 @@ theorem detLineDualProdEquiv_tmul_comp_detLineCongr_prodCongr {V₁' V₂' : Typ
 variable {U₃ V₃ : Type*} [AddCommGroup U₃] [Module K U₃] [AddCommGroup V₃] [Module K V₃]
   [FiniteDimensional K U₃] [FiniteDimensional K V₃]
 
-/-- **Associativity of `TauCeti.detLineDualProdEquiv`.** The product of three functionals on
-`det V₁`, `det V₂` and `det V₃`, formed as `(φ₁ φ₂) φ₃` on `det ((V₁ × V₂) × V₃)`, is the
-product `φ₁ (φ₂ φ₃)` on `det (V₁ × (V₂ × V₃))` pulled back along the associator. Like the
-associativity of `TauCeti.detLineProdEquiv`, this involves no sign. -/
+/-- *Associativity of {name}`TauCeti.detLineDualProdEquiv`.* The product of three functionals on
+$`\det V_1`, $`\det V_2` and $`\det V_3`, formed as $`(\varphi_1 \varphi_2) \varphi_3` on
+$`\det ((V_1 \times V_2) \times V_3)`, is the product $`\varphi_1 (\varphi_2 \varphi_3)` on
+$`\det (V_1 \times (V_2 \times V_3))` pulled back along the associator. Like the associativity of
+{name}`TauCeti.detLineProdEquiv`, this involves no sign. -/
 theorem detLineDualProdEquiv_assoc (φ₁ : Dual K (detLine K V₁)) (φ₂ : Dual K (detLine K V₂))
     (φ₃ : Dual K (detLine K V₃)) :
     detLineDualProdEquiv K (V₁ × V₂) V₃ (detLineDualProdEquiv K V₁ V₂ (φ₁ ⊗ₜ φ₂) ⊗ₜ φ₃) =
@@ -397,10 +420,11 @@ theorem detLineDualProdEquiv_assoc (φ₁ : Dual K (detLine K V₁)) (φ₂ : Du
         LinearEquiv.coe_toLinearMap] at h
       simp [h, mul_assoc]
 
-/-- **Associativity of `TauCeti.detLineTensorDualProdEquiv`.** The two ways of gathering
-`(det U₁ ⊗ (det V₁)^*) ⊗ (det U₂ ⊗ (det V₂)^*) ⊗ (det U₃ ⊗ (det V₃)^*)` into the determinant
-line and the dual determinant line of a product of three spaces agree under the associators
-`(U₁ × U₂) × U₃ ≃ U₁ × (U₂ × U₃)` and `(V₁ × V₂) × V₃ ≃ V₁ × (V₂ × V₃)`, with no sign. -/
+/-- *Associativity of {name}`TauCeti.detLineTensorDualProdEquiv`.* The two ways of gathering
+$`(\det U_1 \otimes (\det V_1)^*) \otimes (\det U_2 \otimes (\det V_2)^*) \otimes (\det U_3 \otimes (\det V_3)^*)`
+into the determinant line and the dual determinant line of a product of three spaces agree under the
+associators $`(U_1 \times U_2) \times U_3 \simeq U_1 \times (U_2 \times U_3)` and
+$`(V_1 \times V_2) \times V_3 \simeq V_1 \times (V_2 \times V_3)`, with no sign. -/
 theorem congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv
     (t : ((detLine K U₁ ⊗[K] Dual K (detLine K V₁)) ⊗[K]
       (detLine K U₂ ⊗[K] Dual K (detLine K V₂))) ⊗[K] (detLine K U₃ ⊗[K] Dual K (detLine K V₃))) :
@@ -440,11 +464,13 @@ theorem congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv
             simp only [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, assoc_tmul,
               LinearEquiv.coe_toLinearMap, detLineTensorDualProdEquiv_tmul, congr_tmul, h, hφ]
 
-/-- **Associativity of `TauCeti.detLineTensorDualProdEquiv` along kernel isomorphisms.** Gather
+/-- *Associativity of {name}`TauCeti.detLineTensorDualProdEquiv` along kernel isomorphisms.* Gather
 three factors in the two orders, transporting the partial products along isomorphisms
-`g₁₂ : U₁ × U₂ ≃ U₁₂`, `g₂₃ : U₂ × U₃ ≃ U₂₃`, `g : U₁₂ × U₃ ≃ W` and `g' : U₁ × U₂₃ ≃ W'`. If
-`g' (u₁, g₂₃ (u₂, u₃)) = e (g (g₁₂ (u₁, u₂), u₃))` for an isomorphism `e : W ≃ W'`, then the two
-results agree up to `e` and the associator `(V₁ × V₂) × V₃ ≃ V₁ × (V₂ × V₃)`, with no sign. -/
+$`g_{12} : U_1 \times U_2 \simeq U_{12}`, $`g_{23} : U_2 \times U_3 \simeq U_{23}`,
+$`g : U_{12} \times U_3 \simeq W` and $`g' : U_1 \times U_{23} \simeq W'`. If
+$`g' (u_1, g_{23} (u_2, u_3)) = e (g (g_{12} (u_1, u_2), u_3))` for an isomorphism
+$`e : W \simeq W'`, then the two results agree up to {lean}`e` and the associator
+$`(V_1 \times V_2) \times V_3 \simeq V_1 \times (V_2 \times V_3)`, with no sign. -/
 theorem rTensor_detLineCongr_detLineTensorDualProdEquiv_assoc {U₁₂ U₂₃ W W' : Type*}
     [AddCommGroup U₁₂] [Module K U₁₂] [AddCommGroup U₂₃] [Module K U₂₃] [AddCommGroup W]
     [Module K W] [AddCommGroup W'] [Module K W'] [FiniteDimensional K U₁₂]
@@ -498,9 +524,10 @@ section FourTerm
 
 variable {K : Type*} [Field K]
 
-/-- If `b₁` and `b₂` are the exterior products of the appended families `p₁, q₁` and `p₂, q₂`, then
-`(-1) ^ (m₂ * n₁)` times the image of `b₁ ⊗ b₂` in `det (V₁ × V₂)` is the exterior product of the
-families `p₁, p₂` followed by `q₁, q₂`: the blocks `q₁` and `p₂` are exchanged. -/
+/-- If {lean}`b₁` and {lean}`b₂` are the exterior products of the appended families $`p_1, q_1` and
+$`p_2, q_2`, then $`(-1)^{m_2 \cdot n_1}` times the image of $`b_1 \otimes b_2` in
+$`\det (V_1 \times V_2)` is the exterior product of the families $`p_1, p_2` followed by
+$`q_1, q_2`: the blocks {lean}`q₁` and {lean}`p₂` are exchanged. -/
 theorem coe_smul_detLineProdEquiv_tmul {V₁ V₂ : Type*} [AddCommGroup V₁] [Module K V₁]
     [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V₁] [FiniteDimensional K V₂]
     {m₁ n₁ m₂ n₂ M N : ℕ} {b₁ : detLine K V₁} {b₂ : detLine K V₂} {p₁ : Fin m₁ → V₁}
@@ -534,8 +561,8 @@ variable {A₁ B₁ C₁ D₁ A₂ B₂ C₂ D₂ : Type*} [AddCommGroup A₁] [
   (hgh₂ : Function.Exact g₂ h₂) (hh₂ : Function.Surjective h₂)
 
 include hf₁ hfg₁ hgh₁ hh₁ hf₂ hfg₂ hgh₂ hh₂ in
-/-- `TauCeti.detLineFourTermEquiv_prodMap` on the exterior products of
-`TauCeti.detLineFourTermEquiv_tmul`. -/
+/-- {forward}`TauCeti.detLineFourTermEquiv_prodMap` on the exterior products of
+{name}`TauCeti.detLineFourTermEquiv_tmul`. -/
 private theorem detLineFourTermEquiv_prodMap_tmul (u₁ : Fin (finrank K A₁) → A₁)
     (v₁ : Fin (finrank K (LinearMap.range g₁)) → B₁) (z₁ : Fin (finrank K D₁) → C₁)
     (u₂ : Fin (finrank K A₂) → A₂) (v₂ : Fin (finrank K (LinearMap.range g₂)) → B₂)
@@ -620,15 +647,15 @@ private theorem detLineFourTermEquiv_prodMap_tmul (u₁ : Fin (finrank K A₁) �
   rw [hφ, smul_smul, smul_smul, pow_add, hΞdef, mul_assoc]
 
 include hf₁ hfg₁ hgh₁ hh₁ hf₂ hfg₂ hgh₂ hh₂ in
-/-- **The four-term isomorphism of a product of exact sequences.** The product of two four-term
-exact sequences `0 → Aᵢ → Bᵢ → Cᵢ → Dᵢ → 0` is exact, and its isomorphism
-`det (B₁ × B₂) ⊗ (det (C₁ × C₂))^* ≃ det (A₁ × A₂) ⊗ (det (D₁ × D₂))^*`
-(`TauCeti.detLineFourTermEquiv`) is the product of the isomorphisms of the two sequences, read
-through `TauCeti.detLineTensorDualProdEquiv`, up to the sign
-`(-1) ^ (dim A₂ * dim (range g₁) + dim (range g₂) * dim D₁)`. The isomorphism of a sequence puts
-the directions of `A` before those spanning the range of `g` in `det B`, and those spanning the
-range of `g` before the lifts of `D` in `det C`; the sign comes from interleaving the blocks of the
-two sequences. -/
+/-- *The four-term isomorphism of a product of exact sequences.* The product of two four-term exact
+sequences $`0 \to A_i \to B_i \to C_i \to D_i \to 0` is exact, and its isomorphism
+$`\det (B_1 \times B_2) \otimes (\det (C_1 \times C_2))^* \simeq \det (A_1 \times A_2) \otimes (\det (D_1 \times D_2))^*`
+({name}`TauCeti.detLineFourTermEquiv`) is the product of the isomorphisms of the two sequences, read
+through {name}`TauCeti.detLineTensorDualProdEquiv`, up to the sign
+$`(-1)^{\dim A_2 \cdot \dim (\operatorname{range} g_1) + \dim (\operatorname{range} g_2) \cdot \dim D_1}`.
+The isomorphism of a sequence puts the directions of $`A` before those spanning the range of $`g` in
+$`\det B`, and those spanning the range of $`g` before the lifts of $`D` in $`\det C`; the sign
+comes from interleaving the blocks of the two sequences. -/
 theorem detLineFourTermEquiv_prodMap (x₁ : detLine K B₁ ⊗[K] Dual K (detLine K C₁))
     (x₂ : detLine K B₂ ⊗[K] Dual K (detLine K C₂)) :
     detLineFourTermEquiv (f := f₁.prodMap f₂) (g := g₁.prodMap g₂) (h := h₁.prodMap h₂)

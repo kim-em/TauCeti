@@ -11,63 +11,68 @@ import TauCeti.Algebra.Ring.Parity
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.Prod.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matching map of a splitting and its determinant
 
-Let `i : U → V` and `j : S → V` be linear maps. The **matching map** of `i` and `j` is
+Let $`i : U \to V` and $`j : S \to V` be linear maps. The *matching map* of $`i` and $`j` is
 
-`U × V × S → V × V`, `(u, v, s) ↦ (i u - v, v - j s)`
+$`U \times V \times S \to V \times V`, $`(u, v, s) \mapsto (i u - v, v - j s)`
 
-(`LinearMap.matchingMap`, from `TauCeti.LinearAlgebra.Orientation.Matching`). It is bijective
-exactly when `(u, s) ↦ i u + j s` is (`LinearMap.bijective_matchingMap_iff`), that is, when `V`
-splits as `i(U) ⊕ j(S)`, and this file computes the map it induces on determinant lines. For
-`a ∈ det U`, `x ∈ det V` and `c ∈ det S`, let `y = (i + j)_*(a ∧ c)`. Then the matching map sends
-`a ∧ x ∧ c`, in the order `U`, `V`, `S`, to `(-1) ^ (dim U * dim S)` times `y ∧ x`
-(`LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul`). Both sides vanish when the matching
-map is not bijective. When `V` has even dimension, as the tangent space of a symplectic manifold
-does, `dim S ≡ dim U` modulo two and the sign is `(-1) ^ dim U`
-(`LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul_of_even`). In particular, when `V` is
-oriented by the splitting, `x = y`, the matching map sends `a ∧ x ∧ c` to `(-1) ^ dim U` times
-`x ∧ x`. This refines the orientation sign of `Orientation.linearMapSign_matchingMap`, stated
-over linearly ordered fields, to an identity of determinant lines over any field.
+({name}`LinearMap.matchingMap`, from {module}`TauCeti.LinearAlgebra.Orientation.Matching`). It is
+bijective exactly when $`(u, s) \mapsto i u + j s` is ({name}`LinearMap.bijective_matchingMap_iff`),
+that is, when $`V` splits as $`i(U) \oplus j(S)`, and this file computes the map it induces on
+determinant lines. For $`a \in \det U`, $`x \in \det V` and $`c \in \det S`, let
+$`y = (i + j)_*(a \land c)`. Then the matching map sends $`a \land x \land c`, in the order $`U`,
+$`V`, $`S`, to $`(-1)^{\dim U \cdot \dim S}` times $`y \land x`
+({forward}`LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul`). Both sides vanish when the
+matching map is not bijective. When $`V` has even dimension, as the tangent space of a symplectic
+manifold does, $`\dim S \equiv \dim U` modulo two and the sign is $`(-1)^{\dim U}`
+({forward}`LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul_of_even`). In particular, when
+$`V` is oriented by the splitting, $`x = y`, the matching map sends $`a \land x \land c` to
+$`(-1)^{\dim U}` times $`x \land x`. This refines the orientation sign of
+{name}`Orientation.linearMapSign_matchingMap`, stated over linearly ordered fields, to an identity
+of determinant lines over any field.
 
-In the bijective case both sides are linear in `a`, `x` and `c`, and the determinant lines have
-dimension one, so it suffices to take `x = y`. The proof then writes `(u, v, s)` as
-`(u, (u', s'), s)` through the splitting. Reordering to `((u, s'), (u', s))` exchanges the
-blocks `u'` and `s'`, which costs `(-1) ^ (dim U * dim S)`
-(`TauCeti.detLineCongr_prodComm_detLineProdEquiv`); the matching map is then
-`((u, s'), (u', s)) ↦ ((u - u', -s'), (u', s' - s))` read through the splitting on both factors,
-and this endomorphism of `(U × S) × (U × S)` has determinant one: on the coordinates in `U` it is
-the shear `(u, u') ↦ (u - u', u')`, and on those in `S` the block triangular map
-`(s', s) ↦ (-s', s' - s)` with diagonal blocks `-1` and `-1`.
+In the bijective case both sides are linear in $`a`, $`x` and $`c`, and the determinant lines have
+dimension one, so it suffices to take $`x = y`. The proof then writes $`(u, v, s)` as
+$`(u, (u', s'), s)` through the splitting. Reordering to $`((u, s'), (u', s))` exchanges the blocks
+$`u'` and $`s'`, which costs $`(-1)^{\dim U \cdot \dim S}`
+({name}`TauCeti.detLineCongr_prodComm_detLineProdEquiv`); the matching map is then
+$`((u, s'), (u', s)) \mapsto ((u - u', -s'), (u', s' - s))` read through the splitting on both
+factors, and this endomorphism of $`(U \times S) \times (U \times S)` has determinant one: on the
+coordinates in $`U` it is the shear $`(u, u') \mapsto (u - u', u')`, and on those in $`S` the block
+triangular map $`(s', s) \mapsto (-s', s' - s)` with diagonal blocks $`-1` and $`-1`.
 
-**The zero face of the Morse inverse family.** In the comparison of the Morse complex of a closed
-symplectic manifold `X` of dimension `2n` with its Floer complex through the PSS maps, the family
+*The zero face of the Morse inverse family.* In the comparison of the Morse complex of a closed
+symplectic manifold $`X` of dimension $`2n` with its Floer complex through the PSS maps, the family
 of configurations joining the identity of the Morse complex to the composite of the two PSS maps
-has, at zero length, a face of constant cores. At a critical point `p = q` of index `k` its
-matching condition compares an unstable tangent vector `u ∈ U_p`, of dimension `k`, and a stable
-one `s ∈ S_q`, of dimension `2n - k`, with a tangent vector `v ∈ T_pX` through the two pole
-targets of the core, where `U_p ⊕ S_q = T_pX`. Its linearization is the matching map of this
-splitting, so in the domain order `U_p ⊕ T_pX ⊕ S_q` and the target order `T_pX ⊕ T_pX` it is
-bijective with sign `(-1) ^ k`. A degree-zero count functional with this coefficient on the
-generator of degree `k - n` of the Morse complex is read as an operator with the further
-coefficient `(-1) ^ (k - n)`, and with the fixed factor `(-1) ^ n` of the family the face is the
-identity: `(-1) ^ k * (-1) ^ (k - n) * (-1) ^ n = 1` for every `k`.
+has, at zero length, a face of constant cores. At a critical point $`p = q` of index $`k` its
+matching condition compares an unstable tangent vector $`u \in U_p`, of dimension $`k`, and a stable
+one $`s \in S_q`, of dimension $`2n - k`, with a tangent vector $`v \in T_pX` through the two pole
+targets of the core, where $`U_p \oplus S_q = T_pX`. Its linearization is the matching map of this
+splitting, so in the domain order $`U_p \oplus T_pX \oplus S_q` and the target order
+$`T_pX \oplus T_pX` it is bijective with sign $`(-1)^k`. A degree-zero count functional with this
+coefficient on the generator of degree $`k - n` of the Morse complex is read as an operator with the
+further coefficient $`(-1)^{k - n}`, and with the fixed factor $`(-1)^n` of the family the face is
+the identity: $`(-1)^k \cdot (-1)^{k - n} \cdot (-1)^n = 1` for every $`k`.
 
 ## Main results
 
-* `LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul`: the matching map sends `a ∧ x ∧ c` to
-  `(-1) ^ (dim U * dim S)` times `(i + j)_*(a ∧ c) ∧ x`.
-* `LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul_of_even`: the sign is `(-1) ^ dim U`
-  when `V` has even dimension.
+* {forward}`LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul`: the matching map sends
+  $`a \land x \land c` to $`(-1)^{\dim U \cdot \dim S}` times $`(i + j)_*(a \land c) \land x`.
+* {forward}`LinearMap.detLineMap_matchingMap_detLineProdEquiv_tmul_of_even`: the sign is
+  $`(-1)^{\dim U}` when $`V` has even dimension.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS maps and their composites.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix A.2, on determinant lines.
 -/
 
@@ -85,8 +90,8 @@ variable {K U S V : Type*} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup
   [AddCommGroup V] [Module K V]
 
 variable (K U S) in
-/-- The endomorphism `((u, s'), (u', s)) ↦ ((u - u', -s'), (u', s' - s))` of `(U × S) × (U × S)`:
-the matching map read through a splitting on both sides. -/
+/-- The endomorphism $`((u, s'), (u', s)) \mapsto ((u - u', -s'), (u', s' - s))` of
+$`(U \times S) \times (U \times S)`: the matching map read through a splitting on both sides. -/
 private def matchingCore : Module.End K ((U × S) × (U × S)) :=
   (LinearEquiv.prodProdProdComm K U S U S).symm.toLinearMap ∘ₗ
     ((Module.End.blockTriangular LinearMap.id LinearMap.id (-LinearMap.id)).prodMap
@@ -98,7 +103,8 @@ private theorem matchingCore_apply (p : (U × S) × (U × S)) :
   simp [matchingCore, sub_eq_add_neg]
 
 variable (K U S) in
-/-- The reordering `(u, ((u', s'), s)) ↦ ((u, s'), (u', s))`, which exchanges `u'` and `s'`. -/
+/-- The reordering $`(u, ((u', s'), s)) \mapsto ((u, s'), (u', s))`, which exchanges $`u'` and
+$`s'`. -/
 private def matchingReorder : (U × (U × S) × S) ≃ₗ[K] ((U × S) × (U × S)) :=
   ((LinearEquiv.refl K U).prodCongr
       ((LinearEquiv.prodComm K U S).prodCongr (LinearEquiv.refl K S))).trans
@@ -111,8 +117,8 @@ private theorem matchingReorder_apply (p : U × (U × S) × S) :
 
 variable [FiniteDimensional K U] [FiniteDimensional K S]
 
-/-- The core of the matching map has determinant one: on the coordinates in `U` it is a shear,
-and on those in `S` it is block triangular with diagonal blocks `-1` and `-1`. -/
+/-- The core of the matching map has determinant one: on the coordinates in {lean}`U` it is a shear,
+and on those in {lean}`S` it is block triangular with diagonal blocks $`-1` and $`-1`. -/
 private theorem det_matchingCore : LinearMap.det (matchingCore K U S) = 1 := by
   have hconj := LinearMap.det_conj ((Module.End.blockTriangular LinearMap.id LinearMap.id
       (-LinearMap.id)).prodMap ((-fst K S S).prod (fst K S S - snd K S S)))
@@ -127,9 +133,9 @@ private theorem det_matchingCore : LinearMap.det (matchingCore K U S) = 1 := by
   rw [h₁, h₂, LinearMap.det_smul, LinearMap.det_id]
   simp [← mul_pow]
 
-/-- **The sign of the reordering.** Exchanging the blocks `u'` and `s'` in
-`(u, ((u', s'), s)) ↦ ((u, s'), (u', s))` multiplies the orientation `a ∧ (a' ∧ c') ∧ c` by
-`(-1) ^ (dim U * dim S)`. -/
+/-- *The sign of the reordering.* Exchanging the blocks $`u'` and $`s'` in
+$`(u, ((u', s'), s)) \mapsto ((u, s'), (u', s))` multiplies the orientation
+$`a \land (a' \land c') \land c` by $`(-1)^{\dim U \cdot \dim S}`. -/
 private theorem detLineCongr_matchingReorder (a a' : TauCeti.detLine K U)
     (c c' : TauCeti.detLine K S) :
     (matchingReorder K U S).detLineCongr (detLineProdEquiv K U ((U × S) × S)
@@ -158,8 +164,9 @@ private theorem detLineCongr_matchingReorder (a a' : TauCeti.detLine K U)
 
 variable [FiniteDimensional K V]
 
-/-- The matching map of a splitting, with `V` oriented by the splitting: it sends `a ∧ x ∧ c` to
-`(-1) ^ (dim U * dim S)` times `x ∧ x`, for `x` the image of `a ∧ c`. -/
+/-- The matching map of a splitting, with {lean}`V` oriented by the splitting: it sends
+$`a \land x \land c` to $`(-1)^{\dim U \cdot \dim S}` times $`x \land x`, for $`x` the image of
+$`a \land c`. -/
 private theorem detLineMap_matchingMap_splitting {i : U →ₗ[K] V} {j : S →ₗ[K] V}
     (hij : Function.Bijective (i.coprod j)) (a : TauCeti.detLine K U) (c : TauCeti.detLine K S) :
     (matchingMap i j).detLineMap (by
@@ -203,12 +210,13 @@ private theorem detLineMap_matchingMap_splitting {i : U →ₗ[K] V} {j : S →�
     w, detLineCongr_matchingReorder, map_smul, detLineCongr_prodCongr_detLineProdEquiv,
     congr_tmul]
 
-/-- **The determinant of the matching map.** For linear maps `i : U → V` and `j : S → V` and
-`a ∈ det U`, `x ∈ det V` and `c ∈ det S`, the matching map `(u, v, s) ↦ (i u - v, v - j s)` sends
-`a ∧ x ∧ c`, in the order `U`, `V`, `S`, to `(-1) ^ (dim U * dim S)` times `y ∧ x`, where `y` is
-the image of `a ∧ c` under `(u, s) ↦ i u + j s`. Both sides vanish when this map is not bijective
-(`LinearMap.bijective_matchingMap_iff`). When `x` is the orientation `y` of `V` given by a
-splitting, the right side is `(-1) ^ (dim U * dim S)` times `x ∧ x`. -/
+/-- *The determinant of the matching map.* For linear maps $`i : U \to V` and $`j : S \to V` and
+$`a \in \det U`, $`x \in \det V` and $`c \in \det S`, the matching map
+$`(u, v, s) \mapsto (i u - v, v - j s)` sends $`a \land x \land c`, in the order {lean}`U`,
+{lean}`V`, {lean}`S`, to $`(-1)^{\dim U \cdot \dim S}` times $`y \land x`, where $`y` is the image
+of $`a \land c` under $`(u, s) \mapsto i u + j s`. Both sides vanish when this map is not bijective
+({name}`LinearMap.bijective_matchingMap_iff`). When {lean}`x` is the orientation $`y` of {lean}`V`
+given by a splitting, the right side is $`(-1)^{\dim U \cdot \dim S}` times $`x \land x`. -/
 theorem detLineMap_matchingMap_detLineProdEquiv_tmul (i : U →ₗ[K] V) (j : S →ₗ[K] V)
     (hUS : finrank K (U × S) = finrank K V)
     (a : TauCeti.detLine K U) (x : TauCeti.detLine K V) (c : TauCeti.detLine K S) :
@@ -235,9 +243,9 @@ theorem detLineMap_matchingMap_detLineProdEquiv_tmul (i : U →ₗ[K] V) (j : S 
   · simp [detLineMap_eq_zero_of_not_bijective _ (mt (bijective_matchingMap_iff i j).1 hij),
       detLineMap_eq_zero_of_not_bijective hUS hij]
 
-/-- **The determinant of the matching map in even dimension.** When `V` has even dimension
-`dim U + dim S`, the matching map sends `a ∧ x ∧ c` to `(-1) ^ dim U` times `y ∧ x`, where `y` is
-the image of `a ∧ c` under `(u, s) ↦ i u + j s`. -/
+/-- *The determinant of the matching map in even dimension.* When {lean}`V` has even dimension
+$`\dim U + \dim S`, the matching map sends $`a \land x \land c` to $`(-1)^{\dim U}` times
+$`y \land x`, where $`y` is the image of $`a \land c` under $`(u, s) \mapsto i u + j s`. -/
 theorem detLineMap_matchingMap_detLineProdEquiv_tmul_of_even (i : U →ₗ[K] V) (j : S →ₗ[K] V)
     (hUS : finrank K (U × S) = finrank K V)
     (hV : Even (finrank K V)) (a : TauCeti.detLine K U) (x : TauCeti.detLine K V)

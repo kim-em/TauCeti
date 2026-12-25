@@ -14,8 +14,9 @@ set_option doc.verso true
 
 Under the interleaved index equivalence {name}`TauCeti.complexRealIndexEquiv`, the real part of the
 complex coordinate $`i` sits at position $`2 \cdot i` and its imaginary part at position
-$`2 \cdot i + 1`. These forms let statements written with explicit positions `⟨2 * i, _⟩` and
-`⟨2 * i + 1, _⟩` be proved through the equivalence.
+$`2 \cdot i + 1`. These forms let statements written with explicit positions
+$`\langle 2 \cdot i, \_ \rangle` and $`\langle 2 \cdot i + 1, \_ \rangle` be proved through the
+equivalence.
 -/
 
 public section

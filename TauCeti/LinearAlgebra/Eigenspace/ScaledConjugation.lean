@@ -14,46 +14,52 @@ import TauCeti.GroupTheory.OrderOfElement.InfiniteOrder
 import TauCeti.LinearAlgebra.Eigenspace.Decomposition
 import TauCeti.LinearAlgebra.Matrix.DetDescent
 import TauCeti.LinearAlgebra.Submodule.EqOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms scaled by conjugation
 
-Let `F` and `N` be endomorphisms of a module `M` over a commutative ring with
-`F * N = c • (N * F)`. Then `N` maps the generalized `μ`-eigenspace of `F` into the generalized
-`c μ`-eigenspace (`Module.End.mapsTo_maxGenEigenspace_of_mul_eq_smul_mul`).
+Let $`F` and $`N` be endomorphisms of a module $`M` over a commutative ring with
+$`F \cdot N = c \cdot (N \cdot F)`. Then $`N` maps the generalized $`\mu`-eigenspace of $`F` into
+the generalized $`c \mu`-eigenspace
+({forward}`Module.End.mapsTo_maxGenEigenspace_of_mul_eq_smul_mul`).
 
-If `V` is a finite-dimensional vector space over a field `K`, `F` is injective and `c` has
-infinite multiplicative order, then for every `a ≠ 0` there is an automorphism `g` of `V` which
-commutes with every endomorphism commuting with `F` and satisfies `g * N = a • (N * g)`, so that
-`g` conjugates `N` to `a • N`, that is `g * N * g⁻¹ = a • N`, while fixing everything that
-commutes with `F`
-(`Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul`).
+If $`V` is a finite-dimensional vector space over a field $`K`, $`F` is injective and $`c` has
+infinite multiplicative order, then for every $`a \ne 0` there is an automorphism $`g` of $`V` which
+commutes with every endomorphism commuting with $`F` and satisfies
+$`g \cdot N = a \cdot (N \cdot g)`, so that $`g` conjugates $`N` to $`a \cdot N`, that is
+$`g \cdot N \cdot g^{-1} = a \cdot N`, while fixing everything that commutes with $`F`
+({forward}`Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul`).
 
-For `c = 0` the endomorphism `N` vanishes, and over a finite field every `c ≠ 0` has finite order,
-so the content is the case of an infinite field and `c ≠ 0`. Over an algebraically closed field
-the automorphism acts on the generalized `μ`-eigenspace of `F` by `a ^ k(μ)`, where `k : K → ℤ`
-satisfies `k (c * μ) = k μ + 1` for `μ ≠ 0`: such an exponent exists because the powers of `c`
-act freely on `Kˣ` (`TauCeti.exists_apply_mul_eq_add_one_of_not_isOfFinOrder`). The eigenvalue `0`
-does not occur since `F` is injective (`Module.End.maxGenEigenspace_zero_eq_bot_of_injective`),
-and the generalized eigenspaces decompose `V` (`Module.End.isInternal_maxGenEigenspace`), so the
-automorphism is `Module.End.scalarOn F fun μ ↦ a ^ k μ`. Over an infinite field the automorphism
-found over the algebraic closure descends, by the matrix form of the Noether–Deuring theorem
-`Matrix.exists_det_ne_zero_forall_mul_eq_mul_of_algebraMap`.
+For $`c = 0` the endomorphism $`N` vanishes, and over a finite field every $`c \ne 0` has finite
+order, so the content is the case of an infinite field and $`c \ne 0`. Over an algebraically closed
+field the automorphism acts on the generalized $`\mu`-eigenspace of $`F` by $`a^k(\mu)`, where
+$`k : K \to \mathbb{Z}` satisfies $`k(c \cdot \mu) = k(\mu) + 1` for $`\mu \ne 0`: such an exponent
+exists because the powers of $`c` act freely on $`K^x`
+({name}`TauCeti.exists_apply_mul_eq_add_one_of_not_isOfFinOrder`). The eigenvalue $`0` does not
+occur since $`F` is injective ({name}`Module.End.maxGenEigenspace_zero_eq_bot_of_injective`), and
+the generalized eigenspaces decompose $`V` ({name}`Module.End.isInternal_maxGenEigenspace`), so the
+automorphism is {name}`Module.End.scalarOn` of $`F` and the function μ ↦ $`a^{k(\mu)}`. Over an
+infinite field the automorphism found over the algebraic closure descends, by the matrix form of the
+Noether–Deuring theorem {name}`Matrix.exists_det_ne_zero_forall_mul_eq_mul_of_algebraMap`.
 
-This is the linear algebra behind the isomorphism `(r, N) ≅ (r, a N)` of Weil–Deligne parameters
-with finite inertia image, `TauCeti.WeilDeligneParameter.nonempty_iso_rescale`: there `F` is the
-image of a suitable power of a Frobenius element, which commutes with the whole Weil action, and
-`c` is a nonzero power of `q`.
+This is the linear algebra behind the isomorphism $`(r, N) \cong (r, a N)` of Weil–Deligne
+parameters with finite inertia image,
+{name (scope := "TauCeti.RepresentationTheory.WeilDeligne.Rescale.FiniteInertia")}`TauCeti.WeilDeligneParameter.nonempty_iso_rescale`:
+there $`F` is the image of a suitable power of a Frobenius element, which commutes with the whole
+Weil action, and $`c` is a nonzero power of $`q`.
 
 ## Main results
 
-* `Module.End.mapsTo_maxGenEigenspace_of_mul_eq_smul_mul`: `N` maps the generalized
-  `μ`-eigenspace of `F` into the generalized `c μ`-eigenspace.
-* `Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul`: the automorphism `g`.
+* {forward}`Module.End.mapsTo_maxGenEigenspace_of_mul_eq_smul_mul`: $`N` maps the generalized
+  $`\mu`-eigenspace of $`F` into the generalized $`c \mu`-eigenspace.
+* {forward}`Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul`: the automorphism $`g`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), proof of §8.4.3, p. 569.
 -/
 
@@ -67,8 +73,8 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If `F * N = c • (N * F)`, then `N` maps the generalized `μ`-eigenspace of `F` into the
-generalized `c μ`-eigenspace. -/
+/-- If $`F \cdot N = c \cdot (N \cdot F)`, then {lean}`N` maps the generalized {lean}`μ`-eigenspace
+of {lean}`F` into the generalized $`c \mu`-eigenspace. -/
 theorem mapsTo_maxGenEigenspace_of_mul_eq_smul_mul {F N : End R M} {c : R}
     (h : F * N = c • (N * F)) (μ : R) :
     Set.MapsTo N (F.maxGenEigenspace μ) (F.maxGenEigenspace (c * μ)) := fun _ hv ↦
@@ -83,9 +89,9 @@ section IsAlgClosed
 
 variable [IsAlgClosed K] [FiniteDimensional K V]
 
-/-- The automorphism of `Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul` over an
-algebraically closed field, for `c ≠ 0`: it acts on the generalized `μ`-eigenspace of `F` by
-`a ^ k(μ)`. -/
+/-- The automorphism of {forward}`Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul` over an
+algebraically closed field, for $`c \ne 0`: it acts on the generalized $`\mu`-eigenspace of
+{lean}`F` by $`a^k(\mu)`. -/
 private theorem exists_mul_eq_smul_mul_of_isAlgClosed {F N : End K V} (hF : Injective F) {c : K}
     (hc0 : c ≠ 0) (hc : ¬IsOfFinOrder c) (hFN : F * N = c • (N * F)) {a : K} (ha : a ≠ 0) :
     ∃ g : (End K V)ˣ, (∀ T : End K V, Commute F T → Commute (g : End K V) T) ∧
@@ -119,9 +125,9 @@ private theorem exists_mul_eq_smul_mul_of_isAlgClosed {F N : End K V} (hF : Inje
 
 end IsAlgClosed
 
-/-- The matrix step of the descent: a nonsingular matrix `Y` commuting with the matrices of the
-endomorphisms commuting with `F`, with `(a • N) * Y = Y * N` in matrices, is the matrix of an
-automorphism `g` with the same properties. -/
+/-- The matrix step of the descent: a nonsingular matrix {lean}`Y` commuting with the matrices of
+the endomorphisms commuting with {lean}`F`, with $`(a \cdot N) \cdot Y = Y \cdot N` in matrices, is
+the matrix of an automorphism $`g` with the same properties. -/
 private theorem exists_unit_of_matrix {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι K V)
     {F N : End K V} {a : K} {Y : Matrix ι ι K} (hY : Y.det ≠ 0)
     (hT : ∀ T : End K V, Commute F T →
@@ -143,9 +149,9 @@ private theorem exists_unit_of_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [map_mul, map_smul, map_mul, AlgEquiv.apply_symm_apply, ← Matrix.smul_mul]
     exact hN.symm
 
-/-- The automorphism of `Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul` over an infinite
-field, for `c ≠ 0`: constructed over the algebraic closure, it descends by the Noether–Deuring
-theorem for infinite fields. -/
+/-- The automorphism of {forward}`Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul` over an
+infinite field, for $`c \ne 0`: constructed over the algebraic closure, it descends by the
+Noether–Deuring theorem for infinite fields. -/
 private theorem exists_mul_eq_smul_mul_of_infinite [Infinite K] [FiniteDimensional K V]
     {F N : End K V} (hF : Injective F) {c : K} (hc0 : c ≠ 0) (hc : ¬IsOfFinOrder c)
     (hFN : F * N = c • (N * F)) {a : K} (ha : a ≠ 0) :
@@ -192,10 +198,10 @@ private theorem exists_mul_eq_smul_mul_of_infinite [Infinite K] [FiniteDimension
           hmat T (x := 1) (by rw [one_smul]; exact (hgT _ (hT.map ψ)).eq))
   exact exists_unit_of_matrix b hY (fun T hT ↦ hYAB (some ⟨T, hT⟩)) (hYAB none)
 
-/-- **Rescaling a conjugation-scaled endomorphism.** Let `F` be an injective endomorphism of a
-finite-dimensional vector space and `F * N = c • (N * F)` with `c` of infinite multiplicative
-order. For every `a ≠ 0` there is an automorphism `g` commuting with every endomorphism that
-commutes with `F`, with `g * N = a • (N * g)`. -/
+/-- *Rescaling a conjugation-scaled endomorphism.* Let {lean}`F` be an injective endomorphism of a
+finite-dimensional vector space and $`F \cdot N = c \cdot (N \cdot F)` with {lean}`c` of infinite
+multiplicative order. For every $`a \ne 0` there is an automorphism $`g` commuting with every
+endomorphism that commutes with {lean}`F`, with $`g \cdot N = a \cdot (N \cdot g)`. -/
 theorem exists_mul_eq_smul_mul_of_mul_eq_smul_mul [FiniteDimensional K V] {F N : End K V}
     (hF : Injective F) {c : K} (hc : ¬IsOfFinOrder c) (hFN : F * N = c • (N * F)) {a : K}
     (ha : a ≠ 0) :

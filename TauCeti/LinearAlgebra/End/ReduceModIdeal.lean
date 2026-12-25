@@ -9,14 +9,16 @@ public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import TauCeti.Algebra.Module.LinearMap.EndQuotient
 import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso true
+
 /-!
 # Geometric sums of endomorphisms congruent to the identity
 
-The reduction of endomorphisms over the residue ring, `Ideal.endMapQuot`, agrees with Mathlib's
-reduction of linear maps, `LinearMap.reduceModIdeal`. The image of `f ^ n - 1` is the image of
-the geometric sum `∑ i < n, f ^ i` under `f - 1`. An endomorphism congruent to the identity modulo
-`IM` has geometric sum congruent to scalar multiplication, and taking a power whose exponent lies
-in `I` improves the congruence to `I²M`.
+The reduction of endomorphisms over the residue ring, {name}`Ideal.endMapQuot`, agrees with
+Mathlib's reduction of linear maps, {name}`LinearMap.reduceModIdeal`. The image of $`f^n - 1` is the
+image of the geometric sum $`\sum_{i < n} f^i` under $`f - 1`. An endomorphism congruent to the
+identity modulo $`IM` has geometric sum congruent to scalar multiplication, and taking a power whose
+exponent lies in $`I` improves the congruence to $`I^2M`.
 -/
 
 public section
@@ -34,30 +36,31 @@ theorem Ideal.endMapQuot_eq_reduceModIdeal (I : Ideal R) (f : Module.End R M) :
 
 namespace Module.End
 
-/-- The image of `f ^ n - 1` is the image of the length-`n` geometric sum of `f` under
-`f - 1`. -/
+/-- The image of $`f^n - 1` is the image of the length-{lean}`n` geometric sum of {lean}`f` under
+$`f - 1`. -/
 theorem range_pow_sub_one_eq_map_range_geom_sum (f : End R M) (n : ℕ) :
     LinearMap.range (f ^ n - 1) =
       (LinearMap.range (∑ i ∈ Finset.range n, f ^ i)).map (f - 1) := by
   rw [← mul_geom_sum, mul_eq_comp, LinearMap.range_comp]
 
-/-- If `f` is the identity modulo `IM`, its geometric sum of length `n` acts as `n`
-modulo `IM`. -/
+/-- If {lean}`f` is the identity modulo $`IM`, its geometric sum of length {lean}`n` acts as
+{lean}`n` modulo $`IM`. -/
 theorem range_geom_sum_sub_natCast_le (f : End R M) (I : Ideal R) (n : ℕ)
     (hf : LinearMap.range (f - 1) ≤ I • ⊤) :
     LinearMap.range ((∑ i ∈ Finset.range n, f ^ i) - (n : End R M)) ≤ I • ⊤ := by
   have h : Ideal.endMapQ I M f = 1 := (Ideal.endMapQ_eq_one_iff I M).2 hf
   exact (Ideal.mem_ker_endMapQ_iff I M).1 (by simp [RingHom.mem_ker, h])
 
-/-- If `f` is the identity modulo `IM`, its geometric sum of length `n` agrees with scalar
-multiplication by `n` modulo `IM` at every point. -/
+/-- If {lean}`f` is the identity modulo $`IM`, its geometric sum of length {lean}`n` agrees with
+scalar multiplication by {lean}`n` modulo $`IM` at every point. -/
 theorem geom_sum_apply_sub_smul_mem (f : End R M) (I : Ideal R) (n : ℕ)
     (hf : LinearMap.range (f - 1) ≤ I • ⊤) (x : M) :
     (∑ i ∈ Finset.range n, f ^ i) x - (n : R) • x ∈ I • (⊤ : Submodule R M) := by
   simpa only [LinearMap.sub_apply, natCast_apply_eq_smul, Nat.cast_smul_eq_nsmul] using
     f.range_geom_sum_sub_natCast_le I n hf (LinearMap.mem_range_self _ x)
 
-/-- Raising to a power that lies in `I` improves congruence to the identity from `I` to `I²`. -/
+/-- Raising to a power that lies in {lean}`I` improves congruence to the identity from {lean}`I` to
+$`I^2`. -/
 theorem range_pow_sub_one_le_sq_smul (f : End R M) (I : Ideal R) {n : ℕ}
     (hn : (n : R) ∈ I) (hf : LinearMap.range (f - 1) ≤ I • ⊤) :
     LinearMap.range (f ^ n - 1) ≤ I ^ 2 • ⊤ := by

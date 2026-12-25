@@ -11,100 +11,114 @@ import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.LinearMap.Range
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of exact sequences
 
-A short exact sequence `0 → U → V → W → 0` of finite-dimensional vector spaces identifies
-`det U ⊗ det W` with `det V` (`TauCeti.detLineShortExactEquiv`); this is
-`TauCeti.exteriorPower.shortExactEquiv` with its target read as the determinant line of `V`.
+A short exact sequence $`0 \to U \to V \to W \to 0` of finite-dimensional vector spaces identifies
+$`\det U \otimes \det W` with $`\det V` ({forward}`TauCeti.detLineShortExactEquiv`); this is
+{name}`TauCeti.exteriorPower.shortExactEquiv` with its target read as the determinant line of $`V`.
 
-Let `0 → A → B → C → D → 0` be an exact sequence of finite-dimensional vector spaces, with maps
-`f : A → B`, `g : B → C` and `h : C → D`. The alternating sum of the dimensions vanishes, and the
-determinant lines satisfy the corresponding identity
+Let $`0 \to A \to B \to C \to D \to 0` be an exact sequence of finite-dimensional vector spaces,
+with maps $`f : A \to B`, $`g : B \to C` and $`h : C \to D`. The alternating sum of the dimensions
+vanishes, and the determinant lines satisfy the corresponding identity
 
-`det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*`
+$`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*`
 
-(`TauCeti.detLineFourTermEquiv`). This is the identity through which the determinant line
-`det (ker T) ⊗ (det (coker T))^*` of a Fredholm operator `T` is compared with the determinant of
-a finite stabilization of `T`: the kernel of the stabilized operator and the stabilizing space sit
-between `ker T` and `coker T` in such a sequence.
+({forward}`TauCeti.detLineFourTermEquiv`). This is the identity through which the determinant line
+$`\det(\ker T) \otimes (\det(\operatorname{coker}(T)))^*` of a Fredholm operator $`T` is compared
+with the determinant of a finite stabilization of $`T`: the kernel of the stabilized operator and
+the stabilizing space sit between $`\ker T` and $`\operatorname{coker}(T)` in such a sequence.
 
 The isomorphism is canonical, with no choice of bases or splittings. The sequence breaks at the
-image `range g = ker h` into two short exact sequences `0 → A → B → range g → 0` and
-`0 → range g → C → D → 0`, each of which identifies determinant lines through
-`TauCeti.detLineShortExactEquiv`, subspace factor first. The two copies of
-`det (range g)` then cancel by the contraction `det (range g) ⊗ (det (range g))^* ≃ K` of the
-line with its dual (`Module.Invertible.leftCancelDualEquiv`).
+image $`\operatorname{range}(g) = \ker h` into two short exact sequences
+$`0 \to A \to B \to \operatorname{range}(g) \to 0` and
+$`0 \to \operatorname{range}(g) \to C \to D \to 0`, each of which identifies determinant lines
+through {forward}`TauCeti.detLineShortExactEquiv`, subspace factor first. The two copies of
+$`\det(\operatorname{range}(g))` then cancel by the contraction
+$`\det(\operatorname{range}(g)) \otimes (\det(\operatorname{range}(g)))^* \simeq K` of the line with
+its dual ({name}`Module.Invertible.leftCancelDualEquiv`).
 
-Explicitly, for `u₁, …, uₐ` in `A`, `v₁, …, vₖ` in `B` with `k = dim (range g)`, and lifts
-`z₁, …, z_d` in `C` of a basis of `D`, the isomorphism sends
-`(f u₁ ∧ ⋯ ∧ f uₐ ∧ v₁ ∧ ⋯ ∧ vₖ) ⊗ φ` to `(u₁ ∧ ⋯ ∧ uₐ) ⊗ ψ`, where the functional `ψ` on
-`det D` takes the value `φ (g v₁ ∧ ⋯ ∧ g vₖ ∧ z₁ ∧ ⋯ ∧ z_d)` at `h z₁ ∧ ⋯ ∧ h z_d`
-(`TauCeti.detLineFourTermEquiv_tmul`). The wedge products of different lengths are compared as
-elements of the exterior algebra, so that no renumbering of the factors appears in the statement.
-Against a functional `ξ` normalized by `ξ (h z₁ ∧ ⋯ ∧ h z_d) = 1`, this says that `β ⊗ φ` goes to
-`φ γ • (α ⊗ ξ)` (`TauCeti.detLineFourTermEquiv_tmul_eq_smul_tmul`).
-Being canonical, the isomorphism is natural: isomorphisms of four-term exact sequences intertwine
-the isomorphisms of the two sequences with the induced isomorphisms of determinant lines
-(`TauCeti.detLineFourTermEquiv_congr`).
+Explicitly, for $`u_1, \ldots, u_a` in $`A`, $`v_1, \ldots, v_k` in $`B` with
+$`k = \dim(\operatorname{range}(g))`, and lifts $`z_1, \ldots, z_d` in $`C` of a basis of $`D`, the
+isomorphism sends
+$`(f u_1 \land \cdots \land f u_a \land v_1 \land \cdots \land v_k) \otimes \varphi` to
+$`(u_1 \land \cdots \land u_a) \otimes \psi`, where the functional $`\psi` on $`\det D` takes the
+value $`\varphi(g v_1 \land \cdots \land g v_k \land z_1 \land \cdots \land z_d)` at
+$`h z_1 \land \cdots \land h z_d` ({forward}`TauCeti.detLineFourTermEquiv_tmul`). The wedge products
+of different lengths are compared as elements of the exterior algebra, so that no renumbering of the
+factors appears in the statement. Against a functional $`\xi` normalized by
+$`\xi(h z_1 \land \cdots \land h z_d) = 1`, this says that $`\beta \otimes \varphi` goes to
+$`\varphi \gamma \cdot (\alpha \otimes \xi)`
+({forward}`TauCeti.detLineFourTermEquiv_tmul_eq_smul_tmul`). Being canonical, the isomorphism is
+natural: isomorphisms of four-term exact sequences intertwine the isomorphisms of the two sequences
+with the induced isomorphisms of determinant lines ({forward}`TauCeti.detLineFourTermEquiv_congr`).
 
-A six-term exact sequence `0 → A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → 0` of finite-dimensional vector
-spaces likewise gives the canonical isomorphism
+A six-term exact sequence $`0 \to A_1 \to A_2 \to A_3 \to A_4 \to A_5 \to A_6 \to 0` of
+finite-dimensional vector spaces likewise gives the canonical isomorphism
 
-`det A₂ ⊗ (det A₅)^* ≃ (det A₁ ⊗ (det A₄)^*) ⊗ (det A₃ ⊗ (det A₆)^*)`
+$`\det A_2 \otimes (\det A_5)^* \simeq (\det A_1 \otimes (\det A_4)^*) \otimes (\det A_3 \otimes (\det A_6)^*)`
 
-(`TauCeti.detLineSixTermEquiv`). This is the shape of the kernel–cokernel sequence of a
-composition `g ∘ f`, where it identifies the determinant line of `g ∘ f` with the tensor product of
-those of `f` and `g` (`LinearMap.detLineCompEquiv`). The sequence breaks at the image of `A₃` in
-`A₄` into two four-term sequences, and the two copies of the determinant line of that image
-cancel. Like the four-term isomorphism it is natural for isomorphisms of six-term exact sequences
-(`TauCeti.detLineSixTermEquiv_congr`).
+({forward}`TauCeti.detLineSixTermEquiv`). This is the shape of the kernel–cokernel sequence of a
+composition $`g \circ f`, where it identifies the determinant line of $`g \circ f` with the tensor
+product of those of $`f` and $`g`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.Comp.Basic")}`LinearMap.detLineCompEquiv`). The
+sequence breaks at the image of $`A_3` in $`A_4` into two four-term sequences, and the two copies of
+the determinant line of that image cancel. Like the four-term isomorphism it is natural for
+isomorphisms of six-term exact sequences ({forward}`TauCeti.detLineSixTermEquiv_congr`).
 
-Two short exact sequences `0 → U → V → W → 0` and `0 → U' → V' → W → 0` with the same quotient
-identify `det V ⊗ (det V')^*` with `det U ⊗ (det U')^*` by cancelling `det W`
-(`TauCeti.detLineShortExactCancelEquiv`). This compares the four-term isomorphisms of two exact
-sequences `0 → A → B → C → D → 0` and `0 → A → B' → C' → D → 0` related by injections
-`B → B'` and `C → C'` with a common cokernel `W`: up to the sign `(-1) ^ (dim D * dim W)`, the
-cancellation of `W` turns one four-term isomorphism into the other
-(`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv`). For Fredholm operators this says
-that enlarging the stabilization changes the identification of determinant lines only by a sign.
+Two short exact sequences $`0 \to U \to V \to W \to 0` and $`0 \to U' \to V' \to W \to 0` with the
+same quotient identify $`\det V \otimes (\det V')^*` with $`\det U \otimes (\det U')^*` by
+cancelling $`\det W` ({forward}`TauCeti.detLineShortExactCancelEquiv`). This compares the four-term
+isomorphisms of two exact sequences $`0 \to A \to B \to C \to D \to 0` and
+$`0 \to A \to B' \to C' \to D \to 0` related by injections $`B \to B'` and $`C \to C'` with a common
+cokernel $`W`: up to the sign $`(-1)^{\dim D \cdot \dim W}`, the cancellation of $`W` turns one
+four-term isomorphism into the other
+({forward}`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv`). For Fredholm operators this
+says that enlarging the stabilization changes the identification of determinant lines only by a
+sign.
 
 ## Main declarations
 
-* `TauCeti.detLineShortExactEquiv`: the isomorphism `det U ⊗ det W ≃ det V` of a short exact
-  sequence `0 → U → V → W → 0`, with its value `TauCeti.coe_detLineShortExactEquiv_tmul`; the
-  image of the exterior products of bases spans `det V`
-  (`TauCeti.exists_eq_smul_detLineShortExactEquiv`).
-* `TauCeti.detLineFourTermEquiv`: the isomorphism `det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*` of a
-  four-term exact sequence `0 → A → B → C → D → 0`.
-* `TauCeti.detLineFourTermEquiv_tmul`, `TauCeti.detLineFourTermEquiv_tmul_eq_smul_tmul`: its value
-  on exterior products, which determine it by `TauCeti.rid_lTensor_eval_injective`.
-* `TauCeti.exists_spanning_ιMulti_append`: exterior products spanning `det B`, with the data
-  evaluating the isomorphism on them.
-* `TauCeti.detLineFourTermEquiv_ιMulti_tmul_of_finrank_eq_zero`: when all four terms are zero, it
-  matches the empty exterior products tensored with their normalized functionals.
-* `TauCeti.detLineFourTermEquiv_of_eq_zero`: when the middle map vanishes, it is induced by the
-  isomorphisms `A ≃ B` and `C ≃ D`.
-* `TauCeti.detLineFourTermEquiv_congr`: it is natural for isomorphisms of four-term exact
+* {forward}`TauCeti.detLineShortExactEquiv`: the isomorphism $`\det U \otimes \det W \simeq \det V`
+  of a short exact sequence $`0 \to U \to V \to W \to 0`, with its value
+  {forward}`TauCeti.coe_detLineShortExactEquiv_tmul`; the image of the exterior products of bases
+  spans $`\det V` ({forward}`TauCeti.exists_eq_smul_detLineShortExactEquiv`).
+* {forward}`TauCeti.detLineFourTermEquiv`: the isomorphism
+  $`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*` of a four-term exact sequence
+  $`0 \to A \to B \to C \to D \to 0`.
+* {forward}`TauCeti.detLineFourTermEquiv_tmul`,
+  {forward}`TauCeti.detLineFourTermEquiv_tmul_eq_smul_tmul`: its value on exterior products, which
+  determine it by {forward}`TauCeti.rid_lTensor_eval_injective`.
+* {forward}`TauCeti.exists_spanning_ιMulti_append`: exterior products spanning $`\det B`, with the
+  data evaluating the isomorphism on them.
+* {forward}`TauCeti.detLineFourTermEquiv_ιMulti_tmul_of_finrank_eq_zero`: when all four terms are
+  zero, it matches the empty exterior products tensored with their normalized functionals.
+* {forward}`TauCeti.detLineFourTermEquiv_of_eq_zero`: when the middle map vanishes, it is induced by
+  the isomorphisms $`A \simeq B` and $`C \simeq D`.
+* {forward}`TauCeti.detLineFourTermEquiv_congr`: it is natural for isomorphisms of four-term exact
   sequences.
-* `TauCeti.detLineShortExactCancelEquiv`: the isomorphism `det V ⊗ (det V')^* ≃ det U ⊗ (det U')^*`
-  of two short exact sequences with the same quotient, with its value
-  `TauCeti.detLineShortExactCancelEquiv_tmul`.
-* `TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv`: the four-term isomorphisms of two
-  exact sequences with enlarged middle terms agree up to sign through this cancellation.
-* `TauCeti.detLineSixTermEquiv`: the isomorphism
-  `det A₂ ⊗ (det A₅)^* ≃ (det A₁ ⊗ (det A₄)^*) ⊗ (det A₃ ⊗ (det A₆)^*)` of a six-term exact
-  sequence `0 → A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → 0`, with its value
-  `TauCeti.detLineSixTermEquiv_tmul`.
-* `TauCeti.exists_spanning_ιMulti_append_sixTerm`: exterior products spanning `det A₂`, with the
-  data evaluating the six-term isomorphism on them.
-* `TauCeti.detLineSixTermEquiv_congr`: it is natural for isomorphisms of six-term exact sequences.
+* {forward}`TauCeti.detLineShortExactCancelEquiv`: the isomorphism
+  $`\det V \otimes (\det V')^* \simeq \det U \otimes (\det U')^*` of two short exact sequences with
+  the same quotient, with its value {forward}`TauCeti.detLineShortExactCancelEquiv_tmul`.
+* {forward}`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv`: the four-term isomorphisms
+  of two exact sequences with enlarged middle terms agree up to sign through this cancellation.
+* {forward}`TauCeti.detLineSixTermEquiv`: the isomorphism
+  $`\det A_2 \otimes (\det A_5)^* \simeq (\det A_1 \otimes (\det A_4)^*) \otimes (\det A_3 \otimes (\det A_6)^*)`
+  of a six-term exact sequence $`0 \to A_1 \to A_2 \to A_3 \to A_4 \to A_5 \to A_6 \to 0`, with its
+  value {forward}`TauCeti.detLineSixTermEquiv_tmul`.
+* {forward}`TauCeti.exists_spanning_ιMulti_append_sixTerm`: exterior products spanning $`\det A_2`,
+  with the data evaluating the six-term isomorphism on them.
+* {forward}`TauCeti.detLineSixTermEquiv_congr`: it is natural for isomorphisms of six-term exact
+  sequences.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 -/
 
 public section
@@ -124,19 +138,23 @@ variable {U V W : Type*} [AddCommGroup U] [Module K U] [AddCommGroup V] [Module 
   {f : U →ₗ[K] V} {g : V →ₗ[K] W} (hf : Function.Injective f) (hfg : Function.Exact f g)
   (hg : Function.Surjective g)
 
-/-- **The determinant line of a short exact sequence.** For a short exact sequence
-`0 → U → V → W → 0` of finite-dimensional vector spaces, the isomorphism
-`det U ⊗ det W ≃ det V` sending `(u₁ ∧ ⋯ ∧ uₐ) ⊗ (g v₁ ∧ ⋯ ∧ g v_c)` to
-`f u₁ ∧ ⋯ ∧ f uₐ ∧ v₁ ∧ ⋯ ∧ v_c` (`TauCeti.coe_detLineShortExactEquiv_tmul`). This is
-`TauCeti.exteriorPower.shortExactEquiv`, whose target `⋀^(dim U + dim W) V` is the determinant
-line of `V`. -/
+/-- *The determinant line of a short exact sequence.* For a short exact sequence
+$`0 \to U \to V \to W \to 0` of finite-dimensional vector spaces, the isomorphism
+$`\det U \otimes \det W \simeq \det V` sending
+$`(u_1 \land \cdots \land u_a) \otimes (g v_1 \land \cdots \land g v_c)` to
+$`f u_1 \land \cdots \land f u_a \land v_1 \land \cdots \land v_c`
+({forward}`TauCeti.coe_detLineShortExactEquiv_tmul`). This is
+{name}`TauCeti.exteriorPower.shortExactEquiv`, whose target $`\bigwedge^{\dim U + \dim W} V` is the
+determinant line of {lean}`V`. -/
 def detLineShortExactEquiv : detLine K U ⊗[K] detLine K W ≃ₗ[K] detLine K V :=
   have : FiniteDimensional K V := hfg.moduleFinite
   exteriorPower.shortExactEquiv hf hfg hg ≪≫ₗ
     LinearEquiv.ofEq _ _ (congrArg (⋀[K]^· V) (hfg.finrank_eq_add hf hg).symm)
 
-/-- `TauCeti.detLineShortExactEquiv` sends `(u₁ ∧ ⋯ ∧ uₐ) ⊗ (g v₁ ∧ ⋯ ∧ g v_c)` to
-`f u₁ ∧ ⋯ ∧ f uₐ ∧ v₁ ∧ ⋯ ∧ v_c`, as elements of the exterior algebra of `V`. -/
+/-- {name}`TauCeti.detLineShortExactEquiv` sends
+$`(u_1 \land \cdots \land u_a) \otimes (g v_1 \land \cdots \land g v_c)` to
+$`f u_1 \land \cdots \land f u_a \land v_1 \land \cdots \land v_c`, as elements of the exterior
+algebra of {lean}`V`. -/
 @[simp]
 theorem coe_detLineShortExactEquiv_tmul (u : Fin (finrank K U) → U)
     (v : Fin (finrank K W) → V) :
@@ -146,8 +164,9 @@ theorem coe_detLineShortExactEquiv_tmul (u : Fin (finrank K U) → U)
   rw [detLineShortExactEquiv, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply,
     exteriorPower.shortExactEquiv_tmul_ιMulti_comp, exteriorPower.ιMulti_apply_coe]
 
-/-- `TauCeti.detLineShortExactEquiv` sends `a ⊗ (g v₁ ∧ ⋯ ∧ g v_c)`, for any `a ∈ det U`, to the
-product of the image of `a` with `v₁ ∧ ⋯ ∧ v_c` in the exterior algebra of `V`. -/
+/-- {name}`TauCeti.detLineShortExactEquiv` sends $`a \otimes (g v_1 \land \cdots \land g v_c)`, for
+any $`a \in \det U`, to the product of the image of {lean}`a` with $`v_1 \land \cdots \land v_c` in
+the exterior algebra of {lean}`V`. -/
 theorem coe_detLineShortExactEquiv_tmul_eq_map_mul (a : detLine K U)
     (v : Fin (finrank K W) → V) :
     (detLineShortExactEquiv hf hfg hg (a ⊗ₜ exteriorPower.ιMulti K _ (g ∘ v)) :
@@ -161,9 +180,9 @@ theorem coe_detLineShortExactEquiv_tmul_eq_map_mul (a : detLine K U)
     simp [ExteriorAlgebra.ιMulti_mul_ιMulti]
   exact LinearMap.congr_fun key a
 
-/-- The determinant line of the middle term `V` of a short exact sequence `0 → U → V → W → 0` is
-spanned by the image under `TauCeti.detLineShortExactEquiv` of the exterior products of bases of
-`U` and `W`. -/
+/-- The determinant line of the middle term {lean}`V` of a short exact sequence
+$`0 \to U \to V \to W \to 0` is spanned by the image under {name}`TauCeti.detLineShortExactEquiv` of
+the exterior products of bases of {lean}`U` and {lean}`W`. -/
 theorem exists_eq_smul_detLineShortExactEquiv (y : detLine K V) :
     ∃ r : K, y = r • detLineShortExactEquiv hf hfg hg
       (exteriorPower.ιMulti K _ (Module.finBasis K U) ⊗ₜ
@@ -181,8 +200,8 @@ theorem exists_eq_smul_detLineShortExactEquiv (y : detLine K V) :
 
 end ShortExact
 
-/-- `TauCeti.coe_detLineShortExactEquiv_tmul` for a sequence starting at the range of a linear map
-`f`, with the vectors of the range given as `f.rangeRestrict ∘ u`. -/
+/-- {name}`TauCeti.coe_detLineShortExactEquiv_tmul` for a sequence starting at the range of a linear
+map {lean}`f`, with the vectors of the range given as {lean}`f.rangeRestrict ∘ u`. -/
 private theorem coe_detLineShortExactEquiv_range_tmul {X V W : Type*} [AddCommGroup X]
     [Module K X] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
     [FiniteDimensional K W] (f : X →ₗ[K] V) [FiniteDimensional K (LinearMap.range f)]
@@ -203,11 +222,12 @@ variable {U V U' V' W : Type*} [AddCommGroup U] [Module K U] [AddCommGroup V] [M
   (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g)
   (hf' : Function.Injective f') (hfg' : Function.Exact f' g') (hg' : Function.Surjective g')
 
-/-- **Cancelling a common quotient.** Two short exact sequences `0 → U → V → W → 0` and
-`0 → U' → V' → W → 0` of finite-dimensional vector spaces with the same quotient `W` give the
-isomorphism `det V ⊗ (det V')^* ≃ det U ⊗ (det U')^*`: both `det V` and `det V'` split off a
-factor `det W` by `TauCeti.detLineShortExactEquiv`, subspace factor first, and the two copies of
-`det W` cancel. Its value is `TauCeti.detLineShortExactCancelEquiv_tmul`. -/
+/-- *Cancelling a common quotient.* Two short exact sequences $`0 \to U \to V \to W \to 0` and
+$`0 \to U' \to V' \to W \to 0` of finite-dimensional vector spaces with the same quotient {lean}`W`
+give the isomorphism $`\det V \otimes (\det V')^* \simeq \det U \otimes (\det U')^*`: both $`\det V`
+and $`\det V'` split off a factor $`\det W` by {name}`TauCeti.detLineShortExactEquiv`, subspace
+factor first, and the two copies of $`\det W` cancel. Its value is
+{forward}`TauCeti.detLineShortExactCancelEquiv_tmul`. -/
 def detLineShortExactCancelEquiv :
     detLine K V ⊗[K] Dual K (detLine K V') ≃ₗ[K] detLine K U ⊗[K] Dual K (detLine K U') :=
   TensorProduct.congr (detLineShortExactEquiv hf hfg hg).symm
@@ -216,9 +236,9 @@ def detLineShortExactCancelEquiv :
     TensorProduct.assoc K _ _ _ ≪≫ₗ
     (Module.Invertible.leftCancelDualEquiv K _ _).lTensor _
 
-/-- **The value of `TauCeti.detLineShortExactCancelEquiv`.** It sends the image of `a ⊗ w` in
-`det V`, tensored with `φ`, to `a ⊗ ψ`, where `ψ` takes the value `φ` of the image of `a' ⊗ w`
-in `det V'` at every `a' ∈ det U'`. -/
+/-- *The value of {name}`TauCeti.detLineShortExactCancelEquiv`.* It sends the image of
+$`a \otimes w` in $`\det V`, tensored with {lean}`φ`, to $`a \otimes \psi`, where $`\psi` takes the
+value {lean}`φ` of the image of $`a' \otimes w` in $`\det V'` at every $`a' \in \det U'`. -/
 theorem detLineShortExactCancelEquiv_tmul (a : detLine K U) (w : detLine K W)
     (φ : Dual K (detLine K V')) :
     detLineShortExactCancelEquiv hf hfg hg hf' hfg' hg'
@@ -242,13 +262,16 @@ variable {A B C D : Type*} [AddCommGroup A] [Module K A] [AddCommGroup B] [Modul
   [FiniteDimensional K A] [FiniteDimensional K C] (hf : Function.Injective f)
   (hfg : Function.Exact f g) (hgh : Function.Exact g h) (hh : Function.Surjective h)
 
-/-- **The determinant lines of a four-term exact sequence.** For an exact sequence
-`0 → A → B → C → D → 0` of finite-dimensional vector spaces, with maps `f`, `g` and `h`, the
-canonical isomorphism `det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*`. Both short exact sequences
-`0 → A → B → range g → 0` and `0 → range g → C → D → 0` identify determinant lines with the
-subspace factor first, and the two copies of `det (range g)` cancel. Its value on exterior
-products is `TauCeti.detLineFourTermEquiv_tmul`. Only `A` and `C` are assumed
-finite-dimensional, since `B` and `D` are then finite-dimensional by exactness. -/
+/-- *The determinant lines of a four-term exact sequence.* For an exact sequence
+$`0 \to A \to B \to C \to D \to 0` of finite-dimensional vector spaces, with maps {lean}`f`,
+{lean}`g` and {lean}`h`, the canonical isomorphism
+$`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*`. Both short exact sequences
+$`0 \to A \to B \to \operatorname{range}(g) \to 0` and
+$`0 \to \operatorname{range}(g) \to C \to D \to 0` identify determinant lines with the subspace
+factor first, and the two copies of $`\det(\operatorname{range}(g))` cancel. Its value on exterior
+products is {forward}`TauCeti.detLineFourTermEquiv_tmul`. Only {lean}`A` and {lean}`C` are assumed
+finite-dimensional, since {lean}`B` and {lean}`D` are then finite-dimensional by exactness.
+-/
 def detLineFourTermEquiv :
     detLine K B ⊗[K] Dual K (detLine K C) ≃ₗ[K] detLine K A ⊗[K] Dual K (detLine K D) :=
   have : FiniteDimensional K D := Module.Finite.of_surjective h hh
@@ -259,13 +282,15 @@ def detLineFourTermEquiv :
     TensorProduct.assoc K _ _ _ ≪≫ₗ
     (Module.Invertible.leftCancelDualEquiv K _ _).lTensor _
 
-/-- **The value of `TauCeti.detLineFourTermEquiv` on exterior products.** Let `u` be a family of
-`dim A` vectors of `A`, `v` a family of `dim (range g)` vectors of `B`, and `z` a family of
-`dim D` vectors of `C`. Let `β ∈ det B` be the exterior product of `f ∘ u` followed by `v`, and
-`γ ∈ det C` that of `g ∘ v` followed by `z`. Then the isomorphism sends `β ⊗ φ` to `α ⊗ ψ`,
-with `α` the exterior product of `u` and `ψ` the functional taking the value `φ γ` at the exterior
-product of `h ∘ z`. When `h ∘ z` is a basis of `D`, its exterior product spans the line `det D`,
-so this determines `ψ`; otherwise that exterior product is zero and both sides vanish. -/
+/-- *The value of {name}`TauCeti.detLineFourTermEquiv` on exterior products.* Let {lean}`u` be a
+family of $`\dim A` vectors of {lean}`A`, {lean}`v` a family of $`\dim(\operatorname{range}(g))`
+vectors of {lean}`B`, and {lean}`z` a family of $`\dim D` vectors of {lean}`C`. Let
+$`\beta \in \det B` be the exterior product of $`f \circ u` followed by {lean}`v`, and
+$`\gamma \in \det C` that of $`g \circ v` followed by {lean}`z`. Then the isomorphism sends
+$`\beta \otimes \varphi` to $`\alpha \otimes \psi`, with $`\alpha` the exterior product of {lean}`u`
+and $`\psi` the functional taking the value {lean}`φ γ` at the exterior product of $`h \circ z`.
+When $`h \circ z` is a basis of {lean}`D`, its exterior product spans the line $`\det D`, so this
+determines $`\psi`; otherwise that exterior product is zero and both sides vanish. -/
 theorem detLineFourTermEquiv_tmul (u : Fin (finrank K A) → A)
     (v : Fin (finrank K (LinearMap.range g)) → B) (z : Fin (finrank K D) → C)
     {β : detLine K B} (hβ : (β : ExteriorAlgebra K B) =
@@ -291,10 +316,12 @@ theorem detLineFourTermEquiv_tmul (u : Fin (finrank K A) → A)
     TensorProduct.rid_tmul, Dual.eval_apply, Module.Invertible.leftCancelDualEquiv_tmul_apply,
     LinearEquiv.apply_symm_apply, LinearEquiv.dualMap_apply, hγ']
 
-/-- **The value of `TauCeti.detLineFourTermEquiv` against a normalized functional.** With `u`, `v`,
-`z`, `β` and `γ` as in `TauCeti.detLineFourTermEquiv_tmul`, let `ξ` be a functional on `det D`
-taking the value `1` at the exterior product of `h ∘ z`. Then the isomorphism sends `β ⊗ φ` to
-`φ γ • (α ⊗ ξ)`, with `α` the exterior product of `u`. -/
+/-- *The value of {name}`TauCeti.detLineFourTermEquiv` against a normalized functional.* With
+{lean}`u`, {lean}`v`, {lean}`z`, {lean}`β` and {lean}`γ` as in
+{name}`TauCeti.detLineFourTermEquiv_tmul`, let {lean}`ξ` be a functional on $`\det D` taking the
+value $`1` at the exterior product of $`h \circ z`. Then the isomorphism sends
+$`\beta \otimes \varphi` to $`\varphi \gamma \cdot (\alpha \otimes \xi)`, with $`\alpha` the
+exterior product of {lean}`u`. -/
 theorem detLineFourTermEquiv_tmul_eq_smul_tmul (u : Fin (finrank K A) → A)
     (v : Fin (finrank K (LinearMap.range g)) → B) (z : Fin (finrank K D) → C)
     {β : detLine K B} (hβ : (β : ExteriorAlgebra K B) =
@@ -310,12 +337,14 @@ theorem detLineFourTermEquiv_tmul_eq_smul_tmul (u : Fin (finrank K A) → A)
     hγ φ, TensorProduct.smul_tmul']
 
 include hf hfg hgh hh in
-/-- **Exterior products spanning `det B`.** For an exact sequence `0 → A → B → C → D → 0`, there
-are a family `v` of `dim (range g)` vectors of `B`, a family `z` of `dim D` vectors of `C`, and a
-functional `ξ` on `det D` taking the value `1` at the exterior product of `h ∘ z`, such that the
-exterior product `β` of `f` applied to a basis of `A` followed by `v` spans `det B`. With the
-exterior product `γ` of `g ∘ v` followed by `z`, these are the data with which
-`TauCeti.detLineFourTermEquiv_tmul_eq_smul_tmul` evaluates `TauCeti.detLineFourTermEquiv`. -/
+/-- *Exterior products spanning $`\det B`.* For an exact sequence
+$`0 \to A \to B \to C \to D \to 0`, there are a family $`v` of $`\dim(\operatorname{range}(g))`
+vectors of {lean}`B`, a family $`z` of $`\dim D` vectors of {lean}`C`, and a functional $`\xi` on
+$`\det D` taking the value $`1` at the exterior product of $`h \circ z`, such that the exterior
+product $`\beta` of {lean}`f` applied to a basis of {lean}`A` followed by $`v` spans $`\det B`. With
+the exterior product $`\gamma` of $`g \circ v` followed by $`z`, these are the data with which
+{name}`TauCeti.detLineFourTermEquiv_tmul_eq_smul_tmul` evaluates
+{name}`TauCeti.detLineFourTermEquiv`. -/
 theorem exists_spanning_ιMulti_append :
     ∃ (v : Fin (finrank K (LinearMap.range g)) → B) (z : Fin (finrank K D) → C)
       (β : detLine K B) (γ : detLine K C) (ξ : Dual K (detLine K D)),
@@ -338,11 +367,11 @@ theorem exists_spanning_ιMulti_append :
   rw [show g.rangeRestrict ∘ v = ⇑(Module.finBasis K (LinearMap.range g)) from funext hv]
   exact exists_eq_smul_detLineShortExactEquiv hf hfg.rangeRestrict g.surjective_rangeRestrict
 
-/-- **`TauCeti.detLineFourTermEquiv` of a sequence of zero spaces.** When all four terms of the
-exact sequence have dimension zero, the isomorphism sends the empty exterior product of `B`
-tensored with the functional taking the value `1` on the empty exterior product of `C` to the
-empty exterior product of `A` tensored with the functional taking the value `1` on the empty
-exterior product of `D`. -/
+/-- *{name}`TauCeti.detLineFourTermEquiv` of a sequence of zero spaces.* When all four terms of the
+exact sequence have dimension zero, the isomorphism sends the empty exterior product of {lean}`B`
+tensored with the functional taking the value $`1` on the empty exterior product of {lean}`C` to the
+empty exterior product of {lean}`A` tensored with the functional taking the value $`1` on the empty
+exterior product of {lean}`D`. -/
 theorem detLineFourTermEquiv_ιMulti_tmul_of_finrank_eq_zero (hA : finrank K A = 0)
     (hB : finrank K B = 0) (hC : finrank K C = 0) (hD : finrank K D = 0)
     (u : Fin (finrank K A) → A) (b : Fin (finrank K B) → B) :
@@ -359,10 +388,10 @@ theorem detLineFourTermEquiv_ιMulti_tmul_of_finrank_eq_zero (hA : finrank K A =
   · rw [exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_of_eq_zero hC,
       ExteriorAlgebra.ιMulti_of_eq_zero (by rw [hg, hD])]
 
-/-- Pairing the dual factor with a nonzero element `ω` of a line `L` is injective on `M ⊗ L^*`.
-With `TauCeti.detLineFourTermEquiv_tmul`, taking `L = det D` and `ω` the exterior product of the
-images of a basis of `D`, this determines `TauCeti.detLineFourTermEquiv` by its values on
-exterior products. -/
+/-- Pairing the dual factor with a nonzero element {lean}`ω` of a line {lean}`L` is injective on
+$`M \otimes L^*`. With {name}`TauCeti.detLineFourTermEquiv_tmul`, taking $`L = \det D` and {lean}`ω`
+the exterior product of the images of a basis of $`D`, this determines
+{name}`TauCeti.detLineFourTermEquiv` by its values on exterior products. -/
 theorem rid_lTensor_eval_injective {M L : Type*} [AddCommGroup M] [Module K M] [AddCommGroup L]
     [Module K L] (hL : finrank K L = 1) {ω : L} (hω : ω ≠ 0) :
     Function.Injective fun y : M ⊗[K] Dual K L ↦
@@ -373,8 +402,9 @@ theorem rid_lTensor_eval_injective {M L : Type*} [AddCommGroup M] [Module K M] [
   simp only [Dual.eval_apply] at hψ
   rw [map_smul, map_smul, hψ]
 
-/-- Two linear maps out of `L ⊗ N`, with `L` a line, that agree on `y ⊗ n` and on `y₀ ⊗ n`
-respectively, where `y₀ = c • y` is nonzero, differ by the factor `c`. -/
+/-- Two linear maps out of $`L \otimes N`, with {lean}`L` a line, that agree on $`y \otimes n` and
+on $`y_0 \otimes n` respectively, where $`y_0 = c \cdot y` is nonzero, differ by the factor
+{lean}`c`. -/
 theorem eq_smul_of_tmul_eq_tmul {L N P : Type*} [AddCommGroup L] [Module K L] [AddCommGroup N]
     [Module K N] [AddCommGroup P] [Module K P] (hL : finrank K L = 1)
     {M M₀ : L ⊗[K] N →ₗ[K] P} {y y₀ : L} {c : K} (hy₀ : y₀ ≠ 0) (hyy : y₀ = c • y)
@@ -385,8 +415,8 @@ theorem eq_smul_of_tmul_eq_tmul {L N P : Type*} [AddCommGroup L] [Module K L] [A
     rw [← hM, ← map_smul, smul_tmul', ← hyy]
   rw [LinearMap.smul_apply, ← smul_tmul', map_smul, map_smul, h₀, smul_comm]
 
-/-- Two linear maps out of the tensor product `L₁ ⊗ L₂` of two lines agree once they agree on one
-pure tensor `y₁ ⊗ y₂` of nonzero vectors. -/
+/-- Two linear maps out of the tensor product $`L_1 \otimes L_2` of two lines agree once they agree
+on one pure tensor $`y_1 \otimes y_2` of nonzero vectors. -/
 theorem eq_of_tmul_eq_tmul {L₁ L₂ P : Type*} [AddCommGroup L₁] [Module K L₁] [AddCommGroup L₂]
     [Module K L₂] [AddCommMonoid P] [Module K P] (h₁ : finrank K L₁ = 1) (h₂ : finrank K L₂ = 1)
     {M M₀ : L₁ ⊗[K] L₂ →ₗ[K] P} {y₁ : L₁} {y₂ : L₂} (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0)
@@ -396,10 +426,11 @@ theorem eq_of_tmul_eq_tmul {L₁ L₂ P : Type*} [AddCommGroup L₁] [Module K L
   obtain ⟨t, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' _ hy₂).1 h₂ x₂
   rw [← smul_tmul', tmul_smul, map_smul, map_smul, map_smul, map_smul, hM]
 
-/-- **The four-term isomorphism of a sequence with zero middle map.** If `g = 0` in the exact
-sequence `0 → A → B → C → D → 0`, then `f : A → B` and `h : C → D` are isomorphisms, and
-`TauCeti.detLineFourTermEquiv` is the isomorphism `det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*` they
-induce: `β ⊗ φ ↦ f⁻¹ β ⊗ (φ ∘ h⁻¹)`. -/
+/-- *The four-term isomorphism of a sequence with zero middle map.* If $`g = 0` in the exact
+sequence $`0 \to A \to B \to C \to D \to 0`, then $`f : A \to B` and $`h : C \to D` are
+isomorphisms, and {name}`TauCeti.detLineFourTermEquiv` is the isomorphism
+$`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*` they induce:
+$`\beta \otimes \varphi \mapsto f^{-1} \beta \otimes (\varphi \circ h^{-1})`. -/
 theorem detLineFourTermEquiv_of_eq_zero (hg : g = 0) (t : detLine K B ⊗[K] Dual K (detLine K C)) :
     detLineFourTermEquiv hf hfg hgh hh t =
       TensorProduct.congr (LinearEquiv.ofBijective f
@@ -461,9 +492,9 @@ variable {A' B' C' D' : Type*} [AddCommGroup A'] [Module K A'] [AddCommGroup B']
   (eA : A ≃ₗ[K] A') (eB : B ≃ₗ[K] B') (eC : C ≃ₗ[K] C') (eD : D ≃ₗ[K] D')
 
 omit [FiniteDimensional K A] [FiniteDimensional K C] in
-/-- An isomorphism `e` sends an element of `det B` that is the exterior product of an appended
-family `Fin.append p v` to the exterior product of the appended images of the two parts,
-renumbered along `Fin.cast`. -/
+/-- An isomorphism {lean}`e` sends an element of $`\det B` that is the exterior product of an
+appended family {lean}`Fin.append p v` to the exterior product of the appended images of the two
+parts, renumbered along {name}`Fin.cast`. -/
 private theorem coe_detLineCongr_eq_ιMulti_append (e : B ≃ₗ[K] B') {x : detLine K B}
     {m k m' k' : ℕ} {p : Fin m → B} {v : Fin k → B} {p' : Fin m' → B'} {v' : Fin k' → B'}
     (hx : (x : ExteriorAlgebra K B) = ExteriorAlgebra.ιMulti K _ (Fin.append p v))
@@ -476,10 +507,11 @@ private theorem coe_detLineCongr_eq_ιMulti_append (e : B ≃ₗ[K] B') {x : det
     ← Function.comp_assoc, ExteriorAlgebra.ιMulti_comp_cast, LinearEquiv.coe_toLinearMap]
 
 include hf hfg hgh hh hf' hfg' hgh' hh' in
-/-- **Naturality of the four-term isomorphism.** An isomorphism of four-term exact sequences,
-given by isomorphisms `eA`, `eB`, `eC` and `eD` commuting with the maps of the two sequences,
-intertwines their isomorphisms `det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*`
-(`TauCeti.detLineFourTermEquiv`) with the induced isomorphisms of determinant lines. -/
+/-- *Naturality of the four-term isomorphism.* An isomorphism of four-term exact sequences, given by
+isomorphisms {lean}`eA`, {lean}`eB`, {lean}`eC` and {lean}`eD` commuting with the maps of the two
+sequences, intertwines their isomorphisms
+$`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*` ({name}`TauCeti.detLineFourTermEquiv`)
+with the induced isomorphisms of determinant lines. -/
 theorem detLineFourTermEquiv_congr (hfA : f' ∘ₗ eA.toLinearMap = eB.toLinearMap ∘ₗ f)
     (hgB : g' ∘ₗ eB.toLinearMap = eC.toLinearMap ∘ₗ g)
     (hhC : h' ∘ₗ eC.toLinearMap = eD.toLinearMap ∘ₗ h)
@@ -548,10 +580,10 @@ variable {B' C' W : Type*} [AddCommGroup B'] [Module K B'] [AddCommGroup C'] [Mo
   (hιπ : Function.Exact ι π) (hπ : Function.Surjective π)
 
 include hf hfg hgh hh hf' hfg' hgh' hh' hj hjπ hπg hι hιπ hπ in
-/-- `TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv` on exterior products. Let `z` be
-`dim D` vectors of `C` mapping to a basis of `D`. Both four-term isomorphisms put the directions
-`z` after those of the range of `g` or `g'`, while the cancellation of `W` puts the `dim W`
-directions of `w` last; moving them past `z` is the sign. -/
+/-- {forward}`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv` on exterior products. Let
+$`z` be $`\dim D` vectors of {lean}`C` mapping to a basis of {lean}`D`. Both four-term isomorphisms
+put the directions $`z` after those of the range of {lean}`g` or {lean}`g'`, while the cancellation
+of {lean}`W` puts the $`\dim W` directions of {lean}`w` last; moving them past $`z` is the sign. -/
 private theorem detLineFourTermEquiv_detLineShortExactCancelEquiv_ιMulti
     (hjf : j ∘ₗ f = f') (hgj : g' ∘ₗ j = ι ∘ₗ g) (hhι : h' ∘ₗ ι = h)
     (u : Fin (finrank K A) → A) (v : Fin (finrank K (LinearMap.range g)) → B)
@@ -617,13 +649,14 @@ private theorem detLineFourTermEquiv_detLineShortExactCancelEquiv_ιMulti
     mul_one, one_pow, one_mul, LinearMap.coe_comp, Function.comp_assoc]
 
 include hf hfg hgh hh hf' hfg' hgh' hh' hj hjπ hπg hι hιπ hπ in
-/-- **Enlarging the middle of a four-term exact sequence.** Let `0 → A → B → C → D → 0` and
-`0 → A → B' → C' → D → 0` be exact sequences of finite-dimensional vector spaces, related by maps
-`j : B → B'` and `ι : C → C'` that commute with all the maps and restrict to the identity on `A`
-and `D`. Suppose that `0 → C → C' → W → 0` is exact, with maps `ι` and `π`, and that so is
-`0 → B → B' → W → 0`, with maps `j` and `π ∘ g'`. Then cancelling the common quotient `W`
-(`TauCeti.detLineShortExactCancelEquiv`) relates the two four-term isomorphisms
-`TauCeti.detLineFourTermEquiv` by the sign `(-1) ^ (dim D * dim W)`. -/
+/-- *Enlarging the middle of a four-term exact sequence.* Let $`0 \to A \to B \to C \to D \to 0` and
+$`0 \to A \to B' \to C' \to D \to 0` be exact sequences of finite-dimensional vector spaces, related
+by maps $`j : B \to B'` and $`\iota : C \to C'` that commute with all the maps and restrict to the
+identity on {lean}`A` and {lean}`D`. Suppose that $`0 \to C \to C' \to W \to 0` is exact, with maps
+{lean}`ι` and {lean}`π`, and that so is $`0 \to B \to B' \to W \to 0`, with maps {lean}`j` and
+$`\pi \circ g'`. Then cancelling the common quotient {lean}`W`
+({name}`TauCeti.detLineShortExactCancelEquiv`) relates the two four-term isomorphisms
+{name}`TauCeti.detLineFourTermEquiv` by the sign $`(-1)^{\dim D \cdot \dim W}`. -/
 theorem detLineFourTermEquiv_detLineShortExactCancelEquiv
     (hjf : j ∘ₗ f = f') (hgj : g' ∘ₗ j = ι ∘ₗ g) (hhι : h' ∘ₗ ι = h)
     (x : detLine K B' ⊗[K] Dual K (detLine K C')) :
@@ -672,19 +705,21 @@ variable {A₁ A₂ A₃ A₄ A₅ A₆ : Type*} [AddCommGroup A₁] [Module K A
   (hf₁ : Function.Injective f₁) (h₁₂ : Function.Exact f₁ f₂) (h₂₃ : Function.Exact f₂ f₃)
   (h₃₄ : Function.Exact f₃ f₄) (h₄₅ : Function.Exact f₄ f₅) (hf₅ : Function.Surjective f₅)
 
-/-- **The determinant lines of a six-term exact sequence.** For an exact sequence
-`0 → A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → 0` of finite-dimensional vector spaces, with maps `f₁`, …,
-`f₅`, the canonical isomorphism
+/-- *The determinant lines of a six-term exact sequence.* For an exact sequence
+$`0 \to A_1 \to A_2 \to A_3 \to A_4 \to A_5 \to A_6 \to 0` of finite-dimensional vector spaces, with
+maps {lean}`f₁`, …, {lean}`f₅`, the canonical isomorphism
 
-`det A₂ ⊗ (det A₅)^* ≃ (det A₁ ⊗ (det A₄)^*) ⊗ (det A₃ ⊗ (det A₆)^*)`.
+$`\det A_2 \otimes (\det A_5)^* \simeq (\det A_1 \otimes (\det A_4)^*) \otimes (\det A_3 \otimes (\det A_6)^*)`.
 
 This is the shape taken by the kernel–cokernel sequence of a composition, where it compares the
 determinant line of a composite with the determinant lines of its factors. The sequence breaks at
-the image `range f₃` into the four-term sequences `0 → A₁ → A₂ → A₃ → range f₃ → 0` and
-`0 → range f₃ → A₄ → A₅ → A₆ → 0`, each identified by `TauCeti.detLineFourTermEquiv`, and the two
-copies of `det (range f₃)` cancel. Its value on exterior products is
-`TauCeti.detLineSixTermEquiv_tmul`. Only `A₁`, `A₃` and `A₅` are assumed finite-dimensional,
-since the others then are by exactness. -/
+the image {lean}`LinearMap.range f₃` into the four-term sequences
+$`0 \to A_1 \to A_2 \to A_3 \to \operatorname{range}(f_3) \to 0` and
+$`0 \to \operatorname{range}(f_3) \to A_4 \to A_5 \to A_6 \to 0`, each identified by
+{name}`TauCeti.detLineFourTermEquiv`, and the two copies of $`\det(\operatorname{range}(f_3))`
+cancel. Its value on exterior products is {forward}`TauCeti.detLineSixTermEquiv_tmul`. Only
+{lean}`A₁`, {lean}`A₃` and {lean}`A₅` are assumed finite-dimensional, since the others then are by
+exactness. -/
 def detLineSixTermEquiv :
     detLine K A₂ ⊗[K] Dual K (detLine K A₅) ≃ₗ[K]
       (detLine K A₁ ⊗[K] Dual K (detLine K A₄)) ⊗[K]
@@ -702,13 +737,16 @@ def detLineSixTermEquiv :
     TensorProduct.assoc K _ _ _ ≪≫ₗ
     (leftCancelEquiv _ (linearEquiv K (detLine K (LinearMap.range f₃)))).lTensor _
 
-/-- **The value of `TauCeti.detLineSixTermEquiv` on exterior products.** Let `u` be a family of
-`dim A₁` vectors of `A₁`, and `v`, `w`, `x` families of `dim (range fᵢ)` vectors of `A₂`, `A₃`,
-`A₄` for `i = 2, 3, 4`, and `y` a family of `dim A₆` vectors of `A₅`. Let `β`, `γ`, `δ` and `ε` be
-the exterior products of `f₁ ∘ u` followed by `v`, of `f₂ ∘ v` followed by `w`, of `f₃ ∘ w`
-followed by `x`, and of `f₄ ∘ x` followed by `y`. If `ψ` takes the value `1` at `δ` and `χ` takes
-the value `1` at the exterior product of `f₅ ∘ y`, then the isomorphism sends `β ⊗ φ` to
-`φ ε • ((α ⊗ ψ) ⊗ (γ ⊗ χ))`, with `α` the exterior product of `u`. -/
+/-- *The value of {name}`TauCeti.detLineSixTermEquiv` on exterior products.* Let {lean}`u` be a
+family of $`\dim A_1` vectors of {lean}`A₁`, and {lean}`v`, {lean}`w`, {lean}`x` families of
+$`\dim(\operatorname{range}(f_i))` vectors of {lean}`A₂`, {lean}`A₃`, {lean}`A₄` for $`i = 2, 3, 4`,
+and {lean}`y` a family of $`\dim A_6` vectors of {lean}`A₅`. Let {lean}`β`, {lean}`γ`, {lean}`δ` and
+{lean}`ε` be the exterior products of $`f_1 \circ u` followed by {lean}`v`, of $`f_2 \circ v`
+followed by {lean}`w`, of $`f_3 \circ w` followed by {lean}`x`, and of $`f_4 \circ x` followed by
+{lean}`y`. If {lean}`ψ` takes the value $`1` at {lean}`δ` and {lean}`χ` takes the value $`1` at the
+exterior product of $`f_5 \circ y`, then the isomorphism sends $`\beta \otimes \varphi` to
+$`\varphi \varepsilon \cdot ((\alpha \otimes \psi) \otimes (\gamma \otimes \chi))`, with $`\alpha`
+the exterior product of {lean}`u`. -/
 theorem detLineSixTermEquiv_tmul (u : Fin (finrank K A₁) → A₁)
     (v : Fin (finrank K (LinearMap.range f₂)) → A₂) (w : Fin (finrank K (LinearMap.range f₃)) → A₃)
     (x : Fin (finrank K (LinearMap.range f₄)) → A₄) (y : Fin (finrank K A₆) → A₅)
@@ -772,12 +810,13 @@ theorem detLineSixTermEquiv_tmul (u : Fin (finrank K A₁) → A₁)
     TensorProduct.smul_tmul']
 
 include hf₁ h₁₂ h₂₃ h₃₄ h₄₅ hf₅ in
-/-- **Exterior products spanning `det A₂`.** For an exact sequence
-`0 → A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → 0`, there are families `v`, `w`, `x` of `dim (range fᵢ)`
-vectors of `A₂`, `A₃`, `A₄` for `i = 2, 3, 4` and a family `y` of `dim A₆` vectors of `A₅`, the
-exterior products `β`, `γ`, `δ`, `ε` built from them as in `TauCeti.detLineSixTermEquiv_tmul`
-(with a basis of `A₁` as first family), and functionals `ψ` and `χ` normalized at `δ` and at the
-exterior product of `f₅ ∘ y`, such that `β` spans `det A₂`. -/
+/-- *Exterior products spanning $`\det A_2`.* For an exact sequence
+$`0 \to A_1 \to A_2 \to A_3 \to A_4 \to A_5 \to A_6 \to 0`, there are families $`v`, $`w`, $`x` of
+$`\dim(\operatorname{range}(f_i))` vectors of {lean}`A₂`, {lean}`A₃`, {lean}`A₄` for $`i = 2, 3, 4`
+and a family $`y` of $`\dim A_6` vectors of {lean}`A₅`, the exterior products $`\beta`, $`\gamma`,
+$`\delta`, $`\varepsilon` built from them as in {name}`TauCeti.detLineSixTermEquiv_tmul` (with a
+basis of {lean}`A₁` as first family), and functionals $`\psi` and $`\chi` normalized at $`\delta`
+and at the exterior product of $`f_5 \circ y`, such that $`\beta` spans $`\det A_2`. -/
 theorem exists_spanning_ιMulti_append_sixTerm :
     ∃ (v : Fin (finrank K (LinearMap.range f₂)) → A₂)
       (w : Fin (finrank K (LinearMap.range f₃)) → A₃)
@@ -832,9 +871,9 @@ variable {A₁' A₂' A₃' A₄' A₅' A₆' : Type*} [AddCommGroup A₁'] [Mod
   (e₄ : A₄ ≃ₗ[K] A₄') (e₅ : A₅ ≃ₗ[K] A₅') (e₆ : A₆ ≃ₗ[K] A₆')
 
 include hf₁ h₁₂ h₂₃ h₃₄ h₄₅ hf₅ hf₁' h₁₂' h₂₃' h₃₄' h₄₅' hf₅' in
-/-- `TauCeti.detLineSixTermEquiv_congr` on an exterior product `β ⊗ φ`, given the data with which
-`TauCeti.detLineSixTermEquiv_tmul` evaluates both six-term isomorphisms, the second set of data
-being the image of the first. -/
+/-- {forward}`TauCeti.detLineSixTermEquiv_congr` on an exterior product $`\beta \otimes \varphi`,
+given the data with which {name}`TauCeti.detLineSixTermEquiv_tmul` evaluates both six-term
+isomorphisms, the second set of data being the image of the first. -/
 private theorem detLineSixTermEquiv_congr_tmul (u : Fin (finrank K A₁) → A₁)
     (v : Fin (finrank K (LinearMap.range f₂)) → A₂) (w : Fin (finrank K (LinearMap.range f₃)) → A₃)
     (x : Fin (finrank K (LinearMap.range f₄)) → A₄) (y : Fin (finrank K A₆) → A₅)
@@ -881,10 +920,11 @@ private theorem detLineSixTermEquiv_congr_tmul (u : Fin (finrank K A₁) → A�
     hu, TensorProduct.congr_tmul, TensorProduct.congr_tmul, TensorProduct.congr_tmul]
 
 include hf₁ h₁₂ h₂₃ h₃₄ h₄₅ hf₅ hf₁' h₁₂' h₂₃' h₃₄' h₄₅' hf₅' in
-/-- **Naturality of the six-term isomorphism.** An isomorphism of six-term exact sequences,
-given by isomorphisms `e₁`, …, `e₆` commuting with the maps of the two sequences, intertwines
-their isomorphisms `det A₂ ⊗ (det A₅)^* ≃ (det A₁ ⊗ (det A₄)^*) ⊗ (det A₃ ⊗ (det A₆)^*)`
-(`TauCeti.detLineSixTermEquiv`) with the induced isomorphisms of determinant lines. -/
+/-- *Naturality of the six-term isomorphism.* An isomorphism of six-term exact sequences, given by
+isomorphisms {lean}`e₁`, …, {lean}`e₆` commuting with the maps of the two sequences, intertwines
+their isomorphisms
+$`\det A_2 \otimes (\det A_5)^* \simeq (\det A_1 \otimes (\det A_4)^*) \otimes (\det A_3 \otimes (\det A_6)^*)`
+({name}`TauCeti.detLineSixTermEquiv`) with the induced isomorphisms of determinant lines. -/
 theorem detLineSixTermEquiv_congr (h₁ : f₁' ∘ₗ e₁.toLinearMap = e₂.toLinearMap ∘ₗ f₁)
     (h₂ : f₂' ∘ₗ e₂.toLinearMap = e₃.toLinearMap ∘ₗ f₂)
     (h₃ : f₃' ∘ₗ e₃.toLinearMap = e₄.toLinearMap ∘ₗ f₃)

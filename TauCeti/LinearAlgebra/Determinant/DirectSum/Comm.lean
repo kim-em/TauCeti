@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Determinant.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchanging the factors of the gathered determinant lines
 
-For finite-dimensional spaces `U₁, V₁, U₂, V₂`, the isomorphism
-`TauCeti.detLineTensorDualProdEquiv`
+For finite-dimensional spaces $`U_1, V_1, U_2, V_2`, the isomorphism
+{name}`TauCeti.detLineTensorDualProdEquiv`
 
-`(det U₁ ⊗ (det V₁)^*) ⊗ (det U₂ ⊗ (det V₂)^*) ≃ det (U₁ × U₂) ⊗ (det (V₁ × V₂))^*`
+$`(\det U_1 \otimes (\det V_1)^*) \otimes (\det U_2 \otimes (\det V_2)^*) \simeq \det(U_1 \times U_2) \otimes (\det(V_1 \times V_2))^*`
 
 gathers the determinant lines and the dual determinant lines of two pairs of spaces. It is
-associative without a sign (`TauCeti.congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv`).
-This file proves that it is commutative up to the Koszul sign of the two exchanges: transporting
-along the swaps `U₁ × U₂ ≃ U₂ × U₁` and `V₁ × V₂ ≃ V₂ × V₁` takes the gathered tensor of
-`x₁ ⊗ x₂` to `(-1) ^ (dim U₁ * dim U₂ + dim V₁ * dim V₂)` times the gathered tensor of `x₂ ⊗ x₁`
-(`TauCeti.congr_detLineCongr_prodComm_detLineTensorDualProdEquiv`). The sign is that of
-exchanging the factors of `TauCeti.detLineProdEquiv`
-(`TauCeti.detLineCongr_prodComm_detLineProdEquiv`) on each of the two lines; for the dual lines it
-is `TauCeti.detLineDualProdEquiv_comm`.
+associative without a sign
+({name}`TauCeti.congr_detLineCongr_prodAssoc_detLineTensorDualProdEquiv`). This file proves that it
+is commutative up to the Koszul sign of the two exchanges: transporting along the swaps
+$`U_1 \times U_2 \simeq U_2 \times U_1` and $`V_1 \times V_2 \simeq V_2 \times V_1` takes the
+gathered tensor of $`x_1 \otimes x_2` to $`(-1)^{\dim U_1 \cdot \dim U_2 + \dim V_1 \cdot \dim V_2}`
+times the gathered tensor of $`x_2 \otimes x_1`
+({forward}`TauCeti.congr_detLineCongr_prodComm_detLineTensorDualProdEquiv`). The sign is that of
+exchanging the factors of {name}`TauCeti.detLineProdEquiv`
+({name}`TauCeti.detLineCongr_prodComm_detLineProdEquiv`) on each of the two lines; for the dual
+lines it is {forward}`TauCeti.detLineDualProdEquiv_comm`.
 
-When the products `U₁ × U₂` and `U₂ × U₁` are identified with spaces `W` and `W'` by isomorphisms
-`g` and `g'` that agree up to an isomorphism `e : W ≃ W'` and the swap, the same sign compares the
-two transported gathered tensors
-(`TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_comm`). This is the form in which the
-stabilized kernels of two operators glued in the two orders are compared, and it gives the
+When the products $`U_1 \times U_2` and $`U_2 \times U_1` are identified with spaces $`W` and $`W'`
+by isomorphisms $`g` and $`g'` that agree up to an isomorphism $`e : W \simeq W'` and the swap, the
+same sign compares the two transported gathered tensors
+({forward}`TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_comm`). This is the form in which
+the stabilized kernels of two operators glued in the two orders are compared, and it gives the
 commutativity law of the determinant-line isomorphism of linear gluing
-(`ContinuousLinearMap.detLineGluingEquiv_comm`).
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Gluing")}`ContinuousLinearMap.detLineGluingEquiv_comm`).
 
 ## Main results
 
-* `TauCeti.detLineDualProdEquiv_comm`: exchanging the factors of the dual product costs
-  `(-1) ^ (dim V₁ * dim V₂)`.
-* `TauCeti.congr_detLineCongr_prodComm_detLineTensorDualProdEquiv`: exchanging the two pairs of
-  the gathering isomorphism costs `(-1) ^ (dim U₁ * dim U₂ + dim V₁ * dim V₂)`.
-* `TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_comm`: the same, transported along
-  compatible identifications of the products.
+* {forward}`TauCeti.detLineDualProdEquiv_comm`: exchanging the factors of the dual product costs
+  $`(-1)^{\dim V_1 \cdot \dim V_2}`.
+* {forward}`TauCeti.congr_detLineCongr_prodComm_detLineTensorDualProdEquiv`: exchanging the two
+  pairs of the gathering isomorphism costs
+  $`(-1)^{\dim U_1 \cdot \dim U_2 + \dim V_1 \cdot \dim V_2}`.
+* {forward}`TauCeti.rTensor_detLineCongr_detLineTensorDualProdEquiv_comm`: the same, transported
+  along compatible identifications of the products.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, [arXiv:1304.6368](https://arxiv.org/abs/1304.6368) (the canonical
   isomorphisms of determinant lines and their sign conventions).
@@ -62,10 +68,10 @@ variable {K : Type*} [Field K] {U₁ V₁ U₂ V₂ : Type*} [AddCommGroup U₁]
   [FiniteDimensional K U₁] [FiniteDimensional K V₁] [FiniteDimensional K U₂]
   [FiniteDimensional K V₂]
 
-/-- **Exchanging the factors of the dual product** multiplies `TauCeti.detLineDualProdEquiv` by
-`(-1) ^ (dim V₁ * dim V₂)`: the product of the functionals `φ₁` and `φ₂` on `det (V₁ × V₂)`,
-pulled back to `det (V₂ × V₁)` along the swap, is `(-1) ^ (dim V₁ * dim V₂)` times the product of
-`φ₂` and `φ₁`. -/
+/-- *Exchanging the factors of the dual product* multiplies {name}`TauCeti.detLineDualProdEquiv` by
+$`(-1)^{\dim V_1 \cdot \dim V_2}`: the product of the functionals {lean}`φ₁` and {lean}`φ₂` on
+$`\det (V_1 \times V_2)`, pulled back to $`\det (V_2 \times V_1)` along the swap, is
+$`(-1)^{\dim V_1 \cdot \dim V_2}` times the product of {lean}`φ₂` and {lean}`φ₁`. -/
 theorem detLineDualProdEquiv_comm (φ₁ : Dual K (detLine K V₁)) (φ₂ : Dual K (detLine K V₂)) :
     (LinearEquiv.prodComm K V₁ V₂).detLineCongr.symm.dualMap
         (detLineDualProdEquiv K V₁ V₂ (φ₁ ⊗ₜ φ₂)) =
@@ -80,10 +86,12 @@ theorem detLineDualProdEquiv_comm (φ₁ : Dual K (detLine K V₁)) (φ₂ : Dua
     simp [detLineDualProdEquiv_tmul_apply]
     ring
 
-/-- **Exchanging the two pairs of `TauCeti.detLineTensorDualProdEquiv`.** Transporting the gathered
-tensor of `x₁ ⊗ x₂` along the swaps `U₁ × U₂ ≃ U₂ × U₁` and `V₁ × V₂ ≃ V₂ × V₁` gives
-`(-1) ^ (dim U₁ * dim U₂ + dim V₁ * dim V₂)` times the gathered tensor of `x₂ ⊗ x₁`: each of the
-two lines contributes the sign of exchanging the factors of a product. -/
+/-- *Exchanging the two pairs of {name}`TauCeti.detLineTensorDualProdEquiv`.* Transporting the
+gathered tensor of $`x_1 \otimes x_2` along the swaps $`U_1 \times U_2 \simeq U_2 \times U_1` and
+$`V_1 \times V_2 \simeq V_2 \times V_1` gives
+$`(-1)^{\dim U_1 \cdot \dim U_2 + \dim V_1 \cdot \dim V_2}` times the gathered tensor of
+$`x_2 \otimes x_1`: each of the two lines contributes the sign of exchanging the factors of a
+product. -/
 theorem congr_detLineCongr_prodComm_detLineTensorDualProdEquiv
     (x₁ : detLine K U₁ ⊗[K] Dual K (detLine K V₁)) (x₂ : detLine K U₂ ⊗[K] Dual K (detLine K V₂)) :
     TensorProduct.congr (LinearEquiv.prodComm K U₁ U₂).detLineCongr
@@ -103,11 +111,13 @@ theorem congr_detLineCongr_prodComm_detLineTensorDualProdEquiv
 
 variable {W W' : Type*} [AddCommGroup W] [Module K W] [AddCommGroup W'] [Module K W']
 
-/-- **Exchanging the two pairs along identifications of the products.** Let `g : U₁ × U₂ ≃ W` and
-`g' : U₂ × U₁ ≃ W'` identify the two products with spaces `W` and `W'`, compatibly with an
-isomorphism `e : W ≃ W'`: `g' (u₂, u₁) = e (g (u₁, u₂))`. Gathering `x₂ ⊗ x₁` and transporting
-along `g'` gives `(-1) ^ (dim U₁ * dim U₂ + dim V₁ * dim V₂)` times the gathered tensor of
-`x₁ ⊗ x₂` transported along `g`, then along `e` and the swap `V₁ × V₂ ≃ V₂ × V₁`. -/
+/-- *Exchanging the two pairs along identifications of the products.* Let
+$`g : U_1 \times U_2 \simeq W` and $`g' : U_2 \times U_1 \simeq W'` identify the two products with
+spaces {lean}`W` and {lean}`W'`, compatibly with an isomorphism $`e : W \simeq W'`:
+$`g' (u_2, u_1) = e (g (u_1, u_2))`. Gathering $`x_2 \otimes x_1` and transporting along {lean}`g'`
+gives $`(-1)^{\dim U_1 \cdot \dim U_2 + \dim V_1 \cdot \dim V_2}` times the gathered tensor of
+$`x_1 \otimes x_2` transported along {lean}`g`, then along {lean}`e` and the swap
+$`V_1 \times V_2 \simeq V_2 \times V_1`. -/
 theorem rTensor_detLineCongr_detLineTensorDualProdEquiv_comm (g : (U₁ × U₂) ≃ₗ[K] W)
     (g' : (U₂ × U₁) ≃ₗ[K] W') (e : W ≃ₗ[K] W') (he : ∀ u₁ u₂, g' (u₂, u₁) = e (g (u₁, u₂)))
     (x₁ : detLine K U₁ ⊗[K] Dual K (detLine K V₁)) (x₂ : detLine K U₂ ⊗[K] Dual K (detLine K V₂)) :

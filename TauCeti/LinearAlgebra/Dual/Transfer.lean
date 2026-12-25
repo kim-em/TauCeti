@@ -9,18 +9,20 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.LinearAlgebra.Exact
 
+set_option doc.verso true
+
 /-!
 # Transfer of module duals along a perfect trace
 
-Let `A` be a commutative algebra over `R` and let `t : A →ₗ[R] R` have perfect
-multiplication pairing. Composing with `t` identifies the `A`-valued dual of every
-`A`-module with its `R`-valued dual. No freeness of the module over `A` is needed.
-For a module reflexive over `R`, the pairing `(f, m) ↦ t (f m)` is then perfect over `R`.
-For a Gorenstein order with a chosen generator of its base-ring dual, this is the
-comparison between order-valued and base-ring-valued lattice duals.
+Let $`A` be a commutative algebra over $`R` and let $`t` an $`R`-linear map from $`A` to $`R` have
+perfect multiplication pairing. Composing with $`t` identifies the $`A`-valued dual of every
+$`A`-module with its $`R`-valued dual. No freeness of the module over $`A` is needed. For a module
+reflexive over $`R`, the pairing $`(f, m) \mapsto t(f(m))` is then perfect over $`R`. For a
+Gorenstein order with a chosen generator of its base-ring dual, this is the comparison between
+order-valued and base-ring-valued lattice duals.
 
-The inverse sends `f` to the unique functional `g` satisfying
-`t (a * g m) = f (a • m)`. This is the explicit restriction–coinduction adjunction
+The inverse sends $`f` to the unique functional $`g` satisfying
+$`t(a \cdot g(m)) = f(a \cdot m)`. This is the explicit restriction–coinduction adjunction
 composed with the perfect multiplication pairing. The comparison is natural in the
 module and transports extension of functionals and reflexivity.
 
@@ -104,8 +106,8 @@ def dualTransferEquiv : (M →ₗ[A] A) ≃ₗ[R] (M →ₗ[R] R) :=
 theorem dualTransferEquiv_apply (f : M →ₗ[A] A) (m : M) :
     t.dualTransferEquiv f m = t (f m) := (rfl)
 
-/-- For a module reflexive over the base ring, `(f, m) ↦ t (f m)` is a perfect pairing between
-the algebra-valued dual and the module. For instance a finite projective module over a
+/-- For a module reflexive over the base ring, $`(f, m) \mapsto t(f(m))` is a perfect pairing
+between the algebra-valued dual and the module. For instance a finite projective module over a
 Gorenstein order that is finite free over the base ring. -/
 instance isPerfPair_dualTransfer [Module.IsReflexive R M] : (t.dualTransfer (M := M)).IsPerfPair :=
   .of_bijective _ t.dualTransferEquiv.bijective
@@ -116,7 +118,7 @@ theorem apply_dualTransferEquiv_symm_apply (f : M →ₗ[R] R) (m : M) :
     t (t.dualTransferEquiv.symm f m) = f m :=
   congrArg (fun l : M →ₗ[R] R ↦ l m) (t.dualTransferEquiv.apply_symm_apply f)
 
-/-- Naturality of the dual comparison in the module, along `A`-linear maps. -/
+/-- Naturality of the dual comparison in the module, along {lean}`A`-linear maps. -/
 theorem dualTransferEquiv_comp (f : N →ₗ[A] A) (g : M →ₗ[A] N) :
     t.dualTransferEquiv (f.comp g) =
       (t.dualTransferEquiv f).comp (g.restrictScalars R) := by

@@ -8,43 +8,46 @@ module
 public import TauCeti.Algebra.Module.Rat
 public import TauCeti.RingTheory.Binomial
 import TauCeti.LinearAlgebra.End.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized binomial coefficients of an endomorphism at an eigenvector
 
-An endomorphism `f` of a rational vector space is an element of the `ℚ`-algebra
-`Module.End ℚ V`, which is a binomial ring, so the generalized binomial coefficients
-`Ring.choose f n = f (f - 1) ⋯ (f - n + 1) / n !` are again endomorphisms. This file records that
-they are computed on eigenvectors by the same expression in the eigenvalue:
+An endomorphism $`f` of a rational vector space is an element of the $`\mathbb{Q}`-algebra
+{forward_lean}`Module.End ℚ V`, which is a binomial ring, so the generalized binomial
+coefficients $`\operatorname{choose}(f, n) = f (f - 1) \cdots (f - n + 1) / n!` are again
+endomorphisms. This file records that they are computed on eigenvectors by the same expression in
+the eigenvalue:
 
-```text
-f v = μ • v   →   (f choose n) v = (μ choose n) • v.
-```
+$$`f(v) = \mu \cdot v \implies \binom{f}{n}(v) = \binom{\mu}{n} \cdot v.`
 
-The mechanism is Mathlib's characterization of `Ring.choose` by
-`Ring.descPochhammer_eq_factorial_smul_choose`: the descending Pochhammer polynomial has integer
-coefficients, so it is evaluated on an eigenvector by evaluating it at the eigenvalue, and the
-factorial is then cancelled because a rational vector space is torsion-free.
+The mechanism is Mathlib's characterization of {name}`Ring.choose` by
+{name}`Ring.descPochhammer_eq_factorial_smul_choose`: the descending Pochhammer polynomial has
+integer coefficients, so it is evaluated on an eigenvector by evaluating it at the eigenvalue, and
+the factorial is then cancelled because a rational vector space is torsion-free.
 
 Integer eigenvalues are the case of interest: the coefficient is then an ordinary natural-number
-binomial coefficient, which is what makes the Cartan generators `(h choose n)` of a Kostant
-integral form act integrally on weight vectors. `TauCeti.Sl2Std.ringChoose_diag_apply` is the
-coordinate form of the same computation for the standard `sl₂`-modules, where the endomorphism is
-diagonal in a fixed basis rather than merely applied to one eigenvector.
+binomial coefficient, which is what makes the Cartan generators $`\binom{h}{n}` of a Kostant
+integral form act integrally on weight vectors.
+{name (scope := "TauCeti.Algebra.Lie.Sl2.IntegralLattice")}`TauCeti.Sl2Std.ringChoose_diag_apply` is
+the coordinate form of the same computation for the standard $`sl_2`-modules, where the endomorphism
+is diagonal in a fixed basis rather than merely applied to one eigenvector.
 
 ## Main results
 
-* `TauCeti.ringChoose_end_apply_of_apply_eq_smul`: the binomial coefficient of an endomorphism
-  scales an eigenvector by the binomial coefficient of its eigenvalue.
-* `TauCeti.ringChoose_end_apply_of_apply_eq_natCast_smul`: the specialization to a natural-number
-  eigenvalue, where the scalar is `Nat.choose`.
-* `TauCeti.ringChoose_end_apply_mem_span_of_apply_eq_intCast_smul`: binomial coefficients of an
-  endomorphism preserve the integral span of integer-eigenvalue generators.
+* {forward}`TauCeti.ringChoose_end_apply_of_apply_eq_smul`: the binomial coefficient of an
+  endomorphism scales an eigenvector by the binomial coefficient of its eigenvalue.
+* {forward}`TauCeti.ringChoose_end_apply_of_apply_eq_natCast_smul`: the specialization to a
+  natural-number eigenvalue, where the scalar is {name}`Nat.choose`.
+* {forward}`TauCeti.ringChoose_end_apply_mem_span_of_apply_eq_intCast_smul`: binomial coefficients
+  of an endomorphism preserve the integral span of integer-eigenvalue generators.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -65,11 +68,12 @@ private theorem smeval_apply_of_apply_eq_smul {f : Module.End ℚ V} {v : V} {μ
     rw [smeval_monomial, smeval_monomial, LinearMap.smul_apply, Module.End.pow_apply_of_eq_smul h,
       smul_assoc]
 
-/-- **A binomial coefficient of an endomorphism acts on an eigenvector through its eigenvalue.**
-If `f v = μ • v` then `(f choose n) v = (μ choose n) • v`.
+/-- *A binomial coefficient of an endomorphism acts on an eigenvector through its eigenvalue.*
+If {lean}`f v = μ • v` then {lean}`(Ring.choose f n) v = Ring.choose μ n • v`.
 
-Both sides are `n !`-th multiples of the descending Pochhammer expression, which is a polynomial
-with integer coefficients and hence is evaluated on `v` by evaluating it at `μ`. -/
+Both sides are {lean}`Nat.factorial n`-th multiples of the descending Pochhammer expression, which
+is a polynomial with integer coefficients and hence is evaluated on {lean}`v` by evaluating it at
+{lean}`μ`. -/
 theorem ringChoose_end_apply_of_apply_eq_smul {f : Module.End ℚ V} {v : V} {μ : ℚ}
     (h : f v = μ • v) (n : ℕ) : (Ring.choose f n) v = Ring.choose μ n • v := by
   have : HasUniqueDiv V := .of_module_rat V
@@ -82,8 +86,8 @@ theorem ringChoose_end_apply_of_apply_eq_smul {f : Module.End ℚ V} {v : V} {μ
   rw [← hf, ← hμ, smeval_apply_of_apply_eq_smul h]
 
 /-- The binomial coefficients of an endomorphism act on an eigenvector with natural-number
-eigenvalue `j` by the ordinary binomial coefficients `(j choose n)`; in particular they act
-integrally. -/
+eigenvalue {lean}`j` by the ordinary binomial coefficients {lean}`j.choose n`; in particular they
+act integrally. -/
 theorem ringChoose_end_apply_of_apply_eq_natCast_smul {f : Module.End ℚ V} {v : V} {j : ℕ}
     (h : f v = (j : ℚ) • v) (n : ℕ) : (Ring.choose f n) v = (j.choose n : ℚ) • v := by
   rw [ringChoose_end_apply_of_apply_eq_smul h, Ring.choose_natCast]

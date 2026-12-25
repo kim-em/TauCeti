@@ -9,27 +9,32 @@ public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.Algebra.Module.Submodule.Ker
 
 import TauCeti.LinearAlgebra.End.OrderTwoThree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anti-invariant vectors along an intertwining map
 
-Let `f : M → N` be a linear map intertwining an endomorphism `σ` of `M` with an endomorphism `τ`
-of `N`, so `f ∘ σ = τ ∘ f`. Then `f` maps the anti-invariant vectors `ker (1 + σ)` into
-`ker (1 + τ)`. When `2` is invertible, `σ` is an involution and `f` is surjective, this restriction
-is surjective; when moreover every vector killed by `f` is fixed by `σ`, it is bijective. This is
-the linear algebra behind the passage to minus parts in Iwasawa theory: a surjection whose kernel
-lies in the plus part restricts to an isomorphism of minus parts, for instance the valuation map
-from the `S`-units of a CM field, whose kernel consists of the ordinary units, to the free module
-on the primes in `S`.
+Let $`f : M \to N` be a linear map intertwining an endomorphism $`\sigma` of $`M` with an
+endomorphism $`\tau` of $`N`, so $`f \circ \sigma = \tau \circ f`. Then $`f` maps the anti-invariant
+vectors $`\ker (1 + \sigma)` into $`\ker (1 + \tau)`. When $`2` is invertible, $`\sigma` is an
+involution and $`f` is surjective, this restriction is surjective; when moreover every vector killed
+by $`f` is fixed by $`\sigma`, it is bijective. This is the linear algebra behind the passage to
+minus parts in Iwasawa theory: a surjection whose kernel lies in the plus part restricts to an
+isomorphism of minus parts, for instance the valuation map from the $`S`-units of a CM field, whose
+kernel consists of the ordinary units, to the free module on the primes in $`S`.
 
 ## Main results
 
-* `TauCeti.End.apply_mem_ker_one_add`: an intertwining map sends anti-invariant vectors to
+* {forward}`TauCeti.End.apply_mem_ker_one_add`: an intertwining map sends anti-invariant vectors to
   anti-invariant vectors.
-* `TauCeti.End.exists_mem_ker_one_add_apply_eq`: if `2` is invertible, `σ ^ 2 = 1` and `f` is
-  surjective, every anti-invariant vector of `N` is the image of an anti-invariant vector of `M`.
-* `TauCeti.End.bijective_restrict_ker_one_add`: if moreover every vector killed by `f` is fixed by
-  `σ`, the restriction of `f` is a bijection `ker (1 + σ) → ker (1 + τ)`.
+* {forward}`TauCeti.End.exists_mem_ker_one_add_apply_eq`: if $`2` is invertible, $`\sigma^2 = 1` and
+  $`f` is surjective, every anti-invariant vector of $`N` is the image of an anti-invariant vector
+  of $`M`.
+* {forward}`TauCeti.End.bijective_restrict_ker_one_add`: if moreover every vector killed by $`f` is
+  fixed by $`\sigma`, the restriction of $`f` is a bijection
+  $`\ker (1 + \sigma) \to \ker (1 + \tau)`.
 -/
 
 public section
@@ -41,15 +46,17 @@ open Module LinearMap
 variable {R M N : Type*} [Semiring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {f : M →ₗ[R] N} {σ : End R M} {τ : End R N}
 
-/-- A linear map intertwining `σ` with `τ` sends a vector of `ker (1 + σ)` into `ker (1 + τ)`. -/
+/-- A linear map intertwining {lean}`σ` with {lean}`τ` sends a vector of {lean}`ker (1 + σ)` into
+{lean}`ker (1 + τ)`. -/
 theorem apply_mem_ker_one_add (h : f ∘ₗ σ = τ ∘ₗ f) {x : M} (hx : x ∈ ker (1 + σ)) :
     f x ∈ ker (1 + τ) := by
   have hfx : τ (f x) = f (σ x) := (LinearMap.congr_fun h x).symm
   simp only [mem_ker, LinearMap.add_apply, one_apply_eq_self] at hx ⊢
   rw [hfx, ← map_add, hx, map_zero]
 
-/-- If `2` is invertible, `σ` is an involution and `f` is a surjection intertwining `σ` with `τ`,
-then every vector of `ker (1 + τ)` is the image of a vector of `ker (1 + σ)`. -/
+/-- If $`2` is invertible, {lean}`σ` is an involution and {lean}`f` is a surjection intertwining
+{lean}`σ` with {lean}`τ`, then every vector of {lean}`ker (1 + τ)` is the image of a vector of
+{lean}`ker (1 + σ)`. -/
 theorem exists_mem_ker_one_add_apply_eq [Invertible (2 : R)] (hσ : σ ^ 2 = 1)
     (h : f ∘ₗ σ = τ ∘ₗ f) (hf : Function.Surjective f) {y : N} (hy : y ∈ ker (1 + τ)) :
     ∃ x ∈ ker (1 + σ), f x = y := by
@@ -62,9 +69,10 @@ theorem exists_mem_ker_one_add_apply_eq [Invertible (2 : R)] (hσ : σ ^ 2 = 1)
     exact hy.symm
   simp [hfv, hy', ← two_smul R, smul_smul]
 
-/-- **A surjection whose kernel is fixed by an involution is bijective on anti-invariants.** If
-`2` is invertible, `σ ^ 2 = 1`, `f` is a surjection intertwining `σ` with `τ` and every vector
-killed by `f` is fixed by `σ`, then `f` restricts to a bijection `ker (1 + σ) → ker (1 + τ)`. -/
+/-- *A surjection whose kernel is fixed by an involution is bijective on anti-invariants.* If $`2`
+is invertible, $`\sigma^2 = 1`, {lean}`f` is a surjection intertwining {lean}`σ` with {lean}`τ` and
+every vector killed by {lean}`f` is fixed by {lean}`σ`, then {lean}`f` restricts to a bijection
+{lean}`ker (1 + σ) → ker (1 + τ)`. -/
 theorem bijective_restrict_ker_one_add [Invertible (2 : R)] (hσ : σ ^ 2 = 1)
     (h : f ∘ₗ σ = τ ∘ₗ f) (hf : Function.Surjective f) (hker : ker f ≤ ker (1 - σ)) :
     Function.Bijective (f.restrict fun _ ↦ apply_mem_ker_one_add h) := by

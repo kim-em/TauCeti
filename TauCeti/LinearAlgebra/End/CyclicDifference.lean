@@ -9,29 +9,34 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of a cyclic difference system
 
-For an endomorphism `T` of a module `M` and a scalar `u`, the operator `cyclicDifference T u n`
-on `Fin (n + 1) → M` sends `x` to `(u • T x_n, T x_0, …, T x_{n-1})`. Eliminating the
-noninitial coordinates identifies its fixed vectors with the fixed vectors of `u • T ^ (n + 1)`
-on `M`. This reduces degree zero of a difference system with a cyclic vector to a single
-coordinate.
+For an endomorphism $`T` of a module $`M` and a scalar $`u`, the operator
+{forward}`Module.End.cyclicDifference` applied to $`T`, $`u` and $`n` on
+{forward_lean}`Fin (n + 1) → M` sends $`x` to $`(u \cdot T x_n, T x_0, \ldots, T x_{n-1})`.
+Eliminating the noninitial coordinates identifies its fixed vectors with the fixed vectors of
+$`u \cdot T^{n + 1}` on $`M`. This reduces degree zero of a difference system with a cyclic vector
+to a single coordinate.
 
 ## Main results
 
-* `Module.End.cyclicDifference`: the operator `x ↦ (u • T x_n, T x_0, …, T x_{n-1})`.
-* `Module.End.mem_ker_cyclicDifference_sub_one_iff`: coordinates of its fixed vectors.
-* `Module.End.mem_ker_smul_pow_sub_one_iff`: fixed vectors of `u • T ^ (n + 1)` on `M`.
-* `Module.End.eq_pow_apply_zero_of_mem_ker_cyclicDifference_sub_one`: a fixed vector consists
-  of the iterates of its first coordinate.
-* `Module.End.cyclicFixedEquiv`: the linear equivalence `ker (F - 1) ≃ₗ ker (u • T ^ (n + 1) - 1)`
-  given by the first coordinate, with inverse `y ↦ (T ^ i y)ᵢ`.
+* {forward}`Module.End.cyclicDifference`: the operator
+  $`x \mapsto (u \cdot T x_n, T x_0, \ldots, T x_{n-1})`.
+* {forward}`Module.End.mem_ker_cyclicDifference_sub_one_iff`: coordinates of its fixed vectors.
+* {forward}`Module.End.mem_ker_smul_pow_sub_one_iff`: fixed vectors of $`u \cdot T^{n + 1}` on $`M`.
+* {forward}`Module.End.eq_pow_apply_zero_of_mem_ker_cyclicDifference_sub_one`: a fixed vector
+  consists of the iterates of its first coordinate.
+* {forward}`Module.End.cyclicFixedEquiv`: the linear equivalence between $`\ker(F - 1)` and
+  $`\ker(u \cdot T^{n + 1} - 1)` given by the first coordinate, with inverse $`y \mapsto (T^i y)_i`.
 
 ## References
 
-L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
 arXiv:2102.13459 (2021), Section II.2.
 -/
 
@@ -44,7 +49,8 @@ section Semiring
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   (T : Module.End R M) (u : R) (n : ℕ)
 
-/-- The operator `x ↦ (u • T x_n, T x_0, …, T x_{n-1})` on `Fin (n + 1) → M`. -/
+/-- The operator $`x \mapsto (u \cdot T x_n, T x_0, \ldots, T x_{n-1})` on {lean}`Fin (n + 1) → M`.
+-/
 def cyclicDifference : (Fin (n + 1) → M) →ₗ[R] (Fin (n + 1) → M) where
   toFun x := Fin.cons (α := fun _ => M) (u • T (x (Fin.last n))) fun i => T (x i.castSucc)
   map_add' x y := by
@@ -58,13 +64,13 @@ def cyclicDifference : (Fin (n + 1) → M) →ₗ[R] (Fin (n + 1) → M) where
     | zero => simp [smul_comm u m]
     | succ j => simp
 
-/-- The first coordinate of `cyclicDifference T u n x` is `u • T x_n`. -/
+/-- The first coordinate of {lean}`cyclicDifference T u n x` is $`u \cdot T x_n`. -/
 @[simp]
 theorem cyclicDifference_apply_zero (x : Fin (n + 1) → M) :
     T.cyclicDifference u n x 0 = u • T (x (Fin.last n)) := by
   simp [cyclicDifference]
 
-/-- The coordinate `i + 1` of `cyclicDifference T u n x` is `T x_i`. -/
+/-- The coordinate $`i + 1` of {lean}`cyclicDifference T u n x` is $`T x_i`. -/
 @[simp]
 theorem cyclicDifference_apply_succ (x : Fin (n + 1) → M) (i : Fin n) :
     T.cyclicDifference u n x i.succ = T (x i.castSucc) := by
@@ -77,7 +83,7 @@ section Ring
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   (T : Module.End R M) (u : R) (n : ℕ)
 
-/-- The coordinates of a vector fixed by `cyclicDifference T u n`. -/
+/-- The coordinates of a vector fixed by {lean}`cyclicDifference T u n`. -/
 theorem mem_ker_cyclicDifference_sub_one_iff {x : Fin (n + 1) → M} :
     x ∈ LinearMap.ker (T.cyclicDifference u n - 1) ↔
       x 0 = u • T (x (Fin.last n)) ∧ ∀ i : Fin n, x i.succ = T (x i.castSucc) := by
@@ -99,14 +105,14 @@ theorem mem_ker_cyclicDifference_sub_one_iff {x : Fin (n + 1) → M} :
     | zero => rw [cyclicDifference_apply_zero]; exact h0.symm
     | succ j => rw [cyclicDifference_apply_succ]; exact (hs j).symm
 
-/-- A vector is fixed by `u • T ^ (n + 1)` exactly when `u • T (T ^ n y) = y`. -/
+/-- A vector is fixed by $`u \cdot T^{n + 1}` exactly when {lean}`u • T ((T ^ n) y) = y`. -/
 theorem mem_ker_smul_pow_sub_one_iff {y : M} :
     y ∈ LinearMap.ker (u • T ^ (n + 1) - 1) ↔ u • T ((T ^ n) y) = y := by
   have h : y ∈ LinearMap.ker (u • T ^ (n + 1) - 1) ↔ u • (T ^ (n + 1)) y = y := by
     simp [sub_eq_zero]
   rw [h, pow_succ', mul_apply_eq_comp]
 
-/-- A vector fixed by `cyclicDifference T u n` consists of the iterates of its first
+/-- A vector fixed by {lean}`cyclicDifference T u n` consists of the iterates of its first
 coordinate. -/
 theorem eq_pow_apply_zero_of_mem_ker_cyclicDifference_sub_one {x : Fin (n + 1) → M}
     (hx : x ∈ LinearMap.ker (T.cyclicDifference u n - 1)) (i : Fin (n + 1)) :
@@ -136,8 +142,8 @@ private theorem pow_apply_mem_ker_cyclicDifference_sub_one {y : M}
   · simpa using hy.symm
   · simp only [Fin.val_succ, Fin.val_castSucc, pow_succ', mul_apply_eq_comp]
 
-/-- **Cyclic elimination.** The first coordinate identifies the fixed vectors of
-`cyclicDifference T u n` with the fixed vectors of `u • T ^ (n + 1)`. -/
+/-- *Cyclic elimination.* The first coordinate identifies the fixed vectors of
+{lean}`cyclicDifference T u n` with the fixed vectors of $`u \cdot T^{n + 1}`. -/
 def cyclicFixedEquiv :
     LinearMap.ker (T.cyclicDifference u n - 1) ≃ₗ[R] LinearMap.ker (u • T ^ (n + 1) - 1) where
   toFun x := ⟨x.val 0, apply_zero_mem_ker_smul_pow_sub_one T u n x.property⟩
@@ -150,12 +156,13 @@ def cyclicFixedEquiv :
       (eq_pow_apply_zero_of_mem_ker_cyclicDifference_sub_one T u n x.property i).symm
   right_inv y := Subtype.ext (by simp)
 
-/-- The image of a fixed vector under `cyclicFixedEquiv` is its first coordinate. -/
+/-- The image of a fixed vector under {name}`cyclicFixedEquiv` is its first coordinate. -/
 @[simp]
 theorem cyclicFixedEquiv_apply (x : LinearMap.ker (T.cyclicDifference u n - 1)) :
     (cyclicFixedEquiv T u n x : M) = (x : Fin (n + 1) → M) 0 := (rfl)
 
-/-- The coordinate `i` of the preimage of `y` under `cyclicFixedEquiv` is `T ^ i y`. -/
+/-- The coordinate {lean}`i` of the preimage of {lean}`y` under {name}`cyclicFixedEquiv` is
+$`T^i y`. -/
 @[simp]
 theorem cyclicFixedEquiv_symm_apply (y : LinearMap.ker (u • T ^ (n + 1) - 1))
     (i : Fin (n + 1)) :

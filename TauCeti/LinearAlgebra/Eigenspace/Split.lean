@@ -22,41 +22,46 @@ import Mathlib.RingTheory.Localization.FractionRing
 import TauCeti.FieldTheory.Separable.Splits
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalization by a split separable annihilating polynomial
 
-An endomorphism `f` of a vector space over a field `K` that is annihilated by a separable
-polynomial splitting over `K` is diagonalizable over `K` itself: the kernel of
-`∏_{a ∈ s} (f - a)` is the sum of the eigenspaces `ker (f - a)`, by induction on `s`, because the
-factors `X - a` are pairwise coprime. Mathlib states diagonalizability of semisimple
+An endomorphism $`f` of a vector space over a field $`K` that is annihilated by a separable
+polynomial splitting over $`K` is diagonalizable over $`K` itself: the kernel of
+$`\prod_{a \in s} (f - a)` is the sum of the eigenspaces $`\ker (f - a)`, by induction on $`s`,
+because the factors $`X - a` are pairwise coprime. Mathlib states diagonalizability of semisimple
 endomorphisms only over an algebraically closed field
-(`Module.End.IsSemisimple.iSup_eigenspace_eq_top`); the statement here needs only the roots of
-one annihilating polynomial. The main case is `f ^ n = 1` with `n` invertible in `K` and `K`
-containing a primitive `n`-th root of unity.
+({name (scope := "Mathlib.LinearAlgebra.Eigenspace.Semisimple")}`Module.End.IsSemisimple.iSup_eigenspace_eq_top`);
+the statement here needs only the roots of one annihilating polynomial. The main case is $`f^n = 1`
+with $`n` invertible in $`K` and $`K` containing a primitive $`n`-th root of unity.
 
-In finite dimension the eigenspaces then give a basis of eigenvectors. Over a domain `O`
-containing a primitive `n`-th root of unity, an endomorphism `f` of a finite free module with
-`f ^ n = 1` therefore has split characteristic polynomial: over the fraction field `f` is
-diagonal with eigenvalues `n`-th roots of unity, which are powers of the primitive root of `O`.
+In finite dimension the eigenspaces then give a basis of eigenvectors. Over a domain $`O`
+containing a primitive $`n`-th root of unity, an endomorphism $`f` of a finite free module with
+$`f^n = 1` therefore has split characteristic polynomial: over the fraction field $`f` is
+diagonal with eigenvalues $`n`-th roots of unity, which are powers of the primitive root of $`O`.
 
 ## Main results
 
-* `Module.End.ker_aeval_prod_X_sub_C_le`: the kernel of `∏_{a ∈ s} (f - a)` lies in the sum of
-  the eigenspaces of `f` at the points of `s`.
-* `Module.End.iSup_eigenspace_eq_top_of_aeval_eq_zero`: an endomorphism annihilated by a split
-  separable polynomial has spanning eigenspaces.
-* `Module.End.iSup_eigenspace_eq_top_of_pow_eq_one`: so does an endomorphism `f` with
-  `f ^ n = 1`, when `K` contains a primitive `n`-th root of unity.
-* `Module.End.IsSemisimple.iSup_eigenspace_eq_top_of_splits`: so does a semisimple endomorphism
-  whose minimal polynomial splits over `K`.
-* `Module.End.exists_basis_apply_eq_smul`: in finite dimension, spanning eigenspaces give a basis
-  of eigenvectors; `Module.End.exists_basis_apply_eq_smul_of_pow_eq_one` for `f ^ n = 1`.
-* `Module.End.splits_charpoly_of_pow_eq_one`: an endomorphism `f` of a finite free module over a
-  domain containing a primitive `n`-th root of unity, with `f ^ n = 1`, has split characteristic
-  polynomial.
-* `Matrix.exists_inv_mul_mul_eq_diagonal_of_pow_eq_one`: the matrix form of the case `B ^ n = 1`,
-  `E⁻¹ * B * E = diagonal d` for an invertible `E` and `n`-th roots of unity `d i`.
+* {forward}`Module.End.ker_aeval_prod_X_sub_C_le`: the kernel of $`\prod_{a \in s} (f - a)` lies in
+  the sum of the eigenspaces of $`f` at the points of $`s`.
+* {forward}`Module.End.iSup_eigenspace_eq_top_of_aeval_eq_zero`: an endomorphism annihilated by a
+  split separable polynomial has spanning eigenspaces.
+* {forward}`Module.End.iSup_eigenspace_eq_top_of_pow_eq_one`: so does an endomorphism $`f` with
+  $`f^n = 1`, when $`K` contains a primitive $`n`-th root of unity.
+* {forward}`Module.End.IsSemisimple.iSup_eigenspace_eq_top_of_splits`: so does a semisimple
+  endomorphism whose minimal polynomial splits over $`K`.
+* {forward}`Module.End.exists_basis_apply_eq_smul`: in finite dimension, spanning eigenspaces give a
+  basis of eigenvectors; {forward}`Module.End.exists_basis_apply_eq_smul_of_pow_eq_one` for
+  $`f^n = 1`.
+* {forward}`Module.End.splits_charpoly_of_pow_eq_one`: an endomorphism $`f` of a finite free module
+  over a domain containing a primitive $`n`-th root of unity, with $`f^n = 1`, has split
+  characteristic polynomial.
+* {forward}`Matrix.exists_inv_mul_mul_eq_diagonal_of_pow_eq_one`: the matrix form of the case
+  $`B^n = 1`, $`E^{-1} \cdot B \cdot E = \operatorname{diagonal}(d)` for an invertible $`E` and
+  $`n`-th roots of unity $`d(i)`.
 -/
 
 public section
@@ -67,9 +72,9 @@ namespace Module.End
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The kernel of `∏_{a ∈ s} (f - a)` lies in the sum of the eigenspaces of `f` at the points of
-`s`: the linear factors are pairwise coprime, so the kernel of the product is the sum of the
-kernels. -/
+/-- The kernel of $`\prod_{a \in s} (f - a)` lies in the sum of the eigenspaces of {lean}`f` at the
+points of {lean}`s`: the linear factors are pairwise coprime, so the kernel of the product is the
+sum of the kernels. -/
 theorem ker_aeval_prod_X_sub_C_le (f : End K V) (s : Finset K) :
     LinearMap.ker (aeval f (∏ a ∈ s, (X - C a))) ≤ ⨆ a ∈ s, f.eigenspace a := by
   classical
@@ -83,8 +88,8 @@ theorem ker_aeval_prod_X_sub_C_le (f : End K V) (s : Finset K) :
     · exact IsCoprime.prod_right fun b hb ↦
         isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.2 fun h ↦ ha (by rwa [h])).isUnit
 
-/-- **Diagonalization over the field of definition.** An endomorphism annihilated by a separable
-polynomial that splits over `K` has eigenspaces spanning the whole space. -/
+/-- *Diagonalization over the field of definition.* An endomorphism annihilated by a separable
+polynomial that splits over {lean}`K` has eigenspaces spanning the whole space. -/
 theorem iSup_eigenspace_eq_top_of_aeval_eq_zero {f : End K V} {P : K[X]} (hP : P.Splits)
     (hsep : P.Separable) (hf : aeval f P = 0) : ⨆ μ : K, f.eigenspace μ = ⊤ := by
   classical
@@ -102,12 +107,14 @@ theorem iSup_eigenspace_eq_top_of_aeval_eq_zero {f : End K V} {P : K[X]} (hP : P
   refine eq_top_iff.2 ((hker.symm.le.trans (ker_aeval_prod_X_sub_C_le f _)).trans ?_)
   exact iSup₂_le fun a _ ↦ le_iSup f.eigenspace a
 
-/-- An endomorphism `f` with `f ^ n = 1`, over a field containing a primitive `n`-th root of
-unity, has eigenspaces spanning the whole space: `X ^ n - 1` splits into distinct linear
-factors. See also `Module.End.iSup_eigenspace_pow_eq_top_of_pow_eq_one` and
-`Module.End.iSup_eigenspace_units_eq_top_of_pow_eq_one` in
-`TauCeti/LinearAlgebra/Eigenspace/CyclicRoots.lean` for the integral-domain versions via averaging
-projectors. -/
+/-- An endomorphism {lean}`f` with $`f^n = 1`, over a field containing a primitive {lean}`n`-th root
+of unity, has eigenspaces spanning the whole space: $`X^n - 1` splits into distinct linear factors.
+See also
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.CyclicRoots")}`Module.End.iSup_eigenspace_pow_eq_top_of_pow_eq_one`
+and
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.CyclicRoots")}`Module.End.iSup_eigenspace_units_eq_top_of_pow_eq_one`
+in {module -checked}`TauCeti.LinearAlgebra.Eigenspace.CyclicRoots` for the integral-domain versions
+via averaging projectors. -/
 theorem iSup_eigenspace_eq_top_of_pow_eq_one {f : End K V} {n : ℕ} [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) (hf : f ^ n = 1) : ⨆ μ : K, f.eigenspace μ = ⊤ := by
   have := hζ.neZero'
@@ -116,16 +123,17 @@ theorem iSup_eigenspace_eq_top_of_pow_eq_one {f : End K V} {n : ℕ} [NeZero n] 
   simp [hf]
 
 /-- A semisimple endomorphism of a finite-dimensional space whose minimal polynomial splits over
-`K` has eigenspaces spanning the whole space: the minimal polynomial is squarefree, hence
-separable once it splits. Mathlib's `Module.End.IsSemisimple.iSup_eigenspace_eq_top` is the case of
-an algebraically closed field. -/
+{lean}`K` has eigenspaces spanning the whole space: the minimal polynomial is squarefree, hence
+separable once it splits. Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Eigenspace.Semisimple")}`Module.End.IsSemisimple.iSup_eigenspace_eq_top`
+is the case of an algebraically closed field. -/
 theorem IsSemisimple.iSup_eigenspace_eq_top_of_splits [FiniteDimensional K V] {f : End K V}
     (hf : f.IsSemisimple) (h : (minpoly K f).Splits) : ⨆ μ : K, f.eigenspace μ = ⊤ :=
   iSup_eigenspace_eq_top_of_aeval_eq_zero h (h.separable_iff_squarefree.mpr hf.minpoly_squarefree)
     (minpoly.aeval K f)
 
-/-- **A basis of eigenvectors.** In finite dimension, if the eigenspaces of `f` span the space,
-then `f` is diagonal in some basis indexed by `Fin (finrank K V)`. -/
+/-- *A basis of eigenvectors.* In finite dimension, if the eigenspaces of {lean}`f` span the space,
+then {lean}`f` is diagonal in some basis indexed by {lean}`Fin (finrank K V)`. -/
 theorem exists_basis_apply_eq_smul [FiniteDimensional K V] {f : End K V}
     (hf : ⨆ μ : K, f.eigenspace μ = ⊤) :
     ∃ (b : Basis (Fin (finrank K V)) K V) (d : Fin (finrank K V) → K),
@@ -139,9 +147,9 @@ theorem exists_basis_apply_eq_smul [FiniteDimensional K V] {f : End K V}
   rw [Basis.reindex_apply]
   exact mem_eigenspace_iff.1 (hint.collectedBasis_mem _ (e.symm i))
 
-/-- An endomorphism `f` with `f ^ n = 1` of a finite-dimensional space over a field containing a
-primitive `n`-th root of unity is diagonal in some basis, with eigenvalues `n`-th roots of
-unity. -/
+/-- An endomorphism {lean}`f` with $`f^n = 1` of a finite-dimensional space over a field containing
+a primitive {lean}`n`-th root of unity is diagonal in some basis, with eigenvalues {lean}`n`-th
+roots of unity. -/
 theorem exists_basis_apply_eq_smul_of_pow_eq_one [FiniteDimensional K V] {f : End K V} {n : ℕ}
     [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n) (hf : f ^ n = 1) :
     ∃ (b : Basis (Fin (finrank K V)) K V) (d : Fin (finrank K V) → K),
@@ -157,9 +165,10 @@ section Domain
 variable {O M : Type*} [CommRing O] [IsDomain O] [AddCommGroup M] [Module O M] [Module.Free O M]
   [Module.Finite O M]
 
-/-- An endomorphism `f` of a finite free module over a domain containing a primitive `n`-th root
-of unity, with `f ^ n = 1`, has split characteristic polynomial: over the fraction field `f` is
-diagonal with eigenvalues `n`-th roots of unity, which are powers of the primitive root. -/
+/-- An endomorphism {lean}`f` of a finite free module over a domain containing a primitive
+{lean}`n`-th root of unity, with $`f^n = 1`, has split characteristic polynomial: over the fraction
+field {lean}`f` is diagonal with eigenvalues {lean}`n`-th roots of unity, which are powers of the
+primitive root. -/
 theorem splits_charpoly_of_pow_eq_one {f : End O M} {n : ℕ} [NeZero n] {ζ : O}
     (hζ : IsPrimitiveRoot ζ n) (hf : f ^ n = 1) : f.charpoly.Splits := by
   let K := FractionRing O
@@ -188,8 +197,9 @@ namespace Matrix
 
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
 
-/-- A square matrix `B` with `B ^ n = 1` over a field containing a primitive `n`-th root of unity
-is diagonalized by an invertible matrix `E`, with diagonal entries `n`-th roots of unity. -/
+/-- A square matrix {lean}`B` with $`B^n = 1` over a field containing a primitive {lean}`n`-th root
+of unity is diagonalized by an invertible matrix $`E`, with diagonal entries {lean}`n`-th roots of
+unity. -/
 theorem exists_inv_mul_mul_eq_diagonal_of_pow_eq_one {n : ℕ} [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) {B : Matrix ι ι K} (hB : B ^ n = 1) :
     ∃ (E : GL ι K) (d : ι → K), (∀ i, d i ^ n = 1) ∧

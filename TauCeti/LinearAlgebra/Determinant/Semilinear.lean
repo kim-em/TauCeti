@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants under conjugation by conjugate-linear isomorphisms
 
-Conjugating a linear endomorphism `A` of a module `M` over a commutative star ring by
-a linear isomorphism `M ≃ N` leaves its determinant unchanged (`LinearMap.det_conj`). Conjugating
-it instead by a conjugate-linear isomorphism `K : M ≃ N`, the composite `K ∘ A ∘ K⁻¹` is again
-linear, and its determinant is the conjugate `star (det A)` (`LinearMap.det_conjₛₗ`). Over `ℂ`, a
-complex vector space with a real structure, such as the complexification of a real vector space,
-is the leading example: there `K` is the conjugation fixing the real points.
+Conjugating a linear endomorphism $`A` of a module $`M` over a commutative star ring by a linear
+isomorphism $`M \simeq N` leaves its determinant unchanged ({name}`LinearMap.det_conj`). Conjugating
+it instead by a conjugate-linear isomorphism $`K : M \simeq N`, the composite
+$`K \circ A \circ K^{-1}` is again linear, and its determinant is the conjugate
+$`\operatorname{star}(\det A)` ({forward}`LinearMap.det_conjₛₗ`). Over $`\mathbb{C}`, a complex
+vector space with a real structure, such as the complexification of a real vector space, is the
+leading example: there $`K` is the conjugation fixing the real points.
 
-The proof writes `K` as the linear isomorphism `K ∘ K₀⁻¹`, whose conjugation is handled by
-`LinearMap.det_conj`, composed with the coordinatewise conjugation `K₀` of a basis of `M`.
-Conjugating by `K₀` conjugates every matrix entry, and the determinant of the conjugated matrix
-is the conjugate of the determinant (`RingHom.map_det`).
+The proof writes $`K` as the linear isomorphism $`K \circ K_0^{-1}`, whose conjugation is handled by
+{name}`LinearMap.det_conj`, composed with the coordinatewise conjugation $`K_0` of a basis of $`M`.
+Conjugating by $`K_0` conjugates every matrix entry, and the determinant of the conjugated matrix
+is the conjugate of the determinant ({name}`RingHom.map_det`).
 
 ## Main results
 
-* `LinearMap.det_conjₛₗ`: conjugation by a conjugate-linear isomorphism conjugates
+* {forward}`LinearMap.det_conjₛₗ`: conjugation by a conjugate-linear isomorphism conjugates
   the determinant.
-* `LinearMap.even_finrank_of_conjLinear_sq_eq_neg`: a conjugate-linear endomorphism squaring to
-  minus the identity forces even finrank on a free module when no scalar times its conjugate
-  equals minus one. For finite-dimensional complex cohomology, this gives the parity
+* {forward}`LinearMap.even_finrank_of_conjLinear_sq_eq_neg`: a conjugate-linear endomorphism
+  squaring to minus the identity forces even finrank on a free module when no scalar times its
+  conjugate equals minus one. For finite-dimensional complex cohomology, this gives the parity
   obstruction to a quaternionic structure.
 -/
 
@@ -38,9 +42,9 @@ namespace LinearMap
 
 variable {R M : Type*} [CommRing R] [StarRing R] [AddCommGroup M] [Module R M]
 
-/-- **Conjugation by a conjugate-linear isomorphism.** For a conjugate-linear isomorphism
-`K : M ≃ N`, the determinant of the linear map `K ∘ A ∘ K⁻¹` is the conjugate of the determinant
-of `A`. -/
+/-- *Conjugation by a conjugate-linear isomorphism.* For a conjugate-linear isomorphism
+$`K : M \simeq N`, the determinant of the linear map $`K \circ A \circ K^{-1}` is the conjugate of
+the determinant of {lean}`A`. -/
 @[simp]
 theorem det_conjₛₗ {N : Type*} [AddCommGroup N] [Module R N] (A : M →ₗ[R] M)
     (K : M ≃ₗ⋆[R] N) :
@@ -88,7 +92,8 @@ theorem det_conjₛₗ {N : Type*} [AddCommGroup N] [Module R N] (A : M →ₗ[R
 module when no scalar times its conjugate equals minus one. The finrank is zero for a free module
 with no finite basis.
 
-This generalizes the determinant argument in `Module.End.even_finrank_of_mul_self_eq_neg_one`
+This generalizes the determinant argument in
+{name (scope := "TauCeti.LinearAlgebra.Determinant.Basic")}`Module.End.even_finrank_of_mul_self_eq_neg_one`
 from linear maps to conjugate-linear maps. -/
 theorem even_finrank_of_conjLinear_sq_eq_neg {K V : Type*} [CommRing K] [StarRing K]
     [AddCommGroup V] [Module K V] [Module.Free K V] (J : V →ₛₗ[starRingEnd K] V)

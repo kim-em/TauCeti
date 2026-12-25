@@ -11,65 +11,76 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 import Mathlib.Algebra.Algebra.RestrictScalars
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sesquilinear Gram forms on exterior powers
 
-Let `M` be a module over a commutative ring `R`, `σ : R →+* R` a ring endomorphism, and
-`B : M →ₛₗ[σ] M →ₗ[R] R` a `σ`-sesquilinear form on `M` (`σ`-semilinear in its first argument and
-`R`-linear in its second). Without choosing a basis or assuming finiteness or freeness of `M`,
-`B` induces a `σ`-sesquilinear Gram form `B.sesqExteriorPower n` on every exterior power
-`⋀[R]^n M`, uniquely determined on pure wedges by the Gram determinant
+Let $`M` be a module over a commutative ring $`R`, $`\sigma` a ring endomorphism, and $`B` a
+$`\sigma`-sesquilinear form on $`M` ($`\sigma`-semilinear in its first argument and $`R`-linear in
+its second). Without choosing a basis or assuming finiteness or freeness of $`M`, $`B` induces a
+$`\sigma`-sesquilinear Gram form $`\operatorname{sesqExteriorPower}(B, n)` on every exterior power
+$`\bigwedge_R^n M`, uniquely determined on pure wedges by the Gram determinant
 
-  `B.sesqExteriorPower n (v₀ ∧ ⋯ ∧ v_{n-1}) (w₀ ∧ ⋯ ∧ w_{n-1}) = det (B (v i) (w j))`.
+  $`\operatorname{sesqExteriorPower}(B, n)(v_0 \wedge \cdots \wedge v_{n-1}, w_0 \wedge \cdots \wedge w_{n-1}) = \det(B(v(i), w(j)))`.
 
-Mathlib's `exteriorPower.pairingDual` and `LinearMap.BilinForm.exteriorPower` handle only the
-bilinear case (`σ = RingHom.id R`), whereas Hermitian metrics on complexified exterior algebras and
-polarized Fock spaces require conjugate-linear-first Gram forms. `LinearMap.sesqExteriorPower`
-extends that construction to arbitrary `σ`-sesquilinear forms and feeds
-`LinearMap.sesqExteriorAlgebra` (`TauCeti/LinearAlgebra/ExteriorAlgebra/HermitianMetric.lean`),
-complexified exterior metrics (`TauCeti/LinearAlgebra/ExteriorPower/Complexification.lean`,
-`TauCeti/LinearAlgebra/ExteriorAlgebra/Complexification.lean`), and Fock metrics
-(`TauCeti/RepresentationTheory/Spin/Polarization/Fock/Metric.lean`).
+Mathlib's {name}`exteriorPower.pairingDual` and {name}`LinearMap.BilinForm.exteriorPower` handle
+only the bilinear case ($`\sigma = \operatorname{id}_R`), whereas Hermitian metrics on complexified
+exterior algebras and polarized Fock spaces require conjugate-linear-first Gram forms.
+{forward}`LinearMap.sesqExteriorPower` extends that construction to arbitrary $`\sigma`-sesquilinear
+forms and feeds
+{name (scope := "TauCeti.LinearAlgebra.ExteriorAlgebra.HermitianMetric")}`LinearMap.sesqExteriorAlgebra`
+({module -checked}`TauCeti.LinearAlgebra.ExteriorAlgebra.HermitianMetric`), complexified exterior
+metrics ({module -checked}`TauCeti.LinearAlgebra.ExteriorPower.Complexification`,
+{module -checked}`TauCeti.LinearAlgebra.ExteriorAlgebra.Complexification`), and Fock metrics
+({module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.Fock.Metric`).
 
-When `σ = RingHom.id R`, `B.sesqExteriorPower n` agrees with Mathlib's `B.exteriorPower n`.
-When `σ` is involutive and `B` is `σ`-Hermitian (`B.IsSymm`), `B.sesqExteriorPower n` is
-`σ`-Hermitian as well. When `M` has a finite ordered basis `b`, the form making the induced basis
-`b.exteriorPower n` orthonormal is the `n`-th exterior Gram form of the form making `b`
-orthonormal.
+When $`\sigma = \operatorname{id}_R`, $`\operatorname{sesqExteriorPower}(B, n)` agrees with
+Mathlib's {name}`LinearMap.BilinForm.exteriorPower` of $`B` and $`n`. When $`\sigma` is involutive
+and $`B` is $`\sigma`-Hermitian ({name}`LinearMap.IsSymm` of $`B`),
+$`\operatorname{sesqExteriorPower}(B, n)` is $`\sigma`-Hermitian as well. When $`M` has a finite
+ordered basis $`b`, the form making the induced basis {name}`Module.Basis.exteriorPower` of $`b` and
+$`n` orthonormal is the $`n`-th exterior Gram form of the form making $`b` orthonormal.
 
 ## Main definitions
 
-* `LinearMap.sesqExteriorPower`: the induced `σ`-sesquilinear Gram form on `⋀[R]^n M`.
+* {forward}`LinearMap.sesqExteriorPower`: the induced $`\sigma`-sesquilinear Gram form on
+  $`\bigwedge_R^n M`.
 
 ## Main results
 
-* `LinearMap.sesqExteriorPower_ιMulti`: pairing a pure wedge gives
-  `alternatingMapToDual R M n (B ∘ v)`.
-* `LinearMap.sesqExteriorPower_ιMulti_eq_pairingDual`: the same functional as the determinant
-  pairing `exteriorPower.pairingDual` of `B v₀ ∧ ⋯ ∧ B v_{n-1}`.
-* `LinearMap.sesqExteriorPower_ιMulti_ιMulti`: evaluation on pure wedges as `det (B (v i) (w j))`.
-* `LinearMap.IsOrthoᵢ.sesqExteriorPower_exteriorPower`: a basis orthogonal for `B` induces an
-  orthogonal basis of `⋀[R]^n M`, with diagonal entries the products of those of `B`.
-* `LinearMap.eq_sesqExteriorPower_iff`: uniqueness by values on pure wedges.
-* `LinearMap.sesqExteriorPower_map_map`: naturality under `R`-linear maps preserving the form.
-* `LinearMap.sesqExteriorPower_smul`, `LinearMap.sesqExteriorPower_map_map_of_similitude`:
-  scaling the form by `ν` scales the degree-`n` Gram form by `ν ^ n`, so a similitude with
-  multiplier `ν` induces one with multiplier `ν ^ n` on `⋀[R]^n M`. The multiplier may come from
-  any monoid acting on `R`.
-* `LinearMap.sesqExteriorPower_comp_apply`, `LinearMap.sesqExteriorPower_compl₂_apply`:
-  precomposing one argument of the form with an endomorphism `f` precomposes that argument of the
-  Gram form with `exteriorPower.map n f`.
-* `LinearMap.IsSymm.sesqExteriorPower`: `σ`-Hermitian symmetry for involutive `σ`.
-* `LinearMap.BilinForm.sesqExteriorPower_eq_exteriorPower`: bilinear specialization matching
-  Mathlib's `LinearMap.BilinForm.exteriorPower`.
-* `Module.Basis.toLinearMapₛₗ₂_exteriorPower_one`: compatibility with the coordinate form of
-  `b.exteriorPower n`.
+* {forward}`LinearMap.sesqExteriorPower_ιMulti`: pairing a pure wedge gives
+  $`\operatorname{alternatingMapToDual}(R, M, n, B \circ v)`.
+* {forward}`LinearMap.sesqExteriorPower_ιMulti_eq_pairingDual`: the same functional as the
+  determinant pairing {name}`exteriorPower.pairingDual` of $`B v_0 \land \cdots \land B v_{n-1}`.
+* {forward}`LinearMap.sesqExteriorPower_ιMulti_ιMulti`: evaluation on pure wedges as
+  $`\det(B(v(i), w(j)))`.
+* {forward}`LinearMap.IsOrthoᵢ.sesqExteriorPower_exteriorPower`: a basis orthogonal for $`B` induces
+  an orthogonal basis of $`\bigwedge_R^n M`, with diagonal entries the products of those of $`B`.
+* {forward}`LinearMap.eq_sesqExteriorPower_iff`: uniqueness by values on pure wedges.
+* {forward}`LinearMap.sesqExteriorPower_map_map`: naturality under $`R`-linear maps preserving the
+  form.
+* {forward}`LinearMap.sesqExteriorPower_smul`,
+  {forward}`LinearMap.sesqExteriorPower_map_map_of_similitude`: scaling the form by $`\nu` scales
+  the degree-$`n` Gram form by $`\nu^n`, so a similitude with multiplier $`\nu` induces one with
+  multiplier $`\nu^n` on $`\bigwedge_R^n M`. The multiplier may come from any monoid acting on $`R`.
+* {forward}`LinearMap.sesqExteriorPower_comp_apply`,
+  {forward}`LinearMap.sesqExteriorPower_compl₂_apply`: precomposing one argument of the form with an
+  endomorphism $`f` precomposes that argument of the Gram form with {name}`exteriorPower.map` of
+  $`n` and $`f`.
+* {forward}`LinearMap.IsSymm.sesqExteriorPower`: $`\sigma`-Hermitian symmetry for involutive
+  $`\sigma`.
+* {forward}`LinearMap.BilinForm.sesqExteriorPower_eq_exteriorPower`: bilinear specialization
+  matching Mathlib's {name}`LinearMap.BilinForm.exteriorPower`.
+* {forward}`Module.Basis.toLinearMapₛₗ₂_exteriorPower_one`: compatibility with the coordinate form
+  of $`\operatorname{exteriorPower}(b, n)`.
 
 ## References
 
-* W. Greub, *Multilinear Algebra*, 2nd ed., Springer (1978), Chapter 5.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* W. Greub, _Multilinear Algebra_, 2nd ed., Springer (1978), Chapter 5.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2.4.
 -/
 
@@ -82,9 +93,10 @@ namespace LinearMap
 variable {R M M' : Type*} [CommRing R] {σ : R →+* R}
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
 
-/-- The `σ`-sesquilinear Gram form induced on the `n`-th exterior power `⋀[R]^n M` by a
-`σ`-sesquilinear form `B : M →ₛₗ[σ] M →ₗ[R] R`. On pure wedges it evaluates to the determinant of
-the Gram matrix `(B (v i) (w j))` (`LinearMap.sesqExteriorPower_ιMulti_ιMulti`). -/
+/-- The {lean}`σ`-sesquilinear Gram form induced on the {lean}`n`-th exterior power {lean}`⋀[R]^n M`
+by a {lean}`σ`-sesquilinear form {lean}`B : M →ₛₗ[σ] M →ₗ[R] R`. On pure wedges it evaluates to the
+determinant of the Gram matrix $`(B(v(i), w(j)))`
+({forward}`LinearMap.sesqExteriorPower_ιMulti_ιMulti`). -/
 noncomputable def sesqExteriorPower (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ) :
     ⋀[R]^n M →ₛₗ[σ] ⋀[R]^n M →ₗ[R] R :=
   letI : Algebra R R := σ.toAlgebra
@@ -109,8 +121,8 @@ noncomputable def sesqExteriorPower (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ
       (RestrictScalars.module R R N) alt
   toDual.comp f
 
-/-- Pairing a pure wedge `ιMulti R n v` with `B.sesqExteriorPower n` yields the linear
-functional `alternatingMapToDual R M n (B ∘ v)`. -/
+/-- Pairing a pure wedge {lean}`ιMulti R n v` with {lean}`B.sesqExteriorPower n` yields the linear
+functional {lean}`alternatingMapToDual R M n (B ∘ v)`. -/
 theorem sesqExteriorPower_ιMulti (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ) (v : Fin n → M) :
     B.sesqExteriorPower n (ιMulti R n v) = alternatingMapToDual R M n (B ∘ v) := by
   unfold sesqExteriorPower
@@ -122,16 +134,16 @@ theorem sesqExteriorPower_ιMulti (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ) 
       (@RestrictScalars.module R R N _ _ _ σ.toAlgebra _) _ v)).trans
     ((RestrictScalars.addEquiv R R N).apply_symm_apply _)
 
-/-- Pairing a pure wedge `ιMulti R n v` with `B.sesqExteriorPower n` yields the determinant
-pairing `exteriorPower.pairingDual` of the wedge of the functionals `B (v i)`. -/
+/-- Pairing a pure wedge {lean}`ιMulti R n v` with {lean}`B.sesqExteriorPower n` yields the
+determinant pairing {name}`exteriorPower.pairingDual` of the wedge of the functionals $`B(v(i))`. -/
 theorem sesqExteriorPower_ιMulti_eq_pairingDual (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ)
     (v : Fin n → M) :
     B.sesqExteriorPower n (ιMulti R n v) = pairingDual R M n (ιMulti R n fun i ↦ B (v i)) := by
   rw [sesqExteriorPower_ιMulti, pairingDual, alternatingMapLinearEquiv_apply_ιMulti,
     Function.comp_def]
 
-/-- **Gram-determinant formula on pure wedges**: `B.sesqExteriorPower n` pairs two pure wedges by
-`det (B (v i) (w j))`. -/
+/-- *Gram-determinant formula on pure wedges*: {lean}`B.sesqExteriorPower n` pairs two pure wedges
+by $`\det(B(v(i), w(j)))`. -/
 @[simp]
 theorem sesqExteriorPower_ιMulti_ιMulti (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ) (v w : Fin n → M) :
     B.sesqExteriorPower n (ιMulti R n v) (ιMulti R n w) =
@@ -141,8 +153,8 @@ theorem sesqExteriorPower_ιMulti_ιMulti (B : M →ₛₗ[σ] M →ₗ[R] R) (n
   ext i j
   simp [Matrix.transpose_apply]
 
-/-- A `σ`-sesquilinear form on `⋀[R]^n M` equals `B.sesqExteriorPower n` if and only if it takes
-the Gram-determinant values on pure wedges. -/
+/-- A {lean}`σ`-sesquilinear form on {lean}`⋀[R]^n M` equals {lean}`B.sesqExteriorPower n` if and
+only if it takes the Gram-determinant values on pure wedges. -/
 theorem eq_sesqExteriorPower_iff {B : M →ₛₗ[σ] M →ₗ[R] R} {n : ℕ}
     {F : ⋀[R]^n M →ₛₗ[σ] ⋀[R]^n M →ₗ[R] R} :
     F = B.sesqExteriorPower n ↔
@@ -153,8 +165,8 @@ theorem eq_sesqExteriorPower_iff {B : M →ₛₗ[σ] M →ₗ[R] R} {n : ℕ}
   refine LinearMap.ext_on_range (ιMulti_span R n M) fun w ↦ ?_
   rw [h, sesqExteriorPower_ιMulti_ιMulti]
 
-/-- In degree zero, `B.sesqExteriorPower 0` multiplies the `σ`-twisted first scalar by the second;
-in particular it is independent of `B` and equals `1` on the empty wedge. -/
+/-- In degree zero, {lean}`B.sesqExteriorPower 0` multiplies the {lean}`σ`-twisted first scalar by
+the second; in particular it is independent of {lean}`B` and equals $`1` on the empty wedge. -/
 @[simp]
 theorem sesqExteriorPower_degree_zero_apply (B : M →ₛₗ[σ] M →ₗ[R] R) (x y : ⋀[R]^0 M) :
     B.sesqExteriorPower 0 x y = σ (zeroEquiv R M x) * zeroEquiv R M y := by
@@ -164,7 +176,7 @@ theorem sesqExteriorPower_degree_zero_apply (B : M →ₛₗ[σ] M →ₗ[R] R) 
   exact mul_comm _ _
 
 /-- In positive degree, the exterior Gram form of the zero form is zero. (In degree zero it sends
-`1, 1` to the empty determinant `1`.) -/
+$`1, 1` to the empty determinant $`1`.) -/
 @[simp]
 theorem sesqExteriorPower_zero (n : ℕ) [NeZero n] :
     (0 : M →ₛₗ[σ] M →ₗ[R] R).sesqExteriorPower n = 0 := by
@@ -178,7 +190,7 @@ section Scaling
 
 variable {S : Type*} [Monoid S] [DistribMulAction S R]
 
-/-- Rescaling a sesquilinear form by `ν` scales its degree `n` Gram form by `ν ^ n`. -/
+/-- Rescaling a sesquilinear form by {lean}`ν` scales its degree {lean}`n` Gram form by $`\nu^n`. -/
 @[simp]
 theorem sesqExteriorPower_smul [SMulCommClass R S R] (H : M →ₛₗ[σ] M →ₗ[R] R)
     (ν : S) (n : ℕ) :
@@ -193,8 +205,8 @@ theorem sesqExteriorPower_smul [SMulCommClass R S R] (H : M →ₛₗ[σ] M →�
       ν • (Matrix.of fun i j ↦ H (v i) (w j)) := by ext; simp
   rw [h, Matrix.det_smul_of_tower, Fintype.card_fin]
 
-/-- **Naturality of the exterior Gram form**: an `R`-linear map pulling `B'` back to `B` pulls
-`B'.sesqExteriorPower n` back to `B.sesqExteriorPower n`. -/
+/-- *Naturality of the exterior Gram form*: an {lean}`R`-linear map pulling {lean}`B'` back to
+{lean}`B` pulls {lean}`B'.sesqExteriorPower n` back to {lean}`B.sesqExteriorPower n`. -/
 theorem sesqExteriorPower_map_map {B : M →ₛₗ[σ] M →ₗ[R] R} {B' : M' →ₛₗ[σ] M' →ₗ[R] R}
     {f : M →ₗ[R] M'} (hf : ∀ u w, B' (f u) (f w) = B u w) (n : ℕ) (x y : ⋀[R]^n M) :
     B'.sesqExteriorPower n (exteriorPower.map n f x) (exteriorPower.map n f y) =
@@ -206,7 +218,7 @@ theorem sesqExteriorPower_map_map {B : M →ₛₗ[σ] M →ₗ[R] R} {B' : M' �
     simp [map_apply_ιMulti, Function.comp_def, hf]
   exact LinearMap.congr_fun₂ h x y
 
-/-- A linear map scaling the pairing by `ν` scales the induced Gram pairing by `ν ^ n`.
+/-- A linear map scaling the pairing by {lean}`ν` scales the induced Gram pairing by $`\nu^n`.
 The map may be singular and the two forms may be degenerate. -/
 theorem sesqExteriorPower_map_map_of_similitude [IsScalarTower S R R]
     {H : M →ₛₗ[σ] M →ₗ[R] R}
@@ -220,8 +232,8 @@ theorem sesqExteriorPower_map_map_of_similitude [IsScalarTower S R R]
 
 end Scaling
 
-/-- Precomposing the first argument of `B` with an `R`-linear endomorphism `f` precomposes the first
-argument of the exterior Gram form with `exteriorPower.map n f`. -/
+/-- Precomposing the first argument of {lean}`B` with an {lean}`R`-linear endomorphism {lean}`f`
+precomposes the first argument of the exterior Gram form with {lean}`exteriorPower.map n f`. -/
 @[simp]
 theorem sesqExteriorPower_comp_apply (B : M →ₛₗ[σ] M →ₗ[R] R) (f : M →ₗ[R] M) (n : ℕ)
     (x y : ⋀[R]^n M) :
@@ -233,8 +245,8 @@ theorem sesqExteriorPower_comp_apply (B : M →ₛₗ[σ] M →ₗ[R] R) (f : M 
     simp [map_apply_ιMulti, Function.comp_def]
   exact (LinearMap.congr_fun₂ h x y).symm
 
-/-- Precomposing the second argument of `B` with an `R`-linear endomorphism `f` precomposes the
-second argument of the exterior Gram form with `exteriorPower.map n f`. -/
+/-- Precomposing the second argument of {lean}`B` with an {lean}`R`-linear endomorphism {lean}`f`
+precomposes the second argument of the exterior Gram form with {lean}`exteriorPower.map n f`. -/
 @[simp]
 theorem sesqExteriorPower_compl₂_apply (B : M →ₛₗ[σ] M →ₗ[R] R) (f : M →ₗ[R] M) (n : ℕ)
     (x y : ⋀[R]^n M) :
@@ -246,8 +258,8 @@ theorem sesqExteriorPower_compl₂_apply (B : M →ₛₗ[σ] M →ₗ[R] R) (f 
     simp [map_apply_ιMulti, Function.comp_def]
   exact (LinearMap.congr_fun₂ h x y).symm
 
-/-- **Hermitian symmetry on exterior powers**: if `σ` is involutive and `B` is `σ`-Hermitian, then
-`B.sesqExteriorPower n` is `σ`-Hermitian. -/
+/-- *Hermitian symmetry on exterior powers*: if {lean}`σ` is involutive and {lean}`B` is
+{lean}`σ`-Hermitian, then {lean}`B.sesqExteriorPower n` is {lean}`σ`-Hermitian. -/
 theorem IsSymm.sesqExteriorPower {B : M →ₛₗ[σ] M →ₗ[R] R} (hσ : Function.Involutive σ)
     (hB : B.IsSymm) (n : ℕ) : (B.sesqExteriorPower n).IsSymm := by
   -- For fixed pure wedge `v`, both sides are `σ`-semilinear in `y`.
@@ -276,9 +288,10 @@ theorem IsSymm.sesqExteriorPower {B : M →ₛₗ[σ] M →ₗ[R] R} (hσ : Func
     LinearMap.ext_on_range (ιMulti_span R n M) fun v ↦ hpure v y
   exact DFunLike.congr_fun hlhs x
 
-/-- **The exterior Gram form in an orthogonal basis**: if the basis `b` is orthogonal for `B`, then
-so is the induced basis of `⋀[R]^n M`, and the Gram form pairs the basis vector of `s` with itself
-to the product of the diagonal entries `B (b i) (b i)` over `i ∈ s`. -/
+/-- *The exterior Gram form in an orthogonal basis*: if the basis {lean}`b` is orthogonal for
+{lean}`B`, then so is the induced basis of {lean}`⋀[R]^n M`, and the Gram form pairs the basis
+vector of {lean}`s` with itself to the product of the diagonal entries $`B(b(i), b(i))` over
+$`i \in s`. -/
 theorem IsOrthoᵢ.sesqExteriorPower_exteriorPower {B : M →ₛₗ[σ] M →ₗ[R] R} {ι : Type*}
     [LinearOrder ι] {b : Module.Basis ι R M} (hB : B.IsOrthoᵢ b) {n : ℕ}
     (s t : Set.powersetCard ι n) :
@@ -303,8 +316,8 @@ theorem IsOrthoᵢ.sesqExteriorPower_exteriorPower {B : M →ₛₗ[σ] M →ₗ
     rw [h]
     exact (Set.powersetCard.mem_range_ofFinEmbEquiv_symm_iff_mem t _).1 ⟨j, rfl⟩
 
-/-- When `σ` is the identity, `LinearMap.sesqExteriorPower` agrees with Mathlib's bilinear
-exterior-power form `LinearMap.BilinForm.exteriorPower`. -/
+/-- When $`\sigma` is the identity, {name}`LinearMap.sesqExteriorPower` agrees with Mathlib's
+bilinear exterior-power form {name}`LinearMap.BilinForm.exteriorPower`. -/
 theorem BilinForm.sesqExteriorPower_eq_exteriorPower (B : LinearMap.BilinForm R M) (n : ℕ) :
     LinearMap.sesqExteriorPower B n = B.exteriorPower n := by
   symm
@@ -319,9 +332,10 @@ end LinearMap
 
 namespace Module.Basis
 
-/-- **Coordinate comparison on exterior powers**: for a finite ordered basis `b` of `M`, the
-`σ`-sesquilinear form making the induced basis `b.exteriorPower n` orthonormal is the `n`-th
-exterior Gram form of the `σ`-sesquilinear form making `b` orthonormal. -/
+/-- *Coordinate comparison on exterior powers*: for a finite ordered basis {lean}`b` of {lean}`M`,
+the {lean}`σ`-sesquilinear form making the induced basis {lean}`b.exteriorPower n` orthonormal is
+the {lean}`n`-th exterior Gram form of the {lean}`σ`-sesquilinear form making {lean}`b` orthonormal.
+-/
 theorem toLinearMapₛₗ₂_exteriorPower_one {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Fintype I] [LinearOrder I] (b : _root_.Module.Basis I R M) (σ : R →+* R) (n : ℕ) :
     toLinearMapₛₗ₂ σ (b.exteriorPower n) (b.exteriorPower n)

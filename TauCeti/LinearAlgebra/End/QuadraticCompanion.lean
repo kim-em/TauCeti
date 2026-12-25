@@ -10,60 +10,71 @@ public import Mathlib.LinearAlgebra.Prod
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
 public import TauCeti.RingTheory.Nilpotent.QuadraticSplitting
 import Mathlib.RingTheory.Nilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The companion operator of a quadratic with operator coefficients
 
-For endomorphisms `T` and `U` of a module `M`, the companion operator
-`C (x, y) = (T x + U y, -x)` on `M × M` is the block operator `[[T, U], [-1, 0]]`. It is a root
-of the quadratic `X² - T X + U` with coefficients acting diagonally on `M × M`:
-`C² = diag(T) ∘ C - diag(U)`, with `diag(T)` applied after `C`; in this order no commutation
-between `T` and `U` is needed. The operator `C` is invertible exactly when `U` is, the inverse
-being `(x, y) ↦ (-y, U⁻¹ x + U⁻¹ (T y))`, again with no commutation hypothesis.
+For endomorphisms $`T` and $`U` of a module $`M`, the companion operator
+$`C(x, y) = (T x + U y, -x)` on $`M \times M` is the block operator $`[[T, U], [-1, 0]]`. It is a
+root of the quadratic $`X^2 - T X + U` with coefficients acting diagonally on $`M \times M`:
+$`C^2 = \operatorname{diag}(T) \circ C - \operatorname{diag}(U)`, with $`\operatorname{diag}(T)`
+applied after $`C`; in this order no commutation between $`T` and $`U` is needed. The operator $`C`
+is invertible exactly when $`U` is, the inverse being
+$`(x, y) \mapsto (-y, U^{-1} x + U^{-1} (T y))`, again with no commutation hypothesis.
 
-Its eigenvectors are graphs: for an invertible endomorphism `ξ`, the vectors `z` with
-`C z = (ξ z.1, ξ z.2)` are those of the form `(f, -ξ⁻¹ f)` with `T f = ξ f + U (ξ⁻¹ f)`. When the
-quadratic splits as `(X - a)(X - b)` with commuting `a` and `b`, the companion operator satisfies
-`(C - diag(a)) (C - diag(b)) = 0`, the root kernel `ker (C - diag(a))` consists of the vectors
-`(-a y, y)`, which is the graph `{(f, -a⁻¹ f)}` when `a` is invertible, and `M × M` is the direct
-sum of the two root kernels when `a - b` is invertible. Such a splitting exists whenever `T` and
-`U` commute and the quadratic splits modulo nilpotents with roots whose difference is a unit
-(`TauCeti.exists_mem_adjoin_add_eq_and_mul_eq_of_isNilpotent`), for instance on a common
-generalized eigenspace of `T` and `U`.
+Its eigenvectors are graphs: for an invertible endomorphism $`\xi`, the vectors $`z` with
+$`C z = (\xi z_1, \xi z_2)` are those of the form $`(f, -\xi^{-1} f)` with
+$`T f = \xi f + U (\xi^{-1} f)`. When the quadratic splits as $`(X - a)(X - b)` with commuting $`a`
+and $`b`, the companion operator satisfies
+$`(C - \operatorname{diag}(a))(C - \operatorname{diag}(b)) = 0`, the root kernel
+$`\ker(C - \operatorname{diag}(a))` consists of the vectors $`(-a y, y)`, which is the graph
+$`\{(f, -a^{-1} f)\}` when $`a` is invertible, and $`M \times M` is the direct sum of the two root
+kernels when $`a - b` is invertible. Such a splitting exists whenever $`T` and $`U` commute and the
+quadratic splits modulo nilpotents with roots whose difference is a unit
+({name}`TauCeti.exists_mem_adjoin_add_eq_and_mul_eq_of_isNilpotent`), for instance on a common
+generalized eigenspace of $`T` and $`U`.
 
-This is the operator through which Boxer, Calegari, Gee and Pilloni double ordinary forms of
-weight two on Hilbert–Siegel varieties: with `T` the Klingen operator and `U` the second `U`
-operator at a place above `p`, the doubling map `(f, g) ↦ f + Z g` intertwines `C` with the
-Iwahori operator, and the eigenvector description above turns an eigenvector of `C` in the kernel
-of the doubling map into an eigenform `f` with `T f = ξ f + ξ⁻¹ U f`. On a generalized
-eigenspace where `T` and `U` reduce to `α + β` and `α β` with `α - β` a unit, the splitting into the
-graphs of the two lifted roots is the source of the two ordinary refinements of an ordinary form.
+This is the operator through which Boxer, Calegari, Gee and Pilloni double ordinary forms of weight
+two on Hilbert–Siegel varieties: with $`T` the Klingen operator and $`U` the second $`U` operator at
+a place above $`p`, the doubling map $`(f, g) \mapsto f + Z g` intertwines $`C` with the Iwahori
+operator, and the eigenvector description above turns an eigenvector of $`C` in the kernel of the
+doubling map into an eigenform $`f` with $`T f = \xi f + \xi^{-1} U f`. On a generalized eigenspace
+where $`T` and $`U` reduce to $`\alpha + \beta` and $`\alpha \beta` with $`\alpha - \beta` a unit,
+the splitting into the graphs of the two lifted roots is the source of the two ordinary refinements
+of an ordinary form.
 
 ## Main declarations
 
-* `Module.End.quadraticCompanion T U`: the operator `(x, y) ↦ (T x + U y, -x)` on `M × M`.
-* `Module.End.quadraticCompanion_sq`: `C² = diag(T) ∘ C - diag(U)`.
-* `Module.End.commute_prodMap_quadraticCompanion_iff`: `diag(S)` commutes with `C` exactly when
-  `S` commutes with `T` and `U`.
-* `Module.End.quadraticCompanion_sub_prodMap_mul_sub_prodMap`: if `a + b = T`, `a b = U` and
-  `a`, `b` commute, then `(C - diag(a)) (C - diag(b)) = 0`.
-* `Module.End.ker_quadraticCompanion_sub_prodMap`: if `a + b = T`, `a b = U` and `a`, `b` commute,
-  then `ker (C - diag(a))` is the set of vectors `(-a y, y)`.
-* `Module.End.ker_quadraticCompanion_sub_prodMap_eq_graph`: for invertible `a` it is the graph
-  `{(f, -a⁻¹ f)}`.
-* `Module.End.isCompl_ker_quadraticCompanion_sub_prodMap`: if moreover `a - b` is invertible,
-  `M × M` is the direct sum of `ker (C - diag(a))` and `ker (C - diag(b))`.
-* `Module.End.exists_isCompl_ker_quadraticCompanion_sub_prodMap_of_isNilpotent`: if `T` and `U`
-  commute, `α - β` is a unit, and `T - (α + β)` and `U - α β` are nilpotent, the quadratic splits
-  as `(X - a)(X - b)` with `a ≡ α`, `b ≡ β` modulo nilpotents, and `M × M` is the direct sum of
-  the two root kernels.
-* `Module.End.quadraticCompanionUnit`: for a unit `U`, the companion operator as a unit, with
-  inverse `(x, y) ↦ (-y, U⁻¹ x + U⁻¹ (T y))`.
-* `Module.End.isUnit_quadraticCompanion_iff`: `C` is invertible exactly when `U` is.
-* `Module.End.quadraticCompanion_apply_eq_prodMap_apply_iff`: the eigenvectors of `C` for an
-  invertible endomorphism `ξ` are the graphs `(f, -ξ⁻¹ f)` with `T f = ξ f + U (ξ⁻¹ f)`.
-* `Module.End.mem_eigenspace_quadraticCompanion_iff`: the eigenvectors of `C` for an invertible
-  scalar `ξ` are the graphs `(f, -ξ⁻¹ f)` with `T f = ξ f + ξ⁻¹ U f`.
+* {forward}`Module.End.quadraticCompanion` of $`T` and $`U`: the operator
+  $`(x, y) \mapsto (T x + U y, -x)` on $`M \times M`.
+* {forward}`Module.End.quadraticCompanion_sq`:
+  $`C^2 = \operatorname{diag}(T) \circ C - \operatorname{diag}(U)`.
+* {forward}`Module.End.commute_prodMap_quadraticCompanion_iff`: $`\operatorname{diag}(S)` commutes
+  with $`C` exactly when $`S` commutes with $`T` and $`U`.
+* {forward}`Module.End.quadraticCompanion_sub_prodMap_mul_sub_prodMap`: if $`a + b = T`, $`a b = U`
+  and $`a`, $`b` commute, then $`(C - \operatorname{diag}(a))(C - \operatorname{diag}(b)) = 0`.
+* {forward}`Module.End.ker_quadraticCompanion_sub_prodMap`: if $`a + b = T`, $`a b = U` and $`a`,
+  $`b` commute, then $`\ker(C - \operatorname{diag}(a))` is the set of vectors $`(-a y, y)`.
+* {forward}`Module.End.ker_quadraticCompanion_sub_prodMap_eq_graph`: for invertible $`a` it is the
+  graph $`\{(f, -a^{-1} f)\}`.
+* {forward}`Module.End.isCompl_ker_quadraticCompanion_sub_prodMap`: if moreover $`a - b` is
+  invertible, $`M \times M` is the direct sum of $`\ker(C - \operatorname{diag}(a))` and
+  $`\ker(C - \operatorname{diag}(b))`.
+* {forward}`Module.End.exists_isCompl_ker_quadraticCompanion_sub_prodMap_of_isNilpotent`: if $`T`
+  and $`U` commute, $`\alpha - \beta` is a unit, and $`T - (\alpha + \beta)` and $`U - \alpha \beta`
+  are nilpotent, the quadratic splits as $`(X - a)(X - b)` with $`a \equiv \alpha`,
+  $`b \equiv \beta` modulo nilpotents, and $`M \times M` is the direct sum of the two root kernels.
+* {forward}`Module.End.quadraticCompanionUnit`: for a unit $`U`, the companion operator as a unit,
+  with inverse $`(x, y) \mapsto (-y, U^{-1} x + U^{-1} (T y))`.
+* {forward}`Module.End.isUnit_quadraticCompanion_iff`: $`C` is invertible exactly when $`U` is.
+* {forward}`Module.End.quadraticCompanion_apply_eq_prodMap_apply_iff`: the eigenvectors of $`C` for
+  an invertible endomorphism $`\xi` are the graphs $`(f, -\xi^{-1} f)` with
+  $`T f = \xi f + U (\xi^{-1} f)`.
+* {forward}`Module.End.mem_eigenspace_quadraticCompanion_iff`: the eigenvectors of $`C` for an
+  invertible scalar $`\xi` are the graphs $`(f, -\xi^{-1} f)` with $`T f = \xi f + \xi^{-1} U f`.
 
 ## References
 
@@ -83,26 +94,27 @@ section Semiring
 
 variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- The companion operator `(x, y) ↦ (T x + U y, -x)` of the quadratic `X² - T X + U` on `M × M`,
-the block operator `[[T, U], [-1, 0]]`. -/
+/-- The companion operator $`(x, y) \mapsto (T x + U y, -x)` of the quadratic $`X^2 - T X + U` on
+$`M \times M`, the block operator $`[[T, U], [-1, 0]]`. -/
 def quadraticCompanion (T U : Module.End R M) : Module.End R (M × M) :=
   (T.coprod U).prod (-LinearMap.fst R M M)
 
-/-- The companion operator sends `(x, y)` to `(T x + U y, -x)`. -/
+/-- The companion operator sends $`(x, y)` to $`(T x + U y, -x)`. -/
 @[simp]
 theorem quadraticCompanion_apply (T U : Module.End R M) (z : M × M) :
     quadraticCompanion T U z = (T z.1 + U z.2, -z.1) :=
   (rfl)
 
-/-- **The quadratic relation of the companion operator.** `C² = diag(T) ∘ C - diag(U)`, that is
-`C² - diag(T) ∘ C + diag(U) = 0`. No commutation between `T` and `U` is needed in this order of
-composition. -/
+/-- *The quadratic relation of the companion operator.*
+$`C^2 = \operatorname{diag}(T) \circ C - \operatorname{diag}(U)`, that is
+$`C^2 - \operatorname{diag}(T) \circ C + \operatorname{diag}(U) = 0`. No commutation between
+{lean}`T` and {lean}`U` is needed in this order of composition. -/
 theorem quadraticCompanion_sq (T U : Module.End R M) :
     quadraticCompanion T U ^ 2 = T.prodMap T * quadraticCompanion T U - U.prodMap U := by
   ext z <;> simp [sq, sub_eq_add_neg]
 
-/-- A diagonal operator `diag(S)` commutes with the companion operator of `T` and `U` exactly
-when `S` commutes with both `T` and `U`. -/
+/-- A diagonal operator $`\operatorname{diag}(S)` commutes with the companion operator of {lean}`T`
+and {lean}`U` exactly when {lean}`S` commutes with both {lean}`T` and {lean}`U`. -/
 theorem commute_prodMap_quadraticCompanion_iff {S T U : Module.End R M} :
     Commute (S.prodMap S) (quadraticCompanion T U) ↔ Commute S T ∧ Commute S U := by
   constructor
@@ -115,8 +127,9 @@ theorem commute_prodMap_quadraticCompanion_iff {S T U : Module.End R M} :
     have hU' : ∀ x, S (U x) = U (S x) := LinearMap.congr_fun hU.eq
     ext z <;> simp [hT', hU']
 
-/-- **Factorization of the quadratic relation.** If the quadratic `X² - T X + U` splits as
-`(X - a)(X - b)` with `a` and `b` commuting, then `(C - diag(a)) (C - diag(b)) = 0`. -/
+/-- *Factorization of the quadratic relation.* If the quadratic $`X^2 - T X + U` splits as
+$`(X - a)(X - b)` with {lean}`a` and {lean}`b` commuting, then
+$`(C - \operatorname{diag}(a))(C - \operatorname{diag}(b)) = 0`. -/
 theorem quadraticCompanion_sub_prodMap_mul_sub_prodMap {T U a b : Module.End R M}
     (hab : Commute a b) (hT : a + b = T) (hU : a * b = U) :
     (quadraticCompanion T U - a.prodMap a) * (quadraticCompanion T U - b.prodMap b) = 0 := by
@@ -128,8 +141,9 @@ theorem quadraticCompanion_sub_prodMap_mul_sub_prodMap {T U a b : Module.End R M
     add_mul]
   abel
 
-/-- **Root kernels of the companion operator.** If `T = a + b` and `U = a b` with `a` and `b`
-commuting, the vectors `z` with `C z = (a z.1, a z.2)` are exactly the vectors `(-a y, y)`. -/
+/-- *Root kernels of the companion operator.* If $`T = a + b` and $`U = a b` with {lean}`a` and
+{lean}`b` commuting, the vectors $`z` with $`C z = (a z_1, a z_2)` are exactly the vectors
+$`(-a y, y)`. -/
 theorem ker_quadraticCompanion_sub_prodMap {T U a b : Module.End R M} (hab : Commute a b)
     (hT : a + b = T) (hU : a * b = U) :
     ker (quadraticCompanion T U - a.prodMap a) = range ((-a).prod LinearMap.id) := by
@@ -146,9 +160,9 @@ theorem ker_quadraticCompanion_sub_prodMap {T U a b : Module.End R M} (hab : Com
     simp only [LinearMap.add_apply, mul_apply_eq_comp, map_neg, hab', neg_neg, sub_self, and_true]
     abel
 
-/-- **Root kernels of the companion operator are graphs.** If `T = ξ + b` and `U = ξ b` with `ξ`
-invertible and commuting with `b`, the vectors `z` with `C z = (ξ z.1, ξ z.2)` form the graph
-`{(f, -ξ⁻¹ f)}`. -/
+/-- *Root kernels of the companion operator are graphs.* If $`T = \xi + b` and $`U = \xi b` with
+{lean}`ξ` invertible and commuting with {lean}`b`, the vectors $`z` with $`C z = (\xi z_1, \xi z_2)`
+form the graph $`\{(f, -\xi^{-1} f)\}`. -/
 theorem ker_quadraticCompanion_sub_prodMap_eq_graph {T U b : Module.End R M}
     (ξ : (Module.End R M)ˣ) (hξb : Commute (ξ : Module.End R M) b) (hT : ξ + b = T)
     (hU : ξ * b = U) :
@@ -164,9 +178,9 @@ theorem ker_quadraticCompanion_sub_prodMap_eq_graph {T U b : Module.End R M}
   · rintro rfl
     exact ⟨_, by simp, rfl⟩
 
-/-- **The companion operator splits along distinct roots.** If `T = a + b` and `U = a b` with `a`
-and `b` commuting and `a - b` invertible, then `M × M` is the direct sum of the two root kernels
-`ker (C - diag(a))` and `ker (C - diag(b))`. -/
+/-- *The companion operator splits along distinct roots.* If $`T = a + b` and $`U = a b` with
+{lean}`a` and {lean}`b` commuting and $`a - b` invertible, then $`M \times M` is the direct sum of
+the two root kernels $`\ker(C - \operatorname{diag}(a))` and $`\ker(C - \operatorname{diag}(b))`. -/
 theorem isCompl_ker_quadraticCompanion_sub_prodMap {T U a b : Module.End R M}
     (hab : Commute a b) (hT : a + b = T) (hU : a * b = U) (hunit : IsUnit (a - b)) :
     IsCompl (ker (quadraticCompanion T U - a.prodMap a))
@@ -191,8 +205,8 @@ theorem isCompl_ker_quadraticCompanion_sub_prodMap {T U a b : Module.End R M}
       abel
     · abel
 
-/-- For a unit `U`, the companion operator of `T` and `U` as a unit of `Module.End R (M × M)`, with
-inverse `(x, y) ↦ (-y, U⁻¹ x + U⁻¹ (T y))`. -/
+/-- For a unit {lean}`U`, the companion operator of {lean}`T` and {lean}`U` as a unit of
+{lean}`Module.End R (M × M)`, with inverse $`(x, y) \mapsto (-y, U^{-1} x + U^{-1} (T y))`. -/
 def quadraticCompanionUnit (T : Module.End R M) (U : (Module.End R M)ˣ) :
     (Module.End R (M × M))ˣ where
   val := quadraticCompanion T U
@@ -200,13 +214,13 @@ def quadraticCompanionUnit (T : Module.End R M) (U : (Module.End R M)ˣ) :
   val_inv := by ext z <;> simp
   inv_val := by ext z <;> simp
 
-/-- The underlying endomorphism of `quadraticCompanionUnit T U` is the companion operator. -/
+/-- The underlying endomorphism of {lean}`quadraticCompanionUnit T U` is the companion operator. -/
 @[simp]
 theorem coe_quadraticCompanionUnit (T : Module.End R M) (U : (Module.End R M)ˣ) :
     (quadraticCompanionUnit T U : Module.End R (M × M)) = quadraticCompanion T U :=
   (rfl)
 
-/-- The inverse of the companion operator sends `(x, y)` to `(-y, U⁻¹ x + U⁻¹ (T y))`. -/
+/-- The inverse of the companion operator sends $`(x, y)` to $`(-y, U^{-1} x + U^{-1} (T y))`. -/
 @[simp]
 theorem quadraticCompanionUnit_inv_apply (T : Module.End R M) (U : (Module.End R M)ˣ)
     (z : M × M) :
@@ -214,7 +228,7 @@ theorem quadraticCompanionUnit_inv_apply (T : Module.End R M) (U : (Module.End R
       (-z.2, (↑U⁻¹ : Module.End R M) z.1 + (↑U⁻¹ : Module.End R M) (T z.2)) := by
   simp [quadraticCompanionUnit]
 
-/-- The companion operator of `T` and `U` is invertible exactly when `U` is. -/
+/-- The companion operator of {lean}`T` and {lean}`U` is invertible exactly when {lean}`U` is. -/
 theorem isUnit_quadraticCompanion_iff {T U : Module.End R M} :
     IsUnit (quadraticCompanion T U) ↔ IsUnit U := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨quadraticCompanionUnit T h.unit, by simp⟩⟩
@@ -225,8 +239,10 @@ theorem isUnit_quadraticCompanion_iff {T U : Module.End R M} :
     simp only [quadraticCompanion_apply, Prod.mk.injEq, neg_eq_zero] at hxy
     exact ⟨y, by simpa [hxy.2] using hxy.1⟩
 
-/-- **Eigenvectors of the companion operator are graphs.** For an invertible endomorphism `ξ` of
-`M`, `C z = (ξ z.1, ξ z.2)` exactly when `z = (f, -ξ⁻¹ f)` with `T f = ξ f + U (ξ⁻¹ f)`. -/
+/-- *Eigenvectors of the companion operator are graphs.* For an invertible endomorphism {lean}`ξ` of
+{lean}`M`, $`C z = (\xi z_1, \xi z_2)` exactly when $`z = (f, -\xi^{-1} f)` with
+$`T f = \xi f + U (\xi^{-1} f)`.
+-/
 theorem quadraticCompanion_apply_eq_prodMap_apply_iff {T U : Module.End R M}
     (ξ : (Module.End R M)ˣ) (z : M × M) :
     quadraticCompanion T U z = (ξ : Module.End R M).prodMap ξ z ↔
@@ -253,8 +269,9 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **Eigenvectors of the companion operator for a scalar.** For a unit `ξ` of a commutative ring,
-`z` is a `ξ`-eigenvector of `C` exactly when `z = (f, -ξ⁻¹ f)` with `T f = ξ f + ξ⁻¹ U f`. -/
+/-- *Eigenvectors of the companion operator for a scalar.* For a unit {lean}`ξ` of a commutative
+ring, {lean}`z` is a {lean}`ξ`-eigenvector of $`C` exactly when $`z = (f, -\xi^{-1} f)` with
+$`T f = \xi f + \xi^{-1} U f`. -/
 theorem mem_eigenspace_quadraticCompanion_iff {T U : Module.End R M} (ξ : Rˣ) (z : M × M) :
     z ∈ (quadraticCompanion T U).eigenspace (ξ : R) ↔
       z.2 = -(((ξ⁻¹ : Rˣ) : R) • z.1) ∧ T z.1 = (ξ : R) • z.1 + ((ξ⁻¹ : Rˣ) : R) • U z.1 := by
@@ -265,11 +282,14 @@ theorem mem_eigenspace_quadraticCompanion_iff {T U : Module.End R M} (ξ : Rˣ) 
     one_apply_eq_self, map_smul] at h
   rw [Module.End.mem_eigenspace_iff, Prod.smul_def, h]
 
-/-- **The companion operator of a residually split quadratic.** Let `T` and `U` be commuting
-endomorphisms such that `T - (α + β)` and `U - α β` are nilpotent, for scalars `α` and `β` with
-`α - β` a unit, as on a common generalized eigenspace. Then `T = a + b` and `U = a b` for some
-`a ≡ α` and `b ≡ β` modulo nilpotents in the subalgebra generated by `T` and `U`, and `M × M` is
-the direct sum of the root kernels `ker (C - diag(a))` and `ker (C - diag(b))`. -/
+/-- *The companion operator of a residually split quadratic.* Let {lean}`T` and {lean}`U` be
+commuting endomorphisms such that $`T - (\alpha + \beta)` and $`U - \alpha \beta` are nilpotent, for
+scalars {lean}`α` and {lean}`β` with $`\alpha - \beta` a unit, as on a common generalized
+eigenspace. Then $`T = a + b` and $`U = a b` for some $`a \equiv \alpha` and $`b \equiv \beta`
+modulo nilpotents in the subalgebra generated by {lean}`T` and {lean}`U`, and $`M \times M` is the
+direct sum of the root kernels $`\ker(C - \operatorname{diag}(a))` and
+$`\ker(C - \operatorname{diag}(b))`.
+-/
 theorem exists_isCompl_ker_quadraticCompanion_sub_prodMap_of_isNilpotent {T U : Module.End R M}
     (hTU : Commute T U) {α β : R} (hαβ : IsUnit (α - β))
     (hT : IsNilpotent (T - algebraMap R (Module.End R M) (α + β)))

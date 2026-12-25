@@ -8,56 +8,61 @@ module
 public import TauCeti.LinearAlgebra.End.JordanChain.Basic
 import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monodromy filtration of a nilpotent endomorphism
 
-For an endomorphism `N` of a module `V`, the *monodromy filtration* is the increasing
-`ℤ`-indexed filtration given by the kernel-image formula
-`M a = ∑_{i - j = a} ker N ^ (i + 1) ⊓ range N ^ j` (`i, j ≥ 0`). When `N` is a nilpotent
-endomorphism of a finite-dimensional vector space it is the unique finite increasing filtration
-with `N (M a) ⊆ M (a - 2)` for which each power `N ^ r` induces an isomorphism
-`gr_r ≅ gr_{-r}` of graded pieces. On a Jordan block of length `d + 1` the chain vectors
-`v, N v, …, N ^ d v` have weights `d, d - 2, …, -d`, so the filtration is centred at `0` and
-differs from the kernel filtration `ker N ^ j`.
+For an endomorphism $`N` of a module $`V`, the _monodromy filtration_ is the increasing
+$`\mathbb{Z}`-indexed filtration given by the kernel-image formula
+$`M(a) = \sum_{i - j = a} \ker N^{i + 1} \sqcap \operatorname{range} N^j` ($`i, j \ge 0`). When $`N`
+is a nilpotent endomorphism of a finite-dimensional vector space it is the unique finite increasing
+filtration with $`N(M(a)) \subseteq M(a - 2)` for which each power $`N^r` induces an isomorphism
+$`gr_r \cong gr_{-r}` of graded pieces. On a Jordan block of length $`d + 1` the chain vectors
+$`v, N v, \ldots, N^d v` have weights $`d, d - 2, \ldots, -d`, so the filtration is centred at $`0`
+and differs from the kernel filtration $`\ker N^j`.
 
-The monodromy filtration is the linear algebra behind the local monodromy of a degenerating
-family: for a quasi-unipotent `ℓ`-adic representation of inertia, the logarithm `N` of the
-unipotent part is nilpotent and its monodromy filtration organises the cohomology of the
-generic fibre, as in the weight-monodromy conjecture and the Picard–Lefschetz formula.
+The monodromy filtration is the linear algebra behind the local monodromy of a degenerating family:
+for a quasi-unipotent $`\mathcal{l}`-adic representation of inertia, the logarithm $`N` of the
+unipotent part is nilpotent and its monodromy filtration organises the cohomology of the generic
+fibre, as in the weight-monodromy conjecture and the Picard–Lefschetz formula.
 
-The two isomorphism conditions are expressed by subobject equalities, without forming
-quotients: for each `r ≥ 0`, `N ^ r (F (c + r)) ⊔ F (c - r - 1) = F (c - r)` says that the map
-`gr_{c + r} → gr_{c - r}` induced by `N ^ r` is surjective, and
-`F (c + r) ⊓ (N ^ r)⁻¹ (F (c - r - 1)) = F (c + r - 1)` says that it is injective.
+The two isomorphism conditions are expressed by subobject equalities, without forming quotients: for
+each $`r \ge 0`, $`N^r (F (c + r)) \sqcup F (c - r - 1) = F (c - r)` says that the map
+$`gr_{c + r} \to gr_{c - r}` induced by $`N^r` is surjective, and
+$`F (c + r) \sqcap (N^r)^{-1} (F (c - r - 1)) = F (c + r - 1)` says that it is injective.
 
 ## Main definitions and results
 
-* `Module.End.monodromyFiltration N a`: the kernel-image formula.
-* `Module.End.IsMonodromyFiltration N c F`: `F` is a finite increasing filtration, lowered by
-  two steps by `N`, for which the powers of `N` induce isomorphisms between the graded pieces
-  placed symmetrically about the centre `c`.
-* `Module.End.IsMonodromyFiltration.unique`: over any semiring, such a filtration is unique.
-* `Module.End.IsMonodromyFiltration.isNilpotent`: an endomorphism with a monodromy filtration is
-  nilpotent.
-* `Module.End.monodromyFiltration_prodMap`: the monodromy filtration of a product of
+* {forward}`Module.End.monodromyFiltration` applied to $`N` and $`a`: the kernel-image formula.
+* {forward}`Module.End.IsMonodromyFiltration` for $`N`, $`c` and $`F`: $`F` is a finite increasing
+  filtration, lowered by two steps by $`N`, for which the powers of $`N` induce isomorphisms between
+  the graded pieces placed symmetrically about the centre $`c`.
+* {forward}`Module.End.IsMonodromyFiltration.unique`: over any semiring, such a filtration is
+  unique.
+* {forward}`Module.End.IsMonodromyFiltration.isNilpotent`: an endomorphism with a monodromy
+  filtration is nilpotent.
+* {forward}`Module.End.monodromyFiltration_prodMap`: the monodromy filtration of a product of
   endomorphisms is the product of their monodromy filtrations.
-* `Module.End.map_pow_monodromyFiltration_sup`: the powers of `N` are surjective on the graded
-  pieces of the kernel-image filtration, for any endomorphism of any module.
-* `Module.End.JordanChainBasis.monodromyFiltration_eq_span`: in a Jordan-chain basis, the
-  filtration is spanned by the chain vectors `N ^ j (head i)` of weight `len i - 1 - 2 j ≤ a`.
-* `Module.End.isMonodromyFiltration_iff`: for a nilpotent endomorphism of a finite-dimensional
-  vector space, the monodromy filtrations centred at `c` are exactly the shifted kernel-image
-  filtration `a ↦ monodromyFiltration N (a - c)`.
-* `Module.End.monodromyFiltration_conj`, `Module.End.monodromyFiltration_smul` and
-  `Module.End.map_monodromyFiltration_of_conj_eq_smul`: transport under conjugation, invariance
-  under nonzero scalars, and stability under automorphisms that rescale `N`, such as Frobenius
-  with `N F = q F N`.
+* {forward}`Module.End.map_pow_monodromyFiltration_sup`: the powers of $`N` are surjective on the
+  graded pieces of the kernel-image filtration, for any endomorphism of any module.
+* {forward}`Module.End.JordanChainBasis.monodromyFiltration_eq_span`: in a Jordan-chain basis, the
+  filtration is spanned by the chain vectors $`N^j(\operatorname{head}(i))` of weight
+  $`\operatorname{len}(i) - 1 - 2 j \le a`.
+* {forward}`Module.End.isMonodromyFiltration_iff`: for a nilpotent endomorphism of a
+  finite-dimensional vector space, the monodromy filtrations centred at $`c` are exactly the shifted
+  kernel-image filtration $`a \mapsto \operatorname{monodromyFiltration}(N, a - c)`.
+* {forward}`Module.End.monodromyFiltration_conj`, {forward}`Module.End.monodromyFiltration_smul` and
+  {forward}`Module.End.map_monodromyFiltration_of_conj_eq_smul`: transport under conjugation,
+  invariance under nonzero scalars, and stability under automorphisms that rescale $`N`, such as
+  Frobenius with $`N F = q F N`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS **52** (1980), §1.6, 1.6.1–1.6.14.
-* L. Illusie, *Autour du théorème de monodromie locale*, Astérisque **223** (1994), §1.
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS *52* (1980), §1.6, 1.6.1–1.6.14.
+* L. Illusie, _Autour du théorème de monodromie locale_, Astérisque *223* (1994), §1.
 -/
 
 public section
@@ -72,10 +77,10 @@ section Semiring
 
 variable [Semiring R] [AddCommMonoid V] [Module R V] (N : Module.End R V)
 
-/-- The monodromy filtration of an endomorphism `N`, centred at `0`, given by the kernel-image
-formula `M a = ∑_{i - j = a} ker N ^ (i + 1) ⊓ range N ^ j` over natural numbers `i, j`. For a
-nilpotent endomorphism of a finite-dimensional vector space it is characterized by
-`Module.End.isMonodromyFiltration_iff`. -/
+/-- The monodromy filtration of an endomorphism {lean}`N`, centred at $`0`, given by the
+kernel-image formula $`M(a) = \sum_{i - j = a} \ker N^{i + 1} \sqcap \operatorname{range} N^j` over
+natural numbers $`i, j`. For a nilpotent endomorphism of a finite-dimensional vector space it is
+characterized by {forward}`Module.End.isMonodromyFiltration_iff`. -/
 noncomputable def monodromyFiltration (a : ℤ) : Submodule R V :=
   ⨆ (i : ℕ) (j : ℕ) (_ : (i : ℤ) - j = a),
     LinearMap.ker (N ^ (i + 1)) ⊓ LinearMap.range (N ^ j)
@@ -87,14 +92,14 @@ theorem monodromyFiltration_def (a : ℤ) :
   rw [monodromyFiltration]
 
 /-- The monodromy filtration is the smallest submodule containing each
-`ker N ^ (i + 1) ⊓ range N ^ j` with `i - j = a`. -/
+$`\ker N^{i + 1} \sqcap \operatorname{range} N^j` with $`i - j = a`. -/
 theorem monodromyFiltration_le_iff {a : ℤ} {p : Submodule R V} :
     N.monodromyFiltration a ≤ p ↔ ∀ i j : ℕ, (i : ℤ) - j = a →
       LinearMap.ker (N ^ (i + 1)) ⊓ LinearMap.range (N ^ j) ≤ p := by
   simp only [monodromyFiltration, iSup_le_iff]
 
-/-- Each term `ker N ^ (i + 1) ⊓ range N ^ j` lies in the step `i - j` of the monodromy
-filtration. -/
+/-- Each term $`\ker N^{i + 1} \sqcap \operatorname{range} N^j` lies in the step $`i - j` of the
+monodromy filtration. -/
 theorem ker_pow_inf_range_pow_le_monodromyFiltration_of_eq {i j : ℕ} {a : ℤ}
     (h : (i : ℤ) - j = a) :
     LinearMap.ker (N ^ (i + 1)) ⊓ LinearMap.range (N ^ j) ≤ N.monodromyFiltration a :=
@@ -111,15 +116,15 @@ theorem monodromyFiltration_mono : Monotone N.monodromyFiltration := by
   rw [LinearMap.mem_ker] at hx ⊢
   rw [pow_succ', _root_.mul_apply_eq_comp, hx, map_zero]
 
-/-- The term `ker N ^ (i + 1) ⊓ range N ^ j` lies in every step `a ≥ i - j` of the monodromy
-filtration. -/
+/-- The term $`\ker N^{i + 1} \sqcap \operatorname{range} N^j` lies in every step $`a \ge i - j` of
+the monodromy filtration. -/
 theorem ker_pow_inf_range_pow_le_monodromyFiltration {i j : ℕ} {a : ℤ}
     (h : (i : ℤ) - j ≤ a) :
     LinearMap.ker (N ^ (i + 1)) ⊓ LinearMap.range (N ^ j) ≤ N.monodromyFiltration a :=
   (N.ker_pow_inf_range_pow_le_monodromyFiltration_of_eq rfl).trans
     (N.monodromyFiltration_mono h)
 
-/-- The kernel of `N ^ k` lies in the step `k - 1` of the monodromy filtration. -/
+/-- The kernel of $`N^k` lies in the step $`k - 1` of the monodromy filtration. -/
 theorem ker_pow_le_monodromyFiltration (k : ℕ) :
     LinearMap.ker (N ^ k) ≤ N.monodromyFiltration (k - 1) := by
   cases k with
@@ -129,8 +134,8 @@ theorem ker_pow_le_monodromyFiltration (k : ℕ) :
       (by omega))
     simp [Module.End.one_eq_id]
 
-/-- The power `N ^ k` maps `ker N ^ (i + k + 1) ⊓ range N ^ j` onto
-`ker N ^ (i + 1) ⊓ range N ^ (j + k)`. -/
+/-- The power $`N^k` maps {lean}`LinearMap.ker (N ^ (i + k + 1)) ⊓ LinearMap.range (N ^ j)` onto
+{lean}`LinearMap.ker (N ^ (i + 1)) ⊓ LinearMap.range (N ^ (j + k))`. -/
 theorem map_pow_ker_pow_inf_range_pow (i k j : ℕ) :
     (LinearMap.ker (N ^ (i + k + 1)) ⊓ LinearMap.range (N ^ j)).map (N ^ k) =
       LinearMap.ker (N ^ (i + 1)) ⊓ LinearMap.range (N ^ (j + k)) := by
@@ -147,8 +152,8 @@ theorem map_pow_ker_pow_inf_range_pow (i k j : ℕ) :
       rwa [show i + k + 1 + j = i + 1 + (j + k) by ring]
     · rw [← _root_.mul_apply_eq_comp, ← pow_add, add_comm]
 
-/-- If `N` lowers a `ℤ`-indexed family of submodules by two steps, the power `N ^ k` lowers it by
-`2 k` steps. -/
+/-- If {lean}`N` lowers a $`\mathbb{Z}`-indexed family of submodules by two steps, the power $`N^k`
+lowers it by {lean}`2 * k` steps. -/
 theorem map_pow_le_of_map_le {N : Module.End R V} {F : ℤ → Submodule R V}
     (h : ∀ a, (F a).map N ≤ F (a - 2)) (k : ℕ) (a : ℤ) : (F a).map (N ^ k) ≤ F (a - 2 * k) := by
   induction k with
@@ -157,7 +162,7 @@ theorem map_pow_le_of_map_le {N : Module.End R V} {F : ℤ → Submodule R V}
     rw [pow_succ', Module.End.mul_eq_comp, map_comp]
     exact (map_mono ih).trans ((h _).trans_eq (by congr 1; push_cast; ring))
 
-/-- The endomorphism `N` lowers the monodromy filtration by two steps. -/
+/-- The endomorphism {lean}`N` lowers the monodromy filtration by two steps. -/
 theorem map_monodromyFiltration_le (a : ℤ) :
     (N.monodromyFiltration a).map N ≤ N.monodromyFiltration (a - 2) := by
   rw [map_le_iff_le_comap, monodromyFiltration_le_iff]
@@ -171,12 +176,12 @@ theorem map_monodromyFiltration_le (a : ℤ) :
     rw [h]
     exact N.ker_pow_inf_range_pow_le_monodromyFiltration_of_eq (by push_cast; ring)
 
-/-- The power `N ^ k` lowers the monodromy filtration by `2 k` steps. -/
+/-- The power $`N^k` lowers the monodromy filtration by {lean}`2 * k` steps. -/
 theorem map_pow_monodromyFiltration_le (k : ℕ) (a : ℤ) :
     (N.monodromyFiltration a).map (N ^ k) ≤ N.monodromyFiltration (a - 2 * k) :=
   map_pow_le_of_map_le N.map_monodromyFiltration_le k a
 
-/-- If `N ^ (d + 1) = 0`, the monodromy filtration vanishes at and below `-d - 1`. -/
+/-- If $`N^{d + 1} = 0`, the monodromy filtration vanishes at and below $`-d - 1`. -/
 theorem monodromyFiltration_eq_bot_of_le {d : ℕ} (hd : N ^ (d + 1) = 0) {a : ℤ}
     (ha : a ≤ -d - 1) : N.monodromyFiltration a = ⊥ := by
   rw [eq_bot_iff, monodromyFiltration_le_iff]
@@ -184,7 +189,7 @@ theorem monodromyFiltration_eq_bot_of_le {d : ℕ} (hd : N ^ (d + 1) = 0) {a : �
   rw [pow_eq_zero_of_le (n := j) (by omega) hd, LinearMap.range_zero]
   exact inf_le_right
 
-/-- If `N ^ (d + 1) = 0`, the monodromy filtration is everything at and above `d`. -/
+/-- If $`N^{d + 1} = 0`, the monodromy filtration is everything at and above {lean}`d`. -/
 theorem monodromyFiltration_eq_top_of_le {d : ℕ} (hd : N ^ (d + 1) = 0) {a : ℤ}
     (ha : d ≤ a) : N.monodromyFiltration a = ⊤ := by
   refine eq_top_iff.2 (le_trans ?_ (N.ker_pow_inf_range_pow_le_monodromyFiltration
@@ -227,9 +232,9 @@ theorem monodromyFiltration_prodMap [AddCommMonoid W] [Module R W] (N' : Module.
   · rw [map_inr]
     exact prod_mono bot_le le_rfl
 
-/-- The power `N ^ r` maps the step `r` of the monodromy filtration onto the step `-r` modulo the
-step `-r - 1`: the map `gr_r → gr_{-r}` induced by `N ^ r` is surjective. This holds for every
-endomorphism of every module. -/
+/-- The power $`N^r` maps the step {lean}`r` of the monodromy filtration onto the step $`-r` modulo
+the step $`-r - 1`: the map $`gr_r \to gr_{-r}` induced by $`N^r` is surjective. This holds for
+every endomorphism of every module. -/
 theorem map_pow_monodromyFiltration_sup (r : ℕ) :
     (N.monodromyFiltration r).map (N ^ r) ⊔ N.monodromyFiltration (-r - 1) =
       N.monodromyFiltration (-r) := by
@@ -243,10 +248,11 @@ theorem map_pow_monodromyFiltration_sup (r : ℕ) :
   rw [← N.map_pow_ker_pow_inf_range_pow]
   exact map_mono (N.ker_pow_inf_range_pow_le_monodromyFiltration_of_eq (by push_cast; ring))
 
-/-- `F` is a monodromy filtration of `N` centred at `c`: a finite increasing filtration, lowered
-by two steps by `N`, such that for every `r ≥ 0` the map `gr_{c + r} → gr_{c - r}` induced by
-`N ^ r` is an isomorphism. Surjectivity is the equality `map_pow_sup` and injectivity the equality
-`inf_comap_pow`. -/
+/-- {lean}`F` is a monodromy filtration of {lean}`N` centred at {lean}`c`: a finite increasing
+filtration, lowered by two steps by {lean}`N`, such that for every $`r \ge 0` the map
+$`gr_{c + r} \to gr_{c - r}` induced by $`N^r` is an isomorphism. Surjectivity is the equality
+{forward (full := Module.End.IsMonodromyFiltration.map_pow_sup)}`map_pow_sup` and injectivity the
+equality {forward (full := Module.End.IsMonodromyFiltration.inf_comap_pow)}`inf_comap_pow`. -/
 structure IsMonodromyFiltration (c : ℤ) (F : ℤ → Submodule R V) : Prop where
   /-- The filtration is increasing. -/
   monotone : Monotone F
@@ -254,19 +260,19 @@ structure IsMonodromyFiltration (c : ℤ) (F : ℤ → Submodule R V) : Prop whe
   exists_eq_bot : ∃ a, F a = ⊥
   /-- The filtration is everything from some step up. -/
   exists_eq_top : ∃ b, F b = ⊤
-  /-- The endomorphism `N` lowers the filtration by two steps. -/
+  /-- The endomorphism {lean}`N` lowers the filtration by two steps. -/
   map_le (a : ℤ) : (F a).map N ≤ F (a - 2)
-  /-- The map `gr_{c + r} → gr_{c - r}` induced by `N ^ r` is surjective. -/
+  /-- The map $`gr_{c + r} \to gr_{c - r}` induced by $`N^r` is surjective. -/
   map_pow_sup (r : ℕ) : (F (c + r)).map (N ^ r) ⊔ F (c - r - 1) = F (c - r)
-  /-- The map `gr_{c + r} → gr_{c - r}` induced by `N ^ r` is injective. -/
+  /-- The map $`gr_{c + r} \to gr_{c - r}` induced by $`N^r` is injective. -/
   inf_comap_pow (r : ℕ) : F (c + r) ⊓ (F (c - r - 1)).comap (N ^ r) = F (c + r - 1)
 
 namespace IsMonodromyFiltration
 
 variable {N} {c : ℤ} {F G : ℤ → Submodule R V}
 
-/-- A monodromy filtration is everything from `c + B` on and vanishes up to `c - B - 1`, for some
-natural number `B`. -/
+/-- A monodromy filtration is everything from $`c + B` on and vanishes up to $`c - B - 1`, for some
+natural number $`B`. -/
 theorem exists_eq_top_and_eq_bot (hF : N.IsMonodromyFiltration c F) :
     ∃ B : ℕ, ∀ a : ℤ, (c + B ≤ a → F a = ⊤) ∧ (a ≤ c - B - 1 → F a = ⊥) := by
   obtain ⟨a₀, ha₀⟩ := hF.exists_eq_bot
@@ -275,8 +281,9 @@ theorem exists_eq_top_and_eq_bot (hF : N.IsMonodromyFiltration c F) :
   · exact eq_top_iff.2 (hb₀ ▸ hF.monotone (by omega))
   · exact eq_bot_iff.2 (ha₀ ▸ hF.monotone (by omega))
 
-/-- If `F a ≤ F (a - 1)` in every degree `a ≠ c`, so that the only nonzero graded piece of the
-monodromy filtration is `gr_c`, then the filtration jumps from `⊥` to `⊤` at the centre. -/
+/-- If $`F a \le F (a - 1)` in every degree $`a \ne c`, so that the only nonzero graded piece of the
+monodromy filtration is $`gr_c`, then the filtration jumps from {lean}`(⊥ : Submodule R V)` to
+{lean}`(⊤ : Submodule R V)` at the centre. -/
 theorem eq_bot_and_eq_top_of_le (hF : N.IsMonodromyFiltration c F)
     (h : ∀ a, a ≠ c → F a ≤ F (a - 1)) :
     F (c - 1) = ⊥ ∧ F c = ⊤ := by
@@ -294,18 +301,18 @@ theorem eq_bot_and_eq_top_of_le (hF : N.IsMonodromyFiltration c F)
   exact ⟨eq_bot_iff.2 ((hdown B).trans_eq ((hB _).2 (by omega))),
     eq_top_iff.2 (((hB _).1 le_rfl).ge.trans (hup B))⟩
 
-/-- The power `N ^ k` lowers a monodromy filtration by `2 k` steps. -/
+/-- The power $`N^k` lowers a monodromy filtration by {lean}`2 * k` steps. -/
 theorem map_pow_le (hF : N.IsMonodromyFiltration c F) (k : ℕ) (a : ℤ) :
     (F a).map (N ^ k) ≤ F (a - 2 * k) :=
   map_pow_le_of_map_le hF.map_le k a
 
-/-- The power `N ^ k` sends the step `a` of a monodromy filtration into every step `b` with
-`a - 2 k ≤ b`. -/
+/-- The power $`N^k` sends the step {lean}`a` of a monodromy filtration into every step {lean}`b`
+with $`a - 2 k \le b`. -/
 theorem le_comap_pow (hF : N.IsMonodromyFiltration c F) {k : ℕ} {a b : ℤ} (h : a - 2 * k ≤ b) :
     F a ≤ (F b).comap (N ^ k) :=
   map_le_iff_le_comap.1 ((hF.map_pow_le k a).trans (hF.monotone h))
 
-/-- An endomorphism with a monodromy filtration is nilpotent: a power of `N` lowers the step
+/-- An endomorphism with a monodromy filtration is nilpotent: a power of {lean}`N` lowers the step
 where the filtration is everything to a step where it vanishes. -/
 theorem isNilpotent (hF : N.IsMonodromyFiltration c F) : IsNilpotent N := by
   obtain ⟨a, ha⟩ := hF.exists_eq_bot
@@ -314,7 +321,7 @@ theorem isNilpotent (hF : N.IsMonodromyFiltration c F) : IsNilpotent N := by
   rw [← Submodule.map_top, ← hb, ← ha]
   exact (hF.map_pow_le _ b).trans (hF.monotone (by omega))
 
-/-- A monodromy filtration of `N` centred at `c` is unique. -/
+/-- A monodromy filtration of {lean}`N` centred at {lean}`c` is unique. -/
 theorem unique (hF : N.IsMonodromyFiltration c F) (hG : N.IsMonodromyFiltration c G) :
     F = G := by
   obtain ⟨B₁, hB₁⟩ := hF.exists_eq_top_and_eq_bot
@@ -353,10 +360,10 @@ theorem unique (hF : N.IsMonodromyFiltration c F) (hG : N.IsMonodromyFiltration 
 
 end IsMonodromyFiltration
 
-/-- The step `r - 1` of the monodromy filtration is contained in the set of vectors of the step
-`r` sent by `N ^ r` into the step `-r - 1`. This is the inclusion that holds for every
-endomorphism; the reverse inclusion, injectivity of `gr_r → gr_{-r}`, is
-`Module.End.JordanChainBasis.monodromyFiltration_inf_comap_pow`. -/
+/-- The step $`r - 1` of the monodromy filtration is contained in the set of vectors of the step
+{lean}`r` sent by $`N^r` into the step $`-r - 1`. This is the inclusion that holds for every
+endomorphism; the reverse inclusion, injectivity of $`gr_r \to gr_{-r}`, is
+{forward}`Module.End.JordanChainBasis.monodromyFiltration_inf_comap_pow`. -/
 theorem monodromyFiltration_le_inf_comap_pow (r : ℕ) :
     N.monodromyFiltration (r - 1) ≤
       N.monodromyFiltration r ⊓ (N.monodromyFiltration (-r - 1)).comap (N ^ r) :=
@@ -383,7 +390,7 @@ section Semifield
 
 variable [Semifield K] [AddCommMonoid V] [Module K V] (N : Module.End K V)
 
-/-- The monodromy filtration is unchanged when `N` is multiplied by a nonzero scalar. -/
+/-- The monodromy filtration is unchanged when {lean}`N` is multiplied by a nonzero scalar. -/
 @[simp]
 theorem monodromyFiltration_smul {c : K} (hc : c ≠ 0) :
     (c • N).monodromyFiltration = N.monodromyFiltration := by
@@ -391,8 +398,9 @@ theorem monodromyFiltration_smul {c : K} (hc : c ≠ 0) :
   simp only [monodromyFiltration_def, smul_pow, LinearMap.ker_smul _ _ (pow_ne_zero _ hc),
     LinearMap.range_smul _ _ (pow_ne_zero _ hc)]
 
-/-- An automorphism `e` rescaling `N` by a nonzero scalar, `e N e⁻¹ = c N`, preserves each step
-of the monodromy filtration. For instance a Frobenius `F` with `N F = q F N` preserves it. -/
+/-- An automorphism {lean}`e` rescaling {lean}`N` by a nonzero scalar, $`e N e^{-1} = c N`,
+preserves each step of the monodromy filtration. For instance a Frobenius $`F` with $`N F = q F N`
+preserves it. -/
 theorem map_monodromyFiltration_of_conj_eq_smul (e : V ≃ₗ[K] V) {c : K} (hc : c ≠ 0)
     (h : e.conj N = c • N) (a : ℤ) :
     (N.monodromyFiltration a).map (e : V →ₗ[K] V) = N.monodromyFiltration a := by
@@ -407,8 +415,8 @@ section Semiring
 variable [Semiring K] [AddCommMonoid V] [Module K V] {N : Module.End K V} {ι : Type*}
 
 /-- In a Jordan-chain basis, the monodromy filtration is spanned by the chain vectors
-`N ^ j (head i)` whose weight `len i - 1 - 2 j` is at most `a`. So a chain of length `d + 1`
-contributes one vector in each weight `d, d - 2, …, -d`. -/
+$`N^j(\operatorname{head}(i))` whose weight $`\operatorname{len}(i) - 1 - 2j` is at most {lean}`a`.
+So a chain of length $`d + 1` contributes one vector in each weight $`d, d - 2, \ldots, -d`. -/
 theorem monodromyFiltration_eq_span (c : N.JordanChainBasis ι) (a : ℤ) :
     N.monodromyFiltration a =
       span K (c.basis '' {p | (c.len p.1 : ℤ) - 1 - 2 * (p.2 : ℕ) ≤ a}) := by
@@ -440,8 +448,8 @@ theorem monodromyFiltration_eq_span (c : N.JordanChainBasis ι) (a : ℤ) :
     rw [SetLike.mem_coe, LinearMap.mem_ker, c.basis_apply, ← _root_.mul_apply_eq_comp, ← pow_add]
     exact pow_map_zero_of_le (by dsimp only; omega) (c.pow_len_apply_head i)
 
-/-- In the presence of a Jordan-chain basis, the power `N ^ r` induces an injective map
-`gr_r → gr_{-r}` on the graded pieces of the monodromy filtration. -/
+/-- In the presence of a Jordan-chain basis, the power $`N^r` induces an injective map
+$`gr_r \to gr_{-r}` on the graded pieces of the monodromy filtration. -/
 theorem monodromyFiltration_inf_comap_pow (c : N.JordanChainBasis ι) (r : ℕ) :
     N.monodromyFiltration r ⊓ (N.monodromyFiltration (-r - 1)).comap (N ^ r) =
       N.monodromyFiltration (r - 1) := by
@@ -471,8 +479,8 @@ section FiniteDimensional
 
 variable [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] {N : Module.End K V}
 
-/-- For a nilpotent endomorphism of a finite-dimensional vector space, the power `N ^ r` induces
-an injective map `gr_r → gr_{-r}` on the graded pieces of the monodromy filtration. -/
+/-- For a nilpotent endomorphism of a finite-dimensional vector space, the power $`N^r` induces
+an injective map $`gr_r \to gr_{-r}` on the graded pieces of the monodromy filtration. -/
 theorem monodromyFiltration_inf_comap_pow (hN : IsNilpotent N) (r : ℕ) :
     N.monodromyFiltration r ⊓ (N.monodromyFiltration (-r - 1)).comap (N ^ r) =
       N.monodromyFiltration (r - 1) := by
@@ -480,7 +488,7 @@ theorem monodromyFiltration_inf_comap_pow (hN : IsNilpotent N) (r : ℕ) :
   exact c.monodromyFiltration_inf_comap_pow r
 
 /-- For a nilpotent endomorphism of a finite-dimensional vector space, the kernel-image
-filtration shifted to the centre `c` is a monodromy filtration centred at `c`. -/
+filtration shifted to the centre {lean}`c` is a monodromy filtration centred at {lean}`c`. -/
 theorem isMonodromyFiltration_monodromyFiltration (hN : IsNilpotent N) (c : ℤ) :
     N.IsMonodromyFiltration c fun a => N.monodromyFiltration (a - c) := by
   obtain ⟨n, hn⟩ := hN
@@ -498,7 +506,8 @@ theorem isMonodromyFiltration_monodromyFiltration (hN : IsNilpotent N) (c : ℤ)
     exact monodromyFiltration_inf_comap_pow ⟨n, hn⟩ r
 
 /-- For a nilpotent endomorphism of a finite-dimensional vector space, the monodromy filtration
-centred at `c` exists and is unique: it is the kernel-image filtration shifted to `c`. -/
+centred at {lean}`c` exists and is unique: it is the kernel-image filtration shifted to {lean}`c`.
+-/
 theorem isMonodromyFiltration_iff (hN : IsNilpotent N) {c : ℤ} {F : ℤ → Submodule K V} :
     N.IsMonodromyFiltration c F ↔ F = fun a => N.monodromyFiltration (a - c) :=
   ⟨fun hF => hF.unique (isMonodromyFiltration_monodromyFiltration hN c),

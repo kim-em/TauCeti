@@ -8,19 +8,27 @@ module
 public import TauCeti.LinearAlgebra.Determinant.DirectSum
 public import TauCeti.LinearAlgebra.Determinant.Pi.Basic
 import TauCeti.LinearAlgebra.Pi.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered determinant lines of a disjoint union of families
 
-Let `U` be a family of finite-dimensional spaces indexed by a disjoint union `ι₁ ⊕ ι₂`, and let
-`e₁ : Fin m ≃ ι₁` and `e₂ : Fin n ≃ ι₂` be enumerations of the two parts. Listing the factors of
-`ι₁` in the order of `e₁` and then those of `ι₂` in the order of `e₂` is the enumeration
-`finSumFinEquiv.symm.trans (e₁.sumCongr e₂)` of `ι₁ ⊕ ι₂`. Its ordered determinant isomorphism
-(`TauCeti.detLinePiOrderedEquiv`) is assembled from the ordered isomorphisms of the two parts and
-the binary isomorphism `det V ⊗ det W ≃ det (V × W)` (`TauCeti.detLineProdEquiv`), through
-`Πᵢ U i ≃ (Πᵢ U (inl i)) × (Πⱼ U (inr j))` (`LinearEquiv.sumPiEquivProdPi`) and the splitting of the
-tensor product over `ι₁ ⊕ ι₂` (`PiTensorProduct.tmulEquivDep`)
-(`TauCeti.detLinePiOrderedEquiv_finSumFinEquiv_symm_trans_sumCongr`).
+Let $`U` be a family of finite-dimensional spaces indexed by a disjoint union
+$`\iota_1 \oplus \iota_2`, and let $`e_1 : \operatorname{Fin}(m) \simeq \iota_1` and
+$`e_2 : \operatorname{Fin}(n) \simeq \iota_2` be enumerations of the two parts. Listing the factors
+of $`\iota_1` in the order of $`e_1` and then those of $`\iota_2` in the order of $`e_2` is the
+enumeration
+{forward_lean (ns := TauCeti)}`finSumFinEquiv.symm.trans (Equiv.sumCongr (e₁ : Fin m ≃ Fin m) (e₂ : Fin n ≃ Fin n))`
+of $`\iota_1 \oplus \iota_2`. Its ordered determinant isomorphism
+({name}`TauCeti.detLinePiOrderedEquiv`) is assembled from the ordered isomorphisms of the two parts
+and the binary isomorphism $`\det V \otimes \det W \simeq \det (V \times W)`
+({name}`TauCeti.detLineProdEquiv`), through
+$`\prod_i U(i) \simeq \left(\prod_i U(\operatorname{inl}(i))\right) \times \left(\prod_j U(\operatorname{inr}(j))\right)`
+({name}`LinearEquiv.sumPiEquivProdPi`) and the splitting of the tensor product over
+$`\iota_1 \oplus \iota_2` ({name}`PiTensorProduct.tmulEquivDep`)
+({forward}`TauCeti.detLinePiOrderedEquiv_finSumFinEquiv_symm_trans_sumCongr`).
 
 This is the iterated associativity of ordered determinant lines: the ordered isomorphism of a
 concatenation of blocks of factors is that of the blocks, followed by the binary isomorphism of
@@ -31,9 +39,9 @@ and a final segment.
 
 ## Main results
 
-* `TauCeti.detLinePiOrderedEquiv_finSumFinEquiv_symm_trans_sumCongr`: the ordered determinant
-  isomorphism of the concatenation of two enumerations is the binary isomorphism of the ordered
-  determinant isomorphisms of the two parts.
+* {forward}`TauCeti.detLinePiOrderedEquiv_finSumFinEquiv_symm_trans_sumCongr`: the ordered
+  determinant isomorphism of the concatenation of two enumerations is the binary isomorphism of the
+  ordered determinant isomorphisms of the two parts.
 -/
 
 public section
@@ -48,12 +56,14 @@ variable (K : Type*) [Field K] {ι₁ ι₂ : Type*} [DecidableEq ι₁] [Decida
 
 variable [Fintype ι₁] [Fintype ι₂] [∀ i, FiniteDimensional K (U i)] {m n : ℕ}
 
-/-- **Iterated associativity of ordered determinant lines.** List the factors of a family indexed
-by `ι₁ ⊕ ι₂` by those of `ι₁` in the order of `e₁`, followed by those of `ι₂` in the order of `e₂`.
-The ordered determinant isomorphism of this enumeration sends `x ⊗ y`, for `x` and `y` in the
-tensor products of the determinant lines of the two parts, to the image under
-`Πᵢ U (inl i) × Πⱼ U (inr j) ≃ Πₖ U k` of the binary product (`TauCeti.detLineProdEquiv`) of the
-ordered determinant isomorphisms of `x` and `y`. -/
+/-- *Iterated associativity of ordered determinant lines.* List the factors of a family indexed by
+$`\iota_1 \oplus \iota_2` by those of {lean}`ι₁` in the order of {lean}`e₁`, followed by those of
+{lean}`ι₂` in the order of {lean}`e₂`. The ordered determinant isomorphism of this enumeration sends
+$`x \otimes y`, for {lean}`x` and {lean}`y` in the tensor products of the determinant lines of the
+two parts, to the image under
+$`\prod_i U(\operatorname{inl}(i)) \times \prod_j U(\operatorname{inr}(j)) \simeq \prod_k U(k)` of
+the binary product ({name}`TauCeti.detLineProdEquiv`) of the ordered determinant isomorphisms of
+{lean}`x` and {lean}`y`. -/
 theorem detLinePiOrderedEquiv_finSumFinEquiv_symm_trans_sumCongr (e₁ : Fin m ≃ ι₁)
     (e₂ : Fin n ≃ ι₂) (x : ⨂[K] i, detLine K (U (.inl i)))
     (y : ⨂[K] j, detLine K (U (.inr j))) :

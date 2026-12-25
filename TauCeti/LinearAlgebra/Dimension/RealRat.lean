@@ -7,18 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-/-!
-# Hamel bases of `ℝ` over `ℚ`
+set_option doc.verso true
 
-A Hamel basis of `ℝ` over `ℚ` has at least two elements: its cardinality is `Module.rank ℚ ℝ`,
-which is the continuum by Mathlib's `Real.rank_rat_real`.
+/-!
+# Hamel bases of $`\mathbb{R}` over $`\mathbb{Q}`
+
+A Hamel basis of $`\mathbb{R}` over $`\mathbb{Q}` has at least two elements: its cardinality is
+{lean}`Module.rank ℚ ℝ`, which is the continuum by Mathlib's {name}`Real.rank_rat_real`.
 -/
 
 public section
 
 namespace Real
 
-/-- A Hamel basis of `ℝ` over `ℚ` has at least two elements. -/
+/-- A Hamel basis of $`\mathbb{R}` over $`\mathbb{Q}` has at least two elements. -/
 instance nontrivial_ofVectorSpaceIndex_rat_real :
     Nontrivial (Module.Basis.ofVectorSpaceIndex ℚ ℝ) := by
   rw [← Cardinal.one_lt_iff_nontrivial, (Module.Basis.ofVectorSpace ℚ ℝ).mk_eq_rank'',

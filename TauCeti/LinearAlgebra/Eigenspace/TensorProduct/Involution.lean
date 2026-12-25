@@ -9,37 +9,45 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.Eigenspace.Involution
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of a tensor product of involutions
 
-Let `f` and `g` be involutions of modules `X` and `Y` over a commutative ring `k` in which `2` is
-invertible, so that `X = X⁺ ⊕ X⁻` and `Y = Y⁺ ⊕ Y⁻` split into their `±1`-eigenspaces. The
-tensor product `f ⊗ g` is again an involution, and its eigenspaces are
+Let $`f` and $`g` be involutions of modules $`X` and $`Y` over a commutative ring $`k` in which $`2`
+is invertible, so that $`X = X^+ \oplus X^-` and $`Y = Y^+ \oplus Y^-` split into their
+$`\pm1`-eigenspaces. The tensor product $`f \otimes g` is again an involution, and its eigenspaces
+are
 
-`Eig(f ⊗ g, 1) ≃ X⁺ ⊗ Y⁺ × X⁻ ⊗ Y⁻`,  `Eig(f ⊗ g, -1) ≃ X⁺ ⊗ Y⁻ × X⁻ ⊗ Y⁺`.
+$`\operatorname{Eig}(f \otimes g, 1) \simeq X^+ \otimes Y^+ \times X^- \otimes Y^-`,
+$`\operatorname{Eig}(f \otimes g, -1) \simeq X^+ \otimes Y^- \times X^- \otimes Y^+`.
 
-This is the even and odd part of the tensor product of two `ℤ/2`-graded modules, each grading being
-given by its parity operator. Both cases are the single statement
-`Eig(f ⊗ g, μ) ≃ Eig(f, 1) ⊗ Eig(g, μ) × Eig(f, -1) ⊗ Eig(g, -μ)` for a scalar with `μ² = 1`.
+This is the even and odd part of the tensor product of two $`\mathbb{Z}/2`-graded modules, each
+grading being given by its parity operator. Both cases are the single statement
+$`\operatorname{Eig}(f \otimes g, \mu) \simeq \operatorname{Eig}(f, 1) \otimes \operatorname{Eig}(g, \mu) \times \operatorname{Eig}(f, -1) \otimes \operatorname{Eig}(g, -\mu)`
+for a scalar with $`\mu^2 = 1`.
 
 No flatness is needed: each eigenspace is a direct summand, cut out by the projection
-`½ (1 + μ g)` (`Module.End.eigenProjOfInvolutive`), so tensoring the inclusions stays injective.
-The equivalence applies these projections to both factors, and its inverse adds the two tensor
-products of the inclusions; the two pieces add up to `½ (1 + μ (f ⊗ g))`, which is the identity on
-`Eig(f ⊗ g, μ)`.
+$`\frac{1}{2} (1 + \mu g)` ({name}`Module.End.eigenProjOfInvolutive`), so tensoring the inclusions
+stays injective. The equivalence applies these projections to both factors, and its inverse adds the
+two tensor products of the inclusions; the two pieces add up to
+$`\frac{1}{2} (1 + \mu (f \otimes g))`, which is the identity on
+$`\operatorname{Eig}(f \otimes g, \mu)`.
 
 ## Main definitions
 
-* `Module.End.eigenspaceTensorMapEquiv`: `Eig(f ⊗ g, μ) ≃ Eig(f, 1) ⊗ Eig(g, μ) × Eig(f, -1) ⊗
-  Eig(g, -μ)` for involutions `f`, `g` and `μ * μ = 1`.
+* {forward}`Module.End.eigenspaceTensorMapEquiv`:
+  $`\operatorname{Eig}(f \otimes g, \mu) \simeq \operatorname{Eig}(f, 1) \otimes \operatorname{Eig}(g, \mu) \times \operatorname{Eig}(f, -1) \otimes \operatorname{Eig}(g, -\mu)`
+  for involutions $`f`, $`g` and $`\mu \cdot \mu = 1`.
 
 ## Main results
 
-* `Module.End.eigenspaceTensorMapEquiv_apply`: the forward map applies the tensor products of the
-  eigenspace projections.
-* `Module.End.coe_eigenspaceTensorMapEquiv_symm_apply`: the inverse is the sum of the two tensor
-  products of the eigenspace inclusions.
+* {forward}`Module.End.eigenspaceTensorMapEquiv_apply`: the forward map applies the tensor products
+  of the eigenspace projections.
+* {forward}`Module.End.coe_eigenspaceTensorMapEquiv_symm_apply`: the inverse is the sum of the two
+  tensor products of the eigenspace inclusions.
 -/
 
 public section
@@ -55,8 +63,9 @@ variable {k X Y : Type*} [CommRing k] [Invertible (2 : k)]
 
 variable {f : Module.End k X} {g : Module.End k Y}
 
-/-- The map `Eig(f, 1) ⊗ Eig(g, μ) × Eig(f, -1) ⊗ Eig(g, -μ) → X ⊗ Y` adding the two tensor
-products of the eigenspace inclusions. -/
+/-- The map
+$`\operatorname{Eig}(f, 1) \otimes \operatorname{Eig}(g, \mu) \times \operatorname{Eig}(f, -1) \otimes \operatorname{Eig}(g, -\mu) \to X \otimes Y`
+adding the two tensor products of the eigenspace inclusions. -/
 private def eigenspaceTensorIncl (μ : k) :
     (f.eigenspace 1 ⊗[k] g.eigenspace μ) × (f.eigenspace (-1) ⊗[k] g.eigenspace (-μ)) →ₗ[k]
       X ⊗[k] Y :=
@@ -83,7 +92,8 @@ private theorem eigenspaceTensorIncl_mem (μ : k)
             neg_neg]
     | add a b ha hb => simp only [map_add, ha, hb, smul_add]
 
-/-- On `X ⊗ Y` the two projections, tensored and added, are `½ (1 + μ (f ⊗ g))`. -/
+/-- On $`X \otimes Y` the two projections, tensored and added, are
+$`\frac{1}{2} (1 + \mu (f \otimes g))`. -/
 private theorem eigenspaceTensorIncl_proj (hf : Function.Involutive f)
     (hg : Function.Involutive g) {μ : k} (hμ : μ * μ = 1) (z : X ⊗[k] Y) :
     map (f.eigenspace 1).subtype (g.eigenspace μ).subtype
@@ -105,13 +115,15 @@ private theorem eigenspaceTensorIncl_proj (hf : Function.Involutive f)
     module
 
 variable (f g) in
-/-- **The eigenspaces of a tensor product of involutions.** For involutions `f` of `X` and `g` of
-`Y` over a ring in which `2` is invertible, and a scalar with `μ * μ = 1`,
+/-- *The eigenspaces of a tensor product of involutions.* For involutions {lean}`f` of {lean}`X` and
+{lean}`g` of {lean}`Y` over a ring in which $`2` is invertible, and a scalar with
+$`\mu \cdot \mu = 1`,
 
-`Eig(f ⊗ g, μ) ≃ Eig(f, 1) ⊗ Eig(g, μ) × Eig(f, -1) ⊗ Eig(g, -μ)`.
+$`\operatorname{Eig}(f \otimes g, \mu) \simeq \operatorname{Eig}(f, 1) \otimes \operatorname{Eig}(g, \mu) \times \operatorname{Eig}(f, -1) \otimes \operatorname{Eig}(g, -\mu)`.
 
-For `μ = 1` this is the even part `X⁺ ⊗ Y⁺ ⊕ X⁻ ⊗ Y⁻` of the tensor product of the graded modules
-`(X, f)` and `(Y, g)`, and for `μ = -1` its odd part `X⁺ ⊗ Y⁻ ⊕ X⁻ ⊗ Y⁺`. -/
+For $`\mu = 1` this is the even part $`X^+ \otimes Y^+ \oplus X^- \otimes Y^-` of the tensor product
+of the graded modules $`(X, f)` and $`(Y, g)`, and for $`\mu = -1` its odd part
+$`X^+ \otimes Y^- \oplus X^- \otimes Y^+`. -/
 def eigenspaceTensorMapEquiv (hf : Function.Involutive f) (hg : Function.Involutive g) {μ : k}
     (hμ : μ * μ = 1) :
     eigenspace (map f g) μ ≃ₗ[k]
@@ -134,8 +146,9 @@ def eigenspaceTensorMapEquiv (hf : Function.Involutive f) (hg : Function.Involut
       apply LinearMap.prod_ext <;> apply TensorProduct.ext' <;> intro x y <;>
         simp [eigenspaceTensorIncl, hμ])
 
-/-- The forward map of `Module.End.eigenspaceTensorMapEquiv` applies the tensor products of the
-eigenspace projections `½ (1 + f)`, `½ (1 + μ g)` and `½ (1 - f)`, `½ (1 - μ g)`. -/
+/-- The forward map of {name}`Module.End.eigenspaceTensorMapEquiv` applies the tensor products of
+the eigenspace projections $`\frac{1}{2} (1 + f)`, $`\frac{1}{2} (1 + \mu g)` and
+$`\frac{1}{2} (1 - f)`, $`\frac{1}{2} (1 - \mu g)`. -/
 @[simp]
 theorem eigenspaceTensorMapEquiv_apply (hf : Function.Involutive f) (hg : Function.Involutive g)
     {μ : k} (hμ : μ * μ = 1) (z : eigenspace (map f g) μ) :
@@ -145,7 +158,7 @@ theorem eigenspaceTensorMapEquiv_apply (hf : Function.Involutive f) (hg : Functi
           (eigenProjOfInvolutive hg ((neg_mul_neg μ μ).trans hμ)) z) :=
   (rfl)
 
-/-- The inverse of `Module.End.eigenspaceTensorMapEquiv` adds the two tensor products of the
+/-- The inverse of {name}`Module.End.eigenspaceTensorMapEquiv` adds the two tensor products of the
 eigenspace inclusions. -/
 @[simp]
 theorem coe_eigenspaceTensorMapEquiv_symm_apply (hf : Function.Involutive f)

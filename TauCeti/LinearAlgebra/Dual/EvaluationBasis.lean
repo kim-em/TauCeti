@@ -8,11 +8,13 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Basis.SpanExtend
 
+set_option doc.verso true
+
 /-!
 # Bases of point evaluations
 
-Let `V` be a finite-dimensional subspace of functions. Any independent set of
-evaluations on `V` extends to a basis of the dual of `V` that consists of evaluations.
+Let $`V` be a finite-dimensional subspace of functions. Any independent set of
+evaluations on $`V` extends to a basis of the dual of $`V` that consists of evaluations.
 The index set of the basis contains the prescribed points.
 -/
 

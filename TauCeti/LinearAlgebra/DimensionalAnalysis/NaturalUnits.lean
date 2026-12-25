@@ -9,21 +9,24 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.LinearAlgebra.Pi.Map
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass dimension in natural units
 
 A dimension is represented by its mass, length, and time exponents. The speed of
-light and the reduced Planck constant have dimensions `(0, 1, -1)` and `(1, 2, -1)`.
+light and the reduced Planck constant have dimensions $`(0, 1, -1)` and $`(1, 2, -1)`.
 Setting both constants equal to one identifies exponent vectors modulo the span
 of these two dimensions. This quotient is measured by the mass dimension
-`(a, b, c) ↦ a - b - c`.
+$`(a, b, c) \mapsto a - b - c`.
 
 The basis ordered as speed, action, and mass also expresses dimensions in terms
 of powers of the speed of light, the reduced Planck constant, and mass. The
 rational quotient allows fractional exponents and agrees with the integer quotient
-under coordinate casting. The quotient equivalence sends the class of `(a, b, c)`
-to `a - b - c`. Its inverse sends a degree `d` to the class of `(d, 0, 0)`.
+under coordinate casting. The quotient equivalence sends the class of $`(a, b, c)`
+to $`a - b - c`. Its inverse sends a degree $`d` to the class of $`(d, 0, 0)`.
 -/
 
 public section
@@ -72,7 +75,7 @@ def time (R : Type*) [Zero R] [One R] : Fin 3 → R := ![0, 0, 1]
 variable [Ring R]
 
 /-- The basis of exponent vectors ordered as speed, action, and mass.
-See `unitBasis_repr_apply` for its coordinate formula. -/
+See {forward}`unitBasis_repr_apply` for its coordinate formula. -/
 noncomputable def unitBasis : Basis (Fin 3) R (Fin 3 → R) :=
   let A := Matrix.of ![speed R, action R, mass R]
   let B : Matrix (Fin 3) (Fin 3) R := !![0, 0, 1; -1, 1, -1; -2, 1, -1]
@@ -125,8 +128,8 @@ private theorem unitBasis_apply_eq_row (i : Fin 3) :
     simp
   rw [← Basis.equivFun_symm_apply, LinearEquiv.symm_apply_eq, h]
 
-/-- The product `ℏ ^ a * m ^ b * c ^ d` with integer exponents equals the reduced
-Compton wavelength `ℏ / (m * c)` when its exponent vector is the length vector. -/
+/-- The product {lean}`ℏ ^ a * m ^ b * c ^ d` with integer exponents equals the reduced
+Compton wavelength {lean}`ℏ / (m * c)` when its exponent vector is the length vector. -/
 theorem zpow_mul_zpow_mul_zpow_eq_div_of_eq_length {G : Type*} [DivisionMonoid G]
     {ℏ m c : G} {a b d : ℤ}
     (hmc : Commute m c)
@@ -147,7 +150,7 @@ noncomputable def massDimension : (Fin 3 → R) →ₗ[R] R :=
 
 variable {R}
 
-/-- In mass, length, and time coordinates the mass dimension is `a - b - c`. -/
+/-- In mass, length, and time coordinates the mass dimension is $`a - b - c`. -/
 @[simp] theorem massDimension_apply (x : Fin 3 → R) :
     massDimension R x = x 0 - x 1 - x 2 := by
   simp [massDimension, Basis.coord_apply]
@@ -172,7 +175,7 @@ variable {R}
 @[simp high] theorem massDimension_action : massDimension R (action R) = 0 := by
   norm_num
 
-/-- The exponent vectors identified with zero by setting `c = ℏ = 1`. -/
+/-- The exponent vectors identified with zero by setting $`c = \hbar = 1`. -/
 def unitRelations (R : Type*) [Ring R] : Submodule R (Fin 3 → R) :=
   Submodule.span R {speed R, action R}
 
@@ -203,9 +206,9 @@ theorem massDimension_surjective : Function.Surjective (massDimension R) := by
   use a • mass R
   simp
 
-/-- The quotient by the dimensions of speed and action is identified with the coefficient
-ring by the mass dimension. Take `R = ℤ` for integral exponents and `R = ℚ` for rational
-exponents. See `quotientEquiv_mk` for its value on a representative. -/
+/-- The quotient by the dimensions of speed and action is identified with the coefficient ring by
+the mass dimension. Take $`R = \mathbb{Z}` for integral exponents and $`R = \mathbb{Q}` for rational
+exponents. See {forward}`quotientEquiv_mk` for its value on a representative. -/
 noncomputable def quotientEquiv (R : Type*) [Ring R] :
     ((Fin 3 → R) ⧸ unitRelations R) ≃ₗ[R] R :=
   (Submodule.quotEquivOfEq _ _ ker_massDimension.symm).trans
@@ -228,7 +231,8 @@ theorem quotientEquiv_toLinearMap_comp_mkQ :
       massDimension R x = massDimension R y := by
   rw [Submodule.Quotient.eq, mem_unitRelations_iff, map_sub, sub_eq_zero]
 
-/-- The inverse quotient equivalence sends `a` to the class of the exponent vector `(a, 0, 0)`. -/
+/-- The inverse quotient equivalence sends {lean}`a` to the class of the exponent vector
+$`(a, 0, 0)`. -/
 @[simp] theorem quotientEquiv_symm_apply (a : R) :
     (quotientEquiv R).symm a = Submodule.Quotient.mk (p := unitRelations R) (a • mass R) := by
   apply (quotientEquiv R).injective
@@ -244,7 +248,7 @@ variable {S : Type*} [Ring S]
     RingHom.coe_toSemilinearMap, map_sub]
 
 /-- A coefficient ring homomorphism induces a map on the natural-unit quotients.
-Use `Int.castRingHom ℚ` for the map from integral to rational exponents. -/
+Use {lean}`Int.castRingHom ℚ` for the map from integral to rational exponents. -/
 def quotientMap (f : R →+* S) :
     ((Fin 3 → R) ⧸ unitRelations R) →ₛₗ[f] ((Fin 3 → S) ⧸ unitRelations S) :=
   (unitRelations R).mapQ (unitRelations S) (f.toSemilinearMap.compLeftSemilinear (Fin 3)) (by

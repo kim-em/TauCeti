@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral differences from intertwining maps
 
-A nonzero map `X : E →ₗ[K] F` satisfying `A (X w) = X (B w) + z • X w` forces `z` to be a
-difference of spectral values of `A` and `B`, when `E` is finite-dimensional and `K` is
-algebraically closed. The codomain `F` may be infinite-dimensional. This gives a spectral
-obstruction to shifted intertwining, used to compute spectra of Sylvester operators.
+A nonzero map $`X` from $`E` to $`F`, $`K`-linear and satisfying $`A(X(w)) = X(B(w)) + z \cdot X(w)`
+forces $`z` to be a difference of spectral values of $`A` and $`B`, when $`E` is finite-dimensional
+and $`K` is algebraically closed. The codomain $`F` may be infinite-dimensional. This gives a
+spectral obstruction to shifted intertwining, used to compute spectra of Sylvester operators.
 
 ## References
 
-Adapted from `exists_sub_mem_spectrum_of_intertwining` in the Lean project
-`lean-NASC` (https://github.com/bjbraams/lean-NASC), file
-`NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean`.
+Adapted from
+{forward (full := Module.End.exists_sub_mem_spectrum_of_intertwining)}`exists_sub_mem_spectrum_of_intertwining`
+in the Lean project lean-NASC (https://github.com/bjbraams/lean-NASC), file
+[NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean).
 -/
 
 public section
@@ -29,9 +33,9 @@ namespace Module.End
 variable {K E F : Type*} [Field K] [IsAlgClosed K] [AddCommGroup E] [Module K E]
   [FiniteDimensional K E] [AddCommGroup F] [Module K F]
 
-/-- Let `X : E →ₗ[K] F` be a nonzero linear map from a finite-dimensional space over an
-algebraically closed field, with `A (X w) = X (B w) + z • X w` for all `w`. Then `z = a - b` for
-spectral values `a` of `A` and `b` of `B`. -/
+/-- Let {lean}`X : E →ₗ[K] F` be a nonzero linear map from a finite-dimensional space over an
+algebraically closed field, with $`A(X(w)) = X(B(w)) + z \cdot X(w)` for all $`w`. Then $`z = a - b`
+for spectral values $`a` of {lean}`A` and $`b` of {lean}`B`. -/
 theorem exists_sub_mem_spectrum_of_intertwining (A : End K F) (B : End K E) (X : E →ₗ[K] F)
     {z : K} (hX : X ≠ 0) (h : ∀ w, A (X w) = X (B w) + z • X w) :
     ∃ a ∈ spectrum K A, ∃ b ∈ spectrum K B, z = a - b := by

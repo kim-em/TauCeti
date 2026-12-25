@@ -15,42 +15,49 @@ import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear-form separation criteria for finite submodules
 
-Let `R` be a commutative ring, `K` a field that is a faithful `R`-algebra, and `V` a
-finite-dimensional `K`-vector space with a compatible `R`-module structure. An `R`-submodule
-`M ≤ V` embeds `R`-linearly into `Fin d → R` with `d ≤ finrank K V` whenever `K`-linear forms on `V`
-sending `M` into `Set.range (algebraMap R K)` separate the nonzero elements of `M`. When `R` is
-Noetherian, this implies that `M` is finitely generated over `R`.
+Let $`R` be a commutative ring, $`K` a field that is a faithful $`R`-algebra, and $`V` a
+finite-dimensional $`K`-vector space with a compatible $`R`-module structure. An $`R`-submodule
+$`M \le V` embeds $`R`-linearly into {forward_lean}`Fin d → R` with
+$`d \le \operatorname{finrank}(K, V)` whenever $`K`-linear forms on $`V` sending $`M` into the image
+of {name}`algebraMap` from $`R` to $`K` (its {name}`Set.range`) separate the nonzero elements of
+$`M`. When $`R` is Noetherian, this implies that $`M` is finitely generated over $`R`.
 
-When `K` is a localization of `R`, every `R`-linear functional on `M` extends to a `K`-linear
-functional on `V`, and every finitely generated `M` admits separating `K`-linear forms carrying `M`
-into `Set.range (algebraMap R K)`. Consequently, when `K` is the fraction field of a Noetherian ring
-`R`, finite generation of `M` is equivalent to separation by `Module.Dual R M` and to separation by
-`K`-linear forms on `V` carrying `M` into `Set.range (algebraMap R K)`.
+When $`K` is a localization of $`R`, every $`R`-linear functional on $`M` extends to a $`K`-linear
+functional on $`V`, and every finitely generated $`M` admits separating $`K`-linear forms carrying
+$`M` into the image of {name}`algebraMap` from $`R` to $`K` (its {name}`Set.range`). Consequently,
+when $`K` is the fraction field of a Noetherian ring $`R`, finite generation of $`M` is equivalent
+to separation by {name}`Module.Dual` of $`M` over $`R` and to separation by $`K`-linear forms on
+$`V` carrying $`M` into the image of {name}`algebraMap` from $`R` to $`K` (its {name}`Set.range`).
 
 ## Main results
 
-* `Submodule.exists_injective_linearMap_fin_of_forall_exists_dual_ne_zero`: if `K`-linear forms on a
-  finite-dimensional `K`-space `V` sending `M` into `Set.range (algebraMap R K)` separate nonzero
-  elements of `M`, then `M` embeds `R`-linearly into `Fin d → R` with `d ≤ Module.finrank K V`
-  (without assuming `R` is Noetherian).
-* `Submodule.fg_of_forall_exists_dual_mem_range_ne_zero`: over a Noetherian ring `R`, the same
-  separation hypothesis implies `M.FG`.
-* `Submodule.exists_dual_apply_eq_algebraMap`: if `K` is a localization of `R`, every `R`-linear
-  functional `M →ₗ[R] R` extends to a `K`-linear functional `V →ₗ[K] K`.
-* `Submodule.FG.exists_dual_ne_zero`: for a finitely generated `R`-submodule `M`, every nonzero
-  vector in `V` is separated from `0` by a `K`-linear functional sending `M` into
-  `Set.range (algebraMap R K)`.
-* `Submodule.fg_iff_forall_exists_dual_ne_zero` and
-  `Submodule.fg_iff_forall_exists_dual_submodule_ne_zero`: the three-way equivalence over a
-  Noetherian ring `R` with fraction field `K`.
+* {forward}`Submodule.exists_injective_linearMap_fin_of_forall_exists_dual_ne_zero`: if $`K`-linear
+  forms on a finite-dimensional $`K`-space $`V` sending $`M` into the image of {name}`algebraMap`
+  from $`R` to $`K` (its {name}`Set.range`) separate nonzero elements of $`M`, then $`M` embeds
+  $`R`-linearly into {forward_lean}`Fin d → R` with $`d \le \operatorname{finrank}(K, V)` (without
+  assuming $`R` is Noetherian).
+* {forward}`Submodule.fg_of_forall_exists_dual_mem_range_ne_zero`: over a Noetherian ring $`R`, the
+  same separation hypothesis implies {name}`Submodule.FG` for $`M`.
+* {forward}`Submodule.exists_dual_apply_eq_algebraMap`: if $`K` is a localization of $`R`, every
+  $`R`-linear functional (an $`R`-linear map from $`M` to $`R`) extends to a $`K`-linear functional
+  (a $`K`-linear map from $`V` to $`K`).
+* {forward}`Submodule.FG.exists_dual_ne_zero`: for a finitely generated $`R`-submodule $`M`, every
+  nonzero vector in $`V` is separated from $`0` by a $`K`-linear functional sending $`M` into
+  the image of {name}`algebraMap` from $`R` to $`K` (its {name}`Set.range`).
+* {forward}`Submodule.fg_iff_forall_exists_dual_ne_zero` and
+  {forward}`Submodule.fg_iff_forall_exists_dual_submodule_ne_zero`: the three-way equivalence over a
+  Noetherian ring $`R` with fraction field $`K`.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §4.1, Lemma 3 and Proposition 4.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §4.1, Lemma 3 and Proposition 4.
 -/
 
 public section
@@ -62,10 +69,11 @@ section Faithful
 variable {R K V : Type*} [CommRing R] [Field K] [Algebra R K] [FaithfulSMul R K]
   [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- If `K`-linear functionals on a finite-dimensional `K`-vector space `V` carrying an
-`R`-submodule `M` into `Set.range (algebraMap R K)` separate the nonzero elements of `M`, then `M`
-embeds `R`-linearly into `Fin d → R` for some `d ≤ Module.finrank K V`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Lemma 3). -/
+/-- If {lean}`K`-linear functionals on a finite-dimensional {lean}`K`-vector space {lean}`V`
+carrying an {lean}`R`-submodule {lean}`M` into {lean}`Set.range (algebraMap R K)` separate the
+nonzero elements of {lean}`M`, then {lean}`M` embeds {lean}`R`-linearly into
+{forward_lean}`Fin d → R` for some $`d \le \operatorname{finrank}(K, V)` (Bosch–Güntzer–Remmert,
+_Non-Archimedean Analysis_, §4.1, Lemma 3). -/
 theorem exists_injective_linearMap_fin_of_forall_exists_dual_ne_zero [FiniteDimensional K V]
     (M : Submodule R V)
     (h : ∀ x ∈ M, x ≠ 0 → ∃ φ : Module.Dual K V,
@@ -92,10 +100,10 @@ theorem exists_injective_linearMap_fin_of_forall_exists_dual_ne_zero [FiniteDime
         (congrFun hx i)
     exact hφx (hker (subset_span hφM))
 
-/-- Over a Noetherian ring `R`, an `R`-submodule `M` of a finite-dimensional `K`-vector space `V` is
-finitely generated whenever `K`-linear functionals carrying `M` into `Set.range (algebraMap R K)`
-separate the nonzero elements of `M`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Lemma 3). -/
+/-- Over a Noetherian ring {lean}`R`, an {lean}`R`-submodule {lean}`M` of a finite-dimensional
+{lean}`K`-vector space {lean}`V` is finitely generated whenever {lean}`K`-linear functionals
+carrying {lean}`M` into {lean}`Set.range (algebraMap R K)` separate the nonzero elements of
+{lean}`M` (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §4.1, Lemma 3). -/
 theorem fg_of_forall_exists_dual_mem_range_ne_zero [IsNoetherianRing R] [FiniteDimensional K V]
     (M : Submodule R V)
     (h : ∀ x ∈ M, x ≠ 0 → ∃ φ : Module.Dual K V,
@@ -111,9 +119,11 @@ section Localization
 variable {R V : Type*} [CommRing R] (K : Type*) [Field K] [Algebra R K]
   [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- If `K` is a localization of `R` at a submonoid `S`, every `R`-linear functional on an
-`R`-submodule `M ≤ V` extends to a `K`-linear functional on `V`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Proposition 4, `(ii) ⇒ (iii)`). -/
+/-- If {lean}`K` is a localization of {lean}`R` at a submonoid {lean}`S`, every {lean}`R`-linear
+functional on an {lean}`R`-submodule $`M \le V` extends to a {lean}`K`-linear functional on
+{lean}`V` (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §4.1, Proposition 4,
+$`\text{(ii)} \Rightarrow \text{(iii)}`).
+-/
 theorem exists_dual_apply_eq_algebraMap (S : Submonoid R) [IsLocalization S K]
     (M : Submodule R V) (f : Module.Dual R M) :
     ∃ φ : Module.Dual K V, ∀ y : M, φ y.val = algebraMap R K (f y) := by
@@ -128,10 +138,11 @@ theorem exists_dual_apply_eq_algebraMap (S : Submonoid R) [IsLocalization S K]
     LinearMap.id_apply, LinearMap.extendScalarsOfIsLocalization_apply',
     IsLocalizedModule.map_apply, Algebra.linearMap_apply] using hy
 
-/-- For a finitely generated `R`-submodule `M` of a `K`-vector space `V` over a field `K` that is a
-localization of `R` at `S`, every nonzero vector in `V` is separated from `0` by a `K`-linear
-functional on `V` sending `M` into `Set.range (algebraMap R K)`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Proposition 4, `(i) ⇒ (iii)`). -/
+/-- For a finitely generated {lean}`R`-submodule {lean}`M` of a {lean}`K`-vector space {lean}`V`
+over a field {lean}`K` that is a localization of {lean}`R` at {lean}`S`, every nonzero vector in
+{lean}`V` is separated from $`0` by a {lean}`K`-linear functional on {lean}`V` sending {lean}`M`
+into {lean}`Set.range (algebraMap R K)` (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §4.1,
+Proposition 4, $`\text{(i)} \Rightarrow \text{(iii)}`). -/
 theorem FG.exists_dual_ne_zero (S : Submonoid R) [IsLocalization S K]
     {M : Submodule R V} (hM : M.FG) {x : V} (hx : x ≠ 0) :
     ∃ φ : Module.Dual K V, (∀ y ∈ M, φ y ∈ Set.range (algebraMap R K)) ∧ φ x ≠ 0 := by
@@ -157,10 +168,11 @@ section FractionRing
 variable {R V : Type*} [CommRing R] (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
   [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- Over a Noetherian ring `R` with fraction field `K`, an `R`-submodule `M` of a
-finite-dimensional `K`-vector space `V` is finitely generated if and only if `K`-linear functionals
-carrying `M` into `Set.range (algebraMap R K)` separate the nonzero elements of `M`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Proposition 4). -/
+/-- Over a Noetherian ring {lean}`R` with fraction field {lean}`K`, an {lean}`R`-submodule {lean}`M`
+of a finite-dimensional {lean}`K`-vector space {lean}`V` is finitely generated if and only if
+{lean}`K`-linear functionals carrying {lean}`M` into {lean}`Set.range (algebraMap R K)` separate the
+nonzero elements of {lean}`M` (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §4.1, Proposition
+4). -/
 theorem fg_iff_forall_exists_dual_ne_zero [IsNoetherianRing R] [FiniteDimensional K V]
     (M : Submodule R V) :
     M.FG ↔ ∀ x ∈ M, x ≠ 0 → ∃ φ : Module.Dual K V,
@@ -168,10 +180,10 @@ theorem fg_iff_forall_exists_dual_ne_zero [IsNoetherianRing R] [FiniteDimensiona
   ⟨fun hM _ _ hx ↦ hM.exists_dual_ne_zero K (nonZeroDivisors R) hx,
     M.fg_of_forall_exists_dual_mem_range_ne_zero⟩
 
-/-- Over a Noetherian ring `R` with fraction field `K`, an `R`-submodule `M` of a
-finite-dimensional `K`-vector space `V` is finitely generated if and only if `Module.Dual R M`
-separates the nonzero elements of `M`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Proposition 4). -/
+/-- Over a Noetherian ring {lean}`R` with fraction field {lean}`K`, an {lean}`R`-submodule {lean}`M`
+of a finite-dimensional {lean}`K`-vector space {lean}`V` is finitely generated if and only if
+{lean}`Module.Dual R M` separates the nonzero elements of {lean}`M` (Bosch–Güntzer–Remmert,
+_Non-Archimedean Analysis_, §4.1, Proposition 4). -/
 theorem fg_iff_forall_exists_dual_submodule_ne_zero [IsNoetherianRing R] [FiniteDimensional K V]
     (M : Submodule R V) :
     M.FG ↔ ∀ x : M, x ≠ 0 → ∃ f : Module.Dual R M, f x ≠ 0 := by

@@ -16,74 +16,82 @@ public import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Eigenspace.KernelChain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent endomorphisms and idempotents in a finrank-one ring
 
-Two idempotent endomorphisms `P` and `Q` of a module with `P * Q = 0` and `Q * P = 0` split the
-range of their sum: the range of `P + Q` is the sum of the ranges of `P` and `Q`, and these ranges
-are independent. This is how ranks of spectral projections add over disjoint parts of the
-spectrum. An idempotent corestricted to its range is the identity on that range.
+Two idempotent endomorphisms $`P` and $`Q` of a module with $`P \cdot Q = 0` and $`Q \cdot P = 0`
+split the range of their sum: the range of $`P + Q` is the sum of the ranges of $`P` and $`Q`, and
+these ranges are independent. This is how ranks of spectral projections add over disjoint parts of
+the spectrum. An idempotent corestricted to its range is the identity on that range.
 
-Idempotents intertwined by the maps of an exact sequence `N → M → P` cut out an exact sequence of
-ranges and an exact sequence of kernels: the range (respectively kernel) of the idempotent on `M`
-meets the kernel of `M → P` exactly in the image of the range (respectively kernel) of the
-idempotent on `N`. This is how a natural projector, such as Hida's ordinary projector, is shown to
+Idempotents intertwined by the maps of an exact sequence $`N \to M \to P` cut out an exact sequence
+of ranges and an exact sequence of kernels: the range (respectively kernel) of the idempotent on
+$`M` meets the kernel of $`M \to P` exactly in the image of the range (respectively kernel) of the
+idempotent on $`N`. This is how a natural projector, such as Hida's ordinary projector, is shown to
 be an exact functor.
 
-Two idempotent endomorphisms `e` and `f` such that `f e f - f` and `e f e - e` are nilpotent have
-isomorphic ranges: `e` maps the range of `f` bijectively onto the range of `e`. This holds, for
-instance, when `e - f` lies in a nilpotent two-sided ideal of a subring of `Module.End R M`
-containing `e` and `f`, since `f e f - f = f (e - f) f` and `e f e - e = -e (e - f) e`. So a basis
-of the range of `f` is carried by `e` to a basis of the range of `e`. This is how a basis of the
-image of a graded idempotent is lifted from its reduction modulo positive degrees: there `f` is
-the degree-zero part of `e`, and `e` keeps whatever homogeneity the basis of the range of `f` has.
+Two idempotent endomorphisms $`e` and $`f` such that $`f e f - f` and $`e f e - e` are nilpotent
+have isomorphic ranges: $`e` maps the range of $`f` bijectively onto the range of $`e`. This holds,
+for instance, when $`e - f` lies in a nilpotent two-sided ideal of a subring of {name}`Module.End`
+$`R` $`M` containing $`e` and $`f`, since $`f e f - f = f (e - f) f` and
+$`e f e - e = -e (e - f) e`. So a basis of the range of $`f` is carried by $`e` to a basis of the
+range of $`e`. This is how a basis of the image of a graded idempotent is lifted from its reduction
+modulo positive degrees: there $`f` is the degree-zero part of $`e`, and $`e` keeps whatever
+homogeneity the basis of the range of $`f` has.
 
 Two idempotent endomorphisms of a finite-dimensional vector space whose ranges have the same
-dimension are conjugate (`Module.End.exists_linearEquiv_semiconjBy_of_isIdempotentElem`): a basis
-adapted to the decomposition of the space as range plus kernel of one is carried to such a basis
-for the other.
+dimension are conjugate ({forward}`Module.End.exists_linearEquiv_semiconjBy_of_isIdempotentElem`): a
+basis adapted to the decomposition of the space as range plus kernel of one is carried to such a
+basis for the other.
 
-The generalized `0`-eigenspace of an idempotent endomorphism is its kernel, since `f ^ 2 = f`. So
+The generalized $`0`-eigenspace of an idempotent endomorphism is its kernel, since $`f^2 = f`. So
 the dimension of the kernel of an idempotent of a finite-dimensional vector space is the
-multiplicity of `0` as a root of its characteristic polynomial. This is how the dimension of the
-kernel of an idempotent over `ZMod p` is read off from an integral lift of its matrix: the
-characteristic polynomial is compatible with reducing coefficients modulo `p`, while the dimension
-of a kernel is not.
+multiplicity of $`0` as a root of its characteristic polynomial. This is how the dimension of the
+kernel of an idempotent over {forward_lean}`ZMod p` is read off from an integral lift of its matrix:
+the characteristic polynomial is compatible with reducing coefficients modulo $`p`, while the
+dimension of a kernel is not.
 
-Finally, idempotents in a general ring: a ring of finrank one over a division ring, with the
-scalar action forming a scalar tower over its own multiplication, has only the trivial
-idempotents `0` and `1`, since every element is a scalar multiple of `1`. This feeds the
-semisimple-to-simple criterion in `TauCeti.RingTheory.SimpleModule.Endomorphism`, where it is
-applied to endomorphism rings.
+Finally, idempotents in a general ring: a ring of finrank one over a division ring, with the scalar
+action forming a scalar tower over its own multiplication, has only the trivial idempotents $`0` and
+$`1`, since every element is a scalar multiple of $`1`. This feeds the semisimple-to-simple
+criterion in {module -checked}`TauCeti.RingTheory.SimpleModule.Endomorphism`, where it is applied to
+endomorphism rings.
 
 ## Main results
 
-* `IsIdempotentElem.disjoint_range_of_mul_eq_zero`: if `P` is idempotent and `P * Q = 0`, the
-  ranges of `P` and `Q` meet only in `0`.
-* `IsIdempotentElem.range_add_of_mul_eq_zero`: if `P` and `Q` are idempotent with `Q * P = 0` and
-  `P * Q = 0`, the range of `P + Q` is the sum of their ranges.
-* `LinearMap.IsIdempotentElem.map_range_of_exact`, `LinearMap.IsIdempotentElem.map_ker_of_exact`,
-  `LinearMap.IsIdempotentElem.map_ker_of_surjective`: exactness of the ranges and of the kernels of
-  idempotents intertwined along an exact sequence.
-* `LinearMap.IsIdempotentElem.bijOn_range_of_isNilpotent`: if `e` and `f` are idempotent with
-  `f e f - f` and `e f e - e` nilpotent, `e` is a bijection from `range f` onto `range e`.
-* `LinearMap.IsIdempotentElem.rangeRestrict_coe`,
-  `LinearMap.IsIdempotentElem.rangeRestrict_apply_self`: an idempotent corestricted to its range
-  fixes its range and absorbs itself, `p.rangeRestrict (p y) = p.rangeRestrict y`.
-* `Module.End.exists_linearEquiv_semiconjBy_of_isIdempotentElem`: idempotent endomorphisms of a
-  finite-dimensional vector space with ranges of equal dimension are conjugate.
-* `Module.End.maxGenEigenspace_zero_eq_ker_of_isIdempotentElem`: the generalized `0`-eigenspace
-  of an idempotent endomorphism is its kernel, so the dimension of the kernel is the multiplicity
-  of `0` as a root of the characteristic polynomial (`LinearMap.finrank_maxGenEigenspace_eq`).
-* `TauCeti.eq_zero_or_eq_one_of_finrank_eq_one_of_isIdempotentElem`: a ring that is
+* {forward}`IsIdempotentElem.disjoint_range_of_mul_eq_zero`: if $`P` is idempotent and
+  $`P \cdot Q = 0`, the ranges of $`P` and $`Q` meet only in $`0`.
+* {forward}`IsIdempotentElem.range_add_of_mul_eq_zero`: if $`P` and $`Q` are idempotent with
+  $`Q \cdot P = 0` and $`P \cdot Q = 0`, the range of $`P + Q` is the sum of their ranges.
+* {forward}`LinearMap.IsIdempotentElem.map_range_of_exact`,
+  {forward}`LinearMap.IsIdempotentElem.map_ker_of_exact`,
+  {forward}`LinearMap.IsIdempotentElem.map_ker_of_surjective`: exactness of the ranges and of the
+  kernels of idempotents intertwined along an exact sequence.
+* {forward}`LinearMap.IsIdempotentElem.bijOn_range_of_isNilpotent`: if $`e` and $`f` are idempotent
+  with $`f e f - f` and $`e f e - e` nilpotent, $`e` is a bijection from $`\operatorname{range}(f)`
+  onto $`\operatorname{range}(e)`.
+* {forward}`LinearMap.IsIdempotentElem.rangeRestrict_coe`,
+  {forward}`LinearMap.IsIdempotentElem.rangeRestrict_apply_self`: an idempotent corestricted to its
+  range fixes its range and absorbs itself,
+  $`\operatorname{rangeRestrict}(p)(p(y)) = \operatorname{rangeRestrict}(p)(y)`.
+* {forward}`Module.End.exists_linearEquiv_semiconjBy_of_isIdempotentElem`: idempotent endomorphisms
+  of a finite-dimensional vector space with ranges of equal dimension are conjugate.
+* {forward}`Module.End.maxGenEigenspace_zero_eq_ker_of_isIdempotentElem`: the generalized
+  $`0`-eigenspace of an idempotent endomorphism is its kernel, so the dimension of the kernel is the
+  multiplicity of $`0` as a root of the characteristic polynomial
+  ({name (scope := "Mathlib.LinearAlgebra.Eigenspace.Zero")}`LinearMap.finrank_maxGenEigenspace_eq`).
+* {forward}`TauCeti.eq_zero_or_eq_one_of_finrank_eq_one_of_isIdempotentElem`: a ring that is
   one-dimensional over a division ring acting on it by a scalar tower has no idempotents other
-  than `0` and `1`, since every element is a scalar multiple of the identity and a scalar
-  idempotent in a division ring is `0` or `1`.
+  than $`0` and $`1`, since every element is a scalar multiple of the identity and a scalar
+  idempotent in a division ring is $`0` or $`1`.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, second edition, Graduate Texts in
+* T. Y. Lam, _A First Course in Noncommutative Rings_, second edition, Graduate Texts in
   Mathematics 131, Springer (2001), §21, for idempotents that agree modulo a nil ideal.
 -/
 
@@ -93,7 +101,8 @@ namespace IsIdempotentElem
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {P Q : Module.End R M}
 
-/-- If `P` is idempotent and `P * Q = 0`, the ranges of `P` and `Q` meet only in `0`. -/
+/-- If {lean}`P` is idempotent and $`P \cdot Q = 0`, the ranges of {lean}`P` and {lean}`Q` meet only
+in $`0`. -/
 theorem disjoint_range_of_mul_eq_zero (hP : IsIdempotentElem P) (hPQ : P * Q = 0) :
     Disjoint (LinearMap.range P) (LinearMap.range Q) := by
   rw [Submodule.disjoint_def]
@@ -102,8 +111,8 @@ theorem disjoint_range_of_mul_eq_zero (hP : IsIdempotentElem P) (hPQ : P * Q = 0
   have h₂ : P (P v) = P v := congr($hP v)
   rw [← h₂, ← hw, h₁]
 
-/-- If `P` and `Q` are idempotent with `Q * P = 0` and `P * Q = 0`, the range of `P + Q` is the
-sum of the ranges of `P` and `Q`. -/
+/-- If {lean}`P` and {lean}`Q` are idempotent with $`Q \cdot P = 0` and $`P \cdot Q = 0`, the range
+of $`P + Q` is the sum of the ranges of {lean}`P` and {lean}`Q`. -/
 theorem range_add_of_mul_eq_zero (hP : IsIdempotentElem P) (hQ : IsIdempotentElem Q)
     (hQP : Q * P = 0) (hPQ : P * Q = 0) :
     LinearMap.range (P + Q) = LinearMap.range P ⊔ LinearMap.range Q := by
@@ -127,13 +136,14 @@ namespace LinearMap.IsIdempotentElem
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {p : M →ₗ[R] M}
 
-/-- An idempotent `p` corestricted to its range fixes the elements of its range. -/
+/-- An idempotent {lean}`p` corestricted to its range fixes the elements of its range. -/
 theorem rangeRestrict_coe (hp : IsIdempotentElem p) (y : LinearMap.range p) :
     p.rangeRestrict y = y :=
   -- `IsProj.codRestrict` of `p` onto its range is `p.rangeRestrict` up to proof irrelevance.
   (isProj_range p hp).codRestrict_apply_cod y
 
-/-- An idempotent `p` corestricted to its range does not change when precomposed with `p`. -/
+/-- An idempotent {lean}`p` corestricted to its range does not change when precomposed with
+{lean}`p`. -/
 theorem rangeRestrict_apply_self (hp : IsIdempotentElem p) (y : M) :
     p.rangeRestrict (p y) = p.rangeRestrict y := by
   ext
@@ -151,9 +161,9 @@ variable {R N M P : Type*} [Semiring R] [AddCommMonoid N] [Module R N] [AddCommM
   [Module R M] [AddCommMonoid P] [Module R P] {e' : Module.End R N} {e : Module.End R M}
   {f : N →ₗ[R] M} {g : M →ₗ[R] P}
 
-/-- Let `N → M → P` be exact and let `f : N → M` intertwine an endomorphism `e'` of `N` with an
-idempotent `e` of `M`. The vectors of the range of `e` killed by `g` are exactly the images under
-`f` of the range of `e'`. -/
+/-- Let $`N \to M \to P` be exact and let $`f : N \to M` intertwine an endomorphism {lean}`e'` of
+{lean}`N` with an idempotent {lean}`e` of {lean}`M`. The vectors of the range of {lean}`e` killed by
+{lean}`g` are exactly the images under {lean}`f` of the range of {lean}`e'`. -/
 theorem map_range_of_exact (he : IsIdempotentElem e) (hfg : Function.Exact f g)
     (hf : e ∘ₗ f = f ∘ₗ e') : (range e').map f = ker g ⊓ range e := by
   refine le_antisymm (le_inf ?_ ?_) fun x ⟨hxg, hxe⟩ ↦ ?_
@@ -173,9 +183,9 @@ variable {R N M P : Type*} [Semiring R] [AddCommGroup N] [Module R N] [AddCommGr
   [AddCommGroup P] [Module R P] {e' : Module.End R N} {e : Module.End R M}
   {e'' : Module.End R P} {f : N →ₗ[R] M} {g : M →ₗ[R] P}
 
-/-- Let `N → M → P` be exact and let `f : N → M` intertwine an idempotent `e'` of `N` with an
-endomorphism `e` of `M`. The vectors of the kernel of `e` killed by `g` are exactly the images
-under `f` of the kernel of `e'`. -/
+/-- Let $`N \to M \to P` be exact and let $`f : N \to M` intertwine an idempotent {lean}`e'` of
+{lean}`N` with an endomorphism {lean}`e` of {lean}`M`. The vectors of the kernel of {lean}`e` killed
+by {lean}`g` are exactly the images under {lean}`f` of the kernel of {lean}`e'`. -/
 theorem map_ker_of_exact (he' : IsIdempotentElem e') (hfg : Function.Exact f g)
     (hf : e ∘ₗ f = f ∘ₗ e') : (ker e').map f = ker g ⊓ ker e := by
   refine le_antisymm (le_inf ?_ ?_) fun x ⟨hxg, hxe⟩ ↦ ?_
@@ -189,8 +199,9 @@ theorem map_ker_of_exact (he' : IsIdempotentElem e') (hfg : Function.Exact f g)
     · simpa [sub_eq_zero] using (LinearMap.congr_fun he'.eq y).symm
     · simp [← hy, mem_ker.mp hxe]
 
-/-- A surjection `g : M → P` intertwining an idempotent `e` of `M` with an endomorphism `e''` of
-`P` maps the kernel of `e` onto the kernel of `e''`. -/
+/-- A surjection $`g : M \to P` intertwining an idempotent {lean}`e` of {lean}`M` with an
+endomorphism {lean}`e''` of {lean}`P` maps the kernel of {lean}`e` onto the kernel of {lean}`e''`.
+-/
 theorem map_ker_of_surjective (he : IsIdempotentElem e) (hg : Function.Surjective g)
     (h : e'' ∘ₗ g = g ∘ₗ e) : (ker e).map g = ker e'' := by
   refine le_antisymm ?_ fun z hz ↦ ?_
@@ -212,8 +223,8 @@ open LinearMap
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- If `e` and `f` are idempotent endomorphisms with `f e f - f` and `e f e - e` nilpotent, then
-`e` maps the range of `f` bijectively onto the range of `e`. -/
+/-- If {lean}`e` and {lean}`f` are idempotent endomorphisms with $`f e f - f` and $`e f e - e`
+nilpotent, then {lean}`e` maps the range of {lean}`f` bijectively onto the range of {lean}`e`. -/
 theorem LinearMap.IsIdempotentElem.bijOn_range_of_isNilpotent {e f : Module.End R M}
     (he : IsIdempotentElem e) (hf : IsIdempotentElem f)
     (hfef : IsNilpotent (f * e * f - f)) (hefe : IsNilpotent (e * f * e - e)) :
@@ -283,8 +294,8 @@ end Module.End
 
 namespace Module.End
 
-/-- The generalized `0`-eigenspace of an idempotent endomorphism is its kernel: since
-`f ^ 2 = f`, the kernels of the powers of `f` stop growing at the first step. -/
+/-- The generalized $`0`-eigenspace of an idempotent endomorphism is its kernel: since
+$`f^2 = f`, the kernels of the powers of {lean}`f` stop growing at the first step. -/
 @[simp]
 theorem maxGenEigenspace_zero_eq_ker_of_isIdempotentElem {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] (f : End R M) (hf : IsIdempotentElem f) :
@@ -301,10 +312,10 @@ section FinrankOne
 
 variable {K E : Type*} [DivisionRing K] [Ring E] [Module K E] [IsScalarTower K E E]
 
-/-- **A one-dimensional ring has no nontrivial idempotents.** Let `E` be a
-ring, also a module over a division ring `K` whose action on `E` is a scalar
-tower over the multiplication of `E`, and suppose `E` has dimension one over
-`K`. Then every idempotent element of `E` is `0` or `1`. -/
+/-- *A one-dimensional ring has no nontrivial idempotents.* Let {lean}`E` be a
+ring, also a module over a division ring {lean}`K` whose action on {lean}`E` is a scalar
+tower over the multiplication of {lean}`E`, and suppose {lean}`E` has dimension one over
+{lean}`K`. Then every idempotent element of {lean}`E` is $`0` or $`1`. -/
 theorem eq_zero_or_eq_one_of_finrank_eq_one_of_isIdempotentElem
     (h : Module.finrank K E = 1) (e : E) (he : IsIdempotentElem e) :
     e = 0 ∨ e = 1 := by

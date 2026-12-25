@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic vectors for additive endomorphisms
 
-A vector is cyclic of rank `n` if its first `n` iterates under an additive endomorphism
+A vector is cyclic of rank $`n` if its first $`n` iterates under an additive endomorphism
 form a basis. In a finite free module this is equivalent to the determinant of those
-iterates, taken in any basis indexed by `Fin n`, being a unit.
+iterates, taken in any basis indexed by {forward_lean}`Fin n`, being a unit.
 -/
 
 public noncomputable section
@@ -28,38 +31,40 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable {D : AddMonoid.End M} {n : ℕ} {v : M}
 
 variable (R) in
-/-- A *cyclic vector* of rank `n` for an additive endomorphism `D` of an `R`-module `M`: a vector
-`v` such that `v, D v, …, D^(n-1) v` form a basis of `M`. -/
+/-- A _cyclic vector_ of rank {lean}`n` for an additive endomorphism {lean}`D` of an
+{lean}`R`-module {lean}`M`: a vector {lean}`v` such that $`v, D v, \ldots, D^{n-1} v` form a basis
+of {lean}`M`. -/
 def IsCyclicVector (D : AddMonoid.End M) (n : ℕ) (v : M) : Prop :=
   LinearIndependent R (fun i : Fin n ↦ (D ^ (i : ℕ)) v) ∧
     Submodule.span R (Set.range fun i : Fin n ↦ (D ^ (i : ℕ)) v) = ⊤
 
-/-- Unfolds `IsCyclicVector`: the first `n` iterates are linearly independent and span `M`. -/
+/-- Unfolds {name}`IsCyclicVector`: the first {lean}`n` iterates are linearly independent and span
+{lean}`M`. -/
 theorem isCyclicVector_iff : IsCyclicVector R D n v ↔
     LinearIndependent R (fun i : Fin n ↦ (D ^ (i : ℕ)) v) ∧
       Submodule.span R (Set.range fun i : Fin n ↦ (D ^ (i : ℕ)) v) = ⊤ :=
   Iff.rfl
 
-/-- `IsCyclicVector` in terms of the function iterates `(⇑D)^[i]` rather than the powers `D ^ i` in
-`AddMonoid.End M`. -/
+/-- {name}`IsCyclicVector` in terms of the function iterates {lean}`fun i : ℕ ↦ (⇑D)^[i]` rather
+than the powers $`D^i` in {lean}`AddMonoid.End M`. -/
 theorem isCyclicVector_iff_iterate : IsCyclicVector R D n v ↔
     LinearIndependent R (fun i : Fin n ↦ (⇑D)^[i] v) ∧
       Submodule.span R (Set.range fun i : Fin n ↦ (⇑D)^[i] v) = ⊤ := by
   simp only [isCyclicVector_iff, AddMonoid.End.coe_pow]
 
-/-- A vector whose first `n` iterates form a basis is cyclic of rank `n`. -/
+/-- A vector whose first {lean}`n` iterates form a basis is cyclic of rank {lean}`n`. -/
 theorem IsCyclicVector.of_basis (b : Basis (Fin n) R M) (hb : ∀ i, b i = (D ^ (i : ℕ)) v) :
     IsCyclicVector R D n v := by
   have : ⇑b = fun i : Fin n ↦ (D ^ (i : ℕ)) v := funext hb
   exact ⟨this ▸ b.linearIndependent, this ▸ b.span_eq⟩
 
-/-- A vector is cyclic of rank `n` if and only if the determinant of its first `n` iterates in a
-basis indexed by `Fin n` is a unit. -/
+/-- A vector is cyclic of rank {lean}`n` if and only if the determinant of its first {lean}`n`
+iterates in a basis indexed by {lean}`Fin n` is a unit. -/
 theorem isCyclicVector_iff_isUnit_det (b : Basis (Fin n) R M) :
     IsCyclicVector R D n v ↔ IsUnit (b.det fun i ↦ (D ^ (i : ℕ)) v) :=
   b.is_basis_iff_det
 
-/-- The basis `v, D v, …, D^(n-1) v` given by a cyclic vector `v`. -/
+/-- The basis $`v, D v, \ldots, D^{n-1} v` given by a cyclic vector {lean}`v`. -/
 def IsCyclicVector.basis (h : IsCyclicVector R D n v) : Basis (Fin n) R M :=
   Basis.mk h.1 h.2.ge
 
@@ -68,17 +73,20 @@ theorem IsCyclicVector.coe_basis (h : IsCyclicVector R D n v) :
     ⇑h.basis = fun i : Fin n ↦ (D ^ (i : ℕ)) v :=
   Basis.coe_mk _ _
 
-/-- The `i`-th cyclic basis vector is the `i`-th iterate of the endomorphism on `v`. -/
+/-- The {lean}`i`-th cyclic basis vector is the {lean}`i`-th iterate of the endomorphism on
+{lean}`v`. -/
 theorem IsCyclicVector.basis_apply (h : IsCyclicVector R D n v) (i : Fin n) :
     h.basis i = (D^[i.val]) v := by
   simpa only [AddMonoid.End.coe_pow] using congrFun h.coe_basis i
 
-/-- Summing the iterates of a cyclic vector with the cyclic coordinates of `x` recovers `x`. -/
+/-- Summing the iterates of a cyclic vector with the cyclic coordinates of {lean}`x` recovers
+{lean}`x`. -/
 theorem IsCyclicVector.sum_repr_iterate (h : IsCyclicVector R D n v) (x : M) :
     ∑ i : Fin n, h.basis.repr x i • (D^[i.val]) v = x := by
   simpa only [h.basis_apply] using h.basis.sum_repr x
 
-/-- The basis given by a cyclic vector consists of the function iterates `(⇑D)^[i] v`. -/
+/-- The basis given by a cyclic vector consists of the function iterates
+{lean}`fun i : ℕ ↦ (⇑D)^[i] v`. -/
 theorem IsCyclicVector.coe_basis_eq_iterate (h : IsCyclicVector R D n v) :
     ⇑h.basis = fun i : Fin n ↦ (⇑D)^[i] v := by
   simp only [h.coe_basis, AddMonoid.End.coe_pow]
@@ -87,8 +95,8 @@ section Field
 
 variable {K : Type*} [Field K] [Module K M] [FiniteDimensional K M]
 
-/-- In a finite-dimensional vector space, a vector whose first `finrank K M` iterates are linearly
-independent is cyclic of rank `finrank K M`. -/
+/-- In a finite-dimensional vector space, a vector whose first {lean}`finrank K M` iterates are
+linearly independent is cyclic of rank {lean}`finrank K M`. -/
 theorem IsCyclicVector.of_linearIndependent_iterate
     (h : LinearIndependent K fun i : Fin (finrank K M) ↦ (⇑D)^[i] v) :
     IsCyclicVector K D (finrank K M) v :=

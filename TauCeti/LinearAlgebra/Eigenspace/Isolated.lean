@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 public import Mathlib.Topology.MetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues are isolated
 
 An endomorphism of a finite torsion-free module over an integral domain, such as a
 finite-dimensional vector space, has only finitely many eigenvalues
-(`Module.End.finite_hasEigenvalue`). Over a domain with a `T1` topology, such as `ℝ` or `ℂ`, every
-scalar `a` therefore has a punctured neighbourhood free of eigenvalues
-(`Module.End.eventually_nhdsNE_not_hasEigenvalue`); over a metric domain this is a punctured ball
-`0 < dist μ a < ε` (`Module.End.exists_pos_forall_dist_lt_not_hasEigenvalue`). For `a = 0` over
-a normed domain this is the spectral gap at zero: some `g > 0` bounds the norm of every nonzero
-eigenvalue from below (`Module.End.exists_pos_forall_le_norm_of_hasEigenvalue`). It is used to
-choose exponential weights below the smallest absolute value of a nonzero eigenvalue of a limiting
+({name}`Module.End.finite_hasEigenvalue`). Over a domain with a $`T_1` topology, such as
+$`\mathbb{R}` or $`\mathbb{C}`, every scalar $`a` therefore has a punctured neighbourhood free of
+eigenvalues ({forward}`Module.End.eventually_nhdsNE_not_hasEigenvalue`); over a metric domain this
+is a punctured ball $`0 < \operatorname{dist} \mu a < \varepsilon`
+({forward}`Module.End.exists_pos_forall_dist_lt_not_hasEigenvalue`). For $`a = 0` over a normed
+domain this is the spectral gap at zero: some $`g > 0` bounds the norm of every nonzero eigenvalue
+from below ({forward}`Module.End.exists_pos_forall_le_norm_of_hasEigenvalue`). It is used to choose
+exponential weights below the smallest absolute value of a nonzero eigenvalue of a limiting
 operator.
 -/
 
@@ -39,9 +43,9 @@ section Topology
 
 variable [TopologicalSpace R] [T1Space R]
 
-/-- **Eigenvalues are isolated.** For an endomorphism `f` of a finite torsion-free module over an
-integral domain with a `T1` topology, the scalars near `a` other than `a` itself are not eigenvalues
-of `f`. -/
+/-- *Eigenvalues are isolated.* For an endomorphism {lean}`f` of a finite torsion-free module over
+an integral domain with a $`T_1` topology, the scalars near {lean}`a` other than {lean}`a` itself
+are not eigenvalues of {lean}`f`. -/
 theorem eventually_nhdsNE_not_hasEigenvalue (f : End R M) (a : R) :
     ∀ᶠ μ in 𝓝[≠] a, ¬f.HasEigenvalue μ := by
   have hS : ({μ | f.HasEigenvalue μ} \ {a})ᶜ ∈ 𝓝 a :=
@@ -51,9 +55,9 @@ theorem eventually_nhdsNE_not_hasEigenvalue (f : End R M) (a : R) :
 
 end Topology
 
-/-- **Eigenvalues are isolated**, in metric form: for an endomorphism `f` of a finite torsion-free
-module over a metric integral domain, some punctured ball around `a` contains no eigenvalue of
-`f`. -/
+/-- *Eigenvalues are isolated*, in metric form: for an endomorphism {lean}`f` of a finite
+torsion-free module over a metric integral domain, some punctured ball around {lean}`a` contains no
+eigenvalue of {lean}`f`. -/
 theorem exists_pos_forall_dist_lt_not_hasEigenvalue [MetricSpace R] (f : End R M) (a : R) :
     ∃ ε > 0, ∀ μ, μ ≠ a → dist μ a < ε → ¬f.HasEigenvalue μ := by
   obtain ⟨ε, hε, h⟩ := Metric.eventually_nhds_iff.1
@@ -65,8 +69,9 @@ end CommRing
 variable {R M : Type*} [NormedCommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
   [Module.Finite R M] [IsTorsionFree R M]
 
-/-- **Spectral gap at zero.** For an endomorphism `f` of a finite torsion-free module over a normed
-integral domain, the norms of the nonzero eigenvalues of `f` are bounded below by some `g > 0`. -/
+/-- *Spectral gap at zero.* For an endomorphism {lean}`f` of a finite torsion-free module over a
+normed integral domain, the norms of the nonzero eigenvalues of {lean}`f` are bounded below by some
+$`g > 0`. -/
 theorem exists_pos_forall_le_norm_of_hasEigenvalue (f : End R M) :
     ∃ g > 0, ∀ μ, f.HasEigenvalue μ → μ ≠ 0 → g ≤ ‖μ‖ := by
   obtain ⟨g, hg, h⟩ := f.exists_pos_forall_dist_lt_not_hasEigenvalue 0

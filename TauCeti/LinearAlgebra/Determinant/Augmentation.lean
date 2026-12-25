@@ -8,56 +8,64 @@ module
 public import TauCeti.LinearAlgebra.Determinant.Comp.Basic
 public import TauCeti.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a map augmented by finitely many linear conditions
 
-Let `f : M → N` be a linear map with finite-dimensional kernel and cokernel, and let
-`g : M → V` be a linear map to a finite-dimensional space. The **augmented map**
-`f.prod g : M → N × V`, `m ↦ (f m, g m)`, imposes the finitely many conditions `g` in addition to
-`f`. Since `f` is the composite of `f.prod g` with the projection `N × V → N`, the composition law
-of determinant lines (`LinearMap.detLineCompEquiv`) relates the determinant lines
-`det f = det (ker f) ⊗ (det (coker f))^*` of the two maps. The projection is onto with kernel
-`0 × V`, so its determinant line is `det V` (`LinearMap.detLineFstEquiv`), and this gives the
-canonical isomorphism
+Let $`f : M \to N` be a linear map with finite-dimensional kernel and cokernel, and let
+$`g : M \to V` be a linear map to a finite-dimensional space. The *augmented map*
+{name}`LinearMap.prod` of $`f` and $`g`, $`M \to N \times V`, $`m \mapsto (f m, g m)`, imposes the
+finitely many conditions $`g` in addition to $`f`. Since $`f` is the composite of
+$`\operatorname{prod}(f, g)` with the projection $`N \times V \to N`, the composition law of
+determinant lines ({name}`LinearMap.detLineCompEquiv`) relates the determinant lines
+$`\det f = \det(\ker f) \otimes (\det(\operatorname{coker} f))^*` of the two maps. The projection is
+onto with kernel $`0 \times V`, so its determinant line is $`\det V`
+({forward}`LinearMap.detLineFstEquiv`), and this gives the canonical isomorphism
 
-`det f ≃ det (f.prod g) ⊗ det V`
+$`\det f \simeq \det(\operatorname{prod}(f, g)) \otimes \det V`
 
-(`LinearMap.detLineEquivProd`). Since `det V` is a line, orientations of any two of `det f`,
-`det (f.prod g)` and `V` orient the third.
+({forward}`LinearMap.detLineEquivProd`). Since $`\det V` is a line, orientations of any two of
+$`\det f`, $`\det(\operatorname{prod}(f, g))` and $`V` orient the third.
 
-The typical instance is a Fredholm operator `f`, the linearization of a moduli problem, augmented by
-the evaluation `g` of its sections at finitely many points, with `V` the sum of the fibres at
-these points. The kernel of `f.prod g` is then the tangent space of the moduli space cut down by
-the point constraints. When `f.prod g` is bijective, `g` maps the kernel of `f` isomorphically
-onto `V` and `f` is onto, and the isomorphism becomes `det f ≃ det V`
-(`LinearMap.detLineEquivOfBijectiveProd`): it sends `u₁ ∧ ⋯ ∧ uₙ ⊗ φ` to `g u₁ ∧ ⋯ ∧ g uₙ`, up
-to the value of `φ` on the generator of the zero cokernel
-(`LinearMap.coe_detLineEquivOfBijectiveProd_tmul`). Comparing an orientation of `det f` with an
-orientation of `V` through it is the sign with which a point of the cut-down moduli space is
-counted.
+The typical instance is a Fredholm operator $`f`, the linearization of a moduli problem, augmented
+by the evaluation $`g` of its sections at finitely many points, with $`V` the sum of the fibres at
+these points. The kernel of $`\operatorname{prod}(f, g)` is then the tangent space of the moduli
+space cut down by the point constraints. When {name}`LinearMap.prod` of $`f` and $`g` is bijective,
+$`g` maps the kernel of $`f` isomorphically onto $`V` and $`f` is onto, and the isomorphism becomes
+$`\det f \simeq \det V` ({forward}`LinearMap.detLineEquivOfBijectiveProd`): it sends
+$`u_1 \land \cdots \land u_n \otimes \varphi` to $`g u_1 \land \cdots \land g u_n`, up to the value
+of $`\varphi` on the generator of the zero cokernel
+({forward}`LinearMap.coe_detLineEquivOfBijectiveProd_tmul`). Comparing an orientation of $`\det f`
+with an orientation of $`V` through it is the sign with which a point of the cut-down moduli space
+is counted.
 
 ## Main declarations
 
-* `LinearMap.detLineFstEquiv`: the determinant line of the projection `N × V → N` is `det V`.
-* `LinearMap.detLineEquivProd`: the isomorphism `det f ≃ det (f.prod g) ⊗ det V`.
-* `LinearMap.detLineEquivOfBijectiveProd`: for bijective `f.prod g`, the isomorphism
-  `det f ≃ det V`, with its value `LinearMap.coe_detLineEquivOfBijectiveProd_tmul`, its value on
-  the composition law (`LinearMap.detLineEquivOfBijectiveProd_detLineCompEquiv_symm_tmul`), its
-  factorization through the kernel of `f`
-  (`LinearMap.detLineEquivOfBijectiveProd_eq_detLineEquivOfSurjective_trans`) and its
-  naturality in `g` (`LinearMap.detLineEquivOfBijectiveProd_eq_trans_detLineCongr`).
-* `LinearMap.detLineEquivOfBijectiveProd_detLineCongrKerCoker`: isomorphisms of the kernels and
-  the cokernels of `f` and `f'` compatible with the conditions commute with the isomorphisms
-  `det f ≃ det V` and `det f' ≃ det V` (bijectivity of the augmented maps transfers by
-  `LinearMap.bijective_prod_iff_of_kerCokerEquiv`).
+* {forward}`LinearMap.detLineFstEquiv`: the determinant line of the projection $`N \times V \to N`
+  is $`\det V`.
+* {forward}`LinearMap.detLineEquivProd`: the isomorphism
+  $`\det f \simeq \det(\operatorname{prod}(f, g)) \otimes \det V`.
+* {forward}`LinearMap.detLineEquivOfBijectiveProd`: for bijective {name}`LinearMap.prod` of $`f` and
+  $`g`, the isomorphism $`\det f \simeq \det V`, with its value
+  {forward}`LinearMap.coe_detLineEquivOfBijectiveProd_tmul`, its value on the composition law
+  ({forward}`LinearMap.detLineEquivOfBijectiveProd_detLineCompEquiv_symm_tmul`), its factorization
+  through the kernel of $`f`
+  ({forward}`LinearMap.detLineEquivOfBijectiveProd_eq_detLineEquivOfSurjective_trans`) and its
+  naturality in $`g` ({forward}`LinearMap.detLineEquivOfBijectiveProd_eq_trans_detLineCongr`).
+* {forward}`LinearMap.detLineEquivOfBijectiveProd_detLineCongrKerCoker`: isomorphisms of the kernels
+  and the cokernels of $`f` and $`f'` compatible with the conditions commute with the isomorphisms
+  $`\det f \simeq \det V` and $`\det f' \simeq \det V` (bijectivity of the augmented maps transfers
+  by {name}`LinearMap.bijective_prod_iff_of_kerCokerEquiv`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential
-  Geom. **44** (1996), 818–893 (orientations of curves through fixed points).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential
+  Geom. *44* (1996), 818–893 (orientations of curves through fixed points).
 -/
 
 public section
@@ -71,7 +79,7 @@ namespace LinearMap
 variable {K : Type*} [Field K] {M N V : Type*} [AddCommGroup M] [Module K M] [AddCommGroup N]
   [Module K N] [AddCommGroup V] [Module K V]
 
-/-! ### The projection `N × V → N` -/
+/-! ### The projection $`N \times V \to N` -/
 
 section Fst
 
@@ -89,11 +97,11 @@ instance : FiniteDimensional K (N ⧸ range (fst K N V)) :=
     Submodule.Quotient.subsingleton_iff.mpr (range_eq_top.mpr Prod.fst_surjective)
   inferInstance
 
-/-- **The determinant line of the projection `N × V → N` is `det V`.** The projection is onto, so
-its cokernel is zero, and its kernel `0 × V`, which is `Submodule.snd K N V`, is identified with
-`V` by the second projection (`Submodule.sndEquiv`). The isomorphism sends `w ⊗ φ` to the image of
-`w` in `det V`, multiplied by the value of `φ` on the empty exterior product of the cokernel
-(`LinearMap.coe_detLineFstEquiv_tmul`). -/
+/-- *The determinant line of the projection $`N \times V \to N` is $`\det V`.* The projection is
+onto, so its cokernel is zero, and its kernel $`0 \times V`, which is {lean}`Submodule.snd K N V`,
+is identified with {lean}`V` by the second projection ({name}`Submodule.sndEquiv`). The isomorphism
+sends $`w \otimes \varphi` to the image of $`w` in $`\det V`, multiplied by the value of $`\varphi`
+on the empty exterior product of the cokernel ({forward}`LinearMap.coe_detLineFstEquiv_tmul`). -/
 def detLineFstEquiv : (fst K N V).detLine ≃ₗ[K] TauCeti.detLine K V :=
   TensorProduct.congr (LinearEquiv.detLineCongr (LinearEquiv.ofEq (ker (fst K N V))
       (Submodule.snd K N V) (Submodule.ext fun _ ↦ Iff.rfl) ≪≫ₗ Submodule.sndEquiv K N V))
@@ -102,10 +110,10 @@ def detLineFstEquiv : (fst K N V).detLine ≃ₗ[K] TauCeti.detLine K V :=
     TensorProduct.rid K _
 
 variable {K N V} in
-/-- **The value of `LinearMap.detLineFstEquiv`.** The exterior product of a family `w` in the
-kernel `0 × V` of the projection, tensored with `φ`, goes to the exterior product of the second
-components of `w`, multiplied by the value of `φ` on the empty exterior product `e` of the zero
-cokernel. -/
+/-- *The value of {name}`LinearMap.detLineFstEquiv`.* The exterior product of a family {lean}`w` in
+the kernel $`0 \times V` of the projection, tensored with {lean}`φ`, goes to the exterior product of
+the second components of {lean}`w`, multiplied by the value of {lean}`φ` on the empty exterior
+product {lean}`e` of the zero cokernel. -/
 theorem coe_detLineFstEquiv_tmul (w : Fin (finrank K (ker (fst K N V))) → ker (fst K N V))
     (φ : Dual K (TauCeti.detLine K (N ⧸ range (fst K N V))))
     (e : Fin (finrank K (N ⧸ range (fst K N V))) → N ⧸ range (fst K N V)) :
@@ -120,7 +128,7 @@ theorem coe_detLineFstEquiv_tmul (w : Fin (finrank K (ker (fst K N V))) → ker 
 
 end Fst
 
-/-! ### The augmented map `f.prod g` -/
+/-! ### The augmented map {name}`LinearMap.prod` of $`f` and $`g` -/
 
 section Prod
 
@@ -140,14 +148,14 @@ instance [FiniteDimensional K V] [FiniteDimensional K (N ⧸ range f)] :
 
 variable [FiniteDimensional K V] [FiniteDimensional K (ker f)] [FiniteDimensional K (N ⧸ range f)]
 
-/-- **The determinant line of an augmented map.** For `f : M → N` with finite-dimensional kernel
-and cokernel and `g : M → V` with `V` finite-dimensional, the canonical isomorphism
+/-- *The determinant line of an augmented map.* For $`f : M \to N` with finite-dimensional kernel
+and cokernel and $`g : M \to V` with {lean}`V` finite-dimensional, the canonical isomorphism
 
-`det f ≃ det (f.prod g) ⊗ det V`.
+$`\det f \simeq \det(\operatorname{prod}(f, g)) \otimes \det V`.
 
-It is the composition law `LinearMap.detLineCompEquiv` for `f = fst ∘ (f.prod g)`, followed by the
-identification `LinearMap.detLineFstEquiv` of the determinant line of the projection
-`fst : N × V → N` with `det V` (`LinearMap.detLineEquivProd_def`). -/
+It is the composition law {name}`LinearMap.detLineCompEquiv` for {lean}`f = fst K N V ∘ₗ f.prod g`,
+followed by the identification {name}`LinearMap.detLineFstEquiv` of the determinant line of the
+projection {lean}`fst : N × V → N` with $`\det V` ({forward}`LinearMap.detLineEquivProd_def`). -/
 def detLineEquivProd : f.detLine ≃ₗ[K] (f.prod g).detLine ⊗[K] TauCeti.detLine K V :=
   -- `fst ∘ₗ f.prod g` is `f` by definition: `LinearMap.fst_comp_prod` is proved by `rfl`.
   (f.prod g).detLineCompEquiv (fst K N V) ≪≫ₗ
@@ -166,12 +174,14 @@ section Bijective
 
 variable (f : M →ₗ[K] N) (g : M →ₗ[K] V)
 
-/-- **The determinant line of a bijective augmented map.** When `f.prod g` is bijective, its
-determinant line is `K` (`LinearMap.detLineEquivOfBijective`), and `LinearMap.detLineEquivProd`
-becomes an isomorphism `det f ≃ det V`. In this case `g` maps the kernel of `f` isomorphically
-onto `V` and `f` is onto, so the kernel and cokernel of `f` are finite-dimensional, and the
-isomorphism sends `u₁ ∧ ⋯ ∧ uₙ ⊗ φ` to `g u₁ ∧ ⋯ ∧ g uₙ` up to the value of `φ` on the generator of
-the zero cokernel (`LinearMap.coe_detLineEquivOfBijectiveProd_tmul`). -/
+/-- *The determinant line of a bijective augmented map.* When {lean}`f.prod g` is bijective, its
+determinant line is {lean}`K` ({name}`LinearMap.detLineEquivOfBijective`), and
+{name}`LinearMap.detLineEquivProd` becomes an isomorphism $`\det f \simeq \det V`. In this case
+{lean}`g` maps the kernel of {lean}`f` isomorphically onto {lean}`V` and {lean}`f` is onto, so the
+kernel and cokernel of {lean}`f` are finite-dimensional, and the isomorphism sends
+$`u_1 \land \cdots \land u_n \otimes \varphi` to $`g u_1 \land \cdots \land g u_n` up to the value
+of $`\varphi` on the generator of the zero cokernel
+({forward}`LinearMap.coe_detLineEquivOfBijectiveProd_tmul`). -/
 def detLineEquivOfBijectiveProd [FiniteDimensional K V] (h : Function.Bijective (f.prod g)) :
     f.detLine ≃ₗ[K] TauCeti.detLine K V :=
   have := finite_ker_of_injective_prod h.1
@@ -180,8 +190,9 @@ def detLineEquivOfBijectiveProd [FiniteDimensional K V] (h : Function.Bijective 
     TensorProduct.congr (detLineEquivOfBijective h) (LinearEquiv.refl K _) ≪≫ₗ
     TensorProduct.lid K _
 
-/-- The computation behind `LinearMap.coe_detLineEquivOfBijectiveProd_tmul`, for a bijective map
-`F : M → N × V` and the composite `fst ∘ₗ F`, which for `F = f.prod g` is `f`. -/
+/-- The computation behind {forward}`LinearMap.coe_detLineEquivOfBijectiveProd_tmul`, for a
+bijective map $`F : M \to N \times V` and the composite {lean}`fst K N V ∘ₗ F`, which for
+$`F = \operatorname{prod}(f, g)` is $`f`. -/
 private theorem coe_lid_detLineCompEquiv_fst_tmul (F : M →ₗ[K] N × V) [FiniteDimensional K V]
     [FiniteDimensional K (ker F)] [FiniteDimensional K ((N × V) ⧸ range F)]
     (h : Function.Bijective F) (u : Fin (finrank K (ker (fst K N V ∘ₗ F))) → ker (fst K N V ∘ₗ F))
@@ -248,12 +259,12 @@ private theorem coe_lid_detLineCompEquiv_fst_tmul (F : M →ₗ[K] N × V) [Fini
 
 variable [FiniteDimensional K V]
 
-/-- **The value of `LinearMap.detLineEquivOfBijectiveProd`.** For a family `u` of `dim (ker f)`
-vectors of the kernel of `f`, the exterior product of `u` tensored with `φ` goes to the exterior
-product of `g ∘ u` in `V`, multiplied by the value of `φ` on the empty exterior product `e` of the
-zero cokernel of `f`. In particular, an orientation of `det f` and an orientation of `V` agree
-exactly when, for a basis `u` of `ker f` positive for the first, `g ∘ u` is positive for the
-second. -/
+/-- *The value of {name}`LinearMap.detLineEquivOfBijectiveProd`.* For a family {lean}`u` of
+$`\dim(\ker f)` vectors of the kernel of {lean}`f`, the exterior product of {lean}`u` tensored with
+{lean}`φ` goes to the exterior product of $`g \circ u` in {lean}`V`, multiplied by the value of
+{lean}`φ` on the empty exterior product {lean}`e` of the zero cokernel of {lean}`f`. In particular,
+an orientation of $`\det f` and an orientation of {lean}`V` agree exactly when, for a basis
+{lean}`u` of {lean}`ker f` positive for the first, $`g \circ u` is positive for the second. -/
 theorem coe_detLineEquivOfBijectiveProd_tmul (h : Function.Bijective (f.prod g))
     (u : Fin (finrank K (ker f)) → ker f) (φ : Dual K (TauCeti.detLine K (N ⧸ range f)))
     (e : Fin (finrank K (N ⧸ range f)) → N ⧸ range f) :
@@ -266,11 +277,12 @@ theorem coe_detLineEquivOfBijectiveProd_tmul (h : Function.Bijective (f.prod g))
   -- `((f.prod g) x).2` is `g x`.
   coe_lid_detLineCompEquiv_fst_tmul (f.prod g) h u φ e
 
-/-- **`LinearMap.detLineEquivOfBijectiveProd` on the composition law.** Through the composition law
-for `f = fst ∘ (f.prod g)`, an element `z ⊗ w` of `det (f.prod g) ⊗ det fst` goes to the value of
-`z` under the trivialization of the determinant line of the bijective map `f.prod g`
-(`LinearMap.detLineEquivOfBijective`) times the image of `w` in `det V`
-(`LinearMap.detLineFstEquiv`). -/
+/-- *{name}`LinearMap.detLineEquivOfBijectiveProd` on the composition law.* Through the composition
+law for {lean}`f = fst K N V ∘ₗ f.prod g`, an element $`z \otimes w` of
+$`\det(\operatorname{prod}(f, g)) \otimes \det(\operatorname{fst})` goes to the value of {lean}`z`
+under the trivialization of the determinant line of the bijective map {lean}`f.prod g`
+({name}`LinearMap.detLineEquivOfBijective`) times the image of {lean}`w` in $`\det V`
+({name}`LinearMap.detLineFstEquiv`). -/
 theorem detLineEquivOfBijectiveProd_detLineCompEquiv_symm_tmul (h : Function.Bijective (f.prod g))
     [FiniteDimensional K (ker f)] [FiniteDimensional K (N ⧸ range f)] (z : (f.prod g).detLine)
     (w : (fst K N V).detLine) :
@@ -287,10 +299,11 @@ theorem detLineEquivOfBijectiveProd_detLineCompEquiv_symm_tmul (h : Function.Bij
   rw [LinearEquiv.apply_symm_apply]
   simp only [TensorProduct.congr_tmul, LinearEquiv.refl_apply, TensorProduct.lid_tmul]
 
-/-- **`LinearMap.detLineEquivOfBijectiveProd` through the kernel.** For bijective `f.prod g`, the
-map `f` is onto, so its determinant line is that of its kernel
-(`LinearMap.detLineEquivOfSurjective`), and `g` maps the kernel of `f` isomorphically onto `V`.
-The isomorphism `det f ≃ det V` is the composite of these two identifications. -/
+/-- *{name}`LinearMap.detLineEquivOfBijectiveProd` through the kernel.* For bijective
+{lean}`f.prod g`, the map {lean}`f` is onto, so its determinant line is that of its kernel
+({name}`LinearMap.detLineEquivOfSurjective`), and {lean}`g` maps the kernel of {lean}`f`
+isomorphically onto {lean}`V`. The isomorphism $`\det f \simeq \det V` is the composite of these two
+identifications. -/
 theorem detLineEquivOfBijectiveProd_eq_detLineEquivOfSurjective_trans
     (h : Function.Bijective (f.prod g)) :
     f.detLineEquivOfBijectiveProd g h =
@@ -310,11 +323,12 @@ theorem detLineEquivOfBijectiveProd_eq_detLineEquivOfSurjective_trans
   -- The two families agree by definition: `LinearEquiv.ofBijective_apply` is proved by `rfl`.
   congr 2
 
-/-- **Naturality of `LinearMap.detLineEquivOfBijectiveProd` in the conditions.** If the conditions
-`g'` are the conditions `g` followed by an isomorphism `ψ : V ≃ V'`, the isomorphism
-`det f ≃ det V'` of `g'` is that of `g` followed by the isomorphism `det V ≃ det V'` induced by
-`ψ`. For instance, listing finitely many point conditions in another order permutes the factors of
-`V`, and transports the isomorphism along the permutation. -/
+/-- *Naturality of {name}`LinearMap.detLineEquivOfBijectiveProd` in the conditions.* If the
+conditions {lean}`g'` are the conditions {lean}`g` followed by an isomorphism $`\psi : V \simeq V'`,
+the isomorphism $`\det f \simeq \det V'` of {lean}`g'` is that of {lean}`g` followed by the
+isomorphism $`\det V \simeq \det V'` induced by {lean}`ψ`. For instance, listing finitely many point
+conditions in another order permutes the factors of {lean}`V`, and transports the isomorphism along
+the permutation. -/
 theorem detLineEquivOfBijectiveProd_eq_trans_detLineCongr {V' : Type*} [AddCommGroup V']
     [Module K V'] [FiniteDimensional K V'] {g' : M →ₗ[K] V'} (ψ : V ≃ₗ[K] V')
     (hg : ∀ m, g' m = ψ (g m)) (h : Function.Bijective (f.prod g))
@@ -345,14 +359,15 @@ variable {M' N' : Type*} [AddCommGroup M'] [Module K M'] [AddCommGroup N'] [Modu
 
 variable [FiniteDimensional K V]
 
-/-- **Naturality of `LinearMap.detLineEquivOfBijectiveProd` along kernels and cokernels.** Let
-`e₁` and `e₂` be isomorphisms of the kernels and of the cokernels of `f` and `f'`, with `e₁`
-compatible with the conditions: `g' (e₁ k) = g k` on the kernel of `f`. When the augmented maps are
-bijective, the isomorphism `det f' ≃ det V` of `g'`, after the isomorphism `det f ≃ det f'` induced
-by `e₁` and `e₂` (`LinearMap.detLineCongrKerCoker`), is the isomorphism `det f ≃ det V` of `g`. So
-an orientation of `det f` and its transport to `det f'` are compared with the same orientation of
-`V`. The typical instance is an elliptic operator realized on two Sobolev scales, augmented by the
-evaluation at finitely many points. -/
+/-- *Naturality of {name}`LinearMap.detLineEquivOfBijectiveProd` along kernels and cokernels.* Let
+{lean}`e₁` and {lean}`e₂` be isomorphisms of the kernels and of the cokernels of {lean}`f` and
+{lean}`f'`, with {lean}`e₁` compatible with the conditions: {lean}`∀ k, g' (e₁ k) = g k` on the
+kernel of {lean}`f`. When the augmented maps are bijective, the isomorphism $`\det f' \simeq \det V`
+of {lean}`g'`, after the isomorphism $`\det f \simeq \det f'` induced by {lean}`e₁` and {lean}`e₂`
+({name}`LinearMap.detLineCongrKerCoker`), is the isomorphism $`\det f \simeq \det V` of {lean}`g`.
+So an orientation of $`\det f` and its transport to $`\det f'` are compared with the same
+orientation of {lean}`V`. The typical instance is an elliptic operator realized on two Sobolev
+scales, augmented by the evaluation at finitely many points. -/
 theorem detLineEquivOfBijectiveProd_detLineCongrKerCoker (e₁ : ker f ≃ₗ[K] ker f')
     (e₂ : (N ⧸ range f) ≃ₗ[K] N' ⧸ range f') (hg : ∀ k, g' (e₁ k) = g k)
     (h : Function.Bijective (f.prod g)) (h' : Function.Bijective (f'.prod g')) (x : f.detLine) :

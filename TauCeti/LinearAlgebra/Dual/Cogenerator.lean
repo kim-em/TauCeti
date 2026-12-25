@@ -7,21 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.RingTheory.Finiteness.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of the regular module as a cogenerator
 
-Let `A` be a semiring with a module structure over a commutative semiring `k`.
-If a left `A`-module `M` is finite projective over `k` and the scalar actions form a tower,
-evaluating the action of `A` against the coordinates of a `k`-linear embedding of `M` into a
-finite free `k`-module embeds `M` into a finite power of the dual `D(A_A)` of the right regular
+Let $`A` be a semiring with a module structure over a commutative semiring $`k`.
+If a left $`A`-module $`M` is finite projective over $`k` and the scalar actions form a tower,
+evaluating the action of $`A` against the coordinates of a $`k`-linear embedding of $`M` into a
+finite free $`k`-module embeds $`M` into a finite power of the dual $`D(A_A)` of the right regular
 module. This includes every finite-dimensional module over an algebra over a field.
 
 ## Main results
 
-* `LinearEquiv.exists_injective_linearMap_pi_of_dual`: if a left `A`-module is identified with
-  `D(A_A)`, every left `A`-module that is finite projective over `k` embeds into a finite power
-  of it.
+* {forward}`LinearEquiv.exists_injective_linearMap_pi_of_dual`: if a left $`A`-module is identified
+  with $`D(A_A)`, every left $`A`-module that is finite projective over $`k` embeds into a finite
+  power of it.
 -/
 
 public section
@@ -34,11 +37,11 @@ variable {k : Type w} [CommSemiring k]
 variable {A : Type u} [Semiring A] [Module k A]
 variable {Q : Type*} [AddCommMonoid Q] [Module A Q] [Module k Q]
 
-/-- **The dual of the right regular module cogenerates finite projective semimodules.** Let `Q`
-be a left `A`-module identified with `Module.Dual k A` by a `k`-linear equivalence carrying the
-action of `a` to precomposition with right multiplication by `a`. Every left `A`-module that is
-finite projective over `k`, with compatible scalar actions, embeds `A`-linearly into a finite
-power of `Q`. -/
+/-- *The dual of the right regular module cogenerates finite projective semimodules.* Let {lean}`Q`
+be a left {lean}`A`-module identified with {lean}`Module.Dual k A` by a {lean}`k`-linear equivalence
+carrying the action of $`a` to precomposition with right multiplication by $`a`. Every left
+{lean}`A`-module that is finite projective over {lean}`k`, with compatible scalar actions, embeds
+{lean}`A`-linearly into a finite power of {lean}`Q`. -/
 theorem exists_injective_linearMap_pi_of_dual
     (e : Q ≃ₗ[k] Module.Dual k A)
     (he : ∀ (a : A) (q : Q) (x : A), e (a • q) x = e q (x * a)) (M : Type*) [AddCommMonoid M]

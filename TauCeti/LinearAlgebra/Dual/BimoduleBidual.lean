@@ -10,21 +10,23 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual
 import TauCeti.Algebra.TensorProduct.Module
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Uncurry
 
+set_option doc.verso true
+
 /-!
 # Evaluation in the mixed bimodule bidual
 
 The left dual of a bimodule consists of left-linear functionals. Its left action
 precomposes with the right action on the input, and its right action multiplies values.
-Open the scope `TauCeti.BimoduleLeftDual` to use the left action on the arguments.
+Use {syntax command}`open scoped TauCeti.BimoduleLeftDual` for the left action on the arguments.
 
 Evaluation in the left dual of the right dual is a bimodule equivalence for finite
 projective right modules.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
-by The Tau Ceti contributors, stage 05 (`05-mixed-double-orthogonality.patch`,
-Git tree `7ccad13929f67629b4b46b1d4aab9584addd5a91`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
+by The Tau Ceti contributors, stage 05 (05-mixed-double-orthogonality.patch,
+Git tree 7ccad13929f67629b4b46b1d4aab9584addd5a91).
 -/
 
 public section

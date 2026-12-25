@@ -15,81 +15,92 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.SumElim
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.Submodule.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plücker coordinates
 
-For a family `x : Fin p → ι → R` of `p` vectors with coordinates in a linearly ordered type `ι`,
-its Plücker coordinates are its maximal minors: for each `p`-element subset `s` of `ι`, the
-determinant of the `p × p` matrix whose rows are the vectors `x i` restricted to the coordinates
-in `s`, listed in increasing order. The subsets are indexed by Mathlib's `Set.powersetCard ι p`,
-the index type of the induced basis of the exterior power.
+For a family $`x \colon \operatorname{Fin}(p) \to \iota \to R` of $`p` vectors with coordinates in a
+linearly ordered type $`\iota`, its Plücker coordinates are its maximal minors: for each
+$`p`-element subset $`s` of $`\iota`, the determinant of the $`p \times p` matrix whose rows are the
+vectors $`x(i)` restricted to the coordinates in $`s`, listed in increasing order. The subsets are
+indexed by Mathlib's {forward_lean}`Set.powersetCard ι p`, the index type of the induced basis of
+the exterior power.
 
-The coordinates are those of the exterior product `x 0 ∧ ⋯ ∧ x (p - 1)` in the basis of
-`⋀[R]^p (ι → R)` induced by the standard basis. Consequently a change of the family by a square
-matrix multiplies all coordinates by its determinant, and over an integral domain they vanish
-identically exactly when the family is linearly dependent. Plücker coordinates give the point in
-projective space attached to a subspace of `K^ι`, and heights of subspaces are heights of these
-points.
+The coordinates are those of the exterior product $`x 0 \land \cdots \land x (p - 1)` in the basis
+of $`\textstyle\bigwedge_R^p (\iota \to R)` induced by the standard basis. Consequently a change of
+the family by a square matrix multiplies all coordinates by its determinant, and over an integral
+domain they vanish identically exactly when the family is linearly dependent. Plücker coordinates
+give the point in projective space attached to a subspace of $`K^{\iota}`, and heights of subspaces
+are heights of these points.
 
-The Cauchy–Binet formula expresses the determinant of the `p × p` product of two such families
+The Cauchy–Binet formula expresses the determinant of the $`p \times p` product of two such families
 as the sum of products of their Plücker coordinates. Over a commutative star ring, for instance
-`ℂ`, applying it to a family and its conjugate writes the Hermitian Gram determinant of the
-family as the sum of the squared absolute values of its Plücker coordinates.
+$`\mathbb{C}`, applying it to a family and its conjugate writes the Hermitian Gram determinant of
+the family as the sum of the squared absolute values of its Plücker coordinates.
 
-Over a field, the Plücker coordinates of complementary orthogonal families are complementary
-minors: if `x` and `y` are linearly independent families of `p` and `q` vectors with
-`p + q = #ι`, and every `x i` has dot product zero with every `y j`, then, up to a common nonzero
-factor and signs, the coordinate of `y` at a `q`-element subset `t` is the coordinate of `x` at
-the complement of `t`. This is what makes the height of a subspace equal to the height of its
+Over a field, the Plücker coordinates of complementary orthogonal families are complementary minors:
+if $`x` and $`y` are linearly independent families of $`p` and $`q` vectors with $`p + q = \#\iota`,
+and every $`x(i)` has dot product zero with every $`y(j)`, then, up to a common nonzero factor and
+signs, the coordinate of $`y` at a $`q`-element subset $`t` is the coordinate of $`x` at the
+complement of $`t`. This is what makes the height of a subspace equal to the height of its
 orthogonal complement.
 
 The determinant identities hold over an arbitrary commutative ring. The comparison with linear
 independence holds over an integral domain and the complementary minors over a field, while the
 coprimality theorem for saturated submodules holds over a principal ideal domain with a normalized
-gcd. The empty family has a single Plücker coordinate, equal to `1`, and a family of more than
-`#ι` vectors has none.
+gcd. The empty family has a single Plücker coordinate, equal to $`1`, and a family of more than
+$`\#\iota` vectors has none.
 
 ## Main definitions
 
-* `TauCeti.plucker x`: the Plücker coordinates of a family `x : Fin p → ι → R`.
+* {forward}`TauCeti.plucker` applied to $`x`: the Plücker coordinates of a family
+  $`x \colon \operatorname{Fin}(p) \to \iota \to R`.
 
 ## Main results
 
-* `TauCeti.plucker_eq_repr_ιMulti`: the Plücker coordinates are the coordinates of
-  `exteriorPower.ιMulti R p x` in the exterior-power basis induced by `Pi.basisFun R ι`.
-* `TauCeti.plucker_sum_smul`: replacing the family by its product with a square matrix
+* {forward}`TauCeti.plucker_eq_repr_ιMulti`: the Plücker coordinates are the coordinates of
+  {name}`exteriorPower.ιMulti` applied to $`R`, $`p` and $`x` in the exterior-power basis induced by
+  {name}`Pi.basisFun` applied to $`R` and $`\iota`.
+* {forward}`TauCeti.plucker_sum_smul`: replacing the family by its product with a square matrix
   multiplies the Plücker coordinates by the determinant of that matrix.
-* `TauCeti.det_mul_transpose_eq_sum_plucker_mul`: the Cauchy–Binet formula.
-* `Matrix.det_submatrix_mul_eq_sum`: its form for a minor of a product of matrices.
-* `Matrix.det_mul_transpose_eq_sum_plucker_sq`: its Gram-determinant form for a matrix.
-* `Matrix.det_mul_transpose_nonneg` and `Matrix.det_mul_transpose_pos_iff`: over a commutative
-  ring with a compatible linear order, the Gram determinant of a matrix is nonnegative; over a
-  linearly ordered commutative ring, it is positive exactly when the rows are linearly independent.
-* `TauCeti.det_mul_conjTranspose_eq_sum_plucker_mul_star`: its Hermitian form.
-* `TauCeti.plucker_ne_zero_iff`: over an integral domain, the Plücker coordinates of a family are
-  not all zero exactly when the family is linearly independent.
-* `TauCeti.exists_plucker_eq_mul_plucker_compl_or_eq_neg`: the Plücker coordinates of
+* {forward}`TauCeti.det_mul_transpose_eq_sum_plucker_mul`: the Cauchy–Binet formula.
+* {forward}`Matrix.det_submatrix_mul_eq_sum`: its form for a minor of a product of matrices.
+* {forward}`Matrix.det_mul_transpose_eq_sum_plucker_sq`: its Gram-determinant form for a matrix.
+* {forward}`Matrix.det_mul_transpose_nonneg` and {forward}`Matrix.det_mul_transpose_pos_iff`: over a
+  commutative ring with a compatible linear order, the Gram determinant of a matrix is nonnegative;
+  over a linearly ordered commutative ring, it is positive exactly when the rows are linearly
+  independent.
+* {forward}`TauCeti.det_mul_conjTranspose_eq_sum_plucker_mul_star`: its Hermitian form.
+* {forward}`TauCeti.plucker_ne_zero_iff`: over an integral domain, the Plücker coordinates of a
+  family are not all zero exactly when the family is linearly independent.
+* {forward}`TauCeti.exists_plucker_eq_mul_plucker_compl_or_eq_neg`: the Plücker coordinates of
   complementary orthogonal families are complementary minors, up to a common nonzero factor and
   signs.
-* `TauCeti.gcd_plucker_eq_one`: the Plücker coordinates of a basis of a saturated submodule of
-  `R^ι` over a principal ideal domain are coprime.
+* {forward}`TauCeti.gcd_plucker_eq_one`: the Plücker coordinates of a basis of a saturated submodule
+  of $`R^{\iota}` over a principal ideal domain are coprime.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.8.
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1, (6.13).
 
-The proofs use Mathlib's exterior-power basis `Module.Basis.exteriorPower` and its coordinate
-formula `exteriorPower.ιMultiDual_apply_ιMulti`, by Sophie Morel and Daniel Morrison. The
-statement of `TauCeti.gcd_plucker_eq_one` is adapted from Ralf Stephan's
-`Submodule.gcd_plucker_eq_one` in `ArithmeticHeights/RationalLattice.lean` of
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
-commit `9894a1c4baf805296b249e95575f0e16e8e1afa3` (Apache 2.0); the proof here instead uses a
-projection onto the saturated submodule and the Cauchy–Binet formula, so it works over any
-principal ideal domain with a normalized gcd.
+The proofs use Mathlib's exterior-power basis {name}`Module.Basis.exteriorPower` and its coordinate
+formula {name}`exteriorPower.ιMultiDual_apply_ιMulti`, by Sophie Morel and Daniel Morrison. The
+statement of {forward}`TauCeti.gcd_plucker_eq_one` is adapted from Ralf Stephan's corresponding
+Plücker-coordinate gcd lemma for submodules in
+[ArithmeticHeights/RationalLattice.lean][RationalLattice] of
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
+commit [9894a1c4baf805296b249e95575f0e16e8e1afa3][SubspaceTheorems-9894a1c] (Apache 2.0); the proof
+here instead uses a projection onto the saturated submodule and the Cauchy–Binet formula, so it
+works over any principal ideal domain with a normalized gcd.
+
+[RationalLattice]: https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean
+[SubspaceTheorems-9894a1c]: https://github.com/rwst/Subspace-Theorems/tree/9894a1c4baf805296b249e95575f0e16e8e1afa3
 -/
 
 public section
@@ -102,13 +113,13 @@ namespace TauCeti
 
 variable {R S ι : Type*} [CommRing R] [CommRing S] [LinearOrder ι] {p : ℕ}
 
-/-- The Plücker coordinates of a family `x` of `p` vectors in `ι → R`: at a `p`-element subset `s`
-of `ι`, the `p × p` minor of the matrix with rows `x i` on the columns in `s`, taken in increasing
-order. -/
+/-- The Plücker coordinates of a family {lean}`x` of {lean}`p` vectors in $`\iota \to R`: at a
+{lean}`p`-element subset {lean}`s` of {lean}`ι`, the $`p \times p` minor of the matrix with rows
+$`x(i)` on the columns in {lean}`s`, taken in increasing order. -/
 def plucker (x : Fin p → ι → R) (s : powersetCard ι p) : R :=
   (Matrix.of fun i j ↦ x i (ofFinEmbEquiv.symm s j)).det
 
-/-- The Plücker coordinate at `s` is the minor on the columns in `s`. -/
+/-- The Plücker coordinate at {lean}`s` is the minor on the columns in {lean}`s`. -/
 theorem plucker_apply (x : Fin p → ι → R) (s : powersetCard ι p) :
     plucker x s = (Matrix.of fun i j ↦ x i (ofFinEmbEquiv.symm s j)).det := (rfl)
 
@@ -131,12 +142,14 @@ theorem _root_.Matrix.exists_det_submatrix_eq_sign_mul_plucker (A : Matrix (Fin 
     (plucker_apply A.row s).symm
   exact ⟨σ, by rw [he, Matrix.det_permute', hp]⟩
 
-/-- The empty family has Plücker coordinate `1`. -/
+/-- The empty family has Plücker coordinate $`1`. -/
 @[simp]
 theorem plucker_fin_zero (x : Fin 0 → ι → R) (s : powersetCard ι 0) : plucker x s = 1 :=
   Matrix.det_isEmpty
 
-/-- The Plücker coordinate of a single vector at the singleton `{i}` is its `i`-th coordinate. -/
+/-- The Plücker coordinate of a single vector at the singleton {lean}`({i} : Set ι)` is its
+{lean}`i`-th coordinate.
+-/
 @[simp]
 theorem plucker_ofSingleton (x : Fin 1 → ι → R) (i : ι) : plucker x (ofSingleton i) = x 0 i := by
   simp only [plucker_apply, Matrix.det_fin_one, Matrix.of_apply, ofFinEmbEquiv_symm_ofSingleton]
@@ -154,8 +167,8 @@ theorem _root_.Matrix.plucker_row_map (f : R →+* S) (A : Matrix (Fin p) ι R) 
     plucker (A.map f).row = f ∘ plucker A.row :=
   funext fun s ↦ plucker_map f A.row s
 
-/-- Replacing a family by its product with a square matrix `A` multiplies its Plücker
-coordinates by `det A`. -/
+/-- Replacing a family by its product with a square matrix {lean}`A` multiplies its Plücker
+coordinates by $`\det A`. -/
 theorem plucker_sum_smul (A : Matrix (Fin p) (Fin p) R) (x : Fin p → ι → R)
     (s : powersetCard ι p) :
     plucker (fun i ↦ ∑ k, A i k • x k) s = A.det * plucker x s := by
@@ -230,15 +243,16 @@ theorem _root_.Matrix.plucker_append_sub_mul {q : ℕ} (x : Matrix (Fin p) ι R)
   have h := plucker_sum_smul L (Fin.append x.row y.row) s
   rwa [← hf, hL, hd, one_mul] at h
 
-/-- The Plücker coordinates of `x` are the coordinates of the exterior product of `x` in the basis
-of `⋀[R]^p (ι → R)` induced by the standard basis of `ι → R`. -/
+/-- The Plücker coordinates of {lean}`x` are the coordinates of the exterior product of {lean}`x` in
+the basis of {lean}`⋀[R]^p (ι → R)` induced by the standard basis of $`\iota \to R`. -/
 theorem plucker_eq_repr_ιMulti [Finite ι] (x : Fin p → ι → R) (s : powersetCard ι p) :
     plucker x s = ((Pi.basisFun R ι).exteriorPower p).repr (ιMulti R p x) s := by
   rw [basis_repr_apply, ιMultiDual_apply_ιMulti, plucker_apply]
   simp
 
-/-- The basis vector of `⋀[R]^p (ι → R)` at `s` pairs with the exterior product of `p` linear
-forms to give the minor of their coefficient matrix on the coordinates in `s`. -/
+/-- The basis vector of {lean}`⋀[R]^p (ι → R)` at {lean}`s` pairs with the exterior product of
+{lean}`p` linear forms to give the minor of their coefficient matrix on the coordinates in
+{lean}`s`. -/
 private theorem pairingDual_ιMulti_exteriorPower_basisFun [Fintype ι]
     (y : Fin p → ι → R) (s : powersetCard ι p) :
     pairingDual R (ι → R) p (ιMulti R p fun j ↦ Fintype.linearCombination R (y j))
@@ -250,9 +264,10 @@ private theorem pairingDual_ιMulti_exteriorPower_basisFun [Fintype ι]
   ext i j
   simp [Fintype.linearCombination_apply, Pi.single_apply]
 
-/-- **The Cauchy–Binet formula.** The determinant of the `p × p` matrix of pairwise products
-`∑ₖ x i k * y j k` is the sum over the `p`-element subsets `s` of `ι` of the products of the
-Plücker coordinates of `x` and `y` at `s`. For `p > #ι` both sides vanish. -/
+/-- *The Cauchy–Binet formula.* The determinant of the $`p \times p` matrix of pairwise products
+$`\sum_k x(i, k) \, y(j, k)` is the sum over the {lean}`p`-element subsets $`s` of {lean}`ι` of the
+products of the Plücker coordinates of {lean}`x` and {lean}`y` at $`s`. For $`p > \#\iota` both
+sides vanish. -/
 theorem det_mul_transpose_eq_sum_plucker_mul [Fintype ι] (x y : Fin p → ι → R) :
     (Matrix.of x * (Matrix.of y).transpose).det = ∑ s, plucker x s * plucker y s := by
   classical
@@ -266,10 +281,10 @@ theorem det_mul_transpose_eq_sum_plucker_mul [Fintype ι] (x y : Fin p → ι �
   refine Finset.sum_congr rfl fun s _ ↦ ?_
   rw [map_smul, pairingDual_ιMulti_exteriorPower_basisFun, ← plucker_eq_repr_ιMulti, smul_eq_mul]
 
-/-- **The Cauchy–Binet formula for a minor of a product**: the minor of `A * B` on the rows `row`
-and the columns `col` is the sum, over the `r`-subsets `T` of the middle index type listed in
-increasing order, of the minor of `A` on the rows `row` and the columns `T` times the minor of `B`
-on the rows `T` and the columns `col`. -/
+/-- *The Cauchy–Binet formula for a minor of a product*: the minor of $`A \cdot B` on the rows
+{lean}`row` and the columns {lean}`col` is the sum, over the {lean}`r`-subsets $`T` of the middle
+index type listed in increasing order, of the minor of {lean}`A` on the rows {lean}`row` and the
+columns $`T` times the minor of {lean}`B` on the rows $`T` and the columns {lean}`col`. -/
 theorem _root_.Matrix.det_submatrix_mul_eq_sum {α β : Type*} [Fintype ι] (A : Matrix α ι R)
     (B : Matrix ι β R) {r : ℕ} (row : Fin r → α) (col : Fin r → β) :
     ((A * B).submatrix row col).det = ∑ T : powersetCard ι r,
@@ -287,15 +302,16 @@ theorem _root_.Matrix.det_submatrix_mul_eq_sum {α β : Type*} [Fintype ι] (A :
     ← Matrix.det_transpose (Matrix.of fun j i ↦ y j (ofFinEmbEquiv.symm T i))]
   rfl
 
-/-- **The Cauchy–Binet formula for a Gram determinant.** The determinant of `A Aᵀ` is the sum of
-the squares of the maximal minors of `A`, the Plücker coordinates of its rows. -/
+/-- *The Cauchy–Binet formula for a Gram determinant.* The determinant of $`A A^T` is the sum of
+the squares of the maximal minors of {lean}`A`, the Plücker coordinates of its rows. -/
 theorem _root_.Matrix.det_mul_transpose_eq_sum_plucker_sq [Fintype ι] (A : Matrix (Fin p) ι R) :
     (A * A.transpose).det = ∑ s, plucker A.row s ^ 2 := by
   have hA : Matrix.of A.row = A := by ext; simp only [Matrix.of_apply, Matrix.row_apply]
   simpa [sq, hA] using det_mul_transpose_eq_sum_plucker_mul A.row A.row
 
-/-- Over a commutative ring with a compatible linear order, the Gram determinant `det (A * Aᵀ)` of
-the rows of a matrix is nonnegative: by the Cauchy–Binet formula it is a sum of squares. -/
+/-- Over a commutative ring with a compatible linear order, the Gram determinant
+$`\det (A \cdot A^T)` of the rows of a matrix is nonnegative: by the Cauchy–Binet formula it is a
+sum of squares. -/
 theorem _root_.Matrix.det_mul_transpose_nonneg {R m n : Type*} [CommRing R] [LinearOrder R]
     [IsOrderedRing R] [Fintype m] [DecidableEq m] [Fintype n] (A : Matrix m n R) :
     0 ≤ (A * A.transpose).det := by
@@ -308,17 +324,17 @@ theorem _root_.Matrix.det_mul_transpose_nonneg {R m n : Type*} [CommRing R] [Lin
   rw [h, Matrix.det_submatrix_equiv_self, Matrix.det_mul_transpose_eq_sum_plucker_sq]
   exact Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
 
-/-- Over a linearly ordered commutative ring, the Gram determinant `det (A * Aᵀ)` of the rows of a
-matrix is positive exactly when the rows are linearly independent. -/
+/-- Over a linearly ordered commutative ring, the Gram determinant $`\det (A \cdot A^T)` of the rows
+of a matrix is positive exactly when the rows are linearly independent. -/
 theorem _root_.Matrix.det_mul_transpose_pos_iff {R m n : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [Fintype m] [DecidableEq m] [Fintype n] {A : Matrix m n R} :
     0 < (A * A.transpose).det ↔ LinearIndependent R A.row := by
   rw [← Matrix.det_mul_transpose_ne_zero_iff, (Matrix.det_mul_transpose_nonneg A).lt_iff_ne',
     ne_eq]
 
-/-- **The Cauchy–Binet formula, Hermitian form.** Over a commutative star ring, the determinant
-of the Hermitian Gram matrix `∑ₖ x i k * star (x j k)` of a family is the sum of the products of
-its Plücker coordinates with their conjugates. -/
+/-- *The Cauchy–Binet formula, Hermitian form.* Over a commutative star ring, the determinant of the
+Hermitian Gram matrix $`\sum_k x(i, k) \operatorname{star}(x(j, k))` of a family is the sum of the
+products of its Plücker coordinates with their conjugates. -/
 theorem det_mul_conjTranspose_eq_sum_plucker_mul_star [StarRing R] [Fintype ι]
     (x : Fin p → ι → R) :
     (Matrix.of x * (Matrix.of x).conjTranspose).det = ∑ s, plucker x s * star (plucker x s) := by
@@ -355,8 +371,8 @@ variable {K : Type*} [Field K]
 
 variable [Fintype ι] {q : ℕ}
 
-/-- The Plücker coordinate of `y` at `t` is the determinant of the pairings of `y` with the
-standard basis vectors at the elements of `t`. -/
+/-- The Plücker coordinate of {lean}`y` at {lean}`t` is the determinant of the pairings of {lean}`y`
+with the standard basis vectors at the elements of {lean}`t`. -/
 private theorem plucker_eq_det_mul_transpose_single (y : Fin q → ι → K) (t : powersetCard ι q) :
     plucker y t = (Matrix.of y *
       (Matrix.of fun j ↦ Pi.single (ofFinEmbEquiv.symm t j) (1 : K)).transpose).det := by
@@ -365,9 +381,9 @@ private theorem plucker_eq_det_mul_transpose_single (y : Fin q → ι → K) (t 
   ext i j
   simp [Matrix.mul_apply, Pi.single_apply, Function.swap]
 
-/-- Against any identification `e` of the index types, the determinant of `x` followed by the
-standard basis vectors at the elements of `t` is, up to sign, the Plücker coordinate of `x` at the
-complement of `t`. -/
+/-- Against any identification {lean}`e` of the index types, the determinant of {lean}`x` followed
+by the standard basis vectors at the elements of {lean}`t` is, up to sign, the Plücker coordinate of
+{lean}`x` at the complement of {lean}`t`. -/
 private theorem exists_det_sumElim_single_eq (hm : p + q = Fintype.card ι)
     (e : Fin p ⊕ Fin q ≃ ι) (x : Fin p → ι → K) (t : powersetCard ι q) :
     ∃ ε : ℤˣ, (Matrix.of fun a b ↦
@@ -397,11 +413,12 @@ private theorem exists_det_sumElim_single_eq (hm : p + q = Fintype.card ι)
   refine congrArg (_ * ·) (congrArg Matrix.det (Matrix.ext fun i j ↦ ?_))
   simp [f]
 
-/-- **Complementary minors.** Let `x` and `y` be linearly independent families of `p` and `q`
-vectors in `K^ι`, with `p + q = #ι`, such that every `x i` has dot product zero with every `y j`;
-so `y` is a basis of the orthogonal complement of the span of `x`. Then, up to a common nonzero
-factor `c` and signs, the Plücker coordinate of `y` at a `q`-element subset `t` of `ι` is the
-Plücker coordinate of `x` at the complement of `t`. -/
+/-- *Complementary minors.* Let {lean}`x` and {lean}`y` be linearly independent families of
+{lean}`p` and {lean}`q` vectors in $`K^{\iota}`, with $`p + q = \#\iota`, such that every $`x(i)`
+has dot product zero with every $`y(j)`; so {lean}`y` is a basis of the orthogonal complement of the
+span of {lean}`x`. Then, up to a common nonzero factor $`c` and signs, the Plücker coordinate of
+{lean}`y` at a {lean}`q`-element subset $`t` of {lean}`ι` is the Plücker coordinate of {lean}`x` at
+the complement of $`t`. -/
 theorem exists_plucker_eq_mul_plucker_compl_or_eq_neg (hm : p + q = Fintype.card ι)
     {x : Fin p → ι → K} {y : Fin q → ι → K} (hx : LinearIndependent K x)
     (hy : LinearIndependent K y) (hxy : ∀ i j, x i ⬝ᵥ y j = 0) :
@@ -441,9 +458,10 @@ theorem exists_plucker_eq_mul_plucker_compl_or_eq_neg (hm : p + q = Fintype.card
 
 end Field
 
-/-- **The Plücker coordinates of a saturated basis over a PID are coprime.** Let `N` be a
-saturated submodule of `R^ι`: it contains every `z` of which it contains a nonzero multiple. Then
-the Plücker coordinates of any basis of `N` have normalized greatest common divisor `1`. -/
+/-- *The Plücker coordinates of a saturated basis over a PID are coprime.* Let {lean}`N` be a
+saturated submodule of $`R^{\iota}`: it contains every $`z` of which it contains a nonzero multiple.
+Then the Plücker coordinates of any basis of {lean}`N` have normalized greatest common divisor $`1`.
+-/
 theorem gcd_plucker_eq_one [IsDomain R] [IsPrincipalIdealRing R] [NormalizedGCDMonoid R]
     [Fintype ι] {N : Submodule R (ι → R)}
     (hN : ∀ (c : R) (z : ι → R), c ≠ 0 → c • z ∈ N → z ∈ N) (b : Module.Basis (Fin p) R N) :

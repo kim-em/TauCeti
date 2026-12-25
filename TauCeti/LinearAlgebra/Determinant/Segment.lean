@@ -13,24 +13,28 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Instances.Sign
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the determinant along a segment of isomorphisms
 
-Let `g₀` and `g₁` be linear isomorphisms between finite-dimensional real vector spaces `V` and `W`.
-If every point `(1 - s) • g₀ + s • g₁`, `s ∈ [0, 1]`, of the segment between them is again an
-isomorphism, then `g₀` and `g₁` induce the same orientation transport from `V` to `W`: the
-automorphism `g₀⁻¹ ∘ g₁` of `V` has positive determinant
-(`LinearEquiv.det_trans_symm_pos_of_forall_bijective`). Indeed `s ↦ det (g₀⁻¹ ∘ ((1 - s) • g₀ +
-s • g₁))` is a polynomial in `s`, equal to `1` at `s = 0` and nowhere zero on `[0, 1]`.
+Let $`g_0` and $`g_1` be linear isomorphisms between finite-dimensional real vector spaces $`V` and
+$`W`. If every point $`(1 - s) \cdot g_0 + s \cdot g_1`, $`s \in [0, 1]`, of the segment between
+them is again an isomorphism, then $`g_0` and $`g_1` induce the same orientation transport from $`V`
+to $`W`: the automorphism $`g_0^{-1} \circ g_1` of $`V` has positive determinant
+({forward}`LinearEquiv.det_trans_symm_pos_of_forall_bijective`). Indeed
+$`s \mapsto \det(g_0^{-1} \circ ((1 - s) \cdot g_0 + s \cdot g_1))` is a polynomial in $`s`, equal
+to $`1` at $`s = 0` and nowhere zero on $`[0, 1]`.
 
 This is how a construction depending on a choice from a convex set of admissible choices, such
 as a right inverse of bounded norm, is shown to induce a well-defined orientation.
 
 ## Main results
 
-* `LinearEquiv.det_trans_symm_pos_of_forall_bijective`: if the segment between `g₀` and `g₁`
-  consists of isomorphisms, then `det (g₀⁻¹ ∘ g₁) > 0`.
+* {forward}`LinearEquiv.det_trans_symm_pos_of_forall_bijective`: if the segment between $`g_0` and
+  $`g_1` consists of isomorphisms, then $`\det (g_0^{-1} \circ g_1) > 0`.
 -/
 
 public section
@@ -42,9 +46,10 @@ namespace LinearEquiv
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
   [FiniteDimensional ℝ V]
 
-/-- **Isomorphisms joined by a segment of isomorphisms.** If every point `(1 - s) • g₀ + s • g₁`,
-`s ∈ [0, 1]`, of the segment between two isomorphisms `g₀ g₁ : V ≃ W` of finite-dimensional real
-vector spaces is bijective, then the automorphism `g₀⁻¹ ∘ g₁` of `V` has positive determinant. -/
+/-- *Isomorphisms joined by a segment of isomorphisms.* If every point
+$`(1 - s) \cdot g_0 + s \cdot g_1`, $`s \in [0, 1]`, of the segment between two isomorphisms
+$`g_0 g_1 : V \simeq W` of finite-dimensional real vector spaces is bijective, then the automorphism
+$`g_0^{-1} \circ g_1` of {lean}`V` has positive determinant. -/
 theorem det_trans_symm_pos_of_forall_bijective (g₀ g₁ : V ≃ₗ[ℝ] W)
     (h : ∀ s ∈ Icc (0 : ℝ) 1,
       Function.Bijective ((1 - s) • (g₀ : V →ₗ[ℝ] W) + s • (g₁ : V →ₗ[ℝ] W))) :

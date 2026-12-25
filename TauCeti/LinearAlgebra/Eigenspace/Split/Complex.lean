@@ -9,21 +9,25 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Eigenspace.Split
 import TauCeti.RingTheory.RootsOfUnity.Complex.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizing complex endomorphisms of finite order
 
-For `N ≠ 0`, an endomorphism `f` of a finite-dimensional complex space satisfying `f ^ N = 1` has
-an eigenbasis with eigenvalues `exp(2πi a_j / N)` for natural numbers `a_j < N`. The matrix
+For $`N \ne 0`, an endomorphism $`f` of a finite-dimensional complex space satisfying $`f^N = 1` has
+an eigenbasis with eigenvalues $`\exp(2\pi i a_j / N)` for natural numbers $`a_j < N`. The matrix
 version gives an explicit change of basis. Both are the diagonalization over a field containing a
-primitive `N`-th root of unity (`TauCeti.LinearAlgebra.Eigenspace.Split`), with the `N`-th roots
-of unity written as exponentials.
+primitive $`N`-th root of unity ({module}`TauCeti.LinearAlgebra.Eigenspace.Split`), with the $`N`-th
+roots of unity written as exponentials.
 
 ## Main results
 
-* `Module.End.exists_basis_apply_eq_exp_smul`: the eigenbasis of `f`.
-* `Matrix.exists_inv_mul_mul_eq_diagonal_exp_of_pow_eq_one`: the diagonalization
-  `E⁻¹ * B * E = diagonal (exp(2πi a_j / N))` of a complex matrix `B` with `B ^ N = 1`.
+* {forward}`Module.End.exists_basis_apply_eq_exp_smul`: the eigenbasis of $`f`.
+* {forward}`Matrix.exists_inv_mul_mul_eq_diagonal_exp_of_pow_eq_one`: the diagonalization
+  $`E^{-1} B E = \operatorname{diagonal}(\exp(2\pi i a_j / N))` of a complex matrix $`B` with
+  $`B^N = 1`.
 -/
 
 public section
@@ -35,9 +39,9 @@ namespace Module.End
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
-/-- **Endomorphisms of finite order are diagonal with root-of-unity eigenvalues**: if
-`f ^ N = 1` with `N ≠ 0`, some basis diagonalizes `f` with eigenvalues `exp(2πi a_j / N)`, where
-`a_j < N` are natural numbers. -/
+/-- *Endomorphisms of finite order are diagonal with root-of-unity eigenvalues*: if $`f^N = 1` with
+$`N \ne 0`, some basis diagonalizes {lean}`f` with eigenvalues $`\exp(2\pi i a_j / N)`, where
+$`a_j < N` are natural numbers. -/
 theorem exists_basis_apply_eq_exp_smul {f : End ℂ V} {N : ℕ} (hN : N ≠ 0) (hf : f ^ N = 1) :
     ∃ (b : Basis (Fin (finrank ℂ V)) ℂ V) (a : Fin (finrank ℂ V) → ℕ), (∀ j, a j < N) ∧
       ∀ j, f (b j) = exp (2 * π * I * (a j / N)) • b j := by
@@ -51,9 +55,9 @@ end Module.End
 
 namespace Matrix
 
-/-- **Diagonalization by roots of unity.** A complex matrix `B` with `B ^ N = 1` for some `N ≥ 1`
-has an invertible eigenbasis matrix `E` with `E⁻¹ B E = diag(exp(2πi a_j / N))`, for natural
-numbers `a_j < N`. -/
+/-- *Diagonalization by roots of unity.* A complex matrix {lean}`B` with $`B^N = 1` for some
+$`N \ge 1` has an invertible eigenbasis matrix $`E` with
+$`E^{-1} B E = \operatorname{diag}(\exp(2\pi i a_j / N))`, for natural numbers $`a_j < N`. -/
 theorem exists_inv_mul_mul_eq_diagonal_exp_of_pow_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     {B : Matrix ι ι ℂ} {N : ℕ} (hN : N ≠ 0) (hB : B ^ N = 1) :
     ∃ (E : GL ι ℂ) (a : ι → ℕ), (∀ j, a j < N) ∧

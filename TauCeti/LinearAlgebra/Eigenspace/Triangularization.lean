@@ -13,50 +13,55 @@ import TauCeti.Data.Fintype.Fiber
 import TauCeti.LinearAlgebra.Basis.Triangular
 import TauCeti.LinearAlgebra.Charpoly.Eigenline
 import TauCeti.LinearAlgebra.Charpoly.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur triangularization
 
-Let `T` be an endomorphism of a finite-dimensional vector space `E` over a field `K`. A family
-`v : Fin k → E` *triangularizes* `T` with diagonal `α : Fin k → K` when `T (v j) - α j • v j` lies
-in the span of the earlier vectors `v i`, `i < j`, for every `j`. For a basis `b` this is the
-hypothesis `T (b j) - α j • b j ∈ b.flag j.castSucc` of
-`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag` and
-`Module.Basis.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag`: the matrix of `T` in `b` is
-upper triangular with diagonal `α`.
+Let $`T` be an endomorphism of a finite-dimensional vector space $`E` over a field $`K`. A family
+{forward_lean}`v : Fin k → E` _triangularizes_ $`T` with diagonal {forward_lean}`α : Fin k → K` when
+$`T(v(j)) - \alpha(j) \cdot v(j)` lies in the span of the earlier vectors $`v(i)`, $`i < j`, for
+every $`j`. For a basis $`b` this is the hypothesis
+$`T(b(j)) - \alpha(j) \cdot b(j) \in b.\operatorname{flag}(\operatorname{castSucc}(j))` of
+{name}`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag` and
+{name}`Module.Basis.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag`: the matrix of $`T` in $`b`
+is upper triangular with diagonal $`\alpha`.
 
-Every tuple of roots of the characteristic polynomial of `T`, counted with multiplicity and taken
-in any order, is the diagonal of a linearly independent family triangularizing `T`. Its span is an
-invariant subspace on which `T` has exactly these eigenvalues. This is Schur's triangularization
-theorem, in its invariant-subspace form. Nothing is assumed of `K`: the roots are given, and the
-characteristic polynomial of `T` need not split.
+Every tuple of roots of the characteristic polynomial of $`T`, counted with multiplicity and taken
+in any order, is the diagonal of a linearly independent family triangularizing $`T`. Its span is an
+invariant subspace on which $`T` has exactly these eigenvalues. This is Schur's triangularization
+theorem, in its invariant-subspace form. Nothing is assumed of $`K`: the roots are given, and the
+characteristic polynomial of $`T` need not split.
 
 ## Main results
 
-* `LinearMap.exists_linearIndependent_apply_sub_smul_mem_span`: every tuple `α : Fin k → K` with
-  `Multiset.map α univ.val ≤ T.charpoly.roots` is the diagonal of a linearly independent family
-  triangularizing `T`.
-* `LinearMap.exists_basis_apply_sub_smul_mem_flag`: if moreover `k = finrank K E`, the family is
-  a basis. Over `ℂ`, every enumeration of the eigenvalues of `T` is thus the diagonal of an upper
-  triangular matrix of `T`.
-* `LinearMap.exists_basis_toMatrix_isUpperTriangular`: **Schur triangularization, matrix form.**
-  If the characteristic polynomial of `T` splits, `T` has an upper triangular matrix whose
+* {forward}`LinearMap.exists_linearIndependent_apply_sub_smul_mem_span`: every tuple
+  {forward_lean}`α : Fin k → K` with
+  $`\operatorname{Multiset.map}(\alpha, \mathrm{univ}) \le \operatorname{roots}(\operatorname{charpoly}(T))`
+  is the diagonal of a linearly independent family triangularizing $`T`.
+* {forward}`LinearMap.exists_basis_apply_sub_smul_mem_flag`: if moreover
+  $`k = \operatorname{finrank}(K, E)`, the family is a basis. Over $`\mathbb{C}`, every enumeration
+  of the eigenvalues of $`T` is thus the diagonal of an upper triangular matrix of $`T`.
+* {forward}`LinearMap.exists_basis_toMatrix_isUpperTriangular`: *Schur triangularization, matrix
+  form.* If the characteristic polynomial of $`T` splits, $`T` has an upper triangular matrix whose
   diagonal entries are its roots, counted with multiplicity.
-* `LinearMap.exists_invariant_finrank_eq_roots_charpoly_restrict`: **Schur triangularization,
-  invariant form.** Every sub-multiset `s` of the roots of `T.charpoly` is the multiset of roots
-  of the characteristic polynomial of the restriction of `T` to an invariant subspace of dimension
-  `card s`.
+* {forward}`LinearMap.exists_invariant_finrank_eq_roots_charpoly_restrict`: *Schur
+  triangularization, invariant form.* Every sub-multiset $`s` of the roots of
+  $`\operatorname{charpoly}(T)` is the multiset of roots of the characteristic polynomial of the
+  restriction of $`T` to an invariant subspace of dimension $`\operatorname{card} s`.
 
 ## Implementation notes
 
-The family is built by induction on its length. An eigenvector `y` for the first entry of `α`
+The family is built by induction on its length. An eigenvector $`y` for the first entry of $`\alpha`
 comes first, and the remaining vectors are lifts of a family triangularizing the endomorphism
-induced on `E ⧸ K ∙ y`, whose characteristic polynomial is that of `T` divided by `X - C (α 0)`
-(`LinearMap.charpoly_eq_X_sub_C_mul_charpoly_mapQ`).
+induced on $`E / K \cdot y`, whose characteristic polynomial is that of $`T` divided by
+$`X - C (\alpha 0)` ({name}`LinearMap.charpoly_eq_X_sub_C_mul_charpoly_mapQ`).
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, Cambridge University Press (1985),
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, Cambridge University Press (1985),
   Theorem 2.3.1, p. 79.
 -/
 
@@ -70,10 +75,10 @@ section Field
 
 variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E] [FiniteDimensional K E]
 
-/-- **Schur triangularization of a family.** If the entries of `α : Fin k → K` are roots of the
-characteristic polynomial of `T`, with multiplicity, there is a linearly independent family
-`v : Fin k → E` such that `T (v j) - α j • v j` lies in the span of the `v i` with `i < j` for
-every `j`. -/
+/-- *Schur triangularization of a family.* If the entries of {lean}`α : Fin k → K` are roots of the
+characteristic polynomial of {lean}`T`, with multiplicity, there is a linearly independent family
+{forward_lean}`v : Fin k → E` such that $`T(v(j)) - \alpha(j) \cdot v(j)` lies in the span of the
+$`v(i)` with $`i < j` for every $`j`. -/
 theorem exists_linearIndependent_apply_sub_smul_mem_span (T : E →ₗ[K] E) {k : ℕ} {α : Fin k → K}
     (hα : Multiset.map α Finset.univ.val ≤ T.charpoly.roots) :
     ∃ v : Fin k → E, LinearIndependent K v ∧
@@ -125,12 +130,13 @@ theorem exists_linearIndependent_apply_sub_smul_mem_span (T : E →ₗ[K] E) {k 
             exact ⟨i.succ, Fin.succ_lt_succ_iff.2 hi, Fin.cons_succ _ _ _⟩
         exact hle h1
 
-/-- **Schur triangularization.** If `finrank K E = n` and the entries of `α : Fin n → K` are
-roots of the characteristic polynomial of `T`, with multiplicity, there is a basis `b` of `E`
-such that `T (b j) - α j • b j` lies in the span `b.flag j.castSucc` of the `b i` with `i < j`
-for every `j`. The matrix of `T` in `b` is then upper triangular with diagonal `α`
-(`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag`,
-`Module.Basis.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag`). -/
+/-- *Schur triangularization.* If {lean}`finrank K E = n` and the entries of {lean}`α : Fin n → K`
+are roots of the characteristic polynomial of {lean}`T`, with multiplicity, there is a basis $`b` of
+{lean}`E` such that $`T(b(j)) - \alpha(j) \cdot b(j)` lies in the span
+$`\operatorname{flag}(b, \operatorname{castSucc}(j))` of the $`b(i)` with $`i < j` for every $`j`.
+The matrix of {lean}`T` in $`b` is then upper triangular with diagonal {lean}`α`
+({name}`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag`,
+{name}`Module.Basis.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag`). -/
 theorem exists_basis_apply_sub_smul_mem_flag (T : E →ₗ[K] E) {n : ℕ} (hn : finrank K E = n)
     {α : Fin n → K} (hα : Multiset.map α Finset.univ.val ≤ T.charpoly.roots) :
     ∃ b : Basis (Fin n) K E, ∀ j, T (b j) - α j • b j ∈ b.flag j.castSucc := by
@@ -140,9 +146,9 @@ theorem exists_basis_apply_sub_smul_mem_flag (T : E →ₗ[K] E) {n : ℕ} (hn :
     Fin.castSucc_lt_castSucc_iff]
   exact hvT j
 
-/-- **Schur triangularization, matrix form.** If the characteristic polynomial of `T` splits, the
-matrix of `T` in some basis is upper triangular, and its diagonal entries are the roots of the
-characteristic polynomial, counted with multiplicity. -/
+/-- *Schur triangularization, matrix form.* If the characteristic polynomial of {lean}`T` splits,
+the matrix of {lean}`T` in some basis is upper triangular, and its diagonal entries are the roots of
+the characteristic polynomial, counted with multiplicity. -/
 theorem exists_basis_toMatrix_isUpperTriangular (T : E →ₗ[K] E) (hT : T.charpoly.Splits) :
     ∃ b : Basis (Fin (finrank K E)) K E, (toMatrix b b T).IsUpperTriangular ∧
       Multiset.map (fun j ↦ toMatrix b b T j j) Finset.univ.val = T.charpoly.roots := by
@@ -152,9 +158,9 @@ theorem exists_basis_toMatrix_isUpperTriangular (T : E →ₗ[K] E) (hT : T.char
   refine ⟨b, b.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag hb, ?_⟩
   simpa only [b.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag hb] using hα
 
-/-- **Schur triangularization, invariant form.** Every sub-multiset `s` of the roots of the
-characteristic polynomial of `T` is the multiset of roots of the characteristic polynomial of the
-restriction of `T` to some invariant subspace of dimension `card s`. -/
+/-- *Schur triangularization, invariant form.* Every sub-multiset {lean}`s` of the roots of the
+characteristic polynomial of {lean}`T` is the multiset of roots of the characteristic polynomial of
+the restriction of {lean}`T` to some invariant subspace of dimension $`\operatorname{card} s`. -/
 theorem exists_invariant_finrank_eq_roots_charpoly_restrict (T : E →ₗ[K] E) {s : Multiset K}
     (hs : s ≤ T.charpoly.roots) :
     ∃ (V : Submodule K E) (hV : ∀ x ∈ V, T x ∈ V),

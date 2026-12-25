@@ -18,13 +18,16 @@ set_option doc.verso true
 # Recognising a complex vector space as a complexification
 
 Let $`V` be a complex vector space that is also a real vector space, the two structures being
-compatible (`IsScalarTower ℝ ℂ V`), and let `f : W →ₗ[ℝ] V` be a real-linear map. This file
+compatible (an {name}`IsScalarTower` instance for $`\mathbb{R}`, $`\mathbb{C}` and $`V`), and let
+$`f \colon W \to V` be a real-linear map. This file
 characterises when $`f` exhibits $`V` as the complexification $`\mathbb{C} \otimes_{\mathbb{R}} W`
-of $`W`, in the sense of Mathlib's `IsBaseChange ℂ f`: exactly when every vector of $`V` is
-*uniquely* of the form $`f x + I \cdot f y` ({forward}`LinearMap.isBaseChange_complex_iff`). The two
-halves of this criterion are separately the description of the image and the injectivity of the
-induced map `f.liftBaseChange ℂ : ℂ ⊗[ℝ] W →ₗ[ℂ] V`. Both rest on the splitting of every element of
-$`\mathbb{C} \otimes_{\mathbb{R}} W` as `1 ⊗ₜ x + I ⊗ₜ y`
+of $`W`, in the sense of Mathlib's {name}`IsBaseChange` over ℂ for $`f`: exactly when every vector
+of $`V` is *uniquely* of the form $`f x + I \cdot f y`
+({forward}`LinearMap.isBaseChange_complex_iff`). The two halves of this criterion are separately the
+description of the image and the injectivity of the induced complex-linear
+map $`\mathbb{C} \otimes_{\mathbb{R}} W \to V` ({name}`LinearMap.liftBaseChange`). Both rest on the
+splitting of every element of
+$`\mathbb{C} \otimes_{\mathbb{R}} W` as $`1 \otimes x + I \otimes y`
 ({name}`TauCeti.exists_one_tmul_add_I_tmul`).
 
 The real structure on $`V` is an independent instance rather than the one Mathlib derives from the
@@ -36,13 +39,14 @@ fixes exactly the values of an injective map $`f`, then $`f` is a complexificati
 ({forward}`LinearMap.isBaseChange_complex_of_conj`): injectivity is
 {name}`LinearMap.liftBaseChange_complex_injective_of_conj`, and the real points of $`K` span $`V`
 over $`\mathbb{C}` ({name}`TauCeti.span_realPoints_eq_top`). In a complex star module the
-skew-adjoint vectors `v⋆ = -v` are the vectors fixed by `v ↦ -v⋆`, so a real-linear isomorphism onto
-them exhibits $`V` as their complexification
+skew-adjoint vectors $`v^\star = -v` are the vectors fixed by $`v \mapsto -v^\star`, so a
+real-linear isomorphism onto them exhibits $`V` as their complexification
 ({forward}`LinearMap.isBaseChange_complex_of_star_eq_neg`), and likewise for the skew-adjoint
 vectors of a star-closed complex subspace
 ({forward}`LinearMap.isBaseChange_complex_codRestrict_of_star_eq_neg`). The leading examples are the
-Lie algebras $`\mathfrak{u}(n)` and `𝔰𝔲(n)` of skew-Hermitian matrices inside `𝔤𝔩(n, ℂ)` and of
-trace-free skew-Hermitian matrices inside `𝔰𝔩(n, ℂ)`.
+Lie algebras $`\mathfrak{u}(n)` and $`\mathfrak{su}(n)` of skew-Hermitian matrices inside
+$`\mathfrak{gl}(n, \mathbb{C})` and of trace-free skew-Hermitian matrices inside
+$`\mathfrak{sl}(n, \mathbb{C})`.
 
 ## Main results
 
@@ -88,7 +92,7 @@ theorem liftBaseChange_complex_apply (u : ℂ ⊗[ℝ] W) :
   simp only [map_add, LinearMap.liftBaseChange_tmul, one_smul]
 
 /-- The image of the complexified map $`\mathbb{C} \otimes_{\mathbb{R}} W \to V`,
-`c ⊗ₜ w ↦ c • f w`, consists of the vectors $`f x + I \cdot f y`. -/
+$`c \otimes w \mapsto c \cdot f(w)`, consists of the vectors $`f x + I \cdot f y`. -/
 theorem mem_range_liftBaseChange_complex_iff {v : V} :
     v ∈ range (f.liftBaseChange ℂ) ↔ ∃ x y : W, f x + I • f y = v := by
   constructor
@@ -154,8 +158,8 @@ variable [StarAddMonoid V] [StarModule ℂ V]
 
 /-- *The skew-adjoint vectors of a complex star module are a real form of it.* A real-linear map
 that is injective and maps onto the skew-adjoint vectors exhibits {lean}`V` as the complexification
-of its source: the skew-adjoint vectors are the vectors fixed by the conjugation `v ↦ -v⋆`
-({name}`LinearMap.isBaseChange_complex_of_conj`). -/
+of its source: the skew-adjoint vectors are the vectors fixed by the conjugation
+$`v \mapsto -v^\star` ({name}`LinearMap.isBaseChange_complex_of_conj`). -/
 theorem isBaseChange_complex_of_star_eq_neg (hf : Function.Injective f)
     (hskew : ∀ x, star (f x) = -f x) (hsurj : ∀ v : V, star v = -v → ∃ x, f x = v) :
     IsBaseChange ℂ f :=
@@ -166,8 +170,8 @@ theorem isBaseChange_complex_of_star_eq_neg (hf : Function.Injective f)
 /-- *The skew-adjoint vectors of a star-closed subspace are a real form of it.* Let {lean}`P` be a
 complex subspace of a complex star module closed under the star. A real-linear map into {lean}`P`
 that is injective and maps onto the skew-adjoint vectors of {lean}`P` exhibits {lean}`P` as the
-complexification of its source. The leading example is the Lie algebra `𝔰𝔲(n)` of trace-free
-skew-Hermitian matrices inside `𝔰𝔩(n, ℂ)`. -/
+complexification of its source. The leading example is the Lie algebra $`\mathfrak{su}(n)` of
+trace-free skew-Hermitian matrices inside $`\mathfrak{sl}(n, \mathbb{C})`. -/
 theorem isBaseChange_complex_codRestrict_of_star_eq_neg {P : Submodule ℂ V}
     (hP : ∀ v ∈ P, star v ∈ P) (hfP : ∀ x, f x ∈ P) (hf : Function.Injective f)
     (hskew : ∀ x, star (f x) = -f x) (hsurj : ∀ v ∈ P, star v = -v → ∃ x, f x = v) :

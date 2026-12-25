@@ -9,54 +9,67 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import TauCeti.LinearAlgebra.Finsupp.SignReversal
 public import TauCeti.LinearAlgebra.TensorProduct.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with spaces of finitely supported functions
 
-Supplements to Mathlib's `TensorProduct.finsuppScalarLeft`, which identifies `(ι →₀ R) ⊗[R] N`
-with `ι →₀ N` by taking coefficients against the standard basis, and to `finsuppTensorFinsupp'`,
-which identifies `(α →₀ R) ⊗[R] (β →₀ R)` with `α × β →₀ R`.
+Supplements to Mathlib's {name}`TensorProduct.finsuppScalarLeft`, which identifies
+$`(\iota \to_0 R) \otimes_R N` with $`\iota \to_0 N` by taking coefficients against the standard
+basis, and to {name}`finsuppTensorFinsupp'`, which identifies
+$`(\alpha \to_0 R) \otimes_R (\beta \to_0 R)` with $`\alpha \times \beta \to_0 R`.
 
 ## Main results
 
-* `TensorProduct.finsuppScalarLeft_lTensor_apply`: taking coefficients is natural in `N`.
-* `TensorProduct.sum_single_tmul_finsuppScalarLeft`: an element is the sum of its coefficients
-  against the basis vectors.
-* `finsuppTensorFinsupp'_mapDomain`: the identification of the tensor product of two spaces of
-  finitely supported functions with functions on the product of the index types is natural in the
-  index types; `finsuppTensorFinsupp'_map_domLCongr_apply` reads the coefficients after
+* {forward}`TensorProduct.finsuppScalarLeft_lTensor_apply`: taking coefficients is natural in $`N`.
+* {forward}`TensorProduct.sum_single_tmul_finsuppScalarLeft`: an element is the sum of its
+  coefficients against the basis vectors.
+* {forward}`finsuppTensorFinsupp'_mapDomain`: the identification of the tensor product of two spaces
+  of finitely supported functions with functions on the product of the index types is natural in the
+  index types; {forward}`finsuppTensorFinsupp'_map_domLCongr_apply` reads the coefficients after
   reindexing both factors along equivalences.
-* `finsuppTensorFinsupp'_comm_apply`: exchanging the factors exchanges the coordinates.
-* `finsuppTensorFinsupp'_rTensor_apply`, `finsuppTensorFinsupp'_lTensor_apply`: the coefficients
-  of `(φ ⊗ 1) t` and `(1 ⊗ ψ) t` are those of `t` multiplied by the matrix of `φ` or `ψ`.
-* `finsuppTensorFinsupp'_lid_rTensor_apply`, `finsuppTensorFinsupp'_rid_lTensor_apply`: the
-  coefficients of `(g ⊗ 1) t` and `(1 ⊗ g) t` for a linear form `g`, read in `β →₀ R` and in
-  `α →₀ R`.
-* `finsuppTensorFinsupp'_map_signReversal_apply`: the coefficients of the tensor product of two
-  sign reversals.
-* `finsuppTensorFinsupp'_map_signEquiv_apply`: the coefficients of `(ε ⊗ ψ) t` for a sign change
-  `ε` are those of `(1 ⊗ ψ) t` multiplied by the signs.
-* `LinearMap.mul'_map_lapply_lapply`, `LinearMap.mul'_map_apply_eq_sum`: the product of two linear
-  forms evaluated on `(α →₀ R) ⊗ (β →₀ R)` reads the coefficients, weighted by the values of the
-  forms on the basis.
-* `LinearMap.cupProduct_apply_eq_sum`: the value in coordinates of the cup product
-  `a ∪ b = (a ⊗ b) ∘ Δ` of linear forms along a map `Δ` into `(α →₀ R) ⊗ (β →₀ R)`.
-* `LinearMap.cupProduct_comp_eq_iff_comp_eq_rTensor_add_map_comp`: the cup products along a map
-  `Δ` into `(α →₀ R) ⊗ (β →₀ R)` satisfy the Leibniz rule for `d₀`, `d₁` and `d₂`, twisted by `ε`
-  on the first factor, exactly when `Δ ∘ d₀ = (d₁ ⊗ 1 + ε ⊗ d₂) ∘ Δ`;
-  `LinearMap.cupProduct_comp_eq_iff_comp_eq_rTensor_add_lTensor_comp` is the untwisted case
-  `ε = 1`.
-* `domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_map` and
-  `domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_lTensor`: an endomorphism of
-  `ι →₀ R`, for `ι ≃ α × β`, whose matrix coefficients split as those of `dA ⊗ 1 + εA ⊗ dB`
-  corresponds to `dA ⊗ 1 + εA ⊗ dB` on `(α →₀ R) ⊗ (β →₀ R)`; with `εA = 1`, to
-  `dA ⊗ 1 + 1 ⊗ dB`.
-* `domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_map`: a map from `ι →₀ R` to `ι' →₀ R`,
-  for `ι ≃ α × β` and `ι' ≃ α' × β'`, whose matrix coefficients split as those of `dA ⊗ dB`
-  corresponds to `dA ⊗ dB`.
-* `LinearMap.lTensor_mapRange_injective`: `N ⊗ (ι →₀ P) → N ⊗ (ι →₀ Q)` is injective when
-  `N ⊗ P → N ⊗ Q` is, since `TensorProduct.finsuppRight` identifies it with `f.lTensor N`
-  (that is, `1 ⊗ f`) coordinatewise.
+* {forward}`finsuppTensorFinsupp'_comm_apply`: exchanging the factors exchanges the coordinates.
+* {forward}`finsuppTensorFinsupp'_rTensor_apply`, {forward}`finsuppTensorFinsupp'_lTensor_apply`:
+  the coefficients of $`(\varphi \otimes 1) t` and $`(1 \otimes \psi) t` are those of $`t`
+  multiplied by the matrix of $`\varphi` or $`\psi`.
+* {forward}`finsuppTensorFinsupp'_lid_rTensor_apply`,
+  {forward}`finsuppTensorFinsupp'_rid_lTensor_apply`: the coefficients of $`(g \otimes 1) t` and
+  $`(1 \otimes g) t` for a linear form $`g`, read in $`\beta \to_0 R` and in $`\alpha \to_0 R`.
+* {forward}`finsuppTensorFinsupp'_map_signReversal_apply`: the coefficients of the tensor product of
+  two sign reversals.
+* {forward}`finsuppTensorFinsupp'_map_signEquiv_apply`: the coefficients of
+  $`(\varepsilon \otimes \psi) t` for a sign change $`\varepsilon` are those of
+  $`(1 \otimes \psi) t` multiplied by the signs.
+* {forward}`LinearMap.mul'_map_lapply_lapply`, {forward}`LinearMap.mul'_map_apply_eq_sum`: the
+  product of two linear forms evaluated on $`(\alpha \to_0 R) \otimes (\beta \to_0 R)` reads the
+  coefficients, weighted by the values of the forms on the basis.
+* {forward}`LinearMap.cupProduct_apply_eq_sum`: the value in coordinates of the cup product
+  $`a \cup b = (a \otimes b) \circ \Delta` of linear forms along a map $`\Delta` into
+  $`(\alpha \to_0 R) \otimes (\beta \to_0 R)`.
+* {forward}`LinearMap.cupProduct_comp_eq_iff_comp_eq_rTensor_add_map_comp`: the cup products along a
+  map $`\Delta` into $`(\alpha \to_0 R) \otimes (\beta \to_0 R)` satisfy the Leibniz rule for
+  $`d_0`, $`d_1` and $`d_2`, twisted by $`\varepsilon` on the first factor, exactly when
+  $`\Delta \circ d_0 = (d_1 \otimes 1 + \varepsilon \otimes d_2) \circ \Delta`;
+  {forward}`LinearMap.cupProduct_comp_eq_iff_comp_eq_rTensor_add_lTensor_comp` is the untwisted case
+  $`\varepsilon = 1`.
+* {forward}`domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_map` and
+  {forward}`domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_lTensor`: an endomorphism
+  of $`\iota \to_0 R`, for $`\iota \simeq \alpha \times \beta`, whose matrix coefficients split as
+  those of $`\operatorname{dA} \otimes 1 + \varepsilon_A \otimes \operatorname{dB}` corresponds to
+  $`\operatorname{dA} \otimes 1 + \varepsilon_A \otimes \operatorname{dB}` on
+  $`(\alpha \to_0 R) \otimes (\beta \to_0 R)`; with $`\varepsilon_A = 1`, to
+  $`\operatorname{dA} \otimes 1 + 1 \otimes \operatorname{dB}`.
+* {forward}`domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_map`: a map from $`\iota \to_0 R` to
+  $`\iota' \to_0 R`, for $`\iota \simeq \alpha \times \beta` and
+  $`\iota' \simeq \alpha' \times \beta'`, whose matrix coefficients split as those of
+  $`\operatorname{dA} \otimes \operatorname{dB}` corresponds to
+  $`\operatorname{dA} \otimes \operatorname{dB}`.
+* {forward}`LinearMap.lTensor_mapRange_injective`:
+  $`N \otimes (\iota \to_0 P) \to N \otimes (\iota \to_0 Q)` is injective when
+  $`N \otimes P \to N \otimes Q` is, since {name}`TensorProduct.finsuppRight` identifies it with
+  {name}`LinearMap.lTensor` applied to $`f` and $`N` (that is, $`1 \otimes f`) coordinatewise.
 -/
 
 public section
@@ -66,14 +79,15 @@ namespace TensorProduct
 variable {R : Type*} [CommSemiring R] {ι : Type*} [DecidableEq ι] {N N' : Type*}
   [AddCommMonoid N] [Module R N] [AddCommMonoid N'] [Module R N']
 
-/-- The coefficients of `(1 ⊗ g) t` in `(ι →₀ R) ⊗ N'` are the images under `g` of the
-coefficients of `t`. -/
+/-- The coefficients of $`(1 \otimes g) t` in {lean}`(ι →₀ R) ⊗[R] N'` are the images under
+{lean}`g` of the coefficients of {lean}`t`. -/
 @[simp]
 lemma finsuppScalarLeft_lTensor_apply (g : N →ₗ[R] N') (t : (ι →₀ R) ⊗[R] N) (i : ι) :
     finsuppScalarLeft R N' ι (g.lTensor _ t) i = g (finsuppScalarLeft R N ι t i) := by
   induction t <;> simp_all
 
-/-- An element of `(ι →₀ R) ⊗ N` is the sum of its coefficients against the basis vectors. -/
+/-- An element of {lean}`(ι →₀ R) ⊗[R] N` is the sum of its coefficients against the basis vectors.
+-/
 lemma sum_single_tmul_finsuppScalarLeft (t : (ι →₀ R) ⊗[R] N) :
     ∑ i ∈ (finsuppScalarLeft R N ι t).support,
       Finsupp.single i (1 : R) ⊗ₜ finsuppScalarLeft R N ι t i = t := by
@@ -88,8 +102,8 @@ open scoped TensorProduct
 
 variable {R : Type*} [CommSemiring R] {α β α' β' : Type*}
 
-/-- The identification `(α →₀ R) ⊗ (β →₀ R) ≃ (α × β →₀ R)` is natural in the index types: the
-tensor product of two pushforwards is the pushforward along the product map. -/
+/-- The identification {lean}`(α →₀ R) ⊗[R] (β →₀ R) ≃ (α × β →₀ R)` is natural in the index types:
+the tensor product of two pushforwards is the pushforward along the product map. -/
 theorem finsuppTensorFinsupp'_mapDomain (g₁ : α → α') (g₂ : β → β') (c : α →₀ R) (d : β →₀ R) :
     finsuppTensorFinsupp' R α' β' (Finsupp.mapDomain g₁ c ⊗ₜ[R] Finsupp.mapDomain g₂ d) =
       Finsupp.mapDomain (Prod.map g₁ g₂) (finsuppTensorFinsupp' R α β (c ⊗ₜ[R] d)) := by
@@ -100,9 +114,9 @@ theorem finsuppTensorFinsupp'_mapDomain (g₁ : α → α') (g₂ : β → β') 
     ext; simp [Finsupp.mapDomain_single]
   exact congr($h (c ⊗ₜ d))
 
-/-- **Reindexing both factors.** The coefficient of `(a, b)` in the image of `t` under the tensor
-product of the reindexings `Finsupp.domLCongr` along `e₁ : α ≃ α'` and `e₂ : β ≃ β'` is the
-coefficient of `(e₁⁻¹ a, e₂⁻¹ b)` in `t`. -/
+/-- *Reindexing both factors.* The coefficient of $`(a, b)` in the image of {lean}`t` under the
+tensor product of the reindexings {name}`Finsupp.domLCongr` along $`e_1 : \alpha \simeq \alpha'` and
+$`e_2 : \beta \simeq \beta'` is the coefficient of $`(e_1^{-1} a, e_2^{-1} b)` in {lean}`t`. -/
 @[simp]
 theorem finsuppTensorFinsupp'_map_domLCongr_apply (e₁ : α ≃ α') (e₂ : β ≃ β')
     (t : (α →₀ R) ⊗[R] (β →₀ R)) (a : α') (b : β') :
@@ -114,10 +128,10 @@ theorem finsuppTensorFinsupp'_map_domLCongr_apply (e₁ : α ≃ α') (e₂ : β
   | tmul x y => simp [finsuppTensorFinsupp'_apply_apply]
   | add t t' ht ht' => simp only [map_add, add_apply, ht, ht']
 
-/-- **The coefficients of `TensorProduct.comm t`.** Under the identifications of
-`(α →₀ R) ⊗ (β →₀ R)` with `α × β →₀ R` and of `(β →₀ R) ⊗ (α →₀ R)` with `β × α →₀ R`, the
-coefficient of `(b, a)` in the image of `t` under the exchange of the factors is the coefficient of
-`(a, b)` in `t`. -/
+/-- *The coefficients of {lean}`TensorProduct.comm R _ _ t`.* Under the identifications of
+$`(\alpha \to_0 R) \otimes (\beta \to_0 R)` with {lean}`α × β →₀ R` and of
+{lean}`(β →₀ R) ⊗[R] (α →₀ R)` with {lean}`β × α →₀ R`, the coefficient of $`(b, a)` in the image of
+{lean}`t` under the exchange of the factors is the coefficient of $`(a, b)` in {lean}`t`. -/
 @[simp]
 theorem finsuppTensorFinsupp'_comm_apply (t : (α →₀ R) ⊗[R] (β →₀ R)) (b : β) (a : α) :
     finsuppTensorFinsupp' R β α (TensorProduct.comm R _ _ t) (b, a) =
@@ -126,9 +140,10 @@ theorem finsuppTensorFinsupp'_comm_apply (t : (α →₀ R) ⊗[R] (β →₀ R)
   | tmul x y => simp [finsuppTensorFinsupp'_apply_apply, mul_comm]
   | add x y hx hy => simp [hx, hy]
 
-/-- **The coefficients of `(φ ⊗ 1) t`.** Under the identification of
-`(α →₀ R) ⊗ (β →₀ R)` with `α × β →₀ R`, the coefficient of `(a', b)` in `(φ ⊗ 1) t` is the sum
-over `a` of the coefficient of `(a, b)` in `t` times the coefficient of `a'` in `φ a`. -/
+/-- *The coefficients of $`(\varphi \otimes 1) t`.* Under the identification of
+$`(\alpha \to_0 R) \otimes (\beta \to_0 R)` with {lean}`α × β →₀ R`, the coefficient of $`(a', b)`
+in $`(\varphi \otimes 1) t` is the sum over $`a` of the coefficient of $`(a, b)` in {lean}`t` times
+the coefficient of {lean}`a'` in $`\varphi a`. -/
 theorem finsuppTensorFinsupp'_rTensor_apply [Fintype α] (φ : (α →₀ R) →ₗ[R] α' →₀ R)
     (t : (α →₀ R) ⊗[R] (β →₀ R)) (a' : α') (b : β) :
     finsuppTensorFinsupp' R α' β (φ.rTensor (β →₀ R) t) (a', b) =
@@ -145,9 +160,10 @@ theorem finsuppTensorFinsupp'_rTensor_apply [Fintype α] (φ : (α →₀ R) →
     ring
   | add x y hx hy => simp [hx, hy, add_mul, Finset.sum_add_distrib]
 
-/-- **The coefficients of `(1 ⊗ ψ) t`.** Under the identification of
-`(α →₀ R) ⊗ (β →₀ R)` with `α × β →₀ R`, the coefficient of `(a, b')` in `(1 ⊗ ψ) t` is the sum
-over `b` of the coefficient of `(a, b)` in `t` times the coefficient of `b'` in `ψ b`. -/
+/-- *The coefficients of $`(1 \otimes \psi) t`.* Under the identification of
+$`(\alpha \to_0 R) \otimes (\beta \to_0 R)` with {lean}`α × β →₀ R`, the coefficient of $`(a, b')`
+in $`(1 \otimes \psi) t` is the sum over $`b` of the coefficient of $`(a, b)` in {lean}`t` times the
+coefficient of {lean}`b'` in $`\psi b`. -/
 theorem finsuppTensorFinsupp'_lTensor_apply [Fintype β] (ψ : (β →₀ R) →ₗ[R] β' →₀ R)
     (t : (α →₀ R) ⊗[R] (β →₀ R)) (a : α) (b' : β') :
     finsuppTensorFinsupp' R α β' (ψ.lTensor (α →₀ R) t) (a, b') =
@@ -164,9 +180,10 @@ theorem finsuppTensorFinsupp'_lTensor_apply [Fintype β] (ψ : (β →₀ R) →
     ring
   | add x y hx hy => simp [hx, hy, add_mul, Finset.sum_add_distrib]
 
-/-- **The coefficients of `(g ⊗ 1) t` for a linear form `g`.** Under the identification of
-`R ⊗ (β →₀ R)` with `β →₀ R`, the coefficient of `b` in the image of `t` under `g ⊗ 1` is the sum
-over `a` of the coefficient of `(a, b)` in `t` times the value of `g` on the basis vector `a`. -/
+/-- *The coefficients of $`(g \otimes 1) t` for a linear form {lean}`g`.* Under the identification
+of {lean}`R ⊗[R] (β →₀ R)` with {lean}`β →₀ R`, the coefficient of {lean}`b` in the image of
+{lean}`t` under $`g \otimes 1` is the sum over $`a` of the coefficient of $`(a, b)` in {lean}`t`
+times the value of {lean}`g` on the basis vector $`a`. -/
 theorem finsuppTensorFinsupp'_lid_rTensor_apply [Fintype α] (g : (α →₀ R) →ₗ[R] R)
     (t : (α →₀ R) ⊗[R] (β →₀ R)) (b : β) :
     TensorProduct.lid R (β →₀ R) (g.rTensor (β →₀ R) t) b =
@@ -182,9 +199,10 @@ theorem finsuppTensorFinsupp'_lid_rTensor_apply [Fintype α] (g : (α →₀ R) 
     ring
   | add x y hx hy => simp [hx, hy, add_mul, Finset.sum_add_distrib]
 
-/-- **The coefficients of `(1 ⊗ g) t` for a linear form `g`.** Under the identification of
-`(α →₀ R) ⊗ R` with `α →₀ R`, the coefficient of `a` in the image of `t` under `1 ⊗ g` is the sum
-over `b` of the coefficient of `(a, b)` in `t` times the value of `g` on the basis vector `b`. -/
+/-- *The coefficients of $`(1 \otimes g) t` for a linear form {lean}`g`.* Under the identification
+of {lean}`(α →₀ R) ⊗[R] R` with {lean}`α →₀ R`, the coefficient of {lean}`a` in the image of
+{lean}`t` under $`1 \otimes g` is the sum over $`b` of the coefficient of $`(a, b)` in {lean}`t`
+times the value of {lean}`g` on the basis vector $`b`. -/
 theorem finsuppTensorFinsupp'_rid_lTensor_apply [Fintype β] (g : (β →₀ R) →ₗ[R] R)
     (t : (α →₀ R) ⊗[R] (β →₀ R)) (a : α) :
     TensorProduct.rid R (α →₀ R) (g.lTensor (α →₀ R) t) a =
@@ -202,8 +220,8 @@ theorem finsuppTensorFinsupp'_rid_lTensor_apply [Fintype β] (g : (β →₀ R) 
 
 namespace LinearMap
 
-/-- **Coordinates of `(α →₀ R) ⊗ (β →₀ R)`.** Evaluating the coordinate forms at `a` and at `b` on
-the two factors and multiplying reads the coefficient of `(a, b)`. -/
+/-- *Coordinates of $`(\alpha \to_0 R) \otimes (\beta \to_0 R)`.* Evaluating the coordinate forms at
+{lean}`a` and at {lean}`b` on the two factors and multiplying reads the coefficient of $`(a, b)`. -/
 theorem mul'_map_lapply_lapply (t : (α →₀ R) ⊗[R] (β →₀ R)) (a : α) (b : β) :
     LinearMap.mul' R R (TensorProduct.map (FunLike.evalLinearMap R (α →₀ R) a)
         (FunLike.evalLinearMap R (β →₀ R) b) t) =
@@ -212,9 +230,9 @@ theorem mul'_map_lapply_lapply (t : (α →₀ R) ⊗[R] (β →₀ R)) (a : α)
   | tmul x y => simp [finsuppTensorFinsupp'_apply_apply]
   | add x y hx hy => simp [hx, hy]
 
-/-- **A product of linear forms on `(α →₀ R) ⊗ (β →₀ R)`.** For finite `α` and `β`, the product
-of two linear forms `f` and `g`, evaluated on `t`, is the sum over `(a, b)` of the coefficient of
-`(a, b)` in `t` times `f a * g b`. -/
+/-- *A product of linear forms on $`(\alpha \to_0 R) \otimes (\beta \to_0 R)`.* For finite {lean}`α`
+and {lean}`β`, the product of two linear forms {lean}`f` and {lean}`g`, evaluated on {lean}`t`, is
+the sum over $`(a, b)` of the coefficient of $`(a, b)` in {lean}`t` times $`f(a) \cdot g(b)`. -/
 theorem mul'_map_apply_eq_sum [Fintype α] [Fintype β] (f : (α →₀ R) →ₗ[R] R)
     (g : (β →₀ R) →ₗ[R] R) (t : (α →₀ R) ⊗[R] (β →₀ R)) :
     LinearMap.mul' R R (TensorProduct.map f g t) =
@@ -232,9 +250,9 @@ theorem mul'_map_apply_eq_sum [Fintype α] [Fintype β] (f : (α →₀ R) →�
     ring
   | add x y hx hy => simp [hx, hy, add_mul, Finset.sum_add_distrib]
 
-/-- **The cup product along `Δ` in coordinates.** For finite `α` and `β` and
-`Δ : M → (α →₀ R) ⊗ (β →₀ R)`, the value of `a ∪ b` at `m` is the sum over `(p, q)` of the
-coefficient of `(p, q)` in `Δ m` times `a p * b q`. -/
+/-- *The cup product along {lean}`Δ` in coordinates.* For finite {lean}`α` and {lean}`β` and
+{lean}`Δ : M → (α →₀ R) ⊗ (β →₀ R)`, the value of $`a \cup b` at {lean}`m` is the sum over $`(p, q)`
+of the coefficient of $`(p, q)` in {lean}`Δ m` times $`a(p) \cdot b(q)`. -/
 theorem cupProduct_apply_eq_sum [Fintype α] [Fintype β] {M : Type*} [AddCommMonoid M]
     [Module R M] (Δ : M →ₗ[R] (α →₀ R) ⊗[R] (β →₀ R)) (a : (α →₀ R) →ₗ[R] R)
     (b : (β →₀ R) →ₗ[R] R) (m : M) :
@@ -243,12 +261,15 @@ theorem cupProduct_apply_eq_sum [Fintype α] [Fintype β] {M : Type*} [AddCommMo
         (a (Finsupp.single x.1 1) * b (Finsupp.single x.2 1)) := by
   rw [cupProduct_apply, comp_apply, comp_apply, mul'_map_apply_eq_sum]
 
-/-- **The twisted Leibniz rule of the cup product along `Δ`.** Let
-`Δ : M → (α →₀ R) ⊗ (β →₀ R)`, let `d₀`, `d₁` and `d₂` be endomorphisms of `M`, `α →₀ R` and
-`β →₀ R`, and let `ε` be an endomorphism of `α →₀ R`. The cup products `a ∪ b = μ ∘ (a ⊗ b) ∘ Δ`
-of linear forms satisfy `(a ∪ b) ∘ d₀ = (a ∘ d₁) ∪ b + (a ∘ ε) ∪ (b ∘ d₂)` for all `a` and `b`
-exactly when `Δ ∘ d₀ = (d₁ ⊗ 1 + ε ⊗ d₂) ∘ Δ`. With `ε` the Koszul sign `(-1) ^ |a|` on a graded
-basis, this is the graded Leibniz rule of a cup product dual to a diagonal. -/
+/-- *The twisted Leibniz rule of the cup product along {lean}`Δ`.* Let
+{lean}`Δ : M → (α →₀ R) ⊗ (β →₀ R)`, let {lean}`d₀`, {lean}`d₁` and {lean}`d₂` be endomorphisms of
+{lean}`M`, {lean}`α →₀ R` and {lean}`β →₀ R`, and let {lean}`ε` be an endomorphism of
+{lean}`α →₀ R`. The cup products $`a \cup b = \mu \circ (a \otimes b) \circ \Delta` of linear forms
+satisfy $`(a \cup b) \circ d_0 = (a \circ d_1) \cup b + (a \circ \varepsilon) \cup (b \circ d_2)`
+for all $`a` and $`b` exactly when
+$`\Delta \circ d_0 = (d_1 \otimes 1 + \varepsilon \otimes d_2) \circ \Delta`. With {lean}`ε` the
+Koszul sign $`(-1)^{|a|}` on a graded basis, this is the graded Leibniz rule of a cup product dual
+to a diagonal. -/
 theorem cupProduct_comp_eq_iff_comp_eq_rTensor_add_map_comp {M : Type*}
     [AddCommMonoid M] [Module R M] (Δ : M →ₗ[R] (α →₀ R) ⊗[R] (β →₀ R)) (d₀ : M →ₗ[R] M)
     (d₁ ε : (α →₀ R) →ₗ[R] α →₀ R) (d₂ : (β →₀ R) →ₗ[R] β →₀ R) :
@@ -272,11 +293,13 @@ theorem cupProduct_comp_eq_iff_comp_eq_rTensor_add_map_comp {M : Type*}
     (FunLike.evalLinearMap R (β →₀ R) x.2)) m)
   simpa only [comp_apply, mul'_map_lapply_lapply, Prod.mk.eta] using this
 
-/-- **The Leibniz rule of the cup product along `Δ`.** Let `Δ : M → (α →₀ R) ⊗ (β →₀ R)` and let
-`d₀`, `d₁` and `d₂` be endomorphisms of `M`, `α →₀ R` and `β →₀ R`. The cup products
-`a ∪ b = μ ∘ (a ⊗ b) ∘ Δ` of linear forms satisfy `(a ∪ b) ∘ d₀ = (a ∘ d₁) ∪ b + a ∪ (b ∘ d₂)` for
-all `a` and `b` exactly when `Δ ∘ d₀ = (d₁ ⊗ 1 + 1 ⊗ d₂) ∘ Δ`. This is the untwisted case `ε = 1`
-of `LinearMap.cupProduct_comp_eq_iff_comp_eq_rTensor_add_map_comp`. -/
+/-- *The Leibniz rule of the cup product along {lean}`Δ`.* Let {lean}`Δ : M → (α →₀ R) ⊗ (β →₀ R)`
+and let {lean}`d₀`, {lean}`d₁` and {lean}`d₂` be endomorphisms of {lean}`M`, {lean}`α →₀ R` and
+{lean}`β →₀ R`. The cup products $`a \cup b = \mu \circ (a \otimes b) \circ \Delta` of linear forms
+satisfy $`(a \cup b) \circ d_0 = (a \circ d_1) \cup b + a \cup (b \circ d_2)` for all $`a` and $`b`
+exactly when $`\Delta \circ d_0 = (d_1 \otimes 1 + 1 \otimes d_2) \circ \Delta`. This is the
+untwisted case $`\varepsilon = 1` of
+{name}`LinearMap.cupProduct_comp_eq_iff_comp_eq_rTensor_add_map_comp`. -/
 theorem cupProduct_comp_eq_iff_comp_eq_rTensor_add_lTensor_comp {M : Type*}
     [AddCommMonoid M] [Module R M] (Δ : M →ₗ[R] (α →₀ R) ⊗[R] (β →₀ R)) (d₀ : M →ₗ[R] M)
     (d₁ : (α →₀ R) →ₗ[R] α →₀ R) (d₂ : (β →₀ R) →ₗ[R] β →₀ R) :
@@ -288,12 +311,16 @@ theorem cupProduct_comp_eq_iff_comp_eq_rTensor_add_lTensor_comp {M : Type*}
 
 end LinearMap
 
-/-- **An endomorphism with split coefficients is `dA ⊗ 1 + εA ⊗ dB`.** Let `e : ι ≃ α × β`. If the
-coefficient of `(p', q')` in the image under `d` of the basis vector `(p, q)` is the coefficient of
-`p'` in `εA p` times the coefficient of `q'` in `dB q`, plus the coefficient of `p'` in `dA p` when
-`q = q'`, then under the identification of `ι →₀ R` with `(α →₀ R) ⊗ (β →₀ R)` along `e`, the map
-`d` is `dA ⊗ 1 + εA ⊗ dB`. This is the form of the boundary of a product chain complex on bases,
-with `εA` the Koszul sign `(-1) ^ |p|` of the first factor. -/
+/-- *An endomorphism with split coefficients is
+$`\operatorname{dA} \otimes 1 + \varepsilon_A \otimes \operatorname{dB}`.* Let
+$`e : \iota \simeq \alpha \times \beta`. If the coefficient of $`(p', q')` in the image under
+{lean}`d` of the basis vector $`(p, q)` is the coefficient of $`p'` in $`\varepsilon_A(p)` times the
+coefficient of $`q'` in $`\operatorname{dB}(q)`, plus the coefficient of $`p'` in
+$`\operatorname{dA}(p)` when $`q = q'`, then under the identification of {lean}`ι →₀ R` with
+$`(\alpha \to_0 R) \otimes (\beta \to_0 R)` along {lean}`e`, the map {lean}`d` is
+$`\operatorname{dA} \otimes 1 + \varepsilon_A \otimes \operatorname{dB}`. This is the form of the
+boundary of a product chain complex on bases, with {lean}`εA` the Koszul sign $`(-1)^{|p|}` of the
+first factor. -/
 theorem domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_map {ι : Type*}
     [DecidableEq β] (e : ι ≃ α × β) (d : (ι →₀ R) →ₗ[R] ι →₀ R)
     (dA εA : (α →₀ R) →ₗ[R] α →₀ R) (dB : (β →₀ R) →ₗ[R] β →₀ R)
@@ -313,12 +340,14 @@ theorem domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_map {ι :
   simp [Φ, hd, finsuppTensorFinsupp'_symm_single_eq_tmul_single_one, Finsupp.single_apply,
     finsuppTensorFinsupp'_apply_apply, Finsupp.domLCongr_apply, add_comm, eq_comm]
 
-/-- **An endomorphism with split coefficients is `dA ⊗ 1 + 1 ⊗ dB`.** Let `e : ι ≃ α × β`. If the
-coefficient of `(p', q')` in the image under `d` of the basis vector `(p, q)` is the coefficient of
-`q'` in `dB q` when `p = p'`, plus the coefficient of `p'` in `dA p` when `q = q'`, then under the
-identification of `ι →₀ R` with `(α →₀ R) ⊗ (β →₀ R)` along `e`, the map `d` is
-`dA ⊗ 1 + 1 ⊗ dB`. This is the form of the boundary of a product chain complex on bases, without
-Koszul signs. -/
+/-- *An endomorphism with split coefficients is
+$`\operatorname{dA} \otimes 1 + 1 \otimes \operatorname{dB}`.* Let
+$`e : \iota \simeq \alpha \times \beta`. If the coefficient of $`(p', q')` in the image under
+{lean}`d` of the basis vector $`(p, q)` is the coefficient of $`q'` in $`\operatorname{dB}(q)` when
+$`p = p'`, plus the coefficient of $`p'` in $`\operatorname{dA}(p)` when $`q = q'`, then under the
+identification of {lean}`ι →₀ R` with $`(\alpha \to_0 R) \otimes (\beta \to_0 R)` along {lean}`e`,
+the map {lean}`d` is $`\operatorname{dA} \otimes 1 + 1 \otimes \operatorname{dB}`. This is the form
+of the boundary of a product chain complex on bases, without Koszul signs. -/
 theorem domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_lTensor {ι : Type*}
     [DecidableEq α] [DecidableEq β] (e : ι ≃ α × β) (d : (ι →₀ R) →ₗ[R] ι →₀ R)
     (dA : (α →₀ R) →ₗ[R] α →₀ R) (dB : (β →₀ R) →ₗ[R] β →₀ R)
@@ -334,12 +363,15 @@ theorem domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_rTensor_add_lTensor {
   rw [hd]
   by_cases h : p = p' <;> simp [h]
 
-/-- **A map with product coefficients is a tensor product of maps.** Let `e : ι ≃ α × β` and
-`e' : ι' ≃ α' × β'`. If the coefficient of `(p', q')` in the image under `d` of the basis vector
-`(p, q)` is the coefficient of `p'` in `dA p` times the coefficient of `q'` in `dB q`, then under
-the identifications of `ι →₀ R` with `(α →₀ R) ⊗ (β →₀ R)` along `e` and of `ι' →₀ R` with
-`(α' →₀ R) ⊗ (β' →₀ R)` along `e'`, the map `d` is `dA ⊗ dB`. This is the form of a chain map
-between product chain complexes on bases. -/
+/-- *A map with product coefficients is a tensor product of maps.* Let
+$`e : \iota \simeq \alpha \times \beta` and $`e' : \iota' \simeq \alpha' \times \beta'`. If the
+coefficient of $`(p', q')` in the image under {lean}`d` of the basis vector $`(p, q)` is the
+coefficient of $`p'` in $`\operatorname{dA}(p)` times the coefficient of $`q'` in
+$`\operatorname{dB}(q)`, then under the identifications of {lean}`ι →₀ R` with
+$`(\alpha \to_0 R) \otimes (\beta \to_0 R)` along {lean}`e` and of {lean}`ι' →₀ R` with
+{lean}`(α' →₀ R) ⊗[R] (β' →₀ R)` along {lean}`e'`, the map {lean}`d` is
+$`\operatorname{dA} \otimes \operatorname{dB}`. This is the form of a chain map between product
+chain complexes on bases. -/
 theorem domLCongr_trans_finsuppTensorFinsupp'_symm_comp_eq_map {ι ι' : Type*} (e : ι ≃ α × β)
     (e' : ι' ≃ α' × β') (d : (ι →₀ R) →ₗ[R] ι' →₀ R) (dA : (α →₀ R) →ₗ[R] α' →₀ R)
     (dB : (β →₀ R) →ₗ[R] β' →₀ R)
@@ -366,9 +398,10 @@ open scoped TensorProduct
 
 variable {R : Type*} [CommRing R] {α β : Type*}
 
-/-- **The coefficients of a tensor product of sign reversals.** The coefficient of `(q, r)` in the
-image of `t` under the tensor product of the sign reversals `Finsupp.signReversal` on `S₁` and on
-`S₂` is that of `t`, multiplied by `-1` for `q ∈ S₁` and by `-1` for `r ∈ S₂`. -/
+/-- *The coefficients of a tensor product of sign reversals.* The coefficient of $`(q, r)` in the
+image of {lean}`t` under the tensor product of the sign reversals {name}`Finsupp.signReversal` on
+{lean}`S₁` and on {lean}`S₂` is that of {lean}`t`, multiplied by $`-1` for $`q \in S_1` and by $`-1`
+for $`r \in S_2`. -/
 theorem finsuppTensorFinsupp'_map_signReversal_apply (S₁ : Set α) [DecidablePred (· ∈ S₁)]
     (S₂ : Set β) [DecidablePred (· ∈ S₂)] (t : (α →₀ R) ⊗[R] (β →₀ R)) (q : α) (r : β) :
     finsuppTensorFinsupp' R α β
@@ -384,9 +417,10 @@ theorem finsuppTensorFinsupp'_map_signReversal_apply (S₁ : Set α) [DecidableP
     by_cases hq : q ∈ S₁ <;> by_cases hr : r ∈ S₂ <;> simp [hq, hr]
   | add t t' ht ht' => simp only [map_add, add_apply, ht, ht', mul_add]
 
-/-- **The coefficients of `(ε ⊗ ψ) t` for a sign change `ε`.** The coefficient of `(q, r)` in the
-image of `t` under the tensor product of the sign change `Finsupp.signEquiv` by `ε` and of `ψ` is
-that of `(1 ⊗ ψ) t`, multiplied by the sign `ε q`. -/
+/-- *The coefficients of $`(\varepsilon \otimes \psi) t` for a sign change {lean}`ε`.* The
+coefficient of $`(q, r)` in the image of {lean}`t` under the tensor product of the sign change
+{name}`Finsupp.signEquiv` by {lean}`ε` and of {lean}`ψ` is that of $`(1 \otimes \psi) t`, multiplied
+by the sign {lean}`ε q`. -/
 theorem finsuppTensorFinsupp'_map_signEquiv_apply {β' : Type*} (ε : α → ℤˣ)
     (ψ : (β →₀ R) →ₗ[R] β' →₀ R) (t : (α →₀ R) ⊗[R] (β →₀ R)) (q : α) (r : β') :
     finsuppTensorFinsupp' R α β'
@@ -409,8 +443,9 @@ namespace LinearMap
 
 variable {A : Type*} [CommSemiring A] {N : Type*} [AddCommMonoid N] [Module A N]
 
-/-- Tensoring with `N` commutes with finitely supported families: if `N ⊗ P → N ⊗ Q` is injective,
-then so is `N ⊗ (ι →₀ P) → N ⊗ (ι →₀ Q)`. -/
+/-- Tensoring with {lean}`N` commutes with finitely supported families: if
+$`N \otimes P \to N \otimes Q` is injective, then so is
+$`N \otimes (\iota \to_0 P) \to N \otimes (\iota \to_0 Q)`. -/
 theorem lTensor_mapRange_injective {ι P Q : Type*} [AddCommMonoid P] [Module A P]
     [AddCommMonoid Q] [Module A Q] {f : P →ₗ[A] Q} (hf : Function.Injective (f.lTensor N)) :
     Function.Injective

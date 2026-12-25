@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Determinants of projected endomorphisms
 
@@ -27,7 +29,7 @@ namespace LinearMap
 variable {E 𝕜 : Type*} [CommRing 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {D : Submodule 𝕜 E} (π : E →ₗ[𝕜] D) (hπ : π.comp D.subtype = LinearMap.id)
 
-/-- The determinant of the endomorphism of `D` obtained by projection along `π`. -/
+/-- The determinant of the endomorphism of {lean}`D` obtained by projection along {lean}`π`. -/
 noncomputable def blockDet (A : Module.End 𝕜 E) : 𝕜 :=
   LinearMap.det (π.comp (A.comp D.subtype))
 
@@ -35,8 +37,8 @@ theorem blockDet_def (A : Module.End 𝕜 E) :
     π.blockDet A = LinearMap.det (π.comp (A.comp D.subtype)) := (rfl)
 
 include hπ in
-/-- For a retraction onto `D` and an endomorphism that preserves `D`, the block
-determinant is the determinant of the restriction to `D`. -/
+/-- For a retraction onto {lean}`D` and an endomorphism that preserves {lean}`D`, the block
+determinant is the determinant of the restriction to {lean}`D`. -/
 theorem blockDet_restrict {A : Module.End 𝕜 E} (ha : ∀ v ∈ D, A v ∈ D) :
     π.blockDet A = LinearMap.det (A.restrict ha) := by
   have h := LinearMap.subtype_comp_restrict ha
@@ -47,8 +49,8 @@ include hπ in
 @[simp] theorem blockDet_one : π.blockDet 1 = 1 := by
   rw [blockDet_def, Module.End.one_eq_id, LinearMap.id_comp, hπ, LinearMap.det_id]
 
-/-- Right composition by `B` that preserves `D` multiplies the block determinant by
-`det (B.restrict hb)`. -/
+/-- Right composition by {lean}`B` that preserves {lean}`D` multiplies the block determinant by
+{lean}`LinearMap.det (B.restrict hb)`. -/
 theorem blockDet_comp (A : Module.End 𝕜 E) {B : Module.End 𝕜 E} (hb : ∀ v ∈ D, B v ∈ D) :
     π.blockDet (A.comp B) = LinearMap.det (B.restrict hb) * π.blockDet A := by
   have h := LinearMap.subtype_comp_restrict hb
@@ -56,8 +58,8 @@ theorem blockDet_comp (A : Module.End 𝕜 E) {B : Module.End 𝕜 E} (hb : ∀ 
   rw [mul_comm, blockDet_def, blockDet_def, ← LinearMap.det_comp]
   simp only [LinearMap.comp_assoc, h]
 
-/-- Left composition by `A` that preserves `D` and commutes with `π` multiplies the
-block determinant by `det (A.restrict ha)`. -/
+/-- Left composition by {lean}`A` that preserves {lean}`D` and commutes with {lean}`π` multiplies
+the block determinant by {lean}`LinearMap.det (A.restrict ha)`. -/
 theorem blockDet_comp_left {A : Module.End 𝕜 E} (ha : ∀ v ∈ D, A v ∈ D)
     (h : ∀ v, π (A v) = A.restrict ha (π v)) (B : Module.End 𝕜 E) :
     π.blockDet (A.comp B) = LinearMap.det (A.restrict ha) * π.blockDet B := by

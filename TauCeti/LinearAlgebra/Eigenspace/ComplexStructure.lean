@@ -8,24 +8,28 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.Projection
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of complex structures
 
-This file records the eigenspace decomposition of an endomorphism `f` whose square is negative
-one. When the scalars contain a square root `i` of `-1` and `2` is invertible, the module is the
-direct sum of the `i`- and `-i`-eigenspaces of `f`. These are the two complementary pieces used in
-complex-structure and Hodge decompositions, where the scalars are `ℂ` and `i = Complex.I`. The
-projections onto the `i`- and `-i`-eigenspaces are explicitly `(1 - i f) / 2` and
-`(1 + i f) / 2`, fixing the normalization used in complex tangent type decompositions.
+This file records the eigenspace decomposition of an endomorphism $`f` whose square is negative one.
+When the scalars contain a square root $`i` of $`-1` and $`2` is invertible, the module is the
+direct sum of the $`i`- and $`-i`-eigenspaces of $`f`. These are the two complementary pieces used
+in complex-structure and Hodge decompositions, where the scalars are $`\mathbb{C}` and
+$`i` is {name (scope := "Mathlib.Basic.Complex.Basic")}`Complex.I`. The projections onto the
+$`i`- and $`-i`-eigenspaces are explicitly $`(1 - i f) / 2` and $`(1 + i f) / 2`, fixing the
+normalization used in complex tangent type decompositions.
 
 ## Main declarations
 
-* `Module.End.isCompl_eigenspace_eigenspace_neg_of_comp_self_eq_neg_id`: the `i`- and
-  `-i`-eigenspaces of an endomorphism squaring to `-1` are complementary.
-* `Module.End.projection_eigenspace_eigenspace_neg_apply` and
-  `Module.End.projection_eigenspace_neg_eigenspace_apply`: the explicit formulas for the native
-  projections onto the two eigenspaces.
+* {forward}`Module.End.isCompl_eigenspace_eigenspace_neg_of_comp_self_eq_neg_id`: the $`i`- and
+  $`-i`-eigenspaces of an endomorphism squaring to $`-1` are complementary.
+* {forward}`Module.End.projection_eigenspace_eigenspace_neg_apply` and
+  {forward}`Module.End.projection_eigenspace_neg_eigenspace_apply`: the explicit formulas for the
+  native projections onto the two eigenspaces.
 -/
 
 public section
@@ -40,8 +44,8 @@ section CommRing
 
 variable [CommRing K] [AddCommGroup W] [Module K W] {i : K}
 
-/-- For `f ∘ f = -1` and `i * i = -1`, the vector `x - i f x` lies in the `i`-eigenspace of
-`f`. -/
+/-- For $`f \circ f = -1` and $`i \cdot i = -1`, the vector {lean}`x - i • f x` lies in the
+{lean}`i`-eigenspace of {lean}`f`. -/
 private theorem sub_smul_apply_mem_eigenspace (hi : i * i = -1) {f : Module.End K W}
     (hf : f.comp f = -LinearMap.id) (x : W) : x - i • f x ∈ eigenspace f i := by
   have hf_apply : f (f x) = -x := by
@@ -50,8 +54,8 @@ private theorem sub_smul_apply_mem_eigenspace (hi : i * i = -1) {f : Module.End 
   rw [mem_eigenspace_iff, map_sub, map_smul, hf_apply]
   linear_combination (norm := module) hi • f x
 
-/-- If `2` is a unit and `i` is a square root of `-1`, the `i`- and `-i`-eigenspaces of an
-endomorphism squaring to `-1` are complementary. -/
+/-- If $`2` is a unit and {lean}`i` is a square root of $`-1`, the {lean}`i`- and $`-i`-eigenspaces
+of an endomorphism squaring to $`-1` are complementary. -/
 theorem isCompl_eigenspace_eigenspace_neg_of_comp_self_eq_neg_id (h2 : IsUnit (2 : K))
     (hi : i * i = -1) (f : Module.End K W) (hf : f.comp f = -LinearMap.id) :
     IsCompl (eigenspace f i) (eigenspace f (-i)) := by
@@ -65,8 +69,8 @@ theorem isCompl_eigenspace_eigenspace_neg_of_comp_self_eq_neg_id (h2 : IsUnit (2
     linear_combination (norm := module) i • hx - i • hx' + (2 : K) • hi • x
   · linear_combination (norm := module) h2.val_inv_mul • x
 
-/-- The projection onto the `i`-eigenspace of a complex structure along its `-i`-eigenspace
-is the explicit operator `(1 - i f) / 2`, with `1 / 2` the inverse of the unit `2`. -/
+/-- The projection onto the {lean}`i`-eigenspace of a complex structure along its $`-i`-eigenspace
+is the explicit operator $`(1 - i f) / 2`, with $`1 / 2` the inverse of the unit $`2`. -/
 theorem projection_eigenspace_eigenspace_neg_apply (h2 : IsUnit (2 : K)) (hi : i * i = -1)
     (f : Module.End K W) (hf : f.comp f = -LinearMap.id) (x : W) :
     (eigenspace f i).projection (eigenspace f (-i))
@@ -81,8 +85,8 @@ theorem projection_eigenspace_eigenspace_neg_apply (h2 : IsUnit (2 : K)) (hi : i
     (Submodule.projection_apply_eq_zero_iff _).mpr
       (Submodule.smul_mem _ _ (sub_smul_apply_mem_eigenspace hi' hf x)), add_zero]
 
-/-- The projection onto the `-i`-eigenspace of a complex structure along its `i`-eigenspace
-is the explicit operator `(1 + i f) / 2`, with `1 / 2` the inverse of the unit `2`. -/
+/-- The projection onto the $`-i`-eigenspace of a complex structure along its {lean}`i`-eigenspace
+is the explicit operator $`(1 + i f) / 2`, with $`1 / 2` the inverse of the unit $`2`. -/
 theorem projection_eigenspace_neg_eigenspace_apply (h2 : IsUnit (2 : K)) (hi : i * i = -1)
     (f : Module.End K W) (hf : f.comp f = -LinearMap.id) (x : W) :
     (eigenspace f (-i)).projection (eigenspace f i)

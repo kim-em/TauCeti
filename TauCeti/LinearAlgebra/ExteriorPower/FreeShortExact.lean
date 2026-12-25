@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.Basis.Exact
 public import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Determinants of exact sequences of finite free modules
 
-For a short exact sequence `0 → M → N → P → 0` over a commutative ring, finite bases
-of `M` and `P` give a canonical comparison of their determinant lines. Its value is the
+For a short exact sequence $`0 \to M \to N \to P \to 0` over a commutative ring, finite bases
+of $`M` and $`P` give a canonical comparison of their determinant lines. Its value is the
 wedge of the submodule vectors followed by arbitrary lifts of the quotient vectors.
 The comparison is independent of both finite bases and of the quotient lifts.
 No field or nontriviality hypothesis is required.
@@ -23,11 +25,12 @@ It does not construct or glue the sheaf isomorphism.
 
 ## Provenance
 
-Adapted from the family 033 formalization in `openai/math`, extraction revision
-`4eaee87548250b2682affda7d05d947c05554bae`, and its cLEAN refactoring supplied by an
-original formalization author. The source declaration is
-`OAI.ReverseLogKodaira.CanonicalAdjunction.exact_canonical_adjunction`.
-This file has been modified from that formalization.
+Adapted from the family 033 formalization in [openai/math](https://github.com/openai/math),
+extraction revision
+[4eaee87548250b2682affda7d05d947c05554bae](https://github.com/openai/math/commit/4eaee87548250b2682affda7d05d947c05554bae),
+and its cLEAN refactoring supplied by an original formalization author. The source declaration is
+the source's canonical adjunction exactness theorem (exact_canonical_adjunction in the namespace
+OAI.ReverseLogKodaira.CanonicalAdjunction). This file has been modified from that formalization.
 
 ## References
 

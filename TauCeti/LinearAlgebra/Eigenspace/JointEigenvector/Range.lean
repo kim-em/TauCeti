@@ -8,28 +8,38 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenvectors in the range of a commuting endomorphism
 
-Let `A : ι → Module.End K V` be a pairwise-commuting family of endomorphisms of a vector space `V`
-over a field `K`, and let `f : Module.End K V` be a nonzero endomorphism commuting with every
-`A i`. Then `LinearMap.range f` is a nontrivial `A`-invariant subspace. When each `A i` is
-triangularizable (in finite dimension) or when `K` is algebraically closed and `LinearMap.range f`
-is finite-dimensional, the family `A` admits a common eigenvector `f v ≠ 0` in the range of `f`.
+Let $`A : \iota \to \operatorname{End}_K(V)` be a pairwise-commuting family of endomorphisms of a
+vector space $`V` over a field $`K`, and let $`f : \operatorname{End}_K(V)` be a nonzero
+endomorphism commuting with every $`A(i)`. Then {name}`LinearMap.range` $`f` is a nontrivial
+$`A`-invariant subspace. When each $`A(i)` is triangularizable (in finite dimension) or when $`K` is
+algebraically closed and {name}`LinearMap.range` $`f` is finite-dimensional, the family $`A` admits
+a common eigenvector $`f v \ne 0` in the range of $`f`.
 
 ## Main results
 
-* `TauCeti.exists_jointEigenvector_mem_range_of_pairwise_commute`: common eigenvector in
-  `LinearMap.range f` for a pairwise-commuting triangularizable family commuting with `f ≠ 0`.
-* `TauCeti.exists_jointEigenvector_mem_range_of_pairwise_commute_of_isAlgClosed`: algebraically
-  closed form, requiring only `[FiniteDimensional K (LinearMap.range f)]`.
+* {forward}`TauCeti.exists_jointEigenvector_mem_range_of_pairwise_commute`: common eigenvector in
+  {name}`LinearMap.range` $`f` for a pairwise-commuting triangularizable family commuting with
+  $`f \ne 0`.
+* {forward}`TauCeti.exists_jointEigenvector_mem_range_of_pairwise_commute_of_isAlgClosed`:
+  algebraically closed form, requiring only {name}`FiniteDimensional` $`K` ({name}`LinearMap.range`
+  $`f`).
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/LinearAlgebra/Eigenvalues.lean` (`New.exists_eigenvector_mem_range_of_commute`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/General/LinearAlgebra/Eigenvalues.lean][Eigenvalues]
+(the source's lemma that a commuting endomorphism's range contains an eigenvector).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Eigenvalues]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/Eigenvalues.lean
 -/
 
 @[expose] public section
@@ -54,9 +64,9 @@ private theorem exists_jointEigenvector_mem_range_aux {K V ι : Type*} [Field K]
   refine ⟨χ, v, Subtype.coe_ne_coe.mpr hv, fun i ↦ ?_⟩
   exact congrArg Subtype.val (End.mem_eigenspace_iff.mp (hχ i))
 
-/-- A pairwise-commuting family `A : ι → Module.End K V` of triangularizable endomorphisms on a
-finite-dimensional vector space `V` has a common eigenvector in the range of any nonzero
-endomorphism `f : Module.End K V` commuting with every `A i`. -/
+/-- A pairwise-commuting family {lean}`A : ι → Module.End K V` of triangularizable endomorphisms on
+a finite-dimensional vector space {lean}`V` has a common eigenvector in the range of any nonzero
+endomorphism {lean}`f : Module.End K V` commuting with every $`A(i)`. -/
 theorem exists_jointEigenvector_mem_range_of_pairwise_commute {K V ι : Type*} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] {A : ι → End K V}
     (hA : Pairwise fun i j ↦ Commute (A i) (A j))
@@ -68,9 +78,9 @@ theorem exists_jointEigenvector_mem_range_of_pairwise_commute {K V ι : Type*} [
   exact exists_jointEigenvector_mem_range_aux hA h_stable hf_ne fun i ↦
     End.genEigenspace_restrict_eq_top (h_stable i) (htri i)
 
-/-- Over an algebraically closed field `K`, a pairwise-commuting family `A : ι → Module.End K V`
-has a common eigenvector in the range of any nonzero finite-rank endomorphism `f : Module.End K V`
-commuting with every `A i`. -/
+/-- Over an algebraically closed field {lean}`K`, a pairwise-commuting family
+{lean}`A : ι → Module.End K V` has a common eigenvector in the range of any nonzero finite-rank
+endomorphism {lean}`f : Module.End K V` commuting with every $`A(i)`. -/
 theorem exists_jointEigenvector_mem_range_of_pairwise_commute_of_isAlgClosed {K V ι : Type*}
     [Field K] [IsAlgClosed K] [AddCommGroup V] [Module K V] {A : ι → End K V}
     (hA : Pairwise fun i j ↦ Commute (A i) (A j)) {f : End K V}

@@ -14,57 +14,64 @@ public import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.Algebra.Module.LocalizedModule.Lift
 import TauCeti.RingTheory.Finiteness.Action
 import TauCeti.RingTheory.TensorProduct.CentralBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenvectors of a commutative algebra after scalar extension to a field
 
-Let `A` be a commutative `O`-algebra which is finite as an `O`-module, acting on a module `L`
-which is finite over `A`, and let `φ : A →ₐ[O] k` be a character with values in a field. Base
-change along `O → k` makes every `a : A` act on `k ⊗[O] L`. This file shows that `φ` has a
-nonzero joint eigenvector there, that is a nonzero `v` with `a • v = φ a • v` for every `a`,
-exactly when `φ` vanishes on the annihilator of `L`, that is when the kernel of `φ` lies in the
-support of `L`. When `L` is a Noetherian `O`-module, for instance a finite module over a
-Noetherian ring, the criterion holds for any commutative `O`-algebra `A`, which need not be finite
-over `O`: it passes to the faithful quotient `A ⧸ Ann_A L`, which is finite over `O`.
+Let $`A` be a commutative $`O`-algebra which is finite as an $`O`-module, acting on a module $`L`
+which is finite over $`A`, and let $`\varphi`, an $`O`-algebra map from $`A` to $`k`, be a character
+with values in a field. Base change along $`O \to k` makes every $`a : A` act on $`k \otimes_{O} L`.
+This file shows that $`\varphi` has a nonzero joint eigenvector there, that is a nonzero $`v` with
+$`a \cdot v = \varphi a \cdot v` for every $`a`, exactly when $`\varphi` vanishes on the annihilator
+of $`L`, that is when the kernel of $`\varphi` lies in the support of $`L`. When $`L` is a
+Noetherian $`O`-module, for instance a finite module over a Noetherian ring, the criterion holds for
+any commutative $`O`-algebra $`A`, which need not be finite over $`O`: it passes to the faithful
+quotient $`A / \operatorname{Ann}_A L`, which is finite over $`O`.
 
-The typical case is a Hecke algebra `A` acting on a lattice `L` over a coefficient ring `O`, with
-`k` the residue field of `O`. A residual character `φ` then occurs in the reduction `k ⊗[O] L`
-exactly when it lies in the residual support of `L`, which can be tested on the reduction of `L`
-modulo any ideal killed by `φ`, for instance modulo a uniformizer. In particular every residual
-character of a Hecke algebra acting faithfully on `L` occurs, and a character which occurs on a
-module on which an ideal `I` acts trivially kills `I`, so it factors through `A ⧸ I`. The
-resulting nonzero residual eigenvector is the input of the Deligne–Serre lifting lemma.
+The typical case is a Hecke algebra $`A` acting on a lattice $`L` over a coefficient ring $`O`, with
+$`k` the residue field of $`O`. A residual character $`\varphi` then occurs in the reduction
+$`k \otimes_{O} L` exactly when it lies in the residual support of $`L`, which can be tested on the
+reduction of $`L` modulo any ideal killed by $`\varphi`, for instance modulo a uniformizer. In
+particular every residual character of a Hecke algebra acting faithfully on $`L` occurs, and a
+character which occurs on a module on which an ideal $`I` acts trivially kills $`I`, so it factors
+through $`A / I`. The resulting nonzero residual eigenvector is the input of the Deligne–Serre
+lifting lemma.
 
-The proof works over the Artinian ring `k ⊗[O] A`. The canonical map from `k ⊗[O] L` onto the
-fibre `k ⊗[A] L` of `L` at `φ` turns the action of `b : k ⊗[O] A` into multiplication by the
-extension of `φ` to `k ⊗[O] A`. The fibre is nonzero when the kernel of `φ` contains the
-annihilator of `L`, by Nakayama's lemma. Hence the extended character vanishes on the annihilator
-of `k ⊗[O] L`, and the socle of an Artinian module provides the eigenvector.
+The proof works over the Artinian ring $`k \otimes_{O} A`. The canonical map from $`k \otimes_{O} L`
+onto the fibre $`k \otimes_{A} L` of $`L` at $`\varphi` turns the action of $`b : k \otimes_{O} A`
+into multiplication by the extension of $`\varphi` to $`k \otimes_{O} A`. The fibre is nonzero when
+the kernel of $`\varphi` contains the annihilator of $`L`, by Nakayama's lemma. Hence the extended
+character vanishes on the annihilator of $`k \otimes_{O} L`, and the socle of an Artinian module
+provides the eigenvector.
 
 ## Main results
 
-* `AlgHom.annihilator_le_ker_of_baseChange_eq_smul`: a character with a nonzero joint
-  eigenvector in `k ⊗[O] L` vanishes on the annihilator of `L`.
-* `AlgHom.exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le`: conversely, a character
-  vanishing on the annihilator of `L` has a nonzero joint eigenvector in `k ⊗[O] L`.
-* `AlgHom.exists_ne_zero_forall_baseChange_eq_smul_iff_annihilator_le`: the two together.
-* `AlgHom.exists_ne_zero_forall_baseChange_eq_smul_iff_mem_support_quotient`: the same condition
-  in terms of the support of `L ⧸ I • L`, for an ideal `I` killed by the character.
-* `AlgHom.exists_ne_zero_forall_baseChange_eq_smul`: every character has a nonzero joint
-  eigenvector when `A` acts faithfully on `L`.
-* `AlgHom.exists_ne_zero_forall_baseChange_lsmul_apply_eq_smul`: the same for a character
-  `A → V` with values in a domain `V`, when `L` is moreover flat over `O`. The character to the
-  fraction field of `V` occurs on `L` after base change, and clearing denominators along the
-  localization `V ⊗[O] L → k ⊗[O] L` gives a nonzero integral eigenvector. This is the occurrence
-  step of the Deligne–Serre eigenvalue lifting lemma.
-* `AlgHom.exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le_of_isNoetherian`: the
-  occurrence criterion for an algebra `A` which need not be finite over `O`, when `L` is a
-  Noetherian `O`-module, by passing to the faithful quotient `A ⧸ Ann_A L`.
+* {forward}`AlgHom.annihilator_le_ker_of_baseChange_eq_smul`: a character with a nonzero joint
+  eigenvector in $`k \otimes_{O} L` vanishes on the annihilator of $`L`.
+* {forward}`AlgHom.exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le`: conversely, a
+  character vanishing on the annihilator of $`L` has a nonzero joint eigenvector in
+  $`k \otimes_{O} L`.
+* {forward}`AlgHom.exists_ne_zero_forall_baseChange_eq_smul_iff_annihilator_le`: the two together.
+* {forward}`AlgHom.exists_ne_zero_forall_baseChange_eq_smul_iff_mem_support_quotient`: the same
+  condition in terms of the support of $`L / I \cdot L`, for an ideal $`I` killed by the character.
+* {forward}`AlgHom.exists_ne_zero_forall_baseChange_eq_smul`: every character has a nonzero joint
+  eigenvector when $`A` acts faithfully on $`L`.
+* {forward}`AlgHom.exists_ne_zero_forall_baseChange_lsmul_apply_eq_smul`: the same for a character
+  $`A \to V` with values in a domain $`V`, when $`L` is moreover flat over $`O`. The character to
+  the fraction field of $`V` occurs on $`L` after base change, and clearing denominators along the
+  localization $`V \otimes_{O} L \to k \otimes_{O} L` gives a nonzero integral eigenvector. This is
+  the occurrence step of the Deligne–Serre eigenvalue lifting lemma.
+* {forward}`AlgHom.exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le_of_isNoetherian`: the
+  occurrence criterion for an algebra $`A` which need not be finite over $`O`, when $`L` is a
+  Noetherian $`O`-module, by passing to the faithful quotient $`A / \operatorname{Ann}_A L`.
 
 ## References
 
-* K. A. Ribet and W. A. Stein, *Lectures on Serre's conjectures*, §3.6 and §3.9.
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. ENS 7 (1974), §6.
+* K. A. Ribet and W. A. Stein, _Lectures on Serre's conjectures_, §3.6 and §3.9.
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. ENS 7 (1974), §6.
 -/
 
 public section
@@ -76,8 +83,8 @@ variable {O A L k : Type*} [CommRing O] [CommRing A] [Algebra O A]
 
 namespace AlgHom
 
-/-- A character `φ` with a nonzero joint eigenvector in `k ⊗[O] L` vanishes on the annihilator
-of `L`. -/
+/-- A character {lean}`φ` with a nonzero joint eigenvector in $`k \otimes_{O} L` vanishes on the
+annihilator of {lean}`L`. -/
 theorem annihilator_le_ker_of_baseChange_eq_smul (φ : A →ₐ[O] k) {v : k ⊗[O] L} (hv : v ≠ 0)
     (hφ : ∀ a : A, (Algebra.lsmul O O L a).baseChange k v = φ a • v) :
     Module.annihilator A L ≤ RingHom.ker (φ : A →+* k) := by
@@ -93,8 +100,9 @@ open TauCeti.CentralBaseChange
 
 attribute [local instance low] TauCeti.CentralBaseChange.module
 
-/-- A character `φ` of a finite `O`-algebra `A` which acts on `k ⊗[O] L`, through some nonzero
-`k`-linear map, by multiplication by `φ` has a nonzero joint eigenvector in `k ⊗[O] L`. -/
+/-- A character {lean}`φ` of a finite {lean}`O`-algebra {lean}`A` which acts on $`k \otimes_{O} L`,
+through some nonzero {lean}`k`-linear map, by multiplication by {lean}`φ` has a nonzero joint
+eigenvector in $`k \otimes_{O} L`. -/
 private theorem exists_ne_zero_forall_baseChange_eq_smul_of_linearMap [Module.Finite O A]
     (φ : A →ₐ[O] k) {W : Type*} [AddCommGroup W] [Module k W] (π : k ⊗[O] L →ₗ[k] W)
     (hπ : π ≠ 0) (hπφ : ∀ (a : A) (v : k ⊗[O] L),
@@ -125,10 +133,10 @@ section Finite
 
 variable [Module.Finite O A] [Module.Finite A L]
 
-/-- **Occurrence of characters after base change.** Let `A` be a commutative `O`-algebra, finite
-as an `O`-module, acting on a module `L` finite over `A`. Every character `φ : A →ₐ[O] k` to a
-field which vanishes on the annihilator of `L` has a nonzero joint eigenvector `v` in
-`k ⊗[O] L`: every `a : A` acts on `v` by `φ a`. -/
+/-- *Occurrence of characters after base change.* Let {lean}`A` be a commutative {lean}`O`-algebra,
+finite as an {lean}`O`-module, acting on a module {lean}`L` finite over {lean}`A`. Every character
+{lean}`φ : A →ₐ[O] k` to a field which vanishes on the annihilator of {lean}`L` has a nonzero joint
+eigenvector $`v` in $`k \otimes_{O} L`: every $`a : A` acts on $`v` by $`\varphi a`. -/
 theorem exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le (φ : A →ₐ[O] k)
     (h : Module.annihilator A L ≤ RingHom.ker (φ : A →+* k)) :
     ∃ v : k ⊗[O] L, v ≠ 0 ∧ ∀ a : A, (Algebra.lsmul O O L a).baseChange k v = φ a • v := by
@@ -152,19 +160,20 @@ theorem exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le (φ : A →�
         RingHom.algebraMap_toAlgebra]
     | add x y hx hy => simp only [map_add, hx, hy, smul_add]
 
-/-- A character `φ : A →ₐ[O] k` has a nonzero joint eigenvector in `k ⊗[O] L` if and only if it
-vanishes on the annihilator of `L`. -/
+/-- A character {lean}`φ : A →ₐ[O] k` has a nonzero joint eigenvector in $`k \otimes_{O} L` if and
+only if it vanishes on the annihilator of {lean}`L`. -/
 theorem exists_ne_zero_forall_baseChange_eq_smul_iff_annihilator_le (φ : A →ₐ[O] k) :
     (∃ v : k ⊗[O] L, v ≠ 0 ∧ ∀ a : A, (Algebra.lsmul O O L a).baseChange k v = φ a • v) ↔
       Module.annihilator A L ≤ RingHom.ker (φ : A →+* k) :=
   ⟨fun ⟨_, hv, hφ⟩ ↦ φ.annihilator_le_ker_of_baseChange_eq_smul hv hφ,
     φ.exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le⟩
 
-/-- **Residual support.** Let `I` be an ideal of `A` killed by the character `φ : A →ₐ[O] k`. Then
-`φ` has a nonzero joint eigenvector in `k ⊗[O] L` if and only if the kernel of `φ` lies in the
-support of `L ⧸ I • L`. For `k` the residue field of a discrete valuation ring `O` and `I`
-generated by a uniformizer, this says that `φ` occurs in the reduction of `L` exactly when the
-localization of `L ⧸ π L` at the kernel of `φ` is nonzero. -/
+/-- *Residual support.* Let {lean}`I` be an ideal of {lean}`A` killed by the character
+{lean}`φ : A →ₐ[O] k`. Then {lean}`φ` has a nonzero joint eigenvector in $`k \otimes_{O} L` if and
+only if the kernel of {lean}`φ` lies in the support of $`L / I \cdot L`. For {lean}`k` the residue
+field of a discrete valuation ring {lean}`O` and {lean}`I` generated by a uniformizer, this says
+that {lean}`φ` occurs in the reduction of {lean}`L` exactly when the localization of $`L / \pi L` at
+the kernel of {lean}`φ` is nonzero. -/
 theorem exists_ne_zero_forall_baseChange_eq_smul_iff_mem_support_quotient (φ : A →ₐ[O] k)
     {I : Ideal A} (hI : I ≤ RingHom.ker (φ : A →+* k)) :
     (∃ v : k ⊗[O] L, v ≠ 0 ∧ ∀ a : A, (Algebra.lsmul O O L a).baseChange k v = φ a • v) ↔
@@ -174,8 +183,8 @@ theorem exists_ne_zero_forall_baseChange_eq_smul_iff_mem_support_quotient (φ : 
     Module.mem_support_iff_of_finite, φ.exists_ne_zero_forall_baseChange_eq_smul_iff_annihilator_le]
   exact (and_iff_left hI).symm
 
-/-- **Occurrence of characters on a faithful module.** If `A` acts faithfully on `L`, then every
-character `φ : A →ₐ[O] k` has a nonzero joint eigenvector in `k ⊗[O] L`. -/
+/-- *Occurrence of characters on a faithful module.* If {lean}`A` acts faithfully on {lean}`L`, then
+every character {lean}`φ : A →ₐ[O] k` has a nonzero joint eigenvector in $`k \otimes_{O} L`. -/
 theorem exists_ne_zero_forall_baseChange_eq_smul [FaithfulSMul A L] (φ : A →ₐ[O] k) :
     ∃ v : k ⊗[O] L, v ≠ 0 ∧ ∀ a : A, (Algebra.lsmul O O L a).baseChange k v = φ a • v :=
   φ.exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le <| by
@@ -184,10 +193,11 @@ theorem exists_ne_zero_forall_baseChange_eq_smul [FaithfulSMul A L] (φ : A →�
 variable (k) {V : Type*} [CommRing V] [Algebra O V] [Algebra V k] [IsFractionRing V k]
   [IsScalarTower O V k] in
 include k in
-/-- **Occurrence of an integral character.** Let `A` be a commutative `O`-algebra, finite as an
-`O`-module, acting faithfully on a module `L` finite over `A` and flat over `O`, and let `V` be a
-domain over `O` with fraction field `k`. Every `O`-algebra map `ψ : A →ₐ[O] V` occurs on
-`V ⊗[O] L`: some nonzero `n` satisfies `(a • ·).baseChange V n = ψ a • n` for every `a : A`. -/
+/-- *Occurrence of an integral character.* Let {lean}`A` be a commutative {lean}`O`-algebra, finite
+as an {lean}`O`-module, acting faithfully on a module {lean}`L` finite over {lean}`A` and flat over
+{lean}`O`, and let {lean}`V` be a domain over {lean}`O` with fraction field {lean}`k`. Every
+{lean}`O`-algebra map {lean}`ψ : A →ₐ[O] V` occurs on $`V \otimes_{O} L`: some nonzero $`n`
+satisfies $`\operatorname{baseChange}_V(a \cdot {-})(n) = \psi(a) \cdot n` for every $`a : A`. -/
 theorem exists_ne_zero_forall_baseChange_lsmul_apply_eq_smul [Module.Flat O L] [FaithfulSMul A L]
     (ψ : A →ₐ[O] V) :
     ∃ n : V ⊗[O] L, n ≠ 0 ∧ ∀ a : A, (Algebra.lsmul O O L a).baseChange V n = ψ a • n := by
@@ -209,12 +219,12 @@ theorem exists_ne_zero_forall_baseChange_lsmul_apply_eq_smul [Module.Flat O L] [
 
 end Finite
 
-/-- **Occurrence of characters of an algebra which need not be finite.** Let `L` be a Noetherian
-`O`-module, for instance a finite module over a Noetherian ring, on which a commutative
-`O`-algebra `A` acts. Every character `φ : A →ₐ[O] k` to a field which vanishes on the
-annihilator of `L` has a nonzero joint eigenvector `v` in `k ⊗[O] L`. Here `A` need not be finite
-over `O`, as for a polynomial algebra on Hecke operators: its image `A ⧸ Ann_A L` in `End_O L`
-is. -/
+/-- *Occurrence of characters of an algebra which need not be finite.* Let {lean}`L` be a Noetherian
+{lean}`O`-module, for instance a finite module over a Noetherian ring, on which a commutative
+{lean}`O`-algebra {lean}`A` acts. Every character {lean}`φ : A →ₐ[O] k` to a field which vanishes on
+the annihilator of {lean}`L` has a nonzero joint eigenvector $`v` in $`k \otimes_{O} L`. Here
+{lean}`A` need not be finite over {lean}`O`, as for a polynomial algebra on Hecke operators: its
+image $`A / \operatorname{Ann}_A L` in $`\operatorname{End}_O L` is. -/
 theorem exists_ne_zero_forall_baseChange_eq_smul_of_annihilator_le_of_isNoetherian
     [IsNoetherian O L] (φ : A →ₐ[O] k)
     (h : Module.annihilator A L ≤ RingHom.ker (φ : A →+* k)) :

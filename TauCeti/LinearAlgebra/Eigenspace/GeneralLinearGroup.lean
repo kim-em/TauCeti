@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Decomposition
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of linear automorphisms
@@ -19,14 +22,14 @@ transport along a linear equivalence preserves eigenvalues.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.hasEigenvalue_inv_iff`: `μ` is an eigenvalue of `g⁻¹` exactly
-  when `μ⁻¹` is an eigenvalue of `g`.
-* `LinearMap.GeneralLinearGroup.genEigenspace_inv`: the generalized `μ⁻¹`-eigenspace of `g⁻¹`
-  equals the generalized `μ`-eigenspace of `g`.
-* `LinearMap.GeneralLinearGroup.iSup_maxGenEigenspace_inv`: the span of the maximal generalized
-  eigenspaces of `g⁻¹` equals that of `g`.
-* `LinearMap.GeneralLinearGroup.hasEigenvalue_congrLinearEquiv_iff`: transport along a linear
-  equivalence preserves eigenvalues.
+* {forward}`LinearMap.GeneralLinearGroup.hasEigenvalue_inv_iff`: $`\mu` is an eigenvalue of
+  $`g^{-1}` exactly when $`\mu^{-1}` is an eigenvalue of $`g`.
+* {forward}`LinearMap.GeneralLinearGroup.genEigenspace_inv`: the generalized $`\mu^{-1}`-eigenspace
+  of $`g^{-1}` equals the generalized $`\mu`-eigenspace of $`g`.
+* {forward}`LinearMap.GeneralLinearGroup.iSup_maxGenEigenspace_inv`: the span of the maximal
+  generalized eigenspaces of $`g^{-1}` equals that of $`g`.
+* {forward}`LinearMap.GeneralLinearGroup.hasEigenvalue_congrLinearEquiv_iff`: transport along a
+  linear equivalence preserves eigenvalues.
 -/
 
 public section
@@ -37,7 +40,8 @@ open Module
 
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- `μ` is an eigenvalue of the inverse of `g` exactly when `μ⁻¹` is an eigenvalue of `g`. -/
+/-- {lean}`μ` is an eigenvalue of the inverse of {lean}`g` exactly when $`\mu^{-1}` is an eigenvalue
+of {lean}`g`. -/
 @[simp]
 theorem hasEigenvalue_inv_iff (g : GeneralLinearGroup K V) (μ : Kˣ) :
     Module.End.HasEigenvalue ((g⁻¹ : GeneralLinearGroup K V) : End K V) μ ↔
@@ -67,8 +71,8 @@ theorem hasEigenvalue_congrLinearEquiv_iff (e : V ≃ₗ[K] W) (g : GeneralLinea
   (TauCeti.hasEigenvalue_iff_of_intertwine (e := e) (g := (congrLinearEquiv e g : End K W))
     (fun x ↦ by simp) μ).symm
 
-/-- The generalized `μ⁻¹`-eigenspace of the inverse `g⁻¹` of a linear automorphism equals the
-generalized `μ`-eigenspace of `g`. -/
+/-- The generalized $`\mu^{-1}`-eigenspace of the inverse $`g^{-1}` of a linear automorphism equals
+the generalized {lean}`μ`-eigenspace of {lean}`g`. -/
 theorem genEigenspace_inv (g : GeneralLinearGroup K V) (μ : K) (k : ℕ∞) :
     Module.End.genEigenspace ((g⁻¹ : GeneralLinearGroup K V) : End K V) μ⁻¹ k =
       Module.End.genEigenspace (g : End K V) μ k := by
@@ -101,7 +105,7 @@ theorem genEigenspace_inv (g : GeneralLinearGroup K V) (μ : K) (k : ℕ∞) :
   rw [LinearMap.mem_ker] at hv ⊢
   rw [hfac, hcomm.mul_pow, mul_apply_eq_comp, hv, map_zero]
 
-/-- The span of the maximal generalized eigenspaces of `g⁻¹` equals that of `g`. -/
+/-- The span of the maximal generalized eigenspaces of $`g^{-1}` equals that of {lean}`g`. -/
 theorem iSup_maxGenEigenspace_inv (g : GeneralLinearGroup K V) :
     ⨆ μ, Module.End.maxGenEigenspace ((g⁻¹ : GeneralLinearGroup K V) : End K V) μ =
       ⨆ μ, Module.End.maxGenEigenspace (g : End K V) μ := by

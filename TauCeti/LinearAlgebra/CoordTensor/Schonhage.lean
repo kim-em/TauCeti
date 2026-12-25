@@ -10,37 +10,40 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schönhage's example
 
-We combine a `k × n` outer product with an independent scalar product of length `m`.
-Schönhage chooses `m = (k - 1) * (n - 1)`, with subtraction in `ℕ`. For `k = n = 4`
-this gives `m = 9`. Over a nontrivial commutative ring, the exact rank is then 25 and
+We combine a $`k \times n` outer product with an independent scalar product of length $`m`.
+Schönhage chooses $`m = (k - 1) \cdot (n - 1)`, with subtraction in $`\mathbb{N}`. For $`k = n = 4`
+this gives $`m = 9`. Over a nontrivial commutative ring, the exact rank is then 25 and
 the border rank is 17. The summands have border ranks 16 and 9, so border rank fails
 to be additive. This saving is an input to the application of
 Schönhage's asymptotic sum inequality to matrix multiplication.
 
 ## Main results
 
-* `TauCeti.CoordTensor.tensorRank_mmRect_add_mmRect`: the exact tensor rank is `k * n + m`
-  over any nontrivial commutative semiring.
-* `TauCeti.CoordTensor.hasBorderDecomposition_mmRect_add_mmRect`: when
-  `m = (k - 1) * (n - 1)`, there is a degree-two approximation with `k * n + 1` terms
+* {forward}`TauCeti.CoordTensor.tensorRank_mmRect_add_mmRect`: the exact tensor rank is
+  $`k \cdot n + m` over any nontrivial commutative semiring.
+* {forward}`TauCeti.CoordTensor.hasBorderDecomposition_mmRect_add_mmRect`: when
+  $`m = (k - 1) \cdot (n - 1)`, there is a degree-two approximation with $`k \cdot n + 1` terms
   over any commutative ring, including when either outer dimension is zero.
-* `TauCeti.CoordTensor.borderRank_mmRect_add_mmRect_le`: the resulting border rank bound.
-* `TauCeti.CoordTensor.le_borderRank_mmRect_add_mmRect`: the border rank is at least
-  `k * n + 1` for every `m > 0` over a nontrivial commutative semiring.
-* `TauCeti.CoordTensor.borderRank_mmRect_add_mmRect_eq`: over a nontrivial commutative ring,
-  the bound is sharp when `k, n ≥ 2`, giving border ranks `10` and `17` for `k = n = 3`
-  and `k = n = 4`, respectively.
-* `TauCeti.CoordTensor.borderRank_mmRect_add_mmRect_lt`: over the same rings, border rank
-  is strictly subadditive in this example whenever `(k - 1) * (n - 1) > 1`.
+* {forward}`TauCeti.CoordTensor.borderRank_mmRect_add_mmRect_le`: the resulting border rank bound.
+* {forward}`TauCeti.CoordTensor.le_borderRank_mmRect_add_mmRect`: the border rank is at least
+  $`k \cdot n + 1` for every $`m > 0` over a nontrivial commutative semiring.
+* {forward}`TauCeti.CoordTensor.borderRank_mmRect_add_mmRect_eq`: over a nontrivial commutative
+  ring, the bound is sharp when $`k, n \ge 2`, giving border ranks $`10` and $`17` for $`k = n = 3`
+  and $`k = n = 4`, respectively.
+* {forward}`TauCeti.CoordTensor.borderRank_mmRect_add_mmRect_lt`: over the same rings, border rank
+  is strictly subadditive in this example whenever $`(k - 1) \cdot (n - 1) > 1`.
 
 ## References
 
-* A. Schönhage, *Partial and total matrix multiplication*, SIAM J. Comput. 10 (1981).
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys
+* A. Schönhage, _Partial and total matrix multiplication_, SIAM J. Comput. 10 (1981).
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys
   5 (2013), Lemma 7.1, pp. 29–30.
 -/
 
@@ -213,8 +216,8 @@ end Schonhage
 
 open Schonhage
 
-/-- The direct sum of a `k × n` outer product and a scalar product of length `m` has
-tensor rank `k * n + m` over every nontrivial commutative semiring. -/
+/-- The direct sum of a $`k \times n` outer product and a scalar product of length {lean}`m` has
+tensor rank $`k \cdot n + m` over every nontrivial commutative semiring. -/
 @[simp]
 public theorem tensorRank_mmRect_add_mmRect (F : Type*) [CommSemiring F] [Nontrivial F]
     (k n m : ℕ) :
@@ -331,8 +334,9 @@ private theorem hasBorderDecomposition_mmRect_add_mmRect_succ [CommRing F] (k n 
 
 end Schonhage
 
-/-- Over any commutative ring, the direct sum of a `k × n` outer product and a scalar product
-of length `(k - 1) * (n - 1)` has a degree-two approximate decomposition with `k * n + 1` terms. -/
+/-- Over any commutative ring, the direct sum of a $`k \times n` outer product and a scalar product
+of length $`(k - 1) \cdot (n - 1)` has a degree-two approximate decomposition with $`k \cdot n + 1`
+terms. -/
 public theorem hasBorderDecomposition_mmRect_add_mmRect (F : Type*) [CommRing F] (k n : ℕ) :
     (mmRect F k 1 n + mmRect F 1 ((k - 1) * (n - 1)) 1).HasBorderDecomposition 2
       (k * n + 1) := by
@@ -346,7 +350,7 @@ public theorem hasBorderDecomposition_mmRect_add_mmRect (F : Type*) [CommRing F]
     exact (tensorRank_mmRect_add_mmRect_le _ _ _).trans (by simp)
 
 /-- Schönhage's bound on the border rank of an outer product computed simultaneously
-with a scalar product of length `(k - 1) * (n - 1)`. -/
+with a scalar product of length $`(k - 1) \cdot (n - 1)`. -/
 public theorem borderRank_mmRect_add_mmRect_le (F : Type*) [CommRing F] (k n : ℕ) :
     (mmRect F k 1 n + mmRect F 1 ((k - 1) * (n - 1)) 1).borderRank ≤ k * n + 1 :=
   (hasBorderDecomposition_mmRect_add_mmRect F k n).borderRank_le
@@ -379,7 +383,7 @@ public theorem borderRank_mmRect_add_mmRect_eq (F : Type*) [CommRing F] [Nontriv
 
 /-- Over a nontrivial commutative ring, border rank is strictly subadditive in Schönhage's
 example when the scalar product has length greater than one.
-In particular, at `k = n = 3` the comparison is `10 < 9 + 4`. -/
+In particular, at $`k = n = 3` the comparison is $`10 < 9 + 4`. -/
 public theorem borderRank_mmRect_add_mmRect_lt (F : Type*) [CommRing F] [Nontrivial F]
     (k n : ℕ) (h : 1 < (k - 1) * (n - 1)) :
     (mmRect F k 1 n + mmRect F 1 ((k - 1) * (n - 1)) 1).borderRank <

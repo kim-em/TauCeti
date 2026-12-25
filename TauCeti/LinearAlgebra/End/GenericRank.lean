@@ -9,13 +9,16 @@ public import TauCeti.LinearAlgebra.Matrix.Rank.Polynomial
 public import TauCeti.Topology.Algebra.MvPolynomial.Zariski.Module
 import TauCeti.LinearAlgebra.Matrix.Rank.Closed
 
+set_option doc.verso true
+
 /-!
 # Generic ranks of restricted powers in linear families
 
-Let `φ : V →ₗ[K] Module.End K M` be a linear family of endomorphisms of a finite-dimensional
-space over an infinite field. Given finitely many subspaces `S i` and exponents `k i`, the
-ranks of `(φ x) ^ (k i)` restricted to `S i` attain all their individual maxima simultaneously
-on a polynomial Zariski open dense subset of `V`. The subspaces need not be invariant.
+Let $`\varphi`, a $`K`-linear map from $`V` to the $`K`-endomorphisms of $`M` be a linear family of
+endomorphisms of a finite-dimensional space over an infinite field. Given finitely many subspaces
+$`S(i)` and exponents $`k(i)`, the ranks of $`(\varphi x)^{k i}` restricted to $`S(i)` attain all
+their individual maxima simultaneously on a polynomial Zariski open dense subset of $`V`. The
+subspaces need not be invariant.
 
 Taking the subspaces to be graded pieces gives the simultaneous maximization of any finite
 table of graded path ranks. Powers reuse the same parameters, so this assertion does not
@@ -23,7 +26,7 @@ require independent coefficients in different powers.
 
 ## References
 
-* A. Zelevinsky, *Multisegment duality, canonical bases and total positivity*, Doc. Math.
+* A. Zelevinsky, _Multisegment duality, canonical bases and total positivity_, Doc. Math.
   Extra Vol. ICM 1998, III, 409–417, §2.
 * H. Atobe, S. Kondo, S. Yasuda, *Local newforms for the general linear groups over a
   non-archimedean local field*, Forum of Mathematics, Pi 10 (2022), e24, §3.1.

@@ -13,27 +13,35 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating
 import TauCeti.Data.Fin.Interleave
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge products of families of vectors
 
-For a family `v : Fin (n + 1) → M`, the wedge product `ιMulti R n (v ∘ p.succAbove)` omits the
-factor `v p`. Multiplying it on the left by `ι R (v p)` restores the full wedge product up to the
-sign `(-1)^p` of moving `v p` back to position `p`
-(`ExteriorAlgebra.ι_mul_ιMulti_comp_succAbove`). Multiplying by any other factor `ι R (v i)`
-gives `0`, since `v i` then occurs twice (`ExteriorAlgebra.ι_mul_ιMulti_comp_succAbove_of_ne`).
+For a family {forward_lean (ns := ExteriorAlgebra)}`v : Fin (n + 1) → M`, the wedge product
+$`\operatorname{\iota Multi}(R, n, v \circ \operatorname{succAbove}(p))` omits the factor $`v(p)`.
+Multiplying it on the left by $`\iota(R, v(p))` restores the full wedge product up to the sign
+$`(-1)^p` of moving $`v(p)` back to position $`p`
+({forward}`ExteriorAlgebra.ι_mul_ιMulti_comp_succAbove`). Multiplying by any other factor
+$`\iota(R, v(i))` gives $`0`, since $`v(i)` then occurs twice
+({forward}`ExteriorAlgebra.ι_mul_ιMulti_comp_succAbove_of_ne`).
 
-These are the identities behind the expansion of a top-degree form `d(∑_p (-1)^p f_p v̂_p)`, as
-in the coordinate expression of the exterior derivative of an `(n - 1)`-form.
+These are the identities behind the expansion of a top-degree form
+$`d(\sum_p (-1)^p f_p \hat{v}_p)`, as in the coordinate expression of the exterior derivative of an
+$`(n - 1)`-form.
 
-The wedge product of a basis `b` indexed by `Fin n` is a volume element: the coefficient `c` of
-`c • ιMulti R n b` is determined by the product (`Module.Basis.smul_ιMulti_injective`).
+The wedge product of a basis $`b` indexed by {forward_lean}`Fin n` is a volume element: the
+coefficient $`c` of $`c \cdot \operatorname{\iota Multi}(R, n, b)` is determined by the product
+({forward}`Module.Basis.smul_ιMulti_injective`).
 
-For vectors `v : Fin (2 * N) → M` and coefficients `C j i k`, the product of the `N` two-forms
-`∑ i k, C j i k • v i ∧ v k` is the signed sum over permutations
-`∑ σ, sign σ * ∏ j, C j (σ (2 j)) (σ (2 j + 1))` times the wedge product of `v`
-(`ExteriorAlgebra.prod_ofFn_sum_smul_ι_mul_ι`); the positions `2 j` and `2 j + 1` are written
-with `TauCeti.finSumFinInterleaveEquiv N`.
+For vectors {forward_lean (ns := ExteriorAlgebra)}`v : Fin (2 * N) → M` and coefficients
+$`C(j, i, k)`, the product of the $`N` two-forms $`\sum_{i, k} C(j, i, k) \cdot v(i) \wedge v(k)` is
+the signed sum over permutations
+$`\sum_{\sigma} \operatorname{sign}(\sigma) \prod_j C(j, \sigma(2 j), \sigma(2 j + 1))` times the
+wedge product of $`v` ({forward}`ExteriorAlgebra.prod_ofFn_sum_smul_ι_mul_ι`); the positions $`2 j`
+and $`2 j + 1` are written with {forward_lean}`TauCeti.finSumFinInterleaveEquiv N`.
 -/
 
 public section
@@ -42,8 +50,8 @@ namespace ExteriorAlgebra
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Wedging the omitted factor `v p` back in front of `v ∘ p.succAbove` gives `(-1)^p` times the
-full wedge product of `v`. -/
+/-- Wedging the omitted factor {lean}`v p` back in front of {lean}`v ∘ p.succAbove` gives $`(-1)^p`
+times the full wedge product of {lean}`v`. -/
 theorem ι_mul_ιMulti_comp_succAbove {n : ℕ} (v : Fin (n + 1) → M) (p : Fin (n + 1)) :
     ι R (v p) * ιMulti R n (v ∘ p.succAbove) = (-1 : R) ^ (p : ℕ) • ιMulti R (n + 1) v := by
   have hv : v ∘ p.succAbove = p.removeNth v := funext fun i ↦ (Fin.removeNth_apply p v i).symm
@@ -54,8 +62,8 @@ theorem ι_mul_ιMulti_comp_succAbove {n : ℕ} (v : Fin (n + 1) → M) (p : Fin
     Fin.insertNth_self_removeNth]
   simp [← Int.cast_smul_eq_zsmul R]
 
-/-- Wedging any factor `v i` other than the omitted one in front of `v ∘ p.succAbove` gives `0`,
-since `v i` already occurs among the remaining factors. -/
+/-- Wedging any factor {lean}`v i` other than the omitted one in front of {lean}`v ∘ p.succAbove`
+gives $`0`, since {lean}`v i` already occurs among the remaining factors. -/
 theorem ι_mul_ιMulti_comp_succAbove_of_ne {n : ℕ} (v : Fin (n + 1) → M) {i p : Fin (n + 1)}
     (h : i ≠ p) : ι R (v i) * ιMulti R n (v ∘ p.succAbove) = 0 := by
   obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq h
@@ -63,17 +71,19 @@ theorem ι_mul_ιMulti_comp_succAbove_of_ne {n : ℕ} (v : Fin (n + 1) → M) {i
   exact ιMulti_eq_zero_of_not_inj fun hinj ↦ Fin.succ_ne_zero k (hinj (by simp)).symm
 
 /-- The wedge product of a basis is a volume element whose multiples have a unique coefficient:
-`c • ιMulti R n b = d • ιMulti R n b` only if `c = d`. -/
+$`c \cdot \operatorname{\iota Multi}(R, n, b) = d \cdot \operatorname{\iota Multi}(R, n, b)` only if
+$`c = d`. -/
 theorem _root_.Module.Basis.smul_ιMulti_injective {n : ℕ} (b : Module.Basis (Fin n) R M) :
     Function.Injective fun c : R ↦ c • ιMulti R n b := fun c d h ↦ by
   simpa only [map_smul, liftAlternating_apply_ιMulti, Pi.single_eq_same, b.det_self,
     smul_eq_mul, mul_one] using
     congrArg (liftAlternating (Pi.single n b.det : ∀ i, M [⋀^Fin i]→ₗ[R] R)) h
 
-/-- **A product of two-forms.** For vectors `v : Fin (2 * N) → M` and coefficients `C j i k`, the
-product of the two-forms `∑ i k, C j i k • v i ∧ v k`, `j = 0, …, N - 1`, is the signed sum
-`∑ σ, sign σ * ∏ j, C j (σ (2 j)) (σ (2 j + 1))` over the permutations of `Fin (2 * N)` times the
-wedge product of `v`. -/
+/-- *A product of two-forms.* For vectors {lean}`v : Fin (2 * N) → M` and coefficients
+$`C(j, i, k)`, the product of the two-forms $`\sum_{i, k} C(j, i, k) \cdot v(i) \wedge v(k)`,
+$`j = 0, \ldots, N - 1`, is the signed sum
+$`\sum_{\sigma} \operatorname{sign}(\sigma) \prod_j C(j, \sigma(2 j), \sigma(2 j + 1))` over the
+permutations of {lean}`Fin (2 * N)` times the wedge product of {lean}`v`. -/
 theorem prod_ofFn_sum_smul_ι_mul_ι {N : ℕ} (C : Fin N → Fin (2 * N) → Fin (2 * N) → R)
     (v : Fin (2 * N) → M) :
     (List.ofFn fun j ↦ ∑ p : Fin (2 * N) × Fin (2 * N),

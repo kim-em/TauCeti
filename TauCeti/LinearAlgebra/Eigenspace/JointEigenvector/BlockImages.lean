@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso true
+
 /-!
 # Spanning images by joint eigenvectors of individual blocks
 
@@ -16,10 +18,15 @@ map is spanned by images of eigenvectors belonging to individual source blocks. 
 sends each block into a specified target submodule, each generator carries that target membership
 with the same label. Neither the source blocks nor their images have to be disjoint.
 
-The application to Hecke eigenforms is `New.Data.range_goodLift_le` in
-`grh/src/New/Determinant/Chain/NormOfChain.lean` of [grh-lean][short-proof] at `72fead1`.
+The application to Hecke eigenforms is [`New.Data.range_goodLift_le`][NormOfChain-499] in
+[grh/src/New/Determinant/Chain/NormOfChain.lean][NormOfChain] of [grh-lean][short-proof] at
+[72fead1][grhlean-72fead1].
 
 [short-proof]: https://github.com/lsernau/grh-lean
+
+[NormOfChain]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[NormOfChain-499]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean#L499
 -/
 
 public section
@@ -30,7 +37,7 @@ namespace LinearMap
 
 /-- The image of a sum of block-operator ranges is spanned by images of nonzero joint eigenvectors
 from individual blocks, with membership in the corresponding target submodule. The source
-operators `P b` need only commute with the operators `A i`; idempotence is not required. -/
+operators $`P(b)` need only commute with the operators $`A(i)`; idempotence is not required. -/
 theorem map_iSup_range_eq_span_jointEigenvectors {K V W ι β : Type*}
     [CommRing K] [AddCommGroup V] [Module K V] [AddCommMonoid W] [Module K W]
     (L : V →ₗ[K] W) (A : ι → End K V) (P : β → End K V) (Q : β → Submodule K W)

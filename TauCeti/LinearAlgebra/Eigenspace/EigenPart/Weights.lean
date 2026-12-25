@@ -10,14 +10,15 @@ import TauCeti.LinearAlgebra.FixedSubmodule
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Weight spaces above a fixed subspace
 
-Let the diagonal action fix a lower subspace `T` of `S` pointwise.
-For a weight `r ≠ 1`, the part of `S` with the other weights contains `T`.
-Its intersection with `T ⊔ A.eigenPart S (· = r)` is exactly `T`. A map preserving
-the flag that commutes with the action modulo `T` preserves the two subspaces
-in this intersection.
+Let the diagonal action fix a lower subspace $`T` of $`S` pointwise. For a weight $`r \ne 1`, the
+part of $`S` with the other weights contains $`T`. Its intersection with
+$`T \sqcup \operatorname{eigenPart}_A(S, (\cdot = r))` is exactly $`T`. A map preserving the flag
+that commutes with the action modulo $`T` preserves the two subspaces in this intersection.
 
 ## References
 
@@ -56,7 +57,7 @@ variable {u : End K E} (hu : ∀ v ∈ S, u v ∈ S) (hut : ∀ v ∈ T, u v ∈
   (hcomm : ∀ v ∈ S, A (u v) - u (A v) ∈ T)
 
 include hu hut hcomm in
-/-- A map that commutes modulo `T` and preserves the flag preserves the sum. -/
+/-- A map that commutes modulo {lean}`T` and preserves the flag preserves the sum. -/
 theorem apply_mem_sup_eigenPart :
     ∀ v ∈ T ⊔ A.eigenPart S (· = r), u v ∈ T ⊔ A.eigenPart S (· = r) := by
   intro v hv

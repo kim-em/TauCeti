@@ -9,40 +9,48 @@ public import Mathlib.RingTheory.Norm.Transitivity
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange
 public import TauCeti.RingTheory.TensorProduct.BaseChange.Algebra
 import TauCeti.RingTheory.TensorProduct.BaseChange.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a scalar action after base change, through a relative norm
 
-Let `F` be a commutative ring, `C → k` a map of commutative `F`-algebras with `k` free of finite
-rank over `C`, and `V` an `E`-module with a commuting action of `C`, free of finite rank over `E`.
-Then `E` acts on `k ⊗_C V` through `V` (`TauCeti.baseChangeModule`), commuting with `k`. This
-file proves, after base change to a commutative `F`-algebra `R`, on `R`-points:
+Let $`F` be a commutative ring, $`C \to k` a map of commutative $`F`-algebras with $`k` free of
+finite rank over $`C`, and $`V` an $`E`-module with a commuting action of $`C`, free of finite rank
+over $`E`. Then $`E` acts on $`k \otimes_C V` through $`V` ({name}`TauCeti.baseChangeModule`),
+commuting with $`k`. This file proves, after base change to a commutative $`F`-algebra $`R`, on
+$`R`-points:
 
-`det_{E ⊗_F R}(a | (E ⊗_F R) ⊗_E (k ⊗_C V)) = det_{E ⊗_F R}(Nm_{k ⊗_F R / C ⊗_F R}(a) | V_R)`
+$`\det_{E \otimes_F R}(a \mid (E \otimes_F R) \otimes_E (k \otimes_C V)) = \det_{E \otimes_F R}(\operatorname{Nm}_{k \otimes_F R / C \otimes_F R}(a) \mid V_R)`
 
-for `a ∈ k ⊗_F R`, with `V_R = (E ⊗_F R) ⊗_E V` (`TauCeti.smulDetBaseChange_baseChange`). Here
-`k ⊗_F R` is a `C ⊗_F R`-algebra through `algebraMap C k ⊗ id`
-(`TauCeti.baseChangeTensorAlgebra`). For the reflex norm of a CM type this is the `R`-points form
-of Milne, *Complex Multiplication*, Proposition 1.23. In the basis `1 ⊗ (κ_i ⊗ β_j)` over
-`E ⊗_F R`, built from the basis `κ_i ⊗ β_j` of `k ⊗_C V` over `E` (`TauCeti.baseChangeBasis`), the
-matrix of `a` is the block matrix whose blocks are the matrices of the entries of the matrix of
-multiplication by `a` on `k ⊗_F R`; these commute, so Sylvester's theorem (Mathlib's
-`Matrix.det_det`) computes its determinant.
+for $`a \in k \otimes_F R`, with $`V_R = (E \otimes_F R) \otimes_E V`
+({forward}`TauCeti.smulDetBaseChange_baseChange`). Here $`k \otimes_F R` is a
+$`C \otimes_F R`-algebra through {name}`algebraMap` from $`C` to $`k` tensored with
+$`\operatorname{id}` ({name}`TauCeti.baseChangeTensorAlgebra`). For the reflex norm of a CM type
+this is the $`R`-points form of Milne, _Complex Multiplication_, Proposition 1.23. In the basis
+$`1 \otimes (\kappa_i \otimes \beta_j)` over $`E \otimes_F R`, built from the basis
+$`\kappa_i \otimes \beta_j` of $`k \otimes_C V` over $`E` ({name}`TauCeti.baseChangeBasis`), the
+matrix of $`a` is the block matrix whose blocks are the matrices of the entries of the matrix of
+multiplication by $`a` on $`k \otimes_F R`; these commute, so Sylvester's theorem (Mathlib's
+{name}`Matrix.det_det`) computes its determinant.
 
-On `R = F = ℤ` and `a ⊗ 1` it gives the identity before base change,
-`det_E(a | k ⊗_C V) = det_E(Nm_{k/C}(a) | V)` for `a ∈ k`, `k` free over `C` and `V` free over `E`
-(`TauCeti.smulDet_baseChange`). If `k` has infinite rank over `C` or `V` has infinite rank over
-`E`, both sides of it are the junk value `1`.
+On $`R = F = \mathbb{Z}` and $`a \otimes 1` it gives the identity before base change,
+$`\det_E(a \mid k \otimes_C V) = \det_E(\operatorname{Nm}_{k/C}(a) \mid V)` for $`a \in k`, $`k`
+free over $`C` and $`V` free over $`E` ({forward}`TauCeti.smulDet_baseChange`). If $`k` has infinite
+rank over $`C` or $`V` has infinite rank over $`E`, both sides of it are the junk value $`1`.
 
 ## Main results
 
-* `TauCeti.smulDetBaseChange_baseChange`: the determinant after base change on `k ⊗_C V` is the
-  determinant after base change on `V` of the relative norm `Nm_{k ⊗_F R / C ⊗_F R}`.
-* `TauCeti.smulDet_baseChange`: `det_E(a | k ⊗_C V) = det_E(Nm_{k/C}(a) | V)`.
+* {forward}`TauCeti.smulDetBaseChange_baseChange`: the determinant after base change on
+  $`k \otimes_C V` is the determinant after base change on $`V` of the relative norm
+  $`\operatorname{Nm}_{k \otimes_F R / C \otimes_F R}`.
+* {forward}`TauCeti.smulDet_baseChange`:
+  $`\det_E(a \mid k \otimes_C V) = \det_E(\operatorname{Nm}_{k/C}(a) \mid V)`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Proposition 1.23, p.16.
+* J. S. Milne, _Complex Multiplication_, §1, Proposition 1.23, p.16.
 -/
 
 public section
@@ -64,12 +72,14 @@ variable (E V : Type*) [CommRing E] [Algebra F E] [AddCommGroup V] [Module E V] 
 attribute [local instance 100] baseChangeModule
 attribute [local instance] smulCommClass_baseChangeModule isScalarTower_baseChangeModule
 
-/-- **The determinant after base change through a relative norm.** For `k` free of finite rank
-over `C`, `V` free of finite rank over `E` and `a ∈ k ⊗_F R`, the determinant over `E ⊗_F R` of
-`a` acting on `(E ⊗_F R) ⊗_E (k ⊗_C V)` is that of `Nm_{k ⊗_F R / C ⊗_F R}(a)` acting on
-`(E ⊗_F R) ⊗_E V`. On `R = F = ℤ` at `a ⊗ 1`, together with
-`TauCeti.norm_baseChangeTensorAlgebra_tmul_one`, this gives the finite-rank case of
-`TauCeti.smulDet_baseChange`. -/
+/-- *The determinant after base change through a relative norm.* For {lean}`k` free of finite rank
+over {lean}`C`, {lean}`V` free of finite rank over {lean}`E` and $`a \in k \otimes_F R`, the
+determinant over $`E \otimes_F R` of {lean}`a` acting on
+$`(E \otimes_F R) \otimes_E (k \otimes_C V)` is that of
+$`\operatorname{Nm}_{k \otimes_F R / C \otimes_F R}(a)` acting on $`(E \otimes_F R) \otimes_E V`. On
+$`R = F = \mathbb{Z}` at $`a \otimes 1`, together with
+{name}`TauCeti.norm_baseChangeTensorAlgebra_tmul_one`, this gives the finite-rank case of
+{forward}`TauCeti.smulDet_baseChange`. -/
 theorem smulDetBaseChange_baseChange [Module.Free C k] [Module.Finite C k] [Module.Free E V]
     [Module.Finite E V] (a : k ⊗[F] R) :
     smulDetBaseChange F E k (k ⊗[C] V) R a =
@@ -114,8 +124,9 @@ section NoBaseChange
 variable {C k E V : Type*} [CommRing C] [CommRing k] [Algebra C k] [CommRing E] [AddCommGroup V]
   [Module E V] [Module C V] [SMulCommClass E C V]
 
-/-- On `R = F = ℤ`, `TauCeti.smulDetBaseChange_baseChange` at `a ⊗ 1` is the identity
-`det_E(a | k ⊗_C V) ⊗ 1 = det_E(Nm_{k/C}(a) | V) ⊗ 1`. -/
+/-- On $`R = F = \mathbb{Z}`, {name}`TauCeti.smulDetBaseChange_baseChange` at $`a \otimes 1` is the
+identity
+$`\det_E(a \mid k \otimes_C V) \otimes 1 = \det_E(\operatorname{Nm}_{k/C}(a) \mid V) \otimes 1`. -/
 private theorem smulDet_baseChange_of_finite [Module.Free C k] [Module.Finite C k]
     [Module.Free E V] [Module.Finite E V] (a : k) :
     smulDet E k (k ⊗[C] V) a = smulDet E C V (Algebra.norm C a) := by
@@ -129,9 +140,10 @@ private theorem smulDet_baseChange_of_finite [Module.Free C k] [Module.Finite C 
   -- `E ⊗_ℤ ℤ ≃ E` sends `x ⊗ 1` to `x`.
   simpa using congrArg (Algebra.TensorProduct.rid ℤ ℤ E) h
 
-/-- **Base change of the determinant of a scalar action.** For `a ∈ k`,
-`det_E(a | k ⊗_C V) = det_E(Nm_{k/C}(a) | V)` for `k` free over `C` and `V` free over `E`. If `k`
-has infinite rank over `C` or `V` has infinite rank over `E`, both sides are the junk value `1`. -/
+/-- *Base change of the determinant of a scalar action.* For $`a \in k`,
+$`\det_E(a \mid k \otimes_C V) = \det_E(\operatorname{Nm}_{k/C}(a) \mid V)` for {lean}`k` free over
+{lean}`C` and {lean}`V` free over {lean}`E`. If {lean}`k` has infinite rank over {lean}`C` or
+{lean}`V` has infinite rank over {lean}`E`, both sides are the junk value $`1`. -/
 theorem smulDet_baseChange [Module.Free C k] [Module.Free E V] (a : k) :
     smulDet E k (k ⊗[C] V) a = smulDet E C V (Algebra.norm C a) := by
   by_cases h : Module.Finite C k ∧ Module.Finite E V

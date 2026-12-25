@@ -13,66 +13,78 @@ public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 import Mathlib.Algebra.Module.BigOperators
 import TauCeti.RingTheory.Nilpotent.Exp.Basic
 public import Mathlib.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a nilpotent or locally nilpotent endomorphism
 
-Let `f` be an endomorphism of a module `M` over a semiring `R`, where `M` is also a `ℚ`-vector
-space. Call `f` *locally nilpotent* when every vector is killed by some power of `f`, the power
-depending on the vector. Then the exponential series
+Let $`f` be an endomorphism of a module $`M` over a semiring $`R`, where $`M` is also a
+$`\mathbb{Q}`-vector space. Call $`f` _locally nilpotent_ when every vector is killed by some power
+of $`f`, the power depending on the vector. Then the exponential series
 
-`exp f x = ∑ i, (fⁱ x) / i!`
+$`\exp(f)(x) = \sum_i f^i(x) / i!`
 
-is a finite sum at every vector, and `Module.End.locallyNilpotentExp f hf` is the resulting
-`R`-linear automorphism of `M`. Its inverse is the exponential of `-f`.
+is a finite sum at every vector, and {forward}`Module.End.locallyNilpotentExp` turns $`f`, with a
+proof of its local nilpotence, into the resulting $`R`-linear automorphism of $`M`.
+Its inverse is the exponential of $`-f`.
 
-Mathlib's `IsNilpotent.exp` exponentiates an element of a `ℚ`-algebra that is nilpotent, so for an
-endomorphism it needs a power of `f` killing every vector at once. For nilpotent `f` the two
-exponentials agree (`Module.End.locallyNilpotentExp_eq_exp`). Local nilpotence without a uniform
-bound is the situation of the adjoint action of a Chevalley generator on a Lie algebra presented by
-generators and relations, such as Mathlib's Serre construction `Matrix.ToLieAlgebra`, which is not
-known to be finite-dimensional in advance.
+Mathlib's {name}`IsNilpotent.exp` exponentiates an element of a $`\mathbb{Q}`-algebra that is
+nilpotent, so for an endomorphism it needs a power of $`f` killing every vector at once. For
+nilpotent $`f` the two exponentials agree ({forward}`Module.End.locallyNilpotentExp_eq_exp`). Local
+nilpotence without a uniform bound is the situation of the adjoint action of a Chevalley generator
+on a Lie algebra presented by generators and relations, such as Mathlib's Serre construction
+{name (scope := "Mathlib.Algebra.Lie.SerreConstruction")}`Matrix.ToLieAlgebra`, which is not known
+to be finite-dimensional in advance.
 
 The section on nilpotent exponentials and algebra automorphisms is adapted from
-`Mei/LinearAlgebra/End/Exp.lean` in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[Mei/LinearAlgebra/End/Exp.lean][Exp] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
 
 ## Main definitions
 
-* `Module.End.locallyNilpotentExp`: the exponential of a locally nilpotent endomorphism, as a
-  linear automorphism.
-* `Module.End.expAlgEquiv`: the exponential of a nilpotent derivation, as an algebra automorphism.
+* {forward}`Module.End.locallyNilpotentExp`: the exponential of a locally nilpotent endomorphism, as
+  a linear automorphism.
+* {forward}`Module.End.expAlgEquiv`: the exponential of a nilpotent derivation, as an algebra
+  automorphism.
 
 ## Main results
 
-* `Module.End.locallyNilpotentExp_apply_eq_sum`: at a vector killed by `f ^ k`, the exponential is
-  the exponential series truncated at length `k`.
-* `Module.End.locallyNilpotentExp_apply_eq_exp_restrict`: on an `f`-stable subspace where `f` is
-  nilpotent, the exponential is Mathlib's `IsNilpotent.exp` of the restriction.
-* `Module.End.locallyNilpotentExp_symm_apply_eq_sum`: the inverse is the exponential series of
-  `-f`.
-* `Module.End.locallyNilpotentExp_symm`: the inverse is the exponential of `-f`.
-* `Module.End.map_locallyNilpotentExp`: an additive map intertwining two locally nilpotent
+* {forward}`Module.End.locallyNilpotentExp_apply_eq_sum`: at a vector killed by $`f^k`, the
+  exponential is the exponential series truncated at length $`k`.
+* {forward}`Module.End.locallyNilpotentExp_apply_eq_exp_restrict`: on an $`f`-stable subspace where
+  $`f` is nilpotent, the exponential is Mathlib's {name}`IsNilpotent.exp` of the restriction.
+* {forward}`Module.End.locallyNilpotentExp_symm_apply_eq_sum`: the inverse is the exponential series
+  of $`-f`.
+* {forward}`Module.End.locallyNilpotentExp_symm`: the inverse is the exponential of $`-f`.
+* {forward}`Module.End.map_locallyNilpotentExp`: an additive map intertwining two locally nilpotent
   endomorphisms intertwines their exponentials.
-* `Module.End.exists_restrict_toRatLinearMap_pow_eq_zero`: a vector killed by `f ^ n` lies in an
-  `f`-stable `ℚ`-subspace on which `f ^ n` vanishes.
-* `Module.End.exists_pow_locallyNilpotentExp_sub_one_apply_eq_zero`: the exponential of a locally
-  nilpotent endomorphism is locally unipotent.
-* `Module.End.locallyNilpotentExp_add_of_commute`: the exponential of a sum of commuting locally
-  nilpotent endomorphisms is the composite of their exponentials.
-* `Module.End.locallyNilpotentExp_lsmul_add_smul`: for `t` acting locally nilpotently,
-  `e^{(y + z) t} = e^{y t} e^{z t}`.
-* `Module.End.locallyNilpotentExp_eq_exp`: for nilpotent `f` the exponential is
-  `IsNilpotent.exp f`.
-* `Module.End.map_exp`: an additive map intertwining two nilpotent endomorphisms intertwines
-  their exponentials `IsNilpotent.exp`.
-* `Module.End.restrictScalars_exp`: scalar restriction commutes with `IsNilpotent.exp`.
-* `Module.End.exp_apply_mem_of_forall_mem`: `IsNilpotent.exp` of an endomorphism preserves every
-  submodule stable under it whose coefficient semiring carries a compatible `ℚ`-action.
-* `Module.End.exp_apply_of_apply_eq_zero`: the exponential of a nilpotent endomorphism fixes the
-  vectors in its kernel.
-* `LinearMap.exp_bilinear_of_leibniz`: a Leibniz-compatible bilinear pairing intertwines the
-  exponentials of nilpotent endomorphisms.
+* {forward}`Module.End.exists_restrict_toRatLinearMap_pow_eq_zero`: a vector killed by $`f^n` lies
+  in an $`f`-stable $`\mathbb{Q}`-subspace on which $`f^n` vanishes.
+* {forward}`Module.End.exists_pow_locallyNilpotentExp_sub_one_apply_eq_zero`: the exponential of a
+  locally nilpotent endomorphism is locally unipotent.
+* {forward}`Module.End.locallyNilpotentExp_add_of_commute`: the exponential of a sum of commuting
+  locally nilpotent endomorphisms is the composite of their exponentials.
+* {forward}`Module.End.locallyNilpotentExp_lsmul_add_smul`: for $`t` acting locally nilpotently,
+  $`e^{(y + z) t} = e^{y t} e^{z t}`.
+* {forward}`Module.End.locallyNilpotentExp_eq_exp`: for nilpotent $`f` the exponential is
+  {name}`IsNilpotent.exp` of $`f`.
+* {forward}`Module.End.map_exp`: an additive map intertwining two nilpotent endomorphisms
+  intertwines their exponentials {name}`IsNilpotent.exp`.
+* {forward}`Module.End.restrictScalars_exp`: scalar restriction commutes with
+  {name}`IsNilpotent.exp`.
+* {forward}`Module.End.exp_apply_mem_of_forall_mem`: {name}`IsNilpotent.exp` of an endomorphism
+  preserves every submodule stable under it whose coefficient semiring carries a compatible
+  $`\mathbb{Q}`-action.
+* {forward}`Module.End.exp_apply_of_apply_eq_zero`: the exponential of a nilpotent endomorphism
+  fixes the vectors in its kernel.
+* {forward}`LinearMap.exp_bilinear_of_leibniz`: a Leibniz-compatible bilinear pairing intertwines
+  the exponentials of nilpotent endomorphisms.
+
+[Exp]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/End/Exp.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -86,28 +98,29 @@ variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M] [Module ℚ M]
 
 variable (hf : ∀ x, ∃ n, (f ^ n) x = 0)
 
-/-- The truncated exponential series `∑ (fⁱ x) / i!`, as a linear map. -/
+/-- The truncated exponential series $`\sum_i f^i(x) / i!`, as a linear map. -/
 private noncomputable abbrev expLinearMap : M →ₗ[R] M :=
   locallyNilpotentSeries f hf fun i ↦ (i.factorial : ℚ)⁻¹
 
-/-- Viewing `f` as a `ℚ`-linear map does not change its values. -/
+/-- Viewing {lean}`f` as a $`\mathbb{Q}`-linear map does not change its values. -/
 private theorem toRatLinearMap_apply (v : M) : f.toAddMonoidHom.toRatLinearMap v = f v := by
   rw [AddMonoidHom.coe_toRatLinearMap, LinearMap.toAddMonoidHom_coe]
 
-/-- Viewing `f` as a `ℚ`-linear map does not change its powers. -/
+/-- Viewing {lean}`f` as a $`\mathbb{Q}`-linear map does not change its powers. -/
 private theorem toRatLinearMap_pow_apply (n : ℕ) (v : M) :
     (f.toAddMonoidHom.toRatLinearMap ^ n) v = (f ^ n) v := by
   rw [_root_.pow_apply_eq_iterate, _root_.pow_apply_eq_iterate, AddMonoidHom.coe_toRatLinearMap,
     LinearMap.toAddMonoidHom_coe]
 
-/-- The kernel of `f ^ n`, viewed as a `ℚ`-linear map, consists of the vectors killed by
-`f ^ n`. -/
+/-- The kernel of $`f^n`, viewed as a $`\mathbb{Q}`-linear map, consists of the vectors killed by
+$`f^n`. -/
 private theorem mem_ker_toRatLinearMap_pow_iff {n : ℕ} {x : M} :
     x ∈ LinearMap.ker (f.toAddMonoidHom.toRatLinearMap ^ n) ↔ (f ^ n) x = 0 := by
   rw [LinearMap.mem_ker, toRatLinearMap_pow_apply]
 
-/-- **A nilpotent piece around a vector.** A vector killed by `f ^ n` lies in an `f`-stable
-`ℚ`-subspace on which the `n`-th power of `f` vanishes, namely the kernel of `f ^ n`. -/
+/-- *A nilpotent piece around a vector.* A vector killed by $`f^n` lies in an {lean}`f`-stable
+$`\mathbb{Q}`-subspace on which the {lean}`n`-th power of {lean}`f` vanishes, namely the kernel of
+$`f^n`. -/
 theorem exists_restrict_toRatLinearMap_pow_eq_zero {x : M} {n : ℕ} (hx : (f ^ n) x = 0) :
     ∃ (V : Submodule ℚ M) (hV : ∀ v ∈ V, f.toAddMonoidHom.toRatLinearMap v ∈ V),
       x ∈ V ∧ f.toAddMonoidHom.toRatLinearMap.restrict hV ^ n = 0 :=
@@ -115,8 +128,9 @@ theorem exists_restrict_toRatLinearMap_pow_eq_zero {x : M} {n : ℕ} (hx : (f ^ 
     fun _ hv ↦ apply_mem_ker_pow_of_commute (Commute.refl _) hv,
     (mem_ker_toRatLinearMap_pow_iff f).2 hx, restrict_pow_eq_zero_of_le_ker _ le_rfl⟩
 
-/-- On an `f`-stable `ℚ`-subspace `V` on which `f` is nilpotent, the exponential series of `f` at
-a vector of `V` is Mathlib's `IsNilpotent.exp` of the restriction of `f` to `V`. -/
+/-- On an {lean}`f`-stable $`\mathbb{Q}`-subspace {lean}`V` on which {lean}`f` is nilpotent, the
+exponential series of {lean}`f` at a vector of {lean}`V` is Mathlib's {name}`IsNilpotent.exp` of the
+restriction of {lean}`f` to {lean}`V`. -/
 private theorem coe_exp_restrict_apply {V : Submodule ℚ M}
     (hV : ∀ v ∈ V, f.toAddMonoidHom.toRatLinearMap v ∈ V) {n : ℕ}
     (hn : f.toAddMonoidHom.toRatLinearMap.restrict hV ^ n = 0) (v : V) :
@@ -130,10 +144,11 @@ private theorem coe_exp_restrict_apply {V : Submodule ℚ M}
     LinearMap.sum_apply, Submodule.coe_sum]
   exact sum_congr rfl fun i _ ↦ by rw [LinearMap.smul_apply, Submodule.coe_smul, hpow]
 
-/-- The exponential series of `-f` inverts that of `f`. At a vector killed by `f ^ n`, this is
-Mathlib's `IsNilpotent.exp_neg_mul_exp_self` for the restriction of `f` to an `f`-stable
-`ℚ`-subspace containing the vector on which `f` is nilpotent. The endomorphism `-f` is passed as
-any `g` equal to it, so that both composites of the two series are instances. -/
+/-- The exponential series of $`-f` inverts that of {lean}`f`. At a vector killed by $`f^n`, this is
+Mathlib's {name}`IsNilpotent.exp_neg_mul_exp_self` for the restriction of {lean}`f` to an
+{lean}`f`-stable $`\mathbb{Q}`-subspace containing the vector on which {lean}`f` is nilpotent. The
+endomorphism $`-f` is passed as any {lean}`g` equal to it, so that both composites of the two series
+are instances. -/
 private theorem expLinearMap_expLinearMap_of_eq_neg {g : Module.End R M} (hfg : g = -f)
     (hg : ∀ x, ∃ n, (g ^ n) x = 0) (x : M) : expLinearMap g hg (expLinearMap f hf x) = x := by
   subst hfg
@@ -151,9 +166,10 @@ private theorem expLinearMap_expLinearMap_of_eq_neg {g : Module.End R M} (hfg : 
     hneg, ← _root_.mul_apply_eq_comp, IsNilpotent.exp_neg_mul_exp_self ⟨n, hnil⟩,
     _root_.one_apply_eq_self]
 
-/-- **The exponential of a locally nilpotent endomorphism.** If every vector of `M` is killed by
-some power of `f`, the exponential series `∑ (fⁱ x) / i!` is a finite sum at every vector `x`, and
-it defines an `R`-linear automorphism of `M` whose inverse is the exponential series of `-f`. -/
+/-- *The exponential of a locally nilpotent endomorphism.* If every vector of {lean}`M` is killed by
+some power of {lean}`f`, the exponential series $`\sum_i f^i(x) / i!` is a finite sum at every
+vector $`x`, and it defines an {lean}`R`-linear automorphism of {lean}`M` whose inverse is the
+exponential series of $`-f`. -/
 noncomputable def locallyNilpotentExp : M ≃ₗ[R] M :=
   LinearEquiv.ofLinearMap (expLinearMap f hf)
     (expLinearMap (-f) (by simpa only [neg_pow_apply_eq_zero_iff] using hf))
@@ -164,15 +180,15 @@ noncomputable def locallyNilpotentExp : M ≃ₗ[R] M :=
       expLinearMap_expLinearMap_of_eq_neg f hf rfl
         (by simpa only [neg_pow_apply_eq_zero_iff] using hf) x)
 
-/-- **The exponential as a truncated series.** At a vector killed by `f ^ k`, the exponential of
-`f` is its exponential series truncated at length `k`. -/
+/-- *The exponential as a truncated series.* At a vector killed by $`f^k`, the exponential of
+{lean}`f` is its exponential series truncated at length {lean}`k`. -/
 theorem locallyNilpotentExp_apply_eq_sum {x : M} {k : ℕ} (hk : (f ^ k) x = 0) :
     locallyNilpotentExp f hf x = ∑ i ∈ range k, (i.factorial : ℚ)⁻¹ • (f ^ i) x :=
   locallyNilpotentSeries_apply_eq_sum f hf _ hk
 
-/-- **The exponential on a nilpotent piece.** On an `f`-stable `ℚ`-subspace `V` on which `f` is
-nilpotent, the exponential of `f` at a vector of `V` is Mathlib's `IsNilpotent.exp` of the
-restriction of `f` to `V`. -/
+/-- *The exponential on a nilpotent piece.* On an {lean}`f`-stable $`\mathbb{Q}`-subspace {lean}`V`
+on which {lean}`f` is nilpotent, the exponential of {lean}`f` at a vector of {lean}`V` is Mathlib's
+{name}`IsNilpotent.exp` of the restriction of {lean}`f` to {lean}`V`. -/
 theorem locallyNilpotentExp_apply_eq_exp_restrict {V : Submodule ℚ M}
     (hV : ∀ v ∈ V, f.toAddMonoidHom.toRatLinearMap v ∈ V) {n : ℕ}
     (hn : f.toAddMonoidHom.toRatLinearMap.restrict hV ^ n = 0) (v : V) :
@@ -180,14 +196,14 @@ theorem locallyNilpotentExp_apply_eq_exp_restrict {V : Submodule ℚ M}
       (IsNilpotent.exp (f.toAddMonoidHom.toRatLinearMap.restrict hV) v : M) :=
   (coe_exp_restrict_apply f hf hV hn v).symm
 
-/-- **The inverse of the exponential.** At a vector killed by `f ^ k`, the inverse of the
-exponential of `f` is the exponential series of `-f` truncated at length `k`. -/
+/-- *The inverse of the exponential.* At a vector killed by $`f^k`, the inverse of the
+exponential of {lean}`f` is the exponential series of $`-f` truncated at length {lean}`k`. -/
 theorem locallyNilpotentExp_symm_apply_eq_sum {x : M} {k : ℕ} (hk : (f ^ k) x = 0) :
     (locallyNilpotentExp f hf).symm x = ∑ i ∈ range k, (i.factorial : ℚ)⁻¹ • ((-f) ^ i) x :=
   locallyNilpotentSeries_apply_eq_sum (-f) (by simpa only [neg_pow_apply_eq_zero_iff] using hf) _
     ((neg_pow_apply_eq_zero_iff f k x).2 hk)
 
-/-- **The inverse of the exponential is the exponential of `-f`.** -/
+/-- *The inverse of the exponential is the exponential of $`-f`.* -/
 @[simp]
 theorem locallyNilpotentExp_symm :
     (locallyNilpotentExp f hf).symm =
@@ -197,8 +213,9 @@ theorem locallyNilpotentExp_symm :
   rw [locallyNilpotentExp_symm_apply_eq_sum f hf hk,
     locallyNilpotentExp_apply_eq_sum (-f) _ ((neg_pow_apply_eq_zero_iff f k x).2 hk)]
 
-/-- **Naturality of the exponential.** An additive map `g` with `g ∘ f = f' ∘ g` carries the
-exponential of `f` to that of `f'`. The two endomorphisms may be linear over different semirings. -/
+/-- *Naturality of the exponential.* An additive map {lean}`g` with $`g \circ f = f' \circ g`
+carries the exponential of {lean}`f` to that of {lean}`f'`. The two endomorphisms may be linear over
+different semirings. -/
 theorem map_locallyNilpotentExp {S N F : Type*} [Semiring S] [AddCommGroup N] [Module S N]
     [Module ℚ N] [FunLike F M N] [AddMonoidHomClass F M N] {f' : Module.End S N}
     (hf' : ∀ y, ∃ n, (f' ^ n) y = 0) (g : F) (hg : Function.Semiconj g f f') (x : M) :
@@ -217,7 +234,7 @@ theorem locallyNilpotentExp_congr {f' : Module.End R M} (hf' : ∀ x, ∃ n, (f'
   subst h
   rfl
 
-/-- **The exponential of zero is the identity.** -/
+/-- *The exponential of zero is the identity.* -/
 @[simp]
 theorem locallyNilpotentExp_zero (h : ∀ x, ∃ n, ((0 : Module.End R M) ^ n) x = 0) :
     locallyNilpotentExp (0 : Module.End R M) h = LinearEquiv.refl R M := by
@@ -225,9 +242,9 @@ theorem locallyNilpotentExp_zero (h : ∀ x, ∃ n, ((0 : Module.End R M) ^ n) x
   rw [locallyNilpotentExp_apply_eq_sum _ h (k := 1) (by simp)]
   simp
 
-/-- **The exponential of a sum of commuting endomorphisms.** If `f` and `g` are commuting
-locally nilpotent endomorphisms, the exponential of `f + g` is the composite of the exponentials
-of `f` and `g`. -/
+/-- *The exponential of a sum of commuting endomorphisms.* If {lean}`f` and {lean}`g` are commuting
+locally nilpotent endomorphisms, the exponential of $`f + g` is the composite of the exponentials
+of {lean}`f` and {lean}`g`. -/
 theorem locallyNilpotentExp_add_of_commute {g : Module.End R M} (hfg : Commute f g)
     (hg : ∀ x, ∃ n, (g ^ n) x = 0) (x : M) :
     locallyNilpotentExp (f + g) (exists_pow_add_apply_eq_zero_of_commute hfg hf hg) x =
@@ -269,7 +286,7 @@ theorem locallyNilpotentExp_add_of_commute {g : Module.End R M} (hfg : Commute f
     ← locallyNilpotentExp_apply_eq_exp_restrict f hf hVF hFk,
     ← locallyNilpotentExp_apply_eq_exp_restrict g hg hVG hGm]
 
-/-- For a nilpotent endomorphism, the exponential is Mathlib's `IsNilpotent.exp`. -/
+/-- For a nilpotent endomorphism, the exponential is Mathlib's {name}`IsNilpotent.exp`. -/
 theorem locallyNilpotentExp_eq_exp (hnil : IsNilpotent f) :
     (locallyNilpotentExp f hnil.exists_pow_apply_eq_zero : Module.End R M) = IsNilpotent.exp f := by
   obtain ⟨k, hk⟩ := hnil
@@ -279,9 +296,9 @@ theorem locallyNilpotentExp_eq_exp (hnil : IsNilpotent f) :
     IsNilpotent.exp_eq_sum hk, LinearMap.sum_apply]
   simp only [LinearMap.smul_apply]
 
-/-- **Naturality of Mathlib's exponential.** An additive map `g` with `g ∘ f = f' ∘ g` carries
-`IsNilpotent.exp f` to `IsNilpotent.exp f'` for nilpotent `f` and `f'`. The two endomorphisms may
-be linear over different semirings. -/
+/-- *Naturality of Mathlib's exponential.* An additive map {lean}`g` with $`g \circ f = f' \circ g`
+carries {lean}`IsNilpotent.exp f` to {lean}`IsNilpotent.exp f'` for nilpotent {lean}`f` and
+{lean}`f'`. The two endomorphisms may be linear over different semirings. -/
 theorem map_exp {S N F : Type*} [Semiring S] [AddCommGroup N] [Module S N] [Module ℚ N]
     [FunLike F M N] [AddMonoidHomClass F M N] {f' : Module.End S N} (hnil : IsNilpotent f)
     (hnil' : IsNilpotent f') (g : F) (hg : Function.Semiconj g f f') (x : M) :
@@ -291,8 +308,8 @@ theorem map_exp {S N F : Type*} [Semiring S] [AddCommGroup N] [Module S N] [Modu
     LinearEquiv.coe_toLinearMap]
   exact map_locallyNilpotentExp f _ _ g hg x
 
-/-- The exponential of a locally nilpotent endomorphism `f` is unipotent at each vector with the
-same order as `f`. -/
+/-- The exponential of a locally nilpotent endomorphism {lean}`f` is unipotent at each vector with
+the same order as {lean}`f`. -/
 theorem pow_locallyNilpotentExp_sub_one_apply_eq_zero {x : M} {n : ℕ} (hn : (f ^ n) x = 0) :
     (((locallyNilpotentExp f hf : Module.End R M) - 1) ^ n) x = 0 := by
   have hseries : (locallyNilpotentExp f hf : Module.End R M) - 1 =
@@ -306,7 +323,7 @@ theorem pow_locallyNilpotentExp_sub_one_apply_eq_zero {x : M} {n : ℕ} (hn : (f
   rw [hseries]
   exact pow_locallyNilpotentSeries_apply_eq_zero f hf _ (by simp) hn
 
-/-- **The exponential of a locally nilpotent endomorphism is locally unipotent.** -/
+/-- *The exponential of a locally nilpotent endomorphism is locally unipotent.* -/
 theorem exists_pow_locallyNilpotentExp_sub_one_apply_eq_zero (x : M) :
     ∃ n : ℕ, (((locallyNilpotentExp f hf : Module.End R M) - 1) ^ n) x = 0 :=
   (hf x).imp fun _ ↦ pow_locallyNilpotentExp_sub_one_apply_eq_zero f hf
@@ -317,9 +334,10 @@ variable {F K X : Type*} [CommSemiring F] [CommSemiring K] [Algebra F K] [AddCom
   [Module K X] [Module ℚ X] {t : K} (ht : ∀ v : X, ∃ n, t ^ n • v = 0)
 
 include ht in
-/-- **`e^{(y + z) t} = e^{y t} e^{z t}`.** For `t ∈ K` acting locally nilpotently on `X` and
-scalars `y`, `z` of a `K`-algebra structure, the exponential of `(y + z) • t`, acting through
-`Algebra.lsmul`, is the composite of the exponentials of `y • t` and `z • t`. -/
+/-- *$`e^{(y + z) t} = e^{y t} e^{z t}`.* For $`t \in K` acting locally nilpotently on {lean}`X` and
+scalars {lean}`y`, {lean}`z` of a {lean}`K`-algebra structure, the exponential of
+$`(y + z) \cdot t`, acting through {name}`Algebra.lsmul`, is the composite of the exponentials of
+$`y \cdot t` and $`z \cdot t`. -/
 theorem locallyNilpotentExp_lsmul_add_smul (y z : F) (v : X) :
     locallyNilpotentExp _ (Algebra.exists_pow_lsmul_smul_apply_eq_zero ht (y + z)) v =
       locallyNilpotentExp _ (Algebra.exists_pow_lsmul_smul_apply_eq_zero ht y)
@@ -340,9 +358,9 @@ end Module.End
 /-!
 ### Nilpotent exponentials and algebra automorphisms
 
-This section studies Mathlib's `IsNilpotent.exp` of an endomorphism. It commutes with scalar
+This section studies Mathlib's {name}`IsNilpotent.exp` of an endomorphism. It commutes with scalar
 restriction and preserves stable submodules whose coefficient semiring carries a compatible
-`ℚ`-action. For a nilpotent endomorphism it fixes the vectors in the kernel, and a
+$`\mathbb{Q}`-action. For a nilpotent endomorphism it fixes the vectors in the kernel, and a
 Leibniz-compatible bilinear pairing intertwines the exponentials of nilpotent endomorphisms.
 Consequently, a nilpotent derivation of an algebra exponentiates to an algebra automorphism.
 -/
@@ -360,8 +378,8 @@ variable {R M N P : Type*} [CommSemiring R]
 
 /-- A Leibniz-compatible bilinear pairing intertwines nilpotent exponentials.
 
-This generalizes `Module.End.exp_mul_of_derivation` from algebra multiplication to an `R`-bilinear
-pairing. -/
+This generalizes {name}`Module.End.exp_mul_of_derivation` from algebra multiplication to an
+{lean}`R`-bilinear pairing. -/
 theorem exp_bilinear_of_leibniz
     (f : M →ₗ[R] N →ₗ[R] P)
     (D₁ : Module.End R M) (D₂ : Module.End R N) (D₃ : Module.End R P)
@@ -402,7 +420,7 @@ variable {R S M : Type*} [Semiring R] [Semiring S] [AddCommGroup M]
   [Module R M] [Module S M] [Module ℚ M] [LinearMap.CompatibleSMul M M R S]
 
 /-- Restricting the scalars of an endomorphism commutes with Mathlib's exponential. For a
-non-nilpotent endomorphism both sides are the junk value `0`, since scalar restriction preserves
+non-nilpotent endomorphism both sides are the junk value $`0`, since scalar restriction preserves
 and reflects nilpotence. -/
 @[simp]
 theorem restrictScalars_exp (D : Module.End S M) :
@@ -417,14 +435,14 @@ end RestrictScalars
 
 /-! ### Invariant submodules
 
-Mathlib's exponential of an endomorphism preserves every submodule stable under it whose
-coefficient semiring carries a compatible `ℚ`-action. The compatibility is expressed by
-`SMul ℚ K`, `Module ℚ M`, and `IsScalarTower ℚ K M`; the endomorphism may use a different
-semiring.
+Mathlib's exponential of an endomorphism preserves every submodule stable under it whose coefficient
+semiring carries a compatible $`\mathbb{Q}`-action. The compatibility is expressed by
+{forward_lean}`SMul ℚ K`, a {name}`Module` structure on $`M` over $`\mathbb{Q}`, and
+{forward_lean}`IsScalarTower ℚ K M`; the endomorphism may use a different semiring.
 -/
 
-/-- With compatible `ℚ`-actions on the semiring and the module, Mathlib's exponential preserves
-every submodule stable under its endomorphism. -/
+/-- With compatible $`\mathbb{Q}`-actions on the semiring and the module, Mathlib's exponential
+preserves every submodule stable under its endomorphism. -/
 theorem exp_apply_mem_of_forall_mem {R K M : Type*} [Semiring R] [Semiring K] [AddCommGroup M]
     [Module R M] [Module K M] [Module ℚ M] [SMul ℚ K] [IsScalarTower ℚ K M]
     (D : Module.End R M) (S : Submodule K M)

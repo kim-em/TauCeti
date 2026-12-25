@@ -8,28 +8,34 @@ module
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rank–nullity in terms of `finrank`
+# Rank–nullity in terms of {name}`Module.finrank`
 
-Mathlib's `LinearMap.rank_map_add_rank_inf_ker` says that a linear map `f` restricted to a submodule
-`p` has image `f(p)` and kernel `p ⊓ ker f` of ranks adding to the rank of `p`. This file records
-its `finrank` form for a finitely generated submodule `p` over a ring with the rank-nullity
-property, such as a division ring or a commutative domain. It also records the `finrank` form of
-rank–nullity for a linear map whose kernel and codomain, rather than its source, are finitely
-generated.
+Mathlib's {name}`LinearMap.rank_map_add_rank_inf_ker` says that a linear map $`f` restricted to a
+submodule $`p` has image $`f(p)` and kernel $`p \sqcap \ker f` of ranks adding to the rank of $`p`.
+This file records its {name}`Module.finrank` form for a finitely generated submodule $`p` over a
+ring with the rank-nullity property, such as a division ring or a commutative domain. It also
+records the {name}`Module.finrank` form of rank–nullity for a linear map whose kernel and codomain,
+rather than its source, are finitely generated.
 
 ## Main results
 
-* `LinearMap.finrank_map_add_finrank_inf_ker`: `dim f(p) + dim (p ⊓ ker f) = dim p`.
-* `LinearMap.finrank_span_inf_ker_of_map_eq_span_singleton`: the span of a finite independent
-  family mapping onto a nonzero line loses one dimension on intersecting the kernel.
-* `LinearMap.finrank_inf_ker_add_one_of_apply_ne_zero`: a linear form that does not vanish on `p`
-  cuts it by one dimension, `dim (p ⊓ ker φ) + 1 = dim p`.
-* `LinearMap.ker_eq_span_singleton_of_finrank_eq_add_one`: a surjective linear map whose domain
-  has one more dimension than its target has as kernel the line through any nonzero kernel vector.
-* `LinearMap.finrank_range_add_finrank_ker_of_finite_ker`: `dim (range f) + dim (ker f) = dim M`
-  when `ker f` and the codomain of `f` are finitely generated.
+* {forward}`LinearMap.finrank_map_add_finrank_inf_ker`:
+  $`\dim f(p) + \dim(p \sqcap \ker f) = \dim p`.
+* {forward}`LinearMap.finrank_span_inf_ker_of_map_eq_span_singleton`: the span of a finite
+  independent family mapping onto a nonzero line loses one dimension on intersecting the kernel.
+* {forward}`LinearMap.finrank_inf_ker_add_one_of_apply_ne_zero`: a linear form that does not vanish
+  on $`p` cuts it by one dimension, $`\dim(p \sqcap \ker \varphi) + 1 = \dim p`.
+* {forward}`LinearMap.ker_eq_span_singleton_of_finrank_eq_add_one`: a surjective linear map whose
+  domain has one more dimension than its target has as kernel the line through any nonzero kernel
+  vector.
+* {forward}`LinearMap.finrank_range_add_finrank_ker_of_finite_ker`:
+  $`\dim(\operatorname{range} f) + \dim(\ker f) = \dim M` when $`\ker f` and the codomain of $`f`
+  are finitely generated.
 -/
 
 public section
@@ -38,9 +44,9 @@ namespace LinearMap
 
 universe v
 
-/-- The `finrank` form of `LinearMap.rank_map_add_rank_inf_ker`, **rank–nullity on a
-submodule**: the image `f(p)` and the kernel `p ⊓ ker f` of a linear map on a finite submodule `p`
-have dimensions adding to that of `p`. -/
+/-- The {name}`Module.finrank` form of {name}`LinearMap.rank_map_add_rank_inf_ker`, *rank–nullity on
+a submodule*: the image $`f(p)` and the kernel {lean}`p ⊓ ker f` of a linear map on a finite
+submodule {lean}`p` have dimensions adding to that of {lean}`p`. -/
 theorem finrank_map_add_finrank_inf_ker {K : Type*} {M : Type v} {N : Type*} [Ring K]
     [HasRankNullity.{v} K] [StrongRankCondition K] [AddCommGroup M] [Module K M] [AddCommGroup N]
     [Module K N] (f : M →ₗ[K] N) (p : Submodule K M) [Module.Finite K p] :
@@ -61,10 +67,11 @@ theorem finrank_span_inf_ker_of_map_eq_span_singleton {K V W ι : Type*} [Divisi
   rw [hmap, finrank_span_singleton hw, finrank_span_eq_card hli] at hr
   omega
 
-/-- **Rank–nullity with finite kernel and codomain.** Over a ring with `StrongRankCondition` and
-`HasRankNullity`, if the kernel of `f : M →ₗ[K] N` and the codomain `N` are finitely generated,
-then `finrank (range f) + finrank (ker f) = finrank M`. The source `M` need not be finitely
-generated. -/
+/-- *Rank–nullity with finite kernel and codomain.* Over a ring with {name}`StrongRankCondition` and
+{name}`HasRankNullity`, if the kernel of {lean}`f : M →ₗ[K] N` and the codomain {lean}`N` are
+finitely generated, then
+{lean}`Module.finrank K (range f) + Module.finrank K (ker f) = Module.finrank K M`. The source
+{lean}`M` need not be finitely generated. -/
 theorem finrank_range_add_finrank_ker_of_finite_ker {K : Type*} {M : Type v} {N : Type*} [Ring K]
     [HasRankNullity.{v} K] [StrongRankCondition K] [AddCommGroup M] [Module K M] [AddCommGroup N]
     [Module K N] (f : M →ₗ[K] N) [Module.Finite K N] [Module.Finite K (ker f)] :
@@ -81,9 +88,11 @@ theorem finrank_range_add_finrank_ker_of_finite_ker {K : Type*} {M : Type v} {N 
   simp only [Module.finrank]
   exact h
 
-/-- **Cutting a submodule by a hyperplane.** A linear form `φ` that does not vanish at some vector
-of a finite submodule `p` maps `p` onto the scalars, so the hyperplane `ker φ` cuts `p` down by one
-dimension. This is the submodule form of `Module.Dual.finrank_ker_add_one_of_ne_zero`. -/
+/-- *Cutting a submodule by a hyperplane.* A linear form {lean}`φ` that does not vanish at some
+vector of a finite submodule {lean}`p` maps {lean}`p` onto the scalars, so the hyperplane
+{lean}`ker φ` cuts {lean}`p` down by one dimension. This is the submodule form of
+{name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`Module.Dual.finrank_ker_add_one_of_ne_zero`.
+-/
 theorem finrank_inf_ker_add_one_of_apply_ne_zero {K : Type*} {M : Type v} [DivisionRing K]
     [AddCommGroup M] [Module K M] (φ : M →ₗ[K] K) {p : Submodule K M} [Module.Finite K p] {v : M}
     (hv : v ∈ p) (hφ : φ v ≠ 0) :
@@ -92,9 +101,9 @@ theorem finrank_inf_ker_add_one_of_apply_ne_zero {K : Type*} {M : Type v} [Divis
     ⟨(x * (φ v)⁻¹) • v, p.smul_mem _ hv, by simp [inv_mul_cancel_right₀ hφ]⟩
   rw [← φ.finrank_map_add_finrank_inf_ker p, hmap, finrank_top, Module.finrank_self, add_comm]
 
-/-- **A kernel of dimension one.** By rank–nullity, a surjective linear map `f : M → N` with
-`dim M = dim N + 1` has a one-dimensional kernel, so its kernel is the line through any nonzero
-vector `x` of the kernel. -/
+/-- *A kernel of dimension one.* By rank–nullity, a surjective linear map $`f : M \to N` with
+$`\dim M = \dim N + 1` has a one-dimensional kernel, so its kernel is the line through any nonzero
+vector {lean}`x` of the kernel. -/
 theorem ker_eq_span_singleton_of_finrank_eq_add_one {K M N : Type*} [DivisionRing K]
     [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] {f : M →ₗ[K] N}
     (hf : Function.Surjective f) (h : Module.finrank K M = Module.finrank K N + 1) {x : M}

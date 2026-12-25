@@ -8,27 +8,31 @@ module
 public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import TauCeti.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite duals of finite projective modules
 
-For a left module `M` over a possibly noncommutative semiring `R`, the dual
-`Hom_R(M, R)` is a left `Rᵐᵒᵖ`-module, with scalars acting on the values on the right.
-This file proves that this dual is finite projective when `M` is finite projective.
-In particular, the duals of the projectives in a finite projective presentation are again
-finite projectives, as required when forming the Auslander–Bridger transpose.
+For a left module $`M` over a possibly noncommutative semiring $`R`, the dual
+$`\operatorname{Hom}_R(M, R)` is a left $`R^{mop}`-module, with scalars acting on the values on the
+right. This file proves that this dual is finite projective when $`M` is finite projective. In
+particular, the duals of the projectives in a finite projective presentation are again finite
+projectives, as required when forming the Auslander–Bridger transpose.
 
 ## Main results
 
-* `TauCeti.exists_sum_dual_smul_eq_self`, `TauCeti.exists_sum_dual_smul_eq`: the dual basis
-  lemma, pointwise for projective and uniformly for finite projective modules.
-* `TauCeti.oppositeDual_free`: the opposite dual of a finite free module is free.
-* `TauCeti.oppositeDual_projective`: the opposite dual of a finite projective module is projective.
-* `TauCeti.oppositeDual_finite`: the opposite dual of a finite projective module is finite.
+* {forward}`TauCeti.exists_sum_dual_smul_eq_self`, {forward}`TauCeti.exists_sum_dual_smul_eq`: the
+  dual basis lemma, pointwise for projective and uniformly for finite projective modules.
+* {forward}`TauCeti.oppositeDual_free`: the opposite dual of a finite free module is free.
+* {forward}`TauCeti.oppositeDual_projective`: the opposite dual of a finite projective module is
+  projective.
+* {forward}`TauCeti.oppositeDual_finite`: the opposite dual of a finite projective module is finite.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -37,9 +41,10 @@ namespace TauCeti
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- **Dual basis lemma, pointwise.** Every element `x` of a projective module is a finite sum
-`x = ∑ⱼ φⱼ(x) • bⱼ` for some elements `bⱼ` and functionals `φⱼ`, which may depend on `x`. For
-finite projective modules they can be chosen uniformly, see `TauCeti.exists_sum_dual_smul_eq`. -/
+/-- *Dual basis lemma, pointwise.* Every element {lean}`x` of a projective module is a finite sum
+$`x = \sum_j \varphi_j(x) \cdot b_j` for some elements $`b_j` and functionals $`\varphi_j`, which
+may depend on {lean}`x`. For finite projective modules they can be chosen uniformly, see
+{forward}`TauCeti.exists_sum_dual_smul_eq`. -/
 theorem exists_sum_dual_smul_eq_self [Module.Projective R M] (x : M) :
     ∃ (n : ℕ) (b : Fin n → M) (φ : Fin n → Module.Dual R M), ∑ j, φ j x • b j = x := by
   obtain ⟨s, hs⟩ := Module.projective_def'.1 ‹Module.Projective R M›
@@ -61,8 +66,8 @@ instance oppositeDual_free [Module.Free R M] :
     Module.Free Rᵐᵒᵖ (Module.Dual R M) :=
   .of_equiv (Module.Free.chooseBasis R M).oppositeDualEquiv.symm
 
-/-- **Dual basis for a finite projective module.** There are finitely many elements `bⱼ` and
-functionals `φⱼ` with `x = ∑ⱼ φⱼ(x) • bⱼ` for every `x`. -/
+/-- *Dual basis for a finite projective module.* There are finitely many elements $`b_j` and
+functionals $`\varphi_j` with $`x = \sum_j \varphi_j(x) \cdot b_j` for every $`x`. -/
 theorem exists_sum_dual_smul_eq [Module.Projective R M] :
     ∃ (n : ℕ) (b : Fin n → M) (φ : Fin n → Module.Dual R M), ∀ x, ∑ j, φ j x • b j = x := by
   obtain ⟨n, p, s, -, -, hs⟩ := Module.Finite.exists_comp_eq_id_of_projective R M

@@ -8,21 +8,25 @@ module
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the determinant of a commuting scalar action after base change
 
-Let `F` be a commutative ring, `E` and `k` commutative `F`-algebras, `E` finite over `F`, and `V`
-a free `E`-module of finite rank with a commuting action of `k`. For a topological commutative
-`F`-algebra `R`, give `R ⊗_F k` and `R ⊗_F E` their module topologies over `R`. Then the
-determinant `TauCeti.smulDetBaseChange F E k V R : k ⊗_F R → E ⊗_F R`, read on `R ⊗_F k` and
-`R ⊗_F E` by swapping the tensor factors, is continuous: in a basis of `V` it is the determinant
-of a matrix whose entries are `R`-linear in the argument.
+Let $`F` be a commutative ring, $`E` and $`k` commutative $`F`-algebras, $`E` finite over $`F`, and
+$`V` a free $`E`-module of finite rank with a commuting action of $`k`. For a topological
+commutative $`F`-algebra $`R`, give $`R \otimes_F k` and $`R \otimes_F E` their module topologies
+over $`R`. Then the determinant {name}`TauCeti.smulDetBaseChange` (with arguments $`F, E, k, V, R`),
+a map $`k \otimes_F R \to E \otimes_F R`, read on $`R \otimes_F k` and $`R \otimes_F E` by swapping
+the tensor factors, is continuous: in a basis of $`V` it is the determinant of a matrix whose
+entries are $`R`-linear in the argument.
 
 ## Main results
 
-* `TauCeti.continuous_comm_smulDetBaseChange_comm`: the swapped determinant is continuous, through
-  its matrix description `TauCeti.comm_smulDetBaseChange_comm_eq_det`.
+* {forward}`TauCeti.continuous_comm_smulDetBaseChange_comm`: the swapped determinant is continuous,
+  through its matrix description {name}`TauCeti.comm_smulDetBaseChange_comm_eq_det`.
 -/
 
 public section
@@ -37,10 +41,10 @@ variable (F : Type*) [CommRing F] (E : Type*) [CommRing E] [Algebra F E]
   [Module F V] [IsScalarTower F E V] [IsScalarTower F k V]
   (R : Type*) [CommRing R] [Algebra F R]
 
-/-- **Continuity of the determinant after base change.** For `E` finite over `F`, `V` free of
-finite rank over `E` and a topological `F`-algebra `R`, the determinant
-`TauCeti.smulDetBaseChange F E k V R`, read on `R ⊗_F k → R ⊗_F E` by swapping the tensor factors,
-is continuous for the module topologies over `R`. -/
+/-- *Continuity of the determinant after base change.* For {lean}`E` finite over {lean}`F`,
+{lean}`V` free of finite rank over {lean}`E` and a topological {lean}`F`-algebra {lean}`R`, the
+determinant {lean}`TauCeti.smulDetBaseChange F E k V R`, read on $`R \otimes_F k \to R \otimes_F E`
+by swapping the tensor factors, is continuous for the module topologies over {lean}`R`. -/
 theorem continuous_comm_smulDetBaseChange_comm [Module.Finite F E] [Module.Free E V]
     [Module.Finite E V] [TopologicalSpace R] [IsTopologicalRing R]
     [TopologicalSpace (R ⊗[F] k)] [IsModuleTopology R (R ⊗[F] k)]

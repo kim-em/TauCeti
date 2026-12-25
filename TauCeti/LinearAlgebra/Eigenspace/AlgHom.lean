@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized eigenspaces of algebra endomorphisms
 
-For an algebra endomorphism `f` of an `R`-algebra `A`, generalized eigenvalues multiply: the
-product of a generalized `λ`-eigenvector and a generalized `μ`-eigenvector of `f` is a
-generalized `λ * μ`-eigenvector, with the exponents adding. This is the multiplicative
+For an algebra endomorphism $`f` of an $`R`-algebra $`A`, generalized eigenvalues multiply: the
+product of a generalized $`\lambda`-eigenvector and a generalized $`\mu`-eigenvector of $`f` is a
+generalized $`\lambda \mu`-eigenvector, with the exponents adding. This is the multiplicative
 counterpart of the additivity of generalized weights on tensor products of Lie modules.
 
 It applies for instance to translation by a point on the coordinate algebra of an affine group,
@@ -21,11 +24,11 @@ eigenvalues on generators of the coordinate algebra.
 
 ## Main results
 
-* `AlgHom.mul_mem_genEigenspace`: generalized eigenvectors multiply, with exponents adding.
-* `AlgHom.mul_mem_maxGenEigenspace`: the same for maximal generalized eigenspaces.
-* `AlgHom.one_mem_iSup_maxGenEigenspace`, `AlgHom.mul_mem_iSup_maxGenEigenspace`: the sum of the
-  generalized eigenspaces for the eigenvalues in a submonoid contains `1` and is closed under
-  multiplication.
+* {forward}`AlgHom.mul_mem_genEigenspace`: generalized eigenvectors multiply, with exponents adding.
+* {forward}`AlgHom.mul_mem_maxGenEigenspace`: the same for maximal generalized eigenspaces.
+* {forward}`AlgHom.one_mem_iSup_maxGenEigenspace`, {forward}`AlgHom.mul_mem_iSup_maxGenEigenspace`:
+  the sum of the generalized eigenspaces for the eigenvalues in a submonoid contains $`1` and is
+  closed under multiplication.
 -/
 
 public section
@@ -34,10 +37,10 @@ namespace AlgHom
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **Generalized eigenvectors of an algebra endomorphism multiply.** If `x` is a generalized
-`a`-eigenvector of exponent `m` and `y` a generalized `b`-eigenvector of exponent `n` of the
-algebra endomorphism `f`, then `x * y` is a generalized `a * b`-eigenvector of exponent
-`m + n`. -/
+/-- *Generalized eigenvectors of an algebra endomorphism multiply.* If {lean}`x` is a generalized
+{lean}`a`-eigenvector of exponent {lean}`m` and {lean}`y` a generalized {lean}`b`-eigenvector of
+exponent {lean}`n` of the algebra endomorphism {lean}`f`, then $`x \cdot y` is a generalized
+$`a \cdot b`-eigenvector of exponent $`m + n`. -/
 theorem mul_mem_genEigenspace (f : A →ₐ[R] A) {a b : R} {m n : ℕ} {x y : A}
     (hx : x ∈ Module.End.genEigenspace f.toLinearMap a m)
     (hy : y ∈ Module.End.genEigenspace f.toLinearMap b n) :
@@ -76,9 +79,9 @@ theorem mul_mem_genEigenspace (f : A →ₐ[R] A) {a b : R} {m n : ℕ} {x y : A
   rw [← Nat.cast_add, Module.End.mem_genEigenspace_nat, LinearMap.mem_ker]
   exact key m n x y hx hy
 
-/-- **Maximal generalized eigenspaces of an algebra endomorphism multiply.** The product of a
-generalized `a`-eigenvector and a generalized `b`-eigenvector of the algebra endomorphism `f` is
-a generalized `a * b`-eigenvector. -/
+/-- *Maximal generalized eigenspaces of an algebra endomorphism multiply.* The product of a
+generalized {lean}`a`-eigenvector and a generalized {lean}`b`-eigenvector of the algebra
+endomorphism {lean}`f` is a generalized $`a \cdot b`-eigenvector. -/
 theorem mul_mem_maxGenEigenspace (f : A →ₐ[R] A) {a b : R} {x y : A}
     (hx : x ∈ Module.End.maxGenEigenspace f.toLinearMap a)
     (hy : y ∈ Module.End.maxGenEigenspace f.toLinearMap b) :
@@ -88,7 +91,7 @@ theorem mul_mem_maxGenEigenspace (f : A →ₐ[R] A) {a b : R} {x y : A}
   exact Module.End.genEigenspace_le_maximal _ _ (m + n) <| f.mul_mem_genEigenspace
     (Module.End.mem_genEigenspace_nat.mpr hm) (Module.End.mem_genEigenspace_nat.mpr hn)
 
-/-- The unit is a generalized eigenvector with eigenvalue `1` of every algebra endomorphism, so
+/-- The unit is a generalized eigenvector with eigenvalue $`1` of every algebra endomorphism, so
 it lies in the sum of the generalized eigenspaces for the eigenvalues in any submonoid. -/
 theorem one_mem_iSup_maxGenEigenspace (f : A →ₐ[R] A) (S : Submonoid R) :
     (1 : A) ∈ ⨆ a ∈ S, Module.End.maxGenEigenspace f.toLinearMap a := by

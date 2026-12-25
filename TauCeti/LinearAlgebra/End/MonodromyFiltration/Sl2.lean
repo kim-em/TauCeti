@@ -10,90 +10,100 @@ public import TauCeti.LinearAlgebra.End.MonodromyFiltration.AssociatedGraded
 public import TauCeti.LinearAlgebra.End.MonodromyFiltration.Decomposition
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.DirectSum.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `𝔰𝔩₂`-action on the associated graded of a monodromy filtration
+# The $`\mathfrak{sl}_2`-action on the associated graded of a monodromy filtration
 
-Let `F` be a monodromy filtration, centred at `c`, of an endomorphism `N` of a module over a ring,
-and let `gr = ⨁ a, gr_a` be its associated graded module. The endomorphism `Y` of `gr` induced by
-`N` lowers the degree by two, and the weight operator `H` acts on `gr_a` by `a - c`. This file
-constructs the raising operator `X`, of degree two, and proves the `𝔰𝔩₂` relations
+Let $`F` be a monodromy filtration, centred at $`c`, of an endomorphism $`N` of a module over a
+ring, and let $`gr = \bigoplus a, gr_a` be its associated graded module. The endomorphism $`Y` of
+$`gr` induced by $`N` lowers the degree by two, and the weight operator $`H` acts on $`gr_a` by
+$`a - c`. This file constructs the raising operator $`X`, of degree two, and proves the
+$`\mathfrak{sl}_2` relations
 
-```text
+```
 X Y - Y X = H,   H X - X H = 2 X,   H Y - Y H = -2 Y,
 ```
 
-so that `gr` becomes a representation of `sl (Fin 2) R` in which the induced `N` is the lowering
-operator and the degree, centred at `c`, is the weight (Deligne, *Weil II*, §1.6). This is the
-structure that organizes the graded pieces of the monodromy filtration into `𝔰𝔩₂`-strings, as in
-the Picard–Lefschetz formula and the weight-monodromy conjecture.
+so that $`gr` becomes a representation of $`\operatorname{sl}(\operatorname{Fin}(2), R)` in which
+the induced $`N` is the lowering operator and the degree, centred at $`c`, is the weight (Deligne,
+_Weil II_, §1.6). This is the structure that organizes the graded pieces of the monodromy filtration
+into $`\mathfrak{sl}_2`-strings, as in the Picard–Lefschetz formula and the weight-monodromy
+conjecture.
 
 The raising operator is defined on the primitive decomposition
-`Module.End.IsMonodromyFiltration.isInternal_map_comap_primitivePart`: on the `N`-string
-`u, N u, …, N ^ r u` through a class `u ∈ gr_{c + r}` killed by `N ^ (r + 1)`, it sends `u` to
-zero and `N ^ (k + 1) u` to `(k + 1) (r - k) N ^ k u`. These are the values of the raising
-operator on an irreducible `𝔰𝔩₂`-module of dimension `r + 1` (Humphreys, §7.2); in characteristic
-zero the `𝔰𝔩₂` relations force them (`Module.End.IsMonodromyFiltration.eq_associatedGradedRaise`),
-but in positive characteristic they need not (see below). The coefficients are integers, so the
-construction and the relations hold over every commutative ring.
+{name}`Module.End.IsMonodromyFiltration.isInternal_map_comap_primitivePart`: on the $`N`-string
+$`u, N u, \ldots, N^r u` through a class $`u \in gr_{c + r}` killed by $`N^{r + 1}`, it sends $`u`
+to zero and $`N^{k + 1} u` to $`(k + 1) (r - k) N^k u`. These are the values of the raising operator
+on an irreducible $`\mathfrak{sl}_2`-module of dimension $`r + 1` (Humphreys, §7.2); in
+characteristic zero the $`\mathfrak{sl}_2` relations force them
+({forward}`Module.End.IsMonodromyFiltration.eq_associatedGradedRaise`), but in positive
+characteristic they need not (see below). The coefficients are integers, so the construction and the
+relations hold over every commutative ring.
 
-The lowering operator `Y`, `Module.End.associatedGradedMap`, with the relation
-`H Y - Y H = -2 Y`, is in `TauCeti.LinearAlgebra.End.MonodromyFiltration.AssociatedGraded`, and
-the weight operator `H`, `TauCeti.associatedGradedWeight`, is in
-`TauCeti.Algebra.Module.Filtration.AssociatedGraded`.
+The lowering operator $`Y`, {name}`Module.End.associatedGradedMap`, with the relation
+$`H Y - Y H = -2 Y`, is in {module}`TauCeti.LinearAlgebra.End.MonodromyFiltration.AssociatedGraded`,
+and the weight operator $`H`, {name}`TauCeti.associatedGradedWeight`, is in
+{module}`TauCeti.Algebra.Module.Filtration.AssociatedGraded`.
 
 ## Main definitions
 
-* `Module.End.IsMonodromyFiltration.gradedPieceRaise`: the raising map `gr_a → gr_{a + 2}`.
-* `Module.End.IsMonodromyFiltration.associatedGradedRaise`: the raising operator `X` on
-  `⨁ a, gr_a`.
-* `Module.End.IsMonodromyFiltration.sl2Hom`: the Lie algebra homomorphism
-  `sl (Fin 2) R →ₗ⁅R⁆ Module.End R (⨁ a, gr_a)` sending `E₀₁`, `E₁₀` and `E₀₀ - E₁₁` to `X`, `Y`
-  and `H`.
+* {forward}`Module.End.IsMonodromyFiltration.gradedPieceRaise`: the raising map
+  $`gr_a \to gr_{a + 2}`.
+* {forward}`Module.End.IsMonodromyFiltration.associatedGradedRaise`: the raising operator $`X` on
+  $`\bigoplus a, gr_a`.
+* {forward}`Module.End.IsMonodromyFiltration.sl2Hom`: the Lie algebra homomorphism from
+  $`\operatorname{sl}(\operatorname{Fin}(2), R)` to the $`R`-linear endomorphisms of
+  $`\bigoplus a, gr_a` sending $`E_{01}`, $`E_{10}` and $`E_{00} - E_{11}` to $`X`, $`Y` and $`H`.
 
 ## Main results
 
-* `Module.End.IsMonodromyFiltration.gradedPieceRaise_gradedPiecePowMap_succ` and
-  `Module.End.IsMonodromyFiltration.gradedPieceRaise_eq_zero`: the values of `X` along an
-  `N`-string.
-* `Module.End.IsMonodromyFiltration.associatedGradedRaise_mul_associatedGradedMap_sub_mul` and
-  `Module.End.IsMonodromyFiltration.associatedGradedWeight_mul_associatedGradedRaise_sub_mul`: the
-  two `𝔰𝔩₂` relations involving `X`.
-* `Module.End.IsMonodromyFiltration.isSl2TripleOrZero`: the three relations, as a zero-inclusive
-  `𝔰𝔩₂` triple `(H, X, Y)` for the commutator bracket.
-* `Module.End.IsMonodromyFiltration.sl2Hom_def`: `sl2Hom` is the homomorphism
-  `TauCeti.IsSl2TripleOrZero.toLieHom` of this triple.
-* `Module.End.IsMonodromyFiltration.isSl2Triple_iff`: over a field in which `2 ≠ 0`, `(H, X, Y)`
-  is an `sl₂` triple in Mathlib's sense, which requires `H ≠ 0`, exactly when `N ≠ 0`.
-* `Module.End.IsMonodromyFiltration.eq_associatedGradedRaise` and
-  `Module.End.IsMonodromyFiltration.eq_sl2Hom`: in characteristic zero, `X` is the only
-  endomorphism satisfying the relations with the given `Y` and `H`, so the `𝔰𝔩₂`-action is the
-  only one with lowering operator `Y` and weight operator `H`.
+* {forward}`Module.End.IsMonodromyFiltration.gradedPieceRaise_gradedPiecePowMap_succ` and
+  {forward}`Module.End.IsMonodromyFiltration.gradedPieceRaise_eq_zero`: the values of $`X` along an
+  $`N`-string.
+* {forward}`Module.End.IsMonodromyFiltration.associatedGradedRaise_mul_associatedGradedMap_sub_mul`
+  and
+  {forward}`Module.End.IsMonodromyFiltration.associatedGradedWeight_mul_associatedGradedRaise_sub_mul`:
+  the two $`\mathfrak{sl}_2` relations involving $`X`.
+* {forward}`Module.End.IsMonodromyFiltration.isSl2TripleOrZero`: the three relations, as a
+  zero-inclusive $`\mathfrak{sl}_2` triple $`(H, X, Y)` for the commutator bracket.
+* {forward}`Module.End.IsMonodromyFiltration.sl2Hom_def`:
+  {forward (full := Module.End.IsMonodromyFiltration.sl2Hom)}`sl2Hom` is the homomorphism
+  {name}`TauCeti.IsSl2TripleOrZero.toLieHom` of this triple.
+* {forward}`Module.End.IsMonodromyFiltration.isSl2Triple_iff`: over a field in which $`2 \ne 0`,
+  $`(H, X, Y)` is an $`sl_2` triple in Mathlib's sense, which requires $`H \ne 0`, exactly when
+  $`N \ne 0`.
+* {forward}`Module.End.IsMonodromyFiltration.eq_associatedGradedRaise` and
+  {forward}`Module.End.IsMonodromyFiltration.eq_sl2Hom`: in characteristic zero, $`X` is the only
+  endomorphism satisfying the relations with the given $`Y` and $`H`, so the
+  $`\mathfrak{sl}_2`-action is the only one with lowering operator $`Y` and weight operator $`H`.
 
 ## Implementation notes
 
 Maps between graded pieces take the equation between their degrees as a hypothesis, as
-`Module.End.gradedPiecePowMap` does, so that compositions never need to transport a class along
-an equality of degrees. The raising operator on `⨁ a, gr_a` is the shift
-`DirectSum.shiftLinearMap` by `2`, and its components are described the same way
-(`Module.End.IsMonodromyFiltration.associatedGradedRaise_apply`, like
-`Module.End.associatedGradedMap_apply`).
+{name}`Module.End.gradedPiecePowMap` does, so that compositions never need to transport a class
+along an equality of degrees. The raising operator on $`\bigoplus a, gr_a` is the shift
+{name}`DirectSum.shiftLinearMap` by $`2`, and its components are described the same way
+({forward}`Module.End.IsMonodromyFiltration.associatedGradedRaise_apply`, like
+{name}`Module.End.associatedGradedMap_apply`).
 
-The relations are stated with the ring commutator of `Module.End`, so that they can be used
+The relations are stated with the ring commutator of {name}`Module.End`, so that they can be used
 without a Lie ring structure on the endomorphisms; as in Mathlib, that structure
-(`LieRing.ofAssociativeRing`) is a local instance where the homomorphism out of `sl (Fin 2) R` is
-built.
+({name}`LieRing.ofAssociativeRing`) is a local instance where the homomorphism out of
+$`\operatorname{sl}(\operatorname{Fin}(2), R)` is built.
 
-Uniqueness of `X` fails in positive characteristic. In characteristic `3`, on the sum of a
-Jordan block of length two and a trivial line, both centred at `0`, the map `D` sending the top
-`u ∈ gr_1` of the block to the line `gr_0` and killing everything else commutes with `Y` and
-satisfies `H D - D H = 2 D`, since `0 - 1 = 2` in characteristic `3`; so `X + D` satisfies the
-same relations as `X`.
+Uniqueness of $`X` fails in positive characteristic. In characteristic $`3`, on the sum of a
+Jordan block of length two and a trivial line, both centred at $`0`, the map $`D` sending the top
+$`u \in gr_1` of the block to the line $`gr_0` and killing everything else commutes with $`Y` and
+satisfies $`H D - D H = 2 D`, since $`0 - 1 = 2` in characteristic $`3`; so $`X + D` satisfies the
+same relations as $`X`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS **52** (1980), §1.6.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §7.2.
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS *52* (1980), §1.6.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §7.2.
 -/
 
 public section
@@ -112,8 +122,8 @@ namespace IsMonodromyFiltration
 
 variable {c : ℤ} (hF : N.IsMonodromyFiltration c F)
 
-/-- The summand `N ^ k (N ^ r)⁻¹ P_{c - r}` of the primitive decomposition of `gr_a`, for
-`p = (r, k)` with `r - 2 k = a - c`. -/
+/-- The summand $`N^k (N^r)^{-1} P_{c - r}` of the primitive decomposition of $`gr_a`, for
+$`p = (r, k)` with $`r - 2 k = a - c`. -/
 private noncomputable abbrev summand (a : ℤ) (p : {p : ℕ × ℕ // (p.1 : ℤ) - 2 * p.2 = a - c}) :
     Submodule R (GradedPiece F a) :=
   ((N.primitivePart hF.map_le (c - p.val.1)).comap
@@ -121,12 +131,13 @@ private noncomputable abbrev summand (a : ℤ) (p : {p : ℕ × ℕ // (p.1 : �
     (N.gradedPiecePowMap hF.map_le p.val.2 (a := c + p.val.1) (b := a)
       (by have := p.property; omega))
 
-/-- The raising operator of the `𝔰𝔩₂`-action, as a map `gr_a → gr_b` for `b = a + 2`. On the
-`N`-string through a class `u ∈ gr_{c + r}` killed by `N ^ (r + 1)`, it sends `N ^ (k + 1) u`
-to `(k + 1) (r - k) N ^ k u` and the top `u` of the string to zero
-(`Module.End.IsMonodromyFiltration.gradedPieceRaise_gradedPiecePowMap_succ` and
-`Module.End.IsMonodromyFiltration.gradedPieceRaise_eq_zero`). It is defined on each summand of
-the primitive decomposition `Module.End.IsMonodromyFiltration.isInternal_map_comap_primitivePart`.
+/-- The raising operator of the $`\mathfrak{sl}_2`-action, as a map $`gr_a \to gr_b` for
+$`b = a + 2`. On the {lean}`N`-string through a class $`u \in gr_{c + r}` killed by $`N^{r + 1}`, it
+sends $`N^{k + 1} u` to $`(k + 1) (r - k) N^k u` and the top $`u` of the string to zero
+({forward}`Module.End.IsMonodromyFiltration.gradedPieceRaise_gradedPiecePowMap_succ` and
+{forward}`Module.End.IsMonodromyFiltration.gradedPieceRaise_eq_zero`). It is defined on each summand
+of the primitive decomposition
+{name}`Module.End.IsMonodromyFiltration.isInternal_map_comap_primitivePart`.
 -/
 noncomputable def gradedPieceRaise {a b : ℤ} (hab : a + 2 = b) :
     GradedPiece F a →ₗ[R] GradedPiece F b :=
@@ -140,9 +151,9 @@ noncomputable def gradedPieceRaise {a b : ℤ} (hab : a + 2 = b) :
     (LinearEquiv.ofBijective (coeLinearMap (hF.summand a))
       (hF.isInternal_map_comap_primitivePart a)).symm.toLinearMap
 
-/-- The raising operator sends the vector `N ^ (k + 1) u` of the `N`-string through a class
-`u ∈ gr_{c + r}` killed by `N ^ (r + 1)` to `(k + 1) (r - k) N ^ k u`, as on an irreducible
-`𝔰𝔩₂`-module of dimension `r + 1`. -/
+/-- The raising operator sends the vector $`N^{k + 1} u` of the {lean}`N`-string through a class
+$`u \in gr_{c + r}` killed by $`N^{r + 1}` to $`(k + 1) (r - k) N^k u`, as on an irreducible
+$`\mathfrak{sl}_2`-module of dimension $`r + 1`. -/
 theorem gradedPieceRaise_gradedPiecePowMap_succ {r k : ℕ} {u : GradedPiece F (c + r)}
     (hu : N.gradedPiecePowMap hF.map_le (r + 1) (b := c - r - 2) (by push_cast; ring) u = 0)
     {a b : ℤ} (ha : c + r - 2 * (k + 1 : ℕ) = a) (hab : a + 2 = b) (hb : c + r - 2 * k = b) :
@@ -164,7 +175,8 @@ theorem gradedPieceRaise_gradedPiecePowMap_succ {r k : ℕ} {u : GradedPiece F (
   · rw [dite_eq_right fun h => hkr h.2, LinearMap.zero_apply, show r - k = 0 by omega, mul_zero,
       zero_smul]
 
-/-- The raising operator kills the top `u ∈ gr_{c + r}` of an `N`-string of length `r + 1`. -/
+/-- The raising operator kills the top $`u \in gr_{c + r}` of an {lean}`N`-string of length
+$`r + 1`. -/
 theorem gradedPieceRaise_eq_zero {r : ℕ} {u : GradedPiece F (c + r)}
     (hu : N.gradedPiecePowMap hF.map_le (r + 1) (b := c - r - 2) (by push_cast; ring) u = 0)
     {b : ℤ} (hab : c + r + 2 = b) : hF.gradedPieceRaise hab u = 0 := by
@@ -177,8 +189,9 @@ theorem gradedPieceRaise_eq_zero {r : ℕ} {u : GradedPiece F (c + r)}
     toModule_lof, dite_eq_right fun h => (lt_irrefl 0 h.1),
     LinearMap.zero_apply]
 
-/-- **The `𝔰𝔩₂` commutation relation `[X, Y] = H` on `gr_a`.** For the raising operator `X` and
-the map `Y` induced by `N`, `X Y - Y X` acts on `gr_a` as multiplication by the weight `a - c`.
+/-- *The $`\mathfrak{sl}_2` commutation relation $`[X, Y] = H` on $`gr_a`.* For the raising operator
+$`X` and the map $`Y` induced by {lean}`N`, $`X Y - Y X` acts on $`gr_a` as multiplication by the
+weight $`a - c`.
 -/
 theorem gradedPieceRaise_comp_gradedPiecePowMap_sub_comp {a b d : ℤ} (hb : b + 2 = a)
     (hd : a + 2 = d) :
@@ -225,28 +238,28 @@ theorem gradedPieceRaise_comp_gradedPiecePowMap_sub_comp {a b d : ℤ} (hb : b +
 
 section AssociatedGraded
 
-/-- The raising operator of the `𝔰𝔩₂`-action on the associated graded module `⨁ a, gr_a` of a
-monodromy filtration: it sends `gr_a` to `gr_{a + 2}` by
-`Module.End.IsMonodromyFiltration.gradedPieceRaise`. -/
+/-- The raising operator of the $`\mathfrak{sl}_2`-action on the associated graded module
+$`\bigoplus a, gr_a` of a monodromy filtration: it sends $`gr_a` to $`gr_{a + 2}` by
+{name}`Module.End.IsMonodromyFiltration.gradedPieceRaise`. -/
 noncomputable def associatedGradedRaise : Module.End R (⨁ a, GradedPiece F a) :=
   shiftLinearMap 2 fun _ => hF.gradedPieceRaise rfl
 
-/-- The raising operator sends the summand `gr_a` to `gr_{a + 2}`. -/
+/-- The raising operator sends the summand $`gr_a` to $`gr_{a + 2}`. -/
 @[simp]
 theorem associatedGradedRaise_lof (a : ℤ) (z : GradedPiece F a) :
     hF.associatedGradedRaise (lof R ℤ (fun b => GradedPiece F b) a z) =
       lof R ℤ (fun b => GradedPiece F b) (a + 2) (hF.gradedPieceRaise rfl z) :=
   shiftLinearMap_lof 2 _ a z
 
-/-- The component in degree `b` of the raising operator is the raising map applied to the
-component in degree `a = b - 2`. -/
+/-- The component in degree {lean}`b` of the raising operator is the raising map applied to the
+component in degree $`a = b - 2`. -/
 theorem associatedGradedRaise_apply (g : ⨁ a, GradedPiece F a) {a b : ℤ} (hab : a + 2 = b) :
     hF.associatedGradedRaise g b = hF.gradedPieceRaise hab (g a) := by
   subst hab
   exact shiftLinearMap_apply_add 2 _ g a
 
-/-- **The `𝔰𝔩₂` relation `[X, Y] = H` on the associated graded.** The commutator of the raising
-operator and the endomorphism induced by `N` is the weight operator. -/
+/-- *The $`\mathfrak{sl}_2` relation $`[X, Y] = H` on the associated graded.* The commutator of the
+raising operator and the endomorphism induced by {lean}`N` is the weight operator. -/
 theorem associatedGradedRaise_mul_associatedGradedMap_sub_mul :
     hF.associatedGradedRaise * N.associatedGradedMap hF.map_le -
       N.associatedGradedMap hF.map_le * hF.associatedGradedRaise = associatedGradedWeight F c := by
@@ -258,8 +271,8 @@ theorem associatedGradedRaise_mul_associatedGradedMap_sub_mul :
     hF.associatedGradedRaise_apply _ (a := a) rfl, associatedGradedWeight_apply]
   exact LinearMap.congr_fun (hF.gradedPieceRaise_comp_gradedPiecePowMap_sub_comp (by ring) rfl) _
 
-/-- **The `𝔰𝔩₂` relation `[H, X] = 2 X` on the associated graded**: the raising operator raises
-the weight by two. -/
+/-- *The $`\mathfrak{sl}_2` relation $`[H, X] = 2 X` on the associated graded*: the raising operator
+raises the weight by two. -/
 theorem associatedGradedWeight_mul_associatedGradedRaise_sub_mul :
     associatedGradedWeight F c * hF.associatedGradedRaise -
       hF.associatedGradedRaise * associatedGradedWeight F c = 2 • hF.associatedGradedRaise := by
@@ -274,9 +287,9 @@ section Lie
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **The `𝔰𝔩₂` relations on the associated graded.** For the commutator bracket of `Module.End`,
-the weight operator, the raising operator and the endomorphism induced by `N` form a
-zero-inclusive `𝔰𝔩₂` triple. -/
+/-- *The $`\mathfrak{sl}_2` relations on the associated graded.* For the commutator bracket of
+{name}`Module.End`, the weight operator, the raising operator and the endomorphism induced by
+{lean}`N` form a zero-inclusive $`\mathfrak{sl}_2` triple. -/
 theorem isSl2TripleOrZero :
     IsSl2TripleOrZero (associatedGradedWeight F c) hF.associatedGradedRaise
       (N.associatedGradedMap hF.map_le) where
@@ -301,24 +314,24 @@ variable [CommRing R] [AddCommGroup V] [Module R V] {N : Module.End R V} {F : �
 
 namespace IsMonodromyFiltration
 
-/-- **The `𝔰𝔩₂`-action on the associated graded of a monodromy filtration** (Deligne,
-*Weil II*, §1.6). The Lie algebra homomorphism from `sl (Fin 2) R` to the endomorphisms
-of `⨁ a, gr_a` sending the raising element `E₀₁` to the raising operator
-`Module.End.IsMonodromyFiltration.associatedGradedRaise`, the lowering element `E₁₀` to the
-endomorphism `Module.End.associatedGradedMap` induced by `N`, and `E₀₀ - E₁₁` to the weight
-operator `TauCeti.associatedGradedWeight F c`, which acts on `gr_a` by `a - c`. It is the
-homomorphism `TauCeti.IsSl2TripleOrZero.toLieHom` of the triple
-`Module.End.IsMonodromyFiltration.isSl2TripleOrZero`, whose values on the standard basis are
-computed by `TauCeti.IsSl2TripleOrZero.toLieHom_single_zero_one`,
-`TauCeti.IsSl2TripleOrZero.toLieHom_single_one_zero` and
-`TauCeti.IsSl2TripleOrZero.toLieHom_singleSubSingle`. -/
+/-- *The $`\mathfrak{sl}_2`-action on the associated graded of a monodromy filtration* (Deligne,
+_Weil II_, §1.6). The Lie algebra homomorphism from $`\operatorname{sl}(\operatorname{Fin}(2), R)`
+to the endomorphisms of $`\bigoplus a, gr_a` sending the raising element $`E_{01}` to the raising
+operator {name}`Module.End.IsMonodromyFiltration.associatedGradedRaise`, the lowering element
+$`E_{10}` to the endomorphism {name}`Module.End.associatedGradedMap` induced by {lean}`N`, and
+$`E_{00} - E_{11}` to the weight operator {lean}`TauCeti.associatedGradedWeight F c`, which acts on
+$`gr_a` by $`a - c`. It is the homomorphism {name}`TauCeti.IsSl2TripleOrZero.toLieHom` of the triple
+{name}`Module.End.IsMonodromyFiltration.isSl2TripleOrZero`, whose values on the standard basis are
+computed by {name}`TauCeti.IsSl2TripleOrZero.toLieHom_single_zero_one`,
+{name}`TauCeti.IsSl2TripleOrZero.toLieHom_single_one_zero` and
+{name}`TauCeti.IsSl2TripleOrZero.toLieHom_singleSubSingle`. -/
 noncomputable def sl2Hom :
     SpecialLinear.sl (Fin 2) R →ₗ⁅R⁆ Module.End R (⨁ a, GradedPiece F a) :=
   hF.isSl2TripleOrZero.toLieHom R
 
-/-- The `𝔰𝔩₂`-action is the homomorphism `TauCeti.IsSl2TripleOrZero.toLieHom` of the triple
-`Module.End.IsMonodromyFiltration.isSl2TripleOrZero`, so that its values are computed by the
-evaluation lemmas of `TauCeti.IsSl2TripleOrZero.toLieHom`. -/
+/-- The $`\mathfrak{sl}_2`-action is the homomorphism {name}`TauCeti.IsSl2TripleOrZero.toLieHom` of
+the triple {name}`Module.End.IsMonodromyFiltration.isSl2TripleOrZero`, so that its values are
+computed by the evaluation lemmas of {name}`TauCeti.IsSl2TripleOrZero.toLieHom`. -/
 theorem sl2Hom_def : hF.sl2Hom = hF.isSl2TripleOrZero.toLieHom R :=
   (rfl)
 
@@ -337,10 +350,11 @@ variable {K : Type*} [Field K] [AddCommGroup V] [Module K V] {N : Module.End K V
 
 namespace IsMonodromyFiltration
 
-/-- **The weight, raising and lowering operators form an `𝔰𝔩₂`-triple exactly when `N ≠ 0`**, over
-a field in which `2 ≠ 0`. Mathlib's `IsSl2Triple` asks for a nonzero weight operator; for `N = 0`
-the action is trivial and the weight operator vanishes. In characteristic `2` the statement fails:
-a Jordan block of length three has weights `2, 0, -2`, all zero. -/
+/-- *The weight, raising and lowering operators form an $`\mathfrak{sl}_2`-triple exactly when
+$`N \ne 0`*, over a field in which $`2 \ne 0`. Mathlib's {name}`IsSl2Triple` asks for a nonzero
+weight operator; for $`N = 0` the action is trivial and the weight operator vanishes. In
+characteristic $`2` the statement fails: a Jordan block of length three has weights $`2, 0, -2`, all
+zero. -/
 theorem isSl2Triple_iff [NeZero (2 : K)] :
     IsSl2Triple (associatedGradedWeight F c) hF.associatedGradedRaise
       (N.associatedGradedMap hF.map_le) ↔ N ≠ 0 := by
@@ -352,8 +366,8 @@ theorem isSl2Triple_iff [NeZero (2 : K)] :
     -- If the weight operator vanishes, then `0 = ⁅0, Y⁆ = -2Y`, so `Y = 0` as `2 ≠ 0`.
     simpa [hW, NeZero.ne (2 : K)] using (hF.isSl2TripleOrZero.lie_lie_smul_f K).symm
 
-/-- In characteristic zero, an endomorphism `D` of the associated graded which commutes with `Y`
-and raises the weight by two kills the top `u ∈ gr_{c + r}` of each `N`-string. -/
+/-- In characteristic zero, an endomorphism {lean}`D` of the associated graded which commutes with
+$`Y` and raises the weight by two kills the top $`u \in gr_{c + r}` of each {lean}`N`-string. -/
 private theorem apply_lof_eq_zero_of_commute [CharZero K] {D : Module.End K (⨁ a, GradedPiece F a)}
     (hDY : Commute D (N.associatedGradedMap hF.map_le))
     (hWD : associatedGradedWeight F c * D - D * associatedGradedWeight F c = 2 • D) {r : ℕ}
@@ -392,10 +406,10 @@ private theorem apply_lof_eq_zero_of_commute [CharZero K] {D : Module.End K (⨁
       (by push_cast; ring))] at hY
   rw [hw, hF.gradedPiecePowMap_injective _ (by push_cast; omega) hY, map_zero]
 
-/-- **Uniqueness of the raising operator.** Over a field of
-characteristic zero, an endomorphism `X'` of the associated graded obeying the `𝔰𝔩₂` relations
-`[X', Y] = H` and `[H, X'] = 2 X'` with the endomorphism `Y` induced by `N` and the weight
-operator `H` is the raising operator. -/
+/-- *Uniqueness of the raising operator.* Over a field of characteristic zero, an endomorphism
+{lean}`X'` of the associated graded obeying the $`\mathfrak{sl}_2` relations $`[X', Y] = H` and
+$`[H, X'] = 2 X'` with the endomorphism $`Y` induced by {lean}`N` and the weight operator $`H` is
+the raising operator. -/
 theorem eq_associatedGradedRaise [CharZero K] {X' : Module.End K (⨁ a, GradedPiece F a)}
     (h₁ : X' * N.associatedGradedMap hF.map_le - N.associatedGradedMap hF.map_le * X' =
       associatedGradedWeight F c)
@@ -431,10 +445,11 @@ theorem eq_associatedGradedRaise [CharZero K] {X' : Module.End K (⨁ a, GradedP
       apply_lof_eq_zero_of_commute hF hDY hWD
         ((mem_comap_gradedPiecePowMap_primitivePart_iff hF.map_le r _).1 hu), map_zero]
 
-/-- **Uniqueness of the `𝔰𝔩₂`-action.** Over a field of
-characteristic zero, a Lie algebra homomorphism `sl (Fin 2) K → End (⨁ a, gr_a)` sending the
-lowering element `E₁₀` to the endomorphism induced by `N` and `E₀₀ - E₁₁` to the weight operator
-is `Module.End.IsMonodromyFiltration.sl2Hom`. -/
+/-- *Uniqueness of the $`\mathfrak{sl}_2`-action.* Over a field of characteristic zero, a Lie
+algebra homomorphism
+$`\operatorname{sl}(\operatorname{Fin}(2), K) \to \operatorname{End}(\bigoplus a, gr_a)` sending the
+lowering element $`E_{10}` to the endomorphism induced by {lean}`N` and $`E_{00} - E_{11}` to the
+weight operator is {name}`Module.End.IsMonodromyFiltration.sl2Hom`. -/
 theorem eq_sl2Hom [CharZero K]
     (ρ : SpecialLinear.sl (Fin 2) K →ₗ⁅K⁆ Module.End K (⨁ a, GradedPiece F a))
     (hf : ρ (SpecialLinear.single 1 0 one_ne_zero 1) = N.associatedGradedMap hF.map_le)

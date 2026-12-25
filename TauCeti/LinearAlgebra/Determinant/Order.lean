@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso true
+
 /-!
 # Positive determinants under composition and inversion
 

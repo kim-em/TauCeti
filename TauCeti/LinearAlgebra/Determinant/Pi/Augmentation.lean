@@ -7,29 +7,35 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Augmentation
 public import TauCeti.LinearAlgebra.Determinant.Pi.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmented maps of a finite family
 
-Let `f i : M i → N i` be a finite family of linear maps, each augmented by finitely many linear
-conditions `g i : M i → V i` with values in a finite-dimensional space. The coordinatewise map
-`piMap f` is augmented by the coordinatewise conditions `piMap g`, with values in `Πᵢ V i`. The
-augmented map `(piMap f).prod (piMap g)` is bijective exactly when every `(f i).prod (g i)` is
-(`LinearMap.bijective_prod_piMap_iff`), and then each determinant line `det (f i)` is identified
-with `det (V i)`, and `det (piMap f)` with `det (Πᵢ V i)`
-(`LinearMap.detLineEquivOfBijectiveProd`).
+Let $`f i : M i \to N i` be a finite family of linear maps, each augmented by finitely many linear
+conditions $`g i : M i \to V i` with values in a finite-dimensional space. The coordinatewise map
+$`\operatorname{piMap}(f)` is augmented by the coordinatewise conditions $`\operatorname{piMap}(g)`,
+with values in $`\Pi_i V i`. The augmented map
+$`\langle \operatorname{piMap}(f), \operatorname{piMap}(g) \rangle` is bijective exactly when every
+the product map of $`f(i)` and $`g(i)` is ({name}`LinearMap.bijective_prod_piMap_iff`), and then
+each determinant line $`\det(f(i))` is identified with $`\det(V(i))`, and
+$`\det(\operatorname{piMap}(f))` with $`\det(\Pi_i(V, i))`
+({name}`LinearMap.detLineEquivOfBijectiveProd`).
 
-This file shows that these identifications are compatible with the splittings of both sides over
-the index set. For an enumeration `e` of the index set, the ordered splitting
-`det (piMap f) ≃ ⨂ᵢ det (f i)` (`LinearMap.detLinePiMapOrderedEquiv`) followed by the
-identifications of the factors is the identification of `det (piMap f)` followed by the ordered
-splitting `det (Πᵢ V i) ≃ ⨂ᵢ det (V i)` (`TauCeti.detLinePiOrderedEquiv`) for the same `e`
-(`LinearMap.detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod`). No sign
-appears: when the augmented maps are bijective the maps `f i` are onto, and both splittings list
-the kernels and the spaces of conditions in the same order. For maps of even index the splitting
-needs no order (`LinearMap.detLinePiMapEquiv`); this file does not state that form of the
-comparison, which follows from the ordered one by rewriting with
-`LinearMap.detLinePiMapEquiv_eq_detLinePiMapOrderedEquiv`.
+This file shows that these identifications are compatible with the splittings of both sides over the
+index set. For an enumeration $`e` of the index set, the ordered splitting
+$`\det(\operatorname{piMap}(f)) \simeq \bigotimes_i \det(f(i))`
+({name}`LinearMap.detLinePiMapOrderedEquiv`) followed by the identifications of the factors is the
+identification of $`\det(\operatorname{piMap}(f))` followed by the ordered splitting
+$`\det(\Pi_i V(i)) \simeq \bigotimes_i \det(V(i))` ({name}`TauCeti.detLinePiOrderedEquiv`) for the
+same $`e` ({forward}`LinearMap.detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod`). No
+sign appears: when the augmented maps are bijective the maps $`f(i)` are onto, and both splittings
+list the kernels and the spaces of conditions in the same order. For maps of even index the
+splitting needs no order ({name}`LinearMap.detLinePiMapEquiv`); this file does not state that form
+of the comparison, which follows from the ordered one by rewriting with
+{name}`LinearMap.detLinePiMapEquiv_eq_detLinePiMapOrderedEquiv`.
 
 In Taubes's count of pseudoholomorphic curves through finitely many points, a configuration of
 disjoint curves is cut out by the direct sum of the normal operators of its components, each
@@ -38,18 +44,19 @@ orientation comparison of the configuration into those of its components.
 
 ## Main results
 
-* `LinearMap.coe_detLineEquivOfBijectiveProd_eq_map_detLineEquivProdDual`: for one augmented map,
-  the identification `det f ≃ det V` read through `det f ≃ det (ker f × (coker f)^*)`.
-* `LinearMap.detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod`: the identification
-  `det (piMap f) ≃ det (Πᵢ V i)` splits as the tensor product of the identifications
-  `det (f i) ≃ det (V i)`.
+* {forward}`LinearMap.coe_detLineEquivOfBijectiveProd_eq_map_detLineEquivProdDual`: for one
+  augmented map, the identification $`\det f \simeq \det V` read through
+  $`\det f \simeq \det(\ker f \times (\operatorname{coker} f)^*)`.
+* {forward}`LinearMap.detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod`: the
+  identification $`\det(\operatorname{piMap}(f)) \simeq \det(\Pi_i(V, i))` splits as the tensor
+  product of the identifications $`\det(f(i)) \simeq \det(V(i))`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential
-  Geom. **44** (1996), 818–893 (orientations of curves through fixed points).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential
+  Geom. *44* (1996), 818–893 (orientations of curves through fixed points).
 -/
 
 public section
@@ -60,7 +67,7 @@ open Module TensorProduct
 
 namespace LinearMap
 
-/-! ### A single augmented map through `ker f × (coker f)^*` -/
+/-! ### A single augmented map through $`\ker f \times (\operatorname{coker} f)^*` -/
 
 section Single
 
@@ -69,11 +76,12 @@ variable {K : Type*} [Field K] {M N : Type*} [AddCommGroup M] [Module K M] [AddC
 
 variable {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V] {g : M →ₗ[K] V}
 
-/-- **`LinearMap.detLineEquivOfBijectiveProd` through `ker f × (coker f)^*`.** For bijective
-`f.prod g`, the identification `det f ≃ det V`, read in the exterior algebra of `V`, is the image
-under `g` restricted to the kernel of `f` of the identification
-`det f ≃ det (ker f × (coker f)^*)` (`LinearMap.detLineEquivProdDual`), read in the first
-factor. -/
+/-- *{name}`LinearMap.detLineEquivOfBijectiveProd` through
+$`\ker f \times (\operatorname{coker} f)^*`.* For bijective {lean}`f.prod g`, the identification
+$`\det f \simeq \det V`, read in the exterior algebra of {lean}`V`, is the image under {lean}`g`
+restricted to the kernel of {lean}`f` of the identification
+$`\det f \simeq \det(\ker f \times (\operatorname{coker} f)^*)`
+({name}`LinearMap.detLineEquivProdDual`), read in the first factor. -/
 theorem coe_detLineEquivOfBijectiveProd_eq_map_detLineEquivProdDual
     (h : Function.Bijective (f.prod g)) (x : f.detLine) :
     (f.detLineEquivOfBijectiveProd g h x : ExteriorAlgebra K V) =
@@ -97,12 +105,14 @@ variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι] {M N V
   (f : ∀ i, M i →ₗ[K] N i) (g : ∀ i, M i →ₗ[K] V i) [∀ i, FiniteDimensional K (ker (f i))]
   [∀ i, FiniteDimensional K (N i ⧸ range (f i))] {n : ℕ}
 
-/-- **The identification of a coordinatewise augmented map splits.** If every augmented map
-`(f i).prod (g i)` is bijective, then for every enumeration `e` of the index set, the ordered
-splitting `det (piMap f) ≃ ⨂ᵢ det (f i)` (`LinearMap.detLinePiMapOrderedEquiv`) is carried by the
-identifications `det (f i) ≃ det (V i)` and `det (piMap f) ≃ det (Πᵢ V i)`
-(`LinearMap.detLineEquivOfBijectiveProd`) to the ordered splitting
-`⨂ᵢ det (V i) ≃ det (Πᵢ V i)` (`TauCeti.detLinePiOrderedEquiv`) of the same enumeration. -/
+/-- *The identification of a coordinatewise augmented map splits.* If every augmented map
+$`\langle f(i), g(i) \rangle` is bijective, then for every enumeration {lean}`e` of the index set,
+the ordered splitting $`\det(\operatorname{piMap}(f)) \simeq \bigotimes_i \det(f(i))`
+({name}`LinearMap.detLinePiMapOrderedEquiv`) is carried by the identifications
+$`\det(f(i)) \simeq \det(V(i))` and $`\det(\operatorname{piMap}(f)) \simeq \det(\Pi_i(V, i))`
+({name}`LinearMap.detLineEquivOfBijectiveProd`) to the ordered splitting
+$`\bigotimes_i \det(V(i)) \simeq \det(\Pi_i V(i))` ({name}`TauCeti.detLinePiOrderedEquiv`) of the
+same enumeration. -/
 theorem detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod
     (hb : ∀ i, Function.Bijective ((f i).prod (g i))) (e : Fin n ≃ ι)
     (x : (i : ι) → (f i).detLine) :

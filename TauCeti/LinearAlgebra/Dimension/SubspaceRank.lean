@@ -8,39 +8,43 @@ module
 public import Mathlib.GroupTheory.GroupAction.Blocks
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a set
 
-For a set `s` in a module `M` over `R`, `TauCeti.subspaceRank R s` is the supremum of the ranks
-of the submodules of `M` contained in `s`, that is of the dimensions of the linear subspaces that
-`s` contains. When `0 ∈ s` and this supremum is finite, it is attained by such a subspace
-(`TauCeti.exists_finrank_eq_of_subspaceRank_eq`). It is `0` when `s` contains no submodule, that
-is when `0 ∉ s`. Typical sets of interest are closed sets invariant under multiplication by
-scalars, such as the union of two lines in the plane (rank `1`) or the set `{x² + y² ≥ z²}` in
-`ℝ³` (rank `2`); such sets are not convex in general, so their rank is not the rank of a
-submodule. A closed set invariant under all real scalars, of rank `k`, is a *cone of rank `k`* in
-the sense of Sánchez and of Feng, Wang and Wu, and the rank controls the dynamics of flows that
-are monotone with respect to such a set.
+For a set $`s` in a module $`M` over $`R`, {forward}`TauCeti.subspaceRank` of $`R` and $`s` is the
+supremum of the ranks of the submodules of $`M` contained in $`s`, that is of the dimensions of the
+linear subspaces that $`s` contains. When $`0 \in s` and this supremum is finite, it is attained by
+such a subspace ({forward}`TauCeti.exists_finrank_eq_of_subspaceRank_eq`). It is $`0` when $`s`
+contains no submodule, that is when $`0 \notin s`. Typical sets of interest are closed sets
+invariant under multiplication by scalars, such as the union of two lines in the plane (rank $`1`)
+or the set $`\{x^2 + y^2 \ge z^2\}` in $`\mathbb{R}^3` (rank $`2`); such sets are not convex in
+general, so their rank is not the rank of a submodule. A closed set invariant under all real
+scalars, of rank $`k`, is a _cone of rank $`k`_ in the sense of Sánchez and of Feng, Wang and Wu,
+and the rank controls the dynamics of flows that are monotone with respect to such a set.
 
 ## Main results
 
-* `TauCeti.rank_le_subspaceRank`, `TauCeti.subspaceRank_le_iff`: the rank of a set is the least
-  upper bound of the ranks of the submodules inside it.
-* `TauCeti.subspaceRank_coe`: the rank of (the carrier of) a submodule is its rank; in particular
-  `TauCeti.subspaceRank_univ` and `TauCeti.subspaceRank_singleton_zero`.
-* `TauCeti.subspaceRank_eq_zero_iff`: in a torsion-free module over a domain, a set invariant
-  under all scalars has rank `0` if and only if it is contained in `{0}`.
-* `TauCeti.exists_finrank_eq_of_subspaceRank_eq`: a finite rank of a set containing `0` is
+* {forward}`TauCeti.rank_le_subspaceRank`, {forward}`TauCeti.subspaceRank_le_iff`: the rank of a set
+  is the least upper bound of the ranks of the submodules inside it.
+* {forward}`TauCeti.subspaceRank_coe`: the rank of (the carrier of) a submodule is its rank; in
+  particular {forward}`TauCeti.subspaceRank_univ` and
+  {forward}`TauCeti.subspaceRank_singleton_zero`.
+* {forward}`TauCeti.subspaceRank_eq_zero_iff`: in a torsion-free module over a domain, a set
+  invariant under all scalars has rank $`0` if and only if it is contained in $`\{0\}`.
+* {forward}`TauCeti.exists_finrank_eq_of_subspaceRank_eq`: a finite rank of a set containing $`0` is
   attained by a submodule.
-* `TauCeti.subspaceRank_eq_finrank_iff`: over a division ring, in finite dimension, a set
-  containing `0` has rank `finrank K M` if and only if it is the whole space.
-* `TauCeti.lift_subspaceRank_image_of_injective`: the rank is invariant under injective linear
-  maps.
-* `TauCeti.lift_subspaceRank_preimage_of_surjective`: under a surjective linear map, the rank of
-  the preimage of a set containing `0` is the rank of the set plus the rank of the kernel.
-* `TauCeti.subspaceRank_prod`: the rank of a product of sets containing `0` is the sum of the
-  ranks.
+* {forward}`TauCeti.subspaceRank_eq_finrank_iff`: over a division ring, in finite dimension, a set
+  containing $`0` has rank $`\operatorname{finrank}(K, M)` if and only if it is the whole space.
+* {forward}`TauCeti.lift_subspaceRank_image_of_injective`: the rank is invariant under injective
+  linear maps.
+* {forward}`TauCeti.lift_subspaceRank_preimage_of_surjective`: under a surjective linear map, the
+  rank of the preimage of a set containing $`0` is the rank of the set plus the rank of the kernel.
+* {forward}`TauCeti.subspaceRank_prod`: the rank of a product of sets containing $`0` is the sum of
+  the ranks.
 
 ## References
 
@@ -63,8 +67,8 @@ section Semiring
 variable (R : Type u) {M : Type v} {N : Type v'} {M₁ : Type v} [Semiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [AddCommMonoid M₁] [Module R M₁]
 
-/-- The rank of a set `s` in a module: the supremum of the ranks of the submodules contained
-in `s`. It is `0` when `s` contains no submodule, that is when `0 ∉ s`. -/
+/-- The rank of a set {lean}`s` in a module: the supremum of the ranks of the submodules contained
+in {lean}`s`. It is $`0` when {lean}`s` contains no submodule, that is when $`0 \notin s`. -/
 noncomputable def subspaceRank (s : Set M) : Cardinal.{v} :=
   ⨆ W : {W : Submodule R M // (W : Set M) ⊆ s}, Module.rank R W
 
@@ -74,14 +78,14 @@ theorem subspaceRank_def (s : Set M) :
     subspaceRank R s = ⨆ W : {W : Submodule R M // (W : Set M) ⊆ s}, Module.rank R W :=
   (rfl)
 
-/-- A submodule inside `s` has rank at most the rank of `s`. -/
+/-- A submodule inside {lean}`s` has rank at most the rank of {lean}`s`. -/
 theorem rank_le_subspaceRank {W : Submodule R M} (hW : (W : Set M) ⊆ s) :
     Module.rank R W ≤ subspaceRank R s :=
   le_ciSup (f := fun W : {W : Submodule R M // (W : Set M) ⊆ s} ↦ Module.rank R W)
     bddAbove_of_small ⟨W, hW⟩
 
-/-- The rank of `s` is at most `c` if and only if every submodule inside `s` has rank at most
-`c`. -/
+/-- The rank of {lean}`s` is at most {lean}`c` if and only if every submodule inside {lean}`s` has
+rank at most {lean}`c`. -/
 theorem subspaceRank_le_iff {c : Cardinal.{v}} :
     subspaceRank R s ≤ c ↔ ∀ W : Submodule R M, (W : Set M) ⊆ s → Module.rank R W ≤ c :=
   ⟨fun h _ hW ↦ (rank_le_subspaceRank hW).trans h, fun h ↦ ciSup_le' fun W ↦ h W W.property⟩
@@ -106,7 +110,7 @@ variable (R M) in
 theorem subspaceRank_univ : subspaceRank R (univ : Set M) = Module.rank R M := by
   rw [← Submodule.top_coe (R := R), subspaceRank_coe, rank_top]
 
-/-- A set containing no submodule, that is a set not containing `0`, has rank `0`. -/
+/-- A set containing no submodule, that is a set not containing $`0`, has rank $`0`. -/
 theorem subspaceRank_eq_zero_of_zero_notMem (h : (0 : M) ∉ s) : subspaceRank R s = 0 :=
   nonpos_iff_eq_zero.1 <| subspaceRank_le_iff.2 fun W hW ↦ absurd (hW W.zero_mem) h
 
@@ -120,8 +124,8 @@ variable (R M) in
 theorem subspaceRank_singleton_zero [Nontrivial R] : subspaceRank R ({0} : Set M) = 0 := by
   rw [← Submodule.bot_coe (R := R), subspaceRank_coe, rank_bot]
 
-/-- **Attainment.** If a set containing `0` has finite rank `k`, some submodule inside it has
-dimension `k`. -/
+/-- *Attainment.* If a set containing $`0` has finite rank {lean}`k`, some submodule inside it has
+dimension {lean}`k`. -/
 theorem exists_finrank_eq_of_subspaceRank_eq {k : ℕ} (h0 : (0 : M) ∈ s)
     (h : subspaceRank R s = k) : ∃ W : Submodule R M, (W : Set M) ⊆ s ∧ finrank R W = k := by
   have : Nonempty {W : Submodule R M // (W : Set M) ⊆ s} :=
@@ -181,9 +185,9 @@ section Ring
 variable {R : Type u} {M : Type v} {N : Type v'} {M₁ : Type v} [Ring R] [HasRankNullity.{v} R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup M₁] [Module R M₁]
 
-/-- Under a surjective linear map `f`, the rank of the preimage of a set `t` containing `0` is
-the rank of `t` plus the rank of the kernel of `f`; the modules may lie in different
-universes. -/
+/-- Under a surjective linear map {lean}`f`, the rank of the preimage of a set {lean}`t` containing
+$`0` is the rank of {lean}`t` plus the rank of the kernel of {lean}`f`; the modules may lie in
+different universes. -/
 theorem lift_subspaceRank_preimage_of_surjective {f : M →ₗ[R] N}
     (hf : Function.Surjective f) {t : Set N} (h0 : (0 : N) ∈ t) :
     lift.{v'} (subspaceRank R (f ⁻¹' t)) =
@@ -209,8 +213,8 @@ theorem lift_subspaceRank_preimage_of_surjective {f : M →ₗ[R] N}
     rw [comap_coe]
     exact preimage_mono W.property
 
-/-- Under a surjective linear map `f`, the rank of the preimage of a set `t` containing `0` is
-the rank of `t` plus the rank of the kernel of `f`. -/
+/-- Under a surjective linear map {lean}`f`, the rank of the preimage of a set {lean}`t` containing
+$`0` is the rank of {lean}`t` plus the rank of the kernel of {lean}`f`. -/
 theorem subspaceRank_preimage_of_surjective {f : M →ₗ[R] M₁} (hf : Function.Surjective f)
     {t : Set M₁} (h0 : (0 : M₁) ∈ t) :
     subspaceRank R (f ⁻¹' t) = subspaceRank R t + Module.rank R (LinearMap.ker f) := by
@@ -224,7 +228,7 @@ variable {R : Type u} {M : Type v} [Ring R] [IsDomain R] [AddCommGroup M] [Modul
   [IsTorsionFree R M] {s : Set M}
 
 /-- In a torsion-free module over a domain, a set invariant under multiplication by every scalar
-has rank `0` if and only if it is contained in `{0}`. -/
+has rank $`0` if and only if it is contained in $`\{0\}`. -/
 theorem subspaceRank_eq_zero_iff (hs : MulAction.IsInvariantBlock R s) :
     subspaceRank R s = 0 ↔ s ⊆ {0} := by
   refine ⟨fun h x hx ↦ ?_, fun h ↦ ?_⟩
@@ -246,8 +250,8 @@ variable {K : Type u} {M : Type v} {N : Type v'} {M₁ : Type v} [DivisionRing K
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] [AddCommGroup M₁] [Module K M₁]
   {s : Set M}
 
-/-- **Top rank.** In finite dimension, a set containing `0` has rank `finrank K M` if and only if
-it is the whole space. -/
+/-- *Top rank.* In finite dimension, a set containing $`0` has rank {lean}`finrank K M` if and only
+if it is the whole space. -/
 theorem subspaceRank_eq_finrank_iff [FiniteDimensional K M] (h0 : (0 : M) ∈ s) :
     subspaceRank K s = finrank K M ↔ s = Set.univ := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, subspaceRank_univ, finrank_eq_rank]⟩
@@ -255,7 +259,7 @@ theorem subspaceRank_eq_finrank_iff [FiniteDimensional K M] (h0 : (0 : M) ∈ s)
   rw [Submodule.eq_top_of_finrank_eq hW, top_coe] at hWs
   exact univ_subset_iff.1 hWs
 
-/-- The rank of a product of two sets containing `0` is the sum of their ranks; the modules may
+/-- The rank of a product of two sets containing $`0` is the sum of their ranks; the modules may
 lie in different universes. -/
 theorem subspaceRank_prod {t : Set N} (h0s : (0 : M) ∈ s) (h0t : (0 : N) ∈ t) :
     subspaceRank K (s ×ˢ t) = lift.{v'} (subspaceRank K s) + lift.{v} (subspaceRank K t) := by
@@ -281,7 +285,7 @@ theorem subspaceRank_prod {t : Set N} (h0s : (0 : M) ∈ s) (h0t : (0 : N) ∈ t
     rw [prod_coe]
     exact prod_mono W₁.property W₂.property
 
-/-- The rank of a product of two sets containing `0` is the sum of their ranks. -/
+/-- The rank of a product of two sets containing $`0` is the sum of their ranks. -/
 theorem subspaceRank_prod' {t : Set M₁} (h0s : (0 : M) ∈ s) (h0t : (0 : M₁) ∈ t) :
     subspaceRank K (s ×ˢ t) = subspaceRank K s + subspaceRank K t := by
   simpa using subspaceRank_prod h0s h0t

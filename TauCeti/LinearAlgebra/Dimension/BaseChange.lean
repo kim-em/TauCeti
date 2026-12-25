@@ -12,23 +12,29 @@ import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.LinearAlgebra.Basis.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a base change
 
 A module specified as a base change of a finite module is finite. If the module being extended is
-free and the target semiring is nontrivial, then the two modules have the same
-natural-number rank (`Module.finrank`), including when their rank is infinite and `finrank` is zero.
-Both statements are about Mathlib's `IsBaseChange` predicate rather than about the concrete tensor
-product `S ⊗[R] M`, so they apply to a model of the base change that is not literally a tensor
-product — the situation the `IsBaseChange` interface exists to serve.
+free and the target semiring is nontrivial, then the two modules have the same natural-number rank
+({name}`Module.finrank`), including when their rank is infinite and
+{name (full := Module.finrank)}`finrank` is zero. Both statements are about Mathlib's
+{name}`IsBaseChange` predicate rather than about the concrete tensor product $`S \otimes_{R} M`, so
+they apply to a model of the base change that is not literally a tensor product — the situation the
+{name}`IsBaseChange` interface exists to serve.
 
-Mathlib proves the corresponding facts for the concrete tensor product (`Module.finrank_baseChange`
-and the `Module.Finite` instance on `S ⊗[R] M`); transporting them along
-`IsBaseChange.equiv : S ⊗[R] M ≃ₗ[S] N` is all that is needed.
+Mathlib proves the corresponding facts for the concrete tensor product
+({name}`Module.finrank_baseChange` and the {name}`Module.Finite` instance on $`S \otimes_{R} M`);
+transporting them along the $`S`-linear equivalence {name}`IsBaseChange.equiv` from
+$`S \otimes_{R} M` to $`N` is all that is needed.
 
-We also record `Submodule.finrank_span_image_comp`: extending scalars of a subspace of `ι → K`
-entrywise along any ring homomorphism `φ : K →+* L` into an integral domain preserves `finrank`.
+We also record {forward}`Submodule.finrank_span_image_comp`: extending scalars of a subspace of
+$`\iota \to K` entrywise along any ring homomorphism $`\varphi` from $`K` to $`L` into an integral
+domain preserves {name (full := Module.finrank)}`finrank`.
 -/
 
 public section
@@ -43,7 +49,7 @@ variable [IsScalarTower R S N] {f : M →ₗ[R] N}
 theorem finite (hf : IsBaseChange S f) [Module.Finite R M] : Module.Finite S N :=
   Module.Finite.equiv hf.equiv
 
-/-- A base change of a free module to a nontrivial semiring preserves `Module.finrank`. No
+/-- A base change of a free module to a nontrivial semiring preserves {name}`Module.finrank`. No
 finite-generation assumption is needed. -/
 theorem finrank_eq_of_free (hf : IsBaseChange S f) [Nontrivial S] [Module.Free R M] :
     Module.finrank S N = Module.finrank R M := by
@@ -56,8 +62,8 @@ end IsBaseChange
 
 namespace Submodule
 
-/-- Extending scalars of a subspace `W` of `ι → K` entrywise along a ring homomorphism
-`φ : K →+* L` into an integral domain `L` preserves its rank. -/
+/-- Extending scalars of a subspace {lean}`W` of $`\iota \to K` entrywise along a ring homomorphism
+{lean}`φ : K →+* L` into an integral domain {lean}`L` preserves its rank. -/
 theorem finrank_span_image_comp {K L ι : Type*} [Field K] [CommRing L] [IsDomain L] [Finite ι]
     (W : Submodule K (ι → K)) (φ : K →+* L) :
     Module.finrank L (span L ((fun v : ι → K ↦ φ ∘ v) '' (W : Set (ι → K)))) =

@@ -11,15 +11,18 @@ import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # The Koszul commutor for modules graded by involutions
 
-For involutions `γ` on `E` and `δ` on `F`, the Koszul commutor exchanges the factors of
-`E ⊗ F`, with a minus sign precisely when both factors are odd. Over a commutative ring
-with `2` invertible the even and odd projections give this map directly on the original
-module carriers. This complements `TensorProduct.gradedComm`, whose carriers are external
-direct sums. It is useful when the grading is specified by a parity operator, for instance
-on a graded Clifford module.
+For involutions $`\gamma` on $`E` and $`\delta` on $`F`, the Koszul commutor exchanges the factors
+of $`E \otimes F`, with a minus sign precisely when both factors are odd. Over a commutative ring
+with $`2` invertible the even and odd projections give this map directly on the original module
+carriers. This complements
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Graded.External")}`TensorProduct.gradedComm`,
+whose carriers are external direct sums. It is useful when the grading is specified by a parity
+operator, for instance on a graded Clifford module.
 -/
 
 public section
@@ -98,7 +101,8 @@ theorem koszulComm_trans_koszulComm (γ : Module.End R E) (δ : Module.End R F)
   ext z
   exact koszulComm_koszulComm γ δ hγ hδ z
 
-/-- Homogeneous vectors of degrees `p` and `q` acquire the Koszul sign `(-1)^(p*q)`. -/
+/-- Homogeneous vectors of degrees {lean}`p` and {lean}`q` acquire the Koszul sign
+$`(-1)^{p\cdot q}`. -/
 theorem koszulComm_tmul_of_apply_eq_neg_one_pow_smul (γ : Module.End R E) (δ : Module.End R F)
     (hγ : Function.Involutive γ) (hδ : Function.Involutive δ) {p q : ℕ} {x : E} {y : F}
     (hx : γ x = (-1 : R) ^ p • x) (hy : δ y = (-1 : R) ^ q • y) :

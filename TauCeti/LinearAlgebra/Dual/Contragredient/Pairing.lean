@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Dual.Contragredient.Basic
 
 import TauCeti.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Contragredients for bilinear pairings
 
@@ -26,8 +28,8 @@ variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] (p : M →ₗ[R] N →ₗ[R] R)
   (hp : Function.Bijective p.flip)
 
-/-- The contragredient of `g` for `p` is the action of the inverse dual map on the second
-module, using `p` to identify it with the dual of the first. -/
+/-- The contragredient of {lean}`g` for {lean}`p` is the action of the inverse dual map on the
+second module, using {lean}`p` to identify it with the dual of the first. -/
 noncomputable def pairingContragredient (g : M ≃ₗ[R] M) : N ≃ₗ[R] N :=
   let e := LinearEquiv.ofBijective p.flip hp
   (e.trans (LinearEquiv.contragredientHom R M g)).trans e.symm

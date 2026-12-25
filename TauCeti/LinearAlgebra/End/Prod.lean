@@ -14,42 +14,46 @@ import TauCeti.LinearAlgebra.Prod
 import TauCeti.RingTheory.Nilpotent.Pi
 import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of endomorphisms
 
 This file proves that nilpotence and semisimplicity are preserved by componentwise products of
-endomorphisms, identifies the eigenspaces of a product `f.prodMap g`, and describes the
-endomorphisms commuting with `f × g` when `f` and `g` have coprime minimal polynomials: they are
-themselves componentwise products. Since the minimal polynomial of `f × g` divides the product of
-those of `f` and `g`, this coprimality passes to iterated products. For `f` nilpotent and `g`
-bijective, it also identifies the two summands of the Fitting decomposition of a conjugate of
-`f × g` with the images of the two factors.
+endomorphisms, identifies the eigenspaces of a product $`f \times g`, and describes the
+endomorphisms commuting with $`f \times g` when $`f` and $`g` have coprime minimal polynomials: they
+are themselves componentwise products. Since the minimal polynomial of $`f \times g` divides the
+product of those of $`f` and $`g`, this coprimality passes to iterated products. For $`f` nilpotent
+and $`g` bijective, it also identifies the two summands of the Fitting decomposition of a conjugate
+of $`f \times g` with the images of the two factors.
 
 ## Main declarations
 
-* `Module.End.prodMap_pow`: a power of `f.prodMap g` is the product of the powers.
-* `IsNilpotent.prodMap`: a product of nilpotent endomorphisms is nilpotent.
-* `Module.End.isNilpotent_prodMap_iff`: a product of endomorphisms is nilpotent exactly when both
-  factors are.
-* `Module.End.prodMap_sub_one`: `f.prodMap g - 1` is `(f - 1).prodMap (g - 1)`.
-* `IsNilpotent.exp_prodMap`, `IsNilpotent.log_prodMap`: the exponential of a product of nilpotent
-  endomorphisms, and the finite logarithm of a product of unipotent ones, are computed
-  componentwise.
-* `Module.End.IsSemisimple.prodMap`: a product of semisimple endomorphisms is semisimple.
-* `Module.End.eigenspace_prodMap`: the `μ`-eigenspace of `f.prodMap g` is the product of the
-  `μ`-eigenspaces of `f` and `g`.
-* `Module.End.genEigenspace_prodMap`, `Module.End.iSup_maxGenEigenspace_prodMap`: the
-  generalized eigenspaces of `f.prodMap g` and their span are the products of those of `f` and `g`.
-* `Module.End.commute_prodMap_iff_of_isCoprime`: if `f` and `g` have coprime minimal polynomials,
-  the endomorphisms commuting with `f × g` are the products `a × b` with `a` commuting with `f`
-  and `b` commuting with `g`.
-* `Module.End.isCoprime_minpoly_prodMap`: a polynomial coprime to the minimal polynomials of `f`
-  and `g` is coprime to the minimal polynomial of `f × g`.
-* `LinearEquiv.apply_mem_iSup_ker_pow_conj_prodMap_iff`,
-  `LinearEquiv.apply_mem_iInf_range_pow_conj_prodMap_iff`: for `f` nilpotent and `g` bijective,
-  the generalized kernel and the stable range of `e.conj (f.prodMap g)` are the images under `e`
-  of the first and the second factor.
+* {forward}`Module.End.prodMap_pow`: a power of $`f \times g` is the product of the powers.
+* {forward}`IsNilpotent.prodMap`: a product of nilpotent endomorphisms is nilpotent.
+* {forward}`Module.End.isNilpotent_prodMap_iff`: a product of endomorphisms is nilpotent exactly
+  when both factors are.
+* {forward}`Module.End.prodMap_sub_one`: $`f \times g - 1` is $`(f - 1) \times (g - 1)`.
+* {forward}`IsNilpotent.exp_prodMap`, {forward}`IsNilpotent.log_prodMap`: the exponential of a
+  product of nilpotent endomorphisms, and the finite logarithm of a product of unipotent ones, are
+  computed componentwise.
+* {forward}`Module.End.IsSemisimple.prodMap`: a product of semisimple endomorphisms is semisimple.
+* {forward}`Module.End.eigenspace_prodMap`: the $`\mu`-eigenspace of $`f \times g` is the product of
+  the $`\mu`-eigenspaces of $`f` and $`g`.
+* {forward}`Module.End.genEigenspace_prodMap`, {forward}`Module.End.iSup_maxGenEigenspace_prodMap`:
+  the generalized eigenspaces of $`f \times g` and their span are the products of those of $`f` and
+  $`g`.
+* {forward}`Module.End.commute_prodMap_iff_of_isCoprime`: if $`f` and $`g` have coprime minimal
+  polynomials, the endomorphisms commuting with $`f \times g` are the products $`a \times b` with
+  $`a` commuting with $`f` and $`b` commuting with $`g`.
+* {forward}`Module.End.isCoprime_minpoly_prodMap`: a polynomial coprime to the minimal polynomials
+  of $`f` and $`g` is coprime to the minimal polynomial of $`f \times g`.
+* {forward}`LinearEquiv.apply_mem_iSup_ker_pow_conj_prodMap_iff`,
+  {forward}`LinearEquiv.apply_mem_iInf_range_pow_conj_prodMap_iff`: for $`f` nilpotent and $`g`
+  bijective, the generalized kernel and the stable range of $`e \circ (f \times g) \circ e^{-1}` are
+  the images under $`e` of the first and the second factor.
 -/
 
 public section
@@ -149,9 +153,10 @@ theorem _root_.LinearEquiv.pow_apply_conj_prodMap {M : Type*} [AddCommMonoid M] 
     e.symm_apply_apply, LinearMap.prodMap_apply] using
     congrArg (fun a : Module.End K M ↦ a (e x)) hp
 
-/-- **The generalized kernel of a conjugated product.** If `f` is nilpotent and `g` is injective,
-the generalized kernel `⨆ n, ker (h ^ n)` of `h = e.conj (f.prodMap g)` is the image under `e` of
-the first factor: it is the nilpotent summand of the Fitting decomposition of `h`. -/
+/-- *The generalized kernel of a conjugated product.* If {lean}`f` is nilpotent and {lean}`g` is
+injective, the generalized kernel $`\sup_n \ker(h^n)` of $`h` = {lean}`e.conj (f.prodMap g)` is the
+image under {lean}`e` of the first factor: it is the nilpotent summand of the Fitting decomposition
+of $`h`. -/
 theorem _root_.LinearEquiv.apply_mem_iSup_ker_pow_conj_prodMap_iff {M : Type*}
     [AddCommMonoid M] [Module K M] (e : (V × W) ≃ₗ[K] M) {f : Module.End K V}
     {g : Module.End K W} (hf : IsNilpotent f) (hg : Function.Injective g) (x : V × W) :
@@ -165,9 +170,11 @@ theorem _root_.LinearEquiv.apply_mem_iSup_ker_pow_conj_prodMap_iff {M : Type*}
   · obtain ⟨n, hn⟩ := hf
     exact ⟨n, by rw [hn, LinearMap.zero_apply], by rw [hx, map_zero]⟩
 
-/-- **The stable range of a conjugated product.** If `f` is nilpotent and `g` is surjective, the
-stable range `⨅ n, range (h ^ n)` of `h = e.conj (f.prodMap g)` is the image under `e` of the
-second factor: it is the invertible summand of the Fitting decomposition of `h`. -/
+/-- *The stable range of a conjugated product.* If {lean}`f` is nilpotent and {lean}`g` is
+surjective, the stable range $`\inf_n \operatorname{range}(h^n)` of $`h` =
+{lean}`e.conj (f.prodMap g)` is the image under {lean}`e` of the second factor: it is the invertible
+summand of the Fitting decomposition of $`h`.
+-/
 theorem _root_.LinearEquiv.apply_mem_iInf_range_pow_conj_prodMap_iff {M : Type*}
     [AddCommMonoid M] [Module K M] (e : (V × W) ≃ₗ[K] M) {f : Module.End K V}
     {g : Module.End K W} (hf : IsNilpotent f) (hg : Function.Surjective g) (x : V × W) :
@@ -202,8 +209,8 @@ section CommRing
 variable {K : Type u} {V : Type v} {W : Type w}
 variable [CommRing K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- The `μ`-eigenspace of a componentwise product of endomorphisms is the product of the
-`μ`-eigenspaces of the factors. -/
+/-- The {lean}`μ`-eigenspace of a componentwise product of endomorphisms is the product of the
+{lean}`μ`-eigenspaces of the factors. -/
 theorem _root_.Module.End.eigenspace_prodMap (f : Module.End K V) (g : Module.End K W) (μ : K) :
     Module.End.eigenspace (f.prodMap g) μ =
       (Module.End.eigenspace f μ).prod (Module.End.eigenspace g μ) := by
@@ -211,8 +218,8 @@ theorem _root_.Module.End.eigenspace_prodMap (f : Module.End K V) (g : Module.En
     ← LinearMap.ker_prodMap]
   congr 1
 
-/-- The generalized `μ`-eigenspace of a componentwise product of endomorphisms is the product of
-the generalized `μ`-eigenspaces of the factors. -/
+/-- The generalized {lean}`μ`-eigenspace of a componentwise product of endomorphisms is the product
+of the generalized {lean}`μ`-eigenspaces of the factors. -/
 theorem _root_.Module.End.genEigenspace_prodMap (f : Module.End K V) (g : Module.End K W) (μ : K)
     (k : ℕ∞) :
     Module.End.genEigenspace (f.prodMap g) μ k =
@@ -233,8 +240,8 @@ theorem _root_.Module.End.genEigenspace_prodMap (f : Module.End K V) (g : Module
   · exact (f - μ • (1 : Module.End K V)).iterateKer.monotone (le_max_left l₁ l₂) hx
   · exact (g - μ • (1 : Module.End K W)).iterateKer.monotone (le_max_right l₁ l₂) hy
 
-/-- The span of the maximal generalized eigenspaces of `f.prodMap g` is the product of the spans
-of the maximal generalized eigenspaces of `f` and `g`. -/
+/-- The span of the maximal generalized eigenspaces of {lean}`f.prodMap g` is the product of the
+spans of the maximal generalized eigenspaces of {lean}`f` and {lean}`g`. -/
 theorem _root_.Module.End.iSup_maxGenEigenspace_prodMap (f : Module.End K V) (g : Module.End K W) :
     ⨆ μ, Module.End.maxGenEigenspace (f.prodMap g) μ =
       (⨆ μ, Module.End.maxGenEigenspace f μ).prod (⨆ μ, Module.End.maxGenEigenspace g μ) := by
@@ -286,9 +293,9 @@ theorem _root_.Module.End.IsSemisimple.prodMap {f : Module.End K V} {g : Module.
   let _ := hprod
   exact IsSemisimpleModule.congr E
 
-/-- If `f` and `g` have coprime minimal polynomials, the endomorphisms of `V × W` commuting with
-`f × g` are the componentwise products `a × b` with `a` commuting with `f` and `b` commuting with
-`g`. -/
+/-- If {lean}`f` and {lean}`g` have coprime minimal polynomials, the endomorphisms of $`V \times W`
+commuting with $`f \times g` are the componentwise products $`a \times b` with $`a` commuting with
+{lean}`f` and $`b` commuting with {lean}`g`. -/
 theorem _root_.Module.End.commute_prodMap_iff_of_isCoprime {f : Module.End K V}
     {g : Module.End K W} (hc : IsCoprime (minpoly K f) (minpoly K g)) {h : Module.End K (V × W)} :
     Commute h (f.prodMap g) ↔ ∃ a b, Commute a f ∧ Commute b g ∧ h = a.prodMap b := by
@@ -320,9 +327,10 @@ section Field
 variable {K : Type u} {V : Type v} {W : Type w}
 variable [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- If the minimal polynomials of `f` and `g` are both coprime to `p`, so is the minimal polynomial
-of `f × g`, since it divides the product of the two. This supplies the coprimality hypothesis of
-`Module.End.commute_prodMap_iff_of_isCoprime` for iterated products. -/
+/-- If the minimal polynomials of {lean}`f` and {lean}`g` are both coprime to {lean}`p`, so is the
+minimal polynomial of $`f \times g`, since it divides the product of the two. This supplies the
+coprimality hypothesis of {name}`Module.End.commute_prodMap_iff_of_isCoprime` for iterated products.
+-/
 theorem _root_.Module.End.isCoprime_minpoly_prodMap {f : Module.End K V} {g : Module.End K W}
     {p : K[X]} (hf : IsCoprime (minpoly K f) p) (hg : IsCoprime (minpoly K g) p) :
     IsCoprime (minpoly K (f.prodMap g)) p :=

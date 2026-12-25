@@ -15,35 +15,39 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.LinearAlgebra.Eigenspace.Aeval
 import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.LinearAlgebra.Submodule.EqOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition into generalized eigenspaces
 
-An injective endomorphism has no generalized eigenvectors with eigenvalue `0`. The generalized
-eigenspaces of an endomorphism are independent (`Module.End.independent_maxGenEigenspace`), so
+An injective endomorphism has no generalized eigenvectors with eigenvalue $`0`. The generalized
+eigenspaces of an endomorphism are independent ({name}`Module.End.independent_maxGenEigenspace`), so
 whenever they span the space, for instance in finite dimension over an algebraically closed field
-(`Module.End.iSup_maxGenEigenspace_eq_top`), they form an internal direct sum and an endomorphism
-may be defined by prescribing a scalar on each of them. Spanning is all that is used, so the
-eigenspace projections are available whenever it holds, e.g. in finite dimension when the
+({name}`Module.End.iSup_maxGenEigenspace_eq_top`), they form an internal direct sum and an
+endomorphism may be defined by prescribing a scalar on each of them. Spanning is all that is used,
+so the eigenspace projections are available whenever it holds, e.g. in finite dimension when the
 characteristic (equivalently minimal) polynomial of the endomorphism splits over the base field.
 
 ## Main results
 
-* `Module.End.maxGenEigenspace_zero_eq_bot_of_injective`: an injective endomorphism has no
-  generalized eigenvectors with eigenvalue `0`.
-* `Module.End.HasEigenvalue.of_restrict_biSup_maxGenEigenspace`: an eigenvalue of the
+* {forward}`Module.End.maxGenEigenspace_zero_eq_bot_of_injective`: an injective endomorphism has no
+  generalized eigenvectors with eigenvalue $`0`.
+* {forward}`Module.End.HasEigenvalue.of_restrict_biSup_maxGenEigenspace`: an eigenvalue of the
   restriction of an endomorphism to the sum of its generalized eigenspaces for the scalars in a
-  set `s` is an eigenvalue of the endomorphism lying in `s`.
-* `Module.End.isInternal_maxGenEigenspace`: over an algebraically closed field, the generalized
-  eigenspaces form an internal direct sum.
-* `Module.End.scalarOn`: when the generalized eigenspaces of `F` span, the endomorphism acting on
-  the generalized `μ`-eigenspace of `F` by a scalar `s μ`, with
-  `Module.End.scalarOn_of_iSup_eq_top`, `Module.End.scalarOn_apply`, `Module.End.scalarOn_one`,
-  `Module.End.scalarOn_mul` and `Module.End.commute_scalarOn`.
-* `Module.End.scalarOn_mem_adjoin_singleton`: for an integral endomorphism `F`, the action by
-  prescribed scalars on the generalized eigenspaces is a polynomial in `F` when they span.
-* `Module.End.IsSemisimple.sum_smul_scalarOn_single`: a semisimple `F` whose eigenspaces span is
-  the eigenvalue-weighted sum of its eigenspace projections.
+  set $`s` is an eigenvalue of the endomorphism lying in $`s`.
+* {forward}`Module.End.isInternal_maxGenEigenspace`: over an algebraically closed field, the
+  generalized eigenspaces form an internal direct sum.
+* {forward}`Module.End.scalarOn`: when the generalized eigenspaces of $`F` span, the endomorphism
+  acting on the generalized $`\mu`-eigenspace of $`F` by a scalar $`s \mu`, with
+  {forward}`Module.End.scalarOn_of_iSup_eq_top`, {forward}`Module.End.scalarOn_apply`,
+  {forward}`Module.End.scalarOn_one`, {forward}`Module.End.scalarOn_mul` and
+  {forward}`Module.End.commute_scalarOn`.
+* {forward}`Module.End.scalarOn_mem_adjoin_singleton`: for an integral endomorphism $`F`, the action
+  by prescribed scalars on the generalized eigenspaces is a polynomial in $`F` when they span.
+* {forward}`Module.End.IsSemisimple.sum_smul_scalarOn_single`: a semisimple $`F` whose eigenspaces
+  span is the eigenvalue-weighted sum of its eigenspace projections.
 -/
 
 public section
@@ -52,7 +56,7 @@ namespace Module.End
 
 open Function
 
-/-- An injective endomorphism has no generalized eigenvectors with eigenvalue `0`. -/
+/-- An injective endomorphism has no generalized eigenvectors with eigenvalue $`0`. -/
 theorem maxGenEigenspace_zero_eq_bot_of_injective {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] {F : End R M} (hF : Injective F) : F.maxGenEigenspace 0 = ⊥ := by
   refine eq_bot_iff.mpr fun v hv ↦ ?_
@@ -63,8 +67,8 @@ theorem maxGenEigenspace_zero_eq_bot_of_injective {R M : Type*} [CommRing R] [Ad
     exact hF.iterate k
   exact (Submodule.mem_bot R).mpr ((injective_iff_map_eq_zero _).mp hinj v hk)
 
-/-- An eigenvalue `ν` of the restriction of `f` to the sum of its generalized eigenspaces for the
-scalars in a set `s` is an eigenvalue of `f` lying in `s`. -/
+/-- An eigenvalue {lean}`ν` of the restriction of {lean}`f` to the sum of its generalized
+eigenspaces for the scalars in a set {lean}`s` is an eigenvalue of {lean}`f` lying in {lean}`s`. -/
 theorem HasEigenvalue.of_restrict_biSup_maxGenEigenspace {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [IsDomain R] [IsTorsionFree R M] {f : End R M} {s : Set R}
     {ν : R} {hf : ∀ x ∈ ⨆ μ ∈ s, f.maxGenEigenspace μ, f x ∈ ⨆ μ ∈ s, f.maxGenEigenspace μ}
@@ -86,9 +90,10 @@ theorem isInternal_maxGenEigenspace [IsAlgClosed K] [FiniteDimensional K V] [Dec
     (iSup_maxGenEigenspace_eq_top F)
 
 open scoped Classical in
-/-- The endomorphism acting on the generalized `μ`-eigenspace of `F` by the scalar `s μ`, when the
-generalized eigenspaces of `F` span `V`, for instance in finite dimension over an algebraically
-closed field (`Module.End.iSup_maxGenEigenspace_eq_top`); it is `0` when they do not span. -/
+/-- The endomorphism acting on the generalized $`\mu`-eigenspace of {lean}`F` by the scalar
+$`s \mu`, when the generalized eigenspaces of {lean}`F` span {lean}`V`, for instance in finite
+dimension over an algebraically closed field ({name}`Module.End.iSup_maxGenEigenspace_eq_top`); it
+is $`0` when they do not span. -/
 noncomputable def scalarOn (F : End K V) (s : K → K) : End K V :=
   if hF : ⨆ μ, F.maxGenEigenspace μ = ⊤ then
     (DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top F.independent_maxGenEigenspace
@@ -96,33 +101,33 @@ noncomputable def scalarOn (F : End K V) (s : K → K) : End K V :=
   else 0
 
 open scoped Classical in
-/-- If the generalized eigenspaces of `F` span, then `scalarOn F` is the diagonal action on the
-internal direct sum of the generalized eigenspaces. -/
+/-- If the generalized eigenspaces of {lean}`F` span, then {lean}`scalarOn F` is the diagonal action
+on the internal direct sum of the generalized eigenspaces. -/
 theorem scalarOn_of_iSup_eq_top {F : End K V} (hF : ⨆ μ, F.maxGenEigenspace μ = ⊤) (s : K → K) :
     scalarOn F s = (DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top
       F.independent_maxGenEigenspace hF).diagonalAlgHom s := by
   simp only [scalarOn, hF, ↓reduceDIte]
 
-/-- If the generalized eigenspaces of `F` span, then `scalarOn F s` acts on the generalized
-`μ`-eigenspace of `F` by `s μ`. -/
+/-- If the generalized eigenspaces of {lean}`F` span, then {lean}`scalarOn F s` acts on the
+generalized {lean}`μ`-eigenspace of {lean}`F` by {lean}`s μ`. -/
 theorem scalarOn_apply {F : End K V} (hF : ⨆ μ, F.maxGenEigenspace μ = ⊤) (s : K → K) {μ : K}
     {v : V} (hv : v ∈ F.maxGenEigenspace μ) : scalarOn F s v = s μ • v := by
   classical
   rw [scalarOn_of_iSup_eq_top hF]
   exact DirectSum.IsInternal.diagonalAlgHom_apply_of_mem _ s hv
 
-/-- If the generalized eigenspaces of `F` do not span, then `scalarOn F s` is `0`. -/
+/-- If the generalized eigenspaces of {lean}`F` do not span, then {lean}`scalarOn F s` is $`0`. -/
 theorem scalarOn_eq_zero {F : End K V} (hF : ⨆ μ, F.maxGenEigenspace μ ≠ ⊤) (s : K → K) :
     scalarOn F s = 0 := by
   simp [scalarOn, hF]
 
-/-- If the generalized eigenspaces of `F` span, then acting by `1` on every one of them gives the
-identity. -/
+/-- If the generalized eigenspaces of {lean}`F` span, then acting by $`1` on every one of them gives
+the identity. -/
 theorem scalarOn_one {F : End K V} (hF : ⨆ μ, F.maxGenEigenspace μ = ⊤) : scalarOn F 1 = 1 := by
   classical
   rw [scalarOn_of_iSup_eq_top hF, map_one]
 
-/-- `scalarOn F` is multiplicative in the scalars. -/
+/-- {lean}`scalarOn F` is multiplicative in the scalars. -/
 theorem scalarOn_mul (F : End K V) (s t : K → K) :
     scalarOn F (s * t) = scalarOn F s * scalarOn F t := by
   classical
@@ -130,7 +135,7 @@ theorem scalarOn_mul (F : End K V) (s t : K → K) :
   · simp only [scalarOn_of_iSup_eq_top hF, map_mul]
   · simp [scalarOn_eq_zero hF]
 
-/-- `scalarOn F s` commutes with every endomorphism commuting with `F`. -/
+/-- {lean}`scalarOn F s` commutes with every endomorphism commuting with {lean}`F`. -/
 theorem commute_scalarOn {F T : End K V} (hT : Commute F T) (s : K → K) :
     Commute (scalarOn F s) T := by
   classical
@@ -142,9 +147,9 @@ theorem commute_scalarOn {F T : End K V} (hT : Commute F T) (s : K → K) :
     exact Commute.zero_left T
 
 open Polynomial in
-/-- If `F` satisfies a nonzero polynomial, then `scalarOn F s` is a polynomial in `F`.
-This applies to every endomorphism in finite dimension. When the generalized eigenspaces
-span, each projection onto one of them along the others is therefore a polynomial in `F`. -/
+/-- If {lean}`F` satisfies a nonzero polynomial, then {lean}`scalarOn F s` is a polynomial in
+{lean}`F`. This applies to every endomorphism in finite dimension. When the generalized eigenspaces
+span, each projection onto one of them along the others is therefore a polynomial in {lean}`F`. -/
 theorem scalarOn_mem_adjoin_singleton (F : End K V) (hF : IsIntegral K F) (s : K → K) :
     scalarOn F s ∈ Algebra.adjoin K {F} := by
   classical
@@ -193,9 +198,10 @@ private theorem IsSemisimple.hasEigenvector_and_mem_roots [FiniteDimensional K V
     Polynomial.mem_roots (minpoly.ne_zero (Algebra.IsIntegral.isIntegral F))]
   exact hasEigenvalue_iff_isRoot.mp (hasEigenvalue_of_hasEigenvector hev)
 
-/-- A semisimple endomorphism of a finite-dimensional space whose eigenspaces span is the sum,
-over its eigenvalues `α`, of `α` times the projection `scalarOn F (Pi.single α 1)` onto its
-`α`-eigenspace along the others. -/
+/-- A semisimple endomorphism of a finite-dimensional space whose eigenspaces span is the sum, over
+its eigenvalues $`\alpha`, of $`\alpha` times the projection
+{lean}`fun α : K => scalarOn F (Pi.single α 1)` evaluated at $`\alpha` onto its $`\alpha`-eigenspace
+along the others. -/
 theorem IsSemisimple.sum_smul_scalarOn_single [FiniteDimensional K V] [DecidableEq K]
     {F : End K V} (hF : F.IsSemisimple) (hspan : ⨆ μ, F.maxGenEigenspace μ = ⊤) :
     ∑ α ∈ (minpoly K F).roots.toFinset, α • scalarOn F (Pi.single α 1) = F := by

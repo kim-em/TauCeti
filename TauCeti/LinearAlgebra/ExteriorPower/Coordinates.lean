@@ -8,34 +8,41 @@ module
 public import TauCeti.Data.Set.PowersetCard
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of coordinate spaces in coordinates
 
-The `j`th exterior power of the coordinate space `Fin m → R` is free on the wedges of standard
-basis vectors indexed by the `j`-element subsets of `Fin m` (Mathlib's
-`Module.Basis.exteriorPower`). Enumerating these subsets by `Fin (m.choose j)` gives the
-coordinate identification `exteriorPower.piEquiv R m j` of `⋀[R]^j (Fin m → R)` with the
-coordinate space `Fin (m.choose j) → R`.
+The $`j`th exterior power of the coordinate space {forward_lean}`Fin m → R` is free on the wedges of
+standard basis vectors indexed by the $`j`-element subsets of {forward_lean}`Fin m` (Mathlib's
+{name}`Module.Basis.exteriorPower`). Enumerating these subsets by
+$`\operatorname{Fin}(\binom{m}{j})` gives the coordinate identification
+{forward}`exteriorPower.piEquiv` applied to $`R`, $`m` and $`j` of
+$`\bigwedge_R^j (\operatorname{Fin}(m) \to R)` with the coordinate space
+$`\operatorname{Fin}(\binom{m}{j}) \to R`.
 
-Reading `exteriorPower.map j f` through these identifications gives
-`LinearMap.exteriorPowerCoords j f`, the `j`th compound matrix of `f`. It is functorial
-(`LinearMap.exteriorPowerCoords_id`, `LinearMap.exteriorPowerCoords_comp`), homogeneous of degree
-`j` (`LinearMap.exteriorPowerCoords_smul`), and its matrix
-entries are the `j × j` minors of the matrix of `f` (`LinearMap.exteriorPowerCoords_single_apply`).
-In degree zero it is the identity after identifying the coordinate space with the coordinate line
-(`exteriorPower.piZeroEquiv_exteriorPowerCoords`), in degree one it is `f` itself
-(`exteriorPower.piOneEquiv_exteriorPowerCoords`), and for an endomorphism of `Fin m → R` in the top
-degree `m` it is multiplication by the determinant (`LinearMap.exteriorPowerCoords_self`).
+Reading {name}`exteriorPower.map` applied to $`j` and $`f` through these identifications gives
+{forward}`LinearMap.exteriorPowerCoords` applied to $`j` and $`f`, the $`j`th compound matrix of
+$`f`. It is functorial ({forward}`LinearMap.exteriorPowerCoords_id`,
+{forward}`LinearMap.exteriorPowerCoords_comp`), homogeneous of degree $`j`
+({forward}`LinearMap.exteriorPowerCoords_smul`), and its matrix entries are the $`j \times j` minors
+of the matrix of $`f` ({forward}`LinearMap.exteriorPowerCoords_single_apply`). In degree zero it is
+the identity after identifying the coordinate space with the coordinate line
+({forward}`exteriorPower.piZeroEquiv_exteriorPowerCoords`), in degree one it is $`f` itself
+({forward}`exteriorPower.piOneEquiv_exteriorPowerCoords`), and for an endomorphism of
+{forward_lean}`Fin m → R` in the top degree $`m` it is multiplication by the determinant
+({forward}`LinearMap.exteriorPowerCoords_self`).
 
 These coordinates express exterior powers of vector bundles given by transition matrices,
-where the transitions of `⋀^j E` are the compound matrices of those of `E`.
+where the transitions of $`\bigwedge^j E` are the compound matrices of those of $`E`.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, §1.2.
+* M. F. Atiyah, _K-Theory_, §1.2.
 * The coordinates use Mathlib's exterior-power basis from
-  `Mathlib.LinearAlgebra.ExteriorPower.Basis`, by Sophie Morel and Daniel Morrison.
+  {module}`Mathlib.LinearAlgebra.ExteriorPower.Basis`, by Sophie Morel and Daniel Morrison.
 -/
 
 public section
@@ -46,24 +53,24 @@ namespace exteriorPower
 
 variable (R : Type*) [CommRing R]
 
-/-- The basis of `⋀[R]^j (Fin m → R)` by wedges of standard basis vectors, indexed by
-`Fin (m.choose j)` through `Set.powersetCard.finChooseEquiv`. -/
+/-- The basis of {lean}`⋀[R]^j (Fin m → R)` by wedges of standard basis vectors, indexed by
+{lean}`Fin (m.choose j)` through {name}`Set.powersetCard.finChooseEquiv`. -/
 noncomputable def piBasis (m j : ℕ) : Basis (Fin (m.choose j)) R (⋀[R]^j (Fin m → R)) :=
   ((Pi.basisFun R (Fin m)).exteriorPower j).reindex (Set.powersetCard.finChooseEquiv m j)
 
-/-- The basis vector indexed by `s` is the wedge of the standard basis vectors in the subset
-enumerated by `s`, in increasing order. -/
+/-- The basis vector indexed by {lean}`s` is the wedge of the standard basis vectors in the subset
+enumerated by {lean}`s`, in increasing order. -/
 theorem piBasis_apply (m j : ℕ) (s : Fin (m.choose j)) :
     piBasis R m j s = ιMulti_family R j (Pi.basisFun R (Fin m))
       ((Set.powersetCard.finChooseEquiv m j).symm s) := by
   rw [piBasis, Basis.reindex_apply, basis_apply]
 
-/-- The coordinates of `⋀[R]^j (Fin m → R)` in the basis `exteriorPower.piBasis`. -/
+/-- The coordinates of {lean}`⋀[R]^j (Fin m → R)` in the basis {name}`exteriorPower.piBasis`. -/
 noncomputable def piEquiv (m j : ℕ) : ⋀[R]^j (Fin m → R) ≃ₗ[R] (Fin (m.choose j) → R) :=
   (piBasis R m j).equivFun
 
-/-- The coordinate indexed by `s` is the coefficient of the wedge of standard basis vectors in the
-subset enumerated by `s`. -/
+/-- The coordinate indexed by {lean}`s` is the coefficient of the wedge of standard basis vectors in
+the subset enumerated by {lean}`s`. -/
 theorem piEquiv_apply (m j : ℕ) (x : ⋀[R]^j (Fin m → R)) (s : Fin (m.choose j)) :
     piEquiv R m j x s =
       ((Pi.basisFun R (Fin m)).exteriorPower j).repr x
@@ -82,8 +89,8 @@ open exteriorPower
 
 variable {R : Type*} [CommRing R]
 
-/-- The `j`th exterior power of a linear map between coordinate spaces, in the coordinates
-`exteriorPower.piEquiv`: the `j`th compound matrix of the map. -/
+/-- The {lean}`j`th exterior power of a linear map between coordinate spaces, in the coordinates
+{name}`exteriorPower.piEquiv`: the {lean}`j`th compound matrix of the map. -/
 noncomputable def exteriorPowerCoords (j : ℕ) {m n : ℕ} (f : (Fin m → R) →ₗ[R] (Fin n → R)) :
     (Fin (m.choose j) → R) →ₗ[R] (Fin (n.choose j) → R) :=
   (piEquiv R n j).toLinearMap ∘ₗ map j f ∘ₗ (piEquiv R m j).symm.toLinearMap
@@ -109,14 +116,15 @@ theorem piEquiv_symm_exteriorPowerCoords (j : ℕ) {m n : ℕ}
     (g ∘ₗ f).exteriorPowerCoords j = g.exteriorPowerCoords j ∘ₗ f.exteriorPowerCoords j :=
   LinearMap.ext fun v ↦ by simp [exteriorPowerCoords, map_comp]
 
-/-- The compound matrix of `c • f` in degree `j` is `c ^ j` times the compound matrix of `f`. -/
+/-- The compound matrix of $`c \cdot f` in degree {lean}`j` is $`c^j` times the compound matrix of
+{lean}`f`. -/
 @[simp] theorem exteriorPowerCoords_smul (j : ℕ) {m n : ℕ} (c : R)
     (f : (Fin m → R) →ₗ[R] (Fin n → R)) :
     (c • f).exteriorPowerCoords j = c ^ j • f.exteriorPowerCoords j :=
   LinearMap.ext fun v ↦ by simp [exteriorPowerCoords]
 
-/-- The entries of the `j`th compound matrix are the `j × j` minors of the original matrix, with
-rows and columns selected by the enumerated subsets in increasing order. -/
+/-- The entries of the {lean}`j`th compound matrix are the $`j \times j` minors of the original
+matrix, with rows and columns selected by the enumerated subsets in increasing order. -/
 theorem exteriorPowerCoords_single_apply (j : ℕ) {m n : ℕ} (f : (Fin m → R) →ₗ[R] (Fin n → R))
     (t : Fin (m.choose j)) (s : Fin (n.choose j)) :
     f.exteriorPowerCoords j (Pi.single t 1) s =
@@ -132,8 +140,8 @@ theorem exteriorPowerCoords_single_apply (j : ℕ) {m n : ℕ} (f : (Fin m → R
   rw [← h]
   simp [exteriorPowerCoords, piEquiv_symm_apply_single, piEquiv_apply, piBasis]
 
-/-- In the top degree, the compound matrix of an endomorphism of `Fin m → R` is multiplication
-by its determinant on the coordinate line `Fin (m.choose m) → R`. -/
+/-- In the top degree, the compound matrix of an endomorphism of {lean}`Fin m → R` is multiplication
+by its determinant on the coordinate line {lean}`Fin (m.choose m) → R`. -/
 @[simp] theorem exteriorPowerCoords_self {m : ℕ} (f : (Fin m → R) →ₗ[R] (Fin m → R)) :
     f.exteriorPowerCoords m = LinearMap.det f • LinearMap.id := by
   refine LinearMap.ext fun v ↦ ?_
@@ -146,18 +154,19 @@ namespace exteriorPower
 variable {R : Type*} [CommRing R]
 
 /-- The degree-zero coordinate space is the coordinate line, through
-`exteriorPower.zeroEquiv`. -/
+{name}`exteriorPower.zeroEquiv`. -/
 noncomputable def piZeroEquiv (m : ℕ) : (Fin (m.choose 0) → R) ≃ₗ[R] (Fin 1 → R) :=
   (piEquiv R m 0).symm ≪≫ₗ zeroEquiv R (Fin m → R) ≪≫ₗ (LinearEquiv.funUnique (Fin 1) R R).symm
 
 /-- In degree zero, the coordinate of an exterior scalar is that scalar,
-through `exteriorPower.zeroEquiv`. -/
+through {name}`exteriorPower.zeroEquiv`. -/
 @[simp] theorem piZeroEquiv_piEquiv (m : ℕ) (x : ⋀[R]^0 (Fin m → R)) :
     piZeroEquiv m (piEquiv R m 0 x) = fun _ ↦ zeroEquiv R (Fin m → R) x := by
   ext
   simp [piZeroEquiv]
 
-/-- In degree zero, every compound map is the identity, read in `exteriorPower.piZeroEquiv`. -/
+/-- In degree zero, every compound map is the identity, read in {name}`exteriorPower.piZeroEquiv`.
+-/
 @[simp] theorem piZeroEquiv_exteriorPowerCoords {m n : ℕ} (f : (Fin m → R) →ₗ[R] (Fin n → R))
     (v : Fin (m.choose 0) → R) :
     piZeroEquiv n (f.exteriorPowerCoords 0 v) = piZeroEquiv m v := by
@@ -167,17 +176,18 @@ through `exteriorPower.zeroEquiv`. -/
     (zeroEquiv_naturality f)
 
 /-- The degree-one coordinate space is the original coordinate space, through
-`exteriorPower.oneEquiv`. -/
+{name}`exteriorPower.oneEquiv`. -/
 noncomputable def piOneEquiv (m : ℕ) : (Fin (m.choose 1) → R) ≃ₗ[R] (Fin m → R) :=
   (piEquiv R m 1).symm ≪≫ₗ oneEquiv R (Fin m → R)
 
 /-- In degree one, the coordinates of an exterior vector are those of the vector,
-through `exteriorPower.oneEquiv`. -/
+through {name}`exteriorPower.oneEquiv`. -/
 @[simp] theorem piOneEquiv_piEquiv (m : ℕ) (x : ⋀[R]^1 (Fin m → R)) :
     piOneEquiv m (piEquiv R m 1 x) = oneEquiv R (Fin m → R) x := by
   simp [piOneEquiv]
 
-/-- In degree one, the compound map of `f` is `f`, read in `exteriorPower.piOneEquiv`. -/
+/-- In degree one, the compound map of {lean}`f` is {lean}`f`, read in
+{name}`exteriorPower.piOneEquiv`. -/
 @[simp] theorem piOneEquiv_exteriorPowerCoords {m n : ℕ} (f : (Fin m → R) →ₗ[R] (Fin n → R))
     (v : Fin (m.choose 1) → R) :
     piOneEquiv n (f.exteriorPowerCoords 1 v) = f (piOneEquiv m v) := by

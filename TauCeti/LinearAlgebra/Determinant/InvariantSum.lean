@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Determinant
 import TauCeti.LinearAlgebra.End.Restrict
 import TauCeti.LinearAlgebra.Submodule.Compl
 
+set_option doc.verso true
+
 /-!
 # Determinants on invariant direct sums
 

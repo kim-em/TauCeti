@@ -15,65 +15,72 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant subspaces of an endomorphism diagonal in a basis
 
-An endomorphism `f` of a module that is diagonal in a basis `b`, so `f (b i) = a i • b i`, scales
-the `i`-th coordinate of every vector by the eigenvalue `a i`.  When the eigenvalues are pairwise
-distinct, that is when `a` is injective, this pins down the invariant subspaces: an `f`-invariant
-subspace contains every basis vector occurring in one of its elements, hence is spanned by the
-basis vectors it contains, and a nonzero eigenvector of `f` is a multiple of a single basis
-vector.  Neither is automatic for an operator with repeated eigenvalues.
+An endomorphism $`f` of a module that is diagonal in a basis $`b`, so $`f(b(i)) = a(i) \cdot b(i)`,
+scales the $`i`-th coordinate of every vector by the eigenvalue $`a(i)`. When the eigenvalues are
+pairwise distinct, that is when $`a` is injective, this pins down the invariant subspaces: an
+$`f`-invariant subspace contains every basis vector occurring in one of its elements, hence is
+spanned by the basis vectors it contains, and a nonzero eigenvector of $`f` is a multiple of a
+single basis vector. Neither is automatic for an operator with repeated eigenvalues.
 
-The mechanism is that a coordinate of a vector `w` can be cleared without disturbing the others:
-`f w - a j • w` again lies in any invariant subspace containing `w`, and its `k`-th coordinate is
-`(a k - a j) * b.repr w k`, which vanishes at `k = j` and, by injectivity of `a`, at no other
-index where `w` had a nonzero coordinate.  An induction on the number of nonzero coordinates then
-strips a vector down to a single basis vector.
+The mechanism is that a coordinate of a vector $`w` can be cleared without disturbing the others:
+$`f w - a j \cdot w` again lies in any invariant subspace containing $`w`, and its $`k`-th
+coordinate is $`(a(k) - a(j))` times the $`k`-th coordinate {name}`Module.Basis.repr` of $`w` in
+$`b`, which vanishes at $`k = j` and, by injectivity of $`a`, at no other index where $`w` had a
+nonzero coordinate. An induction on the number of nonzero coordinates then strips a vector down to a
+single basis vector.
 
-Mathlib records the neighbouring facts in eigenspace language: eigenspaces for distinct
-eigenvalues are independent (`Module.End.eigenspaces_iSupIndep`), and eigenvectors for distinct
-eigenvalues are linearly independent (`Module.End.eigenvectors_linearIndependent'`); neither says
-what an invariant subspace looks like.  `TauCeti.iSup_inf_iInf_eigenspace_of_invariant` does cut
-an invariant submodule out by eigenspaces, but for a commuting family over an algebraically
-closed field, in finite dimension, and with semisimple restrictions.  A diagonalizing basis
-carries all of that for free and in coordinates, which is the form used here: no finiteness, no
-algebraic closedness, and the answer names the basis vectors involved.
+Mathlib records the neighbouring facts in eigenspace language: eigenspaces for distinct eigenvalues
+are independent ({name}`Module.End.eigenspaces_iSupIndep`), and eigenvectors for distinct
+eigenvalues are linearly independent ({name}`Module.End.eigenvectors_linearIndependent'`); neither
+says what an invariant subspace looks like.
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic")}`TauCeti.iSup_inf_iInf_eigenspace_of_invariant`
+does cut an invariant submodule out by eigenspaces, but for a commuting family over an algebraically
+closed field, in finite dimension, and with semisimple restrictions. A diagonalizing basis carries
+all of that for free and in coordinates, which is the form used here: no finiteness, no algebraic
+closedness, and the answer names the basis vectors involved.
 
 ## Main results
 
-* `Module.Basis.repr_aeval_apply_of_apply_basis`: the coordinates of `q(f) w` are those of `w`
-  scaled by the values of the polynomial `q` at the eigenvalues (the polynomial form of
-  `Module.Basis.repr_apply_eq_mul_of_apply_eq_smul`).
-* `Module.Basis.aeval_apply_eq_zero_iff_repr_mem_supported`: if the roots of `q` among the
-  eigenvalues are those of the indices in `S`, then `q(f)` kills exactly the vectors supported
-  on `S`.
-* `Module.Basis.repr_eq_zero_of_weight_ne`: a joint eigenvector has zero coordinate at a basis
-  vector of a different joint weight.
-* `Module.Basis.self_mem_of_repr_ne_zero`, `Module.Basis.eq_span_self_mem`,
-  `Module.Basis.self_mem_of_repr_ne_zero_of_forall`, and
-  `Module.Basis.eq_span_self_mem_of_forall`: an invariant subspace (for a single diagonal
+* {forward}`Module.Basis.repr_aeval_apply_of_apply_basis`: the coordinates of $`q(f)(w)` are those
+  of $`w` scaled by the values of the polynomial $`q` at the eigenvalues (the polynomial form of
+  {name}`Module.Basis.repr_apply_eq_mul_of_apply_eq_smul`).
+* {forward}`Module.Basis.aeval_apply_eq_zero_iff_repr_mem_supported`: if the roots of $`q` among the
+  eigenvalues are those of the indices in $`S`, then $`q(f)` kills exactly the vectors supported
+  on $`S`.
+* {forward}`Module.Basis.repr_eq_zero_of_weight_ne`: a joint eigenvector has zero coordinate at a
+  basis vector of a different joint weight.
+* {forward}`Module.Basis.self_mem_of_repr_ne_zero`, {forward}`Module.Basis.eq_span_self_mem`,
+  {forward}`Module.Basis.self_mem_of_repr_ne_zero_of_forall`, and
+  {forward}`Module.Basis.eq_span_self_mem_of_forall`: an invariant subspace (for a single diagonal
   endomorphism with distinct eigenvalues, or for a jointly diagonal family whose joint weights are
   pairwise distinct) contains every basis vector occurring in one of its elements, and is spanned
   by the basis vectors it contains.
-* `Module.Basis.exists_apply_eq_and_mem_span_singleton`: a nonzero eigenvector of `f` is a
+* {forward}`Module.Basis.exists_apply_eq_and_mem_span_singleton`: a nonzero eigenvector of $`f` is a
   multiple of a single basis vector, whose eigenvalue is its eigenvalue.
-* `Module.Basis.iSup_eigenspace_eq_top` gives the spanning identity indexed by all scalars.
-* `Module.Basis.mem_eigenspace_iff_of_apply_eq_smul` characterizes membership by vanishing of
-  coordinates at other eigenvalues. `Module.Basis.pos_of_hasEigenvalue` transfers positivity of
-  the diagonal entries to every eigenvalue.
-* `Module.Basis.eigenspace_eq_span_image` and `Module.Basis.finrank_eigenspace_eq_card`: with
-  repeated eigenvalues allowed, the `μ`-eigenspace is spanned by the basis vectors of eigenvalue
-  `μ`, and its dimension is their number.
-* `Module.Basis.iInf_eigenspace_eq_span_image` and
-  `Module.Basis.finrank_iInf_eigenspace_eq_natCard`: for a family of endomorphisms diagonal in the
-  same basis, the joint eigenspace of joint eigenvalue `c` is spanned by the basis vectors of joint
-  eigenvalue `c`, and its dimension is their number, with no finiteness assumption.
-* `LinearMap.charpoly_eq_prod_of_apply_eq_smul`, `LinearMap.roots_charpoly_of_apply_eq_smul`: the
-  characteristic polynomial of an endomorphism diagonal in a basis is `∏ i, (X - a i)`, with roots
-  the eigenvalues `a i` counted with multiplicity; consequently a mapped sum over the roots is
-  `∑ i, g (a i)` (`LinearMap.sum_map_roots_charpoly_of_apply_eq_smul`).
+* {forward}`Module.Basis.iSup_eigenspace_eq_top` gives the spanning identity indexed by all scalars.
+* {forward}`Module.Basis.mem_eigenspace_iff_of_apply_eq_smul` characterizes membership by vanishing
+  of coordinates at other eigenvalues. {forward}`Module.Basis.pos_of_hasEigenvalue` transfers
+  positivity of the diagonal entries to every eigenvalue.
+* {forward}`Module.Basis.eigenspace_eq_span_image` and
+  {forward}`Module.Basis.finrank_eigenspace_eq_card`: with repeated eigenvalues allowed, the
+  $`\mu`-eigenspace is spanned by the basis vectors of eigenvalue $`\mu`, and its dimension is their
+  number.
+* {forward}`Module.Basis.iInf_eigenspace_eq_span_image` and
+  {forward}`Module.Basis.finrank_iInf_eigenspace_eq_natCard`: for a family of endomorphisms diagonal
+  in the same basis, the joint eigenspace of joint eigenvalue $`c` is spanned by the basis vectors
+  of joint eigenvalue $`c`, and its dimension is their number, with no finiteness assumption.
+* {forward}`LinearMap.charpoly_eq_prod_of_apply_eq_smul`,
+  {forward}`LinearMap.roots_charpoly_of_apply_eq_smul`: the characteristic polynomial of an
+  endomorphism diagonal in a basis is $`\prod_i (X - a(i))`, with roots the eigenvalues $`a(i)`
+  counted with multiplicity; consequently a mapped sum over the roots is $`\sum_i g(a(i))`
+  ({forward}`LinearMap.sum_map_roots_charpoly_of_apply_eq_smul`).
 -/
 
 public section
@@ -89,9 +96,9 @@ section CommSemiring
 variable [CommSemiring K] [AddCommMonoid V] [Module K V] {f : V →ₗ[K] V} {a : ι → K}
 
 open Polynomial in
-/-- **A polynomial in an endomorphism diagonal in a basis scales the coordinates**: if
-`f (b i) = a i • b i` for every `i`, then `q(f)` multiplies the `i`-th coordinate of every vector
-by `q(a i)`. -/
+/-- *A polynomial in an endomorphism diagonal in a basis scales the coordinates*: if
+{lean}`f (b i) = a i • b i` for every {lean}`i`, then $`q(f)` multiplies the {lean}`i`-th coordinate
+of every vector by {lean}`q.eval (a i)`. -/
 theorem _root_.Module.Basis.repr_aeval_apply_of_apply_basis (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) (q : K[X]) (w : V) (i : ι) :
     b.repr (aeval f q w) i = q.eval (a i) * b.repr w i := by
@@ -132,9 +139,9 @@ variable [CommSemiring K] [NoZeroDivisors K] [AddCommMonoid V] [Module K V] {f :
   {a : ι → K}
 
 open Polynomial in
-/-- **The kernel of a polynomial in an endomorphism diagonal in a basis is a coordinate
-subspace**: if the roots of `q` among the eigenvalues `a i` are exactly those with `i ∈ S`, then
-`q(f)` kills exactly the vectors supported on `S`. -/
+/-- *The kernel of a polynomial in an endomorphism diagonal in a basis is a coordinate subspace*: if
+the roots of {lean}`q` among the eigenvalues $`a(i)` are exactly those with $`i \in S`, then $`q(f)`
+kills exactly the vectors supported on {lean}`S`. -/
 theorem _root_.Module.Basis.aeval_apply_eq_zero_iff_repr_mem_supported (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) {q : K[X]} {S : Set ι} (hq : ∀ i, q.eval (a i) = 0 ↔ i ∈ S)
     (w : V) : aeval f q w = 0 ↔ b.repr w ∈ Finsupp.supported K K S := by
@@ -150,15 +157,15 @@ section CoordinateSubtraction
 
 variable [CommRing K] [AddCommGroup V] [Module K V] {f : V →ₗ[K] V} {a : ι → K}
 
-/-- **Clearing a coordinate**: subtracting from `f w` the multiple `a j • w` kills the `j`-th
-coordinate and multiplies the `k`-th one by `a k - a j`. -/
+/-- *Clearing a coordinate*: subtracting from {lean}`f w` the multiple {lean}`a j • w` kills the
+{lean}`j`-th coordinate and multiplies the {lean}`k`-th one by {lean}`a k - a j`. -/
 private theorem repr_sub_smul_apply (b : Module.Basis ι K V) (hf : ∀ i, f (b i) = a i • b i)
     (w : V) (j k : ι) :
     b.repr (f w - a j • w) k = (a k - a j) * b.repr w k := by
   rw [map_sub, map_smul, sub_apply, smul_apply,
     b.repr_apply_eq_mul_of_apply_eq_smul b hf, smul_eq_mul, sub_mul]
 
-/-- The cleared vector has strictly smaller support: it loses the `j`-th coordinate and gains
+/-- The cleared vector has strictly smaller support: it loses the {lean}`j`-th coordinate and gains
 none. -/
 private theorem support_repr_sub_smul_subset [DecidableEq ι] (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) (w : V) (j : ι) :
@@ -223,18 +230,18 @@ private theorem self_mem_aux (b : Module.Basis ι K V) (hf : ∀ i j, f j (b i) 
       rw [repr_sub_smul_apply b (fun k => hf k t) w j i]
       exact mul_ne_zero (sub_ne_zero.2 ht.symm) hi
 
-/-- **An invariant subspace for a jointly diagonal family contains every basis vector occurring in
-one of its elements**, when the joint weights `a : ι → κ → K` are pairwise distinct: any two
-distinct basis indices are separated by at least one operator in the family, so extra coordinates
-can be cleared one at a time. -/
+/-- *An invariant subspace for a jointly diagonal family contains every basis vector occurring in
+one of its elements*, when the joint weights $`a : \iota \to \kappa \to K` are pairwise distinct:
+any two distinct basis indices are separated by at least one operator in the family, so extra
+coordinates can be cleared one at a time. -/
 theorem _root_.Module.Basis.self_mem_of_repr_ne_zero_of_forall (b : Module.Basis ι K V)
     (hf : ∀ i j, f j (b i) = a i j • b i) (ha : Function.Injective a)
     (hW : ∀ j, ∀ v ∈ W, f j v ∈ W) {w : V} (hw : w ∈ W) {i : ι} (hi : b.repr w i ≠ 0) :
     b i ∈ W :=
   self_mem_aux b hf ha hW _ w hw le_rfl i hi
 
-/-- **An invariant subspace for a jointly diagonal family is spanned by the basis vectors it
-contains**, when the joint weights `a : ι → κ → K` are pairwise distinct. -/
+/-- *An invariant subspace for a jointly diagonal family is spanned by the basis vectors it
+contains*, when the joint weights $`a : \iota \to \kappa \to K` are pairwise distinct. -/
 theorem _root_.Module.Basis.eq_span_self_mem_of_forall (b : Module.Basis ι K V)
     (hf : ∀ i j, f j (b i) = a i j • b i) (ha : Function.Injective a)
     (hW : ∀ j, ∀ v ∈ W, f j v ∈ W) :
@@ -254,7 +261,7 @@ section Field
 variable [Field K] [AddCommGroup V] [Module K V] {f : V →ₗ[K] V} {a : ι → K}
   {W : Submodule K V}
 
-/-- **An invariant subspace contains every basis vector occurring in one of its elements**, when
+/-- *An invariant subspace contains every basis vector occurring in one of its elements*, when
 the endomorphism is diagonal in the basis with pairwise distinct eigenvalues: the coordinates of
 an element can then be separated by repeatedly clearing one of them. -/
 theorem _root_.Module.Basis.self_mem_of_repr_ne_zero (b : Module.Basis ι K V)
@@ -263,7 +270,7 @@ theorem _root_.Module.Basis.self_mem_of_repr_ne_zero (b : Module.Basis ι K V)
   b.self_mem_of_repr_ne_zero_of_forall (κ := Unit) (f := fun _ => f) (a := fun i _ => a i)
     (fun i _ => hf i) (fun _ _ h => ha (congr_fun h ())) (fun _ => hW) hw hi
 
-/-- **An invariant subspace is spanned by the basis vectors it contains**, when the endomorphism
+/-- *An invariant subspace is spanned by the basis vectors it contains*, when the endomorphism
 is diagonal in the basis with pairwise distinct eigenvalues. -/
 theorem _root_.Module.Basis.eq_span_self_mem (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) (ha : Function.Injective a) (hW : ∀ v ∈ W, f v ∈ W) :
@@ -280,7 +287,7 @@ section CancelMulZero
 variable [CommSemiring K] [IsCancelMulZero K] [AddCommMonoid V] [Module K V] {f : V →ₗ[K] V}
   {a : ι → K}
 
-/-- **A nonzero eigenvector is a multiple of a single basis vector**, when the endomorphism is
+/-- *A nonzero eigenvector is a multiple of a single basis vector*, when the endomorphism is
 diagonal in the basis with pairwise distinct eigenvalues, and its eigenvalue is the eigenvalue of
 that basis vector. -/
 theorem _root_.Module.Basis.exists_apply_eq_and_mem_span_singleton (b : Module.Basis ι K V)
@@ -319,10 +326,10 @@ theorem _root_.Module.Basis.iSup_eigenspace_eq_top (b : Module.Basis ι K V)
 
 variable [IsCancelMulZero K]
 
-/-- **The joint eigenspaces of a family of endomorphisms diagonal in a basis are coordinate
-subspaces**: if `f j (b i) = a i j • b i`, the joint eigenspace `⨅ j, (f j).eigenspace (c j)` is
-spanned by the basis vectors of joint eigenvalue `c`. The joint eigenvalues need not be pairwise
-distinct. -/
+/-- *The joint eigenspaces of a family of endomorphisms diagonal in a basis are coordinate
+subspaces*: if {lean}`∀ i j, f j (b i) = a i j • b i`, the joint eigenspace
+{lean}`⨅ j, (f j).eigenspace (c j)` is spanned by the basis vectors of joint eigenvalue {lean}`c`.
+The joint eigenvalues need not be pairwise distinct. -/
 theorem _root_.Module.Basis.iInf_eigenspace_eq_span_image {κ : Type*} {f : κ → Module.End K V}
     {a : ι → κ → K} (b : Module.Basis ι K V) (hf : ∀ i j, f j (b i) = a i j • b i) (c : κ → K) :
     ⨅ j, (f j).eigenspace (c j) = Submodule.span K (b '' {i | a i = c}) := by
@@ -334,10 +341,10 @@ theorem _root_.Module.Basis.iInf_eigenspace_eq_span_image {κ : Type*} {f : κ �
     refine (Submodule.mem_iInf _).mpr fun j => ?_
     rw [Module.End.mem_eigenspace_iff, hf i j, Set.mem_ofPred_eq.mp hi]
 
-/-- **The joint eigenspace dimensions of a family of endomorphisms diagonal in a basis count basis
-vectors**: if `f j (b i) = a i j • b i`, the joint eigenspace `⨅ j, (f j).eigenspace (c j)` has
-dimension the number of basis vectors of joint eigenvalue `c`. When there are infinitely many such
-basis vectors both sides are `0`. -/
+/-- *The joint eigenspace dimensions of a family of endomorphisms diagonal in a basis count basis
+vectors*: if {lean}`∀ i j, f j (b i) = a i j • b i`, the joint eigenspace
+{lean}`⨅ j, (f j).eigenspace (c j)` has dimension the number of basis vectors of joint eigenvalue
+{lean}`c`. When there are infinitely many such basis vectors both sides are $`0`. -/
 theorem _root_.Module.Basis.finrank_iInf_eigenspace_eq_natCard [Nontrivial K] {κ : Type*}
     {f : κ → Module.End K V} {a : ι → κ → K} (b : Module.Basis ι K V)
     (hf : ∀ i j, f j (b i) = a i j • b i) (c : κ → K) :
@@ -348,16 +355,16 @@ theorem _root_.Module.Basis.finrank_iInf_eigenspace_eq_natCard [Nontrivial K] {�
     Module.finrank, rank_span hli]
   exact Nat.card_range_of_injective hli.injective
 
-/-- **The eigenspaces of an endomorphism diagonal in a basis are coordinate subspaces**: the
-`μ`-eigenspace is spanned by the basis vectors of eigenvalue `μ`. The eigenvalues need not be
-pairwise distinct. -/
+/-- *The eigenspaces of an endomorphism diagonal in a basis are coordinate subspaces*: the
+{lean}`μ`-eigenspace is spanned by the basis vectors of eigenvalue {lean}`μ`. The eigenvalues need
+not be pairwise distinct. -/
 theorem _root_.Module.Basis.eigenspace_eq_span_image (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) (μ : K) :
     f.eigenspace μ = Submodule.span K (b '' {i | a i = μ}) := by
   simpa [funext_iff] using b.iInf_eigenspace_eq_span_image (κ := Unit) (f := fun _ => f)
     (a := fun i _ => a i) (fun i _ => hf i) fun _ => μ
 
-/-- A vector belongs to the eigenspace of `r` if and only if its coordinates
+/-- A vector belongs to the eigenspace of {lean}`r` if and only if its coordinates
 at all other eigenvalues vanish. -/
 theorem _root_.Module.Basis.mem_eigenspace_iff_of_apply_eq_smul (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) {r : K} {x : V} :
@@ -378,9 +385,9 @@ theorem _root_.Module.Basis.pos_of_hasEigenvalue [LT K] (b : Module.Basis ι K V
   intro hi
   exact h (hi ▸ hpos i)
 
-/-- **The eigenspace dimensions of an endomorphism diagonal in a basis count basis vectors**: the
-`μ`-eigenspace has dimension the number of basis vectors of eigenvalue `μ`. When there are
-infinitely many such basis vectors both sides are `0`. -/
+/-- *The eigenspace dimensions of an endomorphism diagonal in a basis count basis vectors*: the
+{lean}`μ`-eigenspace has dimension the number of basis vectors of eigenvalue {lean}`μ`. When there
+are infinitely many such basis vectors both sides are $`0`. -/
 theorem _root_.Module.Basis.finrank_eigenspace_eq_card [Nontrivial K] (b : Module.Basis ι K V)
     (hf : ∀ i, f (b i) = a i • b i) (μ : K) :
     Module.finrank K (f.eigenspace μ) = Nat.card {i // a i = μ} := by
@@ -400,22 +407,22 @@ open Polynomial
 variable {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M] [Fintype ι]
 
-/-- The characteristic polynomial of an endomorphism diagonal in a basis `b`, with
-`f (b i) = d i • b i`, is `∏ i, (X - d i)`. -/
+/-- The characteristic polynomial of an endomorphism diagonal in a basis {lean}`b`, with
+{lean}`∀ i, f (b i) = d i • b i`, is $`\prod_i (X - d(i))`. -/
 theorem charpoly_eq_prod_of_apply_eq_smul {f : M →ₗ[R] M} (b : Module.Basis ι R M) {d : ι → R}
     (hf : ∀ i, f (b i) = d i • b i) : f.charpoly = ∏ i, (X - C (d i)) := by
   classical
   rw [← f.charpoly_toMatrix b, (b.toMatrix_eq_diagonal_iff b f d).2 hf, Matrix.charpoly_diagonal]
 
-/-- The roots of the characteristic polynomial of an endomorphism diagonal in a basis `b`, with
-`f (b i) = d i • b i`, are the `d i`, counted with multiplicity. -/
+/-- The roots of the characteristic polynomial of an endomorphism diagonal in a basis {lean}`b`,
+with {lean}`∀ i, f (b i) = d i • b i`, are the $`d(i)`, counted with multiplicity. -/
 theorem roots_charpoly_of_apply_eq_smul [IsDomain R] {f : M →ₗ[R] M} (b : Module.Basis ι R M)
     {d : ι → R} (hf : ∀ i, f (b i) = d i • b i) :
     f.charpoly.roots = Finset.univ.val.map d := by
   rw [charpoly_eq_prod_of_apply_eq_smul b hf, roots_prod_X_sub_C_map]
 
-/-- Mapping the characteristic roots of an endomorphism diagonal in a basis `b`, with
-`f (b i) = d i • b i`, into an additive monoid and summing gives `∑ i, g (d i)`. -/
+/-- Mapping the characteristic roots of an endomorphism diagonal in a basis {lean}`b`, with
+{lean}`∀ i, f (b i) = d i • b i`, into an additive monoid and summing gives {lean}`∑ i, g (d i)`. -/
 theorem sum_map_roots_charpoly_of_apply_eq_smul [IsDomain R] {N : Type*} [AddCommMonoid N]
     {f : M →ₗ[R] M} (b : Module.Basis ι R M) {d : ι → R} (hf : ∀ i, f (b i) = d i • b i)
     (g : R → N) : (f.charpoly.roots.map g).sum = ∑ i, g (d i) := by

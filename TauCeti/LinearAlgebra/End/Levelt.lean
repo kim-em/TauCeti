@@ -15,6 +15,9 @@ import TauCeti.LinearAlgebra.Charpoly.Quotient
 import TauCeti.LinearAlgebra.LinearMap.Range
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.TensorProduct.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levelt's theorem for pairs of endomorphisms
@@ -25,27 +28,28 @@ same basis. These statements use only field operations and apply to hypergeometr
 over finite fields as well as over the complex numbers. A simultaneous change of basis is
 unique up to scalar, and the invariant-subspace statement holds after every field extension.
 
-Consequently two such pairs with the same characteristic polynomials are simultaneously
-conjugate
-(`LinearMap.exists_linearEquiv_conj_eq_of_isCoprime_charpoly_of_finrank_range_sub_le_one`). For
-monodromy triples `h₀ h₁ h∞ = 1` around `0`, `1` and `∞`, the pair `(h∞, h₀⁻¹)` satisfies these
-hypotheses when the characteristic polynomials `p` of `h∞` and `q` of `h₀⁻¹` are coprime and
-`h₁ - 1` has rank at most one. Two such triples in `GL n K`, for any finite index type `n`, with
-the same `p` and the same `q` are then simultaneously conjugate
-(`Matrix.GeneralLinearGroup.exists_conj_eq_of_isCoprime_charpoly_of_rank_sub_one_le_one`). For
-the index type `Fin d`, each such triple is conjugate to `(C(q)⁻¹, C(q) C(p)⁻¹, C(p))`, where the
-companion matrices are reindexed along the degree equalities `p.natDegree = d` and
-`q.natDegree = d`
-(`Matrix.GeneralLinearGroup.exists_conj_eq_companion_of_isCoprime_of_rank_sub_one_le_one`).
+Consequently two such pairs with the same characteristic polynomials are simultaneously conjugate
+({forward}`LinearMap.exists_linearEquiv_conj_eq_of_isCoprime_charpoly_of_finrank_range_sub_le_one`).
+For monodromy triples $`h_0 h_1 h_\infty = 1` around $`0`, $`1` and $`\infty`, the pair
+$`(h_\infty, h_0^{-1})` satisfies these hypotheses when the characteristic polynomials $`p` of
+$`h_\infty` and $`q` of $`h_0^{-1}` are coprime and $`h_1 - 1` has rank at most one. Two such
+triples in $`\operatorname{GL}(n, K)`, for any finite index type $`n`, with the same $`p` and the
+same $`q` are then simultaneously conjugate
+({forward}`Matrix.GeneralLinearGroup.exists_conj_eq_of_isCoprime_charpoly_of_rank_sub_one_le_one`).
+For the index type {forward_lean}`Fin d`, each such triple is conjugate to
+$`(C(q)^{-1}, C(q) C(p)^{-1}, C(p))`, where the companion matrices are reindexed along the degree
+equalities $`\operatorname{natDegree}(p) = d` and $`\operatorname{natDegree}(q) = d`
+({forward}`Matrix.GeneralLinearGroup.exists_conj_eq_companion_of_isCoprime_of_rank_sub_one_le_one`).
 
-The companion matrices are `Polynomial.companion`. The proof uses the factorization of the
+The companion matrices are {name}`Polynomial.companion`. The proof uses the factorization of the
 characteristic polynomial along an invariant subspace and its quotient.
 
 ## References
 
-* F. Beukers and G. Heckman, *Monodromy for the hypergeometric function* ₙFₙ₋₁,
+* F. Beukers and G. Heckman, _Monodromy for the hypergeometric function_ ₙFₙ₋₁,
   Invent. Math. 95 (1989), 325–354, Proposition 3.3 and Theorem 3.5.
-* L. Qian, *Potential automorphy for `GL_n`*, Invent. Math. 231 (2023), 1239–1275, Lemma 3.4.
+* L. Qian, _Potential automorphy for $`\operatorname{GL}_n`_, Invent. Math. 231 (2023), 1239–1275,
+  Lemma 3.4.
 * T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor, *A family of Calabi–Yau varieties and
   potential automorphy II*, Publ. Res. Inst. Math. Sci. 47 (2011), 29–98, Corollary 4.4.
 -/
@@ -209,7 +213,7 @@ private theorem exists_basis_shift_of_isCoprime_charpoly_of_finrank_range_sub_le
     rw [pow_succ', mul_apply_eq_comp]
   exact ⟨hshift, (hAB ⟨i, by omega⟩).symm.trans hshift⟩
 
-/-- **Levelt's simultaneous companion form.** A pair of endomorphisms with coprime
+/-- *Levelt's simultaneous companion form.* A pair of endomorphisms with coprime
 characteristic polynomials and difference of rank at most one has a common basis in which
 each is the companion matrix of its characteristic polynomial. -/
 theorem levelt_rigidity_field (A B : Module.End K V) (p q : K[X])
@@ -265,11 +269,11 @@ theorem exists_eq_smul_id_of_isCoprime_charpoly_of_finrank_range_sub_le_one_of_c
   refine ⟨a, LinearMap.ext fun x ↦ ?_⟩
   exact Module.End.mem_eigenspace_iff.mp (htop ▸ Submodule.mem_top : x ∈ W)
 
-/-- **Levelt's rigidity theorem.** Two pairs of endomorphisms, `(A, B)` of `V` and `(A', B')` of
-`W`, each with difference of rank at most one, such that `A` and `A'` have the same characteristic
-polynomial, `B` and `B'` have the same characteristic polynomial, and these two polynomials are
-coprime, are simultaneously conjugate: one linear equivalence `V ≃ W` carries `A` to `A'` and `B`
-to `B'`. -/
+/-- *Levelt's rigidity theorem.* Two pairs of endomorphisms, $`(A, B)` of {lean}`V` and $`(A', B')`
+of {lean}`W`, each with difference of rank at most one, such that {lean}`A` and {lean}`A'` have the
+same characteristic polynomial, {lean}`B` and {lean}`B'` have the same characteristic polynomial,
+and these two polynomials are coprime, are simultaneously conjugate: one linear equivalence
+$`V \simeq W` carries {lean}`A` to {lean}`A'` and {lean}`B` to {lean}`B'`. -/
 theorem exists_linearEquiv_conj_eq_of_isCoprime_charpoly_of_finrank_range_sub_le_one
     {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensional K W] (A B : Module.End K V)
     (A' B' : Module.End K W)
@@ -294,7 +298,7 @@ end LinearMap
 
 namespace Polynomial
 
-/-- **Levelt's irreducibility theorem.** Over any field extension, the companion matrices
+/-- *Levelt's irreducibility theorem.* Over any field extension, the companion matrices
 of two coprime monic polynomials of the same degree have no common proper nonzero
 invariant subspace. -/
 theorem levelt_irreducible_field {K : Type*} [Field K] (p q : K[X])
@@ -364,11 +368,11 @@ namespace GeneralLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Levelt's companion form for a triple.** For a triple with product one in the order
-`gInf * gOne * gZero`, coprime characteristic polynomials for `gInf` and `gZero⁻¹`, and
-middle displacement of rank at most one, one change of basis conjugates `gInf` and
-`gZero⁻¹` to the prescribed companion matrices `Cp` and `Cq`, respectively, and conjugates
-`gOne` to `Cp⁻¹ * Cq`. -/
+/-- *Levelt's companion form for a triple.* For a triple with product one in the order
+{lean}`gInf * gOne * gZero`, coprime characteristic polynomials for {lean}`gInf` and
+{lean}`gZero⁻¹`, and middle displacement of rank at most one, one change of basis conjugates
+{lean}`gInf` and {lean}`gZero⁻¹` to the prescribed companion matrices $`C_p` and $`C_q`,
+respectively, and conjugates {lean}`gOne` to $`C_p^{-1} C_q`. -/
 theorem levelt_rigidity_field (gInf gOne gZero : GL (Fin d) K) (p q : K[X])
     (hprod : gInf * gOne * gZero = 1)
     (hp : gInf.val.charpoly = p) (hq : gZero⁻¹.val.charpoly = q)
@@ -407,12 +411,14 @@ theorem levelt_rigidity_field (gInf gOne gZero : GL (Fin d) K) (p q : K[X])
     c⁻¹ * gOne * c = (c⁻¹ * gInf * c)⁻¹ * (c⁻¹ * (gInf * gOne) * c) := by group
     _ = _ := by rw [hmul]
 
-/-- **Levelt's companion form for a pair, in the order `h₀ h₁ h∞ = 1`.** Let `h₀` and `h∞` be
-invertible `d × d` matrices, indexed by `Fin d`, such that `h∞` and `h₀⁻¹` have coprime
-characteristic polynomials `p` and `q` and `h₁ = h₀⁻¹ h∞⁻¹` differs from the identity by a matrix
-of rank at most one. One change of basis conjugates `h∞` to the companion matrix `C(p)`, `h₀` to
-`C(q)⁻¹` and `h₁` to `C(q) C(p)⁻¹`, where `C(p)` and `C(q)` are reindexed from `Fin p.natDegree`
-and `Fin q.natDegree` to `Fin d` along `hpd` and `hqd`. -/
+/-- *Levelt's companion form for a pair, in the order $`h_0 h_1 h_\infty = 1`.* Let {lean}`h₀` and
+$`h_\infty` be invertible $`d \times d` matrices, indexed by {lean}`Fin d`, such that $`h_\infty`
+and $`h_0^{-1}` have coprime characteristic polynomials {lean}`p` and {lean}`q` and
+$`h_1 = h_0^{-1} h_\infty^{-1}` differs from the identity by a matrix of rank at most one. One
+change of basis conjugates $`h_\infty` to the companion matrix $`C(p)`, {lean}`h₀` to $`C(q)^{-1}`
+and $`h_1` to $`C(q) C(p)^{-1}`, where $`C(p)` and $`C(q)` are reindexed from
+{lean}`Fin p.natDegree` and {lean}`Fin q.natDegree` to {lean}`Fin d` along {lean}`hpd` and
+{lean}`hqd`. -/
 theorem exists_conj_eq_companion_of_isCoprime_of_rank_sub_one_le_one (h₀ hInf : GL (Fin d) K)
     (p q : K[X]) (hp : hInf.val.charpoly = p) (hq : h₀⁻¹.val.charpoly = q) (hcop : IsCoprime p q)
     (hrank : ((h₀⁻¹ * hInf⁻¹).val - 1).rank ≤ 1)
@@ -434,11 +440,13 @@ theorem exists_conj_eq_companion_of_isCoprime_of_rank_sub_one_le_one (h₀ hInf 
   · rw [show c⁻¹ * (h₀⁻¹ * hInf⁻¹) * c = (c⁻¹ * h₀⁻¹ * c) * (c⁻¹ * hInf * c)⁻¹ by group,
       coe_mul, Matrix.coe_units_inv, h₀', hInf']
 
-/-- **Levelt's rigidity theorem, in the order `h₀ h₁ h∞ = 1`.** Let `(A₀, A∞)` and `(B₀, B∞)` be
-pairs of invertible matrices such that `A∞` and `B∞` have the same characteristic polynomial,
-`A₀⁻¹` and `B₀⁻¹` have the same characteristic polynomial, these two polynomials are coprime, and
-both `A₀⁻¹ A∞⁻¹ - 1` and `B₀⁻¹ B∞⁻¹ - 1` have rank at most one. Then one invertible `g`
-conjugates `A₀` to `B₀` and `A∞` to `B∞`, and therefore also `A₀⁻¹ A∞⁻¹` to `B₀⁻¹ B∞⁻¹`. -/
+/-- *Levelt's rigidity theorem, in the order $`h_0 h_1 h_\infty = 1`.* Let $`(A_0, A_\infty)` and
+$`(B_0, B_\infty)` be pairs of invertible matrices such that $`A_\infty` and $`B_\infty` have the
+same characteristic polynomial, $`A_0^{-1}` and $`B_0^{-1}` have the same characteristic polynomial,
+these two polynomials are coprime, and both $`A_0^{-1} A_\infty^{-1} - 1` and
+$`B_0^{-1} B_\infty^{-1} - 1` have rank at most one. Then one invertible $`g` conjugates {lean}`A₀`
+to {lean}`B₀` and $`A_\infty` to $`B_\infty`, and therefore also $`A_0^{-1} A_\infty^{-1}` to
+$`B_0^{-1} B_\infty^{-1}`. -/
 theorem exists_conj_eq_of_isCoprime_charpoly_of_rank_sub_one_le_one (A₀ AInf B₀ BInf : GL n K)
     (hInf : BInf.val.charpoly = AInf.val.charpoly) (h₀ : B₀⁻¹.val.charpoly = A₀⁻¹.val.charpoly)
     (hcop : IsCoprime AInf.val.charpoly A₀⁻¹.val.charpoly)

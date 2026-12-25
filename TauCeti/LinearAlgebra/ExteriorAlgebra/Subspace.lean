@@ -7,15 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 public import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior algebras of subspaces
 
-The exterior algebra of a submodule maps into that of the ambient module, and these images grow
-with the submodule (`ExteriorAlgebra.range_map_subtype_mono`). Every element of an exterior algebra
-already lies in the image of the exterior algebra of a finite submodule
-(`ExteriorAlgebra.exists_finite_submodule_mem_range_map_subtype`), which reduces statements about
-a single element to the finite case.
+The exterior algebra of a submodule maps into that of the ambient module, and these images grow with
+the submodule ({forward}`ExteriorAlgebra.range_map_subtype_mono`). Every element of an exterior
+algebra already lies in the image of the exterior algebra of a finite submodule
+({forward}`ExteriorAlgebra.exists_finite_submodule_mem_range_map_subtype`), which reduces statements
+about a single element to the finite case.
 
 ## Recovering a subspace from its exterior line
 
@@ -26,9 +29,9 @@ algebra automorphism stabilizes the line of the top product. All results hold ov
 commutative rings, so they apply after scalar extension to nonreduced value algebras as well.
 
 This is the linear algebra in the passage from subspace stabilizers to line stabilizers in
-Chevalley's theorem; see J. S. Milne, *Algebraic Groups* (2017), Lemma 4.28 and Theorem 4.27.
+Chevalley's theorem; see J. S. Milne, _Algebraic Groups_ (2017), Lemma 4.28 and Theorem 4.27.
 The recovery argument uses the contraction formulas in
-`TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction`.
+{module}`TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction`.
 -/
 
 public section

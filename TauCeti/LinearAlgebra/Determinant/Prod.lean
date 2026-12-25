@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.LinearAlgebra.Prod.Shear
 import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of linear maps on products
@@ -16,68 +19,78 @@ import Mathlib.RingTheory.Finiteness.Prod
 This file collects determinant formulas for linear maps, linear equivalences, and bases on
 products of modules:
 
-* endomorphisms of `R × R` in the standard basis `Module.Basis.finTwoProd R` and their action on
-  wedge products of two linear forms (`LinearMap.det_finTwoProd`,
-  `LinearMap.det_mul_wedge_finTwoProd`);
-* endomorphisms of `K × V` fixing the second component (`LinearMap.det_eq_fst_of_snd_eq`);
-* block lower triangular endomorphisms of `M₁ × M₂`, product and `skewProd` automorphisms, changes
-  between product bases, shears, and endomorphisms conjugate by a shear to a block triangular map
-  with involutive diagonal blocks.
+* endomorphisms of $`R \times R` in the standard basis {name}`Module.Basis.finTwoProd` of $`R` and
+  their action on wedge products of two linear forms ({forward}`LinearMap.det_finTwoProd`,
+  {forward}`LinearMap.det_mul_wedge_finTwoProd`);
+* endomorphisms of $`K \times V` fixing the second component
+  ({forward}`LinearMap.det_eq_fst_of_snd_eq`);
+* block lower triangular endomorphisms of $`M_1 \times M_2`, product and
+  {name (full := LinearEquiv.skewProd)}`skewProd` automorphisms, changes between product bases,
+  shears, and endomorphisms conjugate by a shear to a block triangular map with involutive diagonal
+  blocks.
 
-For two endomorphisms `A` and `B` of a finite free module `M`, the endomorphism
-`(u, w) ↦ (A u - w, B w - u)` of `M × M`, whose kernel is the set of orbits `u ↦ w ↦ u` of the
-pair, has determinant `det (1 - B ∘ₗ A)` times that of the exchange of factors. It is the
-derivative of the displacement whose zeros are the orbits of period two of a map, and `B ∘ₗ A` the
-derivative of the second iterate.
+For two endomorphisms $`A` and $`B` of a finite free module $`M`, the endomorphism
+$`(u, w) \mapsto (A u - w, B w - u)` of $`M \times M`, whose kernel is the set of orbits
+$`u \mapsto w \mapsto u` of the pair, has determinant $`\det(1 - B \circ A)` times that of the
+exchange of factors. It is the derivative of the displacement whose zeros are the orbits of period
+two of a map, and $`B \circ A` the derivative of the second iterate.
 
-For `R × R`, `LinearMap.det_finTwoProd` is `Matrix.det_fin_two` read through the basis
-`Module.Basis.finTwoProd R`, giving the Jacobian determinant in the change of variables formula for
-maps of the plane `ℝ × ℝ`, and `LinearMap.det_mul_wedge_finTwoProd` is the transformation rule of a
-two-form on the plane under pullback.
+For $`R \times R`, {forward}`LinearMap.det_finTwoProd` is {name}`Matrix.det_fin_two` read through
+the basis {name}`Module.Basis.finTwoProd` of $`R`, giving the Jacobian determinant in the change of
+variables formula for maps of the plane $`\mathbb{R} \times \mathbb{R}`, and
+{forward}`LinearMap.det_mul_wedge_finTwoProd` is the transformation rule of a two-form on the plane
+under pullback.
 
 ## Main results
 
-* `Module.Basis.coe_finTwoProd`: the vectors of the basis `Module.Basis.finTwoProd R`.
-* `Module.Basis.det_finTwoProd_apply`: the determinant of two vectors of `R × R` with respect to
-  the basis `Module.Basis.finTwoProd R`.
-* `LinearMap.det_finTwoProd`: the determinant of an endomorphism of `R × R`.
-* `LinearMap.det_mul_wedge_finTwoProd`: an endomorphism of `R × R` multiplies the wedge product
-  of two linear forms by its determinant.
-* `LinearMap.det_eq_fst_of_snd_eq`: the determinant of an endomorphism of `K × V` fixing the
-  second component.
-* `LinearMap.det_eq_det_mul_det_of_fst_apply_inr`: a block lower triangular endomorphism
-  `(x, y) ↦ (a x, c x + d y)` of `M₁ × M₂` has determinant `det a * det d`, and
-  `LinearMap.det_eq_det_snd_comp_comp_inr` is the case `a = id`.
-* `LinearMap.det_comp_inr_eq_det_prod_mul`: for a linear map `A : R × M₁ → M₁` with a kernel
-  vector `w`, `det (A ∘ inr) = det Ψ * w.1` with `Ψ (ξ, a) = (A (a, ξ), ℓ ξ)` and `ℓ w.2 = 1`.
-* `LinearEquiv.det_prodCongr`: `det (e₁.prodCongr e₂) = det e₁ * det e₂` for finite free
-  modules; this is `LinearMap.det_prodMap` for linear equivalences.
-* `LinearEquiv.det_skewProd`: the same determinant formula for block triangular automorphisms,
-  independently of the off-diagonal block.
-* `Module.Basis.det_prod`: changes between product bases have the product determinant.
-* `LinearMap.det_shear`, `LinearMap.det_coe_shear`: the determinant of a shear is one, read as a
-  linear equivalence or as a linear map, including when `V × W` has no finite basis.
-* `LinearMap.det_eq_one_of_add_smul_eq_of_involutive`: an endomorphism of `V × V` conjugate by a
-  shear to a block triangular map with an involution on both diagonal blocks has determinant one.
-* `Module.End.det_blockTriangular`: the determinant of a block upper triangular endomorphism
-  `a.blockTriangular b x` is `det a * det b`.
-* `LinearMap.det_prodMap_sub_prodComm`: the determinant of `(u, w) ↦ (A u - w, B w - u)` is
-  `det (1 - B ∘ₗ A)` times that of the exchange of factors.
+* {forward}`Module.Basis.coe_finTwoProd`: the vectors of the basis {name}`Module.Basis.finTwoProd`
+  of $`R`.
+* {forward}`Module.Basis.det_finTwoProd_apply`: the determinant of two vectors of $`R \times R` with
+  respect to the basis {name}`Module.Basis.finTwoProd` of $`R`.
+* {forward}`LinearMap.det_finTwoProd`: the determinant of an endomorphism of $`R \times R`.
+* {forward}`LinearMap.det_mul_wedge_finTwoProd`: an endomorphism of $`R \times R` multiplies the
+  wedge product of two linear forms by its determinant.
+* {forward}`LinearMap.det_eq_fst_of_snd_eq`: the determinant of an endomorphism of $`K \times V`
+  fixing the second component.
+* {forward}`LinearMap.det_eq_det_mul_det_of_fst_apply_inr`: a block lower triangular endomorphism
+  $`(x, y) \mapsto (a x, c x + d y)` of $`M_1 \times M_2` has determinant $`\det a \cdot \det d`,
+  and {forward}`LinearMap.det_eq_det_snd_comp_comp_inr` is the case $`a = \operatorname{id}`.
+* {forward}`LinearMap.det_comp_inr_eq_det_prod_mul`: for a linear map $`A : R \times M_1 \to M_1`
+  with a kernel vector $`w`, $`\det(A \circ \operatorname{inr}) = \det \Psi \cdot w_1` with
+  $`\Psi (\xi, a) = (A (a, \xi), \mathcal{l} \xi)` and $`\ell(w_2) = 1`.
+* {forward}`LinearEquiv.det_prodCongr`:
+  $`\det(\operatorname{prodCongr}(e_1, e_2)) = \det e_1 \cdot \det e_2` for finite free modules;
+  this is {name}`LinearMap.det_prodMap` for linear equivalences.
+* {forward}`LinearEquiv.det_skewProd`: the same determinant formula for block triangular
+  automorphisms, independently of the off-diagonal block.
+* {forward}`Module.Basis.det_prod`: changes between product bases have the product determinant.
+* {forward}`LinearMap.det_shear`, {forward}`LinearMap.det_coe_shear`: the determinant of a shear is
+  one, read as a linear equivalence or as a linear map, including when $`V \times W` has no finite
+  basis.
+* {forward}`LinearMap.det_eq_one_of_add_smul_eq_of_involutive`: an endomorphism of $`V \times V`
+  conjugate by a shear to a block triangular map with an involution on both diagonal blocks has
+  determinant one.
+* {forward}`Module.End.det_blockTriangular`: the determinant of a block upper triangular
+  endomorphism {name}`Module.End.blockTriangular` $`a` $`b` applied to $`x` is
+  $`\det a \cdot \det b`.
+* {forward}`LinearMap.det_prodMap_sub_prodComm`: the determinant of
+  $`(u, w) \mapsto (A u - w, B w - u)` is $`\det(1 - B \circ A)` times that of the exchange of
+  factors.
 -/
 
 public section
 
 namespace Module.Basis
 
-/-- The basis `Module.Basis.finTwoProd R` consists of the standard basis vectors `(1, 0)` and
-`(0, 1)`. -/
+/-- The basis {lean}`Module.Basis.finTwoProd R` consists of the standard basis vectors $`(1, 0)` and
+$`(0, 1)`. -/
 theorem coe_finTwoProd (R : Type*) [Semiring R] :
     ⇑(Module.Basis.finTwoProd R) = ![((1 : R), (0 : R)), (0, 1)] := by
   ext i : 1
   fin_cases i <;> simp
 
-/-- The determinant of two vectors `v` and `w` of `R × R` with respect to the basis
-`Module.Basis.finTwoProd R` is the `2 × 2` determinant `v₁ w₂ - v₂ w₁`. -/
+/-- The determinant of two vectors {lean}`v` and {lean}`w` of $`R \times R` with respect to the
+basis {lean}`Module.Basis.finTwoProd R` is the $`2 \times 2` determinant $`v_1 w_2 - v_2 w_1`. -/
 theorem det_finTwoProd_apply {R : Type*} [CommRing R] (v w : R × R) :
     (Module.Basis.finTwoProd R).det ![v, w] = v.1 * w.2 - v.2 * w.1 := by
   simp [Module.Basis.det_apply, Matrix.det_fin_two, Module.Basis.toMatrix_apply, mul_comm]
@@ -88,16 +101,17 @@ namespace LinearMap
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant of an endomorphism of `R × R` in terms of the images `A (1, 0)` and
-`A (0, 1)` of the standard basis vectors. -/
+/-- The determinant of an endomorphism of $`R \times R` in terms of the images {lean}`A (1, 0)` and
+{lean}`A (0, 1)` of the standard basis vectors. -/
 theorem det_finTwoProd (A : (R × R) →ₗ[R] R × R) :
     LinearMap.det A = (A (1, 0)).1 * (A (0, 1)).2 - (A (1, 0)).2 * (A (0, 1)).1 := by
   rw [← LinearMap.det_toMatrix (Module.Basis.finTwoProd R), Matrix.det_fin_two]
   simp [LinearMap.toMatrix_apply, Module.Basis.finTwoProd_zero, Module.Basis.finTwoProd_one]
   ring
 
-/-- An endomorphism `A` of `R × R` multiplies the wedge product `κ ∧ α` of two linear forms on
-`R × R`, evaluated on the standard basis vectors `(1, 0)` and `(0, 1)`, by its determinant. -/
+/-- An endomorphism {lean}`A` of $`R \times R` multiplies the wedge product $`\kappa \land \alpha`
+of two linear forms on $`R \times R`, evaluated on the standard basis vectors $`(1, 0)` and
+$`(0, 1)`, by its determinant. -/
 theorem det_mul_wedge_finTwoProd (A : (R × R) →ₗ[R] R × R) (κ α : (R × R) →ₗ[R] R) :
     LinearMap.det A * (κ (1, 0) * α (0, 1) - κ (0, 1) * α (1, 0)) =
       κ (A (1, 0)) * α (A (0, 1)) - κ (A (0, 1)) * α (A (1, 0)) := by
@@ -112,9 +126,9 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- An endomorphism `B` of `K × V` that fixes the second component of every vector has determinant
-`(B (1, 0)).1`: it is block triangular, with diagonal blocks multiplication by `(B (1, 0)).1` on the
-axis `K × 0` and the identity on the quotient. -/
+/-- An endomorphism {lean}`B` of $`K \times V` that fixes the second component of every vector has
+determinant {lean}`(B (1, 0)).1`: it is block triangular, with diagonal blocks multiplication by
+{lean}`(B (1, 0)).1` on the axis $`K \times 0` and the identity on the quotient. -/
 theorem det_eq_fst_of_snd_eq (B : K × V →ₗ[K] K × V) (hB : ∀ v, (B v).2 = v.2) :
     LinearMap.det B = (B (1, 0)).1 := by
   set W := LinearMap.ker (LinearMap.snd K K V)
@@ -151,10 +165,11 @@ section BlockLowerTriangular
 variable {M₁ M₂ : Type*} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
   [Module.Free R M₁] [Module.Finite R M₁] [Module.Free R M₂] [Module.Finite R M₂]
 
-/-- **The determinant of a block lower triangular map.** An endomorphism `g` of `M₁ × M₂` that
-maps `0 × M₂` into itself, `g (x, y) = (a x, c x + d y)`, has determinant `det a * det d`, where
-`a = fst ∘ g ∘ inl` and `d = snd ∘ g ∘ inr` are its diagonal blocks, independently of the
-off-diagonal block `c`. -/
+/-- *The determinant of a block lower triangular map.* An endomorphism {lean}`g` of
+$`M_1 \times M_2` that maps $`0 \times M_2` into itself, $`g(x, y) = (a x, c x + d y)`, has
+determinant $`\det a \cdot \det d`, where $`a = \operatorname{fst} \circ g \circ \operatorname{inl}`
+and $`d = \operatorname{snd} \circ g \circ \operatorname{inr}` are its diagonal blocks,
+independently of the off-diagonal block $`c`. -/
 theorem det_eq_det_mul_det_of_fst_apply_inr {g : Module.End R (M₁ × M₂)}
     (hg : ∀ y, (g (0, y)).1 = 0) :
     LinearMap.det g = LinearMap.det (fst R M₁ M₂ ∘ₗ g ∘ₗ inl R M₁ M₂) *
@@ -170,8 +185,9 @@ theorem det_eq_det_mul_det_of_fst_apply_inr {g : Module.End R (M₁ × M₂)}
   rw [← LinearMap.det_toMatrix (b₁.prod b₂), hmat, Matrix.det_fromBlocks_zero₁₂,
     LinearMap.det_toMatrix, LinearMap.det_toMatrix]
 
-/-- An endomorphism `(x, y) ↦ (x, c x + d y)` of `M₁ × M₂`, whose first component is the first
-projection, has the determinant of its lower-right block `d = snd ∘ g ∘ inr`. -/
+/-- An endomorphism $`(x, y) \mapsto (x, c x + d y)` of $`M_1 \times M_2`, whose first component is
+the first projection, has the determinant of its lower-right block
+$`d = \operatorname{snd} \circ g \circ \operatorname{inr}`. -/
 theorem det_eq_det_snd_comp_comp_inr {g : Module.End R (M₁ × M₂)}
     (hg : ∀ z, (g z).1 = z.1) :
     LinearMap.det g = LinearMap.det (snd R M₁ M₂ ∘ₗ g ∘ₗ inr R M₁ M₂) := by
@@ -179,12 +195,13 @@ theorem det_eq_det_snd_comp_comp_inr {g : Module.End R (M₁ × M₂)}
   have : fst R M₁ M₂ ∘ₗ g ∘ₗ inl R M₁ M₂ = LinearMap.id := LinearMap.ext fun x ↦ hg (x, 0)
   rw [this, LinearMap.det_id, one_mul]
 
-/-- **The determinant of the restriction to a factor along a kernel vector.** Let
-`A : R × M₁ → M₁` be linear, `w` a vector in its kernel and `ℓ` a linear form with `ℓ w.2 = 1`.
-Then the restriction `A ∘ inr` of `A` to `M₁` has determinant `det Ψ * w.1`, where
-`Ψ (ξ, a) = (A (a, ξ), ℓ ξ)`. With `A` the derivative of a family of maps at a zero and `w` the
-velocity of a curve of zeros, this compares the Jacobian of a member of the family with the
-parameter velocity of the curve. -/
+/-- *The determinant of the restriction to a factor along a kernel vector.* Let
+$`A : R \times M_1 \to M_1` be linear, {lean}`w` a vector in its kernel and {lean}`ℓ` a linear form
+with {lean}`ℓ w.2 = 1`. Then the restriction {lean}`A ∘ₗ LinearMap.inr R R M₁` of {lean}`A` to
+{lean}`M₁` has determinant $`\det \Psi \cdot w_1`, where
+$`\Psi (\xi, a) = (A (a, \xi), \mathcal{l} \xi)`. With {lean}`A` the derivative of a family of maps
+at a zero and {lean}`w` the velocity of a curve of zeros, this compares the Jacobian of a member of
+the family with the parameter velocity of the curve. -/
 theorem det_comp_inr_eq_det_prod_mul (A : R × M₁ →ₗ[R] M₁) (ℓ : M₁ →ₗ[R] R)
     {w : R × M₁} (hw : A w = 0) (hℓ : ℓ w.2 = 1) :
     LinearMap.det (A ∘ₗ inr R R M₁) =
@@ -315,9 +332,10 @@ theorem det_shear {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     [AddCommGroup W] [Module R W] (s : W →ₗ[R] V) : s.shear.det = 1 :=
   Units.ext (by simp)
 
-/-- **The shear determinant argument.** If `e` is a linear involution of a free module `V` and,
-with `w = v₁ + τ v₂`, `(L v)₁ + τ (L v)₂ = e w` and `(L v)₂ = e v₂ + K w`, then the shear by `τ`
-conjugates `L` to a block triangular map with diagonal blocks `e`, `e`, so `det L = 1`. -/
+/-- *The shear determinant argument.* If {lean}`e` is a linear involution of a free module {lean}`V`
+and, with $`w = v_1 + \tau v_2`, $`(L v)_1 + \tau (L v)_2 = e w` and $`(L v)_2 = e v_2 + K w`, then
+the shear by {lean}`τ` conjugates {lean}`L` to a block triangular map with diagonal blocks
+{lean}`e`, {lean}`e`, so $`\det L = 1`. -/
 theorem det_eq_one_of_add_smul_eq_of_involutive {R V : Type*} [CommRing R] [AddCommGroup V]
     [Module R V] [Module.Free R V] (e : V ≃ₗ[R] V) (he : ∀ x, e (e x) = x) (τ : R)
     (K : V →ₗ[R] V) (L : (V × V) →ₗ[R] (V × V))
@@ -342,8 +360,8 @@ end LinearMap
 
 namespace Module.End
 
-/-- The determinant of a block upper triangular endomorphism `(v, w) ↦ (a v + x w, b w)` is
-`det a * det b`, independent of the off-diagonal block `x`. -/
+/-- The determinant of a block upper triangular endomorphism $`(v, w) \mapsto (a v + x w, b w)` is
+$`\det a \cdot \det b`, independent of the off-diagonal block {lean}`x`. -/
 @[simp]
 theorem det_blockTriangular {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     [AddCommGroup W] [Module R W] [Module.Free R V] [Module.Finite R V] [Module.Free R W]
@@ -364,9 +382,10 @@ end Module.End
 
 namespace LinearMap
 
-/-- **The determinant of `(u, w) ↦ (A u - w, B w - u)`** is `det (1 - B ∘ₗ A)` times the
-determinant of the exchange of the two factors, which is `±1`. The shear `(x, y) ↦ (x, y + B x)`
-and the exchange carry the map to the block triangular map `(u, w) ↦ (-u + A w, (B ∘ₗ A - 1) w)`.
+/-- *The determinant of $`(u, w) \mapsto (A u - w, B w - u)`* is $`\det(1 - B \circ A)` times the
+determinant of the exchange of the two factors, which is $`\pm1`. The shear
+$`(x, y) \mapsto (x, y + B x)` and the exchange carry the map to the block triangular map
+$`(u, w) \mapsto (-u + A w, (B \circ A - 1) w)`.
 -/
 theorem det_prodMap_sub_prodComm {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Free R M] [Module.Finite R M] (A B : M →ₗ[R] M) :

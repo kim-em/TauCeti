@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Module.SnakeLemma
 public import TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a map of short exact sequences
@@ -22,43 +25,46 @@ Consider a commutative diagram of vector spaces whose rows are short exact,
 and in which the outer vertical maps have finite-dimensional kernels and cokernels. The snake
 lemma gives the six-term exact sequence
 
-`0 → ker i₁ → ker i₂ → ker i₃ → coker i₁ → coker i₂ → coker i₃ → 0`
+$`0 \to \ker i_1 \to \ker i_2 \to \ker i_3 \to \operatorname{coker}(i_1) \to \operatorname{coker}(i_2) \to \operatorname{coker}(i_3) \to 0`
 
-of `TauCeti.Algebra.Module.SnakeLemma`, whose alternating sum of dimensions is the additivity of
-the index, `index i₂ = index i₁ + index i₃` (`LinearMap.index_eq_add_of_exact`). Its determinant
-lines give the finer, canonical statement
+of {module}`TauCeti.Algebra.Module.SnakeLemma`, whose alternating sum of dimensions is the
+additivity of the index,
+$`\operatorname{index}(i_2) = \operatorname{index}(i_1) + \operatorname{index}(i_3)`
+({name}`LinearMap.index_eq_add_of_exact`). Its determinant lines give the finer, canonical statement
 
-`det i₂ ≃ det i₁ ⊗ det i₃`
+$`\det i_2 \simeq \det i_1 \otimes \det i_3`
 
-for the determinant lines `det i = det (ker i) ⊗ (det (coker i))^*` (`LinearMap.detLine`), with no
-choice of bases, complements or splittings of the rows (`LinearMap.detLineEquivOfExact`). This is
-`TauCeti.detLineSixTermEquiv` for the snake sequence. Its value on exterior products is
-`LinearMap.detLineEquivOfExact_tmul`.
+for the determinant lines $`\det(i) = \det(\ker i) \otimes (\det(\operatorname{coker}(i)))^*`
+({name}`LinearMap.detLine`), with no choice of bases, complements or splittings of the rows
+({forward}`LinearMap.detLineEquivOfExact`). This is {name}`TauCeti.detLineSixTermEquiv` for the
+snake sequence. Its value on exterior products is {forward}`LinearMap.detLineEquivOfExact_tmul`.
 
 For Fredholm operators this is the isomorphism of determinant lines attached to an exact triple of
-operators `0 → i₁ → i₂ → i₃ → 0`: orientations of the determinant lines of `i₁` and `i₃` orient
-that of `i₂`.
+operators $`0 \to i_1 \to i_2 \to i_3 \to 0`: orientations of the determinant lines of $`i_1` and
+$`i_3` orient that of $`i_2`.
 
-For a direct sum `f.prodMap g`, with the split rows `0 → M → M × M' → M' → 0` and
-`0 → N → N × N' → N' → 0`, the connecting map vanishes and the isomorphism is the direct-sum
-isomorphism `LinearMap.detLineProdMapEquiv` up to the sign `(-1) ^ (dim (coker f) * dim (ker g))`
-(`LinearMap.detLineEquivOfExact_prodMap`). The sign is the Koszul sign that
-`LinearMap.detLineProdMapEquiv` pays to move `(det (coker f))^*` past `det (ker g)`; the snake
-sequence never moves them.
+For a direct sum {name}`LinearMap.prodMap` of $`f` and $`g`, with the split rows
+$`0 \to M \to M \times M' \to M' \to 0` and $`0 \to N \to N \times N' \to N' \to 0`, the connecting
+map vanishes and the isomorphism is the direct-sum isomorphism {name}`LinearMap.detLineProdMapEquiv`
+up to the sign $`(-1)^{\dim(\operatorname{coker}(f)) \cdot \dim(\ker g)}`
+({forward}`LinearMap.detLineEquivOfExact_prodMap`). The sign is the Koszul sign that
+{name}`LinearMap.detLineProdMapEquiv` pays to move $`(\det(\operatorname{coker}(f)))^*` past
+$`\det(\ker g)`; the snake sequence never moves them.
 
 ## Main declarations
 
-* `LinearMap.detLineEquivOfExact`: the isomorphism `det i₂ ≃ det i₁ ⊗ det i₃`.
-* `LinearMap.detLineEquivOfExact_tmul`: its value on exterior products.
-* `LinearMap.detLineEquivOfExact_prodMap`: its comparison with `LinearMap.detLineProdMapEquiv` for
-  direct sums.
+* {forward}`LinearMap.detLineEquivOfExact`: the isomorphism
+  $`\det i_2 \simeq \det i_1 \otimes \det i_3`.
+* {forward}`LinearMap.detLineEquivOfExact_tmul`: its value on exterior products.
+* {forward}`LinearMap.detLineEquivOfExact_prodMap`: its comparison with
+  {name}`LinearMap.detLineProdMapEquiv` for direct sums.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties,
-  and classification*, Math. Scand. **118** (2016), 203–268, arXiv:1304.6368 (the isomorphisms
+  and classification*, Math. Scand. *118* (2016), 203–268, arXiv:1304.6368 (the isomorphisms
   attached to exact triples of Fredholm operators).
 -/
 
@@ -82,13 +88,14 @@ variable {M₁ M₂ M₃ N₁ N₂ N₃ : Type*}
   [FiniteDimensional K (ker i₁)] [FiniteDimensional K (ker i₃)]
   [FiniteDimensional K (N₁ ⧸ range i₁)] [FiniteDimensional K (N₃ ⧸ range i₃)]
 
-/-- **The determinant line of a map of short exact sequences.** For a commutative diagram
-`g₁ ∘ i₁ = i₂ ∘ f₁`, `g₂ ∘ i₂ = i₃ ∘ f₂` whose rows `0 → M₁ → M₂ → M₃ → 0` and
-`0 → N₁ → N₂ → N₃ → 0` are short exact, and whose outer vertical maps have finite-dimensional
-kernels and cokernels, the canonical isomorphism `det i₂ ≃ det i₁ ⊗ det i₃` of determinant lines.
-It is `TauCeti.detLineSixTermEquiv` for the snake sequence
-`0 → ker i₁ → ker i₂ → ker i₃ → coker i₁ → coker i₂ → coker i₃ → 0`; its value on exterior
-products is `LinearMap.detLineEquivOfExact_tmul`. -/
+/-- *The determinant line of a map of short exact sequences.* For a commutative diagram
+$`g_1 \circ i_1 = i_2 \circ f_1`, $`g_2 \circ i_2 = i_3 \circ f_2` whose rows
+$`0 \to M_1 \to M_2 \to M_3 \to 0` and $`0 \to N_1 \to N_2 \to N_3 \to 0` are short exact, and whose
+outer vertical maps have finite-dimensional kernels and cokernels, the canonical isomorphism
+$`\det i_2 \simeq \det i_1 \otimes \det i_3` of determinant lines. It is
+{name}`TauCeti.detLineSixTermEquiv` for the snake sequence
+$`0 \to \ker i_1 \to \ker i_2 \to \ker i_3 \to \operatorname{coker}(i_1) \to \operatorname{coker}(i_2) \to \operatorname{coker}(i_3) \to 0`;
+its value on exterior products is {forward}`LinearMap.detLineEquivOfExact_tmul`. -/
 def detLineEquivOfExact (hf : Exact f₁ f₂) (hg : Exact g₁ g₂) (hf₁ : Injective f₁)
     (hf₂ : Surjective f₂) (hg₁ : Injective g₁) (hg₂ : Surjective g₂)
     (h₁ : g₁ ∘ₗ i₁ = i₂ ∘ₗ f₁) (h₂ : g₂ ∘ₗ i₂ = i₃ ∘ₗ f₂) :
@@ -99,14 +106,19 @@ def detLineEquivOfExact (hf : Exact f₁ f₂) (hg : Exact g₁ g₂) (hf₁ : I
     (hf.snakeδ_mapQ_range hg hf₂ hg₁ h₁ h₂) (hg.mapQ_range hf₂ h₁ h₂)
     (Submodule.mapQ_surjective _ _ g₂ (range_le_comap_range_of_comp_eq h₂) hg₂)
 
-/-- **The value of `LinearMap.detLineEquivOfExact` on exterior products.** Choose `u`, a family of
-`dim (ker i₁)` vectors of `ker i₁`, and families `v`, `w`, `x` and `y` in `ker i₂`, `ker i₃`,
-`coker i₁` and `coker i₂` whose images complete them along the snake sequence
-`0 → ker i₁ → ker i₂ → ker i₃ → coker i₁ → coker i₂ → coker i₃ → 0`. Let `β`, `γ`, `δ` and `ε` be
-the exterior products in `ker i₂`, `ker i₃`, `coker i₁` and `coker i₂` of the images of `u`, `v`,
-`w` and `x` followed by `v`, `w`, `x` and `y`. If `ψ` takes the value `1` at `δ` and `χ` takes the
-value `1` at the exterior product of the classes of `y` in `coker i₃`, then `β ⊗ φ` goes to
-`φ ε • ((α ⊗ ψ) ⊗ (γ ⊗ χ))`, with `α` the exterior product of `u`. -/
+/-- *The value of {name}`LinearMap.detLineEquivOfExact` on exterior products.* Choose {lean}`u`, a
+family of $`\dim(\ker i_1)` vectors of {lean}`ker i₁`, and families {lean}`v`, {lean}`w`, {lean}`x`
+and {lean}`y` in {lean}`ker i₂`, {lean}`ker i₃`, $`\operatorname{coker}(i_1)` and
+$`\operatorname{coker}(i_2)` whose images complete them along the snake sequence
+$`0 \to \ker i_1 \to \ker i_2 \to \ker i_3 \to \operatorname{coker}(i_1) \to \operatorname{coker}(i_2) \to \operatorname{coker}(i_3) \to 0`.
+Let {lean}`β`, {lean}`γ`, {lean}`δ` and {lean}`ε` be the exterior products in {lean}`ker i₂`,
+{lean}`ker i₃`, $`\operatorname{coker}(i_1)` and $`\operatorname{coker}(i_2)` of the images of
+{lean}`u`, {lean}`v`, {lean}`w` and {lean}`x` followed by {lean}`v`, {lean}`w`, {lean}`x` and
+{lean}`y`. If {lean}`ψ` takes the value $`1` at {lean}`δ` and {lean}`χ` takes the value $`1` at the
+exterior product of the classes of {lean}`y` in $`\operatorname{coker}(i_3)`, then
+$`\beta \otimes \varphi` goes to
+$`\varphi \varepsilon \cdot ((\alpha \otimes \psi) \otimes (\gamma \otimes \chi))`, with $`\alpha`
+the exterior product of {lean}`u`. -/
 theorem detLineEquivOfExact_tmul (hf : Exact f₁ f₂) (hg : Exact g₁ g₂) (hf₁ : Injective f₁)
     (hf₂ : Surjective f₂) (hg₁ : Injective g₁) (hg₂ : Surjective g₂)
     (h₁ : g₁ ∘ₗ i₁ = i₂ ∘ₗ f₁) (h₂ : g₂ ∘ₗ i₂ = i₃ ∘ₗ f₂) (u : Fin (finrank K (ker i₁)) → ker i₁)
@@ -147,13 +159,15 @@ variable {M N M' N' : Type*} [AddCommGroup M] [Module K M] [AddCommGroup N] [Mod
   (g : M' →ₗ[K] N') [FiniteDimensional K (ker f)] [FiniteDimensional K (ker g)]
   [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (N' ⧸ range g)]
 
-/-- **The value of `LinearMap.detLineEquivOfExact` on a direct sum.** For the split rows
-`0 → M → M × M' → M' → 0` and `0 → N → N × N' → N' → 0` and `i₂ = f.prodMap g`, the connecting map
-vanishes. Let `β` be the exterior product of kernel vectors `(uᵢ, 0)` followed by `(0, wⱼ)`, and
-`ε` that of the classes of `(yfᵢ, 0)` followed by `(0, ygⱼ)` in the cokernel of `f.prodMap g`. If
-`ψ` and `χ` take the value `1` at the exterior products of the classes of `yf` in `coker f` and of
-`yg` in `coker g`, then `β ⊗ φ` goes to `φ ε • ((α ⊗ ψ) ⊗ (γ ⊗ χ))`, where `α` and `γ` are the
-exterior products of `u` and `w`. -/
+/-- *The value of {name}`LinearMap.detLineEquivOfExact` on a direct sum.* For the split rows
+$`0 \to M \to M \times M' \to M' \to 0` and $`0 \to N \to N \times N' \to N' \to 0` and
+$`i_2 = f \times g`, the connecting map vanishes. Let {lean}`β` be the exterior product of kernel
+vectors $`(u_i, 0)` followed by $`(0, w_j)`, and {lean}`ε` that of the classes of $`(yf_i, 0)`
+followed by $`(0, yg_j)` in the cokernel of {lean}`f.prodMap g`. If {lean}`ψ` and {lean}`χ` take the
+value $`1` at the exterior products of the classes of {lean}`yf` in $`\operatorname{coker}(f)` and
+of {lean}`yg` in $`\operatorname{coker}(g)`, then $`\beta \otimes \varphi` goes to
+$`\varphi \varepsilon \cdot ((\alpha \otimes \psi) \otimes (\gamma \otimes \chi))`, where $`\alpha`
+and $`\gamma` are the exterior products of {lean}`u` and {lean}`w`. -/
 private theorem detLineEquivOfExact_prodMap_tmul (u : Fin (finrank K (ker f)) → ker f)
     (w : Fin (finrank K (ker g)) → ker g) {β : TauCeti.detLine K (ker (f.prodMap g))}
     (hβ : (β : ExteriorAlgebra K (ker (f.prodMap g))) = ExteriorAlgebra.ιMulti K _
@@ -223,8 +237,8 @@ private theorem detLineEquivOfExact_prodMap_tmul (u : Fin (finrank K (ker f)) �
   exact detLineEquivOfExact_tmul hf hg inl_injective snd_surjective inl_injective snd_surjective
     h₁ h₂ u v (fun _ ↦ 0) x y hβ' hγ' hδ' hε' φ hψ hχ'
 
-/-- `LinearMap.detLineEquivOfExact_prodMap` on `β ⊗ φ`, for `β` the exterior product of kernel
-vectors `(uᵢ, 0)` followed by `(0, wⱼ)` of `f.prodMap g`. -/
+/-- {forward}`LinearMap.detLineEquivOfExact_prodMap` on $`\beta \otimes \varphi`, for {lean}`β` the
+exterior product of kernel vectors $`(u_i, 0)` followed by $`(0, w_j)` of {lean}`f.prodMap g`. -/
 private theorem detLineEquivOfExact_prodMap_tmul_eq_smul (u : Fin (finrank K (ker f)) → ker f)
     (w : Fin (finrank K (ker g)) → ker g) {β : TauCeti.detLine K (ker (f.prodMap g))}
     (hβ : (β : ExteriorAlgebra K (ker (f.prodMap g))) = ExteriorAlgebra.ιMulti K _
@@ -286,8 +300,9 @@ private theorem detLineEquivOfExact_prodMap_tmul_eq_smul (u : Fin (finrank K (ke
     _ = E _ := (LinearMap.map_smul E _ _).symm
 
 omit [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (N' ⧸ range g)] in
-/-- The exterior product of a basis of `ker f`, placed in `ker f × 0`, followed by a basis of
-`ker g`, placed in `0 × ker g`, is a nonzero element of the line `det (ker (f.prodMap g))`. -/
+/-- The exterior product of a basis of {lean}`ker f`, placed in $`\ker f \times 0`, followed by a
+basis of {lean}`ker g`, placed in $`0 \times \ker g`, is a nonzero element of the line
+$`\det(\ker(f \times g))`. -/
 private theorem exists_ιMulti_append_ne_zero :
     ∃ β : TauCeti.detLine K (ker (f.prodMap g)),
       (β : ExteriorAlgebra K (ker (f.prodMap g))) = ExteriorAlgebra.ιMulti K _
@@ -311,12 +326,14 @@ private theorem exists_ιMulti_append_ne_zero :
     rw [exteriorPower.ιMulti_apply_coe, TauCeti.ExteriorAlgebra.ιMulti_comp_cast],
     (exteriorPower.ιMulti_ne_zero_iff _).2 (hv.comp _ (Fin.cast_injective hk))⟩
 
-/-- **The determinant line of a split sequence.** For the split rows `0 → M → M × M' → M' → 0` and
-`0 → N → N × N' → N' → 0` and the vertical maps `f`, `f.prodMap g` and `g`, the isomorphism
-`LinearMap.detLineEquivOfExact` is the direct-sum isomorphism `LinearMap.detLineProdMapEquiv` up to
-the sign `(-1) ^ (dim (coker f) * dim (ker g))`. Here the connecting map vanishes, and the snake
-sequence keeps `(det (coker f))^*` after `det (ker g)`, where `LinearMap.detLineProdMapEquiv` pays
-the Koszul sign of moving it past. -/
+/-- *The determinant line of a split sequence.* For the split rows
+$`0 \to M \to M \times M' \to M' \to 0` and $`0 \to N \to N \times N' \to N' \to 0` and the vertical
+maps {lean}`f`, {lean}`f.prodMap g` and {lean}`g`, the isomorphism
+{name}`LinearMap.detLineEquivOfExact` is the direct-sum isomorphism
+{name}`LinearMap.detLineProdMapEquiv` up to the sign
+$`(-1)^{\dim(\operatorname{coker}(f)) \cdot \dim(\ker g)}`. Here the connecting map vanishes, and
+the snake sequence keeps $`(\det(\operatorname{coker}(f)))^*` after $`\det(\ker g)`, where
+{name}`LinearMap.detLineProdMapEquiv` pays the Koszul sign of moving it past. -/
 theorem detLineEquivOfExact_prodMap :
     (detLineEquivOfExact Exact.inl_snd Exact.inl_snd (inl_injective (R := K))
         (snd_surjective (R := K)) (inl_injective (R := K)) (snd_surjective (R := K))

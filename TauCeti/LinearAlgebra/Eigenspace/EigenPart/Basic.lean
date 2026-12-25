@@ -9,21 +9,25 @@ public import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 public import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import TauCeti.Order.SupIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parts of a subspace selected by eigenvalues
 
-`Module.End.eigenPart` intersects a subspace with the sum of the eigenspaces
+{forward}`Module.End.eigenPart` intersects a subspace with the sum of the eigenspaces
 for a chosen set of eigenvalues. This construction works for every endomorphism.
 
 When the eigenspaces span a finite-dimensional space, each partition of the
 eigenvalues splits every invariant subspace. For a map diagonal in a basis,
-`Module.Basis.iSup_eigenspace_eq_top` gives the spanning hypothesis.
-`Module.Basis.mem_eigenPart_iff` tests membership using coordinates.
+{name}`Module.Basis.iSup_eigenspace_eq_top` gives the spanning hypothesis.
+{forward}`Module.Basis.mem_eigenPart_iff` tests membership using coordinates.
 
 For the transverse return argument, apply
-`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top` to the spanning identity.
-Then apply `Module.End.IsSemisimple.exists_equivariant_retraction`.
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.Semisimple")}`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`
+to the spanning identity. Then apply
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.Semisimple")}`Module.End.IsSemisimple.exists_equivariant_retraction`.
 
 ## References
 
@@ -39,7 +43,7 @@ namespace Module.End
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {F : End K V} {D : Submodule K V}
 
-/-- The part of `D` in the sum of the eigenspaces whose eigenvalues satisfy `p`. -/
+/-- The part of {lean}`D` in the sum of the eigenspaces whose eigenvalues satisfy {lean}`p`. -/
 def eigenPart (F : End K V) (D : Submodule K V) (p : K → Prop) : Submodule K V :=
   D ⊓ ⨆ (r : K) (_ : p r), F.eigenspace r
 
@@ -74,7 +78,7 @@ theorem eigenPart_eigenPart_of_imp (F : End K V) (D : Submodule K V) {p q : K �
   rw [eigenPart_eigenPart]
   exact congrArg (F.eigenPart D) (funext fun r ↦ propext (and_iff_right_of_imp (h r)))
 
-/-- An eigenvector in `D` belongs to each part that contains its eigenvalue. -/
+/-- An eigenvector in {lean}`D` belongs to each part that contains its eigenvalue. -/
 theorem mem_eigenPart_of_mem_eigenspace {p : K → Prop} {r : K} {x : V} (hx : x ∈ D)
     (he : x ∈ F.eigenspace r) (hr : p r) : x ∈ F.eigenPart D p :=
   ⟨hx, Submodule.mem_iSup_of_mem r (Submodule.mem_iSup_of_mem hr he)⟩
@@ -84,7 +88,7 @@ theorem eigenPart_eq_inf_eigenspace (F : End K V) (D : Submodule K V) (r : K) :
     F.eigenPart D (· = r) = D ⊓ F.eigenspace r := by
   simp [eigenPart]
 
-/-- If all eigenvalues are positive, a nonzero part of weight `r` forces `0 < r`. -/
+/-- If all eigenvalues are positive, a nonzero part of weight {lean}`r` forces $`0 < r`. -/
 theorem pos_of_eigenPart_ne_bot [LT K] (hpos : ∀ r, F.HasEigenvalue r → 0 < r)
     {r : K} (hne : F.eigenPart D (· = r) ≠ ⊥) : 0 < r := by
   apply hpos r
@@ -93,12 +97,12 @@ theorem pos_of_eigenPart_ne_bot [LT K] (hpos : ∀ r, F.HasEigenvalue r → 0 < 
   apply hne
   rw [eigenPart_eq_inf_eigenspace, hr, inf_bot_eq]
 
-/-- The endomorphism acts by the scalar `r` on its part of weight `r`. -/
+/-- The endomorphism acts by the scalar {lean}`r` on its part of weight {lean}`r`. -/
 theorem apply_eq_smul_of_mem_eigenPart {r : K} {x : V} (hx : x ∈ F.eigenPart D (· = r)) :
     F x = r • x :=
   mem_eigenspace_iff.mp ((F.eigenPart_eq_inf_eigenspace D r).le hx).2
 
-/-- The part of weight `r` is invariant even if `D` is not invariant. -/
+/-- The part of weight {lean}`r` is invariant even if {lean}`D` is not invariant. -/
 theorem eigenPart_single_mem_invtSubmodule (F : End K V) (D : Submodule K V) (r : K) :
     F.eigenPart D (· = r) ∈ F.invtSubmodule := by
   rw [mem_invtSubmodule_iff_forall_mem_of_mem]
@@ -161,7 +165,7 @@ variable {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 include hf
 
-/-- A vector lies in a part if it lies in `D` and its other coordinates vanish. -/
+/-- A vector lies in a part if it lies in {lean}`D` and its other coordinates vanish. -/
 theorem mem_eigenPart_iff {p : K → Prop} {x : V} :
     x ∈ F.eigenPart D p ↔ x ∈ D ∧ ∀ i, ¬p (a i) → b.repr x i = 0 := by
   have hu : (⋃ r : K, ⋃ _ : p r, {i | a i = r}) = {i | p (a i)} := by

@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.Charpoly.Nilpotent
 import TauCeti.LinearAlgebra.End.Restrict
 
+set_option doc.verso true
+
 /-!
 # The top wedge of a basis of an invariant subspace
 
@@ -30,7 +32,7 @@ namespace Submodule
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The image of the wedge of `Module.finBasis K D` in the exterior power of `V`.
+/-- The image of the wedge of {lean}`Module.finBasis K D` in the exterior power of {lean}`V`.
 A change of basis multiplies the vector by a nonzero scalar. -/
 noncomputable def finBasisWedge (D : Submodule K V) [FiniteDimensional K D] :
     ⋀[K]^(finrank K D) V :=

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+
 /-!
 # Detecting factorizations with the opposite dual
 

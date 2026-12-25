@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of coordinatewise multiplication
 
-Multiplication by `f : ι → R` on the free module `ι → R` acts diagonally in the standard basis,
-so its determinant is the product `∏ i, f i` of the coordinates of `f`
-(`LinearMap.det_lmul_pi`). This is the finite-product analogue of Mathlib's
-`LinearMap.det_mulLeft` for multiplication on `R`.
+Multiplication by $`f : \iota \to R` on the free module $`\iota \to R` acts diagonally in the
+standard basis, so its determinant is the product $`\prod_i f(i)` of the coordinates of $`f`
+({forward}`LinearMap.det_lmul_pi`). This is the finite-product analogue of Mathlib's
+{name}`LinearMap.det_mulLeft` for multiplication on $`R`.
 
 ## Main results
 
-* `LinearMap.det_lmul_pi`: `det (x ↦ f * x) = ∏ i, f i` on `ι → R`.
+* {forward}`LinearMap.det_lmul_pi`: $`\det(x \mapsto f \cdot x) = \prod_i f(i)` on $`\iota \to R`.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace LinearMap
 
 variable {R ι : Type*} [CommRing R] [Fintype ι]
 
-/-- The determinant of multiplication by `f` on `ι → R` is `∏ i, f i`. -/
+/-- The determinant of multiplication by {lean}`f` on $`\iota \to R` is {lean}`∏ i, f i`. -/
 theorem det_lmul_pi (f : ι → R) : LinearMap.det (Algebra.lmul R (ι → R) f) = ∏ i, f i := by
   classical
   have : Algebra.lmul R (ι → R) f = Matrix.toLin' (Matrix.diagonal f) := by

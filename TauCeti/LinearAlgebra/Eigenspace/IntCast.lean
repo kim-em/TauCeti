@@ -7,22 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces at the integers
 
-Let `f` be an endomorphism of a module `M` over a commutative ring `R`, where `M` is torsion-free
-as an abelian group (`HasUniqueDiv M`). The eigenspaces of `f` at the images of the integers in
-`R` are its eigenspaces as an endomorphism of the abelian group `M`, so they are independent
-even when `R` has zero divisors or positive characteristic. When `M` is moreover Noetherian, only
-finitely many of them are nonzero. Mathlib's `Module.End.eigenspaces_iSupIndep` needs instead
-that `R` is a domain and `M` is `R`-torsion-free.
+Let $`f` be an endomorphism of a module $`M` over a commutative ring $`R`, where $`M` is
+torsion-free as an abelian group ({name}`HasUniqueDiv` for $`M`). The eigenspaces of $`f` at the
+images of the integers in $`R` are its eigenspaces as an endomorphism of the abelian group $`M`, so
+they are independent even when $`R` has zero divisors or positive characteristic. When $`M` is
+moreover Noetherian, only finitely many of them are nonzero. Mathlib's
+{name}`Module.End.eigenspaces_iSupIndep` needs instead that $`R` is a domain and $`M` is
+$`R`-torsion-free.
 
 ## Main results
 
-* `Module.End.iSupIndep_eigenspace_intCast`: the eigenspaces at the integers are independent.
-* `Module.End.finite_ne_bot_eigenspace_intCast`: on a Noetherian module, only finitely many of
-  them are nonzero.
+* {forward}`Module.End.iSupIndep_eigenspace_intCast`: the eigenspaces at the integers are
+  independent.
+* {forward}`Module.End.finite_ne_bot_eigenspace_intCast`: on a Noetherian module, only finitely many
+  of them are nonzero.
 -/
 
 public section

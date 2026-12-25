@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bidual evaluation twisted by a line
 
-For a finite-dimensional vector space `A` and a one-dimensional vector space `D`,
-`lineTwistedBidualEquiv` is the canonical identification `(A* ⊗ D)* ⊗ D ≃ A`.
-It combines Mathlib's `TensorProduct.dualDistribEquiv` and `Module.evalEquiv` with the
-contraction `Module.Invertible.linearEquiv` of the line `D` with its dual. In particular it
-involves no choice of a generator of `D`. This is the fibrewise identification needed to recover
-differential forms from density-twisted dual tests.
+For a finite-dimensional vector space $`A` and a one-dimensional vector space $`D`,
+{forward (full := TauCeti.lineTwistedBidualEquiv)}`lineTwistedBidualEquiv` is the canonical
+identification $`(A^* \otimes D)^* \otimes D \simeq A`. It combines Mathlib's
+{name}`TensorProduct.dualDistribEquiv` and {name}`Module.evalEquiv` with the contraction
+{name}`Module.Invertible.linearEquiv` of the line $`D` with its dual. In particular it involves no
+choice of a generator of $`D`. This is the fibrewise identification needed to recover differential
+forms from density-twisted dual tests.
 
-The evaluation equation says that pairing the image of `ψ ⊗ d` with `a*` gives
-`ψ (a* ⊗ d)`. The inverse can be computed with any pair `δ, d` satisfying `δ d = 1`;
-its independence of this pair and compatibility with changes of both vector-space
-coordinates follow from the same evaluation equation. These are algebraic statements;
-no smooth bundle or test-space topology is constructed here.
+The evaluation equation says that pairing the image of $`\psi \otimes d` with $`a^*` gives
+$`\psi (a^* \otimes d)`. The inverse can be computed with any pair $`\delta, d` satisfying
+$`\delta d = 1`; its independence of this pair and compatibility with changes of both vector-space
+coordinates follow from the same evaluation equation. These are algebraic statements; no smooth
+bundle or test-space topology is constructed here.
 -/
 
 public section
@@ -36,7 +40,7 @@ variable {K A D : Type*} [Field K] [AddCommGroup A] [Module K A]
   [FiniteDimensional K A] [AddCommGroup D] [Module K D]
 
 /-- Canonical bidual evaluation with a one-dimensional twist, obtained by cancelling
-`D* ⊗ D` and evaluating the remaining bidual. -/
+$`D^* \otimes D` and evaluating the remaining bidual. -/
 def lineTwistedBidualEquiv (hD : finrank K D = 1) :
     (Dual K (Dual K A ⊗[K] D)) ⊗[K] D ≃ₗ[K] A :=
   haveI : FiniteDimensional K D := Module.finite_of_finrank_eq_succ hD

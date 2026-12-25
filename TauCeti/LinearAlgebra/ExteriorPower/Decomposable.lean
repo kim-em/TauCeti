@@ -9,63 +9,74 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposable exterior vectors
 
-An element `θ` of the exterior power `⋀ʳ V` is *decomposable* if it is an exterior product
-`v₁ ∧ ⋯ ∧ vᵣ` of vectors, that is, if it lies in the range of `exteriorPower.ιMulti`. Over a field,
-the nonzero decomposable vectors are the affine cone over the Plücker image of the Grassmannian of
-`r`-dimensional subspaces of `V`, and this file gives the classical basis-free equations cutting
-it out.
+An element $`\theta` of the exterior power $`\bigwedge^r V` is _decomposable_ if it is an exterior
+product $`v_1 \land \cdots \land v_r` of vectors, that is, if it lies in the range of
+{name}`exteriorPower.ιMulti`. Over a field, the nonzero decomposable vectors are the affine cone
+over the Plücker image of the Grassmannian of $`r`-dimensional subspaces of $`V`, and this file
+gives the classical basis-free equations cutting it out.
 
-For `η ∈ ⋀ⁿ V*` and `θ ∈ ⋀ⁿ⁺¹ V` the contraction `ι_η θ ∈ V` (`exteriorPower.contract`) is
-characterized by `ξ (ι_η θ) = ⟨η ∧ ξ, θ⟩` for `ξ ∈ V*`, where `⟨-, -⟩` is the natural pairing
-`exteriorPower.pairingDual` between `⋀ⁿ⁺¹ V*` and `⋀ⁿ⁺¹ V`. It is defined for every reflexive
-module over a commutative ring. On `θ = v₀ ∧ ⋯ ∧ vₙ` it is an explicit combination of the `vᵢ`
-(`exteriorPower.contract_ιMulti`), so it takes values in the span of the `vᵢ`, and
-for linearly independent `vᵢ` its values are exactly that span: contracting by the exterior
-product of a dual family with one member removed returns the corresponding `vₚ` up to sign.
+For $`\eta \in \bigwedge^n V^*` and $`\theta \in \bigwedge^{n+1} V` the contraction
+$`\iota_{\eta} \theta \in V` ({forward}`exteriorPower.contract`) is characterized by
+$`\xi(\iota_{\eta} \theta) = \langle \eta \land \xi, \theta \rangle` for $`\xi \in V^*`, where
+$`\langle -, - \rangle` is the natural pairing {name}`exteriorPower.pairingDual` between
+$`\bigwedge^{n+1} V^*` and $`\bigwedge^{n+1} V`. It is defined for every reflexive module over a
+commutative ring. On $`\theta = v_0 \land \cdots \land v_n` it is an explicit combination of the
+$`v_i` ({forward}`exteriorPower.contract_ιMulti`), so it takes values in the span of the $`v_i`, and
+for linearly independent $`v_i` its values are exactly that span: contracting by the exterior
+product of a dual family with one member removed returns the corresponding $`v_p` up to sign.
 
-The main result is the decomposability criterion, in every characteristic: for `r + 1 ≥ 1` and
-`θ ∈ ⋀ʳ⁺¹ V` with `V` finite-dimensional over a field,
+The main result is the decomposability criterion, in every characteristic: for $`r + 1 \ge 1` and
+$`\theta \in \bigwedge^{r+1} V` with $`V` finite-dimensional over a field,
 
-`θ` is decomposable `↔ (ι_η θ) ∧ θ = 0` for every `η ∈ ⋀ʳ V*`.
+$`\theta` is decomposable $`\leftrightarrow (\iota_{\eta} \theta) \land \theta = 0` for every
+$`\eta \in \bigwedge^r V^*`.
 
-Decomposable vectors satisfy the equations because each `ι_η θ` lies in the span of the factors
-of `θ`. Conversely, let `A` be the subspace of vectors `w` with `θ ∧ w = 0`, and extend a basis of
-`A` to a basis `e` of `V`. A coordinate of `θ` in the induced basis of `⋀ʳ⁺¹ V` vanishes if its
-index set misses a basis vector of `A` (Laplace expansion of the pairing,
-`exteriorPower.pairingDual_ιMulti_wedge`), and it also vanishes if its index set contains a
-basis vector outside `A`, because the dual coordinate of that vector kills every `ι_η θ ∈ A`.
-So `θ` has at most one nonzero coordinate and is decomposable.
+Decomposable vectors satisfy the equations because each $`\iota_{\eta} \theta` lies in the span of
+the factors of $`\theta`. Conversely, let $`A` be the subspace of vectors $`w` with
+$`\theta \land w = 0`, and extend a basis of $`A` to a basis $`e` of $`V`. A coordinate of $`\theta`
+in the induced basis of $`\bigwedge^{r+1} V` vanishes if its index set misses a basis vector of $`A`
+(Laplace expansion of the pairing, {name}`exteriorPower.pairingDual_ιMulti_wedge`), and it also
+vanishes if its index set contains a basis vector outside $`A`, because the dual coordinate of that
+vector kills every $`\iota_{\eta} \theta \in A`. So $`\theta` has at most one nonzero coordinate and
+is decomposable.
 
-The zero vector is decomposable in every positive degree. The criterion is stated in positive
-degree `r + 1`; in degree `0` the exterior power is `K` (`exteriorPower.zeroEquiv`) and every
-element is a multiple of the empty product. When `r + 1 > dim V` the exterior power vanishes
-(`exteriorPower.eq_zero_of_finrank_lt`) and both sides of the criterion hold trivially.
+The zero vector is decomposable in every positive degree. The criterion is stated in positive degree
+$`r + 1`; in degree $`0` the exterior power is $`K` ({name}`exteriorPower.zeroEquiv`) and every
+element is a multiple of the empty product. When $`r + 1 > \dim V` the exterior power vanishes
+({name (scope := "TauCeti.LinearAlgebra.ExteriorPower.Basic")}`exteriorPower.eq_zero_of_finrank_lt`)
+and both sides of the criterion hold trivially.
 
 ## Main definitions
 
-* `exteriorPower.contract`: the contraction `ι_η θ` of `θ ∈ ⋀ⁿ⁺¹ M` by `η ∈ ⋀ⁿ M*`.
-* `exteriorPower.rangeContractBasis`: the basis `v₀, …, vᵣ` of the contraction image of
-  `v₀ ∧ ⋯ ∧ vᵣ` for linearly independent `vᵢ`.
+* {forward}`exteriorPower.contract`: the contraction $`\iota_{\eta} \theta` of
+  $`\theta \in \bigwedge^{n+1} M` by $`\eta \in \bigwedge^n M^*`.
+* {forward}`exteriorPower.rangeContractBasis`: the basis $`v_0, \ldots, v_r` of the contraction
+  image of $`v_0 \land \cdots \land v_r` for linearly independent $`v_i`.
 
 ## Main results
 
-* `exteriorPower.mem_range_ιMulti_iff_forall_ι_contract_mul_eq_zero`: **the decomposability
-  criterion** `θ ∈ range ιMulti ↔ ∀ η, (ι_η θ) ∧ θ = 0`.
-* `exteriorPower.range_contract_flip_ιMulti`: for linearly independent `v`, the contractions of
-  `v₀ ∧ ⋯ ∧ vᵣ` form the span of the `vᵢ`.
-* `exteriorPower.contract_ιMulti`: the expansion of `ι_η (v₀ ∧ ⋯ ∧ vₙ)` in the `vᵢ`.
-* `exteriorPower.mem_range_ιMulti_of_subsingleton_support_repr`: an element with at most one
-  nonzero coordinate in the basis induced by a basis of `M` is decomposable.
+* {forward}`exteriorPower.mem_range_ιMulti_iff_forall_ι_contract_mul_eq_zero`: *the decomposability
+  criterion*
+  $`\theta \in \operatorname{range}(\operatorname{\iota Multi}) \leftrightarrow \forall \eta, (\iota_{\eta} \theta) \land \theta = 0`.
+* {forward}`exteriorPower.range_contract_flip_ιMulti`: for linearly independent $`v`, the
+  contractions of $`v_0 \land \cdots \land v_r` form the span of the $`v_i`.
+* {forward}`exteriorPower.contract_ιMulti`: the expansion of
+  $`\iota_{\eta} (v_0 \land \cdots \land v_n)` in the $`v_i`.
+* {forward}`exteriorPower.mem_range_ιMulti_of_subsingleton_support_repr`: an element with at most
+  one nonzero coordinate in the basis induced by a basis of $`M` is decomposable.
 
 ## References
 
-* P. Griffiths, J. Harris, *Principles of Algebraic Geometry*, Wiley (1978), Chapter 1, §5
+* P. Griffiths, J. Harris, _Principles of Algebraic Geometry_, Wiley (1978), Chapter 1, §5
   (the Plücker relations).
-* J. Harris, *Algebraic Geometry: A First Course*, GTM 133, Springer (1992), Lecture 6.
+* J. Harris, _Algebraic Geometry: A First Course_, GTM 133, Springer (1992), Lecture 6.
 -/
 
 public section
@@ -78,9 +89,11 @@ section Contract
 
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] [IsReflexive R M] (n : ℕ)
 
-/-- The contraction `ι_η θ ∈ M` of `θ ∈ ⋀ⁿ⁺¹ M` by `η ∈ ⋀ⁿ M*`, characterized by
-`ξ (ι_η θ) = ⟨η ∧ ξ, θ⟩` for every `ξ ∈ M*` (`exteriorPower.apply_contract`), where `⟨-, -⟩` is
-`exteriorPower.pairingDual`. -/
+/-- The contraction $`\iota_{\eta} \theta \in M` of $`\theta \in \bigwedge^{n+1} M` by
+$`\eta \in \bigwedge^n M^*`, characterized by
+$`\xi(\iota_{\eta} \theta) = \langle \eta \land \xi, \theta \rangle` for every $`\xi \in M^*`
+({forward}`exteriorPower.apply_contract`), where $`\langle -, - \rangle` is
+{name}`exteriorPower.pairingDual`. -/
 noncomputable def contract : ⋀[R]^n (Dual R M) →ₗ[R] ⋀[R]^(n + 1) M →ₗ[R] M :=
   LinearMap.mk₂ R
     (fun η θ ↦ (evalEquiv R M).symm
@@ -93,22 +106,24 @@ noncomputable def contract : ⋀[R]^n (Dual R M) →ₗ[R] ⋀[R]^(n + 1) M →�
 
 variable {R M n}
 
-/-- The defining property of the contraction: `ξ (ι_η θ) = ⟨η ∧ ξ, θ⟩`. -/
+/-- The defining property of the contraction:
+$`\xi(\iota_{\eta} \theta) = \langle \eta \land \xi, \theta \rangle`. -/
 theorem apply_contract (η : ⋀[R]^n (Dual R M)) (θ : ⋀[R]^(n + 1) M) (ξ : Dual R M) :
     ξ (contract R M n η θ) =
       pairingDual R M (n + 1) (wedge R (Dual R M) n 1 η ((oneEquiv R (Dual R M)).symm ξ)) θ := by
   simp [contract]
 
-/-- The contraction by an exterior product `f₀ ∧ ⋯ ∧ fₙ₋₁` of linear forms:
-`ξ (ι_η θ) = ⟨f₀ ∧ ⋯ ∧ fₙ₋₁ ∧ ξ, θ⟩`. -/
+/-- The contraction by an exterior product $`f_0 \land \cdots \land f_{n-1}` of linear forms:
+$`\xi(\iota_{\eta} \theta) = \langle f_0 \land \cdots \land f_{n-1} \land \xi, \theta \rangle`. -/
 @[simp]
 theorem apply_contract_ιMulti (f : Fin n → Dual R M) (θ : ⋀[R]^(n + 1) M) (ξ : Dual R M) :
     ξ (contract R M n (ιMulti R n f) θ) =
       pairingDual R M (n + 1) (ιMulti R (n + 1) (Fin.snoc f ξ)) θ := by
   rw [apply_contract, oneEquiv_symm_apply, wedge_ιMulti, Fin.append_right_eq_snoc]
 
-/-- **Expansion of a contraction of a decomposable vector**:
-`ι_η (v₀ ∧ ⋯ ∧ vₙ) = ∑ⱼ (-1) ^ (j + n) ⟨η, v₀ ∧ ⋯ ∧ v̂ⱼ ∧ ⋯ ∧ vₙ⟩ vⱼ`. -/
+/-- *Expansion of a contraction of a decomposable vector*:
+$`\iota_{\eta} (v_0 \land \cdots \land v_n) = \sum_j (-1)^{j + n} \langle \eta, v_0 \land \cdots \land \hat{v}_j \land \cdots \land v_n \rangle v_j`.
+-/
 theorem contract_ιMulti (η : ⋀[R]^n (Dual R M)) (v : Fin (n + 1) → M) :
     contract R M n η (ιMulti R (n + 1) v) =
       ∑ j : Fin (n + 1),
@@ -134,8 +149,8 @@ theorem contract_ιMulti (η : ⋀[R]^n (Dual R M)) (v : Fin (n + 1) → M) :
   rw [hη]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- Contracting `v₀ ∧ ⋯ ∧ vₙ` by the exterior product of a dual family with its `p`-th member
-removed recovers `vₚ`, up to the sign `(-1) ^ (p + n)`. -/
+/-- Contracting $`v_0 \land \cdots \land v_n` by the exterior product of a dual family with its
+{lean}`p`-th member removed recovers $`v_p`, up to the sign $`(-1)^{p + n}`. -/
 theorem contract_ιMulti_comp_succAbove_ιMulti {g : Fin (n + 1) → Dual R M}
     {v : Fin (n + 1) → M} (hgv : ∀ i j, g i (v j) = if i = j then 1 else 0) (p : Fin (n + 1)) :
     contract R M n (ιMulti R n (g ∘ p.succAbove)) (ιMulti R (n + 1) v) =
@@ -151,14 +166,14 @@ theorem contract_ιMulti_comp_succAbove_ιMulti {g : Fin (n + 1) → Dual R M}
       simp [hk, hgv, Fin.succAbove_ne], mul_zero, zero_smul]
   · simp
 
-/-- The contractions of `v₀ ∧ ⋯ ∧ vₙ` lie in the span of the `vᵢ`. -/
+/-- The contractions of $`v_0 \land \cdots \land v_n` lie in the span of the $`v_i`. -/
 theorem contract_ιMulti_mem_span (η : ⋀[R]^n (Dual R M)) (v : Fin (n + 1) → M) :
     contract R M n η (ιMulti R (n + 1) v) ∈ span R (Set.range v) := by
   rw [contract_ιMulti]
   exact sum_mem fun j _ ↦ smul_mem _ _ (subset_span ⟨j, rfl⟩)
 
-/-- A decomposable vector satisfies the contraction equations: `(ι_η θ) ∧ θ = 0` for
-`θ = v₀ ∧ ⋯ ∧ vₙ`. -/
+/-- A decomposable vector satisfies the contraction equations:
+$`(\iota_{\eta} \theta) \land \theta = 0` for $`\theta = v_0 \land \cdots \land v_n`. -/
 theorem ι_contract_mul_ιMulti_eq_zero (η : ⋀[R]^n (Dual R M)) (v : Fin (n + 1) → M) :
     ExteriorAlgebra.ι R (contract R M n η (ιMulti R (n + 1) v)) *
       ExteriorAlgebra.ιMulti R (n + 1) v = 0 := by
@@ -178,8 +193,8 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
 
 variable {I : Type*} [LinearOrder I] (b : Basis I R M)
 
-/-- If `θ ∧ bᵢ = 0`, then every coordinate of `θ` in the basis `b.exteriorPower n` at an index set
-not containing `i` vanishes. -/
+/-- If $`\theta \land b_i = 0`, then every coordinate of {lean}`θ` in the basis
+{lean}`b.exteriorPower n` at an index set not containing {lean}`i` vanishes. -/
 theorem basis_repr_eq_zero_of_mul_ι_eq_zero (θ : ⋀[R]^n M) {i : I}
     (hi : (θ : ExteriorAlgebra R M) * ExteriorAlgebra.ι R (b i) = 0)
     {t : Set.powersetCard I n} (hit : i ∉ t.val) : (b.exteriorPower n).repr θ t = 0 := by
@@ -197,8 +212,9 @@ theorem basis_repr_eq_zero_of_mul_ι_eq_zero (θ : ⋀[R]^n M) {i : I}
   rw [basis_repr_apply, ιMultiDual, ιMulti_family]
   simpa [hf, Fin.succAbove_last, Fin.snoc_comp_castSucc] using h.symm
 
-/-- If the dual coordinate `bⱼ^*` kills every contraction of `θ`, then every coordinate of `θ` in
-the basis `b.exteriorPower (n + 1)` at an index set containing `j` vanishes. -/
+/-- If the dual coordinate $`b_j^*` kills every contraction of {lean}`θ`, then every coordinate of
+{lean}`θ` in the basis {lean}`b.exteriorPower (n + 1)` at an index set containing {lean}`j`
+vanishes. -/
 theorem basis_repr_eq_zero_of_coord_contract_eq_zero [IsReflexive R M] (θ : ⋀[R]^(n + 1) M)
     {j : I} (hj : ∀ η : ⋀[R]^n (Dual R M), b.coord j (contract R M n η θ) = 0)
     {t : Set.powersetCard I (n + 1)} (hjt : j ∈ t.val) :
@@ -215,8 +231,8 @@ theorem basis_repr_eq_zero_of_coord_contract_eq_zero [IsReflexive R M] (θ : ⋀
   rw [basis_repr_apply, ιMultiDual, ιMulti_family]
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> simpa [hs] using h
 
-/-- An element of `⋀ⁿ⁺¹ M` with at most one nonzero coordinate in the basis `b.exteriorPower`
-is decomposable. -/
+/-- An element of $`\bigwedge^{n+1} M` with at most one nonzero coordinate in the basis
+{lean}`b.exteriorPower` is decomposable. -/
 theorem mem_range_ιMulti_of_subsingleton_support_repr (θ : ⋀[R]^(n + 1) M)
     (h : (((b.exteriorPower (n + 1)).repr θ).support :
       Set (Set.powersetCard I (n + 1))).Subsingleton) :
@@ -242,9 +258,10 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] {r : ℕ}
 
-/-- **The contraction image of a nonzero decomposable vector.** For linearly independent
-`v₀, …, vᵣ`, the contractions `ι_η (v₀ ∧ ⋯ ∧ vᵣ)`, `η ∈ ⋀ʳ V*`, form the span of the `vᵢ`. Its
-basis `vᵢ` is `exteriorPower.rangeContractBasis`. -/
+/-- *The contraction image of a nonzero decomposable vector.* For linearly independent
+$`v_0, \ldots, v_r`, the contractions $`\iota_{\eta} (v_0 \land \cdots \land v_r)`,
+$`\eta \in \bigwedge^r V^*`, form the span of the $`v_i`. Its basis $`v_i` is
+{forward}`exteriorPower.rangeContractBasis`. -/
 theorem range_contract_flip_ιMulti {v : Fin (r + 1) → V} (hv : LinearIndependent K v) :
     LinearMap.range ((contract K V r).flip (ιMulti K (r + 1) v)) = span K (Set.range v) := by
   refine le_antisymm ?_ (span_le.mpr ?_)
@@ -263,8 +280,8 @@ theorem range_contract_flip_ιMulti {v : Fin (r + 1) → V} (hv : LinearIndepend
       contract_ιMulti_comp_succAbove_ιMulti hgv, smul_smul, ← mul_pow]
     simp
 
-/-- The basis `v₀, …, vᵣ` of the contraction image of `v₀ ∧ ⋯ ∧ vᵣ` for linearly independent
-`vᵢ` (`exteriorPower.range_contract_flip_ιMulti`). -/
+/-- The basis $`v_0, \ldots, v_r` of the contraction image of $`v_0 \land \cdots \land v_r` for
+linearly independent $`v_i` ({name}`exteriorPower.range_contract_flip_ιMulti`). -/
 noncomputable def rangeContractBasis {v : Fin (r + 1) → V} (hv : LinearIndependent K v) :
     Basis (Fin (r + 1)) K (LinearMap.range ((contract K V r).flip (ιMulti K (r + 1) v))) :=
   (Basis.span hv).map (LinearEquiv.ofEq _ _ (range_contract_flip_ιMulti hv).symm)
@@ -274,9 +291,10 @@ theorem rangeContractBasis_apply {v : Fin (r + 1) → V} (hv : LinearIndependent
     (i : Fin (r + 1)) : (rangeContractBasis hv i : V) = v i := by
   simp [rangeContractBasis, Basis.span_apply]
 
-/-- **The decomposability criterion.** Over a field, an element `θ` of the `(r + 1)`-st exterior
-power of a finite-dimensional vector space is decomposable, `θ = v₀ ∧ ⋯ ∧ vᵣ`, exactly when
-`(ι_η θ) ∧ θ = 0` for every `η ∈ ⋀ʳ V*`. -/
+/-- *The decomposability criterion.* Over a field, an element {lean}`θ` of the $`(r + 1)`-st
+exterior power of a finite-dimensional vector space is decomposable,
+$`\theta = v_0 \land \cdots \land v_r`, exactly when $`(\iota_{\eta} \theta) \land \theta = 0` for
+every $`\eta \in \bigwedge^r V^*`. -/
 theorem mem_range_ιMulti_iff_forall_ι_contract_mul_eq_zero (θ : ⋀[K]^(r + 1) V) :
     θ ∈ Set.range (ιMulti K (r + 1)) ↔
       ∀ η : ⋀[K]^r (Dual K V),

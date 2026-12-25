@@ -11,74 +11,83 @@ public import Mathlib.LinearAlgebra.Prod
 public import TauCeti.LinearAlgebra.Dimension.RankNullity
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact sequences of linear maps
 
 An injective exact pair identifies the source with the kernel of the second map via
-`Function.Exact.linearEquivOfInjective`, with simp formulas for both directions. A scalar killing
-the target of an exact pair kills the cokernel of its first map (`Function.Exact.smul_mem_range`).
+{forward}`Function.Exact.linearEquivOfInjective`, with simp formulas for both directions. A scalar
+killing the target of an exact pair kills the cokernel of its first map
+({forward}`Function.Exact.smul_mem_range`).
 
 This file records elementary constructions and consequences for exact pairs of linear maps,
-including the exactness of `U' → V → B × A` built from two exact stages `U' → U → B` and
-`U → V → A` (`Function.Exact.comp_prod`, with `LinearMap.surjective_prod_of_comp_eq_zero`), the
-exactness of products with an identity factor (`Function.Exact.prodMap_id_comp_fst`,
-`Function.Exact.id_prodMap_comp_snd`), the left exactness of `Hom` over a noncommutative ring
-(`Function.Exact.lcomp_of_surjective`), its covariant counterpart
-(`Function.Exact.compRight_of_injective`), the exactness of transposition over a field
-(`Function.Exact.dualMap`), the generators and relations of an extension
-(`Function.Exact.surjective_coprod`, `TauCeti.ker_coprod_eq_map_prod_top`), the horseshoe step
-`TauCeti.exists_surjective_ker_exact`, the short exact sequence of kernels
-`TauCeti.exact_ker_comp` attached to a surjection and a further map, the exact sequence
-`G ⊓ P → G → G ⧸ (G ⊓ P)` for submodules `G` and `P`
-(`Submodule.exists_exact_codRestrict_mkQ`), the short exact sequence `0 → ker f → M → range f → 0`
-of a linear map (`LinearMap.exact_subtype_rangeRestrict`), which splits when `range f` is
-projective (`LinearMap.exists_leftInverse_subtype_ker_of_projective_range`,
-`LinearMap.projective_iff_projective_ker_of_projective_range`), the isomorphisms on
-kernels and cokernels induced by a map of two-term complexes whose cone `K₀ → C₀ × K₁ → C₁` is
-short exact (`Function.Exact.bijective_restrict_ker_of_prod_coprod`,
-`Function.Exact.bijective_mapQ_range_of_prod_coprod`), the exact sequence
-`0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0` of a composition, with
-middle maps `LinearMap.kerCompToKer`, `LinearMap.kerToCoker` and `LinearMap.cokerToCokerComp`
-(`LinearMap.exact_kerCompToKer_kerToCoker` and its neighbours), with
-`LinearMap.surjective_kerCompToKer` when `f` is onto, the dimension counts along it
-(`LinearMap.finrank_ker_comp_eq_finrank_ker_add` and its neighbours) and the compatibilities between
-the sequences of the composites of three maps (`LinearMap.kerToCoker_comp_kerCompToKer` and its
-neighbours), the exact sequence
-`0 → ker (f, g) → ker g → N → 0` of a map `(f, g) : M → N × P` onto its target
-(`LinearMap.exact_inclusion_ker_prod`, `LinearMap.surjective_comp_subtype_ker`), with the
-resulting dimension counts `LinearMap.finrank_ker_comp_of_surjective` and
-`LinearMap.finrank_ker_eq_of_surjective_prod`, the dimension
-`dim X + dim Y - dim T` of the transverse fibre product `{(ξ, η) | α ξ = β η}` of `α : X → T` and
-`β : Y → T` (`LinearMap.finrank_ker_coprod_neg_add`, and `LinearMap.finrank_ker_coprod_neg` in
-terms of given dimensions), the dimension of the homology of a complex of
-finite-dimensional vector spaces in terms of the two cokernels
-(`LinearMap.finrank_map_mkQ_ker_add_finrank`), and the vanishing of the alternating sum of
+including the exactness of $`U' \to V \to B \times A` built from two exact stages $`U' \to U \to B`
+and $`U \to V \to A` ({forward}`Function.Exact.comp_prod`, with
+{forward}`LinearMap.surjective_prod_of_comp_eq_zero`), the exactness of products with an identity
+factor ({forward}`Function.Exact.prodMap_id_comp_fst`,
+{forward}`Function.Exact.id_prodMap_comp_snd`), the left exactness of $`\operatorname{Hom}` over a
+noncommutative ring ({forward}`Function.Exact.lcomp_of_surjective`), its covariant counterpart
+({forward}`Function.Exact.compRight_of_injective`), the exactness of transposition over a field
+({forward}`Function.Exact.dualMap`), the generators and relations of an extension
+({forward}`Function.Exact.surjective_coprod`, {forward}`TauCeti.ker_coprod_eq_map_prod_top`), the
+horseshoe step {forward}`TauCeti.exists_surjective_ker_exact`, the short exact sequence of kernels
+{forward}`TauCeti.exact_ker_comp` attached to a surjection and a further map, the exact sequence
+$`G \sqcap P \to G \to G / (G \sqcap P)` for submodules $`G` and $`P`
+({forward}`Submodule.exists_exact_codRestrict_mkQ`), the short exact sequence
+$`0 \to \ker f \to M \to \operatorname{range} f \to 0` of a linear map
+({forward}`LinearMap.exact_subtype_rangeRestrict`), which splits when $`\operatorname{range} f` is
+projective ({forward}`LinearMap.exists_leftInverse_subtype_ker_of_projective_range`,
+{forward}`LinearMap.projective_iff_projective_ker_of_projective_range`), the isomorphisms on kernels
+and cokernels induced by a map of two-term complexes whose cone $`K_0 \to C_0 \times K_1 \to C_1` is
+short exact ({forward}`Function.Exact.bijective_restrict_ker_of_prod_coprod`,
+{forward}`Function.Exact.bijective_mapQ_range_of_prod_coprod`), the exact sequence
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`
+of a composition, with middle maps {forward}`LinearMap.kerCompToKer`,
+{forward}`LinearMap.kerToCoker` and {forward}`LinearMap.cokerToCokerComp`
+({forward}`LinearMap.exact_kerCompToKer_kerToCoker` and its neighbours), with
+{forward}`LinearMap.surjective_kerCompToKer` when $`f` is onto, the dimension counts along it
+({forward}`LinearMap.finrank_ker_comp_eq_finrank_ker_add` and its neighbours) and the
+compatibilities between the sequences of the composites of three maps
+({forward}`LinearMap.kerToCoker_comp_kerCompToKer` and its neighbours), the exact sequence
+$`0 \to \ker (f, g) \to \ker g \to N \to 0` of a map $`(f, g) : M \to N \times P` onto its target
+({forward}`LinearMap.exact_inclusion_ker_prod`, {forward}`LinearMap.surjective_comp_subtype_ker`),
+with the resulting dimension counts {forward}`LinearMap.finrank_ker_comp_of_surjective` and
+{forward}`LinearMap.finrank_ker_eq_of_surjective_prod`, the dimension $`\dim X + \dim Y - \dim T` of
+the transverse fibre product $`\{(\xi, \eta) \mid \alpha(\xi) = \beta(\eta)\}` of
+$`\alpha : X \to T` and $`\beta : Y \to T` ({forward}`LinearMap.finrank_ker_coprod_neg_add`, and
+{forward}`LinearMap.finrank_ker_coprod_neg` in terms of given dimensions), the dimension of the
+homology of a complex of finite-dimensional vector spaces in terms of the two cokernels
+({forward}`LinearMap.finrank_map_mkQ_ker_add_finrank`), and the vanishing of the alternating sum of
 ranks along a long exact sequence of finitely generated modules of the shape produced by a homology
 theory,
 
-```text
+```
 ⋯ ⟶ Aₙ ⟶ Bₙ ⟶ Cₙ ⟶ Aₙ₋₁ ⟶ ⋯ ⟶ A₀ ⟶ B₀ ⟶ C₀ ⟶ 0,
 ```
 
-(`TauCeti.finsum_neg_one_pow_finrank_eq_zero_of_exact`).  Mathlib's
-`Module.sum_neg_one_pow_finrank_eq_zero_of_exact` treats a finite exact sequence indexed by
-`Fin (n + 2)` with a single family of spaces; the long exact sequences of homology theories are
-instead indexed by `ℕ` with three families of spaces, which is the form taken here. The ring
-needs `StrongRankCondition` and the rank–nullity property (`HasRankNullity`), so this holds over a
-division ring and over a commutative domain such as `ℤ`, where the rank of a finitely generated
-abelian group is the rank of its free part. Its degreewise step is
-`Function.Exact.finrank_eq_finrank_range_add_finrank_range`: in an exact pair `A → B → C` with `A`
-and `C` finitely generated, the rank of `B` is the sum of the ranks of the two images.
+({forward}`TauCeti.finsum_neg_one_pow_finrank_eq_zero_of_exact`). Mathlib's
+{name (scope := "Mathlib.Algebra.Exact.Sequence")}`Module.sum_neg_one_pow_finrank_eq_zero_of_exact`
+treats a finite exact sequence indexed by {forward_lean}`Fin (n + 2)` with a single family of
+spaces; the long exact sequences of homology theories are instead indexed by $`\mathbb{N}` with
+three families of spaces, which is the form taken here. The ring needs {name}`StrongRankCondition`
+and the rank–nullity property ({name}`HasRankNullity`), so this holds over a division ring and over
+a commutative domain such as $`\mathbb{Z}`, where the rank of a finitely generated abelian group is
+the rank of its free part. Its degreewise step is
+{forward}`Function.Exact.finrank_eq_finrank_range_add_finrank_range`: in an exact pair
+$`A \to B \to C` with $`A` and $`C` finitely generated, the rank of $`B` is the sum of the ranks of
+the two images.
 
-For four consecutive maps, `LinearMap.finrank_sub_finrank_sub_finrank_of_exact` gives the
+For four consecutive maps, {forward}`LinearMap.finrank_sub_finrank_sub_finrank_of_exact` gives the
 alternating dimension difference with endpoint kernel corrections.
 
-A short exact sequence `0 → K → X → Y → 0` with `Y` projective splits as `X ≃ K × Y`
-(`Function.Exact.exists_linearEquiv_prod_of_projective`).
+A short exact sequence $`0 \to K \to X \to Y \to 0` with $`Y` projective splits as
+$`X \simeq K \times Y` ({forward}`Function.Exact.exists_linearEquiv_prod_of_projective`).
 
 For an exact augmented sequence with one family of modules over such a ring,
-`TauCeti.sum_range_neg_one_pow_finrank_eq_add_of_exact` records the finite alternating sum
+{forward}`TauCeti.sum_range_neg_one_pow_finrank_eq_add_of_exact` records the finite alternating sum
 with its final image correction. It applies even when the full resolution is unbounded.
 -/
 
@@ -103,8 +112,9 @@ theorem prodMap {R M₁ N₁ P₁ M₂ N₂ P₂ : Type*} [Semiring R]
   · rintro ⟨y, rfl⟩
     exact Prod.ext ((h₁ _).2 ⟨y.1, rfl⟩) ((h₂ _).2 ⟨y.2, rfl⟩)
 
-/-- **Composing two exact stages.** If `U' → U → B` and `U → V → A` are exact, and `h : V → B`
-extends `g' : U → B` along `f`, then `U' → V → B × A`, with the map `v ↦ (h v, g v)`, is exact. -/
+/-- *Composing two exact stages.* If $`U' \to U \to B` and $`U \to V \to A` are exact, and
+$`h : V \to B` extends $`g' : U \to B` along {lean}`f`, then $`U' \to V \to B \times A`, with the
+map $`v \mapsto (h v, g v)`, is exact. -/
 theorem comp_prod {R U' U V B A : Type*} [Semiring R] [AddCommMonoid U']
     [AddCommMonoid U] [AddCommMonoid V] [AddCommMonoid B] [AddCommMonoid A] [Module R U']
     [Module R U] [Module R V] [Module R B] [Module R A] {f' : U' →ₗ[R] U} {g' : U →ₗ[R] B}
@@ -128,7 +138,8 @@ variable {R U V W Z : Type*} [Semiring R] [AddCommMonoid U] [AddCommMonoid V] [A
   [AddCommMonoid Z] [Module R U] [Module R V] [Module R W] [Module R Z]
   {f : U →ₗ[R] V} {g : V →ₗ[R] W}
 
-/-- If `U → V → W` is exact, then so is `U × Z → V × Z → W`, with maps `f × id` and `g ∘ fst`. -/
+/-- If $`U \to V \to W` is exact, then so is $`U \times Z \to V \times Z \to W`, with maps
+$`f \times id` and {lean}`g ∘ Prod.fst`. -/
 theorem prodMap_id_comp_fst (hfg : Exact f g) :
     Exact (f.prodMap (LinearMap.id : Z →ₗ[R] Z)) (g ∘ₗ LinearMap.fst R V Z) := by
   rintro ⟨v, w⟩
@@ -137,7 +148,8 @@ theorem prodMap_id_comp_fst (hfg : Exact f g) :
   rw [hfg v]
   exact ⟨fun ⟨u, hu⟩ ↦ ⟨u, w, hu, rfl⟩, fun ⟨u, _, hu, _⟩ ↦ ⟨u, hu⟩⟩
 
-/-- If `U → V → W` is exact, then so is `Z × U → Z × V → W`, with maps `id × f` and `g ∘ snd`. -/
+/-- If $`U \to V \to W` is exact, then so is $`Z \times U \to Z \times V \to W`, with maps
+$`id \times f` and {lean}`g ∘ Prod.snd`. -/
 theorem id_prodMap_comp_snd (hfg : Exact f g) :
     Exact ((LinearMap.id : Z →ₗ[R] Z).prodMap f) (g ∘ₗ LinearMap.snd R Z V) := by
   rintro ⟨w, v⟩
@@ -153,20 +165,20 @@ section Semiring
 variable {R M N P : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] [AddCommMonoid P] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}
 
-/-- If `M --f--> N --g--> P` is exact at `N`, then so is `M --f--> N --g--> range g`, with `g`
-corestricted to its range. When `f` is injective, `0 → M → N → range g → 0` is then a short exact
-sequence. -/
+/-- If $`M --f-\to N --g-\to P` is exact at {lean}`N`, then so is {lean}`M --f--> N --g--> range g`,
+with {lean}`g` corestricted to its range. When {lean}`f` is injective,
+$`0 \to M \to N \to \operatorname{range} g \to 0` is then a short exact sequence. -/
 theorem rangeRestrict (h : Exact f g) : Exact f g.rangeRestrict := fun x ↦ by
   rw [← h x, ← Subtype.coe_inj]
   simp
 
-/-- If `M --f--> N --g--> P` is exact at `N`, then so is `range f --> N --g--> P`, with the
-inclusion of the range of `f`. -/
+/-- If $`M --f-\to N --g-\to P` is exact at {lean}`N`, then so is
+$`\operatorname{range} f \to N \xrightarrow{g} P`, with the inclusion of the range of {lean}`f`. -/
 theorem range_subtype (h : Exact f g) : Exact (LinearMap.range f).subtype g :=
   LinearMap.exact_iff.2 (by rw [Submodule.range_subtype, h.linearMap_ker_eq])
 
-/-- If `M --f--> N --g--> P` is exact at `N` and the scalar `r` kills `P`, then `r` multiplies
-`N` into the range of `f`: it kills the cokernel of `f`. -/
+/-- If $`M --f-\to N --g-\to P` is exact at {lean}`N` and the scalar {lean}`r` kills {lean}`P`, then
+{lean}`r` multiplies {lean}`N` into the range of {lean}`f`: it kills the cokernel of {lean}`f`. -/
 theorem smul_mem_range (h : Exact f g) {r : R} (hr : ∀ p : P, r • p = 0) (y : N) :
     r • y ∈ LinearMap.range f :=
   (h _).1 (by rw [map_smul, hr])
@@ -197,15 +209,17 @@ theorem linearEquivOfInjective_symm_mk (h : Exact f g) (hf : Function.Injective 
 
 end Semiring
 
-/-- **Left exactness of `Hom`** over a possibly noncommutative ring. If
-`M₁ --f--> M₂ --g--> M₃ → 0` is exact, then precomposition gives a sequence
-`(M₃ →ₗ[R] Q) → (M₂ →ₗ[R] Q) → (M₁ →ₗ[R] Q)` that is exact in the middle, for any ring `T` of
-scalars acting on the `Hom` modules through `Q`. Together with
-`LinearMap.lcomp_injective_of_surjective`, this says that `0 → Hom(M₃, Q) → Hom(M₂, Q) → Hom(M₁, Q)`
-is exact.
+/-- *Left exactness of $`\operatorname{Hom}`* over a possibly noncommutative ring. If
+$`M_1 --f-\to M_2 --g-\to M_3 \to 0` is exact, then precomposition gives a sequence
+{lean}`(M₃ →ₗ[R] Q) → (M₂ →ₗ[R] Q) → (M₁ →ₗ[R] Q)` that is exact in the middle, for any ring
+{lean}`T` of scalars acting on the $`\operatorname{Hom}` modules through {lean}`Q`. Together with
+{name}`LinearMap.lcomp_injective_of_surjective`, this says that
+$`0 \to \operatorname{Hom}(M_3, Q) \to \operatorname{Hom}(M_2, Q) \to \operatorname{Hom}(M_1, Q)` is
+exact.
 
-This is Mathlib's `LinearMap.exact_lcomp_of_exact_of_surjective`, whose statement and proof are
-followed here, without its commutativity assumption on `R`. -/
+This is Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.LeftExact")}`LinearMap.exact_lcomp_of_exact_of_surjective`,
+whose statement and proof are followed here, without its commutativity assumption on {lean}`R`. -/
 theorem lcomp_of_surjective {R T M₁ M₂ M₃ : Type*} (Q : Type*) [Ring R] [Semiring T]
     [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup M₃] [AddCommGroup Q]
     [Module R M₁] [Module R M₂] [Module R M₃] [Module R Q] [Module T Q] [SMulCommClass R T Q]
@@ -220,10 +234,12 @@ theorem lcomp_of_surjective {R T M₁ M₂ M₃ : Type*} (Q : Type*) [Ring R] [S
     simp
   · rw [← hy, LinearMap.comp_assoc, exac.linearMap_comp_eq_zero, LinearMap.comp_zero y]
 
-/-- **`Hom(P, -)` is left exact.** If `0 → M₁ → M₂ → M₃` is exact, so is
-`Hom(P, M₁) → Hom(P, M₂) → Hom(P, M₃)`, for any ring `T` of scalars acting on the `Hom` modules
-through the codomains. Together with the injectivity of postcomposition with `f`, this says that
-`0 → Hom(P, M₁) → Hom(P, M₂) → Hom(P, M₃)` is exact. -/
+/-- *$`\operatorname{Hom}(P, -)` is left exact.* If $`0 \to M_1 \to M_2 \to M_3` is exact, so is
+$`\operatorname{Hom}(P, M_1) \to \operatorname{Hom}(P, M_2) \to \operatorname{Hom}(P, M_3)`, for any
+ring {lean}`T` of scalars acting on the $`\operatorname{Hom}` modules through the codomains.
+Together with the injectivity of postcomposition with {lean}`f`, this says that
+$`0 \to \operatorname{Hom}(P, M_1) \to \operatorname{Hom}(P, M_2) \to \operatorname{Hom}(P, M_3)` is
+exact. -/
 theorem _root_.Function.Exact.compRight_of_injective {R T M₁ M₂ M₃ : Type*} (P : Type*) [Ring R]
     [Semiring T] [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup M₃] [AddCommGroup P]
     [Module R M₁] [Module R M₂] [Module R M₃] [Module R P] [Module T M₁] [Module T M₂]
@@ -245,18 +261,18 @@ theorem _root_.Function.Exact.compRight_of_injective {R T M₁ M₂ M₃ : Type*
     ext x
     simp [exac.apply_apply_eq_zero]
 
-/-- **Transposition is exact over a field.** If `V₁ --f--> V₂ --g--> V₃` is exact, so is
-`V₃* --g*--> V₂* --f*--> V₁*`: a functional on `V₂` vanishing on the range of `f`, which is the
-kernel of `g`, factors through `g`. -/
+/-- *Transposition is exact over a field.* If $`V_1 --f-\to V_2 --g-\to V_3` is exact, so is
+$`V_3^* --g\cdot-\to V_2^* --f\cdot-\to V_1^*`: a functional on {lean}`V₂` vanishing on the range of
+{lean}`f`, which is the kernel of {lean}`g`, factors through {lean}`g`. -/
 theorem dualMap {K V₁ V₂ V₃ : Type*} [Field K] [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂]
     [Module K V₂] [AddCommGroup V₃] [Module K V₃] {f : V₁ →ₗ[K] V₂} {g : V₂ →ₗ[K] V₃}
     (h : Exact f g) : Exact g.dualMap f.dualMap := by
   rw [LinearMap.exact_iff, LinearMap.ker_dualMap_eq_dualAnnihilator_range,
     LinearMap.range_dualMap_eq_dualAnnihilator_ker, h.linearMap_ker_eq]
 
-/-- Given an exact sequence `M₁ → M → M₂`, a surjection `π₁ : P₁ → M₁` and a lift `σ : P₂ → M`
-of a surjection `π₂ : P₂ → M₂`, the combined generator map `(x, y) ↦ f (π₁ x) + σ y` of `M` is
-surjective. -/
+/-- Given an exact sequence $`M_1 \to M \to M_2`, a surjection $`\pi_1 : P_1 \to M_1` and a lift
+$`\sigma : P_2 \to M` of a surjection $`\pi_2 : P_2 \to M_2`, the combined generator map
+{lean}`fun ((x, y) : P₁ × P₂) ↦ f (π₁ x) + σ y` of {lean}`M` is surjective. -/
 theorem surjective_coprod {R : Type*} [Ring R] {M₁ M M₂ : Type*} [AddCommGroup M₁] [Module R M₁]
     [AddCommGroup M] [Module R M] [AddCommGroup M₂] [Module R M₂] {P₁ P₂ : Type*}
     [AddCommGroup P₁] [Module R P₁] [AddCommGroup P₂] [Module R P₂] {f : M₁ →ₗ[R] M}
@@ -278,16 +294,17 @@ variable {R : Type*} [Ring R] {K₀ K₁ C₀ C₁ : Type*} [AddCommGroup K₀] 
   [AddCommGroup K₁] [Module R K₁] [AddCommGroup C₀] [Module R C₀] [AddCommGroup C₁] [Module R C₁]
   {α₀ : K₀ →ₗ[R] C₀} {δ : K₀ →ₗ[R] K₁} {d : C₀ →ₗ[R] C₁} {α₁ : K₁ →ₗ[R] C₁}
 
-/-- If the sequence `K₀ → C₀ × K₁ → C₁`, given by `(α₀, δ)` and by `d - α₁`, is exact, then the
-square formed by `δ`, `d`, `α₀` and `α₁` commutes: `d ∘ α₀ = α₁ ∘ δ`. -/
+/-- If the sequence $`K_0 \to C_0 \times K_1 \to C_1`, given by $`(\alpha_0, \delta)` and by
+$`d - \alpha_1`, is exact, then the square formed by {lean}`δ`, {lean}`d`, {lean}`α₀` and {lean}`α₁`
+commutes: $`d \circ \alpha_0 = \alpha_1 \circ \delta`. -/
 theorem comp_eq_comp_of_prod_coprod (h : Exact (α₀.prod δ) (d.coprod (-α₁))) :
     d ∘ₗ α₀ = α₁ ∘ₗ δ := by
   ext x
   simpa [add_neg_eq_zero] using h.apply_apply_eq_zero x
 
-/-- **A two-term complex map with exact cone is an isomorphism on kernels.** If
-`0 → K₀ → C₀ × K₁ → C₁`, given by `(α₀, δ)` and by `d - α₁`, is exact, then `α₀` restricts to a
-bijection `ker δ → ker d`. -/
+/-- *A two-term complex map with exact cone is an isomorphism on kernels.* If
+$`0 \to K_0 \to C_0 \times K_1 \to C_1`, given by $`(\alpha_0, \delta)` and by $`d - \alpha_1`, is
+exact, then {lean}`α₀` restricts to a bijection {lean}`ker δ → ker d`. -/
 theorem bijective_restrict_ker_of_prod_coprod
     (hinj : Function.Injective (α₀.prod δ)) (h : Exact (α₀.prod δ) (d.coprod (-α₁))) :
     Function.Bijective (α₀.restrict (p := ker δ) (q := ker d) fun x hx ↦ by
@@ -299,9 +316,9 @@ theorem bijective_restrict_ker_of_prod_coprod
     obtain ⟨x, hx⟩ := (h (c, 0)).1 (by simpa using hc)
     exact ⟨⟨x, mem_ker.2 (congrArg Prod.snd hx)⟩, Subtype.ext (congrArg Prod.fst hx)⟩
 
-/-- **A two-term complex map with exact cone is an isomorphism on cokernels.** If
-`K₀ → C₀ × K₁ → C₁ → 0`, given by `(α₀, δ)` and by `d - α₁`, is exact, then `α₁` induces a
-bijection `K₁ ⧸ range δ → C₁ ⧸ range d`. -/
+/-- *A two-term complex map with exact cone is an isomorphism on cokernels.* If
+$`K_0 \to C_0 \times K_1 \to C_1 \to 0`, given by $`(\alpha_0, \delta)` and by $`d - \alpha_1`, is
+exact, then {lean}`α₁` induces a bijection {lean}`K₁ ⧸ range δ → C₁ ⧸ range d`. -/
 theorem bijective_mapQ_range_of_prod_coprod
     (h : Exact (α₀.prod δ) (d.coprod (-α₁))) (hsurj : Function.Surjective (d.coprod (-α₁))) :
     Function.Bijective ((range δ).mapQ (range d) α₁ (by
@@ -321,8 +338,9 @@ theorem bijective_mapQ_range_of_prod_coprod
 
 end TwoTermComplex
 
-/-- In a short exact sequence `0 ⟶ M ⟶ N ⟶ P ⟶ 0` of vector spaces with `N` finite-dimensional,
-`dim N = dim M + dim P`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow M \longrightarrow N \longrightarrow P \longrightarrow 0` of vector spaces with
+{lean}`N` finite-dimensional, $`\dim N = \dim M + \dim P`. -/
 theorem finrank_eq_add {k M N P : Type*} [DivisionRing k] [AddCommGroup M] [Module k M]
     [AddCommGroup N] [Module k N] [AddCommGroup P] [Module k P] [FiniteDimensional k N]
     {f : M →ₗ[k] N} {g : N →ₗ[k] P} (h : Exact f g) (hf : Function.Injective f)
@@ -332,10 +350,11 @@ theorem finrank_eq_add {k M N P : Type*} [DivisionRing k] [AddCommGroup M] [Modu
     h.linearMap_ker_eq, LinearMap.finrank_range_of_inj hf, add_comm]
 
 universe v in
-/-- In an exact pair `A → B → C` of modules over a ring with `StrongRankCondition` and
-`HasRankNullity`, with `A` and `C` finitely generated, the rank of `B` is the sum of the ranks of
-the two images. Compare `LinearMap.finrank_eq_finrank_range_add_finrank_range_of_exact`, which
-assumes instead that `B` is finite-dimensional over a division ring. -/
+/-- In an exact pair $`A \to B \to C` of modules over a ring with {name}`StrongRankCondition` and
+{name}`HasRankNullity`, with {lean}`A` and {lean}`C` finitely generated, the rank of {lean}`B` is
+the sum of the ranks of the two images. Compare
+{forward}`LinearMap.finrank_eq_finrank_range_add_finrank_range_of_exact`, which assumes instead that
+{lean}`B` is finite-dimensional over a division ring. -/
 theorem finrank_eq_finrank_range_add_finrank_range {k A C : Type*} {B : Type v} [Ring k]
     [StrongRankCondition k] [HasRankNullity.{v} k] [AddCommGroup A] [Module k A] [AddCommGroup B]
     [Module k B] [AddCommGroup C] [Module k C] [Module.Finite k A] [Module.Finite k C]
@@ -351,9 +370,9 @@ variable {R K X Y : Type*} [Semiring R] [AddCommGroup K] [Module R K] [AddCommGr
   [Module R X] [AddCommGroup Y] [Module R Y] [Module.Projective R Y] {f : K →ₗ[R] X}
   {g : X →ₗ[R] Y}
 
-/-- **A short exact sequence onto a projective module splits.** If `0 → K → X → Y → 0` is exact
-and `Y` is projective, then `X ≃ K × Y` compatibly with the inclusion of `K` and the projection
-onto `Y`. -/
+/-- *A short exact sequence onto a projective module splits.* If $`0 \to K \to X \to Y \to 0` is
+exact and {lean}`Y` is projective, then $`X \simeq K \times Y` compatibly with the inclusion of
+{lean}`K` and the projection onto {lean}`Y`. -/
 theorem exists_linearEquiv_prod_of_projective (hfg : Exact f g) (hf : Function.Injective f)
     (hg : Function.Surjective g) :
     ∃ e : X ≃ₗ[R] K × Y, f = e.symm.toLinearMap ∘ₗ LinearMap.inl R K Y ∧
@@ -370,8 +389,9 @@ namespace Submodule
 
 open LinearMap
 
-/-- For submodules `G` and `P` of `M`, the map `G → G ⧸ (G ⊓ P)`, realised as `G → P.mkQ '' G`, is
-surjective, and exact after any map `f` whose range in `G` is `G ⊓ P`. -/
+/-- For submodules {lean}`G` and {lean}`P` of {lean}`M`, the map $`G \to G / (G \sqcap P)`, realised
+as {lean}`G → P.mkQ '' G`, is surjective, and exact after any map {lean}`f` whose range in {lean}`G`
+is $`G \sqcap P`. -/
 theorem exists_exact_codRestrict_mkQ {R : Type*} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
     {X : Type*} [AddCommGroup X] [Module R X] (G P : Submodule R M) {f : X →ₗ[R] G}
     (hf : ∀ g : G, g ∈ range f ↔ (g : M) ∈ P) :
@@ -388,7 +408,8 @@ end Submodule
 
 namespace TauCeti
 
-/-- If `M --f--> N --g--> P` is exact at `N` and both `M` and `P` are trivial, then so is `N`. -/
+/-- If $`M --f-\to N --g-\to P` is exact at {lean}`N` and both {lean}`M` and {lean}`P` are trivial,
+then so is {lean}`N`. -/
 theorem subsingleton_of_exact {M N P : Type*} [Zero P] {f : M → N} {g : N → P}
     (h : Function.Exact f g) [Subsingleton M] [Subsingleton P] : Subsingleton N :=
   ⟨fun x y ↦ by
@@ -406,13 +427,15 @@ variable {R : Type*} [Ring R] {M₁ M M₂ : Type*} [AddCommGroup M₁] [Module 
   {P₁ P₂ Q₂ : Type*} [AddCommGroup P₁] [Module R P₁] [AddCommGroup P₂] [Module R P₂]
   [AddCommGroup Q₂] [Module R Q₂]
 
-/-- **The relations of an extension.** Let `f : M₁ → M` be injective and `g : M → M₂` kill its
-image. Let `π₁ : P₁ → M₁` be a map, `π₂ : P₂ → M₂` a map whose kernel is the image of the
-relations `φ : Q₂ → P₂`, and `σ : P₂ → M` a lift of `π₂` through `g`. Let `X : Q₂ → P₁` express
-the lifted relations through `π₁`: `(f ∘ π₁) ∘ X = σ ∘ φ`. Then the kernel of the combined generator
-map `(x, y) ↦ f (π₁ x) + σ y` is the image of `ker π₁ × Q₂` under `(x, z) ↦ (x - X z, φ z)`. In
-matrix terms, relation matrices `ψ` of `M₁` and `φ` of `M₂` give the block upper triangular
-relation matrix `[[ψ, -X], [0, φ]]` of `M`. -/
+/-- *The relations of an extension.* Let $`f : M_1 \to M` be injective and $`g : M \to M_2` kill its
+image. Let $`\pi_1 : P_1 \to M_1` be a map, $`\pi_2 : P_2 \to M_2` a map whose kernel is the image
+of the relations $`\varphi : Q_2 \to P_2`, and $`\sigma : P_2 \to M` a lift of {lean}`π₂` through
+{lean}`g`. Let $`X : Q_2 \to P_1` express the lifted relations through {lean}`π₁`:
+$`(f \circ \pi_1) \circ X = \sigma \circ \varphi`. Then the kernel of the combined generator map
+{lean}`fun ((x, y) : P₁ × P₂) ↦ f (π₁ x) + σ y` is the image of {lean}`ker π₁ × Q₂` under
+$`(x, z) \mapsto (x - X z, \varphi z)`. In matrix terms, relation matrices $`\psi` of {lean}`M₁` and
+{lean}`φ` of {lean}`M₂` give the block upper triangular relation matrix
+$`[[\psi, -X], [0, \varphi]]` of {lean}`M`. -/
 theorem ker_coprod_eq_map_prod_top {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂}
     (hf : Function.Injective f) (hgf : g ∘ₗ f = 0) (π₁ : P₁ →ₗ[R] M₁) {π₂ : P₂ →ₗ[R] M₂}
     {φ : Q₂ →ₗ[R] P₂} (hφ : range φ = ker π₂) {σ : P₂ →ₗ[R] M} (hσ : g ∘ₗ σ = π₂)
@@ -437,12 +460,14 @@ theorem ker_coprod_eq_map_prod_top {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂}
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj (hT x' z ▸ hxy)
     rw [map_sub, map_sub, mem_ker.1 hx', hX', map_zero, zero_sub, neg_add_cancel]
 
-/-- **The horseshoe step.** Given a short exact sequence `0 → M₁ --f--> M --g--> M₂ → 0`, a
-surjection `π₁ : P₁ → M₁` and a surjection `π₂ : P₂ → M₂` from a projective module, there is a
-surjection `π : P₁ × P₂ → M` with `π ∘ inl = f ∘ π₁` and `g ∘ π = π₂ ∘ snd`, so that `π₁`, `π`
-and `π₂` form a map to the given sequence from the split sequence
-`0 → P₁ --inl--> P₁ × P₂ --snd--> P₂ → 0`. Restricting `inl` and `snd` to the kernels makes
-`ker π` an extension of `ker π₂` by `ker π₁`. -/
+/-- *The horseshoe step.* Given a short exact sequence $`0 \to M_1 --f-\to M --g-\to M_2 \to 0`, a
+surjection $`\pi_1 : P_1 \to M_1` and a surjection $`\pi_2 : P_2 \to M_2` from a projective module,
+there is a surjection $`\pi : P_1 \times P_2 \to M` with
+$`\pi \circ \operatorname{inl} = f \circ \pi_1` and $`g \circ \pi = \pi_2 \circ \operatorname{snd}`,
+so that {lean}`π₁`, $`\pi` and {lean}`π₂` form a map to the given sequence from the split sequence
+$`0 \to P_1 \xrightarrow{\operatorname{inl}} P_1 \times P_2 \xrightarrow{\operatorname{snd}} P_2 \to 0`.
+Restricting {name}`inl` and {name}`snd` to the kernels makes $`\ker \pi` an extension of
+{lean}`ker π₂` by {lean}`ker π₁`. -/
 theorem exists_surjective_ker_exact [Module.Projective R P₂] {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂}
     (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g)
     {π₁ : P₁ →ₗ[R] M₁} (hπ₁ : Function.Surjective π₁)
@@ -482,8 +507,9 @@ theorem exists_surjective_ker_exact [Module.Projective R P₂] {f : M₁ →ₗ[
     obtain ⟨x, hx⟩ := hlift (m := σ y) (by rwa [hgσ, ← mem_ker])
     exact ⟨⟨(-x, y), by simp [hπ, hx]⟩, rfl⟩
 
-/-- For a surjection `π : P → M` and a linear map `g : M → M₂`, the sequence
-`0 → ker π → ker (g ∘ π) → ker g → 0`, given by inclusion and by `π`, is exact. -/
+/-- For a surjection $`\pi : P \to M` and a linear map $`g : M \to M_2`, the sequence
+$`0 \to \ker \pi \to \ker (g \circ \pi) \to \ker g \to 0`, given by inclusion and by {lean}`π`, is
+exact. -/
 theorem exact_ker_comp {P : Type*} [AddCommGroup P] [Module R P] {π : P →ₗ[R] M}
     (hπ : Function.Surjective π) (g : M →ₗ[R] M₂) :
     Function.Injective (Submodule.inclusion (ker_le_ker_comp π g)) ∧
@@ -503,21 +529,23 @@ theorem exact_ker_comp {P : Type*} [AddCommGroup P] [Module R P] {π : P →ₗ[
 
 end ShortExact
 
-/-- If `M --f--> N --g--> P` is exact at `N`, `M` is finite and `P` is a Noetherian module, then
-`N` is finite. For a division ring this is the finite-dimensional statement.
+/-- If $`M --f-\to N --g-\to P` is exact at {lean}`N`, {lean}`M` is finite and {lean}`P` is a
+Noetherian module, then {lean}`N` is finite. For a division ring this is the finite-dimensional
+statement.
 
-This is deduced from `Module.Finite.of_exact`, which asks the second map to be surjective, by
-corestricting `g` to its range, a submodule of the Noetherian module `P`. -/
+This is deduced from {name}`Module.Finite.of_exact`, which asks the second map to be surjective, by
+corestricting {lean}`g` to its range, a submodule of the Noetherian module {lean}`P`. -/
 theorem _root_.Function.Exact.moduleFinite {R M N P : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] {f : M →ₗ[R] N}
     {g : N →ₗ[R] P} (h : Function.Exact f g) [Module.Finite R M] [IsNoetherian R P] :
     Module.Finite R N :=
   Module.Finite.of_exact h.rangeRestrict g.surjective_rangeRestrict
 
-/-- Let `A → B → C` and `A → B' → C'` be exact with `A → B` and `A → B'` injective, let
-`B → B' → W` be exact where `B' → W` is the composite of `B' → C'` with a map `C' → W`, and let
-this composite be surjective. If `B` and `W` are finite-dimensional, then the image of `B' → C'`
-has the dimension of the image of `B → C` plus that of `W`. -/
+/-- Let $`A \to B \to C` and $`A \to B' \to C'` be exact with $`A \to B` and $`A \to B'` injective,
+let $`B \to B' \to W` be exact where $`B' \to W` is the composite of $`B' \to C'` with a map
+$`C' \to W`, and let this composite be surjective. If {lean}`B` and {lean}`W` are
+finite-dimensional, then the image of $`B' \to C'` has the dimension of the image of $`B \to C` plus
+that of {lean}`W`. -/
 theorem finrank_range_eq_finrank_range_add_of_exact_comp {k : Type*} [DivisionRing k]
     {A B C B' C' W : Type*} [AddCommGroup A] [Module k A] [AddCommGroup B] [Module k B]
     [AddCommGroup C] [Module k C] [AddCommGroup B'] [Module k B'] [AddCommGroup C']
@@ -544,11 +572,11 @@ universe u
 variable {k : Type*} [Ring k] [StrongRankCondition k] [HasRankNullity.{u} k] {X : ℕ → Type u}
   {M : Type*} [∀ i, AddCommGroup (X i)] [∀ i, Module k (X i)] [AddCommGroup M] [Module k M]
 
-/-- The alternating rank sum of an exact augmented sequence through degree `n` equals
-`rank M` plus the signed rank of the image of the next differential. Only the terms through
-`n` need be finitely generated; neither the whole sequence nor its augmentation need be bounded.
-The ring `k` needs `StrongRankCondition` and `HasRankNullity`, as division rings and commutative
-domains such as `ℤ` have. -/
+/-- The alternating rank sum of an exact augmented sequence through degree {lean}`n` equals
+$`\operatorname{rank} M` plus the signed rank of the image of the next differential. Only the terms
+through {lean}`n` need be finitely generated; neither the whole sequence nor its augmentation need
+be bounded. The ring {lean}`k` needs {name}`StrongRankCondition` and {name}`HasRankNullity`, as
+division rings and commutative domains such as $`\mathbb{Z}` have. -/
 theorem sum_range_neg_one_pow_finrank_eq_add_of_exact
     (d : ∀ i, X (i + 1) →ₗ[k] X i) (π : X 0 →ₗ[k] M)
     (hπ : Function.Surjective π) (h₀ : Function.Exact (d 0) π)
@@ -585,12 +613,13 @@ variable {k : Type*} [Ring k] [StrongRankCondition k] [HasRankNullity.{u} k] {A 
   [∀ n, AddCommGroup (C n)] [∀ n, Module k (C n)]
   {f : ∀ n, A n →ₗ[k] B n} {g : ∀ n, B n →ₗ[k] C n} {δ : ∀ n, C (n + 1) →ₗ[k] A n}
 
-/-- The terms of a long exact sequence `⋯ ⟶ Aₙ ⟶ Bₙ ⟶ Cₙ ⟶ Aₙ₋₁ ⟶ ⋯ ⟶ C₀ ⟶ 0` of modules
-satisfy the truncated Euler relation: the alternating sum through degree `n` of
-`rank Aᵢ - rank Bᵢ + rank Cᵢ` is, up to the sign `(-1)ⁿ`, the rank of the image of the
-connecting map `Cₙ₊₁ ⟶ Aₙ` that the truncation cuts off. Only the terms `Aᵢ` and `Cᵢ` through
-degree `n` need be finitely generated, and `k` needs `StrongRankCondition` and
-`HasRankNullity`. -/
+/-- The terms of a long exact sequence
+$`\cdots \longrightarrow A_n \longrightarrow B_n \longrightarrow C_n \longrightarrow A_{n-1} \longrightarrow \cdots \longrightarrow C_0 \longrightarrow 0`
+of modules satisfy the truncated Euler relation: the alternating sum through degree {lean}`n` of
+$`\operatorname{rank} A_i - \operatorname{rank} B_i + \operatorname{rank} C_i` is, up to the sign
+$`(-1)^n`, the rank of the image of the connecting map $`C_{n+1} \longrightarrow A_n` that the
+truncation cuts off. Only the terms $`A_i` and $`C_i` through degree {lean}`n` need be finitely
+generated, and {lean}`k` needs {name}`StrongRankCondition` and {name}`HasRankNullity`. -/
 theorem sum_range_neg_one_pow_finrank_eq_of_exact (hfg : ∀ n, Function.Exact (f n) (g n))
     (hgδ : ∀ n, Function.Exact (g (n + 1)) (δ n)) (hδf : ∀ n, Function.Exact (δ n) (f n))
     (hg : Function.Surjective (g 0)) (n : ℕ) (hA : ∀ i ≤ n, Module.Finite k (A i))
@@ -627,10 +656,12 @@ theorem sum_range_neg_one_pow_finrank_eq_of_exact (hfg : ∀ n, Function.Exact (
     push_cast
     ring
 
-/-- **The Euler characteristic of a long exact sequence vanishes.**  For a long exact sequence
-`⋯ ⟶ Aₙ ⟶ Bₙ ⟶ Cₙ ⟶ Aₙ₋₁ ⟶ ⋯ ⟶ C₀ ⟶ 0` of finitely generated modules over a ring with the
-rank–nullity property, in which only finitely many `Aₙ` have nonzero rank, the alternating sum of
-`rank Aₙ - rank Bₙ + rank Cₙ` vanishes; its summands vanish in all large degrees. -/
+/-- *The Euler characteristic of a long exact sequence vanishes.* For a long exact sequence
+$`\cdots \longrightarrow A_n \longrightarrow B_n \longrightarrow C_n \longrightarrow A_{n-1} \longrightarrow \cdots \longrightarrow C_0 \longrightarrow 0`
+of finitely generated modules over a ring with the rank–nullity property, in which only finitely
+many $`A_n` have nonzero rank, the alternating sum of
+$`\operatorname{rank} A_n - \operatorname{rank} B_n + \operatorname{rank} C_n` vanishes; its
+summands vanish in all large degrees. -/
 theorem finsum_neg_one_pow_finrank_eq_zero_of_exact [∀ n, Module.Finite k (A n)]
     [∀ n, Module.Finite k (C n)] (hfg : ∀ n, Function.Exact (f n) (g n))
     (hgδ : ∀ n, Function.Exact (g (n + 1)) (δ n)) (hδf : ∀ n, Function.Exact (δ n) (f n))
@@ -660,8 +691,9 @@ end TauCeti
 
 namespace LinearMap
 
-/-- If `g ∘ f = 0` for `f : U → V` and `g : V → A` with `g` onto, and `h : V → B` restricts along
-`f` to a surjection `h ∘ f : U → B`, then `v ↦ (h v, g v)` maps `V` onto `B × A`. -/
+/-- If $`g \circ f = 0` for $`f : U \to V` and $`g : V \to A` with {lean}`g` onto, and
+$`h : V \to B` restricts along {lean}`f` to a surjection $`h \circ f : U \to B`, then
+$`v \mapsto (h v, g v)` maps {lean}`V` onto $`B \times A`. -/
 theorem surjective_prod_of_comp_eq_zero {R U V B A : Type*} [Semiring R]
     [AddCommMonoid U] [AddCommMonoid V] [AddCommGroup B] [AddCommMonoid A] [Module R U]
     [Module R V] [Module R B] [Module R A] {f : U →ₗ[R] V} {g : V →ₗ[R] A} {h : V →ₗ[R] B}
@@ -679,14 +711,16 @@ section Ring
 variable {R : Type*} [Ring R] {M N P : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
-/-- A linear map `f : M → N` gives the short exact sequence `0 → ker f → M → range f → 0`, by
-the inclusion of the kernel and the corestriction `f.rangeRestrict`. -/
+/-- A linear map $`f : M \to N` gives the short exact sequence
+$`0 \to \ker f \to M \to \operatorname{range} f \to 0`, by the inclusion of the kernel and the
+corestriction {lean}`f.rangeRestrict`. -/
 theorem exact_subtype_rangeRestrict (f : M →ₗ[R] N) :
     Function.Exact (ker f).subtype f.rangeRestrict := by
   rw [exact_iff, ker_rangeRestrict, Submodule.range_subtype]
 
-/-- If the range of a linear map `f : M → N` is projective, then the inclusion of `ker f` into `M`
-has a left inverse: the short exact sequence `0 → ker f → M → range f → 0` splits. -/
+/-- If the range of a linear map $`f : M \to N` is projective, then the inclusion of {lean}`ker f`
+into {lean}`M` has a left inverse: the short exact sequence
+$`0 \to \ker f \to M \to \operatorname{range} f \to 0` splits. -/
 theorem exists_leftInverse_subtype_ker_of_projective_range (f : M →ₗ[R] N)
     [Module.Projective R (range f)] : ∃ r : M →ₗ[R] ker f, r ∘ₗ (ker f).subtype = .id := by
   obtain ⟨s, hs⟩ := Module.projective_lifting_property f.rangeRestrict .id
@@ -694,18 +728,18 @@ theorem exists_leftInverse_subtype_ker_of_projective_range (f : M →ₗ[R] N)
   exact (((exact_subtype_rangeRestrict f).split_tfae (ker f).injective_subtype
     f.surjective_rangeRestrict).out 1 2 rfl rfl).mp ⟨s, hs⟩
 
-/-- If the range of a linear map `f : M → N` is projective, then `M` is projective exactly when
-`ker f` is: the short exact sequence `0 → ker f → M → range f → 0` splits, so
-`M ≃ ker f × range f`. -/
+/-- If the range of a linear map $`f : M \to N` is projective, then {lean}`M` is projective exactly
+when {lean}`ker f` is: the short exact sequence
+$`0 \to \ker f \to M \to \operatorname{range} f \to 0` splits, so {lean}`M ≃ ker f × range f`. -/
 theorem projective_iff_projective_ker_of_projective_range (f : M →ₗ[R] N)
     [Module.Projective R (range f)] : Module.Projective R M ↔ Module.Projective R (ker f) := by
   obtain ⟨r, hr⟩ := exists_leftInverse_subtype_ker_of_projective_range f
   exact ⟨fun _ ↦ .of_split _ r hr, fun _ ↦ .of_equiv ((exact_subtype_rangeRestrict f)
     |>.splitInjectiveEquiv f.surjective_rangeRestrict ⟨r, hr⟩).val.symm⟩
 
-/-- For linear maps `f : M → N` and `g : M → P`, the kernel of `g` contains that of `(f, g)` with
-quotient the range of `f` on it: the inclusion `ker (f, g) → ker g` followed by the restriction of
-`f` is exact. -/
+/-- For linear maps $`f : M \to N` and $`g : M \to P`, the kernel of {lean}`g` contains that of
+$`(f, g)` with quotient the range of {lean}`f` on it: the inclusion $`\ker (f, g) \to \ker g`
+followed by the restriction of {lean}`f` is exact. -/
 theorem exact_inclusion_ker_prod (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
     Function.Exact (Submodule.inclusion ((ker_prod f g).trans_le inf_le_right))
       (f ∘ₗ (ker g).subtype) := by
@@ -717,7 +751,8 @@ theorem exact_inclusion_ker_prod (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
     rw [← h]
     exact (Prod.mk_eq_zero.1 (mem_ker.1 hy)).1
 
-/-- If `(f, g) : M → N × P` is onto, then so is the restriction of `f` to the kernel of `g`. -/
+/-- If $`(f, g) : M \to N \times P` is onto, then so is the restriction of {lean}`f` to the kernel
+of {lean}`g`. -/
 theorem surjective_comp_subtype_ker {f : M →ₗ[R] N} {g : M →ₗ[R] P}
     (h : Function.Surjective (f.prod g)) : Function.Surjective (f ∘ₗ (ker g).subtype) := by
   intro y
@@ -728,27 +763,31 @@ section KerCokerComp
 
 variable (f : M →ₗ[R] N) (g : N →ₗ[R] P)
 
-/-- The map `ker (g ∘ f) → ker g` given by `f`. It is the second map of the exact sequence
-`0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0`
-of a composition, whose first map is the inclusion `Submodule.inclusion (ker_le_ker_comp f g)`. -/
+/-- The map $`\ker (g \circ f) \to \ker g` given by {lean}`f`. It is the second map of the exact
+sequence
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`
+of a composition, whose first map is the inclusion
+{lean}`Submodule.inclusion (ker_le_ker_comp f g)`. -/
 def kerCompToKer : ker (g ∘ₗ f) →ₗ[R] ker g :=
   f.restrict fun _ hx ↦ by simpa using hx
 
 @[simp]
 theorem coe_kerCompToKer_apply (x : ker (g ∘ₗ f)) : (f.kerCompToKer g x : N) = f x := (rfl)
 
-/-- The map `ker g → N ⧸ range f` sending `y` to its class modulo the range of `f`. It is the
-connecting map of the exact sequence
-`0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0` of a composition. -/
+/-- The map {lean}`ker g → N ⧸ range f` sending $`y` to its class modulo the range of {lean}`f`. It
+is the connecting map of the exact sequence
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`
+of a composition. -/
 def kerToCoker : ker g →ₗ[R] N ⧸ range f :=
   (range f).mkQ ∘ₗ (ker g).subtype
 
 @[simp]
 theorem kerToCoker_apply (y : ker g) : f.kerToCoker g y = Submodule.Quotient.mk (y : N) := (rfl)
 
-/-- The map `N ⧸ range f → P ⧸ range (g ∘ f)` induced by `g`. It is the fourth map of the exact
-sequence `0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0` of a
-composition, whose last map is `Submodule.factor (range_comp_le_range f g)`. -/
+/-- The map {lean}`N ⧸ range f → P ⧸ range (g ∘ₗ f)` induced by {lean}`g`. It is the fourth map of
+the exact sequence
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`
+of a composition, whose last map is {lean}`Submodule.factor (range_comp_le_range f g)`. -/
 def cokerToCokerComp : N ⧸ range f →ₗ[R] P ⧸ range (g ∘ₗ f) :=
   (range f).mapQ _ g (by rw [← Submodule.map_le_iff_le_comap, ← range_comp])
 
@@ -756,21 +795,21 @@ def cokerToCokerComp : N ⧸ range f →ₗ[R] P ⧸ range (g ∘ₗ f) :=
 theorem cokerToCokerComp_mk (y : N) :
     f.cokerToCokerComp g (Submodule.Quotient.mk y) = Submodule.Quotient.mk (g y) := (rfl)
 
-/-- The kernel–cokernel sequence of a composition is exact at `ker (g ∘ f)`. -/
+/-- The kernel–cokernel sequence of a composition is exact at $`\ker (g \circ f)`. -/
 theorem exact_inclusion_kerCompToKer :
     Function.Exact (Submodule.inclusion (ker_le_ker_comp f g)) (f.kerCompToKer g) := by
   rw [exact_iff]
   simp [kerCompToKer, ker_restrict, Submodule.range_inclusion]
 
-/-- If `f` is onto, the map `ker (g ∘ f) → ker g` given by `f` is onto: the kernel–cokernel
-sequence of the composition stops at `ker g`. -/
+/-- If {lean}`f` is onto, the map $`\ker (g \circ f) \to \ker g` given by {lean}`f` is onto: the
+kernel–cokernel sequence of the composition stops at {lean}`ker g`. -/
 theorem surjective_kerCompToKer (hf : Function.Surjective f) :
     Function.Surjective (f.kerCompToKer g) := by
   rintro ⟨y, hy⟩
   obtain ⟨x, rfl⟩ := hf y
   exact ⟨⟨x, hy⟩, Subtype.ext (coe_kerCompToKer_apply f g _)⟩
 
-/-- The kernel–cokernel sequence of a composition is exact at `ker g`. -/
+/-- The kernel–cokernel sequence of a composition is exact at {lean}`ker g`. -/
 theorem exact_kerCompToKer_kerToCoker :
     Function.Exact (f.kerCompToKer g) (f.kerToCoker g) := by
   rintro ⟨y, hy⟩
@@ -781,13 +820,14 @@ theorem exact_kerCompToKer_kerToCoker :
   · rintro ⟨x, hx⟩
     exact ⟨x, congrArg Subtype.val hx⟩
 
-/-- The kernel–cokernel sequence of a composition is exact at `N ⧸ range f`. -/
+/-- The kernel–cokernel sequence of a composition is exact at {lean}`N ⧸ range f`. -/
 theorem exact_kerToCoker_cokerToCokerComp :
     Function.Exact (f.kerToCoker g) (f.cokerToCokerComp g) := by
   rw [exact_iff]
   simp [kerToCoker, cokerToCokerComp, range_comp, Submodule.ker_mapQ, Submodule.comap_map_eq]
 
-/-- An injection `g` induces an injection `coker f → coker (g ∘ f)`. -/
+/-- An injection {lean}`g` induces an injection
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)`. -/
 theorem cokerToCokerComp_injective (hg : Function.Injective g) :
     Function.Injective (f.cokerToCokerComp g) := by
   rw [← ker_eq_bot, (f.exact_kerToCoker_cokerToCokerComp g).linearMap_ker_eq]
@@ -796,56 +836,66 @@ theorem cokerToCokerComp_injective (hg : Function.Injective g) :
   have hx : (x : N) = 0 := hg (by simp)
   simp [hx]
 
-/-- The kernel–cokernel sequence of a composition is exact at `P ⧸ range (g ∘ f)`: the cokernels
-form an exact sequence `N ⧸ range f → P ⧸ range (g ∘ f) → P ⧸ range g`. -/
+/-- The kernel–cokernel sequence of a composition is exact at {lean}`P ⧸ range (g ∘ₗ f)`: the
+cokernels form an exact sequence
+$`N / \operatorname{range} f \to P / \operatorname{range}(g \circ f) \to P / \operatorname{range} g`.
+-/
 theorem exact_cokerToCokerComp_factor :
     Function.Exact (f.cokerToCokerComp g) (Submodule.factor (range_comp_le_range f g)) := by
   rw [exact_iff]
   simp [cokerToCokerComp, Submodule.factor, Submodule.ker_mapQ, Submodule.range_mapQ]
 
-/-! The kernel–cokernel sequences of the composites `g ∘ f`, `h ∘ (g ∘ f)`, `(h ∘ g) ∘ f` and
-`h ∘ g` of three maps are related by the following compatibilities. -/
+/-! The kernel–cokernel sequences of the composites $`g \circ f`, $`h \circ (g \circ f)`,
+$`(h \circ g) \circ f` and $`h \circ g` of three maps are related by the following compatibilities.
+-/
 
 variable {Q : Type*} [AddCommGroup Q] [Module R Q] (h : P →ₗ[R] Q)
 
-/-- The map `ker (g ∘ f) → ker g → ker (h ∘ g)` factors through `ker (h ∘ g ∘ f)`. -/
+/-- The map $`\ker (g \circ f) \to \ker g \to \ker (h \circ g)` factors through
+$`\ker (h \circ g \circ f)`. -/
 theorem kerCompToKer_comp_inclusion :
     f.kerCompToKer (h ∘ₗ g) ∘ₗ Submodule.inclusion (ker_le_ker_comp (g ∘ₗ f) h) =
       Submodule.inclusion (ker_le_ker_comp g h) ∘ₗ f.kerCompToKer g :=
   LinearMap.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- The connecting map `ker (h ∘ g) → coker f` restricts to the connecting map
-`ker g → coker f`. -/
+/-- The connecting map $`\ker(h \circ g) \to \operatorname{coker}(f)` restricts to the connecting
+map $`\ker g \to \operatorname{coker}(f)`. -/
 theorem kerToCoker_comp_inclusion :
     f.kerToCoker (h ∘ₗ g) ∘ₗ Submodule.inclusion (ker_le_ker_comp g h) = f.kerToCoker g :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- The maps `coker f → coker (g ∘ f) → coker (h ∘ g ∘ f)` compose to the map
-`coker f → coker (h ∘ g ∘ f)`. -/
+/-- The maps
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(h \circ g \circ f)`
+compose to the map $`\operatorname{coker}(f) \to \operatorname{coker}(h \circ g \circ f)`. -/
 theorem cokerToCokerComp_comp_cokerToCokerComp :
     (g ∘ₗ f).cokerToCokerComp h ∘ₗ f.cokerToCokerComp g = f.cokerToCokerComp (h ∘ₗ g) :=
   (Submodule.mapQ_comp _ _ _ _ _ _ _).symm
 
-/-- The maps `ker (h ∘ g ∘ f) → ker (h ∘ g) → ker h` compose to the map
-`ker (h ∘ g ∘ f) → ker h`. -/
+/-- The maps $`\ker (h \circ g \circ f) \to \ker (h \circ g) \to \ker h` compose to the map
+$`\ker (h \circ g \circ f) \to \ker h`. -/
 theorem kerCompToKer_comp_kerCompToKer :
     g.kerCompToKer h ∘ₗ f.kerCompToKer (h ∘ₗ g) = (g ∘ₗ f).kerCompToKer h :=
   LinearMap.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- The connecting map `ker h → coker (g ∘ f)` on the image of `ker (h ∘ g)` is the connecting
-map `ker (h ∘ g) → coker f` followed by `coker f → coker (g ∘ f)`. -/
+/-- The connecting map $`\ker h \to \operatorname{coker}(g \circ f)` on the image of
+$`\ker (h \circ g)` is the connecting map $`\ker(h \circ g) \to \operatorname{coker}(f)` followed by
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)`. -/
 theorem kerToCoker_comp_kerCompToKer :
     (g ∘ₗ f).kerToCoker h ∘ₗ g.kerCompToKer h = f.cokerToCokerComp g ∘ₗ f.kerToCoker (h ∘ₗ g) :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- The connecting map `ker h → coker (g ∘ f)` followed by `coker (g ∘ f) → coker g` is the
-connecting map `ker h → coker g`. -/
+/-- The connecting map $`\ker h \to \operatorname{coker}(g \circ f)` followed by
+$`\operatorname{coker}(g \circ f) \to \operatorname{coker}(g)` is the connecting map
+$`\ker h \to \operatorname{coker}(g)`. -/
 theorem factor_comp_kerToCoker :
     Submodule.factor (range_comp_le_range f g) ∘ₗ (g ∘ₗ f).kerToCoker h = g.kerToCoker h :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- The maps `coker (g ∘ f) → coker (h ∘ g ∘ f) → coker (h ∘ g)` agree with
-`coker (g ∘ f) → coker g → coker (h ∘ g)`. -/
+/-- The maps
+$`\operatorname{coker}(g \circ f) \to \operatorname{coker}(h \circ g \circ f) \to \operatorname{coker}(h \circ g)`
+agree with
+$`\operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to \operatorname{coker}(h \circ g)`.
+-/
 theorem factor_comp_cokerToCokerComp :
     Submodule.factor (range_comp_le_range f (h ∘ₗ g)) ∘ₗ (g ∘ₗ f).cokerToCokerComp h =
       g.cokerToCokerComp h ∘ₗ Submodule.factor (range_comp_le_range f g) :=
@@ -859,8 +909,9 @@ section DivisionRing
 
 open Module
 
-/-- For transverse `α : X → T` and `β : Y → T`, that is, when `(ξ, η) ↦ α ξ - β η` is surjective,
-the fibre product `{(ξ, η) | α ξ = β η}` has dimension `dim X + dim Y - dim T`. -/
+/-- For transverse $`\alpha : X \to T` and $`\beta : Y \to T`, that is, when
+$`(\xi, \eta) \mapsto \alpha \xi - \beta \eta` is surjective, the fibre product
+{lean}`{(ξ, η) | α ξ = β η}` has dimension $`\dim X + \dim Y - \dim T`. -/
 theorem finrank_ker_coprod_neg_add {k X Y T : Type*} [DivisionRing k]
     [AddCommGroup X] [Module k X] [AddCommGroup Y] [Module k Y] [AddCommGroup T] [Module k T]
     [FiniteDimensional k X] [FiniteDimensional k Y] {α : X →ₗ[k] T} {β : Y →ₗ[k] T}
@@ -870,9 +921,9 @@ theorem finrank_ker_coprod_neg_add {k X Y T : Type*} [DivisionRing k]
   rw [finrank_prod] at h'
   exact h'.symm
 
-/-- `LinearMap.finrank_ker_coprod_neg_add` in terms of given dimensions: for transverse
-`α : X → T` and `β : Y → T` with `dim X = x`, `dim Y = y`, `dim T = t` and `q + t = x + y`, the
-fibre product `{(ξ, η) | α ξ = β η}` has dimension `q`. -/
+/-- {name}`LinearMap.finrank_ker_coprod_neg_add` in terms of given dimensions: for transverse
+$`\alpha : X \to T` and $`\beta : Y \to T` with $`\dim X = x`, $`\dim Y = y`, $`\dim T = t` and
+$`q + t = x + y`, the fibre product {lean}`{(ξ, η) | α ξ = β η}` has dimension {lean}`q`. -/
 theorem finrank_ker_coprod_neg {k X Y T : Type*} [DivisionRing k]
     [AddCommGroup X] [Module k X] [AddCommGroup Y] [Module k Y] [AddCommGroup T] [Module k T]
     [FiniteDimensional k X] [FiniteDimensional k Y] {α : X →ₗ[k] T} {β : Y →ₗ[k] T}
@@ -882,8 +933,9 @@ theorem finrank_ker_coprod_neg {k X Y T : Type*} [DivisionRing k]
   have := finrank_ker_coprod_neg_add h
   omega
 
-/-- If `f : M → N` is onto, the kernel of `g ∘ f` has dimension `dim ker f + dim ker g`, by the
-short exact sequence `0 → ker f → ker (g ∘ f) → ker g → 0`. -/
+/-- If $`f : M \to N` is onto, the kernel of $`g \circ f` has dimension
+$`\dim \ker f + \dim \ker g`, by the short exact sequence
+$`0 \to \ker f \to \ker (g \circ f) \to \ker g \to 0`. -/
 theorem finrank_ker_comp_of_surjective {k M N P : Type*} [DivisionRing k] [AddCommGroup M]
     [Module k M] [AddCommGroup N] [Module k N] [AddCommGroup P] [Module k P]
     [FiniteDimensional k M] {f : M →ₗ[k] N} (g : N →ₗ[k] P) (hf : Function.Surjective f) :
@@ -891,8 +943,9 @@ theorem finrank_ker_comp_of_surjective {k M N P : Type*} [DivisionRing k] [AddCo
   (exact_inclusion_kerCompToKer f g).finrank_eq_add (Submodule.inclusion_injective _)
     (surjective_kerCompToKer f g hf)
 
-/-- If `(f, g) : M → N × P` is onto, the kernel of `g` has dimension `dim ker (f, g) + dim N`, by
-the short exact sequence `0 → ker (f, g) → ker g → N → 0`. -/
+/-- If $`(f, g) : M \to N \times P` is onto, the kernel of {lean}`g` has dimension
+$`\dim \ker (f, g) + \dim N`, by the short exact sequence
+$`0 \to \ker (f, g) \to \ker g \to N \to 0`. -/
 theorem finrank_ker_eq_of_surjective_prod {k M N P : Type*} [DivisionRing k] [AddCommGroup M]
     [Module k M] [AddCommGroup N] [Module k N] [AddCommGroup P] [Module k P]
     [FiniteDimensional k M] {f : M →ₗ[k] N} {g : M →ₗ[k] P}
@@ -936,9 +989,10 @@ theorem finrank_sub_finrank_sub_finrank_of_exact
 
 end ExactChain
 
-/-- For a complex `V₁ --f--> V₂ --g--> V₃` of finite-dimensional vector spaces, the dimension of
-its homology at `V₂`, plus `dim V₃`, is `dim coker f + dim coker g`. The homology is written as
-the image of the cycles `ker g` in the cokernel `V₂ ⧸ range f`. -/
+/-- For a complex $`V_1 --f-\to V_2 --g-\to V_3` of finite-dimensional vector spaces, the dimension
+of its homology at {lean}`V₂`, plus $`\dim V_3`, is
+$`\dim \operatorname{coker} f + \dim \operatorname{coker} g`. The homology is written as the image
+of the cycles {lean}`ker g` in the cokernel {lean}`V₂ ⧸ range f`. -/
 theorem finrank_map_mkQ_ker_add_finrank {k V₁ V₂ V₃ : Type*} [DivisionRing k]
     [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂] [Module k V₂]
     [AddCommGroup V₃] [Module k V₃] [FiniteDimensional k V₂] [FiniteDimensional k V₃]
@@ -956,34 +1010,37 @@ theorem finrank_map_mkQ_ker_add_finrank {k V₁ V₂ V₃ : Type*} [DivisionRing
 section KerCokerComp
 
 /-! Dimension counts along the exact sequence
-`0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0` of a composition. Each
-needs only the space it computes to be finite-dimensional. -/
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`
+of a composition. Each needs only the space it computes to be finite-dimensional. -/
 
 variable {k M N P : Type*} [DivisionRing k] [AddCommGroup M] [Module k M] [AddCommGroup N]
   [Module k N] [AddCommGroup P] [Module k P] (f : M →ₗ[k] N) (g : N →ₗ[k] P)
 
-/-- The kernel of `g ∘ f` has dimension `dim ker f` plus the rank of `ker (g ∘ f) → ker g`. -/
+/-- The kernel of $`g \circ f` has dimension $`\dim \ker f` plus the rank of
+$`\ker (g \circ f) \to \ker g`. -/
 theorem finrank_ker_comp_eq_finrank_ker_add [FiniteDimensional k (ker (g ∘ₗ f))] :
     finrank k (ker (g ∘ₗ f)) = finrank k (ker f) + finrank k (range (f.kerCompToKer g)) := by
   rw [finrank_eq_finrank_range_add_finrank_range_of_exact _ _ (f.exact_inclusion_kerCompToKer g),
     finrank_range_of_inj (Submodule.inclusion_injective (ker_le_ker_comp f g))]
 
-/-- The kernel of `g` has dimension the rank of `ker (g ∘ f) → ker g` plus that of the connecting
-map `ker g → coker f`. -/
+/-- The kernel of {lean}`g` has dimension the rank of $`\ker (g \circ f) \to \ker g` plus that of
+the connecting map $`\ker g \to \operatorname{coker}(f)`. -/
 theorem finrank_ker_eq_finrank_range_kerCompToKer_add [FiniteDimensional k (ker g)] :
     finrank k (ker g) = finrank k (range (f.kerCompToKer g)) + finrank k (range (f.kerToCoker g)) :=
   finrank_eq_finrank_range_add_finrank_range_of_exact _ _ (f.exact_kerCompToKer_kerToCoker g)
 
-/-- The cokernel of `f` has dimension the rank of the connecting map `ker g → coker f` plus that
-of `coker f → coker (g ∘ f)`. -/
+/-- The cokernel of {lean}`f` has dimension the rank of the connecting map
+$`\ker g \to \operatorname{coker}(f)` plus that of
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)`. -/
 theorem finrank_quotient_range_eq_finrank_range_kerToCoker_add
     [FiniteDimensional k (N ⧸ range f)] :
     finrank k (N ⧸ range f) =
       finrank k (range (f.kerToCoker g)) + finrank k (range (f.cokerToCokerComp g)) :=
   finrank_eq_finrank_range_add_finrank_range_of_exact _ _ (f.exact_kerToCoker_cokerToCokerComp g)
 
-/-- The cokernel of `g ∘ f` has dimension the rank of `coker f → coker (g ∘ f)` plus
-`dim coker g`. -/
+/-- The cokernel of $`g \circ f` has dimension the rank of
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)` plus $`\dim \operatorname{coker} g`.
+-/
 theorem finrank_quotient_range_comp_eq_finrank_range_cokerToCokerComp_add
     [FiniteDimensional k (P ⧸ range (g ∘ₗ f))] :
     finrank k (P ⧸ range (g ∘ₗ f)) =
@@ -991,8 +1048,9 @@ theorem finrank_quotient_range_comp_eq_finrank_range_cokerToCokerComp_add
   rw [finrank_eq_finrank_range_add_finrank_range_of_exact _ _ (f.exact_cokerToCokerComp_factor g),
     range_eq_top.2 (Submodule.factor_surjective _), finrank_top]
 
-/-- For a further map `h`, the connecting map `ker (h ∘ g) → coker f` has rank that of
-`ker g → coker f` plus that of its composite with `coker f → coker (g ∘ f)`. -/
+/-- For a further map {lean}`h`, the connecting map $`\ker(h \circ g) \to \operatorname{coker}(f)`
+has rank that of $`\ker g \to \operatorname{coker}(f)` plus that of its composite with
+$`\operatorname{coker}(f) \to \operatorname{coker}(g \circ f)`. -/
 theorem finrank_range_kerToCoker_comp_eq_add {Q : Type*} [AddCommGroup Q] [Module k Q]
     (h : P →ₗ[k] Q) [FiniteDimensional k (N ⧸ range f)] :
     finrank k (range (f.kerToCoker (h ∘ₗ g))) = finrank k (range (f.kerToCoker g)) +

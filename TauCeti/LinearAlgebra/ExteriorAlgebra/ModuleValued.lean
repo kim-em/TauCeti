@@ -9,26 +9,29 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Semilinear.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior forms with values in a module
 
-For modules `M` and `N` over a commutative ring `R`, the tensor product `N ⊗ ⋀M` holds the exterior
-forms with values in `N`, written with the coefficient on the left, `n ⊗ ξ`. The forms of degree
-one are the image of `N ⊗ M` under `ι`, and forms act on them by right multiplication on the
-second factor.
+For modules $`M` and $`N` over a commutative ring $`R`, the tensor product $`N \otimes \bigwedge M`
+holds the exterior forms with values in $`N`, written with the coefficient on the left,
+$`n \otimes \xi`. The forms of degree one are the image of $`N \otimes M` under $`\iota`, and forms
+act on them by right multiplication on the second factor.
 
 ## Main results
 
-* `TauCeti.ExteriorAlgebra.involute_lTensor_ι_lTensor`: the grade involution is `-1` on forms of
-  degree one.
-* `TauCeti.ExteriorAlgebra.mulRight_lTensor_ι_lTensor_mem_range`: a form of degree one times a form
-  of degree `n` has degree `n + 1`, and keeps its coefficients in a submodule containing those of
-  the first factor.
-* `ExteriorAlgebra.map_semilinearMapLinear_mulRight_lTensor_ι_lTensor`: a semilinear map of
-  coefficients together with the induced map `ExteriorAlgebra.semilinearMap` of forms respects
+* {forward}`TauCeti.ExteriorAlgebra.involute_lTensor_ι_lTensor`: the grade involution is $`-1` on
+  forms of degree one.
+* {forward}`TauCeti.ExteriorAlgebra.mulRight_lTensor_ι_lTensor_mem_range`: a form of degree one
+  times a form of degree $`n` has degree $`n + 1`, and keeps its coefficients in a submodule
+  containing those of the first factor.
+* {forward}`ExteriorAlgebra.map_semilinearMapLinear_mulRight_lTensor_ι_lTensor`: a semilinear map of
+  coefficients together with the induced map {name}`ExteriorAlgebra.semilinearMap` of forms respects
   this product.
-* `ExteriorAlgebra.map_semilinearMapLinear_mem_range`: the same map preserves the exterior
+* {forward}`ExteriorAlgebra.map_semilinearMapLinear_mem_range`: the same map preserves the exterior
   degree, and carries coefficients in one submodule to coefficients in another submodule
   containing their images.
 -/
@@ -41,7 +44,7 @@ namespace TauCeti.ExteriorAlgebra
 
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The grade involution is `-1` on `N`-valued forms of degree one. -/
+/-- The grade involution is $`-1` on {lean}`N`-valued forms of degree one. -/
 theorem involute_lTensor_ι_lTensor (z : N ⊗[R] M) :
     (involute (Q := (0 : QuadraticForm R M))).toLinearMap.lTensor N
         ((ExteriorAlgebra.ι R).lTensor N z) = -(ExteriorAlgebra.ι R).lTensor N z := by
@@ -49,8 +52,9 @@ theorem involute_lTensor_ι_lTensor (z : N ⊗[R] M) :
   | tmul n m => simp [tmul_neg]
   | add y z hy hz => simp only [map_add, hy, hz, neg_add]
 
-/-- Multiplying an `N`-valued form of degree one on the right by a form of degree `n` gives a form
-of degree `n + 1`. Its coefficients lie in the image of `p` when those of the first factor do. -/
+/-- Multiplying an {lean}`N`-valued form of degree one on the right by a form of degree {lean}`n`
+gives a form of degree $`n + 1`. Its coefficients lie in the image of {lean}`p` when those of the
+first factor do. -/
 theorem mulRight_lTensor_ι_lTensor_mem_range {P : Type*} [AddCommGroup P] [Module R P]
     (p : P →ₗ[R] N) {y : N ⊗[R] M} (hy : y ∈ LinearMap.range (p.rTensor M)) {n : ℕ}
     {ξ : ExteriorAlgebra R M} (hξ : ξ ∈ ⋀[R]^n M) :
@@ -69,9 +73,9 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGrou
   {R' M' N' : Type*} [CommRing R'] [AddCommGroup M'] [Module R' M'] [AddCommGroup N']
   [Module R' N'] {a : R →+* R'}
 
-/-- For semilinear maps `f` of coefficients and `φ` of vectors, the induced map
-`n ⊗ ξ ↦ f n ⊗ semilinearMap φ ξ` of module-valued forms respects the product of a form of degree
-one by a form `ξ`. -/
+/-- For semilinear maps {lean}`f` of coefficients and {lean}`φ` of vectors, the induced map
+$`n \otimes \xi \mapsto f(n) \otimes \operatorname{semilinearMap}(\varphi, \xi)` of module-valued
+forms respects the product of a form of degree one by a form {lean}`ξ`. -/
 theorem map_semilinearMapLinear_mulRight_lTensor_ι_lTensor (f : N →ₛₗ[a] N') (φ : M →ₛₗ[a] M')
     (ξ : ExteriorAlgebra R M) (y : N ⊗[R] M) :
     TensorProduct.map f (ExteriorAlgebra.semilinearMapLinear φ)
@@ -82,10 +86,11 @@ theorem map_semilinearMapLinear_mulRight_lTensor_ι_lTensor (f : N →ₛₗ[a] 
   | tmul n m => simp
   | add y z hy hz => simp only [map_add, hy, hz]
 
-/-- For semilinear maps `f` of coefficients and `φ` of vectors, the induced map
-`n ⊗ ξ ↦ f n ⊗ semilinearMap φ ξ` of module-valued forms carries forms of degree `n` with
-coefficients in the image of `p` to forms of degree `n` with coefficients in the image of `p'`,
-when `f` maps the image of `p` into the image of `p'`. -/
+/-- For semilinear maps {lean}`f` of coefficients and {lean}`φ` of vectors, the induced map
+$`n \otimes \xi \mapsto f(n) \otimes \operatorname{semilinearMap}(\varphi, \xi)` of module-valued
+forms carries forms of degree {lean}`n` with coefficients in the image of {lean}`p` to forms of
+degree {lean}`n` with coefficients in the image of {lean}`p'`, when {lean}`f` maps the image of
+{lean}`p` into the image of {lean}`p'`. -/
 theorem map_semilinearMapLinear_mem_range {P P' : Type*} [AddCommGroup P] [Module R P]
     [AddCommGroup P'] [Module R' P'] {f : N →ₛₗ[a] N'} (φ : M →ₛₗ[a] M') {p : P →ₗ[R] N}
     {p' : P' →ₗ[R'] N'} (hf : ∀ x, f (p x) ∈ LinearMap.range p') {n : ℕ}

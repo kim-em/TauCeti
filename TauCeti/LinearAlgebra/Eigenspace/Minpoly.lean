@@ -9,26 +9,31 @@ public import Mathlib.Algebra.Polynomial.Splits
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.LinearAlgebra.End.Aeval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials of split endomorphisms
 
-If the generalized eigenspaces of an endomorphism `f` of a finite-dimensional vector space span,
-then `f` is annihilated by a power of the product of the linear factors `X - C μ` over its
-eigenvalues `μ`. That product is separable over any field, since its roots are distinct, so this
+If the generalized eigenspaces of an endomorphism $`f` of a finite-dimensional vector space span,
+then $`f` is annihilated by a power of the product of the linear factors $`X - C \mu` over its
+eigenvalues $`\mu`. That product is separable over any field, since its roots are distinct, so this
 is the input needed to apply Mathlib's
-`Module.End.exists_isNilpotent_isSemisimple_of_separable_of_dvd_pow` without assuming the field
-is perfect.
+{name (scope := "Mathlib.LinearAlgebra.JordanChevalley")}`Module.End.exists_isNilpotent_isSemisimple_of_separable_of_dvd_pow`
+without assuming the field is perfect.
 
 ## Main results
 
-* `Module.End.minpoly_dvd_prod_X_sub_C_pow_of_iSup_maxGenEigenspace_eq_top`: the minimal
-  polynomial of a split endomorphism divides the `finrank`-th power of the product of
-  `X - C μ` over its eigenvalues.
-* `Module.End.iSup_maxGenEigenspace_eq_top_iff_splits_minpoly`: the generalized eigenspaces of
-  an endomorphism of a finite-dimensional space span if and only if its minimal polynomial splits.
-* `Module.End.exists_ne_zero_aeval_apply_eq_zero_of_dvd_minpoly`: a factor of positive degree of
-  the minimal polynomial of `f` has a nonzero vector in the kernel of its evaluation at `f`.
+* {forward}`Module.End.minpoly_dvd_prod_X_sub_C_pow_of_iSup_maxGenEigenspace_eq_top`: the minimal
+  polynomial of a split endomorphism divides the {forward_lean (ns := Module.End)}`finrank`-th power
+  of the product of $`X - C \mu` over its eigenvalues.
+* {forward}`Module.End.iSup_maxGenEigenspace_eq_top_iff_splits_minpoly`: the generalized eigenspaces
+  of an endomorphism of a finite-dimensional space span if and only if its minimal polynomial
+  splits.
+* {forward}`Module.End.exists_ne_zero_aeval_apply_eq_zero_of_dvd_minpoly`: a factor of positive
+  degree of the minimal polynomial of $`f` has a nonzero vector in the kernel of its evaluation at
+  $`f`.
 -/
 
 public section
@@ -39,8 +44,9 @@ namespace Module.End
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- If the generalized eigenspaces of `f` span, then the minimal polynomial of `f` divides the
-`finrank`-th power of the product of `X - C μ` over the eigenvalues `μ` of `f`. -/
+/-- If the generalized eigenspaces of {lean}`f` span, then the minimal polynomial of {lean}`f`
+divides the {name}`finrank`-th power of the product of $`X - C \mu` over the eigenvalues $`\mu` of
+{lean}`f`. -/
 theorem minpoly_dvd_prod_X_sub_C_pow_of_iSup_maxGenEigenspace_eq_top {f : End K V}
     (hf : ⨆ μ, f.maxGenEigenspace μ = ⊤) :
     minpoly K f ∣ (∏ μ ∈ (finite_hasEigenvalue f).toFinset, (X - C μ)) ^ finrank K V := by

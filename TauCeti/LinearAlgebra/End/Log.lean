@@ -8,54 +8,61 @@ module
 public import TauCeti.LinearAlgebra.End.Exp
 public import TauCeti.LinearAlgebra.End.TensorProduct
 public import TauCeti.RingTheory.Nilpotent.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of a locally unipotent endomorphism
 
-Let `u` be an endomorphism of a module `M` which is also a `ℚ`-vector space. Call `u` *locally
-unipotent* when `u - 1` is locally nilpotent: every vector is killed by some power of `u - 1`,
-the power depending on the vector. Then the logarithm series
+Let $`u` be an endomorphism of a module $`M` which is also a $`\mathbb{Q}`-vector space. Call $`u`
+*locally unipotent* when $`u - 1` is locally nilpotent: every vector is killed by some power of
+$`u - 1`, the power depending on the vector. Then the logarithm series
 
-`log u x = ∑ i ≥ 1, (-1) ^ (i + 1) / i • (u - 1)ⁱ x`
+$`\log u(x) = \sum_{i \ge 1} \frac{(-1)^{i+1}}{i} (u - 1)^i(x)`
 
-is a finite sum at every vector, and `Module.End.locallyUnipotentLog u hu` is the resulting
-endomorphism. It is locally nilpotent, and it is inverse to the exponential
-`Module.End.locallyNilpotentExp` of a locally nilpotent endomorphism: exponential and logarithm
-are mutually inverse bijections between locally nilpotent and locally unipotent endomorphisms.
-Consequently the powers of a locally unipotent endomorphism are polynomial in the exponent,
-`u ^ m = exp (m • log u)`.
+is a finite sum at every vector, and {forward}`Module.End.locallyUnipotentLog`, applied to $`u` and
+a proof of local unipotence, is the resulting endomorphism. It is locally nilpotent, and it is
+inverse to the exponential
+{name}`Module.End.locallyNilpotentExp` of a locally nilpotent endomorphism: exponential and
+logarithm are mutually inverse bijections between locally nilpotent and locally unipotent
+endomorphisms. Consequently the powers of a locally unipotent endomorphism are polynomial in the
+exponent, $`u^m = \exp(m \cdot \log u)`.
 
-`IsNilpotent.log` takes the logarithm of an element of a `ℚ`-algebra whose difference from one is
-nilpotent, so for an endomorphism it needs a power of `u - 1` killing every vector at once. Local
-unipotence without a uniform bound is the situation of a translation by a unipotent point of an
-affine group acting on its coordinate ring, which is not finite-dimensional.
+{name}`IsNilpotent.log` takes the logarithm of an element of a $`\mathbb{Q}`-algebra whose
+difference from one is nilpotent, so for an endomorphism it needs a power of $`u - 1` killing every
+vector at once. Local unipotence without a uniform bound is the situation of a translation by a
+unipotent point of an affine group acting on its coordinate ring, which is not finite-dimensional.
 
 ## Main definitions
 
-* `Module.End.locallyUnipotentLog`: the logarithm of a locally unipotent endomorphism.
+* {forward}`Module.End.locallyUnipotentLog`: the logarithm of a locally unipotent endomorphism.
 
 ## Main results
 
-* `Module.End.locallyUnipotentLog_apply_eq_sum`: at a vector killed by `(u - 1) ^ k`, the
-  logarithm is the logarithm series truncated at length `k`.
-* `Module.End.locallyUnipotentLog_eq_log`: for unipotent `u` the logarithm is `IsNilpotent.log u`.
-* `Module.End.map_locallyUnipotentLog`: an additive map intertwining two locally unipotent
+* {forward}`Module.End.locallyUnipotentLog_apply_eq_sum`: at a vector killed by $`(u - 1)^k`, the
+  logarithm is the logarithm series truncated at length $`k`.
+* {forward}`Module.End.locallyUnipotentLog_eq_log`: for unipotent $`u` the logarithm is
+  {name}`IsNilpotent.log` applied to $`u`.
+* {forward}`Module.End.map_locallyUnipotentLog`: an additive map intertwining two locally unipotent
   endomorphisms intertwines their logarithms.
-* `Module.End.locallyUnipotentLog_apply_eq_log_restrict`: on a `u`-stable subspace where `u - 1`
-  is nilpotent, the logarithm is `IsNilpotent.log` of the restriction.
-* `Module.End.exists_pow_locallyUnipotentLog_apply_eq_zero`: the logarithm is locally nilpotent.
-* `Module.End.locallyNilpotentExp_locallyUnipotentLog` and
-  `Module.End.locallyUnipotentLog_locallyNilpotentExp`: exponential and logarithm are inverse to
-  each other.
-* `Module.End.pow_apply_eq_sum_range_locallyUnipotentLog`: `u ^ m` is the exponential series of
-  `m • log u`.
-* `Module.End.locallyUnipotentLog_lTensor`: the logarithm of `1 ⊗ u` is `1 ⊗ log u`.
+* {forward}`Module.End.locallyUnipotentLog_apply_eq_log_restrict`: on a $`u`-stable subspace where
+  $`u - 1` is nilpotent, the logarithm is {name}`IsNilpotent.log` of the restriction.
+* {forward}`Module.End.exists_pow_locallyUnipotentLog_apply_eq_zero`: the logarithm is locally
+  nilpotent.
+* {forward}`Module.End.locallyNilpotentExp_locallyUnipotentLog` and
+  {forward}`Module.End.locallyUnipotentLog_locallyNilpotentExp`: exponential and logarithm are
+  inverse to each other.
+* {forward}`Module.End.pow_apply_eq_sum_range_locallyUnipotentLog`: $`u^m` is the exponential series
+  of $`m \cdot \log u`.
+* {forward}`Module.End.locallyUnipotentLog_lTensor`: the logarithm of $`1 \otimes u` is
+  $`1 \otimes \log u`.
 
 ## References
 
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Encyclopaedia of
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Encyclopaedia of
   Mathematical Sciences 136, Springer (2006), Chapter 1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §15.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §15.1.
 -/
 
 public section
@@ -68,14 +75,14 @@ variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M] [Module ℚ M]
 
 variable (u : Module.End R M) (hu : ∀ x, ∃ n : ℕ, ((u - 1) ^ n) x = 0)
 
-/-- **The logarithm of a locally unipotent endomorphism.** If every vector of `M` is killed by
-some power of `u - 1`, the logarithm series `∑ i ≥ 1, (-1) ^ (i + 1) / i • (u - 1)ⁱ x` is a finite
-sum at every vector `x`, and it defines an `R`-linear endomorphism of `M`. -/
+/-- *The logarithm of a locally unipotent endomorphism.* If every vector of {lean}`M` is killed by
+some power of $`u - 1`, the logarithm series $`\sum_{i \ge 1} \frac{(-1)^{i+1}}{i} (u - 1)^i(x)` is
+a finite sum at every vector $`x`, and it defines an {lean}`R`-linear endomorphism of {lean}`M`. -/
 noncomputable def locallyUnipotentLog : Module.End R M :=
   locallyNilpotentSeries (u - 1) hu fun i ↦ (-1 : ℚ) ^ (i + 1) / i
 
-/-- **The logarithm as a truncated series.** At a vector killed by `(u - 1) ^ k`, the logarithm
-of `u` is its logarithm series truncated at length `k`. -/
+/-- *The logarithm as a truncated series.* At a vector killed by $`(u - 1)^k`, the logarithm
+of {lean}`u` is its logarithm series truncated at length {lean}`k`. -/
 theorem locallyUnipotentLog_apply_eq_sum {x : M} {k : ℕ} (hk : ((u - 1) ^ k) x = 0) :
     locallyUnipotentLog u hu x = ∑ i ∈ range k, ((-1 : ℚ) ^ (i + 1) / i) • ((u - 1) ^ i) x :=
   locallyNilpotentSeries_apply_eq_sum (u - 1) hu _ hk
@@ -87,7 +94,7 @@ theorem locallyUnipotentLog_congr {u' : Module.End R M}
   subst h
   rfl
 
-/-- **The logarithm of the identity is zero.** -/
+/-- *The logarithm of the identity is zero.* -/
 @[simp]
 theorem locallyUnipotentLog_one (h : ∀ x, ∃ n : ℕ, (((1 : Module.End R M) - 1) ^ n) x = 0) :
     locallyUnipotentLog (1 : Module.End R M) h = 0 := by
@@ -95,7 +102,7 @@ theorem locallyUnipotentLog_one (h : ∀ x, ∃ n : ℕ, (((1 : Module.End R M) 
   rw [locallyUnipotentLog_apply_eq_sum _ h (k := 1) (by simp)]
   simp
 
-/-- For a unipotent endomorphism, the logarithm is `IsNilpotent.log`. -/
+/-- For a unipotent endomorphism, the logarithm is {name}`IsNilpotent.log`. -/
 theorem locallyUnipotentLog_eq_log (hnil : IsNilpotent (u - 1)) :
     locallyUnipotentLog u hnil.exists_pow_apply_eq_zero = IsNilpotent.log u := by
   obtain ⟨k, hk⟩ := hnil
@@ -104,8 +111,9 @@ theorem locallyUnipotentLog_eq_log (hnil : IsNilpotent (u - 1)) :
     IsNilpotent.log_eq_sum hk, LinearMap.sum_apply]
   simp only [LinearMap.smul_apply]
 
-/-- **Naturality of the logarithm.** An additive map `g` with `g ∘ u = u' ∘ g` carries the
-logarithm of `u` to that of `u'`. The two endomorphisms may be linear over different semirings. -/
+/-- *Naturality of the logarithm.* An additive map {lean}`g` with $`g \circ u = u' \circ g` carries
+the logarithm of {lean}`u` to that of {lean}`u'`. The two endomorphisms may be linear over different
+semirings. -/
 theorem map_locallyUnipotentLog {S N F : Type*} [Semiring S] [AddCommGroup N] [Module S N]
     [Module ℚ N] [FunLike F M N] [AddMonoidHomClass F M N] {u' : Module.End S N}
     (hu' : ∀ y, ∃ n : ℕ, ((u' - 1) ^ n) y = 0) (g : F) (hg : Function.Semiconj g u u') (x : M) :
@@ -115,9 +123,10 @@ theorem map_locallyUnipotentLog {S N F : Type*} [Semiring S] [AddCommGroup N] [M
     (by rw [← map_pow_sub_one_apply g hg, hk, map_zero]), map_sum]
   exact sum_congr rfl fun i _ ↦ by rw [← map_pow_sub_one_apply g hg, map_rat_smul]
 
-/-- **The logarithm on a unipotent piece.** On a `u`-stable `ℚ`-subspace `V` on which `u - 1` is
-nilpotent, the logarithm of `u` at a vector of `V` is `IsNilpotent.log` of the restriction of `u`
-to `V`: the inclusion of `V` intertwines the restriction with `u`, hence their logarithms. -/
+/-- *The logarithm on a unipotent piece.* On a {lean}`u`-stable $`\mathbb{Q}`-subspace {lean}`V` on
+which $`u - 1` is nilpotent, the logarithm of {lean}`u` at a vector of {lean}`V` is
+{name}`IsNilpotent.log` of the restriction of {lean}`u` to {lean}`V`: the inclusion of {lean}`V`
+intertwines the restriction with {lean}`u`, hence their logarithms. -/
 theorem locallyUnipotentLog_apply_eq_log_restrict {V : Submodule ℚ M}
     (hV : ∀ v ∈ V, u.toAddMonoidHom.toRatLinearMap v ∈ V) {n : ℕ}
     (hn : (u.toAddMonoidHom.toRatLinearMap.restrict hV - 1) ^ n = 0) (v : V) :
@@ -127,19 +136,19 @@ theorem locallyUnipotentLog_apply_eq_log_restrict {V : Submodule ℚ M}
   rw [← locallyUnipotentLog_eq_log _ hnil]
   exact (map_locallyUnipotentLog _ hnil.exists_pow_apply_eq_zero hu V.subtype (fun _ ↦ rfl) v).symm
 
-/-- The logarithm of a locally unipotent endomorphism `u` is nilpotent at each vector with the
-same order as `u - 1`. -/
+/-- The logarithm of a locally unipotent endomorphism {lean}`u` is nilpotent at each vector with the
+same order as $`u - 1`. -/
 theorem pow_locallyUnipotentLog_apply_eq_zero {x : M} {n : ℕ} (hn : ((u - 1) ^ n) x = 0) :
     (locallyUnipotentLog u hu ^ n) x = 0 :=
   pow_locallyNilpotentSeries_apply_eq_zero (u - 1) hu _ (by simp) hn
 
-/-- **The logarithm of a locally unipotent endomorphism is locally nilpotent.** -/
+/-- *The logarithm of a locally unipotent endomorphism is locally nilpotent.* -/
 theorem exists_pow_locallyUnipotentLog_apply_eq_zero (x : M) :
     ∃ n, (locallyUnipotentLog u hu ^ n) x = 0 :=
   (hu x).imp fun _ ↦ pow_locallyUnipotentLog_apply_eq_zero u hu
 
-/-- **The exponential of the logarithm.** The exponential of the logarithm of a locally unipotent
-endomorphism `u` is `u`. -/
+/-- *The exponential of the logarithm.* The exponential of the logarithm of a locally unipotent
+endomorphism {lean}`u` is {lean}`u`. -/
 @[simp]
 theorem locallyNilpotentExp_locallyUnipotentLog
     (h : ∀ x, ∃ n, (locallyUnipotentLog u hu ^ n) x = 0) (x : M) :
@@ -168,8 +177,8 @@ theorem locallyNilpotentExp_locallyUnipotentLog
           IsNilpotent.exp_log ⟨n, hnV⟩]
         simp
 
-/-- **The powers of a locally unipotent endomorphism are polynomial in the exponent.** The `m`-th
-power of `u` is the exponential of `m • log u`. -/
+/-- *The powers of a locally unipotent endomorphism are polynomial in the exponent.* The
+{lean}`m`-th power of {lean}`u` is the exponential of $`m \cdot \log u`. -/
 theorem locallyNilpotentExp_nsmul_locallyUnipotentLog (m : ℕ)
     (h : ∀ x, ∃ n, ((m • locallyUnipotentLog u hu) ^ n) x = 0) (x : M) :
     locallyNilpotentExp (m • locallyUnipotentLog u hu) h x = (u ^ m) x := by
@@ -188,9 +197,9 @@ theorem locallyNilpotentExp_nsmul_locallyUnipotentLog (m : ℕ)
       locallyNilpotentExp_add_of_commute _ hm hc hL, ih hm,
       locallyNilpotentExp_locallyUnipotentLog u hu hL, pow_succ, _root_.mul_apply_eq_comp]
 
-/-- **The powers of a locally unipotent endomorphism as an exponential series.** At a vector `x`
-killed by the `n`-th power of `log u`, the `m`-th power of `u` is the exponential series of
-`m • log u` truncated at length `n`, a polynomial in `m`. -/
+/-- *The powers of a locally unipotent endomorphism as an exponential series.* At a vector {lean}`x`
+killed by the {lean}`n`-th power of $`\log u`, the {lean}`m`-th power of {lean}`u` is the
+exponential series of $`m \cdot \log u` truncated at length {lean}`n`, a polynomial in {lean}`m`. -/
 theorem pow_apply_eq_sum_range_locallyUnipotentLog (m : ℕ) {x : M} {n : ℕ}
     (hn : (locallyUnipotentLog u hu ^ n) x = 0) :
     (u ^ m) x = ∑ k ∈ range n,
@@ -200,8 +209,8 @@ theorem pow_apply_eq_sum_range_locallyUnipotentLog (m : ℕ) {x : M} {n : ℕ}
     locallyNilpotentExp_apply_eq_sum _ hm (pow_smul_apply_eq_zero hn m)]
   exact sum_congr rfl fun k _ ↦ by rw [smul_pow, LinearMap.smul_apply]
 
-/-- **The logarithm of the exponential.** The logarithm of the exponential of a locally nilpotent
-endomorphism `f` is `f`. -/
+/-- *The logarithm of the exponential.* The logarithm of the exponential of a locally nilpotent
+endomorphism {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem locallyUnipotentLog_locallyNilpotentExp (f : Module.End R M)
     (hf : ∀ x, ∃ n, (f ^ n) x = 0)
@@ -233,8 +242,8 @@ open TensorProduct
 variable {K V : Type*} [CommSemiring K] [AddCommGroup V] [Module K V] [Module ℚ V]
   (W : Type*) [AddCommGroup W] [Module K W] [Module ℚ (W ⊗[K] V)]
 
-/-- **The logarithm commutes with tensoring.** The logarithm of `1 ⊗ u` is `1 ⊗ log u`, for a
-locally unipotent endomorphism `u`. -/
+/-- *The logarithm commutes with tensoring.* The logarithm of $`1 \otimes u` is $`1 \otimes \log u`,
+for a locally unipotent endomorphism {lean}`u`. -/
 theorem locallyUnipotentLog_lTensor (u : Module.End K V) (hu : ∀ x, ∃ n : ℕ, ((u - 1) ^ n) x = 0)
     (h : ∀ z, ∃ n : ℕ, ((u.lTensor W - 1 : Module.End K (W ⊗[K] V)) ^ n) z = 0) :
     Module.End.locallyUnipotentLog (u.lTensor W) h =

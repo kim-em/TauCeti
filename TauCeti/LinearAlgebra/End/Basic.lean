@@ -15,6 +15,9 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 public import Mathlib.SetTheory.Cardinal.NatCard
 public import Mathlib.Algebra.Algebra.Equiv
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about module endomorphisms
@@ -23,54 +26,55 @@ A nontrivial endomorphism semiring forces the underlying module to be nontrivial
 Mathlib's converse instance, this identifies nontriviality on the two sides without assumptions on
 the endomorphism semiring beyond nontriviality itself.
 
-A vector on which every endomorphism of a list acts by the same scalar `z` is acted on by their
-product through `z ^ l.length` (`Module.End.list_prod_apply_eq_pow_smul`).
+A vector on which every endomorphism of a list acts by the same scalar $`z` is acted on by their
+product through $`z^{\operatorname{length}(l)}` ({forward}`Module.End.list_prod_apply_eq_pow_smul`).
 
 An endomorphism of a torsion-free module over a domain some power of which is a scalar other than
-one has no nonzero fixed vectors (`TauCeti.injective_one_sub_of_pow_eq_smul_one`).
+one has no nonzero fixed vectors ({forward}`TauCeti.injective_one_sub_of_pow_eq_smul_one`).
 
-Rescaling an involution by a scalar `μ` with `μ * μ = 1` gives an endomorphism squaring to `1`
-(`Module.End.smul_mul_smul_self_eq_one`).
+Rescaling an involution by a scalar $`\mu` with $`\mu \cdot \mu = 1` gives an endomorphism squaring
+to $`1` ({forward}`Module.End.smul_mul_smul_self_eq_one`).
 
-A finite nontrivial module has more than one endomorphism (`Module.End.one_lt_natCard`).
+A finite nontrivial module has more than one endomorphism ({forward}`Module.End.one_lt_natCard`).
 
-Of two endomorphisms conjugate by a linear equivalence, one squares to `κ • 1` exactly when the
-other does (`Module.End.mul_self_eq_smul_one_iff_of_forall_apply_eq`).
+Of two endomorphisms conjugate by a linear equivalence, one squares to $`\kappa \cdot 1` exactly
+when the other does ({forward}`Module.End.mul_self_eq_smul_one_iff_of_forall_apply_eq`).
 
 Scalar restriction of endomorphisms is packaged as a ring homomorphism, with identity, product,
-power and nilpotence compatibility (`Module.End.restrictScalarsRingHom`).
+power and nilpotence compatibility ({forward}`Module.End.restrictScalarsRingHom`).
 
-An endomorphism acting as a scalar `a` from a monoid acting on the module has `k`-th power acting
-as `a ^ k` (`Module.End.pow_apply_eq_pow_smul`), so it is `1` once `a ^ k = 1`
-(`Module.End.pow_eq_one_of_apply_eq_smul`). Pointwise, if `S x = c • x` then `(S ^ k) x = c ^ k • x`
-(`Module.End.pow_apply_of_eq_smul`). Rescaling an `n`-th root endomorphism `T ^ n = 1` by the
-inverse of an `n`-th root of unity `ζ : Rˣ` gives `(↑ζ⁻¹ • T) ^ n = 1`
-(`Module.End.inv_smul_pow_eq_one`).
+An endomorphism acting as a scalar $`a` from a monoid acting on the module has $`k`-th power acting
+as $`a^k` ({forward}`Module.End.pow_apply_eq_pow_smul`), so it is $`1` once $`a^k = 1`
+({forward}`Module.End.pow_eq_one_of_apply_eq_smul`). Pointwise, if $`S x = c \cdot x` then
+$`(S^k) x = c^k \cdot x` ({forward}`Module.End.pow_apply_of_eq_smul`). Rescaling an $`n`-th root
+endomorphism $`T^n = 1` by the inverse of an $`n`-th root of unity $`\zeta : R^x` gives
+$`(\zeta^{-1} \cdot T)^n = 1` ({forward}`Module.End.inv_smul_pow_eq_one`).
 
-Applying `T ^ (a + b)` is applying `T ^ b` and then `T ^ a` (`Module.End.pow_add_apply`). For a
-`T`-invariant submodule `p`, once a power of `T` maps a vector into `p`, so do all higher powers
-(`Module.End.pow_apply_mem_of_le`), and if `T ^ k` fixes a vector modulo `p`, so does every
-`T ^ (k * j)` (`Module.End.pow_mul_apply_sub_mem`).
+Applying $`T^{a + b}` is applying $`T^b` and then $`T^a` ({forward}`Module.End.pow_add_apply`). For
+a $`T`-invariant submodule $`p`, once a power of $`T` maps a vector into $`p`, so do all higher
+powers ({forward}`Module.End.pow_apply_mem_of_le`), and if $`T^k` fixes a vector modulo $`p`, so
+does every $`T^{k \cdot j}` ({forward}`Module.End.pow_mul_apply_sub_mem`).
 
 Iterates of endomorphisms intertwined by a semilinear map are intertwined
-(`Module.End.pow_apply_of_comp_eq`), and a linear map intertwining `T` and `T'` intertwines
-`T - c` and `T' - c` for every scalar `c`
-(`Module.End.sub_algebraMap_comp_eq_comp_sub_algebraMap`). An additive map intertwining `u` and
-`u'` intertwines the powers of `u - 1` and `u' - 1` (`Module.End.map_pow_sub_one_apply`). An
-endomorphism commuting with `f` preserves the kernel of every power of `f`
-(`Module.End.apply_mem_ker_pow_of_commute`), one commuting with `f` and `g` preserves
-`ker (f ^ k) ⊓ ker (g ^ m)`
-(`Module.End.apply_mem_ker_pow_inf_ker_pow_of_commute`), and the restriction of `f` to an
-`f`-stable submodule killed by `f ^ k` has `k`-th power zero
-(`Module.End.restrict_pow_eq_zero_of_le_ker`). Every linear map intertwines multiplication by a
-central scalar (`LinearMap.comp_smulLeft`).
+({forward}`Module.End.pow_apply_of_comp_eq`), and a linear map intertwining $`T` and $`T'`
+intertwines $`T - c` and $`T' - c` for every scalar $`c`
+({forward}`Module.End.sub_algebraMap_comp_eq_comp_sub_algebraMap`). An additive map intertwining
+$`u` and $`u'` intertwines the powers of $`u - 1` and $`u' - 1`
+({forward}`Module.End.map_pow_sub_one_apply`). An endomorphism commuting with $`f` preserves the
+kernel of every power of $`f` ({forward}`Module.End.apply_mem_ker_pow_of_commute`), one commuting
+with $`f` and $`g` preserves $`\ker (f^k) \sqcap \ker (g^m)`
+({forward}`Module.End.apply_mem_ker_pow_inf_ker_pow_of_commute`), and the restriction of $`f` to an
+$`f`-stable submodule killed by $`f^k` has $`k`-th power zero
+({forward}`Module.End.restrict_pow_eq_zero_of_le_ker`). Every linear map intertwines multiplication
+by a central scalar ({forward}`LinearMap.comp_smulLeft`).
 
-A submodule fixed pointwise by an endomorphism `f` is invariant under `f`
-(`Submodule.le_comap_of_fixed`). If `f` maps `p` into `p ⊔ q` and leaves `q` invariant, then so
-does each power of `f` (`Submodule.le_comap_pow_of_le_comap_sup`), and a submodule invariant
-under `T` is invariant under `T - c` for every scalar `c` (`Submodule.le_comap_sub_algebraMap`).
-A submodule invariant under two endomorphisms is invariant under their difference
-(`Module.End.invtSubmodule_inf_invtSubmodule_le_invtSubmodule_sub`).
+A submodule fixed pointwise by an endomorphism $`f` is invariant under $`f`
+({forward}`Submodule.le_comap_of_fixed`). If $`f` maps $`p` into $`p \sqcup q` and leaves $`q`
+invariant, then so does each power of $`f` ({forward}`Submodule.le_comap_pow_of_le_comap_sup`), and
+a submodule invariant under $`T` is invariant under $`T - c` for every scalar $`c`
+({forward}`Submodule.le_comap_sub_algebraMap`). A submodule invariant under two endomorphisms is
+invariant under their difference
+({forward}`Module.End.invtSubmodule_inf_invtSubmodule_le_invtSubmodule_sub`).
 -/
 
 public section
@@ -83,11 +87,12 @@ theorem nontrivial_of_nontrivial_end {R M : Type*} [Semiring R] [AddCommMonoid M
   have : Nontrivial (M → M) := (DFunLike.coe_injective (F := Module.End R M)).nontrivial
   exact Function.nontrivial_of_nontrivial M M
 
-/-- **`1 - φ` is injective when a power of `φ` is a scalar other than one**, for an endomorphism
-of a torsion-free module over a domain. If `φ v = v` then `m • v = φ ^ n v = v`, so
-`(1 - m) • v = 0` and `v = 0`. For the character map `φ` of a Steinberg endomorphism some power of
-`φ` is `q • 1` with `q` a power of the characteristic. The hypothesis `m ≠ 1` cannot be dropped:
-`φ = 1` satisfies `φ ^ 1 = 1 • 1`. -/
+/-- *$`1 - \varphi` is injective when a power of {lean}`φ` is a scalar other than one*, for an
+endomorphism of a torsion-free module over a domain. If $`\varphi v = v` then
+$`m \cdot v = \varphi^n v = v`, so $`(1 - m) \cdot v = 0` and $`v = 0`. For the character map
+{lean}`φ` of a Steinberg endomorphism some power of {lean}`φ` is $`q \cdot 1` with $`q` a power of
+the characteristic. The hypothesis $`m \ne 1` cannot be dropped: $`\varphi = 1` satisfies
+$`\varphi^1 = 1 \cdot 1`. -/
 theorem injective_one_sub_of_pow_eq_smul_one {A M : Type*} [CommRing A] [IsDomain A]
     [AddCommGroup M] [Module A M] [Module.IsTorsionFree A M] {φ : Module.End A M} {n : ℕ} {m : A}
     (h : φ ^ n = m • 1) (hm : m ≠ 1) : Function.Injective ⇑(1 - φ) := by
@@ -144,8 +149,8 @@ theorem isNilpotent_restrictScalars_iff {D : Module.End S M} :
   IsNilpotent.map_iff (f := restrictScalarsRingHom R S M) (LinearMap.restrictScalars_injective R)
 
 /-- The scalar-restriction ring homomorphism is the underlying scalar-restriction map. It has
-`low` priority so that the generic morphism lemmas such as `map_mul` fire first; see Mathlib's
-library note on hom simp lemma priority. -/
+{attr}`simp low` priority so that the generic morphism lemmas such as {name}`map_mul` fire first;
+see Mathlib's library note on hom simp lemma priority. -/
 @[simp low]
 theorem restrictScalarsRingHom_apply (R S M : Type*) [Semiring R] [Semiring S] [AddCommMonoid M]
     [Module R M] [Module S M] [LinearMap.CompatibleSMul M M R S] (D : Module.End S M) :
@@ -153,8 +158,8 @@ theorem restrictScalarsRingHom_apply (R S M : Type*) [Semiring R] [Semiring S] [
 
 end RestrictScalars
 
-/-- A product of endomorphisms each of which acts on `s` by the scalar `z` acts on `s` by
-`z ^ l.length`. -/
+/-- A product of endomorphisms each of which acts on {lean}`s` by the scalar {lean}`z` acts on
+{lean}`s` by {lean}`z ^ l.length`. -/
 theorem list_prod_apply_eq_pow_smul {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {l : List (Module.End R M)} {z : R} {s : M} (h : ∀ a ∈ l, a s = z • s) :
     l.prod s = z ^ l.length • s := by
@@ -164,20 +169,21 @@ theorem list_prod_apply_eq_pow_smul {R M : Type*} [Semiring R] [AddCommMonoid M]
     rw [List.prod_cons, _root_.mul_apply_eq_comp, ih fun a ha ↦ h a (List.mem_cons_of_mem _ ha),
       map_smul, h a List.mem_cons_self, smul_smul, List.length_cons, pow_succ]
 
-/-- `μ • g` squares to `1` for an involution `g` and `μ * μ = 1`. -/
+/-- $`\mu \cdot g` squares to $`1` for an involution {lean}`g` and $`\mu \cdot \mu = 1`. -/
 theorem smul_mul_smul_self_eq_one {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     {g : Module.End R M} (hg : Function.Involutive g) {μ : R} (hμ : μ * μ = 1) :
     (μ • g) * (μ • g) = 1 := by
   rw [smul_mul_smul_comm, hμ, one_smul]
   exact LinearMap.ext hg
 
-/-- A finite nontrivial module has more than one endomorphism: `0` and `1` differ. -/
+/-- A finite nontrivial module has more than one endomorphism: $`0` and $`1` differ. -/
 theorem one_lt_natCard {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [Nontrivial M]
     [Finite M] : 1 < Nat.card (Module.End R M) := by
   have : Finite (Module.End R M) := Finite.of_injective _ DFunLike.coe_injective
   exact Finite.one_lt_card
 
-/-- If `e` conjugates `A` to `B`, then `A` squares to `κ • 1` exactly when `B` does. -/
+/-- If {lean}`e` conjugates {lean}`A` to {lean}`B`, then {lean}`A` squares to $`\kappa \cdot 1`
+exactly when {lean}`B` does. -/
 theorem mul_self_eq_smul_one_iff_of_forall_apply_eq {R M N : Type*} [CommSemiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] {A : Module.End R M}
     {B : Module.End R N} {e : M ≃ₗ[R] N} (hAB : ∀ v, e (A v) = B (e v)) (κ : R) :
@@ -186,19 +192,20 @@ theorem mul_self_eq_smul_one_iff_of_forall_apply_eq {R M N : Type*} [CommSemirin
     simp [LinearEquiv.conjAlgEquiv_apply, hAB]
   rw [hB, ← map_mul, ← map_one (e.conjAlgEquiv R), ← map_smul, EmbeddingLike.apply_eq_iff_eq]
 
-/-- The `k`-th power of an endomorphism acting as the scalar `a` acts as `a ^ k`. -/
+/-- The {lean}`k`-th power of an endomorphism acting as the scalar {lean}`a` acts as $`a^k`. -/
 theorem pow_apply_eq_pow_smul {R M X : Type*} [Semiring R] [AddCommMonoid X] [Module R X]
     [Monoid M] [MulAction M X] {a : M} (S : Module.End R X) (hS : ∀ x, S x = a • x) (k : ℕ)
     (x : X) : (S ^ k) x = a ^ k • x := by
   rw [pow_apply_eq_iterate, show ⇑S = fun x ↦ a • x from funext hS, smul_iterate_apply]
 
-/-- An endomorphism acting as the scalar `a` satisfies `S ^ k = 1` whenever `a ^ k = 1`. -/
+/-- An endomorphism acting as the scalar {lean}`a` satisfies $`S^k = 1` whenever $`a^k = 1`. -/
 theorem pow_eq_one_of_apply_eq_smul {R M X : Type*} [Semiring R] [AddCommMonoid X] [Module R X]
     [Monoid M] [MulAction M X] {a : M} (S : Module.End R X) (hS : ∀ x, S x = a • x) {k : ℕ}
     (hk : a ^ k = 1) : S ^ k = 1 :=
   LinearMap.ext fun x ↦ by rw [pow_apply_eq_pow_smul S hS, hk, one_smul, one_apply_eq_self]
 
-/-- If an endomorphism `S` scales a vector `x` by `c`, then `S ^ k` scales `x` by `c ^ k`. -/
+/-- If an endomorphism {lean}`S` scales a vector {lean}`x` by {lean}`c`, then $`S^k` scales
+{lean}`x` by $`c^k`. -/
 theorem pow_apply_of_eq_smul {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {S : Module.End R M} {c : R} {x : M} (h : S x = c • x) (k : ℕ) :
     (S ^ k) x = c ^ k • x := by
@@ -206,23 +213,25 @@ theorem pow_apply_of_eq_smul {R M : Type*} [Semiring R] [AddCommMonoid M] [Modul
   | zero => simp
   | succ k ih => rw [pow_succ, mul_apply_eq_comp, h, map_smul, ih, smul_smul, pow_succ']
 
-/-- If `T ^ n = 1` and `ζ : Rˣ` satisfies `ζ ^ n = 1`, then `(↑ζ⁻¹ • T) ^ n = 1`. -/
+/-- If $`T^n = 1` and $`\zeta : R^x` satisfies $`\zeta^n = 1`, then {lean}`(↑ζ⁻¹ • T) ^ n = 1`. -/
 theorem inv_smul_pow_eq_one {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     {T : Module.End R M} {n : ℕ} {ζ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) :
     ((↑ζ⁻¹ : R) • T) ^ n = 1 := by
   rw [smul_pow, hT, ← Units.val_pow_eq_pow_val, inv_pow, hζ, inv_one, Units.val_one, one_smul]
 
-/-- Iterates of intertwined endomorphisms are intertwined: if `f ∘ g = g₂ ∘ f`, then
-`(g₂ ^ k) (f m) = f ((g ^ k) m)`. This is the pointwise form of `commute_pow_left_of_commute`. -/
+/-- Iterates of intertwined endomorphisms are intertwined: if $`f \circ g = g_2 \circ f`, then
+{lean}`(g₂ ^ k) (f m) = f ((g ^ k) m)`. This is the pointwise form of
+{name}`commute_pow_left_of_commute`. -/
 theorem pow_apply_of_comp_eq {R R₂ M M₂ : Type*} [Semiring R] [Semiring R₂] [AddCommMonoid M]
     [Module R M] [AddCommMonoid M₂] [Module R₂ M₂] {σ₁₂ : R →+* R₂} {f : M →ₛₗ[σ₁₂] M₂}
     {g : Module.End R M} {g₂ : Module.End R₂ M₂} (h : f.comp g = g₂.comp f) (k : ℕ) (m : M) :
     (g₂ ^ k) (f m) = f ((g ^ k) m) :=
   LinearMap.congr_fun (commute_pow_left_of_commute h.symm k) m
 
-/-- A linear map intertwining `T` and `T'` intertwines `T - c` and `T' - c` for every scalar `c`.
-Combined with `Module.End.ordinaryProjection_comp_eq_comp_ordinaryProjection`, it gives the
-naturality of the ordinary projectors of shifted endomorphisms. -/
+/-- A linear map intertwining {lean}`T` and {lean}`T'` intertwines $`T - c` and $`T' - c` for every
+scalar {lean}`c`. Combined with
+{name (scope := "TauCeti.LinearAlgebra.End.OrdinaryProjection")}`Module.End.ordinaryProjection_comp_eq_comp_ordinaryProjection`,
+it gives the naturality of the ordinary projectors of shifted endomorphisms. -/
 theorem sub_algebraMap_comp_eq_comp_sub_algebraMap {R M N : Type*} [CommSemiring R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {T : Module.End R M}
     {T' : Module.End R N} {f : M →ₗ[R] N} (h : T' ∘ₗ f = f ∘ₗ T) (c : R) :
@@ -232,8 +241,8 @@ theorem sub_algebraMap_comp_eq_comp_sub_algebraMap {R M N : Type*} [CommSemiring
   ext x
   simp
 
-/-- An additive map `g` with `g ∘ u = u' ∘ g` intertwines the powers of `u - 1` and `u' - 1`. The
-two endomorphisms may be linear over different semirings. -/
+/-- An additive map {lean}`g` with $`g \circ u = u' \circ g` intertwines the powers of $`u - 1` and
+$`u' - 1`. The two endomorphisms may be linear over different semirings. -/
 theorem map_pow_sub_one_apply {R S M N F : Type*} [Semiring R] [AddCommGroup M] [Module R M]
     [Semiring S] [AddCommGroup N] [Module S N] [FunLike F M N] [AddMonoidHomClass F M N]
     {u : Module.End R M} {u' : Module.End S N} (g : F) (hg : Function.Semiconj g u u') (i : ℕ)
@@ -243,33 +252,36 @@ theorem map_pow_sub_one_apply {R S M N F : Type*} [Semiring R] [AddCommGroup M] 
   rw [_root_.pow_apply_eq_iterate, _root_.pow_apply_eq_iterate]
   exact hg'.iterate_right i x
 
-/-- Applying `T ^ (a + b)` is applying `T ^ b` and then `T ^ a`. -/
+/-- Applying $`T^{a + b}` is applying $`T^b` and then $`T^a`. -/
 theorem pow_add_apply {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     (T : Module.End R M) (a b : ℕ) (x : M) : (T ^ (a + b)) x = (T ^ a) ((T ^ b) x) := by
   rw [_root_.pow_add, mul_apply_eq_comp]
 
-/-- Once a power of `T` maps a vector into a `T`-invariant submodule, all higher powers do. -/
+/-- Once a power of {lean}`T` maps a vector into a {lean}`T`-invariant submodule, all higher powers
+do. -/
 theorem pow_apply_mem_of_le {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {T : Module.End R M} {p : Submodule R M} (hp : p ≤ p.comap T) {x : M} {k j : ℕ}
     (hx : (T ^ k) x ∈ p) (hkj : k ≤ j) : (T ^ j) x ∈ p := by
   rw [← Nat.sub_add_cancel hkj, pow_add_apply]
   exact p.le_comap_pow_of_le_comap hp (j - k) hx
 
-/-- An endomorphism commuting with `f` preserves the kernel of every power of `f`. -/
+/-- An endomorphism commuting with {lean}`f` preserves the kernel of every power of {lean}`f`. -/
 theorem apply_mem_ker_pow_of_commute {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {f g : Module.End R M} (h : Commute f g) {k : ℕ} {v : M} (hv : v ∈ LinearMap.ker (f ^ k)) :
     g v ∈ LinearMap.ker (f ^ k) := by
   rw [LinearMap.mem_ker] at hv ⊢
   exact SemiconjBy.apply_eq_zero (h.pow_left k).symm hv
 
-/-- An endomorphism commuting with `f` and with `g` preserves `ker (f ^ k) ⊓ ker (g ^ m)`. -/
+/-- An endomorphism commuting with {lean}`f` and with {lean}`g` preserves
+$`\ker (f^k) \sqcap \ker (g^m)`. -/
 theorem apply_mem_ker_pow_inf_ker_pow_of_commute {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] {f g e : Module.End R M} (hf : Commute f e) (hg : Commute g e) {k m : ℕ} {v : M}
     (hv : v ∈ LinearMap.ker (f ^ k) ⊓ LinearMap.ker (g ^ m)) :
     e v ∈ LinearMap.ker (f ^ k) ⊓ LinearMap.ker (g ^ m) :=
   ⟨apply_mem_ker_pow_of_commute hf hv.1, apply_mem_ker_pow_of_commute hg hv.2⟩
 
-/-- The restriction of `f` to an `f`-stable submodule killed by `f ^ k` has `k`-th power zero. -/
+/-- The restriction of {lean}`f` to an {lean}`f`-stable submodule killed by $`f^k` has {lean}`k`-th
+power zero. -/
 theorem restrict_pow_eq_zero_of_le_ker {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {f : Module.End R M} {p : Submodule R M} (hp : ∀ v ∈ p, f v ∈ p) {k : ℕ}
     (hk : p ≤ LinearMap.ker (f ^ k)) : f.restrict hp ^ k = 0 := by
@@ -279,7 +291,8 @@ theorem restrict_pow_eq_zero_of_le_ker {R M : Type*} [Semiring R] [AddCommMonoid
 
 end Module.End
 
-/-- A linear map intertwines multiplication by a central scalar `c` on its source and target. -/
+/-- A linear map intertwines multiplication by a central scalar {lean}`c` on its source and target.
+-/
 theorem LinearMap.comp_smulLeft {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] (f : M →ₗ[R] N) {c : R} (hc : c ∈ Set.center R) :
     f ∘ₗ (Module.End.smulLeft c hc : Module.End R M) =
@@ -295,15 +308,16 @@ theorem le_comap_of_fixed {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R
     (hfix : ∀ y ∈ p, f y = y) : p ≤ p.comap f :=
   fun y hy ↦ by rw [Submodule.mem_comap, hfix y hy]; exact hy
 
-/-- If an endomorphism maps `p` into `p ⊔ q` and leaves `q` invariant, so does each of its powers.
-This is the relative form of `Submodule.le_comap_pow_of_le_comap`. -/
+/-- If an endomorphism maps {lean}`p` into $`p \sqcup q` and leaves {lean}`q` invariant, so does
+each of its powers. This is the relative form of {name}`Submodule.le_comap_pow_of_le_comap`. -/
 theorem le_comap_pow_of_le_comap_sup {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
     (p : Submodule R V) {q : Submodule R V} {f : Module.End R V} (hp : p ≤ (p ⊔ q).comap f)
     (hq : q ≤ q.comap f) (k : ℕ) : p ≤ (p ⊔ q).comap (f ^ k) :=
   le_sup_left.trans <|
     (p ⊔ q).le_comap_pow_of_le_comap (sup_le hp (hq.trans (comap_mono le_sup_right))) k
 
-/-- A submodule stable under an endomorphism `T` is stable under `T - c` for every scalar `c`. -/
+/-- A submodule stable under an endomorphism {lean}`T` is stable under $`T - c` for every scalar
+{lean}`c`. -/
 theorem le_comap_sub_algebraMap {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     {p : Submodule R V} {T : Module.End R V} (hT : p ≤ p.comap T) (c : R) :
     p ≤ p.comap (T - algebraMap R (Module.End R V) c) := fun x hx ↦ by
@@ -317,13 +331,13 @@ namespace Module.End
 variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V] (f g : End R V)
 
 /-- A submodule invariant under two endomorphisms is invariant under their difference. This is the
-analogue of `Module.End.invtSubmodule_inf_invtSubmodule_le_invtSubmodule_add`. -/
+analogue of {name}`Module.End.invtSubmodule_inf_invtSubmodule_le_invtSubmodule_add`. -/
 theorem invtSubmodule_inf_invtSubmodule_le_invtSubmodule_sub :
     f.invtSubmodule ⊓ g.invtSubmodule ≤ (f - g).invtSubmodule :=
   fun p ⟨hfp, hgp⟩ _ hx ↦ p.sub_mem (hfp hx) (hgp hx)
 
-/-- If `T ^ k` fixes `x` modulo a `T`-invariant submodule `p`, then so does `T ^ (k * j)` for
-every `j`. -/
+/-- If $`T^k` fixes {lean}`x` modulo a {lean}`T`-invariant submodule {lean}`p`, then so does
+$`T^{k \cdot j}` for every {lean}`j`. -/
 theorem pow_mul_apply_sub_mem {T : End R V} {p : Submodule R V} (hp : p ≤ p.comap T) {x : V}
     {k : ℕ} (hx : (T ^ k) x - x ∈ p) (j : ℕ) : (T ^ (k * j)) x - x ∈ p := by
   induction j with

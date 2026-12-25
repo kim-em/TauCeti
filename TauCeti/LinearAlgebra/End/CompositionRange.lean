@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.LinearAlgebra.Exact
 
+set_option doc.verso true
+
 /-!
 # Ranges and kernel dimensions of products of endomorphisms
 
@@ -23,8 +25,8 @@ open LinearMap
 
 namespace Module.End
 
-/-- If `f` splits the module as its kernel plus its range, composing with a commuting
-endomorphism `g` has range `range f ⊓ range g`. No splitting for `g` is needed. -/
+/-- If {lean}`f` splits the module as its kernel plus its range, composing with a commuting
+endomorphism {lean}`g` has range {lean}`range f ⊓ range g`. No splitting for {lean}`g` is needed. -/
 theorem range_mul_eq_inf_of_isCompl_ker_range {R M : Type*} [Semiring R]
     [AddCommGroup M] [Module R M] (f : End R M) {g : End R M} (hfg : Commute f g)
     (hf : IsCompl (ker f) (range f)) : range (f * g) = range f ⊓ range g := by
@@ -47,9 +49,9 @@ theorem range_mul_eq_inf_of_isCompl_ker_range {R M : Type*} [Semiring R]
     have hzero : g k = 0 := hf.disjoint.le_bot ⟨hgk, hgkr⟩
     exact mem_range.mpr ⟨v, by rw [mul_apply_eq_comp, map_add, hzero, zero_add]; exact hcomm v⟩
 
-/-- If `p` is idempotent and commutes with `g`, the kernel of `p * g` is the sum of the kernel of
-`p` and the vectors of the range of `p` killed by `g`. No assumption on `g` beyond commuting with
-`p` is needed. -/
+/-- If {lean}`p` is idempotent and commutes with {lean}`g`, the kernel of $`p \cdot g` is the sum of
+the kernel of {lean}`p` and the vectors of the range of {lean}`p` killed by {lean}`g`. No assumption
+on {lean}`g` beyond commuting with {lean}`p` is needed. -/
 theorem ker_mul_eq_sup_inf_of_isIdempotentElem {R M : Type*} [Semiring R] [AddCommGroup M]
     [Module R M] {p g : End R M} (hpg : Commute p g) (hp : IsIdempotentElem p) :
     ker (p * g) = ker p ⊔ (range p ⊓ ker g) := by

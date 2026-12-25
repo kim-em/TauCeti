@@ -8,25 +8,27 @@ module
 public import TauCeti.RingTheory.Nilpotent.Log
 public import TauCeti.LinearAlgebra.End.JordanChain.Partition
 
+set_option doc.verso true
+
 /-!
 # Jordan type under the finite exponential
 
-For a nilpotent endomorphism `f`, the endomorphisms `exp f - 1` and `f` have the same
+For a nilpotent endomorphism $`f`, the endomorphisms $`\exp f - 1` and $`f` have the same
 kernels and ranges of all powers. In finite dimension they therefore have the same Jordan
-partition and are conjugate. Conversely, the Jordan type of `log u` is that of `u - 1`
-for a unipotent endomorphism `u`.
+partition and are conjugate. Conversely, the Jordan type of $`\log u` is that of $`u - 1`
+for a unipotent endomorphism $`u`.
 
-These comparisons connect the finite exponential/logarithm equivalence with the classification
-of nilpotent and unipotent conjugacy classes. The filtration statements allow any coefficient
-semiring and any module equipped with rational scalar multiplication, without finite dimension.
-The Jordan-partition and conjugacy statements require a finite-dimensional vector space.
-They use the native finite exponential and `IsNilpotent.log`; no topology or analytic convergence
-is involved.
+These comparisons connect the finite exponential/logarithm equivalence with the classification of
+nilpotent and unipotent conjugacy classes. The filtration statements allow any coefficient semiring
+and any module equipped with rational scalar multiplication, without finite dimension. The
+Jordan-partition and conjugacy statements require a finite-dimensional vector space. They use the
+native finite exponential and {name}`IsNilpotent.log`; no topology or analytic convergence is
+involved.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §15.3.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §15.3.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §6.1.
 -/
 
@@ -87,7 +89,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] {K : Type*} [Field K] [Modu
   [FiniteDimensional K V]
 
 /-- The unipotent exponential of a nilpotent endomorphism has the same Jordan block sizes:
-the nilpotent endomorphisms `exp f - 1` and `f` have equal Jordan partitions. -/
+the nilpotent endomorphisms {lean}`exp f - 1` and {lean}`f` have equal Jordan partitions. -/
 @[simp]
 theorem jordanPartition_exp_sub_one (f : End K V) (hf : IsNilpotent f) :
     (exp f - 1).jordanPartition (isNilpotent_exp_sub_one hf) = f.jordanPartition hf := by

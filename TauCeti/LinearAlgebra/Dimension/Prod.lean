@@ -10,41 +10,47 @@ public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a product of modules
 
-Mathlib's `Module.finrank_prod` computes the dimension of `M × M'` for finite free modules. For
-`M × M` no finiteness is needed: if `M` is not finite then neither is `M × M`, and both
-dimensions are `0` by convention. So `finrank (M × M) = 2 * finrank M` for every free module `M`
-over a semiring with the strong rank condition (`Module.finrank_prod_self`).
+Mathlib's {name}`Module.finrank_prod` computes the dimension of $`M \times M'` for finite free
+modules. For $`M \times M` no finiteness is needed: if $`M` is not finite then neither is
+$`M \times M`, and both dimensions are $`0` by convention. So
+$`\operatorname{finrank}(M \times M) = 2 \cdot \operatorname{finrank}(M)` for every free module $`M`
+over a semiring with the strong rank condition ({forward}`Module.finrank_prod_self`).
 
-A free module of positive dimension is finite, so the dimensions of factors of dimensions
-`m + 1` and `n + 1` add without a separate finiteness hypothesis
-(`Module.finrank_prod_eq_succ`). The sum is written `d + 1` together with a proof of
-`(m + 1) + (n + 1) = d + 1`, the form used for products of local orientations. Dimensions cancel:
-a finite module `M` isomorphic to `M × M'` forces `finrank M' = 0`
-(`LinearEquiv.finrank_eq_zero_of_self_prod`).
+A free module of positive dimension is finite, so the dimensions of factors of dimensions $`m + 1`
+and $`n + 1` add without a separate finiteness hypothesis ({forward}`Module.finrank_prod_eq_succ`).
+The sum is written $`d + 1` together with a proof of $`(m + 1) + (n + 1) = d + 1`, the form used for
+products of local orientations. Dimensions cancel: a finite module $`M` isomorphic to $`M \times M'`
+forces {forward_lean (ns := Module)}`finrank M' = 0`
+({forward}`LinearEquiv.finrank_eq_zero_of_self_prod`).
 
-For a finite-dimensional vector space `V` over a field `K`, the space `V × V^* × K`, the linear
-model of the one-jet space of `V`, has dimension `2 * finrank K V + 1`
-(`Module.finrank_prod_dual_prod_self`).
+For a finite-dimensional vector space $`V` over a field $`K`, the space $`V \times V^* \times K`,
+the linear model of the one-jet space of $`V`, has dimension
+$`2 \cdot \operatorname{finrank}(K, V) + 1` ({forward}`Module.finrank_prod_dual_prod_self`).
 
-Without freeness, rank is still additive on products over any ring with the rank-nullity
-property, for instance any domain: the first projection `M × N → M` is onto with kernel `N`
-(`Module.rank_prod_of_hasRankNullity`). For modules of finite rank this gives the same formula
-for `finrank` (`Module.finrank_prod_of_hasRankNullity`).
+Without freeness, rank is still additive on products over any ring with the rank-nullity property,
+for instance any domain: the first projection $`M \times N \to M` is onto with kernel $`N`
+({forward}`Module.rank_prod_of_hasRankNullity`). For modules of finite rank this gives the same
+formula for {forward_lean (ns := Module)}`finrank`
+({forward}`Module.finrank_prod_of_hasRankNullity`).
 
-The same formula holds for the product `p.prod q` of finite free submodules
-(`Submodule.finrank_prod`).
+The same formula holds for the product $`p \times q` of finite free submodules
+({forward}`Submodule.finrank_prod`).
 
-A surjection `φ : K → A × B` of vector spaces with kernel `S` identifies `K ⧸ S` with `A × B`, so
-`dim (K ⧸ S) = dim A + dim B` when `K ⧸ S` is finite dimensional
-(`LinearMap.finrank_quotient_eq_finrank_add_finrank_of_surjective`).
+A surjection $`\varphi : K \to A \times B` of vector spaces with kernel $`S` identifies $`K / S`
+with $`A \times B`, so $`\dim (K / S) = \dim A + \dim B` when $`K / S` is finite dimensional
+({forward}`LinearMap.finrank_quotient_eq_finrank_add_finrank_of_surjective`).
 
-Over a division ring, a plane in `P₁ × P₂` spanned by nonzero coordinate-axis vectors `(a, 0)`
-and `(0, b)` with `a ∈ F₁ ↔ b ∈ F₂` meets the product subspace `F₁.prod F₂` in dimension `0` or
-`2` (`Submodule.finrank_inf_prod_eq_zero_or_eq_two`).
+Over a division ring, a plane in $`P_1 \times P_2` spanned by nonzero coordinate-axis vectors
+$`(a, 0)` and $`(0, b)` with $`a \in F_1 \leftrightarrow b \in F_2` meets the product subspace
+{name}`Submodule.prod` of $`F₁` and $`F₂` in dimension $`0` or $`2`
+({forward}`Submodule.finrank_inf_prod_eq_zero_or_eq_two`).
 -/
 
 public section
@@ -54,7 +60,8 @@ namespace Module
 variable (R M : Type*) [Semiring R] [StrongRankCondition R] [AddCommMonoid M] [Module R M]
   [Module.Free R M]
 
-/-- The dimension of `M × M` is twice that of `M`, whether or not `M` is finite. -/
+/-- The dimension of $`M \times M` is twice that of {lean}`M`, whether or not {lean}`M` is finite.
+-/
 theorem finrank_prod_self : finrank R (M × M) = 2 * finrank R M := by
   by_cases hM : Module.Finite R M
   · rw [Module.finrank_prod, two_mul]
@@ -69,15 +76,17 @@ theorem finrank_prod_ring [Module.Finite R M] (hM : finrank R M = n) :
     finrank R (M × R) = n + 1 := by
   rw [Module.finrank_prod, finrank_self, hM]
 
-/-- If `M` and `M'` have dimensions `m + 1` and `n + 1`, where `(m + 1) + (n + 1) = d + 1`, then
-`M × M'` has dimension `d + 1`. Both factors are finite because their dimensions are positive. -/
+/-- If {lean}`M` and {lean}`M'` have dimensions $`m + 1` and $`n + 1`, where
+$`(m + 1) + (n + 1) = d + 1`, then $`M \times M'` has dimension $`d + 1`. Both factors are finite
+because their dimensions are positive. -/
 theorem finrank_prod_eq_succ (hM : finrank R M = m + 1) (hM' : finrank R M' = n + 1)
     (hd : m + 1 + (n + 1) = d + 1) : finrank R (M × M') = d + 1 := by
   have := finite_of_finrank_eq_succ hM
   have := finite_of_finrank_eq_succ hM'
   rw [Module.finrank_prod, hM, hM', hd]
 
-/-- If a finite module `M` is isomorphic to `M × M'`, then `M'` has dimension `0`. -/
+/-- If a finite module {lean}`M` is isomorphic to $`M \times M'`, then {lean}`M'` has dimension
+$`0`. -/
 theorem _root_.LinearEquiv.finrank_eq_zero_of_self_prod [Module.Finite R M] (e : M ≃ₗ[R] M × M') :
     finrank R M' = 0 := by
   have : Module.Finite R M' :=
@@ -87,8 +96,8 @@ theorem _root_.LinearEquiv.finrank_eq_zero_of_self_prod [Module.Finite R M] (e :
   rw [Module.finrank_prod] at h
   omega
 
-/-- The dimension of `V × V^* × K` is `2 * finrank K V + 1` for a finite-dimensional vector space
-`V` over a field `K`. -/
+/-- The dimension of $`V \times V^* \times K` is {lean}`2 * finrank K V + 1` for a
+finite-dimensional vector space {lean}`V` over a field {lean}`K`. -/
 theorem finrank_prod_dual_prod_self (K V : Type*) [Field K] [AddCommGroup V] [Module K V]
     [Module.Finite K V] : finrank K (V × Dual K V × K) = 2 * finrank K V + 1 := by
   rw [Module.finrank_prod, Module.finrank_prod, Subspace.dual_finrank_eq, finrank_self]
@@ -101,8 +110,8 @@ universe u
 variable {R : Type*} [Ring R] (M N : Type u) [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] [HasRankNullity.{u} R]
 
-/-- Over a ring with the rank-nullity property, rank is additive on products: the first
-projection `M × N → M` is onto with kernel `N`. No freeness or finiteness is needed. -/
+/-- Over a ring with the rank-nullity property, rank is additive on products: the first projection
+$`M \times N \to M` is onto with kernel {lean}`N`. No freeness or finiteness is needed. -/
 theorem rank_prod_of_hasRankNullity :
     Module.rank R (M × N) = Module.rank R M + Module.rank R N := by
   rw [← (LinearMap.fst R M N).rank_range_add_rank_ker, LinearMap.range_eq_top.2 Prod.fst_surjective,
@@ -110,8 +119,8 @@ theorem rank_prod_of_hasRankNullity :
     rank_range_of_injective _ LinearMap.inr_injective]
 
 variable {M N} in
-/-- Over a ring with the rank-nullity property, `finrank` is additive on products of modules of
-finite rank. -/
+/-- Over a ring with the rank-nullity property, {name}`finrank` is additive on products of modules
+of finite rank. -/
 theorem finrank_prod_of_hasRankNullity (hM : Module.rank R M < Cardinal.aleph0)
     (hN : Module.rank R N < Cardinal.aleph0) :
     finrank R (M × N) = finrank R M + finrank R N := by
@@ -123,8 +132,8 @@ end Module
 
 namespace LinearMap
 
-/-- If `φ : K → A × B` is surjective with kernel `S`, and `K ⧸ S` is finite dimensional, then
-`dim (K ⧸ S) = dim A + dim B`. -/
+/-- If $`\varphi : K \to A \times B` is surjective with kernel {lean}`S`, and $`K / S` is finite
+dimensional, then $`\dim (K / S) = \dim A + \dim B`. -/
 theorem finrank_quotient_eq_finrank_add_finrank_of_surjective {k K A B : Type*}
     [DivisionRing k] [AddCommGroup K] [Module k K] [AddCommGroup A] [Module k A] [AddCommGroup B]
     [Module k B] {S : Submodule k K} [Module.Finite k (K ⧸ S)] (φ : K →ₗ[k] A × B)
@@ -147,7 +156,7 @@ section Prod
 variable {R M M' : Type*} [Semiring R] [StrongRankCondition R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid M'] [Module R M']
 
-/-- The dimension of the product `p.prod q` of finite free submodules is the sum of their
+/-- The dimension of the product {lean}`p.prod q` of finite free submodules is the sum of their
 dimensions. -/
 @[simp]
 theorem finrank_prod (p : Submodule R M) (q : Submodule R M') [Module.Free R p]
@@ -160,8 +169,9 @@ end Prod
 variable {K P₁ P₂ : Type*} [DivisionRing K] [AddCommGroup P₁] [Module K P₁] [AddCommGroup P₂]
   [Module K P₂]
 
-/-- If a plane `X ≤ P₁ × P₂` contains the coordinate-axis vectors `(a, 0)` and `(0, b)` with
-`a ≠ 0`, `b ≠ 0`, and `a ∈ F₁ ↔ b ∈ F₂`, then `X ⊓ F₁.prod F₂` has dimension `0` or `2`. -/
+/-- If a plane $`X \le P_1 \times P_2` contains the coordinate-axis vectors $`(a, 0)` and $`(0, b)`
+with $`a \ne 0`, $`b \ne 0`, and $`a \in F_1 \leftrightarrow b \in F_2`, then {lean}`X ⊓ F₁.prod F₂`
+has dimension $`0` or $`2`. -/
 theorem finrank_inf_prod_eq_zero_or_eq_two {X : Submodule K (P₁ × P₂)} (hX : finrank K X = 2)
     {F₁ : Submodule K P₁} {F₂ : Submodule K P₂} {a : P₁} {b : P₂} (ha : a ≠ 0) (hb : b ≠ 0)
     (haX : (a, 0) ∈ X) (hbX : (0, b) ∈ X) (hab : a ∈ F₁ ↔ b ∈ F₂) :

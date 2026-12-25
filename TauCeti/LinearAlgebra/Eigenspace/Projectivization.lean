@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Eigenspace.Finite
 
+set_option doc.verso true
+
 /-!
 # Eigenlines in projective space
 
@@ -29,7 +31,7 @@ namespace Module.End
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {T : End K V}
 
-/-- The lines contained in an eigenspace of `T`. -/
+/-- The lines contained in an eigenspace of {lean}`T`. -/
 def eigenlines (T : End K V) : Set (ℙ K V) := {p | ∃ a : K, p.submodule ≤ T.eigenspace a}
 
 /-- A projective point is an eigenline if and only if its line lies in an eigenspace. -/

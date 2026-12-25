@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Determinant.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splittings and naturality of the determinant line of a short exact sequence
 
-For a short exact sequence `0 → U → V → W → 0` of finite-dimensional vector spaces, with maps
-`f : U → V` and `g : V → W`, the isomorphism `det U ⊗ det W ≃ det V`
-(`TauCeti.detLineShortExactEquiv`) is the exterior product after any splitting: for every linear
-section `s` of `g`, the image of `a ⊗ w` in the exterior algebra of `V` is the product of the image
-of `a` along `f` with the image of `w` along `s`
-(`TauCeti.coe_detLineShortExactEquiv_tmul_eq_map_mul_map`). The product does not depend on `s`,
-since two sections differ by a map into `f U`, whose top exterior power is already a factor. Along
-a lift `l` of an automorphism `e` of `W` instead of a section, the product is `det e` times the
-isomorphism (`TauCeti.map_mul_map_eq_det_smul_coe_detLineShortExactEquiv`); for instance, a lift
-whose composite with `g` is block triangular with identity diagonal blocks gives the isomorphism
-itself.
+For a short exact sequence $`0 \to U \to V \to W \to 0` of finite-dimensional vector spaces, with
+maps $`f : U \to V` and $`g : V \to W`, the isomorphism $`\det U \otimes \det W \simeq \det V`
+({name}`TauCeti.detLineShortExactEquiv`) is the exterior product after any splitting: for every
+linear section $`s` of $`g`, the image of $`a \otimes w` in the exterior algebra of $`V` is the
+product of the image of $`a` along $`f` with the image of $`w` along $`s`
+({forward}`TauCeti.coe_detLineShortExactEquiv_tmul_eq_map_mul_map`). The product does not depend on
+$`s`, since two sections differ by a map into $`f(U)`, whose top exterior power is already a factor.
+Along a lift $`l` of an automorphism $`e` of $`W` instead of a section, the product is $`\det e`
+times the isomorphism ({forward}`TauCeti.map_mul_map_eq_det_smul_coe_detLineShortExactEquiv`); for
+instance, a lift whose composite with $`g` is block triangular with identity diagonal blocks gives
+the isomorphism itself.
 
 Consequently the isomorphism is natural for isomorphisms of short exact sequences
-(`TauCeti.detLineCongr_detLineShortExactEquiv`): if `eU`, `eV` and `eW` are isomorphisms
-intertwining two short exact sequences, then `det eV` carries the isomorphism of the first sequence
-to that of the second, after `det eU ⊗ det eW`. For instance, the exchange of factors of a fibre
-product intertwines the two short exact sequences cutting the fibre products out of `X × Y` and
-`Y × X` with the negation of the base (`TauCeti.LinearAlgebra.Determinant.FiberProduct`).
+({forward}`TauCeti.detLineCongr_detLineShortExactEquiv`): if $`e_U`, $`e_V` and $`e_W` are
+isomorphisms intertwining two short exact sequences, then $`\det e_V` carries the isomorphism of the
+first sequence to that of the second, after $`\det e_U \otimes \det e_W`. For instance, the exchange
+of factors of a fibre product intertwines the two short exact sequences cutting the fibre products
+out of $`X \times Y` and $`Y \times X` with the negation of the base
+({module -checked}`TauCeti.LinearAlgebra.Determinant.FiberProduct`).
 
 ## Main results
 
-* `TauCeti.coe_detLineShortExactEquiv_tmul_eq_map_mul_map`: the isomorphism is the exterior product
-  along `f` and any section of `g`.
-* `TauCeti.map_mul_map_eq_det_smul_coe_detLineShortExactEquiv`: along a lift of an automorphism `e`
-  of the quotient instead of a section, the exterior product is `det e` times the isomorphism.
-* `TauCeti.detLineCongr_detLineShortExactEquiv`: its naturality for isomorphisms of short exact
-  sequences.
+* {forward}`TauCeti.coe_detLineShortExactEquiv_tmul_eq_map_mul_map`: the isomorphism is the exterior
+  product along $`f` and any section of $`g`.
+* {forward}`TauCeti.map_mul_map_eq_det_smul_coe_detLineShortExactEquiv`: along a lift of an
+  automorphism $`e` of the quotient instead of a section, the exterior product is $`\det e` times
+  the isomorphism.
+* {forward}`TauCeti.detLineCongr_detLineShortExactEquiv`: its naturality for isomorphisms of short
+  exact sequences.
 -/
 
 public section
@@ -52,9 +57,10 @@ variable {K : Type*} [Field K] {U V W : Type*} [AddCommGroup U] [Module K U] [Ad
   {f : U →ₗ[K] V} {g : V →ₗ[K] W} (hf : Function.Injective f) (hfg : Function.Exact f g)
   (hg : Function.Surjective g)
 
-/-- **`TauCeti.detLineShortExactEquiv` is the exterior product after a splitting.** For any linear
-section `s` of `g`, the image of `a ⊗ w` in the exterior algebra of `V` is the product of the
-images of `a` along `f` and of `w` along `s`. -/
+/-- *{name}`TauCeti.detLineShortExactEquiv` is the exterior product after a splitting.* For any
+linear section {lean}`s` of {lean}`g`, the image of $`a \otimes w` in the exterior algebra of
+{lean}`V` is the product of the images of {lean}`a` along {lean}`f` and of {lean}`w` along
+{lean}`s`. -/
 theorem coe_detLineShortExactEquiv_tmul_eq_map_mul_map {s : W →ₗ[K] V}
     (hs : g ∘ₗ s = LinearMap.id) (a : detLine K U) (w : detLine K W) :
     (detLineShortExactEquiv hf hfg hg (a ⊗ₜ w) : ExteriorAlgebra K V) =
@@ -67,10 +73,11 @@ theorem coe_detLineShortExactEquiv_tmul_eq_map_mul_map {s : W →ₗ[K] V}
   rw [hb] at key
   simp [TensorProduct.tmul_smul, key, ExteriorAlgebra.map_apply_ιMulti]
 
-/-- **Lifting an automorphism of the quotient.** If `l : W → V` lifts an automorphism `e` of `W`
-along `g`, that is `g ∘ l = e`, then the product of the images of `a` along `f` and of `w` along
-`l` is `det e` times the image of `a ⊗ w` under `TauCeti.detLineShortExactEquiv`. For `e` the
-identity this is `TauCeti.coe_detLineShortExactEquiv_tmul_eq_map_mul_map`. -/
+/-- *Lifting an automorphism of the quotient.* If $`l : W \to V` lifts an automorphism {lean}`e` of
+{lean}`W` along {lean}`g`, that is $`g \circ l = e`, then the product of the images of {lean}`a`
+along {lean}`f` and of {lean}`w` along {lean}`l` is $`\det e` times the image of $`a \otimes w`
+under {name}`TauCeti.detLineShortExactEquiv`. For {lean}`e` the identity this is
+{name}`TauCeti.coe_detLineShortExactEquiv_tmul_eq_map_mul_map`. -/
 theorem map_mul_map_eq_det_smul_coe_detLineShortExactEquiv {l : W →ₗ[K] V} (e : W ≃ₗ[K] W)
     (he : g ∘ₗ l = e.toLinearMap) (a : detLine K U) (w : detLine K W) :
     ExteriorAlgebra.map f (a : ExteriorAlgebra K U) *
@@ -94,10 +101,11 @@ variable {U' V' W' : Type*} [AddCommGroup U'] [Module K U'] [AddCommGroup V'] [M
   {f' : U' →ₗ[K] V'} {g' : V' →ₗ[K] W'} (hf' : Function.Injective f') (hfg' : Function.Exact f' g')
   (hg' : Function.Surjective g')
 
-/-- **Naturality of `TauCeti.detLineShortExactEquiv`.** For isomorphisms `eU`, `eV` and `eW`
-intertwining the short exact sequences `0 → U → V → W → 0` and `0 → U' → V' → W' → 0`, the
-isomorphism `det V ≃ det V'` induced by `eV` takes the isomorphism of the first sequence to that of
-the second, after `det eU ⊗ det eW`. -/
+/-- *Naturality of {name}`TauCeti.detLineShortExactEquiv`.* For isomorphisms {lean}`eU`, {lean}`eV`
+and {lean}`eW` intertwining the short exact sequences $`0 \to U \to V \to W \to 0` and
+$`0 \to U' \to V' \to W' \to 0`, the isomorphism $`\det V \simeq \det V'` induced by {lean}`eV`
+takes the isomorphism of the first sequence to that of the second, after
+$`\det e_U \otimes \det e_W`. -/
 theorem detLineCongr_detLineShortExactEquiv (eU : U ≃ₗ[K] U') (eV : V ≃ₗ[K] V')
     (eW : W ≃ₗ[K] W') (hfe : f' ∘ₗ eU.toLinearMap = eV.toLinearMap ∘ₗ f)
     (hge : g' ∘ₗ eV.toLinearMap = eW.toLinearMap ∘ₗ g) (t : detLine K U ⊗[K] detLine K W) :

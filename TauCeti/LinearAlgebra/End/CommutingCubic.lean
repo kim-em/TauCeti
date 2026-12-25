@@ -10,23 +10,28 @@ public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commuting endomorphisms with the cubics `N³ = 4 N` and `P³ = -4 P`
+# Commuting endomorphisms with the cubics $`N^3 = 4 N` and $`P^3 = -4 P`
 
-Let `N`, `P` be commuting endomorphisms of a vector space over a field of characteristic other
-than two, with `N³ = 4 N` and `P³ = -4 P`. Then a vector killed by some power of `N + P` is
-killed by `N` and by `P`: the generalized kernel of `N + P` is the joint kernel of `N` and `P`.
+Let $`N`, $`P` be commuting endomorphisms of a vector space over a field of characteristic other
+than two, with $`N^3 = 4 N` and $`P^3 = -4 P`. Then a vector killed by some power of $`N + P` is
+killed by $`N` and by $`P`: the generalized kernel of $`N + P` is the joint kernel of $`N` and $`P`.
 
-These are the cubics satisfied by `ad x` and `ad y` for `x * x = 1` and `y * y = -1` in an
-associative algebra (`LieAlgebra.ad_pow_three_eq_smul_ad`), which is how the Engel subalgebra of
-`x + y` is computed in `LieSubalgebra.lie_eq_zero_and_lie_eq_zero_of_mem_engel_add`.
+These are the cubics satisfied by $`\operatorname{ad}(x)` and $`\operatorname{ad}(y)` for
+$`x \cdot x = 1` and $`y \cdot y = -1` in an associative algebra
+({name (scope := "TauCeti.Algebra.Lie.OfAssociative")}`LieAlgebra.ad_pow_three_eq_smul_ad`), which
+is how the Engel subalgebra of $`x + y` is computed in
+{name (scope := "TauCeti.Algebra.Lie.Subalgebra.Engel")}`LieSubalgebra.lie_eq_zero_and_lie_eq_zero_of_mem_engel_add`.
 
 ## Main results
 
-* `Module.End.apply_eq_zero_and_apply_eq_zero_of_pow_add_apply_eq_zero`: for commuting `N`, `P`
-  with `N³ = 4 N` and `P³ = -4 P`, every vector killed by a power of `N + P` is killed by `N` and
-  by `P`.
+* {forward}`Module.End.apply_eq_zero_and_apply_eq_zero_of_pow_add_apply_eq_zero`: for commuting
+  $`N`, $`P` with $`N^3 = 4 N` and $`P^3 = -4 P`, every vector killed by a power of $`N + P` is
+  killed by $`N` and by $`P`.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace Module.End
 variable {R M : Type*} [Field R] [NeZero (2 : R)] [AddCommGroup M] [Module R M]
   {N P : Module.End R M}
 
-/-- For commuting endomorphisms `N`, `P` with `N³ = 4 N` and `P³ = -4 P`, if `N` and `P` both kill
-`u = N w + P w`, then they both kill `w`. -/
+/-- For commuting endomorphisms {lean}`N`, {lean}`P` with $`N^3 = 4 N` and $`P^3 = -4 P`, if
+{lean}`N` and {lean}`P` both kill $`u =` {lean}`N w + P w`, then they both kill {lean}`w`. -/
 private theorem eq_zero_of_apply_add_apply_eq_zero (hN : N ^ 3 = (4 : R) • N)
     (hP : P ^ 3 = -((4 : R) • P)) (hNP : Commute N P) {w : M} (h₁ : N (N w + P w) = 0)
     (h₂ : P (N w + P w) = 0) : N w = 0 ∧ P w = 0 := by
@@ -74,8 +79,8 @@ private theorem eq_zero_of_apply_add_apply_eq_zero (hN : N ^ 3 = (4 : R) • N)
   have hNw' : N w = 0 := (smul_eq_zero.1 hNw).resolve_left h4
   exact ⟨hNw', hPN'.trans hNw'⟩
 
-/-- For commuting endomorphisms `N`, `P` with `N³ = 4 N` and `P³ = -4 P`, every vector killed by a
-power of `N + P` is killed by `N` and by `P`. -/
+/-- For commuting endomorphisms {lean}`N`, {lean}`P` with $`N^3 = 4 N` and $`P^3 = -4 P`, every
+vector killed by a power of $`N + P` is killed by {lean}`N` and by {lean}`P`. -/
 theorem apply_eq_zero_and_apply_eq_zero_of_pow_add_apply_eq_zero (hN : N ^ 3 = (4 : R) • N)
     (hP : P ^ 3 = -((4 : R) • P)) (hNP : Commute N P) (n : ℕ) {w : M}
     (hw : ((N + P) ^ n) w = 0) : N w = 0 ∧ P w = 0 := by

@@ -10,29 +10,33 @@ public import TauCeti.Combinatorics.Enumerative.Partition.Basic
 public import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 public import TauCeti.LinearAlgebra.End.JordanChain.Basic
 import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jordan partition of a nilpotent endomorphism
 
-The lengths of a Jordan-chain basis form a native `Nat.Partition` of the dimension.
+The lengths of a Jordan-chain basis form a native {name}`Nat.Partition` of the dimension.
 This partition is independent of the chosen chains: the multiplicity of each positive
 part is the drop in successive increases of the kernel dimensions. Conversely,
 the partition recovers all those dimensions, and therefore completely determines
 conjugacy of nilpotent endomorphisms between finite-dimensional vector spaces.
 
-`Module.End.jordanPartition` makes this invariant available without choosing chains.
-`Module.End.JordanChainBasis.jordanPartition_eq` identifies it with any supplied chain
-basis, and `Module.End.exists_linearEquiv_conj_eq_iff_jordanPartition_parts_eq` gives the
+{forward}`Module.End.jordanPartition` makes this invariant available without choosing chains.
+{forward}`Module.End.JordanChainBasis.jordanPartition_eq` identifies it with any supplied chain
+basis, and {forward}`Module.End.exists_linearEquiv_conj_eq_iff_jordanPartition_parts_eq` gives the
 conjugacy criterion. No algebraic closure or characteristic assumption is needed.
 
 The dominance order on Jordan partitions compares ranks of powers:
-`Module.End.jordanPartition_dominates_jordanPartition_iff` says that the Jordan partition of `f`
-dominates that of `g` exactly when `rank (g ^ k) ≤ rank (f ^ k)` for every `k`. For nilpotent
-matrices this is the combinatorial side of the description of orbit closures by dominance.
+{forward}`Module.End.jordanPartition_dominates_jordanPartition_iff` says that the Jordan partition
+of $`f` dominates that of $`g` exactly when
+$`\operatorname{rank} (g^k) \le \operatorname{rank} (f^k)` for every $`k`. For nilpotent matrices
+this is the combinatorial side of the description of orbit closures by dominance.
 
 ## References
 
-* P. R. Halmos, *Finite-Dimensional Vector Spaces*, §57.
+* P. R. Halmos, _Finite-Dimensional Vector Spaces_, §57.
 -/
 
 public section
@@ -84,8 +88,8 @@ theorem count_partition_parts_succ (c : f.JordanChainBasis ι) (k : ℕ) :
           finrank K (LinearMap.ker (f ^ (k + 1)))) := by
   rw [c.count_partition_parts, c.card_len_eq_add_one]
 
-/-- The number of parts larger than `k` is the increase in kernel dimension from
-power `k` to power `k + 1`. -/
+/-- The number of parts larger than {lean}`k` is the increase in kernel dimension from
+power {lean}`k` to power $`k + 1`. -/
 theorem card_filter_partition_parts (c : f.JordanChainBasis ι) (k : ℕ) :
     (c.partition.parts.filter (k < ·)).card =
       finrank K (LinearMap.ker (f ^ (k + 1))) - finrank K (LinearMap.ker (f ^ k)) := by
@@ -113,13 +117,13 @@ private theorem exists_partition_count_eq (f : End K V) (hf : IsNilpotent f) :
   exact ⟨c.partition, c.count_partition_parts_succ⟩
 
 /-- The Jordan partition of a nilpotent endomorphism, with each Jordan block contributing
-its size as a part. It is characterized by `count_jordanPartition_parts_succ`. -/
+its size as a part. It is characterized by {forward}`count_jordanPartition_parts_succ`. -/
 noncomputable def jordanPartition (f : End K V) (hf : IsNilpotent f) :
     Nat.Partition (finrank K V) :=
   (f.exists_partition_count_eq hf).choose
 
-/-- The multiplicity of the part `k + 1` is the drop in kernel-dimension increases
-from `k` to `k + 1` and from `k + 1` to `k + 2`. -/
+/-- The multiplicity of the part $`k + 1` is the drop in kernel-dimension increases
+from {lean}`k` to $`k + 1` and from $`k + 1` to $`k + 2`. -/
 theorem count_jordanPartition_parts_succ (f : End K V) (hf : IsNilpotent f) (k : ℕ) :
     (f.jordanPartition hf).parts.count (k + 1) =
       (finrank K (LinearMap.ker (f ^ (k + 1))) - finrank K (LinearMap.ker (f ^ k))) -
@@ -177,16 +181,16 @@ theorem jordanPartition_conj (f : End K V) (e : V ≃ₗ[K] V)
     ((exists_linearEquiv_conj_eq_iff_jordanPartition_parts_eq f (e.conj f)
       ((IsNilpotent.map_iff e.conjRingEquiv.injective).mp h) h).mp ⟨e, rfl⟩).symm
 
-/-- The length of column `k + 1` of the Jordan diagram is the increase in kernel dimension
-from the `k`th to the `(k + 1)`st power. -/
+/-- The length of column $`k + 1` of the Jordan diagram is the increase in kernel dimension
+from the {lean}`k`th to the $`(k + 1)`st power. -/
 theorem card_filter_jordanPartition_parts (f : End K V) (hf : IsNilpotent f) (k : ℕ) :
     ((f.jordanPartition hf).parts.filter (k < ·)).card =
       finrank K (LinearMap.ker (f ^ (k + 1))) - finrank K (LinearMap.ker (f ^ k)) := by
   obtain ⟨ι, _, ⟨c⟩⟩ := exists_jordanChainBasis hf
   rw [c.jordanPartition_eq hf, c.card_filter_partition_parts]
 
-/-- The Jordan partition of `f` dominates that of `g` exactly when, for every `k`, the rank of
-`g ^ k` is at most the rank of `f ^ k`. -/
+/-- The Jordan partition of {lean}`f` dominates that of {lean}`g` exactly when, for every $`k`, the
+rank of $`g^k` is at most the rank of $`f^k`. -/
 theorem jordanPartition_dominates_jordanPartition_iff (f g : End K V) (hf : IsNilpotent f)
     (hg : IsNilpotent g) :
     (f.jordanPartition hf).Dominates (g.jordanPartition hg) ↔

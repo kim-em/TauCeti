@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Submodule.Dual
 public import TauCeti.LinearAlgebra.Dual.RightAction
 
+set_option doc.verso true
+
 /-!
 # Dual module maps and minimality
 
@@ -16,9 +18,9 @@ of the original kernel, and in finite dimension an essential dual range is equiv
 superfluous original kernel. Thus dualizing preserves the minimality condition on the maps in
 projective covers and injective envelopes.
 
-As in `TauCeti.linearMapRightAction`, the dual actions are specified by equivariant linear
+As in {name}`TauCeti.linearMapRightAction`, the dual actions are specified by equivariant linear
 identifications, rather than competing global instances on linear-map types. The range
-calculation reuses Mathlib's `LinearMap.range_dualMap_eq_dualAnnihilator_ker`.
+calculation reuses Mathlib's {name}`LinearMap.range_dualMap_eq_dualAnnihilator_ker`.
 
 ## References
 

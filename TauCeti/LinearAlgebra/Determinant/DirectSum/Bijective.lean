@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums with a bijective summand
 
-For linear maps `f : M → N` and `g : M' → N'` with finite-dimensional kernels and cokernels, the
-direct sum isomorphism `LinearMap.detLineProdMapEquiv : det (f ⊕ g) ≃ det f ⊗ det g` identifies
-the determinant line of `f.prodMap g` with the tensor product of the determinant lines of the
-summands. When `f` is bijective its kernel and cokernel vanish, the kernel and cokernel of
-`f.prodMap g` are those of `g` (`LinearMap.kerProdMapEquivOfInjective`,
-`LinearMap.cokerProdMapEquivOfSurjective`), and `det f` has the generator given by bijectivity
-(`LinearMap.detLineEquivOfBijective`). This file shows that, read through these identifications,
-the direct sum of that generator with `y ∈ det g` is `y` itself, with no sign
-(`LinearMap.detLineProdMapEquiv_symm_detLineEquivOfBijective_symm_one_tmul`). So a bijective
-summand can be dropped from a direct sum without changing orientations.
+For linear maps $`f : M \to N` and $`g : M' \to N'` with finite-dimensional kernels and cokernels,
+the direct sum isomorphism {name}`LinearMap.detLineProdMapEquiv`
+($`\det(f \oplus g) \simeq \det f \otimes \det g`) identifies the determinant line of
+$`\operatorname{prodMap}(f, g)` with the tensor product of the determinant lines of the summands.
+When $`f` is bijective its kernel and cokernel vanish, the kernel and cokernel of
+$`\operatorname{prodMap}(f, g)` are those of $`g` ({name}`LinearMap.kerProdMapEquivOfInjective`,
+{name}`LinearMap.cokerProdMapEquivOfSurjective`), and $`\det f` has the generator given by
+bijectivity ({name}`LinearMap.detLineEquivOfBijective`). This file shows that, read through these
+identifications, the direct sum of that generator with $`y \in \det g` is $`y` itself, with no sign
+({forward}`LinearMap.detLineProdMapEquiv_symm_detLineEquivOfBijective_symm_one_tmul`). So a
+bijective summand can be dropped from a direct sum without changing orientations.
 
-The underlying fact on spaces is that for `U` of dimension zero, `TauCeti.detLineProdEquiv`
-sends `1 ⊗ b` to the image of `b` under any isomorphism `W ≃ U × W` with second component the
-identity (`TauCeti.detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul`). In particular,
-if `W` has dimension zero too, it sends `1 ⊗ 1` to `1`
-(`TauCeti.detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul_symm_one`).
+The underlying fact on spaces is that for $`U` of dimension zero, {name}`TauCeti.detLineProdEquiv`
+sends $`1 \otimes b` to the image of $`b` under any isomorphism $`W \simeq U \times W` with second
+component the identity
+({forward}`TauCeti.detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul`). In particular, if
+$`W` has dimension zero too, it sends $`1 \otimes 1` to $`1`
+({forward}`TauCeti.detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul_symm_one`).
 
 This is the step that compares the determinant line of a block operator whose upper left block is
 invertible with the determinant line of its Schur complement
-(`TauCeti.Analysis.Fredholm.DeterminantLine.SchurComplement`).
+({module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.SchurComplement`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
 -/
 
 public section
@@ -46,9 +51,10 @@ namespace TauCeti
 variable {K : Type*} [Field K] {U W : Type*} [AddCommGroup U] [Module K U] [AddCommGroup W]
   [Module K W] [FiniteDimensional K U] [FiniteDimensional K W]
 
-/-- **A zero-dimensional factor of a product.** If `U` has dimension zero,
-`TauCeti.detLineProdEquiv` sends `1 ⊗ b`, for the generator `1` of `det U`, to the image of
-`b ∈ det W` under any isomorphism `e : W ≃ U × W` whose second component is the identity. -/
+/-- *A zero-dimensional factor of a product.* If {lean}`U` has dimension zero,
+{name}`TauCeti.detLineProdEquiv` sends $`1 \otimes b`, for the generator $`1` of $`\det U`, to the
+image of $`b \in \det W` under any isomorphism $`e : W \simeq U \times W` whose second component is
+the identity. -/
 theorem detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul (h : finrank K U = 0)
     (e : W ≃ₗ[K] U × W) (he : ∀ w, (e w).2 = w) (b : detLine K W) :
     detLineProdEquiv K U W ((detLineEquivOfFinrankEqZero h).symm 1 ⊗ₜ b) =
@@ -61,9 +67,9 @@ theorem detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul (h : finrank 
     detLineEquivOfFinrankEqZero_symm_one, exteriorPower.ιMulti_apply_coe,
     ExteriorAlgebra.ιMulti_of_eq_zero h, map_one, one_mul, hinr]
 
-/-- **Two zero-dimensional factors.** If `U` and `W` have dimension zero,
-`TauCeti.detLineProdEquiv` sends the tensor product of the generators `1` of `det U` and `det W`
-to the generator `1` of `det (U × W)`. -/
+/-- *Two zero-dimensional factors.* If {lean}`U` and {lean}`W` have dimension zero,
+{name}`TauCeti.detLineProdEquiv` sends the tensor product of the generators $`1` of $`\det U` and
+$`\det W` to the generator $`1` of $`\det (U \times W)`. -/
 theorem detLineProdEquiv_detLineEquivOfFinrankEqZero_symm_one_tmul_symm_one
     (hU : finrank K U = 0) (hW : finrank K W = 0) (hUW : finrank K (U × W) = 0) :
     detLineProdEquiv K U W ((detLineEquivOfFinrankEqZero hU).symm 1 ⊗ₜ
@@ -84,11 +90,12 @@ variable {K : Type*} [Field K] {M N M' N' : Type*} [AddCommGroup M] [Module K M]
   {f : M →ₗ[K] N} (g : M' →ₗ[K] N') [FiniteDimensional K (ker f)] [FiniteDimensional K (ker g)]
   [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (N' ⧸ range g)]
 
-/-- **Dropping a bijective summand.** For a bijective `f`, the direct sum isomorphism sends the
-direct sum of the generator of `det f` given by bijectivity and `y ∈ det g` to the image of `y`
-under the identifications `ker (f.prodMap g) ≃ ker g` and `coker (f.prodMap g) ≃ coker g` by the
-second component. The Koszul sign of `LinearMap.detLineProdMapEquiv` is `1`, since the cokernel
-of `f` vanishes. -/
+/-- *Dropping a bijective summand.* For a bijective {lean}`f`, the direct sum isomorphism sends the
+direct sum of the generator of $`\det f` given by bijectivity and $`y \in \det g` to the image of
+{lean}`y` under the identifications {lean}`ker (f.prodMap g) ≃ ker g` and
+$`\operatorname{coker}(\operatorname{prodMap}(f, g)) \simeq \operatorname{coker}(g)` by the second
+component. The Koszul sign of {name}`LinearMap.detLineProdMapEquiv` is $`1`, since the cokernel of
+{lean}`f` vanishes. -/
 theorem detLineProdMapEquiv_symm_detLineEquivOfBijective_symm_one_tmul (hf : Function.Bijective f)
     (y : g.detLine) :
     (detLineProdMapEquiv f g).symm ((detLineEquivOfBijective hf).symm 1 ⊗ₜ y) =

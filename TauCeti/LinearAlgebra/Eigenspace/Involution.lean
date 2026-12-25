@@ -12,57 +12,63 @@ public import TauCeti.RingTheory.Idempotents.SquareRootOne
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.End.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenspace projections of an involution
 
-Let `g` be an involution of a module `Y` over a commutative ring `k` in which `2` is invertible,
-and let `μ : k` with `μ * μ = 1`. Then `μ • g` squares to `1`, so `½ (1 + μ g)`
-(`TauCeti.halfOneAdd k (μ • g)`) projects `Y` onto the `μ`-eigenspace of `g`. It fixes that
-eigenspace and kills the `-μ`-eigenspace, and the projections for `μ` and `-μ` add up to the
-identity.
+Let $`g` be an involution of a module $`Y` over a commutative ring $`k` in which $`2` is invertible,
+and let $`\mu : k` with $`\mu \cdot \mu = 1`. Then $`\mu \cdot g` squares to $`1`, so
+$`\tfrac{1}{2}(1 + \mu g)` ({name}`TauCeti.halfOneAdd` of $`\mu \cdot g` over $`k`) projects $`Y`
+onto the $`\mu`-eigenspace of $`g`. It fixes that eigenspace and kills the $`-\mu`-eigenspace, and
+the projections for $`\mu` and $`-\mu` add up to the identity.
 
 ## Main definitions
 
-* `Module.End.eigenProjOfInvolutive`: the projection `½ (1 + μ g) : Y → Eig(g, μ)`.
+* {forward}`Module.End.eigenProjOfInvolutive`: the projection
+  $`\tfrac{1}{2}(1 + \mu g) : Y \to \operatorname{Eig}(g, \mu)`.
 
 ## Main results
 
-* `Module.End.coe_eigenProjOfInvolutive_apply`: the projection is `y ↦ ½ (y + μ g y)`.
-* `Module.End.apply_eigenProjOfInvolutive`: `g` acts by `μ` on its image.
-* `Module.End.eigenProjOfInvolutive_apply_of_mem`: it fixes the `μ`-eigenspace.
-* `Module.End.eigenProjOfInvolutive_apply_of_mem_neg`: it kills the `ν`-eigenspace for `μ ν = -1`.
-* `Module.End.eigenProjOfInvolutive_add_eigenProjOfInvolutive_neg`: the projections for `μ` and
-  `-μ` add up to the identity.
-* `Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`,
-  `Module.End.eigenspace_eq_bot_iff_eq_neg_smul_one`: the `μ`-eigenspace of `g` is trivial only if
-  `g = -μ • 1`, and, if `2` is a non-zero-divisor on `Y`, exactly then; for `μ = 1`, an involution
-  has no nonzero fixed vector exactly when it is `-1`.
-* `Module.End.hasEigenvalue_or_neg_of_involutive`: hence one of these eigenspaces is nonzero if
-  `Y` is nontrivial, with no hypothesis on `2`.
-* `Module.End.finrank_eigenspace_eq_one_of_involutive_of_finrank_eq_two`: on a plane over a
-  field, every `μ`-eigenspace of an involution that is not a scalar is a line, in every
+* {forward}`Module.End.coe_eigenProjOfInvolutive_apply`: the projection is
+  $`y \mapsto \tfrac{1}{2}(y + \mu g(y))`.
+* {forward}`Module.End.apply_eigenProjOfInvolutive`: $`g` acts by $`\mu` on its image.
+* {forward}`Module.End.eigenProjOfInvolutive_apply_of_mem`: it fixes the $`\mu`-eigenspace.
+* {forward}`Module.End.eigenProjOfInvolutive_apply_of_mem_neg`: it kills the $`\nu`-eigenspace for
+  $`\mu \nu = -1`.
+* {forward}`Module.End.eigenProjOfInvolutive_add_eigenProjOfInvolutive_neg`: the projections for
+  $`\mu` and $`-\mu` add up to the identity.
+* {forward}`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`,
+  {forward}`Module.End.eigenspace_eq_bot_iff_eq_neg_smul_one`: the $`\mu`-eigenspace of $`g` is
+  trivial only if $`g = -\mu \cdot 1`, and, if $`2` is a non-zero-divisor on $`Y`, exactly then; for
+  $`\mu = 1`, an involution has no nonzero fixed vector exactly when it is $`-1`.
+* {forward}`Module.End.hasEigenvalue_or_neg_of_involutive`: hence one of these eigenspaces is
+  nonzero if $`Y` is nontrivial, with no hypothesis on $`2`.
+* {forward}`Module.End.finrank_eigenspace_eq_one_of_involutive_of_finrank_eq_two`: on a plane over a
+  field, every $`\mu`-eigenspace of an involution that is not a scalar is a line, in every
   characteristic.
-* `Module.End.exists_apply_eq_one_and_apply_eq_neg_of_involutive`: over a field in which `2` is
-  invertible, a nonzero functional `φ` with `φ ∘ g = -φ` takes the value `1` on the
-  `-1`-eigenspace of `g`.
-* `Module.End.isIdempotentElem_halfOneAdd_of_involutive`: `½ (1 + g)` is idempotent for an
-  involution `g`.
-* `Module.End.range_halfOneAdd_of_involutive`, `Module.End.ker_halfOneAdd`: `½ (1 + g)` has range
-  the `1`-eigenspace and kernel the `-1`-eigenspace of `g`.
-* `Module.End.finrank_centralizer_of_involutive`,
-  `Module.End.finrank_centralizer_inf_ker_trace_of_involutive`: **the centralizer of an
-  involution.** If the `±1`-eigenspaces of an involution `g` of a finite-dimensional vector space
-  have dimensions `a` and `b`, the endomorphisms commuting with `g` form a space of dimension
-  `a ^ 2 + b ^ 2`, and those of trace zero a space of dimension `a ^ 2 + b ^ 2 - 1`.
+* {forward}`Module.End.exists_apply_eq_one_and_apply_eq_neg_of_involutive`: over a field in which
+  $`2` is invertible, a nonzero functional $`\varphi` with $`\varphi \circ g = -\varphi` takes the
+  value $`1` on the $`-1`-eigenspace of $`g`.
+* {forward}`Module.End.isIdempotentElem_halfOneAdd_of_involutive`: $`\tfrac{1}{2}(1 + g)` is
+  idempotent for an involution $`g`.
+* {forward}`Module.End.range_halfOneAdd_of_involutive`, {forward}`Module.End.ker_halfOneAdd`:
+  $`\tfrac{1}{2}(1 + g)` has range the $`1`-eigenspace and kernel the $`-1`-eigenspace of $`g`.
+* {forward}`Module.End.finrank_centralizer_of_involutive`,
+  {forward}`Module.End.finrank_centralizer_inf_ker_trace_of_involutive`: *the centralizer of an
+  involution.* If the $`\pm1`-eigenspaces of an involution $`g` of a finite-dimensional vector space
+  have dimensions $`a` and $`b`, the endomorphisms commuting with $`g` form a space of dimension
+  $`a^2 + b^2`, and those of trace zero a space of dimension $`a^2 + b^2 - 1`.
 
 The last two are the archimedean local counts of Galois deformation theory: for a Galois
-representation `V` of a number field and a real place with complex conjugation `c`, they compute
-`h⁰(⟨c⟩, ad V)` and `h⁰(⟨c⟩, ad⁰ V)`.
+representation $`V` of a number field and a real place with complex conjugation $`c`, they compute
+$`h^0(\langle c\rangle, ad V)` and $`h^0(\langle c\rangle, ad^0 V)`.
 
 ## References
 
-* F. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), §8.4.
 -/
 
@@ -77,8 +83,8 @@ open TauCeti
 variable {k Y : Type*} [CommRing k] [Invertible (2 : k)] [AddCommGroup Y] [Module k Y]
   {g : Module.End k Y}
 
-/-- The projection `½ (1 + μ g)` of `Y` onto the `μ`-eigenspace of an involution `g`, for
-`μ * μ = 1`. -/
+/-- The projection $`\tfrac{1}{2}(1 + \mu g)` of {lean}`Y` onto the {lean}`μ`-eigenspace of an
+involution {lean}`g`, for $`\mu \cdot \mu = 1`. -/
 def eigenProjOfInvolutive (hg : Function.Involutive g) {μ : k} (hμ : μ * μ = 1) :
     Y →ₗ[k] g.eigenspace μ :=
   LinearMap.codRestrict _ (halfOneAdd k (μ • g)) fun y ↦ by
@@ -87,19 +93,20 @@ def eigenProjOfInvolutive (hg : Function.Involutive g) {μ : k} (hμ : μ * μ =
       rw [smul_mul_assoc, smul_smul, hμ, one_smul]
     exact mem_eigenspace_iff.2 (LinearMap.congr_fun h y)
 
-/-- The projection onto the `μ`-eigenspace of an involution is `y ↦ ½ (y + μ g y)`. -/
+/-- The projection onto the {lean}`μ`-eigenspace of an involution is
+$`y \mapsto \tfrac{1}{2}(y + \mu g(y))`. -/
 @[simp]
 theorem coe_eigenProjOfInvolutive_apply (hg : Function.Involutive g) {μ : k} (hμ : μ * μ = 1)
     (y : Y) : (eigenProjOfInvolutive hg hμ y : Y) = (⅟2 : k) • (y + μ • g y) := by
   simp [eigenProjOfInvolutive, halfOneAdd_def]
 
-/-- The involution acts by `μ` on the image of the projection onto its `μ`-eigenspace:
-`g (½ (y + μ g y)) = μ • ½ (y + μ g y)`. -/
+/-- The involution acts by {lean}`μ` on the image of the projection onto its {lean}`μ`-eigenspace:
+$`g(\tfrac{1}{2}(y + \mu g(y))) = \mu \cdot \tfrac{1}{2}(y + \mu g(y))`. -/
 theorem apply_eigenProjOfInvolutive (hg : Function.Involutive g) {μ : k} (hμ : μ * μ = 1)
     (y : Y) : g (eigenProjOfInvolutive hg hμ y) = μ • (eigenProjOfInvolutive hg hμ y : Y) :=
   mem_eigenspace_iff.1 (eigenProjOfInvolutive hg hμ y).property
 
-/-- The projection onto the `μ`-eigenspace fixes the `μ`-eigenspace. -/
+/-- The projection onto the {lean}`μ`-eigenspace fixes the {lean}`μ`-eigenspace. -/
 @[simp]
 theorem eigenProjOfInvolutive_apply_of_mem (hg : Function.Involutive g) {μ : k}
     (hμ : μ * μ = 1) (y : g.eigenspace μ) : eigenProjOfInvolutive hg hμ y = y := by
@@ -107,8 +114,8 @@ theorem eigenProjOfInvolutive_apply_of_mem (hg : Function.Involutive g) {μ : k}
   rw [coe_eigenProjOfInvolutive_apply, mem_eigenspace_iff.1 y.property, smul_smul, hμ, one_smul,
     ← two_smul k, invOf_smul_smul]
 
-/-- The projection onto the `μ`-eigenspace kills the `ν`-eigenspace when `μ ν = -1`, that is, when
-`ν = -μ`. -/
+/-- The projection onto the {lean}`μ`-eigenspace kills the {lean}`ν`-eigenspace when
+$`\mu \nu = -1`, that is, when $`\nu = -\mu`. -/
 @[simp]
 theorem eigenProjOfInvolutive_apply_of_mem_neg (hg : Function.Involutive g) {μ ν : k}
     (hμ : μ * μ = 1) (hν : μ * ν = -1) (y : g.eigenspace ν) :
@@ -117,7 +124,8 @@ theorem eigenProjOfInvolutive_apply_of_mem_neg (hg : Function.Involutive g) {μ 
   rw [coe_eigenProjOfInvolutive_apply, mem_eigenspace_iff.1 y.property, smul_smul, hν, neg_one_smul,
     add_neg_cancel, smul_zero, ZeroMemClass.coe_zero]
 
-/-- The projections onto the `μ`- and `-μ`-eigenspaces of an involution add up to the identity. -/
+/-- The projections onto the {lean}`μ`- and $`-\mu`-eigenspaces of an involution add up to the
+identity. -/
 theorem eigenProjOfInvolutive_add_eigenProjOfInvolutive_neg (hg : Function.Involutive g) {μ : k}
     (hμ : μ * μ = 1) (hμ' : -μ * -μ = 1) (y : Y) :
     (eigenProjOfInvolutive hg hμ y : Y) + eigenProjOfInvolutive hg hμ' y = y := by
@@ -126,9 +134,9 @@ theorem eigenProjOfInvolutive_add_eigenProjOfInvolutive_neg (hg : Function.Invol
   exact LinearMap.congr_fun h y
 
 omit [Invertible (2 : k)] in
-/-- **An involution with a trivial eigenspace is a scalar**: if `μ * μ = 1` and the `μ`-eigenspace
-of an involution `g` is trivial, then `g = -μ • 1`, since each `y + μ g y` is a `μ`-eigenvector. No
-hypothesis on `2` is needed. -/
+/-- *An involution with a trivial eigenspace is a scalar*: if $`\mu \cdot \mu = 1` and the
+{lean}`μ`-eigenspace of an involution {lean}`g` is trivial, then $`g = -\mu \cdot 1`, since each
+$`y + \mu g y` is a {lean}`μ`-eigenvector. No hypothesis on $`2` is needed. -/
 theorem eq_neg_smul_one_of_eigenspace_eq_bot (hg : Function.Involutive g) {μ : k}
     (hμ : μ * μ = 1) (h : g.eigenspace μ = ⊥) : g = -μ • 1 := by
   refine LinearMap.ext fun y ↦ ?_
@@ -142,10 +150,11 @@ theorem eq_neg_smul_one_of_eigenspace_eq_bot (hg : Function.Involutive g) {μ : 
   exact eq_neg_of_add_eq_zero_right h'
 
 omit [Invertible (2 : k)] in
-/-- **The eigenspaces of an involution that are trivial**: if `μ * μ = 1` and `2` is a
-non-zero-divisor on `Y`, the `μ`-eigenspace of an involution `g` is trivial exactly when
-`g = -μ • 1`. For `μ = 1`: an involution without nonzero fixed vectors is `-1`. A `μ`-eigenvector
-of `-μ • 1` is killed by `2 μ`, which is why `2` must not be a zero divisor. -/
+/-- *The eigenspaces of an involution that are trivial*: if $`\mu \cdot \mu = 1` and $`2` is a
+non-zero-divisor on {lean}`Y`, the {lean}`μ`-eigenspace of an involution {lean}`g` is trivial
+exactly when $`g = -\mu \cdot 1`. For $`\mu = 1`: an involution without nonzero fixed vectors is
+$`-1`. A {lean}`μ`-eigenvector of $`-\mu \cdot 1` is killed by $`2 \mu`, which is why $`2` must not
+be a zero divisor. -/
 theorem eigenspace_eq_bot_iff_eq_neg_smul_one (hg : Function.Involutive g) {μ : k}
     (hμ : μ * μ = 1) (h2 : IsSMulRegular Y (2 : k)) : g.eigenspace μ = ⊥ ↔ g = -μ • 1 := by
   refine ⟨eq_neg_smul_one_of_eigenspace_eq_bot hg hμ, ?_⟩
@@ -160,9 +169,10 @@ theorem eigenspace_eq_bot_iff_eq_neg_smul_one (hg : Function.Involutive g) {μ :
   rw [← one_smul k y, ← hμ, mul_smul, hμy, smul_zero]
 
 omit [Invertible (2 : k)] in
-/-- On a nontrivial module, an involution has a nonzero eigenvector for one of the
-complementary eigenvalues `μ` and `-μ`: if the `μ`-eigenspace is trivial, the involution is
-`-μ • 1` (`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`). No hypothesis on `2` is needed. -/
+/-- On a nontrivial module, an involution has a nonzero eigenvector for one of the complementary
+eigenvalues {lean}`μ` and $`-\mu`: if the {lean}`μ`-eigenspace is trivial, the involution is
+$`-\mu \cdot 1` ({name}`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`). No hypothesis on $`2` is
+needed. -/
 theorem hasEigenvalue_or_neg_of_involutive [Nontrivial Y] (hg : Function.Involutive g)
     {μ : k} (hμ : μ * μ = 1) : g.HasEigenvalue μ ∨ g.HasEigenvalue (-μ) := by
   refine or_iff_not_imp_left.2 fun h ↦ ?_
@@ -171,10 +181,12 @@ theorem hasEigenvalue_or_neg_of_involutive [Nontrivial Y] (hg : Function.Involut
   obtain ⟨y, hy⟩ := exists_ne (0 : Y)
   exact hasEigenvalue_of_hasEigenvector ⟨mem_eigenspace_iff.2 (by simp [hg']), hy⟩
 
-/-- **The eigenspaces of a two-dimensional involution that is not a scalar are lines.** For
-`μ * μ = 1`, the `μ`-eigenspace of an involution `g` of a plane is not `⊥`, since then `g = -μ • 1`
-(`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`), and not everything, since then `g = μ • 1`.
-This holds in every characteristic; in characteristic `2` the eigenvalues `1` and `-1` agree. -/
+/-- *The eigenspaces of a two-dimensional involution that is not a scalar are lines.* For
+$`\mu \cdot \mu = 1`, the {lean}`μ`-eigenspace of an involution {lean}`g` of a plane is not
+{lean}`(⊥ : Submodule K Y)`, since then $`g = -\mu \cdot 1`
+({name}`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`), and not everything, since then
+$`g = \mu \cdot 1`. This holds in every characteristic; in characteristic $`2` the eigenvalues $`1`
+and $`-1` agree. -/
 theorem finrank_eigenspace_eq_one_of_involutive_of_finrank_eq_two {K : Type*} [Field K]
     [Module K Y] {g : Module.End K Y} (hg : Function.Involutive g) (hY : finrank K Y = 2)
     (hc : ∀ c : K, g ≠ c • 1) {μ : K} (hμ : μ * μ = 1) : finrank K (g.eigenspace μ) = 1 := by
@@ -187,9 +199,9 @@ theorem finrank_eigenspace_eq_one_of_involutive_of_finrank_eq_two {K : Type*} [F
   have hlt := Submodule.finrank_lt htop
   omega
 
-/-- Over a field in which `2` is invertible, a nonzero functional `φ` that an involution `g`
-negates (`φ ∘ g = -φ`) takes the value `1` at a vector `c` with `g c = -c`: project a vector on
-which `φ` is `1` onto the `-1`-eigenspace of `g`. -/
+/-- Over a field in which $`2` is invertible, a nonzero functional {lean}`φ` that an involution
+{lean}`g` negates ($`\varphi \circ g = -\varphi`) takes the value $`1` at a vector $`c` with
+$`g(c) = -c`: project a vector on which {lean}`φ` is $`1` onto the $`-1`-eigenspace of {lean}`g`. -/
 theorem exists_apply_eq_one_and_apply_eq_neg_of_involutive {K : Type*} [Field K]
     [Invertible (2 : K)] [Module K Y] {g : Module.End K Y} (hg : Function.Involutive g)
     {φ : Y →ₗ[K] K} (hφg : ∀ y, φ (g y) = -φ y) (hφ0 : φ ≠ 0) :
@@ -209,13 +221,13 @@ section Centralizer
 variable {k Y : Type*} [CommRing k] [Invertible (2 : k)] [AddCommGroup Y] [Module k Y]
   {g : Module.End k Y}
 
-/-- For an involution `g`, the endomorphism `½ (1 + g)` is idempotent: it is the projection onto
-the `1`-eigenspace of `g` along its `-1`-eigenspace. -/
+/-- For an involution {lean}`g`, the endomorphism $`\tfrac{1}{2}(1 + g)` is idempotent: it is the
+projection onto the $`1`-eigenspace of {lean}`g` along its $`-1`-eigenspace. -/
 theorem isIdempotentElem_halfOneAdd_of_involutive (hg : Function.Involutive g) :
     IsIdempotentElem (halfOneAdd k g) :=
   isIdempotentElem_halfOneAdd k (LinearMap.ext fun y ↦ hg y)
 
-/-- The range of `½ (1 + g)` is the `1`-eigenspace of the involution `g`. -/
+/-- The range of $`\tfrac{1}{2}(1 + g)` is the $`1`-eigenspace of the involution {lean}`g`. -/
 theorem range_halfOneAdd_of_involutive (hg : Function.Involutive g) :
     LinearMap.range (halfOneAdd k g) = g.eigenspace 1 := by
   ext y
@@ -223,7 +235,7 @@ theorem range_halfOneAdd_of_involutive (hg : Function.Involutive g) :
     mem_eigenspace_iff, one_smul, ← Module.End.smul_def, halfOneAdd_smul_eq_self_iff,
     Module.End.smul_def]
 
-/-- The kernel of `½ (1 + g)` is the `-1`-eigenspace of `g`. -/
+/-- The kernel of $`\tfrac{1}{2}(1 + g)` is the $`-1`-eigenspace of {lean}`g`. -/
 @[simp]
 theorem ker_halfOneAdd : LinearMap.ker (halfOneAdd k g) = g.eigenspace (-1) := by
   ext y
@@ -233,9 +245,10 @@ theorem ker_halfOneAdd : LinearMap.ker (halfOneAdd k g) = g.eigenspace (-1) := b
 variable {K V : Type*} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {g : Module.End K V}
 
-/-- **The centralizer of an involution.** If the `1`- and `-1`-eigenspaces of an involution `g`
-of a finite-dimensional vector space over a field of characteristic not `2` have dimensions `a`
-and `b`, the endomorphisms commuting with `g` form a space of dimension `a ^ 2 + b ^ 2`. -/
+/-- *The centralizer of an involution.* If the $`1`- and $`-1`-eigenspaces of an involution
+{lean}`g` of a finite-dimensional vector space over a field of characteristic not $`2` have
+dimensions $`a` and $`b`, the endomorphisms commuting with {lean}`g` form a space of dimension
+$`a^2 + b^2`. -/
 theorem finrank_centralizer_of_involutive (hg : Function.Involutive g) :
     finrank K (Subalgebra.centralizer K {g}) =
       finrank K (g.eigenspace 1) ^ 2 + finrank K (g.eigenspace (-1)) ^ 2 := by
@@ -243,11 +256,11 @@ theorem finrank_centralizer_of_involutive (hg : Function.Involutive g) :
   exact LinearMap.IsIdempotentElem.finrank_centralizer
     (isIdempotentElem_halfOneAdd_of_involutive hg)
 
-/-- **The trace-zero centralizer of an involution.** If the `1`- and `-1`-eigenspaces of an
-involution `g` of a finite-dimensional vector space over a field of characteristic not `2` have
-dimensions `a` and `b`, the endomorphisms of trace zero commuting with `g` form a space of
-dimension `a ^ 2 + b ^ 2 - 1`. For a Galois representation and a complex conjugation `g` this is
-`h⁰(⟨g⟩, ad⁰)`. On the zero space both sides vanish. -/
+/-- *The trace-zero centralizer of an involution.* If the $`1`- and $`-1`-eigenspaces of an
+involution {lean}`g` of a finite-dimensional vector space over a field of characteristic not $`2`
+have dimensions $`a` and $`b`, the endomorphisms of trace zero commuting with {lean}`g` form a space
+of dimension $`a^2 + b^2 - 1`. For a Galois representation and a complex conjugation {lean}`g` this
+is $`h^0(\langle g\rangle, ad^0)`. On the zero space both sides vanish. -/
 theorem finrank_centralizer_inf_ker_trace_of_involutive (hg : Function.Involutive g) :
     finrank K ↥(Subalgebra.toSubmodule (Subalgebra.centralizer K {g}) ⊓
         LinearMap.ker (LinearMap.trace K V)) =

@@ -12,31 +12,39 @@ public import TauCeti.Algebra.Ring.Opposite
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
 public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.LinearAlgebra.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation into the opposite double dual
 
-For a left module `P` over a possibly noncommutative ring `A`, its dual `Hom_A(P, A)`
-is a right `A`-module. Dualizing on that side, with values in the right regular module `A`,
-returns a left module. Evaluation identifies a finitely generated projective module with
-this double dual.
+For a left module $`P` over a possibly noncommutative ring $`A`, its dual
+$`\operatorname{Hom}_A(P, A)` is a right $`A`-module. Dualizing on that side, with values in the
+right regular module $`A`, returns a left module. Evaluation identifies a finitely generated
+projective module with this double dual.
 
-`opDualCodomainEquiv` transports right-linear functionals from the regular codomain `A`
-to `Aᵐᵒᵖ`, semilinearly along `A ≃+* Aᵐᵒᵖᵐᵒᵖ`. It commutes with precomposition and
-carries its range onto the range computed using the opposite codomain. This compares
-evaluation with constructions that use the opposite ring itself as the second dual's codomain.
-In particular `opDualDualEval` is evaluation into `Module.Dual Aᵐᵒᵖ (Module.Dual A P)`, the double
-dual with both duals taken in Mathlib's sense, and `opDualDualEquiv` is the resulting equivalence
-for a finitely generated projective module.
+{forward (full := TauCeti.opDualCodomainEquiv)}`opDualCodomainEquiv` transports right-linear
+functionals from the regular codomain $`A` to $`A^{mop}`, semilinearly along
+$`A \simeq_{+*} A^{mopmop}`. It commutes with precomposition and carries its range onto the range
+computed using the opposite codomain. This compares evaluation with constructions that use the
+opposite ring itself as the second dual's codomain. In particular
+{forward (full := TauCeti.opDualDualEval)}`opDualDualEval` is evaluation into
+$`\operatorname{Dual}_{A^{mop}}(\operatorname{Dual}_A(P))`, the double dual with both duals taken
+in Mathlib's sense ({name}`Module.Dual`), and
+{forward (full := TauCeti.opDualDualEquiv)}`opDualDualEquiv` is the resulting equivalence for a
+finitely generated projective module.
 
-`unopDualEvalEquiv` gives the right-module version with both duals taking values in `A`,
-so that its scalars stay in `Aᵐᵒᵖ` rather than passing to a triple opposite.
-The instances `unopDual_finite` and `unopDual_projective` transport finiteness and projectivity to
-this `A`-valued right dual over every semiring. Over a left Noetherian ring, finiteness holds for
-every finitely generated right module (`unopDual_finite_of_isNoetherianRing`).
+{forward (full := TauCeti.unopDualEvalEquiv)}`unopDualEvalEquiv` gives the right-module version with
+both duals taking values in $`A`, so that its scalars stay in $`A^{mop}` rather than passing to a
+triple opposite. The instances {forward (full := TauCeti.unopDual_finite)}`unopDual_finite` and
+{forward (full := TauCeti.unopDual_projective)}`unopDual_projective` transport finiteness and
+projectivity to this $`A`-valued right dual over every semiring. Over a left Noetherian ring,
+finiteness holds for every finitely generated right module
+({forward (full := TauCeti.unopDual_finite_of_isNoetherianRing)}`unopDual_finite_of_isNoetherianRing`).
 
 This is the reflexivity used when dualizing a projective presentation twice in the
-Auslander--Bridger transpose construction. Unlike `Module.evalEquiv`, the evaluation here
+Auslander--Bridger transpose construction. Unlike {name}`Module.evalEquiv`, the evaluation here
 changes sides and does not require commutativity of the coefficient ring.
 -/
 
@@ -48,30 +56,32 @@ section Codomain
 
 variable (A N : Type*) [Semiring A] [AddCommMonoid N] [Module Aᵐᵒᵖ N]
 
-/-- Changing the codomain of a right-linear functional from `A` to `Aᵐᵒᵖ` identifies
-the two dual conventions. Scalars change from `A` to its double opposite. -/
+/-- Changing the codomain of a right-linear functional from {lean}`A` to $`A^{mop}` identifies
+the two dual conventions. Scalars change from {lean}`A` to its double opposite. -/
 def opDualCodomainEquiv :
     (N →ₗ[Aᵐᵒᵖ] A) ≃ₛₗ[RingHomClass.toRingHom (RingEquiv.opOp A)] Module.Dual Aᵐᵒᵖ N where
   __ := (LinearEquiv.refl Aᵐᵒᵖ N).arrowCongrAddEquiv (MulOpposite.opLinearEquiv Aᵐᵒᵖ)
   map_smul' _ _ := by ext; rfl
 
-/-- Codomain transport applies `op` to the value of a functional. -/
+/-- Codomain transport applies $`\operatorname{op}` to the value of a functional. -/
 @[simp]
 theorem opDualCodomainEquiv_apply (F : N →ₗ[Aᵐᵒᵖ] A) (x : N) :
     opDualCodomainEquiv A N F x = MulOpposite.op (F x) := (rfl)
 
-/-- Inverse codomain transport applies `unop` to the value of a functional. -/
+/-- Inverse codomain transport applies {name (full := MulOpposite.unop)}`unop` to the value of a
+functional. -/
 @[simp]
 theorem opDualCodomainEquiv_symm_apply (F : Module.Dual Aᵐᵒᵖ N) (x : N) :
     (opDualCodomainEquiv A N).symm F x = MulOpposite.unop (F x) := (rfl)
 
-/-- The `A`-valued right dual of a finite projective right module is finite over `A`. -/
+/-- The {lean}`A`-valued right dual of a finite projective right module is finite over {lean}`A`. -/
 instance unopDual_finite [Module.Finite Aᵐᵒᵖ N] [Module.Projective Aᵐᵒᵖ N] :
     Module.Finite A (N →ₗ[Aᵐᵒᵖ] A) :=
   Module.Finite.of_surjective (opDualCodomainEquiv A N).symm.toLinearMap
     (opDualCodomainEquiv A N).symm.surjective
 
-/-- The `A`-valued right dual of a finite projective right module is projective over `A`. -/
+/-- The {lean}`A`-valued right dual of a finite projective right module is projective over
+{lean}`A`. -/
 instance unopDual_projective [Module.Finite Aᵐᵒᵖ N] [Module.Projective Aᵐᵒᵖ N] :
     Module.Projective A (N →ₗ[Aᵐᵒᵖ] A) :=
   Module.Projective.of_equiv (opDualCodomainEquiv A N).symm
@@ -101,7 +111,7 @@ end Codomain
 variable (A P : Type*) [Semiring A] [AddCommMonoid P] [Module A P]
 
 /-- Evaluation into the double dual, changing from left to right modules between the two
-dualizations. The second dual takes values in the right regular module `A`. -/
+dualizations. The second dual takes values in the right regular module {lean}`A`. -/
 def opDualEval : P →ₗ[A] (Module.Dual A P →ₗ[Aᵐᵒᵖ] A) :=
   LinearMap.flip (LinearMap.id : Module.Dual A P →ₗ[Aᵐᵒᵖ] Module.Dual A P)
 
@@ -109,9 +119,10 @@ def opDualEval : P →ₗ[A] (Module.Dual A P →ₗ[Aᵐᵒᵖ] A) :=
 @[simp]
 theorem opDualEval_apply (x : P) (φ : Module.Dual A P) : opDualEval A P x φ = φ x := (rfl)
 
-/-- Evaluation `x ↦ (φ ↦ op (φ x))` into `Module.Dual Aᵐᵒᵖ (Module.Dual A P)`, the dual of the
-dual with both duals taken in Mathlib's sense. The double dual is a module over `Aᵐᵒᵖᵐᵒᵖ`, and
-evaluation is semilinear along `A ≃+* Aᵐᵒᵖᵐᵒᵖ`. -/
+/-- Evaluation {lean}`fun (x : P) (φ : Module.Dual A P) => MulOpposite.op (φ x)` into
+{lean}`Module.Dual Aᵐᵒᵖ (Module.Dual A P)`, the dual of the dual with both duals taken in Mathlib's
+sense. The double dual is a module over $`A^{mopmop}`, and evaluation is semilinear along
+{lean}`A ≃+* Aᵐᵒᵖᵐᵒᵖ`. -/
 def opDualDualEval :
     P →ₛₗ[RingHomClass.toRingHom (RingEquiv.opOp A)] Module.Dual Aᵐᵒᵖ (Module.Dual A P) :=
   (opDualCodomainEquiv A (Module.Dual A P)).toLinearMap ∘ₛₗ opDualEval A P
@@ -135,7 +146,7 @@ theorem opDualEval_naturality (f : P →ₗ[A] Q) (x : P) :
 
 variable (P)
 
-/-- **A finitely generated projective module is its opposite double dual.** Evaluation is
+/-- *A finitely generated projective module is its opposite double dual.* Evaluation is
 bijective, with no commutativity hypothesis on the semiring. -/
 theorem opDualEval_bijective [Module.Finite A P] [Module.Projective A P] :
     Function.Bijective (opDualEval A P) := by
@@ -183,9 +194,9 @@ theorem apply_opDualEvalEquiv_symm [Module.Finite A P] [Module.Projective A P]
   LinearMap.congr_fun ((opDualEvalEquiv A P).apply_symm_apply F) φ
 
 /-- The canonical equivalence of a finitely generated projective left module with
-`Module.Dual Aᵐᵒᵖ (Module.Dual A P)`, the dual of its dual: the composite of `opDualEvalEquiv` and
-`opDualCodomainEquiv`, semilinear along `A ≃+* Aᵐᵒᵖᵐᵒᵖ`. Its underlying map is evaluation
-`TauCeti.opDualDualEval`. -/
+{lean}`Module.Dual Aᵐᵒᵖ (Module.Dual A P)`, the dual of its dual: the composite of
+{name}`opDualEvalEquiv` and {name}`opDualCodomainEquiv`, semilinear along {lean}`A ≃+* Aᵐᵒᵖᵐᵒᵖ`. Its
+underlying map is evaluation {name}`TauCeti.opDualDualEval`. -/
 noncomputable def opDualDualEquiv [Module.Finite A P] [Module.Projective A P] :
     P ≃ₛₗ[RingHomClass.toRingHom (RingEquiv.opOp A)] Module.Dual Aᵐᵒᵖ (Module.Dual A P) :=
   (opDualEvalEquiv A P).trans (opDualCodomainEquiv A (Module.Dual A P))
@@ -242,8 +253,8 @@ section RightEvaluation
 variable (A N : Type*) [Semiring A] [AddCommMonoid N] [Module Aᵐᵒᵖ N]
   [Module.Finite Aᵐᵒᵖ N] [Module.Projective Aᵐᵒᵖ N]
 
-/-- Evaluation identifies a finite projective right module with the left dual of its
-right-linear dual taking values in `A`. Both sides have their original right `A`-action. -/
+/-- Evaluation identifies a finite projective right module with the left dual of its right-linear
+dual taking values in {lean}`A`. Both sides have their original right {lean}`A`-action. -/
 noncomputable def unopDualEvalEquiv :
     N ≃ₗ[Aᵐᵒᵖ] Module.Dual A (N →ₗ[Aᵐᵒᵖ] A) := by
   let e := (opDualCodomainEquiv A N).symm
@@ -283,8 +294,8 @@ end RightEvaluation
 
 section Noetherian
 
-/-- Over a left Noetherian ring, the `A`-valued right dual of a finitely generated right module
-is finitely generated: it embeds into the dual of a finite free module. -/
+/-- Over a left Noetherian ring, the {lean}`A`-valued right dual of a finitely generated right
+module is finitely generated: it embeds into the dual of a finite free module. -/
 instance unopDual_finite_of_isNoetherianRing (A N : Type*) [Ring A] [IsNoetherianRing A]
     [AddCommGroup N] [Module Aᵐᵒᵖ N] [Module.Finite Aᵐᵒᵖ N] : Module.Finite A (N →ₗ[Aᵐᵒᵖ] A) := by
   obtain ⟨r, p, hp⟩ := Module.Finite.exists_fin' Aᵐᵒᵖ N

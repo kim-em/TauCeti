@@ -9,41 +9,47 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Algebra.Module.Submodule.Quotient.Basic
 public import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending a submodule basis by a quotient basis, indexed by `Fin (m + n)`
+# Extending a submodule basis by a quotient basis, indexed by {forward_lean}`Fin (m + n)`
 
-`Module.Basis.sumQuot` combines a basis of a submodule `p` of `V` with a basis of `V ⧸ p` into a
-basis of `V` indexed by a sum type. An induction on `Module.finrank` wants that basis indexed by
-`Fin (m + n)` instead, so that the two blocks are picked out by `Fin.castAdd` and `Fin.natAdd` and
-the resulting matrices are visibly block triangular.
+{name}`Module.Basis.sumQuot` combines a basis of a submodule $`p` of $`V` with a basis of $`V / p`
+into a basis of $`V` indexed by a sum type. An induction on {name}`Module.finrank` wants that basis
+indexed by {forward_lean}`Fin (m + n)` instead, so that the two blocks are picked out by
+{name}`Fin.castAdd` and {name}`Fin.natAdd` and the resulting matrices are visibly block triangular.
 
 This file records that reindexing together with the six equations locating the blocks: what the
-basis is on each block, what the coordinates of a vector are there, and the two `_of_mem` variants
-stated for an ambient vector known to lie in the submodule. It then computes the matrix, in this
-basis, of an endomorphism preserving the submodule: its diagonal blocks are the matrices of the
-restriction and of the induced endomorphism of the quotient, and its lower-left block vanishes. So
-the matrix is upper (uni)triangular as soon as both diagonal blocks are.
+basis is on each block, what the coordinates of a vector are there, and the two variants
+{forward}`TauCeti.extensionBasis_repr_castAdd_of_mem` and
+{forward}`TauCeti.extensionBasis_repr_natAdd_of_mem` stated for an ambient vector known to lie in
+the submodule. It then computes the matrix, in this basis, of an endomorphism preserving the
+submodule: its diagonal blocks are the matrices of the restriction and of the induced endomorphism
+of the quotient, and its lower-left block vanishes. So the matrix is upper (uni)triangular as soon
+as both diagonal blocks are.
 
 ## Main definitions
 
-* `TauCeti.extensionBasis`: the `Fin (m + n)`-indexed basis of `V` built from a basis of `p` and a
-  basis of `V ⧸ p`.
+* {forward}`TauCeti.extensionBasis`: the {forward_lean}`Fin (m + n)`-indexed basis of $`V` built
+  from a basis of $`p` and a basis of $`V / p`.
 
 ## Main results
 
-* `TauCeti.extensionBasis_castAdd` and `TauCeti.extensionBasis_natAdd_mkQ`: the basis vectors on
-  the two blocks.
-* `TauCeti.extensionBasis_repr_castAdd` and `TauCeti.extensionBasis_repr_natAdd`: the coordinates
-  of a vector on the two blocks.
-* `TauCeti.extensionBasis_repr_castAdd_of_mem` and `TauCeti.extensionBasis_repr_natAdd_of_mem`: the
-  same for an ambient vector known to lie in the submodule, whose second-block coordinates vanish.
-* `TauCeti.toMatrixAlgEquiv_extensionBasis_castAdd_castAdd`,
-  `TauCeti.toMatrixAlgEquiv_extensionBasis_natAdd_castAdd` and
-  `TauCeti.toMatrixAlgEquiv_extensionBasis_natAdd_natAdd`: the blocks of the matrix of an
+* {forward}`TauCeti.extensionBasis_castAdd` and {forward}`TauCeti.extensionBasis_natAdd_mkQ`: the
+  basis vectors on the two blocks.
+* {forward}`TauCeti.extensionBasis_repr_castAdd` and {forward}`TauCeti.extensionBasis_repr_natAdd`:
+  the coordinates of a vector on the two blocks.
+* {forward}`TauCeti.extensionBasis_repr_castAdd_of_mem` and
+  {forward}`TauCeti.extensionBasis_repr_natAdd_of_mem`: the same for an ambient vector known to lie
+  in the submodule, whose second-block coordinates vanish.
+* {forward}`TauCeti.toMatrixAlgEquiv_extensionBasis_castAdd_castAdd`,
+  {forward}`TauCeti.toMatrixAlgEquiv_extensionBasis_natAdd_castAdd` and
+  {forward}`TauCeti.toMatrixAlgEquiv_extensionBasis_natAdd_natAdd`: the blocks of the matrix of an
   endomorphism preserving the submodule.
-* `TauCeti.toMatrixAlgEquiv_extensionBasis_isUpperTriangular` and
-  `TauCeti.toMatrixAlgEquiv_extensionBasis_isUpperUnitriangular`: that matrix is upper
+* {forward}`TauCeti.toMatrixAlgEquiv_extensionBasis_isUpperTriangular` and
+  {forward}`TauCeti.toMatrixAlgEquiv_extensionBasis_isUpperUnitriangular`: that matrix is upper
   (uni)triangular when both of its diagonal blocks are.
 -/
 
@@ -56,12 +62,12 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] {m n : ℕ}
 open Module
 
 /-- Extend bases of a submodule and of its quotient to a basis of the ambient module, indexed by
-`Fin (m + n)`. -/
+{lean}`Fin (m + n)`. -/
 noncomputable def extensionBasis (p : Submodule R V) (bp : Basis (Fin m) R p)
     (bq : Basis (Fin n) R (V ⧸ p)) : Basis (Fin (m + n)) R V :=
   (bp.sumQuot bq).reindex finSumFinEquiv
 
-/-- On the first block, `extensionBasis` is the given basis of the submodule. -/
+/-- On the first block, {name}`extensionBasis` is the given basis of the submodule. -/
 @[simp]
 theorem extensionBasis_castAdd (p : Submodule R V) (bp : Basis (Fin m) R p)
     (bq : Basis (Fin n) R (V ⧸ p)) (i : Fin m) :
@@ -69,7 +75,7 @@ theorem extensionBasis_castAdd (p : Submodule R V) (bp : Basis (Fin m) R p)
   rw [extensionBasis, Basis.reindex_apply, finSumFinEquiv_symm_apply_castAdd,
     Basis.sumQuot_inl]
 
-/-- On the second block, `extensionBasis` lifts the given basis of the quotient. -/
+/-- On the second block, {name}`extensionBasis` lifts the given basis of the quotient. -/
 @[simp]
 theorem extensionBasis_natAdd_mkQ (p : Submodule R V) (bp : Basis (Fin m) R p)
     (bq : Basis (Fin n) R (V ⧸ p)) (j : Fin n) :
@@ -79,8 +85,9 @@ theorem extensionBasis_natAdd_mkQ (p : Submodule R V) (bp : Basis (Fin m) R p)
 
 /-- The first-block coordinates of a vector of the submodule are its coordinates there.
 
-Not a `simp` lemma: `extensionBasis_repr_castAdd_of_mem` is the `simp` normal form, matching how
-Mathlib annotates `Module.Basis.sumQuot_repr_inl` and `sumQuot_repr_inl_of_mem`. -/
+Not a {tactic}`simp` lemma: {forward}`extensionBasis_repr_castAdd_of_mem` is the {tactic}`simp`
+normal form, matching how Mathlib annotates {name}`Module.Basis.sumQuot_repr_inl` and
+{name (full := Module.Basis.sumQuot_repr_inl_of_mem)}`sumQuot_repr_inl_of_mem`. -/
 theorem extensionBasis_repr_castAdd (p : Submodule R V) (bp : Basis (Fin m) R p)
     (bq : Basis (Fin n) R (V ⧸ p)) (x : p) (i : Fin m) :
     (extensionBasis p bp bq).repr x (Fin.castAdd n i) = bp.repr x i := by
@@ -106,9 +113,12 @@ theorem extensionBasis_repr_castAdd_of_mem (p : Submodule R V) (bp : Basis (Fin 
 /-- A vector of the submodule has no second-block coordinates: this is the vanishing of the
 off-diagonal block.
 
-Not a `simp` lemma: `extensionBasis_repr_natAdd` above already is, so this left-hand side is not in
-`simp` normal form and marking it trips `simpNF`. Mathlib annotates its `sumQuot` counterparts the
-same way — `sumQuot_repr_inr` is `simp` and `sumQuot_repr_inr_of_mem` is not. -/
+Not a {tactic}`simp` lemma: {name}`extensionBasis_repr_natAdd` above already is, so this left-hand
+side is not in {tactic}`simp` normal form and marking it trips
+{name (full := Batteries.Linter.simpNF)}`simpNF`. Mathlib annotates its
+{name (full := Module.Basis.sumQuot)}`sumQuot` counterparts the same way —
+{name (full := Module.Basis.sumQuot_repr_inr)}`sumQuot_repr_inr` is {tactic}`simp` and
+{name (full := Module.Basis.sumQuot_repr_inr_of_mem)}`sumQuot_repr_inr_of_mem` is not. -/
 theorem extensionBasis_repr_natAdd_of_mem (p : Submodule R V) (bp : Basis (Fin m) R p)
     (bq : Basis (Fin n) R (V ⧸ p)) (x : V) (hx : x ∈ p) (j : Fin n) :
     (extensionBasis p bp bq).repr x (Fin.natAdd m j) = 0 := by
@@ -123,8 +133,9 @@ variable {f : Module.End R V} (hf : p ≤ p.comap f)
 -- The three block lemmas are conditional `simp` lemmas: `simp` discharges the invariance
 -- hypothesis `hf` only when it is supplied, as in `simp [hf]`.
 
-/-- In the basis `extensionBasis p bp bq`, the diagonal block of an endomorphism `f` preserving `p`
-indexed by the basis `bp` of `p` is the matrix of the restriction of `f` to `p`. -/
+/-- In the basis {lean}`extensionBasis p bp bq`, the diagonal block of an endomorphism {lean}`f`
+preserving {lean}`p` indexed by the basis {lean}`bp` of {lean}`p` is the matrix of the restriction
+of {lean}`f` to {lean}`p`. -/
 @[simp]
 theorem toMatrixAlgEquiv_extensionBasis_castAdd_castAdd (i j : Fin m) :
     LinearMap.toMatrixAlgEquiv (extensionBasis p bp bq) f (Fin.castAdd n i) (Fin.castAdd n j) =
@@ -134,8 +145,8 @@ theorem toMatrixAlgEquiv_extensionBasis_castAdd_castAdd (i j : Fin m) :
     LinearMap.restrict_apply]
 
 include hf in
-/-- In the basis `extensionBasis p bp bq`, the lower-left block of the matrix of an endomorphism
-preserving `p` vanishes. -/
+/-- In the basis {lean}`extensionBasis p bp bq`, the lower-left block of the matrix of an
+endomorphism preserving {lean}`p` vanishes. -/
 @[simp]
 theorem toMatrixAlgEquiv_extensionBasis_natAdd_castAdd (i : Fin n) (j : Fin m) :
     LinearMap.toMatrixAlgEquiv (extensionBasis p bp bq) f (Fin.natAdd m i) (Fin.castAdd n j) =
@@ -143,9 +154,9 @@ theorem toMatrixAlgEquiv_extensionBasis_natAdd_castAdd (i : Fin n) (j : Fin m) :
   rw [LinearMap.toMatrixAlgEquiv_apply, extensionBasis_castAdd]
   exact extensionBasis_repr_natAdd_of_mem p bp bq _ (Submodule.mem_comap.mp (hf (bp j).property)) i
 
-/-- In the basis `extensionBasis p bp bq`, the diagonal block of an endomorphism `f` preserving `p`
-indexed by the basis `bq` of `V ⧸ p` is the matrix of the endomorphism of `V ⧸ p` induced by
-`f`. -/
+/-- In the basis {lean}`extensionBasis p bp bq`, the diagonal block of an endomorphism {lean}`f`
+preserving {lean}`p` indexed by the basis {lean}`bq` of $`V / p` is the matrix of the endomorphism
+of $`V / p` induced by {lean}`f`. -/
 @[simp]
 theorem toMatrixAlgEquiv_extensionBasis_natAdd_natAdd (i j : Fin n) :
     LinearMap.toMatrixAlgEquiv (extensionBasis p bp bq) f (Fin.natAdd m i) (Fin.natAdd m j) =
@@ -154,9 +165,10 @@ theorem toMatrixAlgEquiv_extensionBasis_natAdd_natAdd (i j : Fin n) :
     extensionBasis_repr_natAdd, ← extensionBasis_natAdd_mkQ p bp bq j, Submodule.mkQ_apply,
     Submodule.mapQ_apply]
 
-/-- If an endomorphism `f` preserves a submodule `p` and its restriction to `p` and the induced
-endomorphism of `V ⧸ p` have upper-triangular matrices in the bases `bp` and `bq`, then the
-matrix of `f` in the extension basis `extensionBasis p bp bq` is upper triangular. -/
+/-- If an endomorphism {lean}`f` preserves a submodule {lean}`p` and its restriction to {lean}`p`
+and the induced endomorphism of $`V / p` have upper-triangular matrices in the bases {lean}`bp` and
+{lean}`bq`, then the matrix of {lean}`f` in the extension basis {lean}`extensionBasis p bp bq` is
+upper triangular. -/
 theorem toMatrixAlgEquiv_extensionBasis_isUpperTriangular
     (hp : (LinearMap.toMatrixAlgEquiv bp
       (f.restrict fun _ hx ↦ Submodule.mem_comap.mp (hf hx))).IsUpperTriangular)
@@ -175,9 +187,10 @@ theorem toMatrixAlgEquiv_extensionBasis_isUpperTriangular
     omega
   · exact hq ((Fin.strictMono_natAdd m).lt_iff_lt.mp hji)
 
-/-- If an endomorphism `f` preserves a submodule `p` and its restriction to `p` and the induced
-endomorphism of `V ⧸ p` have upper-unitriangular matrices in the bases `bp` and `bq`, then the
-matrix of `f` in the extension basis `extensionBasis p bp bq` is upper unitriangular. -/
+/-- If an endomorphism {lean}`f` preserves a submodule {lean}`p` and its restriction to {lean}`p`
+and the induced endomorphism of $`V / p` have upper-unitriangular matrices in the bases {lean}`bp`
+and {lean}`bq`, then the matrix of {lean}`f` in the extension basis {lean}`extensionBasis p bp bq`
+is upper unitriangular. -/
 theorem toMatrixAlgEquiv_extensionBasis_isUpperUnitriangular
     (hp : (LinearMap.toMatrixAlgEquiv bp
       (f.restrict fun _ hx ↦ Submodule.mem_comap.mp (hf hx))).IsUpperUnitriangular)

@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of zero and nilpotent endomorphisms
 
 The zero endomorphism of a torsion-free module over a domain has no eigenvectors at a nonzero
-scalar: `0 = μ • m` forces `m = 0` when `μ ≠ 0`. At `μ = 0` its eigenspace is its kernel, the
-whole module (`Module.End.eigenspace_zero`).
+scalar: $`0 = \mu \cdot m` forces $`m = 0` when $`\mu \ne 0`. At $`\mu = 0` its eigenspace is its
+kernel, the whole module ({name}`Module.End.eigenspace_zero`).
 
 ## Main results
 
-* `Module.End.zero_eigenspace_eq_bot`: the `μ`-eigenspace of `0` is trivial for `μ ≠ 0`.
-* `Module.End.eq_zero_of_isNilpotent_of_apply_eq_smul`: over a semiring with multiplicative
+* {forward}`Module.End.zero_eigenspace_eq_bot`: the $`\mu`-eigenspace of $`0` is trivial for
+  $`\mu \ne 0`.
+* {forward}`Module.End.eq_zero_of_isNilpotent_of_apply_eq_smul`: over a semiring with multiplicative
   cancellation away from zero, a nilpotent endomorphism of a torsion-free module can act on a
   nonzero vector only by the scalar zero.
 -/

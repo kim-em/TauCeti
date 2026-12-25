@@ -7,30 +7,38 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Exact
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four-term isomorphism of a bijective linear map
 
-A linear map `f : M → N` of finite-dimensional vector spaces sits in the exact sequence
-`0 → ker f → M → N → coker f → 0`, whose four-term isomorphism (`TauCeti.detLineFourTermEquiv`)
-identifies `det M ⊗ (det N)^*` with the determinant line
-`f.detLine = det (ker f) ⊗ (det (coker f))^*` of `f`. When `f` is bijective, its determinant line
-has the trivialization `LinearMap.detLineEquivOfBijective`, which sends the product of the empty
-exterior products of kernel and cokernel to `1`. This file computes the composite: it sends
-`β ⊗ φ` to `φ (f_* β)`, the value of `φ` on the image of `β` under the isomorphism
-`det M ≃ det N` induced by `f` (`LinearMap.detLineEquivOfBijective_detLineFourTermEquiv_tmul`).
+A linear map $`f : M \to N` of finite-dimensional vector spaces sits in the exact sequence
+$`0 \to \ker f \to M \to N \to \operatorname{coker}(f) \to 0`, whose four-term isomorphism
+({name}`TauCeti.detLineFourTermEquiv`) identifies $`\det M \otimes (\det N)^*` with the determinant
+line {name}`LinearMap.detLine` $`(f) = \det(\ker f) \otimes (\det(\operatorname{coker}(f)))^*` of
+$`f`. When $`f` is bijective, its determinant line has the trivialization
+{name}`LinearMap.detLineEquivOfBijective`, which sends the product of the empty exterior products of
+kernel and cokernel to $`1`. This file computes the composite: it sends $`\beta \otimes \varphi` to
+$`\varphi(f_* \beta)`, the value of $`\varphi` on the image of $`\beta` under the isomorphism
+$`\det M \simeq \det N` induced by $`f`
+({forward}`LinearMap.detLineEquivOfBijective_detLineFourTermEquiv_tmul`).
 
-So, for a bijective `f`, the four-term isomorphism followed by the trivialization is the contraction
-of `det M ⊗ (det N)^*` along `f`. For an endomorphism `T`, the canonical trivialization
-`LinearMap.detLineEndEquiv` is instead the contraction `β ⊗ φ ↦ φ β`, with no transport along `T`,
-and the two trivializations differ by `det T` (`LinearMap.detLineEndEquiv_eq_inv_det_mul`). For the
-two-term complex `M → N` with differential `f`, the composite is the comparison of its determinant
-line with the trivialization of the determinant line of its invertible differential.
+So, for a bijective $`f`, the four-term isomorphism followed by the trivialization is the
+contraction of $`\det M \otimes (\det N)^*` along $`f`. For an endomorphism $`T`, the canonical
+trivialization
+{name (scope := "TauCeti.LinearAlgebra.Determinant.Endomorphism")}`LinearMap.detLineEndEquiv` is
+instead the contraction $`\beta \otimes \varphi \mapsto \varphi \beta`, with no transport along
+$`T`, and the two trivializations differ by $`\det T`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.Endomorphism")}`LinearMap.detLineEndEquiv_eq_inv_det_mul`).
+For the two-term complex $`M \to N` with differential $`f`, the composite is the comparison of its
+determinant line with the trivialization of the determinant line of its invertible differential.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 -/
 
 public section
@@ -44,11 +52,13 @@ namespace LinearMap
 variable {K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   [FiniteDimensional K M] [FiniteDimensional K N]
 
-/-- **The four-term isomorphism of a bijective map, trivialized.** For a bijective linear map
-`f : M → N` of finite-dimensional vector spaces, the four-term isomorphism
-`det M ⊗ (det N)^* ≃ f.detLine` of `0 → ker f → M → N → coker f → 0`, followed by the
-trivialization `LinearMap.detLineEquivOfBijective` of `f.detLine`, sends `β ⊗ φ` to the value of
-`φ` on the image of `β` under the isomorphism `det M ≃ det N` induced by `f`. -/
+/-- *The four-term isomorphism of a bijective map, trivialized.* For a bijective linear map
+$`f : M \to N` of finite-dimensional vector spaces, the four-term isomorphism
+$`\det M \otimes (\det N)^* \simeq` {lean}`f.detLine` of
+$`0 \to \ker f \to M \to N \to \operatorname{coker}(f) \to 0`, followed by the trivialization
+{name}`LinearMap.detLineEquivOfBijective` of {lean}`f.detLine`, sends $`\beta \otimes \varphi` to
+the value of {lean}`φ` on the image of {lean}`β` under the isomorphism $`\det M \simeq \det N`
+induced by {lean}`f`. -/
 @[simp]
 theorem detLineEquivOfBijective_detLineFourTermEquiv_tmul (f : M →ₗ[K] N)
     (hf : Function.Bijective f) (β : TauCeti.detLine K M) (φ : Dual K (TauCeti.detLine K N)) :

@@ -22,69 +22,81 @@ import TauCeti.Algebra.Module.LinearMap.CompHom
 import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.RepresentationTheory.GaloisDescent.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of a semilinear map
 
-Let `σ` be an endomorphism of a commutative semiring `E` fixing the image of `F`, and let
-`φ : V → V` be `σ`-semilinear. The `E`-linear endomorphisms of `V` commuting with `φ` form an
-`F`-subalgebra `semilinearCentralizer F σ hσ φ` of `Module.End E V`. It is not an `E`-submodule
-in general: for `φ = σ` on `V = E`, multiplication by `a ∈ E` lies in it only when `σ a = a`.
+Let $`\sigma` be an endomorphism of a commutative semiring $`E` fixing the image of $`F`, and let
+$`\varphi : V \to V` be $`\sigma`-semilinear. The $`E`-linear endomorphisms of $`V` commuting with
+$`\varphi` form an $`F`-subalgebra
+$`\operatorname{semilinearCentralizer}(F, \sigma, h\sigma, \varphi)` of {name}`Module.End` $`E`
+$`V`. It is not an $`E`-submodule in general: for $`\varphi = \sigma` on $`V = E`, multiplication by
+$`a \in E` lies in it only when $`\sigma a = a`.
 
-For a Frobenius `φ` on the crystalline cohomology of a variety over a `p`-adic field, the unit
-group of this centralizer is the group of automorphisms of the underlying `φ`-module. Hodge
-filtrations giving isomorphic filtered `φ`-modules form one orbit of this group, so its dimension
-bounds the dimension of that orbit. The main result is the dimension bound of Lawrence and
-Venkatesh: if every element of `E` fixed by `σ` comes from the field `F` and `φ` is surjective,
-then `dim_F Z(φ) ≤ (dim_E V)²` (`finrank_semilinearCentralizer_le`). The bound needs neither
-finiteness of `E` over `F` nor finiteness of the order of `σ`. Its proof shows that elements of
-`Z(φ)` that are linearly independent over `F` stay linearly independent over `E` in
-`Module.End E V` (`linearIndependent_of_semilinearCentralizer`).
+For a Frobenius $`\varphi` on the crystalline cohomology of a variety over a $`p`-adic field, the
+unit group of this centralizer is the group of automorphisms of the underlying $`\varphi`-module.
+Hodge filtrations giving isomorphic filtered $`\varphi`-modules form one orbit of this group, so its
+dimension bounds the dimension of that orbit. The main result is the dimension bound of Lawrence and
+Venkatesh: if every element of $`E` fixed by $`\sigma` comes from the field $`F` and $`\varphi` is
+surjective, then $`\dim_F Z(\varphi) \le (\dim_E V)^2`
+({forward (full := TauCeti.finrank_semilinearCentralizer_le)}`finrank_semilinearCentralizer_le`).
+The bound needs neither finiteness of $`E` over $`F` nor finiteness of the order of $`\sigma`. Its
+proof shows that elements of $`Z(\varphi)` that are linearly independent over $`F` stay linearly
+independent over $`E` in {name}`Module.End` $`E` $`V`
+({forward (full := TauCeti.linearIndependent_of_semilinearCentralizer)}`linearIndependent_of_semilinearCentralizer`).
 
-Suppose the scalar automorphism has finite order `e`, `φ` is bijective, and the image of the
-coefficient semiring `F` in `E` is the fixed field. Extending scalars to `E` identifies
-`Z(φ)` with the ordinary centralizer of the linear iterate `φᵉ`
-(`semilinearCentralizerBaseChangeEquiv`). When `F` is a field, their cardinal ranks agree
-for arbitrary `V` (`rank_semilinearCentralizer_eq_rank_centralizer_iterate`).
-The finrank equality follows by applying `Cardinal.toNat`.
+Suppose the scalar automorphism has finite order $`e`, $`\varphi` is bijective, and the image of the
+coefficient semiring $`F` in $`E` is the fixed field. Extending scalars to $`E` identifies
+$`Z(\varphi)` with the ordinary centralizer of the linear iterate $`\varphi^e`
+({forward (full := TauCeti.semilinearCentralizerBaseChangeEquiv)}`semilinearCentralizerBaseChangeEquiv`).
+When $`F` is a field, their cardinal ranks agree for arbitrary $`V`
+({forward (full := TauCeti.rank_semilinearCentralizer_eq_rank_centralizer_iterate)}`rank_semilinearCentralizer_eq_rank_centralizer_iterate`).
+The finrank equality follows by applying {name}`Cardinal.toNat`.
 
-For a finite isocrystal `D`, `TauCeti.FiniteIsocrystal.mem_range_endRingHom` describes the same
-endomorphisms as the image of the endomorphism ring of `D`.
+For a finite isocrystal $`D`,
+{name (scope := "TauCeti.Algebra.Category.FiniteIsocrystal.Basic")}`TauCeti.FiniteIsocrystal.mem_range_endRingHom`
+describes the same endomorphisms as the image of the endomorphism ring of $`D`.
 
 ## Main definitions
 
-* `TauCeti.semilinearCentralizer F σ hσ φ`: the `F`-subalgebra of `Module.End E V` of
-  endomorphisms commuting with the `σ`-semilinear map `φ`.
-* `TauCeti.semilinearCentralizerBaseChangeEquiv`: scalar extension identifies the centralizer
-  with that of the linear iterate for a finite-order twist and a bijective semilinear map.
+* $`\operatorname{semilinearCentralizer}(F, \sigma, h\sigma, \varphi)`: the $`F`-subalgebra of
+  {name}`Module.End` $`E` $`V` of endomorphisms commuting with the $`\sigma`-semilinear map
+  $`\varphi`.
+* {forward}`TauCeti.semilinearCentralizerBaseChangeEquiv`: scalar extension identifies the
+  centralizer with that of the linear iterate for a finite-order twist and a bijective semilinear
+  map.
 
 ## Main results
 
-* `TauCeti.rank_semilinearCentralizer_le_rank_semilinearCentralizer_iterate`: for a surjection,
-  comparison of the two ranks when the coefficient semiring changes along an iterate.
-* `TauCeti.rank_semilinearCentralizer_iterate_eq_rank_centralizer_linearIterate`: the
+* {forward}`TauCeti.rank_semilinearCentralizer_le_rank_semilinearCentralizer_iterate`: for a
+  surjection, comparison of the two ranks when the coefficient semiring changes along an iterate.
+* {forward}`TauCeti.rank_semilinearCentralizer_iterate_eq_rank_centralizer_linearIterate`: the
   rank formula starting at a semilinear iterate with finite-order scalar twist.
-* `LinearEquiv.mem_centralizer_linearIterate_iff_conj_iterate`: the centralizer of a linear iterate
-  consists of the endomorphisms fixed by the same iterate of conjugation.
-* `TauCeti.semilinearCentralizer_liftBaseChange_injective`: injectivity of the scalar-extension
-  map into endomorphisms for a surjective semilinear map.
-* `TauCeti.rank_semilinearCentralizer_eq_rank_centralizer_iterate` and
-  `TauCeti.finrank_semilinearCentralizer_eq_finrank_centralizer_iterate`: cardinal rank over
-  the fixed field agrees with rank over the ambient field, with finrank as a corollary.
-* `TauCeti.semilinearCentralizer_id`: for `σ = id` it is the centralizer of `φ`.
-* `TauCeti.mulLeft_mem_semilinearCentralizer_iff`: for `φ = σ` on `E`, multiplication by `a`
-  lies in `Z(σ)` exactly when `σ a = a`.
-* `TauCeti.map_conjAlgEquiv_semilinearCentralizer`: conjugating by a linear equivalence `u`
-  identifies `Z(φ)` with `Z(u φ u⁻¹)`.
-* `TauCeti.linearIndependent_of_semilinearCentralizer`: linear independence over `F` in `Z(φ)`
-  implies linear independence over `E`.
-* `TauCeti.finrank_semilinearCentralizer_le`: `dim_F Z(φ) ≤ (dim_E V)²`, with its rank form
-  `TauCeti.rank_semilinearCentralizer_le` and the resulting finite-dimensionality
-  `TauCeti.finiteDimensional_semilinearCentralizer`.
+* {forward}`LinearEquiv.mem_centralizer_linearIterate_iff_conj_iterate`: the centralizer of a linear
+  iterate consists of the endomorphisms fixed by the same iterate of conjugation.
+* {forward}`TauCeti.semilinearCentralizer_liftBaseChange_injective`: injectivity of the
+  scalar-extension map into endomorphisms for a surjective semilinear map.
+* {forward}`TauCeti.rank_semilinearCentralizer_eq_rank_centralizer_iterate` and
+  {forward}`TauCeti.finrank_semilinearCentralizer_eq_finrank_centralizer_iterate`: cardinal rank
+  over the fixed field agrees with rank over the ambient field, with finrank as a corollary.
+* {forward}`TauCeti.semilinearCentralizer_id`: for $`\sigma = id` it is the centralizer of
+  $`\varphi`.
+* {forward}`TauCeti.mulLeft_mem_semilinearCentralizer_iff`: for $`\varphi = \sigma` on $`E`,
+  multiplication by $`a` lies in $`Z(\sigma)` exactly when $`\sigma a = a`.
+* {forward}`TauCeti.map_conjAlgEquiv_semilinearCentralizer`: conjugating by a linear equivalence
+  $`u` identifies $`Z(\varphi)` with $`Z(u \varphi u^{-1})`.
+* {forward}`TauCeti.linearIndependent_of_semilinearCentralizer`: linear independence over $`F` in
+  $`Z(\varphi)` implies linear independence over $`E`.
+* {forward}`TauCeti.finrank_semilinearCentralizer_le`: $`\dim_F Z(\varphi) \le (\dim_E V)^2`, with
+  its rank form {forward}`TauCeti.rank_semilinearCentralizer_le` and the resulting
+  finite-dimensionality {forward}`TauCeti.finiteDimensional_semilinearCentralizer`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §2.1, Lemma 2.1, and §6, proof of Lemma 6.2.
 -/
 
@@ -98,9 +110,10 @@ variable (F : Type*) {E V W : Type*} [CommSemiring F] [CommSemiring E] [Algebra 
   [AddCommMonoid V] [Module E V] [Module F V] [IsScalarTower F E V]
   [AddCommMonoid W] [Module E W] [Module F W] [IsScalarTower F E W]
 
-/-- The centralizer `Z(φ)` of a `σ`-semilinear map `φ : V → V`: the `E`-linear endomorphisms of
-`V` commuting with `φ`, as an `F`-subalgebra of `Module.End E V` for an `F`-algebra `E` on which
-`σ` fixes the image of `F`. -/
+/-- The centralizer $`Z(\varphi)` of a {lean}`σ`-semilinear map $`\varphi : V \to V`: the
+{lean}`E`-linear endomorphisms of {lean}`V` commuting with {lean}`φ`, as an {lean}`F`-subalgebra of
+{lean}`Module.End E V` for an {lean}`F`-algebra {lean}`E` on which {lean}`σ` fixes the image of
+{lean}`F`. -/
 def semilinearCentralizer (σ : E →+* E) (hσ : ∀ a : F, σ (algebraMap F E a) = algebraMap F E a)
     (φ : V →ₛₗ[σ] V) : Subalgebra F (Module.End E V) where
   carrier := {f | ∀ v, f (φ v) = φ (f v)}
@@ -132,13 +145,15 @@ theorem semilinearCentralizer_restrictScalars (K : Type*) [CommSemiring K] [Alge
   ext f
   exact (mem_semilinearCentralizer_iff (F := K) (hσ := hK)).trans mem_semilinearCentralizer_iff.symm
 
-/-- Membership in `Z(φ)` as an equality of `σ`-semilinear maps: `f ∘ φ = φ ∘ f`. -/
+/-- Membership in $`Z(\varphi)` as an equality of {lean}`σ`-semilinear maps:
+$`f \circ \varphi = \varphi \circ f`. -/
 theorem mem_semilinearCentralizer_iff_comp {f : Module.End E V} :
     f ∈ semilinearCentralizer F σ hσ φ ↔ f ∘ₛₗ φ = φ ∘ₛₗ f := by
   simp [LinearMap.ext_iff]
 
 variable (F) in
-/-- For `σ = id`, the semilinear centralizer is the centralizer of `φ` in `Module.End E V`. -/
+/-- For $`\sigma = id`, the semilinear centralizer is the centralizer of {lean}`φ` in
+{lean}`Module.End E V`. -/
 theorem semilinearCentralizer_id (φ : Module.End E V) :
     semilinearCentralizer F (RingHom.id E) (fun _ ↦ rfl) φ = Subalgebra.centralizer F {φ} := by
   ext f
@@ -146,14 +161,15 @@ theorem semilinearCentralizer_id (φ : Module.End E V) :
   simp [LinearMap.ext_iff, eq_comm]
 
 variable (F) in
-/-- Multiplication by `a` on `E` commutes with `σ` exactly when `σ a = a`; so `Z(φ)` is not an
-`E`-submodule of `Module.End E V` in general. -/
+/-- Multiplication by {lean}`a` on {lean}`E` commutes with {lean}`σ` exactly when {lean}`σ a = a`;
+so $`Z(\varphi)` is not an {lean}`E`-submodule of {name}`Module.End` $`E` $`V` in general. -/
 theorem mulLeft_mem_semilinearCentralizer_iff (a : E) :
     LinearMap.mulLeft E a ∈ semilinearCentralizer F σ hσ σ.toSemilinearMap ↔ σ a = a := by
   refine ⟨fun h ↦ ?_, fun h x ↦ by simp [h]⟩
   simpa [eq_comm] using h 1
 
-/-- Conjugating by a linear equivalence `u : V ≃ W` carries `Z(φ)` onto `Z(u φ u⁻¹)`. -/
+/-- Conjugating by a linear equivalence $`u : V \simeq W` carries $`Z(\varphi)` onto
+$`Z(u \varphi u^{-1})`. -/
 theorem map_conjAlgEquiv_semilinearCentralizer (u : V ≃ₗ[E] W) :
     (semilinearCentralizer F σ hσ φ).map (u.conjAlgEquiv F).toAlgHom =
       semilinearCentralizer F σ hσ
@@ -179,9 +195,9 @@ variable {F E V : Type*} [CommRing F] [Field E] [Algebra F E]
   [AddCommGroup V] [Module E V] [Module F V] [IsScalarTower F E V]
   {σ : E →+* E} {hσ : ∀ a : F, σ (algebraMap F E a) = algebraMap F E a} {φ : V →ₛₗ[σ] V}
 
-/-- **Descent for the semilinear centralizer.** If every element of `E` fixed by `σ` comes from
-`F` and `φ` is surjective, a family in `Z(φ)` that is linearly independent over `F` is linearly
-independent over `E` in `Module.End E V`. -/
+/-- *Descent for the semilinear centralizer.* If every element of {lean}`E` fixed by {lean}`σ` comes
+from {lean}`F` and {lean}`φ` is surjective, a family in $`Z(\varphi)` that is linearly independent
+over {lean}`F` is linearly independent over {lean}`E` in {lean}`Module.End E V`. -/
 theorem linearIndependent_of_semilinearCentralizer
     (hfix : ∀ x : E, σ x = x → x ∈ (algebraMap F E).range) (hφ : Function.Surjective φ)
     {ι : Type*} {f : ι → semilinearCentralizer F σ hσ φ} (hf : LinearIndependent F f) :
@@ -190,9 +206,9 @@ theorem linearIndependent_of_semilinearCentralizer
     (fun i ↦ mem_semilinearCentralizer_iff.1 (f i).property) <| hf.map'
       (semilinearCentralizer F σ hσ φ).toSubmodule.subtype (Submodule.ker_subtype _)
 
-/-- **Dimension of the semilinear centralizer** (Lawrence–Venkatesh, Lemma 2.1): if every element
-of `E` fixed by `σ` comes from `F` and `φ` is surjective, then `dim_F Z(φ) ≤ (dim_E V)²`, as a
-bound on the rank. -/
+/-- *Dimension of the semilinear centralizer* (Lawrence–Venkatesh, Lemma 2.1): if every element of
+{lean}`E` fixed by {lean}`σ` comes from {lean}`F` and {lean}`φ` is surjective, then
+$`\dim_F Z(\varphi) \le (\dim_E V)^2`, as a bound on the rank. -/
 theorem rank_semilinearCentralizer_le [FiniteDimensional E V]
     (hfix : ∀ x : E, σ x = x → x ∈ (algebraMap F E).range) (hφ : Function.Surjective φ) :
     Module.rank F (semilinearCentralizer F σ hσ φ) ≤ (Module.finrank E V ^ 2 : ℕ) := by
@@ -207,16 +223,18 @@ variable {F E V : Type*} [Field F] [Field E] [Algebra F E]
   [AddCommGroup V] [Module E V] [Module F V] [IsScalarTower F E V]
   {σ : E →+* E} {hσ : ∀ a : F, σ (algebraMap F E a) = algebraMap F E a} {φ : V →ₛₗ[σ] V}
 
-/-- The semilinear centralizer is finite-dimensional over `F` when `V` is finite-dimensional over
-`E`, every element of `E` fixed by `σ` comes from `F` and `φ` is surjective. -/
+/-- The semilinear centralizer is finite-dimensional over {lean}`F` when {lean}`V` is
+finite-dimensional over {lean}`E`, every element of {lean}`E` fixed by {lean}`σ` comes from
+{lean}`F` and {lean}`φ` is surjective. -/
 theorem finiteDimensional_semilinearCentralizer [FiniteDimensional E V]
     (hfix : ∀ x : E, σ x = x → x ∈ (algebraMap F E).range) (hφ : Function.Surjective φ) :
     FiniteDimensional F (semilinearCentralizer F σ hσ φ) :=
   Module.rank_lt_aleph0_iff.1 <|
     (rank_semilinearCentralizer_le hfix hφ).trans_lt Cardinal.natCast_lt_aleph0
 
-/-- **Dimension of the semilinear centralizer** (Lawrence–Venkatesh, Lemma 2.1): if every element
-of `E` fixed by `σ` comes from `F` and `φ` is surjective, then `dim_F Z(φ) ≤ (dim_E V)²`. -/
+/-- *Dimension of the semilinear centralizer* (Lawrence–Venkatesh, Lemma 2.1): if every element of
+{lean}`E` fixed by {lean}`σ` comes from {lean}`F` and {lean}`φ` is surjective, then
+$`\dim_F Z(\varphi) \le (\dim_E V)^2`. -/
 theorem finrank_semilinearCentralizer_le [FiniteDimensional E V]
     (hfix : ∀ x : E, σ x = x → x ∈ (algebraMap F E).range) (hφ : Function.Surjective φ) :
     Module.finrank F (semilinearCentralizer F σ hσ φ) ≤ Module.finrank E V ^ 2 :=
@@ -231,7 +249,7 @@ open Function
 variable {F E V : Type*} [CommSemiring F] [CommSemiring E] [Algebra F E]
   [AddCommMonoid V] [Module E V] [Module F V] [IsScalarTower F E V]
 
-/-- Endomorphisms commuting with `φ` commute with the `n`-fold semilinear iterate,
+/-- Endomorphisms commuting with {lean}`φ` commute with the {lean}`n`-fold semilinear iterate,
 even if the centralizers are taken over different fixed scalar semirings. -/
 theorem semilinearCentralizer_subset_semilinearCentralizer_iterate
     {M : Type*} [CommSemiring M] [Algebra M E] [Module M V] [IsScalarTower M E V]
@@ -282,9 +300,10 @@ variable {F M E V : Type*} [CommRing F] [CommSemiring M] [Field E]
   [AddCommMonoid V] [Module E V] [Module F V] [Module M V]
   [IsScalarTower F E V] [IsScalarTower M E V]
 
-/-- For surjective `φ`, if `σ` fixes precisely the image of `F`, then the rank over `F` of
-the centralizer of `φ` is at most the rank of the centralizer of the `n`-fold iterate over any
-scalar semiring `M` embedded in `E` and fixed by `σ^[n]`. The space can have infinite dimension. -/
+/-- For surjective {lean}`φ`, if {lean}`σ` fixes precisely the image of {lean}`F`, then the rank
+over {lean}`F` of the centralizer of {lean}`φ` is at most the rank of the centralizer of the
+{lean}`n`-fold iterate over any scalar semiring {lean}`M` embedded in {lean}`E` and fixed by
+$`\sigma^n`. The space can have infinite dimension. -/
 theorem rank_semilinearCentralizer_le_rank_semilinearCentralizer_iterate
     {σ τ : E →+* E} (hσ : ∀ a : F, σ (algebraMap F E a) = algebraMap F E a)
     (hτ : ∀ a : M, τ (algebraMap M E a) = algebraMap M E a)
@@ -482,9 +501,9 @@ theorem finrank_semilinearCentralizer_eq_finrank_centralizer_iterate (hσ : IsOf
       Module.finrank E (iterateCentralizer(E, σ, φ)) := by
   simp only [Module.finrank, rank_semilinearCentralizer_eq_rank_centralizer_iterate σ φ hσ hfix]
 
-/-- Suppose the `n`-fold scalar iterate is an automorphism `τ` of finite order with fixed
-field `F`. For bijective `ψ` the centralizer of `ψ^[n]` over `F` then has the same rank as
-the centralizer over `E` of the linear iterate `ψ^[n * orderOf τ]`. -/
+/-- Suppose the {lean}`n`-fold scalar iterate is an automorphism {lean}`τ` of finite order with
+fixed field {lean}`F`. For bijective {lean}`ψ` the centralizer of $`\psi^n` over {lean}`F` then has
+the same rank as the centralizer over {lean}`E` of the linear iterate {lean}`ψ^[n * orderOf τ]`. -/
 theorem rank_semilinearCentralizer_iterate_eq_rank_centralizer_linearIterate
     {ρ : E →+* E} (τ : E ≃ₐ[F] E) (ψ : V →ₛₗ[ρ] V) {n : ℕ} (hn : (ρ : E → E)^[n] = τ)
     (hτ : IsOfFinOrder τ) (hfix : ∀ a : E, τ a = a → a ∈ Set.range (algebraMap F E))

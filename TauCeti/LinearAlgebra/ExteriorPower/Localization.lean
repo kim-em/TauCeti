@@ -9,20 +9,24 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 public import Mathlib.RingTheory.Localization.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Exterior powers of localized modules
 
-If `f : M →ₗ[R] N` exhibits `N` as an extension of scalars to an `R`-algebra `A`, the
-exterior power of `N` is the scalar extension of the exterior power of `M`. The comparison
-sends `a ⊗ (m₁ ∧ ⋯ ∧ mₙ)` to `a • (f m₁ ∧ ⋯ ∧ f mₙ)` and is natural in maps commuting
-with `f`.
+If
+{forward_lean}`fun (R M N : Type) [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) => f`
+exhibits $`N` as an extension of scalars to an $`R`-algebra $`A`, the exterior power of $`N` is the
+scalar extension of the exterior power of $`M`. The comparison sends
+$`a \otimes (m_1 \land \cdots \land m_n)` to $`a \cdot (f m_1 \land \cdots \land f m_n)` and is
+natural in maps commuting with $`f`.
 
 In particular, a map on exterior powers sending each wedge to the wedge of the images is a
-localization when `f` is a localization. This allows the sectionwise exterior power of a
+localization when $`f` is a localization. This allows the sectionwise exterior power of a
 quasicoherent sheaf to be computed on basic affine opens.
 
-The construction combines Mathlib's `exteriorPower.baseChangeEquiv` with
-`IsBaseChange.equiv` and `IsLocalizedModule.isBaseChange`.
+The construction combines Mathlib's {name}`exteriorPower.baseChangeEquiv` with
+{name}`IsBaseChange.equiv` and {name}`IsLocalizedModule.isBaseChange`.
 
 ## References
 
@@ -63,9 +67,10 @@ theorem exteriorPowerEquiv_symm_ιMulti (h : IsBaseChange A f) (n : ℕ) (m : Fi
   apply (h.exteriorPowerEquiv n).injective
   simp
 
-/-- The comparison map `⋀[R]^n M → ⋀[A]^n N`, `x ↦ h.exteriorPowerEquiv n (1 ⊗ x)`, which sends
-`m₁ ∧ ⋯ ∧ mₙ` to `f m₁ ∧ ⋯ ∧ f mₙ`, exhibits `⋀[A]^n N` as the base change of `⋀[R]^n M` to
-`A`. -/
+/-- The comparison map {lean}`⋀[R]^n M → ⋀[A]^n N`,
+{lean}`fun (x : ⋀[R]^n M) ↦ h.exteriorPowerEquiv n ((1 : A) ⊗ₜ[R] x)`, which sends
+$`m_1 \land \cdots \land m_n` to $`f m_1 \land \cdots \land f m_n`, exhibits {lean}`⋀[A]^n N` as the
+base change of {lean}`⋀[R]^n M` to {lean}`A`. -/
 theorem exteriorPower (h : IsBaseChange A f) (n : ℕ) :
     IsBaseChange A ((h.exteriorPowerEquiv n).toLinearMap.restrictScalars R ∘ₗ
       TensorProduct.mk R A (⋀[R]^n M) 1) :=
@@ -118,7 +123,7 @@ variable {S : Submonoid R} [IsLocalization S A] (f) [IsLocalizedModule S f]
 The scalar structure on the exterior power is retained as a parameter so this also applies
 to restriction-of-scalars presentations of the target. Its tower uses the scalar action of
 that module explicitly: the actions inferred directly from the submodule carrier need not
-be the scalar projections of the caller's `Module R` instance. -/
+be the scalar projections of the caller's {lean}`Module R` instance. -/
 theorem isLocalizedModule_exteriorPower (n : ℕ) [extR : Module R (⋀[A]^n N)]
     [extTower : @IsScalarTower R A (⋀[A]^n N) _ (⋀[A]^n N).module.toSMul extR.toSMul]
     (g : ⋀[R]^n M →ₗ[R] ⋀[A]^n N)

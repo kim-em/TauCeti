@@ -9,10 +9,12 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Binomial
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
+set_option doc.verso true
+
 /-!
 # Powers on a generalized eigenspace for the eigenvalue one
 
-A bound on the nilpotence degree of `u - 1` at a vector truncates the
+A bound on the nilpotence degree of $`u - 1` at a vector truncates the
 binomial expansion at that vector. Over a ring with binomial coefficients
 in its polynomial ring, each linear coordinate is polynomial in the exponent.
 -/
@@ -25,7 +27,7 @@ namespace Module.End
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- The binomial sum truncates at any power of `u - 1` that kills `v`. -/
+/-- The binomial sum truncates at any power of $`u - 1` that kills {lean}`v`. -/
 theorem pow_apply_eq_sum_choose_of_sub_one_pow_apply_eq_zero (u : End R V)
     (v : V) {d : ℕ} (hd : ((u - 1) ^ d) v = 0)
     (n : ℕ) : (u ^ n) v = ∑ k ∈ Finset.range d, n.choose k • (((u - 1) ^ k) v) := by

@@ -6,28 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The range of `dualTensorHom`
+# The range of {name}`dualTensorHom`
 
-The range of `dualTensorHom : Dual R M ⊗[R] N → (M →ₗ[R] N)` consists of the linear maps of finite
-rank in the strong sense: `mem_range_dualTensorHom_iff` identifies it with the maps that factor
-through a finite free module `Rⁿ`. Since it is a submodule, such maps are closed under sums and
-scalar multiples, which is not evident from the factorisations themselves.
+The range of {name}`dualTensorHom`, the map from $`\operatorname{Dual}_R(M) \otimes_R N` to the
+$`R`-linear maps $`M \to N`, consists of the linear maps of finite rank in the strong sense:
+{forward}`mem_range_dualTensorHom_iff` identifies it with the maps that factor through a finite free
+module $`R^n`. Since it is a submodule, such maps are closed under sums and scalar multiples, which
+is not evident from the factorisations themselves.
 
-For a finite projective module `M`, `dualTensorHom` is an isomorphism (`dualTensorHomEquiv`), so
-every linear map out of `M` is a finite sum of rank-one maps `φ.smulRight n`; the identification of
-the rank-one forms is `dualTensorHom_tmul_eq_smulRight`. This gives an induction principle,
-`LinearMap.induction_on_smulRight`, for properties of such maps that are closed under addition.
+For a finite projective module $`M`, {name}`dualTensorHom` is an isomorphism
+({name}`dualTensorHomEquiv`), so every linear map out of $`M` is a finite sum of rank-one maps
+{name}`LinearMap.smulRight` applied to φ and n; the identification of the rank-one forms is
+{forward}`dualTensorHom_tmul_eq_smulRight`. This gives an induction principle,
+{forward}`LinearMap.induction_on_smulRight`, for properties of such maps that are closed under
+addition.
 
-Contracting a vector with the dual factor of a dual tensor evaluates its associated linear map,
-as recorded by `TensorProduct.lid_contractRight_rTensor_assoc_symm`. For an arbitrary pairing,
-`LinearMap.dualTensorHom_comm_lTensor_apply` identifies the corresponding dual-tensor map with
-contraction after reassociation.
+Contracting a vector with the dual factor of a dual tensor evaluates its associated linear map, as
+recorded by {forward}`TensorProduct.lid_contractRight_rTensor_assoc_symm`. For an arbitrary pairing,
+{forward}`LinearMap.dualTensorHom_comm_lTensor_apply` identifies the corresponding dual-tensor map
+with contraction after reassociation.
 
 The file also records how evaluating dual factors interacts with rearranging a fourfold tensor
-product: `TensorProduct.map_lTensor_eval_tensorTensorTensorComm_tmul` evaluates the dual factors
-of `tensorTensorTensorComm ((a ⊗ b) ⊗ ψ)` at `x` and `y`, giving `dualDistrib ψ (x ⊗ y) • (a ⊗ b)`.
+product: {forward}`TensorProduct.map_lTensor_eval_tensorTensorTensorComm_tmul` evaluates the dual
+factors of $`\operatorname{tensorTensorTensorComm}((a \otimes b) \otimes \psi)` at $`x` and $`y`,
+giving $`\operatorname{dualDistrib}(\psi, x \otimes y) \cdot (a \otimes b)`.
 -/
 
 public section
@@ -37,15 +44,16 @@ open Module TensorProduct
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- `dualTensorHom` sends the pure tensor `φ ⊗ n` to the rank-one map `x ↦ φ x • n`.
-This is not a simp lemma: rewriting `dualTensorHom` of a pure tensor would block Mathlib's simp
-lemmas stated for `dualTensorHom`, such as `dualTensorHomEquiv_symm_dualTensorHom`. -/
+/-- {name}`dualTensorHom` sends the pure tensor $`\varphi \otimes n` to the rank-one map
+$`x \mapsto \varphi x \cdot n`. This is not a simp lemma: rewriting {name}`dualTensorHom` of a pure
+tensor would block Mathlib's simp lemmas stated for {name}`dualTensorHom`, such as
+{name}`dualTensorHomEquiv_symm_dualTensorHom`. -/
 theorem dualTensorHom_tmul_eq_smulRight (φ : Dual R M) (n : N) :
     dualTensorHom R M N (φ ⊗ₜ n) = φ.smulRight n := by
   ext
   simp
 
-/-- Converting a pairing to dual vectors and applying `dualTensorHom` is contraction after
+/-- Converting a pairing to dual vectors and applying {name}`dualTensorHom` is contraction after
 reassociation, for any tensor and pairing. -/
 theorem LinearMap.dualTensorHom_comm_lTensor_apply {P : Type*} [AddCommMonoid P] [Module R P]
     (e : N ⊗[R] M →ₗ[R] R) (t : P ⊗[R] N) (x : M) :
@@ -56,8 +64,8 @@ theorem LinearMap.dualTensorHom_comm_lTensor_apply {P : Type*} [AddCommMonoid P]
   | tmul m y => simp
   | add c c' hc hc' => simp_all [TensorProduct.add_tmul]
 
-/-- A linear map lies in the range of `dualTensorHom` if and only if it factors through a finite
-free module `Rⁿ`. -/
+/-- A linear map lies in the range of {name}`dualTensorHom` if and only if it factors through a
+finite free module $`R^n`. -/
 theorem mem_range_dualTensorHom_iff {f : M →ₗ[R] N} :
     f ∈ LinearMap.range (dualTensorHom R M N) ↔
       ∃ (n : ℕ) (u : M →ₗ[R] Fin n → R) (v : (Fin n → R) →ₗ[R] N), v ∘ₗ u = f := by
@@ -82,8 +90,8 @@ namespace LinearMap
 variable [Module.Finite R M] [Module.Projective R M]
 
 /-- Every linear map out of a finite projective module is a finite sum of rank-one maps
-`φ.smulRight n`, so a property of linear maps out of `M` that is closed under `+` holds as soon
-as it holds for these. -/
+{name}`LinearMap.smulRight` applied to φ and n, so a property of linear maps out of {lean}`M` that
+is closed under $`+` holds as soon as it holds for these. -/
 theorem induction_on_smulRight {P : (M →ₗ[R] N) → Prop} (f : M →ₗ[R] N)
     (smulRight : ∀ (φ : Dual R M) (n : N), P (φ.smulRight n))
     (add : ∀ f g, P f → P g → P (f + g)) : P f := by
@@ -99,9 +107,10 @@ end LinearMap
 
 namespace TensorProduct
 
-/-- Evaluating the dual factors of `(a ⊗ b) ⊗ ψ`, rearranged by `tensorTensorTensorComm` to
-`(a ⊗ _) ⊗ (b ⊗ _)`, at `x` and `y` multiplies `a ⊗ b` by the value of `dualDistrib ψ` at
-`x ⊗ y`. -/
+/-- Evaluating the dual factors of $`(a \otimes b) \otimes \psi`, rearranged by
+{name}`tensorTensorTensorComm` to $`(a \otimes \_) \otimes (b \otimes \_)`, at {lean}`x` and
+{lean}`y` multiplies $`a \otimes b` by the value of {forward_lean}`dualDistrib ψ` at $`x \otimes y`.
+-/
 theorem map_lTensor_eval_tensorTensorTensorComm_tmul {A B X Y : Type*} [AddCommMonoid A]
     [Module R A] [AddCommMonoid B] [Module R B] [AddCommMonoid X] [Module R X] [AddCommMonoid Y]
     [Module R Y] (a : A) (b : B) (x : X) (y : Y) (ψ : Dual R X ⊗[R] Dual R Y) :

@@ -9,44 +9,50 @@ public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.FieldTheory.Separable
 import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple endomorphisms, diagonalization and invariant submodules
 
 Mathlib records that a semisimple endomorphism of a finite-dimensional vector space over an
 algebraically closed field is diagonalizable
-(`Module.End.IsSemisimple.iSup_eigenspace_eq_top`). This file proves the converse, which needs
-neither of those hypotheses: over a commutative ring `R`, an endomorphism of a semisimple
-`R`-module whose eigenspaces span is semisimple. As an `R[X]`-module the space is the sum of the
-eigenspaces, and on the `μ`-eigenspace `X` acts by the scalar `μ`, so that eigenspace is
-semisimple over `R[X]` because it is semisimple over `R`. Over a field every module is
+({name}`Module.End.IsSemisimple.iSup_eigenspace_eq_top`). This file proves the converse, which needs
+neither of those hypotheses: over a commutative ring $`R`, an endomorphism of a semisimple
+$`R`-module whose eigenspaces span is semisimple. As an $`R[X]`-module the space is the sum of the
+eigenspaces, and on the $`\mu`-eigenspace $`X` acts by the scalar $`\mu`, so that eigenspace is
+semisimple over $`R[X]` because it is semisimple over $`R`. Over a field every module is
 semisimple, so there the eigenspaces spanning is the only hypothesis.
 
 For a semisimple endomorphism of a finite-dimensional space, each generalized eigenspace is the
-eigenspace, so the multiplicity of `μ` as a root of the characteristic polynomial is the dimension
-of the `μ`-eigenspace.
+eigenspace, so the multiplicity of $`\mu` as a root of the characteristic polynomial is the
+dimension of the $`\mu`-eigenspace.
 
 For each invariant submodule of a semisimple endomorphism there is a retraction
 onto the submodule that commutes with the endomorphism.
 
 ## Main results
 
-* `Module.End.IsSemisimple.exists_equivariant_retraction` gives this retraction.
-* `TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`: an endomorphism of a semisimple module whose
-  eigenspaces span the module is semisimple.
-* `TauCeti.isSemisimple_lmul`: multiplication by a fixed vector on `ι → K`, a diagonal operator,
-  is semisimple.
-* `TauCeti.isSemisimple_of_pow_three_eq_smul`: an endomorphism with `f³ = c f`, `c ≠ 0`, is
-  semisimple away from characteristic two.
-* `Module.End.IsFinitelySemisimple.rootMultiplicity_charpoly`: for a semisimple endomorphism, the
-  multiplicity of a root `μ` of the characteristic polynomial is the dimension of the
-  `μ`-eigenspace.
-* `Module.End.aeval_eq_zero_iff_of_iSup_eigenspace_eq_top`: an endomorphism whose eigenspaces span
-  the space is killed by a polynomial exactly when the polynomial vanishes at its eigenvalues.
-* `Module.End.IsSemisimple.aeval_eq_zero_iff`: over an algebraically closed field, a semisimple
-  endomorphism is killed by a polynomial exactly when the polynomial vanishes at its eigenvalues.
-* `Module.End.IsSemisimple.aeval_apply_eq_zero_of_mem_maxGenEigenspace`: for a semisimple
-  endomorphism `f` and a polynomial `p`, a vector killed by a power of `p(f)` is killed by `p(f)`.
+* {forward}`Module.End.IsSemisimple.exists_equivariant_retraction` gives this retraction.
+* {forward}`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`: an endomorphism of a semisimple module
+  whose eigenspaces span the module is semisimple.
+* {forward}`TauCeti.isSemisimple_lmul`: multiplication by a fixed vector on $`\iota \to K`, a
+  diagonal operator, is semisimple.
+* {forward}`TauCeti.isSemisimple_of_pow_three_eq_smul`: an endomorphism with $`f^3 = c f`,
+  $`c \ne 0`, is semisimple away from characteristic two.
+* {forward}`Module.End.IsFinitelySemisimple.rootMultiplicity_charpoly`: for a semisimple
+  endomorphism, the multiplicity of a root $`\mu` of the characteristic polynomial is the dimension
+  of the $`\mu`-eigenspace.
+* {forward}`Module.End.aeval_eq_zero_iff_of_iSup_eigenspace_eq_top`: an endomorphism whose
+  eigenspaces span the space is killed by a polynomial exactly when the polynomial vanishes at its
+  eigenvalues.
+* {forward}`Module.End.IsSemisimple.aeval_eq_zero_iff`: over an algebraically closed field, a
+  semisimple endomorphism is killed by a polynomial exactly when the polynomial vanishes at its
+  eigenvalues.
+* {forward}`Module.End.IsSemisimple.aeval_apply_eq_zero_of_mem_maxGenEigenspace`: for a semisimple
+  endomorphism $`f` and a polynomial $`p`, a vector killed by a power of $`p(f)` is killed by
+  $`p(f)`.
 -/
 
 public section
@@ -58,10 +64,10 @@ open Module Polynomial
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [IsSemisimpleModule R M]
   {f : End R M}
 
-/-- **A diagonalizable endomorphism is semisimple.** An endomorphism of a semisimple module whose
+/-- *A diagonalizable endomorphism is semisimple.* An endomorphism of a semisimple module whose
 eigenspaces span the module is semisimple. Over a field the semisimplicity of the module is
 automatic, and neither algebraic closure nor finite dimension is needed; the converse
-`Module.End.IsSemisimple.iSup_eigenspace_eq_top` is where both enter. -/
+{name}`Module.End.IsSemisimple.iSup_eigenspace_eq_top` is where both enter. -/
 theorem isSemisimple_of_iSup_eigenspace_eq_top (hf : ⨆ μ : R, f.eigenspace μ = ⊤) :
     f.IsSemisimple := by
   -- `AEval.mapSubmodule` indexes invariant submodules of `Algebra.lsmul R R M f`, defeq to `f`
@@ -84,8 +90,9 @@ theorem isSemisimple_of_iSup_eigenspace_eq_top (hf : ⨆ μ : R, f.eigenspace μ
     le_iSup (fun μ ↦ e ⟨_, hinv μ⟩) μ
 
 open Polynomial in
-/-- Multiplication by a fixed vector `c : ι → K`, the diagonal operator with entries `c i`, is
-semisimple: it is killed by the squarefree polynomial `∏ (X - c i)` over the distinct values. -/
+/-- Multiplication by a fixed vector $`c : \iota \to K`, the diagonal operator with entries $`c(i)`,
+is semisimple: it is killed by the squarefree polynomial $`\prod (X - c(i))` over the distinct
+values. -/
 theorem isSemisimple_lmul {K ι : Type*} [Field K] [Finite ι] (c : ι → K) :
     (Algebra.lmul K (ι → K) c).IsSemisimple := by
   classical
@@ -100,10 +107,10 @@ theorem isSemisimple_lmul {K ι : Type*} [Field K] [Finite ι] (c : ι → K) :
     exact Finset.prod_eq_zero (Finset.mem_image_of_mem c (Finset.mem_univ j)) (by simp)
 
 open Polynomial in
-/-- An endomorphism `f` with `f³ = c f` for a nonzero scalar `c` is semisimple when `2 ≠ 0`: it is
-killed by the squarefree polynomial `X (X² - c)`. Both hypotheses are needed: `f³ = 0` holds for
-nilpotent `f`, and in characteristic two the matrix `[[a, 1], [0, a]]` satisfies `f² = a²` but is
-not semisimple. -/
+/-- An endomorphism {lean}`f` with $`f^3 = c f` for a nonzero scalar {lean}`c` is semisimple when
+$`2 \ne 0`: it is killed by the squarefree polynomial $`X (X^2 - c)`. Both hypotheses are needed:
+$`f^3 = 0` holds for nilpotent {lean}`f`, and in characteristic two the matrix $`[[a, 1], [0, a]]`
+satisfies $`f^2 = a^2` but is not semisimple. -/
 theorem isSemisimple_of_pow_three_eq_smul {K M : Type*} [Field K] [NeZero (2 : K)]
     [AddCommGroup M] [Module K M] {f : End K M} {c : K} (hc : c ≠ 0) (h : f ^ 3 = c • f) :
     f.IsSemisimple := by
@@ -135,9 +142,9 @@ theorem IsSemisimple.exists_equivariant_retraction {R M : Type*} [CommRing R]
         LinearMap.congr_fun hc.eq x⟩
 
 open Polynomial in
-/-- **A diagonalizable endomorphism is killed by exactly the polynomials vanishing at its
-eigenvalues**: `p(f)` acts on the `μ`-eigenspace by the scalar `p(μ)`, and the eigenspaces span.
-This holds over every domain, and neither algebraic closure nor finite dimension is needed. -/
+/-- *A diagonalizable endomorphism is killed by exactly the polynomials vanishing at its
+eigenvalues*: $`p(f)` acts on the $`\mu`-eigenspace by the scalar $`p(\mu)`, and the eigenspaces
+span. This holds over every domain, and neither algebraic closure nor finite dimension is needed. -/
 theorem aeval_eq_zero_iff_of_iSup_eigenspace_eq_top {R M : Type*} [CommRing R] [IsDomain R]
     [AddCommGroup M] [Module R M] [IsTorsionFree R M] {f : End R M}
     (hf : ⨆ μ : R, f.eigenspace μ = ⊤) {p : R[X]} :
@@ -161,24 +168,24 @@ theorem aeval_eq_zero_iff_of_iSup_eigenspace_eq_top {R M : Type*} [CommRing R] [
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- For a semisimple endomorphism, the multiplicity of `μ` as a root of the characteristic
-polynomial is the dimension of the `μ`-eigenspace. -/
+/-- For a semisimple endomorphism, the multiplicity of {lean}`μ` as a root of the characteristic
+polynomial is the dimension of the {lean}`μ`-eigenspace. -/
 theorem IsFinitelySemisimple.rootMultiplicity_charpoly {f : End K V}
     (hf : f.IsFinitelySemisimple) (μ : K) :
     f.charpoly.rootMultiplicity μ = finrank K (f.eigenspace μ) := by
   rw [← LinearMap.finrank_maxGenEigenspace_eq, hf.maxGenEigenspace_eq_eigenspace]
 
 open Polynomial in
-/-- **A semisimple endomorphism is killed by exactly the polynomials vanishing at its
-eigenvalues**, over an algebraically closed field: such an endomorphism is diagonalizable, and
-`p(f)` acts on the `μ`-eigenspace by the scalar `p(μ)`. -/
+/-- *A semisimple endomorphism is killed by exactly the polynomials vanishing at its
+eigenvalues*, over an algebraically closed field: such an endomorphism is diagonalizable, and
+$`p(f)` acts on the $`\mu`-eigenspace by the scalar $`p(\mu)`. -/
 theorem IsSemisimple.aeval_eq_zero_iff [IsAlgClosed K] {f : End K V} (hf : f.IsSemisimple)
     {p : K[X]} : aeval f p = 0 ↔ ∀ μ, f.HasEigenvalue μ → p.IsRoot μ :=
   aeval_eq_zero_iff_of_iSup_eigenspace_eq_top hf.iSup_eigenspace_eq_top
 
 open Polynomial in
-/-- For a semisimple endomorphism `f` and a polynomial `p`, the endomorphism `p(f)` is semisimple,
-so every vector killed by a power of `p(f)` is killed by `p(f)`. -/
+/-- For a semisimple endomorphism {lean}`f` and a polynomial {lean}`p`, the endomorphism $`p(f)` is
+semisimple, so every vector killed by a power of $`p(f)` is killed by $`p(f)`. -/
 theorem IsSemisimple.aeval_apply_eq_zero_of_mem_maxGenEigenspace {f : End K V}
     (hf : f.IsSemisimple) {p : K[X]} {v : V} (hv : v ∈ (aeval f p).maxGenEigenspace 0) :
     aeval f p v = 0 := by

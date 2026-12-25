@@ -7,16 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker sums on functions on a product
 
-The Kronecker sum of two operators acts on functions on a product by adding their actions
-along the two coordinates. `Module.End.or_of_kroneckerSum_single_apply_ne_zero` shows that a
-nonzero entry can change at most one coordinate.
+The Kronecker sum of two operators acts on functions on a product by adding their actions along the
+two coordinates. {forward}`Module.End.or_of_kroneckerSum_single_apply_ne_zero` shows that a nonzero
+entry can change at most one coordinate.
 
 Over a commutative ring, when the first index type is finite,
-`Module.End.kroneckerSum_mul_sub_mul` identifies the commutator of two such sums with the
+{forward}`Module.End.kroneckerSum_mul_sub_mul` identifies the commutator of two such sums with the
 Kronecker sum of the commutators. This lets one combine operator relations on the factors.
 -/
 
@@ -30,8 +33,9 @@ section Semiring
 
 variable [Semiring K] (U : Module.End K (α → K)) (V : Module.End K (β → K))
 
-/-- The Kronecker sum acts by `U` in the first coordinate and by `V` in the second, adding
-the two outputs. For finite index types over a commutative semiring this is `U ⊗ 1 + 1 ⊗ V`. -/
+/-- The Kronecker sum acts by {lean}`U` in the first coordinate and by {lean}`V` in the second,
+adding the two outputs. For finite index types over a commutative semiring this is
+$`U \otimes 1 + 1 \otimes V`. -/
 def kroneckerSum : Module.End K (α × β → K) :=
   LinearMap.pi fun p ↦
     LinearMap.proj p.1 ∘ₗ U ∘ₗ LinearMap.funLeft K K (fun a ↦ (a, p.2)) +

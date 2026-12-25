@@ -12,64 +12,77 @@ public import TauCeti.Algebra.Module.Submodule.Saturation
 public import TauCeti.LinearAlgebra.Finsupp.Pi
 public import TauCeti.LinearAlgebra.Quotient.Basic
 public import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated submodules cut out by the linear conditions that hold on them
 
-A submodule `P` of a module `V` over a domain `R` is *saturated* when `r • v ∈ P` with `r ≠ 0`
-forces `v ∈ P`, that is, when `P` is closed for `Submodule.saturation (nonZeroDivisors R)`.
+A submodule $`P` of a module $`V` over a domain $`R` is _saturated_ when $`r \cdot v \in P` with
+$`r \ne 0` forces $`v \in P`, that is, when $`P` is closed for
+{name}`Submodule.saturation` applied to {name}`nonZeroDivisors` $`R`.
 
-Over a principal ideal domain, a saturated submodule `P` of a finitely generated module `V` is
-cut out, modulo any ideal `I`, by the linear functionals that vanish on it: `v ∈ P ⊔ I • V`
-exactly when `φ v ∈ I` for every `φ : V → R` with `φ(P) = 0`. Indeed `V ⧸ P` is finitely
-generated and torsion-free, hence free, and its coordinate functionals detect `I • (V ⧸ P)`.
+Over a principal ideal domain, a saturated submodule $`P` of a finitely generated module $`V` is cut
+out, modulo any ideal $`I`, by the linear functionals that vanish on it: $`v \in P \sqcup I \cdot V`
+exactly when $`\varphi v \in I` for every $`\varphi : V \to R` with $`\varphi(P) = 0`. Indeed
+$`V / P` is finitely generated and torsion-free, hence free, and its coordinate functionals detect
+$`I \cdot (V / P)`.
 
-The main result is the analogue for a submodule `Z` of the module of all maps `Γ → X`, for a
-type `Γ` and a finite free module `X` over a discrete valuation ring `O`: the conditions are the
-*relations* `f : Γ →₀ End_O X`, a map `c : Γ → X` *obeys* `f` when
-`∑_g f(g) (c g) = 0` (`Finsupp.linearCombination (Module.End O X) c f = 0`), and a relation
-*holds on* `Z` when every member of `Z` obeys it. If `Z` is finitely generated and saturated,
-then for `a ≠ 0` a map `y : Γ → X` lies in `Z ⊔ a • ⊤` exactly when `∑_g f(g) (y g) ∈ a • X` for
-every relation `f` that holds on `Z`. In other words, the maps `Γ → X/aX` that obey every
-relation holding on `Z` are the reductions modulo `a` of the members of `Z`. The index type `Γ`
-may be infinite; the relations are finitely supported.
+The main result is the analogue for a submodule $`Z` of the module of all maps $`\Gamma \to X`, for
+a type $`\Gamma` and a finite free module $`X` over a discrete valuation ring $`O`: the conditions
+are the _relations_ $`f` (finitely supported maps $`\Gamma \to \operatorname{End}_O X`), a map
+$`c : \Gamma \to X` _obeys_ $`f` when $`\sum_g f(g) (c g) = 0`
+($`\operatorname{linearCombination}_{\operatorname{End}(O, X)}(c, f) = 0`), and a relation _holds
+on_ $`Z` when every member of $`Z` obeys it. If $`Z` is finitely generated and saturated, then for
+$`a \ne 0` a map $`y : \Gamma \to X` lies in $`Z \sqcup a \cdot \top` exactly when
+$`\sum_g f(g) (y g) \in a \cdot X` for every relation $`f` that holds on $`Z`. In other words, the
+maps $`\Gamma \to X/aX` that obey every relation holding on $`Z` are the reductions modulo $`a` of
+the members of $`Z`. The index type $`\Gamma` may be infinite; the relations are finitely supported.
 
-The proof evaluates `Z` on a finite set `F ⊆ Γ`. Saturation makes reduction modulo the maximal
-ideal injective from `Z/𝔪Z` into the maps `Γ → X/𝔪X`, and `Z/𝔪Z` is Artinian, so the
-restriction to some finite `F` is already injective on `Z/𝔪Z`; by induction on the valuation,
-for that `F` a member of `Z` lies in `b • Z` as soon as its values on `F` lie in `b • X`
-(`Submodule.exists_finset_forall_mem_smul`). The restriction of `Z` to `F` is then saturated in
-`X^F`, the functional criterion applies on `F` and on each `F ∪ {g}`, and the members of `Z` it
-gives agree modulo `a • Z`.
+The proof evaluates $`Z` on a finite set $`F \subseteq \Gamma`. Saturation makes reduction modulo
+the maximal ideal injective from $`Z/\mathfrak{m}Z` into the maps $`\Gamma \to X/\mathfrak{m}X`, and
+$`Z/\mathfrak{m}Z` is Artinian, so the restriction to some finite $`F` is already injective on
+$`Z/\mathfrak{m}Z`; by induction on the valuation, for that $`F` a member of $`Z` lies in
+$`b \cdot Z` as soon as its values on $`F` lie in $`b \cdot X`
+({forward}`Submodule.exists_finset_forall_mem_smul`). The restriction of $`Z` to $`F` is then
+saturated in $`X^F`, the functional criterion applies on $`F` and on each $`F \cup \{g\}`, and the
+members of $`Z` it gives agree modulo $`a \cdot Z`.
 
 ## Main results
 
-* `Submodule.mem_sup_smul_top_iff_forall_dual_apply_mem`: over a principal ideal domain, for a
-  saturated submodule `P` of a finitely generated module `V` and an ideal `I`,
-  `v ∈ P ⊔ I • ⊤` if and only if `φ v ∈ I` for every linear functional `φ` vanishing on `P`.
-* `Submodule.mem_smul_iff_forall_apply_mem_smul_top`: for a saturated submodule `Z` of the maps
-  `Γ → X` and a nonzero divisor `b`, `z ∈ Z` lies in `b • Z` if and only if all of its values
-  lie in `b • X`.
-* `Submodule.exists_finset_forall_apply_mem_maximalIdeal_smul`: over a local ring with maximal
-  ideal `𝔪`, for a finitely generated `Z ≤ (Γ → X)`, there is a finite `F ⊆ Γ` such that a
-  member of `Z` with values in `𝔪 • X` on `F` has all of its values in `𝔪 • X`.
-* `Submodule.exists_finset_forall_mem_smul`: over a discrete valuation ring, for a finitely
-  generated saturated `Z ≤ (Γ → X)`, there is a finite `F ⊆ Γ` such that, for every `b ≠ 0`, a
-  member of `Z` whose values on `F` lie in `b • X` lies in `b • Z`.
-* `Submodule.mem_sup_smul_top_iff_forall_linearCombination_mem`: over a discrete valuation ring,
-  for `X` finite free, `Z ≤ (Γ → X)` finitely generated and saturated, and `a ≠ 0`,
-  `y ∈ Z ⊔ a • ⊤` if and only if `∑_g f(g) (y g) ∈ a • X` for every relation `f : Γ →₀ End_O X`
-  that holds on `Z`.
+* {forward}`Submodule.mem_sup_smul_top_iff_forall_dual_apply_mem`: over a principal ideal domain,
+  for a saturated submodule $`P` of a finitely generated module $`V` and an ideal $`I`,
+  $`v \in P \sqcup I \cdot \top` if and only if $`\varphi v \in I` for every linear functional
+  $`\varphi` vanishing on $`P`.
+* {forward}`Submodule.mem_smul_iff_forall_apply_mem_smul_top`: for a saturated submodule $`Z` of the
+  maps $`\Gamma \to X` and a nonzero divisor $`b`, $`z \in Z` lies in $`b \cdot Z` if and only if
+  all of its values lie in $`b \cdot X`.
+* {forward}`Submodule.exists_finset_forall_apply_mem_maximalIdeal_smul`: over a local ring with
+  maximal ideal $`\mathfrak{m}`, for a finitely generated $`Z \le (\Gamma \to X)`, there is a finite
+  $`F \subseteq \Gamma` such that a member of $`Z` with values in $`\mathfrak{m} \cdot X` on $`F`
+  has all of its values in $`\mathfrak{m} \cdot X`.
+* {forward}`Submodule.exists_finset_forall_mem_smul`: over a discrete valuation ring, for a finitely
+  generated saturated $`Z \le (\Gamma \to X)`, there is a finite $`F \subseteq \Gamma` such that,
+  for every $`b \ne 0`, a member of $`Z` whose values on $`F` lie in $`b \cdot X` lies in
+  $`b \cdot Z`.
+* {forward}`Submodule.mem_sup_smul_top_iff_forall_linearCombination_mem`: over a discrete valuation
+  ring, for $`X` finite free, $`Z \le (\Gamma \to X)` finitely generated and saturated, and
+  $`a \ne 0`, $`y \in Z \sqcup a \cdot \top` if and only if $`\sum_g f(g) (y g) \in a \cdot X` for
+  every relation $`f` (finitely supported maps $`\Gamma \to \operatorname{End}_O X`) that holds on
+  $`Z`.
 
 ## References
 
-* S. Lang, *Algebra*, revised third edition, Graduate Texts in Mathematics 211, Springer, 2002,
+* S. Lang, _Algebra_, revised third edition, Graduate Texts in Mathematics 211, Springer, 2002,
   Chapter III, §7: finitely generated torsion-free modules over a principal ideal domain are free.
-* S. Bloch and K. Kato, *L-functions and Tamagawa numbers of motives*, The Grothendieck
+* S. Bloch and K. Kato, _L-functions and Tamagawa numbers of motives_, The Grothendieck
   Festschrift, Vol. I, Progress in Mathematics 86, Birkhäuser, 1990: the source of the finite
-  local condition `H¹_f`.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207: the formal proof whose route these results follow.
+  local condition $`H^1_f`.
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207: the formal
+  proof whose route these results follow.
 -/
 
 public section
@@ -83,9 +96,10 @@ section PrincipalIdealDomain
 variable {R V : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [AddCommGroup V]
   [Module R V] [Module.Finite R V] {P : Submodule R V}
 
-/-- Over a principal ideal domain `R`, let `P` be a saturated submodule of a finitely generated
-module `V` (`r • v ∈ P` with `r ≠ 0` implies `v ∈ P`) and `I` an ideal. Then `v ∈ P ⊔ I • ⊤` if
-and only if `φ v ∈ I` for every linear functional `φ : V → R` that vanishes on `P`. -/
+/-- Over a principal ideal domain {lean}`R`, let {lean}`P` be a saturated submodule of a finitely
+generated module {lean}`V` ($`r \cdot v \in P` with $`r \ne 0` implies $`v \in P`) and {lean}`I` an
+ideal. Then $`v \in P \sqcup I \cdot \top` if and only if $`\varphi v \in I` for every linear
+functional $`\varphi : V \to R` that vanishes on {lean}`P`. -/
 theorem mem_sup_smul_top_iff_forall_dual_apply_mem
     (hP : (saturation (nonZeroDivisors R)).IsClosed P) (I : Ideal R) {v : V} :
     v ∈ P ⊔ I • ⊤ ↔ ∀ φ : Module.Dual R V, P ≤ LinearMap.ker φ → φ v ∈ I := by
@@ -108,8 +122,9 @@ section Saturated
 variable {O X Γ : Type*} [CommSemiring O] [AddCommMonoid X] [Module O X]
   {Z : Submodule O (Γ → X)}
 
-/-- Let `Z` be a saturated submodule of the maps `Γ → X` and `b` a nonzero divisor. A member of
-`Z` lies in `b • Z` if and only if all of its values lie in `b • X`. -/
+/-- Let {lean}`Z` be a saturated submodule of the maps $`\Gamma \to X` and {lean}`b` a nonzero
+divisor. A member of {lean}`Z` lies in $`b \cdot Z` if and only if all of its values lie in
+$`b \cdot X`. -/
 theorem mem_smul_iff_forall_apply_mem_smul_top
     (hZ : (saturation (nonZeroDivisors O)).IsClosed Z) {b : O} (hb : b ∈ nonZeroDivisors O)
     {z : Γ → X} (hz : z ∈ Z) : z ∈ b • Z ↔ ∀ g, z g ∈ b • (⊤ : Submodule O X) := by
@@ -122,9 +137,10 @@ theorem mem_smul_iff_forall_apply_mem_smul_top
 
 end Saturated
 
-/-- For a finitely generated submodule `Z` of the maps `Γ → X` over a local ring with maximal
-ideal `𝔪`, there is a finite `F ⊆ Γ` such that a member of `Z` with values in `𝔪 • X` on `F` has
-all of its values in `𝔪 • X`. -/
+/-- For a finitely generated submodule {lean}`Z` of the maps $`\Gamma \to X` over a local ring with
+maximal ideal $`\mathfrak{m}`, there is a finite $`F \subseteq \Gamma` such that a member of
+{lean}`Z` with values in $`\mathfrak{m} \cdot X` on $`F` has all of its values in
+$`\mathfrak{m} \cdot X`. -/
 theorem exists_finset_forall_apply_mem_maximalIdeal_smul {O X Γ : Type*} [CommRing O]
     [IsLocalRing O] [AddCommGroup X] [Module O X] {Z : Submodule O (Γ → X)} (hfg : Z.FG) :
     ∃ F : Finset Γ, ∀ z ∈ Z, (∀ g ∈ F, z g ∈ maximalIdeal O • (⊤ : Submodule O X)) →
@@ -163,9 +179,9 @@ section DiscreteValuationRing
 variable {O X Γ : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [AddCommGroup X]
   [Module O X] {Z : Submodule O (Γ → X)}
 
-/-- Over a discrete valuation ring `O`, let `Z ≤ (Γ → X)` be finitely generated and saturated.
-Then there is a finite `F ⊆ Γ` such that, for every `b ≠ 0`, a member of `Z` whose values on `F`
-lie in `b • X` lies in `b • Z`. -/
+/-- Over a discrete valuation ring {lean}`O`, let $`Z \le (\Gamma \to X)` be finitely generated and
+saturated. Then there is a finite $`F \subseteq \Gamma` such that, for every $`b \ne 0`, a member of
+{lean}`Z` whose values on $`F` lie in $`b \cdot X` lies in $`b \cdot Z`. -/
 theorem exists_finset_forall_mem_smul (hfg : Z.FG)
     (hZ : (saturation (nonZeroDivisors O)).IsClosed Z) :
     ∃ F : Finset Γ, ∀ ⦃b : O⦄, b ≠ 0 → ∀ z ∈ Z,
@@ -211,9 +227,10 @@ theorem exists_finset_forall_mem_smul (hfg : Z.FG)
     rw [hϖz', ← hz''d]
     module
 
-/-- The step on one finite set: if `F` has the property of
-`Submodule.exists_finset_forall_mem_smul`, then a map `y` with `∑_g f(g) (y g) ∈ a • X` for every
-relation `f` that holds on `Z` agrees with a member of `Z` modulo `a` on `F`. -/
+/-- The step on one finite set: if {lean}`F` has the property of
+{name}`Submodule.exists_finset_forall_mem_smul`, then a map {lean}`y` with
+$`\sum_g f(g) (y g) \in a \cdot X` for every relation $`f` that holds on {lean}`Z` agrees with a
+member of {lean}`Z` modulo {lean}`a` on {lean}`F`. -/
 private theorem exists_mem_forall_sub_mem_smul_top [Module.Free O X] [Module.Finite O X]
     {F : Finset Γ} (hF : ∀ ⦃b : O⦄, b ≠ 0 → ∀ z ∈ Z,
       (∀ g ∈ F, z g ∈ b • (⊤ : Submodule O X)) → z ∈ b • Z) (a : O) {y : Γ → X}
@@ -253,11 +270,13 @@ private theorem exists_mem_forall_sub_mem_smul_top [Module.Free O X] [Module.Fin
   simp only [res, Pi.add_apply, Pi.smul_apply, LinearMap.funLeft_apply] at hzwg
   rw [← hzwg, add_sub_cancel_left]
 
-/-- **A saturated module of maps is cut out modulo `a` by the relations that hold on it.** Let `O`
-be a discrete valuation ring, `X` a finite free `O`-module, `Γ` a type and `Z ≤ (Γ → X)` a
-finitely generated saturated submodule (`r • c ∈ Z` with `r ≠ 0` implies `c ∈ Z`). For `a ≠ 0`,
-a map `y : Γ → X` lies in `Z ⊔ a • ⊤` if and only if `∑_g f(g) (y g) ∈ a • X` for every relation
-`f : Γ →₀ End_O X` that holds on `Z`, that is, with `∑_g f(g) (c g) = 0` for every `c ∈ Z`. -/
+/-- *A saturated module of maps is cut out modulo {lean}`a` by the relations that hold on it.* Let
+{lean}`O` be a discrete valuation ring, {lean}`X` a finite free {lean}`O`-module, {lean}`Γ` a type
+and $`Z \le (\Gamma \to X)` a finitely generated saturated submodule ($`r \cdot c \in Z` with
+$`r \ne 0` implies $`c \in Z`). For $`a \ne 0`, a map $`y : \Gamma \to X` lies in
+$`Z \sqcup a \cdot \top` if and only if $`\sum_g f(g) (y g) \in a \cdot X` for every relation $`f`
+(finitely supported maps $`\Gamma \to \operatorname{End}_O X`) that holds on {lean}`Z`, that is,
+with $`\sum_g f(g) (c g) = 0` for every $`c \in Z`. -/
 theorem mem_sup_smul_top_iff_forall_linearCombination_mem [Module.Free O X] [Module.Finite O X]
     (hfg : Z.FG) (hZ : (saturation (nonZeroDivisors O)).IsClosed Z) {a : O} (ha : a ≠ 0)
     {y : Γ → X} :

@@ -13,26 +13,30 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning vectors and linear relations in a one-dimensional space
 
 In a one-dimensional vector space over a division ring, a single vector spans exactly when it is
-nonzero (`TauCeti.span_singleton_eq_top_iff_ne_zero_of_finrank_eq_one`), and any two vectors
-satisfy a nontrivial linear relation (`TauCeti.exists_smul_add_smul_eq_zero_of_finrank_eq_one`).
-Any two nonzero vectors differ by a unit (`TauCeti.exists_units_smul_eq_of_finrank_eq_one`). A
-nonzero functional on such a space vanishes at no nonzero vector
-(`TauCeti.apply_ne_zero_of_finrank_eq_one`).
+nonzero ({forward}`TauCeti.span_singleton_eq_top_iff_ne_zero_of_finrank_eq_one`), and any two
+vectors satisfy a nontrivial linear relation
+({forward}`TauCeti.exists_smul_add_smul_eq_zero_of_finrank_eq_one`). Any two nonzero vectors differ
+by a unit ({forward}`TauCeti.exists_units_smul_eq_of_finrank_eq_one`). A nonzero functional on such
+a space vanishes at no nonzero vector ({forward}`TauCeti.apply_ne_zero_of_finrank_eq_one`).
 
 Over a linearly ordered field, a one-dimensional space is a line with two open half-lines. A
-predicate `P` whose members are nonzero and pairwise positive multiples of each other cannot hold
-for both `x` and `-x` (`TauCeti.not_neg_of_exists_pos_smul_eq`); if it is moreover closed under
-positive scaling and holds for one nonzero vector, then it holds for `x` or `-x` for every nonzero
-`x` (`TauCeti.or_neg_of_finrank_eq_one`). Two functionals positive at the same vector are positive
-multiples of each other (`TauCeti.exists_pos_smul_eq_of_apply_pos_of_finrank_eq_one`).
+predicate $`P` whose members are nonzero and pairwise positive multiples of each other cannot hold
+for both $`x` and $`-x` ({forward}`TauCeti.not_neg_of_exists_pos_smul_eq`); if it is moreover closed
+under positive scaling and holds for one nonzero vector, then it holds for $`x` or $`-x` for every
+nonzero $`x` ({forward}`TauCeti.or_neg_of_finrank_eq_one`). Two functionals positive at the same
+vector are positive multiples of each other
+({forward}`TauCeti.exists_pos_smul_eq_of_apply_pos_of_finrank_eq_one`).
 
-Conversely, a nontrivial space that is not one-dimensional has rank greater than `1`
-(`TauCeti.one_lt_rank_of_finrank_ne_one`).
+Conversely, a nontrivial space that is not one-dimensional has rank greater than $`1`
+({forward}`TauCeti.one_lt_rank_of_finrank_ne_one`).
 -/
 
 public section
@@ -86,8 +90,8 @@ section HalfLine
 variable {K M : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup M]
   [Module K M] {P : M → Prop}
 
-/-- If a predicate `P` holds only for nonzero vectors, and any two vectors satisfying it differ by a
-positive factor, then `P x` and `P (-x)` do not both hold. -/
+/-- If a predicate {lean}`P` holds only for nonzero vectors, and any two vectors satisfying it
+differ by a positive factor, then {lean}`P x` and {lean}`P (-x)` do not both hold. -/
 theorem not_neg_of_exists_pos_smul_eq (hne : ∀ x, P x → x ≠ 0)
     (hpos : ∀ x y, P x → P y → ∃ c : K, 0 < c ∧ y = c • x) {x : M} (hx : P x) : ¬ P (-x) :=
   fun hnx ↦ by
@@ -95,9 +99,9 @@ theorem not_neg_of_exists_pos_smul_eq (hne : ∀ x, P x → x ≠ 0)
     exact hne x hx
       (eq_zero_of_sameRay_self_neg (R := K) (h ▸ SameRay.sameRay_nonneg_smul_right x hc.le))
 
-/-- In a one-dimensional space over a linearly ordered field, if a predicate `P` is closed under
-positive scaling and holds for some nonzero vector, then for every nonzero `x`, `P x` or `P (-x)`
-holds. -/
+/-- In a one-dimensional space over a linearly ordered field, if a predicate {lean}`P` is closed
+under positive scaling and holds for some nonzero vector, then for every nonzero {lean}`x`,
+{lean}`P x` or {lean}`P (-x)` holds. -/
 theorem or_neg_of_finrank_eq_one (hM : finrank K M = 1)
     (hsmul : ∀ x, P x → ∀ c : K, 0 < c → P (c • x)) {x₀ : M} (hx₀ : P x₀) (h₀ : x₀ ≠ 0) {x : M}
     (hx : x ≠ 0) : P x ∨ P (-x) := by
@@ -124,9 +128,9 @@ theorem exists_pos_smul_eq_of_apply_pos_of_finrank_eq_one (hM : finrank K M = 1)
 
 end HalfLine
 
-/-- A nontrivial module whose dimension is not `1` has rank greater than `1`. Infinite-dimensional
-modules have rank at least `ℵ₀`, and a finite-dimensional nontrivial one has `finrank ≥ 1`, hence
-`finrank > 1`. -/
+/-- A nontrivial module whose dimension is not $`1` has rank greater than $`1`. Infinite-dimensional
+modules have rank at least {forward_lean}`ℵ₀`, and a finite-dimensional nontrivial one has
+{lean}`finrank ≥ 1`, hence {lean}`finrank > 1`. -/
 theorem one_lt_rank_of_finrank_ne_one {K V : Type*} [DivisionRing K] [AddCommGroup V]
     [Module K V] [Nontrivial V] (h : finrank K V ≠ 1) : 1 < Module.rank K V := by
   by_cases hfin : Module.Finite K V

@@ -9,62 +9,73 @@ public import TauCeti.LinearAlgebra.CoordTensor.OfArray3
 public import TauCeti.Logic.Equiv.Fin.ProdFin
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangular matrix multiplication tensors
 
-The matrix multiplication tensor `mmRect F a b c`, written `⟨a, b, c⟩`, is the tensor of the
-bilinear map multiplying an `a × b` matrix by a `b × c` matrix. It has three parties, of
-dimensions `a * b`, `b * c` and `c * a`; an index of `Fin (u * v)` is read as the pair
-`(x.divNat, x.modNat)` of `Fin u × Fin v`, and the coordinate is `1` exactly at the index triples
-`((i, j), (j, k), (k, i))`. This is the trilinear form `Tr(XYZ)` of an `a × b`, a `b × c` and a
-`c × a` matrix. The third index is `(k, i)` rather than `(i, k)` so that a cyclic permutation of
-`a, b, c` is a rotation of the parties: the coordinate of `⟨b, c, a⟩` at `(y, z, x)` is that of
-`⟨a, b, c⟩` at `(x, y, z)`.
+The matrix multiplication tensor {forward}`TauCeti.CoordTensor.mmRect` applied to $`F`, $`a`, $`b`
+and $`c`, written $`\langle a, b, c\rangle`, is the tensor of the bilinear map multiplying an
+$`a \times b` matrix by a $`b \times c` matrix. It has three parties, of dimensions $`a \cdot b`,
+$`b \cdot c` and $`c \cdot a`; an index of {forward_lean}`Fin (u * v)` is read as the pair
+$`(\operatorname{divNat}(x), \operatorname{modNat}(x))` of {forward_lean}`Fin u × Fin v`, and the
+coordinate is $`1` exactly at the index triples $`((i, j), (j, k), (k, i))`. This is the trilinear
+form $`\operatorname{Tr}(XYZ)` of an $`a \times b`, a $`b \times c` and a $`c \times a` matrix. The
+third index is $`(k, i)` rather than $`(i, k)` so that a cyclic permutation of $`a, b, c` is a
+rotation of the parties: the coordinate of $`\langle b, c, a\rangle` at $`(y, z, x)` is that of
+$`\langle a, b, c\rangle` at $`(x, y, z)`.
 
-The tensor rank of `⟨a, b, c⟩` is the least number of multiplications of a bilinear algorithm
-for this product of matrices. It is invariant under all six permutations of `a, b, c`: rotating
-`a, b, c` rotates the parties, and reversing them is transposing the matrix product,
-`(XY)ᵀ = YᵀXᵀ`. Matrix multiplication tensors multiply like the sizes of the matrices: the
-Kronecker product `⟨a, b, c⟩ ⊗ ⟨a', b', c'⟩` is equivalent, for restriction, to
-`⟨a a', b b', c c'⟩`, since a matrix of size `a a' × b b'` is an `a × b` matrix of blocks of size
-`a' × b'`.
+The tensor rank of $`\langle a, b, c\rangle` is the least number of multiplications of a bilinear
+algorithm for this product of matrices. It is invariant under all six permutations of $`a, b, c`:
+rotating $`a, b, c` rotates the parties, and reversing them is transposing the matrix product,
+$`(XY)^\top = Y^\top X^\top`. Matrix multiplication tensors multiply like the sizes of the matrices:
+the Kronecker product $`\langle a, b, c\rangle \otimes \langle a', b', c'\rangle` is equivalent, for
+restriction, to $`\langle a a', b b', c c'\rangle`, since a matrix of size $`a a' \times b b'` is an
+$`a \times b` matrix of blocks of size $`a' \times b'`.
 
-The usual algorithm bounds the tensor rank by `a * b * c` over any commutative semiring.
+The usual algorithm bounds the tensor rank by $`a \cdot b \cdot c` over any commutative semiring.
 Over a nontrivial commutative semiring, identity submatrices in the output and first input
 flattenings give lower bounds on border rank. For outer and scalar products these bounds
 match the usual algorithm.
 
 ## Main definitions
 
-* `TauCeti.CoordTensor.mmRectArray`: the array of coordinates of `⟨a, b, c⟩`.
-* `TauCeti.CoordTensor.mmRect`: the rectangular matrix multiplication tensor `⟨a, b, c⟩`.
+* {forward}`TauCeti.CoordTensor.mmRectArray`: the array of coordinates of $`\langle a, b, c\rangle`.
+* {forward}`TauCeti.CoordTensor.mmRect`: the rectangular matrix multiplication tensor
+  $`\langle a, b, c\rangle`.
 
 ## Main results
 
-* `TauCeti.CoordTensor.antisymmRel_restrictLE_mmRect_mul`: `⟨a, b, c⟩ ⊗ ⟨a', b', c'⟩` and
-  `⟨a a', b b', c c'⟩` are restrictions of each other.
-* `TauCeti.CoordTensor.mmRect_rotate_eq`, `TauCeti.CoordTensor.mmRect_reverse_eq`: `⟨b, c, a⟩`
-  and `⟨c, b, a⟩` are `⟨a, b, c⟩` with its parties rotated, and with its first two parties
-  exchanged and the components of each index exchanged.
-* `TauCeti.CoordTensor.tensorRank_mmRect_rotate`, `TauCeti.CoordTensor.tensorRank_mmRect_reverse`:
-  `⟨b, c, a⟩` and `⟨c, b, a⟩` have the tensor rank of `⟨a, b, c⟩`.
-* `TauCeti.CoordTensor.tensorRank_mmRect_le`: the usual algorithm uses `a * b * c` products.
-* `TauCeti.CoordTensor.mul_le_borderRank_mmRect_of_pos_middle` and
-  `TauCeti.CoordTensor.mul_le_borderRank_mmRect_of_pos_right`: over a nontrivial commutative
-  semiring, the border rank is at least `a * c` if `0 < b` and at least `a * b` if `0 < c`.
-* `TauCeti.CoordTensor.borderRank_mmRect_one_middle`,
-  `TauCeti.CoordTensor.borderRank_mmRect_one_left_one_right`: over a nontrivial commutative
-  semiring, the border ranks of a `k × n` outer product and a scalar product of length `m`
-  are `k * n` and `m`, respectively.
+* {forward}`TauCeti.CoordTensor.antisymmRel_restrictLE_mmRect_mul`:
+  $`\langle a, b, c\rangle \otimes \langle a', b', c'\rangle` and $`\langle a a', b b', c c'\rangle`
+  are restrictions of each other.
+* {forward}`TauCeti.CoordTensor.mmRect_rotate_eq`, {forward}`TauCeti.CoordTensor.mmRect_reverse_eq`:
+  $`\langle b, c, a\rangle` and $`\langle c, b, a\rangle` are $`\langle a, b, c\rangle` with its
+  parties rotated, and with its first two parties exchanged and the components of each index
+  exchanged.
+* {forward}`TauCeti.CoordTensor.tensorRank_mmRect_rotate`,
+  {forward}`TauCeti.CoordTensor.tensorRank_mmRect_reverse`: $`\langle b, c, a\rangle` and
+  $`\langle c, b, a\rangle` have the tensor rank of $`\langle a, b, c\rangle`.
+* {forward}`TauCeti.CoordTensor.tensorRank_mmRect_le`: the usual algorithm uses $`a \cdot b \cdot c`
+  products.
+* {forward}`TauCeti.CoordTensor.mul_le_borderRank_mmRect_of_pos_middle` and
+  {forward}`TauCeti.CoordTensor.mul_le_borderRank_mmRect_of_pos_right`: over a nontrivial
+  commutative semiring, the border rank is at least $`a \cdot c` if $`0 < b` and at least
+  $`a \cdot b` if $`0 < c`.
+* {forward}`TauCeti.CoordTensor.borderRank_mmRect_one_middle`,
+  {forward}`TauCeti.CoordTensor.borderRank_mmRect_one_left_one_right`: over a nontrivial commutative
+  semiring, the border ranks of a $`k \times n` outer product and a scalar product of length $`m`
+  are $`k \cdot n` and $`m`, respectively.
 
 ## References
 
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys 5 (2013),
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys 5 (2013),
   Lemma 5.5 and p. 24.
   See also Lemma 7.1 for the outer and scalar products in Schönhage's example.
-* A. Schönhage, *Partial and total matrix multiplication*, SIAM J. Comput. 10 (1981).
-* A. Wigderson and J. Zuiddam, *Asymptotic spectra: theory, applications and extensions*, 2022,
+* A. Schönhage, _Partial and total matrix multiplication_, SIAM J. Comput. 10 (1981).
+* A. Wigderson and J. Zuiddam, _Asymptotic spectra: theory, applications and extensions_, 2022,
   Example 2.21.
 -/
 
@@ -80,30 +91,30 @@ section Defs
 
 variable [Zero F] [One F]
 
-/-- The array of coordinates of the matrix multiplication tensor `⟨a, b, c⟩`: `1` at `(x, y, z)`
-when `x`, `y`, `z`, read as pairs by `Fin.divNat` and `Fin.modNat`, are `(i, j)`, `(j, k)`,
-`(k, i)`, and `0` otherwise. -/
+/-- The array of coordinates of the matrix multiplication tensor $`\langle a, b, c\rangle`: $`1` at
+$`(x, y, z)` when {lean}`x`, {lean}`y`, {lean}`z`, read as pairs by {name}`Fin.divNat` and
+{name}`Fin.modNat`, are $`(i, j)`, $`(j, k)`, $`(k, i)`, and $`0` otherwise. -/
 def mmRectArray (x : Fin (a * b)) (y : Fin (b * c)) (z : Fin (c * a)) : F :=
   if x.modNat = y.divNat ∧ y.modNat = z.divNat ∧ z.modNat = x.divNat then 1 else 0
 
-/-- The coordinate of `mmRectArray` at `(x, y, z)`: `1` when `x`, `y`, `z` read as pairs are
-`(i, j)`, `(j, k)`, `(k, i)`, and `0` otherwise. -/
+/-- The coordinate of {name}`mmRectArray` at $`(x, y, z)`: $`1` when {lean}`x`, {lean}`y`, {lean}`z`
+read as pairs are $`(i, j)`, $`(j, k)`, $`(k, i)`, and $`0` otherwise. -/
 theorem mmRectArray_apply (x : Fin (a * b)) (y : Fin (b * c)) (z : Fin (c * a)) :
     mmRectArray F a b c x y z =
       if x.modNat = y.divNat ∧ y.modNat = z.divNat ∧ z.modNat = x.divNat then 1 else 0 := by
   rw [mmRectArray]
 
-/-- The rectangular matrix multiplication tensor `⟨a, b, c⟩`: three parties of dimensions `a * b`,
-`b * c` and `c * a`, an index `x` of `Fin (u * v)` standing for the pair
-`(x.divNat, x.modNat)`, and coordinate `1` exactly at the index triples
-`((i, j), (j, k), (k, i))`, `0` elsewhere. It is the trilinear form `Tr(XYZ)`. The body is
-exposed, as that of `ofArray3` is: statements about the coordinates read an index at the party
-`0` as an element of `Fin (a * b)`, and so on. -/
+/-- The rectangular matrix multiplication tensor $`\langle a, b, c\rangle`: three parties of
+dimensions $`a \cdot b`, $`b \cdot c` and $`c \cdot a`, an index $`x` of {forward_lean}`Fin (u * v)`
+standing for the pair $`(\operatorname{divNat}(x), \operatorname{modNat}(x))`, and coordinate $`1`
+exactly at the index triples $`((i, j), (j, k), (k, i))`, $`0` elsewhere. It is the trilinear form
+$`\operatorname{Tr}(XYZ)`. The body is exposed, as that of {name}`ofArray3` is: statements about the
+coordinates read an index at the party $`0` as an element of {lean}`Fin (a * b)`, and so on. -/
 @[expose]
 def mmRect : CoordTensor F (Fin 3) :=
   ofArray3 F (a * b) (b * c) (c * a) (mmRectArray F a b c)
 
-/-- `⟨a, b, c⟩` is the three-party tensor of its array of coordinates. -/
+/-- $`\langle a, b, c\rangle` is the three-party tensor of its array of coordinates. -/
 theorem mmRect_eq_ofArray3 :
     mmRect F a b c = ofArray3 F (a * b) (b * c) (c * a) (mmRectArray F a b c) :=
   rfl
@@ -112,8 +123,8 @@ theorem mmRect_eq_ofArray3 :
 theorem dim_mmRect : (mmRect F a b c).dim = ![a * b, b * c, c * a] :=
   rfl
 
-/-- The coordinate of `⟨a, b, c⟩` at `(x, y, z)` is `1` when `x`, `y`, `z` read as pairs are
-`(i, j)`, `(j, k)`, `(k, i)`, and `0` otherwise. -/
+/-- The coordinate of $`\langle a, b, c\rangle` at $`(x, y, z)` is $`1` when {lean}`x`, $`y`, $`z`
+read as pairs are $`(i, j)`, $`(j, k)`, $`(k, i)`, and $`0` otherwise. -/
 @[simp]
 theorem coeff_mmRect (x : ∀ p, Fin ((mmRect F a b c).dim p)) :
     (mmRect F a b c).coeff x =
@@ -121,8 +132,8 @@ theorem coeff_mmRect (x : ∀ p, Fin ((mmRect F a b c).dim p)) :
           (x 2).modNat = (x 0).divNat then 1 else 0 :=
   mmRectArray_apply F a b c (x 0) (x 1) (x 2)
 
-/-- `⟨b, c, a⟩` is `⟨a, b, c⟩` with its parties rotated: its coordinate at `(y, z, x)` is the
-coordinate of `⟨a, b, c⟩` at `(x, y, z)`. -/
+/-- $`\langle b, c, a\rangle` is $`\langle a, b, c\rangle` with its parties rotated: its coordinate
+at $`(y, z, x)` is the coordinate of $`\langle a, b, c\rangle` at $`(x, y, z)`. -/
 theorem mmRect_rotate_eq :
     mmRect F b c a = ofArray3 F (b * c) (c * a) (a * b) fun y z x => mmRectArray F a b c x y z := by
   rw [mmRect_eq_ofArray3]
@@ -131,9 +142,10 @@ theorem mmRect_rotate_eq :
   unfold mmRectArray
   exact if_congr (by tauto) rfl rfl
 
-/-- `⟨c, b, a⟩` is `⟨a, b, c⟩` with its first two parties exchanged and the two components of
-each index exchanged: as `(XY)ᵀ = YᵀXᵀ`, its coordinate at `(v, u, w)` is the coordinate of
-`⟨a, b, c⟩` at the exchanged indices of `(u, v, w)`. -/
+/-- $`\langle c, b, a\rangle` is $`\langle a, b, c\rangle` with its first two parties exchanged and
+the two components of each index exchanged: as $`(XY)^\top = Y^\top X^\top`, its coordinate at
+$`(v, u, w)` is the coordinate of $`\langle a, b, c\rangle` at the exchanged indices of
+$`(u, v, w)`. -/
 theorem mmRect_reverse_eq :
     mmRect F c b a = ofArray3 F (c * b) (b * a) (a * c) fun v u w =>
       mmRectArray F a b c (finMulCommEquiv u) (finMulCommEquiv v) (finMulCommEquiv w) := by
@@ -147,21 +159,23 @@ end Defs
 
 variable [CommSemiring F]
 
-/-- Rotating the sizes, `⟨b, c, a⟩` has the tensor rank of `⟨a, b, c⟩`. -/
+/-- Rotating the sizes, $`\langle b, c, a\rangle` has the tensor rank of $`\langle a, b, c\rangle`.
+-/
 theorem tensorRank_mmRect_rotate :
     (mmRect F b c a).tensorRank = (mmRect F a b c).tensorRank := by
   rw [mmRect_rotate_eq, tensorRank_ofArray3_rotate, mmRect_eq_ofArray3]
 
-/-- Reversing the sizes, `⟨c, b, a⟩` has the tensor rank of `⟨a, b, c⟩`. -/
+/-- Reversing the sizes, $`\langle c, b, a\rangle` has the tensor rank of $`\langle a, b, c\rangle`.
+-/
 theorem tensorRank_mmRect_reverse :
     (mmRect F c b a).tensorRank = (mmRect F a b c).tensorRank := by
   rw [mmRect_reverse_eq]
   exact (tensorRank_ofArray3_swap _).trans (tensorRank_ofArray3_equiv _ _ _ _)
 
 /-- The Kronecker product of matrix multiplication tensors is equivalent, for restriction, to a
-matrix multiplication tensor:
-`⟨a, b, c⟩ ⊗ ⟨a', b', c'⟩` and `⟨a a', b b', c c'⟩` are restrictions of each other, by the
-regrouping of each index `((i₁, j₁), (i₂, j₂))` as `((i₁, i₂), (j₁, j₂))`. -/
+matrix multiplication tensor: $`\langle a, b, c\rangle \otimes \langle a', b', c'\rangle` and
+$`\langle a a', b b', c c'\rangle` are restrictions of each other, by the regrouping of each index
+$`((i_1, j_1), (i_2, j_2))` as $`((i_1, i_2), (j_1, j_2))`. -/
 theorem antisymmRel_restrictLE_mmRect_mul (a' b' c' : ℕ) :
     AntisymmRel restrictLE (mmRect F a b c * mmRect F a' b' c')
       (mmRect F (a * a') (b * b') (c * c')) := by
@@ -213,15 +227,16 @@ theorem mul_le_borderRank_mmRect_of_pos_right (hc : 0 < c) :
     (fun p => finProdFinEquiv (⟨0, hc⟩, p.1)) fun ⟨i, j⟩ p => ?_)
   simp [mmRectArray_apply, Prod.ext_iff, and_comm, eq_comm]
 
-/-- Over a nontrivial commutative semiring, an `a × c` outer product has border rank
-`a * c`. -/
+/-- Over a nontrivial commutative semiring, an $`a \times c` outer product has border rank
+$`a \cdot c`. -/
 @[simp]
 theorem borderRank_mmRect_one_middle : (mmRect F a 1 c).borderRank = a * c := by
   refine le_antisymm ((borderRank_le_tensorRank _).trans ?_)
     (mul_le_borderRank_mmRect_of_pos_middle F a 1 c Nat.one_pos)
   simpa using tensorRank_mmRect_le F a 1 c
 
-/-- Over a nontrivial commutative semiring, a scalar product of length `b` has border rank `b`. -/
+/-- Over a nontrivial commutative semiring, a scalar product of length {lean}`b` has border rank
+{lean}`b`. -/
 @[simp]
 theorem borderRank_mmRect_one_left_one_right : (mmRect F 1 b 1).borderRank = b := by
   refine le_antisymm ((borderRank_le_tensorRank _).trans ?_) ?_

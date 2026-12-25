@@ -7,25 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.Basis.ProdRing
 public import TauCeti.LinearAlgebra.Determinant.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a scalar action over a product of rings
 
-Let `V₁` be an `E₁`-module and `V₂` an `E₂`-module, both with a commuting action of a semiring `k`.
-The product ring `E₁ × E₂` acts on `V₁ × V₂` componentwise (`TauCeti.prodModule`), commuting with
-the diagonal action of `k`. If `V₁` and `V₂` are free of the same finite rank `n`, then `V₁ × V₂` is
-free over `E₁ × E₂` (`TauCeti.free_prodModule`, with basis `Module.Basis.prodModule`), and the
-determinant of the scalar action is computed componentwise:
+Let $`V_1` be an $`E_1`-module and $`V_2` an $`E_2`-module, both with a commuting action of a
+semiring $`k`. The product ring $`E_1 \times E_2` acts on $`V_1 \times V_2` componentwise
+({name}`TauCeti.prodModule`), commuting with the diagonal action of $`k`. If $`V_1` and $`V_2` are
+free of the same finite rank $`n`, then $`V_1 \times V_2` is free over $`E_1 \times E_2`
+({name}`TauCeti.free_prodModule`, with basis {name}`Module.Basis.prodModule`), and the determinant
+of the scalar action is computed componentwise:
 
-`det_{E₁ × E₂}(a | V₁ × V₂) = (det_{E₁}(a | V₁), det_{E₂}(a | V₂))`
+$`\det_{E_1 \times E_2}(a | V_1 \times V_2) = (\det_{E_1}(a | V_1), \det_{E_2}(a | V_2))`
 
-(`TauCeti.smulDet_prodModule`). If the ranks differ, `V₁ × V₂` is not free over `E₁ × E₂` and its
-determinant is the junk value `1`; the equal-rank hypothesis excludes this.
+({forward}`TauCeti.smulDet_prodModule`). If the ranks differ, $`V_1 \times V_2` is not free over
+$`E_1 \times E_2` and its determinant is the junk value $`1`; the equal-rank hypothesis excludes
+this.
 
 ## Main results
 
-* `TauCeti.det_prodModule`: the determinant of an `(E₁ × E₂)`-linear map acting componentwise.
-* `TauCeti.smulDet_prodModule`: the determinant of the scalar action is computed componentwise.
+* {forward}`TauCeti.det_prodModule`: the determinant of an $`(E_1 \times E_2)`-linear map acting
+  componentwise.
+* {forward}`TauCeti.smulDet_prodModule`: the determinant of the scalar action is computed
+  componentwise.
 -/
 
 public section
@@ -37,9 +44,10 @@ namespace TauCeti
 variable {E₁ E₂ : Type*} [CommRing E₁] [CommRing E₂] {V₁ V₂ : Type*} [AddCommGroup V₁]
   [AddCommGroup V₂] [Module E₁ V₁] [Module E₂ V₂]
 
-/-- **The determinant over a product of rings.** If `V₁` and `V₂` are free of the same finite rank,
-an `(E₁ × E₂)`-linear map `f` of `V₁ × V₂` with components `f₁`, `f₂` (`f v = (f₁ v.1, f₂ v.2)`) has
-determinant `(det f₁, det f₂)`. -/
+/-- *The determinant over a product of rings.* If {lean}`V₁` and {lean}`V₂` are free of the same
+finite rank, an $`(E_1 \times E_2)`-linear map {lean}`f` of $`V_1 \times V_2` with components
+{lean}`f₁`, {lean}`f₂` ({lean}`∀ v, f v = (f₁ v.1, f₂ v.2)`) has determinant
+$`(\det f_1, \det f_2)`. -/
 theorem det_prodModule [Nontrivial E₁] [Nontrivial E₂] [Module.Free E₁ V₁] [Module.Finite E₁ V₁]
     [Module.Free E₂ V₂] [Module.Finite E₂ V₂] (h : Module.finrank E₁ V₁ = Module.finrank E₂ V₂)
     (f : V₁ × V₂ →ₗ[E₁ × E₂] V₁ × V₂) (f₁ : V₁ →ₗ[E₁] V₁) (f₂ : V₂ →ₗ[E₂] V₂)
@@ -59,9 +67,9 @@ theorem det_prodModule [Nontrivial E₁] [Nontrivial E₂] [Module.Free E₁ V�
 variable {k : Type*} [Semiring k] [Module k V₁] [Module k V₂] [SMulCommClass E₁ k V₁]
   [SMulCommClass E₂ k V₂]
 
-/-- **The determinant of the scalar action over a product of rings.** If `V₁` and `V₂` are free of
-the same finite rank over nontrivial `E₁` and `E₂`, then for `a ∈ k`,
-`det_{E₁ × E₂}(a | V₁ × V₂) = (det_{E₁}(a | V₁), det_{E₂}(a | V₂))`. -/
+/-- *The determinant of the scalar action over a product of rings.* If {lean}`V₁` and {lean}`V₂` are
+free of the same finite rank over nontrivial {lean}`E₁` and {lean}`E₂`, then for $`a \in k`,
+$`\det_{E_1 \times E_2}(a | V_1 \times V_2) = (\det_{E_1}(a | V_1), \det_{E_2}(a | V_2))`. -/
 theorem smulDet_prodModule [Nontrivial E₁] [Nontrivial E₂] [Module.Free E₁ V₁] [Module.Finite E₁ V₁]
     [Module.Free E₂ V₂] [Module.Finite E₂ V₂] (h : Module.finrank E₁ V₁ = Module.finrank E₂ V₂)
     (a : k) :

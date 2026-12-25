@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.DirectSum.CompleteFiltration
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # Extending linear maps from a filtered direct sum
 

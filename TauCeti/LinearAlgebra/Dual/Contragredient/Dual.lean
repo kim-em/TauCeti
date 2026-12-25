@@ -12,53 +12,67 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contragredient dual along a ring isomorphism
 
-Let `σ : S ≃+* R` be a ring isomorphism of commutative semirings and `M` an `R`-module. The
-*contragredient dual* `ContragredientDual σ M` is the dual space `Hom_R(M, R)` equipped with the
-`S`-module structure obtained by restricting scalars along `σ`:
+Let $`\sigma : S \simeq_{+*} R` be a ring isomorphism of commutative semirings and $`M` an
+$`R`-module. The _contragredient dual_ $`\operatorname{ContragredientDual}(\sigma, M)` is the dual
+space $`\operatorname{Hom}_R(M, R)` equipped with the $`S`-module structure obtained by restricting
+scalars along $`\sigma`:
 
-  `(s • φ) x = φ (σ s • x) = σ s * φ x`.
+  $`(s \cdot \varphi)(x) = \varphi(\sigma(s) \cdot x) = \sigma(s) \cdot \varphi(x)`.
 
-For the group algebra `R = S = O[G]` of a commutative group `G` over a commutative ring `O`,
-with `σ = #` the antipode `g ↦ g⁻¹`, this is the contragredient action `(g • φ) x = φ (g⁻¹ • x)`.
-More generally, when `R = R_Ψ` is a character group ring of `G` over `O` and `S = R^# = R_{Ψ⁻¹}`
-is its conjugate under `# : R^# ≃+* R`, it gives the `R^#`-module structure on `Hom_R(M, R)` used
-by Dasgupta and Kakde to form transposed presentations.
+For the group algebra $`R = S = O[G]` of a commutative group $`G` over a commutative ring $`O`, with
+$`\sigma = \#` the antipode $`g \mapsto g^{-1}`, this is the contragredient action
+$`(g \cdot \varphi) x = \varphi (g^{-1} \cdot x)`. More generally, when $`R = R_{\Psi}` is a
+character group ring of $`G` over $`O` and $`S = R^\# = R_{\Psi^{-1}}` is its conjugate under
+$`\# : R^\# \simeq_{+*} R`, it gives the $`R^\#`-module structure on $`\operatorname{Hom}_R(M, R)`
+used by Dasgupta and Kakde to form transposed presentations.
 
-Precomposition turns an `R`-linear map `f : M →ₗ[R] N` contravariantly into an `S`-linear map
-`ContragredientDual.map σ f : ContragredientDual σ N →ₗ[S] ContragredientDual σ M`. Because `σ` is
-a ring isomorphism, `toDualLinearEquiv` is a `σ`-semilinear equivalence onto `Module.Dual R M`: a
-finite `R`-basis of `M` yields an `S`-basis of `ContragredientDual σ M`
-(`Basis.contragredientDual`), freeness is preserved for finite free modules, and finite generation
-and projectivity are preserved for finite projective modules.
+Precomposition turns an $`R`-linear map $`f` from $`M` to $`N` contravariantly into an $`S`-linear
+map {forward (full := TauCeti.ContragredientDual.map)}`ContragredientDual.map` $`\sigma` $`f`
+from $`\operatorname{ContragredientDual}(\sigma, N)` to
+$`\operatorname{ContragredientDual}(\sigma, M)`. Because $`\sigma` is a ring isomorphism,
+{forward (full := TauCeti.ContragredientDual.toDualLinearEquiv)}`toDualLinearEquiv` is a
+$`\sigma`-semilinear equivalence onto {name}`Module.Dual` $`R` $`M`: a finite $`R`-basis of $`M`
+yields an $`S`-basis of $`\operatorname{ContragredientDual}(\sigma, M)`
+({forward (full := Module.Basis.contragredientDual)}`Basis.contragredientDual`), freeness is
+preserved for finite free modules, and finite generation and projectivity are preserved for finite
+projective modules.
 
 ## Main definitions
 
-* `TauCeti.ContragredientDual σ M`: `Module.Dual R M` with scalars restricted along `σ : S ≃+* R`.
-* `TauCeti.ContragredientDual.toDual`, `TauCeti.ContragredientDual.ofDual`: the underlying
-  `R`-linear functional and the constructor from one, packaged semilinearly as
-  `TauCeti.ContragredientDual.toDualLinearEquiv`.
-* `TauCeti.ContragredientDual.map σ f`: the contragredient transpose
-  `ContragredientDual σ N →ₗ[S] ContragredientDual σ M` of `f : M →ₗ[R] N`.
-* `Module.Basis.contragredientDual b σ`: the dual `S`-basis of `ContragredientDual σ M` attached
-  to a finite `R`-basis `b` of `M`.
+* {forward}`TauCeti.ContragredientDual` $`\sigma` $`M`: {name}`Module.Dual` $`R` $`M` with scalars
+  restricted along $`\sigma : S \simeq_{+*} R`.
+* {forward}`TauCeti.ContragredientDual.toDual`, {forward}`TauCeti.ContragredientDual.ofDual`: the
+  underlying $`R`-linear functional and the constructor from one, packaged semilinearly as
+  {forward}`TauCeti.ContragredientDual.toDualLinearEquiv`.
+* {forward}`TauCeti.ContragredientDual.map` $`\sigma` $`f`: the contragredient transpose the
+  $`S`-linear map from $`\operatorname{ContragredientDual}(\sigma, N)` to
+  $`\operatorname{ContragredientDual}(\sigma, M)` of $`f` from $`M` to $`N`.
+* {forward}`Module.Basis.contragredientDual` $`b` $`\sigma`: the dual $`S`-basis of
+  $`\operatorname{ContragredientDual}(\sigma, M)` attached to a finite $`R`-basis $`b` of $`M`.
 
 ## Main results
 
-* `TauCeti.ContragredientDual.smul_apply`, `TauCeti.ContragredientDual.toDual_smul`: the
-  contragredient action law `(s • φ) x = φ (σ s • x)` and semilinearity of `toDual`.
-* `TauCeti.ContragredientDual.toMatrix_map`: in dual bases, the matrix of
-  `ContragredientDual.map σ f` is the entrywise `σ⁻¹`-image of the transpose of the matrix of `f`.
-* `TauCeti.ContragredientDual.free`, `TauCeti.ContragredientDual.finite`,
-  `TauCeti.ContragredientDual.projective`: preservation of freeness for finite free modules, and of
-  finite generation and projectivity for finite projective modules.
+* {forward}`TauCeti.ContragredientDual.smul_apply`,
+  {forward}`TauCeti.ContragredientDual.toDual_smul`: the contragredient action law
+  $`(s \cdot \varphi)(x) = \varphi(\sigma(s) \cdot x)` and semilinearity of
+  {forward (full := TauCeti.ContragredientDual.toDual)}`toDual`.
+* {forward}`TauCeti.ContragredientDual.toMatrix_map`: in dual bases, the matrix of
+  {forward (full := TauCeti.ContragredientDual.map)}`ContragredientDual.map` $`\sigma` $`f` is
+  the entrywise $`\sigma^{-1}`-image of the transpose of the matrix of $`f`.
+* {forward}`TauCeti.ContragredientDual.free`, {forward}`TauCeti.ContragredientDual.finite`,
+  {forward}`TauCeti.ContragredientDual.projective`: preservation of freeness for finite free
+  modules, and of finite generation and projectivity for finite projective modules.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023),
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023),
   §6.1, equation (80).
 -/
 
@@ -72,13 +86,14 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 
 namespace TauCeti
 
-/-- **The contragredient dual** of an `R`-module `M` along a ring isomorphism `σ : S ≃+* R`:
-`Hom_R(M, R)` equipped with the `S`-module action `(s • φ) x = φ (σ s • x)`. -/
+/-- *The contragredient dual* of an {lean}`R`-module {lean}`M` along a ring isomorphism
+{lean}`σ : S ≃+* R`: $`\operatorname{Hom}_R(M, R)` equipped with the {lean}`S`-module action
+$`(s \cdot \varphi)(x) = \varphi(\sigma(s) \cdot x)`. -/
 structure ContragredientDual {S R : Type*} [CommSemiring S] [CommSemiring R] (σ : S ≃+* R)
     (M : Type*) [AddCommMonoid M] [Module R M] where
-  /-- Construct an element of the contragredient dual from an `R`-linear functional. -/
+  /-- Construct an element of the contragredient dual from an {lean}`R`-linear functional. -/
   ofDual ::
-  /-- The underlying `R`-linear functional in `Module.Dual R M`. -/
+  /-- The underlying {lean}`R`-linear functional in {lean}`Module.Dual R M`. -/
   toDual : Module.Dual R M
 
 namespace ContragredientDual
@@ -119,7 +134,8 @@ theorem toDual_ofDual (φ : Module.Dual R M) : (ofDual (σ := σ) φ).toDual = �
 theorem ofDual_toDual (φ : ContragredientDual σ M) : ofDual (σ := σ) φ.toDual = φ :=
   (rfl)
 
-/-- Two elements of the contragredient dual are equal iff they agree on every element of `M`. -/
+/-- Two elements of the contragredient dual are equal iff they agree on every element of {lean}`M`.
+-/
 @[ext]
 theorem ext {φ ψ : ContragredientDual σ M} (h : ∀ x, φ x = ψ x) : φ = ψ :=
   DFunLike.ext φ ψ h
@@ -164,8 +180,8 @@ theorem ofDual_add (φ ψ : Module.Dual R M) :
     ofDual (σ := σ) (φ + ψ) = ofDual φ + ofDual ψ :=
   (rfl)
 
-/-- `toDual` intertwines the contragredient `S`-action with the `R`-action on `Module.Dual R M`
-along `σ`. -/
+/-- {name}`toDual` intertwines the contragredient {lean}`S`-action with the {lean}`R`-action on
+{lean}`Module.Dual R M` along {lean}`σ`. -/
 @[simp]
 theorem toDual_smul (s : S) (φ : ContragredientDual σ M) :
     (s • φ).toDual = σ s • φ.toDual :=
@@ -188,14 +204,14 @@ theorem smul_apply_eq_mul (s : S) (φ : ContragredientDual σ M) (x : M) :
     (s • φ) x = σ s * φ x := by
   rw [← toDual_apply, toDual_smul, LinearMap.smul_apply, smul_eq_mul, toDual_apply]
 
-/-- **The contragredient scalar action**: `(s • φ) x = φ (σ s • x)`. -/
+/-- *The contragredient scalar action*: {lean}`(s • φ) x = φ (σ s • x)`. -/
 @[simp]
 theorem smul_apply (s : S) (φ : ContragredientDual σ M) (x : M) :
     (s • φ) x = φ (σ s • x) := by
   rw [smul_apply_eq_mul, map_smul_eq_mul]
 
-/-- `toDual` and `ofDual` form a `σ`-semilinear equivalence between `ContragredientDual σ M` and
-`Module.Dual R M`. -/
+/-- {name}`toDual` and {name}`ofDual` form a {lean}`σ`-semilinear equivalence between
+{lean}`ContragredientDual σ M` and {lean}`Module.Dual R M`. -/
 def toDualLinearEquiv (σ : S ≃+* R) (M : Type*) [AddCommMonoid M] [Module R M] :
     ContragredientDual σ M ≃ₛₗ[(σ : S →+* R)] Module.Dual R M where
   toFun := toDual
@@ -215,7 +231,8 @@ theorem toDualLinearEquiv_symm_apply (φ : Module.Dual R M) :
     (toDualLinearEquiv σ M).symm φ = ofDual φ :=
   (rfl)
 
-/-- Precomposition with `f : M →ₗ[R] N` as an `S`-linear map between contragredient duals. -/
+/-- Precomposition with {lean}`f : M →ₗ[R] N` as an {lean}`S`-linear map between contragredient
+duals. -/
 def map (σ : S ≃+* R) (f : M →ₗ[R] N) : ContragredientDual σ N →ₗ[S] ContragredientDual σ M where
   toFun φ := ofDual (φ.toDual.comp f)
   map_add' φ ψ := by ext x; simp
@@ -255,22 +272,23 @@ protected theorem map_add (f g : M →ₗ[R] N) : map σ (f + g) = map σ f + ma
   ext φ x
   simp
 
-/-- `toDualLinearEquiv` intertwines `ContragredientDual.map` with `LinearMap.dualMap`. -/
+/-- {name}`toDualLinearEquiv` intertwines {name}`ContragredientDual.map` with
+{name}`LinearMap.dualMap`. -/
 theorem toDualLinearEquiv_comp_map (f : M →ₗ[R] N) :
     (toDualLinearEquiv σ M).toLinearMap.comp (map σ f) =
       f.dualMap.comp (toDualLinearEquiv σ N).toLinearMap := by
   ext φ x
   simp
 
-/-- `toDualLinearEquiv` transports the range of `ContragredientDual.map σ f` to the range of
-`f.dualMap`. -/
+/-- {name}`toDualLinearEquiv` transports the range of {lean}`ContragredientDual.map σ f` to the
+range of {lean}`f.dualMap`. -/
 theorem map_toDualLinearEquiv_range_map (f : M →ₗ[R] N) :
     (LinearMap.range (map σ f)).map (toDualLinearEquiv σ M).toLinearMap =
       LinearMap.range f.dualMap := by
   rw [← LinearMap.range_comp, toDualLinearEquiv_comp_map, LinearEquiv.range_comp]
 
-/-- The evaluation equivalence `φ ↦ σ⁻¹(φ 1)` maps the range of
-`ContragredientDual.map σ (LinearMap.mulLeft R a)` onto `Ideal.span {σ.symm a}`. -/
+/-- The evaluation equivalence $`\varphi \mapsto \sigma^{-1}(\varphi 1)` maps the range of
+{lean}`ContragredientDual.map σ (LinearMap.mulLeft R a)` onto {lean}`Ideal.span {σ.symm a}`. -/
 theorem map_range_map_mulLeft (σ : S ≃+* R) (a : R) :
     (LinearMap.range (map σ (LinearMap.mulLeft R a))).map
         ((toDualLinearEquiv σ R).trans
@@ -284,8 +302,8 @@ theorem map_range_map_mulLeft (σ : S ≃+* R) (a : R) :
     simp [Ideal.submodule_span_eq]
   rw [← hspan, ← hdual, ← Submodule.map_comp, ← LinearEquiv.coe_trans]
 
-/-- An `R`-linear equivalence `M ≃ₗ[R] N` induces an `S`-linear equivalence of contragredient
-duals in the contravariant direction. -/
+/-- An {lean}`R`-linear equivalence {lean}`M ≃ₗ[R] N` induces an {lean}`S`-linear equivalence of
+contragredient duals in the contravariant direction. -/
 def congr (σ : S ≃+* R) (e : M ≃ₗ[R] N) :
     ContragredientDual σ N ≃ₗ[S] ContragredientDual σ M :=
   (toDualLinearEquiv σ N).trans (e.dualMap.trans (toDualLinearEquiv σ M).symm)
@@ -365,9 +383,11 @@ open TauCeti
 variable {ι S R M : Type*} [Finite ι] [CommSemiring S] [CommSemiring R]
   [AddCommMonoid M] [Module R M]
 
-/-- **Dual basis of the contragredient dual.** A finite `R`-basis `b` of `M` yields an `S`-basis
-of `ContragredientDual σ M` whose `i`-th basis vector is `ContragredientDual.ofDual (b.coord i)` and
-whose `i`-th coordinate of `φ` is `σ⁻¹(φ (b i))`. -/
+/-- *Dual basis of the contragredient dual.* A finite {lean}`R`-basis {lean}`b` of {lean}`M` yields
+an {lean}`S`-basis of {lean}`ContragredientDual σ M` whose $`i`-th basis vector is
+{name (full := TauCeti.ContragredientDual.ofDual)}`ContragredientDual.ofDual` applied to
+{name}`Module.Basis.coord` $`b` $`i` and whose $`i`-th coordinate of $`\varphi` is
+$`\sigma^{-1}(\varphi(b(i)))`. -/
 def contragredientDual (b : Module.Basis ι R M) (σ : S ≃+* R) :
     Module.Basis ι S (ContragredientDual σ M) :=
   letI := Classical.decEq ι
@@ -405,9 +425,9 @@ section MatrixAndProjective
 variable {S R M N : Type*} [CommSemiring S] [CommSemiring R] {σ : S ≃+* R}
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- In the contragredient dual bases attached to finite bases `b₁` of `M` and `b₀` of `N`, the
-matrix of `ContragredientDual.map σ f` is the transpose of the matrix of `f` with `σ⁻¹` applied
-entrywise. -/
+/-- In the contragredient dual bases attached to finite bases {lean}`b₁` of {lean}`M` and {lean}`b₀`
+of {lean}`N`, the matrix of {lean}`ContragredientDual.map σ f` is the transpose of the matrix of
+{lean}`f` with $`\sigma^{-1}` applied entrywise. -/
 theorem toMatrix_map {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (σ : S ≃+* R) (b₁ : Module.Basis ι R M) (b₀ : Module.Basis κ R N) (f : M →ₗ[R] N) :
     LinearMap.toMatrix (b₀.contragredientDual σ) (b₁.contragredientDual σ) (map σ f) =
@@ -415,8 +435,8 @@ theorem toMatrix_map {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] 
   ext i j
   simp [LinearMap.toMatrix_apply, Module.Basis.coord_apply]
 
-/-- For a matrix `A`, the matrix of `ContragredientDual.map σ (Matrix.toLin' A)` in the
-contragredient duals of the standard bases is `Aᵀ.map σ.symm`. -/
+/-- For a matrix {lean}`A`, the matrix of {lean}`ContragredientDual.map σ (Matrix.toLin' A)` in the
+contragredient duals of the standard bases is {lean}`Aᵀ.map σ.symm`. -/
 theorem toMatrix_map_toLin' {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (σ : S ≃+* R) (A : Matrix ι κ R) :
     LinearMap.toMatrix ((Pi.basisFun R ι).contragredientDual σ)

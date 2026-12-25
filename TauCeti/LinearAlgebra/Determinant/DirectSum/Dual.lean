@@ -9,59 +9,68 @@ public import TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap
 public import TauCeti.LinearAlgebra.Determinant.Dual
 public import TauCeti.LinearAlgebra.Dual.Prod
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of dual maps of direct sums
 
-For a linear map `f : M → N` with finite-dimensional kernel and cokernel, the determinant line
-`det f = det (ker f) ⊗ (det (coker f))^*` of `f` and that of its dual map `f^* : N^* → M^*` are
-identified by `LinearMap.detLineDualMapEquiv`, which exchanges the two factors: `ker f^*` is the
-dual of `coker f`, and `coker f^*` the dual of `ker f`. This file proves that this identification is
-compatible with the direct sum isomorphism `det (f ⊕ g) ≃ det f ⊗ det g`
-(`LinearMap.detLineProdMapEquiv`), up to an explicit sign.
+For a linear map $`f : M \to N` with finite-dimensional kernel and cokernel, the determinant line
+$`\det f = \det (\ker f) \otimes (\det (\operatorname{coker}(f)))^*` of $`f` and that of its dual
+map $`f^* : N^* \to M^*` are identified by {name}`LinearMap.detLineDualMapEquiv`, which exchanges
+the two factors: $`\ker f^*` is the dual of $`\operatorname{coker}(f)`, and
+$`\operatorname{coker}(f^*)` the dual of $`\ker f`. This file proves that this identification is
+compatible with the direct sum isomorphism $`\det (f \oplus g) \simeq \det f \otimes \det g`
+({name}`LinearMap.detLineProdMapEquiv`), up to an explicit sign.
 
-The dual of `f ⊕ g` is `f^* ⊕ g^*` read through `N^* × N'^* ≃ (N × N')^*` and
-`M^* × M'^* ≃ (M × M')^*` (`LinearMap.dualMap_prodMap_comp_dualProdDualEquivDual`). The two factors
-of `LinearMap.detLineDualMapEquiv` are pairings `det (V^*) ≃ (det V)^*`, and the pairing of a
-product is the product of the pairings, with no sign, since the pairing matrix of block families is
-block diagonal (`TauCeti.detLineDualEquiv_detLineCongr_detLineProdEquiv`), also after transport to
-the duals along compatible identifications
-(`TauCeti.detLineDualEquiv_detLineCongr_detLineCongr_detLineProdEquiv`). Hence the kernel and
-cokernel factors of the dual of `f ⊕ g` are products of those of `f` and `g`
-(`LinearMap.detLineKerDualMapEquiv_prodMap`, `LinearMap.detLineCokerDualMapEquiv_prodMap`), and the
-dual isomorphism of `f ⊕ g` is the product of those of `f` and `g` when the determinant lines of
-the summands are gathered without sign by `TauCeti.detLineTensorDualProdEquiv`
-(`LinearMap.detLineDualMapEquiv_congr_detLineTensorDualProdEquiv`).
+The dual of $`f \oplus g` is $`f^* \oplus g^*` read through
+$`N^* \times N'^* \simeq (N \times N')^*` and $`M^* \times M'^* \simeq (M \times M')^*`
+({name}`LinearMap.dualMap_prodMap_comp_dualProdDualEquivDual`). The two factors of
+{name}`LinearMap.detLineDualMapEquiv` are pairings $`\det (V^*) \simeq (\det V)^*`, and the pairing
+of a product is the product of the pairings, with no sign, since the pairing matrix of block
+families is block diagonal ({forward}`TauCeti.detLineDualEquiv_detLineCongr_detLineProdEquiv`), also
+after transport to the duals along compatible identifications
+({forward}`TauCeti.detLineDualEquiv_detLineCongr_detLineCongr_detLineProdEquiv`). Hence the kernel
+and cokernel factors of the dual of $`f \oplus g` are products of those of $`f` and $`g`
+({forward}`LinearMap.detLineKerDualMapEquiv_prodMap`,
+{forward}`LinearMap.detLineCokerDualMapEquiv_prodMap`), and the dual isomorphism of $`f \oplus g` is
+the product of those of $`f` and $`g` when the determinant lines of the summands are gathered
+without sign by {name}`TauCeti.detLineTensorDualProdEquiv`
+({forward}`LinearMap.detLineDualMapEquiv_congr_detLineTensorDualProdEquiv`).
 
 The direct sum isomorphism carries the Koszul sign of moving the cokernel factor of the first
-summand past the kernel factor of the second: `(-1) ^ (dim (coker f) * dim (ker g))` for `f ⊕ g`,
-and `(-1) ^ (dim (coker f^*) * dim (ker g^*)) = (-1) ^ (dim (ker f) * dim (coker g))` for
-`f^* ⊕ g^*`. So, read through the direct sum isomorphisms, the dual isomorphism of `f ⊕ g` is the
-tensor product of those of `f` and `g` times
+summand past the kernel factor of the second:
+$`(-1)^{\dim(\operatorname{coker}(f)) \cdot \dim(\ker g)}` for $`f \oplus g`, and
+$`(-1)^{\dim(\operatorname{coker}(f^*)) \cdot \dim(\ker g^*)} = (-1)^{\dim(\ker f) \cdot \dim(\operatorname{coker}(g))}`
+for $`f^* \oplus g^*`. So, read through the direct sum isomorphisms, the dual isomorphism of
+$`f \oplus g` is the tensor product of those of $`f` and $`g` times
 
-`(-1) ^ (dim (coker f) * dim (ker g) + dim (ker f) * dim (coker g))`
+$`(-1)^{\dim(\operatorname{coker}(f)) \cdot \dim(\ker g) + \dim(\ker f) \cdot \dim(\operatorname{coker}(g))}`
 
-(`LinearMap.detLineDualMapEquiv_detLineCongr_detLineProdMapEquiv_symm_tmul`). The sign is trivial
-when, for instance, `f` and `g` are both injective or both surjective, and it is `-1` for
-`f = 0 : K → 0` and `g = 0 : 0 → K`, where `f` has a kernel and `g` a cokernel of dimension one.
+({forward}`LinearMap.detLineDualMapEquiv_detLineCongr_detLineProdMapEquiv_symm_tmul`). The sign is
+trivial when, for instance, $`f` and $`g` are both injective or both surjective, and it is $`-1` for
+$`f = 0 : K \to 0` and $`g = 0 : 0 \to K`, where $`f` has a kernel and $`g` a cokernel of dimension
+one.
 
 ## Main results
 
-* `TauCeti.detLineDualEquiv_detLineCongr_detLineProdEquiv`: the pairing of a product is the product
-  of the pairings.
-* `TauCeti.detLineDualEquiv_detLineCongr_detLineCongr_detLineProdEquiv`: the same after transport
-  to the duals along identifications compatible with the splittings.
-* `LinearMap.detLineKerDualMapEquiv_prodMap`, `LinearMap.detLineCokerDualMapEquiv_prodMap`: the
-  kernel and cokernel factors of the dual isomorphism of a direct sum.
-* `LinearMap.detLineDualMapEquiv_congr_detLineTensorDualProdEquiv`: the dual isomorphism of a direct
-  sum is the product of the dual isomorphisms, read through componentwise splittings.
-* `LinearMap.detLineDualMapEquiv_detLineCongr_detLineProdMapEquiv_symm_tmul`: the same through the
-  direct sum isomorphisms, with its sign.
+* {forward}`TauCeti.detLineDualEquiv_detLineCongr_detLineProdEquiv`: the pairing of a product is the
+  product of the pairings.
+* {forward}`TauCeti.detLineDualEquiv_detLineCongr_detLineCongr_detLineProdEquiv`: the same after
+  transport to the duals along identifications compatible with the splittings.
+* {forward}`LinearMap.detLineKerDualMapEquiv_prodMap`,
+  {forward}`LinearMap.detLineCokerDualMapEquiv_prodMap`: the kernel and cokernel factors of the dual
+  isomorphism of a direct sum.
+* {forward}`LinearMap.detLineDualMapEquiv_congr_detLineTensorDualProdEquiv`: the dual isomorphism of
+  a direct sum is the product of the dual isomorphisms, read through componentwise splittings.
+* {forward}`LinearMap.detLineDualMapEquiv_detLineCongr_detLineProdMapEquiv_symm_tmul`: the same
+  through the direct sum isomorphisms, with its sign.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
-  classification*, Math. Scand. **118** (2016), 203–268, arXiv:1304.6368 (dualization of
+  classification*, Math. Scand. *118* (2016), 203–268, arXiv:1304.6368 (dualization of
   determinant lines).
 -/
 
@@ -80,13 +89,14 @@ variable {K : Type*} [Field K]
 variable {V₁ V₂ W : Type*} [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
   [AddCommGroup W] [Module K W]
 
-/-- **The pairing `det (V^*) ≃ (det V)^*` is multiplicative on products.** Let `e` identify
-`V₁ × V₂` with `W` and `σ` identify `V₁^* × V₂^*` with `W^*`, compatibly with the pairings:
-`σ (φ, ψ)` takes the value `φ v₁ + ψ v₂` at `e (v₁, v₂)`. Then the functional on `det W` paired with
-the image of `b₁ ⊗ b₂ ∈ det (V₁^*) ⊗ det (V₂^*)` is the product of the functionals paired with
-`b₁` and with `b₂`: transported along `e`, it takes the value `(b₁ · c₁) (b₂ · c₂)` at the image of
-`c₁ ⊗ c₂ ∈ det V₁ ⊗ det V₂`. No sign appears, since the pairing matrix of block families is block
-diagonal. -/
+/-- *The pairing $`\det (V^*) \simeq (\det V)^*` is multiplicative on products.* Let {lean}`e`
+identify $`V_1 \times V_2` with {lean}`W` and {lean}`σ` identify $`V_1^* \times V_2^*` with $`W^*`,
+compatibly with the pairings: $`\sigma (\varphi, \psi)` takes the value $`\varphi v_1 + \psi v_2` at
+$`e (v_1, v_2)`. Then the functional on $`\det W` paired with the image of
+$`b_1 \otimes b_2 \in \det (V_1^*) \otimes \det (V_2^*)` is the product of the functionals paired
+with {lean}`b₁` and with {lean}`b₂`: transported along {lean}`e`, it takes the value
+$`(b_1 \cdot c_1) (b_2 \cdot c_2)` at the image of $`c_1 \otimes c_2 \in \det V_1 \otimes \det V_2`.
+No sign appears, since the pairing matrix of block families is block diagonal. -/
 theorem detLineDualEquiv_detLineCongr_detLineProdEquiv [FiniteDimensional K V₁]
     [FiniteDimensional K V₂] [FiniteDimensional K W] (e : (V₁ × V₂) ≃ₗ[K] W)
     (σ : (Module.Dual K V₁ × Module.Dual K V₂) ≃ₗ[K] Module.Dual K W)
@@ -118,13 +128,15 @@ theorem detLineDualEquiv_detLineCongr_detLineProdEquiv [FiniteDimensional K V₁
 variable {A₁ A₂ A : Type*} [AddCommGroup A₁] [Module K A₁] [AddCommGroup A₂] [Module K A₂]
   [AddCommGroup A] [Module K A]
 
-/-- **Transport to a dual and pairing is multiplicative on products.** Let `e₁ : A₁ ≃ V₁^*`,
-`e₂ : A₂ ≃ V₂^*` and `e : A ≃ W^*` be compatible with splittings `κ : A₁ × A₂ ≃ A` and
-`eV : V₁ × V₂ ≃ W`: `e (κ (a₁, a₂))` takes the value `e₁ a₁ v₁ + e₂ a₂ v₂` at `eV (v₁, v₂)`. Then
-transporting the image of `b₁ ⊗ b₂ ∈ det A₁ ⊗ det A₂` along `e` and pairing it with `det W` gives
-the product of the functionals obtained from `b₁` along `e₁` and from `b₂` along `e₂`, transported
-along `eV`. This is `TauCeti.detLineDualEquiv_detLineCongr_detLineProdEquiv` read through
-`e₁`, `e₂` and `e`. -/
+/-- *Transport to a dual and pairing is multiplicative on products.* Let $`e_1 : A_1 \simeq V_1^*`,
+$`e_2 : A_2 \simeq V_2^*` and $`e : A \simeq W^*` be compatible with splittings
+$`\kappa : A_1 \times A_2 \simeq A` and {lean}`eV : V₁ × V₂ ≃ W`: $`e (\kappa (a_1, a_2))` takes the
+value $`e_1 a_1 v_1 + e_2 a_2 v_2` at $`\operatorname{eV}(v_1, v_2)`. Then transporting the image of
+$`b_1 \otimes b_2 \in \det A_1 \otimes \det A_2` along {lean}`e` and pairing it with $`\det W` gives
+the product of the functionals obtained from {lean}`b₁` along {lean}`e₁` and from {lean}`b₂` along
+{lean}`e₂`, transported along {lean}`eV`. This is
+{name}`TauCeti.detLineDualEquiv_detLineCongr_detLineProdEquiv` read through {lean}`e₁`, {lean}`e₂`
+and {lean}`e`. -/
 theorem detLineDualEquiv_detLineCongr_detLineCongr_detLineProdEquiv [FiniteDimensional K V₁]
     [FiniteDimensional K V₂] [FiniteDimensional K W] [FiniteDimensional K A₁]
     [FiniteDimensional K A₂] (e₁ : A₁ ≃ₗ[K] Module.Dual K V₁)
@@ -161,11 +173,14 @@ variable {K : Type*} [Field K] {M N M' N' : Type*} [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] [AddCommGroup M'] [Module K M'] [AddCommGroup N'] [Module K N']
   (f : M →ₗ[K] N) (g : M' →ₗ[K] N')
 
-/-- **The kernel factor of the dual of a direct sum.** Let `κ` identify `ker f^* × ker g^*` with
-`ker (f ⊕ g)^*` by `(φ, ψ) ↦ φ.coprod ψ`, and `eD` identify `coker f × coker g` with
-`coker (f ⊕ g)` componentwise. Then `LinearMap.detLineKerDualMapEquiv` of `f ⊕ g` sends the image
-of `a₁ ⊗ a₂` to the product of the functionals `LinearMap.detLineKerDualMapEquiv f a₁` and
-`LinearMap.detLineKerDualMapEquiv g a₂` on the cokernel lines, transported along `eD`. -/
+/-- *The kernel factor of the dual of a direct sum.* Let {lean}`κ` identify
+$`\ker f^* \times \ker g^*` with $`\ker (f \oplus g)^*` by
+$`(\varphi, \psi) \mapsto \operatorname{coprod}(\varphi, \psi)`, and {lean}`eD` identify
+$`\operatorname{coker}(f) \times \operatorname{coker}(g)` with $`\operatorname{coker}(f \oplus g)`
+componentwise. Then {name}`LinearMap.detLineKerDualMapEquiv` of $`f \oplus g` sends the image of
+$`a_1 \otimes a_2` to the product of the functionals {lean}`LinearMap.detLineKerDualMapEquiv f a₁`
+and {lean}`LinearMap.detLineKerDualMapEquiv g a₂` on the cokernel lines, transported along
+{lean}`eD`. -/
 theorem detLineKerDualMapEquiv_prodMap [FiniteDimensional K (N ⧸ range f)]
     [FiniteDimensional K (N' ⧸ range g)]
     (κ : (ker f.dualMap × ker g.dualMap) ≃ₗ[K] ker (f.prodMap g).dualMap)
@@ -187,12 +202,15 @@ theorem detLineKerDualMapEquiv_prodMap [FiniteDimensional K (N ⧸ range f)]
   simp only [Submodule.mkQ_apply] at hn
   simp [hn, hκ]
 
-/-- **The cokernel factor of the dual of a direct sum.** Let `δ` identify
-`coker f^* × coker g^*` with `coker (f ⊕ g)^*` by `([θ], [θ']) ↦ [θ.coprod θ']`, and `eA` identify
-`ker f × ker g` with `ker (f ⊕ g)` componentwise. Then `LinearMap.detLineCokerDualMapEquiv` of
-`f ⊕ g` sends the image of `z₁ ⊗ z₂` to the product of the functionals
-`LinearMap.detLineCokerDualMapEquiv f z₁` and `LinearMap.detLineCokerDualMapEquiv g z₂` on the
-kernel lines, transported along `eA`. -/
+/-- *The cokernel factor of the dual of a direct sum.* Let {lean}`δ` identify
+$`\operatorname{coker}(f^*) \times \operatorname{coker}(g^*)` with
+$`\operatorname{coker}((f \oplus g)^*)` by
+$`([\theta], [\theta']) \mapsto [\operatorname{coprod}(\theta, \theta')]`, and {lean}`eA` identify
+{lean}`ker f × ker g` with $`\ker (f \oplus g)` componentwise. Then
+{name}`LinearMap.detLineCokerDualMapEquiv` of $`f \oplus g` sends the image of $`z_1 \otimes z_2` to
+the product of the functionals {lean}`LinearMap.detLineCokerDualMapEquiv f z₁` and
+{lean}`LinearMap.detLineCokerDualMapEquiv g z₂` on the kernel lines, transported along {lean}`eA`.
+-/
 theorem detLineCokerDualMapEquiv_prodMap [FiniteDimensional K (ker f)]
     [FiniteDimensional K (ker g)]
     (δ : ((Module.Dual K M ⧸ range f.dualMap) × (Module.Dual K M' ⧸ range g.dualMap)) ≃ₗ[K]
@@ -219,9 +237,10 @@ theorem detLineCokerDualMapEquiv_prodMap [FiniteDimensional K (ker f)]
   simp only [Submodule.mkQ_apply] at hθ
   simp [hθ, heA]
 
-/-- Transport along `N^* × N'^* ≃ (N × N')^*` and `M^* × M'^* ≃ (M × M')^*`, after the
-componentwise splittings of the kernel and cokernel of `f^* ⊕ g^*`, is the transport along
-`kerDualMapProdMapEquiv` and `cokerDualMapProdMapEquiv`. -/
+/-- Transport along $`N^* \times N'^* \simeq (N \times N')^*` and
+$`M^* \times M'^* \simeq (M \times M')^*`, after the componentwise splittings of the kernel and
+cokernel of $`f^* \oplus g^*`, is the transport along {name}`kerDualMapProdMapEquiv` and
+{name}`cokerDualMapProdMapEquiv`. -/
 private theorem detLineCongr_congr_kerProdMapEquiv_symm
     (w : TauCeti.detLine K (ker f.dualMap × ker g.dualMap) ⊗[K]
       Module.Dual K (TauCeti.detLine K
@@ -250,14 +269,15 @@ private theorem detLineCongr_congr_kerProdMapEquiv_symm
 variable [FiniteDimensional K (ker f)] [FiniteDimensional K (ker g)]
   [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (N' ⧸ range g)]
 
-/-- **The dual isomorphism of a direct sum is the product of the dual isomorphisms**, read through
-componentwise splittings and with no sign. Gather `y₁ ∈ det f^*` and `y₂ ∈ det g^*` into
-`det (ker f^* × ker g^*) ⊗ (det (coker f^* × coker g^*))^*` by
-`TauCeti.detLineTensorDualProdEquiv`, and transport the result along the identifications `κ` and
-`δ` of these spaces with the kernel and cokernel of `(f ⊕ g)^*`. Then
-`LinearMap.detLineDualMapEquiv` of `f ⊕ g` sends it to the gathering of
-`LinearMap.detLineDualMapEquiv f y₁` and `LinearMap.detLineDualMapEquiv g y₂`, transported along
-componentwise identifications `eA` and `eD` of the kernel and cokernel of `f ⊕ g`. -/
+/-- *The dual isomorphism of a direct sum is the product of the dual isomorphisms*, read through
+componentwise splittings and with no sign. Gather $`y_1 \in \det f^*` and $`y_2 \in \det g^*` into
+$`\det (\ker f^* \times \ker g^*) \otimes (\det (\operatorname{coker}(f^*) \times \operatorname{coker}(g^*)))^*`
+by {name}`TauCeti.detLineTensorDualProdEquiv`, and transport the result along the identifications
+{lean}`κ` and {lean}`δ` of these spaces with the kernel and cokernel of $`(f \oplus g)^*`. Then
+{name}`LinearMap.detLineDualMapEquiv` of $`f \oplus g` sends it to the gathering of
+{lean}`LinearMap.detLineDualMapEquiv f y₁` and {lean}`LinearMap.detLineDualMapEquiv g y₂`,
+transported along componentwise identifications {lean}`eA` and {lean}`eD` of the kernel and cokernel
+of $`f \oplus g`. -/
 theorem detLineDualMapEquiv_congr_detLineTensorDualProdEquiv
     (κ : (ker f.dualMap × ker g.dualMap) ≃ₗ[K] ker (f.prodMap g).dualMap)
     (hκ : ∀ x, (κ x : Module.Dual K (N × N')) = (x.1 : Module.Dual K N).coprod x.2)
@@ -299,17 +319,20 @@ theorem detLineDualMapEquiv_congr_detLineTensorDualProdEquiv
             detLineDualProdEquiv_tmul_apply, Module.apply_evalEquiv_symm_apply]
       · exact detLineKerDualMapEquiv_prodMap f g κ hκ eD heD a₁ a₂
 
-/-- **The dual isomorphism of determinant lines and direct sums.** Through the direct sum
-isomorphisms `det (f^* ⊕ g^*) ≃ det f^* ⊗ det g^*` and `det (f ⊕ g) ≃ det f ⊗ det g`
-(`LinearMap.detLineProdMapEquiv`), and the transport of determinant lines along
-`N^* × N'^* ≃ (N × N')^*` and `M^* × M'^* ≃ (M × M')^*` which carries `f^* ⊕ g^*` to `(f ⊕ g)^*`,
-the dual isomorphism `det (f ⊕ g)^* ≃ det (f ⊕ g)` (`LinearMap.detLineDualMapEquiv`) is the tensor
-product of the dual isomorphisms of `f` and `g`, up to the sign
-`(-1) ^ (dim (coker f) * dim (ker g) + dim (ker f) * dim (coker g))`. The two direct sum
-isomorphisms carry the Koszul signs `(-1) ^ (dim (coker f) * dim (ker g))` and
-`(-1) ^ (dim (coker f^*) * dim (ker g^*)) = (-1) ^ (dim (ker f) * dim (coker g))`, while the dual
-isomorphisms of the summands and of the direct sum are compatible with no sign
-(`LinearMap.detLineDualMapEquiv_congr_detLineTensorDualProdEquiv`). -/
+/-- *The dual isomorphism of determinant lines and direct sums.* Through the direct sum isomorphisms
+$`\det (f^* \oplus g^*) \simeq \det f^* \otimes \det g^*` and
+$`\det (f \oplus g) \simeq \det f \otimes \det g` ({name}`LinearMap.detLineProdMapEquiv`), and the
+transport of determinant lines along $`N^* \times N'^* \simeq (N \times N')^*` and
+$`M^* \times M'^* \simeq (M \times M')^*` which carries $`f^* \oplus g^*` to $`(f \oplus g)^*`, the
+dual isomorphism $`\det (f \oplus g)^* \simeq \det (f \oplus g)`
+({name}`LinearMap.detLineDualMapEquiv`) is the tensor product of the dual isomorphisms of {lean}`f`
+and {lean}`g`, up to the sign
+$`(-1)^{\dim(\operatorname{coker}(f)) \cdot \dim(\ker g) + \dim(\ker f) \cdot \dim(\operatorname{coker}(g))}`.
+The two direct sum isomorphisms carry the Koszul signs
+$`(-1)^{\dim(\operatorname{coker}(f)) \cdot \dim(\ker g)}` and
+$`(-1)^{\dim(\operatorname{coker}(f^*)) \cdot \dim(\ker g^*)} = (-1)^{\dim(\ker f) \cdot \dim(\operatorname{coker}(g))}`,
+while the dual isomorphisms of the summands and of the direct sum are compatible with no sign
+({name}`LinearMap.detLineDualMapEquiv_congr_detLineTensorDualProdEquiv`). -/
 theorem detLineDualMapEquiv_detLineCongr_detLineProdMapEquiv_symm_tmul (y₁ : f.dualMap.detLine)
     (y₂ : g.dualMap.detLine) :
     (f.prodMap g).detLineDualMapEquiv ((f.dualMap.prodMap g.dualMap).detLineCongr

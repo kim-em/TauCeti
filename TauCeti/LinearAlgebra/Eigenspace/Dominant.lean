@@ -8,50 +8,56 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import TauCeti.LinearAlgebra.Eigenspace.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant and subdominant subspaces
 
-For an endomorphism `T` of a vector space over a normed field and a real level `α`, the
-*dominant subspace* `T.dominantSubspace α` is the sum of the generalized eigenspaces of `T` for
-the eigenvalues of modulus at least `α`, and the *subdominant subspace* `T.subdominantSubspace α`
-is the sum of those for the eigenvalues of modulus less than `α`. When the generalized eigenspaces
-of `T` span the space (for instance over an algebraically closed field in finite dimension), these
-are the two invariant subspaces into which a circle of radius `α` splits it; power and subspace
-iteration converge to the dominant one at a rate governed by the ratio between the moduli on the
-two sides.
+For an endomorphism $`T` of a vector space over a normed field and a real level $`\alpha`, the
+_dominant subspace_ $`\operatorname{dominantSubspace}(T, \alpha)` is the sum of the generalized
+eigenspaces of $`T` for the eigenvalues of modulus at least $`\alpha`, and the _subdominant
+subspace_ $`\operatorname{subdominantSubspace}(T, \alpha)` is the sum of those for the eigenvalues
+of modulus less than $`\alpha`. When the generalized eigenspaces of $`T` span the space (for
+instance over an algebraically closed field in finite dimension), these are the two invariant
+subspaces into which a circle of radius $`\alpha` splits it; power and subspace iteration converge
+to the dominant one at a rate governed by the ratio between the moduli on the two sides.
 
-Generalized eigenspaces, not eigenspaces, are needed: for the Jordan block `[[1, 1], [0, 1]]` and
-`α = 1` the eigenspaces of the eigenvalues of modulus at least `1` span only a line, while the
-subdominant subspace is `0`. The two subspaces are in general not orthogonal: for
-`T = [[2, 1], [0, 1]]` on `ℂ²` and `α = 2` they are the lines of `(1, 0)` and `(1, -1)`.
+Generalized eigenspaces, not eigenspaces, are needed: for the Jordan block $`[[1, 1], [0, 1]]` and
+$`\alpha = 1` the eigenspaces of the eigenvalues of modulus at least $`1` span only a line, while
+the subdominant subspace is $`0`. The two subspaces are in general not orthogonal: for
+$`T = [[2, 1], [0, 1]]` on $`\mathbb{C}^2` and $`\alpha = 2` they are the lines of $`(1, 0)` and
+$`(1, -1)`.
 
 ## Main definitions
 
-* `Module.End.dominantSubspace`: the sum of the generalized eigenspaces of `T` for the
-  eigenvalues `μ` with `α ≤ ‖μ‖`.
-* `Module.End.subdominantSubspace`: the sum of the generalized eigenspaces of `T` for the
-  eigenvalues `μ` with `‖μ‖ < α`.
+* {forward}`Module.End.dominantSubspace`: the sum of the generalized eigenspaces of $`T` for the
+  eigenvalues $`\mu` with $`\alpha \le \|\mu\|`.
+* {forward}`Module.End.subdominantSubspace`: the sum of the generalized eigenspaces of $`T` for the
+  eigenvalues $`\mu` with $`\|\mu\| < \alpha`.
 
 ## Main results
 
-* `Module.End.mapsTo_dominantSubspace_of_comm`, `Module.End.mapsTo_subdominantSubspace_of_comm`:
-  both subspaces are invariant under every endomorphism commuting with `T`, in particular under
-  `T` itself.
-* `Module.End.disjoint_dominantSubspace_subdominantSubspace`: the two subspaces meet only in `0`.
-* `Module.End.dominantSubspace_eq_span_image`, `Module.End.subdominantSubspace_eq_span_image`:
-  splitting a spanning family of generalized eigenvectors by eigenvalue modulus at `α` gives
-  spanning families for the two subspaces.
-* `Module.End.dominantSubspace_sup_subdominantSubspace`: together they span the sum of all
-  generalized eigenspaces of `T`.
-* `Module.End.isCompl_dominantSubspace_subdominantSubspace`: over an algebraically closed field in
-  finite dimension, they are complementary.
-* `Module.End.isUnit_restrict_dominantSubspace`: for `α > 0`, the restriction of `T` to its
-  dominant subspace is invertible.
+* {forward}`Module.End.mapsTo_dominantSubspace_of_comm`,
+  {forward}`Module.End.mapsTo_subdominantSubspace_of_comm`: both subspaces are invariant under every
+  endomorphism commuting with $`T`, in particular under $`T` itself.
+* {forward}`Module.End.disjoint_dominantSubspace_subdominantSubspace`: the two subspaces meet only
+  in $`0`.
+* {forward}`Module.End.dominantSubspace_eq_span_image`,
+  {forward}`Module.End.subdominantSubspace_eq_span_image`: splitting a spanning family of
+  generalized eigenvectors by eigenvalue modulus at $`\alpha` gives spanning families for the two
+  subspaces.
+* {forward}`Module.End.dominantSubspace_sup_subdominantSubspace`: together they span the sum of all
+  generalized eigenspaces of $`T`.
+* {forward}`Module.End.isCompl_dominantSubspace_subdominantSubspace`: over an algebraically closed
+  field in finite dimension, they are complementary.
+* {forward}`Module.End.isUnit_restrict_dominantSubspace`: for $`\alpha > 0`, the restriction of $`T`
+  to its dominant subspace is invertible.
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   Chapters 4 and 5.
 -/
 
@@ -63,52 +69,52 @@ namespace Module.End
 
 variable {K V : Type*} [NormedField K] [AddCommGroup V] [Module K V]
 
-/-- The dominant subspace of `T` at level `α`: the sum of the generalized eigenspaces of `T` for
-the eigenvalues of modulus at least `α`. -/
+/-- The dominant subspace of {lean}`T` at level {lean}`α`: the sum of the generalized eigenspaces of
+{lean}`T` for the eigenvalues of modulus at least {lean}`α`. -/
 def dominantSubspace (T : End K V) (α : ℝ) : Submodule K V :=
   ⨆ (μ : K) (_ : α ≤ ‖μ‖), T.maxGenEigenspace μ
 
-/-- The subdominant subspace of `T` at level `α`: the sum of the generalized eigenspaces of `T`
-for the eigenvalues of modulus less than `α`. -/
+/-- The subdominant subspace of {lean}`T` at level {lean}`α`: the sum of the generalized eigenspaces
+of {lean}`T` for the eigenvalues of modulus less than {lean}`α`. -/
 def subdominantSubspace (T : End K V) (α : ℝ) : Submodule K V :=
   ⨆ (μ : K) (_ : ‖μ‖ < α), T.maxGenEigenspace μ
 
-/-- The dominant subspace at level `α` as a supremum of generalized eigenspaces. -/
+/-- The dominant subspace at level {lean}`α` as a supremum of generalized eigenspaces. -/
 theorem dominantSubspace_eq_iSup (T : End K V) (α : ℝ) :
     T.dominantSubspace α = ⨆ (μ : K) (_ : α ≤ ‖μ‖), T.maxGenEigenspace μ :=
   (rfl)
 
-/-- The subdominant subspace at level `α` as a supremum of generalized eigenspaces. -/
+/-- The subdominant subspace at level {lean}`α` as a supremum of generalized eigenspaces. -/
 theorem subdominantSubspace_eq_iSup (T : End K V) (α : ℝ) :
     T.subdominantSubspace α = ⨆ (μ : K) (_ : ‖μ‖ < α), T.maxGenEigenspace μ :=
   (rfl)
 
-/-- The generalized eigenspace of an eigenvalue of modulus at least `α` lies in the dominant
-subspace at level `α`. -/
+/-- The generalized eigenspace of an eigenvalue of modulus at least {lean}`α` lies in the dominant
+subspace at level {lean}`α`. -/
 theorem maxGenEigenspace_le_dominantSubspace (T : End K V) {α : ℝ} {μ : K} (hμ : α ≤ ‖μ‖) :
     T.maxGenEigenspace μ ≤ T.dominantSubspace α :=
   le_iSup₂ (f := fun μ (_ : α ≤ ‖μ‖) ↦ T.maxGenEigenspace μ) μ hμ
 
-/-- The generalized eigenspace of an eigenvalue of modulus less than `α` lies in the subdominant
-subspace at level `α`. -/
+/-- The generalized eigenspace of an eigenvalue of modulus less than {lean}`α` lies in the
+subdominant subspace at level {lean}`α`. -/
 theorem maxGenEigenspace_le_subdominantSubspace (T : End K V) {α : ℝ} {μ : K} (hμ : ‖μ‖ < α) :
     T.maxGenEigenspace μ ≤ T.subdominantSubspace α :=
   le_iSup₂ (f := fun μ (_ : ‖μ‖ < α) ↦ T.maxGenEigenspace μ) μ hμ
 
-/-- The dominant subspace at level `α` lies in `p` exactly when every generalized eigenspace of an
-eigenvalue of modulus at least `α` does. -/
+/-- The dominant subspace at level {lean}`α` lies in {lean}`p` exactly when every generalized
+eigenspace of an eigenvalue of modulus at least {lean}`α` does. -/
 theorem dominantSubspace_le_iff {T : End K V} {α : ℝ} {p : Submodule K V} :
     T.dominantSubspace α ≤ p ↔ ∀ μ : K, α ≤ ‖μ‖ → T.maxGenEigenspace μ ≤ p :=
   iSup₂_le_iff
 
-/-- The subdominant subspace at level `α` lies in `p` exactly when every generalized eigenspace of
-an eigenvalue of modulus less than `α` does. -/
+/-- The subdominant subspace at level {lean}`α` lies in {lean}`p` exactly when every generalized
+eigenspace of an eigenvalue of modulus less than {lean}`α` does. -/
 theorem subdominantSubspace_le_iff {T : End K V} {α : ℝ} {p : Submodule K V} :
     T.subdominantSubspace α ≤ p ↔ ∀ μ : K, ‖μ‖ < α → T.maxGenEigenspace μ ≤ p :=
   iSup₂_le_iff
 
-/-- The dominant subspace of `T` is invariant under every endomorphism commuting with `T`; for
-`T` itself, take `Commute.refl T`. -/
+/-- The dominant subspace of {lean}`T` is invariant under every endomorphism commuting with
+{lean}`T`; for {lean}`T` itself, take {lean}`Commute.refl T`. -/
 theorem mapsTo_dominantSubspace_of_comm {T g : End K V} (h : Commute T g) (α : ℝ) :
     MapsTo g (T.dominantSubspace α) (T.dominantSubspace α) := by
   have : T.dominantSubspace α ≤ (T.dominantSubspace α).comap g :=
@@ -116,8 +122,8 @@ theorem mapsTo_dominantSubspace_of_comm {T g : End K V} (h : Commute T g) (α : 
       T.maxGenEigenspace_le_dominantSubspace hμ (mapsTo_maxGenEigenspace_of_comm h μ hx)
   exact fun _ hx ↦ this hx
 
-/-- The subdominant subspace of `T` is invariant under every endomorphism commuting with `T`; for
-`T` itself, take `Commute.refl T`. -/
+/-- The subdominant subspace of {lean}`T` is invariant under every endomorphism commuting with
+{lean}`T`; for {lean}`T` itself, take {lean}`Commute.refl T`. -/
 theorem mapsTo_subdominantSubspace_of_comm {T g : End K V} (h : Commute T g) (α : ℝ) :
     MapsTo g (T.subdominantSubspace α) (T.subdominantSubspace α) := by
   have : T.subdominantSubspace α ≤ (T.subdominantSubspace α).comap g :=
@@ -125,7 +131,7 @@ theorem mapsTo_subdominantSubspace_of_comm {T g : End K V} (h : Commute T g) (α
       T.maxGenEigenspace_le_subdominantSubspace hμ (mapsTo_maxGenEigenspace_of_comm h μ hx)
   exact fun _ hx ↦ this hx
 
-/-- The dominant and subdominant subspaces meet only in `0`. -/
+/-- The dominant and subdominant subspaces meet only in $`0`. -/
 theorem disjoint_dominantSubspace_subdominantSubspace (T : End K V) (α : ℝ) :
     Disjoint (T.dominantSubspace α) (T.subdominantSubspace α) :=
   T.independent_maxGenEigenspace.disjoint_biSup_biSup (s := {μ | α ≤ ‖μ‖}) (t := {μ | ‖μ‖ < α})
@@ -167,7 +173,7 @@ theorem subdominantSubspace_eq_span_image {ι : Type*} (T : End K V) {b : ι →
   (T.dominantSubspace_and_subdominantSubspace_eq_span_image hspan heig α).2
 
 /-- Together, the dominant and subdominant subspaces span the sum of all generalized eigenspaces
-of `T`. -/
+of {lean}`T`. -/
 theorem dominantSubspace_sup_subdominantSubspace (T : End K V) (α : ℝ) :
     T.dominantSubspace α ⊔ T.subdominantSubspace α = ⨆ μ, T.maxGenEigenspace μ := by
   refine le_antisymm (sup_le (iSup₂_le fun μ _ ↦ le_iSup _ μ) (iSup₂_le fun μ _ ↦ le_iSup _ μ))
@@ -176,8 +182,8 @@ theorem dominantSubspace_sup_subdominantSubspace (T : End K V) (α : ℝ) :
   · exact le_sup_of_le_left (T.maxGenEigenspace_le_dominantSubspace hμ)
   · exact le_sup_of_le_right (T.maxGenEigenspace_le_subdominantSubspace hμ)
 
-/-- If the generalized eigenspaces of `T` span the space, its dominant and subdominant subspaces
-are complementary. -/
+/-- If the generalized eigenspaces of {lean}`T` span the space, its dominant and subdominant
+subspaces are complementary. -/
 theorem isCompl_dominantSubspace_subdominantSubspace_of_iSup_eq_top {T : End K V}
     (hT : ⨆ μ, T.maxGenEigenspace μ = ⊤) (α : ℝ) :
     IsCompl (T.dominantSubspace α) (T.subdominantSubspace α) :=
@@ -185,13 +191,13 @@ theorem isCompl_dominantSubspace_subdominantSubspace_of_iSup_eq_top {T : End K V
     codisjoint_iff.2 (by rw [dominantSubspace_sup_subdominantSubspace, hT])⟩
 
 /-- Over an algebraically closed field in finite dimension, the dominant and subdominant
-subspaces of `T` are complementary. -/
+subspaces of {lean}`T` are complementary. -/
 theorem isCompl_dominantSubspace_subdominantSubspace [IsAlgClosed K] [FiniteDimensional K V]
     (T : End K V) (α : ℝ) : IsCompl (T.dominantSubspace α) (T.subdominantSubspace α) :=
   isCompl_dominantSubspace_subdominantSubspace_of_iSup_eq_top T.iSup_maxGenEigenspace_eq_top α
 
-/-- For `α > 0`, the restriction of `T` to its dominant subspace at level `α` is invertible, in
-any dimension. -/
+/-- For $`\alpha > 0`, the restriction of {lean}`T` to its dominant subspace at level {lean}`α` is
+invertible, in any dimension. -/
 theorem isUnit_restrict_dominantSubspace (T : End K V) {α : ℝ} (hα : 0 < α) :
     IsUnit (T.restrict fun _ hx ↦ mapsTo_dominantSubspace_of_comm (Commute.refl T) α hx) := by
   rw [isUnit_iff]

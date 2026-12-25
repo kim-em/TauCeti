@@ -10,66 +10,77 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan chains of nilpotent endomorphisms
 
-A *Jordan-chain basis* of an endomorphism `f` of a vector space `V` is a basis of the form
-`f ^ j (v i)`, `j < len i`, where `f ^ len i` kills the chain head `v i`. In such a basis `f` is
-a direct sum of nilpotent Jordan blocks of the sizes `len i`.
+A _Jordan-chain basis_ of an endomorphism $`f` of a vector space $`V` is a basis of the form
+$`f^j(v(i))`, $`j < \operatorname{len}(i)`, where $`f^{\operatorname{len}(i)}` kills the chain head
+$`v(i)`. In such a basis $`f` is a direct sum of nilpotent Jordan blocks of the sizes
+$`\operatorname{len}(i)`.
 
-This file proves that every nilpotent endomorphism of a finite-dimensional vector space over a
-field has a Jordan-chain basis, and that the multiset of chain lengths (the partition of
-`finrank K V` given by the Jordan block sizes) is recovered from the dimensions of the kernels of
-the powers of `f`. Consequently two nilpotent endomorphisms are conjugate exactly when their
-powers have kernels of the same dimensions. The basic API of Jordan-chain bases and the
-conjugator between Jordan-chain bases with matching lengths only need a semiring of scalars, and
-the kernel-dimension formulas only need a division ring.
+This file proves that every nilpotent endomorphism of a finite-dimensional vector space over a field
+has a Jordan-chain basis, and that the multiset of chain lengths (the partition of
+$`\operatorname{finrank}(K, V)` given by the Jordan block sizes) is recovered from the dimensions of
+the kernels of the powers of $`f`. Consequently two nilpotent endomorphisms are conjugate exactly
+when their powers have kernels of the same dimensions. The basic API of Jordan-chain bases and the
+conjugator between Jordan-chain bases with matching lengths only need a semiring of scalars, and the
+kernel-dimension formulas only need a division ring.
 
 ## Main definitions and results
 
-* `Module.End.JordanChainBasis f ι`: Jordan chains for `f`, indexed by `ι`, forming a basis.
-* `Module.End.exists_jordanChainBasis`: a nilpotent endomorphism of a finite-dimensional vector
-  space has a Jordan-chain basis.
-* `Module.End.JordanChainBasis.finrank_ker_pow`: `dim ker f ^ k = ∑ i, min k (len i)`.
-* `Module.End.JordanChainBasis.card_len_eq_add_one`: the number of chains of length `k + 1` in
-  terms of the dimensions of the kernels of `f ^ k`, `f ^ (k + 1)` and `f ^ (k + 2)`.
-* `Module.End.JordanChainBasis.exists_equiv_len_eq`: chain lengths are unique up to reindexing.
-* `Module.End.JordanChainBasis.equiv`: the conjugator between Jordan-chain bases with matching
-  lengths, see `Module.End.JordanChainBasis.apply_equiv`.
-* `Module.End.exists_linearEquiv_conj_eq_iff`: two nilpotent endomorphisms of finite-dimensional
-  vector spaces are conjugate if and only if `dim ker f ^ k = dim ker g ^ k` for every `k`.
-* `Module.End.JordanChainBasis.joinEnds`: the rank-one endomorphism sending the last vector of one
-  chain to the last vector of another.
-* `Module.End.JordanChainBasis.finrank_range_add_smul_joinEnds_pow` and
-  `Module.End.JordanChainBasis.exists_linearEquiv_conj_add_smul_joinEnds`: for `t ≠ 0` the
-  endomorphisms `f + t • joinEnds i j` are conjugate to one another, and the rank of the `k`-th
-  power exceeds that of `f ^ k` by one exactly when `len j ≤ k ≤ len i`.
+* {forward}`Module.End.JordanChainBasis`: Jordan chains for $`f`, indexed by $`\iota`,
+  forming a basis.
+* {forward}`Module.End.exists_jordanChainBasis`: a nilpotent endomorphism of a finite-dimensional
+  vector space has a Jordan-chain basis.
+* {forward}`Module.End.JordanChainBasis.finrank_ker_pow`:
+  $`\dim \ker f^k = \sum_i \min(k, \operatorname{len}(i))`.
+* {forward}`Module.End.JordanChainBasis.card_len_eq_add_one`: the number of chains of length
+  $`k + 1` in terms of the dimensions of the kernels of $`f^k`, $`f^{k + 1}` and $`f^{k + 2}`.
+* {forward}`Module.End.JordanChainBasis.exists_equiv_len_eq`: chain lengths are unique up to
+  reindexing.
+* {forward}`Module.End.JordanChainBasis.equiv`: the conjugator between Jordan-chain bases with
+  matching lengths, see {forward}`Module.End.JordanChainBasis.apply_equiv`.
+* {forward}`Module.End.exists_linearEquiv_conj_eq_iff`: two nilpotent endomorphisms of
+  finite-dimensional vector spaces are conjugate if and only if $`\dim \ker f^k = \dim \ker g^k` for
+  every $`k`.
+* {forward}`Module.End.JordanChainBasis.joinEnds`: the rank-one endomorphism sending the last vector
+  of one chain to the last vector of another.
+* {forward}`Module.End.JordanChainBasis.finrank_range_add_smul_joinEnds_pow` and
+  {forward}`Module.End.JordanChainBasis.exists_linearEquiv_conj_add_smul_joinEnds`: for $`t \ne 0`
+  the endomorphisms $`f + t \cdot \operatorname{joinEnds}(i, j)` are conjugate to one another, and
+  the rank of the $`k`-th power exceeds that of $`f^k` by one exactly when
+  $`\operatorname{len}(j) \le k \le \operatorname{len}(i)`.
 
 ## Elementary degenerations
 
-For chains `i ≠ j` of lengths `m = len i` and `r = len j`, adding `t • joinEnds i j` to `f` links
-the end of chain `i` to the end of chain `j`. When `r ≤ m` and `t ≠ 0` the result has Jordan chains
-of lengths `m + 1` and `r - 1` in place of `m` and `r` (the second one disappearing when `r = 1`),
-as the rank formula shows, and at `t = 0` it is `f` again. So, over a topological field in which `0`
-is not isolated, `f` is a limit of conjugates of an endomorphism whose Jordan type is obtained from
-that of `f` by moving one box from a shorter part to a longer one. These moves generate the
-dominance order on partitions, and this family is the degeneration behind the description of
-nilpotent orbit closures by dominance. Over an infinite field the same family puts `f` in the
-Zariski closure of that conjugacy class. When `m < r` the rank formula shows that the perturbation
-does not change the Jordan type.
+For chains $`i \ne j` of lengths $`m = \operatorname{len}(i)` and $`r = \operatorname{len}(j)`,
+adding $`t \cdot \operatorname{joinEnds}(i, j)` to $`f` links the end of chain $`i` to the end of
+chain $`j`. When $`r \le m` and $`t \ne 0` the result has Jordan chains of lengths $`m + 1` and
+$`r - 1` in place of $`m` and $`r` (the second one disappearing when $`r = 1`), as the rank formula
+shows, and at $`t = 0` it is $`f` again. So, over a topological field in which $`0` is not isolated,
+$`f` is a limit of conjugates of an endomorphism whose Jordan type is obtained from that of $`f` by
+moving one box from a shorter part to a longer one. These moves generate the dominance order on
+partitions, and this family is the degeneration behind the description of nilpotent orbit closures
+by dominance. Over an infinite field the same family puts $`f` in the Zariski closure of that
+conjugacy class. When $`m < r` the rank formula shows that the perturbation does not change the
+Jordan type.
 
 ## Implementation notes
 
 Existence is proved by splitting off one chain of maximal length together with an invariant
-complement. If `f ^ m` kills the invariant subspace `Z` but `f ^ (m - 1) v ≠ 0` for some `v ∈ Z`,
-choose a linear form `φ` with `φ (f ^ (m - 1) v) ≠ 0`. The common kernel in `Z` of the forms
-`φ ∘ f ^ j`, `j < m`, is invariant and complementary in `Z` to the span of the chain of `v`.
+complement. If $`f^m` kills the invariant subspace $`Z` but $`f^{m - 1} v \ne 0` for some
+$`v \in Z`, choose a linear form $`\varphi` with $`\varphi (f^{m - 1} v) \ne 0`. The common kernel
+in $`Z` of the forms $`\varphi \circ f^j`, $`j < m`, is invariant and complementary in $`Z` to the
+span of the chain of $`v`.
 
 ## References
 
-* P. R. Halmos, *Finite-Dimensional Vector Spaces*, §57.
-* M. Gerstenhaber, *On dominance and varieties of commuting matrices*, Ann. of Math. **73**
+* P. R. Halmos, _Finite-Dimensional Vector Spaces_, §57.
+* M. Gerstenhaber, _On dominance and varieties of commuting matrices_, Ann. of Math. *73*
   (1961), 324–348.
 -/
 
@@ -85,10 +96,11 @@ section Semiring
 
 variable [Semiring K] [AddCommMonoid V] [AddCommMonoid W] [Module K V] [Module K W]
 
-/-- A Jordan-chain basis of `f` indexed by `ι`: chain `i` has head `head i` and positive length
-`len i`, the power `f ^ len i` kills `head i`, and the vectors `f ^ j (head i)`, `j < len i`,
-form a basis of `V`. In this basis `f` is the direct sum of nilpotent Jordan blocks of sizes
-`len i`. -/
+/-- A Jordan-chain basis of {lean}`f` indexed by {lean}`ι`: chain $`i` has head
+$`\operatorname{head}(i)` and positive length $`\operatorname{len}(i)`, the power
+$`f^{\operatorname{len}(i)}` kills $`\operatorname{head}(i)`, and the vectors
+$`f^j(\operatorname{head}(i))`, $`j < \operatorname{len}(i)`, form a basis of {lean}`V`. In this
+basis {lean}`f` is the direct sum of nilpotent Jordan blocks of sizes $`\operatorname{len}(i)`. -/
 @[ext]
 structure JordanChainBasis (f : End K V) (ι : Type*) where
   /-- The length of each chain. -/
@@ -105,7 +117,8 @@ namespace JordanChainBasis
 
 variable {f : End K V} {g : End K W} {ι κ : Type*}
 
-/-- The basis `f ^ j (head i)`, `j < len i`, of a Jordan-chain basis. -/
+/-- The basis $`f^j(\operatorname{head}(i))`, $`j < \operatorname{len}(i)`, of a Jordan-chain basis.
+-/
 noncomputable def basis (c : f.JordanChainBasis ι) : Basis (Σ i, Fin (c.len i)) K V :=
   .mk c.linearIndependent c.span_eq_top.ge
 
@@ -114,7 +127,7 @@ theorem basis_apply (c : f.JordanChainBasis ι) (p : Σ i, Fin (c.len i)) :
     c.basis p = (f ^ (p.2 : ℕ)) (c.head p.1) :=
   Basis.mk_apply _ _ _
 
-/-- A power of `f` moves a vector of a Jordan-chain basis along its chain, or kills it once it
+/-- A power of {lean}`f` moves a vector of a Jordan-chain basis along its chain, or kills it once it
 reaches the end of the chain. -/
 theorem pow_apply_basis (c : f.JordanChainBasis ι) (k : ℕ) (i : ι) (j : Fin (c.len i)) :
     (f ^ k) (c.basis ⟨i, j⟩) =
@@ -124,8 +137,8 @@ theorem pow_apply_basis (c : f.JordanChainBasis ι) (k : ℕ) (i : ι) (j : Fin 
   · rw [add_comm]
   · exact pow_map_zero_of_le (by omega) (c.pow_len_apply_head i)
 
-/-- The endomorphism `f` moves a vector of a Jordan-chain basis one step along its chain, or kills
-it at the end of the chain. -/
+/-- The endomorphism {lean}`f` moves a vector of a Jordan-chain basis one step along its chain, or
+kills it at the end of the chain. -/
 theorem apply_basis (c : f.JordanChainBasis ι) (i : ι) (j : Fin (c.len i)) :
     f (c.basis ⟨i, j⟩) = if h : (j : ℕ) + 1 < c.len i then c.basis ⟨i, ⟨j + 1, h⟩⟩ else 0 := by
   rw [← c.pow_apply_basis 1, pow_one]
@@ -138,8 +151,8 @@ theorem isNilpotent [Finite ι] (c : f.JordanChainBasis ι) : IsNilpotent f := b
   simp only [c.pow_apply_basis, LinearMap.zero_apply, dite_eq_right_iff]
   omega
 
-/-- The range of `f ^ k` is spanned by the vectors of a Jordan-chain basis at depth at least `k`
-in their chains. -/
+/-- The range of $`f^k` is spanned by the vectors of a Jordan-chain basis at depth at least
+{lean}`k` in their chains. -/
 theorem range_pow (c : f.JordanChainBasis ι) (k : ℕ) :
     LinearMap.range (f ^ k) = span K (Set.range fun p : Σ i, Fin (c.len i - k) =>
       c.basis ⟨p.1, ⟨p.2 + k, by omega⟩⟩) := by
@@ -155,14 +168,14 @@ theorem range_pow (c : f.JordanChainBasis ι) (k : ℕ) :
     exact ⟨c.basis ⟨i, ⟨j, by omega⟩⟩, by simp [← _root_.mul_apply_eq_comp, ← pow_add, add_comm]⟩
 
 /-- The linear equivalence between the spaces of two Jordan-chain bases whose lengths agree under
-the reindexing `σ`, matching chain vectors at equal depths in corresponding chains. It conjugates
-one endomorphism to the other, see `apply_equiv`. -/
+the reindexing {lean}`σ`, matching chain vectors at equal depths in corresponding chains. It
+conjugates one endomorphism to the other, see {forward}`apply_equiv`. -/
 noncomputable def equiv (c : f.JordanChainBasis ι) (d : g.JordanChainBasis κ) (σ : ι ≃ κ)
     (hσ : ∀ i, d.len (σ i) = c.len i) : V ≃ₗ[K] W :=
   c.basis.equiv d.basis (.sigmaCongr σ fun i => finCongr (hσ i).symm)
 
-/-- The conjugator of two Jordan-chain bases with matching lengths sends `f ^ j` of a chain head
-to `g ^ j` of the corresponding head; past the end of the chains both sides vanish. -/
+/-- The conjugator of two Jordan-chain bases with matching lengths sends $`f^j` of a chain head
+to $`g^j` of the corresponding head; past the end of the chains both sides vanish. -/
 @[simp]
 theorem equiv_pow_apply_head (c : f.JordanChainBasis ι) (d : g.JordanChainBasis κ) (σ : ι ≃ κ)
     (hσ : ∀ i, d.len (σ i) = c.len i) (i : ι) (j : ℕ) :
@@ -196,12 +209,12 @@ theorem apply_equiv (c : f.JordanChainBasis ι) (d : g.JordanChainBasis κ) (σ 
       equiv_pow_apply_head]
   exact LinearMap.congr_fun h x
 
-/-- The dimension of `V` is the sum of the lengths of the chains. -/
+/-- The dimension of {lean}`V` is the sum of the lengths of the chains. -/
 theorem finrank_eq_sum_len [StrongRankCondition K] [Fintype ι] (c : f.JordanChainBasis ι) :
     finrank K V = ∑ i, c.len i := by
   simp [finrank_eq_card_basis c.basis]
 
-/-- The rank of `f ^ k` is `∑ i, (len i - k)`. -/
+/-- The rank of $`f^k` is $`\sum_i (\operatorname{len}(i) - k)`. -/
 theorem finrank_range_pow [StrongRankCondition K] [Fintype ι] (c : f.JordanChainBasis ι)
     (k : ℕ) : finrank K (LinearMap.range (f ^ k)) = ∑ i, (c.len i - k) := by
   have hinj : Function.Injective fun p : Σ i, Fin (c.len i - k) =>
@@ -242,7 +255,7 @@ namespace JordanChainBasis
 
 variable {f : End K V} {g : End K W} {ι κ : Type*}
 
-/-- The dimension of the kernel of `f ^ k` is `∑ i, min k (len i)`. -/
+/-- The dimension of the kernel of $`f^k` is $`\sum_i \min(k, \operatorname{len}(i))`. -/
 theorem finrank_ker_pow [Fintype ι] (c : f.JordanChainBasis ι) (k : ℕ) :
     finrank K (LinearMap.ker (f ^ k)) = ∑ i, min k (c.len i) := by
   have : FiniteDimensional K V := .of_basis c.basis
@@ -253,16 +266,16 @@ theorem finrank_ker_pow [Fintype ι] (c : f.JordanChainBasis ι) (k : ℕ) :
     exact Finset.sum_congr rfl fun i _ => by omega
   omega
 
-/-- Passing from `f ^ k` to `f ^ (k + 1)`, the kernel grows by one dimension for each chain of
-length greater than `k`. -/
+/-- Passing from $`f^k` to $`f^{k + 1}`, the kernel grows by one dimension for each chain of
+length greater than {lean}`k`. -/
 theorem finrank_ker_pow_succ [Fintype ι] (c : f.JordanChainBasis ι) (k : ℕ) :
     finrank K (LinearMap.ker (f ^ (k + 1))) =
       finrank K (LinearMap.ker (f ^ k)) + #{i | k < c.len i} := by
   rw [c.finrank_ker_pow, c.finrank_ker_pow, Finset.card_filter, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ => by split_ifs <;> omega
 
-/-- The number of Jordan chains of length `k + 1` is determined by the dimensions of the kernels
-of `f ^ k`, `f ^ (k + 1)` and `f ^ (k + 2)`. -/
+/-- The number of Jordan chains of length $`k + 1` is determined by the dimensions of the kernels
+of $`f^k`, $`f^{k + 1}` and $`f^{k + 2}`. -/
 theorem card_len_eq_add_one [Fintype ι] (c : f.JordanChainBasis ι) (k : ℕ) :
     #{i | c.len i = k + 1} =
       (finrank K (LinearMap.ker (f ^ (k + 1))) - finrank K (LinearMap.ker (f ^ k))) -
@@ -274,8 +287,8 @@ theorem card_len_eq_add_one [Fintype ι] (c : f.JordanChainBasis ι) (k : ℕ) :
   omega
 
 /-- The lengths of two Jordan-chain bases agree up to reindexing as soon as the kernels of the
-powers of the two endomorphisms have the same dimensions. For `g = f` this is the uniqueness of
-the Jordan block sizes of `f`. -/
+powers of the two endomorphisms have the same dimensions. For $`g = f` this is the uniqueness of
+the Jordan block sizes of {lean}`f`. -/
 theorem exists_equiv_len_eq [Finite ι] [Finite κ] (c : f.JordanChainBasis ι)
     (d : g.JordanChainBasis κ)
     (h : ∀ k, finrank K (LinearMap.ker (f ^ k)) = finrank K (LinearMap.ker (g ^ k))) :
@@ -299,9 +312,9 @@ section Field
 variable [Field K] [AddCommGroup V] [AddCommGroup W] [Module K V] [Module K W] {f : End K V}
   {g : End K W}
 
-/-- If `f ^ m` kills `v` and the linear form `φ` does not vanish at `f ^ (m - 1) v`, then the
-vectors `j ↦ φ (f ^ j (f ^ i v))` of `Fin m → K`, for `i < m`, are linearly independent: they form
-an anti-triangular system with nonzero antidiagonal. -/
+/-- If $`f^m` kills {lean}`v` and the linear form {lean}`φ` does not vanish at $`f^{m - 1} v`, then
+the vectors $`j \mapsto \varphi(f^j(f^i(v)))` of {lean}`Fin m → K`, for $`i < m`, are linearly
+independent: they form an anti-triangular system with nonzero antidiagonal. -/
 private theorem linearIndependent_dual_pow_apply {m : ℕ} {v : V} (φ : Dual K V)
     (hv : (f ^ m) v = 0) (hφ : φ ((f ^ (m - 1)) v) ≠ 0) :
     LinearIndependent K fun i : Fin m => fun j : Fin m => φ ((f ^ (j : ℕ)) ((f ^ (i : ℕ)) v)) := by
@@ -324,8 +337,8 @@ private theorem linearIndependent_dual_pow_apply {m : ℕ} {v : V} (φ : Dual K 
         mul_zero]
     · simp
 
-/-- Jordan chains for `f`, indexed by `ι`, whose vectors are linearly independent and span the
-subspace `Z`. For `Z = ⊤` these are the data of a `JordanChainBasis`. -/
+/-- Jordan chains for {lean}`f`, indexed by {lean}`ι`, whose vectors are linearly independent and
+span the subspace {lean}`Z`. For $`Z = \top` these are the data of a {name}`JordanChainBasis`. -/
 private structure JordanChains (f : End K V) (Z : Submodule K V) (ι : Type*) where
   /-- The length of each chain. -/
   len : ι → ℕ
@@ -337,8 +350,8 @@ private structure JordanChains (f : End K V) (Z : Submodule K V) (ι : Type*) wh
     LinearIndependent K fun p : Σ i, Fin (len i) => (f ^ (p.2 : ℕ)) (head p.1)
   span_eq : span K (Set.range fun p : Σ i, Fin (len i) => (f ^ (p.2 : ℕ)) (head p.1)) = Z
 
-/-- Adding one more chain, of length `m` with head `v`, to Jordan chains spanning a subspace `Z`
-disjoint from the span of the new chain. -/
+/-- Adding one more chain, of length {lean}`m` with head {lean}`v`, to Jordan chains spanning a
+subspace {lean}`Z` disjoint from the span of the new chain. -/
 private theorem exists_jordanChains_sup {m : ℕ} {v : V} (hm : 0 < m) (hv : (f ^ m) v = 0)
     (hu : LinearIndependent K fun i : Fin m => (f ^ (i : ℕ)) v) {Z : Submodule K V} {ι : Type}
     [Finite ι] (c : JordanChains f Z ι)
@@ -371,11 +384,12 @@ private theorem exists_jordanChains_sup {m : ℕ} {v : V} (hm : 0 < m) (hv : (f 
     -- `F₂` is the family of the given chains, with `len₁ (.inr i)` unfolding to `len i`.
     rfl
 
-/-- The invariant complement of Halmos §57: if `f ^ m` kills the `f`-invariant subspace `Z`,
-`v ∈ Z`, and the linear form `φ` does not vanish at `f ^ (m - 1) v`, then the chain of `v` is
-linearly independent, and `Z` has an `f`-invariant subspace `Z'` of dimension `finrank K Z - m`
-that meets the span of the chain trivially and together with it spans `Z`. The subspace `Z'` is
-the common kernel in `Z` of the forms `φ ∘ f ^ j`, `j < m`. -/
+/-- The invariant complement of Halmos §57: if $`f^m` kills the {lean}`f`-invariant subspace
+{lean}`Z`, $`v \in Z`, and the linear form {lean}`φ` does not vanish at $`f^{m - 1} v`, then the
+chain of {lean}`v` is linearly independent, and {lean}`Z` has an {lean}`f`-invariant subspace $`Z'`
+of dimension {lean}`finrank K Z - m` that meets the span of the chain trivially and together with it
+spans {lean}`Z`. The subspace $`Z'` is the common kernel in {lean}`Z` of the forms
+$`\varphi \circ f^j`, $`j < m`. -/
 private theorem invariant_complement [FiniteDimensional K V] {m : ℕ} {Z : Submodule K V}
     (hZ : ∀ x ∈ Z, f x ∈ Z) (hfm : ∀ x ∈ Z, (f ^ m) x = 0) {v : V} (hvZ : v ∈ Z) (φ : Dual K V)
     (hφ : φ ((f ^ (m - 1)) v) ≠ 0) :
@@ -418,9 +432,9 @@ private theorem invariant_complement [FiniteDimensional K V] {m : ℕ} {Z : Subm
   · exact congrFun hx.2 ⟨j + 1, hj⟩
   · rw [show (j : ℕ) + 1 = m by omega, hfm x hx.1, map_zero]
 
-/-- Every `f`-invariant subspace `Z` on which `f` is nilpotent is spanned by Jordan chains whose
-vectors are linearly independent. The proof splits off a chain of maximal length together with an
-invariant complement, and recurses on the dimension of `Z`. -/
+/-- Every {lean}`f`-invariant subspace {lean}`Z` on which {lean}`f` is nilpotent is spanned by
+Jordan chains whose vectors are linearly independent. The proof splits off a chain of maximal length
+together with an invariant complement, and recurses on the dimension of {lean}`Z`. -/
 private theorem exists_jordanChains [FiniteDimensional K V] (hf : IsNilpotent f)
     (Z : Submodule K V) (hZ : ∀ x ∈ Z, f x ∈ Z) :
     ∃ (ι : Type) (_ : Finite ι), Nonempty (JordanChains f Z ι) := by
@@ -488,8 +502,8 @@ section Semiring
 
 variable [Semiring K] [AddCommMonoid V] [Module K V] {f : End K V} {ι : Type*}
 
-/-- The coordinate of depth `b` in a Jordan-chain basis vanishes on the range of `f ^ k` when
-`b < k`. -/
+/-- The coordinate of depth $`b` in a Jordan-chain basis vanishes on the range of $`f^k` when
+$`b < k`. -/
 @[simp]
 theorem basis_coord_comp_pow_eq_zero (c : f.JordanChainBasis ι) {p : Σ i, Fin (c.len i)}
     {k : ℕ} (hk : (p.2 : ℕ) < k) : c.basis.coord p ∘ₗ f ^ k = 0 := by
@@ -503,8 +517,9 @@ theorem basis_coord_comp_pow_eq_zero (c : f.JordanChainBasis ι) {p : Σ i, Fin 
     omega
   · simp
 
-/-- A power `f ^ k` moves the coordinates in a Jordan-chain basis `k` steps down each chain: the
-coordinate of `f ^ k x` at depth `j + k` of chain `i` is the coordinate of `x` at depth `j`. -/
+/-- A power $`f^k` moves the coordinates in a Jordan-chain basis {lean}`k` steps down each chain:
+the coordinate of $`f^k x` at depth $`j + k` of chain {lean}`i` is the coordinate of {lean}`x` at
+depth {lean}`j`. -/
 theorem basis_repr_pow_apply (c : f.JordanChainBasis ι) (k : ℕ) (x : V) (i : ι) (j : ℕ)
     (h : j + k < c.len i) :
     c.basis.repr ((f ^ k) x) ⟨i, ⟨j + k, h⟩⟩ = c.basis.repr x ⟨i, ⟨j, by omega⟩⟩ := by
@@ -521,8 +536,8 @@ theorem basis_repr_pow_apply (c : f.JordanChainBasis ι) (k : ℕ) (x : V) (i : 
     · split_ifs <;> simp [-basis_apply, hi]
   exact LinearMap.congr_fun key x
 
-/-- The last vector `f ^ (len j - 1) (head j)` of chain `j` lies in the range of `f ^ k` exactly
-when `k < len j`. -/
+/-- The last vector $`f^{\operatorname{len}(j) - 1}(\operatorname{head}(j))` of chain {lean}`j` lies
+in the range of $`f^k` exactly when $`k < \operatorname{len}(j)`. -/
 theorem pow_apply_head_mem_range_pow_iff [Nontrivial K] (c : f.JordanChainBasis ι) (j : ι)
     (k : ℕ) : (f ^ (c.len j - 1)) (c.head j) ∈ LinearMap.range (f ^ k) ↔ k < c.len j := by
   refine ⟨fun ⟨y, hy⟩ => ?_, fun hk => ⟨(f ^ (c.len j - 1 - k)) (c.head j), ?_⟩⟩
@@ -544,36 +559,38 @@ section CommSemiring
 
 variable [CommSemiring K] [AddCommMonoid V] [Module K V] {f : End K V} {ι : Type*}
 
-/-- The rank-one endomorphism sending the last vector `f ^ (len i - 1) (head i)` of chain `i` to
-the last vector of chain `j`, and every other vector of the Jordan-chain basis to `0`. -/
+/-- The rank-one endomorphism sending the last vector
+$`f^{\operatorname{len}(i) - 1}(\operatorname{head}(i))` of chain {lean}`i` to the last vector of
+chain {lean}`j`, and every other vector of the Jordan-chain basis to $`0`. -/
 noncomputable def joinEnds (c : f.JordanChainBasis ι) (i j : ι) : End K V :=
   (c.basis.coord ⟨i, ⟨c.len i - 1, by have := c.len_pos i; omega⟩⟩).smulRight
     ((f ^ (c.len j - 1)) (c.head j))
 
-/-- The endomorphism `joinEnds i j` multiplies the last vector of chain `j` by the coordinate of
-the last vector of chain `i`. -/
+/-- The endomorphism {lean}`c.joinEnds i j` multiplies the last vector of chain {lean}`j` by the
+coordinate of the last vector of chain {lean}`i`. -/
 theorem joinEnds_apply (c : f.JordanChainBasis ι) (i j : ι) (x : V) :
     c.joinEnds i j x =
       c.basis.repr x ⟨i, ⟨c.len i - 1, by have := c.len_pos i; omega⟩⟩ •
         (f ^ (c.len j - 1)) (c.head j) := by
   simp only [joinEnds, LinearMap.smulRight_apply, Basis.coord_apply]
 
-/-- The endomorphism `joinEnds i j` sends the last vector of chain `i` to the last vector of
-chain `j`. -/
+/-- The endomorphism {lean}`c.joinEnds i j` sends the last vector of chain {lean}`i` to the last
+vector of chain {lean}`j`. -/
 @[simp]
 theorem joinEnds_pow_apply_head (c : f.JordanChainBasis ι) (i j : ι) :
     c.joinEnds i j ((f ^ (c.len i - 1)) (c.head i)) = (f ^ (c.len j - 1)) (c.head j) := by
   rw [joinEnds_apply, ← basis_apply c ⟨i, ⟨c.len i - 1, by have := c.len_pos i; omega⟩⟩,
     Basis.repr_self, Finsupp.single_eq_same, one_smul]
 
-/-- The image of `joinEnds i j` is killed by `f`, being spanned by the end of a chain. -/
+/-- The image of {lean}`c.joinEnds i j` is killed by {lean}`f`, being spanned by the end of a chain.
+-/
 @[simp]
 theorem mul_joinEnds (c : f.JordanChainBasis ι) (i j : ι) : f * c.joinEnds i j = 0 := by
   ext x
   rw [_root_.mul_apply_eq_comp, joinEnds_apply, map_smul, ← _root_.mul_apply_eq_comp, ← pow_succ',
     Nat.sub_add_cancel (c.len_pos j), c.pow_len_apply_head, smul_zero, LinearMap.zero_apply]
 
-/-- For distinct chains `i ≠ j`, the endomorphism `joinEnds i j` squares to zero. -/
+/-- For distinct chains $`i \ne j`, the endomorphism {lean}`c.joinEnds i j` squares to zero. -/
 @[simp]
 theorem joinEnds_mul_joinEnds (c : f.JordanChainBasis ι) {i j : ι} (hij : i ≠ j) :
     c.joinEnds i j * c.joinEnds i j = 0 := by
@@ -584,7 +601,8 @@ theorem joinEnds_mul_joinEnds (c : f.JordanChainBasis ι) {i j : ι} (hij : i �
   intro h
   exact hij (congrArg Sigma.fst h)
 
-/-- The endomorphism `joinEnds i j` vanishes on the range of `f ^ k` once `len i ≤ k`. -/
+/-- The endomorphism {lean}`c.joinEnds i j` vanishes on the range of $`f^k` once
+$`\operatorname{len}(i) \le k`. -/
 @[simp]
 theorem joinEnds_mul_pow_of_le (c : f.JordanChainBasis ι) (i j : ι) {k : ℕ} (hk : c.len i ≤ k) :
     c.joinEnds i j * f ^ k = 0 := by
@@ -595,9 +613,9 @@ theorem joinEnds_mul_pow_of_le (c : f.JordanChainBasis ι) (i j : ι) {k : ℕ} 
   rw [LinearMap.comp_apply, Basis.coord_apply, LinearMap.zero_apply] at h
   rw [_root_.mul_apply_eq_comp, joinEnds_apply, h, zero_smul, LinearMap.zero_apply]
 
-/-- For distinct chains `i ≠ j`, the powers of `f + t • joinEnds i j` are
-`f ^ (k + 1) + t • joinEnds i j * f ^ k`, since `f * joinEnds i j` and `joinEnds i j ^ 2`
-vanish. -/
+/-- For distinct chains $`i \ne j`, the powers of $`f + t \cdot \operatorname{joinEnds}(i, j)` are
+$`f^{k + 1} + t \cdot \operatorname{joinEnds}(i, j) \cdot f^k`, since
+$`f \cdot \operatorname{joinEnds}(i, j)` and {lean}`c.joinEnds i j ^ 2` vanish. -/
 theorem add_smul_joinEnds_pow_succ (c : f.JordanChainBasis ι) {i j : ι} (hij : i ≠ j) (t : K)
     (k : ℕ) :
     (f + t • c.joinEnds i j) ^ (k + 1) = f ^ (k + 1) + t • (c.joinEnds i j * f ^ k) := by
@@ -608,8 +626,8 @@ theorem add_smul_joinEnds_pow_succ (c : f.JordanChainBasis ι) {i j : ι} (hij :
     simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, ← mul_assoc, c.mul_joinEnds,
       c.joinEnds_mul_joinEnds hij, zero_mul, smul_zero, add_zero]
 
-/-- For distinct chains `i ≠ j` of a finite Jordan-chain basis, `f + t • joinEnds i j` is
-nilpotent. -/
+/-- For distinct chains $`i \ne j` of a finite Jordan-chain basis,
+$`f + t \cdot \operatorname{joinEnds}(i, j)` is nilpotent. -/
 theorem isNilpotent_add_smul_joinEnds [Finite ι] (c : f.JordanChainBasis ι) {i j : ι}
     (hij : i ≠ j) (t : K) : IsNilpotent (f + t • c.joinEnds i j) := by
   obtain ⟨N, hN⟩ := c.isNilpotent
@@ -622,8 +640,9 @@ section Field
 
 variable [Field K] [AddCommGroup V] [Module K V] {f : End K V} {ι : Type*}
 
-/-- For `t ≠ 0` and `0 < k ≤ len i`, the range of `(f + t • joinEnds i j) ^ k` is spanned by the
-range of `f ^ k` together with the last vector of chain `j`. -/
+/-- For $`t \ne 0` and $`0 < k \le \operatorname{len}(i)`, the range of
+{lean}`(f + t • c.joinEnds i j) ^ k` is spanned by the range of $`f^k` together with the last vector
+of chain {lean}`j`. -/
 theorem range_add_smul_joinEnds_pow (c : f.JordanChainBasis ι) {i j : ι} (hij : i ≠ j) {t : K}
     (ht : t ≠ 0) {k : ℕ} (hk₀ : 0 < k) (hk : k ≤ c.len i) :
     LinearMap.range ((f + t • c.joinEnds i j) ^ k) =
@@ -656,9 +675,9 @@ theorem range_add_smul_joinEnds_pow (c : f.JordanChainBasis ι) {i j : ι} (hij 
     rw [← h]
     exact sub_mem ⟨x, rfl⟩ (hspan (hE x))
 
-/-- **Ranks along an elementary degeneration.** For distinct chains `i ≠ j` and `t ≠ 0`, the rank
-of `(f + t • joinEnds i j) ^ k` exceeds the rank of `f ^ k` by one when `len j ≤ k ≤ len i`, and
-equals it otherwise. -/
+/-- *Ranks along an elementary degeneration.* For distinct chains $`i \ne j` and $`t \ne 0`, the
+rank of {lean}`(f + t • c.joinEnds i j) ^ k` exceeds the rank of $`f^k` by one when
+$`\operatorname{len}(j) \le k \le \operatorname{len}(i)`, and equals it otherwise. -/
 theorem finrank_range_add_smul_joinEnds_pow [Finite ι] (c : f.JordanChainBasis ι) {i j : ι}
     (hij : i ≠ j) {t : K} (ht : t ≠ 0) (k : ℕ) :
     finrank K (LinearMap.range ((f + t • c.joinEnds i j) ^ k)) =
@@ -684,9 +703,9 @@ theorem finrank_range_add_smul_joinEnds_pow [Finite ι] (c : f.JordanChainBasis 
       add_zero, left_eq_add, ite_eq_right_iff]
     omega
 
-/-- **The elementary degeneration has a single orbit away from `t = 0`.** For distinct chains
-`i ≠ j` and `s, t ≠ 0`, the endomorphisms `f + s • joinEnds i j` and `f + t • joinEnds i j` are
-conjugate. -/
+/-- *The elementary degeneration has a single orbit away from $`t = 0`.* For distinct chains
+$`i \ne j` and $`s, t \ne 0`, the endomorphisms $`f + s \cdot \operatorname{joinEnds}(i, j)` and
+$`f + t \cdot \operatorname{joinEnds}(i, j)` are conjugate. -/
 theorem exists_linearEquiv_conj_add_smul_joinEnds [Finite ι] (c : f.JordanChainBasis ι)
     {i j : ι} (hij : i ≠ j) {s t : K} (hs : s ≠ 0) (ht : t ≠ 0) :
     ∃ e : V ≃ₗ[K] V, e.conj (f + s • c.joinEnds i j) = f + t • c.joinEnds i j := by

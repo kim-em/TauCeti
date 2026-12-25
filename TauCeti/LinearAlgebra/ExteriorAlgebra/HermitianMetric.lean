@@ -13,57 +13,69 @@ public import TauCeti.Algebra.DirectSum.Component
 public import TauCeti.LinearAlgebra.ExteriorPower.SesquilinearForm
 public import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sesquilinear Gram forms and the Hermitian metric of an exterior algebra
 
-Let `M` be a module over a commutative ring `R`, `σ : R →+* R` a ring endomorphism, and
-`B : M →ₛₗ[σ] M →ₗ[R] R` a `σ`-sesquilinear form on `M`. Assembling the exterior-power Gram forms
-`B.sesqExteriorPower n` orthogonally across the grading `⋀ M = ⨁ₙ ⋀ⁿ M` gives a basis-free
-`σ`-sesquilinear Gram form `B.sesqExteriorAlgebra` on the whole exterior algebra
-`ExteriorAlgebra R M`:
+Let $`M` be a module over a commutative ring $`R`, $`\sigma : R \to R` a ring endomorphism, and $`B`
+a $`\sigma`-sesquilinear form on $`M`. Assembling the exterior-power Gram forms
+{name}`LinearMap.sesqExteriorPower` of $`B` in degree $`n` orthogonally across the grading
+$`\bigwedge M = \bigoplus_n \bigwedge^n M` gives a basis-free $`\sigma`-sesquilinear Gram form
+{forward}`LinearMap.sesqExteriorAlgebra` of $`B` on the whole exterior algebra
+{name}`ExteriorAlgebra` of $`M` over $`R`:
 
-* on homogeneous elements of distinct degrees `p ≠ q`, `B.sesqExteriorAlgebra` vanishes;
-* on pure wedges of degree `n` (including degree zero, where it sends `1, 1` to the empty
-  determinant `1`), `B.sesqExteriorAlgebra` evaluates to the Gram determinant
-  `det (B (v i) (w j))`;
-* exterior multiplication by `x` is adjoint to contraction by `B x`,
-  `B.sesqExteriorAlgebra (x ∧ s) t = B.sesqExteriorAlgebra s (B x ⌋ t)`, without any basis or
-  finiteness assumption.
+* on homogeneous elements of distinct degrees $`p \ne q`, {forward}`LinearMap.sesqExteriorAlgebra`
+  of $`B` vanishes;
+* on pure wedges of degree $`n` (including degree zero, where it sends $`1, 1` to the empty
+  determinant $`1`), {forward}`LinearMap.sesqExteriorAlgebra` of $`B` evaluates to the Gram
+  determinant $`\det(B(v(i), w(j)))`;
+* exterior multiplication by $`x` is adjoint to contraction by $`B(x)`,
+  $`\operatorname{sesqExteriorAlgebra}_B(x \wedge s, t) = \operatorname{sesqExteriorAlgebra}_B(s, B(x) \lrcorner t)`,
+  without any basis or finiteness assumption.
 
-When `M` has a finite ordered basis `b`, the coordinate form
-`Matrix.toLinearMapₛₗ₂ σ b.ExteriorAlgebra b.ExteriorAlgebra 1` making the increasing wedge basis
-orthonormal equals `(Matrix.toLinearMapₛₗ₂ σ b b 1).sesqExteriorAlgebra`, so it inherits degree
+When $`M` has a finite ordered basis $`b`, the coordinate form {name}`Matrix.toLinearMapₛₗ₂` of
+the identity matrix in the increasing wedge basis {name}`Module.Basis.ExteriorAlgebra` of $`b`,
+which makes that basis orthonormal, equals {forward}`LinearMap.sesqExteriorAlgebra` of the form
+{name}`Matrix.toLinearMapₛₗ₂` of the identity matrix in $`b`, so it inherits degree
 orthogonality, the Gram-determinant formula, left creation–annihilation adjointness,
-basis-independence, and degree-scaling adjointness directly for any ring endomorphism `σ` (while
-right creation–annihilation adjointness `sesqExteriorAlgebra_ι_mul_right` holds when `σ` is
-involutive, so that `Matrix.toLinearMapₛₗ₂ σ b b 1` is `σ`-Hermitian).
+basis-independence, and degree-scaling adjointness directly for any ring endomorphism $`\sigma`
+(while right creation–annihilation adjointness
+{forward (full := LinearMap.sesqExteriorAlgebra_ι_mul_right)}`sesqExteriorAlgebra_ι_mul_right` holds
+when $`\sigma` is involutive, so that the $`\sigma`-sesquilinear form {name}`Matrix.toLinearMapₛₗ₂`
+of the identity matrix in the basis $`b` is $`\sigma`-Hermitian).
 
 ## Main definitions
 
-* `LinearMap.sesqExteriorAlgebra`: the basis-free `σ`-sesquilinear Gram form on
-  `ExteriorAlgebra R M`.
+* {forward}`LinearMap.sesqExteriorAlgebra`: the basis-free $`\sigma`-sesquilinear Gram form on
+  {name}`ExteriorAlgebra` of $`M` over $`R`.
 
 ## Main results
 
-* `LinearMap.sesqExteriorAlgebra_coe_left`, `LinearMap.sesqExteriorAlgebra_coe_right`,
-  `LinearMap.sesqExteriorAlgebra_coe_coe`,
-  `LinearMap.sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne`, and
-  `LinearMap.eq_sesqExteriorAlgebra_iff`: projection formulas, restriction to `⋀[R]^n M`,
-  orthogonality of distinct exterior powers, and uniqueness characterization.
-* `LinearMap.sesqExteriorAlgebra_ιMulti_ιMulti`: the Gram-determinant formula on pure wedges in
-  every degree.
-* `LinearMap.sesqExteriorAlgebra_ι_mul_left` and `LinearMap.sesqExteriorAlgebra_ι_mul_right`:
-  basis-free creation–annihilation adjointness.
-* `LinearMap.IsSymm.sesqExteriorAlgebra`: `σ`-Hermitian symmetry when `σ` is involutive.
-* `Module.Basis.toLinearMapₛₗ₂_exteriorAlgebra_one`: the wedge-basis form equals
-  `(Matrix.toLinearMapₛₗ₂ σ b b 1).sesqExteriorAlgebra`.
+* {forward}`LinearMap.sesqExteriorAlgebra_coe_left`,
+  {forward}`LinearMap.sesqExteriorAlgebra_coe_right`,
+  {forward}`LinearMap.sesqExteriorAlgebra_coe_coe`,
+  {forward}`LinearMap.sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne`, and
+  {forward}`LinearMap.eq_sesqExteriorAlgebra_iff`: projection formulas, restriction to
+  $`\bigwedge^n_R M`, orthogonality of distinct exterior powers, and uniqueness characterization.
+* {forward}`LinearMap.sesqExteriorAlgebra_ιMulti_ιMulti`: the Gram-determinant formula on pure
+  wedges in every degree.
+* {forward}`LinearMap.sesqExteriorAlgebra_ι_mul_left` and
+  {forward}`LinearMap.sesqExteriorAlgebra_ι_mul_right`: basis-free creation–annihilation
+  adjointness.
+* {forward}`LinearMap.IsSymm.sesqExteriorAlgebra`: $`\sigma`-Hermitian symmetry when $`\sigma` is
+  involutive.
+* {forward}`Module.Basis.toLinearMapₛₗ₂_exteriorAlgebra_one`: the wedge-basis form equals
+  {forward}`LinearMap.sesqExteriorAlgebra` of the form {name}`Matrix.toLinearMapₛₗ₂` of the
+  identity matrix in $`b`.
 
 ## References
 
-* W. Greub, *Multilinear Algebra*, 2nd ed., Springer (1978), Chapter 5.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* W. Greub, _Multilinear Algebra_, 2nd ed., Springer (1978), Chapter 5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2.4.
 -/
 
@@ -77,9 +89,9 @@ namespace LinearMap
 variable {R M M' : Type*} [CommRing R] {σ : R →+* R}
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
 
-/-- The basis-free `σ`-sesquilinear Gram form on `ExteriorAlgebra R M` induced by
-`B : M →ₛₗ[σ] M →ₗ[R] R`: the orthogonal direct sum of `B.sesqExteriorPower n` across the
-homogeneous exterior powers `⋀[R]^n M`. -/
+/-- The basis-free {lean}`σ`-sesquilinear Gram form on {lean}`ExteriorAlgebra R M` induced by
+{lean}`B : M →ₛₗ[σ] M →ₗ[R] R`: the orthogonal direct sum of {name}`LinearMap.sesqExteriorPower` of
+$`B` in degree $`n` across the homogeneous exterior powers $`\bigwedge^n_R M`. -/
 noncomputable def sesqExteriorAlgebra (B : M →ₛₗ[σ] M →ₗ[R] R) :
     _root_.ExteriorAlgebra R M →ₛₗ[σ] _root_.ExteriorAlgebra R M →ₗ[R] R :=
   let Φ : (⨁ n, ⋀[R]^n M) →ₗ[R] (_root_.ExteriorAlgebra R M →ₛₗ[σ] R) :=
@@ -87,16 +99,16 @@ noncomputable def sesqExteriorAlgebra (B : M →ₛₗ[σ] M →ₗ[R] R) :
       (B.sesqExteriorPower n).flip.compl₂ (TauCeti.homogeneousProj (fun k ↦ ⋀[R]^k M) n)
   (Φ.comp (DirectSum.decomposeLinearEquiv (fun n ↦ ⋀[R]^n M)).toLinearMap).flip
 
-/-- Pairing an arbitrary element with a homogeneous element of degree `n` projects the first
-argument onto `⋀[R]^n M` and evaluates `B.sesqExteriorPower n`. -/
+/-- Pairing an arbitrary element with a homogeneous element of degree {lean}`n` projects the first
+argument onto {lean}`⋀[R]^n M` and evaluates {lean}`B.sesqExteriorPower n`. -/
 theorem sesqExteriorAlgebra_coe_right (B : M →ₛₗ[σ] M →ₗ[R] R) {n : ℕ}
     (x : _root_.ExteriorAlgebra R M) (y : ⋀[R]^n M) :
     B.sesqExteriorAlgebra x (y : _root_.ExteriorAlgebra R M) =
       B.sesqExteriorPower n (TauCeti.homogeneousProj (fun k ↦ ⋀[R]^k M) n x) y := by
   simp [sesqExteriorAlgebra]
 
-/-- Pairing a homogeneous element of degree `n` with an arbitrary element projects the second
-argument onto `⋀[R]^n M` and evaluates `B.sesqExteriorPower n`. -/
+/-- Pairing a homogeneous element of degree {lean}`n` with an arbitrary element projects the second
+argument onto {lean}`⋀[R]^n M` and evaluates {lean}`B.sesqExteriorPower n`. -/
 theorem sesqExteriorAlgebra_coe_left (B : M →ₛₗ[σ] M →ₗ[R] R) {n : ℕ}
     (x : ⋀[R]^n M) (y : _root_.ExteriorAlgebra R M) :
     B.sesqExteriorAlgebra (x : _root_.ExteriorAlgebra R M) y =
@@ -114,8 +126,8 @@ theorem sesqExteriorAlgebra_coe_left (B : M →ₛₗ[σ] M →ₗ[R] R) {n : �
         TauCeti.homogeneousProj_apply_of_mem_ne (fun k ↦ ⋀[R]^k M) y.property hnm.symm,
         map_zero, LinearMap.zero_apply, map_zero]
 
-/-- On homogeneous elements of the same degree `n`, `B.sesqExteriorAlgebra` agrees with
-`B.sesqExteriorPower n`. -/
+/-- On homogeneous elements of the same degree {lean}`n`, {lean}`B.sesqExteriorAlgebra` agrees with
+{lean}`B.sesqExteriorPower n`. -/
 @[simp]
 theorem sesqExteriorAlgebra_coe_coe (B : M →ₛₗ[σ] M →ₗ[R] R) {n : ℕ} (x y : ⋀[R]^n M) :
     B.sesqExteriorAlgebra (x : _root_.ExteriorAlgebra R M) (y : _root_.ExteriorAlgebra R M) =
@@ -123,7 +135,7 @@ theorem sesqExteriorAlgebra_coe_coe (B : M →ₛₗ[σ] M →ₗ[R] R) {n : ℕ
   rw [sesqExteriorAlgebra_coe_right,
     TauCeti.homogeneousProj_apply_of_mem (fun k ↦ ⋀[R]^k M) x.property]
 
-/-- **Distinct exterior powers are orthogonal** for `B.sesqExteriorAlgebra`. -/
+/-- *Distinct exterior powers are orthogonal* for {lean}`B.sesqExteriorAlgebra`. -/
 theorem sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne (B : M →ₛₗ[σ] M →ₗ[R] R)
     {p q : ℕ} (hpq : p ≠ q) {s t : _root_.ExteriorAlgebra R M}
     (hs : s ∈ ⋀[R]^p M) (ht : t ∈ ⋀[R]^q M) :
@@ -132,9 +144,10 @@ theorem sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne (B : M →ₛₗ[
     TauCeti.homogeneousProj_apply_of_mem_ne (fun k ↦ ⋀[R]^k M) hs hpq, map_zero,
     LinearMap.zero_apply]
 
-/-- A `σ`-sesquilinear form on `ExteriorAlgebra R M` equals `B.sesqExteriorAlgebra` if and only if
-it restricts to `B.sesqExteriorPower n` on each homogeneous exterior power `⋀[R]^n M` and makes
-distinct exterior powers orthogonal. -/
+/-- A {lean}`σ`-sesquilinear form on {lean}`ExteriorAlgebra R M` equals
+{lean}`B.sesqExteriorAlgebra` if and only if it restricts to {name}`LinearMap.sesqExteriorPower` of
+$`B` in degree $`n` on each homogeneous exterior power $`\bigwedge^n_R M` and makes distinct
+exterior powers orthogonal. -/
 theorem eq_sesqExteriorAlgebra_iff {B : M →ₛₗ[σ] M →ₗ[R] R}
     {F : _root_.ExteriorAlgebra R M →ₛₗ[σ] _root_.ExteriorAlgebra R M →ₗ[R] R} :
     F = B.sesqExteriorAlgebra ↔
@@ -148,8 +161,8 @@ theorem eq_sesqExteriorAlgebra_iff {B : M →ₛₗ[σ] M →ₗ[R] R}
   · rw [hsame, sesqExteriorAlgebra_coe_coe]
   · rw [hne hpq, B.sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne hpq s.property t.property]
 
-/-- **Gram-determinant formula on the exterior algebra**: in every degree `n` (including `n = 0`),
-`B.sesqExteriorAlgebra` evaluates on pure wedges to `det (B (v i) (w j))`. -/
+/-- *Gram-determinant formula on the exterior algebra*: in every degree {lean}`n` (including
+$`n = 0`), {lean}`B.sesqExteriorAlgebra` evaluates on pure wedges to $`\det(B(v(i), w(j)))`. -/
 @[simp]
 theorem sesqExteriorAlgebra_ιMulti_ιMulti (B : M →ₛₗ[σ] M →ₗ[R] R) (n : ℕ) (v w : Fin n → M) :
     B.sesqExteriorAlgebra (_root_.ExteriorAlgebra.ιMulti R n v)
@@ -158,7 +171,8 @@ theorem sesqExteriorAlgebra_ιMulti_ιMulti (B : M →ₛₗ[σ] M →ₗ[R] R) 
   rw [← exteriorPower.ιMulti_apply_coe, ← exteriorPower.ιMulti_apply_coe,
     sesqExteriorAlgebra_coe_coe, sesqExteriorPower_ιMulti_ιMulti]
 
-/-- The vacuum `1` is a unit vector for `B.sesqExteriorAlgebra`: `B.sesqExteriorAlgebra 1 1 = 1`. -/
+/-- The vacuum $`1` is a unit vector for {lean}`B.sesqExteriorAlgebra`:
+{lean}`B.sesqExteriorAlgebra 1 1 = 1`. -/
 @[simp]
 theorem sesqExteriorAlgebra_one_one (B : M →ₛₗ[σ] M →ₗ[R] R) :
     B.sesqExteriorAlgebra 1 1 = 1 := by
@@ -166,7 +180,8 @@ theorem sesqExteriorAlgebra_one_one (B : M →ₛₗ[σ] M →ₗ[R] R) :
     simp [_root_.ExteriorAlgebra.ιMulti_zero_apply]
   rw [h1, sesqExteriorAlgebra_ιMulti_ιMulti, det_isEmpty]
 
-/-- On generators `ι R v` and `ι R w`, `B.sesqExteriorAlgebra` recovers `B v w`. -/
+/-- On generators $`\iota R v` and $`\iota R w`, {lean}`B.sesqExteriorAlgebra` recovers
+{lean}`B v w`. -/
 @[simp]
 theorem sesqExteriorAlgebra_ι_ι (B : M →ₛₗ[σ] M →ₗ[R] R) (v w : M) :
     B.sesqExteriorAlgebra (_root_.ExteriorAlgebra.ι R v) (_root_.ExteriorAlgebra.ι R w) =
@@ -176,8 +191,8 @@ theorem sesqExteriorAlgebra_ι_ι (B : M →ₛₗ[σ] M →ₗ[R] R) (v w : M) 
   rw [hι v, hι w, sesqExteriorAlgebra_ιMulti_ιMulti, det_unique]
   simp
 
-/-- **Naturality on the exterior algebra**: an `R`-linear map pulling `B'` back to `B` pulls
-`B'.sesqExteriorAlgebra` back to `B.sesqExteriorAlgebra`. -/
+/-- *Naturality on the exterior algebra*: an {lean}`R`-linear map pulling {lean}`B'` back to
+{lean}`B` pulls {lean}`B'.sesqExteriorAlgebra` back to {lean}`B.sesqExteriorAlgebra`. -/
 theorem sesqExteriorAlgebra_map_map {B : M →ₛₗ[σ] M →ₗ[R] R} {B' : M' →ₛₗ[σ] M' →ₗ[R] R}
     {f : M →ₗ[R] M'} (hf : ∀ u w, B' (f u) (f w) = B u w) (s t : _root_.ExteriorAlgebra R M) :
     B'.sesqExteriorAlgebra (_root_.ExteriorAlgebra.map f s) (_root_.ExteriorAlgebra.map f t) =
@@ -194,8 +209,8 @@ theorem sesqExteriorAlgebra_map_map {B : M →ₛₗ[σ] M →ₗ[R] R} {B' : M'
         (Subtype.prop _) (Subtype.prop _)
   exact LinearMap.congr_fun₂ h s t
 
-/-- **Hermitian symmetry on the exterior algebra**: if `σ` is involutive and `B` is `σ`-Hermitian,
-then `B.sesqExteriorAlgebra` is `σ`-Hermitian. -/
+/-- *Hermitian symmetry on the exterior algebra*: if {lean}`σ` is involutive and {lean}`B` is
+{lean}`σ`-Hermitian, then {lean}`B.sesqExteriorAlgebra` is {lean}`σ`-Hermitian. -/
 theorem IsSymm.sesqExteriorAlgebra {B : M →ₛₗ[σ] M →ₗ[R] R} (hσ : Function.Involutive σ)
     (hB : B.IsSymm) : B.sesqExteriorAlgebra.IsSymm := by
   let F : _root_.ExteriorAlgebra R M →ₛₗ[σ] _root_.ExteriorAlgebra R M →ₗ[R] R :=
@@ -236,9 +251,9 @@ private theorem sesqExteriorAlgebra_contractLeft_ιMulti_eq_zero (B : M →ₛ�
       (contractLeft_mem_exteriorPower f (_root_.ExteriorAlgebra.ιMulti_range R (p + 1) ⟨u, rfl⟩))
       (_root_.ExteriorAlgebra.ιMulti_range R q ⟨v, rfl⟩)
 
-/-- **Basis-free creation–annihilation adjointness**: exterior multiplication by `x` is adjoint to
-contraction by `B x` with respect to `B.sesqExteriorAlgebra`, with no basis or finiteness
-assumption on `M`. -/
+/-- *Basis-free creation–annihilation adjointness*: exterior multiplication by {lean}`x` is adjoint
+to contraction by {lean}`B x` with respect to {lean}`B.sesqExteriorAlgebra`, with no basis or
+finiteness assumption on {lean}`M`. -/
 theorem sesqExteriorAlgebra_ι_mul_left (B : M →ₛₗ[σ] M →ₗ[R] R) (x : M)
     (s t : _root_.ExteriorAlgebra R M) :
     B.sesqExteriorAlgebra (_root_.ExteriorAlgebra.ι R x * s) t =
@@ -264,8 +279,9 @@ theorem sesqExteriorAlgebra_ι_mul_left (B : M →ₛₗ[σ] M →ₗ[R] R) (x :
         sesqExteriorAlgebra_ιMulti_contractLeft_eq_zero B (B x) hpq u v]
   exact LinearMap.congr_fun₂ key s t
 
-/-- **Basis-free right creation–annihilation adjointness**: when `B` is `σ`-Hermitian,
-`B.sesqExteriorAlgebra s (x ∧ t) = B.sesqExteriorAlgebra (B x ⌋ s) t`. -/
+/-- *Basis-free right creation–annihilation adjointness*: when {lean}`B` is {lean}`σ`-Hermitian,
+{lean}`B.sesqExteriorAlgebra s (_root_.ExteriorAlgebra.ι R x * t) = B.sesqExteriorAlgebra (contractLeft (Q := (0 : QuadraticForm R M)) (B x) s) t`.
+-/
 theorem sesqExteriorAlgebra_ι_mul_right {B : M →ₛₗ[σ] M →ₗ[R] R} (hB : B.IsSymm) (x : M)
     (s t : _root_.ExteriorAlgebra R M) :
     B.sesqExteriorAlgebra s (_root_.ExteriorAlgebra.ι R x * t) =
@@ -293,8 +309,8 @@ theorem sesqExteriorAlgebra_ι_mul_right {B : M →ₛₗ[σ] M →ₗ[R] R} (hB
         sesqExteriorAlgebra_contractLeft_ιMulti_eq_zero B (B x) hpq u v]
   exact LinearMap.congr_fun₂ key s t
 
-/-- **Basis-free degree-scaling adjointness**: the degree scaling by `r : Rˣ` on the left is adjoint
-to the degree scaling by `Units.map σ.toMonoidHom r` on the right. -/
+/-- *Basis-free degree-scaling adjointness*: the degree scaling by $`r : R^x` on the left is adjoint
+to the degree scaling by {lean}`Units.map σ.toMonoidHom r` on the right. -/
 theorem sesqExteriorAlgebra_degreeScaling_left (B : M →ₛₗ[σ] M →ₗ[R] R) (r : Rˣ)
     (s t : _root_.ExteriorAlgebra R M) :
     B.sesqExteriorAlgebra (degreeScaling r s) t =
@@ -310,8 +326,8 @@ theorem sesqExteriorAlgebra_degreeScaling_left (B : M →ₛₗ[σ] M →ₗ[R] 
     · simp [B.sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne hpq x.property y.property]
   exact LinearMap.congr_fun₂ h s t
 
-/-- **Basis-free degree-scaling rescaling**: on `s ∈ ⋀[R]^p M`, `B.sesqExteriorAlgebra` rescales
-under `degreeScaling r` in both arguments by `(σ r * r) ^ p`. -/
+/-- *Basis-free degree-scaling rescaling*: on {lean}`s ∈ ⋀[R]^p M`, {lean}`B.sesqExteriorAlgebra`
+rescales under $`\operatorname{degreeScaling}(r)` in both arguments by {lean}`(σ r * r) ^ p`. -/
 theorem sesqExteriorAlgebra_degreeScaling_degreeScaling_of_mem_exteriorPower
     (B : M →ₛₗ[σ] M →ₗ[R] R) (r : Rˣ) {p : ℕ} {s : _root_.ExteriorAlgebra R M}
     (hs : s ∈ ⋀[R]^p M) (t : _root_.ExteriorAlgebra R M) :
@@ -336,9 +352,9 @@ namespace Module.Basis
 variable {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [Fintype I] [LinearOrder I] (b : _root_.Module.Basis I R M)
 
-/-- **The wedge-basis coordinate form is the exterior Gram form**: for any ring endomorphism `σ`,
-the `σ`-sesquilinear form making `b.ExteriorAlgebra` orthonormal equals
-`(toLinearMapₛₗ₂ σ b b 1).sesqExteriorAlgebra`. -/
+/-- *The wedge-basis coordinate form is the exterior Gram form*: for any ring endomorphism
+{lean}`σ`, the {lean}`σ`-sesquilinear form making {lean}`b.ExteriorAlgebra` orthonormal equals
+{lean}`(toLinearMapₛₗ₂ σ b b 1).sesqExteriorAlgebra`. -/
 theorem toLinearMapₛₗ₂_exteriorAlgebra_one (σ : R →+* R) :
     toLinearMapₛₗ₂ σ b.ExteriorAlgebra b.ExteriorAlgebra (1 : Matrix (Finset I) (Finset I) R) =
       (toLinearMapₛₗ₂ σ b b (1 : Matrix I I R)).sesqExteriorAlgebra := by
@@ -362,9 +378,10 @@ end Module.Basis
 
 namespace ExteriorAlgebra
 
-/-- **The Gram-determinant formula for the wedge-basis coordinate form**: on decomposable wedges of
-every degree `p`, `toLinearMapₛₗ₂ σ b.ExteriorAlgebra b.ExteriorAlgebra 1` evaluates to the Gram
-determinant of `toLinearMapₛₗ₂ σ b b 1`. -/
+/-- *The Gram-determinant formula for the wedge-basis coordinate form*: on decomposable wedges of
+every degree {lean}`p`,
+{lean}`toLinearMapₛₗ₂ σ b.ExteriorAlgebra b.ExteriorAlgebra (1 : Matrix (Finset I) (Finset I) R)`
+evaluates to the Gram determinant of {lean}`toLinearMapₛₗ₂ σ b b (1 : Matrix I I R)`. -/
 theorem toLinearMapₛₗ₂_ιMulti_ιMulti {R M I : Type*} [CommRing R] {σ : R →+* R}
     [AddCommGroup M] [Module R M] [Fintype I] [LinearOrder I]
     (b : _root_.Module.Basis I R M) (p : ℕ) (x y : Fin p → M) :

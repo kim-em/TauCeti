@@ -10,23 +10,27 @@ public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues seen by a pair of covectors
 
-Let `A` be an endomorphism of a vector space `V` over an ordered field `K`, and let `(φ, ψ)` be a
-pair of linear functionals on which `A` acts as multiplication by the "complex number" `p + qi`:
-`φ ∘ A = p φ - q ψ` and `ψ ∘ A = q φ + p ψ`. Any vector `v` that is not killed by both `φ` and `ψ`
-then constrains `p + qi`:
+Let $`A` be an endomorphism of a vector space $`V` over an ordered field $`K`, and let
+$`(\varphi, \psi)` be a pair of linear functionals on which $`A` acts as multiplication by the
+"complex number" $`p + qi`: $`\varphi \circ A = p \varphi - q \psi` and
+$`\psi \circ A = q \varphi + p \psi`. Any vector $`v` that is not killed by both $`\varphi` and
+$`\psi` then constrains $`p + qi`:
 
-* if `A² v = μ v` for a scalar `μ`, then `(p + qi)² = μ`, that is `pq = 0` and `p² - q² = μ`
-  (`Module.End.mul_eq_zero_and_sq_sub_sq_eq_of_apply_apply_eq_smul`);
-* if `A v = a v - b w` and `A w = b v + a w` with `b ≠ 0`, so that `v + iw` is an eigenvector for
-  `a + bi`, then `p + qi = a ± bi`, that is `p = a` and `q² = b²`
-  (`Module.End.eq_and_sq_eq_of_apply_eq_smul_sub_smul`).
+* if $`A^2 v = \mu v` for a scalar $`\mu`, then $`(p + qi)^2 = \mu`, that is $`pq = 0` and
+  $`p^2 - q^2 = \mu` ({forward}`Module.End.mul_eq_zero_and_sq_sub_sq_eq_of_apply_apply_eq_smul`);
+* if $`A v = a v - b w` and $`A w = b v + a w` with $`b \ne 0`, so that $`v + iw` is an eigenvector
+  for $`a + bi`, then $`p + qi = a \pm bi`, that is $`p = a` and $`q^2 = b^2`
+  ({forward}`Module.End.eq_and_sq_eq_of_apply_eq_smul_sub_smul`).
 
-Over `ℝ`, these read off the eigenvalues of `A` and of `A²` from coordinates in which `A` is
-block-diagonal with `2 × 2` blocks of the form `[[p, -q], [q, p]]`.
+Over $`\mathbb{R}`, these read off the eigenvalues of $`A` and of $`A^2` from coordinates in which
+$`A` is block-diagonal with $`2 \times 2` blocks of the form $`[[p, -q], [q, p]]`.
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace Module.End
 variable {K V : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup V]
   [Module K V] {A : End K V} {φ ψ : V →ₗ[K] K} {p q : K}
 
-/-- If `A` acts on the pair of covectors `(φ, ψ)` as multiplication by `p + qi`, and `v` is an
-eigenvector of `A²` for the eigenvalue `μ` not killed by both covectors, then `(p + qi)² = μ`:
-`pq = 0` and `p² - q² = μ`. -/
+/-- If {lean}`A` acts on the pair of covectors $`(\varphi, \psi)` as multiplication by $`p + qi`,
+and {lean}`v` is an eigenvector of $`A^2` for the eigenvalue {lean}`μ` not killed by both covectors,
+then $`(p + qi)^2 = \mu`: $`pq = 0` and $`p^2 - q^2 = \mu`. -/
 theorem mul_eq_zero_and_sq_sub_sq_eq_of_apply_apply_eq_smul
     (hφ : ∀ w, φ (A w) = p * φ w - q * ψ w) (hψ : ∀ w, ψ (A w) = q * φ w + p * ψ w) {μ : K}
     {v : V} (hv : A (A v) = μ • v) (hφψ : φ v ≠ 0 ∨ ψ v ≠ 0) :
@@ -62,9 +66,9 @@ theorem mul_eq_zero_and_sq_sub_sq_eq_of_apply_apply_eq_smul
     nlinarith [sq_nonneg (p ^ 2 - q ^ 2 - μ), sq_nonneg (2 * p * q)]
   exact ⟨by linear_combination hY / 2, by linear_combination hX⟩
 
-/-- If `A` acts on the pair of covectors `(φ, ψ)` as multiplication by `p + qi`, and `v + iw` is an
-eigenvector of `A` for the eigenvalue `a + bi`, `b ≠ 0`, with `v` not killed by both covectors,
-then `p + qi = a ± bi`: `p = a` and `q² = b²`. -/
+/-- If {lean}`A` acts on the pair of covectors $`(\varphi, \psi)` as multiplication by $`p + qi`,
+and $`v + iw` is an eigenvector of {lean}`A` for the eigenvalue $`a + bi`, $`b \ne 0`, with
+{lean}`v` not killed by both covectors, then $`p + qi = a \pm bi`: $`p = a` and $`q^2 = b^2`. -/
 theorem eq_and_sq_eq_of_apply_eq_smul_sub_smul
     (hφ : ∀ w, φ (A w) = p * φ w - q * ψ w) (hψ : ∀ w, ψ (A w) = q * φ w + p * ψ w) {a b : K}
     (hb : b ≠ 0) {v w : V} (hAv : A v = a • v - b • w) (hAw : A w = b • v + a • w)

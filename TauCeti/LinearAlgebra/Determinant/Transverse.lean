@@ -7,52 +7,59 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Exact
 import TauCeti.LinearAlgebra.Determinant.Exact.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a hyperplane transverse to a vector
 
-Let `f : W → V` be an injective linear map of finite-dimensional vector spaces whose range is a
-hyperplane, `dim W + 1 = dim V`, and let `v` be a vector of `V` outside the range of `f`. Then
-`a ↦ v ∧ f a` is an isomorphism of determinant lines
+Let $`f : W \to V` be an injective linear map of finite-dimensional vector spaces whose range is a
+hyperplane, $`\dim W + 1 = \dim V`, and let $`v` be a vector of $`V` outside the range of $`f`. Then
+$`a \mapsto v \land f a` is an isomorphism of determinant lines
 
-`det W ≃ det V`
+$`\det W \simeq \det V`
 
-(`TauCeti.detLineTransverseEquiv`), whose value in the exterior algebra of `V` is
-`ι v * f a` (`TauCeti.coe_detLineTransverseEquiv`). Placing `v` first is the outward-normal-first
-convention for boundaries: when `f` includes the tangent space of the boundary of a manifold and
-`v` points outwards, this is the determinant-line form of the outward-first boundary orientation
-`Orientation.transverse`. It depends on `v` only modulo the range of `f`
-(`TauCeti.detLineTransverseEquiv_congr`) and linearly on it
-(`TauCeti.detLineTransverseEquiv_smul`).
+({forward}`TauCeti.detLineTransverseEquiv`), whose value in the exterior algebra of $`V` is
+$`\iota(v) \cdot f(a)` ({forward}`TauCeti.coe_detLineTransverseEquiv`). Placing $`v` first is the
+outward-normal-first convention for boundaries: when $`f` includes the tangent space of the boundary
+of a manifold and $`v` points outwards, this is the determinant-line form of the outward-first
+boundary orientation
+{name (scope := "TauCeti.LinearAlgebra.Orientation.Transverse")}`TauCeti.Orientation.transverse`. It
+depends on $`v` only modulo the range of $`f` ({forward}`TauCeti.detLineTransverseEquiv_congr`) and
+linearly on it ({forward}`TauCeti.detLineTransverseEquiv_smul`).
 
-The isomorphism is compatible with the subspace-first isomorphism `TauCeti.detLineShortExactEquiv`
-of short exact sequences: if `0 → U' → V' → W → 0`, with maps `g'` and `h'`, maps into
-`0 → U → V → W → 0`, with maps `g` and `h`, along an inclusion `i : U' → U` of a hyperplane and a
-compatible `j : V' → V` over the identity of `W`, then, for `u ∉ range i`, the image of
-`(u ∧ i a) ⊗ w` in `det V` is `g u ∧ j` of the image of `a ⊗ w` in `det V'`
-(`TauCeti.coe_detLineShortExactEquiv_rTensor_detLineTransverseEquiv`). This is how the boundary of
-a fibre product, cut out of a product by a short exact sequence, is compared with the boundary of
-its factors (`TauCeti.LinearAlgebra.Determinant.FiberProduct`).
+The isomorphism is compatible with the subspace-first isomorphism
+{name}`TauCeti.detLineShortExactEquiv` of short exact sequences: if $`0 \to U' \to V' \to W \to 0`,
+with maps $`g'` and $`h'`, maps into $`0 \to U \to V \to W \to 0`, with maps $`g` and $`h`, along an
+inclusion $`i : U' \to U` of a hyperplane and a compatible $`j : V' \to V` over the identity of
+$`W`, then, for $`u \notin \operatorname{range}(i)`, the image of $`(u \land i a) \otimes w` in
+$`\det V` is $`g u \land j` of the image of $`a \otimes w` in $`\det V'`
+({forward}`TauCeti.coe_detLineShortExactEquiv_rTensor_detLineTransverseEquiv`). This is how the
+boundary of a fibre product, cut out of a product by a short exact sequence, is compared with the
+boundary of its factors ({module -checked}`TauCeti.LinearAlgebra.Determinant.FiberProduct`).
 
-The vanishing that makes the isomorphism independent of the representative of `v` is that a vector
-times an element of the top exterior power `det W` is zero (`TauCeti.ι_mul_coe_detLine_eq_zero`
-in `TauCeti.LinearAlgebra.Determinant.Line`, for any finite free module).
+The vanishing that makes the isomorphism independent of the representative of $`v` is that a vector
+times an element of the top exterior power $`\det W` is zero
+({name}`TauCeti.ι_mul_coe_detLine_eq_zero` in {module}`TauCeti.LinearAlgebra.Determinant.Line`, for
+any finite free module).
 
 ## Main definitions
 
-* `TauCeti.detLineTransverseEquiv`: the isomorphism `det W ≃ det V`, `a ↦ v ∧ f a`.
+* {forward}`TauCeti.detLineTransverseEquiv`: the isomorphism $`\det W \simeq \det V`,
+  $`a \mapsto v \land f a`.
 
 ## Main results
 
-* `TauCeti.coe_detLineTransverseEquiv`: its value in the exterior algebra.
-* `TauCeti.detLineTransverseEquiv_congr`, `TauCeti.detLineTransverseEquiv_smul`: its dependence
-  on `v`.
-* `TauCeti.coe_detLineShortExactEquiv_rTensor_detLineTransverseEquiv`: its compatibility with
-  short exact sequences.
+* {forward}`TauCeti.coe_detLineTransverseEquiv`: its value in the exterior algebra.
+* {forward}`TauCeti.detLineTransverseEquiv_congr`, {forward}`TauCeti.detLineTransverseEquiv_smul`:
+  its dependence on $`v`.
+* {forward}`TauCeti.coe_detLineShortExactEquiv_rTensor_detLineTransverseEquiv`: its compatibility
+  with short exact sequences.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 15
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 15
   (the outward-first orientation of the boundary of an oriented manifold).
 -/
 
@@ -69,8 +76,8 @@ variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W
 variable [FiniteDimensional K W] {f : W →ₗ[K] V} {v : V}
 
 omit [FiniteDimensional K W] in
-/-- For `dim W + 1 = dim V`, the product `v ∧ f a` of a vector of `V` with the image of an element
-of `det W` lies in `det V`. -/
+/-- For $`\dim W + 1 = \dim V`, the product $`v \land f a` of a vector of {lean}`V` with the image
+of an element of $`\det W` lies in $`\det V`. -/
 private theorem ι_mul_map_mem_detLine (f : W →ₗ[K] V) (v : V)
     (hdim : finrank K W + 1 = finrank K V) (a : detLine K W) :
     ExteriorAlgebra.ι K v * ExteriorAlgebra.map f (a : ExteriorAlgebra K W) ∈
@@ -79,15 +86,16 @@ private theorem ι_mul_map_mem_detLine (f : W →ₗ[K] V) (v : V)
   exact SetLike.GradedMul.mul_mem (ExteriorAlgebra.ι_mem_exteriorPower_one v)
     (f.exteriorAlgebra_map_mem_exteriorPower a.property)
 
-/-- The linear map `a ↦ v ∧ f a` from `det W` to `det V`. -/
+/-- The linear map $`a \mapsto v \land f a` from $`\det W` to $`\det V`. -/
 private def detLineTransverseMap (f : W →ₗ[K] V) (v : V) (hdim : finrank K W + 1 = finrank K V) :
     detLine K W →ₗ[K] detLine K V :=
   (LinearMap.mulLeft K (ExteriorAlgebra.ι K v) ∘ₗ (ExteriorAlgebra.map f).toLinearMap ∘ₗ
     (⋀[K]^(finrank K W) W).subtype).codRestrict _ (ι_mul_map_mem_detLine f v hdim)
 
-/-- For injective `f` and `v` outside its range, `a ↦ v ∧ f a` is bijective: it sends
-`b₁ ∧ ⋯ ∧ bₖ`, for a basis `b` of `W`, to `v ∧ f b₁ ∧ ⋯ ∧ f bₖ`, which is nonzero because these
-vectors are independent, and a nonzero map between lines is bijective. -/
+/-- For injective {lean}`f` and {lean}`v` outside its range, $`a \mapsto v \land f a` is bijective:
+it sends $`b_1 \land \cdots \land b_k`, for a basis $`b` of {lean}`W`, to
+$`v \land f b_1 \land \cdots \land f b_k`, which is nonzero because these vectors are independent,
+and a nonzero map between lines is bijective. -/
 private theorem bijective_detLineTransverseMap (hf : Function.Injective f)
     (hv : v ∉ LinearMap.range f) (hdim : finrank K W + 1 = finrank K V) :
     Function.Bijective (detLineTransverseMap f v hdim) := by
@@ -115,18 +123,18 @@ private theorem bijective_detLineTransverseMap (hf : Function.Injective f)
     surjective_of_ne_zero_of_finrank_eq_one hV fun h0 ↦ hne (by rw [h0, LinearMap.zero_apply])
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank (hW.trans hV.symm)).2 hs, hs⟩
 
-/-- **The determinant line of a hyperplane transverse to a vector.** For an injective
-`f : W → V` onto a hyperplane, `dim W + 1 = dim V`, and a vector `v ∉ range f`, the isomorphism
-`det W ≃ det V` sending `a` to `v ∧ f a` (`TauCeti.coe_detLineTransverseEquiv`). With `v`
-pointing out of a half-space bounded by the range of `f`, this is the outward-first boundary
-convention. -/
+/-- *The determinant line of a hyperplane transverse to a vector.* For an injective $`f : W \to V`
+onto a hyperplane, $`\dim W + 1 = \dim V`, and a vector {lean}`v ∉ LinearMap.range f`, the
+isomorphism $`\det W \simeq \det V` sending $`a` to $`v \land f a`
+({forward}`TauCeti.coe_detLineTransverseEquiv`). With {lean}`v` pointing out of a half-space bounded
+by the range of {lean}`f`, this is the outward-first boundary convention. -/
 def detLineTransverseEquiv (hf : Function.Injective f) (hv : v ∉ LinearMap.range f)
     (hdim : finrank K W + 1 = finrank K V) : detLine K W ≃ₗ[K] detLine K V :=
   LinearEquiv.ofBijective (detLineTransverseMap f v hdim)
     (bijective_detLineTransverseMap hf hv hdim)
 
-/-- `TauCeti.detLineTransverseEquiv` sends `a` to `v ∧ f a`, as elements of the exterior algebra
-of `V`. -/
+/-- {name}`TauCeti.detLineTransverseEquiv` sends {lean}`a` to $`v \land f a`, as elements of the
+exterior algebra of {lean}`V`. -/
 @[simp]
 theorem coe_detLineTransverseEquiv (hf : Function.Injective f) (hv : v ∉ LinearMap.range f)
     (hdim : finrank K W + 1 = finrank K V) (a : detLine K W) :
@@ -134,7 +142,8 @@ theorem coe_detLineTransverseEquiv (hf : Function.Injective f) (hv : v ∉ Linea
       ExteriorAlgebra.ι K v * ExteriorAlgebra.map f (a : ExteriorAlgebra K W) :=
   (rfl)
 
-/-- **`TauCeti.detLineTransverseEquiv` depends on `v` only modulo the range of `f`.** -/
+/-- *{name}`TauCeti.detLineTransverseEquiv` depends on {lean}`v` only modulo the range of
+{lean}`f`.* -/
 theorem detLineTransverseEquiv_congr (hf : Function.Injective f) (hv : v ∉ LinearMap.range f)
     {v' : V} (hv' : v' ∉ LinearMap.range f) (hvv' : v' - v ∈ LinearMap.range f)
     (hdim : finrank K W + 1 = finrank K V) :
@@ -145,8 +154,8 @@ theorem detLineTransverseEquiv_congr (hf : Function.Injective f) (hv : v ∉ Lin
   rw [coe_detLineTransverseEquiv, coe_detLineTransverseEquiv, show v' = v + f w by rw [hw]; abel,
     map_add, add_mul, ← ExteriorAlgebra.map_apply_ι, map_ι_mul_map_coe_detLine_eq_zero, add_zero]
 
-/-- **`TauCeti.detLineTransverseEquiv` is linear in `v`:** replacing `v` by `c • v` multiplies it
-by `c`. -/
+/-- *{name}`TauCeti.detLineTransverseEquiv` is linear in {lean}`v`:* replacing {lean}`v` by
+$`c \cdot v` multiplies it by {lean}`c`. -/
 theorem detLineTransverseEquiv_smul (hf : Function.Injective f) (hv : v ∉ LinearMap.range f)
     {c : K} (hcv : c • v ∉ LinearMap.range f) (hdim : finrank K W + 1 = finrank K V)
     (a : detLine K W) :
@@ -162,11 +171,12 @@ variable {U U' V' : Type*} [AddCommGroup U] [Module K U] [AddCommGroup U'] [Modu
   (hg : Function.Injective g) (hgh : Function.Exact g h) (hh : Function.Surjective h)
   (hg' : Function.Injective g') (hgh' : Function.Exact g' h') (hh' : Function.Surjective h')
 
-/-- **Boundaries of the subspace of a short exact sequence.** Let `0 → U' → V' → W → 0` map into
-`0 → U → V → W → 0` by an injection `i : U' → U` onto a hyperplane and a map `j : V' → V`, over the
-identity of `W`. For `u ∉ range i`, the subspace-first isomorphism `det U ⊗ det W ≃ det V` sends
-`(u ∧ i a) ⊗ w` to `g u ∧ j` of the image of `a ⊗ w` under the isomorphism
-`det U' ⊗ det W ≃ det V'`: informally, `[u][U'][W] = [u][U]`. -/
+/-- *Boundaries of the subspace of a short exact sequence.* Let $`0 \to U' \to V' \to W \to 0` map
+into $`0 \to U \to V \to W \to 0` by an injection $`i : U' \to U` onto a hyperplane and a map
+$`j : V' \to V`, over the identity of {lean}`W`. For $`u \notin \operatorname{range}(i)`, the
+subspace-first isomorphism $`\det U \otimes \det W \simeq \det V` sends $`(u \land i a) \otimes w`
+to $`g u \land j` of the image of $`a \otimes w` under the isomorphism
+$`\det U' \otimes \det W \simeq \det V'`: informally, $`[u][U'][W] = [u][U]`. -/
 theorem coe_detLineShortExactEquiv_rTensor_detLineTransverseEquiv {i : U' →ₗ[K] U}
     {j : V' →ₗ[K] V} (hi : Function.Injective i) {u : U} (hu : u ∉ LinearMap.range i)
     (hdim : finrank K U' + 1 = finrank K U) (hgi : g ∘ₗ i = j ∘ₗ g') (hhj : h ∘ₗ j = h')

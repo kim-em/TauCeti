@@ -11,54 +11,64 @@ public import TauCeti.LinearAlgebra.ExteriorPower.LinearForms
 
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal vectors and Plücker coordinates of hyperplanes
 
-Let `K` be a field and `ι` a finite linearly ordered type. A hyperplane `U` in `ι → K` — a
-subspace with `finrank K U + 1 = Fintype.card ι` — has one-dimensional Euclidean dual
-`U.euclideanDual`, so it is cut out by a single nonzero normal vector `a : ι → K` via
-`x ∈ U ↔ x ⬝ᵥ a = 0`, unique up to nonzero scalar multiplication.
+Let $`K` be a field and $`\iota` a finite linearly ordered type. A hyperplane $`U` in $`\iota \to K`
+— a subspace with $`\operatorname{finrank}_K(U) + 1 = \operatorname{card}(\iota)` — has
+one-dimensional Euclidean dual {name}`Submodule.euclideanDual` of $`U`, so it is cut out by a single
+nonzero normal vector $`a : \iota \to K` via $`x \in U \leftrightarrow x \cdot a = 0`, unique up to
+nonzero scalar multiplication.
 
-For any linearly independent family `x : Fin p → ι → K` in `U` with `p + 1 = Fintype.card ι`,
-complementary minors (`TauCeti.exists_plucker_eq_mul_plucker_compl_or_eq_neg`) identify the
-coordinates `a i` of any normal vector, up to a common nonzero scalar and signs, with the Plücker
-coordinates `plucker x (omitOne hm i)` at the `(Fintype.card ι - 1)`-element subsets omitting `i`.
-In particular, `plucker x (omitOne hm i) = 0 ↔ a i = 0`
-(`TauCeti.exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne`).
+For any linearly independent family $`x : \operatorname{Fin}(p) \to \iota \to K` in $`U` with
+$`p + 1 = \operatorname{card}(\iota)`, complementary minors
+({name}`TauCeti.exists_plucker_eq_mul_plucker_compl_or_eq_neg`) identify the coordinates $`a(i)` of
+any normal vector, up to a common nonzero scalar and signs, with the Plücker coordinates
+$`\operatorname{plucker}(x, \operatorname{omitOne}(hm, i))` at the
+$`(\operatorname{card}(\iota) - 1)`-element subsets omitting $`i`. In particular,
+$`\operatorname{plucker}(x, \operatorname{omitOne}(hm, i)) = 0 \leftrightarrow a(i) = 0`
+({forward}`TauCeti.exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne`).
 
-When `l : ι → Dual K (ι → K)` is a linearly independent family of linear forms on `ι → K`,
-applying this coordinate characterization after the change of coordinates `LinearMap.pi l` and its
-dot-product contragredient expresses `a` as a linear combination of the coefficient vectors of
-those forms `l i` for which the `(Fintype.card ι - 1)`-wedge form
-`wedgeForms l p (omitOne hm i)` does not vanish on `plucker x`
-(`TauCeti.mem_span_of_forall_dotProduct_eq_zero`). At least one such wedge form is nonzero
-whenever `plucker x ≠ 0` (`TauCeti.exists_wedgeForms_omitOne_ne_zero`). In Diophantine
-approximation this locates the normal vector of a hyperplane spanned by an approximation domain
-inside a subspace determined solely by the nonvanishing pattern of the wedge forms.
+When $`l : \iota \to \operatorname{Dual}_K(\iota \to K)` is a linearly independent family of linear
+forms on $`\iota \to K`, applying this coordinate characterization after the change of coordinates
+{name}`LinearMap.pi` applied to $`l` and its dot-product contragredient expresses $`a` as a linear
+combination of the coefficient vectors of those forms $`l(i)` for which the
+$`(\operatorname{card}(\iota) - 1)`-wedge form
+$`\operatorname{wedgeForms}(l, p, \operatorname{omitOne}(hm, i))` does not vanish on
+$`\operatorname{plucker}(x)` ({forward}`TauCeti.mem_span_of_forall_dotProduct_eq_zero`). At least
+one such wedge form is nonzero whenever $`\operatorname{plucker}(x) \ne 0`
+({forward}`TauCeti.exists_wedgeForms_omitOne_ne_zero`). In Diophantine approximation this locates
+the normal vector of a hyperplane spanned by an approximation domain inside a subspace determined
+solely by the nonvanishing pattern of the wedge forms.
 
 ## Main results
 
-* `TauCeti.exists_eq_mul_plucker_omitOne_or_eq_neg` and `TauCeti.plucker_omitOne_eq_zero_iff`:
-  a nonzero vector orthogonal to `p` linearly independent vectors in `K^ι` (`p + 1 = #ι`) has
-  `i`-th coordinate proportional up to sign to `plucker x (omitOne hm i)`, hence vanishing
+* {forward}`TauCeti.exists_eq_mul_plucker_omitOne_or_eq_neg` and
+  {forward}`TauCeti.plucker_omitOne_eq_zero_iff`: a nonzero vector orthogonal to $`p` linearly
+  independent vectors in $`K^{\iota}` ($`p + 1 = \#\iota`) has $`i`-th coordinate proportional up to
+  sign to $`\operatorname{plucker}(x, \operatorname{omitOne}(hm, i))`, hence vanishing
   simultaneously with it.
-* `TauCeti.exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne`: every hyperplane `U` in
-  `K^ι` admits a nonzero vector `a` cutting out `U` by `x ⬝ᵥ a = 0` whose vanishing coordinates
-  match the vanishing `omitOne` Plücker coordinates of any linearly independent family of `p`
-  vectors in `U` (`p + 1 = #ι`).
-* `TauCeti.exists_wedgeForms_omitOne_ne_zero`: for linearly independent forms `l`, every nonzero
-  vector in `powersetCard ι p → K` (`p + 1 = #ι`) has a nonvanishing `omitOne` wedge form.
-* `TauCeti.mem_span_of_forall_dotProduct_eq_zero`: any vector orthogonal to the hyperplane spanned
-  by `x` lies in the span of the coefficient vectors of the forms `l i` whose `omitOne hm i` wedge
-  form does not vanish at `plucker x`.
+* {forward}`TauCeti.exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne`: every hyperplane
+  $`U` in $`K^{\iota}` admits a nonzero vector $`a` cutting out $`U` by $`x \cdot a = 0` whose
+  vanishing coordinates match the vanishing {name}`Set.powersetCard.omitOne` Plücker coordinates of
+  any linearly independent family of $`p` vectors in $`U` ($`p + 1 = \#\iota`).
+* {forward}`TauCeti.exists_wedgeForms_omitOne_ne_zero`: for linearly independent forms $`l`, every
+  nonzero vector in $`\operatorname{powersetCard}(\iota, p) \to K` ($`p + 1 = \#\iota`) has a
+  nonvanishing {name}`Set.powersetCard.omitOne` wedge form.
+* {forward}`TauCeti.mem_span_of_forall_dotProduct_eq_zero`: any vector orthogonal to the hyperplane
+  spanned by $`x` lies in the span of the coefficient vectors of the forms $`l(i)` whose
+  $`\operatorname{omitOne}(hm, i)` wedge form does not vanish at $`\operatorname{plucker}(x)`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §2.8 and Lemma 7.5.21.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute Subspace Theorem*,
-  J. Reine Angew. Math. **548** (2002), Lemmas 12.3–12.4.
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute Subspace Theorem_,
+  J. Reine Angew. Math. *548* (2002), Lemmas 12.3–12.4.
 -/
 
 public section
@@ -69,9 +79,10 @@ namespace TauCeti
 
 variable {K ι : Type*} [Field K] [LinearOrder ι] [Fintype ι] {p : ℕ}
 
-/-- Let `x` be `p` linearly independent vectors in `ι → K`, where `p + 1 = Fintype.card ι`, and
-let `a` be a nonzero vector orthogonal to every `x r`. Up to a common nonzero scalar `c` and
-signs, each coordinate `a i` equals the Plücker coordinate `plucker x (omitOne hm i)`. -/
+/-- Let {lean}`x` be {lean}`p` linearly independent vectors in $`\iota \to K`, where
+{lean}`p + 1 = Fintype.card ι`, and let {lean}`a` be a nonzero vector orthogonal to every $`x(r)`.
+Up to a common nonzero scalar $`c` and signs, each coordinate $`a(i)` equals the Plücker coordinate
+$`\operatorname{plucker}(x, \operatorname{omitOne}(hm, i))`. -/
 theorem exists_eq_mul_plucker_omitOne_or_eq_neg (hm : p + 1 = Fintype.card ι)
     {x : Fin p → ι → K} (hx : LinearIndependent K x) {a : ι → K} (ha : a ≠ 0)
     (hxa : ∀ r, x r ⬝ᵥ a = 0) :
@@ -84,9 +95,9 @@ theorem exists_eq_mul_plucker_omitOne_or_eq_neg (hm : p + 1 = Fintype.card ι)
   refine ⟨c, hc, fun i ↦ ?_⟩
   simpa only [plucker_ofSingleton, Matrix.cons_val_zero, ← omitOne_apply] using h (ofSingleton i)
 
-/-- For `p` linearly independent vectors `x` in `ι → K` with `p + 1 = Fintype.card ι` and any
-nonzero vector `a` orthogonal to every `x r`, the Plücker coordinate `plucker x (omitOne hm i)`
-vanishes if and only if `a i = 0`. -/
+/-- For {lean}`p` linearly independent vectors {lean}`x` in $`\iota \to K` with
+{lean}`p + 1 = Fintype.card ι` and any nonzero vector {lean}`a` orthogonal to every $`x(r)`, the
+Plücker coordinate {lean}`plucker x (omitOne hm i)` vanishes if and only if {lean}`a i = 0`. -/
 theorem plucker_omitOne_eq_zero_iff (hm : p + 1 = Fintype.card ι)
     {x : Fin p → ι → K} (hx : LinearIndependent K x) {a : ι → K} (ha : a ≠ 0)
     (hxa : ∀ r, x r ⬝ᵥ a = 0) (i : ι) :
@@ -94,9 +105,10 @@ theorem plucker_omitOne_eq_zero_iff (hm : p + 1 = Fintype.card ι)
   obtain ⟨c, hc, h⟩ := exists_eq_mul_plucker_omitOne_or_eq_neg hm hx ha hxa
   rcases h i with hi | hi <;> simp [hi, hc]
 
-/-- For linearly independent forms `l : ι → Dual K (ι → K)` and `p + 1 = Fintype.card ι`, every
-nonzero vector `w : powersetCard ι p → K` has at least one index `i` at which
-`wedgeForms l p (omitOne hm i) w ≠ 0`. -/
+/-- For linearly independent forms {lean}`l : ι → Dual K (ι → K)` and
+{lean}`p + 1 = Fintype.card ι`, every nonzero vector {lean}`w : powersetCard ι p → K` has at least
+one index $`i` at which $`\operatorname{wedgeForms}(l, p, \operatorname{omitOne}(hm, i), w) \ne 0`.
+-/
 theorem exists_wedgeForms_omitOne_ne_zero (hm : p + 1 = Fintype.card ι)
     {l : ι → Dual K (ι → K)} (hl : LinearIndependent K l) {w : powersetCard ι p → K}
     (hw : w ≠ 0) :
@@ -106,11 +118,11 @@ theorem exists_wedgeForms_omitOne_ne_zero (hm : p + 1 = Fintype.card ι)
     (Module.finrank_fintype_fun_eq_card K).symm fun T ↦ ?_)
   simpa using h ((omitOne hm).symm T)
 
-/-- If `x` is a linearly independent family of `p` vectors in `ι → K` with
-`p + 1 = Fintype.card ι`, `a` is a vector orthogonal to every `x r`, and `l` is a linearly
-independent family of linear forms on `ι → K`, then `a` lies in the span of the coefficient
-vectors `j ↦ l i (Pi.single j 1)` of those forms `l i` whose `omitOne hm i` wedge form does not
-vanish at `plucker x`. -/
+/-- If {lean}`x` is a linearly independent family of {lean}`p` vectors in $`\iota \to K` with
+{lean}`p + 1 = Fintype.card ι`, {lean}`a` is a vector orthogonal to every $`x(r)`, and {lean}`l` is
+a linearly independent family of linear forms on $`\iota \to K`, then {lean}`a` lies in the span of
+the coefficient vectors, given by {lean}`fun i j ↦ l i (Pi.single j 1)`, of those forms $`l(i)`
+whose $`\operatorname{omitOne}(hm, i)` wedge form does not vanish at {lean}`plucker x`. -/
 theorem mem_span_of_forall_dotProduct_eq_zero (hm : p + 1 = Fintype.card ι)
     {l : ι → Dual K (ι → K)} (hl : LinearIndependent K l)
     {x : Fin p → ι → K} (hx : LinearIndependent K x) {a : ι → K}
@@ -144,10 +156,11 @@ theorem mem_span_of_forall_dotProduct_eq_zero (hm : p + 1 = Fintype.card ι)
   · simp [(hzero i).mpr hi]
   · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, hi, rfl⟩)
 
-/-- Every hyperplane `U` in `ι → K` is cut out by a nonzero vector `a : ι → K` via
-`x ∈ U ↔ x ⬝ᵥ a = 0`, and for any linearly independent family `x : Fin p → ι → K` in `U` with
-`p + 1 = Fintype.card ι`, the Plücker coordinate `plucker x (omitOne hm i)` vanishes if and only if
-`a i = 0`. -/
+/-- Every hyperplane {lean}`U` in $`\iota \to K` is cut out by a nonzero vector $`a : \iota \to K`
+via $`x \in U \leftrightarrow x \cdot a = 0`, and for any linearly independent family
+$`x : \operatorname{Fin}(p) \to \iota \to K` in {lean}`U` with
+$`p + 1 = \operatorname{card}(\iota)`, the Plücker coordinate
+$`\operatorname{plucker}(x, \operatorname{omitOne}(hm, i))` vanishes if and only if $`a(i) = 0`. -/
 theorem exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne
     {U : Submodule K (ι → K)} (hU : finrank K U + 1 = Fintype.card ι) :
     ∃ a : ι → K, a ≠ 0 ∧ (∀ x, x ∈ U ↔ x ⬝ᵥ a = 0) ∧

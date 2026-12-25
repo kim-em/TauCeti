@@ -8,45 +8,51 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.LinearAlgebra.Eigenspace.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating eigenspace summands
 
-Fix an endomorphism `A` and an exponent `n : ℕ∞`. Suppose `p` is a sum `⨆ j ∈ s, W j` of
-subspaces with each `W j` contained in the generalized eigenspace `A.genEigenspace (g j) n`, and
-suppose the scalar `g k` of one distinguished summand is attained by no other. Then that summand is
-*exactly* the part of `p` lying in `A.genEigenspace (g k) n`: over a domain, and for a torsion-free
+Fix an endomorphism $`A` and an exponent $`n \in \mathbb{N}_\infty`. Suppose $`p` is a sum
+$`\bigsqcup_{j \in s} W(j)` of subspaces with each $`W(j)` contained in the generalized eigenspace
+$`\operatorname{genEigenspace}(A, g(j), n)`, and suppose the scalar $`g(k)` of one distinguished
+summand is attained by no other. Then that summand is _exactly_ the part of $`p` lying in
+{name}`Module.End.genEigenspace` of $`A` for $`g(k)` and $`n`: over a domain, and for a torsion-free
 module, generalized eigenspaces of a fixed exponent for distinct scalars are independent. For
-`n = 1` the summands are subspaces on which `A` acts by the scalars `g j`, and the summand is cut
-out by the `g k`-eigenspace; for `n = ⊤` the summands lie in maximal generalized eigenspaces. This
-is how a weight space is recovered from an eigenspace of a single operator once a decomposition
-separating the weights is available.
+$`n = 1` the summands are subspaces on which $`A` acts by the scalars $`g(j)`, and the summand is
+cut out by the $`g(k)`-eigenspace; for $`n = \top` the summands lie in maximal generalized
+eigenspaces. This is how a weight space is recovered from an eigenspace of a single operator once a
+decomposition separating the weights is available.
 
-The two `pow_sub_smul_one` lemmas serve the situation where the ambient subspace is an arbitrary
-`f`-invariant submodule `N` rather than a sum of the summands. If `u + w ∈ N`, where `f u = ν • u`
-and `(f - μ • 1) ^ k` kills `w`, then applying `(f - μ • 1) ^ k` stays inside `N` and leaves
-`(ν - μ) ^ k • u`; so `u ∈ N` as soon as `ν - μ` is a unit.
+The two lemmas {forward}`Module.End.pow_sub_smul_one_mem` and
+{forward}`Module.End.pow_sub_smul_one_apply_of_apply_eq_smul` serve the situation where the ambient
+subspace is an arbitrary $`f`-invariant submodule $`N` rather than a sum of the summands. If
+$`u + w \in N`, where $`f u = \nu \cdot u` and $`(f - \mu \cdot 1)^k` kills $`w`, then applying
+$`(f - \mu \cdot 1)^k` stays inside $`N` and leaves $`(\nu - \mu)^k \cdot u`; so $`u \in N` as soon
+as $`\nu - \mu` is a unit.
 
 ## Main results
 
-* `Module.End.pow_sub_smul_one_mem`: a submodule stable under `f` is stable under every power of
-  `f - μ • 1`.
-* `Module.End.pow_sub_smul_one_apply_of_apply_eq_smul`: an eigenvector of `f` of eigenvalue `ν` is
-  scaled by `(ν - μ) ^ k` under `(f - μ • 1) ^ k`.
-* `Module.End.biSup_inf_genEigenspace_eq_of_mem`: a summand whose scalar is attained only by
-  itself is cut out of the sum by the corresponding generalized eigenspace.
-* `Module.End.genEigenspace_eq_of_iSup_eq_top` and
-  `Module.End.maxGenEigenspace_eq_bot_of_iSup_eq_top`: if the summands span the whole space,
-  every distinct-scalar summand is a generalized eigenspace and every scalar outside their range
-  has trivial maximal generalized eigenspace.
-* `Module.End.eq_zero_of_apply_eq_smul_of_span_eq_top`: an eigenvector whose eigenvalue does not
-  occur in a spanning family of eigenvectors is zero.
-* `Module.End.mem_of_hasEigenvalue_of_iSup_maxGenEigenspace_eq_top`: if the maximal generalized
-  eigenspaces for the scalars in a set span, every eigenvalue lies in that set.
-* `TauCeti.isCompl_eigenspace_one_neg_one`: the `1`- and `-1`-eigenspaces of an involution are
-  complementary over a commutative ring in which `2` is a unit.
-* `TauCeti.two_smul_mem_eigenspace_one_sup_eigenspace_neg_one`: over any commutative ring, their
-  sum contains twice every vector.
+* {forward}`Module.End.pow_sub_smul_one_mem`: a submodule stable under $`f` is stable under every
+  power of $`f - \mu \cdot 1`.
+* {forward}`Module.End.pow_sub_smul_one_apply_of_apply_eq_smul`: an eigenvector of $`f` of
+  eigenvalue $`\nu` is scaled by $`(\nu - \mu)^k` under $`(f - \mu \cdot 1)^k`.
+* {forward}`Module.End.biSup_inf_genEigenspace_eq_of_mem`: a summand whose scalar is attained only
+  by itself is cut out of the sum by the corresponding generalized eigenspace.
+* {forward}`Module.End.genEigenspace_eq_of_iSup_eq_top` and
+  {forward}`Module.End.maxGenEigenspace_eq_bot_of_iSup_eq_top`: if the summands span the whole
+  space, every distinct-scalar summand is a generalized eigenspace and every scalar outside their
+  range has trivial maximal generalized eigenspace.
+* {forward}`Module.End.eq_zero_of_apply_eq_smul_of_span_eq_top`: an eigenvector whose eigenvalue
+  does not occur in a spanning family of eigenvectors is zero.
+* {forward}`Module.End.mem_of_hasEigenvalue_of_iSup_maxGenEigenspace_eq_top`: if the maximal
+  generalized eigenspaces for the scalars in a set span, every eigenvalue lies in that set.
+* {forward}`TauCeti.isCompl_eigenspace_one_neg_one`: the $`1`- and $`-1`-eigenspaces of an
+  involution are complementary over a commutative ring in which $`2` is a unit.
+* {forward}`TauCeti.two_smul_mem_eigenspace_one_sup_eigenspace_neg_one`: over any commutative ring,
+  their sum contains twice every vector.
 -/
 
 public section
@@ -55,7 +61,8 @@ universe u v w
 
 variable {K : Type u} {V : Type v} [CommRing K] [AddCommGroup V] [Module K V]
 
-/-- A submodule stable under an endomorphism `f` is stable under every power of `f - μ • 1`. -/
+/-- A submodule stable under an endomorphism {lean}`f` is stable under every power of
+$`f - \mu \cdot 1`. -/
 theorem Module.End.pow_sub_smul_one_mem {f : Module.End K V} {P : Submodule K V}
     (hP : ∀ m ∈ P, f m ∈ P) (μ : K) (k : ℕ) :
     ∀ m ∈ P, ((f - μ • (1 : Module.End K V)) ^ k) m ∈ P := by
@@ -65,8 +72,8 @@ theorem Module.End.pow_sub_smul_one_mem {f : Module.End K V} {P : Submodule K V}
     fun x hx => P.sub_mem (hP x hx) (P.smul_mem μ hx)
   exact hmaps.iterate k hm
 
-/-- An eigenvector of `f` with eigenvalue `ν` is an eigenvector of every power of `f - μ • 1`, with
-eigenvalue `(ν - μ) ^ k`. -/
+/-- An eigenvector of {lean}`f` with eigenvalue {lean}`ν` is an eigenvector of every power of
+$`f - \mu \cdot 1`, with eigenvalue $`(\nu - \mu)^k`. -/
 theorem Module.End.pow_sub_smul_one_apply_of_apply_eq_smul {f : Module.End K V} {μ ν : K} {v : V}
     (hv : f v = ν • v) (k : ℕ) :
     ((f - μ • (1 : Module.End K V)) ^ k) v = (ν - μ) ^ k • v := by
@@ -77,8 +84,8 @@ namespace TauCeti
 
 open Module
 
-/-- The `±1` eigenspaces of an involutive endomorphism of a module over a commutative ring in
-which `2` is a unit are complementary. -/
+/-- The $`\pm1` eigenspaces of an involutive endomorphism of a module over a commutative ring in
+which $`2` is a unit are complementary. -/
 theorem isCompl_eigenspace_one_neg_one (h2 : IsUnit (2 : K)) {T : Module.End K V}
     (hT : Function.Involutive T) :
     IsCompl (T.eigenspace 1) (T.eigenspace (-1)) := by
@@ -102,10 +109,12 @@ theorem isCompl_eigenspace_one_neg_one (h2 : IsUnit (2 : K)) {T : Module.End K V
             (one_mul 1)) x).property,
         Module.End.eigenProjOfInvolutive_add_eigenProjOfInvolutive_neg hT _ _ x⟩
 
-/-- Over any commutative ring, twice every vector lies in the sum of the `±1` eigenspaces of an
-involutive endomorphism `T`: `2 x = (x + T x) + (x - T x)`. So the quotient by the sum of the two
-eigenspaces is killed by `2`; it can be nonzero when `2` is not a unit, as for the swap of the two
-coordinates of `ℤ²`, whose eigenspaces span the pairs of coordinates of equal parity. -/
+/-- Over any commutative ring, twice every vector lies in the sum of the $`\pm1` eigenspaces of an
+involutive endomorphism {lean}`T`: {lean}`(2 : K) • x = (x + T x) + (x - T x)`. So the quotient by
+the sum of the two eigenspaces is killed by $`2`; it can be nonzero when $`2` is not a unit, as for
+the swap of the two coordinates of $`\mathbb{Z}^2`, whose eigenspaces span the pairs of coordinates
+of equal parity.
+-/
 theorem two_smul_mem_eigenspace_one_sup_eigenspace_neg_one {T : Module.End K V}
     (hT : Function.Involutive T) (x : V) :
     (2 : K) • x ∈ T.eigenspace 1 ⊔ T.eigenspace (-1) := by
@@ -121,13 +130,14 @@ namespace Module.End
 
 variable [IsDomain K] [Module.IsTorsionFree K V]
 
-/-- **Separated summands are cut out by their generalized eigenspaces.** Fix an exponent
-`n : ℕ∞`. If every `W j`, for `j` in a set `s`, lies in the generalized eigenspace
-`A.genEigenspace (g j) n`, and if the scalar `g k` of a distinguished index `k ∈ s` is attained by
-no other index of `s`, then meeting the sum `⨆ j ∈ s, W j` with `A.genEigenspace (g k) n` returns
-`W k` exactly: an element of the sum that lies in `A.genEigenspace (g k) n` already lies in `W k`.
-For `n = 1` the hypotheses say that `A` acts on each `W j` as multiplication by `g j`, and the
-conclusion is about the `g k`-eigenspace. -/
+/-- *Separated summands are cut out by their generalized eigenspaces.* Fix an exponent
+{lean}`n : ℕ∞`. If every $`W(j)`, for $`j` in a set {lean}`s`, lies in the generalized eigenspace
+$`\operatorname{genEigenspace}(A, g(j), n)`, and if the scalar {lean}`g k` of a distinguished index
+$`k \in s` is attained by no other index of {lean}`s`, then meeting the sum {lean}`⨆ j ∈ s, W j`
+with {lean}`A.genEigenspace (g k) n` returns {lean}`W k` exactly: an element of the sum that lies in
+{lean}`A.genEigenspace (g k) n` already lies in {lean}`W k`. For $`n = 1` the hypotheses say that
+{lean}`A` acts on each $`W(j)` as multiplication by $`g(j)`, and the conclusion is about the
+{lean}`g k`-eigenspace. -/
 theorem biSup_inf_genEigenspace_eq_of_mem {ι : Type w} (A : Module.End K V)
     (W : ι → Submodule K V) (g : ι → K) {n : ℕ∞} {s : Set ι}
     (hW : ∀ j, j ∈ s → W j ≤ A.genEigenspace (g j) n) {k : ι} (hk : k ∈ s)
@@ -143,10 +153,11 @@ theorem biSup_inf_genEigenspace_eq_of_mem {ι : Type w} (A : Module.End K V)
     ((A.independent_genEigenspace n (g k)).mono_right hle).symm
   rw [hsplit, sup_inf_assoc_of_le _ (hW k hk), disjoint_iff.mp hdisj, sup_bot_eq]
 
-/-- **Summands of a spanning family with distinct scalars are generalized eigenspaces.** Fix an
-exponent `n : ℕ∞`. If the `W j` span `V`, every `W j` lies in the generalized eigenspace
-`A.genEigenspace (g j) n`, and `g` is injective, then `A.genEigenspace (g k) n` is exactly `W k`.
-For `n = 1` this says that the `g k`-eigenspace of `A` is `W k`. -/
+/-- *Summands of a spanning family with distinct scalars are generalized eigenspaces.* Fix an
+exponent {lean}`n : ℕ∞`. If the $`W(j)` span {lean}`V`, every $`W(j)` lies in the generalized
+eigenspace $`\operatorname{genEigenspace}(A, g(j), n)`, and {lean}`g` is injective, then
+{lean}`A.genEigenspace (g k) n` is exactly {lean}`W k`. For $`n = 1` this says that the
+{lean}`g k`-eigenspace of {lean}`A` is {lean}`W k`. -/
 theorem genEigenspace_eq_of_iSup_eq_top {ι : Type w} (A : Module.End K V)
     {W : ι → Submodule K V} {g : ι → K} {n : ℕ∞} (hW : ∀ j, W j ≤ A.genEigenspace (g j) n)
     (htop : ⨆ j, W j = ⊤) (hg : Function.Injective g) (k : ι) :
@@ -154,10 +165,11 @@ theorem genEigenspace_eq_of_iSup_eq_top {ι : Type w} (A : Module.End K V)
   (congrFun (((A.independent_genEigenspace n).comp hg).le_iff_eq_of_iSup_eq_top htop |>.mp hW)
     k).symm
 
-/-- **Scalars outside a spanning family of generalized eigenspaces have trivial maximal
-generalized eigenspace.** If the `W j` span `V` and every `W j` lies in the maximal generalized
-eigenspace `A.maxGenEigenspace (g j)`, then `A.maxGenEigenspace μ = ⊥` for every scalar `μ` not
-attained on any nonzero summand `W j`. -/
+/-- *Scalars outside a spanning family of generalized eigenspaces have trivial maximal generalized
+eigenspace.* If the $`W(j)` span {lean}`V` and every $`W(j)` lies in the maximal generalized
+eigenspace {name}`Module.End.maxGenEigenspace` of $`A` for $`g(j)`, then
+{lean}`A.maxGenEigenspace μ = ⊥` for every scalar {lean}`μ` not attained on any nonzero summand
+$`W(j)`. -/
 theorem maxGenEigenspace_eq_bot_of_iSup_eq_top {ι : Type w} (A : Module.End K V)
     {W : ι → Submodule K V} {g : ι → K} (hW : ∀ j, W j ≤ A.maxGenEigenspace (g j))
     (htop : ⨆ j, W j = ⊤) {μ : K} (hμ : ∀ j, W j ≠ ⊥ → g j ≠ μ) :
@@ -169,9 +181,9 @@ theorem maxGenEigenspace_eq_bot_of_iSup_eq_top {ι : Type w} (A : Module.End K V
     · exact (hW j).trans (le_iSup₂_of_le (g j) (hμ j hbot) le_rfl)
   exact disjoint_top.mp ((A.independent_maxGenEigenspace μ).mono_right hle)
 
-/-- **An eigenvector whose eigenvalue misses a spanning family of eigenvectors is zero.** If
-`V` is spanned by vectors `b j` satisfying `A (b j) = g j • b j`, then any vector `v` with
-`A v = μ • v` and `∀ j, b j ≠ 0 → g j ≠ μ` vanishes. -/
+/-- *An eigenvector whose eigenvalue misses a spanning family of eigenvectors is zero.* If {lean}`V`
+is spanned by vectors $`b(j)` satisfying {lean}`∀ j, A (b j) = g j • b j`, then any vector {lean}`v`
+with {lean}`A v = μ • v` and {lean}`∀ j, b j ≠ 0 → g j ≠ μ` vanishes. -/
 theorem eq_zero_of_apply_eq_smul_of_span_eq_top {ι : Type w} (A : Module.End K V)
     {b : ι → V} (hspan : Submodule.span K (Set.range b) = ⊤) {g : ι → K}
     (hb : ∀ j, A (b j) = g j • b j) {μ : K} {v : V}
@@ -184,9 +196,10 @@ theorem eq_zero_of_apply_eq_smul_of_span_eq_top {ι : Type w} (A : Module.End K 
       (fun j hj ↦ hμ j fun h0 ↦ hj (by simp [h0]))
   simpa [hbot] using eigenspace_le_maxGenEigenspace (mem_eigenspace_iff.mpr hv)
 
-/-- **Eigenvalues of a spanning sum of generalized eigenspaces.** If the maximal generalized
-eigenspaces of `f` for the scalars in a set `S` span `V`, then every eigenvalue of `f` lies in `S`:
-an eigenvector for a scalar outside `S` would be independent of all of them. -/
+/-- *Eigenvalues of a spanning sum of generalized eigenspaces.* If the maximal generalized
+eigenspaces of {lean}`f` for the scalars in a set {lean}`S` span {lean}`V`, then every eigenvalue of
+{lean}`f` lies in {lean}`S`: an eigenvector for a scalar outside {lean}`S` would be independent of
+all of them. -/
 theorem mem_of_hasEigenvalue_of_iSup_maxGenEigenspace_eq_top (f : Module.End K V) {S : Set K}
     (hS : ⨆ μ ∈ S, f.maxGenEigenspace μ = ⊤) {ν : K} (hν : f.HasEigenvalue ν) : ν ∈ S := by
   obtain ⟨z, hz⟩ := hν.exists_hasEigenvector

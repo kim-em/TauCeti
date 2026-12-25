@@ -13,34 +13,40 @@ public import TauCeti.LinearAlgebra.Determinant.Pi.Augmentation
 import TauCeti.LinearAlgebra.Determinant.Complex.Pi
 import TauCeti.LinearAlgebra.Determinant.Complex.Prod
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex sign of an orientation of an augmented map
 
-Let `f : M → N` be a real-linear map and `g : M → V` finitely many linear conditions with values in
-a finite-dimensional complex vector space `V`. When the augmented map `f.prod g : M → N × V` is
-bijective, the determinant line of `f` is identified with the real determinant line of `V`
-(`LinearMap.detLineEquivOfBijectiveProd`), which carries the complex orientation
-(`TauCeti.IsComplexPositive`). An orientation `o` of the determinant line of `f` then has a sign
-relative to the conditions (`Module.Ray.complexAugmentationSign`): `1` if `o` is carried to the
-complex orientation of `V`, `-1` if it is carried to the opposite one. When `f.prod g` is not
-bijective the sign is set to `0`.
+Let $`f : M \to N` be a real-linear map and $`g : M \to V` finitely many linear conditions with
+values in a finite-dimensional complex vector space $`V`. When the augmented map
+$`\operatorname{prod}(f, g) : M \to N \times V` is bijective, the determinant line of $`f` is
+identified with the real determinant line of $`V` ({name}`LinearMap.detLineEquivOfBijectiveProd`),
+which carries the complex orientation ({name}`TauCeti.IsComplexPositive`). An orientation $`o` of
+the determinant line of $`f` then has a sign relative to the conditions
+({forward}`Module.Ray.complexAugmentationSign`): $`1` if $`o` is carried to the complex orientation
+of $`V`, $`-1` if it is carried to the opposite one. When {name}`LinearMap.prod` of $`f` and $`g` is
+not bijective the sign is set to $`0`.
 
-For a Cauchy–Riemann operator `f` augmented by the evaluation `g` of its sections at finitely many
+For a Cauchy–Riemann operator $`f` augmented by the evaluation $`g` of its sections at finitely many
 points, this is the sign with which a curve through the points is counted.
 
-The sign does not depend on how the conditions are presented: following `g` by a complex-linear
-isomorphism of `V` does not change it (`Module.Ray.complexAugmentationSign_restrictScalars_comp`).
-It is multiplicative over finite families: for maps `f i` augmented by conditions `g i`, the sign of
-the orientation of `det (piMap f)` given by orientations of the `det (f i)` through the splitting
-`det (piMap f) ≃ ⨂ᵢ det (f i)`, relative to the conditions `piMap g`, is the product of their signs
-(`Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapOrderedEquiv_symm_tprod`). For maps of
-even index the splitting needs no order of the family
-(`Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapEquiv_symm_tprod`). The same holds for
-the direct sum of two augmented maps, read through the direct sum isomorphism
-`det (f.prodMap f') ≃ det f ⊗ det f'`
-(`Module.Ray.complexAugmentationSign_rayOfNeZero_detLineProdMapEquiv_symm_tmul`), the form in which
-canonical orientations of direct sums of Fredholm operators are compared.
+The sign does not depend on how the conditions are presented: following $`g` by a complex-linear
+isomorphism of $`V` does not change it
+({forward}`Module.Ray.complexAugmentationSign_restrictScalars_comp`). It is multiplicative over
+finite families: for maps $`f(i)` augmented by conditions $`g(i)`, the sign of the orientation of
+$`\det(\operatorname{piMap}(f))` given by orientations of the $`\det(f(i))` through the splitting
+$`\det(\operatorname{piMap}(f)) \simeq \bigotimes_i \det(f(i))`, relative to the conditions
+$`\operatorname{piMap}(g)`, is the product of their signs
+({forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapOrderedEquiv_symm_tprod`). For
+maps of even index the splitting needs no order of the family
+({forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapEquiv_symm_tprod`). The same
+holds for the direct sum of two augmented maps, read through the direct sum isomorphism
+$`\det(\operatorname{prodMap}(f, f')) \simeq \det f \otimes \det f'`
+({forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLineProdMapEquiv_symm_tmul`), the form
+in which canonical orientations of direct sums of Fredholm operators are compared.
 
 These results are motivated by Taubes's count of curves through finitely many points, where the
 sign of a configuration of disjoint curves should be the product of the signs of its components,
@@ -51,40 +57,40 @@ orientations; this file proves only the linear algebra.
 
 ## Main definitions
 
-* `Module.Ray.complexAugmentationSign`: the sign of an orientation of the determinant line of `f`
-  against the complex orientation of `V`, through the conditions `g`.
+* {forward}`Module.Ray.complexAugmentationSign`: the sign of an orientation of the determinant line
+  of $`f` against the complex orientation of $`V`, through the conditions $`g`.
 
 ## Main results
 
-* `Module.Ray.complexAugmentationSign_eq_zero_iff`: the sign vanishes exactly when `f.prod g` is
-  not bijective.
-* `Module.Ray.complexAugmentationSign_rayOfNeZero_eq_one_iff`,
-  `Module.Ray.complexAugmentationSign_rayOfNeZero_eq_neg_one_iff`,
-  `Module.Ray.complexAugmentationSign_rayOfNeZero_eq_iff`: the sign is read off any vector
+* {forward}`Module.Ray.complexAugmentationSign_eq_zero_iff`: the sign vanishes exactly when
+  {name}`LinearMap.prod` of $`f` and $`g` is not bijective.
+* {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_eq_one_iff`,
+  {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_eq_neg_one_iff`,
+  {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_eq_iff`: the sign is read off any vector
   of the orientation.
-* `Module.Ray.complexAugmentationSign_rayOfNeZero_detLineEquivOfBijectiveProd_symm`: the
-  orientations corresponding to the same vector of `det V` for two bijective augmented maps have
+* {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLineEquivOfBijectiveProd_symm`: the
+  orientations corresponding to the same vector of $`\det V` for two bijective augmented maps have
   the same sign.
-* `Module.Ray.complexAugmentationSign_neg`: the opposite orientation has the opposite sign.
-* `Module.Ray.complexAugmentationSign_eq_of_eq_one_iff`: at bijective augmented maps, two
-  orientations whose signs are `1` together have the same sign.
-* `Module.Ray.complexAugmentationSign_map_detLineCongrKerCoker`,
-  `Module.Ray.complexAugmentationSign_map_detLineCongr`: the sign does not change when the
+* {forward}`Module.Ray.complexAugmentationSign_neg`: the opposite orientation has the opposite sign.
+* {forward}`Module.Ray.complexAugmentationSign_eq_of_eq_one_iff`: at bijective augmented maps, two
+  orientations whose signs are $`1` together have the same sign.
+* {forward}`Module.Ray.complexAugmentationSign_map_detLineCongrKerCoker`,
+  {forward}`Module.Ray.complexAugmentationSign_map_detLineCongr`: the sign does not change when the
   orientation is carried along isomorphisms of kernels and cokernels, or along a commuting square
   of isomorphisms, compatible with the conditions.
-* `Module.Ray.complexAugmentationSign_restrictScalars_comp`: the sign does not change when the
-  conditions are followed by a complex-linear isomorphism.
-* `Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapOrderedEquiv_symm_tprod`,
-  `Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapEquiv_symm_tprod`: the signs multiply
-  over coordinatewise augmented maps.
-* `Module.Ray.complexAugmentationSign_rayOfNeZero_detLineProdMapEquiv_symm_tmul`: the signs
+* {forward}`Module.Ray.complexAugmentationSign_restrictScalars_comp`: the sign does not change when
+  the conditions are followed by a complex-linear isomorphism.
+* {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapOrderedEquiv_symm_tprod`,
+  {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLinePiMapEquiv_symm_tprod`: the signs
+  multiply over coordinatewise augmented maps.
+* {forward}`Module.Ray.complexAugmentationSign_rayOfNeZero_detLineProdMapEquiv_symm_tmul`: the signs
   multiply over direct sums of two augmented maps.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Appendix A.2 (determinant lines).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (curves through fixed points and their signs).
 -/
 
@@ -100,25 +106,25 @@ variable {M N V : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Modul
   [AddCommGroup V] [Module ℝ V] [Module ℂ V] [FiniteDimensional ℝ V]
   {f : M →ₗ[ℝ] N}
 
-/-- The **complex sign of an orientation** `o` of the determinant line of `f` relative to
-conditions `g : M → V` with values in a finite-dimensional complex vector space. If the augmented
-map `f.prod g` is bijective, it is `1` when the identification `det f ≃ det V`
-(`LinearMap.detLineEquivOfBijectiveProd`) sends a vector of `o` to a complex positive element of
-`det V` (`TauCeti.IsComplexPositive`) and `-1` otherwise; if `f.prod g` is not bijective, it is
-`0`. -/
+/-- The *complex sign of an orientation* {lean}`o` of the determinant line of {lean}`f` relative to
+conditions $`g : M \to V` with values in a finite-dimensional complex vector space. If the augmented
+map {lean}`f.prod g` is bijective, it is $`1` when the identification $`\det f \simeq \det V`
+({name}`LinearMap.detLineEquivOfBijectiveProd`) sends a vector of {lean}`o` to a complex positive
+element of $`\det V` ({name}`TauCeti.IsComplexPositive`) and $`-1` otherwise; if {lean}`f.prod g` is
+not bijective, it is $`0`. -/
 def complexAugmentationSign (o : Module.Ray ℝ f.detLine) (g : M →ₗ[ℝ] V) : SignType :=
   open Classical in
   if h : Function.Bijective (f.prod g) then
     if IsComplexPositive (f.detLineEquivOfBijectiveProd g h o.someVector) then 1 else -1
   else 0
 
-/-- The complex sign of an orientation is `0` when the augmented map is not bijective. -/
+/-- The complex sign of an orientation is $`0` when the augmented map is not bijective. -/
 theorem complexAugmentationSign_of_not_bijective {g : M →ₗ[ℝ] V}
     (h : ¬ Function.Bijective (f.prod g)) (o : Module.Ray ℝ f.detLine) :
     o.complexAugmentationSign g = 0 := by
   rw [complexAugmentationSign, dite_eq_right h]
 
-/-- When the augmented map is bijective, the complex sign of an orientation is `1` or `-1`
+/-- When the augmented map is bijective, the complex sign of an orientation is $`1` or $`-1`
 according to whether the chosen vector of the orientation is sent to a complex positive
 element. -/
 theorem complexAugmentationSign_of_bijective {g : M →ₗ[ℝ] V} (h : Function.Bijective (f.prod g))
@@ -128,7 +134,7 @@ theorem complexAugmentationSign_of_bijective {g : M →ₗ[ℝ] V} (h : Function
       if IsComplexPositive (f.detLineEquivOfBijectiveProd g h o.someVector) then 1 else -1 := by
   rw [complexAugmentationSign, dite_eq_left h]
 
-/-- When the augmented map is bijective, the complex sign of an orientation is `1` or `-1`. -/
+/-- When the augmented map is bijective, the complex sign of an orientation is $`1` or $`-1`. -/
 theorem complexAugmentationSign_eq_one_or_eq_neg_one {g : M →ₗ[ℝ] V}
     (h : Function.Bijective (f.prod g)) (o : Module.Ray ℝ f.detLine) :
     o.complexAugmentationSign g = 1 ∨ o.complexAugmentationSign g = -1 := by
@@ -136,17 +142,17 @@ theorem complexAugmentationSign_eq_one_or_eq_neg_one {g : M →ₗ[ℝ] V}
   split_ifs
   exacts [Or.inl rfl, Or.inr rfl]
 
-/-- **The complex sign vanishes exactly at degenerate augmented maps**: it is `0` if and only if
-`f.prod g` is not bijective. -/
+/-- *The complex sign vanishes exactly at degenerate augmented maps*: it is $`0` if and only if
+{lean}`f.prod g` is not bijective. -/
 theorem complexAugmentationSign_eq_zero_iff {g : M →ₗ[ℝ] V} (o : Module.Ray ℝ f.detLine) :
     o.complexAugmentationSign g = 0 ↔ ¬ Function.Bijective (f.prod g) := by
   refine ⟨fun hs h ↦ ?_, fun h ↦ complexAugmentationSign_of_not_bijective h o⟩
   rcases complexAugmentationSign_eq_one_or_eq_neg_one h o with h' | h' <;>
     exact absurd (h'.symm.trans hs) (by decide)
 
-/-- **The complex sign is read off any vector of the orientation.** If `f.prod g` is bijective, the
-complex sign of the orientation of a nonzero `z` is `1` exactly when the identification
-`det f ≃ det V` sends `z` to a complex positive element. -/
+/-- *The complex sign is read off any vector of the orientation.* If {lean}`f.prod g` is bijective,
+the complex sign of the orientation of a nonzero {lean}`z` is $`1` exactly when the identification
+$`\det f \simeq \det V` sends {lean}`z` to a complex positive element. -/
 theorem complexAugmentationSign_rayOfNeZero_eq_one_iff {g : M →ₗ[ℝ] V}
     (h : Function.Bijective (f.prod g)) {z : f.detLine} (hz : z ≠ 0) :
     (rayOfNeZero ℝ z hz).complexAugmentationSign g = 1 ↔
@@ -166,9 +172,9 @@ theorem complexAugmentationSign_rayOfNeZero_eq_one_iff {g : M →ₗ[ℝ] V}
       simpa [smul_smul, inv_mul_cancel₀ hr.ne'] using h'.smul (inv_pos.2 hr))]
     decide
 
-/-- If `f.prod g` is bijective, the complex sign of the orientation of a nonzero `z` is `-1`
-exactly when the identification `det f ≃ det V` sends `z` to the negative of a complex positive
-element. -/
+/-- If {lean}`f.prod g` is bijective, the complex sign of the orientation of a nonzero {lean}`z` is
+$`-1` exactly when the identification $`\det f \simeq \det V` sends {lean}`z` to the negative of a
+complex positive element. -/
 theorem complexAugmentationSign_rayOfNeZero_eq_neg_one_iff [IsScalarTower ℝ ℂ V] {g : M →ₗ[ℝ] V}
     (h : Function.Bijective (f.prod g)) {z : f.detLine} (hz : z ≠ 0) :
     (rayOfNeZero ℝ z hz).complexAugmentationSign g = -1 ↔
@@ -183,7 +189,7 @@ theorem complexAugmentationSign_rayOfNeZero_eq_neg_one_iff [IsScalarTower ℝ �
   · refine iff_of_true rfl ((isComplexPositive_or_isComplexPositive_neg hne).resolve_left ?_)
     exact fun hpos ↦ absurd (hone.2 hpos) (by decide)
 
-/-- **The opposite orientation has the opposite complex sign.** -/
+/-- *The opposite orientation has the opposite complex sign.* -/
 @[simp]
 theorem complexAugmentationSign_neg [IsScalarTower ℝ ℂ V] {g : M →ₗ[ℝ] V}
     (o : Module.Ray ℝ f.detLine) :
@@ -212,9 +218,9 @@ section KerCoker
 variable {M' N' : Type*} [AddCommGroup M'] [Module ℝ M'] [AddCommGroup N'] [Module ℝ N']
   {f' : M' →ₗ[ℝ] N'} {g : M →ₗ[ℝ] V} {g' : M' →ₗ[ℝ] V}
 
-/-- **Complex signs agreeing on `1` are equal.** If `f.prod g` and `f'.prod g'` are bijective,
-two orientations whose complex signs are `1` together have the same complex sign, since both signs
-are `1` or `-1`. -/
+/-- *Complex signs agreeing on $`1` are equal.* If {lean}`f.prod g` and {lean}`f'.prod g'` are
+bijective, two orientations whose complex signs are $`1` together have the same complex sign, since
+both signs are $`1` or $`-1`. -/
 theorem complexAugmentationSign_eq_of_eq_one_iff (h : Function.Bijective (f.prod g))
     (h' : Function.Bijective (f'.prod g')) {o : Module.Ray ℝ f.detLine}
     {o' : Module.Ray ℝ f'.detLine}
@@ -227,11 +233,11 @@ theorem complexAugmentationSign_eq_of_eq_one_iff (h : Function.Bijective (f.prod
   · exact absurd (key.1 ht) (by rw [hs]; decide)
   · rw [hs, ht]
 
-/-- **The complex sign of the orientation corresponding to a vector of `det V`.** If `f.prod g` and
-`f'.prod g'` are bijective, with conditions in the same space `V`, the orientations of the
-elements of `det f` and `det f'` corresponding to a nonzero `c ∈ det V` under
-`LinearMap.detLineEquivOfBijectiveProd` have the same complex sign: both are `1` exactly when `c`
-is complex positive. -/
+/-- *The complex sign of the orientation corresponding to a vector of $`\det V`.* If
+{lean}`f.prod g` and {lean}`f'.prod g'` are bijective, with conditions in the same space {lean}`V`,
+the orientations of the elements of $`\det f` and $`\det f'` corresponding to a nonzero
+$`c \in \det V` under {name}`LinearMap.detLineEquivOfBijectiveProd` have the same complex sign: both
+are $`1` exactly when {lean}`c` is complex positive. -/
 theorem complexAugmentationSign_rayOfNeZero_detLineEquivOfBijectiveProd_symm
     (h : Function.Bijective (f.prod g)) (h' : Function.Bijective (f'.prod g'))
     {c : detLine ℝ V} (hc : c ≠ 0) :
@@ -244,12 +250,13 @@ theorem complexAugmentationSign_rayOfNeZero_detLineEquivOfBijectiveProd_symm
     complexAugmentationSign_rayOfNeZero_eq_one_iff h, LinearEquiv.apply_symm_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- **The complex sign is invariant under isomorphisms of kernels and cokernels.** Let `e₁` and
-`e₂` be isomorphisms of the kernels and of the cokernels of `f` and `f'`, with `e₁` compatible with
-the conditions: `g' (e₁ k) = g k` on the kernel of `f`. Carrying an orientation of the
-determinant line of `f` to that of `f'` along them (`LinearMap.detLineCongrKerCoker`) does not
-change its complex sign. For instance, the complex sign of an orientation of the determinant line
-of an elliptic operator does not depend on the Sobolev scale on which the operator is realized. -/
+/-- *The complex sign is invariant under isomorphisms of kernels and cokernels.* Let {lean}`e₁` and
+{lean}`e₂` be isomorphisms of the kernels and of the cokernels of {lean}`f` and {lean}`f'`, with
+{lean}`e₁` compatible with the conditions: {lean}`∀ k, g' (e₁ k) = g k` on the kernel of {lean}`f`.
+Carrying an orientation of the determinant line of {lean}`f` to that of {lean}`f'` along them
+({name}`LinearMap.detLineCongrKerCoker`) does not change its complex sign. For instance, the complex
+sign of an orientation of the determinant line of an elliptic operator does not depend on the
+Sobolev scale on which the operator is realized. -/
 theorem complexAugmentationSign_map_detLineCongrKerCoker
     (e₁ : LinearMap.ker f ≃ₗ[ℝ] LinearMap.ker f')
     (e₂ : (N ⧸ LinearMap.range f) ≃ₗ[ℝ] N' ⧸ LinearMap.range f') (hg : ∀ k, g' (e₁ k) = g k)
@@ -272,10 +279,10 @@ theorem complexAugmentationSign_map_detLineCongrKerCoker
   · rw [complexAugmentationSign_of_not_bijective h,
       complexAugmentationSign_of_not_bijective (mt hfg.2 h)]
 
-/-- **The complex sign is invariant under conjugation.** Transporting an orientation of the
-determinant line of `f` along a commuting square `f' ∘ e₁ = e₂ ∘ f` of isomorphisms
-(`LinearMap.detLineCongr`) does not change its complex sign, when the conditions correspond:
-`g' (e₁ m) = g m`. -/
+/-- *The complex sign is invariant under conjugation.* Transporting an orientation of the
+determinant line of {lean}`f` along a commuting square $`f' \circ e_1 = e_2 \circ f` of isomorphisms
+({name}`LinearMap.detLineCongr`) does not change its complex sign, when the conditions correspond:
+{lean}`∀ m, g' (e₁ m) = g m`. -/
 theorem complexAugmentationSign_map_detLineCongr (e₁ : M ≃ₗ[ℝ] M') (e₂ : N ≃ₗ[ℝ] N')
     (h : f' ∘ₗ e₁.toLinearMap = e₂.toLinearMap ∘ₗ f) (hg : ∀ m, g' (e₁ m) = g m)
     (o : Module.Ray ℝ f.detLine) :
@@ -286,8 +293,9 @@ theorem complexAugmentationSign_map_detLineCongr (e₁ : M ≃ₗ[ℝ] M') (e₂
 
 end KerCoker
 
-/-- For bijective `f.prod g` and a nonzero sign `s`, the complex sign of the orientation of a
-nonzero `z` is `s` exactly when `s` times the image of `z` in `det V` is complex positive. -/
+/-- For bijective {lean}`f.prod g` and a nonzero sign {lean}`s`, the complex sign of the orientation
+of a nonzero {lean}`z` is {lean}`s` exactly when {lean}`s` times the image of {lean}`z` in $`\det V`
+is complex positive. -/
 theorem complexAugmentationSign_rayOfNeZero_eq_iff [IsScalarTower ℝ ℂ V]
     {g : M →ₗ[ℝ] V} (h : Function.Bijective (f.prod g)) {z : f.detLine} (hz : z ≠ 0)
     {s : SignType} (hs : s ≠ 0) :
@@ -308,10 +316,10 @@ section Relabel
 variable [IsScalarTower ℝ ℂ V] {V' : Type*} [AddCommGroup V'] [Module ℝ V'] [Module ℂ V']
   [IsScalarTower ℝ ℂ V'] [FiniteDimensional ℝ V'] {g : M →ₗ[ℝ] V}
 
-/-- **The complex sign does not depend on how the conditions are presented**: following the
-conditions `g` by a complex-linear isomorphism `ψ : V ≃ V'` does not change the complex sign of an
-orientation. For instance, listing finitely many point conditions in another order, or grouping
-them by the components of a configuration of curves, permutes the factors of `V` complex
+/-- *The complex sign does not depend on how the conditions are presented*: following the conditions
+{lean}`g` by a complex-linear isomorphism $`\psi : V \simeq V'` does not change the complex sign of
+an orientation. For instance, listing finitely many point conditions in another order, or grouping
+them by the components of a configuration of curves, permutes the factors of {lean}`V` complex
 linearly. -/
 @[simp]
 theorem complexAugmentationSign_restrictScalars_comp (ψ : V ≃ₗ[ℂ] V')
@@ -349,12 +357,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M N V : ι → Type*} [∀ 
   [∀ i, FiniteDimensional ℝ (LinearMap.ker (f i))]
   [∀ i, FiniteDimensional ℝ (N i ⧸ LinearMap.range (f i))] {n : ℕ}
 
-/-- **Complex signs multiply over coordinatewise augmented maps.** Let `f i` be a finite family of
-maps augmented by conditions `g i` with values in complex spaces `V i`, and `e` an enumeration of
-the index set. For nonzero `xᵢ ∈ det (f i)`, the complex sign of the orientation of the element
-of `det (piMap f)` that the ordered splitting `LinearMap.detLinePiMapOrderedEquiv` gives to
-`⨂ᵢ xᵢ`, relative to the conditions `piMap g`, is the product of the complex signs of the
-orientations of the `xᵢ` relative to the `g i`. In particular it does not depend on `e`. -/
+/-- *Complex signs multiply over coordinatewise augmented maps.* Let $`f(i)` be a finite family of
+maps augmented by conditions $`g(i)` with values in complex spaces $`V(i)`, and {lean}`e` an
+enumeration of the index set. For nonzero $`x_i \in \det(f(i))`, the complex sign of the orientation
+of the element of $`\det(\operatorname{piMap}(f))` that the ordered splitting
+{name}`LinearMap.detLinePiMapOrderedEquiv` gives to $`\bigotimes_i x_i`, relative to the conditions
+$`\operatorname{piMap}(g)`, is the product of the complex signs of the orientations of the $`x_i`
+relative to the $`g(i)`. In particular it does not depend on {lean}`e`. -/
 theorem complexAugmentationSign_rayOfNeZero_detLinePiMapOrderedEquiv_symm_tprod (e : Fin n ≃ ι)
     {x : (i : ι) → (f i).detLine} (hx : ∀ i, x i ≠ 0) :
     complexAugmentationSign
@@ -383,13 +392,14 @@ theorem complexAugmentationSign_rayOfNeZero_detLinePiMapOrderedEquiv_symm_tprod 
     rw [complexAugmentationSign_of_not_bijective (mt (LinearMap.bijective_prod_piMap_iff f g).1 hb),
       Finset.prod_eq_zero (Finset.mem_univ i) (complexAugmentationSign_of_not_bijective hi _)]
 
-/-- **Complex signs multiply over coordinatewise augmented maps of even index.** For maps `f i` of
-even index, augmented by conditions `g i` with values in complex spaces `V i`, and nonzero
-`xᵢ ∈ det (f i)`, the complex sign of the orientation of the element of `det (piMap f)` that the
-order-free splitting `LinearMap.detLinePiMapEquiv` gives to `⨂ᵢ xᵢ`, relative to the conditions
-`piMap g`, is the product of the complex signs of the orientations of the `xᵢ` relative to the
-`g i`. This is the form needed for the unordered components of a configuration of curves through
-points, when their normal operators `f i` have even index. -/
+/-- *Complex signs multiply over coordinatewise augmented maps of even index.* For maps $`f(i)` of
+even index, augmented by conditions $`g(i)` with values in complex spaces $`V(i)`, and nonzero
+$`x_i \in \det(f(i))`, the complex sign of the orientation of the element of
+$`\det(\operatorname{piMap}(f))` that the order-free splitting {name}`LinearMap.detLinePiMapEquiv`
+gives to $`\bigotimes_i x_i`, relative to the conditions $`\operatorname{piMap}(g)`, is the product
+of the complex signs of the orientations of the $`x_i` relative to the $`g(i)`. This is the form
+needed for the unordered components of a configuration of curves through points, when their normal
+operators $`f(i)` have even index. -/
 theorem complexAugmentationSign_rayOfNeZero_detLinePiMapEquiv_symm_tprod
     (h : ∀ i, Even (finrank ℝ (LinearMap.ker (f i)) + finrank ℝ (N i ⧸ LinearMap.range (f i))))
     {x : (i : ι) → (f i).detLine} (hx : ∀ i, x i ≠ 0) :
@@ -412,12 +422,12 @@ variable [IsScalarTower ℝ ℂ V] {M' N' V' : Type*} [AddCommGroup M'] [Module 
   [FiniteDimensional ℝ (LinearMap.ker f)] [FiniteDimensional ℝ (N ⧸ LinearMap.range f)]
   [FiniteDimensional ℝ (LinearMap.ker f')] [FiniteDimensional ℝ (N' ⧸ LinearMap.range f')]
 
-/-- **Complex signs multiply over direct sums.** Let `f` and `f'` be maps augmented by conditions
-`g` and `g'` with values in complex spaces `V` and `V'`. For nonzero `x ∈ det f` and
-`x' ∈ det f'`, the complex sign of the orientation of their direct sum in `det (f.prodMap f')`
-(`LinearMap.detLineProdMapEquiv`), relative to the conditions `g.prodMap g'` with values in
-`V × V'`, is the product of the complex signs of the orientations of `x` and `x'` relative to `g`
-and `g'`. -/
+/-- *Complex signs multiply over direct sums.* Let {lean}`f` and {lean}`f'` be maps augmented by
+conditions {lean}`g` and {lean}`g'` with values in complex spaces {lean}`V` and {lean}`V'`. For
+nonzero $`x \in \det f` and $`x' \in \det f'`, the complex sign of the orientation of their direct
+sum in $`\det(\operatorname{prodMap}(f, f'))` ({name}`LinearMap.detLineProdMapEquiv`), relative to
+the conditions {lean}`g.prodMap g'` with values in $`V \times V'`, is the product of the complex
+signs of the orientations of {lean}`x` and {lean}`x'` relative to {lean}`g` and {lean}`g'`. -/
 theorem complexAugmentationSign_rayOfNeZero_detLineProdMapEquiv_symm_tmul {x : f.detLine}
     {x' : f'.detLine} (hx : x ≠ 0) (hx' : x' ≠ 0) :
     complexAugmentationSign

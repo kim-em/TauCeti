@@ -16,64 +16,77 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.BaseChange.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorAlgebra.BaseChange
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford action on the exterior algebra
 
-Let `Q` be a quadratic form on an `R`-module `M`, with `2` invertible in `R`. Mathlib's
-`CliffordAlgebra.equivExterior` identifies `CliffordAlgebra Q` with `ExteriorAlgebra R M` as
-modules. Transporting left multiplication along it makes the exterior algebra a module over the
-Clifford algebra, `CliffordAlgebra.exteriorAction Q`, for which `equivExterior` is an isomorphism
-from the regular module (`CliffordAlgebra.exteriorAction_apply_one`). A vector acts by exterior
+Let $`Q` be a quadratic form on an $`R`-module $`M`, with $`2` invertible in $`R`. Mathlib's
+{name}`CliffordAlgebra.equivExterior` identifies {name}`CliffordAlgebra` $`Q` with
+{name}`ExteriorAlgebra` $`R` $`M` as modules. Transporting left multiplication along it makes the
+exterior algebra a module over the Clifford algebra, {forward}`CliffordAlgebra.exteriorAction` $`Q`,
+for which {name (full := CliffordAlgebra.equivExterior)}`equivExterior` is an isomorphism from the
+regular module ({forward}`CliffordAlgebra.exteriorAction_apply_one`). A vector acts by exterior
 multiplication minus contraction,
 
-  `c(m) ω = m ∧ ω - ι(B m) ω`,  `B = QuadraticMap.associated (-Q)`,
+  $`c(m) \omega = m \land \omega - \iota(B m) \omega`, $`B` = {name}`QuadraticMap.associated` of
+  $`-Q`,
 
-(`CliffordAlgebra.exteriorAction_ι`). For a real inner product space and the geometric form
-`Q v = -‖v‖²`, `B` is the inner product, so this is the action `c(v) = ε(v) - ι(v)` of the
-Clifford algebra on differential forms at a point.
+({forward}`CliffordAlgebra.exteriorAction_ι`). For a real inner product space and the geometric form
+$`Q(v) = -\|v\|^2`, $`B` is the inner product, so this is the action
+$`c(v) = \varepsilon(v) - \iota(v)` of the Clifford algebra on differential forms at a point.
 
 The action is graded for the exterior parity: the grade involution of the exterior algebra
-intertwines `c(a)` with `c(involute a)`, and an element of parity `i` sends forms of parity `j` to
-forms of parity `i + j`. In particular even elements preserve the even and odd forms and odd
-elements, such as vectors, exchange them.
+intertwines $`c(a)` with $`c(\operatorname{involute}(a))`, and an element of parity $`i` sends forms
+of parity $`j` to forms of parity $`i + j`. In particular even elements preserve the even and odd
+forms and odd elements, such as vectors, exchange them.
 
-After extension of scalars to a commutative `R`-algebra `A`, the Clifford algebra
-`CliffordAlgebra (Q.baseChange A)` acts `A`-linearly on `A ⊗[R] ExteriorAlgebra R M`
-(`CliffordAlgebra.baseChangeExteriorAction`), through Mathlib's comparison
-`CliffordAlgebra.toBaseChange` and the factorwise action on the tensor product. When `2` is
-invertible in `A`, `ExteriorAlgebra.baseChangeEquiv` intertwines this action with
-`CliffordAlgebra.exteriorAction (Q.baseChange A)` and identifies the base-changed Chevalley map
-with `CliffordAlgebra.equivExterior (Q.baseChange A)`. For `A = ℂ` this is the Clifford action on
-complex-valued forms.
+After extension of scalars to a commutative $`R`-algebra $`A`, the Clifford algebra
+$`\operatorname{CliffordAlgebra}(\operatorname{baseChange}(A, Q))` acts $`A`-linearly on
+$`A \otimes_R \operatorname{ExteriorAlgebra}(R, M)`
+({forward}`CliffordAlgebra.baseChangeExteriorAction`), through Mathlib's comparison
+{name}`CliffordAlgebra.toBaseChange` and the factorwise action on the tensor product. When $`2` is
+invertible in $`A`, {name}`ExteriorAlgebra.baseChangeEquiv` intertwines this action with
+{forward}`CliffordAlgebra.exteriorAction` for $`\operatorname{baseChange}(A, Q)` and identifies the
+base-changed Chevalley map with {name}`CliffordAlgebra.equivExterior` for
+$`\operatorname{baseChange}(A, Q)`. For $`A = \mathbb{C}` this is the Clifford action
+on complex-valued forms.
 
 ## Main definitions
 
-* `CliffordAlgebra.exteriorAction Q`: the action of `CliffordAlgebra Q` on `ExteriorAlgebra R M`.
-* `CliffordAlgebra.baseChangeExteriorAction A Q`: the action of `CliffordAlgebra (Q.baseChange A)`
-  on `A ⊗[R] ExteriorAlgebra R M`.
+* {forward}`CliffordAlgebra.exteriorAction` $`Q`: the action of {name}`CliffordAlgebra` $`Q` on
+  {name}`ExteriorAlgebra` $`R` $`M`.
+* {forward}`CliffordAlgebra.baseChangeExteriorAction` $`A` $`Q`: the action of
+  $`\operatorname{CliffordAlgebra}(\operatorname{baseChange}(A, Q))` on
+  $`A \otimes_R \operatorname{ExteriorAlgebra}(R, M)`.
 
 ## Main results
 
-* `CliffordAlgebra.exteriorAction_ι`: a vector acts by exterior multiplication minus contraction.
-* `CliffordAlgebra.exteriorAction_apply_one`: acting on `1` is `CliffordAlgebra.equivExterior`.
-* `CliffordAlgebra.exteriorAction_involute`: the action commutes with the grade involutions.
-* `CliffordAlgebra.exteriorAction_mem_evenOdd`: the action is `ℤ/2`-graded.
-* `CliffordAlgebra.baseChangeExteriorAction_ofBaseChangeAux_tmul`,
-  `CliffordAlgebra.baseChangeExteriorAction_ι_tmul`, and
-  `CliffordAlgebra.baseChangeExteriorAction_apply_one`: the extended action on pure tensors and on
-  `1`.
-* `CliffordAlgebra.baseChangeEquiv_baseChangeExteriorAction`,
-  `CliffordAlgebra.baseChangeEquiv_equivExterior`, and
-  `CliffordAlgebra.equivExterior_symm_baseChangeEquiv`: compatibility with
-  `ExteriorAlgebra.baseChangeEquiv`.
-* `CliffordAlgebra.equivExterior_ofBaseChange` and `CliffordAlgebra.equivExterior_ofBaseChangeAux`:
-  the Chevalley map of `Q.baseChange A` on the images of `CliffordAlgebra.ofBaseChange` and
-  `CliffordAlgebra.ofBaseChangeAux`.
+* {forward}`CliffordAlgebra.exteriorAction_ι`: a vector acts by exterior multiplication minus
+  contraction.
+* {forward}`CliffordAlgebra.exteriorAction_apply_one`: acting on $`1` is
+  {name}`CliffordAlgebra.equivExterior`.
+* {forward}`CliffordAlgebra.exteriorAction_involute`: the action commutes with the grade
+  involutions.
+* {forward}`CliffordAlgebra.exteriorAction_mem_evenOdd`: the action is $`\mathbb{Z}/2`-graded.
+* {forward}`CliffordAlgebra.baseChangeExteriorAction_ofBaseChangeAux_tmul`,
+  {forward}`CliffordAlgebra.baseChangeExteriorAction_ι_tmul`, and
+  {forward}`CliffordAlgebra.baseChangeExteriorAction_apply_one`: the extended action on pure tensors
+  and on $`1`.
+* {forward}`CliffordAlgebra.baseChangeEquiv_baseChangeExteriorAction`,
+  {forward}`CliffordAlgebra.baseChangeEquiv_equivExterior`, and
+  {forward}`CliffordAlgebra.equivExterior_symm_baseChangeEquiv`: compatibility with
+  {name}`ExteriorAlgebra.baseChangeEquiv`.
+* {forward}`CliffordAlgebra.equivExterior_ofBaseChange` and
+  {forward}`CliffordAlgebra.equivExterior_ofBaseChangeAux`: the Chevalley map of
+  $`\operatorname{baseChange}(A, Q)` on the images of
+  {name}`CliffordAlgebra.ofBaseChange` and {name}`CliffordAlgebra.ofBaseChangeAux`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapters I and II.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapters I and II.
 -/
 
 public section
@@ -90,52 +103,55 @@ section Action
 
 variable (Q : QuadraticForm R M)
 
-/-- The action of `CliffordAlgebra Q` on the exterior algebra: left multiplication transported
-along `CliffordAlgebra.equivExterior`. A vector `m` acts by `ω ↦ m ∧ ω - ι(B m) ω` with
-`B = QuadraticMap.associated (-Q)` (`CliffordAlgebra.exteriorAction_ι`). -/
+/-- The action of {lean}`CliffordAlgebra Q` on the exterior algebra: left multiplication transported
+along {name}`CliffordAlgebra.equivExterior`. A vector $`m` acts by
+$`\omega \mapsto m \land \omega - \iota(B m) \omega` with $`B` = {name}`QuadraticMap.associated` of
+$`-Q` ({forward}`CliffordAlgebra.exteriorAction_ι`). -/
 def exteriorAction : CliffordAlgebra Q →ₐ[R] Module.End R (ExteriorAlgebra R M) :=
   ((equivExterior Q).conjAlgEquiv R).toAlgHom.comp (Algebra.lmul R (CliffordAlgebra Q))
 
-/-- Unfolding lemma for `CliffordAlgebra.exteriorAction`. -/
+/-- Unfolding lemma for {name}`CliffordAlgebra.exteriorAction`. -/
 theorem exteriorAction_apply (a : CliffordAlgebra Q) (x : ExteriorAlgebra R M) :
     exteriorAction Q a x = equivExterior Q (a * (equivExterior Q).symm x) :=
   (rfl)
 
-/-- **`equivExterior` is a map of Clifford modules** from the regular module to the exterior
+/-- *{name}`equivExterior` is a map of Clifford modules* from the regular module to the exterior
 algebra.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to the underlying
-`CliffordAlgebra.changeForm`, so the left-hand side is not in normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to the
+underlying {name}`CliffordAlgebra.changeForm`, so the left-hand side is not in normal form. -/
 theorem exteriorAction_equivExterior (a x : CliffordAlgebra Q) :
     exteriorAction Q a (equivExterior Q x) = equivExterior Q (a * x) := by
   rw [exteriorAction_apply, LinearEquiv.symm_apply_apply]
 
-/-- **Acting on `1` is `CliffordAlgebra.equivExterior`**: the exterior algebra is a cyclic
-Clifford module generated by `1`, isomorphic to the regular module. -/
+/-- *Acting on $`1` is {name}`CliffordAlgebra.equivExterior`*: the exterior algebra is a cyclic
+Clifford module generated by $`1`, isomorphic to the regular module. -/
 @[simp]
 theorem exteriorAction_apply_one (a : CliffordAlgebra Q) :
     exteriorAction Q a 1 = equivExterior Q a := by
   have h : equivExterior Q 1 = 1 := by simp
   rw [← h, exteriorAction_equivExterior, mul_one]
 
-/-- **A vector acts by exterior multiplication minus contraction**:
-`c(m) ω = m ∧ ω - ι(B m) ω` with `B = QuadraticMap.associated (-Q)`. -/
+/-- *A vector acts by exterior multiplication minus contraction*:
+$`c(m) \omega = m \land \omega - \iota(B m) \omega` with $`B` = {name}`QuadraticMap.associated` of
+$`-Q`. -/
 @[simp]
 theorem exteriorAction_ι (m : M) (x : ExteriorAlgebra R M) :
     exteriorAction Q (ι Q m) x =
       ExteriorAlgebra.ι R m * x - contractLeft (QuadraticMap.associated (-Q) m) x := by
   rw [exteriorAction_apply, equivExterior_ι_mul, LinearEquiv.apply_symm_apply]
 
-/-- **The action commutes with the grade involutions**:
-`involute (c(a) ω) = c(involute a) (involute ω)`. -/
+/-- *The action commutes with the grade involutions*:
+$`\operatorname{involute}(c(a) \omega) = c(\operatorname{involute}(a)) (\operatorname{involute}(\omega))`.
+-/
 theorem exteriorAction_involute (a : CliffordAlgebra Q) (x : ExteriorAlgebra R M) :
     exteriorAction Q (involute a) (involute x) = involute (exteriorAction Q a x) := by
   obtain ⟨y, rfl⟩ := (equivExterior Q).surjective x
   rw [← equivExterior_involute, exteriorAction_equivExterior, exteriorAction_equivExterior,
     ← map_mul, equivExterior_involute]
 
-/-- **The action is `ℤ/2`-graded**: an element of parity `i` sends forms of parity `j` to forms of
-parity `i + j`. -/
+/-- *The action is $`\mathbb{Z}/2`-graded*: an element of parity {lean}`i` sends forms of parity
+{lean}`j` to forms of parity $`i + j`. -/
 theorem exteriorAction_mem_evenOdd {i j : ZMod 2} {a : CliffordAlgebra Q}
     (ha : a ∈ evenOdd Q i) {x : ExteriorAlgebra R M} (hx : x ∈ evenOdd (0 : QuadraticForm R M) j) :
     exteriorAction Q a x ∈ evenOdd (0 : QuadraticForm R M) (i + j) := by
@@ -152,17 +168,18 @@ section BaseChange
 
 variable (A : Type*) [CommRing A] [Algebra R A] (Q : QuadraticForm R M)
 
-/-- The action of `CliffordAlgebra (Q.baseChange A)` on `A ⊗[R] ExteriorAlgebra R M`, for a
-commutative `R`-algebra `A`: Mathlib's comparison `CliffordAlgebra.toBaseChange` to
-`A ⊗[R] CliffordAlgebra Q`, followed by the action of `A` by scalars and of
-`CliffordAlgebra Q` by `CliffordAlgebra.exteriorAction` on the second factor. -/
+/-- The action of {lean}`CliffordAlgebra (Q.baseChange A)` on {lean}`A ⊗[R] ExteriorAlgebra R M`,
+for a commutative {lean}`R`-algebra {lean}`A`: Mathlib's comparison
+{name}`CliffordAlgebra.toBaseChange` to {lean}`A ⊗[R] CliffordAlgebra Q`, followed by the action of
+{lean}`A` by scalars and of {lean}`CliffordAlgebra Q` by {name}`CliffordAlgebra.exteriorAction` on
+the second factor. -/
 def baseChangeExteriorAction :
     CliffordAlgebra (Q.baseChange A) →ₐ[A] Module.End A (A ⊗[R] ExteriorAlgebra R M) :=
   ((LinearMap.tensorProductEnd R A (ExteriorAlgebra R M)).comp
     (Algebra.TensorProduct.map (AlgHom.id A A) (exteriorAction Q))).comp (toBaseChange A Q)
 
-/-- An element whose image under `CliffordAlgebra.toBaseChange` is a pure tensor `w ⊗ c` acts on
-pure tensors factorwise: `(w * z) ⊗ c(c) ω`. -/
+/-- An element whose image under {name}`CliffordAlgebra.toBaseChange` is a pure tensor
+$`w \otimes c` acts on pure tensors factorwise: $`(w * z) \otimes c(c) \omega`. -/
 private theorem baseChangeExteriorAction_tmul {a : CliffordAlgebra (Q.baseChange A)} {w : A}
     {c : CliffordAlgebra Q} (ha : toBaseChange A Q a = w ⊗ₜ c) (z : A) (x : ExteriorAlgebra R M) :
     baseChangeExteriorAction A Q a (z ⊗ₜ x) = (w * z) ⊗ₜ exteriorAction Q c x := by
@@ -171,7 +188,7 @@ private theorem baseChangeExteriorAction_tmul {a : CliffordAlgebra (Q.baseChange
     LinearMap.smul_apply, LinearMap.baseChange_tmul, TensorProduct.smul_tmul', smul_eq_mul]
 
 /-- The image of a real Clifford element acts on the second factor:
-`c(a) (z ⊗ ω) = z ⊗ c(a) ω`. -/
+$`c(a) (z \otimes \omega) = z \otimes c(a) \omega`. -/
 @[simp]
 theorem baseChangeExteriorAction_ofBaseChangeAux_tmul (a : CliffordAlgebra Q) (z : A)
     (x : ExteriorAlgebra R M) :
@@ -179,14 +196,16 @@ theorem baseChangeExteriorAction_ofBaseChangeAux_tmul (a : CliffordAlgebra Q) (z
       z ⊗ₜ exteriorAction Q a x := by
   rw [baseChangeExteriorAction_tmul A Q (toBaseChange_ofBaseChangeAux Q a), one_mul]
 
-/-- A vector `w ⊗ m` acts on pure tensors by `c(w ⊗ m) (z ⊗ ω) = (w z) ⊗ c(m) ω`. -/
+/-- A vector $`w \otimes m` acts on pure tensors by
+$`c(w \otimes m) (z \otimes \omega) = (w z) \otimes c(m) \omega`. -/
 @[simp]
 theorem baseChangeExteriorAction_ι_tmul (w : A) (m : M) (z : A) (x : ExteriorAlgebra R M) :
     baseChangeExteriorAction A Q (ι (Q.baseChange A) (w ⊗ₜ m)) (z ⊗ₜ x) =
       (w * z) ⊗ₜ exteriorAction Q (ι Q m) x :=
   baseChangeExteriorAction_tmul A Q (toBaseChange_ι A Q w m) z x
 
-/-- **Acting on `1` is the base-changed Chevalley map** after `CliffordAlgebra.toBaseChange`. -/
+/-- *Acting on $`1` is the base-changed Chevalley map* after {name}`CliffordAlgebra.toBaseChange`.
+-/
 @[simp]
 theorem baseChangeExteriorAction_apply_one (a : CliffordAlgebra (Q.baseChange A)) :
     baseChangeExteriorAction A Q a 1 =
@@ -204,8 +223,8 @@ section InvertibleTwo
 
 variable [Invertible (2 : A)]
 
-/-- On pure tensors, `ExteriorAlgebra.baseChangeEquiv` intertwines the generator action of
-`baseChangeExteriorAction` with that of `exteriorAction`. -/
+/-- On pure tensors, {name}`ExteriorAlgebra.baseChangeEquiv` intertwines the generator action of
+{name}`baseChangeExteriorAction` with that of {name}`exteriorAction`. -/
 private theorem baseChangeEquiv_baseChangeExteriorAction_ι_tmul (w : A) (m : M) (z : A)
     (y : ExteriorAlgebra R M) :
     ExteriorAlgebra.baseChangeEquiv R M A
@@ -257,8 +276,8 @@ private theorem baseChangeEquiv_baseChangeExteriorAction_ι_tmul (w : A) (m : M)
           (ExteriorAlgebra.baseChangeEquiv R M A (z ⊗ₜ[R] y)) := by
           rw [exteriorAction_ι]
 
-/-- **`ExteriorAlgebra.baseChangeEquiv` intertwines `baseChangeExteriorAction` with
-`exteriorAction`** on the base-changed quadratic form. -/
+/-- *{name}`ExteriorAlgebra.baseChangeEquiv` intertwines {name}`baseChangeExteriorAction` with
+{name}`exteriorAction`* on the base-changed quadratic form. -/
 @[simp]
 theorem baseChangeEquiv_baseChangeExteriorAction (a : CliffordAlgebra (Q.baseChange A))
     (x : A ⊗[R] ExteriorAlgebra R M) :
@@ -276,12 +295,12 @@ theorem baseChangeEquiv_baseChangeExteriorAction (a : CliffordAlgebra (Q.baseCha
       | add x y hx hy => simp only [map_add, hx, hy]
       | tmul z y => exact baseChangeEquiv_baseChangeExteriorAction_ι_tmul A Q w m z y
 
-/-- **The Chevalley map commutes with scalar extension**: `CliffordAlgebra.equivExterior` on
-`Q.baseChange A` agrees with the scalar extension of `equivExterior Q` along
-`CliffordAlgebra.toBaseChange` and `ExteriorAlgebra.baseChangeEquiv`.
+/-- *The Chevalley map commutes with scalar extension*: {name}`CliffordAlgebra.equivExterior` on
+{lean}`Q.baseChange A` agrees with the scalar extension of {lean}`equivExterior Q` along
+{name}`CliffordAlgebra.toBaseChange` and {name}`ExteriorAlgebra.baseChangeEquiv`.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to `CliffordAlgebra.changeForm`,
-so the left-hand side is not in normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to
+{name}`CliffordAlgebra.changeForm`, so the left-hand side is not in normal form. -/
 theorem baseChangeEquiv_equivExterior (a : CliffordAlgebra (Q.baseChange A)) :
     ExteriorAlgebra.baseChangeEquiv R M A
         ((equivExterior Q).baseChange R A _ _ (toBaseChange A Q a)) =
@@ -289,12 +308,12 @@ theorem baseChangeEquiv_equivExterior (a : CliffordAlgebra (Q.baseChange A)) :
   rw [← baseChangeExteriorAction_apply_one, baseChangeEquiv_baseChangeExteriorAction, map_one,
     exteriorAction_apply_one]
 
-/-- **The inverse Chevalley map commutes with scalar extension**: pulling back along
-`ExteriorAlgebra.baseChangeEquiv` sends `(equivExterior (Q.baseChange A)).symm` to the scalar
-extension of `(equivExterior Q).symm` followed by `CliffordAlgebra.ofBaseChange`.
+/-- *The inverse Chevalley map commutes with scalar extension*: pulling back along
+{name}`ExteriorAlgebra.baseChangeEquiv` sends {lean}`(equivExterior (Q.baseChange A)).symm` to the
+scalar extension of {lean}`(equivExterior Q).symm` followed by {name}`CliffordAlgebra.ofBaseChange`.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to `CliffordAlgebra.changeForm`,
-so the left-hand side is not in normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to
+{name}`CliffordAlgebra.changeForm`, so the left-hand side is not in normal form. -/
 theorem equivExterior_symm_baseChangeEquiv (x : A ⊗[R] ExteriorAlgebra R M) :
     (equivExterior (Q.baseChange A)).symm (ExteriorAlgebra.baseChangeEquiv R M A x) =
       ofBaseChange A Q (((equivExterior Q).baseChange R A _ _).symm x) := by
@@ -302,17 +321,18 @@ theorem equivExterior_symm_baseChangeEquiv (x : A ⊗[R] ExteriorAlgebra R M) :
   rw [LinearEquiv.apply_symm_apply, ← baseChangeEquiv_equivExterior, toBaseChange_ofBaseChange,
     LinearEquiv.apply_symm_apply]
 
-/-- **The Chevalley map on `ofBaseChange`**: `CliffordAlgebra.equivExterior` on `Q.baseChange A`
-sends `ofBaseChange A Q t` to the scalar extension of `equivExterior Q` applied to `t`, followed by
-`ExteriorAlgebra.baseChangeEquiv`. -/
+/-- *The Chevalley map on {name}`ofBaseChange`*: {name}`CliffordAlgebra.equivExterior` on
+{lean}`Q.baseChange A` sends {lean}`ofBaseChange A Q t` to the scalar extension of
+{lean}`equivExterior Q` applied to {lean}`t`, followed by {name}`ExteriorAlgebra.baseChangeEquiv`.
+-/
 theorem equivExterior_ofBaseChange (t : A ⊗[R] CliffordAlgebra Q) :
     equivExterior (Q.baseChange A) (ofBaseChange A Q t) =
       ExteriorAlgebra.baseChangeEquiv R M A ((equivExterior Q).baseChange R A _ _ t) := by
   rw [← baseChangeEquiv_equivExterior, toBaseChange_ofBaseChange]
 
-/-- **The Chevalley map on `ofBaseChangeAux`**: `CliffordAlgebra.equivExterior` on
-`Q.baseChange A` sends `ofBaseChangeAux A Q c` to
-`ExteriorAlgebra.baseChangeEquiv R M A (1 ⊗ₜ equivExterior Q c)`. -/
+/-- *The Chevalley map on {name}`ofBaseChangeAux`*: {name}`CliffordAlgebra.equivExterior` on
+{lean}`Q.baseChange A` sends {lean}`ofBaseChangeAux A Q c` to
+{lean}`ExteriorAlgebra.baseChangeEquiv R M A (1 ⊗ₜ equivExterior Q c)`. -/
 theorem equivExterior_ofBaseChangeAux (c : CliffordAlgebra Q) :
     equivExterior (Q.baseChange A) (ofBaseChangeAux A Q c) =
       ExteriorAlgebra.baseChangeEquiv R M A (1 ⊗ₜ[R] equivExterior Q c) := by

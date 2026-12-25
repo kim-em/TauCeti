@@ -9,45 +9,50 @@ public import Mathlib.Algebra.Module.LinearMap.Index
 public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.LinearAlgebra.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codimension of common kernels of functionals
 
-The common kernel of finitely many linear functionals `L i` on a vector space `V` has
-codimension the dimension of their span, whether or not `V` is finite-dimensional. Hence it has
+The common kernel of finitely many linear functionals $`L(i)` on a vector space $`V` has
+codimension the dimension of their span, whether or not $`V` is finite-dimensional. Hence it has
 codimension at most the number of functionals, with equality exactly when the functionals are
-linearly independent. Conversely, a subspace of finite codimension `n` is the common kernel of
-`n` linearly independent functionals. A linear map to any vector space that vanishes on the
+linearly independent. Conversely, a subspace of finite codimension $`n` is the common kernel of
+$`n` linearly independent functionals. A linear map to any vector space that vanishes on the
 common kernel of finitely many functionals is a combination of them with vector coefficients.
 
-Read as a statement about systems of linear equations, a subspace `W` of finite codimension is
-cut out by `finrank K (V ⧸ W)` equations and by no fewer, and a system of that minimal size is
-independent. Applied to the range of a linear map `f`, the minimal number of solvability
-conditions for `f x = y` is the dimension of the cokernel of `f`. When the kernel is also
-finite-dimensional, so that `f` is Fredholm, this number equals the dimension of the kernel
-exactly when `f` has index zero (`LinearMap.isLeast_finrank_ker_iff_index_eq_zero`).
+Read as a statement about systems of linear equations, a subspace $`W` of finite codimension is cut
+out by $`\operatorname{finrank}(K, V / W)` equations and by no fewer, and a system of that minimal
+size is independent. Applied to the range of a linear map $`f`, the minimal number of solvability
+conditions for $`f(x) = y` is the dimension of the cokernel of $`f`. When the kernel is also
+finite-dimensional, so that $`f` is Fredholm, this number equals the dimension of the kernel exactly
+when $`f` has index zero ({forward}`LinearMap.isLeast_finrank_ker_iff_index_eq_zero`).
 
 ## Main results
 
-* `Subspace.finrank_quotient_dualCoannihilator_eq`: the dual coannihilator of a
-  finite-dimensional space `W` of functionals has codimension `finrank K W`.
-* `Module.Dual.finrank_quotient_iInf_ker_eq_finrank_span`: the common kernel of finitely many
-  functionals has codimension the dimension of their span.
-* `Module.Dual.finrank_quotient_iInf_ker_le_card` and
-  `Module.Dual.linearIndependent_iff_finrank_quotient_iInf_ker_eq_card`: that codimension is at
-  most the number of functionals, with equality exactly for linearly independent families.
-* `Module.Dual.natCast_finrank_quotient_iInf_ker_le_mk`: the cardinal form of this bound for an
-  arbitrary family.
-* `Module.Dual.exists_eq_sum_smulRight_of_iInf_ker_le_ker`: a linear map vanishing on the common
-  kernel of finitely many functionals is a combination `∑ i, L i (·) • w i` of them.
-* `Module.Dual.finrank_add_ncard_setOf_forall_eq_zero_le`: if finitely many functionals have
-  trivial common kernel, at most `card ι - dim W` of them vanish on a subspace `W`.
-* `Submodule.exists_linearIndependent_iInf_ker_eq` and `Submodule.isLeast_card_iInf_ker_eq`: a
-  subspace of finite codimension `n` is the common kernel of `n` linearly independent
-  functionals, and of no fewer.
-* `LinearMap.isLeast_finrank_ker_iff_index_eq_zero`: for a linear map with finite-dimensional
-  kernel and cokernel, the dimension of the kernel is the minimal number of functionals cutting
-  out its range exactly when the map has index zero.
+* {forward}`Subspace.finrank_quotient_dualCoannihilator_eq`: the dual coannihilator of a
+  finite-dimensional space $`W` of functionals has codimension $`\operatorname{finrank}(K, W)`.
+* {forward}`Module.Dual.finrank_quotient_iInf_ker_eq_finrank_span`: the common kernel of finitely
+  many functionals has codimension the dimension of their span.
+* {forward}`Module.Dual.finrank_quotient_iInf_ker_le_card` and
+  {forward}`Module.Dual.linearIndependent_iff_finrank_quotient_iInf_ker_eq_card`: that codimension
+  is at most the number of functionals, with equality exactly for linearly independent families.
+* {forward}`Module.Dual.natCast_finrank_quotient_iInf_ker_le_mk`: the cardinal form of this bound
+  for an arbitrary family.
+* {forward}`Module.Dual.exists_eq_sum_smulRight_of_iInf_ker_le_ker`: a linear map vanishing on the
+  common kernel of finitely many functionals is a combination $`\sum_i L(i)(\cdot) \bullet w(i)` of
+  them.
+* {forward}`Module.Dual.finrank_add_ncard_setOf_forall_eq_zero_le`: if finitely many functionals
+  have trivial common kernel, at most $`\operatorname{card} \iota - \dim W` of them vanish on a
+  subspace $`W`.
+* {forward}`Submodule.exists_linearIndependent_iInf_ker_eq` and
+  {forward}`Submodule.isLeast_card_iInf_ker_eq`: a subspace of finite codimension $`n` is the common
+  kernel of $`n` linearly independent functionals, and of no fewer.
+* {forward}`LinearMap.isLeast_finrank_ker_iff_index_eq_zero`: for a linear map with
+  finite-dimensional kernel and cokernel, the dimension of the kernel is the minimal number of
+  functionals cutting out its range exactly when the map has index zero.
 -/
 
 public section
@@ -58,8 +63,8 @@ namespace Subspace
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The dual coannihilator of a finite-dimensional space `W` of functionals has codimension
-`finrank K W`. The ambient space need not be finite-dimensional. -/
+/-- The dual coannihilator of a finite-dimensional space {lean}`W` of functionals has codimension
+{lean}`finrank K W`. The ambient space need not be finite-dimensional. -/
 theorem finrank_quotient_dualCoannihilator_eq (W : Subspace K (Dual K V)) [FiniteDimensional K W] :
     finrank K (V ⧸ W.dualCoannihilator) = finrank K W := by
   -- `dual_finrank_eq` is stated for an `AddCommGroup`, while `Dual K W` is built over the
@@ -82,8 +87,8 @@ theorem finrank_quotient_iInf_ker_eq_finrank_span [Finite ι] (L : ι → Dual K
   rw [← Submodule.dualCoannihilator_span_range]
   exact Subspace.finrank_quotient_dualCoannihilator_eq _
 
-/-- Over a ring with the strong rank condition, the quotient by the common kernel of `m` linear
-functionals has `finrank` at most `m`. Over a field this is the codimension bound. -/
+/-- Over a ring with the strong rank condition, the quotient by the common kernel of $`m` linear
+functionals has {name}`finrank` at most $`m`. Over a field this is the codimension bound. -/
 theorem finrank_quotient_iInf_ker_le_card {R M : Type*} [Ring R] [StrongRankCondition R]
     [AddCommGroup M] [Module R M] [Fintype ι] (L : ι → Dual R M) :
     finrank R (M ⧸ ⨅ i, LinearMap.ker (L i)) ≤ Fintype.card ι := by
@@ -99,7 +104,7 @@ theorem linearIndependent_iff_finrank_quotient_iInf_ker_eq_card [Fintype ι] {L 
 
 /-- The codimension of the common kernel of an arbitrary family of functionals is at most the
 cardinality of the family. The bound has content when the common kernel has finite codimension;
-otherwise its left-hand side is `0` by the convention for `Module.finrank`. -/
+otherwise its left-hand side is $`0` by the convention for {name}`Module.finrank`. -/
 theorem natCast_finrank_quotient_iInf_ker_le_mk (L : ι → Dual K V) :
     (finrank K (V ⧸ ⨅ i, LinearMap.ker (L i)) : Cardinal) ≤ Cardinal.mk ι := by
   cases finite_or_infinite ι
@@ -108,9 +113,9 @@ theorem natCast_finrank_quotient_iInf_ker_le_mk (L : ι → Dual K V) :
     exact_mod_cast finrank_quotient_iInf_ker_le_card L
   · exact (Cardinal.natCast_lt_aleph0).le.trans (Cardinal.aleph0_le_mk ι)
 
-/-- If finitely many functionals `L k` are the coordinates of an injective map `V → K^ι`, then at
-most `card ι - dim W` of them vanish on a subspace `W`: the others are the coordinates of an
-injective map on `W`. -/
+/-- If finitely many functionals $`L(k)` are the coordinates of an injective map $`V \to K^{\iota}`,
+then at most $`\operatorname{card} \iota - \dim W` of them vanish on a subspace {lean}`W`: the
+others are the coordinates of an injective map on {lean}`W`. -/
 theorem finrank_add_ncard_setOf_forall_eq_zero_le [Fintype ι] {L : ι → Dual K V}
     (hL : Function.Injective (LinearMap.pi L)) (W : Submodule K V) :
     finrank K W + {k | ∀ v ∈ W, L k v = 0}.ncard ≤ Fintype.card ι := by
@@ -131,10 +136,10 @@ theorem finrank_add_ncard_setOf_forall_eq_zero_le [Fintype ι] {L : ι → Dual 
   rw [Nat.card_eq_fintype_card] at hsum
   omega
 
-/-- **A linear map vanishing on a common kernel factors through the functionals.** If a linear
-map `f : V → W` vanishes on the common kernel of finitely many functionals `L i`, then
-`f = ∑ i, L i (·) • w i` for some vectors `w i`. This is the vector-valued form of
-`mem_span_of_iInf_ker_le_ker`; neither `V` nor `W` need be finite-dimensional. -/
+/-- *A linear map vanishing on a common kernel factors through the functionals.* If a linear
+map $`f : V \to W` vanishes on the common kernel of finitely many functionals $`L(i)`, then
+$`f = \sum_i L(i)(\cdot) \bullet w(i)` for some vectors $`w(i)`. This is the vector-valued form of
+{name}`mem_span_of_iInf_ker_le_ker`; neither {lean}`V` nor {lean}`W` need be finite-dimensional. -/
 theorem exists_eq_sum_smulRight_of_iInf_ker_le_ker [Fintype ι] {W : Type*} [AddCommGroup W]
     [Module K W] {L : ι → Dual K V} {f : V →ₗ[K] W}
     (h : ⨅ i, LinearMap.ker (L i) ≤ LinearMap.ker f) :
@@ -160,7 +165,7 @@ namespace Submodule
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- A subspace of finite codimension `n` is the common kernel of `n` linearly independent
+/-- A subspace of finite codimension $`n` is the common kernel of $`n` linearly independent
 functionals: the coordinate functionals of a basis of the quotient. -/
 theorem exists_linearIndependent_iInf_ker_eq (W : Submodule K V) [FiniteDimensional K (V ⧸ W)] :
     ∃ L : Fin (finrank K (V ⧸ W)) → Dual K V,
@@ -173,7 +178,7 @@ theorem exists_linearIndependent_iInf_ker_eq (W : Submodule K V) [FiniteDimensio
   refine ⟨fun i ↦ (b.coord i).comp W.mkQ, ?_, hker⟩
   rw [Dual.linearIndependent_iff_finrank_quotient_iInf_ker_eq_card, hker, Fintype.card_fin]
 
-/-- A subspace of finite codimension is the common kernel of `finrank K (V ⧸ W)` functionals,
+/-- A subspace of finite codimension is the common kernel of {lean}`finrank K (V ⧸ W)` functionals,
 and of no smaller finite family. -/
 theorem isLeast_card_iInf_ker_eq (W : Submodule K V) [FiniteDimensional K (V ⧸ W)] :
     IsLeast {n : ℕ | ∃ L : Fin n → Dual K V, ⨅ i, LinearMap.ker (L i) = W}
@@ -190,12 +195,12 @@ namespace LinearMap
 
 variable {K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
 
-/-- For a linear map `f` with finite-dimensional cokernel, `finrank K (ker f)` is the least
-number of functionals whose common kernel is the range of `f` (the least number of solvability
-conditions for `f x = y`) if and only if `f.index = 0`. When the kernel is finite-dimensional this
-says that the dimension of the kernel is that least number exactly when `f` has index zero.
-Otherwise both sides use the convention `finrank K (ker f) = 0`, under which `f.index` is minus
-the dimension of the cokernel and is not a genuine index. -/
+/-- For a linear map {lean}`f` with finite-dimensional cokernel, {lean}`finrank K (ker f)` is the
+least number of functionals whose common kernel is the range of {lean}`f` (the least number of
+solvability conditions for $`f(x) = y`) if and only if {lean}`f.index = 0`. When the kernel is
+finite-dimensional this says that the dimension of the kernel is that least number exactly when
+{lean}`f` has index zero. Otherwise both sides use the convention {lean}`finrank K (ker f) = 0`,
+under which {lean}`f.index` is minus the dimension of the cokernel and is not a genuine index. -/
 theorem isLeast_finrank_ker_iff_index_eq_zero (f : M →ₗ[K] N)
     [FiniteDimensional K (N ⧸ range f)] :
     IsLeast {n : ℕ | ∃ L : Fin n → Dual K N, ⨅ i, ker (L i) = range f} (finrank K (ker f)) ↔

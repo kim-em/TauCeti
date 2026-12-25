@@ -10,29 +10,36 @@ public import Mathlib.Algebra.DirectSum.Module
 public import TauCeti.LinearAlgebra.End.FamilyInvariant
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.LinearAlgebra.Submodule.EqOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal scalar endomorphisms of an internal direct sum
 
-Given an internal direct sum `hV : DirectSum.IsInternal V` of submodules `V : ι → Submodule R M`
-over a commutative semiring `R`, every `t : ι → R` defines an endomorphism acting as `t i • ·` on
-`V i`, assembling into `DirectSum.IsInternal.diagonalAlgHom hV : (ι → R) →ₐ[R] Module.End R M`
-whose commutant is `Submodule.familyInvariant V`.
+Given an internal direct sum $`hV` : {forward_lean}`DirectSum.IsInternal (V : ι → Submodule R M)` of
+submodules $`V : \iota \to \operatorname{Submodule}_R(M)` over a commutative semiring $`R`, every
+$`t : \iota \to R` defines an endomorphism acting as $`t i \cdot \cdot` on $`V(i)`, assembling into
+the $`R`-algebra homomorphism {forward}`DirectSum.IsInternal.diagonalAlgHom`
+$`hV.\operatorname{diagonalAlgHom} : (\iota \to R) \to_{a[R]} \operatorname{Module.End}_R(M)`
+whose commutant is {name}`Submodule.familyInvariant` of $`V`.
 
 ## Main definitions and results
 
-* `DirectSum.IsInternal.diagonalAlgHom`, `DirectSum.IsInternal.diagonalAlgHom_apply_of_mem`,
-  `DirectSum.IsInternal.diagonalAlgHom_single_one_mem`,
-  `DirectSum.IsInternal.diagonalAlgHom_injective`: the diagonal algebra homomorphism, its action
-  on summands, coordinate projections, and injectivity.
-* `DirectSum.IsInternal.forall_commute_diagonalAlgHom_iff`: commutant is `familyInvariant V`.
+* {forward}`DirectSum.IsInternal.diagonalAlgHom`,
+  {forward}`DirectSum.IsInternal.diagonalAlgHom_apply_of_mem`,
+  {forward}`DirectSum.IsInternal.diagonalAlgHom_single_one_mem`,
+  {forward}`DirectSum.IsInternal.diagonalAlgHom_injective`: the diagonal algebra homomorphism, its
+  action on summands, coordinate projections, and injectivity.
+* {forward}`DirectSum.IsInternal.forall_commute_diagonalAlgHom_iff`: commutant is
+  $`\operatorname{familyInvariant}(V)`.
 
 ## Provenance
 
-Adapted from `New.Patching.BaseLevel.diagOp`, `formEnd_ext`, `systemAction`,
-and `localOperators.commute_heckeAction` in
-`src/Lib/GaloisRep/TaylorWiles.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's diagonal operator New.Patching.BaseLevel.diagOp, the source's
+extensionality lemma for formEnd, the source's definition systemAction, and the source's lemma that
+local operators commute with the Hecke action in the file src/Lib/GaloisRep/TaylorWiles.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -54,7 +61,8 @@ private theorem diagonalEnd_apply_of_mem (hV : DirectSum.IsInternal V) (t : ι �
     (hv : v ∈ V i) : hV.diagonalEnd t v = t i • v := by
   simp [diagonalEnd, hV.ofBijective_coeLinearMap_symm_eq_lof hv]
 
-/-- The `R`-algebra homomorphism `(ι → R) →ₐ[R] Module.End R M` acting as `t i • ·` on `V i`. -/
+/-- The {lean}`R`-algebra homomorphism {lean}`(ι → R) →ₐ[R] Module.End R M` acting as
+$`t i \cdot \cdot` on $`V(i)`. -/
 noncomputable def diagonalAlgHom (hV : DirectSum.IsInternal V) : (ι → R) →ₐ[R] Module.End R M where
   toFun := hV.diagonalEnd
   map_one' := Submodule.hom_ext_of_iSup_eq_top hV.submodule_iSup_eq_top fun i v hv ↦ by
@@ -70,12 +78,14 @@ noncomputable def diagonalAlgHom (hV : DirectSum.IsInternal V) : (ι → R) →�
   commutes' r := Submodule.hom_ext_of_iSup_eq_top hV.submodule_iSup_eq_top fun i v hv ↦ by
     simp [hV.diagonalEnd_apply_of_mem _ hv, Module.algebraMap_end_apply]
 
-/-- On the summand `V i`, `hV.diagonalAlgHom t` acts as scalar multiplication by `t i`. -/
+/-- On the summand {lean}`V i`, {lean}`hV.diagonalAlgHom t` acts as scalar multiplication by
+{lean}`t i`. -/
 theorem diagonalAlgHom_apply_of_mem (hV : DirectSum.IsInternal V) (t : ι → R) {i : ι} {v : M}
     (hv : v ∈ V i) : hV.diagonalAlgHom t v = t i • v :=
   hV.diagonalEnd_apply_of_mem t hv
 
-/-- The diagonal projection `hV.diagonalAlgHom (Pi.single i 1)` maps `M` into `V i`. -/
+/-- The diagonal projection {lean}`hV.diagonalAlgHom (Pi.single i 1)` maps {lean}`M` into
+{lean}`V i`. -/
 theorem diagonalAlgHom_single_one_mem (hV : DirectSum.IsInternal V) (i : ι) (x : M) :
     hV.diagonalAlgHom (Pi.single i 1) x ∈ V i := by
   induction x using hV.induction with
@@ -87,7 +97,8 @@ theorem diagonalAlgHom_single_one_mem (hV : DirectSum.IsInternal V) (i : ι) (x 
   | zero => simp
   | add _ _ hy hz => simp [add_mem hy hz]
 
-/-- If no two distinct scalars agree on any summand `V i`, then `hV.diagonalAlgHom` is injective. -/
+/-- If no two distinct scalars agree on any summand $`V(i)`, then {lean}`hV.diagonalAlgHom` is
+injective. -/
 theorem diagonalAlgHom_injective (hV : DirectSum.IsInternal V)
     (h_faith : ∀ i, ∀ r s : R, (∀ v ∈ V i, r • v = s • v) → r = s) :
     Function.Injective hV.diagonalAlgHom := fun s t hst ↦
@@ -95,7 +106,7 @@ theorem diagonalAlgHom_injective (hV : DirectSum.IsInternal V)
     simpa [hV.diagonalAlgHom_apply_of_mem _ hv] using LinearMap.congr_fun hst v
 
 /-- An endomorphism commutes with every diagonal operator iff it lies in
-`Submodule.familyInvariant V`. -/
+{lean}`Submodule.familyInvariant V`. -/
 theorem forall_commute_diagonalAlgHom_iff (hV : DirectSum.IsInternal V) (f : Module.End R M) :
     (∀ t : ι → R, Commute (hV.diagonalAlgHom t) f) ↔ f ∈ Submodule.familyInvariant V := by
   rw [Submodule.mem_familyInvariant]

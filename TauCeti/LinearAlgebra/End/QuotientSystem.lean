@@ -15,65 +15,72 @@ public import Mathlib.Topology.Separation.Hausdorff
 
 import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quotient systems adapted to an endomorphism
 
-Let `U` be an endomorphism of an `R`-module `M`. A *finite quotient system* for `(M, U)` is a
-downward directed family `(J i)` of `U`-stable submodules of `M` with finite quotients `M ⧸ J i`,
-such that `M` is separated (`⨅ i, J i = ⊥`) and complete (every compatible family of residues
-`x i mod J i` comes from one element of `M`) for it. Equivalently, `M` is the inverse limit of the
-finite modules `M ⧸ J i`, each carrying the endomorphism induced by `U`.
+Let $`U` be an endomorphism of an $`R`-module $`M`. A _finite quotient system_ for $`(M, U)` is a
+downward directed family $`(J i)` of $`U`-stable submodules of $`M` with finite quotients
+$`M / J i`, such that $`M` is separated ($`\inf_i J i = \bot`) and complete (every compatible
+family of residues $`x i \bmod J i` comes from one element of $`M`) for it. Equivalently, $`M` is
+the inverse limit of the finite modules $`M / J i`, each carrying the endomorphism induced by $`U`.
 
 These are the data on which Hida's ordinary projector of a profinite module is built: on each
-finite quotient `M ⧸ J i` the factorial powers of the induced endomorphism stabilise, and the
+finite quotient $`M / J i` the factorial powers of the induced endomorphism stabilise, and the
 resulting finite projectors are compatible along the system, so they glue to an endomorphism of
-`M`. The data are the submodules `J i`, not merely a topology: maps between modules with such
+$`M`. The data are the submodules $`J i`, not merely a topology: maps between modules with such
 systems have to respect them.
 
 ## Main definitions
 
-* `Module.End.FiniteQuotientSystem U ι`: a finite quotient system for `(M, U)` indexed by `ι`.
-* `Module.End.FiniteQuotientSystem.mapQ`: the endomorphism of `M ⧸ J i` induced by `U`.
-* `Module.End.FiniteQuotientSystem.ofLeComap`: the same system, regarded as one for another
-  endomorphism preserving each `J i`.
-* `Module.End.FiniteQuotientSystem.limit`: the inverse limit `lim_i M ⧸ J i`, as the submodule of
-  compatible families in `Π i, M ⧸ J i`.
-* `Module.End.FiniteQuotientSystem.limitEquiv`: the isomorphism `M ≃ lim_i M ⧸ J i`.
-* `Module.End.FiniteQuotientSystem.topology`: the inverse-limit topology on `M`, induced by the
-  maps to the discrete quotients `M ⧸ J i`.
-* `Module.End.FiniteQuotientSystem.ofIsAdicComplete`: the `I`-adic filtration `I ^ n • ⊤` of an
-  `I`-adically complete module with finite quotients, and `ofModuleFinite` for an `I`-adically
-  complete finite module, when `I` is finitely generated and `R ⧸ I` is finite.
-* `Module.End.FiniteQuotientSystem.ofFinite`: the one-term system `J = ⊥` on a module that is
-  finite as a set.
+* {forward}`Module.End.FiniteQuotientSystem`: a finite quotient system for $`(M, U)` indexed by
+  $`\iota`.
+* {forward}`Module.End.FiniteQuotientSystem.mapQ`: the endomorphism of $`M / J i` induced by $`U`.
+* {forward}`Module.End.FiniteQuotientSystem.ofLeComap`: the same system, regarded as one for another
+  endomorphism preserving each $`J i`.
+* {forward}`Module.End.FiniteQuotientSystem.limit`: the inverse limit $`\lim_i M / J i`, as the
+  submodule of compatible families in $`\Pi i, M / J i`.
+* {forward}`Module.End.FiniteQuotientSystem.limitEquiv`: the isomorphism $`M \simeq \lim_i M / J i`.
+* {forward}`Module.End.FiniteQuotientSystem.topology`: the inverse-limit topology on $`M`, induced
+  by the maps to the discrete quotients $`M / J i`.
+* {forward}`Module.End.FiniteQuotientSystem.ofIsAdicComplete`: the $`I`-adic filtration
+  $`I^n \cdot \top` of an $`I`-adically complete module with finite quotients, and
+  {forward (full := Module.End.FiniteQuotientSystem.ofModuleFinite)}`ofModuleFinite` for an
+  $`I`-adically complete finite module, when $`I` is finitely generated and $`R / I` is finite.
+* {forward}`Module.End.FiniteQuotientSystem.ofFinite`: the one-term system $`J = \bot` on a module
+  that is finite as a set.
 
 ## Main results
 
-* `Module.End.FiniteQuotientSystem.eq_iff_forall_sModEq`: two elements agree if and only if they
-  agree modulo every `J i`.
-* `Module.End.FiniteQuotientSystem.existsUnique_sModEq`: every compatible family of residues has a
-  unique limit.
-* `Module.End.FiniteQuotientSystem.hasBasis_nhds_zero`: the submodules `J i` form a basis of
-  neighbourhoods of `0` for the inverse-limit topology.
-* `Module.End.FiniteQuotientSystem.isClosedEmbedding_pi`: `M` embeds as a closed subset of the
-  product of its discrete quotients.
-* `Module.End.FiniteQuotientSystem.compactSpace`, `Module.End.FiniteQuotientSystem.t2Space`: `M` is
-  compact and Hausdorff for the inverse-limit topology.
-* `Module.End.FiniteQuotientSystem.continuous`: `U` is continuous for it; more generally a linear
-  map respecting two systems is continuous (`continuous_of_forall_exists_le_comap`).
-* `Module.End.FiniteQuotientSystem.le_comap_sub_algebraMap`,
-  `Module.End.FiniteQuotientSystem.mapQ_ofLeComap_sub_algebraMap`: every `J i` is stable under
-  `U - c`, and the system regarded as one for `U - c` induces on `M ⧸ J i` the endomorphism
-  induced by `U`, minus `c`.
-* `Module.End.FiniteQuotientSystem.isEmpty_of_infinite`: a nonzero module over an infinite
+* {forward}`Module.End.FiniteQuotientSystem.eq_iff_forall_sModEq`: two elements agree if and only if
+  they agree modulo every $`J i`.
+* {forward}`Module.End.FiniteQuotientSystem.existsUnique_sModEq`: every compatible family of
+  residues has a unique limit.
+* {forward}`Module.End.FiniteQuotientSystem.hasBasis_nhds_zero`: the submodules $`J i` form a basis
+  of neighbourhoods of $`0` for the inverse-limit topology.
+* {forward}`Module.End.FiniteQuotientSystem.isClosedEmbedding_pi`: $`M` embeds as a closed subset of
+  the product of its discrete quotients.
+* {forward}`Module.End.FiniteQuotientSystem.compactSpace`,
+  {forward}`Module.End.FiniteQuotientSystem.t2Space`: $`M` is compact and Hausdorff for the
+  inverse-limit topology.
+* {forward}`Module.End.FiniteQuotientSystem.continuous`: $`U` is continuous for it; more generally a
+  linear map respecting two systems is continuous
+  ({forward (full := Module.End.FiniteQuotientSystem.continuous_of_forall_exists_le_comap)}`continuous_of_forall_exists_le_comap`).
+* {forward}`Module.End.FiniteQuotientSystem.le_comap_sub_algebraMap`,
+  {forward}`Module.End.FiniteQuotientSystem.mapQ_ofLeComap_sub_algebraMap`: every $`J i` is stable
+  under $`U - c`, and the system regarded as one for $`U - c` induces on $`M / J i` the endomorphism
+  induced by $`U`, minus $`c`.
+* {forward}`Module.End.FiniteQuotientSystem.isEmpty_of_infinite`: a nonzero module over an infinite
   division ring has no finite quotient system.
 
 ## References
 
-* H. Hida, *Iwasawa modules attached to congruences of cusp forms*, Ann. Sci. ÉNS (4) 19 (1986),
+* H. Hida, _Iwasawa modules attached to congruences of cusp forms_, Ann. Sci. ÉNS (4) 19 (1986),
   §1, (1.17b).
-* C. Khare and J. Thorne, *Potential automorphy and the Leopoldt conjecture*, Amer. J. Math. 139
+* C. Khare and J. Thorne, _Potential automorphy and the Leopoldt conjecture_, Amer. J. Math. 139
   (2017), §2.4, proof of Lemma 2.10.
 -/
 
@@ -89,20 +96,21 @@ section Ring
 
 variable [Ring R] [Module R M]
 
-/-- A *finite quotient system* for an endomorphism `U` of `M`, indexed by `ι`: a downward directed
-family of `U`-stable submodules `J i` with finite quotients `M ⧸ J i`, for which `M` is separated
-and complete, so that `M` is the inverse limit of the finite modules `M ⧸ J i`. -/
+/-- A _finite quotient system_ for an endomorphism {lean}`U` of {lean}`M`, indexed by {lean}`ι`: a
+downward directed family of {lean}`U`-stable submodules $`J i` with finite quotients $`M / J i`, for
+which {lean}`M` is separated and complete, so that {lean}`M` is the inverse limit of the finite
+modules $`M / J i`. -/
 @[ext]
 structure FiniteQuotientSystem (U : Module.End R M) (ι : Type*) where
-  /-- The submodules `J i` of the system. -/
+  /-- The submodules $`J i` of the system. -/
   submodule : ι → Submodule R M
   /-- Any two members of the system contain a third. -/
   directed : Directed (· ≥ ·) submodule
-  /-- Each `J i` is stable under `U`. -/
+  /-- Each $`J i` is stable under {lean}`U`. -/
   le_comap : ∀ i, submodule i ≤ (submodule i).comap U
-  /-- Each quotient `M ⧸ J i` is finite. -/
+  /-- Each quotient $`M / J i` is finite. -/
   finite_quotient : ∀ i, _root_.Finite (M ⧸ submodule i)
-  /-- Separation: the `J i` have zero intersection. -/
+  /-- Separation: the $`J i` have zero intersection. -/
   iInf_eq_bot : ⨅ i, submodule i = ⊥
   /-- Completeness: every compatible family of residues is represented by one element. -/
   exists_sModEq : ∀ x : ι → M, (∀ i j, submodule i ≤ submodule j → x i ≡ x j [SMOD submodule j]) →
@@ -127,7 +135,7 @@ theorem existsUnique_sModEq (x : ι → M)
   obtain ⟨y, hy⟩ := h.exists_sModEq x hx
   exact ⟨y, hy, fun z hz ↦ h.eq_iff_forall_sModEq.2 fun i ↦ (hz i).symm.trans (hy i)⟩
 
-/-- The endomorphism of the finite quotient `M ⧸ J i` induced by `U`. -/
+/-- The endomorphism of the finite quotient $`M / J i` induced by {lean}`U`. -/
 def mapQ (i : ι) : Module.End R (M ⧸ h.submodule i) :=
   (h.submodule i).mapQ (h.submodule i) U (h.le_comap i)
 
@@ -142,15 +150,15 @@ theorem mapQ_pow_mk (i : ι) (n : ℕ) (x : M) :
   rw [mapQ, ← Submodule.mapQ_pow]
   exact mapQ_apply _ _ _ x
 
-/-- The transition map `M ⧸ J i → M ⧸ J j` intertwines the induced endomorphisms. -/
+/-- The transition map $`M / J i \to M / J j` intertwines the induced endomorphisms. -/
 theorem factor_mapQ {i j : ι} (hij : h.submodule i ≤ h.submodule j) (z : M ⧸ h.submodule i) :
     factor hij (h.mapQ i z) = h.mapQ j (factor hij z) := by
   induction z using Submodule.Quotient.induction_on with
   | H x => simp
 
-/-- A finite quotient system for `U` is one for every endomorphism `V` preserving each of its
-members: `U` enters the data only through the stability of the `J i`. The body is exposed so
-that the quotients `M ⧸ J i` of the two systems are definitionally the same. -/
+/-- A finite quotient system for {lean}`U` is one for every endomorphism {lean}`V` preserving each
+of its members: {lean}`U` enters the data only through the stability of the $`J i`. The body is
+exposed so that the quotients $`M / J i` of the two systems are definitionally the same. -/
 @[expose] def ofLeComap (V : Module.End R M) (hV : ∀ i, h.submodule i ≤ (h.submodule i).comap V) :
     V.FiniteQuotientSystem ι where
   submodule := h.submodule
@@ -166,21 +174,22 @@ theorem ofLeComap_submodule (V : Module.End R M)
     (h.ofLeComap V hV).submodule = h.submodule :=
   (rfl)
 
-/-- The endomorphism of `M ⧸ J i` that the system for `V` induces is the one induced by `V`. -/
+/-- The endomorphism of $`M / J i` that the system for {lean}`V` induces is the one induced by
+{lean}`V`. -/
 @[simp]
 theorem ofLeComap_mapQ (V : Module.End R M) (hV : ∀ i, h.submodule i ≤ (h.submodule i).comap V)
     (i : ι) : (h.ofLeComap V hV).mapQ i = (h.submodule i).mapQ (h.submodule i) V (hV i) :=
   (rfl)
 
-/-- The endomorphisms of `M ⧸ J i` induced by `U` and by an endomorphism `V` commuting with `U`
-commute. -/
+/-- The endomorphisms of $`M / J i` induced by {lean}`U` and by an endomorphism {lean}`V` commuting
+with {lean}`U` commute. -/
 theorem commute_mapQ_of_commute {V : Module.End R M}
     (hV : ∀ i, h.submodule i ≤ (h.submodule i).comap V) (hUV : Commute U V) (i : ι) :
     Commute (h.mapQ i) ((h.submodule i).mapQ (h.submodule i) V (hV i)) :=
   Submodule.commute_mapQ (h.le_comap i) (hV i) hUV
 
-/-- The inverse limit `lim_i M ⧸ J i`, realised as the submodule of `Π i, M ⧸ J i` of families
-compatible with the transition maps `M ⧸ J i → M ⧸ J j` for `J i ≤ J j`. -/
+/-- The inverse limit $`\lim_i M / J i`, realised as the submodule of $`\Pi i, M / J i` of families
+compatible with the transition maps $`M / J i \to M / J j` for $`J i \le J j`. -/
 def limit : Submodule R (Π i, M ⧸ h.submodule i) where
   carrier := {z | ∀ i j (hij : h.submodule i ≤ h.submodule j), factor hij (z i) = z j}
   add_mem' hz hw i j hij := by simp [hz i j hij, hw i j hij]
@@ -192,7 +201,7 @@ theorem mem_limit {z : Π i, M ⧸ h.submodule i} :
     z ∈ h.limit ↔ ∀ i j (hij : h.submodule i ≤ h.submodule j), factor hij (z i) = z j :=
   Iff.rfl
 
-/-- The families of residues of elements of `M` are exactly the compatible families. -/
+/-- The families of residues of elements of {lean}`M` are exactly the compatible families. -/
 theorem range_mk_eq_limit :
     Set.range (fun x i ↦ (Submodule.Quotient.mk x : M ⧸ h.submodule i)) = h.limit := by
   ext z
@@ -205,7 +214,7 @@ theorem range_mk_eq_limit :
       exact (factor_mk hij (x i)).symm
     exact ⟨y, funext fun i ↦ by rw [← hx i, ← SModEq.def]; exact (hy i).symm⟩
 
-/-- The canonical map `M → lim_i M ⧸ J i`. -/
+/-- The canonical map $`M \to \lim_i M / J i`. -/
 def toLimit : M →ₗ[R] h.limit :=
   (LinearMap.pi fun i ↦ (h.submodule i).mkQ).codRestrict h.limit fun x ↦
     h.range_mk_eq_limit.subset ⟨x, rfl⟩
@@ -239,19 +248,20 @@ theorem mk_limitEquiv_symm_apply (z : h.limit) (i : ι) :
 
 section Topology
 
-/-- The inverse-limit topology on `M` defined by a finite quotient system: the coarsest topology
-for which every quotient map `M → M ⧸ J i` is continuous, the quotients being discrete. -/
+/-- The inverse-limit topology on {lean}`M` defined by a finite quotient system: the coarsest
+topology for which every quotient map $`M \to M / J i` is continuous, the quotients being discrete.
+-/
 @[instance_reducible]
 def topology : TopologicalSpace M :=
   ⨅ i, TopologicalSpace.induced (Submodule.Quotient.mk : M → M ⧸ h.submodule i) ⊥
 
-/-- Each quotient map `M → M ⧸ J i` is continuous for the inverse-limit topology, the quotient
+/-- Each quotient map $`M \to M / J i` is continuous for the inverse-limit topology, the quotient
 being discrete. -/
 theorem continuous_mk (i : ι) :
     Continuous[h.topology, ⊥] (Submodule.Quotient.mk : M → M ⧸ h.submodule i) :=
   continuous_iInf_dom continuous_induced_dom
 
-/-- Each member `J i` of the system is open for the inverse-limit topology. -/
+/-- Each member $`J i` of the system is open for the inverse-limit topology. -/
 theorem isOpen_submodule (i : ι) : IsOpen[h.topology] (h.submodule i : Set M) := by
   have hJ : (h.submodule i : Set M) = Submodule.Quotient.mk ⁻¹' {(0 : M ⧸ h.submodule i)} := by
     ext x
@@ -262,7 +272,7 @@ theorem isOpen_submodule (i : ι) : IsOpen[h.topology] (h.submodule i : Set M) :
   rw [hJ]
   exact (h.continuous_mk i).isOpen_preimage _ (isOpen_discrete _)
 
-/-- The inverse-limit topology is induced by the map `M → Π i, M ⧸ J i` to the product of the
+/-- The inverse-limit topology is induced by the map $`M \to \Pi i, M / J i` to the product of the
 discrete quotients. -/
 theorem topology_eq_induced_pi :
     h.topology = TopologicalSpace.induced
@@ -270,8 +280,8 @@ theorem topology_eq_induced_pi :
       (Pi.topologicalSpace (t₂ := fun _ ↦ ⊥)) := by
   simp only [topology, Pi.topologicalSpace, induced_iInf, induced_compose, Function.comp_def]
 
-/-- The neighbourhoods of `x` for the inverse-limit topology have a basis given by the residue
-classes `x + J i`. -/
+/-- The neighbourhoods of {lean}`x` for the inverse-limit topology have a basis given by the residue
+classes $`x + J i`. -/
 theorem hasBasis_nhds [Nonempty ι] (x : M) :
     (@nhds M h.topology x).HasBasis (fun _ ↦ True)
       fun i ↦ {y | y ≡ x [SMOD h.submodule i]} := by
@@ -288,7 +298,7 @@ theorem hasBasis_nhds [Nonempty ι] (x : M) :
   obtain ⟨k, hki, hkj⟩ := h.directed i j
   exact ⟨k, fun _ hy ↦ SModEq.mono hki hy, fun _ hy ↦ SModEq.mono hkj hy⟩
 
-/-- The members of a finite quotient system form a basis of neighbourhoods of `0` for the
+/-- The members of a finite quotient system form a basis of neighbourhoods of $`0` for the
 inverse-limit topology. -/
 theorem hasBasis_nhds_zero [Nonempty ι] :
     (@nhds M h.topology 0).HasBasis (fun _ ↦ True) fun i ↦ (h.submodule i : Set M) := by
@@ -312,11 +322,11 @@ theorem continuous_of_forall_exists_le_comap {N : Type*} [AddCommGroup N] [Modul
   rw [hfac, continuous_iff_le_induced, ← induced_compose]
   exact (iInf_le _ i).trans (induced_mono bot_le)
 
-/-- The endomorphism `U` is continuous for the inverse-limit topology. -/
+/-- The endomorphism {lean}`U` is continuous for the inverse-limit topology. -/
 protected theorem continuous : Continuous[h.topology, h.topology] U :=
   h.continuous_of_forall_exists_le_comap h U fun i ↦ ⟨i, h.le_comap i⟩
 
-/-- The map `M → Π i, M ⧸ J i` to the product of the discrete quotients is a closed embedding
+/-- The map $`M \to \Pi i, M / J i` to the product of the discrete quotients is a closed embedding
 for the inverse-limit topology: its image is the closed subset of compatible families. -/
 theorem isClosedEmbedding_pi :
     @IsClosedEmbedding M (Π i, M ⧸ h.submodule i) h.topology
@@ -355,7 +365,7 @@ theorem t2Space : @T2Space M h.topology := by
 
 end Topology
 
-/-- A module that is finite as a set carries the one-term finite quotient system `J = ⊥`. -/
+/-- A module that is finite as a set carries the one-term finite quotient system $`J = \bot`. -/
 def ofFinite [_root_.Finite M] (U : Module.End R M) : U.FiniteQuotientSystem Unit where
   submodule _ := ⊥
   directed _ _ := ⟨(), le_rfl, le_rfl⟩
@@ -369,8 +379,9 @@ theorem ofFinite_submodule [_root_.Finite M] (U : Module.End R M) (i : Unit) :
     (ofFinite U).submodule i = ⊥ :=
   (rfl)
 
-/-- A nonzero module over an infinite division ring has no finite quotient system: a proper
-quotient is a nonzero vector space, hence infinite, so every member of a system would be `⊤`. -/
+/-- A nonzero module over an infinite division ring has no finite quotient system: a proper quotient
+is a nonzero vector space, hence infinite, so every member of a system would be
+{lean}`(⊤ : Submodule K M)`. -/
 theorem isEmpty_of_infinite {K : Type*} [DivisionRing K] [Infinite K] [Module K M] [Nontrivial M]
     (U : Module.End K M) (ι : Type*) : IsEmpty (U.FiniteQuotientSystem ι) := by
   refine ⟨fun h ↦ ?_⟩
@@ -391,8 +402,9 @@ namespace FiniteQuotientSystem
 
 variable [CommRing R] [Module R M]
 
-/-- The `I`-adic filtration `(I ^ n • ⊤)ₙ` of an `I`-adically complete module whose quotients
-`M ⧸ I ^ n • ⊤` are finite is a finite quotient system for every endomorphism. -/
+/-- The {lean}`I`-adic filtration $`(I^n \cdot \top)_n` of an {lean}`I`-adically complete module
+whose quotients $`M / I^n \cdot \top` are finite is a finite quotient system for every endomorphism.
+-/
 def ofIsAdicComplete (I : Ideal R) [IsAdicComplete I M]
     (hfin : ∀ n, _root_.Finite (M ⧸ (I ^ n • ⊤ : Submodule R M))) (U : Module.End R M) :
     U.FiniteQuotientSystem ℕ where
@@ -412,8 +424,8 @@ theorem ofIsAdicComplete_submodule (I : Ideal R) [IsAdicComplete I M]
     (ofIsAdicComplete I hfin U).submodule n = I ^ n • ⊤ :=
   (rfl)
 
-/-- For a finitely generated ideal `I` with `R ⧸ I` finite, the `I`-adic filtration of an
-`I`-adically complete finite module is a finite quotient system for every endomorphism. -/
+/-- For a finitely generated ideal {lean}`I` with $`R / I` finite, the {lean}`I`-adic filtration of
+an {lean}`I`-adically complete finite module is a finite quotient system for every endomorphism. -/
 def ofModuleFinite (I : Ideal R) (hI : I.FG) [_root_.Finite (R ⧸ I)] [Module.Finite R M]
     [IsAdicComplete I M] (U : Module.End R M) : U.FiniteQuotientSystem ℕ :=
   ofIsAdicComplete I (fun n ↦ by
@@ -429,13 +441,13 @@ theorem ofModuleFinite_submodule (I : Ideal R) (hI : I.FG) [_root_.Finite (R ⧸
 
 variable {U : Module.End R M} {ι : Type*} (h : U.FiniteQuotientSystem ι) (c : R)
 
-/-- Every member of a finite quotient system for `U` is stable under `U - c`. -/
+/-- Every member of a finite quotient system for {lean}`U` is stable under $`U - c`. -/
 theorem le_comap_sub_algebraMap (i : ι) :
     h.submodule i ≤ (h.submodule i).comap (U - algebraMap R (Module.End R M) c) :=
   Submodule.le_comap_sub_algebraMap (h.le_comap i) c
 
-/-- The endomorphism of `M ⧸ J i` that the system regarded as one for `U - c` induces is the one
-induced by `U`, minus `c`. -/
+/-- The endomorphism of $`M / J i` that the system regarded as one for $`U - c` induces is the one
+induced by {lean}`U`, minus {lean}`c`. -/
 theorem mapQ_ofLeComap_sub_algebraMap (i : ι) :
     (h.ofLeComap _ (h.le_comap_sub_algebraMap c)).mapQ i =
       h.mapQ i - algebraMap R (Module.End R (M ⧸ h.submodule i)) c := by

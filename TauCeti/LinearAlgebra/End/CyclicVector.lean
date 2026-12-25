@@ -15,30 +15,33 @@ import Mathlib.LinearAlgebra.Span.Basic
 import TauCeti.Algebra.Algebra.Subalgebra.Centralizer
 import TauCeti.Algebra.Group.Semiconj
 import TauCeti.LinearAlgebra.End.Centralizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms commuting with a family that has a cyclic vector
 
-Let `f : ι → Module.End R M` be a family of endomorphisms and `v : M` a vector such that the
-vectors `f i v` span `M`. An endomorphism commuting with every `f i` is determined by its value at
-`v`. If moreover `ι` is finite and the `f i` commute with each other, every endomorphism commuting
-with every `f i` is a linear combination of the `f i`.
+Let $`f : \iota \to \operatorname{End}_R(M)` be a family of endomorphisms and $`v : M` a vector
+such that the vectors $`f(i)(v)` span $`M`. An endomorphism commuting with every $`f(i)` is
+determined by its value at $`v`. If moreover $`\iota` is finite and the $`f(i)` commute with each
+other, every endomorphism commuting with every $`f(i)` is a linear combination of the $`f(i)`.
 
-For the iterates of a single endomorphism `T`, evaluation at a cyclic vector gives a linear
-equivalence between the centralizer of `T` and the module. The centralizer units act simply
+For the iterates of a single endomorphism $`T`, evaluation at a cyclic vector gives a linear
+equivalence between the centralizer of $`T` and the module. The centralizer units act simply
 transitively on the cyclic vectors.
 
 ## Main results
 
-* `Module.End.eq_of_commute_of_span_eq_top`: two endomorphisms commuting with every `f i` that agree
-  at `v` are equal.
-* `Module.End.exists_eq_sum_smul_of_commute`: for a finite commuting family, the endomorphisms
-  commuting with every `f i` are the linear combinations of the `f i`.
-* `Module.End.centralizerEvalEquiv`: evaluation at a cyclic vector is an equivalence.
-* `Module.End.existsUnique_unit_smul_eq_of_span_pow_eq_top`: exactly one centralizer unit carries
-  a specified cyclic vector to another.
-* `Module.End.span_pow_eq_top_of_finrank_eq_two`: a vector independent of its image is cyclic
-  on a plane.
+* {forward}`Module.End.eq_of_commute_of_span_eq_top`: two endomorphisms commuting with every $`f(i)`
+  that agree at $`v` are equal.
+* {forward}`Module.End.exists_eq_sum_smul_of_commute`: for a finite commuting family, the
+  endomorphisms commuting with every $`f(i)` are the linear combinations of the $`f(i)`.
+* {forward}`Module.End.centralizerEvalEquiv`: evaluation at a cyclic vector is an equivalence.
+* {forward}`Module.End.existsUnique_unit_smul_eq_of_span_pow_eq_top`: exactly one centralizer unit
+  carries a specified cyclic vector to another.
+* {forward}`Module.End.span_pow_eq_top_of_finrank_eq_two`: a vector independent of its image is
+  cyclic on a plane.
 -/
 
 public section
@@ -50,17 +53,17 @@ section Family
 variable {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   {f : ι → Module.End R M} {v : M}
 
-/-- If the vectors `f i v` span `M`, two endomorphisms commuting with every `f i` that agree at `v`
-are equal. -/
+/-- If the vectors $`f(i)(v)` span {lean}`M`, two endomorphisms commuting with every $`f(i)` that
+agree at {lean}`v` are equal. -/
 theorem eq_of_commute_of_span_eq_top (hv : Submodule.span R (Set.range fun i ↦ f i v) = ⊤)
     {β γ : Module.End R M} (hβ : ∀ i, Commute (f i) β) (hγ : ∀ i, Commute (f i) γ)
     (h : β v = γ v) : β = γ :=
   LinearMap.ext_on_range hv fun i ↦ by
     rw [← (hβ i).apply_apply, h, (hγ i).apply_apply]
 
-/-- **The commutant of a family with a cyclic vector.** Let `f : ι → Module.End R M` be a finite
-family of pairwise commuting endomorphisms such that the vectors `f i v` span `M`. Then every
-endomorphism commuting with every `f i` is a linear combination of the `f i`. -/
+/-- *The commutant of a family with a cyclic vector.* Let {lean}`f : ι → Module.End R M` be a finite
+family of pairwise commuting endomorphisms such that the vectors $`f(i)(v)` span {lean}`M`. Then
+every endomorphism commuting with every $`f(i)` is a linear combination of the $`f(i)`. -/
 theorem exists_eq_sum_smul_of_commute [Fintype ι]
     (hv : Submodule.span R (Set.range fun i ↦ f i v) = ⊤) (hf : ∀ i j, Commute (f i) (f j))
     {β : Module.End R M} (hβ : ∀ i, Commute (f i) β) : ∃ c : ι → R, β = ∑ i, c i • f i := by
@@ -94,7 +97,7 @@ noncomputable def centralizerEvalEquiv
       rintro _ ⟨n, rfl⟩
       exact ⟨⟨T ^ n, Subalgebra.mem_centralizer_singleton_iff.mpr (Commute.self_pow T n)⟩, rfl⟩⟩
 
-/-- The centralizer equivalence sends a commuting endomorphism to its value at `x`. -/
+/-- The centralizer equivalence sends a commuting endomorphism to its value at {lean}`x`. -/
 @[simp]
 theorem centralizerEvalEquiv_apply
     (hx : span R (Set.range fun n : ℕ ↦ (T ^ n) x) = ⊤) (f : Z) :
@@ -103,7 +106,8 @@ theorem centralizerEvalEquiv_apply
   -- through the centralizer inclusion to `f.val`, then `LinearMap.applyₗ x` evaluates it at `x`.
   rfl
 
-/-- The inverse equivalence sends `y` to the commuting endomorphism carrying `x` to `y`. -/
+/-- The inverse equivalence sends {lean}`y` to the commuting endomorphism carrying {lean}`x` to
+{lean}`y`. -/
 @[simp]
 theorem centralizerEvalEquiv_symm_apply_apply
     (hx : span R (Set.range fun n : ℕ ↦ (T ^ n) x) = ⊤) (y : M) :

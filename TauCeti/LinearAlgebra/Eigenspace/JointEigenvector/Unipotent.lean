@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 public import TauCeti.LinearAlgebra.Eigenspace.Unipotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common fixed vectors for commuting unipotent automorphisms
@@ -17,15 +20,16 @@ the resulting common fixed vector and the one-dimensional fixed submodule that i
 
 ## Main declarations
 
-* `TauCeti.exists_common_fixed_vector_of_pairwise_commute_of_isUnipotent`: a commuting family of
-  unipotent automorphisms of a nonzero finite-dimensional space has a common nonzero fixed vector.
-* `TauCeti.exists_fixed_submodule_finrank_eq_one_of_pairwise_commute_of_isUnipotent`: such a family
-  fixes a one-dimensional submodule pointwise.
+* {forward}`TauCeti.exists_common_fixed_vector_of_pairwise_commute_of_isUnipotent`: a commuting
+  family of unipotent automorphisms of a nonzero finite-dimensional space has a common nonzero fixed
+  vector.
+* {forward}`TauCeti.exists_fixed_submodule_finrank_eq_one_of_pairwise_commute_of_isUnipotent`: such
+  a family fixes a one-dimensional submodule pointwise.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 -/
 
 public section

@@ -11,53 +11,57 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.Volume
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 import TauCeti.LinearAlgebra.ExteriorPower.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similitudes on exterior powers
 
-Let `B : M →ₛₗ[σ] M →ₗ[R] R` be a `σ`-sesquilinear form on a module `M` over a commutative ring
-`R`, and let `S` be a commutative monoid of multipliers acting on `R`. A similitude of `B`
-with multiplier in `S` (an element of `LinearMap.similitudeGroup`) is a pair `(g, ν)` of a linear
-automorphism `g` of `M` and a unit `ν` of `S` with `B (g x) (g y) = ν • B x y`. For a Hermitian
-form on a module over a quadratic étale algebra `E/F` with its involution `σ`, taking `S = F`
-gives the unitary similitude group `GU_E(M)`.
+Let $`B`, a $`\sigma`-semilinear map from $`M` to the $`R`-linear maps from $`M` to $`R`, be a $`\sigma`-sesquilinear form on a module $`M` over a commutative
+ring $`R`, and let $`S` be a commutative monoid of multipliers acting on $`R`. A similitude of $`B`
+with multiplier in $`S` (an element of {name}`LinearMap.similitudeGroup`) is a pair $`(g, \nu)` of a
+linear automorphism $`g` of $`M` and a unit $`\nu` of $`S` with $`B(g(x), g(y)) = \nu \cdot B(x, y)`. For a
+Hermitian form on a module over a quadratic étale algebra $`E/F` with its involution $`\sigma`,
+taking $`S = F` gives the unitary similitude group $`\operatorname{GU}_E(M)`.
 
 This file records how similitudes interact with the exterior Gram forms
-`LinearMap.sesqExteriorPower` and with the volume `LinearMap.sesqVolume`:
+{name}`LinearMap.sesqExteriorPower` and with the volume {name}`LinearMap.sesqVolume`:
 
-* the induced automorphism `⋀ⁿ g` is a similitude of `B.sesqExteriorPower n` with multiplier
-  `ν ^ n`, and `(g, ν) ↦ (⋀ⁿ g, ν ^ n)` is a group homomorphism between the similitude groups;
+* the induced automorphism $`\bigwedge^n g` is a similitude of `B.sesqExteriorPower n` with multiplier
+  $`\nu^n`, and $`(g, \nu) \mapsto (\bigwedge^n g, \nu^n)` is a group homomorphism between the similitude groups;
 * in degree two its kernel is central in rank at least three. When the multiplier group acts
-  faithfully, the kernel on the even-rank locus `det g = ν ^ 2` consists precisely of scalar
+  faithfully, the kernel on the even-rank locus $`\det g = \nu^2` consists precisely of scalar
   actions by square roots of unity. These can include more than the two signs over a split
   algebra;
 * on a finite free module whose form has a volume that is not a zero divisor (for instance a
   nondegenerate form over a field), every similitude satisfies the determinant norm identity
-  `σ (det g) * det g = ν ^ finrank R M`. For `E/F` quadratic this is `N_{E/F} (det g) = ν ^ n`:
+  $`\sigma(\det(g)) \cdot \det(g) = \nu^{\operatorname{finrank}(R, M)}`. For $`E/F` quadratic this is $`N_{E/F} (\det g) = \nu^n`:
   the multiplier determines the norm of the determinant, though not the determinant itself.
 
-In rank four and degree two, the homomorphism is the map `g ↦ ⋀² g`, with multiplier `ν ^ 2`, from
+In rank four and degree two, the homomorphism is the map $`g \mapsto \bigwedge^2 g`, with multiplier $`\nu^2`, from
 the unitary similitude group of a Hermitian space to the similitude group of the Hermitian form
 induced on its second exterior power; this is the map underlying the exceptional isogeny of
 Ichino and Prasanna.
 
 ## Main definitions
 
-* `LinearMap.similitudeExteriorPowerHom`: the homomorphism `(g, ν) ↦ (⋀ⁿ g, ν ^ n)` from the
-  similitude group of `B` to that of `B.sesqExteriorPower n`.
+* {forward}`LinearMap.similitudeExteriorPowerHom`: the homomorphism $`(g, \nu) \mapsto (\bigwedge^n g, \nu^n)` from
+  the similitude group of $`B` to that of `B.sesqExteriorPower n`.
 
 ## Main results
 
-* `LinearMap.coe_similitudeExteriorPowerHom`: the action and the multiplier of the image.
-* `LinearMap.mem_ker_similitudeExteriorPowerHom_two_iff`,
-  `LinearMap.ker_similitudeExteriorPowerHom_two_le_center`,
-  `LinearMap.mem_ker_similitudeExteriorPowerHom_two_iff_of_det_eq`: the kernel in degree two.
-* `LinearMap.similitudeGroup_apply_det_mul_det`: the determinant norm identity
-  `σ (det g) * det g = ν ^ finrank R M` for the similitude group.
+* {forward}`LinearMap.coe_similitudeExteriorPowerHom`: the action and the multiplier of the image.
+* {forward}`LinearMap.mem_ker_similitudeExteriorPowerHom_two_iff`,
+  {forward}`LinearMap.ker_similitudeExteriorPowerHom_two_le_center`,
+  {forward}`LinearMap.mem_ker_similitudeExteriorPowerHom_two_iff_of_det_eq`: the kernel in degree
+  two.
+* {forward}`LinearMap.similitudeGroup_apply_det_mul_det`: the determinant norm identity
+  $`\sigma(\det(g)) \cdot \det(g) = \nu^{\operatorname{finrank}(R, M)}` for the similitude group.
 
 ## References
 
-* A. Ichino and K. Prasanna, *Hodge classes and the Jacquet–Langlands correspondence*, §5.1
+* A. Ichino and K. Prasanna, _Hodge classes and the Jacquet–Langlands correspondence_, §5.1
   (Proposition 5.1) and §5.2, Proposition 5.6, equations (5.7)–(5.10).
 -/
 
@@ -76,11 +80,11 @@ section Hom
 variable (B : M →ₛₗ[σ] M →ₗ[R] R) (S : Type*) [CommMonoid S] [DistribMulAction S R]
   [IsScalarTower S R R]
 
-/-- **Exterior powers of similitudes**: the homomorphism `(g, ν) ↦ (⋀ⁿ g, ν ^ n)` from the
-similitude group of `B` to the similitude group of its `n`-th exterior Gram form
-`B.sesqExteriorPower n`. That `⋀ⁿ g` scales `B.sesqExteriorPower n` by `ν ^ n` is
-`LinearMap.sesqExteriorPower_map_map_of_similitude`. The multiplier may come from a smaller ring
-of scalars, as for a Hermitian form over a quadratic extension. -/
+/-- *Exterior powers of similitudes*: the homomorphism $`(g, \nu) \mapsto (\bigwedge^n g, \nu^n)` from the similitude
+group of {lean}`B` to the similitude group of its {lean}`n`-th exterior Gram form
+{lean}`B.sesqExteriorPower n`. That $`\bigwedge^n g` scales {lean}`B.sesqExteriorPower n` by $`\nu^n` is
+{name}`LinearMap.sesqExteriorPower_map_map_of_similitude`. The multiplier may come from a smaller
+ring of scalars, as for a Hermitian form over a quadratic extension. -/
 def similitudeExteriorPowerHom (n : ℕ) :
     B.similitudeGroup S →* (B.sesqExteriorPower n).similitudeGroup S where
   toFun g := ⟨(g.val.1.exteriorPower n, g.val.2 ^ n), by
@@ -93,8 +97,8 @@ def similitudeExteriorPowerHom (n : ℕ) :
   map_mul' g h := Subtype.ext <| Prod.ext
     (h.val.1.exteriorPower_trans g.val.1 n) (mul_pow g.val.2 h.val.2 n)
 
-/-- The image of a similitude `(g, ν)` under `LinearMap.similitudeExteriorPowerHom` is
-`(⋀ⁿ g, ν ^ n)`. -/
+/-- The image of a similitude $`(g, \nu)` under {name}`LinearMap.similitudeExteriorPowerHom` is
+$`(\bigwedge^n g, \nu^n)`. -/
 @[simp]
 theorem coe_similitudeExteriorPowerHom (n : ℕ) (g : B.similitudeGroup S) :
     (B.similitudeExteriorPowerHom S n g : (⋀[R]^n M ≃ₗ[R] ⋀[R]^n M) × Sˣ) =
@@ -124,7 +128,7 @@ theorem ker_similitudeExteriorPowerHom_two_le_center {ι : Type*} (b : Basis ι 
   simp only [Subgroup.coe_mul, Prod.fst_mul, mul_apply_eq_comp]
   simp only [← LinearEquiv.coe_toLinearMap, hc, LinearMap.smul_apply, LinearMap.id_apply, map_smul]
 
-/-- On the locus `det g = ν ^ 2` in even rank at least four, the exterior-square kernel
+/-- On the locus $`\det g = \nu^2` in even rank at least four, the exterior-square kernel
 consists exactly of scalar actions by square roots of unity. The determinant condition
 makes the square of the multiplier automatic, even over rings with zero divisors. -/
 theorem mem_ker_similitudeExteriorPowerHom_two_iff_of_det_eq [Module.Free R M]
@@ -151,10 +155,10 @@ section Algebra
 
 variable {B : M →ₛₗ[σ] M →ₗ[R] R} {S : Type*} [CommSemiring S] [Algebra S R]
 
-/-- **The determinant norm identity for similitudes**: on a finite free module whose form `B` has
-a volume that is not a zero divisor, every similitude `(g, ν)` of `B` with multiplier in `S`
-satisfies `σ (det g) * det g = ν ^ finrank R M`. For a nondegenerate Hermitian form over a
-quadratic extension `E/F` with `S = F`, this is `N_{E/F} (det g) = ν ^ finrank E M`. -/
+/-- *The determinant norm identity for similitudes*: on a finite free module whose form {lean}`B`
+has a volume that is not a zero divisor, every similitude $`(g, \nu)` of {lean}`B` with multiplier
+in {lean}`S` satisfies $`\sigma(\det(g)) \cdot \det(g) = \nu^{\operatorname{finrank}(R, M)}`. For a nondegenerate Hermitian form
+over a quadratic extension $`E/F` with $`S = F`, this is $`N_{E/F}(\det(g)) = \nu^{\operatorname{finrank}(E, M)}`. -/
 theorem similitudeGroup_apply_det_mul_det [Module.Free R M]
     {d : ⋀[R]^(Module.finrank R M) M ≃ₗ[R] R} (hd : B.sesqVolume d ∈ nonZeroDivisors R)
     (g : B.similitudeGroup S) :

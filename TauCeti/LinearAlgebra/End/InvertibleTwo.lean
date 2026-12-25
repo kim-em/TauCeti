@@ -9,59 +9,77 @@ public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubling is invertible on a real vector space
 
-For a real vector space `N`, multiplication by `2` is a bijection, so the doubling map is a unit
-of the endomorphism ring — and it remains one when `N` is regarded only as a `ℤ`-module, where
-`2` itself is not invertible. This file records that as an `Invertible (2 : Module.End ℤ N)`
-instance, together with the rewrite rule identifying its inverse with the real scalar `(2 : ℝ)⁻¹`.
+For a real vector space $`N`, multiplication by $`2` is a bijection, so the doubling map is a unit
+of the endomorphism ring — and it remains one when $`N` is regarded only as a $`\mathbb{Z}`-module,
+where $`2` itself is not invertible. This file records that as an
+{name}`Invertible` $`2` in {name}`Module.End` over $`\mathbb{Z}` of $`N` instance,
+{forward}`TauCeti.instInvertibleTwoModuleEndInt`, together with the rewrite rule identifying its
+inverse with the real scalar $`(2 : \mathbb{R})^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.invertibleTwoModuleEnd`: for an `R`-module `N` that is also a module over a semiring
-  `S` in which `2` is invertible, doubling is invertible on the `R`-endomorphisms of `N`. No
-  compatibility between the two actions is assumed: halving by `⅟(2 : S)` is automatically
-  `R`-linear, since it inverts the additive map `x ↦ x + x`.
+* {forward}`TauCeti.invertibleTwoModuleEnd`: for an $`R`-module $`N` that is also a module over a
+  semiring $`S` in which $`2` is invertible, doubling is invertible on the $`R`-endomorphisms of
+  $`N`. No compatibility between the two actions is assumed: halving by $`(2 : S)^{-1}` is
+  automatically $`R`-linear, since it inverts the additive map $`x \mapsto x + x`.
 
 ## Main results
 
-* `TauCeti.invOf_two_moduleEnd_apply`: the inverse of doubling is halving by the `S`-scalar,
-  for whichever `Invertible (2 : Module.End R N)` instance is in scope.
-* `TauCeti.half_moduleEnd_apply_eq_inv_two_smul`: on a real vector space, that inverse acts as
-  the scalar `(2 : ℝ)⁻¹`. This extends Mathlib's `QuadraticMap.half_moduleEnd_apply_eq_half_smul`
-  to scalar rings `R` such as `ℤ`, where its `Invertible (2 : R)` hypothesis is unavailable; here
-  the halving scalar comes from the real structure instead of from the ring.
-* `TauCeti.instInvertibleTwoModuleEndInt`: the instance for `R = ℤ` and `S = ℝ`, so that
-  doubling is invertible on any real vector space viewed as an endomorphism of its underlying
-  `ℤ`-module.
+* {forward}`TauCeti.invOf_two_moduleEnd_apply`: the inverse of doubling is halving by the
+  $`S`-scalar, for whichever {name}`Invertible` $`2` in {name}`Module.End` over $`R` of $`N`
+  instance is in scope.
+* {forward}`TauCeti.half_moduleEnd_apply_eq_inv_two_smul`: on a real vector space, that inverse acts
+  as the scalar $`(2 : \mathbb{R})^{-1}`. This extends Mathlib's
+  {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.half_moduleEnd_apply_eq_half_smul`
+  to scalar rings $`R` such as $`\mathbb{Z}`, where its {name}`Invertible` $`(2 : R)` hypothesis is
+  unavailable; here the halving scalar comes from the real structure instead of from the ring.
+* {forward}`TauCeti.instInvertibleTwoModuleEndInt`: the instance for $`R = \mathbb{Z}` and
+  $`S = \mathbb{R}`, so that doubling is invertible on any real vector space viewed as an
+  endomorphism of its underlying $`\mathbb{Z}`-module.
 
 ## The consumer this exists for
 
 Mathlib builds the bilinear map associated with a quadratic map by halving the polar form:
-`QuadraticMap.associatedHom` is `⅟(2 : Module.End R N) • QuadraticMap.polarBilin`, with
-`QuadraticMap.associated'` the `ℤ`-linear specialisation. Halving needs
-`Invertible (2 : Module.End R N)`, and Mathlib's docstring for `associatedHom` names exactly the
-case this file supplies:
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associatedHom` is
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.polarBilin` scaled by
+the inverse {name (full := Invertible.invOf)}`invOf` of $`2` in {name}`Module.End` over $`R` of
+$`N`, with
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associated'` the
+$`\mathbb{Z}`-linear specialisation. Halving needs {name}`Invertible` $`2` in {name}`Module.End`
+over $`R` of $`N`, and Mathlib's docstring for
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associatedHom` names
+exactly the case this file supplies:
 
 > Note that this makes the bijection available in more cases than the simpler condition
-> `Invertible (2 : R)`, e.g., when `R = ℤ` and `N = ℝ`.
+> {name}`Invertible` $`(2 : R)`, e.g., when $`R = \mathbb{Z}` and $`N = \mathbb{R}`.
 
-Mathlib provides no instance reaching it: its only route is
-`[Invertible (2 : R)] → Invertible (2 : Module.End R M)`, which for `R = ℤ` asks for
-`Invertible (2 : ℤ)` and fails. With the instance below, `associated'` and its API —
-`associated_apply`, `associated_isSymm`, `associated_flip`, `associated_eq_self_apply` — become
-usable on `ℤ`-quadratic maps with values in a real vector space.
+Mathlib provides no instance reaching it: its only route is an instance taking {name}`Invertible`
+$`(2 : R)` to {name}`Invertible` $`2` in {name}`Module.End` over $`R` of $`M`, which for
+$`R = \mathbb{Z}` asks for {lean}`Invertible (2 : ℤ)` and fails. With the instance below,
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associated'` and its API
+— {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associated_apply`,
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associated_isSymm`,
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associated_flip`,
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.associated_eq_self_apply`
+— become usable on
+$`\mathbb{Z}`-quadratic maps with values in a real vector space.
 
 ## Implementation notes
 
-The construction is stated for general semirings `R` and `S` but is a `def` rather than an
-`instance`, because `S` appears nowhere in the conclusion `Invertible (2 : Module.End R N)` and
-so could never be inferred by instance search. Instances are registered by applying it to the
-rings that are wanted; `R = ℤ`, `S = ℝ` is the one this repository needs. Registering it for a
-general `R` would overlap Mathlib's `Invertible (2 : R)` instance (for example at `R = ℝ`) with
-a different, non-defeq inverse.
+The construction is stated for general semirings $`R` and $`S` but is a {lit}`def` rather than an
+{attr}`instance`, because $`S` appears nowhere in the conclusion {name}`Invertible` $`2` in
+{name}`Module.End` over $`R` of $`N` and so could never be inferred by instance search. Instances
+are registered by applying it to the rings that are wanted; $`R = \mathbb{Z}`, $`S = \mathbb{R}` is
+the one this repository needs. Registering it for a general $`R` would overlap Mathlib's
+{name}`Invertible` $`(2 : R)` instance (for example at $`R = \mathbb{R}`) with a different,
+non-defeq inverse.
 
 -/
 
@@ -73,9 +91,10 @@ section General
 
 variable {R N : Type*} [Semiring R] [AddCommMonoid N] [Module R N]
 
-/-- **Doubling is invertible on the `R`-endomorphisms of a module that also carries an action of a
-semiring `S` in which `2` is invertible.** The inverse is halving by `⅟(2 : S)`, which is
-automatically `R`-linear: no compatibility between the `R`- and `S`-actions is needed. -/
+/-- *Doubling is invertible on the {lean}`R`-endomorphisms of a module that also carries an action
+of a semiring {lean}`S` in which $`2` is invertible.* The inverse is halving by {lean}`⅟(2 : S)`,
+which is automatically {lean}`R`-linear: no compatibility between the {lean}`R`- and
+{lean}`S`-actions is needed. -/
 -- A `def`, not an `instance`: `S` occurs nowhere in the conclusion, so instance search could never
 -- infer it. Instances are registered for the scalar rings that are wanted, `ℝ` below.
 @[instance_reducible]
@@ -91,8 +110,8 @@ noncomputable def invertibleTwoModuleEnd (S : Type*) [Semiring S] [Module S N]
     invOf_mul_self := LinearMap.ext half_double
     mul_invOf_self := LinearMap.ext double_half }
 
-/-- **The inverse of doubling is halving by the scalar**, for whichever
-`Invertible (2 : Module.End R N)` instance is in scope. -/
+/-- *The inverse of doubling is halving by the scalar*, for whichever
+{lean}`Invertible (2 : Module.End R N)` instance is in scope. -/
 -- Instance-independent because the inverse `y` of doubling satisfies `y x + y x = x`, and halving
 -- by `⅟(2 : S)` recovers `y x` from that sum; the proof never unfolds `invertibleTwoModuleEnd`,
 -- so the definition needs no `@[expose]`.
@@ -103,8 +122,8 @@ theorem invOf_two_moduleEnd_apply (S : Type*) [Semiring S] [Module S N] [Inverti
   rw [mul_apply_eq_comp, Module.End.ofNat_apply, two_nsmul, one_apply_eq_self] at h
   conv_rhs => rw [← h, smul_add, invOf_two_smul_add_invOf_two_smul]
 
-/-- The inverse of doubling acts as the real scalar `(2 : ℝ)⁻¹`, for whichever
-`Invertible (2 : Module.End R N)` instance is in scope. -/
+/-- The inverse of doubling acts as the real scalar $`(2 : \mathbb{R})^{-1}`, for whichever
+{lean}`Invertible (2 : Module.End R N)` instance is in scope. -/
 -- Stated with function application rather than `•`, because `simp` normalises a `Module.End`
 -- action to application (`Module.End.smul_def`).
 @[simp]
@@ -114,7 +133,7 @@ theorem half_moduleEnd_apply_eq_inv_two_smul [Module ℝ N] [Invertible (2 : Mod
 
 end General
 
-/-- **Doubling is invertible on a real vector space**, as an endomorphism of its `ℤ`-module
+/-- *Doubling is invertible on a real vector space*, as an endomorphism of its $`\mathbb{Z}`-module
 structure. -/
 -- Registered for `ℤ` only; see the implementation notes. Named rather than anonymous: Lean's
 -- generated name for the anonymous form carries an underscore

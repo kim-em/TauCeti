@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso true
+
 /-!
 # Codimension of a common kernel
 
@@ -21,7 +23,7 @@ namespace LinearMap
 
 /-- The codimension of the common kernel of finitely many maps is bounded by the sum of the
 ranks of the maps. The bound counts image dimensions, even for infinite-dimensional targets.
-For an infinite-dimensional source the left-hand `finrank` is zero. -/
+For an infinite-dimensional source the left-hand {name}`Module.finrank` is zero. -/
 theorem finrank_le_finrank_iInf_ker_add_sum_finrank_range {K V ι : Type*} {W : ι → Type*}
     [DivisionRing K] [AddCommGroup V] [Module K V] [Fintype ι]
     [∀ i, AddCommGroup (W i)] [∀ i, Module K (W i)] (f : ∀ i, V →ₗ[K] W i) :

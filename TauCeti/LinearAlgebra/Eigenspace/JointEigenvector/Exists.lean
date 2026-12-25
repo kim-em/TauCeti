@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of joint eigenvectors for commuting endomorphisms
@@ -19,38 +22,38 @@ endomorphism is scalar, or the eigenspace of a nonscalar member is a nonzero pro
 preserved by the whole family.  Over an algebraically closed field, the triangularizability
 hypothesis is automatic.
 
-For a group representation with commuting, triangularizable image, such a joint eigenvector
-exists.  The general `MonoidHom.unitHomOfJointEigenvector` construction from
-`JointEigenvector/Basic.lean` packages its eigenvalue function as a unit-valued character.  Thus
-every such representation has a one-dimensional submodule on which the group acts through that
-character.  Over an algebraically closed field, triangularizability is automatic.  This is the
-abelian base step for the fixed-line induction in the Lie--Kolchin theorem.
+For a group representation with commuting, triangularizable image, such a joint eigenvector exists.
+The general {name}`MonoidHom.unitHomOfJointEigenvector` construction from
+{module}`TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic` packages its eigenvalue function
+as a unit-valued character. Thus every such representation has a one-dimensional submodule on which
+the group acts through that character. Over an algebraically closed field, triangularizability is
+automatic. This is the abelian base step for the fixed-line induction in the Lie--Kolchin theorem.
 
 ## Main declarations
 
-* `TauCeti.exists_jointEigenvector_of_pairwise_commute`: a commuting triangularizable family has
-  a joint eigenvector.
-* `TauCeti.exists_iInf_eigenspace_ne_bot_of_pairwise_commute`: the same result in the joint
+* {forward}`TauCeti.exists_jointEigenvector_of_pairwise_commute`: a commuting triangularizable
+  family has a joint eigenvector.
+* {forward}`TauCeti.exists_iInf_eigenspace_ne_bot_of_pairwise_commute`: the same result in the joint
   eigenspace API.
-* `TauCeti.exists_fixed_submodule_finrank_eq_one_of_exists_common_fixed_vector`: a common nonzero
-  fixed vector spans a pointwise-fixed line.
-* `TauCeti.exists_unitHom_jointEigenvector_of_pairwise_commute`: a group representation with
-  commuting, triangularizable image has a joint eigenvector whose eigenvalues form a unit-valued
-  character.
-* `TauCeti.exists_unitHom_submodule_finrank_eq_one_of_pairwise_commute`: the resulting
+* {forward}`TauCeti.exists_fixed_submodule_finrank_eq_one_of_exists_common_fixed_vector`: a common
+  nonzero fixed vector spans a pointwise-fixed line.
+* {forward}`TauCeti.exists_unitHom_jointEigenvector_of_pairwise_commute`: a group representation
+  with commuting, triangularizable image has a joint eigenvector whose eigenvalues form a
+  unit-valued character.
+* {forward}`TauCeti.exists_unitHom_submodule_finrank_eq_one_of_pairwise_commute`: the resulting
   one-dimensional submodule, together with the character through which the group acts on it.
-* `TauCeti.exists_mem_ne_zero_forall_apply_eq_smul_of_linearMap`: over an arbitrary field, a
-  nonvanishing joint `η`-eigenmap on a finite-dimensional stable subspace yields a nonzero joint
-  `η`-eigenvector.
+* {forward}`TauCeti.exists_mem_ne_zero_forall_apply_eq_smul_of_linearMap`: over an arbitrary field,
+  a nonvanishing joint $`\eta`-eigenmap on a finite-dimensional stable subspace yields a nonzero
+  joint $`\eta`-eigenvector.
 
-* `MonoidHom.exists_jointEigenvector_mem_of_apply_eq_smul`: a commuting monoid homomorphism
+* {forward}`MonoidHom.exists_jointEigenvector_mem_of_apply_eq_smul`: a commuting monoid homomorphism
   preserving a finite-dimensional submodule extends prescribed eigenvalues on a nonzero vector to
   a joint eigenvector and monoid character.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Lemma 2.4.2(i): over an algebraically closed field,
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Lemma 2.4.2(i): over an algebraically closed field,
   a set of pairwise commuting matrices is simultaneously conjugate into the upper-triangular
   matrices, by the induction on an eigenspace of a non-scalar member that is used here.  The
   results below take triangularizability as a hypothesis instead, so that they also apply over a
@@ -58,15 +61,23 @@ abelian base step for the fixed-line induction in the Lie--Kolchin theorem.
 
 ## Provenance
 
-* `MonoidHom.exists_jointEigenvector_mem_of_apply_eq_smul` is adapted from `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.exists_sorted_isIwahoriEigen_of_diagGL_smul`), extracting the linear-algebra core over an
-  arbitrary algebraically closed field `K` and finite-dimensional invariant submodule `S`.
-* `TauCeti.exists_mem_ne_zero_forall_apply_eq_smul_of_linearMap` is adapted from `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `cf8d57980d503952316f62ee86a46790e7d60e8c`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/General/LinearAlgebra/Eigenvalues.lean`
-  (`New.exists_eigenvector_of_functional`).
+* {forward}`MonoidHom.exists_jointEigenvector_mem_of_apply_eq_smul` is adapted from grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's lemma on sorted Iwahori eigenvectors from diagonal scalar actions), extracting the
+  linear-algebra core over an arbitrary algebraically closed field $`K` and finite-dimensional
+  invariant submodule $`S`.
+* {forward}`TauCeti.exists_mem_ne_zero_forall_apply_eq_smul_of_linearMap` is adapted from grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [cf8d57980d503952316f62ee86a46790e7d60e8c][grhlean-cf8d579], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/General/LinearAlgebra/Eigenvalues.lean][Eigenvalues]
+  (the source's lemma on eigenvectors from a functional).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-cf8d579]: https://github.com/lsernau/grh-lean/tree/cf8d57980d503952316f62ee86a46790e7d60e8c
+[Eigenvalues]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/Eigenvalues.lean
 -/
 
 public section
@@ -247,9 +258,9 @@ section Eigenmap
 
 variable {K V W ι : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- If `f : Module.End K V` acts on a finite-dimensional space `V`, and a linear map
-`L : V →ₗ[K] W` is nonzero on `V` and satisfies `L (f x) = μ • L x` for all `x`, then `L` is
-nonzero on the maximal generalized `μ`-eigenspace of `f`. -/
+/-- If {lean}`f : Module.End K V` acts on a finite-dimensional space {lean}`V`, and a linear map
+{lean}`L : V →ₗ[K] W` is nonzero on {lean}`V` and satisfies {lean}`∀ x, L (f x) = μ • L x` for all
+$`x`, then {lean}`L` is nonzero on the maximal generalized {lean}`μ`-eigenspace of {lean}`f`. -/
 theorem exists_mem_maxGenEigenspace_map_ne_zero [Module.Finite K V] {f : Module.End K V} {μ : K}
     {L : V →ₗ[K] W} (hL_ne : ∃ x, L x ≠ 0) (hL : ∀ x, L (f x) = μ • L x) :
     ∃ x ∈ f.maxGenEigenspace μ, L x ≠ 0 := by
@@ -266,9 +277,10 @@ theorem exists_mem_maxGenEigenspace_map_ne_zero [Module.Finite K V] {f : Module.
     rw [← add_zero (L k), ← hrange, ← map_add, hkr]
   exact hsum.symm ▸ hx₀
 
-/-- Over any field `K`, if `f : ι → Module.End K V` preserves a finite-dimensional subspace `S ≤ V`
-and commutes on `S`, and `L : V →ₗ[K] W` does not vanish on `S` and satisfies
-`L (f i x) = η i • L x` on `S`, then `S` contains a nonzero joint `η`-eigenvector of `f`. -/
+/-- Over any field {lean}`K`, if {lean}`f : ι → Module.End K V` preserves a finite-dimensional
+subspace $`S \le V` and commutes on {lean}`S`, and {lean}`L : V →ₗ[K] W` does not vanish on
+{lean}`S` and satisfies {lean}`∀ i, ∀ x ∈ S, L (f i x) = η i • L x` on {lean}`S`, then {lean}`S`
+contains a nonzero joint {lean}`η`-eigenvector of {lean}`f`. -/
 theorem exists_mem_ne_zero_forall_apply_eq_smul_of_linearMap {S : Submodule K V} [Module.Finite K S]
     {f : ι → Module.End K V} (hS : ∀ i, ∀ x ∈ S, f i x ∈ S)
     (hcomm : ∀ i j, ∀ x ∈ S, f i (f j x) = f j (f i x)) {η : ι → K} {L : V →ₗ[K] W}
@@ -322,10 +334,11 @@ section
 
 variable {K E T ι : Type*} [Field K] [IsAlgClosed K] [AddCommGroup E] [Module K E] [Monoid T]
 
-/-- Over an algebraically closed field, if a monoid homomorphism `ρ : T →* Module.End K E` has
-pairwise-commuting image and preserves a finite-dimensional submodule `S`, then any nonzero vector
-`x ∈ S` with prescribed `ρ (u i)`-eigenvalues `τ i` yields a nonzero joint eigenvector `y ∈ S`
-whose monoid character `χ : T →* K` satisfies `χ (u i) = τ i`. -/
+/-- Over an algebraically closed field, if a monoid homomorphism {lean}`ρ : T →* Module.End K E` has
+pairwise-commuting image and preserves a finite-dimensional submodule {lean}`S`, then any nonzero
+vector $`x \in S` with prescribed $`\rho(u(i))`-eigenvalues $`\tau i` yields a nonzero joint
+eigenvector $`y \in S` whose monoid character $`\chi`, a monoid homomorphism {lean}`T →* K`,
+satisfies $`\chi(u(i)) = \tau(i)`. -/
 theorem MonoidHom.exists_jointEigenvector_mem_of_apply_eq_smul
     (ρ : T →* Module.End K E) (hcomm : ∀ t t' : T, Commute (ρ t) (ρ t'))
     (S : Submodule K E) [FiniteDimensional K S] (hS : ∀ t : T, Set.MapsTo (ρ t) S S)

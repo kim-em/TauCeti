@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.SimpleModule.Basic
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms preserving a submodule family and their centralizer
 
@@ -23,13 +25,13 @@ ones. It supplies the linear-algebra step in the normal-subgroup kernel argument
 points act by scalars on character spaces, and centralizing their family-invariant endomorphisms
 forces preservation of a Chevalley line inside one character space.
 
-The construction uses Mathlib's `Submodule.compatibleMaps`, `Submodule.projection`, and
-`LinearMap.IsIdempotentElem.commute_iff_of_isUnit`.
+The construction uses Mathlib's {name}`Submodule.compatibleMaps`, {name}`Submodule.projection`, and
+{name}`LinearMap.IsIdempotentElem.commute_iff_of_isUnit`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
-* A. Borel, *Linear Algebraic Groups*, §5.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
+* A. Borel, _Linear Algebraic Groups_, §5.5.
 -/
 
 public section

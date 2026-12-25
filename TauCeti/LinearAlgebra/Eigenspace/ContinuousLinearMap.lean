@@ -7,16 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of continuous linear endomorphisms of complete spaces
 
-An eigenspace of a continuous linear endomorphism `f` of a Hausdorff topological module is closed
-(`ContinuousLinearMap.isClosed_eigenspace`). So in a complete space it is complete
-(`ContinuousLinearMap.completeSpace_eigenspace`), and operators between eigenspaces of continuous
-linear endomorphisms of Banach spaces, such as the restrictions
-`ContinuousLinearMap.restrictEigenspace` of an operator intertwining two endomorphisms, are again
-operators between Banach spaces.
+An eigenspace of a continuous linear endomorphism $`f` of a Hausdorff topological module is closed
+({name}`ContinuousLinearMap.isClosed_eigenspace`). So in a complete space it is complete
+({forward}`ContinuousLinearMap.completeSpace_eigenspace`), and operators between eigenspaces of
+continuous linear endomorphisms of Banach spaces, such as the restrictions
+{name (scope := "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Involution")}`ContinuousLinearMap.restrictEigenspace`
+of an operator intertwining two endomorphisms, are again operators between Banach spaces.
 -/
 
 public section

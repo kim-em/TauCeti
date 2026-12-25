@@ -7,25 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.ExteriorPower.LinearForms
 
+set_option doc.verso true
+
 /-!
 # Recovering a subspace from wedges
 
-For a submodule `U` of the space of Plücker coordinates of `p` vectors, `recoverSpan p U`
-consists of the vectors `u` such that every wedge having `u` as a factor lies in `U`.
-This is a submodule: with all other factors fixed, taking a wedge is linear in `u`.
+For a submodule $`U` of the space of Plücker coordinates of $`p` vectors,
+$`\operatorname{recoverSpan}(p, U)` consists of the vectors $`u` such that every wedge having $`u`
+as a factor lies in $`U`. This is a submodule: with all other factors fixed, taking a wedge is
+linear in $`u`.
 
-If `x` is a basis of an `N`-dimensional vector space and `k + p = N`, then
-`recoverSpan p (wedgeSpan k p x)` is exactly the span of the first `k` basis vectors.
-Thus a subspace can be recovered from the hyperplane spanned by the wedges meeting it,
-without choosing a basis of that hyperplane. In particular, finiteness of a family of
+If $`x` is a basis of an $`N`-dimensional vector space and $`k + p = N`, then
+$`\operatorname{recoverSpan}(p, \operatorname{wedgeSpan}(k, p, x))` is exactly the span of the first
+$`k` basis vectors. Thus a subspace can be recovered from the hyperplane spanned by the wedges
+meeting it, without choosing a basis of that hyperplane. In particular, finiteness of a family of
 such hyperplanes gives finiteness of the recovered subspaces by taking an image.
 
-The recovery identity uses `mem_span_iff_forall_plucker_mem_wedgeSpan`, the coordinate
-form of Bombieri–Gubler's Lemma 7.5.33 established in `LinearForms.lean`.
+The recovery identity uses
+{name (full := TauCeti.mem_span_iff_forall_plucker_mem_wedgeSpan)}`mem_span_iff_forall_plucker_mem_wedgeSpan`,
+the coordinate form of Bombieri–Gubler's Lemma 7.5.33 established in
+{module}`TauCeti.LinearAlgebra.ExteriorPower.LinearForms`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Lemma 7.5.33 and the end of the proof of Theorem 7.2.2.
 -/
 
@@ -37,8 +42,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι]
 
-/-- The vectors all of whose `p`-fold wedges lie in `U`. Equivalently, the intersection,
-over all choices of the other factors, of the inverse images of `U` under wedging with
+/-- The vectors all of whose {lean}`p`-fold wedges lie in {lean}`U`. Equivalently, the intersection,
+over all choices of the other factors, of the inverse images of {lean}`U` under wedging with
 those factors. -/
 noncomputable def recoverSpan (p : ℕ) (U : Submodule R (powersetCard ι p → R)) :
     Submodule R (ι → R) :=
@@ -91,14 +96,14 @@ theorem recoverSpan_inf {p : ℕ} (U V : Submodule R (powersetCard ι p → R)) 
   simp only [forall_and]
 
 /-- With no factors, the recovery condition has no distinguished factor and recovers every
-vector, irrespective of `U`. -/
+vector, irrespective of {lean}`U`. -/
 @[simp]
 theorem recoverSpan_zero (U : Submodule R (powersetCard ι 0 → R)) : recoverSpan 0 U = ⊤ := by
   ext u
   simp [mem_recoverSpan]
 
-/-- In positive degree, recovery preserves and reflects properness. The Plücker vectors
-span the whole coordinate space, so recovering every vector forces `U` to be the whole space. -/
+/-- In positive degree, recovery preserves and reflects properness. The Plücker vectors span the
+whole coordinate space, so recovering every vector forces {lean}`U` to be the whole space. -/
 @[simp]
 theorem recoverSpan_eq_top_iff [Finite ι] {p : ℕ} (hp : 0 < p)
     {U : Submodule R (powersetCard ι p → R)} : recoverSpan p U = ⊤ ↔ U = ⊤ := by
@@ -122,8 +127,8 @@ section Field
 
 variable {K : Type*} [Field K] [Fintype ι]
 
-/-- Recover the span of the first `k` vectors of a basis from the hyperplane of `p`-fold
-wedges meeting those vectors, where `k + p` is the ambient dimension. -/
+/-- Recover the span of the first {lean}`k` vectors of a basis from the hyperplane of {lean}`p`-fold
+wedges meeting those vectors, where $`k + p` is the ambient dimension. -/
 theorem recoverSpan_wedgeSpan {p k : ℕ} {x : Fin (Fintype.card ι) → ι → K}
     (hx : LinearIndependent K x) (h : k + p = Fintype.card ι) :
     recoverSpan p (wedgeSpan k p x) = Submodule.span K (x '' {j | (j : ℕ) < k}) := by

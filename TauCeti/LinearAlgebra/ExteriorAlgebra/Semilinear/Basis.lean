@@ -8,25 +8,32 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Semilinear.Basic
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear exterior algebra maps on bases
 
-For a ring homomorphism `a : R →+* R'` between commutative rings and an `a`-semilinear map
-`f : M →ₛₗ[a] M'`, this file records the compatibility of `ExteriorAlgebra.semilinearMap f` with
-exterior-power bases `Module.Basis.ExteriorAlgebra`:
+For a ring homomorphism $`a` from $`R` to $`R'` between commutative rings and an $`a`-semilinear map
+$`f` from $`M` to $`M'`, this file records the compatibility of $`\operatorname{semilinearMap}(f)`
+with exterior-power bases {name}`Module.Basis.ExteriorAlgebra`:
 
-* `ExteriorAlgebra.semilinearMap_basis`: if `f` sends a basis `b` along an order embedding `j` into
-  a basis `b'`, then `semilinearMap f` maps the exterior basis element `b.ExteriorAlgebra s` to
-  `b'.ExteriorAlgebra (s.map j.toEmbedding)`.
-* `ExteriorAlgebra.repr_semilinearMap_apply`: if `f` sends a basis `b` to a basis `b'` with the same
-  linearly ordered index set, then `semilinearMap f` transforms exterior-basis coordinates by `a`.
+* {forward}`ExteriorAlgebra.semilinearMap_basis`: if $`f` sends a basis $`b` along an order
+  embedding $`j` into a basis $`b'`, then $`\operatorname{semilinearMap}(f)` maps the exterior basis
+  element {name}`Module.Basis.ExteriorAlgebra` of $`b` at $`s` to
+  {name}`Module.Basis.ExteriorAlgebra` of $`b'` at the {name}`Finset.map` of $`s` along
+  {name}`RelEmbedding.toEmbedding` of $`j`.
+* {forward}`ExteriorAlgebra.repr_semilinearMap_apply`: if $`f` sends a basis $`b` to a basis $`b'`
+  with the same linearly ordered index set, then $`\operatorname{semilinearMap}(f)` transforms
+  exterior-basis coordinates by $`a`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/Cohomology/Hodge/Site.lean`
-(`New.Variety.exteriorMap_formBasis`, `New.Variety.HodgeTest.repr_withIndex_map`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright
+2026 Anthropic, PBC), file src/Lib/Cohomology/Hodge/Site.lean (the source's exterior-map form-basis
+lemma,
+{name (scope := "TauCeti.Algebra.Category.CommAlgCat.HodgePair.Basic")}`New.Variety.HodgeTest.repr_withIndex_map`).
 -/
 
 public section
@@ -39,8 +46,9 @@ variable {R : Type u₁} {R' : Type u₂} {M : Type v₁} {M' : Type v₂}
   [CommRing R] [CommRing R'] [AddCommGroup M] [AddCommGroup M']
   [Module R M] [Module R' M'] {a : R →+* R'}
 
-/-- A semilinear map sending a basis `b` along an order embedding `j` into a basis `b'` maps the
-exterior basis wedge form of `s` to the exterior basis wedge form of `s.map j`. -/
+/-- A semilinear map sending a basis {lean}`b` along an order embedding {lean}`j` into a basis
+{lean}`b'` maps the exterior basis wedge form of {lean}`s` to the exterior basis wedge form of
+{lean}`s.map j.toEmbedding`. -/
 theorem semilinearMap_basis {ι κ : Type*} [LinearOrder ι] [LinearOrder κ]
     (f : M →ₛₗ[a] M') (b : Module.Basis ι R M) (b' : Module.Basis κ R' M')
     (j : ι ↪o κ) (h_basis : ∀ i : ι, f (b i) = b' (j i)) (s : Finset ι) :
@@ -57,9 +65,9 @@ theorem semilinearMap_basis {ι κ : Type*} [LinearOrder ι] [LinearOrder κ]
   simp only [Function.comp_apply, h_basis,
     Set.powersetCard.ofFinEmbEquiv_symm_apply, Set.powersetCard.ofCard, h_val]
 
-/-- If a semilinear map `f : M →ₛₗ[a] M'` carries a basis `b` to a basis `b'` with the same
-linearly ordered index set, then `ExteriorAlgebra.semilinearMap f` acts on exterior-basis
-coordinates by applying `a`. -/
+/-- If a semilinear map {lean}`f : M →ₛₗ[a] M'` carries a basis {lean}`b` to a basis {lean}`b'` with
+the same linearly ordered index set, then {lean}`ExteriorAlgebra.semilinearMap f` acts on
+exterior-basis coordinates by applying {lean}`a`. -/
 theorem repr_semilinearMap_apply {ι : Type*} [LinearOrder ι]
     (f : M →ₛₗ[a] M') (b : Module.Basis ι R M) (b' : Module.Basis ι R' M')
     (h_basis : ∀ i : ι, f (b i) = b' i) (x : ExteriorAlgebra R M) (s : Finset ι) :

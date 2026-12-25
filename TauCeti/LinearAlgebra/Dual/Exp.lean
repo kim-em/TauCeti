@@ -7,25 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.RingTheory.Nilpotent.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes of powers and exponentials of endomorphisms
 
-Transposition `f ↦ f.dualMap` reverses composition of linear maps, so it carries the powers of a
-single endomorphism `f` to the powers of its transpose. Hence the transpose of a nilpotent
-endomorphism is nilpotent, and over a `ℚ`-algebra the transpose of its exponential is the
-exponential of its transpose:
+Transposition sending $`f` to {name}`LinearMap.dualMap` of $`f` reverses composition of linear maps,
+so it carries the powers of a single endomorphism $`f` to the powers of its transpose. Hence the
+transpose of a nilpotent endomorphism is nilpotent, and over a $`\mathbb{Q}`-algebra the transpose
+of its exponential is the exponential of its transpose:
 
-`(exp f)ᵀ = exp fᵀ`.
+$`(\exp f)^T = \exp f^T`.
 
-This is the identity by which a unipotent automorphism `exp f` of a module `M` acts on the
-polynomial functions `S(M*)` on `M`.
+This is the identity by which a unipotent automorphism $`\exp f` of a module $`M` acts on the
+polynomial functions $`S(M^*)` on $`M`.
 
 ## Main results
 
-* `LinearMap.dualMap_pow`: `(f ^ n)ᵀ = fᵀ ^ n`.
-* `IsNilpotent.dualMap`: the transpose of a nilpotent endomorphism is nilpotent.
-* `LinearMap.dualMap_exp`: `(exp f)ᵀ = exp fᵀ` for nilpotent `f`.
+* {forward}`LinearMap.dualMap_pow`: $`(f^n)^T = {f^T}^n`.
+* {forward}`IsNilpotent.dualMap`: the transpose of a nilpotent endomorphism is nilpotent.
+* {forward}`LinearMap.dualMap_exp`: $`(\exp f)^T = \exp f^T` for nilpotent $`f`.
 -/
 
 public section
@@ -54,7 +57,7 @@ end CommSemiring
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **The transpose of the exponential of a nilpotent endomorphism** is the exponential of its
+/-- *The transpose of the exponential of a nilpotent endomorphism* is the exponential of its
 transpose. -/
 theorem LinearMap.dualMap_exp [Algebra ℚ R] [Module ℚ M] {f : Module.End R M}
     (hf : IsNilpotent f) :

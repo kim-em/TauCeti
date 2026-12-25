@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility of linear functionals
 
-If a regular element `a` divides every value of a linear functional `f : M →ₗ[R] R`, then `f`
-is `a` times a linear functional (`LinearMap.exists_smul_eq_of_forall_dvd`). The quotients
-`f x / a` are unique because `a` is cancellable, and their uniqueness makes them linear.
+If a regular element $`a` divides every value of a linear functional $`f`, an $`R`-linear map from
+$`M` to $`R`, then $`f` is $`a` times a linear functional
+({forward}`LinearMap.exists_smul_eq_of_forall_dvd`). The quotients $`f(x) / a` are unique because
+$`a` is cancellable, and their uniqueness makes them linear.
 -/
 
 public section
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {a : R}
 
-/-- If `a` is a regular element dividing every value of a linear functional `f`, then `f` is `a`
-times a linear functional. -/
+/-- If {lean}`a` is a regular element dividing every value of a linear functional {lean}`f`, then
+{lean}`f` is {lean}`a` times a linear functional. -/
 theorem LinearMap.exists_smul_eq_of_forall_dvd {f : M →ₗ[R] R}
     (ha : IsLeftRegular a) (h : ∀ x, a ∣ f x) : ∃ g : M →ₗ[R] R, a • g = f := by
   choose c hc using h

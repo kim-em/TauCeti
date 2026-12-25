@@ -8,23 +8,28 @@ module
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.LinearAlgebra.End.CompositionRange
 import Mathlib.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic norms of endomorphisms
 
-For an endomorphism `f` satisfying `f ^ n = 1` with `n` invertible, the kernel of the
-cyclic norm `∑ j < n, f ^ j` is the image of `1 - f`, and the latter splits off from
+For an endomorphism $`f` satisfying $`f^n = 1` with $`n` invertible, the kernel of the
+cyclic norm $`\sum_{j < n} f^j` is the image of $`1 - f`, and the latter splits off from
 the fixed submodule. For a commuting family the simultaneous norm kernels are thus
 exactly the image of the product of the differences.
 
 This is the cyclic averaging argument used to identify ramified vectors in
-`New.Data.ramifiedSourceForms_eq_range` in lsernau/grh-lean, revision `72fead1`,
-`grh/src/New/UpperBound/Size/ShortColumns.lean`.
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RamifyingOperator")}`New.Data.ramifiedSourceForms_eq_range`
+in lsernau/grh-lean, revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1),
+[grh/src/New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/ShortColumns.lean).
 
-The quotient of the module by the image of `1 - f` is the module of coinvariants of `f`. On it the
-norm is multiplication by `n`, for every `n`. If the module is torsion free, `f ^ n = 1` and `n ≠
-0`, the norm of `x` vanishes exactly when the class of `x` in the coinvariants is a torsion class
-(`Module.End.sum_pow_apply_eq_zero_iff_isOfFinAddOrder_mk`). No invertibility of `n` is needed.
+The quotient of the module by the image of $`1 - f` is the module of coinvariants of $`f`. On it the
+norm is multiplication by $`n`, for every $`n`. If the module is torsion free, $`f^n = 1` and
+$`n \ne 0`, the norm of $`x` vanishes exactly when the class of $`x` in the coinvariants is a
+torsion class ({forward}`Module.End.sum_pow_apply_eq_zero_iff_isOfFinAddOrder_mk`). No invertibility
+of $`n` is needed.
 -/
 
 public section
@@ -37,13 +42,13 @@ section PartialNorm
 
 variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M] (f : End R M) {n : ℕ}
 
-/-- The difference `1 - f` maps `x + f x + ⋯ + f ^ (n - 1) x` to `x - f ^ n x`. -/
+/-- The difference $`1 - f` maps $`x + f x + \cdots + f^{n - 1} x` to $`x - f^n x`. -/
 theorem one_sub_apply_sum_pow_apply (n : ℕ) (x : M) :
     (1 - f) (∑ i ∈ Finset.range n, (f ^ i) x) = x - (f ^ n) x := by
   simpa only [mul_apply_eq_comp, LinearMap.sum_apply, LinearMap.sub_apply, one_apply_eq_self] using
     LinearMap.congr_fun (mul_neg_geom_sum f n) x
 
-/-- If `f ^ n = 1`, then the cyclic norm vanishes on the image of `1 - f`. -/
+/-- If $`f^n = 1`, then the cyclic norm vanishes on the image of $`1 - f`. -/
 theorem sum_pow_apply_one_sub_apply_of_pow_eq_one (hf : f ^ n = 1) (x : M) :
     ∑ i ∈ Finset.range n, (f ^ i) ((1 - f) x) = 0 := by
   have h := LinearMap.congr_fun (geom_sum_mul_neg f n) x
@@ -56,21 +61,21 @@ section Coinvariants
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] (f : End R M) {n : ℕ}
 
-/-- The powers of `f` act trivially on the coinvariants `M ⧸ range (1 - f)`. -/
+/-- The powers of {lean}`f` act trivially on the coinvariants {lean}`M ⧸ range (1 - f)`. -/
 @[simp]
 theorem mk_range_one_sub_pow_apply (i : ℕ) (x : M) :
     (Submodule.Quotient.mk ((f ^ i) x) : M ⧸ range (1 - f)) = Submodule.Quotient.mk x :=
   ((Submodule.Quotient.eq _).2 (mem_range.2 ⟨_, f.one_sub_apply_sum_pow_apply i x⟩)).symm
 
-/-- The endomorphism `f` acts trivially on the coinvariants `M ⧸ range (1 - f)`. -/
+/-- The endomorphism {lean}`f` acts trivially on the coinvariants {lean}`M ⧸ range (1 - f)`. -/
 @[simp]
 theorem mk_range_one_sub_apply (x : M) :
     (Submodule.Quotient.mk (f x) : M ⧸ range (1 - f)) = Submodule.Quotient.mk x := by
   have h := f.mk_range_one_sub_pow_apply 1 x
   rwa [pow_one] at h
 
-/-- In the coinvariants `M ⧸ range (1 - f)`, the class of `x + f x + ⋯ + f ^ (n - 1) x` is `n`
-times the class of `x`. -/
+/-- In the coinvariants {lean}`M ⧸ range (1 - f)`, the class of $`x + f x + \cdots + f^{n - 1} x` is
+{lean}`n` times the class of {lean}`x`. -/
 @[simp]
 theorem mk_range_one_sub_sum_pow_apply (n : ℕ) (x : M) :
     (Submodule.Quotient.mk (∑ i ∈ Finset.range n, (f ^ i) x) : M ⧸ range (1 - f)) =
@@ -78,9 +83,9 @@ theorem mk_range_one_sub_sum_pow_apply (n : ℕ) (x : M) :
   rw [← Submodule.mkQ_apply, map_sum]
   simp only [Submodule.mkQ_apply, mk_range_one_sub_pow_apply, Finset.sum_const, Finset.card_range]
 
-/-- **Torsion classes of the coinvariants.** Let `M` be torsion free and `f ^ n = 1` with `n ≠ 0`.
-Then `x + f x + ⋯ + f ^ (n - 1) x = 0` exactly when the class of `x` in `M ⧸ range (1 - f)` has
-finite additive order. -/
+/-- *Torsion classes of the coinvariants.* Let {lean}`M` be torsion free and $`f^n = 1` with
+$`n \ne 0`. Then $`x + f x + \cdots + f^{n - 1} x = 0` exactly when the class of {lean}`x` in
+{lean}`M ⧸ range (1 - f)` has finite additive order. -/
 theorem sum_pow_apply_eq_zero_iff_isOfFinAddOrder_mk [IsAddTorsionFree M] (hn : n ≠ 0)
     (hf : f ^ n = 1) (x : M) :
     ∑ i ∈ Finset.range n, (f ^ i) x = 0 ↔
@@ -100,8 +105,8 @@ theorem sum_pow_apply_eq_zero_iff_isOfFinAddOrder_mk [IsAddTorsionFree M] (hn : 
 
 end Coinvariants
 
-/-- When `f ^ n = 1` and `n` is invertible in the coefficient ring, the image of
-`1 - f` is the kernel of the cyclic norm `1 + f + ⋯ + f ^ (n - 1)`. -/
+/-- When $`f^n = 1` and {lean}`n` is invertible in the coefficient ring, the image of
+$`1 - f` is the kernel of the cyclic norm $`1 + f + \cdots + f^{n - 1}`. -/
 theorem range_one_sub_eq_ker_geom_sum {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] (f : End R M) {n : ℕ} (hn : IsUnit (n : R)) (hf : f ^ n = 1) :
     range (1 - f) = ker (∑ j ∈ Finset.range n, f ^ j) := by
@@ -152,8 +157,9 @@ end Module.End
 
 namespace List
 
-/-- For a finite family of commuting endomorphisms of invertible periods, the image of the
-product of `1 - f i` consists exactly of the vectors with zero cyclic norm for every factor. -/
+/-- For a finite family of commuting endomorphisms of invertible periods, the image of the product
+of {lean}`fun i ↦ 1 - f i` consists exactly of the vectors with zero cyclic norm for every factor.
+-/
 theorem range_map_prod_one_sub_eq_iInf_ker_geom_sum {R M ι : Type*} [Ring R]
     [AddCommGroup M] [Module R M] (s : List ι) (f : ι → Module.End R M) (n : ι → ℕ)
     (hcomm : s.Pairwise fun i j ↦ Commute (f i) (f j))

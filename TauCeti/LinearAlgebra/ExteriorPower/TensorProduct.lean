@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with exterior powers
 
-The exterior products `v₀ ∧ ⋯ ∧ vₙ₋₁` span `⋀ⁿ L` (`exteriorPower.mem_span_ιMulti`), and scalars
-move across a tensor product, so every element of `M ⊗ ⋀ⁿ L` is a finite sum of pure tensors
-`x ⊗ v₀ ∧ ⋯ ∧ vₙ₋₁`. This file records the corresponding induction principle, the analogue of
-`TensorProduct.inductionOn` for this generating set.
+The exterior products $`v_0 \land \cdots \land v_{n-1}` span $`\bigwedge^n L`
+({name}`exteriorPower.mem_span_ιMulti`), and scalars move across a tensor product, so every element
+of $`M \otimes \bigwedge^n L` is a finite sum of pure tensors
+$`x \otimes v_0 \land \cdots \land v_{n-1}`. This file records the corresponding induction
+principle, the analogue of {name}`TensorProduct.inductionOn` for this generating set.
 
 ## Main results
 
-* `TensorProduct.inductionOn_tmul_ιMulti`: induction on `M ⊗ ⋀ⁿ L` through the pure tensors
-  `x ⊗ v₀ ∧ ⋯ ∧ vₙ₋₁`.
+* {forward}`TensorProduct.inductionOn_tmul_ιMulti`: induction on $`M \otimes \bigwedge^n L` through
+  the pure tensors $`x \otimes v_0 \land \cdots \land v_{n-1}`.
 -/
 
 public section
 
 namespace TensorProduct
 
-/-- **Induction on `M ⊗ ⋀ⁿ L` through the pure tensors `x ⊗ v₀ ∧ ⋯ ∧ vₙ₋₁`**: a property of
-elements of `M ⊗ ⋀ⁿ L` that holds for these and is closed under addition holds for every
-element. -/
+/-- *Induction on $`M \otimes \bigwedge^n L` through the pure tensors
+$`x \otimes v_0 \land \cdots \land v_{n-1}`*: a property of elements of $`M \otimes \bigwedge^n L`
+that holds for these and is closed under addition holds for every element. -/
 @[elab_as_elim]
 theorem inductionOn_tmul_ιMulti {R M L : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
     [AddCommGroup L] [Module R L] {n : ℕ} {motive : M ⊗[R] ⋀[R]^n L → Prop}

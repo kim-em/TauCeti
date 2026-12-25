@@ -8,22 +8,27 @@ module
 public import TauCeti.LinearAlgebra.Determinant.ConstantRank
 public import TauCeti.LinearAlgebra.Determinant.TensorProduct
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a tensor product of finite projective modules
 
-For endomorphisms `f` of `M` and `g` of `N`, finite projective modules over a commutative ring `R`
-of constant ranks `m` and `n`,
+For endomorphisms $`f` of $`M` and $`g` of $`N`, finite projective modules over a commutative ring
+$`R` of constant ranks $`m` and $`n`,
 
-`projectiveDet (f ⊗ g) = projectiveDet f ^ n * projectiveDet g ^ m`
+$`\operatorname{projectiveDet}(f \otimes g) = \operatorname{projectiveDet}(f)^n \cdot \operatorname{projectiveDet}(g)^m`
 
-(`LinearMap.projectiveDet_tensorProductMap`). This extends `LinearMap.det_tensorProductMap` from
-free modules. As for `LinearMap.projectiveDet_smul`, the identity is checked after localizing at
-each maximal ideal `𝔪`: base change to `R_𝔪` commutes with `projectiveDet`
-(`LinearMap.projectiveDet_baseChange`), carries `f ⊗ g` to `(R_𝔪 ⊗ f) ⊗ (R_𝔪 ⊗ g)` up to the
-isomorphism `R_𝔪 ⊗ (M ⊗ N) ≅ (R_𝔪 ⊗ M) ⊗ (R_𝔪 ⊗ N)` (Mathlib's
-`TensorProduct.AlgebraTensorModule.distribBaseChange`), and makes `M` and `N` free of ranks `m`
-and `n`.
+({forward}`LinearMap.projectiveDet_tensorProductMap`). This extends
+{name}`LinearMap.det_tensorProductMap` from free modules. As for
+{name}`LinearMap.projectiveDet_smul`, the identity is checked after localizing at each maximal ideal
+$`\mathfrak{m}`: base change to $`R_{\mathfrak{m}}` commutes with {name}`LinearMap.projectiveDet`
+({name}`LinearMap.projectiveDet_baseChange`), carries $`f \otimes g` to
+$`(R_{\mathfrak{m}} \otimes f) \otimes (R_{\mathfrak{m}} \otimes g)` up to the isomorphism
+$`R_{\mathfrak{m}} \otimes (M \otimes N) \cong (R_{\mathfrak{m}} \otimes M) \otimes (R_{\mathfrak{m}} \otimes N)`
+(Mathlib's {name}`TensorProduct.AlgebraTensorModule.distribBaseChange`), and makes $`M` and $`N`
+free of ranks $`m` and $`n`.
 -/
 
 public section
@@ -36,8 +41,9 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Fini
   [Module.Projective R M] [AddCommGroup N] [Module R N] [Module.Finite R N]
   [Module.Projective R N]
 
-/-- After a base change `R → A` making `M` and `N` free, the determinant of `f ⊗ g` is
-`det f ^ rank N * det g ^ rank M`, ranks taken over `A`. -/
+/-- After a base change $`R \to A` making {lean}`M` and {lean}`N` free, the determinant of
+$`f \otimes g` is $`\det(f)^{\operatorname{rank} N} \cdot \det(g)^{\operatorname{rank} M}`, ranks
+taken over {lean}`A`. -/
 theorem algebraMap_projectiveDet_tensorProductMap (A : Type*) [CommRing A] [Algebra R A]
     [Module.Free A (A ⊗[R] M)] [Module.Free A (A ⊗[R] N)] (f : Module.End R M)
     (g : Module.End R N) :
@@ -57,8 +63,10 @@ theorem algebraMap_projectiveDet_tensorProductMap (A : Type*) [CommRing A] [Alge
   rw [LinearEquiv.symm_symm] at this
   rw [this, projectiveDet_eq_det, projectiveDet_eq_det, projectiveDet_eq_det, det_tensorProductMap]
 
-/-- **The determinant of a tensor product of finite projective modules**: for `M` and `N` of
-constant ranks `m` and `n`, `projectiveDet (f ⊗ g) = projectiveDet f ^ n * projectiveDet g ^ m`. -/
+/-- *The determinant of a tensor product of finite projective modules*: for {lean}`M` and {lean}`N`
+of constant ranks {lean}`m` and {lean}`n`,
+$`\operatorname{projectiveDet}(f \otimes g) = \operatorname{projectiveDet}(f)^n \cdot \operatorname{projectiveDet}(g)^m`.
+-/
 theorem projectiveDet_tensorProductMap {m n : ℕ} (hM : ∀ p, rankAtStalk (R := R) M p = m)
     (hN : ∀ p, rankAtStalk (R := R) N p = n) (f : Module.End R M) (g : Module.End R N) :
     projectiveDet (TensorProduct.map f g) = projectiveDet f ^ n * projectiveDet g ^ m := by

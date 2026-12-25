@@ -9,28 +9,33 @@ public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 public import TauCeti.LinearAlgebra.ExteriorPower.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of the exterior sum comparison
 
-For a commutative `R`-algebra `A`, scalar extension identifies `A ⊗[R] (M × N)` with
-`(A ⊗[R] M) × (A ⊗[R] N)` (`TensorProduct.prodRight`) and `A ⊗[R] ⋀ⁿ M` with
-`⋀ⁿ_A (A ⊗[R] M)` (`exteriorPower.baseChangeEquiv`). This file shows that the ordered
-wedge products `⋀ᵖ M ⊗ ⋀^q N → ⋀ⁿ (M × N)` and the degree-`n` exterior sum comparison
-`⋀ⁿ (M × N) ≃ ⨁ᵢ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` commute with these identifications, over arbitrary commutative
-rings and without any finiteness, flatness or projectivity hypothesis. Thus the module form of
-the sum formula `λⁿ(x + y) = ∑ᵢ λⁱ(x) λⁿ⁻ⁱ(y)` is compatible with arbitrary base change.
+For a commutative $`R`-algebra $`A`, scalar extension identifies $`A \otimes_{R} (M \times N)` with
+$`(A \otimes_{R} M) \times (A \otimes_{R} N)` ({name}`TensorProduct.prodRight`) and
+$`A \otimes_{R} \bigwedge^n M` with $`\bigwedge^n_A (A \otimes_{R} M)`
+({name}`exteriorPower.baseChangeEquiv`). This file shows that the ordered wedge products
+$`\bigwedge^p M \otimes \bigwedge^q N \to \bigwedge^n (M \times N)` and the degree-$`n` exterior sum
+comparison $`\bigwedge^n (M \times N) \simeq \bigoplus_i \bigwedge^i M \otimes \bigwedge^{n-i} N`
+commute with these identifications, over arbitrary commutative rings and without any finiteness,
+flatness or projectivity hypothesis. Thus the module form of the sum formula
+$`\lambda^n(x + y) = \sum_i \lambda^i(x) \lambda^{n-i}(y)` is compatible with arbitrary base change.
 
 ## Main declarations
 
-* `TauCeti.exteriorPower.wedgeTensor_baseChangeEquiv_tmul_tmul`: the scalar extension of
-  `a ∧ b` is the wedge product of the scalar extensions of `a` and `b`.
-* `TauCeti.exteriorPower.prodEquivTensor_map_prodRight_baseChangeEquiv`: the exterior sum
-  comparison over `A` agrees with the scalar extension of the exterior sum comparison over `R`.
+* {forward}`TauCeti.exteriorPower.wedgeTensor_baseChangeEquiv_tmul_tmul`: the scalar extension of
+  $`a \land b` is the wedge product of the scalar extensions of $`a` and $`b`.
+* {forward}`TauCeti.exteriorPower.prodEquivTensor_map_prodRight_baseChangeEquiv`: the exterior sum
+  comparison over $`A` agrees with the scalar extension of the exterior sum comparison over $`R`.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society, 2013, Chapter I, §3 and Chapter II, §4.
 -/
 
@@ -50,9 +55,10 @@ variable {R : Type*} (A : Type*) {M N : Type*}
 variable [CommRing R] [CommRing A] [Algebra R A]
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The ordered wedge product commutes with scalar extension: for `a ∈ ⋀ᵖ M`, `b ∈ ⋀^q N` and
-scalars `c, d ∈ A`, the wedge product over `A` of `c ⊗ a` and `d ⊗ b` is the scalar extension
-`(c d) ⊗ (a ∧ b)`, transported along `A ⊗[R] (M × N) ≃ (A ⊗[R] M) × (A ⊗[R] N)`. -/
+/-- The ordered wedge product commutes with scalar extension: for $`a \in \bigwedge^p M`,
+$`b \in \bigwedge^q N` and scalars $`c, d \in A`, the wedge product over {lean}`A` of $`c \otimes a`
+and $`d \otimes b` is the scalar extension $`(c d) \otimes (a \land b)`, transported along
+$`A \otimes_{R} (M \times N) \simeq (A \otimes_{R} M) \times (A \otimes_{R} N)`. -/
 theorem wedgeTensor_baseChangeEquiv_tmul_tmul (p q n : ℕ) (h : p + q = n) (c d : A)
     (a : ⋀[R]^p M) (b : ⋀[R]^q N) :
     wedgeTensor A (A ⊗[R] M) (A ⊗[R] N) p q n h
@@ -73,12 +79,15 @@ theorem wedgeTensor_baseChangeEquiv_tmul_tmul (p q n : ℕ) (h : p + q = n) (c d
     AlgHom.comp_apply, ExteriorAlgebra.map_baseChange_baseChangeEquiv,
     Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
 
-/-- **The exterior sum comparison commutes with scalar extension.** For a commutative
-`R`-algebra `A`, the comparison `⋀ⁿ_A ((A ⊗[R] M) × (A ⊗[R] N)) ≃ ⨁ᵢ ⋀ⁱ_A (A ⊗[R] M) ⊗[A]
-⋀ⁿ⁻ⁱ_A (A ⊗[R] N)` agrees with the scalar extension of `prodEquivTensor R M N n`, when its source
-is identified with `A ⊗[R] ⋀ⁿ (M × N)` and its target with `A ⊗[R] ⨁ᵢ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` by
-`exteriorPower.baseChangeEquiv`, `TensorProduct.prodRight`, `TensorProduct.directSumRight` and
-`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
+/-- *The exterior sum comparison commutes with scalar extension.* For a commutative
+{lean}`R`-algebra {lean}`A`, the comparison
+$`\bigwedge^n_A ((A \otimes_{R} M) \times (A \otimes_{R} N)) \simeq \bigoplus_i \bigwedge^i_A (A \otimes_{R} M) \otimes_{A} \bigwedge^{n-i}_A (A \otimes_{R} N)`
+agrees with the scalar extension of {lean}`prodEquivTensor R M N n`, when its source is identified
+with $`A \otimes_{R} \bigwedge^n (M \times N)` and its target with
+$`A \otimes_{R} \bigoplus_i \bigwedge^i M \otimes \bigwedge^{n-i} N` by
+{name}`exteriorPower.baseChangeEquiv`, {name}`TensorProduct.prodRight`,
+{name}`TensorProduct.directSumRight` and
+{name}`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
 theorem prodEquivTensor_map_prodRight_baseChangeEquiv (n : ℕ)
     (x : A ⊗[R] ⋀[R]^n (M × N)) :
     prodEquivTensor A (A ⊗[R] M) (A ⊗[R] N) n

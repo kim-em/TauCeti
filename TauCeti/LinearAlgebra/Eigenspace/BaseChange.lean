@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Kernel
 
+set_option doc.verso true
+
 /-!
 # Eigenspaces after flat extension of scalars
 

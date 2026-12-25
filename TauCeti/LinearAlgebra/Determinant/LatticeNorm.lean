@@ -9,46 +9,51 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.RingTheory.FractionalIdeal.Operations
 public import Mathlib.RingTheory.Norm.Defs
 import TauCeti.LinearAlgebra.Multilinear.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant-lattice norm of a submodule
 
-Let `R` be a commutative ring, `K` a commutative `R`-algebra and `V` a `K`-module with a finite
-`K`-basis `b` indexed by `ι`. The *determinant-lattice norm* of an `R`-submodule `M` of `V`
-relative to `b` is the `R`-submodule `M.detNorm b` of `K` spanned by the determinants `b.det v`
-of all families `v : ι → V` of vectors of `M`. No stability, finiteness or invertibility of `M`
-is required.
+Let $`R` be a commutative ring, $`K` a commutative $`R`-algebra and $`V` a $`K`-module with a finite
+$`K`-basis $`b` indexed by $`\iota`. The _determinant-lattice norm_ of an $`R`-submodule $`M` of
+$`V` relative to $`b` is the $`R`-submodule $`\operatorname{detNorm}_b(M)` of $`K` spanned by the
+determinants $`\det_b(v)` of all families $`v : \iota \to V` of vectors of $`M`. No stability,
+finiteness or invertibility of $`M` is required.
 
-When `R` is a domain with fraction field `K` and `V = L` is a finite `K`-algebra, this is the
-norm of a lattice `I ⊆ L` used to parametrise orbits of integral forms by ideal classes in orders
-of `L`: when `I` is free over `R` (for instance when `R = ℤ`), the condition `N(I) = s R` means
-that `I` has an oriented basis of determinant `s`. The norm transforms by the inverse
-determinant of a change of basis, and by the algebra norm under multiplication by an element of
-`L`; for a finitely generated `M` it is a fractional ideal, which is nonzero exactly when `M`
-spans `V` over `K`.
+When $`R` is a domain with fraction field $`K` and $`V = L` is a finite $`K`-algebra, this is the
+norm of a lattice $`I \subseteq L` used to parametrise orbits of integral forms by ideal classes in
+orders of $`L`: when $`I` is free over $`R` (for instance when $`R = \mathbb{Z}`), the condition
+$`N(I) = s R` means that $`I` has an oriented basis of determinant $`s`. The norm transforms by the
+inverse determinant of a change of basis, and by the algebra norm under multiplication by an element
+of $`L`; for a finitely generated $`M` it is a fractional ideal, which is nonzero exactly when $`M`
+spans $`V` over $`K`.
 
 ## Main definitions and results
 
-* `Submodule.detNorm`: the determinant-lattice norm of `M` relative to `b`.
-* `Submodule.detNorm_span`: the norm of a span is spanned by the determinants of families of
-  generators.
-* `Submodule.detNorm_span_range`: the norm of the `R`-span of `n` vectors `v` is `R ∙ b.det v`.
-* `Submodule.detNorm_eq_smul_detNorm`: changing the basis multiplies the norm by a determinant,
-  `M.detNorm b = b.det b' • M.detNorm b'`.
-* `Submodule.detNorm_map`: applying a `K`-linear endomorphism `f` multiplies the norm by
-  `LinearMap.det f`.
-* `Submodule.detNorm_smul`: for a `K`-algebra `L` and `c : L`,
-  `(c • M).detNorm b = Algebra.norm K c • M.detNorm b`.
-* `Submodule.detNorm_eq_bot_iff`: over a field, the norm vanishes exactly when `M` does not span
-  `V` over `K`.
-* `Submodule.isFractional_detNorm`: the norm of a finitely generated submodule is fractional.
+* {forward}`Submodule.detNorm`: the determinant-lattice norm of $`M` relative to $`b`.
+* {forward}`Submodule.detNorm_span`: the norm of a span is spanned by the determinants of families
+  of generators.
+* {forward}`Submodule.detNorm_span_range`: the norm of the $`R`-span of $`n` vectors $`v` is
+  $`R \cdot \det_b(v)`.
+* {forward}`Submodule.detNorm_eq_smul_detNorm`: changing the basis multiplies the norm by a
+  determinant, $`\operatorname{detNorm}_b(M) = \det_b(b') \cdot \operatorname{detNorm}_{b'}(M)`.
+* {forward}`Submodule.detNorm_map`: applying a $`K`-linear endomorphism $`f` multiplies the norm by
+  {name}`LinearMap.det` of $`f`.
+* {forward}`Submodule.detNorm_smul`: for a $`K`-algebra $`L` and $`c : L`,
+  $`\operatorname{detNorm}_b(c \cdot M) = \operatorname{norm}_K(c) \cdot \operatorname{detNorm}_b(M)`.
+* {forward}`Submodule.detNorm_eq_bot_iff`: over a field, the norm vanishes exactly when $`M` does
+  not span $`V` over $`K`.
+* {forward}`Submodule.isFractional_detNorm`: the norm of a finitely generated submodule is
+  fractional.
 
 ## References
 
 * M. Bhargava, B. H. Gross, X. Wang, *A positive proportion of locally soluble hyperelliptic
   curves over ℚ have no point over any odd degree extension*, arXiv:1310.7692, Theorem 16 and its
   construction.
-* E. M. O'Dorney, *Rings of small rank over a Dedekind domain and their ideals*, Res. Math. Sci. 3
+* E. M. O'Dorney, _Rings of small rank over a Dedekind domain and their ideals_, Res. Math. Sci. 3
   (2016), Section 2.
 -/
 
@@ -64,9 +69,9 @@ section CommRing
 variable {R K V ι : Type*} [CommRing R] [CommRing K] [Algebra R K] [AddCommGroup V] [Module R V]
   [Module K V] [Fintype ι] [DecidableEq ι]
 
-/-- The **determinant-lattice norm** of an `R`-submodule `M` of `V` relative to a `K`-basis `b`
-of `V`: the `R`-submodule of `K` spanned by the determinants `b.det v` of all families `v` of
-vectors of `M` indexed by `ι`. -/
+/-- The *determinant-lattice norm* of an {lean}`R`-submodule {lean}`M` of {lean}`V` relative to a
+{lean}`K`-basis {lean}`b` of {lean}`V`: the {lean}`R`-submodule of {lean}`K` spanned by the
+determinants $`\det_b(v)` of all families $`v` of vectors of {lean}`M` indexed by {lean}`ι`. -/
 noncomputable def detNorm (M : Submodule R V) (b : Basis ι K V) : Submodule R K :=
   span R (b.det '' univ.pi fun _ ↦ (M : Set V))
 
@@ -76,13 +81,14 @@ theorem detNorm_def (M : Submodule R V) (b : Basis ι K V) :
 
 variable {M N : Submodule R V} {b : Basis ι K V}
 
-/-- The determinant of a family of vectors of `M` lies in the determinant-lattice norm of `M`. -/
+/-- The determinant of a family of vectors of {lean}`M` lies in the determinant-lattice norm of
+{lean}`M`. -/
 theorem det_mem_detNorm {v : ι → V} (hv : ∀ i, v i ∈ M) : b.det v ∈ M.detNorm b := by
   rw [detNorm]
   exact subset_span ⟨v, fun i _ ↦ hv i, rfl⟩
 
-/-- The determinant-lattice norm of `M` is contained in `P` exactly when the determinants of all
-families of vectors of `M` lie in `P`. -/
+/-- The determinant-lattice norm of {lean}`M` is contained in {lean}`P` exactly when the
+determinants of all families of vectors of {lean}`M` lie in {lean}`P`. -/
 theorem detNorm_le_iff {P : Submodule R K} :
     M.detNorm b ≤ P ↔ ∀ v : ι → V, (∀ i, v i ∈ M) → b.det v ∈ P := by
   rw [detNorm, span_le, image_subset_iff]
@@ -100,8 +106,9 @@ theorem detNorm_bot [Nonempty ι] (b : Basis ι K V) : (⊥ : Submodule R V).det
   rw [b.det.map_coord_zero i ((mem_bot R).1 (hv i))]
   exact zero_mem _
 
-/-- **Change of basis.** If `b'` is a second basis, the norms relative to `b` and `b'` differ by
-the determinant `b.det b'` of the matrix expressing `b'` in `b`. -/
+/-- *Change of basis.* If {lean}`b'` is a second basis, the norms relative to {lean}`b` and
+{lean}`b'` differ by the determinant {lean}`b.det b'` of the matrix expressing {lean}`b'` in
+{lean}`b`. -/
 theorem detNorm_eq_smul_detNorm (M : Submodule R V) (b b' : Basis ι K V) :
     M.detNorm b = b.det b' • M.detNorm b' := by
   rw [detNorm, detNorm, ← span_smul, ← image_smul, image_image]
@@ -109,8 +116,9 @@ theorem detNorm_eq_smul_detNorm (M : Submodule R V) (b b' : Basis ι K V) :
   exact image_congr fun v _ ↦ by
     rw [← smul_apply, ← b.det.eq_smul_basis_det b']
 
-/-- **Change of basis.** Over a field, if `b'` is a second basis, the norm relative to `b'` is the
-norm relative to `b` divided by the determinant `b.det b'` of the matrix expressing `b'` in `b`.
+/-- *Change of basis.* Over a field, if {lean}`b'` is a second basis, the norm relative to
+{lean}`b'` is the norm relative to {lean}`b` divided by the determinant {lean}`b.det b'` of the
+matrix expressing {lean}`b'` in {lean}`b`.
 -/
 theorem detNorm_eq_inv_smul_detNorm {K : Type*} [Field K] [Algebra R K] [Module K V]
     (M : Submodule R V) (b b' : Basis ι K V) :
@@ -120,8 +128,8 @@ theorem detNorm_eq_inv_smul_detNorm {K : Type*} [Field K] [Algebra R K] [Module 
 
 variable [IsScalarTower R K V]
 
-/-- The determinant-lattice norm of the `R`-span of a set `s` is spanned by the determinants of
-the families of vectors of `s`. -/
+/-- The determinant-lattice norm of the {lean}`R`-span of a set {lean}`s` is spanned by the
+determinants of the families of vectors of {lean}`s`. -/
 theorem detNorm_span (s : Set V) (b : Basis ι K V) :
     (span R s).detNorm b = span R (b.det '' univ.pi fun _ ↦ s) := by
   refine le_antisymm (detNorm_le_iff.2 fun v hv ↦ ?_) ?_
@@ -130,8 +138,8 @@ theorem detNorm_span (s : Set V) (b : Basis ι K V) :
   · rw [detNorm]
     exact span_mono (image_mono (Set.pi_mono fun _ _ ↦ subset_span))
 
-/-- The determinant-lattice norm of the `R`-span of a family `v` of `n` vectors is the principal
-`R`-submodule generated by `b.det v`. -/
+/-- The determinant-lattice norm of the {lean}`R`-span of a family {lean}`v` of $`n` vectors is the
+principal {lean}`R`-submodule generated by {lean}`b.det v`. -/
 theorem detNorm_span_range (v : ι → V) (b : Basis ι K V) :
     (span R (range v)).detNorm b = R ∙ b.det v := by
   rw [detNorm_span]
@@ -152,14 +160,15 @@ theorem detNorm_span_range (v : ι → V) (b : Basis ι K V) :
   · rintro _ rfl
     exact subset_span ⟨v, fun i _ ↦ mem_range_self i, rfl⟩
 
-/-- The determinant-lattice norm of the `R`-span of a basis, relative to that basis, is `1`. -/
+/-- The determinant-lattice norm of the {lean}`R`-span of a basis, relative to that basis, is $`1`.
+-/
 @[simp]
 theorem detNorm_span_range_self (b : Basis ι K V) :
     (span R (range b)).detNorm b = 1 := by
   rw [detNorm_span_range, b.det_self, one_eq_span]
 
-/-- Applying a `K`-linear endomorphism `f` of `V` multiplies the determinant-lattice norm by the
-determinant of `f`. -/
+/-- Applying a {lean}`K`-linear endomorphism {lean}`f` of {lean}`V` multiplies the
+determinant-lattice norm by the determinant of {lean}`f`. -/
 theorem detNorm_map (M : Submodule R V) (b : Basis ι K V) (f : V →ₗ[K] V) :
     (M.map (f.restrictScalars R)).detNorm b = LinearMap.det f • M.detNorm b := by
   have h : (univ.pi fun _ : ι ↦ ((M.map (f.restrictScalars R) : Submodule R V) : Set V)) =
@@ -177,8 +186,9 @@ section Algebra
 variable {R K L ι : Type*} [CommRing R] [CommRing K] [Algebra R K] [Ring L] [Algebra R L]
   [Algebra K L] [IsScalarTower R K L] [Fintype ι] [DecidableEq ι]
 
-/-- **Scaling by an element of the algebra.** Multiplying an `R`-submodule `M` of a `K`-algebra
-`L` by `c : L` multiplies its determinant-lattice norm by the algebra norm of `c`. -/
+/-- *Scaling by an element of the algebra.* Multiplying an {lean}`R`-submodule {lean}`M` of a
+{lean}`K`-algebra {lean}`L` by $`c : L` multiplies its determinant-lattice norm by the algebra norm
+of {lean}`c`. -/
 theorem detNorm_smul (M : Submodule R L) (b : Basis ι K L) (c : L) :
     (c • M).detNorm b = Algebra.norm K c • M.detNorm b := by
   have h : DistribSMul.toLinearMap R L c = (Algebra.lmul K L c).restrictScalars R :=
@@ -192,8 +202,8 @@ section Field
 variable {R K V ι : Type*} [CommRing R] [Field K] [Algebra R K] [AddCommGroup V] [Module R V]
   [Module K V] [Fintype ι] [DecidableEq ι]
 
-/-- Over a field, the determinant-lattice norm of `M` vanishes exactly when `M` does not span `V`
-over `K`. -/
+/-- Over a field, the determinant-lattice norm of {lean}`M` vanishes exactly when {lean}`M` does not
+span {lean}`V` over {lean}`K`. -/
 theorem detNorm_eq_bot_iff {M : Submodule R V} {b : Basis ι K V} :
     M.detNorm b = ⊥ ↔ span K (M : Set V) ≠ ⊤ := by
   rw [detNorm, span_eq_bot, forall_mem_image]
@@ -223,7 +233,7 @@ theorem FG.detNorm {M : Submodule R V} (hM : M.FG) (b : Basis ι K V) : (M.detNo
   exact fg_span ((Set.Finite.pi fun _ ↦ s.finite_toSet).image _)
 
 /-- The determinant-lattice norm of a finitely generated submodule relative to a basis over a
-localization of `R` is a fractional ideal. -/
+localization of {lean}`R` is a fractional ideal. -/
 theorem isFractional_detNorm (S : Submonoid R) [IsLocalization S K] {M : Submodule R V}
     (hM : M.FG) (b : Basis ι K V) : IsFractional S (M.detNorm b) :=
   FractionalIdeal.isFractional_of_fg (hM.detNorm b)

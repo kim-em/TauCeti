@@ -26,9 +26,9 @@ $`(b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots)` of $`E` ({forward}`Module.Basis.
 real change-of-basis determinant between two such real bases is the squared modulus of the complex
 one ({forward}`Module.Basis.det_complexToReal`), so it is positive and all complex bases induce the
 same real orientation. A finite-dimensional complex vector space therefore carries a canonical real
-orientation {forward}`TauCeti.complexOrientation` of $`E`, which involves no choice of basis. Complex-linear
-equivalences transport it, so complex-linear automorphisms preserve it. On $`\mathbb{C}` itself it
-is Mathlib's standard orientation {name}`Complex.orientation`.
+orientation {forward}`TauCeti.complexOrientation` of $`E`, which involves no choice of basis.
+Complex-linear equivalences transport it, so complex-linear automorphisms preserve it. On
+$`\mathbb{C}` itself it is Mathlib's standard orientation {name}`Complex.orientation`.
 
 The canonical orientation of a product $`E \times F` is the ordered product {name}`Orientation.prod`
 of the canonical orientations of the factors, the first factor's directions before the second's: the
@@ -49,20 +49,21 @@ canonical orientations: in the real basis $`(b_0, I \cdot b_0, \ldots)` it sends
 $`-(I \cdot f b_i)`, so it multiplies the canonical orientation by $`(-1)^n`, where $`n` is the
 complex dimension. In particular the real determinant of a conjugate-linear automorphism has the
 sign of $`(-1)^n`. Applied separately to the kernel and to the cokernel of a complex-linear map, the
-two signs multiply to $`(-1)^{\operatorname{ind}}`, where $`\operatorname{ind}` is its complex index. This is the contribution of
-the complex Dirac factor to the sign of charge conjugation on Seiberg–Witten determinant lines, as
-in \[Taubes, _SW ⇒ Gr_\] and \[Morgan, _The Seiberg–Witten equations_\]; the linear algebra itself
-is standard.
+two signs multiply to $`(-1)^{\operatorname{ind}}`, where $`\operatorname{ind}` is its complex
+index. This is the contribution of the complex Dirac factor to the sign of charge conjugation on
+Seiberg–Witten determinant lines, as in \[Taubes, _SW ⇒ Gr_\] and \[Morgan, _The Seiberg–Witten
+equations_\]; the linear algebra itself is standard.
 
 The real module structure of $`E` is an ambient one compatible with the complex structure
-({name}`IsScalarTower` ℝ ℂ E), as for a complex normed space or a real space with a complex structure.
+({name}`IsScalarTower` ℝ ℂ E), as for a complex normed space or a real space with a complex
+structure.
 
 ## Main definitions
 
 * {forward}`Module.Basis.complexToReal`: the real basis $`(b i, I \cdot b i)` underlying a complex
   basis $`b`.
 * {forward}`TauCeti.complexOrientation`: the canonical real orientation of a complex vector space,
-  indexed by {name}`Fin` (2 * {name}`Module.finrank` ℂ E).
+  indexed by $`\operatorname{Fin}(2 \cdot \operatorname{finrank}_{\mathbb{C}}(E))`.
 
 ## Main results
 

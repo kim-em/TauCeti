@@ -9,18 +9,22 @@ public import Mathlib.Algebra.Module.Injective
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from an opposite dual to a projective-injective module
 
-Let `f : K → P` be an injective map of right modules over a ring `A`, with `K` finitely
-generated and `P` projective. Restriction along `f` is a left-linear map between the duals
-`Hom_A(P, A) → Hom_A(K, A)`, and it need not be surjective. Nevertheless a left-linear map from
-`Hom_A(K, A)` to a projective-injective left module vanishes as soon as it vanishes on all
-restrictions (`TauCeti.unopDual_hom_eq_zero_of_comp_lcomp_eq_zero`).
+Let $`f : K \to P` be an injective map of right modules over a ring $`A`, with $`K` finitely
+generated and $`P` projective. Restriction along $`f` is a left-linear map between the duals
+$`\operatorname{Hom}_A(P, A) \to \operatorname{Hom}_A(K, A)`, and it need not be surjective.
+Nevertheless a left-linear map from $`\operatorname{Hom}_A(K, A)` to a projective-injective left
+module vanishes as soon as it vanishes on all restrictions
+({forward}`TauCeti.unopDual_hom_eq_zero_of_comp_lcomp_eq_zero`).
 
-The functionals on a projective right module with values in `A` separate its points
-(`TauCeti.forall_unopDual_apply_eq_zero_iff`).
+The functionals on a projective right module with values in $`A` separate its points
+({forward}`TauCeti.forall_unopDual_apply_eq_zero_iff`).
 -/
 
 public section
@@ -31,7 +35,7 @@ universe u v
 
 variable {A : Type u} [Ring A]
 
-/-- The right-linear functionals with values in `A` separate the points of a projective right
+/-- The right-linear functionals with values in {lean}`A` separate the points of a projective right
 module. -/
 theorem forall_unopDual_apply_eq_zero_iff {P : Type*} [AddCommGroup P] [Module Aᵐᵒᵖ P]
     [Module.Projective Aᵐᵒᵖ P] (x : P) : (∀ g : P →ₗ[Aᵐᵒᵖ] A, g x = 0) ↔ x = 0 := by
@@ -40,9 +44,10 @@ theorem forall_unopDual_apply_eq_zero_iff {P : Type*} [AddCommGroup P] [Module A
   rw [← MulOpposite.unop_eq_zero_iff, ← opDualCodomainEquiv_symm_apply]
   exact h _
 
-/-- Let `f : K → P` be an injective map from a finitely generated right module to a projective
-right module, and let `I` be a projective-injective left module. A left-linear map from the dual
-of `K` to `I` is zero if it vanishes on the restrictions of all functionals on `P`. -/
+/-- Let $`f : K \to P` be an injective map from a finitely generated right module to a projective
+right module, and let {lean}`I` be a projective-injective left module. A left-linear map from the
+dual of {lean}`K` to {lean}`I` is zero if it vanishes on the restrictions of all functionals on
+{lean}`P`. -/
 theorem unopDual_hom_eq_zero_of_comp_lcomp_eq_zero {K P : Type*} {I : Type v} [Small.{v} A]
     [AddCommGroup K] [Module Aᵐᵒᵖ K] [Module.Finite Aᵐᵒᵖ K]
     [AddCommGroup P] [Module Aᵐᵒᵖ P] [Module.Projective Aᵐᵒᵖ P]

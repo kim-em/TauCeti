@@ -7,16 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.LinearAlgebra.CoordTensor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattenings of coordinate tensors
 
-For a finite set of parties `S`, the matrix `t.flattening S` has one row for each tuple of
-indices on `S` and one column for each tuple on the remaining parties. Its rank over a
-semiring is `t.flatRank S`.
+For a finite set of parties $`S`, the matrix {forward}`TauCeti.CoordTensor.flattening` of $`t` and
+$`S` has one row for each tuple of indices on $`S` and one column for each tuple on the remaining
+parties. Its rank over a semiring is {forward}`TauCeti.CoordTensor.flatRank` of $`t` and $`S`.
 
-`TauCeti.CoordTensor.submatrix_flattening` describes the square submatrix selected by a
-family of full index tuples. Each tuple selects a row on `S` and a column off `S`.
+{forward}`TauCeti.CoordTensor.submatrix_flattening` describes the square submatrix selected by a
+family of full index tuples. Each tuple selects a row on $`S` and a column off $`S`.
 -/
 
 public section
@@ -25,14 +28,14 @@ namespace TauCeti.CoordTensor
 
 variable {F ι : Type*}
 
-/-- The flattening of `t` at `S` has a row for each tuple of indices on `S` and a column
-for each tuple on the remaining parties. -/
+/-- The flattening of {lean}`t` at {lean}`S` has a row for each tuple of indices on {lean}`S` and a
+column for each tuple on the remaining parties. -/
 def flattening (t : CoordTensor F ι) (S : Finset ι) [DecidablePred (· ∈ S)] :
     Matrix (∀ p : {p // p ∈ S}, Fin (t.dim p)) (∀ p : {p // p ∉ S}, Fin (t.dim p)) F :=
   Matrix.of fun x y =>
     t.coeff ((Equiv.piEquivPiSubtypeProd (· ∈ S) (fun p => Fin (t.dim p))).symm (x, y))
 
-/-- The entry in row `x` and column `y` is the coordinate at the combined index. -/
+/-- The entry in row {lean}`x` and column {lean}`y` is the coordinate at the combined index. -/
 @[simp]
 theorem flattening_apply (t : CoordTensor F ι) (S : Finset ι) [DecidablePred (· ∈ S)]
     (x : ∀ p : {p // p ∈ S}, Fin (t.dim p)) (y : ∀ p : {p // p ∉ S}, Fin (t.dim p)) :
@@ -40,8 +43,8 @@ theorem flattening_apply (t : CoordTensor F ι) (S : Finset ι) [DecidablePred (
       t.coeff ((Equiv.piEquivPiSubtypeProd (· ∈ S) (fun p => Fin (t.dim p))).symm (x, y)) := by
   rw [flattening, Matrix.of_apply]
 
-/-- Restricting the rows and columns to the two parts of each tuple in `x` gives the
-matrix whose `(i, j)` entry takes its indices from `x i` on `S` and from `x j` elsewhere. -/
+/-- Restricting the rows and columns to the two parts of each tuple in {lean}`x` gives the matrix
+whose $`(i, j)` entry takes its indices from $`x(i)` on {lean}`S` and from $`x(j)` elsewhere. -/
 theorem submatrix_flattening {κ : Type*} (t : CoordTensor F ι) (S : Finset ι)
     [DecidablePred (· ∈ S)] (x : κ → ∀ p, Fin (t.dim p)) :
     (t.flattening S).submatrix (fun i p => x i p) (fun j p => x j p) =
@@ -52,7 +55,8 @@ theorem submatrix_flattening {κ : Type*} (t : CoordTensor F ι) (S : Finset ι)
   funext p
   simp only [Equiv.piEquivPiSubtypeProd_symm_apply, dite_eq_ite]
 
-/-- The flattening rank of `t` at `S` is the matrix rank across the cut given by `S`. -/
+/-- The flattening rank of {lean}`t` at {lean}`S` is the matrix rank across the cut given by
+{lean}`S`. -/
 noncomputable def flatRank [Semiring F] (t : CoordTensor F ι) (S : Finset ι)
     [DecidablePred (· ∈ S)] : ℕ :=
   (t.flattening S).rank

@@ -11,14 +11,16 @@ import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.LinearAlgebra.End.Restrict
 import TauCeti.LinearAlgebra.FixedSubmodule
 
+set_option doc.verso true
+
 /-!
 # Determinants of positive diagonal actions
 
 For a diagonalizable map the determinant on an invariant subspace factors
 into determinants on the parts with weights below and above one. Positive
 eigenvalues in an ordered field give a positive determinant.
-Suppose that the action fixes `T` pointwise. For a nonnegative weight `r ≠ 1`,
-determinant one on the sum of `T` and the part of `S` of weight `r` forces that
+Suppose that the action fixes $`T` pointwise. For a nonnegative weight $`r \ne 1`,
+determinant one on the sum of $`T` and the part of $`S` of weight $`r` forces that
 part to vanish. This test needs no eigenbasis.
 
 ## References
@@ -134,8 +136,8 @@ theorem det_restrict_pos [LinearOrder K] [IsStrictOrderedRing K] [FiniteDimensio
     intro hsr
     exact hne (eq_zero_of_mem_eigenPart_of_mem_eigenspace hx he (not_not.mpr hsr))
 
-/-- Let `F` fix `T` pointwise. If its determinant on the sum of `T` and the part of `S`
-of nonnegative weight `r ≠ 1` is one, that part vanishes. -/
+/-- Let {lean}`F` fix {lean}`T` pointwise. If its determinant on the sum of {lean}`T` and the part
+of {lean}`S` of nonnegative weight $`r \ne 1` is one, that part vanishes. -/
 theorem eigenPart_eq_bot_of_det_restrict_eq_one [LinearOrder K] [IsStrictOrderedRing K]
     [FiniteDimensional K V] {S T : Submodule K V} {r : K}
     (hf : ∀ v ∈ T, F v = v) (hr : r ≠ 1) (hr0 : 0 ≤ r)

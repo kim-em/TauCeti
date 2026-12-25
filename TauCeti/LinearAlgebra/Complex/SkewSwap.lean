@@ -10,14 +10,17 @@ public import TauCeti.LinearAlgebra.Eigenspace.SkewSwap
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Positivity on the eigenspaces of the complex skew swap
 
-On `ℂ × ℂ`, the skew swap `LinearEquiv.skewSwap ℂ ℂ ℂ : (x, y) ↦ (-y, x)` is the standard complex
-structure, with eigenvalues `i` and `-i`. Writing `ω(a, b) = a.1 * b.2 - a.2 * b.1` for the
-standard alternating form on `ℂ × ℂ`, this file shows that for `μ = i` or `μ = -i` the quantity
-`-μ * ω(x, conj x) = μ * (x.2 * conj x.1 - x.1 * conj x.2)` is positive on every nonzero
-`μ`-eigenvector `x`.
+On $`\mathbb{C} \times \mathbb{C}`, the skew swap {lean}`LinearEquiv.skewSwap ℂ ℂ ℂ` (with
+$`(x, y) \mapsto (-y, x)`) is the standard complex structure, with eigenvalues $`i` and $`-i`.
+Writing $`\omega(a, b) = a_1 b_2 - a_2 b_1` for the standard alternating form on
+$`\mathbb{C} \times \mathbb{C}`, this file shows that for $`\mu = i` or $`\mu = -i` the quantity
+$`-\mu \, \omega(x, \operatorname{conj}(x)) = \mu (x_2 \operatorname{conj}(x_1) - x_1 \operatorname{conj}(x_2))`
+is positive on every nonzero $`\mu`-eigenvector $`x`.
 -/
 
 public section
@@ -26,9 +29,10 @@ namespace TauCeti
 
 open scoped ComplexOrder ComplexConjugate
 
-/-- For `μ = i` or `μ = -i` (that is, `μ * μ = -1`), the expression
-`μ * (x.2 * conj x.1 - x.1 * conj x.2)` is positive on every nonzero `μ`-eigenvector `x` of the
-standard complex structure `(x, y) ↦ (-y, x)` on `ℂ × ℂ`. -/
+/-- For $`\mu = i` or $`\mu = -i` (that is, $`\mu \cdot \mu = -1`), the expression
+{lean}`μ * (x.2 * conj x.1 - x.1 * conj x.2)` is positive on every nonzero {lean}`μ`-eigenvector
+{lean}`x` of the standard complex structure $`(x, y) \mapsto (-y, x)` on
+$`\mathbb{C} \times \mathbb{C}`. -/
 theorem mul_snd_mul_conj_fst_sub_fst_mul_conj_snd_pos {μ : ℂ} (hμ : μ * μ = -1) {x : ℂ × ℂ}
     (hx : x ∈ Module.End.eigenspace (LinearEquiv.skewSwap ℂ ℂ ℂ).toLinearMap μ) (hx₀ : x ≠ 0) :
     0 < μ * (x.2 * conj x.1 - x.1 * conj x.2) := by

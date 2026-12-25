@@ -7,18 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import TauCeti.RepresentationTheory.ExteriorPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of linear automorphisms
 
-The induced map `f ↦ ⋀ⁿ f` on the `n`-th exterior power is the exterior power
-`Representation.exteriorPower` of the tautological representation of `Module.End R M` on `M`. On
-units it gives a group homomorphism of linear automorphisms.
+The induced map $`f \mapsto \bigwedge^n f` on the $`n`-th exterior power is the exterior power
+{name}`Representation.exteriorPower` of the tautological representation of {name}`Module.End` $`R`
+$`M` on $`M`. On units it gives a group homomorphism of linear automorphisms.
 
 ## Main definitions
 
-* `LinearMap.GeneralLinearGroup.exteriorPowerHom`: the action `f ↦ ⋀ⁿ f` of linear automorphisms
-  of `M` on `⋀[R]^n M`.
+* {forward}`LinearMap.GeneralLinearGroup.exteriorPowerHom`: the action $`f \mapsto \bigwedge^n f` of
+  linear automorphisms of $`M` on $`\bigwedge_R^n M`.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace LinearMap.GeneralLinearGroup
 
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] (n : ℕ)
 
-/-- **Exterior powers of linear automorphisms**: `f ↦ ⋀ⁿ f`. -/
+/-- *Exterior powers of linear automorphisms*: $`f \mapsto \bigwedge^n f`. -/
 noncomputable def exteriorPowerHom :
     GeneralLinearGroup R M →* GeneralLinearGroup R (⋀[R]^n M) :=
   Units.map (Representation.exteriorPower (MonoidHom.id (Module.End R M)) n)

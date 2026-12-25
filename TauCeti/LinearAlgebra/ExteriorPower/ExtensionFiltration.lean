@@ -10,68 +10,87 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Prod.Basic
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.LinearAlgebra.Alternating.Conormal.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior-power extension filtration
 
-For a submodule `N` of a module `M` over a commutative ring, the `n`th exterior power of `M`
-carries a decreasing filtration `Fⁱ ⋀ⁿ M`, `i = 0, …, n + 1`: the submodule spanned by the wedges
-`v₁ ∧ ⋯ ∧ vₙ` with at least `i` factors in `N`. For a short exact sequence `0 → P' → P → P'' → 0`
-with `N` the image of `P'`, this is the exterior-power extension filtration of Serre. When `P''` is
-projective its graded pieces are `⋀ⁱ P' ⊗ ⋀ⁿ⁻ⁱ P''`, which is the module-level form of the sum
-formula `λⁿ[P] = ∑ᵢ λⁱ[P'] λⁿ⁻ⁱ[P'']`.
+For a submodule $`N` of a module $`M` over a commutative ring, the $`n`th exterior power of $`M`
+carries a decreasing filtration $`F^i \bigwedge^n M`, $`i = 0, \ldots, n + 1`: the submodule spanned
+by the wedges $`v_1 \land \cdots \land v_n` with at least $`i` factors in $`N`. For a short exact
+sequence $`0 \to P' \to P \to P'' \to 0` with $`N` the image of $`P'`, this is the exterior-power
+extension filtration of Serre. When $`P''` is projective its graded pieces are
+$`\bigwedge^i P' \otimes \bigwedge^{n-i} P''`, which is the module-level form of the sum formula
+$`\lambda^n[P] = \sum_i \lambda^i[P'] \lambda^{n-i}[P'']`.
 
-The filtration is the image of the wedge product: for every linear map `f : M' → M`,
-`Fⁱ ⋀ⁱ⁺ʲ M` for `N = range f` is the image of `⋀ⁱ M' ⊗ ⋀ʲ M → ⋀ⁱ⁺ʲ M`, `a ⊗ b ↦ f a ∧ b`.
-It starts at `F⁰ = ⋀ⁿ M`, ends at `Fⁿ⁺¹ = 0`, is natural in `(M, N)`, and is multiplicative:
-`Fᵏ ∧ Fˡ ⊆ Fᵏ⁺ˡ`.
+The filtration is the image of the wedge product: for every linear map $`f : M' \to M`,
+$`F^i \bigwedge^{i+j} M` for $`N = \operatorname{range} f` is the image of
+$`\bigwedge^i M' \otimes \bigwedge^j M \to \bigwedge^{i+j} M`, $`a \otimes b \mapsto f a \land b`.
+It starts at $`F^0 = \bigwedge^n M`, ends at $`F^{n+1} = 0`, is natural in $`(M, N)`, and is
+multiplicative: $`F^k \land F^l \subseteq F^{k+l}`.
 
-For the split sequence `0 → M → M × N → N → 0`, the filtration defined by the first factor
-corresponds, under the exterior sum comparison `⋀ⁿ (M × N) ≃ ⨁ᵢ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N`, to the
-summands of index at least `i`. Consequently the `i`th component of this comparison maps `Fⁱ`
-onto `⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` with kernel `Fⁱ⁺¹`.
+For the split sequence $`0 \to M \to M \times N \to N \to 0`, the filtration defined by the first
+factor corresponds, under the exterior sum comparison
+$`\bigwedge^n (M \times N) \simeq \bigoplus_i \bigwedge^i M \otimes \bigwedge^{n-i} N`, to the
+summands of index at least $`i`. Consequently the $`i`th component of this comparison maps $`F^i`
+onto $`\bigwedge^i M \otimes \bigwedge^{n-i} N` with kernel $`F^{i+1}`.
 
-For a surjection `g : M → M''`, the kernel of `⋀ⁿ g` is `F¹ ⋀ⁿ M` for `N = ker g`. Hence an exact
-sequence `M' → M → M'' → 0` has a canonical map `⋀ⁱ M' ⊗ ⋀ʲ M'' → ⋀ⁱ⁺ʲ M ⧸ Fⁱ⁺¹`,
-`a ⊗ g b ↦ f a ∧ b`, onto the image of `Fⁱ`. It is defined without a splitting and is natural in
-morphisms of exact sequences, so it commutes with every automorphism of the sequence, for instance
-with a group action that has no equivariant splitting. When `M' → M` is injective and `M''` is
-projective the sequence splits, and the ordered split comparison shows that the canonical map is
-injective: it identifies `⋀ⁱ M' ⊗ ⋀ʲ M''` with the graded piece `Fⁱ / Fⁱ⁺¹`.
+For a surjection $`g : M \to M''`, the kernel of $`\bigwedge^n g` is $`F^1 \bigwedge^n M` for
+$`N = \ker g`. Hence an exact sequence $`M' \to M \to M'' \to 0` has a canonical map
+$`\bigwedge^i M' \otimes \bigwedge^j M'' \to \bigwedge^{i+j} M / F^{i+1}`,
+$`a \otimes g b \mapsto f a \land b`, onto the image of $`F^i`. It is defined without a splitting
+and is natural in morphisms of exact sequences, so it commutes with every automorphism of the
+sequence, for instance with a group action that has no equivariant splitting. When $`M' \to M` is
+injective and $`M''` is projective the sequence splits, and the ordered split comparison shows that
+the canonical map is injective: it identifies $`\bigwedge^i M' \otimes \bigwedge^j M''` with the
+graded piece $`F^i / F^{i+1}`.
 
 ## Main declarations
 
-* `Submodule.exteriorPowerFiltration N n i`: the submodule `Fⁱ ⋀ⁿ M` spanned by the wedges with at
-  least `i` factors in `N`.
-* `Submodule.exteriorPowerFiltration_zero`, `Submodule.exteriorPowerFiltration_antitone` and
-  `Submodule.exteriorPowerFiltration_eq_bot_of_lt`: `F⁰ = ⋀ⁿ M`, the filtration decreases, and
-  `Fⁱ = 0` for `i > n`.
-* `LinearMap.exteriorPowerWedge f i j`: the wedge product `⋀ⁱ M' ⊗ ⋀ʲ M → ⋀ⁱ⁺ʲ M`,
-  `a ⊗ b ↦ f a ∧ b`, along a linear map `f : M' → M`.
-* `Submodule.exteriorPowerFiltration_range_eq_range`: `Fⁱ ⋀ⁱ⁺ʲ M` for `N = range f` is the range
-  of `f.exteriorPowerWedge i j`.
-* `Submodule.map_exteriorPowerFiltration_le`: naturality in `(M, N)`.
-* `Submodule.wedge_mem_exteriorPowerFiltration`: multiplicativity, `Fᵏ ∧ Fˡ ⊆ Fᵏ⁺ˡ`.
-* `TauCeti.exteriorPower.mem_exteriorPowerFiltration_range_inl_iff`: the ordered split comparison:
-  for the first factor of `M × N`, `x ∈ Fⁱ` exactly when the components of
-  `prodEquivTensor x` of index below `i` vanish.
-* `TauCeti.exteriorPower.prodFiltrationComponent`, with `prodFiltrationComponent_surjective` and
-  `ker_prodFiltrationComponent`: the `i`th component of the exterior sum comparison maps `Fⁱ`
-  onto `⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` with kernel `Fⁱ⁺¹`.
-* `TauCeti.exteriorPower.ker_map_of_surjective`: for surjective `g`, the kernel of `⋀ⁿ g` is `F¹`
-  for `N = ker g`.
-* `Function.Exact.exteriorPowerGradedMap`, with `range_exteriorPowerGradedMap` and
-  `mapQ_comp_exteriorPowerGradedMap`: the canonical map `⋀ⁱ M' ⊗ ⋀ʲ M'' → ⋀ⁱ⁺ʲ M ⧸ Fⁱ⁺¹` of an
-  exact sequence `M' → M → M'' → 0`, its range `Fⁱ / Fⁱ⁺¹` and its naturality.
-* `Function.Exact.exteriorPowerGradedEquiv` and `Function.Exact.exteriorPowerGradedComponent`: for
-  a short exact sequence with `M''` projective, the canonical isomorphism of `⋀ⁱ M' ⊗ ⋀ʲ M''` with
-  `Fⁱ / Fⁱ⁺¹`, and the surjection `Fⁱ → ⋀ⁱ M' ⊗ ⋀ʲ M''` with kernel `Fⁱ⁺¹`.
+* {forward}`Submodule.exteriorPowerFiltration` applied to $`N`, $`n` and $`i`: the submodule
+  $`F^i \bigwedge^n M` spanned by the wedges with at least $`i` factors in $`N`.
+* {forward}`Submodule.exteriorPowerFiltration_zero`,
+  {forward}`Submodule.exteriorPowerFiltration_antitone` and
+  {forward}`Submodule.exteriorPowerFiltration_eq_bot_of_lt`: $`F^0 = \bigwedge^n M`, the filtration
+  decreases, and $`F^i = 0` for $`i > n`.
+* {forward}`LinearMap.exteriorPowerWedge` applied to $`f`, $`i` and $`j`: the wedge product
+  $`\bigwedge^i M' \otimes \bigwedge^j M \to \bigwedge^{i+j} M`, $`a \otimes b \mapsto f a \land b`,
+  along a linear map $`f : M' \to M`.
+* {forward}`Submodule.exteriorPowerFiltration_range_eq_range`: $`F^i \bigwedge^{i+j} M` for
+  $`N = \operatorname{range} f` is the range of {forward}`LinearMap.exteriorPowerWedge` applied to
+  $`f`, $`i` and $`j`.
+* {forward}`Submodule.map_exteriorPowerFiltration_le`: naturality in $`(M, N)`.
+* {forward}`Submodule.wedge_mem_exteriorPowerFiltration`: multiplicativity,
+  $`F^k \land F^l \subseteq F^{k+l}`.
+* {forward}`TauCeti.exteriorPower.mem_exteriorPowerFiltration_range_inl_iff`: the ordered split
+  comparison: for the first factor of $`M \times N`, $`x \in F^i` exactly when the components of
+  {forward_lean (ns := TauCeti.exteriorPower)}`prodEquivTensor x` of index below $`i` vanish.
+* {forward}`TauCeti.exteriorPower.prodFiltrationComponent`, with
+  {forward (full := TauCeti.exteriorPower.prodFiltrationComponent_surjective)}`prodFiltrationComponent_surjective`
+  and
+  {forward (full := TauCeti.exteriorPower.ker_prodFiltrationComponent)}`ker_prodFiltrationComponent`:
+  the $`i`th component of the exterior sum comparison maps $`F^i` onto
+  $`\bigwedge^i M \otimes \bigwedge^{n-i} N` with kernel $`F^{i+1}`.
+* {forward}`TauCeti.exteriorPower.ker_map_of_surjective`: for surjective $`g`, the kernel of
+  $`\bigwedge^n g` is $`F^1` for $`N = \ker g`.
+* {forward}`Function.Exact.exteriorPowerGradedMap`, with
+  {forward (full := Function.Exact.range_exteriorPowerGradedMap)}`range_exteriorPowerGradedMap` and
+  {forward (full := Function.Exact.mapQ_comp_exteriorPowerGradedMap)}`mapQ_comp_exteriorPowerGradedMap`:
+  the canonical map $`\bigwedge^i M' \otimes \bigwedge^j M'' \to \bigwedge^{i+j} M / F^{i+1}` of an
+  exact sequence $`M' \to M \to M'' \to 0`, its range $`F^i / F^{i+1}` and its naturality.
+* {forward}`Function.Exact.exteriorPowerGradedEquiv` and
+  {forward}`Function.Exact.exteriorPowerGradedComponent`: for a short exact sequence with $`M''`
+  projective, the canonical isomorphism of $`\bigwedge^i M' \otimes \bigwedge^j M''` with
+  $`F^i / F^{i+1}`, and the surjection $`F^i \to \bigwedge^i M' \otimes \bigwedge^j M''` with kernel
+  $`F^{i+1}`.
 
 ## References
 
-* J.-P. Serre, *Groupes de Grothendieck des schémas en groupes réductifs déployés*,
+* J.-P. Serre, _Groupes de Grothendieck des schémas en groupes réductifs déployés_,
   Publ. Math. IHÉS 34 (1968), §3.7.
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society, 2013, Chapter II, Example 4.1.2.
 -/
 
@@ -86,21 +105,24 @@ namespace LinearMap
 variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M']
 
-/-- The wedge product `⋀ⁱ M' ⊗ ⋀ʲ M → ⋀ⁱ⁺ʲ M`, `a ⊗ b ↦ f a ∧ b`, along a linear map
-`f : M' → M`. Its range is the `i`th step of the extension filtration of `range f`
-(`Submodule.exteriorPowerFiltration_range_eq_range`). -/
+/-- The wedge product $`\bigwedge^i M' \otimes \bigwedge^j M \to \bigwedge^{i+j} M`,
+$`a \otimes b \mapsto f a \land b`, along a linear map $`f : M' \to M`. Its range is the {lean}`i`th
+step of the extension filtration of {lean}`range f`
+({forward}`Submodule.exteriorPowerFiltration_range_eq_range`). -/
 def exteriorPowerWedge (f : M' →ₗ[R] M) (i j : ℕ) :
     ⋀[R]^i M' ⊗[R] ⋀[R]^j M →ₗ[R] ⋀[R]^(i + j) M :=
   TensorProduct.lift ((exteriorPower.wedge R M i j).compl₁₂ (exteriorPower.map i f) LinearMap.id)
 
-/-- `f.exteriorPowerWedge i j` sends `a ⊗ b` to the product of `f a` and `b` in `⋀ M`. -/
+/-- {lean}`f.exteriorPowerWedge i j` sends $`a \otimes b` to the product of $`f(a)` and {lean}`b` in
+$`\bigwedge M`. -/
 @[simp]
 theorem coe_exteriorPowerWedge_tmul (f : M' →ₗ[R] M) (i j : ℕ) (a : ⋀[R]^i M') (b : ⋀[R]^j M) :
     (f.exteriorPowerWedge i j (a ⊗ₜ b) : ExteriorAlgebra R M) = ExteriorAlgebra.map f a * b := by
   simp [exteriorPowerWedge]
 
-/-- Naturality of the wedge product: for a commuting square `β ∘ f₁ = f₂ ∘ α`, the exterior power
-of `β` intertwines `f₁.exteriorPowerWedge i j` and `f₂.exteriorPowerWedge i j`. -/
+/-- Naturality of the wedge product: for a commuting square $`\beta \circ f_1 = f_2 \circ \alpha`,
+the exterior power of {lean}`β` intertwines {lean}`f₁.exteriorPowerWedge i j` and
+{lean}`f₂.exteriorPowerWedge i j`. -/
 theorem map_comp_exteriorPowerWedge {M₂ M₂' : Type*} [AddCommGroup M₂] [Module R M₂]
     [AddCommGroup M₂'] [Module R M₂'] {f₁ : M' →ₗ[R] M} {f₂ : M₂' →ₗ[R] M₂} {α : M' →ₗ[R] M₂'}
     {β : M →ₗ[R] M₂} (h : β ∘ₗ f₁ = f₂ ∘ₗ α) (i j : ℕ) :
@@ -122,24 +144,28 @@ variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGro
 
 variable (N : Submodule R M)
 
-/-- The exterior-power extension filtration `Fⁱ ⋀ⁿ M` of a submodule `N`: the submodule of `⋀ⁿ M`
-spanned by the wedges `v₁ ∧ ⋯ ∧ vₙ` with at least `i` factors in `N`. It is decreasing in `i`
-(`exteriorPowerFiltration_antitone`), starts at `F⁰ = ⋀ⁿ M` and vanishes for `i > n`. For
-`N = range f`, `Fⁱ ⋀ⁱ⁺ʲ M` is the image of the wedge product `⋀ⁱ M' ⊗ ⋀ʲ M → ⋀ⁱ⁺ʲ M`
-(`exteriorPowerFiltration_range_eq_range`). -/
+/-- The exterior-power extension filtration $`F^i \bigwedge^n M` of a submodule {lean}`N`: the
+submodule of $`\bigwedge^n M` spanned by the wedges $`v_1 \land \cdots \land v_n` with at least
+{lean}`i` factors in {lean}`N`. It is decreasing in {lean}`i`
+({forward}`exteriorPowerFiltration_antitone`), starts at $`F^0 = \bigwedge^n M` and vanishes for
+$`i > n`. For $`N = \operatorname{range} f`, $`F^i \bigwedge^{i+j} M` is the image of the wedge
+product $`\bigwedge^i M' \otimes \bigwedge^j M \to \bigwedge^{i+j} M`
+({forward}`exteriorPowerFiltration_range_eq_range`). -/
 def exteriorPowerFiltration (n i : ℕ) : Submodule R (⋀[R]^n M) :=
   span R (exteriorPower.ιMulti R n '' {v | ∃ s : Finset (Fin n), i ≤ s.card ∧ ∀ k ∈ s, v k ∈ N})
 
 variable {N}
 
-/-- A wedge of `n` vectors at least `i` of which lie in `N` belongs to `Fⁱ ⋀ⁿ M`. -/
+/-- A wedge of {lean}`n` vectors at least {lean}`i` of which lie in {lean}`N` belongs to
+$`F^i \bigwedge^n M`.
+-/
 theorem ιMulti_mem_exteriorPowerFiltration {n i : ℕ} {v : Fin n → M} {s : Finset (Fin n)}
     (hs : i ≤ s.card) (hv : ∀ k ∈ s, v k ∈ N) :
     exteriorPower.ιMulti R n v ∈ N.exteriorPowerFiltration n i :=
   subset_span ⟨v, ⟨s, hs, hv⟩, rfl⟩
 
-/-- A submodule of `⋀ⁿ M` contains `Fⁱ ⋀ⁿ M` as soon as it contains every wedge of `n` vectors at
-least `i` of which lie in `N`. -/
+/-- A submodule of $`\bigwedge^n M` contains $`F^i \bigwedge^n M` as soon as it contains every wedge
+of {lean}`n` vectors at least {lean}`i` of which lie in {lean}`N`. -/
 theorem exteriorPowerFiltration_le_iff {n i : ℕ} {P : Submodule R (⋀[R]^n M)} :
     N.exteriorPowerFiltration n i ≤ P ↔ ∀ (v : Fin n → M) (s : Finset (Fin n)),
       i ≤ s.card → (∀ k ∈ s, v k ∈ N) → exteriorPower.ιMulti R n v ∈ P := by
@@ -150,19 +176,22 @@ theorem exteriorPowerFiltration_le_iff {n i : ℕ} {P : Submodule R (⋀[R]^n M)
 
 variable (N)
 
-/-- The extension filtration starts at the whole exterior power: `F⁰ ⋀ⁿ M = ⋀ⁿ M`. -/
+/-- The extension filtration starts at the whole exterior power:
+$`F^0 \bigwedge^n M = \bigwedge^n M`. -/
 @[simp]
 theorem exteriorPowerFiltration_zero (n : ℕ) : N.exteriorPowerFiltration n 0 = ⊤ := by
   rw [eq_top_iff, ← exteriorPower.ιMulti_span, span_le]
   rintro - ⟨v, rfl⟩
   exact ιMulti_mem_exteriorPowerFiltration (s := ∅) le_rfl (by simp)
 
-/-- The extension filtration is decreasing: `Fʲ ⋀ⁿ M ≤ Fⁱ ⋀ⁿ M` for `i ≤ j`. -/
+/-- The extension filtration is decreasing: $`F^j \bigwedge^n M \le F^i \bigwedge^n M` for
+$`i \le j`. -/
 theorem exteriorPowerFiltration_antitone (n : ℕ) : Antitone (N.exteriorPowerFiltration n) :=
   fun _ _ hij ↦ exteriorPowerFiltration_le_iff.mpr fun _ _ hs hv ↦
     ιMulti_mem_exteriorPowerFiltration (hij.trans hs) hv
 
-/-- A wedge of `n` vectors has at most `n` factors in `N`, so `Fⁱ ⋀ⁿ M = 0` for `i > n`. -/
+/-- A wedge of {lean}`n` vectors has at most {lean}`n` factors in {lean}`N`, so
+$`F^i \bigwedge^n M = 0` for $`i > n`. -/
 theorem exteriorPowerFiltration_eq_bot_of_lt {n i : ℕ} (h : n < i) :
     N.exteriorPowerFiltration n i = ⊥ := by
   refine eq_bot_iff.mpr (exteriorPowerFiltration_le_iff.mpr fun v s hs _ ↦ ?_)
@@ -176,15 +205,16 @@ theorem exteriorPowerFiltration_mono {N N' : Submodule R M} (h : N ≤ N') (n i 
   exteriorPowerFiltration_le_iff.mpr fun _ _ hs hv ↦
     ιMulti_mem_exteriorPowerFiltration hs fun k hk ↦ h (hv k hk)
 
-/-- For `N = ⊤` every wedge of `n` vectors has `n` factors in `N`, so `Fⁱ ⋀ⁿ M = ⋀ⁿ M` for
-`i ≤ n`. -/
+/-- For $`N = \top` every wedge of {lean}`n` vectors has {lean}`n` factors in $`N`, so
+$`F^i \bigwedge^n M = \bigwedge^n M` for $`i \le n`. -/
 theorem exteriorPowerFiltration_top {n i : ℕ} (h : i ≤ n) :
     (⊤ : Submodule R M).exteriorPowerFiltration n i = ⊤ := by
   rw [eq_top_iff, ← exteriorPower.ιMulti_span, span_le]
   rintro - ⟨v, rfl⟩
   exact ιMulti_mem_exteriorPowerFiltration (s := Finset.univ) (by simpa using h) (by simp)
 
-/-- For `N = 0` a wedge with a factor in `N` vanishes, so `Fⁱ ⋀ⁿ M = 0` for `i > 0`. -/
+/-- For $`N = 0` a wedge with a factor in $`N` vanishes, so $`F^i \bigwedge^n M = 0` for $`i > 0`.
+-/
 theorem exteriorPowerFiltration_bot {n i : ℕ} (h : 0 < i) :
     (⊥ : Submodule R M).exteriorPowerFiltration n i = ⊥ := by
   refine eq_bot_iff.mpr (exteriorPowerFiltration_le_iff.mpr fun v s hs hv ↦ ?_)
@@ -192,8 +222,8 @@ theorem exteriorPowerFiltration_bot {n i : ℕ} (h : 0 < i) :
   rw [mem_bot]
   exact AlternatingMap.map_coord_zero _ k ((mem_bot R).mp (hv k hk))
 
-/-- Naturality of the extension filtration: a linear map `g : M → M₂` carrying `N` into `N₂`
-carries `Fⁱ ⋀ⁿ M` into `Fⁱ ⋀ⁿ M₂`. -/
+/-- Naturality of the extension filtration: a linear map $`g : M \to M_2` carrying {lean}`N` into
+{lean}`N₂` carries $`F^i \bigwedge^n M` into $`F^i \bigwedge^n M_2`. -/
 theorem map_exteriorPowerFiltration_le {M₂ : Type*} [AddCommGroup M₂] [Module R M₂]
     {N₂ : Submodule R M₂} (g : M →ₗ[R] M₂) (hg : ∀ x ∈ N, g x ∈ N₂) (n i : ℕ) :
     (N.exteriorPowerFiltration n i).map (exteriorPower.map n g) ≤
@@ -204,8 +234,8 @@ theorem map_exteriorPowerFiltration_le {M₂ : Type*} [AddCommGroup M₂] [Modul
   exact ιMulti_mem_exteriorPowerFiltration hs fun k hk ↦ hg _ (hv k hk)
 
 variable {N} in
-/-- The extension filtration is multiplicative: the wedge product of `x ∈ Fᵏ ⋀ⁱ M` and
-`y ∈ Fˡ ⋀ʲ M` lies in `Fᵏ⁺ˡ ⋀ⁱ⁺ʲ M`. -/
+/-- The extension filtration is multiplicative: the wedge product of $`x \in F^k \bigwedge^i M` and
+$`y \in F^l \bigwedge^j M` lies in $`F^{k+l} \bigwedge^{i+j} M`. -/
 theorem wedge_mem_exteriorPowerFiltration {i j k l : ℕ} {x : ⋀[R]^i M} {y : ⋀[R]^j M}
     (hx : x ∈ N.exteriorPowerFiltration i k) (hy : y ∈ N.exteriorPowerFiltration j l) :
     exteriorPower.wedge R M i j x y ∈ N.exteriorPowerFiltration (i + j) (k + l) := by
@@ -241,9 +271,9 @@ section range
 
 open ExteriorAlgebra
 
-/-- A family of submodules of the exterior algebra that contains `1` in index `0`, is stable under
+/-- A family of submodules of the exterior algebra that contains $`1` in index $`0`, is stable under
 left multiplication by every vector, and is moved up one index by left multiplication by a vector
-of `N`, contains in index `i` every wedge with at least `i` factors in `N`. -/
+of {lean}`N`, contains in index $`i` every wedge with at least $`i` factors in {lean}`N`. -/
 private theorem ιMulti_mem_of_forall_ι_mul_mem (S : ℕ → Submodule R (ExteriorAlgebra R M))
     (h0 : 1 ∈ S 0) (hall : ∀ (z : M) (i : ℕ), ∀ x ∈ S i, ι R z * x ∈ S i)
     (hN : ∀ z ∈ N, ∀ (i : ℕ), ∀ x ∈ S i, ι R z * x ∈ S (i + 1)) :
@@ -275,7 +305,7 @@ private theorem ιMulti_mem_of_forall_ι_mul_mem (S : ℕ → Submodule R (Exter
 
 variable (f : M' →ₗ[R] M)
 
-/-- The submodule `f(⋀ⁱ M') · ⋀ M` of the exterior algebra of `M`. -/
+/-- The submodule $`f(\bigwedge^i M') \cdot \bigwedge M` of the exterior algebra of {lean}`M`. -/
 private abbrev mulTop (i : ℕ) : Submodule R (ExteriorAlgebra R M) :=
   (⋀[R]^i M').map (ExteriorAlgebra.map f).toLinearMap * ⊤
 
@@ -283,8 +313,8 @@ private theorem one_mem_mulTop : (1 : ExteriorAlgebra R M) ∈ mulTop f 0 := by
   rw [← mul_one (1 : ExteriorAlgebra R M)]
   exact mul_mem_mul ⟨1, SetLike.GradedOne.one_mem, by simp⟩ mem_top
 
-/-- `f(⋀ⁱ M') · ⋀ M` lies in a submodule `P` exactly when every product `f a * b` with
-`a ∈ ⋀ⁱ M'` does. -/
+/-- $`f(\bigwedge^i M') \cdot \bigwedge M` lies in a submodule {lean}`P` exactly when every product
+$`f(a) \cdot b` with $`a \in \bigwedge^i M'` does. -/
 private theorem mulTop_le_iff {i : ℕ} {P : Submodule R (ExteriorAlgebra R M)} :
     mulTop f i ≤ P ↔ ∀ a ∈ ⋀[R]^i M', ∀ b, ExteriorAlgebra.map f a * b ∈ P := by
   simp only [mulTop, Submodule.mul_le, mem_map, mem_top, forall_const, forall_exists_index,
@@ -307,8 +337,8 @@ private theorem ι_mul_mem_mulTop_succ (y : M') (i : ℕ) (x : ExteriorAlgebra R
   rw [mem_comap, LinearMap.mulLeft_apply, ← mul_assoc, ← ExteriorAlgebra.map_apply_ι, ← map_mul]
   exact mul_mem_mul ⟨_, TauCeti.ExteriorAlgebra.ι_mul_mem_exteriorPower y ha, rfl⟩ mem_top
 
-/-- Every wedge of `n` vectors whose factors indexed by `s` lie in the range of `f` belongs to
-`f(⋀ᵏ M') · ⋀ M` for `k = s.card`. -/
+/-- Every wedge of {lean}`n` vectors whose factors indexed by {lean}`s` lie in the range of
+{lean}`f` belongs to $`f(\bigwedge^k M') \cdot \bigwedge M` for $`k` equal to {lean}`s.card`. -/
 private theorem ιMulti_mem_mulTop {n : ℕ} (v : Fin n → M) (s : Finset (Fin n))
     (hv : ∀ k ∈ s, v k ∈ LinearMap.range f) : ιMulti R n v ∈ mulTop f s.card :=
   ιMulti_mem_of_forall_ι_mul_mem (N := LinearMap.range f) (mulTop f) (one_mem_mulTop f)
@@ -316,15 +346,15 @@ private theorem ιMulti_mem_mulTop {n : ℕ} (v : Fin n → M) (s : Finset (Fin 
       obtain ⟨y, rfl⟩ := hz
       exact ι_mul_mem_mulTop_succ f y i x hx) v s hv
 
-/-- Every wedge of `n` vectors at least `i` of which lie in the range of `f` belongs to
-`f(⋀ⁱ M') · ⋀ M`. -/
+/-- Every wedge of {lean}`n` vectors at least {lean}`i` of which lie in the range of {lean}`f`
+belongs to $`f(\bigwedge^i M') \cdot \bigwedge M`. -/
 private theorem ιMulti_mem_mulTop_of_le {n i : ℕ} {v : Fin n → M} {s : Finset (Fin n)}
     (hs : i ≤ s.card) (hv : ∀ k ∈ s, v k ∈ LinearMap.range f) : ιMulti R n v ∈ mulTop f i := by
   obtain ⟨t, hts, rfl⟩ := Finset.exists_subset_card_eq hs
   exact ιMulti_mem_mulTop f v t fun k hk ↦ hv k (hts hk)
 
-/-- The degree-`(i + j)` part of an element of `f(⋀ⁱ M') · ⋀ M` is a wedge product `f a ∧ b` with
-`a ∈ ⋀ⁱ M'` and `b ∈ ⋀ʲ M`. -/
+/-- The degree-$`(i + j)` part of an element of $`f(\bigwedge^i M') \cdot \bigwedge M` is a wedge
+product $`f a \land b` with $`a \in \bigwedge^i M'` and $`b \in \bigwedge^j M`. -/
 private theorem proj_mem_range_of_mem_mulTop (i j : ℕ) (x : ExteriorAlgebra R M)
     (hx : x ∈ mulTop f i) :
     TauCeti.homogeneousProj (fun k ↦ ⋀[R]^k M) (i + j) x ∈
@@ -338,8 +368,9 @@ private theorem proj_mem_range_of_mem_mulTop (i j : ℕ) (x : ExteriorAlgebra R 
       (f.exteriorAlgebra_map_mem_exteriorPower ha) (Nat.le_add_right _ _),
     Nat.add_sub_cancel_left]
 
-/-- The extension filtration of `N = range f` is multiplicative: the wedge product `f a ∧ b` of
-`a ∈ ⋀ⁱ M'` and `b ∈ Fᵏ ⋀ʲ M` lies in `Fⁱ⁺ᵏ ⋀ⁱ⁺ʲ M`. -/
+/-- The extension filtration of $`N = \operatorname{range} f` is multiplicative: the wedge product
+$`f a \land b` of $`a \in \bigwedge^i M'` and $`b \in F^k \bigwedge^j M` lies in
+$`F^{i+k} \bigwedge^{i+j} M`. -/
 theorem _root_.LinearMap.exteriorPowerWedge_tmul_mem_exteriorPowerFiltration {i j k : ℕ}
     (a : ⋀[R]^i M') {b : ⋀[R]^j M} (hb : b ∈ (LinearMap.range f).exteriorPowerFiltration j k) :
     f.exteriorPowerWedge i j (a ⊗ₜ b) ∈
@@ -350,8 +381,10 @@ theorem _root_.LinearMap.exteriorPowerWedge_tmul_mem_exteriorPowerFiltration {i 
       (mem_map_of_mem (by simp [exteriorPowerFiltration_top le_rfl]))
   simpa [LinearMap.exteriorPowerWedge] using wedge_mem_exteriorPowerFiltration ha hb
 
-/-- The extension filtration of the range of `f : M' → M` is the image of the wedge product:
-`Fⁱ ⋀ⁱ⁺ʲ M` is the image of `⋀ⁱ M' ⊗ ⋀ʲ M → ⋀ⁱ⁺ʲ M`, `a ⊗ b ↦ f a ∧ b`. -/
+/-- The extension filtration of the range of $`f : M' \to M` is the image of the wedge product:
+$`F^i \bigwedge^{i+j} M` is the image of
+$`\bigwedge^i M' \otimes \bigwedge^j M \to \bigwedge^{i+j} M`, $`a \otimes b \mapsto f a \land b`.
+-/
 theorem exteriorPowerFiltration_range_eq_range (i j : ℕ) :
     (LinearMap.range f).exteriorPowerFiltration (i + j) i =
       LinearMap.range (f.exteriorPowerWedge i j) := by
@@ -380,8 +413,8 @@ open Submodule
 
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- A wedge product `a ∧ b` of `a ∈ ⋀ᵖ M` and `b ∈ ⋀^q N` lies in the `p`th step of the extension
-filtration of the first factor of `M × N`. -/
+/-- A wedge product $`a \land b` of $`a \in \bigwedge^p M` and $`b \in \bigwedge^q N` lies in the
+{lean}`p`th step of the extension filtration of the first factor of $`M \times N`. -/
 theorem wedgeTensor_mem_exteriorPowerFiltration (p q n : ℕ) (h : p + q = n)
     (t : ⋀[R]^p M ⊗[R] ⋀[R]^q N) :
     wedgeTensor R M N p q n h t ∈
@@ -394,8 +427,8 @@ theorem wedgeTensor_mem_exteriorPowerFiltration (p q n : ℕ) (h : p + q = n)
     TensorProduct.ext' fun a b ↦ Subtype.ext (by simp)
   exact ⟨_, LinearMap.congr_fun hcomp t⟩
 
-/-- In the exterior algebra of `M × N`, the bidegree-`(k, m)` component of `a ∧ y`, for
-`a ∈ ⋀ᵖ M` and any `y`, vanishes when `k < p`. -/
+/-- In the exterior algebra of $`M \times N`, the bidegree-$`(k, m)` component of $`a \land y`, for
+$`a \in \bigwedge^p M` and any {lean}`y`, vanishes when $`k < p`. -/
 private theorem map_proj_prodEquivTensor_map_inl_mul {p k : ℕ} (hk : k < p) (m : ℕ)
     {a : ExteriorAlgebra R M} (ha : a ∈ ⋀[R]^p M) (y : ExteriorAlgebra R (M × N)) :
     TensorProduct.map (homogeneousProj (fun i ↦ ⋀[R]^i M) k)
@@ -425,10 +458,11 @@ private theorem map_proj_prodEquivTensor_map_inl_mul {p k : ℕ} (hk : k < p) (m
         GradedTensorProduct.tmul, GradedTensorProduct.of_symm_of, TensorProduct.map_tmul, hproj,
         TensorProduct.zero_tmul]
 
-/-- **The ordered split comparison.** For the first factor of `M × N`, an element `x` of
-`⋀ⁿ (M × N)` lies in the extension filtration `Fⁱ` exactly when the components of
-`prodEquivTensor x ∈ ⨁ₖ ⋀ᵏ M ⊗ ⋀ⁿ⁻ᵏ N` of index `k < i` vanish. Thus `Fⁱ` corresponds to the
-summands `⋀ᵏ M ⊗ ⋀ⁿ⁻ᵏ N` with `k ≥ i`. -/
+/-- *The ordered split comparison.* For the first factor of $`M \times N`, an element {lean}`x` of
+$`\bigwedge^n (M \times N)` lies in the extension filtration $`F^i` exactly when the components of
+$`\operatorname{prodEquivTensor}(x) \in \bigoplus_k \bigwedge^k M \otimes \bigwedge^{n-k} N` of
+index $`k < i` vanish. Thus $`F^i` corresponds to the summands
+$`\bigwedge^k M \otimes \bigwedge^{n-k} N` with $`k \ge i`. -/
 theorem mem_exteriorPowerFiltration_range_inl_iff {n i : ℕ} {x : ⋀[R]^n (M × N)} :
     x ∈ (LinearMap.range (LinearMap.inl R M N)).exteriorPowerFiltration n i ↔
       ∀ k : Fin (n + 1), (k : ℕ) < i → prodEquivTensor R M N n x k = 0 := by
@@ -461,8 +495,9 @@ theorem mem_exteriorPowerFiltration_range_inl_iff {n i : ℕ} {x : ⋀[R]^n (M �
       exact exteriorPowerFiltration_antitone _ _ (not_lt.mp hk)
         (wedgeTensor_mem_exteriorPowerFiltration _ _ _ _ _)
 
-/-- The inverse of the exterior sum comparison carries the summand `⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` into the `i`th
-step of the extension filtration of the first factor. -/
+/-- The inverse of the exterior sum comparison carries the summand
+$`\bigwedge^i M \otimes \bigwedge^{n-i} N` into the {lean}`i`th step of the extension filtration of
+the first factor. -/
 theorem prodEquivTensor_symm_lof_mem_exteriorPowerFiltration (n : ℕ) (i : Fin (n + 1))
     (t : ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N) :
     (prodEquivTensor R M N n).symm (DirectSum.lof R _ _ i t) ∈
@@ -470,22 +505,24 @@ theorem prodEquivTensor_symm_lof_mem_exteriorPowerFiltration (n : ℕ) (i : Fin 
   rw [prodEquivTensor_symm_lof]
   exact wedgeTensor_mem_exteriorPowerFiltration _ _ _ _ _
 
-/-- The `i`th component of the exterior sum comparison, restricted to the `i`th step `Fⁱ` of the
-extension filtration of the first factor of `M × N`. It is surjective
-(`prodFiltrationComponent_surjective`) with kernel `Fⁱ⁺¹` (`ker_prodFiltrationComponent`). -/
+/-- The {lean}`i`th component of the exterior sum comparison, restricted to the {lean}`i`th step
+$`F^i` of the extension filtration of the first factor of $`M \times N`. It is surjective
+({forward}`prodFiltrationComponent_surjective`) with kernel $`F^{i+1}`
+({forward}`ker_prodFiltrationComponent`). -/
 def prodFiltrationComponent (n : ℕ) (i : Fin (n + 1)) :
     (LinearMap.range (LinearMap.inl R M N)).exteriorPowerFiltration n i →ₗ[R]
       ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N :=
   DirectSum.component R _ _ i ∘ₗ (prodEquivTensor R M N n).toLinearMap ∘ₗ Submodule.subtype _
 
-/-- `prodFiltrationComponent` is the `i`th component of the exterior sum comparison. -/
+/-- {name}`prodFiltrationComponent` is the {lean}`i`th component of the exterior sum comparison. -/
 @[simp]
 theorem prodFiltrationComponent_apply (n : ℕ) (i : Fin (n + 1))
     (x : (LinearMap.range (LinearMap.inl R M N)).exteriorPowerFiltration n i) :
     prodFiltrationComponent n i x = prodEquivTensor R M N n x i :=
   (rfl)
 
-/-- `prodFiltrationComponent` sends the wedge product of `t ∈ ⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N` back to `t`. -/
+/-- {name}`prodFiltrationComponent` sends the wedge product of
+$`t \in \bigwedge^i M \otimes \bigwedge^{n-i} N` back to {lean}`t`. -/
 theorem prodFiltrationComponent_prodEquivTensor_symm_lof (n : ℕ) (i : Fin (n + 1))
     (t : ⋀[R]^(i : ℕ) M ⊗[R] ⋀[R]^(n - i) N) :
     prodFiltrationComponent n i
@@ -493,12 +530,12 @@ theorem prodFiltrationComponent_prodEquivTensor_symm_lof (n : ℕ) (i : Fin (n +
   rw [prodFiltrationComponent_apply, LinearEquiv.apply_symm_apply, DirectSum.lof_eq_of,
     DirectSum.of_eq_same]
 
-/-- `prodFiltrationComponent` maps `Fⁱ` onto `⋀ⁱ M ⊗ ⋀ⁿ⁻ⁱ N`. -/
+/-- {name}`prodFiltrationComponent` maps $`F^i` onto $`\bigwedge^i M \otimes \bigwedge^{n-i} N`. -/
 theorem prodFiltrationComponent_surjective (n : ℕ) (i : Fin (n + 1)) :
     Function.Surjective (prodFiltrationComponent (R := R) (M := M) (N := N) n i) := fun t ↦
   ⟨_, prodFiltrationComponent_prodEquivTensor_symm_lof n i t⟩
 
-/-- The kernel of `prodFiltrationComponent` on `Fⁱ` is `Fⁱ⁺¹`. -/
+/-- The kernel of {name}`prodFiltrationComponent` on $`F^i` is $`F^{i+1}`. -/
 theorem ker_prodFiltrationComponent (n : ℕ) (i : Fin (n + 1)) :
     LinearMap.ker (prodFiltrationComponent (R := R) (M := M) (N := N) n i) =
       ((LinearMap.range (LinearMap.inl R M N)).exteriorPowerFiltration n ((i : ℕ) + 1)).comap
@@ -512,8 +549,8 @@ theorem ker_prodFiltrationComponent (n : ℕ) (i : Fin (n + 1)) :
   · exact hx k hk
   · rwa [Fin.ext hk]
 
-/-- The wedge product `⋀ᵖ M ⊗ ⋀^q N → ⋀ⁿ (M × N)` meets the step `Fᵖ⁺¹` of the extension filtration
-of the first factor only in zero. -/
+/-- The wedge product $`\bigwedge^p M \otimes \bigwedge^q N \to \bigwedge^n (M \times N)` meets the
+step $`F^{p+1}` of the extension filtration of the first factor only in zero. -/
 theorem wedgeTensor_mem_exteriorPowerFiltration_succ_iff {p q n : ℕ} (h : p + q = n)
     {t : ⋀[R]^p M ⊗[R] ⋀[R]^q N} :
     wedgeTensor R M N p q n h t ∈
@@ -532,9 +569,9 @@ theorem wedgeTensor_mem_exteriorPowerFiltration_succ_iff {p q n : ℕ} (h : p + 
 
 variable {M'' : Type*} [AddCommGroup M''] [Module R M'']
 
-/-- **The kernel of an exterior power of a surjection.** For a surjective linear map `g`, the
-kernel of `⋀ⁿ g` is the first step `F¹ ⋀ⁿ M` of the extension filtration of `ker g`: it is spanned
-by the wedges with a factor in `ker g`. -/
+/-- *The kernel of an exterior power of a surjection.* For a surjective linear map {lean}`g`, the
+kernel of $`\bigwedge^n g` is the first step $`F^1 \bigwedge^n M` of the extension filtration of
+$`\ker g`: it is spanned by the wedges with a factor in $`\ker g`. -/
 theorem ker_map_of_surjective {g : M →ₗ[R] M''} (hg : Function.Surjective g) (n : ℕ) :
     LinearMap.ker (_root_.exteriorPower.map n g) =
       (LinearMap.ker g).exteriorPowerFiltration n 1 := by
@@ -574,8 +611,8 @@ open Submodule
 variable {R M M' M'' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M'] [AddCommGroup M''] [Module R M''] {f : M' →ₗ[R] M} {g : M →ₗ[R] M''}
 
-/-- Two lifts to `⋀ʲ M` of the same element of `⋀ʲ M''` have the same wedge product with `f a`
-modulo `Fⁱ⁺¹`. -/
+/-- Two lifts to $`\bigwedge^j M` of the same element of $`\bigwedge^j M''` have the same wedge
+product with $`f(a)` modulo $`F^{i+1}`. -/
 private theorem mk_exteriorPowerWedge_tmul_eq (hfg : Function.Exact f g)
     (hg : Function.Surjective g) {i j : ℕ} (a : ⋀[R]^i M') {b b' : ⋀[R]^j M}
     (h : exteriorPower.map j g b = exteriorPower.map j g b') :
@@ -587,12 +624,13 @@ private theorem mk_exteriorPowerWedge_tmul_eq (hfg : Function.Exact f g)
   rw [← hfg.linearMap_ker_eq, ← TauCeti.exteriorPower.ker_map_of_surjective hg]
   simp [h]
 
-/-- The canonical map `⋀ⁱ M' ⊗ ⋀ʲ M'' → ⋀ⁱ⁺ʲ M ⧸ Fⁱ⁺¹` of the exterior-power extension filtration
-`Fᵏ` of the image of `M'`, for an exact sequence `M' → M → M'' → 0`. It sends `a ⊗ g b` to the class
-of `f a ∧ b` (`exteriorPowerGradedMap_tmul_map`) and its range is the image of `Fⁱ`
-(`range_exteriorPowerGradedMap`). When `f` is injective and `M''` is projective the map is
-injective, so it identifies `⋀ⁱ M' ⊗ ⋀ʲ M''` with the graded piece `Fⁱ / Fⁱ⁺¹`
-(`exteriorPowerGradedEquiv`). -/
+/-- The canonical map $`\bigwedge^i M' \otimes \bigwedge^j M'' \to \bigwedge^{i+j} M / F^{i+1}` of
+the exterior-power extension filtration $`F^k` of the image of {lean}`M'`, for an exact sequence
+$`M' \to M \to M'' \to 0`. It sends $`a \otimes g b` to the class of $`f a \land b`
+({forward}`exteriorPowerGradedMap_tmul_map`) and its range is the image of $`F^i`
+({forward}`range_exteriorPowerGradedMap`). When {lean}`f` is injective and {lean}`M''` is projective
+the map is injective, so it identifies $`\bigwedge^i M' \otimes \bigwedge^j M''` with the graded
+piece $`F^i / F^{i+1}` ({forward}`exteriorPowerGradedEquiv`). -/
 def exteriorPowerGradedMap (hfg : Function.Exact f g) (hg : Function.Surjective g) (i j : ℕ) :
     ⋀[R]^i M' ⊗[R] ⋀[R]^j M'' →ₗ[R]
       ⋀[R]^(i + j) M ⧸ (LinearMap.range f).exteriorPowerFiltration (i + j) (i + 1) :=
@@ -610,7 +648,7 @@ def exteriorPowerGradedMap (hfg : Function.Exact f g) (hg : Function.Surjective 
       rw [← Submodule.Quotient.mk_smul, ← map_smul, ← TensorProduct.tmul_smul]
       exact mk_exteriorPowerWedge_tmul_eq hfg hg a (by simp [hσ]))
 
-/-- The canonical map of the graded pieces sends `a ⊗ g b` to the class of `f a ∧ b`. -/
+/-- The canonical map of the graded pieces sends $`a \otimes g b` to the class of $`f a \land b`. -/
 @[simp]
 theorem exteriorPowerGradedMap_tmul_map (hfg : Function.Exact f g) (hg : Function.Surjective g)
     {i j : ℕ} (a : ⋀[R]^i M') (b : ⋀[R]^j M) :
@@ -619,16 +657,17 @@ theorem exteriorPowerGradedMap_tmul_map (hfg : Function.Exact f g) (hg : Functio
   simp only [exteriorPowerGradedMap, TensorProduct.lift.tmul, LinearMap.mk₂_apply]
   exact mk_exteriorPowerWedge_tmul_eq hfg hg a (Function.surjInv_eq _ _)
 
-/-- The canonical map of the graded pieces, composed with `⋀ⁱ M' ⊗ ⋀ʲ g`, is the wedge product
-followed by the quotient map. This characterizes it, since `⋀ⁱ M' ⊗ ⋀ʲ g` is surjective. -/
+/-- The canonical map of the graded pieces, composed with $`\bigwedge^i M' \otimes \bigwedge^j g`,
+is the wedge product followed by the quotient map. This characterizes it, since
+$`\bigwedge^i M' \otimes \bigwedge^j g` is surjective. -/
 theorem exteriorPowerGradedMap_comp_lTensor (hfg : Function.Exact f g)
     (hg : Function.Surjective g) (i j : ℕ) :
     hfg.exteriorPowerGradedMap hg i j ∘ₗ (exteriorPower.map j g).lTensor (⋀[R]^i M') =
       mkQ _ ∘ₗ f.exteriorPowerWedge i j :=
   TensorProduct.ext' fun a b ↦ by simp
 
-/-- The range of the canonical map of the graded pieces is the image of `Fⁱ ⋀ⁱ⁺ʲ M` in
-`⋀ⁱ⁺ʲ M ⧸ Fⁱ⁺¹`. -/
+/-- The range of the canonical map of the graded pieces is the image of $`F^i \bigwedge^{i+j} M` in
+$`\bigwedge^{i+j} M / F^{i+1}`. -/
 theorem range_exteriorPowerGradedMap (hfg : Function.Exact f g) (hg : Function.Surjective g)
     (i j : ℕ) :
     LinearMap.range (hfg.exteriorPowerGradedMap hg i j) =
@@ -638,9 +677,9 @@ theorem range_exteriorPowerGradedMap (hfg : Function.Exact f g) (hg : Function.S
     exteriorPowerGradedMap_comp_lTensor, LinearMap.range_comp,
     exteriorPowerFiltration_range_eq_range]
 
-/-- **The graded pieces of the exterior-power extension filtration.** For a short exact sequence
-`0 → M' → M → M'' → 0` with `M''` projective, the canonical map `⋀ⁱ M' ⊗ ⋀ʲ M'' → ⋀ⁱ⁺ʲ M ⧸ Fⁱ⁺¹`
-is injective. -/
+/-- *The graded pieces of the exterior-power extension filtration.* For a short exact sequence
+$`0 \to M' \to M \to M'' \to 0` with {lean}`M''` projective, the canonical map
+$`\bigwedge^i M' \otimes \bigwedge^j M'' \to \bigwedge^{i+j} M / F^{i+1}` is injective. -/
 theorem exteriorPowerGradedMap_injective [Module.Projective R M''] (hfg : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) (i j : ℕ) :
     Function.Injective (hfg.exteriorPowerGradedMap hg i j) := by
@@ -681,10 +720,11 @@ theorem exteriorPowerGradedMap_injective [Module.Projective R M''] (hfg : Functi
     (fun _ ⟨y, hy⟩ ↦ ⟨y, by simpa [hy] using (LinearMap.congr_fun he y).symm⟩) (i + j) (i + 1)
     (mem_map_of_mem hu)
 
-/-- **The canonical graded-piece isomorphism.** For a short exact sequence `0 → M' → M → M'' → 0`
-with `M''` projective, `⋀ⁱ M' ⊗ ⋀ʲ M''` is isomorphic to the graded piece `Fⁱ / Fⁱ⁺¹` of the
-exterior-power extension filtration of `⋀ⁱ⁺ʲ M`, realized as the image of `Fⁱ` in
-`⋀ⁱ⁺ʲ M ⧸ Fⁱ⁺¹`. It sends `a ⊗ g b` to the class of `f a ∧ b`. -/
+/-- *The canonical graded-piece isomorphism.* For a short exact sequence
+$`0 \to M' \to M \to M'' \to 0` with {lean}`M''` projective,
+$`\bigwedge^i M' \otimes \bigwedge^j M''` is isomorphic to the graded piece $`F^i / F^{i+1}` of the
+exterior-power extension filtration of $`\bigwedge^{i+j} M`, realized as the image of $`F^i` in
+$`\bigwedge^{i+j} M / F^{i+1}`. It sends $`a \otimes g b` to the class of $`f a \land b`. -/
 def exteriorPowerGradedEquiv [Module.Projective R M''] (hfg : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) (i j : ℕ) :
     ⋀[R]^i M' ⊗[R] ⋀[R]^j M'' ≃ₗ[R] ((LinearMap.range f).exteriorPowerFiltration (i + j) i).map
@@ -701,20 +741,22 @@ theorem coe_exteriorPowerGradedEquiv_apply [Module.Projective R M''] (hfg : Func
       hfg.exteriorPowerGradedMap hg i j t := by
   simp [exteriorPowerGradedEquiv]
 
-/-- The component `Fⁱ ⋀ⁱ⁺ʲ M → ⋀ⁱ M' ⊗ ⋀ʲ M''` of the exterior-power extension filtration of a short
-exact sequence `0 → M' → M → M'' → 0` with `M''` projective. It sends `x` to the unique `t` whose
-image under the canonical map of the graded pieces is the class of `x`
-(`exteriorPowerGradedComponent_eq_iff`), so it sends `f a ∧ b` to `a ⊗ g b`
-(`exteriorPowerGradedComponent_exteriorPowerWedge_tmul`). It is surjective
-(`exteriorPowerGradedComponent_surjective`), and its kernel is `Fⁱ⁺¹`
-(`ker_exteriorPowerGradedComponent`). It is the canonical analogue, defined without choosing a
-splitting, of `TauCeti.exteriorPower.prodFiltrationComponent`. -/
+/-- The component $`F^i \bigwedge^{i+j} M \to \bigwedge^i M' \otimes \bigwedge^j M''` of the
+exterior-power extension filtration of a short exact sequence $`0 \to M' \to M \to M'' \to 0` with
+{lean}`M''` projective. It sends $`x` to the unique $`t` whose image under the canonical map of the
+graded pieces is the class of $`x` ({forward}`exteriorPowerGradedComponent_eq_iff`), so it sends
+$`f a \land b` to $`a \otimes g b`
+({forward}`exteriorPowerGradedComponent_exteriorPowerWedge_tmul`). It is surjective
+({forward}`exteriorPowerGradedComponent_surjective`), and its kernel is $`F^{i+1}`
+({forward}`ker_exteriorPowerGradedComponent`). It is the canonical analogue, defined without
+choosing a splitting, of {name}`TauCeti.exteriorPower.prodFiltrationComponent`. -/
 def exteriorPowerGradedComponent [Module.Projective R M''] (hfg : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) (i j : ℕ) :
     (LinearMap.range f).exteriorPowerFiltration (i + j) i →ₗ[R] ⋀[R]^i M' ⊗[R] ⋀[R]^j M'' :=
   (hfg.exteriorPowerGradedEquiv hf hg i j).symm.toLinearMap ∘ₗ (mkQ _).submoduleMap _
 
-/-- The canonical map of the graded pieces sends the component of `x ∈ Fⁱ` to the class of `x`. -/
+/-- The canonical map of the graded pieces sends the component of $`x \in F^i` to the class of
+{lean}`x`. -/
 @[simp]
 theorem exteriorPowerGradedMap_exteriorPowerGradedComponent [Module.Projective R M'']
     (hfg : Function.Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g) {i j : ℕ}
@@ -724,8 +766,8 @@ theorem exteriorPowerGradedMap_exteriorPowerGradedComponent [Module.Projective R
   rw [← coe_exteriorPowerGradedEquiv_apply hfg hf, exteriorPowerGradedComponent]
   simp
 
-/-- The component of `x ∈ Fⁱ` is the unique `t` whose image under the canonical map of the graded
-pieces is the class of `x`. -/
+/-- The component of $`x \in F^i` is the unique {lean}`t` whose image under the canonical map of the
+graded pieces is the class of {lean}`x`. -/
 theorem exteriorPowerGradedComponent_eq_iff [Module.Projective R M''] (hfg : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) {i j : ℕ}
     {x : (LinearMap.range f).exteriorPowerFiltration (i + j) i}
@@ -735,7 +777,7 @@ theorem exteriorPowerGradedComponent_eq_iff [Module.Projective R M''] (hfg : Fun
   rw [← (hfg.exteriorPowerGradedMap_injective hf hg i j).eq_iff,
     exteriorPowerGradedMap_exteriorPowerGradedComponent, eq_comm]
 
-/-- The component of the extension filtration sends `f a ∧ b` to `a ⊗ g b`. -/
+/-- The component of the extension filtration sends $`f a \land b` to $`a \otimes g b`. -/
 @[simp]
 theorem exteriorPowerGradedComponent_exteriorPowerWedge_tmul [Module.Projective R M'']
     (hfg : Function.Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g) {i j : ℕ}
@@ -746,15 +788,16 @@ theorem exteriorPowerGradedComponent_exteriorPowerWedge_tmul [Module.Projective 
       a ⊗ₜ exteriorPower.map j g b :=
   (hfg.exteriorPowerGradedComponent_eq_iff hf hg).mpr (by simp)
 
-/-- The component of the extension filtration maps `Fⁱ` onto `⋀ⁱ M' ⊗ ⋀ʲ M''`. -/
+/-- The component of the extension filtration maps $`F^i` onto
+$`\bigwedge^i M' \otimes \bigwedge^j M''`. -/
 theorem exteriorPowerGradedComponent_surjective [Module.Projective R M'']
     (hfg : Function.Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g)
     (i j : ℕ) : Function.Surjective (hfg.exteriorPowerGradedComponent hf hg i j) := by
   rw [exteriorPowerGradedComponent, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (LinearEquiv.surjective _).comp (LinearMap.submoduleMap_surjective _ _)
 
-/-- The kernel of the component of the extension filtration on `Fⁱ` is `Fⁱ⁺¹`, as a submodule of
-`Fⁱ`. -/
+/-- The kernel of the component of the extension filtration on $`F^i` is $`F^{i+1}`, as a submodule
+of $`F^i`. -/
 theorem ker_exteriorPowerGradedComponent [Module.Projective R M''] (hfg : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) (i j : ℕ) :
     LinearMap.ker (hfg.exteriorPowerGradedComponent hf hg i j) =
@@ -762,9 +805,10 @@ theorem ker_exteriorPowerGradedComponent [Module.Projective R M''] (hfg : Functi
         ((LinearMap.range f).exteriorPowerFiltration (i + j) i) := by
   rw [exteriorPowerGradedComponent, LinearEquiv.ker_comp, LinearMap.ker_submoduleMap, ker_mkQ]
 
-/-- **Naturality of the graded pieces.** For a morphism `(α, β, γ)` of exact sequences
-`M' → M → M'' → 0` and `N' → N → N'' → 0`, the map `⋀ⁱ⁺ʲ β` on the quotients by `Fⁱ⁺¹` intertwines
-the canonical maps of the graded pieces with `⋀ⁱ α ⊗ ⋀ʲ γ`. -/
+/-- *Naturality of the graded pieces.* For a morphism $`(\alpha, \beta, \gamma)` of exact sequences
+$`M' \to M \to M'' \to 0` and $`N' \to N \to N'' \to 0`, the map $`\bigwedge^{i+j} \beta` on the
+quotients by $`F^{i+1}` intertwines the canonical maps of the graded pieces with
+$`\bigwedge^i \alpha \otimes \bigwedge^j \gamma`. -/
 theorem mapQ_comp_exteriorPowerGradedMap {N N' N'' : Type*} [AddCommGroup N] [Module R N]
     [AddCommGroup N'] [Module R N'] [AddCommGroup N''] [Module R N''] {f₂ : N' →ₗ[R] N}
     {g₂ : N →ₗ[R] N''} (hfg : Function.Exact f g) (hg : Function.Surjective g)

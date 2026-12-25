@@ -8,41 +8,46 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of families with a distinguished first vector
 
-Let `b` be a basis of `M` indexed by `Fin (m + 1)`. This file computes the determinant in `b` of
-families that single out the first basis vector `b 0`.
+Let $`b` be a basis of $`M` indexed by {forward_lean}`Fin (m + 1)`. This file computes the
+determinant in $`b` of families that single out the first basis vector $`b(0)`.
 
-* If the remaining vectors `b l.succ` are the images `f (b' l)` of a basis `b'` of a module `N`
-  under a linear map `f : N → M`, then a family made of a multiple `a • b 0` followed by images
-  `f (v l)` has determinant `a` times the determinant of `v` in `b'`
-  (`Module.Basis.det_cons_smul_comp`). Inserting `b 0` at the position `p` instead multiplies the
-  determinant of `v` by the sign `(-1) ^ p` of moving it to the front
-  (`Module.Basis.det_insertNth_comp`). This is the determinant of a block diagonal family, in a
-  basis split as the line through `b 0` and the image of `b'`, without assuming `f` injective.
-  The same holds for families split into two blocks by `Fin.append`, with the multiple of `b 0`
-  at the front of the first block (`Module.Basis.det_append_cons_smul_comp`) or `b 0` at the
-  front of the second, after `q` vectors (`Module.Basis.det_append_cons_comp`).
-* Adding multiples `t l • x` of a first vector `x` to the remaining basis vectors `b l.succ` does
-  not change the determinant, which is then the coordinate of `x` along `b 0`
-  (`Module.Basis.det_cons_add_smul`). This is the determinant of a unitriangular change of basis
-  when `x` has coordinate `1` along `b 0`.
-* For a basis indexed by `Fin 2`, the family `![b 0, b 1]` has determinant `1`
-  (`Module.Basis.det_vecCons_fin_two_self`), and a pair `![v, w]` has determinant `v₀ w₁ - v₁ w₀`
-  in the coordinates of `b` (`Module.Basis.det_vecCons_fin_two`). The rank-two Cramer identity
-  `det_b [u, w] • v = det_b [v, w] • u - det_b [v, u] • w` follows
-  (`Module.Basis.det_vecCons_fin_two_smul_eq_sub`).
+* If the remaining vectors $`b(l + 1)` are the images $`f(b'(l))` of a basis $`b'` of a module $`N`
+  under a linear map $`f : N \to M`, then a family made of a multiple $`a \cdot b 0` followed by
+  images $`f(v(l))` has determinant $`a` times the determinant of $`v` in $`b'`
+  ({forward}`Module.Basis.det_cons_smul_comp`). Inserting $`b(0)` at the position $`p` instead
+  multiplies the determinant of $`v` by the sign $`(-1)^p` of moving it to the front
+  ({forward}`Module.Basis.det_insertNth_comp`). This is the determinant of a block diagonal family,
+  in a basis split as the line through $`b(0)` and the image of $`b'`, without assuming $`f`
+  injective. The same holds for families split into two blocks by {name}`Fin.append`, with the
+  multiple of $`b(0)` at the front of the first block
+  ({forward}`Module.Basis.det_append_cons_smul_comp`) or $`b(0)` at the front of the second, after
+  $`q` vectors ({forward}`Module.Basis.det_append_cons_comp`).
+* Adding multiples $`t l \cdot x` of a first vector $`x` to the remaining basis vectors $`b(l + 1)`
+  does not change the determinant, which is then the coordinate of $`x` along $`b(0)`
+  ({forward}`Module.Basis.det_cons_add_smul`). This is the determinant of a unitriangular change of
+  basis when $`x` has coordinate $`1` along $`b(0)`.
+* For a basis indexed by {lean}`Fin 2`, the family $`[b(0), b(1)]` has determinant $`1`
+  ({forward}`Module.Basis.det_vecCons_fin_two_self`), and a pair {forward_lean}`![v, w]` has
+  determinant $`v_0 w_1 - v_1 w_0` in the coordinates of $`b`
+  ({forward}`Module.Basis.det_vecCons_fin_two`). The rank-two Cramer identity
+  $`\det_b [u, w] \cdot v = \det_b [v, w] \cdot u - \det_b [v, u] \cdot w` follows
+  ({forward}`Module.Basis.det_vecCons_fin_two_smul_eq_sub`).
 
 These are the changes of basis by which a based chain complex splits off an elementary two-term
 complex, as in the cancellation of a pair of generators joined by an invertible entry of the
 differential.
 
-A first vector also splits off the determinant `det (f j (v i))` of linear functionals `f j`
-evaluated at vectors `v i`, with no basis: putting a vector `x` killed by every `f j` in front
-of `v`, and any functional `φ` in front of `f`, multiplies the determinant by `φ x`
-(`TauCeti.det_cons_of_apply_eq_zero`).
+A first vector also splits off the determinant $`\det(f(j, v(i)))` of linear functionals $`f(j)`
+evaluated at vectors $`v(i)`, with no basis: putting a vector $`x` killed by every $`f(j)` in front
+of $`v`, and any functional $`\varphi` in front of $`f`, multiplies the determinant by $`\varphi x`
+({forward}`TauCeti.det_cons_of_apply_eq_zero`).
 -/
 
 public section
@@ -56,9 +61,9 @@ section Comp
 
 variable (b' : Basis (Fin m) R N) {f : N →ₗ[R] M}
 
-/-- If the basis vectors `b l.succ` are the images `f (b' l)` of a basis `b'`, the determinant in
-`b` of the family `a • b 0, f (v 0), …, f (v (m - 1))` is `a` times the determinant of `v` in
-`b'`. -/
+/-- If the basis vectors $`b(l + 1)` are the images $`f(b'(l))` of a basis {lean}`b'`, the
+determinant in {lean}`b` of the family $`a \cdot b 0, f (v 0), \ldots, f (v (m - 1))` is {lean}`a`
+times the determinant of {lean}`v` in {lean}`b'`. -/
 theorem det_cons_smul_comp (hb : ∀ l, b l.succ = f (b' l)) (a : R) (v : Fin m → N) :
     b.det (Fin.cons (a • b 0) (f ∘ v)) = a * b'.det v := by
   -- With its first argument `b 0` fixed, `b.det` precomposed with `f` is an alternating map on
@@ -77,18 +82,19 @@ theorem det_cons_smul_comp (hb : ∀ l, b l.succ = f (b' l)) (a : R) (v : Fin m 
           Function.comp_def]
     _ = a * b'.det v := by rw [h₂]
 
-/-- If the basis vectors `b l.succ` are the images `f (b' l)` of a basis `b'`, inserting `b 0` at
-the position `p` into the family `f ∘ v` gives a family whose determinant in `b` is `(-1) ^ p`
-times the determinant of `v` in `b'`. -/
+/-- If the basis vectors $`b(l + 1)` are the images $`f(b'(l))` of a basis {lean}`b'`, inserting
+{lean}`b 0` at the position {lean}`p` into the family $`f \circ v` gives a family whose determinant
+in {lean}`b` is $`(-1)^p` times the determinant of {lean}`v` in {lean}`b'`. -/
 theorem det_insertNth_comp (hb : ∀ l, b l.succ = f (b' l)) (p : Fin (m + 1)) (v : Fin m → N) :
     b.det (p.insertNth (b 0) (f ∘ v)) = (-1) ^ (p : ℕ) * b'.det v := by
   rw [AlternatingMap.map_insertNth, Matrix.vecCons, ← one_smul R (b 0),
     det_cons_smul_comp b b' hb, one_mul]
   simp
 
-/-- The block form of `Module.Basis.det_cons_smul_comp`: if the basis vectors `b l.succ` are the
-images `f (b' l)` of a basis `b'`, the determinant in `b` of the family `a • b 0, f (u 0), …`
-followed by the family `f (v 0), …` is `a` times the determinant of `u` followed by `v` in `b'`. -/
+/-- The block form of {name}`Module.Basis.det_cons_smul_comp`: if the basis vectors $`b(l + 1)` are
+the images $`f(b'(l))` of a basis {lean}`b'`, the determinant in {lean}`b` of the family
+$`a \cdot b 0, f (u 0), \ldots` followed by the family $`f (v 0), \ldots` is {lean}`a` times the
+determinant of {lean}`u` followed by {lean}`v` in {lean}`b'`. -/
 theorem det_append_cons_smul_comp (hb : ∀ l, b l.succ = f (b' l)) (a : R) {p q : ℕ}
     (u : Fin p → N) (v : Fin q → N) (h : m + 1 = p + 1 + q) (h' : m = p + q) :
     b.det (Fin.append (Fin.cons (a • b 0) fun l ↦ f (u l)) (fun l ↦ f (v l)) ∘ Fin.cast h) =
@@ -111,10 +117,11 @@ theorem det_append_cons_smul_comp (hb : ∀ l, b l.succ = f (b' l)) (a : R) {p q
         simp only [Function.comp_apply, h₁, h₂, Fin.append_right, Fin.cons_succ]
   rw [key, b.det_cons_smul_comp b' hb]
 
-/-- The block form of `Module.Basis.det_insertNth_comp`: if the basis vectors `b l.succ` are the
-images `f (b' l)` of a basis `b'`, the determinant in `b` of the family `f (u 0), …, f (u (q - 1))`
-followed by the family `b 0, f (v 0), …` is `(-1) ^ q` times the determinant of `u` followed by `v`
-in `b'`, the sign of moving `b 0` to the front. -/
+/-- The block form of {name}`Module.Basis.det_insertNth_comp`: if the basis vectors $`b(l + 1)` are
+the images $`f(b'(l))` of a basis {lean}`b'`, the determinant in {lean}`b` of the family
+$`f (u 0), \ldots, f (u (q - 1))` followed by the family $`b 0, f (v 0), \ldots` is $`(-1)^q` times
+the determinant of {lean}`u` followed by {lean}`v` in {lean}`b'`, the sign of moving {lean}`b 0` to
+the front. -/
 theorem det_append_cons_comp (hb : ∀ l, b l.succ = f (b' l)) {p q : ℕ} (u : Fin q → N)
     (v : Fin p → N) (h : m + 1 = q + (p + 1)) (h' : m = q + p) :
     b.det (Fin.append (fun l ↦ f (u l)) (Fin.cons (b 0) fun l ↦ f (v l)) ∘ Fin.cast h) =
@@ -142,9 +149,9 @@ theorem det_append_cons_comp (hb : ∀ l, b l.succ = f (b' l)) {p q : ℕ} (u : 
 
 end Comp
 
-/-- Adding multiples `t l • x` of a vector `x` to the basis vectors `b l.succ` gives, after `x`
-itself, a family whose determinant in `b` is the coordinate of `x` along `b 0`. In particular it
-is `1` when `x = b 0`. -/
+/-- Adding multiples $`t l \cdot x` of a vector {lean}`x` to the basis vectors $`b(l + 1)` gives,
+after {lean}`x` itself, a family whose determinant in {lean}`b` is the coordinate of {lean}`x` along
+{lean}`b 0`. In particular it is $`1` when {lean}`x = b 0`. -/
 theorem det_cons_add_smul (x : M) (t : Fin m → R) :
     b.det (Fin.cons x fun l ↦ b l.succ + t l • x) = b.repr x 0 := by
   classical
@@ -165,24 +172,26 @@ theorem det_cons_add_smul (x : M) (t : Fin m → R) :
   · intro r k
     induction r using Fin.cases <;> simp [B, Basis.toMatrix_apply]
 
-/-- The determinant in a basis `b` indexed by `Fin 2` of its own vectors, listed as `![b 0, b 1]`,
-is `1`: the case `Fin 2` of `Module.Basis.det_self`, in vector notation. -/
+/-- The determinant in a basis {lean}`b` indexed by {lean}`Fin 2` of its own vectors, listed as
+{lean}`![b 0, b 1]`, is $`1`: the case {lean}`Fin 2` of {name}`Module.Basis.det_self`, in vector
+notation. -/
 theorem det_vecCons_fin_two_self (b : Basis (Fin 2) R M) : b.det ![b 0, b 1] = 1 := by
   have hb : ![b 0, b 1] = ⇑b := by
     ext i
     fin_cases i <;> rfl
   rw [hb, det_self]
 
-/-- The determinant in a basis `b` indexed by `Fin 2` of a pair `![v, w]` is `v₀ w₁ - v₁ w₀` in
-the coordinates of `b`. -/
+/-- The determinant in a basis {lean}`b` indexed by {lean}`Fin 2` of a pair {lean}`![v, w]` is
+$`v_0 w_1 - v_1 w_0` in the coordinates of {lean}`b`. -/
 theorem det_vecCons_fin_two (b : Basis (Fin 2) R M) (v w : M) :
     b.det ![v, w] = b.repr v 0 * b.repr w 1 - b.repr v 1 * b.repr w 0 := by
   rw [det_apply, Matrix.det_fin_two]
   simp [toMatrix_apply, mul_comm]
 
-/-- **The rank-two Cramer identity.** For a basis `b` indexed by `Fin 2` and vectors `u`, `w`, `v`,
-`det_b [u, w] • v = det_b [v, w] • u - det_b [v, u] • w`. When `det_b [u, w]` is a unit, this
-expresses `v` in the basis `(u, w)`. -/
+/-- *The rank-two Cramer identity.* For a basis {lean}`b` indexed by {lean}`Fin 2` and vectors
+{lean}`u`, {lean}`w`, {lean}`v`,
+$`\det_b [u, w] \cdot v = \det_b [v, w] \cdot u - \det_b [v, u] \cdot w`. When $`\det_b [u, w]` is a
+unit, this expresses {lean}`v` in the basis $`(u, w)`. -/
 theorem det_vecCons_fin_two_smul_eq_sub (b : Basis (Fin 2) R M) (u w v : M) :
     b.det ![u, w] • v = b.det ![v, w] • u - b.det ![v, u] • w := by
   refine b.repr.injective (Finsupp.ext fun i ↦ ?_)
@@ -195,8 +204,8 @@ namespace TauCeti
 
 variable {R F : Type*} [CommRing R] [AddCommGroup F] [Module R F]
 
-/-- A determinant `det (f j (v i))` bordered by a row `x` and a column `φ` with `f j x = 0` for
-all `j` is `φ x` times the original determinant. -/
+/-- A determinant $`\det(f(j, v(i)))` bordered by a row {lean}`x` and a column {lean}`φ` with
+$`f(j, x) = 0` for all $`j` is {lean}`φ x` times the original determinant. -/
 theorem det_cons_of_apply_eq_zero {p : ℕ} (φ : Module.Dual R F) (f : Fin p → Module.Dual R F)
     (x : F) (v : Fin p → F) (hx : ∀ j, f j x = 0) :
     (Matrix.of fun i j ↦ (Fin.cons φ f : Fin (p + 1) → Module.Dual R F) j

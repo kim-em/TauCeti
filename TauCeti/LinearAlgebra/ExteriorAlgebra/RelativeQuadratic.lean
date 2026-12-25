@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Grading
 
+set_option doc.verso true
+
 /-!
 # The exterior algebra as a relative quadratic quotient
 
@@ -17,9 +19,9 @@ and sends each tensor-length component onto the corresponding exterior power.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.2-Koszulity` formalisation by The Tau Ceti
+Adapted from the unpublished DGAInfinity-11.2-Koszulity formalisation by The Tau Ceti
 contributors, version 7, patches 24, 28 and 29
-(Git tree `488a30eed3701ba39a541d9160300b7a878428c7`).
+(Git tree 488a30eed3701ba39a541d9160300b7a878428c7).
 -/
 
 public section

@@ -9,28 +9,33 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Projection
 import Mathlib.Algebra.Module.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an endomorphism induced on a quotient
 
-An endomorphism `f` of a module `M` that preserves a submodule `p` induces an endomorphism
-`Submodule.mapQ p p f _` of `M ⧸ p`. Given a complement `q` of `p`, the determinant of that
-induced endomorphism equals the determinant of the **compression** of `f` to `q`: inclusion into
-`M`, then `f`, then projection onto `q` along `p`. This gives a basis-free handle on the quotient
-determinant inside `M` itself, where it can be computed and varies continuously with `f`.
+An endomorphism $`f` of a module $`M` that preserves a submodule $`p` induces an endomorphism of
+$`M / p`, namely {name}`Submodule.mapQ` applied to $`p`, $`p`, $`f` and that preservation proof.
+Given a complement $`q` of $`p`, the determinant of that
+induced endomorphism equals the determinant of the *compression* of $`f` to $`q`: inclusion into
+$`M`, then $`f`, then projection onto $`q` along $`p`. This gives a basis-free handle on the
+quotient determinant inside $`M` itself, where it can be computed and varies continuously with $`f`.
 
-The same block-triangular computation, Mathlib's `LinearMap.det_eq_det_mul_det`, is restated for
-a short exact sequence `0 → M' → M → M'' → 0` of free modules and compatible endomorphisms of its
-three terms: the determinant on `M` is the product of the determinants on `M'` and `M''`. This is
-the form in which it is applied to sequences of modules with an action, where the submodule and
-the quotient are given as modules in their own right rather than as `range i` and `M ⧸ range i`.
+The same block-triangular computation, Mathlib's {name}`LinearMap.det_eq_det_mul_det`, is restated
+for a short exact sequence $`0 \to M' \to M \to M'' \to 0` of free modules and compatible
+endomorphisms of its three terms: the determinant on $`M` is the product of the determinants on
+$`M'` and $`M''`. This is the form in which it is applied to sequences of modules with an action,
+where the submodule and the quotient are given as modules in their own right rather than as
+{name}`LinearMap.range` of $`i` and $`M / \operatorname{range}(i)`.
 
 ## Main results
 
-* `LinearMap.det_mapQ_of_isCompl`: the determinant of the endomorphism induced on `M ⧸ p` is the
-  determinant of the compression to a complement of `p`.
-* `LinearMap.det_eq_det_mul_det_of_exact`: the determinant is multiplicative along a short exact
-  sequence of free modules.
+* {forward}`LinearMap.det_mapQ_of_isCompl`: the determinant of the endomorphism induced on $`M / p`
+  is the determinant of the compression to a complement of $`p`.
+* {forward}`LinearMap.det_eq_det_mul_det_of_exact`: the determinant is multiplicative along a short
+  exact sequence of free modules.
 -/
 
 public section
@@ -39,7 +44,7 @@ namespace LinearMap
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **The determinant of a quotient endomorphism is that of its compression to a complement.** -/
+/-- *The determinant of a quotient endomorphism is that of its compression to a complement.* -/
 theorem det_mapQ_of_isCompl {p q : Submodule R M} (hpq : IsCompl p q) (f : M →ₗ[R] M)
     (hf : p ≤ p.comap f) :
     LinearMap.det (Submodule.mapQ p p f hf) =
@@ -55,10 +60,11 @@ section Exact
 
 variable {M' M'' : Type*} [AddCommGroup M'] [Module R M'] [AddCommGroup M''] [Module R M'']
 
-/-- **The determinant is multiplicative along a short exact sequence.** Let
-`0 → M' → M → M'' → 0` be a short exact sequence, given by an injective `i`, a surjective `p` and
-`Function.Exact i p`, with `M` finite and `M'`, `M''` free. If endomorphisms `f'`, `f` and `f''`
-of the three terms are intertwined by `i` and `p`, then `det f = det f' * det f''`. -/
+/-- *The determinant is multiplicative along a short exact sequence.* Let
+$`0 \to M' \to M \to M'' \to 0` be a short exact sequence, given by an injective {lean}`i`, a
+surjective {lean}`p` and {lean}`Function.Exact i p`, with {lean}`M` finite and {lean}`M'`,
+{lean}`M''` free. If endomorphisms {lean}`f'`, {lean}`f` and {lean}`f''` of the three terms are
+intertwined by {lean}`i` and {lean}`p`, then $`\det f = \det f' \cdot \det f''`. -/
 theorem det_eq_det_mul_det_of_exact [Module.Finite R M] [Module.Free R M'] [Module.Free R M'']
     {i : M' →ₗ[R] M} {p : M →ₗ[R] M''} (hi : Function.Injective i) (hip : Function.Exact i p)
     (hp : Function.Surjective p) {f : M →ₗ[R] M} {f' : M' →ₗ[R] M'} {f'' : M'' →ₗ[R] M''}

@@ -7,35 +7,39 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant of `1 + f²` over the reals is nonnegative
+# The determinant of $`1 + f^2` over the reals is nonnegative
 
-For a real square matrix `A`, viewed as a complex matrix `B`, the factorization
-`1 + B² = (1 + i B) (1 - i B)` and the fact that `1 - i B` is the entrywise conjugate of `1 + i B`
-give
+For a real square matrix $`A`, viewed as a complex matrix $`B`, the factorization
+$`1 + B^2 = (1 + i B) (1 - i B)` and the fact that $`1 - i B` is the entrywise conjugate of
+$`1 + i B` give
 
-`det (1 + A²) = |det (1 + i A)|²`
+$`\det (1 + A^2) = |\det (1 + i A)|^2`
 
-(`Matrix.det_one_add_mul_self_eq_normSq`), so `det (1 + A²) ≥ 0`
-(`Matrix.det_one_add_mul_self_nonneg`). The same holds for every endomorphism `f` of a real
-vector space, `det (1 + f ∘ₗ f) ≥ 0` (`LinearMap.det_one_add_comp_self_nonneg`): in finite
-dimension through the matrix of `f` in a basis, and in infinite dimension because the determinant
-is then `1`.
+({forward}`Matrix.det_one_add_mul_self_eq_normSq`), so $`\det (1 + A^2) \ge 0`
+({forward}`Matrix.det_one_add_mul_self_nonneg`). The same holds for every endomorphism $`f` of a
+real vector space, $`\det (1 + f \circ f) \ge 0`
+({forward}`LinearMap.det_one_add_comp_self_nonneg`): in finite dimension through the matrix of $`f`
+in a basis, and in infinite dimension because the determinant is then $`1`.
 
-With the factorization `det (1 - f ∘ₗ f) = det (1 - f) * det (1 + f)`
-(`LinearMap.det_one_sub_comp_self`), applied to `f ∘ₗ f`, this says that the fourth iterate of a
-nondegenerate fixed point has the sign of the second: if `det (1 - f⁴) ≠ 0`, then
-`sign det (1 - f⁴) = sign det (1 - f²)`. This is how the fixed-point index of the fourth iterate
-of a map reads the signs of its points of period two.
+With the factorization $`\det (1 - f \circ f) = \det (1 - f) \det (1 + f)`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.IdSub")}`LinearMap.det_one_sub_comp_self`),
+applied to $`f \circ f`, this says that the fourth iterate of a nondegenerate fixed point has the
+sign of the second: if $`\det (1 - f^4) \ne 0`, then
+$`\operatorname{sign} \det (1 - f^4) = \operatorname{sign} \det (1 - f^2)`. This is how the
+fixed-point index of the fourth iterate of a map reads the signs of its points of period two.
 
 ## Main results
 
-* `Matrix.det_one_add_mul_self_eq_normSq`: `det (1 + A²) = |det (1 + i A)|²` for a real matrix
-  `A`.
-* `Matrix.det_one_add_mul_self_nonneg`: `0 ≤ det (1 + A²)` for a real matrix `A`.
-* `LinearMap.det_one_add_comp_self_nonneg`: `0 ≤ det (1 + f ∘ₗ f)` for a real-linear
-  endomorphism `f`.
+* {forward}`Matrix.det_one_add_mul_self_eq_normSq`: $`\det (1 + A^2) = |\det (1 + i A)|^2` for a
+  real matrix $`A`.
+* {forward}`Matrix.det_one_add_mul_self_nonneg`: $`0 \le \det (1 + A^2)` for a real matrix $`A`.
+* {forward}`LinearMap.det_one_add_comp_self_nonneg`: $`0 \le \det (1 + f \circ f)` for a real-linear
+  endomorphism $`f`.
 -/
 
 public section
@@ -46,8 +50,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **`det (1 + A²) = |det (1 + i A)|²`** for a real square matrix `A`, viewed as a complex
-matrix: `1 + A² = (1 + i A) (1 - i A)`, and `1 - i A` is the entrywise conjugate of `1 + i A`. -/
+/-- *$`\det (1 + A^2) = |\det (1 + i A)|^2`* for a real square matrix {lean}`A`, viewed as a complex
+matrix: $`1 + A^2 = (1 + i A) (1 - i A)`, and $`1 - i A` is the entrywise conjugate of $`1 + i A`.
+-/
 theorem det_one_add_mul_self_eq_normSq (A : Matrix n n ℝ) :
     (1 + A * A).det = normSq (1 + I • A.map ((↑) : ℝ → ℂ)).det := by
   set B := A.map ((↑) : ℝ → ℂ)
@@ -65,7 +70,7 @@ theorem det_one_add_mul_self_eq_normSq (A : Matrix n n ℝ) :
   apply ofReal_injective
   rw [← det_map_ofReal, hfac, det_mul, ← hconj, hdet, mul_conj]
 
-/-- **`det (1 + A²) ≥ 0`** for a real square matrix `A`: it is `|det (1 + i A)|²`. -/
+/-- *$`\det (1 + A^2) \ge 0`* for a real square matrix {lean}`A`: it is $`|\det (1 + i A)|^2`. -/
 theorem det_one_add_mul_self_nonneg (A : Matrix n n ℝ) : 0 ≤ (1 + A * A).det := by
   rw [det_one_add_mul_self_eq_normSq]
   exact normSq_nonneg _
@@ -74,9 +79,9 @@ end Matrix
 
 namespace LinearMap
 
-/-- **`det (1 + f²) ≥ 0`** for every endomorphism `f` of a real vector space: in finite dimension
-this is `Matrix.det_one_add_mul_self_nonneg` for the matrix of `f` in a basis, and otherwise the
-determinant is `1`. -/
+/-- *$`\det (1 + f^2) \ge 0`* for every endomorphism {lean}`f` of a real vector space: in finite
+dimension this is {name}`Matrix.det_one_add_mul_self_nonneg` for the matrix of {lean}`f` in a basis,
+and otherwise the determinant is $`1`. -/
 theorem det_one_add_comp_self_nonneg {M : Type*} [AddCommGroup M] [Module ℝ M] (f : M →ₗ[ℝ] M) :
     0 ≤ (1 + f ∘ₗ f).det := by
   by_cases hM : Module.Finite ℝ M

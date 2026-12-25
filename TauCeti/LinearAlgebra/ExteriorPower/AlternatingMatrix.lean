@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
 import TauCeti.LinearAlgebra.ExteriorPower.Square
 
+set_option doc.verso true
+
 /-!
 # Alternating coordinate matrices of exterior two-forms
 
@@ -28,13 +30,13 @@ namespace Module.Basis
 variable {R M N ι κ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
-/-- The alternating matrix of an exterior two-form `ω : ⋀[R]^2 M` relative to a basis `b`,
-as a linear map in `ω`. -/
+/-- The alternating matrix of an exterior two-form $`\omega` in {lean}`⋀[R]^2 M` relative to a basis
+{lean}`b`, as a linear map in $`\omega`. -/
 noncomputable def toAlternatingMatrix (b : Module.Basis ι R M) :
     ⋀[R]^2 M →ₗ[R] Matrix ι ι R :=
   LinearMap.BilinForm.toMatrixAux b.coord ∘ₗ exteriorPower.toDualBilin
 
-/-- Entry `(i, j)` of `b.toAlternatingMatrix ω`. -/
+/-- Entry $`(i, j)` of {lean}`b.toAlternatingMatrix ω`. -/
 @[simp] theorem toAlternatingMatrix_apply (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) (i j : ι) :
     b.toAlternatingMatrix ω i j = exteriorPower.toDualBilin ω (b.coord i) (b.coord j) := by
   exact LinearMap.BilinForm.toMatrixAux_apply _ _ _ _
@@ -49,25 +51,26 @@ noncomputable def toAlternatingMatrix (b : Module.Basis ι R M) :
   ext i j
   simp only [toAlternatingMatrix_apply, Matrix.submatrix_apply, hcoord]
 
-/-- Alternating matrix of a pure bivector `u ∧ v`. -/
+/-- Alternating matrix of a pure bivector $`u \land v`. -/
 theorem toAlternatingMatrix_ιMulti_two (b : Module.Basis ι R M) (u v : M) (i j : ι) :
     b.toAlternatingMatrix (exteriorPower.ιMulti R 2 ![u, v]) i j =
       b.coord i u * b.coord j v - b.coord j u * b.coord i v := by
   rw [toAlternatingMatrix_apply, exteriorPower.toDualBilin_ιMulti_two]
 
-/-- `b.toAlternatingMatrix ω` has zero diagonal. -/
+/-- {lean}`b.toAlternatingMatrix ω` has zero diagonal. -/
 theorem toAlternatingMatrix_diag (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) (i : ι) :
     b.toAlternatingMatrix ω i i = 0 := by
   rw [toAlternatingMatrix_apply, exteriorPower.toDualBilin_self]
 
-/-- `b.toAlternatingMatrix ω` is skew-symmetric. -/
+/-- {lean}`b.toAlternatingMatrix ω` is skew-symmetric. -/
 @[simp] theorem toAlternatingMatrix_transpose (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) :
     (b.toAlternatingMatrix ω)ᵀ = -b.toAlternatingMatrix ω := by
   ext i j
   rw [Matrix.transpose_apply, Matrix.neg_apply, toAlternatingMatrix_apply,
     toAlternatingMatrix_apply, exteriorPower.toDualBilin_swap]
 
-/-- The matrix of `exteriorPower.toDualBilin ω` in `b.dualBasis` is `b.toAlternatingMatrix ω`. -/
+/-- The matrix of {lean}`exteriorPower.toDualBilin ω` in {lean}`b.dualBasis` is
+{lean}`b.toAlternatingMatrix ω`. -/
 theorem toMatrix_dualBasis_toDualBilin [Fintype ι] [DecidableEq ι] (b : Module.Basis ι R M)
     (ω : ⋀[R]^2 M) :
     LinearMap.BilinForm.toMatrix b.dualBasis (exteriorPower.toDualBilin ω) =
@@ -75,7 +78,7 @@ theorem toMatrix_dualBasis_toDualBilin [Fintype ι] [DecidableEq ι] (b : Module
   ext i j
   simp [LinearMap.BilinForm.toMatrix_apply, Module.Basis.coe_dualBasis]
 
-/-- Expanding an exterior two-form `ω` in the basis `b i ∧ b j` (`i < j`). -/
+/-- Expanding an exterior two-form {lean}`ω` in the basis $`b i \land b j` ($`i < j`). -/
 theorem sum_toAlternatingMatrix_smul_ιMulti [LinearOrder ι] [Fintype ι]
     (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) :
     ∑ p ∈ Finset.univ.filter (fun p : ι × ι ↦ p.1 < p.2),
@@ -108,7 +111,7 @@ theorem sum_toAlternatingMatrix_smul_ιMulti [LinearOrder ι] [Fintype ι]
       Module.Basis.coe_dualBasis, hvec, hcoord, toAlternatingMatrix_apply,
       exteriorPower.toDualBilin_apply]
 
-/-- Transformation of `toAlternatingMatrix` under a linear map `f`. -/
+/-- Transformation of {name}`toAlternatingMatrix` under a linear map {lean}`f`. -/
 theorem toAlternatingMatrix_map [Fintype ι]
     (b : Module.Basis ι R M) (c : Module.Basis κ R N) (f : M →ₗ[R] N) (ω : ⋀[R]^2 M) :
     c.toAlternatingMatrix (exteriorPower.map 2 f ω) =

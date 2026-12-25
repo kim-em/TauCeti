@@ -8,12 +8,14 @@ module
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Algebra.Algebra.Opposite
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms under left–right linear duality
 
-Let `N` be a right module and identify a left module `Q` with its scalar dual, with the
+Let $`N` be a right module and identify a left module $`Q` with its scalar dual, with the
 action given by precomposition. Transposition gives a ring homomorphism from the opposite
-endomorphism ring of `N` to the endomorphism ring of `Q`. When `N` is reflexive over the
+endomorphism ring of $`N` to the endomorphism ring of $`Q`. When $`N` is reflexive over the
 base, this is a ring equivalence. In particular, finite-dimensional linear duality preserves
 the idempotents that detect decompositions of modules.
 
@@ -24,7 +26,7 @@ For a commutative scalar ring, the standard scalar dual gives an algebra equival
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section I.3.
 -/
 

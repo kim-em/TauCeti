@@ -9,23 +9,27 @@ public import TauCeti.LinearAlgebra.Determinant.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of rank-one perturbations of scalars
 
-The **matrix determinant lemma** for a scalar plus a rank-one endomorphism: on a free module of
-positive finite rank `n`, `det (a • 1 + φ.smulRight u) = a ^ (n - 1) * (a + φ u)`
-(`LinearMap.det_smul_one_add_smulRight`). It holds for every scalar `a`, including `a = 0`, where
-it says that a rank-one endomorphism has determinant `0` in rank at least two and `φ u` in rank
-one. The proof evaluates Mathlib's characteristic polynomial of a rank-one matrix,
-`Matrix.charpoly_vecMulVec`, at `-a`.
+The *matrix determinant lemma* for a scalar plus a rank-one endomorphism: on a free module of
+positive finite rank $`n`,
+$`\det(a \cdot 1 + \operatorname{smulRight}(\varphi, u)) = a^{n - 1} (a + \varphi(u))`
+({forward}`LinearMap.det_smul_one_add_smulRight`). It holds for every scalar $`a`, including
+$`a = 0`, where it says that a rank-one endomorphism has determinant $`0` in rank at least two and
+$`\varphi u` in rank one. The proof evaluates Mathlib's characteristic polynomial of a rank-one
+matrix, {name}`Matrix.charpoly_vecMulVec`, at $`-a`.
 
-If every difference `v - f v` lies in the line spanned by a nonzero vector `x`, then
-`f x = det(f) • x`. Thus the determinant character is the normal character for the
+If every difference $`v - f(v)` lies in the line spanned by a nonzero vector $`x`, then
+$`f x = \det(f) \cdot x`. Thus the determinant character is the normal character for the
 action on polynomial functions of an element fixing a hyperplane pointwise.
 
 The calculation uses the rank-one instance of the Weinstein–Aronszajn identity
-`LinearMap.det_one_add_comp_comm`.
+{name}`LinearMap.det_one_add_comp_comm`.
 -/
 
 public section
@@ -60,9 +64,10 @@ section CommRing
 variable {R M : Type*} [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M]
 
-/-- The **matrix determinant lemma** for a scalar plus a rank-one endomorphism: on a free module of
-positive finite rank `n`, `det (a • 1 + φ.smulRight u) = a ^ (n - 1) * (a + φ u)`. No
-invertibility of `a` is needed. -/
+/-- The *matrix determinant lemma* for a scalar plus a rank-one endomorphism: on a free module of
+positive finite rank $`n`,
+$`\det(a \cdot 1 + \operatorname{smulRight}(\varphi, u)) = a^{n - 1} (a + \varphi(u))`. No
+invertibility of {lean}`a` is needed. -/
 theorem det_smul_one_add_smulRight (hM : 0 < Module.finrank R M) (a : R) (φ : Module.Dual R M)
     (u : M) : LinearMap.det (a • 1 + φ.smulRight u) = a ^ (Module.finrank R M - 1) * (a + φ u) := by
   classical

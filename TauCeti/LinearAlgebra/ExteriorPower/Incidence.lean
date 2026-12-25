@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.ExteriorPower.FinBasisWedge
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Incidence equations on exterior powers
 
-For a subspace `U`, the equations `u ∧ p = 0` for all `u ∈ U` define a linear
-subspace of each exterior power. A nonzero top wedge of a subspace `D`
-satisfies these equations exactly when `U ≤ D`. The same test applies to
+For a subspace $`U`, the equations $`u \land p = 0` for all $`u \in U` define a linear
+subspace of each exterior power. A nonzero top wedge of a subspace $`D`
+satisfies these equations exactly when $`U \le D`. The same test applies to
 the image of the wedge under a linear map if that image is nonzero.
 
 This gives the linear equations for the translates of a homogeneous
@@ -21,7 +23,7 @@ orbit whose tangent space contains a specified subspace.
 
 ## References
 
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Ph.D. thesis,
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Ph.D. thesis,
   Tata Institute of Fundamental Research, 1994, Notations 1.13 and 2.17,
   and Theorem 2.23.
 -/
@@ -36,7 +38,7 @@ section Equations
 
 variable {K W : Type*} [CommRing K] [AddCommGroup W] [Module K W] {n : ℕ}
 
-/-- The solutions of the linear equations `u ∧ p = 0` for all `u ∈ U`. -/
+/-- The solutions of the linear equations $`u \land p = 0` for all $`u \in U`. -/
 def wedgeIncidence (U : Submodule K W) (n : ℕ) : Submodule K (⋀[K]^n W) where
   carrier := {p | ∀ u ∈ U, ExteriorAlgebra.ι K u * (p : ExteriorAlgebra K W) = 0}
   zero_mem' := by simp
@@ -92,7 +94,7 @@ theorem exteriorPower_map_finBasisWedge_mem_wedgeIncidence_iff {F : V →ₗ[K] 
     simp only [Set.range_comp, ← map_span, Basis.span_eq, map_subtype_top]
   rw [ιMulti_mem_wedgeIncidence_iff ((exteriorPower.ιMulti_ne_zero_iff _).mp hf), hs]
 
-/-- The equations for the top wedge recover every subspace contained in `D`. -/
+/-- The equations for the top wedge recover every subspace contained in {lean}`D`. -/
 theorem finBasisWedge_mem_wedgeIncidence_iff (U : Submodule K V) :
     D.finBasisWedge ∈ U.wedgeIncidence (finrank K D) ↔ U ≤ D := by
   simpa only [exteriorPower.map_id, LinearMap.id_apply, map_id] using

@@ -7,50 +7,56 @@ module
 
 public import Mathlib.Data.Fin.VecNotation
 public import TauCeti.LinearAlgebra.CoordTensor.BorderRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three-party tensors given by arrays
 
-A three-party coordinate tensor is an array `T : Fin a → Fin b → Fin c → F`: the tensor
-`ofArray3 F a b c T` has dimensions `a`, `b`, `c` and coordinate `T i j k` at `(i, j, k)`. This
-is how bilinear maps are written as tensors (the coefficient of `x_i y_j` in the `k`-th output),
-and it lets the three factor matrices of a decomposition be named separately: a decomposition with
-`r` terms is a triple of matrices `A`, `B`, `C` with `r` columns and
-`T i j k = ∑ l, A i l * B j l * C k l`.
+A three-party coordinate tensor is an array
+{forward_lean (ns := TauCeti.CoordTensor)}`(T : Fin a → Fin b → Fin c → F)`: the tensor
+{forward_lean (ns := TauCeti.CoordTensor)}`ofArray3 F a b c T` has dimensions $`a`, $`b`, $`c` and
+coordinate $`T(i, j, k)` at $`(i, j, k)`. This is how bilinear maps are written as tensors (the
+coefficient of $`x_i y_j` in the $`k`-th output), and it lets the three factor matrices of a
+decomposition be named separately: a decomposition with $`r` terms is a triple of matrices $`A`,
+$`B`, $`C` with $`r` columns and $`T(i, j, k) = \sum_l A(i, l) B(j, l) C(k, l)`.
 
-In this form the parties are easy to permute. Rotating the parties, `(i, j, k) ↦ (j, k, i)`, and
-exchanging the first two, `(i, j, k) ↦ (j, i, k)`, permute the factor matrices, so they keep the
-decompositions and the tensor rank. Relabelling the indices of each party by bijections gives an
-equivalent tensor for restriction. The direct sum places the two arrays in disjoint blocks and
-vanishes on mixed triples. The Kronecker product multiplies their coordinates, its indices read
-as pairs by `Fin.divNat` and `Fin.modNat`.
+In this form the parties are easy to permute. Rotating the parties, $`(i, j, k) \mapsto (j, k, i)`,
+and exchanging the first two, $`(i, j, k) \mapsto (j, i, k)`, permute the factor matrices, so they
+keep the decompositions and the tensor rank. Relabelling the indices of each party by bijections
+gives an equivalent tensor for restriction. The direct sum places the two arrays in disjoint blocks
+and vanishes on mixed triples. The Kronecker product multiplies their coordinates, its indices read
+as pairs by {name}`Fin.divNat` and {name}`Fin.modNat`.
 
 For border rank, choosing rows at one party and pairs of indices at the other two lets us
 test for an identity submatrix directly in the array.
 
 ## Main definitions
 
-* `TauCeti.CoordTensor.ofArray3`: the three-party tensor with a given array of coordinates.
+* {forward}`TauCeti.CoordTensor.ofArray3`: the three-party tensor with a given array of coordinates.
 
 ## Main results
 
-* `TauCeti.CoordTensor.hasDecomposition_ofArray3_iff`: a decomposition of `ofArray3 F a b c T`
-  with `r` terms is a triple of factor matrices with `r` columns.
-* `TauCeti.CoordTensor.hasDecomposition_ofArray3_equiv_iff`: the factors may use arbitrary
+* {forward}`TauCeti.CoordTensor.hasDecomposition_ofArray3_iff`: a decomposition of
+  {forward_lean (ns := TauCeti.CoordTensor)}`ofArray3 F a b c T` with $`r` terms is a triple of
+  factor matrices with $`r` columns.
+* {forward}`TauCeti.CoordTensor.hasDecomposition_ofArray3_equiv_iff`: the factors may use arbitrary
   index types equivalent to the three coordinate ranges and any finite type of terms.
-* `TauCeti.CoordTensor.tensorRank_ofArray3_rotate`, `TauCeti.CoordTensor.tensorRank_ofArray3_swap`:
-  rotating the parties and exchanging the first two keep the tensor rank.
-* `TauCeti.CoordTensor.antisymmRel_restrictLE_ofArray3`,
-  `TauCeti.CoordTensor.tensorRank_ofArray3_equiv`: relabelling the indices by bijections gives an
-  equivalent tensor, of the same tensor rank.
-* `TauCeti.CoordTensor.ofArray3_add_ofArray3`: the direct sum of two arrays.
-* `TauCeti.CoordTensor.ofArray3_mul_ofArray3`: the Kronecker product of two arrays.
-* `TauCeti.CoordTensor.card_le_borderRank_ofArray3_of_eq_ite`: an identity submatrix of a
+* {forward}`TauCeti.CoordTensor.tensorRank_ofArray3_rotate`,
+  {forward}`TauCeti.CoordTensor.tensorRank_ofArray3_swap`: rotating the parties and exchanging the
+  first two keep the tensor rank.
+* {forward}`TauCeti.CoordTensor.antisymmRel_restrictLE_ofArray3`,
+  {forward}`TauCeti.CoordTensor.tensorRank_ofArray3_equiv`: relabelling the indices by bijections
+  gives an equivalent tensor, of the same tensor rank.
+* {forward}`TauCeti.CoordTensor.ofArray3_add_ofArray3`: the direct sum of two arrays.
+* {forward}`TauCeti.CoordTensor.ofArray3_mul_ofArray3`: the Kronecker product of two arrays.
+* {forward}`TauCeti.CoordTensor.card_le_borderRank_ofArray3_of_eq_ite`: an identity submatrix of a
   flattening bounds the border rank from below over a nontrivial commutative semiring.
 
 ## References
 
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys 5 (2013),
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys 5 (2013),
   §4–§5.
 -/
 
@@ -62,9 +68,9 @@ namespace CoordTensor
 
 variable {F : Type*} {a b c a' b' c' : ℕ}
 
-/-- The three-party tensor with dimensions `a`, `b`, `c` and coordinate `T i j k` at the index
-`(i, j, k)`. The body is exposed: an index of the tensor at the party `0` is an element of
-`Fin a`, and so on, which statements about the coordinates use. -/
+/-- The three-party tensor with dimensions {lean}`a`, {lean}`b`, {lean}`c` and coordinate
+$`T(i, j, k)` at the index $`(i, j, k)`. The body is exposed: an index of the tensor at the party
+$`0` is an element of {lean}`Fin a`, and so on, which statements about the coordinates use. -/
 @[expose]
 def ofArray3 (F : Type*) (a b c : ℕ) (T : Fin a → Fin b → Fin c → F) : CoordTensor F (Fin 3) where
   dim := ![a, b, c]
@@ -80,7 +86,7 @@ theorem coeff_ofArray3 (T : Fin a → Fin b → Fin c → F)
     (ofArray3 F a b c T).coeff x = T (x 0) (x 1) (x 2) :=
   rfl
 
-/-- The direct sum of two arrays reads the indices through `finSumFinEquiv`. It agrees with
+/-- The direct sum of two arrays reads the indices through {name}`finSumFinEquiv`. It agrees with
 each array on its own block and is zero on mixed triples. -/
 theorem ofArray3_add_ofArray3 [AddZeroClass F] (T : Fin a → Fin b → Fin c → F)
     (T' : Fin a' → Fin b' → Fin c' → F) :
@@ -99,8 +105,10 @@ theorem ofArray3_add_ofArray3 [AddZeroClass F] (T : Fin a → Fin b → Fin c �
   simp only [coeff_add, coeff_ofArray3, h3, ← hi, ← hj, ← hk]
   cases i <;> cases j <;> cases k <;> simp [Nat.not_le_of_lt (Fin.isLt _)]
 
-/-- The Kronecker product of two arrays is the array of the products of their coordinates, an
-index of `Fin (a * a')` being read as the pair `(i.divNat, i.modNat)`. -/
+/-- The Kronecker product of two arrays is the array of the products of their coordinates, an index
+of {lean}`Fin (a * a')` being read as the pair
+$`(\operatorname{divNat}(i), \operatorname{modNat}(i))`, given by {name}`Fin.divNat` and
+{name}`Fin.modNat`. -/
 theorem ofArray3_mul_ofArray3 [Mul F] (T : Fin a → Fin b → Fin c → F)
     (T' : Fin a' → Fin b' → Fin c' → F) :
     ofArray3 F a b c T * ofArray3 F a' b' c' T' =
@@ -115,8 +123,10 @@ section CommSemiring
 
 variable [CommSemiring F]
 
-/-- A decomposition of `ofArray3 F a b c T` with `r` terms is a triple of factor matrices `A`, `B`,
-`C` with `r` columns such that `T i j k = ∑ l, A i l * B j l * C k l`. -/
+/-- A decomposition of {lean}`ofArray3 F a b c T` with {lean}`r` terms is a triple of factor
+matrices $`A`, $`B`, $`C` with {lean}`r` columns such that
+$`T(i, j, k) = \sum_l A(i, l) B(j, l) C(k, l)`.
+-/
 theorem hasDecomposition_ofArray3_iff {T : Fin a → Fin b → Fin c → F} {r : ℕ} :
     (ofArray3 F a b c T).HasDecomposition r ↔
       ∃ (A : Matrix (Fin a) (Fin r) F) (B : Matrix (Fin b) (Fin r) F)
@@ -136,8 +146,8 @@ theorem hasDecomposition_ofArray3_iff {T : Fin a → Fin b → Fin c → F} {r :
     simp only [Fin.prod_univ_three]
     rfl
 
-/-- A decomposition of a relabelled array with `Fintype.card κ` terms is equivalent to
-three factors on the original index types, with terms indexed by `κ`. -/
+/-- A decomposition of a relabelled array with {lean}`Fintype.card κ` terms is equivalent to
+three factors on the original index types, with terms indexed by {lean}`κ`. -/
 theorem hasDecomposition_ofArray3_equiv_iff {α β γ : Type*} (κ : Type*) [Fintype κ]
     (e₀ : α ≃ Fin a) (e₁ : β ≃ Fin b) (e₂ : γ ≃ Fin c) (T : α → β → γ → F) :
     (ofArray3 F a b c fun i j k => T (e₀.symm i) (e₁.symm j) (e₂.symm k)).HasDecomposition
@@ -159,7 +169,7 @@ theorem hasDecomposition_ofArray3_equiv_iff {α β γ : Type*} (κ : Type*) [Fin
     simp only [Matrix.of_apply]
     rw [Equiv.sum_comp e.symm (fun t => A _ t * B _ t * D _ t), h]
 
-/-- Rotating the parties of an array, `(i, j, k) ↦ (j, k, i)`, keeps its decompositions: the
+/-- Rotating the parties of an array, $`(i, j, k) \mapsto (j, k, i)`, keeps its decompositions: the
 factor matrices are rotated along. -/
 theorem hasDecomposition_ofArray3_rotate_iff {T : Fin a → Fin b → Fin c → F} {r : ℕ} :
     (ofArray3 F b c a fun j k i => T i j k).HasDecomposition r ↔
@@ -171,7 +181,7 @@ theorem hasDecomposition_ofArray3_rotate_iff {T : Fin a → Fin b → Fin c → 
   · rintro ⟨A, B, C, h⟩
     exact ⟨B, C, A, fun j k i => by rw [h i j k]; simp only [mul_comm, mul_left_comm]⟩
 
-/-- Exchanging the first two parties of an array, `(i, j, k) ↦ (j, i, k)`, keeps its
+/-- Exchanging the first two parties of an array, $`(i, j, k) \mapsto (j, i, k)`, keeps its
 decompositions: the first two factor matrices are exchanged. -/
 theorem hasDecomposition_ofArray3_swap_iff {T : Fin a → Fin b → Fin c → F} {r : ℕ} :
     (ofArray3 F b a c fun j i k => T i j k).HasDecomposition r ↔
@@ -183,20 +193,20 @@ theorem hasDecomposition_ofArray3_swap_iff {T : Fin a → Fin b → Fin c → F}
   · rintro ⟨A, B, C, h⟩
     exact ⟨B, A, C, fun j i k => by rw [h i j k]; simp only [mul_comm]⟩
 
-/-- Rotating the parties of an array, `(i, j, k) ↦ (j, k, i)`, keeps its tensor rank. -/
+/-- Rotating the parties of an array, $`(i, j, k) \mapsto (j, k, i)`, keeps its tensor rank. -/
 theorem tensorRank_ofArray3_rotate (T : Fin a → Fin b → Fin c → F) :
     (ofArray3 F b c a fun j k i => T i j k).tensorRank = (ofArray3 F a b c T).tensorRank := by
   simp only [tensorRank_def, hasDecomposition_ofArray3_rotate_iff]
 
-/-- Exchanging the first two parties of an array, `(i, j, k) ↦ (j, i, k)`, keeps its tensor
+/-- Exchanging the first two parties of an array, $`(i, j, k) \mapsto (j, i, k)`, keeps its tensor
 rank. -/
 theorem tensorRank_ofArray3_swap (T : Fin a → Fin b → Fin c → F) :
     (ofArray3 F b a c fun j i k => T i j k).tensorRank = (ofArray3 F a b c T).tensorRank := by
   simp only [tensorRank_def, hasDecomposition_ofArray3_swap_iff]
 
 /-- Relabelling the indices of the three parties of an array by bijections gives an equivalent
-tensor: if `T' i j k = T (e₀ i) (e₁ j) (e₂ k)`, then `ofArray3 F a' b' c' T'` and
-`ofArray3 F a b c T` are restrictions of each other. -/
+tensor: if {lean}`∀ i j k, T' i j k = T (e₀ i) (e₁ j) (e₂ k)`, then {lean}`ofArray3 F a' b' c' T'`
+and {lean}`ofArray3 F a b c T` are restrictions of each other. -/
 theorem antisymmRel_restrictLE_ofArray3 {T : Fin a → Fin b → Fin c → F}
     {T' : Fin a' → Fin b' → Fin c' → F} (e₀ : Fin a' ≃ Fin a) (e₁ : Fin b' ≃ Fin b)
     (e₂ : Fin c' ≃ Fin c) (h : ∀ i j k, T' i j k = T (e₀ i) (e₁ j) (e₂ k)) :
@@ -218,9 +228,9 @@ theorem tensorRank_ofArray3_equiv (T : Fin a → Fin b → Fin c → F) (e₀ : 
 
 end CommSemiring
 
-/-- An identity submatrix in the flattening at party `p` gives a lower bound on the border
-rank of an array over a nontrivial commutative semiring. Row `i` supplies the index at `p`,
-column `j` the other two indices. -/
+/-- An identity submatrix in the flattening at party {lean}`p` gives a lower bound on the border
+rank of an array over a nontrivial commutative semiring. Row $`i` supplies the index at {lean}`p`,
+column $`j` the other two indices. -/
 theorem card_le_borderRank_ofArray3_of_eq_ite [CommSemiring F] [Nontrivial F]
     {κ : Type*} [Fintype κ] [DecidableEq κ] (T : Fin a → Fin b → Fin c → F) (p : Fin 3)
     (x : κ → Fin a) (y : κ → Fin b) (z : κ → Fin c)

@@ -10,24 +10,29 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.LinearAlgebra.StdBasis
 public import TauCeti.LinearAlgebra.Eigenspace.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral lattice in a rational coordinate space
 
-For a finite index type `ι`, this file packages the standard integral lattice in `ι → ℚ`: the
-`ℤ`-span of the coordinate vectors. It records its coordinatewise membership criterion and its
-canonical basis. These declarations are shared by the standard Chevalley carriers and the Geck
-module instead of rebuilding the same restricted-scalars basis in each construction.
+For a finite index type $`\iota`, this file packages the standard integral lattice in
+$`\iota \to \mathbb{Q}`: the $`\mathbb{Z}`-span of the coordinate vectors. It records its
+coordinatewise membership criterion and its canonical basis. These declarations are shared by the
+standard Chevalley carriers and the Geck module instead of rebuilding the same restricted-scalars
+basis in each construction.
 
 ## Main declarations
 
-* `TauCeti.coordinateLattice`: the `ℤ`-span of the standard basis of `ι → ℚ`.
-* `TauCeti.mem_coordinateLattice_iff`: membership means that every coordinate is integral.
-* `TauCeti.basisFun_mem_coordinateLattice` and `TauCeti.coordinateLatticeBasis`: the standard
-  coordinate vectors and basis over `ℤ`.
-* `Matrix.intCast_mulVec_coordinateLatticeBasis_eq_sum`: an integral matrix sends a
+* {forward}`TauCeti.coordinateLattice`: the $`\mathbb{Z}`-span of the standard basis of
+  $`\iota \to \mathbb{Q}`.
+* {forward}`TauCeti.mem_coordinateLattice_iff`: membership means that every coordinate is integral.
+* {forward}`TauCeti.basisFun_mem_coordinateLattice` and {forward}`TauCeti.coordinateLatticeBasis`:
+  the standard coordinate vectors and basis over $`\mathbb{Z}`.
+* {forward}`Matrix.intCast_mulVec_coordinateLatticeBasis_eq_sum`: an integral matrix sends a
   coordinate-lattice basis vector to the combination of basis vectors given by its column.
-* `TauCeti.apply_coordinateLatticeBasis_eq_sum_of_forall_apply_eq_mulVec`: an endomorphism
+* {forward}`TauCeti.apply_coordinateLatticeBasis_eq_sum_of_forall_apply_eq_mulVec`: an endomorphism
   represented by an integer matrix has that matrix in the coordinate-lattice basis.
 -/
 
@@ -43,7 +48,7 @@ variable (ι : Type u) [Finite ι]
 
 attribute [local instance] TauCeti.moduleNNRat
 
-/-- The standard integral lattice in the rational coordinate space `ι → ℚ`. -/
+/-- The standard integral lattice in the rational coordinate space $`\iota \to \mathbb{Q}`. -/
 noncomputable def coordinateLattice : Submodule ℤ (ι → ℚ) :=
   Submodule.span ℤ (Set.range (Pi.basisFun ℚ ι))
 
@@ -70,7 +75,8 @@ theorem ringChoose_end_apply_mem_coordinateLattice_of_apply_eq_intCast_smul
   rw [coordinateLattice] at hv ⊢
   exact ringChoose_end_apply_mem_span_of_apply_eq_intCast_smul heigen n hv
 
-/-- The standard coordinate vectors, regarded as a basis of the coordinate lattice over `ℤ`. -/
+/-- The standard coordinate vectors, regarded as a basis of the coordinate lattice over
+$`\mathbb{Z}`. -/
 noncomputable def coordinateLatticeBasis :
     Module.Basis ι ℤ (coordinateLattice ι) :=
   (Pi.basisFun ℚ ι).restrictScalars ℤ
@@ -105,8 +111,8 @@ theorem apply_coordinateLatticeBasis_eq_sum_of_forall_apply_eq_mulVec [Fintype �
   -- `X.map (Int.castRingHom ℚ)` is `X.map Int.cast` by definition of `Int.castRingHom`
   exact Matrix.intCast_mulVec_coordinateLatticeBasis_eq_sum X s
 
-/-- Extending a coordinate-lattice basis coefficient to `ℚ` recovers the corresponding rational
-coordinate. -/
+/-- Extending a coordinate-lattice basis coefficient to $`\mathbb{Q}` recovers the corresponding
+rational coordinate. -/
 @[simp] theorem intCast_coordinateLatticeBasis_repr (v : coordinateLattice ι) (i : ι) :
     ((coordinateLatticeBasis ι).repr v i : ℚ) = (v : ι → ℚ) i := by
   unfold coordinateLatticeBasis coordinateLattice at *

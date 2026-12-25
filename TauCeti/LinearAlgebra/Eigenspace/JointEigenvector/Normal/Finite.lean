@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Normal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the normal-subgroup joint-weight action
 
 In a finite-dimensional representation, the characters of a normal subgroup with nonzero joint
-weight space form a finite type by `MonoidHom.finite_nonzeroJointWeights`. The ambient group
+weight space form a finite type by {name}`MonoidHom.finite_nonzeroJointWeights`. The ambient group
 therefore acts on a finite set of nonzero joint weights, so the kernel of this permutation action
 has finite index. Each element of that kernel preserves every nonzero joint weight space by
-`map_iInf_eigenspace_unitHom_eq_self_of_mem_ker_nonzeroJointWeightAction`.
+{name (full := TauCeti.map_iInf_eigenspace_unitHom_eq_self_of_mem_ker_nonzeroJointWeightAction)}`map_iInf_eigenspace_unitHom_eq_self_of_mem_ker_nonzeroJointWeightAction`.
 
 This is the finite-action bridge in the Lie--Kolchin argument. The remaining connectedness step is
 to show that the ambient algebraic group acts trivially on this finite set.
 
 ## Main declarations
 
-* `NonzeroJointWeight`: the characters whose joint weight space is nonzero.
-* `finiteIndex_ker_nonzeroJointWeightAction`: for a normal subgroup, the kernel of the ambient
-  permutation action on its nonzero joint weights has finite index.
+* {forward (full := TauCeti.NonzeroJointWeight)}`NonzeroJointWeight`: the characters whose joint
+  weight space is nonzero.
+* {forward (full := TauCeti.finiteIndex_ker_nonzeroJointWeightAction)}`finiteIndex_ker_nonzeroJointWeightAction`:
+  for a normal subgroup, the kernel of the ambient permutation action on its nonzero joint weights
+  has finite index.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. E. Humphreys, *Linear Algebraic Groups*, §17.6.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, §17.6.
 -/
 
 public section

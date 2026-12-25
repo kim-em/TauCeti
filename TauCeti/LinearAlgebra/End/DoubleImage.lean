@@ -7,14 +7,16 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
 
+set_option doc.verso true
+
 /-!
 # Taking images of commuting endomorphisms in either order
 
-If `f` and `g` commute, `f` restricts to an endomorphism of the actual range of `g`.
-The image of this restriction embeds onto `range (f * g)`. Interchanging `f` and `g`
-therefore gives a canonical linear equivalence between the two nested image spaces.
-This equivalence preserves the underlying ambient vector, and intertwines any third
-endomorphism commuting with both operators.
+If $`f` and $`g` commute, $`f` restricts to an endomorphism of the actual range of $`g`. The image
+of this restriction embeds onto $`\operatorname{range}(f \cdot g)`. Interchanging $`f` and $`g`
+therefore gives a canonical linear equivalence between the two nested image spaces. This equivalence
+preserves the underlying ambient vector, and intertwines any third endomorphism commuting with both
+operators.
 
 These comparisons retain the actual subspaces, rather than only their dimensions. They
 allow successive image restrictions of a commuting graded pair to be compared, including
@@ -47,7 +49,8 @@ theorem onRange_commute {f g t : Module.End R V} (hfg : Commute f g)
     Commute (f.onRange t hft) (g.onRange t hgt) :=
   LinearMap.restrict_commute hfg _ _
 
-/-- Including the image of the restriction of `f` to `range g` gives the actual range of `f * g`.
+/-- Including the image of the restriction of {lean}`f` to {lean}`LinearMap.range g` gives the
+actual range of $`f \cdot g`.
 -/
 theorem map_range_onRange (f g : Module.End R V) (h : Commute f g) :
     (LinearMap.range (f.onRange g h)).map (LinearMap.range g).subtype =
@@ -68,8 +71,9 @@ theorem mem_range_onRange_iff (f g : Module.End R V) (h : Commute f g)
   rw [← f.map_range_onRange g h]
   simp only [Submodule.mem_map, Submodule.subtype_apply, Subtype.coe_inj, exists_eq_right]
 
-/-- The image of `f` restricted to `range g`, identified with the ambient range of `f * g`.
-The identification sends a nested image vector to its underlying vector in the ambient module.
+/-- The image of {lean}`f` restricted to {lean}`LinearMap.range g`, identified with the ambient
+range of $`f \cdot g`. The identification sends a nested image vector to its underlying vector in
+the ambient module.
 -/
 def onRangeImageEquiv (f g : Module.End R V) (h : Commute f g) :
     LinearMap.range (f.onRange g h) ≃ₗ[R] LinearMap.range (f * g) :=
@@ -88,7 +92,7 @@ theorem coe_onRangeImageEquiv_symm_apply (f g : Module.End R V) (h : Commute f g
   (rfl)
 
 /-- The canonical equivalence between the two orders of taking images of commuting
-endomorphisms. Both sides embed onto the same ambient submodule `range (f * g)`.
+endomorphisms. Both sides embed onto the same ambient submodule {lean}`LinearMap.range (f * g)`.
 -/
 def doubleImageEquiv (f g : Module.End R V) (h : Commute f g) :
     LinearMap.range (f.onRange g h) ≃ₗ[R] LinearMap.range (g.onRange f h.symm) :=

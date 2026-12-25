@@ -7,46 +7,51 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Comp.Basic
 public import TauCeti.LinearAlgebra.Determinant.Complex.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex orientations and the determinant line of a composition
 
-For complex-linear maps `f : M → N` and `g : N → P` with finite-dimensional kernels and
-cokernels, the real determinant lines of `f`, `g` and `g ∘ f` carry complex orientations
-(`LinearMap.IsComplexPositiveDetLine`), and the composition law
-`det (g ∘ f) ≃ det f ⊗ det g` (`LinearMap.detLineCompEquiv`) identifies the first with the tensor
-product of the other two. This file shows that the composition law respects these orientations:
-it sends a complex positive element of `det (g ∘ f)` to the tensor product of complex positive
-elements of `det f` and `det g`
-(`LinearMap.IsComplexPositiveDetLine.exists_detLineCompEquiv_eq_tmul`). No sign corrections
+For complex-linear maps $`f : M \to N` and $`g : N \to P` with finite-dimensional kernels and
+cokernels, the real determinant lines of $`f`, $`g` and $`g \circ f` carry complex orientations
+({name}`LinearMap.IsComplexPositiveDetLine`), and the composition law
+$`\det (g \circ f) \simeq \det f \otimes \det g` ({name}`LinearMap.detLineCompEquiv`) identifies the
+first with the tensor product of the other two. This file shows that the composition law respects
+these orientations: it sends a complex positive element of $`\det (g \circ f)` to the tensor product
+of complex positive elements of $`\det f` and $`\det g`
+({forward}`LinearMap.IsComplexPositiveDetLine.exists_detLineCompEquiv_eq_tmul`). No sign corrections
 enter, because complex vector spaces have even real dimension.
 
-The composition law is the six-term isomorphism `TauCeti.detLineSixTermEquiv` of the exact
-sequence `0 → ker f → ker (g ∘ f) → ker g → coker f → coker (g ∘ f) → coker g → 0`, whose terms
-are formed from the underlying real-linear maps. It is therefore an instance of the statement
-about six-term exact sequences of real vector spaces isomorphic to the real restriction of an
-exact sequence of complex vector spaces and complex-linear maps
-(`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`).
-For the composition, the isomorphisms are those between the real and complex kernels and
-cokernels (`LinearMap.kerRestrictScalarsEquiv`, `LinearMap.cokerRestrictScalarsEquiv`), which
+The composition law is the six-term isomorphism {name}`TauCeti.detLineSixTermEquiv` of the exact
+sequence
+$`0 \to \ker f \to \ker(g \circ f) \to \ker g \to \operatorname{coker}(f) \to \operatorname{coker}(g \circ f) \to \operatorname{coker}(g) \to 0`,
+whose terms are formed from the underlying real-linear maps. It is therefore an instance of the
+statement about six-term exact sequences of real vector spaces isomorphic to the real restriction of
+an exact sequence of complex vector spaces and complex-linear maps
+({name}`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`). For the
+composition, the isomorphisms are those between the real and complex kernels and cokernels
+({name}`LinearMap.kerRestrictScalarsEquiv`, {name}`LinearMap.cokerRestrictScalarsEquiv`), which
 commute with the maps of the two kernel–cokernel sequences
-(`LinearMap.kerCompToKer_comp_kerRestrictScalarsEquiv` and its companions).
+({name}`LinearMap.kerCompToKer_comp_kerRestrictScalarsEquiv` and its companions).
 
 This is how complex orientations of determinant lines behave under composition of complex-linear
-maps, such as Fredholm operators. For instance, a complex-linear operator `D` cut down by
-complex-linear incidence conditions `ev` is the composite of `D.prod ev` with the projection onto
-the target of `D`, so the complex orientations of `det (D.prod ev)` and of the determinant line of
-the projection give that of `det D`.
+maps, such as Fredholm operators. For instance, a complex-linear operator $`D` cut down by
+complex-linear incidence conditions $`\operatorname{ev}` is the composite of
+$`D \times \operatorname{ev}` with the projection onto the target of $`D`, so the complex
+orientations of $`\det(D \times \operatorname{ev})` and of the determinant line of the projection
+give that of $`\det D`.
 
 ## Main results
 
-* `LinearMap.IsComplexPositiveDetLine.exists_detLineCompEquiv_eq_tmul`: the composition law of
-  determinant lines respects complex orientations.
+* {forward}`LinearMap.IsComplexPositiveDetLine.exists_detLineCompEquiv_eq_tmul`: the composition law
+  of determinant lines respects complex orientations.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences, and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences, and
   the canonical orientation of the determinant line of a complex-linear Fredholm operator).
 -/
 
@@ -69,10 +74,11 @@ variable {f : M →ₗ[ℂ] N} {g : N →ₗ[ℂ] P} [FiniteDimensional ℝ (ker
   [FiniteDimensional ℝ (N ⧸ range (f.restrictScalars ℝ))]
   [FiniteDimensional ℝ (P ⧸ range (g.restrictScalars ℝ))]
 
-/-- **The composition law of determinant lines respects complex orientations.** For complex-linear
-maps `f` and `g` with finite-dimensional kernels and cokernels, the isomorphism
-`det (g ∘ f) ≃ det f ⊗ det g` (`LinearMap.detLineCompEquiv`) sends a complex positive element of
-`det (g ∘ f)` to `x ⊗ y` for complex positive elements `x` of `det f` and `y` of `det g`. -/
+/-- *The composition law of determinant lines respects complex orientations.* For complex-linear
+maps {lean}`f` and {lean}`g` with finite-dimensional kernels and cokernels, the isomorphism
+$`\det (g \circ f) \simeq \det f \otimes \det g` ({name}`LinearMap.detLineCompEquiv`) sends a
+complex positive element of $`\det (g \circ f)` to $`x \otimes y` for complex positive elements $`x`
+of $`\det f` and $`y` of $`\det g`. -/
 theorem IsComplexPositiveDetLine.exists_detLineCompEquiv_eq_tmul
     {z : ((g ∘ₗ f).restrictScalars ℝ).detLine} (hz : (g ∘ₗ f).IsComplexPositiveDetLine z) :
     ∃ x y, f.IsComplexPositiveDetLine x ∧ g.IsComplexPositiveDetLine y ∧

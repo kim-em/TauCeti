@@ -15,56 +15,71 @@ import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.RingTheory.Idempotents.RootOfOne
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspace projectors for finite-order endomorphisms over roots of unity
 
-Given a natural number `n` invertible in a commutative ring `R`, a unit `ζ : Rˣ`, and an
-endomorphism `T : Module.End R M`, `T.cyclicEigenProj n ζ` is the averaging operator
-`(n : R)⁻¹ • ∑ k < n, (↑ζ⁻¹ • T) ^ k`. When `T ^ n = 1` and `ζ ^ n = 1`, it is an idempotent
-projector with range `T.eigenspace (ζ : R)`, and over a ring without zero divisors it annihilates
-`T.eigenspace (μ : R)` for every other `n`-th root of unity `μ ≠ ζ` (so distinct projectors are
-pairwise orthogonal). Over an integral domain, if `ζ` is a primitive `n`-th root of unity then the
-projectors `T.cyclicEigenProj n (ζ ^ j)` for `j < n` sum to `1`; if moreover `T ^ n = 1`, the
-eigenspaces `T.eigenspace (ζ ^ j)` span `M`.
+Given a natural number $`n` invertible in a commutative ring $`R`, a unit $`\zeta : R^x`, and an
+endomorphism $`T : \operatorname{End}_R(M)`, $`\operatorname{cyclicEigenProj}(T, n, \zeta)` is the
+averaging operator $`(n : R)^{-1} \cdot \sum_{k < n} (\zeta^{-1} \cdot T)^k`. When $`T^n = 1` and
+$`\zeta^n = 1`, it is an idempotent projector with range $`\operatorname{eigenspace}(T, \zeta)`, and
+over a ring without zero divisors it annihilates $`\operatorname{eigenspace}(T, \mu)` for every
+other $`n`-th root of unity $`\mu \ne \zeta` (so distinct projectors are pairwise orthogonal). Over
+an integral domain, if $`\zeta` is a primitive $`n`-th root of unity then the projectors
+$`\operatorname{cyclicEigenProj}(T, n, \zeta^j)` for $`j < n` sum to $`1`; if moreover $`T^n = 1`,
+the eigenspaces $`\operatorname{eigenspace}(T, \zeta^j)` span $`M`.
 
-As corollaries, for a finite group `ι` with `|ι|` invertible in an integral domain `R` and an
-injective homomorphism `χ : ι →* Rˣ`, `ι` is cyclic and the projectors
-`T.cyclicEigenProj |ι| (χ i)` sum to `1`; if moreover `T ^ |ι| = 1`, the eigenspaces
-`T.eigenspace (χ i)` span `M`.
+As corollaries, for a finite group $`\iota` with $`|\iota|` invertible in an integral domain $`R`
+and an injective homomorphism $`\chi` from $`\iota` to $`R^x`, $`\iota` is cyclic and the projectors
+$`\operatorname{cyclicEigenProj}(T, |\iota|, \chi(i))` sum to $`1`; if moreover $`T^{|\iota|} = 1`,
+the eigenspaces $`\operatorname{eigenspace}(T, \chi(i))` span $`M`.
 
 ## Main definitions
 
-* `Module.End.cyclicEigenProj`: the averaging operator `(n : R)⁻¹ • ∑ k < n, (↑ζ⁻¹ • T) ^ k`.
+* {forward}`Module.End.cyclicEigenProj`: the averaging operator
+  $`(n : R)^{-1} \cdot \sum_{k < n} (\zeta^{-1} \cdot T)^k`.
 
 ## Main results
 
-* `Module.End.cyclicEigenProj_def`: unfolding formula for `cyclicEigenProj`.
-* `Module.End.cyclicEigenProj_apply_mem_eigenspace`,
-  `Module.End.cyclicEigenProj_apply_of_mem_eigenspace`,
-  `Module.End.cyclicEigenProj_apply_eq_self_iff`,
-  `Module.End.range_cyclicEigenProj`,
-  `Module.End.isIdempotentElem_cyclicEigenProj`,
-  `Module.End.cyclicEigenProj_mul_self`: when `T ^ n = 1` and `ζ ^ n = 1`,
-  `T.cyclicEigenProj n ζ` is an idempotent projector onto `T.eigenspace (ζ : R)`.
-* `Module.End.cyclicEigenProj_apply_of_mem_eigenspace_ne`,
-  `Module.End.cyclicEigenProj_mul_eq_zero`: over a ring without zero divisors, distinct `n`-th
-  root projectors annihilate each other's eigenspaces and (when `T ^ n = 1`) multiply to `0`.
-* `Module.End.sum_cyclicEigenProj`, `Module.End.iSup_eigenspace_pow_eq_top_of_pow_eq_one`:
-  partition of unity and spanning of eigenspaces for a primitive `n`-th root of unity.
-* `Module.End.map_cyclicEigenProj`: semilinear equivariance under an intertwining semilinear map.
-* `Module.End.sum_cyclicEigenProj_units`,
-  `Module.End.iSup_eigenspace_units_eq_top_of_pow_eq_one`: corollaries indexed by an injective
-  homomorphism `χ : ι →* Rˣ` from a finite group `ι`.
+* {forward}`Module.End.cyclicEigenProj_def`: unfolding formula for
+  {forward (full := Module.End.cyclicEigenProj)}`cyclicEigenProj`.
+* {forward}`Module.End.cyclicEigenProj_apply_mem_eigenspace`,
+  {forward}`Module.End.cyclicEigenProj_apply_of_mem_eigenspace`,
+  {forward}`Module.End.cyclicEigenProj_apply_eq_self_iff`,
+  {forward}`Module.End.range_cyclicEigenProj`,
+  {forward}`Module.End.isIdempotentElem_cyclicEigenProj`,
+  {forward}`Module.End.cyclicEigenProj_mul_self`: when $`T^n = 1` and $`\zeta^n = 1`,
+  $`\operatorname{cyclicEigenProj}(T, n, \zeta)` is an idempotent projector onto
+  $`\operatorname{eigenspace}(T, \zeta)`.
+* {forward}`Module.End.cyclicEigenProj_apply_of_mem_eigenspace_ne`,
+  {forward}`Module.End.cyclicEigenProj_mul_eq_zero`: over a ring without zero divisors, distinct
+  $`n`-th root projectors annihilate each other's eigenspaces and (when $`T^n = 1`) multiply to
+  $`0`.
+* {forward}`Module.End.sum_cyclicEigenProj`,
+  {forward}`Module.End.iSup_eigenspace_pow_eq_top_of_pow_eq_one`: partition of unity and spanning of
+  eigenspaces for a primitive $`n`-th root of unity.
+* {forward}`Module.End.map_cyclicEigenProj`: semilinear equivariance under an intertwining
+  semilinear map.
+* {forward}`Module.End.sum_cyclicEigenProj_units`,
+  {forward}`Module.End.iSup_eigenspace_units_eq_top_of_pow_eq_one`: corollaries indexed by an
+  injective homomorphism $`\chi : \iota \to^* R^\times` from a finite group $`\iota`.
 
 ## Attribution
 
-Adapted from `grh-lean` (<https://github.com/lsernau/grh-lean> at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-file `src/Lib/PadicHodge/Kisin/Modules.lean` (`letterOp`, `letterPart`, `letterProj`,
-`letterProj_mem_letterPart`, `mem_letterPart_iff_letterProj`, `sum_letterProj`,
-`Hom.wittMap_letterProj`, `smul_letterProj`, `gal_smul_letterProj`), generalized from
-`W(C^♭) ⊗ L` and Teichmüller lifts of `(𝔽_{p^f})ˣ` to arbitrary modules over commutative rings.
+Adapted from [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+({url}`https://github.com/lsernau/grh-lean` at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/Modules.lean][Modules] (letterOp, letterPart, letterProj,
+letterProj\_mem\_letterPart, mem\_letterPart\_iff\_letterProj, sum\_letterProj,
+Hom.wittMap\_letterProj, smul\_letterProj, gal\_smul\_letterProj), generalized from
+$`W(C^\flat) \otimes L` and Teichmüller lifts of $`(\mathbb{F}_{p^f})^x` to arbitrary modules over
+commutative rings.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Modules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Modules.lean
 -/
 
 public section
@@ -73,20 +88,20 @@ namespace Module.End
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The averaging operator `(n : R)⁻¹ • ∑ k < n, (↑ζ⁻¹ • T) ^ k` associated to a natural
-number `n` invertible in `R` and a unit `ζ : Rˣ`. When `T ^ n = 1` and `ζ ^ n = 1`, this projects
-`M` onto `T.eigenspace (ζ : R)`. -/
+/-- The averaging operator $`(n : R)^{-1} \cdot \sum_{k < n} (\zeta^{-1} \cdot T)^k` associated to a
+natural number {lean}`n` invertible in {lean}`R` and a unit $`\zeta : R^x`. When $`T^n = 1` and
+$`\zeta^n = 1`, this projects {lean}`M` onto {lean}`T.eigenspace (ζ : R)`. -/
 def cyclicEigenProj (T : Module.End R M) (n : ℕ) [Invertible (n : R)] (ζ : Rˣ) :
     Module.End R M :=
   (⅟(n : R)) • ∑ k ∈ Finset.range n, ((↑ζ⁻¹ : R) • T) ^ k
 
-/-- Unfolding formula for `Module.End.cyclicEigenProj`. -/
+/-- Unfolding formula for {name}`Module.End.cyclicEigenProj`. -/
 theorem cyclicEigenProj_def (T : Module.End R M) (n : ℕ) [Invertible (n : R)] (ζ : Rˣ) :
     T.cyclicEigenProj n ζ = (⅟(n : R)) • ∑ k ∈ Finset.range n, ((↑ζ⁻¹ : R) • T) ^ k :=
   (rfl)
 
-/-- When `T ^ n = 1` and `ζ ^ n = 1`, `T.cyclicEigenProj n ζ` maps every vector into
-`T.eigenspace (ζ : R)`. -/
+/-- When $`T^n = 1` and $`\zeta^n = 1`, {lean}`T.cyclicEigenProj n ζ` maps every vector into
+{lean}`T.eigenspace (ζ : R)`. -/
 theorem cyclicEigenProj_apply_mem_eigenspace {T : Module.End R M} {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) (x : M) :
     T.cyclicEigenProj n ζ x ∈ T.eigenspace (ζ : R) := by
@@ -101,7 +116,7 @@ theorem cyclicEigenProj_apply_mem_eigenspace {T : Module.End R M} {n : ℕ} [Inv
       rw [smul_smul, Units.mul_inv, one_smul]
     _ = (ζ : R) • T.cyclicEigenProj n ζ x := by rw [hfix]
 
-/-- `T.cyclicEigenProj n ζ` fixes every vector in `T.eigenspace (ζ : R)`. -/
+/-- {lean}`T.cyclicEigenProj n ζ` fixes every vector in {lean}`T.eigenspace (ζ : R)`. -/
 @[simp]
 theorem cyclicEigenProj_apply_of_mem_eigenspace {T : Module.End R M} {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} {x : M} (hx : x ∈ T.eigenspace (ζ : R)) :
@@ -113,16 +128,16 @@ theorem cyclicEigenProj_apply_of_mem_eigenspace {T : Module.End R M} {n : ℕ} [
   simp only [cyclicEigenProj_def, LinearMap.smul_apply, LinearMap.sum_apply, hpow,
     Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul R, invOf_smul_smul]
 
-/-- When `T ^ n = 1` and `ζ ^ n = 1`, `T.cyclicEigenProj n ζ x = x` iff
-`x ∈ T.eigenspace (ζ : R)`. -/
+/-- When $`T^n = 1` and $`\zeta^n = 1`, {lean}`T.cyclicEigenProj n ζ x = x` iff
+{lean}`x ∈ T.eigenspace (ζ : R)`. -/
 theorem cyclicEigenProj_apply_eq_self_iff {T : Module.End R M} {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) {x : M} :
     T.cyclicEigenProj n ζ x = x ↔ x ∈ T.eigenspace (ζ : R) :=
   ⟨fun hfix ↦ hfix ▸ cyclicEigenProj_apply_mem_eigenspace hT hζ x,
     cyclicEigenProj_apply_of_mem_eigenspace⟩
 
-/-- When `T ^ n = 1` and `ζ ^ n = 1`, the range of `T.cyclicEigenProj n ζ` is
-`T.eigenspace (ζ : R)`. -/
+/-- When $`T^n = 1` and $`\zeta^n = 1`, the range of {lean}`T.cyclicEigenProj n ζ` is
+{lean}`T.eigenspace (ζ : R)`. -/
 theorem range_cyclicEigenProj {T : Module.End R M} {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) :
     LinearMap.range (T.cyclicEigenProj n ζ) = T.eigenspace (ζ : R) := by
@@ -130,21 +145,21 @@ theorem range_cyclicEigenProj {T : Module.End R M} {n : ℕ} [Invertible (n : R)
   exact ⟨fun ⟨y, hy⟩ ↦ hy ▸ cyclicEigenProj_apply_mem_eigenspace hT hζ y,
     fun hx ↦ ⟨x, cyclicEigenProj_apply_of_mem_eigenspace hx⟩⟩
 
-/-- When `T ^ n = 1` and `ζ ^ n = 1`, `T.cyclicEigenProj n ζ` is idempotent. -/
+/-- When $`T^n = 1` and $`\zeta^n = 1`, {lean}`T.cyclicEigenProj n ζ` is idempotent. -/
 theorem isIdempotentElem_cyclicEigenProj {T : Module.End R M} {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) :
     IsIdempotentElem (T.cyclicEigenProj n ζ) :=
   TauCeti.isIdempotentElem_invOf_smul_geom_sum R (inv_smul_pow_eq_one hT hζ)
 
-/-- When `T ^ n = 1` and `ζ ^ n = 1`, `T.cyclicEigenProj n ζ` satisfies `e * e = e`. -/
+/-- When $`T^n = 1` and $`\zeta^n = 1`, {lean}`T.cyclicEigenProj n ζ` satisfies $`e \cdot e = e`. -/
 @[simp]
 theorem cyclicEigenProj_mul_self {T : Module.End R M} {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) :
     T.cyclicEigenProj n ζ * T.cyclicEigenProj n ζ = T.cyclicEigenProj n ζ :=
   (isIdempotentElem_cyclicEigenProj hT hζ).eq
 
-/-- Over a ring without zero divisors, if `ζ` and `μ` are distinct `n`-th roots of unity in `Rˣ`,
-then `T.cyclicEigenProj n ζ` annihilates `T.eigenspace (μ : R)`. -/
+/-- Over a ring without zero divisors, if {lean}`ζ` and {lean}`μ` are distinct {lean}`n`-th roots of
+unity in $`R^x`, then {lean}`T.cyclicEigenProj n ζ` annihilates {lean}`T.eigenspace (μ : R)`. -/
 theorem cyclicEigenProj_apply_of_mem_eigenspace_ne [NoZeroDivisors R] {T : Module.End R M}
     {n : ℕ} [Invertible (n : R)] {ζ μ : Rˣ} (hζ : ζ ^ n = 1) (hμ : μ ^ n = 1) (hne : ζ ≠ μ)
     {x : M} (hx : x ∈ T.eigenspace (μ : R)) :
@@ -162,8 +177,9 @@ theorem cyclicEigenProj_apply_of_mem_eigenspace_ne [NoZeroDivisors R] {T : Modul
   simp only [cyclicEigenProj_def, LinearMap.smul_apply, LinearMap.sum_apply, hpow,
     ← Finset.sum_smul, hgeom, zero_smul, smul_zero]
 
-/-- Over a ring without zero divisors, if `T ^ n = 1` and `ζ, μ` are distinct `n`-th roots of unity
-in `Rˣ`, then `T.cyclicEigenProj n ζ` and `T.cyclicEigenProj n μ` are orthogonal. -/
+/-- Over a ring without zero divisors, if $`T^n = 1` and $`\zeta, \mu` are distinct {lean}`n`-th
+roots of unity in $`R^x`, then {lean}`T.cyclicEigenProj n ζ` and {lean}`T.cyclicEigenProj n μ` are
+orthogonal. -/
 @[simp]
 theorem cyclicEigenProj_mul_eq_zero [NoZeroDivisors R] {T : Module.End R M} {n : ℕ}
     [Invertible (n : R)] {ζ μ : Rˣ} (hT : T ^ n = 1) (hζ : ζ ^ n = 1) (hμ : μ ^ n = 1)
@@ -173,8 +189,9 @@ theorem cyclicEigenProj_mul_eq_zero [NoZeroDivisors R] {T : Module.End R M} {n :
     cyclicEigenProj_apply_of_mem_eigenspace_ne hζ hμ hne
       (cyclicEigenProj_apply_mem_eigenspace hT hμ x)
 
-/-- Over an integral domain with a primitive `n`-th root of unity `ζ : Rˣ` and `n` invertible,
-the projectors `T.cyclicEigenProj n (ζ ^ j)` for `j < n` sum to `1`. -/
+/-- Over an integral domain with a primitive {lean}`n`-th root of unity $`\zeta : R^x` and {lean}`n`
+invertible, the projectors $`\operatorname{cyclicEigenProj}(T, n, \zeta^j)` for $`j < n` sum to
+$`1`. -/
 theorem sum_cyclicEigenProj [IsDomain R] (T : Module.End R M) {n : ℕ} [Invertible (n : R)]
     {ζ : Rˣ} (hζ : IsPrimitiveRoot (ζ : R) n) :
     ∑ j ∈ Finset.range n, T.cyclicEigenProj n (ζ ^ j) = 1 := by
@@ -197,10 +214,12 @@ theorem sum_cyclicEigenProj [IsDomain R] (T : Module.End R M) {n : ℕ} [Inverti
     rw [← Finset.sum_smul, h_orth k hk0 (Finset.mem_range.mp hk), zero_smul]
   · exact fun h0 ↦ absurd (Finset.mem_range.mpr hn) h0
 
-/-- Over an integral domain with a primitive `n`-th root of unity `ζ : Rˣ` and `n` invertible,
-if `T ^ n = 1` then the eigenspaces `T.eigenspace (ζ ^ j)` for `j < n` span `M`.
-See also `Module.End.iSup_eigenspace_eq_top_of_pow_eq_one` in
-`TauCeti/LinearAlgebra/Eigenspace/Split.lean` for the field version over all scalars. -/
+/-- Over an integral domain with a primitive {lean}`n`-th root of unity $`\zeta : R^x` and {lean}`n`
+invertible, if $`T^n = 1` then the eigenspaces $`\operatorname{eigenspace}(T, \zeta^j)` for $`j < n`
+span {lean}`M`. See also
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.Split")}`Module.End.iSup_eigenspace_eq_top_of_pow_eq_one`
+in {module -checked}`TauCeti.LinearAlgebra.Eigenspace.Split` for the field version over all scalars.
+-/
 theorem iSup_eigenspace_pow_eq_top_of_pow_eq_one [IsDomain R] {T : Module.End R M} {n : ℕ}
     [Invertible (n : R)] {ζ : Rˣ} (hζ : IsPrimitiveRoot (ζ : R) n) (hT : T ^ n = 1) :
     ⨆ j : Fin n, T.eigenspace ((ζ : R) ^ (j : ℕ)) = ⊤ := by
@@ -214,9 +233,9 @@ theorem iSup_eigenspace_pow_eq_top_of_pow_eq_one [IsDomain R] {T : Module.End R 
       hζ.pow_eq_one, one_pow, Units.val_one]
   simpa [Units.val_pow_eq_pow_val] using cyclicEigenProj_apply_mem_eigenspace hT hpow x
 
-/-- Semilinear equivariance of `cyclicEigenProj`: if `f : M →ₛₗ[σ] M'` intertwines `T` and `T'`
-and `σ (ζ : R) = (ζ' : R')`, then `f` intertwines `T.cyclicEigenProj n ζ` and
-`T'.cyclicEigenProj n ζ'`. -/
+/-- Semilinear equivariance of {name}`cyclicEigenProj`: if {lean}`f : M →ₛₗ[σ] M'` intertwines
+{lean}`T` and {lean}`T'` and {lean}`σ (ζ : R) = (ζ' : R')`, then {lean}`f` intertwines
+{lean}`T.cyclicEigenProj n ζ` and {lean}`T'.cyclicEigenProj n ζ'`. -/
 theorem map_cyclicEigenProj {R' M' : Type*} [CommRing R'] [AddCommGroup M'] [Module R' M']
     {n : ℕ} [Invertible (n : R)] [Invertible (n : R')] {σ : R →+* R'} (f : M →ₛₗ[σ] M')
     {T : Module.End R M} {T' : Module.End R' M'} (hcomm : ∀ x, f (T x) = T' (f x))
@@ -235,8 +254,8 @@ theorem map_cyclicEigenProj {R' M' : Type*} [CommRing R'] [AddCommGroup M'] [Mod
   simp only [cyclicEigenProj_def, LinearMap.smul_apply, LinearMap.sum_apply, map_smulₛₗ,
     map_sum, ← pow_apply_of_comp_eq hcomp, hinv]
 
-/-- Over an integral domain with injective `χ : ι →* Rˣ` and `|ι|` invertible, the projectors
-`T.cyclicEigenProj |ι| (χ i)` sum to `1`. -/
+/-- Over an integral domain with injective {lean}`χ : ι →* Rˣ` and $`|\iota|` invertible, the
+projectors $`\operatorname{cyclicEigenProj}(T, |\iota|, \chi(i))` sum to $`1`. -/
 theorem sum_cyclicEigenProj_units [IsDomain R] {ι : Type*} [Fintype ι] [Group ι]
     [Invertible (Fintype.card ι : R)] (T : Module.End R M) {χ : ι →* Rˣ}
     (hχ : Function.Injective χ) :
@@ -259,10 +278,12 @@ theorem sum_cyclicEigenProj_units [IsDomain R] {ι : Type*} [Fintype ι] [Group 
   rw [← Equiv.sum_comp e]
   simpa [e, map_pow, ← Fin.sum_univ_eq_sum_range] using sum_cyclicEigenProj T hζ
 
-/-- Over an integral domain with injective `χ : ι →* Rˣ` and `|ι|` invertible, if `T ^ |ι| = 1`
-then the eigenspaces `T.eigenspace (χ i)` span `M`.
-See also `Module.End.iSup_eigenspace_eq_top_of_pow_eq_one` in
-`TauCeti/LinearAlgebra/Eigenspace/Split.lean` for the field version over all scalars. -/
+/-- Over an integral domain with injective {lean}`χ : ι →* Rˣ` and $`|\iota|` invertible, if
+$`T^{|\iota|} = 1` then the eigenspaces $`\operatorname{eigenspace}(T, \chi(i))` span {lean}`M`. See
+also
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.Split")}`Module.End.iSup_eigenspace_eq_top_of_pow_eq_one`
+in {module -checked}`TauCeti.LinearAlgebra.Eigenspace.Split` for the field version over all scalars.
+-/
 theorem iSup_eigenspace_units_eq_top_of_pow_eq_one [IsDomain R] {ι : Type*} [Fintype ι]
     [Group ι] [Invertible (Fintype.card ι : R)] {T : Module.End R M}
     (hT : T ^ Fintype.card ι = 1) {χ : ι →* Rˣ} (hχ : Function.Injective χ) :

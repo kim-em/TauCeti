@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of left multiplication
 
-For a finite-dimensional algebra `A` over a field `K`, the eigenvalues of left
-multiplication by `x` are exactly the spectrum of `x`
-(`Algebra.hasEigenvalue_lmul_iff_mem_spectrum`). In a nontrivial algebra without zero divisors
-over a commutative ring, of any dimension, the eigenvalues of left multiplication by `x` are
-precisely the scalars `μ` with `algebraMap μ = x`
-(`Algebra.hasEigenvalue_lmul_iff_eq_algebraMap`). So there is one only when `x` is in the image of
-the algebra map, and it is unique when that map is injective, e.g. over a field.
+For a finite-dimensional algebra $`A` over a field $`K`, the eigenvalues of left multiplication by
+$`x` are exactly the spectrum of $`x` ({forward}`Algebra.hasEigenvalue_lmul_iff_mem_spectrum`). In a
+nontrivial algebra without zero divisors over a commutative ring, of any dimension, the eigenvalues
+of left multiplication by $`x` are precisely the scalars $`\mu` with
+{forward_lean}`algebraMap μ = x` ({forward}`Algebra.hasEigenvalue_lmul_iff_eq_algebraMap`). So there
+is one only when $`x` is in the image of the algebra map, and it is unique when that map is
+injective, e.g. over a field.
 -/
 
 public section
 
 namespace Algebra
 
-/-- In a finite-dimensional algebra `A` over a field `K`, left multiplication by `x` has
-eigenvalue `μ` exactly when `μ` belongs to the spectrum of `x` in `A`. -/
+/-- In a finite-dimensional algebra {lean}`A` over a field {lean}`K`, left multiplication by
+{lean}`x` has eigenvalue {lean}`μ` exactly when {lean}`μ` belongs to the spectrum of {lean}`x` in
+{lean}`A`. -/
 theorem hasEigenvalue_lmul_iff_mem_spectrum {K A : Type*} [Field K] [Ring A] [Algebra K A]
     [Module.Finite K A] {x : A} {μ : K} :
     (Algebra.lmul K A x).HasEigenvalue μ ↔ μ ∈ spectrum K x := by
   rw [Module.End.hasEigenvalue_iff_mem_spectrum]
   simp only [spectrum.mem_iff, ← (Algebra.lmul K A).commutes, ← map_sub, Algebra.lmul_isUnit_iff]
 
-/-- In a nontrivial algebra `A` without zero divisors over a commutative ring `K`, left
-multiplication by `x` has eigenvalue `μ` exactly when `x` is the image of `μ` under the algebra
-map. No finiteness of `A` is needed. -/
+/-- In a nontrivial algebra {lean}`A` without zero divisors over a commutative ring {lean}`K`, left
+multiplication by {lean}`x` has eigenvalue {lean}`μ` exactly when {lean}`x` is the image of
+{lean}`μ` under the algebra map. No finiteness of {lean}`A` is needed. -/
 theorem hasEigenvalue_lmul_iff_eq_algebraMap {K A : Type*} [CommRing K] [Ring A] [NoZeroDivisors A]
     [Nontrivial A] [Algebra K A] {x : A} {μ : K} :
     (Algebra.lmul K A x).HasEigenvalue μ ↔ x = algebraMap K A μ := by

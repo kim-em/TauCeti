@@ -12,19 +12,23 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 -- Private: `Module.Basis.exteriorAlgebra_eq_prod_map_sort` is used only inside a proof.
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of exterior algebras
 
-Mathlib's `ExteriorAlgebra.baseChangeEquiv` identifies `A ⊗[R] ⋀ M` with `⋀ (A ⊗[R] M)` over
-arbitrary commutative rings, including in characteristic two, and records its values on
-`a ⊗ ι m` and on `ι (a ⊗ m)`. This file extends that API: on the inverse comparison, its value on
-an arbitrary generator, on wedges of pure tensors, and its naturality in the module; on the
-forward comparison, its naturality in the module (`ExteriorAlgebra.map_baseChange_baseChangeEquiv`),
-its intertwining of scalar-extended interior contraction with contraction by
-the scalar-extended functional (`ExteriorAlgebra.baseChangeEquiv_baseChange_contractLeft`) and its
-action on exterior basis vectors (`ExteriorAlgebra.baseChangeEquiv_tmul_basis`).
-No flatness or freeness assumption is needed for the basis-free comparisons.
+Mathlib's {name}`ExteriorAlgebra.baseChangeEquiv` identifies $`A \otimes_R \bigwedge M` with
+$`\bigwedge (A \otimes_R M)` over arbitrary commutative rings, including in characteristic two, and
+records its values on $`a \otimes \iota m` and on $`\iota (a \otimes m)`. This file extends that
+API: on the inverse comparison, its value on an arbitrary generator, on wedges of pure tensors, and
+its naturality in the module; on the forward comparison, its naturality in the module
+({forward}`ExteriorAlgebra.map_baseChange_baseChangeEquiv`), its intertwining of scalar-extended
+interior contraction with contraction by the scalar-extended functional
+({forward}`ExteriorAlgebra.baseChangeEquiv_baseChange_contractLeft`) and its action on exterior
+basis vectors ({forward}`ExteriorAlgebra.baseChangeEquiv_tmul_basis`). No flatness or freeness
+assumption is needed for the basis-free comparisons.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem baseChangeEquiv_symm_map {N : Type*} [AddCommGroup N] [Module R N]
   exact AlgHom.congr_fun h x
 
 /-- The base-change comparison is natural in the module: it intertwines the scalar extension of
-`map f` with the exterior-algebra map of the scalar-extended linear map. -/
+{lean}`map f` with the exterior-algebra map of the scalar-extended linear map. -/
 @[simp]
 theorem map_baseChange_baseChangeEquiv {N : Type*} [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N) (x : A ⊗[R] ExteriorAlgebra R M) :
@@ -73,8 +77,8 @@ theorem map_baseChange_baseChangeEquiv {N : Type*} [AddCommGroup N] [Module R N]
       baseChangeEquiv R N A (Algebra.TensorProduct.map (AlgHom.id A A) (map f) x) := by
   rw [← AlgEquiv.symm_apply_eq, baseChangeEquiv_symm_map, AlgEquiv.symm_apply_apply]
 
-/-- `ExteriorAlgebra.baseChangeEquiv` intertwines the scalar-extended interior contraction by `d`
-with interior contraction by `Module.Dual.baseChange A d`. -/
+/-- {name}`ExteriorAlgebra.baseChangeEquiv` intertwines the scalar-extended interior contraction by
+{lean}`d` with interior contraction by {lean}`Module.Dual.baseChange A d`. -/
 @[simp]
 theorem baseChangeEquiv_baseChange_contractLeft (d : Module.Dual R M)
     (x : A ⊗[R] ExteriorAlgebra R M) :
@@ -119,8 +123,8 @@ theorem baseChangeEquiv_baseChange_contractLeft (d : Module.Dual R M)
       TensorProduct.tmul_eq_smul_one_tmul a y, map_smul, map_smul, map_smul, ← hφ, ← hφ]
     exact congrArg (a • ·) hy
 
-/-- `ExteriorAlgebra.baseChangeEquiv` sends a scalar multiple of an exterior basis vector to the
-corresponding exterior basis vector of the base-changed basis. -/
+/-- {name}`ExteriorAlgebra.baseChangeEquiv` sends a scalar multiple of an exterior basis vector to
+the corresponding exterior basis vector of the base-changed basis. -/
 @[simp]
 theorem baseChangeEquiv_tmul_basis {I : Type*} [LinearOrder I] (b : Module.Basis I R M)
     (a : A) (s : Finset I) :

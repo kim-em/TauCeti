@@ -7,13 +7,16 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition into a reflexive module
 
-If `N` is reflexive, every linear map from the dual of `N` to the dual of `M` is the transpose
-of a unique map from `M` to `N`. The equivalence `LinearMap.dualMapEquiv` recovers this map
-by evaluating the given functionals at each vector of `M`.
+If $`N` is reflexive, every linear map from the dual of $`N` to the dual of $`M` is the transpose of
+a unique map from $`M` to $`N`. The equivalence {forward}`LinearMap.dualMapEquiv` recovers this map
+by evaluating the given functionals at each vector of $`M`.
 -/
 
 public section
@@ -35,12 +38,13 @@ theorem dualMapEquiv_apply (f : M →ₗ[R] N) : dualMapEquiv f = f.dualMap := b
   ext φ x
   simp [dualMapEquiv]
 
-/-- The inverse recovers the vector of `N` representing the functional `φ ↦ g φ x`. -/
+/-- The inverse recovers the vector of {lean}`N` representing the functional
+$`\varphi \mapsto g \varphi x`. -/
 theorem dualMapEquiv_symm_apply (g : Dual R N →ₗ[R] Dual R M) (x : M) :
     dualMapEquiv.symm g x = (evalEquiv R N).symm (g.flip x) := by
   simp [dualMapEquiv]
 
-/-- Pairing the recovered vector with `φ` evaluates `g φ` at the original vector. -/
+/-- Pairing the recovered vector with {lean}`φ` evaluates {lean}`g φ` at the original vector. -/
 @[simp]
 theorem apply_dualMapEquiv_symm_apply (g : Dual R N →ₗ[R] Dual R M) (x : M) (φ : Dual R N) :
     φ (dualMapEquiv.symm g x) = g φ x := by

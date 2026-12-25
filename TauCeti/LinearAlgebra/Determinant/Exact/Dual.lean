@@ -10,49 +10,54 @@ public import TauCeti.LinearAlgebra.Determinant.Exact
 public import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.Basis.Exact
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of dual exact sequences
 
-Dualizing an exact sequence `0 → A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → 0` of finite-dimensional vector
-spaces gives the exact sequence `0 → A₆^* → A₅^* → A₄^* → A₃^* → A₂^* → A₁^* → 0` of dual maps.
-Both have six-term isomorphisms (`TauCeti.detLineSixTermEquiv`)
+Dualizing an exact sequence $`0 \to A_1 \to A_2 \to A_3 \to A_4 \to A_5 \to A_6 \to 0` of
+finite-dimensional vector spaces gives the exact sequence
+$`0 \to A_6^* \to A_5^* \to A_4^* \to A_3^* \to A_2^* \to A_1^* \to 0` of dual maps. Both have
+six-term isomorphisms ({name}`TauCeti.detLineSixTermEquiv`)
 
-`det A₂ ⊗ (det A₅)^* ≃ (det A₁ ⊗ (det A₄)^*) ⊗ (det A₃ ⊗ (det A₆)^*)`,
-`det A₅^* ⊗ (det A₂^*)^* ≃ (det A₆^* ⊗ (det A₃^*)^*) ⊗ (det A₄^* ⊗ (det A₁^*)^*)`,
+$`\operatorname{det} A_2 \otimes (\operatorname{det} A_5)^* \simeq (\operatorname{det} A_1 \otimes (\operatorname{det} A_4)^*) \otimes (\operatorname{det} A_3 \otimes (\operatorname{det} A_6)^*)`,
+$`\operatorname{det} A_5^* \otimes (\operatorname{det} A_2^*)^* \simeq (\operatorname{det} A_6^* \otimes (\operatorname{det} A_3^*)^*) \otimes (\operatorname{det} A_4^* \otimes (\operatorname{det} A_1^*)^*)`,
 
-and the pairings `det (V^*) ≃ (det V)^*` identify each tensor `det Y^* ⊗ (det X^*)^*` occurring
-in the second with the tensor `det X ⊗ (det Y)^*` occurring in the first
-(`TauCeti.detLineDualTMulDualEquiv`). Read through these identifications, and after exchanging the
-two factors of the target, the two isomorphisms agree up to the sign
+and the pairings $`\operatorname{det} (V^*) \simeq (\operatorname{det} V)^*` identify each tensor
+$`\operatorname{det} Y^* \otimes (\operatorname{det} X^*)^*` occurring in the second with the tensor
+$`\operatorname{det} X \otimes (\operatorname{det} Y)^*` occurring in the first
+({name}`TauCeti.detLineDualTMulDualEquiv`). Read through these identifications, and after exchanging
+the two factors of the target, the two isomorphisms agree up to the sign
 
-`(-1) ^ ((a₁ + a₂) (a₂ + a₃) + (a₄ + a₅) (a₅ + a₆))`, where `aᵢ = dim Aᵢ`
+$`(-1)^{(a_1 + a_2) (a_2 + a_3) + (a_4 + a_5) (a_5 + a_6)}`, where $`a_i = \dim A_i`
 
-(`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`). The same holds for any exact sequence
-identified with the dual sequence by isomorphisms commuting with the maps
-(`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv_congr`). This is how the kernel–cokernel
-sequence of `f^* ∘ g^*` is compared with that of `g ∘ f`, for the compatibility of the composition
-law of determinant lines with dual maps.
+({forward}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`). The same holds for any exact
+sequence identified with the dual sequence by isomorphisms commuting with the maps
+({forward}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv_congr`). This is how the
+kernel–cokernel sequence of $`f^* \circ g^*` is compared with that of $`g \circ f`, for the
+compatibility of the composition law of determinant lines with dual maps.
 
-The sign is a Koszul sign of block exchanges. With `rᵢ` the rank of the `i`-th map, the sequence
-has adapted bases `(f₁ b₁, v)`, `(f₂ v, w)`, `(f₃ w, x)` and `(f₄ x, y)` of `A₂`, …, `A₅`, with
-`b₁` a basis of `A₁` and `f₅ y` one of `A₆`. The dual maps send the dual bases blockwise to dual
-bases, in the opposite order, so the exterior products evaluating the six-term isomorphism of the
-dual sequence pair with those of the sequence to `(-1) ^ (a₁ r₂)`, `(-1) ^ (r₂ r₃)`,
-`(-1) ^ (r₃ r₄)` and `(-1) ^ (r₄ a₆)`. Their product is the sign above, since
-`a₂ = a₁ + r₂`, `a₃ = r₂ + r₃`, `a₄ = r₃ + r₄` and `a₅ = r₄ + a₆`.
+The sign is a Koszul sign of block exchanges. With $`r_i` the rank of the $`i`-th map, the sequence
+has adapted bases $`(f_1 b_1, v)`, $`(f_2 v, w)`, $`(f_3 w, x)` and $`(f_4 x, y)` of $`A_2`, …,
+$`A_5`, with $`b_1` a basis of $`A_1` and $`f_5 y` one of $`A_6`. The dual maps send the dual bases
+blockwise to dual bases, in the opposite order, so the exterior products evaluating the six-term
+isomorphism of the dual sequence pair with those of the sequence to $`(-1)^{a_1 r_2}`,
+$`(-1)^{r_2 r_3}`, $`(-1)^{r_3 r_4}` and $`(-1)^{r_4 a_6}`. Their product is the sign above, since
+$`a_2 = a_1 + r_2`, $`a_3 = r_2 + r_3`, $`a_4 = r_3 + r_4` and $`a_5 = r_4 + a_6`.
 
 ## Main results
 
-* `TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`: the six-term isomorphism of the dual
-  sequence is that of the sequence, up to the sign above.
-* `TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv_congr`: the same for a sequence identified
-  with the dual sequence.
+* {forward}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`: the six-term isomorphism of the
+  dual sequence is that of the sequence, up to the sign above.
+* {forward}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv_congr`: the same for a sequence
+  identified with the dual sequence.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
-  classification*, Math. Scand. **118** (2016), 203–268, arXiv:1304.6368 (dualization of
+  classification*, Math. Scand. *118* (2016), 203–268, arXiv:1304.6368 (dualization of
   determinant lines).
 -/
 
@@ -71,8 +76,8 @@ section Pairing
 variable {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 omit [FiniteDimensional K V] in
-/-- The exterior product of a basis `c = (p, q)` of `V` as an element of the determinant line,
-also written with both blocks renumbered along `Fin.cast`. -/
+/-- The exterior product of a basis $`c = (p, q)` of {lean}`V` as an element of the determinant
+line, also written with both blocks renumbered along {name}`Fin.cast`. -/
 private theorem exists_coe_eq_ιMulti_append {m n m' n' : ℕ} (c : Basis (Fin (m + n)) K V)
     {p : Fin m → V} {q : Fin n → V} (hc : ⇑c = Fin.append p q) (h₁ : m' = m) (h₂ : n' = n) :
     ∃ x : detLine K V, (x : ExteriorAlgebra K V) = ExteriorAlgebra.ιMulti K (m + n) c ∧
@@ -82,9 +87,10 @@ private theorem exists_coe_eq_ιMulti_append {m n m' n' : ℕ} (c : Basis (Fin (
     exists_detLine_coe_eq_ιMulti ((finrank_eq_card_basis c).trans (Fintype.card_fin _)) c
   exact ⟨x, hx, by rw [hx, hc, ExteriorAlgebra.ιMulti_append_comp_cast_eq]⟩
 
-/-- For a basis `c` of `V` of length `p + q`, the exterior product of the last `q` and then the
-first `p` vectors of the dual basis, renumbered along `Fin.cast`, as an element of `det (V^*)`:
-it pairs with the exterior product of `c` to `(-1) ^ (p * q)`. -/
+/-- For a basis {lean}`c` of {lean}`V` of length $`p + q`, the exterior product of the last
+{lean}`q` and then the first {lean}`p` vectors of the dual basis, renumbered along {name}`Fin.cast`,
+as an element of $`\operatorname{det} (V^*)`: it pairs with the exterior product of {lean}`c` to
+$`(-1)^{p \cdot q}`. -/
 private theorem exists_coe_eq_ιMulti_append_dualBasis {p q n₁ n₂ : ℕ}
     (c : Basis (Fin (p + q)) K V) (h₁ : n₁ = q) (h₂ : n₂ = p) {G : Fin n₁ → Dual K V}
     {H : Fin n₂ → Dual K V} (hG : ∀ j, G j = c.dualBasis (Fin.natAdd p (Fin.cast h₁ j)))
@@ -114,10 +120,11 @@ variable {A₁ A₂ A₃ A₄ A₅ A₆ : Type*} [AddCommGroup A₁] [Module K A
   (hf₁ : Function.Injective f₁) (h₁₂ : Function.Exact f₁ f₂) (h₂₃ : Function.Exact f₂ f₃)
   (h₃₄ : Function.Exact f₃ f₄) (h₄₅ : Function.Exact f₄ f₅) (hf₅ : Function.Surjective f₅)
 
-/-- The comparison of `TauCeti.detLineSixTermEquiv` for a six-term exact sequence and for its
-dual, given families evaluating both (as in `TauCeti.detLineSixTermEquiv_tmul`) whose exterior
-products pair to signs: `βD` with `ε`, `γD` with `δ`, `δD` with `γ` and `εD` with `β`, and the
-first exterior products of each sequence to `1` with the last ones of the other. -/
+/-- The comparison of {name}`TauCeti.detLineSixTermEquiv` for a six-term exact sequence and for its
+dual, given families evaluating both (as in {name}`TauCeti.detLineSixTermEquiv_tmul`) whose exterior
+products pair to signs: {lean}`βD` with {lean}`ε`, {lean}`γD` with {lean}`δ`, {lean}`δD` with
+{lean}`γ` and {lean}`εD` with {lean}`β`, and the first exterior products of each sequence to $`1`
+with the last ones of the other. -/
 private theorem detLineSixTermEquiv_detLineDualTMulDualEquiv_of_pairing
     (u : Fin (finrank K A₁) → A₁) (v : Fin (finrank K (LinearMap.range f₂)) → A₂)
     (w : Fin (finrank K (LinearMap.range f₃)) → A₃)
@@ -212,10 +219,11 @@ private theorem detLineSixTermEquiv_detLineDualTMulDualEquiv_of_pairing
   simpa only [M, M₀, LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap]
     using LinearMap.congr_fun hMM z
 
-/-- `TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`, given bases adapted to the sequence:
-a basis `b₁` of `A₁`, bases `c₂ = (f₁ ∘ b₁, v)`, `c₃ = (f₂ ∘ v, w)`, `c₄ = (f₃ ∘ w, x)` and
-`c₅ = (f₄ ∘ x, y)` of `A₂`, …, `A₅`, and the basis `b₆ = f₅ ∘ y` of `A₆`, with the sign written in
-terms of their lengths. -/
+/-- {forward}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`, given bases adapted to the
+sequence: a basis {lean}`b₁` of {lean}`A₁`, bases $`c_2 = (f_1 \circ b_1, v)`,
+$`c_3 = (f_2 \circ v, w)`, $`c_4 = (f_3 \circ w, x)` and $`c_5 = (f_4 \circ x, y)` of {lean}`A₂`, …,
+{lean}`A₅`, and the basis $`b_6 = f_5 \circ y` of {lean}`A₆`, with the sign written in terms of
+their lengths. -/
 private theorem detLineSixTermEquiv_detLineDualTMulDualEquiv_of_basis {a₁ r₂ r₃ r₄ a₆ : ℕ}
     (ha₁ : finrank K A₁ = a₁) (hr₂ : finrank K (LinearMap.range f₂) = r₂)
     (hr₃ : finrank K (LinearMap.range f₃) = r₃) (hr₄ : finrank K (LinearMap.range f₄) = r₄)
@@ -295,14 +303,15 @@ private theorem detLineSixTermEquiv_detLineDualTMulDualEquiv_of_basis {a₁ r₂
     (b₁ ∘ Fin.cast ha₁) (v ∘ Fin.cast hr₂) (w ∘ Fin.cast hr₃) (x ∘ Fin.cast hr₄) (y ∘ Fin.cast ha₆)
     _ _ _ _ _ hβ' hγ' hδ' hε' hβD hγD hδD hεD hα₆ hα₁ pβ pγ pδ pε z
 
-/-- **The six-term isomorphism of the dual sequence.** For an exact sequence
-`0 → A₁ → ⋯ → A₆ → 0` of finite-dimensional vector spaces, the six-term isomorphism
-`det A₂ ⊗ (det A₅)^* ≃ (det A₁ ⊗ (det A₄)^*) ⊗ (det A₃ ⊗ (det A₆)^*)` of the sequence, read on
-`det A₅^* ⊗ (det A₂^*)^*` through the pairings (`TauCeti.detLineDualTMulDualEquiv`), is the
-six-term isomorphism of the dual sequence `0 → A₆^* → ⋯ → A₁^* → 0` followed by the pairings on
-both factors and their exchange, times `(-1) ^ ((a₁ + a₂) (a₂ + a₃) + (a₄ + a₅) (a₅ + a₆))` with
-`aᵢ = dim Aᵢ`. All six spaces are assumed finite-dimensional so that the pairings are defined;
-`A₂`, `A₄` and `A₆` are by exactness when the others are. -/
+/-- *The six-term isomorphism of the dual sequence.* For an exact sequence
+$`0 \to A_1 \to \cdots \to A_6 \to 0` of finite-dimensional vector spaces, the six-term isomorphism
+$`\operatorname{det} A_2 \otimes (\operatorname{det} A_5)^* \simeq (\operatorname{det} A_1 \otimes (\operatorname{det} A_4)^*) \otimes (\operatorname{det} A_3 \otimes (\operatorname{det} A_6)^*)`
+of the sequence, read on $`\operatorname{det} A_5^* \otimes (\operatorname{det} A_2^*)^*` through
+the pairings ({name}`TauCeti.detLineDualTMulDualEquiv`), is the six-term isomorphism of the dual
+sequence $`0 \to A_6^* \to \cdots \to A_1^* \to 0` followed by the pairings on both factors and
+their exchange, times $`(-1)^{(a_1 + a_2) (a_2 + a_3) + (a_4 + a_5) (a_5 + a_6)}` with
+$`a_i = \dim A_i`. All six spaces are assumed finite-dimensional so that the pairings are defined;
+{lean}`A₂`, {lean}`A₄` and {lean}`A₆` are by exactness when the others are. -/
 theorem detLineSixTermEquiv_detLineDualTMulDualEquiv
     (z : detLine K (Dual K A₅) ⊗[K] Dual K (detLine K (Dual K A₂))) :
     detLineSixTermEquiv hf₁ h₁₂ h₂₃ h₃₄ h₄₅ hf₅ (detLineDualTMulDualEquiv K A₂ A₅ z) =
@@ -362,13 +371,14 @@ variable {B₁ B₂ B₃ B₄ B₅ B₆ : Type*} [AddCommGroup B₁] [Module K B
   (k₃₄ : Function.Exact g₃ g₄) (k₄₅ : Function.Exact g₄ g₅) (hg₅ : Function.Surjective g₅)
 
 include hg₁ k₁₂ k₂₃ k₃₄ k₄₅ hg₅ in
-/-- **The six-term isomorphism of a sequence isomorphic to the dual sequence.** Let
-`0 → B₁ → ⋯ → B₆ → 0` be an exact sequence identified with the dual sequence
-`0 → A₆^* → ⋯ → A₁^* → 0` by isomorphisms `eᵢ : Bᵢ ≃ A₇₋ᵢ^*` commuting with the maps. Then the
-six-term isomorphism of `A`, applied to the transport of `z ∈ det B₂ ⊗ (det B₅)^*` to
-`det A₂ ⊗ (det A₅)^*` (along `e₂`, `e₅` and `TauCeti.detLineDualTMulDualEquiv`), is the six-term
-isomorphism of `B` followed by the same transports, up to the sign of
-`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`. -/
+/-- *The six-term isomorphism of a sequence isomorphic to the dual sequence.* Let
+$`0 \to B_1 \to \cdots \to B_6 \to 0` be an exact sequence identified with the dual sequence
+$`0 \to A_6^* \to \cdots \to A_1^* \to 0` by isomorphisms $`e_i : B_i \simeq A_{7-i}^*` commuting
+with the maps. Then the six-term isomorphism of $`A`, applied to the transport of
+$`z \in \operatorname{det} B_2 \otimes (\operatorname{det} B_5)^*` to
+$`\operatorname{det} A_2 \otimes (\operatorname{det} A_5)^*` (along {lean}`e₂`, {lean}`e₅` and
+{name}`TauCeti.detLineDualTMulDualEquiv`), is the six-term isomorphism of $`B` followed by the same
+transports, up to the sign of {name}`TauCeti.detLineSixTermEquiv_detLineDualTMulDualEquiv`. -/
 theorem detLineSixTermEquiv_detLineDualTMulDualEquiv_congr (e₁ : B₁ ≃ₗ[K] Dual K A₆)
     (e₂ : B₂ ≃ₗ[K] Dual K A₅) (e₃ : B₃ ≃ₗ[K] Dual K A₄) (e₄ : B₄ ≃ₗ[K] Dual K A₃)
     (e₅ : B₅ ≃ₗ[K] Dual K A₂) (e₆ : B₆ ≃ₗ[K] Dual K A₁)

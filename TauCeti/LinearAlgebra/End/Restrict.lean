@@ -9,23 +9,27 @@ public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a representation to an invariant submodule
 
-An algebra map `φ : A →ₐ[R] Module.End S M` whose image preserves an `S`-submodule `p` restricts to
-an algebra map `A →ₐ[R] Module.End S p`, sending `a` to the restriction of `φ a`. This is the
-algebra-map form of `LinearMap.restrict`; it presents an invariant subspace of a representation,
-such as an eigenspace of a central or commuting element, as a representation in its own right.
+An $`R`-algebra map $`\varphi` from $`A` to {name}`Module.End` $`S` $`M` whose image preserves an
+$`S`-submodule $`p` restricts to an algebra map from $`A` to {name}`Module.End` $`S` $`p` over
+$`R`, sending $`a` to the restriction of $`\varphi a`. This is the algebra-map form of
+{name}`LinearMap.restrict`; it presents an invariant subspace of a representation, such as an
+eigenspace of a central or commuting element, as a representation in its own right.
 
-For two nested invariant submodules, `LinearMap.conj_restrict_restrict_comapSubtypeEquivOfLe`
-identifies the restriction in two steps with direct restriction. If the endomorphism fixes
-each vector in a submodule, `LinearMap.restrict_eq_one_of_forall_apply_eq` gives the identity
-on that submodule.
+For two nested invariant submodules,
+{forward}`LinearMap.conj_restrict_restrict_comapSubtypeEquivOfLe` identifies the restriction in two
+steps with direct restriction. If the endomorphism fixes each vector in a submodule,
+{forward}`LinearMap.restrict_eq_one_of_forall_apply_eq` gives the identity on that submodule.
 
 ## Main definitions
 
-* `AlgHom.restrictEnd`: the restriction of `φ` to an invariant submodule `p`.
+* {forward}`AlgHom.restrictEnd`: the restriction of $`\varphi` to an invariant submodule $`p`.
 -/
 
 public section
@@ -36,9 +40,9 @@ variable {R S A M : Type*} [CommSemiring R] [Semiring S] [Semiring A] [Algebra R
   [AddCommMonoid M] [Module S M] [Module R M] [SMul R S] [SMulCommClass S R M]
   [IsScalarTower R S M]
 
-/-- An algebra map `φ` into the endomorphisms of `M` whose image preserves a submodule `p`
-restricts to an algebra map into the endomorphisms of `p`, sending `a` to the restriction of
-`φ a`. -/
+/-- An algebra map {lean}`φ` into the endomorphisms of {lean}`M` whose image preserves a submodule
+{lean}`p` restricts to an algebra map into the endomorphisms of {lean}`p`, sending $`a` to the
+restriction of $`\varphi a`. -/
 def restrictEnd (φ : A →ₐ[R] Module.End S M) (p : Submodule S M)
     (hp : ∀ a, ∀ x ∈ p, φ a x ∈ p) : A →ₐ[R] Module.End S p where
   toFun a := (φ a).restrict (hp a)

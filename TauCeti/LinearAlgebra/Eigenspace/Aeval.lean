@@ -12,35 +12,38 @@ import Mathlib.Algebra.Polynomial.Div
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized eigenspaces of a polynomial in an endomorphism
 
-For an endomorphism `f` of a module over a commutative ring and a polynomial `p`, a vector killed
-by `(f - μ) ^ k` is killed by `(p(f) - p(μ)) ^ k`: the generalized eigenspace of `f` at `μ` of
-level `k` is contained in that of `p(f)` at `p(μ)`
-(`Module.End.genEigenspace_le_genEigenspace_aeval`), and in particular so is the maximal one
-(`Module.End.maxGenEigenspace_le_maxGenEigenspace_aeval`). Indeed `p - p(μ)` is divisible by
-`X - μ`, and the quotient evaluated at `f` commutes with `f - μ`. This is the eigenspace form of
-the spectral mapping theorem for the characteristic roots of `p(f)`.
+For an endomorphism $`f` of a module over a commutative ring and a polynomial $`p`, a vector killed
+by $`(f - \mu)^k` is killed by $`(p(f) - p(\mu))^k`: the generalized eigenspace of $`f` at $`\mu` of
+level $`k` is contained in that of $`p(f)` at $`p(\mu)`
+({forward}`Module.End.genEigenspace_le_genEigenspace_aeval`), and in particular so is the maximal
+one ({forward}`Module.End.maxGenEigenspace_le_maxGenEigenspace_aeval`). Indeed $`p - p(\mu)` is
+divisible by $`X - \mu`, and the quotient evaluated at $`f` commutes with $`f - \mu`. This is the
+eigenspace form of the spectral mapping theorem for the characteristic roots of $`p(f)`.
 
-The generalized eigenspace of `f` at `μ` of finite level `k` is the kernel of `(X - μ) ^ k`
-evaluated at `f` (`Module.End.genEigenspace_nat_eq_ker_aeval`).
+The generalized eigenspace of $`f` at $`\mu` of finite level $`k` is the kernel of $`(X - \mu)^k`
+evaluated at $`f` ({forward}`Module.End.genEigenspace_nat_eq_ker_aeval`).
 
-Along a divisibility `p ∣ q`, a vector killed by `p(f)` is killed by `q(f)`
-(`Module.End.aeval_apply_eq_zero_of_dvd`), and one killed by a power of `p(f)` is killed by the
-same power of `q(f)` (`Module.End.genEigenspace_aeval_zero_le_of_dvd`,
-`Module.End.maxGenEigenspace_aeval_zero_le_of_dvd`). An eigenvector of `f²` for `μ` is killed by
-`f² - μ` (`Module.End.mem_maxGenEigenspace_aeval_X_sq_sub_C`). Over a field, geometric chains
-of roots `q ^ i / d` (`i < k`) cancel from `P` when adjacent roots cancel one step at a time
-(`Module.End.aeval_apply_eq_zero_of_eq_prod_mul`).
+Along a divisibility $`p \mid q`, a vector killed by $`p(f)` is killed by $`q(f)`
+({forward}`Module.End.aeval_apply_eq_zero_of_dvd`), and one killed by a power of $`p(f)` is killed
+by the same power of $`q(f)` ({forward}`Module.End.genEigenspace_aeval_zero_le_of_dvd`,
+{forward}`Module.End.maxGenEigenspace_aeval_zero_le_of_dvd`). An eigenvector of $`f^2` for $`\mu` is
+killed by $`f^2 - \mu` ({forward}`Module.End.mem_maxGenEigenspace_aeval_X_sq_sub_C`). Over a field,
+geometric chains of roots $`q^i / d` ($`i < k`) cancel from $`P` when adjacent roots cancel one step
+at a time ({forward}`Module.End.aeval_apply_eq_zero_of_eq_prod_mul`).
 
-For a family of endomorphisms, a multivariate polynomial acts on a joint eigenvector by its value
-at the tuple of eigenvalues (`MvPolynomial.algHom_apply_eq_aeval_smul_of_jointEigenvector`).
+For a family of endomorphisms, a multivariate polynomial acts on a joint eigenvector by its value at
+the tuple of eigenvalues ({forward}`MvPolynomial.algHom_apply_eq_aeval_smul_of_jointEigenvector`).
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), (1.5.1).
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), (1.5.1).
 -/
 
 public section
@@ -62,15 +65,16 @@ open Polynomial
 
 namespace Module.End
 
-/-- The generalized eigenspace of `f` at `μ` of finite level `k` is the kernel of `(X - μ) ^ k`
-evaluated at `f`. This is `Module.End.genEigenspace_nat` in terms of a polynomial in `f`. -/
+/-- The generalized eigenspace of {lean}`f` at {lean}`μ` of finite level {lean}`k` is the kernel of
+$`(X - \mu)^k` evaluated at {lean}`f`. This is {name}`Module.End.genEigenspace_nat` in terms of a
+polynomial in {lean}`f`. -/
 theorem genEigenspace_nat_eq_ker_aeval {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f : End R M) (μ : R) (k : ℕ) :
     f.genEigenspace μ k = LinearMap.ker (aeval f ((X - C μ) ^ k)) := by
   rw [genEigenspace_nat, map_pow, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]
 
-/-- The generalized eigenspace of an endomorphism `f` at `μ` of level `k` is contained in the
-generalized eigenspace of `p(f)` at `p(μ)` of the same level. -/
+/-- The generalized eigenspace of an endomorphism {lean}`f` at {lean}`μ` of level {lean}`k` is
+contained in the generalized eigenspace of $`p(f)` at $`p(\mu)` of the same level. -/
 theorem genEigenspace_le_genEigenspace_aeval {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (f : End R M) (p : R[X]) (μ : R) (k : ℕ∞) :
     f.genEigenspace μ k ≤ (aeval f p).genEigenspace (p.eval μ) k := by
@@ -89,21 +93,21 @@ theorem genEigenspace_le_genEigenspace_aeval {R M : Type*} [CommRing R] [AddComm
   rw [LinearMap.mem_ker] at hl ⊢
   rw [hpf, hc.mul_pow, mul_apply_eq_comp, hl, map_zero]
 
-/-- The maximal generalized eigenspace of an endomorphism `f` at `μ` is contained in the maximal
-generalized eigenspace of `p(f)` at `p(μ)`. -/
+/-- The maximal generalized eigenspace of an endomorphism {lean}`f` at {lean}`μ` is contained in the
+maximal generalized eigenspace of $`p(f)` at $`p(\mu)`. -/
 theorem maxGenEigenspace_le_maxGenEigenspace_aeval {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (f : End R M) (p : R[X]) (μ : R) :
     f.maxGenEigenspace μ ≤ (aeval f p).maxGenEigenspace (p.eval μ) :=
   genEigenspace_le_genEigenspace_aeval f p μ ⊤
 
-/-- If `p` divides `q`, a vector killed by `p(f)` is killed by `q(f)`. -/
+/-- If {lean}`p` divides {lean}`q`, a vector killed by $`p(f)` is killed by $`q(f)`. -/
 theorem aeval_apply_eq_zero_of_dvd {R M : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] {f : End R M} {p q : R[X]} (hpq : p ∣ q) {v : M} (hv : aeval f p v = 0) :
     aeval f q v = 0 := by
   obtain ⟨r, rfl⟩ := hpq
   rw [mul_comm, map_mul, mul_apply_eq_comp, hv, map_zero]
 
-/-- If `p` divides `q`, a vector killed by `p(f) ^ k` is killed by `q(f) ^ k`. -/
+/-- If {lean}`p` divides {lean}`q`, a vector killed by $`p(f)^k` is killed by $`q(f)^k`. -/
 theorem genEigenspace_aeval_zero_le_of_dvd {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (f : End R M) {p q : R[X]} (hpq : p ∣ q) (k : ℕ∞) :
     (aeval f p).genEigenspace 0 k ≤ (aeval f q).genEigenspace 0 k := by
@@ -115,24 +119,30 @@ theorem genEigenspace_aeval_zero_le_of_dvd {R M : Type*} [CommRing R] [AddCommGr
   rw [mul_comm, map_mul, ((Commute.all r p).map (aeval f)).mul_pow, mul_apply_eq_comp, hl,
     map_zero]
 
-/-- If `p` divides `q`, a vector killed by a power of `p(f)` is killed by a power of `q(f)`. -/
+/-- If {lean}`p` divides {lean}`q`, a vector killed by a power of $`p(f)` is killed by a power of
+$`q(f)`. -/
 theorem maxGenEigenspace_aeval_zero_le_of_dvd {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (f : End R M) {p q : R[X]} (hpq : p ∣ q) :
     (aeval f p).maxGenEigenspace 0 ≤ (aeval f q).maxGenEigenspace 0 :=
   genEigenspace_aeval_zero_le_of_dvd f hpq ⊤
 
-/-- An eigenvector of `f²` for `μ` is killed by `f² - μ`. -/
+/-- An eigenvector of $`f^2` for {lean}`μ` is killed by $`f^2 - \mu`. -/
 theorem mem_maxGenEigenspace_aeval_X_sq_sub_C {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] {f : End R M} {μ : R} {v : M} (hv : f (f v) = μ • v) :
     v ∈ (aeval f (X ^ 2 - C μ)).maxGenEigenspace 0 :=
   (mem_maxGenEigenspace _ _ _).2 ⟨1, by simp [sq, hv]⟩
 
-/-- If `P (U)` kills `y` and `(P / (X - c)) (U)` still kills `y` whenever `c ≠ 0` and `q * c` are
-both roots of `P`, then any geometric chain `q ^ i / d` (`i < k`) ending below a root `q ^ k / d`
-cancels from `P`, provided the powers `q ^ i` are pairwise distinct.
+/-- If $`P(U)` kills {lean}`y` and $`(P / (X - c))(U)` still kills {lean}`y` whenever $`c \ne 0` and
+$`q \cdot c` are both roots of {lean}`P`, then any geometric chain $`q^i / d` ($`i < k`) ending
+below a root $`q^k / d` cancels from {lean}`P`, provided the powers $`q^i` are pairwise distinct.
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/LocalGL/SphericalChainLemma.lean`. -/
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/LocalGL/SphericalChainLemma.lean][SphericalChainLemma].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SphericalChainLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/SphericalChainLemma.lean
+-/
 theorem aeval_apply_eq_zero_of_eq_prod_mul {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     {U : End K V} {y : V} {P : K[X]} {q d : K}
     (hq : Function.Injective (q ^ · : ℕ → K)) (aeval_P : aeval U P y = 0)

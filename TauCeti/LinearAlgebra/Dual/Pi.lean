@@ -9,12 +9,15 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for finite products
 
-A functional obtained by summing a finite family of independent component functionals
-gives a duality on the product. `TauCeti.sumComponentForms` is the linear form on a finite product
+A functional obtained by summing a finite family of independent component functionals gives a
+duality on the product. {forward}`TauCeti.sumComponentForms` is the linear form on a finite product
 that sums linear forms on the factors.
 -/
 
@@ -47,8 +50,8 @@ section SumComponentForms
 variable {R M ι : Type*} {N : ι → Type*} [Semiring R] [Fintype ι] [AddCommMonoid M] [Module R M]
   [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
-/-- The sum of linear forms on the factors of a finite product decomposition `e : M ≃ ∀ i, N i`:
-the form `x ↦ ∑ i, f i (e x i)` on `M`. -/
+/-- The sum of linear forms on the factors of a finite product decomposition
+{lean}`e : M ≃ ∀ i, N i`: the form {lean}`fun x ↦ ∑ i, f i (e x i)` on {lean}`M`. -/
 def sumComponentForms (e : M ≃ₗ[R] ∀ i, N i) (f : ∀ i, Module.Dual R (N i)) :
     Module.Dual R M :=
   ∑ i, (f i).comp ((LinearMap.proj i).comp e.toLinearMap)

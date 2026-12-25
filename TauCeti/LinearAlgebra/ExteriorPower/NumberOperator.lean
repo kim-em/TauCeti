@@ -8,28 +8,31 @@ module
 public import TauCeti.RingTheory.KoszulComplex.Basic
 import Mathlib.Data.Finset.Prod
 
+set_option doc.verso true
+
 /-!
 # Number operators on exterior powers
 
-For a finite basis `b`, let `εᵢ` be exterior multiplication by `b i` and `ιᵢ` contraction
-by its coordinate functional. On degree `p`, the number operator `∑ i, εᵢ ιᵢ` is
-`p • Id`; in the exterior algebra this reads `∑ i, bᵢ ∧ ιᵢ x = p • x` for `x` of degree `p`.
-The increasing-pair operator `∑ i < j, εⱼ εᵢ ιᵢ ιⱼ` is
-`p.choose 2 • Id`. These identities count occupied coordinates, with no division by
-two, and hold over any commutative ring.
+For a finite basis $`b`, let $`\varepsilon_i` be exterior multiplication by $`b_i` and $`\iota_i`
+contraction by its coordinate functional. On degree $`p`, the number operator
+$`\sum_i \varepsilon_i \iota_i` is $`p \cdot \operatorname{Id}`; in the exterior algebra this reads
+$`\sum_i b_i \wedge \iota_i(x) = p \cdot x` for $`x` of degree $`p`. The increasing-pair operator
+$`\sum_{i < j} \varepsilon_j \varepsilon_i \iota_i \iota_j` is
+$`\binom{p}{2} \cdot \operatorname{Id}`. These identities count occupied coordinates, with no
+division by two, and hold over any commutative ring.
 
 For an orthonormal basis the contractions are adjoints of exterior multiplication.
 The identities then give the one- and two-contraction norm sums used in curvature
 estimates on differential forms.
 
-The proof uses `TauCeti.ExteriorAlgebra.ι_mul_contractLeft_coord_basis` and
-`TauCeti.ExteriorAlgebra.ι_mul_ι_mul_contractLeft_contractLeft_coord_basis`, the single and pair
-occupation projections on the exterior-algebra basis, and Mathlib's
-`Finset.card_product_filter_lt` to count increasing pairs.
+The proof uses {name}`TauCeti.ExteriorAlgebra.ι_mul_contractLeft_coord_basis` and
+{name}`TauCeti.ExteriorAlgebra.ι_mul_ι_mul_contractLeft_contractLeft_coord_basis`, the single and
+pair occupation projections on the exterior-algebra basis, and Mathlib's
+{name}`Finset.card_product_filter_lt` to count increasing pairs.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, §6.1.
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, §6.1.
 -/
 
 public section
@@ -62,8 +65,8 @@ theorem sum_wedgeLeft_comp_koszulDifferential_coord (n : ℕ) :
     Finset.filter_mem_eq_inter, Finset.univ_inter, Set.powersetCard.card_eq]
 
 omit [LinearOrder ι] in
-/-- The number operator in the exterior algebra: on an element `x` of the `n`-th exterior power,
-creation after coordinate contraction, summed over the basis, is `n • x`. -/
+/-- The number operator in the exterior algebra: on an element {lean}`x` of the {lean}`n`-th
+exterior power, creation after coordinate contraction, summed over the basis, is $`n \cdot x`. -/
 theorem sum_ι_mul_contractLeft_coord {n : ℕ} {x : _root_.ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^n M) :
     ∑ i, _root_.ExteriorAlgebra.ι R (b i) *

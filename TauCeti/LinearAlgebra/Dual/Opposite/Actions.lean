@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.Opposite
 
+set_option doc.verso true
+
 /-!
 # Precomposition on the dual of a bimodule
 
-The dual of a right `D`-module inherits a right action by precomposition from
-a commuting left action. In the opposite direction, the right action on an
-`(D,E)`-bimodule `V` makes `Hom_D(V,X)` a left `E`-module. Both actions are explicit
-so they can be used locally even when the codomain has its own action.
+The dual of a right $`D`-module inherits a right action by precomposition from a commuting left
+action. In the opposite direction, the right action on an $`(D,E)`-bimodule $`V` makes
+$`\operatorname{Hom}_D(V,X)` a left $`E`-module. Both actions are explicit so they can be used
+locally even when the codomain has its own action.
 -/
 
 public section
@@ -30,7 +32,7 @@ variable (E D M : Type*) [Semiring E] [Semiring D] [AddCommMonoid M]
 
 local notation "F" => (M →ₗ[Dᵐᵒᵖ] D)
 
-/-- The right `E`-action on the `D`-valued right dual of an `(E,D)`-bimodule. -/
+/-- The right {lean}`E`-action on the {lean}`D`-valued right dual of an $`(E,D)`-bimodule. -/
 @[instance_reducible]
 def rightDualModule : Module Eᵐᵒᵖ F := by
   letI : SMulCommClass Dᵐᵒᵖ E M := SMulCommClass.symm ..
@@ -59,7 +61,7 @@ end RightDual
 variable (E D V X : Type*) [Semiring E] [Semiring D] [AddCommMonoid V]
   [Module D V] [Module Eᵐᵒᵖ V] [SMulCommClass D Eᵐᵒᵖ V] [AddCommMonoid X] [Module D X]
 
-/-- The left action on `D`-linear maps given by precomposition with the right action. -/
+/-- The left action on {lean}`D`-linear maps given by precomposition with the right action. -/
 @[instance_reducible]
 def homModule : Module E (V →ₗ[D] X) := by
   letI : Module Eᵐᵒᵖᵐᵒᵖ (V →ₗ[D] X) :=
@@ -76,7 +78,7 @@ theorem homModule_smul_apply (e : E) (g : V →ₗ[D] X) (v : V) :
 theorem homModule_smulCommClass (k : Type*) [DistribSMul k X] [SMulCommClass D k X] :
     SMulCommClass E k (V →ₗ[D] X) := ⟨fun _ _ _ ↦ rfl⟩
 
-/-- The action by precomposition on `D`-linear maps is compatible with ground scalars. -/
+/-- The action by precomposition on {lean}`D`-linear maps is compatible with ground scalars. -/
 theorem homModule_isScalarTower (k : Type*) [SMul k E] [SMul k V] [IsScalarTower k Eᵐᵒᵖ V]
     [DistribSMul k X] [SMulCommClass D k X] [LinearMap.CompatibleSMul V X k D] :
     IsScalarTower k E (V →ₗ[D] X) where

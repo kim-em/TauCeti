@@ -8,53 +8,59 @@ module
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.RingTheory.Idempotents
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochran's theorem: the algebraic form
 
-Let `A : ι → Module.End K V` be a finite family of endomorphisms of a finite-dimensional vector
-space with `∑ i, A i = 1`. Cochran's theorem says that, over a field of characteristic zero, the
-following are equivalent:
+Let $`A : \iota \to \operatorname{End}_K(V)` (in Lean, {name}`Module.End`) be a finite family of
+endomorphisms of a finite-dimensional vector space with $`\sum_i A(i) = 1`. Cochran's theorem says
+that, over a field of characteristic zero, the following are equivalent:
 
-* every `A i` is idempotent;
-* `A i * A j = 0` for all `i ≠ j`;
-* the ranks add up to the dimension: `∑ i, finrank K (range (A i)) = finrank K V`.
+* every $`A(i)` is idempotent;
+* $`A(i) \cdot A(j) = 0` for all $`i \ne j`;
+* the ranks add up to the dimension:
+  $`\sum_i \operatorname{finrank}(K, \operatorname{range}(A(i))) = \operatorname{finrank}(K, V)`.
 
-These are the decompositions `V = ⨁ i, range (A i)` of the space into the ranges of a complete
-family of orthogonal idempotents (Mathlib's `CompleteOrthogonalIdempotents`). In statistics the
-`A i` are the matrices of quadratic forms `⟪x, A i x⟫` summing to `‖x‖²`, and the theorem is the
-algebraic half of Cochran's theorem on the independence and chi-squared laws of such forms of a
-standard Gaussian vector.
+These are the decompositions $`V = \bigoplus_i \operatorname{range}(A(i))` of the space into the
+ranges of a complete family of orthogonal idempotents (Mathlib's
+{name}`CompleteOrthogonalIdempotents`). In statistics the $`A(i)` are the matrices of quadratic
+forms $`\langle x, A(i)(x) \rangle` summing to $`\|x\|^2`, and the theorem is the algebraic half of
+Cochran's theorem on the independence and chi-squared laws of such forms of a standard Gaussian
+vector.
 
 The three implications are proved separately, each under its own hypotheses.
 
 * Orthogonality gives idempotence in any ring: this is Mathlib's
-  `CompleteOrthogonalIdempotents.iff_ortho_complete`.
+  {name}`CompleteOrthogonalIdempotents.iff_ortho_complete`.
 * Additivity of the ranks gives orthogonality over any division ring
-  (`Module.End.completeOrthogonalIdempotents_of_sum_finrank_range_le`). The ranges span `V`, so
-  their dimensions adding up makes them an internal direct sum; then `A i (A j x)` is the `i`-th
-  component of `A j x ∈ range (A j)`, which vanishes for `i ≠ j`.
+  ({forward}`Module.End.completeOrthogonalIdempotents_of_sum_finrank_range_le`). The ranges span
+  $`V`, so their dimensions adding up makes them an internal direct sum; then $`A(i)(A(j)(x))` is
+  the $`i`-th component of $`A(j)(x) \in \operatorname{range}(A(j))`, which vanishes for $`i \ne j`.
 * Idempotence gives additivity of the ranks in characteristic zero
-  (`Module.End.sum_finrank_range_eq_finrank_of_isIdempotentElem`). An idempotent has trace equal
-  to its rank, so the ranks add up to the trace of the identity in `K`, and characteristic zero
-  lifts this equation to `ℕ`. Over a field of characteristic `p`, the sum of `p + 1` copies of the
-  identity of a line is the identity, and these copies are idempotent but neither orthogonal nor
-  of total rank `1`.
+  ({forward}`Module.End.sum_finrank_range_eq_finrank_of_isIdempotentElem`). An idempotent has trace
+  equal to its rank, so the ranks add up to the trace of the identity in $`K`, and characteristic
+  zero lifts this equation to $`\mathbb{N}`. Over a field of characteristic $`p`, the sum of
+  $`p + 1` copies of the identity of a line is the identity, and these copies are idempotent but
+  neither orthogonal nor of total rank $`1`.
 
-For symmetric endomorphisms of an inner product space satisfying these conditions, the ranges
-are moreover pairwise orthogonal (`LinearMap.IsSymmetric.pairwise_isOrtho_range`, in
-`TauCeti.Analysis.InnerProductSpace.Symmetric.Projection`) and each `A i` is the orthogonal
-projection onto its range (Mathlib's
-`LinearMap.isSymmetricProjection_iff_eq_coe_starProjection_range`).
+For symmetric endomorphisms of an inner product space satisfying these conditions, the ranges are
+moreover pairwise orthogonal
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Symmetric.Projection")}`LinearMap.IsSymmetric.pairwise_isOrtho_range`,
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.Symmetric.Projection`) and each $`A(i)` is
+the orthogonal projection onto its range (Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Basic")}`LinearMap.isSymmetricProjection_iff_eq_coe_starProjection_range`).
 
 ## Main results
 
-* `Module.End.completeOrthogonalIdempotents_of_sum_finrank_range_le`: endomorphisms summing to
-  the identity whose ranks add up to at most the dimension are complete orthogonal idempotents.
-* `Module.End.sum_finrank_range_eq_finrank_of_isIdempotentElem`: in characteristic zero,
+* {forward}`Module.End.completeOrthogonalIdempotents_of_sum_finrank_range_le`: endomorphisms summing
+  to the identity whose ranks add up to at most the dimension are complete orthogonal idempotents.
+* {forward}`Module.End.sum_finrank_range_eq_finrank_of_isIdempotentElem`: in characteristic zero,
   idempotent endomorphisms summing to the identity have ranks adding up to the dimension.
-* `Module.End.tfae_isIdempotentElem_of_sum_eq_one`: Cochran's theorem, the equivalence of the
-  three conditions.
+* {forward}`Module.End.tfae_isIdempotentElem_of_sum_eq_one`: Cochran's theorem, the equivalence of
+  the three conditions.
 
 ## References
 
@@ -121,7 +127,7 @@ theorem sum_finrank_range_eq_finrank_of_isIdempotentElem (hsum : ∑ i, A i = 1)
     exact Finset.sum_congr rfl fun i _ ↦ ((hidem i).isProj_range).trace.symm
   rwa [hsum, trace_one, Nat.cast_inj] at htrace
 
-/-- **Cochran's theorem, algebraic form.** For a finite family of endomorphisms of a
+/-- *Cochran's theorem, algebraic form.* For a finite family of endomorphisms of a
 finite-dimensional vector space over a field of characteristic zero that sum to the identity,
 the following are equivalent: every member is idempotent; the product of any two distinct
 members is zero; the ranks of the members add up to the dimension. -/

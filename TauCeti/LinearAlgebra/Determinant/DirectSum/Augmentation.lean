@@ -7,51 +7,59 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.Augmentation
 public import TauCeti.LinearAlgebra.Determinant.DirectSum.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of surjective and of augmented maps
 
-For linear maps `f : M → N` and `f' : M' → N'` with finite-dimensional kernels and cokernels, the
-direct sum isomorphism `LinearMap.detLineProdMapEquiv : det (f ⊕ f') ≃ det f ⊗ det f'` splits the
-determinant line of `f.prodMap f'`. This file reads that splitting through two other
-identifications of determinant lines.
+For linear maps $`f : M \to N` and $`f' : M' \to N'` with finite-dimensional kernels and cokernels,
+the direct sum isomorphism {name}`LinearMap.detLineProdMapEquiv` :
+$`\det(f \oplus f') \simeq \det f \otimes \det f'` splits the determinant line of
+$`\operatorname{prodMap}(f, f')`. This file reads that splitting through two other identifications
+of determinant lines.
 
-* **Surjective maps.** For onto maps the determinant line is that of the kernel
-  (`LinearMap.detLineEquivOfSurjective`), and the kernel of `f.prodMap f'` is `ker f × ker f'`
-  (`LinearMap.kerProdMapEquiv`). Read through these, the direct sum isomorphism is the product
-  isomorphism `det (ker f) ⊗ det (ker f') ≃ det (ker f × ker f')` (`TauCeti.detLineProdEquiv`),
-  with no sign: the Koszul sign of `LinearMap.detLineProdMapEquiv` involves the dimension of the
-  cokernel of `f`, which is zero
-  (`LinearMap.detLineProdMapEquiv_symm_detLineEquivOfSurjective_symm_tmul`).
-* **Augmented maps.** Let `f` and `f'` be augmented by finitely many conditions `g : M → V` and
-  `g' : M' → V'`, with `f.prod g` and `f'.prod g'` bijective, so that `det f ≃ det V` and
-  `det f' ≃ det V'` (`LinearMap.detLineEquivOfBijectiveProd`). Then the direct sum `f.prodMap f'`,
-  augmented by `g.prodMap g'`, is bijective as well (`LinearMap.bijective_prod_prodMap_iff`), and
-  its identification `det (f.prodMap f') ≃ det (V × V')` is the product of the two: the direct sum
-  of `x ∈ det f` and `x' ∈ det f'` goes to the image of the tensor product of their images under
-  `TauCeti.detLineProdEquiv`, with no sign
-  (`LinearMap.detLineEquivOfBijectiveProd_prodMap_detLineProdMapEquiv_symm_tmul`).
+* *Surjective maps.* For onto maps the determinant line is that of the kernel
+  ({name}`LinearMap.detLineEquivOfSurjective`), and the kernel of $`\operatorname{prodMap}(f, f')`
+  is $`\ker f \times \ker f'` ({name}`LinearMap.kerProdMapEquiv`). Read through these, the direct
+  sum isomorphism is the product isomorphism
+  $`\det(\ker f) \otimes \det(\ker f') \simeq \det(\ker f \times \ker f')`
+  ({name}`TauCeti.detLineProdEquiv`), with no sign: the Koszul sign of
+  {name}`LinearMap.detLineProdMapEquiv` involves the dimension of the cokernel of $`f`, which is
+  zero ({forward}`LinearMap.detLineProdMapEquiv_symm_detLineEquivOfSurjective_symm_tmul`).
+* *Augmented maps.* Let $`f` and $`f'` be augmented by finitely many conditions $`g : M \to V` and
+  $`g' : M' \to V'`, with $`\operatorname{prod}(f, g)` and $`\operatorname{prod}(f', g')` bijective,
+  so that $`\det f \simeq \det V` and $`\det f' \simeq \det V'`
+  ({name}`LinearMap.detLineEquivOfBijectiveProd`). Then the direct sum {name}`LinearMap.prodMap` of
+  $`f` and $`f'`, augmented by {name}`LinearMap.prodMap` of $`g` and $`g'`, is bijective as well
+  ({name}`LinearMap.bijective_prod_prodMap_iff`), and its identification
+  $`\det(\operatorname{prodMap}(f, f')) \simeq \det(V \times V')` is the product of the two: the
+  direct sum of $`x \in \det f` and $`x' \in \det f'` goes to the image of the tensor product of
+  their images under {name}`TauCeti.detLineProdEquiv`, with no sign
+  ({forward}`LinearMap.detLineEquivOfBijectiveProd_prodMap_detLineProdMapEquiv_symm_tmul`).
 
 The second statement is the binary form of
-`LinearMap.detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod`, stated for the
-direct sum isomorphism `LinearMap.detLineProdMapEquiv` through which canonical orientations of
-direct sums of Fredholm operators are compared
-(`TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`). For a
-configuration of two disjoint pseudoholomorphic curves through points, `f` and `f'` are the normal
-operators of the components and `g`, `g'` the evaluations at the points each component carries.
+{name (scope := "TauCeti.LinearAlgebra.Determinant.Pi.Augmentation")}`LinearMap.detLineEquivOfBijectiveProd_detLinePiMapOrderedEquiv_symm_tprod`,
+stated for the direct sum isomorphism {name}`LinearMap.detLineProdMapEquiv` through which canonical
+orientations of direct sums of Fredholm operators are compared
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.AlmostComplex")}`TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`).
+For a configuration of two disjoint pseudoholomorphic curves through points, $`f` and $`f'` are the
+normal operators of the components and $`g`, $`g'` the evaluations at the points each component
+carries.
 
 ## Main results
 
-* `LinearMap.detLineProdMapEquiv_symm_detLineEquivOfSurjective_symm_tmul`: for onto maps, the
-  direct sum isomorphism is the product isomorphism of the determinant lines of the kernels.
-* `LinearMap.detLineEquivOfBijectiveProd_prodMap_detLineProdMapEquiv_symm_tmul`: the
+* {forward}`LinearMap.detLineProdMapEquiv_symm_detLineEquivOfSurjective_symm_tmul`: for onto maps,
+  the direct sum isomorphism is the product isomorphism of the determinant lines of the kernels.
+* {forward}`LinearMap.detLineEquivOfBijectiveProd_prodMap_detLineProdMapEquiv_symm_tmul`: the
   identification of a direct sum of bijective augmented maps splits as the product of the
   identifications of the summands.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
 -/
 
 public section
@@ -71,12 +79,13 @@ section Surjective
 variable [FiniteDimensional K (ker f)] [FiniteDimensional K (ker f')]
   [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (N' ⧸ range f')]
 
-/-- **Direct sums of onto maps.** For onto maps `f` and `f'`, whose determinant lines are those of
-their kernels (`LinearMap.detLineEquivOfSurjective`), the direct sum isomorphism
-`LinearMap.detLineProdMapEquiv` sends the element of `det (f.prodMap f')` corresponding to the
-image of `a ⊗ a'` in `det (ker f × ker f')` (`TauCeti.detLineProdEquiv`), read in
-`det (ker (f.prodMap f'))` through `LinearMap.kerProdMapEquiv`, to the tensor product of the
-elements of `det f` and `det f'` corresponding to `a` and `a'`. -/
+/-- *Direct sums of onto maps.* For onto maps {lean}`f` and {lean}`f'`, whose determinant lines are
+those of their kernels ({name}`LinearMap.detLineEquivOfSurjective`), the direct sum isomorphism
+{name}`LinearMap.detLineProdMapEquiv` sends the element of $`\det(\operatorname{prodMap}(f, f'))`
+corresponding to the image of $`a \otimes a'` in $`\det(\ker f \times \ker f')`
+({name}`TauCeti.detLineProdEquiv`), read in $`\det(\ker(\operatorname{prodMap}(f, f')))` through
+{name}`LinearMap.kerProdMapEquiv`, to the tensor product of the elements of $`\det f` and $`\det f'`
+corresponding to {lean}`a` and {lean}`a'`. -/
 theorem detLineProdMapEquiv_symm_detLineEquivOfSurjective_symm_tmul (hf : Function.Surjective f)
     (hf' : Function.Surjective f') (a : TauCeti.detLine K (ker f))
     (a' : TauCeti.detLine K (ker f')) :
@@ -129,13 +138,14 @@ variable {V V' : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V] [A
   [FiniteDimensional K (ker f)] [FiniteDimensional K (ker f')]
   [FiniteDimensional K (N ⧸ range f)] [FiniteDimensional K (N' ⧸ range f')]
 
-/-- **The identification of a direct sum of augmented maps splits.** If the augmented maps
-`f.prod g` and `f'.prod g'` are bijective, so is the direct sum `f.prodMap f'` augmented by
-`g.prodMap g'` (`LinearMap.bijective_prod_prodMap_iff`), and its identification
-`det (f.prodMap f') ≃ det (V × V')` (`LinearMap.detLineEquivOfBijectiveProd`) sends the direct sum
-of `x ∈ det f` and `x' ∈ det f'` (`LinearMap.detLineProdMapEquiv`) to the image under
-`TauCeti.detLineProdEquiv` of the tensor product of the images of `x` in `det V` and of `x'` in
-`det V'`. -/
+/-- *The identification of a direct sum of augmented maps splits.* If the augmented maps
+{lean}`f.prod g` and {lean}`f'.prod g'` are bijective, so is the direct sum {lean}`f.prodMap f'`
+augmented by {lean}`g.prodMap g'` ({name}`LinearMap.bijective_prod_prodMap_iff`), and its
+identification $`\det(\operatorname{prodMap}(f, f')) \simeq \det(V \times V')`
+({name}`LinearMap.detLineEquivOfBijectiveProd`) sends the direct sum of $`x \in \det f` and
+$`x' \in \det f'` ({name}`LinearMap.detLineProdMapEquiv`) to the image under
+{name}`TauCeti.detLineProdEquiv` of the tensor product of the images of {lean}`x` in $`\det V` and
+of {lean}`x'` in $`\det V'`. -/
 theorem detLineEquivOfBijectiveProd_prodMap_detLineProdMapEquiv_symm_tmul
     (h : Function.Bijective (f.prod g)) (h' : Function.Bijective (f'.prod g')) (x : f.detLine)
     (x' : f'.detLine) :

@@ -10,20 +10,24 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Algebra.Module.Equiv.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending endomorphisms along a split surjection
 
-For linear maps `π : F →ₗ[R] M` and `σ : M →ₗ[R] F` with `π ∘ₗ σ = id`,
-`LinearMap.splitEnd π σ h` extends an endomorphism of `M` to `F` by the identity on `ker π`.
-This is a monoid homomorphism, and an extended endomorphism is invertible exactly when the
-original one is. The construction requires no freeness, finiteness or projectivity assumptions.
+For linear maps $`\pi`, $`R`-linear from $`F` to $`M`, and $`\sigma`, $`R`-linear from $`M` to $`F`,
+with $`\pi \circ \sigma = \operatorname{id}`, {forward}`LinearMap.splitEnd` applied to π, σ and h
+extends an endomorphism of $`M` to $`F` by the identity on $`\ker \pi`. This is a monoid
+homomorphism, and an extended endomorphism is invertible exactly when the original one is. The
+construction requires no freeness, finiteness or projectivity assumptions.
 
 The evaluation and intertwining lemmas describe the extension without unfolding it. The affine
-formula `LinearMap.splitEnd_one_sub` is useful for characteristic polynomials, while the
+formula {forward}`LinearMap.splitEnd_one_sub` is useful for characteristic polynomials, while the
 construction and its unit criterion also underlie determinants on finite projective modules.
-`LinearMap.kerSplitEndEquiv` identifies the kernel of an extension with the original kernel;
-in particular, extending by the identity does not add generalized spectral vectors at zero.
+{forward}`LinearMap.kerSplitEndEquiv` identifies the kernel of an extension with the original
+kernel; in particular, extending by the identity does not add generalized spectral vectors at zero.
 -/
 
 public section
@@ -36,7 +40,7 @@ section AddCommMonoid
 
 variable [AddCommMonoid M] [Module R M]
 
-/-- Extend an endomorphism of a retract `M` of `F` by the identity on `ker π`. -/
+/-- Extend an endomorphism of a retract {lean}`M` of {lean}`F` by the identity on {lean}`ker π`. -/
 def splitEnd (π : F →ₗ[R] M) (σ : M →ₗ[R] F) (h : π ∘ₗ σ = id) :
     Module.End R M →* Module.End R F where
   toFun f := σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π)
@@ -49,7 +53,7 @@ def splitEnd (π : F →ₗ[R] M) (σ : M →ₗ[R] F) (h : π ∘ₗ σ = id) :
       map_add, map_sub, h']
     abel
 
-/-- The extension acts by `f` on `σ(M)` and by the identity on `ker π`. -/
+/-- The extension acts by {lean}`f` on $`\sigma(M)` and by the identity on {lean}`ker π`. -/
 theorem splitEnd_apply (π : F →ₗ[R] M) (σ : M →ₗ[R] F) (h : π ∘ₗ σ = id)
     (f : Module.End R M) :
     splitEnd π σ h f = σ ∘ₗ f ∘ₗ π + (1 - σ ∘ₗ π) :=
@@ -115,7 +119,7 @@ theorem splitEnd_eq_one_add (f : Module.End R M) :
   simp only [splitEnd_apply, sub_comp, comp_sub, Module.End.one_eq_id, id_comp]
   abel
 
-/-- Extending `1 - f` gives `1 - σ ∘ₗ f ∘ₗ π`. -/
+/-- Extending $`1 - f` gives {lean}`1 - σ ∘ₗ f ∘ₗ π`. -/
 @[simp]
 theorem splitEnd_one_sub (f : Module.End R M) :
     splitEnd π σ h (1 - f) = 1 - σ ∘ₗ f ∘ₗ π := by

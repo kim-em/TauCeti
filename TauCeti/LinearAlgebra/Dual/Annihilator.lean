@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back annihilators
@@ -14,38 +17,40 @@ Over a field, pulling back functionals that annihilate a subspace gives exactly 
 annihilator of its inverse image. This is the extension-of-functionals statement needed
 when a Hom cocycle space is computed using an embedding into an injective module.
 
-Equivalently, every functional on `V` vanishing on the inverse image of `S` is the
-pullback of a functional on the quotient `W ⧸ S`. Conversely, over any commutative ring, a
-functional factoring through a quotient `V ⧸ U` annihilates `U`
-(`Submodule.comp_mkQ_mem_dualAnnihilator`). A functional annihilates a submodule exactly when it
-vanishes on a basis of it (`Submodule.mem_dualAnnihilator_iff_forall_basis`).
+Equivalently, every functional on $`V` vanishing on the inverse image of $`S` is the pullback of a
+functional on the quotient $`W / S`. Conversely, over any commutative ring, a functional factoring
+through a quotient $`V / U` annihilates $`U` ({forward}`Submodule.comp_mkQ_mem_dualAnnihilator`). A
+functional annihilates a submodule exactly when it vanishes on a basis of it
+({forward}`Submodule.mem_dualAnnihilator_iff_forall_basis`).
 
-For complementary submodules `p` and `q`, over any commutative ring, restriction to `p`
-identifies the annihilator of `q` with the dual of `p`
-(`Submodule.dualAnnihilatorEquivOfIsCompl`); the inverse extends a functional by zero on `q`.
-A functional `φ` is `φ ∘ π_p + φ ∘ π_q` for the projections `π_p` and `π_q`
-(`Submodule.comp_projection_add_comp_projection`), and `φ ∘ π_p` annihilates `q`
-(`Submodule.comp_projection_mem_dualAnnihilator`), so the annihilators of `p` and `q` are
-complementary in the dual
-(`Submodule.isCompl_dualAnnihilator`), as Mathlib's `Subspace.isCompl_dualAnnihilator` says for
-vector spaces.
+For complementary submodules $`p` and $`q`, over any commutative ring, restriction to $`p`
+identifies the annihilator of $`q` with the dual of $`p`
+({forward}`Submodule.dualAnnihilatorEquivOfIsCompl`); the inverse extends a functional by zero on
+$`q`. A functional $`\varphi` is $`\varphi \circ \pi_p + \varphi \circ \pi_q` for the projections
+$`\pi_p` and $`\pi_q` ({forward}`Submodule.comp_projection_add_comp_projection`), and
+$`\varphi \circ \pi_p` annihilates $`q` ({forward}`Submodule.comp_projection_mem_dualAnnihilator`),
+so the annihilators of $`p` and $`q` are complementary in the dual
+({forward}`Submodule.isCompl_dualAnnihilator`), as Mathlib's
+{name}`Subspace.isCompl_dualAnnihilator` says for vector spaces.
 
-The dual map `f^* : N^* → M^*` of a linear map `f : M → N` exchanges kernel and cokernel up to
-duality. Over any commutative ring, `ker f^*` is the space of functionals vanishing on `range f`,
-which is `(coker f)^*` (`LinearMap.kerDualMapEquiv`). Over a field, `coker f^* = M^* ⧸ range f^*`
-is `(ker f)^*` by restriction (`LinearMap.cokerDualMapEquiv`). So `ker f^*` is finite-dimensional
-when `coker f` is, and `coker f^*` when `ker f` is.
+The dual map $`f^* : N^* \to M^*` of a linear map $`f : M \to N` exchanges kernel and cokernel up to
+duality. Over any commutative ring, $`\ker f^*` is the space of functionals vanishing on
+$`\operatorname{range}(f)`, which is $`(\operatorname{coker} f)^*`
+({forward}`LinearMap.kerDualMapEquiv`). Over a field,
+$`\operatorname{coker} f^* = M^* / \operatorname{range}(f^*)` is $`(\ker f)^*` by restriction
+({forward}`LinearMap.cokerDualMapEquiv`). So $`\ker f^*` is finite-dimensional when
+$`\operatorname{coker}(f)` is, and $`\operatorname{coker} f^*` when $`\ker f` is.
 
-The linear algebra of Lagrange multipliers follows over a field: if `DF` does not map `ker D` onto
-its codomain, then some nonzero functional `f` makes `f ∘ DF` a pullback `g ∘ D`
-(`LinearMap.exists_ne_zero_comp_eq_comp_of_map_ker_ne_top`).
+The linear algebra of Lagrange multipliers follows over a field: if $`DF` does not map $`\ker D`
+onto its codomain, then some nonzero functional $`f` makes $`f \circ DF` a pullback $`g \circ D`
+({forward}`LinearMap.exists_ne_zero_comp_eq_comp_of_map_ker_ne_top`).
 -/
 
 public section
 
 namespace Submodule
 
-/-- A functional factoring through the quotient `V ⧸ U` annihilates `U`. -/
+/-- A functional factoring through the quotient $`V / U` annihilates {lean}`U`. -/
 theorem comp_mkQ_mem_dualAnnihilator {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     (U : Submodule R V) (ψ : Module.Dual R (V ⧸ U)) : ψ ∘ₗ U.mkQ ∈ U.dualAnnihilator := by
   rw [← U.range_dualMap_mkQ_eq, ← LinearMap.dualMap_apply']
@@ -63,15 +68,15 @@ section IsCompl
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] (p q : Submodule R V)
 
-/-- For complementary submodules `p` and `q`, restriction to `p` identifies the functionals
-annihilating `q` with the functionals on `p`. The inverse extends a functional on `p` by zero
-on `q`. -/
+/-- For complementary submodules {lean}`p` and {lean}`q`, restriction to {lean}`p` identifies the
+functionals annihilating {lean}`q` with the functionals on {lean}`p`. The inverse extends a
+functional on {lean}`p` by zero on {lean}`q`. -/
 noncomputable def dualAnnihilatorEquivOfIsCompl (h : IsCompl p q) :
     q.dualAnnihilator ≃ₗ[R] Module.Dual R p :=
   q.dualQuotEquivDualAnnihilator.symm ≪≫ₗ (q.quotientEquivOfIsCompl p h.symm).symm.dualMap
 
-/-- The identification of `q.dualAnnihilator` with `Module.Dual R p` restricts a functional
-to `p`. -/
+/-- The identification of {lean}`q.dualAnnihilator` with {lean}`Module.Dual R p` restricts a
+functional to {lean}`p`. -/
 @[simp]
 theorem dualAnnihilatorEquivOfIsCompl_apply (h : IsCompl p q) (φ : q.dualAnnihilator) (x : p) :
     dualAnnihilatorEquivOfIsCompl p q h φ x = (φ : Module.Dual R V) x := by
@@ -84,8 +89,8 @@ theorem dualAnnihilatorEquivOfIsCompl_apply (h : IsCompl p q) (φ : q.dualAnnihi
   -- no evaluation lemma, so the remaining coercion step holds by that field.
   rfl
 
-/-- The inverse of `Submodule.dualAnnihilatorEquivOfIsCompl` extends a functional on `p` by
-zero on `q`. -/
+/-- The inverse of {name}`Submodule.dualAnnihilatorEquivOfIsCompl` extends a functional on {lean}`p`
+by zero on {lean}`q`. -/
 @[simp]
 theorem coe_dualAnnihilatorEquivOfIsCompl_symm_apply (h : IsCompl p q) (ψ : Module.Dual R p) :
     ((dualAnnihilatorEquivOfIsCompl p q h).symm ψ : Module.Dual R V) = LinearMap.ofIsCompl h ψ 0 :=
@@ -96,20 +101,21 @@ theorem coe_dualAnnihilatorEquivOfIsCompl_symm_apply (h : IsCompl p q) (ψ : Mod
           x.property).symm).symm
 
 /-- A linear map is the sum of its composites with the projections onto complementary
-submodules `p` and `q`. -/
+submodules {lean}`p` and {lean}`q`. -/
 theorem comp_projection_add_comp_projection {W : Type*} [AddCommGroup W] [Module R W]
     (h : IsCompl p q) (f : V →ₗ[R] W) :
     f ∘ₗ p.projection q h + f ∘ₗ q.projection p h.symm = f := by
   rw [← LinearMap.comp_add, projection_add_projection_eq_id, LinearMap.comp_id]
 
-/-- A functional composed with the projection onto `p` along `q` annihilates `q`. -/
+/-- A functional composed with the projection onto {lean}`p` along {lean}`q` annihilates {lean}`q`.
+-/
 theorem comp_projection_mem_dualAnnihilator (h : IsCompl p q) (φ : Module.Dual R V) :
     φ ∘ₗ p.projection q h ∈ q.dualAnnihilator :=
   (mem_dualAnnihilator _).2 fun x hx ↦ by simp [projection_apply_of_mem_right h hx]
 
-/-- Over any commutative ring, the dual annihilators `p^⊥` and `q^⊥` of complementary submodules
-`p` and `q` are complementary in the dual. Mathlib's `Subspace.isCompl_dualAnnihilator` is the case
-of vector spaces. -/
+/-- Over any commutative ring, the dual annihilators $`p^\perp` and $`q^\perp` of complementary
+submodules {lean}`p` and {lean}`q` are complementary in the dual. Mathlib's
+{name}`Subspace.isCompl_dualAnnihilator` is the case of vector spaces. -/
 theorem isCompl_dualAnnihilator (h : IsCompl p q) :
     IsCompl p.dualAnnihilator q.dualAnnihilator := by
   refine ⟨disjoint_iff.2 ?_, codisjoint_iff.2 (eq_top_iff.2 fun φ _ ↦ ?_)⟩
@@ -123,7 +129,7 @@ end IsCompl
 variable {k V W : Type*} [Field k] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W]
 
-/-- Pullback of functionals annihilating `S` gives all functionals annihilating its
+/-- Pullback of functionals annihilating {lean}`S` gives all functionals annihilating its
 inverse image. Neither the map nor either vector space needs to be finite-dimensional. -/
 @[simp]
 theorem dualAnnihilator_map_dualMap_eq (S : Submodule k W) (f : V →ₗ[k] W) :
@@ -142,8 +148,8 @@ section CommRing
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] (f : M →ₗ[R] N)
 
-/-- The kernel of the dual map `f^*` is the dual of the cokernel of `f`: a functional on `N`
-vanishing on `range f` is a functional on `N ⧸ range f`. -/
+/-- The kernel of the dual map $`f^*` is the dual of the cokernel of {lean}`f`: a functional on
+{lean}`N` vanishing on {lean}`range f` is a functional on {lean}`N ⧸ range f`. -/
 noncomputable def kerDualMapEquiv : ker f.dualMap ≃ₗ[R] Dual R (N ⧸ range f) :=
   (LinearEquiv.ofEq _ _ f.ker_dualMap_eq_dualAnnihilator_range).trans
     (range f).dualQuotEquivDualAnnihilator.symm
@@ -165,8 +171,8 @@ section Field
 variable {K M N : Type*} [Field K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] (f : M →ₗ[K] N)
 
-/-- The cokernel of the dual map `f^*` is the dual of the kernel of `f`: the class of a functional
-on `M` modulo `range f^*` is its restriction to `ker f`. -/
+/-- The cokernel of the dual map $`f^*` is the dual of the kernel of {lean}`f`: the class of a
+functional on {lean}`M` modulo $`\operatorname{range}(f^*)` is its restriction to {lean}`ker f`. -/
 noncomputable def cokerDualMapEquiv : (Dual K M ⧸ range f.dualMap) ≃ₗ[K] Dual K (ker f) :=
   (Submodule.quotEquivOfEq _ _ f.range_dualMap_eq_dualAnnihilator_ker).trans
     (Subspace.quotAnnihilatorEquiv (ker f))
@@ -176,26 +182,28 @@ theorem cokerDualMapEquiv_mk_apply (θ : Dual K M) (u : ker f) :
     f.cokerDualMapEquiv (Submodule.Quotient.mk θ) u = θ u := by
   simp [cokerDualMapEquiv]
 
-/-- The kernel of `f^*` is finite-dimensional when the cokernel of `f` is: it is the dual of the
-cokernel (`LinearMap.kerDualMapEquiv`). -/
+/-- The kernel of $`f^*` is finite-dimensional when the cokernel of {lean}`f` is: it is the dual of
+the cokernel ({name}`LinearMap.kerDualMapEquiv`). -/
 instance finiteDimensional_ker_dualMap [FiniteDimensional K (N ⧸ range f)] :
     FiniteDimensional K (ker f.dualMap) :=
   Module.Finite.equiv f.kerDualMapEquiv.symm
 
-/-- The cokernel of `f^*` is finite-dimensional when the kernel of `f` is: it is the dual of the
-kernel (`LinearMap.cokerDualMapEquiv`). -/
+/-- The cokernel of $`f^*` is finite-dimensional when the kernel of {lean}`f` is: it is the dual of
+the kernel ({name}`LinearMap.cokerDualMapEquiv`). -/
 instance finiteDimensional_quotient_range_dualMap [FiniteDimensional K (ker f)] :
     FiniteDimensional K (Dual K M ⧸ range f.dualMap) :=
   Module.Finite.equiv f.cokerDualMapEquiv.symm
 
-/-- The `finrank` of the kernel of `f^*` equals the `finrank` of the cokernel of `f`. When the
-cokernel is finite-dimensional this says the two spaces have the same dimension. -/
+/-- The {name}`finrank` of the kernel of $`f^*` equals the {name}`finrank` of the cokernel of
+{lean}`f`. When the cokernel is finite-dimensional this says the two spaces have the same dimension.
+-/
 theorem finrank_ker_dualMap_eq_finrank_quotient_range :
     finrank K (ker f.dualMap) = finrank K (N ⧸ range f) :=
   f.kerDualMapEquiv.finrank_eq.trans Subspace.dual_finrank_eq
 
-/-- The `finrank` of the cokernel of `f^*` equals the `finrank` of the kernel of `f`. When the
-kernel is finite-dimensional this says the two spaces have the same dimension. -/
+/-- The {name}`finrank` of the cokernel of $`f^*` equals the {name}`finrank` of the kernel of
+{lean}`f`. When the kernel is finite-dimensional this says the two spaces have the same dimension.
+-/
 @[simp]
 theorem finrank_quotient_range_dualMap :
     finrank K (Dual K M ⧸ range f.dualMap) = finrank K (ker f) :=
@@ -208,8 +216,9 @@ section Lagrange
 variable {k V W U : Type*} [Field k] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W] [AddCommGroup U] [Module k U]
 
-/-- **Lagrange multipliers**, linear-algebra form. If `DF` does not map the kernel of `D` onto its
-codomain, then some nonzero functional `f` and some functional `g` satisfy `f ∘ DF = g ∘ D`. -/
+/-- *Lagrange multipliers*, linear-algebra form. If {lean}`DF` does not map the kernel of {lean}`D`
+onto its codomain, then some nonzero functional $`f` and some functional $`g` satisfy
+$`f \circ DF = g \circ D`. -/
 theorem exists_ne_zero_comp_eq_comp_of_map_ker_ne_top {D : V →ₗ[k] W} {DF : V →ₗ[k] U}
     (h : (ker D).map DF ≠ ⊤) :
     ∃ f : Module.Dual k U, f ≠ 0 ∧ ∃ g : Module.Dual k W, f ∘ₗ DF = g ∘ₗ D := by

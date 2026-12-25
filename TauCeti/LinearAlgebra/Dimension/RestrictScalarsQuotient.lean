@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 
+set_option doc.verso true
+
 /-!
 # Quotient dimensions after restriction of scalars
 

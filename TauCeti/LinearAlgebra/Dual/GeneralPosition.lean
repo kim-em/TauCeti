@@ -11,28 +11,34 @@ public import TauCeti.LinearAlgebra.LinearIndependent.GeneralPosition
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.LinearIndependent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear forms in general position
 
-A family of linear forms `l : κ → Module.Dual F (ι → F)` on the coordinate space `F^ι` is in
-**general position**, `Module.Dual.IsGeneralPosition l`, if every subfamily of at most `card ι`
-members is linearly independent. Families with more than `card ι` members are the case of
-interest: Vojta's form of the Subspace Theorem, with an arbitrary number of forms at each place,
-assumes it. The condition "at most" rather than "exactly" `card ι` makes small families need no
-separate hypothesis: a family with at most `card ι` members is in general position exactly when it
-is linearly independent (`Module.Dual.isGeneralPosition_iff_linearIndependent`). A family with at
-least `card ι` members is in general position exactly when the coefficient vectors of its forms are
-in general position in the sense of `TauCeti.InGeneralPosition`
-(`Module.Dual.isGeneralPosition_iff_inGeneralPosition`). General position of the members indexed
-by a finset `B` is general position of the restricted family `fun k : B ↦ l k`, read off on the
-finsets contained in `B` by `Module.Dual.isGeneralPosition_subtype_iff`.
+A family of linear forms $`l`, a family indexed by $`\kappa` of elements of {name}`Module.Dual` $`F`
+$`(\iota \to F)` on the coordinate space $`F^{\iota}` is in *general position*,
+{forward}`Module.Dual.IsGeneralPosition` of $`l`, if every subfamily of at most
+$`\operatorname{card} \iota` members is linearly independent. Families with more than
+$`\operatorname{card} \iota` members are the case of interest: Vojta's form of the Subspace Theorem,
+with an arbitrary number of forms at each place, assumes it. The condition "at most" rather than
+"exactly" $`\operatorname{card} \iota` makes small families need no separate hypothesis: a family
+with at most $`\operatorname{card} \iota` members is in general position exactly when it is linearly
+independent ({forward}`Module.Dual.isGeneralPosition_iff_linearIndependent`). A family with at least
+$`\operatorname{card} \iota` members is in general position exactly when the coefficient vectors of
+its forms are in general position in the sense of {name}`TauCeti.InGeneralPosition`
+({forward}`Module.Dual.isGeneralPosition_iff_inGeneralPosition`). General position of the members
+indexed by a finset $`B` is general position of the restricted family $`k \mapsto l(k)` for
+$`k \in B`, read off on the finsets contained in $`B` by
+{forward}`Module.Dual.isGeneralPosition_subtype_iff`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Definition 7.2.8 and
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Definition 7.2.8 and
   Theorem 7.2.9.
-* P. Vojta, *Diophantine approximations and value distribution theory*, Lecture Notes in Math.
+* P. Vojta, _Diophantine approximations and value distribution theory_, Lecture Notes in Math.
   1239 (1987).
 -/
 
@@ -44,8 +50,8 @@ namespace Module.Dual
 
 variable {F ι κ : Type*} [Field F] [Fintype ι]
 
-/-- A family of linear forms on `F^ι` is in **general position** if every subfamily with at most
-`card ι` members is linearly independent. -/
+/-- A family of linear forms on $`F^{\iota}` is in *general position* if every subfamily with at
+most $`\operatorname{card} \iota` members is linearly independent. -/
 def IsGeneralPosition (l : κ → Dual F (ι → F)) : Prop :=
   ∀ s : Finset κ, #s ≤ Fintype.card ι → LinearIndepOn F l (s : Set κ)
 
@@ -53,22 +59,23 @@ theorem isGeneralPosition_iff {l : κ → Dual F (ι → F)} :
     IsGeneralPosition l ↔ ∀ s : Finset κ, #s ≤ Fintype.card ι → LinearIndepOn F l (s : Set κ) :=
   Iff.rfl
 
-/-- In a family in general position, every subfamily with at most `card ι` members is linearly
-independent. -/
+/-- In a family in general position, every subfamily with at most $`\operatorname{card} \iota`
+members is linearly independent. -/
 theorem IsGeneralPosition.linearIndepOn {l : κ → Dual F (ι → F)} (hl : IsGeneralPosition l)
     {s : Finset κ} (hs : #s ≤ Fintype.card ι) : LinearIndepOn F l (s : Set κ) :=
   hl s hs
 
-/-- A family of at most `card ι` forms is in general position exactly when it is linearly
-independent. -/
+/-- A family of at most $`\operatorname{card} \iota` forms is in general position exactly when it is
+linearly independent. -/
 theorem isGeneralPosition_iff_linearIndependent [Fintype κ] {l : κ → Dual F (ι → F)}
     (h : Fintype.card κ ≤ Fintype.card ι) : IsGeneralPosition l ↔ LinearIndependent F l := by
   refine ⟨fun hl ↦ ?_, fun hl s _ ↦ hl.linearIndepOn _⟩
   have := hl.linearIndepOn (s := univ) (by rwa [card_univ])
   rwa [coe_univ, linearIndepOn_univ_iff] at this
 
-/-- General position of the members of `l` indexed by a finset `B`: every finset of at most
-`card ι` indices contained in `B` indexes linearly independent forms. -/
+/-- General position of the members of {lean}`l` indexed by a finset {lean}`B`: every finset of at
+most $`\operatorname{card} \iota` indices contained in {lean}`B` indexes linearly independent forms.
+-/
 theorem isGeneralPosition_subtype_iff {l : κ → Dual F (ι → F)} {B : Finset κ} :
     IsGeneralPosition (fun k : B ↦ l k) ↔
       ∀ s : Finset κ, s ⊆ B → #s ≤ Fintype.card ι → LinearIndepOn F l (s : Set κ) := by
@@ -94,9 +101,9 @@ theorem isGeneralPosition_subtype_iff {l : κ → Dual F (ι → F)} {B : Finset
     rw [coe_map] at h
     exact h.comp_of_image Subtype.val_injective.injOn
 
-/-- A family with at least `card ι = n` members is in general position exactly when the coefficient
-vectors `j ↦ l k (Pi.single (e.symm j) 1)` of its forms, read in coordinates `e : ι ≃ Fin n`, are
-in general position in `F^n`. -/
+/-- A family with at least $`\operatorname{card} \iota = n` members is in general position exactly
+when the coefficient vectors {lean}`fun k j ↦ l k (Pi.single (e.symm j) 1)` of its forms, read in
+coordinates {lean}`e : ι ≃ Fin n`, are in general position in $`F^n`. -/
 theorem isGeneralPosition_iff_inGeneralPosition [DecidableEq ι] [Fintype κ] {n : ℕ} (e : ι ≃ Fin n)
     {l : κ → Dual F (ι → F)} (h : n ≤ Fintype.card κ) :
     IsGeneralPosition l ↔ TauCeti.InGeneralPosition fun k j ↦ l k (Pi.single (e.symm j) 1) := by
@@ -138,9 +145,10 @@ open _root_.Module.Dual
 
 variable {F ι : Type*} [Field F] [Fintype ι]
 
-/-- The coordinate forms and their sum are in general position. The sum is indexed by
-`none` and the coordinate forms by `some i`. Every subfamily of at most `card ι` forms is
-linearly independent. This is the dual formulation of `TauCeti.inGeneralPosition_coords_add_sum`. -/
+/-- The coordinate forms and their sum are in general position. The sum is indexed by {name}`none`
+and the coordinate forms by {forward_lean}`some i`. Every subfamily of at most
+$`\operatorname{card} \iota` forms is linearly independent. This is the dual formulation of
+{name}`TauCeti.inGeneralPosition_coords_add_sum`. -/
 @[simp] theorem isGeneralPosition_option_elim_sum_proj :
     IsGeneralPosition (fun o : Option ι ↦
       o.elim (∑ i : ι, LinearMap.proj i) (LinearMap.proj (R := F))) := by

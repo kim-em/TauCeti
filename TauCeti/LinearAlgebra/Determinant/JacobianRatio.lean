@@ -6,47 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Charpoly.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobian ratios of two maps whose differentials differ by an endomorphism
 
-Let `T` and `V` be vector spaces of the same finite dimension over a field `k`, let
-`c : T →ₗ[k] V` be injective and let `A` be an endomorphism of `T`. Put `u = c ∘ₗ A`. In the
-holomorphic Lefschetz fixed point formula, `c` and `u` are the differentials of two maps at a
-coincidence, and the local terms there are read from the determinant of the map `N` with
-`N ∘ₗ (u - c) = t • u - c`, the *Jacobian ratio* `det (1 - t A) / det (1 - A)`. This file proves
-the linear algebra behind that: if `det (1 - A) ≠ 0`, then `u - c` is injective, such an `N`
-exists and is unique, and its determinant is `det (1 - t A) / det (1 - A)`. If `P` is a polynomial
-with `P (s) = P (0) * det (1 - s A)` for all `s` and `P (1) ≠ 0`, the ratio is `P (t) / P (1)`;
-over an infinite field such a `P` is `P (0)` times the reversed characteristic polynomial
-`LinearMap.projectiveCharpolyRev A = det (1 - X A)`, so the coefficients of `P / P (1)` are those
-of `det (1 - X A) / det (1 - A)`.
+Let $`T` and $`V` be vector spaces of the same finite dimension over a field $`k`, let $`c`, a
+$`k`-linear map from $`T` to $`V`, be injective and let $`A` be an endomorphism of $`T`. Put
+$`u = c \circ A`. In the holomorphic Lefschetz fixed point formula, $`c` and $`u` are the
+differentials of two maps at a coincidence, and the local terms there are read from the determinant
+of the map $`N` with $`N \circ (u - c) = t \cdot u - c`, the _Jacobian ratio_
+$`\det(1 - t(A)) / \det(1 - A)`. This file proves the linear algebra behind that: if
+$`\det (1 - A) \ne 0`, then $`u - c` is injective, such an $`N` exists and is unique, and its
+determinant is $`\det(1 - t(A)) / \det(1 - A)`. If $`P` is a polynomial with
+$`P(s) = P(0) \cdot \det(1 - s(A))` for all $`s` and $`P (1) \ne 0`, the ratio is $`P(t) / P(1)`;
+over an infinite field such a $`P` is $`P(0)` times the reversed characteristic polynomial
+{name}`LinearMap.projectiveCharpolyRev` $`A = \det(1 - X A)`, so the coefficients of $`P / P(1)` are
+those of $`\det(1 - X(A)) / \det(1 - A)`.
 
 ## Main results
 
-* `LinearMap.det_mul_det_one_sub_eq_det_one_sub_smul`: for a linear equivalence `e : T ≃ₗ[R] V`
-  over a commutative ring, if `N ∘ₗ (e ∘ₗ A - e) = t • (e ∘ₗ A) - e`, then
-  `det N * det (1 - A) = det (1 - t • A)`.
-* `LinearMap.injective_comp_sub`: if `c` is injective, `T` is finite-dimensional and
-  `det (1 - A) ≠ 0`, then `c ∘ₗ A - c` is injective.
-* `LinearMap.existsUnique_comp_comp_sub_eq`: if moreover `V` is finite-dimensional of the same
-  dimension, every `g : T →ₗ[k] V` is `N ∘ₗ (c ∘ₗ A - c)` for a unique endomorphism `N` of `V`.
-* `LinearMap.det_eq_eval_div_eval_one`: if `c` is injective, `finrank k T = finrank k V`,
-  `P (s) = P (0) * det (1 - s • A)` for all `s`, `P (1) ≠ 0` and
-  `N ∘ₗ (c ∘ₗ A - c) = t • (c ∘ₗ A) - c`, then `det N = P (t) / P (1)`.
-* `Polynomial.eq_C_eval_zero_mul_projectiveCharpolyRev`,
-  `Polynomial.coeff_div_eval_one_eq_coeff_projectiveCharpolyRev_div`: over an infinite domain
-  (for a finite free module) such a `P` is `C (P (0)) * det (1 - X A)`, and over an infinite
-  field `P.coeff h / P (1)` is `(det (1 - X A)).coeff h / det (1 - A)` when `P (1) ≠ 0`.
+* {forward}`LinearMap.det_mul_det_one_sub_eq_det_one_sub_smul`: for an $`R`-linear equivalence
+  $`e` from $`T` to $`V` over a commutative ring $`R`, if
+  $`N \circ (e \circ A - e) = t \cdot (e \circ A) - e`, then
+  $`\det N \cdot \det (1 - A) = \det (1 - t \cdot A)`.
+* {forward}`LinearMap.injective_comp_sub`: if $`c` is injective, $`T` is finite-dimensional and
+  $`\det (1 - A) \ne 0`, then $`c \circ A - c` is injective.
+* {forward}`LinearMap.existsUnique_comp_comp_sub_eq`: if moreover $`V` is finite-dimensional of the
+  same dimension, every $`k`-linear map $`g` from $`T` to $`V` is $`N \circ (c \circ A - c)` for a
+  unique endomorphism $`N` of $`V`.
+* {forward}`LinearMap.det_eq_eval_div_eval_one`: if $`c` is injective,
+  $`\operatorname{finrank}(k, T) = \operatorname{finrank}(k, V)`,
+  $`P(s) = P(0) \cdot \det(1 - s \cdot A)` for all $`s`, $`P (1) \ne 0` and
+  $`N \circ (c \circ A - c) = t \cdot (c \circ A) - c`, then $`\det N = P(t) / P(1)`.
+* {forward}`Polynomial.eq_C_eval_zero_mul_projectiveCharpolyRev`,
+  {forward}`Polynomial.coeff_div_eval_one_eq_coeff_projectiveCharpolyRev_div`: over an infinite
+  domain (for a finite free module) such a $`P` is $`C(P(0)) \cdot \det(1 - X(A))`, and over an
+  infinite field $`\operatorname{coeff}(P, h) / P(1)` is
+  $`\operatorname{coeff}(\det(1 - X A), h) / \det(1 - A)` when $`P (1) \ne 0`.
 
 ## References
 
 * M. F. Atiyah and R. Bott, *A Lefschetz fixed point formula for elliptic complexes. II.
-  Applications*, Ann. of Math. **88** (1968), 451–491.
+  Applications*, Ann. of Math. *88* (1968), 451–491.
 * SGA 5, Exposé III, 6.12.
-* Compare `New.Variety.IsTangentPoly.hasJacobianRatio_eval_div` and
-  `New.Variety.IsTangentPoly.constIfCoincident` (`Lib/Cohomology/Hodge/FixedPointFormula`, in the
-  folder `grh` of https://github.com/lsernau/grh-lean at commit
+* Compare the source's Jacobian-ratio evaluation lemma for tangent polynomials and the source's
+  lemma constIfCoincident for tangent polynomials (the file Lib/Cohomology/Hodge/FixedPointFormula,
+  in the folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
@@ -56,9 +64,10 @@ open Function Module Polynomial
 
 namespace LinearMap
 
-/-- **The Jacobian ratio is `det (1 - t A) / det (1 - A)`**, in multiplied-out form: for a linear
-equivalence `e : T ≃ₗ[R] V` over a commutative ring, if `N ∘ₗ (e ∘ₗ A - e) = t • (e ∘ₗ A) - e`,
-then `det N * det (1 - A) = det (1 - t • A)`. -/
+/-- *The Jacobian ratio is $`\det(1 - t(A)) / \det(1 - A)`*, in multiplied-out form: for a linear
+equivalence {lean}`e : T ≃ₗ[R] V` over a commutative ring, if
+$`N \circ (e \circ A - e) = t \cdot (e \circ A) - e`, then
+$`\det N \cdot \det (1 - A) = \det (1 - t \cdot A)`. -/
 theorem det_mul_det_one_sub_eq_det_one_sub_smul {R T V : Type*} [CommRing R] [AddCommGroup T]
     [Module R T] [AddCommGroup V] [Module R V] (e : T ≃ₗ[R] V) {A : Module.End R T} {t : R}
     {N : Module.End R V}
@@ -72,8 +81,8 @@ theorem det_mul_det_one_sub_eq_det_one_sub_smul {R T V : Type*} [CommRing R] [Ad
 
 variable {k T V : Type*} [Field k] [AddCommGroup T] [Module k T] [AddCommGroup V] [Module k V]
 
-/-- If `c` is injective, `T` is finite-dimensional and `det (1 - A) ≠ 0`, then `c ∘ₗ A - c` is
-injective. -/
+/-- If {lean}`c` is injective, {lean}`T` is finite-dimensional and $`\det (1 - A) \ne 0`, then
+{lean}`c ∘ₗ A - c` is injective. -/
 theorem injective_comp_sub [FiniteDimensional k T] {c : T →ₗ[k] V} (hc : Injective c)
     {A : Module.End k T} (hA : (1 - A).det ≠ 0) : Injective (c ∘ₗ A - c) := by
   have hu : IsUnit (A - 1) := by
@@ -83,9 +92,10 @@ theorem injective_comp_sub [FiniteDimensional k T] {c : T →ₗ[k] V} (hc : Inj
   rw [hcA]
   exact hc.comp (ker_eq_bot.1 ((isUnit_iff_ker_eq_bot _).1 hu))
 
-/-- If `c : T →ₗ[k] V` is injective, `T` and `V` are finite-dimensional of the same dimension and
-`det (1 - A) ≠ 0`, then every `g : T →ₗ[k] V` is `N ∘ₗ (c ∘ₗ A - c)` for a unique endomorphism `N`
-of `V`. The Jacobian ratio is the determinant of `N` for `g = t • (c ∘ₗ A) - c`. -/
+/-- If {lean}`c : T →ₗ[k] V` is injective, {lean}`T` and {lean}`V` are finite-dimensional of the
+same dimension and $`\det (1 - A) \ne 0`, then every {lean}`g : T →ₗ[k] V` is
+$`N \circ (c \circ A - c)` for a unique endomorphism $`N` of {lean}`V`. The Jacobian ratio is the
+determinant of $`N` for $`g = t \cdot (c \circ A) - c`. -/
 theorem existsUnique_comp_comp_sub_eq [FiniteDimensional k V] {c : T →ₗ[k] V}
     (hc : Injective c) (hdim : finrank k T = finrank k V) {A : Module.End k T}
     (hA : (1 - A).det ≠ 0) (g : T →ₗ[k] V) : ∃! N : Module.End k V, N ∘ₗ (c ∘ₗ A - c) = g := by
@@ -96,10 +106,11 @@ theorem existsUnique_comp_comp_sub_eq [FiniteDimensional k V] {c : T →ₗ[k] V
   exact ⟨g ∘ₗ e.symm.toLinearMap, (e.eq_comp_toLinearMap_symm _ _).1 rfl,
     fun N hN ↦ (e.eq_comp_toLinearMap_symm _ _).2 hN⟩
 
-/-- **Jacobian ratio of a tangent polynomial.** Let `c : T →ₗ[k] V` be injective with
-`finrank k T = finrank k V`, let `P` be a polynomial with `P (s) = P (0) * det (1 - s • A)` for
-all `s` and `P (1) ≠ 0`. If `N ∘ₗ (c ∘ₗ A - c) = t • (c ∘ₗ A) - c`, then
-`det N = P (t) / P (1)`. No finiteness is assumed: if `finrank k V = 0`, both sides are `1`. -/
+/-- *Jacobian ratio of a tangent polynomial.* Let {lean}`c : T →ₗ[k] V` be injective with
+{lean}`finrank k T = finrank k V`, let {lean}`P` be a polynomial with
+$`P(s) = P(0) \cdot \det(1 - s \cdot A)` for all $`s` and $`P (1) \ne 0`. If
+{lean}`N ∘ₗ (c ∘ₗ A - c) = t • (c ∘ₗ A) - c`, then $`\det N = P(t) / P(1)`. No finiteness is
+assumed: if {lean}`finrank k V = 0`, both sides are $`1`. -/
 theorem det_eq_eval_div_eval_one {c : T →ₗ[k] V} (hc : Injective c)
     (hdim : finrank k T = finrank k V) {A : Module.End k T} {P : k[X]}
     (hP : ∀ s, P.eval s = P.eval 0 * (1 - s • A).det) (hP1 : P.eval 1 ≠ 0) {t : k}
@@ -120,9 +131,9 @@ end LinearMap
 
 namespace Polynomial
 
-/-- Over an infinite domain `R`, for an endomorphism `A` of a finite free `R`-module, a polynomial
-`P` with `P (s) = P (0) * det (1 - s • A)` for all `s` is `P (0)` times the reversed
-characteristic polynomial `det (1 - X A)` of `A`. -/
+/-- Over an infinite domain {lean}`R`, for an endomorphism {lean}`A` of a finite free
+{lean}`R`-module, a polynomial {lean}`P` with $`P(s) = P(0) \cdot \det(1 - s \cdot A)` for all $`s`
+is $`P(0)` times the reversed characteristic polynomial $`\det(1 - X(A))` of {lean}`A`. -/
 theorem eq_C_eval_zero_mul_projectiveCharpolyRev {R M : Type*} [CommRing R] [IsDomain R]
     [Infinite R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
     {A : Module.End R M} {P : R[X]} (hP : ∀ s, P.eval s = P.eval 0 * (1 - s • A).det) :
@@ -134,8 +145,9 @@ theorem eq_C_eval_zero_mul_projectiveCharpolyRev {R M : Type*} [CommRing R] [IsD
 variable {k T : Type*} [Field k] [Infinite k] [AddCommGroup T] [Module k T]
   [FiniteDimensional k T] {A : Module.End k T} {P : k[X]}
 
-/-- Over an infinite field, if `P (s) = P (0) * det (1 - s • A)` for all `s` and `P (1) ≠ 0`, the
-coefficient of `X ^ h` in `P / P (1)` is that of `det (1 - X A) / det (1 - A)`. -/
+/-- Over an infinite field, if $`P(s) = P(0) \cdot \det(1 - s \cdot A)` for all $`s` and
+$`P (1) \ne 0`, the coefficient of $`X^h` in $`P / P(1)` is that of $`\det(1 - X(A)) / \det(1 - A)`.
+-/
 theorem coeff_div_eval_one_eq_coeff_projectiveCharpolyRev_div
     (hP : ∀ s, P.eval s = P.eval 0 * (1 - s • A).det) (hP1 : P.eval 1 ≠ 0) (h : ℕ) :
     P.coeff h / P.eval 1 = A.projectiveCharpolyRev.coeff h / (1 - A).det := by

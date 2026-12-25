@@ -12,24 +12,28 @@ import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.Projection
 import TauCeti.Algebra.Module.Torsion.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a direct sum of cyclic submodules
 
-Let `R` be a commutative domain and `M` an `R`-module that is the internal direct sum of cyclic
-submodules `R ∙ t a`. Each summand is either free of rank one, when the annihilator
-`Ideal.torsionOf R M (t a)` of its generator vanishes, or torsion, when it does not. So the rank of
-`M` counts the free summands
-(`TauCeti.lift_rank_eq_lift_mk_of_isInternal_span_singleton`,
-`TauCeti.finrank_eq_natCard_of_isInternal_span_singleton`).
+Let $`R` be a commutative domain and $`M` an $`R`-module that is the internal direct sum of cyclic
+submodules $`R \cdot t a`. Each summand is either free of rank one, when the annihilator
+{name}`Ideal.torsionOf` of its generator $`t(a)` vanishes, or torsion, when it does not. So the
+rank of $`M` counts the free summands
+({forward}`TauCeti.lift_rank_eq_lift_mk_of_isInternal_span_singleton`,
+{forward}`TauCeti.finrank_eq_natCard_of_isInternal_span_singleton`).
 
 The structure theorem for finitely generated graded modules over a polynomial ring
-(`TauCeti.InternalGrading.exists_isInternal_span_singleton`) produces such decompositions, with
-free summands the towers. So the number of towers in any of them is the rank of the module.
+({name (scope := "TauCeti.Algebra.Module.GradedModule.CyclicDecomposition.Basic")}`TauCeti.InternalGrading.exists_isInternal_span_singleton`)
+produces such decompositions, with free summands the towers. So the number of towers in any of them
+is the rank of the module.
 
 The generators with zero annihilator are linearly independent
-(`Ideal.iSupIndep.linearIndependent'`), and the sum of the other summands is torsion, so
-quotienting by it does not change the rank (`rank_quotient_eq_of_le_torsion`).
+({name}`Ideal.iSupIndep.linearIndependent'`), and the sum of the other summands is torsion, so
+quotienting by it does not change the rank ({name}`rank_quotient_eq_of_le_torsion`).
 -/
 
 public section
@@ -43,9 +47,9 @@ universe u v
 variable {R : Type*} {M : Type u} {α : Type v} [CommRing R] [IsDomain R] [AddCommGroup M]
   [Module R M] [DecidableEq α] {t : α → M}
 
-/-- **The rank of a direct sum of cyclic submodules.** Over a domain, if `M` is the internal direct
-sum of cyclic submodules `R ∙ t a`, the rank of `M` is the number of generators `t a` with zero
-annihilator. -/
+/-- *The rank of a direct sum of cyclic submodules.* Over a domain, if {lean}`M` is the internal
+direct sum of cyclic submodules $`R \cdot t a`, the rank of {lean}`M` is the number of generators
+$`t(a)` with zero annihilator. -/
 theorem lift_rank_eq_lift_mk_of_isInternal_span_singleton
     (h : DirectSum.IsInternal fun a ↦ R ∙ t a) :
     lift.{v} (Module.rank R M) = lift.{u} #{a // Ideal.torsionOf R M (t a) = ⊥} := by
@@ -69,10 +73,10 @@ theorem lift_rank_eq_lift_mk_of_isInternal_span_singleton
   rw [← rank_quotient_eq_of_le_torsion hQT, (Q.quotientEquivOfIsCompl P hPQ.symm).rank_eq, hP]
   exact (Module.Basis.span hli).mk_eq_rank.symm
 
-/-- **The rank of a direct sum of cyclic submodules**, as a natural number. Over a domain, if `M`
-is the internal direct sum of cyclic submodules `R ∙ t a`, its `finrank` is the number of
-generators `t a` with zero annihilator. Both sides are `0` when there are infinitely many such
-generators. -/
+/-- *The rank of a direct sum of cyclic submodules*, as a natural number. Over a domain, if
+{lean}`M` is the internal direct sum of cyclic submodules $`R \cdot t a`, its
+{name (full := Module.finrank)}`finrank` is the number of generators $`t(a)` with zero annihilator.
+Both sides are $`0` when there are infinitely many such generators. -/
 theorem finrank_eq_natCard_of_isInternal_span_singleton
     (h : DirectSum.IsInternal fun a ↦ R ∙ t a) :
     Module.finrank R M = Nat.card {a // Ideal.torsionOf R M (t a) = ⊥} := by

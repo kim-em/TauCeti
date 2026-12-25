@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of tensor products of direct sums
 
-Mathlib's `TensorProduct.directSumLeft` and `TensorProduct.directSumRight` distribute a tensor
-product over a direct sum in one factor. This file identifies their components with the tensor
-products of the component projections, and deduces that an element of
-`(⨁ i, M₁ i) ⊗ (⨁ j, M₂ j)` is determined by its bihomogeneous components
-`(component i ⊗ component j) z`. This is the extensionality principle needed to compare maps
-into a tensor square of a graded object one bidegree at a time, as for the coproduct of a tensor
-coalgebra.
+Mathlib's {name}`TensorProduct.directSumLeft` and {name}`TensorProduct.directSumRight` distribute a
+tensor product over a direct sum in one factor. This file identifies their components with the
+tensor products of the component projections, and deduces that an element of
+$`(\bigoplus i, M_1 i) \otimes (\bigoplus j, M_2 j)` is determined by its bihomogeneous components
+$`(\operatorname{component}(i) \otimes \operatorname{component}(j))(z)`. This is the extensionality
+principle needed to compare maps into a tensor square of a graded object one bidegree at a time, as
+for the coproduct of a tensor coalgebra.
 
 ## Main results
 
-* `TensorProduct.directSumLeft_apply`, `TensorProduct.directSumRight_apply`: the components of
-  the distributivity equivalences are the component projections tensored with the identity.
-* `TensorProduct.ext_map_component`: an element of a tensor product of two direct sums is
+* {forward}`TensorProduct.directSumLeft_apply`, {forward}`TensorProduct.directSumRight_apply`: the
+  components of the distributivity equivalences are the component projections tensored with the
+  identity.
+* {forward}`TensorProduct.ext_map_component`: an element of a tensor product of two direct sums is
   determined by its bihomogeneous components.
 -/
 
@@ -41,8 +45,9 @@ section Algebra
 
 variable {S : Type*} [Semiring S] [Algebra R S]
 
-/-- The `i`-th component of `(⨁ i, M₁ i) ⊗ M₂' ≃ ⨁ i, M₁ i ⊗ M₂'` is the `i`-th component
-projection tensored with the identity. -/
+/-- The {lean}`i`-th component of
+$`(\bigoplus i, M_1 i) \otimes M_2' \simeq \bigoplus i, M_1 i \otimes M_2'` is the {lean}`i`-th
+component projection tensored with the identity. -/
 theorem directSumLeft_apply [∀ i, Module S (M₁ i)] [∀ i, IsScalarTower R S (M₁ i)]
     (z : (⨁ i, M₁ i) ⊗[R] M₂') (i : ι₁) :
     directSumLeft R S M₁ M₂' z i = (DirectSum.component R ι₁ M₁ i).rTensor M₂' z := by
@@ -50,8 +55,9 @@ theorem directSumLeft_apply [∀ i, Module S (M₁ i)] [∀ i, IsScalarTower R S
   | tmul m n => rw [directSumLeft_tmul, LinearMap.rTensor_tmul, DirectSum.apply_eq_component R]
   | add z w hz hw => simp only [map_add, DirectSum.add_apply, hz, hw]
 
-/-- The `i`-th component of `M₁' ⊗ (⨁ i, M₂ i) ≃ ⨁ i, M₁' ⊗ M₂ i` is the `i`-th component
-projection tensored with the identity. -/
+/-- The {lean}`i`-th component of
+$`M_1' \otimes (\bigoplus i, M_2 i) \simeq \bigoplus i, M_1' \otimes M_2 i` is the {lean}`i`-th
+component projection tensored with the identity. -/
 theorem directSumRight_apply [Module S M₁'] [IsScalarTower R S M₁'] (z : M₁' ⊗[R] ⨁ i, M₂ i)
     (i : ι₂) :
     directSumRight R S M₁' M₂ z i = (DirectSum.component R ι₂ M₂ i).lTensor M₁' z := by

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Algebra.Polynomial.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms of modules over a ring of prime characteristic
 
-Over a commutative ring `k` of prime characteristic `p`, the identity
-`X ^ p ^ a - 1 = (X - 1) ^ p ^ a` of polynomials over `k` shows that `y ^ p ^ a - 1` is the
-`p ^ a`-th power of `y - 1` for every endomorphism `y` of a `k`-module. The module itself need not
-have characteristic `p` as a ring of endomorphisms: it may be zero.
+Over a commutative ring $`k` of prime characteristic $`p`, the identity
+$`X^{p^a} - 1 = (X - 1)^{p^a}` of polynomials over $`k` shows that $`y^{p^a} - 1` is the
+$`p^a`-th power of $`y - 1` for every endomorphism $`y` of a $`k`-module. The module itself need not
+have characteristic $`p` as a ring of endomorphisms: it may be zero.
 
 ## Main results
 
-* `Module.End.injective_pow_char_pow_sub_one`: if `y - 1` is injective, so is `y ^ p ^ a - 1`.
+* {forward}`Module.End.injective_pow_char_pow_sub_one`: if $`y - 1` is injective, so is
+  $`y^{p^a} - 1`.
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace Module.End
 variable {k : Type*} [CommRing k] {p : ℕ} [Fact p.Prime] [CharP k p]
   {N : Type*} [AddCommGroup N] [Module k N]
 
-/-- In characteristic `p`, if `y - 1` is injective then so is `y ^ p ^ a - 1`, because
-`y ^ p ^ a - 1 = (y - 1) ^ p ^ a`. -/
+/-- In characteristic {lean}`p`, if $`y - 1` is injective then so is $`y^{p^a} - 1`, because
+$`y^{p^a} - 1 = (y - 1)^{p^a}`. -/
 theorem injective_pow_char_pow_sub_one {y : Module.End k N} (hy : Function.Injective ⇑(y - 1))
     (a : ℕ) : Function.Injective ⇑(y ^ p ^ a - 1) := by
   have h := congrArg (Polynomial.aeval y)

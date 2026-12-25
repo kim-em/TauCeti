@@ -8,15 +8,19 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation after the action of a unit
 
-For an algebra representation `ρ` on a reflexive module `V`, a unit `g` acts by a linear
-automorphism via `LinearMap.GeneralLinearGroup.generalLinearEquiv`. Composing it with
-`Module.evalEquiv` gives `AlgHom.unitEvalEquiv`, the linear
-equivalence `v ↦ (φ ↦ φ(ρ(g)v))` from `V` to its double dual. A linear map intertwining the
-action of `g` commutes with this comparison by `LinearMap.unitEvalEquiv_natural`.
+For an algebra representation $`\rho` on a reflexive module $`V`, a unit $`g` acts by a linear
+automorphism via {name}`LinearMap.GeneralLinearGroup.generalLinearEquiv`. Composing it with
+{name}`Module.evalEquiv` gives {forward}`AlgHom.unitEvalEquiv`, the linear equivalence
+$`v \mapsto (\varphi \mapsto \varphi(\rho(g)v))` from $`V` to its double dual. A linear map
+intertwining the action of $`g` commutes with this comparison by
+{forward}`LinearMap.unitEvalEquiv_natural`.
 -/
 
 public noncomputable section
@@ -28,18 +32,19 @@ namespace AlgHom
 variable {R H V : Type*} [CommSemiring R] [Semiring H] [Algebra R H]
   [AddCommMonoid V] [Module R V] [Module.IsReflexive R V]
 
-/-- The linear equivalence with the double dual obtained by acting by `g` before evaluation. -/
+/-- The linear equivalence with the double dual obtained by acting by {lean}`g` before evaluation.
+-/
 def unitEvalEquiv (ρ : H →ₐ[R] Module.End R V) (g : Hˣ) :
     V ≃ₗ[R] Dual R (Dual R V) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv R V (Units.map ρ.toMonoidHom g)).trans
     (Module.evalEquiv R V)
 
-/-- The double-dual comparison sends `v` to the functional `φ ↦ φ(gv)`. -/
+/-- The double-dual comparison sends {lean}`v` to the functional $`\varphi \mapsto \varphi(gv)`. -/
 @[simp]
 theorem unitEvalEquiv_apply (ρ : H →ₐ[R] Module.End R V) (g : Hˣ) (v : V)
     (φ : Dual R V) : ρ.unitEvalEquiv g v φ = φ (ρ (g : H) v) := (rfl)
 
-/-- The inverse comparison evaluates the double functional, then acts by `g⁻¹`. -/
+/-- The inverse comparison evaluates the double functional, then acts by $`g^{-1}`. -/
 @[simp]
 theorem unitEvalEquiv_symm_apply (ρ : H →ₐ[R] Module.End R V) (g : Hˣ)
     (Φ : Dual R (Dual R V)) :

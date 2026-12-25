@@ -10,35 +10,39 @@ public import TauCeti.LinearAlgebra.Determinant.Complex.LinearMap
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.LinearAlgebra.Projection.SplittingEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex orientation of a determinant line read through a complement of the range
 
-Let `f` be a complex-linear map. Its real determinant line `det (ker f) ⊗ (det (coker f))^*`
-carries the complex orientation `LinearMap.IsComplexPositiveDetLine`. A complement `H` of the
-range of `f` identifies the cokernel with `H`, and the determinant line with
-`det (ker f) ⊗ (det H)^*` (`LinearMap.detLineEquivOfIsCompl`). This is how determinant lines of
-elliptic operators are oriented through harmonic forms: on a closed manifold the cokernel of the
-deformation operator of a four-manifold is represented by the harmonic forms `H⁰ ⊕ H⁺`.
+Let $`f` be a complex-linear map. Its real determinant line
+$`\det(\ker f) \otimes (\det(\operatorname{coker} f))^*` carries the complex orientation
+{name}`LinearMap.IsComplexPositiveDetLine`. A complement $`H` of the range of $`f` identifies the
+cokernel with $`H`, and the determinant line with $`\det(\ker f) \otimes (\det H)^*`
+({name}`LinearMap.detLineEquivOfIsCompl`). This is how determinant lines of elliptic operators are
+oriented through harmonic forms: on a closed manifold the cokernel of the deformation operator of a
+four-manifold is represented by the harmonic forms $`H^0 \oplus H^+`.
 
-If `H` is stable under multiplication by `i`, the complex orientation is the one given by complex
-orientations of the kernel and of `H`: an element of the determinant line is complex positive
-exactly when its image in `det (ker f) ⊗ (det H)^*` is a complex positive element tensored with a
-complex positive functional
-(`LinearMap.isComplexPositiveDetLine_iff_of_isCompl`). The kernel and `H` are read in arbitrary
-complex coordinates `K` and `K'`, real isomorphisms commuting with `i`.
+If $`H` is stable under multiplication by $`i`, the complex orientation is the one given by complex
+orientations of the kernel and of $`H`: an element of the determinant line is complex positive
+exactly when its image in $`\det(\ker f) \otimes (\det H)^*` is a complex positive element tensored
+with a complex positive functional ({forward}`LinearMap.isComplexPositiveDetLine_iff_of_isCompl`).
+The kernel and $`H` are read in arbitrary complex coordinates $`K` and $`K'`, real isomorphisms
+commuting with $`i`.
 
 ## Main results
 
-* `LinearMap.isComplexPositiveDetLine_iff_of_isCompl`: the complex orientation of the determinant
-  line of a complex-linear map, read through a complement of its range stable under `i`, is the
-  complex orientation of the kernel tensored with the dual of that of the complement.
+* {forward}`LinearMap.isComplexPositiveDetLine_iff_of_isCompl`: the complex orientation of the
+  determinant line of a complex-linear map, read through a complement of its range stable under
+  $`i`, is the complex orientation of the kernel tensored with the dual of that of the complement.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
-* S. K. Donaldson, P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson, P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §7.1.6 (orientations of determinant lines through harmonic forms).
 -/
 
@@ -56,13 +60,14 @@ variable {M N K K' : Type*} [AddCommGroup M] [Module ℂ M] [Module ℝ M] [IsSc
   [AddCommGroup K'] [Module ℂ K'] [Module ℝ K'] [IsScalarTower ℝ ℂ K']
   {f : M →ₗ[ℂ] N} {H : Submodule ℝ N}
 
-/-- **The complex orientation read through a complement of the range.** Let `f` be complex
-linear, `H` a complement of the range of `f` stable under multiplication by `i`, and let `eK` and
-`eH` be real isomorphisms from the kernel of `f` and from `H` to complex vector spaces `K` and `K'`
-which commute with `i`. Then an element of the determinant line of `f` is complex positive exactly
-when its image in `det K ⊗ (det K')^*`, through `LinearMap.detLineEquivOfIsCompl` and `eK`, `eH`,
-is complex positive: the complex orientation of `f` is the complex orientation of its kernel
-tensored with the dual of the complex orientation of `H`. -/
+/-- *The complex orientation read through a complement of the range.* Let {lean}`f` be complex
+linear, {lean}`H` a complement of the range of {lean}`f` stable under multiplication by $`i`, and
+let {lean}`eK` and {lean}`eH` be real isomorphisms from the kernel of {lean}`f` and from {lean}`H`
+to complex vector spaces {lean}`K` and {lean}`K'` which commute with $`i`. Then an element of the
+determinant line of {lean}`f` is complex positive exactly when its image in
+$`\det K \otimes (\det K')^*`, through {name}`LinearMap.detLineEquivOfIsCompl` and {lean}`eK`,
+{lean}`eH`, is complex positive: the complex orientation of {lean}`f` is the complex orientation of
+its kernel tensored with the dual of the complex orientation of {lean}`H`. -/
 theorem isComplexPositiveDetLine_iff_of_isCompl (hH : IsCompl (range (f.restrictScalars ℝ)) H)
     (hHI : ∀ y ∈ H, I • y ∈ H) (eK : ker (f.restrictScalars ℝ) ≃ₗ[ℝ] K) (eH : H ≃ₗ[ℝ] K')
     (hK : ∀ v w : ker (f.restrictScalars ℝ), (w : M) = I • (v : M) → eK w = I • eK v)

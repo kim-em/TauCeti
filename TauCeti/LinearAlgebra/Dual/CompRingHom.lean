@@ -10,11 +10,14 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.LinearIndependent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting the coefficients of linear forms
 
-`Module.Dual.compRingHom` applies a ring homomorphism to the coefficients of a linear
+{forward}`Module.Dual.compRingHom` applies a ring homomorphism to the coefficients of a linear
 form on a finite coordinate module. It treats extension of scalars and conjugation by a
 field automorphism uniformly, without choosing an algebra structure or forming a tensor
 product in its interface. Evaluation commutes with mapping the coordinates, and transport
@@ -26,15 +29,15 @@ including for rectangular systems of forms. The determinant of a
 square system is mapped by the homomorphism. These facts allow a system of independent
 algebraic linear forms to be extended to a larger coefficient field and then conjugated.
 
-The construction uses Mathlib's `Module.Basis.constr`; independence is transferred to the
-coefficient vectors of the forms by `Module.Dual.linearIndependent_iff_apply_basis` and then
-through Mathlib's `linearIndependent_algebraMap_comp_iff` or, for a field source,
-`TauCeti.linearIndependent_algebraMap_comp_iff_of_field`, which adapts part of Oliver Nash's
-proof in Mathlib's `Mathlib/LinearAlgebra/LinearIndependent/BaseChange.lean`.
+The construction uses Mathlib's {name}`Module.Basis.constr`; independence is transferred to the
+coefficient vectors of the forms by {name}`Module.Dual.linearIndependent_iff_apply_basis` and then
+through Mathlib's {name}`linearIndependent_algebraMap_comp_iff` or, for a field source,
+{name}`TauCeti.linearIndependent_algebraMap_comp_iff_of_field`, which adapts part of Oliver Nash's
+proof in Mathlib's {module}`Mathlib.LinearAlgebra.LinearIndependent.BaseChange`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006),
   Theorem 7.2.2 and Remark 7.2.3, for extension and conjugation of coefficient systems.
 -/
 

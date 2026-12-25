@@ -8,31 +8,37 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange
 public import TauCeti.LinearAlgebra.Determinant.SMul.ProdRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a scalar action after base change, over a product of rings
 
-Let `V₁` be an `E₁`-module and `V₂` an `E₂`-module, both free of the same finite rank and with a
-commuting action of a commutative `F`-algebra `k`, so that `E₁ × E₂` acts on `V₁ × V₂`
-componentwise (`TauCeti.prodModule`) and `V₁ × V₂` is free over it. After base change to a
-commutative `F`-algebra `R`, the determinant of the scalar action is computed componentwise: for
-`a ∈ k ⊗_F R`, under `(E₁ × E₂) ⊗_F R ≃ (E₁ ⊗_F R) × (E₂ ⊗_F R)` (Mathlib's
-`TensorProduct.prodLeft`),
+Let $`V_1` be an $`E_1`-module and $`V_2` an $`E_2`-module, both free of the same finite rank and
+with a commuting action of a commutative $`F`-algebra $`k`, so that $`E_1 \times E_2` acts on
+$`V_1 \times V_2` componentwise ({name}`TauCeti.prodModule`) and $`V_1 \times V_2` is free over it.
+After base change to a commutative $`F`-algebra $`R`, the determinant of the scalar action is
+computed componentwise: for $`a \in k \otimes_F R`, under
+$`(E_1 \times E_2) \otimes_F R \simeq (E_1 \otimes_F R) \times (E_2 \otimes_F R)` (Mathlib's
+{name}`TensorProduct.prodLeft`),
 
-`det_{(E₁ × E₂) ⊗ R}(a | V₁ × V₂) = (det_{E₁ ⊗ R}(a | V₁), det_{E₂ ⊗ R}(a | V₂))`
+$`\det_{(E_1 \times E_2) \otimes R}(a | V_1 \times V_2) = (\det_{E_1 \otimes R}(a | V_1), \det_{E_2 \otimes R}(a | V_2))`
 
-(`TauCeti.prodLeft_smulDetBaseChange_prodModule`). On `R = F` and `a ⊗ 1` this is
-`TauCeti.smulDet_prodModule`. The projection `fst` sends the matrix of `a ∈ k` in the basis
-`(b₁ i, b₂ i)` to its matrix on `V₁` in the basis `b₁`, so `fst ⊗ id` sends the determinant on
-`V₁ × V₂` to that on `V₁` (`TauCeti.map_smulDetBaseChange_of_map_smulMatrixEntry`), and likewise
-for `snd`.
+({forward}`TauCeti.prodLeft_smulDetBaseChange_prodModule`). On $`R = F` and $`a \otimes 1` this is
+{name}`TauCeti.smulDet_prodModule`. The projection {name}`AlgHom.fst` sends the matrix of $`a \in k`
+in the basis $`(b_1 i, b_2 i)` to its matrix on $`V_1` in the basis $`b_1`, so
+$`\operatorname{fst} \otimes \operatorname{id}` sends the determinant on $`V_1 \times V_2` to that
+on $`V_1` ({name}`TauCeti.map_smulDetBaseChange_of_map_smulMatrixEntry`), and likewise for
+{name}`AlgHom.snd`.
 
 ## Main results
 
-* `TauCeti.map_fst_smulDetBaseChange_prodModule`, `TauCeti.map_snd_smulDetBaseChange_prodModule`:
-  the components of the determinant after base change on `V₁ × V₂`.
-* `TauCeti.prodLeft_smulDetBaseChange_prodModule`: the determinant after base change is computed
-  componentwise.
+* {forward}`TauCeti.map_fst_smulDetBaseChange_prodModule`,
+  {forward}`TauCeti.map_snd_smulDetBaseChange_prodModule`: the components of the determinant after
+  base change on $`V_1 \times V_2`.
+* {forward}`TauCeti.prodLeft_smulDetBaseChange_prodModule`: the determinant after base change is
+  computed componentwise.
 -/
 
 public section
@@ -55,9 +61,10 @@ variable {k R : Type*} [CommRing k] [Algebra F k] [Module k V₁] [Module k V₂
 variable [Nontrivial E₁] [Nontrivial E₂] [Module.Free E₁ V₁] [Module.Finite E₁ V₁]
   [Module.Free E₂ V₂] [Module.Finite E₂ V₂]
 
-/-- **The first component of the determinant after base change over a product of rings.** If
-`V₁` and `V₂` are free of the same finite rank, then for `a ∈ k ⊗_F R`, `fst ⊗ id` sends
-`det_{(E₁ × E₂) ⊗ R}(a | V₁ × V₂)` to `det_{E₁ ⊗ R}(a | V₁)`. -/
+/-- *The first component of the determinant after base change over a product of rings.* If
+{lean}`V₁` and {lean}`V₂` are free of the same finite rank, then for $`a \in k \otimes_F R`,
+$`\operatorname{fst} \otimes \operatorname{id}` sends
+$`\det_{(E_1 \times E_2) \otimes R}(a | V_1 \times V_2)` to $`\det_{E_1 \otimes R}(a | V_1)`. -/
 theorem map_fst_smulDetBaseChange_prodModule
     (h : Module.finrank E₁ V₁ = Module.finrank E₂ V₂) (a : k ⊗[F] R) :
     Algebra.TensorProduct.map (AlgHom.fst F E₁ E₂) (AlgHom.id F R)
@@ -71,9 +78,10 @@ theorem map_fst_smulDetBaseChange_prodModule
     (b₁.prodModule (Module.finBasisOfFinrankEq E₂ V₂ h.symm)) b₁ (fun x i j ↦ ?_) a
   simp [LinearMap.toMatrix_apply]
 
-/-- **The second component of the determinant after base change over a product of rings.** If
-`V₁` and `V₂` are free of the same finite rank, then for `a ∈ k ⊗_F R`, `snd ⊗ id` sends
-`det_{(E₁ × E₂) ⊗ R}(a | V₁ × V₂)` to `det_{E₂ ⊗ R}(a | V₂)`. -/
+/-- *The second component of the determinant after base change over a product of rings.* If
+{lean}`V₁` and {lean}`V₂` are free of the same finite rank, then for $`a \in k \otimes_F R`,
+$`\operatorname{snd} \otimes \operatorname{id}` sends
+$`\det_{(E_1 \times E_2) \otimes R}(a | V_1 \times V_2)` to $`\det_{E_2 \otimes R}(a | V_2)`. -/
 theorem map_snd_smulDetBaseChange_prodModule
     (h : Module.finrank E₁ V₁ = Module.finrank E₂ V₂) (a : k ⊗[F] R) :
     Algebra.TensorProduct.map (AlgHom.snd F E₁ E₂) (AlgHom.id F R)
@@ -87,9 +95,11 @@ theorem map_snd_smulDetBaseChange_prodModule
     ((Module.finBasisOfFinrankEq E₁ V₁ rfl).prodModule b₂) b₂ (fun x i j ↦ ?_) a
   simp [LinearMap.toMatrix_apply]
 
-/-- **The determinant after base change over a product of rings.** If `V₁` and `V₂` are free of
-the same finite rank, then for `a ∈ k ⊗_F R`, under `(E₁ × E₂) ⊗ R ≃ (E₁ ⊗ R) × (E₂ ⊗ R)`,
-`det_{(E₁ × E₂) ⊗ R}(a | V₁ × V₂) = (det_{E₁ ⊗ R}(a | V₁), det_{E₂ ⊗ R}(a | V₂))`. -/
+/-- *The determinant after base change over a product of rings.* If {lean}`V₁` and {lean}`V₂` are
+free of the same finite rank, then for $`a \in k \otimes_F R`, under
+$`(E_1 \times E_2) \otimes R \simeq (E_1 \otimes R) \times (E_2 \otimes R)`,
+$`\det_{(E_1 \times E_2) \otimes R}(a | V_1 \times V_2) = (\det_{E_1 \otimes R}(a | V_1), \det_{E_2 \otimes R}(a | V_2))`.
+-/
 theorem prodLeft_smulDetBaseChange_prodModule
     (h : Module.finrank E₁ V₁ = Module.finrank E₂ V₂) (a : k ⊗[F] R) :
     TensorProduct.prodLeft F F E₁ E₂ R (smulDetBaseChange F (E₁ × E₂) k (V₁ × V₂) R a) =

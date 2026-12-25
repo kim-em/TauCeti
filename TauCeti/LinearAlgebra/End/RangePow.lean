@@ -10,31 +10,37 @@ public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Abel
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilising ranges of iterates
 
-Once the decreasing chain `range f ⊇ range f² ⊇ ⋯` of an endomorphism `f` stops at stage `n`, the
-kernel and the range of `f ^ n` together span the module. This is the case `g = f ^ n` of the
-fact that the kernel and the range of any endomorphism `g` with `range (g ^ 2) = range g` together
-span the module. Unlike Mathlib's `LinearMap.eventually_codisjoint_ker_pow_range_pow`, no Artinian
-hypothesis is needed: it only serves to make the chain stop. If the kernel chain has also
-stopped, the endomorphism restricts to a bijection on the stable range, giving the invertible
-part of the Fitting splitting without finite-length assumptions.
-If the stable kernel is finite dimensional and complementary to the stable range, then
-`LinearMap.finrank_quotient_range_eq_finrank_ker_of_isCompl_pow` identifies the kernel and
+Once the decreasing chain
+$`\operatorname{range} f \supseteq \operatorname{range} f^2 \supseteq \cdots` of an endomorphism
+$`f` stops at stage $`n`, the kernel and the range of $`f^n` together span the module. This is the
+case $`g = f^n` of the fact that the kernel and the range of any endomorphism $`g` with
+$`\operatorname{range}(g^2) = \operatorname{range} g` together span the module. Unlike Mathlib's
+{name (scope := "Mathlib.RingTheory.Artinian.Module")}`LinearMap.eventually_codisjoint_ker_pow_range_pow`,
+no Artinian hypothesis is needed: it only serves to make the chain stop. If the kernel chain has
+also stopped, the endomorphism restricts to a bijection on the stable range, giving the invertible
+part of the Fitting splitting without finite-length assumptions. If the stable kernel is finite
+dimensional and complementary to the stable range, then
+{forward}`LinearMap.finrank_quotient_range_eq_finrank_ker_of_isCompl_pow` identifies the kernel and
 cokernel dimensions without requiring the whole space to be finite dimensional.
 
-For linear maps `i : N →ₗ[R] M` and `q : M →ₗ[R] N`, surjectivity of `q.comp i` makes the kernel
-and range of `i.comp q` codisjoint (`LinearMap.codisjoint_ker_range_comp_of_surjective`), and
-bijectivity makes them complementary (`LinearMap.isCompl_ker_range_comp_of_bijective`).
+For linear maps $`i` from $`N` to $`M` and $`q` from $`M` to $`N`, surjectivity of $`q \circ i`
+makes the kernel and range of $`i \circ q` codisjoint
+({forward}`LinearMap.codisjoint_ker_range_comp_of_surjective`), and bijectivity makes them
+complementary ({forward}`LinearMap.isCompl_ker_range_comp_of_bijective`).
 
-For an endomorphism `T` and a submodule `I` that `T` maps onto itself, every power of `T` maps `I`
-onto itself (`Module.End.map_pow_eq_self`), and if `T` is moreover injective on `I` then so is
-every power (`Module.End.disjoint_ker_pow`); `T` is then a bijection of `I`
-(`Module.End.bijOn_iff_map_eq_and_disjoint`). Given in addition a submodule `K` with `M = K + I`
-that `T ^ c` kills, `I` is the range and `K` is the kernel of `T ^ c`
-(`Module.End.range_pow_eq_of_codisjoint`, `Module.End.ker_pow_eq_of_codisjoint`).
+For an endomorphism $`T` and a submodule $`I` that $`T` maps onto itself, every power of $`T` maps
+$`I` onto itself ({forward}`Module.End.map_pow_eq_self`), and if $`T` is moreover injective on $`I`
+then so is every power ({forward}`Module.End.disjoint_ker_pow`); $`T` is then a bijection of $`I`
+({forward}`Module.End.bijOn_iff_map_eq_and_disjoint`). Given in addition a submodule $`K` with
+$`M = K + I` that $`T^c` kills, $`I` is the range and $`K` is the kernel of $`T^c`
+({forward}`Module.End.range_pow_eq_of_codisjoint`, {forward}`Module.End.ker_pow_eq_of_codisjoint`).
 -/
 
 public section
@@ -58,7 +64,7 @@ theorem mapsTo_range_pow (f : Module.End R M) (n : ℕ) :
   rintro x ⟨y, rfl⟩
   exact ⟨f y, ((Commute.self_pow f n).apply_apply y).symm⟩
 
-/-- Restricting an endomorphism to the kernel of its `n`th power gives an endomorphism
+/-- Restricting an endomorphism to the kernel of its {lean}`n`th power gives an endomorphism
 annihilated by the same power. -/
 theorem pow_restrict_ker_pow_eq_zero (f : Module.End R M) (n : ℕ)
     (h : ∀ x ∈ ker (f ^ n), f x ∈ ker (f ^ n) := f.mapsTo_ker_pow n) :
@@ -67,7 +73,7 @@ theorem pow_restrict_ker_pow_eq_zero (f : Module.End R M) (n : ℕ)
   ext x
   exact mem_ker.mp x.property
 
-/-- If the range of `f ^ (n + 1)` equals that of `f ^ n`, the ranges of all higher powers of `f`
+/-- If the range of $`f^{n + 1}` equals that of $`f^n`, the ranges of all higher powers of {lean}`f`
 equal it too. -/
 theorem range_pow_add_eq_of_range_pow_succ_eq (h : range (f ^ (n + 1)) = range (f ^ n)) (m : ℕ) :
     range (f ^ (n + m)) = range (f ^ n) := by
@@ -83,8 +89,8 @@ section AddCommGroup
 
 variable {N : Type*} [Semiring R] [AddCommGroup M] [Module R M] {f : Module.End R M} {n : ℕ}
 
-/-- If the range of `f ^ 2` equals that of `f`, the kernel and the range of `f` together span the
-module. -/
+/-- If the range of $`f^2` equals that of {lean}`f`, the kernel and the range of {lean}`f` together
+span the module. -/
 theorem codisjoint_ker_range_of_range_sq_eq (h : range (f ^ 2) = range f) :
     Codisjoint (ker f) (range f) := by
   refine Submodule.codisjoint_iff_exists_add_eq.mpr fun x => ?_
@@ -92,7 +98,7 @@ theorem codisjoint_ker_range_of_range_sq_eq (h : range (f ^ 2) = range f) :
   rw [sq, mul_apply_eq_comp] at hz
   exact ⟨x - f z, f z, by simp [hz], mem_range_self f z, sub_add_cancel x _⟩
 
-/-- Surjectivity of `q.comp i` makes the kernel and range of `i.comp q` codisjoint. -/
+/-- Surjectivity of {lean}`q.comp i` makes the kernel and range of {lean}`i.comp q` codisjoint. -/
 theorem codisjoint_ker_range_comp_of_surjective [AddCommMonoid N] [Module R N]
     (i : N →ₗ[R] M) (q : M →ₗ[R] N) (h : Function.Surjective (q.comp i)) :
     Codisjoint (ker (i.comp q)) (range (i.comp q)) := by
@@ -103,7 +109,7 @@ theorem codisjoint_ker_range_comp_of_surjective [AddCommMonoid N] [Module R N]
   simp only [range_comp_of_range_eq_top _ hq,
     range_comp_of_range_eq_top _ (range_eq_top_of_surjective _ h)]
 
-/-- Bijectivity of `q.comp i` makes the kernel and range of `i.comp q` complementary. -/
+/-- Bijectivity of {lean}`q.comp i` makes the kernel and range of {lean}`i.comp q` complementary. -/
 theorem isCompl_ker_range_comp_of_bijective [AddCommMonoid N] [Module R N]
     (i : N →ₗ[R] M) (q : M →ₗ[R] N) (h : Function.Bijective (q.comp i)) :
     IsCompl (ker (i.comp q)) (range (i.comp q)) := by
@@ -114,7 +120,7 @@ theorem isCompl_ker_range_comp_of_bijective [AddCommMonoid N] [Module R N]
     hinj.of_comp (by simpa only [comp_apply, map_zero] using mem_ker.mp hx)
   rw [comp_apply, h.injective hz, map_zero]
 
-/-- If the range of `f ^ (n + 1)` equals that of `f ^ n`, the kernel and the range of `f ^ n`
+/-- If the range of $`f^{n + 1}` equals that of $`f^n`, the kernel and the range of $`f^n`
 together span the module. -/
 theorem codisjoint_ker_pow_range_pow_of_range_pow_succ_eq
     (h : range (f ^ (n + 1)) = range (f ^ n)) :
@@ -128,7 +134,7 @@ section Ring
 
 variable [Ring R] [AddCommGroup M] [Module R M]
 
-/-- If both the kernel and range chains stop at `n`, the endomorphism restricts to a
+/-- If both the kernel and range chains stop at {lean}`n`, the endomorphism restricts to a
 bijection on the stable range. This is the invertible part of the Fitting decomposition;
 no finite-length hypothesis is required once stabilization is known. -/
 theorem bijective_restrict_range_pow_of_stable (f : Module.End R M) (n : ℕ)
@@ -157,8 +163,8 @@ theorem bijective_restrict_range_pow_of_stable (f : Module.End R M) (n : ℕ)
 
 end Ring
 
-/-- If the kernel and range chains of an endomorphism stop at `n` with complementary values
-and the kernel of `f ^ n` is finite dimensional, then the kernel and cokernel of `f` have equal
+/-- If the kernel and range chains of an endomorphism stop at {lean}`n` with complementary values
+and the kernel of $`f^n` is finite dimensional, then the kernel and cokernel of {lean}`f` have equal
 dimensions. The ambient space need not be finite dimensional. -/
 theorem finrank_quotient_range_eq_finrank_ker_of_isCompl_pow {K V : Type*} [DivisionRing K]
     [AddCommGroup V] [Module K V] (f : Module.End K V) {n : ℕ}
@@ -221,13 +227,14 @@ section Semiring
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {T : Module.End R M}
   {K I : Submodule R M} {c : ℕ}
 
-/-- If `T` maps a submodule onto itself, so does every power of `T`. -/
+/-- If {lean}`T` maps a submodule onto itself, so does every power of {lean}`T`. -/
 theorem map_pow_eq_self (hI : I.map T = I) (n : ℕ) : I.map (T ^ n) = I := by
   induction n with
   | zero => rw [pow_zero, one_eq_id, Submodule.map_id]
   | succ n ih => rw [pow_succ, mul_eq_comp, Submodule.map_comp, hI, ih]
 
-/-- If `T` maps a submodule `I` into itself and is injective on it, so is every power of `T`. -/
+/-- If {lean}`T` maps a submodule {lean}`I` into itself and is injective on it, so is every power of
+{lean}`T`. -/
 theorem disjoint_ker_pow (hI : I.map T ≤ I) (hd : Disjoint I (ker T)) (n : ℕ) :
     Disjoint I (ker (T ^ n)) := by
   induction n with
@@ -239,15 +246,15 @@ theorem disjoint_ker_pow (hI : I.map T ≤ I) (hd : Disjoint I (ker T)) (n : ℕ
       rwa [mem_ker, ← mul_apply_eq_comp, ← pow_succ]
     exact Submodule.disjoint_def.1 hd x hx (Submodule.disjoint_def.1 ih _ hTxI hTx')
 
-/-- If `M = K + I` with `T ^ c` killing `K` and `T` mapping `I` onto itself, then `I` is the range
-of `T ^ c`. -/
+/-- If $`M = K + I` with $`T^c` killing {lean}`K` and {lean}`T` mapping {lean}`I` onto itself, then
+{lean}`I` is the range of $`T^c`. -/
 theorem range_pow_eq_of_codisjoint (hKI : Codisjoint K I) (hK : K ≤ ker (T ^ c))
     (hI : I.map T = I) : range (T ^ c) = I := by
   rw [range_eq_map, ← codisjoint_iff.1 hKI, Submodule.map_sup, map_pow_eq_self hI,
     le_ker_iff_map.1 hK, bot_sup_eq]
 
-/-- If `M = K + I` with `T ^ c` killing `K` and `T` injective on the `T`-stable submodule `I`, then
-`K` is the kernel of `T ^ c`. -/
+/-- If $`M = K + I` with $`T^c` killing {lean}`K` and {lean}`T` injective on the {lean}`T`-stable
+submodule {lean}`I`, then {lean}`K` is the kernel of $`T^c`. -/
 theorem ker_pow_eq_of_codisjoint (hKI : Codisjoint K I) (hK : K ≤ ker (T ^ c))
     (hI : I.map T ≤ I) (hd : Disjoint I (ker T)) : ker (T ^ c) = K := by
   refine le_antisymm (fun x hx ↦ ?_) hK
@@ -264,8 +271,8 @@ section Ring
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] {T : Module.End R M}
   {I : Submodule R M}
 
-/-- A submodule is mapped bijectively onto itself by `T` exactly when `T` maps it onto itself and
-is injective on it. -/
+/-- A submodule is mapped bijectively onto itself by {lean}`T` exactly when {lean}`T` maps it onto
+itself and is injective on it. -/
 theorem bijOn_iff_map_eq_and_disjoint :
     Set.BijOn T I I ↔ I.map T = I ∧ Disjoint I (ker T) := by
   refine ⟨fun h ↦ ⟨SetLike.coe_injective (by rw [Submodule.map_coe]; exact h.image_eq),

@@ -7,53 +7,55 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 public import TauCeti.LinearAlgebra.End.MonodromyFiltration.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive decomposition of a monodromy filtration
 
-Let `F` be a monodromy filtration of an endomorphism `N` of a module over a ring, centred at
-`c`. For `r ≥ 0` the power `N ^ r` induces an isomorphism `gr_{c + r} ≅ gr_{c - r}`, and the
-preimage under it of the primitive part `P_{c - r} = ker (N : gr_{c - r} → gr_{c - r - 2})`
-consists of the classes at the top of the `N`-strings of length `r + 1`. Each such string has
-one class in each degree `c + r, c + r - 2, …, c - r`. The **primitive decomposition**
-(Deligne, *Weil II*, 1.6.4) says that every graded piece is the direct sum of the pieces of these
+Let $`F` be a monodromy filtration of an endomorphism $`N` of a module over a ring, centred at
+$`c`. For $`r \ge 0` the power $`N^r` induces an isomorphism $`gr_{c + r} \cong gr_{c - r}`, and the
+preimage under it of the primitive part $`P_{c - r} = \ker (N : gr_{c - r} \to gr_{c - r - 2})`
+consists of the classes at the top of the $`N`-strings of length $`r + 1`. Each such string has
+one class in each degree $`c + r, c + r - 2, \ldots, c - r`. The *primitive decomposition*
+(Deligne, _Weil II_, 1.6.4) says that every graded piece is the direct sum of the pieces of these
 strings that it contains:
-`gr_i = ⊕_{r - 2 a = i - c} N ^ a (N ^ r)⁻¹ P_{c - r}`.
-The summands with `a > r` vanish, so the summands that can be nonzero are those with
-`r ≥ |i - c|` and `r ≡ i - c` modulo `2`, and for `c = 0` this is the decomposition
-`gr_i = ⊕_{j ≥ |i|, j ≡ i mod 2} N ^ ((j - i) / 2) (N ^ j)⁻¹ P_{-j}`.
+$`gr_i = \bigoplus_{r - 2a = i - c} N^a (N^r)^{-1} P_{c - r}`.
+The summands with $`a > r` vanish, so the summands that can be nonzero are those with
+$`r \ge |i - c|` and $`r \equiv i - c` modulo $`2`, and for $`c = 0` this is the decomposition
+$`gr_i = \bigoplus_{j \ge |i|,\ j \equiv i \bmod 2} N^{(j - i)/2} (N^j)^{-1} P_{-j}`.
 
-The decomposition is the linear algebra that organizes the graded pieces of a monodromy
-filtration into `N`-strings; in characteristic zero it is the input for the `𝔰𝔩₂`-action on the
-associated graded whose lowering operator is induced by `N`.
+The decomposition is the linear algebra that organizes the graded pieces of a monodromy filtration
+into $`N`-strings; in characteristic zero it is the input for the $`\mathfrak{sl}_2`-action on the
+associated graded whose lowering operator is induced by $`N`.
 
 ## Main definitions and results
 
-* `Module.End.IsMonodromyFiltration.iSup_map_pow_inf_comap_pow_sup`: without quotients, the step
-  `F i` is spanned modulo `F (i - 1)` by the images under `N ^ a` of the vectors
-  `y ∈ F (c + r)` with `N ^ (r + 1) y ∈ F (c - r - 3)`, for `r - 2 a = i - c`.
-* `Module.End.IsMonodromyFiltration.pow_apply_mem_of_sum_mem`: without quotients, these images
-  are independent modulo `F (i - 1)`.
-* `Module.End.mk_mem_map_comap_primitivePart_iff` and
-  `Module.End.map_comap_primitivePart_eq_bot`: the summands of the decomposition, described by
-  representatives, and the vanishing of those with `a > r`.
-* `Module.End.IsMonodromyFiltration.isInternal_map_comap_primitivePart`: the primitive
+* {forward}`Module.End.IsMonodromyFiltration.iSup_map_pow_inf_comap_pow_sup`: without quotients, the
+  step $`F(i)` is spanned modulo $`F(i - 1)` by the images under $`N^a` of the vectors
+  $`y \in F (c + r)` with $`N^{r + 1} y \in F (c - r - 3)`, for $`r - 2a = i - c`.
+* {forward}`Module.End.IsMonodromyFiltration.pow_apply_mem_of_sum_mem`: without quotients, these
+  images are independent modulo $`F(i - 1)`.
+* {forward}`Module.End.mk_mem_map_comap_primitivePart_iff` and
+  {forward}`Module.End.map_comap_primitivePart_eq_bot`: the summands of the decomposition, described
+  by representatives, and the vanishing of those with $`a > r`.
+* {forward}`Module.End.IsMonodromyFiltration.isInternal_map_comap_primitivePart`: the primitive
   decomposition, as an internal direct sum decomposition of each graded piece.
 
 ## Implementation notes
 
-Both the spanning and the independence are proved by descending induction on the degree, from
-the recursive decomposition `Module.End.IsMonodromyFiltration.inf_comap_pow_sup_map`,
-`Module.End.IsMonodromyFiltration.inf_comap_pow_inf_map_sup` and
-`Module.End.IsMonodromyFiltration.map_sup_of_lt`. In degrees `i ≥ c - 1`, `N` is injective on
-`gr_{i + 2}` (as `i + 2 > c`), which carries independence from the degree `i + 2` down to `i`;
-further below the centre the isomorphism `N ^ r : gr_{c + r} ≅ gr_{c - r}` transports it from
-above.
-Everything holds for modules over an arbitrary ring.
+Both the spanning and the independence are proved by descending induction on the degree, from the
+recursive decomposition {name}`Module.End.IsMonodromyFiltration.inf_comap_pow_sup_map`,
+{name}`Module.End.IsMonodromyFiltration.inf_comap_pow_inf_map_sup` and
+{name}`Module.End.IsMonodromyFiltration.map_sup_of_lt`. In degrees $`i \ge c - 1`, $`N` is injective
+on $`gr_{i + 2}` (as $`i + 2 > c`), which carries independence from the degree $`i + 2` down to
+$`i`; further below the centre the isomorphism $`N^r : gr_{c + r} \cong gr_{c - r}` transports it
+from above. Everything holds for modules over an arbitrary ring.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS **52** (1980), §1.6, 1.6.4.
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS *52* (1980), §1.6, 1.6.4.
 -/
 
 public section
@@ -65,10 +67,11 @@ namespace Module.End
 variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V] {N : Module.End R V}
   {F : ℤ → Submodule R V}
 
-/-- The summand `N ^ a (N ^ r)⁻¹ P_d` of the graded piece `gr_i`, the image under
-`N ^ a : gr_b → gr_i` of the preimage of the primitive part `P_d` under `N ^ r : gr_b → gr_d`,
-consists of the classes of the vectors `N ^ a y` with `y ∈ F b` and `N ^ (r + 1) y ∈ F (d - 3)`:
-the class of `x ∈ F i` lies in it exactly when `x` is such a vector modulo `F (i - 1)`. -/
+/-- The summand $`N^a (N^r)^{-1} P_d` of the graded piece $`gr_i`, the image under
+$`N^a : gr_b \to gr_i` of the preimage of the primitive part $`P_d` under $`N^r : gr_b \to gr_d`,
+consists of the classes of the vectors $`N^a y` with $`y \in F b` and $`N^{r + 1} y \in F (d - 3)`:
+the class of $`x \in F i` lies in it exactly when {lean}`x` is such a vector modulo
+{lean}`F (i - 1)`. -/
 theorem mk_mem_map_comap_primitivePart_iff (hF : ∀ a, (F a).map N ≤ F (a - 2)) {b d i : ℤ}
     {r a : ℕ} (hd : b - 2 * r = d) (hi : b - 2 * a = i) (x : F i) :
     Submodule.Quotient.mk x ∈ ((N.primitivePart hF d).comap
@@ -91,8 +94,9 @@ theorem mk_mem_map_comap_primitivePart_iff (hF : ∀ a, (F a).map N ≤ F (a - 2
     · rw [gradedPiecePowMap_mk, Submodule.Subquotient.mk_eq_mk_iff, ← hxw]
       simpa using neg_mem hw
 
-/-- A vector `y` with `N ^ (r + 1) y ∈ F (d - 3)` is sent by `N ^ a`, for `a > r`, into
-`F (d + 2 r - 2 a - 1)`: the string through the class of `y` stops after `r` steps. -/
+/-- A vector {lean}`y` with $`N^{r + 1} y \in F (d - 3)` is sent by $`N^a`, for $`a > r`, into
+{lean}`F (d + 2 * r - 2 * a - 1)`: the string through the class of {lean}`y` stops after {lean}`r`
+steps. -/
 private theorem pow_apply_mem_of_lt (hF : ∀ a, (F a).map N ≤ F (a - 2)) {r a : ℕ} {d : ℤ}
     (hra : r < a) {y : V} (hy : (N ^ (r + 1)) y ∈ F (d - 3)) :
     (N ^ a) y ∈ F (d + 2 * r - 2 * a - 1) := by
@@ -101,8 +105,8 @@ private theorem pow_apply_mem_of_lt (hF : ∀ a, (F a).map N ≤ F (a - 2)) {r a
   push_cast [Nat.cast_sub (show r + 1 ≤ a by omega)]
   ring
 
-/-- The summand `N ^ a (N ^ r)⁻¹ P_d` of `gr_i` vanishes when `a > r`: the `N`-strings through
-the classes of `(N ^ r)⁻¹ P_d` have length `r + 1`. -/
+/-- The summand $`N^a (N^r)^{-1} P_d` of $`gr_i` vanishes when $`a > r`: the {lean}`N`-strings
+through the classes of $`(N^r)^{-1} P_d` have length $`r + 1`. -/
 theorem map_comap_primitivePart_eq_bot (hF : ∀ a, (F a).map N ≤ F (a - 2)) {b d i : ℤ}
     {r a : ℕ} (hd : b - 2 * r = d) (hi : b - 2 * a = i) (hra : r < a) :
     ((N.primitivePart hF d).comap (N.gradedPiecePowMap hF r hd)).map
@@ -121,7 +125,8 @@ namespace IsMonodromyFiltration
 variable {c : ℤ}
 
 /-- Descending induction on the degree: a property of the degrees that holds wherever
-`F (i - 1)` is everything, and descends from the degree `i + 2` to `i`, holds in every degree. -/
+{lean}`F (i - 1)` is everything, and descends from the degree $`i + 2` to {lean}`i`, holds in every
+degree. -/
 private theorem descending_induction (hF : N.IsMonodromyFiltration c F) {P : ℤ → Prop}
     (top : ∀ i, F (i - 1) = ⊤ → P i) (step : ∀ i, P (i + 2) → P i) (i : ℤ) : P i := by
   obtain ⟨B, hB⟩ := hF.exists_eq_top_and_eq_bot
@@ -132,8 +137,8 @@ private theorem descending_induction (hF : N.IsMonodromyFiltration c F) {P : ℤ
   | zero => exact fun i hi => top i ((hB _).1 (by omega))
   | succ m ih => exact fun i _ => step i (ih (i + 2) (by omega))
 
-/-- If `N` maps `F (i + 2)` into the span of the summands of the primitive decomposition of
-`F (i + 2)`, it maps it into the span of those of `F i`. -/
+/-- If {lean}`N` maps {lean}`F (i + 2)` into the span of the summands of the primitive decomposition
+of {lean}`F (i + 2)`, it maps it into the span of those of {lean}`F i`. -/
 private theorem map_le_iSup_sup (hF : N.IsMonodromyFiltration c F) {i : ℤ}
     (hi : F (i + 2) ≤ (⨆ p : {p : ℕ × ℕ // (p.1 : ℤ) - 2 * p.2 = i + 2 - c},
       (F (c + p.val.1) ⊓ (F (c - p.val.1 - 3)).comap (N ^ (p.val.1 + 1))).map (N ^ p.val.2)) ⊔
@@ -148,9 +153,9 @@ private theorem map_le_iSup_sup (hF : N.IsMonodromyFiltration c F) {i : ℤ}
   refine le_iSup_of_le ⟨(p.val.1, p.val.2 + 1), by push_cast; linarith [p.property]⟩ ?_
   rw [← Submodule.map_comp, ← mul_eq_comp, ← pow_succ']
 
-/-- **Primitive decomposition, spanning.** Modulo `F (i - 1)`, the step `F i` of a monodromy
-filtration centred at `c` is spanned by the images under `N ^ a` of the vectors
-`y ∈ F (c + r)` with `N ^ (r + 1) y ∈ F (c - r - 3)`, for `r - 2 a = i - c`. -/
+/-- *Primitive decomposition, spanning.* Modulo {lean}`F (i - 1)`, the step {lean}`F i` of a
+monodromy filtration centred at {lean}`c` is spanned by the images under $`N^a` of the vectors
+$`y \in F (c + r)` with $`N^{r + 1} y \in F (c - r - 3)`, for $`r - 2a = i - c`. -/
 theorem iSup_map_pow_inf_comap_pow_sup (hF : N.IsMonodromyFiltration c F) (i : ℤ) :
     (⨆ p : {p : ℕ × ℕ // (p.1 : ℤ) - 2 * p.2 = i - c},
       (F (c + p.val.1) ⊓ (F (c - p.val.1 - 3)).comap (N ^ (p.val.1 + 1))).map (N ^ p.val.2)) ⊔
@@ -175,23 +180,23 @@ theorem iSup_map_pow_inf_comap_pow_sup (hF : N.IsMonodromyFiltration c F) (i : �
       refine sup_le (le_sup_of_le_left (le_iSup_of_le ⟨(r, 0), by push_cast; ring⟩ ?_)) hN
       simp [Module.End.one_eq_id]
 
-/-- The hypothesis of the independence statements below: `y a` is zero or lies in the summand
-`(r, a)` of the degree `i` for the `r` with `r - 2 a = i - c`, that is,
-`y a ∈ F (c + r)` with `N ^ (r + 1) (y a) ∈ F (c - r - 3)`. -/
+/-- The hypothesis of the independence statements below: $`y(a)` is zero or lies in the summand
+$`(r, a)` of the degree {lean}`i` for the $`r` with $`r - 2a = i - c`, that is,
+$`y a \in F (c + r)` with $`N^{r + 1} (y a) \in F (c - r - 3)`. -/
 private def IsSummandFamily (N : Module.End R V) (F : ℤ → Submodule R V) (c i : ℤ) (n : ℕ)
     (y : ℕ → V) : Prop :=
   ∀ a < n, y a = 0 ∨
     ∃ r : ℕ, (r : ℤ) - 2 * a = i - c ∧ y a ∈ F (c + r) ⊓ (F (c - r - 3)).comap (N ^ (r + 1))
 
-/-- The conclusion of the independence statements below, for the degree `i`: if the sum of the
-images `N ^ a (y a)` of a family of vectors of the summands lies in `F (i - 1)`, so does each
+/-- The conclusion of the independence statements below, for the degree {lean}`i`: if the sum of the
+images $`N^a (y(a))` of a family of vectors of the summands lies in {lean}`F (i - 1)`, so does each
 image. -/
 private def IndepAt (N : Module.End R V) (F : ℤ → Submodule R V) (c i : ℤ) : Prop :=
   ∀ (n : ℕ) (y : ℕ → V), IsSummandFamily N F c i n y →
     ∑ a ∈ Finset.range n, (N ^ a) (y a) ∈ F (i - 1) → ∀ a < n, (N ^ a) (y a) ∈ F (i - 1)
 
-/-- The image under `N ^ a` of a vector of the summand `(r, a)` lies in the degree
-`c + r - 2 a`. -/
+/-- The image under $`N^a` of a vector of the summand $`(r, a)` lies in the degree
+$`c + r - 2a`. -/
 private theorem pow_apply_mem_of_isSummandFamily (hF : N.IsMonodromyFiltration c F) {i : ℤ}
     {n : ℕ} {y : ℕ → V} (hy : IsSummandFamily N F c i n y) {a : ℕ} (ha : a < n) :
     (N ^ a) (y a) ∈ F i := by
@@ -199,8 +204,8 @@ private theorem pow_apply_mem_of_isSummandFamily (hF : N.IsMonodromyFiltration c
   · simp [h]
   · exact hF.le_comap_pow (by omega) hy
 
-/-- Shifting a summand family: the vectors `y (k + a)` of a family of degree `i` form a family
-of degree `i + 2 k`. -/
+/-- Shifting a summand family: the vectors {lean}`y (k + a)` of a family of degree {lean}`i` form a
+family of degree {lean}`i + 2 * k`. -/
 private theorem IsSummandFamily.shift {c i j : ℤ} {m : ℕ} {y : ℕ → V}
     (hy : IsSummandFamily N F c i m y) {k n : ℕ} (hkn : k + n ≤ m) (hj : i + 2 * k = j) :
     IsSummandFamily N F c j n fun a => y (k + a) := fun a ha => by
@@ -208,14 +213,16 @@ private theorem IsSummandFamily.shift {c i j : ℤ} {m : ℕ} {y : ℕ → V}
   · exact Or.inl h
   · exact Or.inr ⟨r, by push_cast at hr; omega, hy⟩
 
-/-- The sum of the images `N ^ a (y a)` of a summand family of the degree `i` lies in `F i`. -/
+/-- The sum of the images $`N^a (y(a))` of a summand family of the degree {lean}`i` lies in
+{lean}`F i`. -/
 private theorem sum_pow_apply_mem_of_isSummandFamily (hF : N.IsMonodromyFiltration c F)
     {i : ℤ} {n : ℕ} {y : ℕ → V} (hy : IsSummandFamily N F c i n y) :
     ∑ a ∈ Finset.range n, (N ^ a) (y a) ∈ F i :=
   sum_mem fun _ ha => hF.pow_apply_mem_of_isSummandFamily hy (Finset.mem_range.1 ha)
 
-/-- The inductive step of the independence: in degrees `i ≥ c - 1` it descends from the degree
-`i + 2` to the degree `i`, since `N` is injective on `gr_{i + 2}` (as `i + 2 > c`). -/
+/-- The inductive step of the independence: in degrees $`i \ge c - 1` it descends from the degree
+$`i + 2` to the degree {lean}`i`, since {lean}`N` is injective on $`gr_{i + 2}` (as $`i + 2 > c`).
+-/
 private theorem indepAt_of_indepAt_add_two (hF : N.IsMonodromyFiltration c F) {i : ℤ}
     (hi : c - 1 ≤ i) (ih : IndepAt N F c (i + 2)) : IndepAt N F c i := by
   rintro (_ | n) y hy hsum a ha
@@ -249,7 +256,7 @@ private theorem indepAt_of_indepAt_add_two (hF : N.IsMonodromyFiltration c F) {i
   rw [pow_succ', _root_.mul_apply_eq_comp, Nat.add_comm a 1]
   exact hF.monotone (by omega) (hF.map_le _ (mem_map_of_mem this))
 
-/-- Independence at and above the degree `c - 1`, by descending induction. -/
+/-- Independence at and above the degree $`c - 1`, by descending induction. -/
 private theorem indepAt_of_le (hF : N.IsMonodromyFiltration c F) {i : ℤ} (hi : c - 1 ≤ i) :
     IndepAt N F c i := by
   induction i using hF.descending_induction with
@@ -259,8 +266,8 @@ private theorem indepAt_of_le (hF : N.IsMonodromyFiltration c F) {i : ℤ} (hi :
     exact mem_top
   | step i ih => exact hF.indepAt_of_indepAt_add_two hi (ih (by omega))
 
-/-- Independence in every degree: below `c - 1`, the summands `(r, a)` with `a < c - i` vanish,
-and `N ^ (c - i)` carries the others injectively from the degree `2 c - i`. -/
+/-- Independence in every degree: below $`c - 1`, the summands $`(r, a)` with $`a < c - i` vanish,
+and $`N^{c - i}` carries the others injectively from the degree {lean}`2 * c - i`. -/
 private theorem indepAt (hF : N.IsMonodromyFiltration c F) (i : ℤ) : IndepAt N F c i := by
   rcases le_or_gt (c - 1) i with hi | hi
   · exact hF.indepAt_of_le hi
@@ -295,10 +302,10 @@ private theorem indepAt (hF : N.IsMonodromyFiltration c F) (i : ℤ) : IndepAt N
   rw [pow_add, _root_.mul_apply_eq_comp]
   exact hF.le_comap_pow (by omega) (hup b (by omega))
 
-/-- **Primitive decomposition, independence.** If a finite sum of vectors `N ^ a y_p` lies in
-`F (i - 1)`, where `p = (r, a)` runs over distinct pairs with `r - 2 a = i - c`, and
-`y_p ∈ F (c + r)` with `N ^ (r + 1) y_p ∈ F (c - r - 3)`, then each `N ^ a y_p` lies in
-`F (i - 1)`. -/
+/-- *Primitive decomposition, independence.* If a finite sum of vectors $`N^a y_p` lies in
+{lean}`F (i - 1)`, where $`p = (r, a)` runs over distinct pairs with $`r - 2a = i - c`, and
+$`y_p \in F (c + r)` with $`N^{r + 1} y_p \in F (c - r - 3)`, then each $`N^a y_p` lies in
+{lean}`F (i - 1)`. -/
 theorem pow_apply_mem_of_sum_mem (hF : N.IsMonodromyFiltration c F) {i : ℤ}
     (s : Finset {p : ℕ × ℕ // (p.1 : ℤ) - 2 * p.2 = i - c}) (y : {p : ℕ × ℕ //
       (p.1 : ℤ) - 2 * p.2 = i - c} → V)
@@ -337,12 +344,12 @@ theorem pow_apply_mem_of_sum_mem (hF : N.IsMonodromyFiltration c F) {i : ℤ}
   rw [← hy'p p hp]
   exact hF.indepAt i _ y' hfam (hsum' ▸ hsum) p.val.2 (hn p hp)
 
-/-- **Primitive decomposition** (Deligne, *Weil II*, 1.6.4). For a monodromy filtration `F` of
-`N` centred at `c`, each graded piece `gr_i` is the internal direct sum of the summands
-`N ^ a (N ^ r)⁻¹ P_{c - r}`, for the pairs `(r, a)` of natural numbers with `r - 2 a = i - c`:
-the images under `N ^ a : gr_{c + r} → gr_i` of the preimages of the primitive parts
-`P_{c - r}` under the isomorphisms `N ^ r : gr_{c + r} ≅ gr_{c - r}`. The summands with `a > r`
-are zero, by `Module.End.map_comap_primitivePart_eq_bot`. -/
+/-- *Primitive decomposition* (Deligne, _Weil II_, 1.6.4). For a monodromy filtration {lean}`F` of
+{lean}`N` centred at {lean}`c`, each graded piece $`gr_i` is the internal direct sum of the summands
+$`N^a (N^r)^{-1} P_{c - r}`, for the pairs $`(r, a)` of natural numbers with $`r - 2a = i - c`:
+the images under $`N^a : gr_{c + r} \to gr_i` of the preimages of the primitive parts
+$`P_{c - r}` under the isomorphisms $`N^r : gr_{c + r} \cong gr_{c - r}`. The summands with $`a > r`
+are zero, by {name}`Module.End.map_comap_primitivePart_eq_bot`. -/
 theorem isInternal_map_comap_primitivePart (hF : N.IsMonodromyFiltration c F) (i : ℤ) :
     DirectSum.IsInternal fun p : {p : ℕ × ℕ // (p.1 : ℤ) - 2 * p.2 = i - c} =>
       ((N.primitivePart hF.map_le (c - p.val.1)).comap

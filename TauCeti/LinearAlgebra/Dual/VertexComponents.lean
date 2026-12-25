@@ -10,6 +10,8 @@ import TauCeti.Algebra.Group.Action.Basic
 import TauCeti.Algebra.GroupWithZero.Pi
 import TauCeti.Algebra.Group.Pi.Lemmas
 
+set_option doc.verso true
+
 /-
 Adapted from stage 08 of the unpublished DGAInfinity-11.1-remaining-milestones formalisation by
 The Tau Ceti contributors.
@@ -23,7 +25,7 @@ dual from one vertex to another is the scalar dual of the reversed component of 
 original bimodule. The identification evaluates a right form at the original right
 vertex; its inverse extends by the two endpoint projections.
 
-Open the scope `TauCeti.PiBimodule` to infer commutation with ground scalars from the
+Open the scope TauCeti.PiBimodule to infer commutation with ground scalars from the
 right scalar tower and the commuting vertex actions. The left action may be twisted.
 -/
 

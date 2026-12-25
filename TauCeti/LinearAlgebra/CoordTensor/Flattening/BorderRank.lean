@@ -8,18 +8,21 @@ module
 public import TauCeti.LinearAlgebra.CoordTensor.BorderRank
 public import TauCeti.LinearAlgebra.CoordTensor.Flattening.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening ranks as lower bounds for border rank
 
-Over a field, `TauCeti.CoordTensor.flatRank_le_borderRank` bounds every flattening rank
-by the border rank when the set of all parties is finite and nonempty. The bound includes
-the empty and full cuts. With no parties the scalar `1/2` over `ℚ` has flattening rank one
-but no approximate decomposition, so its border rank is zero.
+Over a field, {forward}`TauCeti.CoordTensor.flatRank_le_borderRank` bounds every flattening rank by
+the border rank when the set of all parties is finite and nonempty. The bound includes the empty and
+full cuts. With no parties the scalar $`1/2` over $`\mathbb{Q}` has flattening rank one but no
+approximate decomposition, so its border rank is zero.
 
 ## References
 
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys 5
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys 5
   (2013), Lemma 7.1(2), p. 29, for the lower bound from independent slices.
 -/
 

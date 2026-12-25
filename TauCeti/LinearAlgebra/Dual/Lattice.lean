@@ -9,29 +9,31 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices in the linear dual
 
-The integral dual of an `R`-submodule of a `K`-module consists of the `K`-linear
-functionals taking values in `R` on that submodule. This construction requires no
-bilinear form on the ambient module. For the span of a finite basis it is the span
-of the dual basis; in particular the dual of a free full lattice is a full lattice.
-An integral basis of a full lattice has a dual integral basis of its integral dual
-(`Module.Basis.dualLatticeOfIsFullLattice`). Over a principal ideal domain every full lattice
-is free, so its integral dual is again full.
+The integral dual of an $`R`-submodule of a $`K`-module consists of the $`K`-linear functionals
+taking values in $`R` on that submodule. This construction requires no bilinear form on the ambient
+module. For the span of a finite basis it is the span of the dual basis; in particular the dual of a
+free full lattice is a full lattice. An integral basis of a full lattice has a dual integral basis
+of its integral dual ({forward}`Module.Basis.dualLatticeOfIsFullLattice`). Over a principal ideal
+domain every full lattice is free, so its integral dual is again full.
 
 Precomposition carries integral duals contravariantly along lattice-preserving
-linear maps, and the integral dual of a homothetic image `c • N` is `c⁻¹` times the
-integral dual of `N`. This is the linear-algebra input to contragredient actions on
+linear maps, and the integral dual of a homothetic image $`c \cdot N` is $`c^{-1}` times the
+integral dual of $`N`. This is the linear-algebra input to contragredient actions on
 admissible integral lattices.
 
 Evaluation identifies a free full lattice with its double integral dual: the double dual
-of `N` is the image of `N` in the double dual space.
+of $`N` is the image of $`N` in the double dual space.
 
-Evaluation restricts to an `R`-valued pairing between the integral dual and the
-submodule. When `R` embeds in `K`, this pairing is perfect for a free full lattice:
-its integral dual is its `R`-linear dual.
+Evaluation restricts to an $`R`-valued pairing between the integral dual and the
+submodule. When $`R` embeds in $`K`, this pairing is perfect for a free full lattice:
+its integral dual is its $`R`-linear dual.
 -/
 
 public section
@@ -45,7 +47,7 @@ variable {R K V W : Type*} [CommRing R] [CommRing K] [Algebra R K]
   [AddCommGroup W] [Module K W] [Module R W]
 
 variable (K) in
-/-- The linear functionals taking values in the image of `R` on `N`.
+/-- The linear functionals taking values in the image of {lean}`R` on {lean}`N`.
 No bilinear form or full-lattice hypothesis is required. -/
 def dualLattice (N : Submodule R V) : Submodule R (Module.Dual K V) :=
   ⨅ x : N, (1 : Submodule R K).comap
@@ -78,8 +80,8 @@ theorem dualMap_mem_dualLattice (M : Submodule R V) (N : Submodule R W)
     f.dualMap φ ∈ M.dualLattice K := by
   exact (mem_dualLattice M _).mpr fun x hx => (mem_dualLattice N φ).mp hφ _ (hf x hx)
 
-/-- The integral dual of a homothetic submodule `c • N` is `c⁻¹` times the integral dual
-of `N`. -/
+/-- The integral dual of a homothetic submodule $`c \cdot N` is $`c^{-1}` times the integral dual
+of {lean}`N`. -/
 @[simp]
 theorem dualLattice_smul [IsScalarTower R K V] (c : Kˣ) (N : Submodule R V) :
     (c • N).dualLattice K = c⁻¹ • N.dualLattice K := by
@@ -195,7 +197,7 @@ instance isFullLattice_dualLattice_of_isPrincipalIdealRing [IsDomain R] [IsPrinc
   inferInstance
 
 omit [IsFractionRing R K] in
-/-- **Biduality for lattices.** Evaluation carries a free full lattice onto its double integral
+/-- *Biduality for lattices.* Evaluation carries a free full lattice onto its double integral
 dual. -/
 theorem dualLattice_dualLattice (N : Submodule R V) [N.IsFullLattice K] [Module.Free R N] :
     (N.dualLattice K).dualLattice K = N.map ((Module.Dual.eval K V).restrictScalars R) := by
@@ -212,23 +214,23 @@ variable {R K V : Type*} [CommRing R] [CommRing K] [Algebra R K] [FaithfulSMul R
   [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V]
 
 variable (K) in
-/-- The `R`-valued evaluation pairing between the integral dual of `N` and `N`. -/
+/-- The {lean}`R`-valued evaluation pairing between the integral dual of {lean}`N` and {lean}`N`. -/
 noncomputable def dualLatticePairing (N : Submodule R V) :
     N.dualLattice K →ₗ[R] N →ₗ[R] R :=
   LinearMap.restrictScalarsRange₂ (N.dualLattice K).subtype N.subtype (Algebra.linearMap R K)
     (FaithfulSMul.algebraMap_injective R K) LinearMap.id fun φ x ↦
       Submodule.mem_one.mp ((mem_dualLattice N _).mp φ.property x x.property)
 
-/-- The integral pairing is evaluation, read back in `K`. -/
+/-- The integral pairing is evaluation, read back in {lean}`K`. -/
 @[simp]
 theorem algebraMap_dualLatticePairing (N : Submodule R V) (φ : N.dualLattice K) (x : N) :
     algebraMap R K (N.dualLatticePairing K φ x) = (φ : Module.Dual K V) x :=
   LinearMap.restrictScalarsRange₂_apply (N.dualLattice K).subtype N.subtype (Algebra.linearMap R K)
     (FaithfulSMul.algebraMap_injective R K) LinearMap.id _ φ x
 
-/-- **The integral dual of a free full lattice is its `R`-linear dual.** Evaluation pairs the
-integral dual of `N` perfectly with `N`: every `R`-linear functional on `N` extends uniquely to a
-`K`-linear functional on the ambient space. -/
+/-- *The integral dual of a free full lattice is its {lean}`R`-linear dual.* Evaluation pairs the
+integral dual of {lean}`N` perfectly with {lean}`N`: every {lean}`R`-linear functional on {lean}`N`
+extends uniquely to a {lean}`K`-linear functional on the ambient space. -/
 instance isPerfPair_dualLatticePairing (N : Submodule R V) [N.IsFullLattice K] [Module.Free R N] :
     (N.dualLatticePairing K).IsPerfPair := by
   have := IsLattice.finite K N

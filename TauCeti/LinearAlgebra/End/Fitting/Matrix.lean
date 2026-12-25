@@ -11,25 +11,29 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Basis
 import TauCeti.LinearAlgebra.End.Fitting.Basic
 import TauCeti.LinearAlgebra.End.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fitting decomposition in matrix form
 
-For an endomorphism `F` of a finite-dimensional vector space, the Fitting decomposition of
-`TauCeti.LinearAlgebra.End.Fitting.Basic` splits the space into the stable range
-`⨅ n, range (F ^ n)`, on which `F` is bijective, and the generalized kernel
-`⨆ n, ker (F ^ n)`, on which `F` is nilpotent. In a basis adapted to this splitting the matrix of
-`F` is block diagonal with an invertible and a nilpotent block.
+For an endomorphism $`F` of a finite-dimensional vector space, the Fitting decomposition of
+{module}`TauCeti.LinearAlgebra.End.Fitting.Basic` splits the space into the stable range
+$`\bigcap_n \operatorname{range}(F^n)`, on which $`F` is bijective, and the generalized kernel
+$`\bigsqcup_n \ker(F^n)`, on which $`F` is nilpotent. In a basis adapted to this splitting the
+matrix of $`F` is block diagonal with an invertible and a nilpotent block.
 
 ## Main results
 
-* `Module.End.exists_basis_toMatrix_eq_fromBlocks`: the Fitting decomposition in matrix form.
-* `Matrix.exists_mul_mul_eq_reindex_fromBlocks`: every square matrix over a field is similar to
-  a block diagonal matrix with an invertible and a nilpotent block.
+* {forward}`Module.End.exists_basis_toMatrix_eq_fromBlocks`: the Fitting decomposition in matrix
+  form.
+* {forward}`Matrix.exists_mul_mul_eq_reindex_fromBlocks`: every square matrix over a field is
+  similar to a block diagonal matrix with an invertible and a nilpotent block.
 
-The proofs are adapted from the private lemma `exists_fitting_matrix` and from the proof of
-`exists_weierstrassDecomposition` in `NASC/StiffAndGeometric/StiffEquations.lean` of lean-NASC
-(https://github.com/bjbraams/lean-NASC).
+The proofs are adapted from the private lemma of the source on the existence of a Fitting matrix
+form and from the proof of the source's Weierstrass decomposition theorem in the file
+NASC/StiffAndGeometric/StiffEquations.lean of lean-NASC (https://github.com/bjbraams/lean-NASC).
 -/
 
 public section
@@ -43,8 +47,8 @@ section Field
 variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E] [FiniteDimensional K E]
 
 /-- The Fitting decomposition in matrix form: every endomorphism of a finite-dimensional vector
-space has, in a suitable basis indexed by `Fin r ⊕ Fin s`, a block diagonal matrix
-`diag (R, S)` with `R` invertible and `S` nilpotent. -/
+space has, in a suitable basis indexed by {forward_lean}`Fin r ⊕ Fin s`, a block diagonal matrix
+$`\operatorname{diag}(R, S)` with $`R` invertible and $`S` nilpotent. -/
 theorem exists_basis_toMatrix_eq_fromBlocks (F : Module.End K E) :
     ∃ (r s : ℕ) (b : Module.Basis (Fin r ⊕ Fin s) K E)
       (R : Matrix (Fin r) (Fin r) K) (S : Matrix (Fin s) (Fin s) K),
@@ -77,9 +81,10 @@ namespace Matrix
 
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
 
-/-- The Fitting decomposition of a square matrix: every square matrix `M` over a field is similar,
-after splitting its indices as `Fin r ⊕ Fin s`, to a block diagonal matrix `diag (R, S)` with `R`
-invertible and `S` nilpotent: `T M Q = diag (R, S)` with `T Q = 1`. -/
+/-- The Fitting decomposition of a square matrix: every square matrix {lean}`M` over a field is
+similar, after splitting its indices as {forward_lean}`Fin r ⊕ Fin s`, to a block diagonal matrix
+$`\operatorname{diag}(R, S)` with $`R` invertible and $`S` nilpotent:
+$`T(M, Q) = \operatorname{diag}(R, S)` with $`T Q = 1`. -/
 theorem exists_mul_mul_eq_reindex_fromBlocks (M : Matrix ι ι K) :
     ∃ (r s : ℕ) (e : Fin r ⊕ Fin s ≃ ι) (T Q : Matrix ι ι K)
       (R : Matrix (Fin r) (Fin r) K) (S : Matrix (Fin s) (Fin s) K),

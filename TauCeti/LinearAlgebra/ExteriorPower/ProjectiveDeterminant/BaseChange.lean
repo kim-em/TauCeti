@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.ExteriorPower.ProjectiveDeterminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension and endomorphisms of determinant lines
 
-The exterior-algebra comparison restricts to the determinant lines of finite projective
-modules, even for nonflat scalar extensions. It intertwines the determinant maps of
-linear maps between modules of equal local rank (`LinearMap.projectiveDeterminantMap_baseChange`).
-In particular one can test the action on the line after localization. The scalar on the line
-agrees with `LinearMap.projectiveDet`, defined via a free complement, even when the rank varies.
+The exterior-algebra comparison restricts to the determinant lines of finite projective modules,
+even for nonflat scalar extensions. It intertwines the determinant maps of linear maps between
+modules of equal local rank ({forward}`LinearMap.projectiveDeterminantMap_baseChange`). In
+particular one can test the action on the line after localization. The scalar on the line agrees
+with {name}`LinearMap.projectiveDet`, defined via a free complement, even when the rank varies.
 
-The construction uses `ExteriorAlgebra.baseChangeEquiv` and the rank decomposition of
-`TauCeti.projectiveDeterminant`. See also the Stacks Project, Tag 0FJ9.
+The construction uses {name}`ExteriorAlgebra.baseChangeEquiv` and the rank decomposition of
+{name}`TauCeti.projectiveDeterminant`. See also the Stacks Project, Tag 0FJ9.
 -/
 
 public section
@@ -50,7 +53,7 @@ theorem _root_.ExteriorAlgebra.baseChangeEquiv_symm_map_projectiveDeterminant :
   simp [TensorProduct.tmul_smul, -algebraMap_rankIdempotent]
 
 variable (R M) in
-/-- **Base change of the determinant line**, induced by the base change of exterior algebras.
+/-- *Base change of the determinant line*, induced by the base change of exterior algebras.
 Neither constant rank nor a flat coefficient map is required. -/
 noncomputable def projectiveDeterminantBaseChangeEquiv :
     A ⊗[R] projectiveDeterminant R M ≃ₗ[A] projectiveDeterminant A (A ⊗[R] M) :=
@@ -137,8 +140,9 @@ open TauCeti
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- An endomorphism `f` of a finite projective module of constant rank `d` acts on the top exterior
-power `⋀[R]^d M` by multiplication by its determinant `LinearMap.projectiveDet f`. -/
+/-- An endomorphism {lean}`f` of a finite projective module of constant rank {lean}`d` acts on the
+top exterior power {lean}`⋀[R]^d M` by multiplication by its determinant
+{lean}`LinearMap.projectiveDet f`. -/
 theorem map_eq_projectiveDet_smul_id [Module.Finite R M] [Module.Projective R M] {d : ℕ}
     (hd : ∀ p, rankAtStalk (R := R) M p = d) (f : Module.End R M) :
     map d f = LinearMap.projectiveDet f • LinearMap.id := by

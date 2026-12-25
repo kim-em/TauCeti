@@ -13,6 +13,9 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-order endomorphisms with square-zero displacement
@@ -23,8 +26,8 @@ is the identity. This is the linear rigidity argument for finite actions preserv
 normal coordinates: an element fixing the tangent space of a face cannot shear the
 normal directions into that tangent space.
 
-On a two-dimensional space, a square-zero endomorphism `f` has a basis `v, u` with `f u = 0` and
-`f v` a multiple of `u` (`Module.End.exists_linearIndependent_of_mul_self_eq_zero`).
+On a two-dimensional space, a square-zero endomorphism $`f` has a basis $`v, u` with $`f(u) = 0` and
+$`f(v)` a multiple of $`u` ({forward}`Module.End.exists_linearIndependent_of_mul_self_eq_zero`).
 -/
 
 public section
@@ -63,8 +66,8 @@ theorem eq_one_of_pow_eq_one_of_range_sub_one_le (f : Module.End K V) (W : Submo
   rw [pow_two, Module.End.mul_eq_comp, ← LinearMap.range_le_ker_iff]
   exact hrange.trans hfixed
 
-/-- A finite-order endomorphism `f` with `q ∘ f = q` that fixes `ker q` pointwise is the identity,
-when its order is nonzero in the coefficient division ring. -/
+/-- A finite-order endomorphism {lean}`f` with $`q \circ f = q` that fixes $`\ker q` pointwise is
+the identity, when its order is nonzero in the coefficient division ring. -/
 theorem eq_one_of_pow_eq_one_of_comp_ker_subtype_eq {W : Type*} [AddCommGroup W] [Module K W]
     (f : Module.End K V) (q : V →ₗ[K] W) {n : ℕ} (hn : (n : K) ≠ 0) (hpow : f ^ n = 1)
     (hnormal : q ∘ₗ f = q) (hface : f ∘ₗ (LinearMap.ker q).subtype = (LinearMap.ker q).subtype) :
@@ -77,8 +80,8 @@ theorem eq_one_of_pow_eq_one_of_comp_ker_subtype_eq {W : Type*} [AddCommGroup W]
       sub_eq_zero]
     exact hnormal
 
-/-- On a two-dimensional space, an endomorphism `f` with `f * f = 0` has a basis `v, u` with
-`f u = 0` and `f v` a multiple of `u`. -/
+/-- On a two-dimensional space, an endomorphism {lean}`f` with $`f \cdot f = 0` has a basis $`v, u`
+with $`f(u) = 0` and $`f(v)` a multiple of $`u`. -/
 theorem exists_linearIndependent_of_mul_self_eq_zero (f : Module.End K V)
     (hV : Module.finrank K V = 2) (hf : f * f = 0) :
     ∃ v u : V, LinearIndependent K ![v, u] ∧ f u = 0 ∧ ∃ s : K, f v = s • u := by

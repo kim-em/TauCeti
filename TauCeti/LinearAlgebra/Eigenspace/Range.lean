@@ -8,25 +8,28 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized eigenspaces for nonzero eigenvalues lie in the range
 
-Let `f` be an endomorphism of a module over a commutative ring and `μ` a unit. Since
-`(X - μ) ^ n` and `X ^ k` are coprime, every power of `f` maps each generalized eigenspace of `f`
-for `μ` onto itself. In particular every generalized eigenvector for `μ` lies in the range of `f`,
-hence in every submodule containing it. Thus the generalized eigenspaces of `f` for unit
-eigenvalues only see the range of `f`, and an endomorphism of a vector space has the same nonzero
+Let $`f` be an endomorphism of a module over a commutative ring and $`\mu` a unit. Since
+$`(X - \mu)^n` and $`X^k` are coprime, every power of $`f` maps each generalized eigenspace of $`f`
+for $`\mu` onto itself. In particular every generalized eigenvector for $`\mu` lies in the range of
+$`f`, hence in every submodule containing it. Thus the generalized eigenspaces of $`f` for unit
+eigenvalues only see the range of $`f`, and an endomorphism of a vector space has the same nonzero
 eigenvalues as its restriction to any submodule containing its range.
 
 ## Main results
 
-* `Module.End.surjOn_pow_genEigenspace_of_isUnit`: for a unit `μ`, every power of `f` maps each
-  generalized eigenspace of `f` for `μ` onto itself.
-* `Module.End.genEigenspace_le_of_range_le`: for a unit `μ`, every generalized eigenspace of `f`
-  for `μ` lies in every submodule containing the range of `f`.
-* `Module.End.hasEigenvalue_restrict_iff_of_range_le`: the restriction of `f` to a submodule
-  containing its range has the same nonzero eigenvalues as `f`.
+* {forward}`Module.End.surjOn_pow_genEigenspace_of_isUnit`: for a unit $`\mu`, every power of $`f`
+  maps each generalized eigenspace of $`f` for $`\mu` onto itself.
+* {forward}`Module.End.genEigenspace_le_of_range_le`: for a unit $`\mu`, every generalized
+  eigenspace of $`f` for $`\mu` lies in every submodule containing the range of $`f`.
+* {forward}`Module.End.hasEigenvalue_restrict_iff_of_range_le`: the restriction of $`f` to a
+  submodule containing its range has the same nonzero eigenvalues as $`f`.
 -/
 
 public section
@@ -34,9 +37,9 @@ public section
 namespace Module.End
 
 open Polynomial in
-/-- For a unit `μ`, every power `f ^ k` maps each generalized eigenspace of `f` for `μ` onto
-itself: since `(X - μ) ^ l` and `X ^ k` are coprime, a vector killed by `(f - μ) ^ l` is `f ^ k u`
-for some `u` also killed by `(f - μ) ^ l`. -/
+/-- For a unit {lean}`μ`, every power $`f^k` maps each generalized eigenspace of {lean}`f` for
+{lean}`μ` onto itself: since $`(X - \mu)^l` and $`X^k` are coprime, a vector killed by
+$`(f - \mu)^l` is $`f^k u` for some $`u` also killed by $`(f - \mu)^l`. -/
 theorem surjOn_pow_genEigenspace_of_isUnit {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] {f : End R M} {μ : R} (hμ : IsUnit μ) (n : ℕ∞) (k : ℕ) :
     Set.SurjOn ⇑(f ^ k) (f.genEigenspace μ n) (f.genEigenspace μ n) := fun x hx ↦ by
@@ -50,8 +53,8 @@ theorem surjOn_pow_genEigenspace_of_isUnit {R M : Type*} [CommRing R] [AddCommGr
   · exact SemiconjBy.apply_eq_zero (hP ▸ (Commute.all b ((X - C μ) ^ l)).map (aeval f)) hx
   · simpa [mul_comm b, mul_apply_eq_comp, hP, hx] using congr(aeval f $hab x)
 
-/-- For a unit `μ`, the generalized eigenvectors for `μ` of an endomorphism `f` lie in every
-submodule containing the range of `f`. -/
+/-- For a unit {lean}`μ`, the generalized eigenvectors for {lean}`μ` of an endomorphism {lean}`f`
+lie in every submodule containing the range of {lean}`f`. -/
 theorem genEigenspace_le_of_range_le {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {f : End R M} {S : Submodule R M} (hf : LinearMap.range f ≤ S) {μ : R} (hμ : IsUnit μ)
     (k : ℕ∞) : f.genEigenspace μ k ≤ S := fun w hw ↦ by
@@ -60,8 +63,8 @@ theorem genEigenspace_le_of_range_le {R M : Type*} [CommRing R] [AddCommGroup M]
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The restriction of an endomorphism `f` to a submodule containing its range has the same nonzero
-eigenvalues as `f`. -/
+/-- The restriction of an endomorphism {lean}`f` to a submodule containing its range has the same
+nonzero eigenvalues as {lean}`f`. -/
 theorem hasEigenvalue_restrict_iff_of_range_le {f : End K V} {S : Submodule K V}
     (hf : LinearMap.range f ≤ S) {μ : K} (hμ : μ ≠ 0) :
     HasEigenvalue (f.restrict fun w _ ↦ hf (LinearMap.mem_range_self f w)) μ ↔

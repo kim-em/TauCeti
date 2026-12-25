@@ -7,27 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Semilinear.Contraction
 public import TauCeti.LinearAlgebra.LinearMap.SemilinearPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocycle composition law for semilinear exterior contraction
 
-This module establishes the 1-cocycle identity for `ExteriorAlgebra.semilinearContraction` under
-the twisted pair-map composition `LinearMap.pairComp`.
+This module establishes the 1-cocycle identity for {name}`ExteriorAlgebra.semilinearContraction`
+under the twisted pair-map composition {name}`LinearMap.pairComp`.
 
 ## Main results
 
-* `ExteriorAlgebra.semilinearMap_snd_pairComp`: functoriality of `semilinearMap` on the module
-  component of `LinearMap.pairComp`.
-* `ExteriorAlgebra.semilinearContraction_pairComp`: the 1-cocycle chain rule
-  `semilinearContraction (ψ.pairComp φ) x =
-    semilinearMap (snd ∘ₛₗ ψ) (semilinearContraction φ x) +
-      semilinearContraction ψ (semilinearMap (snd ∘ₛₗ φ) x)`.
+* {forward}`ExteriorAlgebra.semilinearMap_snd_pairComp`: functoriality of
+  {name}`ExteriorAlgebra.semilinearMap` on the module component of {name}`LinearMap.pairComp`.
+* {forward}`ExteriorAlgebra.semilinearContraction_pairComp`: the 1-cocycle chain rule
+  $`\operatorname{semilinearContraction}(\operatorname{pairComp}(\psi, \varphi))(x) = \operatorname{semilinearMap}(\operatorname{snd} \circ \psi)(\operatorname{semilinearContraction}(\varphi)(x)) + \operatorname{semilinearContraction}(\psi)(\operatorname{semilinearMap}(\operatorname{snd} \circ \varphi)(x))`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.HodgeTatePair.contractionCocycle` in
-`src/Lib/PadicComparison/HodgeTate/Map.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source project's contraction cocycle definition
+New.Variety.HodgeTatePair.contractionCocycle in the source file
+src/Lib/PadicComparison/HodgeTate/Map.lean of [grh-lean](https://github.com/lsernau/grh-lean)
+(Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -38,7 +40,7 @@ variable {R R' R'' M M' M'' : Type*} [CommRing R] [CommRing R'] [CommRing R'']
   [AddCommGroup M] [AddCommGroup M'] [AddCommGroup M'']
   [Module R M] [Module R' M'] [Module R'' M'']
 
-/-- Functoriality of `semilinearMap` on the module component of `LinearMap.pairComp`. -/
+/-- Functoriality of {name}`semilinearMap` on the module component of {name}`LinearMap.pairComp`. -/
 theorem semilinearMap_snd_pairComp {a : R →+* R'} {b : R' →+* R''} {c : R →+* R''}
     [RingHomCompTriple a b c] (ψ : M' →ₛₗ[b] R'' × M'') (φ : M →ₛₗ[a] R' × M')
     (x : ExteriorAlgebra R M) :
@@ -47,10 +49,11 @@ theorem semilinearMap_snd_pairComp {a : R →+* R'} {b : R' →+* R''} {c : R �
         (semilinearMap (LinearMap.snd R' R' M' ∘ₛₗ φ) x) := by
   rw [LinearMap.snd_comp_pairComp, semilinearMap_comp_apply]
 
-/-- **1-cocycle chain rule for semilinear exterior contraction.** For pair maps
-`φ : M →ₛₗ[a] R' × M'` and `ψ : M' →ₛₗ[b] R'' × M''`, contraction along `ψ.pairComp φ`
-splits as `semilinearMap (snd ∘ₛₗ ψ) ∘ semilinearContraction φ +
-semilinearContraction ψ ∘ semilinearMap (snd ∘ₛₗ φ)`. -/
+/-- *1-cocycle chain rule for semilinear exterior contraction.* For pair maps
+{lean}`φ : M →ₛₗ[a] R' × M'` and {lean}`ψ : M' →ₛₗ[b] R'' × M''`, contraction along
+{lean}`ψ.pairComp φ` splits as
+$`\operatorname{semilinearMap}(\operatorname{snd} \circ \psi) \circ \operatorname{semilinearContraction}(\varphi) + \operatorname{semilinearContraction}(\psi) \circ \operatorname{semilinearMap}(\operatorname{snd} \circ \varphi)`.
+-/
 theorem semilinearContraction_pairComp {a : R →+* R'} {b : R' →+* R''} {c : R →+* R''}
     [RingHomCompTriple a b c] (ψ : M' →ₛₗ[b] R'' × M'') (φ : M →ₛₗ[a] R' × M')
     (x : ExteriorAlgebra R M) :

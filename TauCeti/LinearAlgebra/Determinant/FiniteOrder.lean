@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Dimension.Free
 import TauCeti.Algebra.Ring.SquareZero
 
+set_option doc.verso true
+
 /-!
 # Determinants of finite-order maps fixing a hyperplane
 
@@ -21,7 +23,7 @@ hyperplane's pointwise stabilizer in a finite linear group.
 
 ## References
 
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
 -/
 
 public section

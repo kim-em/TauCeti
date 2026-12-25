@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 
+set_option doc.verso true
+
 /-!
 # Integral exponentials on product lattices
 

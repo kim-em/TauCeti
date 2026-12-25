@@ -9,28 +9,32 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even part of an exterior algebra
 
-Let `M` be a module over a commutative ring `R`. The even part of the exterior algebra `⋀ M`, the
-subalgebra `CliffordAlgebra.even 0` spanned by the products of an even number of vectors, is
-central in `⋀ M`, since elements of even exterior degree are central
-(`TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even`). It is therefore a commutative ring. As an
-additive subgroup of `⋀ M`, it has no `ℤ`-torsion when `⋀ M` has none.
+Let $`M` be a module over a commutative ring $`R`. The even part of the exterior algebra
+$`\bigwedge M`, the subalgebra {name}`CliffordAlgebra.even` applied to $`0` spanned by the products
+of an even number of vectors, is central in $`\bigwedge M`, since elements of even exterior degree
+are central ({name}`TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even`). It is therefore a
+commutative ring. As an additive subgroup of $`\bigwedge M`, it has no $`\mathbb{Z}`-torsion when
+$`\bigwedge M` has none.
 
 ## Main definitions
 
-* `TauCeti.ExteriorAlgebra.instCommRingEven`: the even part of the exterior algebra as a
+* {forward}`TauCeti.ExteriorAlgebra.instCommRingEven`: the even part of the exterior algebra as a
   commutative ring.
-* `TauCeti.ExteriorAlgebra.instHasUniqueDivEven`: the even part of the exterior algebra has no
-  `ℤ`-torsion when `⋀ M` has none.
+* {forward}`TauCeti.ExteriorAlgebra.instHasUniqueDivEven`: the even part of the exterior algebra has
+  no $`\mathbb{Z}`-torsion when $`\bigwedge M` has none.
 
 ## Main results
 
-* `TauCeti.ExteriorAlgebra.even_le_center`: the even part of `⋀ M` is central.
-* `TauCeti.ExteriorAlgebra.exteriorPower_le_even`: the exterior powers of even degree lie in the
-  even part.
+* {forward}`TauCeti.ExteriorAlgebra.even_le_center`: the even part of $`\bigwedge M` is central.
+* {forward}`TauCeti.ExteriorAlgebra.exteriorPower_le_even`: the exterior powers of even degree lie
+  in the even part.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace TauCeti.ExteriorAlgebra
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **The even part of an exterior algebra is central.** A product of an even number of vectors
-commutes with every element of `⋀ M`. -/
+/-- *The even part of an exterior algebra is central.* A product of an even number of vectors
+commutes with every element of $`\bigwedge M`. -/
 theorem even_le_center :
     CliffordAlgebra.even (0 : QuadraticForm R M) ≤ Subalgebra.center R (ExteriorAlgebra R M) := by
   intro x hx
@@ -60,13 +64,14 @@ theorem exteriorPower_le_even {k : ℕ} (hk : Even k) :
   exact CliffordAlgebra.ι_range_pow_le_evenOdd (Q := 0) k
 
 /-- The even part of an exterior algebra is a commutative ring, since it is central
-(`TauCeti.ExteriorAlgebra.even_le_center`). -/
+({name}`TauCeti.ExteriorAlgebra.even_le_center`). -/
 instance instCommRingEven : CommRing (CliffordAlgebra.even (0 : QuadraticForm R M)) where
   __ := (inferInstance : Ring (CliffordAlgebra.even (0 : QuadraticForm R M)))
   mul_comm x y := Subtype.ext <|
     (Subalgebra.mem_center_iff.1 (even_le_center x.property) (y : ExteriorAlgebra R M)).symm
 
-/-- The even part of an exterior algebra has no `ℤ`-torsion when the exterior algebra has none. -/
+/-- The even part of an exterior algebra has no $`\mathbb{Z}`-torsion when the exterior algebra has
+none. -/
 instance instHasUniqueDivEven [HasUniqueDiv (ExteriorAlgebra R M)] :
     HasUniqueDiv (CliffordAlgebra.even (0 : QuadraticForm R M)) :=
   Function.Injective.hasUniqueDiv (CliffordAlgebra.even (0 : QuadraticForm R M)).val.toAddMonoidHom

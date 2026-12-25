@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.Dual.Defs
 
+set_option doc.verso true
+
 /-!
 # Restriction of integer duals to finite-index submodules
 

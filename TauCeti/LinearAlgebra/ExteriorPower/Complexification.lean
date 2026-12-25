@@ -8,33 +8,43 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 public import TauCeti.LinearAlgebra.ExteriorPower.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of exterior-power sesquilinear Gram forms
 
-For any real bilinear form `B : LinearMap.BilinForm ℝ V`, the `n`-th exterior power of the
-complexification `ℂ ⊗[ℝ] V` carries two canonical sesquilinear Gram forms:
+For any real bilinear form $`B` on $`V` (a {name}`LinearMap.BilinForm` over $`\mathbb{R}`), the
+$`n`-th exterior power of the complexification $`\mathbb{C} \otimes_{\mathbb{R}} V` carries two
+canonical sesquilinear Gram forms:
 
-* `B.sesqComplexification.sesqExteriorPower n` on `⋀[ℂ]^n (ℂ ⊗[ℝ] V)`, induced by the
-  sesquilinear complexification `B.sesqComplexification`;
-* `LinearMap.BilinForm.sesqComplexification (B.sesqExteriorPower n)` on `ℂ ⊗[ℝ] ⋀[ℝ]^n V`,
-  the sesquilinear complexification of the real `n`-th exterior Gram form.
+* {name}`LinearMap.sesqExteriorPower` (degree $`n`) of
+  {name}`LinearMap.BilinForm.sesqComplexification` of $`B` on
+  $`\bigwedge_{\mathbb{C}}^n (\mathbb{C} \otimes_{\mathbb{R}} V)`, induced by the sesquilinear
+  complexification {name}`LinearMap.BilinForm.sesqComplexification` of $`B`;
+* {name}`LinearMap.BilinForm.sesqComplexification` of {name}`LinearMap.sesqExteriorPower` (degree
+  $`n`) of $`B` on $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge_{\mathbb{R}}^n V`, the sesquilinear
+  complexification of the real $`n`-th exterior Gram form.
 
 This file transports these sesquilinear Gram forms between the two models across
-`exteriorPower.baseChangeEquiv ℝ V ℂ n`, without any finiteness, flatness, or basis assumption.
-When `B` is symmetric, both transported forms are Hermitian.
+{name}`exteriorPower.baseChangeEquiv` (over $`\mathbb{R}`, for $`V` and $`\mathbb{C}`, in degree
+$`n`), without any finiteness, flatness, or basis assumption.
+When $`B` is symmetric, both transported forms are Hermitian.
 
 ## Main results
 
-* `LinearMap.BilinForm.sesqExteriorPower_sesqComplexification_baseChangeEquiv` and
-  `LinearMap.BilinForm.sesqComplexification_sesqExteriorPower_baseChangeEquiv_symm`: compatibility
-  of `sesqExteriorPower` with `sesqComplexification` across
-  `exteriorPower.baseChangeEquiv ℝ V ℂ n`.
+* {forward}`LinearMap.BilinForm.sesqExteriorPower_sesqComplexification_baseChangeEquiv` and
+  {forward}`LinearMap.BilinForm.sesqComplexification_sesqExteriorPower_baseChangeEquiv_symm`:
+  compatibility of {name}`LinearMap.sesqExteriorPower` with
+  {name}`LinearMap.BilinForm.sesqComplexification` across
+  {name}`exteriorPower.baseChangeEquiv` (over $`\mathbb{R}`, for $`V` and $`\mathbb{C}`, in degree
+  $`n`).
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2.4.
 -/
 
@@ -48,10 +58,10 @@ namespace LinearMap.BilinForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- **Complexification commutes with exterior Gram forms on exterior powers** (forward comparison
-form): pulling `B.sesqComplexification.sesqExteriorPower n` back along
-`exteriorPower.baseChangeEquiv ℝ V ℂ n` gives the sesquilinear complexification of
-`B.sesqExteriorPower n`. -/
+/-- *Complexification commutes with exterior Gram forms on exterior powers* (forward comparison
+form): pulling {lean}`B.sesqComplexification.sesqExteriorPower n` back along
+{lean}`exteriorPower.baseChangeEquiv ℝ V ℂ n` gives the sesquilinear complexification of
+{lean}`B.sesqExteriorPower n`. -/
 @[simp]
 theorem sesqExteriorPower_sesqComplexification_baseChangeEquiv (B : BilinForm ℝ V) (n : ℕ)
     (x y : ℂ ⊗[ℝ] ⋀[ℝ]^n V) :
@@ -82,10 +92,10 @@ theorem sesqExteriorPower_sesqComplexification_baseChangeEquiv (B : BilinForm �
     rw [hmat, ← RingHom.map_det, Complex.coe_algebraMap]
   simpa [K, e, TauCeti.tmulConj_tmulConj] using LinearMap.congr_fun₂ h (K x) y
 
-/-- **Complexification commutes with exterior Gram forms on exterior powers** (inverse cancellation
-form): evaluating `sesqComplexification (B.sesqExteriorPower n)` on
-`(exteriorPower.baseChangeEquiv ℝ V ℂ n).symm` recovers
-`B.sesqComplexification.sesqExteriorPower n`. -/
+/-- *Complexification commutes with exterior Gram forms on exterior powers* (inverse cancellation
+form): evaluating {lean}`sesqComplexification (B.sesqExteriorPower n)` on
+{lean}`(exteriorPower.baseChangeEquiv ℝ V ℂ n).symm` recovers
+{lean}`B.sesqComplexification.sesqExteriorPower n`. -/
 @[simp]
 theorem sesqComplexification_sesqExteriorPower_baseChangeEquiv_symm (B : BilinForm ℝ V) (n : ℕ)
     (x y : ⋀[ℂ]^n (ℂ ⊗[ℝ] V)) :

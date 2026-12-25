@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Data.DFinsupp.Module
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy completion of a direct sum
 
-For a family of filtered modules, `TauCeti.filteredDirectSum F` consists of families whose
-coordinates lie in the prescribed filtration term outside a finite set, at every natural-number
-cutoff. No monotonicity or completeness is needed to construct this submodule. When the
-coordinate filtrations are complete and separated, so is its coordinatewise filtration.
+For a family of filtered modules, {forward}`TauCeti.filteredDirectSum` of $`F` consists of families
+whose coordinates lie in the prescribed filtration term outside a finite set, at every
+natural-number cutoff. No monotonicity or completeness is needed to construct this submodule. When
+the coordinate filtrations are complete and separated, so is its coordinatewise filtration.
 
-`TauCeti.FilteredDirectSum.truncate` retains precisely the coordinates visible at a cutoff,
+{forward}`TauCeti.FilteredDirectSum.truncate` retains precisely the coordinates visible at a cutoff,
 producing an actual finitely supported family. Over a ring, when the coordinate modules are
 additive commutative groups, subtracting the included truncation from the original family gives
 an element of the corresponding filtration term. Natural-number cutoffs may represent any chosen

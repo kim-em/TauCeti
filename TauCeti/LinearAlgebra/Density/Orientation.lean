@@ -7,24 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.Density.Basic
 public import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density of an oriented top form
 
-On an `m`-dimensional real vector space with an orientation `o`, a top-degree alternating
-form `φ` determines the density `φ.toDensity o`. It agrees with `φ` on positively oriented
-bases and with `-φ` on negatively oriented ones. On an arbitrary tuple `v` it is
-`|b.det v| * φ b` for any positively oriented basis `b`, and when it is nonnegative it is the
-absolute value `|φ|` (`AlternatingMap.toDensity_apply_eq_abs`). Reversing the orientation negates
-the density, and for a fixed orientation `φ ↦ φ.toDensity o` is a linear equivalence between top
-forms and densities (`Orientation.densityEquiv`).
+On an $`m`-dimensional real vector space with an orientation $`o`, a top-degree alternating form
+$`\varphi` determines the density {forward}`AlternatingMap.toDensity` of φ and $`o`. It agrees with
+$`\varphi` on positively oriented bases and with $`-\varphi` on negatively oriented ones. On an
+arbitrary tuple $`v` it is $`|\operatorname{det}_b(v)| \cdot \varphi(b)` for any positively oriented
+basis $`b`, and when it is nonnegative it is the absolute value $`|\varphi|`
+({forward}`AlternatingMap.toDensity_apply_eq_abs`). Reversing the orientation negates the density,
+and for a fixed orientation the map sending φ to {forward}`AlternatingMap.toDensity` of φ and $`o`
+is a linear equivalence between top forms and densities ({forward}`Orientation.densityEquiv`).
 
 This is the pointwise half of the passage from oriented integration of top forms to the
 orientation-free integration of densities.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16,
   Densities.
 -/
 
@@ -43,8 +47,9 @@ variable (V m) in
 private noncomputable def refBasis : Basis (Fin m) ℝ V :=
   finBasisOfFinrankEq ℝ V Fact.out
 
-/-- The density of a top form `φ` with respect to an orientation `o`: on a positively oriented
-basis it takes the value of `φ`, and on a negatively oriented basis the value of `-φ`. -/
+/-- The density of a top form {lean}`φ` with respect to an orientation {lean}`o`: on a positively
+oriented basis it takes the value of {lean}`φ`, and on a negatively oriented basis the value of
+$`-\varphi`. -/
 noncomputable def toDensity (φ : V [⋀^Fin m]→ₗ[ℝ] ℝ) (o : Orientation ℝ V (Fin m)) :
     Density V m :=
   (refBasis V m).density ((o.signBasis (refBasis V m) : ℝ) * φ (refBasis V m))
@@ -97,7 +102,7 @@ theorem toDensity_apply_eq_abs_det_mul (φ : V [⋀^Fin m]→ₗ[ℝ] ℝ)
   rw [(φ.toDensity o).apply_eq_abs_det_mul b, toDensity_apply_of_orientation_eq φ hb]
 
 /-- If the density of a top form is nonnegative on one basis, then it is the absolute value of
-the form: `φ` is nonnegative on the bases of the orientation and nonpositive on the others. -/
+the form: {lean}`φ` is nonnegative on the bases of the orientation and nonpositive on the others. -/
 theorem toDensity_apply_eq_abs (φ : V [⋀^Fin m]→ₗ[ℝ] ℝ) {o : Orientation ℝ V (Fin m)}
     {b : Basis (Fin m) ℝ V} (hb : 0 ≤ φ.toDensity o b) (v : Fin m → V) :
     φ.toDensity o v = |φ v| := by

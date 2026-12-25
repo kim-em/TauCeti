@@ -7,87 +7,91 @@ module
 
 public import TauCeti.Algebra.Module.Filtration.Basic
 public import TauCeti.LinearAlgebra.End.MonodromyFiltration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictness and primitive decomposition of the monodromy filtration
 
-Let `F` be a monodromy filtration of a nilpotent endomorphism `N`, centred at `c`. This file
-proves the structure results that follow the existence and uniqueness of `F`
-(Deligne, *Weil II*, 1.6.3–1.6.8). In characteristic zero they are the input for the
-`𝔰𝔩₂`-action on the graded pieces of `F`, whose lowering operator is induced by `N`.
+Let $`F` be a monodromy filtration of a nilpotent endomorphism $`N`, centred at $`c`. This file
+proves the structure results that follow the existence and uniqueness of $`F`
+(Deligne, _Weil II_, 1.6.3–1.6.8). In characteristic zero they are the input for the
+$`\mathfrak{sl}_2`-action on the graded pieces of $`F`, whose lowering operator is induced by $`N`.
 
-* **Strictness.** Over any ring, `N` is strict, in the sense of `LinearMap.IsStrict`, from `F`
-  shifted by `2` to `F`: `N (F (a + 2)) = range N ⊓ F a`. For a nilpotent endomorphism of a
-  finite-dimensional vector space, each power `N ^ k` is strict from `F` shifted by `2 k` to `F`:
-  `N ^ k (F (a + 2 k)) = range (N ^ k) ⊓ F a`. A vector of `F a` that is a value of `N ^ k` is
-  already the value of a vector of `F (a + 2 k)`.
-* **Primitive parts.** In Deligne's lower convention the primitive part in degree `i` is the
-  kernel `Module.End.primitivePart` of the map `Module.End.gradedPieceMap : gr_i → gr_{i - 2}`
-  induced by `N`; its preimage in `F i` is
-  `F i ⊓ N⁻¹ (F (i - 3))`. It is zero for `i > c`, since `N ^ k` is injective on `gr_i` as soon
-  as `c + k ≤ i`. By strictness, every primitive class is represented by a vector of `ker N`,
-  so that `gr_i (ker N)` is identified with the primitive part in degree `i`.
-* **Primitive decomposition**, in recursive form. For `r ≥ 0` the graded piece `gr_{c + r}` is
-  the direct sum of the kernel of `N ^ (r + 1) : gr_{c + r} → gr_{c - r - 2}`, which is the
-  preimage of the primitive part in degree `c - r` under the isomorphism
-  `N ^ r : gr_{c + r} ≅ gr_{c - r}`, and of `N gr_{c + r + 2}`. For `i < c`,
-  `gr_i = N gr_{i + 2}`. Iterating these two statements, with the injectivity of the powers of
-  `N` above the centre, expresses each graded piece as the direct sum of the images under powers
-  of `N` of these preimages of primitive parts; only the recursive steps are stated here, and
+* *Strictness.* Over any ring, $`N` is strict, in the sense of {name}`LinearMap.IsStrict`, from $`F`
+  shifted by $`2` to $`F`: $`N(F(a + 2)) = \operatorname{range}(N) \sqcap F(a)`. For a nilpotent
+  endomorphism of a finite-dimensional vector space, each power $`N^k` is strict from $`F` shifted
+  by $`2 k` to $`F`: $`N^k(F(a + 2 k)) = \operatorname{range}(N^k) \sqcap F(a)`. A vector of $`F(a)`
+  that is a value of $`N^k` is already the value of a vector of $`F(a + 2 k)`.
+* *Primitive parts.* In Deligne's lower convention the primitive part in degree $`i` is the kernel
+  {forward}`Module.End.primitivePart` of the map {forward}`Module.End.gradedPieceMap`,
+  $`gr_i \to gr_{i - 2}` induced by $`N`; its preimage in $`F(i)` is
+  $`F i \sqcap N^{-1} (F (i - 3))`. It is zero for $`i > c`, since $`N^k` is injective on $`gr_i` as
+  soon as $`c + k \le i`. By strictness, every primitive class is represented by a vector of
+  $`\ker N`, so that $`gr_i(\ker N)` is identified with the primitive part in degree $`i`.
+* *Primitive decomposition*, in recursive form. For $`r \ge 0` the graded piece $`gr_{c + r}` is
+  the direct sum of the kernel of $`N^{r + 1} : gr_{c + r} \to gr_{c - r - 2}`, which is the
+  preimage of the primitive part in degree $`c - r` under the isomorphism
+  $`N^r : gr_{c + r} \cong gr_{c - r}`, and of $`N gr_{c + r + 2}`. For $`i < c`,
+  $`gr_i = N gr_{i + 2}`. Iterating these two statements, with the injectivity of the powers of
+  $`N` above the centre, expresses each graded piece as the direct sum of the images under powers
+  of $`N` of these preimages of primitive parts; only the recursive steps are stated here, and
   the iterated decomposition is in
-  `TauCeti.LinearAlgebra.End.MonodromyFiltration.Decomposition`.
+  {module -checked}`TauCeti.LinearAlgebra.End.MonodromyFiltration.Decomposition`.
 
-As in `TauCeti.LinearAlgebra.End.MonodromyFiltration.Basic`, statements about graded pieces are
-mostly expressed by equalities of submodules of `V`, without forming quotients; the graded
-pieces themselves, `TauCeti.GradedPiece F a`, appear for the induced maps and primitive parts.
-The injectivity above the centre, the strictness of `N`, the identification of primitive parts
-with `gr (ker N)` and the recursive primitive decomposition hold for every monodromy filtration
-over any ring. Strictness of the higher powers of `N` is proved, for vector spaces, with a
-Jordan-chain basis.
+As in {module}`TauCeti.LinearAlgebra.End.MonodromyFiltration.Basic`, statements about graded pieces
+are mostly expressed by equalities of submodules of $`V`, without forming quotients; the graded
+pieces themselves, {name}`TauCeti.GradedPiece` of $`F` and $`a`, appear for the induced maps and
+primitive parts. The injectivity above the centre, the strictness of $`N`, the identification of
+primitive parts with $`\operatorname{gr}(\ker N)` and the recursive primitive decomposition hold for
+every monodromy filtration over any ring. Strictness of the higher powers of $`N` is proved, for
+vector spaces, with a Jordan-chain basis.
 
 ## Main results
 
-* `Module.End.JordanChainBasis.isStrict_pow_monodromyFiltration` and
-  `Module.End.isStrict_pow_monodromyFiltration`: strictness of the powers of `N` for the
+* {forward}`Module.End.JordanChainBasis.isStrict_pow_monodromyFiltration` and
+  {forward}`Module.End.isStrict_pow_monodromyFiltration`: strictness of the powers of $`N` for the
   kernel-image filtration.
-* `Module.End.IsMonodromyFiltration.isStrict`: over any ring, `N` is strict for a monodromy
-  filtration, `N (F (a + 2)) = range N ⊓ F a`.
-* `Module.End.IsMonodromyFiltration.isStrict_pow`: strictness of the powers of `N` for a
+* {forward}`Module.End.IsMonodromyFiltration.isStrict`: over any ring, $`N` is strict for a
+  monodromy filtration, $`N(F(a + 2)) = \operatorname{range}(N) \sqcap F(a)`.
+* {forward}`Module.End.IsMonodromyFiltration.isStrict_pow`: strictness of the powers of $`N` for a
   monodromy filtration, centred anywhere, of an endomorphism of a finite-dimensional vector space,
   which is then nilpotent.
-* `Module.End.gradedPieceMap` and `Module.End.primitivePart`: the map `gr_a → gr_{a - 2}` induced
-  by `N` and its kernel `P_a`, the primitive part in the lower convention.
-* `Module.End.gradedPiecePowMap`: the map `gr_a → gr_{a - 2 k}` induced by `N ^ k`, and
-  `Module.End.comap_gradedPiecePowMap_primitivePart`: the preimage of the primitive part
-  `P_{a - 2 k}` under it is the kernel of `N ^ (k + 1) : gr_a → gr_{a - 2 k - 2}`, with its
-  membership form `Module.End.mem_comap_gradedPiecePowMap_primitivePart_iff`.
-* `Module.End.IsMonodromyFiltration.gradedPiecePowMap_bijective`: `N ^ r` induces a
-  bijection `gr_{c + r} → gr_{c - r}`.
-* `Module.End.IsMonodromyFiltration.inf_comap_pow_of_le` and
-  `Module.End.IsMonodromyFiltration.inf_comap_of_lt`: `N ^ k` is injective on `gr_i` for
-  `c + k ≤ i`, so the primitive parts vanish above the centre.
-* `Module.End.IsMonodromyFiltration.ker_pow_inf_sup` and
-  `Module.End.IsMonodromyFiltration.ker_inf_sup`: the primitive part in degree `i` is the image
-  of `ker N ⊓ F i`.
-* `Module.End.IsMonodromyFiltration.primitivePart_eq_bot_of_lt` and
-  `Module.End.IsMonodromyFiltration.gradedPieceKerEquiv`: `P_a = 0` for `a > c`, and
-  `gr_a (ker N) ≅ P_a` for the filtration induced on `ker N`, a consequence of strictness.
-* `Module.End.IsMonodromyFiltration.inf_comap_pow_sup_map`,
-  `Module.End.IsMonodromyFiltration.inf_comap_pow_inf_map_sup` and
-  `Module.End.IsMonodromyFiltration.map_sup_of_lt`: the recursive primitive decomposition.
+* {forward}`Module.End.gradedPieceMap` and {forward}`Module.End.primitivePart`: the map
+  $`gr_a \to gr_{a - 2}` induced by $`N` and its kernel $`P_a`, the primitive part in the lower
+  convention.
+* {forward}`Module.End.gradedPiecePowMap`: the map $`gr_a \to gr_{a - 2 k}` induced by $`N^k`, and
+  {forward}`Module.End.comap_gradedPiecePowMap_primitivePart`: the preimage of the primitive part
+  $`P_{a - 2 k}` under it is the kernel of $`N^{k + 1} : gr_a \to gr_{a - 2 k - 2}`, with its
+  membership form {forward}`Module.End.mem_comap_gradedPiecePowMap_primitivePart_iff`.
+* {forward}`Module.End.IsMonodromyFiltration.gradedPiecePowMap_bijective`: $`N^r` induces a
+  bijection $`gr_{c + r} \to gr_{c - r}`.
+* {forward}`Module.End.IsMonodromyFiltration.inf_comap_pow_of_le` and
+  {forward}`Module.End.IsMonodromyFiltration.inf_comap_of_lt`: $`N^k` is injective on $`gr_i` for
+  $`c + k \le i`, so the primitive parts vanish above the centre.
+* {forward}`Module.End.IsMonodromyFiltration.ker_pow_inf_sup` and
+  {forward}`Module.End.IsMonodromyFiltration.ker_inf_sup`: the primitive part in degree $`i` is the
+  image of $`\ker N \sqcap F i`.
+* {forward}`Module.End.IsMonodromyFiltration.primitivePart_eq_bot_of_lt` and
+  {forward}`Module.End.IsMonodromyFiltration.gradedPieceKerEquiv`: $`P_a = 0` for $`a > c`, and
+  $`gr_a(\ker N) \cong P_a` for the filtration induced on $`\ker N`, a consequence of strictness.
+* {forward}`Module.End.IsMonodromyFiltration.inf_comap_pow_sup_map`,
+  {forward}`Module.End.IsMonodromyFiltration.inf_comap_pow_inf_map_sup` and
+  {forward}`Module.End.IsMonodromyFiltration.map_sup_of_lt`: the recursive primitive decomposition.
 
 ## Implementation notes
 
-Strictness of `N` is proved from the defining conditions alone, so it holds for modules over any
-ring, without a Jordan decomposition. By `LinearMap.isStrict_iff_forall_map_add_one_inf_le` it
-suffices to move `y ∈ F (a + 3)` with `N y ∈ F a` down to `F (a + 2)` without changing `N y`.
-Above the centre, injectivity of `N` on graded pieces does this directly. At or below the centre,
-`y` is congruent to `N ^ k z` with `z` in the opposite step, and graded surjectivity in ever
-lower steps corrects `z` until `N ^ (k + 1)` kills it.
+Strictness of $`N` is proved from the defining conditions alone, so it holds for modules over any
+ring, without a Jordan decomposition. By {name}`LinearMap.isStrict_iff_forall_map_add_one_inf_le` it
+suffices to move $`y \in F (a + 3)` with $`N y \in F a` down to $`F(a + 2)` without changing $`N y`.
+Above the centre, injectivity of $`N` on graded pieces does this directly. At or below the centre,
+$`y` is congruent to $`N^k z` with $`z` in the opposite step, and graded surjectivity in ever
+lower steps corrects $`z` until $`N^{k + 1}` kills it.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS **52** (1980), §1.6, 1.6.3–1.6.8.
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS *52* (1980), §1.6, 1.6.3–1.6.8.
 -/
 
 public section
@@ -102,8 +106,8 @@ namespace JordanChainBasis
 
 variable [Semiring K] [AddCommMonoid V] [Module K V] {N : Module.End K V} {ι : Type*}
 
-/-- In the presence of a Jordan-chain basis, the power `N ^ k` is strict for the monodromy
-filtration and its shift by `2 k`: it maps the step `a + 2 k` onto the vectors of the step `a` in
+/-- In the presence of a Jordan-chain basis, the power $`N^k` is strict for the monodromy
+filtration and its shift by $`2 k`: it maps the step $`a + 2 k` onto the vectors of the step $`a` in
 its range. -/
 theorem isStrict_pow_monodromyFiltration (c : N.JordanChainBasis ι) (k : ℕ) :
     LinearMap.IsStrict (N ^ k) (fun a => N.monodromyFiltration (a + 2 * k))
@@ -141,9 +145,9 @@ section FiniteDimensional
 
 variable [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] {N : Module.End K V}
 
-/-- For a nilpotent endomorphism of a finite-dimensional vector space, the power `N ^ k` is
-strict for the monodromy filtration and its shift by `2 k`: it maps the step `a + 2 k` onto the
-vectors of the step `a` in its range. -/
+/-- For a nilpotent endomorphism of a finite-dimensional vector space, the power $`N^k` is
+strict for the monodromy filtration and its shift by $`2 k`: it maps the step $`a + 2 k` onto the
+vectors of the step $`a` in its range. -/
 theorem isStrict_pow_monodromyFiltration (hN : IsNilpotent N) (k : ℕ) :
     LinearMap.IsStrict (N ^ k) (fun a => N.monodromyFiltration (a + 2 * k))
       N.monodromyFiltration := by
@@ -158,8 +162,8 @@ open TauCeti
 
 variable [Ring R] [AddCommGroup V] [Module R V] (N : Module.End R V) {F : ℤ → Submodule R V}
 
-/-- The map `gr_a → gr_{a - 2}` induced on the graded pieces of a filtration `F` by an
-endomorphism `N` lowering `F` by two steps. -/
+/-- The map $`gr_a \to gr_{a - 2}` induced on the graded pieces of a filtration {lean}`F` by an
+endomorphism {lean}`N` lowering {lean}`F` by two steps. -/
 noncomputable def gradedPieceMap (hF : ∀ a, (F a).map N ≤ F (a - 2)) (a : ℤ) :
     GradedPiece F a →ₗ[R] GradedPiece F (a - 2) :=
   GradedPiece.mapOfLE N (map_le_iff_le_comap.1 (hF a))
@@ -167,7 +171,7 @@ noncomputable def gradedPieceMap (hF : ∀ a, (F a).map N ≤ F (a - 2)) (a : �
 
 variable {N} (hF : ∀ a, (F a).map N ≤ F (a - 2))
 
-/-- The induced map on graded pieces sends the class of `x` to the class of `N x`. -/
+/-- The induced map on graded pieces sends the class of {lean}`x` to the class of {lean}`N x`. -/
 @[simp]
 theorem gradedPieceMap_mk {a : ℤ} (x : F a) :
     N.gradedPieceMap hF a (Submodule.Quotient.mk x) =
@@ -176,18 +180,18 @@ theorem gradedPieceMap_mk {a : ℤ} (x : F a) :
   exact GradedPiece.mapOfLE_mk _ _ _ x
 
 variable (N) in
-/-- The primitive part `P_a = ker (N : gr_a → gr_{a - 2})` of the graded piece `gr_a`, in the lower
-convention; Deligne's `P_i = ker (N ^ (i + 1) : gr_i → gr_{-i-2})` is the upper one. For a
-monodromy filtration these are the classes at the bottom of the `N`-strings. -/
+/-- The primitive part $`P_a = \ker (N : gr_a \to gr_{a - 2})` of the graded piece $`gr_a`, in the
+lower convention; Deligne's $`P_i = \ker (N^{i + 1} : gr_i \to gr_{-i-2})` is the upper one. For a
+monodromy filtration these are the classes at the bottom of the {lean}`N`-strings. -/
 noncomputable def primitivePart (a : ℤ) : Submodule R (GradedPiece F a) :=
   LinearMap.ker (N.gradedPieceMap hF a)
 
-/-- An element of `gr_a` is primitive exactly when `N` sends it to zero in `gr_{a - 2}`. -/
+/-- An element of $`gr_a` is primitive exactly when {lean}`N` sends it to zero in $`gr_{a - 2}`. -/
 theorem mem_primitivePart_iff {a : ℤ} {z : GradedPiece F a} :
     z ∈ N.primitivePart hF a ↔ N.gradedPieceMap hF a z = 0 :=
   LinearMap.mem_ker
 
-/-- The class of `x ∈ F a` is primitive exactly when `N x ∈ F (a - 3)`. -/
+/-- The class of $`x \in F a` is primitive exactly when {lean}`N x ∈ F (a - 3)`. -/
 @[simp]
 theorem mk_mem_primitivePart_iff {a : ℤ} (x : F a) :
     Submodule.Quotient.mk x ∈ N.primitivePart hF a ↔ N x ∈ F (a - 3) := by
@@ -195,9 +199,9 @@ theorem mk_mem_primitivePart_iff {a : ℤ} (x : F a) :
   rw [mem_primitivePart_iff, gradedPieceMap_mk, Submodule.Subquotient.mk_eq_zero_iff, ha]
 
 variable (N) in
-/-- The map `gr_a → gr_b`, for `b = a - 2 k`, induced by `N ^ k` on the graded pieces of a
-filtration `F` lowered by two steps by `N`. For `k = 1` it is `Module.End.gradedPieceMap`
-(`Module.End.gradedPiecePowMap_one`). -/
+/-- The map $`gr_a \to gr_b`, for {lean}`b = a - 2 * k`, induced by $`N^k` on the graded pieces of a
+filtration {lean}`F` lowered by two steps by {lean}`N`. For $`k = 1` it is
+{name}`Module.End.gradedPieceMap` ({forward}`Module.End.gradedPiecePowMap_one`). -/
 noncomputable def gradedPiecePowMap (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) :
     GradedPiece F a →ₗ[R] GradedPiece F b :=
   GradedPiece.mapOfLE (N ^ k)
@@ -205,8 +209,8 @@ noncomputable def gradedPiecePowMap (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) 
     (map_le_iff_le_comap.1 ((map_pow_le_of_map_le hF k (a - 1)).trans_eq (by
       rw [← hab, sub_right_comm])))
 
-/-- The map induced by `N ^ k` on graded pieces sends the class of `x` to the class of
-`N ^ k x`. -/
+/-- The map induced by $`N^k` on graded pieces sends the class of {lean}`x` to the class of
+$`N^k x`. -/
 @[simp]
 theorem gradedPiecePowMap_mk (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) (x : F a) :
     N.gradedPiecePowMap hF k hab (Submodule.Quotient.mk x) =
@@ -216,7 +220,7 @@ theorem gradedPiecePowMap_mk (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) (x : F 
   unfold gradedPiecePowMap
   exact GradedPiece.mapOfLE_mk _ _ _ x
 
-/-- The map induced on graded pieces by `N ^ 0` is the identity. -/
+/-- The map induced on graded pieces by $`N^0` is the identity. -/
 @[simp]
 theorem gradedPiecePowMap_zero {a : ℤ} :
     N.gradedPiecePowMap hF 0 (a := a) (b := a) (by simp) = LinearMap.id := by
@@ -224,14 +228,14 @@ theorem gradedPiecePowMap_zero {a : ℤ} :
   induction z using Submodule.Quotient.induction_on with | _ x
   simp
 
-/-- The map induced on graded pieces by `N ^ 1` is the map induced by `N`. -/
+/-- The map induced on graded pieces by $`N^1` is the map induced by {lean}`N`. -/
 theorem gradedPiecePowMap_one {a : ℤ} :
     N.gradedPiecePowMap hF 1 (a := a) (b := a - 2) (by simp) = N.gradedPieceMap hF a := by
   refine LinearMap.ext fun z => ?_
   induction z using Submodule.Quotient.induction_on with | _ x
   simp
 
-/-- The maps induced on graded pieces by powers of `N` compose as the powers do. -/
+/-- The maps induced on graded pieces by powers of {lean}`N` compose as the powers do. -/
 theorem gradedPiecePowMap_comp (k l : ℕ) {a b d : ℤ} (hab : a - 2 * k = b)
     (hbd : b - 2 * l = d) :
     (N.gradedPiecePowMap hF l hbd).comp (N.gradedPiecePowMap hF k hab) =
@@ -240,10 +244,10 @@ theorem gradedPiecePowMap_comp (k l : ℕ) {a b d : ℤ} (hab : a - 2 * k = b)
   induction z using Submodule.Quotient.induction_on with | _ x
   simp [pow_add, _root_.mul_apply_eq_comp]
 
-/-- The composite of the maps induced by `N ^ k` and `N ^ l` on graded pieces is the map induced
-by `N ^ m`, for `m = l + k`. This is the applied form of `Module.End.gradedPiecePowMap_comp`, with
-the exponent `m` and the degree equation of the composite given separately, so that callers need
-not transport along `l + k = m`. -/
+/-- The composite of the maps induced by $`N^k` and $`N^l` on graded pieces is the map induced by
+$`N^m`, for $`m = l + k`. This is the applied form of {name}`Module.End.gradedPiecePowMap_comp`,
+with the exponent {lean}`m` and the degree equation of the composite given separately, so that
+callers need not transport along $`l + k = m`. -/
 theorem gradedPiecePowMap_apply_gradedPiecePowMap {k l m : ℕ} (hm : l + k = m) {a b d : ℤ}
     (hab : a - 2 * k = b) (hbd : b - 2 * l = d) (had : a - 2 * m = d) (z : GradedPiece F a) :
     N.gradedPiecePowMap hF l hbd (N.gradedPiecePowMap hF k hab z) =
@@ -251,10 +255,10 @@ theorem gradedPiecePowMap_apply_gradedPiecePowMap {k l m : ℕ} (hm : l + k = m)
   subst hm
   rw [← LinearMap.comp_apply, gradedPiecePowMap_comp]
 
-/-- The preimage of the primitive part `P_b` under the map `gr_a → gr_b` induced by `N ^ k` is
-the kernel of the map `gr_a → gr_{b - 2}` induced by `N ^ (k + 1)`. For a monodromy filtration
-centred at `c` and `a = c + k`, this identifies the classes at the top of the `N`-strings of
-length `k + 1`, `(N ^ k)⁻¹ P_{c - k}`, with the kernel of `N ^ (k + 1)` on `gr_{c + k}`. -/
+/-- The preimage of the primitive part $`P_b` under the map $`gr_a \to gr_b` induced by $`N^k` is
+the kernel of the map $`gr_a \to gr_{b - 2}` induced by $`N^{k + 1}`. For a monodromy filtration
+centred at $`c` and $`a = c + k`, this identifies the classes at the top of the {lean}`N`-strings of
+length $`k + 1`, $`(N^k)^{-1} P_{c - k}`, with the kernel of $`N^{k + 1}` on $`gr_{c + k}`. -/
 theorem comap_gradedPiecePowMap_primitivePart (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) :
     (N.primitivePart hF b).comap (N.gradedPiecePowMap hF k hab) =
       LinearMap.ker
@@ -265,9 +269,9 @@ theorem comap_gradedPiecePowMap_primitivePart (k : ℕ) {a b : ℤ} (hab : a - 2
     gradedPiecePowMap_mk, Submodule.Subquotient.mk_eq_zero_iff, show b - 2 - 1 = b - 3 by ring]
   simp [pow_succ', _root_.mul_apply_eq_comp]
 
-/-- A class of `gr_a` lies in the preimage of the primitive part `P_b` under the map induced by
-`N ^ k`, `b = a - 2 k`, exactly when `N ^ (k + 1)` sends it to zero in `gr_{b - 2}`. This is the
-membership form of `Module.End.comap_gradedPiecePowMap_primitivePart`. -/
+/-- A class of $`gr_a` lies in the preimage of the primitive part $`P_b` under the map induced by
+$`N^k`, {lean}`b = a - 2 * k`, exactly when $`N^{k + 1}` sends it to zero in $`gr_{b - 2}`. This is
+the membership form of {name}`Module.End.comap_gradedPiecePowMap_primitivePart`. -/
 theorem mem_comap_gradedPiecePowMap_primitivePart_iff (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b)
     {z : GradedPiece F a} :
     z ∈ (N.primitivePart hF b).comap (N.gradedPiecePowMap hF k hab) ↔
@@ -283,13 +287,13 @@ section Semiring
 variable [Semiring R] [AddCommMonoid V] [Module R V] {N : Module.End R V} {c : ℤ}
   {F : ℤ → Submodule R V}
 
-/-- `N` sends `F a` into `F b` whenever `a - 2 ≤ b`. -/
+/-- {lean}`N` sends {lean}`F a` into {lean}`F b` whenever $`a - 2 \le b`. -/
 private theorem apply_mem (hF : N.IsMonodromyFiltration c F) {a b : ℤ} (hb : a - 2 ≤ b) {x : V}
     (hx : x ∈ F a) : N x ∈ F b :=
   hF.monotone hb (hF.map_le a (mem_map_of_mem hx))
 
-/-- The power `N ^ k` induces an injective map `gr_i → gr_{i - 2 k}` on the graded pieces of a
-monodromy filtration centred at `c` as soon as `c + k ≤ i`. -/
+/-- The power $`N^k` induces an injective map $`gr_i \to gr_{i - 2 k}` on the graded pieces of a
+monodromy filtration centred at {lean}`c` as soon as $`c + k \le i`. -/
 theorem inf_comap_pow_of_le (hF : N.IsMonodromyFiltration c F) {k : ℕ} {i : ℤ}
     (h : c + k ≤ i) : F i ⊓ (F (i - 2 * k - 1)).comap (N ^ k) = F (i - 1) := by
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, i = c + r := ⟨(i - c).toNat, by omega⟩
@@ -303,14 +307,16 @@ theorem inf_comap_pow_of_le (hF : N.IsMonodromyFiltration c F) {k : ℕ} {i : �
   rw [show r = (r - k) + k by omega, pow_add, _root_.mul_apply_eq_comp]
   exact hF.le_comap_pow (k := r - k) (by omega) hNx
 
-/-- Above the centre `c`, the endomorphism `N` induces an injective map `gr_i → gr_{i - 2}`: the
-primitive part `ker (N : gr_i → gr_{i - 2})` vanishes for `i > c`. -/
+/-- Above the centre {lean}`c`, the endomorphism {lean}`N` induces an injective map
+$`gr_i \to gr_{i - 2}`: the primitive part $`\ker (N : gr_i \to gr_{i - 2})` vanishes for $`i > c`.
+-/
 theorem inf_comap_of_lt (hF : N.IsMonodromyFiltration c F) {i : ℤ} (h : c < i) :
     F i ⊓ (F (i - 3)).comap N = F (i - 1) := by
   simpa [show i - 2 - 1 = i - 3 by ring] using
     hF.inf_comap_pow_of_le (k := 1) (i := i) (by omega)
 
-/-- Below the centre `c`, the graded piece `gr_i` is the image of `gr_{i + 2}` under `N`. -/
+/-- Below the centre {lean}`c`, the graded piece $`gr_i` is the image of $`gr_{i + 2}` under
+{lean}`N`. -/
 theorem map_sup_of_lt (hF : N.IsMonodromyFiltration c F) {i : ℤ} (h : i < c) :
     (F (i + 2)).map N ⊔ F (i - 1) = F i := by
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, i = c - (r + 1 : ℕ) := ⟨(c - i - 1).toNat, by omega⟩
@@ -330,10 +336,10 @@ section Ring
 variable [Ring R] [AddCommGroup V] [Module R V] {N : Module.End R V} {c : ℤ}
   {F : ℤ → Submodule R V}
 
-/-- The graded piece `gr_{c + r}` above the centre is spanned by the kernel of the map
-`N ^ (r + 1) : gr_{c + r} → gr_{c - r - 2}` and the image of `gr_{c + r + 2}` under `N`. This
-kernel is the preimage of the primitive part in degree `c - r` under the isomorphism
-`N ^ r : gr_{c + r} ≅ gr_{c - r}`. -/
+/-- The graded piece $`gr_{c + r}` above the centre is spanned by the kernel of the map
+$`N^{r + 1} : gr_{c + r} \to gr_{c - r - 2}` and the image of $`gr_{c + r + 2}` under {lean}`N`.
+This kernel is the preimage of the primitive part in degree $`c - r` under the isomorphism
+$`N^r : gr_{c + r} \cong gr_{c - r}`. -/
 theorem inf_comap_pow_sup_map (hF : N.IsMonodromyFiltration c F) (r : ℕ) :
     F (c + r) ⊓ (F (c - r - 3)).comap (N ^ (r + 1)) ⊔ (F (c + r + 2)).map N = F (c + r) := by
   refine le_antisymm (sup_le inf_le_left ((hF.map_le _).trans_eq (by congr 1; ring))) ?_
@@ -350,8 +356,8 @@ theorem inf_comap_pow_sup_map (hF : N.IsMonodromyFiltration c F) (r : ℕ) :
       add_sub_cancel_left]
     exact hF.monotone (by push_cast; omega) hz
 
-/-- The sum in `inf_comap_pow_sup_map` is direct modulo `F (c + r - 1)`: the kernel of
-`N ^ (r + 1) : gr_{c + r} → gr_{c - r - 2}` meets `N gr_{c + r + 2}` only in zero. -/
+/-- The sum in {name}`inf_comap_pow_sup_map` is direct modulo {lean}`F (c + r - 1)`: the kernel of
+$`N^{r + 1} : gr_{c + r} \to gr_{c - r - 2}` meets $`N gr_{c + r + 2}` only in zero. -/
 theorem inf_comap_pow_inf_map_sup (hF : N.IsMonodromyFiltration c F) (r : ℕ) :
     F (c + r) ⊓ (F (c - r - 3)).comap (N ^ (r + 1)) ⊓ ((F (c + r + 2)).map N ⊔ F (c + r - 1)) =
       F (c + r - 1) := by
@@ -372,9 +378,9 @@ theorem inf_comap_pow_inf_map_sup (hF : N.IsMonodromyFiltration c F) (r : ℕ) :
     exact hF.monotone (by push_cast; omega) this
   exact add_mem ((hF.map_le _) (mem_map_of_mem hy') |> hF.monotone (by push_cast; omega)) hz
 
-/-- Pushing the image `N ^ (k + 1) z` of `z ∈ F (c + k)` down the filtration: if it lies in
-`F (c - k - 3 - t)`, then `z` is congruent modulo `F (c + k - 1)` to an element killed by
-`N ^ (k + 1)`. -/
+/-- Pushing the image $`N^{k + 1} z` of {lean}`z ∈ F (c + k)` down the filtration: if it lies in
+{lean}`F (c - k - 3 - t)`, then {lean}`z` is congruent modulo {lean}`F (c + k - 1)` to an element
+killed by $`N^{k + 1}`. -/
 private theorem exists_sub_mem_and_pow_apply_eq_zero (hF : N.IsMonodromyFiltration c F) (k : ℕ)
     {z : V} (hz : z ∈ F (c + k)) (t : ℕ) (hNz : (N ^ (k + 1)) z ∈ F (c - k - 3 - t)) :
     ∃ z', z - z' ∈ F (c + k - 1) ∧ (N ^ (k + 1)) z' = 0 := by
@@ -406,8 +412,9 @@ private theorem exists_sub_mem_and_pow_apply_eq_zero (hF : N.IsMonodromyFiltrati
     rw [show z - z' = (N ^ (t + 2)) w + (z - (N ^ (t + 2)) w - z') by abel]
     exact add_mem hw' hz'
 
-/-- **Strictness of `N`** for its monodromy filtration: `N (F (a + 2)) = range N ⊓ F a` for every
-`a`. This holds for every module over every ring. -/
+/-- *Strictness of {lean}`N`* for its monodromy filtration:
+$`N(F(a + 2)) = \operatorname{range}(N) \sqcap F(a)` for every $`a`. This holds for every module
+over every ring. -/
 theorem isStrict (hF : N.IsMonodromyFiltration c F) :
     LinearMap.IsStrict N (fun a => F (a + 2)) F := by
   obtain ⟨B, hB⟩ := hF.exists_eq_top_and_eq_bot
@@ -442,11 +449,11 @@ theorem isStrict (hF : N.IsMonodromyFiltration c F) :
   exact mem_map_of_mem
     (add_mem (hF.le_comap_pow (k := k) (by omega) hzz') (hF.monotone (by omega) hy₁))
 
-/-- If `N ^ k` is strict from `F` shifted by `2 k` to `F`, the vectors of `F i` sent by `N ^ k`
-into `F (i - 2 k - 1)` are, modulo `F (i - 1)`, the vectors of `F i` killed by `N ^ k`. So the
-kernel of `N ^ k : gr_i → gr_{i - 2 k}` is the image of `gr_i (ker N ^ k)`, for the filtration
-induced on `ker N ^ k`. Strictness holds for a nilpotent endomorphism of a finite-dimensional
-vector space by `isStrict_pow`. -/
+/-- If $`N^k` is strict from {lean}`F` shifted by $`2 k` to {lean}`F`, the vectors of {lean}`F i`
+sent by $`N^k` into {lean}`F (i - 2 * k - 1)` are, modulo {lean}`F (i - 1)`, the vectors of
+{lean}`F i` killed by $`N^k`. So the kernel of $`N^k : gr_i \to gr_{i - 2 k}` is the image of
+$`gr_i(\ker N^k)`, for the filtration induced on $`\ker N^k`. Strictness holds for a nilpotent
+endomorphism of a finite-dimensional vector space by {forward}`isStrict_pow`. -/
 theorem ker_pow_inf_sup (hF : N.IsMonodromyFiltration c F) {k : ℕ}
     (hs : LinearMap.IsStrict (N ^ k) (fun a => F (a + 2 * k)) F) (i : ℤ) :
     LinearMap.ker (N ^ k) ⊓ F i ⊔ F (i - 1) = F i ⊓ (F (i - 2 * k - 1)).comap (N ^ k) := by
@@ -463,17 +470,18 @@ theorem ker_pow_inf_sup (hF : N.IsMonodromyFiltration c F) {k : ℕ}
     sub_add_cancel _ _⟩
   rw [SetLike.mem_coe, LinearMap.mem_ker, map_sub, hxy, sub_self]
 
-/-- The primitive part `ker (N : gr_i → gr_{i - 2})` is the image of `gr_i (ker N)`: modulo
-`F (i - 1)`, the vectors of `F i` sent by `N` into `F (i - 3)` are those killed by `N`. This is
-the statement `gr_i (ker N) ≅ P_i` of `gradedPieceKerEquiv` without quotients, a consequence of
-the strictness `isStrict` of `N`. -/
+/-- The primitive part $`\ker (N : gr_i \to gr_{i - 2})` is the image of $`gr_i(\ker N)`: modulo
+{lean}`F (i - 1)`, the vectors of {lean}`F i` sent by {lean}`N` into {lean}`F (i - 3)` are those
+killed by {lean}`N`. This is the statement $`gr_i(\ker N) \cong P_i` of
+{forward}`gradedPieceKerEquiv` without quotients, a consequence of the strictness {name}`isStrict`
+of {lean}`N`. -/
 theorem ker_inf_sup (hF : N.IsMonodromyFiltration c F) (i : ℤ) :
     LinearMap.ker N ⊓ F i ⊔ F (i - 1) = F i ⊓ (F (i - 3)).comap N := by
   simpa [show i - 2 - 1 = i - 3 by ring] using
     hF.ker_pow_inf_sup (k := 1) (by simpa using hF.isStrict) i
 
 open TauCeti in
-/-- The primitive part `P_a` of a monodromy filtration vanishes above the centre `c`. -/
+/-- The primitive part $`P_a` of a monodromy filtration vanishes above the centre {lean}`c`. -/
 theorem primitivePart_eq_bot_of_lt (hF : N.IsMonodromyFiltration c F) {a : ℤ} (ha : c < a) :
     N.primitivePart hF.map_le a = ⊥ := by
   refine eq_bot_iff.2 fun z hz => ?_
@@ -483,8 +491,8 @@ theorem primitivePart_eq_bot_of_lt (hF : N.IsMonodromyFiltration c F) {a : ℤ} 
   exact ⟨x.property, hz⟩
 
 open TauCeti in
-/-- For a monodromy filtration centred at `c`, the map `gr_{c + r} → gr_{c - r}` induced by
-`N ^ r` is bijective. -/
+/-- For a monodromy filtration centred at {lean}`c`, the map $`gr_{c + r} \to gr_{c - r}` induced by
+$`N^r` is bijective. -/
 theorem gradedPiecePowMap_bijective (hF : N.IsMonodromyFiltration c F) (r : ℕ) :
     Function.Bijective
       (N.gradedPiecePowMap hF.map_le r (a := c + r) (b := c - r) (by ring)) := by
@@ -494,9 +502,9 @@ theorem gradedPiecePowMap_bijective (hF : N.IsMonodromyFiltration c F) (r : ℕ)
   exact ⟨le_rfl, le_rfl⟩
 
 open TauCeti in
-/-- For a monodromy filtration centred at `c`, the map `gr_a → gr_b`, `b = a - 2 k`, induced by
-`N ^ k` is injective as soon as `c + k ≤ a`. This is the graded-piece form of
-`Module.End.IsMonodromyFiltration.inf_comap_pow_of_le`. -/
+/-- For a monodromy filtration centred at {lean}`c`, the map $`gr_a \to gr_b`,
+{lean}`b = a - 2 * k`, induced by $`N^k` is injective as soon as $`c + k \le a`. This is the
+graded-piece form of {name}`Module.End.IsMonodromyFiltration.inf_comap_pow_of_le`. -/
 theorem gradedPiecePowMap_injective (hF : N.IsMonodromyFiltration c F) {k : ℕ} {a b : ℤ}
     (hab : a - 2 * k = b) (h : c + k ≤ a) :
     Function.Injective (N.gradedPiecePowMap hF.map_le k hab) := by
@@ -506,8 +514,8 @@ theorem gradedPiecePowMap_injective (hF : N.IsMonodromyFiltration c F) {k : ℕ}
   exact (hF.inf_comap_pow_of_le h).le
 
 open TauCeti in
-/-- The map `gr_a (ker N) → gr_a` induced by the inclusion of the filtration `ker N ⊓ F` into
-`F` has image the primitive part `P_a`. -/
+/-- The map $`gr_a(\ker N) \to gr_a` induced by the inclusion of the filtration $`\ker N \sqcap F`
+into {lean}`F` has image the primitive part $`P_a`. -/
 private theorem range_gradedPiece_mapOfLE_id_eq_primitivePart
     (hF : N.IsMonodromyFiltration c F) (a : ℤ) :
     LinearMap.range (GradedPiece.mapOfLE (F := fun b => LinearMap.ker N ⊓ F b) LinearMap.id
@@ -534,9 +542,9 @@ private theorem range_gradedPiece_mapOfLE_id_eq_primitivePart
     simpa using hw
 
 open TauCeti in
-/-- For a monodromy filtration, the graded pieces of the filtration `ker N ⊓ F` induced on the
-kernel of `N` are the primitive parts: `gr_a (ker N) ≅ P_a`, the class of `x ∈ ker N ⊓ F a`
-going to its class in `gr_a`. -/
+/-- For a monodromy filtration, the graded pieces of the filtration $`\ker N \sqcap F` induced on
+the kernel of {lean}`N` are the primitive parts: $`gr_a(\ker N) \cong P_a`, the class of
+$`x \in \ker N \sqcap F a` going to its class in $`gr_a`. -/
 noncomputable def gradedPieceKerEquiv (hF : N.IsMonodromyFiltration c F) (a : ℤ) :
     GradedPiece (fun b => LinearMap.ker N ⊓ F b) a ≃ₗ[R] N.primitivePart hF.map_le a :=
   (LinearEquiv.ofInjective _ ((GradedPiece.mapOfLE_injective_iff _ _ _).2 fun _ hx => by
@@ -545,7 +553,8 @@ noncomputable def gradedPieceKerEquiv (hF : N.IsMonodromyFiltration c F) (a : �
     (LinearEquiv.ofEq _ _ (hF.range_gradedPiece_mapOfLE_id_eq_primitivePart a))
 
 open TauCeti in
-/-- The isomorphism `gr_a (ker N) ≅ P_a` sends the class of `x` to its class in `gr_a`. -/
+/-- The isomorphism $`gr_a(\ker N) \cong P_a` sends the class of {lean}`x` to its class in $`gr_a`.
+-/
 @[simp]
 theorem coe_gradedPieceKerEquiv_mk (hF : N.IsMonodromyFiltration c F) {a : ℤ}
     (x : ↥(LinearMap.ker N ⊓ F a)) :
@@ -563,8 +572,8 @@ variable [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] {N : Mo
   {c : ℤ} {F : ℤ → Submodule K V}
 
 /-- A monodromy filtration of an endomorphism of a finite-dimensional vector space, which is
-nilpotent by `isNilpotent`, is strict for the powers of `N`: `N ^ k` maps the step `a + 2 k` onto
-the vectors of the step `a` in its range. -/
+nilpotent by {name}`isNilpotent`, is strict for the powers of {lean}`N`: $`N^k` maps the step
+$`a + 2 k` onto the vectors of the step $`a` in its range. -/
 theorem isStrict_pow (hF : N.IsMonodromyFiltration c F) (k : ℕ) :
     LinearMap.IsStrict (N ^ k) (fun a => F (a + 2 * k)) F := by
   have hN := hF.isNilpotent

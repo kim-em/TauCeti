@@ -7,26 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflexivity of kernels and cokernels
 
-For a left module `X` over a possibly noncommutative ring `A`, evaluation
-`TauCeti.opDualEval A X : X ⟶ X**` maps `X` to the `A`-valued dual of its right dual `X*`. A
-module is reflexive when this map is bijective; finitely generated projective modules are
-reflexive (`TauCeti.opDualEval_bijective`).
+For a left module $`X` over a possibly noncommutative ring $`A`, evaluation
+{forward}`TauCeti.opDualEval` $`A` $`X` of type $`X \longrightarrow X^{**}` maps $`X` to the
+$`A`-valued dual of its right dual $`X^*`. A module is reflexive when this map is bijective;
+finitely generated projective modules are reflexive ({name}`TauCeti.opDualEval_bijective`).
 
 This file proves two diagram-chasing criteria, used for totally reflexive modules.
 
-* If `0 ⟶ X ⟶ Y ⟶ Z` is exact, every functional on `X` extends to `Y`, `Y` is reflexive and
-  evaluation on `Z` is injective, then `X` is reflexive.
-* If `X ⟶ Y ⟶ Z ⟶ 0` is exact, the dual map `Y* ⟶ X*` is surjective, every functional on `Z*`
-  extends to `Y*`, evaluation on `X` is surjective and `Y` is reflexive, then `Z` is reflexive.
+* If $`0 \longrightarrow X \longrightarrow Y \longrightarrow Z` is exact, every functional on $`X`
+  extends to $`Y`, $`Y` is reflexive and evaluation on $`Z` is injective, then $`X` is reflexive.
+* If $`X \longrightarrow Y \longrightarrow Z \longrightarrow 0` is exact, the dual map
+  $`Y^* \longrightarrow X^*` is surjective, every functional on $`Z^*` extends to $`Y^*`, evaluation
+  on $`X` is surjective and $`Y` is reflexive, then $`Z` is reflexive.
 
 ## Main results
 
-* `TauCeti.opDualEval_bijective_of_exact`: reflexivity passes to kernels.
-* `TauCeti.opDualEval_bijective_of_exact_of_surjective`: reflexivity passes to cokernels.
+* {forward}`TauCeti.opDualEval_bijective_of_exact`: reflexivity passes to kernels.
+* {forward}`TauCeti.opDualEval_bijective_of_exact_of_surjective`: reflexivity passes to cokernels.
 -/
 
 public section
@@ -38,9 +42,10 @@ section Reflexive
 variable (A : Type*) [Ring A] {X Y Z : Type*} [AddCommGroup X] [Module A X] [AddCommGroup Y]
   [Module A Y] [AddCommGroup Z] [Module A Z]
 
-/-- **Reflexivity passes to kernels.** Let `0 ⟶ X ⟶ Y ⟶ Z` be exact, with every functional on `X`
-extending to `Y`. If evaluation into the opposite double dual is bijective for `Y` and injective
-for `Z`, then it is bijective for `X`. -/
+/-- *Reflexivity passes to kernels.* Let $`0 \longrightarrow X \longrightarrow Y \longrightarrow Z`
+be exact, with every functional on {lean}`X` extending to {lean}`Y`. If evaluation into the opposite
+double dual is bijective for {lean}`Y` and injective for {lean}`Z`, then it is bijective for
+{lean}`X`. -/
 theorem opDualEval_bijective_of_exact {ι : X →ₗ[A] Y} {g : Y →ₗ[A] Z}
     (hι : Function.Injective ι) (hexact : Function.Exact ι g)
     (hext : Function.Surjective (ι.lcomp Aᵐᵒᵖ A)) (hY : Function.Bijective (opDualEval A Y))
@@ -64,9 +69,11 @@ theorem opDualEval_bijective_of_exact {ι : X →ₗ[A] Y} {g : Y →ₗ[A] Z}
     obtain ⟨ψ, rfl⟩ := hext φ
     simpa using LinearMap.congr_fun hy ψ
 
-/-- **Reflexivity passes to cokernels.** Let `X ⟶ Y ⟶ Z ⟶ 0` be exact, with the dual map
-`Y* ⟶ X*` surjective and every functional on `Z*` extending to `Y*`. If evaluation into the
-opposite double dual is surjective for `X` and bijective for `Y`, then it is bijective for `Z`. -/
+/-- *Reflexivity passes to cokernels.* Let
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow 0` be exact, with the dual map
+$`Y^* \longrightarrow X^*` surjective and every functional on $`Z^*` extending to $`Y^*`. If
+evaluation into the opposite double dual is surjective for {lean}`X` and bijective for {lean}`Y`,
+then it is bijective for {lean}`Z`. -/
 theorem opDualEval_bijective_of_exact_of_surjective {j : X →ₗ[A] Y} {q : Y →ₗ[A] Z}
     (hexact : Function.Exact j q) (hq : Function.Surjective q)
     (hj : Function.Surjective (j.lcomp Aᵐᵒᵖ A))

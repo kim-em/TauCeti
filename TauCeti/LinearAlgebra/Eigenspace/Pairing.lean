@@ -11,54 +11,64 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized eigenspaces under a pairing with a multiplier
 
-Let `B : M × M' → N` be a bilinear pairing and let `F`, `F'` be endomorphisms of `M` and `M'` which
-multiply it by a scalar `c`: `B (F x) (F' y) = c • B x y`, written `B.compl₁₂ F F' = c • B`. The
-example to keep in mind is Poincaré duality for a smooth proper variety over a finite field `𝔽_q`,
-where `F` and `F'` are the geometric Frobenius on complementary cohomology groups and `c = q ^ d`
-is the Frobenius eigenvalue on the target of the cup-product pairing. Another is a similitude of a
-symmetric or alternating form, with `M = M'` and `F = F'`.
+Let $`B : M \times M' \to N` be a bilinear pairing and let $`F`, $`F'` be endomorphisms of $`M` and
+$`M'` which multiply it by a scalar $`c`: $`B(F(x), F'(y)) = c \cdot B(x, y)`, written
+{name}`LinearMap.compl₁₂` of $`B` with $`F` and $`F'` being $`c \cdot B`. The example to keep in
+mind is Poincaré duality for a smooth proper variety over a finite field $`\mathbb{F}_q`, where $`F`
+and $`F'` are the geometric Frobenius on complementary cohomology groups and $`c = q^d` is the
+Frobenius eigenvalue on the target of the cup-product pairing. Another is a similitude of a
+symmetric or alternating form, with $`M = M'` and $`F = F'`.
 
-This file relates the generalized eigenspaces of `F` and `F'`. No semisimplicity is assumed, so
+This file relates the generalized eigenspaces of $`F` and $`F'`. No semisimplicity is assumed, so
 the dimensions below are algebraic, not geometric, multiplicities, and no splitting of the
 characteristic polynomials is assumed either.
 
-* The maximal generalized eigenspaces `M_α` of `F` and `M'_β` of `F'` are orthogonal unless
-  `α * β = c` (`LinearMap.apply_eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul`). This needs
-  no finiteness, and holds over a domain for pairings with values in a torsion-free module.
-* If `α * β = c` with `α` a unit, `B` is left-separating and `M'` is Artinian, then a vector of
-  `M_α` orthogonal to `M'_β` is zero
-  (`LinearMap.eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul`). The proof moves `F - α` across
-  the pairing, `B (F a) ((F' - β) b) = -β • B ((F - α) a) b`, and uses the kernel-range
-  (Fitting) decomposition of a high power of `F' - β`.
-* Over a field, if `B` is perfect and `c ≠ 0`, then `B` restricts to a perfect pairing of `M_α`
-  with `M'_β` whenever `α * β = c`
-  (`LinearMap.isPerfPair_domRestrict₁₂_maxGenEigenspace_of_compl₁₂_eq_smul`), so these spaces
-  have the same dimension (`LinearMap.finrank_maxGenEigenspace_eq_of_compl₁₂_eq_smul`).
-  Consequently the eigenvalues of `F'` with algebraic multiplicity are the `c / α` for the
-  eigenvalues `α` of `F` (`LinearMap.roots_charpoly_eq_map_div_of_compl₁₂_eq_smul`); over an
-  algebraically closed field these are all the eigenvalues. For `M = M'` and `F = F'`, the
-  eigenvalue multiset of `F` is stable under `α ↦ c / α`. A pairing of `F` with a different map
-  does not give this: `F = 2` and `F' = 3` on `ℚ`, paired by multiplication, have `c = 6`, and the
-  spectrum `{2}` of `F` is not stable under `α ↦ 6 / α`.
-* The eigenvalue `0` is ruled out by the two-space determinant identity
-  `det F * det F' = c ^ finrank M` (`LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`, in
-  `TauCeti.LinearAlgebra.Determinant.Basic`): over a field, if `B` is perfect and `c ≠ 0`, then
-  `det F * det F' ≠ 0` (`LinearMap.det_mul_det_ne_zero_of_compl₁₂_eq_smul`), so `0` is not a root
-  of the characteristic polynomial of `F`
-  (`LinearMap.zero_notMem_roots_charpoly_of_compl₁₂_eq_smul`).
+* The maximal generalized eigenspaces $`M_{\alpha}` of $`F` and $`M'_{\beta}` of $`F'` are
+  orthogonal unless $`\alpha \cdot \beta = c`
+  ({forward}`LinearMap.apply_eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul`). This needs no
+  finiteness, and holds over a domain for pairings with values in a torsion-free module.
+* If $`\alpha \cdot \beta = c` with $`\alpha` a unit, $`B` is left-separating and $`M'` is Artinian,
+  then a vector of $`M_{\alpha}` orthogonal to $`M'_{\beta}` is zero
+  ({forward}`LinearMap.eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul`). The proof moves
+  $`F - \alpha` across the pairing,
+  $`B(F(a), (F' - \beta)(b)) = -\beta \cdot B((F - \alpha)(a), b)`, and uses the kernel-range
+  (Fitting) decomposition of a high power of $`F' - \beta`.
+* Over a field, if $`B` is perfect and $`c \ne 0`, then $`B` restricts to a perfect pairing of
+  $`M_{\alpha}` with $`M'_{\beta}` whenever $`\alpha \cdot \beta = c`
+  ({forward}`LinearMap.isPerfPair_domRestrict₁₂_maxGenEigenspace_of_compl₁₂_eq_smul`), so these
+  spaces have the same dimension
+  ({forward}`LinearMap.finrank_maxGenEigenspace_eq_of_compl₁₂_eq_smul`). Consequently the
+  eigenvalues of $`F'` with algebraic multiplicity are the $`c / \alpha` for the eigenvalues
+  $`\alpha` of $`F` ({forward}`LinearMap.roots_charpoly_eq_map_div_of_compl₁₂_eq_smul`); over an
+  algebraically closed field these are all the eigenvalues. For $`M = M'` and $`F = F'`, the
+  eigenvalue multiset of $`F` is stable under $`\alpha \mapsto c / \alpha`. A pairing of $`F` with a
+  different map does not give this: $`F = 2` and $`F' = 3` on $`\mathbb{Q}`, paired by
+  multiplication, have $`c = 6`, and the spectrum $`\{2\}` of $`F` is not stable under
+  $`\alpha \mapsto 6 / \alpha`.
+* The eigenvalue $`0` is ruled out by the two-space determinant identity
+  $`\det F \cdot \det F' = c^{\operatorname{finrank} M}`
+  ({name}`LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`, in
+  {module}`TauCeti.LinearAlgebra.Determinant.Basic`): over a field, if $`B` is perfect and
+  $`c \ne 0`, then $`\det F \cdot \det F' \ne 0`
+  ({forward}`LinearMap.det_mul_det_ne_zero_of_compl₁₂_eq_smul`), so $`0` is not a root of the
+  characteristic polynomial of $`F`
+  ({forward}`LinearMap.zero_notMem_roots_charpoly_of_compl₁₂_eq_smul`).
 
-The analogous statements for an adjoint pair, `B (f x) y = B x (g y)`, where the eigenvalues of `f`
-and `g` match additively rather than multiplicatively, are in
-`TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair`.
+The analogous statements for an adjoint pair, $`B(f(x), y) = B(x, g(y))`, where the eigenvalues of
+$`f` and $`g` match additively rather than multiplicatively, are in
+{module -checked}`TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), §2, (2.5)–(2.6).
-* J. S. Milne, *Lectures on Étale Cohomology*, Remark 27.13 and Summary 27.14.
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), §2, (2.5)–(2.6).
+* J. S. Milne, _Lectures on Étale Cohomology_, Remark 27.13 and Summary 27.14.
 -/
 
 public section
@@ -72,8 +82,9 @@ section CommRing
 variable {R M M' N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M'] [AddCommGroup N] [Module R N]
 
-/-- The orthogonality of generalized eigenspaces, level by level: induction on the levels `m` and
-`n`, using `F x = α • x + (F - α) x` and `F' y = β • y + (F' - β) y`. -/
+/-- The orthogonality of generalized eigenspaces, level by level: induction on the levels {lean}`m`
+and {lean}`n`, using $`F x = \alpha \cdot x + (F - \alpha) x` and
+$`F' y = \beta \cdot y + (F' - \beta) y`. -/
 private theorem apply_eq_zero_of_pow_sub_smul_apply_eq_zero [IsCancelMulZero R]
     [Module.IsTorsionFree R N] (B : M →ₗ[R] M' →ₗ[R] N) {F : End R M} {F' : End R M'}
     {c α β : R} (h : B.compl₁₂ F F' = c • B) (hαβ : α * β ≠ c) :
@@ -99,9 +110,10 @@ private theorem apply_eq_zero_of_pow_sub_smul_apply_eq_zero [IsCancelMulZero R]
       have hsub : (c - α * β) • B x y = 0 := by rw [sub_smul, mul_comm α β, mul_smul, key, sub_self]
       exact (smul_eq_zero_iff_right (sub_ne_zero.2 (Ne.symm hαβ))).1 hsub
 
-/-- **Generalized eigenspaces are orthogonal unless their eigenvalues multiply to the
-multiplier.** If `B (F x) (F' y) = c • B x y`, then the maximal generalized eigenspace of `F` at
-`α` is orthogonal under `B` to that of `F'` at `β` unless `α * β = c`. -/
+/-- *Generalized eigenspaces are orthogonal unless their eigenvalues multiply to the multiplier.* If
+{lean}`B (F x) (F' y) = c • B x y`, then the maximal generalized eigenspace of {lean}`F` at
+{lean}`α` is orthogonal under {lean}`B` to that of {lean}`F'` at {lean}`β` unless
+$`\alpha \cdot \beta = c`. -/
 theorem apply_eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul [IsCancelMulZero R]
     [Module.IsTorsionFree R N] (B : M →ₗ[R] M' →ₗ[R] N) {F : End R M} {F' : End R M'} {c α β : R}
     (h : B.compl₁₂ F F' = c • B) (hαβ : α * β ≠ c) {x : M} {y : M'}
@@ -110,8 +122,8 @@ theorem apply_eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul [IsCancelMu
   obtain ⟨n, hn⟩ := (mem_maxGenEigenspace F' β y).1 hy
   exact B.apply_eq_zero_of_pow_sub_smul_apply_eq_zero h hαβ m n hm hn
 
-/-- Moving `F - α` across the pairing: if `α * β = c`, then
-`B (F a) ((F' - β) b) = -β • B ((F - α) a) b`. -/
+/-- Moving $`F - \alpha` across the pairing: if $`\alpha \cdot \beta = c`, then
+$`B(F(a), (F' - \beta)(b)) = -\beta \cdot B((F - \alpha)(a), b)`. -/
 private theorem apply_apply_sub_smul (B : M →ₗ[R] M' →ₗ[R] N) {F : End R M} {F' : End R M'}
     {c α β : R} (h : B.compl₁₂ F F' = c • B) (hαβ : α * β = c) (a : M) (b : M') :
     B (F a) ((F' - β • 1) b) = -β • B ((F - α • 1) a) b := by
@@ -120,8 +132,8 @@ private theorem apply_apply_sub_smul (B : M →ₗ[R] M' →ₗ[R] N) {F : End R
     key, ← hαβ]
   module
 
-/-- The `k`-th power of `apply_apply_sub_smul`: if `α * β = c`, then
-`B (F ^ k u) ((F' - β) ^ k z) = (-β) ^ k • B ((F - α) ^ k u) z`. -/
+/-- The {lean}`k`-th power of {name}`apply_apply_sub_smul`: if $`\alpha \cdot \beta = c`, then
+$`B (F^k u) ((F' - \beta)^k z) = (-\beta)^k \cdot B ((F - \alpha)^k u) z`. -/
 private theorem apply_pow_apply_pow_sub_smul (B : M →ₗ[R] M' →ₗ[R] N) {F : End R M}
     {F' : End R M'} {c α β : R} (h : B.compl₁₂ F F' = c • B) (hαβ : α * β = c) (k : ℕ)
     (u : M) (z : M') :
@@ -140,11 +152,12 @@ section Artinian
 
 variable [IsArtinian R M']
 
-/-- **A vector of a generalized eigenspace orthogonal to the paired generalized eigenspace
-vanishes.** Let `B` be left-separating with `B (F x) (F' y) = c • B x y`, let `M'` be Artinian, and
-let `α * β = c` with `α` a unit. A vector of the maximal generalized eigenspace of `F` at `α` which
-`B` pairs to zero with the maximal generalized eigenspace of `F'` at `β` is zero. No splitting of
-the characteristic polynomials is needed. -/
+/-- *A vector of a generalized eigenspace orthogonal to the paired generalized eigenspace vanishes.*
+Let {lean}`B` be left-separating with $`B(F(x), F'(y)) = c \cdot B(x, y)`, let {lean}`M'` be
+Artinian, and let $`\alpha \cdot \beta = c` with {lean}`α` a unit. A vector of the maximal
+generalized eigenspace of {lean}`F` at {lean}`α` which {lean}`B` pairs to zero with the maximal
+generalized eigenspace of {lean}`F'` at {lean}`β` is zero. No splitting of the characteristic
+polynomials is needed. -/
 theorem eq_zero_of_mem_maxGenEigenspace_of_compl₁₂_eq_smul (B : M →ₗ[R] M' →ₗ[R] N)
     (hB : B.SeparatingLeft) {F : End R M} {F' : End R M'} {c α β : R}
     (h : B.compl₁₂ F F' = c • B) (hα : IsUnit α) (hαβ : α * β = c) {x : M}
@@ -170,10 +183,11 @@ section Field
 variable {K V V' : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup V'] [Module K V']
   (B : V →ₗ[K] V' →ₗ[K] K) [B.IsPerfPair] {F : End K V} {F' : End K V'} {c α β : K}
 
-/-- **A perfect pairing with a multiplier restricts to perfect pairings of generalized
-eigenspaces.** If `B` is perfect and `B (F x) (F' y) = c • B x y` with `c ≠ 0`, then for
-`α * β = c` the pairing `B` restricts to a perfect pairing of the maximal generalized eigenspace of
-`F` at `α` with that of `F'` at `β`. No splitting of the characteristic polynomials is needed. -/
+/-- *A perfect pairing with a multiplier restricts to perfect pairings of generalized eigenspaces.*
+If {lean}`B` is perfect and $`B(F(x), F'(y)) = c \cdot B(x, y)` with $`c \ne 0`, then for
+$`\alpha \cdot \beta = c` the pairing {lean}`B` restricts to a perfect pairing of the maximal
+generalized eigenspace of {lean}`F` at {lean}`α` with that of {lean}`F'` at {lean}`β`. No splitting
+of the characteristic polynomials is needed. -/
 theorem isPerfPair_domRestrict₁₂_maxGenEigenspace_of_compl₁₂_eq_smul (h : B.compl₁₂ F F' = c • B)
     (hc : c ≠ 0) (hαβ : α * β = c) :
     (B.domRestrict₁₂ (F.maxGenEigenspace α) (F'.maxGenEigenspace β)).IsPerfPair := by
@@ -193,9 +207,10 @@ theorem isPerfPair_domRestrict₁₂_maxGenEigenspace_of_compl₁₂_eq_smul (h 
       ((mul_comm β α).trans hαβ) y.property
       fun x hx ↦ by simpa [domRestrict₁₂_apply] using congr($hy ⟨x, hx⟩)
 
-/-- **Paired generalized eigenspaces have the same dimension.** If `B` is perfect and
-`B (F x) (F' y) = c • B x y` with `c ≠ 0`, then the algebraic multiplicity of `β` as an eigenvalue
-of `F'` is that of `α` as an eigenvalue of `F` whenever `α * β = c`. -/
+/-- *Paired generalized eigenspaces have the same dimension.* If {lean}`B` is perfect and
+$`B(F(x), F'(y)) = c \cdot B(x, y)` with $`c \ne 0`, then the algebraic multiplicity of {lean}`β` as
+an eigenvalue of {lean}`F'` is that of {lean}`α` as an eigenvalue of {lean}`F` whenever
+$`\alpha \cdot \beta = c`. -/
 theorem finrank_maxGenEigenspace_eq_of_compl₁₂_eq_smul (h : B.compl₁₂ F F' = c • B)
     (hc : c ≠ 0) (hαβ : α * β = c) :
     finrank K (F'.maxGenEigenspace β) = finrank K (F.maxGenEigenspace α) := by
@@ -204,26 +219,26 @@ theorem finrank_maxGenEigenspace_eq_of_compl₁₂_eq_smul (h : B.compl₁₂ F 
   exact (finrank_of_isPerfPair
     (B.domRestrict₁₂ (F.maxGenEigenspace α) (F'.maxGenEigenspace β))).symm
 
-/-- **Maps scaling a perfect pairing by a nonzero multiplier are invertible.** If `B` is perfect
-and `B (F x) (F' y) = c • B x y` with `c ≠ 0`, then `det F * det F' ≠ 0`, since it equals
-`c ^ finrank K V`. -/
+/-- *Maps scaling a perfect pairing by a nonzero multiplier are invertible.* If {lean}`B` is perfect
+and $`B(F(x), F'(y)) = c \cdot B(x, y)` with $`c \ne 0`, then $`\det F \cdot \det F' \ne 0`, since
+it equals {lean}`c ^ finrank K V`. -/
 theorem det_mul_det_ne_zero_of_compl₁₂_eq_smul [FiniteDimensional K V]
     (h : B.compl₁₂ F F' = c • B) (hc : c ≠ 0) : LinearMap.det F * LinearMap.det F' ≠ 0 :=
   B.det_mul_det_eq_of_compl₁₂_eq_smul (IsPerfPair.bijective_right B) h ▸ pow_ne_zero _ hc
 
-/-- **`0` is not an eigenvalue of a map scaling a perfect pairing by a nonzero multiplier.** If
-`B` is perfect and `B (F x) (F' y) = c • B x y` with `c ≠ 0`, then `0` is not a root of the
-characteristic polynomial of `F`. -/
+/-- *$`0` is not an eigenvalue of a map scaling a perfect pairing by a nonzero multiplier.* If
+{lean}`B` is perfect and $`B(F(x), F'(y)) = c \cdot B(x, y)` with $`c \ne 0`, then $`0` is not a
+root of the characteristic polynomial of {lean}`F`. -/
 theorem zero_notMem_roots_charpoly_of_compl₁₂_eq_smul [FiniteDimensional K V]
     (h : B.compl₁₂ F F' = c • B) (hc : c ≠ 0) : (0 : K) ∉ F.charpoly.roots := by
   have hne := B.det_mul_det_ne_zero_of_compl₁₂_eq_smul h hc
   simp only [det_eq_sign_charpoly_coeff, coeff_zero_eq_eval_zero, mul_ne_zero_iff] at hne
   exact fun h0 ↦ hne.1.2 (mem_roots'.1 h0).2
 
-/-- **Eigenvalues under a perfect pairing with a multiplier.** If `B` is perfect and
-`B (F x) (F' y) = c • B x y` with `c ≠ 0`, then the eigenvalues of `F'` in `K`, counted with
-algebraic multiplicity, are the `c / α` for the eigenvalues `α` of `F` in `K`. Over an
-algebraically closed field these are all the eigenvalues. -/
+/-- *Eigenvalues under a perfect pairing with a multiplier.* If {lean}`B` is perfect and
+$`B(F(x), F'(y)) = c \cdot B(x, y)` with $`c \ne 0`, then the eigenvalues of {lean}`F'` in
+{lean}`K`, counted with algebraic multiplicity, are the $`c / \alpha` for the eigenvalues $`\alpha`
+of {lean}`F` in {lean}`K`. Over an algebraically closed field these are all the eigenvalues. -/
 theorem roots_charpoly_eq_map_div_of_compl₁₂_eq_smul [FiniteDimensional K V]
     [FiniteDimensional K V'] (h : B.compl₁₂ F F' = c • B) (hc : c ≠ 0) :
     F'.charpoly.roots = F.charpoly.roots.map (c / ·) := by

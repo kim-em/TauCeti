@@ -10,62 +10,67 @@ public import TauCeti.LinearAlgebra.End.Fitting.Basic
 public import TauCeti.LinearAlgebra.End.InvariantCompl
 public import TauCeti.LinearAlgebra.End.Stable
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of an endomorphism on an invariant summand
 
-Let `T` be an endomorphism of a module `V = p ⊕ q` over a ring, where both summands are
-`T`-invariant and `T` is bijective on `q`. Then the kernel of `T` lies in `p`, and the inclusion
-of `p` identifies the kernel and the cokernel of the restriction `T₀ = T|p` with those of `T`
-(`LinearMap.kerRestrictEquiv`, `LinearMap.cokerRestrictEquiv` in
-`TauCeti.LinearAlgebra.End.InvariantCompl`). Over a commutative ring this
-gives an isomorphism `e : det T₀ ≃ det T` of determinant lines (`LinearMap.detLineRestrictEquiv`),
-with no choice beyond the splitting. For a finite-dimensional vector space, against the canonical
-trivializations `LinearMap.detLineEndEquiv` of the two lines, `e` is multiplication by the inverse
-determinant of `T₁ = T|q`, up to a sign:
+Let $`T` be an endomorphism of a module $`V = p \oplus q` over a ring, where both summands are
+$`T`-invariant and $`T` is bijective on $`q`. Then the kernel of $`T` lies in $`p`, and the
+inclusion of $`p` identifies the kernel and the cokernel of the restriction $`T_0 = T|p` with those
+of $`T` ({name}`LinearMap.kerRestrictEquiv`, {name}`LinearMap.cokerRestrictEquiv` in
+{module}`TauCeti.LinearAlgebra.End.InvariantCompl`). Over a commutative ring this gives an
+isomorphism $`e : \det T_0 \simeq \det T` of determinant lines
+({forward}`LinearMap.detLineRestrictEquiv`), with no choice beyond the splitting. For a
+finite-dimensional vector space, against the canonical trivializations
+{name}`LinearMap.detLineEndEquiv` of the two lines, $`e` is multiplication by the inverse
+determinant of $`T_1 = T|q`, up to a sign:
 
-`detLineEndEquiv T (e x) = (-1) ^ (dim (ker T) * dim q) * (det T₁)⁻¹ * detLineEndEquiv T₀ x`
+$`\operatorname{detLineEndEquiv}(T, e(x)) = (-1)^{\dim(\ker T) \cdot \dim q} \cdot (\det T_1)^{-1} \cdot \operatorname{detLineEndEquiv}(T_0, x)`
 
-(`LinearMap.detLineEndEquiv_detLineRestrictEquiv`). The sign disappears for the normalized
-generators `LinearMap.detLineEndGenerator`, which are the ones that vary continuously in families:
-`e` sends the normalized generator of `det T₀` to `(det T₁)⁻¹` times that of `det T`
-(`LinearMap.detLineRestrictEquiv_detLineEndGenerator`). So over an ordered field the two
-normalized orientations correspond exactly when `det T₁ > 0`
-(`LinearMap.sameRay_detLineRestrictEquiv_detLineEndGenerator_iff`). For `p = 0` these are
-`LinearMap.detLineEndEquiv_eq_inv_det_mul` and `LinearMap.detLineEndGenerator_eq_det_smul`.
+({forward}`LinearMap.detLineEndEquiv_detLineRestrictEquiv`). The sign disappears for the normalized
+generators {name}`LinearMap.detLineEndGenerator`, which are the ones that vary continuously in
+families: $`e` sends the normalized generator of $`\det T_0` to $`(\det T_1)^{-1}` times that of
+$`\det T` ({forward}`LinearMap.detLineRestrictEquiv_detLineEndGenerator`). So over an ordered field
+the two normalized orientations correspond exactly when $`\det T_1 > 0`
+({forward}`LinearMap.sameRay_detLineRestrictEquiv_detLineEndGenerator_iff`). For $`p = 0` these are
+{name}`LinearMap.detLineEndEquiv_eq_inv_det_mul` and
+{name}`LinearMap.detLineEndGenerator_eq_det_smul`.
 
-The canonical instance is the Fitting decomposition `V = V₀ ⊕ V₁` into the generalized kernel
-`V₀ = ⨆ n, ker (T ^ n)`, on which `T` is nilpotent, and the stable range `V₁ = ⨅ n, range (T ^ n)`,
-on which `T` is invertible (`TauCeti.LinearAlgebra.End.Fitting.Basic`). It involves no choice of
-complement, so the determinant line of `T` is that of its restriction to the whole generalized
-kernel `V₀`, with the factor `det (T|V₁)`
-(`LinearMap.detLineRestrictEquiv_iSup_ker_pow_detLineEndGenerator`). For `T = 1 - P`
-the summand `V₀` is the generalized eigenspace of `P` for the eigenvalue `1`. This is how the
-orientation of a degenerate return map `P` reduces to that eigenspace: when `det (1 - P) = 0` its
-sign is not available, while `det (1 - P)` restricted to the complementary invariant summand is
-nonzero and the full determinant line of the generalized eigenspace is kept.
+The canonical instance is the Fitting decomposition $`V = V_0 \oplus V_1` into the generalized
+kernel $`V_0 = \bigsqcup_n \ker(T^n)`, on which $`T` is nilpotent, and the stable range
+$`V_1 = \inf_n \operatorname{range}(T^n)`, on which $`T` is invertible
+({module}`TauCeti.LinearAlgebra.End.Fitting.Basic`). It involves no choice of complement, so the
+determinant line of $`T` is that of its restriction to the whole generalized kernel $`V_0`, with the
+factor $`\det (T|V_1)` ({forward}`LinearMap.detLineRestrictEquiv_iSup_ker_pow_detLineEndGenerator`).
+For $`T = 1 - P` the summand $`V_0` is the generalized eigenspace of $`P` for the eigenvalue $`1`.
+This is how the orientation of a degenerate return map $`P` reduces to that eigenspace: when
+$`\det (1 - P) = 0` its sign is not available, while $`\det (1 - P)` restricted to the complementary
+invariant summand is nonzero and the full determinant line of the generalized eigenspace is kept.
 
 ## Main definitions
 
-* `LinearMap.detLineRestrictEquiv`: the induced isomorphism `det (T|p) ≃ det T`.
+* {forward}`LinearMap.detLineRestrictEquiv`: the induced isomorphism $`\det (T|p) \simeq \det T`.
 
 ## Main results
 
-* `LinearMap.detLineEndEquiv_detLineRestrictEquiv`: the canonical trivializations differ by
-  `(-1) ^ (dim (ker T) * dim q) * (det (T|q))⁻¹`.
-* `LinearMap.detLineRestrictEquiv_detLineEndGenerator`: the normalized generators differ by
-  `(det (T|q))⁻¹`.
-* `LinearMap.sameRay_detLineRestrictEquiv_detLineEndGenerator_iff`: over an ordered field, the
-  normalized orientations agree exactly when `det (T|q) > 0`.
-* `LinearMap.detLineRestrictEquiv_iSup_ker_pow_detLineEndGenerator`: the case of the Fitting
-  decomposition.
+* {forward}`LinearMap.detLineEndEquiv_detLineRestrictEquiv`: the canonical trivializations differ by
+  $`(-1)^{\dim(\ker T) \cdot \dim q} \cdot (\det (T|q))^{-1}`.
+* {forward}`LinearMap.detLineRestrictEquiv_detLineEndGenerator`: the normalized generators differ by
+  $`(\det (T|q))^{-1}`.
+* {forward}`LinearMap.sameRay_detLineRestrictEquiv_detLineEndGenerator_iff`: over an ordered field,
+  the normalized orientations agree exactly when $`\det (T|q) > 0`.
+* {forward}`LinearMap.detLineRestrictEquiv_iSup_ker_pow_detLineEndGenerator`: the case of the
+  Fitting decomposition.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant lines).
 * H. Fitting, *Die Theorie der Automorphismenringe Abelscher Gruppen und ihr Analogon bei nicht
-  kommutativen Gruppen*, Math. Ann. **107** (1933), 514–542.
+  kommutativen Gruppen*, Math. Ann. *107* (1933), 514–542.
 -/
 
 public section
@@ -82,22 +87,23 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {T : M →ₗ[
   {p q : Submodule R M} (hpq : IsCompl p q) (hp : ∀ x ∈ p, T x ∈ p) (hq : ∀ x ∈ q, T x ∈ q)
   (hT : Function.Bijective (T.restrict hq))
 
-/-- **The determinant line of `T` is that of its restriction to `p`**, when `M = p ⊕ q` with both
-summands `T`-invariant and `T` bijective on `q`: the isomorphism induced by the identifications
-`LinearMap.kerRestrictEquiv` of the kernels and `LinearMap.cokerRestrictEquiv` of the cokernels. -/
+/-- *The determinant line of {lean}`T` is that of its restriction to {lean}`p`*, when
+$`M = p \oplus q` with both summands {lean}`T`-invariant and {lean}`T` bijective on {lean}`q`: the
+isomorphism induced by the identifications {name}`LinearMap.kerRestrictEquiv` of the kernels and
+{name}`LinearMap.cokerRestrictEquiv` of the cokernels. -/
 def detLineRestrictEquiv : (T.restrict hp).detLine ≃ₗ[R] T.detLine :=
   detLineCongrKerCoker (kerRestrictEquiv hpq hp hq hT.1) (cokerRestrictEquiv hpq hp hq hT.2)
 
-/-- `LinearMap.detLineRestrictEquiv` is the isomorphism `LinearMap.detLineCongrKerCoker` induced by
-`LinearMap.kerRestrictEquiv` and `LinearMap.cokerRestrictEquiv`. -/
+/-- {name}`LinearMap.detLineRestrictEquiv` is the isomorphism {name}`LinearMap.detLineCongrKerCoker`
+induced by {name}`LinearMap.kerRestrictEquiv` and {name}`LinearMap.cokerRestrictEquiv`. -/
 theorem detLineRestrictEquiv_def :
     detLineRestrictEquiv hpq hp hq hT =
       detLineCongrKerCoker (kerRestrictEquiv hpq hp hq hT.1) (cokerRestrictEquiv hpq hp hq hT.2) :=
   (rfl)
 
-/-- `LinearMap.detLineRestrictEquiv` on a pure tensor: the kernel factor is carried along
-`LinearMap.kerRestrictEquiv`, the dual cokernel factor along the inverse of
-`LinearMap.cokerRestrictEquiv`. -/
+/-- {name}`LinearMap.detLineRestrictEquiv` on a pure tensor: the kernel factor is carried along
+{name}`LinearMap.kerRestrictEquiv`, the dual cokernel factor along the inverse of
+{name}`LinearMap.cokerRestrictEquiv`. -/
 @[simp]
 theorem detLineRestrictEquiv_tmul (x : TauCeti.detLine R (ker (T.restrict hp)))
     (φ : Dual R (TauCeti.detLine R (p ⧸ range (T.restrict hp)))) :
@@ -116,8 +122,8 @@ section CokerDetLine
 variable (hpq : IsCompl p q) (hp : ∀ x ∈ p, T x ∈ p) (hq : ∀ x ∈ q, T x ∈ q)
 
 /-- The inverse of the isomorphism of cokernel determinant lines induced by
-`LinearMap.cokerRestrictEquiv` sends the exterior product of the classes of vectors of `p` to the
-exterior product of their classes modulo the range of the restriction. -/
+{name}`LinearMap.cokerRestrictEquiv` sends the exterior product of the classes of vectors of
+{lean}`p` to the exterior product of their classes modulo the range of the restriction. -/
 private theorem detLineCongr_cokerRestrictEquiv_symm_ιMulti
     (hT : Function.Surjective (T.restrict hq))
     (z₀ : Fin (finrank K (p ⧸ range (T.restrict hp))) → p)
@@ -130,7 +136,7 @@ private theorem detLineCongr_cokerRestrictEquiv_symm_ιMulti
   funext i
   simp
 
-/-- The determinant of `T` on a summand where it is injective is nonzero. -/
+/-- The determinant of {lean}`T` on a summand where it is injective is nonzero. -/
 private theorem det_restrict_ne_zero [FiniteDimensional K V]
     (hT : Function.Injective (T.restrict hq)) : LinearMap.det (T.restrict hq) ≠ 0 := fun h ↦
   LinearMap.det_eq_zero_iff_ker_ne_bot.1 h (LinearMap.ker_eq_bot.2 hT)
@@ -141,9 +147,9 @@ end CokerDetLine
 
 section DetLine
 
-/-- The exterior product of a family `a` of vectors of `p`, followed by a family `v₀` of vectors
-of `p` and a family `w` of vectors of `q`, is the product of the exterior products of `a ++ v₀`
-and of `w`. -/
+/-- The exterior product of a family {lean}`a` of vectors of {lean}`p`, followed by a family
+{lean}`v₀` of vectors of {lean}`p` and a family {lean}`w` of vectors of {lean}`q`, is the product of
+the exterior products of $`a ++ v_0` and of {lean}`w`. -/
 private theorem ιMulti_append_append_subtype {k k' r₀ r n : ℕ} (a : Fin k → p) (v₀ : Fin r₀ → p)
     (w : Fin n → q) (hk : k' = k) (hr : r = r₀ + n) :
     ExteriorAlgebra.ιMulti K (k' + r) (Fin.append (p.subtype ∘ a ∘ Fin.cast hk)
@@ -154,10 +160,10 @@ private theorem ιMulti_append_append_subtype {k k' r₀ r n : ℕ} (a : Fin k �
     ← ExteriorAlgebra.ιMulti_mul_ιMulti, ExteriorAlgebra.map_apply_ιMulti,
     ExteriorAlgebra.map_apply_ιMulti, TauCeti.ExteriorAlgebra.ιMulti_comp_append, mul_assoc]
 
-/-- The exterior product of the images under `T` of a family `v₀` of vectors of `p` and a family
-`w` of `dim q` vectors of `q`, followed by a family `z₀` of vectors of `p`, is `det (T|q)` times the
-product of the exterior products of `T|p ∘ v₀ ++ z₀` and of `w`, up to the sign of moving `z₀`
-past `w`. -/
+/-- The exterior product of the images under {lean}`T` of a family {lean}`v₀` of vectors of
+{lean}`p` and a family {lean}`w` of $`\dim q` vectors of {lean}`q`, followed by a family {lean}`z₀`
+of vectors of {lean}`p`, is $`\det (T|q)` times the product of the exterior products of
+$`T|p \circ v_0 ++ z_0` and of {lean}`w`, up to the sign of moving {lean}`z₀` past {lean}`w`. -/
 private theorem ιMulti_append_comp_append_subtype (hp : ∀ x ∈ p, T x ∈ p)
     (hq : ∀ x ∈ q, T x ∈ q) {r₀ c r c' : ℕ} (v₀ : Fin r₀ → p)
     (w : Fin (finrank K q) → q) (z₀ : Fin c → p) (hr : r = r₀ + finrank K q) (hc : c' = c) :
@@ -189,7 +195,7 @@ variable [FiniteDimensional K V] (hpq : IsCompl p q) (hp : ∀ x ∈ p, T x ∈ 
   (hq : ∀ x ∈ q, T x ∈ q) (hT : Function.Bijective (T.restrict hq))
 
 include hpq hT in
-/-- The range of `T` has dimension `dim (range T|p) + dim q`. -/
+/-- The range of {lean}`T` has dimension $`\dim(\operatorname{range}(T|p)) + \dim q`. -/
 private theorem finrank_range_eq_add :
     finrank K (range T) = finrank K (range (T.restrict hp)) + finrank K q := by
   have := T.finrank_range_add_finrank_ker
@@ -198,10 +204,11 @@ private theorem finrank_range_eq_add :
   have := (kerRestrictEquiv hpq hp hq hT.1).finrank_eq
   omega
 
-/-- The comparison behind `LinearMap.detLineEndEquiv_detLineRestrictEquiv`, at the element
-`α₀ ⊗ ξ₀` of the determinant line of `T₀ = T|p` given by exterior products `β₀ = D₀ • γ₀` as in
-`LinearMap.detLineEndEquiv_tmul`. Extending these by a basis of `q` gives exterior products for
-`T`, which are `D₀` and `det (T|q)` times the same nonzero element, up to a sign. -/
+/-- The comparison behind {forward}`LinearMap.detLineEndEquiv_detLineRestrictEquiv`, at the element
+$`\alpha_0 \otimes \xi_0` of the determinant line of $`T_0 = T|p` given by exterior products
+$`\beta_0 = D_0 \cdot \gamma_0` as in {name}`LinearMap.detLineEndEquiv_tmul`. Extending these by a
+basis of {lean}`q` gives exterior products for {lean}`T`, which are $`D_0` and $`\det (T|q)` times
+the same nonzero element, up to a sign. -/
 private theorem detLineEndEquiv_detLineRestrictEquiv_mul
     (v₀ : Fin (finrank K (range (T.restrict hp))) → p)
     (z₀ : Fin (finrank K (p ⧸ range (T.restrict hp))) → p) {β₀ γ₀ : TauCeti.detLine K p}
@@ -267,8 +274,8 @@ private theorem detLineEndEquiv_detLineRestrictEquiv_mul
   rw [detLineRestrictEquiv_tmul, LinearEquiv.detLineCongr_ιMulti]
   exact (smul_left_injective K hX hβγ).symm
 
-/-- The formula of `LinearMap.detLineEndEquiv_detLineRestrictEquiv` at one nonzero element of the
-determinant line of the restriction. -/
+/-- The formula of {forward}`LinearMap.detLineEndEquiv_detLineRestrictEquiv` at one nonzero element
+of the determinant line of the restriction. -/
 private theorem exists_ne_zero_detLineEndEquiv_detLineRestrictEquiv :
     ∃ y : (T.restrict hp).detLine, y ≠ 0 ∧
       T.detLineEndEquiv (detLineRestrictEquiv hpq hp hq hT y) =
@@ -304,17 +311,17 @@ private theorem exists_ne_zero_detLineEndEquiv_detLineRestrictEquiv :
   rw [show s * d⁻¹ * (D * (d * s)) = D * s ^ 2 * (d * d⁻¹) by ring, hs, mul_inv_cancel₀ hdet]
   ring
 
-/-- **The canonical trivialization of `det T` through an invariant summand.** Let `V = p ⊕ q`
-with both summands `T`-invariant and `T` bijective on `q`. Under the identification
-`e = LinearMap.detLineRestrictEquiv` of the determinant line of the restriction `T₀` of `T` to `p`
-with that of `T`, the canonical trivialization of `det T` is that of `det T₀` divided by the
-determinant of the restriction `T₁` of `T` to `q`, up to the sign
-`(-1) ^ (dim (ker T) * dim q)`:
+/-- *The canonical trivialization of $`\det T` through an invariant summand.* Let $`V = p \oplus q`
+with both summands {lean}`T`-invariant and {lean}`T` bijective on {lean}`q`. Under the
+identification $`e` = {name}`LinearMap.detLineRestrictEquiv` of the determinant line of the
+restriction $`T_0` of {lean}`T` to {lean}`p` with that of {lean}`T`, the canonical trivialization of
+$`\det T` is that of $`\det T_0` divided by the determinant of the restriction $`T_1` of {lean}`T`
+to {lean}`q`, up to the sign $`(-1)^{\dim(\ker T) \cdot \dim q}`:
 
-`detLineEndEquiv T (e x) = (-1) ^ (dim (ker T) * dim q) * (det T₁)⁻¹ * detLineEndEquiv T₀ x`.
+$`\operatorname{detLineEndEquiv}(T, e(x)) = (-1)^{\dim(\ker T) \cdot \dim q} \cdot (\det T_1)^{-1} \cdot \operatorname{detLineEndEquiv}(T_0, x)`.
 
-For `p = 0` this is `LinearMap.detLineEndEquiv_eq_inv_det_mul`. The sign disappears for the
-normalized generators (`LinearMap.detLineRestrictEquiv_detLineEndGenerator`). -/
+For $`p = 0` this is {name}`LinearMap.detLineEndEquiv_eq_inv_det_mul`. The sign disappears for the
+normalized generators ({forward}`LinearMap.detLineRestrictEquiv_detLineEndGenerator`). -/
 theorem detLineEndEquiv_detLineRestrictEquiv (x : (T.restrict hp).detLine) :
     T.detLineEndEquiv (detLineRestrictEquiv hpq hp hq hT x) =
       (-1) ^ (finrank K (ker T) * finrank K q) * (LinearMap.det (T.restrict hq))⁻¹ *
@@ -324,11 +331,12 @@ theorem detLineEndEquiv_detLineRestrictEquiv (x : (T.restrict hp).detLine) :
   rw [map_smul, map_smul, h, map_smul, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- **The normalized generators through an invariant summand.** Let `V = p ⊕ q` with both summands
-`T`-invariant and `T` bijective on `q`. The identification `LinearMap.detLineRestrictEquiv` of the
-determinant line of the restriction `T₀` of `T` to `p` with that of `T` sends the normalized
-generator of `det T₀` to `(det T₁)⁻¹` times the normalized generator of `det T`, where `T₁` is the
-restriction of `T` to `q`. For `p = 0` this is `LinearMap.detLineEndGenerator_eq_det_smul`. -/
+/-- *The normalized generators through an invariant summand.* Let $`V = p \oplus q` with both
+summands {lean}`T`-invariant and {lean}`T` bijective on {lean}`q`. The identification
+{name}`LinearMap.detLineRestrictEquiv` of the determinant line of the restriction $`T_0` of
+{lean}`T` to {lean}`p` with that of {lean}`T` sends the normalized generator of $`\det T_0` to
+$`(\det T_1)^{-1}` times the normalized generator of $`\det T`, where $`T_1` is the restriction of
+{lean}`T` to {lean}`q`. For $`p = 0` this is {name}`LinearMap.detLineEndGenerator_eq_det_smul`. -/
 theorem detLineRestrictEquiv_detLineEndGenerator :
     detLineRestrictEquiv hpq hp hq hT (T.restrict hp).detLineEndGenerator =
       (LinearMap.det (T.restrict hq))⁻¹ • T.detLineEndGenerator := by
@@ -340,10 +348,10 @@ theorem detLineRestrictEquiv_detLineEndGenerator :
       finrank K (ker T) * finrank K q + finrank K (ker T) * (finrank K p + 1) by ring, pow_add]
   ring
 
-/-- **Orientations through an invariant summand.** Over an ordered field, in the situation of
-`LinearMap.detLineRestrictEquiv_detLineEndGenerator`, the normalized generator of `det T₀`,
-carried to `det T`, lies on the ray of the normalized generator of `det T` exactly when the
-determinant of `T₁` is positive. -/
+/-- *Orientations through an invariant summand.* Over an ordered field, in the situation of
+{name}`LinearMap.detLineRestrictEquiv_detLineEndGenerator`, the normalized generator of $`\det T_0`,
+carried to $`\det T`, lies on the ray of the normalized generator of $`\det T` exactly when the
+determinant of $`T_1` is positive. -/
 theorem sameRay_detLineRestrictEquiv_detLineEndGenerator_iff [LinearOrder K]
     [IsStrictOrderedRing K] :
     SameRay K (detLineRestrictEquiv hpq hp hq hT (T.restrict hp).detLineEndGenerator)
@@ -360,12 +368,13 @@ section Fitting
 
 variable [FiniteDimensional K V] (T)
 
-/-- **The determinant line of an endomorphism through its Fitting decomposition.** In finite
-dimension, write `V = V₀ ⊕ V₁` with `V₀ = ⨆ n, ker (T ^ n)` the generalized kernel of `T`, on which
-`T` is nilpotent, and `V₁ = ⨅ n, range (T ^ n)` its stable range, on which `T` is invertible. The
-identification `LinearMap.detLineRestrictEquiv` of the determinant line of the nilpotent part
-`T₀ = T|V₀` with that of `T` sends the normalized generator of `det T₀` to `(det (T|V₁))⁻¹` times
-the normalized generator of `det T`. This decomposition involves no choice. -/
+/-- *The determinant line of an endomorphism through its Fitting decomposition.* In finite
+dimension, write $`V = V_0 \oplus V_1` with $`V_0 = \bigsqcup_n \ker(T^n)` the generalized kernel of
+{lean}`T`, on which {lean}`T` is nilpotent, and $`V_1 = \inf_n \operatorname{range}(T^n)` its stable
+range, on which {lean}`T` is invertible. The identification {name}`LinearMap.detLineRestrictEquiv`
+of the determinant line of the nilpotent part $`T_0 = T|V_0` with that of {lean}`T` sends the
+normalized generator of $`\det T_0` to $`(\det (T|V_1))^{-1}` times the normalized generator of
+$`\det T`. This decomposition involves no choice. -/
 theorem detLineRestrictEquiv_iSup_ker_pow_detLineEndGenerator
     (hp : ∀ x ∈ ⨆ n, ker (T ^ n), T x ∈ ⨆ n, ker (T ^ n) := T.mapsTo_iSup_ker_pow)
     (hq : ∀ x ∈ ⨅ n, range (T ^ n), T x ∈ ⨅ n, range (T ^ n) := T.mapsTo_iInf_range_pow) :

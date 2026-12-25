@@ -10,34 +10,38 @@ public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.Basis
 public import TauCeti.RingTheory.PicardGroup.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top exterior power of a finite projective module is invertible
 
-Let `M` be a finite flat module over a commutative ring `R`. Exterior powers commute with base
-change (`exteriorPower.baseChangeEquiv`), so at a prime `𝔭` the rank of `⋀[R]^n M` is the
-binomial coefficient `(rank_𝔭 M).choose n`. If `M` is moreover projective, so is every
-`⋀[R]^n M` (`exteriorPower.instProjective`), so `⋀[R]^n M` vanishes when `n` exceeds the rank
-of `M` at every prime.
+Let $`M` be a finite flat module over a commutative ring $`R`. Exterior powers commute with base
+change ({name}`exteriorPower.baseChangeEquiv`), so at a prime $`\mathfrak{p}` the rank of
+$`\bigwedge_R^n M` is the binomial coefficient $`\binom{\operatorname{rank}_{\mathfrak{p}} M}{n}`.
+If $`M` is moreover projective, so is every $`\bigwedge_R^n M`
+({name}`exteriorPower.instProjective`), so $`\bigwedge_R^n M` vanishes when $`n` exceeds the rank of
+$`M` at every prime.
 
-If `M` is finite projective of constant rank `d`, its top exterior power `⋀[R]^d M`, the
-determinant of `M`, is therefore an invertible module. This is the determinant used for norms
+If $`M` is finite projective of constant rank $`d`, its top exterior power {forward_lean}`⋀[R]^d M`,
+the determinant of $`M`, is therefore an invertible module. This is the determinant used for norms
 of invertible modules along finite projective algebras.
 
 ## Main results
 
-* `exteriorPower.rankAtStalk_eq_choose`: the rank of `⋀[R]^n M` at a prime.
-* `exteriorPower.subsingleton_of_rankAtStalk_lt`: the exterior powers of a finite projective
-  module above its rank at every prime vanish; `exteriorPower.subsingleton_of_finrank_lt` is the
-  case of a domain.
-* `exteriorPower.invertible_of_rankAtStalk_eq`: the top exterior power of a finite projective
-  module of constant rank is invertible.
-* `exteriorPower.invertible_of_invertible_of_rankAtStalk_eq`: the same holds for an invertible
-  module over a finite projective algebra of constant rank.
+* {forward}`exteriorPower.rankAtStalk_eq_choose`: the rank of {forward_lean}`⋀[R]^n M` at a prime.
+* {forward}`exteriorPower.subsingleton_of_rankAtStalk_lt`: the exterior powers of a finite
+  projective module above its rank at every prime vanish;
+  {forward}`exteriorPower.subsingleton_of_finrank_lt` is the case of a domain.
+* {forward}`exteriorPower.invertible_of_rankAtStalk_eq`: the top exterior power of a finite
+  projective module of constant rank is invertible.
+* {forward}`exteriorPower.invertible_of_invertible_of_rankAtStalk_eq`: the same holds for an
+  invertible module over a finite projective algebra of constant rank.
 
 ## References
 
-* O. Goldman, *Determinants in projective modules*, Nagoya Math. J. 18 (1961), 27–36.
+* O. Goldman, _Determinants in projective modules_, Nagoya Math. J. 18 (1961), 27–36.
 -/
 
 public section
@@ -48,8 +52,8 @@ namespace exteriorPower
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The rank of the `n`th exterior power of a finite flat module at a prime `𝔭` is the binomial
-coefficient `(rank_𝔭 M).choose n`. -/
+/-- The rank of the {lean}`n`th exterior power of a finite flat module at a prime $`\mathfrak{p}` is
+the binomial coefficient $`\binom{\operatorname{rank}_{\mathfrak{p}} M}{n}`. -/
 theorem rankAtStalk_eq_choose [Module.Finite R M] [Module.Flat R M] (n : ℕ)
     (p : PrimeSpectrum R) :
     rankAtStalk (⋀[R]^n M) p = (rankAtStalk M p).choose n := by
@@ -71,14 +75,15 @@ theorem subsingleton_of_finrank_lt [IsDomain R] [Module.Finite R M] [Module.Proj
   subsingleton_of_rankAtStalk_lt fun p ↦ by
     rwa [rankAtStalk_eq, p.asIdeal.finrank_fiber_eq_finrank]
 
-/-- The top exterior power `⋀[R]^d M` of a finite projective module `M` of constant rank `d` is an
-invertible module. -/
+/-- The top exterior power {lean}`⋀[R]^d M` of a finite projective module {lean}`M` of constant rank
+{lean}`d` is an invertible module. -/
 theorem invertible_of_rankAtStalk_eq [Module.Finite R M] [Module.Projective R M] {d : ℕ}
     (hd : ∀ p, rankAtStalk (R := R) M p = d) : Module.Invertible R (⋀[R]^d M) :=
   .of_rankAtStalk_eq_one fun p ↦ by rw [rankAtStalk_eq_choose, hd, Nat.choose_self]
 
-/-- Let `S` be a finite projective `R`-algebra of constant rank `d`. The top exterior power
-`⋀[R]^d M` of an invertible `S`-module `M`, viewed as an `R`-module, is an invertible `R`-module. -/
+/-- Let {lean}`S` be a finite projective {lean}`R`-algebra of constant rank {lean}`d`. The top
+exterior power {lean}`⋀[R]^d M` of an invertible {lean}`S`-module {lean}`M`, viewed as an
+{lean}`R`-module, is an invertible {lean}`R`-module. -/
 theorem invertible_of_invertible_of_rankAtStalk_eq {S : Type*} [CommRing S] [Algebra R S]
     [Module.Finite R S] [Module.Projective R S] [Module S M] [IsScalarTower R S M]
     [Module.Invertible S M] {d : ℕ} (hd : ∀ p, rankAtStalk (R := R) S p = d) :

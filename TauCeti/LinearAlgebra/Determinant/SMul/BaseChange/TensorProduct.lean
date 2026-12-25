@@ -8,24 +8,30 @@ module
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.RingTheory.TensorProduct.Free
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant after base change of the scalar action on a tensor product
 
-Let `E` and `k` be commutative algebras over a commutative ring `F`, with `k` free of finite rank
-over `F`, and let `E` act on `k ⊗_F E` through the right factor
-(`Algebra.TensorProduct.rightAlgebra`) and `k` through the left factor. For a commutative
-`F`-algebra `R`, the determinant over `E ⊗_F R` of `a ∈ k ⊗_F R` acting on
-`(E ⊗_F R) ⊗_E (k ⊗_F E)` (`TauCeti.smulDetBaseChange`) is the norm of `a` over `R`, written in
-`R ⊗_F k` through `Algebra.TensorProduct.comm` and mapped to `E ⊗_F R` by `r ↦ 1 ⊗ r`
-(`TauCeti.smulDetBaseChange_tensorProduct`). On `R = F` this is
-`TauCeti.smulDet_tensorProduct`, `det_E(a | k ⊗_F E) = Nm_{k/F}(a)`.
+Let $`E` and $`k` be commutative algebras over a commutative ring $`F`, with $`k` free of finite
+rank over $`F`, and let $`E` act on $`k \otimes_F E` through the right factor
+({name}`Algebra.TensorProduct.rightAlgebra`) and $`k` through the left factor. For a commutative
+$`F`-algebra $`R`, the determinant over $`E \otimes_F R` of $`a \in k \otimes_F R` acting on
+$`(E \otimes_F R) \otimes_E (k \otimes_F E)` ({name}`TauCeti.smulDetBaseChange`) is the norm of $`a`
+over $`R`, written in $`R \otimes_F k` through {name}`Algebra.TensorProduct.comm` and mapped to
+$`E \otimes_F R` by $`r \mapsto 1 \otimes r` ({forward}`TauCeti.smulDetBaseChange_tensorProduct`).
+On $`R = F` this is
+{name (scope := "TauCeti.LinearAlgebra.Determinant.SMul.TensorProduct")}`TauCeti.smulDet_tensorProduct`,
+$`\det_E(a \mid k \otimes_F E) = \operatorname{Nm}_{k/F}(a)`.
 
 ## Main results
 
-* `TauCeti.toMatrix_lsmul_tensorProduct`: in the basis `κ_i ⊗ 1` of `k ⊗_F E` over `E`, the
-  matrix of `x ∈ k` is the matrix of multiplication by `x` in the basis `κ` of `k`.
-* `TauCeti.smulDetBaseChange_tensorProduct`: the determinant after base change is the norm.
+* {forward}`TauCeti.toMatrix_lsmul_tensorProduct`: in the basis $`\kappa_i \otimes 1` of
+  $`k \otimes_F E` over $`E`, the matrix of $`x \in k` is the matrix of multiplication by $`x` in
+  the basis $`\kappa` of $`k`.
+* {forward}`TauCeti.smulDetBaseChange_tensorProduct`: the determinant after base change is the norm.
 -/
 
 public section
@@ -40,8 +46,9 @@ variable {F : Type*} [CommRing F] {E : Type*} [CommRing E] [Algebra F E]
 -- `E` acts on `k ⊗_F E` through the right factor, commuting with the action of `k`.
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- In the basis `κ_i ⊗ 1` of `k ⊗_F E` over `E`, the matrix of `x ∈ k` acting through the left
-factor is the matrix of multiplication by `x` in the basis `κ` of `k`, mapped to `E`. -/
+/-- In the basis $`\kappa_i \otimes 1` of $`k \otimes_F E` over {lean}`E`, the matrix of $`x \in k`
+acting through the left factor is the matrix of multiplication by {lean}`x` in the basis {lean}`κ`
+of {lean}`k`, mapped to {lean}`E`. -/
 theorem toMatrix_lsmul_tensorProduct {ι : Type*} [Fintype ι] [DecidableEq ι]
     (κ : Module.Basis ι F k) (x : k) :
     LinearMap.toMatrix ((Algebra.TensorProduct.basis E κ).map
@@ -53,9 +60,10 @@ theorem toMatrix_lsmul_tensorProduct {ι : Type*} [Fintype ι] [DecidableEq ι]
   simp only [LinearMap.toMatrix_apply, Module.Basis.map_apply, Module.Basis.map_repr]
   simp [Algebra.leftMulMatrix_eq_repr_mul, TensorProduct.smul_tmul']
 
-/-- **The determinant after base change on `k ⊗_F E` is the norm.** For `k` free of finite rank
-over `F` and a commutative `F`-algebra `R`, the determinant over `E ⊗_F R` of `a ∈ k ⊗_F R`
-acting on `(E ⊗_F R) ⊗_E (k ⊗_F E)` is `1 ⊗ Nm_{R ⊗_F k / R}(a)`. -/
+/-- *The determinant after base change on $`k \otimes_F E` is the norm.* For {lean}`k` free of
+finite rank over {lean}`F` and a commutative {lean}`F`-algebra {lean}`R`, the determinant over
+$`E \otimes_F R` of $`a \in k \otimes_F R` acting on $`(E \otimes_F R) \otimes_E (k \otimes_F E)` is
+$`1 \otimes \operatorname{Nm}_{R \otimes_F k / R}(a)`. -/
 theorem smulDetBaseChange_tensorProduct [Module.Free F k] [Module.Finite F k]
     (a : k ⊗[F] R) :
     smulDetBaseChange F E k (k ⊗[F] E) R a =

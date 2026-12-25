@@ -23,10 +23,10 @@ set_option doc.verso true
 # Complex-linear and complex-antilinear parts of a linear map
 
 Fix modules $`V` and $`W` over a scalar ring $`R` (in the motivating case $`R = \mathbb{R}`)
-equipped with almost complex structures, that is, linear endomorphisms `J : V →ₗ[R] V` and
-`J' : W →ₗ[R] W` with $`J \circ J = -1` and $`J' \circ J' = -1`. A linear map `F : V →ₗ[R] W` is
-*complex linear* (with respect to the pair $`(J, J')`) when it commutes with the structures,
-$`F \circ J = J' \circ F`, and *complex antilinear* when it anticommutes,
+equipped with almost complex structures, that is, linear endomorphisms $`J \colon V \to V` and
+$`J' \colon W \to W` with $`J \circ J = -1` and $`J' \circ J' = -1`. A linear map
+$`F \colon V \to W` is *complex linear* (with respect to the pair $`(J, J')`) when it commutes with
+the structures, $`F \circ J = J' \circ F`, and *complex antilinear* when it anticommutes,
 $`F \circ J = -(J' \circ F)`.
 
 Over a field $`\mathbb{k}` in which $`2 \ne 0`, every linear map splits canonically as the sum of a
@@ -34,37 +34,44 @@ complex-linear and a complex-antilinear map,
 ```
 F = complexLinearPart J J' F + complexAntilinearPart J J' F,
 ```
-with `complexLinearPart J J' F = ½ (F - J' ∘ F ∘ J)` and
-`complexAntilinearPart J J' F = ½ (F + J' ∘ F ∘ J)`. This is the pointwise linearization at the
-heart of the holomorphic theory: a smooth map between almost complex manifolds is
-$`J`-holomorphic exactly when its differential is complex linear, equivalently when its
-complex-antilinear part `∂̄` vanishes. This file develops the linear-algebra layer of that
-statement, before any smoothness or bundle structure is introduced.
+with $`\operatorname{complexLinearPart}(J, J', F) = \tfrac{1}{2} (F - J' \circ F \circ J)` and
+$`\operatorname{complexAntilinearPart}(J, J', F) = \tfrac{1}{2} (F + J' \circ F \circ J)`. This is
+the pointwise linearization at the heart of the holomorphic theory: a smooth map between almost
+complex manifolds is $`J`-holomorphic exactly when its differential is complex linear, equivalently
+when its complex-antilinear part $`\bar\partial` vanishes. This file develops the linear-algebra
+layer of that statement, before any smoothness or bundle structure is introduced.
 
-The two predicates are stated over an arbitrary semiring $`R` (complex antilinearity needs
-negation on the target $`W`), the submodules over a commutative semiring, and the two parts over
-a field $`\mathbb{k}`. The hypothesis `[NeZero (2 : 𝕜)]` is assumed only where `½ + ½ = 1` is used.
+The two predicates are stated over an arbitrary semiring $`R` (complex antilinearity needs negation
+on the target $`W`), the submodules over a commutative semiring, and the two parts over a field
+$`\mathbb{k}`. The hypothesis $`2 \ne 0` in $`\mathbb{k}` (the class {name}`NeZero`) is assumed only
+where $`\tfrac{1}{2} + \tfrac{1}{2} = 1` is used.
 
 ## Main definitions
 
-* `TauCeti.IsComplexLinear J J' F`: the commutation condition $`F \circ J = J' \circ F`.
-* `TauCeti.IsComplexAntilinear J J' F`: the anticommutation condition $`F \circ J = -(J' \circ F)`.
-* `TauCeti.complexLinearPart J J'`: the complex-linear part `F ↦ ½ (F - J' ∘ F ∘ J)` (the `∂`
-  operator), as a linear operator on `V →ₗ[𝕜] W`.
-* `TauCeti.complexAntilinearPart J J'`: the complex-antilinear part `F ↦ ½ (F + J' ∘ F ∘ J)`
-  (the `∂̄` operator), as a linear operator on `V →ₗ[𝕜] W`. These become genuine projections
-  only under $`J \circ J = -1` and $`J' \circ J' = -1`.
-* `TauCeti.complexLinearMaps J J'` / `TauCeti.complexAntilinearMaps J J'`: the submodules of
-  complex-linear and complex-antilinear maps.
+* {forward}`TauCeti.IsComplexLinear` applied to $`J`, $`J'`, $`F`: the commutation condition
+  $`F \circ J = J' \circ F`.
+* {forward}`TauCeti.IsComplexAntilinear` applied to $`J`, $`J'`, $`F`: the anticommutation condition
+  $`F \circ J = -(J' \circ F)`.
+* {forward}`TauCeti.complexLinearPart` applied to $`J`, $`J'`: the complex-linear part
+  $`F \mapsto \tfrac{1}{2} (F - J' \circ F \circ J)` (the $`\partial` operator), as a linear
+  operator on the space of $`\mathbb{k}`-linear maps from $`V` to $`W`.
+* {forward}`TauCeti.complexAntilinearPart` applied to $`J`, $`J'`: the complex-antilinear part
+  $`F \mapsto \tfrac{1}{2} (F + J' \circ F \circ J)` (the $`\bar\partial` operator), as a linear
+  operator on the space of $`\mathbb{k}`-linear maps from $`V` to $`W`. These become genuine
+  projections only under $`J \circ J = -1` and $`J' \circ J' = -1`.
+* {forward}`TauCeti.complexLinearMaps` applied to $`J`, $`J'` /
+  {forward}`TauCeti.complexAntilinearMaps` applied to $`J`, $`J'`: the submodules of complex-linear
+  and complex-antilinear maps.
 
 ## Main results
 
-* {forward}`TauCeti.complexLinearPart_add_complexAntilinearPart`: the decomposition `∂ + ∂̄ = id`.
+* {forward}`TauCeti.complexLinearPart_add_complexAntilinearPart`: the decomposition
+  $`\partial + \bar\partial = \operatorname{id}`.
 * {forward}`TauCeti.isComplexLinear_complexLinearPart` /
   {forward}`TauCeti.isComplexAntilinear_complexAntilinearPart`: the two parts land in their named
   classes.
 * {forward}`TauCeti.isComplexLinear_iff_complexAntilinearPart_eq_zero`: $`F` is complex linear iff
-  its complex-antilinear part vanishes (the `∂̄ F = 0` characterization).
+  its complex-antilinear part vanishes (the $`\bar\partial F = 0` characterization).
 * {forward}`TauCeti.isCompl_complexLinearMaps_complexAntilinearMaps`: the complex-linear and
   complex-antilinear maps are complementary submodules of all linear maps.
 * {forward}`TauCeti.isComplexLinear_arrowCongr_iff`: complex-linearity is preserved and reflected by
@@ -72,7 +79,7 @@ a field $`\mathbb{k}`. The hypothesis `[NeZero (2 : 𝕜)]` is assumed only wher
 * {forward}`TauCeti.IsComplexLinear.symm`, {forward}`TauCeti.IsComplexAntilinear.symm`: the inverse
   of a complex-linear (complex-antilinear) equivalence is complex linear (complex antilinear).
 * {forward}`TauCeti.add_apply_eq_zero_iff_eq_apply`: for $`K` with $`K^2 = -1`, the equation
-  `a + K b = 0` is `b = K a`; more generally `a + K b = c + K d` is $`b - d = K(a - c)`
+  $`a + K(b) = 0` is $`b = K(a)`; more generally $`a + K(b) = c + K(d)` is $`b - d = K(a - c)`
   ({forward}`TauCeti.add_apply_eq_add_apply_iff_sub_eq_apply_sub`).
 * {forward}`TauCeti.injective_of_tames`: a linear map pulling a form back to a form tamed by $`J` is
   injective.
@@ -224,8 +231,8 @@ theorem isComplexAntilinear_of_apply {F : V →ₗ[R] W} (h : ∀ v, F (J v) = -
     IsComplexAntilinear J J' F :=
   LinearMap.ext h
 
-/-- Pointwise anticommutation `F (J v) + J' (F v) = 0` is equivalent to $`(J, J')`-complex
-antilinearity of {lean}`F`. -/
+/-- Pointwise anticommutation {lean}`∀ v, F (J v) + J' (F v) = 0` is equivalent to
+$`(J, J')`-complex antilinearity of {lean}`F`. -/
 theorem isComplexAntilinear_iff_apply_add_apply_eq_zero {F : V →ₗ[R] W} :
     IsComplexAntilinear J J' F ↔ ∀ v, F (J v) + J' (F v) = 0 :=
   ⟨fun h v ↦ by rw [h.apply v, neg_add_cancel],
@@ -366,14 +373,14 @@ variable {𝕜 V W : Type*} [Field 𝕜]
   [AddCommMonoid V] [Module 𝕜 V]
   [AddCommGroup W] [Module 𝕜 W]
 
-/-- The complex-linear part `∂F = ½ (F - J' ∘ F ∘ J)` of a linear map, as a linear operator on
-{lean}`V →ₗ[𝕜] W`. -/
+/-- The complex-linear part $`\partial F = \tfrac{1}{2} (F - J' \circ F \circ J)` of a linear map,
+as a linear operator on {lean}`V →ₗ[𝕜] W`. -/
 noncomputable def complexLinearPart (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W) :
     (V →ₗ[𝕜] W) →ₗ[𝕜] (V →ₗ[𝕜] W) :=
   (2⁻¹ : 𝕜) • (LinearMap.id - LinearMap.compRight 𝕜 J' ∘ₗ LinearMap.lcomp 𝕜 W J)
 
-/-- The complex-antilinear part `∂̄F = ½ (F + J' ∘ F ∘ J)` of a linear map, as a linear operator
-on {lean}`V →ₗ[𝕜] W`. -/
+/-- The complex-antilinear part $`\bar\partial F = \tfrac{1}{2} (F + J' \circ F \circ J)` of a
+linear map, as a linear operator on {lean}`V →ₗ[𝕜] W`. -/
 noncomputable def complexAntilinearPart (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W) :
     (V →ₗ[𝕜] W) →ₗ[𝕜] (V →ₗ[𝕜] W) :=
   (2⁻¹ : 𝕜) • (LinearMap.id + LinearMap.compRight 𝕜 J' ∘ₗ LinearMap.lcomp 𝕜 W J)
@@ -389,20 +396,20 @@ theorem complexAntilinearPart_def (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W)
   (rfl)
 
 /-- The pointwise formula for the complex-linear part:
-`∂F v = 1/2 • (F v - J' (F (J v)))`. -/
+$`\partial F(v) = \tfrac{1}{2} \cdot (F(v) - J'(F(J(v))))`. -/
 @[simp]
 theorem complexLinearPart_apply (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W) (F : V →ₗ[𝕜] W) (v : V) :
     complexLinearPart J J' F v = (2⁻¹ : 𝕜) • (F v - J' (F (J v))) :=
   (rfl)
 
 /-- The pointwise formula for the complex-antilinear part:
-`∂̄F v = 1/2 • (F v + J' (F (J v)))`. -/
+$`\bar\partial F(v) = \tfrac{1}{2} \cdot (F(v) + J'(F(J(v))))`. -/
 @[simp]
 theorem complexAntilinearPart_apply (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W) (F : V →ₗ[𝕜] W) (v : V) :
     complexAntilinearPart J J' F v = (2⁻¹ : 𝕜) • (F v + J' (F (J v))) :=
   (rfl)
 
-/-- The canonical decomposition `∂F + ∂̄F = F`. -/
+/-- The canonical decomposition $`\partial F + \bar\partial F = F`. -/
 @[simp]
 theorem complexLinearPart_add_complexAntilinearPart [NeZero (2 : 𝕜)] (J : V →ₗ[𝕜] V)
     (J' : W →ₗ[𝕜] W) (F : V →ₗ[𝕜] W) :
@@ -431,9 +438,10 @@ theorem add_apply_eq_zero_iff_eq_apply {M F : Type*} [AddGroup M] [FunLike F M M
     rw [hK, add_neg_cancel]
 
 /-- For an additive endomorphism {lean}`K` with $`K^2 = -1`, the equation {lean}`a + K b = c + K d`
-is equivalent to {lean}`b - d = K (a - c)`. With `a = ∂ₛu`, `b = ∂ₜu`, `c = X 1` and `d = X i` this
-compares the form `∂ₛu + J ∂ₜu = X 1 + J (X i)` of the inhomogeneous Cauchy–Riemann equation with
-the form `∂ₜu - X i = J (∂ₛu - X 1)` of the Floer equation. -/
+is equivalent to {lean}`b - d = K (a - c)`. With $`a = \partial_s u`, $`b = \partial_t u`,
+$`c = X(1)` and $`d = X(i)` this compares the form $`\partial_s u + J \partial_t u = X(1) + J(X(i))`
+of the inhomogeneous Cauchy–Riemann equation with the form
+$`\partial_t u - X(i) = J(\partial_s u - X(1))` of the Floer equation. -/
 theorem add_apply_eq_add_apply_iff_sub_eq_apply_sub {M F : Type*} [AddCommGroup M] [FunLike F M M]
     [AddMonoidHomClass F M M] {K : F} (hK : ∀ v, K (K v) = -v) (a b c d : M) :
     a + K b = c + K d ↔ b - d = K (a - c) := by
@@ -456,7 +464,7 @@ theorem IsComplexAntilinear.complexLinearPart_eq_zero {F : V →ₗ[𝕜] W}
   simp [h.apply v, sq_apply hJ']
 
 /-- A linear map is complex linear exactly when its complex-antilinear part vanishes:
-the linear-algebra shadow of "{lean}`F` is {lean}`J`-holomorphic iff `∂̄F = 0`". -/
+the linear-algebra shadow of "{lean}`F` is {lean}`J`-holomorphic iff $`\bar\partial F = 0`". -/
 theorem isComplexLinear_iff_complexAntilinearPart_eq_zero [NeZero (2 : 𝕜)]
     (hJ' : J' ∘ₗ J' = -LinearMap.id) (F : V →ₗ[𝕜] W) :
     IsComplexLinear J J' F ↔ complexAntilinearPart J J' F = 0 := by
@@ -566,9 +574,9 @@ variable (hβ : β.IsAlt) (hK : ∀ w, w ≠ 0 → 0 < β w (K w))
 
 include hJ hβ hK in
 /-- If {lean}`L` pulls the alternating form {lean}`β` back to a form tamed by {lean}`J`, and
-{lean}`K` is tamed by {lean}`β`, then the complex-linear part `v ↦ (L v - K (L (J v))) / 2` of
-{lean}`L` is injective: if `L v = K (L (J v))`, then
-`β(L v, L (J v)) = -β(L (J v), K (L (J v))) ≤ 0`. -/
+{lean}`K` is tamed by {lean}`β`, then the complex-linear part $`v \mapsto (L(v) - K(L(J(v)))) / 2`
+of {lean}`L` is injective: if $`L(v) = K(L(J(v)))`, then
+$`\beta(L(v), L(J(v))) = -\beta(L(J(v)), K(L(J(v)))) \le 0`. -/
 theorem injective_complexLinearPart_of_tames :
     Function.Injective (complexLinearPart J K L) := by
   refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_

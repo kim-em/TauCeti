@@ -14,6 +14,9 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Reverse
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate projections on an exterior algebra
@@ -24,58 +27,64 @@ projection used by both scalar detection in Clifford algebras and the matrix-uni
 from creation and annihilation operators.
 
 Each of the two halves acts on an exterior basis vector by a single coordinate move, up to the
-shuffle sign that carries the moved coordinate to the front: contraction erases the coordinate
-from the index set, and left multiplication inserts it, each vanishing when the index set is on
-the wrong side of that move. Creation after contraction at distinct coordinates therefore
-replaces an occupied coordinate with an unoccupied one, with the product of their shuffle signs.
-Two creations after contractions at distinct coordinates, in reverse order, project onto the
-exterior basis vectors containing both coordinates.
-Removing two distinct coordinates from an index set in the two possible orders gives opposite
-products of shuffle signs (`TauCeti.ExteriorAlgebra.basisEraseSign_mul_basisEraseSign_erase`).
+shuffle sign that carries the moved coordinate to the front: contraction erases the coordinate from
+the index set, and left multiplication inserts it, each vanishing when the index set is on the wrong
+side of that move. Creation after contraction at distinct coordinates therefore replaces an occupied
+coordinate with an unoccupied one, with the product of their shuffle signs. Two creations after
+contractions at distinct coordinates, in reverse order, project onto the exterior basis vectors
+containing both coordinates. Removing two distinct coordinates from an index set in the two possible
+orders gives opposite products of shuffle signs
+({forward}`TauCeti.ExteriorAlgebra.basisEraseSign_mul_basisEraseSign_erase`).
 
-The grade involution is diagonal for the exterior basis as well: it multiplies an exterior
-monomial, and so the basis vector indexed by `s`, by the parity of its degree.
-Reversal is diagonal too, with the sign `(-1) ^ (s.card.choose 2)`
-(`ExteriorAlgebra.reverse_basis`). For a finite index set, the top-degree coefficient
-`b.ExteriorAlgebra.coord Finset.univ` therefore kills every contraction, and the grade involution
-and reversal multiply it by `(-1) ^ n` and `(-1) ^ (n.choose 2)` in rank `n`
-(`Module.Basis.exteriorAlgebra_coord_univ_contractLeft`,
-`Module.Basis.exteriorAlgebra_coord_univ_involute`,
-`Module.Basis.exteriorAlgebra_coord_univ_reverse`).
+The grade involution is diagonal for the exterior basis as well: it multiplies an exterior monomial,
+and so the basis vector indexed by $`s`, by the parity of its degree. Reversal is diagonal too, with
+the sign $`(-1)^{\binom{|s|}{2}}` ({forward}`ExteriorAlgebra.reverse_basis`). For a finite index
+set, the top-degree coefficient {name}`Module.Basis.coord` of $`b.ExteriorAlgebra` at
+{name}`Finset.univ` therefore kills every contraction, and the grade involution and reversal
+multiply it by $`(-1)^n` and $`(-1)^{\binom{n}{2}}` in rank $`n`
+({forward}`Module.Basis.exteriorAlgebra_coord_univ_contractLeft`,
+{forward}`Module.Basis.exteriorAlgebra_coord_univ_involute`,
+{forward}`Module.Basis.exteriorAlgebra_coord_univ_reverse`).
 
-Every basis vector is the product of the exterior-algebra generators of its index set, in
-increasing order; for index sets with one or two elements this is also recorded in the explicit
-forms `TauCeti.ExteriorAlgebra.basis_singleton` and `TauCeti.ExteriorAlgebra.basis_pair`.
+Every basis vector is the product of the exterior-algebra generators of its index set, in increasing
+order; for index sets with one or two elements this is also recorded in the explicit forms
+{forward}`TauCeti.ExteriorAlgebra.basis_singleton` and
+{forward}`TauCeti.ExteriorAlgebra.basis_pair`.
 
-Independently of a basis, `ExteriorAlgebra.contractLeft_map` states naturality under a linear
-map: pull back the contracting functional and then map the contracted element. This follows
-from the general quadratic-isometry statement `CliffordAlgebra.contractLeft_map`.
+Independently of a basis, {forward}`ExteriorAlgebra.contractLeft_map` states naturality under a
+linear map: pull back the contracting functional and then map the contracted element. This follows
+from the general quadratic-isometry statement {name}`CliffordAlgebra.contractLeft_map`.
 
-Independently of a basis, the grade involution is the sign `(-1) ^ n` on the `n`-th exterior power,
-a contraction carries the `(n + 1)`-th exterior power into the `n`-th, and a vector graded-commutes
-with every multivector: `ι m * x = involute x * ι m`.  Together with the graded Leibniz rule
-`CliffordAlgebra.contractLeft_mul`, these say that a contraction is an odd derivation of degree
-`-1` of the graded-commutative exterior algebra. On a wedge product of vectors it is the alternating
-sum of deletions (`TauCeti.ExteriorAlgebra.contractLeft_ιMulti`); this is the differential of the
-Koszul complex.
+Independently of a basis, the grade involution is the sign $`(-1)^n` on the $`n`-th exterior power,
+a contraction carries the $`(n + 1)`-th exterior power into the $`n`-th, and a vector
+graded-commutes with every multivector:
+$`\iota(m) \cdot x = \operatorname{involute}(x) \cdot \iota(m)`. Together with the graded Leibniz
+rule {name}`CliffordAlgebra.contractLeft_mul`, these say that a contraction is an odd derivation of
+degree $`-1` of the graded-commutative exterior algebra. On a wedge product of vectors it is the
+alternating sum of deletions ({forward}`TauCeti.ExteriorAlgebra.contractLeft_ιMulti`); this is the
+differential of the Koszul complex.
 
-In degree at least the rank, contraction loses no information: if `d m = 1` and
-`finrank R M ≤ n`, every `x ∈ ⋀ⁿ M` is `m ∧ (d ⌋ x)`. Hence two forms killed by `d` multiply to
-zero once their degrees add up to the rank, and in rank at most four a two-form `x` satisfies
-`x ∧ x = 2 x ∧ m ∧ (d ⌋ x)`. The decomposable two-forms `m ∧ a` square to zero
-(`TauCeti.ExteriorAlgebra.ι_mul_ι_mul_self_eq_zero`), and two-forms are central
-(`TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even`), so for a two-form `b` with
-`d ⌋ b = 0`, `(m ∧ a + b) ∧ (m ∧ a + b) = 2 (m ∧ a) ∧ b`
-(`TauCeti.ExteriorAlgebra.ι_mul_ι_add_mul_self`). This is the algebra behind the splitting of a
-two-form on a product `ℝ × Y` along the unit normal of the factor `Y`.
+In degree at least the rank, contraction loses no information: if $`d(m) = 1` and
+$`\operatorname{finrank}(R, M) \le n`, every $`x \in {\textstyle\bigwedge}^n M` is
+$`m \land (d \rfloor x)`. Hence two forms killed by $`d` multiply to zero once their degrees add up
+to the rank, and in rank at most four a two-form $`x` satisfies
+$`x \land x = 2 x \land m \land (d \rfloor x)`. The decomposable two-forms $`m \land a` square to
+zero ({forward}`TauCeti.ExteriorAlgebra.ι_mul_ι_mul_self_eq_zero`), and two-forms are central
+({name}`TauCeti.ExteriorAlgebra.mem_center_of_mem_of_even`), so for a two-form $`b` with
+$`d \rfloor b = 0`, $`(m \land a + b) \land (m \land a + b) = 2 (m \land a) \land b`
+({forward}`TauCeti.ExteriorAlgebra.ι_mul_ι_add_mul_self`). This is the algebra behind the splitting
+of a two-form on a product $`\mathbb{R} \times Y` along the unit normal of the factor $`Y`.
 
-On `M × R`, with `e = (0, 1)`, every element `z` of the exterior algebra splits as `a + e ∧ b`,
-where `a` and `b` are the images in `⋀ M` of `z` and of its contraction by the second coordinate
-(`ExteriorAlgebra.map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`). This is the
-decomposition `⋀ᵏ⁺¹ (M × R) ≅ ⋀ᵏ⁺¹ M ⊕ e ∧ ⋀ᵏ M` used to adjoin one element to a Koszul complex.
-In this splitting, the contraction by `φ + x · snd` acts as `d(a + e ∧ b) = (d a + x b) - e ∧ d b`
-(`ExteriorAlgebra.map_fst_contractLeft_coprod`,
-`ExteriorAlgebra.contractLeft_map_fst_contractLeft_snd`).
+On $`M \times R`, with $`e = (0, 1)`, every element $`z` of the exterior algebra splits as
+$`a + e \land b`, where $`a` and $`b` are the images in $`{\textstyle\bigwedge} M` of $`z` and of
+its contraction by the second coordinate
+({forward}`ExteriorAlgebra.map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`). This is the
+decomposition
+$`{\textstyle\bigwedge}^{k+1} (M \times R) \cong {\textstyle\bigwedge}^{k+1} M \oplus e \land {\textstyle\bigwedge}^k M`
+used to adjoin one element to a Koszul complex. In this splitting, the contraction by
+$`\varphi + x \cdot \operatorname{snd}` acts as $`d(a + e \land b) = (d a + x b) - e \land d b`
+({forward}`ExteriorAlgebra.map_fst_contractLeft_coprod`,
+{forward}`ExteriorAlgebra.contractLeft_map_fst_contractLeft_snd`).
 -/
 
 public section
@@ -88,8 +97,9 @@ universe u v w
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **An exterior-basis vector is the product of its generators in increasing order**: the basis
-vector indexed by `s` is `ι (b i₁) * ⋯ * ι (b iₖ)` for `s.sort = [i₁, …, iₖ]`. -/
+/-- *An exterior-basis vector is the product of its generators in increasing order*: the basis
+vector indexed by {lean}`s` is $`\iota(b(i_1)) \cdot \cdots \cdot \iota(b(i_k))` for
+$`\operatorname{sort}(s) = [i_1, \ldots, i_k]`. -/
 theorem _root_.Module.Basis.exteriorAlgebra_eq_prod_map_sort {I : Type w} [LinearOrder I]
     (b : Module.Basis I R M) (s : Finset I) :
     b.ExteriorAlgebra s = ((s.sort.map b).map (ExteriorAlgebra.ι R)).prod := by
@@ -114,8 +124,8 @@ private theorem contractLeft_coord_basis_eq_zero_of_not_mem {I : Type w} [Linear
   rintro rfl
   exact absurd ((Finset.mem_sort _).mp hj) hi
 
-/-- **The grade involution acts on an exterior monomial by the parity of its degree.** The
-monomial is the product of its `n` generators, each of which the involution negates. -/
+/-- *The grade involution acts on an exterior monomial by the parity of its degree.* The
+monomial is the product of its {lean}`n` generators, each of which the involution negates. -/
 @[simp]
 theorem involute_ιMulti {n : ℕ} (v : Fin n → M) :
     CliffordAlgebra.involute (Q := (0 : QuadraticForm R M)) (ExteriorAlgebra.ιMulti R n v) =
@@ -127,8 +137,8 @@ theorem involute_ιMulti {n : ℕ} (v : Fin n → M) :
     rfl
   rw [h, CliffordAlgebra.involute_prod_map_ι, List.length_ofFn]
 
-/-- **The grade involution acts on an exterior-basis vector by the parity of its index set.** The
-basis vector indexed by `s` is the monomial on `s.card` generators. -/
+/-- *The grade involution acts on an exterior-basis vector by the parity of its index set.* The
+basis vector indexed by {lean}`s` is the monomial on {lean}`s.card` generators. -/
 @[simp]
 theorem involute_basis {I : Type w} [LinearOrder I]
     (b : Module.Basis I R M) (s : Finset I) :
@@ -143,8 +153,9 @@ private def basisEraseSignOfErase {I : Type w} [LinearOrder I]
   let t' : Set.powersetCard I t.card := ⟨t, rfl⟩
   (Set.powersetCard.permOfDisjoint (s := u) (t := t') (by simp [u, t', hi])).sign
 
-/-- The shuffle sign for the singleton basis vector indexed by `i` followed by the basis vector
-indexed by `s.erase i`. When `i ∈ s`, this is the sign of moving `i` to the front of `s`. -/
+/-- The shuffle sign for the singleton basis vector indexed by {lean}`i` followed by the basis
+vector indexed by {lean}`s.erase i`. When $`i \in s`, this is the sign of moving {lean}`i` to the
+front of {lean}`s`. -/
 def basisEraseSign {I : Type w} [LinearOrder I] (i : I) (s : Finset I) : ℤˣ :=
   basisEraseSignOfErase i (s.erase i) (by simp)
 
@@ -192,9 +203,10 @@ private theorem basisEraseSign_eq_neg_one_pow_card_filter_lt_of_mem
       · exact congrArg Subtype.val ((s.orderIsoOfFin hsCard).apply_symm_apply ⟨x, hxs⟩)
   rw [← Fin.card_Iio k, ← himage, Finset.card_image_of_injective _ e.injective]
 
-/-- The shuffle sign which moves `i` to the front of an ordered exterior monomial is `-1`
-raised to the number of indices before `i`. This formula also applies when `i ∉ s`: inserting
-`i` changes neither the erased set defining the shuffle nor the indices strictly below `i`. -/
+/-- The shuffle sign which moves {lean}`i` to the front of an ordered exterior monomial is $`-1`
+raised to the number of indices before {lean}`i`. This formula also applies when $`i \notin s`:
+inserting {lean}`i` changes neither the erased set defining the shuffle nor the indices strictly
+below {lean}`i`. -/
 @[simp]
 theorem basisEraseSign_eq_neg_one_pow_card_filter_lt {I : Type w} [LinearOrder I]
     (i : I) (s : Finset I) :
@@ -216,8 +228,8 @@ theorem basisEraseSign_eq_neg_one_pow_card_filter_lt {I : Type w} [LinearOrder I
     exact basisEraseSign_eq_neg_one_pow_card_filter_lt_of_mem i (insert i s)
       (Finset.mem_insert_self i s)
 
-/-- The two orders of removing distinct indices `j` and `k` from `J` carry opposite products of
-shuffle signs. -/
+/-- The two orders of removing distinct indices {lean}`j` and {lean}`k` from {lean}`J` carry
+opposite products of shuffle signs. -/
 theorem basisEraseSign_mul_basisEraseSign_erase {I : Type w} [LinearOrder I] {J : Finset I}
     {j k : I} (hj : j ∈ J) (hk : k ∈ J) (hjk : j ≠ k) :
     basisEraseSign j J * basisEraseSign k (J.erase j) =
@@ -225,9 +237,9 @@ theorem basisEraseSign_mul_basisEraseSign_erase {I : Type w} [LinearOrder I] {J 
   simp only [basisEraseSign_eq_neg_one_pow_card_filter_lt]
   exact Finset.neg_one_pow_card_filter_lt_mul_erase hj hk hjk
 
-/-- For distinct indices `j` and `k` of `J`, the product of the signs of removing `j` from
-`J.erase k` and `k` from `J.erase j` is the opposite of the product of the signs of removing `j`
-and `k` from `J`. -/
+/-- For distinct indices {lean}`j` and {lean}`k` of {lean}`J`, the product of the signs of removing
+{lean}`j` from {lean}`J.erase k` and {lean}`k` from {lean}`J.erase j` is the opposite of the product
+of the signs of removing {lean}`j` and {lean}`k` from {lean}`J`. -/
 theorem basisEraseSign_erase_mul_basisEraseSign_erase {I : Type w} [LinearOrder I]
     {J : Finset I} {j k : I} (hj : j ∈ J) (hk : k ∈ J) (hjk : j ≠ k) :
     basisEraseSign j (J.erase k) * basisEraseSign k (J.erase j) =
@@ -247,7 +259,7 @@ theorem basis_singleton {I : Type w} [LinearOrder I]
     b.ExteriorAlgebra {i} = ExteriorAlgebra.ι R (b i) := by
   simp [b.exteriorAlgebra_eq_prod_map_sort]
 
-/-- The exterior-basis vector indexed by a pair `{i, j}` with `i < j` is the product of the two
+/-- The exterior-basis vector indexed by a pair $`\{i, j\}` with $`i < j` is the product of the two
 basis vectors in increasing order. -/
 theorem basis_pair {I : Type w} [LinearOrder I] (b : Module.Basis I R M) {i j : I} (hij : i < j) :
     b.ExteriorAlgebra {i, j} = ExteriorAlgebra.ι R (b i) * ExteriorAlgebra.ι R (b j) := by
@@ -255,8 +267,9 @@ theorem basis_pair {I : Type w} [LinearOrder I] (b : Module.Basis I R M) {i j : 
     Finset.sort_insert _ (by simpa using hij.le) (by simpa using hij.ne)]
   simp
 
-/-- Multiplying the basis vector for `i` by the basis vector for `s.erase i` reconstructs the
-basis vector for `s`, with the shuffle sign that moves `i` to the front. -/
+/-- Multiplying the basis vector for {lean}`i` by the basis vector for {lean}`s.erase i`
+reconstructs the basis vector for {lean}`s`, with the shuffle sign that moves {lean}`i` to the
+front. -/
 theorem basis_singleton_mul_basis_erase {I : Type w} [LinearOrder I]
     (b : Module.Basis I R M) (i : I) (s : Finset I) (hi : i ∈ s) :
     b.ExteriorAlgebra {i} * b.ExteriorAlgebra (s.erase i) =
@@ -275,7 +288,7 @@ theorem basis_singleton_mul_basis_erase {I : Type w} [LinearOrder I]
   rw [hunion] at hprod
   simpa [basisEraseSign, basisEraseSignOfErase, u, t] using hprod
 
-/-- **Creating a basis coordinate inserts it into the index set**, with the shuffle sign that
+/-- *Creating a basis coordinate inserts it into the index set*, with the shuffle sign that
 moves it to the front; it is zero when the coordinate is already present, since a repeated
 generator squares to zero. -/
 @[simp]
@@ -339,8 +352,8 @@ theorem ι_mul_contractLeft_coord_basis_of_not_mem_of_mem {I : Type w} [LinearOr
 /-- Creation after contraction by a basis coordinate is the projection onto exterior basis
 vectors containing that coordinate.
 
-This is not a `simp` lemma because `contractLeft_coord_basis` is the canonical normal form for
-the contraction in its left-hand side. -/
+This is not a {tactic}`simp` lemma because {name}`contractLeft_coord_basis` is the canonical normal
+form for the contraction in its left-hand side. -/
 theorem ι_mul_contractLeft_coord_basis {I : Type w} [LinearOrder I]
     (b : Module.Basis I R M) (i : I) (s : Finset I) :
     ExteriorAlgebra.ι R (b i) *
@@ -378,9 +391,9 @@ theorem ι_mul_ι_mul_contractLeft_contractLeft_coord_basis {I : Type w} [Linear
     · simp [hi]
   · simp [hj]
 
-/-! ### Exterior powers under the grade involution and contraction -/
+/-! ## Exterior powers under the grade involution and contraction -/
 
-/-- **The grade involution acts on the `n`-th exterior power by `(-1) ^ n`.** -/
+/-- *The grade involution acts on the {lean}`n`-th exterior power by $`(-1)^n`.* -/
 theorem involute_of_mem_exteriorPower {n : ℕ} {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^n M) :
     involute (Q := (0 : QuadraticForm R M)) x = (-1 : R) ^ n • x := by
   induction hx using Submodule.pow_induction_on_left' with
@@ -399,8 +412,8 @@ theorem contractLeft_eq_zero_of_mem_exteriorPower_zero (d : Module.Dual R M)
   obtain ⟨r, rfl⟩ := Submodule.mem_one.mp hx
   exact contractLeft_algebraMap (Q := (0 : QuadraticForm R M)) d r
 
-/-- **Contraction lowers the exterior degree by one**: it carries the `(n + 1)`-th exterior power
-into the `n`-th. -/
+/-- *Contraction lowers the exterior degree by one*: it carries the $`(n + 1)`-th exterior power
+into the {lean}`n`-th. -/
 theorem contractLeft_mem_exteriorPower (d : Module.Dual R M) {n : ℕ}
     {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^(n + 1) M) :
     contractLeft (Q := (0 : QuadraticForm R M)) d x ∈ ⋀[R]^n M := by
@@ -420,7 +433,7 @@ theorem contractLeft_mem_exteriorPower (d : Module.Dual R M) {n : ℕ}
     · rw [Nat.add_sub_cancel] at ih
       exact ι_mul_mem_exteriorPower v ih
 
-/-- **A double contraction annihilates exterior degrees below two.** -/
+/-- *A double contraction annihilates exterior degrees below two.* -/
 theorem contractLeft_contractLeft_eq_zero_of_lt_two (d d' : Module.Dual R M) {n : ℕ} (hn : n < 2)
     {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^n M) :
     contractLeft (Q := (0 : QuadraticForm R M)) d (contractLeft d' x) = 0 := by
@@ -429,8 +442,10 @@ theorem contractLeft_contractLeft_eq_zero_of_lt_two (d d' : Module.Dual R M) {n 
   · exact contractLeft_eq_zero_of_mem_exteriorPower_zero _ (contractLeft_mem_exteriorPower _ hx)
   · omega
 
-/-- **Contraction of a wedge product of vectors** is the alternating sum of the contractions of
-its factors: `d ⌋ (v₀ ∧ ⋯ ∧ vₙ) = ∑ᵢ (-1) ^ i d(vᵢ) v₀ ∧ ⋯ ∧ v̂ᵢ ∧ ⋯ ∧ vₙ`. -/
+/-- *Contraction of a wedge product of vectors* is the alternating sum of the contractions of its
+factors:
+$`d \rfloor (v_0 \land \cdots \land v_n) = \sum_i (-1)^i d(v_i)\, v_0 \land \cdots \land \hat{v}_i \land \cdots \land v_n`.
+-/
 theorem contractLeft_ιMulti (d : Module.Dual R M) {n : ℕ} (v : Fin (n + 1) → M) :
     contractLeft (Q := (0 : QuadraticForm R M)) d (ExteriorAlgebra.ιMulti R (n + 1) v) =
       ∑ i : Fin (n + 1), ((-1 : R) ^ (i : ℕ) * d (v i)) •
@@ -466,8 +481,8 @@ theorem contractLeft_map {N : Type*} [AddCommGroup N] [Module R N] (f : M →ₗ
   -- The exterior-algebra map is the zero-quadratic-form case of the Clifford-algebra map.
   exact CliffordAlgebra.contractLeft_map { f with map_app' := fun _ => rfl } d x
 
-/-- **A vector graded-commutes with every multivector**: moving `ι R m` past `x` applies the grade
-involution to `x`. -/
+/-- *A vector graded-commutes with every multivector*: moving {lean}`ι R m` past {lean}`x` applies
+the grade involution to {lean}`x`. -/
 theorem ι_mul_eq_involute_mul (m : M) (x : ExteriorAlgebra R M) :
     ExteriorAlgebra.ι R m * x =
       involute (Q := (0 : QuadraticForm R M)) x * ExteriorAlgebra.ι R m := by
@@ -479,16 +494,18 @@ theorem ι_mul_eq_involute_mul (m : M) (x : ExteriorAlgebra R M) :
   | mul x y hx hy => rw [← mul_assoc, hx, mul_assoc, hy, map_mul, mul_assoc]
   | add x y hx hy => rw [mul_add, hx, hy, map_add, add_mul]
 
-/-- A vector graded-commutes with an element of the `n`-th exterior power with the sign
-`(-1) ^ n`. -/
+/-- A vector graded-commutes with an element of the {lean}`n`-th exterior power with the sign
+$`(-1)^n`. -/
 theorem ι_mul_eq_neg_one_pow_smul_mul {n : ℕ} {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^n M)
     (m : M) : ExteriorAlgebra.ι R m * x = (-1 : R) ^ n • (x * ExteriorAlgebra.ι R m) := by
   rw [ι_mul_eq_involute_mul, TauCeti.ExteriorAlgebra.involute_of_mem_exteriorPower hx,
     smul_mul_assoc]
 
 /-- An element of an even exterior power commutes with every vector, in the form
-`x * ι m + involute (ι m) * x = 0` required of the degree-one part of a twisted derivation by
-`ExteriorAlgebra.liftTwistedDerivation`. -/
+$`x \cdot \iota(m) + \operatorname{involute}(\iota(m)) \cdot x = 0` required of the degree-one part
+of a twisted derivation by
+{name (scope := "TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.Basic")}`ExteriorAlgebra.liftTwistedDerivation`.
+-/
 theorem mul_ι_add_involute_ι_mul_of_mem_exteriorPower {n : ℕ} (hn : Even n)
     {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^n M) (m : M) :
     x * ExteriorAlgebra.ι R m +
@@ -504,8 +521,8 @@ open TauCeti.ExteriorAlgebra (contractLeft_coord_basis involute_basis)
 
 variable {I : Type*} [LinearOrder I] (b : Module.Basis I R M)
 
-/-- **Reversal acts on an exterior-basis vector by the sign `(-1) ^ (k.choose 2)`** of reversing
-its `k` generators. -/
+/-- *Reversal acts on an exterior-basis vector by the sign $`(-1)^{\binom{k}{2}}`* of reversing
+its $`k` generators. -/
 @[simp]
 theorem reverse_basis (s : Finset I) :
     reverse (Q := (0 : QuadraticForm R M)) (b.ExteriorAlgebra s) =
@@ -517,7 +534,7 @@ theorem reverse_basis (s : Finset I) :
 
 variable [Fintype I]
 
-/-- **The top-degree coefficient kills every contraction**: contraction lowers the degree. -/
+/-- *The top-degree coefficient kills every contraction*: contraction lowers the degree. -/
 theorem _root_.Module.Basis.exteriorAlgebra_coord_univ_contractLeft (d : Module.Dual R M)
     (x : ExteriorAlgebra R M) : b.ExteriorAlgebra.coord Finset.univ (contractLeft d x) = 0 := by
   classical
@@ -538,7 +555,7 @@ theorem _root_.Module.Basis.exteriorAlgebra_coord_univ_contractLeft (d : Module.
   exact Finset.sum_eq_zero fun i _ ↦ by rw [← LinearMap.comp_apply, key, LinearMap.zero_apply,
     mul_zero]
 
-/-- The grade involution multiplies the top-degree coefficient by `(-1) ^ n` in rank `n`. -/
+/-- The grade involution multiplies the top-degree coefficient by $`(-1)^n` in rank $`n`. -/
 theorem _root_.Module.Basis.exteriorAlgebra_coord_univ_involute (x : ExteriorAlgebra R M) :
     b.ExteriorAlgebra.coord Finset.univ (involute x) =
       (-1 : R) ^ Fintype.card I * b.ExteriorAlgebra.coord Finset.univ x := by
@@ -552,7 +569,7 @@ theorem _root_.Module.Basis.exteriorAlgebra_coord_univ_involute (x : ExteriorAlg
     · simp
   simpa using LinearMap.congr_fun h x
 
-/-- Reversal multiplies the top-degree coefficient by `(-1) ^ (n.choose 2)` in rank `n`. -/
+/-- Reversal multiplies the top-degree coefficient by $`(-1)^{\binom{n}{2}}` in rank $`n`. -/
 theorem _root_.Module.Basis.exteriorAlgebra_coord_univ_reverse (x : ExteriorAlgebra R M) :
     b.ExteriorAlgebra.coord Finset.univ (reverse x) =
       (-1 : R) ^ (Fintype.card I).choose 2 * b.ExteriorAlgebra.coord Finset.univ x := by
@@ -578,8 +595,10 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-! ### Decomposable two-forms -/
 
-/-- **The square of a decomposable two-form vanishes**: `(m ∧ a) ∧ (m ∧ a) = 0`. This is the
-case `Q = 0` of `CliffordAlgebra.ι_mul_ι_mul_self_of_isOrtho`, which is downstream of this file. -/
+/-- *The square of a decomposable two-form vanishes*: $`(m \land a) \land (m \land a) = 0`. This is
+the case $`Q = 0` of
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic")}`CliffordAlgebra.ι_mul_ι_mul_self_of_isOrtho`,
+which is downstream of this file. -/
 theorem ι_mul_ι_mul_self_eq_zero (m a : M) : ι R m * ι R a * (ι R m * ι R a) = 0 := by
   have h := ι_add_mul_swap (R := R) a m
   rw [add_eq_zero_iff_eq_neg] at h
@@ -591,8 +610,9 @@ theorem ι_mul_ι_mul_self_eq_zero (m a : M) : ι R m * ι R a * (ι R m * ι R 
 
 variable [Module.Free R M] [Module.Finite R M]
 
-/-- **A form of degree at least the rank is divisible by any vector `m` with `d m = 1`**: if
-`d m = 1` and `finrank R M ≤ n`, then every `x ∈ ⋀ⁿ M` is `m ∧ (d ⌋ x)`. -/
+/-- *A form of degree at least the rank is divisible by any vector {lean}`m` with {lean}`d m = 1`*:
+if {lean}`d m = 1` and $`\operatorname{finrank}(R, M) \le n`, then every
+$`x \in {\textstyle\bigwedge}^n M` is $`m \land (d \rfloor x)`. -/
 theorem eq_ι_mul_contractLeft_of_finrank_le {d : Module.Dual R M} {m : M} (hdm : d m = 1)
     {n : ℕ} (hn : Module.finrank R M ≤ n) {x : _root_.ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^n M) :
     x = ι R m * contractLeft (Q := (0 : QuadraticForm R M)) d x := by
@@ -603,9 +623,10 @@ theorem eq_ι_mul_contractLeft_of_finrank_le {d : Module.Dual R M} {m : M} (hdm 
   have h := congrArg (contractLeft (Q := (0 : QuadraticForm R M)) d) h0
   rwa [contractLeft_ι_mul, hdm, one_smul, map_zero, sub_eq_zero] at h
 
-/-- **Forms killed by a contraction multiply to zero in degree at least the rank**: if `d m = 1`,
-the forms `x ∈ ⋀ᵏ M` and `y ∈ ⋀ˡ M` satisfy `d ⌋ x = 0` and `d ⌋ y = 0`, and
-`finrank R M ≤ k + l`, then `x ∧ y = 0`. -/
+/-- *Forms killed by a contraction multiply to zero in degree at least the rank*: if
+{lean}`d m = 1`, the forms $`x \in {\textstyle\bigwedge}^k M` and $`y \in {\textstyle\bigwedge}^l M`
+satisfy $`d \rfloor x = 0` and $`d \rfloor y = 0`, and $`\operatorname{finrank}(R, M) \le k + l`,
+then $`x \land y = 0`. -/
 theorem mul_eq_zero_of_contractLeft_eq_zero {d : Module.Dual R M} {m : M} (hdm : d m = 1)
     {k l : ℕ} (hkl : Module.finrank R M ≤ k + l) {x y : _root_.ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^k M) (hy : y ∈ ⋀[R]^l M)
@@ -614,9 +635,9 @@ theorem mul_eq_zero_of_contractLeft_eq_zero {d : Module.Dual R M} {m : M} (hdm :
   rw [eq_ι_mul_contractLeft_of_finrank_le hdm hkl (SetLike.mul_mem_graded hx hy), contractLeft_mul,
     hdx, hdy, zero_mul, mul_zero, add_zero, mul_zero]
 
-/-- **The square of a split two-form in rank at most four.** If `d m = 1`,
-`finrank R M ≤ 4` and `b` is a two-form with `d ⌋ b = 0`, then
-`(m ∧ a + b) ∧ (m ∧ a + b) = 2 (m ∧ a) ∧ b`. -/
+/-- *The square of a split two-form in rank at most four.* If {lean}`d m = 1`,
+$`\operatorname{finrank}(R, M) \le 4` and {lean}`b` is a two-form with $`d \rfloor b = 0`, then
+$`(m \land a + b) \land (m \land a + b) = 2 (m \land a) \land b`. -/
 theorem ι_mul_ι_add_mul_self {d : Module.Dual R M} {m : M} (hdm : d m = 1)
     (h4 : Module.finrank R M ≤ 4) (a : M) {b : _root_.ExteriorAlgebra R M} (hb : b ∈ ⋀[R]^2 M)
     (hdb : contractLeft (Q := (0 : QuadraticForm R M)) d b = 0) :
@@ -628,8 +649,9 @@ theorem ι_mul_ι_add_mul_self {d : Module.Dual R M} {m : M} (hdm : d m = 1)
     two_smul]
   abel
 
-/-- **The square of a two-form in rank at most four.** If `d m = 1` and `finrank R M ≤ 4`, a
-two-form `x` satisfies `x ∧ x = 2 x ∧ m ∧ (d ⌋ x)`. -/
+/-- *The square of a two-form in rank at most four.* If {lean}`d m = 1` and
+$`\operatorname{finrank}(R, M) \le 4`, a two-form {lean}`x` satisfies
+$`x \land x = 2 x \land m \land (d \rfloor x)`. -/
 theorem mul_self_eq_two_smul_mul_ι_mul_contractLeft {d : Module.Dual R M} {m : M}
     (hdm : d m = 1) (h4 : Module.finrank R M ≤ 4) {x : _root_.ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^2 M) :
@@ -659,9 +681,10 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-! ### Splitting off a free coordinate -/
 
-/-- **Splitting off a free coordinate.** In the exterior algebra of `M × R`, with `e = (0, 1)`,
-every element `z` is `a + e ∧ b`, where `a` is the image of `z` under `⋀ M × R → ⋀ M → ⋀ (M × R)`
-and `b` is the image of the contraction of `z` by the second coordinate. -/
+/-- *Splitting off a free coordinate.* In the exterior algebra of $`M \times R`, with $`e = (0, 1)`,
+every element {lean}`z` is $`a + e \land b`, where $`a` is the image of {lean}`z` under
+$`{\textstyle\bigwedge} (M \times R) \to {\textstyle\bigwedge} M \to {\textstyle\bigwedge} (M \times R)`
+and $`b` is the image of the contraction of {lean}`z` by the second coordinate. -/
 theorem map_inl_map_fst_add_ι_inr_mul_contractLeft_snd (z : ExteriorAlgebra R (M × R)) :
     map (LinearMap.inl R M R) (map (LinearMap.fst R M R) z) +
         ι R (LinearMap.inr R M R 1) * map (LinearMap.inl R M R) (map (LinearMap.fst R M R)
@@ -689,10 +712,10 @@ theorem map_inl_map_fst_add_ι_inr_mul_contractLeft_snd (z : ExteriorAlgebra R (
       smul_zero, add_zero, neg_mul, LinearMap.fst_apply, LinearMap.snd_apply]
     abel
 
-/-! ### Contractions on `M × R` in the splitting `a + e ∧ b` -/
+/-! ### Contractions on $`M \times R` in the splitting $`a + e \land b` -/
 
-/-- The contraction by `φ.coprod ψ` on the image of `⋀ M` in `⋀ (M × N)` is the contraction
-by `φ`. -/
+/-- The contraction by {lean}`φ.coprod ψ` on the image of $`{\textstyle\bigwedge} M` in
+$`{\textstyle\bigwedge} (M \times N)` is the contraction by {lean}`φ`. -/
 theorem contractLeft_coprod_map_inl {N : Type*} [AddCommGroup N] [Module R N]
     (φ : Module.Dual R M) (ψ : Module.Dual R N) (w : ExteriorAlgebra R M) :
     contractLeft (Q := (0 : QuadraticForm R (M × N))) (φ.coprod ψ)
@@ -700,7 +723,8 @@ theorem contractLeft_coprod_map_inl {N : Type*} [AddCommGroup N] [Module R N]
       map (LinearMap.inl R M N) (contractLeft (Q := (0 : QuadraticForm R M)) φ w) := by
   rw [contractLeft_map, LinearMap.coprod_inl]
 
-/-- The contraction by `φ + x · snd` on `e ∧ w`, with `e = (0, 1)`: `d(e ∧ w) = x w - e ∧ d w`. -/
+/-- The contraction by $`\varphi + x \cdot \operatorname{snd}` on $`e \land w`, with $`e = (0, 1)`:
+$`d(e \land w) = x w - e \land d w`. -/
 theorem contractLeft_coprod_ι_inr_mul (φ : Module.Dual R M) (x : R)
     (w : ExteriorAlgebra R (M × R)) :
     contractLeft (Q := (0 : QuadraticForm R (M × R)))
@@ -716,8 +740,11 @@ theorem leftInverse_map_fst_map_inl {N : Type*} [AddCommGroup N] [Module R N] :
     Function.LeftInverse (map (LinearMap.fst R M N)) (map (LinearMap.inl R M N)) :=
   leftInverse_map_iff.2 fun _ ↦ rfl
 
-/-- The `⋀ M`-component of the contraction by `φ + x · snd`: writing `z = a + e ∧ b` as in
-`map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`, the `⋀ M`-component of `d z` is `d a + x b`. -/
+/-- The $`{\textstyle\bigwedge} M`-component of the contraction by
+$`\varphi + x \cdot \operatorname{snd}`: writing $`z = a + e \land b` as in
+{name}`map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`, the $`{\textstyle\bigwedge} M`-component of
+$`d z` is $`d a + x b`.
+-/
 theorem map_fst_contractLeft_coprod (φ : Module.Dual R M) (x : R)
     (z : ExteriorAlgebra R (M × R)) :
     map (LinearMap.fst R M R)
@@ -733,9 +760,9 @@ theorem map_fst_contractLeft_coprod (φ : Module.Dual R M) (x : R)
     LinearMap.fst_apply, map_zero, zero_mul, sub_zero]
   rw [leftInverse_map_fst_map_inl, leftInverse_map_fst_map_inl]
 
-/-- The `e`-component of the contraction by `φ + x · snd`: writing `z = a + e ∧ b` as in
-`map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`, the contraction `d b` is minus the
-`e`-component of `d z`. -/
+/-- The $`e`-component of the contraction by $`\varphi + x \cdot \operatorname{snd}`: writing
+$`z = a + e \land b` as in {name}`map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`, the contraction
+$`d b` is minus the $`e`-component of $`d z`. -/
 theorem contractLeft_map_fst_contractLeft_snd (φ : Module.Dual R M) (x : R)
     (z : ExteriorAlgebra R (M × R)) :
     contractLeft (Q := (0 : QuadraticForm R M)) φ (map (LinearMap.fst R M R)

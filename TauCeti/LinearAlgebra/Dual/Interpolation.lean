@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Dual.EvaluationBasis
 import TauCeti.LinearAlgebra.Dual.Basis
 
+set_option doc.verso true
+
 /-!
 # Interpolation in a finite-dimensional space of functions
 

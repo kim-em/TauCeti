@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank is additive along a tower of submodules
 
-For submodules `p ≤ q ≤ r` of a module `M`, the relative quotient `r / p` is filtered by `q / p`,
-and `TauCeti.rank_quotient_submoduleOf_tower` records that its rank is the sum of the ranks of the
-two steps.  Relative quotients are spelled with `Submodule.submoduleOf`, so that `q / p` means
-`↥q ⧸ p.submoduleOf q`.
+For submodules $`p \le q \le r` of a module $`M`, the relative quotient $`r / p` is filtered by
+$`q / p`, and {forward}`TauCeti.rank_quotient_submoduleOf_tower` records that its rank is the sum of
+the ranks of the two steps. Relative quotients are spelled with {name}`Submodule.submoduleOf`, so
+that $`q / p` means the quotient of $`q` by {name}`Submodule.submoduleOf` of $`p` and $`q`.
 
-It is the case of Mathlib's `LinearMap.rank_quot_submodule_map_eq` for the inclusion `q → r`,
-which rests on rank–nullity; this is why the base ring is asked only for `HasRankNullity`.
+It is the case of Mathlib's {name}`LinearMap.rank_quot_submodule_map_eq` for the inclusion
+$`q \to r`, which rests on rank–nullity; this is why the base ring is asked only for
+{name}`HasRankNullity`.
 -/
 
 public section
@@ -25,7 +29,7 @@ universe u v
 
 namespace TauCeti
 
-/-- Rank is additive along a tower `p ≤ q ≤ r` of submodules: the relative quotients of the two
+/-- Rank is additive along a tower $`p \le q \le r` of submodules: the relative quotients of the two
 steps add up to the relative quotient of the composite. -/
 theorem rank_quotient_submoduleOf_tower {R : Type v} {M : Type u} [Ring R] [AddCommGroup M]
     [Module R M] [HasRankNullity.{u} R] {p q r : Submodule R M} (hpq : p ≤ q) (hqr : q ≤ r) :

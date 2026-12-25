@@ -15,30 +15,33 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant transformation laws, evaluation, and determinants of updated rows
 
-Precomposing an alternating form of top degree with an endomorphism `φ` multiplies it by
-`LinearMap.det φ`, and — the direction that is actually used — a *nonzero* form merely known to be
-*scaled* by some `d` thereby identifies `d` as the determinant, without computing it, as soon as
-scalars cancel against nonzero vectors of the codomain (`IsCancelMulZero R` and
-`Module.IsTorsionFree R N`; see the implementation notes, where `ω ≠ 0` alone is shown to be
-insufficient). This file records that law in three vocabularies: for
-an `AlternatingMap` indexed by a basis' index type, for an alternating bilinear form on a rank-two
-module, and for the standard-basis determinant form under matrix multiplication. It also
+Precomposing an alternating form of top degree with an endomorphism $`\varphi` multiplies it by
+$`\det \varphi`, and — the direction that is actually used — a _nonzero_ form merely known to be
+_scaled_ by some $`d` thereby identifies $`d` as the determinant, without computing it, as soon as
+scalars cancel against nonzero vectors of the codomain ({name}`IsCancelMulZero` for $`R` and
+{name}`Module.IsTorsionFree` for $`R` and $`N`; see the implementation notes, where $`\omega \ne 0`
+alone is shown to be insufficient). This file records that law in three vocabularies: for an
+{name}`AlternatingMap` indexed by a basis' index type, for an alternating bilinear form on a
+rank-two module, and for the standard-basis determinant form under matrix multiplication. It also
 identifies evaluation of the row determinant form on a family of linear functionals with the
-determinant of their evaluation matrix. Ideal membership of these determinants extends from
-a set of rows to its linear span.
+determinant of their evaluation matrix. Ideal membership of these determinants extends from a set of
+rows to its linear span.
 
-Mathlib's `Module.Basis.det_comp` is the case `ω = b.det` of the first statement. The step taken
-here is that every top-degree alternating form is a multiple of `b.det`
-(`AlternatingMap.eq_basis_det_smulRight`), so the same law holds for all of them; that is what
-makes the converse available for a form supplied by something other than a basis, such as a
+Mathlib's {name}`Module.Basis.det_comp` is the case $`\omega = \det_b` of the first statement. The
+step taken here is that every top-degree alternating form is a multiple of $`\det_b`
+({forward}`AlternatingMap.eq_basis_det_smulRight`), so the same law holds for all of them; that is
+what makes the converse available for a form supplied by something other than a basis, such as a
 pairing.
 
-The file also records one identity for the determinant of a matrix with one row replaced,
-alongside Mathlib's `Matrix.det_updateRow_add` and `Matrix.det_updateRow_smul`: Jacobi's formula
+The file also records one identity for the determinant of a matrix with one row replaced, alongside
+Mathlib's {name}`Matrix.det_updateRow_add` and {name}`Matrix.det_updateRow_smul`: Jacobi's formula
 in row form, that rescaling one row entry by entry along a fixed vector of factors and summing the
 results over the rows multiplies the determinant by the total of the factors.
 
@@ -47,126 +50,142 @@ basis of a block-diagonal family, and of a family that becomes block diagonal af
 and Cramer's rule for an endomorphism of a free module of finite rank. On a free module of rank
 one, every endomorphism is multiplication by its determinant.
 
-Over a field in which `-1` is not a square, such as `ℝ`, a vector space carrying an endomorphism
-`J` with `J * J = -1`, a complex structure, has even dimension, by comparing `det J ^ 2` with
-`det (-1)`.
+Over a field in which $`-1` is not a square, such as $`\mathbb{R}`, a vector space carrying an
+endomorphism $`J` with $`J \cdot J = -1`, a complex structure, has even dimension, by comparing
+$`\det J^2` with $`\det (-1)`.
 
-Finally, it records the Weinstein–Aronszajn identity `det (1 + X ∘ₗ Y) = det (1 + Y ∘ₗ X)` for
-linear maps `X` and `Y` between two free modules of finite rank, possibly of different ranks.
+Finally, it records the Weinstein–Aronszajn identity $`\det(1 + X \circ Y) = \det(1 + Y \circ X)`
+for linear maps $`X` and $`Y` between two free modules of finite rank, possibly of different ranks.
 
 ## Main results
 
-* `AlternatingMap.eq_basis_det_smulRight`: `ω = b.det.smulRight (ω b)` for `ω` of top degree.
-* `AlternatingMap.compLinearMap_eq_det_smul`: `ω ∘ φ = det φ • ω` for `ω` of top degree.
-* `LinearMap.det_eq_of_compLinearMap_eq_smul`: if `ω ≠ 0` and `ω ∘ φ = d • ω` then `det φ = d`,
-  for `R` cancellative and `N` torsion-free.
-* `LinearMap.IsAlt.compl₁₂_self_eq_det_smul` and `LinearMap.det_eq_of_compl₁₂_self_eq_smul`: the
-  same two statements for an alternating bilinear form on a module of rank two.
-* `LinearMap.det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft`: the recovery statement over any
-  commutative ring, for a left-separating form.
-* `LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`: if a pairing `B` identifies `M'` with the dual of
-  a finite free module `M` and `B (F x) (F' y) = c • B x y`, then `det F * det F' = c ^ finrank M`.
-* `Matrix.detRowAlternating_mulVec`: multiplication by a square matrix scales the
+* {forward}`AlternatingMap.eq_basis_det_smulRight`: $`\omega = \det_b(\cdot) \cdot \omega(b)` for
+  $`\omega` of top degree.
+* {forward}`AlternatingMap.compLinearMap_eq_det_smul`:
+  $`\omega \circ \varphi = \det \varphi \cdot \omega` for $`\omega` of top degree.
+* {forward}`LinearMap.det_eq_of_compLinearMap_eq_smul`: if $`\omega \ne 0` and
+  $`\omega \circ \varphi = d \cdot \omega` then $`\det \varphi = d`, for $`R` cancellative and $`N`
+  torsion-free.
+* {forward}`LinearMap.IsAlt.compl₁₂_self_eq_det_smul` and
+  {forward}`LinearMap.det_eq_of_compl₁₂_self_eq_smul`: the same two statements for an alternating
+  bilinear form on a module of rank two.
+* {forward}`LinearMap.det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft`: the recovery statement over
+  any commutative ring, for a left-separating form.
+* {forward}`LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`: if a pairing $`B` identifies $`M'` with
+  the dual of a finite free module $`M` and $`B(F(x), F'(y)) = c \cdot B(x, y)`, then
+  $`\det F \cdot \det F' = c^{\operatorname{finrank} M}`.
+* {forward}`Matrix.detRowAlternating_mulVec`: multiplication by a square matrix scales the
   standard-basis determinant form by the matrix determinant.
-* `Matrix.detRowAlternating_apply`: the row determinant form evaluated on a family of rows is
-  the determinant of the matrix with those rows.
-* `Matrix.detRowAlternating_pi_apply`: evaluating the row determinant form on a family of
+* {forward}`Matrix.detRowAlternating_apply`: the row determinant form evaluated on a family of rows
+  is the determinant of the matrix with those rows.
+* {forward}`Matrix.detRowAlternating_pi_apply`: evaluating the row determinant form on a family of
   linear functionals gives the determinant of their evaluation matrix.
-* `Matrix.detRowAlternating_compLinearMap_pi_apply`: the same evaluation in multilinear-map
+* {forward}`Matrix.detRowAlternating_compLinearMap_pi_apply`: the same evaluation in multilinear-map
   vocabulary after precomposition with the family of functionals.
-* `TauCeti.det_mem_of_mem_span`: ideal membership of evaluation determinants extends from
+* {forward}`TauCeti.det_mem_of_mem_span`: ideal membership of evaluation determinants extends from
   a set of rows to its linear span.
-* `Matrix.sum_det_updateRow_mul_row`: Jacobi's formula for a determinant, in row form.
-* `Matrix.det_mul_column_intCast`: scaling every row `i` of an integer matrix by `d i`
-  multiplies the determinant by `∏ i, d i`, over any commutative ring.
-* `LinearMap.det_one_add_comp_comm`, `LinearMap.det_one_sub_comp_comm`: the Weinstein–Aronszajn
-  identity `det (1 ± X ∘ₗ Y) = det (1 ± Y ∘ₗ X)` for linear maps between free modules of finite
-  rank.
-* `LinearEquiv.det_eq_pow_of_forall_eq_smul`: an automorphism acting as multiplication by a unit
-  `c` has determinant `c ^ finrank R V`.
-* `LinearEquiv.det_ker_eq_bot_of_finrank_le_one`: the determinant kernel is trivial in
+* {forward}`Matrix.sum_det_updateRow_mul_row`: Jacobi's formula for a determinant, in row form.
+* {forward}`Matrix.det_mul_column_intCast`: scaling every row $`i` of an integer matrix by $`d(i)`
+  multiplies the determinant by $`\prod_i d(i)`, over any commutative ring.
+* {forward}`LinearMap.det_one_add_comp_comm`, {forward}`LinearMap.det_one_sub_comp_comm`: the
+  Weinstein–Aronszajn identity $`\det(1 \pm X \circ Y) = \det(1 \pm Y \circ X)` for linear maps
+  between free modules of finite rank.
+* {forward}`LinearEquiv.det_eq_pow_of_forall_eq_smul`: an automorphism acting as multiplication by a
+  unit $`c` has determinant $`c^{\operatorname{finrank}_R V}`.
+* {forward}`LinearEquiv.det_ker_eq_bot_of_finrank_le_one`: the determinant kernel is trivial in
   dimension at most one.
-* `Module.End.even_finrank_of_mul_self_eq_neg_one`: a vector space over a field in which `-1` is
-  not a square, with an endomorphism squaring to `-1`, has even dimension.
-* `Module.Basis.det_comp_eq_mul`: `b'.det (f ∘ v) = b'.det (f ∘ b) * b.det v` for a linear map
-  `f` between two modules with bases `b` and `b'`.
-* `Module.Basis.det_equiv_comp`: carrying a family along the linear equivalence `b.equiv b'` that
-  sends a basis `b` to a basis `b'` with the same index type preserves its determinant.
-* `Module.Basis.prod_det_sumElim`: the determinant in a product basis of a family split between
-  the two factors is the product of the two determinants.
-* `Module.Basis.exists_prod_det_eq_sign_smul_mul`: the same up to sign for a family with exactly
-  as many members in the first factor as the rank of the first factor.
-* `Module.Basis.det_reindex_self`, `Module.Basis.reindex_det_self`: a basis and its reordering by
-  a permutation `σ` have determinants the sign of `σ` in each other.
-* `Module.Basis.det_unique`: over an index type with a single element, the determinant of a
-  family in a basis `b` is the coordinate in `b` of its single vector.
-* `Module.Basis.det_unique_smul`: over an index type with a single element, the single vector of
-  a family is its determinant in a basis `b` times the single vector of `b`.
-* `Module.Basis.detLinearForm`: the determinant, linear in the first direction with two
+* {forward}`Module.End.even_finrank_of_mul_self_eq_neg_one`: a vector space over a field in which
+  $`-1` is not a square, with an endomorphism squaring to $`-1`, has even dimension.
+* {forward}`Module.Basis.det_comp_eq_mul`:
+  $`\det_{b'}(f \circ v) = \det_{b'}(f \circ b) \cdot \det_b(v)` for a linear map $`f` between two
+  modules with bases $`b` and $`b'`.
+* {forward}`Module.Basis.det_equiv_comp`: carrying a family along the linear equivalence
+  {name}`Module.Basis.equiv` of $`b` and $`b'` that sends a basis $`b` to a basis $`b'` with the
+  same index type preserves its determinant.
+* {forward}`Module.Basis.prod_det_sumElim`: the determinant in a product basis of a family split
+  between the two factors is the product of the two determinants.
+* {forward}`Module.Basis.exists_prod_det_eq_sign_smul_mul`: the same up to sign for a family with
+  exactly as many members in the first factor as the rank of the first factor.
+* {forward}`Module.Basis.det_reindex_self`, {forward}`Module.Basis.reindex_det_self`: a basis and
+  its reordering by a permutation $`\sigma` have determinants the sign of $`\sigma` in each other.
+* {forward}`Module.Basis.det_unique`: over an index type with a single element, the determinant of a
+  family in a basis $`b` is the coordinate in $`b` of its single vector.
+* {forward}`Module.Basis.det_unique_smul`: over an index type with a single element, the single
+  vector of a family is its determinant in a basis $`b` times the single vector of $`b`.
+* {forward}`Module.Basis.detLinearForm`: the determinant, linear in the first direction with two
   directions fixed.
-* `Module.Basis.detLinearForm_apply`: evaluation of the linear form is the three-vector determinant.
-* `Module.Basis.detLinearForm_self_left`, `Module.Basis.detLinearForm_self_right`: repeated
-  fixed directions vanish.
-* `Module.Basis.det_smul_smul_vecCons`: rescaling the first two of three vectors by `r` and `r'`
-  multiplies their determinant by `r * r'`.
-* `Module.Basis.det_equivFun_symm_trans_equivFun`: the coordinate change from a basis `b` to a
-  basis `b'` has determinant `b'.det b`.
-* `Module.Basis.det_map_eq_det_toMatrix`: evaluating `b'.det` on the image `b.map e` of a basis `b`
-  under a linear equivalence `e` gives the determinant of `LinearMap.toMatrix b b' e`.
-* `Module.Basis.det_mem_nonZeroDivisors`: the determinant `b.det v` of a linearly independent
-  family `v` is a non-zero-divisor.
-* `Module.Basis.det_eq_det_of_det_eq_one`: a basis `b'` with `b.det b' = 1` has the same
-  determinant form as `b`.
-* `Module.Basis.eq_zero_of_forall_det_eq_zero`: the determinant form of a rank-two basis is
-  nondegenerate.
-* `LinearMap.det_smul_mem_range`: Cramer's rule, `det φ • x ∈ range φ`.
-* `LinearMap.injective_of_det_mem_nonZeroDivisors`: an endomorphism of a free module of finite
-  rank whose determinant is a non-zero-divisor is injective.
-* `LinearMap.apply_eq_det_smul_of_finrank_eq_one`: on a free module of rank one, an endomorphism
-  is multiplication by its determinant.
-* `LinearMap.det_conj'`: the conjugate `e.conj f` by a linear equivalence has the determinant of
-  `f`.
-* `LinearMap.det_eq_of_comp_eq`: endomorphisms intertwined by a linear equivalence have the same
+* {forward}`Module.Basis.detLinearForm_apply`: evaluation of the linear form is the three-vector
   determinant.
+* {forward}`Module.Basis.detLinearForm_self_left`, {forward}`Module.Basis.detLinearForm_self_right`:
+  repeated fixed directions vanish.
+* {forward}`Module.Basis.det_smul_smul_vecCons`: rescaling the first two of three vectors by $`r`
+  and $`r'` multiplies their determinant by $`r \cdot r'`.
+* {forward}`Module.Basis.det_equivFun_symm_trans_equivFun`: the coordinate change from a basis $`b`
+  to a basis $`b'` has determinant $`\det_{b'}(b)`.
+* {forward}`Module.Basis.det_map_eq_det_toMatrix`: evaluating {name}`Module.Basis.det` of $`b'` on
+  the image ({name}`Module.Basis.map`) of a basis $`b` under a linear equivalence $`e` gives the
+  determinant of the matrix ({name}`LinearMap.toMatrix`) of $`e` with respect to $`b` and $`b'`.
+* {forward}`Module.Basis.det_mem_nonZeroDivisors`: the determinant $`\det_b(v)` of a linearly
+  independent family $`v` is a non-zero-divisor.
+* {forward}`Module.Basis.det_eq_det_of_det_eq_one`: a basis $`b'` with $`\det_b(b') = 1` has the
+  same determinant form as $`b`.
+* {forward}`Module.Basis.eq_zero_of_forall_det_eq_zero`: the determinant form of a rank-two basis is
+  nondegenerate.
+* {forward}`LinearMap.det_smul_mem_range`: Cramer's rule,
+  $`\det \varphi \cdot x \in \operatorname{range} \varphi`.
+* {forward}`LinearMap.injective_of_det_mem_nonZeroDivisors`: an endomorphism of a free module of
+  finite rank whose determinant is a non-zero-divisor is injective.
+* {forward}`LinearMap.apply_eq_det_smul_of_finrank_eq_one`: on a free module of rank one, an
+  endomorphism is multiplication by its determinant.
+* {forward}`LinearMap.det_conj'`: the conjugate $`e \circ f \circ e^{-1}` by a linear equivalence
+  has the determinant of $`f`.
+* {forward}`LinearMap.det_eq_of_comp_eq`: endomorphisms intertwined by a linear equivalence have the
+  same determinant.
 
 ## Implementation notes
 
-The forms are valued in an arbitrary module `N`, not in `R`. Mathlib's
-`AlternatingMap.eq_smul_basis_det` is the `N = R` case of the first result here; the codomain plays
-no part in the argument, only the coordinates do, so the `N`-valued statement is what is proved.
+The forms are valued in an arbitrary module $`N`, not in $`R`. Mathlib's
+{name}`AlternatingMap.eq_smul_basis_det` is the $`N = R` case of the first result here; the codomain
+plays no part in the argument, only the coordinates do, so the $`N`-valued statement is what is
+proved.
 
-The recovery statements need cancellation hypotheses, not just `ω ≠ 0`, and neither of the two
-assumed can be dropped:
+The recovery statements need cancellation hypotheses, not just $`\omega \ne 0`, and neither of the
+two assumed can be dropped:
 
-* without `IsCancelMulZero R`: over `R = ZMod 4`, with `N = R` (which is torsion-free over
-  itself), the form `ω = 2 • b.det` is nonzero and satisfies `ω ∘ id = 3 • ω`, while
-  `det id = 1`;
-* without `Module.IsTorsionFree R N`: over `R = ℤ`, with `M = ℤ²` and `N = ZMod 2`, the
-  determinant form reduced mod `2`, `(x, y) ↦ x₀ y₁ - x₁ y₀`, is nonzero and alternating, and
-  `φ = 3 • id` scales it by `9`, that is by `1`, while `det φ = 9`.
+* without {name}`IsCancelMulZero` for $`R`: over {forward_lean}`R = ZMod 4`, with $`N = R` (which is
+  torsion-free over itself), the form $`\omega = 2 \cdot \det_b` is nonzero and satisfies
+  $`\omega \circ id = 3 \cdot \omega`, while $`\det \operatorname{id} = 1`;
+* without {name}`Module.IsTorsionFree` for $`R` and $`N`: over $`R = \mathbb{Z}`, with
+  $`M = \mathbb{Z}^2` and {forward_lean}`N = ZMod 2`, the determinant form reduced mod $`2`,
+  $`(x, y) \mapsto x_0 y_1 - x_1 y_0`, is nonzero and alternating, and $`\varphi = 3 \cdot id`
+  scales it by $`9`, that is by $`1`, while $`\det \varphi = 9`.
 
-`IsCancelMulZero R` and `Module.IsTorsionFree R N` are assumed for these recovery statements, and
-for nothing else; together they let a nonzero form, an element of a torsion-free module of
-alternating or bilinear maps, cancel from `det φ • ω = d • ω`. A left-separating form needs neither:
-a scalar killing it kills a basis vector, so vanishes, and
-`LinearMap.det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft` holds over every commutative ring. The
-examples above are not left-separating: `2 • b.det` pairs `2 • b 0` to zero, and the reduced
-determinant form pairs `2 • e₀` to zero.
+{name}`IsCancelMulZero` for $`R` and {name}`Module.IsTorsionFree` for $`R` and $`N` are assumed for
+these recovery statements, and for nothing else; together they let a nonzero form, an element of a
+torsion-free module of alternating or bilinear maps, cancel from
+$`\det \varphi \cdot \omega = d \cdot \omega`. A left-separating form needs neither: a scalar
+killing it kills a basis vector, so vanishes, and
+{forward}`LinearMap.det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft` holds over every commutative
+ring. The examples above are not left-separating: $`2 \cdot \det_b` pairs $`2 \cdot b 0` to zero,
+and the reduced determinant form pairs $`2 \cdot e_0` to zero.
 
-None of the transformation laws stated for a basis is a `simp` lemma: the basis is a hypothesis
-and does not occur in the conclusion, so `simp` could not infer it.
+None of the transformation laws stated for a basis is a {tactic}`simp` lemma: the basis is a
+hypothesis and does not occur in the conclusion, so {tactic}`simp` could not infer it.
 
-The bilinear statements use `LinearMap.IsAlt.toAlternatingMap` to read an alternating bilinear form
-as an `AlternatingMap` on `Fin 2`.
+The bilinear statements use {name}`LinearMap.IsAlt.toAlternatingMap` to read an alternating bilinear
+form as an {name}`AlternatingMap` on {lean}`Fin 2`.
 
 ## Provenance
 
-The four transformation and recovery laws are ported from the AINTLIB `HasseWeil` project
-(Apache-2.0), revision `513e83879e2f`, file `HasseWeil/WeilPairing/PairingDet.lean`, declarations
-`alternating_comp_eq_det_smul` and `det_eq_of_alternating_scaling`. The source states them over a
-field, for a scalar-valued form, evaluated at a basis, and proves the first by expanding `φ (b j)`
-in coordinates; none of that is reproduced here. `Matrix.detRowAlternating_mulVec` predates
-that port and is not from the source, nor is the left-separating recovery statement.
+The four transformation and recovery laws are ported from the AINTLIB HasseWeil project
+(Apache-2.0), revision 513e83879e2f, file HasseWeil/WeilPairing/PairingDet.lean, declarations for
+the transformation law and [det_eq_of_alternating_scaling][PairingDet-210]. The source states them
+over a field, for a scalar-valued form, evaluated at a basis, and proves the first by expanding
+$`\varphi(b(j))` in coordinates; none of that is reproduced here.
+{forward}`Matrix.detRowAlternating_mulVec` predates that port and is not from the source, nor is the
+left-separating recovery statement.
+
+[PairingDet-210]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/WeilPairing/PairingDet.lean#L210
 -/
 
 public section
@@ -178,9 +197,9 @@ namespace AlternatingMap
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N]
 
-/-- **A top-degree alternating form is its basis determinant times its value on the basis.** This
-is Mathlib's `AlternatingMap.eq_smul_basis_det` with the codomain an arbitrary module rather than
-`R`. -/
+/-- *A top-degree alternating form is its basis determinant times its value on the basis.* This is
+Mathlib's {name}`AlternatingMap.eq_smul_basis_det` with the codomain an arbitrary module rather than
+{lean}`R`. -/
 theorem eq_basis_det_smulRight [Fintype ι] [DecidableEq ι] (b : Basis ι R M)
     (ω : M [⋀^ι]→ₗ[R] N) : ω = b.det.smulRight (ω ⇑b) := by
   -- Mathlib's proof generalises unchanged: it reads off the coordinates and never touches the
@@ -193,9 +212,9 @@ theorem eq_basis_det_smulRight [Fintype ι] [DecidableEq ι] (b : Basis ι R M)
   change ω (⇑b ∘ σ) = (b.det.smulRight (ω ⇑b)) (⇑b ∘ σ)
   simp [map_perm, Basis.det_self]
 
-/-- **An endomorphism scales a top-degree alternating form by its determinant.** Here `ω` is of
-top degree in the sense that its index type indexes a basis of `M`; that basis is a hypothesis and
-does not occur in the conclusion, which is an equality of alternating maps. -/
+/-- *An endomorphism scales a top-degree alternating form by its determinant.* Here {lean}`ω` is of
+top degree in the sense that its index type indexes a basis of {lean}`M`; that basis is a hypothesis
+and does not occur in the conclusion, which is an equality of alternating maps. -/
 theorem compLinearMap_eq_det_smul [Finite ι] (b : Basis ι R M) (ω : M [⋀^ι]→ₗ[R] N)
     (φ : M →ₗ[R] M) : ω.compLinearMap φ = LinearMap.det φ • ω := by
   cases nonempty_fintype ι
@@ -221,10 +240,11 @@ theorem prod_det_sumElim (b : Basis ι R M) (b' : Basis ι' R M') (v : ι → M)
     ext (i | i) (j | j) <;> simp [Basis.toMatrix_apply]
   rw [det_apply, h, Matrix.det_fromBlocks_zero₂₁, det_apply, det_apply]
 
-/-- If the members of a family satisfying `P` lie in the first factor, the others lie in the
-second factor, and exactly `card ι` members satisfy `P`, then, after a permutation `σ` moving the
-former to the front, the determinant of the family in a product basis is, up to the sign of `σ`,
-the product of the determinants of the two blocks of components. -/
+/-- If the members of a family satisfying {lean}`P` lie in the first factor, the others lie in the
+second factor, and exactly $`\operatorname{card} \iota` members satisfy {lean}`P`, then, after a
+permutation $`\sigma` moving the former to the front, the determinant of the family in a product
+basis is, up to the sign of $`\sigma`, the product of the determinants of the two blocks of
+components. -/
 theorem exists_prod_det_eq_sign_smul_mul (b : Basis ι R M) (b' : Basis ι' R M')
     (w : ι ⊕ ι' → M × M') (P : ι ⊕ ι' → Prop) [DecidablePred P]
     (hcard : Fintype.card {i // P i} = Fintype.card ι) (h₁ : ∀ i, P i → (w i).2 = 0)
@@ -245,33 +265,35 @@ theorem exists_prod_det_eq_sign_smul_mul (b : Basis ι R M) (b' : Basis ι' R M'
   rw [hσ, prod_det_sumElim] at h
   rw [h, smul_smul, Int.units_mul_self, one_smul]
 
-/-- Reordering a basis `b` by a permutation `σ` gives a family whose determinant in `b` is the sign
-of `σ`. -/
+/-- Reordering a basis {lean}`b` by a permutation {lean}`σ` gives a family whose determinant in
+{lean}`b` is the sign of {lean}`σ`. -/
 theorem det_reindex_self (b : Basis ι R M) (σ : Equiv.Perm ι) :
     b.det (b.reindex σ) = ((Equiv.Perm.sign σ : ℤ) : R) := by
   rw [coe_reindex, AlternatingMap.map_perm, det_self, Equiv.Perm.sign_symm, Units.smul_def,
     zsmul_one]
 
-/-- The determinant of a basis `b` in its reordering by a permutation `σ` is the sign of `σ`. -/
+/-- The determinant of a basis {lean}`b` in its reordering by a permutation {lean}`σ` is the sign of
+{lean}`σ`. -/
 theorem reindex_det_self (b : Basis ι R M) (σ : Equiv.Perm ι) :
     (b.reindex σ).det b = ((Equiv.Perm.sign σ : ℤ) : R) := by
   rw [det_reindex, AlternatingMap.map_perm, det_self, Units.smul_def, zsmul_one]
 
-/-- Over an index type with a single element, the determinant of a family `v` in a basis `b` is
-the coordinate in `b` of its single vector. This is `Matrix.det_unique` for `Module.Basis.det`. -/
+/-- Over an index type with a single element, the determinant of a family {lean}`v` in a basis
+{lean}`b` is the coordinate in {lean}`b` of its single vector. This is {name}`Matrix.det_unique` for
+{name}`Module.Basis.det`. -/
 theorem det_unique [Unique ι] (b : Basis ι R M) (v : ι → M) :
     b.det v = b.repr (v default) default := by
   rw [det_apply, Matrix.det_unique, toMatrix_apply]
 
-/-- Over an index type with a single element, the single vector of a family `v` is its
-determinant in a basis `b` times the single vector of `b`. -/
+/-- Over an index type with a single element, the single vector of a family {lean}`v` is its
+determinant in a basis {lean}`b` times the single vector of {lean}`b`. -/
 theorem det_unique_smul [Unique ι] (b : Basis ι R M) (v : ι → M) :
     b.det v • b default = v default := by
   rw [det_unique]
   simpa using b.sum_repr (v default)
 
-/-- Rescaling the first two of three vectors by `r` and `r'` multiplies their determinant in a
-basis by `r * r'`. -/
+/-- Rescaling the first two of three vectors by {lean}`r` and {lean}`r'` multiplies their
+determinant in a basis by $`r \cdot r'`. -/
 theorem det_smul_smul_vecCons (b : Basis (Fin 3) R M) (r r' : R) (u w d : M) :
     b.det ![r • u, r' • w, d] = r * r' * b.det ![u, w, d] := by
   have hv : ![r • u, r' • w, d] = fun k ↦ ![r, r', 1] k • ![u, w, d] k := by
@@ -305,8 +327,9 @@ def detLinearForm (b : Basis (Fin 3) K V) (w d : V) : V →ₗ[K] K :=
 
 end DetLinearForm
 
-/-- The coordinate change from the basis `b` to the basis `b'`, which sends the coordinates `x` of
-`∑ i, x i • b i` in `b` to its coordinates in `b'`, has determinant `b'.det b`. -/
+/-- The coordinate change from the basis {lean}`b` to the basis {lean}`b'`, which sends the
+coordinates $`x` of $`\sum_i x(i) \cdot b(i)` in {lean}`b` to its coordinates in {lean}`b'`, has
+determinant {lean}`b'.det b`. -/
 theorem det_equivFun_symm_trans_equivFun (b b' : Basis ι R M) :
     (LinearEquiv.det (b.equivFun.symm.trans b'.equivFun) : R) = b'.det b := by
   -- The coordinate change is the change of basis `b' i ↦ b i`, written in the coordinates of `b'`.
@@ -316,22 +339,24 @@ theorem det_equivFun_symm_trans_equivFun (b b' : Basis ι R M) :
     simp [map_sum, map_smul]
   rw [h, LinearEquiv.det_conj, LinearEquiv.coe_det, det_basis]
 
-/-- Evaluating the determinant form of a basis `b'` on the image `b.map e` of a basis `b` under a
-linear equivalence `e` gives the determinant of the matrix of `e` with respect to `b` and `b'`. -/
+/-- Evaluating the determinant form of a basis {lean}`b'` on the image {lean}`b.map e` of a basis
+{lean}`b` under a linear equivalence {lean}`e` gives the determinant of the matrix of {lean}`e` with
+respect to {lean}`b` and {lean}`b'`. -/
 theorem det_map_eq_det_toMatrix (b : Basis ι R M) (b' : Basis ι R M') (e : M ≃ₗ[R] M') :
     b'.det (b.map e) = (LinearMap.toMatrix b b' (e : M →ₗ[R] M')).det := by
   rw [det_apply, coe_map, ← LinearEquiv.coe_toLinearMap, ← LinearMap.toMatrix_eq_basisToMatrix]
 
-/-- Evaluating the determinant form of a basis `b'` of `M'` on the image `f ∘ v` of a family `v`
-under a linear map `f : M → M'` gives its value on `f ∘ b` times the determinant of `v` in a basis
-`b` of `M`. This is `Module.Basis.det_comp` for linear maps between two different modules. -/
+/-- Evaluating the determinant form of a basis {lean}`b'` of {lean}`M'` on the image $`f \circ v` of
+a family {lean}`v` under a linear map $`f : M \to M'` gives its value on $`f \circ b` times the
+determinant of {lean}`v` in a basis {lean}`b` of {lean}`M`. This is {name}`Module.Basis.det_comp`
+for linear maps between two different modules. -/
 theorem det_comp_eq_mul (b : Basis ι R M) (b' : Basis ι R M') (f : M →ₗ[R] M') (v : ι → M) :
     b'.det (f ∘ v) = b'.det (f ∘ b) * b.det v :=
   DFunLike.congr_fun (AlternatingMap.eq_smul_basis_det b (b'.det.compLinearMap f)) v
 
-/-- Carrying a family `v` along the linear equivalence that sends the basis `b` to the basis `b'`
-with the same index type preserves its determinant: the determinant of the image in `b'` is the
-determinant of `v` in `b`. -/
+/-- Carrying a family {lean}`v` along the linear equivalence that sends the basis {lean}`b` to the
+basis {lean}`b'` with the same index type preserves its determinant: the determinant of the image in
+{lean}`b'` is the determinant of {lean}`v` in {lean}`b`. -/
 theorem det_equiv_comp (b : Basis ι R M) (b' : Basis ι R M') (v : ι → M) :
     b'.det (b.equiv b' (Equiv.refl ι) ∘ v) = b.det v := by
   have h : ⇑(b.equiv b' (Equiv.refl ι)).toLinearMap ∘ ⇑b = b' := by
@@ -339,9 +364,9 @@ theorem det_equiv_comp (b : Basis ι R M) (b' : Basis ι R M') (v : ι → M) :
     simp [equiv_apply]
   rw [← LinearEquiv.coe_toLinearMap, det_comp_eq_mul b b', h, det_self, one_mul]
 
-/-- The determinant of a linearly independent family `v` in a basis `b` of the same size is a
-non-zero-divisor, although `v` need not span: over `ℤ`, the family `(2)` in the basis `(1)` of `ℤ`
-has determinant `2`. -/
+/-- The determinant of a linearly independent family {lean}`v` in a basis {lean}`b` of the same size
+is a non-zero-divisor, although {lean}`v` need not span: over $`\mathbb{Z}`, the family $`(2)` in
+the basis $`(1)` of $`\mathbb{Z}` has determinant $`2`. -/
 theorem det_mem_nonZeroDivisors (b : Basis ι R M) {v : ι → M} (hv : LinearIndependent R v) :
     b.det v ∈ nonZeroDivisors R := by
   rw [det_apply, ← Matrix.nonsingular_iff_det_mem_nonZeroDivisors,
@@ -350,14 +375,14 @@ theorem det_mem_nonZeroDivisors (b : Basis ι R M) {v : ι → M} (hv : LinearIn
   ext j i
   simp [toMatrix_apply, Matrix.col]
 
-/-- If a basis `b'` has determinant `1` in the basis `b`, then `b` and `b'` have the same
-determinant form. -/
+/-- If a basis {lean}`b'` has determinant $`1` in the basis {lean}`b`, then {lean}`b` and {lean}`b'`
+have the same determinant form. -/
 theorem det_eq_det_of_det_eq_one {b b' : Basis ι R M} (h : b.det b' = 1) : b'.det = b.det := by
   rw [AlternatingMap.eq_smul_basis_det b b'.det, ← mul_one (b'.det b), ← h, det_mul_det, det_self,
     one_smul]
 
-/-- **The determinant form of a rank-two basis is nondegenerate.** A vector `u` with
-`e.det ![u, v] = 0` for every `v` is zero. -/
+/-- *The determinant form of a rank-two basis is nondegenerate.* A vector {lean}`u` with
+$`\det_e(u, v) = 0` for every $`v` is zero. -/
 theorem eq_zero_of_forall_det_eq_zero (e : Basis (Fin 2) R M) {u : M}
     (h : ∀ v, e.det ![u, v] = 0) : u = 0 := by
   refine e.forall_coord_eq_zero_iff.1 fun i ↦ ?_
@@ -373,20 +398,21 @@ namespace LinearMap
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N]
 
-/-- **The multiplier of a nonzero top-degree alternating form is the determinant.** An
-endomorphism which scales `ω` by `d` has `det φ = d`; the scaling identifies the determinant
+/-- *The multiplier of a nonzero top-degree alternating form is the determinant.* An endomorphism
+which scales {lean}`ω` by {lean}`d` has $`\det \varphi = d`; the scaling identifies the determinant
 without computing it, and only the one endomorphism is involved.
 
-The cancellation hypotheses on `R` and `N` are required, not incidental: dropping either one
-leaves the multiplier of a nonzero `ω` ambiguous, as the two examples in the module docstring show.
+The cancellation hypotheses on {lean}`R` and {lean}`N` are required, not incidental: dropping either
+one leaves the multiplier of a nonzero {lean}`ω` ambiguous, as the two examples in the module
+docstring show.
 -/
 theorem det_eq_of_compLinearMap_eq_smul [Finite ι] [IsCancelMulZero R] [Module.IsTorsionFree R N]
     (b : Basis ι R M) {ω : M [⋀^ι]→ₗ[R] N} (hω : ω ≠ 0) {φ : M →ₗ[R] M} {d : R}
     (h : ω.compLinearMap φ = d • ω) : LinearMap.det φ = d :=
   smul_left_injective R hω <| (AlternatingMap.compLinearMap_eq_det_smul b ω φ).symm.trans h
 
-/-- **An endomorphism of a rank-two module scales an alternating bilinear form by its
-determinant.** The basis is a hypothesis witnessing that the rank is two; it does not occur in the
+/-- *An endomorphism of a rank-two module scales an alternating bilinear form by its
+determinant.* The basis is a hypothesis witnessing that the rank is two; it does not occur in the
 conclusion, which is an equality of bilinear maps. -/
 theorem IsAlt.compl₁₂_self_eq_det_smul (b : Basis (Fin 2) R M) {ω : M →ₗ[R] M →ₗ[R] N}
     (halt : ω.IsAlt) (φ : M →ₗ[R] M) : ω.compl₁₂ φ φ = LinearMap.det φ • ω := by
@@ -396,22 +422,22 @@ theorem IsAlt.compl₁₂_self_eq_det_smul (b : Basis (Fin 2) R M) {ω : M →�
     Matrix.cons_val_fin_one, _root_.smul_apply] using
     congr($(AlternatingMap.compLinearMap_eq_det_smul b halt.toAlternatingMap φ) ![x, y])
 
-/-- **The multiplier of a nonzero alternating bilinear form on a rank-two module is the
-determinant.** This is the form the additivised Weil pairing supplies: its scaling by an isogeny's
+/-- *The multiplier of a nonzero alternating bilinear form on a rank-two module is the
+determinant.* This is the form the additivised Weil pairing supplies: its scaling by an isogeny's
 degree identifies that degree as a determinant.
 
-As above, neither cancellation hypothesis can be dropped; the module docstring's `ZMod 2` example
-is itself an alternating bilinear form on a rank-two module. -/
+As above, neither cancellation hypothesis can be dropped; the module docstring's {lean}`ZMod 2`
+example is itself an alternating bilinear form on a rank-two module. -/
 theorem det_eq_of_compl₁₂_self_eq_smul [IsCancelMulZero R] [Module.IsTorsionFree R N]
     (b : Basis (Fin 2) R M) {ω : M →ₗ[R] M →ₗ[R] N} (halt : ω.IsAlt) (hω : ω ≠ 0)
     {φ : M →ₗ[R] M} {d : R} (h : ω.compl₁₂ φ φ = d • ω) : LinearMap.det φ = d :=
   smul_left_injective R hω <| (halt.compl₁₂_self_eq_det_smul b φ).symm.trans h
 
-/-- **The multiplier of a left-separating alternating bilinear form on a rank-two module is the
-determinant**, over any commutative ring. Left separation of `ω` takes the place of the
-cancellation hypotheses of `LinearMap.det_eq_of_compl₁₂_self_eq_smul`; this is the form that
-applies to the Weil pairing on `N`-torsion, a module over `ZMod N`, which is not a domain for
-composite `N`. -/
+/-- *The multiplier of a left-separating alternating bilinear form on a rank-two module is the
+determinant*, over any commutative ring. Left separation of {lean}`ω` takes the place of the
+cancellation hypotheses of {name}`LinearMap.det_eq_of_compl₁₂_self_eq_smul`; this is the form that
+applies to the Weil pairing on {lean}`N`-torsion, a module over {forward_lean}`ZMod N`, which is not
+a domain for composite {lean}`N`. -/
 theorem det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft (b : Basis (Fin 2) R M)
     {ω : M →ₗ[R] M →ₗ[R] N} (halt : ω.IsAlt) (hω : ω.SeparatingLeft) {φ : M →ₗ[R] M} {d : R}
     (h : ω.compl₁₂ φ φ = d • ω) : LinearMap.det φ = d := by
@@ -421,10 +447,11 @@ theorem det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft (b : Basis (Fin 2) 
   rw [sub_smul, sub_eq_zero]
   simpa using congr($hd (b 0) (b 1))
 
-/-- **The two-space determinant identity.** If `B` identifies `M'` with the dual of the finite
-free module `M` and `B (F x) (F' y) = c • B x y`, then `det F * det F' = c ^ finrank M`: under the
-identification, the transpose of `F` composed with `F'` is `c • id`, so `F'` is `c` times the
-inverse of the transpose of `F` when `c` is a unit. -/
+/-- *The two-space determinant identity.* If {lean}`B` identifies {lean}`M'` with the dual of the
+finite free module {lean}`M` and $`B(F(x), F'(y)) = c \cdot B(x, y)`, then
+$`\det F \cdot \det F' = c^{\operatorname{finrank} M}`: under the identification, the transpose of
+{lean}`F` composed with {lean}`F'` is $`c \cdot id`, so {lean}`F'` is {lean}`c` times the inverse of
+the transpose of {lean}`F` when {lean}`c` is a unit. -/
 theorem det_mul_det_eq_of_compl₁₂_eq_smul {M' : Type*} [AddCommGroup M'] [Module R M']
     [Module.Free R M] [Module.Finite R M] (B : M →ₗ[R] M' →ₗ[R] R)
     (hB : Function.Bijective B.flip) {F : End R M} {F' : End R M'} {c : R}
@@ -440,9 +467,10 @@ theorem det_mul_det_eq_of_compl₁₂_eq_smul {M' : Type*} [AddCommGroup M'] [Mo
   rw [det_comp, det_dualMap, det_conj, det_smul, det_id, mul_one] at hdet
   rw [hdet, (Free.chooseBasis R M).toDualEquiv.finrank_eq]
 
-/-- The **Weinstein–Aronszajn identity** for linear maps: for linear maps `X : F' →ₗ[R] F` and
-`Y : F →ₗ[R] F'` between free modules of finite rank, `det (1 + X ∘ₗ Y) = det (1 + Y ∘ₗ X)`. This
-is Mathlib's `Matrix.det_one_add_mul_comm`, read through the matrices of `X` and `Y` in bases. -/
+/-- The *Weinstein–Aronszajn identity* for linear maps: for linear maps {lean}`X : F' →ₗ[R] F` and
+{lean}`Y : F →ₗ[R] F'` between free modules of finite rank,
+$`\det(1 + X \circ Y) = \det(1 + Y \circ X)`. This is Mathlib's {name}`Matrix.det_one_add_mul_comm`,
+read through the matrices of {lean}`X` and {lean}`Y` in bases. -/
 theorem det_one_add_comp_comm {F F' : Type*} [AddCommGroup F] [Module R F] [Module.Free R F]
     [Module.Finite R F] [AddCommGroup F'] [Module R F'] [Module.Free R F'] [Module.Finite R F']
     (X : F' →ₗ[R] F) (Y : F →ₗ[R] F') :
@@ -454,9 +482,10 @@ theorem det_one_add_comp_comm {F F' : Type*} [AddCommGroup F] [Module R F] [Modu
     toMatrix_comp b b' b, toMatrix_comp b' b b']
   exact Matrix.det_one_add_mul_comm _ _
 
-/-- The Weinstein–Aronszajn identity with a minus sign: for linear maps `X : F' →ₗ[R] F` and
-`Y : F →ₗ[R] F'` between free modules of finite rank, `det (1 - X ∘ₗ Y) = det (1 - Y ∘ₗ X)`. This is
-`LinearMap.det_one_add_comp_comm` applied to `-X` and `Y`. -/
+/-- The Weinstein–Aronszajn identity with a minus sign: for linear maps {lean}`X : F' →ₗ[R] F` and
+{lean}`Y : F →ₗ[R] F'` between free modules of finite rank,
+{lean}`LinearMap.det (1 - X ∘ₗ Y) = LinearMap.det (1 - Y ∘ₗ X)`. This is
+{name}`LinearMap.det_one_add_comp_comm` applied to $`-X` and {lean}`Y`. -/
 theorem det_one_sub_comp_comm {F F' : Type*} [AddCommGroup F] [Module R F] [Module.Free R F]
     [Module.Finite R F] [AddCommGroup F'] [Module R F'] [Module.Free R F'] [Module.Finite R F']
     (X : F' →ₗ[R] F) (Y : F →ₗ[R] F') :
@@ -464,9 +493,10 @@ theorem det_one_sub_comp_comm {F F' : Type*} [AddCommGroup F] [Module R F] [Modu
   rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_comp, ← comp_neg]
   exact det_one_add_comp_comm (-X) Y
 
-/-- **Cramer's rule for an endomorphism.** The determinant of an endomorphism `φ` of a free
-module of finite rank multiplies every vector into the range of `φ`: `det φ • x = φ (adj φ x)`,
-for the adjugate `adj φ` of `φ`. -/
+/-- *Cramer's rule for an endomorphism.* The determinant of an endomorphism {lean}`φ` of a free
+module of finite rank multiplies every vector into the range of {lean}`φ`:
+$`\det \varphi \cdot x = \varphi(\operatorname{adj}(\varphi, x))`, for the adjugate
+$`\operatorname{adj}(\varphi)` of {lean}`φ`. -/
 theorem det_smul_mem_range {F : Type*} [AddCommGroup F] [Module R F] [Module.Free R F]
     [Module.Finite R F] (φ : F →ₗ[R] F) (x : F) : LinearMap.det φ • x ∈ range φ := by
   classical
@@ -478,8 +508,8 @@ theorem det_smul_mem_range {F : Type*} [AddCommGroup F] [Module R F] [Module.Fre
   simpa using h
 
 /-- An endomorphism of a free module of finite rank whose determinant is a non-zero-divisor is
-injective. This is Mathlib's `Matrix.mulVec_injective_of_det_mem_nonZeroDivisors`, read through
-the matrix of the endomorphism in a basis. -/
+injective. This is Mathlib's {name}`Matrix.mulVec_injective_of_det_mem_nonZeroDivisors`, read
+through the matrix of the endomorphism in a basis. -/
 theorem injective_of_det_mem_nonZeroDivisors [Module.Free R M] [Module.Finite R M]
     {f : M →ₗ[R] M} (hf : LinearMap.det f ∈ nonZeroDivisors R) : Function.Injective f := by
   classical
@@ -499,24 +529,27 @@ theorem apply_eq_det_smul_of_finrank_eq_one [Module.Free R M] (hM : Module.finra
   obtain ⟨c, rfl, -⟩ := f.existsUnique_eq_smul_id_of_finrank_eq_one hM
   rw [det_smul, det_id, mul_one, hM, pow_one, LinearMap.smul_apply, id_apply]
 
-/-- **Conjugation by a linear isomorphism.** The conjugate `e.conj f` of an endomorphism `f` by a
-linear isomorphism `e : M ≃ N` has the same determinant as `f`. This is Mathlib's
-`LinearMap.det_conj` for `LinearEquiv.conj`, matching `LinearMap.trace_conj'`. -/
+/-- *Conjugation by a linear isomorphism.* The conjugate {lean}`e.conj f` of an endomorphism
+{lean}`f` by a linear isomorphism $`e : M \simeq N` has the same determinant as {lean}`f`. This is
+Mathlib's {name}`LinearMap.det_conj` for {name}`LinearEquiv.conj`, matching
+{name (scope := "Mathlib.LinearAlgebra.Trace")}`LinearMap.trace_conj'`.
+-/
 @[simp]
 theorem det_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : LinearMap.det (e.conj f) = LinearMap.det f := by
   rw [LinearEquiv.conj_apply, comp_assoc, det_conj]
 
-/-- **Intertwined endomorphisms have the same determinant.** If a linear equivalence `e`
-intertwines endomorphisms `f` and `g`, that is `e ∘ₗ f = g ∘ₗ e`, then `det f = det g`. This is
-Mathlib's `LinearMap.det_conj` with the conjugation written as a commuting square. -/
+/-- *Intertwined endomorphisms have the same determinant.* If a linear equivalence {lean}`e`
+intertwines endomorphisms {lean}`f` and {lean}`g`, that is {lean}`e ∘ₗ f = g ∘ₗ e`, then
+$`\det f = \det g`. This is Mathlib's {name}`LinearMap.det_conj` with the conjugation written as a
+commuting square. -/
 theorem det_eq_of_comp_eq {f : M →ₗ[R] M} {g : N →ₗ[R] N} (e : M ≃ₗ[R] N)
     (h : (e : M →ₗ[R] N) ∘ₗ f = g ∘ₗ (e : M →ₗ[R] N)) : LinearMap.det f = LinearMap.det g := by
   rw [← det_conj f e, ← comp_assoc, h, comp_assoc, LinearEquiv.comp_coe, e.symm_trans_self,
     LinearEquiv.refl_toLinearMap, comp_id]
 
-/-- **Block scalar endomorphisms of a product of submodules.** An endomorphism of the product
-`p.prod q` of finite free submodules that multiplies the first component by `a` and the second by
-`b` has determinant `a ^ finrank R p * b ^ finrank R q`. -/
+/-- *Block scalar endomorphisms of a product of submodules.* An endomorphism of the product
+{lean}`p.prod q` of finite free submodules that multiplies the first component by {lean}`a` and the
+second by {lean}`b` has determinant {lean}`a ^ finrank R p * b ^ finrank R q`. -/
 theorem det_eq_pow_mul_pow_of_coe_apply_eq {V W : Type*} [AddCommGroup V] [Module R V]
     [AddCommGroup W] [Module R W] {p : Submodule R V} {q : Submodule R W} [Module.Free R p]
     [Module.Finite R p] [Module.Free R q] [Module.Finite R q] (f : p.prod q →ₗ[R] p.prod q)
@@ -536,8 +569,8 @@ end LinearMap
 
 namespace LinearEquiv
 
-/-- An automorphism of a free module acting as multiplication by a unit `c` has determinant
-`c ^ finrank R V`. -/
+/-- An automorphism of a free module acting as multiplication by a unit {lean}`c` has determinant
+{lean}`c ^ finrank R V`. -/
 theorem det_eq_pow_of_forall_eq_smul {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     [Module.Free R V] (e : V ≃ₗ[R] V) (c : Rˣ) (h : ∀ x, e x = c • x) :
     LinearEquiv.det e = c ^ Module.finrank R V := by
@@ -564,10 +597,11 @@ end LinearEquiv
 
 namespace Module.End
 
-/-- **A complex structure forces even dimension.** If `-1` is not a square in the field `K`, such
-as an ordered field, a `K`-vector space with an endomorphism `J` such that `J * J = -1` has even
-dimension, since `det J ^ 2 = det (-1) = (-1) ^ finrank K V`. (An infinite-dimensional space has
-`finrank` zero.) -/
+/-- *A complex structure forces even dimension.* If $`-1` is not a square in the field {lean}`K`,
+such as an ordered field, a {lean}`K`-vector space with an endomorphism {lean}`J` such that
+$`J \cdot J = -1` has even dimension, since
+$`\det(J)^2 = \det(-1) = (-1)^{\operatorname{finrank}_K V}`. (An infinite-dimensional space has
+{name}`finrank` zero.) -/
 theorem even_finrank_of_mul_self_eq_neg_one {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] (hK : ¬IsSquare (-1 : K)) {J : Module.End K V} (hJ : J * J = -1) :
     Even (finrank K V) := by
@@ -640,9 +674,9 @@ end TauCeti
 
 namespace Matrix
 
-/-- Multiplication by a square matrix scales the standard-basis determinant form by its
-determinant. This is `AlternatingMap.compLinearMap_eq_det_smul` at `ω = (Pi.basisFun R ι).det`,
-in matrix vocabulary. -/
+/-- Multiplication by a square matrix scales the standard-basis determinant form by its determinant.
+This is {name}`AlternatingMap.compLinearMap_eq_det_smul` at $`\omega` equal to
+{lean}`(Pi.basisFun R ι).det`, in matrix vocabulary. -/
 @[simp]
 theorem detRowAlternating_mulVec {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     (M : Matrix ι ι R) (v : ι → ι → R) :
@@ -650,7 +684,7 @@ theorem detRowAlternating_mulVec {ι R : Type*} [Fintype ι] [DecidableEq ι] [C
   simpa only [Pi.basisFun_det, Function.comp_def, mulVecLin_apply, Matrix.det_mulVecLin] using
     (Pi.basisFun R ι).det_comp M.mulVecLin v
 
-/-- **Jacobi's formula for a determinant, in row form.**  Rescale one row of a matrix entry by
+/-- *Jacobi's formula for a determinant, in row form.*  Rescale one row of a matrix entry by
 entry along a fixed vector of factors, and sum the resulting determinants over the rows: the
 answer is the determinant multiplied by the total of the factors. -/
 theorem sum_det_updateRow_mul_row {ι : Type*} [DecidableEq ι] [Fintype ι] {R : Type*} [CommRing R]
@@ -674,9 +708,9 @@ theorem sum_det_updateRow_mul_row {ι : Type*} [DecidableEq ι] [Fintype ι] {R 
   rw [← Finset.mul_sum, ← Finset.sum_mul, Equiv.sum_comp (σ⁻¹ : Equiv.Perm ι) d]
   ring
 
-/-- **The determinant of a scaled integer matrix.** Scaling every row `i` of an integer
-matrix `M` by `d i`, with the entries cast into a commutative ring `R`, multiplies the
-determinant by `∏ i, d i`. -/
+/-- *The determinant of a scaled integer matrix.* Scaling every row $`i` of an integer
+matrix {lean}`M` by $`d(i)`, with the entries cast into a commutative ring {lean}`R`, multiplies the
+determinant by {lean}`∏ i, d i`. -/
 theorem det_mul_column_intCast {n : Type*} [Fintype n] [DecidableEq n]
     {R : Type*} [CommRing R] (d : n → R) (M : Matrix n n ℤ) :
     (of fun i j ↦ d i * (M i j : R)).det = (∏ i, d i) * (M.det : R) := by

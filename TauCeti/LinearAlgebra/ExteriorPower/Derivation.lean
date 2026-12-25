@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # The Leibniz rule for exterior products of derivations
 

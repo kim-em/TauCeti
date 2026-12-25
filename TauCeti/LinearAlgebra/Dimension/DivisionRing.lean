@@ -10,16 +10,20 @@ public import TauCeti.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Module.Submodule.Invariant
 import TauCeti.LinearAlgebra.End.Restrict
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of an acting division algebra divides the dimension of the module
 
-A representation `ρ : D →ₐ[K] Module.End K V` of a division `K`-algebra `D` makes `V` a
-`D`-module (`Module.compHom`), compatibly with `K` (`AlgHom.isScalarTower_compHom`). Every module
-over a division ring is free, so the tower law `Module.finrank_mul_finrank` for `K → D → V` shows
-that `dim_K D` divides `dim_K V` (`AlgHom.finrank_dvd_finrank`). A subspace invariant under the
-action is again a representation of `D`, so `dim_K D` divides its dimension too
-(`AlgHom.finrank_dvd_finrank_of_mem_invtSubmodule`).
+A representation $`\rho`, a $`K`-algebra homomorphism from $`D` to {name}`Module.End` $`K` $`V`, of
+a division $`K`-algebra $`D` makes $`V` a $`D`-module ({name}`Module.compHom`), compatibly with $`K`
+({name}`AlgHom.isScalarTower_compHom`). Every module over a division ring is free, so the tower law
+{name}`Module.finrank_mul_finrank` for $`K \to D \to V` shows that $`\dim_K D` divides $`\dim_K V`
+({forward}`AlgHom.finrank_dvd_finrank`). A subspace invariant under the action is again a
+representation of $`D`, so $`\dim_K D` divides its dimension too
+({forward}`AlgHom.finrank_dvd_finrank_of_mem_invtSubmodule`).
 
 This is the linear algebra behind the classical fact that the degree of a division algebra acting
 on an abelian variety divides its dimension, applied to the tangent space at the identity.
@@ -27,9 +31,9 @@ on an abelian variety divides its dimension, applied to the tangent space at the
 
 public section
 
-/-- **The dimension of an acting division algebra divides the dimension of the module.** If a
-division `K`-algebra `D` acts `K`-linearly and unitally on `V` through `ρ`, then `dim_K D` divides
-`dim_K V`. -/
+/-- *The dimension of an acting division algebra divides the dimension of the module.* If a division
+{lean}`K`-algebra {lean}`D` acts {lean}`K`-linearly and unitally on {lean}`V` through {lean}`ρ`,
+then $`\dim_K D` divides $`\dim_K V`. -/
 theorem AlgHom.finrank_dvd_finrank {K D V : Type*} [CommSemiring K] [StrongRankCondition K]
     [DivisionRing D] [Algebra K D] [Module.Free K D] [AddCommGroup V] [Module K V]
     (ρ : D →ₐ[K] Module.End K V) :
@@ -38,8 +42,9 @@ theorem AlgHom.finrank_dvd_finrank {K D V : Type*} [CommSemiring K] [StrongRankC
   have := ρ.isScalarTower_compHom (M := V)
   exact Module.finrank_dvd_finrank_right K D V
 
-/-- If a division `K`-algebra `D` acts `K`-linearly and unitally on `V` through `ρ`, then `dim_K D`
-divides the dimension of every subspace `W` invariant under the action. -/
+/-- If a division {lean}`K`-algebra {lean}`D` acts {lean}`K`-linearly and unitally on {lean}`V`
+through {lean}`ρ`, then $`\dim_K D` divides the dimension of every subspace {lean}`W` invariant
+under the action. -/
 theorem AlgHom.finrank_dvd_finrank_of_mem_invtSubmodule {K D V : Type*} [CommRing K]
     [StrongRankCondition K] [DivisionRing D] [Algebra K D] [Module.Free K D] [AddCommGroup V]
     [Module K V] (ρ : D →ₐ[K] Module.End K V) {W : Submodule K V}

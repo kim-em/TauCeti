@@ -7,39 +7,47 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.DirectSum
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of products of short exact sequences
 
-The product of two short exact sequences `0 → Uᵢ → Vᵢ → Wᵢ → 0` of finite-dimensional vector
-spaces is exact, and its isomorphism `det (U₁ × U₂) ⊗ det (W₁ × W₂) ≃ det (V₁ × V₂)`
-(`TauCeti.detLineShortExactEquiv`) is the product of the isomorphisms of the two sequences, read
-through `TauCeti.detLineProdEquiv`, up to the Koszul sign `(-1) ^ (dim U₂ * dim W₁)` of moving the
-lifts of `W₁` past the directions of `U₂`
-(`TauCeti.detLineProdEquiv_detLineShortExactEquiv_tmul`).
+The product of two short exact sequences $`0 \to U_i \to V_i \to W_i \to 0` of finite-dimensional
+vector spaces is exact, and its isomorphism
+$`\det (U_1 \times U_2) \otimes \det (W_1 \times W_2) \simeq \det (V_1 \times V_2)`
+({name}`TauCeti.detLineShortExactEquiv`) is the product of the isomorphisms of the two sequences,
+read through {name}`TauCeti.detLineProdEquiv`, up to the Koszul sign
+$`(-1)^{\dim U_2 \cdot \dim W_1}` of moving the lifts of $`W_1` past the directions of $`U_2`
+({forward}`TauCeti.detLineProdEquiv_detLineShortExactEquiv_tmul`).
 
-Consequently, for pairs of short exact sequences `0 → Uᵢ → Vᵢ → Wᵢ → 0` and
-`0 → Uᵢ' → Vᵢ' → Wᵢ → 0` with common quotients, cancelling the common quotient `W₁ × W₂` of the
-product sequences (`TauCeti.detLineShortExactCancelEquiv`) is the product of the cancellations of
-`W₁` and `W₂`, read through `TauCeti.detLineTensorDualProdEquiv`, up to the sign
-`(-1) ^ ((dim U₂ + dim U₂') * dim W₁)` (`TauCeti.detLineShortExactCancelEquiv_prodMap`). Enlarging
-the finite-dimensional stabilizers of a Fredholm operator acts on its stabilized determinant line
-by such a cancellation (`ContinuousLinearMap.detLineCoprodMapEquiv`), so this is how enlarging the
-stabilizers of two operators at once acts on their gathered stabilized determinant lines, as in
-linear gluing (`TauCeti.Analysis.Fredholm.DeterminantLine.Gluing`). It is the short exact
-counterpart of the product law for four-term sequences, `TauCeti.detLineFourTermEquiv_prodMap`.
+Consequently, for pairs of short exact sequences $`0 \to U_i \to V_i \to W_i \to 0` and
+$`0 \to U_i' \to V_i' \to W_i \to 0` with common quotients, cancelling the common quotient
+$`W_1 \times W_2` of the product sequences ({name}`TauCeti.detLineShortExactCancelEquiv`) is the
+product of the cancellations of $`W_1` and $`W_2`, read through
+{name}`TauCeti.detLineTensorDualProdEquiv`, up to the sign
+$`(-1)^{(\dim U_2 + \dim U_2') \cdot \dim W_1}`
+({forward}`TauCeti.detLineShortExactCancelEquiv_prodMap`). Enlarging the finite-dimensional
+stabilizers of a Fredholm operator acts on its stabilized determinant line by such a cancellation
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Basic")}`ContinuousLinearMap.detLineCoprodMapEquiv`),
+so this is how enlarging the stabilizers of two operators at once acts on their gathered stabilized
+determinant lines, as in linear gluing
+({module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.Gluing`). It is the short exact
+counterpart of the product law for four-term sequences,
+{name}`TauCeti.detLineFourTermEquiv_prodMap`.
 
 ## Main results
 
-* `TauCeti.detLineProdEquiv_detLineShortExactEquiv_tmul`: the isomorphism of a product of short
-  exact sequences is the product of the isomorphisms, up to a Koszul sign.
-* `TauCeti.detLineShortExactCancelEquiv_prodMap`: cancelling the common quotient of products of
-  short exact sequences is the product of the cancellations, up to a Koszul sign.
+* {forward}`TauCeti.detLineProdEquiv_detLineShortExactEquiv_tmul`: the isomorphism of a product of
+  short exact sequences is the product of the isomorphisms, up to a Koszul sign.
+* {forward}`TauCeti.detLineShortExactCancelEquiv_prodMap`: cancelling the common quotient of
+  products of short exact sequences is the product of the cancellations, up to a Koszul sign.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, [arXiv:1304.6368](https://arxiv.org/abs/1304.6368) (the canonical
   isomorphisms of determinant lines and their sign conventions).
@@ -63,9 +71,10 @@ variable {K : Type*} [Field K] {U₁ V₁ W₁ U₂ V₂ W₂ : Type*} [AddCommG
   (hfg₂ : Function.Exact f₂ g₂) (hg₂ : Function.Surjective g₂)
 
 include hf₁ hfg₁ hg₁ hf₂ hfg₂ hg₂ in
-/-- `TauCeti.detLineProdEquiv_detLineShortExactEquiv_tmul` on exterior products of bases `uᵢ` of
-`Uᵢ` and of lifts `vᵢ` of bases of `Wᵢ`: both sides are the exterior product of `(fᵢ uᵢ)` followed
-by the lifts `(vᵢ)`, in the order `u₁, u₂, v₁, v₂`, and the left side exchanges `v₁` and `u₂`. -/
+/-- {forward}`TauCeti.detLineProdEquiv_detLineShortExactEquiv_tmul` on exterior products of bases
+$`u_i` of $`U_i` and of lifts $`v_i` of bases of $`W_i`: both sides are the exterior product of
+$`(f_i u_i)` followed by the lifts $`(v_i)`, in the order $`u_1, u_2, v_1, v_2`, and the left side
+exchanges {lean}`v₁` and {lean}`u₂`. -/
 private theorem detLineProdEquiv_detLineShortExactEquiv_ιMulti (u₁ : Fin (finrank K U₁) → U₁)
     (v₁ : Fin (finrank K W₁) → V₁) (u₂ : Fin (finrank K U₂) → U₂) (v₂ : Fin (finrank K W₂) → V₂) :
     detLineProdEquiv K V₁ V₂ (detLineShortExactEquiv hf₁ hfg₁ hg₁
@@ -105,12 +114,13 @@ private theorem detLineProdEquiv_detLineShortExactEquiv_ιMulti (u₁ : Fin (fin
     neg_neg, one_pow, one_smul]
 
 include hf₁ hfg₁ hg₁ hf₂ hfg₂ hg₂ in
-/-- **The short exact isomorphism of a product of sequences.** The product of two short exact
-sequences `0 → Uᵢ → Vᵢ → Wᵢ → 0` is exact, and its isomorphism
-`det (U₁ × U₂) ⊗ det (W₁ × W₂) ≃ det (V₁ × V₂)` (`TauCeti.detLineShortExactEquiv`) is the product
-of the isomorphisms of the two sequences, read through `TauCeti.detLineProdEquiv`, up to the sign
-`(-1) ^ (dim U₂ * dim W₁)`: the isomorphism of a sequence puts the directions of the subspace
-first, and the product exchanges the lifts of `W₁` with the directions of `U₂`. -/
+/-- *The short exact isomorphism of a product of sequences.* The product of two short exact
+sequences $`0 \to U_i \to V_i \to W_i \to 0` is exact, and its isomorphism
+$`\det (U_1 \times U_2) \otimes \det (W_1 \times W_2) \simeq \det (V_1 \times V_2)`
+({name}`TauCeti.detLineShortExactEquiv`) is the product of the isomorphisms of the two sequences,
+read through {name}`TauCeti.detLineProdEquiv`, up to the sign $`(-1)^{\dim U_2 \cdot \dim W_1}`: the
+isomorphism of a sequence puts the directions of the subspace first, and the product exchanges the
+lifts of {lean}`W₁` with the directions of {lean}`U₂`. -/
 theorem detLineProdEquiv_detLineShortExactEquiv_tmul (a₁ : detLine K U₁) (w₁ : detLine K W₁)
     (a₂ : detLine K U₂) (w₂ : detLine K W₂) :
     detLineProdEquiv K V₁ V₂ (detLineShortExactEquiv hf₁ hfg₁ hg₁ (a₁ ⊗ₜ w₁) ⊗ₜ
@@ -135,9 +145,10 @@ theorem detLineProdEquiv_detLineShortExactEquiv_tmul (a₁ : detLine K U₁) (w�
   ring
 
 include hf₁ hfg₁ hg₁ hf₂ hfg₂ hg₂ in
-/-- The functional on `det (U₁ × U₂)` obtained from the product `φ` of `φ₁` and `φ₂` and the
-product `w` of `w₁ ∈ det W₁` and `w₂ ∈ det W₂` through the product sequence, `a ↦ φ (a ∧ w)`, is
-`(-1) ^ (dim U₂ * dim W₁)` times the product of the functionals `aᵢ ↦ φᵢ (aᵢ ∧ wᵢ)`. -/
+/-- The functional on $`\det (U_1 \times U_2)` obtained from the product $`\varphi` of {lean}`φ₁`
+and {lean}`φ₂` and the product $`w` of $`w_1 \in \det W_1` and $`w_2 \in \det W_2` through the
+product sequence, $`a \mapsto \varphi (a \land w)`, is $`(-1)^{\dim U_2 \cdot \dim W_1}` times the
+product of the functionals $`a_i \mapsto \varphi_i (a_i \land w_i)`. -/
 private theorem detLineDualProdEquiv_comp_detLineShortExactEquiv (φ₁ : Dual K (detLine K V₁))
     (φ₂ : Dual K (detLine K V₂)) (w₁ : detLine K W₁) (w₂ : detLine K W₂) :
     detLineDualProdEquiv K V₁ V₂ (φ₁ ⊗ₜ φ₂) ∘ₗ
@@ -175,11 +186,12 @@ variable {U₁' V₁' U₂' V₂' : Type*} [AddCommGroup U₁'] [Module K U₁']
   (hfg₂' : Function.Exact f₂' g₂') (hg₂' : Function.Surjective g₂')
 
 include hf₁ hfg₁ hg₁ hf₂ hfg₂ hg₂ hf₁' hfg₁' hg₁' hf₂' hfg₂' hg₂' in
-/-- **Cancelling the common quotient of a product.** For pairs of short exact sequences
-`0 → Uᵢ → Vᵢ → Wᵢ → 0` and `0 → Uᵢ' → Vᵢ' → Wᵢ → 0` with common quotients `Wᵢ`, cancelling the
-quotient `W₁ × W₂` of the product sequences (`TauCeti.detLineShortExactCancelEquiv`) is the
-product of the cancellations of `W₁` and `W₂`, read through
-`TauCeti.detLineTensorDualProdEquiv`, up to the sign `(-1) ^ ((dim U₂ + dim U₂') * dim W₁)`. -/
+/-- *Cancelling the common quotient of a product.* For pairs of short exact sequences
+$`0 \to U_i \to V_i \to W_i \to 0` and $`0 \to U_i' \to V_i' \to W_i \to 0` with common quotients
+$`W_i`, cancelling the quotient $`W_1 \times W_2` of the product sequences
+({name}`TauCeti.detLineShortExactCancelEquiv`) is the product of the cancellations of {lean}`W₁` and
+{lean}`W₂`, read through {name}`TauCeti.detLineTensorDualProdEquiv`, up to the sign
+$`(-1)^{(\dim U_2 + \dim U_2') \cdot \dim W_1}`. -/
 theorem detLineShortExactCancelEquiv_prodMap
     (x₁ : detLine K V₁ ⊗[K] Dual K (detLine K V₁'))
     (x₂ : detLine K V₂ ⊗[K] Dual K (detLine K V₂')) :

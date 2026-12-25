@@ -10,28 +10,31 @@ public import TauCeti.LinearAlgebra.GeneralLinearGroup.Unipotent
 public import Mathlib.LinearAlgebra.FixedSubmodule
 
 import TauCeti.LinearAlgebra.End.Nilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of unipotent automorphisms
 
-A unipotent automorphism has maximal generalized `1`-eigenspace equal to the whole space and has
+A unipotent automorphism has maximal generalized $`1`-eigenspace equal to the whole space and has
 no eigenvalues other than one.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.IsUnipotent.maxGenEigenspace_one_eq_top`: the maximal generalized
-  `1`-eigenspace of a unipotent automorphism is the whole space.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.eigenvalue_eq_one`: every eigenvalue of a unipotent
-  automorphism is one.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.finite_of_finite_fixedSubmodule`:
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.maxGenEigenspace_one_eq_top`: the maximal
+  generalized $`1`-eigenspace of a unipotent automorphism is the whole space.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.eigenvalue_eq_one`: every eigenvalue of a
+  unipotent automorphism is one.
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.finite_of_finite_fixedSubmodule`:
   over a Noetherian ring, finite generation of the fixed submodule implies finite generation of
   the entire module.
-* `LinearMap.GeneralLinearGroup.IsUnipotent.hasEigenvalue_one`: one is an eigenvalue
+* {forward}`LinearMap.GeneralLinearGroup.IsUnipotent.hasEigenvalue_one`: one is an eigenvalue
   on any nontrivial module.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 -/
 
 public section

@@ -10,13 +10,16 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.LinearAlgebra.Basis.Submodule
 
+set_option doc.verso true
+
 /-!
 # The top exterior line of a subspace
 
-For a subspace `W` of dimension `d`, the submodule `(W.map (ExteriorAlgebra.ι k)) ^ d`
-is its top exterior line inside the exterior algebra of the ambient space. After extension
-to any commutative value algebra, a linear automorphism stabilizes this line exactly when
-it stabilizes the extended subspace. No reducedness assumption on the value algebra is needed.
+For a subspace $`W` of dimension $`d`, the submodule the power $`(\operatorname{map}(\iota_k, W))^d`
+of the image of $`W` under {name}`ExteriorAlgebra.ι` is its top exterior line inside the exterior
+algebra of the ambient space. After extension to any commutative value algebra, a linear
+automorphism stabilizes this line exactly when it stabilizes the extended subspace. No reducedness
+assumption on the value algebra is needed.
 
 This supplies the linear-algebra step in Chevalley's realization of a closed subgroup as a
 line stabilizer. The line is described intrinsically by a submodule power, independently of
@@ -25,7 +28,7 @@ is a separate construction.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Lemma 4.28 and Theorem 4.27.
+* J. S. Milne, _Algebraic Groups_ (2017), Lemma 4.28 and Theorem 4.27.
 -/
 
 public section

@@ -7,69 +7,75 @@ module
 
 public import TauCeti.LinearAlgebra.End.OrdinaryProjection
 public import TauCeti.LinearAlgebra.End.QuotientSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hida's ordinary projector on a profinite module
 
-Let `U` be an endomorphism of an `R`-module `M` and let `(J i)` be a finite quotient system for
-`(M, U)` (`Module.End.FiniteQuotientSystem`), so that `M` is the inverse limit of the finite
-modules `M ⧸ J i`. On each `M ⧸ J i` the induced endomorphism `U i` has the ordinary projector
-`e_{U i} = U i ^ n !` of a finite module (`Module.End.ordinaryProjection`), for all large `n`.
-These projectors are compatible along the system, so they glue to the **ordinary projector**
-`e = lim_n U ^ n !` of `M` (`Module.End.FiniteQuotientSystem.ordinaryProjection`). No single
-power of `U` equals `e` in general: for `U = p` on `ℤ_[p]` the projector is `0` although no
-power of `p` vanishes.
+Let $`U` be an endomorphism of an $`R`-module $`M` and let $`(J_i)` be a finite quotient system for
+$`(M, U)` ({name}`Module.End.FiniteQuotientSystem`), so that $`M` is the inverse limit of the finite
+modules $`M / J i`. On each $`M / J i` the induced endomorphism $`U_i` has the ordinary projector
+$`e_{U_i} = U_i^{n!}` of a finite module ({name}`Module.End.ordinaryProjection`), for all large
+$`n`. These projectors are compatible along the system, so they glue to the *ordinary projector*
+$`e = \lim_n U^{n!}` of $`M` ({forward}`Module.End.FiniteQuotientSystem.ordinaryProjection`). No
+single power of $`U` equals $`e` in general: for $`U = p` on $`\mathbb{Z}_p` the projector is $`0`
+although no power of $`p` vanishes.
 
 ## Main definitions
 
-* `Module.End.FiniteQuotientSystem.ordinaryProjection`: the endomorphism `e` of `M` reducing
-  modulo each `J i` to the ordinary projector of the endomorphism of `M ⧸ J i` induced by `U`.
+* {forward}`Module.End.FiniteQuotientSystem.ordinaryProjection`: the endomorphism $`e` of $`M`
+  reducing modulo each $`J_i` to the ordinary projector of the endomorphism of $`M / J i` induced by
+  $`U`.
 
 ## Main results
 
-* `Module.End.FiniteQuotientSystem.mk_ordinaryProjection`,
-  `Module.End.FiniteQuotientSystem.eq_ordinaryProjection_iff`: `e` is the unique endomorphism
-  with these reductions.
-* `Module.End.FiniteQuotientSystem.ordinaryProjection_apply_sModEq_pow_factorial`,
-  `Module.End.FiniteQuotientSystem.tendsto_pow_factorial_apply`: `U ^ n ! x ≡ e x` modulo `J i`
-  once `n ≥ Nat.card (M ⧸ J i)`, so `U ^ n ! x → e x` in the inverse-limit topology.
-* `Module.End.FiniteQuotientSystem.isIdempotentElem_ordinaryProjection`,
-  `Module.End.FiniteQuotientSystem.commute_ordinaryProjection`,
-  `Module.End.FiniteQuotientSystem.le_comap_ordinaryProjection`: `e` is an idempotent commuting
-  with `U` and preserving every `J i`.
-* `Module.End.FiniteQuotientSystem.range_ordinaryProjection_mem_invtSubmodule`,
-  `Module.End.FiniteQuotientSystem.ker_ordinaryProjection_mem_invtSubmodule`,
-  `Module.End.FiniteQuotientSystem.isClosed_range_ordinaryProjection`,
-  `Module.End.FiniteQuotientSystem.isClosed_ker_ordinaryProjection`: the ordinary part `range e`
-  and the non-ordinary part `ker e` are `U`-stable and closed in the inverse-limit topology.
-* `Module.End.FiniteQuotientSystem.bijOn_range_ordinaryProjection`,
-  `Module.End.FiniteQuotientSystem.apply_mem_submodule_iff_of_mem_range`: `U` is bijective on the
-  ordinary part `range e`, with continuous inverse.
-* `Module.End.FiniteQuotientSystem.mem_ker_ordinaryProjection_iff`,
-  `Module.End.FiniteQuotientSystem.pow_apply_mem_of_mem_ker`: `U` is topologically nilpotent on
-  the non-ordinary part `ker e`, and `ker e` consists exactly of such vectors.
-* `Module.End.FiniteQuotientSystem.eq_ordinaryProjection_of_isIdempotentElem`: uniqueness of the
-  ordinary decomposition. An idempotent preserving every `J i`, with `U` surjective on its range
-  and topologically nilpotent on its kernel, is `e`.
-* `Module.End.FiniteQuotientSystem.ordinaryProjection_comp_eq_comp_ordinaryProjection`:
-  naturality for equivariant linear maps that are continuous for the two systems. In particular
-  `e` does not depend on the system among comparable ones
-  (`Module.End.FiniteQuotientSystem.ordinaryProjection_eq_of_forall_exists_le`), and agrees with
-  the finite ordinary projector when `M` is finite
-  (`Module.End.FiniteQuotientSystem.ordinaryProjection_eq_of_finite`).
-* `Module.End.FiniteQuotientSystem.map_range_ordinaryProjection_of_exact`,
-  `Module.End.FiniteQuotientSystem.map_range_ordinaryProjection_of_surjective` and their kernel
-  versions: taking ordinary and non-ordinary parts is exact on equivariant exact sequences of
+* {forward}`Module.End.FiniteQuotientSystem.mk_ordinaryProjection`,
+  {forward}`Module.End.FiniteQuotientSystem.eq_ordinaryProjection_iff`: $`e` is the unique
+  endomorphism with these reductions.
+* {forward}`Module.End.FiniteQuotientSystem.ordinaryProjection_apply_sModEq_pow_factorial`,
+  {forward}`Module.End.FiniteQuotientSystem.tendsto_pow_factorial_apply`: $`U^{n!}(x) \equiv e(x)`
+  modulo $`J_i` once $`n \ge \operatorname{Nat.card}(M / J_i)`, so $`U^{n!}(x) \to e(x)` in the
+  inverse-limit topology.
+* {forward}`Module.End.FiniteQuotientSystem.isIdempotentElem_ordinaryProjection`,
+  {forward}`Module.End.FiniteQuotientSystem.commute_ordinaryProjection`,
+  {forward}`Module.End.FiniteQuotientSystem.le_comap_ordinaryProjection`: $`e` is an idempotent
+  commuting with $`U` and preserving every $`J_i`.
+* {forward}`Module.End.FiniteQuotientSystem.range_ordinaryProjection_mem_invtSubmodule`,
+  {forward}`Module.End.FiniteQuotientSystem.ker_ordinaryProjection_mem_invtSubmodule`,
+  {forward}`Module.End.FiniteQuotientSystem.isClosed_range_ordinaryProjection`,
+  {forward}`Module.End.FiniteQuotientSystem.isClosed_ker_ordinaryProjection`: the ordinary part
+  $`\operatorname{range} e` and the non-ordinary part $`\ker e` are $`U`-stable and closed in the
+  inverse-limit topology.
+* {forward}`Module.End.FiniteQuotientSystem.bijOn_range_ordinaryProjection`,
+  {forward}`Module.End.FiniteQuotientSystem.apply_mem_submodule_iff_of_mem_range`: $`U` is bijective
+  on the ordinary part $`\operatorname{range} e`, with continuous inverse.
+* {forward}`Module.End.FiniteQuotientSystem.mem_ker_ordinaryProjection_iff`,
+  {forward}`Module.End.FiniteQuotientSystem.pow_apply_mem_of_mem_ker`: $`U` is topologically
+  nilpotent on the non-ordinary part $`\ker e`, and $`\ker e` consists exactly of such vectors.
+* {forward}`Module.End.FiniteQuotientSystem.eq_ordinaryProjection_of_isIdempotentElem`: uniqueness
+  of the ordinary decomposition. An idempotent preserving every $`J_i`, with $`U` surjective on its
+  range and topologically nilpotent on its kernel, is $`e`.
+* {forward}`Module.End.FiniteQuotientSystem.ordinaryProjection_comp_eq_comp_ordinaryProjection`:
+  naturality for equivariant linear maps that are continuous for the two systems. In particular $`e`
+  does not depend on the system among comparable ones
+  ({forward}`Module.End.FiniteQuotientSystem.ordinaryProjection_eq_of_forall_exists_le`), and agrees
+  with the finite ordinary projector when $`M` is finite
+  ({forward}`Module.End.FiniteQuotientSystem.ordinaryProjection_eq_of_finite`).
+* {forward}`Module.End.FiniteQuotientSystem.map_range_ordinaryProjection_of_exact`,
+  {forward}`Module.End.FiniteQuotientSystem.map_range_ordinaryProjection_of_surjective` and their
+  kernel versions: taking ordinary and non-ordinary parts is exact on equivariant exact sequences of
   modules with finite quotient systems and continuous maps.
-* `Module.End.FiniteQuotientSystem.ordinaryProjection_eq_one_iff`,
-  `Module.End.FiniteQuotientSystem.ordinaryProjection_eq_zero_iff`: `e = 1` exactly when `U` is
-  invertible, and `e = 0` exactly when `U` is topologically nilpotent.
+* {forward}`Module.End.FiniteQuotientSystem.ordinaryProjection_eq_one_iff`,
+  {forward}`Module.End.FiniteQuotientSystem.ordinaryProjection_eq_zero_iff`: $`e = 1` exactly when
+  $`U` is invertible, and $`e = 0` exactly when $`U` is topologically nilpotent.
 
 ## References
 
-* H. Hida, *Iwasawa modules attached to congruences of cusp forms*, Ann. Sci. ÉNS (4) 19 (1986),
+* H. Hida, _Iwasawa modules attached to congruences of cusp forms_, Ann. Sci. ÉNS (4) 19 (1986),
   §1, (1.17a)–(1.17b).
-* C. Khare and J. Thorne, *Potential automorphy and the Leopoldt conjecture*, Amer. J. Math. 139
+* C. Khare and J. Thorne, _Potential automorphy and the Leopoldt conjecture_, Amer. J. Math. 139
   (2017), §2.4, Lemmas 2.10 and 2.11 and their proofs.
 -/
 
@@ -90,32 +96,32 @@ theorem factor_ordinaryProjection_mapQ {i j : ι} (hij : h.submodule i ≤ h.sub
       (h.mapQ j).ordinaryProjection (Submodule.factor hij z) :=
   (ordinaryProjection_apply_comm (LinearMap.ext fun z ↦ (h.factor_mapQ hij z).symm) z).symm
 
-/-- Hida's ordinary projector `e = lim_n U ^ n !` of an endomorphism `U` of a module with a finite
-quotient system `(J i)`: the endomorphism whose reduction modulo each `J i` is the ordinary
-projector of the endomorphism of the finite module `M ⧸ J i` induced by `U`. -/
+/-- Hida's ordinary projector $`e = \lim_n U^{n!}` of an endomorphism {lean}`U` of a module with a
+finite quotient system $`(J_i)`: the endomorphism whose reduction modulo each $`J_i` is the ordinary
+projector of the endomorphism of the finite module $`M / J i` induced by {lean}`U`. -/
 noncomputable def ordinaryProjection : Module.End R M :=
   h.limitEquiv.symm.toLinearMap ∘ₗ
     (LinearMap.pi fun i ↦ (h.mapQ i).ordinaryProjection ∘ₗ (h.submodule i).mkQ).codRestrict
       h.limit fun x ↦ h.mem_limit.2 fun i j hij ↦ by
         simp [h.factor_ordinaryProjection_mapQ hij]
 
-/-- The reduction of the ordinary projector modulo `J i` is the ordinary projector of the
-endomorphism of `M ⧸ J i` induced by `U`. -/
+/-- The reduction of the ordinary projector modulo $`J_i` is the ordinary projector of the
+endomorphism of $`M / J i` induced by {lean}`U`. -/
 @[simp]
 theorem mk_ordinaryProjection (i : ι) (x : M) :
     (Submodule.Quotient.mk (h.ordinaryProjection x) : M ⧸ h.submodule i) =
       (h.mapQ i).ordinaryProjection (Submodule.Quotient.mk x) := by
   simp [ordinaryProjection]
 
-/-- The ordinary projector intertwines the quotient map `M → M ⧸ J i` with the ordinary projector
-of the induced endomorphism of `M ⧸ J i`. -/
+/-- The ordinary projector intertwines the quotient map $`M \to M / J i` with the ordinary projector
+of the induced endomorphism of $`M / J i`. -/
 theorem mkQ_comp_ordinaryProjection (i : ι) :
     (h.submodule i).mkQ ∘ₗ h.ordinaryProjection =
       (h.mapQ i).ordinaryProjection ∘ₗ (h.submodule i).mkQ :=
   LinearMap.ext (h.mk_ordinaryProjection i)
 
-/-- The ordinary projector is the only endomorphism of `M` reducing modulo every `J i` to the
-ordinary projector of the induced endomorphism of `M ⧸ J i`. -/
+/-- The ordinary projector is the only endomorphism of {lean}`M` reducing modulo every $`J_i` to the
+ordinary projector of the induced endomorphism of $`M / J i`. -/
 theorem eq_ordinaryProjection_iff {e : Module.End R M} :
     e = h.ordinaryProjection ↔ ∀ i x, (Submodule.Quotient.mk (e x) : M ⧸ h.submodule i) =
       (h.mapQ i).ordinaryProjection (Submodule.Quotient.mk x) := by
@@ -123,14 +129,14 @@ theorem eq_ordinaryProjection_iff {e : Module.End R M} :
     h.eq_iff_forall_sModEq.2 fun i ↦ ?_⟩
   rw [SModEq.def, he, mk_ordinaryProjection]
 
-/-- The factorial powers of `U` agree with the ordinary projector modulo `J i` from the
-cardinality of `M ⧸ J i` on, uniformly in `x`. -/
+/-- The factorial powers of {lean}`U` agree with the ordinary projector modulo $`J_i` from the
+cardinality of $`M / J i` on, uniformly in {lean}`x`. -/
 theorem ordinaryProjection_apply_sModEq_pow_factorial {i : ι} {n : ℕ}
     (hn : Nat.card (M ⧸ h.submodule i) ≤ n) (x : M) :
     h.ordinaryProjection x ≡ (U ^ n !) x [SMOD h.submodule i] := by
   rw [SModEq.def, mk_ordinaryProjection, ordinaryProjection_eq_pow_factorial hn, mapQ_pow_mk]
 
-/-- The factorial powers `U ^ n ! x` converge to the ordinary projection `e x` in the
+/-- The factorial powers $`U^{n!}(x)` converge to the ordinary projection $`e(x)` in the
 inverse-limit topology. -/
 theorem tendsto_pow_factorial_apply (x : M) :
     Tendsto (fun n ↦ (U ^ n !) x) atTop (@nhds M h.topology (h.ordinaryProjection x)) := by
@@ -142,7 +148,7 @@ theorem tendsto_pow_factorial_apply (x : M) :
   filter_upwards [eventually_ge_atTop (Nat.card (M ⧸ h.submodule i))] with n hn
   exact (h.ordinaryProjection_apply_sModEq_pow_factorial hn x).symm
 
-/-- The ordinary projector fixes its own values: `e (e x) = e x`. -/
+/-- The ordinary projector fixes its own values: $`e(e(x)) = e(x)`. -/
 @[simp]
 theorem ordinaryProjection_ordinaryProjection_apply (x : M) :
     h.ordinaryProjection (h.ordinaryProjection x) = h.ordinaryProjection x :=
@@ -154,19 +160,19 @@ theorem ordinaryProjection_ordinaryProjection_apply (x : M) :
 theorem isIdempotentElem_ordinaryProjection : IsIdempotentElem h.ordinaryProjection :=
   LinearMap.ext h.ordinaryProjection_ordinaryProjection_apply
 
-/-- The ordinary projector commutes with `U`. -/
+/-- The ordinary projector commutes with {lean}`U`. -/
 theorem commute_ordinaryProjection : Commute U h.ordinaryProjection :=
   LinearMap.ext fun x ↦ h.eq_iff_forall_sModEq.2 fun i ↦ by
     rw [SModEq.def, mul_apply_eq_comp, mul_apply_eq_comp, ← mapQ_mk, mk_ordinaryProjection,
       mk_ordinaryProjection, ← mapQ_mk]
     exact LinearMap.congr_fun (h.mapQ i).commute_ordinaryProjection.eq _
 
-/-- The ordinary part is `U`-stable. -/
+/-- The ordinary part is {lean}`U`-stable. -/
 theorem range_ordinaryProjection_mem_invtSubmodule :
     range h.ordinaryProjection ∈ U.invtSubmodule :=
   (h.isIdempotentElem_ordinaryProjection.commute_iff.1 h.commute_ordinaryProjection.symm).1
 
-/-- The non-ordinary part is `U`-stable. -/
+/-- The non-ordinary part is {lean}`U`-stable. -/
 theorem ker_ordinaryProjection_mem_invtSubmodule :
     ker h.ordinaryProjection ∈ U.invtSubmodule :=
   (h.isIdempotentElem_ordinaryProjection.commute_iff.1 h.commute_ordinaryProjection.symm).2
@@ -208,8 +214,8 @@ theorem mem_range_ordinaryProjection_iff {x : M} :
     Module.End.isIdempotentElem_ordinaryProjection.mem_range_iff, h.eq_iff_forall_sModEq,
     SModEq.def, mk_ordinaryProjection]
 
-/-- A vector lies in the non-ordinary part exactly when `U` is topologically nilpotent on it: for
-every `i`, some power of `U` maps it into `J i`. -/
+/-- A vector lies in the non-ordinary part exactly when {lean}`U` is topologically nilpotent on it:
+for every $`i`, some power of {lean}`U` maps it into $`J_i`. -/
 theorem mem_ker_ordinaryProjection_iff {x : M} :
     x ∈ ker h.ordinaryProjection ↔ ∀ i, ∃ k, (U ^ k) x ∈ h.submodule i := by
   rw [LinearMap.mem_ker, h.eq_iff_forall_sModEq]
@@ -218,7 +224,8 @@ theorem mem_ker_ordinaryProjection_iff {x : M} :
     Module.End.mem_ker_ordinaryProjection_iff]
   simp [Submodule.Quotient.mk_eq_zero]
 
-/-- On the non-ordinary part, `U ^ n` maps into `J i` as soon as `n ≥ Nat.card (M ⧸ J i)`. -/
+/-- On the non-ordinary part, $`U^n` maps into $`J_i` as soon as
+$`n \ge \operatorname{Nat.card}(M / J_i)`. -/
 theorem pow_apply_mem_of_mem_ker {x : M} (hx : x ∈ ker h.ordinaryProjection) {i : ι} {n : ℕ}
     (hn : Nat.card (M ⧸ h.submodule i) ≤ n) : (U ^ n) x ∈ h.submodule i := by
   have hx' : (Submodule.Quotient.mk x : M ⧸ h.submodule i) ∈
@@ -229,7 +236,7 @@ theorem pow_apply_mem_of_mem_ker {x : M} (hx : x ∈ ker h.ordinaryProjection) {
   rw [← Submodule.Quotient.mk_eq_zero, ← mapQ_pow_mk]
   exact pow_map_zero_of_le hn hx'
 
-/-- `U` restricts to a bijection of the ordinary part. -/
+/-- {lean}`U` restricts to a bijection of the ordinary part. -/
 theorem bijOn_range_ordinaryProjection :
     Set.BijOn U (range h.ordinaryProjection) (range h.ordinaryProjection) := by
   refine ⟨?_, fun x hx y hy hxy ↦ h.eq_iff_forall_sModEq.2 fun i ↦ ?_, fun x hx ↦ ?_⟩
@@ -255,8 +262,8 @@ theorem bijOn_range_ordinaryProjection :
     rw [SModEq.def, ← mapQ_mk, mk_limitEquiv_symm_apply]
     exact hUy i
 
-/-- The inverse of `U` on the ordinary part is continuous: an ordinary vector lies in `J i` as
-soon as its image under `U` does. -/
+/-- The inverse of {lean}`U` on the ordinary part is continuous: an ordinary vector lies in $`J_i`
+as soon as its image under {lean}`U` does. -/
 theorem apply_mem_submodule_iff_of_mem_range {x : M} (hx : x ∈ range h.ordinaryProjection)
     (i : ι) : U x ∈ h.submodule i ↔ x ∈ h.submodule i := by
   refine ⟨fun hUx ↦ ?_, fun hx' ↦ h.le_comap i hx'⟩
@@ -265,9 +272,9 @@ theorem apply_mem_submodule_iff_of_mem_range {x : M} (hx : x ∈ range h.ordinar
     (h.mem_range_ordinaryProjection_iff.1 hx i) (zero_mem _) ?_
   rw [mapQ_mk, hUx, map_zero]
 
-/-- Uniqueness of the ordinary decomposition: an idempotent `e` preserving every `J i`, such that
-`U` maps its range onto a set containing it and is topologically nilpotent on its kernel, is the
-ordinary projector. -/
+/-- Uniqueness of the ordinary decomposition: an idempotent {lean}`e` preserving every $`J_i`, such
+that {lean}`U` maps its range onto a set containing it and is topologically nilpotent on its kernel,
+is the ordinary projector. -/
 theorem eq_ordinaryProjection_of_isIdempotentElem {e : Module.End R M} (he : IsIdempotentElem e)
     (hJ : ∀ i, h.submodule i ≤ (h.submodule i).comap e) (hA : range e ≤ (range e).map U)
     (hB : ∀ x ∈ ker e, ∀ i, ∃ k, (U ^ k) x ∈ h.submodule i) :
@@ -304,7 +311,7 @@ section Naturality
 
 variable {V : Module.End R N} {κ : Type*} (h' : V.FiniteQuotientSystem κ)
 
-/-- Naturality of the ordinary projector: a linear map intertwining `U` and `V` that is
+/-- Naturality of the ordinary projector: a linear map intertwining {lean}`U` and {lean}`V` that is
 continuous for the two systems, in that every member of the target system contains the image of
 some member of the source system, intertwines their ordinary projectors. -/
 theorem ordinaryProjection_comp_eq_comp_ordinaryProjection {f : M →ₗ[R] N}
@@ -353,34 +360,35 @@ variable {P : Type*} [AddCommGroup P] [Module R P] {V : Module.End R N} {κ : Ty
   (h' : V.FiniteQuotientSystem κ) {W : Module.End R P} {ν : Type*}
   (h'' : W.FiniteQuotientSystem ν)
 
-/-- Exactness of profinite ordinary parts: for an exact sequence `N → M → P` whose first map `f`
-intertwines `V` and `U` and is continuous for the two systems, the ordinary vectors of `M` killed
-by `g` are the images of ordinary vectors of `N`. -/
+/-- Exactness of profinite ordinary parts: for an exact sequence $`N \to M \to P` whose first map
+{lean}`f` intertwines {lean}`V` and {lean}`U` and is continuous for the two systems, the ordinary
+vectors of {lean}`M` killed by {lean}`g` are the images of ordinary vectors of {lean}`N`. -/
 theorem map_range_ordinaryProjection_of_exact {f : N →ₗ[R] M} {g : M →ₗ[R] P} (hfg : Exact f g)
     (hfU : U ∘ₗ f = f ∘ₗ V) (hf : ∀ i, ∃ k, h'.submodule k ≤ (h.submodule i).comap f) :
     (range h'.ordinaryProjection).map f = ker g ⊓ range h.ordinaryProjection :=
   h.isIdempotentElem_ordinaryProjection.map_range_of_exact hfg
     (h'.ordinaryProjection_comp_eq_comp_ordinaryProjection h hfU hf)
 
-/-- Exactness of profinite non-ordinary parts: for an exact sequence `N → M → P` whose first map
-`f` intertwines `V` and `U` and is continuous for the two systems, the non-ordinary vectors of `M`
-killed by `g` are the images of non-ordinary vectors of `N`. -/
+/-- Exactness of profinite non-ordinary parts: for an exact sequence $`N \to M \to P` whose first
+map {lean}`f` intertwines {lean}`V` and {lean}`U` and is continuous for the two systems, the
+non-ordinary vectors of {lean}`M` killed by {lean}`g` are the images of non-ordinary vectors of
+{lean}`N`. -/
 theorem map_ker_ordinaryProjection_of_exact {f : N →ₗ[R] M} {g : M →ₗ[R] P} (hfg : Exact f g)
     (hfU : U ∘ₗ f = f ∘ₗ V) (hf : ∀ i, ∃ k, h'.submodule k ≤ (h.submodule i).comap f) :
     (ker h'.ordinaryProjection).map f = ker g ⊓ ker h.ordinaryProjection :=
   h'.isIdempotentElem_ordinaryProjection.map_ker_of_exact hfg
     (h'.ordinaryProjection_comp_eq_comp_ordinaryProjection h hfU hf)
 
-/-- A surjection intertwining `U` and `W`, continuous for the two systems, maps the ordinary part
-of `M` onto the ordinary part of `P`. -/
+/-- A surjection intertwining {lean}`U` and {lean}`W`, continuous for the two systems, maps the
+ordinary part of {lean}`M` onto the ordinary part of {lean}`P`. -/
 theorem map_range_ordinaryProjection_of_surjective {g : M →ₗ[R] P} (hg : Surjective g)
     (hgU : W ∘ₗ g = g ∘ₗ U) (hgc : ∀ k, ∃ i, h.submodule i ≤ (h''.submodule k).comap g) :
     (range h.ordinaryProjection).map g = range h''.ordinaryProjection := by
   rw [← range_comp, ← h.ordinaryProjection_comp_eq_comp_ordinaryProjection h'' hgU hgc,
     range_comp_of_range_eq_top _ (range_eq_top.2 hg)]
 
-/-- A surjection intertwining `U` and `W`, continuous for the two systems, maps the non-ordinary
-part of `M` onto the non-ordinary part of `P`. -/
+/-- A surjection intertwining {lean}`U` and {lean}`W`, continuous for the two systems, maps the
+non-ordinary part of {lean}`M` onto the non-ordinary part of {lean}`P`. -/
 theorem map_ker_ordinaryProjection_of_surjective {g : M →ₗ[R] P} (hg : Surjective g)
     (hgU : W ∘ₗ g = g ∘ₗ U) (hgc : ∀ k, ∃ i, h.submodule i ≤ (h''.submodule k).comap g) :
     (ker h.ordinaryProjection).map g = ker h''.ordinaryProjection :=
@@ -397,14 +405,14 @@ theorem ordinaryProjection_eq_of_forall_exists_le {κ : Type*} (h' : U.FiniteQuo
   simpa using h.ordinaryProjection_comp_eq_comp_ordinaryProjection h' (f := LinearMap.id) rfl hle
 
 /-- On a module that is finite as a set, the ordinary projector of any finite quotient system is
-the ordinary projector of `U` as an endomorphism of a finite module. -/
+the ordinary projector of {lean}`U` as an endomorphism of a finite module. -/
 theorem ordinaryProjection_eq_of_finite [Finite M] :
     h.ordinaryProjection = U.ordinaryProjection :=
   (h.eq_ordinaryProjection_iff.2 fun i x ↦
     (Module.End.ordinaryProjection_apply_comm (f := (h.submodule i).mkQ)
       (LinearMap.ext (h.mapQ_mk i)) x).symm).symm
 
-/-- The ordinary projector is the identity exactly when `U` is invertible. -/
+/-- The ordinary projector is the identity exactly when {lean}`U` is invertible. -/
 theorem ordinaryProjection_eq_one_iff : h.ordinaryProjection = 1 ↔ IsUnit U := by
   refine ⟨fun he ↦ (Module.End.isUnit_iff U).2 ?_, fun hU ↦ ?_⟩
   · have hbij := h.bijOn_range_ordinaryProjection
@@ -420,8 +428,8 @@ theorem ordinaryProjection_eq_one_iff : h.ordinaryProjection = 1 ↔ IsUnit U :=
     rw [(Module.End.ordinaryProjection_eq_one_iff (U := h.mapQ i)).2 hi, one_apply_eq_self,
       one_apply_eq_self]
 
-/-- The ordinary projector vanishes exactly when `U` is topologically nilpotent: for every `x`
-and every `i`, some power of `U` maps `x` into `J i`. -/
+/-- The ordinary projector vanishes exactly when {lean}`U` is topologically nilpotent: for every
+$`x` and every $`i`, some power of {lean}`U` maps $`x` into $`J_i`. -/
 theorem ordinaryProjection_eq_zero_iff :
     h.ordinaryProjection = 0 ↔ ∀ x i, ∃ k, (U ^ k) x ∈ h.submodule i := by
   rw [← LinearMap.ker_eq_top]

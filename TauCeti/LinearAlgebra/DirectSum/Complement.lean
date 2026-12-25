@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Degree-preserving retractions onto homogeneous subspaces
 

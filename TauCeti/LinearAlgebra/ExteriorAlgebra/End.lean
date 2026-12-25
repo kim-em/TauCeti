@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 -- Private: `CliffordAlgebra.contractLeft_prod_map_ι_eq_zero` is used only inside a proof.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior creation and contraction generate all endomorphisms
@@ -17,8 +20,8 @@ the full endomorphism algebra of its exterior algebra.
 
 ## Main result
 
-* `TauCeti.ExteriorAlgebra.creation_contraction_adjoin_eq_top`: creation and contraction generate
-  every endomorphism.
+* {forward}`TauCeti.ExteriorAlgebra.creation_contraction_adjoin_eq_top`: creation and contraction
+  generate every endomorphism.
 -/
 
 public section

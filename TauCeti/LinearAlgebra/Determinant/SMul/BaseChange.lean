@@ -10,42 +10,51 @@ public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.RingTheory.TensorProduct.Free
 public import TauCeti.LinearAlgebra.Determinant.SMul
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a commuting scalar action after base change
 
-Let `F` be a commutative ring, `E` and `k` commutative `F`-algebras and `V` an `E`-module with a
-commuting action of `k`, both compatible with `F`. For a commutative `F`-algebra `R`, the
-`E ⊗_F R`-module `(E ⊗_F R) ⊗_E V` carries a commuting action of `k ⊗_F R`, in which `a ⊗ r` acts
-by `(a | V) ⊗ 1` followed by multiplication by `1 ⊗ r`. Its determinant is a monoid homomorphism
-`k ⊗_F R → E ⊗_F R` extending `TauCeti.smulDet`, `a ↦ det_E(a | V)`, to `R`-points. For the
-reflex norm of a CM type this is Milne's `N_{k,Φ} : (k ⊗_ℚ R)ˣ → (E ⊗_ℚ R)ˣ`
-(Milne, *Complex Multiplication*, p.16).
+Let $`F` be a commutative ring, $`E` and $`k` commutative $`F`-algebras and $`V` an $`E`-module with
+a commuting action of $`k`, both compatible with $`F`. For a commutative $`F`-algebra $`R`, the
+$`E \otimes_F R`-module $`(E \otimes_F R) \otimes_E V` carries a commuting action of
+$`k \otimes_F R`, in which $`a \otimes r` acts by $`(a | V) \otimes 1` followed by multiplication by
+$`1 \otimes r`. Its determinant is a monoid homomorphism $`k \otimes_F R \to E \otimes_F R`
+extending {name}`TauCeti.smulDet`, $`a \mapsto \det_E(a | V)`, to $`R`-points. For the reflex norm
+of a CM type this is Milne's
+$`N_{k,\Phi} : (k \otimes_{\mathbb{Q}} R)^\times \to (E \otimes_{\mathbb{Q}} R)^\times` (Milne,
+_Complex Multiplication_, p.16).
 
 ## Main definitions
 
-* `TauCeti.baseChangeSMulAlgHom F E k V R`: the action of `k ⊗_F R` on `(E ⊗_F R) ⊗_E V` by
-  `E ⊗_F R`-linear maps.
-* `TauCeti.smulDetBaseChange F E k V R`: its determinant, `k ⊗_F R →* E ⊗_F R`.
-* `TauCeti.smulMatrixEntry F E k V b i j`: the `(i, j)` entry of the matrix of `a | V` in a basis
-  `b` of `V`, as an `F`-linear map `k → E`.
+* {forward}`TauCeti.baseChangeSMulAlgHom` applied to $`F`, $`E`, $`k`, $`V`, $`R`: the action of
+  $`k \otimes_F R` on $`(E \otimes_F R) \otimes_E V` by $`E \otimes_F R`-linear maps.
+* {forward}`TauCeti.smulDetBaseChange` applied to $`F`, $`E`, $`k`, $`V`, $`R`: its determinant, a
+  monoid homomorphism $`k \otimes_F R \to E \otimes_F R`.
+* {forward}`TauCeti.smulMatrixEntry` applied to $`F`, $`E`, $`k`, $`V`, $`b`, $`i`, $`j`: the
+  $`(i, j)` entry of the matrix of $`a | V` in a basis $`b` of $`V`, as an $`F`-linear map
+  $`k \to E`.
 
 ## Main results
 
-* `TauCeti.comm_smulDetBaseChange_comm_eq_det`: read on `R ⊗_F k → R ⊗_F E` by swapping the
-  tensor factors, it is the determinant of the matrix of base changes of the `smulMatrixEntry`.
-* `TauCeti.smulDetBaseChange_congr`: it depends only on the isomorphism class of `V`.
-* `TauCeti.smulDetBaseChange_tmul_one`: on `a ⊗ 1` it is `det_E(a | V) ⊗ 1`, for `V` free of
-  finite rank over `E`.
-* `TauCeti.smulDetBaseChange_map`: it is natural in `R`, for `V` free of finite rank over `E`: an
-  `F`-algebra homomorphism `R → S` intertwines the determinants over `R` and over `S`.
-* `TauCeti.map_smulDetBaseChange_of_map_smulMatrixEntry`: an `F`-algebra homomorphism `E → E'`
-  carrying the matrices of the action on `V` to those on `V'` carries the determinant on `V` to
-  that on `V'`.
-* `TauCeti.smulDetBaseChange_prod`: on a product `V × W` of free modules of finite rank it is the
-  product of the determinants on `V` and on `W`.
-* `TauCeti.smulDetBaseChange_eq_map_symm_of_map_smul`: twisting the action of `E` by an
-  automorphism `σ` changes the determinant by `σ⁻¹ ⊗ id`.
+* {forward}`TauCeti.comm_smulDetBaseChange_comm_eq_det`: read on $`R \otimes_F k \to R \otimes_F E`
+  by swapping the tensor factors, it is the determinant of the matrix of base changes of the
+  {forward (full := TauCeti.smulMatrixEntry)}`smulMatrixEntry`.
+* {forward}`TauCeti.smulDetBaseChange_congr`: it depends only on the isomorphism class of $`V`.
+* {forward}`TauCeti.smulDetBaseChange_tmul_one`: on $`a \otimes 1` it is $`\det_E(a | V) \otimes 1`,
+  for $`V` free of finite rank over $`E`.
+* {forward}`TauCeti.smulDetBaseChange_map`: it is natural in $`R`, for $`V` free of finite rank over
+  $`E`: an $`F`-algebra homomorphism $`R \to S` intertwines the determinants over $`R` and over
+  $`S`.
+* {forward}`TauCeti.map_smulDetBaseChange_of_map_smulMatrixEntry`: an $`F`-algebra homomorphism
+  $`E \to E'` carrying the matrices of the action on $`V` to those on $`V'` carries the determinant
+  on $`V` to that on $`V'`.
+* {forward}`TauCeti.smulDetBaseChange_prod`: on a product $`V \times W` of free modules of finite
+  rank it is the product of the determinants on $`V` and on $`W`.
+* {forward}`TauCeti.smulDetBaseChange_eq_map_symm_of_map_smul`: twisting the action of $`E` by an
+  automorphism $`\sigma` changes the determinant by $`\sigma^{-1} \otimes id`.
 -/
 
 public section
@@ -60,8 +69,9 @@ variable (F : Type*) [CommRing F] (E : Type*) [CommRing E] [Algebra F E]
   [Module F V] [IsScalarTower F E V] [IsScalarTower F k V]
   (R : Type*) [CommRing R] [Algebra F R]
 
-/-- The action of `k ⊗_F R` on `(E ⊗_F R) ⊗_E V` by `E ⊗_F R`-linear maps: `a ⊗ r` acts by the
-base change of `a | V` followed by multiplication by `1 ⊗ r`. -/
+/-- The action of $`k \otimes_F R` on $`(E \otimes_F R) \otimes_E V` by $`E \otimes_F R`-linear
+maps: $`a \otimes r` acts by the base change of $`a | V` followed by multiplication by
+$`1 \otimes r`. -/
 noncomputable def baseChangeSMulAlgHom :
     k ⊗[F] R →ₐ[F] Module.End (E ⊗[F] R) ((E ⊗[F] R) ⊗[E] V) :=
   haveI : SMulCommClass k E V := .symm E k V
@@ -80,14 +90,15 @@ theorem baseChangeSMulAlgHom_tmul (a : k) (r : R) :
   -- lemma for it), so `lift_tmul` gives the statement on the nose.
   exact Algebra.TensorProduct.lift_tmul _ _ _ a r
 
-/-- `a ⊗ r` sends `e ⊗ v` to `e (1 ⊗ r) ⊗ a v`. -/
+/-- $`a \otimes r` sends $`e \otimes v` to $`e (1 \otimes r) \otimes a v`. -/
 @[simp]
 theorem baseChangeSMulAlgHom_tmul_tmul (a : k) (r : R) (e : E ⊗[F] R) (v : V) :
     baseChangeSMulAlgHom F E k V R (a ⊗ₜ r) (e ⊗ₜ v) = (e * (1 ⊗ₜ r)) ⊗ₜ (a • v) := by
   simp [baseChangeSMulAlgHom_tmul, TensorProduct.smul_tmul', mul_comm]
 
-/-- In the basis `1 ⊗ b_i` of `(E ⊗_F R) ⊗_E V`, `a ⊗ r` acts by the matrix of `a | V` in the
-basis `b`, mapped to `E ⊗_F R`, times the scalar `1 ⊗ r`. -/
+/-- In the basis $`1 \otimes b_i` of $`(E \otimes_F R) \otimes_E V`, $`a \otimes r` acts by the
+matrix of $`a | V` in the basis {lean}`b`, mapped to $`E \otimes_F R`, times the scalar
+$`1 \otimes r`. -/
 theorem toMatrix_baseChangeSMulAlgHom_tmul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι E V) (a : k) (r : R) :
     haveI : SMulCommClass k E V := .symm E k V
@@ -98,8 +109,9 @@ theorem toMatrix_baseChangeSMulAlgHom_tmul {ι : Type*} [Fintype ι] [DecidableE
   rw [baseChangeSMulAlgHom_tmul, LinearMap.toMatrix_mul, LinearMap.toMatrix_baseChange,
     LinearMap.toMatrix_algebraMap]
 
-/-- **The determinant of the scalar action after base change.** For a commutative `F`-algebra
-`R`, the map `a ↦ det_{E ⊗_F R}(a | (E ⊗_F R) ⊗_E V)` from `k ⊗_F R` to `E ⊗_F R`. -/
+/-- *The determinant of the scalar action after base change.* For a commutative {lean}`F`-algebra
+{lean}`R`, the map $`a \mapsto \det_{E \otimes_F R}(a | (E \otimes_F R) \otimes_E V)` from
+$`k \otimes_F R` to $`E \otimes_F R`. -/
 noncomputable def smulDetBaseChange : k ⊗[F] R →* E ⊗[F] R :=
   LinearMap.det.comp (baseChangeSMulAlgHom F E k V R).toMonoidHom
 
@@ -107,8 +119,8 @@ theorem smulDetBaseChange_apply (a : k ⊗[F] R) :
     smulDetBaseChange F E k V R a = LinearMap.det (baseChangeSMulAlgHom F E k V R a) :=
   (rfl)
 
-/-- The `(i, j)` entry of the matrix of `a | V` in a basis `b` of `V` over `E`, as an `F`-linear
-map `k → E`. -/
+/-- The $`(i, j)` entry of the matrix of $`a | V` in a basis {lean}`b` of {lean}`V` over {lean}`E`,
+as an {lean}`F`-linear map $`k \to E`. -/
 noncomputable def smulMatrixEntry {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι E V) (i j : ι) : k →ₗ[F] E :=
   haveI : SMulCommClass k E V := .symm E k V
@@ -117,7 +129,8 @@ noncomputable def smulMatrixEntry {ι : Type*} [Fintype ι] [DecidableEq ι]
       (Algebra.lsmul F E V)).toLinearMap
 
 variable {F E k V} in
-/-- `smulMatrixEntry b i j a` is the `(i, j)` entry of the matrix of `a | V` in the basis `b`. -/
+/-- {name}`smulMatrixEntry` applied to {lean}`b`, {lean}`i`, {lean}`j`, {lean}`a` is the $`(i, j)`
+entry of the matrix of $`a | V` in the basis {lean}`b`. -/
 @[simp]
 theorem smulMatrixEntry_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι E V) (i j : ι) (a : k) :
@@ -125,9 +138,11 @@ theorem smulMatrixEntry_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     smulMatrixEntry F E k V b i j a = LinearMap.toMatrix b b (Algebra.lsmul F E V a) i j :=
   (rfl)
 
-/-- **The swapped determinant in a basis.** For a basis `b` of `V` over `E` and `x ∈ R ⊗_F k`,
-the determinant `smulDetBaseChange` at the swapped argument, swapped back to `R ⊗_F E`, is the
-determinant of the matrix with entries `(smulMatrixEntry b i j).baseChange R x`. -/
+/-- *The swapped determinant in a basis.* For a basis {lean}`b` of {lean}`V` over {lean}`E` and
+$`x \in R \otimes_F k`, the determinant {name}`smulDetBaseChange` at the swapped argument, swapped
+back to $`R \otimes_F E`, is the determinant of the matrix with entries
+{lean}`fun i j ↦ (smulMatrixEntry F E k V b i j).baseChange R x`.
+-/
 theorem comm_smulDetBaseChange_comm_eq_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι E V) (x : R ⊗[F] k) :
     Algebra.TensorProduct.comm F E R
@@ -146,8 +161,8 @@ theorem comm_smulDetBaseChange_comm_eq_det {ι : Type*} [Fintype ι] [DecidableE
 
 variable {F E k V R}
 
-/-- **Independence of the module.** A `k`-linear isomorphism `V ≃ W` intertwining the actions of
-`E` gives the same determinant after base change. -/
+/-- *Independence of the module.* A {lean}`k`-linear isomorphism $`V \simeq W` intertwining the
+actions of {lean}`E` gives the same determinant after base change. -/
 theorem smulDetBaseChange_congr {W : Type*} [AddCommGroup W] [Module E W] [Module k W]
     [SMulCommClass E k W] [Module F W] [IsScalarTower F E W] [IsScalarTower F k W]
     (e : V ≃ₗ[k] W) (he : ∀ (c : E) (v : V), e (c • v) = c • e v) :
@@ -164,8 +179,8 @@ theorem smulDetBaseChange_congr {W : Type*} [AddCommGroup W] [Module E W] [Modul
     ext v
     simp [eR, eE]
 
-/-- **Compatibility with the determinant on `V`.** For `V` free of finite rank over `E`, the
-determinant of `a ⊗ 1` after base change is `det_E(a | V) ⊗ 1`. -/
+/-- *Compatibility with the determinant on {lean}`V`.* For {lean}`V` free of finite rank over
+{lean}`E`, the determinant of $`a \otimes 1` after base change is $`\det_E(a | V) \otimes 1`. -/
 @[simp]
 theorem smulDetBaseChange_tmul_one [Module.Free E V] [Module.Finite E V] (a : k) :
     smulDetBaseChange F E k V R (a ⊗ₜ 1) = smulDet E k V a ⊗ₜ 1 := by
@@ -175,9 +190,10 @@ theorem smulDetBaseChange_tmul_one [Module.Free E V] [Module.Finite E V] (a : k)
   simp [smulDetBaseChange_apply, baseChangeSMulAlgHom_tmul, ← Algebra.TensorProduct.one_def,
     LinearMap.det_baseChange, ha, smulDet_apply]
 
-/-- **Naturality in `R`.** For `V` free of finite rank over `E` and an `F`-algebra homomorphism
-`φ : R → S`, `(id ⊗ φ)(N_R(a)) = N_S((id ⊗ φ)(a))`, where `N_R` is the determinant of the scalar
-action after base change to `R`. -/
+/-- *Naturality in {lean}`R`.* For {lean}`V` free of finite rank over {lean}`E` and an
+{lean}`F`-algebra homomorphism $`\varphi : R \to S`,
+$`(id \otimes \varphi)(N_R(a)) = N_S((id \otimes \varphi)(a))`, where $`N_R` is the determinant of
+the scalar action after base change to {lean}`R`. -/
 theorem smulDetBaseChange_map [Module.Free E V] [Module.Finite E V]
     {S : Type*} [CommRing S] [Algebra F S] (φ : R →ₐ[F] S) (a : k ⊗[F] R) :
     Algebra.TensorProduct.map (AlgHom.id F E) φ (smulDetBaseChange F E k V R a) =
@@ -202,11 +218,12 @@ theorem smulDetBaseChange_map [Module.Free E V] [Module.Finite E V]
   rw [smulDetBaseChange_apply, smulDetBaseChange_apply, ← LinearMap.det_toMatrix bR,
     ← LinearMap.det_toMatrix bS, AlgHom.map_det, hM]
 
-/-- **Change of the ring `E` through matrices.** Let `ψ : E → E'` be an `F`-algebra homomorphism,
-`b` a basis of `V` over `E` and `b'` a basis of an `E'`-module `V'` over `E'` with the same finite
-index type. If `ψ` sends the matrix of every `a ∈ k` on `V` in `b` to its matrix on `V'` in `b'`,
-then `(ψ ⊗ id)(N_V(a)) = N_{V'}(a)` for every `a ∈ k ⊗_F R`, where `N` is the determinant of the
-scalar action after base change to `R`. -/
+/-- *Change of the ring {lean}`E` through matrices.* Let $`\psi : E \to E'` be an {lean}`F`-algebra
+homomorphism, {lean}`b` a basis of {lean}`V` over {lean}`E` and {lean}`b'` a basis of an
+{lean}`E'`-module {lean}`V'` over {lean}`E'` with the same finite index type. If {lean}`ψ` sends the
+matrix of every $`a \in k` on {lean}`V` in {lean}`b` to its matrix on {lean}`V'` in {lean}`b'`, then
+$`(\psi \otimes id)(N_V(a)) = N_{V'}(a)` for every $`a \in k \otimes_F R`, where $`N` is the
+determinant of the scalar action after base change to {lean}`R`. -/
 theorem map_smulDetBaseChange_of_map_smulMatrixEntry {E' V' : Type*} [CommRing E'] [Algebra F E']
     [AddCommGroup V'] [Module E' V'] [Module k V'] [SMulCommClass E' k V'] [Module F V']
     [IsScalarTower F E' V'] [IsScalarTower F k V'] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -232,9 +249,10 @@ theorem map_smulDetBaseChange_of_map_smulMatrixEntry {E' V' : Type*} [CommRing E
     simp [← hb, Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply,
       Algebra.TensorProduct.algebraMap_apply]
 
-/-- **The determinant after base change on a product.** For `V` and `W` free of finite rank over
-`E`, the determinant of `a ∈ k ⊗_F R` on `(E ⊗_F R) ⊗_E (V × W)` is the product of its
-determinants on `(E ⊗_F R) ⊗_E V` and `(E ⊗_F R) ⊗_E W`. -/
+/-- *The determinant after base change on a product.* For {lean}`V` and {lean}`W` free of finite
+rank over {lean}`E`, the determinant of $`a \in k \otimes_F R` on
+$`(E \otimes_F R) \otimes_E (V \times W)` is the product of its determinants on
+$`(E \otimes_F R) \otimes_E V` and $`(E \otimes_F R) \otimes_E W`. -/
 theorem smulDetBaseChange_prod {W : Type*} [AddCommGroup W] [Module E W] [Module k W]
     [SMulCommClass E k W] [Module F W] [IsScalarTower F E W] [IsScalarTower F k W]
     [Module.Free E V] [Module.Finite E V] [Module.Free E W] [Module.Finite E W]
@@ -260,11 +278,12 @@ theorem smulDetBaseChange_prod {W : Type*} [AddCommGroup W] [Module E W] [Module
     | add y₁ y₂ h₁ h₂ => simp only [map_add, h₁, h₂]
     | tmul t v => simp [e]
 
-/-- **A semilinear twist changes the determinant after base change by `σ⁻¹ ⊗ id`.** If `V` is
-free of finite rank over `E` and a `k`-linear isomorphism `e : V' ≃ V` satisfies
-`e (c • v) = σ c • e v` for an `F`-algebra automorphism `σ` of `E`, then the determinants after
-base change satisfy `N_{V'}(a) = (σ⁻¹ ⊗ id)(N_V(a))` for every `a ∈ k ⊗_F R`. On `R = F` this is
-`TauCeti.smulDet_eq_symm_apply_of_map_smul`. -/
+/-- *A semilinear twist changes the determinant after base change by $`\sigma^{-1} \otimes id`.* If
+{lean}`V` is free of finite rank over {lean}`E` and a {lean}`k`-linear isomorphism
+$`e : V' \simeq V` satisfies $`e (c \cdot v) = \sigma c \cdot e v` for an {lean}`F`-algebra
+automorphism {lean}`σ` of {lean}`E`, then the determinants after base change satisfy
+$`N_{V'}(a) = (\sigma^{-1} \otimes id)(N_V(a))` for every $`a \in k \otimes_F R`. On $`R = F` this
+is {name}`TauCeti.smulDet_eq_symm_apply_of_map_smul`. -/
 theorem smulDetBaseChange_eq_map_symm_of_map_smul {V' : Type*} [AddCommGroup V'] [Module E V']
     [Module k V'] [SMulCommClass E k V'] [Module F V'] [IsScalarTower F E V']
     [IsScalarTower F k V'] [Module.Free E V] [Module.Finite E V] (σ : E ≃ₐ[F] E)

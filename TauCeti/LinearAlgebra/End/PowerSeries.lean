@@ -9,39 +9,44 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series in a locally nilpotent endomorphism
 
-Let `f` be an endomorphism of a module `M` over a commutative semiring `R` which is *locally
-nilpotent*: every vector is killed by some power of `f`, the power depending on the vector. Then
-for every formal power series `φ = ∑ aᵢ Xⁱ` over `R` the series
+Let $`f` be an endomorphism of a module $`M` over a commutative semiring $`R` which is *locally
+nilpotent*: every vector is killed by some power of $`f`, the power depending on the vector. Then
+for every formal power series $`\varphi = \sum a_i X^i` over $`R` the series
 
-`φ (f) x = ∑ aᵢ • fⁱ x`
+$`\varphi(f)(x) = \sum a_i \cdot f^i(x)`
 
-is a finite sum at every vector `x`. This defines an `R`-algebra homomorphism
-`Module.End.locallyNilpotentAeval f hf : R⟦X⟧ →ₐ[R] Module.End R M`, which sends `X` to `f` and
-extends polynomial evaluation `Polynomial.aeval f`.
+is a finite sum at every vector $`x`. This defines an $`R`-algebra homomorphism
+$`R[[X]] \to \operatorname{End}_R(M)`, {forward}`Module.End.locallyNilpotentAeval` applied to $`f`
+and the local nilpotence hypothesis, which sends $`X` to $`f` and extends polynomial evaluation
+{name}`Polynomial.aeval` at $`f`.
 
-No uniform nilpotence bound is needed. The basic example is the derivative `d / dX` of a
-polynomial ring, which kills each polynomial of degree less than `n` after `n` steps but, over
-`ℚ`, is not nilpotent: power series in `d / dX` are translation-invariant operators on polynomials.
+No uniform nilpotence bound is needed. The basic example is the derivative $`d / dX` of a polynomial
+ring, which kills each polynomial of degree less than $`n` after $`n` steps but, over $`\mathbb{Q}`,
+is not nilpotent: power series in $`d / dX` are translation-invariant operators on polynomials.
 
 Since the evaluation is multiplicative, a power series which is a unit (for instance one with
-constant coefficient `1` over a field) evaluates to an automorphism of `M`, whose inverse is the
+constant coefficient $`1` over a field) evaluates to an automorphism of $`M`, whose inverse is the
 evaluation of the inverse series.
 
 ## Main definitions
 
-* `Module.End.locallyNilpotentAeval f hf`: evaluation of power series at a locally nilpotent
-  endomorphism, as an algebra homomorphism.
+* {forward}`Module.End.locallyNilpotentAeval` applied to $`f` and hf: evaluation of power series at
+  a locally nilpotent endomorphism, as an algebra homomorphism.
 
 ## Main results
 
-* `Module.End.locallyNilpotentAeval_apply_eq_sum`: at a vector killed by `f ^ k`, the evaluation
-  of `φ` is the series of `φ` truncated at length `k`.
-* `Module.End.locallyNilpotentAeval_X`: the variable evaluates to `f`.
-* `Module.End.locallyNilpotentAeval_coe`: on polynomials the evaluation is `Polynomial.aeval f`.
+* {forward}`Module.End.locallyNilpotentAeval_apply_eq_sum`: at a vector killed by $`f^k`, the
+  evaluation of $`\varphi` is the series of $`\varphi` truncated at length $`k`.
+* {forward}`Module.End.locallyNilpotentAeval_X`: the variable evaluates to $`f`.
+* {forward}`Module.End.locallyNilpotentAeval_coe`: on polynomials the evaluation is
+  {name}`Polynomial.aeval` at $`f`.
 -/
 
 public section
@@ -53,7 +58,7 @@ namespace Module.End
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] (f : Module.End R M)
   (hf : ∀ x, ∃ n, (f ^ n) x = 0)
 
-/-- A power series in `f` maps a vector killed by `f ^ k` to a vector killed by `f ^ k`. -/
+/-- A power series in {lean}`f` maps a vector killed by $`f^k` to a vector killed by $`f^k`. -/
 private theorem pow_locallyNilpotentSeries_coeff_eq_zero (φ : R⟦X⟧) {x : M} {k : ℕ}
     (hk : (f ^ k) x = 0) : (f ^ k) (locallyNilpotentSeries f hf (coeff · φ) x) = 0 := by
   rw [locallyNilpotentSeries_apply_eq_sum f hf _ hk, map_sum]
@@ -61,8 +66,8 @@ private theorem pow_locallyNilpotentSeries_coeff_eq_zero (φ : R⟦X⟧) {x : M}
   rw [map_smul, ← _root_.mul_apply_eq_comp, pow_mul_comm, _root_.mul_apply_eq_comp, hk, map_zero,
     smul_zero]
 
-/-- Power series in `f` multiply by composition: the series of `φ ψ` is the series of `φ` applied to
-the series of `ψ`. -/
+/-- Power series in {lean}`f` multiply by composition: the series of $`\varphi \psi` is the series
+of {lean}`φ` applied to the series of {lean}`ψ`. -/
 private theorem locallyNilpotentSeries_coeff_mul (φ ψ : R⟦X⟧) (x : M) :
     locallyNilpotentSeries f hf (coeff · (φ * ψ)) x =
       locallyNilpotentSeries f hf (coeff · φ) (locallyNilpotentSeries f hf (coeff · ψ) x) := by
@@ -93,9 +98,10 @@ private theorem locallyNilpotentSeries_coeff_mul (φ ψ : R⟦X⟧) (x : M) :
   rw [sum_range_diag_flip k fun i j ↦ (coeff i φ * coeff j ψ) • (f ^ (i + j)) x]
   exact (sum_congr rfl hright).symm
 
-/-- **Power series in a locally nilpotent endomorphism.** If every vector of `M` is killed by
-some power of `f`, the series `φ (f) x = ∑ aᵢ • fⁱ x` of a power series `φ = ∑ aᵢ Xⁱ` is a finite
-sum at every vector `x`, and `φ ↦ φ (f)` is an `R`-algebra homomorphism. -/
+/-- *Power series in a locally nilpotent endomorphism.* If every vector of {lean}`M` is killed by
+some power of {lean}`f`, the series $`\varphi(f)(x) = \sum a_i \cdot f^i(x)` of a power series
+$`\varphi = \sum a_i X^i` is a finite sum at every vector $`x`, and $`\varphi \mapsto \varphi (f)`
+is an {lean}`R`-algebra homomorphism. -/
 noncomputable def locallyNilpotentAeval : R⟦X⟧ →ₐ[R] Module.End R M where
   toFun φ := locallyNilpotentSeries f hf (coeff · φ)
   map_one' := LinearMap.ext fun x ↦ by
@@ -121,13 +127,14 @@ noncomputable def locallyNilpotentAeval : R⟦X⟧ →ₐ[R] Module.End R M wher
       sum_range_succ', Module.algebraMap_end_apply]
     simp [coeff_C]
 
-/-- **Power series in `f` as truncated series.** At a vector killed by `f ^ k`, the power series
-`φ = ∑ aᵢ Xⁱ` in `f` is the series `∑ aᵢ • fⁱ x` truncated at length `k`. -/
+/-- *Power series in {lean}`f` as truncated series.* At a vector killed by $`f^k`, the power series
+$`\varphi = \sum a_i X^i` in {lean}`f` is the series $`\sum a_i \cdot f^i(x)` truncated at length
+{lean}`k`. -/
 theorem locallyNilpotentAeval_apply_eq_sum (φ : R⟦X⟧) {x : M} {k : ℕ} (hk : (f ^ k) x = 0) :
     locallyNilpotentAeval f hf φ x = ∑ i ∈ range k, coeff i φ • (f ^ i) x :=
   locallyNilpotentSeries_apply_eq_sum f hf _ hk
 
-/-- The variable `X` evaluates to `f`. -/
+/-- The variable {name}`X` evaluates to {lean}`f`. -/
 @[simp]
 theorem locallyNilpotentAeval_X : locallyNilpotentAeval f hf X = f := LinearMap.ext fun x ↦ by
   obtain ⟨k, hk⟩ := hf x
@@ -136,7 +143,8 @@ theorem locallyNilpotentAeval_X : locallyNilpotentAeval f hf X = f := LinearMap.
       (fun h ↦ absurd (mem_range.mpr (by omega)) h)]
   simp
 
-/-- On polynomials, evaluation at a locally nilpotent endomorphism is `Polynomial.aeval f`. -/
+/-- On polynomials, evaluation at a locally nilpotent endomorphism is {name}`Polynomial.aeval` at
+$`f`. -/
 @[simp]
 theorem locallyNilpotentAeval_coe (p : Polynomial R) :
     locallyNilpotentAeval f hf p = Polynomial.aeval f p := by

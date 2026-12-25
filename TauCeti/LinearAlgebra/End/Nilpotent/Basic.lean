@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A dimension bound for nilpotence
@@ -16,11 +19,11 @@ studying families of nilpotent operators. It also includes the zero-dimensional 
 the zeroth power is already zero.
 
 Nilpotence also pulls back along an injective map intertwining two endomorphisms
-(`Module.End.isNilpotent_of_comp_eq_comp`), and a nilpotent endomorphism whose kernels stop
-growing at the `ℓ`-th power is already killed by that power
-(`Module.End.pow_eq_zero_of_ker_pow_succ_le`). A nilpotent endomorphism with
+({forward}`Module.End.isNilpotent_of_comp_eq_comp`), and a nilpotent endomorphism whose kernels stop
+growing at the $`\mathcal{l}`-th power is already killed by that power
+({forward}`Module.End.pow_eq_zero_of_ker_pow_succ_le`). A nilpotent endomorphism with
 finitely generated kernel acts on a finitely generated module over a Noetherian ring
-(`Module.End.finite_of_pow_eq_zero_of_finite_ker`).
+({forward}`Module.End.finite_of_pow_eq_zero_of_finite_ker`).
 -/
 
 public section
@@ -48,16 +51,18 @@ namespace Module.End
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N]
 
-/-- **Nilpotence pulls back along an injective intertwining map.** If `j : M → N` is injective
-and `j ∘ f = g ∘ j`, then `f` is nilpotent whenever `g` is: `j ∘ f ^ m = g ^ m ∘ j`. -/
+/-- *Nilpotence pulls back along an injective intertwining map.* If $`j : M \to N` is injective and
+$`j \circ f = g \circ j`, then {lean}`f` is nilpotent whenever {lean}`g` is:
+$`j \circ f^m = g^m \circ j`. -/
 theorem isNilpotent_of_comp_eq_comp {f : End R M} {g : End R N} {j : M →ₗ[R] N}
     (hj : Function.Injective j) (h : j ∘ₗ f = g ∘ₗ j) (hg : IsNilpotent g) : IsNilpotent f := by
   obtain ⟨m, hm⟩ := hg
   refine ⟨m, LinearMap.ext fun x ↦ hj ?_⟩
   simpa [hm] using (LinearMap.congr_fun (commute_pow_left_of_commute h.symm m) x).symm
 
-/-- **The kernels of the powers of a nilpotent endomorphism grow until they exhaust the module.**
-If `f` is nilpotent and `ker (f ^ (ℓ + 1)) ≤ ker (f ^ ℓ)`, then `f ^ ℓ = 0`. -/
+/-- *The kernels of the powers of a nilpotent endomorphism grow until they exhaust the module.* If
+{lean}`f` is nilpotent and $`\ker (f^{\mathcal{l} + 1}) \le \ker (f^{\mathcal{l}})`, then
+$`f^{\mathcal{l}} = 0`. -/
 theorem pow_eq_zero_of_ker_pow_succ_le {f : End R M} (hf : IsNilpotent f) {ℓ : ℕ}
     (h : LinearMap.ker (f ^ (ℓ + 1)) ≤ LinearMap.ker (f ^ ℓ)) : f ^ ℓ = 0 := by
   obtain ⟨k, hk⟩ := hf

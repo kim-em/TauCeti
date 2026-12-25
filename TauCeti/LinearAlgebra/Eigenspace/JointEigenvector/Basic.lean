@@ -13,73 +13,81 @@ import TauCeti.GroupTheory.FiniteAbelian.CharacterOrthogonality
 import TauCeti.RepresentationTheory.GroupAlgebra.CharIdempotent
 import TauCeti.LinearAlgebra.Eigenspace.Semisimple
 import TauCeti.LinearAlgebra.End.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenvectors of commuting semisimple families
 
-The eigenvalue function of a joint eigenvector of a monoid-hom representation
-`ρ : G →* Module.End K V` is a character: it maps `1` to `1`, is multiplicative, and, for
-a group, valued in units, assembling into `MonoidHom.unitHomOfJointEigenvector : G →* Kˣ`.
-For an algebra representation it is moreover additive and `R`-linear, assembling into
-`AlgHom.eigenvalueHomOfJointEigenvector : A →ₐ[R] K`. This much
-needs no division — a nonzero vector cancels over a commutative ring without zero divisors
-acting torsion-freely, and on a group multiplicativity exhibits the inverse of `χ g` as
-`χ g⁻¹`. This yields the simultaneous-diagonalization toolkit for a commuting family of
+The eigenvalue function of a joint eigenvector of a monoid-hom representation $`\rho`, a monoid
+homomorphism from $`G` to the endomorphisms {name}`Module.End` of the $`K`-module $`V` is a
+character: it maps $`1` to $`1`, is multiplicative, and, for a group, valued in units, assembling
+into the monoid homomorphism {forward}`MonoidHom.unitHomOfJointEigenvector` from $`G` to the units
+$`K^\times`. For an algebra representation it is moreover additive and $`R`-linear, assembling into
+the $`R`-algebra homomorphism {forward}`AlgHom.eigenvalueHomOfJointEigenvector` from $`A` to $`K`.
+This much needs no division — a nonzero vector cancels over a commutative ring without zero divisors
+acting torsion-freely, and on a group multiplicativity exhibits the inverse of $`\chi g` as
+$`\chi g^{-1}`. This yields the simultaneous-diagonalization toolkit for a commuting family of
 semisimple endomorphisms: the joint eigenspaces are supremum-independent, they span in finite
-dimension when every member is diagonalizable (as a semisimple endomorphism is over an
-algebraically closed field), and every invariant submodule is the supremum of its intersections
-with them.
+dimension when every member is diagonalizable (as a semisimple endomorphism is over an algebraically
+closed field), and every invariant submodule is the supremum of its intersections with them.
 
-When `G` is a *finite commutative group* there is a second, unconditional route to the same
-spanning statements. Averaging against the characters of `G` produces Fourier projectors onto
+When $`G` is a _finite commutative group_ there is a second, unconditional route to the same
+spanning statements. Averaging against the characters of $`G` produces Fourier projectors onto
 the joint eigenspaces, so they exhaust the whole space — and cut out every invariant submodule —
 with no algebraic-closedness, finite-dimensionality or semisimplicity hypothesis; all that is
-needed is enough roots of unity in `K` and `Nat.card G` invertible there.
+needed is enough roots of unity in $`K` and {forward_lean}`Nat.card G` invertible there.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/CharacterDecomp.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), extracted as
-representation-theoretic infrastructure with no modular-forms dependence: there `G` is the
-group `(ZMod N)ˣ` of diamond operators, and the character eigenspaces are the nebentypus
-components of `M_k(Γ₁(N))`.
+Ported from the AINTLIB LeanModularForms project
+(LeanModularForms/HeckeRIngs/GL2/CharacterDecomp.lean, Chris Birkbeck,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), extracted as
+representation-theoretic infrastructure with no modular-forms dependence: there $`G` is the group
+{forward_lean}`(ZMod N)ˣ` of diamond operators, and the character eigenspaces are the nebentypus
+components of $`M_k(\Gamma_1(N))`.
 
 ## Main results
 
-* `Module.End.exists_finite_joint_weights` gives a finite set of joint weights with nonzero
+* {forward}`Module.End.exists_finite_joint_weights` gives a finite set of joint weights with nonzero
   joint eigenspaces. They cover all eigenvalues of each member of a commuting diagonalizable family.
-* `MonoidHom.unitHomOfJointEigenvector`: the eigenvalue function of a nonzero joint eigenvector of a
-  group representation, as a monoid homomorphism `G →* Kˣ`.
-* `AlgHom.eigenvalueHomOfJointEigenvector`: the eigenvalue function of a nonzero joint
-  eigenvector of an algebra representation, as an algebra homomorphism `A →ₐ[R] K`.
-* `iSupIndep_iInf_eigenspace`,
-  `iSup_iInf_eigenspace_eq_top_of_iSup_eigenspace_eq_top`,
-  `iSup_iInf_eigenspace_eq_top_of_isSemisimple`,
-  `iSup_inf_iInf_eigenspace_of_invariant`: joint eigenspaces of a commuting family are
-  independent (with no further hypotheses), exhaust the space when each member is diagonalizable
-  (over any field) or semisimple (over an algebraically closed field), and decompose every
-  invariant submodule — with the character-indexed forms (`…_unitHom…`) for group
-  representations.
-* `Submodule.mem_of_sum_mem_iInf_eigenspace`: over a field, a submodule invariant under any
+* {forward}`MonoidHom.unitHomOfJointEigenvector`: the eigenvalue function of a nonzero joint
+  eigenvector of a group representation, as a monoid homomorphism from $`G` to $`K^\times`.
+* {forward}`AlgHom.eigenvalueHomOfJointEigenvector`: the eigenvalue function of a nonzero joint
+  eigenvector of an algebra representation, as an algebra homomorphism from $`A` to $`K` over $`R`.
+* {forward (full := TauCeti.iSupIndep_iInf_eigenspace)}`iSupIndep_iInf_eigenspace`,
+  {forward (full := TauCeti.iSup_iInf_eigenspace_eq_top_of_iSup_eigenspace_eq_top)}`iSup_iInf_eigenspace_eq_top_of_iSup_eigenspace_eq_top`,
+  {forward (full := TauCeti.iSup_iInf_eigenspace_eq_top_of_isSemisimple)}`iSup_iInf_eigenspace_eq_top_of_isSemisimple`,
+  {forward (full := TauCeti.iSup_inf_iInf_eigenspace_of_invariant)}`iSup_inf_iInf_eigenspace_of_invariant`:
+  joint eigenspaces of a commuting family are independent (with no further hypotheses), exhaust the
+  space when each member is diagonalizable (over any field) or semisimple (over an algebraically
+  closed field), and decompose every invariant submodule — with the character-indexed forms
+  ({forward}`TauCeti.iSupIndep_iInf_eigenspace_unitHom`,
+  {forward}`TauCeti.iSup_iInf_eigenspace_unitHom_eq_top` and
+  {forward}`TauCeti.iSup_inf_iInf_eigenspace_unitHom_of_invariant`) for group representations.
+* {forward}`Submodule.mem_of_sum_mem_iInf_eigenspace`: over a field, a submodule invariant under any
   family of endomorphisms contains the components of each of its elements that is a sum of joint
   eigenvectors for pairwise distinct eigenvalue functions.
-* `Submodule.inf_iSup_iInf_eigenspace`: consequently such a submodule meets a sum of joint
+* {forward}`Submodule.inf_iSup_iInf_eigenspace`: consequently such a submodule meets a sum of joint
   eigenspaces in the sum of its intersections with them; here no commutation, finiteness or
   distinctness of the eigenvalue functions is assumed.
-* `iInf_eigenspace_eq_of_iSup_eq_top`, `iInf_eigenspace_eq_bot_of_iSup_eq_top`: if spanning
-  summands carry pairwise distinct joint scalars of any family of endomorphisms, every summand is
-  a joint eigenspace, and every other joint eigenspace is zero.
-* `MonoidHom.finite_nonzeroJointWeights`, `MonoidHom.natCard_nonzeroJointWeights_le_finrank`:
-  a representation on a finite module over a domain has finitely many nonzero joint weights,
-  with their number bounded by its rank.
-* `iSup_iInf_eigenspace_unitHom_eq_top_of_commGroup`,
-  `iSup_inf_iInf_eigenspace_unitHom_of_invariant_of_commGroup`: for a finite commutative `G`
-  with `[HasEnoughRootsOfUnity K (Monoid.exponent G)]` and `IsUnit (Nat.card G : K)`, the
-  character eigenspaces span the whole space, and every invariant submodule is the supremum of
-  its intersections with them — proved by finite-group Fourier projectors, so neither
-  semisimplicity nor finite dimension is assumed.
-* `TauCeti.exists_algHom_adjoin_apply_eq_of_baseChange_apply_eq_smul`: a nonzero common
-  eigenvector of the base changes `(T i).baseChange k` to a field `k` defines a character of the
-  `O`-subalgebra generated by the `T i`, with value `a i` at `T i`.
+* {forward (full := TauCeti.iInf_eigenspace_eq_of_iSup_eq_top)}`iInf_eigenspace_eq_of_iSup_eq_top`,
+  {forward (full := TauCeti.iInf_eigenspace_eq_bot_of_iSup_eq_top)}`iInf_eigenspace_eq_bot_of_iSup_eq_top`:
+  if spanning summands carry pairwise distinct joint scalars of any family of endomorphisms, every
+  summand is a joint eigenspace, and every other joint eigenspace is zero.
+* {forward}`MonoidHom.finite_nonzeroJointWeights`,
+  {forward}`MonoidHom.natCard_nonzeroJointWeights_le_finrank`: a representation on a finite module
+  over a domain has finitely many nonzero joint weights, with their number bounded by its rank.
+* {forward (full := TauCeti.iSup_iInf_eigenspace_unitHom_eq_top_of_commGroup)}`iSup_iInf_eigenspace_unitHom_eq_top_of_commGroup`,
+  {forward (full := TauCeti.iSup_inf_iInf_eigenspace_unitHom_of_invariant_of_commGroup)}`iSup_inf_iInf_eigenspace_unitHom_of_invariant_of_commGroup`:
+  for a finite commutative $`G` with enough roots of unity in $`K` ({name}`HasEnoughRootsOfUnity`
+  for the exponent {name}`Monoid.exponent` of $`G`) and
+  {name}`Nat.card` $`G` invertible in $`K` ({name}`IsUnit`), the character eigenspaces span the
+  whole space, and every invariant submodule is the supremum of its intersections with them — proved
+  by finite-group Fourier projectors, so neither semisimplicity nor finite dimension is assumed.
+* {forward}`TauCeti.exists_algHom_adjoin_apply_eq_of_baseChange_apply_eq_smul`: a nonzero common
+  eigenvector of the base changes {name}`LinearMap.baseChange` of the $`T(i)` to a field $`k`
+  defines a character of the $`O`-subalgebra generated by the $`T(i)`, with value $`a(i)` at
+  $`T(i)`.
 -/
 
 public section
@@ -96,10 +104,10 @@ section BridgeScalars
 
 variable [CommRing K] [Module K V]
 
-/-- **The restriction bridge for joint eigenspaces**: for a family of endomorphisms mapping a
-submodule `p` into itself, the part of a joint eigenspace lying in `p` is the image of the
-joint eigenspace of the restricted family. This is the eigenspace analogue of
-`Submodule.inf_iInf_maxGenEigenspace_of_forall_mapsTo`. -/
+/-- *The restriction bridge for joint eigenspaces*: for a family of endomorphisms mapping a
+submodule {lean}`p` into itself, the part of a joint eigenspace lying in {lean}`p` is the image of
+the joint eigenspace of the restricted family. This is the eigenspace analogue of
+{name}`Submodule.inf_iInf_maxGenEigenspace_of_forall_mapsTo`. -/
 theorem _root_.Submodule.inf_iInf_eigenspace_of_forall_mapsTo {ι : Type*}
     {f : ι → Module.End K V} (p : Submodule K V) (hp : ∀ i, Set.MapsTo (f i) p p)
     (χ : ι → K) :
@@ -154,18 +162,18 @@ section MulOne
 
 variable [MulOne G]
 
-/-- If `v ≠ 0` is a joint eigenvector of a monoid-hom representation
-`ρ : G →* Module.End K V` with eigenvalues `χ g`, then the eigenvalue at the
-identity is `1`. -/
+/-- If $`v \ne 0` is a joint eigenvector of a monoid-hom representation
+{lean}`ρ : G →* Module.End K V` with eigenvalues $`\chi g`, then the eigenvalue at the
+identity is $`1`. -/
 lemma _root_.MonoidHom.eigenvalue_one_of_jointEigenvector (ρ : G →* Module.End K V) (χ : G → K)
     (v : V) (hv : v ≠ 0) (hv_mem : ∀ g, v ∈ (ρ g).eigenspace (χ g)) : χ 1 = 1 := by
   have h1 := hv_mem 1
   rw [Module.End.mem_eigenspace_iff, map_one, one_apply_eq_self] at h1
   exact (smul_left_inj hv).mp (by rw [← h1, one_smul])
 
-/-- If `v ≠ 0` is a joint eigenvector of a monoid-hom representation
-`ρ : G →* Module.End K V` with eigenvalues `χ g`, then the eigenvalues are
-multiplicative: `χ (g₁ * g₂) = χ g₁ * χ g₂`. -/
+/-- If $`v \ne 0` is a joint eigenvector of a monoid-hom representation
+{lean}`ρ : G →* Module.End K V` with eigenvalues $`\chi g`, then the eigenvalues are
+multiplicative: {lean}`χ (g₁ * g₂) = χ g₁ * χ g₂`. -/
 lemma _root_.MonoidHom.eigenvalue_mul_of_jointEigenvector (ρ : G →* Module.End K V) (χ : G → K)
     (v : V) (hv : v ≠ 0) (hv_mem : ∀ g, v ∈ (ρ g).eigenspace (χ g)) (g₁ g₂ : G) :
     χ (g₁ * g₂) = χ g₁ * χ g₂ := by
@@ -182,9 +190,9 @@ section Algebra
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Algebra R K] [Module R V]
   [IsScalarTower R K V]
 
-/-- Given a joint eigenvector `v ≠ 0` for an algebra representation
-`ρ : A →ₐ[R] Module.End K V`, the eigenvalue function `χ : A → K` is an `R`-algebra
-homomorphism. -/
+/-- Given a joint eigenvector $`v \ne 0` for an algebra representation
+{lean}`ρ : A →ₐ[R] Module.End K V`, the eigenvalue function $`\chi : A \to K` is an
+{lean}`R`-algebra homomorphism. -/
 def _root_.AlgHom.eigenvalueHomOfJointEigenvector (ρ : A →ₐ[R] Module.End K V) (χ : A → K)
     (v : V) (hv : v ≠ 0) (hv_mem : ∀ a, v ∈ (ρ a).eigenspace (χ a)) : A →ₐ[R] K where
   toFun := χ
@@ -211,9 +219,9 @@ section Group
 
 variable [Group G]
 
-/-- Given a joint eigenvector `v ≠ 0` for a monoid-hom representation
-`ρ : G →* Module.End K V` of a group `G`, the eigenvalue function `χ : G → K`
-factors through a monoid homomorphism `G →* Kˣ`. -/
+/-- Given a joint eigenvector $`v \ne 0` for a monoid-hom representation
+{lean}`ρ : G →* Module.End K V` of a group {lean}`G`, the eigenvalue function $`\chi : G \to K`
+factors through a monoid homomorphism {lean}`G →* Kˣ`. -/
 def _root_.MonoidHom.unitHomOfJointEigenvector (ρ : G →* Module.End K V) (χ : G → K) (v : V)
     (hv : v ≠ 0) (hv_mem : ∀ g, v ∈ (ρ g).eigenspace (χ g)) : G →* Kˣ :=
   MonoidHom.toHomUnits
@@ -226,8 +234,8 @@ lemma _root_.MonoidHom.unitHomOfJointEigenvector_apply (ρ : G →* Module.End K
     (v : V) (hv : v ≠ 0) (hv_mem : ∀ g, v ∈ (ρ g).eigenspace (χ g)) (g : G) :
     ((ρ.unitHomOfJointEigenvector χ v hv hv_mem g) : K) = χ g := (rfl)
 
-/-- If the joint eigenspace of an eigenvalue function `χ` of a group representation is
-nonzero, then `χ` is (the underlying function of) a character `G →* Kˣ`. -/
+/-- If the joint eigenspace of an eigenvalue function {lean}`χ` of a group representation is
+nonzero, then {lean}`χ` is (the underlying function of) a character {lean}`G →* Kˣ`. -/
 lemma exists_unitHom_of_iInf_eigenspace_ne_bot {ρ : G →* Module.End K V}
     {χ : G → K} (hχ : ⨅ g, (ρ g).eigenspace (χ g) ≠ ⊥) :
     ∃ χ₀ : G →* Kˣ, (fun g ↦ ((χ₀ g) : K)) = χ := by
@@ -235,7 +243,7 @@ lemma exists_unitHom_of_iInf_eigenspace_ne_bot {ρ : G →* Module.End K V}
   exact ⟨ρ.unitHomOfJointEigenvector χ v hv_ne ((Submodule.mem_iInf _).mp hv_mem), rfl⟩
 
 /-- A family of submodules lying in the joint eigenspaces of a group representation has the
-same supremum over the characters `G →* Kˣ` as over all eigenvalue functions `G → K`. -/
+same supremum over the characters {lean}`G →* Kˣ` as over all eigenvalue functions $`G \to K`. -/
 private lemma iSup_unitHom_eq_iSup {ρ : G →* Module.End K V}
     (F : (G → K) → Submodule K V) (hF : ∀ χ, F χ ≤ ⨅ g, (ρ g).eigenspace (χ g)) :
     ⨆ χ₀ : G →* Kˣ, F (fun g ↦ χ₀ g) = ⨆ χ, F χ := by
@@ -259,16 +267,17 @@ section DomainScalars
 
 variable [CommRing K] [IsDomain K] [Module K V] [Module.IsTorsionFree K V]
 
-/-- The joint eigenspaces of **any** family of endomorphisms, indexed by their eigenvalue
+/-- The joint eigenspaces of *any* family of endomorphisms, indexed by their eigenvalue
 functions, are supremum-independent — no commutation and no semisimplicity. -/
 lemma iSupIndep_iInf_eigenspace {ι : Type*} (f : ι → Module.End K V) :
     iSupIndep fun χ : ι → K ↦ ⨅ i, (f i).eigenspace (χ i) :=
   iSupIndep.iInf (fun i ↦ (f i).eigenspace) fun i ↦ (f i).eigenspaces_iSupIndep
 
-/-- **Summands of a spanning family with distinct joint scalars are joint eigenspaces.** If the
-`W j` span `V`, every `W j` consists of joint eigenvectors of the family `f` with eigenvalues
-`g j`, and `g` is injective, then the joint eigenspace of `f` for `g k` is exactly `W k`. This is
-the joint form of the eigenspace case (`n = 1`) of `Module.End.genEigenspace_eq_of_iSup_eq_top`:
+/-- *Summands of a spanning family with distinct joint scalars are joint eigenspaces.* If the
+$`W(j)` span {lean}`V`, every $`W(j)` consists of joint eigenvectors of the family {lean}`f` with
+eigenvalues $`g(j)`, and {lean}`g` is injective, then the joint eigenspace of {lean}`f` for
+{lean}`g k` is exactly {lean}`W k`. This is the joint form of the eigenspace case ($`n = 1`) of
+{name (scope := "TauCeti.LinearAlgebra.Eigenspace.Separation")}`Module.End.genEigenspace_eq_of_iSup_eq_top`:
 the scalars of a single operator need not separate the summands, only those of the whole family. -/
 theorem iInf_eigenspace_eq_of_iSup_eq_top {ι κ : Type*} (f : ι → Module.End K V)
     {W : κ → Submodule K V} {g : κ → ι → K} (hW : ∀ j, W j ≤ ⨅ i, (f i).eigenspace (g j i))
@@ -277,10 +286,10 @@ theorem iInf_eigenspace_eq_of_iSup_eq_top {ι κ : Type*} (f : ι → Module.End
   (congrFun (((iSupIndep_iInf_eigenspace f).comp hg).le_iff_eq_of_iSup_eq_top htop |>.mp hW)
     k).symm
 
-/-- **Joint eigenvalues outside a spanning family of joint eigenspaces do not occur.** If the
-`W j` span `V` and every `W j` consists of joint eigenvectors of the family `f` with eigenvalues
-`g j`, then the joint eigenspace of `f` for any eigenvalue function `χ` that is not some `g j`
-is zero. -/
+/-- *Joint eigenvalues outside a spanning family of joint eigenspaces do not occur.* If the $`W(j)`
+span {lean}`V` and every $`W(j)` consists of joint eigenvectors of the family {lean}`f` with
+eigenvalues $`g(j)`, then the joint eigenspace of {lean}`f` for any eigenvalue function {lean}`χ`
+that is not some $`g(j)` is zero. -/
 theorem iInf_eigenspace_eq_bot_of_iSup_eq_top {ι κ : Type*} (f : ι → Module.End K V)
     {W : κ → Submodule K V} {g : κ → ι → K} (hW : ∀ j, W j ≤ ⨅ i, (f i).eigenspace (g j i))
     (htop : ⨆ j, W j = ⊤) {χ : ι → K} (hχ : χ ∉ Set.range g) :
@@ -309,7 +318,7 @@ theorem _root_.Module.End.exists_ne_bot_and_eq_of_iSup_eq_top {τ : Type*}
 
 variable [MulOne G] {ρ : G →* Module.End K V}
 
-/-- **Character-indexed independence** of the joint eigenspaces, for any representation. -/
+/-- *Character-indexed independence* of the joint eigenspaces, for any representation. -/
 lemma iSupIndep_iInf_eigenspace_unitHom :
     iSupIndep fun χ₀ : G →* Kˣ ↦ ⨅ g, (ρ g).eigenspace (χ₀ g) :=
   (iSupIndep_iInf_eigenspace (fun g ↦ ρ g)).comp
@@ -346,10 +355,10 @@ section InvariantSubmodule
 
 variable [Field K] [Module K V]
 
-/-- **An invariant submodule contains the components of its sums of joint eigenvectors.** Let `p`
-be mapped into itself by every member of a family `f` of endomorphisms. If a finite sum
-`∑ j ∈ s, v j` of joint eigenvectors `v j` of `f`, with pairwise distinct eigenvalue functions
-`g j`, lies in `p`, then so does every `v j`. -/
+/-- *An invariant submodule contains the components of its sums of joint eigenvectors.* Let
+{lean}`p` be mapped into itself by every member of a family {lean}`f` of endomorphisms. If a finite
+sum {lean}`∑ j ∈ s, v j` of joint eigenvectors $`v(j)` of {lean}`f`, with pairwise distinct
+eigenvalue functions $`g(j)`, lies in {lean}`p`, then so does every $`v(j)`. -/
 theorem _root_.Submodule.mem_of_sum_mem_iInf_eigenspace {ι κ : Type*}
     {f : ι → Module.End K V} (p : Submodule K V) (hp : ∀ i, Set.MapsTo (f i) p p)
     {g : κ → ι → K} {s : Finset κ} (hg : Set.InjOn g s) {v : κ → V}
@@ -384,10 +393,10 @@ theorem _root_.Submodule.mem_of_sum_mem_iInf_eigenspace {ι κ : Type*}
     · simpa using p.sub_mem hs (p.sum_mem hrest)
     · exact hrest k hk
 
-/-- **Invariant submodules are graded by joint eigenspaces.** If `p` is mapped into itself by
-every member of a family `f` of endomorphisms, then the part of `p` lying in a sum of joint
-eigenspaces of `f`, with eigenvalue functions `g j`, is the sum of the parts of `p` lying in each of
-them. The functions `g j` need not be distinct. -/
+/-- *Invariant submodules are graded by joint eigenspaces.* If {lean}`p` is mapped into itself by
+every member of a family {lean}`f` of endomorphisms, then the part of {lean}`p` lying in a sum of
+joint eigenspaces of {lean}`f`, with eigenvalue functions $`g(j)`, is the sum of the parts of
+{lean}`p` lying in each of them. The functions $`g(j)` need not be distinct. -/
 theorem _root_.Submodule.inf_iSup_iInf_eigenspace {ι κ : Type*} {f : ι → Module.End K V}
     (p : Submodule K V) (hp : ∀ i, Set.MapsTo (f i) p p) (g : κ → ι → K) :
     p ⊓ ⨆ j, ⨅ i, (f i).eigenspace (g j i) = ⨆ j, p ⊓ ⨅ i, (f i).eigenspace (g j i) := by
@@ -415,7 +424,7 @@ section FieldScalars
 
 variable [Field K] [Module K V]
 
-/-- **Simultaneous diagonalization.** In finite dimension, the joint eigenspaces of a
+/-- *Simultaneous diagonalization.* In finite dimension, the joint eigenspaces of a
 pairwise-commuting family of diagonalizable endomorphisms exhaust the space. -/
 lemma iSup_iInf_eigenspace_eq_top_of_iSup_eigenspace_eq_top [FiniteDimensional K V] {ι : Type*}
     (f : ι → Module.End K V) (hcomm : Pairwise fun i j ↦ Commute (f i) (f j))
@@ -455,7 +464,7 @@ lemma iSup_iInf_eigenspace_eq_top_of_isSemisimple [FiniteDimensional K V] {ι : 
     (hss i).iSup_eigenspace_eq_top
 
 /-- A finite-dimensional submodule invariant under a pairwise-commuting family of
-endomorphisms whose **restrictions** to it are semisimple is the supremum of its
+endomorphisms whose *restrictions* to it are semisimple is the supremum of its
 intersections with the joint eigenspaces: the restricted family diagonalizes, with no
 assumption on the ambient operators. -/
 lemma iSup_inf_iInf_eigenspace_of_invariant {ι : Type*} (f : ι → Module.End K V)
@@ -470,9 +479,9 @@ lemma iSup_inf_iInf_eigenspace_of_invariant {ι : Type*} (f : ι → Module.End 
 
 variable [Group G] {ρ : G →* Module.End K V}
 
-/-- **Character-indexed spanning**: for a commuting semisimple representation of a group
+/-- *Character-indexed spanning*: for a commuting semisimple representation of a group
 over an algebraically closed field, in finite dimension, the joint eigenspaces indexed by
-characters `G →* Kˣ` exhaust the space. -/
+characters {lean}`G →* Kˣ` exhaust the space. -/
 lemma iSup_iInf_eigenspace_unitHom_eq_top [FiniteDimensional K V]
     (hcomm : Pairwise fun g₁ g₂ ↦ Commute (ρ g₁) (ρ g₂))
     (hss : ∀ g, (ρ g).IsSemisimple) :
@@ -480,7 +489,7 @@ lemma iSup_iInf_eigenspace_unitHom_eq_top [FiniteDimensional K V]
   (iSup_unitHom_eq_iSup (fun χ ↦ ⨅ g, (ρ g).eigenspace (χ g)) fun _ ↦ le_rfl).trans
     (iSup_iInf_eigenspace_eq_top_of_isSemisimple (fun g ↦ ρ g) hcomm hss)
 
-/-- **Character-indexed decomposition of a finite-dimensional invariant submodule**,
+/-- *Character-indexed decomposition of a finite-dimensional invariant submodule*,
 assuming only that the restricted representation is semisimple. -/
 lemma iSup_inf_iInf_eigenspace_unitHom_of_invariant
     (p : Submodule K V) [FiniteDimensional K p] (hp : ∀ g, ∀ x ∈ p, ρ g x ∈ p)
@@ -495,11 +504,13 @@ end FieldScalars
 
 /-! ### Unconditional decomposition for finite commutative groups
 
-For a finite commutative group `G` acting through `ρ : G →* Module.End K V` on any module
-over a commutative domain with enough roots of unity in which `Nat.card G` is invertible — with
-no finite-dimensionality assumption — the classical character projectors
-`|G|⁻¹ • ∑ d, χ(d)⁻¹ • ρ d` decompose every vector into joint eigenvectors, so the joint
-eigenspaces indexed by `G →* Kˣ` span. -/
+For a finite commutative group $`G` acting through $`\rho`, a monoid homomorphism from $`G` to the
+endomorphisms {name}`Module.End` of the $`K`-module $`V` on any module over a commutative domain
+with enough roots of unity in which {forward_lean}`Nat.card G` is invertible — with no
+finite-dimensionality assumption — the classical character projectors
+$`|G|^{-1} \cdot \sum_{d} \chi(d)^{-1} \cdot \rho(d)` decompose every vector into joint
+eigenvectors, so the joint eigenspaces indexed by the monoid homomorphisms from $`G` to $`K^\times`
+span. -/
 
 section FourierProjector
 
@@ -513,8 +524,8 @@ attribute [local instance] Fintype.ofFinite
 
 variable {ρ : G →* Module.End K V}
 
-/-- The Fourier projector for `χ₀`, applied to a vector: the character idempotent
-`TauCeti.charIdempotent χ₀` acting through `ρ`. -/
+/-- The Fourier projector for {lean}`χ₀`, applied to a vector: the character idempotent
+{lean}`TauCeti.charIdempotent χ₀` acting through {lean}`ρ`. -/
 private def fourierComponent (χ₀ : G →* Kˣ) (v : V) : V :=
   Representation.asAlgebraHom ρ (charIdempotent χ₀) v
 
@@ -542,10 +553,10 @@ private lemma sum_fourierComponent (hunit : IsUnit (Nat.card G : K)) (v : V) :
     one_apply_eq_self]
 
 omit [Finite G] in
-/-- **Unconditional decomposition of an invariant submodule**: the character projectors
-preserve every `ρ`-invariant submodule, so it is the supremum of its intersections with
+/-- *Unconditional decomposition of an invariant submodule*: the character projectors
+preserve every {lean}`ρ`-invariant submodule, so it is the supremum of its intersections with
 the joint eigenspaces — again with no finite-dimensionality hypothesis. The group is finite
-because `Nat.card G` is a unit. -/
+because {lean}`Nat.card G` is a unit. -/
 theorem iSup_inf_iInf_eigenspace_unitHom_of_invariant_of_commGroup
     (hcard : IsUnit (Nat.card G : K))
     (p : Submodule K V) (hp : ∀ g, ∀ x ∈ p, ρ g x ∈ p) :
@@ -562,7 +573,7 @@ theorem iSup_inf_iInf_eigenspace_unitHom_of_invariant_of_commGroup
     Submodule.smul_mem _ _ (hp d v hv))
 
 omit [Finite G] in
-/-- **Unconditional character-indexed spanning** for a finite commutative group acting on
+/-- *Unconditional character-indexed spanning* for a finite commutative group acting on
 an arbitrary module over a commutative domain with enough roots of unity: the classical
 character projectors decompose every vector, with no finite-dimensionality or
 semisimplicity hypotheses. -/
@@ -585,12 +596,13 @@ open scoped TensorProduct
 variable {O : Type*} [CommRing O] {k : Type*} [Field k] [Algebra O k]
   {M : Type*} [AddCommGroup M] [Module O M]
 
-/-- **The character of a residual joint eigenvector.** Let `(T i)` be a family of endomorphisms
-of an `O`-module `M`, possibly infinite and not necessarily commuting, and let `k` be a field over
-`O`. A nonzero common eigenvector `f` of the base changes `(T i).baseChange k`, with eigenvalues
-`a i`, defines an `O`-algebra map from the `O`-subalgebra generated by the `T i` to `k` sending
-each `T i` to `a i`: every element of that subalgebra preserves the line through `f`, and its
-eigenvalue there is the value of the character. -/
+/-- *The character of a residual joint eigenvector.* Let $`(T(i))` be a family of endomorphisms of
+an {lean}`O`-module {lean}`M`, possibly infinite and not necessarily commuting, and let {lean}`k` be
+a field over {lean}`O`. A nonzero common eigenvector {lean}`f` of the base changes
+{name}`LinearMap.baseChange` to $`k` of $`T(i)`, with eigenvalues $`a(i)`, defines an
+{lean}`O`-algebra map from the {lean}`O`-subalgebra generated by the $`T(i)` to {lean}`k` sending
+each $`T(i)` to $`a(i)`: every element of that subalgebra preserves the line through {lean}`f`, and
+its eigenvalue there is the value of the character. -/
 theorem exists_algHom_adjoin_apply_eq_of_baseChange_apply_eq_smul {ι : Type*}
     (T : ι → Module.End O M) (a : ι → k) {f : k ⊗[O] M} (hf : f ≠ 0)
     (heig : ∀ i, (T i).baseChange k f = a i • f) :

@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper nonzero subspaces
 
 A vector space of dimension at least two has a proper nonzero subspace
-(`Submodule.exists_ne_bot_and_ne_top_of_two_le_finrank`), and in a vector space of dimension two
-the proper nonzero subspaces are exactly the lines
-(`Submodule.ne_bot_and_ne_top_iff_finrank_eq_one_of_finrank_eq_two`). A finite set with fewer
-elements than the rank of a module spans a proper submodule
-(`Submodule.exists_notMem_span_finset_of_card_lt_rank`); the rank may be an infinite cardinal.
+({forward}`Submodule.exists_ne_bot_and_ne_top_of_two_le_finrank`), and in a vector space of
+dimension two the proper nonzero subspaces are exactly the lines
+({forward}`Submodule.ne_bot_and_ne_top_iff_finrank_eq_one_of_finrank_eq_two`). A finite set with
+fewer elements than the rank of a module spans a proper submodule
+({forward}`Submodule.exists_notMem_span_finset_of_card_lt_rank`); the rank may be an infinite
+cardinal.
 -/
 
 public section

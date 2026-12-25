@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Eigenspaces of diagonal operators over reduced rings
 
@@ -16,9 +18,10 @@ conditions already imply the corresponding eigenvector conditions. The theorem b
 the maximal generalized eigenspace with the eigenspace, so a diagonalized action can be studied
 through its ordinary eigenvectors.
 
-The main theorem generalizes Mathlib's `Matrix.maxGenEigenspace_toLin_diagonal_eq_eigenspace`
-from domains to reduced rings. Some hypothesis of this kind is needed: over `ZMod 4`, the zero
-operator has every vector in its maximal generalized `2`-eigenspace, but not in its `2`-eigenspace.
+The main theorem generalizes Mathlib's {name}`Matrix.maxGenEigenspace_toLin_diagonal_eq_eigenspace`
+from domains to reduced rings. Some hypothesis of this kind is needed: over {lean}`ZMod 4`, the zero
+operator has every vector in its maximal generalized $`2`-eigenspace, but not in its
+$`2`-eigenspace.
 -/
 
 public section
@@ -31,8 +34,8 @@ variable {R : Type*} [CommRing R]
 
 /-- A generalized eigenspace of a diagonal operator over a reduced ring is its eigenspace.
 
-This generalizes `Matrix.maxGenEigenspace_toLin_diagonal_eq_eigenspace` from domains to reduced
-rings. -/
+This generalizes {name}`Matrix.maxGenEigenspace_toLin_diagonal_eq_eigenspace` from domains to
+reduced rings. -/
 @[simp]
 theorem maxGenEigenspace_toLin_diagonal_eq_eigenspace_of_isReduced [IsReduced R]
     {ι M : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module R M] (d : ι → R)

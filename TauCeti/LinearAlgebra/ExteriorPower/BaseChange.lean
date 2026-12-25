@@ -12,15 +12,17 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Square
 import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of exterior powers
 
-Mathlib's `exteriorPower.baseChangeEquiv` identifies `A ⊗[R] (⋀[R]^n M)` with
-`⋀[A]^n (A ⊗[R] M)` for every commutative `R`-algebra `A`. This file relates it to the
-exterior-algebra comparison `ExteriorAlgebra.baseChangeEquiv`, and shows that it is natural
-in `M`. No flatness or freeness assumption is needed: the grading splits the inclusion of each
-exterior power into the exterior algebra before scalar extension.
-It also shows that binary antisymmetrization `⋀²M → M ⊗ M` commutes with the comparison.
+Mathlib's {name}`exteriorPower.baseChangeEquiv` identifies $`A \otimes_R \bigwedge_R^n M` with
+$`\bigwedge_A^n (A \otimes_R M)` for every commutative $`R`-algebra $`A`. This file relates it to
+the exterior-algebra comparison {name}`ExteriorAlgebra.baseChangeEquiv`, and shows that it is
+natural in $`M`. No flatness or freeness assumption is needed: the grading splits the inclusion of
+each exterior power into the exterior algebra before scalar extension. It also shows that binary
+antisymmetrization $`\bigwedge^2 M \to M \otimes M` commutes with the comparison.
 
 These comparisons allow exterior powers of algebraic-group representations to be evaluated
 on arbitrary value algebras, and identify scalar extensions of their exterior lines.
@@ -108,9 +110,11 @@ namespace exteriorPower
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Binary antisymmetrization commutes with extension of scalars to a commutative `R`-algebra
-`S`: through Mathlib's comparison `S ⊗[R] ⋀²M ≃ ⋀²(S ⊗[R] M)` and the distribution of `S` over
-the tensor square, it is the scalar extension of the antisymmetrization of `M`. -/
+/-- Binary antisymmetrization commutes with extension of scalars to a commutative {lean}`R`-algebra
+{lean}`S`: through Mathlib's comparison
+$`S \otimes_R \bigwedge^2 M \simeq \bigwedge^2(S \otimes_R M)` and the distribution of {lean}`S`
+over the tensor square, it is the scalar extension of the antisymmetrization of {lean}`M`.
+-/
 theorem antisymmetrizeTwo_comp_baseChangeEquiv (S : Type*) [CommRing S] [Algebra R S] :
     antisymmetrizeTwo ∘ₗ (baseChangeEquiv R M S 2).toLinearMap =
       (TensorProduct.AlgebraTensorModule.distribBaseChange R S M M).toLinearMap ∘ₗ

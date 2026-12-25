@@ -10,75 +10,78 @@ public import TauCeti.LinearAlgebra.Determinant.Complex.Orientation
 public import TauCeti.LinearAlgebra.Determinant.Endomorphism
 import TauCeti.LinearAlgebra.Complex.Finrank
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex orientations of determinant lines of complex-linear maps
 
-The determinant line `det (ker f) ⊗ (det (coker f))^*` (`LinearMap.detLine`) of a complex-linear
-map `f` is formed from the kernel and cokernel of the underlying real-linear map. These are the
-complex kernel and cokernel with their real structures (`LinearMap.kerRestrictScalarsEquiv`,
-`LinearMap.cokerRestrictScalarsEquiv`), and `LinearMap.detLineRestrictScalarsEquiv` identifies the
-two forms. An element of the determinant line is complex positive
-(`LinearMap.IsComplexPositiveDetLine`) if it corresponds to a complex positive element
-(`TauCeti.IsComplexPositiveTMulDual`); this is an orientation of the determinant line.
+The determinant line $`\det(\ker f) \otimes (\det(\operatorname{coker} f))^*`
+({name}`LinearMap.detLine`) of a complex-linear map $`f` is formed from the kernel and cokernel of
+the underlying real-linear map. These are the complex kernel and cokernel with their real structures
+({name}`LinearMap.kerRestrictScalarsEquiv`, {name}`LinearMap.cokerRestrictScalarsEquiv`), and
+{forward}`LinearMap.detLineRestrictScalarsEquiv` identifies the two forms. An element of the
+determinant line is complex positive ({forward}`LinearMap.IsComplexPositiveDetLine`) if it
+corresponds to a complex positive element ({name}`TauCeti.IsComplexPositiveTMulDual`); this is an
+orientation of the determinant line.
 
 Under this identification, transport along a commuting square of real isomorphisms
-(`LinearMap.detLineCongr`) is the transport along the induced isomorphisms of complex kernels and
-cokernels (`LinearMap.detLineRestrictScalarsEquiv_detLineCongr`). It therefore preserves complex
-positivity when the isomorphisms commute with `I`
-(`LinearMap.IsComplexPositiveDetLine.detLineCongr`), and multiplies it by `(-1) ^ (k + c)` when
-they anticommute with `I`, where `k` and `c` are the complex dimensions of the kernel and the
-cokernel
-(`LinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_detLineCongr`, from
-`TauCeti.IsComplexPositiveTMulDual.neg_one_pow_smul_congr_detLineCongr`). The sign is `(-1)` to
-the complex index `k - c`.
+({name}`LinearMap.detLineCongr`) is the transport along the induced isomorphisms of complex kernels
+and cokernels ({forward}`LinearMap.detLineRestrictScalarsEquiv_detLineCongr`). It therefore
+preserves complex positivity when the isomorphisms commute with $`I`
+({forward}`LinearMap.IsComplexPositiveDetLine.detLineCongr`), and multiplies it by $`(-1)^{k + c}`
+when they anticommute with $`I`, where $`k` and $`c` are the complex dimensions of the kernel and
+the cokernel ({forward}`LinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_detLineCongr`, from
+{name}`TauCeti.IsComplexPositiveTMulDual.neg_one_pow_smul_congr_detLineCongr`). The sign is $`(-1)`
+to the complex index $`k - c`.
 
-In Seiberg–Witten theory this is the complex factor of the determinant sign of charge
-conjugation: the quaternionic structure of the spinors is a conjugate-linear intertwiner of the
-Dirac operators of a `Spinᶜ` structure and of its conjugate, so it contributes `(-1)` to the
+In Seiberg–Witten theory this is the complex factor of the determinant sign of charge conjugation:
+the quaternionic structure of the spinors is a conjugate-linear intertwiner of the Dirac operators
+of a $`\operatorname{Spin}^c` structure and of its conjugate, so it contributes $`(-1)` to the
 complex index of the Dirac operator. Charge conjugation negates both the domain and the target of
-the real deformation operator on imaginary forms; that contributes `(-1)` to the sum of the
-dimensions of its kernel and cokernel (`LinearMap.detLineCongr_neg_apply`).
+the real deformation operator on imaginary forms; that contributes $`(-1)` to the sum of the
+dimensions of its kernel and cokernel ({name}`LinearMap.detLineCongr_neg_apply`).
 
 ## Main definitions
 
-* `LinearMap.detLineRestrictScalarsEquiv`: the real determinant line of a complex-linear map is
-  formed from its complex kernel and cokernel.
-* `LinearMap.IsComplexPositiveDetLine`: the complex orientation of the determinant line of a
-  complex-linear map.
+* {forward}`LinearMap.detLineRestrictScalarsEquiv`: the real determinant line of a complex-linear
+  map is formed from its complex kernel and cokernel.
+* {forward}`LinearMap.IsComplexPositiveDetLine`: the complex orientation of the determinant line of
+  a complex-linear map.
 
 ## Main results
 
-* `LinearMap.detLineRestrictScalarsEquiv_eq_congr`,
-  `LinearMap.detLineRestrictScalarsEquiv_symm_eq_congr`: the identification is the transport along
-  the identifications of the real and complex kernels and cokernels.
-* `LinearMap.detLineRestrictScalarsEquiv_detLineCongr`: transport along a commuting square is
-  transport along the induced isomorphisms of complex kernels and cokernels.
-* `LinearMap.IsComplexPositiveDetLine.exists_pos_smul_eq`,
-  `LinearMap.IsComplexPositiveDetLine.not_neg`,
-  `LinearMap.isComplexPositiveDetLine_or_isComplexPositiveDetLine_neg`: complex positivity is an
-  orientation of the determinant line.
-* `LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`: for a bijective map the
-  complex orientation is the orientation given by bijectivity.
-* `LinearMap.IsComplexPositiveDetLine.detLineCongr`: complex-linear transport preserves the
+* {forward}`LinearMap.detLineRestrictScalarsEquiv_eq_congr`,
+  {forward}`LinearMap.detLineRestrictScalarsEquiv_symm_eq_congr`: the identification is the
+  transport along the identifications of the real and complex kernels and cokernels.
+* {forward}`LinearMap.detLineRestrictScalarsEquiv_detLineCongr`: transport along a commuting square
+  is transport along the induced isomorphisms of complex kernels and cokernels.
+* {forward}`LinearMap.IsComplexPositiveDetLine.exists_pos_smul_eq`,
+  {forward}`LinearMap.IsComplexPositiveDetLine.not_neg`,
+  {forward}`LinearMap.isComplexPositiveDetLine_or_isComplexPositiveDetLine_neg`: complex positivity
+  is an orientation of the determinant line.
+* {forward}`LinearMap.isComplexPositiveDetLine_detLineEquivOfBijective_symm_one`: for a bijective
+  map the complex orientation is the orientation given by bijectivity.
+* {forward}`LinearMap.IsComplexPositiveDetLine.detLineCongr`: complex-linear transport preserves the
   complex orientation of the determinant line of a complex-linear map.
-* `LinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_detLineCongr`: conjugate-linear transport
-  multiplies it by `(-1) ^ (k + c)`.
-* `LinearMap.isComplexPositiveDetLine_iff_of_surjective`: for a surjective complex-linear map, the
-  complex orientation of the determinant line is that of the real determinant line of the complex
-  kernel (`LinearMap.detLineEquivOfSurjective`).
-* `LinearMap.detLineRestrictScalarsEquiv_detLineCongrKerCoker`,
-  `LinearMap.IsComplexPositiveDetLine.detLineCongrKerCoker`,
-  `LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_detLineCongrKerCoker`: transport along real
-  isomorphisms of kernels and cokernels commuting with `I` preserves the complex orientation, also
-  when these do not come from isomorphisms of the domains and codomains.
-* `LinearMap.isComplexPositiveDetLine_detLineEndGenerator`: the normalized generator of the
-  determinant line of a complex-linear endomorphism (`LinearMap.detLineEndGenerator`) is complex
-  positive.
+* {forward}`LinearMap.IsComplexPositiveDetLine.neg_one_pow_smul_detLineCongr`: conjugate-linear
+  transport multiplies it by $`(-1)^{k + c}`.
+* {forward}`LinearMap.isComplexPositiveDetLine_iff_of_surjective`: for a surjective complex-linear
+  map, the complex orientation of the determinant line is that of the real determinant line of the
+  complex kernel ({name}`LinearMap.detLineEquivOfSurjective`).
+* {forward}`LinearMap.detLineRestrictScalarsEquiv_detLineCongrKerCoker`,
+  {forward}`LinearMap.IsComplexPositiveDetLine.detLineCongrKerCoker`,
+  {forward}`LinearMap.IsComplexPositiveDetLine.detLineCongrOfEq_detLineCongrKerCoker`: transport
+  along real isomorphisms of kernels and cokernels commuting with $`I` preserves the complex
+  orientation, also when these do not come from isomorphisms of the domains and codomains.
+* {forward}`LinearMap.isComplexPositiveDetLine_detLineEndGenerator`: the normalized generator of the
+  determinant line of a complex-linear endomorphism ({name}`LinearMap.detLineEndGenerator`) is
+  complex positive.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
@@ -99,9 +102,10 @@ variable {M N : Type*} [AddCommGroup M] [Module ℂ M] [Module ℝ M] [IsScalarT
 
 /-! ### The complex orientation of the determinant line of a complex-linear map -/
 
-/-- The real determinant line `det (ker f) ⊗ (det (coker f))^*` of a complex-linear map, formed
-from the kernel and cokernel of the underlying real-linear map (`LinearMap.detLine`), is the one
-formed from the complex kernel and cokernel with their real structures. -/
+/-- The real determinant line $`\det(\ker f) \otimes (\det(\operatorname{coker} f))^*` of a
+complex-linear map, formed from the kernel and cokernel of the underlying real-linear map
+({name}`LinearMap.detLine`), is the one formed from the complex kernel and cokernel with their real
+structures. -/
 def detLineRestrictScalarsEquiv :
     (f.restrictScalars ℝ).detLine ≃ₗ[ℝ]
       TauCeti.detLine ℝ (ker f) ⊗[ℝ] Dual ℝ (TauCeti.detLine ℝ (N ⧸ range f)) :=
@@ -132,7 +136,7 @@ theorem detLineRestrictScalarsEquiv_symm_tmul (x : TauCeti.detLine ℝ (ker f))
     ← LinearEquiv.detLineCongr_symm, LinearEquiv.symm_apply_apply]
   simp [comp_assoc, ← LinearEquiv.detLineCongr_symm]
 
-/-- `LinearMap.detLineRestrictScalarsEquiv` is the transport along the identifications of the
+/-- {name}`LinearMap.detLineRestrictScalarsEquiv` is the transport along the identifications of the
 real kernel and cokernel with the complex ones. -/
 theorem detLineRestrictScalarsEquiv_eq_congr :
     f.detLineRestrictScalarsEquiv = TensorProduct.congr
@@ -140,7 +144,7 @@ theorem detLineRestrictScalarsEquiv_eq_congr :
       (f.cokerRestrictScalarsEquiv ℝ).symm.detLineCongr.dualMap :=
   (rfl)
 
-/-- The inverse of `LinearMap.detLineRestrictScalarsEquiv` is the transport along the
+/-- The inverse of {name}`LinearMap.detLineRestrictScalarsEquiv` is the transport along the
 identifications of the complex kernel and cokernel with the real ones. -/
 theorem detLineRestrictScalarsEquiv_symm_eq_congr :
     f.detLineRestrictScalarsEquiv.symm = TensorProduct.congr
@@ -149,19 +153,22 @@ theorem detLineRestrictScalarsEquiv_symm_eq_congr :
   rw [detLineRestrictScalarsEquiv_eq_congr, TensorProduct.congr_symm,
     LinearEquiv.detLineCongr_symm, LinearEquiv.symm_symm, LinearEquiv.dualMap_symm]
 
-/-- An element of the real determinant line of a complex-linear map `f` is **complex positive** if
-it corresponds to a complex positive element of `det (ker f) ⊗ (det (coker f))^*`, that is, to
-`(b₀ ∧ I • b₀ ∧ ⋯) ⊗ φ` for a complex basis `b` of the kernel and a functional `φ` positive on
-`c₀ ∧ I • c₀ ∧ ⋯` for complex bases `c` of the cokernel
-(`LinearMap.isComplexPositiveDetLine_iff`). These are the complex orientations of the determinant
-lines of complex-linear Fredholm operators, such as complex Dirac and Cauchy–Riemann operators. -/
+/-- An element of the real determinant line of a complex-linear map {lean}`f` is *complex positive*
+if it corresponds to a complex positive element of
+$`\det(\ker f) \otimes (\det(\operatorname{coker} f))^*`, that is, to
+$`(b_0 \land I \cdot b_0 \land \cdots) \otimes \varphi` for a complex basis $`b` of the kernel and a
+functional $`\varphi` positive on $`c_0 \land I \cdot c_0 \land \cdots` for complex bases $`c` of
+the cokernel ({forward}`LinearMap.isComplexPositiveDetLine_iff`). These are the complex orientations
+of the determinant lines of complex-linear Fredholm operators, such as complex Dirac and
+Cauchy–Riemann operators. -/
 def IsComplexPositiveDetLine (z : (f.restrictScalars ℝ).detLine) : Prop :=
   IsComplexPositiveTMulDual (f.detLineRestrictScalarsEquiv z)
 
 variable {f} {z w : (f.restrictScalars ℝ).detLine}
 
 /-- Complex positivity of the determinant line of a complex-linear map is complex positivity of
-`det (ker f) ⊗ (det (coker f))^*` under `LinearMap.detLineRestrictScalarsEquiv`. -/
+$`\det(\ker f) \otimes (\det(\operatorname{coker} f))^*` under
+{name}`LinearMap.detLineRestrictScalarsEquiv`. -/
 theorem isComplexPositiveDetLine_iff :
     f.IsComplexPositiveDetLine z ↔ IsComplexPositiveTMulDual (f.detLineRestrictScalarsEquiv z) :=
   Iff.rfl
@@ -176,9 +183,9 @@ theorem exists_isComplexPositiveDetLine [FiniteDimensional ℂ (ker f)]
   exact ⟨f.detLineRestrictScalarsEquiv.symm t, by
     rwa [isComplexPositiveDetLine_iff, LinearEquiv.apply_symm_apply]⟩
 
-/-- **The complex orientation of a bijective complex-linear map** is the orientation given by
-bijectivity: kernel and cokernel vanish, and the element `1` of the determinant line under
-`LinearMap.detLineEquivOfBijective` is complex positive. -/
+/-- *The complex orientation of a bijective complex-linear map* is the orientation given by
+bijectivity: kernel and cokernel vanish, and the element $`1` of the determinant line under
+{name}`LinearMap.detLineEquivOfBijective` is complex positive. -/
 theorem isComplexPositiveDetLine_detLineEquivOfBijective_symm_one
     (hf : Function.Bijective (f.restrictScalars ℝ)) :
     f.IsComplexPositiveDetLine ((detLineEquivOfBijective hf).symm 1) := by
@@ -227,9 +234,9 @@ theorem IsComplexPositiveDetLine.not_neg [FiniteDimensional ℂ (N ⧸ range f)]
   rw [isComplexPositiveDetLine_iff, map_neg f.detLineRestrictScalarsEquiv z]
   exact IsComplexPositiveTMulDual.not_neg hz
 
-/-- Exactly one of `z` and `-z` is complex positive for each nonzero element `z` of the
+/-- Exactly one of {lean}`z` and $`-z` is complex positive for each nonzero element {lean}`z` of the
 determinant line of a complex-linear map with finite-dimensional kernel and cokernel; that at most
-one is follows from `LinearMap.IsComplexPositiveDetLine.not_neg`. -/
+one is follows from {name}`LinearMap.IsComplexPositiveDetLine.not_neg`. -/
 theorem isComplexPositiveDetLine_or_isComplexPositiveDetLine_neg [FiniteDimensional ℂ (ker f)]
     [FiniteDimensional ℂ (N ⧸ range f)] (hz : z ≠ 0) :
     f.IsComplexPositiveDetLine z ∨ f.IsComplexPositiveDetLine (-z) := by
@@ -248,9 +255,9 @@ variable {M' N' : Type*} [AddCommGroup M'] [Module ℂ M'] [Module ℝ M'] [IsSc
   {eC : (N ⧸ range (f.restrictScalars ℝ)) ≃ₗ[ℝ] N' ⧸ range (f'.restrictScalars ℝ)}
 
 variable (f eK eC) in
-/-- Under `LinearMap.detLineRestrictScalarsEquiv`, transport along real isomorphisms `eK` and `eC`
-of the kernels and cokernels of the underlying real maps is transport along the corresponding real
-isomorphisms of the complex kernels and cokernels. -/
+/-- Under {name}`LinearMap.detLineRestrictScalarsEquiv`, transport along real isomorphisms
+{lean}`eK` and {lean}`eC` of the kernels and cokernels of the underlying real maps is transport
+along the corresponding real isomorphisms of the complex kernels and cokernels. -/
 theorem detLineRestrictScalarsEquiv_detLineCongrKerCoker (z : (f.restrictScalars ℝ).detLine) :
     f'.detLineRestrictScalarsEquiv (LinearMap.detLineCongrKerCoker eK eC z) =
       TensorProduct.congr
@@ -280,14 +287,15 @@ theorem detLineRestrictScalarsEquiv_detLineCongrKerCoker (z : (f.restrictScalars
       exact LinearEquiv.ext fun _ ↦ by simp only [LinearEquiv.trans_symm, LinearEquiv.symm_symm,
         LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
 
-/-- **Complex-linear transport along kernels and cokernels.** Let `f` and `f'` be complex-linear
-maps, and let `eK` and `eC` be real isomorphisms between the kernels and between the cokernels of
-the underlying real maps, which commute with `I`: `eK (I • x) = I • eK x`, and `eC [I • y] =
-[I • y']` whenever `eC [y] = [y']`. The induced isomorphism of determinant lines
-`LinearMap.detLineCongrKerCoker eK eC` preserves complex orientations. Unlike
-`LinearMap.IsComplexPositiveDetLine.detLineCongr`, the isomorphisms need not come from
-isomorphisms of the domains and codomains, which may be of different nature, such as a Sobolev
-space and a finite-dimensional space. -/
+/-- *Complex-linear transport along kernels and cokernels.* Let {lean}`f` and {lean}`f'` be
+complex-linear maps, and let {lean}`eK` and {lean}`eC` be real isomorphisms between the kernels and
+between the cokernels of the underlying real maps, which commute with {name}`I`:
+$`\operatorname{eK}(I \cdot x) = I \cdot \operatorname{eK}(x)`, and
+$`\operatorname{eC}([I \cdot y]) = [I \cdot y']` whenever $`\operatorname{eC}([y]) = [y']`. The
+induced isomorphism of determinant lines {lean}`LinearMap.detLineCongrKerCoker eK eC` preserves
+complex orientations. Unlike {forward}`LinearMap.IsComplexPositiveDetLine.detLineCongr`, the
+isomorphisms need not come from isomorphisms of the domains and codomains, which may be of different
+nature, such as a Sobolev space and a finite-dimensional space. -/
 theorem IsComplexPositiveDetLine.detLineCongrKerCoker {z : (f.restrictScalars ℝ).detLine}
     (hz : f.IsComplexPositiveDetLine z)
     (hK : ∀ x y : ker (f.restrictScalars ℝ), (y : M) = I • (x : M) →
@@ -324,9 +332,9 @@ theorem IsComplexPositiveDetLine.detLineCongrKerCoker {z : (f.restrictScalars �
   rw [isComplexPositiveDetLine_iff, detLineRestrictScalarsEquiv_detLineCongrKerCoker]
   exact key
 
-/-- `LinearMap.IsComplexPositiveDetLine.detLineCongrKerCoker` for real maps `g` and `g'` equal to
-the underlying real maps of `f` and `f'`, with elements of their determinant lines read through
-`LinearMap.detLineCongrOfEq`. -/
+/-- {name}`LinearMap.IsComplexPositiveDetLine.detLineCongrKerCoker` for real maps {lean}`g` and
+{lean}`g'` equal to the underlying real maps of {lean}`f` and {lean}`f'`, with elements of their
+determinant lines read through {name}`LinearMap.detLineCongrOfEq`. -/
 theorem IsComplexPositiveDetLine.detLineCongrOfEq_detLineCongrKerCoker {g : M →ₗ[ℝ] N}
     {g' : M' →ₗ[ℝ] N'} (hg : g = f.restrictScalars ℝ) (hg' : g' = f'.restrictScalars ℝ)
     {e₁ : ker g ≃ₗ[ℝ] ker g'} {e₂ : (N ⧸ range g) ≃ₗ[ℝ] N' ⧸ range g'} {y : g.detLine}
@@ -352,9 +360,9 @@ variable {M' N' : Type*} [AddCommGroup M'] [Module ℂ M'] [Module ℝ M'] [IsSc
   (h : f'.restrictScalars ℝ ∘ₗ e₁.toLinearMap = e₂.toLinearMap ∘ₗ f.restrictScalars ℝ)
 
 variable (f) in
-/-- Under `LinearMap.detLineRestrictScalarsEquiv`, transport along a commuting square of real
+/-- Under {name}`LinearMap.detLineRestrictScalarsEquiv`, transport along a commuting square of real
 isomorphisms is the isomorphism of determinant lines induced by the isomorphisms of complex
-kernels and cokernels (`LinearMap.kerCongrOfComp`, `LinearMap.cokerCongrOfComp`). -/
+kernels and cokernels ({name}`LinearMap.kerCongrOfComp`, {name}`LinearMap.cokerCongrOfComp`). -/
 theorem detLineRestrictScalarsEquiv_detLineCongr (z : (f.restrictScalars ℝ).detLine) :
     f'.detLineRestrictScalarsEquiv ((f.restrictScalars ℝ).detLineCongr e₁ e₂ h z) =
       TensorProduct.congr (LinearEquiv.detLineCongr (kerCongrOfComp f e₁ e₂ h))
@@ -371,7 +379,7 @@ theorem detLineRestrictScalarsEquiv_detLineCongr (z : (f.restrictScalars ℝ).de
     induction y using Submodule.Quotient.induction_on with
     | H y => simp [Submodule.Quotient.equiv_apply]
 
-/-- Transport along a commuting square of real isomorphisms commuting with `I`, that is, of
+/-- Transport along a commuting square of real isomorphisms commuting with {name}`I`, that is, of
 complex-linear isomorphisms, preserves the complex orientation of the determinant line of a
 complex-linear map. -/
 theorem IsComplexPositiveDetLine.detLineCongr {z : (f.restrictScalars ℝ).detLine}
@@ -387,11 +395,12 @@ theorem IsComplexPositiveDetLine.detLineCongr {z : (f.restrictScalars ℝ).detLi
     obtain ⟨m, hm⟩ := hy
     exact ⟨I • m, by rw [map_smul, hm, he₂, smul_sub]⟩
 
-/-- **The determinant sign of a conjugate-linear transport.** Transport along a commuting square
-of real isomorphisms anticommuting with `I`, that is, of conjugate-linear isomorphisms, maps a
-complex positive element of the determinant line of `f` to `(-1) ^ (k + c)` times a complex
-positive element of the determinant line of `f'`, where `k` and `c` are the complex dimensions of
-the kernel and the cokernel of `f`. The sign is `(-1)` to the complex index `k - c`. -/
+/-- *The determinant sign of a conjugate-linear transport.* Transport along a commuting square of
+real isomorphisms anticommuting with {name}`I`, that is, of conjugate-linear isomorphisms, maps a
+complex positive element of the determinant line of {lean}`f` to $`(-1)^{k + c}` times a complex
+positive element of the determinant line of {lean}`f'`, where $`k` and $`c` are the complex
+dimensions of the kernel and the cokernel of {lean}`f`. The sign is $`(-1)` to the complex index
+$`k - c`. -/
 theorem IsComplexPositiveDetLine.neg_one_pow_smul_detLineCongr [FiniteDimensional ℂ (ker f)]
     [FiniteDimensional ℂ (N ⧸ range f)] {z : (f.restrictScalars ℝ).detLine}
     (hz : f.IsComplexPositiveDetLine z) (he₁ : ∀ x, e₁ (I • x) = -(I • e₁ x))
@@ -411,10 +420,10 @@ section Surjective
 
 /-! ### Surjective complex-linear maps -/
 
-/-- **The complex orientation of a surjective complex-linear map is that of its kernel.** For a
-surjective complex-linear map `f`, the determinant line of the underlying real map is the real
-determinant line of its kernel (`LinearMap.detLineEquivOfSurjective`), which is that of the complex
-kernel. An element is complex positive exactly when the corresponding element of the real
+/-- *The complex orientation of a surjective complex-linear map is that of its kernel.* For a
+surjective complex-linear map {lean}`f`, the determinant line of the underlying real map is the real
+determinant line of its kernel ({name}`LinearMap.detLineEquivOfSurjective`), which is that of the
+complex kernel. An element is complex positive exactly when the corresponding element of the real
 determinant line of the complex kernel is complex positive. -/
 theorem isComplexPositiveDetLine_iff_of_surjective (hf : Function.Surjective f)
     {z : (f.restrictScalars ℝ).detLine} :
@@ -461,10 +470,10 @@ section Endomorphism
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
   [FiniteDimensional ℝ V]
 
-/-- **The normalized generator of a complex-linear endomorphism is complex positive.** For a
-complex-linear endomorphism `f` of a finite-dimensional complex vector space, the normalized
-generator `LinearMap.detLineEndGenerator` of the determinant line of the underlying real
-endomorphism lies in its complex orientation. The sign normalizing the generator is `1` here,
+/-- *The normalized generator of a complex-linear endomorphism is complex positive.* For a
+complex-linear endomorphism {lean}`f` of a finite-dimensional complex vector space, the normalized
+generator {name}`LinearMap.detLineEndGenerator` of the determinant line of the underlying real
+endomorphism lies in its complex orientation. The sign normalizing the generator is $`1` here,
 because the kernel has even real dimension. -/
 theorem isComplexPositiveDetLine_detLineEndGenerator (f : V →ₗ[ℂ] V) :
     f.IsComplexPositiveDetLine (f.restrictScalars ℝ).detLineEndGenerator := by

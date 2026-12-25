@@ -15,100 +15,111 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.LinearAlgebra.LinearMap.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex orientations of real determinant lines
 
-A finite-dimensional complex vector space `E` has a canonical real orientation, the orientation of
-the real basis `(b₀, I • b₀, b₁, I • b₁, …)` underlying any complex basis `b`
-(`TauCeti.complexOrientation`). This file expresses it on the real determinant line
-`det E = ⋀^top_ℝ E` (`TauCeti.detLine`): an element of `det E` is **complex positive**
-(`TauCeti.IsComplexPositive`) if it is a positive multiple of `b₀ ∧ I • b₀ ∧ b₁ ∧ I • b₁ ∧ ⋯` for a
-complex basis `b`. Two complex bases give exterior products differing by the squared modulus of
-their complex determinant (`TauCeti.ιMulti_complexToRealFamily_eq_normSq_det_smul`), so every
-complex basis may be used (`TauCeti.isComplexPositive_iff`), and exactly one of `x` and `-x` is
-complex positive for each nonzero `x`. A functional on `det E` is complex positive
-(`TauCeti.IsComplexPositiveDual`) if it is positive on the complex positive elements, and an
-element of `det E ⊗ (det F)^*` is complex positive (`TauCeti.IsComplexPositiveTMulDual`) if it is
-`x ⊗ φ` with `x` and `φ` complex positive. For finite-dimensional `E` and `F`, each of these sets
-is an open half-line.
+A finite-dimensional complex vector space $`E` has a canonical real orientation, the orientation of
+the real basis $`(b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots)` underlying any complex basis $`b`
+({name}`TauCeti.complexOrientation`). This file expresses it on the real determinant line
+$`\det E = \bigwedge^{\mathrm{top}}_{\mathbb{R}} E` ({name}`TauCeti.detLine`): an element of
+$`\det E` is *complex positive* ({forward}`TauCeti.IsComplexPositive`) if it is a positive multiple
+of $`b_0 \land I \cdot b_0 \land b_1 \land I \cdot b_1 \land \cdots` for a complex basis $`b`. Two
+complex bases give exterior products differing by the squared modulus of their complex determinant
+({forward}`TauCeti.ιMulti_complexToRealFamily_eq_normSq_det_smul`), so every complex basis may be
+used ({forward}`TauCeti.isComplexPositive_iff`), and exactly one of $`x` and $`-x` is complex
+positive for each nonzero $`x`. A functional on $`\det E` is complex positive
+({forward}`TauCeti.IsComplexPositiveDual`) if it is positive on the complex positive elements, and
+an element of $`\det E \otimes (\det F)^*` is complex positive
+({forward}`TauCeti.IsComplexPositiveTMulDual`) if it is $`x \otimes \varphi` with $`x` and
+$`\varphi` complex positive. For finite-dimensional $`E` and $`F`, each of these sets is an open
+half-line.
 
-The determinant line of a linear map `T` with finite-dimensional kernel and cokernel is
-`det (ker T) ⊗ (det (coker T))^*` (`LinearMap.detLine`), and for a complex-linear `T` both factors
-are complex vector spaces. The point of this file is that the canonical identifications of real
-determinant lines along exact sequences respect complex orientations, when the sequences consist of
-complex vector spaces and complex-linear maps:
+The determinant line of a linear map $`T` with finite-dimensional kernel and cokernel is
+$`\det(\ker T) \otimes (\det(\operatorname{coker} T))^*` ({name}`LinearMap.detLine`), and for a
+complex-linear $`T` both factors are complex vector spaces. The point of this file is that the
+canonical identifications of real determinant lines along exact sequences respect complex
+orientations, when the sequences consist of complex vector spaces and complex-linear maps:
 
-* for a short exact sequence `0 → U → V → W → 0`, the isomorphism `det U ⊗ det W ≃ det V`
-  (`TauCeti.detLineShortExactEquiv`) maps complex positive elements to complex positive elements
-  (`TauCeti.isComplexPositive_detLineShortExactEquiv_tmul`);
-* for an exact sequence `0 → A → B → C → D → 0`, the isomorphism
-  `det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*` (`TauCeti.detLineFourTermEquiv`) maps complex positive
-  elements to complex positive elements
-  (`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv`), also when the sequence is
-  isomorphic to the real restriction of a complex one through real isomorphisms of the first,
-  second and fourth terms and the identity of the third
-  (`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv_of_congr`);
-* for an exact sequence `0 → B₁ → ⋯ → B₆ → 0` of real vector spaces isomorphic to the real
-  restriction of a complex one, the isomorphism
-  `det B₂ ⊗ (det B₅)^* ≃ (det B₁ ⊗ (det B₄)^*) ⊗ (det B₃ ⊗ (det B₆)^*)`
-  (`TauCeti.detLineSixTermEquiv`) sends complex positive elements to tensor products of complex
-  positive elements (`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`).
+* for a short exact sequence $`0 \to U \to V \to W \to 0`, the isomorphism
+  $`\det U \otimes \det W \simeq \det V` ({name}`TauCeti.detLineShortExactEquiv`) maps complex
+  positive elements to complex positive elements
+  ({forward}`TauCeti.isComplexPositive_detLineShortExactEquiv_tmul`);
+* for an exact sequence $`0 \to A \to B \to C \to D \to 0`, the isomorphism
+  $`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*`
+  ({name}`TauCeti.detLineFourTermEquiv`) maps complex positive elements to complex positive elements
+  ({forward}`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv`), also when the sequence is
+  isomorphic to the real restriction of a complex one through real isomorphisms of the first, second
+  and fourth terms and the identity of the third
+  ({forward}`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv_of_congr`);
+* for an exact sequence $`0 \to B_1 \to \cdots \to B_6 \to 0` of real vector spaces isomorphic to
+  the real restriction of a complex one, the isomorphism
+  $`\det B_2 \otimes (\det B_5)^* \simeq (\det B_1 \otimes (\det B_4)^*) \otimes (\det B_3 \otimes (\det B_6)^*)`
+  ({name}`TauCeti.detLineSixTermEquiv`) sends complex positive elements to tensor products of
+  complex positive elements
+  ({forward}`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`).
 
 No sign corrections enter, because complex vector spaces have even real dimension. The second
-statement is the form needed for Fredholm operators. A stabilization `D₂ : Λ → F` of a
-complex-linear operator `D₁ : E → F` by a finite-dimensional complex space `Λ` produces the exact
-sequence `0 → ker D₁ → ker (D₁.coprod D₂) → Λ → coker D₁ → 0` of complex vector spaces and
-complex-linear maps, and `ContinuousLinearMap.detLineCoprodEquiv` is
-`TauCeti.detLineFourTermEquiv` for its real restriction. Complex positivity of the determinant line
-of `D₁` thus corresponds to complex positivity of `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*`. This is
-the input for orienting the determinant line bundle of a family of complex-linear Fredholm
-operators, such as a complex Dirac operator or the complex-linear part of the anti-self-dual
-deformation operator of an almost Hermitian four-manifold, by the complex orientations of its
-fibres.
+statement is the form needed for Fredholm operators. A stabilization $`D_2 : \Lambda \to F` of a
+complex-linear operator $`D_1 : E \to F` by a finite-dimensional complex space $`\Lambda` produces
+the exact sequence
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to \operatorname{coker} D_1 \to 0`
+of complex vector spaces and complex-linear maps, and
+{name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Basic")}`ContinuousLinearMap.detLineCoprodEquiv`
+is {name}`TauCeti.detLineFourTermEquiv` for its real restriction. Complex positivity of the
+determinant line of $`D_1` thus corresponds to complex positivity of
+$`\det(\ker(\operatorname{coprod}(D_1, D_2))) \otimes (\det \Lambda)^*`. This is the input for
+orienting the determinant line bundle of a family of complex-linear Fredholm operators, such as a
+complex Dirac operator or the complex-linear part of the anti-self-dual deformation operator of an
+almost Hermitian four-manifold, by the complex orientations of its fibres.
 
 Complex-linear isomorphisms preserve complex positivity
-(`TauCeti.isComplexPositive_detLineCongr_iff`). By contrast, a real-linear isomorphism `g`
-anticommuting with `I`, that is, a conjugate-linear isomorphism, sends the pair `bᵢ, I • bᵢ` of a
-complex basis `b` to `g bᵢ, -(I • g bᵢ)`, so it multiplies the complex orientation of `det E` by
-`(-1) ^ n`, `n = finrank ℂ E` (`TauCeti.IsComplexPositive.neg_one_pow_smul_detLineCongr`);
-likewise for `(det E)^*` and `det E ⊗ (det F)^*`.
+({forward}`TauCeti.isComplexPositive_detLineCongr_iff`). By contrast, a real-linear isomorphism $`g`
+anticommuting with $`I`, that is, a conjugate-linear isomorphism, sends the pair $`b_i, I \cdot b_i`
+of a complex basis $`b` to $`g b_i, -(I \cdot g b_i)`, so it multiplies the complex orientation of
+$`\det E` by $`(-1)^n`, $`n = \operatorname{finrank}(\mathbb{C}, E)`
+({forward}`TauCeti.IsComplexPositive.neg_one_pow_smul_detLineCongr`); likewise for $`(\det E)^*` and
+$`\det E \otimes (\det F)^*`.
 
 ## Main definitions
 
-* `TauCeti.IsComplexPositive`, `TauCeti.IsComplexPositiveDual`,
-  `TauCeti.IsComplexPositiveTMulDual`: the complex orientations of `det E`, of `(det E)^*` and of
-  `det E ⊗ (det F)^*`.
+* {forward}`TauCeti.IsComplexPositive`, {forward}`TauCeti.IsComplexPositiveDual`,
+  {forward}`TauCeti.IsComplexPositiveTMulDual`: the complex orientations of $`\det E`, of
+  $`(\det E)^*` and of $`\det E \otimes (\det F)^*`.
 
 ## Main results
 
-* `TauCeti.isComplexPositive_iff`: complex positivity is computed by any complex basis.
-* `TauCeti.isComplexPositive_iff_of_orientation_eq`: complex positivity is
-  `TauCeti.complexOrientation`, computed by any real basis in that orientation.
-* `TauCeti.isComplexPositive_ιMulti_of_subsingleton`: the empty exterior product of a zero complex
-  vector space is complex positive.
-* `TauCeti.IsComplexPositive.exists_pos_smul_eq`, `TauCeti.IsComplexPositive.not_neg`,
-  `TauCeti.isComplexPositive_or_isComplexPositive_neg`: complex positivity is an orientation of
-  the line `det E`; similarly for `(det E)^*` and `det E ⊗ (det F)^*`.
-* `TauCeti.isComplexPositive_detLineCongr_iff`,
-  `TauCeti.isComplexPositiveDual_comp_detLineCongr_iff`,
-  `TauCeti.isComplexPositiveTMulDual_congr_detLineCongr_iff`: complex positivity is invariant under
-  the isomorphisms of determinant lines induced by complex-linear isomorphisms.
-* `TauCeti.IsComplexPositive.neg_one_pow_smul_detLineCongr`,
-  `TauCeti.IsComplexPositiveDual.neg_one_pow_smul_comp_detLineCongr`,
-  `TauCeti.IsComplexPositiveTMulDual.neg_one_pow_smul_congr_detLineCongr`: conjugate-linear
-  isomorphisms multiply complex orientations by `(-1)` to the complex dimension.
-* `TauCeti.isComplexPositive_detLineShortExactEquiv_tmul`: compatibility with short exact
+* {forward}`TauCeti.isComplexPositive_iff`: complex positivity is computed by any complex basis.
+* {forward}`TauCeti.isComplexPositive_iff_of_orientation_eq`: complex positivity is
+  {name}`TauCeti.complexOrientation`, computed by any real basis in that orientation.
+* {forward}`TauCeti.isComplexPositive_ιMulti_of_subsingleton`: the empty exterior product of a zero
+  complex vector space is complex positive.
+* {forward}`TauCeti.IsComplexPositive.exists_pos_smul_eq`,
+  {forward}`TauCeti.IsComplexPositive.not_neg`,
+  {forward}`TauCeti.isComplexPositive_or_isComplexPositive_neg`: complex positivity is an
+  orientation of the line $`\det E`; similarly for $`(\det E)^*` and $`\det E \otimes (\det F)^*`.
+* {forward}`TauCeti.isComplexPositive_detLineCongr_iff`,
+  {forward}`TauCeti.isComplexPositiveDual_comp_detLineCongr_iff`,
+  {forward}`TauCeti.isComplexPositiveTMulDual_congr_detLineCongr_iff`: complex positivity is
+  invariant under the isomorphisms of determinant lines induced by complex-linear isomorphisms.
+* {forward}`TauCeti.IsComplexPositive.neg_one_pow_smul_detLineCongr`,
+  {forward}`TauCeti.IsComplexPositiveDual.neg_one_pow_smul_comp_detLineCongr`,
+  {forward}`TauCeti.IsComplexPositiveTMulDual.neg_one_pow_smul_congr_detLineCongr`: conjugate-linear
+  isomorphisms multiply complex orientations by $`(-1)` to the complex dimension.
+* {forward}`TauCeti.isComplexPositive_detLineShortExactEquiv_tmul`: compatibility with short exact
   sequences.
-* `TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv`: compatibility with four-term exact
-  sequences, hence with stabilizations of complex-linear Fredholm operators.
-* `TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`: compatibility
-  with six-term exact sequences, hence with compositions of complex-linear maps.
+* {forward}`TauCeti.isComplexPositiveTMulDual_detLineFourTermEquiv`: compatibility with four-term
+  exact sequences, hence with stabilizations of complex-linear Fredholm operators.
+* {forward}`TauCeti.exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul`:
+  compatibility with six-term exact sequences, hence with compositions of complex-linear maps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines, and the canonical
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines, and the canonical
   orientation of the determinant line of a complex-linear Fredholm operator).
 -/
 
@@ -144,10 +155,10 @@ theorem ιMulti_complexToRealFamily_eq_normSq_det_smul (b c : Basis (Fin n) ℂ 
     ((b.complexToReal.reindex e).exteriorPower_ιMulti_eq_det_smul (complexToRealFamily ⇑c))
   rwa [hdet, b.coe_complexToReal_reindex_complexRealIndexEquiv] at h
 
-/-- The exterior product of the image under a complex-linear map `f` of the real family underlying
-`u`, followed by the real family underlying `v`, is the exterior product of the real family
-underlying the appended complex family `(f ∘ u, v)`. The real index types may be any of the right
-sizes. -/
+/-- The exterior product of the image under a complex-linear map {lean}`f` of the real family
+underlying {lean}`u`, followed by the real family underlying {lean}`v`, is the exterior product of
+the real family underlying the appended complex family $`(f \circ u, v)`. The real index types may
+be any of the right sizes. -/
 theorem ιMulti_append_comp_complexToRealFamily {a b : ℕ} (f : E →ₗ[ℂ] F) (u : Fin m → E)
     (v : Fin n → F) (ha : a = 2 * m) (hb : b = 2 * n) :
     ExteriorAlgebra.ιMulti ℝ (a + b)
@@ -166,19 +177,21 @@ section Positive
 
 variable {n : ℕ} {x y : detLine ℝ E}
 
-/-- An element of the real determinant line `det E = ⋀^top_ℝ E` of a complex vector space is
-**complex positive** if it is a positive multiple of `b₀ ∧ I • b₀ ∧ b₁ ∧ I • b₁ ∧ ⋯` for a
-complex basis `b` of `E`. Then the same holds for every complex basis
-(`TauCeti.isComplexPositive_iff`). The real bases `(b₀, I • b₀, b₁, I • b₁, …)` are those defining
-the canonical orientation `TauCeti.complexOrientation`, so this is that orientation read on the
-determinant line. -/
+/-- An element of the real determinant line $`\det E = \bigwedge^{\mathrm{top}}_{\mathbb{R}} E` of a
+complex vector space is *complex positive* if it is a positive multiple of
+$`b_0 \land I \cdot b_0 \land b_1 \land I \cdot b_1 \land \cdots` for a complex basis $`b` of
+{lean}`E`. Then the same holds for every complex basis ({forward}`TauCeti.isComplexPositive_iff`).
+The real bases $`(b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots)` are those defining the canonical
+orientation {name}`TauCeti.complexOrientation`, so this is that orientation read on the determinant
+line. -/
 def IsComplexPositive (x : detLine ℝ E) : Prop :=
   ∃ (n : ℕ) (b : Basis (Fin n) ℂ E) (c : ℝ), 0 < c ∧
     (x : ExteriorAlgebra ℝ E) = c • ExteriorAlgebra.ιMulti ℝ (2 * n) (complexToRealFamily ⇑b)
 
-/-- **Complex positivity is computed by any complex basis**: an element of `det E` is complex
-positive exactly when it is a positive multiple of `b₀ ∧ I • b₀ ∧ b₁ ∧ I • b₁ ∧ ⋯` for the given
-complex basis `b`. -/
+/-- *Complex positivity is computed by any complex basis*: an element of $`\det E` is complex
+positive exactly when it is a positive multiple of
+$`b_0 \land I \cdot b_0 \land b_1 \land I \cdot b_1 \land \cdots` for the given complex basis
+{lean}`b`. -/
 theorem isComplexPositive_iff (b : Basis (Fin n) ℂ E) :
     IsComplexPositive x ↔ ∃ c : ℝ, 0 < c ∧
       (x : ExteriorAlgebra ℝ E) =
@@ -191,9 +204,10 @@ theorem isComplexPositive_iff (b : Basis (Fin n) ℂ E) :
     mul_pos hc (Complex.normSq_pos.2 (b.isUnit_det b').ne_zero), ?_⟩
   rw [hx, ιMulti_complexToRealFamily_eq_normSq_det_smul b b', smul_smul]
 
-/-- **Complex positivity is the canonical orientation** `TauCeti.complexOrientation` read on the
-determinant line: for a real basis `e` of `E` in the canonical orientation, an element of `det E` is
-complex positive exactly when it is a positive multiple of `e₀ ∧ e₁ ∧ ⋯`. -/
+/-- *Complex positivity is the canonical orientation* {name}`TauCeti.complexOrientation` read on the
+determinant line: for a real basis {lean}`e` of {lean}`E` in the canonical orientation, an element
+of $`\det E` is complex positive exactly when it is a positive multiple of
+$`e_0 \land e_1 \land \cdots`. -/
 theorem isComplexPositive_iff_of_orientation_eq [FiniteDimensional ℂ E]
     {e : Basis (Fin (2 * finrank ℂ E)) ℝ E} (he : e.orientation = complexOrientation E) :
     IsComplexPositive x ↔ ∃ c : ℝ, 0 < c ∧
@@ -212,10 +226,11 @@ theorem isComplexPositive_iff_of_orientation_eq [FiniteDimensional ℂ E]
     fun ⟨c, hc, hx⟩ ↦ ⟨c * e₀.det e, mul_pos hc hdet, by rw [hx, smul_smul]⟩⟩
   rw [hx, smul_smul, div_mul_cancel₀ _ hdet.ne']
 
-/-- An element of `det F` whose image in the exterior algebra is a positive multiple of the exterior
-product of the image under a complex-linear map `f` of the real family underlying `u`, followed by
-the real family underlying `v`, is complex positive when `(f ∘ u, v)` is a complex basis `bF`. This
-is the complex positive element of the determinant line of the middle term of an exact sequence. -/
+/-- An element of $`\det F` whose image in the exterior algebra is a positive multiple of the
+exterior product of the image under a complex-linear map {lean}`f` of the real family underlying
+{lean}`u`, followed by the real family underlying {lean}`v`, is complex positive when
+$`(f \circ u, v)` is a complex basis {lean}`bF`. This is the complex positive element of the
+determinant line of the middle term of an exact sequence. -/
 theorem isComplexPositive_of_coe_eq_smul_ιMulti_append {m a b : ℕ} (f : E →ₗ[ℂ] F)
     {u : Fin m → E} {v : Fin n → F} (bF : Basis (Fin (m + n)) ℂ F)
     (hbF : ⇑bF = Fin.append (f ∘ u) v) (ha : a = 2 * m) (hb : b = 2 * n) {x : detLine ℝ F}
@@ -233,7 +248,7 @@ theorem IsComplexPositive.smul (hx : IsComplexPositive x) {c : ℝ} (hc : 0 < c)
   obtain ⟨n, b, d, hd, hx⟩ := hx
   exact ⟨n, b, c * d, mul_pos hc hd, by rw [Submodule.coe_smul, hx, smul_smul]⟩
 
-/-- A complex positive element of `det E` is nonzero. -/
+/-- A complex positive element of $`\det E` is nonzero. -/
 theorem IsComplexPositive.ne_zero (hx : IsComplexPositive x) : x ≠ 0 := by
   obtain ⟨n, b, c, hc, hx⟩ := hx
   have hb :
@@ -246,8 +261,9 @@ theorem IsComplexPositive.ne_zero (hx : IsComplexPositive x) : x ≠ 0 := by
   exact hb (hx.resolve_left hc.ne')
 
 omit [IsScalarTower ℝ ℂ E] in
-/-- The exterior product `b₀ ∧ I • b₀ ∧ b₁ ∧ I • b₁ ∧ ⋯` of the real family underlying a complex
-basis `b`, as an element of `det E`, is complex positive. -/
+/-- The exterior product $`b_0 \land I \cdot b_0 \land b_1 \land I \cdot b_1 \land \cdots` of the
+real family underlying a complex basis {lean}`b`, as an element of $`\det E`, is complex positive.
+-/
 theorem isComplexPositive_ιMulti_complexToRealFamily (b : Basis (Fin n) ℂ E)
     (h : finrank ℝ E = 2 * n) :
     IsComplexPositive (exteriorPower.ιMulti ℝ _ (complexToRealFamily ⇑b ∘ Fin.cast h)) :=
@@ -261,8 +277,9 @@ theorem isComplexPositive_ιMulti_of_subsingleton [Subsingleton E]
   have h : finrank ℝ E = 2 * 0 := finrank_zero_of_subsingleton
   convert isComplexPositive_ιMulti_complexToRealFamily (Basis.empty E : Basis (Fin 0) ℂ E) h
 
-/-- The exterior product of the image under a complex-linear map `f` of the real family underlying
-a family `v` is complex positive in `det F` when `f ∘ v` is a complex basis `b` of `F`. -/
+/-- The exterior product of the image under a complex-linear map {lean}`f` of the real family
+underlying a family {lean}`v` is complex positive in $`\det F` when $`f \circ v` is a complex basis
+{lean}`b` of {lean}`F`. -/
 theorem isComplexPositive_ιMulti_comp_complexToRealFamily (f : E →ₗ[ℂ] F) {v : Fin n → E}
     (b : Basis (Fin n) ℂ F) (hv : f ∘ v = b) (h : finrank ℝ F = 2 * n) :
     IsComplexPositive
@@ -276,7 +293,7 @@ theorem exists_isComplexPositive [FiniteDimensional ℂ E] : ∃ x : detLine ℝ
   ⟨_, isComplexPositive_ιMulti_complexToRealFamily (finBasis ℂ E)
     finrank_real_eq_two_mul_finrank_complex⟩
 
-/-- Two complex positive elements of `det E` differ by a positive factor. -/
+/-- Two complex positive elements of $`\det E` differ by a positive factor. -/
 theorem IsComplexPositive.exists_pos_smul_eq (hx : IsComplexPositive x) (hy : IsComplexPositive y) :
     ∃ c : ℝ, 0 < c ∧ y = c • x := by
   obtain ⟨n, b, c, hc, hx⟩ := hx
@@ -285,12 +302,12 @@ theorem IsComplexPositive.exists_pos_smul_eq (hx : IsComplexPositive x) (hy : Is
   rw [Submodule.coe_smul, hx, hy, smul_smul, div_mul_cancel₀ _ hc.ne']
 
 /-- The negative of a complex positive element is not complex positive: complex positivity is an
-orientation of `det E`, not a vacuous condition. -/
+orientation of $`\det E`, not a vacuous condition. -/
 theorem IsComplexPositive.not_neg (hx : IsComplexPositive x) : ¬ IsComplexPositive (-x) :=
   not_neg_of_exists_pos_smul_eq (fun _ ↦ ne_zero) (fun _ _ ↦ exists_pos_smul_eq) hx
 
-/-- Exactly one of `x` and `-x` is complex positive for each nonzero element `x` of the line
-`det E`; that at most one is follows from `TauCeti.IsComplexPositive.not_neg`. -/
+/-- Exactly one of {lean}`x` and $`-x` is complex positive for each nonzero element {lean}`x` of the
+line $`\det E`; that at most one is follows from {name}`TauCeti.IsComplexPositive.not_neg`. -/
 theorem isComplexPositive_or_isComplexPositive_neg [FiniteDimensional ℂ E] (hx : x ≠ 0) :
     IsComplexPositive x ∨ IsComplexPositive (-x) := by
   have : Module.Finite ℝ E := Module.Finite.trans ℂ E
@@ -305,9 +322,9 @@ section Dual
 
 variable {x : detLine ℝ E} {φ ψ : Dual ℝ (detLine ℝ E)}
 
-/-- A functional on the real determinant line of a complex vector space is **complex positive** if
-it is positive on every complex positive element. For finite-dimensional `E`, these functionals form
-the half-line of the dual orientation of `(det E)^*`. -/
+/-- A functional on the real determinant line of a complex vector space is *complex positive* if it
+is positive on every complex positive element. For finite-dimensional {lean}`E`, these functionals
+form the half-line of the dual orientation of $`(\det E)^*`. -/
 def IsComplexPositiveDual (φ : Dual ℝ (detLine ℝ E)) : Prop :=
   ∀ x : detLine ℝ E, IsComplexPositive x → 0 < φ x
 
@@ -319,7 +336,7 @@ theorem IsComplexPositive.isComplexPositiveDual_iff (hx : IsComplexPositive x) :
   rw [map_smul, smul_eq_mul]
   exact mul_pos hc h
 
-/-- A functional taking the value `1` at a complex positive element is complex positive. -/
+/-- A functional taking the value $`1` at a complex positive element is complex positive. -/
 theorem IsComplexPositive.isComplexPositiveDual_of_apply_eq_one (hx : IsComplexPositive x)
     (hφ : φ x = 1) : IsComplexPositiveDual φ :=
   hx.isComplexPositiveDual_iff.2 (hφ ▸ one_pos)
@@ -347,7 +364,7 @@ theorem IsComplexPositiveDual.ne_zero [FiniteDimensional ℂ E] (hφ : IsComplex
   rintro rfl
   exact (hφ x hx).ne' rfl
 
-/-- Two complex positive functionals on `det E` differ by a positive factor. -/
+/-- Two complex positive functionals on $`\det E` differ by a positive factor. -/
 theorem IsComplexPositiveDual.exists_pos_smul_eq [FiniteDimensional ℂ E]
     (hφ : IsComplexPositiveDual φ) (hψ : IsComplexPositiveDual ψ) :
     ∃ c : ℝ, 0 < c ∧ ψ = c • φ := by
@@ -361,8 +378,9 @@ theorem IsComplexPositiveDual.not_neg [FiniteDimensional ℂ E] (hφ : IsComplex
     ¬ IsComplexPositiveDual (-φ) :=
   not_neg_of_exists_pos_smul_eq (fun _ ↦ ne_zero) (fun _ _ ↦ exists_pos_smul_eq) hφ
 
-/-- Exactly one of `φ` and `-φ` is complex positive for each nonzero functional `φ` on `det E`;
-that at most one is follows from `TauCeti.IsComplexPositiveDual.not_neg`. -/
+/-- Exactly one of {lean}`φ` and $`-\varphi` is complex positive for each nonzero functional
+{lean}`φ` on $`\det E`; that at most one is follows from
+{name}`TauCeti.IsComplexPositiveDual.not_neg`. -/
 theorem isComplexPositiveDual_or_isComplexPositiveDual_neg [FiniteDimensional ℂ E] (hφ : φ ≠ 0) :
     IsComplexPositiveDual φ ∨ IsComplexPositiveDual (-φ) := by
   have : Module.Finite ℝ E := Module.Finite.trans ℂ E
@@ -376,16 +394,17 @@ section TMulDual
 
 variable {t s : detLine ℝ E ⊗[ℝ] Dual ℝ (detLine ℝ F)}
 
-/-- An element of `det E ⊗ (det F)^*`, the shape of the determinant line
-`det (ker T) ⊗ (det (coker T))^*` of a linear map, is **complex positive** if it is `x ⊗ φ` for a
-complex positive `x ∈ det E` and a complex positive functional `φ` on `det F`. -/
+/-- An element of $`\det E \otimes (\det F)^*`, the shape of the determinant line
+$`\det(\ker T) \otimes (\det(\operatorname{coker} T))^*` of a linear map, is *complex positive* if
+it is $`x \otimes \varphi` for a complex positive $`x \in \det E` and a complex positive functional
+$`\varphi` on $`\det F`. -/
 def IsComplexPositiveTMulDual (t : detLine ℝ E ⊗[ℝ] Dual ℝ (detLine ℝ F)) : Prop :=
   ∃ (x : detLine ℝ E) (φ : Dual ℝ (detLine ℝ F)), IsComplexPositive x ∧
     IsComplexPositiveDual φ ∧ t = x ⊗ₜ φ
 
 omit [IsScalarTower ℝ ℂ E] [IsScalarTower ℝ ℂ F] in
-/-- An element of `det E ⊗ (det F)^*` is complex positive exactly when it is `x ⊗ φ` for a complex
-positive `x` and a complex positive functional `φ`. -/
+/-- An element of $`\det E \otimes (\det F)^*` is complex positive exactly when it is
+$`x \otimes \varphi` for a complex positive $`x` and a complex positive functional $`\varphi`. -/
 theorem isComplexPositiveTMulDual_iff :
     IsComplexPositiveTMulDual t ↔ ∃ (x : detLine ℝ E) (φ : Dual ℝ (detLine ℝ F)),
       IsComplexPositive x ∧ IsComplexPositiveDual φ ∧ t = x ⊗ₜ φ :=
@@ -400,7 +419,7 @@ theorem IsComplexPositive.isComplexPositiveTMulDual_tmul {x : detLine ℝ E}
   ⟨x, φ, hx, hφ, rfl⟩
 
 /-- Every pair of finite-dimensional complex vector spaces has a complex positive element of
-`det E ⊗ (det F)^*`. -/
+$`\det E \otimes (\det F)^*`. -/
 theorem exists_isComplexPositiveTMulDual [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] :
     ∃ t : detLine ℝ E ⊗[ℝ] Dual ℝ (detLine ℝ F), IsComplexPositiveTMulDual t := by
   obtain ⟨x, hx⟩ := exists_isComplexPositive (E := E)
@@ -408,14 +427,14 @@ theorem exists_isComplexPositiveTMulDual [FiniteDimensional ℂ E] [FiniteDimens
   exact ⟨_, hx.isComplexPositiveTMulDual_tmul hφ⟩
 
 omit [IsScalarTower ℝ ℂ E] [IsScalarTower ℝ ℂ F] in
-/-- A positive multiple of a complex positive element of `det E ⊗ (det F)^*` is complex
+/-- A positive multiple of a complex positive element of $`\det E \otimes (\det F)^*` is complex
 positive. -/
 theorem IsComplexPositiveTMulDual.smul (ht : IsComplexPositiveTMulDual t) {c : ℝ} (hc : 0 < c) :
     IsComplexPositiveTMulDual (c • t) := by
   obtain ⟨x, φ, hx, hφ, rfl⟩ := ht
   exact ⟨c • x, φ, hx.smul hc, hφ, (smul_tmul' c x φ).symm⟩
 
-/-- Two complex positive elements of `det E ⊗ (det F)^*` differ by a positive factor. -/
+/-- Two complex positive elements of $`\det E \otimes (\det F)^*` differ by a positive factor. -/
 theorem IsComplexPositiveTMulDual.exists_pos_smul_eq [FiniteDimensional ℂ F]
     (ht : IsComplexPositiveTMulDual t) (hs : IsComplexPositiveTMulDual s) :
     ∃ c : ℝ, 0 < c ∧ s = c • t := by
@@ -425,7 +444,9 @@ theorem IsComplexPositiveTMulDual.exists_pos_smul_eq [FiniteDimensional ℂ F]
   obtain ⟨b, hb, rfl⟩ := hφ.exists_pos_smul_eq hψ
   exact ⟨a * b, mul_pos ha hb, smul_tmul_smul a b x φ⟩
 
-/-- A complex positive element of `det E ⊗ (det F)^*` is nonzero, for finite-dimensional `F`. -/
+/-- A complex positive element of $`\det E \otimes (\det F)^*` is nonzero, for finite-dimensional
+{lean}`F`.
+-/
 theorem IsComplexPositiveTMulDual.ne_zero [FiniteDimensional ℂ F]
     (ht : IsComplexPositiveTMulDual t) : t ≠ 0 := by
   obtain ⟨x, φ, hx, hφ, rfl⟩ := ht
@@ -438,14 +459,15 @@ theorem IsComplexPositiveTMulDual.ne_zero [FiniteDimensional ℂ F]
     one_mul, map_zero] at h'
   exact (hφ y hy).ne' h'
 
-/-- The negative of a complex positive element of `det E ⊗ (det F)^*` is not complex positive. -/
+/-- The negative of a complex positive element of $`\det E \otimes (\det F)^*` is not complex
+positive. -/
 theorem IsComplexPositiveTMulDual.not_neg [FiniteDimensional ℂ F]
     (ht : IsComplexPositiveTMulDual t) : ¬ IsComplexPositiveTMulDual (-t) :=
   not_neg_of_exists_pos_smul_eq (fun _ ↦ ne_zero) (fun _ _ ↦ exists_pos_smul_eq) ht
 
-/-- Exactly one of `t` and `-t` is complex positive for each nonzero element `t` of the line
-`det E ⊗ (det F)^*`; that at most one is follows from
-`TauCeti.IsComplexPositiveTMulDual.not_neg`. -/
+/-- Exactly one of {lean}`t` and $`-t` is complex positive for each nonzero element {lean}`t` of the
+line $`\det E \otimes (\det F)^*`; that at most one is follows from
+{name}`TauCeti.IsComplexPositiveTMulDual.not_neg`. -/
 theorem isComplexPositiveTMulDual_or_isComplexPositiveTMulDual_neg [FiniteDimensional ℂ E]
     [FiniteDimensional ℂ F] (ht : t ≠ 0) :
     IsComplexPositiveTMulDual t ∨ IsComplexPositiveTMulDual (-t) := by
@@ -474,9 +496,9 @@ theorem IsComplexPositive.detLineCongr {x : detLine ℝ E} (hx : IsComplexPositi
   rw [Basis.coe_map, ← e.coe_toLinearMap, complexToRealFamily_comp]
   simp [hx]
 
-/-- **Complex positivity is invariant under complex-linear isomorphisms**: the isomorphism of real
-determinant lines induced by a complex-linear isomorphism `e` maps an element to a complex positive
-element exactly when the element is complex positive. -/
+/-- *Complex positivity is invariant under complex-linear isomorphisms*: the isomorphism of real
+determinant lines induced by a complex-linear isomorphism {lean}`e` maps an element to a complex
+positive element exactly when the element is complex positive. -/
 @[simp]
 theorem isComplexPositive_detLineCongr_iff (e : E ≃ₗ[ℂ] F) {x : detLine ℝ E} :
     IsComplexPositive (LinearEquiv.detLineCongr (e.restrictScalars ℝ) x) ↔ IsComplexPositive x := by
@@ -495,9 +517,9 @@ theorem isComplexPositiveDual_comp_detLineCongr_iff (e : E ≃ₗ[ℂ] F)
   obtain ⟨x, rfl⟩ := (LinearEquiv.detLineCongr (e.restrictScalars ℝ)).surjective y
   exact hφ x ((isComplexPositive_detLineCongr_iff e).1 hy)
 
-/-- The isomorphism `det E ⊗ (det F)^* ≃ det E' ⊗ (det F')^*` induced by complex-linear
-isomorphisms `e₁ : E ≃ E'` and `e₂ : F ≃ F'`, the shape of `LinearMap.detLineCongr`, maps complex
-positive elements to complex positive elements. -/
+/-- The isomorphism $`\det E \otimes (\det F)^* \simeq \det E' \otimes (\det F')^*` induced by
+complex-linear isomorphisms $`e_1 : E \simeq E'` and $`e_2 : F \simeq F'`, the shape of
+{name}`LinearMap.detLineCongr`, maps complex positive elements to complex positive elements. -/
 theorem IsComplexPositiveTMulDual.congr_detLineCongr {t : detLine ℝ E ⊗[ℝ] Dual ℝ (detLine ℝ F)}
     (ht : IsComplexPositiveTMulDual t) (e₁ : E ≃ₗ[ℂ] E') (e₂ : F ≃ₗ[ℂ] F') :
     IsComplexPositiveTMulDual (TensorProduct.congr
@@ -512,11 +534,11 @@ theorem IsComplexPositiveTMulDual.congr_detLineCongr {t : detLine ℝ E ⊗[ℝ]
   rw [hφ']
   exact (isComplexPositiveDual_comp_detLineCongr_iff e₂.symm).2 hφ
 
-/-- **Complex positivity of `det E ⊗ (det F)^*` is invariant under complex-linear isomorphisms**:
-the isomorphism `det E ⊗ (det F)^* ≃ det E' ⊗ (det F')^*` induced by complex-linear isomorphisms
-`e₁ : E ≃ E'` and `e₂ : F ≃ F'` maps an element to a complex positive element exactly when the
-element is complex positive. The second factor is stated in simp normal form, the dual of the
-isomorphism induced by `e₂.symm`. -/
+/-- *Complex positivity of $`\det E \otimes (\det F)^*` is invariant under complex-linear
+isomorphisms*: the isomorphism $`\det E \otimes (\det F)^* \simeq \det E' \otimes (\det F')^*`
+induced by complex-linear isomorphisms $`e_1 : E \simeq E'` and $`e_2 : F \simeq F'` maps an element
+to a complex positive element exactly when the element is complex positive. The second factor is
+stated in simp normal form, the dual of the isomorphism induced by {lean}`e₂.symm`. -/
 @[simp]
 theorem isComplexPositiveTMulDual_congr_detLineCongr_iff (e₁ : E ≃ₗ[ℂ] E') (e₂ : F ≃ₗ[ℂ] F')
     {t : detLine ℝ E ⊗[ℝ] Dual ℝ (detLine ℝ F)} :
@@ -539,9 +561,10 @@ section Conj
 variable {n : ℕ}
 
 omit [IsScalarTower ℝ ℂ E] [IsScalarTower ℝ ℂ F] in
-/-- A real-linear map anticommuting with `I` maps the real family `(v₀, I • v₀, v₁, …)` underlying
-`v` to that underlying `g ∘ v` with every second vector negated, so it maps the exterior product of
-the first to `(-1) ^ n` times that of the second. -/
+/-- A real-linear map anticommuting with $`I` maps the real family
+$`(v_0, I \cdot v_0, v_1, \ldots)` underlying {lean}`v` to that underlying $`g \circ v` with every
+second vector negated, so it maps the exterior product of the first to $`(-1)^n` times that of the
+second. -/
 private theorem map_ιMulti_complexToRealFamily_of_map_I_smul (g : E →ₗ[ℝ] F)
     (hg : ∀ x, g (Complex.I • x) = -(Complex.I • g x)) (v : Fin n → E) :
     ExteriorAlgebra.map g (ExteriorAlgebra.ιMulti ℝ (2 * n) (complexToRealFamily v)) =
@@ -556,10 +579,10 @@ private theorem map_ιMulti_complexToRealFamily_of_map_I_smul (g : E →ₗ[ℝ]
     simp [s, Fin.prod_univ_two]
   rw [ExteriorAlgebra.map_apply_ιMulti, hv, AlternatingMap.map_smul_univ, hs]
 
-/-- **A conjugate-linear isomorphism reverses the complex orientation `(-1) ^ n` times**: the
-isomorphism of real determinant lines induced by a real-linear isomorphism `g` anticommuting with
-`I` maps a complex positive element to `(-1) ^ n` times a complex positive element,
-`n = finrank ℂ E`. -/
+/-- *A conjugate-linear isomorphism reverses the complex orientation $`(-1)^n` times*: the
+isomorphism of real determinant lines induced by a real-linear isomorphism {lean}`g` anticommuting
+with $`I` maps a complex positive element to $`(-1)^n` times a complex positive element,
+$`n = \operatorname{finrank}(\mathbb{C}, E)`. -/
 theorem IsComplexPositive.neg_one_pow_smul_detLineCongr [FiniteDimensional ℂ E]
     {x : detLine ℝ E} (hx : IsComplexPositive x) (g : E ≃ₗ[ℝ] F)
     (hg : ∀ x, g (Complex.I • x) = -(Complex.I • g x)) :
@@ -575,8 +598,8 @@ theorem IsComplexPositive.neg_one_pow_smul_detLineCongr [FiniteDimensional ℂ E
   simp
 
 /-- Pulling a complex positive functional back along the isomorphism of real determinant lines
-induced by a conjugate-linear isomorphism `g` gives `(-1) ^ n` times a complex positive functional,
-`n = finrank ℂ F`. -/
+induced by a conjugate-linear isomorphism {lean}`g` gives $`(-1)^n` times a complex positive
+functional, $`n = \operatorname{finrank}(\mathbb{C}, F)`. -/
 theorem IsComplexPositiveDual.neg_one_pow_smul_comp_detLineCongr [FiniteDimensional ℂ F]
     {φ : Dual ℝ (detLine ℝ E)} (hφ : IsComplexPositiveDual φ) (g : F ≃ₗ[ℝ] E)
     (hg : ∀ x, g (Complex.I • x) = -(Complex.I • g x)) :
@@ -587,10 +610,10 @@ theorem IsComplexPositiveDual.neg_one_pow_smul_comp_detLineCongr [FiniteDimensio
     LinearEquiv.coe_toLinearMap, ← map_smul]
   exact (hy.neg_one_pow_smul_detLineCongr g hg).isComplexPositiveDual_iff.1 hφ
 
-/-- The isomorphism `det E ⊗ (det F)^* ≃ det E' ⊗ (det F')^*` induced by conjugate-linear
-isomorphisms `e₁ : E ≃ E'` and `e₂ : F ≃ F'`, the shape of `LinearMap.detLineCongr`, maps a
-complex positive element to `(-1) ^ (m + n)` times a complex positive element, where `m` and `n`
-are the complex dimensions of `E` and `F`. -/
+/-- The isomorphism $`\det E \otimes (\det F)^* \simeq \det E' \otimes (\det F')^*` induced by
+conjugate-linear isomorphisms $`e_1 : E \simeq E'` and $`e_2 : F \simeq F'`, the shape of
+{name}`LinearMap.detLineCongr`, maps a complex positive element to $`(-1)^{m + n}` times a complex
+positive element, where $`m` and $`n` are the complex dimensions of {lean}`E` and {lean}`F`. -/
 theorem IsComplexPositiveTMulDual.neg_one_pow_smul_congr_detLineCongr {E' F' : Type*}
     [AddCommGroup E'] [Module ℂ E'] [Module ℝ E'] [IsScalarTower ℝ ℂ E']
     [AddCommGroup F'] [Module ℂ F'] [Module ℝ F'] [IsScalarTower ℝ ℂ F']
@@ -626,10 +649,11 @@ variable {U V W : Type*} [AddCommGroup U] [Module ℂ U] [Module ℝ U] [IsScala
   [FiniteDimensional ℝ U] [FiniteDimensional ℝ W]
   {f : U →ₗ[ℂ] V} {g : V →ₗ[ℂ] W}
 
-/-- **Short exact sequences respect complex orientations.** For a short exact sequence
-`0 → U → V → W → 0` of complex vector spaces and complex-linear maps, the identification
-`det U ⊗ det W ≃ det V` of real determinant lines (`TauCeti.detLineShortExactEquiv`) sends `x ⊗ y`,
-for complex positive `x` and `y`, to a complex positive element. -/
+/-- *Short exact sequences respect complex orientations.* For a short exact sequence
+$`0 \to U \to V \to W \to 0` of complex vector spaces and complex-linear maps, the identification
+$`\det U \otimes \det W \simeq \det V` of real determinant lines
+({name}`TauCeti.detLineShortExactEquiv`) sends $`x \otimes y`, for complex positive {lean}`x` and
+{lean}`y`, to a complex positive element. -/
 theorem isComplexPositive_detLineShortExactEquiv_tmul
     (hf : Function.Injective (f.restrictScalars ℝ))
     (hfg : Function.Exact (f.restrictScalars ℝ) (g.restrictScalars ℝ))
@@ -669,13 +693,15 @@ variable {A B C D : Type*} [AddCommGroup A] [Module ℂ A] [Module ℝ A] [IsSca
   [FiniteDimensional ℝ A] [FiniteDimensional ℝ C]
   {f : A →ₗ[ℂ] B} {g : B →ₗ[ℂ] C} {h : C →ₗ[ℂ] D}
 
-/-- **Four-term exact sequences respect complex orientations.** For an exact sequence
-`0 → A → B → C → D → 0` of complex vector spaces and complex-linear maps, the identification
-`det B ⊗ (det C)^* ≃ det A ⊗ (det D)^*` of real determinant lines (`TauCeti.detLineFourTermEquiv`)
-sends complex positive elements to complex positive elements. For the exact sequence
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → coker D₁ → 0` of a complex stabilization of a complex-linear
-operator `D₁`, this says that the complex orientation of `det (ker D₁) ⊗ (det (coker D₁))^*` is the
-one induced by the complex orientations of the stabilized kernel and of the stabilizing space. -/
+/-- *Four-term exact sequences respect complex orientations.* For an exact sequence
+$`0 \to A \to B \to C \to D \to 0` of complex vector spaces and complex-linear maps, the
+identification $`\det B \otimes (\det C)^* \simeq \det A \otimes (\det D)^*` of real determinant
+lines ({name}`TauCeti.detLineFourTermEquiv`) sends complex positive elements to complex positive
+elements. For the exact sequence
+$`0 \to \ker D_1 \to \ker(\operatorname{coprod}(D_1, D_2)) \to \Lambda \to \operatorname{coker} D_1 \to 0`
+of a complex stabilization of a complex-linear operator $`D_1`, this says that the complex
+orientation of $`\det(\ker D_1) \otimes (\det(\operatorname{coker} D_1))^*` is the one induced by
+the complex orientations of the stabilized kernel and of the stabilizing space. -/
 theorem isComplexPositiveTMulDual_detLineFourTermEquiv
     (hf : Function.Injective (f.restrictScalars ℝ))
     (hfg : Function.Exact (f.restrictScalars ℝ) (g.restrictScalars ℝ))
@@ -746,14 +772,16 @@ theorem isComplexPositiveTMulDual_detLineFourTermEquiv
     (mul_pos hc (hφ γ hγpos))) (hδpos.isComplexPositiveDual_of_apply_eq_one hξ)
   exact isComplexPositive_ιMulti_complexToRealFamily bA hA₂
 
-/-- **Four-term exact sequences isomorphic to complex ones respect complex orientations.** Let
-`0 → A' → B' → C → D' → 0` be an exact sequence of real vector spaces, isomorphic through real
-isomorphisms `eA`, `eB` and `eD`, and the identity of `C`, to the real restriction of an exact
-sequence `0 → A → B → C → D → 0` of complex vector spaces and complex-linear maps. Then the
-identification `det B' ⊗ (det C)^* ≃ det A' ⊗ (det D')^*` (`TauCeti.detLineFourTermEquiv`) sends
-the image of a complex positive element of `det B ⊗ (det C)^*` to the image of a complex positive
-element of `det A ⊗ (det D)^*`. This is how complex orientations pass to sequences, such as the
-kernel sequence of a stabilized Fredholm operator, whose terms are formed with real scalars. -/
+/-- *Four-term exact sequences isomorphic to complex ones respect complex orientations.* Let
+$`0 \to A' \to B' \to C \to D' \to 0` be an exact sequence of real vector spaces, isomorphic through
+real isomorphisms {lean}`eA`, {lean}`eB` and {lean}`eD`, and the identity of {lean}`C`, to the real
+restriction of an exact sequence $`0 \to A \to B \to C \to D \to 0` of complex vector spaces and
+complex-linear maps. Then the identification
+$`\det B' \otimes (\det C)^* \simeq \det A' \otimes (\det D')^*`
+({name}`TauCeti.detLineFourTermEquiv`) sends the image of a complex positive element of
+$`\det B \otimes (\det C)^*` to the image of a complex positive element of
+$`\det A \otimes (\det D)^*`. This is how complex orientations pass to sequences, such as the kernel
+sequence of a stabilized Fredholm operator, whose terms are formed with real scalars. -/
 theorem isComplexPositiveTMulDual_detLineFourTermEquiv_of_congr
     (hf : Function.Injective (f.restrictScalars ℝ))
     (hfg : Function.Exact (f.restrictScalars ℝ) (g.restrictScalars ℝ))
@@ -788,11 +816,11 @@ section SixTerm
 
 variable {E' F' : Type*} [AddCommGroup E'] [Module ℝ E'] [AddCommGroup F'] [Module ℝ F']
 
-/-- The exterior product of the image under `g` of `e ∘ u`, followed by `e' ∘ v`, is carried by
-`e'⁻¹` to a complex positive element when `(f ∘ u, v)` is a complex basis, for real isomorphisms
-`e` and `e'` intertwining the complex-linear `f` with the real-linear `g`. This is a complex
-positive element of the determinant line of the middle term of an exact sequence, transported
-from a complex sequence to an isomorphic real one. -/
+/-- The exterior product of the image under {lean}`g` of $`e \circ u`, followed by $`e' \circ v`, is
+carried by $`e'^{-1}` to a complex positive element when $`(f \circ u, v)` is a complex basis, for
+real isomorphisms {lean}`e` and {lean}`e'` intertwining the complex-linear {lean}`f` with the
+real-linear {lean}`g`. This is a complex positive element of the determinant line of the middle term
+of an exact sequence, transported from a complex sequence to an isomorphic real one. -/
 private theorem isComplexPositive_detLineCongr_symm_ιMulti_append {m n a b : ℕ}
     {f : E →ₗ[ℂ] F} {g : E' →ₗ[ℝ] F'} (e : E ≃ₗ[ℝ] E') (e' : F ≃ₗ[ℝ] F')
     (h : g ∘ₗ e.toLinearMap = e'.toLinearMap ∘ₗ f.restrictScalars ℝ) {u : Fin m → E}
@@ -809,10 +837,10 @@ private theorem isComplexPositive_detLineCongr_symm_ιMulti_append {m n a b : �
   funext i
   refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) i <;> simp [hp]
 
-/-- The exterior product of `g ∘ e ∘ u` is carried by `e'⁻¹` to a complex positive element when
-`f ∘ u` is a complex basis, for real isomorphisms `e` and `e'` intertwining the complex-linear `f`
-with the real-linear `g`. This is the case of `isComplexPositive_detLineCongr_symm_ιMulti_append`
-with an empty second family `v`. -/
+/-- The exterior product of $`g \circ e \circ u` is carried by $`e'^{-1}` to a complex positive
+element when $`f \circ u` is a complex basis, for real isomorphisms {lean}`e` and {lean}`e'`
+intertwining the complex-linear {lean}`f` with the real-linear {lean}`g`. This is the case of
+{name}`isComplexPositive_detLineCongr_symm_ιMulti_append` with an empty second family $`v`. -/
 private theorem isComplexPositive_detLineCongr_symm_ιMulti_comp {n : ℕ} {f : E →ₗ[ℂ] F}
     {g : E' →ₗ[ℝ] F'} (e : E ≃ₗ[ℝ] E') (e' : F ≃ₗ[ℝ] F')
     (h : g ∘ₗ e.toLinearMap = e'.toLinearMap ∘ₗ f.restrictScalars ℝ) {u : Fin n → E}
@@ -844,16 +872,17 @@ variable {A₁ A₂ A₃ A₄ A₅ A₆ : Type*}
   {g₁ : B₁ →ₗ[ℝ] B₂} {g₂ : B₂ →ₗ[ℝ] B₃} {g₃ : B₃ →ₗ[ℝ] B₄} {g₄ : B₄ →ₗ[ℝ] B₅}
   {g₅ : B₅ →ₗ[ℝ] B₆}
 
-/-- **Six-term exact sequences isomorphic to complex ones respect complex orientations.** Let
-`0 → B₁ → B₂ → B₃ → B₄ → B₅ → B₆ → 0` be an exact sequence of real vector spaces, isomorphic
-through real isomorphisms `eᵢ : Aᵢ ≃ Bᵢ` to the real restriction of an exact sequence
-`0 → A₁ → ⋯ → A₆ → 0` of complex vector spaces and complex-linear maps. Then the identification
-`det B₂ ⊗ (det B₅)^* ≃ (det B₁ ⊗ (det B₄)^*) ⊗ (det B₃ ⊗ (det B₆)^*)`
-(`TauCeti.detLineSixTermEquiv`) sends the transport of a complex positive element of
-`det A₂ ⊗ (det A₅)^*` to the tensor product of the transports of complex positive elements of
-`det A₁ ⊗ (det A₄)^*` and of `det A₃ ⊗ (det A₆)^*`. With all `eᵢ` the identity, this says that
-`TauCeti.detLineSixTermEquiv` respects complex orientations for exact sequences of complex vector
-spaces. -/
+/-- *Six-term exact sequences isomorphic to complex ones respect complex orientations.* Let
+$`0 \to B_1 \to B_2 \to B_3 \to B_4 \to B_5 \to B_6 \to 0` be an exact sequence of real vector
+spaces, isomorphic through real isomorphisms $`e_i : A_i \simeq B_i` to the real restriction of an
+exact sequence $`0 \to A_1 \to \cdots \to A_6 \to 0` of complex vector spaces and complex-linear
+maps. Then the identification
+$`\det B_2 \otimes (\det B_5)^* \simeq (\det B_1 \otimes (\det B_4)^*) \otimes (\det B_3 \otimes (\det B_6)^*)`
+({name}`TauCeti.detLineSixTermEquiv`) sends the transport of a complex positive element of
+$`\det A_2 \otimes (\det A_5)^*` to the tensor product of the transports of complex positive
+elements of $`\det A_1 \otimes (\det A_4)^*` and of $`\det A_3 \otimes (\det A_6)^*`. With all
+$`e_i` the identity, this says that {name}`TauCeti.detLineSixTermEquiv` respects complex
+orientations for exact sequences of complex vector spaces. -/
 theorem exists_isComplexPositiveTMulDual_detLineSixTermEquiv_congr_eq_tmul
     (hg₁ : Function.Injective g₁) (hg₁₂ : Function.Exact g₁ g₂) (hg₂₃ : Function.Exact g₂ g₃)
     (hg₃₄ : Function.Exact g₃ g₄) (hg₄₅ : Function.Exact g₄ g₅) (hg₅ : Function.Surjective g₅)

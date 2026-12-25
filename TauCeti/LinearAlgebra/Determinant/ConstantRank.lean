@@ -11,28 +11,34 @@ public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import TauCeti.LinearAlgebra.Determinant.Projective.Basic
 public import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants on finite projective modules of constant rank
 
-Let `M` be a finite projective module over a commutative ring `R` whose rank
-`Module.rankAtStalk M` is the constant `d`. Localizing at a maximal ideal `𝔪` makes `M` free of
-rank `d` over `R_𝔪`, and the determinant `LinearMap.projectiveDet` commutes with this base change
-(`LinearMap.projectiveDet_baseChange`). Identities between determinants can therefore be checked
-over the local rings `R_𝔪`, where they are the identities for the determinant of a free module.
+Let $`M` be a finite projective module over a commutative ring $`R` whose rank
+{name}`Module.rankAtStalk` of $`M` is the constant $`d`. Localizing at a maximal ideal
+$`\mathfrak{m}` makes $`M` free of rank $`d` over $`R_{\mathfrak{m}}`, and the determinant
+{name}`LinearMap.projectiveDet` commutes with this base change
+({name}`LinearMap.projectiveDet_baseChange`). Identities between determinants can therefore be
+checked over the local rings $`R_{\mathfrak{m}}`, where they are the identities for the determinant
+of a free module.
 
-This gives the scaling law `projectiveDet (c • f) = c ^ d * projectiveDet f`, which for an
-invertible module (`d = 1`) and for the top exterior power of a module of rank `d` is the input
-for the norm of invertible modules. When `d = 1` every endomorphism is multiplication by its
-determinant: the determinant identifies `Module.End R M` with `R`.
+This gives the scaling law
+$`\operatorname{projectiveDet}(c \cdot f) = c^d \cdot \operatorname{projectiveDet}(f)`, which for an
+invertible module ($`d = 1`) and for the top exterior power of a module of rank $`d` is the input
+for the norm of invertible modules. When $`d = 1` every endomorphism is multiplication by its
+determinant: the determinant identifies {name}`Module.End` of $`R` and $`M` with $`R`.
 
 ## Main results
 
-* `LinearMap.projectiveDet_smul`: on a module of constant rank `d`, scaling an endomorphism by
-  `c` multiplies its determinant by `c ^ d`.
-* `LinearMap.projectiveDet_smul_id`: the determinant of multiplication by `c` is `c ^ d`.
-* `LinearMap.eq_projectiveDet_smul_id`: on a module of constant rank one, every endomorphism is
-  multiplication by its determinant.
+* {forward}`LinearMap.projectiveDet_smul`: on a module of constant rank $`d`, scaling an
+  endomorphism by $`c` multiplies its determinant by $`c^d`.
+* {forward}`LinearMap.projectiveDet_smul_id`: the determinant of multiplication by $`c` is $`c^d`.
+* {forward}`LinearMap.eq_projectiveDet_smul_id`: on a module of constant rank one, every
+  endomorphism is multiplication by its determinant.
 -/
 
 public section
@@ -44,8 +50,9 @@ namespace LinearMap
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
   [Module.Projective R M]
 
-/-- On a finite projective module of constant rank `d`, scaling an endomorphism by `c` multiplies
-its determinant by `c ^ d`. This is `LinearMap.det_smul` for modules which need not be free. -/
+/-- On a finite projective module of constant rank {lean}`d`, scaling an endomorphism by {lean}`c`
+multiplies its determinant by $`c^d`. This is {name}`LinearMap.det_smul` for modules which need not
+be free. -/
 theorem projectiveDet_smul {d : ℕ} (hd : ∀ p, rankAtStalk (R := R) M p = d) (c : R)
     (f : Module.End R M) :
     projectiveDet (c • f) = c ^ d * projectiveDet f := by
@@ -59,15 +66,15 @@ theorem projectiveDet_smul {d : ℕ} (hd : ∀ p, rankAtStalk (R := R) M p = d) 
   rw [baseChange_smul, ← algebraMap_smul A, projectiveDet_eq_det, projectiveDet_eq_det, det_smul,
     hfin]
 
-/-- On a finite projective module of constant rank `d`, multiplication by `c` has determinant
-`c ^ d`. -/
+/-- On a finite projective module of constant rank {lean}`d`, multiplication by {lean}`c` has
+determinant $`c^d`. -/
 theorem projectiveDet_smul_id {d : ℕ} (hd : ∀ p, rankAtStalk (R := R) M p = d) (c : R) :
     projectiveDet (c • id : Module.End R M) = c ^ d := by
   rw [projectiveDet_smul hd, projectiveDet_id, mul_one]
 
 /-- On a finite projective module of constant rank one, for instance an invertible module, every
-endomorphism is multiplication by its determinant. In particular `c ↦ c • id` and
-`projectiveDet` are inverse to each other between `R` and `Module.End R M`. -/
+endomorphism is multiplication by its determinant. In particular $`c \mapsto c \cdot id` and
+{name}`projectiveDet` are inverse to each other between {lean}`R` and {lean}`Module.End R M`. -/
 theorem eq_projectiveDet_smul_id (hM : ∀ p, rankAtStalk (R := R) M p = 1) (f : Module.End R M) :
     f = projectiveDet f • id := by
   ext x

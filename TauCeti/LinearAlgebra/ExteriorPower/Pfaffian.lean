@@ -13,16 +13,19 @@ public import TauCeti.LinearAlgebra.Matrix.Pfaffian.Determinant
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.Matrix.Pfaffian.DividedPower
 
+set_option doc.verso true
+
 /-!
 # Pfaffian of an exterior two-form
 
-For a finite free module `M` over a commutative ring `R`, `ω : ⋀[R]^2 M` induces an alternating
-bilinear form `exteriorPower.toDualBilin ω` on `Module.Dual R M`, coordinate matrices
-`b.toAlternatingMatrix ω` with Pfaffian `b.pfaffian ω`, and the basis-independent top form
-`exteriorPower.pfaffian ω : ⋀[R]^(Module.finrank R M) M`. Over a domain, the Pfaffian is
-nonzero exactly when the induced form is nondegenerate. In even rank `r`, the `(r/2)`-fold
-wedge product is `(r/2)!` times the Pfaffian. It can therefore vanish in positive characteristic
-even for a nondegenerate form.
+For a finite free module $`M` over a commutative ring $`R`, $`\omega \in \bigwedge_R^2 M` induces an
+alternating bilinear form $`\operatorname{toDualBilin}(\omega)` on {name}`Module.Dual` of $`M` over
+$`R`, coordinate matrices $`\operatorname{toAlternatingMatrix}_b(\omega)` with Pfaffian
+$`\operatorname{pfaffian}_b(\omega)`, and the basis-independent top form
+$`\operatorname{pfaffian}(\omega) \in \bigwedge_R^{\operatorname{finrank}_R(M)} M`. Over a domain,
+the Pfaffian is nonzero exactly when the induced form is nondegenerate. In even rank $`r`, the
+$`(r/2)`-fold wedge product is $`(r/2)!` times the Pfaffian. It can therefore vanish in positive
+characteristic even for a nondegenerate form.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace Module.Basis
 variable {R M N ι κ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
-/-- The Pfaffian of an exterior two-form `ω : ⋀[R]^2 M` relative to a finite linearly ordered
-basis `b`. -/
+/-- The Pfaffian of an exterior two-form {lean}`ω : ⋀[R]^2 M` relative to a finite linearly ordered
+basis {lean}`b`. -/
 noncomputable def pfaffian [LinearOrder ι] [Fintype ι] (b : Module.Basis ι R M)
     (ω : ⋀[R]^2 M) : R :=
   (b.toAlternatingMatrix ω).pfaffian
@@ -44,12 +47,12 @@ noncomputable def pfaffian [LinearOrder ι] [Fintype ι] (b : Module.Basis ι R 
 theorem pfaffian_def [LinearOrder ι] [Fintype ι] (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) :
     b.pfaffian ω = (b.toAlternatingMatrix ω).pfaffian := by rw [pfaffian]
 
-/-- Scaling behavior of `b.pfaffian`. -/
+/-- Scaling behavior of {lean}`b.pfaffian`. -/
 @[simp] theorem pfaffian_smul [LinearOrder ι] [Fintype ι] (b : Module.Basis ι R M) (c : R)
     (ω : ⋀[R]^2 M) : b.pfaffian (c • ω) = c ^ (Fintype.card ι / 2) * b.pfaffian ω := by
   simp [pfaffian, Matrix.pfaffian_smul]
 
-/-- Functoriality of `Module.Basis.pfaffian` under a linear map `f : M →ₗ[R] N`. -/
+/-- Functoriality of {name}`Module.Basis.pfaffian` under a linear map {lean}`f : M →ₗ[R] N`. -/
 theorem pfaffian_map [LinearOrder ι] [Fintype ι]
     (b : Module.Basis ι R M) (c : Module.Basis ι R N) (f : M →ₗ[R] N) (ω : ⋀[R]^2 M) :
     c.pfaffian (exteriorPower.map 2 f ω) = (LinearMap.toMatrix b c f).det * b.pfaffian ω := by
@@ -65,7 +68,7 @@ theorem pfaffian_map [LinearOrder ι] [Fintype ι]
   rw [pfaffian, toAlternatingMatrix_reindex, pfaffian]
   exact Matrix.pfaffian_submatrix_orderIso _ e.symm
 
-/-- Independence of `b.pfaffian ω • b.topVector` on the choice of basis `b`. -/
+/-- Independence of {lean}`b.pfaffian ω • b.topVector` on the choice of basis {lean}`b`. -/
 theorem pfaffian_smul_topVector_eq [Nontrivial R] [LinearOrder ι] [Fintype ι]
     [LinearOrder κ] [Fintype κ] (b : Module.Basis ι R M) (c : Module.Basis κ R M)
     (ω : ⋀[R]^2 M) : b.pfaffian ω • b.topVector = c.pfaffian ω • c.topVector := by
@@ -92,19 +95,19 @@ namespace exteriorPower
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- Over the zero ring the exterior algebra, and hence each exterior power, is trivial. This lets
-`nontriviality` close the zero-ring case of the statements below. -/
+{tactic}`nontriviality` close the zero-ring case of the statements below. -/
 private local instance [Subsingleton R] : Subsingleton (ExteriorAlgebra R M) :=
   Module.subsingleton R _
 
-/-- The canonical basis-independent Pfaffian of an exterior two-form `ω : ⋀[R]^2 M` on a finite
-free module, valued in the top exterior power `⋀[R]^(Module.finrank R M) M`. -/
+/-- The canonical basis-independent Pfaffian of an exterior two-form {lean}`ω : ⋀[R]^2 M` on a
+finite free module, valued in the top exterior power {lean}`⋀[R]^(Module.finrank R M) M`. -/
 noncomputable def pfaffian [Module.Free R M] [Module.Finite R M] (ω : ⋀[R]^2 M) :
     ⋀[R]^(Module.finrank R M) M := by
   classical
   exact if _ : Nontrivial R then (Module.finBasis R M).pfaffian ω • (Module.finBasis R M).topVector
   else 0
 
-/-- Expansion of `exteriorPower.pfaffian ω` in any finite linearly ordered basis `b`. -/
+/-- Expansion of {lean}`exteriorPower.pfaffian ω` in any finite linearly ordered basis {lean}`b`. -/
 theorem pfaffian_eq_pfaffian_smul_topVector [Module.Free R M] [Module.Finite R M] [Nontrivial R]
     {ι : Type*} [LinearOrder ι] [Fintype ι] (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) :
     pfaffian ω = b.pfaffian ω • b.topVector := by
@@ -112,7 +115,8 @@ theorem pfaffian_eq_pfaffian_smul_topVector [Module.Free R M] [Module.Finite R M
   rw [pfaffian]; split_ifs
   exact (Module.finBasis R M).pfaffian_smul_topVector_eq b ω
 
-/-- The top-degree coordinate of `exteriorPower.pfaffian ω` in a basis `b` is `b.pfaffian ω`. -/
+/-- The top-degree coordinate of {lean}`exteriorPower.pfaffian ω` in a basis {lean}`b` is
+{lean}`b.pfaffian ω`. -/
 @[simp] theorem _root_.Module.Basis.exteriorPowerFinrankEquiv_pfaffian [Module.Free R M]
     [Module.Finite R M] {ι : Type*} [LinearOrder ι] [Fintype ι]
     (b : Module.Basis ι R M) (ω : ⋀[R]^2 M) :
@@ -130,7 +134,7 @@ theorem pfaffian_eq_zero_of_odd_finrank [Module.Free R M] [Module.Finite R M]
   rw [pfaffian_eq_pfaffian_smul_topVector b ω, Module.Basis.pfaffian_def,
     Matrix.pfaffian_eq_zero_of_odd_card _ (by simpa using h), zero_smul]
 
-/-- Scaling behavior of `exteriorPower.pfaffian`. -/
+/-- Scaling behavior of {name}`exteriorPower.pfaffian`. -/
 @[simp] theorem pfaffian_smul [Module.Free R M] [Module.Finite R M] (c : R) (ω : ⋀[R]^2 M) :
     pfaffian (c • ω) = c ^ (Module.finrank R M / 2) • pfaffian ω := by
   nontriviality R
@@ -161,14 +165,14 @@ theorem pfaffian_map_eq_map_pfaffian {N : Type*} [AddCommGroup N] [Module R N]
   simp only [LinearEquiv.coe_ofEq_apply, Submodule.coe_smul, ιMulti_apply_coe]
   rw [c.coe_topVector_eq_ιMulti h.symm]
 
-/-- Effect of an endomorphism `f` on `exteriorPower.pfaffian`. -/
+/-- Effect of an endomorphism {lean}`f` on {name}`exteriorPower.pfaffian`. -/
 theorem pfaffian_map [Module.Free R M] [Module.Finite R M] (f : M →ₗ[R] M) (ω : ⋀[R]^2 M) :
     pfaffian (map 2 f ω) = f.det • pfaffian ω := by
   simpa only [LinearEquiv.ofEq_rfl, LinearEquiv.refl_apply,
     LinearMap.map_exteriorPower_finrank_eq_det_smul, LinearMap.smul_apply, LinearMap.id_apply] using
     pfaffian_map_eq_map_pfaffian f rfl ω
 
-/-- Base-change compatibility of `exteriorPower.pfaffian` along `R →+* A`. -/
+/-- Base-change compatibility of {name}`exteriorPower.pfaffian` along {lean}`R →+* A`. -/
 theorem pfaffian_baseChange [Module.Free R M] [Module.Finite R M]
     (A : Type*) [CommRing A] [Algebra R A] (ω : ⋀[R]^2 M) :
     ExteriorAlgebra.baseChangeEquiv R M A (1 ⊗ₜ[R] (pfaffian ω : ExteriorAlgebra R M)) =
@@ -208,8 +212,8 @@ private theorem coe_eq_factorial_smul_pairDividedPower {ι : Type*} [Fintype ι]
   simp only [Submodule.coe_sum, Submodule.coe_smul, coe_ιMulti_two] at hsum
   rw [hsum]
 
-/-- In even rank `r`, the `(r/2)`-fold wedge product of `ω` with itself is `(r/2)! • pfaffian ω`
-in the exterior algebra. -/
+/-- In even rank $`r`, the $`(r/2)`-fold wedge product of {lean}`ω` with itself is
+$`(r/2)!` times {lean}`pfaffian ω` in the exterior algebra. -/
 theorem pow_coe_eq_factorial_smul_pfaffian [Module.Free R M] [Module.Finite R M]
     (heven : Even (Module.finrank R M)) (ω : ⋀[R]^2 M) :
     (ω : ExteriorAlgebra R M) ^ (Module.finrank R M / 2) =
@@ -245,7 +249,7 @@ theorem _root_.Module.Basis.nondegenerate_toDualBilin_iff_isRegular_pfaffian
     ← Matrix.pfaffian_sq _ (b.toAlternatingMatrix_transpose ω) (b.toAlternatingMatrix_diag ω),
     IsRegular.pow_iff two_pos, Module.Basis.pfaffian_def]
 
-/-- Over a domain, `toDualBilin ω` is nondegenerate if and only if `pfaffian ω ≠ 0`. -/
+/-- Over a domain, {lean}`toDualBilin ω` is nondegenerate if and only if {lean}`pfaffian ω ≠ 0`. -/
 theorem nondegenerate_toDualBilin_iff_pfaffian_ne_zero [IsDomain R] [Module.Free R M]
     [Module.Finite R M] (ω : ⋀[R]^2 M) : (toDualBilin ω).Nondegenerate ↔ pfaffian ω ≠ 0 := by
   let b := Module.finBasis R M
@@ -253,7 +257,7 @@ theorem nondegenerate_toDualBilin_iff_pfaffian_ne_zero [IsDomain R] [Module.Free
     ← b.exteriorPowerFinrankEquiv_pfaffian ω]
   exact b.exteriorPowerFinrankEquiv.map_ne_zero_iff
 
-/-- In even rank `r`, if `(r/2)!` is a non-zero-divisor, the `(r/2)`-fold wedge power
+/-- In even rank $`r`, if $`(r/2)!` is a non-zero-divisor, the $`(r/2)`-fold wedge power
 is nonzero exactly when the Pfaffian is nonzero. -/
 theorem pow_coe_ne_zero_iff_pfaffian_ne_zero [Module.Free R M] [Module.Finite R M]
     (heven : Even (Module.finrank R M))
@@ -263,8 +267,8 @@ theorem pow_coe_ne_zero_iff_pfaffian_ne_zero [Module.Free R M] [Module.Finite R 
     ← Submodule.coe_smul, ne_eq, ne_eq, Submodule.coe_eq_zero]
   exact hfac.smul_ne_zero_iff_right
 
-/-- For even rank `r` over a domain with `(r/2)! ≠ 0`, `ω ^ (r/2) ≠ 0` characterizes
-nondegeneracy of `ω`. -/
+/-- For even rank $`r` over a domain with $`(r/2)! \ne 0`, $`\omega^{r/2} \ne 0` characterizes
+nondegeneracy of {lean}`ω`. -/
 theorem pow_coe_ne_zero_iff_nondegenerate [IsDomain R] [Module.Free R M] [Module.Finite R M]
     (heven : Even (Module.finrank R M))
     (hfac : ((Module.finrank R M / 2).factorial : R) ≠ 0) (ω : ⋀[R]^2 M) :

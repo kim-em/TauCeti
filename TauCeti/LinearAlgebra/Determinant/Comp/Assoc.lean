@@ -10,56 +10,63 @@ import TauCeti.Algebra.Module.Submodule.LinearMap.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the composition law of determinant lines
 
-Let `f : M → N`, `g : N → P` and `h : P → Q` be linear maps between vector spaces over a field,
-with finite-dimensional kernels and cokernels. The composition law
-`det (g ∘ f) ≃ det f ⊗ det g` (`LinearMap.detLineCompEquiv`) splits `det (h ∘ g ∘ f)` into
-`det f ⊗ det g ⊗ det h` in two ways: first off `h`, through `det (g ∘ f) ⊗ det h`, or first off
-`f`, through `det f ⊗ det (h ∘ g)`. This file proves that the two splittings agree up to an
-explicit sign (`LinearMap.detLineCompEquiv_assoc`):
+Let $`f : M \to N`, $`g : N \to P` and $`h : P \to Q` be linear maps between vector spaces over a
+field, with finite-dimensional kernels and cokernels. The composition law
+$`\det (g \circ f) \simeq \det f \otimes \det g` ({name}`LinearMap.detLineCompEquiv`) splits
+$`\det (h \circ g \circ f)` into $`\det f \otimes \det g \otimes \det h` in two ways: first off
+$`h`, through $`\det (g \circ f) \otimes \det h`, or first off $`f`, through
+$`\det f \otimes \det (h \circ g)`. This file proves that the two splittings agree up to an explicit
+sign ({forward}`LinearMap.detLineCompEquiv_assoc`):
 
-`assoc ((c(f, g) ⊗ 1) (c(g ∘ f, h) x)) = (-1) ^ (r₁ r₂ + r₃ r₄) • (1 ⊗ c(g, h)) (c(f, h ∘ g) x)`,
+$`\operatorname{assoc}((c(f, g) \otimes 1)(c(g \circ f, h)(x))) = (-1)^{r_1 r_2 + r_3 r_4} \cdot (1 \otimes c(g, h))(c(f, h \circ g)(x))`,
 
-where `c` is the composition law, `r₁` and `r₄` are the ranks of the connecting maps
-`ker g → coker f` and `ker h → coker g`, `r₂` is the rank of `ker (h ∘ g ∘ f) → ker h` and `r₃`
-that of `coker f → coker (h ∘ g ∘ f)`.
+where $`c` is the composition law, $`r_1` and $`r_4` are the ranks of the connecting maps
+$`\ker g \to \operatorname{coker}(f)` and $`\ker h \to \operatorname{coker}(g)`, $`r_2` is the rank
+of $`\ker (h \circ g \circ f) \to \ker h` and $`r_3` that of
+$`\operatorname{coker}(f) \to \operatorname{coker}(h \circ g \circ f)`.
 
-The sign is genuine. Take `f : K → K²` the inclusion of the first coordinate line, `g : K² → K²`
-the projection onto it and `h : K² → K` the second coordinate. Then `ker g → coker f` and
-`ker (h ∘ g ∘ f) = K → ker h` are nonzero, so `r₁ = r₂ = 1`, while `h ∘ g = 0` and `ker h` is the
-range of `g`, so `r₃ = r₄ = 0`: the two splittings differ by `-1`, a genuine sign unless `K` has
-characteristic two.
+The sign is genuine. Take $`f : K \to K^2` the inclusion of the first coordinate line,
+$`g : K^2 \to K^2` the projection onto it and $`h : K^2 \to K` the second coordinate. Then
+$`\ker g \to \operatorname{coker}(f)` and $`\ker (h \circ g \circ f) = K \to \ker h` are nonzero, so
+$`r_1 = r_2 = 1`, while $`h \circ g = 0` and $`\ker h` is the range of $`g`, so $`r_3 = r_4 = 0`:
+the two splittings differ by $`-1`, a genuine sign unless $`K` has characteristic two.
 
-The proof evaluates both sides with `LinearMap.detLineCompEquiv_tmul` on one exterior product
-`β ⊗ φ`, where `β` spans `det (ker (h ∘ g ∘ f))`. It uses families of vectors adapted to all four
-kernel–cokernel sequences at once, recorded in the private structure `AssocData`: a basis `u` of
-`ker f` completed by `v` to `ker (g ∘ f)` and by `b` to `ker (h ∘ g ∘ f)`, vectors `w` of `ker g`
-and `w₂` of `ker (h ∘ g)` whose classes, together with vectors `x`, form a basis of `coker f`,
-vectors `c` of `ker h`, and lifts `y` and `e` completing bases of the cokernels of `g ∘ f`, `g`,
-`h ∘ g` and `h`. The exterior products of these families, with functionals normalized on them, are
-recorded in the private structure `AssocElems`. Both sides then become the same tensor of exterior
-products and normalized functionals, except that the factors are listed in different orders in two
-places. Splitting off `h` first lists the cokernel of `g ∘ f` through the classes of `w₂`, `c`,
-`x`, `y`, while splitting `g ∘ f` lists it through `w₂`, `x`, `c`, `y`. Splitting off `f` first
-lists `ker (h ∘ g)` through `v`, `b`, `w`, `w₂`, while splitting `h ∘ g` lists it through `v`, `w`,
-`b`, `w₂`. Exchanging the two middle blocks costs `(-1) ^ (r₃ r₄)` and `(-1) ^ (r₂ r₁)`
-respectively.
+The proof evaluates both sides with {name}`LinearMap.detLineCompEquiv_tmul` on one exterior product
+$`\beta \otimes \varphi`, where $`\beta` spans $`\det (\ker (h \circ g \circ f))`. It uses families
+of vectors adapted to all four kernel–cokernel sequences at once, recorded in the private structure
+{forward}`LinearMap.AssocData`: a basis $`u` of $`\ker f` completed by $`v` to $`\ker (g \circ f)`
+and by $`b` to $`\ker (h \circ g \circ f)`, vectors $`w` of $`\ker g` and $`w_2` of
+$`\ker (h \circ g)` whose classes, together with vectors $`x`, form a basis of
+$`\operatorname{coker}(f)`, vectors $`c` of $`\ker h`, and lifts $`y` and $`e` completing bases of
+the cokernels of $`g \circ f`, $`g`, $`h \circ g` and $`h`. The exterior products of these families,
+with functionals normalized on them, are recorded in the private structure
+{forward}`LinearMap.AssocElems`. Both sides then become the same tensor of exterior products and
+normalized functionals, except that the factors are listed in different orders in two places.
+Splitting off $`h` first lists the cokernel of $`g \circ f` through the classes of $`w_2`, $`c`,
+$`x`, $`y`, while splitting $`g \circ f` lists it through $`w_2`, $`x`, $`c`, $`y`. Splitting off
+$`f` first lists $`\ker (h \circ g)` through $`v`, $`b`, $`w`, $`w_2`, while splitting $`h \circ g`
+lists it through $`v`, $`w`, $`b`, $`w_2`. Exchanging the two middle blocks costs $`(-1)^{r_3 r_4}`
+and $`(-1)^{r_2 r_1}` respectively.
 
 ## Main results
 
-* `LinearMap.detLineCompEquiv_assoc`: associativity of the composition law of determinant lines,
-  up to the sign `(-1) ^ (r₁ r₂ + r₃ r₄)`.
+* {forward}`LinearMap.detLineCompEquiv_assoc`: associativity of the composition law of determinant
+  lines, up to the sign $`(-1)^{r_1 r_2 + r_3 r_4}`.
 
 ## References
 
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties,
-  and classification*, Math. Scand. **118** (2016), 203–268, arXiv:1304.6368 (the compatibility
+  and classification*, Math. Scand. *118* (2016), 203–268, arXiv:1304.6368 (the compatibility
   of the composition isomorphisms with triple composites, and its signs).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 -/
 
 public section
@@ -79,8 +86,8 @@ variable {K M N P Q : Type*} [Ring K] [AddCommGroup M] [Module K M] [AddCommGrou
 
 /-! ### Adapted families -/
 
-/-- Append lifts to the basis of `ker f` to get independent families in `ker (g ∘ f)`
-and `ker (h ∘ g ∘ f)`. -/
+/-- Append lifts to the basis of {lean}`ker f` to get independent families in $`\ker (g \circ f)`
+and $`\ker (h \circ g \circ f)`. -/
 private theorem exists_linearIndependent_ker :
     ∃ (v : Fin (finrank K (range (f.kerCompToKer g))) → ker (g ∘ₗ f))
       (b : Fin (finrank K (range ((g ∘ₗ f).kerCompToKer h))) → ker (h ∘ₗ g ∘ₗ f)),
@@ -97,8 +104,8 @@ private theorem exists_linearIndependent_ker :
   exact (Module.finBasis K _).linearIndependent.map' _ (Submodule.ker_inclusion _ _ _)
 
 /-- Families of vectors adapted to the kernel–cokernel sequences of the four composites
-`g ∘ f`, `h ∘ (g ∘ f)`, `(h ∘ g) ∘ f` and `h ∘ g`, with the linear independence statements that
-make their exterior products nonzero over a field. -/
+$`g \circ f`, $`h \circ (g \circ f)`, $`(h \circ g) \circ f` and $`h \circ g`, with the linear
+independence statements that make their exterior products nonzero over a field. -/
 private structure AssocData where
   v : Fin (finrank K (range (f.kerCompToKer g))) → ker (g ∘ₗ f)
   b : Fin (finrank K (range ((g ∘ₗ f).kerCompToKer h))) → ker (h ∘ₗ g ∘ₗ f)
@@ -122,7 +129,7 @@ private structure AssocData where
     (Submodule.factor (range_comp_le_range f (h ∘ₗ g)) ∘ e))
   li_cokerh : LinearIndependent K (Submodule.factor (range_comp_le_range (g ∘ₗ f) h) ∘ e)
 
-/-- The adapted families exist as soon as `ker f` has the chosen finite basis. -/
+/-- The adapted families exist as soon as {lean}`ker f` has the chosen finite basis. -/
 private theorem nonempty_assocData : Nonempty (AssocData f g h) := by
   obtain ⟨v, b, hvb⟩ := exists_linearIndependent_ker f g h
   obtain ⟨w, hw⟩ := exists_linearIndependent_comp (f.kerToCoker g)
@@ -237,10 +244,10 @@ private theorem finrank_assoc :
 
 /-! ### Evaluating the two composites -/
 
-/-- Elements of the determinant lines that both composites involve, written as exterior products
-of the adapted families `d`, together with functionals normalized on them. Both composites are
-evaluated on `β ⊗ φ`; `η` normalized on `β` reduces every element of `det (ker (h ∘ g ∘ f))` to
-a multiple of `β`. -/
+/-- Elements of the determinant lines that both composites involve, written as exterior products of
+the adapted families {lean}`d`, together with functionals normalized on them. Both composites are
+evaluated on $`\beta \otimes \varphi`; $`\eta` normalized on $`\beta` reduces every element of
+$`\det (\ker (h \circ g \circ f))` to a multiple of $`\beta`. -/
 private structure AssocElems (d : AssocData f g h) where
   β : TauCeti.detLine K (ker (h ∘ₗ g ∘ₗ f))
   η : Dual K (TauCeti.detLine K (ker (h ∘ₗ g ∘ₗ f)))
@@ -270,7 +277,8 @@ private structure AssocElems (d : AssocData f g h) where
   hψ₂ : ψ₂ δ₂ = 1
   hχ : χ (exteriorPower.ιMulti K _ (Submodule.factor (range_comp_le_range (g ∘ₗ f) h) ∘ d.e)) = 1
 
-/-- The composition law of `g ∘ f` on `α ⊗ ψ₀`: the second step of the left composite. -/
+/-- The composition law of $`g \circ f` on $`\alpha \otimes \psi_0`: the second step of the left
+composite. -/
 private theorem assoc_left_tmul₂ {d : AssocData f g h} (E : AssocElems f g h d)
     {α : TauCeti.detLine K (ker (g ∘ₗ f))}
     (hα : (α : ExteriorAlgebra K (ker (g ∘ₗ f))) = ExteriorAlgebra.ιMulti K _
@@ -305,9 +313,9 @@ private theorem assoc_left_tmul₂ {d : AssocData f g h} (E : AssocElems f g h d
   rw [f.detLineCompEquiv_tmul g _ _ _ _ _ hα E.hγ₂ hδ₁' hδ₀' ψ₀ E.hψ₁
     (by rw [hδ₂']; exact E.hψ₂)]
 
-/-- The composition law of `(h ∘ g) ∘ f` on `β ⊗ φ`: the first step of the right composite. The
-domain `det ((h ∘ g) ∘ f)` of `f.detLineCompEquiv (h ∘ g)` is `det (h ∘ g ∘ f)`, since
-`LinearMap.comp_assoc` holds by `rfl`. -/
+/-- The composition law of $`(h \circ g) \circ f` on $`\beta \otimes \varphi`: the first step of the
+right composite. The domain $`\det ((h \circ g) \circ f)` of {lean}`f.detLineCompEquiv (h ∘ₗ g)` is
+$`\det (h \circ g \circ f)`, since {name}`LinearMap.comp_assoc` holds by {name}`rfl`. -/
 private theorem assoc_right_tmul₁ {d : AssocData f g h} (E : AssocElems f g h d)
     {β₂ : TauCeti.detLine K (ker (h ∘ₗ g))}
     (hβ₂ : (β₂ : ExteriorAlgebra K (ker (h ∘ₗ g))) = ExteriorAlgebra.ιMulti K _
@@ -371,7 +379,8 @@ private theorem assoc_right_tmul₁ {d : AssocData f g h} (E : AssocElems f g h 
   rw [f.detLineCompEquiv_tmul (h ∘ₗ g) _ _ _ _ _ hβ' hβ₂' hδ₁' hε' φ E.hψ₁
     (by rw [hδ₃']; exact hχ₃)]
 
-/-- The composition law of `h ∘ g` on `β₂ ⊗ χ₃`: the second step of the right composite. -/
+/-- The composition law of $`h \circ g` on $`\beta_2 \otimes \chi_3`: the second step of the right
+composite. -/
 private theorem assoc_right_tmul₂ {d : AssocData f g h} (E : AssocElems f g h d)
     {β₂ : TauCeti.detLine K (ker (h ∘ₗ g))}
     (hβ₂ : (β₂ : ExteriorAlgebra K (ker (h ∘ₗ g))) = ExteriorAlgebra.ιMulti K _
@@ -412,8 +421,9 @@ private theorem assoc_right_tmul₂ {d : AssocData f g h} (E : AssocElems f g h 
       (by rw [← Function.comp_assoc, ← LinearMap.coe_comp, Submodule.factor_comp]; exact E.hχ),
     hγ₂']
 
-/-- The right composite `det ((h ∘ g) ∘ f) → det f ⊗ det (h ∘ g) → det f ⊗ (det g ⊗ det h)` on
-`β ⊗ φ`. -/
+/-- The right composite
+$`\det ((h \circ g) \circ f) \to \det f \otimes \det (h \circ g) \to \det f \otimes (\det g \otimes \det h)`
+on $`\beta \otimes \varphi`. -/
 private theorem assoc_right_tmul {d : AssocData f g h} (E : AssocElems f g h d)
     (φ : Dual K (TauCeti.detLine K (Q ⧸ range (h ∘ₗ g ∘ₗ f)))) :
     (g.detLineCompEquiv h).lTensor f.detLine (f.detLineCompEquiv (h ∘ₗ g) (E.β ⊗ₜ φ)) =
@@ -435,7 +445,8 @@ private theorem assoc_right_tmul {d : AssocData f g h} (E : AssocElems f g h d)
 
 variable [FiniteDimensional K (ker (g ∘ₗ f))] [FiniteDimensional K (P ⧸ range (g ∘ₗ f))]
 
-/-- The composition law of `h ∘ (g ∘ f)` on `β ⊗ φ`: the first step of the left composite. -/
+/-- The composition law of $`h \circ (g \circ f)` on $`\beta \otimes \varphi`: the first step of the
+left composite. -/
 private theorem assoc_left_tmul₁ {d : AssocData f g h} (E : AssocElems f g h d)
     {α : TauCeti.detLine K (ker (g ∘ₗ f))}
     (hα : (α : ExteriorAlgebra K (ker (g ∘ₗ f))) = ExteriorAlgebra.ιMulti K _
@@ -492,8 +503,9 @@ private theorem assoc_left_tmul₁ {d : AssocData f g h} (E : AssocElems f g h d
       hα])
   rw [(g ∘ₗ f).detLineCompEquiv_tmul h _ _ _ _ _ hβ' hγ₃' hδ₀' hε' φ hψ₀' E.hχ, hα']
 
-/-- The left composite `det (h ∘ g ∘ f) → det (g ∘ f) ⊗ det h → (det f ⊗ det g) ⊗ det h`, followed
-by the associator, on `β ⊗ φ`. -/
+/-- The left composite
+$`\det (h \circ g \circ f) \to \det (g \circ f) \otimes \det h \to (\det f \otimes \det g) \otimes \det h`,
+followed by the associator, on $`\beta \otimes \varphi`. -/
 private theorem assoc_left_tmul {d : AssocData f g h} (E : AssocElems f g h d)
     (φ : Dual K (TauCeti.detLine K (Q ⧸ range (h ∘ₗ g ∘ₗ f)))) :
     TensorProduct.assoc K _ _ _
@@ -514,7 +526,7 @@ private theorem assoc_left_tmul {d : AssocData f g h} (E : AssocElems f g h d)
   simp only [map_smul, ← TensorProduct.smul_tmul', TensorProduct.assoc_tmul, LinearMap.smul_apply,
     hψ₀, smul_smul, smul_eq_mul, mul_one]
 
-/-- Elements of the determinant lines adapted to `d` exist. -/
+/-- Elements of the determinant lines adapted to {lean}`d` exist. -/
 private theorem nonempty_assocElems (d : AssocData f g h) : Nonempty (AssocElems f g h d) := by
   have : FiniteDimensional K (ker (h ∘ₗ g ∘ₗ f)) := Module.Finite.ker_comp (g ∘ₗ f) h
   have : FiniteDimensional K (Q ⧸ range (h ∘ₗ g ∘ₗ f)) :=
@@ -544,26 +556,32 @@ private theorem nonempty_assocElems (d : AssocData f g h) : Nonempty (AssocElems
 
 /-! ### Associativity -/
 
-/-- **Associativity of the composition law of determinant lines.** For linear maps
-`f : M → N`, `g : N → P` and `h : P → Q` with finite-dimensional kernels and cokernels, the two
-ways of splitting `det (h ∘ g ∘ f)` with the composition law (`LinearMap.detLineCompEquiv`), first
-off `h` and then off `f`, or first off `f` and then off `h`, agree up to the Koszul sign
-`(-1) ^ (r₁ r₂ + r₃ r₄)`. Here `r₁` and `r₂` are the ranks of the connecting map
-`ker g → coker f` and of `ker (h ∘ g ∘ f) → ker h`, and `r₃` and `r₄` those of
-`coker f → coker (h ∘ g ∘ f)` and of the connecting map `ker h → coker g`.
+/-- *Associativity of the composition law of determinant lines.* For linear maps $`f : M \to N`,
+$`g : N \to P` and $`h : P \to Q` with finite-dimensional kernels and cokernels, the two ways of
+splitting $`\det (h \circ g \circ f)` with the composition law ({name}`LinearMap.detLineCompEquiv`),
+first off {lean}`h` and then off {lean}`f`, or first off {lean}`f` and then off {lean}`h`, agree up
+to the Koszul sign $`(-1)^{r_1 r_2 + r_3 r_4}`. Here $`r_1` and $`r_2` are the ranks of the
+connecting map $`\ker g \to \operatorname{coker}(f)` and of $`\ker (h \circ g \circ f) \to \ker h`,
+and $`r_3` and $`r_4` those of
+$`\operatorname{coker}(f) \to \operatorname{coker}(h \circ g \circ f)` and of the connecting map
+$`\ker h \to \operatorname{coker}(g)`.
 
-The sign can be nontrivial. For `f : K → K²` the first inclusion, `g` the projection of `K²` onto
-the first coordinate line and `h : K² → K` the second coordinate, `r₁ = r₂ = 1` and `r₃ = 0`, so
-the two isomorphisms differ by `-1`, which is not `1` unless `K` has characteristic two.
+The sign can be nontrivial. For $`f : K \to K^2` the first inclusion, {lean}`g` the projection of
+$`K^2` onto the first coordinate line and $`h : K^2 \to K` the second coordinate, $`r_1 = r_2 = 1`
+and $`r_3 = 0`, so the two isomorphisms differ by $`-1`, which is not $`1` unless {lean}`K` has
+characteristic two.
 
-The composite maps `g ∘ f` and `h ∘ g` need finite-dimensional kernels and cokernels for their
-composition laws to be defined. These are instance arguments that the caller must supply; they
-follow from the assumptions on `f`, `g` and `h` by `Module.Finite.ker_comp` and
-`Module.Finite.quotient_range_comp`, for instance `haveI := Module.Finite.ker_comp g h`.
+The composite maps $`g \circ f` and $`h \circ g` need finite-dimensional kernels and cokernels for
+their composition laws to be defined. These are instance arguments that the caller must supply; they
+follow from the assumptions on {lean}`f`, {lean}`g` and {lean}`h` by {name}`Module.Finite.ker_comp`
+and {name}`Module.Finite.quotient_range_comp`, for instance
+{tactic}`haveI := Module.Finite.ker_comp g h`.
 
-The statement applies `f.detLineCompEquiv (h ∘ g)`, whose domain is `det ((h ∘ g) ∘ f)`, to
-`x : det (h ∘ g ∘ f)`: it type-checks because `(h ∘ g) ∘ f` and `h ∘ (g ∘ f)` are definitionally
-equal (`LinearMap.comp_assoc` holds by `rfl`). -/
+The statement applies {lean}`f.detLineCompEquiv (h ∘ₗ g)`, whose domain is
+$`\det ((h \circ g) \circ f)`, to $`x : \det (h \circ g \circ f)`: it type-checks because
+$`(h \circ g) \circ f` and $`h \circ (g \circ f)` are definitionally equal
+({name}`LinearMap.comp_assoc` holds by {name}`rfl`).
+-/
 theorem detLineCompEquiv_assoc (x : (h ∘ₗ g ∘ₗ f).detLine) :
     TensorProduct.assoc K _ _ _
         ((f.detLineCompEquiv g).rTensor h.detLine ((g ∘ₗ f).detLineCompEquiv h x)) =

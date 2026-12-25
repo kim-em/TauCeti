@@ -8,37 +8,42 @@ module
 public import TauCeti.Algebra.Module.Filtration.AssociatedGraded
 public import TauCeti.LinearAlgebra.End.MonodromyFiltration.Primitive
 import TauCeti.Algebra.DirectSum.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism induced on the associated graded of a monodromy filtration
 
-Let `F` be a filtration of a module, lowered by two steps by an endomorphism `N`, and let
-`gr = ⨁ a, gr_a` be its associated graded module. This file defines the endomorphism `Y` of `gr`
-induced by `N`, which sends `gr_a` to `gr_{a - 2}` by `Module.End.gradedPieceMap`. For a monodromy
-filtration centred at `c`, it is the lowering operator of the `𝔰𝔩₂`-action on `gr` constructed in
-`TauCeti.LinearAlgebra.End.MonodromyFiltration.Sl2`: it lowers the weight, for the weight
-operator `TauCeti.associatedGradedWeight F c`, by two, and it vanishes only when `N` does.
+Let $`F` be a filtration of a module, lowered by two steps by an endomorphism $`N`, and let
+$`gr = \bigoplus a, gr_a` be its associated graded module. This file defines the endomorphism $`Y`
+of $`gr` induced by $`N`, which sends $`gr_a` to $`gr_{a - 2}` by {name}`Module.End.gradedPieceMap`.
+For a monodromy filtration centred at $`c`, it is the lowering operator of the
+$`\mathfrak{sl}_2`-action on $`gr` constructed in
+{module -checked}`TauCeti.LinearAlgebra.End.MonodromyFiltration.Sl2`: it lowers the weight, for the
+weight operator {name}`TauCeti.associatedGradedWeight` applied to $`F` and $`c`, by two, and it
+vanishes only when $`N` does.
 
 ## Main definitions
 
-* `Module.End.associatedGradedMap`: the endomorphism `Y` of `⨁ a, gr_a` induced by an
-  endomorphism `N` lowering a filtration by two steps.
+* {forward}`Module.End.associatedGradedMap`: the endomorphism $`Y` of $`\bigoplus a, gr_a` induced
+  by an endomorphism $`N` lowering a filtration by two steps.
 
 ## Main results
 
-* `Module.End.associatedGradedMap_lof`, `Module.End.associatedGradedMap_apply` and
-  `Module.End.associatedGradedMap_pow_lof`: `Y` and its powers on the summands, and the
-  components of `Y`.
-* `Module.End.associatedGradedWeight_mul_associatedGradedMap_sub_mul`: the `𝔰𝔩₂` relation
-  `H Y - Y H = -2 Y` for the weight operator `H`.
-* `Module.End.IsMonodromyFiltration.associatedGradedMap_eq_zero_iff`: the induced `Y` vanishes
-  only when `N` does.
+* {forward}`Module.End.associatedGradedMap_lof`, {forward}`Module.End.associatedGradedMap_apply` and
+  {forward}`Module.End.associatedGradedMap_pow_lof`: $`Y` and its powers on the summands, and the
+  components of $`Y`.
+* {forward}`Module.End.associatedGradedWeight_mul_associatedGradedMap_sub_mul`: the
+  $`\mathfrak{sl}_2` relation $`H Y - Y H = -2 Y` for the weight operator $`H`.
+* {forward}`Module.End.IsMonodromyFiltration.associatedGradedMap_eq_zero_iff`: the induced $`Y`
+  vanishes only when $`N` does.
 
 ## Implementation notes
 
-`Y` is the shift `DirectSum.shiftLinearMap` by `-2` along the maps `gr_a → gr_{a - 2}`. Its
-components are described, as for `Module.End.gradedPiecePowMap`, with the equation between the
-degrees as a hypothesis, so that compositions never need to transport a class along an equality
+$`Y` is the shift {name}`DirectSum.shiftLinearMap` by $`-2` along the maps $`gr_a \to gr_{a - 2}`.
+Its components are described, as for {name}`Module.End.gradedPiecePowMap`, with the equation between
+the degrees as a hypothesis, so that compositions never need to transport a class along an equality
 of degrees.
 -/
 
@@ -52,35 +57,35 @@ variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V] {N : Module.End R 
   {F : ℤ → Submodule R V}
 
 variable (N) in
-/-- The endomorphism of the associated graded module `⨁ a, gr_a` of a filtration `F` induced by
-an endomorphism `N` lowering `F` by two steps: it sends `gr_a` to `gr_{a - 2}` by
-`Module.End.gradedPieceMap`. It is the shift of the direct sum by `-2`; the degree `a - 2` is
-`a + -2` by the definition of subtraction of integers. -/
+/-- The endomorphism of the associated graded module $`\bigoplus a, gr_a` of a filtration {lean}`F`
+induced by an endomorphism {lean}`N` lowering {lean}`F` by two steps: it sends $`gr_a` to
+$`gr_{a - 2}` by {name}`Module.End.gradedPieceMap`. It is the shift of the direct sum by $`-2`; the
+degree $`a - 2` is $`a + -2` by the definition of subtraction of integers. -/
 noncomputable def associatedGradedMap (hF : ∀ a, (F a).map N ≤ F (a - 2)) :
     Module.End R (⨁ a, GradedPiece F a) :=
   shiftLinearMap (-2) (N.gradedPieceMap hF)
 
 variable (hF : ∀ a, (F a).map N ≤ F (a - 2))
 
-/-- The induced endomorphism of the associated graded sends the summand `gr_a` to `gr_{a - 2}`
-by `Module.End.gradedPieceMap`. -/
+/-- The induced endomorphism of the associated graded sends the summand $`gr_a` to $`gr_{a - 2}`
+by {name}`Module.End.gradedPieceMap`. -/
 @[simp]
 theorem associatedGradedMap_lof (a : ℤ) (z : GradedPiece F a) :
     N.associatedGradedMap hF (lof R ℤ (fun b => GradedPiece F b) a z) =
       lof R ℤ (fun b => GradedPiece F b) (a - 2) (N.gradedPieceMap hF a z) :=
   shiftLinearMap_lof (-2) _ a z
 
-/-- The component in degree `b` of the induced endomorphism of the associated graded is the map
-induced by `N` on the component in degree `a = b + 2`. -/
+/-- The component in degree {lean}`b` of the induced endomorphism of the associated graded is the
+map induced by {lean}`N` on the component in degree $`a = b + 2`. -/
 theorem associatedGradedMap_apply (g : ⨁ a, GradedPiece F a) {a b : ℤ} (hab : a - 2 * 1 = b) :
     N.associatedGradedMap hF g b = N.gradedPiecePowMap hF 1 hab (g a) := by
   obtain rfl : b = a - 2 := by omega
   rw [gradedPiecePowMap_one]
   exact shiftLinearMap_apply_add (-2) _ g a
 
-/-- The powers of the endomorphism of the associated graded induced by `N` are induced by the
-powers of `N`: `Y ^ k` sends the summand `gr_a` to `gr_{a - 2 k}` by
-`Module.End.gradedPiecePowMap`. -/
+/-- The powers of the endomorphism of the associated graded induced by {lean}`N` are induced by the
+powers of {lean}`N`: $`Y^k` sends the summand $`gr_a` to $`gr_{a - 2 k}` by
+{name}`Module.End.gradedPiecePowMap`. -/
 theorem associatedGradedMap_pow_lof (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) (z : GradedPiece F a) :
     (N.associatedGradedMap hF ^ k) (lof R ℤ (fun b => GradedPiece F b) a z) =
       lof R ℤ (fun b => GradedPiece F b) b (N.gradedPiecePowMap hF k hab z) := by
@@ -94,8 +99,8 @@ theorem associatedGradedMap_pow_lof (k : ℕ) {a b : ℤ} (hab : a - 2 * k = b) 
       ← gradedPiecePowMap_one hF,
       gradedPiecePowMap_apply_gradedPiecePowMap hF (add_comm 1 k) _ _ hab]
 
-/-- **The `𝔰𝔩₂` relation `[H, Y] = -2 Y` on the associated graded**: the endomorphism induced by
-`N` lowers the weight by two, for the weight operator centred at any `c`. -/
+/-- *The $`\mathfrak{sl}_2` relation $`[H, Y] = -2 Y` on the associated graded*: the endomorphism
+induced by {lean}`N` lowers the weight by two, for the weight operator centred at any {lean}`c`. -/
 theorem associatedGradedWeight_mul_associatedGradedMap_sub_mul (c : ℤ) :
     associatedGradedWeight F c * N.associatedGradedMap hF -
       N.associatedGradedMap hF * associatedGradedWeight F c =
@@ -109,7 +114,8 @@ namespace IsMonodromyFiltration
 
 variable {c : ℤ} (hF : N.IsMonodromyFiltration c F)
 
-/-- The endomorphism of the associated graded induced by `N` vanishes only when `N` does. -/
+/-- The endomorphism of the associated graded induced by {lean}`N` vanishes only when {lean}`N`
+does. -/
 theorem associatedGradedMap_eq_zero_iff : N.associatedGradedMap hF.map_le = 0 ↔ N = 0 := by
   constructor
   · intro hY

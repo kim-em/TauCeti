@@ -9,6 +9,8 @@ public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite algebras of operators detected by a pairing
 
