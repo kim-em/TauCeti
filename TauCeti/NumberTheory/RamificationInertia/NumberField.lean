@@ -9,31 +9,35 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import TauCeti.NumberTheory.RamificationInertia.Tower
 import Mathlib.Algebra.CharZero.Infinite
 import TauCeti.NumberTheory.NumberField.Ideal.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification indices and inertia degrees in an extension of number fields
 
 A consequence of the general ramification bounds for the rings of integers of number fields.
-`TauCeti.NumberTheory.RamificationInertia.Tower` states it for a finite flat extension of
-domains; here it is transported to the fields themselves, so the bound is `[F : K]` rather than
-the rank of `𝓞 F` over `𝓞 K`.
+{module}`TauCeti.NumberTheory.RamificationInertia.Tower` states it for a finite flat extension of
+domains; here it is transported to the fields themselves, so the bound is $`[F : K]` rather than
+the rank of $`\mathcal{O} F` over $`\mathcal{O} K`.
 
-For an extension `F / K` of number fields, a prime `P` of `𝓞 F` above an ideal `v` of `𝓞 K` with
-full residue degree `[F : K]` already has the absolute norm of `v 𝓞 F`, so `v 𝓞 F = P`: the
-ideal `v` stays prime in `F`.
+For an extension $`F / K` of number fields, a prime $`P` of $`\mathcal{O} F` above an ideal $`v` of
+$`\mathcal{O} K` with full residue degree $`[F : K]` already has the absolute norm of
+$`v \mathcal{O} F`, so $`v \mathcal{O} F = P`: the ideal $`v` stays prime in $`F`.
 
 ## Main results
 
-* `Ideal.ramificationIdx_le_finrank_of_numberField`: for a prime `𝔔` of `𝓞 F` in an extension
-  `F / K` of number fields, `e(𝔔 / 𝓞 K) ≤ [F : K]`.
-* `Ideal.finrank_eq_one_of_ramificationIdx_eq_finrank`: in a tower `K ≤ E ≤ B`, a
-  prime of `𝓞 B` with `e(𝔔 / 𝓞 E) = [B : K]` — the full tower degree, not merely `[B : E]` —
-  forces `[E : K] = 1`.
-* `Ideal.map_algebraMap_eq_of_inertiaDeg_eq_finrank`: for an extension `F / K` of number fields,
-  an ideal `v` of `𝓞 K` with a prime above it of full residue degree `[F : K]` generates that
-  prime.
-* `Ideal.inertiaDeg_map_of_isPrime_map`: conversely, if a prime `v` of `𝓞 K` stays prime in `F`,
-  then `v 𝓞 F` has residue degree `[F : K]` over `v`.
+* {forward}`Ideal.ramificationIdx_le_finrank_of_numberField`: for a prime $`\mathfrak{Q}` of
+  $`\mathcal{O} F` in an extension $`F / K` of number fields,
+  $`e(\mathfrak{Q} / \mathcal{O} K) \le [F : K]`.
+* {forward}`Ideal.finrank_eq_one_of_ramificationIdx_eq_finrank`: in a tower $`K \le E \le B`, a
+  prime of $`\mathcal{O} B` with $`e(\mathfrak{Q} / \mathcal{O} E) = [B : K]` — the full tower
+  degree, not merely $`[B : E]` — forces $`[E : K] = 1`.
+* {forward}`Ideal.map_algebraMap_eq_of_inertiaDeg_eq_finrank`: for an extension $`F / K` of number
+  fields, an ideal $`v` of $`\mathcal{O} K` with a prime above it of full residue degree $`[F : K]`
+  generates that prime.
+* {forward}`Ideal.inertiaDeg_map_of_isPrime_map`: conversely, if a prime $`v` of $`\mathcal{O} K`
+  stays prime in $`F`, then $`v \mathcal{O} F` has residue degree $`[F : K]` over $`v`.
 -/
 
 public section
@@ -47,12 +51,13 @@ variable {K : Type*} [Field K]
 -- Source. Both declarations are recovered from the retired PR #5538, at commit
 -- 70421db267d9bd6252256f873d27e99e739a931c.
 
-/-- **A relative ramification index is at most the degree of the extension.** For a prime `𝔔` of
-`𝓞 F` in an extension `F / K` of number fields, `e(𝔔 / 𝓞 K) ≤ [F : K]`.
+/-- *A relative ramification index is at most the degree of the extension.* For a prime {lean}`𝔔` of
+{lean}`𝓞 F` in an extension $`F / K` of number fields,
+$`e(\mathfrak{Q} / \mathcal{O} K) \le [F : K]`.
 
-It is the number-field form of `TauCeti.RamificationInertia.ramificationIdx_le_finrank`, whose
-bound is the rank of `𝓞 F` over `𝓞 K`; the two agree, and this is the one a caller holding a field
-extension can use directly. Only the top field needs a number-field hypothesis. -/
+It is the number-field form of {name}`TauCeti.RamificationInertia.ramificationIdx_le_finrank`, whose
+bound is the rank of {lean}`𝓞 F` over {lean}`𝓞 K`; the two agree, and this is the one a caller
+holding a field extension can use directly. Only the top field needs a number-field hypothesis. -/
 theorem _root_.Ideal.ramificationIdx_le_finrank_of_numberField {F : Type*} [Field F]
     [NumberField F] [Algebra K F] (𝔔 : Ideal (𝓞 F)) [𝔔.IsPrime] :
     𝔔.ramificationIdx (𝓞 K) ≤ Module.finrank K F := by
@@ -62,16 +67,17 @@ theorem _root_.Ideal.ramificationIdx_le_finrank_of_numberField {F : Type*} [Fiel
   exact (TauCeti.RamificationInertia.ramificationIdx_le_finrank (𝓞 K) 𝔔).trans_eq
     (IsFractionRing.finrank_eq (𝓞 K) K (𝓞 F) F).symm
 
-/-- **A relative ramification index equal to the full tower degree leaves no room for an
-intermediate field.** In a tower `K ≤ E ≤ B`, a prime `𝔔` of `𝓞 B` with
-`e(𝔔 / 𝓞 E) = [B : K]` forces `[E : K] = 1`.
+/-- *A relative ramification index equal to the full tower degree leaves no room for an
+intermediate field.* In a tower $`K \le E \le B`, a prime {lean}`𝔔` of {lean}`𝓞 B` with
+$`e(\mathfrak{Q} / \mathcal{O} E) = [B : K]` forces $`[E : K] = 1`.
 
-Only `B` needs a number-field hypothesis; `K` and `E` are arbitrary fields. The action of `K` on
-`B` need only be a module structure compatible with the tower.
+Only {lean}`B` needs a number-field hypothesis; {lean}`K` and {lean}`E` are arbitrary fields. The
+action of {lean}`K` on {lean}`B` need only be a module structure compatible with the tower.
 
-The hypothesis is stronger than total ramification of `B / E`, which asks only
-`e(𝔔 / 𝓞 E) = [B : E]`; here the index must reach the degree of the *whole* tower. That is what a
-"no proper intermediate field" argument supplies, and what collapses the bottom step. -/
+The hypothesis is stronger than total ramification of $`B / E`, which asks only
+$`e(\mathfrak{Q} / \mathcal{O} E) = [B : E]`; here the index must reach the degree of the _whole_
+tower. That is what a "no proper intermediate field" argument supplies, and what collapses the
+bottom step. -/
 theorem _root_.Ideal.finrank_eq_one_of_ramificationIdx_eq_finrank {K : Type*} [Field K]
     {E B : Type*} [Field E] [Field B] [NumberField B] [Algebra K E] [Module K B]
     [Algebra E B] [IsScalarTower K E B]
@@ -94,8 +100,9 @@ namespace Ideal
 
 open Module NumberField
 
-/-- An ideal `v` of `𝓞 K` stays prime in an extension `F` of number fields as soon as some prime
-`P` of `𝓞 F` above it has residue degree `[F : K]` over `v`: then `v 𝓞 F = P`. -/
+/-- An ideal {lean}`v` of {lean}`𝓞 K` stays prime in an extension {lean}`F` of number fields as soon
+as some prime {lean}`P` of {lean}`𝓞 F` above it has residue degree $`[F : K]` over {lean}`v`: then
+$`v \mathcal{O} F = P`. -/
 theorem map_algebraMap_eq_of_inertiaDeg_eq_finrank {K F : Type*} [Field K] [NumberField K]
     [Field F] [NumberField F] [Algebra K F] {v : Ideal (𝓞 K)} (P : Ideal (𝓞 F)) [P.IsPrime]
     [P.LiesOver v] (hP : P.inertiaDeg (𝓞 K) = finrank K F) :
@@ -111,9 +118,9 @@ theorem map_algebraMap_eq_of_inertiaDeg_eq_finrank {K F : Type*} [Field K] [Numb
   rw [hJ, map_mul, Nat.mul_eq_left hP₀, absNorm_eq_one_iff] at hN
   rw [hJ, hN, mul_top]
 
-/-- **The residue degree above an inert prime.** If a prime `v` of `𝓞 K` stays prime in an
-extension `F` of number fields, then `v 𝓞 F` has residue degree `[F : K]` over `v`: its absolute
-norm is both `N(v) ^ f` and `N(v) ^ [F : K]`. -/
+/-- *The residue degree above an inert prime.* If a prime {lean}`v` of {lean}`𝓞 K` stays prime in an
+extension {lean}`F` of number fields, then $`v \mathcal{O} F` has residue degree $`[F : K]` over
+{lean}`v`: its absolute norm is both $`N(v)^f` and $`N(v)^{[F : K]}`. -/
 theorem inertiaDeg_map_of_isPrime_map {K F : Type*} [Field K] [NumberField K] [Field F]
     [NumberField F] [Algebra K F] (v : Ideal (𝓞 K)) [v.IsPrime]
     [(v.map (algebraMap (𝓞 K) (𝓞 F))).IsPrime] :

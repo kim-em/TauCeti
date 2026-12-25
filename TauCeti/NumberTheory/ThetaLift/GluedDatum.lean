@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.LinearAlgebra.Matrix.ColumnResidue
 
+set_option doc.verso true
+
 /-!
 # The finite gluing sum for two theta lifts
 
@@ -19,10 +21,12 @@ character on the other. Summing their product over the residues leaves the chara
 the corner of the matrix product, supported on the locus where clearing the indicated pole
 makes both matrices integral. The choice of which matrix has the pole can vary by place.
 
-The normalization is that of `New.IsSplitLevel.sum_translate_eq_gluedDatum` in
-`New/UpperBound/Objects/Columns.lean` of [lsernau/grh-lean][short-proof].
+The normalization is that of the source's split-level translate-sum lemma for the glued datum in
+[New/UpperBound/Objects/Columns.lean][Columns] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Objects/Columns.lean
+
+[Columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean
 -/
 
 public section
@@ -32,11 +36,11 @@ open Matrix
 namespace Subring
 
 open scoped Classical in
-/-- In the local gluing sum with a pole in column `j`, the term for `z` tests the integrality
-of that column after subtracting a lift of `z` divided by `π`. Its phase pairs that pole
-vector with row `i` of the second matrix. The sum is supported on pairs integral after scaling
-the column by `π`, and there it is the phase of the negative `(i,j)` entry of the unscaled
-product. The additive character must be trivial on the integral subring `O`. -/
+/-- In the local gluing sum with a pole in column {lean}`j`, the term for $`z` tests the integrality
+of that column after subtracting a lift of $`z` divided by {lean}`π`. Its phase pairs that pole
+vector with row {lean}`i` of the second matrix. The sum is supported on pairs integral after scaling
+the column by {lean}`π`, and there it is the phase of the negative $`(i,j)` entry of the unscaled
+product. The additive character must be trivial on the integral subring {lean}`O`. -/
 theorem sum_translate_column_eq_glued_datum {K C a b n : Type*} [Field K] [AddCommMonoid C]
     [Monoid C] [Fintype n] (O : Subring K) (π : O) (hπ : (π : K) ≠ 0)
     [Fintype (O ⧸ Ideal.span {π})]
@@ -71,11 +75,12 @@ theorem sum_translate_column_eq_glued_datum {K C a b n : Type*} [Field K] [AddCo
   · exact Finset.sum_eq_zero fun z _ ↦ ite_eq_right fun hz ↦ h ⟨((hz₀ z).1 hz.1).1, hz.2⟩
 
 open scoped Classical in
-/-- In the local gluing sum with a pole in row `i` of `U`, the term for `z` tests integrality
-of the row translate and pairs the pole vector with column `j` of `T`. The integrality test
-succeeds for exactly one residue when `U` with row `i` scaled by `π` and the unshifted `T` are
-integral over `O`, and for none otherwise. In the first case the sum is the phase of the negative
-`(i,j)` entry of `U * T`, for a character trivial on `O`. -/
+/-- In the local gluing sum with a pole in row {lean}`i` of {lean}`U`, the term for $`z` tests
+integrality of the row translate and pairs the pole vector with column {lean}`j` of {lean}`T`. The
+integrality test succeeds for exactly one residue when {lean}`U` with row {lean}`i` scaled by
+{lean}`π` and the unshifted {lean}`T` are integral over {lean}`O`, and for none otherwise. In the
+first case the sum is the phase of the negative $`(i,j)` entry of $`U \cdot T`, for a character
+trivial on {lean}`O`. -/
 theorem sum_translate_row_eq_glued_datum {K C a b n : Type*} [Field K] [AddCommMonoid C]
     [Monoid C] [Fintype n] (O : Subring K) (π : O) (hπ : (π : K) ≠ 0)
     [Fintype (O ⧸ Ideal.span {π})]
@@ -100,13 +105,14 @@ end Subring
 namespace TauCeti.ThetaLift
 
 open scoped Classical in
-/-- The gluing sum over a finite product of split local models. At the places in `S`, the pole
-is in column `j` of `T`; at the complementary places it is in row `i` of `U`. In each case `π`
-clears the pole. The result vanishes off the locus where the cleared matrices are integral.
-On this locus it is the product of the phases of the negative `(i,j)` corner entries of `U * T`.
-Equivalently, at each place the phase is the residue character `c ↦ ψ (-c/π)` evaluated on the
-corner of the product of the cleared matrices: that corner is `π` times the original corner.
-The residue lifts can be chosen independently at each place. -/
+/-- The gluing sum over a finite product of split local models. At the places in {lean}`S`, the pole
+is in column {lean}`j` of {lean}`T`; at the complementary places it is in row {lean}`i` of
+{lean}`U`. In each case {lean}`π` clears the pole. The result vanishes off the locus where the
+cleared matrices are integral. On this locus it is the product of the phases of the negative
+$`(i,j)` corner entries of $`U \cdot T`. Equivalently, at each place the phase is the residue
+character $`c \mapsto \psi (-c/\pi)` evaluated on the corner of the product of the cleared matrices:
+that corner is {lean}`π` times the original corner. The residue lifts can be chosen independently at
+each place. -/
 theorem sum_translate_eq_glued_datum {P C a b n : Type*} [Fintype P] [Fintype n]
     [CommSemiring C] {K : P → Type*} [∀ p, Field (K p)]
     (O : ∀ p, Subring (K p)) (π : ∀ p, O p) (hπ : ∀ p, (π p : K p) ≠ 0)

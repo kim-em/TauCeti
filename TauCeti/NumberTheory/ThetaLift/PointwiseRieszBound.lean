@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Convex.Combination
 import TauCeti.NumberTheory.ThetaLift.ChainErrorBudget
 import TauCeti.NumberTheory.ThetaLift.SlopeSpread
 
+set_option doc.verso true
+
 /-!
 # The pointwise Frobenius Riesz bound from a theta-chain slope ledger
 
@@ -19,8 +21,8 @@ slope ledger and the error budget then give an upper bound for the actual Froben
 remainder of one translate, before taking the mean over translates.
 
 The ledger and its error terms follow Levent Alpöge's
-`Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement` and
-`Formalism.LFunctionChainParameters.LChain.errX5at_le` in
+the source's weighted-slope each-unit bound statement and
+the source's L-chain lemma bounding the fifth error term in
 [`LevelOfCongruence.lean`][level] and [`PChain.lean`][chain], respectively.
 
 [level]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean
@@ -36,23 +38,26 @@ namespace MonoidHom
 
 open scoped Classical in
 /-- The per-translate Frobenius Riesz remainder of a theta chain is bounded by the scale factor
-`x ^ (3 * ε)` times its combined top-place and per-lift budgets. Here `J` indexes the steps,
-`S` the top places and `W` the words. At `τ`, the prime sum reads its caps via
-`g ↦ partner τ * g`. For a quadratic `q` and `q (partner τ) ≠ 1`, this sends the prime-sum
-coset into the kernel where the main term reads its caps.
+$`x^{3 \cdot \varepsilon}` times its combined top-place and per-lift budgets. Here {lean}`J` indexes
+the steps, {lean}`S` the top places and {lean}`W` the words. At $`\tau`, the prime sum reads its
+caps via $`g \mapsto \operatorname{partner}(\tau) \cdot g`. For a quadratic {lean}`q` and
+$`q(\operatorname{partner}(\tau)) \ne 1`, this sends the prime-sum coset into the kernel where the
+main term reads its caps.
 
-The size parameters are the reference top weight `a₀`, the row unit `b`, the cap scale `b'`,
-and the initial rank `k`. The per-lift budgets are `B` and `N`, `X` is the extra colength, and
-`La` is the logarithmic size bound for rank matching and division. The scale assumptions
-allow the constants and logarithmic terms to be absorbed into the power of `x`.
+The size parameters are the reference top weight {lean}`a₀`, the row unit {lean}`b`, the cap scale
+{lean}`b'`, and the initial rank {lean}`k`. The per-lift budgets are {lean}`B` and {lean}`N`,
+{lean}`X` is the extra colength, and {lean}`La` is the logarithmic size bound for rank matching and
+division. The scale assumptions allow the constants and logarithmic terms to be absorbed into the
+power of {lean}`x`.
 
-The source and divided-source slopes are `src` and `divided`, with their respective maximal
-slopes `srcMax` and `divMax`. The gains `gain` and `bulk` are common to all words. The two-word
-bound compares source slopes corrected by the combined type cost and pairing height `cost`.
-The frame inequality uses the rank-weighted mean `mean`, the spread `spread` and slope range
-`H`; `D` is the inverse good-row fraction and `F` the combined frame defect. The hypotheses on
-source, division, level, type, frame, and local gains are separate inequalities; the conclusion
-does not assume any pre-budgeted bound for the frame penalty. -/
+The source and divided-source slopes are {lean}`src` and {lean}`divided`, with their respective
+maximal slopes {lean}`srcMax` and {lean}`divMax`. The gains {lean}`gain` and {lean}`bulk` are common
+to all words. The two-word bound compares source slopes corrected by the combined type cost and
+pairing height $`\operatorname{cost}`. The frame inequality uses the rank-weighted mean
+$`\operatorname{mean}`, the spread $`\operatorname{spread}` and slope range $`H`; {lean}`D` is the
+inverse good-row fraction and {lean}`F` the combined frame defect. The hypotheses on source,
+division, level, type, frame, and local gains are separate inequalities; the conclusion does not
+assume any pre-budgeted bound for the frame penalty. -/
 theorem sub_sum_frobeniusRieszMainTerm_re_le_of_slope_ledger
     {n : ℕ} [NeZero n] {G ι κ ω : Type*} [Group G] [Fintype G]
     (f : (ZMod n)ˣ →* G) (q : G →* ℂˣ) (J : Finset ι) (S : Finset κ) (W : Finset ω)

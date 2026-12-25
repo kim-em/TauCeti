@@ -11,39 +11,44 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selberg's optimal weights and upper bound
 
-For a bounding sieve and a real cutoff `z`, the diagonal mass `G(z)` sums `selbergTerms` over the
-divisors of the sieving product strictly below `z`, and the optimal weights `λ_z` are the
-normalized upper-divisor sums over the same range. Since a natural number lies strictly below `z`
-exactly when it is at most `⌈z⌉₊ - 1`, both agree with the inclusive-cutoff normalizer and weights
-at that parameter, and inherit their laws.
+For a bounding sieve and a real cutoff $`z`, the diagonal mass $`G(z)` sums
+{forward_lean (ns := BoundingSieve)}`selbergTerms` over the divisors of the sieving product strictly
+below $`z`, and the optimal weights $`\lambda_z` are the normalized upper-divisor sums over the same
+range. Since a natural number lies strictly below $`z` exactly when it is at most
+$`\lceil z\rceil_+ - 1`, both agree with the inclusive-cutoff normalizer and weights at that
+parameter, and inherit their laws.
 
 ## Main results
 
-* `BoundingSieve.optimalSelbergWeights_one`: for `1 < z`, `λ_z(1) = 1`.
-* `BoundingSieve.abs_optimalSelbergWeights_le_one`: `|λ_z(d)| ≤ 1`.
-* `BoundingSieve.mainSum_lambdaSquared_optimalSelbergWeights`: the quadratic main term of `λ_z`
-  is `1 / G(z)`, and `BoundingSieve.inv_diagonalMass_le_mainSum_lambdaSquared` bounds the main
-  term of every weight normalized at one and supported strictly below `z` from below by `1 / G(z)`.
-  For `1 < z` the optimal weights are such a weight, so `1 / G(z)` is the minimum.
-* `BoundingSieve.siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow`: Selberg's upper
-  bound `S ≤ X / G(z) + ∑_{d ∣ P, d < z²} 3^ω(d) |r_d|` for `1 < z`.
-* `BoundingSieve.sum_three_pow_mul_abs_rem_le_mul`: if `0 ≤ R` and `|r_d| ≤ R` for every
-  `d ∣ P` with `d < z²`, the error
-  term of that bound is at most `R z² (1 + 2 log z)²`.
+* {forward}`BoundingSieve.optimalSelbergWeights_one`: for $`1 < z`, $`\lambda_z(1) = 1`.
+* {forward}`BoundingSieve.abs_optimalSelbergWeights_le_one`: $`|\lambda_z(d)| \le 1`.
+* {forward}`BoundingSieve.mainSum_lambdaSquared_optimalSelbergWeights`: the quadratic main term of
+  $`\lambda_z` is $`1 / G(z)`, and
+  {forward}`BoundingSieve.inv_diagonalMass_le_mainSum_lambdaSquared` bounds the main term of every
+  weight normalized at one and supported strictly below $`z` from below by $`1 / G(z)`. For $`1 < z`
+  the optimal weights are such a weight, so $`1 / G(z)` is the minimum.
+* {forward}`BoundingSieve.siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow`: Selberg's
+  upper bound $`S \le X / G(z) + \sum_{d \mid P, d < z^2} 3^{\omega}(d) |r_d|` for $`1 < z`.
+* {forward}`BoundingSieve.sum_three_pow_mul_abs_rem_le_mul`: if $`0 \le R` and $`|r_d| \le R` for
+  every $`d \mid P` with $`d < z^2`, the error term of that bound is at most
+  $`R z^2 (1 + 2 \log z)^2`.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, §2, Lemma 2.1 and the fundamental theorem for
+* D. R. Heath-Brown, _Lectures on sieves_, §2, Lemma 2.1 and the fundamental theorem for
   Selberg's sieve.
-* Adapted from Arend Mellendijk's PNT+ Selberg sieve, `selberg_bound_weights` and
-  `selberg_bound_simple`:
-  Repository: https://github.com/TauCetiProject/PrimeNumberTheoremAnd
-  Revision: 0a81f5b37491b82a9a1a6b75369f428d9aa1a85f
-  File: PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean
+* Adapted from Arend Mellendijk's PNT+ Selberg sieve, the source's lemma on the Selberg bound
+  weights and the source's simple Selberg bound: Repository:
+  https://github.com/TauCetiProject/PrimeNumberTheoremAnd Revision:
+  0a81f5b37491b82a9a1a6b75369f428d9aa1a85f File:
+  PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean
 -/
 
 public noncomputable section
@@ -53,7 +58,7 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.omega
 
 namespace BoundingSieve
 
-/-- The Selberg diagonal mass: the sum of `selbergTerms` over divisors of the sieving product
+/-- The Selberg diagonal mass: the sum of {name}`selbergTerms` over divisors of the sieving product
 strictly below the cutoff. -/
 def diagonalMass (s : BoundingSieve) (z : ℝ) : ℝ :=
   ∑ d ∈ s.prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < z), s.selbergTerms d
@@ -64,7 +69,7 @@ theorem diagonalMass_def (s : BoundingSieve) (z : ℝ) :
       ∑ d ∈ s.prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < z), s.selbergTerms d := by
   rfl
 
-/-- The strict diagonal mass is the inclusive truncated normalizer at `⌈z⌉₊ - 1`. -/
+/-- The strict diagonal mass is the inclusive truncated normalizer at $`\lceil z\rceil_+ - 1`. -/
 theorem diagonalMass_eq_truncatedSelbergSum (s : BoundingSieve) (z : ℝ) :
     s.diagonalMass z = s.truncatedSelbergSum (⌈z⌉₊ - 1) := by
   simp_rw [diagonalMass, truncatedSelbergSum_def, sum_filter, Nat.cast_lt_iff_le_ceil_sub_one]
@@ -75,8 +80,8 @@ theorem diagonalMass_pos (s : BoundingSieve) {z : ℝ} (hz : 1 < z) : 0 < s.diag
   exact s.truncatedSelbergSum_pos <| by
     simpa using (Nat.cast_lt_iff_le_ceil_sub_one 1).mp (by simpa using hz)
 
-/-- Selberg's optimal weights `λ_z`, the normalized upper-divisor sums of `selbergTerms` over
-divisors of the sieving product strictly below the cutoff. -/
+/-- Selberg's optimal weights $`\lambda_z`, the normalized upper-divisor sums of
+{name}`selbergTerms` over divisors of the sieving product strictly below the cutoff. -/
 def optimalSelbergWeights (s : BoundingSieve) (z : ℝ) (d : ℕ) : ℝ :=
   if d ∣ s.prodPrimes then
     (s.nu d)⁻¹ * (μ d : ℝ) * (s.diagonalMass z)⁻¹ *
@@ -93,7 +98,7 @@ theorem optimalSelbergWeights_def (s : BoundingSieve) (z : ℝ) (d : ℕ) :
       else 0 := by
   rfl
 
-/-- The strict-cutoff weights are the inclusive-cutoff weights at `⌈z⌉₊ - 1`. -/
+/-- The strict-cutoff weights are the inclusive-cutoff weights at $`\lceil z\rceil_+ - 1`. -/
 theorem optimalSelbergWeights_eq_selbergWeights (s : BoundingSieve) (z : ℝ) :
     s.optimalSelbergWeights z = s.selbergWeights (⌈z⌉₊ - 1) := by
   funext d
@@ -131,8 +136,8 @@ theorem mainSum_lambdaSquared_optimalSelbergWeights (s : BoundingSieve) (z : ℝ
   rw [optimalSelbergWeights_eq_selbergWeights, mainSum_lambdaSquared_selbergWeights,
     diagonalMass_eq_truncatedSelbergSum]
 
-/-- Selberg's optimality: every weight normalized at one and vanishing on divisors of the
-sieving product at or above `z` has quadratic main term at least the reciprocal diagonal mass. -/
+/-- Selberg's optimality: every weight normalized at one and vanishing on divisors of the sieving
+product at or above {lean}`z` has quadratic main term at least the reciprocal diagonal mass. -/
 theorem inv_diagonalMass_le_mainSum_lambdaSquared (s : BoundingSieve) {z : ℝ} (w : ℕ → ℝ)
     (hw : w 1 = 1) (hsupp : ∀ d ∈ s.prodPrimes.divisors, z ≤ (d : ℝ) → w d = 0) :
     (s.diagonalMass z)⁻¹ ≤ s.mainSum (lambdaSquared w) := by
@@ -140,7 +145,7 @@ theorem inv_diagonalMass_le_mainSum_lambdaSquared (s : BoundingSieve) {z : ℝ} 
   exact s.inv_truncatedSelbergSum_le_mainSum_lambdaSquared w hw fun d hd hdz ↦
     hsupp d hd (le_of_not_gt fun h ↦ not_le_of_gt hdz ((Nat.cast_lt_iff_le_ceil_sub_one d).mp h))
 
-/-- Selberg's upper bound with its exact squared-weight remainder, for `1 < z`. -/
+/-- Selberg's upper bound with its exact squared-weight remainder, for $`1 < z`. -/
 theorem siftedSum_le_totalMass_div_diagonalMass_add_errSum (s : BoundingSieve) {z : ℝ}
     (hz : 1 < z) :
     s.siftedSum ≤ s.totalMass / s.diagonalMass z +
@@ -149,8 +154,8 @@ theorem siftedSum_le_totalMass_div_diagonalMass_add_errSum (s : BoundingSieve) {
     s.siftedSum_le_mainSum_errSum_of_upperMoebius _
       (upperMoebius_lambdaSquared _ (s.optimalSelbergWeights_one hz))
 
-/-- **Selberg's upper-bound sieve**: for `1 < z`,
-`S ≤ X / G(z) + ∑_{d ∣ P, d < z²} 3^ω(d) |r_d|`. -/
+/-- *Selberg's upper-bound sieve*: for $`1 < z`,
+$`S \le X / G(z) + \sum_{d \mid P, d < z^2} 3^{\omega}(d) |r_d|`. -/
 theorem siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow (s : BoundingSieve) {z : ℝ}
     (hz : 1 < z) :
     s.siftedSum ≤ s.totalMass / s.diagonalMass z +
@@ -163,10 +168,10 @@ theorem siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow (s : BoundingS
     (fun d _ ↦ s.abs_optimalSelbergWeights_le_one z d)
     fun d _ hd ↦ s.optimalSelbergWeights_eq_zero_of_le hd
 
-/-- **The error term of Selberg's upper bound under a uniform remainder bound.** If `0 ≤ R` and
-`|r_d| ≤ R` for every divisor `d < z²` of the sieving product, then for every real `z`,
-`∑_{d ∣ P, d < z²} 3^ω(d) |r_d| ≤ R z² (1 + 2 log z)²`, by the coefficient-one majorant of
-`∑_{n ≤ z²} 3^ω(n)`. For `z² < 1` the sum is empty. -/
+/-- *The error term of Selberg's upper bound under a uniform remainder bound.* If $`0 \le R` and
+$`|r_d| \le R` for every divisor $`d < z^2` of the sieving product, then for every real {lean}`z`,
+$`\sum_{d \mid P, d < z^2} 3^{\omega}(d) |r_d| \le R z^2 (1 + 2 \log z)^2`, by the coefficient-one
+majorant of $`\sum_{n \le z^2} 3^{\omega}(n)`. For $`z^2 < 1` the sum is empty. -/
 theorem sum_three_pow_mul_abs_rem_le_mul (s : BoundingSieve) {R z : ℝ} (hR : 0 ≤ R)
     (hrem : ∀ d ∈ s.prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < z ^ 2), |s.rem d| ≤ R) :
     ∑ d ∈ s.prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < z ^ 2),

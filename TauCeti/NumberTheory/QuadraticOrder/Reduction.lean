@@ -20,8 +20,9 @@ set_option doc.verso true
 
 Let $`\mathbb{Z}[\omega] = \operatorname{QuadraticAlgebra}(\mathbb{Z}, a, b)`, so
 $`\omega^2 = a + b \omega`. Reduction modulo a natural number $`m` is the coefficientwise map
-`mapRingHom (Int.castRingHom (ZMod m)) a b : ℤ[ω] → (ℤ/m)[ω]`. This file identifies its kernel with
-the principal ideal $`(m)`, through the kernel of a general change of coefficients
+{forward_lean (ns := QuadraticAlgebra)}`mapRingHom (Int.castRingHom (ZMod m)) a b` from
+$`\mathbb{Z}[\omega]` to $`(\mathbb{Z}/m)[\omega]`. This file identifies its kernel with the
+principal ideal $`(m)`, through the kernel of a general change of coefficients
 ({name}`QuadraticAlgebra.ker_mapRingHom`), and deduces that $`\mathbb{Z}[\omega]/(m)` is the
 quadratic algebra over $`\mathbb{Z}/m` with the reduced parameters, of cardinality $`m^2`. Every
 $`m` is allowed: at $`m = 0` the reduction is the identity on coordinates and the quotient is

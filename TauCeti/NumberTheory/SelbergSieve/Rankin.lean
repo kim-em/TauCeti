@@ -9,27 +9,30 @@ public import TauCeti.NumberTheory.SelbergSieve.Legendre
 public import TauCeti.NumberTheory.SieveDimension.Logarithmic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Rankin bounds for the sieve of Eratosthenes
 
-For a bounding sieve with prime product `P` and density `ν`, the finite Euler product
-`∏_{p ∣ P} (1 + ν(p) p^a)` controls both the sum of `d ν(d)` up to a cutoff `x` and the sum of
-`ν(d)` above it. Combining the ranges with weight `min d x` bounds the error in Legendre's
-sieve when the divisibility sums vanish for `d > x`, the absolute remainders are at most
-`c d ν(d)` for `d ≤ x`, and the approximate mass satisfies `|X| ≤ M x`.
+For a bounding sieve with prime product $`P` and density $`\nu`, the finite Euler product
+$`\prod_{p \mid P} (1 + \nu(p) p^a)` controls both the sum of $`d \nu(d)` up to a cutoff $`x` and
+the sum of $`\nu(d)` above it. Combining the ranges with weight $`\min(d, x)` bounds the error in
+Legendre's sieve when the divisibility sums vanish for $`d > x`, the absolute remainders are at most
+$`c d \nu(d)` for $`d \le x`, and the approximate mass satisfies $`|X| \le M x`.
 
-With a logarithmic sieve dimension bound of exponent `κ` for a majorant of the prime
-densities up to `z`, the choice `a = 1 / log z` gives an error of order
-`max c M · x (log z)^κ exp(−log x / log z)` uniformly for `x > 0` and `z ≥ exp 1` when all
-sifting primes are at most `z` and belong to the set on which the majorant is controlled.
+With a logarithmic sieve dimension bound of exponent $`\kappa` for a majorant of the prime densities
+up to $`z`, the choice $`a = 1 / \log z` gives an error of order
+$`\max c M \cdot x (\log z)^{\kappa} \exp(-\log x / \log z)` uniformly for $`x > 0` and
+$`z \ge \exp 1` when all sifting primes are at most $`z` and belong to the set on which the majorant
+is controlled.
 
-The cutoff is a hypothesis on divisibility sums. An integer sample bounded by `x` can have
-a residue label larger than `x`. The mass bound also concerns the supplied approximate mass,
+The cutoff is a hypothesis on divisibility sums. An integer sample bounded by $`x` can have
+a residue label larger than $`x`. The mass bound also concerns the supplied approximate mass,
 which can differ from the total weight even at divisor one.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 11, §§11.3–11.4,
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 11, §§11.3–11.4,
   Lemmas 11.7–11.8, Theorem 11.9 and Exercises 11.6.1 and 11.6.3.
 -/
 
@@ -54,8 +57,8 @@ theorem sum_nu_mul_rpow_eq_prod (a : ℝ) :
   simpa only [f, ArithmeticFunction.coe_mk] using
     (hf.prodPrimeFactors_one_add_of_squarefree s.prodPrimes_squarefree).symm
 
-/-- Rankin's bound for the weighted divisor count up to and including `x`. The tilt `1 - σ`
-can be negative. -/
+/-- Rankin's bound for the weighted divisor count up to and including {lean}`x`. The tilt
+$`1 - \sigma` can be negative. -/
 theorem sum_mul_nu_le_rpow_mul_prod (hx : 0 ≤ x) (hσ : 0 ≤ σ) :
     ∑ d ∈ s.prodPrimes.divisors with ((d : ℕ) : ℝ) ≤ x, (d : ℝ) * s.nu d ≤
       x ^ σ * ∏ p ∈ s.prodPrimes.primeFactors, (1 + s.nu p * (p : ℝ) ^ (1 - σ)) := by
@@ -70,7 +73,7 @@ theorem sum_mul_nu_le_rpow_mul_prod (hx : 0 ≤ x) (hσ : 0 ≤ σ) :
       _ ≤ _ := mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hd0.le h hσ) (by positivity)
   · positivity
 
-/-- Rankin's bound for the density of the divisors strictly above `x`. -/
+/-- Rankin's bound for the density of the divisors strictly above {lean}`x`. -/
 theorem sum_nu_le_rpow_mul_prod (hx : 0 < x) (ha : 0 ≤ a) :
     ∑ d ∈ s.prodPrimes.divisors with x < ((d : ℕ) : ℝ), s.nu d ≤
       x ^ (-a) * ∏ p ∈ s.prodPrimes.primeFactors, (1 + s.nu p * (p : ℝ) ^ a) := by
@@ -83,9 +86,9 @@ theorem sum_nu_le_rpow_mul_prod (hx : 0 < x) (ha : 0 ≤ a) :
       ((one_le_inv_mul₀ (by positivity)).2 (Real.rpow_le_rpow hx.le h.le ha))
   · positivity
 
-/-- If the approximate mass has magnitude at most `M x`, then a bound `c d ν(d)` for the
-absolute remainders up to `x` and vanishing divisibility sums above `x` give a bound by
-`max c M` times the truncated first moment of the density. -/
+/-- If the approximate mass has magnitude at most {lean}`M * x`, then a bound $`c d \nu(d)` for the
+absolute remainders up to {lean}`x` and vanishing divisibility sums above {lean}`x` give a bound by
+{lean}`max c M` times the truncated first moment of the density. -/
 theorem sum_abs_rem_le_mul_sum_min_mul_nu (hx : 0 ≤ x) (hX : |s.totalMass| ≤ M * x)
     (hrem : ∀ d, d ∣ s.prodPrimes → (d : ℝ) ≤ x → |s.rem d| ≤ c * d * s.nu d)
     (hcut : ∀ d, d ∣ s.prodPrimes → x < (d : ℝ) → s.multSum d = 0) :
@@ -107,8 +110,8 @@ theorem sum_abs_rem_le_mul_sum_min_mul_nu (hx : 0 ≤ x) (hX : |s.totalMass| ≤
           (hX.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hx)) hν.le
       _ = _ := by rw [min_eq_right h.le]; ring
 
-/-- A joint Rankin bound for the two parts of the divisor sum. Divisors at most `x` have
-weight `d ν(d)` and larger divisors have weight `x ν(d)`. -/
+/-- A joint Rankin bound for the two parts of the divisor sum. Divisors at most {lean}`x` have
+weight $`d \nu(d)` and larger divisors have weight $`x \nu(d)`. -/
 theorem sum_min_mul_nu_le_rpow_mul_prod (hx : 0 ≤ x) (hσ : 0 ≤ σ) (hσ' : σ ≤ 1) :
     ∑ d ∈ s.prodPrimes.divisors, min (d : ℝ) x * s.nu d ≤
       x ^ σ * ∏ p ∈ s.prodPrimes.primeFactors, (1 + s.nu p * (p : ℝ) ^ (1 - σ)) := by
@@ -120,8 +123,8 @@ theorem sum_min_mul_nu_le_rpow_mul_prod (hx : 0 ≤ x) (hσ : 0 ≤ σ) (hσ' : 
   exact mul_le_mul_of_nonneg_left
     (Real.le_rpow_mul_rpow_of_le_of_le hm (min_le_right _ _) (min_le_left _ _) hσ hσ') hν.le
 
-/-- Under the mass, remainder and cutoff hypotheses, any upper bound `B` on the truncated
-first moment of the density gives a Legendre error bound of `max c M * B`. -/
+/-- Under the mass, remainder and cutoff hypotheses, any upper bound {lean}`B` on the truncated
+first moment of the density gives a Legendre error bound of {lean}`max c M * B`. -/
 theorem abs_siftedSum_sub_totalMass_mul_prod_le_mul_of_sum_min_mul_nu_le
     {B : ℝ} (hx : 0 < x) (hX : |s.totalMass| ≤ M * x)
     (hrem : ∀ d, d ∣ s.prodPrimes → (d : ℝ) ≤ x → |s.rem d| ≤ c * d * s.nu d)
@@ -134,9 +137,9 @@ theorem abs_siftedSum_sub_totalMass_mul_prod_le_mul_of_sum_min_mul_nu_le
     (s.sum_abs_rem_le_mul_sum_min_mul_nu hx.le hX hrem hcut).trans <|
       mul_le_mul_of_nonneg_left hB (le_max_of_le_right hM)
 
-/-- **The sieve of Eratosthenes with a divisor cutoff.** If divisibility sums vanish above
-`x`, then a single tilted Euler product bounds the absolute error, with coefficient
-`max c M` for the local error constant `c` and the mass constant `M`. -/
+/-- *The sieve of Eratosthenes with a divisor cutoff.* If divisibility sums vanish above
+{lean}`x`, then a single tilted Euler product bounds the absolute error, with coefficient
+{lean}`max c M` for the local error constant {lean}`c` and the mass constant {lean}`M`. -/
 theorem abs_siftedSum_sub_totalMass_mul_prod_le_mul_rpow_mul_prod
     (hx : 0 < x) (hσ : 0 ≤ σ) (hσ' : σ ≤ 1) (hX : |s.totalMass| ≤ M * x)
     (hrem : ∀ d, d ∣ s.prodPrimes → (d : ℝ) ≤ x → |s.rem d| ≤ c * d * s.nu d)
@@ -156,7 +159,7 @@ variable {P : Set ℕ} {g : ℕ → ℝ} {κ C : ℝ}
 
 /-- A logarithmic dimension bound for a nonnegative majorant controls the truncated first
 moment uniformly in the sieve and the cutoff. The sieve can omit any of the selected primes
-up to `z` and its densities need only be bounded above by `g` there. -/
+up to $`z` and its densities need only be bounded above by {lean}`g` there. -/
 theorem exists_sum_min_mul_nu_le (h : HasLogSieveDimension P g κ C)
     (hg : ∀ p ∈ P, p.Prime → 0 ≤ g p) :
     ∃ K : ℝ, 0 < K ∧ ∀ z : ℝ, exp 1 ≤ z → ∀ s : BoundingSieve,
@@ -195,8 +198,8 @@ theorem exists_sum_min_mul_nu_le (h : HasLogSieveDimension P g κ C)
     simp only [Real.rpow_def_of_pos hx, hexp, exp_add, exp_log hx]
     ring
 
-/-- **Weighted divisor count under logarithmic dimension** (Kedlaya, Lemma 11.7).
-The upper cutoff includes divisors equal to `x`. -/
+/-- *Weighted divisor count under logarithmic dimension* (Kedlaya, Lemma 11.7).
+The upper cutoff includes divisors equal to $`x`. -/
 theorem exists_sum_mul_nu_le (h : HasLogSieveDimension P g κ C)
     (hg : ∀ p ∈ P, p.Prime → 0 ≤ g p) :
     ∃ K : ℝ, 0 < K ∧ ∀ z : ℝ, exp 1 ≤ z → ∀ s : BoundingSieve,
@@ -213,9 +216,9 @@ theorem exists_sum_mul_nu_le (h : HasLogSieveDimension P g κ C)
   · rw [min_eq_left hdx]
   · positivity
 
-/-- **Divisor-density tail under logarithmic dimension** (Kedlaya, Lemma 11.8).
-The cutoff may be scaled by any fixed `L > 0`. Taking `L = 1` gives the tail above `x`.
-The bound saves one power of `log z` compared with the estimate in Lemma 11.8. -/
+/-- *Divisor-density tail under logarithmic dimension* (Kedlaya, Lemma 11.8).
+The cutoff may be scaled by any fixed $`L > 0`. Taking $`L = 1` gives the tail above $`x`.
+The bound saves one power of $`\log z` compared with the estimate in Lemma 11.8. -/
 theorem exists_sum_nu_le (h : HasLogSieveDimension P g κ C)
     (hg : ∀ p ∈ P, p.Prime → 0 ≤ g p) {L : ℝ} (hL : 0 < L) :
     ∃ K : ℝ, 0 < K ∧ ∀ z : ℝ, exp 1 ≤ z → ∀ s : BoundingSieve,
@@ -239,7 +242,7 @@ theorem exists_sum_nu_le (h : HasLogSieveDimension P g κ C)
       positivity
   · field_simp
 
-/-- **Eratosthenes estimate under logarithmic dimension.** The constant is uniform in the
+/-- *Eratosthenes estimate under logarithmic dimension.* The constant is uniform in the
 population, the sieve, and the cutoffs. The local remainder and mass constants enter only
 through their maximum. -/
 theorem exists_abs_siftedSum_sub_totalMass_mul_prod_le (h : HasLogSieveDimension P g κ C)

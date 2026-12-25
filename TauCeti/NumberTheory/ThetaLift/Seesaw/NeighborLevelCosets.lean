@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue representatives at a split level place
@@ -20,25 +23,31 @@ when the matrix denominator is a unit multiple of the denominator used for the r
 
 ## Main results
 
-* `TauCeti.ThetaLift.neighborLevelTranslation_mem_range`: every residue translation is the shear
-  of an integral column.
-* `TauCeti.ThetaLift.neighborLevelTranslation_sub_neighborLevelTranslation_mem_iff`: two
-  residue translations differ by an integral column exactly when their lifts agree modulo `p`.
-* `TauCeti.ThetaLift.neighborLevelColumn_sub_neighborLevelTranslation_mem_iff`: for `p ≠ 0`, a
-  sheared column differs from the translation of `r` by an integral column exactly when
-  `r ≡ η⁻¹ c⁻¹ u` modulo `(p)` in `R`.
-* `TauCeti.ThetaLift.existsUnique_forall_neighborLevelColumn_sub_neighborLevelTranslation_mem`:
+* {forward}`TauCeti.ThetaLift.neighborLevelTranslation_mem_range`: every residue translation is the
+  shear of an integral column.
+* {forward}`TauCeti.ThetaLift.neighborLevelTranslation_sub_neighborLevelTranslation_mem_iff`: two
+  residue translations differ by an integral column exactly when their lifts agree modulo $`p`.
+* {forward}`TauCeti.ThetaLift.neighborLevelColumn_sub_neighborLevelTranslation_mem_iff`: for
+  $`p \ne 0`, a sheared column differs from the translation of $`r` by an integral column exactly
+  when $`r \equiv \eta^{-1} c^{-1} u` modulo $`(p)` in $`R`.
+* {forward}`TauCeti.ThetaLift.existsUnique_forall_neighborLevelColumn_sub_neighborLevelTranslation_mem`:
   a matrix of sheared columns differs from exactly one residue-indexed translation matrix by
-  integral entries. This is the uniqueness of the local translation `T_y`; the fixed class
+  integral entries. This is the uniqueness of the local translation $`T_y`; the fixed class
   representative is not treated here.
 
 ## Provenance
 
-* `New.Seesaw.neighbourTranslation` and `New.Seesaw.existsUnique_sub_neighbourCosetRep_mem` in
-  `grh/src/New/UpperBound/Seesaw/NeighbourLattice.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0).
+* the source's definition [New.Seesaw.neighbourTranslation][NeighbourLattice-171] and the
+  source's lemma [New.Seesaw.existsUnique\_sub\_neighbourCosetRep\_mem][NeighbourLattice-996] in
+  [grh/src/New/UpperBound/Seesaw/NeighbourLattice.lean][NeighbourLattice] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #50965](https://github.com/TauCetiProject/TauCeti/pull/50965).
+
+[NeighbourLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/NeighbourLattice.lean
+[NeighbourLattice-171]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/NeighbourLattice.lean#L171
+[NeighbourLattice-996]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/NeighbourLattice.lean#L996
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,7 +57,7 @@ namespace TauCeti.ThetaLift
 variable {K : Type*} [Field K] {R : Subring K}
 
 /-- The two marked entries after the lower triangular neighbour shear. The matrix denominator
-is `c * p`, with `c` an integral unit. The slope of its pole is `-η⁻¹`. -/
+is $`c \cdot p`, with {lean}`c` an integral unit. The slope of its pole is $`-\eta^{-1}`. -/
 def neighborLevelColumn (p : R) (c η : Rˣ) (u v : R) : K × K :=
   (((↑(c⁻¹ : Rˣ) * u : R) : K) / p,
     (v : K) - ((↑(η⁻¹ : Rˣ) : R) : K) * (((↑(c⁻¹ : Rˣ) * u : R) : K) / p - u))
@@ -66,7 +75,7 @@ theorem neighborLevelColumn_snd (p : R) (c η : Rˣ) (u v : R) :
       (v : K) - ((↑(η⁻¹ : Rˣ) : R) : K) * (((↑(c⁻¹ : Rˣ) * u : R) : K) / p - u) :=
   (rfl)
 
-/-- In the triangular matrix formula the first entry is divided by `c * p`. -/
+/-- In the triangular matrix formula the first entry is divided by $`c \cdot p`. -/
 theorem neighborLevelColumn_fst_eq_div (p : R) (c η : Rˣ) (u v : R) :
     (neighborLevelColumn p c η u v).1 = (u : K) / ((↑c * p : R) : K) := by
   have hc := map_units_inv R.subtype c
@@ -74,7 +83,7 @@ theorem neighborLevelColumn_fst_eq_div (p : R) (c η : Rˣ) (u v : R) :
   simp only [neighborLevelColumn_fst, Subring.coe_mul, hc]
   ring
 
-/-- The marked entries of the translation associated to an integral lift `r` of a residue. -/
+/-- The marked entries of the translation associated to an integral lift {lean}`r` of a residue. -/
 def neighborLevelTranslation (p : R) (η : Rˣ) (r : R) : K × K :=
   (((↑η * r : R) : K) / p, -(r : K) / p)
 
@@ -108,7 +117,7 @@ theorem neighborLevelTranslation_mem_range (p : R) (c η : Rˣ) (r : R) :
     ring
 
 /-- Two residue translations differ by an integral column exactly when their lifts agree
-modulo `p`. -/
+modulo {lean}`p`. -/
 theorem neighborLevelTranslation_sub_neighborLevelTranslation_mem_iff {p : R} (hp : p ≠ 0)
     (η : Rˣ) (r s : R) :
     neighborLevelTranslation p η r - neighborLevelTranslation p η s ∈ R.prod R ↔
@@ -133,8 +142,8 @@ theorem neighborLevelTranslation_sub_neighborLevelTranslation_mem_iff {p : R} (h
     rw [← hz, Subring.coe_mul, mul_div_cancel_right₀ _ hpK]
     exact ⟨R.mul_mem (η : R).property z.property, z.property⟩
 
-/-- For `p ≠ 0`, the difference between a sheared column and the translation of `r` is integral
-exactly when `r ≡ η⁻¹ c⁻¹ u` modulo `(p)` in `R`. -/
+/-- For $`p \ne 0`, the difference between a sheared column and the translation of {lean}`r` is
+integral exactly when $`r \equiv \eta^{-1} c^{-1} u` modulo $`(p)` in {lean}`R`. -/
 theorem neighborLevelColumn_sub_neighborLevelTranslation_mem_iff {p : R} (hp : p ≠ 0)
     (c η : Rˣ) (u v r : R) :
     neighborLevelColumn p c η u v - neighborLevelTranslation p η r ∈ R.prod R ↔

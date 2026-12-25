@@ -8,22 +8,29 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.ParahoricIndex
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge Hecke operators for Frobenius cycles
 
 The edges at a target class are indexed by the left cosets of the two-block parahoric.
-`EdgeCoordinates.originEquiv` reindexes the same edges by their origin class and coset.
-Each edge has an origin class and a change of basis at either end. In coordinates the edge
-operator adds the depth-scaled contributions from all incoming edges, allowing a separate
-invertible action on the remaining tensor factor. The halfway formula splits the depth powers
-between both ends of the edge; with adjoint weights it expresses the origin contribution using
-the representation of the transposed change of basis.
+{forward (full := TauCeti.FrobeniusCycle.EdgeCoordinates.originEquiv)}`EdgeCoordinates.originEquiv`
+reindexes the same edges by their origin class and coset. Each edge has an origin class and a change
+of basis at either end. In coordinates the edge operator adds the depth-scaled contributions from
+all incoming edges, allowing a separate invertible action on the remaining tensor factor. The
+halfway formula splits the depth powers between both ends of the edge; with adjoint weights it
+expresses the origin contribution using the representation of the transposed change of basis.
 
-The edge coordinates and operator follow `New.EdgeCoordinates` and
-`New.FrobeniusCycle.edgeHeckeOperator` in
-`New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean` of lsernau/grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The edge coordinates and operator follow the source's New.EdgeCoordinates and
+the source's New.FrobeniusCycle.edgeHeckeOperator in
+[New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean][ElementaryDivisorTheorem] of
+lsernau/grh-lean (https://github.com/lsernau/grh-lean, revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[ElementaryDivisorTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,7 +40,7 @@ open scoped Kronecker
 
 namespace TauCeti.FrobeniusCycle
 
-/-- The left cosets of the two-block parahoric with split at `r`. -/
+/-- The left cosets of the two-block parahoric with split at {lean}`r`. -/
 abbrev ParahoricCosets (W : Type*) [CommRing W] [IsLocalRing W] (k r : ℕ) :=
   GL (Fin k) W ⧸ parahoricSubgroup (GeneralLinear.twoBlockLabel (k := k) r) (maximalIdeal W)
 
@@ -44,10 +51,11 @@ instance {W : Type*} [CommRing W] [IsLocalRing W] [Finite (ResidueField W)]
   let : Finite (W ⧸ maximalIdeal W) := ‹Finite (ResidueField W)›
   exact Subgroup.finite_quotient_of_finiteIndex
 
-/-- Coordinates for the edges between classes in `X`. An edge is specified by its target class
-and parahoric coset. The target changes of basis are inverses of coset representatives, and
-at each origin distinct edges have distinct cosets of their inverse-transpose changes of basis.
-The invertible matrix `extra` acts on the tensor factor with coordinates `H`. -/
+/-- Coordinates for the edges between classes in {lean}`X`. An edge is specified by its target class
+and parahoric coset. The target changes of basis are inverses of coset representatives, and at each
+origin distinct edges have distinct cosets of their inverse-transpose changes of basis. The
+invertible matrix {forward (full := TauCeti.FrobeniusCycle.EdgeCoordinates.extra)}`extra` acts on
+the tensor factor with coordinates {lean}`H`. -/
 @[ext]
 structure EdgeCoordinates (W R X H : Type*) [CommRing W] [IsLocalRing W] [CommRing R]
     [Fintype H] [DecidableEq H] (k r : ℕ) where
@@ -73,8 +81,8 @@ variable {W R X H : Type*} [CommRing W] [IsLocalRing W] [CommRing R] [Fintype H]
 
 attribute [simp] EdgeCoordinates.mk_targetChange_inv
 
-/-- Reindex the edges by their origin class and the coset of the inverse transpose of the
-change of basis at that class. Finiteness of `X` and of the cosets ensures every pair occurs. -/
+/-- Reindex the edges by their origin class and the coset of the inverse transpose of the change of
+basis at that class. Finiteness of {lean}`X` and of the cosets ensures every pair occurs. -/
 noncomputable def originEquiv [Finite X] [Finite (ParahoricCosets W k r)] :
     X × ParahoricCosets W k r ≃ X × ParahoricCosets W k r :=
   Equiv.ofBijective _ ⟨C.origin_prodMk_inverseTranspose_injective,
@@ -88,8 +96,8 @@ theorem originEquiv_apply [Finite X] [Finite (ParahoricCosets W k r)]
       (QuotientGroup.mk (GeneralLinearGroup.inverseTranspose (C.originChange e)) :
         ParahoricCosets W k r)) := (rfl)
 
-/-- The block carrying coefficient vectors along `e`. Its Frobenius-cycle factor is the
-transpose of the product of the origin action, the `p`-depth scaling and the target action,
+/-- The block carrying coefficient vectors along {name}`e`. Its Frobenius-cycle factor is the
+transpose of the product of the origin action, the {name}`p`-depth scaling and the target action,
 in that order. -/
 noncomputable def edgeHeckeBlock (n : ℕ) (e : X × ParahoricCosets W k r) :
     Matrix (Exponent N k n × H) (Exponent N k n × H) R := by
@@ -107,8 +115,8 @@ theorem edgeHeckeBlock_def (n : ℕ) (e : X × ParahoricCosets W k r)
   congr
   exact Subsingleton.elim _ _
 
-/-- The edge Hecke operator on functions on `X` with values indexed by a Frobenius exponent
-and a coordinate in `H`. At each target, sum the contributions of its parahoric cosets. -/
+/-- The edge Hecke operator on functions on {lean}`X` with values indexed by a Frobenius exponent
+and a coordinate in {lean}`H`. At each target, sum the contributions of its parahoric cosets. -/
 noncomputable def edgeHeckeOperator (n : ℕ) :
     (X → Exponent N k n × H → R) →ₗ[R] (X → Exponent N k n × H → R) :=
   LinearMap.pi fun x ↦ ∑ᶠ b : ParahoricCosets W k r,

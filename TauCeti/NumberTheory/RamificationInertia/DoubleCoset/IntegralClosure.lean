@@ -9,52 +9,57 @@ import TauCeti.RingTheory.IsGaloisGroup.Dedekind
 public import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Inertia
 public import TauCeti.RingTheory.IsGaloisGroup.IntegralClosure
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double coset law over a Dedekind base
 
-Let `A` be a domain with fraction field `K`, let `M / K` be a finite Galois extension with group
-`G = Gal(M/K)`, and let `B` be the integral closure of `A` in `M`. For a subgroup `H` of `G`, let
-`C` be the integral closure of `A` in the fixed field `M ^ H`, an intermediate field that need not
-be Galois over `K`. Fix a prime `p` of `A` and a prime `Q` of `B` above it, with decomposition
-group `D`. The primes of `C` above `p` are indexed by the double cosets `H \ G / D`, the class of
-`σ` corresponding to the contraction `σ Q ∩ C`.
+Let $`A` be a domain with fraction field $`K`, let $`M / K` be a finite Galois extension with group
+$`G = \operatorname{Gal}(M/K)`, and let $`B` be the integral closure of $`A` in $`M`. For a subgroup
+$`H` of $`G`, let $`C` be the integral closure of $`A` in the fixed field $`M^H`, an intermediate
+field that need not be Galois over $`K`. Fix a prime $`p` of $`A` and a prime $`Q` of $`B` above it,
+with decomposition group $`D`. The primes of $`C` above $`p` are indexed by the double cosets
+$`H \backslash G / D`, the class of $`\sigma` corresponding to the contraction $`\sigma Q \cap C`.
 
 This is the double coset law for an arbitrary integrally closed base, with no hypothesis on the
-residue fields. Over a Dedekind base the local invariants of the prime `𝔮_σ = σ Q ∩ C` are read
-off the double coset:
+residue fields. Over a Dedekind base the local invariants of the prime
+$`\mathfrak{q}_{\sigma} = \sigma Q \cap C` are read off the double coset:
 
-* `e(𝔮_σ / p) · f(𝔮_σ / p) = [σDσ⁻¹ : H ∩ σDσ⁻¹]`, so that `e · f · |H| = |HσD|`;
-* `e(𝔮_σ / p) = [σIσ⁻¹ : H ∩ σIσ⁻¹]` when the residue extension at `Q` is separable, where `I` is
-  the inertia group of `Q`;
-* the products `e · f` sum, over `H \ G / D`, to `[M ^ H : K]`.
+* $`e(\mathfrak{q}_\sigma / p) \cdot f(\mathfrak{q}_\sigma / p) = [\sigma D \sigma^{-1} : H \cap \sigma D \sigma^{-1}]`,
+  so that $`e \cdot f \cdot |H| = |H \sigma D|`;
+* $`e(\mathfrak{q}_\sigma / p) = [\sigma I \sigma^{-1} : H \cap \sigma I \sigma^{-1}]` when the
+  residue extension at $`Q` is separable, where $`I` is the inertia group of $`Q`;
+* the products $`e \cdot f` sum, over $`H \backslash G / D`, to $`[M^H : K]`.
 
-Finite residue fields are never assumed. The statements specialize the invariant-ring double
-coset law of `TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Basic` and
-`TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Inertia`: the work here is to
-recognize `G` and `H` as Galois groups of the integral closures, via
-`IsGaloisGroup.of_isIntegralClosure` and `IsGaloisGroup.of_isIntegralClosure_fixedField`,
-and to supply the finiteness and flatness that a Dedekind base provides, via
-`IsIntegralClosure.finite` and `TauCeti.IsIntegralClosure.flat`. Rings of integers of
-number fields are the case `A = 𝓞 K`, `B = 𝓞 M`, `C = 𝓞 (M ^ H)`.
+Finite residue fields are never assumed. The statements specialize the invariant-ring double coset
+law of {module}`TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Basic` and
+{module}`TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Inertia`: the work here is
+to recognize $`G` and $`H` as Galois groups of the integral closures, via
+{name}`IsGaloisGroup.of_isIntegralClosure` and
+{name}`IsGaloisGroup.of_isIntegralClosure_fixedField`, and to supply the finiteness and flatness
+that a Dedekind base provides, via {name}`IsIntegralClosure.finite` and
+{name}`TauCeti.IsIntegralClosure.flat`. Rings of integers of number fields are the case
+$`A = \mathcal{O} K`, $`B = \mathcal{O} M`, $`C = \mathcal{O} (M^H)`.
 
 ## Main definitions
 
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure`: the bijection
-  `H \ G / D ≃ p.primesOver C`.
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure`: the bijection
+  $`H \backslash G / D \simeq \operatorname{primesOver}(p, C)`.
 
 ## Main results
 
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk`: the class of `σ` is sent to
-  `σ Q ∩ C`.
-* `Ideal.ramificationIdx_mul_inertiaDeg_under_smul_eq_relIndex_of_isIntegralClosure`:
-  `e · f = [σDσ⁻¹ : H ∩ σDσ⁻¹]`.
-* `Ideal.ramificationIdx_mul_inertiaDeg_under_smul_mul_card_of_isIntegralClosure`:
-  `e · f · |H| = |HσD|`.
-* `Ideal.ramificationIdx_under_smul_eq_relIndex_inertia_of_isIntegralClosure`:
-  `e = [σIσ⁻¹ : H ∩ σIσ⁻¹]` for a separable residue extension.
-* `Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsIntegralClosure_eq_finrank`: the
-  fundamental identity `Σ e · f = [M ^ H : K]` indexed by double cosets.
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk`: the class of $`\sigma`
+  is sent to $`\sigma Q \cap C`.
+* {forward}`Ideal.ramificationIdx_mul_inertiaDeg_under_smul_eq_relIndex_of_isIntegralClosure`:
+  $`e \cdot f = [\sigma D \sigma^{-1} : H \cap \sigma D \sigma^{-1}]`.
+* {forward}`Ideal.ramificationIdx_mul_inertiaDeg_under_smul_mul_card_of_isIntegralClosure`:
+  $`e \cdot f \cdot |H| = |H \sigma D|`.
+* {forward}`Ideal.ramificationIdx_under_smul_eq_relIndex_inertia_of_isIntegralClosure`:
+  $`e = [\sigma I \sigma^{-1} : H \cap \sigma I \sigma^{-1}]` for a separable residue extension.
+* {forward}`Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsIntegralClosure_eq_finrank`: the
+  fundamental identity $`\Sigma e \cdot f = [M^H : K]` indexed by double cosets.
 
 The same canonical API also includes naturality under enlarging the subgroup and equivariance
 under translating the chosen prime, together with the decomposition-group and inertia-group
@@ -63,8 +68,8 @@ integrally closed base; the local-invariant formulas require a Dedekind base.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9, page 55.
-* G. J. Janusz, *Algebraic Number Fields*, Chapter I.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9, page 55.
+* G. J. Janusz, _Algebraic Number Fields_, Chapter I.
 -/
 
 public section
@@ -91,13 +96,14 @@ section Bijection
 
 variable [IsIntegrallyClosed A]
 
-/-- **The double coset law over an integrally closed base.** For `M / K` finite Galois with
-group `G`, a subgroup `H` of `G`, the integral closures `B` and `C` of `A` in `M` and in `M ^ H`,
-and a prime `Q` of `B` above `p` with decomposition group `D`, the primes of `C` above `p` are
-indexed by the double cosets `H \ G / D`.
+/-- *The double coset law over an integrally closed base.* For $`M / K` finite Galois with group
+$`G`, a subgroup {lean}`H` of $`G`, the integral closures {lean}`B` and {lean}`C` of {lean}`A` in
+{lean}`M` and in $`M^H`, and a prime {lean}`Q` of {lean}`B` above {lean}`p` with decomposition group
+$`D`, the primes of {lean}`C` above {lean}`p` are indexed by the double cosets
+$`H \backslash G / D`.
 
-The class of `σ` corresponds to the contraction `σ Q ∩ C`, by
-`Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk`. -/
+The class of $`\sigma` corresponds to the contraction $`\sigma Q \cap C`, by
+{forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk`. -/
 noncomputable def doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure :
     DoubleCoset.Quotient (H : Set Gal(M/K)) (stabilizer Gal(M/K) Q : Set Gal(M/K)) ≃
       p.primesOver C :=
@@ -109,7 +115,7 @@ noncomputable def doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure :
     (A := A) (B := B) H C).2
   Q.doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C
 
-/-- The double coset law sends the class of `σ` to the contraction `σ Q ∩ C`. -/
+/-- The double coset law sends the class of {lean}`σ` to the contraction $`\sigma Q \cap C`. -/
 @[simp]
 theorem doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk (σ : Gal(M/K)) :
     (Q.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure p H C
@@ -121,8 +127,8 @@ theorem doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk (σ : Gal(M/K))
   rw [doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure,
     doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk]
 
-/-- The inverse of the double coset law sends a prime `q` to the class of `σ` exactly when `q` is
-the contraction `σ Q ∩ C`. -/
+/-- The inverse of the double coset law sends a prime {lean}`q` to the class of {lean}`σ` exactly
+when {lean}`q` is the contraction $`\sigma Q \cap C`. -/
 @[simp]
 theorem doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_symm_apply_eq_mk_iff
     (q : p.primesOver C) (σ : Gal(M/K)) :
@@ -131,8 +137,8 @@ theorem doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_symm_apply_eq_mk_i
   rw [Equiv.symm_apply_eq, Subtype.ext_iff,
     doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_mk]
 
-/-- Changing the chosen prime from `Q` to `τ • Q` agrees with right multiplication of
-representatives by `τ`. The action on the integral closure may be any compatible action
+/-- Changing the chosen prime from {lean}`Q` to $`\tau \cdot Q` agrees with right multiplication of
+representatives by {lean}`τ`. The action on the integral closure may be any compatible action
 commuting with the base ring, including the canonical restricted Galois action. -/
 theorem doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure_smul_mk
     [SMulCommClass Gal(M/K) A B] (τ σ : Gal(M/K)) :
@@ -169,9 +175,9 @@ section Dedekind
 variable [IsDedekindDomain A]
 
 omit [Q.IsPrime] in
-/-- **The local degree of `σ Q ∩ C` is an index of decomposition groups**:
-`e · f = [σDσ⁻¹ : H ∩ σDσ⁻¹]`, where `D` is the decomposition group of the maximal ideal `Q`.
-No separability of the residue extension is needed. -/
+/-- *The local degree of $`\sigma Q \cap C` is an index of decomposition groups*:
+$`e \cdot f = [\sigma D \sigma^{-1} : H \cap \sigma D \sigma^{-1}]`, where $`D` is the decomposition
+group of the maximal ideal {lean}`Q`. No separability of the residue extension is needed. -/
 theorem ramificationIdx_mul_inertiaDeg_under_smul_eq_relIndex_of_isIntegralClosure
     [Q.IsMaximal] (σ : Gal(M/K)) :
     ((σ • Q).under C).ramificationIdx A * ((σ • Q).under C).inertiaDeg A =
@@ -188,8 +194,9 @@ theorem ramificationIdx_mul_inertiaDeg_under_smul_eq_relIndex_of_isIntegralClosu
     TauCeti.map_conj_eq_conj_smul]
 
 omit [Q.IsPrime] in
-/-- **The local degree of `σ Q ∩ C` counts the double coset `HσD`**: `e · f · |H| = |HσD|`,
-where `D` is the decomposition group of the maximal ideal `Q`. -/
+/-- *The local degree of $`\sigma Q \cap C` counts the double coset $`H \sigma D`*:
+$`e \cdot f \cdot |H| = |H \sigma D|`, where $`D` is the decomposition group of the maximal ideal
+{lean}`Q`. -/
 theorem ramificationIdx_mul_inertiaDeg_under_smul_mul_card_of_isIntegralClosure
     [Q.IsMaximal] (σ : Gal(M/K)) :
     ((σ • Q).under C).ramificationIdx A * ((σ • Q).under C).inertiaDeg A * Nat.card H =
@@ -198,9 +205,10 @@ theorem ramificationIdx_mul_inertiaDeg_under_smul_mul_card_of_isIntegralClosure
     TauCeti.card_doubleCoset_eq_card_mul_relIndex, mul_comm]
 
 omit [Q.IsPrime] in
-/-- **The ramification index of `σ Q ∩ C` is an index of inertia groups**:
-`e = [σIσ⁻¹ : H ∩ σIσ⁻¹]`, where `I` is the inertia group of the maximal ideal `Q`, provided the
-residue extension of `Q` over `p` is separable. The residue fields need not be finite. -/
+/-- *The ramification index of $`\sigma Q \cap C` is an index of inertia groups*:
+$`e = [\sigma I \sigma^{-1} : H \cap \sigma I \sigma^{-1}]`, where $`I` is the inertia group of the
+maximal ideal {lean}`Q`, provided the residue extension of {lean}`Q` over {lean}`p` is separable.
+The residue fields need not be finite. -/
 theorem ramificationIdx_under_smul_eq_relIndex_inertia_of_isIntegralClosure [Q.IsMaximal]
     [Algebra.IsSeparable (A ⧸ p) (B ⧸ Q)] (σ : Gal(M/K)) :
     ((σ • Q).under C).ramificationIdx A = H.relIndex (MulAut.conj σ • Q.inertia Gal(M/K)) := by
@@ -214,8 +222,9 @@ theorem ramificationIdx_under_smul_eq_relIndex_inertia_of_isIntegralClosure [Q.I
   obtain rfl := Q.over_def p
   exact ramificationIdx_under_smul_eq_relIndex_inertia Q H C σ
 
-/-- **The fundamental identity in double-coset coordinates.** The ramification indices times the
-residue degrees of the primes of `C` above `p`, indexed by `H \ G / D`, sum to `[M ^ H : K]`. -/
+/-- *The fundamental identity in double-coset coordinates.* The ramification indices times the
+residue degrees of the primes of {lean}`C` above {lean}`p`, indexed by $`H \backslash G / D`, sum to
+$`[M^H : K]`. -/
 theorem sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsIntegralClosure_eq_finrank :
     (∑ᶠ q : DoubleCoset.Quotient (H : Set Gal(M/K)) (stabilizer Gal(M/K) Q : Set Gal(M/K)),
       (Q.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure p H C q : Ideal C).ramificationIdx

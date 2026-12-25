@@ -16,75 +16,91 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.Digits
 import TauCeti.Data.ZMod.OrderOf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre's weight table on classified local data
 
-Let `ρ : G_p → GL₂(F)` be a continuous representation of the absolute Galois group of `ℚ_p` over
-an algebraic closure `F` of `𝔽_p`, let `χ` be the mod `p` cyclotomic character and
-let `ψ, ψ' = ψ ^ p` be the fundamental characters of niveau two of tame inertia, so that
-`ψ ^ (p + 1) = χ` on inertia. Serre attaches to `ρ` a weight `k(ρ)` which depends only on the
-restriction of `ρ` to inertia `I_p`, through one of three kinds of normalised data:
+Let $`\rho : G_p \to \operatorname{GL}_2(F)` be a continuous representation of the absolute Galois
+group of $`\mathbb{Q}_p` over an algebraic closure $`F` of $`\mathbb{F}_p`, let $`\chi` be the mod
+$`p` cyclotomic character and let $`\psi, \psi' = \psi^p` be the fundamental characters of niveau
+two of tame inertia, so that $`\psi^{p + 1} = \chi` on inertia. Serre attaches to $`\rho` a weight
+$`k(\rho)` which depends only on the restriction of $`\rho` to inertia $`I_p`, through one of three
+kinds of normalised data:
 
-* *tame, niveau one*: wild inertia acts trivially and `I_p` acts through `χ ^ a ⊕ χ ^ b` with
-  `0 ≤ a ≤ b ≤ p - 2`;
-* *tame, niveau two*: wild inertia acts trivially and `I_p` acts through the conjugate pair
-  `ψ ^ (a + p * b) ⊕ ψ' ^ (a + p * b)` with `0 ≤ a < b ≤ p - 1`;
-* *wild*: wild inertia acts nontrivially, so the line `D` it fixes is stable, and `I_p` acts on
-  the quotient by `χ ^ α` and on `D` by `χ ^ β`, with `0 ≤ α ≤ p - 2` and `1 ≤ β ≤ p - 1`. When
-  `β = α + 1` the extension is either *peu ramifiée* or *très ramifiée*; for other exponents the
-  distinction is not defined.
+* _tame, niveau one_: wild inertia acts trivially and $`I_p` acts through $`\chi^a \oplus \chi^b`
+  with $`0 \le a \le b \le p - 2`;
+* _tame, niveau two_: wild inertia acts trivially and $`I_p` acts through the conjugate pair
+  $`\psi^{a + p \cdot b} \oplus \psi'^{a + p \cdot b}` with $`0 \le a < b \le p - 1`;
+* _wild_: wild inertia acts nontrivially, so the line $`D` it fixes is stable, and $`I_p` acts on
+  the quotient by $`\chi^{\alpha}` and on $`D` by $`\chi^{\beta}`, with $`0 \le \alpha \le p - 2`
+  and $`1 \le \beta \le p - 1`. When $`\beta = \alpha + 1` the extension is either _peu ramifiée_ or
+  _très ramifiée_; for other exponents the distinction is not defined.
 
-`TauCeti.SerreWeightData p` records exactly these data, including the order of the wild exponents
-and the très ramifiée flag, which may be set only when `β = α + 1`. On it this file defines
+{forward_lean}`TauCeti.SerreWeightData p` records exactly these data, including the order of the
+wild exponents and the très ramifiée flag, which may be set only when $`\beta = \alpha + 1`. On it
+this file defines
 
-* `SerreWeightData.weight`: Serre's weight, `1 + p * a + b` on tame data except that
-  unramified data have weight `p`, `1 + p * min α β + max α β` on wild data except that très
-  ramifiée data have weight `(α + 1) * (p + 1)`, or `4` when `p = 2`;
-* `SerreWeightData.edixhovenWeight`: Edixhoven's variant, `1 + p * a + b` on all tame data and
-  `1 + p * min α β + max α β`, plus `p - 1` when très ramifiée, on wild data;
-* `SerreWeightData.detExponent`: the exponent `e` with `det ρ = χ ^ e` on inertia;
-* `SerreWeightData.twist`: the renormalised data of the cyclotomic twist `ρ ⊗ χ`;
-* `SerreWeightData.charExponents`: the exponents of the inertial characters, an injective encoding
-  for `2 ≤ p` under which `twist` becomes translation by `1` on powers of `χ` and by `p + 1` on
-  powers of `ψ` (`SerreWeightData.charExponents_twist`).
+* {forward (full := TauCeti.SerreWeightData.weight)}`SerreWeightData.weight`: Serre's weight,
+  $`1 + p \cdot a + b` on tame data except that unramified data have weight $`p`,
+  {forward_lean}`1 + p * min α β + max α β` on wild data except that très ramifiée data have weight
+  $`(\alpha + 1) \cdot (p + 1)`, or $`4` when $`p = 2`;
+* {forward (full := TauCeti.SerreWeightData.edixhovenWeight)}`SerreWeightData.edixhovenWeight`:
+  Edixhoven's variant, $`1 + p \cdot a + b` on all tame data and
+  {forward_lean}`1 + p * min α β + max α β`, plus $`p - 1` when très ramifiée, on wild data;
+* {forward (full := TauCeti.SerreWeightData.detExponent)}`SerreWeightData.detExponent`: the exponent
+  $`e` with $`\det \rho = \chi^e` on inertia;
+* {forward (full := TauCeti.SerreWeightData.twist)}`SerreWeightData.twist`: the renormalised data of
+  the cyclotomic twist $`\rho \otimes \chi`;
+* {forward (full := TauCeti.SerreWeightData.charExponents)}`SerreWeightData.charExponents`: the
+  exponents of the inertial characters, an injective encoding for $`2 \le p` under which
+  {forward (full := TauCeti.SerreWeightData.twist)}`twist` becomes translation by $`1` on powers of
+  $`\chi` and by $`p + 1` on powers of $`\psi`
+  ({forward (full := TauCeti.SerreWeightData.charExponents_twist)}`SerreWeightData.charExponents_twist`).
 
-Its main results are the determinant congruence `k ≡ e + 1 [MOD p - 1]`
-(`SerreWeightData.weight_modEq_detExponent`), the bound `2 ≤ k`, Serre's twist formula in niveau
-two, the excess `p - 1` of the très ramifiée weight over the peu ramifiée one for `p ≠ 2`, the
-dyadic dichotomy `k ∈ {2, 4}`, the comparison of the two weights, the effect `e ↦ e + 2` of a
-twist on the determinant exponent, the period `p - 1` of twisting
-(`SerreWeightData.twist_iterate_sub_one`), and the fact that for `p > 2` some cyclotomic twist has
-weight in `[2, p + 1]` (`SerreWeightData.exists_weight_twist_iterate_mem_Icc`).
+Its main results are the determinant congruence {forward_lean}`k ≡ e + 1 [MOD p - 1]`
+({forward (full := TauCeti.SerreWeightData.weight_modEq_detExponent)}`SerreWeightData.weight_modEq_detExponent`),
+the bound $`2 \le k`, Serre's twist formula in niveau two, the excess $`p - 1` of the très ramifiée
+weight over the peu ramifiée one for $`p \ne 2`, the dyadic dichotomy
+{forward_lean}`k ∈ ({2, 4} : Set ℕ)`, the comparison of the two weights, the effect
+$`e \mapsto e + 2` of a twist on the determinant exponent, the period $`p - 1` of twisting
+({forward (full := TauCeti.SerreWeightData.twist_iterate_sub_one)}`SerreWeightData.twist_iterate_sub_one`),
+and the fact that for $`p > 2` some cyclotomic twist has weight in $`[2, p + 1]`
+({forward (full := TauCeti.SerreWeightData.exists_weight_twist_iterate_mem_Icc)}`SerreWeightData.exists_weight_twist_iterate_mem_Icc`).
 
 Producing these data from an actual local Galois representation, which needs the fundamental
 characters of tame inertia and the Kummer-theoretic peu/très ramifiée test, is not done here.
 
 ## References
 
-* J.-P. Serre, *Sur les représentations modulaires de degré 2 de Gal(ℚ^alg/ℚ)*, Duke Math. J. 54
+* J.-P. Serre, _Sur les représentations modulaires de degré 2 de Gal(ℚ^alg/ℚ)_, Duke Math. J. 54
   (1987), §§2.2–2.4 and 2.8.
-* B. Edixhoven, *The weight in Serre's conjectures on modular forms*, Invent. Math. 109 (1992),
+* B. Edixhoven, _The weight in Serre's conjectures on modular forms_, Invent. Math. 109 (1992),
   Definition 4.3 and Remark 4.4.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178 (2009),
-  §1, for the twist into weights `2 ≤ k ≤ p + 1`.
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178 (2009),
+  §1, for the twist into weights $`2 \le k \le p + 1`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Serre's normalised inertial data at a prime `p` of a two-dimensional mod `p` representation
-of the absolute Galois group of `ℚ_p`: tame data of niveau one or two, or ordered wild exponents
-together with the très ramifiée flag, which is only allowed for adjacent exponents `β = α + 1`. -/
+/-- Serre's normalised inertial data at a prime {lean}`p` of a two-dimensional mod {lean}`p`
+representation of the absolute Galois group of $`\mathbb{Q}_p`: tame data of niveau one or two, or
+ordered wild exponents together with the très ramifiée flag, which is only allowed for adjacent
+exponents $`\beta = \alpha + 1`. -/
 inductive SerreWeightData (p : ℕ) : Type
-  /-- Tame data of niveau one: inertia acts through `χ ^ a ⊕ χ ^ b`, `0 ≤ a ≤ b ≤ p - 2`. -/
+  /-- Tame data of niveau one: inertia acts through $`\chi^a \oplus \chi^b`,
+  $`0 \le a \le b \le p - 2`. -/
   | niveauOne (a b : ℕ) (hab : a ≤ b) (hb : b ≤ p - 2)
-  /-- Tame data of niveau two: inertia acts through `ψ ^ (a + p * b) ⊕ ψ' ^ (a + p * b)`, for the
-  fundamental characters `ψ, ψ'` of niveau two and `0 ≤ a < b ≤ p - 1`. -/
+  /-- Tame data of niveau two: inertia acts through
+  $`\psi^{a + p \cdot b} \oplus \psi'^{a + p \cdot b}`, for the fundamental characters
+  $`\psi, \psi'` of niveau two and $`0 \le a < b \le p - 1`. -/
   | niveauTwo (a b : ℕ) (hab : a < b) (hb : b ≤ p - 1)
-  /-- Wild data: inertia acts by `χ ^ α` on the quotient by the line fixed by wild inertia and
-  by `χ ^ β` on that line; `tres` records that the extension is très ramifiée. -/
+  /-- Wild data: inertia acts by $`\chi^{\alpha}` on the quotient by the line fixed by wild inertia
+  and by $`\chi^{\beta}` on that line; {lean}`tres` records that the extension is très ramifiée. -/
   | wild (α β : ℕ) (hα : α ≤ p - 2) (hβ : 1 ≤ β) (hβp : β ≤ p - 1) (tres : Bool)
       (htres : tres = true → β = α + 1)
   deriving DecidableEq
@@ -95,7 +111,7 @@ variable {p : ℕ}
 
 /-! ### The data and their projections -/
 
-/-- The data of an unramified representation: niveau one with exponents `(0, 0)`. -/
+/-- The data of an unramified representation: niveau one with exponents $`(0, 0)`. -/
 def unramified (p : ℕ) : SerreWeightData p :=
   niveauOne 0 0 le_rfl (Nat.zero_le _)
 
@@ -117,7 +133,7 @@ lemma wild_ne_unramified {α β : ℕ} {hα : α ≤ p - 2} {hβ : 1 ≤ β} {h�
     {htres : tres = true → β = α + 1} : wild α β hα hβ hβp tres htres ≠ unramified p := by
   simp [unramified_def]
 
-/-- Wild data are *très ramifiée* when their flag is set; tame data never are. -/
+/-- Wild data are _très ramifiée_ when their flag is set; tame data never are. -/
 def IsTresRamifiee : SerreWeightData p → Prop
   | wild _ _ _ _ _ tres _ => tres = true
   | _ => False
@@ -143,14 +159,14 @@ instance : DecidablePred (IsTresRamifiee (p := p))
   | niveauTwo .. => isFalse not_isTresRamifiee_niveauTwo
   | wild _ _ _ _ _ tres _ => decidable_of_iff (tres = true) isTresRamifiee_wild.symm
 
-/-- The tame exponents `(a, b)` of tame data of either niveau; `none` on wild data. -/
+/-- The tame exponents $`(a, b)` of tame data of either niveau; {name}`none` on wild data. -/
 def tameExponents : SerreWeightData p → Option (ℕ × ℕ)
   | niveauOne a b _ _ => some (a, b)
   | niveauTwo a b _ _ => some (a, b)
   | wild .. => none
 
-/-- The ordered wild exponents `(α, β)` of wild data, `α` on the quotient and `β` on the line
-fixed by wild inertia; `none` on tame data. -/
+/-- The ordered wild exponents $`(\alpha, \beta)` of wild data, $`\alpha` on the quotient and
+$`\beta` on the line fixed by wild inertia; {name}`none` on tame data. -/
 def wildExponents : SerreWeightData p → Option (ℕ × ℕ)
   | wild α β .. => some (α, β)
   | _ => none
@@ -192,8 +208,8 @@ lemma tameExponents_eq_none_iff (d : SerreWeightData p) :
     d.tameExponents = none ↔ d.wildExponents ≠ none := by
   cases d <;> simp
 
-/-- The exponent `e` with `det ρ = χ ^ e` on inertia: `a + b` on tame data (in niveau two because
-`ψ ^ (p + 1) = χ`) and `α + β` on wild data. -/
+/-- The exponent $`e` with $`\det \rho = \chi^e` on inertia: $`a + b` on tame data (in niveau two
+because $`\psi^{p + 1} = \chi`) and $`\alpha + \beta` on wild data. -/
 def detExponent : SerreWeightData p → ℕ
   | niveauOne a b _ _ => a + b
   | niveauTwo a b _ _ => a + b
@@ -217,9 +233,10 @@ lemma detExponent_unramified : (unramified p).detExponent = 0 := (rfl)
 
 /-! ### Serre's weight and Edixhoven's weight -/
 
-/-- Serre's weight `k(ρ)` of the data, following Serre (1987), §§2.2–2.4: `1 + p * a + b` on tame
-data, except `p` on unramified data; `1 + p * min α β + max α β` on wild data, except
-`(α + 1) * (p + 1)` on très ramifiée data, and `4` on très ramifiée data when `p = 2`. -/
+/-- Serre's weight $`k(\rho)` of the data, following Serre (1987), §§2.2–2.4: $`1 + p \cdot a + b`
+on tame data, except {lean}`p` on unramified data; {forward_lean}`1 + p * min α β + max α β` on wild
+data, except $`(\alpha + 1) \cdot (p + 1)` on très ramifiée data, and $`4` on très ramifiée data
+when $`p = 2`. -/
 def weight : SerreWeightData p → ℕ
   | niveauOne a b _ _ => if b = 0 then p else 1 + p * a + b
   | niveauTwo a b _ _ => 1 + p * a + b
@@ -241,12 +258,13 @@ lemma weight_wild {α β : ℕ} {hα : α ≤ p - 2} {hβ : 1 ≤ β} {hβp : β
       if tres then (if p = 2 then 4 else (α + 1) * (p + 1)) else 1 + p * min α β + max α β :=
   (rfl)
 
-/-- Unramified data have Serre weight `p`. -/
+/-- Unramified data have Serre weight {lean}`p`. -/
 @[simp]
 lemma weight_unramified : (unramified p).weight = p := (rfl)
 
-/-- Edixhoven's weight of the data (Edixhoven 1992, Definition 4.3): `1 + p * a + b` on all tame
-data and `1 + p * min α β + max α β`, increased by `p - 1` when très ramifiée, on wild data. -/
+/-- Edixhoven's weight of the data (Edixhoven 1992, Definition 4.3): $`1 + p \cdot a + b` on all
+tame data and {forward_lean}`1 + p * min α β + max α β`, increased by $`p - 1` when très ramifiée,
+on wild data. -/
 def edixhovenWeight : SerreWeightData p → ℕ
   | niveauOne a b _ _ => 1 + p * a + b
   | niveauTwo a b _ _ => 1 + p * a + b
@@ -266,7 +284,7 @@ lemma edixhovenWeight_wild {α β : ℕ} {hα : α ≤ p - 2} {hβ : 1 ≤ β} {
     (wild α β hα hβ hβp tres htres).edixhovenWeight =
       1 + p * min α β + max α β + if tres then p - 1 else 0 := (rfl)
 
-/-- Unramified data have Edixhoven weight `1`. -/
+/-- Unramified data have Edixhoven weight $`1`. -/
 @[simp]
 lemma edixhovenWeight_unramified : (unramified p).edixhovenWeight = 1 := by
   simp [unramified_def]
@@ -277,14 +295,14 @@ private lemma one_add_mul_add_modEq (q a b : ℕ) : 1 + (q + 1) * a + b ≡ a + 
   rw [show 1 + (q + 1) * a + b = a + b + 1 + q * a by ring]
   exact Nat.add_modulus_mul_modEq_iff.2 rfl
 
-/-- The très ramifiée weight `(α + 1) * (p + 1)` at `p = q + 1` is the peu ramifiée weight
-`1 + p * α + (α + 1)` plus `p - 1 = q`. -/
+/-- The très ramifiée weight $`(\alpha + 1) \cdot (p + 1)` at $`p = q + 1` is the peu ramifiée
+weight $`1 + p \cdot \alpha + (\alpha + 1)` plus $`p - 1 = q`. -/
 private lemma add_one_mul_eq (q α : ℕ) :
     (α + 1) * (q + 1 + 1) = 1 + (q + 1) * α + (α + 1) + q := by
   ring
 
-/-- At adjacent wild exponents and `p ≠ 2`, the très ramifiée weight exceeds the peu ramifiée
-weight by `p - 1`. -/
+/-- At adjacent wild exponents and $`p \ne 2`, the très ramifiée weight exceeds the peu ramifiée
+weight by $`p - 1`. -/
 theorem weight_wild_true_eq_add {α β : ℕ} (hp : p ≠ 2) {hα : α ≤ p - 2} {hβ : 1 ≤ β}
     {hβp : β ≤ p - 1} (h : β = α + 1) :
     (wild α β hα hβ hβp true fun _ => h).weight =
@@ -309,7 +327,7 @@ theorem edixhovenWeight_eq_weight {d : SerreWeightData p} (hd : d ≠ unramified
     · rw [weight_wild_true_eq_add (fun h => hd₂ h rfl) (htres rfl)]
       simp
 
-/-- Dyadic très ramifiée data have Edixhoven weight `3`, against Serre weight `4`. -/
+/-- Dyadic très ramifiée data have Edixhoven weight $`3`, against Serre weight $`4`. -/
 theorem edixhovenWeight_eq_three {d : SerreWeightData 2} (hd : d.IsTresRamifiee) :
     d.edixhovenWeight = 3 := by
   cases d with
@@ -321,8 +339,8 @@ theorem edixhovenWeight_eq_three {d : SerreWeightData 2} (hd : d.IsTresRamifiee)
     simp only [edixhovenWeight_wild, ↓reduceIte]
     omega
 
-/-- The determinant congruence: `det ρ = χ ^ (k - 1)` on inertia, that is, the Serre weight is
-congruent to `e + 1` modulo `p - 1`, where `χ ^ e` is the determinant on inertia. -/
+/-- The determinant congruence: $`\det \rho = \chi^{k - 1}` on inertia, that is, the Serre weight is
+congruent to $`e + 1` modulo $`p - 1`, where $`\chi^e` is the determinant on inertia. -/
 theorem weight_modEq_detExponent (hp : p ≠ 0) (d : SerreWeightData p) :
     d.weight ≡ d.detExponent + 1 [MOD p - 1] := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -370,7 +388,7 @@ theorem edixhovenWeight_modEq_detExponent (d : SerreWeightData p) :
     · exact Nat.add_modEq_right.trans (one_add_mul_add_modEq q _ _)
     · exact one_add_mul_add_modEq q _ _
 
-/-- Every normalised datum has Serre weight at least `2`. -/
+/-- Every normalised datum has Serre weight at least $`2`. -/
 theorem two_le_weight (hp : 2 ≤ p) (d : SerreWeightData p) : 2 ≤ d.weight := by
   cases d with
   | niveauOne a b hab hb =>
@@ -386,8 +404,9 @@ theorem two_le_weight (hp : 2 ≤ p) (d : SerreWeightData p) : 2 ≤ d.weight :=
     · nlinarith
     · omega
 
-/-- Serre's twist formula (2.2.5) in niveau two: `k(χ ^ a ⊗ ρ') = k(ρ') + a * (p + 1)`, where `ρ'`
-has the niveau-two data `(0, b - a)`. -/
+/-- Serre's twist formula (2.2.5) in niveau two:
+$`k(\chi^a \otimes \rho') = k(\rho') + a \cdot (p + 1)`, where $`\rho'` has the niveau-two data
+$`(0, b - a)`. -/
 theorem weight_niveauTwo_eq_add {a b : ℕ} (hab : a < b) (hb : b ≤ p - 1) :
     (niveauTwo a b hab hb).weight =
       (niveauTwo 0 (b - a) (Nat.sub_pos_of_lt hab) (by omega) : SerreWeightData p).weight +
@@ -408,7 +427,7 @@ theorem weight_wild_comm {α β : ℕ} (hβα : β ≠ α + 1) (hαβ : α ≠ �
   subst ht ht'
   simp [min_comm, max_comm]
 
-/-- At `p = 2` the Serre weight is `2` or `4`. -/
+/-- At $`p = 2` the Serre weight is $`2` or $`4`. -/
 theorem weight_eq_two_or_four (d : SerreWeightData 2) : d.weight = 2 ∨ d.weight = 4 := by
   cases d with
   | niveauOne a b hab hb =>
@@ -421,7 +440,7 @@ theorem weight_eq_two_or_four (d : SerreWeightData 2) : d.weight = 2 ∨ d.weigh
     simp only [weight_wild]
     split_ifs <;> omega
 
-/-- At `p = 2` the Serre weight is `4` exactly on très ramifiée data. -/
+/-- At $`p = 2` the Serre weight is $`4` exactly on très ramifiée data. -/
 theorem weight_eq_four_iff (d : SerreWeightData 2) : d.weight = 4 ↔ d.IsTresRamifiee := by
   cases d with
   | niveauOne a b hab hb =>
@@ -438,11 +457,12 @@ theorem weight_eq_four_iff (d : SerreWeightData 2) : d.weight = 4 ↔ d.IsTresRa
 
 /-! ### Cyclotomic twists -/
 
-/-- The renormalised data of the cyclotomic twist `ρ ⊗ χ`. On niveau one the exponents
-`(a, b)` become `(a + 1, b + 1)`, read modulo `p - 1` and reordered. On niveau two the character
-`ψ ^ (a + p * b)` is multiplied by `χ = ψ ^ (p + 1)`, and the exponents are renormalised using
-`ψ ^ (p ^ 2 - 1) = 1` and the conjugation `ψ ↦ ψ ^ p`. On wild data both exponents increase by `1`
-modulo `p - 1`, keeping `α ≤ p - 2` and `1 ≤ β ≤ p - 1`, and the extension type is unchanged. -/
+/-- The renormalised data of the cyclotomic twist $`\rho \otimes \chi`. On niveau one the exponents
+$`(a, b)` become $`(a + 1, b + 1)`, read modulo $`p - 1` and reordered. On niveau two the character
+$`\psi^{a + p \cdot b}` is multiplied by $`\chi = \psi^{p + 1}`, and the exponents are renormalised
+using $`\psi^{p^2 - 1} = 1` and the conjugation $`\psi \mapsto \psi^p`. On wild data both exponents
+increase by $`1` modulo $`p - 1`, keeping $`\alpha \le p - 2` and $`1 \le \beta \le p - 1`, and the
+extension type is unchanged. -/
 def twist : SerreWeightData p → SerreWeightData p
   | niveauOne a b _ _ =>
       if h : b + 1 ≤ p - 2 then niveauOne (a + 1) (b + 1) (by omega) h
@@ -479,8 +499,8 @@ lemma twist_wild {α β : ℕ} {hα : α ≤ p - 2} {hβ : 1 ≤ β} {hβp : β 
         (by split_ifs <;> omega) (by split_ifs <;> omega) (by split_ifs <;> omega) tres
         (fun h => by have := htres h; split_ifs <;> omega) := (rfl)
 
-/-- The twist of unramified data is niveau one with exponents `(1, 1)`, unless `p ≤ 2`, where
-the mod `p` cyclotomic character is trivial. -/
+/-- The twist of unramified data is niveau one with exponents $`(1, 1)`, unless $`p \le 2`, where
+the mod {lean}`p` cyclotomic character is trivial. -/
 @[simp]
 lemma twist_unramified :
     (unramified p).twist =
@@ -514,7 +534,7 @@ lemma wildExponents_twist_eq_none_iff (d : SerreWeightData p) :
     split_ifs <;> simp
   | wild => simp [twist_wild]
 
-/-- Twisting by `χ` multiplies the determinant by `χ ^ 2`. -/
+/-- Twisting by $`\chi` multiplies the determinant by $`\chi^2`. -/
 theorem detExponent_twist (hp : 2 ≤ p) (d : SerreWeightData p) :
     d.twist.detExponent ≡ d.detExponent + 2 [MOD p - 1] := by
   -- In every case the exponents wrap around `k ∈ {0, 1, 2}` times modulo `p - 1`.
@@ -525,7 +545,7 @@ theorem detExponent_twist (hp : 2 ≤ p) (d : SerreWeightData p) :
       detExponent_unramified] <;>
     first | exact wrap 0 (by omega) | exact wrap 1 (by omega) | exact wrap 2 (by omega)
 
-/-- At `p = 2` the mod `2` cyclotomic character is trivial, so twisting changes nothing. -/
+/-- At $`p = 2` the mod $`2` cyclotomic character is trivial, so twisting changes nothing. -/
 @[simp]
 theorem twist_eq_self_of_two (d : SerreWeightData 2) : d.twist = d := by
   cases d with
@@ -545,17 +565,18 @@ theorem twist_eq_self_of_two (d : SerreWeightData 2) : d.twist = d := by
     subst hα0 hβ1
     rfl
 
-/-- The exponents of the inertial characters of Serre's data: an unordered pair of powers of `χ`
-(niveau one), a conjugate pair of powers of `ψ` (niveau two), or two powers of `χ` together with
-the très ramifiée flag (wild). -/
+/-- The exponents of the inertial characters of Serre's data: an unordered pair of powers of $`\chi`
+(niveau one), a conjugate pair of powers of $`\psi` (niveau two), or two powers of $`\chi` together
+with the très ramifiée flag (wild). -/
 abbrev CharExponents (p : ℕ) : Type :=
   Sym2 (ZMod (p - 1)) ⊕ Sym2 (ZMod (p ^ 2 - 1)) ⊕ ZMod (p - 1) × ZMod (p - 1) × Bool
 
-/-- The exponents of the inertial characters described by the data: `{a, b}` modulo `p - 1` on
-niveau one, the conjugate pair `{a + p * b, b + p * a}` modulo `p ^ 2 - 1` on niveau two, and on
-wild data the powers `α` and `β` of `χ` modulo `p - 1` together with the flag. For `2 ≤ p`
-this encoding is injective (`charExponents_injective`), and it turns `twist` into adding `1` to
-the powers of `χ` and `p + 1` to the powers of `ψ` (`charExponents_twist`). -/
+/-- The exponents of the inertial characters described by the data: $`\{a, b\}` modulo $`p - 1` on
+niveau one, the conjugate pair $`\{a + p \cdot b, b + p \cdot a\}` modulo $`p^2 - 1` on niveau two,
+and on wild data the powers $`\alpha` and $`\beta` of $`\chi` modulo $`p - 1` together with the
+flag. For $`2 \le p` this encoding is injective ({forward}`charExponents_injective`), and it turns
+{name}`twist` into adding $`1` to the powers of $`\chi` and $`p + 1` to the powers of $`\psi`
+({forward}`charExponents_twist`). -/
 def charExponents : SerreWeightData p → CharExponents p
   | niveauOne a b _ _ => .inl s(a, b)
   | niveauTwo a b _ _ => .inr (.inl s((a + p * b : ℕ), (b + p * a : ℕ)))
@@ -579,8 +600,8 @@ lemma charExponents_wild {α β : ℕ} {hα : α ≤ p - 2} {hβ : 1 ≤ β} {h�
 lemma charExponents_unramified : (unramified p).charExponents = .inl s(0, 0) := by
   simp [unramified_def]
 
-/-- The effect of `n` twists by `χ = ψ ^ (p + 1)` on the exponents of the inertial characters:
-powers of `χ` increase by `n` and powers of `ψ` by `n * (p + 1)`. -/
+/-- The effect of {lean}`n` twists by $`\chi = \psi^{p + 1}` on the exponents of the inertial
+characters: powers of $`\chi` increase by {lean}`n` and powers of $`\psi` by $`n \cdot (p + 1)`. -/
 def twistCharExponents (p n : ℕ) : CharExponents p → CharExponents p :=
   Sum.map (Sym2.map (· + n)) (Sum.map (Sym2.map (· + n * (p + 1)))
     (Prod.map (· + n) (Prod.map (· + n) id)))
@@ -597,7 +618,8 @@ lemma twistCharExponents_inr_inl (n : ℕ) (x : Sym2 (ZMod (p ^ 2 - 1))) :
 lemma twistCharExponents_inr_inr (n : ℕ) (x y : ZMod (p - 1)) (t : Bool) :
     twistCharExponents p n (.inr (.inr (x, y, t))) = .inr (.inr (x + n, y + n, t)) := (rfl)
 
-/-- The base `p` expansion `x + p * y` of a niveau-two exponent stays below `p ^ 2 - 1`. -/
+/-- The base {lean}`p` expansion $`x + p \cdot y` of a niveau-two exponent stays below $`p^2 - 1`.
+-/
 private lemma add_mul_lt (hp : 2 ≤ p) {x y : ℕ} (hx : x ≤ p - 1) (hy : y ≤ p - 1)
     (hxy : x + y < 2 * (p - 1)) : x + p * y < p ^ 2 - 1 := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 2 := ⟨p - 2, by omega⟩
@@ -608,7 +630,7 @@ private lemma add_mul_lt (hp : 2 ≤ p) {x y : ℕ} (hx : x ≤ p - 1) (hy : y �
   · have := Nat.mul_le_mul_left (q + 2) hy'
     omega
 
-/-- For `2 ≤ p`, Serre's data are determined by the exponents of their inertial characters. -/
+/-- For $`2 \le p`, Serre's data are determined by the exponents of their inertial characters. -/
 theorem charExponents_injective (hp : 2 ≤ p) :
     Function.Injective (charExponents (p := p)) := by
   have inj {n x y : ℕ} (hx : x < n) (hy : y < n) (h : (x : ZMod n) = y) : x = y :=
@@ -632,8 +654,8 @@ theorem charExponents_injective (hp : 2 ≤ p) :
   · obtain ⟨h₁, h₂, h₃⟩ := h
     exact ⟨inj (by omega) (by omega) h₁, inj' (by omega) (by omega) (by omega) (by omega) h₂, h₃⟩
 
-/-- Twisting by `χ = ψ ^ (p + 1)` adds `1` to the powers of `χ` and `p + 1` to the powers of `ψ`
-in the exponents of the inertial characters. -/
+/-- Twisting by $`\chi = \psi^{p + 1}` adds $`1` to the powers of $`\chi` and $`p + 1` to the powers
+of $`\psi` in the exponents of the inertial characters. -/
 theorem charExponents_twist (hp : 2 ≤ p) (d : SerreWeightData p) :
     d.twist.charExponents = twistCharExponents p 1 d.charExponents := by
   have key (n : ℕ) (h : n + 1 = p - 1) : (n : ZMod (p - 1)) + 1 = 0 := by
@@ -672,7 +694,8 @@ theorem charExponents_twist (hp : 2 ≤ p) (d : SerreWeightData p) :
     · simp [key α (by omega)]
     · simp [key α (by omega), key c (by omega)]
 
-/-- Twisting `n` times by `χ` is the same as twisting once by `χ ^ n` on the exponents. -/
+/-- Twisting {lean}`n` times by $`\chi` is the same as twisting once by $`\chi^n` on the exponents.
+-/
 theorem twistCharExponents_iterate (p n : ℕ) :
     (twistCharExponents p 1)^[n] = twistCharExponents p n := by
   induction n with
@@ -682,8 +705,8 @@ theorem twistCharExponents_iterate (p n : ℕ) :
     rw [Function.iterate_succ_apply', ih]
     rcases x with x | x | ⟨x, y, t⟩ <;> simp [Sym2.map_map, add_assoc, add_mul]
 
-/-- Twisting `n` times by `χ` acts on the exponents of the inertial characters by
-`twistCharExponents p n`. -/
+/-- Twisting {lean}`n` times by $`\chi` acts on the exponents of the inertial characters by
+{lean}`twistCharExponents p n`. -/
 theorem charExponents_twist_iterate (hp : 2 ≤ p) (n : ℕ) (d : SerreWeightData p) :
     (twist^[n] d).charExponents = twistCharExponents p n d.charExponents := by
   rw [(Function.Semiconj.iterate_right (charExponents_twist hp) n).eq, twistCharExponents_iterate]
@@ -696,7 +719,7 @@ lemma wildExponents_twist_iterate_eq_none_iff (n : ℕ) (d : SerreWeightData p) 
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', wildExponents_twist_eq_none_iff, ih]
 
-/-- Twisting the exponents `p - 1` times by `χ` changes nothing, as `χ ^ (p - 1) = 1`. -/
+/-- Twisting the exponents $`p - 1` times by $`\chi` changes nothing, as $`\chi^{p - 1} = 1`. -/
 theorem twistCharExponents_sub_one (p : ℕ) (x : CharExponents p) :
     twistCharExponents p (p - 1) x = x := by
   have h₂ : ((p - 1 : ℕ) : ZMod (p ^ 2 - 1)) * (p + 1) = 0 := by
@@ -712,14 +735,14 @@ theorem twistCharExponents_sub_one (p : ℕ) (x : CharExponents p) :
     exact_mod_cast h
   rcases x with x | x | ⟨x, y, t⟩ <;> simp [h₂]
 
-/-- Twisting `p - 1` times by `χ` returns the original data, as `χ ^ (p - 1) = 1`. -/
+/-- Twisting $`p - 1` times by $`\chi` returns the original data, as $`\chi^{p - 1} = 1`. -/
 theorem twist_iterate_sub_one (d : SerreWeightData p) : twist^[p - 1] d = d := by
   rcases lt_or_ge p 2 with hp | hp
   · rw [show p - 1 = 0 by omega, Function.iterate_zero_apply]
   · apply charExponents_injective hp
     rw [charExponents_twist_iterate hp, twistCharExponents_sub_one]
 
-/-- The exponent moved by twisting: `a` on tame data, `α` on wild data. -/
+/-- The exponent moved by twisting: $`a` on tame data, $`\alpha` on wild data. -/
 private def firstExponent : SerreWeightData p → ℕ
   | niveauOne a .. => a
   | niveauTwo a .. => a
@@ -761,7 +784,7 @@ private lemma weight_mem_Icc_of_firstExponent_eq_zero (hp : 2 < p) {d : SerreWei
     simp only [weight_wild, min_eq_left (Nat.zero_le β), max_eq_right (Nat.zero_le β)]
     split_ifs <;> omega
 
-/-- For `p > 2`, some cyclotomic twist of any datum has Serre weight in `[2, p + 1]`. -/
+/-- For $`p > 2`, some cyclotomic twist of any datum has Serre weight in $`[2, p + 1]`. -/
 theorem exists_weight_twist_iterate_mem_Icc (hp : 2 < p) (d : SerreWeightData p) :
     ∃ n, (twist^[n] d).weight ∈ Set.Icc 2 (p + 1) := by
   induction h : p - 2 - firstExponent d using Nat.strong_induction_on generalizing d with

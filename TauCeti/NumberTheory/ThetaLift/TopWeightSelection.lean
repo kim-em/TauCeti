@@ -14,6 +14,8 @@ import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 
+set_option doc.verso true
+
 /-!
 # Selecting top weights with a small prime-weighted defect
 
@@ -24,10 +26,12 @@ for a single vector with small total cost. Mertens' bound makes the selection un
 prime set. The power cutoffs used for the small- and medium-prime shares leave enough room to
 absorb the logarithmic factors in that bound.
 
-The cost and the two regimes are from Levent Alpöge's theta-chain argument, in particular
-`Formalism.MainNotions.AuxBlock8.ArchimedeanSignatureMatching` in
-`Formalism/SharpRestriction/GrowthBounds/SmallOrderPrimes.lean` of the
-[published formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+The cost and the two regimes are from Levent Alpöge's theta-chain argument, in particular the
+source's archimedean signature matching lemma in
+[Formalism/SharpRestriction/GrowthBounds/SmallOrderPrimes.lean][SmallOrderPrimes] of the [published
+formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+
+[SmallOrderPrimes]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/SmallOrderPrimes.lean
 -/
 
 public section
@@ -37,10 +41,11 @@ open scoped BigOperators NNReal
 
 namespace TauCeti.ThetaLift
 
-/-- Choose one admissible vector with a small total prime-weighted cost. `share p w` is the
-colength share at `p` for the vector `w`; a share strictly greater than `δ` triggers a charge
-of two. The input bounds only the uniform mean share at each candidate prime, not its
-pointwise size. The parameter `L` is the logarithm of the prime cutoff. -/
+/-- Choose one admissible vector with a small total prime-weighted cost.
+$`\operatorname{share}(p, w)` is the colength share at $`p` for the vector $`w`; a share strictly
+greater than {lean}`δ` triggers a charge of two. The input bounds only the uniform mean share at
+each candidate prime, not its pointwise size. The parameter {lean}`L` is the logarithm of the prime
+cutoff. -/
 theorem exists_topWeights_badShareCost_le {Ω : Type*} (W : Finset Ω) (hW : W.Nonempty)
     (P : Finset ℕ) {L δ B : ℝ} (hL : 0 ≤ L) (hP : P ⊆ Nat.primesLE ⌊exp L⌋₊) (hδ : 0 < δ)
     (share : ℕ → Ω → ℝ≥0) (S : ℝ≥0) (hshare : ∀ p ∈ P, (𝔼 w ∈ W, (share p w : ℝ)) ≤ S)
@@ -93,12 +98,12 @@ private theorem topWeightSelection_factor_le {x ε : ℝ} (hx : 1 ≤ x) (hε : 
       rw [mul_mul_mul_comm, ← rpow_add hx₀, show ε + ε / 3 = 4 * ε / 3 by ring]
       norm_num
 
-/-- The small- and medium-prime share budgets fit inside the saving `x ^ (-c)` with
-cutoffs `x ^ A_w` and `x ^ (A_w / 2)` respectively. The bounds on the two exponents leave
-room for the constant from Mertens' estimate and for the logarithmic growth of `s_max`.
-In particular they hold when `0 < ε < 1/52`, `1 ≤ c`, and `2*c + 2*A + 4 ≤ A_w`.
-The threshold is uniform in the chain length `m`, the number `n` of tops, the rank `k`, and
-the local count bound `s_max`. The prime cutoff is `exp (x ^ (ε / 3))`. -/
+/-- The small- and medium-prime share budgets fit inside the saving $`x^{-c}` with cutoffs $`x^A_w`
+and $`x^{A_w / 2}` respectively. The bounds on the two exponents leave room for the constant from
+Mertens' estimate and for the logarithmic growth of $`s_{\max}`. In particular they hold when
+$`0 < \varepsilon < 1/52`, $`1 \le c`, and $`2\cdot c + 2\cdot A + 4 \le A_w`. The threshold is
+uniform in the chain length $`m`, the number $`n` of tops, the rank $`k`, and the local count bound
+$`s_{\max}`. The prime cutoff is $`\exp (x^{\varepsilon / 3})`. -/
 theorem eventually_topWeightSelection_budget_le {ε c A A_w : ℝ} (hε : 0 ≤ ε)
     (hI : 1 / 2 + A + c + (11 / 6) * ε < A_w / 2)
     (hII : 3 + 2 * A + c + (23 / 6) * ε < A_w) (C C_N : ℝ≥0) (r : ℕ) :
@@ -150,10 +155,10 @@ theorem eventually_topWeightSelection_budget_le {ε c A A_w : ℝ} (hε : 0 ≤ 
         ring
       _ ≤ _ := by rwa [hnormalizeII] at hxII
 
-/-- For large `x`, bounds for the mean shares in the two prime ranges give one top-weight
-vector with total cost at most `x ^ (-c)`. The mean bound below `p₀` uses the rank `k` and the
-fixed orbit parameter `r`; the bound from `p₀` onward uses the local count bound `s_max`.
-The threshold does not depend on the candidate primes, the split point `p₀`, or the weight box. -/
+/-- For large $`x`, bounds for the mean shares in the two prime ranges give one top-weight vector
+with total cost at most $`x^{-c}`. The mean bound below $`p_0` uses the rank $`k` and the fixed
+orbit parameter {lean}`r`; the bound from $`p_0` onward uses the local count bound $`s_{\max}`. The
+threshold does not depend on the candidate primes, the split point $`p_0`, or the weight box. -/
 theorem eventually_exists_topWeights_badShareCost_le {ε c A A_w : ℝ}
     (hI : 1 / 2 + A + c + (11 / 6) * ε < A_w / 2)
     (hII : 3 + 2 * A + c + (23 / 6) * ε < A_w) (C C_N : ℝ≥0) (r : ℕ) :

@@ -10,18 +10,20 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.LinearAlgebra.Matrix.RowCol
 
+set_option doc.verso true
+
 /-!
 # Levi conjugation of row-dependent Frobenius substitutions
 
-Rows of a letter's substitution matrix can use products of different lengths, with each Levi
-block selecting a product. In the two-block substitution the deep and shallow rows can select
-products of lengths `ℓ + 1` and `ℓ` respectively. At an odd letter the products are replaced by
-their cofactor matrices. Conjugating the factors by a Levi element conjugates the assembled
-matrix by the twisted letter matrix. This matrix identity is the input for passing conjugation
-through the polynomial substitution.
+Rows of a letter's substitution matrix can use products of different lengths, with each Levi block
+selecting a product. In the two-block substitution the deep and shallow rows can select products of
+lengths $`\mathcal{l} + 1` and $`\mathcal{l}` respectively. At an odd letter the products are
+replaced by their cofactor matrices. Conjugating the factors by a Levi element conjugates the
+assembled matrix by the twisted letter matrix. This matrix identity is the input for passing
+conjugation through the polynomial substitution.
 
-The matrix conjugation identity is from `New.FrobeniusCycle.substitutionLetterMatrix_map` in
-[`FrobeniusFactors.lean` of lsernau/grh-lean][source].
+The matrix conjugation identity is from the source's lemma on mapping substitution letter matrices
+in [`FrobeniusFactors.lean` of lsernau/grh-lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean
 -/
@@ -36,7 +38,7 @@ variable {W R S : Type*} [CommRing W] [IsLocalRing W] [CommRing R] [CommRing S]
   {N k : ℕ} (T : FrobeniusCycle W R N) (f : R →+* S)
 
 /-- The mapped letter matrix intertwines the original and conjugated products assembled by
-rows. Row `i` uses the ordered product from `L (τ i)`, where `τ` labels the Levi blocks.
+rows. Row $`i` uses the ordered product from $`L(\tau(i))`, where {lean}`τ` labels the Levi blocks.
 At odd letters the row is taken from the transposed adjugate of that product, and the mapped
 letter matrix acts by the inverse transpose of the factor conjugator. -/
 theorem letterMatrix_map_mul_of_eq_of_mul_letterMatrix_map {ι α : Type*} {τ : Fin k → α}

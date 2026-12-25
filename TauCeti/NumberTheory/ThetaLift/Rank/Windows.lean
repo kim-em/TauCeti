@@ -8,18 +8,20 @@ module
 public import Mathlib.Algebra.Order.Floor.Semifield
 public import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Rank windows for theta chains
 
-At scale `x`, the chain length is chosen near `x ^ (1/2 - ε/16)` and the source rank near
-`x ^ (9/2 + 10*ε)`. The same choices leave room for the word code, ensure that the host
+At scale $`x`, the chain length is chosen near $`x^{1/2 - \varepsilon/16}` and the source rank near
+$`x^{9/2 + 10\cdot\varepsilon}`. The same choices leave room for the word code, ensure that the host
 degree is at least the fourth power of the chain length, and imply the rank bounds in the
 Frobenius Riesz comparison. All eventual estimates are uniform in the ranks and host
 cardinality within their windows.
 
-The parameter choices are those of L. Alpöge's `Formalism.MainNotions.Lnk.Win_at` and
-`Formalism.BasicNotions.Ranks` in his
-[Lean formalization](https://github.com/leanprover-community/riemann-hypothesis).
+The parameter choices are those of L. Alpöge's the window definition (Win at, in the Lnk part of his
+Formalism MainNotions module) and the ranks module of his Formalism BasicNotions in his [Lean
+formalization](https://github.com/leanprover-community/riemann-hypothesis).
 -/
 
 public section
@@ -35,7 +37,7 @@ private theorem one_le_log_of_rpow_le {x K k : ℝ} (hx : exp 1 ≤ x) (hK : 1 �
   have hlog : 1 ≤ log x := (le_log_iff_exp_le hx₀).2 hx
   exact hlog.trans <| (le_mul_of_one_le_left (by linarith) hK).trans (le_log_of_rpow_le hx₀ hk)
 
-/-- Both rank windows contain even positive integers at every scale `x ≥ 1`, provided
+/-- Both rank windows contain even positive integers at every scale $`x \ge 1`, provided
 the corresponding exponents are nonnegative. -/
 theorem exists_even_chain_ranks {x ε : ℝ} (hx : 1 ≤ x) (hε : ε ≤ 8) (hk : -(9 / 20) ≤ ε) :
     ∃ m k : ℕ, Even m ∧ Even k ∧
@@ -51,7 +53,7 @@ theorem exists_even_chain_ranks {x ε : ℝ} (hx : 1 ≤ x) (hε : ε ≤ 8) (hk
   obtain ⟨hk₁, hk₂⟩ := hn (9 / 2 + 10 * ε) (by linarith)
   exact ⟨n _, n _, even_two.mul_right _, even_two.mul_right _, hm₁, hm₂, hk₁, hk₂⟩
 
-/-- The chosen rank windows imply the enlarged `ε/100` windows and the chain-length
+/-- The chosen rank windows imply the enlarged $`\varepsilon/100` windows and the chain-length
 bounds used in the Riesz sum comparison. -/
 theorem eventually_chain_rank_windows {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℝ in atTop, ∀ m k : ℝ,
@@ -69,9 +71,9 @@ theorem eventually_chain_rank_windows {ε : ℝ} (hε : 0 < ε) :
     (rpow_le_rpow_of_exponent_le hx (by linarith)).trans hm₁,
     (hm₂.trans hm).trans (rpow_le_rpow_of_exponent_le hx (by linarith))⟩
 
-/-- The host-degree and word-code conditions at the chosen ranks. Here `A` is the number of
-infinite places of the CM host, whose degree is `2*A`. The bound on `x` depends on `ε` and
-the word-code constant `C`, not on `A`, `m` or `k`. -/
+/-- The host-degree and word-code conditions at the chosen ranks. Here $`A` is the number of
+infinite places of the CM host, whose degree is $`2\cdot A`. The bound on $`x` depends on {lean}`ε`
+and the word-code constant {lean}`C`, not on $`A`, $`m` or $`k`. -/
 theorem eventually_chain_word_count_bounds {ε : ℝ} (hε : 0 < ε) (C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ A m k : ℝ,
       x ^ (2 + 8 * ε) ≤ A → A ≤ 2 * x ^ (2 + 8 * ε) →
@@ -111,9 +113,9 @@ theorem eventually_chain_word_count_bounds {ε : ℝ} (hε : 0 < ε) (C : ℝ) :
         ring
       _ ≤ k := hC.trans hk
 
-/-- The selected host cardinality and rank windows place the source rank between `x*m` and
-`A²*x^(1/2-ε)`, and give `m ≤ 2*A ≤ k`. The square-root and quadratic rank inequalities
-are the corresponding size conditions for the local estimates. -/
+/-- The selected host cardinality and rank windows place the source rank between $`x\cdot m` and
+$`A^2\cdot x^{1/2-\varepsilon}`, and give $`m \le 2\cdot A \le k`. The square-root and quadratic
+rank inequalities are the corresponding size conditions for the local estimates. -/
 theorem eventually_chain_rank_comparison {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℝ in atTop, ∀ A m k : ℝ,
       x ^ (2 + 8 * ε) ≤ A → A ≤ 2 * x ^ (2 + 8 * ε) →
@@ -252,7 +254,7 @@ theorem eventually_chain_host_log_bounds {ε : ℝ} (hε : ε < 8) :
     _ ≤ _ := by gcongr
 
 /-- The host degree and target rank dominate the remaining logarithmic costs in the
-rank conditions. The host degree is `2*A`, and the target rank is `k + m - 1`. -/
+rank conditions. The host degree is $`2\cdot A`, and the target rank is $`k + m - 1`. -/
 theorem eventually_chain_host_size_bounds {ε : ℝ} (hε : 0 ≤ ε) (hε₈ : ε < 8) :
     ∀ᶠ x : ℝ in atTop, ∀ A m k : ℝ,
       x ^ (2 + 8 * ε) ≤ A → A ≤ 2 * x ^ (2 + 8 * ε) →

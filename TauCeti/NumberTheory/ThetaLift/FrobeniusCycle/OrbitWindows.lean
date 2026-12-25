@@ -9,19 +9,20 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Window sizes on candidate Frobenius orbits
 
-At selection density `δ = x ^ (-d)`, each cell has width `⌈1 / δ⌉`. The marked-tile
-search uses logarithmically many tiles, so even its enlarged window fits several times in
-an orbit of length at least `x ^ e`, provided `d < e`. The same comparison makes the expected
+At selection density $`\delta = x^{-d}`, each cell has width $`\lceil1 / \delta\rceil`. The
+marked-tile search uses logarithmically many tiles, so even its enlarged window fits several times
+in an orbit of length at least $`x^e`, provided $`d < e`. The same comparison makes the expected
 number of selected positions in the enlarged window logarithmic in the scale. The rounded
-long-window cutoff for the top count is likewise logarithmic, is at most forty times the
-expected count of the enlarged window, and the enlarged window times its square still fits in
-the orbit.
+long-window cutoff for the top count is likewise logarithmic, is at most forty times the expected
+count of the enlarged window, and the enlarged window times its square still fits in the orbit.
 
-The window sizes are from Levent Alpöge's `Formalism.MainNotions.G.TopChoiceBounds`
-in [`TopChoiceBounds.lean`][alpoege-rh].
+The window sizes are from Levent Alpöge's the source's module
+Formalism.MainNotions.G.TopChoiceBounds in [`TopChoiceBounds.lean`][alpoege-rh].
 
 [alpoege-rh]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/TopChoiceBounds.lean
 -/
@@ -32,9 +33,10 @@ open Filter Real
 
 namespace TauCeti
 
-/-- At density `x ^ (-d)`, the enlarged window of `⌈B log x⌉ + 5` tiles, each with `6r + 1`
-cells, has expected count at most `2 (|B| + 6) (6r + 1) log x` when every position is
-sampled at that density. This also bounds the expected count for smaller sampling rates. -/
+/-- At density $`x^{-d}`, the enlarged window of $`\lceil B \log x\rceil + 5` tiles, each with
+$`6r + 1` cells, has expected count at most {lean}`2 * (|B| + 6) * (6 * (r : ℝ) + 1) * Real.log x`
+when every position is sampled at that density. This also bounds the expected count for smaller
+sampling rates. -/
 theorem frobeniusOrbit_tileWindow_mul_rpow_neg_le (r : ℕ) (B : ℝ) {x d : ℝ}
     (hx : exp 1 ≤ x) (hd : 0 ≤ d) :
     let G : ℕ := (⌈B * log x⌉₊ + 5) * (6 * r + 1) * ⌈x ^ d⌉₊
@@ -64,10 +66,10 @@ theorem frobeniusOrbit_tileWindow_mul_rpow_neg_le (r : ℕ) (B : ℝ) {x d : ℝ
     _ ≤ ((|B| + 6) * log x) * (6 * (r : ℝ) + 1) * 2 := by gcongr
     _ = _ := by ring
 
-/-- Uniformly over candidate orbit lengths `n ≥ x ^ e`, a fixed short window of length `L`
-is shorter than a cell, the orbit fits three enlarged tile windows, and the expected count
-using the minimum sampling rate `ω * x ^ (-d)` is at least `4r`. The number of searched tiles
-is set by `⌈B log x⌉`, independently of the orbit. -/
+/-- Uniformly over candidate orbit lengths $`n \ge x^e`, a fixed short window of length {lean}`L` is
+shorter than a cell, the orbit fits three enlarged tile windows, and the expected count using the
+minimum sampling rate $`\omega \cdot x^{-d}` is at least $`4r`. The number of searched tiles is set
+by $`\lceil B \log x\rceil`, independently of the orbit. -/
 theorem eventually_frobeniusOrbit_window_bounds (r L : ℕ) (B ω : ℝ) {d e : ℝ}
     (hd : 0 < d) (hde : d < e) (hω : 0 < ω) :
     ∀ᶠ x : ℝ in atTop,
@@ -102,9 +104,9 @@ theorem eventually_frobeniusOrbit_window_bounds (r L : ℕ) (B ω : ℝ) {d e : 
     rw [hscale] at hmean
     exact hmean.trans (mul_le_mul_of_nonneg_right hn hδ.le)
 
-/-- The long-window cutoff `⌈max(6 exp(1) G δ, H log₂ x)⌉ + 1` for the top count is
-logarithmic in `x`, with a bound independent of the orbit length. Here `G` is the enlarged
-tile window and `δ = x ^ (-d)` is the sampling density. -/
+/-- The long-window cutoff $`\lceil\max(6 \exp(1) G \delta, H \log_2 x)\rceil + 1` for the top count
+is logarithmic in {lean}`x`, with a bound independent of the orbit length. Here $`G` is the enlarged
+tile window and $`\delta = x^{-d}` is the sampling density. -/
 theorem frobeniusOrbit_topCutoff_le_log (r : ℕ) (B H : ℝ) {x d : ℝ}
     (hx : exp 1 ≤ x) (hd : 0 ≤ d) :
     let G : ℕ := (⌈B * log x⌉₊ + 5) * (6 * r + 1) * ⌈x ^ d⌉₊
@@ -131,8 +133,8 @@ theorem frobeniusOrbit_topCutoff_le_log (r : ℕ) (B H : ℝ) {x d : ℝ}
   push_cast
   linarith only [hceil, hmax, hlog]
 
-/-- For the marked-tile search length `⌈10^(6r+1) H log x⌉`, the rounded long-window cutoff is
-at most forty times the enlarged window length times the sampling density. -/
+/-- For the marked-tile search length $`\lceil10^{6r+1} H \log x\rceil`, the rounded long-window
+cutoff is at most forty times the enlarged window length times the sampling density. -/
 theorem frobeniusOrbit_topCutoff_le_forty_mul (r : ℕ) (H : ℝ) {x d : ℝ} (hx : 0 < x) :
     let M := ⌈(10 : ℝ) ^ (6 * r + 1) * H * log x⌉₊
     let G : ℕ := (M + 5) * (6 * r + 1) * ⌈x ^ d⌉₊
@@ -172,7 +174,7 @@ theorem frobeniusOrbit_topCutoff_le_forty_mul (r : ℕ) (H : ℝ) {x d : ℝ} (h
   linarith only [hc, hm, hmean, Nat.cast_nonneg (α := ℝ) M]
 
 /-- The enlarged tile window times the square of the rounded long-window cutoff fits twice in
-an orbit of length at least `x ^ e` when the cells grow at rate `x ^ d` with `d < e`. -/
+an orbit of length at least $`x^e` when the cells grow at rate $`x^d` with $`d < e`. -/
 theorem eventually_frobeniusOrbit_tileWindow_mul_topCutoff_sq_le (r : ℕ) (B H : ℝ) {d e : ℝ}
     (hd : 0 ≤ d) (hde : d < e) :
     ∀ᶠ x : ℝ in atTop,

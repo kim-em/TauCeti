@@ -13,12 +13,15 @@ public import Mathlib.Data.Nat.MaxPowDiv
 public import Mathlib.Data.Nat.PadicValNat
 public import Mathlib.Data.PNat.Prime
 import Mathlib.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supernatural numbers
 
 A supernatural number, also called a Steinitz number, is a formal product
-`\prod_p p ^ n_p`, where `p` ranges over the rational primes and every exponent `n_p` is an
+$`\prod_p p^{n_p}`, where $`p` ranges over the rational primes and every exponent $`n_p` is an
 extended natural number.  This file realizes supernatural numbers as exponent functions and
 equips them with the arithmetic used for orders and indices of profinite groups.
 
@@ -29,32 +32,41 @@ exponent.
 
 ## Main definitions
 
-* `Supernatural`: supernatural numbers as prime-indexed extended-natural exponent functions.
-* `Supernatural.ofFun`: the supernatural number with prescribed exponent at each prime.
-* `Supernatural.ofNat`: the supernatural number attached to a positive natural number.
-* `Supernatural.primePower`: the supernatural prime power `p ^ n`, including `p ^ infinity`.
-* `Supernatural.primaryPart`: the `p`-primary part of a supernatural number.
-* `Supernatural.primeToPart`: the prime-to-`p` part of a supernatural number.
-* `Supernatural.IsNatural`: the predicate that a supernatural number comes from `ofNat`.
+* {forward (full := TauCeti.Supernatural)}`Supernatural`: supernatural numbers as prime-indexed
+  extended-natural exponent functions.
+* {forward (full := TauCeti.Supernatural.ofFun)}`Supernatural.ofFun`: the supernatural number with
+  prescribed exponent at each prime.
+* {forward (full := TauCeti.Supernatural.ofNat)}`Supernatural.ofNat`: the supernatural number
+  attached to a positive natural number.
+* {forward (full := TauCeti.Supernatural.primePower)}`Supernatural.primePower`: the supernatural
+  prime power $`p^n`, including $`p^\infty`.
+* {forward (full := TauCeti.Supernatural.primaryPart)}`Supernatural.primaryPart`: the $`p`-primary
+  part of a supernatural number.
+* {forward (full := TauCeti.Supernatural.primeToPart)}`Supernatural.primeToPart`: the prime-to-$`p`
+  part of a supernatural number.
+* {forward (full := TauCeti.Supernatural.IsNatural)}`Supernatural.IsNatural`: the predicate that a
+  supernatural number comes from {forward (full := TauCeti.Supernatural.ofNat)}`ofNat`.
 
 ## References
 
-The definitions and terminology follow Ribes--Zalesskii, *Profinite Groups*, Section 2.3.
+The definitions and terminology follow Ribes--Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A supernatural number is a formal product of rational primes with exponents in `\mathbb{N}_∞`.
+/-- A supernatural number is a formal product of rational primes with exponents in
+$`\mathbb{N}_\infty`.
 
-This is a separate type, rather than an abbreviation for a function type, because multiplication
-of supernatural numbers is pointwise addition of exponents, not the pointwise multiplication a
-function type carries.  As for Mathlib's `Matrix`, the body of the synonym is exposed, since the
-operations are pointwise operations of the underlying function type and can only be defined, and
-their pointwise characterizations only stated, with the synonym transparent.  The operations and
-instances themselves are opaque and are used through the pointwise lemmas below; `ofFun` is the
-named constructor building a supernatural number from its exponents. -/
+This is a separate type, rather than an abbreviation for a function type, because multiplication of
+supernatural numbers is pointwise addition of exponents, not the pointwise multiplication a function
+type carries. As for Mathlib's matrices, the body of the synonym is exposed, since the operations
+are pointwise operations of the underlying function type and can only be defined, and their
+pointwise characterizations only stated, with the synonym transparent. The operations and instances
+themselves are opaque and are used through the pointwise lemmas below;
+{forward (full := TauCeti.Supernatural.ofFun)}`ofFun` is the named constructor building a
+supernatural number from its exponents. -/
 @[expose]
 def Supernatural := Nat.Primes → ℕ∞
 
@@ -69,8 +81,8 @@ theorem ext {m n : Supernatural} (h : ∀ p, m p = n p) : m = n :=
 
 /-- The supernatural number with prescribed exponent at each prime.
 
-This is the named constructor for downstream definitions such as `profiniteOrder`, playing the
-role that `Matrix.of` plays for `Matrix`. -/
+This is the named constructor for downstream definitions such as the order of a profinite group,
+playing the role that the matrix constructor plays for matrices. -/
 def ofFun (f : Nat.Primes → ℕ∞) : Supernatural :=
   f
 
@@ -167,7 +179,7 @@ def exponent (p : Nat.Primes) : Supernatural →o ℕ∞ :=
 theorem exponent_apply (p : Nat.Primes) (m : Supernatural) : exponent p m = m p :=
   (rfl)
 
-/-- The supernatural prime power `p ^ n`; all exponents away from `p` are zero. -/
+/-- The supernatural prime power $`p^n`; all exponents away from {lean}`p` are zero. -/
 def primePower (p : Nat.Primes) (n : ℕ∞) : Supernatural :=
   Pi.single p n
 
@@ -184,7 +196,7 @@ theorem primePower_apply_of_ne {p q : Nat.Primes} (h : q ≠ p) (n : ℕ∞) :
 theorem primePower_zero (p : Nat.Primes) : primePower p 0 = 1 :=
   Pi.single_zero p
 
-/-- A prime power determines its exponent: `p ^ m = p ^ n` forces `m = n`. -/
+/-- A prime power determines its exponent: $`p^m = p^n` forces $`m = n`. -/
 theorem primePower_injective (p : Nat.Primes) : Function.Injective (primePower p) :=
   Pi.single_injective (M := fun _ : Nat.Primes ↦ ℕ∞) p
 
@@ -194,8 +206,8 @@ theorem primePower_add (p : Nat.Primes) (m n : ℕ∞) :
     primePower p (m + n) = primePower p m * primePower p n :=
   Pi.single_add (f := fun _ : Nat.Primes ↦ ℕ∞) p m n
 
-/-- A prime power `p ^ m` is at most a supernatural number exactly when `m` is at most its
-exponent at `p`. -/
+/-- A prime power $`p^m` is at most a supernatural number exactly when {lean}`m` is at most its
+exponent at {lean}`p`. -/
 theorem primePower_le_iff (p : Nat.Primes) (m : ℕ∞) (n : Supernatural) :
     primePower p m ≤ n ↔ m ≤ n p := by
   rw [le_iff]
@@ -223,8 +235,8 @@ instance : Coe Nat.Primes Supernatural :=
 
 /-- A prime is at most a supernatural number exactly when its exponent there is nonzero.
 
-This is the simp-normal form of `coe_prime_dvd_iff`, since `dvd_iff_le` rewrites divisibility
-of supernatural numbers to comparison. -/
+This is the simp-normal form of {forward}`coe_prime_dvd_iff`, since {name}`dvd_iff_le` rewrites
+divisibility of supernatural numbers to comparison. -/
 @[simp]
 theorem coe_prime_le_iff (p : Nat.Primes) (n : Supernatural) :
     (p : Supernatural) ≤ n ↔ n p ≠ 0 :=
@@ -235,7 +247,7 @@ theorem coe_prime_dvd_iff (p : Nat.Primes) (n : Supernatural) :
     (p : Supernatural) ∣ n ↔ n p ≠ 0 :=
   dvd_iff_le.trans (coe_prime_le_iff p n)
 
-/-- The `p`-primary part of a supernatural number. -/
+/-- The {lean}`p`-primary part of a supernatural number. -/
 def primaryPart (p : Nat.Primes) (n : Supernatural) : Supernatural :=
   primePower p (n p)
 
@@ -248,14 +260,15 @@ theorem primaryPart_apply_of_ne {p q : Nat.Primes} (h : q ≠ p) (n : Supernatur
     primaryPart p n q = 0 :=
   primePower_apply_of_ne h _
 
-/-- The `p`-primary part of a supernatural number is trivial (equal to `⊥ = 1`) exactly when `p`
-does not divide it. -/
+/-- The {lean}`p`-primary part of a supernatural number is trivial (equal to $`\bot = 1`) exactly
+when {lean}`p` does not divide it. -/
 @[simp]
 theorem primaryPart_eq_bot_iff {p : Nat.Primes} {n : Supernatural} :
     primaryPart p n = ⊥ ↔ n p = 0 := by
   rw [← one_eq_bot, primaryPart, ← primePower_zero p, (primePower_injective p).eq_iff]
 
-/-- The prime-to-`p` part of a supernatural number, obtained by deleting its `p`-exponent. -/
+/-- The prime-to-{lean}`p` part of a supernatural number, obtained by deleting its
+{lean}`p`-exponent. -/
 def primeToPart (p : Nat.Primes) (n : Supernatural) : Supernatural :=
   Function.update n p 0
 
@@ -268,7 +281,7 @@ theorem primeToPart_apply_of_ne {p q : Nat.Primes} (h : q ≠ p) (n : Supernatur
     primeToPart p n q = n q :=
   Function.update_of_ne h 0 n
 
-/-- A supernatural number is the product of its `p`-primary and prime-to-`p` parts. -/
+/-- A supernatural number is the product of its {lean}`p`-primary and prime-to-{lean}`p` parts. -/
 theorem primaryPart_mul_primeToPart (p : Nat.Primes) (n : Supernatural) :
     primaryPart p n * primeToPart p n = n := by
   ext q
@@ -286,8 +299,8 @@ def ofNat (n : ℕ+) : Supernatural :=
 theorem ofNat_apply (n : ℕ+) (p : Nat.Primes) : ofNat n p = (padicValNat p n : ℕ∞) :=
   (rfl)
 
-/-- The exponent of `p` in `ofNat n` is the multiplicity of `p` in the prime factorization
-of `n`. -/
+/-- The exponent of {lean}`p` in {lean}`ofNat n` is the multiplicity of {lean}`p` in the prime
+factorization of {lean}`n`. -/
 theorem ofNat_apply_eq_factorization (n : ℕ+) (p : Nat.Primes) :
     ofNat n p = ((n : ℕ).factorization p : ℕ∞) := by
   rw [ofNat_apply, Nat.factorization_def _ p.prop, Nat.padicValNat_def]
@@ -307,8 +320,8 @@ theorem ofNat_mul (m n : ℕ+) : ofNat (m * n) = ofNat m * ofNat n := by
 /-- Divisibility of positive natural numbers agrees with comparison of their supernatural
 images.
 
-This is the simp-normal form of `ofNat_dvd_ofNat_iff`, since `dvd_iff_le` rewrites divisibility
-of supernatural numbers to comparison. -/
+This is the simp-normal form of {forward}`ofNat_dvd_ofNat_iff`, since {name}`dvd_iff_le` rewrites
+divisibility of supernatural numbers to comparison. -/
 @[simp]
 theorem ofNat_le_ofNat_iff {m n : ℕ+} : ofNat m ≤ ofNat n ↔ m ∣ n := by
   simp only [le_iff, ofNat_apply_eq_factorization, Nat.cast_le, PNat.dvd_iff,
@@ -350,7 +363,7 @@ theorem ofNat_lcm (m n : ℕ+) : ofNat (PNat.lcm m n) = ofNat m ⊔ ofNat n := b
     ofNat_apply_eq_factorization, PNat.lcm_coe, Nat.factorization_lcm m.ne_zero n.ne_zero]
   exact Nat.mono_cast.map_max
 
-/-- The supernatural number of a prime power `p ^ k` is the supernatural prime power. -/
+/-- The supernatural number of a prime power $`p^k` is the supernatural prime power. -/
 @[simp]
 theorem ofNat_prime_pow (p : Nat.Primes) (k : ℕ) :
     ofNat ((p : ℕ+) ^ k) = primePower p k := by
@@ -363,14 +376,15 @@ theorem ofNat_prime_pow (p : Nat.Primes) (k : ℕ) :
   · have hpq : (p : ℕ) ≠ q := fun h ↦ hq (Subtype.ext h.symm)
     simp [primePower_apply_of_ne hq, hpq]
 
-/-- `p ^ k` is at most a supernatural number exactly when `k` is at most its exponent at `p`.
+/-- $`p^k` is at most a supernatural number exactly when {lean}`k` is at most its exponent at
+{lean}`p`.
 
-Not `@[simp]`: the simp lemma `ofNat_prime_pow` already rewrites the left-hand side. -/
+Not {attr}`@[simp]`: the simp lemma {name}`ofNat_prime_pow` already rewrites the left-hand side. -/
 theorem ofNat_prime_pow_le_iff (p : Nat.Primes) (k : ℕ) (ν : Supernatural) :
     ofNat ((p : ℕ+) ^ k) ≤ ν ↔ (k : ℕ∞) ≤ ν p := by
   rw [ofNat_prime_pow, primePower_le_iff]
 
-/-- A positive natural number divides `p ^ ∞` exactly when it is a power of `p`. -/
+/-- A positive natural number divides $`p^{\infty}` exactly when it is a power of {lean}`p`. -/
 theorem ofNat_le_primePower_top_iff {p : Nat.Primes} {b : ℕ+} :
     ofNat b ≤ primePower p ⊤ ↔ ∃ k : ℕ, (b : ℕ) = (p : ℕ) ^ k := by
   refine ⟨fun hb ↦ ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd b.ne_zero fun {q} hq hqb ↦ ?_⟩, ?_⟩
@@ -385,13 +399,13 @@ theorem ofNat_le_primePower_top_iff {p : Nat.Primes} {b : ℕ+} :
       ofNat_prime_pow]
     exact (primePower_le_primePower_iff p).2 le_top
 
-/-- A supernatural number is natural when it lies in the image of `ofNat`. -/
+/-- A supernatural number is natural when it lies in the image of {name}`ofNat`. -/
 def IsNatural (n : Supernatural) : Prop :=
   ∃ m : ℕ+, ofNat m = n
 
-/-- A supernatural number is natural exactly when it is the image under `ofNat` of a positive
-natural number.  This is `IsNatural` by definition, and is the form downstream files use, since
-the body of `IsNatural` is not exposed. -/
+/-- A supernatural number is natural exactly when it is the image under {name}`ofNat` of a positive
+natural number. This is {name}`IsNatural` by definition, and is the form downstream files use, since
+the body of {name}`IsNatural` is not exposed. -/
 theorem isNatural_def {n : Supernatural} : IsNatural n ↔ ∃ m : ℕ+, ofNat m = n :=
   Iff.rfl
 

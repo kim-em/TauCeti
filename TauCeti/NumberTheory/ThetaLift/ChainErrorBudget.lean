@@ -10,19 +10,21 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Error budget for the Frobenius inequality of a theta chain
 
-The errors from rank matching, division, type primes, source slopes, local gain, source losses,
-and the two frame corrections fit into a single bound. The source spread contributes one factor
-of `x ^ ε` (from the bound on `La`), and its logarithmic coefficient `log (1 + x ^ c)` in the
-frame inequality contributes a second. A third factor of `x ^ ε` absorbs the constants before
-the Frobenius comparison.
+The errors from rank matching, division, type primes, source slopes, local gain, source losses, and
+the two frame corrections fit into a single bound. The source spread contributes one factor of
+$`x^{\varepsilon}` (from the bound on $`\operatorname{La}`), and its logarithmic coefficient
+$`\log (1 + x^c)` in the frame inequality contributes a second. A third factor of $`x^{\varepsilon}`
+absorbs the constants before the Frobenius comparison.
 
-The decomposition into arithmetic and frame errors follows Levent Alpöge's
-`Formalism.LFunctionChainParameters.LErr.ErrText` and `CErr` in
-`Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The decomposition into arithmetic and frame errors follows Levent Alpöge's the source's arithmetic
+error term (its error-text definition in the chain-parameter namespace) and the source's frame error
+term in the source's file on error forms for the size-window brackets
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -125,20 +127,21 @@ private theorem thetaChainBudget_absorb {C c y : ℝ} (hC : 0 ≤ C) (hc : 0 ≤
     mul_nonneg (zero_le_one.trans hprod) (sq_nonneg y)]
 
 /-- The nine errors of the Frobenius-restricted theta-chain inequality have total at most
-`x ^ (3 * ε)` times the sum of the top-place and per-lift budgets,
-`P * a * (1 + m ^ 2 / k) + m * (B + N)`.
+$`x^{3 \cdot \varepsilon}` times the sum of the top-place and per-lift budgets,
+$`P \cdot a \cdot (1 + m^2 / k) + m \cdot (B + N)`.
 
-The scale is `x`, and `y = x ^ ε` is the scale factor that absorbs logarithms and constants.
-`P` is the number of top places, `A_top` sums their top weights, and `a` is the top weight of a
-single place, with `A_top ≤ 2 * P * a`. `m` is the chain length, `k` is the initial rank, `b` is
-the row unit and `b'` is the source slope bound. `B` and `N` are the per-lift budgets `B₀` and
-`N_c`, and `X` is the extra colength `X''`. `La` is the logarithm of the reference weight times
-the root discriminant. `D` is the inverse of the good-row fraction, `F` is the scaled frame
-defect and `c` is the frame exponent `c_H`. `C` is the constant of the pointwise inequality.
-The local names `E₇` and `U` are the source loss bound and the source spread bound.
+The scale is {lean}`x`, and $`y = x^{\varepsilon}` is the scale factor that absorbs logarithms and
+constants. {lean}`P` is the number of top places, {lean}`A_top` sums their top weights, and
+{lean}`a` is the top weight of a single place, with {lean}`A_top ≤ 2 * P * a`. {lean}`m` is the
+chain length, {lean}`k` is the initial rank, {lean}`b` is the row unit and {lean}`b'` is the source
+slope bound. {lean}`B` and {lean}`N` are the per-lift budgets $`B_0` and $`N_c`, and {lean}`X` is
+the extra colength $`X''`. {lean}`La` is the logarithm of the reference weight times the root
+discriminant. {lean}`D` is the inverse of the good-row fraction, {lean}`F` is the scaled frame
+defect and {lean}`c` is the frame exponent $`c_H`. {lean}`C` is the constant of the pointwise
+inequality. The local names $`E_7` and $`U` are the source loss bound and the source spread bound.
 
-The hypotheses are the size conditions of the chain; `hlarge` is the large-scale threshold,
-saying that `x ^ ε` dominates the constants `C` and `c`. -/
+The hypotheses are the size conditions of the chain; {lean}`hlarge` is the large-scale threshold,
+saying that $`x^{\varepsilon}` dominates the constants {lean}`C` and {lean}`c`. -/
 theorem thetaChainErrorBudget_le {x ε c C P A_top a b b' m k La B N X D F : ℝ}
     (hx : 0 ≤ x) (hc : 0 ≤ c) (hC : 0 ≤ C) (hP : 1 ≤ P) (hb : 1 ≤ b) (hba : b ≤ a)
     (hm : 0 ≤ m) (hk : 0 < k) (hA_top : 0 ≤ A_top) (hBN : 0 ≤ B + N) (hN : 0 ≤ N)

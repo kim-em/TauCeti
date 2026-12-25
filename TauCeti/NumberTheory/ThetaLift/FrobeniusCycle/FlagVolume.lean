@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iw
 public import TauCeti.MeasureTheory.Measure.Lebesgue.PieriCone
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Basic
 import Mathlib.Algebra.Field.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complete flag index in the Pieri volume formula
@@ -16,12 +19,15 @@ import Mathlib.Algebra.Field.GeomSum
 In exponent coordinates, the Pieri region of a Frobenius cycle occupies the fraction
 of each degree slab given by the reciprocal of the complete flag index. The index is
 in the general linear group of the source local ring; lower triangularity is expressed
-by using the order dual `(Fin k)ᵒᵈ` for both rows and columns.
+by using the order dual {forward_lean}`(Fin k)ᵒᵈ` for both rows and columns.
 
-This identifies the flag factor used in `New.FrobeniusCycle.index_mul_finrank_defectConditions_le`
-in `New/UpperBound/ElementaryDivisors/DefectCount.lean` of [lsernau/grh-lean][short-proof].
+This identifies the flag factor used in the source's lemma bounding the index times the rank of the
+defect conditions in [New/UpperBound/ElementaryDivisors/DefectCount.lean][DefectCount] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
+
+[DefectCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
 -/
 
 public section

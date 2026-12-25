@@ -8,25 +8,35 @@ module
 public import TauCeti.Combinatorics.Young.OfRowLens
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Row lengths of theta-lift diagrams
 
 At a single place a lift diagram has an extra block of height-one columns, a block of
-height `k`, and one higher block per preceding step. The row estimates separate the
+height $`k`, and one higher block per preceding step. The row estimates separate the
 base weight and the extra first-row columns from the columns added by the weight gaps.
 This separation is used to compare logarithmic jet costs with the cost at the base weights.
 
 ## Provenance
 
-The initial row and recursion follow `New.Data.liftDiagram_zero` and
-`New.Data.liftDiagram_succ` in [ShortProof].
-The prescribed blocks and row allowance are those of `New.Data.liftDiagram` and
-`New.Data.diagramWeight_le_rowMainLength_add_rowSlack` in the two files below.
+The initial row and recursion follow [New.Data.liftDiagram\_zero][Weights-213] and
+[New.Data.liftDiagram\_succ][Weights-220] in \[ShortProof\].
+The prescribed blocks and row allowance are those of [New.Data.liftDiagram][Weights-186] and
+[New.Data.diagramWeight\_le\_rowMainLength\_add\_rowSlack][Estimates-192] in the two files
+below.
 
 ## References
 
-* [ShortProof]: [grh-lean](https://github.com/lsernau/grh-lean), commit `72fead1`,
-  `grh/src/New/UpperBound/Objects/Weights.lean` and `grh/src/New/UpperBound/Size/Estimates.lean`.
+* \[ShortProof\]: [grh-lean](https://github.com/lsernau/grh-lean), commit
+  [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207),
+  [grh/src/New/UpperBound/Objects/Weights.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean) and
+  [grh/src/New/UpperBound/Size/Estimates.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/Estimates.lean).
+
+[Weights-186]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L186
+[Weights-213]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L213
+[Weights-220]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean#L220
+[Estimates-192]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/Estimates.lean#L192
 -/
 
 public section
@@ -35,10 +45,11 @@ open Finset
 
 namespace TauCeti.ThetaLift
 
-/-- At step `j`, the diagram at a place with base weight `κ` and `aτ` extra columns of height one.
-The half-gap is `g` and the rank increases by `step` at each lift. There are `κ + 3g − (k + step)/2`
-columns of height `k` and `2g − step` columns of each height `k + (u + 1) * step`, `u < j`.
-Only the first `k + j * step` rows are used. -/
+/-- At step {lean}`j`, the diagram at a place with base weight {lean}`κ` and {lean}`aτ` extra
+columns of height one. The half-gap is {lean}`g` and the rank increases by {lean}`step` at each
+lift. There are {lean}`κ + 3 * g - (k + step) / 2` columns of height {lean}`k` and
+{lean}`2 * g - step` columns of each height $`k + (u + 1) \cdot \mathrm{step}`, $`u < j`. Only the
+first {lean}`k + j * step` rows are used. -/
 def liftDiagram (k step j aτ κ g : ℕ) : YoungDiagram :=
   YoungDiagram.ofRowLensFin (n := k + j * step) (fun i ↦
     (if (i : ℕ) = 0 then aτ else 0) +
@@ -57,7 +68,7 @@ def liftDiagram (k step j aτ κ g : ℕ) : YoungDiagram :=
   unfold liftDiagram
   exact YoungDiagram.rowLen_ofRowLensFin _ _ i
 
-/-- There are no nonempty rows beyond the rank at step `j`. -/
+/-- There are no nonempty rows beyond the rank at step {lean}`j`. -/
 @[simp] theorem rowLen_liftDiagram_eq_zero {k step j i : ℕ} (hi : k + j * step ≤ i)
     (aτ κ g : ℕ) : (liftDiagram k step j aτ κ g).rowLen i = 0 := by
   unfold liftDiagram
@@ -85,7 +96,7 @@ theorem rowLen_liftDiagram_eq_sum_Ioc {k step j aτ κ g : ℕ} (i : Fin (k + j 
   have hle := Nat.mul_le_mul_right step (Nat.succ_le_of_lt (mem_range.mp hu))
   simp only [and_iff_left (Nat.add_le_add_left hle k)]
 
-/-- Besides its base weight and height-one columns, a row contains at most `2j + 3`
+/-- Besides its base weight and height-one columns, a row contains at most $`2j + 3`
 half-gaps' worth of columns: two half-gaps per higher block and three at the initial rank. -/
 theorem rowLen_liftDiagram_le {k step j aτ κ g : ℕ} (i : Fin (k + j * step)) :
     (liftDiagram k step j aτ κ g).rowLen i ≤
@@ -101,9 +112,9 @@ theorem rowLen_liftDiagram_le {k step j aτ κ g : ℕ} (i : Fin (k + j * step))
   have hgap : 3 * g + j * (2 * g) = (2 * j + 3) * g := by ring
   omega
 
-/-- At cutoffs `x ≤ x₁`, the row allowance is `g²` away from row zero and
-`b + xb/x₁ + g²` at row zero. The base length plus allowance is at most `2xb` in every row.
-The base length is `aτ` in the first row, `κ` in the other rows below `k`, and zero above. -/
+/-- At cutoffs $`x \le x_1`, the row allowance is $`g^2` away from row zero and $`b + xb/x_1 + g^2`
+at row zero. The base length plus allowance is at most $`2xb` in every row. The base length is
+{lean}`aτ` in the first row, {lean}`κ` in the other rows below {lean}`k`, and zero above. -/
 theorem rowLen_liftDiagram_le_row_budget {k step j aτ κ g x x₁ b : ℕ}
     (hg : (2 * j + 3) * g ≤ g ^ 2) (hgb : g ^ 2 ≤ b) (hx : 3 ≤ x) (hxx₁ : x ≤ x₁)
     (haτ : aτ ≤ x * b) (hκ : κ ≤ b) (i : Fin (k + j * step)) :

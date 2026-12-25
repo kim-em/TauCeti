@@ -12,61 +12,65 @@ public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
 public import TauCeti.RingTheory.Ideal.Pointwise
 public import TauCeti.RingTheory.Invariant.Basic
 import TauCeti.NumberTheory.RamificationInertia.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double-coset splitting law over invariant rings
 
-Let a finite group `G` act on a commutative ring `B` with invariant ring `A`, and let `C` be an
-intermediate ring of invariants for a subgroup `H` of `G`. For a prime `Q` of `B` above
-`p` in `A`, contraction identifies the primes of `C` above `p` with the double cosets
-`H \ G / D`, where `D` is the stabilizer of `Q`. The class of `σ` corresponds to
-`(σ • Q).under C`.
+Let a finite group $`G` act on a commutative ring $`B` with invariant ring $`A`, and let $`C` be an
+intermediate ring of invariants for a subgroup $`H` of $`G`. For a prime $`Q` of $`B` above
+$`p` in $`A`, contraction identifies the primes of $`C` above $`p` with the double cosets
+$`H \backslash G / D`, where $`D` is the stabilizer of $`Q`. The class of $`\sigma` corresponds to
+$`(\sigma \cdot Q) \cap C`.
 
 This formulation applies to integral closures over an arbitrary Dedekind base, once
-`IsGaloisGroup.of_isIntegralClosure` and `IsGaloisGroup.of_isIntegralClosure_fixedField` supply
-the invariance, and directly, through instances, to the rings of integers `𝓞 K`, `𝓞 M` and
-`𝓞 (M ^ H)` of number fields. The bijection
-itself needs neither a Dedekind hypothesis nor residue-field separability: transitivity on prime
-fibres and lying over are supplied by Mathlib's invariant-ring theory. The intermediate ring is
-an explicit parameter, so the same construction works for any realization of the fixed ring,
-including `FixedPoints.subalgebra A B H`.
+{name (scope := "TauCeti.RingTheory.IsGaloisGroup.IntegralClosure")}`IsGaloisGroup.of_isIntegralClosure`
+and
+{name (scope := "TauCeti.RingTheory.IsGaloisGroup.IntegralClosure")}`IsGaloisGroup.of_isIntegralClosure_fixedField`
+supply the invariance, and directly, through instances, to the rings of integers $`\mathcal{O} K`,
+$`\mathcal{O} M` and $`\mathcal{O} (M^H)` of number fields. The bijection itself needs neither a
+Dedekind hypothesis nor residue-field separability: transitivity on prime fibres and lying over are
+supplied by Mathlib's invariant-ring theory. The intermediate ring is an explicit parameter, so the
+same construction works for any realization of the fixed ring, including
+{name}`FixedPoints.subalgebra` applied to $`A`, $`B` and $`H`.
 
 ## Main definitions
 
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant`: the contraction bijection over
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant`: the contraction bijection over
   an invariant ring.
 
 ## Main results
 
-* `Ideal.under_smul_eq_iff_doubleCosetMk_eq`: the fibres of translated contraction are exactly
-  the double cosets.
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk`: the value at a double-coset
+* {forward}`Ideal.under_smul_eq_iff_doubleCosetMk_eq`: the fibres of translated contraction are
+  exactly the double cosets.
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk`: the value at a double-coset
   representative.
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_symm_apply_eq_mk_iff`:
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_symm_apply_eq_mk_iff`:
   characterization of the inverse.
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_smul_mk`: compatibility with the
-  action of `G`, moving the base prime `Q` to `τ • Q`.
-* `Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_natural`: enlarging the subgroup
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_smul_mk`: compatibility with the
+  action of $`G`, moving the base prime $`Q` to $`\tau \cdot Q`.
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant_natural`: enlarging the subgroup
   agrees with contracting primes to the smaller invariant ring.
-* `Ideal.ramificationIdx_mul_inertiaDeg_under_eq_relIndex`: the local degree below `Q` is
-  `[D(Q) : H ∩ D(Q)]`, including inseparable residue extensions.
-* `Ideal.ramificationIdx_under_eq_one_of_stabilizer_le` and
-  `Ideal.inertiaDeg_under_eq_one_of_stabilizer_le`: if `D(Q) ≤ H`, then `Q ∩ C` has
-  `e = f = 1` over `A`.
-* `Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsInvariant_eq_index`: the local
-  degrees indexed by double cosets sum to `[G : H]`.
-* `Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsInvariant_eq_finrank`: the same
+* {forward}`Ideal.ramificationIdx_mul_inertiaDeg_under_eq_relIndex`: the local degree below $`Q` is
+  $`[D(Q) : H \cap D(Q)]`, including inseparable residue extensions.
+* {forward}`Ideal.ramificationIdx_under_eq_one_of_stabilizer_le` and
+  {forward}`Ideal.inertiaDeg_under_eq_one_of_stabilizer_le`: if $`D(Q) \le H`, then $`Q \cap C` has
+  $`e = f = 1` over $`A`.
+* {forward}`Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsInvariant_eq_index`: the local
+  degrees indexed by double cosets sum to $`[G : H]`.
+* {forward}`Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsInvariant_eq_finrank`: the same
   sum is the rank of the intermediate invariant ring over the base.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, page 55.
-* G. J. Janusz, *Algebraic Number Fields*, Chapter I.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, page 55.
+* G. J. Janusz, _Algebraic Number Fields_, Chapter I.
 
-The construction uses Mathlib's
-`Algebra.IsInvariant.exists_smul_of_under_eq` and `Algebra.IsInvariant.orbit_eq_primesOver`,
-and the rank identity is reindexed from Mathlib's
-`Ideal.sum_ramification_inertia_eq_finrank`.
+The construction uses Mathlib's {name}`Algebra.IsInvariant.exists_smul_of_under_eq` and
+{name}`Algebra.IsInvariant.orbit_eq_primesOver`, and the rank identity is reindexed from Mathlib's
+{name}`Ideal.sum_ramification_inertia_eq_finrank`.
 -/
 
 public section
@@ -84,8 +88,8 @@ section Fibres
 variable (Q : Ideal B) [Q.IsPrime] (H : Subgroup G) (C : Type*) [CommRing C] [Algebra C B]
   [Finite H] [Algebra.IsInvariant C B H] [SMulCommClass H C B]
 
-/-- Two translates of a prime contract to the same prime of the `H`-invariant ring exactly
-when their translating elements belong to the same `H`-decomposition double coset. -/
+/-- Two translates of a prime contract to the same prime of the {lean}`H`-invariant ring exactly
+when their translating elements belong to the same {lean}`H`-decomposition double coset. -/
 theorem under_smul_eq_iff_doubleCosetMk_eq (σ τ : G) :
     (σ • Q).under C = (τ • Q).under C ↔
       DoubleCoset.mk H (stabilizer G Q) σ = DoubleCoset.mk H (stabilizer G Q) τ := by
@@ -103,14 +107,15 @@ variable [Finite G] [hAB : Algebra.IsInvariant A B G] [SMulCommClass G A B]
   [IsScalarTower A C B] [hCB : FaithfulSMul C B]
   [Algebra.IsInvariant C B H] [SMulCommClass H C B]
 
-/-- The prime above `p` obtained by contracting a translate of `Q` to `C`. -/
+/-- The prime above {lean}`p` obtained by contracting a translate of {lean}`Q` to {lean}`C`. -/
 private def translatedPrime (σ : G) : p.primesOver C :=
   ⟨(σ • Q).under C, inferInstance,
     ⟨by rw [under_under]; exact (inferInstance : (σ • Q).LiesOver p).over⟩⟩
 
-/-- **The double-coset splitting law over invariant rings.** The primes of the intermediate
-`H`-invariant ring `C` above `p` are indexed by `H \ G / stabilizer G Q`. The class of `σ`
-is sent to the contraction of `σ • Q`, without any residue-field hypothesis. -/
+/-- *The double-coset splitting law over invariant rings.* The primes of the intermediate
+{lean}`H`-invariant ring {lean}`C` above {lean}`p` are indexed by
+$`H \backslash G / \operatorname{stabilizer}(G, Q)`. The class of $`\sigma` is sent to the
+contraction of $`\sigma \cdot Q`, without any residue-field hypothesis. -/
 noncomputable def doubleCosetQuotientEquivPrimesOverOfIsInvariant :
     DoubleCoset.Quotient (H : Set G) (stabilizer G Q : Set G) ≃ p.primesOver C :=
   Equiv.ofBijective
@@ -129,15 +134,16 @@ noncomputable def doubleCosetQuotientEquivPrimesOverOfIsInvariant :
       exact hσ⟩
 
 include hAB hCB in
-/-- The class of `σ` is sent to the contraction of `σ • Q`. -/
+/-- The class of {lean}`σ` is sent to the contraction of $`\sigma \cdot Q`. -/
 @[simp]
 theorem doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk (σ : G) :
     (Q.doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C
       (DoubleCoset.mk H _ σ) : Ideal C) = (σ • Q).under C :=
   (rfl)
 
-/-- The inverse sends a prime `q` to the class of `σ` exactly when `q` is the contraction of
-`σ • Q`. This characterizes the inverse without exposing the choice of a prime above `q`. -/
+/-- The inverse sends a prime {lean}`q` to the class of {lean}`σ` exactly when {lean}`q` is the
+contraction of $`\sigma \cdot Q`. This characterizes the inverse without exposing the choice of a
+prime above {lean}`q`. -/
 @[simp]
 theorem doubleCosetQuotientEquivPrimesOverOfIsInvariant_symm_apply_eq_mk_iff
     (q : p.primesOver C) (σ : G) :
@@ -145,17 +151,18 @@ theorem doubleCosetQuotientEquivPrimesOverOfIsInvariant_symm_apply_eq_mk_iff
       q.val = (σ • Q).under C := by
   rw [Equiv.symm_apply_eq, Subtype.ext_iff, doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk]
 
-/-- **The double-coset law is compatible with the action of `G`.** Indexing the primes of `C`
-above `p` through the translate `τ • Q` instead of `Q` sends the class of `σ` to the prime that
-the indexing through `Q` attaches to the class of `σ * τ`. -/
+/-- *The double-coset law is compatible with the action of {lean}`G`.* Indexing the primes of
+{lean}`C` above {lean}`p` through the translate $`\tau \cdot Q` instead of {lean}`Q` sends the class
+of {lean}`σ` to the prime that the indexing through {lean}`Q` attaches to the class of
+$`\sigma \cdot \tau`. -/
 theorem doubleCosetQuotientEquivPrimesOverOfIsInvariant_smul_mk (τ σ : G) :
     (τ • Q).doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C (DoubleCoset.mk H _ σ) =
       Q.doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C (DoubleCoset.mk H _ (σ * τ)) :=
   Subtype.ext <| by simp only [doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk, mul_smul]
 
 /-- Enlarging the subgroup and contracting to its invariant ring give the same prime under
-the double-coset splitting bijection. The scalar towers express the two inclusions of `C'`
-into `B` through `A` and `C`. -/
+the double-coset splitting bijection. The scalar towers express the two inclusions of {lean}`C'`
+into {lean}`B` through {lean}`A` and {lean}`C`. -/
 theorem doubleCosetQuotientEquivPrimesOverOfIsInvariant_natural {H' : Subgroup G} (h : H ≤ H')
     (C' : Type*) [CommRing C'] [Algebra A C'] [Algebra C' C] [Algebra C' B]
     [IsScalarTower A C' B] [IsScalarTower C' C B]
@@ -180,9 +187,9 @@ variable (Q : Ideal B) [Q.IsPrime] (H : Subgroup G) (C : Type*) [CommRing C]
   [Module.Finite A B] [Module.Flat A B] [Module.Flat C B]
   [IsGaloisGroup G A B] [IsGaloisGroup H C B]
 
-/-- **The local-degree index formula over invariant rings.** The ramification index times
-residue degree of the contraction to an intermediate `H`-invariant ring is the index of
-`H ∩ D(Q)` in `D(Q)`. No separability hypothesis on the residue extension is needed. -/
+/-- *The local-degree index formula over invariant rings.* The ramification index times
+residue degree of the contraction to an intermediate {lean}`H`-invariant ring is the index of
+$`H \cap D(Q)` in $`D(Q)`. No separability hypothesis on the residue extension is needed. -/
 theorem ramificationIdx_mul_inertiaDeg_under_eq_relIndex :
     (Q.under C).ramificationIdx A * (Q.under C).inertiaDeg A =
       H.relIndex (stabilizer G Q) := by
@@ -205,7 +212,7 @@ theorem ramificationIdx_mul_inertiaDeg_under_eq_relIndex :
   exact mul_right_cancel₀ (mul_ne_zero (ramificationIdx_pos C Q).ne'
     (inertiaDeg_pos Q C).ne') (htower.trans hidx.symm)
 
-/-- The local degree below a translate of `Q` is the relative index of the conjugate
+/-- The local degree below a translate of {lean}`Q` is the relative index of the conjugate
 decomposition group. -/
 theorem ramificationIdx_mul_inertiaDeg_under_smul_eq_relIndex (sigma : G) :
     ((sigma • Q).under C).ramificationIdx A * ((sigma • Q).under C).inertiaDeg A =
@@ -216,17 +223,17 @@ theorem ramificationIdx_mul_inertiaDeg_under_smul_eq_relIndex (sigma : G) :
 
 variable {H}
 
-/-- **Above the decomposition group the ramification index is one.** If `H` contains the
-decomposition group `D(Q)`, then the prime `Q ∩ C` of the `H`-invariant ring `C` has
-ramification index one over `A`. No hypothesis on the residue extension is needed. -/
+/-- *Above the decomposition group the ramification index is one.* If {lean}`H` contains the
+decomposition group $`D(Q)`, then the prime $`Q \cap C` of the {lean}`H`-invariant ring {lean}`C`
+has ramification index one over {lean}`A`. No hypothesis on the residue extension is needed. -/
 theorem ramificationIdx_under_eq_one_of_stabilizer_le (hH : stabilizer G Q ≤ H) :
     (Q.under C).ramificationIdx A = 1 :=
   (mul_eq_one.1 <| (Q.ramificationIdx_mul_inertiaDeg_under_eq_relIndex H C).trans
     (Subgroup.relIndex_eq_one.2 hH)).1
 
-/-- **Above the decomposition group the residue degree is one.** If `H` contains the
-decomposition group `D(Q)`, then the prime `Q ∩ C` of the `H`-invariant ring `C` has residue
-degree one over `A`. No hypothesis on the residue extension is needed. -/
+/-- *Above the decomposition group the residue degree is one.* If {lean}`H` contains the
+decomposition group $`D(Q)`, then the prime $`Q \cap C` of the {lean}`H`-invariant ring {lean}`C`
+has residue degree one over {lean}`A`. No hypothesis on the residue extension is needed. -/
 theorem inertiaDeg_under_eq_one_of_stabilizer_le (hH : stabilizer G Q ≤ H) :
     (Q.under C).inertiaDeg A = 1 :=
   (mul_eq_one.1 <| (Q.ramificationIdx_mul_inertiaDeg_under_eq_relIndex H C).trans
@@ -244,7 +251,7 @@ variable [Finite G] [IsDomain A] [IsDomain B]
   [IsGaloisGroup G A B] [IsGaloisGroup H C B]
 
 omit [Finite G] in
-/-- The local degree below a translate, multiplied by `|H|`, is the cardinality of its
+/-- The local degree below a translate, multiplied by $`|H|`, is the cardinality of its
 double coset. -/
 theorem ramificationIdx_mul_inertiaDeg_under_smul_mul_card (sigma : G) :
     ((sigma • Q).under C).ramificationIdx A * ((sigma • Q).under C).inertiaDeg A * Nat.card H =
@@ -255,7 +262,7 @@ theorem ramificationIdx_mul_inertiaDeg_under_smul_mul_card (sigma : G) :
 variable [FaithfulSMul C B]
 
 omit [IsDomain C] in
-/-- The local degree of the prime attached to a double coset, multiplied by `|H|`, is the
+/-- The local degree of the prime attached to a double coset, multiplied by $`|H|`, is the
 cardinality of that double coset. -/
 theorem ramificationIdx_mul_inertiaDeg_doubleCosetQuotientEquivPrimesOverOfIsInvariant_mul_card
     (q : DoubleCoset.Quotient (H : Set G) (stabilizer G Q : Set G)) :
@@ -270,7 +277,7 @@ theorem ramificationIdx_mul_inertiaDeg_doubleCosetQuotientEquivPrimesOverOfIsInv
 
 omit [IsDomain C] in
 /-- The local degree of the prime attached to a double coset is its cardinality divided by
-the order of `H`. -/
+the order of {lean}`H`. -/
 theorem ramificationIdx_mul_inertiaDeg_doubleCosetQuotientEquivPrimesOverOfIsInvariant_eq_card_div
     (q : DoubleCoset.Quotient (H : Set G) (stabilizer G Q : Set G)) :
     (Q.doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C q : Ideal C).ramificationIdx A *
@@ -282,7 +289,7 @@ theorem ramificationIdx_mul_inertiaDeg_doubleCosetQuotientEquivPrimesOverOfIsInv
 
 omit [IsDomain C] in
 /-- The local degrees indexed by the invariant-ring double-coset law sum to the index of
-`H` in `G`. -/
+{lean}`H` in {lean}`G`. -/
 theorem sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsInvariant_eq_index :
     (∑ᶠ q : DoubleCoset.Quotient (H : Set G) (stabilizer G Q : Set G),
       (Q.doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C q : Ideal C).ramificationIdx A *
@@ -311,8 +318,8 @@ variable [Finite G] [Algebra.IsInvariant A B G] [SMulCommClass G A B]
   [Algebra.IsInvariant C B H] [SMulCommClass H C B]
   [IsDomain A] [Module.Finite A C] [Module.Flat A C]
 
-/-- **The fundamental identity in invariant-ring double-coset coordinates.** The local degrees
-of the primes of `C` above `p` sum to the rank of `C` over `A`. -/
+/-- *The fundamental identity in invariant-ring double-coset coordinates.* The local degrees
+of the primes of {lean}`C` above {lean}`p` sum to the rank of {lean}`C` over {lean}`A`. -/
 theorem sum_ramificationIdx_mul_inertiaDeg_doubleCosetOfIsInvariant_eq_finrank :
     (∑ᶠ q : DoubleCoset.Quotient (H : Set G) (stabilizer G Q : Set G),
       (Q.doubleCosetQuotientEquivPrimesOverOfIsInvariant p H C q : Ideal C).ramificationIdx A *

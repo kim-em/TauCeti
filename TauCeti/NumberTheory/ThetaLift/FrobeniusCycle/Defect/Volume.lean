@@ -8,15 +8,18 @@ module
 public import TauCeti.MeasureTheory.Measure.Lebesgue.DegreeSlab
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms
 
+set_option doc.verso true
+
 /-!
 # The volume budget for bounded-defect forms
 
-The Pieri share formula and the volume of a unit-width degree slab give a bound in
-terms of the actual cardinality of the cycle's exponent type. When `q = P ^ N` is a prime
-power, the product of geometric sums on the volume side counts complete flags in
-dimension `k + 1` over the field with `q` elements. This supplies the analytic comparison in
-`New.FrobeniusCycle.index_mul_finrank_defectConditions_le` in
-`grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean` of lsernau/grh-lean at `72fead1`.
+The Pieri share formula and the volume of a unit-width degree slab give a bound in terms of the
+actual cardinality of the cycle's exponent type. When $`q = P^N` is a prime power, the product of
+geometric sums on the volume side counts complete flags in dimension $`k + 1` over the field with
+$`q` elements. This supplies the analytic comparison in the source's lemma bounding the index times
+the rank of the defect conditions in
+[grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -25,10 +28,11 @@ open MeasureTheory Set
 
 namespace TauCeti.FrobeniusCycle
 
-/-- The Pieri region in a degree slab, multiplied by the product of geometric sums, has volume
-at most `1 + θ` times the number of monomials of degree `n` in each letter. The bound allows each
-upper degree to exceed `n` by at most `A`, with a budget proportional to `n` and inversely
-proportional to the number of letters and `k` (one less than the block rank). -/
+/-- The Pieri region in a degree slab, multiplied by the product of geometric sums, has volume at
+most $`1 + \theta` times the number of monomials of degree {lean}`n` in each letter. The bound
+allows each upper degree to exceed {lean}`n` by at most {lean}`A`, with a budget proportional to
+{lean}`n` and inversely proportional to the number of letters and {lean}`k` (one less than the block
+rank). -/
 theorem prod_mul_volume_real_inter_degreeSlab_le_card_exponent {N : ℕ} [NeZero N]
     {k n : ℕ} {v : ZMod N → Bool} {P A θ : ℝ} {D : ZMod N → ℝ}
     {Ω : Set (Fin (k + 1) × ZMod N → ℝ)} (hP : 1 < P)

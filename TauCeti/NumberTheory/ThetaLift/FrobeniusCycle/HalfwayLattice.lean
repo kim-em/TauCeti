@@ -8,19 +8,26 @@ module
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Halfway lattices of a Frobenius cycle
 
-Scale each coefficient of a form by `w` to the depth of its exponent. A form belongs to all
+Scale each coefficient of a form by $`w` to the depth of its exponent. A form belongs to all
 halfway lattices if undoing this scaling and then applying any twisted translate and rescaling
 still gives integral coefficients. The root lemma forces extra divisibility at coefficients
 of large defect across the two blocks, even after translating by the Levi subgroup.
 
-The scaling, lattice and estimate follow `New.FrobeniusCycle.depthScaling`, `allEdgesForms`
-and `pow_dvd_letterRep_mulVec_of_mem_allEdgesForms` in
-`grh/src/New/UpperBound/ElementaryDivisors/Edges.lean` of
+The scaling, lattice and estimate follow {forward}`TauCeti.FrobeniusCycle.depthScaling` (the
+source's New.FrobeniusCycle.depthScaling),
+{forward (full := TauCeti.FrobeniusCycle.allEdgesForms)}`allEdgesForms` and
+{forward (full := TauCeti.FrobeniusCycle.pow_dvd_letterRep_mulVec_of_mem_allEdgesForms)}`pow_dvd_letterRep_mulVec_of_mem_allEdgesForms`
+in [grh/src/New/UpperBound/ElementaryDivisors/Edges.lean][Edges] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[Edges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
 -/
 
 public section
@@ -32,18 +39,20 @@ namespace TauCeti.FrobeniusCycle
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N k n : ℕ}
   (T : FrobeniusCycle W R N)
 
-/-- The diagonal matrix that scales the coefficient at `β` by `w ^ depth r β`. -/
+/-- The diagonal matrix that scales the coefficient at $`\beta` by
+$`w^{\operatorname{depth}(r, \beta)}`. -/
 noncomputable def depthScaling (k n r : ℕ) : Matrix (Exponent N k n) (Exponent N k n) R := by
   classical
   exact diagonal fun β ↦ T.w ^ T.depth r β.val
 
-/-- The depth scaling matrix has diagonal entries `w ^ depth r β` and zero off the diagonal. -/
+/-- The depth scaling matrix has diagonal entries $`w^{\operatorname{depth}(r, \beta)}` and zero off
+the diagonal. -/
 theorem depthScaling_eq_diagonal (r : ℕ) [DecidableEq (Exponent N k n)] :
     T.depthScaling k n r = diagonal (fun β ↦ T.w ^ T.depth r β.val) := by
   ext α β
   by_cases h : α = β <;> simp [depthScaling, h]
 
-/-- The depth scaling multiplies each coefficient by the corresponding power of `w`. -/
+/-- The depth scaling multiplies each coefficient by the corresponding power of {name}`w`. -/
 @[simp] theorem depthScaling_mulVec (r : ℕ) (F : Exponent N k n → R) (β : Exponent N k n) :
     (T.depthScaling k n r *ᵥ F) β = T.w ^ T.depth r β.val * F β := by
   classical
@@ -66,8 +75,8 @@ theorem commute_depthScaling_letterRep {r : ℕ} {g : GL (Fin k) W}
   exact (T.isWeightedHomogeneous_twistedAction_of_mem_leviSubgroup hg hmono).coeff_eq_zero
     α.val (fun he ↦ h (congrArg (T.w ^ ·) ((T.weight_eq_depth r α.val).symm.trans he)))
 
-/-- The submodule of forms in every halfway lattice. The witness `H` is the form before depth
-scaling, multiplied by a common power of `w` to clear denominators. -/
+/-- The submodule of forms in every halfway lattice. The witness $`H` is the form before depth
+scaling, multiplied by a common power of {name}`w` to clear denominators. -/
 noncomputable def allEdgesForms (k n r : ℕ) : Submodule R (Exponent N k n → R) where
   carrier := {F | ∃ m : ℕ, ∃ H : Exponent N k n → R,
     T.w ^ m • F = T.depthScaling k n r *ᵥ H ∧
@@ -135,8 +144,8 @@ private theorem mem_gaussFiltration_of_depthScaling_dvd {r m : ℕ} {H : Exponen
   · rw [Nat.ceil_eq_zero.mpr (sub_nonpos.mpr (by exact_mod_cast (le_of_not_ge hdepth))), pow_zero]
     exact one_dvd _
 
-/-- If `w` is regular, defect at least `3j` across the two blocks forces divisibility by
-`w ^ j` for forms in all halfway lattices, even after translation by the two-block Levi. -/
+/-- If {name}`w` is regular, defect at least $`3j` across the two blocks forces divisibility by
+$`w^j` for forms in all halfway lattices, even after translation by the two-block Levi. -/
 theorem pow_dvd_letterRep_mulVec_of_mem_allEdgesForms (hw : IsLeftRegular T.w)
     {r j : ℕ} {a a' : Fin k} (ha : (a : ℕ) < r) (ha' : r ≤ a')
     {F : Exponent N k n → R} (hF : F ∈ T.allEdgesForms k n r) {g : GL (Fin k) W}
@@ -162,7 +171,7 @@ theorem pow_dvd_letterRep_mulVec_of_mem_allEdgesForms (hw : IsLeftRegular T.w)
   exact (pow_dvd_pow _ hle).trans (by rw [pow_add]; exact mul_dvd_mul_left _ hh)
 
 /-- Forms in all halfway lattices satisfy the defect conditions at the boundary between the
-blocks: at each Levi translate, terms of defect greater than `3j` lie in `(w ^ j)`. -/
+blocks: at each Levi translate, terms of defect greater than $`3j` lie in $`(w^j)`. -/
 theorem allEdgesForms_le_defectConditions (hw : IsLeftRegular T.w)
     {a a' : Fin k} (ha : a < a') (j : ℕ) :
     T.allEdgesForms k n a' ≤ T.defectConditions k n a a' (Ideal.span {T.w ^ j}) (3 * j) := by

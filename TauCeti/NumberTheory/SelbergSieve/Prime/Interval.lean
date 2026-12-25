@@ -13,18 +13,19 @@ import TauCeti.Data.Nat.Interval
 import TauCeti.NumberTheory.PrimeCounting
 import TauCeti.NumberTheory.SelbergSieve.UnitWeight
 
+set_option doc.verso true
+
 /-!
 # The prime-interval sieve and its remainder
 
-Sift the positive integers in the half-open interval `(x, x + y]` by primes at most `z`.
-Their local density is `1 / d`: this is the unit-weight sieve `BoundingSieve.unitWeight` of the
-interval. For `0 ≤ x` and `0 ≤ y`, the multiple count is a difference of floors and the remainder
-has absolute value less than one, uniformly in the interval's position and in every natural
-index. Primes lost by sifting are counted by `π(⌊z⌋₊)`.
+Sift the positive integers in the half-open interval $`(x, x + y]` by primes at most $`z`. Their
+local density is $`1 / d`: this is the unit-weight sieve {name}`BoundingSieve.unitWeight` of the
+interval. For $`0 \le x` and $`0 \le y`, the multiple count is a difference of floors and the
+remainder has absolute value less than one, uniformly in the interval's position and in every
+natural index. Primes lost by sifting are counted by $`\pi(\lfloor z\rfloor_+)`.
 
-These are the interval-counting inputs to the classical Selberg prime-interval upper bound.
-The construction and prime comparison are adapted from
-[Arend Mellendijk, PNT+, BrunTitchmarsh.lean]
+These are the interval-counting inputs to the classical Selberg prime-interval upper bound. The
+construction and prime comparison are adapted from \[Arend Mellendijk, PNT+, BrunTitchmarsh.lean\]
 (https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/7c7892801a0937aa6925e531a5e2c105bd20690b/PrimeNumberTheoremAnd/BrunTitchmarsh.lean).
 -/
 
@@ -35,8 +36,8 @@ open scoped ArithmeticFunction.zeta
 
 namespace BoundingSieve
 
-/-- Sift the positive integers in `(x, x + y]` by primes at most `z`, with unit weights and local
-density `1 / d` at the index `d`: the unit-weight sieve of the interval. -/
+/-- Sift the positive integers in $`(x, x + y]` by primes at most {lean}`z`, with unit weights and
+local density $`1 / d` at the index $`d`: the unit-weight sieve of the interval. -/
 def primeInterval (x y z : ℝ) : BoundingSieve :=
   unitWeight (Ioc ⌊x⌋₊ ⌊x + y⌋₊) (primorial ⌊z⌋₊) (squarefree_primorial _) y
 
@@ -110,7 +111,7 @@ theorem filter_prime_subset_primeInterval_union (x y z : ℝ) :
         Nat.primesLE ⌊z⌋₊ :=
   filter_prime_subset_filter_coprime_union _ fun _ hp h ↦ hp.dvd_primorial_iff.1 h
 
-/-- Every prime in `(x, x + y]` survives the sieve except for primes at most `z`. -/
+/-- Every prime in $`(x, x + y]` survives the sieve except for primes at most {lean}`z`. -/
 theorem card_primes_primeInterval_le (x y z : ℝ) :
     (((Ioc ⌊x⌋₊ ⌊x + y⌋₊).filter Nat.Prime).card : ℝ) ≤
       (primeInterval x y z).siftedSum + Nat.primeCounting ⌊z⌋₊ :=

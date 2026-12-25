@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.RamificationInertia.SeparableDegree
 public import TauCeti.RingTheory.RamificationInertia.Unramified
 
+set_option doc.verso true
+
 /-!
 # Unramified primes in finite invariant extensions
 
 In a finite flat invariant extension of domains, a maximal prime is unramified exactly when
 its inertia group has order one. This includes imperfect residue fields: the inertia group has
-order `e * fᵢ`, so its triviality forces both ramification index one and residue separability.
+order $`e \cdot f_i`, so its triviality forces both ramification index one and residue separability.
 
 For the integral closure of a Dedekind domain in a finite Galois extension of its fraction
-field, the compatible Galois action gives `IsGaloisGroup` by
-`IsGaloisGroup.of_isFractionRing`. Assuming this integral closure is finite over the base,
+field, the compatible Galois action gives {name}`IsGaloisGroup` by
+{name}`IsGaloisGroup.of_isFractionRing`. Assuming this integral closure is finite over the base,
 flatness follows from torsion-freeness; no residue-field hypothesis is needed.
 
 The criterion for a prime of the base quantifies over all primes above it. It translates
@@ -28,7 +30,7 @@ subgroups, relating the arithmetic of composita to intersections of subgroups.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9.
 -/
 
 public section

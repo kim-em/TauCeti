@@ -12,17 +12,23 @@ import TauCeti.Algebra.Ring.Frobenius.Lift
 import TauCeti.Data.ZMod.Two
 import TauCeti.Dynamics.PeriodicPts.Chain
 
+set_option doc.verso true
+
 /-!
 # Frobenius cycles from a lift over a local ring
 
-Over a local ring with residue field of size `(p ^ e) ^ N`, a lift of the `p ^ e`-power map
+Over a local ring with residue field of size $`(p^e)^N`, a lift of the $`p^e`-power map
 provides the letter maps by iteration, followed by the initial map into the coefficient ring,
-which sends the maximal ideal into `(p)`. For even length `N` and either
+which sends the maximal ideal into $`(p)`. For even length $`N` and either
 initial parity, the congruence from the last letter back to the first follows
 from the cardinality of the residue field. No period of the lift itself is needed.
 
-The arithmetic motivation is the corrected-letter cycle of `New.Data.IsMarked.exists_frobeniusCycle`
-in lsernau/grh-lean (`New/UpperBound/Divisibility/MarkOperator.lean`, commit `72fead1`).
+The arithmetic motivation is the corrected-letter cycle of the source's existence lemma for
+Frobenius cycles in lsernau/grh-lean ([New/UpperBound/Divisibility/MarkOperator.lean][MarkOperator],
+commit [72fead1][grh-commit]).
+
+[MarkOperator]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkOperator.lean
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,12 +39,12 @@ open IsLocalRing
 
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N p e : ℕ}
 
-/-- A lift `τ` of the `p ^ e`-power map on the residue field gives a Frobenius cycle of even
-length `N` with letter `i` given by `ι₀.comp (τ ^ i.val)`. If `i.val + 1 < N`, passing to the
-next letter precomposes with `τ`. The residue-field size `(p ^ e) ^ N` gives the Frobenius
-congruence modulo `p` from the last letter back to `ι₀`, without requiring `τ ^ N = 1`.
-The initial map `ι₀` sends the maximal ideal into `(p)` in the target ring, and the initial
-parity is `evenAtZero`. -/
+/-- A lift {lean}`τ` of the $`p^e`-power map on the residue field gives a Frobenius cycle of even
+length {lean}`N` with letter $`i` given by {lean}`fun i : Fin N => ι₀.comp (τ ^ i.val)`. If
+{lean}`fun i : Fin N => i.val + 1 < N`, passing to the next letter precomposes with {lean}`τ`. The
+residue-field size $`(p^e)^N` gives the Frobenius congruence modulo {name}`p` from the last letter
+back to {lean}`ι₀`, without requiring $`\tau^N = 1`. The initial map {lean}`ι₀` sends the maximal
+ideal into $`(p)` in the target ring, and the initial parity is {lean}`evenAtZero`. -/
 def ofFrobeniusLift (τ : W →+* W) (ι₀ : W →+* R) (w : R)
     (evenAtZero : Bool) (hp : p.Prime) (hpow : 5 ≤ p ^ e)
     (hN : Even N) (hw : w ^ 2 = p) (hcard : Nat.card (ResidueField W) = (p ^ e) ^ N)
@@ -87,7 +93,7 @@ variable (τ : W →+* W) (ι₀ : W →+* R) (w : R) (evenAtZero : Bool)
 @[simp] theorem ofFrobeniusLift_p :
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).p = p := (rfl)
 
-/-- The cycle uses the exponent `e` in the residue power `p ^ e`. -/
+/-- The cycle uses the exponent {name}`e` in the residue power $`p^e`. -/
 @[simp] theorem ofFrobeniusLift_e :
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).e = e := (rfl)
 
@@ -95,7 +101,7 @@ variable (τ : W →+* W) (ι₀ : W →+* R) (w : R) (evenAtZero : Bool)
 @[simp] theorem ofFrobeniusLift_w :
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).w = w := (rfl)
 
-/-- The map at index `i` is obtained by applying the Frobenius lift `i.val` times
+/-- The map at index {lean}`i` is obtained by applying the Frobenius lift {lean}`i.val` times
 before the initial map. -/
 @[simp] theorem ofFrobeniusLift_ι (i : ZMod N) :
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).ι i =
@@ -106,12 +112,12 @@ before the initial map. -/
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).isEven i =
       (evenAtZero ^^ decide (Odd i.val)) := (rfl)
 
-/-- The power of the constructed cycle is `p ^ e`. -/
+/-- The power of the constructed cycle is $`p^e`. -/
 @[simp] theorem ofFrobeniusLift_P :
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).P = p ^ e := by
   simp only [P_def, ofFrobeniusLift_p, ofFrobeniusLift_e]
 
-/-- The residue-field size of the constructed cycle is `(p ^ e) ^ N`. -/
+/-- The residue-field size of the constructed cycle is $`(p^e)^N`. -/
 @[simp] theorem ofFrobeniusLift_q :
     (ofFrobeniusLift τ ι₀ w evenAtZero hp hpow hN hw hcard hι hτ).q = (p ^ e) ^ N := by
   simp only [q_def, ofFrobeniusLift_P]

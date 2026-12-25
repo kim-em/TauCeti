@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.BlockError
 
+set_option doc.verso true
+
 /-!
 # Second-moment error from a row integral budget
 
@@ -16,8 +18,10 @@ second moment of the errors in the blocks of summed integrals. The estimate need
 of the blocks per row or of the terms within a block. This is the transfer needed when
 replacing Bessel kernels by their cut versions.
 
-The estimate adapts `New.Filling.secondMoment_sub_cut_le`, using a generalization of the
-comparison in `New.Filling.sum_norm_amplitudeSum_sub_cut_le`, both from
+The estimate adapts the source's second-moment cut estimate
+(New.Filling.secondMoment\_sub\_cut\_le), using a generalization of the comparison in the source's
+comparison lemma for the norms of the amplitude sums minus their cut
+(New.Filling.sum\_norm\_amplitudeSum\_sub\_cut\_le), both from
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Size.lean#L125-L214).
 -/
 
@@ -28,10 +32,10 @@ open scoped ENNReal
 
 namespace TauCeti.SecondMoment
 
-/-- If the sum of the integrated pointwise errors over each row `(c, s)` is at most
-`|ν| / (2 b^n)`, the sum of the squared distances between the block integrals, normalized
-by dividing each distance by `ν` before squaring, is at most `H / b^40`. Here `n ≥ 40`,
-`C` has at most `H` elements, and `S` has at most `b^n` elements. -/
+/-- If the sum of the integrated pointwise errors over each row $`(c, s)` is at most
+$`|\nu| / (2 b^n)`, the sum of the squared distances between the block integrals, normalized
+by dividing each distance by {lean}`ν` before squaring, is at most $`H / b^{40}`. Here $`n \ge 40`,
+{lean}`C` has at most {lean}`H` elements, and {lean}`S` has at most $`b^n` elements. -/
 theorem sum_sq_dist_tsum_integral_div_le {X A B J V : Type*} [MeasurableSpace X]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     {μ : Measure X} {C : Finset A} {S : Finset B} {D : Finset J}

@@ -11,29 +11,35 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Se
 public import TauCeti.LinearAlgebra.Matrix.MatchedFunctions.Basic
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Standard row and column data
 
-For an integral matrix `s` with `b` rows and `b + a` columns, the standard row datum
-at `x` is the inverse determinant character of the square matrix with rows `s, x`.
-The standard column datum at `y` is the inverse determinant character of `s * y`.
+For an integral matrix $`s` with $`b` rows and $`b + a` columns, the standard row datum
+at $`x` is the inverse determinant character of the square matrix with rows $`s, x`.
+The standard column datum at $`y` is the inverse determinant character of $`s \cdot y`.
 Both are extended by zero from integral matrices to matrices over the ambient ring.
 A multiplicative character of the integral subring already vanishes on nonunits.
 
-These functions are partners: their values on the last rows of `k⁻¹` and the first
-columns of `k` differ by the determinant character of `k`. Over a semilocal integral
+These functions are partners: their values on the last rows of $`k^{-1}` and the first
+columns of $`k` differ by the determinant character of $`k`. Over a semilocal integral
 subring, they are supported on blocks of invertible integral matrices. These
 algebraic facts allow row data to be exchanged with column data in local theta integrals.
 
 ## References
 
-The standard data and partner assertion follow [ShortProof], `lsernau/grh-lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`,
+The standard data and partner assertion follow \[ShortProof\],
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
 [grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean)
-(`New.stdRowDatum`, `New.stdColDatum`, `New.areMatched_stdRowDatum_stdColDatum`).
-Its column-support input is `New.IsValuationPair.exists_firstCols_iff` in
+(the source's standard row datum, the source's standard column datum, the source's lemma that the
+standard row and column data are matched). Its column-support input is the source's first-columns
+criterion for valuation pairs in
 [grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean).
 The proofs here are independent.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,14 +54,14 @@ variable {A C b a : Type*} [CommRing A] [CommGroupWithZero C]
   [Fintype b] [Fintype a] [DecidableEq b] [DecidableEq a]
 
 /-- The standard row datum, extended by zero off integral matrices.
-The first block of rows is `s`; its character is evaluated on the determinant of `s, x`. -/
+The first block of rows is {lean}`s`; its character is evaluated on the determinant of $`s, x`. -/
 def standardRowDatum (O : Subring A) (χ : MulChar O C) (s : Matrix b (b ⊕ a) O) :
     Matrix a (b ⊕ a) A → C :=
   Function.extend (fun M : Matrix a (b ⊕ a) O ↦ M.map Subtype.val)
     (fun x ↦ (χ (fromRows s x).det)⁻¹) 0
 
 /-- The standard column datum, extended by zero off integral matrices.
-The determinant character vanishes unless `s * y` is invertible over `O`. -/
+The determinant character vanishes unless $`s \cdot y` is invertible over {lean}`O`. -/
 def standardColDatum (O : Subring A) (χ : MulChar O C) (s : Matrix b (b ⊕ a) O) :
     Matrix (b ⊕ a) b A → C :=
   Function.extend (fun M : Matrix (b ⊕ a) b O ↦ M.map Subtype.val) (fun y ↦ (χ (s * y).det)⁻¹) 0

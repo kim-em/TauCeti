@@ -10,19 +10,24 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.ThetaLift.UpOperator
 import TauCeti.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # The ultrametric cost of replacing glued theta lifts by direct lifts
 
-On ramified vectors a chain of glued double lifts becomes a chain of direct lifts evaluated
-on a power of `Up`, up to a scalar. After mapping to an ultrametric seminormed ring with
-`‖1‖ = 1`, the counts of primitive residue columns have norm at most one. If the mapped
-commutation factors also lie in the closed unit ball, only the double-lift factors contribute
-to the norm budget.
+On ramified vectors a chain of glued double lifts becomes a chain of direct lifts evaluated on a
+power of $`\operatorname{Up}`, up to a scalar. After mapping to an ultrametric seminormed ring with
+$`\|1\| = 1`, the counts of primitive residue columns have norm at most one. If the mapped
+commutation factors also lie in the closed unit ball, only the double-lift factors contribute to the
+norm budget.
 
-This is the scalar estimate in `New.Data.doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain`
-in `New/UpperBound/Divisibility/ValuationAtLevel.lean` of [lsernau/grh-lean][short-proof].
+This is the scalar estimate in the source's glued double-lift chain identity in
+[New/UpperBound/Divisibility/ValuationAtLevel.lean][ValuationAtLevel] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean
+
+[ValuationAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean
 -/
 
 public section
@@ -31,9 +36,11 @@ open Finset Matrix
 
 namespace TauCeti.ThetaLift
 
-/-- The explicit scalar `c` in `gluedChain_eq_smul_directChain` and `gauge_sum_gluedChain_le`
-satisfies `‖σ c‖ ≤ ∏ i ∈ range p, B i`. Here `B i` bounds the norm of the mapped double-lift
-factor, and the mapped commutation factors at indices `j < 2 * p` must have norm at most one. -/
+/-- The explicit scalar $`c` in {name}`gluedChain_eq_smul_directChain` and
+{name (scope := "TauCeti.NumberTheory.ThetaLift.Glued.Gauge")}`TauCeti.ThetaLift.gauge_sum_gluedChain_le`
+satisfies $`\|\sigma(c)\| \le \prod_{i \in \operatorname{range}(p)} B(i)`. Here $`B(i)` bounds the
+norm of the mapped double-lift factor, and the mapped commutation factors at indices
+$`j < 2 \cdot p` must have norm at most one. -/
 theorem norm_map_gluedChain_scalar_le {k P 𝔽 K : Type*}
     [CommSemiring k] [Zero 𝔽] [Fintype P] [DecidableEq P] [Fintype 𝔽] [DecidableEq 𝔽]
     [SeminormedCommRing K] [NormOneClass K] [IsUltrametricDist K]
@@ -50,12 +57,13 @@ theorem norm_map_gluedChain_scalar_le {k P 𝔽 K : Type*}
     norm_prod_le_one fun j hj ↦ hγ j ((mem_range.mp hj).trans_le (by omega))
   exact (norm_mul_le_of_norm_le_one_right hcomm _).trans (IsUltrametricDist.norm_natCast_le_one K _)
 
-/-- The level-prime power budget for the glued-to-direct identity. If each mapped double-lift
-factor has norm at most `N^(2*f*b)` and the mapped `Up` commutation factors at indices
-`j < 2 * p` have norm at most one, the common scalar `c` satisfies `‖σ c‖ ≤ N^((2*p)*f*b)`.
-It works for every lift family obeying the prefix lift laws and every ramified input.
-In the level-prime application, `f` counts the infinite places of the number field `E`,
-and `b` is the value of the base weight at the `b`-places. -/
+/-- The level-prime power budget for the glued-to-direct identity. If each mapped double-lift factor
+has norm at most $`N^{2\cdot f\cdot b}` and the mapped $`\operatorname{Up}` commutation factors at
+indices $`j < 2 \cdot p` have norm at most one, the common scalar $`c` satisfies
+$`\|\sigma c\| \le N^{(2\cdot p)\cdot f\cdot b}`. It works for every lift family obeying the prefix
+lift laws and every ramified input. In the level-prime application, {lean}`f` counts the infinite
+places of the number field $`E`, and {lean}`b` is the value of the base weight at the
+{lean}`b`-places. -/
 theorem exists_norm_map_le_rpow_and_gluedChain_eq_smul_directChain {k A F P 𝔽 K : Type*}
     [CommRing k] [CommRing A] [CommRing F] [Algebra A F] [Field 𝔽]
     [Fintype P] [DecidableEq P] [Fintype 𝔽] [DecidableEq 𝔽]

@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Data.Nat.Factorization.PowMul
 public import TauCeti.NumberTheory.DiophantineApproximation.Roth.BinaryForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The superelliptic equation `y ^ 3 = 2 x (x - 3)` via Thue equations
+# The superelliptic equation $`y^3 = 2 x (x - 3)` via Thue equations
 
-A superelliptic equation `y ^ n = (p x + q) (r x + s)` with `n ≥ 3`, integers `p, r ≠ 0` and
-`p s - q r ≠ 0` (two nonproportional linear factors) reduces to finitely many Thue equations: a
-prime dividing both factors divides `r (p x + q) - p (r x + s) = q r - p s`, so each factor is an
-`n`-th power up to one of finitely many coefficients, and eliminating `x` between
-`p x + q = a u ^ n` and `r x + s = b v ^ n` gives the Thue equation
-`r a U ^ n - p b V ^ n = q r - p s` of degree `n`.
+A superelliptic equation $`y^n = (p x + q) (r x + s)` with $`n \ge 3`, integers $`p, r \ne 0` and
+$`p s - q r \ne 0` (two nonproportional linear factors) reduces to finitely many Thue equations: a
+prime dividing both factors divides $`r (p x + q) - p (r x + s) = q r - p s`, so each factor is an
+$`n`-th power up to one of finitely many coefficients, and eliminating $`x` between
+$`p x + q = a u^n` and $`r x + s = b v^n` gives the Thue equation
+$`r a U^n - p b V^n = q r - p s` of degree $`n`.
 
-This file carries out the reduction for `y ^ 3 = 2 x (x - 3)`. A prime dividing both `2 x` and
-`x - 3` divides `2 x - 2 (x - 3) = 6`, so by
-`Int.exists_dvd_and_eq_mul_pow_of_mul_eq_pow` there are divisors `a` and `b` of
-`36 = (2 · 3) ^ 2` and integers `u` and `v` with `2 x = a u ^ 3` and `x - 3 = b v ^ 3`. Then
-`(u, v)` solves the Thue equation `a U ^ 3 - 2 b V ^ 3 = 6`, and `x = b v ^ 3 + 3`. The divisors
-of `36` are the eighteen integers `± 2 ^ k 3 ^ l` with `k, l ≤ 2`, so the solutions of
-`y ^ 3 = 2 x (x - 3)` are recovered from those of `18 ^ 2 = 324` Thue equations. Each of these
-has finitely many solutions (`TauCeti.finite_setOf_mul_pow_add_mul_pow_eq`), and `x` determines
-`y`, so the superelliptic equation has finitely many integer solutions. Thue's theorem is
-proved here through Roth's theorem, so this finiteness is ineffective; the reduction itself is
-explicit.
+This file carries out the reduction for $`y^3 = 2 x (x - 3)`. A prime dividing both $`2 x` and
+$`x - 3` divides $`2 x - 2 (x - 3) = 6`, so by {name}`Int.exists_dvd_and_eq_mul_pow_of_mul_eq_pow`
+there are divisors $`a` and $`b` of $`36 = (2 \cdot 3)^2` and integers $`u` and $`v` with
+$`2 x = a u^3` and $`x - 3 = b v^3`. Then $`(u, v)` solves the Thue equation $`a U^3 - 2 b V^3 = 6`,
+and $`x = b v^3 + 3`. The divisors of $`36` are the eighteen integers $`\pm 2^k 3^l` with
+$`k, l \le 2`, so the solutions of $`y^3 = 2 x (x - 3)` are recovered from those of $`18^2 = 324`
+Thue equations. Each of these has finitely many solutions
+({name}`TauCeti.finite_setOf_mul_pow_add_mul_pow_eq`), and $`x` determines $`y`, so the
+superelliptic equation has finitely many integer solutions. Thue's theorem is proved here through
+Roth's theorem, so this finiteness is ineffective; the reduction itself is explicit.
 
 ## Main results
 
-* `TauCeti.exists_dvd_and_eq_mul_pow_three_of_pow_three_eq_two_mul_mul_sub_three`: every integer
-  solution of `y ^ 3 = 2 x (x - 3)` has `2 x = a u ^ 3` and `x - 3 = b v ^ 3` with `a, b ∣ 36`.
-* `TauCeti.finite_setOf_pow_three_eq_two_mul_mul_sub_three`: the equation `y ^ 3 = 2 x (x - 3)`
-  has only finitely many integer solutions.
+* {forward}`TauCeti.exists_dvd_and_eq_mul_pow_three_of_pow_three_eq_two_mul_mul_sub_three`: every
+  integer solution of $`y^3 = 2 x (x - 3)` has $`2 x = a u^3` and $`x - 3 = b v^3` with
+  $`a, b \mid 36`.
+* {forward}`TauCeti.finite_setOf_pow_three_eq_two_mul_mul_sub_three`: the equation
+  $`y^3 = 2 x (x - 3)` has only finitely many integer solutions.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, the example following Theorem 5.13, pp. 98–99.
 -/
 
@@ -47,9 +50,9 @@ public section
 
 namespace TauCeti
 
-/-- **Reduction of `y ^ 3 = 2 x (x - 3)` to Thue equations.** Every integer solution has
-`2 x = a u ^ 3` and `x - 3 = b v ^ 3` for some divisors `a` and `b` of `36` and integers `u` and
-`v`. Hence `(u, v)` solves the Thue equation `a U ^ 3 - 2 b V ^ 3 = 6`. -/
+/-- *Reduction of $`y^3 = 2 x (x - 3)` to Thue equations.* Every integer solution has
+$`2 x = a u^3` and $`x - 3 = b v^3` for some divisors $`a` and $`b` of $`36` and integers $`u` and
+$`v`. Hence $`(u, v)` solves the Thue equation $`a U^3 - 2 b V^3 = 6`. -/
 theorem exists_dvd_and_eq_mul_pow_three_of_pow_three_eq_two_mul_mul_sub_three {x y : ℤ}
     (h : y ^ 3 = 2 * x * (x - 3)) :
     ∃ a b u v : ℤ, a ∣ 36 ∧ b ∣ 36 ∧ 2 * x = a * u ^ 3 ∧ x - 3 = b * v ^ 3 := by
@@ -72,7 +75,7 @@ theorem exists_dvd_and_eq_mul_pow_three_of_pow_three_eq_two_mul_mul_sub_three {x
       fun p hp h₁ h₂ ↦ hS p hp h₂ h₁
   exact ⟨a, b, u, v, h36 ▸ ha, h36 ▸ hb, hu, hv⟩
 
-/-- **Finiteness for `y ^ 3 = 2 x (x - 3)`.** The superelliptic equation `y ^ 3 = 2 x (x - 3)`
+/-- *Finiteness for $`y^3 = 2 x (x - 3)`.* The superelliptic equation $`y^3 = 2 x (x - 3)`
 has only finitely many integer solutions. -/
 theorem finite_setOf_pow_three_eq_two_mul_mul_sub_three :
     {p : ℤ × ℤ | p.2 ^ 3 = 2 * p.1 * (p.1 - 3)}.Finite := by

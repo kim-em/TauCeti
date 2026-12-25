@@ -9,40 +9,45 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.RingTheory.Finiteness.Quotient
 import TauCeti.NumberTheory.RamificationInertia.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable and inseparable residue degrees in Hilbert theory
 
-For a prime `P` of a finite Galois extension lying over `p`, the quotient of the decomposition
-group by inertia acts faithfully on the residue field.  The residue extension is normal but need
-not be separable, so the order of this quotient is its separable degree rather than its full
-degree.  Consequently the inertia group has order `e * fᵢ`, where `fᵢ` is the inseparable residue
+For a prime $`P` of a finite Galois extension lying over $`p`, the quotient of the decomposition
+group by inertia acts faithfully on the residue field. The residue extension is normal but need not
+be separable, so the order of this quotient is its separable degree rather than its full degree.
+Consequently the inertia group has order $`e \cdot f_i`, where $`f_i` is the inseparable residue
 degree.
 
 These formulas are the form of the decomposition and inertia cardinalities that remains valid
-over an imperfect residue field.  When the residue extension is separable, `fᵢ = 1` and they
-specialize to the familiar identities `|I| = e` and `|D| = e * f`.
+over an imperfect residue field.  When the residue extension is separable, $`f_i = 1` and they
+specialize to the familiar identities $`|I| = e` and $`|D| = e \cdot f`.
 
 ## Main results
 
-* `Ideal.card_stabilizer_quotient_inertia_eq_finSepDegree`: the decomposition quotient has order
-  equal to the separable residue degree.
-* `Ideal.card_stabilizer_eq_card_inertia_mul_finSepDegree`: the decomposition group has order
-  `|I| * fₛ`.
-* `Ideal.card_inertia_eq_ramificationIdxIn_mul_finInsepDegree`: the inertia group has order
-  `e * fᵢ`.
-* `Ideal.card_inertia_eq_ramificationIdx_mul_finInsepDegree`: the same formula in terms of the
-  ramification index of the upstairs ideal.
-* `Ideal.card_inertia_eq_ramificationIdxIn_of_isSeparable`: for a separable residue extension,
-  the familiar identity `|I| = e` holds without assuming the base residue field is perfect.
-* `Ideal.card_inertia_eq_ramificationIdx_of_isSeparable`: the corresponding upstairs-ideal form.
+* {forward}`Ideal.card_stabilizer_quotient_inertia_eq_finSepDegree`: the decomposition quotient has
+  order equal to the separable residue degree.
+* {forward}`Ideal.card_stabilizer_eq_card_inertia_mul_finSepDegree`: the decomposition group has
+  order $`|I| \cdot f_s`.
+* {forward}`Ideal.card_inertia_eq_ramificationIdxIn_mul_finInsepDegree`: the inertia group has order
+  $`e \cdot f_i`.
+* {forward}`Ideal.card_inertia_eq_ramificationIdx_mul_finInsepDegree`: the same formula in terms of
+  the ramification index of the upstairs ideal.
+* {forward}`Ideal.card_inertia_eq_ramificationIdxIn_of_isSeparable`: for a separable residue
+  extension, the familiar identity $`|I| = e` holds without assuming the base residue field is
+  perfect.
+* {forward}`Ideal.card_inertia_eq_ramificationIdx_of_isSeparable`: the corresponding upstairs-ideal
+  form.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9.
 
 These results are the ideal-theoretic analogues of the function-field place cardinality formulas
-in `TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia`.
+in {module -checked}`TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia`.
 -/
 
 public section
@@ -96,7 +101,7 @@ theorem card_stabilizer_eq_card_inertia_mul_finSepDegree (p : Ideal R) [p.IsMaxi
 variable [IsDomain R] [IsDomain S] [Module.Finite R S] [Module.Flat R S]
 
 omit [Finite G] in
-/-- Over an imperfect residue field, the inertia group has order `e * fᵢ`, where `fᵢ` is the
+/-- Over an imperfect residue field, the inertia group has order $`e \cdot f_i`, where $`f_i` is the
 inseparable residue degree. -/
 theorem card_inertia_eq_ramificationIdxIn_mul_finInsepDegree (p : Ideal R) [p.IsMaximal]
     (P : Ideal S) [P.LiesOver p] [P.IsMaximal] :
@@ -110,7 +115,7 @@ theorem card_inertia_eq_ramificationIdxIn_mul_finInsepDegree (p : Ideal R) [p.Is
   exact (mul_left_cancel₀ (NeZero.ne _) hcard).symm
 
 omit [Finite G] in
-/-- Over an imperfect residue field, the inertia group has order `e * fᵢ`, stated using the
+/-- Over an imperfect residue field, the inertia group has order $`e \cdot f_i`, stated using the
 ramification index of the upstairs ideal. -/
 theorem card_inertia_eq_ramificationIdx_mul_finInsepDegree (P : Ideal S) [P.IsMaximal] :
     Nat.card (P.inertia G) =

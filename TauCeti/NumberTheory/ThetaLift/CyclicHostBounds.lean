@@ -12,6 +12,8 @@ import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.CyclotomicLevel
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 import TauCeti.NumberTheory.ThetaLift.AuxiliaryPrimeWindows
 
+set_option doc.verso true
+
 /-!
 # Uniform conductor and root discriminant bounds for cyclic hosts
 
@@ -20,10 +22,13 @@ of the dyadic layer grows at most polynomially. Together these yield a conductor
 bound for the thin prime-sum cutoff and a root discriminant bound for the theta chain.
 The threshold is uniform in the ambient cyclotomic field, the layer and both primes.
 
-The scales are those of Levent Alpöge's `UpperTheory.Top.GChi` in
-`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean` in the [formal proof][source].
+The scales are those of Levent Alpöge's the source's top-level GChi construction in
+[Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean][Supply] in the [formal
+proof][source].
 
 [source]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+
+[Supply]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean
 -/
 
 public section
@@ -32,10 +37,10 @@ open Filter Real NumberField TauCeti.ClassFieldTheory
 
 namespace TauCeti.FrobeniusRiesz
 
-/-- Fix the base conductor `f`. At large scales `x`, the auxiliary-prime logarithm budget
+/-- Fix the base conductor {lean}`f`. At large scales $`x`, the auxiliary-prime logarithm budget
 and the polynomial layer bound give the logarithmic conductor and root discriminant bounds
 for the actual two-prime dyadic fixed field. The logarithm budget is the upper bound supplied
-by `eventually_auxiliary_prime_window_bounds` at search scales `Y ≤ x`. -/
+by {name}`eventually_auxiliary_prime_window_bounds` at search scales $`Y \le x`. -/
 theorem eventually_log_conductor_rootDiscr_dyadicHost_le {ε : ℝ} (hε : 0 < ε) (f : ℕ) (A : ℝ) :
     ∀ᶠ x : ℝ in atTop,
       ∀ {N n q d : ℕ} [NeZero N] {L : Type} [Field L] [NumberField L]

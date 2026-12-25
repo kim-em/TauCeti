@@ -8,37 +8,47 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.SpecialFunctions.Log.ProdPowDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime-weighted budget of the theta-lift twist allowance
 
-The local allowance for ramification of a twist is a multiple `(4f + 3) r` of the prime
-multiplicity of the finite reduction group order `n`, plus the geometric term `2⁻ᵖ`. Charged
-against a common clearing budget with weight `log p`, the multiplicity term is at most
-`(4f + 3) r log n`, and the geometric term, although nonzero at every prime, adds at most `2`
-(`sum_twistAllowance_mul_log_le`). With the polynomial sizes of the data this is at most `x ^ 999`
-(`sum_twistAllowance_mul_log_le_pow`).
+The local allowance for ramification of a twist is a multiple $`(4f + 3) r` of the prime
+multiplicity of the finite reduction group order $`n`, plus the geometric term $`2^{-p}`. Charged
+against a common clearing budget with weight $`\log p`, the multiplicity term is at most
+$`(4f + 3) r \log n`, and the geometric term, although nonzero at every prime, adds at most $`2`
+({forward (full := TauCeti.ThetaLift.sum_twistAllowance_mul_log_le)}`sum_twistAllowance_mul_log_le`).
+With the polynomial sizes of the data this is at most $`x^{999}`
+({forward (full := TauCeti.ThetaLift.sum_twistAllowance_mul_log_le_pow)}`sum_twistAllowance_mul_log_le_pow`).
 
 ## Main results
 
-* `TauCeti.ThetaLift.twistAllowance_pos`: the allowance is positive at every `p`.
-* `TauCeti.ThetaLift.twistAllowance_of_factorization_eq_zero`, `twistAllowance_rank_zero`: only
-  the geometric term remains off the prime factors of `n` and at rank zero.
-* `TauCeti.ThetaLift.sum_twistAllowance_mul_log_le`: the `log p`-weighted sum over any finite
-  set is at most `(4f + 3) r log n + 2`.
-* `TauCeti.ThetaLift.sum_twistAllowance_mul_log_le_pow`: under the size bounds it is at most
-  `x ^ 999`.
+* {forward}`TauCeti.ThetaLift.twistAllowance_pos`: the allowance is positive at every $`p`.
+* {forward}`TauCeti.ThetaLift.twistAllowance_of_factorization_eq_zero`,
+  {forward (full := TauCeti.ThetaLift.twistAllowance_rank_zero)}`twistAllowance_rank_zero`: only the
+  geometric term remains off the prime factors of $`n` and at rank zero.
+* {forward}`TauCeti.ThetaLift.sum_twistAllowance_mul_log_le`: the $`\log p`-weighted sum over any
+  finite set is at most $`(4f + 3) r \log n + 2`.
+* {forward}`TauCeti.ThetaLift.sum_twistAllowance_mul_log_le_pow`: under the size bounds it is at
+  most $`x^{999}`.
 
 ## Provenance
 
-* The allowance is `New.Selmer.twistError` in
-  `New/Congruences/GaloisRepresentations/SelmerHypotheses.lean`. The decomposition of the sum and
-  the exponent `999` follow `New.Selmer.isNegligible_twistError` in
-  `New/Congruences/FitTwistsExist.lean`, and the two estimates follow
-  `New.Selmer.sum_padicValNat_mul_log_le` and `New.Selmer.sum_half_pow_mul_log_le`, all in
-  lsernau/grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`).
+* The allowance is the source's twist error definition in
+  [New/Congruences/GaloisRepresentations/SelmerHypotheses.lean][SelmerHypotheses]. The decomposition
+  of the sum and the exponent $`999` follow the source's negligibility lemma for the twist error in
+  [New/Congruences/FitTwistsExist.lean][FitTwistsExist], and the two estimates follow the source's
+  bound on the logarithmically weighted sum of $`p`-adic valuations and the source's bound on the
+  logarithmically weighted sum of powers of one half, all in lsernau/grh-lean
+  (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1]).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #48637](https://github.com/TauCetiProject/TauCeti/pull/48637).
+
+[SelmerHypotheses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean
+[FitTwistsExist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,12 +57,13 @@ namespace TauCeti.ThetaLift
 
 open Real
 
-/-- The allowance at `p` for a twist of a lift of rank `r`, with `f` infinite places and
-finite reduction group order `n`. The prime multiplicity is read from `n.factorization`. -/
+/-- The allowance at {lean}`p` for a twist of a lift of rank {lean}`r`, with {lean}`f` infinite
+places and finite reduction group order {lean}`n`. The prime multiplicity is read from
+{lean}`n.factorization`. -/
 noncomputable def twistAllowance (f r n p : ℕ) : ℝ :=
   (4 * (f : ℝ) + 3) * r * n.factorization p + (1 / 2 : ℝ) ^ p
 
-/-- The local twist allowance is the scaled prime multiplicity plus `2⁻ᵖ`. -/
+/-- The local twist allowance is the scaled prime multiplicity plus $`2^{-p}`. -/
 theorem twistAllowance_def (f r n p : ℕ) :
     twistAllowance f r n p = (4 * (f : ℝ) + 3) * r * n.factorization p + (1 / 2 : ℝ) ^ p :=
   (rfl)
@@ -76,9 +87,9 @@ theorem twistAllowance_rank_zero (f n p : ℕ) :
   simp [twistAllowance_def]
 
 /-- On any finite set of natural numbers the logarithmic charge of the twist allowance is at most
-`(4f + 3) r log n + 2`. The multiplicity term is at most `(4f + 3) r log n`, since the
-multiplicity vanishes at nonprimes, and the geometric term is at most `2`, since
-`∑ₚ 2⁻ᵖ log p ≤ ∑ₚ p 2⁻ᵖ = 2` over all natural numbers. -/
+$`(4f + 3) r \log n + 2`. The multiplicity term is at most $`(4f + 3) r \log n`, since the
+multiplicity vanishes at nonprimes, and the geometric term is at most $`2`, since
+$`\sum_p 2^{-p} \log p \le \sum_p p \, 2^{-p} = 2` over all natural numbers. -/
 theorem sum_twistAllowance_mul_log_le (f r n : ℕ) (S : Finset ℕ) :
     ∑ p ∈ S, twistAllowance f r n p * log p ≤ (4 * (f : ℝ) + 3) * r * log n + 2 := by
   have hfactor := n.sum_factorization_mul_log_le_log S
@@ -98,7 +109,7 @@ theorem sum_twistAllowance_mul_log_le (f r n : ℕ) (S : Finset ℕ) :
       exact Finset.sum_congr rfl fun p _ ↦ by rw [twistAllowance_def]; ring
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hfactor (by positivity)) hgeom
 
-/-- The twist allowance is negligible with exponent `999` in the cutoff `x` when the number
+/-- The twist allowance is negligible with exponent $`999` in the cutoff {lean}`x` when the number
 of infinite places, the rank and the logarithm of the reduction group order are in the
 indicated polynomial ranges. -/
 theorem sum_twistAllowance_mul_log_le_pow {x f r n : ℕ} (hx : 2 ≤ x)

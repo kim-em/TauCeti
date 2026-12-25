@@ -20,16 +20,18 @@ set_option doc.verso true
 
 Let $`R` be an integrally closed domain with fraction field $`F`, and let $`\Lambda` be an
 $`R`-order in a quaternion algebra $`B = \mathbb{H}[F,c_1,c_2,c_3]`. Its unit group $`\Lambda^x` is
-realised as Mathlib's unit subgroup `Λ.toSubmonoid.units` of $`B^x`, whose members are the units
-$`\gamma` of $`B` with $`\gamma \in \Lambda` and $`\gamma^{-1} \in \Lambda`. This file adds the
-norm-one group `Λ¹ = {γ ∈ Λˣ : nrd γ = 1}` and relates the two through the reduced norm
-`nrd = normForm c₁ c₂ c₃`.
+realised as Mathlib's unit subgroup {name}`Submonoid.units` of the underlying submonoid of
+$`\Lambda`, a subgroup of $`B^x` whose members are the units $`\gamma` of $`B` with
+$`\gamma \in \Lambda` and $`\gamma^{-1} \in \Lambda`. This file adds the
+norm-one group $`\Lambda^1 = \{\gamma \in \Lambda^x : \operatorname{nrd}(\gamma) = 1\}` and relates
+the two through the reduced norm $`\operatorname{nrd} = \operatorname{normForm}(c_1, c_2, c_3)`.
 
-Elements of an order have reduced norm in $`R`, so `nrd` restricts to a monoid homomorphism
-`Λ →* R`. An element $`\gamma \in \Lambda` is a unit of $`\Lambda` exactly when
-$`\operatorname{nrd}(\gamma)` is a unit of $`R`: its inverse is then `nrd(γ)⁻¹ star γ`, which lies
-in $`\Lambda` because orders are stable under conjugation. On unit groups the reduced norm is a
-homomorphism `Λˣ →* Rˣ` with kernel $`\Lambda^1`, so $`\Lambda^1` is normal in $`\Lambda^x` and
+Elements of an order have reduced norm in $`R`, so $`\operatorname{nrd}` restricts to a monoid
+homomorphism $`\Lambda \to R`. An element $`\gamma \in \Lambda` is a unit of $`\Lambda` exactly when
+$`\operatorname{nrd}(\gamma)` is a unit of $`R`: its inverse is then
+$`\operatorname{nrd}(\gamma)^{-1} \operatorname{star}(\gamma)`, which lies in $`\Lambda` because
+orders are stable under conjugation. On unit groups the reduced norm is a homomorphism
+$`\Lambda^x \to R^x` with kernel $`\Lambda^1`, so $`\Lambda^1` is normal in $`\Lambda^x` and
 $`\Lambda^x / \Lambda^1` embeds in $`R^x`. For $`R = \mathbb{Z}` the quotient therefore has order
 $`1` or $`2`, according as $`\Lambda` has no unit of reduced norm $`-1` or has one; in a definite
 algebra, where the reduced norm takes no negative values, every unit has reduced norm $`1`.
@@ -40,10 +42,14 @@ $`\operatorname{SL}_2(\mathbb{R})` are the arithmetic Fuchsian groups of an inde
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.normOne Λ`: the norm-one group $`\Lambda^1`, a subgroup of $`B^x`.
-* {forward}`TauCeti.IntegralOrder.IsOrder.reducedNorm`: the reduced norm `Λ →* R` of an order.
-* {forward}`TauCeti.IntegralOrder.IsOrder.unitsReducedNorm`: the reduced norm `Λˣ →* Rˣ` on units.
-* {forward}`TauCeti.IntegralOrder.IsOrder.unitsQuotientNormOneHom`: the induced map `Λˣ / Λ¹ →* Rˣ`.
+* {forward}`TauCeti.QuaternionAlgebra.normOne` Λ: the norm-one group $`\Lambda^1`, a subgroup of
+  $`B^x`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.reducedNorm`: the reduced norm $`\Lambda \to R` of an
+  order.
+* {forward}`TauCeti.IntegralOrder.IsOrder.unitsReducedNorm`: the reduced norm $`\Lambda^x \to R^x`
+  on units.
+* {forward}`TauCeti.IntegralOrder.IsOrder.unitsQuotientNormOneHom`: the induced map
+  $`\Lambda^x / \Lambda^1 \to R^x`.
 
 ## Main results
 
@@ -53,8 +59,8 @@ $`\operatorname{SL}_2(\mathbb{R})` are the arithmetic Fuchsian groups of an inde
 * {forward}`TauCeti.IntegralOrder.IsOrder.mem_normOne_iff` and
   {forward}`TauCeti.IntegralOrder.IsOrder.mem_normOne_iff_mem_unitary`: $`\Lambda^1` consists of the
   elements of $`\Lambda` of reduced norm $`1`, that is, it is $`\Lambda \cap B^1`.
-* {forward}`TauCeti.IntegralOrder.IsOrder.ker_unitsReducedNorm`: the kernel of `Λˣ →* Rˣ` is
-  $`\Lambda^1`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.ker_unitsReducedNorm`: the kernel of $`\Lambda^x \to R^x`
+  is $`\Lambda^1`.
 * {forward}`TauCeti.IntegralOrder.IsOrder.unitsQuotientNormOneHom_injective`:
   $`\Lambda^x / \Lambda^1` embeds in $`R^x`.
 * {forward}`TauCeti.IntegralOrder.IsOrder.relIndex_normOne_units_eq_two_iff` and
@@ -79,9 +85,9 @@ namespace TauCeti.QuaternionAlgebra
 
 variable {R F : Type*} [CommRing R] [CommRing F] [Algebra R F] {c₁ c₂ c₃ : F}
 
-/-- The *norm-one group* `Λ¹ = {γ ∈ Λˣ : nrd γ = 1}` of an {lean}`R`-subalgebra {lean}`Λ` of
-$`\mathbb{H}[F,c_1,c_2,c_3]`: the units $`\gamma` of the quaternion algebra with
-$`\gamma, \gamma^{-1} \in \Lambda` and reduced norm
+/-- The *norm-one group* $`\Lambda^1 = \{\gamma \in \Lambda^x : \operatorname{nrd}(\gamma) = 1\}` of
+an {lean}`R`-subalgebra {lean}`Λ` of $`\mathbb{H}[F,c_1,c_2,c_3]`: the units $`\gamma` of the
+quaternion algebra with $`\gamma, \gamma^{-1} \in \Lambda` and reduced norm
 $`\operatorname{normForm}(c_1, c_2, c_3, \gamma) = 1`. When {lean}`Λ` is an order,
 $`\gamma \in \Lambda` and $`\operatorname{nrd}(\gamma) = 1` already force $`\gamma^{-1} \in \Lambda`
 ({forward}`TauCeti.IntegralOrder.IsOrder.mem_normOne_iff`). -/
@@ -144,7 +150,7 @@ theorem algebraMap_reducedNorm (h : IsOrder F Λ) (x : Λ) :
 
 /-- *Units of an order are detected by the reduced norm.* An element of an {lean}`R`-order in
 $`\mathbb{H}[F,c_1,c_2,c_3]` is a unit of the order exactly when its reduced norm is a unit of
-{lean}`R`; the inverse is then `nrd(x)⁻¹ star x`. -/
+{lean}`R`; the inverse is then $`\operatorname{nrd}(x)^{-1} \operatorname{star}(x)`. -/
 theorem isUnit_iff_reducedNorm_isUnit (h : IsOrder F Λ) {x : Λ} :
     IsUnit x ↔ IsUnit (h.reducedNorm x) := by
   refine ⟨fun hx => hx.map h.reducedNorm, fun ⟨u, hu⟩ => ?_⟩
@@ -220,14 +226,14 @@ theorem ker_unitsReducedNorm (h : IsOrder F Λ) :
   simp [Subgroup.mem_subgroupOf, mem_normOne_iff_mem_units_and_normForm_eq_one, γ.property,
     ← Units.val_inj, ← (IsFractionRing.injective R F).eq_iff]
 
-/-- The map `Λˣ / Λ¹ →* Rˣ` induced by the reduced norm of an order {lean}`Λ`; it is injective
-({forward}`TauCeti.IntegralOrder.IsOrder.unitsQuotientNormOneHom_injective`). -/
+/-- The map $`\Lambda^x / \Lambda^1 \to R^x` induced by the reduced norm of an order {lean}`Λ`; it
+is injective ({forward}`TauCeti.IntegralOrder.IsOrder.unitsQuotientNormOneHom_injective`). -/
 noncomputable def unitsQuotientNormOneHom (h : IsOrder F Λ) :
     Λ.toSubmonoid.units ⧸ (normOne Λ).subgroupOf Λ.toSubmonoid.units →* Rˣ :=
   (QuotientGroup.kerLift h.unitsReducedNorm).comp
     (QuotientGroup.quotientMulEquivOfEq h.ker_unitsReducedNorm.symm).toMonoidHom
 
-/-- The map `Λˣ / Λ¹ →* Rˣ` sends the class of a unit to its reduced norm. -/
+/-- The map $`\Lambda^x / \Lambda^1 \to R^x` sends the class of a unit to its reduced norm. -/
 @[simp]
 theorem unitsQuotientNormOneHom_mk (h : IsOrder F Λ) (γ : Λ.toSubmonoid.units) :
     h.unitsQuotientNormOneHom γ = h.unitsReducedNorm γ := by
@@ -249,8 +255,8 @@ section Int
 
 variable [IsFractionRing ℤ F] {Λ : Subalgebra ℤ ℍ[F,c₁,c₂,c₃]}
 
-/-- Over $`\mathbb{Z}`, the reduced norms of the units of an order form all of `ℤˣ = {±1}` exactly
-when some unit has reduced norm $`-1`. -/
+/-- Over $`\mathbb{Z}`, the reduced norms of the units of an order form all of
+$`\mathbb{Z}^x = \{\pm 1\}` exactly when some unit has reduced norm $`-1`. -/
 theorem range_unitsReducedNorm_eq_top_iff (h : IsOrder F Λ) :
     h.unitsReducedNorm.range = ⊤ ↔
       ∃ γ ∈ Λ.toSubmonoid.units, normForm c₁ c₂ c₃ (γ : ℍ[F,c₁,c₂,c₃]) = -1 := by

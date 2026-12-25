@@ -10,14 +10,18 @@ public import TauCeti.NumberTheory.RamificationInertia.SeparableDegree
 import Mathlib.FieldTheory.PurelyInseparable.Tower
 import Mathlib.RingTheory.Finiteness.Quotient
 import TauCeti.NumberTheory.RamificationInertia.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting of a prime in the inertia field
 
-Let `L/K` be a finite Galois extension, `B` the integral closure of a Dedekind domain `A` in `L`,
-and `P` a maximal ideal of `B` over `p` in `A`, with ramification index `e` and inertia degree `f`.
-Hilbert theory describes the splitting of `p` in the tower `K ⊆ D ⊆ E ⊆ L` cut out by the
-decomposition and inertia groups of `P`, where `𝓟D` and `𝓟E` are the primes below `P`:
+Let $`L/K` be a finite Galois extension, $`B` the integral closure of a Dedekind domain $`A` in
+$`L`, and $`P` a maximal ideal of $`B` over $`p` in $`A`, with ramification index $`e` and inertia
+degree $`f`. Hilbert theory describes the splitting of $`p` in the tower
+$`K \subseteq D \subseteq E \subseteq L` cut out by the decomposition and inertia groups of $`P`,
+where $`\mathcal{P}_D` and $`\mathcal{P}_E` are the primes below $`P`:
 
 ```
 degree            ramif. index   inertia deg.
@@ -30,46 +34,49 @@ degree            ramif. index   inertia deg.
         K      p
 ```
 
-Here `f = fₛ fᵢ` splits the residue degree of `P` over `p` into its separable and inseparable
-parts; when the residue extension is separable, `fᵢ = 1` and `fₛ = f`.
+Here $`f = f_s f_i` splits the residue degree of $`P` over $`p` into its separable and inseparable
+parts; when the residue extension is separable, $`f_i = 1` and $`f_s = f`.
 
-Mathlib develops the decomposition and inertia fields and proves that `P` is the only prime
-of `B` over `𝓟D`. `TauCeti/NumberTheory/RamificationInertia/HilbertTheory/ResidueDegree.lean`
-supplies the field degrees without assuming separability of the residue extension, and proves
-that the pair `(e, f)` is unchanged when the base moves from `p` up to `𝓟D`, while `𝓟D` has
-ramification index and residue degree `1` over `p`. This file adds the statements over `E`,
-which split that pair between the two upper rows: `P` is again the only prime of `B` over `𝓟E`,
-all the ramification of `P` over `p` is already ramification over `𝓟E`, its residue degree is the
-inseparable part `fᵢ`, and consequently `𝓟E` has ramification index `1` over `p` with separable
-residue extension of degree `fₛ`. No separability of the residue extension at `P` is assumed;
-the separable case, where the upper residue degree is `1` and the lower one is `f`, is recorded
-as a corollary. The prime `𝓟E` is stated as `P.under 𝓞E`, for `𝓞E` a Dedekind domain between
-`A` and `B` with fraction field `E`.
+Mathlib develops the decomposition and inertia fields and proves that $`P` is the only prime of $`B`
+over $`\mathcal{P}_D`.
+{module -checked}`TauCeti.NumberTheory.RamificationInertia.HilbertTheory.ResidueDegree` supplies the
+field degrees without assuming separability of the residue extension, and proves that the pair
+$`(e, f)` is unchanged when the base moves from $`p` up to $`\mathcal{P}_D`, while $`\mathcal{P}_D`
+has ramification index and residue degree $`1` over $`p`. This file adds the statements over $`E`,
+which split that pair between the two upper rows: $`P` is again the only prime of $`B` over
+$`\mathcal{P}_E`, all the ramification of $`P` over $`p` is already ramification over
+$`\mathcal{P}_E`, its residue degree is the inseparable part $`f_i`, and consequently
+$`\mathcal{P}_E` has ramification index $`1` over $`p` with separable residue extension of degree
+$`f_s`. No separability of the residue extension at $`P` is assumed; the separable case, where the
+upper residue degree is $`1` and the lower one is $`f`, is recorded as a corollary. The prime
+$`\mathcal{P}_E` is stated as {name}`Ideal.under` 𝓞E of $`P` (written P.under 𝓞E), for
+$`\mathcal{O}_E` a Dedekind domain between $`A` and $`B` with fraction field $`E`.
 
-The statements over `E` also apply when `B` is any domain finite over `A` with fraction field
-`L`, equipped with the compatible Galois action. Only `A` and `𝓞E` need
-to be Dedekind domains; integral closedness of `B` is not required.
+The statements over $`E` also apply when $`B` is any domain finite over $`A` with fraction field
+$`L`, equipped with the compatible Galois action. Only $`A` and $`\mathcal{O}_E` need
+to be Dedekind domains; integral closedness of $`B` is not required.
 
 ## Main results
 
-* `TauCeti.IsInertiaField.primesOver_eq_singleton` — `P` is the only prime of `B` over the prime
-  of the inertia field below it.
-* `TauCeti.IsInertiaField.ramificationIdx_eq` and
-  `TauCeti.IsInertiaField.inertiaDeg_eq_finInsepDegree` —
+* {forward}`TauCeti.IsInertiaField.primesOver_eq_singleton` — $`P` is the only prime of $`B` over
+  the prime of the inertia field below it.
+* {forward}`TauCeti.IsInertiaField.ramificationIdx_eq` and
+  {forward}`TauCeti.IsInertiaField.inertiaDeg_eq_finInsepDegree` —
   over the inertia field the ramification index is unchanged and the inertia degree is the
-  inseparable residue degree `fᵢ`.
-* `TauCeti.IsInertiaField.ramificationIdx_under_eq_one`, `isSeparable_quotient_under` and
-  `TauCeti.IsInertiaField.inertiaDeg_under_eq_finSepDegree` — under the inertia field the
-  ramification index is `1`, the residue extension is separable, and its degree is `fₛ`.
-* `TauCeti.IsInertiaField.inertiaDeg_eq_one` and
-  `TauCeti.IsInertiaField.inertiaDeg_under_eq` — the separable case: the inertia degree
-  over the inertia field is `1` and under it is the full residue degree of `P` over `p`.
+  inseparable residue degree $`f_i`.
+* {forward}`TauCeti.IsInertiaField.ramificationIdx_under_eq_one`,
+  {forward (full := TauCeti.IsInertiaField.isSeparable_quotient_under)}`isSeparable_quotient_under`
+  and {forward}`TauCeti.IsInertiaField.inertiaDeg_under_eq_finSepDegree` — under the inertia field
+  the ramification index is $`1`, the residue extension is separable, and its degree is $`f_s`.
+* {forward}`TauCeti.IsInertiaField.inertiaDeg_eq_one` and
+  {forward}`TauCeti.IsInertiaField.inertiaDeg_under_eq` — the separable case: the inertia degree
+  over the inertia field is $`1` and under it is the full residue degree of $`P` over $`p`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer 1999, Ch. I (9.6).
+* J. Neukirch, _Algebraic Number Theory_, Springer 1999, Ch. I (9.6).
 * The instance construction and prime-transitivity argument adapt Xavier Roblot's
-  decomposition-field section of `Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean`.
+  decomposition-field section of {module}`Mathlib.NumberTheory.RamificationInertia.HilbertTheory`.
 -/
 
 public section
@@ -94,8 +101,8 @@ variable (E 𝓞E : Type*) [Field E] [Algebra E L]
   [IsScalarTower 𝓞E B L]
 
 include K L E in
-/-- Let `E` be the inertia field of `P` in `L/K`. Then `P` is the only prime of `B` above the
-prime `P.under 𝓞E` of `E` below it. -/
+/-- Let {lean}`E` be the inertia field of {lean}`P` in $`L/K`. Then {lean}`P` is the only prime of
+{lean}`B` above the prime {lean}`P.under 𝓞E` of {lean}`E` below it. -/
 theorem primesOver_eq_singleton [hP : P.IsPrime] [Finite (inertia Gal(L/K) P)]
     [IsIntegrallyClosed 𝓞E] [Algebra.IsIntegral 𝓞E B] :
     primesOver (P.under 𝓞E) B = {P} := by
@@ -126,8 +133,8 @@ private lemma instances [IsGaloisGroup Gal(L/K) K L] :
 variable [P.IsMaximal]
 
 include K L E P in
-/-- Over the inertia field, the ramification index of `P` is unchanged, and the residue extension
-of `P.under 𝓞E` over `P.under A` is separable. -/
+/-- Over the inertia field, the ramification index of {lean}`P` is unchanged, and the residue
+extension of {lean}`P.under 𝓞E` over {lean}`P.under A` is separable. -/
 private lemma ramificationIdx_eq_and_isSeparable :
     P.ramificationIdx 𝓞E = P.ramificationIdx A ∧
       Algebra.IsSeparable (A ⧸ P.under A) (𝓞E ⧸ P.under 𝓞E) := by
@@ -167,23 +174,23 @@ private lemma ramificationIdx_eq_and_isSeparable :
   exact ⟨by rw [key, hins, mul_one], (isSeparable_iff_finInsepDegree_eq_one _ _).mpr hins⟩
 
 include K L E P in
-/-- Let `E` be the inertia field of `P` in `L/K`. Then the ramification index of `P` over
-`P.under 𝓞E` is its ramification index over `P.under A`. No separability of the residue
-extension is assumed. -/
+/-- Let {lean}`E` be the inertia field of {lean}`P` in $`L/K`. Then the ramification index of
+{lean}`P` over {lean}`P.under 𝓞E` is its ramification index over {lean}`P.under A`. No separability
+of the residue extension is assumed. -/
 theorem ramificationIdx_eq : P.ramificationIdx 𝓞E = P.ramificationIdx A :=
   (ramificationIdx_eq_and_isSeparable A K L P E 𝓞E).1
 
 include K L E P in
-/-- Let `E` be the inertia field of `P` in `L/K`. Then the residue extension of `P.under 𝓞E` over
-`P.under A` is separable: the inertia field carries exactly the separable part of the residue
-extension of `P`. -/
+/-- Let {lean}`E` be the inertia field of {lean}`P` in $`L/K`. Then the residue extension of
+{lean}`P.under 𝓞E` over {lean}`P.under A` is separable: the inertia field carries exactly the
+separable part of the residue extension of {lean}`P`. -/
 theorem isSeparable_quotient_under :
     Algebra.IsSeparable (A ⧸ P.under A) (𝓞E ⧸ P.under 𝓞E) :=
   (ramificationIdx_eq_and_isSeparable A K L P E 𝓞E).2
 
 include K L E P in
-/-- Let `E` be the inertia field of `P` in `L/K`. Then the inertia degree of `P` over `P.under 𝓞E`
-is the inseparable residue degree of `P` over `P.under A`. -/
+/-- Let {lean}`E` be the inertia field of {lean}`P` in $`L/K`. Then the inertia degree of {lean}`P`
+over {lean}`P.under 𝓞E` is the inseparable residue degree of {lean}`P` over {lean}`P.under A`. -/
 theorem inertiaDeg_eq_finInsepDegree :
     P.inertiaDeg 𝓞E = Field.finInsepDegree (A ⧸ P.under A) (B ⧸ P) := by
   obtain ⟨_, _, _, _, _, _⟩ := instances A K L P E 𝓞E
@@ -203,8 +210,9 @@ theorem inertiaDeg_eq_finInsepDegree :
   exact Nat.eq_of_mul_eq_mul_left (ramificationIdx_pos A P) h.symm
 
 include K L E P in
-/-- Let `E` be the inertia field of `P` in `L/K`. Then `P.under 𝓞E` has ramification index `1`
-over the prime of `A` below it. No separability of the residue extension is assumed. -/
+/-- Let {lean}`E` be the inertia field of {lean}`P` in $`L/K`. Then {lean}`P.under 𝓞E` has
+ramification index $`1` over the prime of {lean}`A` below it. No separability of the residue
+extension is assumed. -/
 theorem ramificationIdx_under_eq_one :
     (P.under 𝓞E).ramificationIdx A = 1 := by
   obtain ⟨_, _, _, _, _, _⟩ := instances A K L P E 𝓞E
@@ -213,8 +221,9 @@ theorem ramificationIdx_under_eq_one :
   exact (right_eq_mul₀ (ramificationIdx_pos A P).ne').mp h
 
 include K L E P in
-/-- Let `E` be the inertia field of `P` in `L/K`. Then the inertia degree of `P.under 𝓞E` over
-`P.under A` is the separable residue degree of `P` over `P.under A`. -/
+/-- Let {lean}`E` be the inertia field of {lean}`P` in $`L/K`. Then the inertia degree of
+{lean}`P.under 𝓞E` over {lean}`P.under A` is the separable residue degree of {lean}`P` over
+{lean}`P.under A`. -/
 theorem inertiaDeg_under_eq_finSepDegree :
     (P.under 𝓞E).inertiaDeg A = Field.finSepDegree (A ⧸ P.under A) (B ⧸ P) := by
   obtain ⟨_, _, _, _, _, _⟩ := instances A K L P E 𝓞E
@@ -229,15 +238,16 @@ section Separable
 variable [Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P)]
 
 include A K L E P in
-/-- When the residue extension of `P` over `P.under A` is separable, the inertia degree of `P`
-over `P.under 𝓞E` is `1`. -/
+/-- When the residue extension of {lean}`P` over {lean}`P.under A` is separable, the inertia degree
+of {lean}`P` over {lean}`P.under 𝓞E` is $`1`. -/
 theorem inertiaDeg_eq_one : P.inertiaDeg 𝓞E = 1 := by
   rw [inertiaDeg_eq_finInsepDegree A K L P E 𝓞E]
   exact (isSeparable_iff_finInsepDegree_eq_one _ _).mp inferInstance
 
 include K L E P in
-/-- When the residue extension of `P` over `P.under A` is separable, the inertia degree of
-`P.under 𝓞E` over `P.under A` is the full inertia degree of `P` over `P.under A`. -/
+/-- When the residue extension of {lean}`P` over {lean}`P.under A` is separable, the inertia degree
+of {lean}`P.under 𝓞E` over {lean}`P.under A` is the full inertia degree of {lean}`P` over
+{lean}`P.under A`. -/
 theorem inertiaDeg_under_eq : (P.under 𝓞E).inertiaDeg A = P.inertiaDeg A := by
   obtain ⟨_, _, _, _, _, _⟩ := instances A K L P E 𝓞E
   rw [inertiaDeg_under_eq_finSepDegree A K L P E 𝓞E,

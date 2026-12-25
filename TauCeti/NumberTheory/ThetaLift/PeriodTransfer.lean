@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Field.PowerModulus
 public import TauCeti.Combinatorics.GridPath.TwoGrid
 
+set_option doc.verso true
+
 /-!
 # Transfer of theta periods through two grids
 
@@ -17,7 +19,7 @@ transfer scalar. Proportionality is at each evaluation point, with one constant 
 and all pairs of test forms at that point. The size costs and transfer scalars multiply along
 turns. Every square between the paths contributes exactly once in the first-to-last transfer.
 
-This is the composition step of `New.Data.exists_transfersPeriods_first_last` in
+This is the composition step of the source's first-to-last period transfer theorem in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DiagonalTurns.lean).
 -/
 
@@ -29,8 +31,8 @@ namespace TauCeti.ThetaLift
 
 variable {ι X 𝕜 : Type*} {V : ι → Type*}
 
-/-- `P` is proportional to the test family `F` when at each point `x` one scalar works
-for all twists `i` and all tests `v` at twist `i`. The scalar may be zero. -/
+/-- {lean}`P` is proportional to the test family {lean}`F` when at each point $`x` one scalar works
+for all twists $`i` and all tests $`v` at twist $`i`. The scalar may be zero. -/
 def PeriodProportional [Mul 𝕜] (P : X → ∀ i, V i → 𝕜) (F : ∀ i, V i → 𝕜) : Prop :=
   ∀ x, ∃ a : 𝕜, ∀ i v, P x i v = a * F i v
 
@@ -42,11 +44,11 @@ section Transfers
 
 variable [Monoid 𝕜] {D E G : (ι → ℕ) → Type*}
 
-/-- Transfer from the period evaluator `P` to `Q`, with twistwise size cost `k` and unit
-scalar `c`. Each datum of bound `B` has a new datum of bound `k * B`, independent of the test
-family `F`. If the new periods are proportional to `F`, the old periods are proportional to
-`F / c` (right multiplication by the inverse unit at each twist). The types `D B` and `E B`
-represent the admissible data at bound `B` on the two paths. -/
+/-- Transfer from the period evaluator {lean}`P` to {lean}`Q`, with twistwise size cost {lean}`k`
+and unit scalar {lean}`c`. Each datum of bound $`B` has a new datum of bound $`k \cdot B`,
+independent of the test family $`F`. If the new periods are proportional to $`F`, the old periods
+are proportional to $`F / c` (right multiplication by the inverse unit at each twist). The types
+$`D(B)` and $`E(B)` represent the admissible data at bound $`B` on the two paths. -/
 def TransfersPeriods (P : ∀ B, D B → X → ∀ i, V i → 𝕜) (Q : ∀ B, E B → X → ∀ i, V i → 𝕜)
     (k : ι → ℕ) (c : ι → 𝕜ˣ) : Prop :=
   ∀ B d, ∃ e : E (k * B), ∀ F : ∀ i, V i → 𝕜,
@@ -98,10 +100,10 @@ end Transfers
 
 open Finset
 
-/-- If each turn has a common twistwise size cost `k` and its scalar has modulus `f s`
-up to a power of the twisting norm `N`, the whole grid costs `k ^ (m * m)`. The scalar
-of this transfer has modulus the product over all `m * m` squares, up to a single
-power of `N` uniform in the twist. This does not require the transfers themselves to
+/-- If each turn has a common twistwise size cost {lean}`k` and its scalar has modulus $`f(s)`
+up to a power of the twisting norm {lean}`N`, the whole grid costs $`k^{m \cdot m}`. The scalar
+of this transfer has modulus the product over all $`m \cdot m` squares, up to a single
+power of {lean}`N` uniform in the twist. This does not require the transfers themselves to
 be independent of the order of the turns. -/
 theorem exists_transfersPeriods_first_last {m : ℕ} {ι X 𝕜 : Type*}
     [Monoid 𝕜] [Norm 𝕜] [NormMulClass 𝕜]

@@ -12,88 +12,94 @@ public import TauCeti.NumberTheory.NumberField.AutomorphismAction
 public import TauCeti.RingTheory.Ideal.PrimesOver
 import TauCeti.GroupTheory.GroupAction.Transitive
 import TauCeti.RingTheory.Unramified.AlgEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification and inertia in Galois extensions
 
 This file records Galois consequences of the fundamental identity for primes in finite
 extensions of domains. First, in a Galois extension the number of primes above a prime ideal is
-maximal exactly when the common ramification index and inertia degree are both `1`, and, by
+maximal exactly when the common ramification index and inertia degree are both $`1`, and, by
 orbit–stabilizer alone, exactly when the decomposition group of one (equivalently, every) prime
 above it is trivial; neither criterion needs separability of the residue extensions. The same
-orbit–stabilizer count shows that every decomposition group has order `e * f`. Second, the
-cardinality of the inertia subgroup of a prime `P` upstairs is the ramification index of `P`
-itself over the base, rather than the `Ideal.ramificationIdxIn` of the prime below it.
+orbit–stabilizer count shows that every decomposition group has order $`e \cdot f`. Second, the
+cardinality of the inertia subgroup of a prime $`P` upstairs is the ramification index of $`P`
+itself over the base, rather than the {name}`Ideal.ramificationIdxIn` of the prime below it.
 
 The rest of the file is about how unramifiedness and inertia subgroups vary with the prime.
-Translating a prime by `σ` preserves unramifiedness and conjugates its inertia subgroup by `σ`.
-Because the Galois group acts transitively on the primes above a fixed prime of the base,
+Translating a prime by $`\sigma` preserves unramifiedness and conjugates its inertia subgroup by
+$`\sigma`. Because the Galois group acts transitively on the primes above a fixed prime of the base,
 unramifiedness at one of them gives it at all of them, and when one of their inertia subgroups is
 normal (for instance when the Galois group is commutative) they all share that inertia subgroup.
-That uniformity is what lets a statement about ramification in an intermediate field be tested at
-a single prime upstairs.
+That uniformity is what lets a statement about ramification in an intermediate field be tested at a
+single prime upstairs.
 
-The number-field specialization also compares the `galRestrict` action on primes over a
+The number-field specialization also compares the {name}`galRestrict` action on primes over a
 base ideal with the pointwise ideal action on the ring of integers, including stabilizers and
 transitivity.
 
 ## Main results
 
-* `TauCeti.coe_galRestrict_eq_toRingHom`: restriction agrees with the canonical action.
-* `TauCeti.smul_primesOver_galRestrict_eq`: the two actions agree on the prime fiber.
-* `TauCeti.coe_smul_primesOver_ringOfIntegers` and
-  `TauCeti.stabilizer_primesOver_ringOfIntegers`: the primes-over action and its stabilizers
-  agree with those on the underlying ideals.
-* `TauCeti.isPretransitive_primesOver_ringOfIntegers`: transitivity for Galois extensions.
-* `TauCeti.primesAboveRingOfIntegersMulAction` and
-  `TauCeti.sigmaPrimesOverEquivPrimesAbove_smul`: the canonical primes-above action and its
+* {forward}`TauCeti.coe_galRestrict_eq_toRingHom`: restriction agrees with the canonical action.
+* {forward}`TauCeti.smul_primesOver_galRestrict_eq`: the two actions agree on the prime fiber.
+* {forward}`TauCeti.coe_smul_primesOver_ringOfIntegers` and
+  {forward}`TauCeti.stabilizer_primesOver_ringOfIntegers`: the primes-over action and its
+  stabilizers agree with those on the underlying ideals.
+* {forward}`TauCeti.isPretransitive_primesOver_ringOfIntegers`: transitivity for Galois extensions.
+* {forward}`TauCeti.primesAboveRingOfIntegersMulAction` and
+  {forward}`TauCeti.sigmaPrimesOverEquivPrimesAbove_smul`: the canonical primes-above action and its
   equivariant comparison with the fibre indexing.
-* `TauCeti.asIdeal_smul_primesAbove_ringOfIntegers`: the induced action on underlying ideals.
+* {forward}`TauCeti.asIdeal_smul_primesAbove_ringOfIntegers`: the induced action on underlying
+  ideals.
 
-* `Ideal.ncard_primesOver_eq_natCard_iff_of_isGaloisGroup`: the domain/flat Galois counting
+* {forward}`Ideal.ncard_primesOver_eq_natCard_iff_of_isGaloisGroup`: the domain/flat Galois counting
   criterion.
-* `Ideal.ncard_primesOver_eq_natCard_iff_stabilizer_eq_bot`,
-  `Ideal.ncard_primesOver_eq_natCard_iff_forall_stabilizer_eq_bot`: the same count is maximal
-  exactly when the decomposition groups above the prime are trivial.
-* `Ideal.galEquivPrimesOver`: evaluating at a prime above a completely split ideal identifies
-  the finite Galois group with the fiber of primes.
-* `Ideal.forall_stabilizer_le_normalCore_iff`: the decomposition groups above a prime all lie in
-  a subgroup exactly when they all lie in its normal core.
-* `Ideal.stabilizer_eq_bot_iff_ramificationIdxIn_eq_one_and_inertiaDegIn_eq_one`: a decomposition
-  group is trivial exactly when `e = f = 1`.
-* `Ideal.card_stabilizer_eq_ramificationIdxIn_mul_inertiaDegIn`: the decomposition group of any
-  prime has order `e * f`, without a residue-separability hypothesis.
-* `Ideal.card_stabilizer_eq_ramificationIdx_mul_inertiaDeg`: the same formula in terms of the
-  ramification index and inertia degree of the upstairs ideal.
-* `Ideal.natCard_smul_eq_eq_ramificationIdx_mul_inertiaDeg`: for primes `P` and `Q` over the same
-  base prime, the number of `g ∈ G` with `g • P = Q` is `P.ramificationIdx R * P.inertiaDeg R`.
-* `Ideal.ramificationIdx_mul_inertiaDeg_eq_natCard_iff_forall_smul_eq`: a prime has `e * f = |G|`
-  exactly when `G` fixes it.
-* `Ideal.card_inertia_eq_ramificationIdx`: the un-`In` form of the inertia count.
-* `Ideal.card_quotient_inertia_eq_ncard_primesOver_mul_inertiaDeg`: with separable residue field
-  extensions, the number of inertia cosets in a finite Galois group is the number of primes
+* {forward}`Ideal.ncard_primesOver_eq_natCard_iff_stabilizer_eq_bot`,
+  {forward}`Ideal.ncard_primesOver_eq_natCard_iff_forall_stabilizer_eq_bot`: the same count is
+  maximal exactly when the decomposition groups above the prime are trivial.
+* {forward}`Ideal.galEquivPrimesOver`: evaluating at a prime above a completely split ideal
+  identifies the finite Galois group with the fiber of primes.
+* {forward}`Ideal.forall_stabilizer_le_normalCore_iff`: the decomposition groups above a prime all
+  lie in a subgroup exactly when they all lie in its normal core.
+* {forward}`Ideal.stabilizer_eq_bot_iff_ramificationIdxIn_eq_one_and_inertiaDegIn_eq_one`: a
+  decomposition group is trivial exactly when $`e = f = 1`.
+* {forward}`Ideal.card_stabilizer_eq_ramificationIdxIn_mul_inertiaDegIn`: the decomposition group of
+  any prime has order $`e \cdot f`, without a residue-separability hypothesis.
+* {forward}`Ideal.card_stabilizer_eq_ramificationIdx_mul_inertiaDeg`: the same formula in terms of
+  the ramification index and inertia degree of the upstairs ideal.
+* {forward}`Ideal.natCard_smul_eq_eq_ramificationIdx_mul_inertiaDeg`: for primes $`P` and $`Q` over
+  the same base prime, the number of $`g \in G` with $`g \cdot P = Q` is
+  {name}`Ideal.ramificationIdx` times {name}`Ideal.inertiaDeg` of $`P` over $`R`.
+* {forward}`Ideal.ramificationIdx_mul_inertiaDeg_eq_natCard_iff_forall_smul_eq`: a prime has
+  $`e \cdot f = |G|` exactly when $`G` fixes it.
+* {forward}`Ideal.card_inertia_eq_ramificationIdx`: the inertia count stated with
+  {name}`Ideal.ramificationIdx` rather than {name}`Ideal.ramificationIdxIn`.
+* {forward}`Ideal.card_quotient_inertia_eq_ncard_primesOver_mul_inertiaDeg`: with separable residue
+  field extensions, the number of inertia cosets in a finite Galois group is the number of primes
   above the base prime times the residue degree.
-* `Ideal.isUnramifiedAt_pointwise_smul_iff`: unramifiedness is invariant under translation by
-  an algebra automorphism.
-* `Ideal.isUnramifiedAt_of_isUnramifiedAt_of_isGaloisGroup`: unramifiedness transfers between
-  primes above the same base prime in a Galois extension.
-* `Ideal.mem_inertia_pointwise_smul_iff`: translation conjugates inertia subgroups.
-* `Ideal.inertia_pointwise_smul`: translation leaves a normal inertia subgroup unchanged.
-* `Ideal.inertia_eq_of_liesOver`: when one of them is normal, all the primes above a fixed prime of
-  the base have the same inertia subgroup.
-* `Ideal.inertia_le_of_liesOver`: a normal subgroup containing the inertia subgroup of one prime
-  above a fixed prime of the base contains those of all of them.
+* {forward}`Ideal.isUnramifiedAt_pointwise_smul_iff`: unramifiedness is invariant under translation
+  by an algebra automorphism.
+* {forward}`Ideal.isUnramifiedAt_of_isUnramifiedAt_of_isGaloisGroup`: unramifiedness transfers
+  between primes above the same base prime in a Galois extension.
+* {forward}`Ideal.mem_inertia_pointwise_smul_iff`: translation conjugates inertia subgroups.
+* {forward}`Ideal.inertia_pointwise_smul`: translation leaves a normal inertia subgroup unchanged.
+* {forward}`Ideal.inertia_eq_of_liesOver`: when one of them is normal, all the primes above a fixed
+  prime of the base have the same inertia subgroup.
+* {forward}`Ideal.inertia_le_of_liesOver`: a normal subgroup containing the inertia subgroup of one
+  prime above a fixed prime of the base contains those of all of them.
 
 ## Provenance
 
 Built directly on Mathlib's Galois fundamental identity
-(`Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`), on its description of the
-primes above a prime as one orbit (`Algebra.IsInvariant.orbit_eq_primesOver`) together with
-orbit–stabilizer (`MulAction.index_stabilizer`), on its inertia count
-(`Ideal.card_inertia_eq_ramificationIdxIn`), on its conjugation formula for inertia subgroups
-(`Ideal.inertia_smul`) and on its transitivity statement
-(`Ideal.exists_smul_eq_of_isGaloisGroup`), together with the transport of unramifiedness along
-algebra isomorphisms `AlgEquiv.isUnramifiedAt_iff_of_eq_comap`.
+({name}`Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`), on its description of the
+primes above a prime as one orbit ({name}`Algebra.IsInvariant.orbit_eq_primesOver`) together with
+orbit–stabilizer ({name}`MulAction.index_stabilizer`), on its inertia count
+({name}`Ideal.card_inertia_eq_ramificationIdxIn`), on its conjugation formula for inertia subgroups
+({name}`Ideal.inertia_smul`) and on its transitivity statement
+({name}`Ideal.exists_smul_eq_of_isGaloisGroup`), together with the transport of unramifiedness along
+algebra isomorphisms {name}`AlgEquiv.isUnramifiedAt_iff_of_eq_comap`.
 -/
 
 public section
@@ -106,7 +112,7 @@ open scoped Pointwise
 
 /-- In a finite flat Galois extension of domains, the number of primes over a prime ideal
 equals the order of the Galois group iff the common ramification index and inertia degree are
-both `1`. -/
+both $`1`. -/
 theorem ncard_primesOver_eq_natCard_iff_of_isGaloisGroup {A B : Type*}
     [CommRing A] [IsDomain A] [CommRing B] [IsDomain B] [Algebra A B] [Module.Finite A B]
     [Module.Flat A B] (G : Type*) [Group G] [MulSemiringAction G B]
@@ -123,11 +129,11 @@ open MulAction
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] (G : Type*) [Group G] [Finite G]
   [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
 
-/-- **Complete splitting through the decomposition group.** If `G` acts on `B` with invariants
-`A`, then the number of primes of `B` over `P` equals the order of `G` exactly when the
-decomposition group `stabilizer G Q` of one prime `Q` over `P` is trivial. This is
-orbit–stabilizer for the transitive action of `G` on the primes over `P`; no hypothesis on the
-residue extensions is needed. -/
+/-- *Complete splitting through the decomposition group.* If {lean}`G` acts on {lean}`B` with
+invariants {lean}`A`, then the number of primes of {lean}`B` over {lean}`P` equals the order of
+{lean}`G` exactly when the decomposition group {lean}`stabilizer G Q` of one prime {lean}`Q` over
+{lean}`P` is trivial. This is orbit–stabilizer for the transitive action of {lean}`G` on the primes
+over {lean}`P`; no hypothesis on the residue extensions is needed. -/
 theorem ncard_primesOver_eq_natCard_iff_stabilizer_eq_bot (P : Ideal A) (Q : Ideal B)
     [Q.IsPrime] [Q.LiesOver P] :
     (P.primesOver B).ncard = Nat.card G ↔ stabilizer G Q = ⊥ := by
@@ -137,9 +143,10 @@ theorem ncard_primesOver_eq_natCard_iff_stabilizer_eq_bot (P : Ideal A) (Q : Ide
   rw [h] at hmul
   exact Nat.eq_of_mul_eq_mul_right Nat.card_pos (by rw [hmul, one_mul])
 
-/-- **Complete splitting through all decomposition groups.** If `G` acts on `B` with invariants
-`A`, then the number of primes of `B` over a prime `P` of `A` equals the order of `G` exactly when
-the decomposition group of every prime over `P` is trivial. -/
+/-- *Complete splitting through all decomposition groups.* If {lean}`G` acts on {lean}`B` with
+invariants {lean}`A`, then the number of primes of {lean}`B` over a prime {lean}`P` of {lean}`A`
+equals the order of {lean}`G` exactly when the decomposition group of every prime over {lean}`P` is
+trivial. -/
 theorem ncard_primesOver_eq_natCard_iff_forall_stabilizer_eq_bot [FaithfulSMul A B]
     (P : Ideal A) [P.IsPrime] :
     (P.primesOver B).ncard = Nat.card G ↔ ∀ Q ∈ P.primesOver B, stabilizer G Q = ⊥ := by
@@ -157,8 +164,8 @@ open MulAction
 variable {A B G : Type*} [CommRing A] [CommRing B] [Algebra A B] [Group G] [Finite G]
   [MulSemiringAction G B] [IsGaloisGroup G A B]
 
-/-- If there are `Nat.card G` primes above `P`, evaluation at `Q` identifies the finite Galois
-group `G` of `B` over `A` with the primes above `P`. -/
+/-- If there are {lean}`Nat.card G` primes above {lean}`P`, evaluation at {lean}`Q` identifies the
+finite Galois group {lean}`G` of {lean}`B` over {lean}`A` with the primes above {lean}`P`. -/
 noncomputable def galEquivPrimesOver (P : Ideal A)
     (Q : P.primesOver B) (hP : (P.primesOver B).ncard = Nat.card G) : G ≃ P.primesOver B := by
   have : Finite (P.primesOver B) := Finite.of_surjective _ (exists_smul_eq G Q)
@@ -179,14 +186,16 @@ theorem galEquivPrimesOver_apply (P : Ideal A)
   simp only [galEquivPrimesOver, Equiv.trans_apply, hmk, Subgroup.quotientEquivOfEq_mk,
     TauCeti.quotientStabilizerEquiv_mk]
 
-/-- The inverse Galois torsor bijection recovers the group element carrying `Q` to `g • Q`. -/
+/-- The inverse Galois torsor bijection recovers the group element carrying {lean}`Q` to
+$`g \cdot Q`. -/
 @[simp]
 theorem galEquivPrimesOver_symm_smul (P : Ideal A)
     (Q : P.primesOver B) (hP : (P.primesOver B).ncard = Nat.card G)
     (g : G) : (P.galEquivPrimesOver Q hP).symm (g • Q) = g := by
   rw [← P.galEquivPrimesOver_apply Q hP, Equiv.symm_apply_apply]
 
-/-- The element assigned to `R` by the inverse torsor bijection carries `Q` to `R`. -/
+/-- The element assigned to {lean}`R` by the inverse torsor bijection carries {lean}`Q` to
+{lean}`R`. -/
 @[simp]
 theorem galEquivPrimesOver_symm_apply_smul (P : Ideal A)
     (Q : P.primesOver B) (hP : (P.primesOver B).ncard = Nat.card G)
@@ -202,10 +211,11 @@ open MulAction
 variable {A B G : Type*} [CommSemiring A] [Semiring B] [Algebra A B] [Group G]
   [MulSemiringAction G B] [SMulCommClass G A B]
 
-/-- **Decomposition groups and the normal core.** If `G` acts on `B` by `A`-algebra
-automorphisms, then the decomposition groups of the primes of `B` above an ideal `p` of `A` all
-lie in a subgroup `H` exactly when they all lie in the normal core of `H`. This holds because
-the decomposition group of `σ • Q` is the conjugate of that of `Q` by `σ`. -/
+/-- *Decomposition groups and the normal core.* If {lean}`G` acts on {lean}`B` by {lean}`A`-algebra
+automorphisms, then the decomposition groups of the primes of {lean}`B` above an ideal {lean}`p` of
+{lean}`A` all lie in a subgroup {lean}`H` exactly when they all lie in the normal core of {lean}`H`.
+This holds because the decomposition group of $`\sigma \cdot Q` is the conjugate of that of $`Q` by
+$`\sigma`. -/
 theorem forall_stabilizer_le_normalCore_iff (p : Ideal A) (H : Subgroup G) :
     (∀ Q ∈ p.primesOver B, stabilizer G Q ≤ H.normalCore) ↔
       ∀ Q ∈ p.primesOver B, stabilizer G Q ≤ H := by
@@ -215,10 +225,10 @@ theorem forall_stabilizer_le_normalCore_iff (p : Ideal A) (H : Subgroup G) :
 
 end Conjugation
 
-/-- **The decomposition group is trivial exactly when `e = f = 1`.** In a finite flat Galois
-extension of domains, the decomposition group of a prime `Q` over `P` is trivial exactly when the
-common ramification index and inertia degree over `P` are both `1`. Unlike
-`Ideal.card_stabilizer_eq`, this needs no separability of the residue extension. -/
+/-- *The decomposition group is trivial exactly when $`e = f = 1`.* In a finite flat Galois
+extension of domains, the decomposition group of a prime {lean}`Q` over {lean}`P` is trivial exactly
+when the common ramification index and inertia degree over {lean}`P` are both $`1`. Unlike
+{name}`Ideal.card_stabilizer_eq`, this needs no separability of the residue extension. -/
 theorem stabilizer_eq_bot_iff_ramificationIdxIn_eq_one_and_inertiaDegIn_eq_one {A B : Type*}
     [CommRing A] [IsDomain A] [CommRing B] [IsDomain B] [Algebra A B] [Module.Finite A B]
     [Module.Flat A B] (G : Type*) [Group G] [Finite G] [MulSemiringAction G B]
@@ -237,8 +247,8 @@ variable {R S G : Type*} [CommRing R] [CommRing S] [Algebra R S] [Group G]
 
 include G
 
-/-- The order of the decomposition group is `e * f`, without a separability hypothesis on the
-residue extension and for an arbitrary prime `P`. -/
+/-- The order of the decomposition group is $`e \cdot f`, without a separability hypothesis on the
+residue extension and for an arbitrary prime {lean}`P`. -/
 theorem card_stabilizer_eq_ramificationIdxIn_mul_inertiaDegIn (p : Ideal R) [p.IsPrime]
     (P : Ideal S) [P.LiesOver p] [P.IsPrime] :
     Nat.card (stabilizer G P) = p.ramificationIdxIn S * p.inertiaDegIn S := by
@@ -258,8 +268,9 @@ theorem card_stabilizer_eq_ramificationIdx_mul_inertiaDeg (P : Ideal S) [P.IsPri
     ← inertiaDegIn_eq_inertiaDeg (P.under R) P G]
   exact card_stabilizer_eq_ramificationIdxIn_mul_inertiaDegIn (G := G) (P.under R) P
 
-/-- For primes `P` and `Q` of `S` lying over the same prime of `R`, the number of elements `g ∈ G`
-sending `P` to `Q` is `P.ramificationIdx R * P.inertiaDeg R`. -/
+/-- For primes {lean}`P` and {lean}`Q` of {lean}`S` lying over the same prime of {lean}`R`, the
+number of elements $`g \in G` sending {lean}`P` to {lean}`Q` is
+{lean}`P.ramificationIdx R * P.inertiaDeg R`. -/
 theorem natCard_smul_eq_eq_ramificationIdx_mul_inertiaDeg (P Q : Ideal S) [P.IsPrime]
     [Q.IsPrime] [Q.LiesOver (P.under R)] :
     Nat.card {g : G // g • P = Q} = P.ramificationIdx R * P.inertiaDeg R := by
@@ -270,10 +281,10 @@ theorem natCard_smul_eq_eq_ramificationIdx_mul_inertiaDeg (P Q : Ideal S) [P.IsP
       rw [mem_stabilizer_iff, Equiv.coe_mulLeft, mul_smul, inv_smul_eq_iff])
   rw [heq, card_stabilizer_eq_ramificationIdx_mul_inertiaDeg (R := R) (G := G) P]
 
-/-- **`e * f = |G|` means `G` fixes the prime.** A prime `P` of `S` has
-`P.ramificationIdx R * P.inertiaDeg R = |G|` exactly when every element of `G` fixes `P`, since its
-decomposition group has order `e * f`. For `P` unramified over `R`, this says that `P` has inertia
-degree `|G|` exactly when `G` fixes it. -/
+/-- *$`e \cdot f = |G|` means {lean}`G` fixes the prime.* A prime {lean}`P` of {lean}`S` has
+{lean}`P.ramificationIdx R * P.inertiaDeg R = Nat.card G` exactly when every element of {lean}`G`
+fixes {lean}`P`, since its decomposition group has order $`e \cdot f`. For {lean}`P` unramified over
+{lean}`R`, this says that {lean}`P` has inertia degree $`|G|` exactly when {lean}`G` fixes it. -/
 theorem ramificationIdx_mul_inertiaDeg_eq_natCard_iff_forall_smul_eq (P : Ideal S) [P.IsPrime] :
     P.ramificationIdx R * P.inertiaDeg R = Nat.card G ↔ ∀ g : G, g • P = P := by
   have := IsGaloisGroup.finite G R S
@@ -283,9 +294,9 @@ theorem ramificationIdx_mul_inertiaDeg_eq_natCard_iff_forall_smul_eq (P : Ideal 
 
 end DecompositionGroup
 
-/-- The cardinality of the inertia subgroup of `P` is the ramification index of `P` over `R`.
-This is `Ideal.card_inertia_eq_ramificationIdxIn` stated with the ramification index of `P`
-itself rather than with `Ideal.ramificationIdxIn` of the ideal below it. -/
+/-- The cardinality of the inertia subgroup of {lean}`P` is the ramification index of {lean}`P` over
+{lean}`R`. This is {name}`Ideal.card_inertia_eq_ramificationIdxIn` stated with the ramification
+index of {lean}`P` itself rather than with {name}`Ideal.ramificationIdxIn` of the ideal below it. -/
 theorem card_inertia_eq_ramificationIdx (R : Type*) {S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [IsDomain R] [IsDomain S] [Module.Finite R S] [Module.Flat R S] (G : Type*)
     [Group G] [MulSemiringAction G S] [IsGaloisGroup G R S] (P : Ideal S) [P.IsPrime]
@@ -295,12 +306,12 @@ theorem card_inertia_eq_ramificationIdx (R : Type*) {S : Type*} [CommRing R] [Co
   (card_inertia_eq_ramificationIdxIn (G := G) (P.under R) P).trans
     (ramificationIdxIn_eq_ramificationIdx (P.under R) P G)
 
-/-- With separable residue field extensions at `p`, the number of cosets of the inertia
-subgroup at `P` in the finite Galois group equals the number of primes above `p` times the
-residue degree of `P`.
+/-- With separable residue field extensions at {lean}`p`, the number of cosets of the inertia
+subgroup at {lean}`P` in the finite Galois group equals the number of primes above {lean}`p` times
+the residue degree of {lean}`P`.
 
-Adapted from the cardinality formula in Axiom Math's `frobeniusQuotientOrder` in
-*DedekindZetaZeroFree*. -/
+Adapted from the cardinality formula in Axiom Math's lemma on the order of the Frobenius quotient in
+_DedekindZetaZeroFree_. -/
 theorem card_quotient_inertia_eq_ncard_primesOver_mul_inertiaDeg
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (P : Ideal S) [P.IsPrime] (p : Ideal R) [p.IsPrime] [P.LiesOver p]
@@ -319,8 +330,8 @@ section Unramified
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
   {G : Type*} [Group G] [MulSemiringAction G S] [SMulCommClass G R S]
 
-/-- **Unramifiedness is invariant under algebra automorphisms.** Translating a prime by an
-`R`-algebra action automorphism preserves unramifiedness over `R`. -/
+/-- *Unramifiedness is invariant under algebra automorphisms.* Translating a prime by an
+{lean}`R`-algebra action automorphism preserves unramifiedness over {lean}`R`. -/
 @[simp]
 theorem isUnramifiedAt_pointwise_smul_iff (Q : Ideal S) [Q.IsPrime] (g : G) :
     Algebra.IsUnramifiedAt R (g • Q) ↔ Algebra.IsUnramifiedAt R Q :=
@@ -329,8 +340,8 @@ theorem isUnramifiedAt_pointwise_smul_iff (Q : Ideal S) [Q.IsPrime] (g : G) :
 
 end Unramified
 
-/-- Unramifiedness at one prime above `p` implies unramifiedness at every prime above `p`
-when the Galois group acts transitively on them. -/
+/-- Unramifiedness at one prime above {lean}`p` implies unramifiedness at every prime above
+{lean}`p` when the Galois group acts transitively on them. -/
 theorem isUnramifiedAt_of_isUnramifiedAt_of_isGaloisGroup
     {A B : Type*} [CommRing A] [CommRing B]
     [Algebra A B] (p : Ideal A) (P Q : Ideal B) [P.IsPrime] [P.LiesOver p]
@@ -344,14 +355,14 @@ section Inertia
 
 variable {S : Type*} [Ring S] {G : Type*} [Group G] [MulSemiringAction G S]
 
-/-- **Inertia is conjugated by the Galois action.** An element `τ` lies in the inertia subgroup of
-the translated ideal `σ • P` exactly when its conjugate `σ⁻¹ τ σ` lies in the inertia subgroup
-of `P`. -/
+/-- *Inertia is conjugated by the Galois action.* An element {lean}`τ` lies in the inertia subgroup
+of the translated ideal $`\sigma \cdot P` exactly when its conjugate $`\sigma^{-1} \tau \sigma` lies
+in the inertia subgroup of {lean}`P`. -/
 theorem mem_inertia_pointwise_smul_iff {σ τ : G} {P : Ideal S} :
     τ ∈ (σ • P).inertia G ↔ σ⁻¹ * τ * σ ∈ P.inertia G := by
   simp [inertia_smul, Subgroup.map_equiv_eq_comap_symm]
 
-/-- **Translation leaves a normal inertia subgroup unchanged.** This applies in particular to
+/-- *Translation leaves a normal inertia subgroup unchanged.* This applies in particular to
 every inertia subgroup of a commutative group. -/
 @[simp]
 theorem inertia_pointwise_smul (σ : G) (P : Ideal S) [(P.inertia G).Normal] :
@@ -360,9 +371,9 @@ theorem inertia_pointwise_smul (σ : G) (P : Ideal S) [(P.inertia G).Normal] :
 
 end Inertia
 
-/-- **The primes over a fixed prime share a normal inertia subgroup.** In a Galois extension, if
-the inertia subgroup of one prime `P` above `p` is normal (for instance when the Galois group is
-commutative), then every prime `Q` above `p` has the same inertia subgroup. -/
+/-- *The primes over a fixed prime share a normal inertia subgroup.* In a Galois extension, if the
+inertia subgroup of one prime {lean}`P` above {lean}`p` is normal (for instance when the Galois
+group is commutative), then every prime {lean}`Q` above {lean}`p` has the same inertia subgroup. -/
 theorem inertia_eq_of_liesOver {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (p : Ideal A) (P Q : Ideal B) [P.IsPrime] [P.LiesOver p] [Q.IsPrime] [Q.LiesOver p]
     (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
@@ -370,9 +381,10 @@ theorem inertia_eq_of_liesOver {A B : Type*} [CommRing A] [CommRing B] [Algebra 
   obtain ⟨σ, rfl⟩ := exists_smul_eq_of_isGaloisGroup p P Q G
   exact (inertia_pointwise_smul σ P).symm
 
-/-- **A normal subgroup containing one inertia subgroup above a prime contains them all.** In a
-Galois extension the primes `P` and `Q` above `p` are conjugate, so their inertia subgroups are
-conjugate, and a normal subgroup such as the kernel of a character is stable under conjugation. -/
+/-- *A normal subgroup containing one inertia subgroup above a prime contains them all.* In a Galois
+extension the primes {lean}`P` and {lean}`Q` above {lean}`p` are conjugate, so their inertia
+subgroups are conjugate, and a normal subgroup such as the kernel of a character is stable under
+conjugation. -/
 theorem inertia_le_of_liesOver {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (p : Ideal A) (P Q : Ideal B) [P.IsPrime] [P.LiesOver p] [Q.IsPrime] [Q.LiesOver p]
     (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
@@ -402,7 +414,7 @@ theorem coe_galRestrict_eq_toRingHom [Algebra.IsAlgebraic K L] (σ : L ≃ₐ[K]
   apply RingOfIntegers.ext
   exact (algebraMap_galRestrict_apply A σ z).trans (algebraMap_smul_eq_apply σ z).symm
 
-/-- The `galRestrict` action on primes above a base ideal agrees with the canonical action on
+/-- The {name}`galRestrict` action on primes above a base ideal agrees with the canonical action on
 their underlying ideals. -/
 @[simp]
 theorem coe_smul_primesOver_ringOfIntegers [FiniteDimensional K L] {p : Ideal A}
@@ -411,9 +423,9 @@ theorem coe_smul_primesOver_ringOfIntegers [FiniteDimensional K L] {p : Ideal A}
   rw [Ideal.coe_smul_primesOver_eq_map_galRestrict, Ideal.pointwise_smul_def,
     coe_galRestrict_eq_toRingHom]
 
-/-- On the prime fiber, the `galRestrict` action agrees with the action induced by the
-canonical automorphism action on the ring of integers. Open the `PrimesOver` scope to use
-this normalization with `simp`. -/
+/-- On the prime fiber, the {name}`galRestrict` action agrees with the action induced by the
+canonical automorphism action on the ring of integers. Use {lit}`open scoped PrimesOver` to
+make this normalization available to {tactic}`simp`. -/
 theorem smul_primesOver_galRestrict_eq [FiniteDimensional K L] [SMulCommClass Gal(L/K) A (𝓞 L)]
     {p : Ideal A} (σ : Gal(L/K)) (P : p.primesOver (𝓞 L)) :
     σ • P = (letI : MulAction Gal(L/K) (p.primesOver (𝓞 L)) :=

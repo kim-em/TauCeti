@@ -14,53 +14,61 @@ import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Analysis.Complex.ReciprocalQuadratic
 import TauCeti.FieldTheory.Minpoly.Inv
 import TauCeti.FieldTheory.Minpoly.IsConjRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Salem numbers
 
-A *Salem number* is a real algebraic integer `τ > 1` all of whose other complex conjugates lie in
-the closed unit disc, at least one of them on the unit circle: every complex root `z ≠ τ` of
-`minpoly ℤ τ` satisfies `‖z‖ ≤ 1`, and some complex root has `‖z‖ = 1`. A conjugate on the circle
-is what separates Salem numbers from Pisot numbers.
+A _Salem number_ is a real algebraic integer $`\tau > 1` all of whose other complex conjugates lie
+in the closed unit disc, at least one of them on the unit circle: every complex root $`z \ne \tau`
+of $`\operatorname{minpoly}(\mathbb{Z}, \tau)` satisfies $`\|z\| \le 1`, and some complex root has
+$`\|z\| = 1`. A conjugate on the circle is what separates Salem numbers from Pisot numbers.
 
-Salem's lemma describes the conjugates exactly. A conjugate `z` on the circle has `z⁻¹ = conj z`
-as another conjugate, so the minimal polynomial is reciprocal and `τ⁻¹` is a conjugate of `τ`.
-Since `τ` is the only conjugate outside the closed disc, `τ⁻¹` is the only one inside the open
-disc, and all the others lie on the circle. They are not real, so they come in pairs `z, conj z`
-and the degree of `τ` is even and at least `4`. In particular the reciprocal quadratic units such
-as `(3 + √5) / 2` are not Salem numbers.
+Salem's lemma describes the conjugates exactly. A conjugate $`z` on the circle has
+$`z^{-1} = \operatorname{conj}(z)` as another conjugate, so the minimal polynomial is reciprocal and
+$`\tau^{-1}` is a conjugate of $`\tau`. Since $`\tau` is the only conjugate outside the closed disc,
+$`\tau^{-1}` is the only one inside the open disc, and all the others lie on the circle. They are
+not real, so they come in pairs $`z, \operatorname{conj}(z)` and the degree of $`\tau` is even and
+at least $`4`. In particular the reciprocal quadratic units such as $`(3 + \sqrt{5}) / 2` are not
+Salem numbers.
 
-These conjugates are what make the Mahler measure of a Salem number equal to the number itself,
-and what relate Salem numbers to the totally real algebraic integers `τ + τ⁻¹`: a root `z` of
-`X² - y X + 1` with `y` real and `|y| ≤ 2` lies on the unit circle
-(`TauCeti.norm_eq_one_of_sq_sub_mul_add_one_eq_zero`).
+These conjugates are what make the Mahler measure of a Salem number equal to the number itself, and
+what relate Salem numbers to the totally real algebraic integers $`\tau + \tau^{-1}`: a root $`z` of
+$`X^2 - y X + 1` with $`y` real and $`|y| \le 2` lies on the unit circle
+({name}`TauCeti.norm_eq_one_of_sq_sub_mul_add_one_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.IsSalem τ`: `τ` is a Salem number.
+* {forward_lean}`TauCeti.IsSalem τ`: $`\tau` is a Salem number.
 
 ## Main results
 
-* `TauCeti.IsSalem.of_monic`: a real root `τ > 1` of a monic integer polynomial, all of whose other
-  complex roots lie in the closed unit disc, with a conjugate on the unit circle, is a Salem number.
-* `TauCeti.IsSalem.not_isPisot`: a Salem number is not a Pisot number.
-* `TauCeti.IsSalem.isConjRoot_inv`: a Salem number `τ` is conjugate to `τ⁻¹`.
-* `TauCeti.IsSalem.reverse_minpoly`: the minimal polynomial of a Salem number is reciprocal,
-  with the plus sign.
-* `TauCeti.IsSalem.norm_eq_one`, `TauCeti.IsSalem.eq_inv_of_norm_lt_one`: the conjugates other
-  than `τ` and `τ⁻¹` lie on the unit circle, and `τ⁻¹` is the only conjugate in the open disc.
-* `TauCeti.IsSalem.ratCast_notMem_aroots_minpoly`: no rational number `r ≤ 1` is a conjugate.
-* `TauCeti.IsSalem.im_ne_zero`: the conjugates on the unit circle are not real.
-* `TauCeti.IsSalem.even_natDegree_minpoly`, `TauCeti.IsSalem.four_le_natDegree_minpoly`: a Salem
-  number has even degree at least `4`.
-* `TauCeti.isSalem_iff`: Salem's lemma, the characterisation of Salem numbers as the real
-  algebraic integers `τ > 1` of degree at least `4`, conjugate to `τ⁻¹`, all of whose other
-  conjugates lie on the unit circle.
+* {forward}`TauCeti.IsSalem.of_monic`: a real root $`\tau > 1` of a monic integer polynomial, all of
+  whose other complex roots lie in the closed unit disc, with a conjugate on the unit circle, is a
+  Salem number.
+* {forward}`TauCeti.IsSalem.not_isPisot`: a Salem number is not a Pisot number.
+* {forward}`TauCeti.IsSalem.isConjRoot_inv`: a Salem number $`\tau` is conjugate to $`\tau^{-1}`.
+* {forward}`TauCeti.IsSalem.reverse_minpoly`: the minimal polynomial of a Salem number is
+  reciprocal, with the plus sign.
+* {forward}`TauCeti.IsSalem.norm_eq_one`, {forward}`TauCeti.IsSalem.eq_inv_of_norm_lt_one`: the
+  conjugates other than $`\tau` and $`\tau^{-1}` lie on the unit circle, and $`\tau^{-1}` is the
+  only conjugate in the open disc.
+* {forward}`TauCeti.IsSalem.ratCast_notMem_aroots_minpoly`: no rational number $`r \le 1` is a
+  conjugate.
+* {forward}`TauCeti.IsSalem.im_ne_zero`: the conjugates on the unit circle are not real.
+* {forward}`TauCeti.IsSalem.even_natDegree_minpoly`,
+  {forward}`TauCeti.IsSalem.four_le_natDegree_minpoly`: a Salem number has even degree at least
+  $`4`.
+* {forward}`TauCeti.isSalem_iff`: Salem's lemma, the characterisation of Salem numbers as the real
+  algebraic integers $`\tau > 1` of degree at least $`4`, conjugate to $`\tau^{-1}`, all of whose
+  other conjugates lie on the unit circle.
 
 ## References
 
-* C. Smyth, *Seventy years of Salem numbers*, Bull. Lond. Math. Soc. 47 (2015), §1 and Lemma 1.
-* C. Smyth, *The Mahler measure of algebraic numbers: a survey* (2008), §§5.1, 8.1.
+* C. Smyth, _Seventy years of Salem numbers_, Bull. Lond. Math. Soc. 47 (2015), §1 and Lemma 1.
+* C. Smyth, _The Mahler measure of algebraic numbers: a survey_ (2008), §§5.1, 8.1.
 -/
 
 public section
@@ -69,49 +77,50 @@ open Polynomial
 
 namespace TauCeti
 
-/-- A real number `τ` is a *Salem number* if it is an algebraic integer, `1 < τ`, every other
-complex conjugate of `τ`, that is, every complex root `z ≠ τ` of `minpoly ℤ τ`, satisfies
-`‖z‖ ≤ 1`, and some complex conjugate of `τ` lies on the unit circle. -/
+/-- A real number {lean}`τ` is a _Salem number_ if it is an algebraic integer, $`1 < \tau`, every
+other complex conjugate of {lean}`τ`, that is, every complex root $`z \ne \tau` of
+{lean}`minpoly ℤ τ`, satisfies $`\|z\| \le 1`, and some complex conjugate of {lean}`τ` lies on the
+unit circle. -/
 structure IsSalem (τ : ℝ) : Prop where
   /-- A Salem number is an algebraic integer. -/
   isIntegral : IsIntegral ℤ τ
-  /-- A Salem number is greater than `1`. -/
+  /-- A Salem number is greater than $`1`. -/
   one_lt : 1 < τ
   /-- Every conjugate of a Salem number other than itself lies in the closed unit disc. -/
   norm_le_one ⦃z : ℂ⦄ : z ∈ (minpoly ℤ τ).aroots ℂ → z ≠ τ → ‖z‖ ≤ 1
   /-- Some conjugate of a Salem number lies on the unit circle. -/
   exists_norm_eq_one : ∃ z ∈ (minpoly ℤ τ).aroots ℂ, ‖z‖ = 1
 
-/-- For real `τ > 1`, `τ⁻¹` lies in the open unit disc. -/
+/-- For real $`\tau > 1`, $`\tau^{-1}` lies in the open unit disc. -/
 private theorem norm_inv_ofReal_lt_one {τ : ℝ} (h1 : 1 < τ) : ‖(τ : ℂ)⁻¹‖ < 1 := by
   rw [norm_inv, Complex.norm_of_nonneg (zero_le_one.trans h1.le)]
   exact inv_lt_one_of_one_lt₀ h1
 
-/-- For real `τ > 1`, `τ` and `τ⁻¹` are distinct complex numbers. -/
+/-- For real $`\tau > 1`, {lean}`τ` and $`\tau^{-1}` are distinct complex numbers. -/
 private theorem ofReal_ne_inv {τ : ℝ} (h1 : 1 < τ) : (τ : ℂ) ≠ (τ : ℂ)⁻¹ := fun he ↦ by
   have := norm_inv_ofReal_lt_one h1
   rw [← he, Complex.norm_of_nonneg (zero_le_one.trans h1.le)] at this
   exact this.not_gt h1
 
-/-- For real `τ > 1`, no point of the closed unit disc is `τ`. -/
+/-- For real $`\tau > 1`, no point of the closed unit disc is {lean}`τ`. -/
 private theorem ne_ofReal_of_norm_le_one {τ : ℝ} (h1 : 1 < τ) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     z ≠ τ := by
   rintro rfl
   rw [Complex.norm_of_nonneg (zero_le_one.trans h1.le)] at hz
   exact hz.not_gt h1
 
-/-- An algebraic integer `τ` is a complex root of its minimal polynomial. -/
+/-- An algebraic integer {lean}`τ` is a complex root of its minimal polynomial. -/
 private theorem ofReal_mem_aroots_minpoly {τ : ℝ} (hint : IsIntegral ℤ τ) :
     (τ : ℂ) ∈ (minpoly ℤ τ).aroots ℂ :=
   (isConjRoot_algebraMap_iff_mem_minpoly_aroots_of_isIntegrallyClosed (K := ℚ) hint).mp .refl
 
-/-- An algebraic integer `τ` is the only rational complex root of its minimal polynomial. -/
+/-- An algebraic integer {lean}`τ` is the only rational complex root of its minimal polynomial. -/
 private theorem eq_of_ratCast_mem_aroots_minpoly {τ : ℝ} (hint : IsIntegral ℤ τ) {r : ℚ}
     (hr : (r : ℂ) ∈ (minpoly ℤ τ).aroots ℂ) : τ = r := by
   simpa using eq_algebraMap_of_algebraMap_mem_minpoly_aroots (T := ℂ) (r := r) hint
     (by simpa using hr)
 
-/-- A real root `τ` of a monic integer polynomial is an algebraic integer. -/
+/-- A real root {lean}`τ` of a monic integer polynomial is an algebraic integer. -/
 private theorem isIntegral_of_aeval_eq_zero {τ : ℝ} {P : ℤ[X]} (hP : P.Monic)
     (hτ : aeval τ P = 0) : IsIntegral ℤ τ :=
   ⟨P, hP, by rwa [← aeval_def]⟩
@@ -120,10 +129,10 @@ namespace IsSalem
 
 variable {τ : ℝ}
 
-/-- A real root `τ > 1` of a monic integer polynomial `P`, all of whose complex roots other than
-`τ` lie in the closed unit disc, is a Salem number if some conjugate of `τ` lies on the unit
-circle. The polynomial `P` need not be irreducible, and the bound only concerns the roots
-different from `τ`. -/
+/-- A real root $`\tau > 1` of a monic integer polynomial {lean}`P`, all of whose complex roots
+other than {lean}`τ` lie in the closed unit disc, is a Salem number if some conjugate of {lean}`τ`
+lies on the unit circle. The polynomial {lean}`P` need not be irreducible, and the bound only
+concerns the roots different from {lean}`τ`. -/
 theorem of_monic {P : ℤ[X]} (hP : P.Monic) (hτ : aeval τ P = 0) (h1 : 1 < τ)
     (hroots : ∀ z ∈ P.aroots ℂ, z ≠ τ → ‖z‖ ≤ 1)
     (hcirc : ∃ z ∈ (minpoly ℤ τ).aroots ℂ, ‖z‖ = 1) : IsSalem τ := by
@@ -133,7 +142,7 @@ theorem of_monic {P : ℤ[X]} (hP : P.Monic) (hτ : aeval τ P = 0) (h1 : 1 < τ
 private theorem ne_zero (h : IsSalem τ) : τ ≠ 0 :=
   (zero_lt_one.trans h.one_lt).ne'
 
-/-- No rational number `r ≤ 1`, such as `0` or `±1`, is a conjugate of a Salem number. -/
+/-- No rational number $`r \le 1`, such as $`0` or $`\pm1`, is a conjugate of a Salem number. -/
 theorem ratCast_notMem_aroots_minpoly (h : IsSalem τ) {r : ℚ} (hr : r ≤ 1) :
     (r : ℂ) ∉ (minpoly ℤ τ).aroots ℂ := fun hmem ↦ by
   have := eq_of_ratCast_mem_aroots_minpoly h.isIntegral hmem
@@ -147,7 +156,7 @@ theorem not_isPisot (h : IsSalem τ) : ¬IsPisot τ := by
   obtain ⟨z, hz, h1⟩ := h.exists_norm_eq_one
   exact (hp.norm_lt_one hz (ne_ofReal_of_norm_le_one h.one_lt h1.le)).ne h1
 
-/-- A Salem number `τ` is conjugate to `τ⁻¹` over `ℚ`. -/
+/-- A Salem number {lean}`τ` is conjugate to $`\tau^{-1}` over $`\mathbb{Q}`. -/
 theorem isConjRoot_inv (h : IsSalem τ) : IsConjRoot ℚ τ τ⁻¹ := by
   -- Complex conjugation maps a conjugate `z` of `τ` on the unit circle to the conjugate
   -- `conj z = z⁻¹`, so `τ` and `τ⁻¹` are both conjugate to `z⁻¹`.
@@ -163,7 +172,7 @@ theorem isConjRoot_inv (h : IsSalem τ) : IsConjRoot ℚ τ τ⁻¹ := by
     (f := (Complex.ofRealAm.restrictScalars ℚ : ℝ →ₐ[ℚ] ℂ)) Complex.ofReal_injective]
   simpa using hconj.trans hz.inv.symm
 
-/-- The minimal polynomial `P` of a Salem number is reciprocal: `X ^ d P(1 / X) = P`, with the
+/-- The minimal polynomial $`P` of a Salem number is reciprocal: $`X^d P(1 / X) = P`, with the
 plus sign. -/
 theorem reverse_minpoly (h : IsSalem τ) : (minpoly ℤ τ).reverse = minpoly ℤ τ := by
   refine ((isConjRoot_inv_iff_reverse_minpoly_eq_or_eq_neg (K := ℚ) h.isIntegral
@@ -172,7 +181,8 @@ theorem reverse_minpoly (h : IsSalem τ) : (minpoly ℤ τ).reverse = minpoly �
   rw [(TauCeti.minpoly.reverse_eq_neg_iff h.isIntegral two_ne_zero).mp hneg] at hτ
   simpa [sub_eq_zero] using hτ
 
-/-- Every conjugate of a Salem number `τ` other than `τ` and `τ⁻¹` lies on the unit circle. -/
+/-- Every conjugate of a Salem number {lean}`τ` other than {lean}`τ` and $`\tau^{-1}` lies on the
+unit circle. -/
 theorem norm_eq_one (h : IsSalem τ) {z : ℂ} (hz : z ∈ (minpoly ℤ τ).aroots ℂ) (hzτ : z ≠ τ)
     (hzτ' : z ≠ (τ : ℂ)⁻¹) : ‖z‖ = 1 := by
   refine (h.norm_le_one hz hzτ).antisymm (not_lt.mp fun hlt ↦ hzτ' ?_)
@@ -186,7 +196,7 @@ theorem norm_eq_one (h : IsSalem τ) {z : ℂ} (hz : z ∈ (minpoly ℤ τ).aroo
   rw [norm_inv] at hle
   exact (one_lt_inv₀ (norm_pos_iff.mpr hz0)).mpr hlt |>.not_ge hle
 
-/-- `τ⁻¹` is the only conjugate of a Salem number `τ` in the open unit disc. -/
+/-- $`\tau^{-1}` is the only conjugate of a Salem number {lean}`τ` in the open unit disc. -/
 theorem eq_inv_of_norm_lt_one (h : IsSalem τ) {z : ℂ} (hz : z ∈ (minpoly ℤ τ).aroots ℂ)
     (hz1 : ‖z‖ < 1) : z = (τ : ℂ)⁻¹ := by
   by_contra hne
@@ -216,7 +226,7 @@ theorem even_natDegree_minpoly (h : IsSalem τ) : Even (minpoly ℤ τ).natDegre
   refine (neg_one_pow_eq_one_iff_even (by norm_num)).mp (mul_left_cancel₀ hne ?_)
   rw [key, mul_one]
 
-/-- A Salem number has degree at least `4`. -/
+/-- A Salem number has degree at least $`4`. -/
 theorem four_le_natDegree_minpoly (h : IsSalem τ) : 4 ≤ (minpoly ℤ τ).natDegree := by
   -- `τ`, `τ⁻¹` and a conjugate on the unit circle are three distinct conjugates, and the degree
   -- is even.
@@ -240,9 +250,9 @@ theorem four_le_natDegree_minpoly (h : IsSalem τ) : 4 ≤ (minpoly ℤ τ).natD
 
 end IsSalem
 
-/-- **Salem's lemma.** A real number `τ` is a Salem number if and only if it is an algebraic
-integer, `1 < τ`, its degree is at least `4`, it is conjugate to `τ⁻¹`, and every complex
-conjugate of `τ` other than `τ` and `τ⁻¹` lies on the unit circle. -/
+/-- *Salem's lemma.* A real number {lean}`τ` is a Salem number if and only if it is an algebraic
+integer, $`1 < \tau`, its degree is at least $`4`, it is conjugate to $`\tau^{-1}`, and every
+complex conjugate of {lean}`τ` other than {lean}`τ` and $`\tau^{-1}` lies on the unit circle. -/
 theorem isSalem_iff {τ : ℝ} :
     IsSalem τ ↔ IsIntegral ℤ τ ∧ 1 < τ ∧ 4 ≤ (minpoly ℤ τ).natDegree ∧ IsConjRoot ℚ τ τ⁻¹ ∧
       ∀ z ∈ (minpoly ℤ τ).aroots ℂ, z ≠ τ → z ≠ (τ : ℂ)⁻¹ → ‖z‖ = 1 := by
@@ -292,16 +302,16 @@ example : ¬IsSalem ((3 + √5) / 2) := by
   have h2 : (X ^ 2 - 3 * X + 1 : ℤ[X]).natDegree = 2 := by compute_degree!
   linarith [h.four_le_natDegree_minpoly]
 
-/-- `X ^ 4 - 3 X ^ 3 + 3 X ^ 2 - 3 X + 1` factors as `(X ^ 2 - y X + 1) (X ^ 2 - y' X + 1)` when
-`y + y' = 3` and `y y' = 1`. -/
+/-- $`X^4 - 3 X^3 + 3 X^2 - 3 X + 1` factors as $`(X^2 - y X + 1) (X^2 - y' X + 1)` when
+$`y + y' = 3` and {lean}`y * y' = 1`. -/
 private theorem quartic_eq_mul {y y' : ℝ} (hs : y + y' = 3) (hp : y * y' = 1) (z : ℂ) :
     z ^ 4 - 3 * z ^ 3 + 3 * z ^ 2 - 3 * z + 1 = (z ^ 2 - y * z + 1) * (z ^ 2 - y' * z + 1) := by
   have hs' : (y : ℂ) + y' = 3 := by exact_mod_cast hs
   have hp' : (y : ℂ) * y' = 1 := by exact_mod_cast hp
   linear_combination (z ^ 3 + z) * hs' - z ^ 2 * hp'
 
-/-- A root of `(X ^ 2 - φ ^ 2 X + 1) (X ^ 2 - ψ ^ 2 X + 1)` is a root `τ` of the first factor,
-its inverse `τ⁻¹`, or a point of the unit circle. -/
+/-- A root of $`(X^2 - \varphi^2 X + 1) (X^2 - \psi^2 X + 1)` is a root {lean}`τ` of the first
+factor, its inverse $`\tau^{-1}`, or a point of the unit circle. -/
 private theorem eq_or_eq_inv_or_norm_eq_one {τ : ℝ} (hτ0 : τ ≠ 0) (hτinv : τ + τ⁻¹ = φ + 1)
     {z : ℂ} (hz : (z ^ 2 - (φ + 1 : ℝ) * z + 1) * (z ^ 2 - (ψ + 1 : ℝ) * z + 1) = 0) :
     z = τ ∨ z = (τ : ℂ)⁻¹ ∨ ‖z‖ = 1 := by
@@ -316,8 +326,8 @@ private theorem eq_or_eq_inv_or_norm_eq_one {τ : ℝ} (hτ0 : τ ≠ 0) (hτinv
     rw [abs_le]
     constructor <;> linarith [neg_one_lt_goldenConj, goldenConj_neg]
 
-/-- If the only complex conjugates of a real algebraic integer `τ > 1` are `τ` and `τ⁻¹`, then
-`τ + τ⁻¹` is rational, as the sum of the conjugates is an integer. -/
+/-- If the only complex conjugates of a real algebraic integer $`\tau > 1` are {lean}`τ` and
+$`\tau^{-1}`, then $`\tau + \tau^{-1}` is rational, as the sum of the conjugates is an integer. -/
 private theorem exists_add_inv_eq_ratCast {τ : ℝ} (hint : IsIntegral ℤ τ) (h1 : 1 < τ)
     (h : ∀ z ∈ (minpoly ℤ τ).aroots ℂ, z = τ ∨ z = (τ : ℂ)⁻¹) : ∃ q : ℚ, τ + τ⁻¹ = q := by
   have hnodup := nodup_aroots_minpoly_of_isIntegrallyClosed (K := ℚ) (T := ℂ) hint
@@ -351,9 +361,10 @@ private theorem exists_add_inv_eq_ratCast {τ : ℝ} (hint : IsIntegral ℤ τ) 
     have hτc : τ = c := by exact_mod_cast hc
     exact ⟨c + (c : ℚ)⁻¹, by rw [hτc]; push_cast; ring⟩
 
-/-- A real root `τ > 1` of `X ^ 2 - φ ^ 2 X + 1`, where `φ ^ 2 = φ + 1 = (3 + √5) / 2`, is a Salem
-number. It is a root of `X ^ 4 - 3 X ^ 3 + 3 X ^ 2 - 3 X + 1`, whose other roots are `τ⁻¹` and the
-two roots of `X ^ 2 - ψ ^ 2 X + 1`, which lie on the unit circle as `0 < ψ ^ 2 = ψ + 1 < 2`. -/
+/-- A real root $`\tau > 1` of $`X^2 - \varphi^2 X + 1`, where
+$`\varphi^2 = \varphi + 1 = (3 + \sqrt{5}) / 2`, is a Salem number. It is a root of
+$`X^4 - 3 X^3 + 3 X^2 - 3 X + 1`, whose other roots are $`\tau^{-1}` and the two roots of
+$`X^2 - \psi^2 X + 1`, which lie on the unit circle as $`0 < \psi^2 = \psi + 1 < 2`. -/
 private theorem isSalem_of_sq_sub_mul_add_one_eq_zero {τ : ℝ} (h1 : 1 < τ)
     (hτ : τ ^ 2 - (φ + 1) * τ + 1 = 0) : IsSalem τ := by
   have hs : (φ + 1) + (ψ + 1) = 3 := by linarith [goldenRatio_add_goldenConj]

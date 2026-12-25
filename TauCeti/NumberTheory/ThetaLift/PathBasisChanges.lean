@@ -8,21 +8,24 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Admissible basis changes on two halves of a theta-lift path
 
-The nodes of each half are indexed by `Option ι`, with `none` the common diagonal position
-and `some i` the other positions, including the outer end of a nonempty half. At the diagonal,
-the enlarged space has the smaller space as a coordinate summand. Its basis change must be
-the smaller basis change extended by the identity. At the other positions one prescribes
-independent subgroups: for instance the trivial group at a principal-level end and the full
-group at an unconstrained interior node.
+The nodes of each half are indexed by {forward_lean}`Option ι`, with {name}`Option.none` the
+common diagonal position and the values of {name}`Option.some` the other positions, including
+the outer end of a nonempty half. At the diagonal, the enlarged space has the smaller space as
+a coordinate summand. Its basis change must be the smaller basis change extended by the
+identity. At the other positions one prescribes independent subgroups: for instance the trivial
+group at a principal-level end and the full group at an unconstrained interior node.
 
-This describes the admissible families in `New.Data.IsPathDatum` in
-[lsernau/grh-lean, `New/Determinant/AuxiliaryForms/PathData.lean`][short-proof]. The product
+This describes the admissible families in [New.Data.IsPathDatum][IsPathDatum-533] in
+[lsernau/grh-lean, New/Determinant/AuxiliaryForms/PathData.lean][short-proof]. The product
 formula for their order counts the common diagonal change only once.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/PathData.lean
+[IsPathDatum-533]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/PathData.lean#L533
 -/
 
 public section
@@ -37,7 +40,7 @@ variable {R : Type*} [Ring R] {ι : Type*} {r : Bool × Option ι → ℕ}
   (K : ∀ v : Bool × ι, Subgroup (GL (Fin (r (v.1, some v.2))) R))
 
 /-- The subgroup of admissible basis changes of the two halves, with the smaller diagonal
-restricted to `H` and nondiagonal nodes restricted independently by `K`. -/
+restricted to {lean}`H` and nondiagonal nodes restricted independently by {lean}`K`. -/
 def admissiblePathBasisChanges : Subgroup (∀ v : Bool × Option ι, GL (Fin (r v)) R) :=
   let base := Pi.evalMonoidHom (fun v ↦ GL (Fin (r v)) R) (false, none)
   let enlarged := Pi.evalMonoidHom (fun v ↦ GL (Fin (r v)) R) (true, none)

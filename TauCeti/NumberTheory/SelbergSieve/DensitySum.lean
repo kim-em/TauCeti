@@ -10,48 +10,54 @@ public import Mathlib.NumberTheory.PrimeCounting
 import TauCeti.Analysis.SpecialFunctions.Exp.Chord
 import TauCeti.Data.Nat.Squarefree
 import TauCeti.NumberTheory.ArithmeticFunction.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Greaves's lower bound for Selberg's density sum
 
-Let `P` be a finite set of primes and `κ` a function with `0 ≤ κ(p) < p` for `p ∈ P`. Selberg's
-sieve with sifting density `κ(p) / p` at the primes of `P` and level `y` has, as the denominator
-of its main term, the density sum
+Let $`P` be a finite set of primes and $`\kappa` a function with $`0 \le \kappa(p) < p` for
+$`p \in P`. Selberg's sieve with sifting density $`\kappa(p) / p` at the primes of $`P` and level
+$`y` has, as the denominator of its main term, the density sum
 
-`G(y) = ∑_{d ∣ ∏ P, d ≤ y} g(d)`, where `g(d) = ∏_{p ∣ d} κ(p) / (p - κ(p))`.
+$`G(y) = \sum_{d \mid \prod P,\, d \le y} g(d)`, where
+$`g(d) = \prod_{p \mid d} \kappa(p) / (p - \kappa(p))`.
 
-Without the truncation `d ≤ y` this sum is the Euler product
-`G = ∏_{p ∈ P} (1 + g(p)) = ∏_{p ∈ P} (1 - κ(p) / p)⁻¹`. Greaves's bound says how much of `G` the
-truncation keeps: if the primes of `P` are at most `z > 1`, `∑_{p ∈ P} κ(p) log p / p ≤ B log z`
-and `s ≥ 2B`, then
+Without the truncation $`d \le y` this sum is the Euler product
+$`G = \prod_{p \in P} (1 + g(p)) = \prod_{p \in P} (1 - \kappa(p) / p)^{-1}`. Greaves's bound says
+how much of $`G` the truncation keeps: if the primes of $`P` are at most $`z > 1`,
+$`\sum_{p \in P} \kappa(p) \log p / p \le B \log z` and $`s \ge 2B`, then
 
-`G(z ^ (s / 2)) ≥ (1 - exp (-((s / 2) log (s / (2B)) - s / 2 + B))) G`.
+$`G(z^{s / 2}) \ge (1 - \exp (-((s / 2) \log (s / (2B)) - s / 2 + B))) G`.
 
-For instance, with `κ(p) = 1` at the primes below `z` the sum `G(y)` is Selberg's diagonal sum
-`∑_{d ≤ y, d ∣ ∏_{p < z} p} μ(d)² / φ(d)`, and the bound compares it with `∏_{p < z} (1 - 1 / p)⁻¹`.
+For instance, with $`\kappa(p) = 1` at the primes below $`z` the sum $`G(y)` is Selberg's diagonal
+sum $`\sum_{d \le y,\, d \mid \prod_{p < z} p} \mu(d)^2 / \varphi(d)`, and the bound compares it
+with $`\prod_{p < z} (1 - 1 / p)^{-1}`.
 
-The proof is Rankin's method. The divisors `d > y` contribute at most
-`y ^ (-σ) ∏_{p ∈ P} (1 + g(p) p ^ σ)` for every `σ ≥ 0`
-(`TauCeti.sum_powerset_filter_lt_prod_le_exp_mul_prod`). Each factor is
-`(1 - κ(p) / p)⁻¹ (1 + (κ(p) / p) (p ^ σ - 1))`, and since `(p ^ σ - 1) / log p` increases with
-`p` (the chord bound `Real.exp_mul_le_add_mul`), the product of the second factors is at
-most `exp (B (z ^ σ - 1))`. The choice `z ^ σ = s / (2B)` gives the bound.
+The proof is Rankin's method. The divisors $`d > y` contribute at most
+$`y^{-\sigma} \prod_{p \in P} (1 + g(p) p^{\sigma})` for every $`\sigma \ge 0`
+({name}`TauCeti.sum_powerset_filter_lt_prod_le_exp_mul_prod`). Each factor is
+$`(1 - \kappa(p) / p)^{-1} (1 + (\kappa(p) / p) (p^{\sigma} - 1))`, and since
+$`(p^{\sigma} - 1) / \log p` increases with $`p` (the chord bound {name}`Real.exp_mul_le_add_mul`),
+the product of the second factors is at most $`\exp (B (z^{\sigma} - 1))`. The choice
+$`z^{\sigma} = s / (2B)` gives the bound.
 
 ## Main results
 
-* `TauCeti.sum_divisors_prod_div_sub_eq_prod_inv`: the untruncated density sum is the Euler
+* {forward}`TauCeti.sum_divisors_prod_div_sub_eq_prod_inv`: the untruncated density sum is the Euler
   product.
-* `TauCeti.one_sub_exp_mul_prod_inv_le_sum_divisors_prod`: Greaves's bound for a finite set of
-  primes at most `z`.
-* `TauCeti.one_sub_exp_mul_prod_primesBelow_inv_le_sum_divisors_prod`: the case of all the primes
-  below `z`.
+* {forward}`TauCeti.one_sub_exp_mul_prod_inv_le_sum_divisors_prod`: Greaves's bound for a finite set
+  of primes at most $`z`.
+* {forward}`TauCeti.one_sub_exp_mul_prod_primesBelow_inv_le_sum_divisors_prod`: the case of all the
+  primes below $`z`.
 
 ## References
 
-* G. Greaves, *Sieves in Number Theory*, Springer, 2001, Theorem 1, p. 52.
-* A. de Camargo, O. Ramaré, D. Benielli (eds.), *TME-EMT* (Explicit Multiplicative Estimates),
+* G. Greaves, _Sieves in Number Theory_, Springer, 2001, Theorem 1, p. 52.
+* A. de Camargo, O. Ramaré, D. Benielli (eds.), _TME-EMT_ (Explicit Multiplicative Estimates),
   wiki page on sieve bounds, which quotes Greaves's bound.
-* R. A. Rankin, *The difference between consecutive prime numbers*, J. London Math. Soc. 13
+* R. A. Rankin, _The difference between consecutive prime numbers_, J. London Math. Soc. 13
   (1938), 242–247.
 -/
 
@@ -63,16 +69,17 @@ namespace TauCeti
 
 variable {P : Finset ℕ} {κ : ℕ → ℝ}
 
-/-- The Euler factor `(1 - κ / p)⁻¹` is nonnegative for `κ ≤ p`. -/
+/-- The Euler factor $`(1 - \kappa / p)^{-1}` is nonnegative for $`\kappa \le p`. -/
 private theorem inv_one_sub_div_nonneg {p κ : ℝ} (hκp : κ ≤ p) (hp : 0 < p) :
     0 ≤ (1 - κ / p)⁻¹ :=
   inv_nonneg.2 (sub_nonneg.2 ((div_le_one hp).2 hκp))
 
-/-- The density `κ / (p - κ)` at a prime is nonnegative for `0 ≤ κ < p`. -/
+/-- The density $`\kappa / (p - \kappa)` at a prime is nonnegative for $`0 \le \kappa < p`. -/
 private theorem div_sub_nonneg {p κ : ℝ} (hκ : 0 ≤ κ) (hκp : κ < p) : 0 ≤ κ / (p - κ) :=
   div_nonneg hκ (sub_pos.2 hκp).le
 
-/-- The local factor of the density sum: `1 + κ / (p - κ) = (1 - κ / p)⁻¹` for `κ < p`. -/
+/-- The local factor of the density sum: $`1 + \kappa / (p - \kappa) = (1 - \kappa / p)^{-1}` for
+$`\kappa < p`. -/
 private theorem one_add_div_sub_eq_inv_one_sub_div {p κ : ℝ} (hκp : κ < p) (hp : 0 < p) :
     1 + κ / (p - κ) = (1 - κ / p)⁻¹ := by
   have h : p - κ ≠ 0 := (sub_pos.2 hκp).ne'
@@ -80,7 +87,7 @@ private theorem one_add_div_sub_eq_inv_one_sub_div {p κ : ℝ} (hκp : κ < p) 
   ring
 
 /-- The local factor of the tilted product:
-`1 + (κ / (p - κ)) X ≤ (1 - κ / p)⁻¹ exp ((κ / p) (X - 1))`. -/
+$`1 + (\kappa / (p - \kappa)) X \le (1 - \kappa / p)^{-1} \exp ((\kappa / p) (X - 1))`. -/
 private theorem one_add_div_sub_mul_le_inv_one_sub_div_mul_exp {p κ X : ℝ} (hκ : 0 ≤ κ)
     (hκp : κ < p) : 1 + κ / (p - κ) * X ≤ (1 - κ / p)⁻¹ * exp (κ / p * (X - 1)) := by
   have hp : 0 < p := hκ.trans_lt hκp
@@ -91,8 +98,9 @@ private theorem one_add_div_sub_mul_le_inv_one_sub_div_mul_exp {p κ X : ℝ} (h
   refine mul_le_mul_of_nonneg_left ?_ (inv_one_sub_div_nonneg hκp.le hp)
   linarith [add_one_le_exp (κ / p * (X - 1))]
 
-/-- Without truncation, the density sum of a finite set `P` of primes is its Euler product:
-`∑_{d ∣ ∏ P} ∏_{p ∣ d} κ(p) / (p - κ(p)) = ∏_{p ∈ P} (1 - κ(p) / p)⁻¹` when `κ(p) < p` on `P`. -/
+/-- Without truncation, the density sum of a finite set {lean}`P` of primes is its Euler product:
+$`\sum_{d \mid \prod P} \prod_{p \mid d} \kappa(p) / (p - \kappa(p)) = \prod_{p \in P} (1 - \kappa(p) / p)^{-1}`
+when $`\kappa(p) < p` on {lean}`P`. -/
 theorem sum_divisors_prod_div_sub_eq_prod_inv (hP : ∀ p ∈ P, p.Prime)
     (hκp : ∀ p ∈ P, κ p < p) :
     ∑ d ∈ (∏ p ∈ P, p).divisors, ∏ p ∈ d.primeFactors, κ p / (p - κ p) =
@@ -102,9 +110,10 @@ theorem sum_divisors_prod_div_sub_eq_prod_inv (hP : ∀ p ∈ P, p.Prime)
   exact prod_congr rfl fun p hp ↦ one_add_div_sub_eq_inv_one_sub_div (hκp p hp)
     (by exact_mod_cast (hP p hp).pos)
 
-/-- The tilted Euler product of Rankin's method: for `σ ≥ 0`,
-`∏_{p ∈ P} (1 + g(p) p ^ σ) ≤ exp (B (z ^ σ - 1)) ∏_{p ∈ P} (1 - κ(p) / p)⁻¹` when the primes of `P`
-are at most `z` and `∑_{p ∈ P} κ(p) log p / p ≤ B log z`. -/
+/-- The tilted Euler product of Rankin's method: for $`\sigma \ge 0`,
+$`\prod_{p \in P} (1 + g(p) p^{\sigma}) \le \exp (B (z^{\sigma} - 1)) \prod_{p \in P} (1 - \kappa(p) / p)^{-1}`
+when the primes of {lean}`P` are at most {lean}`z` and
+$`\sum_{p \in P} \kappa(p) \log p / p \le B \log z`. -/
 private theorem prod_one_add_div_sub_mul_exp_le (hP : ∀ p ∈ P, p.Prime) (hκ0 : ∀ p ∈ P, 0 ≤ κ p)
     (hκp : ∀ p ∈ P, κ p < p) {z B σ : ℝ} (hz : 1 < z) (hPz : ∀ p ∈ P, (p : ℝ) ≤ z)
     (hsum : ∑ p ∈ P, κ p * log p / p ≤ B * log z) (hσ : 0 ≤ σ) :
@@ -146,8 +155,8 @@ private theorem prod_one_add_div_sub_mul_exp_le (hP : ∀ p ∈ P, p.Prime) (hκ
         exact mul_le_mul_of_nonneg_right (exp_le_exp.2 hexp) (prod_nonneg fun p hp ↦
           inv_one_sub_div_nonneg (hκp p hp).le (by exact_mod_cast (hP p hp).pos))
 
-/-- The upper tail of the density sum: the divisors `d > z ^ (s / 2)` of `∏ P` carry at most
-`exp (-((s / 2) log (s / (2B)) - s / 2 + B))` times the full Euler product. -/
+/-- The upper tail of the density sum: the divisors $`d > z^{s / 2}` of {lean}`∏ p ∈ P, p` carry at
+most $`\exp (-((s / 2) \log (s / (2B)) - s / 2 + B))` times the full Euler product. -/
 private theorem sum_divisors_filter_lt_prod_div_sub_le (hP : ∀ p ∈ P, p.Prime)
     (hκ0 : ∀ p ∈ P, 0 ≤ κ p) (hκp : ∀ p ∈ P, κ p < p) {z B s : ℝ} (hz : 1 < z)
     (hPz : ∀ p ∈ P, (p : ℝ) ≤ z) (hB : 0 < B) (hsum : ∑ p ∈ P, κ p * log p / p ≤ B * log z)
@@ -189,15 +198,15 @@ private theorem sum_divisors_filter_lt_prod_div_sub_le (hP : ∀ p ∈ P, p.Prim
         field_simp
         ring
 
-/-- **Greaves's lower bound for Selberg's density sum.** Let `P` be a finite set of primes at
-most `z > 1` and `κ` a function with `0 ≤ κ(p) < p` on `P`, and suppose that
-`∑_{p ∈ P} κ(p) log p / p ≤ B log z` and `2B ≤ s`. Then the divisors `d ≤ z ^ (s / 2)` of
-`∏_{p ∈ P} p` carry at least the proportion `1 - exp (-((s / 2) log (s / (2B)) - s / 2 + B))` of
-the Euler product:
-`(1 - exp (-((s / 2) log (s / (2B)) - s / 2 + B))) ∏_{p ∈ P} (1 - κ(p) / p)⁻¹ ≤`
-`∑_{d ∣ ∏ P, d ≤ z ^ (s / 2)} ∏_{p ∣ d} κ(p) / (p - κ(p))`.
+/-- *Greaves's lower bound for Selberg's density sum.* Let {lean}`P` be a finite set of primes at
+most $`z > 1` and {lean}`κ` a function with $`0 \le \kappa(p) < p` on {lean}`P`, and suppose that
+$`\sum_{p \in P} \kappa(p) \log p / p \le B \log z` and $`2B \le s`. Then the divisors
+$`d \le z^{s / 2}` of $`\prod_{p \in P} p` carry at least the proportion
+$`1 - \exp (-((s / 2) \log (s / (2B)) - s / 2 + B))` of the Euler product:
+$`(1 - \exp (-((s / 2) \log (s / (2B)) - s / 2 + B))) \prod_{p \in P} (1 - \kappa(p) / p)^{-1} \le`
+$`\sum_{d \mid \prod P,\, d \le z^{s / 2}} \prod_{p \mid d} \kappa(p) / (p - \kappa(p))`.
 
-The constant `B` is necessarily nonnegative; for `B = 0` the left side is nonpositive. -/
+The constant {lean}`B` is necessarily nonnegative; for $`B = 0` the left side is nonpositive. -/
 theorem one_sub_exp_mul_prod_inv_le_sum_divisors_prod (hP : ∀ p ∈ P, p.Prime)
     (hκ0 : ∀ p ∈ P, 0 ≤ κ p) (hκp : ∀ p ∈ P, κ p < p) {z B s : ℝ} (hz : 1 < z)
     (hPz : ∀ p ∈ P, (p : ℝ) ≤ z) (hsum : ∑ p ∈ P, κ p * log p / p ≤ B * log z)
@@ -236,11 +245,11 @@ theorem one_sub_exp_mul_prod_inv_le_sum_divisors_prod (hP : ∀ p ∈ P, p.Prime
   have htail := sum_divisors_filter_lt_prod_div_sub_le hP hκ0 hκp hz hPz hB hsum hs
   linarith
 
-/-- **Greaves's lower bound for Selberg's density sum**, for the primes below `z`. Let `z > 1`,
-let `κ` satisfy `0 ≤ κ(p) < p` at the primes `p < z`, and suppose that
-`∑_{p < z} κ(p) log p / p ≤ B log z` and `2B ≤ s`. With `P(z) = ∏_{p < z} p`,
-`(1 - exp (-((s / 2) log (s / (2B)) - s / 2 + B))) ∏_{p < z} (1 - κ(p) / p)⁻¹ ≤`
-`∑_{d ∣ P(z), d ≤ z ^ (s / 2)} ∏_{p ∣ d} κ(p) / (p - κ(p))`. -/
+/-- *Greaves's lower bound for Selberg's density sum*, for the primes below {lean}`z`. Let $`z > 1`,
+let {lean}`κ` satisfy $`0 \le \kappa(p) < p` at the primes $`p < z`, and suppose that
+$`\sum_{p < z} \kappa(p) \log p / p \le B \log z` and $`2B \le s`. With $`P(z) = \prod_{p < z} p`,
+$`(1 - \exp (-((s / 2) \log (s / (2B)) - s / 2 + B))) \prod_{p < z} (1 - \kappa(p) / p)^{-1} \le`
+$`\sum_{d \mid P(z), d \le z^{s / 2}} \prod_{p \mid d} \kappa(p) / (p - \kappa(p))`. -/
 theorem one_sub_exp_mul_prod_primesBelow_inv_le_sum_divisors_prod {z B s : ℝ} (hz : 1 < z)
     (hκ0 : ∀ p ∈ Nat.primesBelow ⌈z⌉₊, 0 ≤ κ p) (hκp : ∀ p ∈ Nat.primesBelow ⌈z⌉₊, κ p < p)
     (hsum : ∑ p ∈ Nat.primesBelow ⌈z⌉₊, κ p * log p / p ≤ B * log z) (hs : 2 * B ≤ s) :

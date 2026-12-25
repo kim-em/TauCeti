@@ -8,26 +8,32 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Size bounds for thin theta-chain windows
 
-At scale `x`, the least base size `w''` (the left endpoint of the thin window) is
-`exp (x ^ ε) / (|A| * exp (x ^ (ε / 3)))`.
-The radius of a thin congruence window includes the rounded depth term `⌊2b / ℓ*⌋₊`.
-Since `ℓ* = mb / D`, the factor `b` cancels in that term and the radius grows only
-polynomially. The resulting size bound holds at one common threshold for all the
-polynomially bounded rank and weight choices, including those at different translates.
+At scale $`x`, the least base size $`w''` (the left endpoint of the thin window) is
+$`\exp (x^{\varepsilon}) / (|A| \cdot \exp (x^{\varepsilon / 3}))`. The radius of a thin congruence
+window includes the rounded depth term $`\lfloor2b / \mathcal{l}\cdot\rfloor_+`. Since
+$`\mathcal{l}^* = mb / D`, the factor $`b` cancels in that term and the radius grows only
+polynomially. The resulting size bound holds at one common threshold for all the polynomially
+bounded rank and weight choices, including those at different translates.
 
 ## Main results
 
-* `TauCeti.ThetaLift.eventually_sizeThin_of_le`: the `SizeThin` inequality for any depth
-  denominator `D` with `0 ≤ D ≤ x ^ C`.
-* `TauCeti.ThetaLift.eventually_sizeThin`: the `SizeThin` inequality for the theta-chain depth
-  polynomial `D`, whose inputs are bounded by `x ^ C`.
+* {forward}`TauCeti.ThetaLift.eventually_sizeThin_of_le`: the $`\operatorname{SizeThin}` inequality
+  for any depth denominator $`D` with $`0 \le D \le x^C`.
+* {forward}`TauCeti.ThetaLift.eventually_sizeThin`: the $`\operatorname{SizeThin}` inequality for
+  the theta-chain depth polynomial $`D`, whose inputs are bounded by $`x^C`.
 
-The depth normalization is that of `Formalism.BasicNotions.LevelStarExponents.lStar`
-in [Levent Alpöge's formalization](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/DataParams.lean).
+The depth normalization is that of
+[Formalism.BasicNotions.LevelStarExponents.lStar][lStar-38] in [Levent Alpöge's
+formalization](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/DataParams.lean).
+
+[lStar-38]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/DataParams.lean#L38
 -/
 
 public section
@@ -36,9 +42,9 @@ open Filter Real
 
 namespace TauCeti.ThetaLift
 
-/-- The width factor in the thin-window budget is bounded linearly in an upper bound `u` for its
-inputs and for the depth denominator `D`. The stretched-exponential weight scale `b` does not
-enter the bound. -/
+/-- The width factor in the thin-window budget is bounded linearly in an upper bound {lean}`u` for
+its inputs and for the depth denominator {lean}`D`. The stretched-exponential weight scale {lean}`b`
+does not enter the bound. -/
 private theorem thinWindow_width_le {u y D : ℝ} {m Sc η t : ℕ} (b : ℝ) (hu : 1 ≤ u)
     (hD₀ : 0 ≤ D) (hD : D ≤ u) (ht : (t : ℝ) ≤ u) (hSc : (Sc : ℝ) ≤ u) (hη : (η : ℝ) ≤ u)
     (hy : y ≤ u) :
@@ -58,12 +64,12 @@ private theorem thinWindow_width_le {u y D : ℝ} {m Sc η t : ℕ} (b : ℝ) (h
     exact (by linarith : 2 * D ≤ 2 * u).trans (le_mul_of_one_le_right (by positivity) hm₁)
   linarith
 
-/-- Thin-window size inequality `SizeThin` at the stretched-exponential scales of a theta chain,
-for an arbitrary depth denominator `D` with `0 ≤ D ≤ x ^ C`. The threshold works for every choice
-of the input ranks, weights and depth denominator bounded by `x ^ C`. Here `A` is the order of the
-host subgroup, `m` the chain length, `r` the target rank, `t` the rank step, `Sc` the cloud size,
-and `η` the separation width. The depth threshold `ℓ` and its rounded contribution are computed
-at that same scale. -/
+/-- Thin-window size inequality $`\operatorname{SizeThin}` at the stretched-exponential scales of a
+theta chain, for an arbitrary depth denominator $`D` with $`0 \le D \le x^C`. The threshold works
+for every choice of the input ranks, weights and depth denominator bounded by $`x^C`. Here $`A` is
+the order of the host subgroup, $`m` the chain length, $`r` the target rank, $`t` the rank step,
+$`\mathit{Sc}` the cloud size, and $`\eta` the separation width. The depth threshold $`\mathcal{l}`
+and its rounded contribution are computed at that same scale. -/
 theorem eventually_sizeThin_of_le {ε : ℝ} (hε : 0 < ε) (C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ (A m r t Sc η : ℕ) (D : ℝ),
       0 < A → 0 < m →
@@ -114,11 +120,12 @@ theorem eventually_sizeThin_of_le {ε : ℝ} (hε : 0 < ε) (C : ℝ) :
       rw [exp_sub, mul_div_assoc]
       exact le_mul_of_one_le_left (by positivity) hm₁
 
-/-- Thin-window size inequality `SizeThin` at the stretched-exponential scales of a theta chain.
-The threshold works for every choice of the input ranks and weights bounded by `x ^ C`.
-Here `A` is the order of the host subgroup, `m` the chain length, `r` the target rank,
-`N` the last ambient rank, `t` the rank step, `Sc` the cloud size, and `η` the separation
-width. The depth threshold `ℓ` and its rounded contribution are computed at that same scale. -/
+/-- Thin-window size inequality $`\operatorname{SizeThin}` at the stretched-exponential scales of a
+theta chain. The threshold works for every choice of the input ranks and weights bounded by $`x^C`.
+Here $`A` is the order of the host subgroup, $`m` the chain length, $`r` the target rank, $`N` the
+last ambient rank, $`t` the rank step, $`\mathit{Sc}` the cloud size, and $`\eta` the separation
+width. The depth threshold $`\mathcal{l}` and its rounded contribution are computed at that same
+scale. -/
 theorem eventually_sizeThin {ε : ℝ} (hε : 0 < ε) (C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ (A k m r t N Sc η : ℕ),
       0 < A → 0 < m →

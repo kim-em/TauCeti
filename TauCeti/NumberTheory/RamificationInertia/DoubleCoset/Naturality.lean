@@ -9,34 +9,37 @@ public import TauCeti.GroupTheory.DoubleCoset.Map
 public import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Basic
 public import TauCeti.NumberTheory.NumberField.AutomorphismAction
 public import TauCeti.NumberTheory.NumberField.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the double-coset splitting law
 
-Let `M / K` be a finite Galois extension, let `Q` be a prime of `𝓞 M` above a prime `p` of
-`𝓞 K`, and let `H ≤ H'` be subgroups of `Gal(M/K)`.  The inclusion reverses on fixed fields,
-so a prime of `M ^ H` contracts to a prime of `M ^ H'`.  This file proves that this contraction
-agrees with the canonical map
+Let $`M / K` be a finite Galois extension, let $`Q` be a prime of $`\mathcal{O} M` above a prime
+$`p` of $`\mathcal{O} K`, and let $`H \le H'` be subgroups of $`\operatorname{Gal}(M/K)`. The
+inclusion reverses on fixed fields, so a prime of $`M^H` contracts to a prime of $`M^{H'}`. This
+file proves that this contraction agrees with the canonical map
 
-`H \ Gal(M/K) / D(Q) → H' \ Gal(M/K) / D(Q)`
+$`H \backslash \operatorname{Gal}(M/K) / D(Q) \to H' \backslash \operatorname{Gal}(M/K) / D(Q)`
 
 under the double-coset splitting equivalences.  Thus the parametrization of primes by double
 cosets is functorial as the intermediate field shrinks.
 
 ## Main definitions
 
-* `Ideal.primesOverFixedFieldMap`: contraction from the primes over `p` in `M ^ H` to those in
-  `M ^ H'`.
+* {forward}`Ideal.primesOverFixedFieldMap`: contraction from the primes over $`p` in $`M^H` to those
+  in $`M^{H'}`.
 
 ## Main results
 
-* `Ideal.doubleCosetQuotientEquivPrimesOver_natural`: the naturality square between the quotient
-  map and contraction commutes.
+* {forward}`Ideal.doubleCosetQuotientEquivPrimesOver_natural`: the naturality square between the
+  quotient map and contraction commutes.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9.
-* G. J. Janusz, *Algebraic Number Fields*, Chapter I.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9.
+* G. J. Janusz, _Algebraic Number Fields_, Chapter I.
 -/
 
 public section
@@ -50,8 +53,9 @@ namespace Ideal
 variable {K M : Type*} [Field K] [NumberField K] [Field M] [NumberField M] [Algebra K M]
 
 omit [NumberField K] [NumberField M] in
-/-- Contract a prime over `p` from the fixed field of `H` to the fixed field of a larger subgroup
-`H'`.  The inclusion `H ≤ H'` gives the reverse inclusion `M ^ H' ⊆ M ^ H`. -/
+/-- Contract a prime over {lean}`p` from the fixed field of {lean}`H` to the fixed field of a larger
+subgroup {lean}`H'`. The inclusion $`H \le H'` gives the reverse inclusion $`M^{H'} \subseteq M^H`.
+-/
 noncomputable def primesOverFixedFieldMap (p : Ideal (𝓞 K))
     {H H' : Subgroup (M ≃ₐ[K] M)} (h : H ≤ H') :
     p.primesOver (𝓞 ↥(fixedField H)) → p.primesOver (𝓞 ↥(fixedField H')) := by
@@ -64,7 +68,7 @@ noncomputable def primesOverFixedFieldMap (p : Ideal (𝓞 K))
       ⟨by rw [under_under]; exact q.property.2.over⟩⟩
 
 omit [NumberField K] [NumberField M] in
-/-- `primesOverFixedFieldMap` is contraction of the underlying ideal. -/
+/-- {name}`primesOverFixedFieldMap` is contraction of the underlying ideal. -/
 @[simp]
 theorem primesOverFixedFieldMap_coe (p : Ideal (𝓞 K))
     {H H' : Subgroup (M ≃ₐ[K] M)} (h : H ≤ H') (q : p.primesOver (𝓞 ↥(fixedField H))) :
@@ -132,8 +136,8 @@ private theorem doubleCosetQuotientEquivPrimesOver_natural_mk [IsGalois K M]
     doubleCosetQuotientEquivPrimesOverOfIsInvariant_mk, primesOverFixedFieldMap_coe]
   exact (under_under (A := 𝓞 ↥(fixedField H')) (B := 𝓞 ↥(fixedField H)) (σ • Q)).symm
 
-/-- **Naturality of the double-coset splitting law.**  Enlarging `H` to `H'` on the
-double-coset side agrees with contracting the corresponding prime from `M ^ H` to `M ^ H'`. -/
+/-- *Naturality of the double-coset splitting law.*  Enlarging {lean}`H` to {lean}`H'` on the
+double-coset side agrees with contracting the corresponding prime from $`M^H` to $`M^{H'}`. -/
 theorem doubleCosetQuotientEquivPrimesOver_natural [IsGalois K M] (p : Ideal (𝓞 K))
     (Q : Ideal (𝓞 M)) [Q.IsPrime] [Q.LiesOver p]
     {H H' : Subgroup (M ≃ₐ[K] M)} (h : H ≤ H') :

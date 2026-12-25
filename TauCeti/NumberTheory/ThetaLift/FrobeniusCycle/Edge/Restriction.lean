@@ -16,20 +16,24 @@ import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ResidueBounds
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.HalfwayLattice
 
+set_option doc.verso true
+
 /-!
 # Splitting the restriction from origins to Frobenius-cycle edges
 
 Restrict a family of forms at the origins to the edges by translating at each edge and scaling
-its coefficients by powers of the cycle's square root of `p`. For finite origin and edge sets
-over a local prevaluation ring with regular `w`, if every parahoric coset occurs at each origin,
+its coefficients by powers of the cycle's square root of $`p`. For finite origin and edge sets
+over a local prevaluation ring with regular $`w`, if every parahoric coset occurs at each origin,
 the saturation of this image splits off. The determinant of the square factor is bounded by the
 summed dimensions of deep forms over the residue field, without requiring the valuation to be
 discrete.
 
-This is the factorization of `New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd`
-in [grh-lean, `New/UpperBound/ElementaryDivisors/Edges.lean`][source].
+This is the factorization of
+[New.FrobeniusCycle.exists\_originFunctions\_factorization\_det\_dvd][Edges-612]
+in [grh-lean, New/UpperBound/ElementaryDivisors/Edges.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
+[Edges-612]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean#L612
 -/
 
 public section
@@ -44,7 +48,7 @@ variable {W R X E : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N k : ℕ}
   (src : E → X) (g : E → GL (Fin k) W)
 
 /-- The restriction matrix from an origin to each of its edges: apply the edge's change of
-basis and weight the coefficient at `β` by `w ^ depth(β)`. -/
+basis and weight the coefficient at $`\beta` by $`w^{\operatorname{depth}(\beta)}`. -/
 noncomputable def edgeRestriction [DecidableEq X] :
     Matrix (E × Exponent N k n) (X × Exponent N k n) R :=
   of fun (e, β) (x, α) ↦
@@ -70,17 +74,17 @@ multiplying each coordinate by its depth weight. -/
 variable [Fintype X] [DecidableEq X]
 
 /-- Origin functions on the edges are the saturation of the image of the restriction by powers
-of `w`. -/
+of {name}`w`. -/
 noncomputable def originFunctions : Submodule R (E × Exponent N k n → R) :=
   (T.edgeRestriction n r src g).mulVecLin.range.saturation (Submonoid.powers T.w)
 
-/-- Origin functions are obtained by saturating the restriction image by powers of `w`. -/
+/-- Origin functions are obtained by saturating the restriction image by powers of {name}`w`. -/
 theorem originFunctions_def :
     T.originFunctions n r src g =
       (T.edgeRestriction n r src g).mulVecLin.range.saturation (Submonoid.powers T.w) := (rfl)
 
-/-- An edge vector is an origin function exactly when some power of `w` times it is an integral
-edge restriction. -/
+/-- An edge vector is an origin function exactly when some power of {name}`w` times it is an
+integral edge restriction. -/
 @[simp] theorem mem_originFunctions_iff {v : E × Exponent N k n → R} :
     v ∈ T.originFunctions n r src g ↔
       ∃ (j : ℕ) (u : X × Exponent N k n → R),
@@ -88,7 +92,7 @@ edge restriction. -/
   simp [originFunctions_def, Submonoid.mem_powers_iff]
 
 omit [Fintype X] in
-/-- Selecting one edge at each origin gives a left inverse up to a power of `w`: multiply by
+/-- Selecting one edge at each origin gives a left inverse up to a power of {name}`w`: multiply by
 complementary depth powers and undo the change of basis at the selected edge. -/
 private theorem exists_mul_edgeRestriction_eq [Finite X] [Fintype E]
     (s : X → E) (hs : ∀ x, src (s x) = x) {B : ℕ} (hB : ∀ β : Exponent N k n, T.depth r β.val ≤ B) :
@@ -116,8 +120,8 @@ private theorem exists_mul_edgeRestriction_eq [Finite X] [Fintype E]
   -- Both sides evaluate the same pointwise scalar multiple at `(x, β)`.
   rfl
 
-/-- If all restricted coordinates at edges from an origin lie in `w ^ j • 𝔪`, its reduction
-is deep through level `j + 1`, provided those edges cover the right parahoric cosets
+/-- If all restricted coordinates at edges from an origin lie in $`w^j \cdot \mathfrak{m}`, its
+reduction is deep through level $`j + 1`, provided those edges cover the right parahoric cosets
 (i.e. the inverses of left coset representatives). -/
 theorem residue_mem_deepForms_of_edgeRestriction [IsLocalRing R] {j : ℕ}
     (hw : IsLeftRegular T.w) (x : X)
@@ -200,7 +204,7 @@ private theorem det_dvd_pow_of_edgeRestriction_eq_mul [IsLocalRing R] [PreValuat
   simpa only [hdim, Finset.mul_sum] using h
 
 /-- A split inclusion through which the restriction factors fixes every origin function after
-projection, provided `w` is regular. -/
+projection, provided {name}`w` is regular. -/
 theorem mulVec_mulVec_eq_self_of_mem_originFunctions [Fintype E]
     {Q : Matrix (E × Exponent N k n) (X × Exponent N k n) R}
     {L : Matrix (X × Exponent N k n) (E × Exponent N k n) R}
@@ -216,11 +220,11 @@ theorem mulVec_mulVec_eq_self_of_mem_originFunctions [Fintype E]
   funext b
   exact (hw.pow j) (congrFun hproj b)
 
-/-- For finite origin and edge sets over a local prevaluation ring with regular `w`, if every
+/-- For finite origin and edge sets over a local prevaluation ring with regular {name}`w`, if every
 right parahoric coset is represented by a change of basis at each origin, the restriction factors
-through a split inclusion `Q` whose image is exactly the origin functions. The square factor `D`
-has determinant dividing `w` to the sum of the residue-space dimensions, counted once per origin.
-Any common upper bound `B` for the depths suffices to truncate that sum. -/
+through a split inclusion $`Q` whose image is exactly the origin functions. The square factor $`D`
+has determinant dividing {name}`w` to the sum of the residue-space dimensions, counted once per
+origin. Any common upper bound {lean}`B` for the depths suffices to truncate that sum. -/
 theorem exists_originFunctions_factorization_det_dvd [IsLocalRing R] [PreValuationRing R]
     [Fintype E] (hw : IsLeftRegular T.w)
     (hcover : ∀ (x : X) (a : GL (Fin k) W), ∃ e, src e = x ∧

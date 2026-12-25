@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.SelbergSieve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sieving a weighted finite family
 
 A sieve on polynomial values may assign the same natural number to several inputs.
-`BoundingSieve.ofFiniteFamily` puts the sum of their weights at that label, so that
+{forward}`BoundingSieve.ofFiniteFamily` puts the sum of their weights at that label, so that
 divisibility and sifting count each input with its own weight. For instance, the seven
-integers from 2 through 8 give just four distinct values of `n * (10 - n)`. With unit weights,
+integers from 2 through 8 give just four distinct values of $`n \cdot (10 - n)`. With unit weights,
 their divisibility sum at 1 is seven.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, §§11.2, 11.4 (weighted sieves).
-* D. R. Heath-Brown, *Lectures on sieves*, §1, Example 2 (the Goldbach polynomial).
+* K. S. Kedlaya, _Notes on analytic number theory_, §§11.2, 11.4 (weighted sieves).
+* D. R. Heath-Brown, _Lectures on sieves_, §1, Example 2 (the Goldbach polynomial).
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {ι : Type*} (s : BoundingSieve) (A : Finset ι) (f : ι → ℕ) (w : 
   (hw : ∀ a ∈ A, 0 ≤ w a)
 
 /-- Use the labels of a finite family as sieve support and sum weights over each fiber.
-The sieving primes, multiplicative density and approximate mass are taken from `s`. -/
+The sieving primes, multiplicative density and approximate mass are taken from {lean}`s`. -/
 noncomputable def ofFiniteFamily : BoundingSieve :=
   { s with
     support := A.image f
@@ -73,7 +76,7 @@ theorem sum_filter_ofFiniteFamily (p : ℕ → Prop) [DecidablePred p] :
   simp only [ofFiniteFamily_support, ofFiniteFamily_weights, sum_fiberwise_eq_sum_filter]
   exact sum_congr (filter_congr fun a ha ↦ by simp [mem_image_of_mem f ha]) fun _ _ ↦ rfl
 
-/-- The divisibility sum at `d` counts all indices whose label is divisible by `d`. -/
+/-- The divisibility sum at {lean}`d` counts all indices whose label is divisible by {lean}`d`. -/
 @[simp↓] theorem multSum_ofFiniteFamily (d : ℕ) :
     (s.ofFiniteFamily A f w hw).multSum d = ∑ a ∈ A with d ∣ f a, w a := by
   simpa only [multSum, sum_filter] using s.sum_filter_ofFiniteFamily A f w hw (d ∣ ·)

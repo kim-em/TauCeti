@@ -8,50 +8,60 @@ module
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.FlagVolume
 
 import TauCeti.Data.ZMod.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cone of Pieri's inequalities in defect coordinates
 
-Let `T` be a Frobenius cycle with `N` letters. The defect of a real vector `β`, indexed by the
-variables `(b, s) : Fin k × ZMod N`, at the letter `i` along the root `(b, b')` is its weighted
-degree `T.defectWeight b b' i ⬝ᵥ β` for the defect weights. The *defect cone*
-`T.defectCone a h` consists of the vectors whose defect at every letter is at most `h` along the
-simple root `(a, a + 1)` and at most `0` along every other simple root `(b, b + 1)`;
-nonnegativity is not part of it, since it comes with the degree slab.
+Let $`T` be a Frobenius cycle with $`N` letters. The defect of a real vector $`\beta`, indexed by
+the variables $`(b, s) \in \operatorname{Fin}(k) \times \operatorname{ZMod}(N)`, at the letter $`i`
+along the root $`(b, b')` is its weighted degree
+$`\operatorname{defectWeight}(T, b, b', i) \cdot \beta` for the defect weights. The _defect cone_
+{forward}`TauCeti.FrobeniusCycle.defectCone` of $`T`, $`a` and $`h` consists of the vectors whose
+defect at every letter is at most $`h` along the simple root $`(a, a + 1)` and at most $`0` along
+every other simple root $`(b, b + 1)`; nonnegativity is not part of it, since it comes with the
+degree slab.
 
-Along the step map `pieriStepMap T.isEven T.P 1`, which sends `ν` to
-`± (P · ν (b, s + 1) - ν (b, s))`, the defect of the image is a telescoping sum: all but one
-letter cancel, and what is left is the entry of the image at the root variable minus the
-difference of the two entries of `ν` at the reference letter
-(`defectWeight_dotProduct_pieriStepMap`). Hence the step map pulls the defect cone with bound `0`
-back to the cone of Pieri's inequalities, and, being bijective, carries that cone onto it. The
-Pieri share formula of `TauCeti.FrobeniusCycle.index_iwahori_mul_volume_real_inter_degreeSlab`
-therefore reads: the defect cone fills the reciprocal of the complete flag index of every degree
-slab.
+Along the step map {name (full := TauCeti.pieriStepMap)}`pieriStepMap` for the parity
+$`\operatorname{isEven}(T)`, the base $`P(T)` and $`1`, which sends $`\nu` to
+$`\pm (P \cdot \nu (b, s + 1) - \nu (b, s))`, the defect of the image is a telescoping sum: all but
+one letter cancel, and what is left is the entry of the image at the root variable minus the
+difference of the two entries of $`\nu` at the reference letter
+({forward (full := TauCeti.FrobeniusCycle.defectWeight_dotProduct_pieriStepMap)}`defectWeight_dotProduct_pieriStepMap`).
+Hence the step map pulls the defect cone with bound $`0` back to the cone of Pieri's inequalities,
+and, being bijective, carries that cone onto it. The Pieri share formula of
+{name}`TauCeti.FrobeniusCycle.index_iwahori_mul_volume_real_inter_degreeSlab` therefore reads: the
+defect cone fills the reciprocal of the complete flag index of every degree slab.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusCycle.defectCone`: the real vectors of bounded defect along the simple roots.
+* {forward}`TauCeti.FrobeniusCycle.defectCone`: the real vectors of bounded defect along the simple
+  roots.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.defectWeight_dotProduct_pieriStepMap`: the defect of a step image.
-* `TauCeti.FrobeniusCycle.pieriStepMap_mem_defectCone_iff`,
-  `TauCeti.FrobeniusCycle.image_pieriCone_eq_defectCone`: the defect cone with bound `0` is the
-  image of the Pieri cone under the step map.
-* `TauCeti.FrobeniusCycle.index_iwahori_mul_volume_real_defectCone_inter_degreeSlab`: the
+* {forward}`TauCeti.FrobeniusCycle.defectWeight_dotProduct_pieriStepMap`: the defect of a step
+  image.
+* {forward}`TauCeti.FrobeniusCycle.pieriStepMap_mem_defectCone_iff`,
+  {forward}`TauCeti.FrobeniusCycle.image_pieriCone_eq_defectCone`: the defect cone with bound $`0`
+  is the image of the Pieri cone under the step map.
+* {forward}`TauCeti.FrobeniusCycle.index_iwahori_mul_volume_real_defectCone_inter_degreeSlab`: the
   complete flag index times the volume of the defect cone in a degree slab is the volume of the
   slab.
 
 ## References
 
-* The formal proof whose route this follows: the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `New/UpperBound/ElementaryDivisors/DefectCount.lean` (Apache 2.0, Copyright 2026 Anthropic,
-  PBC); the declarations here correspond to `New.FrobeniusCycle.defectCone`,
-  `New.FrobeniusCycle.defectWeight_dotProduct_permStep`,
-  `New.FrobeniusCycle.permStep_mem_defectCone_iff` and
-  `New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab` there.
+* The formal proof whose route this follows: the folder grh of https://github.com/lsernau/grh-lean
+  at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [New/UpperBound/ElementaryDivisors/DefectCount.lean][DefectCount] (Apache 2.0, Copyright 2026
+  Anthropic, PBC); the declarations here correspond to the source's defect cone,
+  its telescoping lemma for the defect of a permutation step,
+  its membership criterion for the defect cone under a permutation step and
+  its volume formula for the defect cone meeting a degree slab there.
+
+[DefectCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
 -/
 
 public section
@@ -63,12 +73,13 @@ namespace TauCeti.FrobeniusCycle
 variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N k : ℕ}
   (T : FrobeniusCycle W R N)
 
-/-- The defect cone `T.defectCone a h`: the real vectors `β` indexed by the variables
-`(b, s) : Fin k × ZMod N` whose defect `T.defectWeight b b' i ⬝ᵥ β`, at every letter `i`, is at
-most `h` along the simple root `(a, a + 1)` and at most `0` along every other simple root
-`(b, b + 1)`. For `h = 0` these are Pieri's inequalities in the image coordinates
-(`pieriStepMap_mem_defectCone_iff`). The condition `β ≥ 0` is not part of this set; it comes with
-the degree slab. -/
+/-- The defect cone {lean}`T.defectCone a h`: the real vectors $`\beta` indexed by the variables
+$`(b, s)` in {lean}`Fin k × ZMod N` whose defect
+$`\operatorname{defectWeight}(T, b, b', i) \cdot \beta`, at every letter $`i`, is at most {lean}`h`
+along the simple root $`(a, a + 1)` and at most $`0` along every other simple root $`(b, b + 1)`.
+For $`h = 0` these are Pieri's inequalities in the image coordinates
+({forward}`pieriStepMap_mem_defectCone_iff`). The condition $`\beta \ge 0` is not part of this set;
+it comes with the degree slab. -/
 def defectCone (a : Fin k) (h : ℝ) : Set (Fin k × ZMod N → ℝ) :=
   letI := T.neZero
   {β | ∀ (i : ZMod N) (b b' : Fin k), b.val + 1 = b'.val →
@@ -82,14 +93,14 @@ theorem mem_defectCone {a : Fin k} {h : ℝ} {β : Fin k × ZMod N → ℝ} :
       T.defectWeight b b' i ⬝ᵥ β ≤ if b = a then h else 0 :=
   Iff.rfl
 
-/-- The contribution of one letter `s` to the defect of a step image, at the letter `i` along
-`(a, a')`. Only the two weighted variables contribute. At every letter the contribution contains
-the difference of two consecutive terms of the telescoping family
-`s ↦ P ^ (1 + (s - i).val) * (ν (a, s + 1) - ν (a', s + 1)) / (q - 1)`. At `s ≠ i`, where the two
-weights have equal magnitude and opposite signs, that is all; at `s = i` there is in addition the
-entry of the image at the root variable minus `ν (a, i) - ν (a', i)`. The indices must differ: for
-`a = a'` the variable carries only the positive weight (`defectWeight`), and the two terms no
-longer cancel. -/
+/-- The contribution of one letter {lean}`s` to the defect of a step image, at the letter {lean}`i`
+along $`(a, a')`. Only the two weighted variables contribute. At every letter the contribution
+contains the difference of two consecutive terms of the telescoping family
+$`s \mapsto P^{1 + \operatorname{val}(s - i)} \cdot (\nu(a, s + 1) - \nu(a', s + 1)) / (q - 1)`. At
+$`s \ne i`, where the two weights have equal magnitude and opposite signs, that is all; at $`s = i`
+there is in addition the entry of the image at the root variable minus {lean}`ν (a, i) - ν (a', i)`.
+The indices must differ: for $`a = a'` the variable carries only the positive weight
+({name}`defectWeight`), and the two terms no longer cancel. -/
 private theorem sum_defectWeight_mul_pieriStepMap {a a' : Fin k} (hne : a ≠ a') (i s : ZMod N)
     (ν : Fin k × ZMod N → ℝ) :
     ∑ b : Fin k, T.defectWeight a a' i (b, s) * pieriStepMap T.isEven (T.P : ℝ) 1 ν (b, s) =
@@ -126,12 +137,13 @@ private theorem sum_defectWeight_mul_pieriStepMap {a a' : Fin k} (hne : a ≠ a'
         pow_one] <;>
       field_simp <;> ring
 
-/-- The defect of a step image telescopes. Let `β = pieriStepMap T.isEven T.P 1 ν` be the vector
-`± (P * ν (b, s + 1) - ν (b, s))`, with the sign `+` at the even letters. Then the defect of `β`
-at the letter `i` along the root `(a, a')`, with `a ≠ a'`, is the entry of `β` at the variable
-`(T.posIndex a a' i, i)` of positive weight, less `ν (a, i) - ν (a', i)`. The two indices must
-differ: when they coincide the variable carries only the positive weight and the telescoping
-terms no longer cancel. -/
+/-- The defect of a step image telescopes. Let $`\beta`, which is
+{lean}`pieriStepMap T.isEven (T.P : ℝ) 1 ν`, be the vector
+$`\pm (P \cdot \nu(b, s + 1) - \nu(b, s))`, with the sign $`+` at the even letters. Then the defect
+of $`\beta` at the letter {lean}`i` along the root $`(a, a')`, with $`a \ne a'`, is the entry of
+$`\beta` at the variable {lean}`(T.posIndex a a' i, i)` of positive weight, less
+{lean}`ν (a, i) - ν (a', i)`. The two indices must differ: when they coincide the variable carries
+only the positive weight and the telescoping terms no longer cancel. -/
 theorem defectWeight_dotProduct_pieriStepMap {a a' : Fin k} (hne : a ≠ a') (i : ZMod N)
     (ν : Fin k × ZMod N → ℝ) :
     letI := T.neZero
@@ -153,10 +165,10 @@ theorem defectWeight_dotProduct_pieriStepMap {a a' : Fin k} (hne : a ≠ a') (i 
     Finset.sum_ite_eq' univ i]
   simp
 
-/-- The step map pulls the defect cone with bound `0` back to the cone of Pieri's inequalities:
-the image `pieriStepMap T.isEven T.P 1 ν` has nonpositive defect along every simple root at every
-letter exactly when `ν` satisfies Pieri's inequalities. The distinguished index of the cone does
-not matter, the bound being `0` at every root. -/
+/-- The step map pulls the defect cone with bound $`0` back to the cone of Pieri's inequalities: the
+image {lean}`pieriStepMap T.isEven T.P 1 ν` has nonpositive defect along every simple root at every
+letter exactly when {lean}`ν` satisfies Pieri's inequalities. The distinguished index of the cone
+does not matter, the bound being $`0` at every root. -/
 theorem pieriStepMap_mem_defectCone_iff (a : Fin k) (ν : Fin k × ZMod N → ℝ) :
     pieriStepMap T.isEven (T.P : ℝ) 1 ν ∈ T.defectCone a 0 ↔
       ν ∈ pieriCone T.isEven (T.P : ℝ) := by
@@ -170,7 +182,7 @@ theorem pieriStepMap_mem_defectCone_iff (a : Fin k) (ν : Fin k × ZMod N → �
       ite_false, Bool.false_eq_true, one_mul, neg_mul] <;>
     constructor <;> intro h <;> linarith
 
-/-- The step map carries the cone of Pieri's inequalities onto the defect cone with bound `0`:
+/-- The step map carries the cone of Pieri's inequalities onto the defect cone with bound $`0`:
 it is bijective, and that cone is the preimage of this one. -/
 theorem image_pieriCone_eq_defectCone (a : Fin k) :
     pieriStepMap T.isEven (T.P : ℝ) 1 '' pieriCone T.isEven (T.P : ℝ) = T.defectCone a 0 := by
@@ -185,7 +197,7 @@ theorem image_pieriCone_eq_defectCone (a : Fin k) :
     Set.ext fun ν ↦ (T.pieriStepMap_mem_defectCone_iff a ν).symm
   rw [hpre, Set.image_preimage_eq _ hsurj]
 
-/-- Multiplying the volume of the defect cone with bound `0` in a degree slab by the index of the
+/-- Multiplying the volume of the defect cone with bound $`0` in a degree slab by the index of the
 lower-triangular Iwahori subgroup, the number of complete flags, recovers the volume of the full
 slab. -/
 theorem index_iwahori_mul_volume_real_defectCone_inter_degreeSlab (a : Fin k)

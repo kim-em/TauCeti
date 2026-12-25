@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.SmoothNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers and coprimality of factored numbers
 
-Mathlib's `Nat.factoredNumbers S` is the set of positive integers all of whose prime factors lie
-in the finite set `S`. It is closed under powers. For `S = Q.primeFactors` its elements are
-coprime to every number coprime to `Q`, because a common prime factor would divide both `Q` and a
-number coprime to `Q`.
+Mathlib's {forward_lean}`Nat.factoredNumbers S` is the set of positive integers all of whose prime
+factors lie in the finite set $`S`. It is closed under powers. For
+{forward_lean}`S = (Q : ℕ).primeFactors` its elements are coprime to every number coprime to $`Q`,
+because a common prime factor would divide both $`Q` and a number coprime to $`Q`.
 
 ## Main results
 
-* `Nat.pow_mem_factoredNumbers`: powers of `S`-factored numbers are `S`-factored.
-* `Nat.coprime_of_mem_factoredNumbers`: an element of `Nat.factoredNumbers Q.primeFactors` is
-  coprime to every number coprime to `Q`.
+* {forward}`Nat.pow_mem_factoredNumbers`: powers of $`S`-factored numbers are $`S`-factored.
+* {forward}`Nat.coprime_of_mem_factoredNumbers`: an element of
+  {forward_lean}`Nat.factoredNumbers (Q : ℕ).primeFactors` is coprime to every number coprime to
+  $`Q`.
 
 ## References
 
-* A. Hildebrand, G. Tenenbaum, *Integers without large prime factors*, J. Théor. Nombres
+* A. Hildebrand, G. Tenenbaum, _Integers without large prime factors_, J. Théor. Nombres
   Bordeaux 5 (1993), 411–484.
 -/
 
@@ -31,16 +35,16 @@ public section
 
 namespace Nat
 
-/-- Powers of `S`-factored numbers are `S`-factored. -/
+/-- Powers of {lean}`S`-factored numbers are {lean}`S`-factored. -/
 theorem pow_mem_factoredNumbers {S : Finset ℕ} {n : ℕ} (hn : n ∈ factoredNumbers S) (j : ℕ) :
     n ^ j ∈ factoredNumbers S := by
   induction j with
   | zero => simp [mem_factoredNumbers]
   | succ j ih => exact pow_succ n j ▸ mul_mem_factoredNumbers ih hn
 
-/-- An element of `Nat.factoredNumbers Q.primeFactors`, a nonzero number whose prime factors are
-prime factors of `Q`, is coprime to every number coprime to `Q`: a common prime factor would divide
-both `Q` and a number coprime to it. -/
+/-- An element of {lean}`Nat.factoredNumbers Q.primeFactors`, a nonzero number whose prime factors
+are prime factors of {lean}`Q`, is coprime to every number coprime to {lean}`Q`: a common prime
+factor would divide both {lean}`Q` and a number coprime to it. -/
 theorem coprime_of_mem_factoredNumbers {Q m r : ℕ} (hm : m ∈ factoredNumbers Q.primeFactors)
     (hr : r.Coprime Q) : m.Coprime r := by
   rw [mem_factoredNumbers_iff_primeFactors_subset] at hm

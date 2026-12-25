@@ -11,6 +11,8 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.Algebra.BigOperators.Group.Finset.Piecewise
 import TauCeti.NumberTheory.NumberField.Units.Torsion
 
+set_option doc.verso true
+
 /-!
 # Correcting step weights on roots of unity
 
@@ -19,9 +21,12 @@ all weights preserves the unit condition. The remaining discrepancy can be remov
 thick place: its embedding maps a generator of the roots of unity to an element of the same
 order. The correction is a unique residue, independent of the step.
 
-This construction follows Levent Alpöge's `UpperTheory.MUQ` in
-`Development/AutomorphicArithmetic/WeightCongruences/ProdNegOneZpow.lean` of the
-[published formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+This construction follows Levent Alpöge's UpperTheory.MUQ construction in
+[Development/AutomorphicArithmetic/WeightCongruences/ProdNegOneZpow.lean][ProdNegOneZpow] of the
+[published
+formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+
+[ProdNegOneZpow]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/WeightCongruences/ProdNegOneZpow.lean
 -/
 
 public section
@@ -71,10 +76,10 @@ private theorem prod_stepWeight_initialNode_eq_mul {K L ι : Type*} [Field K] [F
   rw [prod_mul_distrib, prod_zpow, hprod, one_zpow, mul_one]
   exact prod_update_mul_of_mem hτ₀ _ _
 
-/-- One thick place suffices to enforce the unit condition for every step. If the unweighted
-product of the embeddings is one on roots of unity, there is a unique correction in
-`[0, torsionOrder K)` at the chosen non-top thick place such that every step-weighted product
-is one on every root of unity. No bounds on the base weights or half-spacing are needed. -/
+/-- One thick place suffices to enforce the unit condition for every step. If the unweighted product
+of the embeddings is one on roots of unity, there is a unique correction in
+{lean}`Set.Ico 0 (torsionOrder K)` at the chosen non-top thick place such that every step-weighted
+product is one on every root of unity. No bounds on the base weights or half-spacing are needed. -/
 theorem existsUnique_thick_place_unit_correction {K L ι : Type*} [Field K] [Field L]
     [NumberField K] [DecidableEq ι] {P : Finset ι} {τ₀ : ι} (hτ₀ : τ₀ ∈ P)
     (σ : ι → K →+* L) {tops thick : Set ι} (htop : τ₀ ∉ tops) (hthick : τ₀ ∈ thick)

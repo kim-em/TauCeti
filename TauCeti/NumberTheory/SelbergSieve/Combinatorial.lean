@@ -14,60 +14,75 @@ import TauCeti.Data.Finset.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.Divisors
 import TauCeti.NumberTheory.SelbergSieve.Legendre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brun's combinatorial sieve coefficients
 
-Brun's sieve replaces the Möbius function in Legendre's identity `S = ∑_{d ∣ P} μ(d) A_d` by
-truncations `λ⁺` and `λ⁻` with `∑_{d ∣ P} λ⁻(d) A_d ≤ S ≤ ∑_{d ∣ P} λ⁺(d) A_d`, which are
-supported on the divisors `d < y` when `1 < y`, `1 ≤ β` and every prime factor of `P` is below
-`y`. The truncation is read off the prime factors `p₁ > p₂ > ⋯ > p_r` of `d`, listed in
-decreasing order: for parameters `y` and `β`, the `m`-th condition is
-`p_m < (y / (p₁ ⋯ p_m)) ^ (1 / β)`, that is (for `0 ≤ y` and `0 < β`) `p_m ^ β * (p₁ ⋯ p_m) < y`.
-For a parity `ε`, the divisor `d` is kept when the conditions with index `m ≡ ε (mod 2)` hold, and
-`λ_ε(d) = μ(d)` on kept divisors of `P`, `0` elsewhere; `λ⁺ = λ₁` and `λ⁻ = λ₀`.
+Brun's sieve replaces the Möbius function in Legendre's identity $`S = \sum_{d \mid P} \mu(d) A_d`
+by truncations $`\lambda^+` and $`\lambda^-` with
+$`\sum_{d \mid P} \lambda^-(d) A_d \le S \le \sum_{d \mid P} \lambda^+(d) A_d`, which are supported
+on the divisors $`d < y` when $`1 < y`, $`1 \le \beta` and every prime factor of $`P` is below $`y`.
+The truncation is read off the prime factors $`p_1 > p_2 > \cdots > p_r` of $`d`, listed in
+decreasing order: for parameters $`y` and $`\beta`, the $`m`-th condition is
+$`p_m < (y / (p_1 \cdots p_m))^{1 / \beta}`, that is (for $`0 \le y` and $`0 < \beta`)
+$`p_m^{\beta} \cdot (p_1 \cdots p_m) < y`. For a parity $`\varepsilon`, the divisor $`d` is kept
+when the conditions with index $`m \equiv \varepsilon(\operatorname{mod}(2))` hold, and
+$`\lambda_{\varepsilon}(d) = \mu(d)` on kept divisors of $`P`, $`0` elsewhere;
+$`\lambda^+ = \lambda_1` and $`\lambda^- = \lambda_0`.
 
-The prime `p_m` is the prime `p` of `d` with exactly `m` primes of `d` at least `p`, and
-`p₁ ⋯ p_m` is the product of those primes. So the conditions only involve the finite set of
-prime factors, which is how `TauCeti.IsBrunAdmissible` states them.
+The prime $`p_m` is the prime $`p` of $`d` with exactly $`m` primes of $`d` at least $`p`, and
+$`p_1 \cdots p_m` is the product of those primes. So the conditions only involve the finite set of
+prime factors, which is how {forward}`TauCeti.IsBrunAdmissible` states them.
 
 ## Main definitions
 
-* `TauCeti.IsBrunAdmissible y β ε S`: the prefix conditions of parity `ε` on a finite set `S`.
-* `TauCeti.brunCoeff P y β ε d`: Brun's coefficient `λ_ε(d)` for the sifting product `P`.
+* {forward_lean}`TauCeti.IsBrunAdmissible y β ε S`: the prefix conditions of parity $`\varepsilon`
+  on a finite set $`S`.
+* {forward_lean}`TauCeti.brunCoeff P y β ε d`: Brun's coefficient $`\lambda_{\varepsilon}(d)` for
+  the sifting product $`P`.
 
 ## Main results
 
-* `TauCeti.isBrunAdmissible_insert`: adding a new smallest prime `q` to `S` adds the condition
-  `q ^ β * (q * ∏ S) < y` when `#S + 1 ≡ ε (mod 2)`, and nothing otherwise, so
-  `isBrunAdmissible_empty` and this lemma characterize the predicate.
-* `TauCeti.isBrunAdmissible_iff_lt_rpow`: the conditions in the form
-  `p_m < (y / (p₁ ⋯ p_m)) ^ (1 / β)`, for `0 ≤ y`, `0 < β` and positive elements.
-* `TauCeti.brunCoeff_apply_one`, `TauCeti.abs_brunCoeff_le_one`, `TauCeti.brunCoeff_eq_moebius_iff`:
-  the coefficients are `1` at `1`, bounded by one, and equal to `μ` exactly on kept divisors.
-* `TauCeti.lt_of_brunCoeff_ne_zero`: for `1 < y`, `1 ≤ β` and every prime of `P` below `y`, the
-  coefficients are supported on `d < y`.
-* `TauCeti.sum_divisors_brunCoeff_zero_le` and `TauCeti.le_sum_divisors_brunCoeff_one`: Brun's
-  pointwise brackets `∑_{d ∣ r} λ⁻(d) ≤ 1_{r = 1} ≤ ∑_{d ∣ r} λ⁺(d)` for every `r ∣ P`.
-* `BoundingSieve.sum_brunCoeff_zero_mul_multSum_le_siftedSum` and
-  `BoundingSieve.siftedSum_le_sum_brunCoeff_one_mul_multSum`: the sieve bounds
-  `∑_{d ∣ P} λ⁻(d) A_d ≤ S ≤ ∑_{d ∣ P} λ⁺(d) A_d`; the upper one goes through
-  `TauCeti.isUpperMoebius_brunCoeff_one` (for squarefree `P`) and Mathlib's upper Möbius sieve.
-* `BoundingSieve.totalMass_mul_mainSum_brunCoeff_zero_sub_remainderMass_le_siftedSum` and
-  `BoundingSieve.siftedSum_le_totalMass_mul_mainSum_brunCoeff_one_add_remainderMass`: the bounds
-  with the remainder mass `∑_{d ∣ P, d < y} |R_d|` (`BoundingSieve.remainderMass`) as the only
-  error,
-  `X · mainSum(λ⁻) - ∑_{d ∣ P, d < y} |R_d| ≤ S ≤ X · mainSum(λ⁺) + ∑_{d ∣ P, d < y} |R_d|`.
+* {forward}`TauCeti.isBrunAdmissible_insert`: adding a new smallest prime $`q` to $`S` adds the
+  condition $`q^{\beta} \cdot (q \cdot \prod S) < y` when $`\#S + 1 \equiv \varepsilon \pmod{2}`,
+  and nothing otherwise, so
+  {forward (full := TauCeti.isBrunAdmissible_empty)}`isBrunAdmissible_empty` and this lemma
+  characterize the predicate.
+* {forward}`TauCeti.isBrunAdmissible_iff_lt_rpow`: the conditions in the form
+  $`p_m < (y / (p_1 \cdots p_m))^{1 / \beta}`, for $`0 \le y`, $`0 < \beta` and positive elements.
+* {forward}`TauCeti.brunCoeff_apply_one`, {forward}`TauCeti.abs_brunCoeff_le_one`,
+  {forward}`TauCeti.brunCoeff_eq_moebius_iff`: the coefficients are $`1` at $`1`, bounded by one,
+  and equal to $`\mu` exactly on kept divisors.
+* {forward}`TauCeti.lt_of_brunCoeff_ne_zero`: for $`1 < y`, $`1 \le \beta` and every prime of $`P`
+  below $`y`, the coefficients are supported on $`d < y`.
+* {forward}`TauCeti.sum_divisors_brunCoeff_zero_le` and
+  {forward}`TauCeti.le_sum_divisors_brunCoeff_one`: Brun's pointwise brackets
+  $`\sum_{d \mid r} \lambda^-(d) \le 1_{r = 1} \le \sum_{d \mid r} \lambda^+(d)` for every
+  $`r \mid P`.
+* {forward}`BoundingSieve.sum_brunCoeff_zero_mul_multSum_le_siftedSum` and
+  {forward}`BoundingSieve.siftedSum_le_sum_brunCoeff_one_mul_multSum`: the sieve bounds
+  $`\sum_{d \mid P} \lambda^-(d) A_d \le S \le \sum_{d \mid P} \lambda^+(d) A_d`; the upper one goes
+  through {forward}`TauCeti.isUpperMoebius_brunCoeff_one` (for squarefree $`P`) and Mathlib's upper
+  Möbius sieve.
+* {forward}`BoundingSieve.totalMass_mul_mainSum_brunCoeff_zero_sub_remainderMass_le_siftedSum` and
+  {forward}`BoundingSieve.siftedSum_le_totalMass_mul_mainSum_brunCoeff_one_add_remainderMass`: the
+  bounds with the remainder mass $`\sum_{d \mid P, d < y} |R_d|`
+  ({name}`BoundingSieve.remainderMass`) as the only error,
+  $`X \cdot \operatorname{mainSum}(\lambda^-) - \sum_{d \mid P, d < y} |R_d| \le S \le X \cdot \operatorname{mainSum}(\lambda^+) + \sum_{d \mid P, d < y} |R_d|`.
 
 ## Implementation notes
 
-The brackets are exact: for `r ∣ P` with `r ≠ 1` and smallest prime `q`, pairing each divisor
-`d` of `r / q` with `q d` leaves `∑_{d ∣ r} λ_ε(d)` as a sum of `μ(d)` over the `d` that are kept
-while `q d` is not, and every such `d` has `ω(d) + 1 ≡ ε (mod 2)`.
+The brackets are exact: for $`r \mid P` with $`r \ne 1` and smallest prime $`q`, pairing each
+divisor $`d` of $`r / q` with $`q d` leaves $`\sum_{d \mid r} \lambda_{\varepsilon}(d)` as a sum of
+$`\mu(d)` over the $`d` that are kept while $`q d` is not, and every such $`d` has
+$`\omega(d) + 1 \equiv \varepsilon(\operatorname{mod}(2))`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 12, §12.2–§12.3 and Lemma 12.1.
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 12, §12.2–§12.3 and Lemma 12.1.
 -/
 
 public section
@@ -77,10 +92,10 @@ open scoped ArithmeticFunction.Moebius
 
 namespace TauCeti
 
-/-- **Brun's prefix conditions.** For a finite set `S` of primes, listed decreasingly as
-`p₁ > ⋯ > p_r`, the prime `p_m` satisfies `p_m ^ β * (p₁ ⋯ p_m) < y` whenever `m ≡ ε (mod 2)`.
-The prime `p_m` is the `p ∈ S` with exactly `m` elements of `S` at least `p`, and `p₁ ⋯ p_m` is
-the product of those elements. -/
+/-- *Brun's prefix conditions.* For a finite set {lean}`S` of primes, listed decreasingly as
+$`p_1 > \cdots > p_r`, the prime $`p_m` satisfies $`p_m^{\beta} \cdot (p_1 \cdots p_m) < y` whenever
+$`m \equiv \varepsilon(\operatorname{mod}(2))`. The prime $`p_m` is the $`p \in S` with exactly $`m`
+elements of {lean}`S` at least $`p`, and $`p_1 \cdots p_m` is the product of those elements. -/
 def IsBrunAdmissible (y β : ℝ) (ε : ZMod 2) (S : Finset ℕ) : Prop :=
   ∀ p ∈ S, ((#{q ∈ S | p ≤ q} : ℕ) : ZMod 2) = ε →
     (p : ℝ) ^ β * ∏ q ∈ S with p ≤ q, (q : ℝ) < y
@@ -96,8 +111,10 @@ theorem isBrunAdmissible_iff {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ} :
 theorem isBrunAdmissible_empty (y β : ℝ) (ε : ZMod 2) : IsBrunAdmissible y β ε ∅ := by
   simp [isBrunAdmissible_iff]
 
-/-- Adding a new smallest element `q` to `S` keeps the conditions of `S`, and adds the condition
-`q ^ β * (q * ∏ S) < y` at position `#S + 1` exactly when `#S + 1 ≡ ε (mod 2)`. -/
+/-- Adding a new smallest element {lean}`q` to {lean}`S` keeps the conditions of {lean}`S`, and adds
+the condition $`q^{\beta} \cdot (q \cdot \prod S) < y` at position {lean}`#S + 1` exactly when
+$`\#S + 1 \equiv \varepsilon \pmod{2}`.
+-/
 theorem isBrunAdmissible_insert {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ} {q : ℕ}
     (hq : ∀ p ∈ S, q < p) :
     IsBrunAdmissible y β ε (insert q S) ↔ IsBrunAdmissible y β ε S ∧
@@ -117,8 +134,8 @@ theorem isBrunAdmissible_insert {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ} {q :
     · exact hlast.2 hq'
     · simpa only [hfilter p hp] using h p hp
 
-/-- Brun's prefix conditions in the form `p_m < (y / (p₁ ⋯ p_m)) ^ (1 / β)`, for `0 ≤ y`,
-`0 < β` and a set of positive integers. -/
+/-- Brun's prefix conditions in the form $`p_m < (y / (p_1 \cdots p_m))^{1 / \beta}`, for
+$`0 \le y`, $`0 < \beta` and a set of positive integers. -/
 theorem isBrunAdmissible_iff_lt_rpow {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ} (hy : 0 ≤ y)
     (hβ : 0 < β) (hS : ∀ p ∈ S, 0 < p) :
     IsBrunAdmissible y β ε S ↔ ∀ p ∈ S, ((#{q ∈ S | p ≤ q} : ℕ) : ZMod 2) = ε →
@@ -129,8 +146,8 @@ theorem isBrunAdmissible_iff_lt_rpow {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ}
   rw [one_div, Real.lt_rpow_inv_iff_of_pos (Nat.cast_nonneg p) (div_nonneg hy hprod.le) hβ,
     lt_div_iff₀ hprod]
 
-/-- If the prefix conditions hold, `1 < y`, `1 ≤ β` and every element of `S` is below `y`, then
-the product of `S` is below `y`. -/
+/-- If the prefix conditions hold, $`1 < y`, $`1 \le \beta` and every element of {lean}`S` is below
+{lean}`y`, then the product of {lean}`S` is below {lean}`y`. -/
 theorem IsBrunAdmissible.prod_lt {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ}
     (h : IsBrunAdmissible y β ε S) (hy : 1 < y) (hβ : 1 ≤ β) (hS : ∀ p ∈ S, (p : ℝ) < y) :
     ∏ p ∈ S, (p : ℝ) < y := by
@@ -168,10 +185,11 @@ theorem IsBrunAdmissible.prod_lt {y β : ℝ} {ε : ZMod 2} {S : Finset ℕ}
         exact hqq'.trans_le (Real.self_le_rpow_of_one_le (by linarith) hβ)
     _ < y := hlast'
 
-/-- **Brun's combinatorial sieve coefficient** `λ_ε(d)` for the sifting product `P`: the Möbius
-value `μ(d)` if `d` is a positive divisor of `P` whose prime factors satisfy the prefix conditions
-`TauCeti.IsBrunAdmissible y β ε`, and `0` otherwise. Brun's upper and lower coefficients are
-`λ⁺ = brunCoeff P y β 1` and `λ⁻ = brunCoeff P y β 0`. -/
+/-- *Brun's combinatorial sieve coefficient* $`\lambda_{\varepsilon}(d)` for the sifting product
+{lean}`P`: the Möbius value $`\mu(d)` if {lean}`d` is a positive divisor of {lean}`P` whose prime
+factors satisfy the prefix conditions {lean}`TauCeti.IsBrunAdmissible y β ε`, and $`0` otherwise.
+Brun's upper and lower coefficients are $`\lambda^+` = {lean}`brunCoeff P y β 1` and $`\lambda^-` =
+{lean}`brunCoeff P y β 0`. -/
 noncomputable def brunCoeff (P : ℕ) (y β : ℝ) (ε : ZMod 2) (d : ℕ) : ℝ :=
   open scoped Classical in
   if d ∈ P.divisors ∧ IsBrunAdmissible y β ε d.primeFactors then (μ d : ℝ) else 0
@@ -184,14 +202,15 @@ theorem brunCoeff_def (P : ℕ) (y β : ℝ) (ε : ZMod 2) (d : ℕ) :
 
 variable {P d : ℕ} {y β : ℝ} {ε : ZMod 2}
 
-/-- On a divisor of `P` satisfying the prefix conditions, Brun's coefficient is `μ(d)`. -/
+/-- On a divisor of {lean}`P` satisfying the prefix conditions, Brun's coefficient is $`\mu(d)`. -/
 @[simp]
 theorem brunCoeff_eq_moebius (hd : d ∈ P.divisors)
     (h : IsBrunAdmissible y β ε d.primeFactors) : brunCoeff P y β ε d = μ d := by
   classical
   rw [brunCoeff_def, ite_eq_left ⟨hd, h⟩]
 
-/-- Brun's coefficient vanishes off the positive divisors of `P`; in particular at `d = 0`. -/
+/-- Brun's coefficient vanishes off the positive divisors of {lean}`P`; in particular at $`d = 0`.
+-/
 @[simp]
 theorem brunCoeff_eq_zero_of_notMem_divisors (hd : d ∉ P.divisors) :
     brunCoeff P y β ε d = 0 := by
@@ -205,7 +224,7 @@ theorem brunCoeff_eq_zero_of_not_isBrunAdmissible
   classical
   rw [brunCoeff_def, ite_eq_right fun h' ↦ h h'.2]
 
-/-- Brun's coefficients are `1` at `1`. -/
+/-- Brun's coefficients are $`1` at $`1`. -/
 theorem brunCoeff_apply_one (hP : P ≠ 0) : brunCoeff P y β ε 1 = 1 := by
   rw [brunCoeff_eq_moebius (Nat.one_mem_divisors.2 hP) (by simp), moebius_apply_one, Int.cast_one]
 
@@ -217,8 +236,8 @@ theorem abs_brunCoeff_le_one : |brunCoeff P y β ε d| ≤ 1 := by
   · exact_mod_cast abs_moebius_le_one
   · simp
 
-/-- For squarefree `P`, Brun's coefficient is nonzero exactly on the divisors of `P` satisfying
-the prefix conditions. -/
+/-- For squarefree {lean}`P`, Brun's coefficient is nonzero exactly on the divisors of {lean}`P`
+satisfying the prefix conditions. -/
 theorem brunCoeff_ne_zero_iff (hP : Squarefree P) :
     brunCoeff P y β ε d ≠ 0 ↔ d ∣ P ∧ IsBrunAdmissible y β ε d.primeFactors := by
   by_cases h : d ∈ P.divisors ∧ IsBrunAdmissible y β ε d.primeFactors
@@ -229,8 +248,8 @@ theorem brunCoeff_ne_zero_iff (hP : Squarefree P) :
     rw [brunCoeff_def, ite_eq_right h]
     simpa [hP.ne_zero] using h
 
-/-- For squarefree `P` and `d ∣ P`, Brun's coefficient equals `μ(d)` exactly when the prefix
-conditions hold. -/
+/-- For squarefree {lean}`P` and $`d \mid P`, Brun's coefficient equals $`\mu(d)` exactly when the
+prefix conditions hold. -/
 theorem brunCoeff_eq_moebius_iff (hP : Squarefree P) (hd : d ∣ P) :
     brunCoeff P y β ε d = μ d ↔ IsBrunAdmissible y β ε d.primeFactors := by
   refine ⟨fun h ↦ ((brunCoeff_ne_zero_iff hP).1 ?_).2,
@@ -238,8 +257,8 @@ theorem brunCoeff_eq_moebius_iff (hP : Squarefree P) (hd : d ∣ P) :
   rw [h, Int.cast_ne_zero, moebius_ne_zero_iff_squarefree]
   exact hP.squarefree_of_dvd hd
 
-/-- **Support of Brun's coefficients.** If `1 < y`, `1 ≤ β` and every prime factor of `P` is
-below `y`, then Brun's coefficients vanish on the divisors `d ≥ y`. -/
+/-- *Support of Brun's coefficients.* If $`1 < y`, $`1 \le \beta` and every prime factor of
+{lean}`P` is below {lean}`y`, then Brun's coefficients vanish on the divisors $`d \ge y`. -/
 theorem lt_of_brunCoeff_ne_zero (hy : 1 < y) (hβ : 1 ≤ β)
     (hP : ∀ p ∈ P.primeFactors, (p : ℝ) < y) (h : brunCoeff P y β ε d ≠ 0) : (d : ℝ) < y := by
   classical
@@ -253,9 +272,9 @@ theorem lt_of_brunCoeff_ne_zero (hy : 1 < y) (hβ : 1 ≤ β)
   exact hd.2.prod_lt hy hβ fun p hp ↦ hP p (hsub hp)
 
 open scoped Classical in
-/-- Pairing `d` with `q d`, for a prime `q` below every prime factor of `d`: the two coefficients
-cancel unless `d` satisfies the prefix conditions and `q d` does not, and then their sum is
-`μ(d)`. -/
+/-- Pairing {lean}`d` with $`q d`, for a prime {lean}`q` below every prime factor of {lean}`d`: the
+two coefficients cancel unless {lean}`d` satisfies the prefix conditions and $`q d` does not, and
+then their sum is $`\mu(d)`. -/
 private theorem brunCoeff_add_brunCoeff_prime_mul {q : ℕ} (hq : q.Prime)
     (hlt : ∀ p ∈ d.primeFactors, q < p) (hdP : d ∈ P.divisors) (hqdP : q * d ∈ P.divisors) :
     brunCoeff P y β ε d + brunCoeff P y β ε (q * d) =
@@ -279,10 +298,11 @@ private theorem brunCoeff_add_brunCoeff_prime_mul {q : ℕ} (hq : q.Prime)
   · simp [himp h₂, h₂]
   · by_cases h₁ : IsBrunAdmissible y β ε d.primeFactors <;> simp [h₁, h₂]
 
-/-- For `r ∣ P` with `r ≠ 1`, the divisor sum of Brun's coefficients is a sum of
-`μ(d) = (-1) ^ ω(d)` over `d` with `ω(d) + 1 ≡ ε (mod 2)`: pairing the divisors `d` of `r / q`,
-for the smallest prime `q` of `r`, with `q d` cancels everything except the `d` that satisfy the
-prefix conditions while `q d` does not. -/
+/-- For $`r \mid P` with $`r \ne 1`, the divisor sum of Brun's coefficients is a sum of
+$`\mu(d) = (-1)^{\omega}(d)` over $`d` with
+$`\omega(d) + 1 \equiv \varepsilon(\operatorname{mod}(2))`: pairing the divisors $`d` of $`r / q`,
+for the smallest prime $`q` of {lean}`r`, with $`q d` cancels everything except the $`d` that
+satisfy the prefix conditions while $`q d` does not. -/
 private theorem exists_sum_divisors_brunCoeff_eq {r : ℕ} (hP : Squarefree P) (hr : r ∣ P)
     (hr1 : r ≠ 1) (y β : ℝ) (ε : ZMod 2) :
     ∃ T : Finset ℕ, (∀ d ∈ T, (μ d : ℝ) = (-1) ^ #d.primeFactors ∧
@@ -321,8 +341,9 @@ private theorem exists_sum_divisors_brunCoeff_eq {r : ℕ} (hP : Squarefree P) (
     (Nat.mem_divisors.2 ⟨(hd.trans hmr).trans hr, hP.ne_zero⟩)
     (Nat.mem_divisors.2 ⟨(hm ▸ Nat.mul_dvd_mul_left q hd).trans hr, hP.ne_zero⟩)
 
-/-- **Brun's lower bracket.** For squarefree `P` and every `r ∣ P`, the divisor sum of Brun's
-lower coefficients `λ⁻ = brunCoeff P y β 0` is at most the indicator of `r = 1`. -/
+/-- *Brun's lower bracket.* For squarefree {lean}`P` and every $`r \mid P`, the divisor sum of
+Brun's lower coefficients $`\lambda^-` = {lean}`brunCoeff P y β 0` is at most the indicator of
+$`r = 1`. -/
 theorem sum_divisors_brunCoeff_zero_le {r : ℕ} (hP : Squarefree P) (hr : r ∣ P) (y β : ℝ) :
     ∑ d ∈ r.divisors, brunCoeff P y β 0 d ≤ if r = 1 then 1 else 0 := by
   rcases eq_or_ne r 1 with rfl | hr1
@@ -337,8 +358,9 @@ theorem sum_divisors_brunCoeff_zero_le {r : ℕ} (hP : Squarefree P) (hr : r ∣
   rw [hμ, hodd.neg_one_pow]
   norm_num
 
-/-- **Brun's upper bracket.** For squarefree `P` and every `r ∣ P`, the divisor sum of Brun's
-upper coefficients `λ⁺ = brunCoeff P y β 1` is at least the indicator of `r = 1`. -/
+/-- *Brun's upper bracket.* For squarefree {lean}`P` and every $`r \mid P`, the divisor sum of
+Brun's upper coefficients $`\lambda^+` = {lean}`brunCoeff P y β 1` is at least the indicator of
+$`r = 1`. -/
 theorem le_sum_divisors_brunCoeff_one {r : ℕ} (hP : Squarefree P) (hr : r ∣ P) (y β : ℝ) :
     (if r = 1 then 1 else 0) ≤ ∑ d ∈ r.divisors, brunCoeff P y β 1 d := by
   rcases eq_or_ne r 1 with rfl | hr1
@@ -353,9 +375,10 @@ theorem le_sum_divisors_brunCoeff_one {r : ℕ} (hP : Squarefree P) (hr : r ∣ 
   rw [hμ, heven.neg_one_pow]
   norm_num
 
-/-- For squarefree `P`, Brun's upper coefficients `λ⁺ = brunCoeff P y β 1` are upper Möbius
-coefficients, so Mathlib's `BoundingSieve.siftedSum_le_sum_of_upperMoebius` gives
-`S ≤ ∑_{d ∣ P} λ⁺(d) A_d` for every sieve with `P` as its product of primes. -/
+/-- For squarefree {lean}`P`, Brun's upper coefficients $`\lambda^+` = {lean}`brunCoeff P y β 1` are
+upper Möbius coefficients, so Mathlib's {name}`BoundingSieve.siftedSum_le_sum_of_upperMoebius` gives
+$`S \le \sum_{d \mid P} \lambda^+(d) A_d` for every sieve with {lean}`P` as its product of primes.
+-/
 theorem isUpperMoebius_brunCoeff_one (hP : Squarefree P) (y β : ℝ) :
     BoundingSieve.IsUpperMoebius (brunCoeff P y β 1) := by
   intro n
@@ -378,20 +401,21 @@ namespace BoundingSieve
 
 open TauCeti
 
-/-- **Brun's upper sieve bound.** `S ≤ ∑_{d ∣ P} λ⁺(d) A_d`. -/
+/-- *Brun's upper sieve bound.* $`S \le \sum_{d \mid P} \lambda^+(d) A_d`. -/
 theorem siftedSum_le_sum_brunCoeff_one_mul_multSum (s : BoundingSieve) (y β : ℝ) :
     s.siftedSum ≤ ∑ d ∈ s.prodPrimes.divisors, brunCoeff s.prodPrimes y β 1 d * s.multSum d :=
   s.siftedSum_le_sum_of_upperMoebius _ (isUpperMoebius_brunCoeff_one s.prodPrimes_squarefree y β)
 
-/-- **Brun's lower sieve bound.** `∑_{d ∣ P} λ⁻(d) A_d ≤ S`. -/
+/-- *Brun's lower sieve bound.* $`\sum_{d \mid P} \lambda^-(d) A_d \le S`. -/
 theorem sum_brunCoeff_zero_mul_multSum_le_siftedSum (s : BoundingSieve) (y β : ℝ) :
     ∑ d ∈ s.prodPrimes.divisors, brunCoeff s.prodPrimes y β 0 d * s.multSum d ≤
       s.siftedSum :=
   s.sum_mul_multSum_le_siftedSum fun _ hr ↦
     sum_divisors_brunCoeff_zero_le s.prodPrimes_squarefree hr y β
 
-/-- The error term of Brun's coefficients is at most the remainder mass `∑_{d ∣ P, d < y} |R_d|`,
-when `1 < y`, `1 ≤ β` and every prime factor of `P` is below `y`. -/
+/-- The error term of Brun's coefficients is at most the remainder mass
+$`\sum_{d \mid P, d < y} |R_d|`, when $`1 < y`, $`1 \le \beta` and every prime factor of $`P` is
+below {lean}`y`. -/
 theorem errSum_brunCoeff_le_remainderMass (s : BoundingSieve) {y β : ℝ} (ε : ZMod 2) (hy : 1 < y)
     (hβ : 1 ≤ β) (hP : ∀ p ∈ s.prodPrimes.primeFactors, (p : ℝ) < y) :
     s.errSum (brunCoeff s.prodPrimes y β ε) ≤ s.remainderMass y := by
@@ -399,8 +423,9 @@ theorem errSum_brunCoeff_le_remainderMass (s : BoundingSieve) {y β : ℝ} (ε :
     (fun _ _ hd ↦ not_imp_comm.1 (lt_of_brunCoeff_ne_zero hy hβ hP) (not_lt.2 hd))
     fun _ _ _ ↦ abs_brunCoeff_le_one
 
-/-- **Brun's lower bound with remainders below `y`.** If `1 < y`, `1 ≤ β` and every prime factor
-of `P` is below `y`, then `X · mainSum(λ⁻) - ∑_{d ∣ P, d < y} |R_d| ≤ S`. -/
+/-- *Brun's lower bound with remainders below {lean}`y`.* If $`1 < y`, $`1 \le \beta` and every
+prime factor of $`P` is below {lean}`y`, then
+$`X \cdot \operatorname{mainSum}(\lambda^-) - \sum_{d \mid P, d < y} |R_d| \le S`. -/
 theorem totalMass_mul_mainSum_brunCoeff_zero_sub_remainderMass_le_siftedSum (s : BoundingSieve)
     {y β : ℝ} (hy : 1 < y) (hβ : 1 ≤ β) (hP : ∀ p ∈ s.prodPrimes.primeFactors, (p : ℝ) < y) :
     s.totalMass * s.mainSum (brunCoeff s.prodPrimes y β 0) - s.remainderMass y ≤
@@ -409,8 +434,9 @@ theorem totalMass_mul_mainSum_brunCoeff_zero_sub_remainderMass_le_siftedSum (s :
     sum_divisors_brunCoeff_zero_le s.prodPrimes_squarefree hr y β)
   linarith [s.errSum_brunCoeff_le_remainderMass 0 hy hβ hP]
 
-/-- **Brun's upper bound with remainders below `y`.** If `1 < y`, `1 ≤ β` and every prime factor
-of `P` is below `y`, then `S ≤ X · mainSum(λ⁺) + ∑_{d ∣ P, d < y} |R_d|`. -/
+/-- *Brun's upper bound with remainders below {lean}`y`.* If $`1 < y`, $`1 \le \beta` and every
+prime factor of $`P` is below {lean}`y`, then
+$`S \le X \cdot \operatorname{mainSum}(\lambda^+) + \sum_{d \mid P, d < y} |R_d|`. -/
 theorem siftedSum_le_totalMass_mul_mainSum_brunCoeff_one_add_remainderMass (s : BoundingSieve)
     {y β : ℝ} (hy : 1 < y) (hβ : 1 ≤ β) (hP : ∀ p ∈ s.prodPrimes.primeFactors, (p : ℝ) < y) :
     s.siftedSum ≤ s.totalMass * s.mainSum (brunCoeff s.prodPrimes y β 1) + s.remainderMass y := by

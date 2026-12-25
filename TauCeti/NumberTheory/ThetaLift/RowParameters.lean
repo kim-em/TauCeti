@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Gap bounds for the rows of a theta chain
 
@@ -19,10 +21,10 @@ weights are its midpoints. The base row is a descending block of letters ending 
 followed by the negatives of the primed nodes. We compute its gap criterion, and verify the
 bounds needed for the rational row construction and multiplicity comparison.
 
-The row and bounds follow Levent Alpöge's `GlobalTheory.Mem.HostFrames.hostHyp_of_gaps` and
-`GlobalTheory.Mem.HostFrames.hostHyp_frames_ev` in
+The row and bounds follow Levent Alpöge's his lemma deriving the host hypothesis from gaps (in the
+namespace GlobalTheory.Mem.HostFrames) and his lemma on the eventual host hypothesis for frames in
 [`StandardLatticesDiagonal.lean`][alpoege-rh] of his formalization of the Riemann hypothesis
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 
 [alpoege-rh]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/StandardLatticesDiagonal.lean
 -/
@@ -31,10 +33,11 @@ public section
 
 namespace TauCeti.ThetaRow
 
-/-- The `i`th primed node, with initial node `b` and spacing `2 * h`. Indices start at zero. -/
+/-- The {lean}`i`th primed node, with initial node {lean}`b` and spacing $`2 \cdot h`. Indices start
+at zero. -/
 def primedNode (b h : ℤ) (i : ℕ) : ℤ := b + 2 * h * i
 
-/-- The step weight between the `i`th and `(i+1)`st primed nodes. -/
+/-- The step weight between the {lean}`i`th and $`(i+1)`st primed nodes. -/
 def stepWeight (b h : ℤ) (i : ℕ) : ℤ := primedNode b h i + h
 
 /-- The value of the primed node at an arbitrary index. -/
@@ -73,8 +76,8 @@ theorem abs_le_abs_primedNode_sub_stepWeight (b h : ℤ) (i j : ℕ) :
   rw [heq, abs_mul]
   exact le_mul_of_one_le_right (abs_nonneg h) hodd
 
-/-- The base row at one place, with letters indexed from `0` to `k` and `m` negated primed
-nodes. The letters decrease by `4 * Δ` at each step, ending at zero. -/
+/-- The base row at one place, with letters indexed from $`0` to {lean}`k` and {lean}`m` negated
+primed nodes. The letters decrease by $`4 \cdot \Delta` at each step, ending at zero. -/
 def rowParameter (k m : ℕ) (Δ b h : ℤ) : Fin ((k + 1) + m) → ℤ :=
   Fin.append (fun i : Fin (k + 1) ↦ ((k : ℤ) - i.val) * (4 * Δ))
     (fun i : Fin m ↦ -primedNode b h i.val)
@@ -143,9 +146,9 @@ theorem forall_le_rowParameter_sub_iff {k m g : ℕ} {Δ b h : ℤ} :
   · exact fun ⟨hΔ, hb, hh⟩ _ _ hij ↦ le_rowParameter_sub hΔ hb hh hij
 
 /-- The quartic size bounds on the letter step and half-spacing imply the row conditions:
-step weights interlace with both gaps at least `(t+3)/2`, the spacing between successive
-primed nodes is at least `max (256*r^4) (4*N^3+2*t+6)`, and the base row has gaps at least
-`100*r^4`. -/
+step weights interlace with both gaps at least $`(t+3)/2`, the spacing between successive
+primed nodes is at least {lean}`max (256*r^4) (4*N^3+2*t+6)`, and the base row has gaps at least
+$`100\cdot r^4`. -/
 theorem rowParameter_gaps_of_quartic_bounds {k m r t N : ℕ} {Δ b h : ℤ}
     (hN : 0 < N) (hr : r ≤ N) (ht : t ≤ N)
     (hΔ : (256 * N ^ 4 : ℕ) ≤ Δ) (hh : (256 * N ^ 4 : ℕ) ≤ h)

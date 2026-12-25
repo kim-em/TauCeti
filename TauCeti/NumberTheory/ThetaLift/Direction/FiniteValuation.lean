@@ -8,13 +8,16 @@ module
 public import TauCeti.NumberTheory.ThetaLift.Direction.Matrices
 public import TauCeti.Algebra.Order.WithTop.Nsmul
 import Mathlib.Algebra.BigOperators.WithTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite valuation budget for changes of theta directions
 
-Dividing the scaled deduction by the Frobenius degree recovers the deduction in units
-of the valuation of the modulus. For a nonnegative additive valuation into `WithTop F`,
-a finite value of the modulus then gives a finite budget in the ordered field `F`.
+Dividing the scaled deduction by the Frobenius degree recovers the deduction in units of the
+valuation of the modulus. For a nonnegative additive valuation into {forward_lean}`WithTop F`, a
+finite value of the modulus then gives a finite budget in the ordered field $`F`.
 -/
 
 public section
@@ -23,7 +26,7 @@ open Finset Matrix
 
 namespace TauCeti
 
-/-- Dividing the scaled cost by `q` gives the two normalized minima and the normalized
+/-- Dividing the scaled cost by {lean}`q` gives the two normalized minima and the normalized
 ordinary source column count. Marked places contribute no distinguished columns. -/
 theorem directionDeductionCost_div {F ι : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     [Fintype ι] (height : ι → ℕ) (a b : Option ι → ℕ) (q : ℕ) (markL markR : Bool) :
@@ -50,9 +53,9 @@ namespace AddValuation
 open TauCeti (DirectionPairExempt directionDeductionCost
   exists_direction_matrices_with_dvd_frobenius_pairings)
 
-/-- For a nonnegative additive valuation into `WithTop F`, if the modulus `π` has finite
-value `w`, the simultaneous direction matrices can be chosen with weighted determinant
-valuation at most `w` times the sum of the normalized deductions in `F`. -/
+/-- For a nonnegative additive valuation into {lean}`WithTop F`, if the modulus {lean}`π` has finite
+value {lean}`w`, the simultaneous direction matrices can be chosen with weighted determinant
+valuation at most {lean}`w` times the sum of the normalized deductions in {lean}`F`. -/
 theorem exists_direction_matrices_with_det_valuation_le_finite_budget
     {R F ι n τ I : Type*} [CommRing R] [PreValuationRing R] [Fintype ι] [Fintype n] [Fintype τ]
     [Field F] [LinearOrder F] [IsStrictOrderedRing F] {height : ι → ℕ}

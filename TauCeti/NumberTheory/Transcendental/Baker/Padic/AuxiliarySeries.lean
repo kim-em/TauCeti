@@ -10,42 +10,47 @@ public import TauCeti.RingTheory.PowerSeries.Exp.Padic.Polynomial
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Polynomial.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baker's auxiliary series on the diagonal
 
-For each frequency index `t`, a polynomial `Q t` in the distinguished coordinate is
-multiplied by an exponential in all coordinates. The series
-`TauCeti.Baker.diagonalAuxiliarySeries` is a formal extension of the diagonal mixed derivatives
-that allows the frequencies `ψ t` to vary independently of the coordinate multipliers
-`a t` and `c t i`. When `ψ t = a t + ∑ i, c t i` for every `t`, the series gives the mixed
-derivatives of the multivariate sum restricted to the diagonal. For the Baker argument, take
-`ψ t = ∑ o, t o * λ o`, `a t = t 0 * θ` and `c t i = (t i + t 0 * b i) * λ i`,
-where `o` includes coordinate `0` and `i` ranges over the remaining coordinates. These satisfy
-`ψ t = a t + ∑ i, c t i` for all grid indices `t` exactly when the relation to be refuted,
-`λ 0 = θ + ∑ i, b i * λ i`, holds. The frequency difference is `t 0` times
-`λ 0 - (θ + ∑ i, b i * λ i)`, and for degree bound at least one the grid contains the unit vector
-in coordinate `0`. The definition assumes no such relation.
+For each frequency index $`t`, a polynomial $`Q(t)` in the distinguished coordinate is multiplied by
+an exponential in all coordinates. The series {forward}`TauCeti.Baker.diagonalAuxiliarySeries` is a
+formal extension of the diagonal mixed derivatives that allows the frequencies $`\psi t` to vary
+independently of the coordinate multipliers $`a(t)` and $`c(t, i)`. When
+$`\psi(t) = a(t) + \sum_i c(t, i)` for every $`t`, the series gives the mixed derivatives of the
+multivariate sum restricted to the diagonal. For the Baker argument, take
+$`\psi(t) = \sum_o t(o) \cdot \lambda(o)`, $`a(t) = t(0) \cdot \theta` and
+$`c(t, i) = (t(i) + t(0) \cdot b(i)) \cdot \lambda(i)`, where $`o` includes coordinate $`0` and $`i`
+ranges over the remaining coordinates. These satisfy $`\psi(t) = a(t) + \sum_i c(t, i)` for all grid
+indices $`t` exactly when the relation to be refuted,
+$`\lambda(0) = \theta + \sum_i b(i) \cdot \lambda(i)`, holds. The frequency difference is $`t(0)`
+times $`\lambda(0) - (\theta + \sum_i b(i) \cdot \lambda(i))`, and for degree bound at least one the
+grid contains the unit vector in coordinate $`0`. The definition assumes no such relation.
 
-The relation `ψ t = a t + ∑ i, c t i` gives
-`TauCeti.Baker.derivative_diagonalAuxiliarySeries`: the derivative on the diagonal is the sum
-of the mixed derivatives with one coordinate order increased. Iterating this identity turns
+The relation $`\psi(t) = a(t) + \sum_i c(t, i)` gives
+{forward}`TauCeti.Baker.derivative_diagonalAuxiliarySeries`: the derivative on the diagonal is the
+sum of the mixed derivatives with one coordinate order increased. Iterating this identity turns
 vanishing of mixed derivatives into a univariate zero with multiplicity. The proof uses
-`PowerSeries.derivative_coe_mul_of_derivative_eq_C_mul` and `Polynomial.expDerivFactor_succ`.
-`TauCeti.Baker.hasSum_coeff_diagonalAuxiliarySeries` evaluates the series wherever all its
-exponential arguments `ψ t * x` lie in the open `p`-adic convergence disc, using
-`PowerSeries.hasSum_coeff_coe_mul_rescale_exp`.
+{name}`PowerSeries.derivative_coe_mul_of_derivative_eq_C_mul` and
+{name}`Polynomial.expDerivFactor_succ`.
+{forward}`TauCeti.Baker.hasSum_coeff_diagonalAuxiliarySeries` evaluates the series wherever all its
+exponential arguments $`\psi(t) \cdot x` lie in the open $`p`-adic convergence disc, using
+{name}`PowerSeries.hasSum_coeff_coe_mul_rescale_exp`.
 
-`TauCeti.Baker.norm_coeff_diagonalAuxiliarySeries_mul_pow_le` bounds the coefficients
-at a common radius, using `Polynomial.norm_coeff_expDerivFactor_le`,
-`Polynomial.norm_coeff_mul_pow_le_of_natDegree_le`, and
-`PowerSeries.norm_coeff_coe_mul_rescale_exp_mul_pow_le`. The bound supplies the input
+{forward}`TauCeti.Baker.norm_coeff_diagonalAuxiliarySeries_mul_pow_le` bounds the coefficients
+at a common radius, using {name}`Polynomial.norm_coeff_expDerivFactor_le`,
+{name}`Polynomial.norm_coeff_mul_pow_le_of_natDegree_le`, and
+{name}`PowerSeries.norm_coeff_coe_mul_rescale_exp_mul_pow_le`. The bound supplies the input
 to the ultrametric Schwarz estimate in Baker's extrapolation.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 2.
-* B. Rousseau, *Théorème de Baker–Brumer sur les unités d'un corps de nombres algébriques*,
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 2.
+* B. Rousseau, _Théorème de Baker–Brumer sur les unités d'un corps de nombres algébriques_,
   Séminaire de théorie des nombres de Bordeaux (1968–1969), exposé 11, Lemmes 1–2.
 -/
 
@@ -57,9 +62,9 @@ namespace TauCeti.Baker
 
 variable {A T ι : Type*} [CommRing A] [Algebra ℚ A] [Fintype T] [Fintype ι]
 
-/-- The diagonal series at orders `m₀` and `m`, linear in the polynomial family `Q`.
-Its term at `t` is `((D + a t)^m₀ (Q t)) * exp (ψ t * X)` scaled by
-`∏ i, (c t i) ^ (m i)`. -/
+/-- The diagonal series at orders {lean}`m₀` and {lean}`m`, linear in the polynomial family $`Q`.
+Its term at $`t` is $`(D + a(t))^{m_0}(Q(t)) \cdot \exp(\psi(t) \cdot X)` scaled by
+$`\prod_i c(t, i)^{m(i)}`. -/
 noncomputable def diagonalAuxiliarySeries (ψ a : T → A) (c : T → ι → A)
     (m₀ : ℕ) (m : ι → ℕ) : (T → A[X]) →ₗ[A] A⟦X⟧ := by
   classical
@@ -69,9 +74,9 @@ noncomputable def diagonalAuxiliarySeries (ψ a : T → A) (c : T → ι → A)
         (Polynomial.expDerivFactor (a t) m₀)))
 
 -- The full expansion stays out of the simp set so identities for the diagonal series can apply.
-/-- The explicit expansion of `diagonalAuxiliarySeries` applied to `Q`, for arbitrary `ψ`.
-The mixed-derivative interpretation in the module overview requires `ψ t = a t + ∑ i, c t i`
-for every `t`. -/
+/-- The explicit expansion of {name}`diagonalAuxiliarySeries` applied to {lean}`Q`, for arbitrary
+{lean}`ψ`. The mixed-derivative interpretation in the module overview requires
+$`\psi(t) = a(t) + \sum_i c(t, i)` for every $`t`. -/
 theorem diagonalAuxiliarySeries_apply (ψ a : T → A) (c : T → ι → A) (m₀ : ℕ)
     (m : ι → ℕ) (Q : T → A[X]) :
     diagonalAuxiliarySeries ψ a c m₀ m Q =
@@ -133,12 +138,11 @@ theorem hasSum_coeff_diagonalAuxiliarySeries {p : ℕ} [Fact p.Prime] {L : Type*
   simp only [diagonalAuxiliarySeries_apply, map_sum, map_smul, Finset.sum_mul, smul_eq_mul,
     mul_assoc]
 
-/-- At a radius `r ≥ 1`, suppose the frequencies satisfy
-`‖ψ t‖ * r ≤ p ^ (-1 / (p - 1))`. If the polynomials have degrees at most `D` and
-coefficients of norm at most `M`, and the coordinate multipliers have norms at most `B ≥ 1`,
-then the weighted coefficients of the diagonal series are bounded by
-`B ^ (m₀ + ∑ i, m i) * M * r ^ D`. This is the coefficient estimate used in Baker's
-extrapolation (Baker, *Transcendental Number Theory*, Chapter 2). -/
+/-- At a radius $`r \ge 1`, suppose the frequencies satisfy $`\|\psi(t)\| \cdot r \le p^{-1/(p-1)}`.
+If the polynomials have degrees at most {lean}`D` and coefficients of norm at most {lean}`M`, and
+the coordinate multipliers have norms at most $`B \ge 1`, then the weighted coefficients of the
+diagonal series are bounded by {lean}`B ^ (m₀ + ∑ i, m i) * M * r ^ D`. This is the coefficient
+estimate used in Baker's extrapolation (Baker, _Transcendental Number Theory_, Chapter 2). -/
 theorem norm_coeff_diagonalAuxiliarySeries_mul_pow_le {p : ℕ} [Fact p.Prime] {L : Type*}
     [NormedField L] [Algebra ℚ L] [NormedAlgebra ℚ_[p] L]
     {ψ a : T → L} {c : T → ι → L} {Q : T → L[X]} {r B M : ℝ} {D : ℕ}

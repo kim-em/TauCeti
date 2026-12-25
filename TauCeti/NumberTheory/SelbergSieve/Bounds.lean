@@ -13,25 +13,29 @@ public import TauCeti.NumberTheory.ArithmeticFunction.EulerProduct
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Data.Nat.Totient
 import TauCeti.NumberTheory.SelbergSieve.UnitWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for finite Selberg normalizers
 
 The density and harmonic comparisons hold at every real cutoff. The logarithmic comparison
-`BoundingSieve.log_le_sum_selbergTerms` is a corollary of the coprime diagonal bound in
-`TauCeti.NumberTheory.SelbergSieve.CoprimeDiagonal`.
-The finite-prime argument is adapted from Arend Mellendijk's PNT+ Selberg bounds.
+{name (scope := "TauCeti.NumberTheory.SelbergSieve.CoprimeDiagonal")}`BoundingSieve.log_le_sum_selbergTerms`
+is a corollary of the coprime diagonal bound in
+{module -checked}`TauCeti.NumberTheory.SelbergSieve.CoprimeDiagonal`. The finite-prime argument is
+adapted from Arend Mellendijk's PNT+ Selberg bounds.
 
 ## Main results
 
-* `BoundingSieve.selbergTerms_le_of_prime_le` compares supported coefficients when the prime
-  densities increase.
-* `BoundingSieve.inv_totient_le_selbergTerms`: a supported coefficient is at least `1 / φ(d)`
-  when the densities of the primes of `d` are at least their reciprocals.
-* `BoundingSieve.sum_nu_le_sum_selbergTerms` bounds the density sum for completely multiplicative
-  densities, at every real cutoff.
-* `BoundingSieve.sum_inv_le_sum_selbergTerms` uses only reciprocal lower bounds on the relevant
-  prime densities.
+* {forward}`BoundingSieve.selbergTerms_le_of_prime_le` compares supported coefficients when the
+  prime densities increase.
+* {forward}`BoundingSieve.inv_totient_le_selbergTerms`: a supported coefficient is at least
+  $`1 / \varphi(d)` when the densities of the primes of $`d` are at least their reciprocals.
+* {forward}`BoundingSieve.sum_nu_le_sum_selbergTerms` bounds the density sum for completely
+  multiplicative densities, at every real cutoff.
+* {forward}`BoundingSieve.sum_inv_le_sum_selbergTerms` uses only reciprocal lower bounds on the
+  relevant prime densities.
 
 ## References
 
@@ -177,7 +181,7 @@ private noncomputable def reciprocalDensity (s : BoundingSieve) : BoundingSieve 
     (reciprocalDensity s).prodPrimes = s.prodPrimes := (rfl)
 
 /-- On squarefree sieve-supported indices, increasing nonnegative prime densities increases
-`selbergTerms`. The comparison density need not have the same prime support. -/
+{name}`selbergTerms`. The comparison density need not have the same prime support. -/
 theorem selbergTerms_le_of_prime_le (s t : BoundingSieve) (d : ℕ)
     (hs : d ∣ s.prodPrimes) (ht : ∀ p ∈ d.primeFactors, 0 ≤ t.nu p)
     (hnu : ∀ p ∈ d.primeFactors, t.nu p ≤ s.nu p) :
@@ -199,8 +203,8 @@ theorem selbergTerms_le_of_prime_le (s t : BoundingSieve) (d : ℕ)
       (sub_pos.mpr (nu_bounds_of_mem_primeFactors s hs hp).2)
       (sub_le_sub_left (hnu p hp) 1)
 
-/-- On a sieve-supported index `d` whose primes have densities at least their reciprocals,
-`1 / φ(d) ≤ selbergTerms d`. -/
+/-- On a sieve-supported index {lean}`d` whose primes have densities at least their reciprocals,
+$`1 / \varphi(d) \le \operatorname{selbergTerms}(d)`. -/
 theorem inv_totient_le_selbergTerms (s : BoundingSieve) {d : ℕ} (hd : d ∣ s.prodPrimes)
     (hnu : ∀ p ∈ d.primeFactors, (p : ℝ)⁻¹ ≤ s.nu p) :
     (φ d : ℝ)⁻¹ ≤ s.selbergTerms d := by
@@ -211,7 +215,7 @@ theorem inv_totient_le_selbergTerms (s : BoundingSieve) {d : ℕ} (hd : d ∣ s.
     field_simp
   exact ht ▸ selbergTerms_le_of_prime_le s _ d hd (fun p _ ↦ by simp) (by simpa using hnu)
 
-/-- Prime densities at least `1 / p` give a harmonic lower bound for the normalizer.
+/-- Prime densities at least $`1 / p` give a harmonic lower bound for the normalizer.
 Only prime values at or below the cutoff matter; no complete multiplicativity is assumed. -/
 theorem sum_inv_le_sum_selbergTerms (s : BoundingSieve) (z : ℝ)
     (hP : ∀ p : ℕ, p.Prime → (p : ℝ) ≤ z → p ∣ s.prodPrimes)

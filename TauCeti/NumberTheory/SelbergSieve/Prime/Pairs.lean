@@ -18,66 +18,75 @@ import TauCeti.NumberTheory.Mertens.Basic
 import TauCeti.NumberTheory.SelbergSieve.ResidueClasses
 import TauCeti.NumberTheory.SelbergSieve.UpperBound
 import Mathlib.Data.Int.NatAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selberg's upper bound for prime pairs and Brun's theorem
 
-Fix a nonzero integer `c`. Selberg's sieve bounds the number of `n ≤ x` such that `n` and `|n - c|`
-are both prime:
+Fix a nonzero integer $`c`. Selberg's sieve bounds the number of $`n \le x` such that $`n` and
+$`|n - c|` are both prime:
 
-`#{n ≤ x : n and |n - c| prime} ≤ C 𝔖(c) x / (log x)²` for `x ≥ 0`,
+$`\#\{n \le x : n \text{ and } |n - c| \text{ prime}\} \le C \mathfrak{S}(c) x / (\log x)^2` for
+$`x \ge 0`,
 
-with an absolute constant `C` and the local factor `𝔖(c) = ∏_{p ∣ c, p > 2} (p - 1) / (p - 2)`.
-The case `c = -2` bounds the twin primes `p ≤ x` by `O(x / (log x)²)`, and the case `c = N` bounds
-the representations `N = p + q` of a natural number `N` as a sum of two primes by
-`O(𝔖(N) N / (log N)²)`.
+with an absolute constant $`C` and the local factor
+$`\mathfrak{S}(c) = \prod_{p \mid c, p > 2} (p - 1) / (p - 2)`. The case $`c = -2` bounds the twin
+primes $`p \le x` by $`O(x / (\log x)^2)`, and the case $`c = N` bounds the representations
+$`N = p + q` of a natural number $`N` as a sum of two primes by
+$`O(\mathfrak{S}(N) N / (\log N)^2)`.
 
-The sieve removes the two classes `0` and `c` modulo each odd prime `p < y` from the integers of
-`(0, x]`: an `n` with `n ≥ y` and `|n - c| ≥ y` both prime survives. This is
-`BoundingSieve.ofResidueClasses` with density `ρ(p) / p`, where `ρ(p) = 2` for `p ∤ c` and
-`ρ(p) = 1` for `p ∣ c`; by the Chinese remainder theorem its remainder at `d` has absolute value
-at most `2^ω(d)`, so Selberg's remainder `∑_{d < y²} 3^ω(d) |r_d|` is at most
-`∑_{d < y²} τ₆(d) ≤ y² (1 + 2 log y)⁵`. The diagonal mass `G(y)` contains
-`∑_{n < y} μ(n)² g(n) / n` for the multiplicative `g` with `g(p) = ρ(p)` on the sieving primes,
-which the binary sieve's Euler denominator bounds below by a constant times
-`∏_{2 < p < y} (1 - ρ(p) / p)⁻¹`. Since `1 - 2 / p ≤ (1 - 1 / p)²`, and
-`(p - 2) / (p - 1) ≤ 1 - 1 / p` at the primes dividing `c`, Mertens's theorem gives
-`G(y) ≫ (log y)² / 𝔖(c)`. The level `y = x^(1/4)` then makes the remainder `O(x^(1/2) (log x)⁵)`.
+The sieve removes the two classes $`0` and $`c` modulo each odd prime $`p < y` from the integers of
+$`(0, x]`: an $`n` with $`n \ge y` and $`|n - c| \ge y` both prime survives. This is
+{name}`BoundingSieve.ofResidueClasses` with density $`\rho(p) / p`, where $`\rho(p) = 2` for
+$`p \nmid c` and $`\rho(p) = 1` for $`p \mid c`; by the Chinese remainder theorem its remainder at
+$`d` has absolute value at most $`2^{\omega}(d)`, so Selberg's remainder
+$`\sum_{d < y^2} 3^{\omega}(d) |r_d|` is at most
+$`\sum_{d < y^2} \tau_6(d) \le y^2 (1 + 2 \log y)^5`. The diagonal mass $`G(y)` contains
+$`\sum_{n < y} \mu(n)^2 g(n) / n` for the multiplicative $`g` with $`g(p) = \rho(p)` on the sieving
+primes, which the binary sieve's Euler denominator bounds below by a constant times
+$`\prod_{2 < p < y} (1 - \rho(p) / p)^{-1}`. Since $`1 - 2 / p \le (1 - 1 / p)^2`, and
+$`(p - 2) / (p - 1) \le 1 - 1 / p` at the primes dividing $`c`, Mertens's theorem gives
+$`G(y) \gg (\log y)^2 / \mathfrak{S}(c)`. The level $`y = x^{1/4}` then makes the remainder
+$`O(x^{1/2} (\log x)^5)`.
 
-Since `𝔖(c)` does not depend on `x`, the prime pairs `p, p + h` with `h ≠ 0` up to `x` number
-`O(x / (log x)²)`. A dyadic decomposition turns this into Brun's theorem: the sum of `1 / p` over
-these `p` converges. In particular the twin primes have a finite sum of reciprocals, in contrast
-with the divergence of `∑ 1 / p` over all primes.
+Since $`\mathfrak{S}(c)` does not depend on $`x`, the prime pairs $`p, p + h` with $`h \ne 0` up to
+$`x` number $`O(x / (\log x)^2)`. A dyadic decomposition turns this into Brun's theorem: the sum of
+$`1 / p` over these $`p` converges. In particular the twin primes have a finite sum of reciprocals,
+in contrast with the divergence of $`\sum 1 / p` over all primes.
 
 The classical statements carry the twin-prime constant
-`C₂ = ∏_{p > 2} (1 - 1 / (p - 1)²)`. It is an absolute positive constant, so it is absorbed
-into `C` here; no value of `C` is claimed.
+$`C_2 = \prod_{p > 2} (1 - 1 / (p - 1)^2)`. It is an absolute positive constant, so it is absorbed
+into $`C` here; no value of $`C` is claimed.
 
 ## Main results
 
-* `TauCeti.exists_card_filter_prime_and_prime_sub_le_div_log_sq_add`: the bound at an arbitrary
-  sieving level `y ≥ 3`.
-* `TauCeti.exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq`:
-  `#{n ≤ x : n, |n - c| prime} ≪ 𝔖(c) x / log² x`, uniformly in `c ≠ 0`.
-* `TauCeti.exists_card_filter_primesLE_prime_add_two_le_mul_div_log_sq`: the twin primes up to
-  `x` number `O(x / log² x)`.
-* `TauCeti.exists_card_filter_primesLE_prime_sub_le_mul_div_log_sq`: the primes `p ≤ N` with
-  `N - p` prime number `O(𝔖(N) N / log² N)`.
-* `TauCeti.isBigO_ncard_prime_and_prime_add`: for `h ≠ 0`, the primes `p ≤ x` with `p + h`
-  prime number `O(x / log² x)`.
-* `TauCeti.summable_one_div_prime_and_prime_add` and
-  `TauCeti.summable_one_div_add_prime_and_prime_add`: for `h ≠ 0`, the sums of `1 / p` and of
-  `1 / (p + h)` over the prime pairs `p, p + h` converge.
-* `TauCeti.summable_one_div_prime_and_prime_add_two`,
-  `TauCeti.summable_one_div_add_two_prime_and_prime_add_two` and
-  `TauCeti.summable_one_div_add_one_div_add_two_prime_and_prime_add_two`: **Brun's theorem**, the
-  sums of `1 / p`, of `1 / (p + 2)` and of `1 / p + 1 / (p + 2)` over the twin primes converge.
+* {forward}`TauCeti.exists_card_filter_prime_and_prime_sub_le_div_log_sq_add`: the bound at an
+  arbitrary sieving level $`y \ge 3`.
+* {forward}`TauCeti.exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq`:
+  $`\#\{n \le x : n, |n - c| \text{ prime}\} \ll \mathfrak{S}(c) x / \log^2 x`, uniformly in
+  $`c \ne 0`.
+* {forward}`TauCeti.exists_card_filter_primesLE_prime_add_two_le_mul_div_log_sq`: the twin primes up
+  to $`x` number $`O(x / \log^2 x)`.
+* {forward}`TauCeti.exists_card_filter_primesLE_prime_sub_le_mul_div_log_sq`: the primes $`p \le N`
+  with $`N - p` prime number $`O(\mathfrak{S}(N) N / \log^2 N)`.
+* {forward}`TauCeti.isBigO_ncard_prime_and_prime_add`: for $`h \ne 0`, the primes $`p \le x` with
+  $`p + h` prime number $`O(x / \log^2 x)`.
+* {forward}`TauCeti.summable_one_div_prime_and_prime_add` and
+  {forward}`TauCeti.summable_one_div_add_prime_and_prime_add`: for $`h \ne 0`, the sums of $`1 / p`
+  and of $`1 / (p + h)` over the prime pairs $`p, p + h` converge.
+* {forward}`TauCeti.summable_one_div_prime_and_prime_add_two`,
+  {forward}`TauCeti.summable_one_div_add_two_prime_and_prime_add_two` and
+  {forward}`TauCeti.summable_one_div_add_one_div_add_two_prime_and_prime_add_two`: *Brun's theorem*,
+  the sums of $`1 / p`, of $`1 / (p + 2)` and of $`1 / p + 1 / (p + 2)` over the twin primes
+  converge.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, §3, Corollary 3.2, Theorems 3.1–3.2 and
+* D. R. Heath-Brown, _Lectures on sieves_, §3, Corollary 3.2, Theorems 3.1–3.2 and
   Corollary 3.3 (Brun).
-* H. Halberstam and H.-E. Richert, *Sieve Methods*, Theorem 3.11 and Corollary 3.11.2.
+* H. Halberstam and H.-E. Richert, _Sieve Methods_, Theorem 3.11 and Corollary 3.11.2.
 -/
 
 public section
@@ -87,7 +96,7 @@ open scoped ArithmeticFunction.omega ArithmeticFunction.Moebius ArithmeticFuncti
 
 namespace TauCeti
 
-/-- The odd primes below `y`: the sieving primes of the prime-pair sieve. -/
+/-- The odd primes below {lean}`y`: the sieving primes of the prime-pair sieve. -/
 private def oddPrimesBelow (y : ℕ) : Finset ℕ := {p ∈ Nat.primesBelow y | p ≠ 2}
 
 private theorem mem_oddPrimesBelow {y p : ℕ} : p ∈ oddPrimesBelow y ↔ p.Prime ∧ p < y ∧ p ≠ 2 := by
@@ -112,8 +121,8 @@ private theorem card_pair_eq_one {c : ℤ} {p : ℕ} (h : (p : ℤ) ∣ c) :
   rw [(ZMod.intCast_zmod_eq_zero_iff_dvd c p).2 h]
   simp
 
-/-- The sieve removing the classes `0` and `c` modulo the odd primes below `y` from the integers
-of `(0, x]`, with unit weights and approximate mass `x`. -/
+/-- The sieve removing the classes $`0` and {lean}`c` modulo the odd primes below {lean}`y` from the
+integers of $`(0, x]`, with unit weights and approximate mass {lean}`x`. -/
 private noncomputable def pairSieve (c : ℤ) (x : ℝ) (y : ℕ) : BoundingSieve :=
   BoundingSieve.ofResidueClasses (Ioc 0 ⌊x⌋₊) (fun n ↦ (n : ℤ)) 1 (fun _ _ ↦ zero_le_one)
     (oddPrimesBelow y) prime_of_mem_oddPrimesBelow (fun p ↦ {0, (c : ZMod p)}) card_pair_lt x
@@ -136,8 +145,8 @@ private theorem pairSieve_siftedSum (c : ℤ) (x : ℝ) (y : ℕ) :
   simp only [Pi.one_apply, sum_const, nsmul_eq_mul, mul_one]
   exact_mod_cast congrArg card (filter_congr fun a _ ↦ by norm_cast)
 
-/-- An `n ≥ y` such that `n` and `|n - c| ≥ y` are prime survives the sieve; the
-pairs not of this form have `n < y` or `|n - c| < y`, and there are at most `3y` of them. -/
+/-- An $`n \ge y` such that $`n` and $`|n - c| \ge y` are prime survives the sieve; the
+pairs not of this form have $`n < y` or $`|n - c| < y`, and there are at most $`3y` of them. -/
 private theorem card_filter_prime_and_prime_sub_le_siftedSum_add (c : ℤ) (x : ℝ) (y : ℕ) :
     (#{n ∈ Ioc 0 ⌊x⌋₊ | n.Prime ∧ (((n : ℕ) : ℤ) - c).natAbs.Prime} : ℝ) ≤
       (pairSieve c x y).siftedSum + 3 * y := by
@@ -186,8 +195,8 @@ private theorem card_filter_prime_and_prime_sub_le_siftedSum_add (c : ℤ) (x : 
   have : #{n ∈ A | n.Prime ∧ (((n : ℕ) : ℤ) - c).natAbs.Prime} ≤ #S + 3 * y := by omega
   exact_mod_cast this
 
-/-- The remainder of the prime-pair sieve at level `y`: by the Chinese remainder theorem
-`|r_d| ≤ 2^ω(d)`, and `6^ω(d) ≤ τ₆(d)`. -/
+/-- The remainder of the prime-pair sieve at level {lean}`y`: by the Chinese remainder theorem
+$`|r_d| \le 2^{\omega}(d)`, and $`6^{\omega}(d) \le \tau_6(d)`. -/
 private theorem sum_three_pow_mul_abs_rem_pairSieve_le (c : ℤ) {x : ℝ} (hx : 0 ≤ x) (y : ℕ) :
     ∑ d ∈ (pairSieve c x y).prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < (y : ℝ) ^ 2),
         (3 : ℝ) ^ ω d * |(pairSieve c x y).rem d| ≤
@@ -223,8 +232,9 @@ private theorem sum_three_pow_mul_abs_rem_pairSieve_le (c : ℤ) {x : ℝ} (hx :
         rw [Real.log_pow]
         norm_num
 
-/-- The squarefree sum `∑_{n < y} μ(n)² g(n) / n`, for the multiplicative `g` taking the value
-`ρ(p)` at the sieving primes and `0` at the other primes, is part of the diagonal mass. -/
+/-- The squarefree sum $`\sum_{n < y} \mu(n)^2 g(n) / n`, for the multiplicative $`g` taking the
+value $`\rho(p)` at the sieving primes and $`0` at the other primes, is part of the diagonal mass.
+-/
 private theorem sum_moebius_sq_mul_div_le_diagonalMass (c : ℤ) (x : ℝ) (y : ℕ) :
     ∑ n ∈ Ioc 0 (y - 1), (μ n : ℝ) ^ 2 *
         (prodPrimeFactors fun p ↦ if p ∈ oddPrimesBelow y then
@@ -274,8 +284,8 @@ private theorem sum_moebius_sq_mul_div_le_diagonalMass (c : ℤ) (x : ℝ) (y : 
         exact one_le_inv₀ (sub_pos.2 (s.nu_lt_one_of_prime p hp hpP)) |>.2
           (sub_le_self _ (s.nu_pos_of_prime p hp hpP).le)
 
-/-- The local comparison at an odd prime: `(1 - 1/p)⁻² ≤ (1 - 2/p)⁻¹`, and
-`(1 - 1/p)⁻² (p - 2) / (p - 1) ≤ (1 - 1/p)⁻¹`. -/
+/-- The local comparison at an odd prime: $`(1 - 1/p)^{-2} \le (1 - 2/p)^{-1}`, and
+$`(1 - 1/p)^{-2} (p - 2) / (p - 1) \le (1 - 1/p)^{-1}`. -/
 private theorem inv_one_sub_inv_sq_mul_le (c : ℤ) {p : ℕ} (hp : 3 ≤ p) :
     (1 - (p : ℝ)⁻¹)⁻¹ ^ 2 * (if (p : ℤ) ∣ c then ((p : ℝ) - 2) / (p - 1) else 1) ≤
       (1 - (#({0, (c : ZMod p)} : Finset (ZMod p)) : ℝ) / p)⁻¹ := by
@@ -297,14 +307,15 @@ private theorem inv_one_sub_inv_sq_mul_le (c : ℤ) {p : ℕ} (hp : 3 ≤ p) :
     rw [this]
     nlinarith [sq_nonneg ((p : ℝ)⁻¹)]
 
-/-- An odd prime factor of `c` is at least `3`. -/
+/-- An odd prime factor of {lean}`c` is at least $`3`. -/
 private theorem three_le_of_mem_primeFactors_filter_ne_two {c : ℤ} {p : ℕ}
     (hp : p ∈ c.natAbs.primeFactors.filter (· ≠ 2)) : (3 : ℝ) ≤ p := by
   obtain ⟨hp, h2⟩ := mem_filter.1 hp
   have := (Nat.prime_of_mem_primeFactors hp).two_le
   exact_mod_cast (by omega : 3 ≤ p)
 
-/-- The local factor `𝔖(c) = ∏_{p ∣ c, p ≠ 2} (p - 1) / (p - 2)` is at least one. -/
+/-- The local factor $`\mathfrak{S}(c) = \prod_{p \mid c, p \ne 2} (p - 1) / (p - 2)` is at least
+one. -/
 private theorem one_le_prod_primeFactors_sub_one_div_sub_two (c : ℤ) :
     1 ≤ ∏ p ∈ c.natAbs.primeFactors with p ≠ 2, ((p : ℝ) - 1) / (p - 2) := by
   refine one_le_prod₀ fun p hp ↦ ?_
@@ -312,8 +323,8 @@ private theorem one_le_prod_primeFactors_sub_one_div_sub_two (c : ℤ) :
   rw [le_div_iff₀ (by linarith)]
   linarith
 
-/-- Extending the product of `(p - 2) / (p - 1) ≤ 1` over the odd primes `p ∣ c` with `p ≤ w` to
-all odd primes `p ∣ c` decreases it. -/
+/-- Extending the product of $`(p - 2) / (p - 1) \le 1` over the odd primes $`p \mid c` with
+$`p \le w` to all odd primes $`p \mid c` decreases it. -/
 private theorem prod_primeFactors_sub_two_div_sub_one_le_prod_ite {c : ℤ} (hc : c ≠ 0) (w : ℕ) :
     ∏ p ∈ c.natAbs.primeFactors with p ≠ 2, ((p : ℝ) - 2) / (p - 1) ≤
       ∏ p ∈ Nat.primesLE w with (2 : ℝ) < ((p : ℕ) : ℝ),
@@ -331,9 +342,11 @@ private theorem prod_primeFactors_sub_two_div_sub_one_le_prod_ite {c : ℤ} (hc 
     rw [div_le_one (by linarith)]
     linarith
 
-/-- **The Euler product of the prime-pair sieve.** If `∏_{2 < p ≤ w} (1 - 1/p) ≤ c₂ / log w`,
-then `∏_{2 < p ≤ w} (1 - ρ(p) / p)⁻¹ ≥ (log w / c₂)² / 𝔖(c)`, where `ρ(p) = #{0, c mod p}` and
-`1 / 𝔖(c) = ∏_{p ∣ c, p ≠ 2} (p - 2) / (p - 1)`. -/
+/-- *The Euler product of the prime-pair sieve.* If
+$`\prod_{2 < p \le w} (1 - 1/p) \le c_2 / \log w`, then
+$`\prod_{2 < p \le w} (1 - \rho(p) / p)^{-1} \ge (\log w / c_2)^2 / \mathfrak{S}(c)`, where
+$`\rho(p) = \#\{0, c \bmod p\}` and
+$`1 / \mathfrak{S}(c) = \prod_{p \mid c, p \ne 2} (p - 2) / (p - 1)`. -/
 private theorem div_sq_mul_prod_le_prod_inv_one_sub_card_div {c : ℤ} (hc : c ≠ 0) {w : ℕ}
     {c₂ : ℝ}
     (h : ∏ p ∈ Nat.primesLE w with p ∉ ({2} : Finset ℕ), (1 - (p : ℝ)⁻¹) ≤ c₂ / Real.log w) :
@@ -380,9 +393,9 @@ private theorem div_sq_mul_prod_le_prod_inv_one_sub_card_div {c : ℤ} (hc : c �
         · have := hS p hp
           exact inv_one_sub_inv_sq_mul_le c (by exact_mod_cast this)
 
-/-- **The diagonal mass against the Euler product.** By the binary sieve's Euler denominator,
-there is an absolute `c₀ > 0` with `c₀ ∏_{2 < p < y} (1 - ρ(p) / p)⁻¹ ≤ G(y)` for every `c`, every
-`x` and every level `y ≥ 2`, where `ρ(p) = #{0, c mod p}`. -/
+/-- *The diagonal mass against the Euler product.* By the binary sieve's Euler denominator, there is
+an absolute $`c_0 > 0` with $`c_0 \prod_{2 < p < y} (1 - \rho(p) / p)^{-1} \le G(y)` for every $`c`,
+every $`x` and every level $`y \ge 2`, where $`\rho(p) = \#\{0, c \bmod p\}`. -/
 private theorem exists_pos_mul_prod_le_diagonalMass :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ c : ℤ, ∀ x : ℝ, ∀ y : ℕ, 2 ≤ y →
       c₀ * ∏ p ∈ Nat.primesLE (y - 1) with (2 : ℝ) < ((p : ℕ) : ℝ),
@@ -420,9 +433,9 @@ private theorem exists_pos_mul_prod_le_diagonalMass :
   rw [← hgS]
   exact h1.trans (sum_moebius_sq_mul_div_le_diagonalMass c x y)
 
-/-- **The diagonal mass of the prime-pair sieve.** There is an absolute `B` with
-`(log (y - 1))² ≤ B 𝔖(c) G(y)` for every `c ≠ 0`, every `x` and every level `y`; for `y ≤ 2` the
-left side is `0`. -/
+/-- *The diagonal mass of the prime-pair sieve.* There is an absolute $`B` with
+$`(\log (y - 1))^2 \le B \mathfrak{S}(c) G(y)` for every $`c \ne 0`, every $`x` and every level
+$`y`; for $`y \le 2` the left side is $`0`. -/
 private theorem exists_log_sq_le_mul_diagonalMass :
     ∃ B : ℝ, 0 < B ∧ ∀ c : ℤ, c ≠ 0 → ∀ x : ℝ, ∀ y : ℕ,
       Real.log ((y : ℝ) - 1) ^ 2 ≤
@@ -470,10 +483,11 @@ private theorem exists_log_sq_le_mul_diagonalMass :
         exact hG'
     _ = c₂ ^ 2 / c₀ * K * (pairSieve c x y).diagonalMass y := by ring
 
-/-- **Selberg's sieve for prime pairs at level `y`.** There is an absolute constant `B` such that
-for every `c ≠ 0`, every real `x ≥ 0` and every level `y ≥ 3`, the number of `n ≤ x` with `n` and
-`|n - c|` prime is at most `B 𝔖(c) x / (log (y - 1))² + y² (1 + 2 log y)⁵ + 3y`, where
-`𝔖(c) = ∏_{p ∣ c, p ≠ 2} (p - 1) / (p - 2)`. -/
+/-- *Selberg's sieve for prime pairs at level $`y`.* There is an absolute constant $`B` such that
+for every $`c \ne 0`, every real $`x \ge 0` and every level $`y \ge 3`, the number of $`n \le x`
+with $`n` and $`|n - c|` prime is at most
+$`B \mathfrak{S}(c) x / (\log (y - 1))^2 + y^2 (1 + 2 \log y)^5 + 3y`, where
+$`\mathfrak{S}(c) = \prod_{p \mid c, p \ne 2} (p - 1) / (p - 2)`. -/
 theorem exists_card_filter_prime_and_prime_sub_le_div_log_sq_add :
     ∃ B : ℝ, 0 < B ∧ ∀ c : ℤ, c ≠ 0 → ∀ x : ℝ, 0 ≤ x → ∀ y : ℕ, 3 ≤ y →
       (#{n ∈ Ioc 0 ⌊x⌋₊ | n.Prime ∧ (((n : ℕ) : ℤ) - c).natAbs.Prime} : ℝ) ≤
@@ -503,8 +517,8 @@ theorem exists_card_filter_prime_and_prime_sub_le_div_log_sq_add :
     _ ≤ _ := add_le_add_left (add_le_add hmain
         (sum_three_pow_mul_abs_rem_pairSieve_le c hx y)) _
 
-/-- The remainder at a level `y ≤ x^(1/4)`: if `2 ≤ log x ≤ x^(1/14) / 2`, then
-`y² (1 + 2 log y)⁵ + 3y ≤ x / log² x`. -/
+/-- The remainder at a level $`y \le x^{1/4}`: if $`2 \le \log x \le x^{1/14} / 2`, then
+$`y^2 (1 + 2 \log y)^5 + 3y \le x / \log^2 x`. -/
 private theorem sq_mul_one_add_two_mul_log_pow_add_le {x : ℝ} {y : ℕ} (hx : 0 < x)
     (hyx : (y : ℝ) ≤ x ^ (1 / 4 : ℝ)) (hL2 : 2 ≤ Real.log x)
     (hlog : Real.log x ≤ 1 / 2 * x ^ (1 / 14 : ℝ)) :
@@ -547,8 +561,8 @@ private theorem sq_mul_one_add_two_mul_log_pow_add_le {x : ℝ} {y : ℕ} (hx : 
   have : 4 * v * L ^ 5 * L ^ 2 = 4 * v * L ^ 7 := by ring
   nlinarith
 
-/-- With the level `y = ⌊x^(1/4)⌋`, the bound at level `y` is at most `(64 B + 1) 𝔖(c) x / log² x`
-once `x ≥ 256` and `log x ≤ x^(1/14) / 2`. -/
+/-- With the level $`y = \lfloor x^{1/4}\rfloor`, the bound at level $`y` is at most
+$`(64 B + 1) \mathfrak{S}(c) x / \log^2 x` once $`x \ge 256` and $`\log x \le x^{1/14} / 2`. -/
 private theorem level_bound_le {B K x : ℝ} (hB : 0 < B) (hK : 1 ≤ K) (hx : 256 ≤ x)
     (hlog : Real.log x ≤ 1 / 2 * x ^ (1 / 14 : ℝ)) :
     3 ≤ ⌊x ^ (1 / 4 : ℝ)⌋₊ ∧
@@ -601,10 +615,11 @@ private theorem level_bound_le {B K x : ℝ} (hB : 0 < B) (hK : 1 ≤ K) (hx : 2
         exact le_mul_of_one_le_left hx0.le hK
     _ = (64 * B + 1) * K * x / L ^ 2 := by ring
 
-/-- **Selberg's upper bound for prime pairs.** There is an absolute constant `C` such that for
-every nonzero integer `c` and every real `x ≥ 0`, the number of `n ≤ x` such that `n` and `|n - c|`
-are both prime is at most `C 𝔖(c) x / (log x)²`, where
-`𝔖(c) = ∏_{p ∣ c, p ≠ 2} (p - 1) / (p - 2)`. For `x ≤ 1` there is no such `n`. -/
+/-- *Selberg's upper bound for prime pairs.* There is an absolute constant $`C` such that for every
+nonzero integer $`c` and every real $`x \ge 0`, the number of $`n \le x` such that $`n` and
+$`|n - c|` are both prime is at most $`C \mathfrak{S}(c) x / (\log x)^2`, where
+$`\mathfrak{S}(c) = \prod_{p \mid c, p \ne 2} (p - 1) / (p - 2)`. For $`x \le 1` there is no such
+$`n`. -/
 theorem exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq :
     ∃ C : ℝ, 0 < C ∧ ∀ c : ℤ, c ≠ 0 → ∀ x : ℝ, 0 ≤ x →
       (#{n ∈ Ioc 0 ⌊x⌋₊ | n.Prime ∧ (((n : ℕ) : ℤ) - c).natAbs.Prime} : ℝ) ≤
@@ -659,8 +674,8 @@ theorem exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq :
             (by linarith)
       _ = (64 * B + 1 + Real.log x₀ ^ 2) * K * x := by ring
 
-/-- An `n ∈ (0, N]` with `n` and `|n - (-h)|` prime is a prime `n ≤ N` with `n + h` prime: the
-prime pairs with shift `h` are those counted with `c = -h`. -/
+/-- An $`n \in (0, N]` with {lean}`n` and $`|n - (-h)|` prime is a prime $`n \le N` with $`n + h`
+prime: the prime pairs with shift {lean}`h` are those counted with $`c = -h`. -/
 private theorem mem_filter_Ioc_prime_and_prime_sub_neg_iff {N h n : ℕ} :
     n ∈ {n ∈ Ioc 0 N | n.Prime ∧ (((n : ℕ) : ℤ) - -(h : ℤ)).natAbs.Prime} ↔
       (n.Prime ∧ (n + h).Prime) ∧ n ≤ N := by
@@ -671,9 +686,9 @@ private theorem mem_filter_Ioc_prime_and_prime_sub_neg_iff {N h n : ℕ} :
   · rintro ⟨⟨hp, hph⟩, hn⟩
     exact ⟨⟨hp.pos, hn⟩, hp, hph⟩
 
-/-- **Selberg's upper bound for twin primes.** There is an absolute constant `C` such that for
-every real `x ≥ 0`, the number of primes `p ≤ x` with `p + 2` prime is at most
-`C x / (log x)²`. -/
+/-- *Selberg's upper bound for twin primes.* There is an absolute constant $`C` such that for
+every real $`x \ge 0`, the number of primes $`p \le x` with $`p + 2` prime is at most
+$`C x / (\log x)^2`. -/
 theorem exists_card_filter_primesLE_prime_add_two_le_mul_div_log_sq :
     ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 ≤ x →
       (#{p ∈ Nat.primesLE ⌊x⌋₊ | (p + 2).Prime} : ℝ) ≤ C * x / Real.log x ^ 2 := by
@@ -691,9 +706,10 @@ theorem exists_card_filter_primesLE_prime_add_two_le_mul_div_log_sq :
   have := h (-((2 : ℕ) : ℤ)) (by norm_num) x hx
   rwa [hK, mul_one, ← hset] at this
 
-/-- **Selberg's upper bound for Goldbach representations.** There is an absolute constant `C`
-such that for every natural number `N`, the number of primes `p ≤ N` with `N - p` prime is at
-most `C 𝔖(N) N / (log N)²`, where `𝔖(N) = ∏_{p ∣ N, p ≠ 2} (p - 1) / (p - 2)`. -/
+/-- *Selberg's upper bound for Goldbach representations.* There is an absolute constant $`C` such
+that for every natural number $`N`, the number of primes $`p \le N` with $`N - p` prime is at most
+$`C \mathfrak{S}(N) N / (\log N)^2`, where
+$`\mathfrak{S}(N) = \prod_{p \mid N, p \ne 2} (p - 1) / (p - 2)`. -/
 theorem exists_card_filter_primesLE_prime_sub_le_mul_div_log_sq :
     ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ,
       (#{p ∈ Nat.primesLE N | (N - p).Prime} : ℝ) ≤
@@ -716,7 +732,8 @@ theorem exists_card_filter_primesLE_prime_sub_le_mul_div_log_sq :
   refine le_trans ?_ this
   exact_mod_cast card_le_card hsub
 
-/-- For `h ≠ 0`, the primes `p ≤ x` such that `p + h` is also prime number `O(x / (log x)²)`. -/
+/-- For $`h \ne 0`, the primes $`p \le x` such that $`p + h` is also prime number
+$`O(x / (\log x)^2)`. -/
 theorem isBigO_ncard_prime_and_prime_add {h : ℕ} (hh : h ≠ 0) :
     (fun x : ℝ ↦ ({p : ℕ | (p.Prime ∧ (p + h).Prime) ∧ (p : ℝ) ≤ x}.ncard : ℝ)) =O[atTop]
       fun x ↦ x / Real.log x ^ 2 := by
@@ -736,33 +753,33 @@ theorem isBigO_ncard_prime_and_prime_add {h : ℕ} (hh : h ≠ 0) :
   refine (hC (-(h : ℤ)) (by simpa using hh) x (by linarith)).trans_eq ?_
   ring
 
-/-- **Brun's theorem for prime pairs.** For every `h ≠ 0`, the sum of `1 / p` over the primes `p`
-such that `p + h` is also prime converges. -/
+/-- *Brun's theorem for prime pairs.* For every $`h \ne 0`, the sum of $`1 / p` over the primes $`p`
+such that $`p + h` is also prime converges. -/
 theorem summable_one_div_prime_and_prime_add {h : ℕ} (hh : h ≠ 0) :
     Summable fun p : {p : ℕ | p.Prime ∧ (p + h).Prime} ↦ (1 : ℝ) / p :=
   Set.summable_one_div_of_ncard_isBigO _ one_lt_two <| by
     simpa only [Real.rpow_two, Set.mem_ofPred_eq] using isBigO_ncard_prime_and_prime_add hh
 
-/-- For every `h ≠ 0`, the sum of `1 / (p + h)` over the primes `p` such that `p + h` is also
+/-- For every $`h \ne 0`, the sum of $`1 / (p + h)` over the primes $`p` such that $`p + h` is also
 prime converges. -/
 theorem summable_one_div_add_prime_and_prime_add {h : ℕ} (hh : h ≠ 0) :
     Summable fun p : {p : ℕ | p.Prime ∧ (p + h).Prime} ↦ (1 : ℝ) / (p + h) :=
   (summable_one_div_prime_and_prime_add hh).of_nonneg_of_le (fun _ ↦ by positivity) fun p ↦
     one_div_le_one_div_of_le (by exact_mod_cast p.property.1.pos) (by simp)
 
-/-- **Brun's theorem**, first sum: the sum of `1 / p` over the twin primes `p, p + 2`
+/-- *Brun's theorem*, first sum: the sum of $`1 / p` over the twin primes $`p, p + 2`
 converges. -/
 theorem summable_one_div_prime_and_prime_add_two :
     Summable fun p : {p : ℕ | p.Prime ∧ (p + 2).Prime} ↦ (1 : ℝ) / p :=
   summable_one_div_prime_and_prime_add two_ne_zero
 
-/-- **Brun's theorem**, second sum: the sum of `1 / (p + 2)` over the twin primes `p, p + 2`
+/-- *Brun's theorem*, second sum: the sum of $`1 / (p + 2)` over the twin primes $`p, p + 2`
 converges. -/
 theorem summable_one_div_add_two_prime_and_prime_add_two :
     Summable fun p : {p : ℕ | p.Prime ∧ (p + 2).Prime} ↦ (1 : ℝ) / (p + 2) := by
   simpa using summable_one_div_add_prime_and_prime_add two_ne_zero
 
-/-- **Brun's theorem.** The sum of `1 / p + 1 / (p + 2)` over the twin prime pairs `p, p + 2`
+/-- *Brun's theorem.* The sum of $`1 / p + 1 / (p + 2)` over the twin prime pairs $`p, p + 2`
 converges. -/
 theorem summable_one_div_add_one_div_add_two_prime_and_prime_add_two :
     Summable fun p : {p : ℕ | p.Prime ∧ (p + 2).Prime} ↦ (1 : ℝ) / p + 1 / (p + 2) :=

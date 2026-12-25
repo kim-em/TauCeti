@@ -14,22 +14,27 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.ZMod.Basic
 import TauCeti.Data.Fin.Rev
 
+set_option doc.verso true
+
 /-!
 # Hodge numbers for Sato–Tate groups
 
-`HodgeNumbers` records the multiplicities indexed by `Fin (w + 1)` and uses `Fin.rev` to
-express the required symmetry in odd weight. The standard families are `HodgeNumbers.weightOne`,
-`HodgeNumbers.newform` and `HodgeNumbers.artin`. The theorem `HodgeNumbers.even_of_odd_weight`
-states that odd weight forces even degree, using `Finset.sum_ninvolution` in `ZMod 2` and
-the absence of fixed points given by `Fin.ne_rev_of_even`.
+{forward}`TauCeti.SatoTate.HodgeNumbers` records the multiplicities indexed by
+{forward_lean (ns := TauCeti.SatoTate)}`Fin (w + 1)` and uses {name}`Fin.rev` to express the
+required symmetry in odd weight. The standard families are
+{forward}`TauCeti.SatoTate.HodgeNumbers.weightOne`, {forward}`TauCeti.SatoTate.HodgeNumbers.newform`
+and {forward}`TauCeti.SatoTate.HodgeNumbers.artin`. The theorem
+{forward}`TauCeti.SatoTate.HodgeNumbers.even_of_odd_weight` states that odd weight forces even
+degree, using {name}`Finset.sum_ninvolution` in {lean}`ZMod 2` and the absence of fixed points
+given by {name}`Fin.ne_rev_of_even`.
 
 ## References
 
 * F. Fité, K. S. Kedlaya, V. Rotger, A. V. Sutherland, *Sato–Tate distributions and Galois
   endomorphism modules in genus 2*, Compositio Math. 148 (2012), §3, Definition 3.1.
-* F. Fité, K. S. Kedlaya, A. V. Sutherland, *Sato–Tate groups of some weight 3 motives*,
+* F. Fité, K. S. Kedlaya, A. V. Sutherland, _Sato–Tate groups of some weight 3 motives_,
   Contemp. Math. 663 (2016), §1 (Hodge multiplicities in the Hodge circle axiom).
-* J.-P. Serre, *Lectures on N_X(p)*, Chapter 8 (Sato–Tate groups).
+* J.-P. Serre, *Lectures on $`N_X(p)`*, Chapter 8 (Sato–Tate groups).
 -/
 
 public section
@@ -38,25 +43,26 @@ open scoped BigOperators
 
 namespace TauCeti.SatoTate
 
-/-- Hodge numbers of weight `w` and degree `d` for the Sato–Tate axioms.
-The multiplicities sum to `d` and are symmetric under reversal when `w` is odd. -/
+/-- Hodge numbers of weight {lean}`w` and degree {lean}`d` for the Sato–Tate axioms.
+The multiplicities sum to {lean}`d` and are symmetric under reversal when {lean}`w` is odd. -/
 @[ext (iff := false)] structure HodgeNumbers (w d : ℕ) where
-  /-- The multiplicity `h^{p,w-p}` at index `p`. -/
+  /-- The multiplicity $`h^{p,w-p}` at index $`p`. -/
   h : Fin (w + 1) → ℕ
-  /-- The total multiplicity is the degree `d`. -/
+  /-- The total multiplicity is the degree {lean}`d`. -/
   sum_eq : ∑ p, h p = d
   /-- For odd weight, exchanging the two Hodge indices preserves the multiplicity. -/
   symm : Odd w → ∀ p, h p = h p.rev
 
 namespace HodgeNumbers
 
-/-- The weight-one Hodge numbers of an abelian variety of dimension `g`: both entries are `g`. -/
+/-- The weight-one Hodge numbers of an abelian variety of dimension {lean}`g`: both entries are
+{lean}`g`. -/
 def weightOne (g : ℕ) : HodgeNumbers 1 (2 * g) where
   h _ := g
   sum_eq := by simp
   symm _ _ := rfl
 
-/-- For a newform of weight `k ≥ 2`, the Hodge weight is `k - 1` and only the two endpoints
+/-- For a newform of weight $`k \ge 2`, the Hodge weight is $`k - 1` and only the two endpoints
 have multiplicity one. -/
 def newform (k : ℕ) (hk : 2 ≤ k) : HodgeNumbers (k - 1) 2 where
   h p := if p = 0 ∨ p = Fin.last (k - 1) then 1 else 0
@@ -74,8 +80,8 @@ def newform (k : ℕ) (hk : 2 ≤ k) : HodgeNumbers (k - 1) 2 where
       rw [Fin.rev_eq_iff, Fin.rev_last]
     simp only [hzero, hlast, or_comm]
 
-/-- The weight-zero Hodge numbers of an Artin representation of degree `d`: the sole entry is
-`d`. -/
+/-- The weight-zero Hodge numbers of an Artin representation of degree {lean}`d`: the sole entry is
+{lean}`d`. -/
 def artin (d : ℕ) : HodgeNumbers 0 d where
   h _ := d
   sum_eq := Fin.sum_univ_one _
@@ -89,14 +95,15 @@ theorem even_of_odd_weight {w d : ℕ} (H : HodgeNumbers w d) (hw : Odd w) : Eve
   rw [← H.symm hw p]
   exact CharTwo.add_self_eq_zero _
 
-/-- Every index of `weightOne g` has multiplicity `g`. -/
+/-- Every index of {lean}`weightOne g` has multiplicity {lean}`g`. -/
 @[simp] theorem weightOne_h (g : ℕ) (p : Fin 2) : (weightOne g).h p = g := by rfl
 
-/-- The two endpoints of `newform k hk` have multiplicity one, and all other entries vanish. -/
+/-- The two endpoints of {lean}`newform k hk` have multiplicity one, and all other entries vanish.
+-/
 @[simp] theorem newform_h (k : ℕ) (hk : 2 ≤ k) (p : Fin ((k - 1) + 1)) :
     (newform k hk).h p = if p = 0 ∨ p = Fin.last (k - 1) then 1 else 0 := by rfl
 
-/-- At the sole index of `artin d`, the multiplicity is `d`. -/
+/-- At the sole index of {lean}`artin d`, the multiplicity is {lean}`d`. -/
 @[simp] theorem artin_h (d : ℕ) (p : Fin 1) : (artin d).h p = d := by rfl
 
 end HodgeNumbers

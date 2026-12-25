@@ -8,30 +8,38 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp functions on rectangular matrices
 
-Let `J ≤ GL(n, R)`, let `χ` be a complex character of `GL(n, R)`, and let `A` be an
-`n × m` matrix. A function `F` on `m × n` matrices is sharp with decoder `A` if it is
-nonzero, transforms on the right by `χ` under `J`, and `A * x` belongs to `J` whenever
-`F x ≠ 0`. These are the finite algebraic conditions behind sharp theta data.
+Let $`J \le \operatorname{GL}(n, R)`, let $`\chi` be a complex character of
+$`\operatorname{GL}(n, R)`, and let $`A` be an $`n \times m` matrix. A function $`F` on
+$`m \times n` matrices is sharp with decoder $`A` if it is nonzero, transforms on the right by
+$`\chi` under $`J`, and $`A \cdot x` belongs to $`J` whenever $`F x \ne 0`. These are the finite
+algebraic conditions behind sharp theta data.
 
-The decoder separates translates of the support: if both `F x` and `F (x * g)` are
-nonzero, then `g` belongs to `J`. Over a finite ring this evaluates the twisted matrix
-coefficient as the squared norm of `F` times the indicator of `J`. No positivity or
-unitarity assumption on `χ` is needed for this identity.
+The decoder separates translates of the support: if both $`F(x)` and $`F(x \cdot g)` are
+nonzero, then $`g` belongs to $`J`. Over a finite ring this evaluates the twisted matrix
+coefficient as the squared norm of $`F` times the indicator of $`J`. No positivity or
+unitarity assumption on $`\chi` is needed for this identity.
 
-`sharpMatrixFn` extends `χ` on `J` by zero and pulls it back along `x ↦ A * x`.
-It is sharp whenever `A` has a right inverse, providing nonzero examples for every
-subgroup and character. For the trivial subgroup it is the indicator of `A * x = 1`.
+{forward (full := TauCeti.sharpMatrixFn)}`sharpMatrixFn` extends $`\chi` on $`J` by zero and pulls
+it back along $`x \mapsto A \cdot x`. It is sharp whenever $`A` has a right inverse, providing
+nonzero examples for every subgroup and character. For the trivial subgroup it is the indicator of
+$`A \cdot x = 1`.
 
-The support criterion and coefficient calculation follow the algebraic argument for
-`New.SiegelWeil.IsSharpFn` and `New.SiegelWeil.IsSharpFn.isSharp` in
-`src/Lib/SiegelWeil/RallisInner/SharpData.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
-The proofs here are independent, and concern functions on matrices over a semiring,
-without the adelic or Weil representation constructions.
+The support criterion and coefficient calculation follow the algebraic argument for the source's
+sharp-function predicate New.SiegelWeil.IsSharpFn and its lemma New.SiegelWeil.IsSharpFn.isSharp in
+[src/Lib/SiegelWeil/RallisInner/SharpData.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/SiegelWeil/RallisInner/SharpData.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]). The proofs here are independent, and
+concern functions on matrices over a semiring, without the adelic or Weil representation
+constructions.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,8 +51,8 @@ namespace TauCeti
 
 variable {R m n : Type*} [Semiring R] [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- A nonzero function on rectangular matrices, equivariant under `J` with character `χ`,
-whose support is carried into `J` by the fixed left multiplier `A`. -/
+/-- A nonzero function on rectangular matrices, equivariant under {lean}`J` with character
+{lean}`χ`, whose support is carried into {lean}`J` by the fixed left multiplier {lean}`A`. -/
 def IsSharpMatrixFn (J : Subgroup (GL n R)) (χ : GL n R →* ℂˣ)
     (A : Matrix n m R) (F : Matrix m n R → ℂ) : Prop :=
   F ≠ 0 ∧
@@ -81,7 +89,7 @@ theorem exists_leftInverse (hF : IsSharpMatrixFn J χ A F)
   obtain ⟨g, _, hg⟩ := hF.exists_decode x hx
   exact ⟨(↑g⁻¹ : Matrix n n R) * A, by rw [Matrix.mul_assoc, hg]; simp⟩
 
-/-- Two points of the support related by right multiplication determine an element of `J`.
+/-- Two points of the support related by right multiplication determine an element of {lean}`J`.
 The translating matrix need not be assumed invertible. -/
 theorem exists_mem_of_apply_mul_ne_zero (hF : IsSharpMatrixFn J χ A F)
     (x : Matrix m n R) (g : Matrix n n R) (hx : F x ≠ 0) (hxg : F (x * g) ≠ 0) :
@@ -93,7 +101,7 @@ theorem exists_mem_of_apply_mul_ne_zero (hF : IsSharpMatrixFn J χ A F)
   rw [Units.val_mul, ← hvx]
   simp
 
-/-- Outside `J`, a translate of the support cannot meet the support. -/
+/-- Outside {lean}`J`, a translate of the support cannot meet the support. -/
 theorem apply_mul_eq_zero (hF : IsSharpMatrixFn J χ A F) (g : GL n R) (hg : g ∉ J)
     (x : Matrix m n R) (hx : F x ≠ 0) : F (x * (g : Matrix n n R)) = 0 := by
   by_contra hxg
@@ -170,7 +178,7 @@ theorem sum_norm_sq_pos (hF : IsSharpMatrixFn J χ A F) :
 end Finite
 end IsSharpMatrixFn
 
-/-- For the trivial subgroup, sharpness means nonvanishing and support on `A * x = 1`.
+/-- For the trivial subgroup, sharpness means nonvanishing and support on $`A \cdot x = 1`.
 The character imposes no additional condition. -/
 @[simp]
 theorem isSharpMatrixFn_bot_iff (χ : GL n R →* ℂˣ) (A : Matrix n m R)
@@ -187,8 +195,9 @@ theorem isSharpMatrixFn_bot_iff (χ : GL n R →* ℂˣ) (A : Matrix n m R)
     simp [Subgroup.mem_bot.mp hg]
 
 open Classical in
-/-- Extend the character on `J` by zero to square matrices and pull it back by `x ↦ A * x`.
-This is a canonical source of sharp functions when `A` has a right inverse. -/
+/-- Extend the character on {lean}`J` by zero to square matrices and pull it back by
+$`x \mapsto A \cdot x`. This is a canonical source of sharp functions when {lean}`A` has a right
+inverse. -/
 noncomputable def sharpMatrixFn (J : Subgroup (GL n R)) (χ : GL n R →* ℂˣ)
     (A : Matrix n m R) : Matrix m n R → ℂ :=
   fun x ↦ Function.extend (fun g : GL n R ↦ (g : Matrix n n R))
@@ -209,7 +218,7 @@ theorem sharpMatrixFn_apply_of_mul_eq (J : Subgroup (GL n R)) (χ : GL n R →* 
   classical
   simp only [sharpMatrixFn_def, hx, Function.Injective.extend_apply Units.val_injective]
 
-/-- The canonical sharp function vanishes unless its decoded matrix belongs to `J`. -/
+/-- The canonical sharp function vanishes unless its decoded matrix belongs to {lean}`J`. -/
 theorem sharpMatrixFn_eq_zero (J : Subgroup (GL n R)) (χ : GL n R →* ℂˣ)
     (A : Matrix n m R) (x : Matrix m n R)
     (hx : ¬∃ g ∈ J, A * x = (g : Matrix n n R)) : sharpMatrixFn J χ A x = 0 := by
@@ -238,7 +247,8 @@ theorem sharpMatrixFn_apply_of_mul_eq_one (J : Subgroup (GL n R)) (χ : GL n R �
   simpa using sharpMatrixFn_apply_of_mul_eq J χ A B 1 hAB
 
 open Classical in
-/-- At the trivial subgroup, the canonical function is the indicator of the decoder fiber of `1`. -/
+/-- At the trivial subgroup, the canonical function is the indicator of the decoder fiber of $`1`.
+-/
 @[simp]
 theorem sharpMatrixFn_bot_apply (χ : GL n R →* ℂˣ) (A : Matrix n m R)
     (x : Matrix m n R) : sharpMatrixFn ⊥ χ A x = if A * x = 1 then 1 else 0 := by

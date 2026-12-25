@@ -8,13 +8,19 @@ module
 public import TauCeti.NumberTheory.ThetaLift.LiftDiagram
 import TauCeti.Algebra.BigOperators.Finset.Range
 
+set_option doc.verso true
+
 /-!
 # Box counts in theta-lift diagrams
 
-The jet degree is the number of boxes, not the number of columns. Count the boxes block by
-block and track the exact decrease when the height-one columns at a marked place are erased.
-The block conventions are those of `New.Data.liftDiagram` in `New/UpperBound/Objects/Weights.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The jet degree is the number of boxes, not the number of columns. Count the boxes block by block and
+track the exact decrease when the height-one columns at a marked place are erased. The block
+conventions are those of the source's lift-diagram definition New.Data.liftDiagram in
+[New/UpperBound/Objects/Weights.lean][Weights] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[Weights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Weights.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -78,7 +84,7 @@ theorem rowLen_liftDiagram_zero_eq_rowLen_max_one {k step j : ℕ} (hk : 1 < k) 
       exact hzero.trans hfull.symm
     · simp [rowLen_liftDiagram_eq_zero (Nat.le_of_not_gt hn)]
 
-/-- The extra first-row block contributes `aτ` boxes, or zero when there are no rows. -/
+/-- The extra first-row block contributes {lean}`aτ` boxes, or zero when there are no rows. -/
 theorem card_liftDiagram_eq_add_card_liftDiagram_zero {k step j aτ κ g : ℕ} :
     (liftDiagram k step j aτ κ g).card =
       (if 0 < k + j * step then aτ else 0) + (liftDiagram k step j 0 κ g).card := by

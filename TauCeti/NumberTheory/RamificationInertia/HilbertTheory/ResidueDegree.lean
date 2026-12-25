@@ -12,30 +12,34 @@ import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Basic
 import TauCeti.NumberTheory.RamificationInertia.Galois
 import TauCeti.RingTheory.IsGaloisGroup.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Hilbert theory over arbitrary residue fields
 
-Let the automorphism group of a field extension `L/K` act on a ring extension `B/A` with
-invariant ring `A`. Write `D` and `E` for the fixed fields of the decomposition and inertia
-groups of a prime `P` of `B`.
+Let the automorphism group of a field extension $`L/K` act on a ring extension $`B/A` with
+invariant ring $`A`. Write $`D` and $`E` for the fixed fields of the decomposition and inertia
+groups of a prime $`P` of $`B`.
 
-* For finite Galois `L/K`, the degree `[D : K]` counts the primes over `P.under A`.
-* For maximal `P` and a finite automorphism group, `[E : D]` is the separable residue degree.
-* For a finite flat extension of domains `B/A` with faithful action, `[L : D] = e * f`.
-  For maximal `P`, `[L : E] = e * fᵢ`, where `fᵢ` is the inseparable residue degree.
-  When the residue extension is separable, `[L : E] = e`.
+* For finite Galois $`L/K`, the degree $`[D : K]` counts the primes over {name}`Ideal.under` $`A`
+  $`P` (the contraction of $`P` to $`A`).
+* For maximal $`P` and a finite automorphism group, $`[E : D]` is the separable residue degree.
+* For a finite flat extension of domains $`B/A` with faithful action, $`[L : D] = e \cdot f`.
+  For maximal $`P`, $`[L : E] = e \cdot f_i`, where $`f_i` is the inseparable residue degree.
+  When the residue extension is separable, $`[L : E] = e`.
 
-Now let `K`, `D` and `L` be the fraction fields of `A`, `𝓞D` and `B` respectively, with `L/K`
-Galois and compatible actions on `B` and `L`. Suppose `B` is finite over `A` and flat over both
-`A` and `𝓞D`. The contraction of `P` to `𝓞D` has ramification index and residue degree one over
-`A`, even when these rings are not integrally closed. Thus all the ramification and residue
-degree at `P` remain above `𝓞D`, including the inseparable part.
+Now let $`K`, $`D` and $`L` be the fraction fields of $`A`, $`\mathcal{O}_D` and $`B` respectively,
+with $`L/K` Galois and compatible actions on $`B` and $`L`. Suppose $`B` is finite over $`A` and
+flat over both $`A` and $`\mathcal{O}_D`. The contraction of $`P` to $`\mathcal{O}_D` has
+ramification index and residue degree one over $`A`, even when these rings are not integrally
+closed. Thus all the ramification and residue degree at $`P` remain above $`\mathcal{O}_D`,
+including the inseparable part.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Ch. I (9.3) and (9.6).
+* J. Neukirch, _Algebraic Number Theory_, Ch. I (9.3) and (9.6).
 * Xavier Roblot's decomposition-ring results in
-  `Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean`.
+  {module}`Mathlib.NumberTheory.RamificationInertia.HilbertTheory`.
 -/
 
 public section
@@ -89,7 +93,7 @@ variable [IsGaloisGroup Gal(L/K) A B] [IsDomain A] [IsDomain B] [Module.Finite A
 
 include K
 
-/-- The degree above the decomposition field is `e * f` at every prime. -/
+/-- The degree above the decomposition field is $`e \cdot f` at every prime. -/
 theorem IsDecompositionField.finrank_eq_ramificationIdx_mul_inertiaDeg [P.IsPrime] :
     Module.finrank D L = P.ramificationIdx A * P.inertiaDeg A := by
   rw [← IsGaloisGroup.card_eq_finrank (stabilizer Gal(L/K) P) D L]
@@ -105,7 +109,7 @@ theorem IsInertiaField.finrank_eq_ramificationIdx_mul_finInsepDegree :
   rw [← IsGaloisGroup.card_eq_finrank (inertia Gal(L/K) P) E L]
   exact P.card_inertia_eq_ramificationIdx_mul_finInsepDegree (R := A) (G := Gal(L/K))
 
-/-- If the residue extension at `P` is separable, the degree above the inertia field equals
+/-- If the residue extension at {lean}`P` is separable, the degree above the inertia field equals
 the ramification index. -/
 theorem IsInertiaField.finrank_eq_ramificationIdx [Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P)] :
     Module.finrank E L = P.ramificationIdx A := by
@@ -150,20 +154,20 @@ theorem ramificationIdx_under_eq_one : (P.under 𝓞D).ramificationIdx A = 1 :=
   (ramificationIdx_and_inertiaDeg_under_eq_one A K L P D 𝓞D).1
 
 /-- The prime contracted to the decomposition ring has residue degree one over the base,
-even when the residue extension at `P` is inseparable. -/
+even when the residue extension at {lean}`P` is inseparable. -/
 theorem inertiaDeg_under_eq_one : (P.under 𝓞D).inertiaDeg A = 1 :=
   (ramificationIdx_and_inertiaDeg_under_eq_one A K L P D 𝓞D).2
 
 end Contraction
 
-/-- Passing to the decomposition ring preserves the ramification index at `P`. -/
+/-- Passing to the decomposition ring preserves the ramification index at {lean}`P`. -/
 theorem ramificationIdx_eq : P.ramificationIdx 𝓞D = P.ramificationIdx A := by
   by_cases hP : P.IsPrime
   · rw [ramificationIdx_tower (R := A) (P.under 𝓞D) P,
       ramificationIdx_under_eq_one A K L P D 𝓞D, one_mul]
   · rw [ramificationIdx_of_not_isPrime P 𝓞D hP, ramificationIdx_of_not_isPrime P A hP]
 
-/-- Passing to the decomposition ring preserves the full residue degree at `P`, including its
+/-- Passing to the decomposition ring preserves the full residue degree at {lean}`P`, including its
 inseparable part. -/
 theorem inertiaDeg_eq : P.inertiaDeg 𝓞D = P.inertiaDeg A := by
   by_cases hP : P.IsPrime

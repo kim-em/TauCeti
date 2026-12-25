@@ -26,95 +26,104 @@ import TauCeti.Algebra.Polynomial.Lifts
 import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.Algebra.MvPolynomial.Polynomial
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baker's binomial polynomials
 
-For `k : ℕ`, Baker's binomial polynomial is
+For $`k : \mathbb{N}`, Baker's binomial polynomial is
 
-`Δ(X; k) = (X + 1) (X + 2) ⋯ (X + k) / k!`,
+$`\Delta(X; k) = (X + 1) (X + 2) \cdots (X + k) / k!`,
 
-so that `Δ(n; k) = (n + k choose k)` at natural numbers `n`. In the language of binomial rings this
-is the multiset coefficient `Ring.multichoose (X + 1 : ℚ[X]) k`, which is how it is written here;
-its Pascal recursion is `Ring.multichoose_succ_succ`, and its translates and values follow from
-`Ring.map_multichoose`. In the method of linear forms in logarithms, archimedean as well as
-`p`-adic, the auxiliary functions are built from the divided derivatives
+so that $`\Delta(n; k) = \binom{n + k}{k}` at natural numbers $`n`. In the language of binomial
+rings this is the multiset coefficient $`\operatorname{multichoose}(X + 1, k)` in $`\mathbb{Q}[X]`,
+which is how it is written here; its Pascal recursion is {name}`Ring.multichoose_succ_succ`, and its
+translates and values follow from {name}`Ring.map_multichoose`. In the method of linear forms in
+logarithms, archimedean as well as $`p`-adic, the auxiliary functions are built from the divided
+derivatives
 
-`Δ(x; k, l, m) = (1 / m!) (d / dx) ^ m (Δ(x; k) ^ l)`,
+$`\Delta(x; k, l, m) = \frac{1}{m!} \left(\frac{d}{dx}\right)^m (\Delta(x; k)^l)`,
 
-which are written here as `(hasseDeriv m (Ring.multichoose (X + 1 : ℚ[X]) k ^ l)).eval x`. The
-estimates on such an auxiliary function at integral points use two bounds for these numbers: a
+which are written here as
+{forward_lean (ns := Polynomial)}`(hasseDeriv m (Ring.multichoose (X + 1 : Polynomial ℚ) k ^ l)).eval x`.
+The estimates on such an auxiliary function at integral points use two bounds for these numbers: a
 denominator bound and a size bound.
 
-* **Denominators.** If `L` is an integer divisible by each of `1, …, k`, for instance
-  `L = lcm(1, …, k)`, then `L ^ m Δ(x; k, l, m)` is an integer for every integer `x`. The
-  polynomial form of this is that `Δ(a + L X; k)` has integral coefficients for every integer
-  `a`. For `a = 0` it is the product of the integral linear polynomials `1 + (L / j) X`, and the
-  Pascal recursion `Δ(X + 1; k + 1) = Δ(X; k + 1) + Δ(X + 1; k)` moves `a` up and down. The
-  Taylor expansion of `Δ(X; k) ^ l` at `x`, rescaled by `L`, has the numbers `L ^ m Δ(x; k, l, m)`
-  as coefficients.
-* **Size.** If `x` is rational with `|x| ≤ n`, then `|Δ(x; k, l, m)| ≤ 2 ^ (l (n + k + 1))`,
-  because the coefficient length of `Δ(X + x; k)` is at most `(n + k + 1 choose k)`. Yu's sharper
-  bound `|Δ(z; k, l, m)| ≤ (e (|z| + k) / k) ^ (k l)` holds at every real or complex `z`: the Taylor
-  expansion of `Δ(z + Y; k)` is majorized coefficientwise by `(Y + |z| + k) ^ k / k!`, and
-  Stirling's formula bounds the resulting binomial coefficients. For a product of values at
-  points `z j` with `|z j| ≤ A` and orders `τ j` with `∑ j, τ j ≤ T`, the weighted
-  arithmetic-geometric mean inequality gives `∏ j, |Δ(z j; τ j)| ≤ e ^ T (1 + n A / T) ^ T`, where
-  `n` is the number of factors. These two bounds control the integer coefficients of the
-  auxiliary function in Yu's `p`-adic method.
+* *Denominators.* If $`L` is an integer divisible by each of $`1, \ldots, k`, for instance
+  $`L = \operatorname{lcm}(1, \ldots, k)`, then $`L^m \Delta(x; k, l, m)` is an integer for every
+  integer $`x`. The polynomial form of this is that $`\Delta(a + L X; k)` has integral coefficients
+  for every integer $`a`. For $`a = 0` it is the product of the integral linear polynomials
+  $`1 + (L / j) X`, and the Pascal recursion
+  $`\Delta(X + 1; k + 1) = \Delta(X; k + 1) + \Delta(X + 1; k)` moves $`a` up and down. The Taylor
+  expansion of $`\Delta(X; k)^l` at $`x`, rescaled by $`L`, has the numbers
+  $`L^m \Delta(x; k, l, m)` as coefficients.
+* *Size.* If $`x` is rational with $`|x| \le n`, then $`|\Delta(x; k, l, m)| \le 2^{l (n + k + 1)}`,
+  because the coefficient length of $`\Delta(X + x; k)` is at most $`\binom{n + k + 1}{k}`. Yu's
+  sharper bound $`|\Delta(z; k, l, m)| \le (e (|z| + k) / k)^{k l}` holds at every real or complex
+  $`z`: the Taylor expansion of $`\Delta(z + Y; k)` is majorized coefficientwise by
+  $`(Y + |z| + k)^k / k!`, and Stirling's formula bounds the resulting binomial coefficients. For a
+  product of values at points $`z(j)` with $`|z j| \le A` and orders $`\tau j` with
+  $`\sum_j \tau(j) \le T`, the weighted arithmetic-geometric mean inequality gives
+  $`\prod_j |\Delta(z(j); \tau(j))| \le e^T (1 + n A / T)^T`, where $`n` is the number of factors.
+  These two bounds control the integer coefficients of the auxiliary function in Yu's $`p`-adic
+  method.
 
-Read at a single prime `p`, the denominator bound with `L = lcm(1, …, k)` says that
-`v_p(Δ(x; k, l, m)) ≥ -m v_p(lcm(1, …, k))` for every integer `x`.
+Read at a single prime $`p`, the denominator bound with $`L = \operatorname{lcm}(1, \ldots, k)` says
+that $`v_p(\Delta(x; k, l, m)) \ge -m \, v_p(\operatorname{lcm}(1, \ldots, k))` for every integer
+$`x`.
 
 ## Main results
 
-* `TauCeti.degree_multichoose_X_add_one`: `Δ(X; k)` has degree `k`.
-* `TauCeti.multichoose_X_add_one_ne_zero`: Baker's binomial polynomials are nonzero.
-* `TauCeti.multichoose_X_add_one_comp_C_add_C_mul_X_mem_lifts`: `Δ(a + L X; k)` has integral
-  coefficients.
-* `TauCeti.pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`: Baker's
-  denominator bound, `L ^ m Δ(x; k, l, m) ∈ ℤ` for integral `x`.
-* `TauCeti.lcm_pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`: its classical
-  form, with `L = lcm(1, …, k)`.
-* `TauCeti.pow_mul_eval_hasseDeriv_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast`: the
-  denominator bound for `Δ(q X; k)` over a field of characteristic zero, at points `x` with
-  `q x` integral.
-* `TauCeti.eval_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast`: its case `m = 0`,
-  `Δ(q x; k) ∈ ℤ`.
-* `TauCeti.bakerDeltaSequence`: for `q ≠ 0`, the polynomials `Δ(q X; k)` over a field of
-  characteristic zero form a polynomial sequence.
-* `TauCeti.eval_prod_aeval_X_bakerDeltaSequence` and
-  `TauCeti.prod_aeval_X_bakerDeltaSequence_mem_restrictTotalDegree`: the values and the total
-  degree of the products `∏ i, Δ(q X i; τ i)` in separate variables.
-* `TauCeti.sum_algebraMap_prod_aeval_multichoose_mul_pow_mul_eq_zero`: the transfer of vanishing
-  from the system `∑_l d_l ∏ i, Δ(w_{l i}; τ i)` to the system with the extra factors
-  `(∑ i, w_{l i} ℓ i) ^ v`, since the products `∏ i, Δ(X i; τ i)` span the polynomials of
-  bounded total degree.
-* `TauCeti.l1Norm_taylor_multichoose_X_add_one_le`: the coefficient length of `Δ(X + x; k)` is
-  at most `(n + k + 1 choose k)` when `|x| ≤ n`.
-* `TauCeti.abs_eval_hasseDeriv_multichoose_X_add_one_pow_le`: the size bound.
-* `TauCeti.abs_eval_hasseDeriv_multichoose_X_add_one_pow_comp_C_mul_X_le`: the size bound for
-  `Δ(q X; k)`, at points `x` with `|q x| ≤ n`.
-* `abs_sum_eval_iterate_derivative_mul_eval_hasseDeriv_multichoose_X_add_one_comp_C_mul_X_le`
-  (in `TauCeti`): a bound on a differential operator `P(d/dX)` applied to `Δ(q X; τ)`, with
+* {forward}`TauCeti.degree_multichoose_X_add_one`: $`\Delta(X; k)` has degree $`k`.
+* {forward}`TauCeti.multichoose_X_add_one_ne_zero`: Baker's binomial polynomials are nonzero.
+* {forward}`TauCeti.multichoose_X_add_one_comp_C_add_C_mul_X_mem_lifts`: $`\Delta(a + L X; k)` has
+  integral coefficients.
+* {forward}`TauCeti.pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`: Baker's
+  denominator bound, $`L^m \Delta(x; k, l, m) \in \mathbb{Z}` for integral $`x`.
+* {forward}`TauCeti.lcm_pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`: its
+  classical form, with $`L = \operatorname{lcm}(1, \ldots, k)`.
+* {forward}`TauCeti.pow_mul_eval_hasseDeriv_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast`:
+  the denominator bound for $`\Delta(q X; k)` over a field of characteristic zero, at points $`x`
+  with $`q x` integral.
+* {forward}`TauCeti.eval_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast`: its case
+  $`m = 0`, $`\Delta(q x; k) \in \mathbb{Z}`.
+* {forward}`TauCeti.bakerDeltaSequence`: for $`q \ne 0`, the polynomials $`\Delta(q X; k)` over a
+  field of characteristic zero form a polynomial sequence.
+* {forward}`TauCeti.eval_prod_aeval_X_bakerDeltaSequence` and
+  {forward}`TauCeti.prod_aeval_X_bakerDeltaSequence_mem_restrictTotalDegree`: the values and the
+  total degree of the products $`\prod_i \Delta(q X_i; \tau_i)` in separate variables.
+* {forward}`TauCeti.sum_algebraMap_prod_aeval_multichoose_mul_pow_mul_eq_zero`: the transfer of
+  vanishing from the system $`\sum_l d_l \prod_i \Delta(w_{l i}; \tau_i)` to the system with the
+  extra factors $`\left(\sum_i w_{l i} \ell_i\right)^v`, since the products
+  $`\prod_i \Delta(X_i; \tau_i)` span the polynomials of bounded total degree.
+* {forward}`TauCeti.l1Norm_taylor_multichoose_X_add_one_le`: the coefficient length of
+  $`\Delta(X + x; k)` is at most $`\binom{n + k + 1}{k}` when $`|x| \le n`.
+* {forward}`TauCeti.abs_eval_hasseDeriv_multichoose_X_add_one_pow_le`: the size bound.
+* {forward}`TauCeti.abs_eval_hasseDeriv_multichoose_X_add_one_pow_comp_C_mul_X_le`: the size bound
+  for $`\Delta(q X; k)`, at points $`x` with $`|q x| \le n`.
+* {forward (full := TauCeti.abs_sum_eval_iterate_derivative_mul_eval_hasseDeriv_multichoose_X_add_one_comp_C_mul_X_le)}`abs_sum_eval_iterate_derivative_mul_eval_hasseDeriv_multichoose_X_add_one_comp_C_mul_X_le`
+  (in TauCeti): a bound on a differential operator $`P(d/dX)` applied to $`\Delta(q X; \tau)`, with
   rational rescaling and evaluation parameters.
-* `TauCeti.norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le`: Yu's size bound
-  `|Δ(z; k, l, m)| ≤ (e (|z| + k) / k) ^ (k l)` at real or complex `z` (Yu, Lemma 1.6, (1.11)).
-* `TauCeti.norm_aeval_multichoose_X_add_one_le`: its case `|Δ(z; k)| ≤ e ^ k (1 + A / k) ^ k`
-  for `|z| ≤ A`.
-* `TauCeti.prod_norm_aeval_multichoose_X_add_one_le`: Yu's product bound
-  `∏ j, |Δ(z j; τ j)| ≤ e ^ T (1 + n A / T) ^ T` (Yu, Lemma 1.7).
+* {forward}`TauCeti.norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le`: Yu's size bound
+  $`|\Delta(z; k, l, m)| \le (e (|z| + k) / k)^{k l}` at real or complex $`z` (Yu, Lemma 1.6,
+  (1.11)).
+* {forward}`TauCeti.norm_aeval_multichoose_X_add_one_le`: its case
+  $`|\Delta(z; k)| \le e^k (1 + A / k)^k` for $`|z| \le A`.
+* {forward}`TauCeti.prod_norm_aeval_multichoose_X_add_one_le`: Yu's product bound
+  $`\prod_j |\Delta(z(j); \tau(j))| \le e^T (1 + n A / T)^T` (Yu, Lemma 1.7).
 
 ## References
 
-* A. Baker, *A sharpening of the bounds for linear forms in logarithms*, Acta Arith. **21**
+* A. Baker, _A sharpening of the bounds for linear forms in logarithms_, Acta Arith. *21*
   (1972), 117–129.
-* Kunrui Yu, *Linear forms in p-adic logarithms II*, Compositio Math. **74** (1990), 15–113, §1,
+* Kunrui Yu, _Linear forms in p-adic logarithms II_, Compositio Math. *74* (1990), 15–113, §1,
   Lemmas 1.6 and 1.7.
-* Kunrui Yu, *Linear forms in p-adic logarithms*, Acta Arith. **53** (1989), 107–186, Lemmas 2.3
+* Kunrui Yu, _Linear forms in p-adic logarithms_, Acta Arith. *53* (1989), 107–186, Lemmas 2.3
   and 2.4.
 * J. H. Loxton, M. Mignotte, A. J. van der Poorten and M. Waldschmidt, *A lower bound for linear
-  forms in the logarithms of algebraic numbers*, C. R. Math. Rep. Acad. Sci. Canada **11** (1987),
+  forms in the logarithms of algebraic numbers*, C. R. Math. Rep. Acad. Sci. Canada *11* (1987),
   119–124.
 -/
 
@@ -125,8 +134,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The product recursion: `Δ(X; k + 1) = Δ(X; k) (X / (k + 1) + 1)`, the case `r = X + 1` of
-`TauCeti.Ring.add_one_nsmul_multichoose_add_one`. -/
+/-- The product recursion: $`\Delta(X; k + 1) = \Delta(X; k) (X / (k + 1) + 1)`, the case
+$`r = X + 1` of {name}`TauCeti.Ring.add_one_nsmul_multichoose_add_one`. -/
 private theorem multichoose_X_add_one_succ (k : ℕ) :
     Ring.multichoose (X + 1 : ℚ[X]) (k + 1) =
       Ring.multichoose (X + 1 : ℚ[X]) k * (C ((k + 1 : ℚ)⁻¹) * X + 1) := by
@@ -137,7 +146,7 @@ private theorem multichoose_X_add_one_succ (k : ℕ) :
   push_cast
   linear_combination -(Ring.multichoose (X + 1 : ℚ[X]) k * X) * h
 
-/-- Baker's binomial polynomial `Δ(X; k)` has degree `k`. -/
+/-- Baker's binomial polynomial $`\Delta(X; k)` has degree {lean}`k`. -/
 @[simp]
 theorem degree_multichoose_X_add_one (k : ℕ) :
     (Ring.multichoose (X + 1 : ℚ[X]) k).degree = k := by
@@ -152,20 +161,20 @@ theorem degree_multichoose_X_add_one (k : ℕ) :
 theorem multichoose_X_add_one_ne_zero (k : ℕ) : Ring.multichoose (X + 1 : ℚ[X]) k ≠ 0 :=
   fun h ↦ by simpa [h] using degree_multichoose_X_add_one k
 
-/-- Baker's binomial polynomial `Δ(X; k)` has natural degree `k`. -/
+/-- Baker's binomial polynomial $`\Delta(X; k)` has natural degree {lean}`k`. -/
 @[simp]
 theorem natDegree_multichoose_X_add_one (k : ℕ) :
     (Ring.multichoose (X + 1 : ℚ[X]) k).natDegree = k :=
   natDegree_eq_of_degree_eq_some (degree_multichoose_X_add_one k)
 
-/-- Composition with `q` is the binomial-ring specialisation `X ↦ q`: `Δ(q; n)` is
-`Ring.multichoose (q + 1) n`. -/
+/-- Composition with {lean}`q` is the binomial-ring specialisation $`X \mapsto q`: $`\Delta(q; n)`
+is {lean}`Ring.multichoose (q + 1) n`. -/
 private theorem multichoose_X_add_one_comp (q : ℚ[X]) (n : ℕ) :
     (Ring.multichoose (X + 1 : ℚ[X]) n).comp q = Ring.multichoose (q + 1) n := by
   simpa using Ring.map_multichoose (compRingHom q) (X + 1) n
 
-/-- `Δ(L X; k)` has integral coefficients when each of `1, …, k` divides `L`: it is the product of
-the integral linear polynomials `1 + (L / j) X` for `1 ≤ j ≤ k`. -/
+/-- $`\Delta(L X; k)` has integral coefficients when each of $`1, \ldots, k` divides {lean}`L`: it
+is the product of the integral linear polynomials $`1 + (L / j) X` for $`1 \le j \le k`. -/
 private theorem multichoose_X_add_one_comp_C_mul_X_mem_lifts {k : ℕ} {L : ℤ}
     (hL : ∀ j ∈ Finset.Icc 1 k, (j : ℤ) ∣ L) :
     (Ring.multichoose (X + 1 : ℚ[X]) k).comp (C (L : ℚ) * X) ∈
@@ -185,8 +194,9 @@ private theorem multichoose_X_add_one_comp_C_mul_X_mem_lifts {k : ℕ} {L : ℤ}
     simp only [Finset.mem_Icc] at hj ⊢
     omega
 
-/-- **Integer translates of Baker's binomial polynomial.** If each of `1, …, k` divides the
-integer `L`, then `Δ(a + L X; k)` has integral coefficients for every integer `a`. -/
+/-- *Integer translates of Baker's binomial polynomial.* If each of $`1, \ldots, k` divides the
+integer {lean}`L`, then $`\Delta(a + L X; k)` has integral coefficients for every integer {lean}`a`.
+-/
 theorem multichoose_X_add_one_comp_C_add_C_mul_X_mem_lifts {k : ℕ} {L : ℤ}
     (hL : ∀ j ∈ Finset.Icc 1 k, (j : ℤ) ∣ L) (a : ℤ) :
     (Ring.multichoose (X + 1 : ℚ[X]) k).comp (C (a : ℚ) + C (L : ℚ) * X) ∈
@@ -221,10 +231,10 @@ theorem multichoose_X_add_one_comp_C_add_C_mul_X_mem_lifts {k : ℕ} {L : ℤ}
       rw [eq_sub_of_add_eq h.symm]
       exact sub_mem hn (ih' _)
 
-/-- **Baker's denominator bound.** If each of `1, …, k` divides the integer `L`, then for every
-integer `x` and all `l, m`,
+/-- *Baker's denominator bound.* If each of $`1, \ldots, k` divides the integer {lean}`L`, then for
+every integer {lean}`x` and all $`l, m`,
 
-`L ^ m Δ(x; k, l, m) = L ^ m (1 / m!) (d / dx) ^ m (Δ(x; k) ^ l)`
+$`L^m \Delta(x; k, l, m) = L^m \frac{1}{m!} \left(\frac{d}{dx}\right)^m (\Delta(x; k)^l)`
 
 is an integer. -/
 theorem pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast {k : ℕ} {L : ℤ}
@@ -234,8 +244,8 @@ theorem pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast {k :
   pow_mul_eval_hasseDeriv_mem_range_intCast_of_comp_mem_lifts
     (by rw [pow_comp]; exact pow_mem (multichoose_X_add_one_comp_C_add_C_mul_X_mem_lifts hL x) l) m
 
-/-- **Baker's denominator bound**, classical form: for every integer `x` and all `l, m`,
-`lcm(1, …, k) ^ m Δ(x; k, l, m)` is an integer. -/
+/-- *Baker's denominator bound*, classical form: for every integer {lean}`x` and all $`l, m`,
+$`\operatorname{lcm}(1, \ldots, k)^m \Delta(x; k, l, m)` is an integer. -/
 theorem lcm_pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast
     (k l m : ℕ) (x : ℤ) :
     (((Finset.Icc 1 k).lcm id : ℕ) : ℚ) ^ m *
@@ -245,15 +255,15 @@ theorem lcm_pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast
     (L := ((Finset.Icc 1 k).lcm id : ℕ)) (fun j hj => Int.natCast_dvd_natCast.mpr
       (Finset.dvd_lcm (f := id) hj)) l m x
 
-/-- **Baker's denominator bound at points of a scaled lattice.** Let `K` be a field of
-characteristic zero, `q` an integer and `x ∈ K` with `q x` an integer, and let `L` be an integer
-divisible by each of `1, …, k`. Then for every `m`,
+/-- *Baker's denominator bound at points of a scaled lattice.* Let {lean}`K` be a field of
+characteristic zero, {lean}`q` an integer and $`x \in K` with $`q x` an integer, and let {lean}`L`
+be an integer divisible by each of $`1, \ldots, k`. Then for every {lean}`m`,
 
-`L ^ m (1 / m!) (d / dx) ^ m Δ(q x; k)`
+$`L^m \frac{1}{m!} \left(\frac{d}{dx}\right)^m \Delta(q x; k)`
 
-is an integer. Here `Δ(q X; k)` is mapped to `K[X]` and differentiated in `X`. For `q = 1` and
-`x` integral this is the case `l = 1` of
-`TauCeti.pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`. -/
+is an integer. Here $`\Delta(q X; k)` is mapped to $`K[X]` and differentiated in {name}`X`. For
+$`q = 1` and {lean}`x` integral this is the case $`l = 1` of
+{name}`TauCeti.pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`. -/
 theorem pow_mul_eval_hasseDeriv_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast
     {K : Type*} [Field K] [CharZero K] {k : ℕ} {L : ℤ}
     (hL : ∀ j ∈ Finset.Icc 1 k, (j : ℤ) ∣ L) (q : ℤ) {x : K}
@@ -288,9 +298,9 @@ theorem pow_mul_eval_hasseDeriv_map_multichoose_X_add_one_comp_C_mul_X_mem_range
   rw [← taylor_coeff, htaylor, coeff_map, ← map_intCast (algebraMap ℚ K) L, ← map_pow, ← map_mul,
     mul_comm, ← hz, map_intCast]
 
-/-- **Integer values of Baker's binomial polynomial at points of a scaled lattice.** Let `K` be a
-field of characteristic zero, `q` an integer and `x ∈ K` with `q x` an integer. Then `Δ(q x; k)`
-is an integer. -/
+/-- *Integer values of Baker's binomial polynomial at points of a scaled lattice.* Let {lean}`K` be
+a field of characteristic zero, {lean}`q` an integer and $`x \in K` with $`q x` an integer. Then
+$`\Delta(q x; k)` is an integer. -/
 theorem eval_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast {K : Type*} [Field K]
     [CharZero K] (k : ℕ) (q : ℤ) {x : K} (hx : (q : K) * x ∈ Set.range (Int.cast : ℤ → K)) :
     (((Ring.multichoose (X + 1 : ℚ[X]) k).comp (C (q : ℚ) * X)).map (algebraMap ℚ K)).eval x ∈
@@ -300,8 +310,9 @@ theorem eval_map_multichoose_X_add_one_comp_C_mul_X_mem_range_intCast {K : Type*
     (L := (k.factorial : ℤ)) (fun j hj ↦ Int.natCast_dvd_natCast.2
       (Nat.dvd_factorial (Finset.mem_Icc.1 hj).1 (Finset.mem_Icc.1 hj).2)) q hx 0
 
-/-- For an integer `q ≠ 0`, Baker's binomial polynomials `Δ(q X; k)`, mapped to `K[X]` for a
-field `K` of characteristic zero, form a polynomial sequence: `Δ(q X; k)` has degree `k`. -/
+/-- For an integer $`q \ne 0`, Baker's binomial polynomials $`\Delta(q X; k)`, mapped to $`K[X]` for
+a field {lean}`K` of characteristic zero, form a polynomial sequence: $`\Delta(q X; k)` has degree
+$`k`. -/
 noncomputable def bakerDeltaSequence (K : Type*) [Field K] [CharZero K] {q : ℤ} (hq : q ≠ 0) :
     Polynomial.Sequence K where
   elems' k := ((Ring.multichoose (X + 1 : ℚ[X]) k).comp (C (q : ℚ) * X)).map (algebraMap ℚ K)
@@ -310,7 +321,7 @@ noncomputable def bakerDeltaSequence (K : Type*) [Field K] [CharZero K] {q : ℤ
     rw [degree_map_eq_of_injective (algebraMap ℚ K).injective,
       degree_comp (by rw [hlin]; exact zero_lt_one), hlin, degree_multichoose_X_add_one, mul_one]
 
-/-- The `k`-th term of `TauCeti.bakerDeltaSequence K hq` is `Δ(q X; k)`. -/
+/-- The {lean}`k`-th term of {lean}`TauCeti.bakerDeltaSequence K hq` is $`\Delta(q X; k)`. -/
 @[simp]
 theorem bakerDeltaSequence_apply (K : Type*) [Field K] [CharZero K] {q : ℤ} (hq : q ≠ 0)
     (k : ℕ) :
@@ -318,7 +329,7 @@ theorem bakerDeltaSequence_apply (K : Type*) [Field K] [CharZero K] {q : ℤ} (h
       ((Ring.multichoose (X + 1 : ℚ[X]) k).comp (C (q : ℚ) * X)).map (algebraMap ℚ K) :=
   (rfl)
 
-/-- The leading coefficients of the polynomials `Δ(q X; k)` are units. -/
+/-- The leading coefficients of the polynomials $`\Delta(q X; k)` are units. -/
 theorem isUnit_leadingCoeff_bakerDeltaSequence (K : Type*) [Field K] [CharZero K] {q : ℤ}
     (hq : q ≠ 0) (k : ℕ) : IsUnit (bakerDeltaSequence K hq k).leadingCoeff :=
   isUnit_iff_ne_zero.2 (leadingCoeff_ne_zero.2 ((bakerDeltaSequence K hq).ne_zero k))
@@ -328,8 +339,8 @@ section Transfer
 variable {F K : Type*} [Field F] [CharZero F] [CommRing K] [Algebra F K] {ι κ : Type*}
   [Fintype ι]
 
-/-- The value at `w` of the product `∏ i, Δ(q X i; τ i)` of Baker's binomial polynomials in
-separate variables is `∏ i, Δ(q w i; τ i)`. -/
+/-- The value at {lean}`w` of the product $`\prod_i \Delta(q X_i; \tau_i)` of Baker's binomial
+polynomials in separate variables is $`\prod_i \Delta(q w_i; \tau_i)`. -/
 theorem eval_prod_aeval_X_bakerDeltaSequence {q : ℤ} (hq : q ≠ 0) (w : ι → F) (τ : ι → ℕ) :
     MvPolynomial.eval w (∏ i, Polynomial.aeval (MvPolynomial.X i : MvPolynomial ι F)
       (bakerDeltaSequence F hq (τ i))) =
@@ -338,8 +349,8 @@ theorem eval_prod_aeval_X_bakerDeltaSequence {q : ℤ} (hq : q ≠ 0) (w : ι �
     bakerDeltaSequence_apply, eval_map_algebraMap, aeval_comp, map_mul, aeval_X,
     map_intCast]
 
-/-- The product `∏ i, Δ(q X i; τ i)` of Baker's binomial polynomials in separate variables has
-total degree at most `∑ i, τ i`. -/
+/-- The product $`\prod_i \Delta(q X_i; \tau_i)` of Baker's binomial polynomials in separate
+variables has total degree at most {lean}`∑ i, τ i`. -/
 theorem prod_aeval_X_bakerDeltaSequence_mem_restrictTotalDegree {q : ℤ} (hq : q ≠ 0)
     (τ : ι → ℕ) :
     ∏ i, Polynomial.aeval (MvPolynomial.X i : MvPolynomial ι F) (bakerDeltaSequence F hq (τ i)) ∈
@@ -350,8 +361,9 @@ theorem prod_aeval_X_bakerDeltaSequence_mem_restrictTotalDegree {q : ℤ} (hq : 
   exact Submodule.subset_span ⟨Finsupp.equivFunOnFinite.symm τ, by simp [Finsupp.degree_eq_sum],
     by simp⟩
 
-/-- If `∑_l d_l ∏ i, Δ(w_{l i}; τ i)` vanishes for every `τ` of degree at most `N`, then
-`∑_l d_l R(w_l)` vanishes for every polynomial `R` of total degree at most `N`. -/
+/-- If $`\sum_l d_l \prod_i \Delta(w_{l i}; \tau_i)` vanishes for every $`\tau` of degree at most
+{lean}`N`, then $`\sum_l d_l R(w_l)` vanishes for every polynomial {lean}`R` of total degree at most
+{lean}`N`. -/
 private theorem sum_algebraMap_eval_mul_eq_zero {s : Finset κ} {w : κ → ι → F} {d : κ → K}
     {N : ℕ} (h : ∀ τ : ι → ℕ, ∑ i, τ i ≤ N → ∑ l ∈ s,
       algebraMap F K (∏ i, aeval (w l i) (Ring.multichoose (X + 1 : ℚ[X]) (τ i))) * d l = 0)
@@ -373,20 +385,20 @@ private theorem sum_algebraMap_eval_mul_eq_zero {s : Finset κ} {w : κ → ι �
   rw [← hev]
   exact key hR
 
-/-- **Transfer of vanishing to the derivative system.** Let `F` be a field of characteristic zero
-and `K` an `F`-algebra, and for points `w_l ∈ F ^ ι` and `ℓ ∈ K ^ ι` put
-`x_l = ∑ i, w_{l i} ℓ i`. If
+/-- *Transfer of vanishing to the derivative system.* Let {lean}`F` be a field of characteristic
+zero and {lean}`K` an {lean}`F`-algebra, and for points $`w_l \in F^{\iota}` and
+$`\mathcal{l} \in K^{\iota}` put $`x_l = \sum_i w_{l i} \ell_i`. If
 
-`∑_l d_l ∏ i, Δ(w_{l i}; τ i) = 0`
+$`\sum_l d_l \prod_i \Delta(w_{l i}; \tau_i) = 0`
 
-for every `τ` with `∑ i, τ i ≤ N`, where `Δ(X; k) = (X + 1) ⋯ (X + k) / k!` is Baker's binomial
-polynomial, then also
+for every {lean}`τ` with {lean}`∑ i, τ i ≤ N`, where $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!`
+is Baker's binomial polynomial, then also
 
-`∑_l d_l ∏ i, Δ(w_{l i}; τ i) x_l ^ v = 0`
+$`\sum_l d_l \prod_i \Delta(w_{l i}; \tau_i) x_l^v = 0`
 
-whenever `∑ i, τ i + v ≤ N`. The powers `x_l ^ v / v!` are the divided derivatives of
-`exp (x_l z)`, so this passes vanishing of Baker's and Yu's auxiliary systems to the
-`z`-derivatives of the auxiliary functions. -/
+whenever {lean}`∑ i, τ i + v ≤ N`. The powers $`x_l^v / v!` are the divided derivatives of
+$`\exp(x_l(z))`, so this passes vanishing of Baker's and Yu's auxiliary systems to the
+$`z`-derivatives of the auxiliary functions. -/
 theorem sum_algebraMap_prod_aeval_multichoose_mul_pow_mul_eq_zero {s : Finset κ}
     (w : κ → ι → F) (ℓ : ι → K) (d : κ → K) {N : ℕ}
     (h : ∀ τ : ι → ℕ, ∑ i, τ i ≤ N → ∑ l ∈ s,
@@ -427,8 +439,8 @@ theorem sum_algebraMap_prod_aeval_multichoose_mul_pow_mul_eq_zero {s : Finset κ
 
 end Transfer
 
-/-- The coefficient length of the translate `Δ(X + x; k)` is at most `(n + k + 1 choose k)`
-whenever `|x| ≤ n`. -/
+/-- The coefficient length of the translate $`\Delta(X + x; k)` is at most $`\binom{n + k + 1}{k}`
+whenever $`|x| \le n`. -/
 theorem l1Norm_taylor_multichoose_X_add_one_le {x : ℚ} {n : ℕ} (hx : |x| ≤ n)
     (k : ℕ) :
     (taylor x (Ring.multichoose (X + 1 : ℚ[X]) k)).l1Norm ≤ ((n + k + 1).choose k : ℝ) := by
@@ -471,9 +483,10 @@ theorem l1Norm_taylor_multichoose_X_add_one_le {x : ℚ} {n : ℕ} (hx : |x| ≤
       _ = ((n + (k + 1) + 1).choose (k + 1) : ℝ) := by
           rw [mul_div_assoc', div_eq_iff (by positivity), hchoose]
 
-/-- **The size bound.** If `|x| ≤ n`, then for all `k, l, m`,
+/-- *The size bound.* If $`|x| \le n`, then for all $`k, l, m`,
 
-`|Δ(x; k, l, m)| = |(1 / m!) (d / dx) ^ m (Δ(x; k) ^ l)| ≤ 2 ^ (l (n + k + 1))`. -/
+$`|\Delta(x; k, l, m)| = \left|\frac{1}{m!} \left(\frac{d}{dx}\right)^m (\Delta(x; k)^l)\right| \le 2^{l (n + k + 1)}`.
+-/
 theorem abs_eval_hasseDeriv_multichoose_X_add_one_pow_le {x : ℚ} {n : ℕ} (hx : |x| ≤ n)
     (k l m : ℕ) :
     |(hasseDeriv m (Ring.multichoose (X + 1 : ℚ[X]) k ^ l)).eval x| ≤ 2 ^ (l * (n + k + 1)) := by
@@ -488,9 +501,10 @@ theorem abs_eval_hasseDeriv_multichoose_X_add_one_pow_le {x : ℚ} {n : ℕ} (hx
   rw [← Rat.cast_le (K := ℝ)]
   simpa [← Rat.norm_cast_real, Real.norm_eq_abs] using h
 
-/-- **The size bound for `Δ(q X; k)`.** If `|q x| ≤ n`, then for all `k, l, m` the `m`-th Hasse
-derivative of `Δ(q X; k) ^ l` at `x` is at most `|q| ^ m 2 ^ (l (n + k + 1))` in absolute value:
-by the rescaling `Polynomial.eval_hasseDeriv_comp_C_mul_X` it is `q ^ m Δ(q x; k, l, m)`. -/
+/-- *The size bound for $`\Delta(q X; k)`.* If $`|q x| \le n`, then for all $`k, l, m` the
+{lean}`m`-th Hasse derivative of $`\Delta(q X; k)^l` at {lean}`x` is at most
+$`|q|^m 2^{l (n + k + 1)}` in absolute value: by the rescaling
+{name}`Polynomial.eval_hasseDeriv_comp_C_mul_X` it is $`q^m \Delta(q x; k, l, m)`. -/
 theorem abs_eval_hasseDeriv_multichoose_X_add_one_pow_comp_C_mul_X_le {q x : ℚ} {n : ℕ}
     (hx : |q * x| ≤ n) (k l m : ℕ) :
     |(hasseDeriv m ((Ring.multichoose (X + 1 : ℚ[X]) k ^ l).comp (C q * X))).eval x| ≤
@@ -499,12 +513,12 @@ theorem abs_eval_hasseDeriv_multichoose_X_add_one_pow_comp_C_mul_X_le {q x : ℚ
   gcongr
   exact abs_eval_hasseDeriv_multichoose_X_add_one_pow_le hx k l m
 
-/-- **A differential operator applied to `Δ(q X; τ)`.** Let `P` be a polynomial whose Hasse
-derivatives at `t` satisfy `|P^{[k]}(t)| ≤ H` for `k ≤ τ`. If `|q x| ≤ N`, then the sum
-`∑ₖ P⁽ᵏ⁾(t) (Δ(q X; τ))^{[k]}(x)`, pairing the iterated derivatives of `P` at `t` with the Hasse
-derivatives of `Δ(q X; τ)` at `x`, has absolute value at most
-`H (1 + τ |q|) ^ τ 2 ^ (N + τ + 1)`. Only the orders `k ≤ τ` contribute, since `Δ(q X; τ)` has
-degree at most `τ`. -/
+/-- *A differential operator applied to $`\Delta(q X; \tau)`.* Let {lean}`P` be a polynomial whose
+Hasse derivatives at {lean}`t` satisfy $`|P^{[k]}(t)| \le H` for $`k \le \tau`. If $`|q x| \le N`,
+then the sum $`\sum_k P^{(k)}(t) \, (\Delta(q X; \tau))^{[k]}(x)`, pairing the iterated derivatives
+of {lean}`P` at {lean}`t` with the Hasse derivatives of $`\Delta(q X; \tau)` at {lean}`x`, has
+absolute value at most $`H (1 + \tau |q|)^{\tau} 2^{N + \tau + 1}`. Only the orders $`k \le \tau`
+contribute, since $`\Delta(q X; \tau)` has degree at most {lean}`τ`. -/
 theorem abs_sum_eval_iterate_derivative_mul_eval_hasseDeriv_multichoose_X_add_one_comp_C_mul_X_le
     {q x : ℚ} {N : ℕ}
     (hx : |q * x| ≤ N) {τ : ℕ} {t : ℚ} {P : Polynomial ℚ} {H : ℚ}
@@ -552,9 +566,9 @@ theorem abs_sum_eval_iterate_derivative_mul_eval_hasseDeriv_multichoose_X_add_on
 
 section YuSize
 
-/-- The Taylor expansion `Δ(z + Y; j) = ∏_{i ≤ j} ((z + i) / i + Y / i)` of Baker's binomial
-polynomial at a point `z` of `ℝ` or `ℂ` is majorized coefficientwise by `(Y + a) ^ j / j!` whenever
-`|z| + j ≤ a`. -/
+/-- The Taylor expansion $`\Delta(z + Y; j) = \prod_{i \le j} ((z + i) / i + Y / i)` of Baker's
+binomial polynomial at a point {lean}`z` of $`\mathbb{R}` or $`\mathbb{C}` is majorized
+coefficientwise by $`(Y + a)^j / j!` whenever $`|z| + j \le a`. -/
 private theorem norm_coeff_taylor_map_multichoose_X_add_one_le {𝕂 : Type*} [RCLike 𝕂] (z : 𝕂)
     {a : ℝ} {j : ℕ} (hj : ‖z‖ + j ≤ a) (i : ℕ) :
     ‖(taylor z ((Ring.multichoose (X + 1 : ℚ[X]) j).map (algebraMap ℚ 𝕂))).coeff i‖ ≤
@@ -593,10 +607,11 @@ private theorem norm_coeff_taylor_map_multichoose_X_add_one_le {𝕂 : Type*} [R
     rw [hfac, multichoose_X_add_one_succ, Polynomial.map_mul, taylor_mul]
     exact norm_coeff_mul_le_coeff_mul (ih (by linarith)) hlin i
 
-/-- **Yu's size bound for Baker's binomial polynomials** (Yu, Lemma 1.6, (1.11)). For every
-`z` in `ℝ` or `ℂ` (any `RCLike` field) and all `k, l, m`,
+/-- *Yu's size bound for Baker's binomial polynomials* (Yu, Lemma 1.6, (1.11)). For every
+{lean}`z` in $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field) and all $`k, l, m`,
 
-`|Δ(z; k, l, m)| = |(1 / m!) (d / dz) ^ m (Δ(z; k) ^ l)| ≤ (e (|z| + k) / k) ^ (k l)`. -/
+$`|\Delta(z; k, l, m)| = \left|\frac{1}{m!} \left(\frac{d}{dz}\right)^m (\Delta(z; k)^l)\right| \le (e (|z| + k) / k)^{k l}`.
+-/
 theorem norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le {𝕂 : Type*} [RCLike 𝕂] (z : 𝕂)
     (k l m : ℕ) :
     ‖aeval z (hasseDeriv m (Ring.multichoose (X + 1 : ℚ[X]) k ^ l))‖ ≤
@@ -616,8 +631,8 @@ theorem norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le {𝕂 : Type*} [RCLik
   rw [hrhs]
   exact inv_factorial_pow_mul_pow_mul_choose_le (by linarith [norm_nonneg z])
 
-/-- The case `l = 1`, `m = 0` of Yu's size bound, in the form used for products: if `|z| ≤ A`,
-then `|Δ(z; k)| ≤ e ^ k (1 + A / k) ^ k`. -/
+/-- The case $`l = 1`, $`m = 0` of Yu's size bound, in the form used for products: if $`|z| \le A`,
+then $`|\Delta(z; k)| \le e^k (1 + A / k)^k`. -/
 theorem norm_aeval_multichoose_X_add_one_le {𝕂 : Type*} [RCLike 𝕂] {z : 𝕂} {A : ℝ}
     (hz : ‖z‖ ≤ A) (k : ℕ) :
     ‖aeval z (Ring.multichoose (X + 1 : ℚ[X]) k)‖ ≤ Real.exp k * (1 + A / k) ^ k := by
@@ -632,14 +647,15 @@ theorem norm_aeval_multichoose_X_add_one_le {𝕂 : Type*} [RCLike 𝕂] {z : �
   rw [add_div, div_self hk.ne', add_comm]
   gcongr
 
-/-- **Yu's product bound for Baker's binomial polynomials** (Yu, Lemma 1.7). Let `z j` be real or
-complex numbers (in any `RCLike` field) with `|z j| ≤ A`, indexed by a finite type of cardinality
-`n`, and let `τ j` be natural numbers with `∑ j, τ j ≤ T`. Then
+/-- *Yu's product bound for Baker's binomial polynomials* (Yu, Lemma 1.7). Let $`z(j)` be real or
+complex numbers (in any {name}`RCLike` field) with $`|z j| \le A`, indexed by a finite type of
+cardinality $`n`, and let $`\tau j` be natural numbers with {lean}`∑ j, τ j ≤ T`. Then
 
-`∏ j, |Δ(z j; τ j)| ≤ e ^ T (1 + n A / T) ^ T`.
+$`\prod_j |\Delta(z(j); \tau(j))| \le e^T (1 + n A / T)^T`.
 
-In Yu's application `z j = b_n λ_j - b_j λ_n` for integers with `|b_j| ≤ B'`, `|b_n| ≤ B_n`,
-`0 ≤ λ_j ≤ L'` and `0 ≤ λ_n ≤ L_n`, so that `A = B_n L' + B' L_n`. -/
+In Yu's application $`z(j) = b_n \lambda_j - b_j \lambda_n` for integers with $`|b_j| \le B'`,
+$`|b_n| \le B_n`, $`0 \le \lambda_j \le L'` and $`0 \le \lambda_n \le L_n`, so that
+$`A = B_n L' + B' L_n`. -/
 theorem prod_norm_aeval_multichoose_X_add_one_le {𝕂 ι : Type*} [RCLike 𝕂] [Fintype ι]
     (z : ι → 𝕂) (τ : ι → ℕ) {A : ℝ} (hz : ∀ j, ‖z j‖ ≤ A) {T : ℕ} (hT : ∑ j, τ j ≤ T) :
     ∏ j, ‖aeval (z j) (Ring.multichoose (X + 1 : ℚ[X]) (τ j))‖ ≤

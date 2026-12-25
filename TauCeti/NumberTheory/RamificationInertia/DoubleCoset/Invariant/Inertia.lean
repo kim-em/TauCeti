@@ -7,15 +7,18 @@ module
 
 public import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Basic
 public import TauCeti.NumberTheory.RamificationInertia.HilbertTheory.IntermediateRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inertia indices in the invariant-ring double-coset law
 
-Let a finite Galois group `G` act on a finite flat extension of domains `B/A`, and let `C` be
-the invariant ring of a subgroup `H`. For a maximal ideal `Q` of `B` with separable residue
-extension over `A`, the prime of `C` indexed by the double coset of `σ` has ramification index
+Let a finite Galois group $`G` act on a finite flat extension of domains $`B/A`, and let $`C` be the
+invariant ring of a subgroup $`H`. For a maximal ideal $`Q` of $`B` with separable residue extension
+over $`A`, the prime of $`C` indexed by the double coset of $`\sigma` has ramification index
 
-`[σ I(Q) σ⁻¹ : H ∩ σ I(Q) σ⁻¹]`.
+$`[\sigma I(Q) \sigma^{-1} : H \cap \sigma I(Q) \sigma^{-1}]`.
 
 This supplies the ramification-index component of the double-coset splitting law, expressing the
 index at every prime represented by a double coset in terms of its conjugate inertia group. It does
@@ -23,13 +26,13 @@ not assume that the residue fields are finite or perfect.
 
 ## Main results
 
-* `Ideal.ramificationIdx_doubleCosetQuotientEquivPrimesOverOfIsInvariant_eq_relIndex_inertia`:
+* {forward}`Ideal.ramificationIdx_doubleCosetQuotientEquivPrimesOverOfIsInvariant_eq_relIndex_inertia`:
   the ramification-index formula for the prime attached to a double coset.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, page 55.
-* G. J. Janusz, *Algebraic Number Fields*, Chapter I.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, page 55.
+* G. J. Janusz, _Algebraic Number Fields_, Chapter I.
 -/
 
 public section
@@ -52,7 +55,7 @@ variable [Finite G] (p : Ideal A) (Q : Ideal B) [Q.IsMaximal] [Q.LiesOver p]
   [Algebra.IsSeparable (A ⧸ Q.under A) (B ⧸ Q)]
 
 /-- The ramification index of the prime attached to a double coset is the relative index of the
-corresponding conjugate inertia group. The representative `q.out` is immaterial because the
+corresponding conjugate inertia group. The representative {lean}`q.out` is immaterial because the
 left-hand side depends only on the double coset. -/
 theorem ramificationIdx_doubleCosetQuotientEquivPrimesOverOfIsInvariant_eq_relIndex_inertia
     (q : DoubleCoset.Quotient (H : Set G) (stabilizer G Q : Set G)) :

@@ -8,24 +8,27 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Character
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.UnitSeparation
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic separation at the large primes of a theta lift
 
-In the denominator argument for a theta lift, the characters to be separated are powers of
-one cyclotomic character, with exponents in a string of length at most five times the target
-rank. The degree of the host field is small enough that, at large primes, the powers can
-be separated by units. This is the large-prime separation in
-`New.Selmer.exists_isUnit_cyclotomicChar_pow_sub_one` in
-`grh/src/New/Congruences/FirstOrder/DenominatorBound.lean` of lsernau/grh-lean (`72fead1`).
+In the denominator argument for a theta lift, the characters to be separated are powers of one
+cyclotomic character, with exponents in a string of length at most five times the target rank. The
+degree of the host field is small enough that, at large primes, the powers can be separated by
+units. This is the large-prime separation in the source's lemma that powers of the cyclotomic
+character minus one are units in
+[grh/src/New/Congruences/FirstOrder/DenominatorBound.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
 
 namespace TauCeti.OneSidedBound
 
-/-- At `p > r^16`, the powers of the cyclotomic character with exponents below `5r` can be
-separated by units at one Galois element. Here `r` is the target rank at scale `x`, and
-`[E : ℚ] ≤ 2x^12` is the degree bound for the host field. -/
+/-- At $`p > r^{16}`, the powers of the cyclotomic character with exponents below $`5r` can be
+separated by units at one Galois element. Here {lean}`r` is the target rank at scale {lean}`x`, and
+$`[E : \mathbb{Q}] \le 2x^{12}` is the degree bound for the host field. -/
 theorem exists_isUnit_localCyclotomicCharacter_pow_sub_one_of_large_prime
     (E : Type*) [Field E] [CharZero E] [FiniteDimensional ℚ E] {p x r : ℕ} [Fact p.Prime]
     (hr₂ : 2 ≤ r) (hr : x ^ 5 ≤ r) (hdeg : Module.finrank ℚ E ≤ 2 * x ^ 12) (hp : r ^ 16 < p) :

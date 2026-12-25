@@ -11,20 +11,25 @@ import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.Algebra.MvPolynomial.Supported
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Filtration of conjugated Frobenius factors
 
 Conjugate a polynomial matrix at an earlier letter, take entrywise Frobenius powers, and
 transport back at the current letter. Modulo the residue prime the two frame changes cancel.
 The error involves only the variables of the input matrix and has coefficients divisible by the
-square of the cycle's `w`. For a matrix whose entries are homogeneous of the same degree,
+square of the cycle's $`w`. For a matrix whose entries are homogeneous of the same degree,
 the error is homogeneous. The Gauss estimate is a per-factor input for controlling products of
 such factors, even with negative variable weights.
 
 The factor and its weight estimate are the local step of the weighted Frobenius substitution in
-`New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean` of [lsernau/grh-lean][short-proof].
+[New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean][FrobeniusFactors] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean
+
+[FrobeniusFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean
 -/
 
 public noncomputable section
@@ -37,8 +42,8 @@ namespace TauCeti.FrobeniusCycle
 variable {W R ι σ : Type*} [CommRing W] [IsLocalRing W] [CommRing R]
   [Fintype ι] [DecidableEq ι] {N : ℕ}
 
-/-- Conjugate `A` by `h⁻¹` at letter `s - d`, raise its entries to `P ^ d`, and conjugate
-by `h` at letter `s`. The letter maps act on the coefficients of the constant matrices;
+/-- Conjugate {lean}`A` by $`h^{-1}` at letter $`s - d`, raise its entries to $`P^d`, and conjugate
+by {lean}`h` at letter {lean}`s`. The letter maps act on the coefficients of the constant matrices;
 no transpose is taken at odd letters. -/
 def conjFrobFactor (T : FrobeniusCycle W R N) (s : ZMod N) (d : ℕ) (h : GL ι W)
     (A : Matrix ι ι (MvPolynomial σ R)) : Matrix ι ι (MvPolynomial σ R) :=
@@ -56,8 +61,8 @@ theorem conjFrobFactor_def (T : FrobeniusCycle W R N) (s : ZMod N) (d : ℕ) (h 
         ((h⁻¹).val.map (C.comp (T.ι (s - d))) * A * h.val.map (C.comp (T.ι (s - d)))).map
           (· ^ T.P ^ d) * (h⁻¹).val.map (C.comp (T.ι s)) := (rfl)
 
-/-- Over a coefficient ring of characteristic `p`, iterated Frobenius advances a constant
-frame matrix from letter `s - d` to letter `s`. -/
+/-- Over a coefficient ring of characteristic {name}`p`, iterated Frobenius advances a constant
+frame matrix from letter $`s - d` to letter {lean}`s`. -/
 private theorem iterateFrobenius_map_frame (T : FrobeniusCycle W R N) {S : Type*} [CommRing S]
     (f : R →+* S) [CharP S T.p] (s : ZMod N) (d : ℕ) (g : GL ι W) :
     let _ : Fact T.p.Prime := ⟨T.prime⟩
@@ -74,7 +79,7 @@ private theorem iterateFrobenius_map_frame (T : FrobeniusCycle W R N) {S : Type*
     iterateFrobenius_def, T.P_def, pow_mul, MvPolynomial.map_C, ← map_pow] using
       congrArg (C : S →+* MvPolynomial σ S) he.symm
 
-/-- Modulo `p`, the conjugated factor reduces to the plain entrywise `P ^ d`-th power. -/
+/-- Modulo {name}`p`, the conjugated factor reduces to the plain entrywise $`P^d`-th power. -/
 private theorem mapMatrix_conjFrobFactor_mod_p (T : FrobeniusCycle W R N) (s : ZMod N) (d : ℕ)
     (h : GL ι W) (A : Matrix ι ι (MvPolynomial σ R)) :
     let I := Ideal.span ({(T.p : R)} : Set R)
@@ -111,8 +116,8 @@ private theorem mapMatrix_conjFrobFactor_mod_p (T : FrobeniusCycle W R N) (s : Z
       simp only [ρ, π, π', mul_assoc]
     _ = _ := by simp only [hinv', one_mul, mul_one]
 
-/-- Each coefficient of the difference from the plain entrywise `P ^ d`-th power is
-divisible by `p`. -/
+/-- Each coefficient of the difference from the plain entrywise $`P^d`-th power is
+divisible by {name}`p`. -/
 theorem dvd_coeff_conjFrobFactor_sub_pow (T : FrobeniusCycle W R N) (s : ZMod N) (d : ℕ)
     (h : GL ι W) (A : Matrix ι ι (MvPolynomial σ R)) (i j : ι) (α : σ →₀ ℕ) :
     (T.p : R) ∣ (T.conjFrobFactor s d h A i j - (A i j) ^ T.P ^ d).coeff α := by
@@ -125,9 +130,9 @@ theorem dvd_coeff_conjFrobFactor_sub_pow (T : FrobeniusCycle W R N) (s : ZMod N)
   rw [← coeff_map π, map_sub, hij, sub_self]
   simp
 
-/-- The error in the conjugated Frobenius factor has Gauss level `2 + n * P ^ d * b`
-when each input entry is homogeneous of degree `n` and all variables occurring in the
-input have weight at least `b`. Only the variables in this factor need a weight bound. -/
+/-- The error in the conjugated Frobenius factor has Gauss level $`2 + n \cdot P^d \cdot b`
+when each input entry is homogeneous of degree {lean}`n` and all variables occurring in the
+input have weight at least {lean}`b`. Only the variables in this factor need a weight bound. -/
 theorem conjFrobFactor_sub_pow_mem_gaussFiltration (T : FrobeniusCycle W R N)
     (s : ZMod N) (d : ℕ) (h : GL ι W) (A : Matrix ι ι (MvPolynomial σ R))
     {n : ℕ} (hA : ∀ i j, (A i j).IsHomogeneous n) {c : σ → ℝ} {b : ℝ}
@@ -165,9 +170,9 @@ theorem conjFrobFactor_sub_pow_mem_gaussFiltration (T : FrobeniusCycle W R N)
     rw [T.w_sq]
     exact T.dvd_coeff_conjFrobFactor_sub_pow s d h A i j α
 
-/-- A generic factor stays at the Gauss level of its pure Frobenius term if `P ^ d` times the
-excess of that term's variable weight over a lower bound `b` for the copy's variable weights
-is at most `2`. -/
+/-- A generic factor stays at the Gauss level of its pure Frobenius term if $`P^d` times the
+excess of that term's variable weight over a lower bound {lean}`b` for the copy's variable weights
+is at most $`2`. -/
 theorem conjFrobFactor_mem_gaussFiltration (T : FrobeniusCycle W R N)
     (s : ZMod N) (d : ℕ) (h : GL ι W) (v : ι → ι → σ) (i j : ι)
     {c : σ → ℝ} {b : ℝ} (hb : ∀ a a', b ≤ c (v a a'))

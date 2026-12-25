@@ -7,41 +7,60 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ProdPowDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime-weighted budget of the local defects of theta lifts
 
-The crystalline loss at `p` for a half-gap `h` and a large weight `b` is the multiplicity of `p`
-in `(2b)! · (∏ i)^(h³)`, the product over the positive integers `i` with
-`b - 30h³ < i ≤ b + 30h³`. The local defect bound at `p` is
-`4·10⁶·f·(m/k)·(b·v_p(M) + crystallineLoss h b p)`, where `f` is the number of infinite places of
-the CM field, `m` the chain length, `k` the source rank and `M` the auxiliary level.
+The crystalline loss at $`p` for a half-gap $`h` and a large weight $`b` is the multiplicity of $`p`
+in $`(2b)! \cdot (\prod i)^{h^3}`, the product over the positive integers $`i` with
+$`b - 30h^3 < i \le b + 30h^3`. The local defect bound at $`p` is
+$`4\cdot10^6\cdot f\cdot(m/k)\cdot(b\cdot v_p(M) + \operatorname{crystallineLoss}(h, b, p))`, where
+$`f` is the number of infinite places of the CM field, $`m` the chain length, $`k` the source rank
+and $`M` the auxiliary level.
 
-Charged against a common clearing budget with weight `log p`, all crystalline losses together
-cost at most the logarithm of the one integer `(2b)! · (∏ i)^(h³)`
-(`sum_crystallineLoss_mul_log_le`). Under the scale inequalities `2 ≤ b`, `h⁶ ≤ b` and
-`M ≤ b²²` of the data, the local defect bounds then fit the main term
-`4·10⁶·e¹⁸⁰·f·(m/k)·b·log b` (`sum_localDefectBound_mul_log_le`), the defect hypothesis `hdefect`
-of `TauCeti.ThetaLift.sum_clearing_cost_mul_log_le` in `Clearing/Budget.lean`.
+Charged against a common clearing budget with weight $`\log p`, all crystalline losses together cost
+at most the logarithm of the one integer $`(2b)! \cdot (\prod i)^{h^3}`
+({forward (full := TauCeti.ThetaLift.sum_crystallineLoss_mul_log_le)}`sum_crystallineLoss_mul_log_le`).
+Under the scale inequalities $`2 \le b`, $`h^6 \le b` and $`M \le b^{22}` of the data, the local
+defect bounds then fit the main term $`4\cdot10^6\cdot e^{180}\cdot f\cdot(m/k)\cdot b\cdot\log b`
+({forward (full := TauCeti.ThetaLift.sum_localDefectBound_mul_log_le)}`sum_localDefectBound_mul_log_le`),
+the defect hypothesis hdefect of
+{name (scope := "TauCeti.NumberTheory.ThetaLift.Clearing.Budget")}`TauCeti.ThetaLift.sum_clearing_cost_mul_log_le`
+in {module -checked}`TauCeti.NumberTheory.ThetaLift.Clearing.Budget`.
 
 ## Main results
 
-* `TauCeti.ThetaLift.crystallineLoss`, `TauCeti.ThetaLift.localDefectBound`: the crystalline
-  loss and the local defect bound at `p`.
-* `TauCeti.ThetaLift.sum_crystallineLoss_mul_log_le`: the `log p`-weighted sum of the
-  crystalline losses over any finite set is at most `2b log (2b) + 60h⁶ log (b + 30h³)`.
-* `TauCeti.ThetaLift.sum_localDefectBound_mul_log_le`: the `log p`-weighted sum of the local
-  defect bounds over any finite set is at most `4·10⁶·e¹⁸⁰·f·(m/k)·b·log b`.
+* {forward}`TauCeti.ThetaLift.crystallineLoss`, {forward}`TauCeti.ThetaLift.localDefectBound`: the
+  crystalline loss and the local defect bound at $`p`.
+* {forward}`TauCeti.ThetaLift.sum_crystallineLoss_mul_log_le`: the $`\log p`-weighted sum of the
+  crystalline losses over any finite set is at most $`2b \log (2b) + 60h^6 \log (b + 30h^3)`.
+* {forward}`TauCeti.ThetaLift.sum_localDefectBound_mul_log_le`: the $`\log p`-weighted sum of the
+  local defect bounds over any finite set is at most
+  $`4\cdot10^6\cdot e^{180}\cdot f\cdot(m/k)\cdot b\cdot\log b`.
 
 ## Provenance
 
-* The definitions are `New.Selmer.crystallineLoss` (`New/Congruences/LocalLoss/Basic.lean`) and
-  `New.Selmer.localDefectBound` (`New/Congruences/FirstOrder/TraceRelations.lean`), and the
-  estimates follow `New.Selmer.prod_Ioc_natB_le_pow`, `New.Selmer.sum_defectBound_mul_log_le` and
-  `New.Selmer.sum_localDefectBound_mul_log_le` (`New/Congruences/FitTwistsExist.lean`), all in
-  lsernau/grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC).
+* The definitions are [New.Selmer.crystallineLoss][Basic-118]
+  ([New/Congruences/LocalLoss/Basic.lean][Basic]) and
+  [New.Selmer.localDefectBound][TraceRelations-99]
+  ([New/Congruences/FirstOrder/TraceRelations.lean][TraceRelations]), and the estimates follow
+  New.Selmer.prod_Ioc_natB_le_pow, New.Selmer.sum_defectBound_mul_log_le and
+  [New.Selmer.sum\_localDefectBound\_mul\_log\_le][FitTwistsExist-137]
+  ([New/Congruences/FitTwistsExist.lean][FitTwistsExist]), all in lsernau/grh-lean
+  (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+  2026 Anthropic, PBC).
 * Ports the closed Tau Ceti PR #48533 by sqrt-of-2.
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/Basic.lean
+[TraceRelations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/TraceRelations.lean
+[FitTwistsExist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic-118]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/Basic.lean#L118
+[TraceRelations-99]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/TraceRelations.lean#L99
+[FitTwistsExist-137]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L137
 -/
 
 public section
@@ -50,9 +69,10 @@ open Finset Real
 
 namespace TauCeti.ThetaLift
 
-/-- The crystalline loss at `p` for half-gap `h` and large weight `b`: the multiplicity of `p`
-in `(2b)!` times the `h³`-th power of the product of the positive integers `i` with
-`b - 30h³ < i ≤ b + 30h³`. Natural subtraction keeps only positive factors when `b < 30h³`. -/
+/-- The crystalline loss at {lean}`p` for half-gap {lean}`h` and large weight {lean}`b`: the
+multiplicity of {lean}`p` in $`(2b)!` times the $`h^3`-th power of the product of the positive
+integers $`i` with $`b - 30h^3 < i \le b + 30h^3`. Natural subtraction keeps only positive factors
+when $`b < 30h^3`. -/
 def crystallineLoss (h b p : ℕ) : ℕ :=
   ((2 * b).factorial * (∏ i ∈ Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), i) ^ (h ^ 3)).factorization p
 
@@ -69,16 +89,16 @@ theorem crystallineLoss_zero_left (b p : ℕ) :
     crystallineLoss 0 b p = (2 * b).factorial.factorization p := by
   simp [crystallineLoss_def]
 
-/-- The crystalline loss vanishes at a non-prime `p`. -/
+/-- The crystalline loss vanishes at a non-prime {lean}`p`. -/
 @[simp]
 theorem crystallineLoss_of_not_prime (h b : ℕ) {p : ℕ} (hp : ¬p.Prime) :
     crystallineLoss h b p = 0 := by
   rw [crystallineLoss_def, Nat.factorization_eq_zero_of_not_prime _ hp]
 
-/-- The local defect bound at `p`: the level loss `b·v_p(M)` plus the crystalline loss, scaled
-by `4·10⁶·f·(m/k)`. Here `f` is the number of infinite places of the CM field, `m` the chain
-length, `k` the source rank, `M` the auxiliary level, `h` the half-gap and `b` the large
-weight. -/
+/-- The local defect bound at {lean}`p`: the level loss $`b\cdot v_p(M)` plus the crystalline loss,
+scaled by $`4\cdot10^6\cdot f\cdot(m/k)`. Here {lean}`f` is the number of infinite places of the CM
+field, {lean}`m` the chain length, {lean}`k` the source rank, {lean}`M` the auxiliary level,
+{lean}`h` the half-gap and {lean}`b` the large weight. -/
 noncomputable def localDefectBound (f m k M h b p : ℕ) : ℝ :=
   4 * 10 ^ 6 * f * ((m : ℝ) / k) * (b * (M.factorization p : ℝ) + crystallineLoss h b p)
 
@@ -88,12 +108,12 @@ theorem localDefectBound_def (f m k M h b p : ℕ) :
       4 * 10 ^ 6 * f * ((m : ℝ) / k) * (b * (M.factorization p : ℝ) + crystallineLoss h b p) :=
   (rfl)
 
-/-- The local defect bound is nonnegative, also when the source rank `k` is zero. -/
+/-- The local defect bound is nonnegative, also when the source rank {lean}`k` is zero. -/
 theorem localDefectBound_nonneg (f m k M h b p : ℕ) : 0 ≤ localDefectBound f m k M h b p := by
   rw [localDefectBound_def]
   positivity
 
-/-- The local defect bound vanishes at a non-prime `p`. -/
+/-- The local defect bound vanishes at a non-prime {lean}`p`. -/
 @[simp]
 theorem localDefectBound_of_not_prime (f m k M h b : ℕ) {p : ℕ} (hp : ¬p.Prime) :
     localDefectBound f m k M h b p = 0 := by
@@ -101,9 +121,9 @@ theorem localDefectBound_of_not_prime (f m k M h b : ℕ) {p : ℕ} (hp : ¬p.Pr
     Nat.factorization_eq_zero_of_not_prime M hp]
   simp
 
-/-- On any finite set of natural numbers the `log p`-weighted crystalline losses are at most
-`2b log (2b) + 60h⁶ log (b + 30h³)`: the logarithm of `(2b)!` is at most `2b log (2b)`, and the
-short product has at most `60h³` factors, each at most `b + 30h³`. -/
+/-- On any finite set of natural numbers the $`\log p`-weighted crystalline losses are at most
+$`2b \log (2b) + 60h^6 \log (b + 30h^3)`: the logarithm of $`(2b)!` is at most $`2b \log (2b)`, and
+the short product has at most $`60h^3` factors, each at most $`b + 30h^3`. -/
 theorem sum_crystallineLoss_mul_log_le (h b : ℕ) (S : Finset ℕ) :
     ∑ p ∈ S, (crystallineLoss h b p : ℝ) * log p ≤
       2 * b * log (2 * b) + 60 * (h : ℝ) ^ 6 * log (b + 30 * h ^ 3) := by
@@ -144,9 +164,9 @@ theorem sum_crystallineLoss_mul_log_le (h b : ℕ) (S : Finset ℕ) :
       add_le_add hfac (mul_le_mul_of_nonneg_left hshort (by positivity))
     _ = _ := by ring
 
-/-- The scalar part of the local defect budget: with `2 ≤ b`, `h⁶ ≤ b` and `M ≤ b²²`, the level
-loss `b log M` and the crystalline bound of `sum_crystallineLoss_mul_log_le` add up to at most
-`386 b log b`. -/
+/-- The scalar part of the local defect budget: with $`2 \le b`, $`h^6 \le b` and $`M \le b^{22}`,
+the level loss $`b \log M` and the crystalline bound of {name}`sum_crystallineLoss_mul_log_le` add
+up to at most $`386 b \log b`. -/
 private theorem budget_le {M h b : ℕ} (hb : 2 ≤ b) (hgap : h ^ 6 ≤ b) (hM : M ≤ b ^ 22) :
     b * log (M : ℝ) + (2 * b * log (2 * b) + 60 * (h : ℝ) ^ 6 * log (b + 30 * h ^ 3)) ≤
       386 * (b * log b) := by
@@ -183,9 +203,12 @@ private theorem budget_le {M h b : ℕ} (hb : 2 ≤ b) (hgap : h ^ 6 ≤ b) (hM 
     mul_le_mul (by linarith) hlogw hw0 (by positivity)
   linarith
 
-/-- With `2 ≤ b`, `h⁶ ≤ b` and auxiliary level `M ≤ b²²`, the `log p`-weighted local defect
-bounds over any finite set of natural numbers are at most `4·10⁶·e¹⁸⁰·f·(m/k)·b·log b`. This is
-the defect hypothesis `hdefect` of `TauCeti.ThetaLift.sum_clearing_cost_mul_log_le`. -/
+/-- With $`2 \le b`, $`h^6 \le b` and auxiliary level $`M \le b^{22}`, the $`\log p`-weighted local
+defect bounds over any finite set of natural numbers are at most
+$`4\cdot10^6\cdot e^{180}\cdot f\cdot(m/k)\cdot b\cdot\log b`. This is the defect hypothesis hdefect
+of
+{name (scope := "TauCeti.NumberTheory.ThetaLift.Clearing.Budget")}`TauCeti.ThetaLift.sum_clearing_cost_mul_log_le`.
+-/
 theorem sum_localDefectBound_mul_log_le (S : Finset ℕ) {f m k M h b : ℕ}
     (hb : 2 ≤ b) (hgap : h ^ 6 ≤ b) (hM : M ≤ b ^ 22) :
     ∑ p ∈ S, localDefectBound f m k M h b p * log p ≤

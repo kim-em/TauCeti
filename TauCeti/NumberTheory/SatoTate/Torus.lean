@@ -16,69 +16,83 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Weyl
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.NumberTheory.SatoTate.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal torus of `USp(2g)` and the conjugacy classes of `USp(2g)`
+# The diagonal torus of $`\operatorname{USp}(2g)` and the conjugacy classes of
+$`\operatorname{USp}(2g)`
 
-The unitary symplectic group `USp(2g)` of Sato–Tate theory contains the diagonal torus
+The unitary symplectic group $`\operatorname{USp}(2g)` of Sato–Tate theory contains the diagonal
+torus
 
-`uSpTorus g = {diag(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹) | u₁, …, u_g ∈ U(1)}`,
+$`\operatorname{uSpTorus}(g) = \{\operatorname{diag}(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1}) \mid u_1, \ldots, u_g \in U(1)\}`,
 
-a product of `g` circles, in the coordinates of Fité–Kedlaya–Rotger–Sutherland where the
-symplectic form is `Ω = [[0, I], [−I, 0]]`. Every element of `USp(2g)` is conjugate **in
-`USp(2g)`** into this torus, and two elements of `USp(2g)` are conjugate in `USp(2g)` exactly
-when they have the same characteristic polynomial. So a class function on `USp(2g)`, such as the
-integrand of a moment, is determined by its values on the torus, and in fact by the characteristic
-polynomial; this is what the Weyl integration formula for `USp(2g)` and the passage from a
-Sato–Tate group to the statistics of its characteristic polynomials use. The torus element with
-parameters `u` has reversed characteristic polynomial `∏ᵢ (1 − uᵢ T)(1 − uᵢ⁻¹ T)`.
+a product of $`g` circles, in the coordinates of Fité–Kedlaya–Rotger–Sutherland where the symplectic
+form is $`\Omega = [[0, I], [-I, 0]]`. Every element of $`\operatorname{USp}(2g)` is conjugate *in
+$`\operatorname{USp}(2g)`* into this torus, and two elements of $`\operatorname{USp}(2g)` are
+conjugate in $`\operatorname{USp}(2g)` exactly when they have the same characteristic polynomial. So
+a class function on $`\operatorname{USp}(2g)`, such as the integrand of a moment, is determined by
+its values on the torus, and in fact by the characteristic polynomial; this is what the Weyl
+integration formula for $`\operatorname{USp}(2g)` and the passage from a Sato–Tate group to the
+statistics of its characteristic polynomials use. The torus element with parameters $`u` has
+reversed characteristic polynomial $`\prod_i (1 - u_i T)(1 - u_i^{-1} T)`.
 
-The degree is written `g + g` rather than `2 * g`: the torus parameters are laid out along
-`Fin.append`, and membership in `USp(g + g)` is tested in Mathlib's coordinates through
-`finSumFinEquiv : Fin g ⊕ Fin g ≃ Fin (g + g)`
-(`TauCeti.SatoTate.mem_USp_iff_reindex_mem_symplecticGroup`), as for Tau Ceti's
-`TauCeti.GLSymplecticFin`.
+The degree is written $`g + g` rather than $`2 \cdot g`: the torus parameters are laid out along
+{name}`Fin.append`, and membership in $`\operatorname{USp}(g + g)` is tested in Mathlib's
+coordinates through {name}`finSumFinEquiv`, an equivalence between
+$`\operatorname{Fin}(g) \oplus \operatorname{Fin}(g)` and $`\operatorname{Fin}(g + g)`
+({name}`TauCeti.SatoTate.mem_USp_iff_reindex_mem_symplecticGroup`), as for Tau Ceti's
+{name}`TauCeti.GLSymplecticFin`.
 
 The conjugacy into the torus is the spectral theorem for the compact symplectic group,
-`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_star_mul_mul_eq_diagonal`, transported along
-`finSumFinEquiv`. For the conjugacy classes, two torus elements with the same characteristic
-polynomial have the same multiset `{u₁, u₁⁻¹, …, u_g, u_g⁻¹}` of eigenvalues. Choosing in each pair
-`{uᵢ, uᵢ⁻¹}` the point with nonnegative imaginary part shows that their parameters differ by a
-permutation and by inverting some of the `uᵢ`, that is, by an element of the Weyl group, the
-hyperoctahedral group. These moves are conjugations by Weyl representatives in the complex
-symplectic group (`TauCeti.GLSymplecticFin.isConj_diagonal_comp_perm`,
-`TauCeti.GLSymplecticFin.isConj_diagonal_of_forall_eq_or_eq_inv`), and the unitary polar factor
-of the conjugating matrix is a conjugating element of `USp(g + g)`
-(`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul`).
+{name}`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_star_mul_mul_eq_diagonal`, transported
+along {name}`finSumFinEquiv`. For the conjugacy classes, two torus elements with the same
+characteristic polynomial have the same multiset $`\{u_1, u_1^{-1}, \ldots, u_g, u_g^{-1}\}` of
+eigenvalues. Choosing in each pair $`\{u_i, u_i^{-1}\}` the point with nonnegative imaginary part
+shows that their parameters differ by a permutation and by inverting some of the $`u_i`, that is, by
+an element of the Weyl group, the hyperoctahedral group. These moves are conjugations by Weyl
+representatives in the complex symplectic group
+({name}`TauCeti.GLSymplecticFin.isConj_diagonal_comp_perm`,
+{name}`TauCeti.GLSymplecticFin.isConj_diagonal_of_forall_eq_or_eq_inv`), and the unitary polar
+factor of the conjugating matrix is a conjugating element of $`\operatorname{USp}(g + g)`
+({name}`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul`).
 
 ## Main definitions
 
-* `TauCeti.SatoTate.uSpTorusFun`: the circle parameters `(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)`.
-* `TauCeti.SatoTate.uSpTorusHom`: the homomorphism `(Fin g → Circle) →* U(g + g)`,
-  `u ↦ diag(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)`.
-* `TauCeti.SatoTate.uSpTorus`: its range, the diagonal torus of `USp(g + g)`.
+* {forward}`TauCeti.SatoTate.uSpTorusFun`: the circle parameters
+  $`(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})`.
+* {forward}`TauCeti.SatoTate.uSpTorusHom`: the homomorphism from
+  $`\operatorname{Fin}(g) \to \operatorname{Circle}` to $`U(g + g)`,
+  $`u \mapsto \operatorname{diag}(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})`.
+* {forward}`TauCeti.SatoTate.uSpTorus`: its range, the diagonal torus of
+  $`\operatorname{USp}(g + g)`.
 
 ## Main results
 
-* `TauCeti.SatoTate.uSpTorus_le_USp`: the torus lies in `USp(g + g)`.
-* `TauCeti.SatoTate.toUnits_uSpTorusHom`, `TauCeti.SatoTate.reindex_coe_uSpTorusHom`: the torus
-  element `uSpTorusHom g u` is Tau Ceti's paired diagonal element
-  `TauCeti.GLSymplecticFin.diagonal` of the symplectic group, and in Mathlib's coordinates it is
-  `diag(u, u⁻¹)`.
-* `TauCeti.SatoTate.charpolyRev_uSpTorusHom`: the reversed characteristic polynomial of a torus
-  element is `∏ᵢ (1 − uᵢ T)(1 − uᵢ⁻¹ T)`.
-* `TauCeti.SatoTate.exists_conj_mem_uSpTorus`: every element of `USp(g + g)` is conjugate into the
-  torus by an element of `USp(g + g)`.
-* `TauCeti.SatoTate.exists_mem_USp_conj_uSpTorusHom_eq`: torus elements with the same
-  characteristic polynomial are conjugate in `USp(g + g)`.
-* `TauCeti.SatoTate.isConj_USp_iff_charpolyRev_eq`: two elements of `USp(g + g)` are conjugate in
-  `USp(g + g)` exactly when they have the same characteristic polynomial.
+* {forward}`TauCeti.SatoTate.uSpTorus_le_USp`: the torus lies in $`\operatorname{USp}(g + g)`.
+* {forward}`TauCeti.SatoTate.toUnits_uSpTorusHom`,
+  {forward}`TauCeti.SatoTate.reindex_coe_uSpTorusHom`: the torus element
+  {forward_lean (ns := TauCeti.SatoTate)}`uSpTorusHom g u` is Tau Ceti's paired diagonal element
+  {name}`TauCeti.GLSymplecticFin.diagonal` of the symplectic group, and in Mathlib's coordinates it
+  is $`\operatorname{diag}(u, u^{-1})`.
+* {forward}`TauCeti.SatoTate.charpolyRev_uSpTorusHom`: the reversed characteristic polynomial of a
+  torus element is $`\prod_i (1 - u_i T)(1 - u_i^{-1} T)`.
+* {forward}`TauCeti.SatoTate.exists_conj_mem_uSpTorus`: every element of
+  $`\operatorname{USp}(g + g)` is conjugate into the torus by an element of
+  $`\operatorname{USp}(g + g)`.
+* {forward}`TauCeti.SatoTate.exists_mem_USp_conj_uSpTorusHom_eq`: torus elements with the same
+  characteristic polynomial are conjugate in $`\operatorname{USp}(g + g)`.
+* {forward}`TauCeti.SatoTate.isConj_USp_iff_charpolyRev_eq`: two elements of
+  $`\operatorname{USp}(g + g)` are conjugate in $`\operatorname{USp}(g + g)` exactly when they have
+  the same characteristic polynomial.
 
 ## References
 
 * F. Fité, K. S. Kedlaya, V. Rotger, A. V. Sutherland, *Sato–Tate distributions and Galois
   endomorphism modules in genus 2*, Compositio Math. 148 (2012), §3.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, §1 and §3.
 -/
 
@@ -93,40 +107,43 @@ variable {g : ℕ}
 /-! ### The torus -/
 
 variable (g) in
-/-- The circle parameters `(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)` of the diagonal torus of
-`USp(g + g)`. -/
+/-- The circle parameters $`(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})` of the diagonal torus of
+$`\operatorname{USp}(g + g)`. -/
 noncomputable def uSpTorusFun (u : Fin g → Circle) : Fin (g + g) → Circle :=
   Fin.append u fun i ↦ (u i)⁻¹
 
-/-- The first `g` parameters of the torus are `u₁, …, u_g`. -/
+/-- The first {lean}`g` parameters of the torus are $`u_1, \ldots, u_g`. -/
 @[simp]
 theorem uSpTorusFun_castAdd (u : Fin g → Circle) (i : Fin g) :
     uSpTorusFun g u (Fin.castAdd g i) = u i :=
   Fin.append_left _ _ i
 
-/-- The last `g` parameters of the torus are `u₁⁻¹, …, u_g⁻¹`. It is stated with `i.addNat g`,
-the simp normal form of `Fin.natAdd g i` (`Fin.natAdd_eq_addNat`). -/
+/-- The last {lean}`g` parameters of the torus are $`u_1^{-1}, \ldots, u_g^{-1}`. It is stated with
+{lean}`i.addNat g`, the simp normal form of {lean}`Fin.natAdd g i` ({name}`Fin.natAdd_eq_addNat`).
+-/
 @[simp]
 theorem uSpTorusFun_addNat (u : Fin g → Circle) (i : Fin g) :
     uSpTorusFun g u (i.addNat g) = (u i)⁻¹ := by
   rw [← Fin.natAdd_eq_addNat]
   exact Fin.append_right _ _ i
 
-/-- Read along `finSumFinEquiv`, the parameters of the torus are `Sum.elim u u⁻¹`. -/
+/-- Read along {name}`finSumFinEquiv`, the parameters of the torus are {lean}`Sum.elim u u⁻¹`. -/
 theorem uSpTorusFun_finSumFinEquiv (u : Fin g → Circle) (x : Fin g ⊕ Fin g) :
     uSpTorusFun g u (finSumFinEquiv x) = Sum.elim u (fun i ↦ (u i)⁻¹) x := by
   rcases x with i | i <;> simp
 
-/-- The multiset of parameters of the torus is `{u₁, …, u_g} + {u₁⁻¹, …, u_g⁻¹}`. -/
+/-- The multiset of parameters of the torus is
+$`\{u_1, \ldots, u_g\} + \{u_1^{-1}, \ldots, u_g^{-1}\}`. -/
 private theorem univ_val_map_uSpTorusFun (u : Fin g → Circle) :
     Finset.univ.val.map (uSpTorusFun g u) =
       Finset.univ.val.map u + Finset.univ.val.map fun i ↦ (u i)⁻¹ := by
   simp [uSpTorusFun, Fin.univ_val_map]
 
 variable (g) in
-/-- The diagonal torus of `USp(g + g)` as a homomorphism
-`(Fin g → Circle) →* U(g + g)`, `u ↦ diag(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)`; it is Tau Ceti's
-`TauCeti.unitaryTorusHom` applied to the parameters `TauCeti.SatoTate.uSpTorusFun`. -/
+/-- The diagonal torus of $`\operatorname{USp}(g + g)` as a homomorphism from
+$`\operatorname{Fin}(g) \to \operatorname{Circle}` to $`U(g + g)`,
+$`u \mapsto \operatorname{diag}(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})`; it is Tau Ceti's
+{name}`TauCeti.unitaryTorusHom` applied to the parameters {name}`TauCeti.SatoTate.uSpTorusFun`. -/
 noncomputable def uSpTorusHom : (Fin g → Circle) →* U (g + g) where
   toFun u := unitaryTorusHom (Fin (g + g)) (uSpTorusFun g u)
   map_one' := by
@@ -142,13 +159,14 @@ noncomputable def uSpTorusHom : (Fin g → Circle) →* U (g + g) where
     · simp
     · simp [mul_comm]
 
-/-- `uSpTorusHom g u` is the diagonal unitary matrix with the parameters
-`uSpTorusFun g u` on its diagonal. -/
+/-- {lean}`uSpTorusHom g u` is the diagonal unitary matrix with the parameters
+{lean}`uSpTorusFun g u` on its diagonal. -/
 theorem uSpTorusHom_apply (u : Fin g → Circle) :
     uSpTorusHom g u = unitaryTorusHom (Fin (g + g)) (uSpTorusFun g u) :=
   (rfl)
 
-/-- As a matrix, `uSpTorusHom g u` is `diag(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)`. -/
+/-- As a matrix, {lean}`uSpTorusHom g u` is
+$`\operatorname{diag}(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})`. -/
 @[simp]
 theorem coe_uSpTorusHom (u : Fin g → Circle) :
     (uSpTorusHom g u : Matrix (Fin (g + g)) (Fin (g + g)) ℂ) =
@@ -170,8 +188,8 @@ theorem continuous_uSpTorusHom : Continuous (uSpTorusHom g) :=
     · simpa using hi i
     · simpa using (hi i).inv
 
-/-- Read in Mathlib's coordinates `Fin g ⊕ Fin g`, the torus element `uSpTorusHom g u` is
-`diag(u, u⁻¹)`. -/
+/-- Read in Mathlib's coordinates {lean}`Fin g ⊕ Fin g`, the torus element {lean}`uSpTorusHom g u`
+is $`\operatorname{diag}(u, u^{-1})`. -/
 theorem reindex_coe_uSpTorusHom (u : Fin g → Circle) :
     reindex finSumFinEquiv.symm finSumFinEquiv.symm
         (uSpTorusHom g u : Matrix (Fin (g + g)) (Fin (g + g)) ℂ) =
@@ -181,9 +199,9 @@ theorem reindex_coe_uSpTorusHom (u : Fin g → Circle) :
   funext x
   simp only [Function.comp_apply, uSpTorusFun_finSumFinEquiv]
 
-/-- As an invertible matrix, `uSpTorusHom g u` is Tau Ceti's paired diagonal element
-`TauCeti.GLSymplecticFin.diagonal` of the symplectic group, with the parameters `uᵢ` viewed as
-units of `ℂ`. -/
+/-- As an invertible matrix, {lean}`uSpTorusHom g u` is Tau Ceti's paired diagonal element
+{name}`TauCeti.GLSymplecticFin.diagonal` of the symplectic group, with the parameters $`u_i` viewed
+as units of $`\mathbb{C}`. -/
 theorem toUnits_uSpTorusHom (u : Fin g → Circle) :
     Unitary.toUnits (uSpTorusHom g u) =
       (GLSymplecticFin.diagonal fun i ↦ Circle.toUnits (u i) : GLSymplecticFin g ℂ) := by
@@ -198,35 +216,37 @@ theorem uSpTorusHom_mem_USp (u : Fin g → Circle) : uSpTorusHom g u ∈ USp (g 
   exact SetLike.coe_mem _
 
 variable (g) in
-/-- The **diagonal torus** `uSpTorus g ≤ USp(g + g)`: the matrices
-`diag(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)` with every `uᵢ` on the unit circle. -/
+/-- The *diagonal torus* {forward_lean}`uSpTorus g ≤ USp (g + g)`: the matrices
+$`\operatorname{diag}(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})` with every $`u_i` on the unit
+circle. -/
 noncomputable def uSpTorus : Subgroup (U (g + g)) :=
   (uSpTorusHom g).range
 
-/-- An element of `U(g + g)` lies in the torus exactly when it is `uSpTorusHom g u` for some
-parameters `u`. -/
+/-- An element of $`U(g + g)` lies in the torus exactly when it is {forward_lean}`uSpTorusHom g u`
+for some parameters $`u`. -/
 theorem mem_uSpTorus_iff_exists_uSpTorusHom {x : U (g + g)} :
     x ∈ uSpTorus g ↔ ∃ u, uSpTorusHom g u = x :=
   MonoidHom.mem_range
 
-/-- The torus element with parameters `u` lies in the torus. -/
+/-- The torus element with parameters {lean}`u` lies in the torus. -/
 theorem uSpTorusHom_mem_uSpTorus (u : Fin g → Circle) : uSpTorusHom g u ∈ uSpTorus g :=
   ⟨u, rfl⟩
 
 variable (g) in
-/-- The diagonal torus lies in `USp(g + g)`. -/
+/-- The diagonal torus lies in $`\operatorname{USp}(g + g)`. -/
 theorem uSpTorus_le_USp : uSpTorus g ≤ USp (g + g) := by
   rintro _ ⟨u, rfl⟩
   exact uSpTorusHom_mem_USp u
 
 variable (g) in
-/-- The diagonal torus of `USp(g + g)` lies in the diagonal torus of `U(g + g)`. -/
+/-- The diagonal torus of $`\operatorname{USp}(g + g)` lies in the diagonal torus of $`U(g + g)`. -/
 theorem uSpTorus_le_unitaryTorus : uSpTorus g ≤ unitaryTorus (Fin (g + g)) := by
   rintro _ ⟨u, rfl⟩
   exact unitaryTorusHom_mem_unitaryTorus _
 
-/-- The reversed characteristic polynomial `det(1 − T x)` of the torus element
-`x = diag(u₁, …, u_g, u₁⁻¹, …, u_g⁻¹)` is `∏ᵢ (1 − uᵢ T)(1 − uᵢ⁻¹ T)`. -/
+/-- The reversed characteristic polynomial $`\det(1 - T x)` of the torus element
+$`x = \operatorname{diag}(u_1, \ldots, u_g, u_1^{-1}, \ldots, u_g^{-1})` is
+$`\prod_i (1 - u_i T)(1 - u_i^{-1} T)`. -/
 theorem charpolyRev_uSpTorusHom (u : Fin g → Circle) :
     (uSpTorusHom g u : Matrix (Fin (g + g)) (Fin (g + g)) ℂ).charpolyRev =
       ∏ i, (1 - C (u i : ℂ) * X) * (1 - C (u i : ℂ)⁻¹ * X) := by
@@ -235,8 +255,8 @@ theorem charpolyRev_uSpTorusHom (u : Fin g → Circle) :
 
 /-! ### Torus conjugacy -/
 
-/-- The star-algebra isomorphism reindexing matrices along `finSumFinEquiv`, from the coordinates
-of `USp(g + g)` to Mathlib's coordinates `Fin g ⊕ Fin g`. -/
+/-- The star-algebra isomorphism reindexing matrices along {name}`finSumFinEquiv`, from the
+coordinates of $`\operatorname{USp}(g + g)` to Mathlib's coordinates {lean}`Fin g ⊕ Fin g`. -/
 private abbrev toSum (g : ℕ) :
     Matrix (Fin (g + g)) (Fin (g + g)) ℂ ≃⋆ₐ[ℂ] Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℂ :=
   reindexStarAlgEquiv ℂ ℂ finSumFinEquiv.symm
@@ -245,8 +265,8 @@ private theorem toSum_apply (M : Matrix (Fin (g + g)) (Fin (g + g)) ℂ) :
     toSum g M = reindex finSumFinEquiv.symm finSumFinEquiv.symm M :=
   congrFun (coe_reindexStarAlgEquiv ℂ ℂ _) M
 
-/-- A unitary symplectic matrix in Mathlib's coordinates is an element of `USp(g + g)` read in
-those coordinates. -/
+/-- A unitary symplectic matrix in Mathlib's coordinates is an element of
+$`\operatorname{USp}(g + g)` read in those coordinates. -/
 private theorem exists_mem_USp_toSum_eq {W : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℂ}
     (hWu : W ∈ unitaryGroup (Fin g ⊕ Fin g) ℂ) (hWs : W ∈ symplecticGroup (Fin g) ℂ) :
     ∃ w ∈ USp (g + g), toSum g w = W := by
@@ -254,9 +274,9 @@ private theorem exists_mem_USp_toSum_eq {W : Matrix (Fin g ⊕ Fin g) (Fin g ⊕
   rw [mem_USp_iff_reindex_mem_symplecticGroup, ← toSum_apply]
   simpa using hWs
 
-/-- **Every element of `USp(g + g)` is conjugate in `USp(g + g)` into the diagonal torus.** This is
-the spectral theorem for the compact symplectic group,
-`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_star_mul_mul_eq_diagonal`, read in the
+/-- *Every element of $`\operatorname{USp}(g + g)` is conjugate in $`\operatorname{USp}(g + g)` into
+the diagonal torus.* This is the spectral theorem for the compact symplectic group,
+{name}`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_star_mul_mul_eq_diagonal`, read in the
 coordinates of Fité–Kedlaya–Rotger–Sutherland. -/
 theorem exists_conj_mem_uSpTorus {x : U (g + g)} (hx : x ∈ USp (g + g)) :
     ∃ h ∈ USp (g + g), h * x * h⁻¹ ∈ uSpTorus g := by
@@ -272,8 +292,8 @@ theorem exists_conj_mem_uSpTorus {x : U (g + g)} (hx : x ∈ USp (g + g)) :
 
 /-! ### Conjugacy classes -/
 
-/-- The representative of the pair `{z, z⁻¹}` of points of the circle with nonnegative imaginary
-part. -/
+/-- The representative of the pair $`\{z, z^{-1}\}` of points of the circle with nonnegative
+imaginary part. -/
 private noncomputable def pairRep (z : Circle) : Circle :=
   if 0 ≤ (z : ℂ).im then z else z⁻¹
 
@@ -294,8 +314,8 @@ private theorem pairRep_inv (z : Circle) : pairRep z⁻¹ = pairRep z := by
   · exact inv_inv z
   · exact absurd (by linarith [not_le.1 h1]) h2
 
-/-- The paired diagonal element with parameters `w` is conjugate in the complex symplectic group
-to the one with the pair representatives of `w` as parameters. -/
+/-- The paired diagonal element with parameters {lean}`w` is conjugate in the complex symplectic
+group to the one with the pair representatives of {lean}`w` as parameters. -/
 private theorem isConj_diagonal_pairRep (w : Fin g → Circle) :
     IsConj (GLSymplecticFin.diagonal fun i ↦ Circle.toUnits (w i) : GLSymplecticFin g ℂ)
       (GLSymplecticFin.diagonal fun i ↦ Circle.toUnits (pairRep (w i))) :=
@@ -303,8 +323,9 @@ private theorem isConj_diagonal_pairRep (w : Fin g → Circle) :
     rcases pairRep_eq_or_eq_inv (w i) with hi | hi <;> simp [hi, -Circle.toUnits_apply]
 
 /-- Torus elements with the same characteristic polynomial have the same multiset of pair
-representatives of their parameters: the multisets `{u₁, u₁⁻¹, …}` and `{v₁, v₁⁻¹, …}` of
-eigenvalues agree, and each `uᵢ` contributes its pair representative twice. -/
+representatives of their parameters: the multisets $`\{u_1, u_1^{-1}, \ldots\}` and
+$`\{v_1, v_1^{-1}, \ldots\}` of eigenvalues agree, and each $`u_i` contributes its pair
+representative twice. -/
 private theorem map_pairRep_eq_of_charpolyRev_eq {u v : Fin g → Circle}
     (h : (uSpTorusHom g u : Matrix (Fin (g + g)) (Fin (g + g)) ℂ).charpolyRev =
       (uSpTorusHom g v : Matrix (Fin (g + g)) (Fin (g + g)) ℂ).charpolyRev) :
@@ -344,7 +365,8 @@ private theorem isConj_diagonal_of_charpolyRev_eq {u v : Fin g → Circle}
   rw [hσ'] at hp
   exact (isConj_diagonal_pairRep u).trans (hp.symm.trans (isConj_diagonal_pairRep v).symm)
 
-/-- **Torus elements with the same characteristic polynomial are conjugate in `USp(g + g)`.** -/
+/-- *Torus elements with the same characteristic polynomial are conjugate in
+$`\operatorname{USp}(g + g)`.* -/
 theorem exists_mem_USp_conj_uSpTorusHom_eq {u v : Fin g → Circle}
     (h : (uSpTorusHom g u : Matrix (Fin (g + g)) (Fin (g + g)) ℂ).charpolyRev =
       (uSpTorusHom g v : Matrix (Fin (g + g)) (Fin (g + g)) ℂ).charpolyRev) :
@@ -369,9 +391,9 @@ theorem exists_mem_USp_conj_uSpTorusHom_eq {u v : Fin g → Circle}
   rw [Submonoid.coe_mul, Submonoid.coe_mul]
   exact (EquivLike.injective (toSum g) hW).symm
 
-/-- **Conjugacy in `USp(g + g)` is detected by the characteristic polynomial.** Two elements of
-`USp(g + g)` are conjugate by an element of `USp(g + g)` exactly when they have the same reversed
-characteristic polynomial `det(1 − T x)`. -/
+/-- *Conjugacy in $`\operatorname{USp}(g + g)` is detected by the characteristic polynomial.* Two
+elements of $`\operatorname{USp}(g + g)` are conjugate by an element of $`\operatorname{USp}(g + g)`
+exactly when they have the same reversed characteristic polynomial $`\det(1 - T x)`. -/
 theorem isConj_USp_iff_charpolyRev_eq {x y : U (g + g)} (hx : x ∈ USp (g + g))
     (hy : y ∈ USp (g + g)) :
     (∃ h ∈ USp (g + g), h * x * h⁻¹ = y) ↔

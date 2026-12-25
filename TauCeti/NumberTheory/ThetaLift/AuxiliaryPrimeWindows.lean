@@ -10,23 +10,26 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Logarithmic prime windows for cyclic hosts
 
-The two auxiliary primes of a cyclic host are chosen at a common scale `Y`. Their
-logarithms have sizes `Y^(ε/5)` and `Y^(ε/5) * log² Y`, respectively. These windows
-make the primes larger than the polynomial thresholds for the wild-kernel estimate,
-while keeping their product below the exponential threshold of that estimate.
-The same upper bounds control the conductor after adjoining a dyadic layer.
+The two auxiliary primes of a cyclic host are chosen at a common scale $`Y`. Their logarithms have
+sizes $`Y^{\varepsilon/5}` and $`Y^{\varepsilon/5} \cdot \log^2 Y`, respectively. These windows make
+the primes larger than the polynomial thresholds for the wild-kernel estimate, while keeping their
+product below the exponential threshold of that estimate. The same upper bounds control the
+conductor after adjoining a dyadic layer.
 
-A pair chosen at a search scale `Y` serves at every scale `x ∈ [Y, Y^J]`: the lower
-logarithmic bounds lose a factor of `J` in the exponent, but the upper bounds do not.
+A pair chosen at a search scale $`Y` serves at every scale $`x \in [Y, Y^J]`: the lower
+logarithmic bounds lose a factor of $`J` in the exponent, but the upper bounds do not.
 
-The prime-window scales come from Levent Alpöge's `UpperTheory.Top.GChi` in
-[`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`][supply], and their transfer
-across a power window from his `UpperTheory.Top.VWin`.
+The prime-window scales come from Levent Alpöge's the declaration UpperTheory.Top.GChi of his
+development in [Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean][supply], and their
+transfer across a power window from his [UpperTheory.Top.VWin][VWin-49].
 
 [supply]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean
+[VWin-49]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean#L49
 -/
 
 public section
@@ -65,10 +68,11 @@ private theorem eventually_auxiliary_prime_windows_log_lower {ε J : ℝ} (hε :
     refine (mul_le_mul_of_nonneg_right hscale (by norm_num)).trans ?_
     exact mul_le_mul_of_nonneg_left (by nlinarith) (rpow_nonneg hY₀ _)
 
-/-- Uniform bounds for the two auxiliary-prime windows. If `Y ≥ x^(1/J)`, then both primes
-exceed `2 * x^r + C` and their logarithms satisfy the two lower bounds needed for the host.
-The sum of the logarithms is at most `Y^(ε/4)`. When also `Y ≤ x`, the second logarithm is at
-most `x^(ε/4)` and the product fits the conductor budget at `x`. Primality is not used. -/
+/-- Uniform bounds for the two auxiliary-prime windows. If $`Y \ge x^{1/J}`, then both primes exceed
+$`2 \cdot x^r + C` and their logarithms satisfy the two lower bounds needed for the host. The sum of
+the logarithms is at most $`Y^{\varepsilon/4}`. When also $`Y \le x`, the second logarithm is at
+most $`x^{\varepsilon/4}` and the product fits the conductor budget at $`x`. Primality is not used.
+-/
 theorem eventually_auxiliary_prime_window_bounds {ε J : ℝ} (hε : 0 < ε) (hJ : 0 < J) (r C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ Y ≥ x ^ (1 / J), ∀ q d : ℕ,
       log (q : ℝ) ∈ Set.Icc (Y ^ (ε / 5) / 2) (Y ^ (ε / 5)) →
@@ -102,9 +106,9 @@ theorem eventually_auxiliary_prime_window_bounds {ε J : ℝ} (hε : 0 < ε) (hJ
   · have hlog := Real.log_le_log (by positivity : 0 < Y) hYx
     exact hupper.trans (by gcongr; exact log_nonneg hY₁)
 
-/-- The selected prime windows at the search scale `Y` give the common splitting cutoff and the
-logarithmic size bounds at every scale `x ∈ [Y, Y^J]`. The threshold is chosen before the
-primes and the scale `x`. Primality is not used. -/
+/-- The selected prime windows at the search scale $`Y` give the common splitting cutoff and the
+logarithmic size bounds at every scale $`x \in [Y, Y^J]`. The threshold is chosen before the
+primes and the scale $`x`. Primality is not used. -/
 theorem eventually_auxiliary_prime_bounds_on_power_window {ε : ℝ} (hε : 0 < ε) (J : ℝ) :
     ∀ᶠ Y : ℝ in atTop, ∀ x ∈ Set.Icc Y (Y ^ J), ∀ q d : ℕ,
       log (q : ℝ) ∈ Set.Icc (Y ^ (ε / 5) / 2) (Y ^ (ε / 5)) →
@@ -138,8 +142,9 @@ theorem eventually_auxiliary_prime_bounds_on_power_window {ε : ℝ} (hε : 0 < 
   exact ⟨max_le hB hcut, hq', hq19, by linarith only [hsum, log_natCast_nonneg d], hd',
     by linarith only [hsum, log_natCast_nonneg q]⟩
 
-/-- Throughout the power window `[Y, Y^J]`, at sufficiently large search scales, the second
-prime is at least `x²`, and its logarithm costs at most `d / (2 * x)` and at most `x^(ε/4)`. -/
+/-- Throughout the power window $`[Y, Y^J]`, at sufficiently large search scales, the second prime
+is at least $`x^2`, and its logarithm costs at most $`d / (2 \cdot x)` and at most
+$`x^{\varepsilon/4}`. -/
 theorem eventually_auxiliary_prime_second_large_on_power_window {ε : ℝ} (hε : 0 < ε) (J : ℝ) :
     ∀ᶠ Y : ℝ in atTop, ∀ x ∈ Set.Icc Y (Y ^ J), ∀ d : ℕ,
       log (d : ℝ) ∈ Set.Icc (Y ^ (ε / 5) * log Y ^ 2 / 2) (Y ^ (ε / 5) * log Y ^ 2) →
@@ -178,9 +183,10 @@ theorem eventually_auxiliary_prime_second_large_on_power_window {ε : ℝ} (hε 
       _ ≤ 2 * x ^ (2 + ε / 4) := by gcongr; linarith
       _ ≤ _ := hlarge
 
-/-- A conductor dividing the positive modulus `lcm D f * q * d`, where `f` is fixed and the
-layer level `D` is polynomially bounded in `x`, lies beneath the thin-scale conductor cutoff.
-The input on `log q + log d` is supplied by the auxiliary-prime windows at `Y ≤ x`. -/
+/-- A conductor dividing the positive modulus $`\operatorname{lcm}(D, f) \cdot q \cdot d`, where
+{lean}`f` is fixed and the layer level $`D` is polynomially bounded in $`x`, lies beneath the
+thin-scale conductor cutoff. The input on $`\log q + \log d` is supplied by the auxiliary-prime
+windows at $`Y \le x`. -/
 theorem eventually_log_cyclic_host_conductor_le {ε : ℝ} (hε : 0 ≤ ε) (f : ℕ) (A : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ D q d N : ℕ, 0 < D.lcm f * q * d → N ∣ D.lcm f * q * d →
       (D : ℝ) ≤ x ^ A → log (q : ℝ) + log (d : ℝ) ≤ x ^ (ε / 5) * (1 + log x ^ 2) →

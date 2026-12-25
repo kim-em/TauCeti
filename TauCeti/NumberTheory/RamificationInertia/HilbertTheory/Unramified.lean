@@ -8,24 +8,28 @@ module
 public import TauCeti.NumberTheory.RamificationInertia.HilbertTheory.IntermediateRing
 public import TauCeti.NumberTheory.RamificationInertia.Unramified
 
+set_option doc.verso true
+
 /-!
 # Unramified primes below an intermediate invariant ring
 
-Let a finite group `G` act on a finite flat extension of domains `B/A`, and let `C` be the
-invariant ring of a subgroup `H`. Assume that `B/C` is flat and `C/A` is finite. The prime
-of `C` below a maximal prime `P` of `B` is unramified over `A` exactly when `P.inertia G ≤ H`.
+Let a finite group $`G` act on a finite flat extension of domains $`B/A`, and let $`C` be the
+invariant ring of a subgroup $`H`. Assume that $`B/C` is flat and $`C/A` is finite. The prime of
+$`C` below a maximal prime $`P` of $`B` is unramified over $`A` exactly when the inertia group
+{name}`Ideal.inertia` of $`P` in $`G` satisfies $`\operatorname{inertia}_G(P) \le H`.
 
-No separability of the residue extension of `B/A` is assumed. Over imperfect residue fields,
+No separability of the residue extension of $`B/A` is assumed. Over imperfect residue fields,
 the relative inertia index measures the product of the ramification index and the inseparable
-residue degree of `C/A`, rather than the ramification index alone. Both factors must equal one
+residue degree of $`C/A`, rather than the ramification index alone. Both factors must equal one
 for unramifiedness. Quantifying the criterion over primes above a base prime gives the subgroup
 condition used to study unramifiedness in composita and normal closures.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, Exercise 4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, Exercise 4.
 * The inertia-order and tower argument extends the number-field proof in
-  `NumberField.ramificationIdx_under_eq_one_iff_inertia_le` to imperfect residue fields.
+  {name (scope := "TauCeti.NumberTheory.NumberField.Inertia")}`NumberField.ramificationIdx_under_eq_one_iff_inertia_le`
+  to imperfect residue fields.
 -/
 
 public section

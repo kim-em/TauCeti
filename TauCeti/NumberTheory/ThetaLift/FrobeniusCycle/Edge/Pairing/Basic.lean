@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms
 import TauCeti.RingTheory.LocalRing.Multinomial
 import TauCeti.RingTheory.MvPolynomial.JetPairing.LinearSubstitution
 
+set_option doc.verso true
+
 /-!
 # Integral edge pairings for a Frobenius cycle
 
@@ -18,10 +20,12 @@ weights by a common prime power makes them integral. The complementary diagonal
 weights then convert the ordinary coordinate pairing into the edge pairing up to
 that same prime power, without inverting anything in the coefficient ring.
 
-The normalization is that of `New.FrobeniusCycle.exists_isEdgePairing` in
-[lsernau/grh-lean, `New/UpperBound/ElementaryDivisors/Edges.lean`][source].
+The normalization is that of
+[New.FrobeniusCycle.exists\_isEdgePairing][Edges-458] in
+[lsernau/grh-lean, New/UpperBound/ElementaryDivisors/Edges.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
+[Edges-458]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean#L458
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace TauCeti.FrobeniusCycle
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N k n : ℕ}
 
 /-- Diagonal weights making the letter representation of the transpose adjoint to that
-of the original matrix. The complementary weights clear the diagonal up to `c`. -/
+of the original matrix. The complementary weights clear the diagonal up to {lean}`c`. -/
 @[ext]
 structure EdgePairing (T : FrobeniusCycle W R N) (k n : ℕ) (c : R) where
   /-- The coefficient of the pairing on each diagonal entry. -/
@@ -84,7 +88,7 @@ private theorem factorial_mul_prod_multinomial [NeZero N] (α : Exponent N k n) 
     _ = _ := by simp [ZMod.card]
 
 /-- The diagonal pairing with the prescribed prime power as clearing scalar exists over
-any characteristic-zero domain when the degree in each letter is at most `T.q`. -/
+any characteristic-zero domain when the degree in each letter is at most {lean}`T.q`. -/
 theorem nonempty_edgePairing (T : FrobeniusCycle W R N) [IsDomain R] [CharZero R]
     (hn : n ≤ T.q) (k : ℕ) :
     Nonempty (EdgePairing T k n ((T.p : R) ^ (N * (k ^ 2 * (T.e * N))))) := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.Coset.CoverMultiplicity
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 import Mathlib.Data.Nat.GCD.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse-multiplicity sums over products of cuts
@@ -18,7 +21,8 @@ commutes with linear maps and is unchanged by coordinate translations preserving
 When each multiplicity divides a power of the twist modulus, the coefficients are integral
 away from that modulus. Their total norm is bounded by the product of the cut sizes.
 
-The normalization is that of `New.Data.cutSum` in [lsernau/grh-lean][short-proof].
+The normalization is that of the external project's cut-sum definition in
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Cut.lean
 -/
@@ -33,7 +37,7 @@ variable {ι : Type*} [Fintype ι] {G X : ι → Type*}
   [∀ i, Group (G i)] [∀ i, MulAction (G i) (X i)]
 
 /-- The coefficient of a tuple of cosets is the reciprocal of the product of their cover
-multiplicities. Only tuples on the product of the cuts contribute to `stageCutSum`. -/
+multiplicities. Only tuples on the product of the cuts contribute to {forward}`stageCutSum`. -/
 noncomputable def stageCutCoeff (S A : ∀ i, Subgroup (G i)) (T : ∀ i, Finset (X i))
     (x : ∀ i, X i) : ℂ :=
   ((∏ i, (S i).coverMultiplicity (A i) (T i : Set (X i)) (x i) : ℕ) : ℂ)⁻¹
@@ -71,7 +75,7 @@ theorem stageCutSum_comp_linearMap {V W : Type*} [AddCommMonoid V] [Module ℂ V
 
 /-- A coordinate translation by an element of each covering subgroup leaves the cut sum
 unchanged when it preserves each cut. In particular this applies to translations from
-`S i ⊓ A i` when the `i`th cut is stable under that intersection. -/
+$`S i \sqcap A i` when the $`i`th cut is stable under that intersection. -/
 theorem stageCutSum_comp_smul {V : Type*} [AddCommMonoid V] [Module ℂ V]
     (S A : ∀ i, Subgroup (G i)) (T : ∀ i, Finset (X i)) (f : (∀ i, X i) → V)
     (g : ∀ i, G i) (hg : ∀ i, g i ∈ S i)
@@ -101,8 +105,8 @@ theorem map_stageCutCoeff (S A : ∀ i, Subgroup (G i)) (T : ∀ i, Finset (X i)
     (σ : ℂ ≃+* ℂ) (x : ∀ i, X i) : σ (stageCutCoeff S A T x) = stageCutCoeff S A T x := by
   simp [stageCutCoeff_def]
 
-/-- If every multiplicity on the cuts divides a power of the twist modulus `q`, the cut
-coefficients are integral at embeddings over primes not dividing `q`. The tuple need not lie
+/-- If every multiplicity on the cuts divides a power of the twist modulus {lean}`q`, the cut
+coefficients are integral at embeddings over primes not dividing {lean}`q`. The tuple need not lie
 in the cuts: each nonzero multiplicity can be computed at a point of the cut in the same orbit. -/
 theorem stageCutCoeff_mem_integers (S A : ∀ i, Subgroup (G i)) (T : ∀ i, Finset (X i))
     {q : ℕ} (hT : ∀ i t, t ∈ T i → ∃ n : ℕ,
@@ -128,7 +132,7 @@ theorem stageCutCoeff_mem_integers (S A : ∀ i, Subgroup (G i)) (T : ∀ i, Fin
     v.norm_natCast_eq_one hprod, inv_one]
 
 /-- The sum of the conjugate coefficient norms is at most the number of tuples in the
-cuts. Thus if each of `k` cuts has cardinality at most `B`, the size is at most `B ^ k`. -/
+cuts. Thus if each of $`k` cuts has cardinality at most $`B`, the size is at most $`B^k`. -/
 theorem sum_norm_stageCutCoeff_le [DecidableEq ι] (S A : ∀ i, Subgroup (G i))
     (T : ∀ i, Finset (X i)) (σ : ℂ ≃+* ℂ) :
     ∑ x ∈ Fintype.piFinset T, ‖σ (stageCutCoeff S A T x)‖ ≤ ∏ i, ((T i).card : ℝ) := by

@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank matching at the level prime of a theta lift
 
-The full column rank has level factor `(T^k - 1)^f`, where `k` is the source rank and `f`
-is the degree of the totally real field. Matching just its leading term `T^(f * k)`
-determines the left endpoint of the prime search. A prime `T` in the resulting relative window
-preserves rank matching up to a constant: the normalized full rank lies in `[1/2, exp 1]` once
-`2 * f ≤ T^k`, and after removing the old forms the normalized new rank lies in `[3/8, exp 1]`
-once `4 * f + 1 ≤ T`. Each endpoint is also available on its own, with only the hypotheses it
-needs.
+The full column rank has level factor $`(T^k - 1)^f`, where $`k` is the source rank and $`f` is the
+degree of the totally real field. Matching just its leading term $`T^{f \cdot k}` determines the
+left endpoint of the prime search. A prime $`T` in the resulting relative window preserves rank
+matching up to a constant: the normalized full rank lies in $`[1/2, \exp 1]` once
+$`2 \cdot f \le T^k`, and after removing the old forms the normalized new rank lies in
+$`[3/8, \exp 1]` once $`4 \cdot f + 1 \le T`. Each endpoint is also available on its own, with only
+the hypotheses it needs.
 
-The level normalization and the full-rank dimension factor `(T^k - 1)^f` are those in Levent
+The level normalization and the full-rank dimension factor $`(T^k - 1)^f` are those in Levent
 Alpöge's Riemann hypothesis formalization
-(`Formalism.MainNotions.StandardLattice.VandermondeCountExplicit` and
-`GlobalTheory.Mem.Vol.trueDsig`).
+(the source's module on the explicit Vandermonde count for the standard lattice and
+the source's definition of the true dimension factor).
 -/
 
 public section
@@ -30,14 +33,14 @@ public section
 namespace TauCeti.ThetaLift
 
 /-- The target level for a word, obtained by matching the leading term of its full rank.
-For target rank `D`, leading source coefficient `d` and redundancy parameter `Γ`, the
-normalized dimension ratio `q` is `D / (d * Γ^2)`. -/
+For target rank $`D`, leading source coefficient $`d` and redundancy parameter $`\Gamma`, the
+normalized dimension ratio {lean}`q` is $`D / (d \cdot \Gamma^2)`. -/
 noncomputable def rankMatchingLevel (f k : ℕ) (q : ℝ) : ℝ :=
   q ^ (1 / ((f * k : ℕ) : ℝ))
 
-/-- The rank-matching level is the real power `q ^ (1 / (f * k))`. When `0 < f * k` and
-`0 ≤ q` this is the nonnegative `(f * k)`-th root of `q` (`rankMatchingLevel_pow_mul`,
-`eq_rankMatchingLevel_iff`). -/
+/-- The rank-matching level is the real power $`q^{1 / (f \cdot k)}`. When $`0 < f \cdot k` and
+$`0 \le q` this is the nonnegative $`(f \cdot k)`-th root of {lean}`q`
+({forward}`rankMatchingLevel_pow_mul`, {forward}`eq_rankMatchingLevel_iff`). -/
 theorem rankMatchingLevel_def (f k : ℕ) (q : ℝ) :
     rankMatchingLevel f k q = q ^ (1 / ((f * k : ℕ) : ℝ)) := (rfl)
 
@@ -48,7 +51,7 @@ theorem rankMatchingLevel_pos (f k : ℕ) {q : ℝ} (hq : 0 < q) :
   exact Real.rpow_pos_of_pos hq _
 
 /-- The logarithm of the target level is the logarithm of the dimension ratio divided by the
-degree `f * k` of the leading rank factor. -/
+degree $`f \cdot k` of the leading rank factor. -/
 theorem log_rankMatchingLevel (f k : ℕ) {q : ℝ} (hq : 0 < q) :
     Real.log (rankMatchingLevel f k q) = Real.log q / ((f * k : ℕ) : ℝ) := by
   rw [rankMatchingLevel_def, Real.log_rpow hq, one_div, inv_mul_eq_div]
@@ -61,7 +64,7 @@ theorem rankMatchingLevel_pow_mul {f k : ℕ} (hf : 0 < f) (hk : 0 < k) {q : ℝ
   rw [rankMatchingLevel_def, one_div]
   exact Real.rpow_inv_natCast_pow hq (Nat.mul_pos hf hk).ne'
 
-/-- When the leading rank factor has degree `f * k = 0`, the rank-matching level is `1`. -/
+/-- When the leading rank factor has degree $`f \cdot k = 0`, the rank-matching level is $`1`. -/
 theorem rankMatchingLevel_of_mul_eq_zero {f k : ℕ} (h : f * k = 0) (q : ℝ) :
     rankMatchingLevel f k q = 1 := by
   simp [rankMatchingLevel_def, h]
@@ -77,8 +80,8 @@ theorem eq_rankMatchingLevel_iff {f k : ℕ} (hf : 0 < f) (hk : 0 < k) {q T : �
     rw [rankMatchingLevel_def, ← h, one_div]
     exact (Real.pow_rpow_inv_natCast hT (Nat.mul_pos hf hk).ne').symm
 
-/-- Bernoulli's inequality for `1 - x⁻¹`: if `f ≤ c * x` with `1 ≤ x`, then the `f`-th power
-loses at most `c`. -/
+/-- Bernoulli's inequality for $`1 - x^{-1}`: if $`f \le c \cdot x` with $`1 \le x`, then the
+{lean}`f`-th power loses at most {lean}`c`. -/
 private theorem one_sub_le_one_sub_inv_pow {f : ℕ} {x c : ℝ} (hx : 1 ≤ x)
     (hfc : (f : ℝ) ≤ c * x) : 1 - c ≤ (1 - x⁻¹) ^ f := by
   have hx₀ : 0 < x := zero_lt_one.trans_le hx
@@ -88,7 +91,7 @@ private theorem one_sub_le_one_sub_inv_pow {f : ℕ} {x c : ℝ} (hx : 1 ≤ x)
   rw [sub_eq_add_neg 1 x⁻¹]
   exact (by linarith : 1 - c ≤ 1 + f * -x⁻¹).trans (one_add_mul_le_pow (by linarith) f)
 
-/-- A size bound `2 * f ≤ T ^ k` with `0 < f` forces a positive source rank `k`. -/
+/-- A size bound $`2 \cdot f \le T^k` with $`0 < f` forces a positive source rank {lean}`k`. -/
 private theorem pos_of_two_mul_le_pow {f k : ℕ} {T : ℝ} (hf : 0 < f)
     (hT : 2 * (f : ℝ) ≤ T ^ k) : 0 < k := by
   refine Nat.pos_of_ne_zero fun hk ↦ ?_
@@ -97,7 +100,7 @@ private theorem pos_of_two_mul_le_pow {f k : ℕ} {T : ℝ} (hf : 0 < f)
   linarith
 
 /-- For a level sufficiently large relative to the field degree, the fraction of the full
-rank that survives passage to the new space is between `3/4` and `1`. -/
+rank that survives passage to the new space is between $`3/4` and $`1`. -/
 theorem newRankFactor_mem_Icc {f : ℕ} {T : ℝ} (hT : 4 * f + 1 ≤ T) :
     ((T - 2) / (T - 1)) ^ f ∈ Set.Icc (3 / 4 : ℝ) 1 := by
   rcases Nat.eq_zero_or_pos f with rfl | hf
@@ -113,8 +116,8 @@ theorem newRankFactor_mem_Icc {f : ℕ} {T : ℝ} (hT : 4 * f + 1 ≤ T) :
   · exact pow_le_one₀ (by rw [sub_nonneg]; exact inv_le_one_of_one_le₀ (by linarith))
       (by have := inv_nonneg.mpr hT₁.le; linarith)
 
-/-- At a level at least the target, with `2 * f ≤ T^k`, the normalized full rank is at least
-`1/2`. -/
+/-- At a level at least the target, with $`2 \cdot f \le T^k`, the normalized full rank is at least
+$`1/2`. -/
 theorem one_half_le_normalizedFullRank_of_rankMatchingLevel_le {f k : ℕ} (hf : 0 < f)
     {q T : ℝ} (hq : 0 < q) (hT : 2 * f ≤ T ^ k) (hlevel : rankMatchingLevel f k q ≤ T) :
     1 / 2 ≤ (T ^ k - 1) ^ f / q := by
@@ -132,8 +135,8 @@ theorem one_half_le_normalizedFullRank_of_rankMatchingLevel_le {f k : ℕ} (hf :
     _ ≤ T ^ (f * k) * (1 / 2) := by linarith
     _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg (htarget.le.trans hlevel) _)
 
-/-- At a level `1 ≤ T` at most the relative enlargement `(1 + 1/(f*k))` of the target, the
-normalized full rank is at most `exp 1`. -/
+/-- At a level $`1 \le T` at most the relative enlargement $`(1 + 1/(f\cdot k))` of the target, the
+normalized full rank is at most $`\exp 1`. -/
 theorem normalizedFullRank_le_exp_one_of_le_rankMatchingLevel {f k : ℕ} (hf : 0 < f)
     {q T : ℝ} (hT : 1 ≤ T)
     (hwindow : T ≤ (1 + ((f * k : ℕ) : ℝ)⁻¹) * rankMatchingLevel f k q) :
@@ -157,9 +160,9 @@ theorem normalizedFullRank_le_exp_one_of_le_rankMatchingLevel {f k : ℕ} (hf : 
       rw [mul_pow, rankMatchingLevel_pow_mul hf hk hq.le]
       exact mul_le_mul_of_nonneg_right Real.one_add_inv_pow_le_exp hq.le
 
-/-- A level `T` between the target and its relative enlargement by `1 + 1/(f*k)`, with
-`2 * f ≤ T^k`, gives a normalized full rank in `[1/2, exp 1]`. A weak lower endpoint suffices
-for the rank estimate. -/
+/-- A level {lean}`T` between the target and its relative enlargement by $`1 + 1/(f\cdot k)`, with
+$`2 \cdot f \le T^k`, gives a normalized full rank in $`[1/2, \exp 1]`. A weak lower endpoint
+suffices for the rank estimate. -/
 theorem normalizedFullRank_mem_Icc_of_rankMatchingLevel {f k : ℕ} (hf : 0 < f)
     {q T : ℝ} (hq : 0 < q) (hT : 2 * f ≤ T ^ k)
     (hlevel : rankMatchingLevel f k q ≤ T)
@@ -174,8 +177,8 @@ theorem normalizedFullRank_mem_Icc_of_rankMatchingLevel {f k : ℕ} (hf : 0 < f)
   exact ⟨one_half_le_normalizedFullRank_of_rankMatchingLevel_le hf hq hT hlevel,
     normalizedFullRank_le_exp_one_of_le_rankMatchingLevel hf hT₁ hwindow⟩
 
-/-- At a level at least the target, with `4 * f + 1 ≤ T`, the normalized new rank is at least
-`3/8`. -/
+/-- At a level at least the target, with $`4 \cdot f + 1 \le T`, the normalized new rank is at least
+$`3/8`. -/
 theorem three_eighths_le_normalizedNewRank_of_rankMatchingLevel_le {f k : ℕ} (hf : 0 < f)
     (hk : 0 < k) {q T : ℝ} (hq : 0 < q) (hT : 4 * f + 1 ≤ T)
     (hlevel : rankMatchingLevel f k q ≤ T) :
@@ -192,8 +195,8 @@ theorem three_eighths_le_normalizedNewRank_of_rankMatchingLevel_le {f k : ℕ} (
     (3 / 8 : ℝ) = (1 / 2) * (3 / 4) := by norm_num
     _ ≤ _ := mul_le_mul hl hnl (by norm_num) (by linarith)
 
-/-- At a level `2 ≤ T` at most the relative enlargement `(1 + 1/(f*k))` of the target, the
-normalized new rank is at most `exp 1`. -/
+/-- At a level $`2 \le T` at most the relative enlargement $`(1 + 1/(f\cdot k))` of the target, the
+normalized new rank is at most $`\exp 1`. -/
 theorem normalizedNewRank_le_exp_one_of_le_rankMatchingLevel {f k : ℕ}
     {q T : ℝ} (hT : 2 ≤ T)
     (hwindow : T ≤ (1 + ((f * k : ℕ) : ℝ)⁻¹) * rankMatchingLevel f k q) :
@@ -218,8 +221,8 @@ theorem normalizedNewRank_le_exp_one_of_le_rankMatchingLevel {f k : ℕ}
   rw [mul_div_right_comm]
   exact (mul_le_of_le_one_right hfull hfac).trans hu
 
-/-- The new rank in the same window is between `3/8` and `exp 1` times the matched rank,
-provided `4 * f + 1 ≤ T`. -/
+/-- The new rank in the same window is between $`3/8` and $`\exp 1` times the matched rank,
+provided $`4 \cdot f + 1 \le T`. -/
 theorem normalizedNewRank_mem_Icc_of_rankMatchingLevel {f k : ℕ} (hf : 0 < f)
     {q T : ℝ} (hq : 0 < q) (hT : 4 * f + 1 ≤ T)
     (hlevel : rankMatchingLevel f k q ≤ T)

@@ -11,44 +11,53 @@ public import TauCeti.NumberTheory.Transcendental.Baker.Padic.AuxiliarySeries
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import TauCeti.NumberTheory.NumberField.SiegelsLemma
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic of Baker's p-adic auxiliary function
 
-In the p-adic proof of Baker's theorem for `k + 1` logarithms indexed by `Option ι`, where
-`k = Fintype.card ι`, an auxiliary function
-`∑_{(d, e)} P (d, e) z₀^d exp (e_none β₀ z₀) ∏_i exp ((e_i + e_none β_i) ℓ_i z_i)`
+In the p-adic proof of Baker's theorem for $`k + 1` logarithms indexed by {forward_lean}`Option ι`,
+where $`k` is the {name}`Fintype.card` of $`\iota`, an auxiliary function
+$`\sum_{(d, e)} P(d, e) z_0^d \exp(e_{\mathrm{none}} \beta_0 z_0) \prod_i \exp((e_i + e_{\mathrm{none}} \beta_i) \ell_i z_i)`
 is restricted to the diagonal and studied through its derivative series
-`TauCeti.Baker.diagonalAuxiliarySeries`. When the algebraic numbers `exp (ℓ o)`, `β i`, and
-`β₀` come from elements `αK o`, `βK i`, and `βK₀` of a number field `K` under an embedding
-`ι₀ : K →+* L₀`, the value at a natural number `l` of `diagonalAuxiliarySeries` as defined
-(with no linear relation assumed between the logarithms) is
-`(∏ i, ℓ (some i) ^ m i) * ι₀ (A_m(l))`, where `A_m(l) ∈ K` is `TauCeti.Baker.auxiliaryValue`.
-Only when the linear relation `ℓ none = β₀ + ∑ i, β i * ℓ (some i)` holds does
-`diagonalAuxiliarySeries` represent the mixed partial derivatives of the auxiliary function, via
-`TauCeti.Baker.sum_nsmul_eq_mul_add_sum_mul`.
+{name}`TauCeti.Baker.diagonalAuxiliarySeries`. When the algebraic numbers $`\exp(\mathcal{l}(o))`,
+$`\beta i`, and $`\beta_0` come from elements $`\alpha_K(o)`, $`\beta_K(i)`, and $`\beta_{K,0}` of a
+number field $`K` under an embedding $`\iota_0`, a ring homomorphism from $`K` to $`L_0`, the value
+at a natural number $`l` of {name}`TauCeti.Baker.diagonalAuxiliarySeries` as defined (with no linear
+relation assumed between the logarithms) is
+$`\left(\prod_i \ell(\operatorname{some}(i))^{m(i)}\right) \iota_0(A_m(l))`, where $`A_m(l) \in K`
+is {forward}`TauCeti.Baker.auxiliaryValue`. Only when the linear relation
+$`\ell(\operatorname{none}) = \beta_0 + \sum_i \beta(i) \ell(\operatorname{some}(i))` holds does
+{name}`TauCeti.Baker.diagonalAuxiliarySeries` represent the mixed partial derivatives of the
+auxiliary function, via {forward}`TauCeti.Baker.sum_nsmul_eq_mul_add_sum_mul`.
 
-This file supplies the arithmetic of `A_m(l)` (Baker's Lemmas 2 and 3):
+This file supplies the arithmetic of $`A_m(l)` (Baker's Lemmas 2 and 3):
 
-* `TauCeti.Baker.auxiliaryValue`: the `K`-linear map sending `P` to `A_m(l)`.
-* `TauCeti.Baker.hasSum_coeff_diagonalAuxiliarySeries_of_ringHom` and
-  `TauCeti.Baker.ofScalarsSum_diagonalAuxiliarySeries_natCast`: identification of the diagonal
-  series evaluation at `l : ℕ` with `(∏ i, ℓ (some i) ^ m i) * ι₀ (A_m(l))`.
-* `TauCeti.Baker.isIntegral_pow_mul_auxiliaryValue` and
-  `TauCeti.Baker.house_pow_mul_auxiliaryValue_le` (Baker's Lemma 3): explicit denominator
-  exponent `m₀ + ∑ i, m i + (k + 1) * L * l`, integrality when `P` is integral, and a house
-  bound when `house (P t) ≤ H_P` and `1 ≤ l`.
-* `TauCeti.Baker.exists_auxiliaryCoefficients` (Baker's Lemma 2): Siegel's lemma over `𝓞 K`
-  produces a nonzero integral coefficient family `P` of bounded house for which `A_m(l) = 0` on
-  the initial grid `m o ≤ h ^ 2`, `1 ≤ l ≤ h`.
+* {forward}`TauCeti.Baker.auxiliaryValue`: the $`K`-linear map sending $`P` to $`A_m(l)`.
+* {forward}`TauCeti.Baker.hasSum_coeff_diagonalAuxiliarySeries_of_ringHom` and
+  {forward}`TauCeti.Baker.ofScalarsSum_diagonalAuxiliarySeries_natCast`: identification of the
+  diagonal series evaluation at $`l : \mathbb{N}` with
+  $`\left(\prod_i \ell(\operatorname{some}(i))^{m(i)}\right) \iota_0(A_m(l))`.
+* {forward}`TauCeti.Baker.isIntegral_pow_mul_auxiliaryValue` and
+  {forward}`TauCeti.Baker.house_pow_mul_auxiliaryValue_le` (Baker's Lemma 3): explicit denominator
+  exponent $`m_0 + \sum_i m(i) + (k + 1) L l`, integrality when $`P` is integral, and a house
+  bound when $`\operatorname{house}(P(t)) \le H_P` and $`1 \le l`.
+* {forward}`TauCeti.Baker.exists_auxiliaryCoefficients` (Baker's Lemma 2): Siegel's lemma over
+  $`\mathcal{O} K` produces a nonzero integral coefficient family $`P` of bounded house for which
+  $`A_m(l) = 0` on the initial grid $`m o \le h^2`, $`1 \le l \le h`.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 2,
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 2,
   Lemmas 2 and 3.
-* M. Karatarakis, `Mathlib/NumberTheory/Transcendental/Baker/Padic/Arithmetic.lean` on the
-  `baker-padic` branch of `mkaratarakis/mathlib4` (commit `65cdef5722`), which formalizes
-  these results as `algSize_Aval`, `exists_aux_vanishing`, and `exists_siegel`.
+* M. Karatarakis,
+  [Mathlib/NumberTheory/Transcendental/Baker/Padic/Arithmetic.lean](https://github.com/mkaratarakis/mathlib4/blob/65cdef5722/Mathlib/NumberTheory/Transcendental/Baker/Padic/Arithmetic.lean)
+  on the [baker-padic](https://github.com/mkaratarakis/mathlib4/tree/baker-padic) branch of
+  [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4) (commit [65cdef5722](https://github.com/mkaratarakis/mathlib4/commit/65cdef5722)), which
+  formalizes these results as the source's size lemma for the auxiliary value, the source's
+  auxiliary vanishing lemma, and the source's Siegel lemma.
 -/
 
 public section
@@ -62,15 +71,15 @@ section Definition
 
 variable {K : Type*} [CommSemiring K] {ι : Type*} [Fintype ι]
 
-/-- The coefficient of `P (d, e)` in the algebraic value `A_m(l)` of Baker's p-adic auxiliary
-series at coordinate derivative orders `(m₀, m)` and evaluation point `l`. -/
+/-- The coefficient of $`P(d, e)` in the algebraic value $`A_m(l)` of Baker's p-adic auxiliary
+series at coordinate derivative orders $`(m_0, m)` and evaluation point {lean}`l`. -/
 noncomputable def auxiliaryCoeff (αK : Option ι → K) (βK : ι → K) (βK₀ : K) {L : ℕ}
     (m₀ : ℕ) (m : ι → ℕ) (l : ℕ) (t : Fin (L + 1) × (Option ι → Fin (L + 1))) : K :=
   (∏ i : ι, ((t.2 (some i) : K) + (t.2 none : K) * βK i) ^ m i) *
     (expDerivFactor ((t.2 none : K) * βK₀) m₀ (X ^ (t.1 : ℕ))).eval (l : K) *
     ∏ o : Option ι, αK o ^ ((t.2 o : ℕ) * l)
 
-/-- Unfolding `auxiliaryCoeff` into its product formula. -/
+/-- Unfolding {name}`auxiliaryCoeff` into its product formula. -/
 theorem auxiliaryCoeff_def (αK : Option ι → K) (βK : ι → K) (βK₀ : K) {L : ℕ}
     (m₀ : ℕ) (m : ι → ℕ) (l : ℕ) (t : Fin (L + 1) × (Option ι → Fin (L + 1))) :
     auxiliaryCoeff αK βK βK₀ m₀ m l t =
@@ -79,15 +88,16 @@ theorem auxiliaryCoeff_def (αK : Option ι → K) (βK : ι → K) (βK₀ : K)
         ∏ o : Option ι, αK o ^ ((t.2 o : ℕ) * l) :=
   (rfl)
 
-/-- The algebraic value `A_m(l)` of Baker's p-adic auxiliary series, as a `K`-linear map in the
-coefficient family `P`. -/
+/-- The algebraic value $`A_m(l)` of Baker's p-adic auxiliary series, as a {lean}`K`-linear map in
+the coefficient family $`P`. -/
 noncomputable def auxiliaryValue (αK : Option ι → K) (βK : ι → K) (βK₀ : K)
     (L : ℕ) (m₀ : ℕ) (m : ι → ℕ) (l : ℕ) :
     (Fin (L + 1) × (Option ι → Fin (L + 1)) → K) →ₗ[K] K := by
   classical
   exact Fintype.linearCombination K (auxiliaryCoeff αK βK βK₀ m₀ m l)
 
-/-- Expanding `auxiliaryValue` as a sum over the grid `Fin (L + 1) × (Option ι → Fin (L + 1))`. -/
+/-- Expanding {name}`auxiliaryValue` as a sum over the grid
+{lean}`Fin (L + 1) × (Option ι → Fin (L + 1))`. -/
 theorem auxiliaryValue_apply [DecidableEq ι] (αK : Option ι → K) (βK : ι → K) (βK₀ : K)
     (L : ℕ) (m₀ : ℕ) (m : ι → ℕ) (l : ℕ)
     (P : Fin (L + 1) × (Option ι → Fin (L + 1)) → K) :
@@ -101,8 +111,8 @@ end Definition
 
 section Bridge
 
-/-- When `ℓ none = β₀ + ∑ i, β i * ℓ (some i)`, the linear combination `∑ o, e o • ℓ o` splits
-as `e none * β₀ + ∑ i, (e (some i) + e none * β i) * ℓ (some i)`. -/
+/-- When {lean}`ℓ none = β₀ + ∑ i, β i * ℓ (some i)`, the linear combination {lean}`∑ o, e o • ℓ o`
+splits as {lean}`e none * β₀ + ∑ i, (e (some i) + e none * β i) * ℓ (some i)`. -/
 theorem sum_nsmul_eq_mul_add_sum_mul {L₀ : Type*} [CommSemiring L₀] {ι : Type*} [Fintype ι]
     {ℓ : Option ι → L₀} {β₀ : L₀} {β : ι → L₀}
     (hrel : ℓ none = β₀ + ∑ i, β i * ℓ (some i)) (e : Option ι → ℕ) :
@@ -133,8 +143,8 @@ private theorem exp_sum_nsmul_mul_natCast {p : ℕ} [Fact p.Prime] {L₀ : Type*
   refine prod_congr rfl fun o _ ↦ ?_
   rw [map_pow, hα o, exp_nsmul_of_norm_lt _ (hℓ o)]
 
-/-- Evaluating `diagonalAuxiliarySeries` at a natural number `l` recovers
-`(∏ i, ℓ (some i) ^ m i) * ι₀ (A_m(l))`. -/
+/-- Evaluating {name}`diagonalAuxiliarySeries` at a natural number {lean}`l` recovers
+$`\left(\prod_i \ell(\operatorname{some}(i))^{m(i)}\right) \iota_0(A_m(l))`. -/
 theorem hasSum_coeff_diagonalAuxiliarySeries_of_ringHom {p : ℕ} [Fact p.Prime] {L₀ : Type*}
     [NormedField L₀] [Algebra ℚ L₀] [NormedAlgebra ℚ_[p] L₀] [CompleteSpace L₀] {K : Type*}
     [CommSemiring K] {ι : Type*} [Fintype ι] [DecidableEq ι] (ι₀ : K →+* L₀)
@@ -182,8 +192,9 @@ theorem hasSum_coeff_diagonalAuxiliarySeries_of_ringHom {p : ℕ} [Fact p.Prime]
   simp only [map_mul]
   ring
 
-/-- The `FormalMultilinearSeries.ofScalarsSum` evaluation of `diagonalAuxiliarySeries` at `l : ℕ`
-is `(∏ i, ℓ (some i) ^ m i) * ι₀ (A_m(l))`. -/
+/-- The {name}`FormalMultilinearSeries.ofScalarsSum` evaluation of {name}`diagonalAuxiliarySeries`
+at $`l : \mathbb{N}` is $`\left(\prod_i \ell(\operatorname{some}(i))^{m(i)}\right) \iota_0(A_m(l))`.
+-/
 theorem ofScalarsSum_diagonalAuxiliarySeries_natCast {p : ℕ} [Fact p.Prime] {L₀ : Type*}
     [NormedField L₀] [Algebra ℚ L₀] [NormedAlgebra ℚ_[p] L₀] [CompleteSpace L₀] {K : Type*}
     [CommSemiring K] {ι : Type*} [Fintype ι] [DecidableEq ι] (ι₀ : K →+* L₀)
@@ -202,7 +213,7 @@ theorem ofScalarsSum_diagonalAuxiliarySeries_natCast {p : ℕ} [Fact p.Prime] {L
   simpa only [smul_eq_mul] using
     (hasSum_coeff_diagonalAuxiliarySeries_of_ringHom ι₀ hℓ hα hβ hβ₀ P m₀ m l).tsum_eq
 
-/-- Vanishing of `A_m(l)` forces `diagonalAuxiliarySeries` to vanish at `l : ℕ`. -/
+/-- Vanishing of $`A_m(l)` forces {name}`diagonalAuxiliarySeries` to vanish at $`l : \mathbb{N}`. -/
 theorem ofScalarsSum_diagonalAuxiliarySeries_eq_zero_of_auxiliaryValue_eq_zero {p : ℕ}
     [Fact p.Prime] {L₀ : Type*} [NormedField L₀] [Algebra ℚ L₀] [NormedAlgebra ℚ_[p] L₀]
     [CompleteSpace L₀] {K : Type*} [CommSemiring K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -289,9 +300,9 @@ private theorem pow_mul_auxiliaryCoeff_eq {K : Type*} [CommSemiring K] {ι : Typ
   simp only [pow_add]
   ring
 
-/-- **Integrality of a single term of `A_m(l)`** (Baker's Lemma 3, integrality part):
-`δ ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l)` clears the denominators of
-`auxiliaryCoeff`. -/
+/-- *Integrality of a single term of $`A_m(l)`* (Baker's Lemma 3, integrality part):
+{lean}`δ ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l)` clears the denominators of
+{name}`auxiliaryCoeff`. -/
 theorem isIntegral_pow_mul_auxiliaryCoeff {K : Type*} [CommRing K] {ι : Type*} [Fintype ι]
     {αK : Option ι → K} {βK : ι → K} {βK₀ : K} {δ L : ℕ}
     (hα : ∀ o, IsIntegral ℤ ((δ : K) * αK o)) (hβ : ∀ i, IsIntegral ℤ ((δ : K) * βK i))
@@ -305,9 +316,9 @@ theorem isIntegral_pow_mul_auxiliaryCoeff {K : Type*} [CommRing K] {ι : Type*} 
     (isIntegral_pow_mul_eval_expDerivFactor hβ₀ (t.2 none : ℕ) (t.1 : ℕ) m₀ l)).mul
     (isIntegral_pow_mul_prod_alpha hα t.2 l)
 
-/-- **Integrality of `A_m(l)`** (Baker's Lemma 3, integrality part): when `P` has integral
-coefficients, `δ ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l) * A_m(l)` is an algebraic
-integer. -/
+/-- *Integrality of $`A_m(l)`* (Baker's Lemma 3, integrality part): when {lean}`P` has integral
+coefficients, {lean}`(δ : K) ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l)` times $`A_m(l)`
+is an algebraic integer. -/
 theorem isIntegral_pow_mul_auxiliaryValue {K : Type*} [CommRing K] {ι : Type*} [Fintype ι]
     {αK : Option ι → K} {βK : ι → K} {βK₀ : K} {δ L : ℕ}
     (hα : ∀ o, IsIntegral ℤ ((δ : K) * αK o)) (hβ : ∀ i, IsIntegral ℤ ((δ : K) * βK i))
@@ -413,9 +424,9 @@ private theorem house_pow_mul_prod_alpha_le {K : Type*} [Field K] [NumberField K
   exact (house_natCast_pow_mul_le_of_le hle hδ hprod).trans_eq
     (by rw [← pow_add, Nat.sub_add_cancel hle])
 
-/-- **House bound for a single term of `A_m(l)`** (Baker's Lemma 3, size part):
-`house (δ ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l) * auxiliaryCoeff)` is at most
-`l ^ L * (2 * L * G) ^ (m₀ + ∑ i, m i) * G ^ ((Fintype.card ι + 1) * L * l)`. -/
+/-- *House bound for a single term of $`A_m(l)`* (Baker's Lemma 3, size part):
+{lean}`house ((δ : K) ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l) * auxiliaryCoeff αK βK βK₀ m₀ m l t)`
+is at most {lean}`l ^ L * (2 * L * G) ^ (m₀ + ∑ i, m i) * G ^ ((Fintype.card ι + 1) * L * l)`. -/
 theorem house_pow_mul_auxiliaryCoeff_le {K : Type*} [Field K] [NumberField K] {ι : Type*}
     [Fintype ι] {αK : Option ι → K} {βK : ι → K} {βK₀ : K} {δ L : ℕ} {G : ℝ} (hδ : (δ : ℝ) ≤ G)
     (hα : ∀ o, house ((δ : K) * αK o) ≤ G) (hβ : ∀ i, house ((δ : K) * βK i) ≤ G)
@@ -433,10 +444,11 @@ theorem house_pow_mul_auxiliaryCoeff_le {K : Type*} [Field K] [NumberField K] {�
   rw [pow_add]
   ring
 
-/-- **House bound for `A_m(l)`** (Baker's Lemma 3, size part): if `house (P t) ≤ H_P`, then
-`δ ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l) * A_m(l)` has house at most
-`(L + 1) ^ (Fintype.card ι + 2) * H_P * l ^ L * (2 * L * G) ^ (m₀ + ∑ i, m i) *
-G ^ ((Fintype.card ι + 1) * L * l)`. -/
+/-- *House bound for $`A_m(l)`* (Baker's Lemma 3, size part): if
+$`\operatorname{house}(P(t)) \le H_P`, then
+{lean}`(δ : K) ^ (m₀ + ∑ i, m i + (Fintype.card ι + 1) * L * l)` times $`A_m(l)` has house at most
+{lean}`(L + 1) ^ (Fintype.card ι + 2) * H_P * l ^ L * (2 * L * G) ^ (m₀ + ∑ i, m i) * G ^ ((Fintype.card ι + 1) * L * l)`.
+-/
 theorem house_pow_mul_auxiliaryValue_le {K : Type*} [Field K] [NumberField K] {ι : Type*}
     [Fintype ι] {αK : Option ι → K} {βK : ι → K} {βK₀ : K} {δ L : ℕ} {G H_P : ℝ}
     (hδ : (δ : ℝ) ≤ G) (hα : ∀ o, house ((δ : K) * αK o) ≤ G)
@@ -468,14 +480,14 @@ end Size
 section Siegel
 
 /-- Upper bound used in this file for the house of the Siegel matrix entries
-`δ ^ ((k + 1) * h ^ 2 + (k + 1) * L * h) * auxiliaryCoeff αK βK βK₀ m₀ m l t` over
-`m o ≤ h ^ 2` and `1 ≤ l ≤ h`, where `k = Fintype.card ι`, with house parameter `G`, degree bound
-`L`, and evaluation bound `h`. -/
+$`\delta^{(k + 1) h^2 + (k + 1) L h} \operatorname{auxiliaryCoeff}(\alpha_K, \beta_K, \beta_{K,0}, m_0, m, l, t)`
+over $`m o \le h^2` and $`1 \le l \le h`, where {lean}`k` is the {name}`Fintype.card` of $`\iota`,
+with house parameter {lean}`G`, degree bound {lean}`L`, and evaluation bound {lean}`h`. -/
 noncomputable def siegelEntryBound (k : ℕ) (G : ℝ) (L h : ℕ) : ℝ :=
   G ^ ((k + 1) * h ^ 2 + (k + 1) * L * h) * (L + 1) * (h : ℝ) ^ L *
     (2 * L * G) ^ ((k + 1) * h ^ 2) * G ^ ((k + 1) * L * h)
 
-/-- Unfolding `siegelEntryBound` into its explicit formula. -/
+/-- Unfolding {name}`siegelEntryBound` into its explicit formula. -/
 theorem siegelEntryBound_def (k : ℕ) (G : ℝ) (L h : ℕ) :
     siegelEntryBound k G L h =
       G ^ ((k + 1) * h ^ 2 + (k + 1) * L * h) * (L + 1) * (h : ℝ) ^ L *
@@ -491,7 +503,7 @@ private theorem one_le_two_mul_natCast_mul {L : ℕ} {G : ℝ} (hL : 1 ≤ L) (h
   have hL' : (1 : ℝ) ≤ L := by exact_mod_cast hL
   nlinarith
 
-/-- `siegelEntryBound` is nonnegative. -/
+/-- {name}`siegelEntryBound` is nonnegative. -/
 theorem siegelEntryBound_nonneg (k : ℕ) (G : ℝ) (L h : ℕ) :
     0 ≤ siegelEntryBound k G L h := by
   have hsq : G ^ ((k + 1) * h ^ 2 + (k + 1) * L * h) * (L + 1) *
@@ -503,7 +515,7 @@ theorem siegelEntryBound_nonneg (k : ℕ) (G : ℝ) (L h : ℕ) :
   rw [siegelEntryBound_def, hsq]
   positivity
 
-/-- For `G ≥ 1`, `L ≥ 1`, and `h ≥ 1`, `siegelEntryBound` is at least `1`. -/
+/-- For $`G \ge 1`, $`L \ge 1`, and $`h \ge 1`, {name}`siegelEntryBound` is at least $`1`. -/
 theorem one_le_siegelEntryBound {k : ℕ} {G : ℝ} (hG : 1 ≤ G) {L h : ℕ} (hL : 1 ≤ L)
     (hh : 1 ≤ h) : 1 ≤ siegelEntryBound k G L h := by
   have hL' : (1 : ℝ) ≤ L := by exact_mod_cast hL
@@ -518,14 +530,14 @@ theorem one_le_siegelEntryBound {k : ℕ} {G : ℝ} (hG : 1 ≤ G) {L h : ℕ} (
       (one_le_pow₀ h2LG))
     (one_le_pow₀ hG)
 
-/-- `siegelEntryBound` is nondecreasing in `G ≥ 0`. -/
+/-- {name}`siegelEntryBound` is nondecreasing in $`G \ge 0`. -/
 theorem siegelEntryBound_mono_G {k : ℕ} {G₁ G₂ : ℝ} (hG₁ : 0 ≤ G₁) (hG : G₁ ≤ G₂) (L h : ℕ) :
     siegelEntryBound k G₁ L h ≤ siegelEntryBound k G₂ L h := by
   have hG₂ : 0 ≤ G₂ := hG₁.trans hG
   rw [siegelEntryBound_def, siegelEntryBound_def]
   gcongr
 
-/-- `siegelEntryBound` is nondecreasing in `L` for `G ≥ 1` and `h ≥ 1`. -/
+/-- {name}`siegelEntryBound` is nondecreasing in $`L` for $`G \ge 1` and $`h \ge 1`. -/
 theorem siegelEntryBound_mono_L {k : ℕ} {G : ℝ} (hG : 1 ≤ G) {L₁ L₂ : ℕ} (hL : L₁ ≤ L₂)
     {h : ℕ} (hh : 1 ≤ h) : siegelEntryBound k G L₁ h ≤ siegelEntryBound k G L₂ h := by
   have hh' : (1 : ℝ) ≤ h := by exact_mod_cast hh
@@ -535,7 +547,7 @@ theorem siegelEntryBound_mono_L {k : ℕ} {G : ℝ} (hG : 1 ≤ G) {L₁ L₂ : 
   rw [siegelEntryBound_def, siegelEntryBound_def]
   gcongr
 
-/-- `siegelEntryBound` is nondecreasing in `h` for `G ≥ 1` and `L ≥ 1`. -/
+/-- {name}`siegelEntryBound` is nondecreasing in $`h` for $`G \ge 1` and $`L \ge 1`. -/
 theorem siegelEntryBound_mono_h {k : ℕ} {G : ℝ} (hG : 1 ≤ G) {L : ℕ} (hL : 1 ≤ L)
     {h₁ h₂ : ℕ} (hh : h₁ ≤ h₂) : siegelEntryBound k G L h₁ ≤ siegelEntryBound k G L h₂ := by
   have h2LG := one_le_two_mul_natCast_mul hL hG
@@ -613,13 +625,14 @@ private theorem siegel_entry_spec {K : Type*} [Field K] [NumberField K] {ι : Ty
 
 universe u
 
-/-- **Existence of nonzero integral auxiliary coefficients** (Baker's Lemma 2): there is a
-constant `C ≥ 1` depending only on `K` such that for all `ι`, all number field data
-`(αK, βK, βK₀)` with denominator `δ ≠ 0` and house bound `G ≥ δ`, and all parameters `h ≥ 1` and
-`L` satisfying `2 * (h ^ 2 + 1) ^ (Fintype.card ι + 1) * h ≤ (L + 1) ^ (Fintype.card ι + 2)`,
-there exist algebraic integers `P (d, e) ∈ 𝓞 K`, not all zero, of house at most
-`C * (L + 1) ^ (Fintype.card ι + 2) * siegelEntryBound (Fintype.card ι) G L h`, such that
-`A_m(l) = 0` for all `m o ≤ h ^ 2` and `1 ≤ l ≤ h`. -/
+/-- *Existence of nonzero integral auxiliary coefficients* (Baker's Lemma 2): there is a constant
+$`C \ge 1` depending only on {lean}`K` such that for all $`\iota`, all number field data
+$`(\alpha_K, \beta_K, \beta_{K,0})` with denominator $`\delta \ne 0` and house bound
+$`G \ge \delta`, and all parameters $`h \ge 1` and $`L` satisfying
+$`2 (h^2 + 1)^{k + 1} h \le (L + 1)^{k + 2}`, where $`k` is the {name}`Fintype.card` of $`\iota`,
+there exist algebraic integers $`P (d, e) \in \mathcal{O} K`, not all zero, of house at most
+$`C (L + 1)^{k + 2} \operatorname{siegelEntryBound}(k, G, L, h)`, such that
+$`A_m(l) = 0` for all $`m o \le h^2` and $`1 \le l \le h`. -/
 theorem exists_auxiliaryCoefficients (K : Type*) [Field K] [NumberField K] :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ {ι : Type u} [Fintype ι] (αK : Option ι → K) (βK : ι → K) (βK₀ : K) {δ : ℕ}

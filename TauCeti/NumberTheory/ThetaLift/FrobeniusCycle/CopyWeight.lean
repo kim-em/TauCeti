@@ -9,23 +9,29 @@ public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Basic
 import TauCeti.Data.ZMod.Basic
 import TauCeti.Data.ZMod.Periodic
 
+set_option doc.verso true
+
 /-!
 # Copy weights along Frobenius products
 
 The weight on generic matrix variables is a row charge at one distinguished copy and a scaled
-row-minus-column charge at the other copies. In an entry of a product of entrywise Frobenius
-powers, the weight of a path of at most `N` steps telescopes. The path reaches the distinguished
-copy precisely when `t = (s - i).val` is less than the path length `m`, and only the potential at
-that crossing and the initial and final potentials survive. For cofactors the final
-potentials sum to the negative of the deleted row's potential. This explains the opposite sign
-of the defect at the odd letters. The offset `ℓ` both normalises the weights by `P ^ ℓ` and
-sets the comparison letter `i + ℓ` for the defect weight when `i` is the distinguished copy.
+row-minus-column charge at the other copies. In an entry of a product of entrywise Frobenius powers,
+the weight of a path of at most $`N` steps telescopes. The path reaches the distinguished copy
+precisely when $`t = \operatorname{val}(s - i)` is less than the path length $`m`, and only the
+potential at that crossing and the initial and final potentials survive. For cofactors the final
+potentials sum to the negative of the deleted row's potential. This explains the opposite sign of
+the defect at the odd letters. The offset $`\mathcal{l}` both normalises the weights by
+$`P^{\mathcal{l}}` and sets the comparison letter $`i + \mathcal{l}` for the defect weight when $`i`
+is the distinguished copy.
 
-The weights are those of `New.FrobeniusCycle.copyWeight` in
-[grh-lean], file `New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean`, whose
+The weights are those of the source's copy-weight function New.FrobeniusCycle.copyWeight in
+[grh-lean][grh-lean], file
+[New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean][FrobeniusFactors], whose
 weight-versus-defect comparison uses this endpoint calculation.
 
 [grh-lean]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[FrobeniusFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean
 -/
 
 public noncomputable section
@@ -37,9 +43,10 @@ namespace TauCeti.FrobeniusCycle
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N : ℕ}
   (T : FrobeniusCycle W R N) {ι : Type*}
 
-/-- The weight of a generic matrix entry in copy `j`, relative to copy `i`. The charge is on
-rows at `i`, and on the difference between row and column elsewhere. The weight is divided by
-`P ^ ℓ`, and the endpoint comparison uses the defect weight at letter `i + ℓ`. -/
+/-- The weight of a generic matrix entry in copy {lean}`j`, relative to copy {lean}`i`. The charge
+is on rows at {lean}`i`, and on the difference between row and column elsewhere. The weight is
+divided by $`P^{\mathcal{l}}`, and the endpoint comparison uses the defect weight at letter
+$`i + \mathcal{l}`. -/
 def copyEntryWeight (ρ : ι → ℝ) (i : ZMod N) (ℓ : ℕ) (j : ZMod N) (a b : ι) : ℝ :=
   (if j = i then ρ a else (T.P : ℝ) ^ (j - i).val / T.q * (ρ a - ρ b)) / (T.P : ℝ) ^ ℓ
 
@@ -56,7 +63,7 @@ theorem copyEntryWeight_of_ne (ρ : ι → ℝ) {i j : ZMod N} (hji : j ≠ i) (
   simp [copyEntryWeight, hji]
 
 /-- One step contributes the change of a potential, with one correction when it is at the
-reference copy. A Frobenius power of order `d` multiplies the weight by `P ^ d`. -/
+reference copy. A Frobenius power of order {lean}`d` multiplies the weight by $`P^d`. -/
 private theorem copyEntryWeight_step (ρ : ι → ℝ) (i s : ZMod N) (ℓ : ℕ)
     {d : ℕ} (hd : d < N) (a b : ι) :
     let t := (s - i).val
@@ -99,10 +106,11 @@ private theorem copyEntryWeight_step (ρ : ι → ℝ) (i s : ZMod N) (ℓ : ℕ
         field_simp [hP]
         ring
 
-/-- The weight of a path of length `m` through the product at letter `s`. The vertices `u d`
-are numbered from the input column to the output row; step `d` is in copy `s - d` and its
-matrix entry is raised to `P ^ d`. The offset `ℓ` is passed to `copyEntryWeight` for the
-normalisation by `P ^ ℓ` and the comparison with the defect weight at `i + ℓ`. -/
+/-- The weight of a path of length {lean}`m` through the product at letter {lean}`s`. The vertices
+$`u(d)` are numbered from the input column to the output row; step $`d` is in copy $`s - d` and its
+matrix entry is raised to $`P^d`. The offset {lean}`ℓ` is passed to {name}`copyEntryWeight` for the
+normalisation by $`P^{\mathcal{l}}` and the comparison with the defect weight at $`i + \mathcal{l}`.
+-/
 def copyPathWeight (ρ : ι → ℝ) (i s : ZMod N) (ℓ m : ℕ) (u : ℕ → ι) : ℝ :=
   ∑ d ∈ range m, (T.P : ℝ) ^ d * T.copyEntryWeight ρ i ℓ (s - (d : ZMod N)) (u (d + 1)) (u d)
 
@@ -118,11 +126,11 @@ theorem copyPathWeight_zero (ρ : ι → ℝ) (i s : ZMod N) (ℓ : ℕ) (u : �
     T.copyPathWeight ρ i s ℓ 0 u = 0 := by
   simp [copyPathWeight_def]
 
-/-- The exact weight of a path of length `m ≤ N` in the ordered product at letter `s`, read from
-the rightmost factor. If `t = (s - i).val` satisfies `t < m`, the path reaches the distinguished
-copy and the final row potential has coefficient `P ^ t / P ^ ℓ`; otherwise its coefficient is
-`L = P ^ t / P ^ ℓ / q`. The remaining difference subtracts `L` times the initial charge and
-adds `L` times the charge at vertex `t` only when `t < m`. -/
+/-- The exact weight of a path of length $`m \le N` in the ordered product at letter {lean}`s`, read
+from the rightmost factor. If $`t = \operatorname{val}(s - i)` satisfies $`t < m`, the path reaches
+the distinguished copy and the final row potential has coefficient $`P^t / P^{\mathcal{l}}`;
+otherwise its coefficient is $`L = P^t / P^{\mathcal{l}} / q`. The remaining difference subtracts
+$`L` times the initial charge and adds $`L` times the charge at vertex $`t` only when $`t < m`. -/
 theorem copyPathWeight_eq (ρ : ι → ℝ) (i s : ZMod N) (ℓ : ℕ) {m : ℕ} (hm : m ≤ N)
     (u : ℕ → ι) :
     let t := (s - i).val
@@ -145,10 +153,10 @@ theorem copyPathWeight_eq (ρ : ι → ℝ) (i s : ZMod N) (ℓ : ℕ) {m : ℕ}
       rw [sum_add_distrib, sum_range_sub, sum_ite_eq']
       simp [F, t, H, L]
 
-/-- For a Frobenius product path of length `m ≤ N`, the weight differs from its final row
-potential by at most `2 / (5 P ^ ℓ)` when all row charges have absolute value at most one.
-The final coefficient is `H` if the path reaches the distinguished copy (`t < m`), and `L`
-otherwise, as in `copyPathWeight_eq`. -/
+/-- For a Frobenius product path of length $`m \le N`, the weight differs from its final row
+potential by at most $`2 / (5 P^{\mathcal{l}})` when all row charges have absolute value at most
+one. The final coefficient is $`H` if the path reaches the distinguished copy ($`t < m`), and $`L`
+otherwise, as in {name}`copyPathWeight_eq`. -/
 theorem abs_copyPathWeight_sub_le (ρ : ι → ℝ) (hρ : ∀ a, |ρ a| ≤ 1)
     (i s : ZMod N) (ℓ : ℕ) {m : ℕ} (hm : m ≤ N) (u : ℕ → ι) :
     let t := (s - i).val
@@ -225,7 +233,7 @@ private theorem copyRowPotential_eq (i s : ZMod N) {ℓ : ℕ} (hℓ : ℓ < N) 
     exact congrArg (fun x : ℝ ↦ x / T.q) ((div_eq_iff (pow_ne_zero _ hP)).2 hpow)
 
 /-- After applying the parity sign to the final row charge, the resulting potential equals
-`(q - 1) / q` times the defect weight. The longer product is used on rows deep for `a'`. -/
+$`(q - 1) / q` times the defect weight. The longer product is used on rows deep for {lean}`a'`. -/
 theorem ite_mul_ite_eq_div_mul_defectWeight {k : ℕ} {a a' : Fin k} (haa' : a < a')
     (i s : ZMod N) {ℓ : ℕ} (hℓ : ℓ < N) (b : Fin k) :
     let t := (s - i).val
@@ -272,8 +280,9 @@ private theorem abs_copyPathWeight_sub_ite_mul_le {k : ℕ} (a a' b : Fin k) (i 
     exact abs_sub_le_of_nonneg_of_le (h a').1 (h a').2 (h a).1 (h a).2
   exact T.abs_copyPathWeight_sub_le ρ hρ i s ℓ hm u
 
-/-- At an even letter, a path ending in row `b` of length `ℓ` (`ℓ + 1` if `b` is deep at `s`)
-has weight within `2 / (5 P ^ ℓ)` of the scaled defect weight of that variable at `i + ℓ`. -/
+/-- At an even letter, a path ending in row {lean}`b` of length {lean}`ℓ` ($`\mathcal{l} + 1` if
+{lean}`b` is deep at {lean}`s`) has weight within $`2 / (5 P^{\mathcal{l}})` of the scaled defect
+weight of that variable at $`i + \mathcal{l}`. -/
 theorem abs_copyPathWeight_sub_mul_defectWeight_le {k : ℕ} {a a' : Fin k} (haa' : a < a')
     (i s : ZMod N) (hs : T.isEven s = true) {ℓ : ℕ} (hℓ : ℓ < N) (b : Fin k) (u : ℕ → Fin k)
     (hu : u (ℓ + (if T.IsDeep a'.val (b, s) then 1 else 0)) = b) :
@@ -288,9 +297,9 @@ theorem abs_copyPathWeight_sub_mul_defectWeight_le {k : ℕ} {a a' : Fin k} (haa
   rw [← he]
   simpa only [hu] using T.abs_copyPathWeight_sub_ite_mul_le a a' b i s hℓ u
 
-/-- At an odd letter, a cofactor term uses one path ending in each row other than `b`, all of
-the length chosen for row `b`. Its weight is centered at the scaled defect of `b` rather than
-its negative: the charges of the surviving rows sum to the opposite of the deleted charge. -/
+/-- At an odd letter, a cofactor term uses one path ending in each row other than {lean}`b`, all of
+the length chosen for row {lean}`b`. Its weight is centered at the scaled defect of {lean}`b` rather
+than its negative: the charges of the surviving rows sum to the opposite of the deleted charge. -/
 theorem abs_sum_copyPathWeight_sub_mul_defectWeight_le {k : ℕ} {a a' : Fin k} (haa' : a < a')
     (i s : ZMod N) (hs : T.isEven s = false) {ℓ : ℕ} (hℓ : ℓ < N) (b : Fin k)
     (u : Fin k → ℕ → Fin k)

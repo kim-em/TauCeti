@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Module.SeparatedSum
 
+set_option doc.verso true
+
 /-!
 # Packing bound for deep-level Poincaré periods
 
-When the last columns at distinct indices are at least `d²` apart and the distinguished column
-is within `d` of the centre, the normalized inverse-power sum over the other columns is at most
-`10 / d` for `d ≥ 6` and natural exponents above the real dimension.
+When the last columns at distinct indices are at least $`d^2` apart and the distinguished column
+is within $`d` of the centre, the normalized inverse-power sum over the other columns is at most
+$`10 / d` for $`d \ge 6` and natural exponents above the real dimension.
 
-The estimate adapts `New.Exchange.tsum_div_norm_pow_le_of_separated` in
-[`New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean`][short-proof] of lsernau/grh-lean.
-There `New.Exchange.norm_poincare_period_sub_le` uses it to sum the nonidentity terms.
+The estimate adapts the source's lemma bounding a sum of inverse norm powers over a separated set in
+the source file [New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][short-proof]
+of lsernau/grh-lean.
+There the source's bound on the Poincaré period difference uses it to sum the nonidentity terms.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
 -/
@@ -30,9 +33,10 @@ variable {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
 
 public section
 
-/-- If `d² ≤ dist (v i) (v j)` whenever `i ≠ j`, the distinguished point is within `d` of `x`,
-and `d ≥ 6`, the sum of `(d / dist (v i) x)^p` away from the distinguished point converges
-and is at most `10 / d` for natural `p` exceeding the real dimension. -/
+/-- If $`d^2 \le \operatorname{dist}(v(i), v(j))` whenever $`i \ne j`, the distinguished point is
+within {lean}`d` of {lean}`x`, and $`d \ge 6`, the sum of $`(d / \operatorname{dist} (v i) x)^p`
+away from the distinguished point converges and is at most $`10 / d` for natural {lean}`p` exceeding
+the real dimension. -/
 theorem summable_and_tsum_div_dist_pow_le_of_separated {v : ι → E} {x : E} {base : ι} {d : ℝ}
     (hd : 6 ≤ d) (hsep : Pairwise fun i j ↦ d ^ 2 ≤ dist (v i) (v j))
     (hbase : dist (v base) x ≤ d) {p : ℕ} (hp : finrank ℝ E < p) :

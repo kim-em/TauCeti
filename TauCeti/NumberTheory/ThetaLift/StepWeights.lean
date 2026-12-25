@@ -11,6 +11,8 @@ import Mathlib.Algebra.Order.Floor.Ring
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.Asymptotics.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Step weights at top, thick, and thin places
 
@@ -21,10 +23,12 @@ resulting rows give step weights. Their uniform bounds control the ratios betwee
 and the cost of replacing the thick weights by a constant in Frobenius-restricted Riesz sums.
 
 The weight construction follows the row conventions of Levent Alpöge's
-[formalization][source], in particular the thick-place correction in `UpperTheory.MUQ`.
-The midpoint convention is implemented by `TauCeti.ThetaRow.stepWeight`.
+[formalization][source], in particular the thick-place correction in
+[UpperTheory.MUQ][UpperTheory-MUQ-10]. The midpoint convention is implemented by
+{name}`TauCeti.ThetaRow.stepWeight`.
 
 [source]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+[UpperTheory-MUQ-10]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/WeightCongruences/ProdNegOneZpow.lean#L10
 -/
 
 public section
@@ -63,7 +67,7 @@ and increased by the correction. -/
   simp [initialNode, hn, ht]
 
 /-- The step weights above the chosen nodes stay in the thick cap interval at thick places,
-and are at most `2 * b'` elsewhere. The same lower bound `w` works at all places. -/
+and are at most $`2 \cdot b'` elsewhere. The same lower bound {lean}`w` works at all places. -/
 theorem stepWeight_initialNode_bounds {ι : Type*} {tops thick : Set ι} (hd : Disjoint tops thick)
     {bottom : ι → ℤ} {correction : ι → ℕ} {S h : ℕ} {m : ℕ}
     {offset b b' w : ℝ} (hw : w ≤ b') (hwb : w ≤ b) (ho₀ : 0 ≤ offset)
@@ -175,9 +179,9 @@ private theorem eventually_stepWeight_scale_bounds {ε : ℝ} (hε : 0 < ε) {C 
     exact exp_le_exp.mpr (by linarith [rpow_pos_of_pos hx₀ ε])
 
 /-- At the stretched-exponential scales of the chain, the step-weight and thick-cap bounds
-hold uniformly for polynomially bounded group order `A`, length `m`, half-spacing `h`, and
-correction bound `S`. The total width including rounding is at most `w / x`, the thick-cap
-replacement cost is at most `b / x`, and any step weight is at most the cutoff `X''` times
+hold uniformly for polynomially bounded group order $`A`, length $`m`, half-spacing $`h`, and
+correction bound $`S`. The total width including rounding is at most $`w / x`, the thick-cap
+replacement cost is at most $`b / x`, and any step weight is at most the cutoff $`X''` times
 any other. The threshold is independent of the places and the choice of bottom weights. -/
 theorem eventually_stepWeight_initialNode_bounds {ε : ℝ} (hε : 0 < ε) (D : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ {ι : Type*} (tops thick : Set ι), Disjoint tops thick →

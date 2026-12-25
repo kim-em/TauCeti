@@ -12,6 +12,8 @@ public import TauCeti.NumberTheory.ThetaLift.UpOperator
 import Mathlib.Analysis.Normed.Ring.Finite
 import TauCeti.InformationTheory.Coding.CharacterSum
 
+set_option doc.verso true
+
 /-!
 # Fourier expansion of the marked-column datum
 
@@ -22,9 +24,9 @@ space. A bound on the unweighted character modes thus controls the lift of the i
 when the other columns are unrestricted. The estimates allow a semilinear lift so they can be
 applied after transporting the complex coefficients to a prime-adic field.
 
-The Fourier step is used in `New.Data.schrodingerOpAt_directDatum_mem_raises` in
-[lsernau/grh-lean][grh]. Here the expansion is taken over the tested column rather than over the
-whole residue matrix space.
+The Fourier step is used in the source's lemma that the Schrödinger operator at the direct datum
+raises membership (New.Data.schrodingerOpAt\_directDatum\_mem\_raises) in [lsernau/grh-lean][grh].
+Here the expansion is taken over the tested column rather than over the whole residue matrix space.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean
 -/
@@ -70,9 +72,10 @@ theorem norm_card_pow_mul_apply_lastColDatum_le {I J R K F E : Type*} [Fintype I
       (σ.toMonoidHom.compAddChar ψ).norm_apply (-(z ⬝ᵥ w))
   simpa only [norm_smul, hunit, one_mul] using hB w
 
-/-- For the direct datum at a family of split places with residue field `ZMod p`, the Fourier
-loss is at most `p` to the power `#places * #rows`. The mode bounds can be tested after applying
-a semilinear lift of the residue functions; no bound on modes in the other columns is needed. -/
+/-- For the direct datum at a family of split places with residue field {lean}`ZMod p`, the Fourier
+loss is at most {lean}`p` to the power $`\#\mathrm{places} \cdot \#\mathrm{rows}`. The mode bounds
+can be tested after applying a semilinear lift of the residue functions; no bound on modes in the
+other columns is needed. -/
 theorem norm_apply_directDatum_le_of_norm_columnModes_le {p : ℕ} [Fact p.Prime]
     {P I J K F E : Type*} [Fintype P] [Fintype I] [DecidableEq I] [CommRing K] [IsDomain K]
     [NormedField F] [NormedAlgebra ℚ_[p] F] [SeminormedAddCommGroup E] [NormedSpace F E]

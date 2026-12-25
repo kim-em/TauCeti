@@ -13,13 +13,19 @@ public import TauCeti.NumberTheory.SatoTate.IdentityComponent
 
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Topology.Algebra.Group.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge-circle condition
 
-`IsHodgeCircle` uses `HodgeNumbers` to prescribe eigenvalue multiplicities for a continuous
-circle homomorphism into the `identityComponent` of a closed unitary subgroup.
-`isHodgeCircle_conj` shows that this condition is invariant under unitary conjugation.
+{forward (full := TauCeti.SatoTate.IsHodgeCircle)}`IsHodgeCircle` uses
+{forward_lean (ns := TauCeti.SatoTate.IsHodgeCircle)}`HodgeNumbers` to prescribe eigenvalue
+multiplicities for a continuous circle homomorphism into the
+{forward_lean (ns := TauCeti.SatoTate.IsHodgeCircle)}`identityComponent` of a closed unitary
+subgroup. {forward (full := TauCeti.SatoTate.isHodgeCircle_conj)}`isHodgeCircle_conj` shows that
+this condition is invariant under unitary conjugation.
 -/
 
 public section
@@ -30,10 +36,10 @@ namespace TauCeti.SatoTate
 
 variable {w d : ℕ}
 
-/-- A Hodge circle lands in the identity component and has eigenvalue `u ^ (2*p - w)`
-with prescribed multiplicity `H.h p` in the characteristic polynomial at each `u`.
-See Fité–Kedlaya–Sutherland, *Sato–Tate groups of some weight 3 motives*,
-Contemp. Math. 663 (2016), §2.2 and Remark 2.3, and Serre, *Lectures on N_X(p)*, §8.2
+/-- A Hodge circle lands in the identity component and has eigenvalue $`u^{2p - w}`
+with prescribed multiplicity $`H.h(p)` in the characteristic polynomial at each $`u`.
+See Fité–Kedlaya–Sutherland, _Sato–Tate groups of some weight 3 motives_,
+Contemp. Math. 663 (2016), §2.2 and Remark 2.3, and Serre, _Lectures on $`N_X(p)`_, §8.2
 for the original axiom. -/
 def IsHodgeCircle (H : HodgeNumbers w d) (G : ClosedSubgroup (U d))
     (θ : Circle →ₜ* G.toSubgroup) : Prop :=
@@ -49,7 +55,7 @@ theorem IsHodgeCircle.charpoly_eq {H : HodgeNumbers w d} {G : ClosedSubgroup (U 
       ∏ p : Fin (w + 1), (X - C ((u ^ (2 * (p.val : ℤ) - w) : Circle) : ℂ)) ^ H.h p :=
   h.2 u
 
-/-- Since `Circle` is connected, only the characteristic-polynomial identities need to be
+/-- Since {name}`Circle` is connected, only the characteristic-polynomial identities need to be
 checked for a continuous circle homomorphism to be a Hodge circle. -/
 theorem isHodgeCircle_iff_charpoly (H : HodgeNumbers w d) (G : ClosedSubgroup (U d))
     (θ : Circle →ₜ* G.toSubgroup) :

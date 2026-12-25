@@ -14,30 +14,36 @@ import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.PSeries
 import Mathlib.Data.Nat.Prime.Int
 import TauCeti.NumberTheory.Chebyshev.PrimeTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums over prime powers
 
-A finite sum `∑ n ∈ Icc 1 N, f n` of a function supported on the prime powers can be regrouped
-by the prime base: the prime powers `p ^ k ≤ N` with `k ≥ 1` are exactly the pairs of a prime
-`p ≤ N` and an exponent `1 ≤ k ≤ Nat.log p N`. This is the finite cutoff identity used to compare
-partial sums of a Dirichlet series supported on prime powers with finite products over primes.
+A finite sum $`\sum_{n = 1}^{N} f(n)` of a function supported on the prime powers can be regrouped
+by the prime base: the prime powers $`p^k \le N` with $`k \ge 1` are exactly the pairs of a prime
+$`p \le N` and an exponent {forward_lean}`1 ≤ k ∧ k ≤ Nat.log p N`. This is the finite cutoff
+identity used to compare partial sums of a Dirichlet series supported on prime powers with finite
+products over primes.
 
-For each prime `p ≤ N`, the first omitted power `p ^ (Nat.log p N + 1)` exceeds `N`. The sum of
-their reciprocals over the primes `p ≤ N` tends to zero as `N → ∞`, and more quantitatively is
-bounded by `5 / √x` for `N = ⌊x⌋₊`, which controls the tails left out by the regrouping.
+For each prime $`p \le N`, the first omitted power {forward_lean}`p ^ (Nat.log p N + 1)` exceeds
+$`N`. The sum of their reciprocals over the primes $`p \le N` tends to zero as $`N \to \infty`, and
+more quantitatively is bounded by $`5 / \sqrt{x}` for $`N = \lfloor x\rfloor_+`, which controls the
+tails left out by the regrouping.
 
 ## Main results
 
-* `Nat.sum_Icc_eq_sum_primesLE_sum_Icc_log`: the regrouping of a finite sum of a function
+* {forward}`Nat.sum_Icc_eq_sum_primesLE_sum_Icc_log`: the regrouping of a finite sum of a function
   supported on the prime powers.
-* `Nat.tendsto_sum_primesLE_inv_pow_log_succ`: `∑ p ≤ N, 1 / p ^ (Nat.log p N + 1)` tends to `0`.
-* `TauCeti.sum_primesLE_inv_pow_log_succ_le`: `∑ p ≤ ⌊x⌋₊, 1 / p ^ (Nat.log p ⌊x⌋₊ + 1) ≤ 5 / √x`
-  for every real `x`.
+* {forward}`Nat.tendsto_sum_primesLE_inv_pow_log_succ`:
+  {forward_lean}`∑ p ≤ N, 1 / p ^ (Nat.log p N + 1)` tends to $`0`.
+* {forward}`TauCeti.sum_primesLE_inv_pow_log_succ_le`:
+  {forward_lean}`∑ p ≤ ⌊x⌋₊, 1 / p ^ (Nat.log p ⌊x⌋₊ + 1) ≤ 5 / √x` for every real $`x`.
 
 ## References
 
-The proof adapts the regrouping step of Mathlib's `Chebyshev.psi_eq_sum_mul_log_prime`, which
+The proof adapts the regrouping step of Mathlib's {name}`Chebyshev.psi_eq_sum_mul_log_prime`, which
 carries it out for the von Mangoldt function.
 -/
 
@@ -49,8 +55,8 @@ open scoped Topology
 namespace Nat
 
 /-- A finite sum of a function supported on the prime powers, regrouped by the prime base: the
-terms `f n` with `1 ≤ n ≤ N` are the terms `f (p ^ k)` with `p ≤ N` prime and
-`1 ≤ k ≤ Nat.log p N`. -/
+terms $`f(n)` with $`1 \le n \le N` are the terms $`f (p^k)` with $`p \le N` prime and
+{forward_lean}`1 ≤ k ∧ k ≤ Nat.log p N`. -/
 theorem sum_Icc_eq_sum_primesLE_sum_Icc_log {M : Type*} [AddCommMonoid M] {f : ℕ → M}
     (hf : ∀ n, ¬IsPrimePow n → f n = 0) (N : ℕ) :
     ∑ n ∈ Icc 1 N, f n = ∑ p ∈ primesLE N, ∑ k ∈ Icc 1 (p.log N), f (p ^ k) := calc
@@ -75,9 +81,9 @@ theorem sum_Icc_eq_sum_primesLE_sum_Icc_log {M : Type*} [AddCommMonoid M] {f : �
   _ = _ := sum_congr rfl fun p hp ↦
     sum_image fun _ _ _ _ h ↦ Nat.pow_right_injective (two_le_of_mem_primesLE hp) h
 
-/-- The reciprocals of the first omitted prime powers `p ^ (Nat.log p N + 1)`, summed over the
-primes `p ≤ N`, tend to `0`: each is less than `1 / N`, and they are dominated by the summable
-`1 / p ^ 2`. -/
+/-- The reciprocals of the first omitted prime powers {forward_lean}`p ^ (Nat.log p N + 1)`, summed
+over the primes $`p \le N`, tend to $`0`: each is less than $`1 / N`, and they are dominated by the
+summable $`1 / p^2`. -/
 theorem tendsto_sum_primesLE_inv_pow_log_succ :
     Tendsto (fun N : ℕ ↦ ∑ p ∈ primesLE N, ((p : ℝ) ^ (p.log N + 1))⁻¹) atTop (𝓝 0) := by
   set e : ℕ → ℕ → ℝ := fun N p ↦ if p ∈ primesLE N then ((p : ℝ) ^ (p.log N + 1))⁻¹ else 0
@@ -115,9 +121,9 @@ end Nat
 
 namespace TauCeti
 
-/-- Quantitative refinement of `Nat.tendsto_sum_primesLE_inv_pow_log_succ`: for every real `x`,
-the reciprocals of the first omitted prime powers `p ^ (log_p ⌊x⌋₊ + 1)` sum to at most
-`5 / √x`. -/
+/-- Quantitative refinement of {name}`Nat.tendsto_sum_primesLE_inv_pow_log_succ`: for every real
+{lean}`x`, the reciprocals of the first omitted prime powers $`p^{\log_p \lfloor x\rfloor_+ + 1}`
+sum to at most $`5 / \sqrt{x}`. -/
 theorem sum_primesLE_inv_pow_log_succ_le (x : ℝ) :
     (∑ p ∈ Nat.primesLE ⌊x⌋₊, ((p : ℝ) ^ (p.log ⌊x⌋₊ + 1))⁻¹) ≤ 5 / Real.sqrt x := by
   rcases lt_or_ge x 2 with hx | hx

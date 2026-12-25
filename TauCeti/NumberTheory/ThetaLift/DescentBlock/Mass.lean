@@ -9,27 +9,37 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 public import TauCeti.NumberTheory.ThetaLift.DescentBlock.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.NumberTheory.MulChar.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of the descent block datum
 
 Over finite residue rings, the squared norms of the descent block datum
-`TauCeti.ThetaLift.descentBlockDatum` sum to the product over the twist places of the number of
-invertible top blocks times the number of lower blocks. The chosen places contribute one matrix
+{name}`TauCeti.ThetaLift.descentBlockDatum` sum to the product over the twist places of the number
+of invertible top blocks times the number of lower blocks. The chosen places contribute one matrix
 each, the inclusion, and the character values have norm one on the invertible top blocks.
 
 ## Main results
 
-* `TauCeti.ThetaLift.sum_norm_sq_descentBlockDatum`: the squared norms of the block datum sum to
-  `∏ w, Nat.card (GL ι (L w)) * Nat.card (L w) ^ (Nat.card ι * Nat.card κ)`.
+* {forward}`TauCeti.ThetaLift.sum_norm_sq_descentBlockDatum`: the squared norms of the block datum
+  sum to
+  $`\prod_{w} \operatorname{card}(\operatorname{GL}_\iota(L(w))) \cdot \operatorname{card}(L(w))^{\operatorname{card}(\iota) \cdot \operatorname{card}(\kappa)}`.
 
 ## Provenance
 
-The count is the finite mass `New.DescentPair.blockMass` of `New.DescentPair.blockFn_normSq` in
-`grh/src/New/Determinant/Norms/AdjointThetaLift.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). The count adapts that of TauCetiProject/TauCeti#51648 by sqrt-of-2, stated
-there for a single pair of residue rings.
+The count is the finite mass [New.DescentPair.blockMass][blockMass-592] of
+[New.DescentPair.blockFn\_normSq][blockFn_normSq-485] in
+[grh/src/New/Determinant/Norms/AdjointThetaLift.lean][AdjointThetaLift] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The count adapts that of TauCetiProject/TauCeti#51648 by sqrt-of-2,
+stated there for a single pair of residue rings.
+
+[AdjointThetaLift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean
+[blockMass-592]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean#L592
+[blockFn_normSq-485]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean#L485
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,7 +53,7 @@ variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq
   [∀ w, Zero (K w)] [∀ w, One (K w)] [∀ w, Fintype (K w)] [∀ w, CommRing (L w)]
   [∀ w, Fintype (L w)]
 
-/-- **The mass of the block datum.** Over finite residue rings, the squared norms of the block
+/-- *The mass of the block datum.* Over finite residue rings, the squared norms of the block
 datum sum to the product over the twist places of the number of invertible top blocks times the
 number of lower blocks. -/
 theorem sum_norm_sq_descentBlockDatum {R : Type*} [NormedCommRing R] [NormMulClass R]

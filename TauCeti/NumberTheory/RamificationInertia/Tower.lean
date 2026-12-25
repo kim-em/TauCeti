@@ -7,6 +7,9 @@ module
 
 public import Mathlib.NumberTheory.RamificationInertia.Unramified
 public import Mathlib.RingTheory.RamificationInertia.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification indices in finite flat towers
@@ -25,30 +28,31 @@ the compositum is unramified over the quadratic base.
 
 ## Main results
 
-* `TauCeti.RamificationInertia.ncard_primesOver_le_finrank`: the number of primes above a prime is
-  at most the rank of a finite flat extension.
-* `TauCeti.RamificationInertia.ramificationIdx_mul_inertiaDeg_le_finrank`: the contribution of one
-  prime to the fundamental identity is at most the rank of the extension.
-* `TauCeti.RamificationInertia.ramificationIdx_le_finrank`: a ramification index is at most the
+* {forward}`TauCeti.RamificationInertia.ncard_primesOver_le_finrank`: the number of primes above a
+  prime is at most the rank of a finite flat extension.
+* {forward}`TauCeti.RamificationInertia.ramificationIdx_mul_inertiaDeg_le_finrank`: the contribution
+  of one prime to the fundamental identity is at most the rank of the extension.
+* {forward}`TauCeti.RamificationInertia.ramificationIdx_le_finrank`: a ramification index is at most
+  the rank of a finite flat extension.
+* {forward}`TauCeti.RamificationInertia.inertiaDeg_le_finrank`: an inertia degree is at most the
   rank of a finite flat extension.
-* `TauCeti.RamificationInertia.inertiaDeg_le_finrank`: an inertia degree is at most the rank of a
-  finite flat extension.
-* `TauCeti.RamificationInertia.ramificationIdx_mul_inertiaDeg_eq_finrank_of_isLocalRing`: for a
-  local ring `S`, the ramification index times the inertia degree of its maximal ideal is the rank.
-* `TauCeti.RamificationInertia.ramificationIdx_eq_one_iff_ramificationIdx_eq`: the relative
+* {forward}`TauCeti.RamificationInertia.ramificationIdx_mul_inertiaDeg_eq_finrank_of_isLocalRing`:
+  for a local ring $`S`, the ramification index times the inertia degree of its maximal ideal is the
+  rank.
+* {forward}`TauCeti.RamificationInertia.ramificationIdx_eq_one_iff_ramificationIdx_eq`: the relative
   ramification index in a tower is one if and only if the absolute ramification indices at the
   two levels agree.
-* `TauCeti.RamificationInertia.isUnramifiedIn_of_forall_eq_ramificationIdx`: if that equality
-  holds at every prime above an intermediate prime with separable residue field extensions, then
-  the intermediate prime is unramified in the top ring.
-* `TauCeti.RamificationInertia.isUnramifiedIn_of_forall_ramificationIdx_le`: it suffices to bound
-  every absolute ramification index upstairs by the intermediate absolute ramification index.
-* `TauCeti.RamificationInertia.isUnramifiedIn_of_finrank_le_of_under_ramificationIdx_eq_one`: a
-  transverse unramified subextension of sufficiently small relative degree supplies that bound.
-* `TauCeti.RamificationInertia.isUnramifiedAt_of_isUnramifiedIn`: unramifiedness over the
-  base descends from an integral extension to the subring below it, for `S` integral and
-  torsion-free over the Dedekind domain `R`, with `R` and `S` both essentially of finite type over
-  the base `A` and `A ≤ R ≤ S` a scalar tower. The base ring and the ideal are arbitrary.
+* {forward}`TauCeti.RamificationInertia.isUnramifiedIn_of_forall_eq_ramificationIdx`: if that
+  equality holds at every prime above an intermediate prime with separable residue field extensions,
+  then the intermediate prime is unramified in the top ring.
+* {forward}`TauCeti.RamificationInertia.isUnramifiedIn_of_forall_ramificationIdx_le`: it suffices to
+  bound every absolute ramification index upstairs by the intermediate absolute ramification index.
+* {forward}`TauCeti.RamificationInertia.isUnramifiedIn_of_finrank_le_of_under_ramificationIdx_eq_one`:
+  a transverse unramified subextension of sufficiently small relative degree supplies that bound.
+* {forward}`TauCeti.RamificationInertia.isUnramifiedAt_of_isUnramifiedIn`: unramifiedness over the
+  base descends from an integral extension to the subring below it, for $`S` integral and
+  torsion-free over the Dedekind domain $`R`, with $`R` and $`S` both essentially of finite type
+  over the base $`A` and $`A \le R \le S` a scalar tower. The base ring and the ideal are arbitrary.
 -/
 
 public section
@@ -62,9 +66,9 @@ section Bounds
 variable {R S : Type*} [CommRing R] [IsDomain R] [CommRing S] [Algebra R S]
   [Module.Finite R S] [Module.Flat R S]
 
-/-- **There are at most `Module.finrank R S` primes above a prime.** Every ramification index and
-inertia degree in the fundamental identity is positive, so every prime above `p` contributes at
-least one to the rank. -/
+/-- *There are at most {lean}`Module.finrank R S` primes above a prime.* Every ramification index
+and inertia degree in the fundamental identity is positive, so every prime above {lean}`p`
+contributes at least one to the rank. -/
 theorem ncard_primesOver_le_finrank (p : Ideal R) :
     (p.primesOver S).ncard ≤ finrank R S := by
   by_cases hp : p.IsPrime
@@ -80,9 +84,9 @@ theorem ncard_primesOver_le_finrank (p : Ideal R) :
   exact Nat.succ_le_of_lt (Nat.mul_pos (q.val.ramificationIdx_pos R) (q.val.inertiaDeg_pos R))
 
 variable (R) in
-/-- **One prime's contribution to the fundamental identity is at most the extension rank.**
-For a prime `q` of `S`, the product of its ramification index and inertia degree over `R` is at
-most `Module.finrank R S`. -/
+/-- *One prime's contribution to the fundamental identity is at most the extension rank.* For a
+prime {lean}`q` of {lean}`S`, the product of its ramification index and inertia degree over
+{lean}`R` is at most {lean}`Module.finrank R S`. -/
 theorem ramificationIdx_mul_inertiaDeg_le_finrank (q : Ideal S) [q.IsPrime] :
     q.ramificationIdx R * q.inertiaDeg R ≤ finrank R S := by
   have : Fintype ((q.under R).primesOver S) :=
@@ -93,25 +97,25 @@ theorem ramificationIdx_mul_inertiaDeg_le_finrank (q : Ideal S) [q.IsPrime] :
     (Finset.mem_univ ⟨q, inferInstance, inferInstance⟩)
 
 variable (R) in
-/-- **A ramification index is at most the rank of a finite flat extension.** For a prime `q` of
-`S`, `e(q / R) ≤ Module.finrank R S`. -/
+/-- *A ramification index is at most the rank of a finite flat extension.* For a prime {lean}`q` of
+{lean}`S`, $`e(q / R) \le` {lean}`Module.finrank R S`. -/
 theorem ramificationIdx_le_finrank (q : Ideal S) [q.IsPrime] :
     q.ramificationIdx R ≤ finrank R S :=
   (Nat.le_mul_of_pos_right _ (q.inertiaDeg_pos R)).trans
     (ramificationIdx_mul_inertiaDeg_le_finrank R q)
 
 variable (R) in
-/-- **An inertia degree is at most the rank of a finite flat extension.** For a prime `q` of `S`,
-`f(q / R) ≤ Module.finrank R S`. -/
+/-- *An inertia degree is at most the rank of a finite flat extension.* For a prime {lean}`q` of
+{lean}`S`, $`f(q / R) \le` {lean}`Module.finrank R S`. -/
 theorem inertiaDeg_le_finrank (q : Ideal S) [q.IsPrime] :
     q.inertiaDeg R ≤ finrank R S :=
   (Nat.le_mul_of_pos_left _ (q.ramificationIdx_pos R)).trans
     (ramificationIdx_mul_inertiaDeg_le_finrank R q)
 
 variable (R) in
-/-- **The fundamental identity for a local extension.** If `S` is local, its maximal ideal is the
-only prime above its contraction to `R`, so its ramification index times its inertia degree over
-`R` is the rank of `S`. -/
+/-- *The fundamental identity for a local extension.* If {lean}`S` is local, its maximal ideal is
+the only prime above its contraction to {lean}`R`, so its ramification index times its inertia
+degree over {lean}`R` is the rank of {lean}`S`. -/
 theorem ramificationIdx_mul_inertiaDeg_eq_finrank_of_isLocalRing [IsLocalRing S] :
     (IsLocalRing.maximalIdeal S).ramificationIdx R * (IsLocalRing.maximalIdeal S).inertiaDeg R =
       finrank R S := by
@@ -132,19 +136,20 @@ section Tower
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
   [Algebra S T] [IsScalarTower R S T] [Module.Finite R S] [Module.Flat S T]
 
-/-- **Ramification-index cancellation in a tower.** Let `r` be a prime of `T` above a prime `q`
-of `S`. The relative ramification index `e(r / q)` is one if and only if the absolute
-ramification indices of `r` and `q` over `R` agree, by multiplicativity
-`e(r / R) = e(q / R) * e(r / S)` and positivity of `e(q / R)` in a finite extension. -/
+/-- *Ramification-index cancellation in a tower.* Let {lean}`r` be a prime of {lean}`T` above a
+prime {lean}`q` of {lean}`S`. The relative ramification index $`e(r / q)` is one if and only if the
+absolute ramification indices of {lean}`r` and {lean}`q` over {lean}`R` agree, by multiplicativity
+$`e(r / R) = e(q / R) \cdot e(r / S)` and positivity of $`e(q / R)` in a finite extension. -/
 theorem ramificationIdx_eq_one_iff_ramificationIdx_eq (q : Ideal S) (r : Ideal T)
     [q.IsPrime] [r.LiesOver q] :
     r.ramificationIdx S = 1 ↔ r.ramificationIdx R = q.ramificationIdx R := by
   rw [Ideal.ramificationIdx_tower (R := R) q r, Nat.mul_eq_left (q.ramificationIdx_pos R).ne']
 
-/-- **Absolute ramification-index equality implies relative unramifiedness.** Let `q` be a prime
-of `S` with separable residue field extensions above it. If every prime `r` of `T` above `q` has
-the same absolute ramification index over `R` as `q`, then `q` is unramified in `T`. This is the
-all-primes form of `ramificationIdx_eq_one_iff_ramificationIdx_eq`. -/
+/-- *Absolute ramification-index equality implies relative unramifiedness.* Let {lean}`q` be a prime
+of {lean}`S` with separable residue field extensions above it. If every prime $`r` of {lean}`T`
+above {lean}`q` has the same absolute ramification index over {lean}`R` as {lean}`q`, then {lean}`q`
+is unramified in {lean}`T`. This is the all-primes form of
+{name}`ramificationIdx_eq_one_iff_ramificationIdx_eq`. -/
 theorem isUnramifiedIn_of_forall_eq_ramificationIdx [Algebra.EssFiniteType S T] (q : Ideal S)
     [q.IsPrime] [Algebra.HasSeparableResidueFieldsAt S T q]
     (h : ∀ (r : Ideal T) [r.IsPrime], r.LiesOver q →
@@ -154,11 +159,11 @@ theorem isUnramifiedIn_of_forall_eq_ramificationIdx [Algebra.EssFiniteType S T] 
   obtain ⟨rfl⟩ := hr
   exact Ideal.ramificationIdx_eq_one_iff.mp he
 
-/-- **No increase in absolute ramification implies relative unramifiedness.** Let `q` be a prime
-of `S` with separable residue field extensions above it. If every prime `r` of `T` above `q` has
-absolute ramification index at most that of `q`, then `q` is unramified in `T`. The reverse
-inequality is automatic from multiplicativity in the tower, so the absolute indices are equal and
-`isUnramifiedIn_of_forall_eq_ramificationIdx` applies. -/
+/-- *No increase in absolute ramification implies relative unramifiedness.* Let {lean}`q` be a prime
+of {lean}`S` with separable residue field extensions above it. If every prime $`r` of {lean}`T`
+above {lean}`q` has absolute ramification index at most that of {lean}`q`, then {lean}`q` is
+unramified in {lean}`T`. The reverse inequality is automatic from multiplicativity in the tower, so
+the absolute indices are equal and {name}`isUnramifiedIn_of_forall_eq_ramificationIdx` applies. -/
 theorem isUnramifiedIn_of_forall_ramificationIdx_le [Module.Finite S T] (q : Ideal S)
     [q.IsPrime] [Algebra.HasSeparableResidueFieldsAt S T q]
     (h : ∀ (r : Ideal T) [r.IsPrime], r.LiesOver q →
@@ -167,16 +172,16 @@ theorem isUnramifiedIn_of_forall_ramificationIdx_le [Module.Finite S T] (q : Ide
   refine isUnramifiedIn_of_forall_eq_ramificationIdx (R := R) q fun r _ hr ↦ ?_
   exact (h r hr).antisymm (Ideal.ramificationIdx_below_le (R := R) q r)
 
-/-- **A transverse unramified subextension cancels the base ramification.** Suppose `T` is also an
-extension of a domain `U` over `R`. Let `q` be a prime of `S` with separable residue field
-extensions above it, assume `Module.finrank U T ≤ e(q / R)`, and assume that for every prime `r`
-above `q`, its contraction to `U` has absolute ramification index one. Then `q` is unramified in
-`T`.
+/-- *A transverse unramified subextension cancels the base ramification.* Suppose {lean}`T` is also
+an extension of a domain {lean}`U` over {lean}`R`. Let {lean}`q` be a prime of {lean}`S` with
+separable residue field extensions above it, assume {lean}`Module.finrank U T` $`\le e(q / R)`, and
+assume that for every prime $`r` above {lean}`q`, its contraction to {lean}`U` has absolute
+ramification index one. Then {lean}`q` is unramified in {lean}`T`.
 
-Indeed, the tower through `U` identifies `e(r / R)` with `e(r / U)`, which is at most
-`Module.finrank U T`; hence `e(r / R) ≤ e(q / R)`, and
-`isUnramifiedIn_of_forall_ramificationIdx_le` applies. For a biquadratic compositum at a shared
-ramified prime, `S / R` has ramification index two while `T / U` has degree two. -/
+Indeed, the tower through {lean}`U` identifies $`e(r / R)` with $`e(r / U)`, which is at most
+{lean}`Module.finrank U T`; hence $`e(r / R) \le e(q / R)`, and
+{name}`isUnramifiedIn_of_forall_ramificationIdx_le` applies. For a biquadratic compositum at a
+shared ramified prime, $`S / R` has ramification index two while $`T / U` has degree two. -/
 theorem isUnramifiedIn_of_finrank_le_of_under_ramificationIdx_eq_one [Module.Finite S T]
     {U : Type*} [CommRing U] [IsDomain U] [Algebra R U] [Algebra U T] [IsScalarTower R U T]
     [Module.Finite U T] [Module.Flat U T] (q : Ideal S) [q.IsPrime]
@@ -202,13 +207,15 @@ variable {A R S : Type*} [CommRing A] [CommRing R] [IsDedekindDomain R] [CommRin
 -- Source. Recovered from the retired PR #5538, at commit
 -- 70421db267d9bd6252256f873d27e99e739a931c.
 
-/-- **Unramifiedness descends to a subring.** If an ideal `I` of the base `A` is unramified in `S`,
-then every prime of an intermediate ring `R` lying over `I` is unramified over `A`. The direction
-is descent, not ascent: the hypothesis is upstairs and the conclusion downstairs.
+/-- *Unramifiedness descends to a subring.* If an ideal {lean}`I` of the base {lean}`A` is
+unramified in {lean}`S`, then every prime of an intermediate ring {lean}`R` lying over {lean}`I` is
+unramified over {lean}`A`. The direction is descent, not ascent: the hypothesis is upstairs and the
+conclusion downstairs.
 
-`A` and `I` are arbitrary; the hypotheses that carry the argument are the ambient ones on `R` and
-`S`. Its number-field instance is `NumberField.isUnramifiedAway_of_intermediateField`, which
-quantifies it over the places outside a finite set. -/
+{lean}`A` and {lean}`I` are arbitrary; the hypotheses that carry the argument are the ambient ones
+on {lean}`R` and {lean}`S`. Its number-field instance is
+{name (scope := "TauCeti.NumberTheory.NumberField.Unramified.Tower")}`NumberField.isUnramifiedAway_of_intermediateField`,
+which quantifies it over the places outside a finite set. -/
 theorem isUnramifiedAt_of_isUnramifiedIn {I : Ideal A} (hur : Algebra.IsUnramifiedIn S I)
     (𝔮 : Ideal R) [𝔮.IsPrime] [𝔮.LiesOver I] :
     Algebra.IsUnramifiedAt A 𝔮 := by

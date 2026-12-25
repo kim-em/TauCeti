@@ -9,38 +9,42 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.SmoothNumbers.Count
 import TauCeti.Analysis.Normed.Group.SummableNormInvRpow
 import TauCeti.NumberTheory.SmoothNumbers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rankin's upper bound for the number of smooth integers
 
-Rankin's trick bounds the number `Ψ(x, y)` of `y`-smooth positive integers up to `x` by a finite
-Euler product: for every real `x ≥ 0` and every `σ > 0`,
+Rankin's trick bounds the number $`\Psi(x, y)` of $`y`-smooth positive integers up to $`x` by a
+finite Euler product: for every real $`x \ge 0` and every $`\sigma > 0`,
 
-  `Ψ(x, y) ≤ x ^ σ * ∏_{p ≤ y} (1 - p ^ (-σ))⁻¹`.
+  $`\Psi(x, y) \le x^{\sigma} \cdot \prod_{p \le y} (1 - p^{-\sigma})^{-1}`.
 
-The exponent `σ` is a free parameter, and the bound is valid for every `σ > 0`, with no condition
-`σ > 1`, because only the finitely many primes `p ≤ y` occur (the Euler product is
-`TauCeti.hasSum_rpow_neg_smoothNumbers`).
+The exponent $`\sigma` is a free parameter, and the bound is valid for every $`\sigma > 0`, with no
+condition $`\sigma > 1`, because only the finitely many primes $`p \le y` occur (the Euler product
+is {name}`TauCeti.hasSum_rpow_neg_smoothNumbers`).
 
-For `0 ≤ x < 1` the count `Ψ(x, y)` is zero and the bound says nothing. For `x > 1`, decreasing `σ`
-makes `x ^ σ` smaller and every factor of the product larger, so to use the bound one chooses `σ`
-to balance the two. At `σ = 1` the right side is `x ∏_{p ≤ y} (1 - 1 / p)⁻¹ ≥ x`, which is no
-better than `Ψ(x, y) ≤ x`; for `x > 1` the bound only helps for `σ < 1`. For `y > 1` and
-`σ = 1 - c / log y` with a constant `0 < c < log y`, so that `0 < σ < 1`, one has
-`p ^ (-σ) ≤ e ^ c / p` for all primes `p ≤ y`; if moreover `c < log 2`, then `e ^ c / p < 1` for
-every prime and each factor of the product is at most `(1 - e ^ c / p)⁻¹`, while
-`x ^ σ = x * exp (-c log x / log y)` for `x > 1` gains a factor exponentially small in
-`log x / log y`.
+For $`0 \le x < 1` the count $`\Psi(x, y)` is zero and the bound says nothing. For $`x > 1`,
+decreasing $`\sigma` makes $`x^{\sigma}` smaller and every factor of the product larger, so to use
+the bound one chooses $`\sigma` to balance the two. At $`\sigma = 1` the right side is
+$`x \prod_{p \le y} (1 - 1 / p)^{-1} \ge x`, which is no better than $`\Psi(x, y) \le x`; for
+$`x > 1` the bound only helps for $`\sigma < 1`. For $`y > 1` and $`\sigma = 1 - c / \log y` with a
+constant $`0 < c < \log y`, so that $`0 < \sigma < 1`, one has $`p^{-\sigma} \le e^c / p` for all
+primes $`p \le y`; if moreover $`c < \log 2`, then $`e^c / p < 1` for every prime and each factor of
+the product is at most $`(1 - e^c / p)^{-1}`, while $`x^{\sigma} = x \exp(-c \log x / \log y)` for
+$`x > 1` gains a factor exponentially small in $`\log x / \log y`.
 
 ## Main results
 
-* `Nat.smoothNumbersUpTo_card_le_rpow_mul_prod`: Rankin's bound for `Nat.smoothNumbersUpTo N k`,
-  at natural cutoffs.
-* `TauCeti.smoothCount_le_rpow_mul_prod`: Rankin's bound for `Ψ(x, y)`, at real cutoffs.
+* {forward}`Nat.smoothNumbersUpTo_card_le_rpow_mul_prod`: Rankin's bound for
+  {forward_lean}`Nat.smoothNumbersUpTo N k`, at natural cutoffs.
+* {forward}`TauCeti.smoothCount_le_rpow_mul_prod`: Rankin's bound for $`\Psi(x, y)`, at real
+  cutoffs.
 
 ## References
 
-* A. Hildebrand, G. Tenenbaum, *Integers without large prime factors*, J. Théor. Nombres
+* A. Hildebrand, G. Tenenbaum, _Integers without large prime factors_, J. Théor. Nombres
   Bordeaux 5 (1993), 411–484, equation (1.3).
 -/
 
@@ -48,8 +52,9 @@ public section
 
 open Finset
 
-/-- **Rankin's bound at natural cutoffs.** For `σ > 0`, the number of positive integers up to `N`
-all of whose prime factors are less than `k` is at most `N ^ σ * ∏_{p < k} (1 - p ^ (-σ))⁻¹`. -/
+/-- *Rankin's bound at natural cutoffs.* For $`\sigma > 0`, the number of positive integers up to
+{lean}`N` all of whose prime factors are less than {lean}`k` is at most
+$`N^{\sigma} \cdot \prod_{p < k} (1 - p^{-\sigma})^{-1}`. -/
 theorem Nat.smoothNumbersUpTo_card_le_rpow_mul_prod (N k : ℕ) {σ : ℝ} (hσ : 0 < σ) :
     (#(Nat.smoothNumbersUpTo N k) : ℝ) ≤
       (N : ℝ) ^ σ * ∏ p ∈ k.primesBelow, (1 - (p : ℝ) ^ (-σ))⁻¹ := by
@@ -71,9 +76,10 @@ theorem Nat.smoothNumbersUpTo_card_le_rpow_mul_prod (N k : ℕ) {σ : ℝ} (hσ 
 
 namespace TauCeti
 
-/-- **Rankin's bound.** For `x ≥ 0` and `σ > 0`, the number `Ψ(x, y)` of `y`-smooth positive
-integers up to `x` is at most `x ^ σ * ∏_{p ≤ y} (1 - p ^ (-σ))⁻¹`, the product being over the
-primes `p < ⌊y⌋₊ + 1`. -/
+/-- *Rankin's bound.* For $`x \ge 0` and $`\sigma > 0`, the number $`\Psi(x, y)` of {lean}`y`-smooth
+positive integers up to {lean}`x` is at most
+$`x^{\sigma} \cdot \prod_{p \le y} (1 - p^{-\sigma})^{-1}`, the product being over the primes
+$`p < \lfloor y\rfloor_+ + 1`. -/
 theorem smoothCount_le_rpow_mul_prod {x σ : ℝ} (hx : 0 ≤ x) (hσ : 0 < σ) (y : ℝ) :
     (smoothCount x y : ℝ) ≤
       x ^ σ * ∏ p ∈ (⌊y⌋₊ + 1).primesBelow, (1 - (p : ℝ) ^ (-σ))⁻¹ := by

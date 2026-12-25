@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.RamificationInertia.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete splitting is trivial ramification and inertia
@@ -16,33 +19,34 @@ domains: a prime has as many primes above it as the degree allows exactly when e
 is unramified with trivial residue extension.
 
 The Galois form, where the count is compared with the order of the Galois group, is in
-`TauCeti/NumberTheory/RamificationInertia/Galois.lean`. No Galois hypothesis is needed here:
-the fundamental identity alone forces each summand `e * f` down to `1`.
+{module -checked}`TauCeti.NumberTheory.RamificationInertia.Galois`. No Galois hypothesis is needed
+here: the fundamental identity alone forces each summand $`e \cdot f` down to $`1`.
 
 ## Main results
 
-* `Ideal.ramificationIdx_eq_one_and_inertiaDeg_eq_one_of_ncard_primesOver_eq_finrank` — a maximal
-  count of primes above `P` makes `e = f = 1` at each of them.
-* `Ideal.ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inertiaDeg_eq_one` —
-  the count is maximal exactly when `e = f = 1` at every prime above `P`.
-* `Ideal.bijective_algebraMap_quotient_of_ncard_primesOver_eq_finrank` —
-  for `P` maximal, the same count makes the residue map `R ⧸ P → S ⧸ Q` bijective.
-* `Ideal.ncard_primesOver_eq_finrank_tower_bot` — in a tower `R → S → T`, a maximal count of
-  primes of `T` above `P` forces a maximal count of primes of `S` above `P`: complete splitting
-  descends to subextensions.
-* `Ideal.ncard_primesOver_eq_finrank_tower_top` — in the same tower, it also forces a maximal
-  count of primes of `T` above each prime of `S` above `P`.
+* {forward}`Ideal.ramificationIdx_eq_one_and_inertiaDeg_eq_one_of_ncard_primesOver_eq_finrank` — a
+  maximal count of primes above $`P` makes $`e = f = 1` at each of them.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inertiaDeg_eq_one`
+  — the count is maximal exactly when $`e = f = 1` at every prime above $`P`.
+* {forward}`Ideal.bijective_algebraMap_quotient_of_ncard_primesOver_eq_finrank` —
+  for $`P` maximal, the same count makes the residue map $`R / P \to S / Q` bijective.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_tower_bot` — in a tower $`R \to S \to T`, a maximal
+  count of primes of $`T` above $`P` forces a maximal count of primes of $`S` above $`P`: complete
+  splitting descends to subextensions.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_tower_top` — in the same tower, it also forces a
+  maximal count of primes of $`T` above each prime of $`S` above $`P`.
 
 ## Provenance
 
 Built directly on Mathlib's fundamental identity for finite flat extensions of domains
-(`Ideal.sum_ramification_inertia_eq_finrank`). The residue-field consequence additionally uses
+({name}`Ideal.sum_ramification_inertia_eq_finrank`). The residue-field consequence additionally uses
 Mathlib's identification of the inertia degree with the rank of the residue extension
-(`Ideal.inertiaDeg_eq_of_isMaximal`) and its characterisation of rank-one algebras over a field
-(`Algebra.finrank_eq_one_iff_bijective_algebraMap`). The descent to subextensions uses the
-multiplicativity of ramification indices and inertia degrees in towers
-(`Ideal.ramificationIdx_tower`, `Ideal.inertiaDeg_tower`) and lying over
-(`Ideal.nonempty_primesOver`); the passage to the top of a tower uses the same multiplicativity.
+({name}`Ideal.inertiaDeg_eq_of_isMaximal`) and its characterisation of rank-one algebras over a
+field ({name}`Algebra.finrank_eq_one_iff_bijective_algebraMap`). The descent to subextensions uses
+the multiplicativity of ramification indices and inertia degrees in towers
+({name}`Ideal.ramificationIdx_tower`, {name}`Ideal.inertiaDeg_tower`) and lying over
+({name}`Ideal.nonempty_primesOver`); the passage to the top of a tower uses the same
+multiplicativity.
 -/
 
 public section
@@ -51,9 +55,10 @@ open Ideal Module
 
 namespace Ideal
 
-/-- **A maximal count of primes above `P` forces `e = f = 1`.** If the number of primes of `S`
-lying over a prime `P` of `R` equals the rank of `S` over `R`, then each such prime is unramified
-over `P` and has trivial inertia degree. No Galois hypothesis is needed. -/
+/-- *A maximal count of primes above {lean}`P` forces $`e = f = 1`.* If the number of primes of
+{lean}`S` lying over a prime {lean}`P` of {lean}`R` equals the rank of {lean}`S` over {lean}`R`,
+then each such prime is unramified over {lean}`P` and has trivial inertia degree. No Galois
+hypothesis is needed. -/
 theorem ramificationIdx_eq_one_and_inertiaDeg_eq_one_of_ncard_primesOver_eq_finrank
     {R S : Type*} [CommRing R] [IsDomain R] [CommRing S] [Algebra R S] [Module.Finite R S]
     [Module.Flat R S] (P : Ideal R) (Q : Ideal S)
@@ -69,10 +74,12 @@ theorem ramificationIdx_eq_one_and_inertiaDeg_eq_one_of_ncard_primesOver_eq_finr
     Nat.one_le_of_lt (Nat.mul_pos (ramificationIdx_pos R q.val) (inertiaDeg_pos q.val R))).mp h.symm
     ⟨Q, ‹_›, ‹_›⟩ (Finset.mem_univ _)).symm
 
-/-- **The count criterion for complete splitting.** The number of primes of `S` lying over a
-prime `P` of `R` equals the rank of `S` over `R` exactly when every one of them has
-ramification index and inertia degree `1`. No Galois hypothesis is needed: both directions are the
-fundamental identity `∑ e * f = [S : R]`, a sum of positive terms indexed by those primes. -/
+/-- *The count criterion for complete splitting.* The number of primes of {lean}`S` lying over a
+prime {lean}`P` of {lean}`R` equals the rank of {lean}`S` over {lean}`R` exactly when every one of
+them has ramification index and inertia degree $`1`. No Galois hypothesis is needed: both directions
+are the fundamental identity $`\sum e \cdot f = [S : R]`, a sum of positive terms indexed by those
+primes.
+-/
 theorem ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inertiaDeg_eq_one
     {R S : Type*} [CommRing R] [IsDomain R] [CommRing S] [Algebra R S] [Module.Finite R S]
     [Module.Flat R S] (P : Ideal R) [P.IsPrime] :
@@ -86,9 +93,9 @@ theorem ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inerti
     Finset.sum_congr rfl fun q _ ↦ by rw [(h q.val q.property).1, (h q.val q.property).2, mul_one]]
   simp
 
-/-- **A maximal count of primes above `P` makes the residue extension trivial.** If `P` is maximal
-and the number of primes of `S` lying over `P` equals the rank of `S` over `R`, then the residue
-map `R ⧸ P → S ⧸ Q` is bijective. No Galois hypothesis is needed. -/
+/-- *A maximal count of primes above {lean}`P` makes the residue extension trivial.* If {lean}`P` is
+maximal and the number of primes of {lean}`S` lying over {lean}`P` equals the rank of {lean}`S` over
+{lean}`R`, then the residue map $`R / P \to S / Q` is bijective. No Galois hypothesis is needed. -/
 theorem bijective_algebraMap_quotient_of_ncard_primesOver_eq_finrank
     {R S : Type*} [CommRing R] [IsDomain R] [CommRing S] [Algebra R S] [Module.Finite R S]
     [Module.Flat R S] (P : Ideal R) [P.IsMaximal] (Q : Ideal S) [Q.IsPrime] [Q.LiesOver P]
@@ -99,11 +106,11 @@ theorem bijective_algebraMap_quotient_of_ncard_primesOver_eq_finrank
   rw [← Algebra.finrank_eq_one_iff_bijective_algebraMap, ← inertiaDeg_eq_of_isMaximal P Q]
   exact (ramificationIdx_eq_one_and_inertiaDeg_eq_one_of_ncard_primesOver_eq_finrank P Q hsplit).2
 
-/-- **Complete splitting descends to subextensions.** In a tower `R → S → T` of finite flat
-extensions, with `S → T` injective, if a prime `P` of `R` has as many primes above it in `T` as
-the rank of `T` allows, then it has as many primes above it in `S` as the rank of `S` allows.
-Every prime of `S` above `P` has a prime of `T` above it, and `e` and `f` are multiplicative in
-the tower. -/
+/-- *Complete splitting descends to subextensions.* In a tower $`R \to S \to T` of finite flat
+extensions, with $`S \to T` injective, if a prime {lean}`P` of {lean}`R` has as many primes above it
+in {lean}`T` as the rank of {lean}`T` allows, then it has as many primes above it in {lean}`S` as
+the rank of {lean}`S` allows. Every prime of {lean}`S` above {lean}`P` has a prime of {lean}`T`
+above it, and $`e` and $`f` are multiplicative in the tower. -/
 theorem ncard_primesOver_eq_finrank_tower_bot {R S T : Type*} [CommRing R] [IsDomain R]
     [CommRing S] [CommRing T] [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
     [Module.Finite R S] [Module.Flat R S] [Module.Finite R T] [Module.Flat R T] [Module.Flat S T]
@@ -120,10 +127,11 @@ theorem ncard_primesOver_eq_finrank_tower_bot {R S T : Type*} [CommRing R] [IsDo
   rw [inertiaDeg_tower (q := q)] at hf
   exact ⟨Nat.eq_one_of_mul_eq_one_right he, Nat.eq_one_of_mul_eq_one_right hf⟩
 
-/-- **Complete splitting passes to the top of a tower.** In a tower `R → S → T` of finite flat
-extensions of domains, if a prime `P` of `R` has as many primes above it in `T` as the rank of `T`
-allows, then so does every prime `p` of `S` above `P`, relative to `S`. Each prime of `T` above
-`p` lies over `P`, and `e` and `f` are multiplicative in the tower. -/
+/-- *Complete splitting passes to the top of a tower.* In a tower $`R \to S \to T` of finite flat
+extensions of domains, if a prime {lean}`P` of {lean}`R` has as many primes above it in {lean}`T` as
+the rank of {lean}`T` allows, then so does every prime {lean}`p` of {lean}`S` above {lean}`P`,
+relative to {lean}`S`. Each prime of {lean}`T` above {lean}`p` lies over {lean}`P`, and $`e` and
+$`f` are multiplicative in the tower. -/
 theorem ncard_primesOver_eq_finrank_tower_top {R S T : Type*} [CommRing R] [IsDomain R]
     [CommRing S] [IsDomain S] [CommRing T] [Algebra R S] [Algebra R T] [Algebra S T]
     [IsScalarTower R S T] [Module.Finite R T] [Module.Flat R T] [Module.Flat S T] (P : Ideal R)

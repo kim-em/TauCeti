@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 
+set_option doc.verso true
+
 /-!
 # Vandermonde ratios of theta-chain words
 
@@ -19,7 +21,8 @@ ratio of their Vandermonde products is bounded linearly in the number of entries
 controls variation of the Weyl dimensions used in choosing the level prime.
 
 The rank comparison comes from Levent Alpöge's [formalization of the Riemann hypothesis][alpoge],
-notably `Formalism.MainNotions.Sizes3b` and `Formalism.L2.SG.Pf.SzHypFam.aSz`.
+notably the source's size notions (Formalism.MainNotions.Sizes3b) and the source's auxiliary size
+lemma for hypothesis families (Formalism.L2.SG.Pf.SzHypFam.aSz).
 
 [alpoge]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
@@ -30,7 +33,7 @@ open Finset Real
 
 namespace TauCeti.ThetaLift
 
-/-- The linear terms from the gaps of length `4(d+1)` telescope to two boundary sums. -/
+/-- The linear terms from the gaps of length $`4(d+1)` telescope to two boundary sums. -/
 private theorem abs_sum_linear_gap_le {a : ℕ → ℝ} (ha : ∀ i, a i ∈ Set.Icc 0 1) (n d : ℕ) :
     |∑ i ∈ range (n - (d + 1)), (a (i + (d + 1)) - a i) / (4 * (d + 1))| ≤ 1 / 4 := by
   let e := d + 1
@@ -61,7 +64,7 @@ private theorem abs_sum_linear_gap_le {a : ℕ → ℝ} (ha : ∀ i, a i ∈ Set
   rw [← div_eq_mul_inv, div_le_iff₀ hden]
   exact h.trans_eq (by dsimp only [e]; push_cast; ring)
 
-/-- The log correction to a gap of length `4(d+1)` has total size at most a boundary term
+/-- The log correction to a gap of length $`4(d+1)` has total size at most a boundary term
 plus a summable quadratic error. -/
 private theorem abs_sum_log_gap_le {a : ℕ → ℝ} (ha : ∀ i, a i ∈ Set.Icc 0 1)
     (n d : ℕ) :
@@ -214,11 +217,11 @@ private theorem log_det_vandermonde_word {n : ℕ} {v : Fin n → ℝ} {l u : �
   simp only [Fin.cons_zero, Fin.cons_succ, ← log_neg_eq_log (u - v _), neg_sub]
   ring
 
-/-- **Vandermonde comparison for two theta-chain words.** The internal entries of each word
-are perturbations by at most one grid unit of the same four-spaced grid. The two common
-exterior entries lie at least one grid unit away from the allowed internal entries. Then
-the absolute Vandermonde ratio lies between `exp (-3 * n)` and `exp (3 * n)`, where `n` is the
-number of internal entries. The two exterior entries are put first in the matrix rows. -/
+/-- *Vandermonde comparison for two theta-chain words.* The internal entries of each word are
+perturbations by at most one grid unit of the same four-spaced grid. The two common exterior entries
+lie at least one grid unit away from the allowed internal entries. Then the absolute Vandermonde
+ratio lies between {lean}`exp (-3 * n)` and {lean}`exp (3 * n)`, where {lean}`n` is the number of
+internal entries. The two exterior entries are put first in the matrix rows. -/
 theorem abs_det_vandermonde_div_mem_Icc_of_words {n : ℕ} {a b : Fin n → ℝ} {c Δ l u : ℝ}
     (hΔ : 0 < Δ) (hlu : l ≠ u) (ha : ∀ i, a i ∈ Set.Icc 0 1) (hb : ∀ i, b i ∈ Set.Icc 0 1)
     (hl : ∀ i : Fin n, Δ ≤ c + Δ * (4 * (i : ℝ)) - l)

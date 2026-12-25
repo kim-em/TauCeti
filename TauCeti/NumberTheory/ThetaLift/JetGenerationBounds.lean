@@ -11,17 +11,19 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Degree and share bounds for integral theta generation
 
 The generation inequalities compare the degrees of two weights with the smallest deep level.
-The degree of a weight can grow like the exponential scale `b`, so it cannot be treated as
-polynomial in the scale parameter. The eighth power of `b` in the level absorbs the quadratic
+The degree of a weight can grow like the exponential scale $`b`, so it cannot be treated as
+polynomial in the scale parameter. The eighth power of $`b` in the level absorbs the quadratic
 degree costs, even after paying for the root-discriminant factor and the degree of the cover.
 
-The estimates use the degree and weight comparisons in Levent Alpöge's
-`GlobalTheory.RunDepth.DF_kaR_le` (`DegreeWeightKappaLePageBound.lean` in his
-[formalization of the Riemann hypothesis](https://github.com/leanprover-community/riemann-hypothesis)).
+The estimates use the degree and weight comparisons in Levent Alpöge's auxiliary lemma on the run
+depth (the file DegreeWeightKappaLePageBound.lean in his [formalization of the Riemann
+hypothesis](https://github.com/leanprover-community/riemann-hypothesis)).
 -/
 
 public section
@@ -141,23 +143,26 @@ private theorem jetGeneration_aux_bounds {u : ℝ} {R P T : ℝ≥0} (hu : 1 ≤
       _ = u ^ 2 := by ring
       _ ≤ _ := pow_le_pow_right₀ hu (by decide)
 
-/-- At large scales `b = exp (x ^ ε)`, a level `q` at least `b ^ 8` pays for the degree and share
-conditions for integral theta generation.
+/-- At large scales $`b = \exp (x^{\varepsilon})`, a level $`q` at least $`b^8` pays for the degree
+and share conditions for integral theta generation.
 
-The inputs are the root-discriminant factor `R`, the polynomial size bound `P` for the geometric
-inputs, the cover degree `T`, the constant `γ` of the cover condition (a fixed multiple of the
-rank), the degree `f = [F : ℚ]` of the totally real field, the number `m` of steps of the chain,
-and the number `n` (written `D_Y` in the source) in the level bound for `(n + 4) * D`. The degrees
-`D = DF(w_L)` and `Dκ = DF(κ)` may be as large as a polynomial multiple of `b`. The cutoff is
-uniform in all these inputs, given the common polynomial envelope `M * x ^ d`, the logarithmic
-bound for `R` and `b ^ 8 ≤ q`.
+The inputs are the root-discriminant factor $`R`, the polynomial size bound $`P` for the geometric
+inputs, the cover degree $`T`, the constant $`\gamma` of the cover condition (a fixed multiple of
+the rank), the degree $`f = [F : \mathbb{Q}]` of the totally real field, the number $`m` of steps of
+the chain, and the number $`n` (written $`D_Y` in the source) in the level bound for
+$`(n + 4) \cdot D`. The degrees $`D = \operatorname{DF}(w_L)` and
+$`D_\kappa = \operatorname{DF}(\kappa)` may be as large as a polynomial multiple of $`b`. The cutoff
+is uniform in all these inputs, given the common polynomial envelope $`M \cdot x^d`, the logarithmic
+bound for $`R` and $`b^8 \le q`.
 
-With the share `c = R * P * D ^ 2 / q`, the conclusions are, in order:
-* the cover and discriminant bounds against `b`: `P ^ 3 * T ^ 2 ≤ b` and `R * P ≤ b`;
-* the share bounds: `0 ≤ c ≤ b⁻¹ ^ 5`, `T * c * γ ≤ 1` and `f * m ^ 3 * R ^ 2 * c ≤ 1 / 2`;
-* the degree bounds against the level `q`: `R ^ 4 * P ^ 3 * D ^ 2 ≤ q`,
-  `T * γ * R * P * D ^ 2 ≤ q`, `(n + 4) * D ≤ q - 2`, `4 * D + 4 ≤ q`, `2 * Dκ + 2 < q` and
-  `D * (2 * √(2 * f * m)) < q`. -/
+With the share $`c = R \cdot P \cdot D^2 / q`, the conclusions are, in order:
+* the cover and discriminant bounds against $`b`: $`P^3 \cdot T^2 \le b` and $`R \cdot P \le b`;
+* the share bounds: $`0 \le c \le {b^{-1}}^5`, $`T \cdot c \cdot \gamma \le 1` and
+  $`f \cdot m^3 \cdot R^2 \cdot c \le 1 / 2`;
+* the degree bounds against the level $`q`: $`R^4 \cdot P^3 \cdot D^2 \le q`,
+  $`T \cdot \gamma \cdot R \cdot P \cdot D^2 \le q`, $`(n + 4) \cdot D \le q - 2`,
+  $`4 \cdot D + 4 \le q`, $`2 \cdot D_\kappa + 2 < q` and
+  $`D \cdot (2 \cdot \sqrt{2 \cdot f \cdot m}) < q`. -/
 theorem eventually_thetaJetGeneration_bounds {ε : ℝ} (hε : 0 < ε) (M d B : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ (R P T γ f m D : ℝ≥0) (n Dκ q : ℝ),
       log (R : ℝ) ≤ B * x ^ (ε / 5) * log x ^ 2 →

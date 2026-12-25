@@ -308,7 +308,8 @@ theorem complexEmbeddingOfSqrt_apply_algEquiv_of_apply_eq_neg (σ : K ≃ₐ[ℚ
 /-- *Naturality for the isomorphisms between presentations.* For presentations {lean}`θ` of
 {lean}`K` and {lean}`η` of {lean}`L` by square roots of the same negative integer {lean}`d`, the
 $`\mathbb{Q}`-algebra isomorphism $`e_{K,L} : K \to L` between them (that is,
-{name}`sqrtAlgEquiv` applied to these presentations) carries the distinguished embedding of {lean}`L` to that of {lean}`K`: $`\iota_L \circ e_{K,L} = \iota_K`. -/
+{name}`sqrtAlgEquiv` applied to these presentations) carries the distinguished embedding of
+{lean}`L` to that of {lean}`K`: $`\iota_L \circ e_{K,L} = \iota_K`. -/
 @[simp]
 theorem complexEmbeddingOfSqrt_sqrtAlgEquiv_apply (x : K) :
     haveI : Fact (¬ IsSquare d) := ⟨not_isSquare_of_neg hd⟩

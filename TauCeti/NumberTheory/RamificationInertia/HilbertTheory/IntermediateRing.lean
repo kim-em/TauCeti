@@ -12,19 +12,21 @@ public import TauCeti.RingTheory.Ideal.Pointwise
 import Mathlib.FieldTheory.PurelyInseparable.Tower
 import Mathlib.RingTheory.Finiteness.Quotient
 
+set_option doc.verso true
+
 /-!
 # Ramification indices below an intermediate invariant ring
 
-Let a finite group `G` act on a finite flat extension of domains `B/A`, with invariant
-ring `A`, and let `C` be the invariant ring of a subgroup `H`. Assume also that `B/C`
-is flat. At a maximal ideal `P` of `B` with separable residue extension over `A`,
-the ramification index of `P ∩ C` over `A` is
-`[I(P) : I(P) ∩ H]`. In particular that index is one exactly when `I(P) ≤ H`.
+Let a finite group $`G` act on a finite flat extension of domains $`B/A`, with invariant
+ring $`A`, and let $`C` be the invariant ring of a subgroup $`H`. Assume also that $`B/C`
+is flat. At a maximal ideal $`P` of $`B` with separable residue extension over $`A`,
+the ramification index of $`P \cap C` over $`A` is
+$`[I(P) : I(P) \cap H]`. In particular that index is one exactly when $`I(P) \le H`.
 This supplies the inertia part of the splitting dictionary for non-Galois intermediate rings.
 
-The division-free tower formula needs only that `H` is the Galois group of `B/C` and
+The division-free tower formula needs only that $`H` is the Galois group of $`B/C` and
 that its residue extension is separable; the base ring need not be a domain. The index
-formula additionally uses the invariant extension `B/A`. Residue separability is essential:
+formula additionally uses the invariant extension $`B/A`. Residue separability is essential:
 without it the inertia order is the ramification index times the inseparable residue degree.
 The general index formula below includes this inseparable residue degree and requires no
 residue separability.
@@ -33,10 +35,11 @@ prime, while requiring separability only at that prime.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, including Exercise 4.
-* G. J. Janusz, *Algebraic Number Fields*, Chapter I.
-* These results generalize Tau Ceti's `NumberField.ramificationIdx_under_eq_one_iff_inertia_le`
-  in `TauCeti/NumberTheory/NumberField/Inertia.lean` to intermediate invariant rings.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, including Exercise 4.
+* G. J. Janusz, _Algebraic Number Fields_, Chapter I.
+* These results generalize Tau Ceti's
+  {name (scope := "TauCeti.NumberTheory.NumberField.Inertia")}`NumberField.ramificationIdx_under_eq_one_iff_inertia_le`
+  in {module -checked}`TauCeti.NumberTheory.NumberField.Inertia` to intermediate invariant rings.
 -/
 
 public section
@@ -95,7 +98,7 @@ theorem ramificationIdx_under_eq_relIndex_inertia (P : Ideal B) [P.IsMaximal]
     ← hmul] at hidx
   exact Nat.eq_of_mul_eq_mul_right Nat.card_pos hidx.symm
 
-/-- The prime below `P` in an intermediate invariant ring has ramification index one
+/-- The prime below {lean}`P` in an intermediate invariant ring has ramification index one
 exactly when every inertia element fixes that ring. -/
 theorem ramificationIdx_under_eq_one_iff_inertia_le (P : Ideal B) [P.IsMaximal]
     (H : Subgroup G) (C : Type*) [CommRing C] [IsDomain C]
@@ -106,8 +109,8 @@ theorem ramificationIdx_under_eq_one_iff_inertia_le (P : Ideal B) [P.IsMaximal]
   have : Finite G := IsGaloisGroup.finite G A B
   rw [ramificationIdx_under_eq_relIndex_inertia P H C, Subgroup.relIndex_eq_one]
 
-/-- The ramification index below a translate of `Q` is the relative index of the conjugate
-inertia group. Separability is required only for the selected residue extension at `Q`; the
+/-- The ramification index below a translate of {lean}`Q` is the relative index of the conjugate
+inertia group. Separability is required only for the selected residue extension at {lean}`Q`; the
 group action transports it to every translate. -/
 theorem ramificationIdx_under_smul_eq_relIndex_inertia (Q : Ideal B) [Q.IsMaximal]
     (H : Subgroup G) (C : Type*) [CommRing C] [IsDomain C]

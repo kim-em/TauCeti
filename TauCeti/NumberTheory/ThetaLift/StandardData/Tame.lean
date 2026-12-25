@@ -11,34 +11,43 @@ public import TauCeti.NumberTheory.ThetaLift.StandardData.Basic
 import TauCeti.Topology.Algebra.Support.Extend
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.Instances.Matrix.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy and compact support of standard data
 
-Let `O` be a subring of a commutative topological ring `A`, such as the integers of a finite
+Let $`O` be a subring of a commutative topological ring $`A`, such as the integers of a finite
 product of non-archimedean local fields. The standard row and column data of an integral matrix
-`s` are extended by zero from integral matrices. They are locally constant when `O` is open and
-the character `χ` of `O` is locally constant, and compactly supported when `O` is compact.
+$`s` are extended by zero from integral matrices. They are locally constant when $`O` is open and
+the character $`\chi` of $`O` is locally constant, and compactly supported when $`O` is compact.
 
 A tame character is locally constant: its inverse on units is inflated from a character of the
 residue ring along the reduction modulo a uniformizer, which is locally constant
-(`MulChar.isLocallyConstant_of_comp_eq_inv`, `TauCeti.isLocallyConstant_of_ker_eq_span`).
+({name (scope := "TauCeti.NumberTheory.MulChar.LocallyConstant")}`MulChar.isLocallyConstant_of_comp_eq_inv`,
+{name (scope := "TauCeti.Topology.Algebra.Ring.Subring")}`TauCeti.isLocallyConstant_of_ker_eq_span`).
 
 ## Main results
 
-* `Subring.isLocallyConstant_standardRowDatum`, `Subring.isLocallyConstant_standardColDatum`:
-  the standard data of a locally constant character over an open subring are locally constant.
-* `Subring.hasCompactSupport_standardRowDatum`, `Subring.hasCompactSupport_standardColDatum`:
-  over a compact subring the standard data have compact support.
+* {forward}`Subring.isLocallyConstant_standardRowDatum`,
+  {forward}`Subring.isLocallyConstant_standardColDatum`: the standard data of a locally constant
+  character over an open subring are locally constant.
+* {forward}`Subring.hasCompactSupport_standardRowDatum`,
+  {forward}`Subring.hasCompactSupport_standardColDatum`: over a compact subring the standard data
+  have compact support.
 
 The support of the column datum consists of matrices with an integral left inverse by
-`Subring.exists_leftInverse_of_standardColDatum_ne_zero`.
+{name}`Subring.exists_leftInverse_of_standardColDatum_ne_zero`.
 
 ## References
 
-These results follow [ShortProof] and `New.stdColDatum_mem_schwartzBruhat`,
-`New.stdRowDatum_mem` in grh-lean @72fead1, `grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean`
+These results follow \[ShortProof\] and
+[New.stdColDatum\_mem\_schwartzBruhat][LineGaussSums-187], the source's membership lemma for the
+standard row datum in grh-lean @72fead1, the file grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean
 (Apache 2.0). Here the primitivity of the residue character is not needed.
+
+[LineGaussSums-187]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean#L187
 -/
 
 public section

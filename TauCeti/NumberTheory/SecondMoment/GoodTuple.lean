@@ -11,50 +11,57 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Data.Fintype.BigOperators
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good tuples of labels and their weight
 
-Let `k_w`, for `w` in a finite set `ι` with `f` elements, be finite fields with `q` elements, and
-give every monic polynomial of degree `r` over `k_w` the weight `(1 - r / q) / q ^ r`, and a tuple
-of such polynomials, one over each `k_w`, the product of their weights. For `M : ℕ`, a tuple of
-labels is *good* if every label is allowed for `M` (`TauCeti.SecondMoment.IsAllowedLabel`) and
-some label is a primitive polynomial (`Polynomial.IsPrimitivePolynomial`).
+Let $`k_w`, for $`w` in a finite set $`\iota` with $`f` elements, be finite fields with $`q`
+elements, and give every monic polynomial of degree $`r` over $`k_w` the weight
+$`(1 - r / q) / q^r`, and a tuple of such polynomials, one over each $`k_w`, the product of their
+weights. For $`M : \mathbb{N}`, a tuple of labels is _good_ if every label is allowed for $`M`
+({name}`TauCeti.SecondMoment.IsAllowedLabel`) and some label is a primitive polynomial
+({name}`Polynomial.IsPrimitivePolynomial`).
 
-This file shows that, for `M ≠ 0`, `0 < r`, `(1 + M + 2r) / q ≤ ε ≤ 1` and
-`2r (2r log q + 1) L ≤ f`, the good tuples of degree `r` miss a total weight of at most
-`f ε + exp(-L)`. The allowed labels at one place weigh at least `1 - ε`
-(`TauCeti.SecondMoment.one_sub_le_ncard_isAllowedLabel_mul`), and the monic polynomials at one place
-that are not primitive weigh at most `exp(-u)` with `u = 1 / (2r (2r log q + 1))`
-(`TauCeti.SecondMoment.ncard_monic_not_isPrimitivePolynomial_mul_le_exp`). The good tuples are the
-tuples of allowed labels less those in which no label is primitive, so they weigh at least
-`(1 - ε) ^ f - exp(-u) ^ f ≥ 1 - f ε - exp(-L)`.
+This file shows that, for $`M \ne 0`, $`0 < r`, $`(1 + M + 2r) / q \le \varepsilon \le 1` and
+$`2r (2r \log q + 1) L \le f`, the good tuples of degree $`r` miss a total weight of at most
+$`f \varepsilon + \exp(-L)`. The allowed labels at one place weigh at least $`1 - \varepsilon`
+({name}`TauCeti.SecondMoment.one_sub_le_ncard_isAllowedLabel_mul`), and the monic polynomials at one
+place that are not primitive weigh at most $`\exp(-u)` with $`u = 1 / (2r (2r \log q + 1))`
+({forward}`TauCeti.SecondMoment.ncard_monic_not_isPrimitivePolynomial_mul_le_exp`). The good tuples
+are the tuples of allowed labels less those in which no label is primitive, so they weigh at least
+$`(1 - \varepsilon)^f - \exp(-u)^f \ge 1 - f \varepsilon - \exp(-L)`.
 
-The labels index characters of `GL_r` over finite fields, and in the second moment of Poincaré
-series the weight `(1 - r / q) / q ^ r` is a lower bound for the coefficient at the identity of the
-central idempotent of the character of a label; the weight bound here is the arithmetic part of
-the bound for the share of the bad characters.
+The labels index characters of $`\operatorname{GL}_r` over finite fields, and in the second moment
+of Poincaré series the weight $`(1 - r / q) / q^r` is a lower bound for the coefficient at the
+identity of the central idempotent of the character of a label; the weight bound here is the
+arithmetic part of the bound for the share of the bad characters.
 
 ## Main definitions
 
-* `TauCeti.SecondMoment.IsGoodTuple M c`: every `c w` is an allowed label for `M` and some `c w`
-  is primitive.
+* {forward}`TauCeti.SecondMoment.IsGoodTuple` applied to $`M` and $`c`: every $`c(w)` is an allowed
+  label for $`M` and some $`c(w)` is primitive.
 
 ## Main results
 
-* `TauCeti.SecondMoment.ncard_monic_not_isPrimitivePolynomial_mul_le_exp`: the monic polynomials of
-  degree `r` that are not primitive weigh at most `exp(-1 / (2r (2r log q + 1)))`.
-* `TauCeti.SecondMoment.one_sub_ncard_isGoodTuple_mul_le`: the good tuples of degree `r` miss a
-  total weight of at most `f ε + exp(-L)`.
+* {forward}`TauCeti.SecondMoment.ncard_monic_not_isPrimitivePolynomial_mul_le_exp`: the monic
+  polynomials of degree $`r` that are not primitive weigh at most
+  $`\exp(-1 / (2r (2r \log q + 1)))`.
+* {forward}`TauCeti.SecondMoment.one_sub_ncard_isGoodTuple_mul_le`: the good tuples of degree $`r`
+  miss a total weight of at most $`f \varepsilon + \exp(-L)`.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields* (1983), ch. 3, for the counts of squarefree and
+* R. Lidl and H. Niederreiter, _Finite Fields_ (1983), ch. 3, for the counts of squarefree and
   primitive polynomials over a finite field.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `New/Spanning/MainTerm/BadTypes.lean`
-  (`New.card_not_primitive_mul_le`, `New.re_coeff_one_sub_sum_tupleIdem_le`), for the statements
-  and the argument.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file [New/Spanning/MainTerm/BadTypes.lean][BadTypes]
+  (the source's count of the non-primitive polynomials, the source's bound on the weight of the
+  tuples), for the statements and the argument.
+
+[BadTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/BadTypes.lean
 -/
 
 public section
@@ -67,10 +74,10 @@ section Primitive
 
 variable {K : Type*} [Field K] [Finite K]
 
-/-- **The monic polynomials that are not primitive weigh little.** Over a finite field with `q`
-elements, let each polynomial of degree `r` have weight `(1 - r / q) / q ^ r`. Then the monic
-polynomials of degree `r` that are not primitive have total weight at most
-`exp(-1 / (2r (2r log q + 1)))`. No bound `1 < r < q` is needed: for `r > q` the weight is
+/-- *The monic polynomials that are not primitive weigh little.* Over a finite field with $`q`
+elements, let each polynomial of degree {lean}`r` have weight $`(1 - r / q) / q^r`. Then the monic
+polynomials of degree {lean}`r` that are not primitive have total weight at most
+$`\exp(-1 / (2r (2r \log q + 1)))`. No bound $`1 < r < q` is needed: for $`r > q` the weight is
 negative. -/
 theorem ncard_monic_not_isPrimitivePolynomial_mul_le_exp (r : ℕ) :
     {f : K[X] | f.Monic ∧ f.natDegree = r ∧ ¬f.IsPrimitivePolynomial}.ncard *
@@ -91,13 +98,13 @@ section Tuple
 
 variable {ι : Type*} {K : ι → Type*} [∀ w, Field (K w)]
 
-/-- A tuple `c` of polynomials, one over each field `K w`, is *good* for `M : ℕ` if every `c w`
-is an allowed label for `M` (monic and squarefree, with nonzero constant term and no root `x`
-with `x ^ M = 1`) and some `c w` is a primitive polynomial. -/
+/-- A tuple {lean}`c` of polynomials, one over each field $`K(w)`, is _good_ for $`M : \mathbb{N}`
+if every $`c(w)` is an allowed label for {lean}`M` (monic and squarefree, with nonzero constant term
+and no root $`x` with $`x^M = 1`) and some $`c(w)` is a primitive polynomial. -/
 def IsGoodTuple (M : ℕ) (c : ∀ w, (K w)[X]) : Prop :=
   (∀ w, IsAllowedLabel M (c w)) ∧ ∃ w, (c w).IsPrimitivePolynomial
 
-/-- Unfolding `TauCeti.SecondMoment.IsGoodTuple`. -/
+/-- Unfolding {name}`TauCeti.SecondMoment.IsGoodTuple`. -/
 theorem isGoodTuple_iff {M : ℕ} {c : ∀ w, (K w)[X]} :
     IsGoodTuple M c ↔ (∀ w, IsAllowedLabel M (c w)) ∧ ∃ w, (c w).IsPrimitivePolynomial :=
   Iff.rfl
@@ -112,9 +119,9 @@ theorem finite_setOf_natDegree_eq_and_isGoodTuple (M r : ℕ) :
 
 variable [Fintype ι] [∀ w, Finite (K w)]
 
-/-- The good tuples of degree `r` are the tuples of allowed labels of degree `r` less those in
-which no label is primitive, so their number is the product of the numbers of allowed labels less
-at most the product of the numbers of non-primitive monic polynomials. -/
+/-- The good tuples of degree {lean}`r` are the tuples of allowed labels of degree {lean}`r` less
+those in which no label is primitive, so their number is the product of the numbers of allowed
+labels less at most the product of the numbers of non-primitive monic polynomials. -/
 private lemma prod_ncard_le_ncard_isGoodTuple_add (M r : ℕ) :
     ∏ w, ({f : (K w)[X] | f.natDegree = r ∧ IsAllowedLabel M f}.ncard : ℝ) ≤
       {c : ∀ w, (K w)[X] | (∀ w, (c w).natDegree = r) ∧ IsGoodTuple M c}.ncard +
@@ -156,19 +163,19 @@ private lemma prod_ncard_le_ncard_isGoodTuple_add (M r : ℕ) :
     exact Nat.add_le_add_left (Finset.prod_le_prod fun w _ ↦ hB w) _
   exact_mod_cast hcount
 
-/-- The weight `(1 - r / q) / q ^ r` is nonnegative when `(1 + M + 2r) / q ≤ 1`. -/
+/-- The weight $`(1 - r / q) / q^r` is nonnegative when $`(1 + M + 2r) / q \le 1`. -/
 private lemma weight_nonneg {q : ℝ} {M r : ℕ} (hq : 0 < q) (h : (1 + M + 2 * r) / q ≤ 1) :
     0 ≤ (1 - r / q) / q ^ r := by
   have hMr : (1 + M + 2 * r : ℝ) ≤ q := (div_le_one hq).mp h
   have hrq : (r : ℝ) / q ≤ 1 := (div_le_one hq).mpr (by linarith [M.cast_nonneg (α := ℝ)])
   exact div_nonneg (by linarith) (by positivity)
 
-/-- **The good tuples carry almost all the weight.** Let `K w`, for `w` in a finite set `ι` with
-`f` elements, be finite fields with `q` elements. Give every polynomial of degree `r` the weight
-`(1 - r / q) / q ^ r`, and a tuple of polynomials, one over each `K w`, the product
-`((1 - r / q) / q ^ r) ^ f` of their weights. If `M ≠ 0`, `0 < r`, `(1 + M + 2r) / q ≤ ε ≤ 1` and
-`2r (2r log q + 1) L ≤ f`, then the good tuples of degree `r` have total weight at least
-`1 - (f ε + exp(-L))`. -/
+/-- *The good tuples carry almost all the weight.* Let $`K(w)`, for $`w` in a finite set {lean}`ι`
+with $`f` elements, be finite fields with {lean}`q` elements. Give every polynomial of degree
+{lean}`r` the weight $`(1 - r / q) / q^r`, and a tuple of polynomials, one over each $`K(w)`, the
+product $`((1 - r / q) / q^r)^f` of their weights. If $`M \ne 0`, $`0 < r`,
+$`(1 + M + 2r) / q \le \varepsilon \le 1` and $`2r (2r \log q + 1) L \le f`, then the good tuples of
+degree {lean}`r` have total weight at least $`1 - (f \varepsilon + \exp(-L))`. -/
 theorem one_sub_ncard_isGoodTuple_mul_le {q M r : ℕ} {ε L : ℝ} (hK : ∀ w, Nat.card (K w) = q)
     (hM : M ≠ 0) (hr : 0 < r) (hε : (1 + M + 2 * r) / q ≤ ε) (hε1 : ε ≤ 1)
     (hL : 2 * r * (2 * r * Real.log q + 1) * L ≤ Fintype.card ι) :

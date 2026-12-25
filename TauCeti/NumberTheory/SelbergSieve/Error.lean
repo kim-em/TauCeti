@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.SelbergSieve
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Absolute remainders of squared sieve weights
 

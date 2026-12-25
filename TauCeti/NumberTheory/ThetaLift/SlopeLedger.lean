@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.FrobeniusRiesz.CharacterAverage
 
+set_option doc.verso true
+
 /-!
 # Main terms in the slope comparison for theta chains
 
@@ -17,13 +19,15 @@ comparison for each word, the bulk divisibility and the type-prime contributions
 also cancel, leaving only the net gain, the main term and the error budgets.
 
 The main-term identity is Levent Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.key_identity`
+[Formalism.RankGapBounds.WeightedMeanData.Data.key\_identity][key-170]
 in [`WeightedMeanData.lean`][key-identity]. The slope comparison follows
-`Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement`
+[Formalism.LFunctionChainParameters.WeightedSlopeBounds.each\_unit\_bound\_statement][slope-175]
 in [`LevelOfCongruence.lean`][slope-comparison].
 
 [key-identity]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/RankGapProofs/WeightedMeanData.lean
 [slope-comparison]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean
+[key-170]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/RankGapProofs/WeightedMeanData.lean#L170
+[slope-175]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean#L175
 -/
 
 public section
@@ -36,10 +40,10 @@ namespace MonoidHom
 variable {N : ℕ} [NeZero N] {G : Type*} [Group G] [Fintype G]
 
 open scoped Classical in
-/-- The sum of the Frobenius main terms over the lifts `J` and top places `S` equals
-Stirling's main term minus the CM period and the main term of the level-prime bound.
-Here `rd` is the root discriminant and `dlog` is the real part of the quadratic
-logarithmic derivative at `1`. The caps need only be nonzero on the quadratic kernel. -/
+/-- The sum of the Frobenius main terms over the lifts {lean}`J` and top places {lean}`S` equals
+Stirling's main term minus the CM period and the main term of the level-prime bound. Here {lean}`rd`
+is the root discriminant and $`\operatorname{dlog}` is the real part of the quadratic logarithmic
+derivative at $`1`. The caps need only be nonzero on the quadratic kernel. -/
 theorem sum_frobeniusRieszMainTerm_re_eq_stirling_sub_level
     (f : (ZMod N)ˣ →* G) (q : G →* ℂˣ) {ι κ : Type*}
     (J : Finset ι) (S : Finset κ) (a : κ → ℝ) (w : ι → G → ℝ) {rd : ℝ}
@@ -80,16 +84,16 @@ theorem sum_frobeniusRieszMainTerm_re_eq_stirling_sub_level
 
 open scoped Classical in
 /-- Combine the source, division, level-prime, type-prime, frame and local-loss bounds
-in a theta-chain slope comparison. The frame input is already bounded by `E₈ + E₉`;
+in a theta-chain slope comparison. The frame input is already bounded by $`E_8 + E_9`;
 the conclusion bounds the restricted prime sum minus its actual Frobenius main term.
 
-`J` indexes the lifts, `S` the top places, and `W` the words of one translate. `src` and
-`divided` are the source slopes before and after division, `height` bounds the pairing
-height, and `target` is the target dual slope. `bulk` is the bulk divisibility;
-`typeCost` and `loss` are the type-prime cost and remaining source loss at each word.
-`logType` is the logarithm of the product of the type primes. Only words of
-positive rank enter the comparison. `primeSum` is the restricted sum over all
-top places and lifts, compared with `gain` by the local-loss bound. -/
+{lean}`J` indexes the lifts, {lean}`S` the top places, and {lean}`W` the words of one translate.
+{lean}`src` and {lean}`divided` are the source slopes before and after division, {lean}`height`
+bounds the pairing height, and {lean}`target` is the target dual slope. {lean}`bulk` is the bulk
+divisibility; {lean}`typeCost` and {lean}`loss` are the type-prime cost and remaining source loss at
+each word. {lean}`logType` is the logarithm of the product of the type primes. Only words of
+positive rank enter the comparison. {lean}`primeSum` is the restricted sum over all top places and
+lifts, compared with {lean}`gain` by the local-loss bound. -/
 theorem sub_sum_frobeniusRieszMainTerm_re_le_of_slope_bounds
     (f : (ZMod N)ˣ →* G) (q : G →* ℂˣ) {ι κ ω : Type*}
     (J : Finset ι) (S : Finset κ) (W : Finset ω) (a : κ → ℝ) (w : ι → G → ℝ)

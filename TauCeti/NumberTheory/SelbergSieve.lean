@@ -10,17 +10,20 @@ public import Mathlib.NumberTheory.SelbergSieve
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.NatDivisors
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized finite Selberg weights
 
-For a Mathlib bounding sieve and a real cutoff, the normalized upper-divisor sum gives
-weights whose quadratic main term is the reciprocal truncated sum of `selbergTerms`.
-This identity includes a zero normalizer: totalized weights and the main term are then zero.
-Normalization at one and the finite upper bound still require a cutoff containing one.
-The weights are supported on divisors of the sieving product within the inclusive cutoff.
-Every weight has absolute value at most one, and no weight normalized at one and supported
-within the cutoff has a smaller quadratic main term.
+For a Mathlib bounding sieve and a real cutoff, the normalized upper-divisor sum gives weights whose
+quadratic main term is the reciprocal truncated sum of
+{forward_lean (ns := BoundingSieve)}`selbergTerms`. This identity includes a zero normalizer:
+totalized weights and the main term are then zero. Normalization at one and the finite upper bound
+still require a cutoff containing one. The weights are supported on divisors of the sieving product
+within the inclusive cutoff. Every weight has absolute value at most one, and no weight normalized
+at one and supported within the cutoff has a smaller quadratic main term.
 
 The construction is adapted from Arend Mellendijk's Selberg sieve in PNT+.
 -/
@@ -214,8 +217,8 @@ theorem siftedSum_le_totalMass_div_truncatedSelbergSum_add_errSum
     s.siftedSum_le_mainSum_errSum_of_upperMoebius
       (lambdaSquared (s.selbergWeights z)) (upperMoebius_lambdaSquared _ (s.selbergWeights_one hz))
 
-/-- A divisor sum of `selbergTerms` over the sieving product splits along a divisor `d` and its
-coprime cofactor. -/
+/-- A divisor sum of {name}`selbergTerms` over the sieving product splits along a divisor {lean}`d`
+and its coprime cofactor. -/
 private theorem sum_divisors_prodPrimes_selbergTerms_eq_sum_sum (s : BoundingSieve) {d : ℕ}
     (hd : d ∣ s.prodPrimes) (p : ℕ → Prop) [DecidablePred p] :
     (∑ l ∈ s.prodPrimes.divisors, if p l then s.selbergTerms l else 0) =
@@ -230,8 +233,8 @@ private theorem sum_divisors_prodPrimes_selbergTerms_eq_sum_sum (s : BoundingSie
   rw [s.selbergTerms_isMultiplicative.map_mul_of_coprime
     ((hcop.coprime_dvd_left (dvd_of_mem_divisors ha)).coprime_dvd_right (dvd_of_mem_divisors hb))]
 
-/-- Dividing the upper-divisor sum at `d` by `ν(d)` stays below the truncated normalizer:
-replacing `d` by any of its divisors only enlarges the range of cofactors. -/
+/-- Dividing the upper-divisor sum at {lean}`d` by $`\nu(d)` stays below the truncated normalizer:
+replacing {lean}`d` by any of its divisors only enlarges the range of cofactors. -/
 private theorem nu_inv_mul_sum_le_truncatedSelbergSum (s : BoundingSieve) (z : ℝ) {d : ℕ}
     (hd : d ∣ s.prodPrimes) :
     (s.nu d)⁻¹ * (∑ l ∈ s.prodPrimes.divisors,

@@ -7,29 +7,38 @@ module
 
 public import TauCeti.RingTheory.Valuation.ColengthDvd
 import TauCeti.LinearAlgebra.Matrix.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruences for paired theta directions
 
 A block of directions of height one is distinguished at each end of a pairing. To make
-Frobenius-twisted pairings vanish modulo a scalar, one can scale a whole block or impose one
-linear congruence against a distinguished direction. These options have different costs on
-the two sides: the Frobenius allows the left modulus to be a root of the right modulus.
-`TauCeti.exists_colengthDvd_frobenius_pairing` gives coefficient submodules that enforce
-every nonexempt pairing with a weighted colength cost. The submodules can be intersected
-to impose constraints from several partners on the same directions before passing to valuations.
-`TauCeti.DirectionPairExempt` and `TauCeti.directionDeductionCost` describe which pairs
-are exempt and the resulting cost in powers of the source modulus.
-`TauCeti.directionDeductionCost_eq_unmarked` expresses marking as deletion of
-distinguished columns in the cost formula.
+Frobenius-twisted pairings vanish modulo a scalar, one can scale a whole block or impose one linear
+congruence against a distinguished direction. These options have different costs on the two sides:
+the Frobenius allows the left modulus to be a root of the right modulus.
+{forward}`TauCeti.exists_colengthDvd_frobenius_pairing` gives coefficient submodules that enforce
+every nonexempt pairing with a weighted colength cost. The submodules can be intersected to impose
+constraints from several partners on the same directions before passing to valuations.
+{forward}`TauCeti.DirectionPairExempt` and {forward}`TauCeti.directionDeductionCost` describe which
+pairs are exempt and the resulting cost in powers of the source modulus.
+{forward}`TauCeti.directionDeductionCost_eq_unmarked` expresses marking as deletion of distinguished
+columns in the cost formula.
 
-The allocation follows `New.exists_congruenceChoice_cost_eq_and_covers` and
-`New.exists_newDirection_dvd` in `grh/src/New/Derivatives/Divisibility/NullFrames.lean`.
-The exemption and cost follow `New.IsExemptPair` and `New.deductionTerm` in the same file,
-and the marked cost identity follows `New.deductionTerm_eraseHeightOne` in
-`grh/src/New/Derivatives/Divisibility/Count.lean` of grh-lean
+The allocation follows [New.exists\_congruenceChoice\_cost\_eq\_and\_covers][NullFrames-224] and
+the source's lemma that a new direction exists dividing as required in
+[grh/src/New/Derivatives/Divisibility/NullFrames.lean][NullFrames]. The exemption and cost follow
+the source's exempt-pair predicate (IsExemptPair in namespace New) and the source's deduction term
+in the same file, and the marked cost identity follows the source's lemma on the deduction term
+after erasing height one in [grh/src/New/Derivatives/Divisibility/Count.lean][Count] of grh-lean
 (https://github.com/lsernau/grh-lean) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[NullFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean
+[NullFrames-224]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean#L224
+[Count]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -44,7 +53,7 @@ section PairedDirections
 
 variable [Fintype n] {height : ι → ℕ}
 
-/-- The distinguished block has one coordinate; other block sizes are given by `height`. -/
+/-- The distinguished block has one coordinate; other block sizes are given by {lean}`height`. -/
 private abbrev directionBlockSize (height : ι → ℕ) (h : Option ι) : ℕ := h.elim 1 height
 
 /-- Divisibility in a paired block follows from scaling either argument, or from one
@@ -94,7 +103,7 @@ source place or a marked partner place with a distinguished partner block. -/
     DirectionPairExempt markL markR h j ↔ h = none ∧ (markL = true ∨ j = none ∧ markR = true) :=
   Iff.rfl
 
-/-- Exemption is decidable by testing the marks and whether each label is `none`. -/
+/-- Exemption is decidable by testing the marks and whether each label is {name}`none`. -/
 instance instDecidableDirectionPairExempt (markL markR : Bool) (h j : Option ι) :
     Decidable (DirectionPairExempt markL markR h j) :=
   decidable_of_iff _ (directionPairExempt_def markL markR h j).symm
@@ -113,10 +122,10 @@ instance instDecidableDirectionPairExempt (markL markR : Bool) (h j : Option ι)
     DirectionPairExempt markL markR (none : Option ι) none ↔ markL = true ∨ markR = true := by
   simp [directionPairExempt_def]
 
-/-- The deduction in powers of the source modulus, where the partner modulus is its
-`q`-th power. The functions `a` and `b` give the per-block column multiplicities at the
-source and partner, while `height` gives the size of each ordinary (`some`) block.
-The two minima choose between covering the source and covering the partner. -/
+/-- The deduction in powers of the source modulus, where the partner modulus is its {lean}`q`-th
+power. The functions {lean}`a` and {lean}`b` give the per-block column multiplicities at the source
+and partner, while {lean}`height` gives the size of each ordinary ({name}`some`) block. The two
+minima choose between covering the source and covering the partner. -/
 def directionDeductionCost [Fintype ι] (height : ι → ℕ) (a b : Option ι → ℕ) (q : ℕ)
     (markL markR : Bool) : ℕ :=
   min (if markL then 0 else a none)
@@ -193,17 +202,18 @@ private theorem directionChoices_cover (markL markR leftOne leftTall : Bool) (h 
     | none => exact .inr (.inr (.inl ⟨rfl, rfl⟩))
     | some j => cases leftTall <;> simp
 
-/-- For two families of theta directions at a place and its partner, impose coefficient
-submodules that make all nonexempt pairings divisible by `d^(p^e)`. The `none` blocks have
-size one, and `some i` has size `height i`. The functions `a` and `b` count columns per block
-at the source and partner, respectively. A pair is exempt only when its left block is
-`none` and either its left place is marked or its right block is `none` at a marked place.
+/-- For two families of theta directions at a place and its partner, impose coefficient submodules
+that make all nonexempt pairings divisible by $`d^{p^e}`. The {name}`none` blocks have size one, and
+{forward_lean}`some i` has size $`\operatorname{height}(i)`. The functions {lean}`a` and {lean}`b`
+count columns per block at the source and partner, respectively. A pair is exempt only when its left
+block is {name}`none` and either its left place is marked or its right block is {name}`none` at a
+marked place.
 
-The partner's distinguished coordinates admit roots modulo `d^(p^e)`. The weighted sum
-of the colength exponents, measured in powers of `d`, is the sum of the two minimum costs
-and the number of columns in ordinary (`some`) source blocks, regardless of height. The
-exponent on the right is measured first in powers of `d^(p^e)`, so its contribution is
-multiplied by `p^e`.
+The partner's distinguished coordinates admit roots modulo $`d^{p^e}`. The weighted sum
+of the colength exponents, measured in powers of {lean}`d`, is the sum of the two minimum costs
+and the number of columns in ordinary ({name}`some`) source blocks, regardless of height. The
+exponent on the right is measured first in powers of $`d^{p^e}`, so its contribution is
+multiplied by $`p^e`.
 The submodules can be intersected before extracting any determinant witnesses. -/
 theorem exists_colengthDvd_frobenius_pairing [PreValuationRing R] [Fintype ι]
     {p e : ℕ} (hp : p.Prime) {d : R} (hd : d ^ (p ^ e) ∣ (p : R))

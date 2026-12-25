@@ -11,27 +11,29 @@ public import TauCeti.NumberTheory.SelbergSieve.UpperBound
 
 import TauCeti.NumberTheory.ArithmeticFunction.SquarefreeTotientSum.Basic
 import TauCeti.NumberTheory.SelbergSieve.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Selberg diagonal sum with the primes of a modulus omitted
 
-When a sieve omits the primes dividing a modulus `k` and sieves only by the primes not dividing
-`k`, for instance to count primes in a progression modulo `k`, its Selberg diagonal sum contains
-the coprime sum
-`∑_{1 ≤ d < z, (d, k) = 1} μ(d)² / φ(d) ≥ (φ(k) / k) log z`
-(`ArithmeticFunction.totient_div_mul_log_le_sum_moebius_sq_div_totient`), so the denominator of
-Selberg's upper bound is bounded below uniformly in the modulus.
+When a sieve omits the primes dividing a modulus $`k` and sieves only by the primes not dividing
+$`k`, for instance to count primes in a progression modulo $`k`, its Selberg diagonal sum contains
+the coprime sum $`\sum_{1 \le d < z, (d, k) = 1} \mu(d)^2 / \varphi(d) \ge (\varphi(k) / k) \log z`
+({name}`ArithmeticFunction.totient_div_mul_log_le_sum_moebius_sq_div_totient`), so the denominator
+of Selberg's upper bound is bounded below uniformly in the modulus.
 
 ## Main results
 
-* `BoundingSieve.totient_div_mul_log_le_diagonalMass`: a sieve containing every prime below `z`
-  not dividing `k`, with densities at least `1 / p` there, has diagonal mass at least
-  `(φ(k) / k) log z`.
-* `BoundingSieve.log_le_sum_selbergTerms`: the case `k = 1`, for the inclusive normalizer.
+* {forward}`BoundingSieve.totient_div_mul_log_le_diagonalMass`: a sieve containing every prime below
+  $`z` not dividing $`k`, with densities at least $`1 / p` there, has diagonal mass at least
+  $`(\varphi(k) / k) \log z`.
+* {forward}`BoundingSieve.log_le_sum_selbergTerms`: the case $`k = 1`, for the inclusive normalizer.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, §3, proof of Corollary 3.1, display (3.2), and the
+* D. R. Heath-Brown, _Lectures on sieves_, §3, proof of Corollary 3.1, display (3.2), and the
   progression bound (3.5)–(3.6).
 -/
 
@@ -42,9 +44,9 @@ open scoped ArithmeticFunction.Moebius Nat
 
 namespace BoundingSieve
 
-/-- If the sieving product contains every prime below `z` not dividing `k`, with density at
-least `1 / p` at each of them, then the Selberg diagonal mass at `z` is at least
-`(φ(k) / k) log z`. -/
+/-- If the sieving product contains every prime below {lean}`z` not dividing {lean}`k`, with density
+at least $`1 / p` at each of them, then the Selberg diagonal mass at {lean}`z` is at least
+$`(\varphi(k) / k) \log z`. -/
 theorem totient_div_mul_log_le_diagonalMass (s : BoundingSieve) (k : ℕ) {z : ℝ} (hz : 0 ≤ z)
     (hP : ∀ p : ℕ, p.Prime → (p : ℝ) < z → ¬p ∣ k → p ∣ s.prodPrimes)
     (hnu : ∀ p : ℕ, p.Prime → (p : ℝ) < z → ¬p ∣ k → (p : ℝ)⁻¹ ≤ s.nu p) :

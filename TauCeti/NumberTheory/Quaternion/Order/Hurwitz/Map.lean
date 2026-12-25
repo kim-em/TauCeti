@@ -19,16 +19,16 @@ set_option doc.verso true
 # The Hurwitz order in $`\mathbb{H}[R,-1,-1]`
 
 Writing a Hurwitz quaternion as $`\langle A/2, B/2, C/2, D/2\rangle` with integers $`A, B, C, D`,
-the assignment $`\langle A/2, B/2, C/2, D/2\rangle \mapsto 2^{-1} \cdot \langle A, B, C, D\rangle` is a ring homomorphism
-from $`O_H` to $`\mathbb{H}[R,-1,-1]` for every commutative ring $`R` in which $`2` is invertible: the doubled
-coordinates of a product are integer polynomials in the doubled coordinates of its factors. For
-{forward_lean}`R = ZMod n` with $`n` odd it is reduction modulo $`n`. It carries the reduced norm of
-$`O_H` to the norm form of $`\mathbb{H}[R,-1,-1]`.
+the assignment $`\langle A/2, B/2, C/2, D/2\rangle \mapsto 2^{-1} \cdot \langle A, B, C, D\rangle`
+is a ring homomorphism from $`O_H` to $`\mathbb{H}[R,-1,-1]` for every commutative ring $`R` in
+which $`2` is invertible: the doubled coordinates of a product are integer polynomials in the
+doubled coordinates of its factors. For {forward_lean}`R = ZMod n` with $`n` odd it is reduction
+modulo $`n`. It carries the reduced norm of $`O_H` to the norm form of $`\mathbb{H}[R,-1,-1]`.
 
 ## Main definitions
 
-* {forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom` $`R`: the ring homomorphism from $`O_H` to $`\mathbb{H}[R,-1,-1]`,
-  for $`R` a commutative ring with $`2` invertible.
+* {forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom` $`R`: the ring homomorphism from $`O_H` to
+  $`\mathbb{H}[R,-1,-1]`, for $`R` a commutative ring with $`2` invertible.
 
 ## Main results
 
@@ -56,8 +56,9 @@ variable (R : Type*) [CommRing R] [Invertible (2 : R)]
 
 /-- The ring homomorphism from the Hurwitz order to $`\mathbb{H}[R,-1,-1]`, for a commutative ring
 {lean}`R` in which $`2` is invertible: it sends $`\langle A/2, B/2, C/2, D/2\rangle` to
-$`2^{-1} \cdot \langle A, B, C, D\rangle` ({forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom_apply`). For
-{forward_lean}`R = ZMod n` with $`n` odd it is reduction modulo $`n`. -/
+$`2^{-1} \cdot \langle A, B, C, D\rangle`
+({forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom_apply`). For {forward_lean}`R = ZMod n` with
+$`n` odd it is reduction modulo $`n`. -/
 noncomputable def hurwitzOrderHom : hurwitzOrder →+* ℍ[R,-1,-1] where
   toFun x := ⟨⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).re⌋ : R), ⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).imI⌋ : R),
     ⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).imJ⌋ : R), ⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).imK⌋ : R)⟩

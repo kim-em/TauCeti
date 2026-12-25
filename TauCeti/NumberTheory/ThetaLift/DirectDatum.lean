@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ThetaLift.UpOperator
 
+set_option doc.verso true
+
 /-!
 # Level invariance of the direct theta datum
 
@@ -16,10 +18,15 @@ lines and their scalars cancel. In particular, fixing each marked vector suffice
 law then transports the corresponding invariance to vectors produced by the direct lift.
 
 This is the residue-matrix calculation underlying
-`New.Data.omega_schrodingerOpAtN_directDatum` in `New/UpperBound/Divisibility/ValuationAtLevel.lean`
-of [lsernau/grh-lean][short-proof].
+[New.Data.omega\_schrodingerOpAtN\_directDatum][ValuationAtLevel-456] in
+[New/UpperBound/Divisibility/ValuationAtLevel.lean][ValuationAtLevel] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean
+
+[ValuationAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean
+
+[ValuationAtLevel-456]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L456
 -/
 
 public section

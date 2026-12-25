@@ -10,43 +10,51 @@ public import TauCeti.RingTheory.Polynomial.Monic.Count
 import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Allowed labels: monic polynomials avoiding squares, `0` and the `M`-th roots of unity
+# Allowed labels: monic polynomials avoiding squares, $`0` and the $`M`-th roots of unity
 
-This file sets up the labels of the bad share of the main term of the second moments of
-Poincaré series over finite fields: the monic squarefree polynomials with nonzero constant term
-that index characters of `GL_r` over a finite field, and among them the allowed ones. The names
-`IsLabel` and `IsAllowedLabel` are meant in this sense only, hence the namespace
-`TauCeti.SecondMoment`.
+This file sets up the labels of the bad share of the main term of the second moments of Poincaré
+series over finite fields: the monic squarefree polynomials with nonzero constant term that index
+characters of $`\operatorname{GL}_r` over a finite field, and among them the allowed ones. The names
+{forward (full := TauCeti.SecondMoment.IsLabel)}`IsLabel` and
+{forward (full := TauCeti.SecondMoment.IsAllowedLabel)}`IsAllowedLabel` are meant in this sense
+only, hence the namespace TauCeti.SecondMoment.
 
-A *label* is a monic squarefree polynomial with nonzero constant term. For `M : ℕ` a label is
-*allowed* if it has no root `x` with `x ^ M = 1`. Over a finite field with `q` elements and for
-`M ≠ 0`, a monic polynomial of degree `r` that is not an allowed label has a root at `0`, a root
-at an `M`-th root of unity, or a square factor of positive degree. The counts of
-`Polynomial.ncard_monic_isRoot_le` and `Polynomial.ncard_monic_not_squarefree_le` give at most
-`(1 + M + r) * q ^ (r - 1)` of them.
+A _label_ is a monic squarefree polynomial with nonzero constant term. For $`M : \mathbb{N}` a label
+is _allowed_ if it has no root $`x` with $`x^M = 1`. Over a finite field with $`q` elements and for
+$`M \ne 0`, a monic polynomial of degree $`r` that is not an allowed label has a root at $`0`, a
+root at an $`M`-th root of unity, or a square factor of positive degree. The counts of
+{name}`Polynomial.ncard_monic_isRoot_le` and {name}`Polynomial.ncard_monic_not_squarefree_le` give
+at most $`(1 + M + r) \cdot q^{r - 1}` of them.
 
 ## Main definitions
 
-* `TauCeti.SecondMoment.IsLabel`: monic, squarefree, with nonzero constant term.
-* `TauCeti.SecondMoment.IsAllowedLabel M`: a label with no root `x` such that `x ^ M = 1`.
+* {forward}`TauCeti.SecondMoment.IsLabel`: monic, squarefree, with nonzero constant term.
+* {forward}`TauCeti.SecondMoment.IsAllowedLabel` $`M`: a label with no root $`x` such that
+  $`x^M = 1`.
 
 ## Main results
 
-* `TauCeti.SecondMoment.ncard_monic_not_isAllowedLabel_le`: for `M ≠ 0`, at most
-  `(1 + M + r) * q ^ (r - 1)` monic polynomials of degree `r` are not allowed labels.
-* `TauCeti.SecondMoment.one_sub_le_ncard_isAllowedLabel_mul`: if `M ≠ 0` and
-  `(1 + M + 2 * r) / q ≤ ε`, the allowed labels of degree `r` have total weight at least `1 - ε`
-  when each polynomial of degree `r` has weight `(1 - r / q) / q ^ r`.
+* {forward}`TauCeti.SecondMoment.ncard_monic_not_isAllowedLabel_le`: for $`M \ne 0`, at most
+  $`(1 + M + r) \cdot q^{r - 1}` monic polynomials of degree $`r` are not allowed labels.
+* {forward}`TauCeti.SecondMoment.one_sub_le_ncard_isAllowedLabel_mul`: if $`M \ne 0` and
+  $`(1 + M + 2 \cdot r) / q \le \varepsilon`, the allowed labels of degree $`r` have total weight at
+  least $`1 - \varepsilon` when each polynomial of degree $`r` has weight $`(1 - r / q) / q^r`.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields* (1983), ch. 3, for the counts of squarefree and
+* R. Lidl and H. Niederreiter, _Finite Fields_ (1983), ch. 3, for the counts of squarefree and
   irreducible polynomials over a finite field.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `New/Spanning/MainTerm/BadTypes.lean`
-  (`New.card_not_isAllowedPolynomial_le`, `New.one_sub_le_card_allowed_mul`), for the statements.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file [New/Spanning/MainTerm/BadTypes.lean][BadTypes]
+  (the source's lemma New.card\_not\_isAllowedPolynomial\_le, the source's lemma
+  New.one\_sub\_le\_card\_allowed\_mul), for the statements.
+
+[BadTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/BadTypes.lean
 -/
 
 public section
@@ -59,7 +67,7 @@ section Defs
 
 variable {R : Type*} [Semiring R]
 
-/-- A *label* is a monic squarefree polynomial with nonzero constant term. -/
+/-- A _label_ is a monic squarefree polynomial with nonzero constant term. -/
 def IsLabel (f : R[X]) : Prop :=
   f.Monic ∧ Squarefree f ∧ f.coeff 0 ≠ 0
 
@@ -70,7 +78,7 @@ theorem isLabel_iff {f : R[X]} : IsLabel f ↔ f.Monic ∧ Squarefree f ∧ f.co
 theorem IsLabel.monic {f : R[X]} (hf : IsLabel f) : f.Monic :=
   (isLabel_iff.mp hf).1
 
-/-- A label is *allowed* for `M : ℕ` if it has no root `x` with `x ^ M = 1`. -/
+/-- A label is _allowed_ for $`M : \mathbb{N}` if it has no root $`x` with $`x^M = 1`. -/
 def IsAllowedLabel (M : ℕ) (f : R[X]) : Prop :=
   IsLabel f ∧ ∀ x : R, x ^ M = 1 → ¬f.IsRoot x
 
@@ -82,12 +90,12 @@ theorem isAllowedLabel_iff {M : ℕ} {f : R[X]} :
 theorem IsAllowedLabel.monic {M : ℕ} {f : R[X]} (hf : IsAllowedLabel M f) : f.Monic :=
   (isAllowedLabel_iff.mp hf).1.monic
 
-/-- The polynomial `1` is a label. -/
+/-- The polynomial $`1` is a label. -/
 @[simp]
 theorem isLabel_one {R : Type*} [CommSemiring R] [Nontrivial R] : IsLabel (1 : R[X]) :=
   ⟨monic_one, squarefree_one, by simp⟩
 
-/-- The polynomial `1` is an allowed label for every `M`: it has no roots at all. -/
+/-- The polynomial $`1` is an allowed label for every {lean}`M`: it has no roots at all. -/
 @[simp]
 theorem isAllowedLabel_one {R : Type*} [CommSemiring R] [Nontrivial R] (M : ℕ) :
     IsAllowedLabel M (1 : R[X]) :=
@@ -111,7 +119,7 @@ section Count
 
 variable {K : Type*} [Field K]
 
-/-- The possible bad roots: `0` and the `M`-th roots of unity. There are at most `1 + M`. -/
+/-- The possible bad roots: $`0` and the {lean}`M`-th roots of unity. There are at most $`1 + M`. -/
 private lemma card_insert_zero_nthRootsFinset_le [DecidableEq K] (M : ℕ) :
     (insert 0 (nthRootsFinset M (1 : K))).card ≤ 1 + M := by
   refine (Finset.card_insert_le _ _).trans ?_
@@ -119,7 +127,7 @@ private lemma card_insert_zero_nthRootsFinset_le [DecidableEq K] (M : ℕ) :
   gcongr
   exact (Multiset.toFinset_card_le _).trans (card_nthRoots M 1)
 
-/-- A monic polynomial that is not an allowed label has a root at `0` or at an `M`-th root of
+/-- A monic polynomial that is not an allowed label has a root at $`0` or at an {lean}`M`-th root of
 unity, or is not squarefree. -/
 private lemma isRoot_or_not_squarefree [DecidableEq K] {M : ℕ} (hM : M ≠ 0) {f : K[X]}
     (hf : f.Monic) (h : ¬IsAllowedLabel M f) :
@@ -132,17 +140,17 @@ private lemma isRoot_or_not_squarefree [DecidableEq K] {M : ℕ} (hM : M ≠ 0) 
   · exact .inl ⟨x, Finset.mem_insert_of_mem
       ((mem_nthRootsFinset (Nat.pos_of_ne_zero hM) 1).mpr hx), hroot⟩
 
-/-- In degree `0` the only monic polynomial is the allowed label `1`. -/
+/-- In degree $`0` the only monic polynomial is the allowed label $`1`. -/
 private lemma setOf_monic_natDegree_zero_not_isAllowedLabel (M : ℕ) :
     {f : K[X] | f.Monic ∧ f.natDegree = 0 ∧ ¬IsAllowedLabel M f} = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun f ⟨hf, h0, h⟩ ↦ h ?_
   rw [eq_one_of_monic_natDegree_zero hf h0]
   exact isAllowedLabel_one M
 
-/-- **The non-allowed monic polynomials are few.** Over a finite field with `q` elements and for
-`M ≠ 0`, at most `(1 + M + r) * q ^ (r - 1)` monic polynomials of degree `r` are not allowed
-labels: at most `q ^ (r - 1)` have a root at `0`, at most `M * q ^ (r - 1)` a root at an `M`-th
-root of unity, and at most `r * q ^ (r - 1)` are not squarefree. -/
+/-- *The non-allowed monic polynomials are few.* Over a finite field with $`q` elements and for
+$`M \ne 0`, at most $`(1 + M + r) \cdot q^{r - 1}` monic polynomials of degree {lean}`r` are not
+allowed labels: at most $`q^{r - 1}` have a root at $`0`, at most $`M \cdot q^{r - 1}` a root at an
+{lean}`M`-th root of unity, and at most $`r \cdot q^{r - 1}` are not squarefree. -/
 theorem ncard_monic_not_isAllowedLabel_le [Finite K] {M : ℕ} (hM : M ≠ 0) (r : ℕ) :
     {f : K[X] | f.Monic ∧ f.natDegree = r ∧ ¬IsAllowedLabel M f}.ncard ≤
       (1 + M + r) * Nat.card K ^ (r - 1) := by
@@ -171,7 +179,8 @@ theorem ncard_monic_not_isAllowedLabel_le [Finite K] {M : ℕ} (hM : M ≠ 0) (r
         gcongr
         exact card_insert_zero_nthRootsFinset_le M
 
-/-- The count of `TauCeti.SecondMoment.ncard_monic_not_isAllowedLabel_le` multiplied by `q`. -/
+/-- The count of {name}`TauCeti.SecondMoment.ncard_monic_not_isAllowedLabel_le` multiplied by $`q`.
+-/
 private lemma ncard_monic_not_isAllowedLabel_mul_le [Finite K] {M : ℕ} (hM : M ≠ 0) (r : ℕ) :
     {f : K[X] | f.Monic ∧ f.natDegree = r ∧ ¬IsAllowedLabel M f}.ncard * Nat.card K ≤
       (1 + M + r) * Nat.card K ^ r := by
@@ -182,11 +191,11 @@ private lemma ncard_monic_not_isAllowedLabel_mul_le [Finite K] {M : ℕ} (hM : M
       _ = (1 + M + r) * Nat.card K ^ r := by
           rw [mul_assoc, ← pow_succ, Nat.sub_add_cancel hr]
 
-/-- **The allowed labels carry almost all the weight.** Over a finite field with `q` elements,
-let each polynomial of degree `r` have weight `(1 - r / q) / q ^ r`. If `M ≠ 0` and
-`(1 + M + 2 * r) / q ≤ ε`, then the allowed labels of degree `r` have total weight at least
-`1 - ε`. No bound `1 < r < q` is needed: for `r > q` the weight is negative and the total is at
-least `1 - r / q`. -/
+/-- *The allowed labels carry almost all the weight.* Over a finite field with $`q` elements, let
+each polynomial of degree {lean}`r` have weight $`(1 - r / q) / q^r`. If $`M \ne 0` and
+$`(1 + M + 2 \cdot r) / q \le \varepsilon`, then the allowed labels of degree {lean}`r` have total
+weight at least $`1 - \varepsilon`. No bound $`1 < r < q` is needed: for $`r > q` the weight is
+negative and the total is at least $`1 - r / q`. -/
 theorem one_sub_le_ncard_isAllowedLabel_mul [Finite K] {M r : ℕ} (hM : M ≠ 0) {ε : ℝ}
     (hε : (1 + M + 2 * r) / Nat.card K ≤ ε) :
     1 - ε ≤ {f : K[X] | f.natDegree = r ∧ IsAllowedLabel M f}.ncard *

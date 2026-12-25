@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.Multiquadratic.Quadratic.RootDiscr
 
+set_option doc.verso true
+
 /-!
 # The lower root-discriminant bound at the theta-chain scale
 
@@ -24,9 +26,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Uniformly in the host, the auxiliary radicand and the degree `f`, a polynomial bound for `f`
-and a power lower bound for `log d` imply `f² ≤ rd(E)` when `E` contains `√(-d)` with `d`
-squarefree. In a CM host one takes `f` to be the degree of the maximal real subfield. -/
+/-- Uniformly in the host, the auxiliary radicand and the degree $`f`, a polynomial bound for $`f`
+and a power lower bound for $`\log d` imply $`f^2 \le rd(E)` when $`E` contains $`\sqrt{-d}` with
+$`d` squarefree. In a CM host one takes $`f` to be the degree of the maximal real subfield. -/
 theorem eventually_sq_le_rootDiscr_of_auxiliary_radicand {c A : ℝ} (hc : 0 < c) (C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ (E : Type*) [Field E] [NumberField E] (f d : ℕ),
       Squarefree d → (f : ℝ) ≤ C * x ^ A → x ^ c ≤ log (d : ℝ) →

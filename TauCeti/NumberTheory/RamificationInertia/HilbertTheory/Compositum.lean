@@ -10,38 +10,41 @@ public import TauCeti.NumberTheory.RamificationInertia.HilbertTheory.Unramified
 public import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.NumberTheory.RamificationInertia.Splitting
 import TauCeti.RingTheory.IsGaloisGroup.Dedekind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting and unramified primes in composita over a Dedekind base
 
-Let `A` be a Dedekind domain with fraction field `K`, let `M / K` be finite Galois, and let `B`
-be the integral closure of `A` in `M`. For a subgroup `H ≤ Gal(M/K)`, let `C` be the integral
-closure of `A` in the fixed field `M ^ H`. A maximal ideal `p` of `A` splits completely in `C`
-exactly when every decomposition group above `p` is contained in `H`, and is unramified in `C`
-exactly when every inertia group above `p` is contained in `H`.
+Let $`A` be a Dedekind domain with fraction field $`K`, let $`M / K` be finite Galois, and let $`B`
+be the integral closure of $`A` in $`M`. For a subgroup $`H \le \operatorname{Gal}(M/K)`, let $`C`
+be the integral closure of $`A` in the fixed field $`M^H`. A maximal ideal $`p` of $`A` splits
+completely in $`C` exactly when every decomposition group above $`p` is contained in $`H`, and is
+unramified in $`C` exactly when every inertia group above $`p` is contained in $`H`.
 
 This criterion includes imperfect residue fields. It specializes the invariant-ring criterion
-`TauCeti.RamificationInertia.isUnramifiedIn_iff_forall_inertia_le`, using the integral-closure
+{name}`TauCeti.RamificationInertia.isUnramifiedIn_iff_forall_inertia_le`, using the integral-closure
 Galois actions and the finiteness and flatness supplied by a Dedekind base.
 
-The fixed field of `H₁ ⊓ H₂` is the compositum of the fixed fields of `H₁` and `H₂`.
+The fixed field of $`H_1 \sqcap H_2` is the compositum of the fixed fields of $`H_1` and $`H_2`.
 The subgroup criteria therefore prove that a maximal ideal splits completely, or is unramified,
 in that compositum exactly when it has the corresponding property in both constituents. No
 finiteness or separability assumption on the residue fields is needed.
 
 ## Main results
 
-* `Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosure`: the
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosure`: the
   decomposition-group criterion for integral closures over a Dedekind base.
-* `Ideal.isUnramifiedIn_iff_forall_inertia_le_of_isIntegralClosure`: the corresponding inertia
-  criterion.
-* `Ideal.ncard_primesOver_inf_eq_finrank_iff_of_isIntegralClosure` and
-  `Ideal.isUnramifiedIn_inf_iff_of_isIntegralClosure`: complete splitting and unramifiedness in
-  the compositum of two fixed fields are detected in each constituent.
+* {forward}`Ideal.isUnramifiedIn_iff_forall_inertia_le_of_isIntegralClosure`: the corresponding
+  inertia criterion.
+* {forward}`Ideal.ncard_primesOver_inf_eq_finrank_iff_of_isIntegralClosure` and
+  {forward}`Ideal.isUnramifiedIn_inf_iff_of_isIntegralClosure`: complete splitting and
+  unramifiedness in the compositum of two fixed fields are detected in each constituent.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9, Exercise 4.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9, Exercise 4.
 -/
 
 public section
@@ -64,9 +67,9 @@ variable (H : Subgroup Gal(M/K)) [Algebra A (fixedField H)]
   [Algebra C B] [Algebra C M] [IsScalarTower A C B]
   [IsScalarTower C (fixedField H) M] [IsScalarTower C B M]
 
-/-- A maximal ideal of a Dedekind base splits completely in the integral closure inside `M ^ H`
-exactly when every decomposition group above it is contained in `H`. No separability hypothesis
-on residue fields is needed. -/
+/-- A maximal ideal of a Dedekind base splits completely in the integral closure inside $`M^H`
+exactly when every decomposition group above it is contained in {lean}`H`. No separability
+hypothesis on residue fields is needed. -/
 theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosure
     (p : Ideal A) [p.IsMaximal] :
     (p.primesOver C).ncard = Module.finrank A C ↔
@@ -99,8 +102,8 @@ theorem ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosur
       (A := A) (B := B) (G := Gal(M/K)) Q H C]
     exact h Q ⟨inferInstance, inferInstance⟩
 
-/-- A maximal ideal of a Dedekind base is unramified in the integral closure inside `M ^ H`
-exactly when every inertia group above it is contained in `H`. This statement does not assume
+/-- A maximal ideal of a Dedekind base is unramified in the integral closure inside $`M^H`
+exactly when every inertia group above it is contained in {lean}`H`. This statement does not assume
 that any residue field is finite or perfect. -/
 theorem isUnramifiedIn_iff_forall_inertia_le_of_isIntegralClosure
     (p : Ideal A) [p.IsMaximal] :
@@ -137,10 +140,10 @@ variable (C₁₂ : Type*) [CommRing C₁₂] [Algebra A C₁₂]
   [IsScalarTower C₁₂ (fixedField (H₁ ⊓ H₂)) M] [IsScalarTower C₁₂ B M]
 
 include K M B H₁ H₂ in
-/-- **Complete splitting in a compositum over a Dedekind base.** With `C₁`, `C₂`, and `C₁₂`
-as in `Ideal.isUnramifiedIn_inf_iff_of_isIntegralClosure`, a maximal ideal has the maximum
-possible number of primes in `C₁₂` exactly when it has the maximum possible number in both
-`C₁` and `C₂`. -/
+/-- *Complete splitting in a compositum over a Dedekind base.* With {lean}`C₁`, {lean}`C₂`, and
+{lean}`C₁₂` as in {forward}`Ideal.isUnramifiedIn_inf_iff_of_isIntegralClosure`, a maximal ideal has
+the maximum possible number of primes in {lean}`C₁₂` exactly when it has the maximum possible number
+in both {lean}`C₁` and {lean}`C₂`. -/
 theorem ncard_primesOver_inf_eq_finrank_iff_of_isIntegralClosure
     (p : Ideal A) [p.IsMaximal] :
     (p.primesOver C₁₂).ncard = Module.finrank A C₁₂ ↔
@@ -155,11 +158,11 @@ theorem ncard_primesOver_inf_eq_finrank_iff_of_isIntegralClosure
   simp only [le_inf_iff, ← forall_and]
 
 include K M B H₁ H₂ in
-/-- **Unramifiedness in a compositum over a Dedekind base.** Let `C₁`, `C₂`, and `C₁₂` be
-the integral closures of `A` in `M ^ H₁`, `M ^ H₂`, and `M ^ (H₁ ⊓ H₂)`, respectively.
-Then a maximal ideal of `A` is unramified in `C₁₂` exactly when it is unramified in both
-`C₁` and `C₂`. By `Subgroup.fixedField_inf`, the fraction field of `C₁₂` is the compositum
-of the fraction fields of `C₁` and `C₂`. -/
+/-- *Unramifiedness in a compositum over a Dedekind base.* Let {lean}`C₁`, {lean}`C₂`, and
+{lean}`C₁₂` be the integral closures of {lean}`A` in $`M^H_1`, $`M^H_2`, and $`M^{H_1 \sqcap H_2}`,
+respectively. Then a maximal ideal of {lean}`A` is unramified in {lean}`C₁₂` exactly when it is
+unramified in both {lean}`C₁` and {lean}`C₂`. By {name}`Subgroup.fixedField_inf`, the fraction field
+of {lean}`C₁₂` is the compositum of the fraction fields of {lean}`C₁` and {lean}`C₂`. -/
 theorem isUnramifiedIn_inf_iff_of_isIntegralClosure (p : Ideal A) [p.IsMaximal] :
     Algebra.IsUnramifiedIn C₁₂ p ↔
       Algebra.IsUnramifiedIn C₁ p ∧ Algebra.IsUnramifiedIn C₂ p := by

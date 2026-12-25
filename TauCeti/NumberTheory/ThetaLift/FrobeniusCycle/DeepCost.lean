@@ -18,55 +18,64 @@ import TauCeti.RingTheory.LocalRing.Basic
 import TauCeti.RingTheory.MvPolynomial.CombinatorialNullstellensatz
 import TauCeti.RingTheory.MvPolynomial.Ideal.Pow
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A deep form has a costly coefficient
 
-Let `T` be a Frobenius cycle over a reduced ring `K` of characteristic `p`. Give the variable
-`x (b, s)` the weight `0` if it is shallow for `r`, `1 / P` if it is deep and `b < 2 r`, and
-`1 / P ^ (2 r)` if it is deep and `2 r ≤ b`. For `2 r ≤ k`, every nonzero form all of whose
-translates by `GL_k(W)` have only monomials of depth at least `τ` has a nonzero coefficient at
-an exponent of weight at least `τ`. The restriction to those exponents is therefore injective on
-deep forms, bounding the dimension over a field by the number of such exponents.
+Let $`T` be a Frobenius cycle over a reduced ring $`K` of characteristic $`p`. Give the variable
+$`x(b, s)` the weight $`0` if it is shallow for $`r`, $`1 / P` if it is deep and $`b < 2 r`, and
+$`1 / P^{2 r}` if it is deep and $`2 r \le b`. For $`2 r \le k`, every nonzero form all of whose
+translates by $`\operatorname{GL}_k(W)` have only monomials of depth at least $`\tau` has a nonzero
+coefficient at an exponent of weight at least $`\tau`. The restriction to those exponents is
+therefore injective on deep forms, bounding the dimension over a field by the number of such
+exponents.
 
-Write `k = 2 r + m`. The proof translates the form by the unipotent matrices `1 + A`, with
-inverse `1 - A`. In each row `b < r`, the entries of `A` in column `r + b` and each column
-`≥ 2 r` are lifted from the residue field. In the fraction field of the polynomial ring in all
-variables, the shallow variables are sent to their images; the resulting specialization vanishes
-to order at least `τ` at the point attached to each `A`.
-These `q ^ (r (m + 1))` points satisfy equations `x v ^ κ v = g v` with `g v` of weight below `1`
-(Frobenius powers of the linear forms in the entries of `A`, solved by a Vandermonde-type
-determinant with disjoint columns), so the weighted Combinatorial Nullstellensatz applies.
+Write $`k = 2 r + m`. The proof translates the form by the unipotent matrices $`1 + A`, with inverse
+$`1 - A`. In each row $`b < r`, the entries of $`A` in column $`r + b` and each column $`\ge 2 r`
+are lifted from the residue field. In the fraction field of the polynomial ring in all variables,
+the shallow variables are sent to their images; the resulting specialization vanishes to order at
+least $`\tau` at the point attached to each $`A`. These $`q^{r (m + 1)}` points satisfy equations
+$`x v^{\kappa} v = g v` with $`g(v)` of weight below $`1` (Frobenius powers of the linear forms in
+the entries of $`A`, solved by a Vandermonde-type determinant with disjoint columns), so the
+weighted Combinatorial Nullstellensatz applies.
 
-Over a field, an exponent of cost `t` is then counted for at most `t` depths, so the dimensions
-of the spaces of deep forms of depths `1, …, M` add up to at most the total cost of all
-exponents. By symmetry in the rows every variable has the same mean exponent `n / k`, and half
+Over a field, an exponent of cost $`t` is then counted for at most $`t` depths, so the dimensions
+of the spaces of deep forms of depths $`1, \ldots, M` add up to at most the total cost of all
+exponents. By symmetry in the rows every variable has the same mean exponent $`n / k`, and half
 of the letters make a given row deep, so the mean cost is at most the divisor constant
-`N n (P ^ (-2 r) + r ^ 2 / (k P))`.
+$`N n (P^{-2 r} + r^2 / (k P))`.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.exists_le_weight_of_mem_deepForms`: a nonzero deep form has a nonzero
-  coefficient at an exponent of weight at least its depth.
-* `TauCeti.FrobeniusCycle.sum_deepCost_le`: the costs of all variables add up to at most
-  `N (k / P ^ (2 r) + r ^ 2 / P)`.
-* `TauCeti.FrobeniusCycle.sum_finrank_deepForms_le`: over a field, the dimensions of the spaces
-  of deep forms of depths `1, …, M` add up to at most the divisor constant times the number of
-  exponents.
+* {forward}`TauCeti.FrobeniusCycle.exists_le_weight_of_mem_deepForms`: a nonzero deep form has a
+  nonzero coefficient at an exponent of weight at least its depth.
+* {forward}`TauCeti.FrobeniusCycle.sum_deepCost_le`: the costs of all variables add up to at most
+  $`N (k / P^{2 r} + r^2 / P)`.
+* {forward}`TauCeti.FrobeniusCycle.sum_finrank_deepForms_le`: over a field, the dimensions of the
+  spaces of deep forms of depths $`1, \ldots, M` add up to at most the divisor constant times the
+  number of exponents.
 
 ## References
 
 * The formal proof whose route this follows: L. Alpöge and L. Sernau, grh-lean
-  (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh-compact/src/New/TwistedHecke/DeepFormCost.lean`, and its expanded version in the
-  community repository `leanprover-community/riemann-hypothesis` at commit
-  38dc5337b9244e83d252781133df8c4871f7d0f4, file
-  `src/New/UpperBound/ElementaryDivisors/Depth.lean`
-  (`New.FrobeniusCycle.exists_le_weight_of_mem_deepForms`). The dimension count follows
-  `New.FrobeniusCycle.sum_finrank_deepForms_le`, `New.FrobeniusCycle.sum_deepIndicator_div_le` and
-  `New.mul_sum_exponentOf` in `grh/src/New/UpperBound/ElementaryDivisors/Depth.lean` of grh-lean
-  at the same commit.
+  (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache
+  2.0, Copyright 2026 Anthropic, PBC), file
+  [grh-compact/src/New/TwistedHecke/DeepFormCost.lean][DeepFormCost], and its expanded version in
+  the community repository
+  [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+  at commit 38dc5337b9244e83d252781133df8c4871f7d0f4, file
+  [src/New/UpperBound/ElementaryDivisors/Depth.lean][Depth]
+  ([New.FrobeniusCycle.exists\_le\_weight\_of\_mem\_deepForms][RH-Depth-727]). The dimension count
+  follows the source of {forward}`TauCeti.FrobeniusCycle.sum_finrank_deepForms_le`, the source's
+  bound on sums of deep indicators and the source's lemma on sums of exponents in
+  [grh/src/New/UpperBound/ElementaryDivisors/Depth.lean][Depth] of grh-lean at the same commit.
+
+[DeepFormCost]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/DeepFormCost.lean
+[Depth]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Depth.lean
+[RH-Depth-727]: https://github.com/leanprover-community/riemann-hypothesis/blob/38dc5337b9244e83d252781133df8c4871f7d0f4/src/New/UpperBound/ElementaryDivisors/Depth.lean#L727
 -/
 
 public section
@@ -77,9 +86,9 @@ namespace TauCeti.FrobeniusCycle
 
 variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N k : ℕ}
 
-/-- The order `κ x = P ^ e` of the variable `x` in the count of common zeros: `e = 2 r` if `x` is
-deep and `2 r ≤ b`, `e = 1` if it is deep and `b < 2 r`, and `e = 0` if it is shallow, so that
-`1 / κ x` is the weight of a deep variable. -/
+/-- The order $`\kappa x = P^e` of the variable {lean}`x` in the count of common zeros: $`e = 2 r`
+if {lean}`x` is deep and $`2 r \le b`, $`e = 1` if it is deep and $`b < 2 r`, and $`e = 0` if it is
+shallow, so that $`1 / \kappa x` is the weight of a deep variable. -/
 private def deepOrderExponent (T : FrobeniusCycle W R N) (r : ℕ) (x : Fin k × ZMod N) : ℕ :=
   if T.IsDeep r x then if 2 * r ≤ (x.1 : ℕ) then 2 * r else 1 else 0
 
@@ -96,7 +105,7 @@ private theorem nsmul_inv_deepOrder (T : FrobeniusCycle W R N) (r : ℕ) (x : Fi
   unfold deepOrder deepOrderExponent
   split_ifs <;> simp
 
-/-- The product of the orders is the number `q ^ (r (m + 1))` of families of `r (m + 1)`
+/-- The product of the orders is the number $`q^{r (m + 1)}` of families of $`r(m + 1)`
 residues. -/
 private theorem prod_deepOrder [NeZero N] (T : FrobeniusCycle W R N) (r m : ℕ) :
     ∏ x : Fin (2 * r + m) × ZMod N, T.deepOrder r x = T.q ^ (r * (m + 1)) := by
@@ -129,10 +138,10 @@ private theorem prod_deepOrder [NeZero N] (T : FrobeniusCycle W R N) (r m : ℕ)
 
 variable {r m : ℕ}
 
-/-- The embedding of the first `r` rows. -/
+/-- The embedding of the first {lean}`r` rows. -/
 private def entryRow (b : Fin r) : Fin (2 * r + m) := ⟨b, by omega⟩
 
-/-- The column of the position `(b, l)`: `r + b` if `l` is `none`, `2 r + l` otherwise. -/
+/-- The column of the position $`(b, l)`: $`r + b` if $`l` is {name}`none`, $`2 r + l` otherwise. -/
 private def entryCol : Fin r × Option (Fin m) → Fin (2 * r + m)
   | (b, none) => ⟨r + b, by omega⟩
   | (_, some l) => ⟨2 * r + l, by omega⟩
@@ -158,7 +167,7 @@ private theorem entryCol_eq_entryCol_none_iff (t : Fin r × Option (Fin m)) (b :
   · simp only [entryCol, Fin.ext_iff, Prod.mk.injEq, reduceCtorEq, and_false, iff_false]
     omega
 
-/-- The matrix with the entry `a t` at each position `t`. -/
+/-- The matrix with the entry $`a(t)` at each position $`t`. -/
 private def entryMatrix (a : Fin r × Option (Fin m) → W) :
     Matrix (Fin (2 * r + m)) (Fin (2 * r + m)) W :=
   ∑ t, Matrix.single (entryRow t.1) (entryCol t) (a t)
@@ -180,7 +189,7 @@ private theorem entryMatrix_mul_self (a : Fin r × Option (Fin m) → W) :
     exact (not_le_of_gt (entryRow_lt (m := m) u.1)) (h ▸ le_entryCol t)
   exact Matrix.single_mul_single_of_ne (c := a t) _ _ _ h (a u)
 
-/-- The unipotent matrix `1 + A`, with inverse `1 - A`. -/
+/-- The unipotent matrix $`1 + A`, with inverse $`1 - A`. -/
 private def unipotent (a : Fin r × Option (Fin m) → W) : GL (Fin (2 * r + m)) W :=
   ⟨1 + entryMatrix a, 1 - entryMatrix a, by simp [add_mul, mul_sub, entryMatrix_mul_self a],
     by simp [sub_mul, mul_add, entryMatrix_mul_self a]⟩
@@ -189,20 +198,21 @@ private def unipotent (a : Fin r × Option (Fin m) → W) : GL (Fin (2 * r + m))
 
 variable {K : Type*} [CommRing K] (T : FrobeniusCycle W K N)
 
-/-- A lift of a residue to `W`. -/
+/-- A lift of a residue to {lean}`W`. -/
 private noncomputable def lift : IsLocalRing.ResidueField W → W :=
   Function.surjInv IsLocalRing.residue_surjective
 
-/-- The coefficient at the position `t` of the linear form by which `1 + A` moves the variable
-`v = (c, s)`: `x (b, s)` if `s` is even and `t` lies in the column `c`, `-x (c', s)` if `s` is odd
-and `t` lies in the row `c` and the column `c'`, and `0` otherwise. -/
+/-- The coefficient at the position {lean}`t` of the linear form by which $`1 + A` moves the
+variable $`v = (c, s)`: $`x(b, s)` if $`s` is even and {lean}`t` lies in the column $`c`,
+$`-x(c', s)` if $`s` is odd and {lean}`t` lies in the row $`c` and the column $`c'`, and $`0`
+otherwise. -/
 private noncomputable def entryCoeff (v : Fin (2 * r + m) × ZMod N)
     (t : Fin r × Option (Fin m)) : MvPolynomial (Fin (2 * r + m) × ZMod N) K :=
   if T.isEven v.2 then if entryCol t = v.1 then X (entryRow t.1, v.2) else 0
   else if entryRow t.1 = v.1 then -X (entryCol t, v.2) else 0
 
-/-- The linear form in the shallow variables by which `1 + A` moves the variable `v`, for the
-matrix `A` with the lifted entries `y t`. -/
+/-- The linear form in the shallow variables by which $`1 + A` moves the variable {lean}`v`, for the
+matrix $`A` with the lifted entries $`y(t)`. -/
 private noncomputable def entryForm (y : Fin r × Option (Fin m) → IsLocalRing.ResidueField W)
     (v : Fin (2 * r + m) × ZMod N) : MvPolynomial (Fin (2 * r + m) × ZMod N) K :=
   ∑ t, C (T.ι v.2 (lift (y t))) * T.entryCoeff v t
@@ -266,8 +276,9 @@ section Points
 
 variable {L : Type*} [CommRing L] (x : MvPolynomial (Fin (2 * r + m) × ZMod N) K →+* L)
 
-/-- The point indexed by the residues `y`, with coordinates given by the images of
-`entryForm y`. At positive depth these points are common zeros of the specialized deep forms. -/
+/-- The point indexed by the residues {lean}`y`, with coordinates given by the images of
+{lean}`T.entryForm y`. At positive depth these points are common zeros of the specialized deep
+forms. -/
 private noncomputable def entryValue (y : Fin r × Option (Fin m) → IsLocalRing.ResidueField W)
     (v : Fin (2 * r + m) × ZMod N) : L :=
   x (T.entryForm y v)
@@ -294,7 +305,7 @@ private theorem specialize_twistedAction_unipotent_inv_X
   rw [T.twistedAction_unipotent_inv_X, map_sub, T.specialize_entryForm, specializeExcept_X,
     ite_eq_left hv, entryValue]
 
-/-- The specialization of a deep form vanishes to order at least `τ` at each residue-indexed
+/-- The specialization of a deep form vanishes to order at least {lean}`τ` at each residue-indexed
 point. -/
 private theorem specialize_mem_vanishingIdeal_pow {L' : Type*} [Field L']
     (x' : MvPolynomial (Fin (2 * r + m) × ZMod N) K →+* L') {n τ : ℕ}
@@ -352,8 +363,8 @@ private theorem specialize_mem_vanishingIdeal_pow {L' : Type*} [Field L']
   rw [hfactor, map_mul]
   exact Ideal.mul_mem_left _ _ hmem
 
-/-- The vectors of coefficients of the linear forms raised to the powers `P ^ j` that stay
-below the order of the variable, for the letters `s` with `s + j = i`. -/
+/-- The vectors of coefficients of the linear forms raised to the powers $`P^j` that stay
+below the order of the variable, for the letters $`s` with $`s + j = i`. -/
 private noncomputable def lowPowerForms (i : ZMod N) :
     Submodule L (Fin r × Option (Fin m) → L) :=
   Submodule.span L {u | ∃ (v : Fin (2 * r + m) × ZMod N) (j : ℕ), v.2 + j = i ∧
@@ -361,8 +372,8 @@ private noncomputable def lowPowerForms (i : ZMod N) :
 
 variable {L : Type*} [Field L] {x : MvPolynomial (Fin (2 * r + m) × ZMod N) K →+* L}
 
-/-- The `r × r` determinant of the `P ^ j`-th powers of the shallow variables of the column
-`2 r + l`, for distinct `j` with `j / 2` running through the rows, gives the coordinate vector
+/-- The $`r \times r` determinant of the $`P^j`-th powers of the shallow variables of the column
+$`2 r + l`, for distinct $`j` with $`j / 2` running through the rows, gives the coordinate vector
 of a high entry. -/
 private theorem single_some_mem_lowPowerForms [Nontrivial K] (hx : Function.Injective x)
     (i : ZMod N) (b : Fin r) (l : Fin m) :
@@ -411,8 +422,8 @@ private theorem single_some_mem_lowPowerForms [Nontrivial K] (hx : Function.Inje
   rw [h_comb]
   exact Submodule.sum_mem _ fun u _ ↦ Submodule.smul_mem _ _ (h_row_mem u)
 
-/-- A vector of the space with a nonzero middle coordinate in the row `b` and zero middle
-coordinates in the other rows gives the coordinate vector of the middle entry of `b`. -/
+/-- A vector of the space with a nonzero middle coordinate in the row {lean}`b` and zero middle
+coordinates in the other rows gives the coordinate vector of the middle entry of {lean}`b`. -/
 private theorem single_none_mem_of_pivot [Nontrivial K] (hx : Function.Injective x) (i : ZMod N)
     (b : Fin r) {w : Fin r × Option (Fin m) → L} (hw : w ∈ T.lowPowerForms x i)
     (h_pivot : w (b, none) ≠ 0) (h_other : ∀ b', b' ≠ b → w (b', none) = 0) :
@@ -429,8 +440,8 @@ private theorem single_none_mem_of_pivot [Nontrivial K] (hx : Function.Injective
   exact sub_mem hw (Submodule.sum_mem _ fun t _ ↦
     Submodule.smul_mem _ _ (T.single_some_mem_lowPowerForms hx i t.1 t.2))
 
-/-- The coordinate vector for the middle entry of row `b` lies in `lowPowerForms x i`.
-The pivot comes from row `b` at an odd letter or column `r + b` at an even letter. -/
+/-- The coordinate vector for the middle entry of row {lean}`b` lies in {lean}`T.lowPowerForms x i`.
+The pivot comes from row {lean}`b` at an odd letter or column $`r + b` at an even letter. -/
 private theorem single_none_mem_lowPowerForms [Nontrivial K] (hx : Function.Injective x)
     (i : ZMod N) (b : Fin r) : (Pi.single (b, none) 1 : _ → L) ∈ T.lowPowerForms x i := by
   have h_row : ¬2 * r ≤ (entryRow (m := m) b : ℕ) := by
@@ -466,7 +477,7 @@ private theorem mem_lowPowerForms [Nontrivial K] (hx : Function.Injective x) (i 
   obtain ⟨b, _ | l⟩ := t
   exacts [T.single_none_mem_lowPowerForms hx i b, T.single_some_mem_lowPowerForms hx i b l]
 
-/-- Pair a coefficient vector with the residue family at letter `i`. -/
+/-- Pair a coefficient vector with the residue family at letter {lean}`i`. -/
 private noncomputable def entryLinearMap {L : Type*} [CommRing L]
     (x : MvPolynomial (Fin (2 * r + m) × ZMod N) K →+* L) (i : ZMod N)
     (y : Fin r × Option (Fin m) → IsLocalRing.ResidueField W) :
@@ -484,7 +495,7 @@ section Frobenius
 variable {L : Type*} [CommRing L] {x : MvPolynomial (Fin (2 * r + m) × ZMod N) K →+* L}
   [CharP K T.p] [CharP L T.p]
 
-/-- Raising the value to the power `P ^ j` moves the residues to the letter `s + j`. -/
+/-- Raising the value to the power $`P^j` moves the residues to the letter $`s + j`. -/
 private theorem entryValue_pow (y : Fin r × Option (Fin m) → IsLocalRing.ResidueField W)
     (v : Fin (2 * r + m) × ZMod N) (j : ℕ) :
     T.entryValue x y v ^ T.P ^ j = (fun t ↦ x (T.entryCoeff v t) ^ T.P ^ j) ⬝ᵥ
@@ -496,8 +507,8 @@ private theorem entryValue_pow (y : Fin r × Option (Fin m) → IsLocalRing.Resi
   rw [T.ι_add_natCast, map_pow, map_pow, hP, map_mul, mul_pow]
   exact mul_comm _ _
 
-/-- Each generator of `lowPowerForms x i` pairs with the residues at the letter `i` to a power of
-the value of a variable, with exponent below its order. -/
+/-- Each generator of {lean}`T.lowPowerForms x i` pairs with the residues at the letter {lean}`i` to
+a power of the value of a variable, with exponent below its order. -/
 private theorem exists_entryLinearMap_eq_entryValue_pow (i : ZMod N) :
     ∀ u ∈ {u | ∃ (v : Fin (2 * r + m) × ZMod N) (j : ℕ), v.2 + j = i ∧
       T.P ^ j < T.deepOrder r v ∧ (fun t ↦ x (T.entryCoeff v t) ^ T.P ^ j) = u},
@@ -508,7 +519,7 @@ private theorem exists_entryLinearMap_eq_entryValue_pow (i : ZMod N) :
 variable {L : Type*} [Field L] {x : MvPolynomial (Fin (2 * r + m) × ZMod N) K →+* L}
   [CharP L T.p]
 
-/-- The equation of order `κ v` at the variable `v`, of cost below `1`. -/
+/-- The equation of order $`\kappa v` at the variable {lean}`v`, of cost below $`1`. -/
 private theorem exists_eval_eq_pow_deepOrder [Nontrivial K] (hx : Function.Injective x)
     (v : Fin (2 * r + m) × ZMod N) :
     ∃ g : MvPolynomial (Fin (2 * r + m) × ZMod N) L,
@@ -578,10 +589,11 @@ private theorem exists_le_weight_of_mem_deepForms_of_isDomain [IsDomain K] [Char
   simp only [Finsupp.filter_apply, Pi.inv_apply]
   exact T.nsmul_inv_deepOrder r v (β.val v)
 
-/-- **The cost of a deep form.** Let `T` be a Frobenius cycle over a reduced ring of
-characteristic `p` and `2 r ≤ k`. A nonzero form all of whose translates have no monomial of
-depth below `τ` has a monomial of cost at least `τ`. Shallow variables cost `0`, deep variables
-in rows `b < 2 r` cost `1 / P`, and deep variables in rows `b ≥ 2 r` cost `1 / P ^ (2 r)`. -/
+/-- *The cost of a deep form.* Let {lean}`T` be a Frobenius cycle over a reduced ring of
+characteristic {name}`p` and $`2 r \le k`. A nonzero form all of whose translates have no monomial
+of depth below {lean}`τ` has a monomial of cost at least {lean}`τ`. Shallow variables cost $`0`,
+deep variables in rows $`b < 2 r` cost $`1 / P`, and deep variables in rows $`b \ge 2 r` cost
+$`1 / P^{2 r}`. -/
 theorem exists_le_weight_of_mem_deepForms [IsReduced K] [CharP K T.p] {n r τ : ℕ}
     {F : Exponent N k n → K} (hk : 2 * r ≤ k) (hF : F ∈ T.deepForms k n r τ) (hF_ne : F ≠ 0) :
     ∃ β : Exponent N k n, F β ≠ 0 ∧ (τ : ℝ) ≤ Finsupp.weight (fun x ↦ if T.IsDeep r x then
@@ -616,27 +628,27 @@ namespace TauCeti.FrobeniusCycle
 variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N k : ℕ}
   (T : FrobeniusCycle W R N)
 
-/-- The cost of a variable: `0` if it is shallow for `r`, `1 / P` if it is deep in a row
-`b < 2 r`, and `1 / P ^ (2 r)` if it is deep in a row `b ≥ 2 r`. -/
+/-- The cost of a variable: $`0` if it is shallow for {lean}`r`, $`1 / P` if it is deep in a row
+$`b < 2 r`, and $`1 / P^{2 r}` if it is deep in a row $`b \ge 2 r`. -/
 noncomputable def deepCost (r : ℕ) (x : Fin k × ZMod N) : ℝ :=
   if T.IsDeep r x then if 2 * r ≤ (x.1 : ℕ) then ((T.P : ℝ) ^ (2 * r))⁻¹ else (T.P : ℝ)⁻¹
   else 0
 
-/-- Unfolding `deepCost`. -/
+/-- Unfolding {name}`deepCost`. -/
 theorem deepCost_def (r : ℕ) (x : Fin k × ZMod N) : T.deepCost r x = if T.IsDeep r x then
     if 2 * r ≤ (x.1 : ℕ) then ((T.P : ℝ) ^ (2 * r))⁻¹ else (T.P : ℝ)⁻¹ else 0 := (rfl)
 
-/-- A shallow variable costs `0`. -/
+/-- A shallow variable costs $`0`. -/
 theorem deepCost_of_not_isDeep {r : ℕ} {x : Fin k × ZMod N} (hx : ¬T.IsDeep r x) :
     T.deepCost r x = 0 := by
   simp only [deepCost_def, hx, ↓reduceIte]
 
-/-- A deep variable in a row `b < 2 r` costs `1 / P`. -/
+/-- A deep variable in a row $`b < 2 r` costs $`1 / P`. -/
 theorem deepCost_of_isDeep_of_lt {r : ℕ} {x : Fin k × ZMod N} (hx : T.IsDeep r x)
     (hb : (x.1 : ℕ) < 2 * r) : T.deepCost r x = (T.P : ℝ)⁻¹ := by
   simp only [deepCost_def, hx, hb.not_ge, ↓reduceIte]
 
-/-- A deep variable in a row `b ≥ 2 r` costs `1 / P ^ (2 r)`. -/
+/-- A deep variable in a row $`b \ge 2 r` costs $`1 / P^{2 r}`. -/
 theorem deepCost_of_isDeep_of_le {r : ℕ} {x : Fin k × ZMod N} (hx : T.IsDeep r x)
     (hb : 2 * r ≤ (x.1 : ℕ)) : T.deepCost r x = ((T.P : ℝ) ^ (2 * r))⁻¹ := by
   simp only [deepCost_def, hx, hb, ↓reduceIte]
@@ -646,7 +658,7 @@ theorem deepCost_nonneg (r : ℕ) (x : Fin k × ZMod N) : 0 ≤ T.deepCost r x :
   unfold deepCost
   split_ifs <;> positivity
 
-/-- The costs of all variables add up to at most `N (k / P ^ (2 r) + r ^ 2 / P)`. -/
+/-- The costs of all variables add up to at most $`N (k / P^{2 r} + r^2 / P)`. -/
 theorem sum_deepCost_le [NeZero N] (r : ℕ) :
     ∑ x : Fin k × ZMod N, T.deepCost r x ≤ N * (k / (T.P : ℝ) ^ (2 * r) + r ^ 2 / T.P) := by
   -- In each row half of the letters are deep.
@@ -689,8 +701,8 @@ theorem sum_deepCost_le [NeZero N] (r : ℕ) :
         · calc (N : ℝ) / 2 * (2 * r / T.P) = N * (r / T.P) := by ring
             _ ≤ N * (r ^ 2 / T.P) := by gcongr
 
-/-- Over a field of characteristic `p` and for `2 r ≤ k`, the dimension of the space of deep
-forms of depth `τ` is at most the number of exponents of cost at least `τ`. -/
+/-- Over a field of characteristic {name}`p` and for $`2 r \le k`, the dimension of the space of
+deep forms of depth {lean}`τ` is at most the number of exponents of cost at least {lean}`τ`. -/
 theorem finrank_deepForms_le {K : Type*} [Field K] (T : FrobeniusCycle W K N) [CharP K T.p]
     {n r τ : ℕ} (hk : 2 * r ≤ k) :
     Module.finrank K (T.deepForms k n r τ) ≤
@@ -706,10 +718,10 @@ theorem finrank_deepForms_le {K : Type*} [Field K] (T : FrobeniusCycle W K N) [C
     exact hβ (by simpa [res] using congrFun hF ⟨β, hβs⟩)
   simpa using LinearMap.finrank_le_finrank_of_injective h_inj
 
-/-- **Few forms have only deep translates.** Let `T` be a Frobenius cycle over a field of
-characteristic `p` and `2 r ≤ k`. For every `M`, the dimensions of the spaces of deep
-forms `Deep(r, δ)`, `1 ≤ δ ≤ M`, add up to at most `T.divisorConstant k n r` times the number of
-exponents of degree `n` in each letter. -/
+/-- *Few forms have only deep translates.* Let {lean}`T` be a Frobenius cycle over a field of
+characteristic {name}`p` and $`2 r \le k`. For every {lean}`M`, the dimensions of the spaces of deep
+forms $`\operatorname{Deep}(r, \delta)`, $`1 \le \delta \le M`, add up to at most
+{lean}`T.divisorConstant k n r` times the number of exponents of degree {lean}`n` in each letter. -/
 theorem sum_finrank_deepForms_le {K : Type*} [Field K] (T : FrobeniusCycle W K N) [CharP K T.p]
     (n : ℕ) {r : ℕ} (hk : 2 * r ≤ k) (M : ℕ) :
     (∑ d ∈ range M, Module.finrank K (T.deepForms k n r (d + 1)) : ℝ) ≤

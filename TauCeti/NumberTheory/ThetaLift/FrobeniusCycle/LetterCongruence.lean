@@ -6,46 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Frobenius.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius congruence for conjugation-corrected letter maps
 
-Let `S` be a ring essentially of finite type over `ℤ` with an arithmetic Frobenius `φ` at a prime
-`Q` that lies over a rational prime `p` and is unramified over `ℤ`, and let `c` be an involution
-of `S` commuting with `φ ^ e`. A *letter map* is a ring map `u : S →+* R`. In a signed Frobenius
-orbit, the step from one letter map to the next applies `φ ^ e` and then `c`: the next letter map
-is `u ∘ φ ^ e ∘ c`.
+Let $`S` be a ring essentially of finite type over $`\mathbb{Z}` with an arithmetic Frobenius
+$`\varphi` at a prime $`Q` that lies over a rational prime $`p` and is unramified over
+$`\mathbb{Z}`, and let $`c` be an involution of $`S` commuting with $`\varphi^e`. A _letter map_ is
+a ring map $`u` from $`S` to $`R`. In a signed Frobenius orbit, the step from one letter map to the
+next applies $`\varphi^e` and then $`c`: the next letter map is $`u \circ \varphi^e \circ c`.
 
-Two consecutive letter maps need not extend to the same localization `S_Q`. Correct them by
-opposite choices of conjugation, that is, precompose one of them with `c`. If the corrected maps
-`f` and `g` extend to `S_Q`, then `g = f ∘ (local lift of φ) ^ e`, so `g(y) ≡ f(y) ^ (p ^ e)`
-modulo `p`, by `AlgHom.IsArithFrobAt.natCast_dvd_localize_pow_sub_pow`. The congruence holds
-modulo the rational prime `p` in the target, not only modulo its maximal ideal. This is the
-congruence required between consecutive letters of a `TauCeti.FrobeniusCycle`.
+Two consecutive letter maps need not extend to the same localization $`S_Q`. Correct them by
+opposite choices of conjugation, that is, precompose one of them with $`c`. If the corrected maps
+$`f` and $`g` extend to $`S_Q`, then $`g = f \circ (\text{local lift of } \varphi)^e`, so
+$`g(y) \equiv f(y)^{p^e}` modulo $`p`, by
+{name}`AlgHom.IsArithFrobAt.natCast_dvd_localize_pow_sub_pow`. The congruence holds modulo the
+rational prime $`p` in the target, not only modulo its maximal ideal. This is the congruence
+required between consecutive letters of a
+{name (scope := "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Basic")}`TauCeti.FrobeniusCycle`.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.natCast_dvd_sub_pow_of_isArithFrobAt`: the corrected letter maps `f`,
-  `g` satisfy `p ∣ g y - f y ^ p ^ e` for every `y : S_Q`.
+* {forward}`TauCeti.FrobeniusCycle.natCast_dvd_sub_pow_of_isArithFrobAt`: the corrected letter maps
+  $`f`, $`g` satisfy $`p \mid g y - f y^{p^e}` for every $`y : S_Q`.
 
 ## References
 
-* The signed step and the conjugation correction follow `New.Data.dvd_letterEmbedding_sub_pow`
-  in `grh/src/New/UpperBound/Divisibility/MarkOperator.lean` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (Apache 2.0, Copyright 2026 Anthropic, PBC).
+* The signed step and the conjugation correction follow the source's lemma on divisibility of a
+  letter embedding minus a power in
+  [grh/src/New/UpperBound/Divisibility/MarkOperator.lean][MarkOperator] of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache
+  2.0, Copyright 2026 Anthropic, PBC).
+
+[MarkOperator]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkOperator.lean
 -/
 
 public section
 
 namespace TauCeti.FrobeniusCycle
 
-/-- Let `Q` be a prime of `S`, essentially of finite type over `ℤ`, lying over `p` and unramified
-over `ℤ`, let `φ` be an arithmetic Frobenius at `Q`, and let `c` be an involution of `S` commuting
-with `φ ^ e`. Suppose consecutive letter maps are `u` and `u ∘ φ ^ e ∘ c`, and that `f` and `g`
-on `S_Q` extend them corrected by opposite conjugation choices (`b` records which one is
-corrected). Then `g y` is congruent to `f y ^ p ^ e` modulo `p` for every `y : S_Q`. The letter
-maps themselves need not extend to `S_Q`. -/
+/-- Let {lean}`Q` be a prime of {lean}`S`, essentially of finite type over $`\mathbb{Z}`, lying over
+{lean}`p` and unramified over $`\mathbb{Z}`, let {lean}`φ` be an arithmetic Frobenius at {lean}`Q`,
+and let {lean}`c` be an involution of {lean}`S` commuting with $`\varphi^e`. Suppose consecutive
+letter maps are {lean}`u` and $`u \circ \varphi^e \circ c`, and that {lean}`f` and {lean}`g` on
+$`S_Q` extend them corrected by opposite conjugation choices ({lean}`b` records which one is
+corrected). Then {lean}`g y` is congruent to {lean}`f y ^ p ^ e` modulo {lean}`p` for every
+$`y : S_Q`. The letter maps themselves need not extend to $`S_Q`. -/
 theorem natCast_dvd_sub_pow_of_isArithFrobAt {S R : Type*} [CommRing S] [CommRing R]
     [Algebra.EssFiniteType ℤ S] {Q : Ideal S} [Q.IsPrime] [Algebra.IsUnramifiedAt ℤ Q]
     {p e : ℕ} [Q.LiesOver (Ideal.span {(p : ℤ)})] {φ : S →ₐ[ℤ] S} (hφ : φ.IsArithFrobAt Q)

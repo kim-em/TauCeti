@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.RealSubfield
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.NumberTheory.Chebyshev.ProgressionTail
 
+set_option doc.verso true
+
 /-!
 # The extra local cost at primes of odd conjugate type
 
@@ -16,7 +18,7 @@ The extra cost has two terms: a cubic-denominator term involving the sum of step
 and a logarithmic term involving the number of rows. The first is bounded using the signed
 Frobenius restriction to a real dyadic layer, and the second by the size of the prime set.
 These are the two corrections in the odd conjugate case of Levent Alpöge's
-`Formalism.MainNotions.LocalQuadraticParts.adm11`.
+the source's lemma adm11 on local quadratic parts.
 -/
 
 public section
@@ -67,13 +69,13 @@ private theorem sum_oddConjugateLogCost_le (P : Finset ℕ) {X a b : ℝ} (f row
       ((by gcongr : ((P.erase 0).card : ℝ) * (rows : ℝ) ^ 2 * log a ≤ _).trans hbudget)
       (by positivity)
 
-/-- The extra contribution at primes of odd conjugate type is at most `44 * f * b` per
-step, where `f` is the number of places. For each `p ∈ P`, the total step weight `W p` on the
-relevant places above `p` is at most `5 * f * b`. More generally, `P` may consist of any
-integers (not necessarily prime) at most `X` that are coprime to the ambient level and whose
-negative Artin classes have odd order on `E`.
-The dyadic size and rank bounds control the cubic term, while the cutoff budget
-`X * rows² * log a ≤ b` controls the logarithmic term. -/
+/-- The extra contribution at primes of odd conjugate type is at most $`44 \cdot f \cdot b` per
+step, where {lean}`f` is the number of places. For each $`p \in P`, the total step weight $`W(p)` on
+the relevant places above $`p` is at most $`5 \cdot f \cdot b`. More generally, {lean}`P` may
+consist of any integers (not necessarily prime) at most {lean}`X` that are coprime to the ambient
+level and whose negative Artin classes have odd order on {lean}`E`. The dyadic size and rank bounds
+control the cubic term, while the cutoff budget $`X \cdot \operatorname{rows}^2 \cdot \log a \le b`
+controls the logarithmic term. -/
 theorem sum_oddConjugateCost_le {L : Type*} [Field L] [NumberField L] {N : ℕ} [NeZero N]
     [_root_.IsCyclotomicExtension {N} ℚ L] {n : ℕ} (h : 2 ^ (n + 2) ∣ N)
     (E : IntermediateField ℚ L) (hE : realCyclotomicSubfield h ≤ E) (P : Finset ℕ)

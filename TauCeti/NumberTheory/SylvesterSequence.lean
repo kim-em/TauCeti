@@ -8,35 +8,42 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sylvester's sequence
 
-*Sylvester's sequence* is defined by `s 0 = 2` and `s (k + 1) = s k ^ 2 - s k + 1`. Its terms are
-`2, 3, 7, 43, 1807, 3263443, …`. Equivalently, each term is one more than the product of all the
-earlier ones, `s k = s 0 * s 1 * ⋯ * s (k - 1) + 1`, the empty product giving `s 0 = 2`.
+_Sylvester's sequence_ is defined by $`s(0) = 2` and $`s (k + 1) = s k^2 - s k + 1`. Its terms are
+$`2, 3, 7, 43, 1807, 3263443, \ldots`. Equivalently, each term is one more than the product of all
+the earlier ones, $`s(k) = s(0) \cdot s(1) \cdot \cdots \cdot s(k - 1) + 1`, the empty product
+giving $`s(0) = 2`.
 
 The sequence is strictly increasing, its terms are pairwise coprime, and it grows doubly
-exponentially: `s (k + 1) ≥ 2 ^ 2 ^ k + 1`. The reciprocals of its terms sum to `1`, each term
+exponentially: $`s (k + 1) \ge 2^{2^k} + 1`. The reciprocals of its terms sum to $`1`, each term
 being the greedy choice for an Egyptian fraction expansion of the remainder; the sequence is
-indexed here from `0`.
+indexed here from $`0`.
 
 ## Main definitions
 
-* `Nat.sylvester k`: the `k`-th term of Sylvester's sequence.
+* {forward_lean}`Nat.sylvester k`: the $`k`-th term of Sylvester's sequence.
 
 ## Main results
 
-* `Nat.sylvester_eq_prod_add_one`: `sylvester k = ∏ j ∈ Finset.range k, sylvester j + 1`.
-* `Nat.sylvester_strictMono`: the sequence is strictly increasing.
-* `Nat.coprime_sylvester_sylvester_iff`: two terms are coprime exactly when their indices differ.
-* `Nat.two_pow_two_pow_add_one_le_sylvester_succ`: `2 ^ 2 ^ k + 1 ≤ sylvester (k + 1)`.
+* {forward}`Nat.sylvester_eq_prod_add_one`:
+  {forward_lean (ns := Nat)}`sylvester k = ∏ j ∈ Finset.range k, sylvester j + 1`.
+* {forward}`Nat.sylvester_strictMono`: the sequence is strictly increasing.
+* {forward}`Nat.coprime_sylvester_sylvester_iff`: two terms are coprime exactly when their indices
+  differ.
+* {forward}`Nat.two_pow_two_pow_add_one_le_sylvester_succ`:
+  {forward_lean (ns := Nat)}`2 ^ 2 ^ k + 1 ≤ sylvester (k + 1)`.
 
 ## References
 
-* M. B. Nathanson, *Underapproximation by Egyptian fractions*, §1, equation (4).
-* Ji Hoon Chun, *Egyptian fractions, Sylvester's sequence, and the Erdős–Straus conjecture*,
-  §1.5.2, p. 5, for the quadratic recursion indexed from `0`.
+* M. B. Nathanson, _Underapproximation by Egyptian fractions_, §1, equation (4).
+* Ji Hoon Chun, _Egyptian fractions, Sylvester's sequence, and the Erdős–Straus conjecture_,
+  §1.5.2, p. 5, for the quadratic recursion indexed from $`0`.
 -/
 
 public section
@@ -45,12 +52,14 @@ open Finset
 
 namespace Nat
 
-/-- Sylvester's sequence `2, 3, 7, 43, 1807, …`: `s 0 = 2` and `s (k + 1) = s k ^ 2 - s k + 1`. -/
+/-- Sylvester's sequence $`2, 3, 7, 43, 1807, \ldots`: $`s(0) = 2` and
+$`s (k + 1) = s k^2 - s k + 1`.
+-/
 def sylvester : ℕ → ℕ
   | 0 => 2
   | k + 1 => sylvester k ^ 2 - sylvester k + 1
 
-/-- The first term of Sylvester's sequence is `2`. -/
+/-- The first term of Sylvester's sequence is $`2`. -/
 @[simp]
 theorem sylvester_zero : sylvester 0 = 2 := by
   rw [sylvester]
@@ -59,7 +68,7 @@ theorem sylvester_zero : sylvester 0 = 2 := by
 theorem sylvester_succ (k : ℕ) : sylvester (k + 1) = sylvester k ^ 2 - sylvester k + 1 := by
   rw [sylvester]
 
-/-- A term that is at least `2` is smaller than the next term. -/
+/-- A term that is at least $`2` is smaller than the next term. -/
 private theorem sylvester_lt_sylvester_succ_of_two_le {k : ℕ} (h : 2 ≤ sylvester k) :
     sylvester k < sylvester (k + 1) := by
   have h2 : 2 * sylvester k ≤ sylvester k ^ 2 := by
@@ -68,26 +77,27 @@ private theorem sylvester_lt_sylvester_succ_of_two_le {k : ℕ} (h : 2 ≤ sylve
   rw [sylvester_succ]
   omega
 
-/-- Every term of Sylvester's sequence is at least `2`. -/
+/-- Every term of Sylvester's sequence is at least $`2`. -/
 theorem two_le_sylvester (k : ℕ) : 2 ≤ sylvester k := by
   induction k with
   | zero => simp
   | succ k ih => exact ih.trans (sylvester_lt_sylvester_succ_of_two_le ih).le
 
-/-- The recursion without subtraction: `s (k + 1) + s k = s k ^ 2 + 1`. -/
+/-- The recursion without subtraction: $`s (k + 1) + s k = s k^2 + 1`. -/
 theorem sylvester_succ_add_sylvester (k : ℕ) :
     sylvester (k + 1) + sylvester k = sylvester k ^ 2 + 1 := by
   have h : sylvester k ≤ sylvester k ^ 2 := Nat.le_self_pow two_ne_zero _
   rw [sylvester_succ]
   omega
 
-/-- The recursion in product form: `s (k + 1) = s k * (s k - 1) + 1`. -/
+/-- The recursion in product form: $`s(k + 1) = s(k) \cdot (s(k) - 1) + 1`. -/
 theorem sylvester_succ_eq_mul_sub_one_add_one (k : ℕ) :
     sylvester (k + 1) = sylvester k * (sylvester k - 1) + 1 := by
   rw [sylvester_succ, Nat.mul_sub_one, sq]
 
-/-- **Each term is one more than the product of the earlier terms**:
-`s k = s 0 * s 1 * ⋯ * s (k - 1) + 1`. For `k = 0` the product is empty and `s 0 = 2`. -/
+/-- *Each term is one more than the product of the earlier terms*:
+$`s(k) = s(0) \cdot s(1) \cdot \cdots \cdot s(k - 1) + 1`. For $`k = 0` the product is empty and
+$`s(0) = 2`. -/
 theorem sylvester_eq_prod_add_one (k : ℕ) :
     sylvester k = ∏ j ∈ range k, sylvester j + 1 := by
   induction k with
@@ -107,7 +117,7 @@ theorem sylvester_dvd_sylvester_sub_one {i j : ℕ} (h : i < j) :
   rw [sylvester_eq_prod_add_one j, Nat.add_sub_cancel]
   exact dvd_prod_of_mem _ (mem_range.2 h)
 
-/-- **Distinct terms of Sylvester's sequence are coprime**: two terms are coprime exactly when
+/-- *Distinct terms of Sylvester's sequence are coprime*: two terms are coprime exactly when
 their indices differ. -/
 @[simp]
 theorem coprime_sylvester_sylvester_iff {i j : ℕ} :
@@ -123,7 +133,7 @@ theorem coprime_sylvester_sylvester_iff {i j : ℕ} :
   exact Nat.Coprime.of_dvd_left (sylvester_dvd_sylvester_sub_one hij)
     ((Nat.coprime_self_sub_right h1).2 (by simp)).symm
 
-/-- **Doubly exponential growth**: `2 ^ 2 ^ k + 1 ≤ s (k + 1)`. -/
+/-- *Doubly exponential growth*: $`2^{2^k} + 1 \le s (k + 1)`. -/
 theorem two_pow_two_pow_add_one_le_sylvester_succ (k : ℕ) :
     2 ^ 2 ^ k + 1 ≤ sylvester (k + 1) := by
   induction k with

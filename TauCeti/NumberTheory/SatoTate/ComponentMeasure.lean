@@ -8,54 +8,59 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import TauCeti.Probability.ConditionalProbability
 public import TauCeti.NumberTheory.SatoTate.IdentityComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Haar measure on the components of a closed subgroup of `U(d)`
+# Haar measure on the components of a closed subgroup of $`U(d)`
 
-A closed subgroup `G` of `U(d)` has finitely many connected components, the cosets of its
-identity component `G⁰`, indexed by the component group `G / G⁰`. Each component `C` carries
-the **component measure** `μ_C`, the normalized Haar measure `μ_G` of `G` conditioned on `C`
-(`ProbabilityTheory.cond`). Every component has Haar mass `1 / c`, where `c = [G : G⁰]` is the
-number of components, so `μ_C = c · (μ_G)|_C` is a probability measure carried by `C`, and `μ_G` is
-the average `c⁻¹ ∑_C μ_C` of the component measures.
+A closed subgroup $`G` of $`U(d)` has finitely many connected components, the cosets of its identity
+component $`G^0`, indexed by the component group $`G / G^0`. Each component $`C` carries the
+*component measure* $`\mu_C`, the normalized Haar measure $`\mu_G` of $`G` conditioned on $`C`
+({name}`ProbabilityTheory.cond`). Every component has Haar mass $`1 / c`, where $`c = [G : G^0]` is
+the number of components, so $`\mu_C = c \cdot (\mu_G)|_C` is a probability measure carried by $`C`,
+and $`\mu_G` is the average $`c^{-1} \sum_C \mu_C` of the component measures.
 
 The rationality axiom for Sato–Tate groups asks for the moments of the coefficients of the
-characteristic polynomial to be integers with respect to every `μ_C`, not just with respect to
-`μ_G`, and Serre's component-counting theorem computes event probabilities as averages over the
-components; both are statements about these measures. Moments are computed on a component `gG⁰`
-by translating back to `G⁰`: the component measure of `G⁰` is the normalized Haar measure of the
-compact group `G⁰`, left translation by `g` carries it to the component measure of `gG⁰`, and it
-is invariant under conjugation by every element of `G`.
+characteristic polynomial to be integers with respect to every $`\mu_C`, not just with respect to
+$`\mu_G`, and Serre's component-counting theorem computes event probabilities as averages over the
+components; both are statements about these measures. Moments are computed on a component $`gG^0` by
+translating back to $`G^0`: the component measure of $`G^0` is the normalized Haar measure of the
+compact group $`G^0`, left translation by $`g` carries it to the component measure of $`gG^0`, and
+it is invariant under conjugation by every element of $`G`.
 
 ## Main definitions
 
-* `TauCeti.SatoTate.componentCoset G C`: the component of `G` indexed by `C : G / G⁰`, as a
-  subset of `G`.
-* `TauCeti.SatoTate.componentMeasure G C`: the normalized Haar measure of `G` conditioned on that
-  component, equal to `c · (μ_G)|_C`.
+* {forward_lean}`TauCeti.SatoTate.componentCoset G C`: the component of $`G` indexed by
+  $`C : G / G^0`, as a subset of $`G`.
+* {forward_lean}`TauCeti.SatoTate.componentMeasure G C`: the normalized Haar measure of $`G`
+  conditioned on that component, equal to $`c \cdot (\mu_G)|_C`.
 
 ## Main results
 
-* `TauCeti.SatoTate.componentCoset_mk`: the component indexed by the class of `g` is `g • G⁰`,
-  whichever representative `g` is chosen; `TauCeti.SatoTate.componentCoset_mk_eq_connectedComponent`
-  identifies it with the connected component of `g`.
-* `TauCeti.SatoTate.haarProb_componentCoset`: every component has Haar mass `c⁻¹`.
-* `TauCeti.SatoTate.isProbabilityMeasure_componentMeasure`: each component measure has total
-  mass one, and it is carried by its component (`TauCeti.SatoTate.ae_mem_componentCoset`).
-* `TauCeti.SatoTate.haarProb_eq_inv_smul_sum_componentMeasure` and
-  `TauCeti.SatoTate.integral_haarProb_eq_inv_smul_sum_integral_componentMeasure`: normalized Haar
-  measure, and the Haar average of an integrable function, are the averages over the
+* {forward}`TauCeti.SatoTate.componentCoset_mk`: the component indexed by the class of $`g` is
+  $`g \cdot G^0`, whichever representative $`g` is chosen;
+  {forward}`TauCeti.SatoTate.componentCoset_mk_eq_connectedComponent` identifies it with the
+  connected component of $`g`.
+* {forward}`TauCeti.SatoTate.haarProb_componentCoset`: every component has Haar mass $`c^{-1}`.
+* {forward}`TauCeti.SatoTate.isProbabilityMeasure_componentMeasure`: each component measure has
+  total mass one, and it is carried by its component
+  ({forward}`TauCeti.SatoTate.ae_mem_componentCoset`).
+* {forward}`TauCeti.SatoTate.haarProb_eq_inv_smul_sum_componentMeasure` and
+  {forward}`TauCeti.SatoTate.integral_haarProb_eq_inv_smul_sum_integral_componentMeasure`:
+  normalized Haar measure, and the Haar average of an integrable function, are the averages over the
   components.
-* `TauCeti.SatoTate.map_mul_left_componentMeasure`,
-  `TauCeti.SatoTate.map_mul_right_componentMeasure` and
-  `TauCeti.SatoTate.map_conj_componentMeasure`: translation and conjugation by `g ∈ G` permute
-  the component measures as they permute the components.
-* `TauCeti.SatoTate.componentMeasure_one`: the component measure of `G⁰` is the normalized Haar
-  measure of `G⁰`, and `TauCeti.SatoTate.componentMeasure_mk` writes the component measure of
-  `gG⁰` as its left translate by `g`.
-* `TauCeti.SatoTate.componentMeasure_eq_haarProb`: for connected `G` the only component measure
-  is normalized Haar measure; `TauCeti.SatoTate.componentMeasure_mk_eq_dirac`: for finite `G` the
-  component measures are the Dirac masses.
+* {forward}`TauCeti.SatoTate.map_mul_left_componentMeasure`,
+  {forward}`TauCeti.SatoTate.map_mul_right_componentMeasure` and
+  {forward}`TauCeti.SatoTate.map_conj_componentMeasure`: translation and conjugation by $`g \in G`
+  permute the component measures as they permute the components.
+* {forward}`TauCeti.SatoTate.componentMeasure_one`: the component measure of $`G^0` is the
+  normalized Haar measure of $`G^0`, and {forward}`TauCeti.SatoTate.componentMeasure_mk` writes the
+  component measure of $`gG^0` as its left translate by $`g`.
+* {forward}`TauCeti.SatoTate.componentMeasure_eq_haarProb`: for connected $`G` the only component
+  measure is normalized Haar measure; {forward}`TauCeti.SatoTate.componentMeasure_mk_eq_dirac`: for
+  finite $`G` the component measures are the Dirac masses.
 
 ## References
 
@@ -76,9 +81,10 @@ variable {d : ℕ} (G : ClosedSubgroup (U d))
 
 /-! ### The components -/
 
-/-- The component of a closed subgroup `G` of `U(d)` indexed by `C : G / G⁰`: the set of elements
-of `G` whose class in the component group is `C`. For `C` the class of `g` it is the coset `g • G⁰`
-(`TauCeti.SatoTate.componentCoset_mk`), the connected component of `g`. -/
+/-- The component of a closed subgroup {lean}`G` of $`U(d)` indexed by $`C : G / G^0`: the set of
+elements of {lean}`G` whose class in the component group is {lean}`C`. For {lean}`C` the class of
+$`g` it is the coset $`g \cdot G^0` ({forward}`TauCeti.SatoTate.componentCoset_mk`), the connected
+component of $`g`. -/
 def componentCoset (C : componentGroup G) : Set G.toSubgroup :=
   QuotientGroup.mk ⁻¹' {C}
 
@@ -88,31 +94,32 @@ theorem mem_componentCoset {C : componentGroup G} {g : G.toSubgroup} :
     g ∈ componentCoset G C ↔ (g : componentGroup G) = C := by
   rw [componentCoset, mem_preimage, mem_singleton_iff]
 
-/-- The component indexed by the class of `g` is the coset `g • G⁰`; in particular it does not
-depend on the representative `g`. -/
+/-- The component indexed by the class of {lean}`g` is the coset $`g \cdot G^0`; in particular it
+does not depend on the representative {lean}`g`. -/
 theorem componentCoset_mk (g : G.toSubgroup) :
     componentCoset G g = g • (identityComponent G : Set G.toSubgroup) := by
   ext x
   rw [mem_componentCoset, mem_smul_set_iff_inv_smul_mem, smul_eq_mul, SetLike.mem_coe,
     QuotientGroup.eq, ← inv_mem_iff, mul_inv_rev, inv_inv]
 
-/-- The component indexed by the class of `g` is the connected component of `g` in `G`. -/
+/-- The component indexed by the class of {lean}`g` is the connected component of {lean}`g` in
+{lean}`G`. -/
 theorem componentCoset_mk_eq_connectedComponent (g : G.toSubgroup) :
     componentCoset G g = connectedComponent g := by
   rw [componentCoset_mk, Subgroup.smul_connectedComponentOfOne]
 
-/-- The component indexed by the identity of `G / G⁰` is the identity component `G⁰`. -/
+/-- The component indexed by the identity of $`G / G^0` is the identity component $`G^0`. -/
 @[simp]
 theorem componentCoset_one : componentCoset G 1 = (identityComponent G : Set G.toSubgroup) := by
   rw [← QuotientGroup.mk_one, componentCoset_mk, one_smul]
 
-/-- Every component of `G` is open and closed. -/
+/-- Every component of {lean}`G` is open and closed. -/
 theorem isClopen_componentCoset (C : componentGroup G) : IsClopen (componentCoset G C) := by
   obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective C
   rw [componentCoset_mk_eq_connectedComponent]
   exact isClopen_connectedComponent
 
-/-- Every component of `G` is measurable. -/
+/-- Every component of {lean}`G` is measurable. -/
 theorem measurableSet_componentCoset (C : componentGroup G) :
     MeasurableSet (componentCoset G C) :=
   (isClopen_componentCoset G C).isClosed.measurableSet
@@ -121,35 +128,35 @@ theorem measurableSet_componentCoset (C : componentGroup G) :
 theorem pairwise_disjoint_componentCoset : Pairwise (Function.onFun Disjoint (componentCoset G)) :=
   pairwise_disjoint_fiber _
 
-/-- The components cover `G`. -/
+/-- The components cover {lean}`G`. -/
 @[simp]
 theorem iUnion_componentCoset : ⋃ C, componentCoset G C = univ := by
   simp only [componentCoset, ← preimage_iUnion, iUnion_of_singleton, preimage_univ]
 
-/-- Left translation by `g` carries the component indexed by `C` onto the component indexed by
-`g C`. -/
+/-- Left translation by {lean}`g` carries the component indexed by {lean}`C` onto the component
+indexed by {lean}`g * C`. -/
 theorem smul_componentCoset (g : G.toSubgroup) (C : componentGroup G) :
     g • componentCoset G C = componentCoset G (g * C) := by
   obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective C
   rw [← QuotientGroup.mk_mul, componentCoset_mk, componentCoset_mk, smul_smul]
 
-/-- The preimage of a component under left translation by `g` is the component indexed by
-`g⁻¹ C`. -/
+/-- The preimage of a component under left translation by {lean}`g` is the component indexed by
+$`g^{-1} C`. -/
 theorem preimage_mul_left_componentCoset (g : G.toSubgroup) (C : componentGroup G) :
     (g * ·) ⁻¹' componentCoset G C = componentCoset G (g⁻¹ * C) := by
   ext x
   simp only [mem_preimage, mem_componentCoset, QuotientGroup.mk_mul, QuotientGroup.mk_inv,
     eq_inv_mul_iff_mul_eq]
 
-/-- The preimage of a component under right translation by `g` is the component indexed by
-`C g⁻¹`. -/
+/-- The preimage of a component under right translation by {lean}`g` is the component indexed by
+$`C g^{-1}`. -/
 theorem preimage_mul_right_componentCoset (g : G.toSubgroup) (C : componentGroup G) :
     (· * g) ⁻¹' componentCoset G C = componentCoset G (C * g⁻¹) := by
   ext x
   simp only [mem_preimage, mem_componentCoset, QuotientGroup.mk_mul, QuotientGroup.mk_inv,
     eq_mul_inv_iff_mul_eq]
 
-/-- Every component of `G` has normalized Haar mass `c⁻¹`, where `c` is the number of
+/-- Every component of {lean}`G` has normalized Haar mass $`c^{-1}`, where $`c` is the number of
 components. -/
 @[simp]
 theorem haarProb_componentCoset (C : componentGroup G) :
@@ -161,10 +168,11 @@ theorem haarProb_componentCoset (C : componentGroup G) :
 
 /-! ### The component measures -/
 
-/-- The component measure of the component of `G` indexed by `C : G / G⁰`: the normalized Haar
-measure of `G` conditioned on that component, `μ_G[|C] = μ_G(C)⁻¹ • (μ_G)|_C`. Since every component
-has Haar mass `c⁻¹`, it is `c • (μ_G)|_C` (`TauCeti.SatoTate.componentMeasure_eq_smul_restrict`),
-a probability measure carried by the component. -/
+/-- The component measure of the component of {lean}`G` indexed by $`C : G / G^0`: the normalized
+Haar measure of {lean}`G` conditioned on that component,
+$`\mu_G[|C] = \mu_G(C)^{-1} \cdot (\mu_G)|_C`. Since every component has Haar mass $`c^{-1}`, it is
+$`c \cdot (\mu_G)|_C` ({forward}`TauCeti.SatoTate.componentMeasure_eq_smul_restrict`), a probability
+measure carried by the component. -/
 def componentMeasure (C : componentGroup G) : Measure G.toSubgroup :=
   (haarProb G.toSubgroup)[|componentCoset G C]
 
@@ -172,21 +180,21 @@ theorem componentMeasure_def (C : componentGroup G) :
     componentMeasure G C = (haarProb G.toSubgroup)[|componentCoset G C] := by
   rw [componentMeasure]
 
-/-- The component measure of `C` is `c` times the restriction of normalized Haar measure to the
-component. -/
+/-- The component measure of {lean}`C` is $`c` times the restriction of normalized Haar measure to
+the component. -/
 theorem componentMeasure_eq_smul_restrict (C : componentGroup G) :
     componentMeasure G C =
       (numComponents G : ℝ≥0∞) • (haarProb G.toSubgroup).restrict (componentCoset G C) := by
   rw [componentMeasure_def, ProbabilityTheory.cond, haarProb_componentCoset, inv_inv]
 
-/-- The component measure of a set `s` is `c` times the Haar measure of its intersection with the
-component. -/
+/-- The component measure of a set {lean}`s` is $`c` times the Haar measure of its intersection with
+the component. -/
 theorem componentMeasure_apply (C : componentGroup G) (s : Set G.toSubgroup) :
     componentMeasure G C s = numComponents G * haarProb G.toSubgroup (s ∩ componentCoset G C) := by
   rw [componentMeasure_eq_smul_restrict, smul_apply, smul_eq_mul,
     Measure.restrict_apply' (measurableSet_componentCoset G C)]
 
-/-- Integrating against a component measure is `c` times integrating against normalized Haar
+/-- Integrating against a component measure is $`c` times integrating against normalized Haar
 measure over the component. -/
 theorem integral_componentMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (C : componentGroup G) (f : G.toSubgroup → E) :
@@ -214,8 +222,9 @@ theorem ae_mem_componentCoset (C : componentGroup G) :
   rw [componentMeasure_def]
   exact ProbabilityTheory.ae_cond_mem (measurableSet_componentCoset G C)
 
-/-- **Averaging the component measures recovers Haar measure.** The normalized Haar measure of
-`G` is `c⁻¹ ∑_C μ_C`, the average of the component measures over the `c` components. -/
+/-- *Averaging the component measures recovers Haar measure.* The normalized Haar measure of
+{lean}`G` is $`c^{-1} \sum_C \mu_C`, the average of the component measures over the $`c` components.
+-/
 theorem haarProb_eq_inv_smul_sum_componentMeasure [Fintype (componentGroup G)] :
     haarProb G.toSubgroup = (numComponents G : ℝ≥0∞)⁻¹ • ∑ C, componentMeasure G C := by
   have hc : (numComponents G : ℝ≥0∞) ≠ 0 := by simp
@@ -224,8 +233,8 @@ theorem haarProb_eq_inv_smul_sum_componentMeasure [Fintype (componentGroup G)] :
   rw [← Measure.sum_fintype, ← Measure.restrict_iUnion (pairwise_disjoint_componentCoset G)
     (measurableSet_componentCoset G), iUnion_componentCoset, Measure.restrict_univ]
 
-/-- **Haar averages are averages over the components.** For an integrable function `f` on `G`,
-its normalized Haar integral is `c⁻¹ ∑_C ∫ f dμ_C`. -/
+/-- *Haar averages are averages over the components.* For an integrable function {lean}`f` on
+{lean}`G`, its normalized Haar integral is $`c^{-1} \sum_C \int f \, d\mu_C`. -/
 theorem integral_haarProb_eq_inv_smul_sum_integral_componentMeasure [Fintype (componentGroup G)]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : G.toSubgroup → E}
     (hf : Integrable f (haarProb G.toSubgroup)) :
@@ -240,8 +249,8 @@ theorem integral_haarProb_eq_inv_smul_sum_integral_componentMeasure [Fintype (co
 
 /-! ### Translation and conjugation -/
 
-/-- **Left translation permutes the component measures.** Left translation by `g ∈ G` carries the
-component measure of `C` to the component measure of `g C`. -/
+/-- *Left translation permutes the component measures.* Left translation by $`g \in G` carries the
+component measure of {lean}`C` to the component measure of {lean}`g * C`. -/
 theorem map_mul_left_componentMeasure (g : G.toSubgroup) (C : componentGroup G) :
     (componentMeasure G C).map (g * ·) = componentMeasure G (g * C) := by
   have hC := preimage_mul_left_componentCoset G g (g * C)
@@ -251,8 +260,8 @@ theorem map_mul_left_componentMeasure (g : G.toSubgroup) (C : componentGroup G) 
     ENNReal.one_ne_top (fun A _ ↦ by rw [measure_preimage_mul, one_mul])
     (measurableSet_componentCoset G _)
 
-/-- **Right translation permutes the component measures.** Right translation by `g ∈ G` carries
-the component measure of `C` to the component measure of `C g`. -/
+/-- *Right translation permutes the component measures.* Right translation by $`g \in G` carries
+the component measure of {lean}`C` to the component measure of {lean}`C * g`. -/
 theorem map_mul_right_componentMeasure (g : G.toSubgroup) (C : componentGroup G) :
     (componentMeasure G C).map (· * g) = componentMeasure G (C * g) := by
   have hC := preimage_mul_right_componentCoset G g (C * g)
@@ -262,8 +271,8 @@ theorem map_mul_right_componentMeasure (g : G.toSubgroup) (C : componentGroup G)
     ENNReal.one_ne_top (fun A _ ↦ by rw [measure_preimage_mul_right, one_mul])
     (measurableSet_componentCoset G _)
 
-/-- **Conjugation permutes the component measures.** Conjugation by `g ∈ G` carries the component
-measure of `C` to the component measure of `g C g⁻¹`. -/
+/-- *Conjugation permutes the component measures.* Conjugation by $`g \in G` carries the component
+measure of {lean}`C` to the component measure of $`g C g^{-1}`. -/
 theorem map_conj_componentMeasure (g : G.toSubgroup) (C : componentGroup G) :
     (componentMeasure G C).map (fun x ↦ g * x * g⁻¹) =
       componentMeasure G (g * C * (g⁻¹ : G.toSubgroup)) := by
@@ -271,7 +280,7 @@ theorem map_conj_componentMeasure (g : G.toSubgroup) (C : componentGroup G) :
     Measure.map_map (measurable_mul_const _) (measurable_const_mul _), Function.comp_def]
 
 /-- The component measure of the identity component is invariant under conjugation by every
-element of `G`. -/
+element of {lean}`G`. -/
 theorem map_conj_componentMeasure_one (g : G.toSubgroup) :
     (componentMeasure G 1).map (fun x ↦ g * x * g⁻¹) = componentMeasure G 1 := by
   rw [map_conj_componentMeasure, mul_one, ← QuotientGroup.mk_mul, mul_inv_cancel,
@@ -279,8 +288,8 @@ theorem map_conj_componentMeasure_one (g : G.toSubgroup) :
 
 /-! ### The identity component and special cases -/
 
-/-- **The component measure of `G⁰` is Haar measure on `G⁰`.** It is the pushforward to `G` of the
-normalized Haar measure of the compact group `G⁰`. -/
+/-- *The component measure of $`G^0` is Haar measure on $`G^0`.* It is the pushforward to {lean}`G`
+of the normalized Haar measure of the compact group $`G^0`. -/
 theorem componentMeasure_one :
     componentMeasure G 1 =
       (haarProb (identityComponent G)).map (identityComponent G).subtype := by
@@ -290,7 +299,7 @@ theorem componentMeasure_one :
     Subtype.range_coe, componentMeasure_eq_smul_restrict, componentCoset_one]
   exact hemb.measurable.aemeasurable
 
-/-- **The component measure of `gG⁰` is the left translate of Haar measure on `G⁰`.** -/
+/-- *The component measure of $`gG^0` is the left translate of Haar measure on $`G^0`.* -/
 theorem componentMeasure_mk (g : G.toSubgroup) :
     componentMeasure G g =
       (haarProb (identityComponent G)).map
@@ -299,8 +308,9 @@ theorem componentMeasure_mk (g : G.toSubgroup) :
     Measure.map_map (measurable_const_mul g) (f := (identityComponent G).subtype)
       measurable_subtypeVal, Function.comp_def, Subgroup.coe_subtype]
 
-/-- Integrating against the component measure of `gG⁰` is integrating the translate `x ↦ f (g x)`
-against the normalized Haar measure of `G⁰`. -/
+/-- Integrating against the component measure of $`gG^0` is integrating the translate
+{lean}`fun x : identityComponent G ↦ f (g * (x : G.toSubgroup))` against the normalized Haar measure
+of $`G^0`. -/
 theorem integral_componentMeasure_mk {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : G.toSubgroup) (f : G.toSubgroup → E) :
     ∫ x, f x ∂componentMeasure G g =
@@ -310,16 +320,16 @@ theorem integral_componentMeasure_mk {E : Type*} [NormedAddCommGroup E] [NormedS
       (.subtypeVal (measurableSet_identityComponent G))
   rw [componentMeasure_mk, hemb.integral_map]
 
-/-- **Connected groups.** If `G` is connected, its unique component measure is its normalized Haar
-measure. -/
+/-- *Connected groups.* If {lean}`G` is connected, its unique component measure is its normalized
+Haar measure. -/
 theorem componentMeasure_eq_haarProb [PreconnectedSpace G.toSubgroup] (C : componentGroup G) :
     componentMeasure G C = haarProb G.toSubgroup := by
   obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective C
   rw [componentMeasure_def, componentCoset_mk_eq_connectedComponent,
     PreconnectedSpace.connectedComponent_eq_univ, ProbabilityTheory.cond_univ]
 
-/-- **Finite groups.** If `G` is finite, its components are its points and the component measure
-of the class of `g` is the Dirac mass at `g`. -/
+/-- *Finite groups.* If {lean}`G` is finite, its components are its points and the component measure
+of the class of {lean}`g` is the Dirac mass at {lean}`g`. -/
 theorem componentMeasure_mk_eq_dirac [Finite G.toSubgroup] (g : G.toSubgroup) :
     componentMeasure G g = Measure.dirac g := by
   have hC : componentCoset G g = {g} := by

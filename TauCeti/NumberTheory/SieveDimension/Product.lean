@@ -8,53 +8,61 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.NumberTheory.PrimeCounting
 import TauCeti.NumberTheory.Mertens.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler-product sieve dimension
 
-A density `g : ℕ → ℝ` on a set `P` of natural numbers has *Euler-product sieve dimension* `κ`
-with constant `K` if
-`∏_{p ∈ P prime, w ≤ p < z} (1 - g(p))⁻¹ ≤ K (log z / log w) ^ κ` for all reals `2 ≤ w ≤ z`.
-This is the dimension hypothesis of Brun's sieve and of the beta sieve: it controls how much the
-main term `∏ (1 - g(p))` of a sieve can change when the sifting range is cut down from `[2, z)`
-to `[2, w)`. For the sieve of an interval of integers `g(p) = 1 / p`, and the condition holds
-with `κ = 1` by Mertens' theorem.
+A density $`g : \mathbb{N} \to \mathbb{R}` on a set $`P` of natural numbers has _Euler-product sieve
+dimension_ $`\kappa` with constant $`K` if
+$`\prod_{p \in P \text{ prime},\ w \le p < z} (1 - g(p))^{-1} \le K \left(\frac{\log z}{\log w}\right)^{\kappa}`
+for all reals $`2 \le w \le z`. This is the dimension hypothesis of Brun's sieve and of the beta
+sieve: it controls how much the main term $`\prod (1 - g(p))` of a sieve can change when the sifting
+range is cut down from $`[2, z)` to $`[2, w)`. For the sieve of an interval of integers
+$`g(p) = 1 / p`, and the condition holds with $`\kappa = 1` by Mertens' theorem.
 
-In the formulas of this file, an index `p ∈ P prime, w ≤ p < z` means the primes `p` with
-`w ≤ p < z` in `P`: the products run over
-`(Nat.primesBelow ⌈z⌉₊).filter (fun p ↦ p ∈ P ∧ w ≤ p)`, so the endpoint `w` is included and
-`z` is excluded, and composite members of `P` play no role.
+In the formulas of this file, an index $`p \in P \text{ prime},\ w \le p < z` means the primes $`p`
+with $`w \le p < z` in $`P`: the products run over
+$`\{p \in \operatorname{primesBelow}(\lceil z \rceil_+) : p \in P \land w \le p\}`, so the endpoint
+$`w` is included and $`z` is excluded, and composite members of $`P` play no role.
 
 The predicate records only the displayed inequality. In a sieve the densities satisfy
-`0 ≤ g(p) < 1`; that is a separate hypothesis wherever it is used, and it is not implied by the
-predicate (a factor with `g(p) = 1` is `0⁻¹ = 0`).
+$`0 \le g(p) < 1`; that is a separate hypothesis wherever it is used, and it is not implied by the
+predicate (a factor with $`g(p) = 1` is $`0^{-1} = 0`).
 
 ## Main definitions
 
-* `TauCeti.HasProductSieveDimension P g κ K`: the bound
-  `∏_{p ∈ P prime, w ≤ p < z} (1 - g(p))⁻¹ ≤ K (log z / log w) ^ κ` for all reals `2 ≤ w ≤ z`.
+* {forward_lean}`TauCeti.HasProductSieveDimension P g κ K`: the bound
+  $`\prod_{p \in P \text{ prime},\ w \le p < z} (1 - g(p))^{-1} \le K \left(\frac{\log z}{\log w}\right)^{\kappa}`
+  for all reals $`2 \le w \le z`.
 
 ## Main results
 
-* `TauCeti.hasProductSieveDimension_primeFactors_iff`: on the prime factors of `n`, the predicate
-  is the bound over the prime factors `p` of `n` with `w ≤ p < z`. With `n = s.prodPrimes` and
-  `g = s.nu` it is the dimension hypothesis of a Mathlib `BoundingSieve` `s`.
-* `TauCeti.HasProductSieveDimension.one_le`: the constant is at least `1`, from the empty interval
-  `w = z = 2`.
-* `TauCeti.HasProductSieveDimension.mono_const`, `TauCeti.HasProductSieveDimension.mono_dim`:
-  monotonicity in the constant and the dimension.
-* `TauCeti.HasProductSieveDimension.subset`: passing to a subset of `P`, when the densities of
-  the removed primes lie in `[0, 1)`.
-* `TauCeti.HasProductSieveDimension.dim_nonneg`: for densities in `[0, 1)` the dimension is
-  nonnegative.
-* `TauCeti.hasProductSieveDimension_zero_iff`: the zero density has dimension `κ` with constant
-  `K` exactly when `0 ≤ κ` and `1 ≤ K`.
-* `TauCeti.exists_hasProductSieveDimension_inv`: the density `1 / p` has dimension one on every
-  set of primes, with one constant for all of them.
+* {forward}`TauCeti.hasProductSieveDimension_primeFactors_iff`: on the prime factors of $`n`, the
+  predicate is the bound over the prime factors $`p` of $`n` with $`w \le p < z`. With $`n` equal to
+  {name (scope := "Mathlib.NumberTheory.SelbergSieve")}`BoundingSieve.prodPrimes` of $`s` and $`g`
+  equal to {name (scope := "Mathlib.NumberTheory.SelbergSieve")}`BoundingSieve.nu` of $`s` it is the
+  dimension hypothesis of a Mathlib
+  {name (scope := "Mathlib.NumberTheory.SelbergSieve")}`BoundingSieve` $`s`.
+* {forward}`TauCeti.HasProductSieveDimension.one_le`: the constant is at least $`1`, from the empty
+  interval $`w = z = 2`.
+* {forward}`TauCeti.HasProductSieveDimension.mono_const`,
+  {forward}`TauCeti.HasProductSieveDimension.mono_dim`: monotonicity in the constant and the
+  dimension.
+* {forward}`TauCeti.HasProductSieveDimension.subset`: passing to a subset of $`P`, when the
+  densities of the removed primes lie in $`[0, 1)`.
+* {forward}`TauCeti.HasProductSieveDimension.dim_nonneg`: for densities in $`[0, 1)` the dimension
+  is nonnegative.
+* {forward}`TauCeti.hasProductSieveDimension_zero_iff`: the zero density has dimension $`\kappa`
+  with constant $`K` exactly when $`0 \le \kappa` and $`1 \le K`.
+* {forward}`TauCeti.exists_hasProductSieveDimension_inv`: the density $`1 / p` has dimension one on
+  every set of primes, with one constant for all of them.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 12, §12.3, display (12.3.1).
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 12, §12.3, display (12.3.1).
 -/
 
 public section
@@ -66,17 +74,18 @@ namespace TauCeti
 variable {P Q : Set ℕ} {g : ℕ → ℝ} {κ κ' K K' w z : ℝ}
 
 open Classical in
-/-- A density `g` on a set `P` of naturals has Euler-product sieve dimension `κ` with constant `K`
-if `∏ (1 - g(p))⁻¹ ≤ K (log z / log w) ^ κ` for all reals `2 ≤ w ≤ z`, the product being over
-the primes `p` in `P` with `w ≤ p < z`. No sign condition on `g`, `κ` or `K` is part of the
-predicate. -/
+/-- A density {lean}`g` on a set {lean}`P` of naturals has Euler-product sieve dimension {lean}`κ`
+with constant {lean}`K` if
+$`\prod (1 - g(p))^{-1} \le K \left(\frac{\log z}{\log w}\right)^{\kappa}` for all reals
+$`2 \le w \le z`, the product being over the primes $`p` in {lean}`P` with $`w \le p < z`. No sign
+condition on {lean}`g`, {lean}`κ` or {lean}`K` is part of the predicate. -/
 def HasProductSieveDimension (P : Set ℕ) (g : ℕ → ℝ) (κ K : ℝ) : Prop :=
   ∀ w z : ℝ, 2 ≤ w → w ≤ z →
     ∏ p ∈ (Nat.primesBelow ⌈z⌉₊).filter (fun p ↦ p ∈ P ∧ w ≤ p), (1 - g p)⁻¹ ≤
       K * (Real.log z / Real.log w) ^ κ
 
 open Classical in
-/-- The defining property of `TauCeti.HasProductSieveDimension`. -/
+/-- The defining property of {name}`TauCeti.HasProductSieveDimension`. -/
 theorem hasProductSieveDimension_def :
     HasProductSieveDimension P g κ K ↔ ∀ w z : ℝ, 2 ≤ w → w ≤ z →
       ∏ p ∈ (Nat.primesBelow ⌈z⌉₊).filter (fun p ↦ p ∈ P ∧ w ≤ p), (1 - g p)⁻¹ ≤
@@ -84,16 +93,20 @@ theorem hasProductSieveDimension_def :
   Iff.rfl
 
 open Classical in
-/-- The bound of an Euler-product sieve dimension on an interval `[w, z)` with `2 ≤ w ≤ z`. -/
+/-- The bound of an Euler-product sieve dimension on an interval $`[w, z)` with $`2 \le w \le z`. -/
 theorem HasProductSieveDimension.prod_le (h : HasProductSieveDimension P g κ K) (hw : 2 ≤ w)
     (hwz : w ≤ z) :
     ∏ p ∈ (Nat.primesBelow ⌈z⌉₊).filter (fun p ↦ p ∈ P ∧ w ≤ p), (1 - g p)⁻¹ ≤
       K * (Real.log z / Real.log w) ^ κ :=
   h w z hw hwz
 
-/-- On the prime factors of a natural number `n`, an Euler-product sieve dimension is the bound
-over the prime factors `p` of `n` with `w ≤ p < z`. For a Mathlib `BoundingSieve` `s`, the
-specialization `n = s.prodPrimes`, `g = s.nu` is the dimension hypothesis of Brun's sieve. -/
+/-- On the prime factors of a natural number {lean}`n`, an Euler-product sieve dimension is the
+bound over the prime factors $`p` of {lean}`n` with $`w \le p < z`. For a Mathlib
+{name (scope := "Mathlib.NumberTheory.SelbergSieve")}`BoundingSieve` $`s`, the specialization $`n`
+equal to {name (scope := "Mathlib.NumberTheory.SelbergSieve")}`BoundingSieve.prodPrimes` of $`s`,
+$`g` equal to {name (scope := "Mathlib.NumberTheory.SelbergSieve")}`BoundingSieve.nu` of $`s` is the
+dimension hypothesis of Brun's sieve.
+-/
 theorem hasProductSieveDimension_primeFactors_iff {n : ℕ} :
     HasProductSieveDimension {p | p ∈ n.primeFactors} g κ K ↔ ∀ w z : ℝ, 2 ≤ w → w ≤ z →
       ∏ p ∈ n.primeFactors.filter (fun p : ℕ ↦ w ≤ p ∧ (p : ℝ) < z), (1 - g p)⁻¹ ≤
@@ -105,17 +118,17 @@ theorem hasProductSieveDimension_primeFactors_iff {n : ℕ} :
   exact ⟨fun ⟨⟨hpz, _⟩, hpn, hwp⟩ ↦ ⟨hpn, hwp, hpz⟩,
     fun ⟨hpn, hwp, hpz⟩ ↦ ⟨⟨hpz, Nat.prime_of_mem_primeFactors hpn⟩, hpn, hwp⟩⟩
 
-/-- For `2 ≤ w ≤ z` the logarithmic ratio `log z / log w` is at least one. -/
+/-- For $`2 \le w \le z` the logarithmic ratio $`\log z / \log w` is at least one. -/
 private theorem one_le_log_div_log (hw : 2 ≤ w) (hwz : w ≤ z) :
     1 ≤ Real.log z / Real.log w :=
   (one_le_div (Real.log_pos (by linarith))).2 (Real.log_le_log (by linarith) hwz)
 
-/-- A factor `(1 - a)⁻¹` with `0 ≤ a < 1` is at least one. -/
+/-- A factor $`(1 - a)^{-1}` with $`0 \le a < 1` is at least one. -/
 private theorem one_le_inv_one_sub {a : ℝ} (h0 : 0 ≤ a) (h1 : a < 1) : 1 ≤ (1 - a)⁻¹ :=
   (one_le_inv₀ (sub_pos.2 h1)).2 (sub_le_self 1 h0)
 
 /-- The constant of an Euler-product sieve dimension is at least one: on the empty interval
-`[2, 2)` the product is one and so is the logarithmic ratio. -/
+$`[2, 2)` the product is one and so is the logarithmic ratio. -/
 theorem HasProductSieveDimension.one_le (h : HasProductSieveDimension P g κ K) : 1 ≤ K := by
   have h2 := h.prod_le le_rfl le_rfl
   have hceil : ⌈(2 : ℝ)⌉₊ = 2 := by exact_mod_cast Nat.ceil_natCast 2
@@ -135,8 +148,9 @@ theorem HasProductSieveDimension.mono_dim (h : HasProductSieveDimension P g κ K
     (Real.rpow_le_rpow_of_exponent_le (one_le_log_div_log hw hwz) hκ)
     (zero_le_one.trans h.one_le)
 
-/-- An Euler-product sieve dimension passes to a subset `Q` of `P`, provided that the densities
-of the primes of `P` outside `Q` lie in `[0, 1)`, so that the removed factors are at least one. -/
+/-- An Euler-product sieve dimension passes to a subset {lean}`Q` of {lean}`P`, provided that the
+densities of the primes of {lean}`P` outside {lean}`Q` lie in $`[0, 1)`, so that the removed factors
+are at least one. -/
 theorem HasProductSieveDimension.subset (h : HasProductSieveDimension P g κ K) (hQP : Q ⊆ P)
     (hg : ∀ p ∈ P, p.Prime → p ∉ Q → 0 ≤ g p ∧ g p < 1) :
     HasProductSieveDimension Q g κ K := by
@@ -162,8 +176,9 @@ theorem HasProductSieveDimension.subset (h : HasProductSieveDimension P g κ K) 
     rw [mul_comm, prod_sdiff hST]
     exact h.prod_le hw hwz
 
-/-- For densities in `[0, 1)` at the primes of `P`, the dimension is nonnegative: every product is
-then at least one, while `K (log z / log 2) ^ κ` would tend to zero for a negative `κ`. -/
+/-- For densities in $`[0, 1)` at the primes of {lean}`P`, the dimension is nonnegative: every
+product is then at least one, while $`K (\log z / \log 2)^{\kappa}` would tend to zero for a
+negative {lean}`κ`. -/
 theorem HasProductSieveDimension.dim_nonneg (h : HasProductSieveDimension P g κ K)
     (hg : ∀ p ∈ P, p.Prime → 0 ≤ g p ∧ g p < 1) : 0 ≤ κ := by
   classical
@@ -190,8 +205,8 @@ theorem HasProductSieveDimension.dim_nonneg (h : HasProductSieveDimension P g κ
   rw [hratio, htκ, hhalf] at this
   linarith
 
-/-- The zero density has Euler-product sieve dimension `κ` with constant `K` exactly when `0 ≤ κ`
-and `1 ≤ K`: every product is then one. -/
+/-- The zero density has Euler-product sieve dimension {lean}`κ` with constant {lean}`K` exactly
+when $`0 \le \kappa` and $`1 \le K`: every product is then one. -/
 @[simp]
 theorem hasProductSieveDimension_zero_iff (P : Set ℕ) :
     HasProductSieveDimension P 0 κ K ↔ 0 ≤ κ ∧ 1 ≤ K := by
@@ -200,12 +215,13 @@ theorem hasProductSieveDimension_zero_iff (P : Set ℕ) :
   simpa using hK.trans (le_mul_of_one_le_right (zero_le_one.trans hK)
     (Real.one_le_rpow (one_le_log_div_log hw hwz) hκ))
 
-/-! ### The density `1 / p` -/
+/-! ### The density $`1 / p` -/
 
-/-- **The density `1 / p` has Euler-product sieve dimension one.** There is a constant `K` such
-that `∏_{p ∈ P prime, w ≤ p < z} (1 - 1 / p)⁻¹ ≤ K log z / log w` for every set `P` and all reals
-`2 ≤ w ≤ z`. This is the dimension condition for sifting an interval of integers, and it follows
-from the two-sided Mertens estimate `∏_{p ≤ y} (1 - 1 / p) ≍ 1 / log y`. -/
+/-- *The density $`1 / p` has Euler-product sieve dimension one.* There is a constant $`K` such that
+$`\prod_{p \in P \text{ prime},\ w \le p < z} (1 - 1 / p)^{-1} \le K \log z / \log w` for every set
+$`P` and all reals $`2 \le w \le z`. This is the dimension condition for sifting an interval of
+integers, and it follows from the two-sided Mertens estimate
+$`\prod_{p \le y} (1 - 1 / p) \asymp 1 / \log y`. -/
 theorem exists_hasProductSieveDimension_inv :
     ∃ K : ℝ, ∀ P : Set ℕ, HasProductSieveDimension P (fun p ↦ (p : ℝ)⁻¹) 1 K := by
   classical

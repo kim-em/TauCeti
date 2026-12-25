@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 
+set_option doc.verso true
+
 /-!
 # Total served colength in a theta chain
 
@@ -18,9 +20,10 @@ Since the unserved ask is part of the full ask, the served colength is bounded
 by the gross gain plus those losses. Mertens' bound controls the gross gain;
 at the theta-chain scale the total fits below the square of the row unit.
 
-The local gain comparison is the one used in Levent Alpöge's
-`Formalism.MainNotions.LinkG_at` and `Formalism.RankGapBounds.WeightedMeanData.Data.LoP`
-in his [formalization of the Riemann hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
+The local gain comparison is the one used in Levent Alpöge's his local link-gain definition (in the
+module Formalism.MainNotions) and the corresponding field of his weighted-mean data structure in his
+[formalization of the Riemann
+hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
 -/
 
 public section
@@ -29,10 +32,11 @@ open BigOperators Filter Real
 
 namespace TauCeti.ThetaLift
 
-/-- The logarithmically weighted served colength is bounded by the gross gain budget
-and the weighted local losses. The net gain at `p` is `gain p - colength p`;
-`unserved p ≤ full p` compares the ask at unserved tops with the full ask.
-The factor of two is the inert-prime normalization in the gain comparison. -/
+/-- The logarithmically weighted served colength is bounded by the gross gain budget and the
+weighted local losses. The net gain at $`p` is
+$`\operatorname{gain}(p) - \operatorname{colength}(p)`;
+$`\operatorname{unserved}(p) \le \operatorname{full}(p)` compares the ask at unserved tops with the
+full ask. The factor of two is the inert-prime normalization in the gain comparison. -/
 theorem sum_two_log_mul_served_colength_le {X G : ℝ} {s : Finset ℕ}
     (hX : 1 ≤ X) (hG : 0 ≤ G) (hs : s ⊆ Nat.primesLE ⌊X⌋₊)
     {colength gain full unserved loss : ℕ → ℝ}
@@ -59,8 +63,8 @@ theorem sum_two_log_mul_served_colength_le {X G : ℝ} {s : Finset ℕ}
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
       gcongr
 
-/-- The sandwich cost `N² L + L²` is at most `12 R² Z²` when `N ≤ R`, `0 ≤ L ≤ 3 Z`,
-`1 ≤ R` and `1 ≤ Z`. -/
+/-- The sandwich cost $`N^2 L + L^2` is at most $`12 R^2 Z^2` when $`N \le R`, $`0 \le L \le 3 Z`,
+$`1 \le R` and $`1 \le Z`. -/
 private theorem sandwichCost_le {N : ℕ} {R Z L : ℝ} (hN : (N : ℝ) ≤ R) (hR : 1 ≤ R)
     (hZ : 1 ≤ Z) (hL₀ : 0 ≤ L) (hL : L ≤ 3 * Z) :
     (N : ℝ) ^ 2 * L + L ^ 2 ≤ 12 * (R ^ 2 * Z ^ 2) := by
@@ -125,11 +129,11 @@ private theorem servedColengthBudget_le {ε x X C : ℝ} (hε : 0 ≤ ε) (hx : 
       linarith only [mul_le_mul_of_nonneg_left h₁ (by norm_num : (0 : ℝ) ≤ 72),
         mul_le_mul_of_nonneg_left h₂ hC2]
 
-/-- At the scale `a = x * b`, `b = exp (x ^ ε)`, the served colength fits in `b²`.
-The gross gain per prime is at most `4 * P * m * a / p`, for `P` tops and `m` lifts.
-The loss budget includes both `P * b` per lift and the sandwich contribution with
-host degree `f`, prime cutoff `X`, and rank bound `N`. The scale threshold depends
-only on `ε`, the loss constant `C`, and the common polynomial exponent `D`. -/
+/-- At the scale $`a = x \cdot b`, $`b = \exp (x^{\varepsilon})`, the served colength fits in
+$`b^2`. The gross gain per prime is at most $`4 \cdot P \cdot m \cdot a / p`, for $`P` tops and $`m`
+lifts. The loss budget includes both $`P \cdot b` per lift and the sandwich contribution with host
+degree $`f`, prime cutoff $`X`, and rank bound $`N`. The scale threshold depends only on {lean}`ε`,
+the loss constant {lean}`C`, and the common polynomial exponent {lean}`D`. -/
 theorem eventually_sum_log_mul_served_colength_le_sq {ε : ℝ} (hε : 0 < ε) (C : ℝ)
     (D : ℕ) : ∀ᶠ x : ℝ in atTop,
     let b := exp (x ^ ε)

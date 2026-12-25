@@ -14,63 +14,71 @@ import Mathlib.Data.Finsupp.Weight
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.LocalRing.ResidueField.RootCount
 import TauCeti.RingTheory.MvPolynomial.OrderAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root lemma
 
-Let `T` be a Frobenius cycle (`TauCeti.FrobeniusCycle`): ring maps `ι s : W →+* R` for the letters
-`s : ZMod N`, alternately even and odd, with `ι (s + 1) ≡ ι s ^ P` modulo a prime `p`, where `W`
-has `q = P ^ N` residue classes, and a square root `w` of `p` in `R`. The group `GL_k(W)` acts on
-polynomials over `R` in the variables `x (b, s)`, `b : Fin k`, by the twisted action
-`TauCeti.FrobeniusCycle.twistedAction`: `g` acts through the block diagonal matrix of its letter
-matrices `T.letterMatrix s g`. This file shows which monomials can
-carry the least `w`-adic order plus weight among all translates of a polynomial by `SL₂(W)`, placed
-in two rows and columns `a`, `a'` (`TauCeti.rootSL`): their exponents have defect at most `0`, which
-is one of Pieri's inequalities.
+Let $`T` be a Frobenius cycle ({name}`TauCeti.FrobeniusCycle`): ring maps $`\iota s \colon W \to R`
+for the letters $`s \in \mathbb{Z}/N\mathbb{Z}`, alternately even and odd, with
+$`\iota (s + 1) \equiv \iota s^P` modulo a prime $`p`, where $`W` has $`q = P^N` residue classes,
+and a square root $`w` of $`p` in $`R`. The group $`\operatorname{GL}_k(W)` acts on polynomials over
+$`R` in the variables $`x(b, s)`, $`b \in \operatorname{Fin}(k)`, by the twisted action
+{name}`TauCeti.FrobeniusCycle.twistedAction`: $`g` acts through the block diagonal matrix of its
+letter matrices {name}`TauCeti.FrobeniusCycle.letterMatrix` $`T`, $`s`, $`g`. This file shows which
+monomials can carry the least $`w`-adic order plus weight among all translates of a polynomial by
+$`\operatorname{SL}_2(W)`, placed in two rows and columns $`a`, $`a'` ({name}`TauCeti.rootSL`):
+their exponents have defect at most $`0`, which is one of Pieri's inequalities.
 
-Write `u_s = x (T.posIndex a a' s, s)` and `ū_s = x (T.negIndex a a' s, s)` for the two variables
-of the root `(a, a')` at the letter `s`.
+Write $`u_s = x(b, s)` with $`b` given by {name}`TauCeti.FrobeniusCycle.posIndex` $`T`, $`a`, $`a'`,
+$`s` and $`\bar{u}_s = x(b, s)` with $`b` given by {name}`TauCeti.FrobeniusCycle.negIndex` $`T`,
+$`a`, $`a'`, $`s` for the two variables of the root $`(a, a')` at the letter $`s`.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.defect_nonpos_of_extreme_term` (the root lemma): for weights `c` with
-  `c(u_s) - c(ū_s) ∈ [1 / 2, 1]`, if every translate of `f` by `SL₂^{a,a'}(W)` lies in Gauss level
-  `l + c · α` and `w ^ (l + 1)` does not divide the coefficient of `x ^ α` in `f`, then the defect
-  of `α` at any letter along `(a, a')` is at most `0`.
-* `TauCeti.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`: if the weights `δ` rise by `1`
-  from `ū_s` to `u_s` and every translate of `f` lies in Gauss level `v₀` for `δ`, then `f` lies in
-  Gauss level `v₀` for `δ` minus a third of the defect weights.
-* `TauCeti.FrobeniusCycle.defect_nonpos_of_least`: when `w = 0`, a
-  term of least `δ`-weight among all translates has defect at most `0`.
+* {forward}`TauCeti.FrobeniusCycle.defect_nonpos_of_extreme_term` (the root lemma): for weights $`c`
+  with $`c(u_s) - c(\bar{u}_s) \in [1 / 2, 1]`, if every translate of $`f` by
+  $`\operatorname{SL}_2^{a,a'}(W)` lies in Gauss level $`l + c \cdot \alpha` and $`w^{l + 1}` does
+  not divide the coefficient of $`x^{\alpha}` in $`f`, then the defect of $`\alpha` at any letter
+  along $`(a, a')` is at most $`0`.
+* {forward}`TauCeti.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`: if the weights
+  $`\delta` rise by $`1` from $`\bar{u}_s` to $`u_s` and every translate of $`f` lies in Gauss level
+  $`v_0` for $`\delta`, then $`f` lies in Gauss level $`v_0` for $`\delta` minus a third of the
+  defect weights.
+* {forward}`TauCeti.FrobeniusCycle.defect_nonpos_of_least`: when $`w = 0`, a
+  term of least $`\delta`-weight among all translates has defect at most $`0`.
 
 ## Proof
 
-Fix the root `(a, a')` and the letter `i` (`TauCeti.FrobeniusCycle.RootAt`). Write `X_s = ū_s` and
-`Y_s = u_s`. A substitution of polynomials in one affine coordinate `t` for these variables turns
-the coefficient of a term of `f` into a univariate polynomial `Φ` over `R ⧸ (w ^ (l + 1))`. Its
-expansion at infinity bounds its degree by `q ν'`, and its expansions at the `q` finite points
-`ι i r`, which come from the translates of `f` by the matrices `!![0, 1; -1, ±r]` together with the
-Frobenius congruences, give zeros of order at least `ν` there, where `ν q - q ν'` is `q (q - 1)`
-times the defect. Stepanov's count (`Polynomial.mul_natCard_residueField_le_natDegree`) compares the
-two.
+Fix the root $`(a, a')` and the letter $`i` ({name}`TauCeti.FrobeniusCycle.RootAt`). Write
+$`X_s = \bar{u}_s` and $`Y_s = u_s`. A substitution of polynomials in one affine coordinate $`t` for
+these variables turns the coefficient of a term of $`f` into a univariate polynomial $`\Phi` over
+$`R / (w^{l + 1})`. Its expansion at infinity bounds its degree by $`q \nu'`, and its expansions at
+the $`q` finite points $`\iota i r`, which come from the translates of $`f` by the matrices
+$`\begin{pmatrix} 0 & 1 \\ -1 & \pm r \end{pmatrix}` together with the Frobenius congruences, give
+zeros of order at least $`\nu` there, where $`\nu q - q \nu'` is $`q(q - 1)` times the defect.
+Stepanov's count ({name}`Polynomial.mul_natCard_residueField_le_natDegree`) compares the two.
 
 The statements and proofs are adapted from the file
-`New/UpperBound/ElementaryDivisors/RootLemma.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
-`New.FrobeniusCycle.RootAt` and its lemmas, `New.FrobeniusCycle.defect_nonpos_of_extreme_term`,
-`New.FrobeniusCycle.totalDegree_polyAction_le`,
-`New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three` and
-`New.FrobeniusCycle.weight_defectWeight_nonpos_of_least`.
+[New/UpperBound/ElementaryDivisors/RootLemma.lean](https://github.com/lsernau/grh-lean/blob/main/New/UpperBound/ElementaryDivisors/RootLemma.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC): the
+source's structure RootAt (here {name}`TauCeti.FrobeniusCycle.RootAt`) and its lemmas, the source's
+root lemma (here {forward}`TauCeti.FrobeniusCycle.defect_nonpos_of_extreme_term`), the source's
+bound on the total degree of the polynomial action, the source's Gauss filtration lemma (here
+{forward}`TauCeti.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`) and the source's lemma
+on least terms (compare {forward}`TauCeti.FrobeniusCycle.defect_nonpos_of_least`).
 
 ## References
 
 The comparison of zeros with degree is Stepanov's method; see
-* E. Bombieri, *Counting points on curves over finite fields (d'après S. A. Stepanov)*,
+* E. Bombieri, _Counting points on curves over finite fields (d'après S. A. Stepanov)_,
   Séminaire Bourbaki, exp. 430 (1973).
 
 Weight inequalities for twisted actions on Frobenius twists of symmetric powers are in the spirit of
-* E. Ghate, A. Jana, *Modular representations of `GL₂(F_q)` using calculus*, 2025;
-* N. Imai, J.-S. Koskivirta, *Automorphic vector bundles on the stack of `G`-zips*, Forum Math.
+* E. Ghate, A. Jana, _Modular representations of $`\operatorname{GL}_2(F_q)` using calculus_, 2025;
+* N. Imai, J.-S. Koskivirta, _Automorphic vector bundles on the stack of $`G`-zips_, Forum Math.
   Sigma 9 (2021).
 -/
 
@@ -84,8 +92,8 @@ namespace FrobeniusCycle
 
 variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N k : ℕ}
 
-/-- The Gauss filtration on polynomials over `R[t]` in which `w` weighs `1`, `t` weighs `ρ` and
-each variable `z` weighs `c z - v z * ρ`. -/
+/-- The Gauss filtration on polynomials over $`R[t]` in which {name}`w` weighs $`1`, $`t` weighs
+{lean}`ρ` and each variable $`z` weighs $`c(z) - v(z) \cdot \rho`. -/
 private noncomputable abbrev iteratedGaussFiltration (T : FrobeniusCycle W R N)
     (c : Fin k × ZMod N → ℝ) (ρ : ℝ) (v : Fin k × ZMod N → ℕ) :
     ℝ → AddSubgroup (MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R)) :=
@@ -103,8 +111,10 @@ private theorem algebraMap_mem_iteratedGaussFiltration {r : R} (hr : r ∈ adicF
       T.iteratedGaussFiltration c ρ v b :=
   C_mem_gaussFiltration (C_mem_gaussFiltration hr)
 
-/-- The term `r t ^ n` times the variable `X z` lies in `T.iteratedGaussFiltration c ρ v b` if
-`r = 0` or `b ≤ c z - v z * ρ + n * ρ`, the weight of `t ^ n X z`. -/
+/-- The term $`r t^n` times the variable
+{lean}`(X z : MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R))` lies in
+{lean}`T.iteratedGaussFiltration c ρ v b` if $`r = 0` or {lean}`b ≤ c z - v z * ρ + n * ρ`, the
+weight of $`t^n X z`. -/
 private theorem C_monomial_mul_X_mem_iteratedGaussFiltration {z : Fin k × ZMod N} {n : ℕ} {r : R}
     (hb : r ≠ 0 → b ≤ c z - v z * ρ + n * ρ) :
     C (monomial (single () n) r) * X z ∈ T.iteratedGaussFiltration c ρ v b := by
@@ -116,11 +126,12 @@ namespace RootAt
 
 variable {D : T.RootAt k}
 
-/-- **Expansion at infinity.** Let the weights `c` rise from `X_s` to `Y_s` by amounts in
-`[1 / 2, 1]`, let each term of `f` have `w`-adic order plus `c`-weight at least `b`, and put
-`ρ = D.slope c`. In the filtration on polynomials over `R[t]` in which `w` weighs `1`, `t` weighs
-`-ρ` and `X_s` weighs `c X_s + q P_s ρ`, the substitution `D.mainSubst - D.crossSubst` sends `f` to
-level `b`, and the cross terms change the image of `f` only in level `b + 1 / 20`. -/
+/-- *Expansion at infinity.* Let the weights {lean}`c` rise from $`X_s` to $`Y_s` by amounts in
+$`[1 / 2, 1]`, let each term of {lean}`f` have {name}`w`-adic order plus {lean}`c`-weight at least
+{lean}`b`, and put $`\rho = \operatorname{slope}_D(c)`. In the filtration on polynomials over
+$`R[t]` in which {name}`w` weighs $`1`, $`t` weighs $`-\rho` and $`X_s` weighs
+$`c X_s + q P_s \rho`, the substitution {lean}`D.mainSubst - D.crossSubst` sends {lean}`f` to level
+{lean}`b`, and the cross terms change the image of {lean}`f` only in level $`b + 1 / 20`. -/
 private theorem HasBoundedIncrements.aeval_mem_and_sub_mem_iteratedGaussFiltration
     (hc : D.HasBoundedIncrements c) {f : MvPolynomial (Fin k × ZMod N) R}
     (hf : f ∈ gaussFiltration (adicFiltration T.w) c b) :
@@ -156,13 +167,13 @@ private theorem HasBoundedIncrements.aeval_mem_and_sub_mem_iteratedGaussFiltrati
 
 end RootAt
 
-/-- The error in the rule `(t + ι_i(r)) ^ P ^ n = t ^ P ^ n + ι_{i + n}(r)`. -/
+/-- The error in the rule $`(t + \iota_i(r))^{P^n} = t^{P^n} + \iota_{i + n}(r)`. -/
 private noncomputable def frobeniusError (T : FrobeniusCycle W R N) (i : ZMod N) (r : W) (n : ℕ) :
     MvPolynomial Unit R :=
   (X () + C (T.ι i r)) ^ T.P ^ n - X () ^ T.P ^ n - C (T.ι (i + n) r)
 
-/-- The Frobenius error is divisible by `p = w ^ 2`, so for `ρ ≥ 0` its product with a variable `z`
-has level `2` more than the weight of `z`. -/
+/-- The Frobenius error is divisible by $`p = w^2`, so for $`\rho \ge 0` its product with a variable
+{lean}`z` has level $`2` more than the weight of {lean}`z`. -/
 private theorem frobeniusError_mul_X_mem (hρ : 0 ≤ ρ) (v : Fin k × ZMod N → ℕ) (z : Fin k × ZMod N)
     (i : ZMod N) (r : W) (n : ℕ) :
     C (T.frobeniusError i r n) * X z ∈ T.iteratedGaussFiltration c ρ v (c z - v z * ρ + 2) := by
@@ -185,12 +196,14 @@ namespace RootAt
 
 variable {D : T.RootAt k}
 
-/-- The shift of `t` undoes the transvection in `D.swapTransvection r` up to Frobenius errors. Act
-on the variable `z` by `D.swapTransvection r`, substitute `D.mainSubst - D.crossSubst` and replace
-`t` by `t + ι_i(r)` in the coefficients (the Taylor shift `MvPolynomial.taylor`). Up to the sign
-`D.moveSign z` the result is the polynomial substituted for `D.swapVar z`, plus errors
-`T.frobeniusError i r n` that occur only for `z = Y_s`: with `d = (s - i) mod N`, the error for
-`n = N + d` multiplies `X_s`, and `-ε_s` times the error for `n = d` multiplies `Y_s`. -/
+/-- The shift of $`t` undoes the transvection in {lean}`D.swapTransvection r` up to Frobenius
+errors. Act on the variable {lean}`z` by {lean}`D.swapTransvection r`, substitute
+{lean}`D.mainSubst - D.crossSubst` and replace $`t` by $`t + \iota_i(r)` in the coefficients (the
+Taylor shift {name}`MvPolynomial.taylor`). Up to the sign {lean}`D.moveSign z` the result is the
+polynomial substituted for {lean}`D.swapVar z`, plus errors
+{name}`TauCeti.FrobeniusCycle.frobeniusError` $`(T, i, r, n)` that occur only for $`z = Y_s`: with
+$`d = (s - i) \bmod N`, the error for $`n = N + d` multiplies $`X_s`, and $`-\varepsilon_s` times
+the error for $`n = d` multiplies $`Y_s`. -/
 private theorem mapAlgHom_taylor_aeval_swapTransvection_X (r : W)
     (z : Fin k × ZMod N) :
     mapAlgHom (MvPolynomial.taylor fun _ : Unit ↦ T.ι D.letter r)
@@ -223,9 +236,11 @@ private theorem mapAlgHom_taylor_aeval_swapTransvection_X (r : W)
     simp [monomial_eq, mainSubst_apply, crossSubst_apply, hz.swapVar_eq, hz.sign_eq_zero,
       hz.poleOrder_eq_zero, hz.crossSign_eq_zero]
 
-/-- With `ρ = D.slope c`, filter polynomials over `R[t]` so that `w` weighs `1`, `t` weighs `ρ` and
-a variable `y` weighs `c y - D.zeroOrder y * ρ`. If `c` rises from `X_s` to `Y_s` by amounts in
-`[1 / 2, 1]`, the substitution `D.mainSubst - D.crossSubst` sends `D.swapVar z` to level `c z`. -/
+/-- With $`\rho = \operatorname{slope}_D(c)`, filter polynomials over $`R[t]` so that {name}`w`
+weighs $`1`, $`t` weighs $`\rho` and a variable $`y` weighs
+$`c(y) - \operatorname{zeroOrder}_D(y) \cdot \rho`. If {lean}`c` rises from $`X_s` to $`Y_s` by
+amounts in $`[1 / 2, 1]`, the substitution {lean}`D.mainSubst - D.crossSubst` sends
+{lean}`D.swapVar z` to level {lean}`c z`. -/
 private theorem HasBoundedIncrements.subst_swapVar_mem_iteratedGaussFiltration
     (hc : D.HasBoundedIncrements c) (z : Fin k × ZMod N) :
     (D.mainSubst - D.crossSubst) (D.swapVar z) ∈
@@ -244,9 +259,10 @@ private theorem HasBoundedIncrements.subst_swapVar_mem_iteratedGaussFiltration
     linarith [(hc.sub_mem_Icc s).1, hc.frobPower_mul_slope_le s]
   · simp [hz.swapVar_eq, hz.merge_eq, hz.poleOrder_eq_zero, hz.zeroOrder_eq_zero]
 
-/-- At a finite point a variable `y` weighs `c y - D.zeroOrder y * D.slope c`. If `c` rises from
-`X_s` to `Y_s` by amounts in `[1 / 2, 1]`, then `c z + 1 / 20` is at most `2` plus the weight of
-`y`, both for `y = z` and for `y = D.swapVar z`. -/
+/-- At a finite point a variable $`y` weighs
+$`c(y) - \operatorname{zeroOrder}_D(y) \cdot \operatorname{slope}_D(c)`. If {lean}`c` rises from
+$`X_s` to $`Y_s` by amounts in $`[1 / 2, 1]`, then {lean}`c z + 1 / 20` is at most $`2` plus the
+weight of $`y`, both for $`y = z` and for $`y` = {lean}`D.swapVar z`. -/
 private theorem HasBoundedIncrements.add_le_sub_zeroOrder_mul_slope_add_two
     (hc : D.HasBoundedIncrements c) (z : Fin k × ZMod N) :
     c z + 20⁻¹ ≤ c (D.swapVar z) - D.zeroOrder (D.swapVar z) * D.slope c + 2 ∧
@@ -264,11 +280,13 @@ private theorem HasBoundedIncrements.add_le_sub_zeroOrder_mul_slope_add_two
     constructor <;> linarith [(hc.sub_mem_Icc s).1, hc.frobPower_mul_slope_le s]
   · norm_num [hz.swapVar_eq, hz.zeroOrder_eq_zero]
 
-/-- **Expansion at the finite point `ι_i(r)`.** Let the weights `c` rise from `X_s` to `Y_s` by
-amounts in `[1 / 2, 1]`, and let each term of the translate of `f` by `(D.swapTransvection r)⁻¹`
-have `w`-adic order plus `c`-weight at least `b`. Substitute `D.mainSubst - D.crossSubst` in `f`,
-then replace `t` by `t + ι_i(r)` in the coefficients. The result has level `b` when `w` weighs `1`,
-`t` weighs `ρ = D.slope c` and a variable `z` weighs `c z - D.zeroOrder z * ρ`. -/
+/-- *Expansion at the finite point $`\iota_i(r)`.* Let the weights {lean}`c` rise from $`X_s` to
+$`Y_s` by amounts in $`[1 / 2, 1]`, and let each term of the translate of {lean}`f` by
+{lean}`(D.swapTransvection r)⁻¹` have {name}`w`-adic order plus {lean}`c`-weight at least {lean}`b`.
+Substitute {lean}`D.mainSubst - D.crossSubst` in {lean}`f`, then replace $`t` by $`t + \iota_i(r)`
+in the coefficients. The result has level {lean}`b` when {name}`w` weighs $`1`, $`t` weighs
+$`\rho = \operatorname{slope}_D(c)` and a variable $`z` weighs
+$`c(z) - \operatorname{zeroOrder}_D(z) \cdot \rho`. -/
 private theorem HasBoundedIncrements.mapAlgHom_taylor_aeval_mem
     (hc : D.HasBoundedIncrements c) (r : W) {f : MvPolynomial (Fin k × ZMod N) R}
     (hf : T.twistedAction (D.swapTransvection r)⁻¹ f ∈
@@ -303,8 +321,8 @@ private theorem HasBoundedIncrements.mapAlgHom_taylor_aeval_mem
   rwa [AlgHom.comp_apply, AlgHom.comp_apply, twistedAction_apply_inv_apply] at h_level
 
 variable (D) in
-/-- The coefficient, a polynomial in `t`, of the monomial obtained from `x ^ α` by writing `X_i`
-for `Y_i`. -/
+/-- The coefficient, a polynomial in $`t`, of the monomial obtained from $`x^{\alpha}` by writing
+$`X_i` for $`Y_i`. -/
 private noncomputable def mergedCoeff (α : Fin k × ZMod N →₀ ℕ)
     (p : MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R)) : Polynomial R :=
   uniqueAlgEquiv R Unit (p.coeff (mapDomain D.merge α))
@@ -319,8 +337,8 @@ private theorem mergedCoeff_sub (α : Fin k × ZMod N →₀ ℕ)
     D.mergedCoeff α (p - p') = D.mergedCoeff α p - D.mergedCoeff α p' := by
   simp [mergedCoeff]
 
-/-- Shifting `t` by `x` in the coefficients of `p` shifts the polynomial `D.mergedCoeff α p` by
-`x`. -/
+/-- Shifting $`t` by {lean}`x` in the coefficients of {name}`p` shifts the polynomial
+{lean}`D.mergedCoeff α p` by {lean}`x`. -/
 private theorem mergedCoeff_mapAlgHom_taylor (α : Fin k × ZMod N →₀ ℕ) (x : R)
     (p : MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R)) :
     D.mergedCoeff α (mapAlgHom (MvPolynomial.taylor fun _ : Unit ↦ x) p) =
@@ -331,9 +349,9 @@ private theorem mergedCoeff_mapAlgHom_taylor (α : Fin k × ZMod N →₀ ℕ) (
     simp [Polynomial.taylor_X]
   simpa [mergedCoeff, coeff_map] using AlgHom.congr_fun h_taylor (p.coeff (mapDomain D.merge α))
 
-/-- Let `p` have level `b` in `T.iteratedGaussFiltration c ρ v`, and let `X_i` and `Y_i` have the
-same weight there. The coefficient of `t ^ j` in `D.mergedCoeff α p` is divisible by `w ^ (l + 1)`
-once `b` less the weight of `t ^ j x ^ α` exceeds `l`. -/
+/-- Let {name}`p` have level {lean}`b` in {lean}`T.iteratedGaussFiltration c ρ v`, and let $`X_i`
+and $`Y_i` have the same weight there. The coefficient of $`t^j` in {lean}`D.mergedCoeff α p` is
+divisible by $`w^{l + 1}` once {lean}`b` less the weight of $`t^j x^{\alpha}` exceeds {lean}`l`. -/
 private theorem pow_dvd_coeff_mergedCoeff {α : Fin k × ZMod N →₀ ℕ}
     {p : MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R)} {l : ℕ} (j : ℕ)
     (hp : p ∈ T.iteratedGaussFiltration c ρ v b)
@@ -354,8 +372,9 @@ private theorem pow_dvd_coeff_mergedCoeff {α : Fin k × ZMod N →₀ ℕ}
       mem_gaussFiltration_iff.1 (mem_gaussFiltration_iff.1 hp (mapDomain D.merge α)) (single () j)
   exact (pow_dvd_pow T.w (lt_ceil.2 hj)).trans h_coeff
 
-/-- An exponent is determined by its image under `D.merge` and its weight for `D.poleOrder`: the
-first forgets only how the degree splits between `X_i` and `Y_i`, and the second recovers it. -/
+/-- An exponent is determined by its image under {lean}`D.merge` and its weight for
+{lean}`D.poleOrder`: the first forgets only how the degree splits between $`X_i` and $`Y_i`, and the
+second recovers it. -/
 private theorem eq_of_mapDomain_merge_eq {α β : Fin k × ZMod N →₀ ℕ}
     (h_merge : mapDomain D.merge β = mapDomain D.merge α)
     (h_weight : weight D.poleOrder β = weight D.poleOrder α) : β = α := by
@@ -378,9 +397,9 @@ private theorem eq_of_mapDomain_merge_eq {α β : Fin k × ZMod N →₀ ℕ}
   refine add_right_cancel (b := Finsupp.single (D.varX D.letter) (α (D.varY D.letter))) ?_
   rw [← h_merge_add α, ← h_merge, ← h_exponent, h_merge_add β]
 
-/-- In `f` substitute `D.mainSubst`. The coefficient of `t ^ d` in `D.mergedCoeff α` of the result,
-with `d` the weight of `α` for `D.poleOrder`, is the coefficient of `x ^ α` in `f`: no other
-monomial of `f` contributes to it. -/
+/-- In {lean}`f` substitute {lean}`D.mainSubst`. The coefficient of $`t^d` in
+{lean}`D.mergedCoeff α` of the result, with $`d` the weight of {lean}`α` for {lean}`D.poleOrder`, is
+the coefficient of $`x^{\alpha}` in {lean}`f`: no other monomial of {lean}`f` contributes to it. -/
 private theorem coeff_mergedCoeff_aeval_mainSubst (α : Fin k × ZMod N →₀ ℕ)
     (f : MvPolynomial (Fin k × ZMod N) R) :
     (D.mergedCoeff α (aeval D.mainSubst f)).coeff (weight D.poleOrder α) = f.coeff α := by
@@ -398,11 +417,12 @@ private theorem coeff_mergedCoeff_aeval_mainSubst (α : Fin k × ZMod N →₀ �
     split_ifs <;> simp_all [coeff_monomial]
   | add p p' hp hp' => simp [mergedCoeff_add, ← hp, ← hp']
 
-/-- **Zeros against degree.** Let the weights `c` rise from `X_s` to `Y_s` by amounts in
-`[1 / 2, 1]`. Suppose that in all translates of `f` by `SL₂(W)` placed in the rows and columns
-`a`, `a'` each term has `w`-adic order plus `c`-weight at least `l + c · α`, and that `w ^ (l + 1)`
-does not divide the coefficient of `x ^ α` in `f`. Let `ν` be the weight of `α` for
-`D.zeroOrder` and `q ν'` its weight for `D.poleOrder`. Then `ν q ≤ q ν'`. -/
+/-- *Zeros against degree.* Let the weights {lean}`c` rise from $`X_s` to $`Y_s` by amounts in
+$`[1 / 2, 1]`. Suppose that in all translates of {lean}`f` by $`\operatorname{SL}_2(W)` placed in
+the rows and columns $`a`, $`a'` each term has {name}`w`-adic order plus {lean}`c`-weight at least
+$`l + c \cdot \alpha`, and that $`w^{l + 1}` does not divide the coefficient of $`x^{\alpha}` in
+{lean}`f`. Let $`\nu` be the weight of {lean}`α` for {lean}`D.zeroOrder` and $`q \nu'` its weight
+for {lean}`D.poleOrder`. Then $`\nu q \le q \nu'`. -/
 private theorem HasBoundedIncrements.weight_zeroOrder_mul_q_le
     (hc : D.HasBoundedIncrements c) {f : MvPolynomial (Fin k × ZMod N) R}
     {α : Fin k × ZMod N →₀ ℕ} {l : ℕ}
@@ -460,13 +480,14 @@ private theorem HasBoundedIncrements.weight_zeroOrder_mul_q_le
 
 end RootAt
 
-/-- **The root lemma.** Let the weights `c` of the variables
-rise from `ū_s = x (T.negIndex a a' s, s)` to `u_s = x (T.posIndex a a' s, s)` by amounts in
-`[1 / 2, 1]` (so that `a ≠ a'`). Suppose that every translate `g • f`, `g ∈ SL₂^{a,a'}(W)`, lies in
-Gauss level `l + c · α` for the `w`-adic filtration, and that `w ^ (l + 1)` does not divide the
-coefficient of `x ^ α` in `f`. Then the defect of `α` at any letter `i` along `(a, a')` is at most
-`0`. These bounds along the roots are Pieri's inequalities for the exponent of a term that is least
-among all translates. -/
+/-- *The root lemma.* Let the weights {lean}`c` of the variables rise from $`\bar{u}_s = x(b, s)`
+with $`b` given by {name}`TauCeti.FrobeniusCycle.negIndex` $`T`, $`a`, $`a'`, $`s` to
+$`u_s = x(\operatorname{posIndex}_T(a, a', s), s)` by amounts in $`[1 / 2, 1]` (so that
+$`a \ne a'`). Suppose that every translate $`g \cdot f`, $`g \in \operatorname{SL}_2^{a,a'}(W)`,
+lies in Gauss level $`l + c \cdot \alpha` for the {name}`w`-adic filtration, and that $`w^{l + 1}`
+does not divide the coefficient of $`x^{\alpha}` in {lean}`f`. Then the defect of {lean}`α` at any
+letter {lean}`i` along $`(a, a')` is at most $`0`. These bounds along the roots are Pieri's
+inequalities for the exponent of a term that is least among all translates. -/
 theorem defect_nonpos_of_extreme_term (T : FrobeniusCycle W R N) {a a' : Fin k}
     (i : ZMod N) {c : Fin k × ZMod N → ℝ}
     (hc : ∀ s, c (T.posIndex a a' s, s) - c (T.negIndex a a' s, s) ∈ Set.Icc 2⁻¹ 1)
@@ -496,8 +517,8 @@ theorem defect_nonpos_of_extreme_term (T : FrobeniusCycle W R N) {a a' : Fin k}
   refine h_defect.trans_le (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 ?_) (by linarith))
   exact (le_div_iff₀ (by linarith)).2 (mod_cast h_count)
 
-/-- The weight of `α` for `δ - (defect weights) / 3` is its weight for `δ` minus a third of its
-defect. -/
+/-- The weight of {lean}`α` for $`\delta - (\text{defect weights}) / 3` is its weight for {lean}`δ`
+minus a third of its defect. -/
 theorem weight_sub_defectWeight_div_three (T : FrobeniusCycle W R N) (a a' : Fin k) (i : ZMod N)
     (δ : Fin k × ZMod N → ℝ) (α : Fin k × ZMod N →₀ ℕ) :
     weight (fun x ↦ δ x - T.defectWeight a a' i x / 3) α = weight δ α - T.defect a a' i α / 3 := by
@@ -505,8 +526,8 @@ theorem weight_sub_defectWeight_div_three (T : FrobeniusCycle W R N) (a a' : Fin
   simp [weight_apply, Finsupp.sum, mul_sub, Finset.sum_sub_distrib, mul_div_assoc',
     Finset.sum_div]
 
-/-- The weights `δ - (defect weights) / 3` rise by an amount in `[1 / 2, 1]` from `ū_s` to `u_s`
-when the weights `δ` rise by `1`. -/
+/-- The weights $`\delta - (\text{defect weights}) / 3` rise by an amount in $`[1 / 2, 1]` from
+$`\bar{u}_s` to $`u_s` when the weights {lean}`δ` rise by $`1`. -/
 theorem sub_defectWeight_div_three_mem_Icc (T : FrobeniusCycle W R N) {a a' : Fin k} (i : ZMod N)
     {δ : Fin k × ZMod N → ℝ}
     (h_step : ∀ s, δ (T.posIndex a a' s, s) - δ (T.negIndex a a' s, s) = 1) (s : ZMod N) :
@@ -516,9 +537,10 @@ theorem sub_defectWeight_div_three_mem_Icc (T : FrobeniusCycle W R N) {a a' : Fi
   have h_rise := T.defectWeight_sub_mem_Icc a a' i s
   constructor <;> linarith [h_step s, h_rise.1, h_rise.2]
 
-/-- Let `t ≤ v₀`, and suppose that whenever some translate of `f` by `SL₂^{a,a'}(W)` has a
-coefficient at `x ^ α` not divisible by `w ^ (l + 1)` and `l + ω · α < v₀`, then
-`t ≤ l + ω · α`. Then every such translate lies in Gauss level `t` for the weights `ω`. -/
+/-- Let $`t \le v_0`, and suppose that whenever some translate of {lean}`f` by
+$`\operatorname{SL}_2^{a,a'}(W)` has a coefficient at $`x^{\alpha}` not divisible by $`w^{l + 1}`
+and $`l + \omega \cdot \alpha < v_0`, then $`t \le l + \omega \cdot \alpha`. Then every such
+translate lies in Gauss level {lean}`t` for the weights {lean}`ω`. -/
 private theorem twistedAction_mem_of_forall_low (T : FrobeniusCycle W R N)
     {a a' : Fin k} {ω : Fin k × ZMod N → ℝ} {f : MvPolynomial (Fin k × ZMod N) R} {v₀ t : ℝ}
     (ht : t ≤ v₀)
@@ -536,11 +558,12 @@ private theorem twistedAction_mem_of_forall_low (T : FrobeniusCycle W R N)
   have h_lt : l < t - weight ω α := lt_ceil.1 (by lia)
   linarith [h_low α l (by linarith) ⟨g, hg, by simpa [hl] using h_not⟩]
 
-/-- **A large defect forces a divisible coefficient.** Let
-the weights `δ` rise by `1` from `ū_s` to `u_s` in each letter (so that `a ≠ a'`). If every
-translate of `f` by `SL₂^{a,a'}(W)` lies in Gauss level `v₀` for `δ`, then `f` lies in Gauss level
-`v₀` for the weights `δ - (defect weights at i along (a, a')) / 3`: each term has order plus
-`δ`-weight at least `v₀` plus a third of its defect. -/
+/-- *A large defect forces a divisible coefficient.* Let the weights {lean}`δ` rise by $`1` from
+$`\bar{u}_s` to $`u_s` in each letter (so that $`a \ne a'`). If every translate of {lean}`f` by
+$`\operatorname{SL}_2^{a,a'}(W)` lies in Gauss level {lean}`v₀` for {lean}`δ`, then {lean}`f` lies
+in Gauss level {lean}`v₀` for the weights
+$`\delta - (\text{defect weights at } i \text{ along } (a, a')) / 3`: each term has order plus
+{lean}`δ`-weight at least {lean}`v₀` plus a third of its defect. -/
 theorem mem_gaussFiltration_sub_defect_div_three (T : FrobeniusCycle W R N)
     {a a' : Fin k} (i : ZMod N) {δ : Fin k × ZMod N → ℝ}
     (h_step : ∀ s, δ (T.posIndex a a' s, s) - δ (T.negIndex a a' s, s) = 1)
@@ -586,10 +609,11 @@ theorem mem_gaussFiltration_sub_defect_div_three (T : FrobeniusCycle W R N)
   exact h_not ((pow_dvd_pow _ (lt_ceil.2 h_depth)).trans
     (mem_adicFiltration_iff.1 (mem_gaussFiltration_iff.1 (hf g₀ hg₀) α)))
 
-/-- **The root lemma for `w = 0`.** Let the weights `δ` rise by `1` from `ū_s` to `u_s` in each
-letter (so that `a ≠ a'`). If `x ^ α` occurs in `f` and every term of every translate of `f` by
-`SL₂^{a,a'}(W)` has `δ`-weight at least `δ · α`, then the defect of `α` at any letter `i` along
-`(a, a')` is at most `0`. -/
+/-- *The root lemma for $`w = 0`.* Let the weights {lean}`δ` rise by $`1` from $`\bar{u}_s` to
+$`u_s` in each letter (so that $`a \ne a'`). If $`x^{\alpha}` occurs in {lean}`f` and every term of
+every translate of {lean}`f` by $`\operatorname{SL}_2^{a,a'}(W)` has {lean}`δ`-weight at least
+$`\delta \cdot \alpha`, then the defect of {lean}`α` at any letter {lean}`i` along $`(a, a')` is at
+most $`0`. -/
 theorem defect_nonpos_of_least (T : FrobeniusCycle W R N) (hw : T.w = 0)
     {a a' : Fin k} (i : ZMod N) {δ : Fin k × ZMod N → ℝ}
     (h_step : ∀ s, δ (T.posIndex a a' s, s) - δ (T.negIndex a a' s, s) = 1)

@@ -22,13 +22,14 @@ isomorphic to the matrix algebra $`M_2(F_v)`, equivalently when it is a division
 splitting criterion this happens exactly when the Hilbert symbol $`(a, b)_v` of the images of $`a`
 and $`b` in $`F_v` is $`-1`, and this file takes that symbol as the definition:
 
-* `TauCeti.QuaternionAlgebra.IsRamifiedAt a b v` for a finite place $`v`, read in the completion
-  `v.adicCompletion F`;
-* `TauCeti.QuaternionAlgebra.IsRamifiedAtReal a b w` for a real place $`w`, read in $`\mathbb{R}`,
-  where it says that $`a` and $`b` are both negative at $`w`;
-* `TauCeti.QuaternionAlgebra.IsRamifiedAtPrime a b p` over $`\mathbb{Q}`, read in $`\mathbb{Q}_p`,
-  which agrees with {forward (full := TauCeti.QuaternionAlgebra.IsRamifiedAt)}`IsRamifiedAt` at the
-  finite place of $`\mathbb{Q}` above $`p`.
+* {forward}`TauCeti.QuaternionAlgebra.IsRamifiedAt` $`a` $`b` $`v` for a finite place $`v`, read in
+  the completion {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`F` at $`v`;
+* {forward}`TauCeti.QuaternionAlgebra.IsRamifiedAtReal` $`a` $`b` $`w` for a real place $`w`, read
+  in $`\mathbb{R}`, where it says that $`a` and $`b` are both negative at $`w`;
+* {forward}`TauCeti.QuaternionAlgebra.IsRamifiedAtPrime` $`a` $`b` $`p` over $`\mathbb{Q}`, read in
+  $`\mathbb{Q}_p`, which agrees with
+  {forward (full := TauCeti.QuaternionAlgebra.IsRamifiedAt)}`IsRamifiedAt` at the finite place of
+  $`\mathbb{Q}` above $`p`.
 
 Complex places are never ramified, because every quaternion algebra over $`\mathbb{C}` is split, so
 these predicates cover all the places at which $`B` can ramify.
@@ -39,10 +40,10 @@ $`a` and $`b` are exchanged, or when $`(a, b)` is replaced by the parameters of 
 symbol algebra.
 
 The finite ramification places form a finite set
-`TauCeti.QuaternionAlgebra.ramifiedFinitePlaces a b`, contained in the set of places at which
-$`2`, $`a` or $`b` is not a unit. With the real ramification places
-`TauCeti.QuaternionAlgebra.ramifiedRealPlaces a b`, Hilbert's product formula shows that the total
-number of ramified places is even.
+{forward}`TauCeti.QuaternionAlgebra.ramifiedFinitePlaces` $`a` $`b`, contained in the set of places
+at which $`2`, $`a` or $`b` is not a unit. With the real ramification places
+{forward}`TauCeti.QuaternionAlgebra.ramifiedRealPlaces` $`a` $`b`, Hilbert's product formula shows
+that the total number of ramified places is even.
 
 ## Main definitions
 

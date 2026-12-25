@@ -8,38 +8,52 @@ module
 public import TauCeti.NumberTheory.ComplexMultiplication.NumbersAtPrime
 public import TauCeti.NumberTheory.ThetaLift.Direction.Congruences
 import TauCeti.NumberTheory.ThetaLift.Direction.FiniteValuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The predicted divisibility of theta jets
 
-A diagram assigns to each place `t` the numbers `a t h` of columns in the blocks `h : Option ι`:
-`a t none` columns of height one and `a t (some i)` columns of height `height i`. A partner rule
-`partner e t` pairs the place `t` with a place at each exponent `e`, and `mark` marks some places.
+A diagram assigns to each place $`t` the numbers $`a(t, h)` of columns in the blocks
+$`h : \operatorname{Option}(\iota)`: $`a(t, \operatorname{none})` columns of height one and
+$`a(t, \operatorname{some}(i))` columns of height $`\operatorname{height}(i)`. A partner rule
+$`\operatorname{partner}(e, t)` pairs the place $`t` with a place at each exponent $`e`, and
+$`\operatorname{mark}` marks some places.
 
-* `TauCeti.directionBoxCount height (a t)`: the number of boxes at `t`.
-* `TauCeti.eraseMarkedColumns mark a`: the diagram without its block `none` (its distinguished
-  height-one columns) at the marked places.
-* `TauCeti.directionDeduction p height a partner mark e`: the sum over the places `t` of the
-  congruence cost `directionDeductionCost` of `t` and `partner e t`, divided by `p ^ e`.
-* `TauCeti.predictedDivisibility d p height a partner`: the predicted divisibility `D_p` at a prime
-  `p` for `ℚ(√-d)`, a sum over the positive partner exponents `e ∈ I_p` of per-place positive
-  parts, less half the deduction at `e = 0` when `p = d`.
+* {forward}`TauCeti.directionBoxCount` of $`\operatorname{height}` and $`a(t)`: the number of boxes
+  at $`t`.
+* {forward}`TauCeti.eraseMarkedColumns` of $`\operatorname{mark}` and $`a`: the diagram without its
+  block {name}`none` (its distinguished height-one columns) at the marked places.
+* {forward}`TauCeti.directionDeduction` of $`p`, $`\operatorname{height}`, $`a`,
+  $`\operatorname{partner}`, $`\operatorname{mark}` and $`e`: the sum over the places $`t` of the
+  congruence cost {name}`TauCeti.directionDeductionCost` of $`t` and
+  $`\operatorname{partner}(e, t)`, divided by $`p^e`.
+* {forward}`TauCeti.predictedDivisibility` of $`d`, $`p`, $`\operatorname{height}`, $`a` and
+  $`\operatorname{partner}`: the predicted divisibility $`D_p` at a prime $`p` for
+  $`\mathbb{Q}(\sqrt{-}d)`, a sum over the positive partner exponents $`e \in I_p` of per-place
+  positive parts, less half the deduction at $`e = 0` when $`p = d`.
 
-The main results are `TauCeti.mul_tsum_directionDeduction`, which says that `D_p` is `γ_p` per box
-less `v(π_p)` times the sum of the unmarked deductions over `e ∈ I_p°`, and
-`TauCeti.mul_sum_directionDeduction_le`, which bounds `v(π_p)` times a finite sum of marked
-deductions by the same expression for the diagram with the block `none` erased at the marked
-places.
+The main results are {forward}`TauCeti.mul_tsum_directionDeduction`, which says that $`D_p` is
+$`\gamma_p` per box less $`v(\pi_p)` times the sum of the unmarked deductions over
+$`e \in I_p^\circ`, and {forward}`TauCeti.mul_sum_directionDeduction_le`, which bounds $`v(\pi_p)`
+times a finite sum of marked deductions by the same expression for the diagram with the block
+{name}`none` erased at the marked places.
 
 ## References
 
-The definitions and results are ported from `New.heightOneColumns`, `New.lowColumnCount`,
-`New.lowBoxCount`, `New.eraseHeightOne`, `New.predictedDivisibility`, `New.deductionAt`,
-`New.deductionTerm_eraseHeightOne`, `New.boxes_eq_sum`, `New.summable_deductionAt`,
-`New.mul_tsum_deductionAt` and `New.mul_sum_deductionTerm_le` in
-`src/New/Derivatives/Divisibility/Count.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0),
-which descends from https://github.com/lsernau/grh-lean.
+The definitions and results are ported from New.heightOneColumns, New.lowColumnCount,
+New.lowBoxCount, New.eraseHeightOne, New.predictedDivisibility, New.deductionAt, the source's lemma
+on deduction terms after erasing height-one columns, the source's lemma writing the boxes as a sum,
+the source's summability lemma for the deductions, the source's identity for the sum of the
+deductions and the source's bound on finite sums of deduction terms in
+[src/New/Derivatives/Divisibility/Count.lean][Count] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0), which descends from
+https://github.com/lsernau/grh-lean.
+
+[Count]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Derivatives/Divisibility/Count.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -56,32 +70,33 @@ section
 
 variable [Fintype ι]
 
-/-- The number of boxes of a diagram at one place: `a none` columns of height one, and
-`a (some i)` columns of height `height i`. -/
+/-- The number of boxes of a diagram at one place: {lean}`a none` columns of height one, and
+$`a(\operatorname{some}(i))` columns of height $`\operatorname{height}(i)`. -/
 def directionBoxCount (height : ι → ℕ) (a : Option ι → ℕ) : ℕ :=
   a none + ∑ i, a (some i) * height i
 
-/-- The box count is `a none` plus `height i` boxes for each column in the block `some i`. -/
+/-- The box count is {lean}`a none` plus $`\operatorname{height}(i)` boxes for each column in the
+block {forward_lean}`some i`. -/
 theorem directionBoxCount_def (height : ι → ℕ) (a : Option ι → ℕ) :
     directionBoxCount height a = a none + ∑ i, a (some i) * height i := (rfl)
 
 end
 
-/-- The diagram `a` without its height-one columns (the block `none`) at the places marked by
-`mark`. -/
+/-- The diagram {lean}`a` without its height-one columns (the block {name}`none`) at the places
+marked by {lean}`mark`. -/
 def eraseMarkedColumns (mark : τ → Bool) (a : τ → Option ι → ℕ) (t : τ) (h : Option ι) : ℕ :=
   h.elim (if mark t then 0 else a t none) (fun i ↦ a t (some i))
 
-/-- Erasing keeps the ordinary blocks and empties the block `none` at marked places. -/
+/-- Erasing keeps the ordinary blocks and empties the block {name}`none` at marked places. -/
 theorem eraseMarkedColumns_def (mark : τ → Bool) (a : τ → Option ι → ℕ) (t : τ) (h : Option ι) :
     eraseMarkedColumns mark a t h =
       h.elim (if mark t then 0 else a t none) (fun i ↦ a t (some i)) := (rfl)
 
-/-- Erasing empties the block `none` at marked places and keeps it elsewhere. -/
+/-- Erasing empties the block {name}`none` at marked places and keeps it elsewhere. -/
 @[simp] theorem eraseMarkedColumns_none (mark : τ → Bool) (a : τ → Option ι → ℕ) (t : τ) :
     eraseMarkedColumns mark a t none = if mark t then 0 else a t none := (rfl)
 
-/-- Erasing keeps the ordinary blocks `some i`. -/
+/-- Erasing keeps the ordinary blocks {lean}`some i`. -/
 @[simp] theorem eraseMarkedColumns_some (mark : τ → Bool) (a : τ → Option ι → ℕ) (t : τ) (i : ι) :
     eraseMarkedColumns mark a t (some i) = a t (some i) := (rfl)
 
@@ -91,8 +106,8 @@ theorem eraseMarkedColumns_def (mark : τ → Bool) (a : τ → Option ι → �
   ext t h
   cases h <;> simp
 
-/-- The box count of the erased diagram at `t`: the block `none` counts only when `t` is
-unmarked, and the ordinary blocks are unchanged. -/
+/-- The box count of the erased diagram at {lean}`t`: the block {name}`none` counts only when
+{lean}`t` is unmarked, and the ordinary blocks are unchanged. -/
 theorem directionBoxCount_eraseMarkedColumns [Fintype ι] (height : ι → ℕ) (mark : τ → Bool)
     (a : τ → Option ι → ℕ) (t : τ) :
     directionBoxCount height (eraseMarkedColumns mark a t) =
@@ -101,15 +116,15 @@ theorem directionBoxCount_eraseMarkedColumns [Fintype ι] (height : ι → ℕ) 
 
 variable [Fintype ι] [Fintype τ]
 
-/-- The deduction at the exponent `e`: the sum over the places `t` of the congruence cost
-`directionDeductionCost` between `t` and its partner `partner e t`, for the modulus `p ^ e`,
-divided by `p ^ e`. -/
+/-- The deduction at the exponent {lean}`e`: the sum over the places $`t` of the congruence cost
+{name}`directionDeductionCost` between $`t` and its partner $`\operatorname{partner}(e, t)`, for the
+modulus $`p^e`, divided by $`p^e`. -/
 noncomputable def directionDeduction (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) (mark : τ → Bool) (e : ℕ) : ℝ :=
   ∑ t, (directionDeductionCost height (a t) (a (partner e t)) (p ^ e) (mark t)
     (mark (partner e t)) : ℝ) / (p ^ e : ℕ)
 
-/-- The deduction at `e` is the sum of the place costs divided by `p ^ e`. -/
+/-- The deduction at {lean}`e` is the sum of the place costs divided by $`p^e`. -/
 theorem directionDeduction_def (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) (mark : τ → Bool) (e : ℕ) :
     directionDeduction p height a partner mark e =
@@ -123,7 +138,7 @@ theorem directionDeduction_nonneg (p : ℕ) (height : ι → ℕ) (a : τ → Op
   rw [directionDeduction_def]
   positivity
 
-/-- Marking places has the same effect on the deduction as erasing their block `none`. -/
+/-- Marking places has the same effect on the deduction as erasing their block {name}`none`. -/
 theorem directionDeduction_eraseMarkedColumns (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) (mark : τ → Bool) (e : ℕ) :
     directionDeduction p height (eraseMarkedColumns mark a) partner (fun _ ↦ false) e =
@@ -133,8 +148,8 @@ theorem directionDeduction_eraseMarkedColumns (p : ℕ) (height : ι → ℕ) (a
   -- `directionDeductionCost_eq_unmarked`.
   rfl
 
-/-- The deduction at `e` is at most `p⁻ᵉ` times the number of boxes and of columns in the
-ordinary (`some`) blocks. -/
+/-- The deduction at {lean}`e` is at most $`p^{-e}` times the number of boxes and of columns in the
+ordinary ({name}`some`) blocks. -/
 theorem directionDeduction_le (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) (mark : τ → Bool) (e : ℕ) :
     directionDeduction p height a partner mark e ≤
@@ -149,7 +164,8 @@ theorem directionDeduction_le (p : ℕ) (height : ι → ℕ) (a : τ → Option
 
 variable (d : ℕ) [Fact d.Prime]
 
-/-- The deductions over the exponents in `I_p° = partnerExponents d p` are summable. -/
+/-- The deductions over the exponents in $`I_p^\circ` = {lean}`partnerExponents d p` are summable.
+-/
 theorem summable_indicator_directionDeduction (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) (mark : τ → Bool) :
     Summable ((partnerExponents d p).indicator (directionDeduction p height a partner mark)) := by
@@ -161,14 +177,16 @@ theorem summable_indicator_directionDeduction (p : ℕ) (height : ι → ℕ) (a
   · convert summable_zero (α := ℝ)
     exact Set.indicator_of_notMem (fun he ↦ hp (one_lt_of_mem_partnerExponents he)) _
 
-/-- The predicted divisibility `D_p` of a diagram at a prime `p` for `ℚ(√-d)`. With `a t none`
-columns of height one in the block `none`, `a' t = ∑ i, a t (some i)` columns in the ordinary
-(`some`) blocks, `l t = ∑ i, a t (some i) * height i` boxes in the ordinary blocks (leaving out
-the `a t none` boxes of the block `none`) at the place `t`, and `t' = partner e t`, the number
-`D_p` is
-`v(π_p) ∑_{e ∈ I_p} ∑_t ((a t none / p^e - a' t' - a t' none)₊ + (l t / p^e - l t')₊ - a' t / p^e)`
-less half the unmarked deduction at `e = 0` when `p = d`. Here `v(π_p) = piPrimeValuation d p` and
-`I_p = positivePartnerExponents d p`. -/
+/-- The predicted divisibility $`D_p` of a diagram at a prime {lean}`p` for
+$`\mathbb{Q}(\sqrt{-}d)`. With $`a(t, \operatorname{none})` columns of height one in the block
+{name}`none`, $`a'(t) = \sum_i a(t, \operatorname{some}(i))` columns in the ordinary ({name}`some`)
+blocks, $`l(t) = \sum_i a(t, \operatorname{some}(i)) \cdot \operatorname{height}(i)` boxes in the
+ordinary blocks (leaving out the $`a(t, \operatorname{none})` boxes of the block {name}`none`) at
+the place $`t`, and $`t' = \operatorname{partner}(e, t)`, the number $`D_p` is
+$`v(\pi_p) \sum_{e \in I_p} \sum_t \left(\left(a(t, \operatorname{none}) / p^e - a'(t') - a(t', \operatorname{none})\right)_+ + \left(l(t) / p^e - l(t')\right)_+ - a'(t) / p^e\right)`
+less half the unmarked deduction at $`e = 0` when $`p = d`. Here
+$`v(\pi_p) = \operatorname{piPrimeValuation}(d, p)` and
+$`I_p = \operatorname{positivePartnerExponents}(d, p)`. -/
 noncomputable def predictedDivisibility (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) : ℝ :=
   piPrimeValuation d p * ∑' e : positivePartnerExponents d p, ∑ t,
@@ -191,9 +209,9 @@ theorem predictedDivisibility_def (p : ℕ) (height : ι → ℕ) (a : τ → Op
           ((∑ i, a t (some i) : ℕ) : ℝ) / p ^ (e : ℕ)) -
       if p = d then directionDeduction p height a partner (fun _ ↦ false) 0 / 2 else 0 := (rfl)
 
-/-- At one exponent, the box credit `B / p ^ e` less the unmarked deduction is the sum over the
-places of the two positive parts less the columns in the ordinary (`some`) blocks, divided by
-`p ^ e`. -/
+/-- At one exponent, the box credit $`B / p^e` less the unmarked deduction is the sum over the
+places of the two positive parts less the columns in the ordinary ({name}`some`) blocks, divided by
+$`p^e`. -/
 theorem sum_directionBoxCount_div_sub_directionDeduction (p : ℕ) (height : ι → ℕ)
     (a : τ → Option ι → ℕ) (partner : ℕ → τ → τ) (e : ℕ) :
     (∑ t, (directionBoxCount height (a t) : ℝ)) / p ^ e -
@@ -215,8 +233,9 @@ theorem sum_directionBoxCount_div_sub_directionDeduction (p : ℕ) (height : ι 
     Nat.cast_sum, Nat.cast_mul, add_div, sum_div]
   ring
 
-/-- The predicted divisibility is `γ_p = gammaPrime d p` per box less `v(π_p)` times the sum of
-the unmarked deductions over the exponents in `I_p° = partnerExponents d p`. -/
+/-- The predicted divisibility is $`\gamma_p = \operatorname{gammaPrime}(d, p)` per box less
+$`v(\pi_p)` times the sum of the unmarked deductions over the exponents in
+$`I_p^\circ` = {lean}`partnerExponents d p`. -/
 theorem mul_tsum_directionDeduction (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) :
     piPrimeValuation d p * ∑' e : ℕ, (partnerExponents d p).indicator
@@ -259,10 +278,10 @@ theorem mul_tsum_directionDeduction (p : ℕ) (height : ι → ℕ) (a : τ → 
   · field_simp
     ring
 
-/-- Let `s` be a finite set of exponents in `I_p° = partnerExponents d p`. Then `v(π_p)` times the
-sum over `s` of the deductions with the places marked by `mark` is at most `γ_p` per box less the
-predicted divisibility, both for the diagram without its block `none` (its distinguished height-one
-columns) at the marked places. -/
+/-- Let {lean}`s` be a finite set of exponents in $`I_p^\circ` = {lean}`partnerExponents d p`. Then
+$`v(\pi_p)` times the sum over {lean}`s` of the deductions with the places marked by {lean}`mark` is
+at most $`\gamma_p` per box less the predicted divisibility, both for the diagram without its block
+{name}`none` (its distinguished height-one columns) at the marked places. -/
 theorem mul_sum_directionDeduction_le (p : ℕ) (height : ι → ℕ) (a : τ → Option ι → ℕ)
     (partner : ℕ → τ → τ) (mark : τ → Bool) (s : Finset ℕ)
     (hs : ∀ e ∈ s, e ∈ partnerExponents d p) :

@@ -9,38 +9,43 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.NumberTheory.SmoothNumbers
 import Mathlib.Algebra.Order.Floor.Semifield
 import TauCeti.NumberTheory.SmoothNumbers.MaxPrimeFac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth-number counting function
 
-For real numbers `x` and `y`, the smooth-number counting function `Ψ(x, y)` is the number of
-positive integers `n ≤ x` all of whose prime factors are at most `y`. It is the function whose
-size, for `y = x ^ (1 / u)`, is described by the Dickman function.
+For real numbers $`x` and $`y`, the smooth-number counting function $`\Psi(x, y)` is the number of
+positive integers $`n \le x` all of whose prime factors are at most $`y`. It is the function whose
+size, for $`y = x^{1 / u}`, is described by the Dickman function.
 
-Mathlib's `Nat.smoothNumbersUpTo N k` is the finite set of positive integers `n ≤ N` all of whose
-prime factors are *strictly* less than `k`. The inclusive condition `p ≤ y` on a prime `p` is
-`p < ⌊y⌋₊ + 1`, so `Ψ(x, y)` is defined as the cardinality of
-`Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1)`. For instance `Ψ(5, 5) = 5`, while
-`Nat.smoothNumbersUpTo 5 5` has only the four elements `1, 2, 3, 4`.
+Mathlib's {forward_lean}`Nat.smoothNumbersUpTo N k` is the finite set of positive integers
+$`n \le N` all of whose prime factors are _strictly_ less than $`k`. The inclusive condition
+$`p \le y` on a prime $`p` is $`p < \lfloor y\rfloor_+ + 1`, so $`\Psi(x, y)` is defined as the
+cardinality of {forward_lean}`Nat.smoothNumbersUpTo ⌊(x : ℝ)⌋₊ (⌊(y : ℝ)⌋₊ + 1)`. For instance
+$`\Psi(5, 5) = 5`, while {lean}`Nat.smoothNumbersUpTo 5 5` has only the four elements $`1, 2, 3, 4`.
 
 ## Main definitions
 
-* `TauCeti.smoothCount x y`: the smooth-number counting function `Ψ(x, y)`.
+* {forward_lean}`TauCeti.smoothCount x y`: the smooth-number counting function $`\Psi(x, y)`.
 
 ## Main results
 
-* `TauCeti.smoothCount_eq_card_filter`: `Ψ(x, y)` counts the `n` in `[1, ⌊x⌋₊]` all of whose prime
-  factors `p` satisfy `(p : ℝ) ≤ y`.
-* `TauCeti.smoothCount_mono`: `Ψ` is nondecreasing in each of its two arguments.
-* `TauCeti.smoothCount_le_natFloor`: `Ψ(x, y) ≤ ⌊x⌋₊`.
-* `TauCeti.smoothCount_eq_natFloor`: `Ψ(x, y) = ⌊x⌋₊` when `x ≤ y`.
-* `TauCeti.smoothCount_pos`: `0 < Ψ(x, y)` exactly when `1 ≤ x`, since `1` is always counted.
-* `TauCeti.smoothCount_add_sum_smoothCount_div`: sorting the integers up to `x` by their largest
-  prime factor gives `Ψ(x, y) + ∑_{y < p ≤ x} Ψ(x / p, p) = ⌊x⌋₊`, the sum being over primes.
+* {forward}`TauCeti.smoothCount_eq_card_filter`: $`\Psi(x, y)` counts the $`n` in
+  $`[1, \lfloor x\rfloor_+]` all of whose prime factors $`p` satisfy $`(p : \mathbb{R}) \le y`.
+* {forward}`TauCeti.smoothCount_mono`: $`\Psi` is nondecreasing in each of its two arguments.
+* {forward}`TauCeti.smoothCount_le_natFloor`: $`\Psi(x, y) \le \lfloor x\rfloor_+`.
+* {forward}`TauCeti.smoothCount_eq_natFloor`: $`\Psi(x, y) = \lfloor x\rfloor_+` when $`x \le y`.
+* {forward}`TauCeti.smoothCount_pos`: $`0 < \Psi(x, y)` exactly when $`1 \le x`, since $`1` is
+  always counted.
+* {forward}`TauCeti.smoothCount_add_sum_smoothCount_div`: sorting the integers up to $`x` by their
+  largest prime factor gives $`\Psi(x, y) + \sum_{y < p \le x} \Psi(x / p, p) = \lfloor x\rfloor_+`,
+  the sum being over primes.
 
 ## References
 
-* A. Hildebrand, G. Tenenbaum, *Integers without large prime factors*, J. Théor. Nombres
+* A. Hildebrand, G. Tenenbaum, _Integers without large prime factors_, J. Théor. Nombres
   Bordeaux 5 (1993), 411–484.
 -/
 
@@ -50,20 +55,22 @@ open Finset
 
 namespace TauCeti
 
-/-- The smooth-number counting function `Ψ(x, y)`: the number of positive integers `n ≤ x` all of
-whose prime factors are at most `y`. The cutoff passed to `Nat.smoothNumbersUpTo` is `⌊y⌋₊ + 1`
-because that set requires the prime factors to be strictly less than its cutoff. -/
+/-- The smooth-number counting function $`\Psi(x, y)`: the number of positive integers $`n \le x`
+all of whose prime factors are at most {lean}`y`. The cutoff passed to {name}`Nat.smoothNumbersUpTo`
+is $`\lfloor y\rfloor_+ + 1` because that set requires the prime factors to be strictly less than
+its cutoff. -/
 noncomputable def smoothCount (x y : ℝ) : ℕ :=
   #(Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1))
 
-/-- The defining formula: `Ψ(x, y)` is the cardinality of
-`Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1)`. -/
+/-- The defining formula: $`\Psi(x, y)` is the cardinality of
+{lean}`Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1)`. -/
 theorem smoothCount_def (x y : ℝ) :
     smoothCount x y = #(Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1)) :=
   (rfl)
 
-/-- A natural number lies in `Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1)` exactly when it lies in
-`[1, ⌊x⌋₊]` and each of its prime factors `p` satisfies `(p : ℝ) ≤ y`. -/
+/-- A natural number lies in {lean}`Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1)` exactly when it lies in
+$`[1, \lfloor x\rfloor_+]` and each of its prime factors $`p` satisfies $`(p : \mathbb{R}) \le y`.
+-/
 theorem mem_smoothNumbersUpTo_natFloor_iff {x y : ℝ} {n : ℕ} :
     n ∈ Nat.smoothNumbersUpTo ⌊x⌋₊ (⌊y⌋₊ + 1) ↔
       n ∈ Icc 1 ⌊x⌋₊ ∧ ∀ p ∈ n.primeFactors, (p : ℝ) ≤ y := by
@@ -74,8 +81,8 @@ theorem mem_smoothNumbersUpTo_natFloor_iff {x y : ℝ} {n : ℕ} :
     mem_Icc, forall₂_congr key, Nat.one_le_iff_ne_zero]
   tauto
 
-/-- `Ψ(x, y)` is the number of `n` in `[1, ⌊x⌋₊]` all of whose prime factors `p` satisfy
-`(p : ℝ) ≤ y`. -/
+/-- $`\Psi(x, y)` is the number of $`n` in $`[1, \lfloor x\rfloor_+]` all of whose prime factors
+$`p` satisfy $`(p : \mathbb{R}) \le y`. -/
 theorem smoothCount_eq_card_filter (x y : ℝ) :
     smoothCount x y = #{n ∈ Icc 1 ⌊x⌋₊ | ∀ p : ℕ, p ∈ n.primeFactors → (p : ℝ) ≤ y} := by
   rw [smoothCount_def]
@@ -83,23 +90,23 @@ theorem smoothCount_eq_card_filter (x y : ℝ) :
   ext n
   rw [mem_smoothNumbersUpTo_natFloor_iff, mem_filter]
 
-/-- Only the integer part of the first argument of `Ψ` matters. -/
+/-- Only the integer part of the first argument of $`\Psi` matters. -/
 @[simp]
 theorem smoothCount_natFloor_left (x y : ℝ) : smoothCount (⌊x⌋₊ : ℝ) y = smoothCount x y := by
   rw [smoothCount_def, smoothCount_def, Nat.floor_natCast]
 
-/-- Only the integer part of the second argument of `Ψ` matters. -/
+/-- Only the integer part of the second argument of $`\Psi` matters. -/
 @[simp]
 theorem smoothCount_natFloor_right (x y : ℝ) : smoothCount x (⌊y⌋₊ : ℝ) = smoothCount x y := by
   rw [smoothCount_def, smoothCount_def, Nat.floor_natCast]
 
-/-- At natural-number arguments, `Ψ(N, k)` is the cardinality of
-`Nat.smoothNumbersUpTo N (k + 1)`. -/
+/-- At natural-number arguments, $`\Psi(N, k)` is the cardinality of
+{lean}`Nat.smoothNumbersUpTo N (k + 1)`. -/
 theorem smoothCount_natCast (N k : ℕ) :
     smoothCount (N : ℝ) (k : ℝ) = #(Nat.smoothNumbersUpTo N (k + 1)) := by
   rw [smoothCount_def, Nat.floor_natCast, Nat.floor_natCast]
 
-/-- `Ψ` is nondecreasing in each of its two arguments. -/
+/-- $`\Psi` is nondecreasing in each of its two arguments. -/
 @[gcongr]
 theorem smoothCount_mono {x₁ x₂ y₁ y₂ : ℝ} (hx : x₁ ≤ x₂) (hy : y₁ ≤ y₂) :
     smoothCount x₁ y₁ ≤ smoothCount x₂ y₂ := by
@@ -109,13 +116,14 @@ theorem smoothCount_mono {x₁ x₂ y₁ y₂ : ℝ} (hx : x₁ ≤ x₂) (hy : 
   exact ⟨hn.1.trans (Nat.floor_mono hx),
     Nat.smoothNumbers_mono (by gcongr) hn.2⟩
 
-/-- At most `⌊x⌋₊` positive integers are counted by `Ψ(x, y)`. -/
+/-- At most $`\lfloor x\rfloor_+` positive integers are counted by $`\Psi(x, y)`. -/
 theorem smoothCount_le_natFloor (x y : ℝ) : smoothCount x y ≤ ⌊x⌋₊ := by
   rw [smoothCount_def]
   have := Nat.smoothNumbersUpTo_card_add_roughNumbersUpTo_card ⌊x⌋₊ (⌊y⌋₊ + 1)
   omega
 
-/-- If `x ≤ y`, every positive integer `n ≤ x` is counted: `Ψ(x, y) = ⌊x⌋₊`. -/
+/-- If $`x \le y`, every positive integer $`n \le x` is counted: $`\Psi(x, y) = \lfloor x\rfloor_+`.
+-/
 theorem smoothCount_eq_natFloor {x y : ℝ} (h : x ≤ y) : smoothCount x y = ⌊x⌋₊ := by
   rw [smoothCount_eq_card_filter, filter_true_of_mem, Nat.card_Icc, Nat.add_sub_cancel]
   intro n hn p hp
@@ -124,8 +132,8 @@ theorem smoothCount_eq_natFloor {x y : ℝ} (h : x ≤ y) : smoothCount x y = �
     _ ≤ x := (Nat.le_floor_iff' (Nat.one_le_iff_ne_zero.1 hn₁)).1 hn
     _ ≤ y := h
 
-/-- `Ψ(x, y)` is positive exactly when `1 ≤ x`: the integer `1` has no prime factors, so it is
-counted for every `y`. -/
+/-- $`\Psi(x, y)` is positive exactly when $`1 \le x`: the integer $`1` has no prime factors, so it
+is counted for every {lean}`y`. -/
 @[simp]
 theorem smoothCount_pos {x y : ℝ} : 0 < smoothCount x y ↔ 1 ≤ x := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -137,15 +145,16 @@ theorem smoothCount_pos {x y : ℝ} : 0 < smoothCount x y ↔ 1 ≤ x := by
     exact card_pos.2 ⟨1, Nat.mem_smoothNumbersUpTo.2
       ⟨Nat.le_floor (by simpa using h), Nat.mem_smoothNumbers.2 ⟨one_ne_zero, by simp⟩⟩⟩
 
-/-- `Ψ(x, y)` vanishes exactly when `x < 1`. -/
+/-- $`\Psi(x, y)` vanishes exactly when $`x < 1`. -/
 @[simp]
 theorem smoothCount_eq_zero_iff {x y : ℝ} : smoothCount x y = 0 ↔ x < 1 := by
   rw [← not_le, ← smoothCount_pos (y := y), Nat.pos_iff_ne_zero, not_not]
 
-/-- **Decomposition by the largest prime factor.** For all real `x` and `y`,
-`Ψ(x, y) + ∑_{y < p ≤ x} Ψ(x / p, p) = ⌊x⌋₊`, the sum being over the primes `p` with
-`⌊y⌋₊ < p ≤ ⌊x⌋₊`: every positive integer up to `x` is either `y`-smooth or is `p * m` for its
-largest prime factor `p > y` and a `p`-smooth integer `m ≤ x / p`. -/
+/-- *Decomposition by the largest prime factor.* For all real {lean}`x` and {lean}`y`,
+$`\Psi(x, y) + \sum_{y < p \le x} \Psi(x / p, p) = \lfloor x\rfloor_+`, the sum being over the
+primes $`p` with $`\lfloor y\rfloor_+ < p \le \lfloor x\rfloor_+`: every positive integer up to
+{lean}`x` is either {lean}`y`-smooth or is $`p \cdot m` for its largest prime factor $`p > y` and a
+$`p`-smooth integer $`m \le x / p`. -/
 theorem smoothCount_add_sum_smoothCount_div (x y : ℝ) :
     smoothCount x y + ∑ p ∈ Ioc ⌊y⌋₊ ⌊x⌋₊ with p.Prime, smoothCount (x / p) p = ⌊x⌋₊ := by
   have h := Nat.smoothNumbersUpTo_card_add_sum ⌊x⌋₊ ⌊y⌋₊

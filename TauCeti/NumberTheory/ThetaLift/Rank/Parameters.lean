@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Degree and rank bounds for a chain of theta lifts
 
@@ -16,9 +18,9 @@ space. The polynomial rank windows leave room for both requirements: a lower bou
 chosen degree and an upper bound on the resulting rank. The estimates are uniform in the
 host degree, the two chosen ranks, and the density of the distinguished places.
 
-The parameters are those of Levent Alpöge's construction of theta chains in his
-[formalization of the Riemann hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
-notably `Formalism.MainNotions.Lnk.Win_at` and `Formalism.BasicNotions.Ranks`.
+The parameters are those of Levent Alpöge's construction of theta chains in his [formalization of
+the Riemann hypothesis](https://github.com/leanprover-community/riemann-hypothesis), notably the
+source's winning condition for links (in its main notions) and the source's basic notion of ranks.
 -/
 
 public section
@@ -119,17 +121,20 @@ private theorem ambientRank_le {x F K E c : ℝ} {f r nW t : ℕ}
     exact_mod_cast hh
   linarith only [ht', hfr, hprod, one_le_rpow hx (add_nonneg hc hE₀)]
 
-/-- For every sufficiently large scale `x` and every choice of ranks in the prescribed windows,
-the degree `T = ⌈x ^ c⌉` meets the integral-generation degree bound with a factor `x` to spare,
-and the ambient rank `r + t` built from `T` has odd `t ≤ x ^ C`.
+/-- For every sufficiently large scale $`x` and every choice of ranks in the prescribed windows, the
+degree $`T = \lceil x^c\rceil` meets the integral-generation degree bound with a factor $`x` to
+spare, and the ambient rank $`r + t` built from $`T` has odd $`t \le x^C`.
 
-Here `f` is the host degree (`f = 2|A|` for the hosts of the theta chain), `k` and `m` are the
-two chosen ranks with `k + m` even, `r = k + m - 1`, and `δ` is the density of the distinguished
-places. The first conclusion is `P⁴ · D_Y³ · k · f · x / (m · δ) ≤ T`, where
-`P = Cp · (f r x ^ ε) ^ 12`, `D_Y = f r (r - 1) / 2`, and `Cp` is the constant of the generation
-bound. The second gives `t` with `r + t = 8 f r + 4 + T · nW`, where
-`nW = 8 ⌈10 r (f + f² (k - 1)³ x ^ (2ε) / m) / 8⌉` is the row size of the theta lattice. The
-exponents `c` and `C` are any values above the thresholds computed from `ε`. -/
+Here $`f` is the host degree ($`f = 2|A|` for the hosts of the theta chain), $`k` and $`m` are the
+two chosen ranks with $`k + m` even, $`r = k + m - 1`, and $`\delta` is the density of the
+distinguished places. The first conclusion is
+$`P^4 \cdot D_Y^3 \cdot k \cdot f \cdot x / (m \cdot \delta) \le T`, where
+$`P = \mathit{Cp} \cdot (f r x^{\varepsilon})^{12}`, $`D_Y = f r (r - 1) / 2`, and {lean}`Cp` is the
+constant of the generation bound. The second gives $`t` with
+$`r + t = 8 f r + 4 + T \cdot \mathit{nW}`, where
+$`\mathit{nW} = 8 \lceil 10 r (f + f^2 (k - 1)^3 x^{2\varepsilon} / m) / 8 \rceil` is the row size
+of the theta lattice. The exponents {lean}`c` and {lean}`C` are any values above the thresholds
+computed from {lean}`ε`. -/
 theorem eventually_le_ceil_rpow_and_exists_odd_le_rpow {ε c C : ℝ} (hε : 0 ≤ ε)
     (hc : 352 + (16241 / 16) * ε < c) (hC : c + 43 / 2 + (929 / 16) * ε < C) (Cp : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ (f k m : ℕ) (δ : ℝ),

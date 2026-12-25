@@ -12,19 +12,22 @@ public import TauCeti.RepresentationTheory.RelativeNorm
 import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Symmetrizing finite theta-path data
 
-Changing bases at the nodes sends an edge matrix `S` from `p` to `q` to `g_q⁻¹ S g_p`.
-The pullback on functions, weighted by the edge characters at `det g_q / det g_p`, is a
+Changing bases at the nodes sends an edge matrix $`S` from $`p` to $`q` to $`g_q^{-1} S g_p`.
+The pullback on functions, weighted by the edge characters at $`\det g_q / \det g_p`, is a
 representation. Summing this representation over cosets of the seed's level makes the datum
 invariant under weighted pullback. This preserves left-invertible support on the required edges.
 When the basis-change group is finite, each coefficient for an indicator seed is a sum of at most
 as many roots of unity as there are cosets. In the period pairing each coset contributes the same
 value, rather than a new period.
 
-This is the finite symmetrization used by `New.Data.firstPathDatum` and
-`New.Data.sum_firstPathDatum_mul` in [grh-lean, GridFirstColumns.lean][short-proof].
+This is the finite symmetrization used by the source's first-path datum construction and the
+source's lemma on sums of first-path data multiplied by a factor in [grh-lean,
+GridFirstColumns.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean
 -/
@@ -114,8 +117,8 @@ def edgeDatumRepresentation : Representation C G (EdgeTuple R r p q → C) :=
 variable {p q g χ} {J : Subgroup G} [Fintype (G ⧸ J)]
 
 
-/-- The coset sum of a level-invariant datum is invariant under the full basis-change group
-for the weighted action. Here `J` is the subgroup fixing the seed with its character weight. -/
+/-- The coset sum of a level-invariant datum is invariant under the full basis-change group for the
+weighted action. Here {lean}`J` is the subgroup fixing the seed with its character weight. -/
 theorem edgeDetCharacter_mul_relNorm_changeEdgeBases {f : EdgeTuple R r p q → C}
     (hf : ∀ j : J, edgeDatumRepresentation p q g χ j f = f) (k : G) (S : EdgeTuple R r p q) :
     edgeDetCharacter p q g χ k *
@@ -134,7 +137,7 @@ theorem exists_mul_eq_one_of_relNorm_ne_zero {f : EdgeTuple R r p q → C}
   apply (S e).exists_mul_eq_one_units_mul_units_iff (g x.out (q e))⁻¹ (g x.out (p e)) |>.mp
   simpa only [changeEdgeBases_apply] using hf _ (right_ne_zero_of_mul hx)
 
-/-- A coefficient of the symmetrized indicator is a sum of at most `[G : J]` roots of unity. -/
+/-- A coefficient of the symmetrized indicator is a sum of at most $`[G : J]` roots of unity. -/
 theorem exists_sum_isOfFinOrder_relNorm_indicator [Finite G] (A : Set (EdgeTuple R r p q))
     (S : EdgeTuple R r p q) :
     ∃ (s : Finset (G ⧸ J)) (z : G ⧸ J → C),

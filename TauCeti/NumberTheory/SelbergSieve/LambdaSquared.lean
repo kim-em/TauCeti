@@ -8,18 +8,23 @@ module
 public import Mathlib.NumberTheory.SelbergSieve
 public import Mathlib.Algebra.Order.Antidiag.Nat
 
+set_option doc.verso true
+
 /-!
 # Coefficient and support bounds for squared sieve weights
 
-The lcm convolution of locally bounded real weights has coefficient at most `3^ω(n)`
+The lcm convolution of locally bounded real weights has coefficient at most $`3^{\omega}(n)`
 at a squarefree index, with the zero index included by the canonical empty-divisor default.
-Weights supported on `d² ≤ y` give squared weights supported on `d ≤ y`, for every real y.
-The corresponding remainder estimate uses the existing `BoundingSieve` operations.
+Weights supported on $`d^2 \le y` give squared weights supported on $`d \le y`, for every real y.
+The corresponding remainder estimate uses the existing {name}`BoundingSieve` operations.
 
 The finite-weight arguments are adapted from Arend Mellendijk's PNT+ files
-`Mathlib/NumberTheory/Sieve/LambdaSquared.lean` and `Mathlib/NumberTheory/Sieve/Selberg.lean`,
-revision 05076dfe4e396e6dbdea50fde395a5154341f59e of
-https://github.com/TauCetiProject/PrimeNumberTheoremAnd.
+[Mathlib/NumberTheory/Sieve/LambdaSquared.lean][LambdaSquared] and
+[Mathlib/NumberTheory/Sieve/Selberg.lean][Selberg], revision
+05076dfe4e396e6dbdea50fde395a5154341f59e of https://github.com/TauCetiProject/PrimeNumberTheoremAnd.
+
+[LambdaSquared]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/05076dfe4e396e6dbdea50fde395a5154341f59e/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/LambdaSquared.lean
+[Selberg]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/05076dfe4e396e6dbdea50fde395a5154341f59e/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean
 -/
 
 public noncomputable section
@@ -29,7 +34,7 @@ open scoped ArithmeticFunction.omega
 
 namespace BoundingSieve
 
-/-- At a radical index, locally bounded weights have squared coefficient at most `3^ω(n)`.
+/-- At a radical index, locally bounded weights have squared coefficient at most $`3^{\omega}(n)`.
 Only the weights on the index's positive divisors matter; the zero index has coefficient zero. -/
 theorem abs_lambdaSquared_le_three_pow_cardDistinctFactors (w : ℕ → ℝ) (n : ℕ)
     (hn : IsRadical n) (hw : ∀ d ∈ n.divisors, |w d| ≤ 1) :
@@ -109,8 +114,9 @@ theorem lambdaSquared_eq_zero_of_support_lt (w : ℕ → ℝ) (z : ℝ) (n : ℕ
       rw [hw a ha hmax, zero_mul]
   · rfl
 
-/-- The coefficientwise squared-weight remainder bound with its exact cutoff and `3^ω` factor.
-No weight normalization, remainder-size bound or sign assumption on the total mass is needed. -/
+/-- The coefficientwise squared-weight remainder bound with its exact cutoff and $`3^{\omega}`
+factor. No weight normalization, remainder-size bound or sign assumption on the total mass is
+needed. -/
 theorem errSum_lambdaSquared_le_sum_three_pow_cardDistinctFactors
     (s : BoundingSieve) (w : ℕ → ℝ) (y : ℝ)
     (hw : ∀ d ∈ s.prodPrimes.divisors, |w d| ≤ 1)

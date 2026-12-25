@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.LinearAlgebra.Matrix.Defs
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 
+set_option doc.verso true
+
 /-!
 # Inflation of sharp matrix data
 
@@ -19,8 +21,11 @@ A translate can meet the support only when it is itself integral and belongs to 
 residue level. Consequently the twisted integral coefficient is the squared norm times the
 indicator of that level, including at nonintegral translates.
 
-This is the split-place support computation in `New.SiegelWeil.IsSharpFn.isSharp` in
+This is the split-place support computation in
+[New.SiegelWeil.IsSharpFn.isSharp][SharpData-585] in
 [grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/RallisInner/SharpData.lean).
+
+[SharpData-585]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/RallisInner/SharpData.lean#L585
 -/
 
 public section

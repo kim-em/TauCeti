@@ -9,20 +9,26 @@ public import TauCeti.NumberTheory.ThetaLift.UpOperator
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.MarkedColumn
 
-/-!
-# The theta-lift operator `Up` preserves the source level
+set_option doc.verso true
 
-In the basis of the modified lattice, the source level at the level prime fixes the marked
-column on reduction. Moving the inverse diagonal factor of `Up` past a level element switches
-the column congruence to a row congruence. This permutes the summands of `Up` without changing
-their weights. The companion statement that `Up` preserves integrality is in
-`TauCeti.NumberTheory.ThetaLift.Level.Integrality`.
+/-!
+# The theta-lift operator $`\operatorname{Up}` preserves the source level
+
+In the basis of the modified lattice, the source level at the level prime fixes the marked column on
+reduction. Moving the inverse diagonal factor of $`\operatorname{Up}` past a level element switches
+the column congruence to a row congruence. This permutes the summands of $`\operatorname{Up}`
+without changing their weights. The companion statement that $`\operatorname{Up}` preserves
+integrality is in {module -checked}`TauCeti.NumberTheory.ThetaLift.Level.Integrality`.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean` and
-`grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean`, declarations
-`New.IsSplitLevel.mirabolic_fix_upOperator` and `New.Data.upOperator_mem_sourceForm`.
+[grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean][LiftLawsModuloN] and
+[grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean][SetupAtLevel], declarations the source's
+lemma that the up operator is fixed by the mirabolic level at a split level and the source's lemma
+that the up operator lies in the source form.
+
+[LiftLawsModuloN]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean
+[SetupAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean
 -/
 
 public section
@@ -35,9 +41,9 @@ variable {k A F R ι V : Type*} [CommSemiring k] [CommRing A] [CommRing F] [Alge
   [CommRing R] [Fintype R] [DecidableEq R] [Fintype ι] [DecidableEq ι]
   [AddCommMonoid V] [Module k V]
 
-/-- The residue sum in `Up` is fixed by the integral elements whose marked row reduces to the
-standard row, when the input is fixed by those whose marked column reduces to the standard
-column. Only the column condition on the chosen representatives is needed. -/
+/-- The residue sum in $`\operatorname{Up}` is fixed by the integral elements whose marked row
+reduces to the standard row, when the input is fixed by those whose marked column reduces to the
+standard column. Only the column condition on the chosen representatives is needed. -/
 theorem sum_smul_map_fixed_of_row_eq (π : Representation k (GL ι F) V)
     (red : A →+* R) (l : ι) (g : (ι → R) → GL ι A) (ψ : R → k) (φ : V)
     (hg : ∀ y, IsUnit (y l) → (map red (g y) : Matrix ι ι R).col l = y)
@@ -82,9 +88,10 @@ theorem sum_smul_map_fixed_of_row_eq (π : Representation k (GL ι F) V)
     _ = _ := by simp only [← mul_apply_eq_comp, ← map_mul, hgc]
   rw [hcoord, hterm]
 
-/-- The local `Up` operator at a principal congruence ideal preserves the fixed vectors of the
-level fixing the marked column. The diagonal step scales that coordinate by `τ⁻¹`. This works
-also for products of local integer rings, with no freeness condition on the representation. -/
+/-- The local $`\operatorname{Up}` operator at a principal congruence ideal preserves the fixed
+vectors of the level fixing the marked column. The diagonal step scales that coordinate by
+$`\tau^{-1}`. This works also for products of local integer rings, with no freeness condition on the
+representation. -/
 theorem upOperator_fixed_of_col_eq (π : Representation k (GL ι F) V)
     (red : A →+* R) (l : ι) (g : (ι → R) → GL ι A) (ψ : R → k) (φ : V)
     (hg : ∀ y, IsUnit (y l) → (map red (g y) : Matrix ι ι R).col l = y)

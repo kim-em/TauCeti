@@ -8,19 +8,24 @@ module
 public import TauCeti.NumberTheory.ThetaLift.UpOperator
 public import TauCeti.RepresentationTheory.Coinduced.Integral.At
 
+set_option doc.verso true
+
 /-!
 # The level operator on shifted integral source forms
 
-The operator `Up` is written using integral matrices in the coordinates at the direct base
-point `a`. If `a * i D = b` is the mirror base point, its summands are right translations by
-`b * i g_y * a⁻¹`. Thus the effect on integrality is tested by the integral matrix `i g_y`,
-not by the right translation itself, which can have a pole at the level prime.
+The operator $`\operatorname{Up}` is written using integral matrices in the coordinates at the
+direct base point $`a`. If $`a \cdot i(D) = b` is the mirror base point, its summands are right
+translations by $`b \cdot i(g_y) \cdot a^{-1}`. Thus the effect on integrality is tested by the
+integral matrix $`i g_y`, not by the right translation itself, which can have a pole at the level
+prime.
 
-This is the change of base point in `New.Data.upOperator_mem_integralFormsAt` of
-[grh-lean][grh]. The inclusion supplies the lattice input to the iterated colength bound;
+This is the change of base point in
+[New.Data.upOperator\_mem\_integralFormsAt][ColengthAtLevel-220] of [grh-lean][grh].
+The inclusion supplies the lattice input to the iterated colength bound;
 it is separate from preservation of the source level.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean
+[ColengthAtLevel-220]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L220
 -/
 
 public section
@@ -34,10 +39,10 @@ variable {O k A F R m G H W : Type*} [CommSemiring O] [CommSemiring k] [Algebra 
   [Fintype m] [DecidableEq m] [Monoid G] [Group H] [AddCommMonoid W]
   [Module k W] [Module O W] [IsScalarTower O k W]
 
-/-- With the action in the direct lattice coordinates, `Up` carries forms integral at `a`
-into forms integral at `b = a * i D`. The residue coefficients must be integral, and lattice
-preservation is required only for the representatives in the sum, indexed by `y` with
-`IsUnit (y l)`. The conclusion concerns the whole shifted integral submodule, not only ramified
+/-- With the action in the direct lattice coordinates, $`\operatorname{Up}` carries forms integral
+at {lean}`a` into forms integral at $`b = a \cdot i(D)`. The residue coefficients must be integral,
+and lattice preservation is required only for the representatives in the sum, indexed by $`y` with
+$`y(l)` a unit. The conclusion concerns the whole shifted integral submodule, not only ramified
 forms or a selected set of generators. -/
 theorem map_upOperator_le_coindIntegralAt {j : G →* H} {τ : Representation k G W}
     (σ : Representation k H W) (S : Submodule O W) (i : GL m F →* H)

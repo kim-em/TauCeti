@@ -14,53 +14,69 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Pi.Interval
 import TauCeti.Algebra.Order.Floor.Semifield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thue–Siegel's lemma for small values of linear forms
 
-Whereas Siegel's lemma (`Int.Matrix.exists_ne_zero_int_vec_norm_le`) produces a nonzero integer
-solution of an underdetermined homogeneous linear system `A ξ = 0` over `ℤ`, transcendence proofs
-over `ℂ` also need nonzero integer vectors `ξ` of bounded height at which a system of real or
-complex linear forms takes *small* values without necessarily vanishing. This is the content of
-Thue–Siegel's lemma as formulated by Waldschmidt (Lemmas 4.11 and 4.12):
+Whereas Siegel's lemma
+({name (scope := "Mathlib.NumberTheory.SiegelsLemma")}`Int.Matrix.exists_ne_zero_int_vec_norm_le`)
+produces a nonzero integer solution of an underdetermined homogeneous linear system $`A \xi = 0`
+over $`\mathbb{Z}`, transcendence proofs over $`\mathbb{C}` also need nonzero integer vectors $`\xi`
+of bounded height at which a system of real or complex linear forms takes _small_ values without
+necessarily vanishing. This is the content of Thue–Siegel's lemma as formulated by Waldschmidt
+(Lemmas 4.11 and 4.12):
 
-* Over a linearly ordered field `K` with a natural floor, if `∑ᵢ |uᵢⱼ| ≤ Uⱼ` and `0 < ℓⱼ` for
-  each form `j : κ`, and `∏ⱼ ℓⱼ < (X + 1) ^ |ι|`, then some nonzero `ξ : ι → ℤ` with `|ξᵢ| ≤ X`
-  satisfies `|∑ᵢ uᵢⱼ ξᵢ| ≤ Uⱼ X / ℓⱼ` for every `j`.
-* Over `ℂ`, for nonempty `ι`, `0 < X`, `∑ᵢ ‖uᵢⱼ‖ ≤ Aⱼ`, and `0 < εⱼ`, if
-  `∏ⱼ (√2 · X · (Aⱼ / εⱼ) + 1) ^ 2 ≤ (X + 1) ^ |ι|`, then some nonzero `ξ : ι → ℤ` with
-  `|ξᵢ| ≤ X` satisfies `‖∑ᵢ uᵢⱼ ξᵢ‖ ≤ εⱼ` for every `j`.
+* Over a linearly ordered field $`K` with a natural floor, if $`\sum_i |u_{ij}| \le U_j` and
+  $`0 < \mathcal{l}_j` for each form $`j : \kappa`, and $`\prod_j \ell_j < (X + 1)^{|\iota|}`, then
+  some nonzero $`\xi : \iota \to \mathbb{Z}` with $`|\xi_i| \le X` satisfies
+  $`\left|\sum_i u_{ij} \xi_i\right| \le U_j X / \ell_j` for every $`j`.
+* Over $`\mathbb{C}`, for nonempty $`\iota`, $`0 < X`, $`\sum_i \|u_{ij}\| \le A_j`, and
+  $`0 < \varepsilon_j`, if
+  $`\prod_j \left(\sqrt{2} \cdot X \cdot (A_j / \varepsilon_j) + 1\right)^2 \le (X + 1)^{|\iota|}`,
+  then some nonzero $`\xi : \iota \to \mathbb{Z}` with $`|\xi_i| \le X` satisfies
+  $`\left\|\sum_i u_{ij} \xi_i\right\| \le \varepsilon_j` for every $`j`.
 
-In particular, when `Aⱼ = exp U` and `εⱼ = exp (-V)` are uniform across the forms, the condition
-becomes `(√2 · X · exp (U + V) + 1) ^ (2 |κ|) ≤ (X + 1) ^ |ι|`, and choosing `X = ⌊exp N⌋₊` yields
-nonzero integer coefficients `|ξᵢ| ≤ exp N` for auxiliary analytic functions on polydiscs.
+In particular, when $`A_j = \exp U` and $`\varepsilon_j = \exp (-V)` are uniform across the forms,
+the condition becomes
+$`\left(\sqrt{2} \cdot X \cdot \exp(U + V) + 1\right)^{2 |\kappa|} \le (X + 1)^{|\iota|}`, and
+choosing $`X = \lfloor\exp N\rfloor_+` yields nonzero integer coefficients $`|\xi_i| \le \exp N` for
+auxiliary analytic functions on polydiscs.
 
-For `x ∈ [0, X]^ι`, shifting each linear form `∑ᵢ uᵢⱼ xᵢ` by `(∑ᵢ uᵢⱼ⁻) X` places its values in
-`[0, Uⱼ X]` (of width `Uⱼ X`, rather than `[-Uⱼ X, Uⱼ X]` of width `2 Uⱼ X`), which accounts for
-the sharp factor `√2` in the complex count.
+For $`x \in [0, X]^{\iota}`, shifting each linear form $`\sum_i u_{ij} x_i` by
+$`\left(\sum_i u_{ij}^-\right) X` places its values in $`[0, U_j X]` (of width $`U_j X`, rather than
+$`[-U_j X, U_j X]` of width $`2 U_j X`), which accounts for the sharp factor $`\sqrt{2}` in the
+complex count.
 
 ## Main results
 
-* `TauCeti.ThueSiegel.exists_ne_zero_int_vec_abs_le_of_prod_lt`: per-form Thue–Siegel lemma over a
-  linearly ordered field with a natural floor.
-* `TauCeti.ThueSiegel.exists_ne_zero_int_vec_abs_le_of_pow_lt`: uniform-bound version (Waldschmidt,
-  Lemma 4.11).
-* `TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_prod_le`: per-form complex Thue–Siegel
-  lemma.
-* `TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_pow_le`: uniform exponential-bound complex
-  Thue–Siegel lemma (Waldschmidt, Lemma 4.12).
-* `TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_one_le` and
-  `TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_exp_le`: real-height corollaries producing
-  `|(ξ i : ℝ)| ≤ B` (for `1 ≤ B`) and `|(ξ i : ℝ)| ≤ exp N` (for `0 ≤ N`).
+* {forward}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_abs_le_of_prod_lt`: per-form Thue–Siegel lemma
+  over a linearly ordered field with a natural floor.
+* {forward}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_abs_le_of_pow_lt`: uniform-bound version
+  (Waldschmidt, Lemma 4.11).
+* {forward}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_prod_le`: per-form complex
+  Thue–Siegel lemma.
+* {forward}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_pow_le`: uniform exponential-bound
+  complex Thue–Siegel lemma (Waldschmidt, Lemma 4.12).
+* {forward}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_one_le` and
+  {forward}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_exp_le`: real-height corollaries
+  producing $`|(\xi i : \mathbb{R})| \le B` (for $`1 \le B`) and
+  $`|(\xi i : \mathbb{R})| \le \exp N` (for $`0 \le N`).
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, Lemmas 4.11 and 4.12 (pp. 132–134) and
   Proposition 4.10 (pp. 131–132).
 * Thue–Siegel's lemma for real and complex linear forms is also part of Michail Karatarakis's
-  formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`, commit `1d51891b5b`,
-  `Mathlib/NumberTheory/Transcendental/Baker/ThueSiegel.lean`, Apache 2.0).
+  formalization of Baker's theorem
+  ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker](https://github.com/mkaratarakis/mathlib4/tree/baker), commit
+  [1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/ThueSiegel.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/ThueSiegel.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -72,11 +88,12 @@ section OrderedField
 variable {ι κ K : Type*} [Fintype ι] [Fintype κ]
   [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
-/-- **Thue–Siegel's lemma for linear forms over an ordered field, with per-form bounds.** Let
-`u : ι → κ → K` be a family of linear forms over a linearly ordered field `K` with a natural floor,
-with `∑ i, |u i j| ≤ U j` and `0 < ℓ j` for every `j`. If `∏ j, ℓ j < (X + 1) ^ Fintype.card ι`,
-then there exists a nonzero integer vector `ξ : ι → ℤ` with `|ξ i| ≤ X` for every `i` and
-`|∑ i, u i j * ξ i| ≤ U j * X / ℓ j` for every `j`. -/
+/-- *Thue–Siegel's lemma for linear forms over an ordered field, with per-form bounds.* Let
+$`u : \iota \to \kappa \to K` be a family of linear forms over a linearly ordered field {lean}`K`
+with a natural floor, with {lean}`∀ j, ∑ i, |u i j| ≤ U j` and $`0 < \mathcal{l} j` for every $`j`.
+If {lean}`∏ j, ℓ j < (X + 1) ^ Fintype.card ι`, then there exists a nonzero integer vector
+$`\xi : \iota \to \mathbb{Z}` with $`|\xi i| \le X` for every $`i` and
+$`\left|\sum_i u(i, j) \xi(i)\right| \le U(j) X / \ell(j)` for every $`j`. -/
 theorem exists_ne_zero_int_vec_abs_le_of_prod_lt (u : ι → κ → K) {U : κ → K}
     (hU : ∀ j, ∑ i, |u i j| ≤ U j) {X : ℕ} {ℓ : κ → ℕ} (hℓ : ∀ j, 0 < ℓ j)
     (hcard : ∏ j, ℓ j < (X + 1) ^ Fintype.card ι) :
@@ -132,10 +149,11 @@ theorem exists_ne_zero_int_vec_abs_le_of_prod_lt (u : ι → κ → K) {U : κ �
     rw [hdiff]
     exact abs_sub_le_iff.2 ⟨by linarith [hcell_x.2, hcell_y.1], by linarith [hcell_y.2, hcell_x.1]⟩
 
-/-- **Thue–Siegel's lemma for real linear forms** (Waldschmidt, Lemma 4.11), stated over any
-linearly ordered field `K` with a natural floor. If `∑ i, |u i j| ≤ U` for every `j`, `0 < ℓ`, and
-`ℓ ^ Fintype.card κ < (X + 1) ^ Fintype.card ι`, then some nonzero `ξ : ι → ℤ` has `|ξ i| ≤ X` for
-every `i` and `|∑ i, u i j * ξ i| ≤ U * X / ℓ` for every `j`. -/
+/-- *Thue–Siegel's lemma for real linear forms* (Waldschmidt, Lemma 4.11), stated over any linearly
+ordered field {lean}`K` with a natural floor. If {lean}`∀ j, ∑ i, |u i j| ≤ U` for every $`j`,
+$`0 < \mathcal{l}`, and {lean}`ℓ ^ Fintype.card κ < (X + 1) ^ Fintype.card ι`, then some nonzero
+$`\xi : \iota \to \mathbb{Z}` has $`|\xi i| \le X` for every $`i` and
+$`\left|\sum_i u(i, j) \xi(i)\right| \le U X / \ell` for every $`j`. -/
 theorem exists_ne_zero_int_vec_abs_le_of_pow_lt (u : ι → κ → K) {U : K}
     (hU : ∀ j, ∑ i, |u i j| ≤ U) {X ℓ : ℕ} (hℓ : 0 < ℓ)
     (hcard : ℓ ^ Fintype.card κ < (X + 1) ^ Fintype.card ι) :
@@ -148,10 +166,11 @@ section Complex
 
 variable {ι κ : Type*} [Fintype ι] [Nonempty ι] [Fintype κ]
 
-/-- **Thue–Siegel's lemma for complex linear forms, with per-form bounds.** For nonempty `ι` and
-`0 < X`, if `∑ i, ‖u i j‖ ≤ A j` and `0 < ε j` for every `j`, and
-`∏ j, (√2 * X * (A j / ε j) + 1) ^ 2 ≤ (X + 1) ^ Fintype.card ι`, then there exists a nonzero
-`ξ : ι → ℤ` with `|ξ i| ≤ X` for every `i` and `‖∑ i, u i j * ξ i‖ ≤ ε j` for every `j`. -/
+/-- *Thue–Siegel's lemma for complex linear forms, with per-form bounds.* For nonempty {lean}`ι` and
+$`0 < X`, if {lean}`∀ j, ∑ i, ‖u i j‖ ≤ A j` and $`0 < \varepsilon j` for every $`j`, and
+{lean}`∏ j, (√2 * X * (A j / ε j) + 1) ^ 2 ≤ ((X : ℝ) + 1) ^ Fintype.card ι`, then there exists a
+nonzero $`\xi : \iota \to \mathbb{Z}` with $`|\xi i| \le X` for every $`i` and
+$`\left\|\sum_i u(i, j) \xi(i)\right\| \le \varepsilon(j)` for every $`j`. -/
 theorem exists_ne_zero_int_vec_norm_le_of_prod_le (u : ι → κ → ℂ) {A ε : κ → ℝ}
     (hA : ∀ j, ∑ i, ‖u i j‖ ≤ A j) (hε : ∀ j, 0 < ε j) {X : ℕ} (hX : 0 < X)
     (hcard : ∏ j, (Real.sqrt 2 * X * (A j / ε j) + 1) ^ 2 ≤ ((X : ℝ) + 1) ^ Fintype.card ι) :
@@ -206,11 +225,11 @@ theorem exists_ne_zero_int_vec_norm_le_of_prod_le (u : ι → κ → ℂ) {A ε 
     exact (Complex.norm_le_sqrt_two_mul_max _).trans
       ((mul_le_mul_of_nonneg_left (max_le hre him) (Real.sqrt_nonneg 2)).trans hstep)
 
-/-- **Thue–Siegel's lemma for complex linear forms** (Waldschmidt, Lemma 4.12). For nonempty `ι`
-and `0 < X`, if `∑ i, ‖u i j‖ ≤ exp U` for every `j` and
-`(√2 * X * exp (U + V) + 1) ^ (2 * Fintype.card κ) ≤ (X + 1) ^ Fintype.card ι`, then some nonzero
-`ξ : ι → ℤ` satisfies `|ξ i| ≤ X` for every `i` and `‖∑ i, u i j * ξ i‖ ≤ exp (-V)` for every
-`j`. -/
+/-- *Thue–Siegel's lemma for complex linear forms* (Waldschmidt, Lemma 4.12). For nonempty {lean}`ι`
+and $`0 < X`, if {lean}`∀ j, ∑ i, ‖u i j‖ ≤ Real.exp U` for every $`j` and
+{lean}`(√2 * X * Real.exp (U + V) + 1) ^ (2 * Fintype.card κ) ≤ ((X : ℝ) + 1) ^ Fintype.card ι`,
+then some nonzero $`\xi : \iota \to \mathbb{Z}` satisfies $`|\xi i| \le X` for every $`i` and
+$`\left\|\sum_i u(i, j) \xi(i)\right\| \le \exp(-V)` for every $`j`. -/
 theorem exists_ne_zero_int_vec_norm_le_of_pow_le (u : ι → κ → ℂ) {U V : ℝ}
     (hU : ∀ j, ∑ i, ‖u i j‖ ≤ Real.exp U) {X : ℕ} (hX : 0 < X)
     (hcard : (Real.sqrt 2 * X * Real.exp (U + V) + 1) ^ (2 * Fintype.card κ) ≤
@@ -220,10 +239,11 @@ theorem exists_ne_zero_int_vec_norm_le_of_pow_le (u : ι → κ → ℂ) {U V : 
   refine exists_ne_zero_int_vec_norm_le_of_prod_le u hU (fun _ ↦ Real.exp_pos (-V)) hX ?_
   simpa [← Real.exp_sub, sub_neg_eq_add, pow_mul] using hcard
 
-/-- **Thue–Siegel's lemma for complex linear forms with a real height bound `B ≥ 1`.** For nonempty
-`ι` and `1 ≤ B`, if `∑ i, ‖u i j‖ ≤ A j` and `0 < ε j` for every `j`, and
-`∏ j, (√2 * B * (A j / ε j) + 1) ^ 2 ≤ B ^ Fintype.card ι`, then some nonzero `ξ : ι → ℤ`
-satisfies `|(ξ i : ℝ)| ≤ B` for every `i` and `‖∑ i, u i j * ξ i‖ ≤ ε j` for every `j`. -/
+/-- *Thue–Siegel's lemma for complex linear forms with a real height bound $`B \ge 1`.* For nonempty
+{lean}`ι` and $`1 \le B`, if {lean}`∀ j, ∑ i, ‖u i j‖ ≤ A j` and $`0 < \varepsilon j` for every
+$`j`, and {lean}`∏ j, (√2 * B * (A j / ε j) + 1) ^ 2 ≤ B ^ Fintype.card ι`, then some nonzero
+$`\xi : \iota \to \mathbb{Z}` satisfies $`|(\xi i : \mathbb{R})| \le B` for every $`i` and
+$`\left\|\sum_i u(i, j) \xi(i)\right\| \le \varepsilon(j)` for every $`j`. -/
 theorem exists_ne_zero_int_vec_norm_le_of_one_le (u : ι → κ → ℂ) {A ε : κ → ℝ}
     (hA : ∀ j, ∑ i, ‖u i j‖ ≤ A j) (hε : ∀ j, 0 < ε j) {B : ℝ} (hB : 1 ≤ B)
     (hcard : ∏ j, (Real.sqrt 2 * B * (A j / ε j) + 1) ^ 2 ≤ B ^ Fintype.card ι) :
@@ -247,11 +267,11 @@ theorem exists_ne_zero_int_vec_norm_le_of_one_le (u : ι → κ → ℂ) {A ε :
   refine ⟨ξ, hξ0, fun i ↦ ?_, hξu⟩
   exact (by exact_mod_cast hξX i : |(ξ i : ℝ)| ≤ (⌊B⌋₊ : ℝ)).trans hXB
 
-/-- **Exponential-height Thue–Siegel lemma for complex linear forms.** For nonempty `ι` and
-`0 ≤ N`, if `∑ i, ‖u i j‖ ≤ exp U` for every `j` and
-`(√2 * exp (N + U + V) + 1) ^ (2 * Fintype.card κ) ≤ exp (N * Fintype.card ι)`, then some nonzero
-`ξ : ι → ℤ` satisfies `|(ξ i : ℝ)| ≤ exp N` for every `i` and
-`‖∑ i, u i j * ξ i‖ ≤ exp (-V)` for every `j`. -/
+/-- *Exponential-height Thue–Siegel lemma for complex linear forms.* For nonempty {lean}`ι` and
+$`0 \le N`, if {lean}`∀ j, ∑ i, ‖u i j‖ ≤ Real.exp U` for every $`j` and
+{lean}`(√2 * Real.exp (N + U + V) + 1) ^ (2 * Fintype.card κ) ≤ Real.exp (N * Fintype.card ι)`, then
+some nonzero $`\xi : \iota \to \mathbb{Z}` satisfies $`|(\xi i : \mathbb{R})| \le \exp N` for every
+$`i` and $`\left\|\sum_i u(i, j) \xi(i)\right\| \le \exp(-V)` for every $`j`. -/
 theorem exists_ne_zero_int_vec_norm_le_of_exp_le (u : ι → κ → ℂ) {N U V : ℝ} (hN : 0 ≤ N)
     (hU : ∀ j, ∑ i, ‖u i j‖ ≤ Real.exp U)
     (hcard : (Real.sqrt 2 * Real.exp (N + U + V) + 1) ^ (2 * Fintype.card κ) ≤

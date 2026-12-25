@@ -10,65 +10,70 @@ import TauCeti.NumberTheory.PrimeCounting
 import TauCeti.NumberTheory.SelbergSieve.CoprimeDiagonal
 import TauCeti.NumberTheory.SelbergSieve.Prime.Interval
 import TauCeti.NumberTheory.SelbergSieve.Prime.Progression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Selberg upper bound for primes in intervals and in arithmetic progressions
 
-Selberg's sieve applied to the integers in `(x, x + y]`, sifted by the primes at most `z`,
+Selberg's sieve applied to the integers in $`(x, x + y]`, sifted by the primes at most $`z`,
 bounds the number of primes in a short interval:
 
-`π(x + y) - π(x) ≤ y / log z + z² (1 + 2 log z)² + z + 1`
+$`\pi(x + y) - \pi(x) \le y / \log z + z^2 (1 + 2 \log z)^2 + z + 1`
 
-for every real `x`, every `y ≥ 0` and every `z > 1`. The main term comes from the diagonal
-mass `G(z) ≥ log z`; the error terms bound the absolute remainder `∑_{d < z²} 3^ω(d) |r_d|`
-and count the primes at most `z`, which the sieve removes. With `z = √y / (log y)³` this
-gives the Brun–Titchmarsh bound in intervals,
+for every real $`x`, every $`y \ge 0` and every $`z > 1`. The main term comes from the diagonal mass
+$`G(z) \ge \log z`; the error terms bound the absolute remainder
+$`\sum_{d < z^2} 3^{\omega}(d) |r_d|` and count the primes at most $`z`, which the sieve removes.
+With $`z = \sqrt{y} / (\log y)^3` this gives the Brun–Titchmarsh bound in intervals,
 
-`π(x + y) - π(x) ≤ 2y / log y + C y log log (3y) / (log y)²`
+$`\pi(x + y) - \pi(x) \le 2y / \log y + C y \log \log (3y) / (\log y)^2`
 
-for all real `x` and `y > 1`, with an absolute constant `C`. The constant comes from an
-asymptotic comparison of `log log y` with `log y` and is not made explicit.
+for all real $`x` and $`y > 1`, with an absolute constant $`C`. The constant comes from an
+asymptotic comparison of $`\log \log y` with $`\log y` and is not made explicit.
 
 The same argument for the sieve of an arithmetic progression
-(`BoundingSieve.primeProgression`), with the diagonal mass bounded below by `(φ(k) / k) log z`
-(`BoundingSieve.totient_div_mul_log_le_diagonalMass`) and remainders at most `2`, gives
+({name}`BoundingSieve.primeProgression`), with the diagonal mass bounded below by
+$`(\varphi(k) / k) \log z` ({name}`BoundingSieve.totient_div_mul_log_le_diagonalMass`) and
+remainders at most $`2`, gives
 
-`π(x; k, a) ≤ x / (φ(k) log z) + 2 z² (1 + 2 log z)² + z`
+$`\pi(x; k, a) \le x / (\varphi(k) \log z) + 2 z^2 (1 + 2 \log z)^2 + z`
 
-for every modulus `k`, every `x ≥ 0` and every `z > 1` (for `k = 0` it is trivial). With the
+for every modulus $`k`, every $`x \ge 0` and every $`z > 1` (for $`k = 0` it is trivial). With the
 cutoff
-`z = (x / k) ^ (1 / 3)` this is the Brun–Titchmarsh bound
+$`z = (x / k)^{1 / 3}` this is the Brun–Titchmarsh bound
 
-`π(x; k, a) ≤ C x / (φ(k) log (x / k))` for `k ≥ 1` and `x > k`,
+$`\pi(x; k, a) \le C x / (\varphi(k) \log (x / k))` for $`k \ge 1` and $`x > k`,
 
-with an absolute constant `C`; the class `a` need not be reduced. The range cannot include
-`x = k`: there `log (x / k) = 0`, so the right side is `0`, while `π(2; 2, 0) = 1`. The value
-`C = 906` given by the proof comes from this choice of cutoff, made to keep the explicit estimate
-short: the main term at the cutoff `(x / k) ^ θ` has coefficient `1 / θ`, and the displayed
-inequality with a cutoff closer to `(x / k) ^ (1 / 2)` gives a coefficient closer to `2`, which is
-not claimed here.
+with an absolute constant $`C`; the class $`a` need not be reduced. The range cannot include
+$`x = k`: there $`\log (x / k) = 0`, so the right side is $`0`, while $`\pi(2; 2, 0) = 1`. The value
+$`C = 906` given by the proof comes from this choice of cutoff, made to keep the explicit estimate
+short: the main term at the cutoff $`(x / k)^{\theta}` has coefficient $`1 / \theta`, and the
+displayed inequality with a cutoff closer to $`(x / k)^{1 / 2}` gives a coefficient closer to $`2`,
+which is not claimed here.
 
 ## Main results
 
-* `TauCeti.primeCountAP_le_div_log_add`: the bound for a progression at an arbitrary sieving
-  level `z > 1`, for every modulus `k`.
-* `TauCeti.exists_primeCountAP_le_mul_div_totient_mul_log`: the Brun–Titchmarsh bound for `k ≥ 1`
-  and `x > k`, for a class in `ZMod k`.
-* `TauCeti.exists_card_primesLE_filter_modEq_le_mul_div_totient_mul_log`: the same bound for the
-  number of primes `p ≤ x` with `p ≡ a (mod k)`, `a` a natural number.
-* `TauCeti.primeCounting_floor_add_sub_le_div_log_add`: the bound at an arbitrary sieving
-  level `z > 1`.
-* `TauCeti.exists_primeCounting_floor_add_sub_le_two_mul_div_log_add`: the Brun–Titchmarsh bound
-  in intervals of length `y > 1`, uniformly in the position `x`.
-* `TauCeti.exists_primeCounting_floor_add_sub_le_mul_div_log`: the bound `C y / log y`, without
-  the secondary term, for all real `x` and `y > 1`.
+* {forward}`TauCeti.primeCountAP_le_div_log_add`: the bound for a progression at an arbitrary
+  sieving level $`z > 1`, for every modulus $`k`.
+* {forward}`TauCeti.exists_primeCountAP_le_mul_div_totient_mul_log`: the Brun–Titchmarsh bound for
+  $`k \ge 1` and $`x > k`, for a class in {forward_lean}`ZMod k`.
+* {forward}`TauCeti.exists_card_primesLE_filter_modEq_le_mul_div_totient_mul_log`: the same bound
+  for the number of primes $`p \le x` with $`p \equiv a(\operatorname{mod}(k))`, $`a` a natural
+  number.
+* {forward}`TauCeti.primeCounting_floor_add_sub_le_div_log_add`: the bound at an arbitrary sieving
+  level $`z > 1`.
+* {forward}`TauCeti.exists_primeCounting_floor_add_sub_le_two_mul_div_log_add`: the Brun–Titchmarsh
+  bound in intervals of length $`y > 1`, uniformly in the position $`x`.
+* {forward}`TauCeti.exists_primeCounting_floor_add_sub_le_mul_div_log`: the bound $`C y / \log y`,
+  without the secondary term, for all real $`x` and $`y > 1`.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, arXiv:math/0209360, §3: the first application of
+* D. R. Heath-Brown, _Lectures on sieves_, arXiv:math/0209360, §3: the first application of
   Corollary 3.1 and estimate (3.3) for intervals, and the second application with estimates
   (3.5)–(3.6) for progressions.
-* Arend Mellendijk, PNT+, `BrunTitchmarsh.lean`, the same sieve for primes in an interval:
+* Arend Mellendijk, PNT+, file BrunTitchmarsh.lean, the same sieve for primes in an interval:
   https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/7c7892801a0937aa6925e531a5e2c105bd20690b/PrimeNumberTheoremAnd/BrunTitchmarsh.lean
 -/
 
@@ -79,9 +84,9 @@ open scoped ArithmeticFunction.omega
 
 namespace TauCeti
 
-/-- **Selberg's sieve for primes in an interval.** For every real `x`, every `y ≥ 0` and every
-sieving level `z > 1`, the number of primes in `(x, x + y]` is at most
-`y / log z + z² (1 + 2 log z)² + z + 1`. -/
+/-- *Selberg's sieve for primes in an interval.* For every real {lean}`x`, every $`y \ge 0` and
+every sieving level $`z > 1`, the number of primes in $`(x, x + y]` is at most
+$`y / \log z + z^2 (1 + 2 \log z)^2 + z + 1`. -/
 theorem primeCounting_floor_add_sub_le_div_log_add (x y : ℝ) {z : ℝ} (hy : 0 ≤ y)
     (hz : 1 < z) :
     (Nat.primeCounting ⌊x + y⌋₊ : ℝ) - Nat.primeCounting ⌊x⌋₊ ≤
@@ -115,8 +120,9 @@ theorem primeCounting_floor_add_sub_le_div_log_add (x y : ℝ) {z : ℝ} (hy : 0
         exact (s.sum_three_pow_mul_abs_rem_le_mul zero_le_one fun d _ ↦
           (BoundingSieve.abs_rem_primeInterval_lt_one x' y z hx' hy d).le).trans_eq (one_mul _)
 
-/-- With `L = log y`, `a = log L ≥ 1` and `12 a ≤ L`, the sieving level `z = √y / L³` makes the
-bound of `primeCounting_floor_add_sub_le_div_log_add` at most `2y / L + 30 y a / L²`. -/
+/-- With $`L = \log y`, $`a = \log L \ge 1` and $`12 a \le L`, the sieving level
+$`z = \sqrt{y} / L^3` makes the bound of {name}`primeCounting_floor_add_sub_le_div_log_add` at most
+$`2y / L + 30 y a / L^2`. -/
 private theorem primeCounting_floor_add_sub_le_of_log_le (x y : ℝ) (hy : 0 < y)
     (ha : 1 ≤ Real.log (Real.log y))
     (hL : 12 * Real.log (Real.log y) ≤ Real.log y) :
@@ -167,9 +173,9 @@ private theorem primeCounting_floor_add_sub_le_of_log_le (x y : ℝ) (hy : 0 < y
         2 * a * (y / L ^ 2) := by gcongr
     _ = 2 * y / L + 30 * y * a / L ^ 2 := by ring
 
-/-- **Brun–Titchmarsh in intervals.** There is an absolute constant `C` such that for every
-real `x` and every `y > 1`, the interval `(x, x + y]` contains at most
-`2y / log y + C y log log (3y) / (log y)²` primes. -/
+/-- *Brun–Titchmarsh in intervals.* There is an absolute constant $`C` such that for every
+real $`x` and every $`y > 1`, the interval $`(x, x + y]` contains at most
+$`2y / \log y + C y \log \log (3y) / (\log y)^2` primes. -/
 theorem exists_primeCounting_floor_add_sub_le_two_mul_div_log_add :
     ∃ C : ℝ, 0 < C ∧ ∀ x y : ℝ, 1 < y →
       (Nat.primeCounting ⌊x + y⌋₊ : ℝ) - Nat.primeCounting ⌊x⌋₊ ≤
@@ -212,9 +218,9 @@ theorem exists_primeCounting_floor_add_sub_le_two_mul_div_log_add :
         nlinarith [mul_le_mul_of_nonneg_left hC (by linarith : (0 : ℝ) ≤ y)]
       _ ≤ _ := le_add_of_nonneg_left (by positivity)
 
-/-- **Brun–Titchmarsh in intervals, without the secondary term.** There is an absolute constant
-`C` such that for every real `x` and every `y > 1`, the interval `(x, x + y]` contains at most
-`C y / log y` primes. -/
+/-- *Brun–Titchmarsh in intervals, without the secondary term.* There is an absolute constant
+$`C` such that for every real $`x` and every $`y > 1`, the interval $`(x, x + y]` contains at most
+$`C y / \log y` primes. -/
 theorem exists_primeCounting_floor_add_sub_le_mul_div_log :
     ∃ C : ℝ, 0 < C ∧ ∀ x y : ℝ, 1 < y →
       (Nat.primeCounting ⌊x + y⌋₊ : ℝ) - Nat.primeCounting ⌊x⌋₊ ≤ C * y / Real.log y := by
@@ -246,10 +252,10 @@ theorem exists_primeCounting_floor_add_sub_le_mul_div_log :
     _ = (2 + 2 * C) * y / Real.log y := by
         field_simp
 
-/-- **Selberg's sieve for primes in an arithmetic progression.** For every modulus `k`, every
-residue class `a` modulo `k`, every real `x ≥ 0` and every sieving level `z > 1`,
-`π(x; k, a) ≤ x / (φ(k) log z) + 2 z² (1 + 2 log z)² + z`. For `k = 0` the class is an integer,
-at most one prime is counted, and the main term is `0`. -/
+/-- *Selberg's sieve for primes in an arithmetic progression.* For every modulus {lean}`k`, every
+residue class {lean}`a` modulo {lean}`k`, every real $`x \ge 0` and every sieving level $`z > 1`,
+$`\pi(x; k, a) \le x / (\varphi(k) \log z) + 2 z^2 (1 + 2 \log z)^2 + z`. For $`k = 0` the class is
+an integer, at most one prime is counted, and the main term is $`0`. -/
 theorem primeCountAP_le_div_log_add (k : ℕ) (a : ZMod k) {x z : ℝ} (hx : 0 ≤ x)
     (hz : 1 < z) :
     (Chebyshev.primeCountAP k a x : ℝ) ≤
@@ -297,8 +303,8 @@ theorem primeCountAP_le_div_log_add (k : ℕ) (a : ZMod k) {x z : ℝ} (hx : 0 �
               (BoundingSieve.coprime_of_dvd_primeProgression_prodPrimes
                 (Nat.dvd_of_mem_divisors (mem_filter.1 hd).1)))) z
 
-/-- With `E = exp (L / 3)` and `L > 0`, the remainder and small-prime terms of the level
-`z = E` are at most `903 exp L / L`: `L (1 + 2 L / 3)² ≤ 450 E` and `E L ≤ 3 E²`. -/
+/-- With $`E = \exp (L / 3)` and $`L > 0`, the remainder and small-prime terms of the level $`z = E`
+are at most {lean}`903 * (Real.exp L / L)`: $`L (1 + 2 L / 3)^2 \le 450 E` and $`E L \le 3 E^2`. -/
 private theorem two_mul_exp_sq_mul_add_exp_le {L : ℝ} (hL : 0 < L) :
     2 * (Real.exp (L / 3) ^ 2 * (1 + 2 * (L / 3)) ^ 2) + Real.exp (L / 3) ≤
       903 * (Real.exp L / L) := by
@@ -333,9 +339,9 @@ private theorem two_mul_exp_sq_mul_add_exp_le {L : ℝ} (hL : 0 < L) :
   rw [mul_div_assoc] at h2 h3
   linarith
 
-/-- **The Brun–Titchmarsh bound for primes in arithmetic progressions.** There is an absolute
-constant `C` such that for every modulus `k ≥ 1`, every residue class `a` modulo `k` and every
-real `x > k`, `π(x; k, a) ≤ C x / (φ(k) log (x / k))`. The class need not be reduced. -/
+/-- *The Brun–Titchmarsh bound for primes in arithmetic progressions.* There is an absolute constant
+$`C` such that for every modulus $`k \ge 1`, every residue class $`a` modulo $`k` and every real
+$`x > k`, $`\pi(x; k, a) \le C x / (\varphi(k) \log (x / k))`. The class need not be reduced. -/
 theorem exists_primeCountAP_le_mul_div_totient_mul_log :
     ∃ C : ℝ, 0 < C ∧ ∀ (k : ℕ) [NeZero k] (a : ZMod k) (x : ℝ), (k : ℝ) < x →
       (Chebyshev.primeCountAP k a x : ℝ) ≤ C * x / (k.totient * Real.log (x / k)) := by
@@ -367,10 +373,10 @@ theorem exists_primeCountAP_le_mul_div_totient_mul_log :
     _ ≤ 906 * (x / (k.totient * L)) := by linarith
     _ = 906 * x / (k.totient * L) := by rw [mul_div_assoc]
 
-/-- **The Brun–Titchmarsh bound, for natural residues.** There is an absolute constant `C` such
-that for every modulus `k ≥ 1`, every natural number `a` and every real `x > k`, the number of
-primes `p ≤ x` with `p ≡ a (mod k)` is at most `C x / (φ(k) log (x / k))`. The number `a` need
-not be coprime to `k`. -/
+/-- *The Brun–Titchmarsh bound, for natural residues.* There is an absolute constant $`C` such that
+for every modulus $`k \ge 1`, every natural number $`a` and every real $`x > k`, the number of
+primes $`p \le x` with $`p \equiv a(\operatorname{mod}(k))` is at most
+$`C x / (\varphi(k) \log (x / k))`. The number $`a` need not be coprime to $`k`. -/
 theorem exists_card_primesLE_filter_modEq_le_mul_div_totient_mul_log :
     ∃ C : ℝ, 0 < C ∧ ∀ (k a : ℕ) (x : ℝ), k ≠ 0 → (k : ℝ) < x →
       (#{p ∈ Nat.primesLE ⌊x⌋₊ | p ≡ a [MOD k]} : ℝ) ≤

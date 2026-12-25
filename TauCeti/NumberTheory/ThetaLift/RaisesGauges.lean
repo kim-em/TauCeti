@@ -8,52 +8,65 @@ module
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.Analysis.Matrix.Ultra.Mul
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Data that raise the gauges of dual Weyl modules by a bounded factor
 
-Let `ω` be a representation of `G × H` on a space of data `S` over `R`, and `J` a linear map
-from data to linear maps between the coordinate vectors of two products of dual Weyl modules (the
-jet matrix of a theta kernel). Let `γ_g = weylGauge ι μ e π g` and `γ'_h = weylGauge ι μ' e' π' h`
-be the gauges (`TauCeti.DualWeylModule.weylGauge`) of these modules over the normed field `K` at
-points `g : G`, `h : H`, read through a ring homomorphism `ι : R →+* K`; the intended case is
-`p`-adic, e.g. `K = ℂ_p`. For base points `d : G`, `d' : H` and `C : ℝ`, a datum `Φ`
-**raises gauges by at most `C` from `d` to `d'`** (`TauCeti.ThetaLift.RaisesGauges`) if
+Let $`\omega` be a representation of $`G \times H` on a space of data $`S` over $`R`, and $`J` a
+linear map from data to linear maps between the coordinate vectors of two products of dual Weyl
+modules (the jet matrix of a theta kernel). Let
+$`\gamma_g = \operatorname{weylGauge}(\iota, \mu, e, \pi, g)` and
+$`\gamma'_h = \operatorname{weylGauge}(\iota, \mu', e', \pi', h)` be the gauges
+({name}`TauCeti.DualWeylModule.weylGauge`) of these modules over the normed field $`K` at points
+$`g : G`, $`h : H`, read through a ring homomorphism $`\iota` from $`R` to $`K`; the intended case
+is $`p`-adic, e.g. $`K = \mathbb{C}_p`. For base points $`d : G`, $`d' : H` and $`C : \mathbb{R}`, a
+datum $`\Phi` *raises gauges by at most $`C` from $`d` to $`d'`*
+({forward}`TauCeti.ThetaLift.RaisesGauges`) if
 
-`γ'_{h d'} (J (ω (g, h) Φ) ξ) ≤ max C 0 * γ_{g d} ξ`
+$`\gamma'_{h d'}(J(\omega(g, h)\Phi)(\xi)) \le \max(C, 0) \cdot \gamma_{g d}(\xi)`
 
-for all `g`, `h` and `ξ`. The factor is `max C 0`, so that the condition with `C ≥ 0` is the
-one with factor `C`, and `0` raises gauges by at most every `C`.
+for all $`g`, $`h` and $`\xi`. The factor is {forward_lean}`max C 0`, so that the condition with
+$`C \ge 0` is the one with factor $`C`, and $`0` raises gauges by at most every $`C`.
 
 ## Main definitions and results
 
-* `TauCeti.ThetaLift.RaisesGauges`: the condition above, unfolded by
-  `TauCeti.ThetaLift.raisesGauges_iff`.
-* `TauCeti.ThetaLift.raisesGaugesSubmonoid`: if `K` is ultrametric, the data that raise gauges
-  by at most `C` form an additive submonoid (`RaisesGauges.add`).
-* `TauCeti.ThetaLift.RaisesGauges.mono`, `TauCeti.ThetaLift.RaisesGauges.smul`: monotonicity in
-  `C`, and `c • Φ` raises gauges by at most `‖ι c‖ * C`.
-* `TauCeti.ThetaLift.RaisesGauges.apply_iff`: translating the datum by `(g₀, h₀)` amounts to
-  translating the base points.
-* `TauCeti.ThetaLift.raisesGauges_mul_integral_iff`: base points matter only up to right
+* {forward}`TauCeti.ThetaLift.RaisesGauges`: the condition above, unfolded by
+  {forward}`TauCeti.ThetaLift.raisesGauges_iff`.
+* {forward}`TauCeti.ThetaLift.raisesGaugesSubmonoid`: if $`K` is ultrametric, the data that raise
+  gauges by at most $`C` form an additive submonoid
+  ({forward (full := TauCeti.ThetaLift.RaisesGauges.add)}`RaisesGauges.add`).
+* {forward}`TauCeti.ThetaLift.RaisesGauges.mono`, {forward}`TauCeti.ThetaLift.RaisesGauges.smul`:
+  monotonicity in $`C`, and $`c \cdot \Phi` raises gauges by at most $`\|\iota(c)\| \cdot C`.
+* {forward}`TauCeti.ThetaLift.RaisesGauges.apply_iff`: translating the datum by $`(g_0, h_0)`
+  amounts to translating the base points.
+* {forward}`TauCeti.ThetaLift.raisesGauges_mul_integral_iff`: base points matter only up to right
   multiplication by points whose images are integral together with their inverses.
-* `TauCeti.ThetaLift.raisesGauges_of_norm_apply_single_le`: the **entrywise criterion**. If all
-  points of `G` and `H` are integral and the jet matrices of all translates `ω (g, h) Φ` have
-  entries `J (ω (g, h) Φ) (Pi.single i 1) i'` with `‖ι entry‖ ≤ C`, then `Φ` raises gauges by at
-  most `C`; `TauCeti.ThetaLift.raisesGauges_of_mapsTo_of_norm_apply_single_le`: the same for every
-  datum of an `ω`-stable set whose jet matrices have such entries.
+* {forward}`TauCeti.ThetaLift.raisesGauges_of_norm_apply_single_le`: the *entrywise criterion*. If
+  all points of $`G` and $`H` are integral and the jet matrices of all translates
+  $`\omega (g, h) \Phi` have entries $`J(\omega(g, h)\Phi)(\mathrm{Pi.single}(i, 1))(i')` with
+  $`\|\iota(\mathrm{entry})\| \le C`, then $`\Phi` raises gauges by at most $`C`;
+  {forward}`TauCeti.ThetaLift.raisesGauges_of_mapsTo_of_norm_apply_single_le`: the same for every
+  datum of an $`\omega`-stable set whose jet matrices have such entries.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/UpperBound/Kernels/ThetaLiftGauge.lean`, declarations `New.Kernel.raises`,
-`New.Kernel.smul_mem_raises`, `New.Kernel.omega_mem_raises_iff` and the final estimate of
-`New.Parameters.omega_mem_raises_of_schurJet_le`. There the kernel `New.Kernel` is abstract too (a
-representation `ω` with an equivariant jet map) and the gauges are `New.weylGauge`. The source's
-criterion is for the theta kernel of a pair of definite spaces: it uses weak approximation and
-rational points to move arbitrary points to integral ones, and allows a diagonal base point that
-weights the rows of the jet matrix. Here the points are assumed integral and the weights are `1`.
+[grh/src/New/UpperBound/Kernels/ThetaLiftGauge.lean][ThetaLiftGauge], declarations the source's
+gauge-raising predicate, its scalar-multiplication lemma, its translation lemma and the final
+estimate of the source's Schur-jet raising lemma. There the kernel [New.Kernel][Kernel-133] is
+abstract too (a representation $`\omega` with an equivariant jet map) and the gauges are
+[New.weylGauge][weylGauge-126]. The source's criterion is for the theta kernel of a pair of
+definite spaces: it uses weak approximation and rational points to move arbitrary points to integral
+ones, and allows a diagonal base point that weights the rows of the jet matrix. Here the
+points are assumed integral and the weights are $`1`.
+
+[ThetaLiftGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/ThetaLiftGauge.lean
+[Kernel-133]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L133
+[weylGauge-126]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L126
 -/
 
 public section
@@ -73,16 +86,18 @@ variable (ι : R →+* K) (e : T → ℤ) (π : G →* ∀ τ, GL (Fin (N τ)) K
   (π' : H →* ∀ τ, GL (Fin (N' τ)) K) (ω : Representation R (G × H) S)
   (J : S →ₗ[R] ((∀ τ, BoundedSSYT (N τ) (μ τ)) → R) →ₗ[R] ((∀ τ, BoundedSSYT (N' τ) (μ' τ)) → R))
 
-/-- A datum `Φ` **raises gauges by at most `C` from `d` to `d'`** for the representation `ω` and
-the jet map `J` if for all `g`, `h` and `ξ`, the gauge `weylGauge ι μ' e' π'` at `h * d'` of
-`J (ω (g, h) Φ) ξ` is at most `max C 0` times the gauge `weylGauge ι μ e π` at `g * d` of `ξ`. -/
+/-- A datum {lean}`Φ` *raises gauges by at most {lean}`C` from {lean}`d` to {lean}`d'`* for the
+representation {lean}`ω` and the jet map
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` if for all $`g`, $`h` and
+$`\xi`, the gauge {lean}`weylGauge ι μ' e' π'` at $`h \cdot d'` of $`J (\omega (g, h) \Phi) \xi` is
+at most {lean}`max C 0` times the gauge {lean}`weylGauge ι μ e π` at $`g \cdot d` of $`\xi`. -/
 def RaisesGauges (d : G) (d' : H) (C : ℝ) (Φ : S) : Prop :=
   ∀ (g : G) (h : H) (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → R),
     weylGauge ι μ' e' π' (h * d') (J (ω (g, h) Φ) ξ) ≤ max C 0 * weylGauge ι μ e π (g * d) ξ
 
 variable {ι e π e' π' ω J} {d : G} {d' : H} {C C' : ℝ} {Φ Ψ : S}
 
-/-- The defining property of `RaisesGauges`, for use outside this file. -/
+/-- The defining property of {name}`RaisesGauges`, for use outside this file. -/
 theorem raisesGauges_iff : RaisesGauges ι e π e' π' ω J d d' C Φ ↔
     ∀ (g : G) (h : H) (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → R),
       weylGauge ι μ' e' π' (h * d') (J (ω (g, h) Φ) ξ) ≤ max C 0 * weylGauge ι μ e π (g * d) ξ :=
@@ -90,25 +105,25 @@ theorem raisesGauges_iff : RaisesGauges ι e π e' π' ω J d d' C Φ ↔
 
 namespace RaisesGauges
 
-/-- The zero datum raises gauges by at most every `C`. -/
+/-- The zero datum raises gauges by at most every {lean}`C`. -/
 theorem zero : RaisesGauges ι e π e' π' ω J d d' C 0 := fun g _ ξ ↦ by
   simpa using mul_nonneg (le_max_right C 0) (apply_nonneg (weylGauge ι μ e π (g * d)) ξ)
 
-/-- If `K` is ultrametric, sums of data that raise gauges by at most `C` raise gauges by at
-most `C`. -/
+/-- If {lean}`K` is ultrametric, sums of data that raise gauges by at most {lean}`C` raise gauges by
+at most {lean}`C`. -/
 theorem add [IsUltrametricDist K] (hΦ : RaisesGauges ι e π e' π' ω J d d' C Φ)
     (hΨ : RaisesGauges ι e π e' π' ω J d d' C Ψ) :
     RaisesGauges ι e π e' π' ω J d d' C (Φ + Ψ) := fun g h ξ ↦ by
   simp only [map_add, LinearMap.add_apply]
   exact (isNonarchimedean_weylGauge _ _ _).trans (max_le (hΦ g h ξ) (hΨ g h ξ))
 
-/-- Raising gauges by at most `C` is monotone in `C`. -/
+/-- Raising gauges by at most {lean}`C` is monotone in {lean}`C`. -/
 theorem mono (hΦ : RaisesGauges ι e π e' π' ω J d d' C Φ) (hC : C ≤ C') :
     RaisesGauges ι e π e' π' ω J d d' C' Φ := fun g h ξ ↦
   (hΦ g h ξ).trans (by gcongr)
 
-/-- If `Φ` raises gauges by at most `C` and `‖ι c‖ * C ≤ C'`, then `c • Φ` raises gauges by at
-most `C'`. -/
+/-- If {lean}`Φ` raises gauges by at most {lean}`C` and {lean}`‖ι c‖ * C ≤ C'`, then $`c \cdot \Phi`
+raises gauges by at most {lean}`C'`. -/
 theorem smul (c : R) (hΦ : RaisesGauges ι e π e' π' ω J d d' C Φ) (hC : ‖ι c‖ * C ≤ C') :
     RaisesGauges ι e π e' π' ω J d d' C' (c • Φ) := fun g h ξ ↦ by
   rw [map_smul, map_smul, LinearMap.smul_apply, weylGauge_smul]
@@ -118,9 +133,9 @@ theorem smul (c : R) (hΦ : RaisesGauges ι e π e' π' ω J d d' C Φ) (hC : �
       rw [← mul_assoc, mul_max_of_nonneg _ _ (norm_nonneg _), mul_zero]
     _ ≤ max C' 0 * weylGauge ι μ e π (g * d) ξ := by gcongr
 
-/-- Translating the datum by `(g₀, h₀)` amounts to translating the base points: `ω (g₀, h₀) Φ`
-raises gauges by at most `C` from `g₀ * d` to `h₀ * d'` exactly when `Φ` raises gauges by at most
-`C` from `d` to `d'`. -/
+/-- Translating the datum by $`(g_0, h_0)` amounts to translating the base points:
+{lean}`ω (g₀, h₀) Φ` raises gauges by at most {lean}`C` from $`g_0 \cdot d` to $`h_0 \cdot d'`
+exactly when {lean}`Φ` raises gauges by at most {lean}`C` from {lean}`d` to {lean}`d'`. -/
 theorem apply_iff {g₀ : G} {h₀ : H} :
     RaisesGauges ι e π e' π' ω J (g₀ * d) (h₀ * d') C (ω (g₀, h₀) Φ) ↔
       RaisesGauges ι e π e' π' ω J d d' C Φ := by
@@ -134,21 +149,21 @@ end RaisesGauges
 variable [IsUltrametricDist K]
 
 variable (ι e π e' π' ω J) in
-/-- If `K` is ultrametric, the data that raise gauges by at most `C` from `d` to `d'` form an
-additive submonoid. -/
+/-- If {lean}`K` is ultrametric, the data that raise gauges by at most {lean}`C` from {lean}`d` to
+{lean}`d'` form an additive submonoid. -/
 def raisesGaugesSubmonoid (d : G) (d' : H) (C : ℝ) : AddSubmonoid S where
   carrier := {Φ | RaisesGauges ι e π e' π' ω J d d' C Φ}
   add_mem' := RaisesGauges.add
   zero_mem' := RaisesGauges.zero
 
-/-- Membership in `raisesGaugesSubmonoid` is the condition `RaisesGauges`. -/
+/-- Membership in {name}`raisesGaugesSubmonoid` is the condition {name}`RaisesGauges`. -/
 @[simp]
 theorem mem_raisesGaugesSubmonoid :
     Φ ∈ raisesGaugesSubmonoid ι e π e' π' ω J d d' C ↔ RaisesGauges ι e π e' π' ω J d d' C Φ :=
   Iff.rfl
 
 /-- Moving the base points on the right by points whose images are integral together with their
-inverses does not change which data raise gauges by at most `C`. -/
+inverses does not change which data raise gauges by at most {lean}`C`. -/
 theorem raisesGauges_mul_integral_iff {k₀ : G} {k₀' : H}
     (u : ∀ τ, GL (Fin (N τ)) (Subring.unitClosedBall K))
     (hu : ∀ τ, GeneralLinearGroup.map (Subring.unitClosedBall K).subtype (u τ) = π k₀ τ)
@@ -159,10 +174,11 @@ theorem raisesGauges_mul_integral_iff {k₀ : G} {k₀' : H}
   simp only [RaisesGauges, ← mul_assoc, weylGauge_mul_of_integral _ u hu,
     weylGauge_mul_of_integral _ u' hu']
 
-/-- **The entrywise criterion.** Suppose that the images under `π` and `π'` of all points are
-integral together with their inverses. If for all `g`, `h` the entries
-`J (ω (g, h) Φ) (Pi.single i 1) i'` of the jet matrix of `ω (g, h) Φ` satisfy `‖ι entry‖ ≤ C`,
-then `Φ` raises gauges by at most `C` from `d` to `d'`. -/
+/-- *The entrywise criterion.* Suppose that the images under {lean}`π` and {lean}`π'` of all points
+are integral together with their inverses. If for all {lean}`g`, {lean}`h` the entries
+$`J(\omega(g, h)\Phi)(e_i)(i')` (with $`e_i` the basis vector {name}`Pi.single` at $`i`) of the jet
+matrix of {lean}`ω (g, h) Φ` satisfy $`\|\iota(\mathrm{entry})\| \le C`, then {lean}`Φ` raises
+gauges by at most {lean}`C` from {lean}`d` to {lean}`d'`. -/
 theorem raisesGauges_of_norm_apply_single_le
     (hπ : ∀ g, ∃ u : ∀ τ, GL (Fin (N τ)) (Subring.unitClosedBall K),
       ∀ τ, GeneralLinearGroup.map (Subring.unitClosedBall K).subtype (u τ) = π g τ)
@@ -183,10 +199,12 @@ theorem raisesGauges_of_norm_apply_single_le
   rw [map_apply, LinearMap.toMatrix'_apply]
   exact (hC g h i' i).trans (le_max_left _ _)
 
-/-- **The entrywise criterion for a stable set.** Suppose that the images under `π` and `π'` of
-all points are integral together with their inverses, and that `s` is a set of data stable under
-`ω`. If for every `Ψ ∈ s` the entries `J Ψ (Pi.single i 1) i'` of the jet matrix of `Ψ` satisfy
-`‖ι entry‖ ≤ C`, then every datum in `s` raises gauges by at most `C` from `d` to `d'`. -/
+/-- *The entrywise criterion for a stable set.* Suppose that the images under {lean}`π` and
+{lean}`π'` of all points are integral together with their inverses, and that {lean}`s` is a set of
+data stable under {lean}`ω`. If for every $`\Psi \in s` the entries $`J(\Psi)(e_i)(i')` (with $`e_i`
+the basis vector {name}`Pi.single` at $`i`) of the jet matrix of $`\Psi` satisfy
+$`\|\iota(\mathrm{entry})\| \le C`, then every datum in {lean}`s` raises gauges by at most {lean}`C`
+from {lean}`d` to {lean}`d'`. -/
 theorem raisesGauges_of_mapsTo_of_norm_apply_single_le
     (hπ : ∀ g, ∃ u : ∀ τ, GL (Fin (N τ)) (Subring.unitClosedBall K),
       ∀ τ, GeneralLinearGroup.map (Subring.unitClosedBall K).subtype (u τ) = π g τ)

@@ -7,21 +7,24 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.RamificationInertia.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A single unramified prime above a prime
 
-When exactly one prime `Q` of `S` lies over an ideal `P` of `R` and `Q` is unramified over `P`,
-the fundamental identity `∑ e f = [S : R]` collapses to `f = [S : R]`, and the factorisation of
-`P S` into the primes over `P` collapses to `P S = Q`. This is the situation of an inert prime,
-the opposite extreme to the complete splitting of
-`TauCeti.NumberTheory.RamificationInertia.Splitting`.
+When exactly one prime $`Q` of $`S` lies over an ideal $`P` of $`R` and $`Q` is unramified over
+$`P`, the fundamental identity $`\sum e f = [S : R]` collapses to $`f = [S : R]`, and the
+factorisation of $`P S` into the primes over $`P` collapses to $`P S = Q`. This is the situation of
+an inert prime, the opposite extreme to the complete splitting of
+{module -checked}`TauCeti.NumberTheory.RamificationInertia.Splitting`.
 
 ## Main results
 
-* `TauCeti.RamificationInertia.inertiaDeg_eq_finrank_of_ncard_primesOver_eq_one`: the single
-  unramified prime above `P` has inertia degree `[S : R]`.
-* `TauCeti.RamificationInertia.map_eq_of_ncard_primesOver_eq_one`: `P S` is that prime.
+* {forward}`TauCeti.RamificationInertia.inertiaDeg_eq_finrank_of_ncard_primesOver_eq_one`: the
+  single unramified prime above $`P` has inertia degree $`[S : R]`.
+* {forward}`TauCeti.RamificationInertia.map_eq_of_ncard_primesOver_eq_one`: $`P S` is that prime.
 -/
 
 public section
@@ -32,9 +35,9 @@ namespace TauCeti.RamificationInertia
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **The single unramified prime above `P` has full inertia degree.** If `Q` is the only prime
-of `S` lying over the ideal `P` of `R` and `Q` is unramified over `P`, then its inertia degree is
-the rank of `S` over `R`. -/
+/-- *The single unramified prime above {lean}`P` has full inertia degree.* If {lean}`Q` is the only
+prime of {lean}`S` lying over the ideal {lean}`P` of {lean}`R` and {lean}`Q` is unramified over
+{lean}`P`, then its inertia degree is the rank of {lean}`S` over {lean}`R`. -/
 theorem inertiaDeg_eq_finrank_of_ncard_primesOver_eq_one [IsDomain R] [Module.Finite R S]
     [Module.Flat R S] (P : Ideal R) (Q : Ideal S) [Q.IsPrime] [Q.LiesOver P]
     (huniq : (P.primesOver S).ncard = 1) (he : Q.ramificationIdx R = 1) :
@@ -46,8 +49,9 @@ theorem inertiaDeg_eq_finrank_of_ncard_primesOver_eq_one [IsDomain R] [Module.Fi
   have hsum := sum_ramification_inertia_eq_finrank P S
   rwa [Fintype.sum_subsingleton _ ⟨Q, inferInstance, inferInstance⟩, he, one_mul] at hsum
 
-/-- **The single unramified prime above `P` is `P S`.** If `Q` is the only prime of `S` lying
-over the ideal `P` of `R` and `Q` is unramified over `P`, then `P S = Q`. -/
+/-- *The single unramified prime above {lean}`P` is $`P S`.* If {lean}`Q` is the only prime of
+{lean}`S` lying over the ideal {lean}`P` of {lean}`R` and {lean}`Q` is unramified over {lean}`P`,
+then $`P S = Q`. -/
 theorem map_eq_of_ncard_primesOver_eq_one [IsDomain R] [IsDedekindDomain S]
     [Algebra.IsIntegral R S] [Module.IsTorsionFree R S] (P : Ideal R) (Q : Ideal S) [Q.IsPrime]
     [Q.LiesOver P] (huniq : (P.primesOver S).ncard = 1) (he : Q.ramificationIdx R = 1) :

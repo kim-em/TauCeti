@@ -11,47 +11,57 @@ public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Analysis.Complex.PartialDeriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Complex.IteratedDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mixed partial derivatives of entire functions on `ℂⁿ`
+# Mixed partial derivatives of entire functions on $`\mathbb{C}^n`
 
 The transcendence method of Schneider, Lang and Baker in several variables differentiates entire
-functions `f : ℂⁿ → ℂ` along the coordinate directions. Using the partial derivatives
-`∂ᵢ f (z) = Df(z) eᵢ` (`TauCeti.partialDeriv`), this file defines, for a multi-index `σ ∈ ℕⁿ`, the
-mixed partial derivative
+functions $`f : \mathbb{C}^n \to \mathbb{C}` along the coordinate directions. Using the partial
+derivatives $`\partial_i f(z) = Df(z)\, e_i` ({name}`TauCeti.partialDeriv`), this file defines,
+for a multi-index $`\sigma \in \mathbb{N}^n`, the mixed partial derivative
 
-  `D^σ f = ∂₀^{σ₀} (∂₁^{σ₁} ( ⋯ (∂_{n-1}^{σ_{n-1}} f)))`
+  $`D^{\sigma} f = \partial_0^{\sigma_0} (\partial_1^{\sigma_1} ( \cdots (\partial_{n-1}^{\sigma_{n-1}} f)))`
 
-(`TauCeti.Baker.mDeriv`). This is ordinary differentiation, not divided by `σ! = ∏ᵢ σᵢ!`, and it
-is a mixed partial derivative of multi-order `σ`, not the derivative of total order `∑ᵢ σᵢ` along
-a single direction. For entire functions the order in which the partial derivatives are taken does
-not matter, since second derivatives of `C²` functions are symmetric.
+({forward}`TauCeti.Baker.mDeriv`). This is ordinary differentiation, not divided by
+$`\sigma! = \prod_i \sigma_i!`, and it is a mixed partial derivative of multi-order $`\sigma`, not
+the derivative of total order $`\sum_i \sigma_i` along a single direction. For entire functions
+the order in which the partial derivatives are taken does not matter, since second derivatives of
+$`C^2` functions are symmetric.
 
 The auxiliary functions of the method are integer combinations of the exponential monomials
-`z ↦ z^τ e^{w · z}`, and the formulas for their derivatives are what the arithmetic estimates
-consume. Both factor over the coordinates, so they are special cases of the formula for a
-separated product `z ↦ ∏ᵢ gᵢ(zᵢ)` of entire functions of one variable, whose mixed partial
-derivative is `z ↦ ∏ᵢ gᵢ^{(σᵢ)}(zᵢ)`.
+$`z \mapsto z^{\tau} e^{w \cdot z}`, and the formulas for their derivatives are what the
+arithmetic estimates consume. Both factor over the coordinates, so they are special cases of the
+formula for a separated product $`z \mapsto \prod_i g_i(z_i)` of entire functions of one
+variable, whose mixed partial derivative is $`z \mapsto \prod_i g_i^{(\sigma_i)}(z_i)`.
 
 ## Main results
 
-* `TauCeti.Baker.mDeriv_zero`, `TauCeti.Baker.mDeriv_add_single`: `D⁰ f = f` and
-  `D^{σ + eᵢ} f = ∂ᵢ (D^σ f)` for entire `f`; these two characterize `D^σ` on entire functions.
-* `TauCeti.Baker.mDeriv_mDeriv`: `D^σ (D^τ f) = D^{σ + τ} f` for entire `f`.
-* `TauCeti.Baker.iterate_partialDeriv_mDeriv`: `∂ᵢ^k (D^σ f) = D^{σ + k eᵢ} f` for entire `f`.
-* `TauCeti.Baker.mDeriv_single`: `D^{k eᵢ} f = ∂ᵢ^k f` for entire `f`.
-* `TauCeti.Baker.differentiable_mDeriv`, `TauCeti.Baker.mDeriv_add`,
-  `TauCeti.Baker.mDeriv_const_mul`, `TauCeti.Baker.mDeriv_sum`: `D^σ` preserves entire functions
-  and is linear on them.
-* `TauCeti.Baker.mDeriv_prod`: `D^σ (z ↦ ∏ᵢ gᵢ(zᵢ)) = z ↦ ∏ᵢ gᵢ^{(σᵢ)}(zᵢ)`.
-* `TauCeti.Baker.mDeriv_exp_dotProduct`: `D^σ (z ↦ e^{w · z}) = z ↦ w^σ e^{w · z}`.
-* `TauCeti.Baker.mDeriv_monomial_mul_exp`: the Leibniz expansion of `D^σ (z ↦ z^τ e^{w · z})`.
+* {forward}`TauCeti.Baker.mDeriv_zero`, {forward}`TauCeti.Baker.mDeriv_add_single`:
+  $`D^0 f = f` and $`D^{\sigma + e_i} f = \partial_i (D^{\sigma} f)` for entire $`f`; these two
+  characterize $`D^{\sigma}` on entire functions.
+* {forward}`TauCeti.Baker.mDeriv_mDeriv`: $`D^{\sigma} (D^{\tau} f) = D^{\sigma + \tau} f` for
+  entire $`f`.
+* {forward}`TauCeti.Baker.iterate_partialDeriv_mDeriv`:
+  $`\partial_i^k (D^{\sigma} f) = D^{\sigma + k e_i} f` for entire $`f`.
+* {forward}`TauCeti.Baker.mDeriv_single`: $`D^{k e_i} f = \partial_i^k f` for entire $`f`.
+* {forward}`TauCeti.Baker.differentiable_mDeriv`, {forward}`TauCeti.Baker.mDeriv_add`,
+  {forward}`TauCeti.Baker.mDeriv_const_mul`, {forward}`TauCeti.Baker.mDeriv_sum`:
+  $`D^{\sigma}` preserves entire functions and is linear on them.
+* {forward}`TauCeti.Baker.mDeriv_prod`:
+  $`D^{\sigma} (z \mapsto \prod_i g_i(z_i)) = z \mapsto \prod_i g_i^{(\sigma_i)}(z_i)`.
+* {forward}`TauCeti.Baker.mDeriv_exp_dotProduct`:
+  $`D^{\sigma} (z \mapsto e^{w \cdot z}) = z \mapsto w^{\sigma} e^{w \cdot z}`.
+* {forward}`TauCeti.Baker.mDeriv_monomial_mul_exp`: the Leibniz expansion of
+  $`D^{\sigma} (z \mapsto z^{\tau} e^{w \cdot z})`.
 
 ## References
 
-* [M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer, 2000]:
-  the notation `D^σ` for derivatives in several variables, and the derivatives of exponential
-  monomials computed in §4.4, Lemma 4.9.
+* \[M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer, 2000\]:
+  the notation $`D^{\sigma}` for derivatives in several variables, and the derivatives of
+  exponential monomials computed in §4.4, Lemma 4.9.
 -/
 
 public section
@@ -62,8 +72,10 @@ namespace TauCeti.Baker
 
 variable {n : ℕ}
 
-/-- The mixed partial derivative `D^σ f = ∂₀^{σ₀} (∂₁^{σ₁} ( ⋯ (∂_{n-1}^{σ_{n-1}} f)))` of a
-function `f : ℂⁿ → ℂ` of multi-order `σ ∈ ℕⁿ`. It is not divided by `σ!`. -/
+/-- The mixed partial derivative
+$`D^{\sigma} f = \partial_0^{\sigma_0} (\partial_1^{\sigma_1} ( \cdots (\partial_{n-1}^{\sigma_{n-1}} f)))`
+of a function $`f : \mathbb{C}^n \to \mathbb{C}` of multi-order $`\sigma \in \mathbb{N}^n`. It is
+not divided by $`\sigma!`. -/
 noncomputable def mDeriv (σ : Fin n → ℕ) (f : (Fin n → ℂ) → ℂ) : (Fin n → ℂ) → ℂ :=
   (List.finRange n).foldr (fun i g ↦ (partialDeriv i)^[σ i] g) f
 
@@ -73,8 +85,8 @@ section List
 
 variable {f g : (Fin n → ℂ) → ℂ}
 
-/-- The iterated partial derivatives along the coordinates of `l`, with multiplicities `σ`;
-`mDeriv σ` is the case `l = [0, 1, …, n - 1]`. -/
+/-- The iterated partial derivatives along the coordinates of {lean}`l`, with multiplicities
+{lean}`σ`; {lean}`mDeriv σ` is the case $`l = [0, 1, \ldots, n - 1]`. -/
 private noncomputable def listDeriv (l : List (Fin n)) (σ : Fin n → ℕ)
     (f : (Fin n → ℂ) → ℂ) : (Fin n → ℂ) → ℂ :=
   l.foldr (fun i g ↦ (partialDeriv i)^[σ i] g) f
@@ -174,7 +186,7 @@ private theorem listDeriv_listDeriv (hf : Differentiable ℂ f) (l : List (Fin n
 
 end List
 
-/-! ### Basic properties of `mDeriv` -/
+/-! ### Basic properties of {forward}`mDeriv` -/
 
 @[simp]
 theorem mDeriv_zero (f : (Fin n → ℂ) → ℂ) : mDeriv 0 f = f := by
@@ -200,20 +212,20 @@ theorem differentiable_mDeriv {f : (Fin n → ℂ) → ℂ} (hf : Differentiable
     Differentiable ℂ (mDeriv σ f) :=
   differentiable_listDeriv hf _ σ
 
-/-- Raising the `i`-th order of a mixed partial derivative of an entire function by one applies
-`∂ᵢ`: `D^{σ + eᵢ} f = ∂ᵢ (D^σ f)`. -/
+/-- Raising the {lean}`i`-th order of a mixed partial derivative of an entire function by one
+applies $`\partial_i`: $`D^{\sigma + e_i} f = \partial_i (D^{\sigma} f)`. -/
 theorem mDeriv_add_single {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) (σ : Fin n → ℕ)
     (i : Fin n) : mDeriv (σ + Pi.single i 1) f = partialDeriv i (mDeriv σ f) :=
   listDeriv_add_single hf (List.nodup_finRange n) (List.mem_finRange i) σ
 
 /-- Mixed partial derivatives of an entire function compose by adding multi-orders:
-`D^σ (D^τ f) = D^{σ + τ} f`. -/
+$`D^{\sigma} (D^{\tau} f) = D^{\sigma + \tau} f`. -/
 theorem mDeriv_mDeriv {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) (σ τ : Fin n → ℕ) :
     mDeriv σ (mDeriv τ f) = mDeriv (σ + τ) f :=
   listDeriv_listDeriv hf _ σ τ
 
-/-- Raising the `i`-th order of a mixed partial derivative of an entire function by `k` applies
-`∂ᵢ^k`: `∂ᵢ^k (D^σ f) = D^{σ + k eᵢ} f`. -/
+/-- Raising the {lean}`i`-th order of a mixed partial derivative of an entire function by {lean}`k`
+applies $`\partial_i^k`: $`\partial_i^k (D^{\sigma} f) = D^{\sigma + k e_i} f`. -/
 theorem iterate_partialDeriv_mDeriv {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f)
     (σ : Fin n → ℕ) (i : Fin n) (k : ℕ) :
     (partialDeriv i)^[k] (mDeriv σ f) = mDeriv (σ + Pi.single i k) f := by
@@ -222,30 +234,31 @@ theorem iterate_partialDeriv_mDeriv {f : (Fin n → ℂ) → ℂ} (hf : Differen
   | succ k ih =>
     rw [iterate_succ_apply', ih, ← mDeriv_add_single hf, add_assoc, ← Pi.single_add]
 
-/-- The mixed partial derivative of multi-order `k eᵢ` of an entire function is `∂ᵢ^k`. -/
+/-- The mixed partial derivative of multi-order $`k e_i` of an entire function is $`\partial_i^k`.
+-/
 theorem mDeriv_single {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) (i : Fin n) (k : ℕ) :
     mDeriv (Pi.single i k) f = (partialDeriv i)^[k] f := by
   simpa using (iterate_partialDeriv_mDeriv hf 0 i k).symm
 
-/-- The mixed partial derivative of multi-order `eᵢ` is `∂ᵢ`. -/
+/-- The mixed partial derivative of multi-order $`e_i` is $`\partial_i`. -/
 @[simp]
 theorem mDeriv_single_one (f : (Fin n → ℂ) → ℂ) (i : Fin n) :
     mDeriv (Pi.single i 1) f = partialDeriv i f := by
   rw [mDeriv_eq_listDeriv, listDeriv_single_one (List.nodup_finRange n)]
   simp
 
-/-- `D^σ` is additive on entire functions. -/
+/-- $`D^{\sigma}` is additive on entire functions. -/
 theorem mDeriv_add {f g : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
     (σ : Fin n → ℕ) : mDeriv σ (f + g) = mDeriv σ f + mDeriv σ g :=
   listDeriv_add hf hg _ σ
 
-/-- `D^σ` commutes with multiplication by a constant. -/
+/-- $`D^{\sigma}` commutes with multiplication by a constant. -/
 @[simp]
 theorem mDeriv_const_mul {f : (Fin n → ℂ) → ℂ} (c : ℂ) (σ : Fin n → ℕ) :
     mDeriv σ (fun z ↦ c * f z) = fun z ↦ c * mDeriv σ f z :=
   listDeriv_const_mul c _ σ
 
-/-- `D^σ` commutes with finite sums of entire functions. -/
+/-- $`D^{\sigma}` commutes with finite sums of entire functions. -/
 theorem mDeriv_sum {ι : Type*} (s : Finset ι) {f : ι → (Fin n → ℂ) → ℂ}
     (hf : ∀ a ∈ s, Differentiable ℂ (f a)) (σ : Fin n → ℕ) :
     mDeriv σ (∑ a ∈ s, f a) = ∑ a ∈ s, mDeriv σ (f a) := by
@@ -263,8 +276,9 @@ section Product
 
 variable {g : Fin n → ℂ → ℂ}
 
-/-- **Mixed partial derivatives of a separated product.** If `g₀, …, g_{n-1}` are entire
-functions of one variable, then `D^σ (z ↦ ∏ᵢ gᵢ(zᵢ)) = z ↦ ∏ᵢ gᵢ^{(σᵢ)}(zᵢ)`. -/
+/-- *Mixed partial derivatives of a separated product.* If $`g_0, \ldots, g_{n-1}` are entire
+functions of one variable, then
+$`D^{\sigma} (z \mapsto \prod_i g_i(z_i)) = z \mapsto \prod_i g_i^{(\sigma_i)}(z_i)`. -/
 theorem mDeriv_prod (hg : ∀ i, Differentiable ℂ (g i)) (σ : Fin n → ℕ) :
     mDeriv σ (fun z ↦ ∏ i, g i (z i)) = fun z ↦ ∏ i, iteratedDeriv (σ i) (g i) (z i) := by
   have key (l : List (Fin n)) (hl : l.Nodup) : ∀ g : Fin n → ℂ → ℂ, (∀ i, Differentiable ℂ (g i)) →
@@ -289,8 +303,9 @@ theorem mDeriv_prod (hg : ∀ i, Differentiable ℂ (g i)) (σ : Fin n → ℕ) 
   rw [mDeriv_eq_listDeriv, key _ (List.nodup_finRange n) g hg]
   simp
 
-/-- **Mixed partial derivatives of an exponential.** `D^σ (z ↦ e^{w · z}) = z ↦ w^σ e^{w · z}`,
-where `w^σ = ∏ᵢ wᵢ^{σᵢ}`. -/
+/-- *Mixed partial derivatives of an exponential.*
+$`D^{\sigma} (z \mapsto e^{w \cdot z}) = z \mapsto w^{\sigma} e^{w \cdot z}`, where
+$`w^{\sigma} = \prod_i w_i^{\sigma_i}`. -/
 theorem mDeriv_exp_dotProduct (w : Fin n → ℂ) (σ : Fin n → ℕ) :
     mDeriv σ (fun z ↦ Complex.exp (w ⬝ᵥ z)) =
       fun z ↦ (∏ i, w i ^ σ i) * Complex.exp (w ⬝ᵥ z) := by
@@ -301,13 +316,13 @@ theorem mDeriv_exp_dotProduct (w : Fin n → ℂ) (σ : Fin n → ℕ) :
   ext z
   simp [prod_mul_distrib]
 
-/-- **The Leibniz expansion for exponential monomials.** For `τ, σ ∈ ℕⁿ` and `w ∈ ℂⁿ`,
+/-- *The Leibniz expansion for exponential monomials.* For $`\tau, \sigma \in \mathbb{N}^n` and
+$`w \in \mathbb{C}^n`,
 
-  `D^σ (z ↦ z^τ e^{w · z}) = z ↦ (∏ᵢ ∑_{k ≤ σᵢ} (σᵢ choose k) τᵢ(τᵢ - 1)⋯(τᵢ - k + 1) zᵢ^{τᵢ - k}
-    wᵢ^{σᵢ - k}) e^{w · z}`.
+  $`D^{\sigma} (z \mapsto z^{\tau} e^{w \cdot z}) = z \mapsto \left(\prod_i \sum_{k \le \sigma_i} \binom{\sigma_i}{k} \tau_i(\tau_i - 1)\cdots(\tau_i - k + 1) z_i^{\tau_i - k} w_i^{\sigma_i - k}\right) e^{w \cdot z}`.
 
-The terms with `k > τᵢ` vanish, since then the descending factorial `τᵢ(τᵢ - 1)⋯(τᵢ - k + 1)`
-is zero. -/
+The terms with $`k > \tau_i` vanish, since then the descending factorial
+$`\tau_i(\tau_i - 1)\cdots(\tau_i - k + 1)` is zero. -/
 theorem mDeriv_monomial_mul_exp (τ σ : Fin n → ℕ) (w : Fin n → ℂ) :
     mDeriv σ (fun z ↦ (∏ i, z i ^ τ i) * Complex.exp (w ⬝ᵥ z)) =
       fun z ↦ (∏ i, ∑ k ∈ range (σ i + 1),

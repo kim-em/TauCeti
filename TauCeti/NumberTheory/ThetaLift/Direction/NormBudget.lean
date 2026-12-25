@@ -13,6 +13,8 @@ import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
 import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.RingTheory.Valuation.ValuationRing
 
+set_option doc.verso true
+
 /-!
 # Norm budgets for changes of theta directions
 
@@ -22,10 +24,16 @@ valuation the resulting determinants have a product bounded below by the valuati
 modulus to the power of the total deduction. This is the factor needed when transporting
 an estimate for a jet back through the change of directions.
 
-The deduction and the scaling of its weights are those of `New.exists_newDirection_dvd`
-and `New.norm_rpow_sum_cost_eq_prod_congruenceModulus` in
-`New/Derivatives/Divisibility/NullFrames.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The deduction and the scaling of its weights are those of
+[New.exists\_newDirection\_dvd][NullFrames-361] and the source's lemma equating the norm-power
+sum of costs with the product of congruence moduli in
+[New/Derivatives/Divisibility/NullFrames.lean][NullFrames] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[NullFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean
+[NullFrames-361]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean#L361
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,10 +46,10 @@ namespace Valuation
 open TauCeti (DirectionPairExempt directionDeductionCost
   exists_direction_matrices_with_dvd_frobenius_pairings)
 
-/-- For finitely many exponents `e` and a modulus `π ∣ p` in the valuation ring of an
+/-- For finitely many exponents $`e` and a modulus $`\pi \mid p` in the valuation ring of an
 algebraically closed field, choose simultaneous integral changes of directions with the
-nonexempt Frobenius pairings divisible by `π`. The valuation of the weighted determinant
-product is bounded below by `v(π)` raised to the total deduction. No root data or
+nonexempt Frobenius pairings divisible by {lean}`π`. The valuation of the weighted determinant
+product is bounded below by $`v(\pi)` raised to the total deduction. No root data or
 separately chosen congruence moduli are needed. -/
 theorem exists_direction_matrices_with_frobenius_norm_budget
     {K ι n τ : Type*} [Field K] [IsAlgClosed K] [Fintype ι] [Fintype n] [Fintype τ]

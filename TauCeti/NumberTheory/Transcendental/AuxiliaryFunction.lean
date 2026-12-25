@@ -13,31 +13,36 @@ import TauCeti.Algebra.Order.Antidiag.Pi
 import TauCeti.Analysis.Analytic.Constructions
 import TauCeti.Analysis.Complex.PowerSeries.MultiIndex
 import TauCeti.NumberTheory.ThueSiegel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary function of transcendence proofs on a polydisc
 
-Let `φ_λ`, for `λ` in a finite type `Λ` of cardinality `L`, have power series on the open polydisc
-of radius `R` in `ι → ℂ`, where `ι` is nonempty with `n = card ι`, and suppose `‖φ_λ‖ ≤ M_λ` there
-with `∑ M_λ ≤ exp U`. Put `W = N + U + V`. If `12 ≤ W`, `e ≤ R / r ≤ exp (W / 6)` and
-`(2 W) ^ (n + 1) ≤ L N (log (R / r)) ^ n`, then there are integers `p_λ`, not all zero, with
-`|p_λ| ≤ exp N` and `‖∑ p_λ φ_λ‖ ≤ exp (-V)` on the closed polydisc of radius `r`
-(`TauCeti.exists_ne_zero_int_norm_sum_le`). This is Waldschmidt's Proposition 4.10: the
-construction of the auxiliary function, an integer linear combination of given analytic functions
-that is very small on a polydisc, with which the Schneider–Lang criterion starts.
+Let $`\varphi_\lambda`, for $`\lambda` in a finite type $`\Lambda` of cardinality $`L`, have power
+series on the open polydisc of radius $`R` in $`\iota \to \mathbb{C}`, where $`\iota` is nonempty
+with $`n = \operatorname{card} \iota`, and suppose $`\|\varphi_\lambda\| \le M_\lambda` there with
+$`\sum M_\lambda \le \exp U`. Put $`W = N + U + V`. If $`12 \le W`, $`e \le R / r \le \exp (W / 6)`
+and $`(2 W)^{n + 1} \le L N (\log (R / r))^n`, then there are integers $`p_\lambda`, not all zero,
+with $`|p_\lambda| \le \exp N` and $`\|\sum p_\lambda \varphi_\lambda\| \le \exp (-V)` on the closed
+polydisc of radius $`r` ({forward}`TauCeti.exists_ne_zero_int_norm_sum_le`). This is Waldschmidt's
+Proposition 4.10: the construction of the auxiliary function, an integer linear combination of given
+analytic functions that is very small on a polydisc, with which the Schneider–Lang criterion starts.
 
 The integers come from Thue–Siegel's lemma
-(`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_exp_le`) applied to the multi-index
-coefficients of degree `< T`, scaled to the radius `r`; Cauchy's inequality
-(`HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le`) bounds these linear forms. The truncated Taylor
-bound (`HasFPowerSeriesOnBall.norm_le_add_sum_mvCoeff`) then controls `∑ p_λ φ_λ` on the polydisc
-of radius `r` by the coefficients of degree `< T` and a remainder `(1 + T) e ^ (N + U) (r / R) ^ T`.
-The order is `T = ⌈(W + log (4 W + 4)) / log (R / r)⌉`, which makes the remainder at most
-`exp (-V) / 2`. Waldschmidt assumes `12 n² ≤ W`; the argument here needs only `12 ≤ W`.
+({name}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_exp_le`) applied to the multi-index
+coefficients of degree $`< T`, scaled to the radius $`r`; Cauchy's inequality
+({name}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le`) bounds these linear forms. The truncated
+Taylor bound ({name}`HasFPowerSeriesOnBall.norm_le_add_sum_mvCoeff`) then controls
+$`\sum p_\lambda \varphi_\lambda` on the polydisc of radius $`r` by the coefficients of degree
+$`< T` and a remainder $`(1 + T) e^{N + U} (r / R)^T`. The order is
+$`T = \lceil(W + \log (4 W + 4)) / \log (R / r)\rceil`, which makes the remainder at most
+$`\exp (-V) / 2`. Waldschmidt assumes $`12 n^2 \le W`; the argument here needs only $`12 \le W`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.5, Proposition 4.10 (pp. 131–132) and
   Lemmas 4.12 and 4.13 (pp. 133–135).
 -/
@@ -49,7 +54,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The numerical fact behind the choice of the order `T`: `4 W + 4 ≤ exp (W / 3)` for `12 ≤ W`. -/
+/-- The numerical fact behind the choice of the order $`T`: $`4 W + 4 \le \exp (W / 3)` for
+$`12 \le W`. -/
 private theorem four_mul_add_four_le_exp_div_three {W : ℝ} (hW : 12 ≤ W) :
     4 * W + 4 ≤ Real.exp (W / 3) := by
   have h4 : (52 : ℝ) ≤ Real.exp 4 := by
@@ -64,9 +70,10 @@ private theorem four_mul_add_four_le_exp_div_three {W : ℝ} (hW : 12 ≤ W) :
   rw [hsplit]
   nlinarith [mul_le_mul h4 hlin hpos (Real.exp_pos 4).le]
 
-/-- The choice of the order `T` in Proposition 4.10: for `12 ≤ W` and `1 ≤ ℓ ≤ W / 6`, the
-natural number `T = ⌈(W + log (4 W + 4)) / ℓ⌉` is positive, satisfies
-`W + log (4 W + 4) ≤ T ℓ`, `T ≤ 4 W / 3 + 1` and `T ℓ ≤ 3 W / 2`. -/
+/-- The choice of the order $`T` in Proposition 4.10: for $`12 \le W` and
+$`1 \le \mathcal{l} \le W / 6`, the natural number
+$`T = \lceil(W + \log (4 W + 4)) / \mathcal{l}\rceil` is positive, satisfies
+$`W + \log (4 W + 4) \le T \mathcal{l}`, $`T \le 4 W / 3 + 1` and $`T \mathcal{l} \le 3 W / 2`. -/
 private theorem exists_order {W ℓ : ℝ} (hW : 12 ≤ W) (hℓ : 1 ≤ ℓ) (hℓW : ℓ ≤ W / 6) :
     ∃ T : ℕ, 0 < T ∧ W + Real.log (4 * W + 4) ≤ T * ℓ ∧ (T : ℝ) ≤ 4 * W / 3 + 1 ∧
       T * ℓ ≤ 3 * W / 2 := by
@@ -86,9 +93,10 @@ private theorem exists_order {W ℓ : ℝ} (hW : 12 ≤ W) (hℓ : 1 ≤ ℓ) (h
     rw [add_mul, div_mul_cancel₀ _ hℓ0.ne'] at h
     linarith
 
-/-- The counting inequality of Proposition 4.10: if `T ℓ ≤ 3 W / 2` and `log 3 + log T ≤ W / 3`,
-then `2 T ^ n (W + log 3 + n log T) ℓ ^ n ≤ (2 W) ^ (n + 1)` for `n ≥ 1`. It compares the number
-`T ^ n` of linear forms, weighted by their logarithmic size, with the count of the hypothesis. -/
+/-- The counting inequality of Proposition 4.10: if $`T \mathcal{l} \le 3 W / 2` and
+$`\log 3 + \log T \le W / 3`, then $`2 T^n (W + \log 3 + n \log T) \mathcal{l}^n \le (2 W)^{n + 1}`
+for $`n \ge 1`. It compares the number $`T^n` of linear forms, weighted by their logarithmic size,
+with the count of the hypothesis. -/
 private theorem two_mul_pow_mul_le {W ℓ : ℝ} {T n : ℕ} (hn : 1 ≤ n) (hW : 0 ≤ W)
     (hℓ : 0 ≤ ℓ) (hTℓ : T * ℓ ≤ 3 * W / 2) (hlog : Real.log 3 + Real.log T ≤ W / 3) :
     2 * T ^ n * (W + Real.log 3 + n * Real.log T) * ℓ ^ n ≤ (2 * W) ^ (n + 1) := by
@@ -111,7 +119,7 @@ private theorem two_mul_pow_mul_le {W ℓ : ℝ} {T n : ℕ} (hn : 1 ≤ n) (hW 
           rw [← mul_pow]; ring_nf]
         ring
 
-/-- A ratio `R / r ≥ e` of a nonnegative `R` to a real `r` forces `0 < r < R`. -/
+/-- A ratio $`R / r \ge e` of a nonnegative {lean}`R` to a real {lean}`r` forces $`0 < r < R`. -/
 private theorem pos_and_lt_of_exp_one_le_div {r R : ℝ} (hR : 0 ≤ R) (h : Real.exp 1 ≤ R / r) :
     0 < r ∧ r < R := by
   have hr : 0 < r := by
@@ -120,10 +128,10 @@ private theorem pos_and_lt_of_exp_one_le_div {r R : ℝ} (hR : 0 ≤ R) (h : Rea
   exact ⟨hr, (one_lt_div hr).1 (by linarith [Real.add_one_le_exp 1])⟩
 
 /-- The counting condition of Thue–Siegel's lemma in Proposition 4.10: with
-`exp (-V') = exp (-V) / (2 T ^ n)`, the quantity `√2 exp (N + U + V') + 1` is at most
-`3 T ^ n exp W`, so `c ≤ T ^ n` linear forms satisfy the count of
-`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_exp_le` once
-`2 T ^ n (W + log 3 + n log T) ≤ N L`. -/
+$`\exp (-V') = \exp (-V) / (2 T^n)`, the quantity $`\sqrt{2} \exp (N + U + V') + 1` is at most
+$`3 T^n \exp W`, so $`c \le T^n` linear forms satisfy the count of
+{name}`TauCeti.ThueSiegel.exists_ne_zero_int_vec_norm_le_of_exp_le` once
+$`2 T^n (W + \log 3 + n \log T) \le N L`. -/
 private theorem sqrt_two_mul_exp_add_one_pow_le {W N : ℝ} {T n c L : ℕ} (hW : 12 ≤ W)
     (hT : 0 < T) (hc : c ≤ T ^ n)
     (hcount : 2 * T ^ n * (W + Real.log 3 + n * Real.log T) ≤ N * L) :
@@ -154,9 +162,9 @@ private theorem sqrt_two_mul_exp_add_one_pow_le {W N : ℝ} {T n c L : ℕ} (hW 
         ring_nf
     _ ≤ Real.exp (N * L) := Real.exp_le_exp.2 hcount
 
-/-- The remainder of the truncated Taylor bound in Proposition 4.10: if `W = N + U + V` satisfies
-`W + log (4 W + 4) ≤ T ℓ` and `T ≤ 4 W / 3 + 1`, then
-`(1 + T) exp (N + U) exp (-ℓ) ^ T ≤ exp (-V) / 2`. -/
+/-- The remainder of the truncated Taylor bound in Proposition 4.10: if $`W = N + U + V` satisfies
+$`W + \log (4 W + 4) \le T \mathcal{l}` and $`T \le 4 W / 3 + 1`, then
+$`(1 + T) \exp (N + U) \exp (-\mathcal{l})^T \le \exp (-V) / 2`. -/
 private theorem one_add_mul_exp_mul_exp_pow_le {N U V ℓ : ℝ} {T : ℕ} (hW : 12 ≤ N + U + V)
     (hWT : N + U + V + Real.log (4 * (N + U + V) + 4) ≤ T * ℓ)
     (hT : (T : ℝ) ≤ 4 * (N + U + V) / 3 + 1) :
@@ -175,9 +183,10 @@ private theorem one_add_mul_exp_mul_exp_pow_le {N U V ℓ : ℝ} {T : ℕ} (hW :
         rw [mul_div_assoc', div_le_div_iff₀ ha two_pos]
         nlinarith [Real.exp_pos (-V)]
 
-/-- The Thue–Siegel step of Proposition 4.10: integers `ξ_λ`, not all zero, with
-`|ξ_λ| ≤ exp N`, for which every multi-index coefficient of degree `< T` of `∑ ξ_λ P_λ`, scaled to
-the radius `r`, is at most `exp (-V)`; so their sum is at most `exp (-V)` times their number. -/
+/-- The Thue–Siegel step of Proposition 4.10: integers $`\xi_\lambda`, not all zero, with
+$`|\xi_\lambda| \le \exp N`, for which every multi-index coefficient of degree $`< T` of
+$`\sum \xi_\lambda P_\lambda`, scaled to the radius {lean}`r`, is at most $`\exp (-V)`; so their sum
+is at most $`\exp (-V)` times their number. -/
 private theorem exists_int_sum_norm_mvCoeff_mul_pow_le {ι Λ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype Λ] [Nonempty Λ] {φ : Λ → (ι → ℂ) → ℂ}
     {P : Λ → FormalMultilinearSeries ℂ (ι → ℂ) ℂ} {R : ℝ≥0}
@@ -216,9 +225,10 @@ private theorem exists_int_sum_norm_mvCoeff_mul_pow_le {ι Λ : Type*} [Fintype 
         exact sum_congr rfl fun k _ ↦ sum_congr rfl fun α hα ↦ by rw [(mem_piAntidiag.1 hα).1]
     _ ≤ #B * Real.exp (-V) := (sum_le_sum hterm).trans_eq (by rw [sum_const, nsmul_eq_mul])
 
-/-- The truncated Taylor bound for an integer combination `∑ ξ_λ φ_λ` with `|ξ_λ| ≤ exp N`: on the
-closed polydisc of radius `r < R` it is at most `(1 + T) exp (N + U) (r / R) ^ T` plus the
-multi-index coefficients of degree `< T` of `∑ ξ_λ P_λ`, scaled to the radius `r`. -/
+/-- The truncated Taylor bound for an integer combination $`\sum \xi_\lambda \varphi_\lambda` with
+$`|\xi_\lambda| \le \exp N`: on the closed polydisc of radius $`r < R` it is at most
+$`(1 + T) \exp (N + U) (r / R)^T` plus the multi-index coefficients of degree $`< T` of
+$`\sum \xi_\lambda P_\lambda`, scaled to the radius {lean}`r`. -/
 private theorem norm_sum_intCast_mul_le {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [Fintype Λ]
     {φ : Λ → (ι → ℂ) → ℂ} {P : Λ → FormalMultilinearSeries ℂ (ι → ℂ) ℂ} {R : ℝ≥0}
     (hφ : ∀ l, HasFPowerSeriesOnBall (φ l) (P l) 0 R)
@@ -244,15 +254,17 @@ private theorem norm_sum_intCast_mul_le {ι Λ : Type*} [Fintype ι] [DecidableE
         rw [← mul_sum, Real.exp_add]
         exact mul_le_mul_of_nonneg_left hMU (Real.exp_pos N).le
 
-/-- **The auxiliary function** (Waldschmidt, Proposition 4.10). Let `φ_λ` (`λ : Λ`, a finite type
-of cardinality `L`) have power series on the open polydisc of radius `R` about `0` in `ι → ℂ`,
-with `ι` nonempty and `n = card ι`, and suppose `‖φ_λ‖ ≤ M_λ` there with `∑ M_λ ≤ exp U`. Put
-`W = N + U + V`. If `12 ≤ W`, `e ≤ R / r ≤ exp (W / 6)` and
-`(2 W) ^ (n + 1) ≤ L N (log (R / r)) ^ n`, then there are integers `p_λ`, not all zero, with
-`|p_λ| ≤ exp N` and `‖∑ p_λ φ_λ z‖ ≤ exp (-V)` on the closed polydisc of radius `r`.
+/-- *The auxiliary function* (Waldschmidt, Proposition 4.10). Let $`\varphi_\lambda`
+($`\lambda \in \Lambda`, a finite type of cardinality $`L`) have power series on the open polydisc
+of radius {lean}`R` about $`0` in $`\iota \to \mathbb{C}`, with {lean}`ι` nonempty and
+$`n = \operatorname{card} \iota`, and suppose $`\|\varphi_\lambda\| \le M_\lambda` there with
+$`\sum M_\lambda \le \exp U`. Put $`W = N + U + V`. If $`12 \le W`, $`e \le R / r \le \exp (W / 6)`
+and $`(2 W)^{n + 1} \le L N (\log (R / r))^n`, then there are integers $`p_\lambda`, not all zero,
+with $`|p_\lambda| \le \exp N` and $`\|\sum p_\lambda \varphi_\lambda(z)\| \le \exp (-V)` on the
+closed polydisc of radius {lean}`r`.
 
-Waldschmidt assumes `12 n² ≤ W`, which implies `12 ≤ W`. The hypotheses force `0 < r` and
-`0 < N`. -/
+Waldschmidt assumes $`12 n^2 \le W`, which implies $`12 \le W`. The hypotheses force $`0 < r` and
+$`0 < N`. -/
 theorem exists_ne_zero_int_norm_sum_le {ι Λ : Type*} [Fintype ι] [Nonempty ι] [Fintype Λ]
     {φ : Λ → (ι → ℂ) → ℂ} {P : Λ → FormalMultilinearSeries ℂ (ι → ℂ) ℂ} {R : ℝ≥0}
     (hφ : ∀ l, HasFPowerSeriesOnBall (φ l) (P l) 0 R)

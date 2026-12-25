@@ -9,21 +9,27 @@ public import TauCeti.NumberTheory.ThetaLift.Direction.Congruences
 public import TauCeti.RingTheory.Valuation.AddValuation
 public import Mathlib.Basic.ENNReal.Inv
 import TauCeti.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous changes of theta directions
 
-`TauCeti.exists_direction_matrices_with_dvd_frobenius_pairings` intersects the coefficient
-submodules from `TauCeti.exists_colengthDvd_frobenius_pairing` to impose all nonexempt
+{forward}`TauCeti.exists_direction_matrices_with_dvd_frobenius_pairings` intersects the coefficient
+submodules from {name}`TauCeti.exists_colengthDvd_frobenius_pairing` to impose all nonexempt
 congruences on one family of direction changes. Its weighted determinant divisibility
 bound is used in the theta-jet substitution.
-`AddValuation.exists_direction_matrices_with_det_valuation_le_frobenius_budget` converts
+{forward}`AddValuation.exists_direction_matrices_with_det_valuation_le_frobenius_budget` converts
 this divisibility to the normalized additive valuation budget.
 
-The construction follows `New.exists_newDirection_dvd` in
-`grh/src/New/Derivatives/Divisibility/NullFrames.lean` of
+The construction follows the source's auxiliary lemma on new directions with divisibility in
+[grh/src/New/Derivatives/Divisibility/NullFrames.lean][NullFrames] of
 grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC)
-at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[NullFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,14 +39,15 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- For finitely many Frobenius exponents and a partner rule on finitely many places, one
-matrix per place and block label suffices to make all nonexempt pairings divisible by `π`.
-The label `none` denotes the distinguished size-one block. A `some` block of size one
-follows the same exemption rule as any other `some` block. The function `a` gives column
-multiplicities. The modulus `π` divides `p`. For each `i ∈ s`, the power `d i ^ (p ^ e i)` is
-associated to `π`, and each coordinate of the partner's distinguished direction
-`Y (partner i t) none 1` admits a `p ^ e i`-th root modulo `π`. The weighted product of matrix
-determinants divides the product of the local congruence costs expressed in the modulus roots. -/
+/-- For finitely many Frobenius exponents and a partner rule on finitely many places, one matrix per
+place and block label suffices to make all nonexempt pairings divisible by {lean}`π`. The label
+{name}`none` denotes the distinguished size-one block. A {name}`some` block of size one follows the
+same exemption rule as any other {name}`some` block. The function {lean}`a` gives column
+multiplicities. The modulus {lean}`π` divides {lean}`p`. For each $`i \in s`, the power
+$`d i^{p^e i}` is associated to {lean}`π`, and each coordinate of the partner's distinguished
+direction {lean}`fun (i : I) (t : τ) => Y (partner i t) none 1` admits a $`p^e i`-th root modulo
+{lean}`π`. The weighted product of matrix determinants divides the product of the local congruence
+costs expressed in the modulus roots. -/
 theorem exists_direction_matrices_with_dvd_frobenius_pairings
     {R ι n τ I : Type*} [CommRing R] [PreValuationRing R]
     [Fintype ι] [Fintype n] [Fintype τ] {height : ι → ℕ}
@@ -111,9 +118,9 @@ namespace AddValuation
 open TauCeti (DirectionPairExempt directionDeductionCost
   exists_direction_matrices_with_dvd_frobenius_pairings)
 
-/-- The direction changes satisfying all nonexempt congruences for `s` can be chosen
-with total weighted determinant valuation at most `v π` times the normalized deduction.
-The power `d i ^ (p ^ e i)` need only be associated to `π` for each `i ∈ s`. -/
+/-- The direction changes satisfying all nonexempt congruences for {lean}`s` can be chosen
+with total weighted determinant valuation at most {lean}`v π` times the normalized deduction.
+The power $`d i^{p^e i}` need only be associated to {lean}`π` for each $`i \in s`. -/
 theorem exists_direction_matrices_with_det_valuation_le_frobenius_budget
     {R ι n τ I : Type*} [CommRing R] [PreValuationRing R]
     [Fintype ι] [Fintype n] [Fintype τ] {height : ι → ℕ}

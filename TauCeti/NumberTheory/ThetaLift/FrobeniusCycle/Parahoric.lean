@@ -8,35 +8,41 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Letter matrices on the Levi and parahoric subgroups
 
-For a Frobenius cycle and a labelling `τ : Fin k → α` of the indices, this file compares the
-letter matrices `g_s` with the Levi subgroup `TauCeti.leviSubgroup τ W` and, for a linear order
-`α`, the parahoric subgroup `TauCeti.parahoricSubgroup τ (maximalIdeal W)` of `τ`. For `g` in the
-parahoric subgroup, `p` divides the entry `(i, j)` of `g_s` when `τ i < τ j` at an even letter
-`s` and, since odd letters use the inverse transpose, when `τ j < τ i` at an odd letter `s`. For
-`g` in the Levi subgroup, the entries of every `g_s` between indices of distinct labels vanish.
+For a Frobenius cycle and a labelling $`\tau : \operatorname{Fin}(k) \to \alpha` of the indices,
+this file compares the letter matrices $`g_s` with the Levi subgroup {name}`TauCeti.leviSubgroup`
+of $`\tau` over $`W` and, for a linear order $`\alpha`, the parahoric subgroup
+{name}`TauCeti.parahoricSubgroup` of $`\tau` at the maximal ideal of $`W`. For $`g` in the parahoric
+subgroup, $`p` divides the entry $`(i, j)` of $`g_s` when $`\tau i < \tau j` at an even letter $`s`
+and, since odd letters use the inverse transpose, when $`\tau j < \tau i` at an odd letter $`s`. For
+$`g` in the Levi subgroup, the entries of every $`g_s` between indices of distinct labels vanish.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoricSubgroup`: for `g` in the parahoric
-  subgroup, `p` divides the entry `(i, j)` of `g_s` when `τ i < τ j` at an even letter `s` or
-  `τ j < τ i` at an odd letter `s`.
-* `TauCeti.FrobeniusCycle.letterMatrix_apply_eq_zero_of_mem_parahoricSubgroup`: those entries
-  vanish when `p` is zero in the coefficient ring.
-* `TauCeti.FrobeniusCycle.isUnit_letterMatrix_diag_of_mem_parahoricSubgroup`: the diagonal
+* {forward}`TauCeti.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoricSubgroup`: for $`g` in the
+  parahoric subgroup, $`p` divides the entry $`(i, j)` of $`g_s` when $`\tau i < \tau j` at an even
+  letter $`s` or $`\tau j < \tau i` at an odd letter $`s`.
+* {forward}`TauCeti.FrobeniusCycle.letterMatrix_apply_eq_zero_of_mem_parahoricSubgroup`: those
+  entries vanish when $`p` is zero in the coefficient ring.
+* {forward}`TauCeti.FrobeniusCycle.isUnit_letterMatrix_diag_of_mem_parahoricSubgroup`: the diagonal
   entries are units for elements of the lower Iwahori, without a characteristic assumption.
-* `TauCeti.FrobeniusCycle.letterMatrix_apply_eq_zero_of_mem_leviSubgroup`: vanishing of the
+* {forward}`TauCeti.FrobeniusCycle.letterMatrix_apply_eq_zero_of_mem_leviSubgroup`: vanishing of the
   entries between distinct labels for an element of the Levi subgroup.
 
 ## References
 
-* The formal proof whose route this follows: the folder `grh` of
+* The formal proof whose route this follows: the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `New/UpperBound/ElementaryDivisors/TwistingData.lean`
-  (`New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric`).
+  [New/UpperBound/ElementaryDivisors/TwistingData.lean][TwistingData]
+  (the source's lemma that $`p` divides the entries of the letter matrices of a parahoric element).
+
+[TwistingData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/TwistingData.lean
 -/
 
 public section
@@ -48,8 +54,9 @@ namespace TauCeti.FrobeniusCycle
 variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N : ℕ}
   (T : FrobeniusCycle W R N) {k : ℕ} {α : Type*}
 
-/-- For `g` in the parahoric subgroup of `τ`, `p` divides the entry `(i, j)` of the letter matrix
-`g_s` if `s` is even and `τ i < τ j`, or if `s` is odd and `τ j < τ i`. -/
+/-- For {lean}`g` in the parahoric subgroup of {lean}`τ`, {name}`p` divides the entry $`(i, j)` of
+the letter matrix $`g_s` if {lean}`s` is even and {lean}`τ i < τ j`, or if {lean}`s` is odd and
+{lean}`τ j < τ i`. -/
 theorem p_dvd_letterMatrix_of_mem_parahoricSubgroup [LinearOrder α] {τ : Fin k → α}
     {g : GL (Fin k) W} (hg : g ∈ parahoricSubgroup τ (maximalIdeal W)) {s : ZMod N}
     {i j : Fin k} (h : T.isEven s = true ∧ τ i < τ j ∨ T.isEven s = false ∧ τ j < τ i) :
@@ -61,8 +68,8 @@ theorem p_dvd_letterMatrix_of_mem_parahoricSubgroup [LinearOrder α] {τ : Fin k
     exact T.dvd_ι_of_mem_maximalIdeal
       ((mem_parahoricSubgroup τ _).mp ((parahoricSubgroup τ _).inv_mem hg) j i h) s
 
-/-- When `p` vanishes in the coefficient ring, a parahoric letter matrix vanishes at entries
-with `τ i < τ j` at even letters and with `τ j < τ i` at odd letters. -/
+/-- When {name}`p` vanishes in the coefficient ring, a parahoric letter matrix vanishes at entries
+with {lean}`τ i < τ j` at even letters and with {lean}`τ j < τ i` at odd letters. -/
 theorem letterMatrix_apply_eq_zero_of_mem_parahoricSubgroup [LinearOrder α]
     (hp : (T.p : R) = 0) {τ : Fin k → α} {g : GL (Fin k) W}
     (hg : g ∈ parahoricSubgroup τ (maximalIdeal W))
@@ -91,8 +98,8 @@ theorem isUnit_letterMatrix_diag_of_mem_parahoricSubgroup {g : GL (Fin k) W}
   · rw [T.letterMatrix_of_isEven hs, Matrix.map_apply]
     exact (hdiag hg).map (T.ι s)
 
-/-- For `g` in the Levi subgroup of `τ`, the entries of every letter matrix `g_s` between
-indices of distinct labels vanish. -/
+/-- For {lean}`g` in the Levi subgroup of {lean}`τ`, the entries of every letter matrix $`g_s`
+between indices of distinct labels vanish. -/
 theorem letterMatrix_apply_eq_zero_of_mem_leviSubgroup {τ : Fin k → α} {g : GL (Fin k) W}
     (hg : g ∈ leviSubgroup τ W) (s : ZMod N) {i j : Fin k} (h : τ i ≠ τ j) :
     T.letterMatrix s g i j = 0 := by

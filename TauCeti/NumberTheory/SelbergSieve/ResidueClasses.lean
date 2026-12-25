@@ -16,46 +16,50 @@ import TauCeti.Data.ZMod.Count
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.SelbergSieve.Legendre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sieving arbitrary residue classes
 
-Many sieve problems remove, for each prime `p` of a finite set `Q`, an arbitrary set
-`Ω p ⊆ ZMod p` of residue classes from a weighted population of integers `x a`, rather than the
-multiples of `p`. Mathlib's `BoundingSieve` sifts by divisibility, so we encode the local
-conditions in a natural number: the *residue label*
-`L(b) = ∏_{q ∈ Q, b mod q ∈ Ω q} q`, the product of the primes at which `b` falls into a
-removed class. Then a squarefree `d` dividing the prime product divides `L(b)` exactly when `b`
-lies in a removed class at every prime factor of `d`, and `b` survives every local condition
-exactly when `L(b)` is coprime to the prime product.
+Many sieve problems remove, for each prime $`p` of a finite set $`Q`, an arbitrary set
+$`\Omega p \subseteq \operatorname{ZMod}(p)` of residue classes from a weighted population of
+integers $`x(a)`, rather than the multiples of $`p`. Mathlib's {name}`BoundingSieve` sifts by
+divisibility, so we encode the local conditions in a natural number: the _residue label_
+$`L(b) = \prod_{q \in Q,\ b \bmod q \in \Omega q} q`, the product of the primes at which $`b` falls
+into a removed class. Then a squarefree $`d` dividing the prime product divides $`L(b)` exactly when
+$`b` lies in a removed class at every prime factor of $`d`, and $`b` survives every local condition
+exactly when $`L(b)` is coprime to the prime product.
 
-`BoundingSieve.ofResidueClasses` is the resulting sieve: its sieving primes are the `p ∈ Q` with
-`Ω p` nonempty, its density is the multiplicative function with `ν(0) = 0` and
-`ν(d) = ∏_{p ∣ d} #(Ω p) / p` for `d ≠ 0`, its approximate mass is an arbitrary real `X`, and
-its population is the weighted family of labels `a ↦ L(x a)`. Primes with `Ω p` empty are
-dropped, since they would have density zero, outside the range `0 < ν(p) < 1` that
-`BoundingSieve` demands. Primes with `Ω p` everything are excluded by the hypothesis
-`#(Ω p) < p`; for them the avoiding sum simply vanishes
-(`TauCeti.sum_filter_forall_notMem_eq_zero_of_card_eq`).
+{forward}`BoundingSieve.ofResidueClasses` is the resulting sieve: its sieving primes are the
+$`p \in Q` with $`\Omega p` nonempty, its density is the multiplicative function with $`\nu(0) = 0`
+and $`\nu(d) = \prod_{p \mid d} \#(\Omega p) / p` for $`d \ne 0`, its approximate mass is an
+arbitrary real $`X`, and its population is the weighted family of labels $`a \mapsto L(x a)`. Primes
+with $`\Omega p` empty are dropped, since they would have density zero, outside the range
+$`0 < \nu(p) < 1` that {name}`BoundingSieve` demands. Primes with $`\Omega p` everything are
+excluded by the hypothesis $`\#(\Omega p) < p`; for them the avoiding sum simply vanishes
+({forward}`TauCeti.sum_filter_forall_notMem_eq_zero_of_card_eq`).
 
 ## Main results
 
-* `BoundingSieve.multSum_ofResidueClasses`: the divisibility sum at a divisor `d` of the prime
-  product is the weight of the `a` with `x a mod p ∈ Ω p` at every prime `p ∣ d`.
-* `BoundingSieve.siftedSum_ofResidueClasses`: the sifted sum is the weight of the `a` with
-  `x a mod p ∉ Ω p` for every `p ∈ Q`.
-* `BoundingSieve.prod_primeFactors_one_sub_nu_ofResidueClasses`: the Euler product of the sieve
-  is `∏_{p ∈ Q} (1 - #(Ω p) / p)`.
-* `BoundingSieve.abs_rem_ofResidueClasses_Ioc_floor_le`: sifting the integers of
-  `(n, n + ⌊X⌋]`, the remainder at `d` is at most the number `∏_{p ∣ d} #(Ω p)` of removed
-  classes modulo `d`.
-* `TauCeti.sum_filter_forall_notMem_eq_mul_prod_add_sum_moebius_mul` and
-  `TauCeti.abs_sum_filter_forall_notMem_sub_mul_prod_le_sum_abs`: Legendre's identity and error
-  bound for arbitrary local residue conditions and signed weights.
+* {forward}`BoundingSieve.multSum_ofResidueClasses`: the divisibility sum at a divisor $`d` of the
+  prime product is the weight of the $`a` with $`x(a) \bmod p \in \Omega p` at every prime
+  $`p \mid d`.
+* {forward}`BoundingSieve.siftedSum_ofResidueClasses`: the sifted sum is the weight of the $`a` with
+  $`x(a) \bmod p \notin \Omega p` for every $`p \in Q`.
+* {forward}`BoundingSieve.prod_primeFactors_one_sub_nu_ofResidueClasses`: the Euler product of the
+  sieve is $`\prod_{p \in Q} (1 - \#(\Omega p) / p)`.
+* {forward}`BoundingSieve.abs_rem_ofResidueClasses_Ioc_floor_le`: sifting the integers of
+  $`(n, n + \lfloor X\rfloor]`, the remainder at $`d` is at most the number
+  $`\prod_{p \mid d} \#(\Omega p)` of removed classes modulo $`d`.
+* {forward}`TauCeti.sum_filter_forall_notMem_eq_mul_prod_add_sum_moebius_mul` and
+  {forward}`TauCeti.abs_sum_filter_forall_notMem_sub_mul_prod_le_sum_abs`: Legendre's identity and
+  error bound for arbitrary local residue conditions and signed weights.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, §11.2 (weighted inclusion-exclusion) and
+* K. S. Kedlaya, _Notes on analytic number theory_, §11.2 (weighted inclusion-exclusion) and
   §11.4, Definition 11.6.
 -/
 
@@ -75,16 +79,18 @@ private theorem prime_of_mem_filter {Q : Finset ℕ} (hQ : ∀ p ∈ Q, p.Prime)
     [DecidablePred S] : ∀ q ∈ {q ∈ Q | S q}, q.Prime :=
   fun q hq ↦ hQ q (mem_filter.1 hq).1
 
-/-- A prime dividing the product of the primes `q ∈ Q` with `Ω q` nonempty is such a prime. -/
+/-- A prime dividing the product of the primes $`q \in Q` with $`\Omega q` nonempty is such a prime.
+-/
 private theorem mem_and_nonempty_of_dvd_prod {Q : Finset ℕ} (hQ : ∀ p ∈ Q, p.Prime)
     {Ω : (p : ℕ) → Finset (ZMod p)} {p : ℕ} (hp : p.Prime)
     (hdvd : p ∣ ∏ q ∈ Q with (Ω q).Nonempty, q) : p ∈ Q ∧ (Ω p).Nonempty :=
   mem_filter.1 ((Nat.Prime.dvd_prod_iff_mem (prime_of_mem_filter hQ _) hp).1 hdvd)
 
-/-- The sieve removing, at each prime `p ∈ Q`, the residue classes `Ω p` from the integers `x a`
-of a weighted finite family. The sieving primes are the `p ∈ Q` with `Ω p` nonempty, the density
-is `ν(d) = ∏_{p ∣ d} #(Ω p) / p` for `d ≠ 0` with `ν(0) = 0`, the approximate mass is `X`, and
-the index `a` is recorded at its residue label `∏_{q ∈ Q, x a mod q ∈ Ω q} q`. -/
+/-- The sieve removing, at each prime $`p \in Q`, the residue classes $`\Omega p` from the integers
+$`x(a)` of a weighted finite family. The sieving primes are the $`p \in Q` with $`\Omega p`
+nonempty, the density is $`\nu(d) = \prod_{p \mid d} \#(\Omega p) / p` for $`d \ne 0` with
+$`\nu(0) = 0`, the approximate mass is {lean}`X`, and the index $`a` is recorded at its residue
+label $`\prod_{q \in Q,\ x(a) \bmod q \in \Omega q} q`. -/
 noncomputable def ofResidueClasses : BoundingSieve :=
   ofFiniteFamily
     { support := ∅
@@ -116,7 +122,7 @@ noncomputable def ofResidueClasses : BoundingSieve :=
       ∑ a ∈ A with ∏ q ∈ Q with (x a : ZMod q) ∈ Ω q, q = n, w a := by
   rw [ofResidueClasses, ofFiniteFamily_weights]
 
-/-- The sieving primes are the primes of `Q` at which some residue class is removed. -/
+/-- The sieving primes are the primes of {lean}`Q` at which some residue class is removed. -/
 @[simp] theorem ofResidueClasses_prodPrimes :
     (ofResidueClasses A x w hw Q hQ Ω hΩ X).prodPrimes = ∏ p ∈ Q with (Ω p).Nonempty, p := by
   rw [ofResidueClasses, ofFiniteFamily_prodPrimes]
@@ -126,13 +132,14 @@ noncomputable def ofResidueClasses : BoundingSieve :=
     (ofResidueClasses A x w hw Q hQ Ω hΩ X).totalMass = X := by
   rw [ofResidueClasses, ofFiniteFamily_totalMass]
 
-/-- The density is the multiplicative function sending `d ≠ 0` to `∏_{p ∣ d} #(Ω p) / p` and
-`0` to `0`. -/
+/-- The density is the multiplicative function sending $`d \ne 0` to
+$`\prod_{p \mid d} \#(\Omega p) / p` and $`0` to $`0`. -/
 theorem ofResidueClasses_nu :
     (ofResidueClasses A x w hw Q hQ Ω hΩ X).nu = prodPrimeFactors fun p ↦ (#(Ω p) : ℝ) / p := by
   rw [ofResidueClasses, ofFiniteFamily_nu]
 
-/-- At every prime, inside or outside `Q`, the density is the proportion of removed classes. -/
+/-- At every prime, inside or outside {lean}`Q`, the density is the proportion of removed classes.
+-/
 @[simp] theorem ofResidueClasses_nu_apply_prime {p : ℕ} (hp : p.Prime) :
     (ofResidueClasses A x w hw Q hQ Ω hΩ X).nu p = #(Ω p) / p := by
   rw [ofResidueClasses_nu, prodPrimeFactors_apply_prime _ hp]
@@ -144,8 +151,8 @@ theorem not_dvd_ofResidueClasses_prodPrimes {p : ℕ} (hp : p.Prime) (hΩp : Ω 
     mem_filter, hΩp]
   simp
 
-/-- The divisibility sum at a divisor `d` of the prime product is the weight of the indices whose
-integer lies in a removed class at every prime factor of `d`. -/
+/-- The divisibility sum at a divisor {lean}`d` of the prime product is the weight of the indices
+whose integer lies in a removed class at every prime factor of {lean}`d`. -/
 theorem multSum_ofResidueClasses {d : ℕ}
     (hd : d ∣ (ofResidueClasses A x w hw Q hQ Ω hΩ X).prodPrimes) :
     (ofResidueClasses A x w hw Q hQ Ω hΩ X).multSum d =
@@ -161,7 +168,7 @@ theorem multSum_ofResidueClasses {d : ℕ}
   exact ⟨fun h p hp ↦ (mem_filter.1 (h hp)).2, fun h p hp ↦ mem_filter.2 ⟨hdQ hp, h p hp⟩⟩
 
 /-- The sifted sum is the weight of the indices whose integer avoids the removed classes at every
-prime of `Q`. -/
+prime of {lean}`Q`. -/
 @[simp] theorem siftedSum_ofResidueClasses :
     (ofResidueClasses A x w hw Q hQ Ω hΩ X).siftedSum =
       ∑ a ∈ A with ∀ p ∈ Q, (x a : ZMod p) ∉ Ω p, w a := by
@@ -172,7 +179,7 @@ prime of `Q`. -/
   exact ⟨fun h p hp hx ↦ h p hp ⟨_, hx⟩ hx, fun h p hp _ ↦ h p hp⟩
 
 /-- Dropping the primes with no removed class does not change the Euler product:
-`∏_{p ∣ P} (1 - ν(p)) = ∏_{p ∈ Q} (1 - #(Ω p) / p)`. -/
+$`\prod_{p \mid P} (1 - \nu(p)) = \prod_{p \in Q} (1 - \#(\Omega p) / p)`. -/
 theorem prod_primeFactors_one_sub_nu_ofResidueClasses :
     ∏ p ∈ (ofResidueClasses A x w hw Q hQ Ω hΩ X).prodPrimes.primeFactors,
         (1 - (ofResidueClasses A x w hw Q hQ Ω hΩ X).nu p) =
@@ -182,10 +189,10 @@ theorem prod_primeFactors_one_sub_nu_ofResidueClasses :
   · rw [ofResidueClasses_nu_apply_prime (hp := hQ p (mem_filter.1 hp).1)]
   · exact ne_empty_iff_nonempty.1 fun hΩp ↦ hne (by simp [hΩp])
 
-/-- **The remainder on an interval.** Sifting the integers of `(n, n + ⌊X⌋]`, in particular of
-`(0, X]`, with unit weights and approximate mass `X ≥ 0`, the remainder at a divisor `d` of the
-prime product is at most `∏_{p ∣ d} #(Ω p)`, the number of residue classes modulo `d` lying in a
-removed class at every prime of `d`. -/
+/-- *The remainder on an interval.* Sifting the integers of $`(n, n + \lfloor X\rfloor]`, in
+particular of $`(0, X]`, with unit weights and approximate mass $`X \ge 0`, the remainder at a
+divisor {lean}`d` of the prime product is at most $`\prod_{p \mid d} \#(\Omega p)`, the number of
+residue classes modulo {lean}`d` lying in a removed class at every prime of {lean}`d`. -/
 theorem abs_rem_ofResidueClasses_Ioc_floor_le (n : ℕ) (hX : 0 ≤ X) {d : ℕ}
     (hd : d ∣ (ofResidueClasses (Ioc n (n + ⌊X⌋₊)) (fun k ↦ (k : ℤ)) 1 (fun _ _ ↦ zero_le_one) Q
       hQ Ω hΩ X).prodPrimes) :
@@ -224,7 +231,7 @@ namespace TauCeti
 
 open BoundingSieve
 
-/-- If every residue class modulo some `p ∈ Q` is removed, no index survives, whatever its
+/-- If every residue class modulo some $`p \in Q` is removed, no index survives, whatever its
 weight. -/
 theorem sum_filter_forall_notMem_eq_zero_of_card_eq {ι M : Type*} [AddCommMonoid M]
     (A : Finset ι) (x : ι → ℤ) (w : ι → M) {Q : Finset ℕ} (Ω : (p : ℕ) → Finset (ZMod p))
@@ -234,11 +241,11 @@ theorem sum_filter_forall_notMem_eq_zero_of_card_eq {ι M : Type*} [AddCommMonoi
   refine sum_eq_zero fun a ha ↦ absurd ((mem_filter.1 ha).2 p hp) ?_
   simp [huniv]
 
-/-- Legendre's identity for arbitrary local residue conditions: the weight `S` of the indices
-whose integer avoids `Ω p` at every `p ∈ Q` is `X ∏_{p ∈ Q} (1 - #(Ω p) / p)` plus the Möbius
-combination, over the squarefree `d` composed of primes of `Q` with `Ω p` nonempty, of the
-remainders: the weight of the indices lying in `Ω p` at every `p ∣ d`, minus
-`X ∏_{p ∣ d} #(Ω p) / p`. The weights may have either sign. -/
+/-- Legendre's identity for arbitrary local residue conditions: the weight $`S` of the indices whose
+integer avoids $`\Omega p` at every $`p \in Q` is $`X \prod_{p \in Q} (1 - \#(\Omega p) / p)` plus
+the Möbius combination, over the squarefree $`d` composed of primes of {lean}`Q` with $`\Omega p`
+nonempty, of the remainders: the weight of the indices lying in $`\Omega p` at every $`p \mid d`,
+minus $`X \prod_{p \mid d} \#(\Omega p) / p`. The weights may have either sign. -/
 theorem sum_filter_forall_notMem_eq_mul_prod_add_sum_moebius_mul {ι : Type*} (A : Finset ι)
     (x : ι → ℤ) (w : ι → ℝ) (Q : Finset ℕ) (hQ : ∀ p ∈ Q, p.Prime)
     (Ω : (p : ℕ) → Finset (ZMod p)) (hΩ : ∀ p ∈ Q, #(Ω p) < p) (X : ℝ) :
@@ -275,11 +282,12 @@ theorem sum_filter_forall_notMem_eq_mul_prod_add_sum_moebius_mul {ι : Type*} (A
   rw [add_sub_assoc, ← sum_sub_distrib]
   exact congrArg _ (sum_congr rfl fun d _ ↦ by ring)
 
-/-- The Legendre error bound for arbitrary local residue conditions: the weight `S` of the
-indices whose integer avoids `Ω p` at every `p ∈ Q` differs from `X ∏_{p ∈ Q} (1 - #(Ω p) / p)`
-by at most the sum, over the squarefree `d` composed of primes of `Q` with `Ω p` nonempty, of the
-absolute difference between the weight of the indices lying in `Ω p` at every `p ∣ d` and
-`X ∏_{p ∣ d} #(Ω p) / p`. The weights may have either sign. -/
+/-- The Legendre error bound for arbitrary local residue conditions: the weight $`S` of the indices
+whose integer avoids $`\Omega p` at every $`p \in Q` differs from
+$`X \prod_{p \in Q} (1 - \#(\Omega p) / p)` by at most the sum, over the squarefree $`d` composed of
+primes of {lean}`Q` with $`\Omega p` nonempty, of the absolute difference between the weight of the
+indices lying in $`\Omega p` at every $`p \mid d` and $`X \prod_{p \mid d} \#(\Omega p) / p`. The
+weights may have either sign. -/
 theorem abs_sum_filter_forall_notMem_sub_mul_prod_le_sum_abs {ι : Type*} (A : Finset ι)
     (x : ι → ℤ) (w : ι → ℝ) (Q : Finset ℕ) (hQ : ∀ p ∈ Q, p.Prime)
     (Ω : (p : ℕ) → Finset (ZMod p)) (hΩ : ∀ p ∈ Q, #(Ω p) < p) (X : ℝ) :

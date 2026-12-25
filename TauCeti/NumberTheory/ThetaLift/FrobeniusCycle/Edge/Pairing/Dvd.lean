@@ -8,19 +8,23 @@ module
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Edge.Pairing.Basic
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.HalfwayLattice
 
+set_option doc.verso true
+
 /-!
 # Divisibility of edge pairings against halfway lattices
 
 A form in all halfway lattices pairs, under an edge pairing, with the Levi translate of a
-monomial of large defect to a multiple of a power of `w`. Moving the translate across the
+monomial of large defect to a multiple of a power of $`w`. Moving the translate across the
 pairing turns it into the coefficient of a transposed translate of the form, which the root
 lemma bounds.
 
-This follows `New.FrobeniusCycle.IsEdgePairing.pow_dvd_pairing_letterRep` in
-[lsernau/grh-lean, `New/UpperBound/ElementaryDivisors/Edges.lean`][source]
+This follows
+[New.FrobeniusCycle.IsEdgePairing.pow\_dvd\_pairing\_letterRep][source-793] in
+[lsernau/grh-lean, {lit}`New/UpperBound/ElementaryDivisors/Edges.lean`][source]
 (Copyright 2026 Anthropic, PBC, Apache 2.0).
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
+[source-793]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean#L793
 -/
 
 public section
@@ -32,10 +36,10 @@ namespace TauCeti.FrobeniusCycle
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N k n : ℕ}
   {T : FrobeniusCycle W R N} {c : R}
 
-/-- If `w` is regular, a form `v` in all halfway lattices pairs, under the edge pairing `B`, with
-the two-block Levi translate of the unit vector at a monomial `β` of defect at least `3j` at the
-letter `i` along `(a, a')` to a multiple of `w ^ j`. In particular this holds whenever the defect
-exceeds `3kj`. -/
+/-- If {name}`w` is regular, a form {lean}`v` in all halfway lattices pairs, under the edge pairing
+{lean}`B`, with the two-block Levi translate of the unit vector at a monomial {lean}`β` of defect at
+least $`3j` at the letter {lean}`i` along $`(a, a')` to a multiple of $`w^j`. In particular this
+holds whenever the defect exceeds $`3kj`. -/
 theorem EdgePairing.pow_dvd_dotProduct_of_mem_allEdgesForms (B : EdgePairing T k n c)
     (hw : IsLeftRegular T.w) {r j : ℕ} {a a' : Fin k} (ha : (a : ℕ) < r) (ha' : r ≤ a')
     {v : Exponent N k n → R} (hv : v ∈ T.allEdgesForms k n r) {g : GL (Fin k) W}

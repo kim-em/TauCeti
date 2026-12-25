@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # The global denominator budget for theta lifts
 
@@ -15,10 +17,13 @@ error, and the prime multiplicity of the reduction-group order. The class sum fo
 lifts adds one further multiplicity. The estimate gives a common denominator budget for the
 projection and rank-one pairing bounds used to construct regular families of twists.
 
-The budget and its summands are those in `New.Selmer.sum_clearingBound_add_padicValNat_le`,
-`grh/src/New/Congruences/FitTwistsExist.lean` of [lsernau/grh-lean][short-proof].
+The budget and its summands are those in the source's lemma bounding the sum of the clearing bounds
+plus the $`p`-adic valuations, [grh/src/New/Congruences/FitTwistsExist.lean][FitTwistsExist] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Congruences/FitTwistsExist.lean
+
+[FitTwistsExist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean
 -/
 
 public section
@@ -84,11 +89,12 @@ private theorem local_clearing_cost_le {x m L : ℝ} (hm : m ^ 2 ≤ 4 * x)
     _ ≤ _ := by gcongr
 
 /-- The local-defect, twist-allowance, denominator-error, group and class subtotals fit the chain
-denominator budget. In the theta-lift application, `groupCost` and `classCost` are the prime-factor
-multiplicities of the reduction-group order and the rank-one class count, respectively.
-Here `r` is the target rank, `k` the initial rank, `m` the chain length, and `f` counts the infinite
-places. The twist allowance has multiplier `1 + 2 * (5 * r)`. All five subtotals are bounded on `S`
-only, and no primality condition is imposed on `S`. -/
+denominator budget. In the theta-lift application, {lean}`groupCost` and {lean}`classCost` are the
+prime-factor multiplicities of the reduction-group order and the rank-one class count, respectively.
+Here {lean}`r` is the target rank, {lean}`k` the initial rank, {lean}`m` the chain length, and
+{lean}`f` counts the infinite places. The twist allowance has multiplier $`1 + 2 \cdot (5 \cdot r)`.
+All five subtotals are bounded on {lean}`S` only, and no primality condition is imposed on
+{lean}`S`. -/
 theorem sum_clearing_cost_mul_log_le (S : Finset ℕ)
     (groupCost classCost defect allowance err : ℕ → ℝ) {x b f m k r : ℝ}
     (hx : 2 ≤ x) (hb : x ^ 4010 ≤ b) (hL : exp 200 ≤ log b) (hf : 1 ≤ f)

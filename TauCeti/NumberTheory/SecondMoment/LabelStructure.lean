@@ -13,35 +13,46 @@ public import TauCeti.NumberTheory.SecondMoment.AllowedLabel
 import Mathlib.Algebra.Polynomial.FieldDivision
 import TauCeti.Algebra.Squarefree
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structural properties of labels: factorization, base change, and root scaling
 
-This file develops the algebraic structure of `TauCeti.SecondMoment.IsLabel` (monic squarefree
-polynomials with nonzero constant term) and `TauCeti.SecondMoment.IsAllowedLabel` (labels avoiding
-`M`-th roots of unity), complementing `TauCeti/NumberTheory/SecondMoment/AllowedLabel.lean`.
+This file develops the algebraic structure of {name}`TauCeti.SecondMoment.IsLabel` (monic squarefree
+polynomials with nonzero constant term) and {name}`TauCeti.SecondMoment.IsAllowedLabel` (labels
+avoiding $`M`-th roots of unity), complementing
+{module}`TauCeti.NumberTheory.SecondMoment.AllowedLabel`.
 
 ## Main results
 
-* `TauCeti.SecondMoment.isLabel_scaleRoots_iff`,
-  `TauCeti.SecondMoment.isAllowedLabel_scaleRoots_iff`: invariance of `IsLabel` under scaling
-  roots by a unit, and of `IsAllowedLabel M` under scaling roots by a unit `M`-th root of unity.
-* `TauCeti.SecondMoment.IsLabel.map_of_separable`, `TauCeti.SecondMoment.IsLabel.map`: stability
-  of separable labels (and all labels over perfect fields) under ring homomorphisms.
-* `TauCeti.SecondMoment.IsLabel.induction_on_irreducible_mul`: strong induction on labels over a
-  field by peeling off monic irreducible factors.
-* `TauCeti.SecondMoment.IsLabel.isLabel_and_irreducible_of_mem_normalizedFactors`: every
+* {forward}`TauCeti.SecondMoment.isLabel_scaleRoots_iff`,
+  {forward}`TauCeti.SecondMoment.isAllowedLabel_scaleRoots_iff`: invariance of
+  {name}`TauCeti.SecondMoment.IsLabel` under scaling roots by a unit, and of
+  {name}`TauCeti.SecondMoment.IsAllowedLabel` $`M` under scaling roots by a unit $`M`-th root of
+  unity.
+* {forward}`TauCeti.SecondMoment.IsLabel.map_of_separable`,
+  {forward}`TauCeti.SecondMoment.IsLabel.map`: stability of separable labels (and all labels over
+  perfect fields) under ring homomorphisms.
+* {forward}`TauCeti.SecondMoment.IsLabel.induction_on_irreducible_mul`: strong induction on labels
+  over a field by peeling off monic irreducible factors.
+* {forward}`TauCeti.SecondMoment.IsLabel.isLabel_and_irreducible_of_mem_normalizedFactors`: every
   normalized irreducible factor of a label over a field is itself an irreducible label.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/LocalGL/Green/TauFunctions.lean` (`New.IsLabel.induction_irreducible_mul`,
-  `New.IsLabel.map`) and `src/Lib/LocalGL/Green/LabelCharacters.lean` (`New.IsLabel.scaleRoots`),
-  generalized from finite fields to perfect fields, arbitrary fields, and commutative semirings.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [cf8d57980d503952316f62ee86a46790e7d60e8c](https://github.com/lsernau/grh-lean/tree/cf8d57980d503952316f62ee86a46790e7d60e8c),
+  Apache 2.0, Copyright 2026 Anthropic, PBC), files
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/LocalGL/Green/TauFunctions.lean)
+  (the source's induction lemma on irreducible factors of labels, the source's lemma on mapping
+  labels under ring homomorphisms) and
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  (the source's lemma on scaling the roots of labels), generalized from finite fields to perfect
+  fields, arbitrary fields, and commutative semirings.
 -/
 
 public section
@@ -54,7 +65,7 @@ section ScaleRoots
 
 variable {R : Type*} [CommSemiring R] [NoZeroDivisors R]
 
-/-- Scaling the roots of a polynomial by a unit preserves and reflects `IsLabel`. -/
+/-- Scaling the roots of a polynomial by a unit preserves and reflects {name}`IsLabel`. -/
 @[simp]
 theorem isLabel_scaleRoots_iff {f : R[X]} {a : R}
     (ha : IsUnit a) : IsLabel (f.scaleRoots a) ↔ IsLabel f := by
@@ -68,8 +79,8 @@ theorem isLabel_scaleRoots_iff {f : R[X]} {a : R}
       have : Nontrivial R := ⟨⟨f.coeff 0, 0, h⟩⟩; exact mul_ne_zero h (pow_ne_zero _ u.ne_zero)⟩
   simp only [isLabel_iff, monic_scaleRoots_iff, hsq, h0]
 
-/-- Scaling the roots of a polynomial by a unit `a` satisfying `a ^ M = 1` preserves and reflects
-`IsAllowedLabel M`. -/
+/-- Scaling the roots of a polynomial by a unit {lean}`a` satisfying $`a^M = 1` preserves and
+reflects {name}`TauCeti.SecondMoment.IsAllowedLabel` $`M`. -/
 @[simp]
 theorem isAllowedLabel_scaleRoots_iff {M : ℕ} {f : R[X]} {a : R}
     (ha : IsUnit a) (haM : a ^ M = 1) :
@@ -112,8 +123,8 @@ section Factorization
 
 variable {k : Type*} [Field k]
 
-/-- Strong induction on labels over a field: start from `1` and multiply by a monic irreducible
-polynomial `P` with `P(0) ≠ 0` not dividing the remaining label `c`. -/
+/-- Strong induction on labels over a field: start from $`1` and multiply by a monic irreducible
+polynomial $`P` with $`P(0) \ne 0` not dividing the remaining label {lean}`c`. -/
 @[elab_as_elim]
 theorem IsLabel.induction_on_irreducible_mul {p : k[X] → Prop} {c : k[X]} (hc : IsLabel c)
     (h_one : p 1) (h_step : ∀ P c : k[X], P.Monic → Irreducible P → P.coeff 0 ≠ 0 → IsLabel c →

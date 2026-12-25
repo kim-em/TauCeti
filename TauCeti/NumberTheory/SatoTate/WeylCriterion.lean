@@ -11,15 +11,18 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GoodPrimes.Finite
 import TauCeti.RepresentationTheory.SU2.Weyl.Angle
 import TauCeti.RepresentationTheory.SU2.Weyl.Criterion
 
+set_option doc.verso true
+
 /-!
 # The Weyl criterion for elliptic Frobenius angles
 
-For an elliptic curve over `ℚ`, average the Frobenius angles over the good primes up to a cutoff.
-These averages converge against all continuous test functions to the `SU(2)` Weyl density
-precisely when the averages of `U_d(cos θ_p)` tend to zero for every positive degree `d`. These
-Chebyshev values are the characters of the symmetric powers of the normalized Frobenius classes.
+For an elliptic curve over $`\mathbb{Q}`, average the Frobenius angles over the good primes up to a
+cutoff. These averages converge against all continuous test functions to the $`\operatorname{SU}(2)`
+Weyl density precisely when the averages of $`U_d(\cos \theta_p)` tend to zero for every positive
+degree $`d`. These Chebyshev values are the characters of the symmetric powers of the normalized
+Frobenius classes.
 
-See K. S. Kedlaya, *Notes on analytic number theory*, §§24.2 and 24.5.
+See K. S. Kedlaya, _Notes on analytic number theory_, §§24.2 and 24.5.
 -/
 
 public section
@@ -29,9 +32,10 @@ open scoped BigOperators Topology
 
 namespace WeierstrassCurve
 
-/-- The Frobenius angles of an elliptic curve over `ℚ` are equidistributed for
-`(2/π) sin² θ dθ` exactly when every positive-degree symmetric-power character has good-prime
-average tending to zero. Both averages use the same good primes up to the cutoff. -/
+/-- The Frobenius angles of an elliptic curve over $`\mathbb{Q}` are equidistributed for
+$`\frac{2}{\pi} \sin^2 \theta \, d\theta` exactly when every positive-degree symmetric-power
+character has good-prime average tending to zero. Both averages use the same good primes up to the
+cutoff. -/
 theorem tendsto_frobeniusAngle_average_iff (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     (∀ f : ℝ → ℝ, ContinuousOn f (Set.Icc 0 Real.pi) →
       Tendsto (fun x : ℕ ↦

@@ -9,13 +9,16 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.Data.ZMod.RootsOfUnity
 import TauCeti.Data.ZMod.OrderOf
 
+set_option doc.verso true
+
 /-!
 # Disjoint exceptional sets for type primes
 
-The exceptional set at `g` consists of `g` itself and the primes whose primary part in some
-`g ^ e - 1` is large compared with `g ^ e`. The construction is that of L. Alpöge,
-`Formalism.CyclotomicNorms.Exc`. The count of incompatible partners permits two type primes to be
-chosen with disjoint exceptional sets from a sufficiently large supply in a dyadic interval.
+The exceptional set at $`g` consists of $`g` itself and the primes whose primary part in some
+$`g^e - 1` is large compared with $`g^e`. The construction is that of L. Alpöge's exceptional
+set in the source's cyclotomic norms formalism. The count of incompatible partners permits two
+type primes to be chosen with disjoint exceptional sets from a sufficiently large supply in a
+dyadic interval.
 -/
 
 public section
@@ -24,11 +27,11 @@ open Finset
 
 namespace TauCeti
 
-/-- The contribution of the single exponent `e` to the exceptional set at `g`. -/
+/-- The contribution of the single exponent {lean}`e` to the exceptional set at {lean}`g`. -/
 private def typePrimeExceptionsAt (g e : ℕ) : Finset ℕ :=
   (g ^ e - 1).primeFactors.filter fun p ↦ g ^ e < (p ^ (g ^ e - 1).factorization p) ^ 4
 
-/-- The exceptional set for the type prime `g` with exponent cutoff `N`. -/
+/-- The exceptional set for the type prime {lean}`g` with exponent cutoff {lean}`N`. -/
 def typePrimeExceptions (N g : ℕ) : Finset ℕ :=
   insert g ((Icc 1 N).biUnion (typePrimeExceptionsAt g))
 
@@ -74,8 +77,8 @@ theorem card_typePrimeExceptions_le (N g : ℕ) : (typePrimeExceptions N g).card
     _ ≤ ∑ _ ∈ Icc 1 N, 3 := sum_le_sum fun e _ ↦ card_typePrimeExceptionsAt_le g e
     _ = 3 * N := by simp [Nat.card_Icc, mul_comm]
 
-/-- The interval `[⌈Y⌉, ⌊2Y⌋]` has length at most `Y`, so dividing its length by a modulus
-`q ≥ Y^(1/4)` leaves at most `Y^(3/4)`. -/
+/-- The interval $`[\lceil Y\rceil, \lfloor2Y\rfloor]` has length at most {lean}`Y`, so dividing its
+length by a modulus $`q \ge Y^{1/4}` leaves at most $`Y^{3/4}`. -/
 private theorem dyadic_length_div_le_rpow {Y : ℝ} (hY : 1 ≤ Y) {q : ℕ}
     (hq : Y ^ (1 / 4 : ℝ) ≤ q) : (((⌊2 * Y⌋₊ - ⌈Y⌉₊) / q : ℕ) : ℝ) ≤ Y ^ (3 / 4 : ℝ) := by
   have hdiv := Nat.div_mul_le_self (⌊2 * Y⌋₊ - ⌈Y⌉₊) q
@@ -137,8 +140,8 @@ private theorem card_filter_mem_typePrimeExceptionsAt_le {Y : ℝ} (hY : 1 ≤ Y
   push_cast
   exact mul_le_mul_of_nonneg_left (add_le_add_left hd 1) (by positivity)
 
-/-- For a fixed prime or integer `p`, at most `1 + 2 * N² * (Y^(3/4) + 1)` bases in
-`[Y, 2Y]` have `p` in their exceptional set. -/
+/-- For a fixed prime or integer {lean}`p`, at most $`1 + 2 \cdot N^2 \cdot (Y^{3/4} + 1)` bases in
+$`[Y, 2Y]` have {lean}`p` in their exceptional set. -/
 private theorem card_filter_mem_typePrimeExceptions_le {Y : ℝ} (hY : 1 ≤ Y) (N p : ℕ) :
     (((Icc ⌈Y⌉₊ ⌊2 * Y⌋₊).filter fun g ↦ p ∈ typePrimeExceptions N g).card : ℝ) ≤
       1 + 2 * (N : ℝ) ^ 2 * (Y ^ (3 / 4 : ℝ) + 1) := by
@@ -164,7 +167,7 @@ private theorem card_filter_mem_typePrimeExceptions_le {Y : ℝ} (hY : 1 ≤ Y) 
       add_le_add_left (sum_le_sum hs) _
     _ = _ := by simp [Nat.card_Icc]; ring
 
-/-- In `[Y, 2Y]`, at most `(3N + 1)(1 + 2N²(Y^(3/4) + 1))` bases have an exceptional
+/-- In $`[Y, 2Y]`, at most $`(3N + 1)(1 + 2N^2(Y^{3/4} + 1))` bases have an exceptional
 prime in common with a fixed base. The bound includes the fixed base if it lies in the interval. -/
 theorem card_filter_not_disjoint_typePrimeExceptions_le {Y : ℝ} (hY : 1 ≤ Y) (N g₀ : ℕ) :
     (((Icc ⌈Y⌉₊ ⌊2 * Y⌋₊).filter fun g ↦
@@ -188,10 +191,10 @@ theorem card_filter_not_disjoint_typePrimeExceptions_le {Y : ℝ} (hY : 1 ≤ Y)
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast card_typePrimeExceptions_le N g₀)
         (by positivity)
 
-/-- A supply of at least `Y^(9/10)` candidates in `[Y, 2Y]` contains two distinct bases with
-disjoint type-prime exceptional sets outside any list of fewer than `Y^(9/10) / 2` exclusions,
-provided `1 ≤ Y`, `0 < N` and `20 * N³ < Y^(3/20)`. In particular, a supply of primes gives two
-such primes. -/
+/-- A supply of at least $`Y^{9/10}` candidates in $`[Y, 2Y]` contains two distinct bases with
+disjoint type-prime exceptional sets outside any list of fewer than $`Y^{9/10} / 2` exclusions,
+provided $`1 \le Y`, $`0 < N` and $`20 \cdot N^3 < Y^{3/20}`. In particular, a supply of primes
+gives two such primes. -/
 theorem exists_disjoint_typePrimeExceptions {Y : ℝ} (hY : 1 ≤ Y) {N : ℕ} (hN : 0 < N)
     {S avoid : Finset ℕ} (hS : S ⊆ Icc ⌈Y⌉₊ ⌊2 * Y⌋₊) (hcard : Y ^ (9 / 10 : ℝ) ≤ (#S : ℝ))
     (havoid : (#avoid : ℝ) < Y ^ (9 / 10 : ℝ) / 2) (hsize : 20 * (N : ℝ) ^ 3 < Y ^ (3 / 20 : ℝ)) :

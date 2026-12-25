@@ -11,6 +11,8 @@ import TauCeti.Analysis.SpecialFunctions.Log.Perspective
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The slope-spread error in the theta-chain comparison
 
@@ -21,9 +23,9 @@ loss remain. This gives a bound for the logarithmic term of the nearly tight fra
 at a specified slope range.
 
 The comparison follows the slope ledger of Levent Alpöge's
-`Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement` in
-`Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+{name (scope := "Formalism.SizeWindowBrackets.ChainSlopeWindows.LevelOfCongruence")}`Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement`
+in the source file Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -32,9 +34,10 @@ open Finset
 
 namespace TauCeti
 
-/-- Bound the spread of the corrected slopes of the divided sources. The bounds `S`, `T`, `V`
-and `L` are respectively the cross-word source slope range, the variation of type costs and
-lift heights, and the uniform loss. The shift `gain` is common to every word. -/
+/-- Bound the spread of the corrected slopes of the divided sources. The bounds {lean}`S`,
+{lean}`T`, {lean}`V` and {lean}`L` are respectively the cross-word source slope range, the variation
+of type costs and lift heights, and the uniform loss. The shift {lean}`gain` is common to every
+word. -/
 theorem thetaChainSlopeSpread_mem_Icc {ι : Type*} {W : Finset ι}
     {d μ μMax ν νMax cost height loss : ι → ℝ} {gain S T V L : ℝ}
     (hd : ∀ i ∈ W, 0 ≤ d i) (hdpos : 0 < ∑ i ∈ W, d i)
@@ -60,10 +63,10 @@ theorem thetaChainSlopeSpread_mem_Icc {ι : Type*} {W : Finset ι}
         hheight i hi j hj, hloss j hj]
     linarith only [hinf.trans (inf_le_centerMass hd hdpos)]
 
-/-- If the slope spread is at most `U` and the frame is evaluated at range `z * b`, its error
-is bounded using `log (1 + z)`. Here `D` is the inverse good-row fraction and `F` is the
-combined frame defect. There is no positivity requirement on the actual spread `u` beyond
-nonnegativity: at `u = 0` the logarithmic term vanishes. -/
+/-- If the slope spread is at most {lean}`U` and the frame is evaluated at range $`z \cdot b`, its
+error is bounded using $`\log (1 + z)`. Here {lean}`D` is the inverse good-row fraction and
+{lean}`F` is the combined frame defect. There is no positivity requirement on the actual spread
+{lean}`u` beyond nonnegativity: at $`u = 0` the logarithmic term vanishes. -/
 theorem thetaChainFramePenalty_le {u U z b D F : ℝ}
     (hu : 0 ≤ u) (huU : u ≤ U) (hz : 0 ≤ z) (hb : 0 ≤ b) (hD : 0 ≤ D) :
     D * (4 * u * Real.log (1 + (z * b) / u) + F * (z * b)) ≤

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.LinearAlgebra.LinearMap.PowerTransfer
 
+set_option doc.verso true
+
 /-!
 # Gauges after transferring a power of a Hecke operator
 
@@ -20,8 +22,8 @@ the Hecke operator itself need not preserve the source gauge. The ultrametric in
 permits finite linear combinations with integral coefficients without a factor for the
 number of terms.
 
-This is the iteration step of `New.Data.IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow`
-in [`ValuationAtNonSplitPrimes.lean` of lsernau/grh-lean][short-proof].
+This is the iteration step of the source's iterated gauge bound for scaled Hecke operator powers on
+weak chain data in [`ValuationAtNonSplitPrimes.lean` of lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean
 -/
@@ -33,13 +35,13 @@ open scoped NNReal
 
 namespace TauCeti.ThetaLift
 
-/-- A gauge bound for a finite combination of transferred chains. `C j x` is the prefix of
-length `j` for datum `x`, and `B j x` is the last lift of the next prefix after transferring one
-copy of the source operator `Y`. If the changed step increases the gauge by at most `p ^ (r j)`
-on the preceding prefix image, the combination after `Y ^ n` has gauge at most
-`p ^ (∑ j < n, r j)` times the input gauge. For a marked Hecke product the exponent `r j` is the sum
-of its transfer cost and the local lift's loss. The coefficient hypothesis expresses contraction in
-the target gauge; it holds for integral coefficients in a prime-adic gauge. -/
+/-- A gauge bound for a finite combination of transferred chains. $`C(j, x)` is the prefix of length
+$`j` for datum $`x`, and $`B(j, x)` is the last lift of the next prefix after transferring one copy
+of the source operator {lean}`Y`. If the changed step increases the gauge by at most $`p^{r j}` on
+the preceding prefix image, the combination after $`Y^n` has gauge at most
+{lean}`p ^ (∑ j < n, r j)` times the input gauge. For a marked Hecke product the exponent $`r(j)` is
+the sum of its transfer cost and the local lift's loss. The coefficient hypothesis expresses
+contraction in the target gauge; it holds for integral coefficients in a prime-adic gauge. -/
 theorem gauge_sum_comp_pow_le {R X : Type*} [Semiring R] {V : ℕ → Type*}
     [∀ j, AddCommMonoid (V j)] [∀ j, Module R (V j)] {n : ℕ}
     (C : ∀ j, X → V 0 →ₗ[R] V j) (Y : Module.End R (V 0))

@@ -9,19 +9,23 @@ public import TauCeti.LinearAlgebra.Matrix.Colength
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.DivisorConstant
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Colength from the two end factors of an edge Hecke matrix
 
 The pairing between the two split images of an edge restriction is followed and preceded by
 square factors on the origin coordinates. When both determinants divide the same power of the
-cycle's square root of `p`, together they cost only that many powers of `p`. Combining this
-with the middle pairing's coverage bound gives the `3 * divisorConstant + θ * m` budget.
+cycle's square root of $`p`, together they cost only that many powers of $`p`. Combining this
+with the middle pairing's coverage bound gives the budget $`3 D + \theta m`, where $`D` is
+{name}`TauCeti.FrobeniusCycle.divisorConstant`.
 
-This comparison is the determinant step of `exists_colengthDvd_range_pairingMap_mul_edgeRestriction`
-in the `New.FrobeniusCycle` namespace of
-[lsernau/grh-lean, `New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean`][short-proof].
+This comparison is the determinant step of
+[New.FrobeniusCycle.exists\_colengthDvd\_range\_pairingMap\_mul\_edgeRestriction][grh-1080] in
+[lsernau/grh-lean, New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
+[grh-1080]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean#L1080
 -/
 
 public section
@@ -30,11 +34,11 @@ open Matrix Submodule Pointwise
 
 namespace TauCeti.FrobeniusCycle
 
-/-- Suppose the product of the two end determinants divides `w ^ (2 * d)` (for instance if
-both divide `w ^ d`), and the middle image together with the span of `s` contains `p ^ c`
-times the full coordinate module. The end factors cost `d` powers of `p` together; the middle
-costs `c` per coordinate and `m` per extra generator modulo `p ^ m`. With the indicated bounds
-on these costs, the factored matrix has the edge Hecke exponent bound. -/
+/-- Suppose the product of the two end determinants divides $`w^{2 \cdot d}` (for instance if both
+divide $`w^d`), and the middle image together with the span of {lean}`s` contains $`p^c` times the
+full coordinate module. The end factors cost {lean}`d` powers of {name}`p` together; the middle
+costs {lean}`c` per coordinate and {lean}`m` per extra generator modulo $`p^m`. With the indicated
+bounds on these costs, the factored matrix has the edge Hecke exponent bound. -/
 theorem exists_colengthDvd_edge_mul_of_le_sup_span
     {W R ι : Type*} [CommRing W] [IsLocalRing W] [CommRing R] [PreValuationRing R]
     [Fintype ι] [DecidableEq ι] {N : ℕ} (T : FrobeniusCycle W R N) {k n r : ℕ}

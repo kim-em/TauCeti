@@ -6,31 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The denominator error of a theta-lift chain
 
-The common odd-class multiplier and `g`, the product of the orders of the chosen finite general
+The common odd-class multiplier and $`g`, the product of the orders of the chosen finite general
 linear groups, contribute to the primewise denominator error. The rank and weight-gap estimates
 allow the logarithmically weighted sum of this error to fit a polynomial budget, for any finite
 set of primes on which the two inputs fit their budgets.
 
 ## Main results
 
-* `TauCeti.ThetaLift.denominatorError_of_not_prime`: nonprime indices contribute nothing.
-* `TauCeti.ThetaLift.sum_denominatorError_mul_log_le`: with spacing parameter `t = 5r` and half-gap
-  `r⁸`, the `log p`-weighted sum over a finite set `S` is at most `x ^ 4000`, when `2 ≤ x`,
-  `f ≤ x ^ 12`, `r ≤ 3x ^ 5` and the two inputs fit their budgets on `S`.
+* {forward}`TauCeti.ThetaLift.denominatorError_of_not_prime`: nonprime indices contribute nothing.
+* {forward}`TauCeti.ThetaLift.sum_denominatorError_mul_log_le`: with spacing parameter $`t = 5r` and
+  half-gap $`r^8`, the $`\log p`-weighted sum over a finite set $`S` is at most $`x^{4000}`, when
+  $`2 \le x`, $`f \le x^{12}`, $`r \le 3x^5` and the two inputs fit their budgets on $`S`.
 
 ## Provenance
 
-* The coefficients and budget follow `New.Selmer.denominatorError` and
-  `New.Selmer.isNegligible_denominatorError` in `FirstOrder/TraceRelations.lean` and
-  `FitTwistsExist.lean` under `grh/src/New/Congruences/` of
-  [grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`; the `log p`-weighted
-  group-order estimate is `New.Selmer.sum_padicValNat_mul_log_le` there.
+* The coefficients and budget follow {forward}`New.Selmer.denominatorError` and the source's
+  negligibility lemma for the denominator error in [FirstOrder/TraceRelations.lean][TraceRelations]
+  and
+  [FitTwistsExist.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Congruences/FitTwistsExist.lean)
+  under
+  [grh/src/New/Congruences/](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New/Congruences)
+  of [grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1]; the
+  $`\log p`-weighted group-order estimate is the source's lemma bounding the $`\log p`-weighted sum
+  of $`p`-adic valuations there.
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #48623](https://github.com/TauCetiProject/TauCeti/pull/48623).
+
+[TraceRelations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/TraceRelations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -39,10 +49,10 @@ open Real
 
 namespace TauCeti.ThetaLift
 
-/-- The denominator error at `p` from the common odd-class multiplier `o` and the product `g` of
-the orders of the chosen finite general linear groups. The chain has `f` infinite places, spacing
-parameter `t` (consecutive ranks differ by `t + 1`), and half-gap `h`. The error is a
-combination of natural prime multiplicities. -/
+/-- The denominator error at {lean}`p` from the common odd-class multiplier {lean}`o` and the
+product {lean}`g` of the orders of the chosen finite general linear groups. The chain has {lean}`f`
+infinite places, spacing parameter {lean}`t` (consecutive ranks differ by $`t + 1`), and half-gap
+{lean}`h`. The error is a combination of natural prime multiplicities. -/
 def denominatorError (f t h o g p : ℕ) : ℕ :=
   t * o.factorization p + (8 * f * t + 2 + ((4 * t + 1) * h ^ 22 + h)) * g.factorization p
 
@@ -90,10 +100,11 @@ private theorem denominatorError_coeff_bounds {f r : ℕ} {x : ℝ} (hx : 2 ≤ 
     _ = x ^ 1248 := by rw [← pow_add]
     _ ≤ _ := pow_le_pow_right₀ hx₁ (by decide)
 
-/-- With spacing parameter `t = 5r` and half-gap `r⁸`, the `log p`-weighted sum of denominator
-errors over `S` is at most `x ^ 4000`, provided `2 ≤ x`, `f ≤ x ^ 12`, `r ≤ 3x ^ 5`, and the
-`log p`-weighted multiplicities of `o` and of `g` on `S` are at most `x ^ 2000` and `x ^ 32`.
-Since the latter sum is at most `log g`, the bound `log g ≤ x ^ 32` suffices for every `S`. -/
+/-- With spacing parameter $`t = 5r` and half-gap $`r^8`, the $`\log p`-weighted sum of denominator
+errors over {lean}`S` is at most $`x^{4000}`, provided $`2 \le x`, $`f \le x^{12}`, $`r \le 3x^5`,
+and the $`\log p`-weighted multiplicities of {lean}`o` and of {lean}`g` on {lean}`S` are at most
+$`x^{2000}` and $`x^{32}`. Since the latter sum is at most {lean}`log g`, the bound
+{lean}`log g ≤ x ^ 32` suffices for every {lean}`S`. -/
 theorem sum_denominatorError_mul_log_le (S : Finset ℕ) {f r o g : ℕ} {x : ℝ}
     (hx : 2 ≤ x) (hf : (f : ℝ) ≤ x ^ 12) (hr : (r : ℝ) ≤ 3 * x ^ 5)
     (ho : ∑ p ∈ S, (o.factorization p : ℝ) * log p ≤ x ^ 2000)

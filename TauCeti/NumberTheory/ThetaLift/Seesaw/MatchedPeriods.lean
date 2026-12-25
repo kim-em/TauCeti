@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Proportional periods from matching kernels
 
@@ -22,8 +24,8 @@ Only the transposed period vector has to be linear in the polynomial datum.
 ## Attribution
 
 The seesaw argument goes back to Kudla (1984). For an earlier formalization see
-`New.Exchange.IsSeesawMatched` and `New.Exchange.seesaw_periods` in
-[grh-lean](https://github.com/lsernau/grh-lean), `grh/src/Lib/Weil/Seesaw.lean`.
+the source's predicate New.Exchange.IsSeesawMatched and the source's seesaw period lemma in
+[grh-lean](https://github.com/lsernau/grh-lean), [grh/src/Lib/Weil/Seesaw.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Seesaw.lean).
 Here we work with an abstract spanning set and families of weighted kernels.
 -/
 
@@ -39,7 +41,7 @@ variable {X Y J : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 /-- Suppose a spanning set of data admits matching weighted kernels on the reversed
 product. Their periods come from applying a common linear functional to translated
 periods whose weighted sums are pointwise proportional to a fixed vector.
-Then a *single* scalar per datum works for all coordinates of the transposed period vector,
+Then a _single_ scalar per datum works for all coordinates of the transposed period vector,
 even when the test sets differ or the comparison vector vanishes. -/
 theorem exists_period_scalar_of_matching_span {𝕜 : Type*} [NormedField 𝕜] [NormedSpace ℝ 𝕜]
     {P : Type*} [AddCommMonoid P] [Module 𝕜 P]

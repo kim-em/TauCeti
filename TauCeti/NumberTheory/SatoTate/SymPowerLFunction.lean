@@ -10,47 +10,52 @@ public import TauCeti.NumberTheory.SatoTate.WeylCriterion
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GoodPrimes.Counting
 import TauCeti.NumberTheory.EulerProduct.PrimeSum
 import TauCeti.RepresentationTheory.SU2.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sato–Tate theorem from the symmetric-power `L`-functions
+# The Sato–Tate theorem from the symmetric-power $`L`-functions
 
-Let `E` be an elliptic curve over `ℚ` with Frobenius angles `θ_p ∈ [0, π]` at its good primes. In
-the unitary normalization the `m`-th symmetric power of `E` has Satake parameters
-`e^{i(2j - m)θ_p}`, `0 ≤ j ≤ m`, at a good prime `p`, and its partial `L`-function over the good
-primes is the Euler product
+Let $`E` be an elliptic curve over $`\mathbb{Q}` with Frobenius angles $`\theta_p \in [0, \pi]` at
+its good primes. In the unitary normalization the $`m`-th symmetric power of $`E` has Satake
+parameters $`e^{i(2j - m)\theta_p}`, $`0 \le j \le m`, at a good prime $`p`, and its partial
+$`L`-function over the good primes is the Euler product
 
-`L^S(Sym^m E, s + m/2) = ∏_{p good} symPowerEulerFactor m (e^{iθ_p}) (e^{-iθ_p}) (p^{-s})⁻¹`,
+$`L^S(\operatorname{Sym}^m E, s + m/2) = \prod_{p \text{ good}} \operatorname{symPowerEulerFactor}(m, e^{i\theta_p}, e^{-i\theta_p}, p^{-s})^{-1}`,
 
-convergent on `Re s > 1`. This file proves Serre's reduction of the Sato–Tate theorem to the
-analytic behaviour of these Euler products: if, for every `m ≥ 1`, the Euler product extends to a
-function holomorphic and nonvanishing at every point of the closed half-plane `Re s ≥ 1`, then the
-Frobenius angles of `E` are equidistributed for `(2/π) sin² θ dθ`.
+convergent on $`\operatorname{Re} s > 1`. This file proves Serre's reduction of the Sato–Tate
+theorem to the analytic behaviour of these Euler products: if, for every $`m \ge 1`, the Euler
+product extends to a function holomorphic and nonvanishing at every point of the closed half-plane
+$`\operatorname{Re} s \ge 1`, then the Frobenius angles of $`E` are equidistributed for
+$`(2/\pi) \sin^2 \theta \, d\theta`.
 
-The character of `Sym^m` at the Frobenius class is `∑_j e^{i(2j - m)θ_p} = U_m(cos θ_p)`, so
-`TauCeti.tendsto_sum_primesLE_mul_log_div_of_hasProd_inv_prod_one_sub` with `c = 0` gives
-`∑_{p ≤ x good} U_m(cos θ_p) = o(x / log x)`. By the prime number theorem the number of good
-primes up to `x` is `x / log x + o(x / log x)`
-(`WeierstrassCurve.tendsto_card_goodReductionPrimes_mul_log_div`), so the averages of
-`U_m(cos θ_p)` tend to `0`, and the Weyl criterion
-`WeierstrassCurve.tendsto_frobeniusAngle_average_iff` concludes.
+The character of $`\operatorname{Sym}^m` at the Frobenius class is
+$`\sum_j e^{i(2j - m)\theta_p} = U_m(\cos \theta_p)`, so
+{name}`TauCeti.tendsto_sum_primesLE_mul_log_div_of_hasProd_inv_prod_one_sub` with $`c = 0` gives
+$`\sum_{p \le x \text{ good}} U_m(\cos \theta_p) = o(x / \log x)`. By the prime number theorem the
+number of good primes up to $`x` is $`x / \log x + o(x / \log x)`
+({name}`WeierstrassCurve.tendsto_card_goodReductionPrimes_mul_log_div`), so the averages of
+$`U_m(\cos \theta_p)` tend to $`0`, and the Weyl criterion
+{name}`WeierstrassCurve.tendsto_frobeniusAngle_average_iff` concludes.
 
 For a non-CM elliptic curve the hypothesis follows from the potential automorphy of its symmetric
 powers, through Brauer's induction theorem and the analytic properties of automorphic
-`L`-functions; it is not proved here.
+$`L`-functions; it is not proved here.
 
 ## Main results
 
-* `WeierstrassCurve.tendsto_chebyshevU_average_of_hasProd_symPowerEulerFactor`: holomorphy and
-  nonvanishing of the `m`-th symmetric-power Euler product on `Re s ≥ 1` give
-  `(1 / #{p ≤ x good}) ∑_{p ≤ x good} U_m(cos θ_p) → 0`.
-* `WeierstrassCurve.tendsto_frobeniusAngle_average_of_hasProd_symPowerEulerFactor`: the Sato–Tate
-  equidistribution of the Frobenius angles, assuming that holomorphy and nonvanishing for every
-  `m ≥ 1`.
+* {forward}`WeierstrassCurve.tendsto_chebyshevU_average_of_hasProd_symPowerEulerFactor`: holomorphy
+  and nonvanishing of the $`m`-th symmetric-power Euler product on $`\operatorname{Re} s \ge 1` give
+  $`\frac{1}{\#\{p \le x \text{ good}\}} \sum_{p \le x \text{ good}} U_m(\cos \theta_p) \to 0`.
+* {forward}`WeierstrassCurve.tendsto_frobeniusAngle_average_of_hasProd_symPowerEulerFactor`: the
+  Sato–Tate equidistribution of the Frobenius angles, assuming that holomorphy and nonvanishing for
+  every $`m \ge 1`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, §§24.2 and 24.5.
-* J.-P. Serre, *Abelian `l`-adic representations and elliptic curves*, Chapter I, Appendix.
+* K. S. Kedlaya, _Notes on analytic number theory_, §§24.2 and 24.5.
+* J.-P. Serre, _Abelian $`l`-adic representations and elliptic curves_, Chapter I, Appendix.
 -/
 
 public section
@@ -62,8 +67,8 @@ namespace WeierstrassCurve
 
 variable (E : WeierstrassCurve ℚ)
 
-/-- The unitary Satake parameters `e^{ijθ_p} e^{-i(m-j)θ_p} = e^{i(2j - m)θ_p}` of `Sym^m E` at a
-good prime `p`, and `0` at a bad prime. -/
+/-- The unitary Satake parameters $`e^{ij\theta_p} e^{-i(m-j)\theta_p} = e^{i(2j - m)\theta_p}` of
+$`\operatorname{Sym}^m E` at a good prime {lean}`p`, and $`0` at a bad prime. -/
 private noncomputable def symPowerSatake (m : ℕ) (p : Nat.Primes) (j : Fin (m + 1)) : ℂ :=
   {p | E.HasGoodReductionAt p}.indicator (fun p ↦
     cexp (E.frobeniusAngle p * I) ^ (j : ℕ) * cexp (-(E.frobeniusAngle p * I)) ^ (m - j)) p
@@ -86,8 +91,8 @@ private lemma inv_prod_one_sub_symPowerSatake (m : ℕ) (s : ℂ) (p : Nat.Prime
     simp [symPowerSatake, Set.indicator_of_mem hp]
   · simp [symPowerSatake, Set.indicator_of_notMem hp, Set.mulIndicator_of_notMem hp]
 
-/-- The sum of the parameters of `Sym^m E` over the primes up to `x` is the sum of the characters
-`U_m(cos θ_p)` over the good primes up to `x`. -/
+/-- The sum of the parameters of $`\operatorname{Sym}^m E` over the primes up to {lean}`x` is the
+sum of the characters $`U_m(\cos \theta_p)` over the good primes up to {lean}`x`. -/
 private lemma sum_primesLE_sum_symPowerSatake (m x : ℕ) :
     ∑ p ∈ ((Nat.primesLE x).subtype Nat.Prime : Finset Nat.Primes), ∑ j, E.symPowerSatake m p j =
       ((∑ p ∈ E.goodReductionPrimes x,
@@ -110,12 +115,12 @@ private lemma sum_primesLE_sum_symPowerSatake (m x : ℕ) :
 variable [E.IsElliptic]
 
 variable {E} in
-/-- **The averages of a symmetric-power character from its `L`-function.** If the Euler product
-over the good primes of the `m`-th symmetric power of `E`, in the unitary normalization
-`∏_{p good} symPowerEulerFactor m (e^{iθ_p}) (e^{-iθ_p}) (p^{-s})⁻¹` (that is,
-`L^S(Sym^m E, s + m/2)`), is a function `L` holomorphic and nonvanishing at every point of the
-closed half-plane `Re s ≥ 1`, then the averages of `U_m(cos θ_p)` over the good primes `p ≤ x`
-tend to `0`. -/
+/-- *The averages of a symmetric-power character from its {lean}`L`-function.* If the Euler product
+over the good primes of the {lean}`m`-th symmetric power of {lean}`E`, in the unitary normalization
+$`\prod_{p \text{ good}} \operatorname{symPowerEulerFactor}(m, e^{i\theta_p}, e^{-i\theta_p}, p^{-s})^{-1}`
+(that is, $`L^S(\operatorname{Sym}^m E, s + m/2)`), is a function {lean}`L` holomorphic and
+nonvanishing at every point of the closed half-plane $`\operatorname{Re} s \ge 1`, then the averages
+of $`U_m(\cos \theta_p)` over the good primes $`p \le x` tend to $`0`. -/
 theorem tendsto_chebyshevU_average_of_hasProd_symPowerEulerFactor {m : ℕ} {L : ℂ → ℂ}
     (hL : ∀ s : ℂ, 1 ≤ s.re → AnalyticAt ℂ L s) (hL0 : ∀ s : ℂ, 1 ≤ s.re → L s ≠ 0)
     (hprod : ∀ s : ℂ, 1 < s.re → HasProd (fun p : Nat.Primes ↦
@@ -145,12 +150,14 @@ theorem tendsto_chebyshevU_average_of_hasProd_symPowerEulerFactor {m : ℕ} {L :
   rw [Pi.div_apply, mul_div_assoc, mul_div_assoc (#(E.goodReductionPrimes x) : ℝ)]
   exact mul_div_mul_right _ _ ht
 
-/-- **The Sato–Tate theorem from the symmetric-power `L`-functions** (Kedlaya, Theorem 24.5;
-Serre). Suppose that for every `m ≥ 1` the Euler product over the good primes of the `m`-th
-symmetric power of `E` in the unitary normalization,
-`∏_{p good} symPowerEulerFactor m (e^{iθ_p}) (e^{-iθ_p}) (p^{-s})⁻¹`, is a function holomorphic
-and nonvanishing at every point of the closed half-plane `Re s ≥ 1`. Then the Frobenius angles of
-`E` are equidistributed in `[0, π]` for the measure `(2/π) sin² θ dθ`. -/
+/-- *The Sato–Tate theorem from the symmetric-power $`L`-functions* (Kedlaya, Theorem 24.5; Serre).
+Suppose that for every $`m \ge 1` the Euler product over the good primes of the $`m`-th symmetric
+power of {lean}`E` in the unitary normalization,
+$`\prod_{p \text{ good}} \operatorname{symPowerEulerFactor}(m, e^{i\theta_p}, e^{-i\theta_p}, p^{-s})^{-1}`,
+is a function holomorphic and nonvanishing at every point of the closed half-plane
+$`\operatorname{Re} s \ge 1`. Then the Frobenius angles of {lean}`E` are equidistributed in
+$`[0, \pi]` for the measure $`(2/\pi) \sin^2 \theta \, d\theta`.
+-/
 theorem tendsto_frobeniusAngle_average_of_hasProd_symPowerEulerFactor
     (h : ∀ m : ℕ, m ≠ 0 → ∃ L : ℂ → ℂ, (∀ s : ℂ, 1 ≤ s.re → AnalyticAt ℂ L s ∧ L s ≠ 0) ∧
       ∀ s : ℂ, 1 < s.re → HasProd (fun p : Nat.Primes ↦

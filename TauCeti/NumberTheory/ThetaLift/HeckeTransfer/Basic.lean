@@ -14,17 +14,21 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.LinearMap.ScaledTransfer
 
+set_option doc.verso true
+
 /-!
 # Clearing powers in triangular Hecke transfers
 
-For residue norm `q = (p ^ h) ^ 2`, the triangular Hecke transfer at index `i` comes with
-scalar `(p ^ h)^((t + 1) * i) * q^(i.choose 2)`. The bound `r ≤ t` permits using a single
-clearing power for all indices `i ≤ r`. Over a chain of lifts the exponents add, and if the
+For residue norm $`q = (p^h)^2`, the triangular Hecke transfer at index $`i` comes with
+scalar $`(p^h)^{(t + 1) i} \cdot q^{\binom{i}{2}}`. The bound $`r \le t` permits using a single
+clearing power for all indices $`i \le r`. Over a chain of lifts the exponents add, and if the
 single-step coefficients are shared across a family of lifts, so are the final coefficients.
 
-The powers and transfer identity follow `New.Data.pow_mul_pow_choose_two_dvd` and
-`New.Data.IsWeakChainDatum.exists_sum_heckeSplit_chain_eq_pow_smul` in
-`New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean` of lsernau/grh-lean (`72fead1`).
+The powers and transfer identity follow the source's divisibility lemma for a power times a power
+with binomial exponent $`\binom{i}{2}` and the source's lemma expressing the sum over a Hecke split
+chain of a weak chain datum as a power scalar multiple in
+[New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -33,8 +37,8 @@ open Finset Submodule
 
 namespace TauCeti
 
-/-- If the residue degree `2 * h` is bounded by `f`, the coefficient at index `i ≤ r ≤ t`
-of the lower Hecke polynomial after rescaling divides the common clearing power. -/
+/-- If the residue degree $`2 \cdot h` is bounded by {lean}`f`, the coefficient at index
+$`i \le r \le t` of the lower Hecke polynomial after rescaling divides the common clearing power. -/
 theorem heckeTransferScalar_dvd_pow {M : Type*} [Monoid M] (p : M) {h f i r t : ℕ}
     (hf : 2 * h ≤ f) (hi : i ≤ r) (hr : r ≤ t) :
     (p ^ h) ^ ((t + 1) * i) * ((p ^ h) ^ 2) ^ i.choose 2 ∣ p ^ (f * r * t) := by
@@ -53,10 +57,10 @@ theorem heckeTransferScalar_dvd_pow {M : Type*} [Monoid M] (p : M) {h f i r t : 
     _ = (2 * h) * r * t := by ring
     _ ≤ f * r * t := by gcongr
 
-/-- Transfer the Hecke operator of index `r` through `n` lifts. Each step has a triangular
-identity for all `i ≤ r` with one family of coefficients shared over the parameter `x`.
-After clearing powers, the composite still has coefficients independent of `x` (and of the
-input vector), with indices at most `r` and total exponent `n * (f * r * t)`. -/
+/-- Transfer the Hecke operator of index {lean}`r` through {lean}`n` lifts. Each step has a
+triangular identity for all $`i \le r` with one family of coefficients shared over the parameter
+$`x`. After clearing powers, the composite still has coefficients independent of $`x` (and of the
+input vector), with indices at most {lean}`r` and total exponent $`n \cdot (f \cdot r \cdot t)`. -/
 theorem exists_sum_heckeTransfer_eq_pow_smul
     {R ι : Type*} [CommSemiring R] {V : ℕ → Type*} [∀ j, AddCommMonoid (V j)]
     [∀ j, Module R (V j)] {n h f r t : ℕ} (p : R) (hf : 2 * h ≤ f) (hr : r ≤ t)

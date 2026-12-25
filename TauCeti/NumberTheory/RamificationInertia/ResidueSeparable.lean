@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Ideal.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue separability under a group action
@@ -16,13 +19,13 @@ the residue extension at an ideal with the residue extension at the translated i
 Consequently separability of the residue extension is invariant under translation.
 
 Thus separability at one prime suffices throughout its group orbit. No primality or maximality is
-assumed, since `Algebra.IsSeparable` is defined over arbitrary commutative base rings: the
+assumed, since {name}`Algebra.IsSeparable` is defined over arbitrary commutative base rings: the
 translated ideal has the same contraction, and translation induces an isomorphism of the quotient
 algebras over it.
 
 ## Main result
 
-* `Ideal.Quotient.isSeparable_smul`: residue separability is preserved by translation.
+* {forward}`Ideal.Quotient.isSeparable_smul`: residue separability is preserved by translation.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace Ideal
 variable {A B G : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
-/-- Separability of `B ⧸ Q` over `A ⧸ Q.under A` is preserved when the ideal `Q` is translated by
-a group action that fixes the base ring. -/
+/-- Separability of $`B / Q` over {lean}`A ⧸ Q.under A` is preserved when the ideal {lean}`Q` is
+translated by a group action that fixes the base ring. -/
 theorem Quotient.isSeparable_smul (Q : Ideal B) (σ : G)
     [Algebra.IsSeparable (A ⧸ Q.under A) (B ⧸ Q)] :
     Algebra.IsSeparable (A ⧸ (σ • Q).under A) (B ⧸ σ • Q) := by

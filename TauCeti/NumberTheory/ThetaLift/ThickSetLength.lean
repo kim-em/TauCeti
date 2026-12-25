@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Complex.ExponentialBounds
 
+set_option doc.verso true
+
 /-!
 # The relation length of a thick set for theta chains
 
@@ -15,7 +17,7 @@ The length of the forbidden relations has to be long enough for the local congru
 argument, but short enough for the construction of a dense thick set. The explicit
 choice below bounds both logarithmic depth thresholds and grows at most logarithmically
 with the scale, uniformly in the ranks and host size. The local depth requirement
-is the one used in Levent Alpöge's formal proof of GRH, in `GlobalTheory.depth_spec`.
+is the one used in Levent Alpöge's formal proof of GRH, in the source's depth specification lemma.
 -/
 
 public section
@@ -25,8 +27,8 @@ open scoped Topology
 
 namespace TauCeti.ThetaLift
 
-/-- The even length used when excluding short relations in a thick set at scale `x`
-with accuracy exponent `ε`. -/
+/-- The even length used when excluding short relations in a thick set at scale {lean}`x`
+with accuracy exponent {lean}`ε`. -/
 noncomputable def thickSetLength (x ε : ℝ) : ℕ :=
   10 * ⌈405 * log x⌉₊ + 2 * ⌈30 / ε⌉₊ + 22
 
@@ -34,7 +36,7 @@ noncomputable def thickSetLength (x ε : ℝ) : ℕ :=
 theorem thickSetLength_def (x ε : ℝ) :
     thickSetLength x ε = 10 * ⌈405 * log x⌉₊ + 2 * ⌈30 / ε⌉₊ + 22 := (rfl)
 
-/-- The thick-set relation length is at least `22`, including at scales where the
+/-- The thick-set relation length is at least $`22`, including at scales where the
 logarithmic terms round to zero. -/
 theorem le_thickSetLength (x ε : ℝ) : 22 ≤ thickSetLength x ε := by
   rw [thickSetLength_def]
@@ -56,7 +58,7 @@ private theorem ceil_logb_le_thickSetTerm {b x z : ℝ} (hb : 1 < b) (hx : 0 < x
   ring
 
 /-- The relation length accommodates the base-ten congruence depth threshold
-for source rank `k` and chain length `m`. -/
+for source rank {lean}`k` and chain length {lean}`m`. -/
 theorem congruenceDepth_le_thickSetLength {x ε : ℝ} {k m : ℕ} (hx : 0 < x)
     (hk : (k : ℝ) / m ≤ x ^ (405 * log 10 - 2 * ε)) :
     2 * ⌈logb 10 (k * x ^ (2 * ε) / m)⌉₊ + 2 ≤ thickSetLength x ε := by
@@ -69,7 +71,7 @@ theorem congruenceDepth_le_thickSetLength {x ε : ℝ} {k m : ℕ} (hx : 0 < x)
   omega
 
 /-- The relation length accommodates the base-five orbit threshold for host group size
-`A`, final column rank `N` and chain length `m`. -/
+{lean}`A`, final column rank {lean}`N` and chain length {lean}`m`. -/
 theorem orbitDepth_le_thickSetLength {x ε : ℝ} {m A N : ℕ} (hx : 0 < x)
     (hA : (A : ℝ) ≤ x ^ (3 : ℝ)) (hN : (N : ℝ) ≤ x ^ (403 : ℝ)) :
     10 * ⌈logb 5 ((A : ℝ) * N / m)⌉₊ + 20 ≤ thickSetLength x ε := by
@@ -87,9 +89,10 @@ theorem orbitDepth_le_thickSetLength {x ε : ℝ} {m A N : ℕ} (hx : 0 < x)
   rw [thickSetLength_def]
   omega
 
-/-- At thick-set density `δ ≥ x⁻ᵋ`, the depth threshold `k xᵋ / (m δ)` is reached by
-some power of `ℓ - 1` within the available relation length. This applies to every
-prime `ℓ ≥ 11`; primality is not needed for the power comparison. -/
+/-- At thick-set density $`\delta \ge x^{-\varepsilon}`, the depth threshold
+$`k x^{\varepsilon} / (m \delta)` is reached by some power of $`\mathcal{l} - 1` within the
+available relation length. This applies to every prime $`\mathcal{l} \ge 11`; primality is not
+needed for the power comparison. -/
 theorem exists_congruenceDepth_le_thickSetLength {x ε δ : ℝ} {k m ℓ : ℕ}
     (hx : 0 < x) (hδ : x ^ (-ε) ≤ δ) (hℓ : 11 ≤ ℓ)
     (hk : (k : ℝ) / m ≤ x ^ (405 * log 10 - 2 * ε)) :
@@ -129,8 +132,8 @@ theorem thickSetLength_le {x ε : ℝ} (hx : 1 ≤ x) :
   push_cast
   linarith
 
-/-- The thick-set relation length is eventually at most `C * log x` for every `C > 4050`.
-The threshold may depend on `ε` but not on any ranks or field degrees. -/
+/-- The thick-set relation length is eventually at most $`C \cdot \log x` for every $`C > 4050`.
+The threshold may depend on {lean}`ε` but not on any ranks or field degrees. -/
 theorem eventually_thickSetLength_le_mul_log (ε : ℝ) {C : ℝ} (hC : 4050 < C) :
     ∀ᶠ x : ℝ in atTop, (thickSetLength x ε : ℝ) ≤ C * log x := by
   filter_upwards [eventually_ge_atTop (1 : ℝ), tendsto_log_atTop.eventually_ge_atTop

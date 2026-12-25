@@ -19,59 +19,72 @@ import Mathlib.Algebra.CharP.CharAndCard
 import Mathlib.Data.Nat.Prime.Int
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Data.ZMod.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius cycles, letter matrices, depth and defect
 
-Let `W` be a local ring and `R` a commutative ring. A *Frobenius cycle* with `N` letters is a
-family of ring maps `ι s : W →+* R`, `s : ZMod N`, each congruent modulo a prime `p` to the
-`P`-th power of the one before, `P = p ^ e ≥ 5`, where the residue field of `W` has
-`q = P ^ N` elements; the letters carry alternating parities, and `R` contains a square root
-`w` of `p`. An element `g` of `GL_k(W)` has at each letter `s` the matrix `g_s`: `ι s` of `g` if
-`s` is even, `ι s` of the inverse transpose of `g` if `s` is odd.
+Let $`W` be a local ring and $`R` a commutative ring. A _Frobenius cycle_ with $`N` letters is a
+family of ring maps $`\iota s` from $`W` to $`R`, $`s \in \mathbb{Z}/N\mathbb{Z}`, each congruent
+modulo a prime {forward (full := TauCeti.FrobeniusCycle.p)}`p` to the
+{forward (full := TauCeti.FrobeniusCycle.P)}`P`-th power of the one before, $`P = p^e \ge 5`, where
+the residue field of $`W` has $`q = P^N` elements; the letters carry alternating parities, and $`R`
+contains a square root {forward (full := TauCeti.FrobeniusCycle.w)}`w` of
+{forward (full := TauCeti.FrobeniusCycle.p)}`p`. An element $`g` of $`\operatorname{GL}_k(W)` has at
+each letter $`s` the matrix $`g_s`: $`\iota s` of $`g` if $`s` is even, $`\iota s` of the inverse
+transpose of $`g` if $`s` is odd.
 
-These data serve forms in variables `x (b, s)`, `b : Fin k`, one block of `k` variables for each
-letter `s`: the columns of the letter matrix `g_s` prescribe the substitution of `g` in the
-variables of the letter `s` (the twisted action, in
-`TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms`), and depth and defect measure the
-exponents `β : Fin k × ZMod N →₀ ℕ` of the monomials of the resulting forms. The depth for a split
-`r` of the indices counts the degree in the deep variables; the defect along a pair of indices
-`(a, a')` at a reference letter `i` is the weighted degree for the defect weights. The comparison
-of the letter matrices with the Levi and parahoric subgroups of `GL_k(W)` is in
-`TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Parahoric`.
+These data serve forms in variables $`x(b, s)`, $`b \in \operatorname{Fin}(k)`, one block of $`k`
+variables for each letter $`s`: the columns of the letter matrix $`g_s` prescribe the substitution
+of $`g` in the variables of the letter $`s` (the twisted action, in
+{module -checked}`TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms`), and depth and defect
+measure the exponents $`\beta`, finitely supported functions from
+$`\operatorname{Fin}(k) \times \mathbb{Z}/N\mathbb{Z}` to $`\mathbb{N}` of the monomials of the
+resulting forms. The depth for a split $`r` of the indices counts the degree in the deep variables;
+the defect along a pair of indices $`(a, a')` at a reference letter $`i` is the weighted degree for
+the defect weights. The comparison of the letter matrices with the Levi and parahoric subgroups of
+$`\operatorname{GL}_k(W)` is in
+{module -checked}`TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Parahoric`.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusCycle W R N`: a Frobenius cycle with `N` letters; `P` and `q` are its power
-  and the size of the residue field.
-* `TauCeti.FrobeniusCycle.map`: the cycle obtained by composing the letter maps with a ring map
-  `R →+* S`.
-* `TauCeti.FrobeniusCycle.letterMatrix`: the matrix `g_s` of `g` at a letter.
-* `TauCeti.FrobeniusCycle.heightWeight`: the signed row index used to order terms by height.
-* `TauCeti.FrobeniusCycle.depth`, `TauCeti.FrobeniusCycle.defectWeight`,
-  `TauCeti.FrobeniusCycle.defect`: the degree in the deep variables, and the weights and
+* {forward}`TauCeti.FrobeniusCycle` $`W` $`R` $`N`: a Frobenius cycle with $`N` letters;
+  {forward (full := TauCeti.FrobeniusCycle.P)}`P` and
+  {forward (full := TauCeti.FrobeniusCycle.q)}`q` are its power and the size of the residue field.
+* {forward}`TauCeti.FrobeniusCycle.map`: the cycle obtained by composing the letter maps with a ring
+  map from $`R` to $`S`.
+* {forward}`TauCeti.FrobeniusCycle.letterMatrix`: the matrix $`g_s` of $`g` at a letter.
+* {forward}`TauCeti.FrobeniusCycle.heightWeight`: the signed row index used to order terms by
+  height.
+* {forward}`TauCeti.FrobeniusCycle.depth`, {forward}`TauCeti.FrobeniusCycle.defectWeight`,
+  {forward}`TauCeti.FrobeniusCycle.defect`: the degree in the deep variables, and the weights and
   weighted degree measuring the defect along a pair of indices at a letter.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.even`: a Frobenius cycle has an even number of letters.
-* `TauCeti.FrobeniusCycle.dvd_ι_of_mem_maximalIdeal`: the letter maps send the maximal ideal
-  into `p R`.
-* `TauCeti.FrobeniusCycle.defectWeight_sub_mem_Icc`,
-  `TauCeti.FrobeniusCycle.abs_defect_le`: at each letter, the weight at `posIndex` minus the
-  weight at `negIndex` lies in `[0, 3 / 2]` (it is `0` when the two indices coincide), and an
-  exponent of degree at most `d` in each letter has defect at most `2 * d` in absolute value.
+* {forward}`TauCeti.FrobeniusCycle.even`: a Frobenius cycle has an even number of letters.
+* {forward}`TauCeti.FrobeniusCycle.dvd_ι_of_mem_maximalIdeal`: the letter maps send the maximal
+  ideal into $`p R`.
+* {forward}`TauCeti.FrobeniusCycle.defectWeight_sub_mem_Icc`,
+  {forward}`TauCeti.FrobeniusCycle.abs_defect_le`: at each letter, the weight at
+  {forward (full := TauCeti.FrobeniusCycle.posIndex)}`posIndex` minus the weight at
+  {forward (full := TauCeti.FrobeniusCycle.negIndex)}`negIndex` lies in $`[0, 3 / 2]` (it is $`0`
+  when the two indices coincide), and an exponent of degree at most $`d` in each letter has defect
+  at most $`2 \cdot d` in absolute value.
 
 ## References
 
-* The formal proof whose route this follows: the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `New/UpperBound/ElementaryDivisors/TwistingData.lean` (`New.FrobeniusCycle`,
-  `New.FrobeniusCycle.letterRep` for the twisted action through the letter matrices `g_s`,
-  which are `letterMatrix` here,
-  `New.FrobeniusCycle.depth`, `New.FrobeniusCycle.defectWeight`,
-  `New.FrobeniusCycle.defectWeight_sub_mem_Icc`,
-  `New.FrobeniusCycle.abs_weight_defectWeight_le`).
+* The formal proof whose route this follows: the folder grh of https://github.com/lsernau/grh-lean
+  at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [New/UpperBound/ElementaryDivisors/TwistingData.lean][TwistingData] (the source's FrobeniusCycle
+  structure, the source's letterRep for the twisted action through the letter matrices $`g_s`, which
+  are {forward (full := TauCeti.FrobeniusCycle.letterMatrix)}`letterMatrix` here, the source's
+  depth, the source's defectWeight, the source's defectWeight_sub_mem_Icc, the source's
+  abs_weight_defectWeight_le).
+
+[TwistingData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/TwistingData.lean
 -/
 
 public section
@@ -80,34 +93,39 @@ open IsLocalRing Matrix
 
 namespace TauCeti
 
-/-- A *Frobenius cycle* with `N` letters from a local ring `W` to a commutative ring `R`: a prime
-`p`, an exponent `e` with `p ^ e ≥ 5`, ring maps `ι s : W →+* R` for the letters `s : ZMod N`,
-a parity of each letter (`isEven s`) alternating along the cycle, and `w : R` with `w ^ 2 = p`,
-such that the residue field of `W` has `(p ^ e) ^ N` elements and `ι (s + 1) y` is congruent to
-`ι s y ^ p ^ e` modulo `p` for all `s` and `y`. -/
+/-- A _Frobenius cycle_ with {lean}`N` letters from a local ring {lean}`W` to a commutative ring
+{lean}`R`: a prime {forward (full := TauCeti.FrobeniusCycle.p)}`p`, an exponent
+{forward (full := TauCeti.FrobeniusCycle.e)}`e` with $`p^e \ge 5`, ring maps $`\iota s` from $`W` to
+$`R` for the letters $`s \in \mathbb{Z}/N\mathbb{Z}`, a parity of each letter
+($`\operatorname{isEven}(s)`) alternating along the cycle, and $`w : R` with $`w^2 = p`, such that
+the residue field of {lean}`W` has $`(p^e)^N` elements and $`\iota (s + 1) y` is congruent to
+$`\iota s y^{p^e}` modulo {forward (full := TauCeti.FrobeniusCycle.p)}`p` for all $`s` and $`y`. -/
 structure FrobeniusCycle (W : Type*) [CommRing W] [IsLocalRing W] (R : Type*) [CommRing R]
     (N : ℕ) where
   /-- The prime of the cycle. -/
   p : ℕ
-  /-- `p` is prime. -/
+  /-- {name (full := TauCeti.FrobeniusCycle.p)}`p` is prime. -/
   prime : p.Prime
-  /-- The exponent: consecutive letter maps differ by the `p ^ e`-th power modulo `p`. -/
+  /-- The exponent: consecutive letter maps differ by the $`p^e`-th power modulo
+  {name (full := TauCeti.FrobeniusCycle.p)}`p`. -/
   e : ℕ
-  /-- The power `p ^ e` is at least `5`. -/
+  /-- The power $`p^e` is at least $`5`. -/
   five_le_pow : 5 ≤ p ^ e
   /-- The ring map of a letter. -/
   ι : ZMod N → W →+* R
-  /-- The parity of a letter: `true` for the even letters. -/
+  /-- The parity of a letter: {name}`true` for the even letters. -/
   isEven : ZMod N → Bool
   /-- Consecutive letters have opposite parities. -/
   isEven_add_one : ∀ s, isEven (s + 1) = !isEven s
-  /-- A square root of `p`. -/
+  /-- A square root of {name (full := TauCeti.FrobeniusCycle.p)}`p`. -/
   w : R
-  /-- `w` is a square root of `p`. -/
+  /-- {name (full := TauCeti.FrobeniusCycle.w)}`w` is a square root of
+  {name (full := TauCeti.FrobeniusCycle.p)}`p`. -/
   w_sq : w ^ 2 = p
-  /-- The residue field of `W` has `(p ^ e) ^ N` elements. -/
+  /-- The residue field of {lean}`W` has $`(p^e)^N` elements. -/
   card_residueField : Nat.card (ResidueField W) = (p ^ e) ^ N
-  /-- The Frobenius congruences: `ι (s + 1) y ≡ ι s y ^ p ^ e` modulo `p`. -/
+  /-- The Frobenius congruences: $`\iota (s + 1) y \equiv \iota s y^{p^e}` modulo
+  {name (full := TauCeti.FrobeniusCycle.p)}`p`. -/
   dvd_ι_add_one_sub_pow : ∀ s y, (p : R) ∣ ι (s + 1) y - ι s y ^ p ^ e
 
 namespace FrobeniusCycle
@@ -115,25 +133,26 @@ namespace FrobeniusCycle
 variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N : ℕ}
   (T : FrobeniusCycle W R N) {k : ℕ}
 
-/-- The power `P = p ^ e` of the Frobenius congruences. -/
+/-- The power $`P = p^e` of the Frobenius congruences. -/
 def P : ℕ := T.p ^ T.e
 
-/-- The number `q = P ^ N` of elements of the residue field. -/
+/-- The number $`q = P^N` of elements of the residue field. -/
 def q : ℕ := T.P ^ N
 
-/-- Unfolding `P`. -/
+/-- Unfolding {name}`P`. -/
 theorem P_def : T.P = T.p ^ T.e := (rfl)
 
-/-- Unfolding `q`. -/
+/-- Unfolding {name}`q`. -/
 theorem q_def : T.q = T.P ^ N := (rfl)
 
-/-- The residue field size `q` cast to a semiring is the `N`-th power of the cast of `P`. -/
+/-- The residue field size {name}`q` cast to a semiring is the {lean}`N`-th power of the cast of
+{name}`P`. -/
 theorem natCast_q {S : Type*} [Semiring S] : (T.q : S) = (T.P : S) ^ N := by
   rw [T.q_def, Nat.cast_pow]
 
-/-- The Frobenius cycle obtained by composing the letter maps with a ring map `f : R →+* S`, for
-instance the reduction modulo an ideal of `R`: the same prime, exponent and parities, the letter
-maps `f.comp (ι s)` and the square root `f w`. -/
+/-- The Frobenius cycle obtained by composing the letter maps with a ring map {lean}`f : R →+* S`,
+for instance the reduction modulo an ideal of {lean}`R`: the same prime, exponent and parities, the
+letter maps $`f \circ (\iota s)` and the square root {lean}`f T.w`. -/
 def map {S : Type*} [CommRing S] (f : R →+* S) : FrobeniusCycle W S N where
   p := T.p
   prime := T.prime
@@ -152,35 +171,37 @@ section Map
 
 variable {S : Type*} [CommRing S] (f : R →+* S)
 
-/-- `map` keeps the prime. -/
+/-- {name}`map` keeps the prime. -/
 @[simp] theorem map_p : (T.map f).p = T.p := (rfl)
 
-/-- `map` keeps the exponent. -/
+/-- {name}`map` keeps the exponent. -/
 @[simp] theorem map_e : (T.map f).e = T.e := (rfl)
 
-/-- The letter maps of `map f` are those of the cycle followed by `f`. -/
+/-- The letter maps of {forward_lean (ns := TauCeti)}`map f` are those of the cycle followed by
+{lean}`f`. -/
 @[simp] theorem map_ι (s : ZMod N) : (T.map f).ι s = f.comp (T.ι s) := (rfl)
 
-/-- `map` keeps the parities. -/
+/-- {name}`map` keeps the parities. -/
 @[simp] theorem map_isEven : (T.map f).isEven = T.isEven := (rfl)
 
-/-- The square root of `p` of `map f` is the image of that of the cycle. -/
+/-- The square root of {name}`p` of {forward_lean (ns := TauCeti)}`map f` is the image of that of
+the cycle. -/
 @[simp] theorem map_w : (T.map f).w = f T.w := (rfl)
 
-/-- `map` keeps `P`. -/
+/-- {name}`map` keeps {name}`P`. -/
 @[simp] theorem map_P : (T.map f).P = T.P := by simp only [P_def, map_p, map_e]
 
-/-- `map` keeps `q`. -/
+/-- {name}`map` keeps {name}`q`. -/
 @[simp] theorem map_q : (T.map f).q = T.q := by simp only [q_def, map_P]
 
 end Map
 
-/-- `P ≥ 5`. -/
+/-- $`P \ge 5`. -/
 theorem five_le_P : 5 ≤ T.P := by
   rw [P_def]
   exact T.five_le_pow
 
-/-- The residue field of `W` has `q` elements. -/
+/-- The residue field of {lean}`W` has {name}`q` elements. -/
 theorem card_residueField_eq_q : Nat.card (ResidueField W) = T.q := by
   rw [q_def, P_def]
   exact T.card_residueField
@@ -193,34 +214,34 @@ theorem neZero : NeZero N := by
   have h : Nat.card (ResidueField W) = 1 := T.card_residueField.trans (hpow _)
   exact not_subsingleton (ResidueField W) (Nat.card_eq_one_iff_unique.mp h).1
 
-/-- `q ≥ 5`. -/
+/-- $`q \ge 5`. -/
 theorem five_le_q : 5 ≤ T.q := by
   have := T.neZero
   rw [q_def]
   calc 5 ≤ T.P := T.five_le_P
     _ ≤ T.P ^ N := Nat.le_self_pow (NeZero.ne N) _
 
-/-- `P > 0`. -/
+/-- $`P > 0`. -/
 theorem P_pos : 0 < T.P := by
   have := T.five_le_P
   omega
 
-/-- `q > 1`. -/
+/-- $`q > 1`. -/
 theorem one_lt_q : 1 < T.q := by
   have := T.five_le_q
   omega
 
-/-- `P` remains positive after casting to a nontrivial ordered semiring. -/
+/-- {name}`P` remains positive after casting to a nontrivial ordered semiring. -/
 theorem cast_P_pos {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S] [Nontrivial S] :
     (0 : S) < T.P :=
   Nat.cast_pos.mpr T.P_pos
 
-/-- `q` remains positive after casting to a nontrivial ordered semiring. -/
+/-- {name}`q` remains positive after casting to a nontrivial ordered semiring. -/
 theorem cast_q_pos {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S] [Nontrivial S] :
     (0 : S) < T.q :=
   Nat.cast_pos.mpr (zero_lt_one.trans T.one_lt_q)
 
-/-- For every letter `s`, read in `{0, …, N - 1}`, one has `5 P ^ s ≤ q`. -/
+/-- For every letter {lean}`s`, read in $`\{0, \ldots, N - 1\}`, one has $`5 P^s \le q`. -/
 theorem five_mul_P_pow_le_q (s : ZMod N) : 5 * T.P ^ s.val ≤ T.q := by
   have := T.neZero
   rw [T.q_def]
@@ -229,11 +250,11 @@ theorem five_mul_P_pow_le_q (s : ZMod N) : 5 * T.P ^ s.val ≤ T.q := by
     _ ≤ T.P ^ N := Nat.pow_le_pow_right T.P_pos s.val_lt
 
 include T in
-/-- The residue field of `W` is finite. -/
+/-- The residue field of {lean}`W` is finite. -/
 theorem finite_residueField : Finite (ResidueField W) :=
   Nat.finite_of_card_ne_zero (by rw [T.card_residueField_eq_q]; linarith [T.five_le_q])
 
-/-- The parity of the letter `s + j` is that of `s`, flipped when `j` is odd. -/
+/-- The parity of the letter $`s + j` is that of {lean}`s`, flipped when {lean}`j` is odd. -/
 theorem isEven_add_natCast (s : ZMod N) (j : ℕ) :
     T.isEven (s + j) = (T.isEven s ^^ decide (Odd j)) := by
   induction j with
@@ -257,7 +278,7 @@ include T in
 theorem two_le_numLetters : 2 ≤ N :=
   Nat.one_lt_of_ne_zero_of_even T.neZero.ne T.even
 
-/-- The parity of every letter is determined by the parity of the letter `0`. The two cycles may
+/-- The parity of every letter is determined by the parity of the letter $`0`. The two cycles may
 have different target rings. -/
 theorem isEven_eq_of_isEven_zero_eq {S : Type*} [CommRing S] {T : FrobeniusCycle W R N}
     {T' : FrobeniusCycle W S N} (h : T.isEven 0 = T'.isEven 0) : T.isEven = T'.isEven :=
@@ -268,7 +289,7 @@ theorem isEven_eq_of_isEven_zero_eq {S : Type*} [CommRing S] {T : FrobeniusCycle
     rw [zero_add, ZMod.natCast_zmod_val] at hT hT'
     rw [hT, hT', h]
 
-/-- The exponent of a Frobenius cycle is nonzero, since `p ^ e ≥ 5`. -/
+/-- The exponent of a Frobenius cycle is nonzero, since $`p^e \ge 5`. -/
 theorem e_ne_zero : T.e ≠ 0 := fun h ↦ by
   have h5 := T.five_le_pow
   rw [h, pow_zero] at h5
@@ -286,13 +307,14 @@ theorem not_isUnit_natCast_p : ¬ IsUnit (T.p : W) := by
   intro h
   exact not_isUnit_prime_of_dvd_card hdvd (by simpa using h.map (residue W))
 
-/-- The cycle prime `p` is at most the Frobenius power `P = p ^ e`. -/
+/-- The cycle prime {name}`p` is at most the Frobenius power $`P = p^e`. -/
 theorem p_le_P : T.p ≤ T.P := by
   rw [T.P_def]
   exact Nat.le_self_pow T.e_ne_zero _
 
-/-- The prime and the exponent of a Frobenius cycle are determined by `W` and `N`: the residue
-field of `W` has `p ^ (e * N)` elements. The two cycles may have different target rings. -/
+/-- The prime and the exponent of a Frobenius cycle are determined by {lean}`W` and {lean}`N`: the
+residue field of {lean}`W` has $`p^{e \cdot N}` elements. The two cycles may have different target
+rings. -/
 theorem p_eq_and_e_eq {S : Type*} [CommRing S] (T : FrobeniusCycle W R N)
     (T' : FrobeniusCycle W S N) : T.p = T'.p ∧ T.e = T'.e := by
   have := T.neZero
@@ -302,9 +324,10 @@ theorem p_eq_and_e_eq {S : Type*} [CommRing S] (T : FrobeniusCycle W R N)
     (mul_ne_zero T'.e_ne_zero (NeZero.ne N)) hpow
   exact ⟨hp, Nat.eq_of_mul_eq_mul_right (NeZero.pos N) he'⟩
 
-/-- Two Frobenius cycles with the same letter maps, the same parity of the letter `0` and the same
-square root of `p` are equal: the prime and the exponent are determined by the size of the residue
-field (`p_eq_and_e_eq`), and the parities by that of `0` (`isEven_eq_of_isEven_zero_eq`). -/
+/-- Two Frobenius cycles with the same letter maps, the same parity of the letter $`0` and the same
+square root of {name}`p` are equal: the prime and the exponent are determined by the size of the
+residue field ({name}`p_eq_and_e_eq`), and the parities by that of $`0`
+({name}`isEven_eq_of_isEven_zero_eq`). -/
 @[ext]
 theorem ext {T T' : FrobeniusCycle W R N} (hι : T.ι = T'.ι) (hisEven : T.isEven 0 = T'.isEven 0)
     (hw : T.w = T'.w) : T = T' := by
@@ -316,7 +339,7 @@ theorem ext {T T' : FrobeniusCycle W R N} (hι : T.ι = T'.ι) (hisEven : T.isEv
   subst hp he hι hpar hw
   rfl
 
-/-- One of `2 b` and `2 b + 1` is `j` with `i - j` an even letter. -/
+/-- One of {lean}`2 * b` and {lean}`2 * b + 1` is $`j` with $`i - j` an even letter. -/
 theorem exists_div_two_eq_and_isEven_sub (i : ZMod N) (b : ℕ) :
     ∃ j : ℕ, j / 2 = b ∧ T.isEven (i - j) = true := by
   have h : T.isEven (i - (2 * b : ℕ)) = !T.isEven (i - (2 * b + 1 : ℕ)) := by
@@ -329,7 +352,8 @@ theorem exists_div_two_eq_and_isEven_sub (i : ZMod N) (b : ℕ) :
     cases h2 : T.isEven (i - ((2 * b + 1 : ℕ) : ZMod N)) <;> simp_all
   · exact ⟨2 * b, by omega, h'⟩
 
-/-- Iterating the Frobenius congruences: `ι (s + j) y ≡ ι s y ^ P ^ j` modulo `p`. -/
+/-- Iterating the Frobenius congruences: $`\iota (s + j) y \equiv \iota s y^{P^j}` modulo {name}`p`.
+-/
 theorem dvd_ι_add_natCast_sub_pow (s : ZMod N) (y : W) (j : ℕ) :
     (T.p : R) ∣ T.ι (s + j) y - T.ι s y ^ T.P ^ j := by
   induction j with
@@ -342,13 +366,13 @@ theorem dvd_ι_add_natCast_sub_pow (s : ZMod N) (y : W) (j : ℕ) :
     rw [sub_add_sub_cancel, ← pow_mul, ← pow_succ] at h
     rwa [Nat.cast_succ, ← add_assoc]
 
-/-- In characteristic `p`, advancing by `j` letters raises each value to `P ^ j`. -/
+/-- In characteristic {name}`p`, advancing by {lean}`j` letters raises each value to $`P^j`. -/
 theorem ι_add_natCast [CharP R T.p] (s : ZMod N) (a : W) (j : ℕ) :
     T.ι (s + j) a = T.ι s a ^ T.P ^ j := by
   have h := T.dvd_ι_add_natCast_sub_pow s a j
   rwa [CharP.cast_eq_zero, zero_dvd_iff, sub_eq_zero] at h
 
-/-- The letter maps send the maximal ideal into `p R`. -/
+/-- The letter maps send the maximal ideal into $`p R`. -/
 theorem dvd_ι_of_mem_maximalIdeal {y : W} (hy : y ∈ maximalIdeal W) (s : ZMod N) :
     (T.p : R) ∣ T.ι s y := by
   obtain ⟨m, hm⟩ : ∃ m, T.q = m + 1 := ⟨T.q - 1, by have := T.five_le_q; omega⟩
@@ -369,8 +393,8 @@ theorem dvd_ι_of_mem_maximalIdeal {y : W} (hy : y ∈ maximalIdeal W) (s : ZMod
 
 /-! ### Letter matrices -/
 
-/-- The matrix `g_s` of `g ∈ GL_k(W)` at the letter `s`: `ι s` applied to `g` if `s` is even,
-and to the inverse transpose of `g` if `s` is odd. -/
+/-- The matrix $`g_s` of $`g \in \operatorname{GL}_k(W)` at the letter {lean}`s`: $`\iota s` applied
+to $`g` if {lean}`s` is even, and to the inverse transpose of $`g` if {lean}`s` is odd. -/
 noncomputable def letterMatrix (s : ZMod N) : GL (Fin k) W →* Matrix (Fin k) (Fin k) R :=
   if T.isEven s then (Units.coeHom _).comp (GeneralLinearGroup.map (T.ι s))
   else ((Units.coeHom _).comp (GeneralLinearGroup.map (T.ι s))).comp
@@ -388,7 +412,8 @@ theorem letterMatrix_of_not_isEven {s : ZMod N} (hs : T.isEven s = false) (g : G
     T.letterMatrix s g = (↑g⁻¹ : Matrix (Fin k) (Fin k) W)ᵀ.map (T.ι s) := by
   simp [letterMatrix, hs, GeneralLinearGroup.coe_inverseTranspose]
 
-/-- The letter matrix of the transpose of `g` is the transpose of the letter matrix of `g`. -/
+/-- The letter matrix of the transpose of {lean}`g` is the transpose of the letter matrix of
+{lean}`g`. -/
 @[simp]
 theorem letterMatrix_unop_transposeMulEquiv (s : ZMod N) (g : GL (Fin k) W) :
     T.letterMatrix s (GeneralLinearGroup.transposeMulEquiv _ g).unop =
@@ -405,12 +430,12 @@ theorem letterMatrix_unop_transposeMulEquiv (s : ZMod N) (g : GL (Fin k) W) :
 
 /-! ### Depth and defect -/
 
-/-- The variable `x (b, s)` is *deep* for `r` if `s` is even and `r ≤ b`, or `s` is odd and
-`b < r`. -/
+/-- The variable $`x(b, s)` is _deep_ for {lean}`r` if $`s` is even and $`r \le b`, or $`s` is odd
+and $`b < r`. -/
 def IsDeep (r : ℕ) (x : Fin k × ZMod N) : Prop :=
   if T.isEven x.2 then r ≤ (x.1 : ℕ) else (x.1 : ℕ) < r
 
-/-- Unfolding `IsDeep`. -/
+/-- Unfolding {name}`IsDeep`. -/
 @[simp]
 theorem isDeep_iff (r : ℕ) (x : Fin k × ZMod N) :
     T.IsDeep r x ↔ T.isEven x.2 = true ∧ r ≤ (x.1 : ℕ) ∨ T.isEven x.2 = false ∧ (x.1 : ℕ) < r := by
@@ -420,7 +445,7 @@ theorem isDeep_iff (r : ℕ) (x : Fin k × ZMod N) :
 instance (r : ℕ) : DecidablePred (T.IsDeep (k := k) r) := fun x ↦
   decidable_of_iff _ (T.isDeep_iff r x).symm
 
-/-- Shifting the letter by one swaps deep and shallow, so half of the letters make `(b, s)`
+/-- Shifting the letter by one swaps deep and shallow, so half of the letters make $`(b, s)`
 deep. -/
 theorem two_mul_sum_isDeep [NeZero N] (r : ℕ) (b : Fin k) :
     2 * ∑ s : ZMod N, (if T.IsDeep r (b, s) then 1 else 0) = N := by
@@ -435,7 +460,8 @@ theorem two_mul_sum_isDeep [NeZero N] (r : ℕ) (b : Fin k) :
   rw [Finset.sum_add_distrib, h_shift] at h
   simpa [two_mul] using h
 
-/-- `depth r β` is the degree of `x ^ β` in the variables that are deep for `r`. -/
+/-- $`\operatorname{depth}(r, \beta)` is the degree of $`x^{\beta}` in the variables that are deep
+for {lean}`r`. -/
 noncomputable def depth (r : ℕ) : (Fin k × ZMod N →₀ ℕ) →+ ℕ :=
   Finsupp.weight fun x ↦ if T.IsDeep r x then 1 else 0
 
@@ -444,7 +470,7 @@ theorem depth_eq_weight (r : ℕ) :
     T.depth (k := k) r = Finsupp.weight (fun x ↦ if T.IsDeep r x then 1 else 0) :=
   (rfl)
 
-/-- Unfolding `depth`. -/
+/-- Unfolding {name}`depth`. -/
 theorem depth_apply (r : ℕ) (β : Fin k × ZMod N →₀ ℕ) :
     T.depth r β = β.sum fun x m ↦ if T.IsDeep r x then m else 0 := by
   simp [depth, Finsupp.weight_apply]
@@ -473,53 +499,52 @@ theorem heightWeight_eq_ite (x : Fin k × ZMod N) :
 @[simp] theorem heightWeight_of_not_isEven {s : ZMod N} (hs : T.isEven s = false) (i : Fin k) :
     T.heightWeight (i, s) = -(i.val : ℝ) := by simp [heightWeight, hs]
 
-/-- The index of the variable of positive defect weight at the letter `s` along `(a, a')`:
-`a'` if `s` is even, `a` if `s` is odd. -/
+/-- The index of the variable of positive defect weight at the letter {lean}`s` along $`(a, a')`:
+{lean}`a'` if {lean}`s` is even, {lean}`a` if {lean}`s` is odd. -/
 def posIndex (a a' : Fin k) (s : ZMod N) : Fin k := if T.isEven s then a' else a
 
-/-- The index of the variable of negative defect weight at the letter `s` along `(a, a')`:
-`a` if `s` is even, `a'` if `s` is odd. The weight there is negative only when `a ≠ a'`; when
-`a = a'` this is also `posIndex a a' s`, and the positive weight takes precedence
-(`defectWeight`). -/
+/-- The index of the variable of negative defect weight at the letter {lean}`s` along $`(a, a')`:
+{lean}`a` if {lean}`s` is even, {lean}`a'` if {lean}`s` is odd. The weight there is negative only
+when $`a \ne a'`; when $`a = a'` this is also {lean}`T.posIndex a a' s`, and the positive weight
+takes precedence ({forward}`defectWeight`). -/
 def negIndex (a a' : Fin k) (s : ZMod N) : Fin k := if T.isEven s then a else a'
 
-/-- Unfolding `posIndex`. -/
+/-- Unfolding {name}`posIndex`. -/
 theorem posIndex_eq_ite (a a' : Fin k) (s : ZMod N) :
     T.posIndex a a' s = if T.isEven s then a' else a :=
   (rfl)
 
-/-- Unfolding `negIndex`. -/
+/-- Unfolding {name}`negIndex`. -/
 theorem negIndex_eq_ite (a a' : Fin k) (s : ZMod N) :
     T.negIndex a a' s = if T.isEven s then a else a' :=
   (rfl)
 
-/-- `posIndex` at an even letter. -/
+/-- {name}`posIndex` at an even letter. -/
 @[simp]
 theorem posIndex_of_isEven {s : ZMod N} (hs : T.isEven s = true) (a a' : Fin k) :
     T.posIndex a a' s = a' := by
   simp [posIndex, hs]
 
-/-- `posIndex` at an odd letter. -/
+/-- {name}`posIndex` at an odd letter. -/
 @[simp]
 theorem posIndex_of_not_isEven {s : ZMod N} (hs : T.isEven s = false) (a a' : Fin k) :
     T.posIndex a a' s = a := by
   simp [posIndex, hs]
 
-/-- `negIndex` at an even letter. -/
+/-- {name}`negIndex` at an even letter. -/
 @[simp]
 theorem negIndex_of_isEven {s : ZMod N} (hs : T.isEven s = true) (a a' : Fin k) :
     T.negIndex a a' s = a := by
   simp [negIndex, hs]
 
-/-- `negIndex` at an odd letter. -/
+/-- {name}`negIndex` at an odd letter. -/
 @[simp]
 theorem negIndex_of_not_isEven {s : ZMod N} (hs : T.isEven s = false) (a a' : Fin k) :
     T.negIndex a a' s = a' := by
   simp [negIndex, hs]
 
-/-- At every letter, the indices of the two weighted variables coincide exactly when
-`a = a'`. It is a pre-`simp` rule, so that it applies before the two indices are evaluated by
-parity. -/
+/-- At every letter, the indices of the two weighted variables coincide exactly when $`a = a'`. It
+is a pre-{tactic}`simp` rule, so that it applies before the two indices are evaluated by parity. -/
 @[simp↓]
 theorem negIndex_eq_posIndex_iff {a a' : Fin k} {s : ZMod N} :
     T.negIndex a a' s = T.posIndex a a' s ↔ a = a' := by
@@ -527,19 +552,19 @@ theorem negIndex_eq_posIndex_iff {a a' : Fin k} {s : ZMod N} :
   split_ifs
   exacts [Iff.rfl, eq_comm]
 
-/-- The denominator `q - 1` of the defect weights is positive. -/
+/-- The denominator $`q - 1` of the defect weights is positive. -/
 theorem q_sub_one_pos : 0 < (T.q : ℝ) - 1 := by
   have := T.one_lt_q
   rw [sub_pos]
   exact_mod_cast this
 
-/-- The magnitude `P ^ (1 + (s - 1 - i).val) / (q - 1)` of the positive defect weight at the
-letter `s`, for the reference letter `i`. -/
+/-- The magnitude $`P^{1 + \operatorname{val}(s - 1 - i)} / (q - 1)` of the positive defect weight
+at the letter {lean}`s`, for the reference letter {lean}`i`. -/
 private noncomputable def posWeight (i s : ZMod N) : ℝ :=
   (T.P : ℝ) ^ (1 + (s - 1 - i).val) / (T.q - 1)
 
-/-- The magnitude `P ^ (s - i).val / (q - 1)` of the negative defect weight at the letter `s`,
-for the reference letter `i`. -/
+/-- The magnitude {lean}`(T.P : ℝ) ^ (s - i).val / (T.q - 1)` of the negative defect weight at the
+letter {lean}`s`, for the reference letter {lean}`i`. -/
 private noncomputable def negWeight (i s : ZMod N) : ℝ :=
   (T.P : ℝ) ^ (s - i).val / (T.q - 1)
 
@@ -549,24 +574,25 @@ private theorem posWeight_nonneg (i s : ZMod N) : 0 ≤ T.posWeight i s :=
 private theorem negWeight_nonneg (i s : ZMod N) : 0 ≤ T.negWeight i s :=
   div_nonneg (by positivity) T.q_sub_one_pos.le
 
-/-- The defect weights at the letter `i` along `(a, a')`: the variable `x (posIndex a a' s, s)`
-has weight `P ^ (1 + (s - 1 - i).val) / (q - 1)`; if `a ≠ a'`, the variable
-`x (negIndex a a' s, s)` has weight `-P ^ (s - i).val / (q - 1)`; every other variable has weight
-`0`. When `a = a'` the two indices coincide and that variable gets the positive weight
-(`defectWeight_posIndex`, `defectWeight_negIndex`). -/
+/-- The defect weights at the letter {lean}`i` along $`(a, a')`: the variable
+$`x(\operatorname{posIndex}(a, a', s), s)` has weight
+$`P^{1 + \operatorname{val}(s - 1 - i)} / (q - 1)`; if $`a \ne a'`, the variable
+$`x(\operatorname{negIndex}(a, a', s), s)` has weight $`-P^{\operatorname{val}(s - i)} / (q - 1)`;
+every other variable has weight $`0`. When $`a = a'` the two indices coincide and that variable gets
+the positive weight ({forward}`defectWeight_posIndex`, {forward}`defectWeight_negIndex`). -/
 noncomputable def defectWeight (a a' : Fin k) (i : ZMod N) (x : Fin k × ZMod N) : ℝ :=
   if x.1 = T.posIndex a a' x.2 then T.posWeight i x.2
   else if x.1 = T.negIndex a a' x.2 then -T.negWeight i x.2 else 0
 
-/-- Unfolding `defectWeight` at any variable `x = (b, s)`. -/
+/-- Unfolding {name}`defectWeight` at any variable $`x = (b, s)`. -/
 theorem defectWeight_def (a a' : Fin k) (i : ZMod N) (x : Fin k × ZMod N) :
     T.defectWeight a a' i x =
       if x.1 = T.posIndex a a' x.2 then (T.P : ℝ) ^ (1 + (x.2 - 1 - i).val) / (T.q - 1)
       else if x.1 = T.negIndex a a' x.2 then -((T.P : ℝ) ^ (x.2 - i).val / (T.q - 1)) else 0 :=
   (rfl)
 
-/-- The defect weight of the variable of positive weight. It is a pre-`simp` rule, so that it
-applies before `posIndex` is evaluated by parity. -/
+/-- The defect weight of the variable of positive weight. It is a pre-{tactic}`simp` rule, so that
+it applies before {name}`posIndex` is evaluated by parity. -/
 @[simp↓]
 theorem defectWeight_posIndex (a a' : Fin k) (i s : ZMod N) :
     T.defectWeight a a' i (T.posIndex a a' s, s) =
@@ -574,25 +600,25 @@ theorem defectWeight_posIndex (a a' : Fin k) (i s : ZMod N) :
   simp [defectWeight, posWeight]
 
 /-- The defect weight of the variable of negative weight, for distinct indices. It is a
-pre-`simp` rule, so that it applies before `negIndex` is evaluated by parity. -/
+pre-{tactic}`simp` rule, so that it applies before {name}`negIndex` is evaluated by parity. -/
 @[simp↓]
 theorem defectWeight_negIndex {a a' : Fin k} (h : a ≠ a') (i s : ZMod N) :
     T.defectWeight a a' i (T.negIndex a a' s, s) = -((T.P : ℝ) ^ (s - i).val / (T.q - 1)) := by
   have hne : T.negIndex a a' s ≠ T.posIndex a a' s := mt T.negIndex_eq_posIndex_iff.mp h
   simp [defectWeight, hne, negWeight]
 
-/-- The other variables have defect weight `0`. -/
+/-- The other variables have defect weight $`0`. -/
 @[simp]
 theorem defectWeight_of_ne {a a' b : Fin k} {s : ZMod N} (hpos : b ≠ T.posIndex a a' s)
     (hneg : b ≠ T.negIndex a a' s) (i : ZMod N) : T.defectWeight a a' i (b, s) = 0 := by
   simp [defectWeight, hpos, hneg]
 
-/-- The defect of an exponent at the letter `i` along `(a, a')`: its weighted degree for the
+/-- The defect of an exponent at the letter {lean}`i` along $`(a, a')`: its weighted degree for the
 defect weights. -/
 noncomputable def defect (a a' : Fin k) (i : ZMod N) : (Fin k × ZMod N →₀ ℕ) →+ ℝ :=
   Finsupp.weight (T.defectWeight a a' i)
 
-/-- Unfolding `defect`. -/
+/-- Unfolding {name}`defect`. -/
 theorem defect_apply (a a' : Fin k) (i : ZMod N) (β : Fin k × ZMod N →₀ ℕ) :
     T.defect a a' i β = β.sum fun x m ↦ m * T.defectWeight a a' i x := by
   simp [defect, Finsupp.weight_apply]
@@ -629,13 +655,14 @@ variable {S : Type*} [CommRing S] (f : R →+* S)
   · simp only [map_isEven]
   · simp only [map_w, RingHom.comp_apply]
 
-/-- `map` does not change which variables are deep. It is a pre-`simp` rule, so that it applies
-before `isDeep_iff` unfolds `IsDeep` by parity. -/
+/-- {name}`map` does not change which variables are deep. It is a pre-{tactic}`simp` rule, so that
+it applies before {name}`isDeep_iff` unfolds {name}`IsDeep` by parity. -/
 @[simp↓]
 theorem map_isDeep (r : ℕ) (x : Fin k × ZMod N) : (T.map f).IsDeep r x ↔ T.IsDeep r x := by
   simp only [IsDeep, map_isEven]
 
-/-- The letter matrices of `map f` are those of the cycle with `f` applied entrywise. -/
+/-- The letter matrices of {forward_lean (ns := TauCeti)}`map f` are those of the cycle with
+{lean}`f` applied entrywise. -/
 @[simp]
 theorem map_letterMatrix (s : ZMod N) (g : GL (Fin k) W) :
     (T.map f).letterMatrix s g = (T.letterMatrix s g).map f := by
@@ -643,32 +670,32 @@ theorem map_letterMatrix (s : ZMod N) (g : GL (Fin k) W) :
     simp only [letterMatrix_of_isEven, letterMatrix_of_not_isEven, map_isEven, hs,
       Matrix.map_map, map_ι, RingHom.coe_comp]
 
-/-- `map` does not change depths. -/
+/-- {name}`map` does not change depths. -/
 @[simp]
 theorem map_depth (r : ℕ) : (T.map f).depth (k := k) r = T.depth r := by
   refine AddMonoidHom.ext fun β ↦ ?_
   simp only [depth_apply, map_isDeep]
 
-/-- `map` does not change `posIndex`. -/
+/-- {name}`map` does not change {name}`posIndex`. -/
 @[simp]
 theorem map_posIndex (a a' : Fin k) (s : ZMod N) :
     (T.map f).posIndex a a' s = T.posIndex a a' s := by
   simp only [posIndex, map_isEven]
 
-/-- `map` does not change `negIndex`. -/
+/-- {name}`map` does not change {name}`negIndex`. -/
 @[simp]
 theorem map_negIndex (a a' : Fin k) (s : ZMod N) :
     (T.map f).negIndex a a' s = T.negIndex a a' s := by
   simp only [negIndex, map_isEven]
 
-/-- `map` does not change the defect weights. -/
+/-- {name}`map` does not change the defect weights. -/
 @[simp]
 theorem map_defectWeight (a a' : Fin k) (i : ZMod N) :
     (T.map f).defectWeight a a' i = T.defectWeight a a' i := by
   ext x
   simp only [defectWeight, posWeight, negWeight, map_posIndex, map_negIndex, map_P, map_q]
 
-/-- `map` does not change defects. -/
+/-- {name}`map` does not change defects. -/
 @[simp]
 theorem map_defect (a a' : Fin k) (i : ZMod N) :
     (T.map f).defect a a' i = T.defect a a' i := by
@@ -677,8 +704,8 @@ theorem map_defect (a a' : Fin k) (i : ZMod N) :
 end Map
 
 open GeneralLinear in
-/-- Two indices have the same label for `twoBlockLabel r` exactly when, at any letter, the
-variables of the two indices are both deep for `r` or both not deep. -/
+/-- Two indices have the same label for {lean}`twoBlockLabel r` exactly when, at any letter, the
+variables of the two indices are both deep for {lean}`r` or both not deep. -/
 theorem twoBlockLabel_eq_iff_isDeep_iff (r : ℕ) (b b' : Fin k) (s : ZMod N) :
     twoBlockLabel r b = twoBlockLabel r b' ↔ (T.IsDeep r (b, s) ↔ T.IsDeep r (b', s)) := by
   rw [twoBlockLabel_eq_iff]
@@ -688,8 +715,8 @@ theorem twoBlockLabel_eq_iff_isDeep_iff (r : ℕ) (b b' : Fin k) (s : ZMod N) :
 
 /-! ### Bounds for the defect weights -/
 
-/-- At each letter `s`, the defect weight of the variable at `posIndex` minus that of the
-variable at `negIndex` lies in `[0, 3 / 2]`; it is `0` when the two indices coincide. -/
+/-- At each letter {lean}`s`, the defect weight of the variable at {name}`posIndex` minus that of
+the variable at {name}`negIndex` lies in $`[0, 3 / 2]`; it is $`0` when the two indices coincide. -/
 theorem defectWeight_sub_mem_Icc (a a' : Fin k) (i s : ZMod N) :
     T.defectWeight a a' i (T.posIndex a a' s, s) - T.defectWeight a a' i (T.negIndex a a' s, s) ∈
       Set.Icc (0 : ℝ) (3 / 2) := by
@@ -724,10 +751,10 @@ theorem defectWeight_sub_mem_Icc (a a' : Fin k) (i s : ZMod N) :
     rw [hexp, hzero, pow_zero, ← T.natCast_q]
     linarith
 
-/-- Fix the reference letter `i` of the defect. At each letter `s`, the sum
-`posWeight i s + negWeight i s` of the two magnitudes is an upper bound for the absolute value of
-every defect weight of a variable at `s` (when `a = a'` only the first occurs). Summed over the
-letters `s`, these bounds give `(P + 1) / (P - 1) ≤ 2`. -/
+/-- Fix the reference letter {lean}`i` of the defect. At each letter $`s`, the sum
+$`\operatorname{posWeight}(i, s) + \operatorname{negWeight}(i, s)` of the two magnitudes is an upper
+bound for the absolute value of every defect weight of a variable at $`s` (when $`a = a'` only the
+first occurs). Summed over the letters $`s`, these bounds give $`(P + 1) / (P - 1) \le 2`. -/
 private theorem sum_posWeight_add_negWeight_le [NeZero N] (i : ZMod N) :
     ∑ s : ZMod N, (T.posWeight i s + T.negWeight i s) ≤ 2 := by
   simp only [posWeight, negWeight]
@@ -745,8 +772,8 @@ private theorem sum_posWeight_add_negWeight_le [NeZero N] (i : ZMod N) :
   rw [div_le_iff₀ T.q_sub_one_pos, hq]
   nlinarith [mul_nonneg hS (by linarith : (0 : ℝ) ≤ T.P - 3)]
 
-/-- An exponent of degree at most `d` in each letter has defect of absolute value at most
-`2 * d`. -/
+/-- An exponent of degree at most {lean}`d` in each letter has defect of absolute value at most
+$`2 \cdot d`. -/
 theorem abs_defect_le (a a' : Fin k) (i : ZMod N) {β : Fin k × ZMod N →₀ ℕ} {d : ℕ}
     (hβ : ∀ s, ∑ b, β (b, s) ≤ d) : |T.defect a a' i β| ≤ 2 * d := by
   have := T.neZero

@@ -13,18 +13,21 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Separated words for theta-lift chains
 
-The inner entries of a weight word are obtained by shifting a common baseline by either zero or
-one letter step, after subtracting a half. The same bit is used at all places: for two distinct
-words there is a common index at which, at every place, their inner weights are exactly one
-letter step `Δ` apart, so they differ there whenever `Δ > 0`. Counting these words gives enough
+The inner entries of a weight word are obtained by shifting a common baseline by either zero or one
+letter step, after subtracting a half. The same bit is used at all places: for two distinct words
+there is a common index at which, at every place, their inner weights are exactly one letter step
+$`\Delta` apart, so they differ there whenever $`\Delta > 0`. Counting these words gives enough
 copies of the full source spaces to meet the redundancy bound used in the frame comparison.
 
-The choice of inner weights and the use of the sum of full source ranks follow Levent Alpöge's
-`Formalism.MainNotions.S.StandingNumericalData` and `Formalism.MainNotions.Lnk.frame_at_of`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The choice of inner weights and the use of the sum of full source ranks follow Levent Alpöge's the
+source's structure of standing numerical data (in the namespace Formalism.MainNotions.S) and the
+source's frame lemma (frame_at_of, in the namespace Formalism.MainNotions.Lnk)
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -34,12 +37,13 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- The inner weight at position `i` and place `τ`, before attaching the two fixed end weights. -/
+/-- The inner weight at position {lean}`i` and place {lean}`τ`, before attaching the two fixed end
+weights. -/
 noncomputable def thetaChainInnerWeight {ι : Type*} {n : ℕ} (v : Fin n → ι → ℝ) (Δ : ℝ)
     (w : Fin n → Bool) (i : Fin n) (τ : ι) : ℝ :=
   v i τ - 1 / 2 - (if w i then Δ else 0)
 
-/-- The weight is the common baseline less a half and, for bit `true`, one letter step. -/
+/-- The weight is the common baseline less a half and, for bit {name}`true`, one letter step. -/
 theorem thetaChainInnerWeight_def {ι : Type*} {n : ℕ} (v : Fin n → ι → ℝ) (Δ : ℝ)
     (w : Fin n → Bool) (i : Fin n) (τ : ι) :
     thetaChainInnerWeight v Δ w i τ = v i τ - 1 / 2 - (if w i then Δ else 0) := (rfl)
@@ -65,7 +69,7 @@ theorem three_mul_le_thetaChainInnerWeight_sub {ι : Type*} {n : ℕ} {v : Fin n
     3 * Δ ≤ thetaChainInnerWeight v Δ w i τ - thetaChainInnerWeight v Δ w j τ := by
   cases h : w i <;> cases h' : w j <;> simp [thetaChainInnerWeight_def, h, h'] <;> linarith
 
-/-- The exact capacity of the inner binary words of a rank-`k` chain, in logarithmic form. -/
+/-- The exact capacity of the inner binary words of a rank-{lean}`k` chain, in logarithmic form. -/
 theorem exists_thetaChainWordCode_iff {k : ℕ} {C₀ Γ x c : ℝ}
     (hC₀ : 0 < C₀) (hΓ : Γ ≠ 0) (hx : 0 < x) :
     (∃ W : Finset (Fin (k - 2) → Bool), W.card = ⌈C₀ * Γ ^ 2 * x ^ c⌉₊) ↔
@@ -81,10 +85,11 @@ theorem exists_thetaChainWordCode_iff {k : ℕ} {C₀ Γ x c : ℝ}
     log_mul hpos.ne' (rpow_pos_of_pos hx _).ne', log_mul hC₀.ne' (pow_ne_zero _ hΓ),
     log_pow, log_rpow hx, log_pow, Nat.cast_ofNat]
 
-/-- If `4 * CΓ / log 2 < Cw`, then for all sufficiently large `x`, every `q ≥ x ^ ε` and every
-rank `k` with `Cw * q ≤ k` admit a code of exactly `⌈C₀ * exp (2 * CΓ * q) ^ 2 * x ^ c⌉₊` inner
-binary words of length `k - 2`. The threshold on `x` is independent of `q` and `k`. In the
-intended application `q` is a quantity dominating `x ^ ε` and `exp (2 * CΓ * q)` is the frame
+/-- If {lean}`4 * CΓ / log 2 < Cw`, then for all sufficiently large $`x`, every
+$`q \ge x^{\varepsilon}` and every rank $`k` with $`Cw \cdot q \le k` admit a code of exactly
+$`\lceil C_0 \cdot \exp(2 \cdot C\Gamma \cdot q)^2 \cdot x^c \rceil_{+}` inner binary words of
+length $`k - 2`. The threshold on $`x` is independent of $`q` and $`k`. In the intended application
+$`q` is a quantity dominating $`x^{\varepsilon}` and $`\exp(2 \cdot C\Gamma \cdot q)` is the frame
 parameter. -/
 theorem eventually_exists_thetaChainWordCode {ε C₀ CΓ Cw c : ℝ}
     (hε : 0 < ε) (hCw : 4 * CΓ / log 2 < Cw) :
@@ -118,8 +123,9 @@ theorem eventually_exists_thetaChainWordCode {ε C₀ CΓ Cw c : ℝ}
     exact mul_nonpos_of_nonpos_of_nonneg
       (mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt hC₀) (sq_nonneg _)) (by positivity)
 
-/-- The per-word full-rank lower bound supplies at least `r * D` total rank when the code has
-at least `⌈C₀ * Γ ^ 2 * r⌉₊` words. For the chain frame, `r` is `x ^ c`. -/
+/-- The per-word full-rank lower bound supplies at least $`r \cdot D` total rank when the code has
+at least $`\lceil C_0 \cdot \Gamma^2 \cdot r\rceil_+` words. For the chain frame, {lean}`r` is
+$`x^c`. -/
 theorem mul_le_sum_thetaChainWordRanks {k : ℕ} {C₀ Γ r D : ℝ}
     (W : Finset (Fin (k - 2) → Bool)) (d : (Fin (k - 2) → Bool) → ℕ)
     (hscale : 0 < C₀ * Γ ^ 2) (hD : 0 ≤ D) (hW : ⌈C₀ * Γ ^ 2 * r⌉₊ ≤ W.card)

@@ -7,19 +7,28 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import TauCeti.NumberTheory.PrimeFactors.Lcm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth budgets for cyclic hosts of theta chains
 
-The part of the conductor away from the two auxiliary primes is `lcm (2^(n+2)) f`, where `f`
-is fixed and `n` is the dyadic layer. The sum of the logarithms of its prime divisors is bounded
-independently of the layer. The logarithm of the whole conductor bounds both the common depth
-allowance at those primes and the logarithm of the product of the two auxiliary primes.
+The part of the conductor away from the two auxiliary primes is {forward_lean}`lcm (2^(n+2)) f`,
+where $`f` is fixed and $`n` is the dyadic layer. The sum of the logarithms of its prime divisors is
+bounded independently of the layer. The logarithm of the whole conductor bounds both the common
+depth allowance at those primes and the logarithm of the product of the two auxiliary primes.
 
-The chain length and bad-prime budgets occur in Levent Alpöge's `Formalism.MainNotions.SizesAt`
-(`Formalism/SharpRestriction/ElevenLe.lean`) and `Formalism.MainNotions.LinkG_at`
-(`Formalism/SharpRestriction/GlobalTheoremInputs.lean`) in the published
+The chain length and bad-prime budgets occur in Levent Alpöge's
+[Formalism.MainNotions.SizesAt][SizesAt-134] ([Formalism/SharpRestriction/ElevenLe.lean][ElevenLe])
+and [Formalism.MainNotions.LinkG\_at][LinkG_at-122]
+([Formalism/SharpRestriction/GlobalTheoremInputs.lean][GlobalTheoremInputs]) in the published
 [formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+
+[ElevenLe]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/ElevenLe.lean
+[GlobalTheoremInputs]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalTheoremInputs.lean
+[SizesAt-134]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/ElevenLe.lean#L134
+[LinkG_at-122]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalTheoremInputs.lean#L122
 -/
 
 public section
@@ -28,10 +37,11 @@ open Filter Real
 
 namespace TauCeti.ThetaLift
 
-/-- A full conductor bound `log F ≤ 2 x^(ε/5) (log x)^2` implies both depth budgets uniformly
-in the layer `n`, the auxiliary conductor product `Q`, and the chain length `m ≥ x^α`.
-Here `F = lcm (2^(n+2)) f * Q` with `f` fixed. For `C = 11` and `α = 1/2 - ε`, the hypotheses
-on the exponents hold whenever `0 < ε ≤ 1/6`. No separate bound on the layer is needed. -/
+/-- A full conductor bound $`\log F \le 2 x^{\varepsilon/5} (\log x)^2` implies both depth budgets
+uniformly in the layer $`n`, the auxiliary conductor product $`Q`, and the chain length
+$`m \ge x^{\alpha}`. Here {forward_lean}`F = lcm (2^(n+2)) f * Q` with {lean}`f` fixed. For
+$`C = 11` and $`\alpha = 1/2 - \varepsilon`, the hypotheses on the exponents hold whenever
+$`0 < \varepsilon \le 1/6`. No separate bound on the layer is needed. -/
 theorem eventually_cyclic_host_depth_budget {ε α C : ℝ} (hε : 0 < ε) (hα : ε / 5 < α)
     (hC : 0 < C) {f : ℕ} (hf : f ≠ 0) :
     ∀ᶠ x : ℝ in atTop, ∀ (n : ℕ) {Q : ℕ} (m : ℝ), Q ≠ 0 →

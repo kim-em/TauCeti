@@ -48,8 +48,8 @@ maximal: $`(1 + i + j + k) / 2` is integral over $`\mathbb{Z}` but has non-integ
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.standardOrder R c₁ c₂ c₃`: the $`R`-subalgebra $`R\langle i, j\rangle`
-  of $`\mathbb{H}[F,c_1,c_2,c_3]`.
+* {forward}`TauCeti.QuaternionAlgebra.standardOrder` for $`R` and $`c_1, c_2, c_3`: the
+  $`R`-subalgebra $`R\langle i, j\rangle` of $`\mathbb{H}[F,c_1,c_2,c_3]`.
 
 ## Main results
 

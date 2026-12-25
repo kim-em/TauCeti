@@ -14,75 +14,91 @@ import Mathlib.Data.Finsupp.Multiset
 import Mathlib.Data.Sym.NatCard
 import TauCeti.RingTheory.MvPolynomial.GaussFiltration
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted action of a Frobenius cycle on forms, and conditions on translates
 
-Let `T` be a Frobenius cycle with `N` letters from a local ring `W` to a commutative ring `R`.
-The group `GL_k(W)` acts on polynomials over `R` in the variables `x (b, s)`, `b : Fin k`,
-`s : ZMod N`, by the `R`-algebra maps sending `x (c, s)` to `∑ b, (g_s) b c • x (b, s)`, where
-`g_s = T.letterMatrix s g` is the letter matrix of `g` (`ι s` of `g` on the even letters, of its
-inverse transpose on the odd ones). A form of degree `n` in each letter is a vector indexed by
-the exponents `Exponent N k n`, and `letterRep n g` is the matrix of the action of `g` on such
-forms. The conditions on translates cut out the forms all of whose translates by a Levi subgroup
-have their coefficients at given exponents in a given ideal; the defect conditions and the deep
-forms are two instances.
+Let $`T` be a Frobenius cycle with $`N` letters from a local ring $`W` to a commutative ring $`R`.
+The group $`\operatorname{GL}_k(W)` acts on polynomials over $`R` in the variables $`x(b, s)`,
+$`b \in \operatorname{Fin}(k)`, $`s \in \mathbb{Z}/N`, by the $`R`-algebra maps sending $`x(c, s)`
+to $`\sum_b (g_s)_{b c} \cdot x(b, s)`, where $`g_s = \operatorname{letterMatrix}_T(s, g)` is the
+letter matrix of $`g` ($`\iota s` of $`g` on the even letters, of its inverse transpose on the odd
+ones). A form of degree $`n` in each letter is a vector indexed by the exponents
+{forward_lean (ns := TauCeti.FrobeniusCycle.Exponent)}`Exponent N k n`, and $`\rho_n(g)` is the
+matrix of the action of $`g` on such forms. The conditions on translates cut out the forms all of
+whose translates by a Levi subgroup have their coefficients at given exponents in a given ideal; the
+defect conditions and the deep forms are two instances.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusCycle.twistedAction`: the twisted action of `GL_k(W)` on
-  `MvPolynomial (Fin k × ZMod N) R`, as a monoid homomorphism to its algebra endomorphisms.
-* `TauCeti.FrobeniusCycle.Exponent`, `TauCeti.FrobeniusCycle.formToMvPolynomial`: the exponents
-  of degree `n` in each letter, and the polynomial of a form.
-* `TauCeti.FrobeniusCycle.letterDegree`: the degree in each letter, as a weight with values in
-  `ZMod N → ℕ`.
-* `TauCeti.FrobeniusCycle.letterRep`: the matrix `ρ_n(g)` of the action on forms of degree `n`
-  in each letter, as a monoid homomorphism.
-* `TauCeti.FrobeniusCycle.realDepthWeight`: weight one on deep variables and zero elsewhere,
-  for Gauss filtrations indexed by real levels.
-* `TauCeti.FrobeniusCycle.translatesIn`, `TauCeti.FrobeniusCycle.defectConditions`,
-  `TauCeti.FrobeniusCycle.deepForms`: forms all of whose Levi translates have the coefficients
-  at a set of exponents in an ideal.
+* {forward}`TauCeti.FrobeniusCycle.twistedAction`: the twisted action of $`\operatorname{GL}_k(W)`
+  on $`\operatorname{MvPolynomial}(\operatorname{Fin}(k) \times \operatorname{ZMod}(N), R)`, as a
+  monoid homomorphism to its algebra endomorphisms.
+* {forward}`TauCeti.FrobeniusCycle.Exponent`, {forward}`TauCeti.FrobeniusCycle.formToMvPolynomial`:
+  the exponents of degree $`n` in each letter, and the polynomial of a form.
+* {forward}`TauCeti.FrobeniusCycle.letterDegree`: the degree in each letter, as a weight with values
+  in {forward_lean}`ZMod N → ℕ`.
+* {forward}`TauCeti.FrobeniusCycle.letterRep`: the matrix $`\rho_n(g)` of the action on forms of
+  degree $`n` in each letter, as a monoid homomorphism.
+* {forward}`TauCeti.FrobeniusCycle.realDepthWeight`: weight one on deep variables and zero
+  elsewhere, for Gauss filtrations indexed by real levels.
+* {forward}`TauCeti.FrobeniusCycle.translatesIn`,
+  {forward}`TauCeti.FrobeniusCycle.defectConditions`, {forward}`TauCeti.FrobeniusCycle.deepForms`:
+  forms all of whose Levi translates have the coefficients at a set of exponents in an ideal.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.twistedAction_X`, `TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul`:
-  the action on a variable, the second through `g` at even and its inverse transpose at odd
-  letters.
-* `TauCeti.FrobeniusCycle.card_exponent`: the number of exponents of degree `n` in each letter.
-* `TauCeti.FrobeniusCycle.mul_sum_exponent_apply`: every variable has the mean exponent `n / k`.
-* `TauCeti.FrobeniusCycle.isWeightedHomogeneous_twistedAction`: the action preserves the degree
-  in each letter.
-* `TauCeti.FrobeniusCycle.isWeightedHomogeneous_twistedAction_of_mem_leviSubgroup`: the two-block
-  Levi action preserves homogeneity for the depth weight.
-* `TauCeti.FrobeniusCycle.isWeightedHomogeneous_formToMvPolynomial`,
-  `TauCeti.FrobeniusCycle.eq_formToMvPolynomial_of_isWeightedHomogeneous`: the polynomials of
-  forms are exactly the polynomials of degree `n` in each letter.
-* `TauCeti.FrobeniusCycle.twistedAction_formToMvPolynomial`: `letterRep n g` is the matrix of
-  the twisted action on forms of degree `n` in each letter.
-* `TauCeti.FrobeniusCycle.map_twistedAction`, `TauCeti.FrobeniusCycle.map_letterRep`: changing
-  the coefficients along `f : R →+* S` takes the action of the cycle to that of `T.map f`.
-* `TauCeti.FrobeniusCycle.letterRep_mulVec_mem_translatesIn`: the conditions on translates by
-  the Levi subgroup of `τ` are stable under that subgroup.
-* `TauCeti.FrobeniusCycle.translatesIn_mono`, `TauCeti.FrobeniusCycle.defectConditions_mono`,
-  `TauCeti.FrobeniusCycle.deepForms_anti`: monotonicity in the ideal, the set of exponents, the
-  defect bound and the depth.
-* `TauCeti.FrobeniusCycle.mem_deepForms_iff_forall_coset_representatives`: in characteristic
-  `p`, testing depth of translates needs only one test per right parahoric coset.
+* {forward}`TauCeti.FrobeniusCycle.twistedAction_X`,
+  {forward}`TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul`: the action on a variable, the
+  second through $`g` at even and its inverse transpose at odd letters.
+* {forward}`TauCeti.FrobeniusCycle.card_exponent`: the number of exponents of degree $`n` in each
+  letter.
+* {forward}`TauCeti.FrobeniusCycle.mul_sum_exponent_apply`: every variable has the mean exponent
+  $`n / k`.
+* {forward}`TauCeti.FrobeniusCycle.isWeightedHomogeneous_twistedAction`: the action preserves the
+  degree in each letter.
+* {forward}`TauCeti.FrobeniusCycle.isWeightedHomogeneous_twistedAction_of_mem_leviSubgroup`: the
+  two-block Levi action preserves homogeneity for the depth weight.
+* {forward}`TauCeti.FrobeniusCycle.isWeightedHomogeneous_formToMvPolynomial`,
+  {forward}`TauCeti.FrobeniusCycle.eq_formToMvPolynomial_of_isWeightedHomogeneous`: the polynomials
+  of forms are exactly the polynomials of degree $`n` in each letter.
+* {forward}`TauCeti.FrobeniusCycle.twistedAction_formToMvPolynomial`: $`\rho_n(g)` is the matrix
+  of the twisted action on forms of degree $`n` in each letter.
+* {forward}`TauCeti.FrobeniusCycle.map_twistedAction`,
+  {forward}`TauCeti.FrobeniusCycle.map_letterRep`: changing the coefficients along a ring
+  homomorphism $`f` from $`R` to $`S` takes the action of the cycle to that of its image
+  {name}`TauCeti.FrobeniusCycle.map` along $`f`.
+* {forward}`TauCeti.FrobeniusCycle.letterRep_mulVec_mem_translatesIn`: the conditions on translates
+  by the Levi subgroup of $`\tau` are stable under that subgroup.
+* {forward}`TauCeti.FrobeniusCycle.translatesIn_mono`,
+  {forward}`TauCeti.FrobeniusCycle.defectConditions_mono`,
+  {forward}`TauCeti.FrobeniusCycle.deepForms_anti`: monotonicity in the ideal, the set of exponents,
+  the defect bound and the depth.
+* {forward}`TauCeti.FrobeniusCycle.mem_deepForms_iff_forall_coset_representatives`: in
+  characteristic $`p`, testing depth of translates needs only one test per right parahoric coset.
 
 ## References
 
-* The formal proof whose route the definitions of this file belong to: the folder `grh` of
+* The formal proof whose route the definitions of this file belong to: the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `New/UpperBound/ElementaryDivisors/TwistingData.lean`; the definitions here correspond to
-  `New.FrobeniusCycle.letterRep`, `New.FrobeniusCycle.translatesIn`,
-  `New.FrobeniusCycle.defectConditions` and `New.FrobeniusCycle.deepForms` there.
-  `TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul` is adapted from the file
-  `New/UpperBound/ElementaryDivisors/RootLemma.lean` there (Apache 2.0, Copyright 2026 Anthropic,
-  PBC).
-* The parahoric depth test is used in
-  `New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd` in
-  `New/UpperBound/ElementaryDivisors/Edges.lean` at the same revision.
+  [New/UpperBound/ElementaryDivisors/TwistingData.lean][TwistingData]; the definitions here
+  correspond to the source's version of {forward}`TauCeti.FrobeniusCycle.letterRep`, the source's
+  version of {forward}`TauCeti.FrobeniusCycle.translatesIn`, the source's version of
+  {forward}`TauCeti.FrobeniusCycle.defectConditions` and the source's version of
+  {forward}`TauCeti.FrobeniusCycle.deepForms` there.
+  {forward}`TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul` is adapted from the file
+  [New/UpperBound/ElementaryDivisors/RootLemma.lean][RootLemma] there (Apache 2.0, Copyright 2026
+  Anthropic, PBC).
+* The parahoric depth test is used in the source's counterpart of
+  {name (scope := "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Edge.Restriction")}`TauCeti.FrobeniusCycle.exists_originFunctions_factorization_det_dvd`
+  in [New/UpperBound/ElementaryDivisors/Edges.lean][Edges] at the same revision.
+
+[TwistingData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/TwistingData.lean
+[RootLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/RootLemma.lean
+[Edges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
 -/
 
 public section
@@ -96,10 +112,11 @@ variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N : 
 
 /-! ### The twisted action on polynomials -/
 
-/-- The twisted action of `g ∈ GL_k(W)` on polynomials in the variables `x (b, s)`: the
-`R`-algebra map sending `x (c, s)` to `∑ b, (g_s) b c • x (b, s)` (`twistedAction_X`), that is,
-the substitution of standard vectors by the block diagonal matrix with the blocks
-`g_s = T.letterMatrix s g` (`twistedAction_apply`). -/
+/-- The twisted action of $`g \in \operatorname{GL}_k(W)` on polynomials in the variables
+$`x(b, s)`: the {lean}`R`-algebra map sending $`x(c, s)` to $`\sum_b (g_s)_{b c} \cdot x(b, s)`
+({forward}`twistedAction_X`), that is, the substitution of standard vectors by the block diagonal
+matrix with the blocks $`g_s = \operatorname{letterMatrix}_T(s, g)`
+({forward}`twistedAction_apply`). -/
 noncomputable def twistedAction :
     GL (Fin k) W →* (MvPolynomial (Fin k × ZMod N) R →ₐ[R] MvPolynomial (Fin k × ZMod N) R) :=
   letI := T.neZero
@@ -121,13 +138,13 @@ theorem twistedAction_apply [NeZero N] (g : GL (Fin k) W) :
     T.twistedAction g = polynomialAction (blockDiagonal fun s ↦ T.letterMatrix s g) :=
   (rfl)
 
-/-- Acting by `g` after acting by `g⁻¹` gives back the original polynomial. -/
+/-- Acting by {lean}`g` after acting by $`g^{-1}` gives back the original polynomial. -/
 @[simp]
 theorem twistedAction_apply_inv_apply (g : GL (Fin k) W) (p : MvPolynomial (Fin k × ZMod N) R) :
     T.twistedAction g (T.twistedAction g⁻¹ p) = p := by
   rw [← AlgHom.mul_apply, ← map_mul, mul_inv_cancel, map_one, AlgHom.one_apply]
 
-/-- Acting by `g⁻¹` after acting by `g` gives back the original polynomial. -/
+/-- Acting by $`g^{-1}` after acting by {lean}`g` gives back the original polynomial. -/
 @[simp]
 theorem twistedAction_inv_apply_apply (g : GL (Fin k) W) (p : MvPolynomial (Fin k × ZMod N) R) :
     T.twistedAction g⁻¹ (T.twistedAction g p) = p := by
@@ -141,7 +158,7 @@ theorem twistedAction_X (g : GL (Fin k) W) (c : Fin k) (s : ZMod N) :
   simp [twistedAction_apply, blockDiagonal_apply, Fintype.sum_prod_type, smul_eq_C_mul,
     apply_ite C, ite_mul]
 
-/-- The action on a variable, through `g` at even and its inverse transpose at odd letters. -/
+/-- The action on a variable, through {lean}`g` at even and its inverse transpose at odd letters. -/
 theorem twistedAction_X_eq_sum_C_mul (g : GL (Fin k) W) (z : Fin k × ZMod N) :
     T.twistedAction g (X z) = ∑ b, C (T.ι z.2
       ((if T.isEven z.2 then g else GeneralLinearGroup.inverseTranspose g : GL (Fin k) W) b z.1)) *
@@ -157,10 +174,10 @@ theorem totalDegree_twistedAction_le (g : GL (Fin k) W) (f : MvPolynomial (Fin k
   rw [twistedAction_apply]
   exact totalDegree_polynomialAction_le _ f
 
-/-! ### Forms of degree `n` in each letter -/
+/-! ### Forms of degree $`n` in each letter -/
 
-/-- The exponents of degree `n` in each letter: the monomials `x ^ β` in the variables
-`x (b, s)` with `∑ b, β (b, s) = n` for every letter `s`. -/
+/-- The exponents of degree {lean}`n` in each letter: the monomials $`x^{\beta}` in the variables
+$`x(b, s)` with $`\sum_b \beta(b, s) = n` for every letter $`s`. -/
 abbrev Exponent (N k n : ℕ) : Type := {β : Fin k × ZMod N →₀ ℕ // ∀ s, ∑ b, β (b, s) = n}
 
 variable {n : ℕ}
@@ -203,7 +220,7 @@ noncomputable instance : Fintype (Exponent N k n) := Fintype.ofFinite _
 theorem Exponent.ext {β γ : Exponent N k n} (h : ∀ x, β.val x = γ.val x) : β = γ :=
   Subtype.ext (Finsupp.ext h)
 
-/-- The exponents of block degree `n` are independently counted by stars and bars in
+/-- The exponents of block degree {lean}`n` are independently counted by stars and bars in
 each letter. -/
 theorem card_exponent {N : ℕ} [NeZero N] (k n : ℕ) :
     Fintype.card (Exponent N (k + 1) n) = (n + k).choose k ^ N := by
@@ -225,8 +242,8 @@ theorem card_exponent {N : ℕ} [NeZero N] (k n : ℕ) :
   have h : k + 1 + n - 1 = n + k := by omega
   rw [h, Nat.choose_symm_add]
 
-/-- Every variable has the same mean exponent over the exponents of degree `n` in each letter:
-`k * ∑ β, β x = n * #Exp(N, k, n)`. -/
+/-- Every variable has the same mean exponent over the exponents of degree {lean}`n` in each letter:
+$`k \cdot \sum_\beta \beta(x) = n \cdot \#\operatorname{Exp}(N, k, n)`. -/
 theorem mul_sum_exponent_apply (n : ℕ) (x : Fin k × ZMod N) :
     k * ∑ β : Exponent N k n, β.val x = n * Fintype.card (Exponent N k n) := by
   have h_symm (a b : Fin k) (s : ZMod N) :
@@ -252,13 +269,13 @@ theorem mul_sum_exponent_apply (n : ℕ) (x : Fin k × ZMod N) :
         exact Finset.sum_congr rfl fun β _ ↦ β.prop x.2
     _ = n * Fintype.card (Exponent N k n) := by simp [mul_comm]
 
-/-- The degree in each letter, as a weight with values in `ZMod N → ℕ`: the variable `x (b, s)`
-has the weight `Pi.single s 1`, so that a polynomial is weighted homogeneous of weight `m` for
-`letterDegree` if and only if it has degree `m s` in the variables of each letter `s`
-(`weight_letterDegree`). -/
+/-- The degree in each letter, as a weight with values in {lean}`ZMod N → ℕ`: the variable
+$`x(b, s)` has the weight {name}`Pi.single` at $`s` with value $`1`, so that a polynomial is
+weighted homogeneous of weight $`m` for {name}`letterDegree` if and only if it has degree $`m(s)` in
+the variables of each letter $`s` ({forward}`weight_letterDegree`). -/
 def letterDegree (x : Fin k × ZMod N) : ZMod N → ℕ := Pi.single x.2 1
 
-/-- The weight of an exponent for `letterDegree` is its family of degrees in the letters. -/
+/-- The weight of an exponent for {name}`letterDegree` is its family of degrees in the letters. -/
 theorem weight_letterDegree (β : Fin k × ZMod N →₀ ℕ) :
     Finsupp.weight letterDegree β = fun s ↦ ∑ b, β (b, s) := by
   classical
@@ -274,7 +291,8 @@ section Semiring
 
 variable {A : Type*} [CommSemiring A]
 
-/-- The polynomial `∑ β, F β • x ^ β` of a form of degree `n` in each letter. -/
+/-- The polynomial $`\sum_\beta F(\beta) \cdot x^{\beta}` of a form of degree {lean}`n` in each
+letter. -/
 noncomputable def formToMvPolynomial (F : Exponent N k n → A) :
     MvPolynomial (Fin k × ZMod N) A :=
   ∑ β, monomial β.val (F β)
@@ -292,13 +310,13 @@ theorem coeff_formToMvPolynomial (F : Exponent N k n → A) (β : Exponent N k n
   classical
   simp [formToMvPolynomial, coeff_monomial, Subtype.val_inj]
 
-/-- The polynomial of a form has degree `n` in the variables of each letter. -/
+/-- The polynomial of a form has degree {lean}`n` in the variables of each letter. -/
 theorem isWeightedHomogeneous_formToMvPolynomial (F : Exponent N k n → A) :
     IsWeightedHomogeneous letterDegree (formToMvPolynomial F) fun _ ↦ n :=
   IsWeightedHomogeneous.sum _ _ _ fun β _ ↦
     isWeightedHomogeneous_monomial _ _ _ (by rw [weight_letterDegree]; exact funext β.property)
 
-/-- The polynomial of a form has no monomial outside the exponents of degree `n` in each
+/-- The polynomial of a form has no monomial outside the exponents of degree {lean}`n` in each
 letter. -/
 @[simp]
 theorem coeff_formToMvPolynomial_eq_zero (F : Exponent N k n → A)
@@ -317,8 +335,8 @@ theorem exists_of_mem_support_formToMvPolynomial {F : Exponent N k n → A}
     exact hne (coeff_formToMvPolynomial_eq_zero F h)
   exact ⟨⟨α, hdeg⟩, rfl, by simpa only [coeff_formToMvPolynomial F ⟨α, hdeg⟩] using hne⟩
 
-/-- A polynomial of degree `n` in the variables of each letter is the polynomial of the form of
-its coefficients at the exponents. -/
+/-- A polynomial of degree {lean}`n` in the variables of each letter is the polynomial of the form
+of its coefficients at the exponents. -/
 theorem eq_formToMvPolynomial_of_isWeightedHomogeneous {φ : MvPolynomial (Fin k × ZMod N) A}
     (hφ : IsWeightedHomogeneous letterDegree φ fun _ ↦ n) :
     φ = formToMvPolynomial fun β : Exponent N k n ↦ φ.coeff β.val := by
@@ -355,7 +373,7 @@ private theorem isWeightedHomogeneous_twistedAction_monomial (g : GL (Fin k) W)
     exact ((T.isWeightedHomogeneous_twistedAction_X g x).pow m).mul ih
 
 /-- The twisted action preserves the degree in each letter: it sends a polynomial of degree
-`m s` in the variables of each letter `s` to such a polynomial. -/
+$`m(s)` in the variables of each letter $`s` to such a polynomial. -/
 theorem isWeightedHomogeneous_twistedAction (g : GL (Fin k) W)
     {φ : MvPolynomial (Fin k × ZMod N) R} {m : ZMod N → ℕ}
     (hφ : IsWeightedHomogeneous letterDegree φ m) :
@@ -390,8 +408,8 @@ theorem isWeightedHomogeneous_twistedAction_of_mem_leviSubgroup {r m : ℕ}
   · rw [T.letterMatrix_apply_eq_zero_of_mem_leviSubgroup hg s hb, zero_smul]
     exact isWeightedHomogeneous_zero R _ _
 
-/-- The matrix of the twisted action on forms of degree `n` in each letter: its entry at
-`(α, β)` is the coefficient of `x ^ α` in `g • x ^ β`. -/
+/-- The matrix of the twisted action on forms of degree {lean}`n` in each letter: its entry at
+$`(\alpha, \beta)` is the coefficient of $`x^{\alpha}` in $`g \cdot x^{\beta}`. -/
 private noncomputable def actionMatrix (n : ℕ) (g : GL (Fin k) W) :
     Matrix (Exponent N k n) (Exponent N k n) R :=
   Matrix.of fun α β ↦ (T.twistedAction g (monomial β.val 1)).coeff α.val
@@ -418,11 +436,12 @@ private theorem twistedAction_formToMvPolynomial_aux (g : GL (Fin k) W)
       exact fun h ↦ hα fun s ↦ (congrFun h s).trans (β.property s)
     · exact ite_eq_right_iff.mpr fun h ↦ (hα (h ▸ γ.property)).elim
 
-/-- The matrix `ρ_n(g)` of the twisted action of `g` on forms of degree `n` in each letter: its
-entry at `(α, β)` is the coefficient of `x ^ α` in `g • x ^ β` (`letterRep_apply`), and
-`ρ_n(g) *ᵥ F` is the form of `g • F` (`twistedAction_formToMvPolynomial`). As `g` acts on the
-variables of each letter `s` separately, through `g_s`, this is the Kronecker product over the
-letters of the `n`-th symmetric powers of the `g_s`; that description is not used here. -/
+/-- The matrix $`\rho_n(g)` of the twisted action of $`g` on forms of degree {lean}`n` in each
+letter: its entry at $`(\alpha, \beta)` is the coefficient of $`x^{\alpha}` in $`g \cdot x^{\beta}`
+({forward}`letterRep_apply`), and $`\rho_n(g) \cdot F` is the form of $`g \cdot F`
+({forward}`twistedAction_formToMvPolynomial`). As $`g` acts on the variables of each letter $`s`
+separately, through $`g_s`, this is the Kronecker product over the letters of the {lean}`n`-th
+symmetric powers of the $`g_s`; that description is not used here. -/
 noncomputable def letterRep (n : ℕ) :
     GL (Fin k) W →* Matrix (Exponent N k n) (Exponent N k n) R where
   toFun := T.actionMatrix n
@@ -436,13 +455,14 @@ noncomputable def letterRep (n : ℕ) :
       ← T.twistedAction_formToMvPolynomial_aux h, ← T.twistedAction_formToMvPolynomial_aux (g * h),
       map_mul, AlgHom.mul_apply]
 
-/-- The entry `(α, β)` of `ρ_n(g)` is the coefficient of `x ^ α` in `g • x ^ β`. -/
+/-- The entry $`(\alpha, \beta)` of $`\rho_n(g)` is the coefficient of $`x^{\alpha}` in
+$`g \cdot x^{\beta}`. -/
 theorem letterRep_apply (g : GL (Fin k) W) (α β : Exponent N k n) :
     T.letterRep n g α β = (T.twistedAction g (monomial β.val 1)).coeff α.val :=
   (rfl)
 
-/-- `letterRep n g` is the matrix of the twisted action of `g` on forms of degree `n` in each
-letter. -/
+/-- $`\rho_n(g)` is the matrix of the twisted action of {lean}`g` on forms of degree {lean}`n` in
+each letter. -/
 theorem twistedAction_formToMvPolynomial (g : GL (Fin k) W) (F : Exponent N k n → R) :
     T.twistedAction g (formToMvPolynomial F) = formToMvPolynomial (T.letterRep n g *ᵥ F) :=
   T.twistedAction_formToMvPolynomial_aux g F
@@ -451,8 +471,8 @@ section Map
 
 variable {S : Type*} [CommRing S] (f : R →+* S)
 
-/-- Changing the coefficients along `f` takes the twisted action of the cycle to that of
-`T.map f`. -/
+/-- Changing the coefficients along {lean}`f` takes the twisted action of the cycle to that of
+{lean}`T.map f`. -/
 theorem map_twistedAction (g : GL (Fin k) W) (φ : MvPolynomial (Fin k × ZMod N) R) :
     MvPolynomial.map f (T.twistedAction g φ) =
       (T.map f).twistedAction g (MvPolynomial.map f φ) := by
@@ -462,8 +482,8 @@ theorem map_twistedAction (g : GL (Fin k) W) (φ : MvPolynomial (Fin k × ZMod N
     blockDiagonal_map _ _ (map_zero f)]
   simp only [map_letterMatrix]
 
-/-- The matrix of the twisted action of `T.map f` on forms is that of the cycle with `f` applied
-entrywise. -/
+/-- The matrix of the twisted action of {lean}`T.map f` on forms is that of the cycle with {lean}`f`
+applied entrywise. -/
 @[simp]
 theorem map_letterRep (g : GL (Fin k) W) :
     (T.map f).letterRep n g = (T.letterRep n g).map f := by
@@ -475,8 +495,9 @@ end Map
 
 /-! ### Conditions on translates -/
 
-/-- `translatesIn τ I B`: the forms `F` of degree `n` in each letter such that every translate
-`ρ_n(g) F` by the Levi subgroup of `τ` has its coefficients at the exponents in `B` in `I`. -/
+/-- $`\operatorname{translatesIn}(\tau, I, B)`: the forms $`F` of degree {lean}`n` in each letter
+such that every translate $`\rho_n(g) F` by the Levi subgroup of {lean}`τ` has its coefficients at
+the exponents in {lean}`B` in {lean}`I`. -/
 def translatesIn (τ : Fin k → ℕ) (I : Ideal R) (B : Set (Exponent N k n)) :
     Submodule R (Exponent N k n → R) where
   carrier := {F | ∀ g ∈ leviSubgroup τ W, ∀ β ∈ B, (T.letterRep n g *ᵥ F) β ∈ I}
@@ -488,20 +509,21 @@ def translatesIn (τ : Fin k → ℕ) (I : Ideal R) (B : Set (Exponent N k n)) :
     rw [Matrix.mulVec_smul, Pi.smul_apply, smul_eq_mul]
     exact I.mul_mem_left c (hF g hg β hβ)
 
-/-- Unfolding `translatesIn`. -/
+/-- Unfolding {name}`translatesIn`. -/
 theorem mem_translatesIn_iff {τ : Fin k → ℕ} {I : Ideal R} {B : Set (Exponent N k n)}
     {F : Exponent N k n → R} :
     F ∈ T.translatesIn τ I B ↔ ∀ g ∈ leviSubgroup τ W, ∀ β ∈ B, (T.letterRep n g *ᵥ F) β ∈ I :=
   Iff.rfl
 
-/-- The translate `g = 1`: a form satisfying the conditions on translates has its own
-coefficients at the exponents in `B` in `I`. -/
+/-- The translate $`g = 1`: a form satisfying the conditions on translates has its own
+coefficients at the exponents in {lean}`B` in {lean}`I`. -/
 theorem apply_mem_of_mem_translatesIn {τ : Fin k → ℕ} {I : Ideal R} {B : Set (Exponent N k n)}
     {F : Exponent N k n → R} (hF : F ∈ T.translatesIn τ I B) {β : Exponent N k n} (hβ : β ∈ B) :
     F β ∈ I := by
   simpa using hF 1 (leviSubgroup τ W).one_mem β hβ
 
-/-- The conditions on translates by the Levi subgroup of `τ` are stable under that subgroup. -/
+/-- The conditions on translates by the Levi subgroup of {lean}`τ` are stable under that subgroup.
+-/
 theorem letterRep_mulVec_mem_translatesIn {τ : Fin k → ℕ} {I : Ideal R}
     {B : Set (Exponent N k n)} {F : Exponent N k n → R} (hF : F ∈ T.translatesIn τ I B)
     {h : GL (Fin k) W} (hh : h ∈ leviSubgroup τ W) :
@@ -528,15 +550,15 @@ theorem translatesIn_empty (τ : Fin k → ℕ) (I : Ideal R) :
   eq_top_iff.mpr fun _ _ _ _ _ hβ ↦ hβ.elim
 
 variable (k n) in
-/-- The defect conditions `DC(a, a'; I; h)`: the forms all of whose translates by the Levi
-subgroup of `twoBlockLabel a'` have their coefficients in `I` at the exponents whose defect along
-`(a, a')` exceeds `h` at some letter. For `a = a'` the defect weights are those of
-`defectWeight` in that case (only the positive weights occur). -/
+/-- The defect conditions $`\operatorname{DC}(a, a'; I; h)`: the forms all of whose translates by
+the Levi subgroup of {lean}`twoBlockLabel a'` have their coefficients in {lean}`I` at the exponents
+whose defect along $`(a, a')` exceeds {lean}`h` at some letter. For $`a = a'` the defect weights are
+those of {name}`defectWeight` in that case (only the positive weights occur). -/
 noncomputable def defectConditions (a a' : Fin k) (I : Ideal R) (h : ℝ) :
     Submodule R (Exponent N k n → R) :=
   T.translatesIn (twoBlockLabel a') I {β | ∃ i, h < T.defect a a' i β.val}
 
-/-- Unfolding `defectConditions`. -/
+/-- Unfolding {name}`defectConditions`. -/
 theorem mem_defectConditions_iff {a a' : Fin k} {I : Ideal R} {h : ℝ}
     {F : Exponent N k n → R} :
     F ∈ T.defectConditions k n a a' I h ↔ ∀ g ∈ leviSubgroup (twoBlockLabel a') W,
@@ -549,18 +571,19 @@ theorem defectConditions_mono {a a' : Fin k} {I J : Ideal R} {h h' : ℝ} (hIJ :
   T.translatesIn_mono hIJ fun _ ⟨i, hi⟩ ↦ ⟨i, hh.trans_lt hi⟩
 
 variable (k n) in
-/-- The deep forms `Deep(r, d)`: the forms every translate of which by `GL_k(W)` has only
-monomials of depth at least `d`. -/
+/-- The deep forms $`\operatorname{Deep}(r, d)`: the forms every translate of which by
+$`\operatorname{GL}_k(W)` has only monomials of depth at least {lean}`d`. -/
 noncomputable def deepForms (r d : ℕ) : Submodule R (Exponent N k n → R) :=
   T.translatesIn (fun _ ↦ 0) ⊥ {β | T.depth r β.val < d}
 
-/-- Unfolding `deepForms`: the Levi subgroup of the constant labelling is all of `GL_k(W)`. -/
+/-- Unfolding {name}`deepForms`: the Levi subgroup of the constant labelling is all of
+$`\operatorname{GL}_k(W)`. -/
 theorem mem_deepForms_iff {r d : ℕ} {F : Exponent N k n → R} :
     F ∈ T.deepForms k n r d ↔ ∀ g : GL (Fin k) W, ∀ β : Exponent N k n,
       T.depth r β.val < d → (T.letterRep n g *ᵥ F) β = 0 := by
   simp [deepForms, mem_translatesIn_iff]
 
-/-- Every form is deep to order `0`. -/
+/-- Every form is deep to order $`0`. -/
 @[simp]
 theorem deepForms_zero (r : ℕ) : T.deepForms k n r 0 = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ T.mem_deepForms_iff.mpr fun _ _ h ↦ absurd h (Nat.not_lt_zero _)
@@ -620,7 +643,7 @@ private theorem twistedAction_X_mem_depthFiltration {r : ℕ} {g : GL (Fin k) W}
   simpa [hp] using hdiv
 
 /-- Over a coefficient ring where the cycle prime vanishes, a parahoric translate of a form
-supported at depth at least `d` is still supported at depth at least `d`. -/
+supported at depth at least {lean}`d` is still supported at depth at least {lean}`d`. -/
 theorem letterRep_mulVec_apply_eq_zero_of_depth_lt {r : ℕ} {g : GL (Fin k) W}
     (hg : g ∈ parahoricSubgroup (twoBlockLabel r) (maximalIdeal W)) (hp : (T.p : R) = 0)
     {d : ℕ} {F : Exponent N k n → R} (hF : ∀ β, T.depth r β.val < d → F β = 0)

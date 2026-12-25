@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.SingularMinor
 import TauCeti.Algebra.Order.BigOperators.Sum.Union
 
+set_option doc.verso true
+
 /-!
 # Mass bounds for vanishing leading minors in the second moment
 
@@ -18,10 +20,10 @@ at which any proper leading principal minor of the pairing matrix vanishes. This
 to discard the complement of the locus where all those minors are invertible before estimating
 a second moment.
 
-The bounds are those of `New.Filling.sum_leadingMinor_eq_zero_le` and
-`New.Filling.sum_not_isOpenElement_le` in [grh-lean, MomentBounds.lean][source]. The proof uses
-the singular-minor inequality on each truncated pair of frames, and needs only one place to
-bound the locus where the test fails at every place.
+The bounds are those of the source's bound on the sum over the locus where the leading minor
+vanishes and the source's bound on the sum over the elements that are not open in [grh-lean,
+MomentBounds.lean][source]. The proof uses the singular-minor inequality on each truncated pair of
+frames, and needs only one place to bound the locus where the test fails at every place.
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean
 -/
@@ -33,12 +35,12 @@ open scoped InnerProductSpace
 
 namespace TauCeti.SecondMoment
 
-/-- The elements where the leading principal minor of order `l` vanishes carry at most
-`3 / b^10` of the total mass. This assumes a field size between `b^10` and `b^11`, the rank
-budget `hr`, and a nonnegative weight `Θ` of positive type (witnessed by `hu`). For every
-nonzero coefficient vector `v`, each of the column and dual row stabilizers in `hcol` and
-`hrow` must carry at most `1 / b^(6*k)` of the total mass.
-The rank budget `hr` holds when `Fintype.card ι = k + 2*n - 1` and `44*n ≤ k`. -/
+/-- The elements where the leading principal minor of order {lean}`l` vanishes carry at most
+$`3 / b^{10}` of the total mass. This assumes a field size between $`b^{10}` and $`b^{11}`, the rank
+budget {lean}`hr`, and a nonnegative weight {lean}`Θ` of positive type (witnessed by {lean}`hu`).
+For every nonzero coefficient vector $`v`, each of the column and dual row stabilizers in
+{lean}`hcol` and {lean}`hrow` must carry at most $`1 / b^{6\cdot k}` of the total mass. The rank
+budget {lean}`hr` holds when {lean}`Fintype.card ι = k + 2*n - 1` and $`44\cdot n \le k`. -/
 theorem sum_det_submatrix_castLE_eq_zero_le {G F ι H : Type*} [Group G] [Fintype G]
     [Field F] [Fintype F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -79,13 +81,12 @@ theorem sum_det_submatrix_castLE_eq_zero_le {G F ι H : Type*} [Group G] [Fintyp
   rw [div_mul_eq_mul_div, le_div_iff₀ (pow_pos hbpos 10), mul_comm]
   exact (mul_le_mul_of_nonneg_right hq₁ (sum_nonneg fun s _ ↦ hΘ s)).trans (by linarith)
 
-/-- The elements with at least one vanishing proper leading principal minor carry at most
-`b⁻⁴` of the total mass. As in `sum_det_submatrix_castLE_eq_zero_le`, assume the field-size
-range, a nonnegative weight of positive type, and both stabilizer mass bounds for every
-nonzero coefficient vector. Here the rank budget `hr` is imposed at order `n`, and
-`3n ≤ b^6` bounds the sum over the proper minors.
-By nonnegativity the same bound holds on any subset of these elements, in particular the
-reductions failing the open test at every chosen place. -/
+/-- The elements with at least one vanishing proper leading principal minor carry at most $`b^{-4}`
+of the total mass. As in {name}`sum_det_submatrix_castLE_eq_zero_le`, assume the field-size range, a
+nonnegative weight of positive type, and both stabilizer mass bounds for every nonzero coefficient
+vector. Here the rank budget {lean}`hr` is imposed at order {lean}`n`, and $`3n \le b^6` bounds the
+sum over the proper minors. By nonnegativity the same bound holds on any subset of these elements,
+in particular the reductions failing the open test at every chosen place. -/
 theorem sum_exists_det_submatrix_castLE_eq_zero_le {G F ι H : Type*} [Group G] [Fintype G]
     [Field F] [Fintype F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H]

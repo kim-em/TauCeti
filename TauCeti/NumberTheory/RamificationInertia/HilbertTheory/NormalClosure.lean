@@ -9,37 +9,40 @@ public import TauCeti.FieldTheory.Galois.GaloisClosure
 public import TauCeti.NumberTheory.RamificationInertia.HilbertTheory.Compositum
 import TauCeti.NumberTheory.RamificationInertia.Galois
 import TauCeti.RingTheory.IsGaloisGroup.Dedekind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete splitting in the Galois closure over a Dedekind base
 
-Let `A` be a Dedekind domain with fraction field `K`, let `M / K` be finite Galois, and let `B`
-be the integral closure of `A` in `M`. For a subgroup `H ≤ Gal(M/K)`, the normal closure of the
-fixed field `M ^ H` inside `M` is `M ^ (normalCore H)`
-(`IntermediateField.normalClosure_fixedField`). A maximal ideal `p` of `A` splits completely in
-the integral closure of `A` in `M ^ H` exactly when it splits completely in the integral closure
-of `A` in this normal closure. In particular,
-when `M` is itself the Galois closure of `M ^ H`, the prime `p` splits completely in `M ^ H`
-exactly when it splits completely in `M`.
+Let $`A` be a Dedekind domain with fraction field $`K`, let $`M / K` be finite Galois, and let $`B`
+be the integral closure of $`A` in $`M`. For a subgroup $`H \le \operatorname{Gal}(M/K)`, the normal
+closure of the fixed field $`M^H` inside $`M` is $`M^{\operatorname{normalCore}(H)}`
+({name}`IntermediateField.normalClosure_fixedField`). A maximal ideal $`p` of $`A` splits completely
+in the integral closure of $`A` in $`M^H` exactly when it splits completely in the integral closure
+of $`A` in this normal closure. In particular, when $`M` is itself the Galois closure of $`M^H`, the
+prime $`p` splits completely in $`M^H` exactly when it splits completely in $`M`.
 
-Complete splitting is the count equation `(p.primesOver C).ncard = Module.finrank A C`. By the
+Complete splitting is the count equation
+$`\operatorname{ncard}(\operatorname{primesOver}(p, C)) = \operatorname{finrank}_A(C)`. By the
 decomposition-group criterion
-`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosure`, it says that
-every decomposition group above `p` lies in `H`. The decomposition groups above `p` are stable
-under conjugation, so they all lie in `H` exactly when they all lie in its normal core
-(`Ideal.forall_stabilizer_le_normalCore_iff`). No hypothesis on the residue fields is needed:
+{name}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosure`, it says
+that every decomposition group above $`p` lies in $`H`. The decomposition groups above $`p` are
+stable under conjugation, so they all lie in $`H` exactly when they all lie in its normal core
+({name}`Ideal.forall_stabilizer_le_normalCore_iff`). No hypothesis on the residue fields is needed:
 they need be neither finite nor perfect.
 
 ## Main results
 
-* `Ideal.ncard_primesOver_normalCore_eq_finrank_iff_of_isIntegralClosure`: complete splitting in
-  `M ^ H` and in its normal closure `M ^ (normalCore H)`.
-* `Ideal.ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top_of_isIntegralClosure`: when `M`
-  is the Galois closure of `M ^ H`, complete splitting in `M ^ H` and in `M`.
+* {forward}`Ideal.ncard_primesOver_normalCore_eq_finrank_iff_of_isIntegralClosure`: complete
+  splitting in $`M^H` and in its normal closure $`M^{\operatorname{normalCore}(H)}`.
+* {forward}`Ideal.ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top_of_isIntegralClosure`:
+  when $`M` is the Galois closure of $`M^H`, complete splitting in $`M^H` and in $`M`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9, Exercise 4.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9, Exercise 4.
 -/
 
 public section
@@ -62,10 +65,11 @@ variable (H : Subgroup Gal(M/K)) [Algebra A (fixedField H)]
   [Algebra C B] [Algebra C M] [IsScalarTower A C B]
   [IsScalarTower C (fixedField H) M] [IsScalarTower C B M]
 
-/-- **Complete splitting in a field and in its normal closure over a Dedekind base.** Let `C`
-and `C'` be the integral closures of `A` in `M ^ H` and in `M ^ (normalCore H)`, the normal
-closure of `M ^ H` in `M` (`IntermediateField.normalClosure_fixedField`). A maximal ideal `p` of
-`A` splits completely in `C'` exactly when it splits completely in `C`. No hypothesis on the
+/-- *Complete splitting in a field and in its normal closure over a Dedekind base.* Let {lean}`C`
+and {lean}`C'` be the integral closures of {lean}`A` in $`M^H` and in
+$`M^{\operatorname{normalCore}(H)}`, the normal closure of $`M^H` in {lean}`M`
+({name}`IntermediateField.normalClosure_fixedField`). A maximal ideal {lean}`p` of {lean}`A` splits
+completely in {lean}`C'` exactly when it splits completely in {lean}`C`. No hypothesis on the
 residue fields is needed. -/
 theorem ncard_primesOver_normalCore_eq_finrank_iff_of_isIntegralClosure
     [Algebra A (fixedField H.normalCore)] [IsScalarTower A K (fixedField H.normalCore)]
@@ -85,10 +89,10 @@ theorem ncard_primesOver_normalCore_eq_finrank_iff_of_isIntegralClosure
       (A := A) (K := K) (M := M) (B := B) H C p,
     forall_stabilizer_le_normalCore_iff]
 
-/-- **Complete splitting in a field and in its Galois closure over a Dedekind base.** If `M` is
-the Galois closure of `M ^ H`, and `C` is the integral closure of `A` in `M ^ H`, then a maximal
-ideal `p` of `A` splits completely in `C` exactly when it splits completely in `B`. No hypothesis
-on the residue fields is needed. -/
+/-- *Complete splitting in a field and in its Galois closure over a Dedekind base.* If {lean}`M` is
+the Galois closure of $`M^H`, and {lean}`C` is the integral closure of {lean}`A` in $`M^H`, then a
+maximal ideal {lean}`p` of {lean}`A` splits completely in {lean}`C` exactly when it splits
+completely in {lean}`B`. No hypothesis on the residue fields is needed. -/
 theorem ncard_primesOver_eq_finrank_iff_of_normalClosure_eq_top_of_isIntegralClosure
     (p : Ideal A) [p.IsMaximal] (hH : normalClosure K (fixedField H) M = ⊤) :
     (p.primesOver C).ncard = Module.finrank A C ↔

@@ -17,22 +17,28 @@ import TauCeti.RingTheory.MvPowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.NormCoeff
 import TauCeti.Topology.Algebra.Valued.NormedValued
 
+set_option doc.verso true
+
 /-!
 # Charged linear substitutions for theta jets
 
-A direction change kills the Frobenius pairings of all nonexempt pairs of blocks modulo `π`.
-In an exempt pair, a positive charge on either block supplies a factor of `p`, hence a factor
-of `π`. Consequently all the low-degree couplings after substitution are divisible by `π`.
+A direction change kills the Frobenius pairings of all nonexempt pairs of blocks modulo $`\pi`.
+In an exempt pair, a positive charge on either block supplies a factor of $`p`, hence a factor
+of $`\pi`. Consequently all the low-degree couplings after substitution are divisible by $`\pi`.
 This gives integral coefficients of the substituted, rescaled theta series while retaining
 control of the determinant cost of the direction changes.
 
-The charged matrix and pairing reduction adapt `New.directionSubst` and
-`New.dvd_subst_coupling_directionSubst`. The charged congruence is the one in
-`New.dvd_subst_coupling_directionSubst_of_charges`, used
-in `New.Parameters.norm_jet_minorProd_le_of_isChargeExponent` in
-[grh-lean, `New/Derivatives/Divisibility/Count.lean`][count].
+The charged matrix and pairing reduction adapt [New.directionSubst][count-144] and
+[New.dvd\_subst\_coupling\_directionSubst][count-284]. The charged congruence is the one in
+[New.dvd\_subst\_coupling\_directionSubst\_of\_charges][count-340], used
+in [New.Parameters.norm\_jet\_minorProd\_le\_of\_isChargeExponent][count-585] in
+[grh-lean, New/Derivatives/Divisibility/Count.lean][count].
 
 [count]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean
+[count-144]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean#L144
+[count-284]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean#L284
+[count-340]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean#L340
+[count-585]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean#L585
 -/
 
 public section
@@ -46,9 +52,9 @@ section ChargedMatrix
 
 variable {Φ ρ κ ι R : Type*} [DecidableEq Φ] [DecidableEq ρ] [Semiring R]
 
-/-- The rectangular substitution matrix for a family of directions `b`. The form at place `τ`,
-row `r` and original coordinate `a` uses only variables in the same place and row. Its coefficient
-at direction `i` is `p ^ (w τ r i)` times the `a`-coordinate of that direction. -/
+/-- The rectangular substitution matrix for a family of directions {lean}`b`. The form at place
+$`\tau`, row $`r` and original coordinate $`a` uses only variables in the same place and row. Its
+coefficient at direction $`i` is $`p^{w \tau r i}` times the $`a`-coordinate of that direction. -/
 def chargedDirectionMatrix (p : ℕ) (w : Φ → ρ → ι → ℕ) (b : Φ → ι → κ → R) :
     Matrix (Φ × (ρ × κ)) (Φ × (ρ × ι)) R :=
   (Matrix.blockDiagonal (fun tr : Φ × ρ ↦
@@ -89,7 +95,7 @@ end ChargedMatrix
 variable {R Φ ρ n κ : Type*}
 
 /-- At each place and row, replace an entry by the linear combination of the new variables
-whose coefficients are the corresponding direction entries, charged by powers of `p`. -/
+whose coefficients are the corresponding direction entries, charged by powers of {lean}`p`. -/
 noncomputable def chargedDirectionSeries [CommSemiring R] [Fintype κ]
     (p : ℕ) (β : Φ → κ → n → R) (w : Φ → ρ → κ → ℕ) (x : Φ × (ρ × n)) :
     MvPowerSeries (Φ × ρ × κ) R :=
@@ -153,9 +159,9 @@ private theorem chargedDirectionMatrix_pairing {Φ ρ κ ι R : Type*}
     · simp [h₁]
     · simp [h₂]
 
-/-- The substituted coupling is divisible by `π` if every uncharged pair of directions
-at partner places, in the same row, has Frobenius pairing divisible by `π`. The assertion
-is modulo a divisor of `p`, not just modulo a maximal ideal. -/
+/-- The substituted coupling is divisible by {lean}`π` if every uncharged pair of directions
+at partner places, in the same row, has Frobenius pairing divisible by {lean}`π`. The assertion
+is modulo a divisor of {lean}`p`, not just modulo a maximal ideal. -/
 theorem C_dvd_subst_coupling_chargedDirectionSeries [CommRing R]
     [Fintype Φ] [Fintype ρ] [Fintype n] [Fintype κ]
     {p : ℕ} (hp : p.Prime) {π : R} (hπ : π ∣ (p : R))
@@ -180,11 +186,11 @@ theorem C_dvd_subst_coupling_chargedDirectionSeries [CommRing R]
 
 open Matrix
 
-/-- For a series in coupling normal form, choose simultaneous changes of directions so that
-scaling by `ϖ` and applying the charged substitution gives integral coefficients through total
-degree `B`. The product of the determinants, with the column multiplicities `a`, loses at
-most the deduction for exponents in `S` through `p.log B`. The block `none` is the distinguished
-height-one block; charges are needed only on the exempt pairs. -/
+/-- For a series in coupling normal form, choose simultaneous changes of directions so that scaling
+by {lean}`ϖ` and applying the charged substitution gives integral coefficients through total degree
+{lean}`B`. The product of the determinants, with the column multiplicities {lean}`a`, loses at most
+the deduction for exponents in {lean}`S` through {lean}`p.log B`. The block {name}`none` is the
+distinguished height-one block; charges are needed only on the exempt pairs. -/
 theorem exists_direction_matrices_with_integral_charged_subst
     {p : ℕ} [Fact p.Prime] {K ι : Type*} [NormedField K] [IsAlgClosed K]
     [Algebra ℚ K] [NormedAlgebra ℚ_[p] K] [Fintype Φ] [Fintype ρ] [Fintype n] [Fintype ι]

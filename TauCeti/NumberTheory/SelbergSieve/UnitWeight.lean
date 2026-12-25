@@ -8,37 +8,42 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.NumberTheory.PrimeCounting
 public import Mathlib.NumberTheory.SelbergSieve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-weight sieves with the reciprocal density
 
-Many sieve problems count the members of a finite set `A` of natural numbers that are coprime to
-a squarefree product `P` of primes, with every member of weight `1`, an approximate mass `X`, and
-the local density `1 / d` at the index `d`: the model in which a proportion `1 / d` of `A` is
-divisible by `d`. This file packages that data as a `BoundingSieve`, with its divisor sums,
+Many sieve problems count the members of a finite set $`A` of natural numbers that are coprime to
+a squarefree product $`P` of primes, with every member of weight $`1`, an approximate mass $`X`, and
+the local density $`1 / d` at the index $`d`: the model in which a proportion $`1 / d` of $`A` is
+divisible by $`d`. This file packages that data as a {name}`BoundingSieve`, with its divisor sums,
 remainders and sifted sum written as cardinalities, and proves the comparison of the number of
-primes in `A` with the sifted sum that every application to counting primes uses.
+primes in $`A` with the sifted sum that every application to counting primes uses.
 
 ## Main definitions
 
-* `BoundingSieve.reciprocalNu`: the density `d ↦ 1 / d`, as an arithmetic function.
-* `BoundingSieve.unitWeight A P hP X`: the sieve with support `A`, sieving product `P`, unit
-  weights, mass `X` and density `reciprocalNu`.
+* {forward}`BoundingSieve.reciprocalNu`: the density $`d \mapsto 1 / d`, as an arithmetic function.
+* {forward}`BoundingSieve.unitWeight` applied to $`A`, $`P`, $`hP` and $`X`: the sieve with support
+  $`A`, sieving product $`P`, unit weights, mass $`X` and density
+  {forward (full := BoundingSieve.reciprocalNu)}`reciprocalNu`.
 
 ## Main results
 
-* `BoundingSieve.multSum_unitWeight`, `BoundingSieve.rem_unitWeight`: the divisor sum at `d` is
-  the number of multiples of `d` in `A`, and the remainder is that number minus `X / d`.
-* `BoundingSieve.siftedSum_unitWeight`: the sifted sum is the number of members of `A` coprime to
-  `P`.
-* `BoundingSieve.card_filter_prime_le_siftedSum_unitWeight_add`: if every prime factor of `P` is
-  at most `N`, the number of primes in `A` is at most the sifted sum plus `π(N)`.
+* {forward}`BoundingSieve.multSum_unitWeight`, {forward}`BoundingSieve.rem_unitWeight`: the divisor
+  sum at $`d` is the number of multiples of $`d` in $`A`, and the remainder is that number minus
+  $`X / d`.
+* {forward}`BoundingSieve.siftedSum_unitWeight`: the sifted sum is the number of members of $`A`
+  coprime to $`P`.
+* {forward}`BoundingSieve.card_filter_prime_le_siftedSum_unitWeight_add`: if every prime factor of
+  $`P` is at most $`N`, the number of primes in $`A` is at most the sifted sum plus $`\pi(N)`.
 
 ## References
 
-* The construction (unit weights with the density `(ζ).pdiv .id`) and the comparison of primes
-  with the sifted sum are adapted from
-  [Arend Mellendijk, PNT+, BrunTitchmarsh.lean]
+* The construction (unit weights with the density the pointwise quotient
+  $`\zeta / \operatorname{id}`) and the comparison of primes with the sifted sum are adapted from
+  \[Arend Mellendijk, PNT+, BrunTitchmarsh.lean\]
   (https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/7c7892801a0937aa6925e531a5e2c105bd20690b/PrimeNumberTheoremAnd/BrunTitchmarsh.lean),
   where they are stated for the sieve of an interval.
 -/
@@ -50,11 +55,11 @@ open scoped ArithmeticFunction.zeta
 
 namespace BoundingSieve
 
-/-- The reciprocal density `d ↦ 1 / d`, with value `0` at `0`. -/
+/-- The reciprocal density $`d \mapsto 1 / d`, with value $`0` at $`0`. -/
 def reciprocalNu : ArithmeticFunction ℝ :=
   (ζ : ArithmeticFunction ℝ).pdiv .id
 
-/-- The reciprocal density at `d` is `d⁻¹`, including at `d = 0`. -/
+/-- The reciprocal density at {lean}`d` is $`d^{-1}`, including at $`d = 0`. -/
 @[simp]
 theorem reciprocalNu_apply (d : ℕ) : reciprocalNu d = (d : ℝ)⁻¹ := by
   by_cases hd : d = 0 <;> simp [reciprocalNu, hd]
@@ -68,16 +73,16 @@ theorem isMultiplicative_reciprocalNu : reciprocalNu.IsMultiplicative := by
 theorem reciprocalNu_pos_iff {d : ℕ} : 0 < reciprocalNu d ↔ d ≠ 0 := by
   rw [reciprocalNu_apply, inv_pos, Nat.cast_pos, Nat.pos_iff_ne_zero]
 
-/-- The reciprocal density is less than `1` at every argument except `1`; at `0` its value is
-`0`. -/
+/-- The reciprocal density is less than $`1` at every argument except $`1`; at $`0` its value is
+$`0`. -/
 theorem reciprocalNu_lt_one_iff {d : ℕ} : reciprocalNu d < 1 ↔ d ≠ 1 := by
   rcases Nat.eq_zero_or_pos d with rfl | hd
   · simp
   · rw [reciprocalNu_apply, inv_lt_one₀ (Nat.cast_pos.2 hd), Nat.one_lt_cast]
     omega
 
-/-- The unit-weight sieve with support `A`, squarefree sieving product `P`, approximate mass `X`
-and local density `1 / d` at the index `d`. -/
+/-- The unit-weight sieve with support {lean}`A`, squarefree sieving product {lean}`P`, approximate
+mass {lean}`X` and local density $`1 / d` at the index $`d`. -/
 def unitWeight (A : Finset ℕ) (P : ℕ) (hP : Squarefree P) (X : ℝ) : BoundingSieve where
   support := A
   prodPrimes := P
@@ -102,7 +107,7 @@ theorem unitWeight_support : (unitWeight A P hP X).support = A :=
 theorem unitWeight_prodPrimes : (unitWeight A P hP X).prodPrimes = P :=
   (rfl)
 
-/-- Every member of a unit-weight sieve has weight `1`. -/
+/-- Every member of a unit-weight sieve has weight $`1`. -/
 @[simp]
 theorem unitWeight_weights : (unitWeight A P hP X).weights = fun _ ↦ 1 :=
   (rfl)
@@ -117,14 +122,14 @@ theorem unitWeight_totalMass : (unitWeight A P hP X).totalMass = X :=
 theorem unitWeight_nu : (unitWeight A P hP X).nu = reciprocalNu :=
   (rfl)
 
-/-- The divisor sum of a unit-weight sieve at `d` is the number of multiples of `d` in its
-support. -/
+/-- The divisor sum of a unit-weight sieve at {lean}`d` is the number of multiples of {lean}`d` in
+its support. -/
 theorem multSum_unitWeight (d : ℕ) :
     (unitWeight A P hP X).multSum d = (#(A.filter (d ∣ ·)) : ℝ) := by
   simp only [multSum, unitWeight_support, unitWeight_weights, sum_boole]
 
-/-- The remainder of a unit-weight sieve at `d` is the number of multiples of `d` in its support,
-minus `X / d`. -/
+/-- The remainder of a unit-weight sieve at {lean}`d` is the number of multiples of {lean}`d` in its
+support, minus $`X / d`. -/
 theorem rem_unitWeight (d : ℕ) :
     (unitWeight A P hP X).rem d = (#(A.filter (d ∣ ·)) : ℝ) - X / d := by
   rw [rem, multSum_unitWeight, unitWeight_nu, reciprocalNu_apply, unitWeight_totalMass,
@@ -138,8 +143,8 @@ theorem siftedSum_unitWeight :
   exact (natCast_card_filter _ _).symm
 
 variable {P} in
-/-- If every prime factor of `P` is at most `N`, a prime of `A` is coprime to `P` or at most
-`N`. -/
+/-- If every prime factor of {lean}`P` is at most {lean}`N`, a prime of {lean}`A` is coprime to
+{lean}`P` or at most {lean}`N`. -/
 theorem _root_.Finset.filter_prime_subset_filter_coprime_union {N : ℕ}
     (hN : ∀ p : ℕ, p.Prime → p ∣ P → p ≤ N) :
     A.filter Nat.Prime ⊆ A.filter (Nat.Coprime P) ∪ Nat.primesLE N := by
@@ -150,9 +155,9 @@ theorem _root_.Finset.filter_prime_subset_filter_coprime_union {N : ℕ}
   · exact mem_union_left _ (mem_filter.2 ⟨hpA, (hp.coprime_iff_not_dvd.2 hpP).symm⟩)
 
 variable {P} in
-/-- **Primes survive a unit-weight sieve, except for the small ones.** If every prime factor of
-the sieving product `P` is at most `N`, the number of primes in the support is at most the sifted
-sum plus `π(N)`. -/
+/-- *Primes survive a unit-weight sieve, except for the small ones.* If every prime factor of the
+sieving product {lean}`P` is at most {lean}`N`, the number of primes in the support is at most the
+sifted sum plus $`\pi(N)`. -/
 theorem card_filter_prime_le_siftedSum_unitWeight_add {N : ℕ}
     (hN : ∀ p : ℕ, p.Prime → p ∣ P → p ≤ N) :
     (#(A.filter Nat.Prime) : ℝ) ≤ (unitWeight A P hP X).siftedSum + Nat.primeCounting N := by

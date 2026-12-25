@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Group.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Collecting the translation coefficients of glued theta data
 
@@ -17,9 +19,11 @@ acts on plain vacuum tensors by the original double sum, and its coefficient mas
 change of coefficients, grows by at most the number of gluing residues.
 
 This is the coefficient collection in
-`New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq` in
-`New/UpperBound/Divisibility/ChainDatumExpansion.lean` of
+the source's lemma on weak chain data of composite lifts in
+[New/UpperBound/Divisibility/ChainDatumExpansion.lean][ChainDatumExpansion] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[ChainDatumExpansion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainDatumExpansion.lean
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace Finset
 
 open Finsupp
 
-/-- Collect the coefficients of a glued datum. The residue `j` adds the shift `z j` to each
-translation label of `c`. Repeated labels contribute additively. -/
+/-- Collect the coefficients of a glued datum. The residue $`j` adds the shift $`z(j)` to each
+translation label of {lean}`c`. Repeated labels contribute additively. -/
 noncomputable def gluedTranslationCoeffs {J X A : Type*} [Add X] [AddCommMonoid A]
     (s : Finset J) (z : J → X) (c : X →₀ A) : X →₀ A :=
   ∑ j ∈ s, c.mapDomain (fun x ↦ x + z j)

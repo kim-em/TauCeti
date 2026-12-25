@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.SelbergSieve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated remainder mass of a sieve
 
-For a Mathlib bounding sieve with sifting product `P`, approximate mass `X`, density `ν` and
-remainders `R_d = A_d - ν(d) X`, the remainder mass below a real cutoff `D` is
-`∑_{d ∣ P, d < D} |R_d|`, the sum over the positive divisors of `P` strictly below `D`. It is the
-error term of a combinatorial sieve whose coefficients are bounded and supported on `d < D`, such
-as Brun's sieve: for coefficients `c` with `|c(d)| ≤ L` the error `errSum c` is at most
-`L · remainderMass D` (`BoundingSieve.errSum_le_mul_remainderMass`). Combined with Mathlib's
-`BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius`, this bounds the sifted sum `S` above
-by its main term plus `L · remainderMass D` for upper bound coefficients.
+For a Mathlib bounding sieve with sifting product $`P`, approximate mass $`X`, density $`\nu` and
+remainders $`R_d = A_d - \nu(d) X`, the remainder mass below a real cutoff $`D` is
+$`\sum_{d \mid P, d < D} |R_d|`, the sum over the positive divisors of $`P` strictly below $`D`. It
+is the error term of a combinatorial sieve whose coefficients are bounded and supported on $`d < D`,
+such as Brun's sieve: for coefficients $`c` with $`|c(d)| \le L` the error
+{forward_lean (ns := BoundingSieve)}`errSum c` is at most $`L \cdot \operatorname{remainderMass}(D)`
+({forward}`BoundingSieve.errSum_le_mul_remainderMass`). Combined with Mathlib's
+{name}`BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius`, this bounds the sifted sum $`S`
+above by its main term plus $`L \cdot \operatorname{remainderMass}(D)` for upper bound coefficients.
 
-The cutoff is strict, every divisor including `d = 1` contributes once `D > 1`, and no
-normalization `X = A_1` is assumed, so the remainder `R_1 = A_1 - X` is retained. Signed
+The cutoff is strict, every divisor including $`d = 1` contributes once $`D > 1`, and no
+normalization $`X = A_1` is assumed, so the remainder $`R_1 = A_1 - X` is retained. Signed
 cancellation between remainders plays no role.
 
 ## Main definitions
 
-* `BoundingSieve.remainderMass s D`: the sum `∑_{d ∣ P, d < D} |R_d|`.
+* {forward_lean}`BoundingSieve.remainderMass s D`: the sum $`\sum_{d \mid P, d < D} |R_d|`.
 
 ## Main results
 
-* `BoundingSieve.remainderMass_nonneg`, `BoundingSieve.remainderMass_mono`: the remainder mass is
-  nonnegative and monotone in the cutoff.
-* `BoundingSieve.remainderMass_eq_zero_of_le_one`: it vanishes for `D ≤ 1`.
-* `BoundingSieve.abs_rem_le_remainderMass`: each `|R_d|` with `d ∣ P` and `d < D` is at most the
-  remainder mass.
-* `BoundingSieve.remainderMass_congr`: it depends only on the sifting product and the remainders
-  at its divisors.
-* `BoundingSieve.errSum_le_mul_remainderMass`: coefficients `c` with `|c(d)| ≤ L` for `d < D` and
-  `c(d) = 0` for `d ≥ D` have error `errSum c ≤ L · remainderMass D`.
+* {forward}`BoundingSieve.remainderMass_nonneg`, {forward}`BoundingSieve.remainderMass_mono`: the
+  remainder mass is nonnegative and monotone in the cutoff.
+* {forward}`BoundingSieve.remainderMass_eq_zero_of_le_one`: it vanishes for $`D \le 1`.
+* {forward}`BoundingSieve.abs_rem_le_remainderMass`: each $`|R_d|` with $`d \mid P` and $`d < D` is
+  at most the remainder mass.
+* {forward}`BoundingSieve.remainderMass_congr`: it depends only on the sifting product and the
+  remainders at its divisors.
+* {forward}`BoundingSieve.errSum_le_mul_remainderMass`: coefficients $`c` with $`|c(d)| \le L` for
+  $`d < D` and $`c(d) = 0` for $`d \ge D` have error
+  $`\operatorname{errSum}(c) \le L \cdot \operatorname{remainderMass}(D)`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 12, §12.2: the remainder sum
-  `R(x, y)` and the error estimate for Brun's coefficients.
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 12, §12.2: the remainder sum
+  $`R(x, y)` and the error estimate for Brun's coefficients.
 -/
 
 public section
@@ -53,12 +58,13 @@ namespace BoundingSieve
 
 variable (s : BoundingSieve) {D : ℝ}
 
-/-- The remainder mass of a sieve below a real cutoff `D`: the sum `∑_{d ∣ P, d < D} |R_d|` of
-the absolute remainders over the positive divisors of the sifting product strictly below `D`. -/
+/-- The remainder mass of a sieve below a real cutoff {lean}`D`: the sum
+$`\sum_{d \mid P, d < D} |R_d|` of the absolute remainders over the positive divisors of the sifting
+product strictly below {lean}`D`. -/
 noncomputable def remainderMass (D : ℝ) : ℝ :=
   ∑ d ∈ s.prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < D), |s.rem d|
 
-/-- The defining formula of `BoundingSieve.remainderMass`. -/
+/-- The defining formula of {name}`BoundingSieve.remainderMass`. -/
 theorem remainderMass_def (D : ℝ) :
     s.remainderMass D =
       ∑ d ∈ s.prodPrimes.divisors.filter (fun d : ℕ ↦ (d : ℝ) < D), |s.rem d| :=
@@ -96,9 +102,11 @@ theorem remainderMass_congr {t : BoundingSieve} (hP : s.prodPrimes = t.prodPrime
   refine sum_congr rfl fun d hd ↦ ?_
   rw [hrem d (hP ▸ Nat.dvd_of_mem_divisors (mem_filter.1 hd).1)]
 
-/-- **The error of bounded truncated coefficients.** If the coefficients `c` vanish on the
-divisors `d ≥ D` of the sifting product and satisfy `|c(d)| ≤ L` on its divisors `d < D`, then
-`errSum c = ∑_{d ∣ P} |c(d)| |R_d| ≤ L · ∑_{d ∣ P, d < D} |R_d|`. -/
+/-- *The error of bounded truncated coefficients.* If the coefficients {lean}`c` vanish on the
+divisors $`d \ge D` of the sifting product and satisfy $`|c(d)| \le L` on its divisors $`d < D`,
+then
+$`\operatorname{errSum}(c) = \sum_{d \mid P} |c(d)| |R_d| \le L \cdot \sum_{d \mid P, d < D} |R_d|`.
+-/
 theorem errSum_le_mul_remainderMass {c : ℕ → ℝ} {L : ℝ}
     (hsupp : ∀ d, d ∣ s.prodPrimes → D ≤ d → c d = 0)
     (hc : ∀ d, d ∣ s.prodPrimes → (d : ℝ) < D → |c d| ≤ L) :

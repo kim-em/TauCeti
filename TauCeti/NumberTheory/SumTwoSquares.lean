@@ -7,32 +7,36 @@ module
 
 public import Mathlib.NumberTheory.SumTwoSquares
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of two squares
 
-A prime `p` has at most one representation `p = a² + b²` up to the order and signs of `a` and `b`
-(`Nat.Prime.sq_add_sq_unique`); Mathlib's `Nat.Prime.sq_add_sq` gives one when `p ≢ 3 (mod 4)`.
-The argument goes back to Euler: two representations satisfy
-`(a d - b c) (a d + b c) = p (a² - c²)` and `(a c + b d)² + (a d - b c)² = p²`, so `p` divides one
-of `a d ∓ b c`, which is then `0` or `±p`. Normalising the odd member of an odd prime's
-representation to be `1` modulo `4` fixes it (`Nat.Prime.eq_of_sq_add_sq_of_emod_four_eq_one`).
+A prime $`p` has at most one representation $`p = a^2 + b^2` up to the order and signs of $`a` and
+$`b` ({forward}`Nat.Prime.sq_add_sq_unique`); Mathlib's {name}`Nat.Prime.sq_add_sq` gives one when
+$`p \not\equiv 3 \pmod{4}`. The argument goes back to Euler: two representations satisfy
+$`(a d - b c) (a d + b c) = p (a^2 - c^2)` and $`(a c + b d)^2 + (a d - b c)^2 = p^2`, so $`p`
+divides one of $`a d \mp b c`, which is then $`0` or $`\pm p`. Normalising the odd member of an odd
+prime's representation to be $`1` modulo $`4` fixes it
+({forward}`Nat.Prime.eq_of_sq_add_sq_of_emod_four_eq_one`).
 
 An integer, or a rational number, is a sum of two squares exactly when it is nonnegative and its
-valuation at every prime congruent to `3` modulo `4` is even. These are the integer and rational
+valuation at every prime congruent to $`3` modulo $`4` is even. These are the integer and rational
 forms of Fermat's two-square criterion; the rational form describes the norms from the Gaussian
 rational field.
 
-Both proofs reduce to Mathlib's `Nat.eq_sq_add_sq_iff`: the integer form through the absolute
+Both proofs reduce to Mathlib's {name}`Nat.eq_sq_add_sq_iff`: the integer form through the absolute
 value, the rational form after clearing denominators and, in the converse direction, through
-`Rat.num_den_even_padicVal_of_even_padicVal`.
+{name}`Rat.num_den_even_padicVal_of_even_padicVal`.
 
 In particular a natural number is a sum of two natural squares exactly when it is a sum of two
-rational squares (`Nat.eq_sq_add_sq_iff_rat`).
+rational squares ({forward}`Nat.eq_sq_add_sq_iff_rat`).
 
 ## References
 
-* L. Euler, *De numeris, qui sunt aggregata duorum quadratorum*, Novi Commentarii academiae
+* L. Euler, _De numeris, qui sunt aggregata duorum quadratorum_, Novi Commentarii academiae
   scientiarum Petropolitanae 4 (1758), 3–40 (E228).
 -/
 
@@ -42,7 +46,8 @@ namespace Nat.Prime
 
 variable {p : ℕ} {a b c d : ℤ}
 
-/-- The case of `Nat.Prime.sq_add_sq_unique` in which `p` divides `a d - b c`. -/
+/-- The case of {forward}`Nat.Prime.sq_add_sq_unique` in which {lean}`p` divides
+{lean}`a * d - b * c`. -/
 private lemma sq_add_sq_unique_of_dvd (hp : p.Prime) (hab : a ^ 2 + b ^ 2 = p)
     (hcd : c ^ 2 + d ^ 2 = p) (hdvd : (p : ℤ) ∣ a * d - b * c) :
     a ^ 2 = c ^ 2 ∧ b ^ 2 = d ^ 2 ∨ a ^ 2 = d ^ 2 ∧ b ^ 2 = c ^ 2 := by
@@ -75,8 +80,8 @@ private lemma sq_add_sq_unique_of_dvd (hp : p.Prime) (hab : a ^ 2 + b ^ 2 = p)
     have h' := sub_eq_zero.mp ((_root_.mul_eq_zero.mp h).resolve_left hp0)
     exact ⟨by linarith, by linarith⟩
 
-/-- **Uniqueness of the representation of a prime as a sum of two squares.** If
-`p = a² + b² = c² + d²` for a prime `p`, then `{a², b²} = {c², d²}`. -/
+/-- *Uniqueness of the representation of a prime as a sum of two squares.* If
+$`p = a^2 + b^2 = c^2 + d^2` for a prime {lean}`p`, then $`\{a^2, b^2\} = \{c^2, d^2\}`. -/
 theorem sq_add_sq_unique (hp : p.Prime) (hab : a ^ 2 + b ^ 2 = p) (hcd : c ^ 2 + d ^ 2 = p) :
     a ^ 2 = c ^ 2 ∧ b ^ 2 = d ^ 2 ∨ a ^ 2 = d ^ 2 ∧ b ^ 2 = c ^ 2 := by
   have key : (a * d - b * c) * (a * d + b * c) = p * (a ^ 2 - c ^ 2) := by
@@ -89,7 +94,8 @@ theorem sq_add_sq_unique (hp : p.Prime) (hab : a ^ 2 + b ^ 2 = p) (hcd : c ^ 2 +
       exact h.neg_right
     simpa only [neg_sq] using sq_add_sq_unique_of_dvd hp hab (by rwa [neg_sq]) h'
 
-/-- If `p = a² + b² = c² + d²` for a prime `p`, with `a ≡ c ≡ 1 (mod 4)`, then `a = c`. -/
+/-- If $`p = a^2 + b^2 = c^2 + d^2` for a prime {lean}`p`, with
+$`a \equiv c \equiv 1 (\operatorname{mod}(4))`, then $`a = c`. -/
 theorem eq_of_sq_add_sq_of_emod_four_eq_one (hp : p.Prime) (hab : a ^ 2 + b ^ 2 = p)
     (hcd : c ^ 2 + d ^ 2 = p) (ha : a % 4 = 1) (hc : c % 4 = 1) : a = c := by
   have h4a := Int.sq_emod_four a
@@ -113,9 +119,9 @@ end Nat.Prime
 
 namespace Int
 
-/-- **Fermat's two-square criterion over the integers.** An integer is a sum of two integer squares
-if and only if it is nonnegative and has even valuation at every prime congruent to `3` modulo
-`4`. -/
+/-- *Fermat's two-square criterion over the integers.* An integer is a sum of two integer squares
+if and only if it is nonnegative and has even valuation at every prime congruent to $`3` modulo
+$`4`. -/
 theorem eq_sq_add_sq_iff {n : ℤ} :
     (∃ x y : ℤ, n = x ^ 2 + y ^ 2) ↔
       0 ≤ n ∧ ∀ p : ℕ, p.Prime → p % 4 = 3 → Even (padicValInt p n) := by
@@ -145,8 +151,8 @@ end Int
 
 namespace Rat
 
-/-- The sum of two rational squares has even valuation at every prime congruent to `3` modulo
-`4`. -/
+/-- The sum of two rational squares has even valuation at every prime congruent to $`3` modulo
+$`4`. -/
 theorem even_padicValRat_sq_add_sq (x y : ℚ) {p : ℕ} (hp : p.Prime) (hp4 : p % 4 = 3) :
     Even (padicValRat p (x ^ 2 + y ^ 2)) := by
   let : Fact p.Prime := ⟨hp⟩
@@ -190,7 +196,7 @@ theorem even_padicValRat_sq_add_sq (x y : ℚ) {p : ℕ} (hp : p.Prime) (hp4 : p
   obtain ⟨t, ht⟩ := hevenZ
   exact ⟨t - multiplicity p d, by omega⟩
 
-/-- A nonnegative rational number with even valuation at every prime congruent to `3` modulo `4`
+/-- A nonnegative rational number with even valuation at every prime congruent to $`3` modulo $`4`
 is a sum of two rational squares. -/
 theorem exists_sq_add_sq_of_even_padicValRat {a : ℚ} (ha : 0 ≤ a)
     (h : ∀ p : ℕ, p.Prime → p % 4 = 3 → Even (padicValRat p a)) :
@@ -224,7 +230,7 @@ theorem exists_sq_add_sq_of_even_padicValRat {a : ℚ} (ha : 0 ≤ a)
   exact hprod
 
 /-- A rational number is a sum of two squares if and only if it is nonnegative and has even
-valuation at every prime congruent to `3` modulo `4`. -/
+valuation at every prime congruent to $`3` modulo $`4`. -/
 theorem eq_sq_add_sq_iff {a : ℚ} :
     (∃ x y : ℚ, a = x ^ 2 + y ^ 2) ↔
       0 ≤ a ∧ ∀ p : ℕ, p.Prime → p % 4 = 3 → Even (padicValRat p a) :=

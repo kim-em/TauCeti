@@ -8,58 +8,66 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.NumberTheory.PrimeCounting
 import TauCeti.NumberTheory.AbelSummation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic sieve dimension
 
-A density `g : ℕ → ℝ` on a set `P` of natural numbers has *logarithmic sieve dimension* `κ` with
-constant `C` if `∑_{p ∈ P, p prime, p ≤ z} g(p) log p ≤ κ log z + C` for every real `z ≥ 2`. This
-is the hypothesis under which the sieve of Eratosthenes, with Rankin's trick, gives an estimate of
-the right order: in the classical applications `g(p) = ω(p) / p` for a number `ω(p)` of excluded
-residue classes modulo `p`.
+A density $`g : \mathbb{N} \to \mathbb{R}` on a set $`P` of natural numbers has _logarithmic sieve
+dimension_ $`\kappa` with constant $`C` if
+$`\sum_{p \in P,\ p \text{ prime},\ p \le z} g(p) \log p \le \kappa \log z + C` for every real
+$`z \ge 2`. This is the hypothesis under which the sieve of Eratosthenes, with Rankin's trick, gives
+an estimate of the right order: in the classical applications $`g(p) = \omega(p) / p` for a number
+$`\omega(p)` of excluded residue classes modulo $`p`.
 
-In the formulas of this file, an index `p ∈ P prime, p ≤ z` means the primes `p ≤ z` in `P`: the
-sums and products run over `(Nat.primesLE ⌊z⌋₊).filter (· ∈ P)`, and composite members of `P`
+In the formulas of this file, an index $`p \in P \text{ prime},\ p \le z` means the primes
+$`p \le z` in $`P`: the sums and products run over
+$`\{p \in \operatorname{primesLE}(\lfloor z \rfloor) \mid p \in P\}`, and composite members of $`P`
 play no role.
 
-The predicate records only the displayed inequality. Under it the sum of `g(p)` over the selected
-primes up to `z`, and the tilted sum of `g(p) p ^ (1 / log z)`, are at most `κ log log z + O(1)`,
-with no sign condition on `g`, `κ` or `C`; and when its factors are nonnegative the finite Euler
-product `∏ (1 + g(p) p ^ (1 / log z))` over the same primes is `O((log z) ^ κ)`. The constants are
-explicit. No theorem on the distribution of primes is used: the bounds follow from the hypothesis
-by summation by parts.
+The predicate records only the displayed inequality. Under it the sum of $`g(p)` over the selected
+primes up to $`z`, and the tilted sum of $`g(p) p^{1 / \log z}`, are at most
+$`\kappa \log \log z + O(1)`, with no sign condition on $`g`, $`\kappa` or $`C`; and when its
+factors are nonnegative the finite Euler product $`\prod (1 + g(p) p^{1 / \log z})` over the same
+primes is $`O((\log z)^{\kappa})`. The constants are explicit. No theorem on the distribution of
+primes is used: the bounds follow from the hypothesis by summation by parts.
 
 ## Main definitions
 
-* `TauCeti.HasLogSieveDimension P g κ C`: the bound
-  `∑_{p ∈ P, p prime, p ≤ z} g(p) log p ≤ κ log z + C` for every real `z ≥ 2`.
+* {forward_lean}`TauCeti.HasLogSieveDimension P g κ C`: the bound
+  $`\sum_{p \in P,\ p \text{ prime},\ p \le z} g(p) \log p \le \kappa \log z + C` for every real
+  $`z \ge 2`.
 
 ## Main results
 
-* `TauCeti.HasLogSieveDimension.mono_const`, `TauCeti.HasLogSieveDimension.mono_dim`,
-  `TauCeti.HasLogSieveDimension.mono_density`: monotonicity in the constant, the dimension and
-  the density.
-* `TauCeti.hasLogSieveDimension_congr`: the predicate depends only on the primes of `P`.
-* `TauCeti.HasLogSieveDimension.dim_nonneg`: for a density nonnegative at the primes of `P` the
-  dimension is nonnegative.
-* `TauCeti.hasLogSieveDimension_empty_iff`: on the empty set the predicate holds exactly when
-  `0 ≤ κ` and `0 ≤ κ log 2 + C`.
-* `TauCeti.HasLogSieveDimension.sum_le_mul_log_log_add`: for `z ≥ 2`, with no sign condition on
-  `g`, `κ` or `C`, the sum of `g(p)` over the primes `p ≤ z` in `P` is at most
-  `κ log log z + (κ - κ log log 2 + C / log 2)`.
-* `TauCeti.HasLogSieveDimension.sum_mul_rpow_le`: for `z ≥ 2`, with no sign condition on `g`, `κ`
-  or `C`, the sum of `g(p) p ^ (1 / log z)` over the primes `p ≤ z` in `P` is at most
-  `κ log log z + A`, where `A = κ - κ log log 2 + C / log 2 + 2 (|κ| + max C 0 / log 2)`.
-* `TauCeti.HasLogSieveDimension.prod_one_add_mul_rpow_le`: for `z ≥ 2`, if the factors
-  `1 + g(p) p ^ (1 / log z)` at the primes `p ≤ z` in `P` are nonnegative, their product is at most
-  `exp A (log z) ^ κ`.
-* `TauCeti.HasLogSieveDimension.exists_prod_one_add_mul_rpow_le`: if `g(p) ≥ -exp (-1)` at the
-  primes of `P`, the same bound for every `z ≥ 2` with an unspecified constant `K > 0` in place of
-  `exp A`.
+* {forward}`TauCeti.HasLogSieveDimension.mono_const`,
+  {forward}`TauCeti.HasLogSieveDimension.mono_dim`,
+  {forward}`TauCeti.HasLogSieveDimension.mono_density`: monotonicity in the constant, the dimension
+  and the density.
+* {forward}`TauCeti.hasLogSieveDimension_congr`: the predicate depends only on the primes of $`P`.
+* {forward}`TauCeti.HasLogSieveDimension.dim_nonneg`: for a density nonnegative at the primes of
+  $`P` the dimension is nonnegative.
+* {forward}`TauCeti.hasLogSieveDimension_empty_iff`: on the empty set the predicate holds exactly
+  when $`0 \le \kappa` and $`0 \le \kappa \log 2 + C`.
+* {forward}`TauCeti.HasLogSieveDimension.sum_le_mul_log_log_add`: for $`z \ge 2`, with no sign
+  condition on $`g`, $`\kappa` or $`C`, the sum of $`g(p)` over the primes $`p \le z` in $`P` is at
+  most $`\kappa \log \log z + (\kappa - \kappa \log \log 2 + C / \log 2)`.
+* {forward}`TauCeti.HasLogSieveDimension.sum_mul_rpow_le`: for $`z \ge 2`, with no sign condition on
+  $`g`, $`\kappa` or $`C`, the sum of $`g(p) p^{1 / \log z}` over the primes $`p \le z` in $`P` is
+  at most $`\kappa \log \log z + A`, where
+  $`A = \kappa - \kappa \log \log 2 + C / \log 2 + 2 (|\kappa| + \max C 0 / \log 2)`.
+* {forward}`TauCeti.HasLogSieveDimension.prod_one_add_mul_rpow_le`: for $`z \ge 2`, if the factors
+  $`1 + g(p) p^{1 / \log z}` at the primes $`p \le z` in $`P` are nonnegative, their product is at
+  most $`\exp A (\log z)^{\kappa}`.
+* {forward}`TauCeti.HasLogSieveDimension.exists_prod_one_add_mul_rpow_le`: if $`g(p) \ge -\exp (-1)`
+  at the primes of $`P`, the same bound for every $`z \ge 2` with an unspecified constant $`K > 0`
+  in place of $`\exp A`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 11, §11.4: the hypothesis is
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 11, §11.4: the hypothesis is
   (11.4.1), and the Euler product bound is the step of Exercise 11.6.1 after Rankin's trick.
 -/
 
@@ -72,22 +80,23 @@ namespace TauCeti
 variable {P : Set ℕ} {g g' : ℕ → ℝ} {κ κ' C C' z : ℝ}
 
 open Classical in
-/-- A density `g` on a set `P` of naturals has logarithmic sieve dimension `κ` with constant `C`
-if `∑ g(p) log p ≤ κ log z + C` for every real `z ≥ 2`, the sum being over the primes `p ≤ z` in
-`P`. No sign condition on `g`, `κ` or `C` is part of the predicate. -/
+/-- A density {lean}`g` on a set {lean}`P` of naturals has logarithmic sieve dimension {lean}`κ`
+with constant {lean}`C` if $`\sum g(p) \log p \le \kappa \log z + C` for every real $`z \ge 2`, the
+sum being over the primes $`p \le z` in {lean}`P`. No sign condition on {lean}`g`, {lean}`κ` or
+{lean}`C` is part of the predicate. -/
 def HasLogSieveDimension (P : Set ℕ) (g : ℕ → ℝ) (κ C : ℝ) : Prop :=
   ∀ z : ℝ, 2 ≤ z →
     ∑ p ∈ (Nat.primesLE ⌊z⌋₊).filter (· ∈ P), g p * Real.log p ≤ κ * Real.log z + C
 
 open Classical in
-/-- The defining property of `TauCeti.HasLogSieveDimension`. -/
+/-- The defining property of {name}`TauCeti.HasLogSieveDimension`. -/
 theorem hasLogSieveDimension_def :
     HasLogSieveDimension P g κ C ↔ ∀ z : ℝ, 2 ≤ z →
       ∑ p ∈ (Nat.primesLE ⌊z⌋₊).filter (· ∈ P), g p * Real.log p ≤ κ * Real.log z + C :=
   Iff.rfl
 
 open Classical in
-/-- The bound of a logarithmic sieve dimension at a cutoff `z ≥ 2`. -/
+/-- The bound of a logarithmic sieve dimension at a cutoff $`z \ge 2`. -/
 theorem HasLogSieveDimension.sum_le (h : HasLogSieveDimension P g κ C) (hz : 2 ≤ z) :
     ∑ p ∈ (Nat.primesLE ⌊z⌋₊).filter (· ∈ P), g p * Real.log p ≤ κ * Real.log z + C :=
   h z hz
@@ -122,7 +131,7 @@ theorem hasLogSieveDimension_congr {Q : Set ℕ} (hPQ : ∀ p : ℕ, p.Prime →
   rw [filter_congr fun p hp ↦ hPQ p (Nat.mem_primesLE.1 hp).2]
 
 /-- For a density that is nonnegative at the selected primes, the dimension is nonnegative:
-otherwise the bound `κ log z + C` would be negative for large `z`. -/
+otherwise the bound $`\kappa \log z + C` would be negative for large $`z`. -/
 theorem HasLogSieveDimension.dim_nonneg (h : HasLogSieveDimension P g κ C)
     (hg : ∀ p ∈ P, p.Prime → 0 ≤ g p) : 0 ≤ κ := by
   classical
@@ -142,9 +151,9 @@ theorem HasLogSieveDimension.dim_nonneg (h : HasLogSieveDimension P g κ C)
     field_simp
   linarith [h.sum_le (z := z) (le_max_left _ _)]
 
-/-- On the empty set, a density has logarithmic sieve dimension `κ` with constant `C` exactly when
-`0 ≤ κ` and `0 ≤ κ log 2 + C`: the sum is empty, and `κ log z + C` is nonnegative for every
-`z ≥ 2` exactly under these two conditions. -/
+/-- On the empty set, a density has logarithmic sieve dimension {lean}`κ` with constant {lean}`C`
+exactly when $`0 \le \kappa` and $`0 \le \kappa \log 2 + C`: the sum is empty, and
+$`\kappa \log z + C` is nonnegative for every $`z \ge 2` exactly under these two conditions. -/
 @[simp]
 theorem hasLogSieveDimension_empty_iff (g : ℕ → ℝ) :
     HasLogSieveDimension ∅ g κ C ↔ 0 ≤ κ ∧ 0 ≤ κ * Real.log 2 + C := by
@@ -155,9 +164,9 @@ theorem hasLogSieveDimension_empty_iff (g : ℕ → ℝ) :
     simpa using hC.trans (add_le_add_left (mul_le_mul_of_nonneg_left hlog hκ) C)
 
 open Classical in
-/-- A sum of `g(p) w(p)` over the primes `p ≤ N` in `P` is the sum over `2 ≤ k ≤ N` of the
-sequence equal to `g(k) log k` at the primes of `P` and to `0` elsewhere, weighted by
-`w(k) / log k`. -/
+/-- A sum of $`g(p) w(p)` over the primes $`p \le N` in {lean}`P` is the sum over $`2 \le k \le N`
+of the sequence equal to $`g(k) \log k` at the primes of {lean}`P` and to $`0` elsewhere, weighted
+by $`w(k) / \log k`. -/
 private theorem sum_primesLE_filter_mem_mul_eq (P : Set ℕ) (g w : ℕ → ℝ) (N : ℕ) :
     ∑ p ∈ (Nat.primesLE N).filter (· ∈ P), g p * w p =
       ∑ k ∈ Icc 2 N,
@@ -171,8 +180,8 @@ private theorem sum_primesLE_filter_mem_mul_eq (P : Set ℕ) (g w : ℕ → ℝ)
   · rw [zero_mul]
 
 open Classical in
-/-- Under a logarithmic sieve dimension, the partial sums from `2` of the sequence equal to
-`g(k) log k` at the primes of `P` and to `0` elsewhere are at most `κ log t + C`. -/
+/-- Under a logarithmic sieve dimension, the partial sums from $`2` of the sequence equal to
+$`g(k) \log k` at the primes of {lean}`P` and to $`0` elsewhere are at most $`\kappa \log t + C`. -/
 private theorem HasLogSieveDimension.sum_Icc_ite_le (h : HasLogSieveDimension P g κ C) {t : ℝ}
     (ht : 2 ≤ t) :
     ∑ k ∈ Icc 2 ⌊t⌋₊, (if k.Prime ∧ k ∈ P then g k * Real.log k else 0) ≤
@@ -181,10 +190,10 @@ private theorem HasLogSieveDimension.sum_Icc_ite_le (h : HasLogSieveDimension P 
   rwa [Nat.primesLE_eq_filter_Icc_two, filter_filter, sum_filter] at ht'
 
 open Classical in
-/-- **The density sum under a logarithmic sieve dimension.** If `g` has logarithmic sieve dimension
-`κ` with constant `C` on `P`, then
-`∑_{p ∈ P prime, p ≤ z} g(p) ≤ κ log log z + (κ - κ log log 2 + C / log 2)` for every real
-`z ≥ 2`. No sign condition on `g`, `κ` or `C` is needed. -/
+/-- *The density sum under a logarithmic sieve dimension.* If {lean}`g` has logarithmic sieve
+dimension {lean}`κ` with constant {lean}`C` on {lean}`P`, then
+$`\sum_{p \in P \text{ prime},\ p \le z} g(p) \le \kappa \log \log z + (\kappa - \kappa \log \log 2 + C / \log 2)`
+for every real $`z \ge 2`. No sign condition on {lean}`g`, {lean}`κ` or {lean}`C` is needed. -/
 theorem HasLogSieveDimension.sum_le_mul_log_log_add (h : HasLogSieveDimension P g κ C)
     (hz : 2 ≤ z) :
     ∑ p ∈ (Nat.primesLE ⌊z⌋₊).filter (· ∈ P), g p ≤
@@ -195,11 +204,11 @@ theorem HasLogSieveDimension.sum_le_mul_log_log_add (h : HasLogSieveDimension P 
   exact sum_Icc_div_log_le_of_forall_sum_Icc_le hz fun t ht _ ↦ h.sum_Icc_ite_le ht
 
 open Classical in
-/-- **The tilted density sum under a logarithmic sieve dimension.** If `g` has logarithmic sieve
-dimension `κ` with constant `C` on `P`, then for every real `z ≥ 2`
-`∑_{p ∈ P prime, p ≤ z} g(p) p ^ (1 / log z) ≤ κ log log z + A`, where
-`A = κ - κ log log 2 + C / log 2 + 2 (|κ| + max C 0 / log 2)`. No sign condition on `g`, `κ` or
-`C` is needed. -/
+/-- *The tilted density sum under a logarithmic sieve dimension.* If {lean}`g` has logarithmic sieve
+dimension {lean}`κ` with constant {lean}`C` on {lean}`P`, then for every real $`z \ge 2`
+$`\sum_{p \in P \text{ prime},\ p \le z} g(p) p^{1 / \log z} \le \kappa \log \log z + A`, where
+$`A = \kappa - \kappa \log \log 2 + C / \log 2 + 2 (|\kappa| + \max C 0 / \log 2)`. No sign
+condition on {lean}`g`, {lean}`κ` or {lean}`C` is needed. -/
 theorem HasLogSieveDimension.sum_mul_rpow_le (h : HasLogSieveDimension P g κ C) (hz : 2 ≤ z) :
     ∑ p ∈ (Nat.primesLE ⌊z⌋₊).filter (· ∈ P), g p * (p : ℝ) ^ (1 / Real.log z) ≤
       κ * Real.log (Real.log z) +
@@ -211,11 +220,11 @@ theorem HasLogSieveDimension.sum_mul_rpow_le (h : HasLogSieveDimension P g κ C)
   simpa only [Nat.floor_natCast] using h.sum_Icc_ite_le (t := n) (by exact_mod_cast hn)
 
 open Classical in
-/-- **The tilted Euler product under a logarithmic sieve dimension.** If `g` has logarithmic sieve
-dimension `κ` with constant `C` on `P`, `z ≥ 2`, and every factor `1 + g(p) p ^ (1 / log z)` at the
-primes `p ≤ z` in `P` is nonnegative, then
-`∏_{p ∈ P prime, p ≤ z} (1 + g(p) p ^ (1 / log z)) ≤ exp A (log z) ^ κ`, where
-`A = κ - κ log log 2 + C / log 2 + 2 (|κ| + max C 0 / log 2)`. -/
+/-- *The tilted Euler product under a logarithmic sieve dimension.* If {lean}`g` has logarithmic
+sieve dimension {lean}`κ` with constant {lean}`C` on {lean}`P`, $`z \ge 2`, and every factor
+$`1 + g(p) p^{1 / \log z}` at the primes $`p \le z` in {lean}`P` is nonnegative, then
+$`\prod_{p \in P \text{ prime},\ p \le z} (1 + g(p) p^{1 / \log z}) \le \exp A \, (\log z)^{\kappa}`,
+where $`A = \kappa - \kappa \log \log 2 + C / \log 2 + 2 (|\kappa| + \max C 0 / \log 2)`. -/
 theorem HasLogSieveDimension.prod_one_add_mul_rpow_le (h : HasLogSieveDimension P g κ C)
     (hz : 2 ≤ z)
     (hfac : ∀ p ∈ (Nat.primesLE ⌊z⌋₊).filter (· ∈ P),
@@ -235,10 +244,12 @@ theorem HasLogSieveDimension.prod_one_add_mul_rpow_le (h : HasLogSieveDimension 
   rw [Real.exp_add, hpow, mul_comm]
 
 open Classical in
-/-- **The tilted Euler product is `O((log z) ^ κ)`.** If `g` has logarithmic sieve dimension `κ`
-on `P` and `g(p) ≥ -exp (-1)` at the primes of `P`, then there is a constant `K > 0` with
-`∏_{p ∈ P prime, p ≤ z} (1 + g(p) p ^ (1 / log z)) ≤ K (log z) ^ κ` for every real `z ≥ 2`. The
-lower bound on `g` makes every factor nonnegative, since `p ^ (1 / log z) ≤ exp 1` for `p ≤ z`. -/
+/-- *The tilted Euler product is $`O((\log z)^{\kappa})`.* If {lean}`g` has logarithmic sieve
+dimension {lean}`κ` on {lean}`P` and $`g(p) \ge -\exp (-1)` at the primes of {lean}`P`, then there
+is a constant $`K > 0` with
+$`\prod_{p \in P \text{ prime},\ p \le z} (1 + g(p) p^{1 / \log z}) \le K (\log z)^{\kappa}` for
+every real $`z \ge 2`. The lower bound on {lean}`g` makes every factor nonnegative, since
+$`p^{1 / \log z} \le \exp 1` for $`p \le z`. -/
 theorem HasLogSieveDimension.exists_prod_one_add_mul_rpow_le (h : HasLogSieveDimension P g κ C)
     (hg : ∀ p ∈ P, p.Prime → -Real.exp (-1) ≤ g p) :
     ∃ K : ℝ, 0 < K ∧ ∀ z : ℝ, 2 ≤ z →

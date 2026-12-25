@@ -10,40 +10,50 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.RootSL
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Forms
 import TauCeti.Data.ZMod.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of a Frobenius cycle and the matrices that exchange them
 
-Let `T` be a Frobenius cycle (`TauCeti.FrobeniusCycle`) with letters `s : ZMod N`. The group
-`GL_k(W)` acts on polynomials over `R` in the variables `x (b, s)`, `b : Fin k`, by the twisted
-action `TauCeti.FrobeniusCycle.twistedAction`: `g` acts through the block diagonal matrix of its
-letter matrices `T.letterMatrix s g` (`TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul`). This
-file sets up the data for the root lemma (`TauCeti.FrobeniusCycle.defect_nonpos_of_extreme_term`):
-a root `(a, a')` and a letter `i` (`TauCeti.FrobeniusCycle.RootAt`), the variables `X_s = ū_s`
-and `Y_s = u_s` of the root at each letter, the orders of poles and zeros of the auxiliary
-polynomial, and the matrices `!![0, 1; -1, ±r]` of `SL₂^{a,a'}(W)` that exchange the point at
-infinity with the finite points of the projective line.
+Let $`T` be a Frobenius cycle ({name}`TauCeti.FrobeniusCycle`) with letters
+{forward_lean (ns := TauCeti.FrobeniusCycle)}`(s : ZMod N)`. The group $`\operatorname{GL}_k(W)`
+acts on polynomials over $`R` in the variables $`x(b, s)`,
+{forward_lean (ns := TauCeti.FrobeniusCycle)}`(b : Fin k)`, by the twisted action
+{name}`TauCeti.FrobeniusCycle.twistedAction`: $`g` acts through the block diagonal matrix of its
+letter matrices {name}`TauCeti.FrobeniusCycle.letterMatrix` of $`T` at $`s` and $`g`
+({name}`TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul`). This file sets up the data for the
+root lemma
+({name (scope := "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma")}`TauCeti.FrobeniusCycle.defect_nonpos_of_extreme_term`):
+a root $`(a, a')` and a letter $`i` ({forward}`TauCeti.FrobeniusCycle.RootAt`), the variables
+$`X_s = \bar{u}_s` and $`Y_s = u_s` of the root at each letter, the orders of poles and zeros of the
+auxiliary polynomial, and the matrices $`\begin{pmatrix} 0 & 1 \\ -1 & \pm r \end{pmatrix}` of
+$`\operatorname{SL}_2^{a,a'}(W)` that exchange the point at infinity with the finite points of the
+projective line.
 
 ## Main definitions
 
-* `TauCeti.FrobeniusCycle.RootAt`: a root `(a, a')` and a letter `i`.
-* `TauCeti.FrobeniusCycle.RootAt.swapTransvection`: the matrix `!![0, 1; -1, ±r]` in the rows and
-  columns `a`, `a'`.
-* `TauCeti.FrobeniusCycle.RootAt.mainSubst`, `TauCeti.FrobeniusCycle.RootAt.crossSubst`: the two
-  parts of the substitution that defines the auxiliary polynomial.
+* {forward}`TauCeti.FrobeniusCycle.RootAt`: a root $`(a, a')` and a letter $`i`.
+* {forward}`TauCeti.FrobeniusCycle.RootAt.swapTransvection`: the matrix
+  $`\begin{pmatrix} 0 & 1 \\ -1 & \pm r \end{pmatrix}` in the rows and columns $`a`, $`a'`.
+* {forward}`TauCeti.FrobeniusCycle.RootAt.mainSubst`,
+  {forward}`TauCeti.FrobeniusCycle.RootAt.crossSubst`: the two parts of the substitution that
+  defines the auxiliary polynomial.
 
 ## Main results
 
-* `TauCeti.FrobeniusCycle.RootAt.defectWeight_eq`: the defect weights in terms of the orders of
-  zeros and poles.
-* `TauCeti.FrobeniusCycle.RootAt.swapTransvection_mem_rootSL`: the exchanging matrices lie in
-  `SL₂^{a,a'}(W)`.
-* `TauCeti.FrobeniusCycle.RootAt.twistedAction_swapTransvection_X`: their twisted action on the
-  variables.
+* {forward}`TauCeti.FrobeniusCycle.RootAt.defectWeight_eq`: the defect weights in terms of the
+  orders of zeros and poles.
+* {forward}`TauCeti.FrobeniusCycle.RootAt.swapTransvection_mem_rootSL`: the exchanging matrices lie
+  in $`\operatorname{SL}_2^{a,a'}(W)`.
+* {forward}`TauCeti.FrobeniusCycle.RootAt.twistedAction_swapTransvection_X`: their twisted action on
+  the variables.
 
-The definitions and lemmas are adapted from `New.FrobeniusCycle.RootAt` and its lemmas in the file
-`New/UpperBound/ElementaryDivisors/RootLemma.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The definitions and lemmas are adapted from the source's version of
+{forward}`TauCeti.FrobeniusCycle.RootAt` and its lemmas in the file
+[New/UpperBound/ElementaryDivisors/RootLemma.lean](https://github.com/lsernau/grh-lean/blob/main/New/UpperBound/ElementaryDivisors/RootLemma.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -58,13 +68,14 @@ variable {W : Type*} [CommRing W] [IsLocalRing W] {R : Type*} [CommRing R] {N k 
 
 /-! ### A root and a letter -/
 
-/-- A root `(a, a')` of `GL_k` and a letter `i`, the data at which a defect is measured. -/
+/-- A root $`(a, a')` of $`\operatorname{GL}_k` and a letter $`i`, the data at which a defect is
+measured. -/
 structure RootAt (T : FrobeniusCycle W R N) (k : ℕ) where
-  /-- The letter `i`. -/
+  /-- The letter $`i`. -/
   letter : ZMod N
-  /-- The index `a`. -/
+  /-- The index $`a`. -/
   fst : Fin k
-  /-- The index `a'`. -/
+  /-- The index $`a'`. -/
   snd : Fin k
   /-- The two indices differ. -/
   ne : fst ≠ snd
@@ -73,41 +84,41 @@ namespace RootAt
 
 variable {T : FrobeniusCycle W R N} (D : T.RootAt k) {s : ZMod N} {z : Fin k × ZMod N}
 
-/-- The variable `X_s = ū_s`: index `a` at even and `a'` at odd letters `s`. -/
+/-- The variable $`X_s = \bar{u}_s`: index $`a` at even and $`a'` at odd letters {lean}`s`. -/
 def varX (s : ZMod N) : Fin k × ZMod N := (T.negIndex D.fst D.snd s, s)
 
-/-- The variable `Y_s = u_s`: index `a'` at even and `a` at odd letters `s`. -/
+/-- The variable $`Y_s = u_s`: index $`a'` at even and $`a` at odd letters {lean}`s`. -/
 def varY (s : ZMod N) : Fin k × ZMod N := (T.posIndex D.fst D.snd s, s)
 
-/-- The variables whose index is neither `a` nor `a'`. -/
+/-- The variables whose index is neither $`a` nor $`a'`. -/
 def IsFixed (z : Fin k × ZMod N) : Prop := z.1 ≠ D.fst ∧ z.1 ≠ D.snd
 
-/-- The permutation of the variables that swaps `X_s` and `Y_s` in each letter. -/
+/-- The permutation of the variables that swaps $`X_s` and $`Y_s` in each letter. -/
 def swapVar (z : Fin k × ZMod N) : Fin k × ZMod N := (Equiv.swap D.fst D.snd z.1, z.2)
 
-/-- The map of variables that sends `Y_i` to `X_i` and fixes the others. -/
+/-- The map of variables that sends $`Y_i` to $`X_i` and fixes the others. -/
 def merge (z : Fin k × ZMod N) : Fin k × ZMod N :=
   if z = D.varY D.letter then D.varX D.letter else z
 
-/-- The sign at `Y_s`: `-1` if `s` has the parity of `i` and `1` otherwise; it is `0` at the other
-variables. -/
+/-- The sign at $`Y_s`: $`-1` if $`s` has the parity of $`i` and $`1` otherwise; it is $`0` at the
+other variables. -/
 def sign (z : Fin k × ZMod N) : ℤ :=
   if z = D.varY z.2 then if T.isEven z.2 = T.isEven D.letter then -1 else 1 else 0
 
-/-- The power `P_s = P ^ (s - i)`, with `s - i` read in `[0, N)`. -/
+/-- The power $`P_s = P^{s - i}`, with $`s - i` read in $`[0, N)`. -/
 def frobPower (s : ZMod N) : ℕ := T.P ^ (s - D.letter).val
 
-/-- The weights `q P_s` at `X_s` and `0` at the other variables: the weight of an exponent bounds
-the degree in `t` of the auxiliary polynomial. -/
+/-- The weights $`q P_s` at $`X_s` and $`0` at the other variables: the weight of an exponent bounds
+the degree in $`t` of the auxiliary polynomial. -/
 def poleOrder (z : Fin k × ZMod N) : ℕ := if z = D.varX z.2 then T.q * D.frobPower z.2 else 0
 
-/-- The weights `q` at `Y_i`, `P_s` at `Y_s` for `s ≠ i`, and `0` at the other variables: the
-weight of an exponent bounds from below the order of vanishing of the auxiliary polynomial at the
-points `t = ι i r`, `r ∈ W`. -/
+/-- The weights {name}`q` at $`Y_i`, $`P_s` at $`Y_s` for $`s \ne i`, and $`0` at the other
+variables: the weight of an exponent bounds from below the order of vanishing of the auxiliary
+polynomial at the points $`t = \iota i r`, $`r \in W`. -/
 def zeroOrder (z : Fin k × ZMod N) : ℕ :=
   if z = D.varY z.2 then if z.2 = D.letter then T.q else D.frobPower z.2 else 0
 
-/-- The sign of `Y_s` at both `X_s` and `Y_s` for `s ≠ i`, and `0` at the other variables. -/
+/-- The sign of $`Y_s` at both $`X_s` and $`Y_s` for $`s \ne i`, and $`0` at the other variables. -/
 def crossSign (z : Fin k × ZMod N) : R :=
   if z.2 = D.letter then 0 else D.sign z + D.sign (D.swapVar z)
 
@@ -144,7 +155,8 @@ theorem frobPower_def (s : ZMod N) : D.frobPower s = T.P ^ (s - D.letter).val :=
 @[simp] theorem swapVar_varY : D.swapVar (D.varY s) = D.varX s := by
   grind [swapVar, varX, varY, posIndex_eq_ite, negIndex_eq_ite]
 
-/-- Every variable is `Y_i`, `X_i`, some `Y_s` or `X_s` with `s ≠ i`, or lies off the root. -/
+/-- Every variable is $`Y_i`, $`X_i`, some $`Y_s` or $`X_s` with $`s \ne i`, or lies off the root.
+-/
 theorem var_cases (z : Fin k × ZMod N) : z = D.varY D.letter ∨ z = D.varX D.letter ∨
     (∃ s : ZMod N, s ≠ D.letter ∧ (z = D.varY s ∨ z = D.varX s)) ∨ D.IsFixed z := by
   have h_letter : z = D.varY z.2 ∨ z = D.varX z.2 ∨ D.IsFixed z := by
@@ -209,8 +221,8 @@ theorem crossSign_eq_zero (hz : D.IsFixed z) : D.crossSign z = 0 := by
 
 end IsFixed
 
-/-- The defect weight of a variable `z` at the letter `i` along `(a, a')` is
-`(D.zeroOrder z - D.poleOrder z / q) / (q - 1)`. -/
+/-- The defect weight of a variable {lean}`z` at the letter $`i` along $`(a, a')` is
+{lean}`((D.zeroOrder z - D.poleOrder z / T.q) / (T.q - 1) : ℝ)`. -/
 theorem defectWeight_eq (z : Fin k × ZMod N) :
     T.defectWeight D.fst D.snd D.letter z =
       (D.zeroOrder z - D.poleOrder z / T.q) / (T.q - 1) := by
@@ -234,26 +246,27 @@ theorem defectWeight_eq (z : Fin k × ZMod N) :
     have hz : D.IsFixed (b, s) := ⟨h_fst, h_snd⟩
     simp [T.defectWeight_of_ne h_pos h_neg, hz.zeroOrder_eq_zero, hz.poleOrder_eq_zero]
 
-/-- The diagonal signs `-1` at the index `a` and `1` at the other indices. -/
+/-- The diagonal signs $`-1` at the index $`a` and $`1` at the other indices. -/
 def signAt (D : T.RootAt k) : Fin k → Wˣ := Function.update 1 D.fst (-1)
 
-/-- The matrix `!![0, 1; -1, x]` in the rows and columns `a`, `a'`, with `x = -r` if `i` is even
-and `x = r` otherwise, written as a transposition times a transvection times the diagonal matrix
-with `-1` at `a`. It relates the point at infinity of the projective line to the finite point with
-the affine coordinate `ι i r`. -/
+/-- The matrix {forward_lean}`!![0, 1; -1, x]` in the rows and columns $`a`, $`a'`, with $`x = -r`
+if $`i` is even and $`x = r` otherwise, written as a transposition times a transvection times the
+diagonal matrix with $`-1` at $`a`. It relates the point at infinity of the projective line to the
+finite point with the affine coordinate $`\iota i r`. -/
 def swapTransvection (r : W) : GL (Fin k) W :=
   permutationGL (Equiv.swap D.fst D.snd) *
     transvectionUnit D.ne (if T.isEven D.letter then -r else r) *
         GeneralLinearGroup.diagonal D.signAt
 
-/-- The sign `-1` at the variables with index `a`, and `1` at the other variables. -/
+/-- The sign $`-1` at the variables with index $`a`, and $`1` at the other variables. -/
 def moveSign (z : Fin k × ZMod N) : ℤ := if z.1 = D.fst then -1 else 1
 
 theorem signAt_inv : D.signAt⁻¹ = D.signAt := by
   funext b
   by_cases hb : b = D.fst <;> simp [signAt, hb]
 
-/-- `D.swapTransvection r` lies in `SL₂(W)` placed in the rows and columns `a`, `a'`. -/
+/-- {lean}`D.swapTransvection r` lies in $`\operatorname{SL}_2(W)` placed in the rows and columns
+$`a`, $`a'`. -/
 theorem swapTransvection_mem_rootSL (r : W) : D.swapTransvection r ∈ rootSL W D.fst D.snd := by
   have := D.ne
   set P : Set (Fin k) := {D.fst, D.snd}ᶜ
@@ -282,8 +295,8 @@ theorem swapTransvection_mem_rootSL (r : W) : D.swapTransvection r ∈ rootSL W 
     det_transvectionUnit]
   simp
 
-/-- The diagonal factor of `D.swapTransvection r` is its own inverse transpose, and multiplies the
-variables with index `a` by `-1`. -/
+/-- The diagonal factor of {name}`swapTransvection` (at any $`r`) is its own inverse transpose, and
+multiplies the variables with index $`a` by $`-1`. -/
 theorem twistedAction_signAt_X (z : Fin k × ZMod N) :
     T.twistedAction (GeneralLinearGroup.diagonal D.signAt) (X z) = D.moveSign z • X z := by
   have h_even : (if T.isEven z.2 then GeneralLinearGroup.diagonal D.signAt
@@ -298,8 +311,8 @@ theorem twistedAction_signAt_X (z : Fin k × ZMod N) :
     simp [signAt, moveSign]
   · simp [signAt, moveSign, h]
 
-/-- The transposition of `a` and `a'` is its own inverse transpose, and exchanges `X_s` and
-`Y_s`. -/
+/-- The transposition of $`a` and $`a'` is its own inverse transpose, and exchanges $`X_s` and
+$`Y_s`. -/
 theorem twistedAction_swap_X (z : Fin k × ZMod N) :
     T.twistedAction (permutationGL (Equiv.swap D.fst D.snd)) (X z) = X (D.swapVar z) := by
   have h_even : (if T.isEven z.2 then permutationGL (Equiv.swap D.fst D.snd)
@@ -309,8 +322,8 @@ theorem twistedAction_swap_X (z : Fin k × ZMod N) :
   rw [twistedAction_X_eq_sum_C_mul, h_even]
   simp [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, swapVar, Equiv.swap_apply_eq_iff]
 
-/-- The transvection by `x` at `(a, a')` adds `± ι s x X_s` to `Y_s` and fixes the other
-variables: the sign is `+` at even and `-` at odd letters. -/
+/-- The transvection by {lean}`x` at $`(a, a')` adds $`\pm \iota s x X_s` to $`Y_s` and fixes the
+other variables: the sign is $`+` at even and $`-` at odd letters. -/
 theorem twistedAction_transvectionUnit_X (x : W) (z : Fin k × ZMod N) :
     T.twistedAction (transvectionUnit D.ne x) (X z) =
       X z + C (if z = D.varY z.2 then T.ι z.2 (if T.isEven z.2 then x else -x) else 0) *
@@ -323,10 +336,11 @@ theorem twistedAction_transvectionUnit_X (x : W) (z : Fin k × ZMod N) :
       varX, varY, apply_ite (T.ι s), apply_ite C, ite_and] <;>
     grind
 
-/-- The action of the matrix `D.swapTransvection r` on the variable `z`. Up to the sign
-`D.moveSign z`, which is `-1` if `z` has index `a` and `1` otherwise, it sends `X_s` to `Y_s`,
-sends `Y_s` to `X_s + ε_s ι s r Y_s` and fixes the other variables. Here `ε_s = D.sign Y_s` is
-`-1` if `s` has the parity of the letter `i` and `1` otherwise. -/
+/-- The action of the matrix {lean}`D.swapTransvection r` on the variable {lean}`z`. Up to the sign
+{lean}`D.moveSign z`, which is $`-1` if {lean}`z` has index $`a` and $`1` otherwise, it sends $`X_s`
+to $`Y_s`, sends $`Y_s` to $`X_s + \varepsilon_s \iota s r Y_s` and fixes the other variables. Here
+$`\varepsilon_s` = {name}`TauCeti.FrobeniusCycle.RootAt.sign` of $`D` at $`Y_s` is $`-1` if $`s` has
+the parity of the letter $`i` and $`1` otherwise. -/
 theorem twistedAction_swapTransvection_X (r : W) (z : Fin k × ZMod N) :
     T.twistedAction (D.swapTransvection r) (X z) =
       D.moveSign z • (X (D.swapVar z) + C (D.sign z * T.ι z.2 r) * X (D.varY z.2)) := by
@@ -343,7 +357,8 @@ theorem twistedAction_swapTransvection_X (r : W) (z : Fin k × ZMod N) :
 
 /-! ### Weights with bounded increments -/
 
-/-- The weights `c` of the variables rise from `X_s` to `Y_s` by an amount in `[1 / 2, 1]`. -/
+/-- The weights {lean}`c` of the variables rise from $`X_s` to $`Y_s` by an amount in $`[1 / 2, 1]`.
+-/
 def HasBoundedIncrements (c : Fin k × ZMod N → ℝ) : Prop :=
   ∀ s : ZMod N, c (D.varY s) - c (D.varX s) ∈ Set.Icc 2⁻¹ 1
 
@@ -351,9 +366,9 @@ theorem hasBoundedIncrements_iff {c : Fin k × ZMod N → ℝ} :
     D.HasBoundedIncrements c ↔ ∀ s : ZMod N, c (D.varY s) - c (D.varX s) ∈ Set.Icc 2⁻¹ 1 :=
   Iff.rfl
 
-/-- The slope `ρ = (c Y_i - c X_i) / q` of weights `c` of the variables. The variable `t` of the
-auxiliary polynomial weighs `-ρ` in the expansion at infinity and `ρ` in the expansion at a finite
-point. -/
+/-- The slope $`\rho = (c Y_i - c X_i) / q` of weights {lean}`c` of the variables. The variable $`t`
+of the auxiliary polynomial weighs $`-\rho` in the expansion at infinity and $`\rho` in the
+expansion at a finite point. -/
 noncomputable def slope (c : Fin k × ZMod N → ℝ) : ℝ :=
   (c (D.varY D.letter) - c (D.varX D.letter)) / T.q
 
@@ -363,7 +378,7 @@ theorem slope_def (c : Fin k × ZMod N → ℝ) :
 
 variable {D} {c : Fin k × ZMod N → ℝ}
 
-/-- The step of weights with bounded increments at the letter `s`. -/
+/-- The step of weights with bounded increments at the letter {lean}`s`. -/
 theorem HasBoundedIncrements.sub_mem_Icc (hc : D.HasBoundedIncrements c) (s : ZMod N) :
     c (D.varY s) - c (D.varX s) ∈ Set.Icc 2⁻¹ 1 :=
   hc s
@@ -375,8 +390,8 @@ theorem HasBoundedIncrements.slope_pos (hc : D.HasBoundedIncrements c) : 0 < D.s
   rw [slope_def]
   exact div_pos (by linarith [(hc D.letter).1]) T.cast_q_pos
 
-/-- If the steps of `c` lie in `[1 / 2, 1]`, then `P_s` times the slope is at most `1 / 5`, because
-`5 P_s ≤ q`. -/
+/-- If the steps of {lean}`c` lie in $`[1 / 2, 1]`, then $`P_s` times the slope is at most $`1 / 5`,
+because $`5 P_s \le q`. -/
 theorem HasBoundedIncrements.frobPower_mul_slope_le (hc : D.HasBoundedIncrements c)
     (s : ZMod N) : D.frobPower s * D.slope c ≤ 1 / 5 := by
   have h_power : (5 * D.frobPower s : ℝ) ≤ T.q := by
@@ -385,8 +400,8 @@ theorem HasBoundedIncrements.frobPower_mul_slope_le (hc : D.HasBoundedIncrements
   have h_step : T.q * D.slope c ≤ 1 := q_mul_slope.trans_le (hc D.letter).2
   nlinarith [hc.slope_pos]
 
-/-- If the steps of `c` lie in `[1 / 2, 1]` and `s ≠ i`, then `q P_s` times the slope is at least
-`2`, because `P_s ≥ 5`. -/
+/-- If the steps of {lean}`c` lie in $`[1 / 2, 1]` and $`s \ne i`, then $`q P_s` times the slope is
+at least $`2`, because $`P_s \ge 5`. -/
 theorem HasBoundedIncrements.two_le_q_mul_frobPower_mul_slope {s : ZMod N}
     (hc : D.HasBoundedIncrements c) (hs : s ≠ D.letter) :
     2 ≤ T.q * D.frobPower s * D.slope c := by
@@ -400,8 +415,9 @@ theorem HasBoundedIncrements.two_le_q_mul_frobPower_mul_slope {s : ZMod N}
 /-! ### The auxiliary polynomial -/
 
 variable (D) in
-/-- The main part of the substitution, with a new variable `t = X ()`: `Y_i ↦ X_i`,
-`X_s ↦ t ^ (q P_s) X_s`, and the other variables are fixed. -/
+/-- The main part of the substitution, with a new variable $`t` =
+{lean}`(X () : MvPolynomial Unit R)`: $`Y_i \mapsto X_i`, $`X_s \mapsto t^{q P_s} X_s`, and the
+other variables are fixed. -/
 noncomputable def mainSubst (z : Fin k × ZMod N) :
     MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R) :=
   C (monomial (single () (D.poleOrder z)) 1) * X (D.merge z)
@@ -411,9 +427,10 @@ theorem mainSubst_apply (z : Fin k × ZMod N) :
   (rfl)
 
 variable (D) in
-/-- The cross terms: for `s ≠ i`, `Y_s ↦ ε_s X_s` and `X_s ↦ ε_s t ^ P_s Y_s`, where `ε_s` is the
-sign `D.sign` at `Y_s`; the other variables go to `0`. The substitution that defines the auxiliary
-polynomial is `D.mainSubst - D.crossSubst`. -/
+/-- The cross terms: for $`s \ne i`, $`Y_s \mapsto \varepsilon_s X_s` and
+$`X_s \mapsto \varepsilon_s t^P_s Y_s`, where $`\varepsilon_s` is the sign {lean}`D.sign` at $`Y_s`;
+the other variables go to $`0`. The substitution that defines the auxiliary polynomial is
+{lean}`D.mainSubst - D.crossSubst`. -/
 noncomputable def crossSubst (z : Fin k × ZMod N) :
     MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R) :=
   C (monomial (single () (D.zeroOrder (D.swapVar z))) (D.crossSign z)) * X (D.swapVar z)

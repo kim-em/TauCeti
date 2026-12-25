@@ -8,22 +8,30 @@ module
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large degrees for Frobenius cycles
 
-The degree in each letter must be large enough for the bound on the dimension of
-forms whose Levi translates have bounded defect, but small enough for polynomial interpolation
-over the residue field. `FrobeniusCycle.IsLargeDegree` records these two bounds and the range
-of the parabolic rank and tolerance.
+The degree in each letter must be large enough for the bound on the dimension of forms whose Levi
+translates have bounded defect, but small enough for polynomial interpolation over the residue
+field. {forward (full := TauCeti.FrobeniusCycle.IsLargeDegree)}`FrobeniusCycle.IsLargeDegree`
+records these two bounds and the range of the parabolic rank and tolerance.
 
-The size condition and the two edge estimates follow `New.FrobeniusCycle.IsLargeDegree`,
-`New.FrobeniusCycle.IsLargeDegree.mul_degree_add_lt_P_pow` and
-`New.FrobeniusCycle.IsLargeDegree.mul_defectThreshold_le_mul_degree`. The edge precision
-follows `New.FrobeniusCycle.exists_isEdgeCondition`, which uses
-`New.FrobeniusCycle.congruencePrecision`. These are in
-`grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (`72fead1`).
+The size condition and the two edge estimates follow the source's structure
+New.FrobeniusCycle.IsLargeDegree, the source's lemma bounding the degree sum by a power of P for
+large-degree Frobenius cycles and
+[New.FrobeniusCycle.IsLargeDegree.mul\_defectThreshold\_le\_mul\_degree][EDT-577]. The edge
+precision follows the source's lemma on the existence of an edge condition, which uses the source's
+congruence precision. These are in
+[grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean][ElementaryDivisorTheorem]
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) ([72fead1][grhlean-72fead1]).
+
+[ElementaryDivisorTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[EDT-577]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean#L577
 -/
 
 public section
@@ -34,8 +42,8 @@ namespace TauCeti.FrobeniusCycle
 
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N : ℕ}
 
-/-- The large-degree condition for forms of degree `n` in each letter, with `k` variables per
-letter, parabolic rank `r`, and relative error tolerance `θ`. -/
+/-- The large-degree condition for forms of degree {lean}`n` in each letter, with {lean}`k`
+variables per letter, parabolic rank {lean}`r`, and relative error tolerance {lean}`θ`. -/
 structure IsLargeDegree (T : FrobeniusCycle W R N) (k n r : ℕ) (θ : ℝ) : Prop where
   /-- The first parabolic block is nonempty. -/
   rank_pos : 0 < r
@@ -102,7 +110,7 @@ theorem IsLargeDegree.degree_pos {T : FrobeniusCycle W R N} {k n r : ℕ} {θ : 
   have hk : 0 < (k : ℝ) := Nat.cast_pos.mpr (Nat.zero_lt_of_lt h.two_le_numVariables)
   exact Nat.cast_pos.mp ((pow_pos (mul_pos (mul_pos hN hk) hlog) 5).trans_le h.log_scale_le_degree)
 
-/-- The substitution degree and auxiliary degrees `n + k` fit within the half-cycle
+/-- The substitution degree and auxiliary degrees $`n + k` fit within the half-cycle
 Frobenius power under the interpolation ceiling and logarithmic lower bound. -/
 theorem mul_degree_add_lt_P_pow (T : FrobeniusCycle W R N) {k n : ℕ} (hceil : n ^ 4 ≤ T.q)
     (hlow : ((N : ℝ) * k * log T.q) ^ 5 ≤ n) :
@@ -166,13 +174,13 @@ theorem e_le_log_q (T : FrobeniusCycle W R N) : (T.e : ℝ) ≤ log T.q := by
     _ ≤ (N : ℝ) * T.e * log T.p := by gcongr
     _ = _ := mul_assoc _ _ _
 
-/-- The threshold `t = 3 * k * c` tested against the edge dimension budget, where the edge
-congruence precision is `c = 5 * N * (k² * e * N)`. The defect condition on the forms uses
-the scaled cutoff `3 * t`. -/
+/-- The threshold $`t = 3 \cdot k \cdot c` tested against the edge dimension budget, where the edge
+congruence precision is $`c = 5 \cdot N \cdot (k^2 \cdot e \cdot N)`. The defect condition on the
+forms uses the scaled cutoff $`3 \cdot t`. -/
 def edgeDefectThreshold (T : FrobeniusCycle W R N) (k : ℕ) : ℕ :=
   3 * k * (5 * N * (k ^ 2 * T.e * N))
 
-/-- The edge threshold is `3 * k` times the edge precision. -/
+/-- The edge threshold is $`3 \cdot k` times the edge precision. -/
 theorem edgeDefectThreshold_def (T : FrobeniusCycle W R N) (k : ℕ) :
     T.edgeDefectThreshold k = 3 * k * (5 * N * (k ^ 2 * T.e * N)) := (rfl)
 

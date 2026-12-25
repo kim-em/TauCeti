@@ -9,48 +9,53 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Richert's logarithmic sieve weights
 
-Fix `N > 1`, exponents `0 < α < β` and an integer `r` with `(r + 1) β > 1`. Richert's weight of a
-prime `p` with `N ^ α ≤ p < N ^ β` is `w_p = β / ((r + 1) β - 1) * (1 - log p / (β log N))`, and
-`w_p = 0` otherwise. For a finite family `A ⊆ [0, N]` with nonnegative weights `a`, the weighted
-sum
+Fix $`N > 1`, exponents $`0 < \alpha < \beta` and an integer $`r` with $`(r + 1) \beta > 1`.
+Richert's weight of a prime $`p` with $`N^{\alpha} \le p < N^{\beta}` is
+$`w_p = \frac{\beta}{(r + 1) \beta - 1} \left(1 - \frac{\log p}{\beta \log N}\right)`, and
+$`w_p = 0` otherwise. For a finite family $`A \subseteq [0, N]` with nonnegative weights $`a`, the
+weighted sum
 
-`W = ∑_{n ∈ A, every prime factor of n is ≥ N ^ α} a n * (1 - ∑_{p ∣ n} w_p)`
+$`W = \sum_{\substack{n \in A \\ \text{every prime factor of } n \text{ is } \ge N^{\alpha}}} a(n) \left(1 - \sum_{p \mid n} w_p\right)`
 
-is a combination `S - ∑_p w_p S_p` of sifted sums, to which upper and lower sieve bounds apply.
-The weights are chosen so that `∑_{p ∣ n} w_p ≥ 1` as soon as `n ≤ N`, every prime factor of `n`
-is at least `N ^ α`, and `n` has at least `r + 1` prime factors: with distinct prime factors
-always, and with prime factors counted with multiplicity unless the square of a prime in
-`[N ^ α, N ^ β)` divides `n`. Hence a positive lower bound for `W`
-produces members of `A` with at most `r` prime factors, up to that square exception.
+is a combination $`S - \sum_p w_p S_p` of sifted sums, to which upper and lower sieve bounds apply.
+The weights are chosen so that $`\sum_{p \mid n} w_p \ge 1` as soon as $`n \le N`, every prime
+factor of $`n` is at least $`N^{\alpha}`, and $`n` has at least $`r + 1` prime factors: with
+distinct prime factors always, and with prime factors counted with multiplicity unless the square of
+a prime in $`[N^{\alpha}, N^{\beta})` divides $`n`. Hence a positive lower bound for $`W` produces
+members of $`A` with at most $`r` prime factors, up to that square exception.
 
-The inner sum runs over the distinct prime factors of `n`; no hypothesis `α < β` is needed for
-the statements below.
+The inner sum runs over the distinct prime factors of $`n`; no hypothesis $`\alpha < \beta` is
+needed for the statements below.
 
 ## Main definitions
 
-* `TauCeti.SieveWeighted.richertWeight N α β r p`: the weight `w_p`.
-* `TauCeti.SieveWeighted.richertSum A a N α β r`: the weighted sum `W`.
+* {forward_lean}`TauCeti.SieveWeighted.richertWeight N α β r p`: the weight $`w_p`.
+* {forward_lean}`TauCeti.SieveWeighted.richertSum A a N α β r`: the weighted sum $`W`.
 
 ## Main results
 
-* `TauCeti.SieveWeighted.richertWeight_nonneg`: the weights are nonnegative.
-* `TauCeti.SieveWeighted.richertSum_eq_sum_sub_sum_mul`: `W = S - ∑_p w_p S_p`.
-* `TauCeti.SieveWeighted.one_le_sum_primeFactors_richertWeight`: `∑_{p ∣ n} w_p ≥ 1` when
-  `n ≤ N`, every prime factor of `n` is at least `N ^ α`, and `n` has at least `r + 1` distinct
-  prime factors.
-* `TauCeti.SieveWeighted.one_le_sum_primeFactors_richertWeight_of_forall_sq_dvd`: the same, for
-  `n ≤ N` with every prime factor at least `N ^ α`, when `Ω(n) ≥ r + 1` and no prime below
-  `N ^ β` has its square dividing `n`.
-* `TauCeti.SieveWeighted.richertSum_le_sum_add_sum`: `W` is at most the weight of the `n` with
-  `Ω(n) ≤ r` plus the weight of the `n` divisible by the square of a prime in `[N ^ α, N ^ β)`.
+* {forward}`TauCeti.SieveWeighted.richertWeight_nonneg`: the weights are nonnegative.
+* {forward}`TauCeti.SieveWeighted.richertSum_eq_sum_sub_sum_mul`: $`W = S - \sum_p w_p S_p`.
+* {forward}`TauCeti.SieveWeighted.one_le_sum_primeFactors_richertWeight`:
+  $`\sum_{p \mid n} w_p \ge 1` when $`n \le N`, every prime factor of $`n` is at least
+  $`N^{\alpha}`, and $`n` has at least $`r + 1` distinct prime factors.
+* {forward}`TauCeti.SieveWeighted.one_le_sum_primeFactors_richertWeight_of_forall_sq_dvd`: the same,
+  for $`n \le N` with every prime factor at least $`N^{\alpha}`, when $`\Omega(n) \ge r + 1` and no
+  prime below $`N^{\beta}` has its square dividing $`n`.
+* {forward}`TauCeti.SieveWeighted.richertSum_le_sum_add_sum`: $`W` is at most the weight of the $`n`
+  with $`\Omega(n) \le r` plus the weight of the $`n` divisible by the square of a prime in
+  $`[N^{\alpha}, N^{\beta})`.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, arXiv:math/0209360, §6, (6.1)–(6.4).
+* D. R. Heath-Brown, _Lectures on sieves_, arXiv:math/0209360, §6, (6.1)–(6.4).
 -/
 
 public section
@@ -62,9 +67,10 @@ namespace TauCeti.SieveWeighted
 
 variable {N α β : ℝ} {r : ℕ} {n p : ℕ}
 
-/-- **Richert's logarithmic weight** of a natural number `p`: for a prime `p` with
-`N ^ α ≤ p < N ^ β` it is `β / ((r + 1) β - 1) * (1 - log p / (β log N))`, and it is `0` for every
-other `p`. The upper endpoint is strict. -/
+/-- *Richert's logarithmic weight* of a natural number {lean}`p`: for a prime {lean}`p` with
+$`N^{\alpha} \le p < N^{\beta}` it is
+{lean}`β / ((r + 1) * β - 1) * (1 - Real.log p / (β * Real.log N))`, and it is $`0` for every other
+{lean}`p`. The upper endpoint is strict. -/
 noncomputable def richertWeight (N α β : ℝ) (r : ℕ) (p : ℕ) : ℝ :=
   if p.Prime ∧ N ^ α ≤ (p : ℝ) ∧ (p : ℝ) < N ^ β then
     β / ((r + 1) * β - 1) * (1 - Real.log p / (β * Real.log N))
@@ -81,17 +87,17 @@ theorem richertWeight_of_prime (hp : p.Prime) (hpα : N ^ α ≤ (p : ℝ)) (hp�
 theorem richertWeight_eq_zero_of_not_prime (hp : ¬p.Prime) : richertWeight N α β r p = 0 :=
   ite_eq_right fun h ↦ hp h.1
 
-/-- Richert's weight vanishes below the range: at `p < N ^ α`. -/
+/-- Richert's weight vanishes below the range: at $`p < N^{\alpha}`. -/
 @[simp]
 theorem richertWeight_eq_zero_of_lt (hpα : (p : ℝ) < N ^ α) : richertWeight N α β r p = 0 :=
   ite_eq_right fun h ↦ hpα.not_ge h.2.1
 
-/-- Richert's weight vanishes above the range, including at the endpoint `p = N ^ β`. -/
+/-- Richert's weight vanishes above the range, including at the endpoint $`p = N^{\beta}`. -/
 @[simp]
 theorem richertWeight_eq_zero_of_le (hpβ : N ^ β ≤ (p : ℝ)) : richertWeight N α β r p = 0 :=
   ite_eq_right fun h ↦ hpβ.not_gt h.2.2
 
-/-- Richert's weights are nonnegative when `(r + 1) β > 1`, for every real `N`. -/
+/-- Richert's weights are nonnegative when $`(r + 1) \beta > 1`, for every real {lean}`N`. -/
 theorem richertWeight_nonneg (hr : 1 < (r + 1) * β) (p : ℕ) :
     0 ≤ richertWeight N α β r p := by
   have hβ : 0 < β := pos_of_mul_pos_right (zero_lt_one.trans hr) (by positivity)
@@ -113,8 +119,10 @@ theorem richertWeight_nonneg (hr : 1 < (r + 1) * β) (p : ℕ) :
     exact (div_le_one ((Real.log_pos hp1).trans hlt)).2 hlt.le
   · exact le_rfl
 
-/-- At a prime `p ≥ N ^ α`, Richert's weight is at least the unrestricted expression
-`β / ((r + 1) β - 1) * (1 - log p / (β log N))`: beyond `N ^ β` that expression is nonpositive. -/
+/-- At a prime $`p \ge N^{\alpha}`, Richert's weight is at least the unrestricted expression
+{lean}`β / ((r + 1) * β - 1) * (1 - Real.log p / (β * Real.log N))`: beyond $`N^{\beta}` that
+expression is nonpositive.
+-/
 theorem mul_one_sub_log_div_le_richertWeight (hN : 1 < N) (hr : 1 < (r + 1) * β)
     (hp : p.Prime) (hpα : N ^ α ≤ (p : ℝ)) :
     β / ((r + 1) * β - 1) * (1 - Real.log p / (β * Real.log N)) ≤ richertWeight N α β r p := by
@@ -130,8 +138,8 @@ theorem mul_one_sub_log_div_le_richertWeight (hN : 1 < N) (hr : 1 < (r + 1) * β
     refine mul_nonpos_of_nonneg_of_nonpos (div_nonneg hβ.le (by linarith)) (sub_nonpos.2 ?_)
     exact (one_le_div (mul_pos hβ hlog)).2 hle
 
-/-- The normalization of Richert's weights: if `K ≥ r + 1` and `log n ≤ log N`, then
-`β / ((r + 1) β - 1) * (K - log n / (β log N)) ≥ 1`. -/
+/-- The normalization of Richert's weights: if $`K \ge r + 1` and $`\log n \le \log N`, then
+$`\frac{\beta}{(r + 1) \beta - 1} \left(K - \frac{\log n}{\beta \log N}\right) \ge 1`. -/
 private theorem one_le_mul_sub_log_div (hN : 1 < N) (hr : 1 < (r + 1) * β)
     {K : ℝ} (hK : (r : ℝ) + 1 ≤ K) {x : ℝ} (hx : x ≤ Real.log N) :
     1 ≤ β / ((r + 1) * β - 1) * (K - x / (β * Real.log N)) := by
@@ -149,9 +157,9 @@ private theorem one_le_mul_sub_log_div (hN : 1 < N) (hr : 1 < (r + 1) * β)
     _ ≤ β / ((r + 1) * β - 1) * (K - x / (β * Real.log N)) :=
         mul_le_mul_of_nonneg_left (by linarith) (div_nonneg hβ.le hden.le)
 
-/-- **Richert's weights exceed one on numbers with many distinct prime factors.** If
-`n ≤ N`, every prime factor of `n` is at least `N ^ α`, and `n` has at least `r + 1` distinct
-prime factors, then `∑_{p ∣ n} w_p ≥ 1`. -/
+/-- *Richert's weights exceed one on numbers with many distinct prime factors.* If $`n \le N`, every
+prime factor of {lean}`n` is at least $`N^{\alpha}`, and {lean}`n` has at least $`r + 1` distinct
+prime factors, then $`\sum_{p \mid n} w_p \ge 1`. -/
 theorem one_le_sum_primeFactors_richertWeight
     (hr : 1 < (r + 1) * β) (hnN : (n : ℝ) ≤ N)
     (hrough : ∀ p ∈ n.primeFactors, N ^ α ≤ (p : ℝ)) (hω : r + 1 ≤ #n.primeFactors) :
@@ -180,10 +188,11 @@ theorem one_le_sum_primeFactors_richertWeight
         sum_le_sum fun p hp ↦ mul_one_sub_log_div_le_richertWeight hN hr
           (Nat.prime_of_mem_primeFactors hp) (hrough p hp)
 
-/-- **The square exception.** If `n ≤ N`, every prime factor of `n` is at least `N ^ α`, `n`
-has at least `r + 1` prime factors counted with multiplicity, and every prime whose square divides
-`n` is at least `N ^ β`, then `∑_{p ∣ n} w_p ≥ 1`. Hence a number with `Ω(n) > r` can have a
-positive Richert summand only if the square of some prime in `[N ^ α, N ^ β)` divides it. -/
+/-- *The square exception.* If $`n \le N`, every prime factor of {lean}`n` is at least
+$`N^{\alpha}`, {lean}`n` has at least $`r + 1` prime factors counted with multiplicity, and every
+prime whose square divides {lean}`n` is at least $`N^{\beta}`, then $`\sum_{p \mid n} w_p \ge 1`.
+Hence a number with $`\Omega(n) > r` can have a positive Richert summand only if the square of some
+prime in $`[N^{\alpha}, N^{\beta})` divides it. -/
 theorem one_le_sum_primeFactors_richertWeight_of_forall_sq_dvd
     (hr : 1 < (r + 1) * β) (hnN : (n : ℝ) ≤ N)
     (hrough : ∀ p ∈ n.primeFactors, N ^ α ≤ (p : ℝ)) (hΩ : r + 1 ≤ Ω n)
@@ -235,9 +244,9 @@ theorem one_le_sum_primeFactors_richertWeight_of_forall_sq_dvd
         rw [← mul_sum, sum_sub_distrib, ← sum_div, ← hΩsum, ← hlogsum]
     _ ≤ ∑ p ∈ n.primeFactors, richertWeight N α β r p := sum_le_sum hterm
 
-/-- **Richert's weighted sum** of a finite family `A` with weights `a`: the sum of
-`a n * (1 - ∑_{p ∣ n} w_p)` over the `n ∈ A` all of whose prime factors are at least `N ^ α`. The
-inner sum is over the distinct prime factors of `n`. -/
+/-- *Richert's weighted sum* of a finite family {lean}`A` with weights {lean}`a`: the sum of
+$`a(n) \left(1 - \sum_{p \mid n} w_p\right)` over the $`n \in A` all of whose prime factors are at
+least $`N^{\alpha}`. The inner sum is over the distinct prime factors of $`n`. -/
 noncomputable def richertSum (A : Finset ℕ) (a : ℕ → ℝ) (N α β : ℝ) (r : ℕ) : ℝ :=
   ∑ n ∈ A.filter fun n : ℕ ↦ ∀ p ∈ n.primeFactors, N ^ α ≤ ((p : ℕ) : ℝ),
     a n * (1 - ∑ p ∈ n.primeFactors, richertWeight N α β r p)
@@ -249,15 +258,15 @@ theorem richertSum_def (A : Finset ℕ) (a : ℕ → ℝ) (N α β : ℝ) (r : �
         a n * (1 - ∑ p ∈ n.primeFactors, richertWeight N α β r p) := by
   rfl
 
-/-- Richert's weighted sum of the empty family is `0`. -/
+/-- Richert's weighted sum of the empty family is $`0`. -/
 @[simp]
 theorem richertSum_empty (a : ℕ → ℝ) (N α β : ℝ) (r : ℕ) : richertSum ∅ a N α β r = 0 := by
   rw [richertSum_def, filter_empty, sum_empty]
 
-/-- **Richert's sum as a combination of sifted sums.** If `A` consists of positive integers whose
-prime factors all lie in the finite set `P`, then `W = S - ∑_{p ∈ P} w_p S_p`, where `S` is the
-sum of `a n` over the `n ∈ A` with every prime factor at least `N ^ α`, and `S_p` is the part of
-that sum with `p ∣ n`. -/
+/-- *Richert's sum as a combination of sifted sums.* If {lean}`A` consists of positive integers
+whose prime factors all lie in the finite set {lean}`P`, then $`W = S - \sum_{p \in P} w_p S_p`,
+where $`S` is the sum of $`a(n)` over the $`n \in A` with every prime factor at least $`N^{\alpha}`,
+and $`S_p` is the part of that sum with $`p \mid n`. -/
 theorem richertSum_eq_sum_sub_sum_mul {A : Finset ℕ} (a : ℕ → ℝ) (N α β : ℝ) (r : ℕ)
     (hA : ∀ n ∈ A, n ≠ 0) {P : Finset ℕ} (hP : ∀ n ∈ A, n.primeFactors ⊆ P) :
     richertSum A a N α β r =
@@ -283,10 +292,10 @@ theorem richertSum_eq_sum_sub_sum_mul {A : Finset ℕ} (a : ℕ → ℝ) (N α �
   exact (sum_filter _ _).symm
 
 open Classical in
-/-- **Richert's weighted sum detects almost-primes.** Let `(r + 1) β > 1`, and let
-`A` be a finite set of natural numbers at most `N` with nonnegative weights `a`. Then Richert's
-weighted sum is at most the weight of the `n ∈ A` with `Ω(n) ≤ r` plus the weight of the `n ∈ A`
-divisible by the square of a prime in `[N ^ α, N ^ β)`. -/
+/-- *Richert's weighted sum detects almost-primes.* Let $`(r + 1) \beta > 1`, and let {lean}`A` be a
+finite set of natural numbers at most {lean}`N` with nonnegative weights {lean}`a`. Then Richert's
+weighted sum is at most the weight of the $`n \in A` with $`\Omega(n) \le r` plus the weight of the
+$`n \in A` divisible by the square of a prime in $`[N^{\alpha}, N^{\beta})`. -/
 theorem richertSum_le_sum_add_sum (hr : 1 < (r + 1) * β)
     {A : Finset ℕ} {a : ℕ → ℝ} (ha : ∀ n ∈ A, 0 ≤ a n) (hA : ∀ n ∈ A, (n : ℝ) ≤ N) :
     richertSum A a N α β r ≤ ∑ n ∈ A.filter (fun n : ℕ ↦ Ω n ≤ r), a n +

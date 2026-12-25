@@ -14,42 +14,52 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.LocallyConstant
 import TauCeti.Topology.LocallyConstant.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shear invariance of the standard column datum
 
-Let `O` be a compact subring of a commutative topological ring `A`, `χ` a multiplicative
-character of `O`, and `s` an integral matrix with `b` rows and `b + a` columns. A matrix `u` with
-`p` columns and `s * u = 0` defines the shears `y ↦ y + u * z * s * y` of `(b + a) × b` matrices.
-An `ℝ`-linear map `Λ` that is invariant under all these shears on a set `M` of locally constant,
-compactly supported functions takes the same value on the standard column datum
-`O.standardColDatum χ s` and on its composite with `y ↦ y + u * r * y`, for any matrix `r` with
-`p` rows and `r * u = 0`, when both functions lie in `M`.
+Let $`O` be a compact subring of a commutative topological ring $`A`, $`\chi` a multiplicative
+character of $`O`, and $`s` an integral matrix with $`b` rows and $`b + a` columns. A matrix $`u`
+with $`p` columns and $`s \cdot u = 0` defines the shears $`y \mapsto y + u \cdot z \cdot s \cdot y`
+of $`(b + a) \times b` matrices. An $`\mathbb{R}`-linear map $`\Lambda` that is invariant under all
+these shears on a set $`M` of locally constant, compactly supported functions takes the same value
+on the standard column datum $`\operatorname{standardColDatum}_O(\chi, s)` and on its composite with
+$`y \mapsto y + u \cdot r \cdot y`, for any matrix $`r` with $`p` rows and $`r \cdot u = 0`, when
+both functions lie in $`M`.
 
-The proof replaces each function by its mean over the shears by `r * t`, for integral `t`, with
-respect to a Haar measure on the compact group of integral matrices. This does not change `Λ`, since
-the shears form a locally constant family (`IsLocallyConstant.comp_of_leftInverse`,
-`IsLocallyConstant.map_integral_apply_eq`). The two means agree: where the datum does not vanish
-identically along `u`, the shear by `r` is a translation of the parameter `t`.
+The proof replaces each function by its mean over the shears by $`r \cdot t`, for integral $`t`,
+with respect to a Haar measure on the compact group of integral matrices. This does not change
+$`\Lambda`, since the shears form a locally constant family
+({name}`IsLocallyConstant.comp_of_leftInverse`, {name}`IsLocallyConstant.map_integral_apply_eq`).
+The two means agree: where the datum does not vanish identically along $`u`, the shear by $`r` is a
+translation of the parameter $`t`.
 
 ## Main results
 
-* `Subring.map_shear_standardColDatum_eq`: a shear-invariant linear map takes the same value on
-  the standard column datum and on its shear by `r`.
+* {forward}`Subring.map_shear_standardColDatum_eq`: a shear-invariant linear map takes the same
+  value on the standard column datum and on its shear by $`r`.
 
 ## References
 
-This is [ShortProof], `lsernau/grh-lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
+This is \[ShortProof\], [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
 [grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean)
-(`New.Exchange.map_shear_stdColDatum_eq`, `New.isIntMatrix_of_stdColDatum_ne_zero`), with the
-averaging inputs `New.schwartzBruhat.isLocallyConstant_curry` and
-`New.integral_mem_of_isLocallyConstant` from
+(the source's shear exchange lemma for the standard column datum, the source's lemma that the matrix
+is integral where the standard column datum is nonzero), with the averaging inputs the source's
+lemma on local constancy of curried Schwartz–Bruhat functions and the source's lemma on integrals of
+locally constant functions from
 [grh/src/Lib/Adelic/Adeles/LocalFactors.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/LocalFactors.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC). It is generalized from a semilocal field to a compact
-subring of a commutative topological ring, from a column `u` to a block of `p` columns, from `ℂ`
-to any complete normed field of values that is a normed `ℝ`-space, and from `ℂ`-valued linear
-forms to `ℝ`-linear maps into any `ℝ`-module `E`; the space `M` is any set of locally constant,
-compactly supported functions, with no `Submodule` structure and no prescribed vanishing set `U`.
+subring of a commutative topological ring, from a column $`u` to a block of $`p` columns, from
+$`\mathbb{C}` to any complete normed field of values that is a normed $`\mathbb{R}`-space, and from
+$`\mathbb{C}`-valued linear forms to $`\mathbb{R}`-linear maps into any $`\mathbb{R}`-module $`E`;
+the space $`M` is any set of locally constant, compactly supported functions, with no
+{name}`Submodule` structure and no prescribed vanishing set $`U`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -64,11 +74,12 @@ variable {A C E b a p : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalR
   [NormedField C] [NormedSpace ℝ C] [CompleteSpace C] [AddCommGroup E] [Module ℝ E]
   [Fintype b] [Fintype a] [Fintype p] [DecidableEq b]
 
-/-- Let `O` be a compact subring of `A`, `s` an integral matrix, and `u`, `r` matrices with
-`s * u = 0` and `r * u = 0`. If an `ℝ`-linear map `Λ` is invariant under the shears
-`Ψ ↦ Ψ (· + u * z * s * ·)` of the members of a set `M` of locally constant, compactly supported
-functions, then it takes the same value on the standard column datum `Ψ_s` and on
-`y ↦ Ψ_s (y + u * r * y)`, when both lie in `M`. -/
+/-- Let {lean}`O` be a compact subring of {lean}`A`, {lean}`s` an integral matrix, and {lean}`u`,
+{lean}`r` matrices with $`s \cdot u = 0` and $`r \cdot u = 0`. If an $`\mathbb{R}`-linear map
+{lean}`Λ` is invariant under the shears
+$`\Psi \mapsto (y \mapsto \Psi(y + u \cdot z \cdot s \cdot y))` of the members of a set {lean}`M` of
+locally constant, compactly supported functions, then it takes the same value on the standard column
+datum $`\Psi_s` and on $`y \mapsto \Psi_s(y + u \cdot r \cdot y)`, when both lie in {lean}`M`. -/
 theorem map_shear_standardColDatum_eq (O : Subring A) (hO : IsCompact (O : Set A))
     (χ : MulChar O C) (s : Matrix b (b ⊕ a) O) {u : Matrix (b ⊕ a) p A}
     {r : Matrix p (b ⊕ a) A} (hsu : s.map Subtype.val * u = 0) (hru : r * u = 0)

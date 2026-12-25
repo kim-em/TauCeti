@@ -10,35 +10,40 @@ public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Data.Set.Card
 public import Mathlib.NumberTheory.Divisors
 import TauCeti.Algebra.Order.BigOperators.Sum.Min
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-divisor tails and their multiplicities
 
-Let `Δ : A → ℤ` be an integer-valued invariant, such as a discriminant, on a family `A`.
-A sieve for the elements with `Δ` squarefree treats the squarefree moduli `m ≤ M` directly, up
-to a modulus cutoff `M`. The larger moduli contribute through the *tail*
-`TauCeti.squareDivisorTail Δ M`: the `a` with `Δ a ≠ 0` for which some squarefree `m > M`
-has `m ^ 2 ∣ Δ a`, whether or not `a` survives the sieve by the moduli up to `M`. Intersecting
-with a height sublevel set gives the tail counted by sieves over a height box.
+Let $`\Delta : A \to \mathbb{Z}` be an integer-valued invariant, such as a discriminant, on a family
+$`A`. A sieve for the elements with $`\Delta` squarefree treats the squarefree moduli $`m \le M`
+directly, up to a modulus cutoff $`M`. The larger moduli contribute through the _tail_
+{forward_lean}`TauCeti.squareDivisorTail Δ M`: the $`a` with $`\Delta a \ne 0` for which some
+squarefree $`m > M` has $`m^2 \mid \Delta a`, whether or not $`a` survives the sieve by the moduli
+up to $`M`. Intersecting with a height sublevel set gives the tail counted by sieves over a height
+box.
 
-Bounding the size of the tail is usually not enough to sum the sieve errors over the moduli.
-What is summed is the *multiplicity* `TauCeti.squareDivisorMultiplicity Δ M a`, the number of
-squarefree `m > M` with `m ^ 2 ∣ Δ a`. It is the finite count of such `m` among the divisors of
-`|Δ a|`, so it is zero when `Δ a = 0`, although every square divides `0`: this agrees with
-removing the singular locus `Δ = 0` before sieving. An element lies in the tail exactly when its
-multiplicity is positive (`TauCeti.squareDivisorMultiplicity_pos_iff`), so on a finite set the
-tail has at most the summed multiplicity many elements
-(`Finset.ncard_inter_squareDivisorTail_le_sum`). Both decrease as the cutoff `M` grows.
-When `|Δ a| ≤ N ^ 2`, the multiplicity is the number of squarefree `m ∈ (M, N]` with
-`m ^ 2 ∣ Δ a` if `Δ a ≠ 0`, and zero if `Δ a = 0`
-(`TauCeti.squareDivisorMultiplicity_eq_card_Ioc`). So on a finite set with this uniform bound the
-summed multiplicity is a finite sum over those moduli of the number of `a` with `Δ a ≠ 0` and
-`m ^ 2 ∣ Δ a` (`Finset.sum_squareDivisorMultiplicity_eq_sum_Ioc`).
+Bounding the size of the tail is usually not enough to sum the sieve errors over the moduli. What is
+summed is the _multiplicity_ {forward_lean}`TauCeti.squareDivisorMultiplicity Δ M a`, the number of
+squarefree $`m > M` with $`m^2 \mid \Delta a`. It is the finite count of such $`m` among the
+divisors of $`|\Delta a|`, so it is zero when $`\Delta a = 0`, although every square divides $`0`:
+this agrees with removing the singular locus $`\Delta = 0` before sieving. An element lies in the
+tail exactly when its multiplicity is positive
+({forward}`TauCeti.squareDivisorMultiplicity_pos_iff`), so on a finite set the tail has at most the
+summed multiplicity many elements ({forward}`Finset.ncard_inter_squareDivisorTail_le_sum`). Both
+decrease as the cutoff $`M` grows. When $`|\Delta a| \le N^2`, the multiplicity is the number of
+squarefree $`m \in (M, N]` with $`m^2 \mid \Delta a` if $`\Delta a \ne 0`, and zero if
+$`\Delta a = 0` ({forward}`TauCeti.squareDivisorMultiplicity_eq_card_Ioc`). So on a finite set with
+this uniform bound the summed multiplicity is a finite sum over those moduli of the number of $`a`
+with $`\Delta a \ne 0` and $`m^2 \mid \Delta a`
+({forward}`Finset.sum_squareDivisorMultiplicity_eq_sum_Ioc`).
 
 The motivating specialization is to the monic integer polynomials of a fixed degree and bounded
-height, with `Δ` the discriminant: there the summed multiplicity, with the zero discriminants
+height, with $`\Delta` the discriminant: there the summed multiplicity, with the zero discriminants
 excluded, is the left side of the summed tail estimate of Bhargava, Shankar and Wang,
-*Squarefree values of polynomial discriminants I*, Invent. Math. 228 (2022), Theorem 4.4
+_Squarefree values of polynomial discriminants I_, Invent. Math. 228 (2022), Theorem 4.4
 and (39).
 -/
 
@@ -50,12 +55,13 @@ namespace TauCeti
 
 variable {A : Type*} (Δ : A → ℤ)
 
-/-- The elements `a` with `Δ a ≠ 0` such that `m ^ 2 ∣ Δ a` for some squarefree `m > M`. -/
+/-- The elements $`a` with $`\Delta a \ne 0` such that $`m^2 \mid \Delta a` for some squarefree
+$`m > M`. -/
 def squareDivisorTail (M : ℕ) : Set A :=
   {a | Δ a ≠ 0 ∧ ∃ m : ℕ, M < m ∧ Squarefree m ∧ (m : ℤ) ^ 2 ∣ Δ a}
 
-/-- The number of squarefree `m > M` with `m ^ 2 ∣ Δ a`, counted among the divisors of `|Δ a|`;
-it is zero when `Δ a = 0`. -/
+/-- The number of squarefree $`m > M` with $`m^2 \mid \Delta a`, counted among the divisors of
+{lean}`|Δ a|`; it is zero when {lean}`Δ a = 0`. -/
 noncomputable def squareDivisorMultiplicity (M : ℕ) (a : A) : ℕ := by
   classical
   exact #{m ∈ (Δ a).natAbs.divisors | M < m ∧ Squarefree m ∧ (m : ℤ) ^ 2 ∣ Δ a}
@@ -74,9 +80,9 @@ theorem squareDivisorTail_def :
     squareDivisorTail Δ M = {a | Δ a ≠ 0 ∧ ∃ m : ℕ, M < m ∧ Squarefree m ∧ (m : ℤ) ^ 2 ∣ Δ a} :=
   Set.ext fun _ ↦ mem_squareDivisorTail
 
-/-- The multiplicity is the number of squarefree `m > M` in `Nat.divisors |Δ a|` whose square
-divides `Δ a`, for any decision procedure for squarefreeness. Since `Nat.divisors 0 = ∅`, this
-count is zero when `Δ a = 0`. -/
+/-- The multiplicity is the number of squarefree $`m > M` in {lean}`Nat.divisors (Δ a).natAbs` whose
+square divides {lean}`Δ a`, for any decision procedure for squarefreeness. Since
+{lean}`Nat.divisors 0 = ∅`, this count is zero when {lean}`Δ a = 0`. -/
 theorem squareDivisorMultiplicity_eq_card [DecidablePred fun m : ℕ ↦ Squarefree m] :
     squareDivisorMultiplicity Δ M a =
       #{m ∈ (Δ a).natAbs.divisors | M < m ∧ Squarefree m ∧ (m : ℤ) ^ 2 ∣ Δ a} := by
@@ -89,7 +95,7 @@ theorem squareDivisorMultiplicity_congr {B : Type*} {Δ' : B → ℤ} {b : B} (h
   classical
   simp only [squareDivisorMultiplicity_eq_card, h]
 
-/-- The multiplicity vanishes on the singular locus `Δ = 0`. -/
+/-- The multiplicity vanishes on the singular locus $`\Delta = 0`. -/
 @[simp]
 theorem squareDivisorMultiplicity_of_eq_zero (h : Δ a = 0) :
     squareDivisorMultiplicity Δ M a = 0 := by
@@ -133,8 +139,8 @@ theorem squareDivisorMultiplicity_antitone (Δ : A → ℤ) (a : A) :
   rw [Finset.mem_filter] at hm ⊢
   exact ⟨hm.1, hMM'.trans_lt hm.2.1, hm.2.2⟩
 
-/-- If `|Δ a| ≤ N ^ 2`, the multiplicity is the number of squarefree `m ∈ (M, N]` with
-`m ^ 2 ∣ Δ a`, when `Δ a ≠ 0`. -/
+/-- If {lean}`|Δ a| ≤ N ^ 2`, the multiplicity is the number of squarefree $`m \in (M, N]` with
+$`m^2 \mid \Delta a`, when {lean}`Δ a ≠ 0`. -/
 theorem squareDivisorMultiplicity_eq_card_Ioc [DecidablePred fun m : ℕ ↦ Squarefree m] {N : ℕ}
     (hN : (Δ a).natAbs ≤ N ^ 2) :
     squareDivisorMultiplicity Δ M a =
@@ -153,7 +159,7 @@ theorem squareDivisorMultiplicity_eq_card_Ioc [DecidablePred fun m : ℕ ↦ Squ
     refine ⟨⟨?_, Int.natAbs_ne_zero.mpr h0⟩, hM, hsq, hdvd⟩
     exact Int.natCast_dvd.mp ((dvd_pow_self (m : ℤ) two_ne_zero).trans hdvd)
 
-/-- If `|Δ a| ≤ N ^ 2`, every modulus counted by the multiplicity lies in `(M, N]`. -/
+/-- If {lean}`|Δ a| ≤ N ^ 2`, every modulus counted by the multiplicity lies in $`(M, N]`. -/
 theorem squareDivisorMultiplicity_le_card_Ioc {N : ℕ} (hN : (Δ a).natAbs ≤ N ^ 2) :
     squareDivisorMultiplicity Δ M a ≤ #{m ∈ Ioc M N | ((m : ℕ) : ℤ) ^ 2 ∣ Δ a} := by
   classical
@@ -168,8 +174,9 @@ open TauCeti
 
 variable {A : Type*} {Δ : A → ℤ} {M : ℕ}
 
-/-- If `|Δ a| ≤ N ^ 2` on a finite set `s`, the summed multiplicity over `s` is the sum over the
-squarefree moduli `m ∈ (M, N]` of the number of `a ∈ s` with `Δ a ≠ 0` and `m ^ 2 ∣ Δ a`. -/
+/-- If $`|\Delta a| \le N^2` on a finite set {lean}`s`, the summed multiplicity over {lean}`s` is
+the sum over the squarefree moduli $`m \in (M, N]` of the number of $`a \in s` with
+$`\Delta a \ne 0` and $`m^2 \mid \Delta a`. -/
 theorem sum_squareDivisorMultiplicity_eq_sum_Ioc [DecidablePred fun m : ℕ ↦ Squarefree m]
     (s : Finset A) {N : ℕ} (hN : ∀ a ∈ s, (Δ a).natAbs ≤ N ^ 2) :
     ∑ a ∈ s, squareDivisorMultiplicity Δ M a =
@@ -180,7 +187,7 @@ theorem sum_squareDivisorMultiplicity_eq_sum_Ioc [DecidablePred fun m : ℕ ↦ 
   rw [bipartiteAbove, Finset.filter_filter]
   exact congrArg _ (Finset.filter_congr fun _ _ ↦ and_left_comm)
 
-/-- On a finite set `s`, the tail has at most as many elements as the summed multiplicity. -/
+/-- On a finite set {lean}`s`, the tail has at most as many elements as the summed multiplicity. -/
 theorem ncard_inter_squareDivisorTail_le_sum (s : Finset A) (Δ : A → ℤ) (M : ℕ) :
     ((s : Set A) ∩ squareDivisorTail Δ M).ncard ≤ ∑ a ∈ s, squareDivisorMultiplicity Δ M a := by
   classical

@@ -8,27 +8,36 @@ module
 public import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Basic
 
 import Mathlib.Data.Nat.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor constant of a Frobenius cycle
 
 In the edge Hecke colength bound, the two end determinants together cost at most one
-`divisorConstant` per coordinate in powers of `p`: each is bounded in powers of a square
-root of `p`. The middle map costs at most twice `divisorConstant` from the pairing
+{forward (full := TauCeti.FrobeniusCycle.divisorConstant)}`divisorConstant` per coordinate in powers
+of $`p`: each is bounded in powers of a square root of $`p`. The middle map costs at most twice
+{forward (full := TauCeti.FrobeniusCycle.divisorConstant)}`divisorConstant` from the pairing
 congruence, apart from the separate term for the extra generators.
 
-For the split at `r = ⌈log_p m⌉`, where `m` is the number of lifts, the two terms after the
-prefactor `N a` are each at most `1 / (m p)` when `m > 1` and `m r² ≤ k`. Under these
-conditions, a cycle with `2ℓ` letters has `3 * divisorConstant` at most `12 a ℓ / (m p)`
-at degree `a`.
+For the split at $`r = \lceil\log_p m\rceil`, where $`m` is the number of lifts, the two terms after
+the prefactor $`N a` are each at most $`1 / (m p)` when $`m > 1` and $`m r^2 \le k`. Under these
+conditions, a cycle with $`2\mathcal{l}` letters has $`3` times
+{forward}`TauCeti.FrobeniusCycle.divisorConstant` at most $`12 a \mathcal{l} / (m p)` at degree
+$`a`.
 
-The normalization and estimate follow `New.FrobeniusCycle.divisorConstant` and
-`New.Data.three_mul_divisorConstant_le` in lsernau/grh-lean at
-`72fead102f663d5c7a407964a13dc0cf9d977207`
-(`grh/src/New/UpperBound/ElementaryDivisors/Depth.lean` and
-`grh/src/New/UpperBound/Divisibility/MarkOperator.lean`). The colength decomposition is
-from `New.FrobeniusCycle.exists_colengthDvd_range_pairingMap_mul_edgeRestriction` in
-`grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean` at the same commit.
+The normalization and estimate follow the source's version of
+{forward}`TauCeti.FrobeniusCycle.divisorConstant` and the source's version of
+{forward}`TauCeti.FrobeniusCycle.three_mul_divisorConstant_le` in lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)
+([grh/src/New/UpperBound/ElementaryDivisors/Depth.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Depth.lean)
+and
+[grh/src/New/UpperBound/Divisibility/MarkOperator.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkOperator.lean)).
+The colength decomposition is from the source's lemma decomposing the range of the pairing map
+composed with the edge restriction by colength in
+[grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean)
+at the same commit.
 -/
 
 public section
@@ -37,8 +46,8 @@ namespace TauCeti.FrobeniusCycle
 
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {N : ℕ}
 
-/-- The divisor constant for `N` letters of degree `a` with `k` variables per letter, split
-at `r`. Here `P` is the power of the cycle's Frobenius congruences. -/
+/-- The divisor constant for {lean}`N` letters of degree {lean}`a` with {lean}`k` variables per
+letter, split at {lean}`r`. Here {name}`P` is the power of the cycle's Frobenius congruences. -/
 noncomputable def divisorConstant (T : FrobeniusCycle W R N) (k a r : ℕ) : ℝ :=
   N * a * (1 / (T.P : ℝ) ^ (2 * r) + (r : ℝ) ^ 2 / (k * (T.P : ℝ)))
 
@@ -61,9 +70,9 @@ a ring homomorphism leaves it unchanged. -/
 theorem divisorConstant_nonneg (T : FrobeniusCycle W R N) (k a r : ℕ) :
     0 ≤ T.divisorConstant k a r := by rw [divisorConstant_def]; positivity
 
-/-- At the ceiling-log split, three times the divisor constant is at most `6 N a / (m p)`.
-The factor `3` budgets one copy for the two end determinants together and two for the
-pairing congruence in the edge Hecke colength estimate. The rank need only satisfy `m r² ≤ k`,
+/-- At the ceiling-log split, three times the divisor constant is at most $`6 N a / (m p)`.
+The factor $`3` budgets one copy for the two end determinants together and two for the
+pairing congruence in the edge Hecke colength estimate. The rank need only satisfy $`m r^2 \le k`,
 and there is no upper bound on the Frobenius exponent. -/
 theorem three_mul_divisorConstant_le (T : FrobeniusCycle W R N) {k m : ℕ} (a : ℕ)
     (hm : 1 < m) (hk : m * (Nat.clog T.p m) ^ 2 ≤ k) :
@@ -98,8 +107,8 @@ theorem three_mul_divisorConstant_le (T : FrobeniusCycle W R N) {k m : ℕ} (a :
       gcongr
     _ = _ := by ring
 
-/-- If `2 ≤ x`, `1 < m`, `m ^ 2 ≤ 4 * x` and `x ^ 5 ≤ r₀`, the source rank
-`k = r₀ + 1 - m` satisfies `m * (Nat.clog T.p m) ^ 2 ≤ k`, so the ceiling-log divisor
+/-- If $`2 \le x`, $`1 < m`, $`m^2 \le 4 \cdot x` and $`x^5 \le r_0`, the source rank
+$`k = r_0 + 1 - m` satisfies $`m \cdot \operatorname{clog}_p(m)^2 \le k`, so the ceiling-log divisor
 bound applies at this rank. -/
 theorem three_mul_divisorConstant_le_of_rank_bounds (T : FrobeniusCycle W R N)
     {x m r₀ : ℕ} (a : ℕ) (hx : 2 ≤ x) (hm : 1 < m)

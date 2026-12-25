@@ -8,23 +8,27 @@ module
 public import TauCeti.NumberTheory.ThetaLift.Direction.PredictedDivisibility.Basic
 import TauCeti.NumberTheory.ThetaLift.Direction.FiniteValuation
 
+set_option doc.verso true
+
 /-!
 # Predicted divisibility for height-one columns at a single place
 
-Put `m` columns in the distinguished height-one block `none` at `t`, with all other counts zero.
-Each exponent in `partnerExponents d p` fixing `t` deducts `v(π_p) m / p^e` from `m γ_p`.
-The exponent zero occurs precisely when `p = d`.
+Put $`m` columns in the distinguished height-one block {name}`none` at $`t`, with all other counts
+zero. Each exponent in $`\operatorname{partnerExponents}(d, p)` fixing $`t` deducts
+$`v(\pi_p) m / p^e` from $`m \gamma_p`. The exponent zero occurs precisely when $`p = d`.
 
-If zero moves `t` when `p = d`, the prediction is `m γ_p` when every positive partner exponent
-moves `t`, and zero when every such exponent fixes it. For residue labels with `p ≠ d` and
-`p ≡ -1` modulo `q`, the signed partner `-p^e t` gives zero. The unsigned partner `p^e t`
-gives `m γ_p` when `-t ≠ t`.
+If zero moves $`t` when $`p = d`, the prediction is $`m \gamma_p` when every positive partner
+exponent moves $`t`, and zero when every such exponent fixes it. For residue labels with $`p \ne d`
+and $`p \equiv -1` modulo $`q`, the signed partner $`-p^e t` gives zero. The unsigned partner
+$`p^e t` gives $`m \gamma_p` when $`-t \ne t`.
 
-For the source of `predictedDivisibility_def` and its deduction formula
-`mul_tsum_directionDeduction`, see
-`TauCeti.NumberTheory.ThetaLift.Direction.PredictedDivisibility.Basic`.
-For the series evaluation `hasSum_div_pow_positivePartnerExponents`, see
-`TauCeti.NumberTheory.ComplexMultiplication.NumbersAtPrime`.
+For the source of {name (full := TauCeti.predictedDivisibility_def)}`predictedDivisibility_def` and
+its deduction formula
+{name (full := TauCeti.mul_tsum_directionDeduction)}`mul_tsum_directionDeduction`, see
+{module}`TauCeti.NumberTheory.ThetaLift.Direction.PredictedDivisibility.Basic`. For the series
+evaluation
+{name (full := TauCeti.ComplexMultiplication.hasSum_div_pow_positivePartnerExponents)}`hasSum_div_pow_positivePartnerExponents`,
+see {module}`TauCeti.NumberTheory.ComplexMultiplication.NumbersAtPrime`.
 -/
 
 public section
@@ -38,8 +42,9 @@ open ComplexMultiplication
 variable {ι τ : Type*} [Fintype ι] [Fintype τ] [DecidableEq τ]
   {d p : ℕ} [Fact d.Prime] (height : ι → ℕ) (t : τ) (m : ℕ) (partner : ℕ → τ → τ)
 
-/-- For `m` columns in block `none` at `t` and zero counts elsewhere, the prediction is `m γ_p`
-less the weighted deductions at the fixing exponents, including zero when `p = d`. -/
+/-- For {lean}`m` columns in block {name}`none` at {lean}`t` and zero counts elsewhere, the
+prediction is $`m \gamma_p` less the weighted deductions at the fixing exponents, including zero
+when $`p = d`. -/
 theorem predictedDivisibility_single_none :
     predictedDivisibility d p height (Pi.single t (fun i ↦ i.elim m fun _ ↦ 0)) partner =
       m * gammaPrime d p - piPrimeValuation d p * ∑' e : partnerExponents d p,
@@ -88,8 +93,9 @@ private theorem tsum_fixing_partnerExponents (h₀ : p = d → partner 0 t ≠ t
     tauto
   exact (tsum_setElem_eq_tsum_setElem_sdiff _ _ hzero).trans (by rw [hset])
 
-/-- If no positive partner exponent fixes `t`, and zero moves it in the ramified case, each of
-the `m` columns in block `none` at `t` contributes `γ_p` when all other counts vanish. -/
+/-- If no positive partner exponent fixes {lean}`t`, and zero moves it in the ramified case, each of
+the {lean}`m` columns in block {name}`none` at {lean}`t` contributes $`\gamma_p` when all other
+counts vanish. -/
 theorem predictedDivisibility_single_none_eq_mul_gammaPrime_of_forall_ne
     (h₀ : p = d → partner 0 t ≠ t)
     (h : ∀ e ∈ positivePartnerExponents d p, partner e t ≠ t) :
@@ -98,8 +104,9 @@ theorem predictedDivisibility_single_none_eq_mul_gammaPrime_of_forall_ne
   rw [predictedDivisibility_single_none, tsum_fixing_partnerExponents t m partner h₀]
   simp [fun e : positivePartnerExponents d p ↦ h e e.property]
 
-/-- If every positive partner exponent fixes `t`, and zero moves it in the ramified case, the
-prediction for `m` columns in block `none` at `t` and zero counts elsewhere vanishes. -/
+/-- If every positive partner exponent fixes {lean}`t`, and zero moves it in the ramified case, the
+prediction for {lean}`m` columns in block {name}`none` at {lean}`t` and zero counts elsewhere
+vanishes. -/
 theorem predictedDivisibility_single_none_eq_zero_of_forall_eq
     (h₀ : p = d → partner 0 t ≠ t)
     (h : ∀ e ∈ positivePartnerExponents d p, partner e t = t) :
@@ -122,8 +129,9 @@ private theorem pow_eq_neg_one_of_mem_positivePartnerExponents (hpd : p ≠ d)
 
 variable [NeZero q] (t : ZMod q)
 
-/-- At `p ≠ d` with `p ≡ -1` modulo `q`, the signed partner fixes the occupied label at every
-positive partner exponent. The prediction for `m` columns in block `none` at `t` alone is zero. -/
+/-- At $`p \ne d` with $`p \equiv -1` modulo {lean}`q`, the signed partner fixes the occupied label
+at every positive partner exponent. The prediction for {lean}`m` columns in block {name}`none` at
+{lean}`t` alone is zero. -/
 theorem predictedDivisibility_single_none_neg_pow_mul_eq_zero (hpd : p ≠ d)
     (hq : (p : ZMod q) = -1) :
     predictedDivisibility d p height (Pi.single t (fun i ↦ i.elim m fun _ ↦ 0))
@@ -132,8 +140,9 @@ theorem predictedDivisibility_single_none_neg_pow_mul_eq_zero (hpd : p ≠ d)
   intro e he
   simp [pow_eq_neg_one_of_mem_positivePartnerExponents hpd hq he]
 
-/-- At `p ≠ d` with `p ≡ -1` modulo `q`, the unsigned partner moves `t` when `-t ≠ t`.
-The prediction for `m` columns in block `none` at `t` alone is then `m γ_p`. -/
+/-- At $`p \ne d` with $`p \equiv -1` modulo {lean}`q`, the unsigned partner moves {lean}`t` when
+$`-t \ne t`. The prediction for {lean}`m` columns in block {name}`none` at {lean}`t` alone is then
+$`m \gamma_p`. -/
 theorem predictedDivisibility_single_none_pow_mul_eq_mul_gammaPrime (hpd : p ≠ d)
     (hq : (p : ZMod q) = -1) (ht : -t ≠ t) :
     predictedDivisibility d p height (Pi.single t (fun i ↦ i.elim m fun _ ↦ 0))

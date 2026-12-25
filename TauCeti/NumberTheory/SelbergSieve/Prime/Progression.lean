@@ -14,45 +14,51 @@ import TauCeti.Data.Int.CardIntervalMod
 import TauCeti.Data.Nat.Squarefree
 import TauCeti.NumberTheory.PrimeCounting
 import TauCeti.NumberTheory.SelbergSieve.UnitWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sieve of an arithmetic progression
 
-Sift the positive integers `n ≤ x` with `n ≡ a (mod k)` by the primes at most `z` that do not
-divide `k`, with local density `1 / d` at the index `d` and approximate mass `x / k`. The divisor
-sum at `d` counts the `0 < n ≤ x` in the residue class of `a` modulo `k` that are multiples of
-`d`. For `x ≥ 0` and `d` coprime to `k` these form the intersection of `(0, x]` with one residue
-class modulo `d k`, so the remainder is at most `2` in absolute value, uniformly in the modulus,
-the class and the index; for the modulus `0` the support contains at most the number `a`. Every
-prime of the progression greater than `z` survives the sieve, so the number of primes `p ≤ x`
-with `p ≡ a (mod k)` is at most the sifted sum plus `⌊z⌋₊`; the sifted sum also counts composite
-survivors, so this is a one-sided comparison.
+Sift the positive integers $`n \le x` with $`n \equiv a(\operatorname{mod}(k))` by the primes at
+most $`z` that do not divide $`k`, with local density $`1 / d` at the index $`d` and approximate
+mass $`x / k`. The divisor sum at $`d` counts the $`0 < n \le x` in the residue class of $`a` modulo
+$`k` that are multiples of $`d`. For $`x \ge 0` and $`d` coprime to $`k` these form the intersection
+of $`(0, x]` with one residue class modulo $`d k`, so the remainder is at most $`2` in absolute
+value, uniformly in the modulus, the class and the index; for the modulus $`0` the support contains
+at most the number $`a`. Every prime of the progression greater than $`z` survives the sieve, so the
+number of primes $`p \le x` with $`p \equiv a(\operatorname{mod}(k))` is at most the sifted sum plus
+$`\lfloor z\rfloor_+`; the sifted sum also counts composite survivors, so this is a one-sided
+comparison.
 
 The upper bounds for primes in progressions obtained from this sieve are in
-`TauCeti/NumberTheory/SelbergSieve/BrunTitchmarsh.lean`.
+{module -checked}`TauCeti.NumberTheory.SelbergSieve.BrunTitchmarsh`.
 
 ## Main definitions
 
-* `BoundingSieve.primeProgression k a x z`: the sieve.
-* `TauCeti.SieveDistribution.primeCountAP x q a`: the number of primes in the progression up to `x`.
+* {forward_lean}`BoundingSieve.primeProgression k a x z`: the sieve.
+* {forward_lean}`TauCeti.SieveDistribution.primeCountAP x q a`: the number of primes in the
+  progression up to $`x`.
 
 ## Main results
 
-* `TauCeti.SieveDistribution.primeCountAP_eq_chebyshev_primeCountAP_natCast`: the sieve count
-  agrees with the Chebyshev count for the class of any natural residue.
-* `TauCeti.SieveDistribution.primeCountAP_eq_chebyshev_primeCountAP`: for nonzero modulus,
+* {forward}`TauCeti.SieveDistribution.primeCountAP_eq_chebyshev_primeCountAP_natCast`: the sieve
+  count agrees with the Chebyshev count for the class of any natural residue.
+* {forward}`TauCeti.SieveDistribution.primeCountAP_eq_chebyshev_primeCountAP`: for nonzero modulus,
   the Chebyshev count agrees with the sieve count at the natural representative.
 
-* `BoundingSieve.multSum_primeProgression`, `BoundingSieve.rem_primeProgression`: the divisor sum
-  and the remainder at `d`, as a count of supported multiples.
-* `BoundingSieve.abs_rem_primeProgression_le`: for `x ≥ 0` and `d` coprime to `k`, the remainder
-  at `d` is at most `2` in absolute value, for every modulus including `0`.
-* `BoundingSieve.card_primesLE_filter_modEq_le_siftedSum_primeProgression_add`:
-  the number of primes `p ≤ x` with `p ≡ a (mod k)` is at most the sifted sum plus `⌊z⌋₊`.
+* {forward}`BoundingSieve.multSum_primeProgression`, {forward}`BoundingSieve.rem_primeProgression`:
+  the divisor sum and the remainder at $`d`, as a count of supported multiples.
+* {forward}`BoundingSieve.abs_rem_primeProgression_le`: for $`x \ge 0` and $`d` coprime to $`k`, the
+  remainder at $`d` is at most $`2` in absolute value, for every modulus including $`0`.
+* {forward}`BoundingSieve.card_primesLE_filter_modEq_le_siftedSum_primeProgression_add`: the number
+  of primes $`p \le x` with $`p \equiv a(\operatorname{mod}(k))` is at most the sifted sum plus
+  $`\lfloor z\rfloor_+`.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, arXiv:math/0209360, §3, the second application of
+* D. R. Heath-Brown, _Lectures on sieves_, arXiv:math/0209360, §3, the second application of
   Corollary 3.1, estimates (3.5)–(3.6).
 -/
 
@@ -63,23 +69,25 @@ open scoped ArithmeticFunction.zeta
 
 namespace TauCeti.SieveDistribution
 
-/-- The number of primes `p ≤ x` such that `p ≡ a (mod q)`, with real cutoff rounded down. -/
+/-- The number of primes $`p \le x` such that $`p \equiv a(\operatorname{mod}(q))`, with real cutoff
+rounded down. -/
 def primeCountAP (x : ℝ) (q a : ℕ) : ℕ :=
   #((Nat.primesLE ⌊x⌋₊).filter (· ≡ a [MOD q]))
 
 /-- The sieve progression prime count is the cardinality of the congruence filter on
-`Nat.primesLE` at the natural floor of `x`. -/
+{name}`Nat.primesLE` at the natural floor of {lean}`x`. -/
 theorem primeCountAP_def (x : ℝ) (q a : ℕ) :
     primeCountAP x q a = #((Nat.primesLE ⌊x⌋₊).filter (· ≡ a [MOD q])) := (rfl)
 
-/-- Counting primes up to `x` in the natural residue `a` gives the Chebyshev count for
-the class of `a` in `ZMod q`, including for modulus zero. -/
+/-- Counting primes up to {lean}`x` in the natural residue {lean}`a` gives the Chebyshev count for
+the class of {lean}`a` in {lean}`ZMod q`, including for modulus zero. -/
 @[simp] theorem primeCountAP_eq_chebyshev_primeCountAP_natCast (x : ℝ) (q a : ℕ) :
     primeCountAP x q a = Chebyshev.primeCountAP q (a : ZMod q) x := by
   rw [primeCountAP_def, Chebyshev.primeCountAP_natCast]
 
-/-- For a nonzero modulus `q`, counting primes up to `x` congruent to the natural representative
-`a.val` modulo `q` gives the Chebyshev prime count for the class `a`. -/
+/-- For a nonzero modulus {lean}`q`, counting primes up to {lean}`x` congruent to the natural
+representative {lean}`a.val` modulo {lean}`q` gives the Chebyshev prime count for the class
+{lean}`a`. -/
 theorem primeCountAP_eq_chebyshev_primeCountAP (q : ℕ) [NeZero q] (a : ZMod q) (x : ℝ) :
     primeCountAP x q a.val = Chebyshev.primeCountAP q a x := by
   rw [primeCountAP_eq_chebyshev_primeCountAP_natCast, ZMod.natCast_zmod_val]
@@ -88,9 +96,9 @@ end TauCeti.SieveDistribution
 
 namespace BoundingSieve
 
-/-- Sift the positive integers `n ≤ x` with `n ≡ a (mod k)` by the primes at most `z` that do not
-divide `k`, with local density `1 / d` at the index `d` and approximate mass `x / k`: the
-unit-weight sieve of the progression. -/
+/-- Sift the positive integers $`n \le x` with $`n \equiv a(\operatorname{mod}(k))` by the primes at
+most {lean}`z` that do not divide {lean}`k`, with local density $`1 / d` at the index $`d` and
+approximate mass $`x / k`: the unit-weight sieve of the progression. -/
 def primeProgression (k a : ℕ) (x z : ℝ) : BoundingSieve :=
   unitWeight ((Ioc 0 ⌊x⌋₊).filter (· ≡ a [MOD k]))
     (∏ p ∈ (Nat.primesLE ⌊z⌋₊).filter (¬· ∣ k), p)
@@ -98,7 +106,8 @@ def primeProgression (k a : ℕ) (x z : ℝ) : BoundingSieve :=
 
 variable (k a : ℕ) (x z : ℝ)
 
-/-- The progression sieve is supported on the positive `n ≤ x` congruent to `a` modulo `k`. -/
+/-- The progression sieve is supported on the positive $`n \le x` congruent to {lean}`a` modulo
+{lean}`k`. -/
 @[simp]
 theorem primeProgression_support :
     (primeProgression k a x z).support = (Ioc 0 ⌊x⌋₊).filter (· ≡ a [MOD k]) :=
@@ -116,7 +125,7 @@ theorem primeProgression_prodPrimes :
 theorem primeProgression_weights : (primeProgression k a x z).weights = fun _ ↦ 1 :=
   unitWeight_weights _ _ _ _
 
-/-- The main-term mass of a progression sieve is `x / k`. -/
+/-- The main-term mass of a progression sieve is $`x / k`. -/
 @[simp]
 theorem primeProgression_totalMass : (primeProgression k a x z).totalMass = x / k :=
   unitWeight_totalMass _ _ _ _
@@ -146,25 +155,25 @@ theorem coprime_of_dvd_primeProgression_prodPrimes {d : ℕ}
   exact ((Nat.mem_primesLE.1 hp).2.coprime_iff_not_dvd).2 hpk
 
 variable (k a x z) in
-/-- The divisor sum of a progression sieve at `d` is the number of the positive `n ≤ x` with
-`n ≡ a (mod k)` that are multiples of `d`. -/
+/-- The divisor sum of a progression sieve at {lean}`d` is the number of the positive $`n \le x`
+with $`n \equiv a(\operatorname{mod}(k))` that are multiples of {lean}`d`. -/
 theorem multSum_primeProgression (d : ℕ) :
     (primeProgression k a x z).multSum d =
       (#(((Ioc 0 ⌊x⌋₊).filter (· ≡ a [MOD k])).filter (d ∣ ·)) : ℝ) :=
   multSum_unitWeight _ _ _ _ d
 
 variable (k a x z) in
-/-- The remainder of a progression sieve at `d` is the number of the positive `n ≤ x` with
-`n ≡ a (mod k)` and `d ∣ n`, minus `x / (d k)`. -/
+/-- The remainder of a progression sieve at {lean}`d` is the number of the positive $`n \le x` with
+$`n \equiv a(\operatorname{mod}(k))` and $`d \mid n`, minus $`x / (d k)`. -/
 theorem rem_primeProgression (d : ℕ) :
     (primeProgression k a x z).rem d =
       (#(((Ioc 0 ⌊x⌋₊).filter (· ≡ a [MOD k])).filter (d ∣ ·)) : ℝ) - x / (d * k) := by
   rw [primeProgression, rem_unitWeight, div_div, mul_comm (k : ℝ)]
 
-/-- **The remainder of the progression sieve is bounded.** For `0 ≤ x` and `d` coprime to `k`,
-the number of the positive `n ≤ x` with `n ≡ a (mod k)` and `d ∣ n` differs from `x / (d k)` by
-at most `2`: for `d k ≠ 0` these `n` are the members of one residue class modulo `d k` in
-`(0, x]`, and for `d k = 0` there is at most one of them. -/
+/-- *The remainder of the progression sieve is bounded.* For $`0 \le x` and {lean}`d` coprime to
+{lean}`k`, the number of the positive $`n \le x` with $`n \equiv a(\operatorname{mod}(k))` and
+$`d \mid n` differs from $`x / (d k)` by at most $`2`: for $`d k \ne 0` these $`n` are the members
+of one residue class modulo $`d k` in $`(0, x]`, and for $`d k = 0` there is at most one of them. -/
 theorem abs_rem_primeProgression_le (hx : 0 ≤ x) {d : ℕ} (hcop : d.Coprime k) :
     |(primeProgression k a x z).rem d| ≤ 2 := by
   rw [rem_primeProgression]
@@ -218,9 +227,9 @@ theorem siftedSum_primeProgression :
   rw [primeProgression_prodPrimes]
   exact siftedSum_unitWeight _ _ _ _
 
-/-- **Primes of a progression survive its sieve, except for those at most the cutoff.** The
-number of primes `p ≤ x` with `p ≡ a (mod k)` is at most the sifted sum plus `⌊z⌋₊`. No
-coprimality of `a` and `k` is needed. -/
+/-- *Primes of a progression survive its sieve, except for those at most the cutoff.* The number of
+primes $`p \le x` with $`p \equiv a(\operatorname{mod}(k))` is at most the sifted sum plus
+$`\lfloor z\rfloor_+`. No coprimality of {lean}`a` and {lean}`k` is needed. -/
 theorem card_primesLE_filter_modEq_le_siftedSum_primeProgression_add :
     (#((Nat.primesLE ⌊x⌋₊).filter (· ≡ a [MOD k])) : ℝ) ≤
       (primeProgression k a x z).siftedSum + ⌊z⌋₊ := by

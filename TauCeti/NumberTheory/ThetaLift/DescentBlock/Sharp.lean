@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ThetaLift.DescentBlock.Basic
 public import TauCeti.NumberTheory.ThetaLift.SharpData.Matrix
 
+set_option doc.verso true
+
 /-!
 # Sharpness of the descent block datum
 
@@ -16,10 +18,11 @@ of the chosen and twist coefficient rings. The top block decodes its support int
 kernel of projection to the chosen places. Sharpness makes the sharp matrix coefficient
 formula applicable to this datum.
 
-This is the finite algebraic part of `New.DescentPair.isSharpFn_blockFn`
-in [grh-lean, `New/Determinant/Norms/AdjointThetaLift.lean`][source].
+This is the finite algebraic part of [New.DescentPair.isSharpFn\_blockFn][source-567]
+in [grh-lean, file New/Determinant/Norms/AdjointThetaLift.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean
+[source-567]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean#L567
 -/
 
 public section

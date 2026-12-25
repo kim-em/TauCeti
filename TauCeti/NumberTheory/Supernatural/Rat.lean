@@ -9,36 +9,47 @@ public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Data.Rat.Lemmas
 public import TauCeti.NumberTheory.Supernatural
 import TauCeti.Data.Rat.NumDenDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational subgroup of a supernatural number
 
-For a supernatural number `ν`, let `Q_ν` be the set of rationals `a / b` with `a ∈ ℤ`, `b ∈ ℕ+`
-and `b ∣ ν`, that is `ofNat b ≤ ν`. Equivalently, `Q_ν` consists of the rationals whose reduced
-denominator divides `ν`. It is an additive subgroup of `ℚ`, since the denominator of a sum
-divides the lcm of the denominators; it contains `ℤ = Q_1`, grows with `ν`, and determines `ν`:
-`Q_ν ≤ Q_μ` exactly when `ν ≤ μ`.
+For a supernatural number $`\nu`, let $`Q_{\nu}` be the set of rationals $`a / b` with
+$`a \in \mathbb{Z}`, $`b \in \mathbb{N}+` and $`b \mid \nu`, that is
+{forward_lean (ns := TauCeti.Supernatural)}`ofNat b ≤ ν`. Equivalently, $`Q_{\nu}` consists of the
+rationals whose reduced denominator divides $`\nu`. It is an additive subgroup of $`\mathbb{Q}`,
+since the denominator of a sum divides the lcm of the denominators; it contains $`\mathbb{Z} = Q_1`,
+grows with $`\nu`, and determines $`\nu`: $`Q_{\nu} \le Q_{\mu}` exactly when $`\nu \le \mu`.
 
-For a UHF algebra with supernatural invariant `ν`, the ordered `K₀`-group with its unit is
-`(Q_ν, Q_ν ∩ ℚ≥0, 1)` (Glimm's classification). This file records the number-theoretic side.
+For a UHF algebra with supernatural invariant $`\nu`, the ordered $`K_0`-group with its unit is
+$`(Q_{\nu}, Q_{\nu} \cap \mathbb{Q}\ge0, 1)` (Glimm's classification). This file records the
+number-theoretic side.
 
 ## Main definitions
 
-* `TauCeti.Supernatural.ratSubgroup ν`: the additive subgroup `Q_ν` of `ℚ`.
+* {forward_lean}`TauCeti.Supernatural.ratSubgroup ν`: the additive subgroup $`Q_{\nu}` of
+  $`\mathbb{Q}`.
 
 ## Main statements
 
-* `TauCeti.Supernatural.mem_ratSubgroup_iff_exists`: `Q_ν` consists of the `a / b` with
-  `ofNat b ≤ ν`.
-* `TauCeti.Supernatural.ratSubgroup_le_ratSubgroup_iff`: `Q_ν ≤ Q_μ ↔ ν ≤ μ`; in particular
-  `ratSubgroup` is injective (`ratSubgroup_injective`).
-* `TauCeti.Supernatural.mem_ratSubgroup_one_iff`, `ratSubgroup_top`, `mem_ratSubgroup_ofNat_iff`,
-  `mem_ratSubgroup_primePower_top_iff`: `Q_1 = ℤ`, `Q_⊤ = ℚ`, `Q_(ofNat n) = (1/n) ℤ` and
-  `Q_(p^∞) = ℤ[1/p]`.
+* {forward}`TauCeti.Supernatural.mem_ratSubgroup_iff_exists`: $`Q_{\nu}` consists of the $`a / b`
+  with {forward_lean (ns := TauCeti.Supernatural)}`ofNat b ≤ ν`.
+* {forward}`TauCeti.Supernatural.ratSubgroup_le_ratSubgroup_iff`:
+  $`Q_{\nu} \le Q_{\mu} \leftrightarrow \nu \le \mu`; in particular
+  {forward (full := TauCeti.Supernatural.ratSubgroup)}`ratSubgroup` is injective
+  ({forward (full := TauCeti.Supernatural.ratSubgroup_injective)}`ratSubgroup_injective`).
+* {forward}`TauCeti.Supernatural.mem_ratSubgroup_one_iff`,
+  {forward (full := TauCeti.Supernatural.ratSubgroup_top)}`ratSubgroup_top`,
+  {forward (full := TauCeti.Supernatural.mem_ratSubgroup_ofNat_iff)}`mem_ratSubgroup_ofNat_iff`,
+  {forward (full := TauCeti.Supernatural.mem_ratSubgroup_primePower_top_iff)}`mem_ratSubgroup_primePower_top_iff`:
+  $`Q_1 = \mathbb{Z}`, $`Q_{\top} = \mathbb{Q}`,
+  $`Q_{\operatorname{ofNat}(n)} = \frac{1}{n} \mathbb{Z}` and $`Q_{p^{\infty}} = \mathbb{Z}[1/p]`.
 
 ## References
 
-* J. G. Glimm, *On a certain class of operator algebras*, Trans. Amer. Math. Soc. 95 (1960),
+* J. G. Glimm, _On a certain class of operator algebras_, Trans. Amer. Math. Soc. 95 (1960),
   318–340.
 -/
 
@@ -48,8 +59,9 @@ namespace TauCeti
 
 namespace Supernatural
 
-/-- The additive subgroup `Q_ν` of `ℚ` attached to a supernatural number `ν`: the rationals whose
-reduced denominator `b` satisfies `ofNat b ≤ ν`, that is, `b ∣ ν`. -/
+/-- The additive subgroup $`Q_{\nu}` of $`\mathbb{Q}` attached to a supernatural number {lean}`ν`:
+the rationals whose reduced denominator $`b` satisfies {forward_lean}`ofNat b ≤ ν`, that is,
+$`b \mid \nu`. -/
 def ratSubgroup (ν : Supernatural) : AddSubgroup ℚ where
   carrier := {x | ofNat x.pnatDen ≤ ν}
   zero_mem' := by simp [Rat.pnatDen_zero, one_eq_bot]
@@ -64,22 +76,24 @@ def ratSubgroup (ν : Supernatural) : AddSubgroup ℚ where
 
 variable {ν μ : Supernatural}
 
-/-- A rational lies in `Q_ν` exactly when its reduced denominator divides `ν`. -/
+/-- A rational lies in $`Q_{\nu}` exactly when its reduced denominator divides {lean}`ν`. -/
 @[simp]
 theorem mem_ratSubgroup_iff {x : ℚ} : x ∈ ratSubgroup ν ↔ ofNat x.pnatDen ≤ ν :=
   Iff.rfl
 
-/-- `Q_ν` grows with `ν`. -/
+/-- $`Q_{\nu}` grows with $`\nu`. -/
 theorem ratSubgroup_mono : Monotone ratSubgroup :=
   fun _ _ h _ hx ↦ (mem_ratSubgroup_iff.1 hx).trans h
 
-/-- **Check.** `Q_(ofNat n) = (1/n) ℤ`: a rational lies in it exactly when `n x` is an integer. -/
+/-- *Check.* $`Q_{\operatorname{ofNat}(n)} = \frac{1}{n} \mathbb{Z}`: a rational lies in it exactly
+when {lean}`(n : ℚ) * x` is an integer. -/
 theorem mem_ratSubgroup_ofNat_iff (n : ℕ+) {x : ℚ} :
     x ∈ ratSubgroup (ofNat n) ↔ ∃ a : ℤ, x = a / n := by
   rw [mem_ratSubgroup_iff, ofNat_le_ofNat_iff, PNat.dvd_iff, Rat.coe_pnatDen,
     Rat.den_dvd_iff_exists_eq_intCast_div n.ne_zero]
 
-/-- `Q_ν` consists of the rationals `a / b` with `a ∈ ℤ`, `b ∈ ℕ+` and `ofNat b ≤ ν`. -/
+/-- $`Q_{\nu}` consists of the rationals $`a / b` with $`a \in \mathbb{Z}`, $`b \in \mathbb{N}+` and
+{forward_lean}`ofNat b ≤ ν`. -/
 theorem mem_ratSubgroup_iff_exists {x : ℚ} :
     x ∈ ratSubgroup ν ↔ ∃ (a : ℤ) (b : ℕ+), ofNat b ≤ ν ∧ x = a / b := by
   refine ⟨fun hx ↦ ⟨x.num, x.pnatDen, hx, ?_⟩, ?_⟩
@@ -87,14 +101,14 @@ theorem mem_ratSubgroup_iff_exists {x : ℚ} :
   · rintro ⟨a, b, hb, rfl⟩
     exact ratSubgroup_mono hb ((mem_ratSubgroup_ofNat_iff b).2 ⟨a, rfl⟩)
 
-/-- `1 / b` lies in `Q_ν` exactly when `ofNat b ≤ ν`. -/
+/-- $`1 / b` lies in $`Q_{\nu}` exactly when {lean}`ofNat b ≤ ν`. -/
 theorem inv_mem_ratSubgroup_iff (b : ℕ+) : ((b : ℚ))⁻¹ ∈ ratSubgroup ν ↔ ofNat b ≤ ν := by
   have h : ((b : ℚ))⁻¹.pnatDen = b := by
     rw [Rat.pnatDen_eq_iff_den_eq, Rat.inv_natCast_den]
     simp
   rw [mem_ratSubgroup_iff, h]
 
-/-- **`Q_ν` determines `ν`.** `Q_ν ≤ Q_μ` exactly when `ν ≤ μ`. -/
+/-- *$`Q_{\nu}` determines {lean}`ν`.* $`Q_{\nu} \le Q_{\mu}` exactly when $`\nu \le \mu`. -/
 @[simp]
 theorem ratSubgroup_le_ratSubgroup_iff : ratSubgroup ν ≤ ratSubgroup μ ↔ ν ≤ μ := by
   refine ⟨fun h ↦ le_iff.2 fun p ↦ ?_, fun h ↦ ratSubgroup_mono h⟩
@@ -109,29 +123,30 @@ theorem ratSubgroup_le_ratSubgroup_iff : ratSubgroup ν ≤ ratSubgroup μ ↔ �
   rw [ofNat_prime_pow_le_iff, ← hk, Nat.cast_le] at hμ
   omega
 
-/-- `ratSubgroup` is injective: `Q_ν` determines `ν`. -/
+/-- {name}`ratSubgroup` is injective: $`Q_{\nu}` determines $`\nu`. -/
 theorem ratSubgroup_injective : Function.Injective ratSubgroup := fun _ _ h ↦
   le_antisymm (ratSubgroup_le_ratSubgroup_iff.1 h.le) (ratSubgroup_le_ratSubgroup_iff.1 h.ge)
 
-/-- `Q_ν = Q_μ` exactly when `ν = μ`. -/
+/-- $`Q_{\nu} = Q_{\mu}` exactly when $`\nu = \mu`. -/
 @[simp]
 theorem ratSubgroup_inj : ratSubgroup ν = ratSubgroup μ ↔ ν = μ :=
   ratSubgroup_injective.eq_iff
 
-/-- `Q_1 = ℤ`. -/
+/-- $`Q_1 = \mathbb{Z}`. -/
 theorem mem_ratSubgroup_one_iff {x : ℚ} : x ∈ ratSubgroup 1 ↔ ∃ a : ℤ, x = a := by
   simpa [-mem_ratSubgroup_iff] using mem_ratSubgroup_ofNat_iff 1 (x := x)
 
-/-- Every integer lies in `Q_ν`; in particular the unit `1` of the `K₀`-group does. -/
+/-- Every integer lies in $`Q_{\nu}`; in particular the unit $`1` of the $`K_0`-group does. -/
 theorem intCast_mem_ratSubgroup (a : ℤ) : (a : ℚ) ∈ ratSubgroup ν :=
   ratSubgroup_mono (one_eq_bot ▸ bot_le) (mem_ratSubgroup_one_iff.2 ⟨a, rfl⟩)
 
-/-- **Check.** `Q_⊤ = ℚ`. -/
+/-- *Check.* $`Q_{\top} = \mathbb{Q}`. -/
 @[simp]
 theorem ratSubgroup_top : ratSubgroup ⊤ = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ mem_ratSubgroup_iff.2 le_top
 
-/-- **Check.** `Q_(p^∞) = ℤ[1/p]`: a rational lies in it exactly when it is `a / pᵏ`. -/
+/-- *Check.* $`Q_{p^{\infty}} = \mathbb{Z}[1/p]`: a rational lies in it exactly when it is
+$`a / p^k`. -/
 theorem mem_ratSubgroup_primePower_top_iff (p : Nat.Primes) {x : ℚ} :
     x ∈ ratSubgroup (primePower p ⊤) ↔ ∃ (a : ℤ) (k : ℕ), x = a / (p : ℕ) ^ k := by
   rw [mem_ratSubgroup_iff_exists]

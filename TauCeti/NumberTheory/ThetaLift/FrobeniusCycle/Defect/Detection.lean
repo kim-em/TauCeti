@@ -10,6 +10,8 @@ import TauCeti.LinearAlgebra.Dual.Codimension
 import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Parahoric
 import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma
 
+set_option doc.verso true
+
 /-!
 # Detecting low-defect coefficients in Levi translates
 
@@ -20,11 +22,12 @@ Consequently, if the possible least-height exponents lie in a prescribed finite 
 coefficient tests bound the dimension of a space of forms.
 
 The argument follows the least-height step of
-`New.FrobeniusCycle.exists_finrank_defectConditions_le_volume` in
+[New.FrobeniusCycle.exists\_finrank\_defectConditions\_le\_volume][DefectCount-752] in
 [`DefectCount.lean` of grh-lean][short-proof], using the root lemma
-`FrobeniusCycle.defect_nonpos_of_least`.
+{name (full := TauCeti.FrobeniusCycle.defect_nonpos_of_least)}`FrobeniusCycle.defect_nonpos_of_least`.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
+[DefectCount-752]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean#L752
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace TauCeti.FrobeniusCycle
 variable {W K : Type*} [CommRing W] [IsLocalRing W] {N k : ℕ}
   [CommRing K] (T : FrobeniusCycle W K N)
 
-/-- When `p` vanishes in the coefficient ring, a translate by the identity-labelled parahoric
+/-- When {name}`p` vanishes in the coefficient ring, a translate by the identity-labelled parahoric
 subgroup (the lower Iwahori) does not kill an occurring coefficient of least height. -/
 theorem coeff_twistedAction_ne_zero_of_mem_parahoricSubgroup (hp : (T.p : K) = 0) {g : GL (Fin k) W}
     (hg : g ∈ parahoricSubgroup id (maximalIdeal W))
@@ -79,10 +82,10 @@ theorem coeff_twistedAction_ne_zero_of_mem_parahoricSubgroup (hp : (T.p : K) = 0
     IsUnit.prod_iff.mpr fun x _ ↦ (hdiag x).pow _
   exact fun h ↦ hα (hu.mul_right_eq_zero.mp h)
 
-/-- When `w = 0`, a nonzero polynomial has a least-height coefficient among its Levi translates,
+/-- When $`w = 0`, a nonzero polynomial has a least-height coefficient among its Levi translates,
 visible already at some representative modulo the lower Iwahori. Along any adjacent pair of rows
 of the same Levi block, that exponent has nonpositive defect at every letter. The representatives
-multiply the lower Iwahori factor on the right (`g = b * rep j`). -/
+multiply the lower Iwahori factor on the right ($`g = b \cdot \operatorname{rep}(j)`). -/
 theorem exists_coeff_ne_zero_and_defect_nonpos {A J : Type*} (hw : T.w = 0) (τ : Fin k → A)
     (rep : J → leviSubgroup τ W)
     (hrep : ∀ g : leviSubgroup τ W, ∃ j b, b ∈ parahoricSubgroup id (maximalIdeal W) ∧
@@ -123,10 +126,12 @@ theorem exists_coeff_ne_zero_and_defect_nonpos {A J : Type*} (hw : T.w = 0) (τ 
     apply hleast (h' * rep j) β
     simpa only [Subgroup.coe_mul, map_mul, AlgHom.mul_apply] using hβ
 
-/-- When `w = 0`, bound the `finrank` of a space of polynomials by testing coefficients at `E`
-once per lower Iwahori coset. The set `E` need only cover the occurring exponents of least
-height across the Levi translates that have nonpositive defect along every adjacent pair inside
-a block. The map `F` can be an injective packing of several forms into one polynomial. -/
+/-- When $`w = 0`, bound the {name}`Module.finrank` of a space of polynomials by testing
+coefficients at {lean}`E` once per lower Iwahori coset. The set {lean}`E` need only cover the
+occurring exponents of least height across the Levi translates that have nonpositive defect along
+every adjacent pair inside a block. The map {lean}`F` can be an injective packing of several forms
+into one polynomial.
+-/
 theorem finrank_le_card_mul_card_of_defect_support {A J V : Type*} [Fintype J] [Nontrivial K]
     [AddCommGroup V] [Module K V] (hw : T.w = 0) (τ : Fin k → A) (rep : J → leviSubgroup τ W)
     (hrep : ∀ g : leviSubgroup τ W, ∃ j b, b ∈ parahoricSubgroup id (maximalIdeal W) ∧
