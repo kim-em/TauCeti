@@ -7,30 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simple roots of the pinned F₄ root datum as characters of the torus
 
-A point of the split torus of rank four is a family `s` of four units, its fundamental-weight
-coordinates, and a character of the torus is evaluated on it by `TauCeti.torusCharacter`. This
-file evaluates the four simple roots of the pinned simply connected `F₄` root datum, and their
-negatives, in these coordinates: the simple root at the node `i` takes the value `sᵢ²` divided by
-the neighbouring coordinates, the neighbour `s₂` of the node `1` across the double bond counted
-twice.
+A point of the split torus of rank four is a family $`s` of four units, its fundamental-weight
+coordinates, and a character of the torus is evaluated on it by {name}`TauCeti.torusCharacter`. This
+file evaluates the four simple roots of the pinned simply connected $`F_4` root datum, and their
+negatives, in these coordinates: the simple root at the node $`i` takes the value $`s_i^2` divided
+by the neighbouring coordinates, the neighbour $`s_2` of the node $`1` across the double bond
+counted twice.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.torusCharacter_root_simpleIndex_F4`: the values of the simple roots.
-* `TauCeti.DynkinType.torusCharacter_neg_root_simpleIndex_F4`: the values of their negatives.
+* {forward}`TauCeti.DynkinType.torusCharacter_root_simpleIndex_F4`: the values of the simple roots.
+* {forward}`TauCeti.DynkinType.torusCharacter_neg_root_simpleIndex_F4`: the values of their
+  negatives.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- **The simple roots of `F₄` as characters of the torus.** In fundamental-weight coordinates
-the simple root at the node `i` takes the value `sᵢ²` divided by the neighbouring coordinates,
-the neighbour `s₂` of the node `1` across the double bond counted twice. -/
+/-- *The simple roots of $`F_4` as characters of the torus.* In fundamental-weight coordinates the
+simple root at the node {lean}`i` takes the value $`s_i^2` divided by the neighbouring coordinates,
+the neighbour $`s_2` of the node $`1` across the double bond counted twice. -/
 theorem torusCharacter_root_simpleIndex_F4 {A : Type*} [CommRing A] (i : Fin 4)
     (s : Fin 4 → Aˣ) :
     torusCharacter s ((F4.simplyConnectedRootDatum valid_F4).root (F4.simpleIndex valid_F4 i)) =
@@ -43,8 +47,8 @@ theorem torusCharacter_root_simpleIndex_F4 {A : Type*} [CommRing A] (i : Fin 4)
   fin_cases i <;> apply Additive.ofMul.injective <;>
     simp [cartanMatrix_F4, CartanMatrix.F₄, ofMul_mul, ofMul_inv, ofMul_pow, ofMul_div] <;> abel
 
-/-- The negative of the simple root of `F₄` at the node `i` takes on a torus point the inverse
-of the value of the simple root. -/
+/-- The negative of the simple root of $`F_4` at the node {lean}`i` takes on a torus point the
+inverse of the value of the simple root. -/
 theorem torusCharacter_neg_root_simpleIndex_F4 {A : Type*} [CommRing A] (i : Fin 4)
     (s : Fin 4 → Aˣ) :
     torusCharacter s (-(F4.simplyConnectedRootDatum valid_F4).root (F4.simpleIndex valid_F4 i)) =

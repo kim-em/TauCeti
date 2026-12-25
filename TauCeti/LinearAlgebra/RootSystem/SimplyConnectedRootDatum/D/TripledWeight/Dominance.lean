@@ -14,6 +14,8 @@ import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 import all TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic
 import all TauCeti.Data.Fin.DistinctPairs
 
+set_option doc.verso true
+
 /-!
 # Positive-root order on the tripled D₄ weight diagram
 
@@ -27,10 +29,11 @@ negative root directions, not just negative simple-root directions.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.4.
 
-The path argument follows `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.Positive`.
+The path argument follows
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.Positive`.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.SimpleRootRelations
 
+set_option doc.verso true
+
 /-!
 # Orthogonal Weyl representatives in the Geck carrier
 
@@ -21,12 +23,14 @@ nonreduced rings. They do not assert that arbitrary Weyl words with the same Wey
 have equal representatives.
 
 The proofs use the zero-pairing Chevalley relations in
-`GeckLattice.SimpleRootRelations` and the pinned root word from `GeckLattice.Weyl.Basic`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.SimpleRootRelations`
+and the pinned root word from
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section
@@ -63,7 +67,7 @@ theorem commute_geckSimpleWeylPoint_geckSimpleLoweringPoints (i j : Fin t.rank)
     (t.commute_geckSimpleLoweringPoints ht i j hij A _ u)).mul_left
       (t.commute_geckSimpleRaising_loweringPoints ht i j hne A _ u)
 
-/-- **The length-two braid relation in the Geck carrier.** Pinned simple Weyl representatives
+/-- *The length-two braid relation in the Geck carrier.* Pinned simple Weyl representatives
 at orthogonal Bourbaki nodes commute over every commutative ring. -/
 theorem commute_geckSimpleWeylPoint (i j : Fin t.rank)
     (hij : t.cartanMatrix i j = 0) (A : Type v) [CommRing A] :

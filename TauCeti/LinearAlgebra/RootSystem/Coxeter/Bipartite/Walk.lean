@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.Coxeter.AlternatingWord
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.Basic
 
+set_option doc.verso true
+
 /-!
 # Bipartite walks in the Weyl group
 
@@ -69,8 +71,8 @@ lemma weylWalk_recolorOfEquiv_boolNot (b : P.Base)
     ← (weylCoxeterSystem P b).colorClassProd_recolorOfEquiv_boolNot] using
     alternatingWordProd_comp_not ((weylCoxeterSystem P b).colorClassProd c) (!x) (n - 1)
 
-/-- At index `2 * k + 1`, the Weyl walk starting with `true` is the `k`-th power of the
-bipartite Coxeter element. -/
+/-- At index $`2 \cdot k + 1`, the Weyl walk starting with {name}`true` is the {lean}`k`-th power of
+the bipartite Coxeter element. -/
 lemma weylWalk_true_two_mul_add_one (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (k : ℕ) :
     weylWalk b c true (2 * k + 1) = (weylCoxeterSystem P b).bipartiteCoxeterElement c ^ k := by
@@ -78,8 +80,8 @@ lemma weylWalk_true_two_mul_add_one (b : P.Base)
     CoxeterSystem.bipartiteCoxeterElement_def] using
     alternatingWordProd_two_mul ((weylCoxeterSystem P b).colorClassProd c) false k
 
-/-- At index `2 * k + 2`, the Weyl walk starting with `true` has the `false` colour-class
-product on the left of the `k`-th power of the bipartite Coxeter element. -/
+/-- At index $`2 \cdot k + 2`, the Weyl walk starting with {name}`true` has the {name}`false`
+colour-class product on the left of the {lean}`k`-th power of the bipartite Coxeter element. -/
 lemma weylWalk_true_two_mul_add_two (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (k : ℕ) :
     weylWalk b c true (2 * k + 2) = (weylCoxeterSystem P b).colorClassProd c false *
@@ -87,8 +89,8 @@ lemma weylWalk_true_two_mul_add_two (b : P.Base)
   have hev : altBool true (2 * k + 1) = false := by simp [altBool_eq_iff_even]
   exact (weylWalk_succ_succ b c true (2 * k)).trans (by rw [hev, weylWalk_true_two_mul_add_one])
 
-/-- At index `2 * k + 1`, the Weyl walk starting with `false` is the `k`-th power of the
-inverse bipartite Coxeter element. -/
+/-- At index $`2 \cdot k + 1`, the Weyl walk starting with {name}`false` is the {lean}`k`-th power
+of the inverse bipartite Coxeter element. -/
 lemma weylWalk_false_two_mul_add_one (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (k : ℕ) :
     weylWalk b c false (2 * k + 1) = ((weylCoxeterSystem P b).bipartiteCoxeterElement c)⁻¹ ^ k := by
@@ -97,8 +99,9 @@ lemma weylWalk_false_two_mul_add_one (b : P.Base)
   rw [← hrecolor, weylWalk_true_two_mul_add_one,
     (weylCoxeterSystem P b).bipartiteCoxeterElement_recolorOfEquiv_boolNot]
 
-/-- At index `2 * k + 2`, the Weyl walk starting with `false` has the `true` colour-class
-product on the left of the `k`-th power of the inverse bipartite Coxeter element. -/
+/-- At index $`2 \cdot k + 2`, the Weyl walk starting with {name}`false` has the {name}`true`
+colour-class product on the left of the {lean}`k`-th power of the inverse bipartite Coxeter element.
+-/
 lemma weylWalk_false_two_mul_add_two (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (k : ℕ) :
     weylWalk b c false (2 * k + 2) = (weylCoxeterSystem P b).colorClassProd c true *

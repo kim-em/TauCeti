@@ -10,64 +10,71 @@ import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 -- The `DynkinType` API, `dotProductEquiv` and `RootPairing.Base` come with
 -- `SimplyConnectedRootDatum.Basic`.
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simply connected root datum of type `E₆`
+# The simply connected root datum of type $`E_6`
 
-This file constructs the pinned integral root datum of type `E₆` on the character and cocharacter
-lattices `Fin 6 → ℤ`. The character lattice is written in the fundamental-weight basis and the
-cocharacter lattice in the simple-coroot basis, so that the `i`-th simple root is the `i`-th row of
-the Bourbaki-numbered Cartan matrix `CartanMatrix.E 6` and the `i`-th simple coroot is the `i`-th
-standard basis vector.
+This file constructs the pinned integral root datum of type $`E_6` on the character and cocharacter
+lattices {lean}`Fin 6 → ℤ`. The character lattice is written in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis, so that the $`i`-th simple root is the $`i`-th row
+of the Bourbaki-numbered Cartan matrix {lean}`CartanMatrix.E 6` and the $`i`-th simple coroot is the
+$`i`-th standard basis vector.
 
 ## The coordinates
 
 A coroot is stored by its coordinates in the simple coroots, and the corresponding root by its
-pairings against the simple coroots. Because `E₆` is simply laced, a root and its coroot have the
-same simple-root coordinates, so a single stored vector determines both: if a coroot has
-coordinates `c`, then the root has coordinates `⟨β, αⱼ^∨⟩ = ∑ i, cᵢ ⟨αᵢ, αⱼ^∨⟩`, that is, the
-Cartan-matrix image of `c`. That relation is `TauCeti.DynkinType.e6Root_eq_mulVec`, and it is what
-makes every later step structural rather than a second table: the root reflections are the image of
-the coroot reflections under a linear map, and the pairing is symmetric because `CartanMatrix.E 6`
-is.
+pairings against the simple coroots. Because $`E_6` is simply laced, a root and its coroot have the
+same simple-root coordinates, so a single stored vector determines both: if a coroot has coordinates
+$`c`, then the root has coordinates
+$`\langle \beta, \alpha_j^\vee \rangle = \sum_i c_i \langle \alpha_i, \alpha_j^\vee \rangle`, that
+is, the Cartan-matrix image of $`c`. That relation is
+{forward}`TauCeti.DynkinType.e6Root_eq_mulVec`, and it is what makes every later step structural
+rather than a second table: the root reflections are the image of the coroot reflections under a
+linear map, and the pairing is symmetric because {lean}`CartanMatrix.E 6` is.
 
-The seventy-two roots — the count fixed by `TauCeti.DynkinType.numRoots` — are ordered with the six
-simple roots first, in Bourbaki order, then the remaining thirty positive roots by height and then
-lexicographically in their simple-root coordinates, and finally the thirty-six negative roots in
-the matching order. The last positive root is therefore the highest root, whose simple-root
-coordinates are the Bourbaki marks `(1, 2, 2, 3, 2, 1)`.
+The seventy-two roots — the count fixed by
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.NumberOfRoots")}`TauCeti.DynkinType.numRoots` —
+are ordered with the six simple roots first, in Bourbaki order, then the remaining thirty positive
+roots by height and then lexicographically in their simple-root coordinates, and finally the
+thirty-six negative roots in the matching order. The last positive root is therefore the highest
+root, whose simple-root coordinates are the Bourbaki marks $`(1, 2, 2, 3, 2, 1)`.
 
 Only the coroots are asked to span their lattice, and only that half is recorded, in
-`TauCeti.DynkinType.corootSpan_e6SimplyConnectedRootDatum_eq_top`. The roots span the root lattice,
-which sits inside the weight lattice with index `3` — the determinant of `CartanMatrix.E 6` — so the
-datum carries no `RootPairing.IsRootSystem` instance. That asymmetry is what "simply connected"
-means here.
+{forward}`TauCeti.DynkinType.corootSpan_e6SimplyConnectedRootDatum_eq_top`. The roots span the root
+lattice, which sits inside the weight lattice with index $`3` — the determinant of
+{lean}`CartanMatrix.E 6` — so the datum carries no {name}`RootPairing.IsRootSystem` instance. That
+asymmetry is what "simply connected" means here.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.e6Coroot` and `TauCeti.DynkinType.e6Root`: the coroot coordinate embedding and
-  the root embedding derived from it by the Cartan-matrix map.
-* `TauCeti.DynkinType.e6SimplyConnectedRootDatum`: the pinned root datum of type `E₆`.
-* `TauCeti.DynkinType.e6SimpleIndex`: the first six root indices, the Bourbaki-numbered simple
-  roots.
-* `TauCeti.DynkinType.e6SimplyConnectedBase`: the base they form.
+* {forward}`TauCeti.DynkinType.e6Coroot` and {forward}`TauCeti.DynkinType.e6Root`: the coroot
+  coordinate embedding and the root embedding derived from it by the Cartan-matrix map.
+* {forward}`TauCeti.DynkinType.e6SimplyConnectedRootDatum`: the pinned root datum of type $`E_6`.
+* {forward}`TauCeti.DynkinType.e6SimpleIndex`: the first six root indices, the Bourbaki-numbered
+  simple roots.
+* {forward}`TauCeti.DynkinType.e6SimplyConnectedBase`: the base they form.
 
 ## Main results
 
-* `TauCeti.DynkinType.e6Root_eq_mulVec`: the root coordinates are the Cartan-matrix image of the
-  coroot coordinates.
-* `TauCeti.DynkinType.root_e6SimpleIndex` and `TauCeti.DynkinType.coroot_e6SimpleIndex`: the `i`-th
-  simple root is the `i`-th row of `CartanMatrix.E 6` and the `i`-th simple coroot is
-  `Pi.single i 1`, which is what pins the two lattices as the weight and coroot lattices.
-* `TauCeti.DynkinType.hasCartanType_e6SimplyConnectedRootDatum`: the pinned base has Cartan type
-  `E6`.
-* `TauCeti.DynkinType.corootSpan_e6SimplyConnectedRootDatum_eq_top`: the coroots span the
+* {forward}`TauCeti.DynkinType.e6Root_eq_mulVec`: the root coordinates are the Cartan-matrix image
+  of the coroot coordinates.
+* {forward}`TauCeti.DynkinType.root_e6SimpleIndex` and
+  {forward}`TauCeti.DynkinType.coroot_e6SimpleIndex`: the $`i`-th simple root is the $`i`-th row of
+  {lean}`CartanMatrix.E 6` and the $`i`-th simple coroot is
+  {lean}`fun i : Fin 6 => (Pi.single i 1 : Fin 6 → ℤ)`, which is what pins the two lattices as the
+  weight and coroot lattices.
+* {forward}`TauCeti.DynkinType.hasCartanType_e6SimplyConnectedRootDatum`: the pinned base has Cartan
+  type $`E_6`.
+* {forward}`TauCeti.DynkinType.corootSpan_e6SimplyConnectedRootDatum_eq_top`: the coroots span the
   cocharacter lattice, the simply connected condition.
 
 ## References
 
 The coordinates and the node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
-4--6*, Plate V, and Humphreys, *Introduction to Lie Algebras and Representation Theory*, section
+4--6*, Plate V, and Humphreys, _Introduction to Lie Algebras and Representation Theory_, section
 12.1.
 -/
 
@@ -81,7 +88,7 @@ namespace DynkinType
 
 /-! ## The coordinate data -/
 
-/-- The positive coroots of type `E₆` in the simple-coroot basis. -/
+/-- The positive coroots of type $`E_6` in the simple-coroot basis. -/
 private def e6PositiveCoroot : Fin 36 → (Fin 6 → ℤ) := ![
     ![1, 0, 0, 0, 0, 0], ![0, 1, 0, 0, 0, 0], ![0, 0, 1, 0, 0, 0],
     ![0, 0, 0, 1, 0, 0], ![0, 0, 0, 0, 1, 0], ![0, 0, 0, 0, 0, 1],
@@ -96,7 +103,7 @@ private def e6PositiveCoroot : Fin 36 → (Fin 6 → ℤ) := ![
     ![1, 1, 2, 2, 1, 0], ![1, 1, 1, 2, 2, 1], ![1, 1, 2, 2, 1, 1],
     ![1, 1, 2, 2, 2, 1], ![1, 1, 2, 3, 2, 1], ![1, 2, 2, 3, 2, 1]]
 
-/-- The coroots of type `E₆` in the simple-coroot basis. The first six are the standard basis
+/-- The coroots of type $`E_6` in the simple-coroot basis. The first six are the standard basis
 vectors, the first thirty-six are the positive coroots, and the last thirty-six are their
 negatives. -/
 def e6Coroot : Fin 72 ↪ (Fin 6 → ℤ) where
@@ -104,9 +111,9 @@ def e6Coroot : Fin 72 ↪ (Fin 6 → ℤ) where
     else -e6PositiveCoroot ⟨(i : ℕ) - 36, by omega⟩
   inj' := by decide +kernel
 
-/-- The roots of type `E₆` in the fundamental-weight basis, ordered compatibly with
-`TauCeti.DynkinType.e6Coroot`. They are derived from the coroot coordinates by the Cartan-matrix
-map, and the first six are the rows of `CartanMatrix.E 6`. -/
+/-- The roots of type $`E_6` in the fundamental-weight basis, ordered compatibly with
+{name}`TauCeti.DynkinType.e6Coroot`. They are derived from the coroot coordinates by the
+Cartan-matrix map, and the first six are the rows of {lean}`CartanMatrix.E 6`. -/
 def e6Root : Fin 72 ↪ (Fin 6 → ℤ) where
   toFun i := CartanMatrix.E 6 *ᵥ e6Coroot i
   inj' := (Matrix.mulVec_injective_of_det_ne_zero (by
@@ -115,13 +122,14 @@ def e6Root : Fin 72 ↪ (Fin 6 → ℤ) where
 
 /-! ## The three blocks of root indices -/
 
-/-- The `i`-th simple root of type `E₆` sits at root index `i`, the Bourbaki node `i + 1`. -/
+/-- The {lean}`i`-th simple root of type $`E_6` sits at root index {lean}`i`, the Bourbaki node
+$`i + 1`. -/
 def e6SimpleIndex (i : Fin 6) : Fin 72 := Fin.castAdd 66 i
 
-/-- The `i`-th positive root of type `E₆` sits at root index `i`. -/
+/-- The {lean}`i`-th positive root of type $`E_6` sits at root index {lean}`i`. -/
 def e6PositiveIndex (i : Fin 36) : Fin 72 := Fin.castAdd 36 i
 
-/-- The negative of the `i`-th positive root of type `E₆` sits at root index `i + 36`. -/
+/-- The negative of the {lean}`i`-th positive root of type $`E_6` sits at root index $`i + 36`. -/
 def e6NegativeIndex (i : Fin 36) : Fin 72 := Fin.addNat i 36
 
 @[simp] lemma e6SimpleIndex_val (i : Fin 6) : (e6SimpleIndex i : ℕ) = i := by
@@ -138,31 +146,33 @@ lemma e6SimpleIndex_injective : Function.Injective e6SimpleIndex :=
 
 /-! ## The Cartan matrix as the bridge between the two embeddings -/
 
-/-- **The root coordinates are the Cartan-matrix image of the coroot coordinates.**
-Writing a coroot as `β^∨ = ∑ i, cᵢ αᵢ^∨` in the simple coroots, the pairings of `β` against the
-simple coroots are `⟨β, αⱼ^∨⟩ = ∑ i, cᵢ ⟨αᵢ, αⱼ^∨⟩`, which is the `j`-th entry of the
-Cartan-matrix image of `c` because `CartanMatrix.E 6` is symmetric.
+/-- *The root coordinates are the Cartan-matrix image of the coroot coordinates.* Writing a coroot
+as $`\beta^\vee = \sum_i c_i \alpha_i^\vee` in the simple coroots, the pairings of $`\beta` against
+the simple coroots are
+$`\langle \beta, \alpha_j^\vee \rangle = \sum_i c_i \langle \alpha_i, \alpha_j^\vee \rangle`, which
+is the {lean}`j`-th entry of the Cartan-matrix image of $`c` because {lean}`CartanMatrix.E 6` is
+symmetric.
 
-This is deliberately not a `simp` lemma: unfolding a root into the Cartan-matrix image of its
-coroot is a change of representation, not a normal form, and it would take the left-hand sides of
-the lemmas below out of normal form. -/
+This is deliberately not a {tactic}`simp` lemma: unfolding a root into the Cartan-matrix image of
+its coroot is a change of representation, not a normal form, and it would take the left-hand sides
+of the lemmas below out of normal form. -/
 theorem e6Root_eq_mulVec (j : Fin 72) : e6Root j = CartanMatrix.E 6 *ᵥ e6Coroot j := by
   simp only [e6Root, Function.Embedding.coeFn_mk]
 
-/-- **The simple coroots are the standard basis.** This is what pins the cocharacter lattice as the
+/-- *The simple coroots are the standard basis.* This is what pins the cocharacter lattice as the
 coroot lattice, so that the datum is the simply connected one. -/
 @[simp] theorem coroot_e6SimpleIndex (i : Fin 6) : e6Coroot (e6SimpleIndex i) = Pi.single i 1 := by
   decide +kernel +revert
 
-/-- **The simple roots are the rows of the Cartan matrix.** In the fundamental-weight basis the
-`i`-th simple root of the pinned type `E₆` datum is the `i`-th row of `CartanMatrix.E 6`, which is
-what pins the character lattice as the weight lattice. -/
+/-- *The simple roots are the rows of the Cartan matrix.* In the fundamental-weight basis the
+{lean}`i`-th simple root of the pinned type $`E_6` datum is the {lean}`i`-th row of
+{lean}`CartanMatrix.E 6`, which is what pins the character lattice as the weight lattice. -/
 @[simp] theorem root_e6SimpleIndex (i : Fin 6) : e6Root (e6SimpleIndex i) = CartanMatrix.E 6 i := by
   rw [e6Root_eq_mulVec, coroot_e6SimpleIndex, Matrix.mulVec_single_one]
   exact funext ((CartanMatrix.E_isSymm 6).apply i)
 
-/-- The pairing of the pinned tables is symmetric. This is the simply-laced feature of `E₆`: the
-pairing is the symmetric bilinear form attached to `CartanMatrix.E 6`, read on the shared
+/-- The pairing of the pinned tables is symmetric. This is the simply-laced feature of $`E_6`: the
+pairing is the symmetric bilinear form attached to {lean}`CartanMatrix.E 6`, read on the shared
 simple-root coordinates of a root and its coroot. -/
 theorem e6Root_dotProduct_e6Coroot_comm (i j : Fin 72) :
     e6Root i ⬝ᵥ e6Coroot j = e6Root j ⬝ᵥ e6Coroot i := by
@@ -180,13 +190,13 @@ theorem e6Root_dotProduct_e6Coroot_comm (i j : Fin 72) :
     e6Root (e6NegativeIndex i) = -e6Root (e6PositiveIndex i) := by
   rw [e6Root_eq_mulVec, e6Root_eq_mulVec, e6Coroot_e6NegativeIndex, mulVec_neg]
 
-/-- Each root pairs with its own coroot to `2`. -/
+/-- Each root pairs with its own coroot to $`2`. -/
 @[simp] theorem e6Root_dotProduct_e6Coroot_self (i : Fin 72) : e6Root i ⬝ᵥ e6Coroot i = 2 := by
   decide +kernel +revert
 
 /-! ## The reflections -/
 
-/-- The permutation table for reflection in each of the thirty-six positive `E₆` roots. Reflection
+/-- The permutation table for reflection in each of the thirty-six positive $`E_6` roots. Reflection
 in the corresponding negative root is the same permutation. -/
 private def e6ReflectionTable : Fin 36 → Fin 72 → Fin 72 := ![
   ![36, 1, 10, 3, 4, 5, 6, 7, 15, 9, 2, 11, 19, 13, 20, 8, 23, 17,
@@ -334,8 +344,8 @@ private def e6ReflectionTable : Fin 36 → Fin 72 → Fin 72 := ![
     36, 34, 38, 39, 40, 41, 42, 43, 44, 33, 46, 47, 48, 32, 31, 51, 52, 30,
     29, 55, 28, 27, 26, 59, 25, 24, 22, 21, 20, 18, 17, 14, 13, 9, 1, 35]]
 
-/-- Reflection in the root indexed by `i`, as an operation on root indices. Only the residue of `i`
-modulo `36` is used, a positive root and its negative reflecting alike. -/
+/-- Reflection in the root indexed by {lean}`i`, as an operation on root indices. Only the residue
+of {lean}`i` modulo $`36` is used, a positive root and its negative reflecting alike. -/
 private def e6ReflectionIndex (i j : Fin 72) : Fin 72 :=
   e6ReflectionTable ⟨(i : ℕ) % 36, Nat.mod_lt _ (by omega)⟩ j
 
@@ -442,17 +452,17 @@ private lemma e6ReflectionIndex_involutive (i : Fin 72) :
   rw [hpair]
   simp
 
-/-- Reflection in an `E₆` root as a permutation of the pinned root indices. -/
+/-- Reflection in an $`E_6` root as a permutation of the pinned root indices. -/
 private def e6ReflectionPerm (i : Fin 72) : Fin 72 ≃ Fin 72 :=
   Function.Involutive.toPerm (e6ReflectionIndex i) (e6ReflectionIndex_involutive i)
 
 /-! ## The pinned datum -/
 
-/-- The pinned simply connected root datum of type `E₆`.
+/-- The pinned simply connected root datum of type $`E_6`.
 
-Both lattices are `Fin 6 → ℤ`: the character lattice in the fundamental-weight basis and the
-cocharacter lattice in the simple-coroot basis. Root indices `0` through `5` are the Bourbaki
-simple roots; see `TauCeti.DynkinType.root_e6SimpleIndex`. -/
+Both lattices are {lean}`Fin 6 → ℤ`: the character lattice in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis. Root indices $`0` through $`5` are the Bourbaki
+simple roots; see {name}`TauCeti.DynkinType.root_e6SimpleIndex`. -/
 def e6SimplyConnectedRootDatum : RootDatum (Fin 72) (Fin 6 → ℤ) (Fin 6 → ℤ) where
   toLinearMap := (dotProductEquiv ℤ (Fin 6)).toLinearMap
   root := e6Root
@@ -462,26 +472,26 @@ def e6SimplyConnectedRootDatum : RootDatum (Fin 72) (Fin 6 → ℤ) (Fin 6 → �
   reflectionPerm_root i j := e6ReflectionIndex_root i j
   reflectionPerm_coroot i j := e6ReflectionIndex_coroot i j
 
-/-- The root embedding of the pinned `E₆` datum is the explicit table `e6Root`. -/
+/-- The root embedding of the pinned $`E_6` datum is the explicit table {name}`e6Root`. -/
 @[simp] lemma e6SimplyConnectedRootDatum_root : e6SimplyConnectedRootDatum.root = e6Root := (rfl)
 
-/-- The coroot embedding of the pinned `E₆` datum is the explicit table `e6Coroot`. -/
+/-- The coroot embedding of the pinned $`E_6` datum is the explicit table {name}`e6Coroot`. -/
 @[simp] lemma e6SimplyConnectedRootDatum_coroot :
     e6SimplyConnectedRootDatum.coroot = e6Coroot := (rfl)
 
-/-- The perfect pairing of the pinned `E₆` datum is the dot product of coordinate vectors, the
+/-- The perfect pairing of the pinned $`E_6` datum is the dot product of coordinate vectors, the
 fundamental-weight and simple-coroot bases being dual to one another. -/
 @[simp] lemma e6SimplyConnectedRootDatum_toLinearMap (x y : Fin 6 → ℤ) :
     e6SimplyConnectedRootDatum.toLinearMap x y = x ⬝ᵥ y := (rfl)
 
-/-- Pairing a pinned `E₆` root with a coroot computes as their coordinate dot product. -/
+/-- Pairing a pinned $`E_6` root with a coroot computes as their coordinate dot product. -/
 @[simp] lemma e6SimplyConnectedRootDatum_pairing (i j : Fin 72) :
     e6SimplyConnectedRootDatum.pairing i j = e6Root i ⬝ᵥ e6Coroot j := (rfl)
 
-/-- **The coroots of the pinned type `E₆` datum span the cocharacter lattice.** This is the simply
+/-- *The coroots of the pinned type $`E_6` datum span the cocharacter lattice.* This is the simply
 connected lattice condition required by the pinned Chevalley--Demazure construction. Its
 counterpart for the roots is deliberately absent: they span the root lattice, which sits inside the
-weight lattice with index `3` (Bourbaki, Plate V). -/
+weight lattice with index $`3` (Bourbaki, Plate V). -/
 theorem corootSpan_e6SimplyConnectedRootDatum_eq_top :
     e6SimplyConnectedRootDatum.corootSpan ℤ = ⊤ := by
   refine top_unique ?_
@@ -492,7 +502,7 @@ theorem corootSpan_e6SimplyConnectedRootDatum_eq_top :
 
 /-! ## The pinned base -/
 
-/-- The support of the pinned base of type `E₆`: the first six root indices. -/
+/-- The support of the pinned base of type $`E_6`: the first six root indices. -/
 private def e6SimpleSupport : Finset (Fin 72) :=
   simpleSupport e6SimpleIndex_injective
 
@@ -503,9 +513,10 @@ private lemma coe_e6SimpleSupport :
     (e6SimpleSupport : Set (Fin 72)) = range e6SimpleIndex :=
   coe_simpleSupport _
 
-/-- The nonnegative simple-root coordinates of the `i`-th positive root of type `E₆`. Both lattices
-carry them: the coroot is `∑ k, cₖ αₖ^∨` by the choice of basis, and the root is `∑ k, cₖ αₖ`
-because the two tables differ by the linear map `e6Root_eq_mulVec`. -/
+/-- The nonnegative simple-root coordinates of the {lean}`i`-th positive root of type $`E_6`. Both
+lattices carry them: the coroot is $`\sum_k c_k \alpha_k^\vee` by the choice of basis, and the root
+is $`\sum_k c_k \alpha_k` because the two tables differ by the linear map {name}`e6Root_eq_mulVec`.
+-/
 private def e6PositiveCoefficient (i : Fin 36) (k : Fin 6) : ℕ :=
   (e6Coroot (e6PositiveIndex i) k).toNat
 
@@ -520,7 +531,7 @@ private lemma e6Root_eq_sum (i : Fin 36) :
   rw [map_sum] at h
   simpa only [map_nsmul, mulVecLin_apply, ← e6Root_eq_mulVec] using h
 
-/-- Every root of type `E₆` is a nonnegative integer combination of the simple roots, or the
+/-- Every root of type $`E_6` is a nonnegative integer combination of the simple roots, or the
 negative of one. The argument uses only the coefficient expansion of the positive half and the
 negation symmetry of the table, so it serves the roots and the coroots alike. -/
 private lemma mem_or_neg_mem_of_eq_sum (f : Fin 72 → (Fin 6 → ℤ))
@@ -558,7 +569,7 @@ private lemma linearIndepOn_e6Coroot :
   rw [hcomp]
   exact (Pi.basisFun ℤ (Fin 6)).linearIndependent
 
-/-- The Bourbaki-numbered base of the pinned simply connected root datum of type `E₆`. Its support
+/-- The Bourbaki-numbered base of the pinned simply connected root datum of type $`E_6`. Its support
 is the set of the first six root indices, carrying the simple roots in Bourbaki order. -/
 def e6SimplyConnectedBase : e6SimplyConnectedRootDatum.Base where
   support := e6SimpleSupport
@@ -575,16 +586,16 @@ indices. -/
     k ∈ e6SimplyConnectedBase.support ↔ (k : ℕ) < 6 :=
   mem_e6SimpleSupport
 
-/-- **The Cartan integers at the first six root indices are Mathlib's Bourbaki-numbered `E₆`
-matrix.** This pins the node order independently of the existential relabelling in
-`TauCeti.HasCartanType`. -/
+/-- *The Cartan integers at the first six root indices are Mathlib's Bourbaki-numbered $`E_6`
+matrix.* This pins the node order independently of the existential relabelling in
+{name}`TauCeti.HasCartanType`. -/
 theorem pairing_e6SimpleIndex (i j : Fin 6) :
     e6SimplyConnectedRootDatum.pairing (e6SimpleIndex i) (e6SimpleIndex j) =
       CartanMatrix.E 6 i j := by
   rw [e6SimplyConnectedRootDatum_pairing, root_e6SimpleIndex, coroot_e6SimpleIndex,
     dotProduct_single, mul_one]
 
-/-- Identify the support of the type-`E₆` base with its six Bourbaki-numbered nodes. -/
+/-- Identify the support of the type-$`E_6` base with its six Bourbaki-numbered nodes. -/
 private def e6BaseEquiv : e6SimplyConnectedBase.support ≃ Fin 6 where
   toFun x := ⟨(x : Fin 72), mem_e6SimpleSupport.mp x.property⟩
   invFun i := ⟨e6SimpleIndex i, mem_e6SimpleSupport.mpr (by simp)⟩
@@ -596,8 +607,9 @@ private def e6BaseEquiv : e6SimplyConnectedBase.support ≃ Fin 6 where
     apply Fin.ext
     simp
 
-/-- **The pinned datum of type `E₆` has Cartan type `E6`.** Its Bourbaki-numbered base realizes the
-standard Cartan matrix `CartanMatrix.E 6`, with the node numbering of `TauCeti.DynkinType`. -/
+/-- *The pinned datum of type $`E_6` has Cartan type {name}`E6`.* Its Bourbaki-numbered base
+realizes the standard Cartan matrix {lean}`CartanMatrix.E 6`, with the node numbering of
+{name}`TauCeti.DynkinType`. -/
 theorem hasCartanType_e6SimplyConnectedRootDatum :
     HasCartanType e6SimplyConnectedRootDatum e6SimplyConnectedBase E6 := by
   rw [hasCartanType_iff]

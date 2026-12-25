@@ -8,55 +8,60 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.CoordinateLattice
 public import TauCeti.LinearAlgebra.RootSystem.GeckConstruction.DividedPower
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate lattice in the pinned Geck module
 
-The pinned split Lie algebra `TauCeti.DynkinType.lieAlgebra` acts faithfully on the explicit Geck
-module `TauCeti.DynkinType.GeckIndex → ℚ`. This file equips that module with its coordinate
-`ℤ`-lattice, spanned by the standard coordinate vectors. It is finite free, has the expected
-coordinate basis, and spans the rational module.
+The pinned split Lie algebra {name}`TauCeti.DynkinType.lieAlgebra` acts faithfully on the explicit
+Geck module functions {name}`TauCeti.DynkinType.GeckIndex` → $`\mathbb{Q}`. This file equips that
+module with its coordinate $`\mathbb{Z}`-lattice, spanned by the standard coordinate vectors. It is
+finite free, has the expected coordinate basis, and spans the rational module.
 
 The numbered Cartan, raising, and lowering generators preserve this lattice, and so do all of
 their generalized binomial coefficients and divided powers: the Cartan binomials because the
-coordinate vectors have the integral weights `TauCeti.DynkinType.geckWeight`, the root divided
-powers because every entry of `TauCeti.Associative.dividedPower n` of a raising or lowering
+coordinate vectors have the integral weights {name}`TauCeti.DynkinType.geckWeight`, the root divided
+powers because every entry of {name}`TauCeti.Associative.dividedPower` $`n` of a raising or lowering
 matrix is an integer.
 
-Consequently the entire simple-generator Kostant form preserves the lattice, and the integral
-orbit `TauCeti.DynkinType.geckOrbit` of the standard coordinate vectors coincides with it. In
-particular the orbit is finitely generated over `ℤ`, so it is a full lattice in the sense of
-Humphreys §27; no integral Poincaré--Birkhoff--Witt theorem is needed, since containment in the
-coordinate lattice reduces finite generation to Noetherianity of `ℤ`.
+Consequently the entire simple-generator Kostant form preserves the lattice, and the integral orbit
+{name}`TauCeti.DynkinType.geckOrbit` of the standard coordinate vectors coincides with it. In
+particular the orbit is finitely generated over $`\mathbb{Z}`, so it is a full lattice in the sense
+of Humphreys §27; no integral Poincaré--Birkhoff--Witt theorem is needed, since containment in the
+coordinate lattice reduces finite generation to Noetherianity of $`\mathbb{Z}`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckCoordinateLattice`: the coordinate `ℤ`-lattice in the Geck module.
-* `TauCeti.DynkinType.geckCoordinateBasis`: its standard coordinate basis.
-* `TauCeti.DynkinType.geckCoordinateBasisFin`: the same basis indexed by a finite ordinal, as
-  required by the general-linear group-scheme construction.
-* `TauCeti.DynkinType.geckWeightFin`: the coordinate weights in that finite-ordinal indexing.
-* `TauCeti.DynkinType.isCartanWeightVector_geckCoordinateBasisFin`: every finite-ordinal basis
-  vector is a Cartan weight vector.
-* `TauCeti.DynkinType.geckRepresentation_lieBasis_e_mem_geckCoordinateLattice` and its lowering
-  analogue: stability under the numbered root generators.
-* `TauCeti.DynkinType.geckRepresentation_ringChoose_lieBasis_h_mem_geckCoordinateLattice`:
+* {forward}`TauCeti.DynkinType.geckCoordinateLattice`: the coordinate $`\mathbb{Z}`-lattice in the
+  Geck module.
+* {forward}`TauCeti.DynkinType.geckCoordinateBasis`: its standard coordinate basis.
+* {forward}`TauCeti.DynkinType.geckCoordinateBasisFin`: the same basis indexed by a finite ordinal,
+  as required by the general-linear group-scheme construction.
+* {forward}`TauCeti.DynkinType.geckWeightFin`: the coordinate weights in that finite-ordinal
+  indexing.
+* {forward}`TauCeti.DynkinType.isCartanWeightVector_geckCoordinateBasisFin`: every finite-ordinal
+  basis vector is a Cartan weight vector.
+* {forward}`TauCeti.DynkinType.geckRepresentation_lieBasis_e_mem_geckCoordinateLattice` and its
+  lowering analogue: stability under the numbered root generators.
+* {forward}`TauCeti.DynkinType.geckRepresentation_ringChoose_lieBasis_h_mem_geckCoordinateLattice`:
   stability under every Cartan binomial operator.
-* `TauCeti.DynkinType.geckRepresentation_dividedPower_rootGenerator_mem_geckCoordinateLattice`:
+* {forward}`TauCeti.DynkinType.geckRepresentation_dividedPower_rootGenerator_mem_geckCoordinateLattice`:
   stability under every divided power of a numbered root generator.
-* `TauCeti.DynkinType.geckRepresentation_kostantForm_mem_geckCoordinateLattice`: stability under
-  the whole simple-generator Kostant form.
-* `TauCeti.DynkinType.geckOrbit_eq_geckCoordinateLattice`: the integral orbit of the standard
-  coordinate vectors is exactly the coordinate lattice.
-* `TauCeti.DynkinType.instIsFullLatticeGeckOrbit`: the integral orbit is therefore a full lattice,
-  finitely generated over `ℤ`.
+* {forward}`TauCeti.DynkinType.geckRepresentation_kostantForm_mem_geckCoordinateLattice`: stability
+  under the whole simple-generator Kostant form.
+* {forward}`TauCeti.DynkinType.geckOrbit_eq_geckCoordinateLattice`: the integral orbit of the
+  standard coordinate vectors is exactly the coordinate lattice.
+* {forward}`TauCeti.DynkinType.instIsFullLatticeGeckOrbit`: the integral orbit is therefore a full
+  lattice, finitely generated over $`\mathbb{Z}`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -74,8 +79,8 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-! ## The coordinate lattice and its basis -/
 
-/-- **The coordinate `ℤ`-lattice in the pinned Geck module**, spanned by the standard coordinate
-vectors. -/
+/-- *The coordinate $`\mathbb{Z}`-lattice in the pinned Geck module*, spanned by the standard
+coordinate vectors. -/
 def geckCoordinateLattice : Submodule ℤ (t.GeckIndex ht → ℚ) :=
   TauCeti.coordinateLattice (t.GeckIndex ht)
 
@@ -102,8 +107,9 @@ theorem coe_geckCoordinateBasis (i : t.GeckIndex ht) :
 /-- The coordinate basis reindexed by a finite ordinal. This is the basis shape consumed by the
 Kostant generated-group-scheme construction.
 
-The carrier subtype and `ℤ`-module structure of a submodule are definitionally equal to those of
-its underlying additive subgroup, so the reindexed submodule basis has the displayed target type.
+The carrier subtype and $`\mathbb{Z}`-module structure of a submodule are definitionally equal to
+those of its underlying additive subgroup, so the reindexed submodule basis has the displayed target
+type.
 -/
 def geckCoordinateBasisFin :
     Module.Basis (Fin (t.geckDim ht)) ℤ (t.geckCoordinateLattice ht).toAddSubgroup :=
@@ -119,7 +125,7 @@ theorem coe_geckCoordinateBasisFin (i : Fin (t.geckDim ht)) :
   rw [geckCoordinateBasisFin, Module.Basis.reindex_apply, coe_geckCoordinateBasis]
 
 /-- Reading a lattice vector in the finite-ordinal Geck basis recovers its corresponding
-standard coordinate after extending the integral coefficient to `ℚ`. -/
+standard coordinate after extending the integral coefficient to $`\mathbb{Q}`. -/
 @[simp]
 theorem intCast_geckCoordinateBasisFin_repr
     (v : (t.geckCoordinateLattice ht).toAddSubgroup) (i : Fin (t.geckDim ht)) :
@@ -129,8 +135,8 @@ theorem intCast_geckCoordinateBasisFin_repr
   exact TauCeti.intCast_coordinateLatticeBasis_repr (t.GeckIndex ht) v _
 
 /-- The integral weight of a finite-ordinal Geck coordinate basis vector. The Cartan argument uses
-the Bourbaki numbering, while the coordinate argument uses the `Fintype.equivFin` ordering of
-`GeckIndex`. -/
+the Bourbaki numbering, while the coordinate argument uses the {name}`Fintype.equivFin` ordering of
+{name}`GeckIndex`. -/
 abbrev geckWeightFin : Fin (t.geckDim ht) → Fin t.rank → ℤ :=
   fun i => t.geckWeight ht ((Fintype.equivFin (t.GeckIndex ht)).symm i)
 
@@ -172,8 +178,8 @@ theorem geckCoordinateLattice_le_geckOrbit :
   exact Submodule.sum_mem _ fun i _ =>
     Submodule.smul_mem _ (z i) (t.single_mem_geckOrbit ht i)
 
-/-- The coordinate lattice is finitely generated over `ℤ` and spans the ambient rational Geck
-module. -/
+/-- The coordinate lattice is finitely generated over $`\mathbb{Z}` and spans the ambient rational
+Geck module. -/
 instance instIsFullLatticeGeckCoordinateLattice :
     Submodule.IsFullLattice ℚ (t.geckCoordinateLattice ht) where
   __ := TauCeti.instIsFullLatticeCoordinateLattice (t.GeckIndex ht)
@@ -296,8 +302,8 @@ theorem geckRepresentation_rootGenerator_mem_geckCoordinateLattice
 
 /-! ## Cartan binomial operators -/
 
-/-- **Every generalized binomial coefficient in a numbered Cartan generator preserves the Geck
-coordinate lattice.** -/
+/-- *Every generalized binomial coefficient in a numbered Cartan generator preserves the Geck
+coordinate lattice.* -/
 theorem geckRepresentation_ringChoose_lieBasis_h_mem_geckCoordinateLattice
     (i : Fin t.rank) (n : ℕ)
     {v : t.GeckIndex ht → ℚ} (hv : v ∈ t.geckCoordinateLattice ht) :
@@ -311,8 +317,8 @@ theorem geckRepresentation_ringChoose_lieBasis_h_mem_geckCoordinateLattice
 
 /-! ## Divided powers of the numbered root generators -/
 
-/-- The Geck representation sends the enveloping-algebra divided power of `ι x` to the matrix
-divided power of `x`, acting on `v`. -/
+/-- The Geck representation sends the enveloping-algebra divided power of $`\iota x` to the matrix
+divided power of {lean}`x`, acting on {name}`v`. -/
 theorem geckRepresentation_dividedPower_ι_apply (x : t.lieAlgebra ht) (n : ℕ)
     (v : t.GeckIndex ht → ℚ) :
     t.geckRepresentation ht
@@ -323,10 +329,10 @@ theorem geckRepresentation_dividedPower_ι_apply (x : t.lieAlgebra ht) (n : ℕ)
   rw [Associative.map_dividedPower, t.geckRepresentation_ι ht, ← h,
     Matrix.toLinAlgEquiv'_apply]
 
-/-- **Every divided power of a numbered root generator preserves the Geck coordinate lattice.**
+/-- *Every divided power of a numbered root generator preserves the Geck coordinate lattice.*
 This is the root-operator half of the statement that the whole Kostant form preserves the
 lattice; the Cartan half is
-`TauCeti.DynkinType.geckRepresentation_ringChoose_lieBasis_h_mem_geckCoordinateLattice`. -/
+{name}`TauCeti.DynkinType.geckRepresentation_ringChoose_lieBasis_h_mem_geckCoordinateLattice`. -/
 theorem geckRepresentation_dividedPower_rootGenerator_mem_geckCoordinateLattice
     (i : Fin t.rank ⊕ Fin t.rank) (n : ℕ) {v : t.GeckIndex ht → ℚ}
     (hv : v ∈ t.geckCoordinateLattice ht) :
@@ -349,10 +355,10 @@ theorem geckRepresentation_dividedPower_rootGenerator_mem_geckCoordinateLattice
 
 /-! ## The Kostant form preserves the coordinate lattice -/
 
-/-- **The Kostant form presented by the pinned generators preserves the Geck coordinate lattice.**
+/-- *The Kostant form presented by the pinned generators preserves the Geck coordinate lattice.*
 Every integral-form translate of a lattice vector stays in the lattice. Together with
-`TauCeti.DynkinType.geckCoordinateLattice_le_geckOrbit` this identifies the integral orbit of the
-standard coordinate vectors with the lattice itself. -/
+{name}`TauCeti.DynkinType.geckCoordinateLattice_le_geckOrbit` this identifies the integral orbit of
+the standard coordinate vectors with the lattice itself. -/
 theorem geckRepresentation_kostantForm_mem_geckCoordinateLattice
     (u : _root_.UniversalEnvelopingAlgebra ℚ (t.lieAlgebra ht))
     (hu : u ∈ UniversalEnvelopingAlgebra.kostantForm
@@ -381,9 +387,9 @@ theorem geckOrbit_le_geckCoordinateLattice :
     rw [geckCoordinateLattice]
     exact TauCeti.basisFun_mem_coordinateLattice (t.GeckIndex ht) x
 
-/-- **The integral orbit of the standard coordinate vectors is the coordinate lattice.** The
-containment `TauCeti.DynkinType.geckCoordinateLattice_le_geckOrbit` holds because the identity of
-the enveloping algebra lies in the Kostant form; the reverse containment is the stability of the
+/-- *The integral orbit of the standard coordinate vectors is the coordinate lattice.* The
+containment {name}`TauCeti.DynkinType.geckCoordinateLattice_le_geckOrbit` holds because the identity
+of the enveloping algebra lies in the Kostant form; the reverse containment is the stability of the
 lattice under the form. -/
 @[simp]
 theorem geckOrbit_eq_geckCoordinateLattice :
@@ -391,9 +397,9 @@ theorem geckOrbit_eq_geckCoordinateLattice :
   le_antisymm (t.geckOrbit_le_geckCoordinateLattice ht)
     (t.geckCoordinateLattice_le_geckOrbit ht)
 
-/-- **The integral orbit of the standard coordinate vectors is a full lattice**: finitely
-generated over `ℤ` and spanning the rational Geck module. This is the admissibility statement,
-in the sense of Humphreys §27, that the Chevalley--Demazure construction consumes; its finite
+/-- *The integral orbit of the standard coordinate vectors is a full lattice*: finitely generated
+over $`\mathbb{Z}` and spanning the rational Geck module. This is the admissibility statement, in
+the sense of Humphreys §27, that the Chevalley--Demazure construction consumes; its finite
 generation needs no integral Poincaré--Birkhoff--Witt theorem, only containment in the finitely
 generated coordinate lattice. -/
 instance instIsFullLatticeGeckOrbit : Submodule.IsFullLattice ℚ (t.geckOrbit ht) where

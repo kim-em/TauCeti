@@ -9,15 +9,18 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 public import TauCeti.LinearAlgebra.RootSystem.GeckConstruction.PinnedSymmetry
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.GroupScheme
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph automorphism of the pinned Geck carrier
 
-`TauCeti.DynkinType.geckGroupScheme` is the explicit affine group scheme over `ℤ` attached to a
-valid Dynkin type: the smallest closed subgroup scheme of `GLₙ` containing the divided-power
-exponential root subgroups of the Bourbaki-numbered Chevalley generators together with the weight
-torus of the Geck coordinate lattice. This file equips it with the automorphism attached to a
-symmetry `σ` of its Dynkin diagram.
+{name}`TauCeti.DynkinType.geckGroupScheme` is the explicit affine group scheme over $`\mathbb{Z}`
+attached to a valid Dynkin type: the smallest closed subgroup scheme of $`\operatorname{GL}_n`
+containing the divided-power exponential root subgroups of the Bourbaki-numbered Chevalley
+generators together with the weight torus of the Geck coordinate lattice. This file equips it with
+the automorphism attached to a symmetry $`\sigma` of its Dynkin diagram.
 
 Both halves of the construction already exist. A symmetry of the numbered Kostant data induces an
 automorphism of a Kostant toral closure, and Geck's coordinate permutation is such a symmetry: it
@@ -25,69 +28,74 @@ preserves the integral lattice, intertwines the represented simple root generato
 the weights contragrediently. What this file adds is the reading of the second as the first, and
 the resulting pinning equations on the carrier itself, namely
 
-```text
+```
 γ ∘ x_i = x_{σ i},        γ ∘ (weight torus) = (weight torus) ∘ relabel σ⁻¹.
 ```
 
-The first equation is the one that pins `γ`: the numbering permutation acts identically on the
-raising and the lowering generators and leaves the additive parameter of every root subgroup
-alone. The order of `γ` divides that of `σ`, so an involution of the diagram gives `γ ^ 2 = 1` and
-the triality of `D₄` gives `γ ^ 3 = 1`; on the identity symmetry `γ` is the identity.
+The first equation is the one that pins $`\gamma`: the numbering permutation acts identically on the
+raising and the lowering generators and leaves the additive parameter of every root subgroup alone.
+The order of $`\gamma` divides that of $`\sigma`, so an involution of the diagram gives
+$`\gamma^2 = 1` and the triality of $`D_4` gives $`\gamma^3 = 1`; on the identity symmetry $`\gamma`
+is the identity.
 
 The same coordinate permutation acts on the algebra-valued points of the carrier, by conjugation by
-`TauCeti.DynkinType.geckGraphAutMatrix`, its image under `Matrix.permMatrixHom`, which is the
-permutation matrix of the inverse permutation because permutation matrices multiply
+{forward}`TauCeti.DynkinType.geckGraphAutMatrix`, its image under {name}`Matrix.permMatrixHom`,
+which is the permutation matrix of the inverse permutation because permutation matrices multiply
 contravariantly. That is the matrix conjugation by which is the action on points of the coordinate
-automorphism of the ambient `GLₙ`; the two pinning equations displayed above, and the order
-relation, all hold in the same form on points. The points
-of the carrier are read directly off its defining Hopf ideal rather than through the scheme-level
-automorphism, so the two constructions are compared rather than defined in terms of each other:
-`TauCeti.DynkinType.schemePointsMulEquiv_geckGraphAut_comp_geckGroupSchemeι` says that composing an
-algebra-valued point with `TauCeti.DynkinType.geckGraphAut` and including it into `GLₙ` performs
-exactly the conjugation which is `TauCeti.DynkinType.geckGraphAutPoints`.
+automorphism of the ambient $`\operatorname{GL}_n`; the two pinning equations displayed above, and
+the order relation, all hold in the same form on points. The points of the carrier are read directly
+off its defining Hopf ideal rather than through the scheme-level automorphism, so the two
+constructions are compared rather than defined in terms of each other:
+{forward}`TauCeti.DynkinType.schemePointsMulEquiv_geckGraphAut_comp_geckGroupSchemeι` says that
+composing an algebra-valued point with {forward}`TauCeti.DynkinType.geckGraphAut` and including it
+into $`\operatorname{GL}_n` performs exactly the conjugation which is
+{forward}`TauCeti.DynkinType.geckGraphAutPoints`.
 
-The scheme automorphism is that of the carrier over `ℤ`, before any base change, and it acts on the
-whole carrier rather than on the elementary subgroup its root subgroups generate. The Geck weights
-span the root lattice rather than, in general, the full character lattice, so this carrier is not
-yet the simply connected one a finite group of Lie type is built from. Nothing here asserts
-reductivity, maximality of the weight torus, or any finiteness or simplicity statement.
+The scheme automorphism is that of the carrier over $`\mathbb{Z}`, before any base change, and it
+acts on the whole carrier rather than on the elementary subgroup its root subgroups generate. The
+Geck weights span the root lattice rather than, in general, the full character lattice, so this
+carrier is not yet the simply connected one a finite group of Lie type is built from. Nothing here
+asserts reductivity, maximality of the weight torus, or any finiteness or simplicity statement.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.geckGraphAut`: the graph automorphism of the pinned Geck carrier.
-* `TauCeti.DynkinType.geckGraphAutMatrix`: the matrix of the pinned coordinate permutation, its
-  image under `Matrix.permMatrixHom`.
-* `TauCeti.DynkinType.geckGraphAutPoints`: the graph automorphism on the algebra-valued points of
-  the carrier.
+* {forward}`TauCeti.DynkinType.geckGraphAut`: the graph automorphism of the pinned Geck carrier.
+* {forward}`TauCeti.DynkinType.geckGraphAutMatrix`: the matrix of the pinned coordinate permutation,
+  its image under {name}`Matrix.permMatrixHom`.
+* {forward}`TauCeti.DynkinType.geckGraphAutPoints`: the graph automorphism on the algebra-valued
+  points of the carrier.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckRootSubgroup_comp_geckGraphAut_hom` and its inverse counterpart: the
-  graph automorphism renumbers the pinned root subgroups by `σ`.
-* `TauCeti.DynkinType.geckWeightTorus_comp_geckGraphAut_hom` and its inverse counterpart: it
-  intertwines the weight torus morphism with the relabelling of its coordinates.
-* `TauCeti.DynkinType.geckGraphAut_pow_eq_one`: the order relation.
-* `TauCeti.DynkinType.geckGraphAut_one`: the identity symmetry gives the identity automorphism.
-* `TauCeti.DynkinType.map_geckPoints_conj_geckGraphAutMatrix`: the pinned symmetry matrix
+* {forward}`TauCeti.DynkinType.geckRootSubgroup_comp_geckGraphAut_hom` and its inverse counterpart:
+  the graph automorphism renumbers the pinned root subgroups by $`\sigma`.
+* {forward}`TauCeti.DynkinType.geckWeightTorus_comp_geckGraphAut_hom` and its inverse counterpart:
+  it intertwines the weight torus morphism with the relabelling of its coordinates.
+* {forward}`TauCeti.DynkinType.geckGraphAut_pow_eq_one`: the order relation.
+* {forward}`TauCeti.DynkinType.geckGraphAut_one`: the identity symmetry gives the identity
+  automorphism.
+* {forward}`TauCeti.DynkinType.map_geckPoints_conj_geckGraphAutMatrix`: the pinned symmetry matrix
   normalizes the points of the carrier.
-* `TauCeti.DynkinType.schemePointsMulEquiv_geckGraphAut_comp_geckGroupSchemeι`: the automorphism on
-  points is the map the carrier automorphism induces.
-* `TauCeti.DynkinType.geckGraphAutPoints_geckRootSubgroupPoints` and
-  `TauCeti.DynkinType.geckGraphAutPoints_geckTorusMatrix`: the two pinning equations on points.
-* `TauCeti.DynkinType.geckGraphAutPoints_geckWeightTorusPoints`: the second of those equations
-  read on the represented weight torus, which is the form a consumer of that homomorphism uses.
-* `TauCeti.DynkinType.map_comp_geckGraphAutPoints`: the automorphism on points is natural
+* {forward}`TauCeti.DynkinType.schemePointsMulEquiv_geckGraphAut_comp_geckGroupSchemeι`: the
+  automorphism on points is the map the carrier automorphism induces.
+* {forward}`TauCeti.DynkinType.geckGraphAutPoints_geckRootSubgroupPoints` and
+  {forward}`TauCeti.DynkinType.geckGraphAutPoints_geckTorusMatrix`: the two pinning equations on
+  points.
+* {forward}`TauCeti.DynkinType.geckGraphAutPoints_geckWeightTorusPoints`: the second of those
+  equations read on the represented weight torus, which is the form a consumer of that homomorphism
+  uses.
+* {forward}`TauCeti.DynkinType.map_comp_geckGraphAutPoints`: the automorphism on points is natural
   in the value ring.
-* `TauCeti.DynkinType.geckGraphAutPoints_pow_eq_one` and
-  `TauCeti.DynkinType.geckGraphAutPoints_one`: the order relation on points, and the identity
-  symmetry.
+* {forward}`TauCeti.DynkinType.geckGraphAutPoints_pow_eq_one` and
+  {forward}`TauCeti.DynkinType.geckGraphAutPoints_one`: the order relation on points, and the
+  identity symmetry.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
-* J. E. Humphreys, *Linear Algebraic Groups*, §27.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
+* J. E. Humphreys, _Linear Algebraic Groups_, §27.
 -/
 
 public section
@@ -103,8 +111,8 @@ noncomputable section
 variable {t : DynkinType} (ht : t.Valid) {sigma : Equiv.Perm (Fin t.rank)}
 
 /-- The pinned Geck-module symmetry intertwines the represented simple root generators, stated
-through `UniversalEnvelopingAlgebra.ι` as the numbered Kostant symmetry constructions take that
-hypothesis. -/
+through {name}`UniversalEnvelopingAlgebra.ι` as the numbered Kostant symmetry constructions take
+that hypothesis. -/
 theorem geckDiagramModuleEquiv_ι_geckRepresentation_rootGenerator
     (hsigma : sigma ∈ t.diagramSymmetry) :
     ∀ (i : Fin t.rank ⊕ Fin t.rank) (v : t.GeckIndex ht → ℚ),
@@ -159,7 +167,7 @@ private def toralGraphAut (hsigma : sigma ∈ t.diagramSymmetry) :
     (diagramRootGeneratorPerm sigma).surjective
     sigma (geckWeightFin_of_repr_ne_zero ht hsigma)
 
-/-- **The graph automorphism of the pinned Geck carrier** attached to a symmetry of its
+/-- *The graph automorphism of the pinned Geck carrier* attached to a symmetry of its
 Bourbaki-numbered Dynkin diagram. It renumbers the pinned root subgroups by the symmetry without
 changing their parameters, and relabels the coordinates of the represented weight torus. -/
 def geckGraphAut (hsigma : sigma ∈ t.diagramSymmetry) : Aut (t.geckGroupScheme ht) :=
@@ -192,10 +200,10 @@ theorem geckRootSubgroup_comp_geckGraphAut_inv (hsigma : sigma ∈ t.diagramSymm
   rw [← geckRootSubgroup_comp_geckGraphAut_hom ht hsigma i, Category.assoc,
     (t.geckGraphAut ht hsigma).asIso.hom_inv_id, Category.comp_id]
 
-/-- **The graph automorphism intertwines the represented weight torus with the relabelling**
-attached to the diagram symmetry: composing the torus morphism with `γ` is the same as relabelling
-its coordinates by `σ⁻¹` first. Nothing here asserts that this morphism is an immersion, so this
-is an equation of morphisms and not a statement that `γ` normalizes a subgroup scheme. -/
+/-- *The graph automorphism intertwines the represented weight torus with the relabelling* attached
+to the diagram symmetry: composing the torus morphism with $`\gamma` is the same as relabelling its
+coordinates by $`\sigma^{-1}` first. Nothing here asserts that this morphism is an immersion, so
+this is an equation of morphisms and not a statement that $`\gamma` normalizes a subgroup scheme. -/
 @[reassoc (attr := simp)]
 theorem geckWeightTorus_comp_geckGraphAut_hom (hsigma : sigma ∈ t.diagramSymmetry) :
     t.geckWeightTorus ht ≫ (t.geckGraphAut ht hsigma).asIso.hom =
@@ -205,8 +213,8 @@ theorem geckWeightTorus_comp_geckGraphAut_hom (hsigma : sigma ∈ t.diagramSymme
     TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral_comp_numberedSymmetryIso_hom,
     Category.assoc]
 
-/-- The inverse graph automorphism relabels the coordinates of the weight torus by `σ` itself,
-undoing the relabelling by `σ⁻¹` that the forward automorphism performs. -/
+/-- The inverse graph automorphism relabels the coordinates of the weight torus by $`\sigma` itself,
+undoing the relabelling by $`\sigma^{-1}` that the forward automorphism performs. -/
 @[reassoc (attr := simp)]
 theorem geckWeightTorus_comp_geckGraphAut_inv (hsigma : sigma ∈ t.diagramSymmetry) :
     t.geckWeightTorus ht ≫ (t.geckGraphAut ht hsigma).asIso.inv =
@@ -224,8 +232,9 @@ theorem geckWeightTorus_comp_geckGraphAut_inv (hsigma : sigma ∈ t.diagramSymme
     _ = SplitTorus.relabel ℤ sigma ≫ t.geckWeightTorus ht := by
         rw [Category.assoc, (t.geckGraphAut ht hsigma).asIso.hom_inv_id, Category.comp_id]
 
-/-- **The order of the graph automorphism divides that of the diagram symmetry.** An involution of
-the numbered diagram therefore gives `γ ^ 2 = 1`, and the triality of `D₄` gives `γ ^ 3 = 1`. -/
+/-- *The order of the graph automorphism divides that of the diagram symmetry.* An involution of the
+numbered diagram therefore gives $`\gamma^2 = 1`, and the triality of $`D_4` gives $`\gamma^3 = 1`.
+-/
 @[simp]
 theorem geckGraphAut_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) {m : ℕ}
     (hm : sigma ^ m = 1) : t.geckGraphAut ht hsigma ^ m = 1 := by
@@ -242,12 +251,12 @@ theorem geckGraphAut_one : t.geckGraphAut ht t.diagramSymmetry.one_mem = 1 := by
 
 /-! ## The graph automorphism on algebra-valued points -/
 
-/-- **The matrix of the pinned Geck coordinate permutation** attached to a symmetry of the
-Bourbaki-numbered Dynkin diagram. It is the image of `TauCeti.DynkinType.geckDiagramFinPerm` under
-`Matrix.permMatrixHom`, that is, the permutation matrix of the inverse coordinate permutation,
-since permutation matrices multiply contravariantly. Conjugation by it is the action on points of
-the coordinate automorphism of the ambient `GLₙ` which descends to
-`TauCeti.DynkinType.geckGraphAut` on the carrier. -/
+/-- *The matrix of the pinned Geck coordinate permutation* attached to a symmetry of the
+Bourbaki-numbered Dynkin diagram. It is the image of {name}`TauCeti.DynkinType.geckDiagramFinPerm`
+under {name}`Matrix.permMatrixHom`, that is, the permutation matrix of the inverse coordinate
+permutation, since permutation matrices multiply contravariantly. Conjugation by it is the action on
+points of the coordinate automorphism of the ambient $`\operatorname{GL}_n` which descends to
+{name}`TauCeti.DynkinType.geckGraphAut` on the carrier. -/
 def geckGraphAutMatrix (hsigma : sigma ∈ t.diagramSymmetry) (A : Type v) [CommRing A] :
     Matrix.GeneralLinearGroup (Fin (t.geckDim ht)) A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryMatrix
@@ -288,8 +297,8 @@ theorem map_geckGraphAutMatrix (hsigma : sigma ∈ t.diagramSymmetry) {A : Type 
       t.geckGraphAutMatrix ht hsigma B :=
   TauCeti.UniversalEnvelopingAlgebra.map_kostantNumberedSymmetryMatrix _ _ _ _ f
 
-/-- **The matrix of the pinned coordinate permutation satisfies every order relation the diagram
-symmetry satisfies.** -/
+/-- *The matrix of the pinned coordinate permutation satisfies every order relation the diagram
+symmetry satisfies.* -/
 theorem geckGraphAutMatrix_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) (A : Type v) [CommRing A]
     {m : ℕ} (hm : sigma ^ m = 1) : t.geckGraphAutMatrix ht hsigma A ^ m = 1 := by
   refine Units.ext ?_
@@ -298,8 +307,8 @@ theorem geckGraphAutMatrix_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) (A 
   rw [Units.val_pow_eq_pow_val, Units.val_one, coe_geckGraphAutMatrix,
     ← Matrix.permMatrixHom_apply, ← map_pow, geckDiagramFinPerm_pow_eq_one ht hsigma hm, map_one]
 
-/-- **The matrix of the pinned coordinate permutation normalizes the points of the Geck
-carrier.** -/
+/-- *The matrix of the pinned coordinate permutation normalizes the points of the Geck
+carrier.* -/
 theorem map_geckPoints_conj_geckGraphAutMatrix (hsigma : sigma ∈ t.diagramSymmetry) (A : Type v)
     [CommRing A] :
     (t.geckPoints ht A).map
@@ -320,7 +329,7 @@ theorem map_geckPoints_conj_geckGraphAutMatrix (hsigma : sigma ∈ t.diagramSymm
     (diagramRootGeneratorPerm sigma).surjective
     sigma (geckWeightFin_of_repr_ne_zero ht hsigma) A
 
-/-- **The graph automorphism on the algebra-valued points of the pinned Geck carrier**, namely
+/-- *The graph automorphism on the algebra-valued points of the pinned Geck carrier*, namely
 conjugation by the matrix of the pinned coordinate permutation. It renumbers the pinned root
 subgroups by the diagram symmetry without changing their parameters, and relabels the coordinates
 of a pinned weight-torus point. -/
@@ -371,12 +380,13 @@ theorem coe_geckGraphAutPoints_symm (hsigma : sigma ∈ t.diagramSymmetry) (A : 
     (t.geckDiagramModuleEquiv_mem_geckCoordinateLattice_iff ht hsigma) A
     (t.geckPoints ht A) (t.map_geckPoints_conj_geckGraphAutMatrix ht hsigma A) g
 
-/-- **The graph automorphism on points is the map the carrier automorphism induces.** On every
-algebra-valued point of the carrier, composing with `TauCeti.DynkinType.geckGraphAut` and including
-into `GLₙ` conjugates the point's matrix by `TauCeti.DynkinType.geckGraphAutMatrix`, which is what
-`TauCeti.DynkinType.geckGraphAutPoints` does by `TauCeti.DynkinType.coe_geckGraphAutPoints`. So the
-automorphism read off the defining Hopf ideal and the one obtained from the descended toral-closure
-symmetry are the same map. -/
+/-- *The graph automorphism on points is the map the carrier automorphism induces.* On every
+algebra-valued point of the carrier, composing with {name}`TauCeti.DynkinType.geckGraphAut` and
+including into $`\operatorname{GL}_n` conjugates the point's matrix by
+{name}`TauCeti.DynkinType.geckGraphAutMatrix`, which is what
+{name}`TauCeti.DynkinType.geckGraphAutPoints` does by
+{name}`TauCeti.DynkinType.coe_geckGraphAutPoints`. So the automorphism read off the defining Hopf
+ideal and the one obtained from the descended toral-closure symmetry are the same map. -/
 theorem schemePointsMulEquiv_geckGraphAut_comp_geckGroupSchemeι
     (hsigma : sigma ∈ t.diagramSymmetry) (A : Type) [CommRing A]
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶
@@ -412,11 +422,12 @@ theorem schemePointsMulEquiv_geckGraphAut_comp_geckGroupSchemeι
       sigma (geckWeightFin_of_repr_ne_zero ht hsigma) A
       (p ≫ (eqToHom (t.geckGroupScheme_def ht)).hom.hom)
 
-/-- **The graph automorphism renumbers the pinned root subgroups on points**, without changing
-their additive parameter. This is the equation which pins the graph automorphism, read on the
-points of the carrier, on `TauCeti.DynkinType.geckRootSubgroupPoints`, the homomorphism through
-which a root subgroup enters the point group, as in
-`TauCeti.DynkinType.geckFrobenius_geckRootSubgroupPoints`. -/
+/-- *The graph automorphism renumbers the pinned root subgroups on points*, without changing their
+additive parameter. This is the equation which pins the graph automorphism, read on the points of
+the carrier, on {name}`TauCeti.DynkinType.geckRootSubgroupPoints`, the homomorphism through which a
+root subgroup enters the point group, as in
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius")}`TauCeti.DynkinType.geckFrobenius_geckRootSubgroupPoints`.
+-/
 @[simp]
 theorem geckGraphAutPoints_geckRootSubgroupPoints (hsigma : sigma ∈ t.diagramSymmetry)
     (A : Type v) [CommRing A] (i : Fin t.rank ⊕ Fin t.rank) (u : Multiplicative A) :
@@ -435,7 +446,7 @@ theorem geckGraphAutPoints_geckRootSubgroupPoints (hsigma : sigma ∈ t.diagramS
       (geckDiagramModuleEquiv_ι_geckRepresentation_rootGenerator ht hsigma)
       A i _)
 
-/-- **The graph automorphism relabels the coordinates of a pinned weight-torus point** by the
+/-- *The graph automorphism relabels the coordinates of a pinned weight-torus point* by the
 inverse of the diagram symmetry. -/
 @[simp]
 theorem geckGraphAutPoints_geckTorusMatrix (hsigma : sigma ∈ t.diagramSymmetry)
@@ -475,12 +486,12 @@ theorem geckGraphAutPoints_geckTorusMatrix (hsigma : sigma ∈ t.diagramSymmetry
   simpa only [TauCeti.UniversalEnvelopingAlgebra.kostantTorusMatrix_apply] using
     hconj.trans (congrArg Matrix.GeneralLinearGroup.diagonal (funext hpt))
 
-/-- **The graph automorphism relabels a point of the represented weight torus** by the inverse of
+/-- *The graph automorphism relabels a point of the represented weight torus* by the inverse of
 the diagram symmetry.
 
-This is `TauCeti.DynkinType.geckGraphAutPoints_geckTorusMatrix` stated on
-`TauCeti.DynkinType.geckWeightTorusPoints`, the homomorphism through which the weight torus enters
-the point group, so that both sides are values of that homomorphism. -/
+This is {name}`TauCeti.DynkinType.geckGraphAutPoints_geckTorusMatrix` stated on
+{name}`TauCeti.DynkinType.geckWeightTorusPoints`, the homomorphism through which the weight torus
+enters the point group, so that both sides are values of that homomorphism. -/
 @[simp]
 theorem geckGraphAutPoints_geckWeightTorusPoints (hsigma : sigma ∈ t.diagramSymmetry)
     (A : Type v) [CommRing A] (s : Fin t.rank → Aˣ) :
@@ -492,7 +503,7 @@ theorem geckGraphAutPoints_geckWeightTorusPoints (hsigma : sigma ∈ t.diagramSy
     Subtype.ext (t.coe_geckWeightTorusPoints ht A r).symm
   rw [← htorus s, geckPoints_mk_geckTorusMatrix, geckGraphAutPoints_geckTorusMatrix, htorus]
 
-/-- **The graph automorphism on points is natural in the value ring.** In particular it commutes
+/-- *The graph automorphism on points is natural in the value ring.* In particular it commutes
 with the Frobenius endomorphism of the points of the carrier. -/
 theorem map_comp_geckGraphAutPoints (hsigma : sigma ∈ t.diagramSymmetry)
     {A : Type v} {B : Type v'} [CommRing A] [CommRing B] (f : A →+* B) :
@@ -509,9 +520,9 @@ theorem map_comp_geckGraphAutPoints (hsigma : sigma ∈ t.diagramSymmetry)
     ((t.geckPointsPresentation ht A).map (t.geckPointsPresentation ht B) f)
     ((t.geckPointsPresentation ht A).coe_map (t.geckPointsPresentation ht B) f)
 
-/-- **The order of the graph automorphism on points divides that of the diagram symmetry.** An
-involution of the numbered diagram therefore gives `γ ^ 2 = 1` on points, and the triality of `D₄`
-gives `γ ^ 3 = 1`. -/
+/-- *The order of the graph automorphism on points divides that of the diagram symmetry.* An
+involution of the numbered diagram therefore gives $`\gamma^2 = 1` on points, and the triality of
+$`D_4` gives $`\gamma^3 = 1`. -/
 @[simp]
 theorem geckGraphAutPoints_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) (A : Type v) [CommRing A]
     {m : ℕ} (hm : sigma ^ m = 1) : t.geckGraphAutPoints ht hsigma A ^ m = 1 :=

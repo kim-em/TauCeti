@@ -10,90 +10,96 @@ public import TauCeti.LinearAlgebra.RootSystem.Affine.Realization
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Alcove
 import TauCeti.GroupTheory.Coxeter.Matsumoto
 import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl.TitsCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine Weyl group is a Coxeter group
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root pairing `P` over a
-linearly ordered field `R`, with simple roots `αᵢ` and highest root `θ`. This file
-proves that the affine Weyl group `W_aff` (`RootPairing.affineWeylGroup`) is a Coxeter system for
-the Coxeter matrix `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` of the affine Cartan matrix
-`A = RootPairing.Base.affineCartanMatrix`, whose simple reflections are the reflections in the
-walls of the fundamental alcove `RootPairing.fundamentalAlcove`
-(`RootPairing.Base.affineSimpleReflection`): `s_{θ,1}` at the affine node `none` and `s_{αᵢ,0}` at
-the node of `αᵢ`, the nodes `Option b.support` that index the affine
-simple roots `RootPairing.Base.affineSimpleRoot`.
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root pairing $`P` over a
+linearly ordered field $`R`, with simple roots $`\alpha_i` and highest root $`\theta`. This file
+proves that the affine Weyl group $`W_{\mathrm{aff}}` ({name}`RootPairing.affineWeylGroup`) is a
+Coxeter system for the Coxeter matrix {name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` of the
+affine Cartan matrix $`A` = {name}`RootPairing.Base.affineCartanMatrix`, whose simple reflections
+are the reflections in the walls of the fundamental alcove {name}`RootPairing.fundamentalAlcove`
+({name}`RootPairing.Base.affineSimpleReflection`): $`s_{\theta,1}` at the affine node {name}`none`
+and $`s_{\alpha_i,0}` at the node of $`\alpha_i`, the nodes
+$`\operatorname{Option}(\operatorname{support}(b))` that index the affine simple roots
+{name}`RootPairing.Base.affineSimpleRoot`.
 
-The exchange property is not proved again. Instead `W_aff` is identified with the Weyl group of a
-realization of `A`, which is a Coxeter group by Kac's Proposition 3.13
-(`TauCeti.CartanRealization.weylCoxeterSystem`), and the Coxeter system is transported along the
-identification. The realization `RootPairing.Base.affineRealization` lives on `H = M × R × R`.
-In its dual the point `x` of the coweight space `N` sits at level one as the functional
-`λₓ(m, s, t) = ⟨m, x⟩ + s`, whose value at the coroot of the node `k` is the affine simple root
-`aₖ(x)`. A simple reflection of the realization carries `λₓ` to `λ_y`, with `y` the image of `x`
-under the wall reflection, plus a multiple of the functional `τ(m, s, t) = t`, which the whole Weyl
-group fixes. Consequently:
+The exchange property is not proved again. Instead $`W_{\mathrm{aff}}` is identified with the Weyl
+group of a realization of $`A`, which is a Coxeter group by Kac's Proposition 3.13
+({name}`TauCeti.CartanRealization.weylCoxeterSystem`), and the Coxeter system is transported along
+the identification. The realization {name}`RootPairing.Base.affineRealization` lives on
+$`H = M \times R \times R`. In its dual the point $`x` of the coweight space $`N` sits at level one
+as the functional $`\lambda_x(m, s, t) = \langle m, x \rangle + s`, whose value at the coroot of the
+node $`k` is the affine simple root $`a_k(x)`. A simple reflection of the realization carries
+$`\lambda_x` to $`\lambda_y`, with $`y` the image of $`x` under the wall reflection, plus a multiple
+of the functional $`\tau(m, s, t) = t`, which the whole Weyl group fixes. Consequently:
 
 * the wall reflections satisfy the Coxeter relations, because the simple reflections of the
   realization do, so the Coxeter presentation of the Weyl group of the realization gives a
-  homomorphism to `W_aff` sending each simple reflection to a wall reflection;
-* it is injective: an element mapped to `1` moves `λₓ`, for `x` in the fundamental alcove, by a
-  multiple of `τ` and hence to a dominant weight, so it fixes `λₓ` by the fundamental domain
-  property of the dominant chamber (`TauCeti.CartanRealization.isDominant_smul_iff_eq`), and the
-  stabilizer of the strictly dominant weight `λₓ` is trivial
-  (`TauCeti.CartanRealization.parabolic_eq_stabilizer`);
+  homomorphism to $`W_{\mathrm{aff}}` sending each simple reflection to a wall reflection;
+* it is injective: an element mapped to $`1` moves $`\lambda_x`, for $`x` in the fundamental alcove,
+  by a multiple of $`\tau` and hence to a dominant weight, so it fixes $`\lambda_x` by the
+  fundamental domain property of the dominant chamber
+  ({name}`TauCeti.CartanRealization.isDominant_smul_iff_eq`), and the stabilizer of the strictly
+  dominant weight $`\lambda_x` is trivial
+  ({name}`TauCeti.CartanRealization.parabolic_eq_stabilizer`);
 * it is surjective: the wall reflections carry into the closed fundamental alcove every point at
   which every root is bounded below by an integer
-  (`RootPairing.exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem`), as is the
-  image `f x` of a point `x` of the fundamental alcove under any `f ∈ W_aff`
-  (`RootPairing.exists_intCast_lt_root'_apply_of_mem_affineWeylGroup`); and the affine Weyl group
-  acts freely on the translates of the fundamental alcove
-  (`RootPairing.eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove`), so every element
-  of `W_aff` is a product of wall reflections.
+  ({name}`RootPairing.exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem`), as
+  is the image $`f(x)` of a point $`x` of the fundamental alcove under any $`f \in W_{\mathrm{aff}}`
+  ({name}`RootPairing.exists_intCast_lt_root'_apply_of_mem_affineWeylGroup`); and the affine Weyl
+  group acts freely on the translates of the fundamental alcove
+  ({name}`RootPairing.eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove`), so every
+  element of $`W_{\mathrm{aff}}` is a product of wall reflections.
 
-The Weyl groups of any two realizations of `A` over fields of characteristic zero are identified
-(`TauCeti.CartanRealization.weylGroupEquiv`), so `W_aff` is the Weyl group of every such
-realization.
+The Weyl groups of any two realizations of $`A` over fields of characteristic zero are identified
+({name}`TauCeti.CartanRealization.weylGroupEquiv`), so $`W_{\mathrm{aff}}` is the Weyl group of
+every such realization.
 
-For `x` in the fundamental alcove, the length of `f ∈ W_aff` is the number of affine roots
-`αⱼ - k` positive at `x` and negative at `f x` (`RootPairing.separatingAffineRoots`), that is the
-number of affine root hyperplanes separating the fundamental alcove from its image under `f`.
-A wall reflection changes this number by exactly one
-(`RootPairing.ncard_separatingAffineRoots_affineSimpleReflection_add_one_of_affineSimpleRoot_neg`),
-so it is at most the length; descending through the walls separating `f x` from the alcove shows
+For $`x` in the fundamental alcove, the length of $`f \in W_{\mathrm{aff}}` is the number of affine
+roots $`\alpha_j - k` positive at $`x` and negative at $`f(x)`
+({name}`RootPairing.separatingAffineRoots`), that is the number of affine root hyperplanes
+separating the fundamental alcove from its image under $`f`. A wall reflection changes this number
+by exactly one
+({name}`RootPairing.ncard_separatingAffineRoots_affineSimpleReflection_add_one_of_affineSimpleRoot_neg`),
+so it is at most the length; descending through the walls separating $`f(x)` from the alcove shows
 that it is at least the length.
 
 ## Main definitions
 
-* `RootPairing.Base.affineWeylGroupEquiv`: the isomorphism of the affine Weyl group with the Weyl
-  group of any realization of the affine Cartan matrix over a field of characteristic zero,
+* {forward}`RootPairing.Base.affineWeylGroupEquiv`: the isomorphism of the affine Weyl group with
+  the Weyl group of any realization of the affine Cartan matrix over a field of characteristic zero,
   carrying the wall reflections to the simple reflections.
-* `RootPairing.Base.affineWeylCoxeterSystem`: the Coxeter system of the affine Weyl group.
+* {forward}`RootPairing.Base.affineWeylCoxeterSystem`: the Coxeter system of the affine Weyl group.
 
 ## Main results
 
-* `RootPairing.Base.affineWeylGroupEquiv_affineCoreflection_highestRoot` and
-  `RootPairing.Base.affineWeylGroupEquiv_toAffineEquiv_coreflection`: the isomorphism carries
-  `s_{θ,1}` and `s_{αᵢ,0} = s_{αᵢ}` to the simple reflections at the affine node and at the node
-  of `αᵢ`.
-* `RootPairing.Base.coe_affineWeylCoxeterSystem_simple`,
-  `RootPairing.Base.coe_affineWeylCoxeterSystem_simple_none` and
-  `RootPairing.Base.coe_affineWeylCoxeterSystem_simple_some`: the simple reflections of the
+* {forward}`RootPairing.Base.affineWeylGroupEquiv_affineCoreflection_highestRoot` and
+  {forward}`RootPairing.Base.affineWeylGroupEquiv_toAffineEquiv_coreflection`: the isomorphism
+  carries $`s_{\theta,1}` and $`s_{\alpha_i,0} = s_{\alpha_i}` to the simple reflections at the
+  affine node and at the node of $`\alpha_i`.
+* {forward}`RootPairing.Base.coe_affineWeylCoxeterSystem_simple`,
+  {forward}`RootPairing.Base.coe_affineWeylCoxeterSystem_simple_none` and
+  {forward}`RootPairing.Base.coe_affineWeylCoxeterSystem_simple_some`: the simple reflections of the
   Coxeter system are the wall reflections.
-* `RootPairing.Base.affineWeylCoxeterSystem_length`: **the length of an element is the number of
-  affine root hyperplanes separating the fundamental alcove from its image.**
+* {forward}`RootPairing.Base.affineWeylCoxeterSystem_length`: *the length of an element is the
+  number of affine root hyperplanes separating the fundamental alcove from its image.*
 
-The file ends with the checks in type `A₁`, where the highest root is simple: the two nodes have
-Coxeter matrix entry `0`, so the group is the infinite dihedral group, the product of the two
+The file ends with the checks in type $`A_1`, where the highest root is simple: the two nodes have
+Coxeter matrix entry $`0`, so the group is the infinite dihedral group, the product of the two
 simple reflections is the translation by the coroot and has infinite order, and that translation
-has length `2`.
+has length $`2`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. V, §3 and Ch. VI, §2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. V, §3 and Ch. VI, §2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29, §4.3–§4.6.
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Proposition 3.13 and §6.5–§6.6.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Proposition 3.13 and §6.5–§6.6.
 -/
 
 public section
@@ -118,14 +124,15 @@ local notation "W" =>
   b.affineRealization.weylGroup (diag_map_intCast b.affineCartanMatrix_apply_same)
 
 variable (P) in
-/-- The point `x` of the coweight space at level one in the dual of the affine realization: the
-functional `(m, s, t) ↦ ⟨m, x⟩ + s`, whose value at the coroot at `k` is `aₖ(x)`. -/
+/-- The point {lean}`x` of the coweight space at level one in the dual of the affine realization:
+the functional $`(m, s, t) \mapsto \langle m, x\rangle + s`, whose value at the coroot at $`k` is
+$`a_k(x)`. -/
 private noncomputable def levelPoint (x : N) : Dual R (M × R × R) :=
   (P.toLinearMap.flip x).coprod (LinearMap.fst R R R)
 
 variable (R M) in
-/-- The functional `(m, s, t) ↦ t`, which vanishes on every coroot of the affine realization and
-is therefore fixed by its Weyl group. -/
+/-- The functional $`(m, s, t) \mapsto t`, which vanishes on every coroot of the affine realization
+and is therefore fixed by its Weyl group. -/
 private def levelShift : Dual R (M × R × R) :=
   (0 : Dual R M).coprod (LinearMap.snd R R R)
 
@@ -146,7 +153,7 @@ private lemma smul_levelShift (w : W) : w • levelShift R M = levelShift R M :=
     CartanRealization.simpleReflection_apply, levelShift_coroot, zero_smul, sub_zero]
 
 /-- A simple reflection of the affine realization moves a point at level one as the wall
-reflection moves the point, up to a multiple of `levelShift`. -/
+reflection moves the point, up to a multiple of {name}`levelShift`. -/
 private lemma weylSimple_smul_levelPoint (k : Option b.support) (x : N) :
     b.affineRealization.weylSimple (diag_map_intCast b.affineCartanMatrix_apply_same) k •
       levelPoint P x =
@@ -161,9 +168,9 @@ private lemma weylSimple_smul_levelPoint (k : Option b.support) (x : N) :
     LinearMap.zero_apply, smul_eq_mul, LinearMap.sub_apply]
   ring
 
-/-- An element `w` of the Weyl group of the affine realization **intertwines** an affine map `f`
-of the coweight space when it moves every point at level one as `f` moves the point, up to a
-multiple of `levelShift`. -/
+/-- An element {lean}`w` of the Weyl group of the affine realization *intertwines* an affine map
+{lean}`f` of the coweight space when it moves every point at level one as {lean}`f` moves the point,
+up to a multiple of {name}`levelShift`. -/
 private def Intertwines (w : W) (f : N ≃ᵃ[R] N) : Prop :=
   ∀ x, ∃ c : R, w • levelPoint P x = levelPoint P (f x) + c • levelShift R M
 
@@ -303,13 +310,14 @@ end DecidableComparison
 
 variable [P.IsReduced] [P.IsIrreducible]
 
-/-- **The affine Weyl group is the Weyl group of the affine Cartan matrix.** For every realization
-`R'` of the affine Cartan matrix over a field of characteristic zero, for instance
-`RootPairing.Base.affineRealization`, the affine Weyl group is isomorphic to the Weyl group of
-`R'`, by an isomorphism carrying the reflection in each wall of the fundamental alcove, `s_{θ,1}`
-and the `s_{αᵢ,0}`, to the simple reflection at the corresponding node of the affine Dynkin diagram
-(`RootPairing.Base.affineWeylGroupEquiv_affineCoreflection_highestRoot` and
-`RootPairing.Base.affineWeylGroupEquiv_toAffineEquiv_coreflection`). -/
+/-- *The affine Weyl group is the Weyl group of the affine Cartan matrix.* For every realization
+{lean}`R'` of the affine Cartan matrix over a field of characteristic zero, for instance
+{name}`RootPairing.Base.affineRealization`, the affine Weyl group is isomorphic to the Weyl group of
+{lean}`R'`, by an isomorphism carrying the reflection in each wall of the fundamental alcove,
+$`s_{\theta,1}` and the $`s_{\alpha_i,0}`, to the simple reflection at the corresponding node of the
+affine Dynkin diagram
+({forward}`RootPairing.Base.affineWeylGroupEquiv_affineCoreflection_highestRoot` and
+{forward}`RootPairing.Base.affineWeylGroupEquiv_toAffineEquiv_coreflection`). -/
 noncomputable def affineWeylGroupEquiv {K H : Type*} [Field K] [CharZero K] [AddCommGroup H]
     [Module K H] (R' : CartanRealization (b.affineCartanMatrix.map (Int.cast : ℤ → K)) H) :
     P.affineWeylGroup ≃* R'.weylGroup (diag_map_intCast b.affineCartanMatrix_apply_same) := by
@@ -331,8 +339,8 @@ private lemma affineWeylGroupEquiv_affineSimpleReflection {K H : Type*} [Field K
     ← MulEquiv.ofBijective_apply _ b.toAffineWeylGroup_bijective, MulEquiv.symm_apply_apply,
     CartanRealization.weylGroupEquiv_weylSimple]
 
-/-- The isomorphism `RootPairing.Base.affineWeylGroupEquiv` carries the reflection in the wall
-`θ = 1` to the simple reflection at the affine node. -/
+/-- The isomorphism {name}`RootPairing.Base.affineWeylGroupEquiv` carries the reflection in the wall
+$`\theta = 1` to the simple reflection at the affine node. -/
 @[simp]
 lemma affineWeylGroupEquiv_affineCoreflection_highestRoot {K H : Type*} [Field K] [CharZero K]
     [AddCommGroup H] [Module K H]
@@ -343,9 +351,9 @@ lemma affineWeylGroupEquiv_affineCoreflection_highestRoot {K H : Type*} [Field K
   simpa only [affineSimpleReflection_none] using
     b.affineWeylGroupEquiv_affineSimpleReflection R' none
 
-/-- The isomorphism `RootPairing.Base.affineWeylGroupEquiv` carries the reflection in the wall
-`αᵢ = 0`, the coreflection `s_{αᵢ}` (`RootPairing.affineCoreflection_zero`), to the simple
-reflection at the node of `αᵢ`. -/
+/-- The isomorphism {name}`RootPairing.Base.affineWeylGroupEquiv` carries the reflection in the wall
+$`\alpha_i = 0`, the coreflection $`s_{\alpha_i}` ({name}`RootPairing.affineCoreflection_zero`), to
+the simple reflection at the node of $`\alpha_i`. -/
 @[simp]
 lemma affineWeylGroupEquiv_toAffineEquiv_coreflection {K H : Type*} [Field K] [CharZero K]
     [AddCommGroup H] [Module K H]
@@ -358,35 +366,35 @@ lemma affineWeylGroupEquiv_toAffineEquiv_coreflection {K H : Type*} [Field K] [C
 
 variable [DecidableEq ι]
 
-/-- **The affine Weyl group is a Coxeter group.** For a finite, reduced, irreducible,
-crystallographic root pairing over a linearly ordered field, the affine Weyl group is
-a Coxeter system for the Coxeter matrix of the affine Cartan matrix, whose simple reflections are
-the reflections in the walls of the fundamental alcove: `s_{θ,1}` at the affine node `none` and
-`s_{αᵢ,0}` at the node of a simple root `αᵢ`. It is transported from the Coxeter system
-`TauCeti.CartanRealization.weylCoxeterSystem` of the Weyl group of the affine realization along
-the isomorphism `RootPairing.Base.affineWeylGroupEquiv`. -/
+/-- *The affine Weyl group is a Coxeter group.* For a finite, reduced, irreducible, crystallographic
+root pairing over a linearly ordered field, the affine Weyl group is a Coxeter system for the
+Coxeter matrix of the affine Cartan matrix, whose simple reflections are the reflections in the
+walls of the fundamental alcove: $`s_{\theta,1}` at the affine node {name}`none` and
+$`s_{\alpha_i,0}` at the node of a simple root $`\alpha_i`. It is transported from the Coxeter
+system {name}`TauCeti.CartanRealization.weylCoxeterSystem` of the Weyl group of the affine
+realization along the isomorphism {name}`RootPairing.Base.affineWeylGroupEquiv`. -/
 noncomputable def affineWeylCoxeterSystem :
     CoxeterSystem (coxeterMatrixOfGeneralizedCartanMatrix b.affineCartanMatrix) P.affineWeylGroup :=
   b.realizationCoxeterSystem.map (b.affineWeylGroupEquiv b.affineRealization).symm
 
-/-- The simple reflection of `RootPairing.Base.affineWeylCoxeterSystem` at a node `k` of the affine
-Dynkin diagram is the reflection in the wall of the fundamental alcove at `k`. -/
+/-- The simple reflection of {name}`RootPairing.Base.affineWeylCoxeterSystem` at a node {lean}`k` of
+the affine Dynkin diagram is the reflection in the wall of the fundamental alcove at {lean}`k`. -/
 lemma coe_affineWeylCoxeterSystem_simple (k : Option b.support) :
     (b.affineWeylCoxeterSystem.simple k : N ≃ᵃ[R] N) = b.affineSimpleReflection k := by
   rw [affineWeylCoxeterSystem, CoxeterSystem.map_simple,
     CartanRealization.weylCoxeterSystem_simple, ← b.affineWeylGroupEquiv_affineSimpleReflection _ k,
     MulEquiv.symm_apply_apply]
 
-/-- The simple reflection of `RootPairing.Base.affineWeylCoxeterSystem` at the affine node is the
-reflection in the wall `θ = 1`. -/
+/-- The simple reflection of {name}`RootPairing.Base.affineWeylCoxeterSystem` at the affine node is
+the reflection in the wall $`\theta = 1`. -/
 @[simp]
 lemma coe_affineWeylCoxeterSystem_simple_none :
     (b.affineWeylCoxeterSystem.simple none : N ≃ᵃ[R] N) = P.affineCoreflection b.highestRoot 1 :=
   (b.coe_affineWeylCoxeterSystem_simple none).trans b.affineSimpleReflection_none
 
-/-- The simple reflection of `RootPairing.Base.affineWeylCoxeterSystem` at the node of a simple
-root `αᵢ` is the reflection in the wall `αᵢ = 0`, the coreflection `s_{αᵢ}`
-(`RootPairing.affineCoreflection_zero`). -/
+/-- The simple reflection of {name}`RootPairing.Base.affineWeylCoxeterSystem` at the node of a
+simple root $`\alpha_i` is the reflection in the wall $`\alpha_i = 0`, the coreflection
+$`s_{\alpha_i}` ({name}`RootPairing.affineCoreflection_zero`). -/
 @[simp]
 lemma coe_affineWeylCoxeterSystem_simple_some (i : b.support) :
     (b.affineWeylCoxeterSystem.simple (some i) : N ≃ᵃ[R] N) = (P.coreflection i).toAffineEquiv := by
@@ -423,11 +431,12 @@ private lemma ncard_separatingAffineRoots_simple_mul_le {x : N} (hx : x ∈ fund
     rw [affineSimpleReflection_affineSimpleReflection] at this
     omega
 
-/-- **The length in the affine Weyl group counts the separating hyperplanes.** For a point `x` of
-the fundamental alcove, the length of an element `f` of the affine Weyl group in the Coxeter system
-`RootPairing.Base.affineWeylCoxeterSystem` is the number of affine roots `αⱼ - k` positive at `x`
-and negative at `f x` (`RootPairing.separatingAffineRoots`): the number of affine root hyperplanes
-separating the fundamental alcove from its image under `f`. -/
+/-- *The length in the affine Weyl group counts the separating hyperplanes.* For a point {lean}`x`
+of the fundamental alcove, the length of an element {lean}`f` of the affine Weyl group in the
+Coxeter system {name}`RootPairing.Base.affineWeylCoxeterSystem` is the number of affine roots
+$`\alpha_j - k` positive at {lean}`x` and negative at $`f(x)`
+({name}`RootPairing.separatingAffineRoots`): the number of affine root hyperplanes separating the
+fundamental alcove from its image under {lean}`f`. -/
 theorem affineWeylCoxeterSystem_length {x : N} (hx : x ∈ fundamentalAlcove P b)
     (f : P.affineWeylGroup) :
     b.affineWeylCoxeterSystem.length f = (P.separatingAffineRoots x ((f : N ≃ᵃ[R] N) x)).ncard := by
@@ -461,7 +470,7 @@ theorem affineWeylCoxeterSystem_length {x : N} (hx : x ∈ fundamentalAlcove P b
     rw [hω.eq]
     exact key ω
 
-/-! ### Type `A₁` -/
+/-! ### Type $`A_1` -/
 
 section TypeA₁
 
@@ -469,8 +478,8 @@ variable {b} (hθ : b.highestRoot ∈ b.support)
 
 omit [P.IsReduced] [P.IsIrreducible] in
 include hθ in
-/-- In type `A₁`, where the highest root is the simple root, the Coxeter matrix of the affine
-Cartan matrix has the entry `0`, that is `∞`, at its two nodes: the affine Weyl group is the
+/-- In type $`A_1`, where the highest root is the simple root, the Coxeter matrix of the affine
+Cartan matrix has the entry $`0`, that is $`\infty`, at its two nodes: the affine Weyl group is the
 infinite dihedral group. -/
 private lemma affineCoxeterMatrix_none_highestRoot :
     coxeterMatrixOfGeneralizedCartanMatrix b.affineCartanMatrix none (some ⟨_, hθ⟩) = 0 := by
@@ -478,7 +487,7 @@ private lemma affineCoxeterMatrix_none_highestRoot :
   simp
 
 include hθ in
-/-- In type `A₁` the translation by the coroot is the product of the two simple reflections. -/
+/-- In type $`A_1` the translation by the coroot is the product of the two simple reflections. -/
 private lemma constVAdd_coroot_eq_simple_mul_simple :
     (b.affineWeylCoxeterSystem.simple none * b.affineWeylCoxeterSystem.simple (some ⟨_, hθ⟩) :
       P.affineWeylGroup) = ⟨AffineEquiv.constVAdd R N (P.coroot b.highestRoot),

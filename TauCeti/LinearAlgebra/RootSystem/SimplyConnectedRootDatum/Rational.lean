@@ -12,55 +12,65 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 import TauCeti.Algebra.Algebra.Pi
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.CartanType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational root system of a Dynkin type
 
-`TauCeti.DynkinType.simplyConnectedRootDatum` pins one integral root datum per valid Dynkin type,
-on the lattices `Fin t.rank → ℤ`. The constructions which build a semisimple Lie algebra out of a
-root system want instead a root *system* over a field of characteristic zero: the roots must span
-the ambient space, which they do not in general over the simply connected character lattice, since
-that lattice is the weight lattice and the roots only span the root lattice inside it. The two
-lattices agree exactly when the Cartan matrix is unimodular, so integrally the roots do span for
-`E₈`, `F₄` and `G₂`, and fail to span for every other valid type.
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` pins one integral root datum per valid Dynkin
+type, on the lattices $`\operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}`. The
+constructions which build a semisimple Lie algebra out of a root system want instead a root _system_
+over a field of characteristic zero: the roots must span the ambient space, which they do not in
+general over the simply connected character lattice, since that lattice is the weight lattice and
+the roots only span the root lattice inside it. The two lattices agree exactly when the Cartan
+matrix is unimodular, so integrally the roots do span for $`E_8`, $`F_4` and $`G_2`, and fail to
+span for every other valid type.
 
-This file base-changes the pinned datum to `ℚ`, using `TauCeti.rootPairingBaseChange`, and proves
-that the result is a genuine root system: the roots span, because the `t.rank` simple roots are
-linearly independent in a space of dimension `t.rank`, and the coroots span, because they already
-did over `ℤ`. The pinned base and the Bourbaki-numbered Cartan matrix survive the base change
+This file base-changes the pinned datum to $`\mathbb{Q}`, using
+{name}`TauCeti.rootPairingBaseChange`, and proves that the result is a genuine root system: the
+roots span, because the $`\operatorname{rank}(t)` simple roots are linearly independent in a space
+of dimension $`\operatorname{rank}(t)`, and the coroots span, because they already did over
+$`\mathbb{Z}`. The pinned base and the Bourbaki-numbered Cartan matrix survive the base change
 unchanged, so the rational system realizes the same Dynkin type as the datum it comes from.
 
 The rational system is also reduced and irreducible, which are the two remaining hypotheses of
-Geck's Chevalley basis `RootPairing.GeckConstruction.basis`. Reducedness holds already over `ℤ`,
-where it is a property of the explicit root tables, and transports by the general theorem
-`TauCeti.isReduced_rootPairingBaseChange`. Irreducibility is not available integrally and is
-instead deduced over `ℚ` from connectedness of the pinned Dynkin diagram.
+Geck's Chevalley basis
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis")}`RootPairing.GeckConstruction.basis`.
+Reducedness holds already over $`\mathbb{Z}`, where it is a property of the explicit root tables,
+and transports by the general theorem {name}`TauCeti.isReduced_rootPairingBaseChange`.
+Irreducibility is not available integrally and is instead deduced over $`\mathbb{Q}` from
+connectedness of the pinned Dynkin diagram.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.rationalRootSystem`: the pinned datum of a valid Dynkin type, base-changed
-  to `ℚ`.
-* `TauCeti.DynkinType.rationalBase`: its Bourbaki-numbered base.
-* `TauCeti.DynkinType.simpleSupportEquiv`: the Bourbaki numbering of the support of that base.
+* {forward}`TauCeti.DynkinType.rationalRootSystem`: the pinned datum of a valid Dynkin type,
+  base-changed to $`\mathbb{Q}`.
+* {forward}`TauCeti.DynkinType.rationalBase`: its Bourbaki-numbered base.
+* {forward}`TauCeti.DynkinType.simpleSupportEquiv`: the Bourbaki numbering of the support of that
+  base.
 
 ## Main results
 
-* `TauCeti.DynkinType.instIsRootSystemRationalRootSystem`: the roots and coroots span.
-* `TauCeti.DynkinType.hasCartanType_rationalRootSystem`: the rational system realizes its own
-  Dynkin type against the pinned numbering.
-* `TauCeti.DynkinType.pairingIn_rationalRootSystem`: its Cartan integers are those of the datum.
-* `TauCeti.DynkinType.height_rationalBase`: rational base change preserves root heights.
-* `TauCeti.DynkinType.instIsReducedRationalRootSystem` and
-  `TauCeti.DynkinType.instIsIrreducibleRationalRootSystem`: the rational system is reduced and
-  irreducible.
-* `TauCeti.DynkinType.cartanMatrix_rationalBase`: read through the Bourbaki numbering, the Cartan
-  matrix of the pinned base is the standard Cartan matrix of the Dynkin type.
+* {forward}`TauCeti.DynkinType.instIsRootSystemRationalRootSystem`: the roots and coroots span.
+* {forward}`TauCeti.DynkinType.hasCartanType_rationalRootSystem`: the rational system realizes its
+  own Dynkin type against the pinned numbering.
+* {forward}`TauCeti.DynkinType.pairingIn_rationalRootSystem`: its Cartan integers are those of the
+  datum.
+* {forward}`TauCeti.DynkinType.height_rationalBase`: rational base change preserves root heights.
+* {forward}`TauCeti.DynkinType.instIsReducedRationalRootSystem` and
+  {forward}`TauCeti.DynkinType.instIsIrreducibleRationalRootSystem`: the rational system is reduced
+  and irreducible.
+* {forward}`TauCeti.DynkinType.cartanMatrix_rationalBase`: read through the Bourbaki numbering, the
+  Cartan matrix of the pinned base is the standard Cartan matrix of the Dynkin type.
 
 ## References
 
-The passage from a root datum over `ℤ` to the root system over `ℚ` it determines is standard; see
-N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1. This supplies the
-root-system input of the Chevalley basis of the pinned Chevalley--Demazure group schemes over `ℤ`.
+The passage from a root datum over $`\mathbb{Z}` to the root system over $`\mathbb{Q}` it determines
+is standard; see N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1. This
+supplies the root-system input of the Chevalley basis of the pinned Chevalley--Demazure group
+schemes over $`\mathbb{Z}`.
 -/
 
 public section
@@ -74,10 +84,10 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-! ## The base change to `ℚ` -/
+/-! ## The base change to $`\mathbb{Q}` -/
 
-/-- **The rational root system of a valid Dynkin type**: the pinned simply connected root datum
-with its roots and coroots read in `Fin t.rank → ℚ`. The pairing is again the dot product, and the
+/-- *The rational root system of a valid Dynkin type*: the pinned simply connected root datum with
+its roots and coroots read in {lean}`Fin t.rank → ℚ`. The pairing is again the dot product, and the
 reflection permutation is unchanged. -/
 def rationalRootSystem :
     RootPairing (Fin t.numRoots) ℚ (Fin t.rank → ℚ) (Fin t.rank → ℚ) :=
@@ -85,15 +95,15 @@ def rationalRootSystem :
     (toLinearMap_simplyConnectedRootDatum_apply_apply t ht)
 
 /-- Identify the rational root system with entrywise base change of its integral datum.
-The body of `rationalRootSystem` is not exposed to importing modules, so use this equation
+The body of {name}`rationalRootSystem` is not exposed to importing modules, so use this equation
 to apply constructions on base-changed pairings to the rational model. -/
 theorem rationalRootSystem_def :
     t.rationalRootSystem ht = rootPairingBaseChange ℚ (t.simplyConnectedRootDatum ht)
       (toLinearMap_simplyConnectedRootDatum_apply_apply t ht) :=
   (rfl)
 
-/-- The Bourbaki-numbered base of `TauCeti.DynkinType.rationalRootSystem`, supported on the same
-first `t.rank` root indices as the base of the integral datum. -/
+/-- The Bourbaki-numbered base of {name}`TauCeti.DynkinType.rationalRootSystem`, supported on the
+same first {lean}`t.rank` root indices as the base of the integral datum. -/
 def rationalBase : (t.rationalRootSystem ht).Base :=
   rootPairingBaseChangeBase ℚ (t.simplyConnectedRootDatum ht)
     (toLinearMap_simplyConnectedRootDatum_apply_apply t ht) (t.simplyConnectedBase ht)
@@ -113,8 +123,8 @@ theorem root_rationalRootSystem_eq_add_zsmul_iff (α β γ : Fin t.numRoots) (n 
   simp only [funext_iff, Pi.add_apply, Pi.smul_apply, root_rationalRootSystem,
     smul_eq_mul, ← Int.cast_mul, ← Int.cast_add, Int.cast_inj]
 
-/-- Rational base change preserves and reflects integral root relations `d = n a + c` with a
-natural coefficient `n`. -/
+/-- Rational base change preserves and reflects integral root relations $`d = n a + c` with a
+natural coefficient {lean}`n`. -/
 theorem root_rationalRootSystem_eq_nsmul_add_iff (a c d : Fin t.numRoots) (n : ℕ) :
     (t.rationalRootSystem ht).root d =
         n • (t.rationalRootSystem ht).root a + (t.rationalRootSystem ht).root c ↔
@@ -123,8 +133,8 @@ theorem root_rationalRootSystem_eq_nsmul_add_iff (a c d : Fin t.numRoots) (n : �
   simpa only [Int.cast_natCast, Nat.cast_smul_eq_nsmul, natCast_zsmul, add_comm] using
     t.root_rationalRootSystem_eq_add_zsmul_iff ht a c d n
 
-/-- Rational base change preserves and reflects integral root relations `d = j a + k b` with
-natural coefficients `j` and `k`. -/
+/-- Rational base change preserves and reflects integral root relations $`d = j a + k b` with
+natural coefficients {lean}`j` and {lean}`k`. -/
 theorem root_rationalRootSystem_eq_nsmul_add_nsmul_iff (a b d : Fin t.numRoots) (j k : ℕ) :
     (t.rationalRootSystem ht).root d =
         j • (t.rationalRootSystem ht).root a + k • (t.rationalRootSystem ht).root b ↔
@@ -152,7 +162,7 @@ theorem root_rationalRootSystem_eq_nsmul_add_nsmul_iff (a b d : Fin t.numRoots) 
     (t.rationalRootSystem ht).reflectionPerm = (t.simplyConnectedRootDatum ht).reflectionPerm :=
   reflectionPerm_rootPairingBaseChange ..
 
-/-- The pairing of the rational system is the dot product of `Fin t.rank → ℚ` with itself. -/
+/-- The pairing of the rational system is the dot product of {lean}`Fin t.rank → ℚ` with itself. -/
 @[simp] theorem toLinearMap_rationalRootSystem (x y : Fin t.rank → ℚ) :
     (t.rationalRootSystem ht).toLinearMap x y = x ⬝ᵥ y :=
   toLinearMap_rootPairingBaseChange ..
@@ -190,14 +200,14 @@ theorem negRoots_rationalRootSystem :
       negRoots (t.simplyConnectedRootDatum ht) (t.simplyConnectedBase ht) := by
   rw [← compl_posRoots, posRoots_rationalRootSystem, compl_posRoots]
 
-/-- The rational root of `-γ` is the negative of the rational root of `γ`. -/
+/-- The rational root of $`-\gamma` is the negative of the rational root of {lean}`γ`. -/
 theorem root_rationalRootSystem_reflectionPerm_self (γ : Fin t.numRoots) :
     (t.rationalRootSystem ht).root ((t.simplyConnectedRootDatum ht).reflectionPerm γ γ) =
       -(t.rationalRootSystem ht).root γ := by
   rw [← reflectionPerm_rationalRootSystem, RootPairing.root_reflectionPerm_self]
 
-/-- A root `γ` is negative and different from `-α` exactly when `-γ` is positive and different
-from `α`, for the pinned rational base. -/
+/-- A root {lean}`γ` is negative and different from $`-\alpha` exactly when $`-\gamma` is positive
+and different from {lean}`α`, for the pinned rational base. -/
 theorem mem_negRoots_diff_singleton_iff_reflectionPerm_self_mem_posRoots (α γ : Fin t.numRoots) :
     γ ∈ negRoots (t.rationalRootSystem ht) (t.rationalBase ht) \
         {(t.simplyConnectedRootDatum ht).reflectionPerm α α} ↔
@@ -235,11 +245,11 @@ theorem span_range_coroot_rationalRootSystem_eq_top :
     span ℚ (range (t.rationalRootSystem ht).coroot) = ⊤ :=
   span_range_coroot_rootPairingBaseChange_eq_top ℚ _ _ (span_coroot_simplyConnectedRootDatum t ht)
 
-/-- The simple roots of the rational system are `t.rank` linearly independent vectors in a space of
-dimension `t.rank`, so the roots span the rational character space. This is the statement which
-fails integrally outside the unimodular types `E₈`, `F₄` and `G₂`: over `ℤ` the roots span only the
-root lattice, which is a proper sublattice of the weight lattice whenever the Cartan matrix has
-determinant other than `1`. -/
+/-- The simple roots of the rational system are {lean}`t.rank` linearly independent vectors in a
+space of dimension {lean}`t.rank`, so the roots span the rational character space. This is the
+statement which fails integrally outside the unimodular types $`E_8`, $`F_4` and $`G_2`: over
+$`\mathbb{Z}` the roots span only the root lattice, which is a proper sublattice of the weight
+lattice whenever the Cartan matrix has determinant other than $`1`. -/
 theorem span_range_root_rationalRootSystem_eq_top :
     span ℚ (range (t.rationalRootSystem ht).root) = ⊤ := by
   have hli : LinearIndependent ℚ fun i : ((t.rationalBase ht).support : Finset _) =>
@@ -258,22 +268,22 @@ instance instIsRootSystemRationalRootSystem : (t.rationalRootSystem ht).IsRootSy
 
 /-! ## The rational system is reduced and irreducible -/
 
-/-- **The rational system is reduced.** This is reducedness of the pinned integral datum
-transported along the injective base change from `ℤ` to `ℚ`. -/
+/-- *The rational system is reduced.* This is reducedness of the pinned integral datum
+transported along the injective base change from $`\mathbb{Z}` to $`\mathbb{Q}`. -/
 instance instIsReducedRationalRootSystem : (t.rationalRootSystem ht).IsReduced := by
   let _ := isReduced_simplyConnectedRootDatum t ht
   exact isReduced_rootPairingBaseChange ℚ _ _
 
 /-! ## The rational system realizes its own Dynkin type -/
 
-/-- **The rational system has Cartan type `t`.** The base change leaves both the support of the
+/-- *The rational system has Cartan type {lean}`t`.* The base change leaves both the support of the
 pinned base and every Cartan integer alone, so the relabelling exhibited by the integral datum
 still works. -/
 theorem hasCartanType_rationalRootSystem :
     HasCartanType (t.rationalRootSystem ht) (t.rationalBase ht) t :=
   (hasCartanType_simplyConnectedRootDatum t ht).rootPairingBaseChange ℚ _
 
-/-- **The rational system is irreducible.** The pinned Dynkin diagram of a valid type is connected,
+/-- *The rational system is irreducible.* The pinned Dynkin diagram of a valid type is connected,
 which over a field of characteristic zero forces irreducibility. -/
 instance instIsIrreducibleRationalRootSystem : (t.rationalRootSystem ht).IsIrreducible :=
   (hasCartanType_rationalRootSystem t ht).isIrreducible ht
@@ -284,10 +294,11 @@ theorem mem_support_rationalBase {k : Fin t.numRoots} :
     k ∈ (t.rationalBase ht).support ↔ (k : ℕ) < t.rank := by
   rw [support_rationalBase, mem_support_simplyConnectedBase]
 
-/-- **The Bourbaki numbering of the pinned base.** Bourbaki node `i`, at `Fin` index `i - 1`, is
-the element `t.simpleIndex ht i` of the support of `TauCeti.DynkinType.rationalBase`. Downstream
-constructions index simple roots by `Fin t.rank` and reach the support through this equivalence, so
-that no second numbering of the nodes is introduced. -/
+/-- *The Bourbaki numbering of the pinned base.* Bourbaki node $`i`, at {name}`Fin` index $`i - 1`,
+is the element {lean}`t.simpleIndex ht` applied to $`i` of the support of
+{name}`TauCeti.DynkinType.rationalBase`. Downstream constructions index simple roots by
+{lean}`Fin t.rank` and reach the support through this equivalence, so that no second numbering of
+the nodes is introduced. -/
 def simpleSupportEquiv : Fin t.rank ≃ (t.rationalBase ht).support :=
   (t.simpleSupportEquivSimplyConnectedBase ht).trans
     (supportEquivRootPairingBaseChangeBase ℚ _ _ _).symm
@@ -308,7 +319,7 @@ def simpleSupportEquiv : Fin t.rank ≃ (t.rationalBase ht).support :=
     _ = t.simpleIndex ht i := coe_simpleSupportEquivSimplyConnectedBase_apply t ht i
 
 variable {t ht} in
-/-- Every Bourbaki-numbered simple root `t.simpleIndex ht i` lies in the support of the pinned
+/-- Every Bourbaki-numbered simple root {lean}`t.simpleIndex ht i` lies in the support of the pinned
 base. -/
 theorem simpleIndex_mem_support (i : Fin t.rank) :
     t.simpleIndex ht i ∈ (t.rationalBase ht).support := by
@@ -340,15 +351,15 @@ theorem posRoots_eq_diff_union_simpleIndex (i : Fin t.rank) :
 
 variable {t ht} in
 /-- Every element of the support of the pinned base is a Bourbaki-numbered simple root
-`t.simpleIndex ht i`. -/
+{lean}`t.simpleIndex ht` applied to $`i`. -/
 theorem exists_simpleIndex_eq_of_mem_support {k : Fin t.numRoots}
     (hk : k ∈ (t.rationalBase ht).support) : ∃ i, t.simpleIndex ht i = k := by
   obtain ⟨i, hi⟩ := (t.simpleSupportEquiv ht).surjective ⟨k, hk⟩
   exact ⟨i, by rw [← coe_simpleSupportEquiv, hi]⟩
 
-/-- **The Cartan matrix of the pinned base is the standard Cartan matrix of the Dynkin type**, read
+/-- *The Cartan matrix of the pinned base is the standard Cartan matrix of the Dynkin type*, read
 through the Bourbaki numbering. This is what lets a construction stated against
-`RootPairing.Base.cartanMatrix` be read off `TauCeti.DynkinType.cartanMatrix`. -/
+{name}`RootPairing.Base.cartanMatrix` be read off {name}`TauCeti.DynkinType.cartanMatrix`. -/
 @[simp] theorem cartanMatrix_rationalBase (i j : Fin t.rank) :
     (t.rationalBase ht).cartanMatrix (t.simpleSupportEquiv ht i) (t.simpleSupportEquiv ht j) =
       t.cartanMatrix i j := by
@@ -356,8 +367,9 @@ through the Bourbaki numbering. This is what lets a construction stated against
     coe_simpleSupportEquiv, coe_simpleSupportEquiv, pairingIn_rationalRootSystem,
     pairingIn_simpleIndex]
 
-/-- The Cartan matrix of the pinned base at two of its simple roots, read through the inverse of
-the Bourbaki numbering. This is the form `TauCeti.coxeterMatrixOfBase_eq_coxeterMatrix_reindex`
+/-- The Cartan matrix of the pinned base at two of its simple roots, read through the inverse of the
+Bourbaki numbering. This is the form
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Coxeter.DynkinType")}`TauCeti.coxeterMatrixOfBase_eq_coxeterMatrix_reindex`
 asks for. -/
 theorem cartanMatrix_rationalBase_symm (i j : (t.rationalBase ht).support) :
     (t.rationalBase ht).cartanMatrix i j =

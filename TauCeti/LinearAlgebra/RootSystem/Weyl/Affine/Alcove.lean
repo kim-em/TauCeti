@@ -10,97 +10,103 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Basic
 import Mathlib.Data.Int.Interval
 import TauCeti.LinearAlgebra.RootSystem.CoweightLattice
 import TauCeti.LinearAlgebra.RootSystem.Inversions.DominantChamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine Weyl group acts simply transitively on the alcoves
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root pairing `P` over a
-linearly ordered ring, with simple roots `αᵢ` and highest root `θ`. The affine root hyperplanes
-`H_{α,k} = {x | α(x) = k}` of the coweight space `N` cut it into alcoves, and the fundamental alcove
-`A` is the one cut out by the walls `αᵢ = 0` and `θ = 1`. This file proves that the reflections in
-the walls of `A`, the affine simple reflections (`RootPairing.Base.affineSimpleReflection`), move
-into the closed fundamental alcove every point at which every root is bounded below by an integer.
-Only the corollaries about every point need the ring to be archimedean: over an archimedean ring
-the affine Weyl group `W_aff` (`RootPairing.affineWeylGroup`) moves every point into the closed
-fundamental alcove, and so permutes the alcoves transitively: every alcove is `f⁻¹(A)` for some
-`f ∈ W_aff`. The file then proves, over any linearly ordered ring, that `W_aff` acts freely on the
-translates of `A`, so that this `f` is unique.
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root pairing $`P` over a
+linearly ordered ring, with simple roots $`\alpha_i` and highest root $`\theta`. The affine root
+hyperplanes $`H_{\alpha,k} = \{x \mid \alpha(x) = k\}` of the coweight space $`N` cut it into
+alcoves, and the fundamental alcove $`A` is the one cut out by the walls $`\alpha_i = 0` and
+$`\theta = 1`. This file proves that the reflections in the walls of $`A`, the affine simple
+reflections ({forward}`RootPairing.Base.affineSimpleReflection`), move into the closed fundamental
+alcove every point at which every root is bounded below by an integer. Only the corollaries about
+every point need the ring to be archimedean: over an archimedean ring the affine Weyl group
+$`W_{\mathrm{aff}}` ({name}`RootPairing.affineWeylGroup`) moves every point into the closed
+fundamental alcove, and so permutes the alcoves transitively: every alcove is $`f^{-1}(A)` for some
+$`f \in W_{\mathrm{aff}}`. The file then proves, over any linearly ordered ring, that
+$`W_{\mathrm{aff}}` acts freely on the translates of $`A`, so that this $`f` is unique.
 
 The proof is the classical descent of Bourbaki and Humphreys, made purely combinatorial. An affine
-root is a pair `(j, k)` of a root index and an integer, standing for the affine function `αⱼ - k`;
-call it positive when it is positive on `A`, that is when `k < 0`, or `k = 0` and `αⱼ` is a positive
-root. A point `x` lies on the far side of the hyperplane of a positive affine root when `αⱼ(x) < k`,
-and only finitely many positive affine roots have this property when every root is bounded below by
-an integer at `x`, which holds at every point when the ring is archimedean. If `x` is not in the
-closed fundamental alcove, it lies on the far side of a wall of `A`: `αᵢ(x) < 0` for a simple root,
-or `θ(x) > 1`. The reflection `s` in that wall exchanges the two affine roots of the wall and
-permutes all the other positive affine roots, so `s x` lies on the far side of exactly one fewer
-hyperplane than `x`. Induction on this number finishes the proof. Only the reflections in the walls
-of `A` are used, so they already carry into the closed alcove every point at which every root is
-bounded below by an integer; such points include every point over an archimedean ring, and the
-images under the affine Weyl group of the points of `A`
-(`RootPairing.exists_intCast_lt_root'_apply_of_mem_affineWeylGroup`). Seen from a point of `A`, the
-positive affine roots are the affine roots positive at that point, so the affine roots counted are
-those of `RootPairing.separatingAffineRoots`.
+root is a pair $`(j, k)` of a root index and an integer, standing for the affine function
+$`\alpha_j - k`; call it positive when it is positive on $`A`, that is when $`k < 0`, or $`k = 0`
+and $`\alpha_j` is a positive root. A point $`x` lies on the far side of the hyperplane of a
+positive affine root when $`\alpha_j(x) < k`, and only finitely many positive affine roots have this
+property when every root is bounded below by an integer at $`x`, which holds at every point when the
+ring is archimedean. If $`x` is not in the closed fundamental alcove, it lies on the far side of a
+wall of $`A`: $`\alpha_i(x) < 0` for a simple root, or $`\theta(x) > 1`. The reflection $`s` in that
+wall exchanges the two affine roots of the wall and permutes all the other positive affine roots, so
+$`s(x)` lies on the far side of exactly one fewer hyperplane than $`x`. Induction on this number
+finishes the proof. Only the reflections in the walls of $`A` are used, so they already carry into
+the closed alcove every point at which every root is bounded below by an integer; such points
+include every point over an archimedean ring, and the images under the affine Weyl group of the
+points of $`A` ({name}`RootPairing.exists_intCast_lt_root'_apply_of_mem_affineWeylGroup`). Seen from
+a point of $`A`, the positive affine roots are the affine roots positive at that point, so the
+affine roots counted are those of {name}`RootPairing.separatingAffineRoots`.
 
-For a simple wall, that `s` permutes the other positive affine roots is the fact that a simple
+For a simple wall, that $`s` permutes the other positive affine roots is the fact that a simple
 reflection permutes the positive roots other than its own
-(`RootPairing.Base.isPos_reflectionPerm_iff`).
-For the wall `θ = 1` it is a computation with heights: reflecting in `θ` changes the height of a
-root by a multiple of the height of `θ`, and every root other than `±θ` has height strictly between
-`-ht(θ)` and `ht(θ)`.
+({name}`RootPairing.Base.isPos_reflectionPerm_iff`). For the wall $`\theta = 1` it is a computation
+with heights: reflecting in $`\theta` changes the height of a root by a multiple of the height of
+$`\theta`, and every root other than $`\pm\theta` has height strictly between $`-ht(\theta)` and
+$`ht(\theta)`.
 
-Freeness on the translates of `A` needs no archimedean hypothesis. Write an element of `W_aff`
-as `f = t_v ∘ w`, with `w` in the coweight image of the Weyl group and `v` in the coroot lattice
-`Q∨` (`RootPairing.mem_affineWeylGroup_iff`). Every root takes its values in `(-1, 1)` on `A`, so
-if `f` carries a point of `A` into `A`, every root takes a value in `(-2, 2)` at `v`. A minuscule
-element of the coroot lattice is zero
-(`RootPairing.eq_zero_of_mem_corootSpan_of_forall_abs_root'_lt_two`), so `v = 0`, and `w` then
-carries a point of the open dominant chamber into the dominant chamber, which forces `w = 1`
-(`TauCeti.eq_one_of_smul_mem_dominantChamber`). This replaces the usual gallery argument with the
-Coxeter generators by the free action of the finite Weyl group on the chambers.
+Freeness on the translates of $`A` needs no archimedean hypothesis. Write an element of
+$`W_{\mathrm{aff}}` as $`f = t_v \circ w`, with $`w` in the coweight image of the Weyl group and
+$`v` in the coroot lattice $`Q\lor` ({name}`RootPairing.mem_affineWeylGroup_iff`). Every root takes
+its values in $`(-1, 1)` on $`A`, so if $`f` carries a point of $`A` into $`A`, every root takes a
+value in $`(-2, 2)` at $`v`. A minuscule element of the coroot lattice is zero
+({name}`RootPairing.eq_zero_of_mem_corootSpan_of_forall_abs_root'_lt_two`), so $`v = 0`, and $`w`
+then carries a point of the open dominant chamber into the dominant chamber, which forces $`w = 1`
+({name}`TauCeti.eq_one_of_smul_mem_dominantChamber`). This replaces the usual gallery argument with
+the Coxeter generators by the free action of the finite Weyl group on the chambers.
 
 ## Main results
 
-* `RootPairing.exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem`: **a point
-  at which every root is bounded below by an integer is carried into the closed fundamental alcove
-  by the reflections in the walls of the alcove**, `s_{αᵢ,0}` and `s_{θ,1}`; and so, over an
-  archimedean ring, `RootPairing.exists_mem_affineWeylGroup_apply_mem_closedFundamentalAlcove`:
-  every point is carried into it by the affine Weyl group.
-* `RootPairing.exists_wallWord_apply_mem_closedFundamentalAlcove`: such a point is carried into the
-  closed fundamental alcove by a word in the wall reflections with one letter for each affine root
-  separating it from the fundamental alcove.
+* {forward}`RootPairing.exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem`: *a
+  point at which every root is bounded below by an integer is carried into the closed fundamental
+  alcove by the reflections in the walls of the alcove*, $`s_{\alpha_i,0}` and $`s_{\theta,1}`; and
+  so, over an archimedean ring,
+  {forward}`RootPairing.exists_mem_affineWeylGroup_apply_mem_closedFundamentalAlcove`: every point
+  is carried into it by the affine Weyl group.
+* {forward}`RootPairing.exists_wallWord_apply_mem_closedFundamentalAlcove`: such a point is carried
+  into the closed fundamental alcove by a word in the wall reflections with one letter for each
+  affine root separating it from the fundamental alcove.
 * The wall step,
-  `RootPairing.ncard_separatingAffineRoots_affineSimpleReflection_add_one_of_affineSimpleRoot_neg`:
+  {forward}`RootPairing.ncard_separatingAffineRoots_affineSimpleReflection_add_one_of_affineSimpleRoot_neg`:
   the reflection in a wall separating a point from the fundamental alcove lowers the number of
   affine root hyperplanes separating it from the alcove by exactly one, when every root is bounded
   below by an integer at the point.
-* `RootPairing.iUnion_image_closedFundamentalAlcove_eq_univ`: the translates of the closed
+* {forward}`RootPairing.iUnion_image_closedFundamentalAlcove_eq_univ`: the translates of the closed
   fundamental alcove under the affine Weyl group cover the coweight space.
-* `RootPairing.exists_mem_affineWeylGroup_apply_mem_fundamentalAlcove`: a point lying on no affine
-  root hyperplane is carried into the open fundamental alcove.
-* `RootPairing.eq_zero_of_mem_corootSpan_of_mem_closedFundamentalAlcove`: the only point of the
-  coroot lattice in the closed fundamental alcove is `0`.
-* `RootPairing.exists_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`: **the affine Weyl group
-  is transitive on the alcoves**: the alcove of a point lying on no affine root hyperplane, the set
-  of points lying on no such hyperplane and on the same side of each of them, is the preimage of
+* {forward}`RootPairing.exists_mem_affineWeylGroup_apply_mem_fundamentalAlcove`: a point lying on no
+  affine root hyperplane is carried into the open fundamental alcove.
+* {forward}`RootPairing.eq_zero_of_mem_corootSpan_of_mem_closedFundamentalAlcove`: the only point of
+  the coroot lattice in the closed fundamental alcove is $`0`.
+* {forward}`RootPairing.exists_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`: *the affine Weyl
+  group is transitive on the alcoves*: the alcove of a point lying on no affine root hyperplane, the
+  set of points lying on no such hyperplane and on the same side of each of them, is the preimage of
   the fundamental alcove under an element of the affine Weyl group.
-* `RootPairing.eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove`: **the affine Weyl
-  group acts freely on the translates of the fundamental alcove**: an element carrying a point of
-  the fundamental alcove into the fundamental alcove is the identity.
-* `RootPairing.exists_wallWord_eq_inv_of_mem_affineWeylGroup`: the inverse of an element `f` of the
-  affine Weyl group is a word in the wall reflections with one letter for each affine root
-  separating a point of the fundamental alcove from its image under `f`.
-* `RootPairing.eq_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove` and
-  `RootPairing.eq_one_of_mem_affineWeylGroup_of_mapsTo`: two elements carrying the same point into
-  the fundamental alcove are equal, and the stabilizer of a nonempty fundamental alcove is trivial.
-* `RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`: **the affine Weyl
-  group acts simply transitively on the alcoves.**
+* {forward}`RootPairing.eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove`: *the affine
+  Weyl group acts freely on the translates of the fundamental alcove*: an element carrying a point
+  of the fundamental alcove into the fundamental alcove is the identity.
+* {forward}`RootPairing.exists_wallWord_eq_inv_of_mem_affineWeylGroup`: the inverse of an element
+  $`f` of the affine Weyl group is a word in the wall reflections with one letter for each affine
+  root separating a point of the fundamental alcove from its image under $`f`.
+* {forward}`RootPairing.eq_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove` and
+  {forward}`RootPairing.eq_one_of_mem_affineWeylGroup_of_mapsTo`: two elements carrying the same
+  point into the fundamental alcove are equal, and the stabilizer of a nonempty fundamental alcove
+  is trivial.
+* {forward}`RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`: *the affine
+  Weyl group acts simply transitively on the alcoves.*
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. V, §3.2 and Ch. VI, §2.1.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. V, §3.2 and Ch. VI, §2.1.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29, §4.3 and §4.5.
 -/
 
@@ -121,8 +127,10 @@ variable (P : RootPairing ι R M N)
 
 variable [CharZero R] [P.IsCrystallographic]
 
-/-- The affine roots under the affine reflection `s_{αⱼ₀,c}`: `(αⱼ - k) ∘ s_{αⱼ₀,c}` is the affine
-root `α_{s_{j₀} j} - (k - ⟨αⱼ, αⱼ₀^∨⟩ c)`. -/
+/-- The affine roots under the affine reflection $`s_{\alpha_{j0},c}`:
+$`(\alpha_j - k) \circ s_{\alpha_{j0},c}` is the affine root
+$`\alpha_{s_{j_0} j} - (k - \langle \alpha_j, \alpha_{j_0}^\vee \rangle c)`.
+-/
 private noncomputable def wallPerm (j₀ : ι) (c : ℤ) (p : ι × ℤ) : ι × ℤ :=
   (P.reflectionPerm j₀ p.1, p.2 - P.pairingIn ℤ p.1 j₀ * c)
 
@@ -154,11 +162,11 @@ section WallReflection
 
 variable {P : RootPairing ι R M N} (b : P.Base) [CharZero R] [Finite ι] [Nonempty ι]
 
-/-- The **affine simple reflections** of a base `b`, the reflections in the walls of the
-fundamental alcove, the zero sets of the affine simple roots `aₖ`
-(`RootPairing.Base.affineSimpleRoot`): the affine reflection `s_{θ,1}` in the wall `θ = 1` at the
-affine node `none`, and the simple coreflection `s_{αᵢ,0}` in the wall `αᵢ = 0` at a simple node
-`some i`. -/
+/-- The *affine simple reflections* of a base {lean}`b`, the reflections in the walls of the
+fundamental alcove, the zero sets of the affine simple roots $`a_k`
+({name}`RootPairing.Base.affineSimpleRoot`): the affine reflection $`s_{\theta,1}` in the wall
+$`\theta = 1` at the affine node {name}`none`, and the simple coreflection $`s_{\alpha_i,0}` in the
+wall $`\alpha_i = 0` at a simple node {forward_lean}`some i`. -/
 noncomputable def affineSimpleReflection : Option b.support → N ≃ᵃ[R] N
   | none => P.affineCoreflection b.highestRoot 1
   | some i => (P.coreflection i).toAffineEquiv
@@ -180,7 +188,8 @@ lemma affineSimpleReflection_mem_affineWeylGroup (k : Option b.support) :
   · simpa using P.affineCoreflection_mem_affineWeylGroup b.highestRoot 1
   · simpa using P.affineCoreflection_mem_affineWeylGroup i 0
 
-/-- The affine simple reflection at `k` is `x ↦ x - aₖ(x) αₖ^∨`, with `α₀^∨ = -θ^∨`. -/
+/-- The affine simple reflection at {lean}`k` is $`x \mapsto x - a_k(x) \alpha_k^\vee`, with
+$`\alpha_0^\vee = -\theta^\vee`. -/
 lemma affineSimpleReflection_apply (k : Option b.support) (x : N) :
     b.affineSimpleReflection k x =
       x - b.affineSimpleRoot k x • P.coroot (b.affineSimpleRootIndex k) := by
@@ -192,7 +201,7 @@ lemma affineSimpleReflection_apply (k : Option b.support) (x : N) :
     simp only [affineCoreflection_apply_eq_sub, affineSimpleRoot_some, affineSimpleRootIndex_some,
       sub_zero]
 
-/-- The affine simple reflection at `k` negates the affine simple root `aₖ`. -/
+/-- The affine simple reflection at {lean}`k` negates the affine simple root $`a_k`. -/
 @[simp]
 lemma affineSimpleRoot_affineSimpleReflection (k : Option b.support) (x : N) :
     b.affineSimpleRoot k (b.affineSimpleReflection k x) = -b.affineSimpleRoot k x := by
@@ -226,12 +235,12 @@ section Separation
 
 variable [LinearOrder R] [IsStrictOrderedRing R] {P : RootPairing ι R M N} (b : P.Base)
 
-/-- The affine root `αⱼ - k`, encoded as `(j, k)`, is positive on the fundamental alcove: `k < 0`,
-or `k = 0` and `αⱼ` is a positive root. -/
+/-- The affine root $`\alpha_j - k`, encoded as $`(j, k)`, is positive on the fundamental alcove:
+$`k < 0`, or $`k = 0` and $`\alpha_j` is a positive root. -/
 private def IsAffinePos (p : ι × ℤ) : Prop :=
   p.2 < 0 ∨ (p.2 = 0 ∧ 0 < b.height p.1)
 
-/-- The positive affine roots whose hyperplane separates `x` from the fundamental alcove. -/
+/-- The positive affine roots whose hyperplane separates {lean}`x` from the fundamental alcove. -/
 private def sepSet (x : N) : Set (ι × ℤ) :=
   {p | IsAffinePos b p ∧ P.root' p.1 x < p.2}
 
@@ -259,10 +268,11 @@ private lemma not_isAffinePos_and (j₀ : ι) (c : ℤ) :
 
 variable [P.IsCrystallographic]
 
-/-- Let `s` be the affine reflection in the hyperplane `αⱼ₀ = c`, and suppose that `s` permutes
-the positive affine roots other than the two affine roots `±(αⱼ₀ - c)` of its hyperplane. If one of
-them separates `x` from the fundamental alcove, then the other hyperplanes separating `x` correspond
-under `wallPerm` to hyperplanes separating `s x`: the wall's other affine root is not positive. -/
+/-- Let $`s` be the affine reflection in the hyperplane $`\alpha_{j0} = c`, and suppose that $`s`
+permutes the positive affine roots other than the two affine roots $`\pm(\alpha_{j0} - c)` of its
+hyperplane. If one of them separates {lean}`x` from the fundamental alcove, then the other
+hyperplanes separating {lean}`x` correspond under {name}`wallPerm` to hyperplanes separating
+$`s(x)`: the wall's other affine root is not positive. -/
 private lemma mapsTo_wallPerm_sepSet_sdiff {j₀ : ι} {c : ℤ}
     (hpres : ∀ p : ι × ℤ, p ≠ (j₀, c) → p ≠ (P.reflectionPerm j₀ j₀, -c) →
       (IsAffinePos b (wallPerm P j₀ c p) ↔ IsAffinePos b p))
@@ -288,10 +298,11 @@ private lemma mapsTo_wallPerm_sepSet_sdiff {j₀ : ι} {c : ℤ}
     Int.cast_mul, Int.cast_neg] at this ⊢
   linarith
 
-/-- **The descent step.** Let `s` be the affine reflection in the hyperplane `αⱼ₀ = c`, and suppose
-that `s` permutes the positive affine roots other than the two affine roots `±(αⱼ₀ - c)` of its
-hyperplane. If that hyperplane separates `x` from the fundamental alcove, then `s x` is separated
-from the alcove by exactly one fewer affine root hyperplane than `x`. -/
+/-- *The descent step.* Let $`s` be the affine reflection in the hyperplane $`\alpha_{j0} = c`, and
+suppose that $`s` permutes the positive affine roots other than the two affine roots
+$`\pm(\alpha_{j0} - c)` of its hyperplane. If that hyperplane separates {lean}`x` from the
+fundamental alcove, then $`s(x)` is separated from the alcove by exactly one fewer affine root
+hyperplane than {lean}`x`. -/
 private lemma ncard_sepSet_affineCoreflection_add_one [Finite ι] {j₀ : ι} {c : ℤ}
     (hpres : ∀ p : ι × ℤ, p ≠ (j₀, c) → p ≠ (P.reflectionPerm j₀ j₀, -c) →
       (IsAffinePos b (wallPerm P j₀ c p) ↔ IsAffinePos b p))
@@ -341,7 +352,7 @@ private lemma ncard_sepSet_affineCoreflection_add_one [Finite ι] {j₀ : ι} {c
   rw [← ncard_sdiff_singleton_add_one hwx hfin]
   omega
 
-/-- A simple reflection permutes the positive affine roots other than `±αᵢ`. -/
+/-- A simple reflection permutes the positive affine roots other than $`\pm\alpha_i`. -/
 private lemma isAffinePos_wallPerm_simple [Finite ι] [P.IsReduced] {i : ι} (hi : i ∈ b.support)
     {p : ι × ℤ} (hp₁ : p ≠ (i, (0 : ℤ))) (hp₂ : p ≠ (P.reflectionPerm i i, -(0 : ℤ))) :
     IsAffinePos b (wallPerm P i 0 p) ↔ IsAffinePos b p := by
@@ -357,9 +368,9 @@ private lemma isAffinePos_wallPerm_simple [Finite ι] [P.IsReduced] {i : ι} (hi
 
 variable [Finite ι] [Nonempty ι] [P.IsReduced] [P.IsIrreducible]
 
-/-- Seen from a point `x` of the fundamental alcove, the affine roots positive at `x` are the
-positive affine roots, so the affine roots separating `x` from `y` are those separating `y` from
-the alcove. -/
+/-- Seen from a point {lean}`x` of the fundamental alcove, the affine roots positive at {lean}`x`
+are the positive affine roots, so the affine roots separating {lean}`x` from {lean}`y` are those
+separating {lean}`y` from the alcove. -/
 private lemma separatingAffineRoots_eq_sepSet {x : N} (hx : x ∈ fundamentalAlcove P b) (y : N) :
     P.separatingAffineRoots x y = sepSet b y := by
   ext ⟨j, k⟩
@@ -380,7 +391,8 @@ private lemma separatingAffineRoots_eq_sepSet {x : N} (hx : x ∈ fundamentalAlc
       exact (root'_neg_of_not_isPos ((mem_fundamentalAlcove P b).mp hx).1 hj).not_gt
         (by simpa using h)
 
-/-- The reflection in the wall `θ = 1` permutes the positive affine roots other than `±(θ - 1)`. -/
+/-- The reflection in the wall $`\theta = 1` permutes the positive affine roots other than
+$`\pm(\theta - 1)`. -/
 private lemma isAffinePos_wallPerm_highestRoot {p : ι × ℤ} (hp₁ : p ≠ (b.highestRoot, 1))
     (hp₂ : p ≠ (P.reflectionPerm b.highestRoot b.highestRoot, -1)) :
     IsAffinePos b (wallPerm P b.highestRoot 1 p) ↔ IsAffinePos b p := by
@@ -446,10 +458,10 @@ private lemma exists_wallWord_apply_mem_closedFundamentalAlcove_aux {x : N}
       List.length_append, List.length_singleton, hk, AffineEquiv.coe_mul, Function.comp_apply]
     omega
 
-/-- A point `y` whose roots are bounded below by integers is carried into the closed fundamental
-alcove by a word in the reflections in the walls of the alcove
-(`RootPairing.Base.affineSimpleReflection`) with exactly one letter for each affine root separating
-a point `x` of the fundamental alcove from `y`. -/
+/-- A point {lean}`y` whose roots are bounded below by integers is carried into the closed
+fundamental alcove by a word in the reflections in the walls of the alcove
+({name}`RootPairing.Base.affineSimpleReflection`) with exactly one letter for each affine root
+separating a point {lean}`x` of the fundamental alcove from {lean}`y`. -/
 theorem exists_wallWord_apply_mem_closedFundamentalAlcove {x y : N}
     (hx : x ∈ fundamentalAlcove P b) (hy : ∀ j, ∃ n : ℤ, (n : R) < P.root' j y) :
     ∃ ω : List (Option b.support),
@@ -462,11 +474,12 @@ theorem exists_wallWord_apply_mem_closedFundamentalAlcove {x y : N}
   rw [separatingAffineRoots_eq_sepSet b hx] at hend ⊢
   rwa [hend, Set.ncard_empty, add_zero] at hcount
 
-/-- **The reflections in the walls of the fundamental alcove carry a point into the closed
-fundamental alcove.** If a subgroup `G` of the affine automorphisms of the coweight space contains
-the reflections `s_{αᵢ,0}` in the simple walls and the reflection `s_{θ,1}` in the wall `θ = 1`,
-then a point at which every root is bounded below by an integer is carried into the closed
-fundamental alcove by an element of `G`. Over an archimedean ring every point is such a point. -/
+/-- *The reflections in the walls of the fundamental alcove carry a point into the closed
+fundamental alcove.* If a subgroup {lean}`G` of the affine automorphisms of the coweight space
+contains the reflections $`s_{\alpha_i,0}` in the simple walls and the reflection $`s_{\theta,1}` in
+the wall $`\theta = 1`, then a point at which every root is bounded below by an integer is carried
+into the closed fundamental alcove by an element of {lean}`G`. Over an archimedean ring every point
+is such a point. -/
 theorem exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem
     {G : Subgroup (N ≃ᵃ[R] N)} (hG : ∀ i ∈ b.support, P.affineCoreflection i 0 ∈ G)
     (hθ : P.affineCoreflection b.highestRoot 1 ∈ G) {x : N}
@@ -478,11 +491,12 @@ theorem exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem
   · exact hθ
   · simpa using hG i hi
 
-/-- **Reflecting in a wall removes one separating hyperplane.** For a point `x` of the fundamental
-alcove and a point `y` on the far side of the wall at the node `k` of the affine Dynkin diagram,
-where the affine simple root `aₖ` is negative, and at which every root is bounded below by an
-integer, the reflection in that wall (`RootPairing.Base.affineSimpleReflection`) carries `y` to
-a point separated from `x` by exactly one fewer affine root hyperplane. -/
+/-- *Reflecting in a wall removes one separating hyperplane.* For a point {lean}`x` of the
+fundamental alcove and a point {lean}`y` on the far side of the wall at the node {lean}`k` of the
+affine Dynkin diagram, where the affine simple root $`a_k` is negative, and at which every root is
+bounded below by an integer, the reflection in that wall
+({name}`RootPairing.Base.affineSimpleReflection`) carries {lean}`y` to a point separated from
+{lean}`x` by exactly one fewer affine root hyperplane. -/
 theorem ncard_separatingAffineRoots_affineSimpleReflection_add_one_of_affineSimpleRoot_neg
     {x y : N} (hx : x ∈ fundamentalAlcove P b) (hy : ∀ j, ∃ n : ℤ, (n : R) < P.root' j y)
     {k : Option b.support} (hky : b.affineSimpleRoot k y < 0) :
@@ -505,7 +519,7 @@ section Transitivity
 
 variable [Archimedean R]
 
-/-- **The affine Weyl group carries every point into the closed fundamental alcove.** -/
+/-- *The affine Weyl group carries every point into the closed fundamental alcove.* -/
 theorem exists_mem_affineWeylGroup_apply_mem_closedFundamentalAlcove (x : N) :
     ∃ f ∈ P.affineWeylGroup, f x ∈ closedFundamentalAlcove P b :=
   exists_mem_apply_mem_closedFundamentalAlcove_of_affineCoreflection_mem b
@@ -521,7 +535,7 @@ theorem iUnion_image_closedFundamentalAlcove_eq_univ :
   obtain ⟨f, hf, hfx⟩ := exists_mem_affineWeylGroup_apply_mem_closedFundamentalAlcove b x
   exact mem_iUnion₂.mpr ⟨f⁻¹, inv_mem hf, f x, hfx, by simp [AffineEquiv.inv_def]⟩
 
-/-- **A point lying on no affine root hyperplane is carried into the open fundamental alcove** by
+/-- *A point lying on no affine root hyperplane is carried into the open fundamental alcove* by
 the affine Weyl group. -/
 theorem exists_mem_affineWeylGroup_apply_mem_fundamentalAlcove {x : N}
     (hx : ∀ j (k : ℤ), P.root' j x ≠ k) :
@@ -530,10 +544,10 @@ theorem exists_mem_affineWeylGroup_apply_mem_fundamentalAlcove {x : N}
   exact ⟨f, hf, mem_fundamentalAlcove_iff_mem_closedFundamentalAlcove.mpr
     ⟨hfx, P.root'_apply_ne_intCast_of_mem_affineWeylGroup hf hx⟩⟩
 
-/-- **The affine Weyl group is transitive on the alcoves.** The alcove of a point `x` lying on no
-affine root hyperplane, the set of points lying on no affine root hyperplane and on the same side
-as `x` of each of them, is the preimage of the fundamental alcove under an element of the affine
-Weyl group. -/
+/-- *The affine Weyl group is transitive on the alcoves.* The alcove of a point {lean}`x` lying on
+no affine root hyperplane, the set of points lying on no affine root hyperplane and on the same side
+as {lean}`x` of each of them, is the preimage of the fundamental alcove under an element of the
+affine Weyl group. -/
 theorem exists_mem_affineWeylGroup_preimage_fundamentalAlcove_eq {x : N}
     (hx : ∀ j (k : ℤ), P.root' j x ≠ k) :
     ∃ f ∈ P.affineWeylGroup, f ⁻¹' fundamentalAlcove P b =
@@ -552,7 +566,7 @@ theorem exists_mem_affineWeylGroup_preimage_fundamentalAlcove_eq {x : N}
 
 end Transitivity
 
-/-- **The only point of the coroot lattice in the closed fundamental alcove is `0`.** -/
+/-- *The only point of the coroot lattice in the closed fundamental alcove is $`0`.* -/
 theorem eq_zero_of_mem_corootSpan_of_mem_closedFundamentalAlcove {v : N}
     (hv : v ∈ P.corootSpan ℤ) (hv' : v ∈ closedFundamentalAlcove P b) : v = 0 := by
   -- Every root takes a value in `[-1, 1]` on the closed alcove, and a minuscule element of the
@@ -568,7 +582,7 @@ theorem eq_zero_of_mem_corootSpan_of_mem_closedFundamentalAlcove {v : N}
 
 /-! ### Freeness and simple transitivity -/
 
-/-- **The affine Weyl group acts freely on the translates of the fundamental alcove**: an element
+/-- *The affine Weyl group acts freely on the translates of the fundamental alcove*: an element
 of the affine Weyl group carrying a point of the fundamental alcove into the fundamental alcove is
 the identity. -/
 theorem eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove {f : N ≃ᵃ[R] N}
@@ -613,9 +627,9 @@ theorem eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove {f : N ≃�
   ext y
   simp [AffineEquiv.apply_eq_linear_add f y, hf0, hlin]
 
-/-- The inverse of an element `f` of the affine Weyl group is a word in the wall reflections
-(`RootPairing.Base.affineSimpleReflection`) with exactly one letter for each affine root
-separating a point `x` of the fundamental alcove from `f x`. -/
+/-- The inverse of an element {lean}`f` of the affine Weyl group is a word in the wall reflections
+({name}`RootPairing.Base.affineSimpleReflection`) with exactly one letter for each affine root
+separating a point {lean}`x` of the fundamental alcove from {lean}`f x`. -/
 theorem exists_wallWord_eq_inv_of_mem_affineWeylGroup {f : N ≃ᵃ[R] N}
     (hf : f ∈ P.affineWeylGroup) {x : N} (hx : x ∈ fundamentalAlcove P b) :
     ∃ ω : List (Option b.support), (ω.map b.affineSimpleReflection).prod = f⁻¹ ∧
@@ -641,19 +655,19 @@ theorem eq_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove {f g : N ≃ᵃ
     (mul_mem hf (inv_mem hg)) hgx ?_)
   simpa [AffineEquiv.inv_def] using hfx
 
-/-- **The stabilizer of the fundamental alcove in the affine Weyl group is trivial**: an element
-of the affine Weyl group mapping the nonempty fundamental alcove into itself is the identity. Over
-a linearly ordered field the alcove is nonempty by `RootPairing.fundamentalAlcove_nonempty`. -/
+/-- *The stabilizer of the fundamental alcove in the affine Weyl group is trivial*: an element of
+the affine Weyl group mapping the nonempty fundamental alcove into itself is the identity. Over a
+linearly ordered field the alcove is nonempty by {name}`RootPairing.fundamentalAlcove_nonempty`. -/
 theorem eq_one_of_mem_affineWeylGroup_of_mapsTo (hA : (fundamentalAlcove P b).Nonempty)
     {f : N ≃ᵃ[R] N} (hf : f ∈ P.affineWeylGroup)
     (h : MapsTo f (fundamentalAlcove P b) (fundamentalAlcove P b)) : f = 1 :=
   have ⟨_, hx⟩ := hA
   eq_one_of_mem_affineWeylGroup_of_apply_mem_fundamentalAlcove b hf hx (h hx)
 
-/-- **The affine Weyl group acts simply transitively on the alcoves.** For a point `x` lying on no
-affine root hyperplane, exactly one element of the affine Weyl group pulls the fundamental alcove
-back to the alcove of `x`: the set of points lying on no affine root hyperplane and on the same
-side as `x` of each of them. -/
+/-- *The affine Weyl group acts simply transitively on the alcoves.* For a point {lean}`x` lying on
+no affine root hyperplane, exactly one element of the affine Weyl group pulls the fundamental alcove
+back to the alcove of {lean}`x`: the set of points lying on no affine root hyperplane and on the
+same side as {lean}`x` of each of them. -/
 theorem existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq [Archimedean R] {x : N}
     (hx : ∀ j (k : ℤ), P.root' j x ≠ k) :
     ∃! f, f ∈ P.affineWeylGroup ∧ f ⁻¹' fundamentalAlcove P b =

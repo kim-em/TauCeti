@@ -9,27 +9,29 @@ public import TauCeti.Algebra.Lie.Presentation.Serre.DoubleBond
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 
+set_option doc.verso true
+
 /-!
 # Double-bond Weyl normalization in the Geck representation
 
-If the simple root at `j` pairs to minus two with the simple coroot at `i`, conjugation by the
-pinned Weyl unit at `i` carries the represented raising generator at `j` to its divided second
-raising bracket. The factor one half is essential: the reflected root is `αⱼ + 2αᵢ`, and its
-normalized vector is not the unscaled iterated bracket. This computes the rational operator
+If the simple root at $`j` pairs to minus two with the simple coroot at $`i`, conjugation by the
+pinned Weyl unit at $`i` carries the represented raising generator at $`j` to its divided second
+raising bracket. The factor one half is essential: the reflected root is $`\alpha_j + 2\alpha_i`,
+and its normalized vector is not the unscaled iterated bracket. This computes the rational operator
 underlying Weyl transport of the corresponding root subgroup; it does not divide by two in a
 specialized coefficient ring or identify arbitrary Weyl presentations.
 
-The Cartan matrix here has roots as rows, so the hypothesis is on entry `(j, i)`, not `(i, j)`.
+The Cartan matrix here has roots as rows, so the hypothesis is on entry $`(j, i)`, not $`(i, j)`.
 Only this directed entry is needed. In particular the result applies to the double bond of F₄.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups* (2017).
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_ (2017).
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 
 The representation and pinned Weyl unit are those of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
 -/
 
 public section

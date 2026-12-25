@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Semisimple
 public import TauCeti.LinearAlgebra.End.AdicLocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple endomorphisms: local criteria, transport along intertwiners, kernel and range
@@ -16,15 +19,15 @@ invariant submodule on which the endomorphism is semisimple, just as a module ge
 semisimple submodules is semisimple.
 
 Over a field this gives a characterisation in terms of local finiteness
-(`Module.End.IsLocallyFinite`): the semisimple endomorphisms of a vector space, of any dimension,
-are the locally finite endomorphisms which are semisimple on every finite-dimensional stable
-subspace.
+({name}`Module.End.IsLocallyFinite`): the semisimple endomorphisms of a vector space, of any
+dimension, are the locally finite endomorphisms which are semisimple on every finite-dimensional
+stable subspace.
 
-`LinearEquiv.isSemisimple_iff` transports semisimplicity between two endomorphisms intertwined by
-a linear equivalence. Each direction needs less: semisimplicity passes forward along a surjective
-intertwiner, and for the other direction an injection is enough: an endomorphism that
-embeds equivariantly into a semisimple one is semisimple, just as a submodule of a semisimple
-module is semisimple.
+{name}`LinearEquiv.isSemisimple_iff` transports semisimplicity between two endomorphisms intertwined
+by a linear equivalence. Each direction needs less: semisimplicity passes forward along a surjective
+intertwiner, and for the other direction an injection is enough: an endomorphism that embeds
+equivariantly into a semisimple one is semisimple, just as a submodule of a semisimple module is
+semisimple.
 
 Applying the invariant-complement characterisation of semisimplicity to the kernel and to
 submodules containing the range shows that a semisimple endomorphism splits its module as the
@@ -32,17 +35,17 @@ internal direct sum of its kernel and its range.
 
 ## Main results
 
-* `Module.End.isSemisimple_of_forall_exists_isSemisimple_restrict`: an endomorphism is semisimple
-  if every vector lies in an invariant submodule on which it is semisimple.
-* `Module.End.IsSemisimple.of_injective`: semisimplicity passes to an endomorphism that
+* {forward}`Module.End.isSemisimple_of_forall_exists_isSemisimple_restrict`: an endomorphism is
+  semisimple if every vector lies in an invariant submodule on which it is semisimple.
+* {forward}`Module.End.IsSemisimple.of_injective`: semisimplicity passes to an endomorphism that
   admits an injective intertwiner into a semisimple one.
-* `Module.End.IsSemisimple.of_surjective`: semisimplicity passes to an endomorphism that
+* {forward}`Module.End.IsSemisimple.of_surjective`: semisimplicity passes to an endomorphism that
   receives a surjective intertwiner from a semisimple one.
-* `Module.End.IsSemisimple.isLocallyFinite`,
-  `Module.End.isSemisimple_iff_isLocallyFinite_and_isFinitelySemisimple`: over a field, the
+* {forward}`Module.End.IsSemisimple.isLocallyFinite`,
+  {forward}`Module.End.isSemisimple_iff_isLocallyFinite_and_isFinitelySemisimple`: over a field, the
   semisimple endomorphisms are the locally finite endomorphisms that are semisimple on every
   finite-dimensional stable subspace.
-* `Module.End.IsSemisimple.isCompl_ker_range`: the kernel and the range of a semisimple
+* {forward}`Module.End.IsSemisimple.isCompl_ker_range`: the kernel and the range of a semisimple
   endomorphism are complementary submodules.
 -/
 
@@ -54,8 +57,8 @@ namespace Module.End
 
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **Semisimplicity descends along an injective intertwiner.** If `i` is injective and carries
-`f` to `g`, and `g` is semisimple, then so is `f`. -/
+/-- *Semisimplicity descends along an injective intertwiner.* If {lean}`i` is injective and carries
+{lean}`f` to {lean}`g`, and {lean}`g` is semisimple, then so is {lean}`f`. -/
 theorem IsSemisimple.of_injective {f : End R M} {g : End R N} (hg : g.IsSemisimple)
     (i : M →ₗ[R] N) (hi : Function.Injective i) (hcomm : i ∘ₗ f = g ∘ₗ i) :
     f.IsSemisimple :=
@@ -68,8 +71,8 @@ theorem IsSemisimple.of_injective {f : End R M} {g : End R N} (hg : g.IsSemisimp
     -- By definition of `LinearMap.ofAEval`, this embedding is `i` conjugated by `AEval'.of`.
     ((AEval'.of g).injective.comp hi |>.comp (AEval'.of f).symm.injective)
 
-/-- **Semisimplicity passes along a surjective intertwiner.** If `i` is surjective and carries
-`f` to `g`, and `f` is semisimple, then so is `g`. -/
+/-- *Semisimplicity passes along a surjective intertwiner.* If {lean}`i` is surjective and carries
+{lean}`f` to {lean}`g`, and {lean}`f` is semisimple, then so is {lean}`g`. -/
 theorem IsSemisimple.of_surjective {f : End R M} {g : End R N} (hf : f.IsSemisimple)
     (i : M →ₗ[R] N) (hi : Function.Surjective i) (hcomm : i ∘ₗ f = g ∘ₗ i) :
     g.IsSemisimple :=
@@ -82,7 +85,7 @@ theorem IsSemisimple.of_surjective {f : End R M} {g : End R N} (hf : f.IsSemisim
     -- By definition of `LinearMap.ofAEval`, this map is `i` conjugated by `AEval'.of`.
     ((AEval'.of g).surjective.comp hi |>.comp (AEval'.of f).symm.surjective)
 
-/-- **Semisimplicity is local on invariant submodules.** An endomorphism is semisimple as soon
+/-- *Semisimplicity is local on invariant submodules.* An endomorphism is semisimple as soon
 as every vector lies in an invariant submodule on which it is semisimple. -/
 theorem isSemisimple_of_forall_exists_isSemisimple_restrict {f : End R M}
     (h : ∀ v : M, ∃ (p : Submodule R M) (hp : p ∈ f.invtSubmodule),

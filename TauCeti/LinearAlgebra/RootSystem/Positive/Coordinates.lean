@@ -8,23 +8,29 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 import TauCeti.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of roots in the simple roots
 
-Let `b` be a base of a root system `P` over an ordered commutative ring. This file records the
-signs of the coordinates of a root in the basis `b.toWeightBasis` of simple roots, how these
-coordinates change when a simple root is added, and that a nonzero element of the positive root
-cone `Q⁺` pairs positively with some simple coroot.
+Let $`b` be a base of a root system $`P` over an ordered commutative ring. This file records the
+signs of the coordinates of a root in the basis
+{name (full := RootPairing.Base.toWeightBasis)}`Base.toWeightBasis` of simple roots of $`b`, how
+these coordinates change when a simple root is added, and that a nonzero element of the positive
+root cone $`Q^+` pairs positively with some simple coroot.
 
 ## Main results
 
-* `TauCeti.toWeightBasis_repr_root_nonneg`, `TauCeti.toWeightBasis_repr_root_nonpos`: the
-  coordinates of a positive root are nonnegative, and those of a negative root are nonpositive.
-* `TauCeti.toWeightBasis_repr_root_add`: if `αₖ = αₜ + αⱼ` with `αⱼ` simple, the coordinates of
-  `αₖ` and `αₜ` differ by `1` at `j` and agree elsewhere.
-* `RootPairing.exists_mem_support_pos_coroot'_of_mem_posRootCone`: a nonzero element of `Q⁺`
-  pairs positively with some simple coroot.
+* {forward}`TauCeti.toWeightBasis_repr_root_nonneg`,
+  {forward}`TauCeti.toWeightBasis_repr_root_nonpos`: the coordinates of a positive root are
+  nonnegative, and those of a negative root are nonpositive.
+* {forward}`TauCeti.toWeightBasis_repr_root_add`: if $`\alpha_k = \alpha_t + \alpha_j` with
+  $`\alpha_j` simple, the coordinates of $`\alpha_k` and $`\alpha_t` differ by $`1` at $`j` and
+  agree elsewhere.
+* {forward}`RootPairing.exists_mem_support_pos_coroot'_of_mem_posRootCone`: a nonzero element of
+  $`Q^+` pairs positively with some simple coroot.
 -/
 
 public section
@@ -34,8 +40,8 @@ namespace TauCeti
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N} [P.IsRootSystem] {b : P.Base}
 
-/-- If `αₖ = αₜ + αⱼ` with `αⱼ` simple, the coordinates of `αₖ` and of `αₜ` in the simple roots
-differ by `1` at `j` and agree elsewhere. -/
+/-- If $`\alpha_k = \alpha_t + \alpha_j` with $`\alpha_j` simple, the coordinates of $`\alpha_k` and
+of $`\alpha_t` in the simple roots differ by $`1` at {lean}`j` and agree elsewhere. -/
 theorem toWeightBasis_repr_root_add [DecidableEq ι] {t j k : ι} (hj : j ∈ b.support)
     (hk : P.root k = P.root t + P.root j) (m : b.support) :
     b.toWeightBasis.repr (P.root k) m =

@@ -9,13 +9,16 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.System
 import TauCeti.Algebra.Lie.Weights.Dimension
 
+set_option doc.verso true
+
 /-!
 # Dimension of the pinned Lie algebra
 
-The pinned rational Lie algebra has one dimension for each root and one for each simple
-coroot. The existing root-space dimension formula and `DynkinType.rootEquiv` give this count
-without a second enumeration. It is useful when proving that a surjective matrix realization
-of the pinned algebra is an isomorphism.
+The pinned rational Lie algebra has one dimension for each root and one for each simple coroot. The
+existing root-space dimension formula and
+{name (full := TauCeti.DynkinType.rootEquiv)}`DynkinType.rootEquiv` give this count without a second
+enumeration. It is useful when proving that a surjective matrix realization of the pinned algebra is
+an isomorphism.
 -/
 
 public section

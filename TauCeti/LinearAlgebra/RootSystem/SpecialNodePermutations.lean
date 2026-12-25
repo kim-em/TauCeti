@@ -9,78 +9,84 @@ public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.RootLength
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Classical
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.NonSimplyLaced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special node permutations of a Dynkin type
 
-A *graph automorphism* of a Dynkin diagram is a permutation of its Bourbaki-numbered nodes
+A _graph automorphism_ of a Dynkin diagram is a permutation of its Bourbaki-numbered nodes
 preserving the standard Cartan matrix; those are pinned in
-`TauCeti/LinearAlgebra/RootSystem/DiagramPermutations/Basic.lean`, and each of them lifts to an
+{module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic`, and each of them lifts to an
 automorphism of the pinned group scheme of the type. This file is about the other kind of node
-permutation, the one that *transposes* the Cartan matrix while exchanging the long and the short
+permutation, the one that _transposes_ the Cartan matrix while exchanging the long and the short
 simple roots:
 
-```text
+```
 A (σ i) (σ j) = A j i,      σ i long ↔ i short.
 ```
 
-Such a `σ` is a symmetry of the *dual* diagram rather than of the diagram, so no automorphism of
-the pinned group realises it. It is realised instead by a **special isogeny** `τ`, whose defining
-action on the numbered simple root subgroups is `τ (x_i(a)) = x_{σ i}(a ^ q i)` with `q i = 1` on a
-long node and `q i = p` on a short one, and which therefore satisfies `τ ^ 2 = Frob_p`. The
-predicate defined here, `TauCeti.DynkinType.IsSpecialNodePerm`, is the root-level datum such an
-isogeny carries.
+Such a $`\sigma` is a symmetry of the _dual_ diagram rather than of the diagram, so no automorphism
+of the pinned group realises it. It is realised instead by a *special isogeny* $`\tau`, whose
+defining action on the numbered simple root subgroups is $`\tau (x_i(a)) = x_{\sigma i}(a^q i)` with
+$`q(i) = 1` on a long node and $`q(i) = p` on a short one, and which therefore satisfies
+$`\tau^2 = \operatorname{Frob}_p`. The predicate defined here,
+{forward}`TauCeti.DynkinType.IsSpecialNodePerm`, is the root-level datum such an isogeny carries.
 
 The point of the file is that this datum is completely rigid, and the theorems saying so make the
 node permutation, and hence the root-subgroup indexing datum for a future special isogeny,
 canonical:
 
-* it exists exactly for `B₂`, `F₄` and `G₂` among the valid types
-  (`TauCeti.DynkinType.exists_isSpecialNodePerm_iff`);
-* when it exists it is unique (`TauCeti.DynkinType.IsSpecialNodePerm.unique`), hence an involution
-  (`TauCeti.DynkinType.IsSpecialNodePerm.sq_eq_one`);
-* the two squared root lengths it exchanges multiply to `2` for `B₂` and `F₄` and to `3` for `G₂`
-  (`TauCeti.DynkinType.exists_prime_rootLength_mul_rootLength`), which is the prime whose Frobenius
-  the isogeny squares to.
+* it exists exactly for $`B_2`, $`F_4` and $`G_2` among the valid types
+  ({forward}`TauCeti.DynkinType.exists_isSpecialNodePerm_iff`);
+* when it exists it is unique ({forward}`TauCeti.DynkinType.IsSpecialNodePerm.unique`), hence an
+  involution ({forward}`TauCeti.DynkinType.IsSpecialNodePerm.sq_eq_one`);
+* the two squared root lengths it exchanges multiply to $`2` for $`B_2` and $`F_4` and to $`3` for
+  $`G_2` ({forward}`TauCeti.DynkinType.exists_prime_rootLength_mul_rootLength`), which is the prime
+  whose Frobenius the isogeny squares to.
 
 The exclusions in the first item are the small-rank accidents. A length-exchanging permutation
 restricts to a bijection between the long and the short nodes, so a type admitting one has as many
-of each; a valid simply-laced type has no short node and a node to spare, `Bₙ` has `n - 1` long
-nodes against one short one and `Cₙ` the reverse, so only `B₂`, `F₄` and `G₂` survive. Uniqueness
-genuinely needs the Cartan condition and not only the length condition: four permutations of the
-`F₄` nodes exchange its two long nodes with its two short ones, and only the diagram reversal
-transposes its Cartan matrix. It is proved by composing two candidates into a permutation that
-*preserves* the Cartan matrix, and observing that each of the three types has no such permutation
-but the identity.
+of each; a valid simply-laced type has no short node and a node to spare, $`B_n` has $`n - 1` long
+nodes against one short one and $`C_n` the reverse, so only $`B_2`, $`F_4` and $`G_2` survive.
+Uniqueness genuinely needs the Cartan condition and not only the length condition: four permutations
+of the $`F_4` nodes exchange its two long nodes with its two short ones, and only the diagram
+reversal transposes its Cartan matrix. It is proved by composing two candidates into a permutation
+that _preserves_ the Cartan matrix, and observing that each of the three types has no such
+permutation but the identity.
 
 Nothing here constructs an isogeny, or any group or Lie algebra. This is the combinatorial input to
 that construction, stated against the pinned Bourbaki numbering of
-`TauCeti.DynkinType.cartanMatrix`, in which Bourbaki node `i` sits at `Fin` index `i - 1`.
+{name}`TauCeti.DynkinType.cartanMatrix`, in which Bourbaki node $`i` sits at {name}`Fin` index
+$`i - 1`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.IsSpecialNodePerm`: a permutation of the nodes of a Dynkin type exchanging
-  long and short simple roots and transposing the standard Cartan matrix.
+* {forward}`TauCeti.DynkinType.IsSpecialNodePerm`: a permutation of the nodes of a Dynkin type
+  exchanging long and short simple roots and transposing the standard Cartan matrix.
 
 ## Main results
 
-* `TauCeti.DynkinType.isSpecialNodePerm_B2`, `TauCeti.DynkinType.isSpecialNodePerm_F4` and
-  `TauCeti.DynkinType.isSpecialNodePerm_G2`: the three special node permutations, taken from the
-  pinned length permutations of `TauCeti/LinearAlgebra/RootSystem/DiagramPermutations/Basic.lean`.
-* `TauCeti.DynkinType.exists_isSpecialNodePerm_iff`: **a valid Dynkin type admits a special node
-  permutation exactly when it is `B₂`, `F₄` or `G₂`.**
-* `TauCeti.DynkinType.IsSpecialNodePerm.unique` and
-  `TauCeti.DynkinType.IsSpecialNodePerm.sq_eq_one`: it is then unique, and an involution.
-* `TauCeti.DynkinType.exists_prime_rootLength_mul_rootLength`: the two squared lengths it exchanges
-  multiply to a prime, which is `2` or `3`.
-* `TauCeti.DynkinType.IsSpecialNodePerm.submatrix_cartanMatrix_ne`: it is never a graph
+* {forward}`TauCeti.DynkinType.isSpecialNodePerm_B2`,
+  {forward}`TauCeti.DynkinType.isSpecialNodePerm_F4` and
+  {forward}`TauCeti.DynkinType.isSpecialNodePerm_G2`: the three special node permutations, taken
+  from the pinned length permutations of
+  {module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic`.
+* {forward}`TauCeti.DynkinType.exists_isSpecialNodePerm_iff`: *a valid Dynkin type admits a special
+  node permutation exactly when it is $`B_2`, $`F_4` or $`G_2`.*
+* {forward}`TauCeti.DynkinType.IsSpecialNodePerm.unique` and
+  {forward}`TauCeti.DynkinType.IsSpecialNodePerm.sq_eq_one`: it is then unique, and an involution.
+* {forward}`TauCeti.DynkinType.exists_prime_rootLength_mul_rootLength`: the two squared lengths it
+  exchanges multiply to a prime, which is $`2` or $`3`.
+* {forward}`TauCeti.DynkinType.IsSpecialNodePerm.submatrix_cartanMatrix_ne`: it is never a graph
   automorphism.
 
 ## References
 
 This is the root-level combinatorics underlying the special isogenies in characteristics two and
-three. See R. Steinberg, *Lectures on Chevalley Groups*, §11, for the isogeny itself, and
-R. W. Carter, *Simple Groups of Lie Type*, §12.3-12.4, for the Suzuki and Ree groups it produces.
+three. See R. Steinberg, _Lectures on Chevalley Groups_, §11, for the isogeny itself, and
+R. W. Carter, _Simple Groups of Lie Type_, §12.3-12.4, for the Suzuki and Ree groups it produces.
 -/
 
 public section
@@ -89,16 +95,16 @@ namespace TauCeti
 
 namespace DynkinType
 
-/-- A permutation `σ` of the Bourbaki-numbered nodes of a Dynkin type is a **special node
-permutation** when it exchanges the long and the short simple roots and carries the standard Cartan
+/-- A permutation {lean}`σ` of the Bourbaki-numbered nodes of a Dynkin type is a *special node
+permutation* when it exchanges the long and the short simple roots and carries the standard Cartan
 matrix to the transposed matrix.
 
-This is the root-level datum of a special isogeny: the isogeny sends the root subgroup of the
-simple root `αᵢ` to the root subgroup of `α_{σ i}`, raising its parameter to the power `1` or `p`
-according as `αᵢ` is long or short. Transposing rather than preserving the Cartan matrix is what
-separates it from a graph automorphism
-(`TauCeti.DynkinType.IsSpecialNodePerm.submatrix_cartanMatrix_ne`); accordingly no automorphism of
-the pinned group realises it. -/
+This is the root-level datum of a special isogeny: the isogeny sends the root subgroup of the simple
+root $`\alpha_i` to the root subgroup of $`\alpha_{\sigma i}`, raising its parameter to the power
+$`1` or $`p` according as $`\alpha_i` is long or short. Transposing rather than preserving the
+Cartan matrix is what separates it from a graph automorphism
+({forward}`TauCeti.DynkinType.IsSpecialNodePerm.submatrix_cartanMatrix_ne`); accordingly no
+automorphism of the pinned group realises it. -/
 structure IsSpecialNodePerm (t : DynkinType) (σ : Equiv.Perm (Fin t.rank)) : Prop where
   /-- The permutation exchanges long and short simple roots. -/
   isLongSimpleRoot_apply (i : Fin t.rank) : t.IsLongSimpleRoot (σ i) ↔ ¬ t.IsLongSimpleRoot i
@@ -112,7 +118,7 @@ namespace IsSpecialNodePerm
 variable {t : DynkinType} {σ τ : Equiv.Perm (Fin t.rank)}
 
 /-- The inverse of a special node permutation is one: both defining conditions are symmetric in
-`σ` and `σ⁻¹` once the roles of the two indices are exchanged. -/
+{lean}`σ` and $`\sigma^{-1}` once the roles of the two indices are exchanged. -/
 theorem inv (h : t.IsSpecialNodePerm σ) : t.IsSpecialNodePerm σ⁻¹ where
   isLongSimpleRoot_apply i := by
     have hi : σ (σ⁻¹ i) = i := by simp
@@ -126,7 +132,7 @@ theorem inv (h : t.IsSpecialNodePerm σ) : t.IsSpecialNodePerm σ⁻¹ where
     rwa [hi, hj, eq_comm] at this
 
 /-- Composing a special node permutation with the inverse of another one gives a permutation that
-*preserves* the Cartan matrix: the two transpositions cancel. This is how uniqueness is proved. -/
+_preserves_ the Cartan matrix: the two transpositions cancel. This is how uniqueness is proved. -/
 theorem cartanMatrix_apply_inv_mul (hσ : t.IsSpecialNodePerm σ) (hτ : t.IsSpecialNodePerm τ)
     (i j : Fin t.rank) :
     t.cartanMatrix ((τ⁻¹ * σ) i) ((τ⁻¹ * σ) j) = t.cartanMatrix i j := by
@@ -144,20 +150,20 @@ end IsSpecialNodePerm
 
 /-! ### The three types that admit one -/
 
-/-- Exchanging the two nodes of `B₂` is a special node permutation: the first node is long and the
-second short, and the swap transposes the `B₂` Cartan matrix. -/
+/-- Exchanging the two nodes of $`B_2` is a special node permutation: the first node is long and the
+second short, and the swap transposes the $`B_2` Cartan matrix. -/
 theorem isSpecialNodePerm_B2 : (B 2).IsSpecialNodePerm lengthPermRankTwo where
   isLongSimpleRoot_apply := isLongSimpleRoot_lengthPermRankTwo_iff_not_isLongSimpleRoot_B2
   cartanMatrix_apply := cartanMatrix_B2_lengthPermRankTwo
 
-/-- Exchanging the two nodes of `G₂` is a special node permutation: the second node is long and the
-first short, and the swap transposes the `G₂` Cartan matrix. -/
+/-- Exchanging the two nodes of $`G_2` is a special node permutation: the second node is long and
+the first short, and the swap transposes the $`G_2` Cartan matrix. -/
 theorem isSpecialNodePerm_G2 : G2.IsSpecialNodePerm lengthPermRankTwo where
   isLongSimpleRoot_apply := isLongSimpleRoot_lengthPermRankTwo_iff_not_isLongSimpleRoot_G2
   cartanMatrix_apply := cartanMatrix_G2_lengthPermRankTwo
 
-/-- Reversing the `F₄` diagram is a special node permutation: it exchanges the two long nodes `0`
-and `1` with the two short nodes `2` and `3`, and transposes the `F₄` Cartan matrix. -/
+/-- Reversing the $`F_4` diagram is a special node permutation: it exchanges the two long nodes $`0`
+and $`1` with the two short nodes $`2` and $`3`, and transposes the $`F_4` Cartan matrix. -/
 theorem isSpecialNodePerm_F4 : F4.IsSpecialNodePerm lengthPermF4 where
   isLongSimpleRoot_apply := isLongSimpleRoot_lengthPermF4_iff_not_isLongSimpleRoot_F4
   cartanMatrix_apply := cartanMatrix_F4_lengthPermF4
@@ -166,11 +172,11 @@ theorem isSpecialNodePerm_F4 : F4.IsSpecialNodePerm lengthPermF4 where
 
 A length-exchanging permutation is a bijection between the long and the short nodes, so it forces
 the two to be equinumerous. A valid simply-laced type is ruled out by
-`TauCeti.DynkinType.IsSpecialNodePerm.not_isSimplyLaced`, and each proof below exhibits two nodes
-of one kind whose images would have to be the single node of the other kind. -/
+{forward}`TauCeti.DynkinType.IsSpecialNodePerm.not_isSimplyLaced`, and each proof below exhibits two
+nodes of one kind whose images would have to be the single node of the other kind. -/
 
-/-- `Cₙ` has no special node permutation once `3 ≤ n`: its nodes `0` and `1` are then both short,
-while its only long node is the last one, so the two would have the same image. -/
+/-- $`C_n` has no special node permutation once $`3 \le n`: its nodes $`0` and $`1` are then both
+short, while its only long node is the last one, so the two would have the same image. -/
 theorem not_isSpecialNodePerm_C {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin (C n).rank)) :
     ¬ (C n).IsSpecialNodePerm σ := by
   intro h
@@ -187,8 +193,8 @@ theorem not_isSpecialNodePerm_C {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin (
   have hσ : σ ⟨0, hpos₀⟩ = σ ⟨1, hpos₁⟩ := Fin.eq_of_val_eq (by omega)
   simpa using congrArg Fin.val (σ.injective hσ)
 
-/-- `Bₙ` has no special node permutation once `3 ≤ n`: a special node permutation of `Bₙ` is one of
-the dual diagram `Cₙ`, which has none. -/
+/-- $`B_n` has no special node permutation once $`3 \le n`: a special node permutation of $`B_n` is
+one of the dual diagram $`C_n`, which has none. -/
 theorem not_isSpecialNodePerm_B {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin (B n).rank)) :
     ¬ (B n).IsSpecialNodePerm σ := fun h =>
   not_isSpecialNodePerm_C hn σ
@@ -204,12 +210,12 @@ theorem not_isSpecialNodePerm_B {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin (
       exact (congrFun₂ (cartanMatrix_C n) (σ i) (σ j)).trans
         ((hT _ _).trans (e.trans ((hT j i).symm.trans (congrFun₂ (cartanMatrix_C n) j i).symm)))⟩
 
-/-- **A valid Dynkin type admits a special node permutation exactly when it is `B₂`, `F₄` or
-`G₂`.**
+/-- *A valid Dynkin type admits a special node permutation exactly when it is $`B_2`, $`F_4` or
+$`G_2`.*
 
 These are the three types whose finite groups of Lie type include a Suzuki--Ree family: the special
-isogeny of `B₂` in characteristic two gives `²B₂`, that of `G₂` in characteristic three gives `²G₂`,
-and that of `F₄` in characteristic two gives `²F₄` and the Tits group. -/
+isogeny of $`B_2` in characteristic two gives $`{}^2B_2`, that of $`G_2` in characteristic three
+gives $`{}^2G_2`, and that of $`F_4` in characteristic two gives $`{}^2F_4` and the Tits group. -/
 theorem exists_isSpecialNodePerm_iff {t : DynkinType} (ht : t.Valid) :
     (∃ σ : Equiv.Perm (Fin t.rank), t.IsSpecialNodePerm σ) ↔ t = B 2 ∨ t = F4 ∨ t = G2 := by
   constructor
@@ -234,12 +240,12 @@ theorem exists_isSpecialNodePerm_iff {t : DynkinType} (ht : t.Valid) :
 
 /-! ### Rigidity
 
-Each of `B₂`, `F₄` and `G₂` has a trivial diagram automorphism group, in the strong sense that the
-identity is the only permutation of its nodes preserving its standard Cartan matrix. Since the
+Each of $`B_2`, $`F_4` and $`G_2` has a trivial diagram automorphism group, in the strong sense that
+the identity is the only permutation of its nodes preserving its standard Cartan matrix. Since the
 composite of one special node permutation with the inverse of another preserves the Cartan matrix,
 uniqueness follows. -/
 
-/-- **A valid Dynkin type has at most one special node permutation.** Thus its numbered-node
+/-- *A valid Dynkin type has at most one special node permutation.* Thus its numbered-node
 permutation, and hence its root-subgroup indexing datum, is canonical whenever it exists. -/
 theorem IsSpecialNodePerm.unique {t : DynkinType} (ht : t.Valid)
     {σ τ : Equiv.Perm (Fin t.rank)} (hσ : t.IsSpecialNodePerm σ) (hτ : t.IsSpecialNodePerm τ) :
@@ -252,8 +258,8 @@ theorem IsSpecialNodePerm.unique {t : DynkinType} (ht : t.Valid)
   rw [← one_mul σ, ← mul_inv_cancel τ, mul_assoc, hmul, mul_one]
 
 /-- A special node permutation of a valid type is an involution, because its inverse is one too and
-there is only one. This is the node-level shadow of `τ ^ 2 = Frob_p`, whose square acts trivially on
-the numbering and only raises the root-subgroup parameters to the power `p`. -/
+there is only one. This is the node-level shadow of $`\tau^2 = \operatorname{Frob}_p`, whose square
+acts trivially on the numbering and only raises the root-subgroup parameters to the power $`p`. -/
 theorem IsSpecialNodePerm.sq_eq_one {t : DynkinType} (ht : t.Valid)
     {σ : Equiv.Perm (Fin t.rank)} (h : t.IsSpecialNodePerm σ) : σ ^ 2 = 1 := by
   have hinv : σ = σ⁻¹ := IsSpecialNodePerm.unique ht h h.inv
@@ -278,7 +284,7 @@ theorem IsSpecialNodePerm.submatrix_cartanMatrix_ne {t : DynkinType} (ht : t.Val
 /-! ### The prime attached to a special node permutation -/
 
 /-- The lengths a special node permutation exchanges multiply to the common long length, once the
-type is known to take the value `p` on its long nodes and `1` on its short ones. -/
+type is known to take the value {lean}`p` on its long nodes and $`1` on its short ones. -/
 private theorem rootLength_mul_rootLength_of_two_valued {t : DynkinType}
     {σ : Equiv.Perm (Fin t.rank)} (h : t.IsSpecialNodePerm σ) {p : ℤ}
     (hL : ∀ i, t.IsLongSimpleRoot i → t.rootLength i = p)
@@ -288,12 +294,13 @@ private theorem rootLength_mul_rootLength_of_two_valued {t : DynkinType}
   · rw [hL i hi, hS _ fun hc => (h.isLongSimpleRoot_apply i).mp hc hi, mul_one]
   · rw [hS i hi, hL _ ((h.isLongSimpleRoot_apply i).mpr hi), one_mul]
 
-/-- **The two squared root lengths that a special node permutation exchanges multiply to a prime,
-namely `2` for `B₂` and `F₄` and `3` for `G₂`.**
+/-- *The two squared root lengths that a special node permutation exchanges multiply to a prime,
+namely $`2` for $`B_2` and $`F_4` and $`3` for $`G_2`.*
 
 That prime is the characteristic in which the corresponding special isogeny exists: the isogeny
-raises a root-subgroup parameter to the power `1` on a long node and to the power `p` on a short
-one, so either composite of the two exponents is `p`, and its square is the `p`-power Frobenius. -/
+raises a root-subgroup parameter to the power $`1` on a long node and to the power $`p` on a short
+one, so either composite of the two exponents is $`p`, and its square is the $`p`-power Frobenius.
+-/
 theorem exists_prime_rootLength_mul_rootLength {t : DynkinType} (ht : t.Valid)
     {σ : Equiv.Perm (Fin t.rank)} (h : t.IsSpecialNodePerm σ) :
     ∃ p : ℕ, p.Prime ∧ (p = 2 ∨ p = 3) ∧

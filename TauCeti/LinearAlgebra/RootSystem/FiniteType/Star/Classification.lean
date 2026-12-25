@@ -10,14 +10,17 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classical
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
 import TauCeti.LinearAlgebra.RootSystem.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of finite three-arm stars
 
-The fork bound in `TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic` restricts an ordered
-three-arm star of finite type to the shapes underlying `A`, `D`, `E₆`, `E₇`, and `E₈`.
-This file identifies each surviving model star with its standard Cartan matrix and proves the
-converse, completing the classification of the model stars themselves.
+The fork bound in {module}`TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic` restricts an
+ordered three-arm star of finite type to the shapes underlying $`A`, $`D`, $`E_6`, $`E_7`, and
+$`E_8`. This file identifies each surviving model star with its standard Cartan matrix and proves
+the converse, completing the classification of the model stars themselves.
 
 This is the simply-laced fork assembly step of the classification of finite-type Cartan matrices.
 Extracting such a star from an arbitrary connected finite-type diagram remains part of the
@@ -25,23 +28,23 @@ assembly of the full Cartan--Killing classification.
 
 ## Main definitions
 
-* `TauCeti.StarHasCartanType`: a star whose Cartan matrix agrees with a standard Dynkin Cartan
-  matrix after simultaneously relabelling its rows and columns.
+* {forward}`TauCeti.StarHasCartanType`: a star whose Cartan matrix agrees with a standard Dynkin
+  Cartan matrix after simultaneously relabelling its rows and columns.
 
 ## Main results
 
-* `TauCeti.isFiniteType_starCartanMatrix_three_iff`: the ordered finite stars are precisely the
-  `A`, `D`, and exceptional `E` shapes.
-* `TauCeti.starHasCartanType_D`, `TauCeti.starHasCartanType_E6`,
-  `TauCeti.starHasCartanType_E7`, `TauCeti.starHasCartanType_E8`: the non-chain shapes carry the
-  indicated standard Cartan types.
-* `TauCeti.IsFiniteType.existsUnique_dynkinType_of_star`: a finite star whose three arms are
-  nonempty carries a unique valid Dynkin type.
+* {forward}`TauCeti.isFiniteType_starCartanMatrix_three_iff`: the ordered finite stars are precisely
+  the $`A`, $`D`, and exceptional $`E` shapes.
+* {forward}`TauCeti.starHasCartanType_D`, {forward}`TauCeti.starHasCartanType_E6`,
+  {forward}`TauCeti.starHasCartanType_E7`, {forward}`TauCeti.starHasCartanType_E8`: the non-chain
+  shapes carry the indicated standard Cartan types.
+* {forward}`TauCeti.IsFiniteType.existsUnique_dynkinType_of_star`: a finite star whose three arms
+  are nonempty carries a unique valid Dynkin type.
 
 ## References
 
-The classification follows N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI,
-§4, and J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §11.4.
+The classification follows N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI,
+§4, and J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §11.4.
 -/
 
 public section
@@ -258,9 +261,10 @@ private theorem isFiniteType_starCartanMatrix_one_two_four :
   exact (DynkinType.cartanMatrix_E8 ▸ DynkinType.isFiniteType_cartanMatrix_E8).submatrix
     (starIndexEquivE 4).injective
 
-/-- An ordered three-arm star is of finite type exactly for the `A`, `D`, and exceptional `E`
-shapes. Arm lengths count vertices beyond the centre, so an empty first arm gives an `A`-chain,
-`![1, 1, c]` gives `D`, and `![1, 2, 2]`, `![1, 2, 3]`, `![1, 2, 4]` give `E₆`, `E₇`, `E₈`.
+/-- An ordered three-arm star is of finite type exactly for the $`A`, $`D`, and exceptional $`E`
+shapes. Arm lengths count vertices beyond the centre, so an empty first arm gives an $`A`-chain,
+{lean}`![1, 1, c]` gives $`D`, and {lean}`![1, 2, 2]`, {lean}`![1, 2, 3]`, {lean}`![1, 2, 4]` give
+$`E_6`, $`E_7`, $`E_8`.
 
 The forward implication is the fork bound. For the converse, the explicit reindexings above
 identify every surviving model with a principal submatrix of its standard Cartan matrix. -/
@@ -284,21 +288,21 @@ open DynkinType
 
 variable {α β : Type*} [DecidableEq α] [DecidableEq β] {ℓ : α → ℕ} {t : DynkinType}
 
-/-- The star with arms `ℓ` **has Cartan type `t`** when its vertices can be relabelled by the
-Bourbaki indices `Fin t.rank` so that its Cartan matrix becomes the standard one of type `t`.
-The same relabelling is applied simultaneously to rows and columns. -/
+/-- The star with arms {lean}`ℓ` *has Cartan type {lean}`t`* when its vertices can be relabelled by
+the Bourbaki indices {lean}`Fin t.rank` so that its Cartan matrix becomes the standard one of type
+{lean}`t`. The same relabelling is applied simultaneously to rows and columns. -/
 def StarHasCartanType (ℓ : α → ℕ) (t : DynkinType) : Prop :=
   ∃ e : StarIndex ℓ ≃ Fin t.rank,
     ∀ v w, starCartanMatrix ℓ v w = t.cartanMatrix (e v) (e w)
 
-/-- Having Cartan type `t`, unfolded to the simultaneous relabelling it asserts to exist. This is
-the interface through which consumers build and destructure `TauCeti.StarHasCartanType`. -/
+/-- Having Cartan type {lean}`t`, unfolded to the simultaneous relabelling it asserts to exist. This
+is the interface through which consumers build and destructure {name}`TauCeti.StarHasCartanType`. -/
 lemma starHasCartanType_iff (ℓ : α → ℕ) (t : DynkinType) :
     StarHasCartanType ℓ t ↔ ∃ e : StarIndex ℓ ≃ Fin t.rank,
       ∀ v w, starCartanMatrix ℓ v w = t.cartanMatrix (e v) (e w) :=
   Iff.rfl
 
-/-- Having Cartan type `t`, expressed as a reindexing of matrices rather than entrywise. -/
+/-- Having Cartan type {lean}`t`, expressed as a reindexing of matrices rather than entrywise. -/
 lemma starHasCartanType_iff_reindex (ℓ : α → ℕ) (t : DynkinType) :
     StarHasCartanType ℓ t ↔
       ∃ e : StarIndex ℓ ≃ Fin t.rank, (starCartanMatrix ℓ).reindex e e = t.cartanMatrix := by
@@ -339,47 +343,48 @@ private lemma starHasCartanType_of_eq_submatrix (e : StarIndex ℓ ≃ Fin t.ran
     (h : starCartanMatrix ℓ = t.cartanMatrix.submatrix e e) : StarHasCartanType ℓ t :=
   (starHasCartanType_iff ℓ t).mpr ⟨e, fun v w ↦ by rw [h, Matrix.submatrix_apply]⟩
 
-/-! ### The fork `(1, 1, c)` and type `D` -/
+/-! ### The fork $`(1, 1, c)` and type {name}`D` -/
 
-/-- **The fork of type `D`.** The star with arms of one, one and `c` vertices has Cartan type
-`D (c + 3)`. When `1 ≤ c`, the branch node is Bourbaki index `c`, the two leaves of the fork are
-`c + 1` and `c + 2`, and the long arm is the chain `c - 1, …, 0`. When `c = 0`, the third arm is
-empty and the same formula identifies the resulting chain with the degenerate type `D 3`. -/
+/-- *The fork of type {name}`D`.* The star with arms of one, one and {lean}`c` vertices has Cartan
+type {lean}`D (c + 3)`. When $`1 \le c`, the branch node is Bourbaki index {lean}`c`, the two leaves
+of the fork are $`c + 1` and $`c + 2`, and the long arm is the chain $`c - 1, \ldots, 0`. When
+$`c = 0`, the third arm is empty and the same formula identifies the resulting chain with the
+degenerate type {lean}`D 3`. -/
 theorem starHasCartanType_D (c : ℕ) :
     StarHasCartanType (![1, 1, c] : Fin 3 → ℕ) (D (c + 3)) := by
   apply starHasCartanType_of_eq_submatrix (starIndexEquivD c)
   rw [cartanMatrix_D]
   exact starCartanMatrix_one_one_eq_submatrix_D c
 
-/-! ### The exceptional shapes `(1, 2, c)` and the types `E₆`, `E₇`, `E₈` -/
+/-! ### The exceptional shapes $`(1, 2, c)` and the types $`E_6`, $`E_7`, $`E_8` -/
 
-/-- **Type `E₆`.** The star with arms of one, two and two vertices has Cartan type `E₆`. -/
+/-- *Type $`E_6`.* The star with arms of one, two and two vertices has Cartan type $`E_6`. -/
 theorem starHasCartanType_E6 : StarHasCartanType (![1, 2, 2] : Fin 3 → ℕ) E6 := by
   apply starHasCartanType_of_eq_submatrix (starIndexEquivE 2)
   rw [cartanMatrix_E6]
   exact starCartanMatrix_one_two_two_eq_submatrix_E6
 
-/-- **Type `E₇`.** The star with arms of one, two and three vertices has Cartan type `E₇`. -/
+/-- *Type $`E_7`.* The star with arms of one, two and three vertices has Cartan type $`E_7`. -/
 theorem starHasCartanType_E7 : StarHasCartanType (![1, 2, 3] : Fin 3 → ℕ) E7 := by
   apply starHasCartanType_of_eq_submatrix (starIndexEquivE 3)
   rw [cartanMatrix_E7]
   exact starCartanMatrix_one_two_three_eq_submatrix_E7
 
-/-- **Type `E₈`.** The star with arms of one, two and four vertices has Cartan type `E₈`. -/
+/-- *Type $`E_8`.* The star with arms of one, two and four vertices has Cartan type $`E_8`. -/
 theorem starHasCartanType_E8 : StarHasCartanType (![1, 2, 4] : Fin 3 → ℕ) E8 := by
   apply starHasCartanType_of_eq_submatrix (starIndexEquivE 4)
   rw [cartanMatrix_E8]
   exact starCartanMatrix_one_two_four_eq_submatrix_E8
 
-/-- **The classification of the three-armed forks of finite type.** A finite star with three
+/-- *The classification of the three-armed forks of finite type.* A finite star with three
 nonempty arms has a unique valid Cartan type: exactly one valid standard Cartan matrix agrees with
 the star after simultaneously relabelling its rows and columns.
 
-The fork bound leaves the shapes `(1, 1, c)`, `(1, 2, 2)`, `(1, 2, 3)`, and `(1, 2, 4)` after the
-arms are sorted. The theorems `TauCeti.starHasCartanType_D`, `TauCeti.starHasCartanType_E6`,
-`TauCeti.starHasCartanType_E7`, and `TauCeti.starHasCartanType_E8` identify those shapes as `D` or
-one of the exceptional `E` types. Uniqueness follows from
-`TauCeti.DynkinType.eq_of_valid_of_forall_eq`. -/
+The fork bound leaves the shapes $`(1, 1, c)`, $`(1, 2, 2)`, $`(1, 2, 3)`, and $`(1, 2, 4)` after
+the arms are sorted. The theorems {name}`TauCeti.starHasCartanType_D`,
+{name}`TauCeti.starHasCartanType_E6`, {name}`TauCeti.starHasCartanType_E7`, and
+{name}`TauCeti.starHasCartanType_E8` identify those shapes as {name}`D` or one of the exceptional
+$`E` types. Uniqueness follows from {name}`TauCeti.DynkinType.eq_of_valid_of_forall_eq`. -/
 theorem IsFiniteType.existsUnique_dynkinType_of_star {ℓ : Fin 3 → ℕ} (hℓ : ∀ i, ℓ i ≠ 0)
     (h : IsFiniteType (starCartanMatrix ℓ)) :
     ∃! t : DynkinType, t.Valid ∧ StarHasCartanType ℓ t := by

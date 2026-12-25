@@ -7,32 +7,38 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 public import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Weyl action on the group algebra of a weight space
 
-The Weyl group of a root pairing acts on the integral group algebra `ℤ[M]` of the weight space by
-ring automorphisms through the exponents, `w • e^x = e^{w x}`. This is Mathlib's
-`AddMonoidAlgebra.comapMulSemiringAction` for the linear action of `P.weylGroup` on `M`, which
-Mathlib leaves a definition; this file registers it as an instance, so that
-`AddMonoidAlgebra.coeff_comapSMul` and `AddMonoidAlgebra.comapSMul_single` compute it and its
-fixed points form the subring `FixedPoints.subring`.
+The Weyl group of a root pairing acts on the integral group algebra $`\mathbb{Z}[M]` of the weight
+space by ring automorphisms through the exponents, $`w \cdot e^x = e^{w x}`. This is Mathlib's
+{name}`AddMonoidAlgebra.comapMulSemiringAction` for the linear action of the Weyl group
+{name}`RootPairing.weylGroup` on $`M`, which Mathlib leaves a definition; this file registers it
+as an instance, so that
+{name}`AddMonoidAlgebra.coeff_comapSMul` and {name}`AddMonoidAlgebra.comapSMul_single` compute it
+and its fixed points form the subring {name}`FixedPoints.subring`.
 
 ## Main definitions
 
-* `RootPairing.weylGroupMulSemiringAction`: the instance
-  `MulSemiringAction P.weylGroup (AddMonoidAlgebra ℤ M)`.
-* `TauCeti.twistedWeylReindex`: the action twisted by a translation, `f ↦ e^c · (w • f)`, as a
-  `ℤ`-linear map. With `c = wρ - ρ` it is the reindexing along the dot action.
+* {forward}`RootPairing.weylGroupMulSemiringAction`: the {name}`MulSemiringAction` instance of
+  {name}`RootPairing.weylGroup` on {name}`AddMonoidAlgebra` $`\mathbb{Z}` $`M`.
+* {forward}`TauCeti.twistedWeylReindex`: the action twisted by a translation,
+  $`f \mapsto e^c \cdot (w \cdot f)`, as a $`\mathbb{Z}`-linear map. With $`c = w\rho - \rho` it is
+  the reindexing along the dot action.
 
 ## Main results
 
-* `RootPairing.weylGroup_ofIdx_smul_eq_mapDomainRingEquiv`: the reflection at a root index `i`
-  acts by the domain reindexing along `P.reflection i`, the form used by the Demazure operators.
-* `RootPairing.mapDomainRingEquiv_reflection_mapDomain_smul`: over any coefficient semiring,
-  reindexing along `w` and then along the reflection `sᵢ` is reindexing along `sᵢ w`.
-* `TauCeti.twistedWeylReindex_mul_of_smul_eq`: the twisted reindexing at `w` is linear over the
-  elements fixed by `w`.
+* {forward}`RootPairing.weylGroup_ofIdx_smul_eq_mapDomainRingEquiv`: the reflection at a root index
+  $`i` acts by the domain reindexing along {name}`RootPairing.reflection` $`i` of $`P`, the form
+  used by the Demazure operators.
+* {forward}`RootPairing.mapDomainRingEquiv_reflection_mapDomain_smul`: over any coefficient
+  semiring, reindexing along $`w` and then along the reflection $`s_i` is reindexing along $`s_i w`.
+* {forward}`TauCeti.twistedWeylReindex_mul_of_smul_eq`: the twisted reindexing at $`w` is linear
+  over the elements fixed by $`w`.
 -/
 
 public section
@@ -45,20 +51,20 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 
 namespace RootPairing
 
-/-- The Weyl group acts on `ℤ[M]` by ring automorphisms through the exponents,
-`w • e^x = e^{w x}`: this is Mathlib's `AddMonoidAlgebra.comapMulSemiringAction` for the linear
-action of `P.weylGroup` on `M`, registered here as the global instance.
+/-- The Weyl group acts on $`\mathbb{Z}[M]` by ring automorphisms through the exponents,
+$`w \cdot e^x = e^{w x}`: this is Mathlib's {name}`AddMonoidAlgebra.comapMulSemiringAction` for the
+linear action of {lean}`P.weylGroup` on {lean}`M`, registered here as the global instance.
 
-Mathlib does not make `AddMonoidAlgebra.comapMulSemiringAction` an instance because a group that
-also acts on the coefficients would give a second, coefficientwise action on the group algebra. A
-competing coefficientwise instance here would need an action of `P.weylGroup` on `ℤ`, which no
-instance provides. -/
+Mathlib does not make {name}`AddMonoidAlgebra.comapMulSemiringAction` an instance because a group
+that also acts on the coefficients would give a second, coefficientwise action on the group algebra.
+A competing coefficientwise instance here would need an action of {lean}`P.weylGroup` on
+$`\mathbb{Z}`, which no instance provides. -/
 noncomputable instance weylGroupMulSemiringAction :
     MulSemiringAction P.weylGroup (AddMonoidAlgebra ℤ M) :=
   AddMonoidAlgebra.comapMulSemiringAction
 
-/-- The reflection at a root index `i` (not necessarily simple) acts on `ℤ[M]` by the domain
-reindexing along `P.reflection i`, the form used by the Demazure operators. -/
+/-- The reflection at a root index {lean}`i` (not necessarily simple) acts on $`\mathbb{Z}[M]` by
+the domain reindexing along {lean}`P.reflection i`, the form used by the Demazure operators. -/
 lemma weylGroup_ofIdx_smul_eq_mapDomainRingEquiv (i : ι) (f : AddMonoidAlgebra ℤ M) :
     weylGroup.ofIdx P i • f =
       AddMonoidAlgebra.mapDomainRingEquiv ℤ (P.reflection i).toAddEquiv f := by
@@ -68,7 +74,7 @@ lemma weylGroup_ofIdx_smul_eq_mapDomainRingEquiv (i : ι) (f : AddMonoidAlgebra 
     LinearEquiv.coe_addEquiv_apply]
 
 variable {P} in
-/-- Reindexing along `w` and then along `sᵢ` is reindexing along `sᵢ w`, for the domain
+/-- Reindexing along {lean}`w` and then along $`s_i` is reindexing along $`s_i w`, for the domain
 reindexings of a group algebra over any coefficient semiring. -/
 @[simp]
 theorem mapDomainRingEquiv_reflection_mapDomain_smul {S : Type*} [Semiring S]
@@ -85,21 +91,23 @@ end RootPairing
 
 namespace TauCeti
 
-/-- The Weyl action `w •` twisted by the translation `e^c`, `f ↦ e^c · (w • f)`. With
-`c = wρ - ρ` it is the reindexing of `ℤ[M]` along the dot action `w ⬝ x = w(x + ρ) - ρ`,
-under which the alternating elements transform by the sign. The translation is a parameter so that
-the same map serves a root datum, where `ρ` need not be a weight but `ρ - wρ` is. -/
+/-- The Weyl action $`w \cdot` twisted by the translation $`e^c`,
+$`f \mapsto e^c \cdot (w \cdot f)`. With $`c = w\rho - \rho` it is the reindexing of
+$`\mathbb{Z}[M]` along the dot action $`w \cdot x = w(x + \rho) - \rho`, under which the alternating
+elements transform by the sign. The translation is a parameter so that the same map serves a root
+datum, where $`\rho` need not be a weight but $`\rho - w\rho` is. -/
 noncomputable def twistedWeylReindex (c : M) (w : P.weylGroup) :
     AddMonoidAlgebra ℤ M →ₗ[ℤ] AddMonoidAlgebra ℤ M :=
   LinearMap.mulLeft ℤ (AddMonoidAlgebra.single c 1) ∘ₗ
     (AddMonoidAlgebra.comapDomAlgAut ℤ M P.weylGroup w).toLinearMap
 
-/-- The defining formula of `TauCeti.twistedWeylReindex`. -/
+/-- The defining formula of {name}`TauCeti.twistedWeylReindex`. -/
 lemma twistedWeylReindex_apply (c : M) (w : P.weylGroup) (f : AddMonoidAlgebra ℤ M) :
     twistedWeylReindex P c w f = AddMonoidAlgebra.single c 1 * (w • f) := by
   simp [twistedWeylReindex, AddMonoidAlgebra.comapSMul_def]
 
-/-- The coefficient of `e^c · (w • f)` at `y` is the coefficient of `f` at `w⁻¹ (y - c)`. -/
+/-- The coefficient of $`e^c \cdot (w \cdot f)` at {lean}`y` is the coefficient of {lean}`f` at
+$`w^{-1} (y - c)`. -/
 @[simp]
 lemma coeff_twistedWeylReindex (c : M) (w : P.weylGroup) (f : AddMonoidAlgebra ℤ M) (y : M) :
     (twistedWeylReindex P c w f).coeff y = f.coeff (w⁻¹ • (y - c)) := by
@@ -107,8 +115,8 @@ lemma coeff_twistedWeylReindex (c : M) (w : P.weylGroup) (f : AddMonoidAlgebra �
     AddMonoidAlgebra.coeff_comapSMul, sub_eq_neg_add]
 
 variable {P} in
-/-- **The twisted reindexing at `w` is linear over the elements fixed by `w`**:
-`e^c · (w • (g f)) = g · e^c · (w • f)` when `w • g = g`. -/
+/-- *The twisted reindexing at {lean}`w` is linear over the elements fixed by {lean}`w`*:
+$`e^c \cdot (w \cdot (g f)) = g \cdot e^c \cdot (w \cdot f)` when $`w \cdot g = g`. -/
 theorem twistedWeylReindex_mul_of_smul_eq {g : AddMonoidAlgebra ℤ M} {w : P.weylGroup}
     (hg : w • g = g) (c : M) (f : AddMonoidAlgebra ℤ M) :
     twistedWeylReindex P c w (g * f) = g * twistedWeylReindex P c w f := by

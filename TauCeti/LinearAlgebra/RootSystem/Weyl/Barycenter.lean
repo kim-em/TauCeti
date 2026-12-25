@@ -8,41 +8,45 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.LinearAlgebra.RootSystem.Irreducible
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl-fixed weights and the barycentre of a Weyl orbit
 
-In a root system the coroots span the coweight space, so a weight killed by every coroot is `0`.
-A weight fixed by a reflection `s_α` is killed by the coroot `α^∨`, so the only weight fixed by
-the whole Weyl group `W` is `0`. Applied to the sum of a Weyl orbit, counted with multiplicity,
-this says that every orbit has barycentre `0`:
+In a root system the coroots span the coweight space, so a weight killed by every coroot is $`0`. A
+weight fixed by a reflection $`s_{\alpha}` is killed by the coroot $`\alpha^\vee`, so the only
+weight fixed by the whole Weyl group $`W` is $`0`. Applied to the sum of a Weyl orbit, counted with
+multiplicity, this says that every orbit has barycentre $`0`:
 
-`∑_{w ∈ W} w x = 0`.
+$`\sum_{w \in W} w x = 0`.
 
-Over a linearly ordered field it follows that `0` lies in the convex hull of every Weyl orbit
-`W x`. This is the premise under which the convexity of Lakshmibai–Seshadri paths,
-`π(t) ∈ t · Conv(W λ)`, gives the unscaled containment `π(t) ∈ Conv(W λ)` for `0 ≤ t ≤ 1`; see
-`TauCeti/RepresentationTheory/LSPath/ConvexHull.lean`.
+Over a linearly ordered field it follows that $`0` lies in the convex hull of every Weyl orbit
+$`W x`. This is the premise under which the convexity of Lakshmibai–Seshadri paths,
+$`\pi(t) \in t \cdot \operatorname{Conv}(W \lambda)`, gives the unscaled containment
+$`\pi(t) \in \operatorname{Conv}(W \lambda)` for $`0 \le t \le 1`; see
+{module -checked}`TauCeti.RepresentationTheory.LSPath.ConvexHull`.
 
 The spanning hypothesis is what makes the barycentre vanish. For a root pairing whose coroots do
-not span, such as one of a reductive group with a nontrivial centre, a nonzero weight `x` killed
-by every coroot is fixed by `W`, its orbit is `{x}`, and `0` is not in its convex hull.
+not span, such as one of a reductive group with a nontrivial centre, a nonzero weight $`x` killed
+by every coroot is fixed by $`W`, its orbit is $`\{x\}`, and $`0` is not in its convex hull.
 
 ## Main results
 
-* `RootPairing.eq_zero_of_forall_reflection_apply_eq_self`: a weight of a root system fixed by
-  every reflection is `0`.
-* `RootPairing.eq_zero_of_forall_weylGroup_smul_eq_self`: a weight of a root system fixed by the
-  Weyl group is `0`.
-* `RootPairing.sum_weylGroup_smul_eq_zero`: the Weyl translates of a weight sum to `0`.
-* `RootPairing.zero_mem_convexHull_orbit_weylGroup`: `0` lies in the convex hull of every Weyl
-  orbit of a root system with a finite Weyl group over a linearly ordered field. The Weyl group
-  of a root system with finitely many roots is finite, by `RootPairing.finite_weylGroup`.
+* {forward}`RootPairing.eq_zero_of_forall_reflection_apply_eq_self`: a weight of a root system fixed
+  by every reflection is $`0`.
+* {forward}`RootPairing.eq_zero_of_forall_weylGroup_smul_eq_self`: a weight of a root system fixed
+  by the Weyl group is $`0`.
+* {forward}`RootPairing.sum_weylGroup_smul_eq_zero`: the Weyl translates of a weight sum to $`0`.
+* {forward}`RootPairing.zero_mem_convexHull_orbit_weylGroup`: $`0` lies in the convex hull of every
+  Weyl orbit of a root system with a finite Weyl group over a linearly ordered field. The Weyl group
+  of a root system with finitely many roots is finite, by {name}`RootPairing.finite_weylGroup`.
 
 ## References
 
-* N. Bourbaki, *Lie groups and Lie algebras*, Chapters 4–6, Chapter VI, §1.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* N. Bourbaki, _Lie groups and Lie algebras_, Chapters 4–6, Chapter VI, §1.
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, §4.
 -/
 
@@ -60,20 +64,20 @@ variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N
   (P : RootPairing ι R M N) [P.IsRootSystem] [NeZero (2 : R)] [IsDomain R]
   [Module.IsTorsionFree R M] {x : M}
 
-/-- A weight of a root system fixed by every reflection `s_α` is `0`: it is killed by every
-coroot `α^∨`, and the coroots span. -/
+/-- A weight of a root system fixed by every reflection $`s_{\alpha}` is $`0`: it is killed by every
+coroot $`\alpha^\vee`, and the coroots span. -/
 theorem eq_zero_of_forall_reflection_apply_eq_self (h : ∀ i, P.reflection i x = x) : x = 0 := by
   refine P.eq_zero_iff_forall_coroot'_eq_zero.2 fun i ↦ ?_
   have hi := h i
   rw [reflection_apply, sub_eq_self] at hi
   exact (smul_eq_zero.1 hi).resolve_right (P.ne_zero i)
 
-/-- A weight of a root system fixed by the Weyl group is `0`. -/
+/-- A weight of a root system fixed by the Weyl group is $`0`. -/
 theorem eq_zero_of_forall_weylGroup_smul_eq_self (h : ∀ w : P.weylGroup, w • x = x) : x = 0 :=
   P.eq_zero_of_forall_reflection_apply_eq_self fun i ↦ by
     simpa using h (weylGroup.ofIdx P i)
 
-/-- The Weyl translates of a weight of a root system, counted with multiplicity, sum to `0`: the
+/-- The Weyl translates of a weight of a root system, counted with multiplicity, sum to $`0`: the
 sum is fixed by the Weyl group. -/
 theorem sum_weylGroup_smul_eq_zero [Fintype P.weylGroup] (x : M) :
     ∑ w : P.weylGroup, w • x = 0 :=
@@ -90,9 +94,9 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
   [AddCommGroup M] [Module 𝕜 M] [AddCommGroup N] [Module 𝕜 N]
   (P : RootPairing ι 𝕜 M N) [P.IsRootSystem] [Finite P.weylGroup]
 
-/-- **The barycentre of a Weyl orbit is `0`.** For a root system with a finite Weyl group over a
-linearly ordered field, `0` lies in the convex hull of the Weyl orbit `W x` of every weight `x`:
-it is the average of the Weyl translates of `x`. -/
+/-- *The barycentre of a Weyl orbit is $`0`.* For a root system with a finite Weyl group over a
+linearly ordered field, $`0` lies in the convex hull of the Weyl orbit $`W x` of every weight
+{lean}`x`: it is the average of the Weyl translates of {lean}`x`. -/
 theorem zero_mem_convexHull_orbit_weylGroup (x : M) :
     (0 : M) ∈ convexHull 𝕜 (MulAction.orbit P.weylGroup x) := by
   let := Fintype.ofFinite P.weylGroup

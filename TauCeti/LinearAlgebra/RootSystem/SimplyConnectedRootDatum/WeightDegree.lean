@@ -7,41 +7,46 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Height
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height degree of pinned integral weights
 
-The pinned rational root system of a valid Dynkin type has the simple roots as a basis of its
-weight space. Summing the coordinates in this basis gives a rational-valued degree on integral
-weights. This file packages that functional as `TauCeti.DynkinType.weightDegree` and identifies
-its value on the weights of Geck's defining representation.
+The pinned rational root system of a valid Dynkin type has the simple roots as a basis of its weight
+space. Summing the coordinates in this basis gives a rational-valued degree on integral weights.
+This file packages that functional as {forward}`TauCeti.DynkinType.weightDegree` and identifies its
+value on the weights of Geck's defining representation.
 
-On the coordinate indexed by a root `alpha`, `TauCeti.DynkinType.geckWeight` is the vector of
-Cartan pairings of `alpha` against the numbered simple coroots. In the pinned fundamental-weight
-coordinates this is the root itself. Its degree is therefore the height of `alpha`; in particular,
-it is positive on every positive root and sends each simple-root Cartan row to one. These are the
-facts needed to order a finite weight basis so that positive root subgroups act by upper
-unitriangular matrices, the triangular input to the Borel component of a pinning.
+On the coordinate indexed by a root $`\alpha`, {name}`TauCeti.DynkinType.geckWeight` is the vector
+of Cartan pairings of $`\alpha` against the numbered simple coroots. In the pinned
+fundamental-weight coordinates this is the root itself. Its degree is therefore the height of
+$`\alpha`; in particular, it is positive on every positive root and sends each simple-root Cartan
+row to one. These are the facts needed to order a finite weight basis so that positive root
+subgroups act by upper unitriangular matrices, the triangular input to the Borel component of a
+pinning.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.weightDegree`: the simple-root height functional on integral weights.
+* {forward}`TauCeti.DynkinType.weightDegree`: the simple-root height functional on integral weights.
 
 ## Main results
 
-* `TauCeti.DynkinType.weightDegree_geckWeight_inr`: the degree of a root coordinate is its root
-  height.
-* `TauCeti.DynkinType.weightDegree_geckWeight_inr_pos`: positive-root coordinates have positive
-  degree.
-* `TauCeti.DynkinType.weightDegree_root_pos_iff`, `TauCeti.DynkinType.weightDegree_root_neg_iff`:
-  a root has positive, respectively negative, degree exactly when it is positive, respectively
-  negative.
-* `TauCeti.DynkinType.weightDegree_cartanMatrix_row`: every simple-root Cartan row has degree one.
+* {forward}`TauCeti.DynkinType.weightDegree_geckWeight_inr`: the degree of a root coordinate is its
+  root height.
+* {forward}`TauCeti.DynkinType.weightDegree_geckWeight_inr_pos`: positive-root coordinates have
+  positive degree.
+* {forward}`TauCeti.DynkinType.weightDegree_root_pos_iff`,
+  {forward}`TauCeti.DynkinType.weightDegree_root_neg_iff`: a root has positive, respectively
+  negative, degree exactly when it is positive, respectively negative.
+* {forward}`TauCeti.DynkinType.weightDegree_cartanMatrix_row`: every simple-root Cartan row has
+  degree one.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 10 and 26.
-* R. W. Carter, *Simple Groups of Lie Type*, Sections 4.4 and 8.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 10 and 26.
+* R. W. Carter, _Simple Groups of Lie Type_, Sections 4.4 and 8.2.
 -/
 
 public section
@@ -52,7 +57,7 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **The simple-root height degree on integral weights of a valid Dynkin type.** An integral
+/-- *The simple-root height degree on integral weights of a valid Dynkin type.* An integral
 weight is first read in the rational weight space, then evaluated by the linear extension of root
 height from the pinned simple-root basis. -/
 def weightDegree : (Fin t.rank → ℤ) →+ ℚ :=
@@ -102,7 +107,7 @@ theorem weightDegree_root_neg_iff {γ : Fin t.numRoots} :
   ⟨fun h => (mem_posRoots_or_mem_negRoots _ _ γ).resolve_left fun hγ =>
     (t.weightDegree_root_pos ht hγ).not_gt h, t.weightDegree_root_neg ht⟩
 
-/-- The integral weight of a root coordinate in Geck's representation, cast to `ℚ`, is the
+/-- The integral weight of a root coordinate in Geck's representation, cast to $`\mathbb{Q}`, is the
 corresponding root of the pinned rational root system. -/
 theorem intCast_geckWeight_inr (k : Fin t.numRoots) :
     (fun i ↦ (t.geckWeight ht (Sum.inr k) i : ℚ)) =
@@ -142,7 +147,7 @@ theorem weightDegree_geckWeight_inl (x : (t.rationalBase ht).support) :
     exact geckWeight_inl t ht x i
   rw [hzero, map_zero]
 
-/-- **Every simple-root Cartan row has degree one.** This is the positive-degree input for each
+/-- *Every simple-root Cartan row has degree one.* This is the positive-degree input for each
 numbered raising generator of the pinned Lie algebra. -/
 @[simp]
 theorem weightDegree_cartanMatrix_row (i : Fin t.rank) :

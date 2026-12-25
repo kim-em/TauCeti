@@ -11,92 +11,108 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.Algebra.Lie.Presentation.Serre.Injective
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Dimension
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre presentation of the pinned split Lie algebra of a Dynkin type
 
-`TauCeti.DynkinType.lieAlgebra` is the concrete matrix Lie algebra that Geck's construction
-attaches to the pinned root datum of a valid Dynkin type, and `TauCeti.DynkinType.lieBasis` is its
-Chevalley generators numbered by Bourbaki node. `Matrix.ToLieAlgebra ℚ t.cartanMatrixᵀ` is the
+{name}`TauCeti.DynkinType.lieAlgebra` is the concrete matrix Lie algebra that Geck's construction
+attaches to the pinned root datum of a valid Dynkin type, and {name}`TauCeti.DynkinType.lieBasis` is
+its Chevalley generators numbered by Bourbaki node.
+{forward_lean}`Matrix.ToLieAlgebra ℚ (t : TauCeti.DynkinType).cartanMatrix.transpose` is the
 abstract Lie algebra presented by Serre's relations for the same numbered Cartan matrix. This file
-names the homomorphism between them, `TauCeti.DynkinType.serreLift`, and proves that it is an
-isomorphism, `TauCeti.DynkinType.serreLiftEquiv`. Surjectivity holds because the Chevalley
-generators generate the algebra; injectivity is Serre's theorem, which applies because the pinned
-algebra has a nondegenerate Killing form.
+names the homomorphism between them, {forward}`TauCeti.DynkinType.serreLift`, and proves that it is
+an isomorphism, {forward}`TauCeti.DynkinType.serreLiftEquiv`. Surjectivity holds because the
+Chevalley generators generate the algebra; injectivity is Serre's theorem, which applies because the
+pinned algebra has a nondegenerate Killing form.
 
 The two carriers are the two ways a Chevalley--Demazure construction can name its Lie algebra: the
-presentation carries the generators and relations that the Kostant `ℤ`-form is written against,
-while Geck's matrices carry the root system and the nilpotency of the raising generators. The
-named comparison map here specialises the universal map induced by a Lie algebra basis to the
-pinned Dynkin type, without invoking `Classical.choose`.
+presentation carries the generators and relations that the Kostant $`\mathbb{Z}`-form is written
+against, while Geck's matrices carry the root system and the nilpotency of the raising generators.
+The named comparison map here specialises the universal map induced by a Lie algebra basis to the
+pinned Dynkin type, without invoking {name}`Classical.choose`.
 
-The matrix is transposed on the way. `TauCeti.IsSerreSystem` follows Serre's convention
-`⁅Hᵢ, Eⱼ⁆ = CMᵢⱼ Eⱼ`, whereas `LieAlgebra.Basis.lie_h_e` reads `⁅hⱼ, eᵢ⁆ = Aᵢⱼ eᵢ`, so the Cartan
-matrix presenting `TauCeti.DynkinType.lieAlgebra` is `t.cartanMatrixᵀ`. Since `t.cartanMatrixᵀ i j`
-is `t.cartanMatrix j i` definitionally, no reindexing of `Fin t.rank` is involved and the Bourbaki
-numbering is the same on both sides.
+The matrix is transposed on the way. {name}`TauCeti.IsSerreSystem` follows Serre's convention
+$`[H_i, E_j] = CM_{ij} E_j`, whereas {name}`LieAlgebra.Basis.lie_h_e` reads
+$`[h_j, e_i] = A_{ij} e_i`, so the Cartan matrix presenting {name}`TauCeti.DynkinType.lieAlgebra` is
+the transpose of {name}`TauCeti.DynkinType.cartanMatrix` of $`t`. Since
+$`\operatorname{cartanMatrix}(t)^{\mathsf{T}}_{ij}` is
+{forward_lean}`(t : TauCeti.DynkinType).cartanMatrix j i` definitionally, no reindexing of
+{forward_lean}`Fin (t : TauCeti.DynkinType).rank` is involved and the Bourbaki numbering is the same
+on both sides.
 
 Two things the presentation does not know on its own are read off the comparison map. The pinned
 Serre generators are nonzero, and the Cartan generators are even linearly independent, because
 their images are; nothing in Serre's relations says so, and for a matrix that is not a Cartan
 matrix the presented algebra can collapse. And the Chevalley involution of the presentation,
-`TauCeti.serreChevalleyInvolution`, is carried to the concrete signed involution
-`TauCeti.geckChevalleyInvolution` of Geck's algebra.
+{name}`TauCeti.serreChevalleyInvolution`, is carried to the concrete signed involution
+{name}`TauCeti.geckChevalleyInvolution` of Geck's algebra.
 
 Through the isomorphism, a representation of the presented algebra is a representation of
-`TauCeti.DynkinType.lieAlgebra`, and conversely.
+{name}`TauCeti.DynkinType.lieAlgebra`, and conversely.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.SerreLieAlgebra`: the Lie algebra presented by Serre's relations for the
-  pinned Cartan matrix of a Dynkin type.
-* `TauCeti.DynkinType.serreLift`: the homomorphism from it onto the pinned split Lie algebra.
-* `TauCeti.DynkinType.serreLiftEquiv`: the same map as an isomorphism of Lie algebras.
-* `TauCeti.DynkinType.lieEquivOfBasis`: the pinned algebra identified with any rational Killing
-  Lie algebra carrying a Lie algebra basis for the same numbered Cartan matrix.
-* `TauCeti.DynkinType.lieEquivOfIsSerreSystem`: the pinned algebra identified with any rational
-  Lie algebra of dimension `t.rank + t.numRoots` generated by a Serre system for `t.cartanMatrixᵀ`.
+* {forward}`TauCeti.DynkinType.SerreLieAlgebra`: the Lie algebra presented by Serre's relations for
+  the pinned Cartan matrix of a Dynkin type.
+* {forward}`TauCeti.DynkinType.serreLift`: the homomorphism from it onto the pinned split Lie
+  algebra.
+* {forward}`TauCeti.DynkinType.serreLiftEquiv`: the same map as an isomorphism of Lie algebras.
+* {forward}`TauCeti.DynkinType.lieEquivOfBasis`: the pinned algebra identified with any rational
+  Killing Lie algebra carrying a Lie algebra basis for the same numbered Cartan matrix.
+* {forward}`TauCeti.DynkinType.lieEquivOfIsSerreSystem`: the pinned algebra identified with any
+  rational Lie algebra of dimension {forward_lean}`(t : TauCeti.DynkinType).rank + t.numRoots`
+  generated by a Serre system for the transpose of {name}`TauCeti.DynkinType.cartanMatrix` of $`t`.
 
 ## Main results
 
-* `TauCeti.DynkinType.isSerreSystem_lieBasis`: the pinned Chevalley generators satisfy Serre's
-  relations for `t.cartanMatrixᵀ`.
-* `TauCeti.DynkinType.serreLift_surjective`: the pinned split Lie algebra is a quotient of the
-  presentation.
-* `TauCeti.DynkinType.serreLift_injective`: Serre's theorem, the comparison map is injective.
-* `TauCeti.DynkinType.serreLiftEquiv_symm_lieBasis_h` and its companions: the inverse of the
-  presentation on the pinned Chevalley generators.
-* `TauCeti.DynkinType.eq_serreLift`: the comparison map is the only homomorphism sending the Serre
-  generators to the pinned Chevalley generators.
-* `TauCeti.DynkinType.serreE_ne_zero`, `TauCeti.DynkinType.serreF_ne_zero`,
-  `TauCeti.DynkinType.serreH_ne_zero` and `TauCeti.DynkinType.linearIndependent_serreH`: the
-  pinned Serre generators do not collapse.
-* `TauCeti.DynkinType.nontrivial_serreLieAlgebra`: the presented algebra is nontrivial.
-* `TauCeti.DynkinType.serreLift_serreChevalleyInvolution`: the comparison map intertwines the
-  two Chevalley involutions.
+* {forward}`TauCeti.DynkinType.isSerreSystem_lieBasis`: the pinned Chevalley generators satisfy
+  Serre's relations for {forward_lean}`(t : TauCeti.DynkinType).cartanMatrix.transpose`.
+* {forward}`TauCeti.DynkinType.serreLift_surjective`: the pinned split Lie algebra is a quotient of
+  the presentation.
+* {forward}`TauCeti.DynkinType.serreLift_injective`: Serre's theorem, the comparison map is
+  injective.
+* {forward}`TauCeti.DynkinType.serreLiftEquiv_symm_lieBasis_h` and its companions: the inverse of
+  the presentation on the pinned Chevalley generators.
+* {forward}`TauCeti.DynkinType.eq_serreLift`: the comparison map is the only homomorphism sending
+  the Serre generators to the pinned Chevalley generators.
+* {forward}`TauCeti.DynkinType.serreE_ne_zero`, {forward}`TauCeti.DynkinType.serreF_ne_zero`,
+  {forward}`TauCeti.DynkinType.serreH_ne_zero` and
+  {forward}`TauCeti.DynkinType.linearIndependent_serreH`: the pinned Serre generators do not
+  collapse.
+* {forward}`TauCeti.DynkinType.nontrivial_serreLieAlgebra`: the presented algebra is nontrivial.
+* {forward}`TauCeti.DynkinType.serreLift_serreChevalleyInvolution`: the comparison map intertwines
+  the two Chevalley involutions.
 
 ## Implementation notes
 
-Chevalley's construction builds the split reductive group scheme over `ℤ` from a Chevalley basis and
-the Kostant `ℤ`-form of the enveloping algebra; the group scheme itself is not formalised here.
-`TauCeti.serreKostantForm` of `TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/Serre.lean` is that
-Kostant form, written against `Matrix.ToLieAlgebra ℚ CM`; this file pins `CM` to the numbered Cartan
-matrix of a Dynkin type and identifies the presented algebra's image with the concrete carrier
-`TauCeti.DynkinType.lieAlgebra`. The Lie-type indices of the classification of finite simple groups
-reach a Dynkin type through `TauCeti.ValidLieTypeIndex.dynkinType` and
-`TauCeti.ValidLieTypeIndex.dynkinType_valid`.
+Chevalley's construction builds the split reductive group scheme over $`\mathbb{Z}` from a Chevalley
+basis and the Kostant $`\mathbb{Z}`-form of the enveloping algebra; the group scheme itself is not
+formalised here.
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre")}`TauCeti.serreKostantForm`
+of {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre` is that Kostant form,
+written against {name}`Matrix.ToLieAlgebra` over $`\mathbb{Q}` for an integer matrix $`CM`; this
+file pins $`CM` to the numbered Cartan matrix of a Dynkin type and identifies the presented
+algebra's image with the concrete carrier
+{name}`TauCeti.DynkinType.lieAlgebra`. The Lie-type indices of the classification of finite simple
+groups reach a Dynkin type through
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Index")}`TauCeti.ValidLieTypeIndex.dynkinType`
+and
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Index")}`TauCeti.ValidLieTypeIndex.dynkinType_valid`.
 
-The higher Serre relations come from `TauCeti/Algebra/Lie/Presentation/Serre/Basis.lean`, which
-proves them for any `LieAlgebra.Basis` on a Noetherian Lie algebra. The root-string form in
-`TauCeti/Algebra/Lie/Presentation/Serre/Killing.lean` does not apply here: the pinned algebra is
-built over `ℚ`, and Mathlib establishes a trivial radical for Geck's construction only over an
-algebraically closed field.
+The higher Serre relations come from {module}`TauCeti.Algebra.Lie.Presentation.Serre.Basis`, which
+proves them for any {name}`LieAlgebra.Basis` on a Noetherian Lie algebra. The root-string form in
+{module}`TauCeti.Algebra.Lie.Presentation.Serre.Killing` does not apply here: the pinned algebra is
+built over $`\mathbb{Q}`, and Mathlib establishes a trivial radical for Geck's construction only
+over an algebraically closed field.
 
 ## References
 
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965], chapter VI
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
+* {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_], chapter VI
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
 -/
 
 public section
@@ -117,23 +133,23 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-! ## The presented algebra and the comparison map -/
 
-/-- **The Lie algebra presented by Serre's relations for a Dynkin type**, for the pinned Cartan
+/-- *The Lie algebra presented by Serre's relations for a Dynkin type*, for the pinned Cartan
 matrix in the Bourbaki numbering.
 
-The matrix is transposed because `TauCeti.IsSerreSystem` follows Serre's convention
-`⁅Hᵢ, Eⱼ⁆ = CMᵢⱼ Eⱼ`; see the module docstring. Validity of the type is not needed to write the
-presentation down, only to compare it with `TauCeti.DynkinType.lieAlgebra`. -/
+The matrix is transposed because {name}`TauCeti.IsSerreSystem` follows Serre's convention
+$`[H_i, E_j] = CM_{ij} E_j`; see the module docstring. Validity of the type is not needed to write
+the presentation down, only to compare it with {name}`TauCeti.DynkinType.lieAlgebra`. -/
 abbrev SerreLieAlgebra : Type := Matrix.ToLieAlgebra ℚ t.cartanMatrixᵀ
 
-/-- **The pinned Chevalley generators satisfy Serre's relations** for the transposed pinned Cartan
+/-- *The pinned Chevalley generators satisfy Serre's relations* for the transposed pinned Cartan
 matrix. -/
 theorem isSerreSystem_lieBasis :
     IsSerreSystem ℚ t.cartanMatrixᵀ (t.lieBasis ht).h (t.lieBasis ht).e (t.lieBasis ht).f := by
   rw [← t.lieBasis_A_eq ht]
   exact _root_.TauCeti.isSerreSystem_lieBasis (t.lieBasis ht)
 
-/-- **The comparison map from the Serre presentation of a Dynkin type to its pinned split Lie
-algebra**, sending each Serre generator to the Chevalley generator with the same Bourbaki
+/-- *The comparison map from the Serre presentation of a Dynkin type to its pinned split Lie
+algebra*, sending each Serre generator to the Chevalley generator with the same Bourbaki
 number. -/
 def serreLift : t.SerreLieAlgebra →ₗ⁅ℚ⁆ t.lieAlgebra ht :=
   _root_.TauCeti.serreLift (t.isSerreSystem_lieBasis ht)
@@ -150,15 +166,15 @@ def serreLift : t.SerreLieAlgebra →ₗ⁅ℚ⁆ t.lieAlgebra ht :=
     t.serreLift ht (serreF ℚ t.cartanMatrixᵀ i) = (t.lieBasis ht).f i :=
   _root_.TauCeti.serreLift_serreF _ i
 
-/-- **The comparison map is the unique homomorphism sending the Serre generators to the pinned
-Chevalley generators.** -/
+/-- *The comparison map is the unique homomorphism sending the Serre generators to the pinned
+Chevalley generators.* -/
 theorem eq_serreLift {g : t.SerreLieAlgebra →ₗ⁅ℚ⁆ t.lieAlgebra ht}
     (hE : ∀ i, g (serreE ℚ t.cartanMatrixᵀ i) = (t.lieBasis ht).e i)
     (hF : ∀ i, g (serreF ℚ t.cartanMatrixᵀ i) = (t.lieBasis ht).f i) :
     g = t.serreLift ht :=
   _root_.TauCeti.eq_serreLift hE hF
 
-/-- **The pinned split Lie algebra is a quotient of its Serre presentation.** The raising and
+/-- *The pinned split Lie algebra is a quotient of its Serre presentation.* The raising and
 lowering generators generate it, which is what makes the comparison map surjective. -/
 theorem serreLift_surjective : Function.Surjective (t.serreLift ht) :=
   _root_.TauCeti.serreLift_surjective (t.isSerreSystem_lieBasis ht) (t.lieBasis ht).span_ef
@@ -182,8 +198,8 @@ theorem serreF_ne_zero (i : Fin t.rank) : serreF ℚ t.cartanMatrixᵀ i ≠ 0 :
     ((t.lieBasis ht).sl2 i).f_ne_zero hi
 
 include ht in
-/-- **The pinned Serre Cartan generators are linearly independent**, since the Cartan generators of
-a `LieAlgebra.Basis` are. -/
+/-- *The pinned Serre Cartan generators are linearly independent*, since the Cartan generators of
+a {name}`LieAlgebra.Basis` are. -/
 theorem linearIndependent_serreH : LinearIndependent ℚ (serreH ℚ t.cartanMatrixᵀ) := by
   exact _root_.TauCeti.linearIndependent_serreH (t.isSerreSystem_lieBasis ht)
     (t.lieBasis ht).linInd
@@ -198,7 +214,7 @@ include ht in
 theorem nontrivial_serreLieAlgebra : Nontrivial t.SerreLieAlgebra :=
   ⟨serreE ℚ t.cartanMatrixᵀ ⟨0, rank_pos ht⟩, 0, t.serreE_ne_zero ht _⟩
 
-/-- **The comparison map intertwines the two Chevalley involutions**: the signed exchange of the
+/-- *The comparison map intertwines the two Chevalley involutions*: the signed exchange of the
 Serre generators is carried to the signed exchange of the pinned Chevalley generators. -/
 @[simp]
 theorem serreLift_serreChevalleyInvolution (x : t.SerreLieAlgebra) :
@@ -223,14 +239,14 @@ theorem serreLift_serreChevalleyInvolution (x : t.SerreLieAlgebra) :
 
 /-! ## Serre's theorem -/
 
-/-- **Serre's theorem for the pinned split Lie algebra**: the comparison map from the Lie algebra
+/-- *Serre's theorem for the pinned split Lie algebra*: the comparison map from the Lie algebra
 presented by Serre's relations for the pinned Cartan matrix is injective. -/
 theorem serreLift_injective : Function.Injective (t.serreLift ht) :=
   (t.lieBasis ht).serreLift_injective_of_A_transpose_eq
     (by rw [lieBasis_A_eq]) (t.isSerreSystem_lieBasis ht)
 
-/-- **The Serre presentation of the pinned split Lie algebra**: the comparison map
-`TauCeti.DynkinType.serreLift` as an isomorphism of Lie algebras. -/
+/-- *The Serre presentation of the pinned split Lie algebra*: the comparison map
+{name}`TauCeti.DynkinType.serreLift` as an isomorphism of Lie algebras. -/
 def serreLiftEquiv : t.SerreLieAlgebra ≃ₗ⁅ℚ⁆ t.lieAlgebra ht :=
   (t.lieBasis ht).serreLiftEquiv (by rw [lieBasis_A_eq])
 
@@ -239,21 +255,21 @@ def serreLiftEquiv : t.SerreLieAlgebra ≃ₗ⁅ℚ⁆ t.lieAlgebra ht :=
 theorem coe_serreLiftEquiv : ⇑(t.serreLiftEquiv ht) = t.serreLift ht := by
   simp only [serreLiftEquiv, LieAlgebra.Basis.coe_serreLiftEquiv, serreLift]
 
-/-- The inverse of the Serre presentation sends each pinned Cartan generator `hᵢ` to the Serre
+/-- The inverse of the Serre presentation sends each pinned Cartan generator $`h_i` to the Serre
 generator with the same Bourbaki number. -/
 @[simp]
 theorem serreLiftEquiv_symm_lieBasis_h (i : Fin t.rank) :
     (t.serreLiftEquiv ht).symm ((t.lieBasis ht).h i) = serreH ℚ t.cartanMatrixᵀ i := by
   rw [LieEquiv.symm_apply_eq, coe_serreLiftEquiv, serreLift_serreH]
 
-/-- The inverse of the Serre presentation sends each pinned raising generator `eᵢ` to the Serre
+/-- The inverse of the Serre presentation sends each pinned raising generator $`e_i` to the Serre
 generator with the same Bourbaki number. -/
 @[simp]
 theorem serreLiftEquiv_symm_lieBasis_e (i : Fin t.rank) :
     (t.serreLiftEquiv ht).symm ((t.lieBasis ht).e i) = serreE ℚ t.cartanMatrixᵀ i := by
   rw [LieEquiv.symm_apply_eq, coe_serreLiftEquiv, serreLift_serreE]
 
-/-- The inverse of the Serre presentation sends each pinned lowering generator `fᵢ` to the Serre
+/-- The inverse of the Serre presentation sends each pinned lowering generator $`f_i` to the Serre
 generator with the same Bourbaki number. -/
 @[simp]
 theorem serreLiftEquiv_symm_lieBasis_f (i : Fin t.rank) :
@@ -332,8 +348,8 @@ private theorem lieHomOfIsSerreSystem_bijective :
 
 include ht hserre hspan hdim
 
-/-- **The pinned rational Lie algebra of a Dynkin type is any finite-dimensional rational Lie
-algebra of dimension `t.rank + t.numRoots` generated by a Serre system for `t.cartanMatrixᵀ`**,
+/-- *The pinned rational Lie algebra of a Dynkin type is any finite-dimensional rational Lie algebra
+of dimension {lean}`t.rank + t.numRoots` generated by a Serre system for {lean}`t.cartanMatrixᵀ`*,
 matching the Cartan, raising, and lowering generators. -/
 def lieEquivOfIsSerreSystem : t.lieAlgebra ht ≃ₗ⁅ℚ⁆ L :=
   LieEquiv.ofBijective (t.lieHomOfIsSerreSystem ht hserre)
@@ -345,7 +361,7 @@ private theorem lieEquivOfIsSerreSystem_apply (x : t.lieAlgebra ht) :
   rw [lieEquivOfIsSerreSystem, LieEquiv.ofBijective_apply, lieHomOfIsSerreSystem,
     LieHom.comp_apply, LieEquiv.coe_toLieHom]
 
-/-- `lieEquivOfIsSerreSystem` sends each pinned Cartan generator to the corresponding Cartan
+/-- {name}`lieEquivOfIsSerreSystem` sends each pinned Cartan generator to the corresponding Cartan
 generator of the Serre system. -/
 @[simp]
 theorem lieEquivOfIsSerreSystem_lieBasis_h (i : Fin t.rank) :
@@ -354,7 +370,7 @@ theorem lieEquivOfIsSerreSystem_lieBasis_h (i : Fin t.rank) :
   exact (congrArg (_root_.TauCeti.serreLift hserre)
     (t.serreLiftEquiv_symm_lieBasis_h ht i)).trans (_root_.TauCeti.serreLift_serreH hserre i)
 
-/-- `lieEquivOfIsSerreSystem` sends each pinned raising generator to the corresponding raising
+/-- {name}`lieEquivOfIsSerreSystem` sends each pinned raising generator to the corresponding raising
 generator of the Serre system. -/
 @[simp]
 theorem lieEquivOfIsSerreSystem_lieBasis_e (i : Fin t.rank) :
@@ -363,8 +379,8 @@ theorem lieEquivOfIsSerreSystem_lieBasis_e (i : Fin t.rank) :
   exact (congrArg (_root_.TauCeti.serreLift hserre)
     (t.serreLiftEquiv_symm_lieBasis_e ht i)).trans (_root_.TauCeti.serreLift_serreE hserre i)
 
-/-- `lieEquivOfIsSerreSystem` sends each pinned lowering generator to the corresponding lowering
-generator of the Serre system. -/
+/-- {name}`lieEquivOfIsSerreSystem` sends each pinned lowering generator to the corresponding
+lowering generator of the Serre system. -/
 @[simp]
 theorem lieEquivOfIsSerreSystem_lieBasis_f (i : Fin t.rank) :
     t.lieEquivOfIsSerreSystem ht hserre hspan hdim ((t.lieBasis ht).f i) = f i := by
@@ -372,17 +388,17 @@ theorem lieEquivOfIsSerreSystem_lieBasis_f (i : Fin t.rank) :
   exact (congrArg (_root_.TauCeti.serreLift hserre)
     (t.serreLiftEquiv_symm_lieBasis_f ht i)).trans (_root_.TauCeti.serreLift_serreF hserre i)
 
-/-- The inverse of `lieEquivOfIsSerreSystem` recovers each pinned Cartan generator. -/
+/-- The inverse of {name}`lieEquivOfIsSerreSystem` recovers each pinned Cartan generator. -/
 theorem lieEquivOfIsSerreSystem_symm_h (i : Fin t.rank) :
     (t.lieEquivOfIsSerreSystem ht hserre hspan hdim).symm (h i) = (t.lieBasis ht).h i := by
   rw [LieEquiv.symm_apply_eq, lieEquivOfIsSerreSystem_lieBasis_h]
 
-/-- The inverse of `lieEquivOfIsSerreSystem` recovers each pinned raising generator. -/
+/-- The inverse of {name}`lieEquivOfIsSerreSystem` recovers each pinned raising generator. -/
 theorem lieEquivOfIsSerreSystem_symm_e (i : Fin t.rank) :
     (t.lieEquivOfIsSerreSystem ht hserre hspan hdim).symm (e i) = (t.lieBasis ht).e i := by
   rw [LieEquiv.symm_apply_eq, lieEquivOfIsSerreSystem_lieBasis_e]
 
-/-- The inverse of `lieEquivOfIsSerreSystem` recovers each pinned lowering generator. -/
+/-- The inverse of {name}`lieEquivOfIsSerreSystem` recovers each pinned lowering generator. -/
 theorem lieEquivOfIsSerreSystem_symm_f (i : Fin t.rank) :
     (t.lieEquivOfIsSerreSystem ht hserre hspan hdim).symm (f i) = (t.lieBasis ht).f i := by
   rw [LieEquiv.symm_apply_eq, lieEquivOfIsSerreSystem_lieBasis_f]

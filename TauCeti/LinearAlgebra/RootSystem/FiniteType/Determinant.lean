@@ -10,21 +10,26 @@ public import TauCeti.LinearAlgebra.RootSystem.LacingNumber
 
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots
 import TauCeti.LinearAlgebra.Matrix.Cartan.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants and invariants of standard Dynkin types
 
-Combining rank, the determinant of the standard Cartan matrix `TauCeti.DynkinType.cartanMatrix`
-(computed family by family in `CartanMatrix`), and the multiplicity of root length `2` yields
-`TauCeti.DynkinType.eq_of_valid_of_rank_eq_of_det_eq_of_occCount_eq`: two valid Dynkin types with
-the same rank, equal Cartan determinants, and the same number of simple roots of length `2` must
-coincide. This distinguishes `Bₙ` from `Cₙ` (`n ≥ 3`) via root lengths and `Aₙ` from `Dₙ` and `Eₙ`
-via determinants.
+Combining rank, the determinant of the standard Cartan matrix
+{name}`TauCeti.DynkinType.cartanMatrix` (computed family by family in the Cartan matrix module), and
+the multiplicity of root length $`2` yields
+{forward}`TauCeti.DynkinType.eq_of_valid_of_rank_eq_of_det_eq_of_occCount_eq`: two valid Dynkin
+types with the same rank, equal Cartan determinants, and the same number of simple roots of length
+$`2` must coincide. This distinguishes $`B_n` from $`C_n` ($`n \ge 3`) via root lengths and $`A_n`
+from $`D_n` and $`E_n` via determinants.
 
 ## Main results
 
-* `TauCeti.DynkinType.eq_of_valid_of_rank_eq_of_det_eq_of_occCount_eq`: rank, determinant, and the
-  number of simple roots of length `2` uniquely determine a valid `DynkinType`.
+* {forward}`TauCeti.DynkinType.eq_of_valid_of_rank_eq_of_det_eq_of_occCount_eq`: rank, determinant,
+  and the number of simple roots of length $`2` uniquely determine a valid
+  {forward_lean (ns := TauCeti.DynkinType)}`DynkinType`.
 -/
 
 public section
@@ -128,10 +133,10 @@ private theorem occCount_rootLength_two_pos_iff {t : DynkinType} (ht : t.Valid) 
     Set.mem_singleton_iff]
   omega
 
-/-- **Uniqueness from rank, Cartan determinant, and long roots.** Two valid Dynkin types having
-the same rank, equal Cartan matrix determinants, and the same number of simple roots of length `2`
-are equal. In particular, this separates `Bₙ` from `Cₙ` (`n ≥ 3`) and `Aₙ` from `Dₙ`, `E₆`, `E₇`,
-`E₈`. -/
+/-- *Uniqueness from rank, Cartan determinant, and long roots.* Two valid Dynkin types having the
+same rank, equal Cartan matrix determinants, and the same number of simple roots of length $`2` are
+equal. In particular, this separates $`B_n` from $`C_n` ($`n \ge 3`) and $`A_n` from $`D_n`, $`E_6`,
+$`E_7`, $`E_8`. -/
 theorem eq_of_valid_of_rank_eq_of_det_eq_of_occCount_eq {t₁ t₂ : DynkinType}
     (ht₁ : t₁.Valid) (ht₂ : t₂.Valid) (hrank : t₁.rank = t₂.rank)
     (hdet : t₁.cartanMatrix.det = t₂.cartanMatrix.det)

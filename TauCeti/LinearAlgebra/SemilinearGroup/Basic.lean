@@ -8,15 +8,18 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.StdBasis
 public import TauCeti.Algebra.Module.Equiv.RestrictScalars.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semilinear group
 
-Following P. J. Cameron, *Notes on classical groups*, §1.3, we realize `ΓL(V)` inside
-the additive automorphisms of `V`. This lets us compare linear groups for different
+Following P. J. Cameron, _Notes on classical groups_, §1.3, we realize $`\Gamma\mathrm{L}(V)` inside
+the additive automorphisms of $`V`. This lets us compare linear groups for different
 scalar structures on the same additive group.
 
-For nonzero spaces, `TauCeti.semilinearGroup.companion` records the automorphism of
+For nonzero spaces, {forward}`TauCeti.semilinearGroup.companion` records the automorphism of
 the scalars. Its kernel is the linear group, and a basis splits the homomorphism
 by applying a scalar automorphism to each coordinate.
 -/
@@ -29,7 +32,7 @@ section
 
 variable (K : Type*) [Semiring K] (V : Type*) [AddCommGroup V] [Module K V]
 
-/-- The subgroup of additive automorphisms semilinear for some automorphism of `K`. -/
+/-- The subgroup of additive automorphisms semilinear for some automorphism of {lean}`K`. -/
 def semilinearGroup : Subgroup (V ≃ₗ[ℤ] V) where
   carrier := {f | ∃ σ : RingAut K, ∀ (c : K) (v : V), f (c • v) = σ c • f v}
   one_mem' := ⟨1, fun _ _ ↦ rfl⟩
@@ -41,7 +44,7 @@ def semilinearGroup : Subgroup (V ≃ₗ[ℤ] V) where
     refine ⟨σ.symm, fun c v ↦ f.injective ?_⟩
     simp [hσ]
 
-/-- Membership in `ΓL(V)` is the existence of a companion automorphism. -/
+/-- Membership in $`\Gamma\mathrm{L}(V)` is the existence of a companion automorphism. -/
 theorem mem_semilinearGroup_iff {f : V ≃ₗ[ℤ] V} :
     f ∈ semilinearGroup K V ↔ ∃ σ : RingAut K, ∀ (c : K) (v : V), f (c • v) = σ c • f v :=
   Iff.rfl
@@ -59,7 +62,7 @@ section
 
 variable {K : Type*} [Semiring K] {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*}
 
-/-- Apply an automorphism of the scalars to the coordinates in the basis `b`. -/
+/-- Apply an automorphism of the scalars to the coordinates in the basis {lean}`b`. -/
 noncomputable def _root_.Module.Basis.semilinearSection (b : Module.Basis ι K V) :
     RingAut K →* semilinearGroup K V :=
   MonoidHom.mk' (fun σ ↦ ⟨((b.repr.toAddEquiv.trans (Finsupp.mapRange.addEquiv σ.toAddEquiv)).trans
@@ -75,7 +78,7 @@ noncomputable def _root_.Module.Basis.semilinearSection (b : Module.Basis ι K V
     ext i
     simp)
 
-/-- Coordinates of a vector transformed by the section associated to `b`. -/
+/-- Coordinates of a vector transformed by the section associated to {lean}`b`. -/
 @[simp] theorem _root_.Module.Basis.repr_semilinearSection
     (b : Module.Basis ι K V) (σ : RingAut K) (v : V) (i : ι) :
     b.repr ((b.semilinearSection σ).val v) i = σ (b.repr v i) := by
@@ -117,8 +120,8 @@ noncomputable def companion : semilinearGroup K V →* RingAut K where
     f.val (c • v) = companion K V f c • f.val v :=
   Classical.choose_spec f.property c v
 
-/-- An automorphism of `K` is the companion of `f` if and only if it governs how `f` acts on
-scalar multiples. -/
+/-- An automorphism of {lean}`K` is the companion of {lean}`f` if and only if it governs how
+{lean}`f` acts on scalar multiples. -/
 theorem companion_eq_iff {f : semilinearGroup K V} {σ : RingAut K} :
     companion K V f = σ ↔ ∀ (c : K) (v : V), f.val (c • v) = σ c • f.val v :=
   ⟨fun h c v ↦ by rw [← h, apply_smul_eq_companion_smul],

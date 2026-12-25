@@ -13,74 +13,81 @@ import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.NonSimplyLaced
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced
 import TauCeti.LinearAlgebra.RootSystem.OrbitSum.RootString
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of roots under a diagram automorphism of the pinned datum
 
-A symmetry `σ` of the Dynkin diagram of a valid `TauCeti.DynkinType` permutes the pinned root
-enumeration by `ρ = TauCeti.DynkinType.diagramRootPerm`. The twisted root groups of the
-graph-twisted groups of Lie type are indexed by the orbits of `ρ`, and their construction needs
-two facts about the roots of one orbit: they have the same height, and no sum of two of them is a
-root. This file proves both for the pinned datum.
+A symmetry $`\sigma` of the Dynkin diagram of a valid {name}`TauCeti.DynkinType` permutes the pinned
+root enumeration by {forward_lean}`ρ = TauCeti.DynkinType.diagramRootPerm`. The twisted root groups
+of the graph-twisted groups of Lie type are indexed by the orbits of $`\rho`, and their construction
+needs two facts about the roots of one orbit: they have the same height, and no sum of two of them
+is a root. This file proves both for the pinned datum.
 
-The height statement holds for every diagram symmetry, since `ρ` permutes the simple roots. It
-gives that the difference of two roots of one orbit is never a root, that two roots of one orbit
-are never opposite, and that the sum of two distinct roots `α` and `β` of one orbit is a root
-exactly when `⟨α, β^∨⟩ ≠ 0`.
+The height statement holds for every diagram symmetry, since $`\rho` permutes the simple roots. It
+gives that the difference of two roots of one orbit is never a root, that two roots of one orbit are
+never opposite, and that the sum of two distinct roots $`\alpha` and $`\beta` of one orbit is a root
+exactly when $`\langle \alpha, \beta^\vee \rangle \ne 0`.
 
-The orthogonality statement needs a hypothesis on `σ`: the nodes of each cycle of `σ` are pairwise
-non-adjacent, that is, `t.cartanMatrix i j = 0` for distinct `i` and `j` on one cycle. By
-`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even` this holds for every diagram
-symmetry of a simply laced type except the chain reversal of type `A₂ₙ`, and it holds trivially in
-the other types, where the only diagram symmetry is the identity. Under it every orbit of `ρ` is
-pairwise orthogonal, by Stembridge's Claim 4 applied to the rational root system, and so no sum of
-two roots of one orbit is a root. In the excluded case `²A₂ₙ` the orbits `{α, ρ α}` with
-`α + ρ α` a root are exactly those with `⟨α, (ρ α)^∨⟩ ≠ 0`.
+The orthogonality statement needs a hypothesis on $`\sigma`: the nodes of each cycle of $`\sigma`
+are pairwise non-adjacent, that is,
+{lean}`∀ (t : TauCeti.DynkinType) (i j : Fin t.rank), t.cartanMatrix i j = 0` for distinct $`i` and
+$`j` on one cycle. By {name}`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even` this
+holds for every diagram symmetry of a simply laced type except the chain reversal of type $`A_{2n}`,
+and it holds trivially in the other types, where the only diagram symmetry is the identity. Under it
+every orbit of $`\rho` is pairwise orthogonal, by Stembridge's Claim 4 applied to the rational root
+system, and so no sum of two roots of one orbit is a root. In the excluded case $`{}^2A_{2n}` the
+orbits $`\{\alpha, \rho \alpha\}` with $`\alpha + \rho \alpha` a root are exactly those with
+$`\langle \alpha, (\rho \alpha)^\vee \rangle \ne 0`.
 
-The last section treats an orbit containing two roots `α` and `β` whose sum is a root. Then the
-type is `A₂ₙ`, which is simply laced, and `σ` is its chain reversal, an involution; and the sum of
-two roots exchanged by `ρ` is fixed by `ρ`
-(`TauCeti.DynkinType.diagramRootPerm_eq_self_of_root_eq_add`). These are the classes
-`{α, ρ α, α + ρ α}` of type `A₂` of the twisted root system of type `²A₂ₙ`.
+The last section treats an orbit containing two roots $`\alpha` and $`\beta` whose sum is a root.
+Then the type is $`A_{2n}`, which is simply laced, and $`\sigma` is its chain reversal, an
+involution; and the sum of two roots exchanged by $`\rho` is fixed by $`\rho`
+({name}`TauCeti.DynkinType.diagramRootPerm_eq_self_of_root_eq_add`). These are the classes
+$`\{\alpha, \rho \alpha, \alpha + \rho \alpha\}` of type $`A_2` of the twisted root system of type
+$`{}^2A_{2n}`.
 
 ## Main results
 
-* `TauCeti.DynkinType.diagramRootPerm_mem_support`: the root permutation preserves the simple
-  roots.
-* `TauCeti.DynkinType.mem_orbitIndices_diagramAut`: the orbits of the diagram automorphism on the
-  root indices are the orbits of the root permutation.
-* `TauCeti.DynkinType.exists_simpleIndex_pow_eq_of_sameCycle`: the orbit of a simple root consists
-  of simple roots.
-* `TauCeti.DynkinType.height_diagramRootPerm`,
-  `TauCeti.DynkinType.weightDegree_root_eq_of_sameCycle`: the root permutation preserves heights,
-  so the weight degree is constant on its orbits.
-* `TauCeti.DynkinType.exists_addMonoidHom_forall_sameCycle_root_pos`: some additive functional
-  on the weights is positive on every root of a given orbit.
-* `TauCeti.DynkinType.root_sub_root_notMem_range_root_of_sameCycle`,
-  `TauCeti.DynkinType.root_add_root_ne_zero_of_sameCycle`: the difference of two roots of one
-  orbit is not a root and their sum is not zero.
-* `TauCeti.DynkinType.root_add_root_mem_range_root_iff_of_sameCycle`: the sum of two distinct
-  roots of one orbit is a root exactly when their pairing is nonzero.
-* `TauCeti.DynkinType.rationalDiagramAut_indexEquiv_mem_support`,
-  `TauCeti.DynkinType.pairing_rationalRootSystem_eq_zero_of_mem_orbitIndices`: the hypotheses under
-  which the rational root system folds along `σ`: it permutes the simple roots, and, when the node
-  cycles of `σ` are pairwise non-adjacent, the simple roots of one orbit are pairwise orthogonal.
-* `TauCeti.DynkinType.pairing_eq_zero_of_sameCycle`,
-  `TauCeti.DynkinType.root_add_root_notMem_range_root_of_sameCycle`: when the node cycles of `σ`
-  are pairwise non-adjacent, the roots of one orbit are pairwise orthogonal and no sum of two of
-  them is a root.
-* `TauCeti.DynkinType.isSimplyLaced_of_sameCycle_of_ne`: a diagram symmetry with a nontrivial
-  orbit of roots belongs to a simply laced type.
-* `TauCeti.DynkinType.exists_eq_A_even_of_sameCycle_of_pairing_ne_zero`,
-  `TauCeti.DynkinType.sq_eq_one_of_sameCycle_of_root_add_root_mem_range_root`: a diagram
-  symmetry with two non-orthogonal roots in one orbit is the chain reversal of type `A₂ₙ`, an
+* {forward}`TauCeti.DynkinType.diagramRootPerm_mem_support`: the root permutation preserves the
+  simple roots.
+* {forward}`TauCeti.DynkinType.mem_orbitIndices_diagramAut`: the orbits of the diagram automorphism
+  on the root indices are the orbits of the root permutation.
+* {forward}`TauCeti.DynkinType.exists_simpleIndex_pow_eq_of_sameCycle`: the orbit of a simple root
+  consists of simple roots.
+* {forward}`TauCeti.DynkinType.height_diagramRootPerm`,
+  {forward}`TauCeti.DynkinType.weightDegree_root_eq_of_sameCycle`: the root permutation preserves
+  heights, so the weight degree is constant on its orbits.
+* {forward}`TauCeti.DynkinType.exists_addMonoidHom_forall_sameCycle_root_pos`: some additive
+  functional on the weights is positive on every root of a given orbit.
+* {forward}`TauCeti.DynkinType.root_sub_root_notMem_range_root_of_sameCycle`,
+  {forward}`TauCeti.DynkinType.root_add_root_ne_zero_of_sameCycle`: the difference of two roots of
+  one orbit is not a root and their sum is not zero.
+* {forward}`TauCeti.DynkinType.root_add_root_mem_range_root_iff_of_sameCycle`: the sum of two
+  distinct roots of one orbit is a root exactly when their pairing is nonzero.
+* {forward}`TauCeti.DynkinType.rationalDiagramAut_indexEquiv_mem_support`,
+  {forward}`TauCeti.DynkinType.pairing_rationalRootSystem_eq_zero_of_mem_orbitIndices`: the
+  hypotheses under which the rational root system folds along $`\sigma`: it permutes the simple
+  roots, and, when the node cycles of $`\sigma` are pairwise non-adjacent, the simple roots of one
+  orbit are pairwise orthogonal.
+* {forward}`TauCeti.DynkinType.pairing_eq_zero_of_sameCycle`,
+  {forward}`TauCeti.DynkinType.root_add_root_notMem_range_root_of_sameCycle`: when the node cycles
+  of $`\sigma` are pairwise non-adjacent, the roots of one orbit are pairwise orthogonal and no sum
+  of two of them is a root.
+* {forward}`TauCeti.DynkinType.isSimplyLaced_of_sameCycle_of_ne`: a diagram symmetry with a
+  nontrivial orbit of roots belongs to a simply laced type.
+* {forward}`TauCeti.DynkinType.exists_eq_A_even_of_sameCycle_of_pairing_ne_zero`,
+  {forward}`TauCeti.DynkinType.sq_eq_one_of_sameCycle_of_root_add_root_mem_range_root`: a diagram
+  symmetry with two non-orthogonal roots in one orbit is the chain reversal of type $`A_{2n}`, an
   involution.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 13.
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, Claim 4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 13.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, Claim 4.
 -/
 
 public section
@@ -91,7 +98,7 @@ variable {t : DynkinType} {σ : Equiv.Perm (Fin t.rank)} (ht : t.Valid)
 
 /-! ## Heights along an orbit -/
 
-/-- **The root permutation of a diagram symmetry preserves the simple roots.** -/
+/-- *The root permutation of a diagram symmetry preserves the simple roots.* -/
 theorem diagramRootPerm_mem_support (hσ : σ ∈ t.diagramSymmetry) {k : Fin t.numRoots}
     (hk : k ∈ (t.simplyConnectedBase ht).support) :
     diagramRootPerm ht hσ k ∈ (t.simplyConnectedBase ht).support := by
@@ -114,16 +121,16 @@ theorem mem_orbitIndices_diagramAut (hσ : σ ∈ t.diagramSymmetry) {α γ : Fi
       (diagramRootPerm ht hσ).SameCycle α γ := by
   rw [RootPairing.mem_orbitIndices, diagramAut_indexEquiv]
 
-/-- **The orbit of a simple root consists of simple roots**: a root in the orbit of the `i`-th
-simple root under the root permutation of a diagram symmetry `σ` is the simple root of a node
-`(σ ^ n) i`. -/
+/-- *The orbit of a simple root consists of simple roots*: a root in the orbit of the {lean}`i`-th
+simple root under the root permutation of a diagram symmetry {lean}`σ` is the simple root of a node
+$`(\sigma^n) i`. -/
 theorem exists_simpleIndex_pow_eq_of_sameCycle (hσ : σ ∈ t.diagramSymmetry) {i : Fin t.rank}
     {γ : Fin t.numRoots} (h : (diagramRootPerm ht hσ).SameCycle (t.simpleIndex ht i) γ) :
     ∃ n : ℕ, t.simpleIndex ht ((σ ^ n) i) = γ := by
   obtain ⟨n, rfl⟩ := h.exists_nat_pow_eq
   exact ⟨n, by rw [← diagramRootPerm_pow, diagramRootPerm_simpleIndex]⟩
 
-/-- **The root permutation of a diagram symmetry preserves heights.** -/
+/-- *The root permutation of a diagram symmetry preserves heights.* -/
 @[simp] theorem height_diagramRootPerm (hσ : σ ∈ t.diagramSymmetry) (γ : Fin t.numRoots) :
     (t.simplyConnectedBase ht).height (diagramRootPerm ht hσ γ) =
       (t.simplyConnectedBase ht).height γ := by
@@ -138,8 +145,8 @@ theorem weightDegree_root_diagramRootPerm (hσ : σ ∈ t.diagramSymmetry)
   rw [weightDegree_root, weightDegree_root, height_rationalBase, height_rationalBase,
     height_diagramRootPerm]
 
-/-- **The weight degree is constant on the orbits of the root permutation of a diagram
-symmetry.** In particular an orbit consists of positive roots as soon as it contains one. -/
+/-- *The weight degree is constant on the orbits of the root permutation of a diagram
+symmetry.* In particular an orbit consists of positive roots as soon as it contains one. -/
 theorem weightDegree_root_eq_of_sameCycle (hσ : σ ∈ t.diagramSymmetry) {α β : Fin t.numRoots}
     (h : (diagramRootPerm ht hσ).SameCycle α β) :
     t.weightDegree ht ((t.simplyConnectedRootDatum ht).root α) =
@@ -147,7 +154,7 @@ theorem weightDegree_root_eq_of_sameCycle (hσ : σ ∈ t.diagramSymmetry) {α �
   h.apply_eq_of_apply_eq (f := fun γ => t.weightDegree ht ((t.simplyConnectedRootDatum ht).root γ))
     (weightDegree_root_diagramRootPerm ht hσ)
 
-/-- **An orbit of roots lies on one side of a functional.** The roots of one orbit of the root
+/-- *An orbit of roots lies on one side of a functional.* The roots of one orbit of the root
 permutation of a diagram symmetry are all positive or all negative, so some additive functional on
 the weights is positive on every root of the orbit: the weight degree or its negative. -/
 theorem exists_addMonoidHom_forall_sameCycle_root_pos (hσ : σ ∈ t.diagramSymmetry)
@@ -165,7 +172,7 @@ theorem exists_addMonoidHom_forall_sameCycle_root_pos (hσ : σ ∈ t.diagramSym
 
 /-! ## Sums and differences of two roots of one orbit -/
 
-/-- **The difference of two roots of one orbit of a diagram symmetry is not a root.** -/
+/-- *The difference of two roots of one orbit of a diagram symmetry is not a root.* -/
 theorem root_sub_root_notMem_range_root_of_sameCycle (hσ : σ ∈ t.diagramSymmetry)
     {α β : Fin t.numRoots} (h : (diagramRootPerm ht hσ).SameCycle α β) :
     (t.simplyConnectedRootDatum ht).root α - (t.simplyConnectedRootDatum ht).root β ∉
@@ -173,16 +180,17 @@ theorem root_sub_root_notMem_range_root_of_sameCycle (hσ : σ ∈ t.diagramSymm
   RootPairing.root_sub_root_notMem_range_root_of_sameCycle
     (diagramAut_indexEquiv_mem_support ht hσ) (by rwa [diagramAut_indexEquiv])
 
-/-- **Two roots of one orbit of a diagram symmetry are not opposite.** -/
+/-- *Two roots of one orbit of a diagram symmetry are not opposite.* -/
 theorem root_add_root_ne_zero_of_sameCycle (hσ : σ ∈ t.diagramSymmetry)
     {α β : Fin t.numRoots} (h : (diagramRootPerm ht hσ).SameCycle α β) :
     (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ≠ 0 :=
   RootPairing.root_add_root_ne_zero_of_sameCycle
     (diagramAut_indexEquiv_mem_support ht hσ) (by rwa [diagramAut_indexEquiv])
 
-/-- **The sum of two distinct roots of one orbit of a diagram symmetry is a root exactly when the
-two roots are not orthogonal.** The orbits `{α, ρ α}` with `α + ρ α` a root are the ones that the
-twisted root system of type `²A₂ₙ` enlarges to the class `{α, ρ α, α + ρ α}`. -/
+/-- *The sum of two distinct roots of one orbit of a diagram symmetry is a root exactly when the two
+roots are not orthogonal.* The orbits $`\{\alpha, \rho \alpha\}` with $`\alpha + \rho \alpha` a root
+are the ones that the twisted root system of type $`{}^2A_{2n}` enlarges to the class
+$`\{\alpha, \rho \alpha, \alpha + \rho \alpha\}`. -/
 theorem root_add_root_mem_range_root_iff_of_sameCycle (hσ : σ ∈ t.diagramSymmetry)
     {α β : Fin t.numRoots} (h : (diagramRootPerm ht hσ).SameCycle α β) (hne : α ≠ β) :
     (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∈
@@ -203,7 +211,7 @@ theorem rationalDiagramAut_indexEquiv_mem_support (hσ : σ ∈ t.diagramSymmetr
   rw [rationalDiagramAut_indexEquiv]
   exact diagramRootPerm_mem_support ht hσ hk
 
-/-- **Distinct simple roots of one orbit of a diagram symmetry are orthogonal** when the nodes of
+/-- *Distinct simple roots of one orbit of a diagram symmetry are orthogonal* when the nodes of
 each cycle of the symmetry are pairwise non-adjacent. This is the hypothesis under which the
 rational root system folds along the symmetry. -/
 theorem pairing_rationalRootSystem_eq_zero_of_mem_orbitIndices (hσ : σ ∈ t.diagramSymmetry)
@@ -221,7 +229,7 @@ theorem pairing_rationalRootSystem_eq_zero_of_mem_orbitIndices (hσ : σ ∈ t.d
   rw [pairing_rationalRootSystem, pairing_simpleIndex,
     horth a ((σ ^ k) a) ⟨k, rfl⟩ fun hak => hij (congrArg (t.simpleIndex ht) hak), Int.cast_zero]
 
-/-- **A diagram symmetry with a nontrivial orbit of roots belongs to a simply laced type**: in the
+/-- *A diagram symmetry with a nontrivial orbit of roots belongs to a simply laced type*: in the
 other types the only diagram symmetry is the identity. -/
 theorem isSimplyLaced_of_sameCycle_of_ne (hσ : σ ∈ t.diagramSymmetry) {α β : Fin t.numRoots}
     (h : (diagramRootPerm ht hσ).SameCycle α β) (hne : α ≠ β) : t.IsSimplyLaced := by
@@ -231,7 +239,7 @@ theorem isSimplyLaced_of_sameCycle_of_ne (hσ : σ ∈ t.diagramSymmetry) {α β
   rw [diagramRootPerm_one, Equiv.Perm.sameCycle_one] at h
   exact hne h
 
-/-- **Distinct roots of one orbit of a diagram symmetry are orthogonal** when the nodes of each
+/-- *Distinct roots of one orbit of a diagram symmetry are orthogonal* when the nodes of each
 cycle of the symmetry are pairwise non-adjacent. This is Stembridge's Claim 4 for the rational
 root system of the pinned datum; outside the simply laced types the symmetry is the identity and
 there is nothing to prove. -/
@@ -249,10 +257,10 @@ theorem pairing_eq_zero_of_sameCycle (hσ : σ ∈ t.diagramSymmetry)
     (RootPairing.mem_orbitIndices.mpr (by rwa [rationalDiagramAut_indexEquiv])) hne
   rwa [pairing_rationalRootSystem, Int.cast_eq_zero] at hpair
 
-/-- **No sum of two roots of one orbit of a diagram symmetry is a root** when the nodes of each
-cycle of the symmetry are pairwise non-adjacent. This covers every diagram symmetry of a valid
-Dynkin type except the chain reversal of type `A₂ₙ`, and is the commutation input for the twisted
-root groups of types `²A₂ₙ₋₁`, `²Dₙ`, `³D₄` and `²E₆`. -/
+/-- *No sum of two roots of one orbit of a diagram symmetry is a root* when the nodes of each cycle
+of the symmetry are pairwise non-adjacent. This covers every diagram symmetry of a valid Dynkin type
+except the chain reversal of type $`A_{2n}`, and is the commutation input for the twisted root
+groups of types $`{}^2A_{2n-1}`, $`{}^2D_n`, $`{}^3D_4` and $`{}^2E_6`. -/
 theorem root_add_root_notMem_range_root_of_sameCycle (hσ : σ ∈ t.diagramSymmetry)
     (horth : ∀ i j, σ.SameCycle i j → i ≠ j → t.cartanMatrix i j = 0) {α β : Fin t.numRoots}
     (h : (diagramRootPerm ht hσ).SameCycle α β) :
@@ -265,8 +273,8 @@ theorem root_add_root_notMem_range_root_of_sameCycle (hσ : σ ∈ t.diagramSymm
 
 /-! ## Orbits containing two roots whose sum is a root -/
 
-/-- **A diagram symmetry with two non-orthogonal roots in one orbit is the chain reversal of type
-`A₂ₙ`.** -/
+/-- *A diagram symmetry with two non-orthogonal roots in one orbit is the chain reversal of type
+$`A_{2n}`.* -/
 theorem exists_eq_A_even_of_sameCycle_of_pairing_ne_zero (hσ : σ ∈ t.diagramSymmetry)
     {α β : Fin t.numRoots} (h : (diagramRootPerm ht hσ).SameCycle α β) (hne : α ≠ β)
     (hpair : (t.simplyConnectedRootDatum ht).pairing α β ≠ 0) :
@@ -275,7 +283,7 @@ theorem exists_eq_A_even_of_sameCycle_of_pairing_ne_zero (hσ : σ ∈ t.diagram
     (isSimplyLaced_of_sameCycle_of_ne ht hσ h hne) hσ).resolve_left fun horth =>
       hpair (pairing_eq_zero_of_sameCycle ht hσ horth h hne)
 
-/-- **A diagram symmetry with two roots in one orbit whose sum is a root is an involution.** -/
+/-- *A diagram symmetry with two roots in one orbit whose sum is a root is an involution.* -/
 theorem sq_eq_one_of_sameCycle_of_root_add_root_mem_range_root (hσ : σ ∈ t.diagramSymmetry)
     {α β : Fin t.numRoots} (h : (diagramRootPerm ht hσ).SameCycle α β)
     (hmem : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∈

@@ -7,36 +7,42 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.FixedPoints
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of a Coxeter element on the roots
 
-Let `w` be an element of the Weyl group of a finite root system which fixes no nonzero vector of
-the weight space, such as a Coxeter element. Along the orbit `j, w j, w² j, …` of a root, the sum
-of the roots over a period is fixed by `w`, so it vanishes, and so does the sum of their heights.
-Hence every orbit contains positive and negative roots, so it passes from a positive root to a
-negative one: within `orderOf w` steps it meets the inversion set of `w`, the positive roots that
-`w` sends to negative roots. Counting the pairs (inversion, number of steps) bounds the number of
-roots by `orderOf w` times the number of inversions.
+Let $`w` be an element of the Weyl group of a finite root system which fixes no nonzero vector of
+the weight space, such as a Coxeter element. Along the orbit $`j, w j, w^2 j, \ldots` of a root, the
+sum of the roots over a period is fixed by $`w`, so it vanishes, and so does the sum of their
+heights. Hence every orbit contains positive and negative roots, so it passes from a positive root
+to a negative one: within $`\operatorname{orderOf}(w)` steps it meets the inversion set of $`w`, the
+positive roots that $`w` sends to negative roots. Counting the pairs (inversion, number of steps)
+bounds the number of roots by $`\operatorname{orderOf}(w)` times the number of inversions.
 
-For a Coxeter element `c`, a product of the `r` simple reflections, the inversion set has at most
-`r` elements, so a finite crystallographic root system has at most `r * orderOf c` roots. Combined
-with the invariant degrees this is the inequality `|Φ| ≤ r h` in the proof of the formula
-`|Φ| = r h` for the Coxeter number `h`.
+For a Coxeter element $`c`, a product of the $`r` simple reflections, the inversion set has at most
+$`r` elements, so a finite crystallographic root system has at most
+$`r \cdot \operatorname{orderOf}(c)` roots. Combined with the invariant degrees this is the
+inequality $`|\Phi| \le r h` in the proof of the formula $`|\Phi| = r h` for the Coxeter number
+$`h`.
 
 ## Main results
 
-* `TauCeti.exists_lt_orderOf_weylGroupToPerm_pow_mem_inversions`: if `w` fixes no nonzero vector,
-  every root reaches an inversion of `w` within `orderOf w` steps of its `w`-orbit.
-* `TauCeti.natCard_le_orderOf_mul_ncard_inversions`: if `w` fixes no nonzero vector, the number of
-  roots is at most `orderOf w` times the number of inversions of `w`.
-* `TauCeti.natCard_le_orderOf_wordProd_mul_length`: a finite crystallographic reduced root system
-  has at most `r * orderOf c` roots, for a Coxeter element `c` spelled by a word of `r` letters.
+* {forward}`TauCeti.exists_lt_orderOf_weylGroupToPerm_pow_mem_inversions`: if $`w` fixes no nonzero
+  vector, every root reaches an inversion of $`w` within $`\operatorname{orderOf}(w)` steps of its
+  $`w`-orbit.
+* {forward}`TauCeti.natCard_le_orderOf_mul_ncard_inversions`: if $`w` fixes no nonzero vector, the
+  number of roots is at most $`\operatorname{orderOf}(w)` times the number of inversions of $`w`.
+* {forward}`TauCeti.natCard_le_orderOf_wordProd_mul_length`: a finite crystallographic reduced root
+  system has at most $`r \cdot \operatorname{orderOf}(c)` roots, for a Coxeter element $`c` spelled
+  by a word of $`r` letters.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, no. 2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, no. 2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   § 3.18.
 -/
 
@@ -66,9 +72,9 @@ private theorem sum_range_height_weylGroupToPerm_pow_eq_zero {w : P.weylGroup}
   simp only [map_sum, P.weylGroup_apply_root, heightLinearMap_root, map_zero] at hheight
   exact_mod_cast hheight
 
-/-- **Every orbit of a fixed-point-free Weyl-group element meets its inversion set.** If `w` fixes
-no nonzero vector, then for every root `j` some `w ^ k j` with `k < orderOf w` is a positive root
-that `w` sends to a negative root. -/
+/-- *Every orbit of a fixed-point-free Weyl-group element meets its inversion set.* If {lean}`w`
+fixes no nonzero vector, then for every root {lean}`j` some $`w^k j` with
+$`k < \operatorname{orderOf}(w)` is a positive root that {lean}`w` sends to a negative root. -/
 theorem exists_lt_orderOf_weylGroupToPerm_pow_mem_inversions {w : P.weylGroup}
     (hw : ∀ y : M, w • y = y → y = 0) (j : ι) :
     ∃ k < orderOf w, P.weylGroupToPerm (w ^ k) j ∈ inversions P b w := by
@@ -110,9 +116,9 @@ theorem exists_lt_orderOf_weylGroupToPerm_pow_mem_inversions {w : P.weylGroup}
       (fun k _ ↦ height_neg_of_mem_negRoots P b ((mem_negRoots P b _).2 (hex k)))
       (Finset.nonempty_range_iff.mpr hpos.ne')).ne hsum
 
-/-- **A fixed-point-free Weyl-group element has at most `orderOf w` roots per inversion.** If `w`
-fixes no nonzero vector, then the number of roots is at most `orderOf w` times the number of
-positive roots that `w` sends to negative roots. -/
+/-- *A fixed-point-free Weyl-group element has at most {lean}`orderOf w` roots per inversion.* If
+{lean}`w` fixes no nonzero vector, then the number of roots is at most {lean}`orderOf w` times the
+number of positive roots that {lean}`w` sends to negative roots. -/
 theorem natCard_le_orderOf_mul_ncard_inversions {w : P.weylGroup}
     (hw : ∀ y : M, w • y = y → y = 0) :
     Nat.card ι ≤ orderOf w * (inversions P b w).ncard := by
@@ -127,10 +133,10 @@ theorem natCard_le_orderOf_mul_ncard_inversions {w : P.weylGroup}
 
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **A root system has at most `r * orderOf c` roots, for a Coxeter element `c`.** For a base of
-a finite reduced crystallographic root system, a word using every simple reflection exactly once
-spells an element `c` such that the number of roots is at most `orderOf c` times the length of the
-word. -/
+/-- *A root system has at most $`r \cdot \operatorname{orderOf}(c)` roots, for a Coxeter element
+$`c`.* For a base of a finite reduced crystallographic root system, a word using every simple
+reflection exactly once spells an element $`c` such that the number of roots is at most
+$`\operatorname{orderOf}(c)` times the length of the word. -/
 theorem natCard_le_orderOf_wordProd_mul_length {l : List b.support} (hl : l.Nodup)
     (hl' : ∀ i, i ∈ l) :
     Nat.card ι ≤ orderOf (wordProd P b l) * l.length :=

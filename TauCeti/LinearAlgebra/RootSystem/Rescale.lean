@@ -7,39 +7,48 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Irreducible
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the roots of a root pairing
 
-Let `P` be a root pairing and `c` a family of units of the coefficient ring, one for each root,
-that is invariant under the reflections: `c (sᵢ j) = c j`. Replacing each root `αᵢ` by `cᵢ αᵢ` and
-each coroot `αᵢ^∨` by `cᵢ⁻¹ αᵢ^∨` gives a new root pairing `P.rescale c` on the same weight and
-coweight spaces, with the same perfect pairing, the same reflections and the same permutations of
-the root indices. The pairing `⟨αᵢ, αⱼ^∨⟩` becomes `cᵢ cⱼ⁻¹ ⟨αᵢ, αⱼ^∨⟩`.
+Let $`P` be a root pairing and $`c` a family of units of the coefficient ring, one for each root,
+that is invariant under the reflections: $`c(s_i(j)) = c(j)`. Replacing each root $`\alpha_i` by
+$`c_i \alpha_i` and each coroot $`\alpha_i^\vee` by $`c_i^{-1} \alpha_i^\vee` gives a new root
+pairing {forward}`RootPairing.rescale` of $`P` and $`c` on the same weight and coweight spaces, with
+the same perfect pairing, the same reflections and the same permutations of the root indices. The
+pairing $`\langle \alpha_i, \alpha_j^\vee \rangle` becomes
+$`c_i c_j^{-1} \langle \alpha_i, \alpha_j^\vee \rangle`.
 
-The invariance of `c` is what makes the rescaled roots stable under the reflections, and two
+The invariance of $`c` is what makes the rescaled roots stable under the reflections, and two
 injectivity hypotheses ask that distinct indices keep distinct roots and coroots. These cannot be
-dropped: in the non-reduced root system `BC₁` with roots `±α, ±2α`, the invariant family with
-`c = 2` on `±α` and `c = 1` on `±2α` sends `α` and `2α` to the same vector `2α`. For a reduced
-root pairing over a field of characteristic other than `2`, the root condition holds for every
-invariant family (`RootPairing.injective_smul_root`). The coroot condition is the root condition
-for `P.flip` and `c⁻¹`, so it also holds when `P.flip` is reduced, for instance when `ι` is finite
-and the characteristic is zero (`RootPairing.instFlipIsReduced`).
+dropped: in the non-reduced root system $`BC_1` with roots $`\pm\alpha, \pm2\alpha`, the invariant
+family with $`c = 2` on $`\pm\alpha` and $`c = 1` on $`\pm2\alpha` sends $`\alpha` and $`2\alpha` to
+the same vector $`2\alpha`. For a reduced root pairing over a field of characteristic other than
+$`2`, the root condition holds for every invariant family
+({forward}`RootPairing.injective_smul_root`). The coroot condition is the root condition for
+{name}`RootPairing.flip` of $`P` and $`c^{-1}`, so it also holds when {name}`RootPairing.flip` of
+$`P` is reduced, for instance when $`\iota` is finite and the characteristic is zero
+({name}`RootPairing.instFlipIsReduced`).
 
-This is the construction behind the level-`ℓ` pairing of a root datum at a root of unity, whose
-roots are the coroots `β^∨` scaled by `1/ℓ_β`.
+This is the construction behind the level-$`\mathcal{l}` pairing of a root datum at a root of unity,
+whose roots are the coroots $`\beta^\vee` scaled by $`1/\mathcal{l}_{\beta}`.
 
 ## Main definitions
 
-* `RootPairing.rescale`: the root pairing with roots `cᵢ αᵢ` and coroots `cᵢ⁻¹ αᵢ^∨`.
+* {forward}`RootPairing.rescale`: the root pairing with roots $`c_i \alpha_i` and coroots
+  $`c_i^{-1} \alpha_i^\vee`.
 
 ## Main results
 
-* `RootPairing.pairing_rescale`: the rescaled pairing is `cᵢ cⱼ⁻¹ ⟨αᵢ, αⱼ^∨⟩`.
-* `RootPairing.reflection_rescale`, `RootPairing.coreflection_rescale`: rescaling does not change
-  the reflections.
-* `RootPairing.instRescaleIsReduced`: a rescaling of a reduced root pairing is reduced.
-* `RootPairing.instRescaleIsIrreducible`: a rescaling of an irreducible root pairing is
+* {forward}`RootPairing.pairing_rescale`: the rescaled pairing is
+  $`c_i c_j^{-1} \langle \alpha_i, \alpha_j^\vee \rangle`.
+* {forward}`RootPairing.reflection_rescale`, {forward}`RootPairing.coreflection_rescale`: rescaling
+  does not change the reflections.
+* {forward}`RootPairing.instRescaleIsReduced`: a rescaling of a reduced root pairing is reduced.
+* {forward}`RootPairing.instRescaleIsIrreducible`: a rescaling of an irreducible root pairing is
   irreducible.
 -/
 
@@ -52,9 +61,9 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N)
 
-/-- **Rescaling the roots of a root pairing**: for a reflection-invariant family `c` of units, the
-root pairing with roots `cᵢ αᵢ` and coroots `cᵢ⁻¹ αᵢ^∨`, the same perfect pairing and the same
-permutations of the root indices. -/
+/-- *Rescaling the roots of a root pairing*: for a reflection-invariant family {lean}`c` of units,
+the root pairing with roots $`c_i \alpha_i` and coroots $`c_i^{-1} \alpha_i^\vee`, the same perfect
+pairing and the same permutations of the root indices. -/
 def rescale (c : ι → Rˣ) (hc : ∀ i j, c (P.reflectionPerm i j) = c j)
     (hroot : Injective fun i ↦ (c i : R) • P.root i)
     (hcoroot : Injective fun i ↦ ((c i)⁻¹ : Rˣ) • P.coroot i) : RootPairing ι R M N where
@@ -101,7 +110,9 @@ theorem rescale_reflectionPerm (i : ι) :
     (P.rescale c hc hroot hcoroot).reflectionPerm i = P.reflectionPerm i :=
   (rfl)
 
-/-- The rescaled pairing `⟨cᵢ αᵢ, cⱼ⁻¹ αⱼ^∨⟩ = cᵢ cⱼ⁻¹ ⟨αᵢ, αⱼ^∨⟩`. -/
+/-- The rescaled pairing
+$`\langle c_i \alpha_i, c_j^{-1} \alpha_j^\vee \rangle = c_i c_j^{-1} \langle \alpha_i, \alpha_j^\vee \rangle`.
+-/
 @[simp]
 theorem pairing_rescale (i j : ι) :
     (P.rescale c hc hroot hcoroot).pairing i j = c i * ((c j)⁻¹ : Rˣ) * P.pairing i j := by
@@ -145,7 +156,7 @@ theorem corootSpan_rescale : (P.rescale c hc hroot hcoroot).corootSpan R = P.cor
   · rw [SetLike.mem_coe, ← Submodule.smul_mem_iff' _ (c i)⁻¹]
     exact Submodule.subset_span ⟨i, rescale_coroot P hc hroot hcoroot i⟩
 
-/-- **A rescaling of a reduced root pairing is reduced.** -/
+/-- *A rescaling of a reduced root pairing is reduced.* -/
 instance instRescaleIsReduced [P.IsReduced] : (P.rescale c hc hroot hcoroot).IsReduced := by
   -- proportional rescaled roots come from proportional roots, which are equal or opposite, and
   -- `c` takes the same value on a root and on its negative
@@ -165,7 +176,7 @@ instance instRescaleIsReduced [P.IsReduced] : (P.rescale c hc hroot hcoroot).IsR
     obtain rfl := (P.root_eq_neg_iff).mp hij
     simp [hc, smul_neg]
 
-/-- **A rescaling of an irreducible root pairing is irreducible**: it has the same reflections
+/-- *A rescaling of an irreducible root pairing is irreducible*: it has the same reflections
 and coreflections. -/
 instance instRescaleIsIrreducible [P.IsIrreducible] :
     (P.rescale c hc hroot hcoroot).IsIrreducible where
@@ -176,7 +187,7 @@ instance instRescaleIsIrreducible [P.IsIrreducible] :
   eq_top_of_invtSubmodule_coreflection q hq :=
     IsIrreducible.eq_top_of_invtSubmodule_coreflection (P := P) q (by simpa using hq)
 
-/-- For a reduced root pairing over a field of characteristic other than `2`, every
+/-- For a reduced root pairing over a field of characteristic other than $`2`, every
 reflection-invariant family of units keeps distinct roots distinct. -/
 theorem injective_smul_root {K M N : Type*} [Field K] [NeZero (2 : K)] [AddCommGroup M] [Module K M]
     [AddCommGroup N] [Module K N] (P : RootPairing ι K M N) [P.IsReduced] {c : ι → Kˣ}

@@ -9,74 +9,87 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 public import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
 public import TauCeti.LinearAlgebra.RootSystem.LongestElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The opposition involution of a base
 
-The longest element `w₀` of a finite Weyl group exchanges the positive and the negative roots, so
-`α ↦ -w₀ α` permutes the positive roots. This file proves that it permutes the **simple** roots: it
-is an involution of the base, the **opposition involution** `TauCeti.opposition`.
+The longest element $`w_0` of a finite Weyl group exchanges the positive and the negative roots, so
+$`\alpha \mapsto -w_0 \alpha` permutes the positive roots. This file proves that it permutes the
+*simple* roots: it is an involution of the base, the *opposition involution*
+{forward}`TauCeti.opposition`.
 
 The proof is the classical one. A simple root is exactly a positive root that is not the sum of two
-positive roots — that is `TauCeti.mem_support_iff_isPos_and_forall_ne_add`, proved in
-`TauCeti/LinearAlgebra/RootSystem/Positive.lean` — and `α ↦ -w₀ α` is an additive bijection of the
-positive roots, so it preserves that description.
+positive roots — that is {name}`TauCeti.mem_support_iff_isPos_and_forall_ne_add`, proved in
+{module}`TauCeti.LinearAlgebra.RootSystem.Positive` — and $`\alpha \mapsto -w_0 \alpha` is an
+additive bijection of the positive roots, so it preserves that description.
 
-Restricting `-w₀` to the base is what lets a condition imposed on the values of the *simple* coroot
-functionals be transported along it. Its companion `LongestElement.lean` already transports one
-such condition: `TauCeti.neg_smul_mem_dominantChamber_longestElement` says `-(w₀ • x)` is dominant
-whenever `x` is, and that argument needs only that `-w₀` carries positive roots to positive roots.
-Integrality is the condition that needs the restriction to the base itself.
-`TauCeti.IsDominantIntegral` in `TauCeti/Algebra/Lie/HighestWeight/Basic.lean` is such a condition
-— `∀ i ∈ b.support, ∃ n : ℕ, lam (coroot i) = (n : K)` — and transporting it along `-w₀` asks for
-the natural value of `lam` at the *simple* index `opposition i`, so it needs exactly
-`TauCeti.opposition_mem_support` and `TauCeti.coroot'_opposition`. That transport is
-`TauCeti.IsDominantIntegral.neg_longestElement_smul` in
-`TauCeti/Algebra/Lie/HighestWeight/LowestWeight.lean`; the statements here involve root pairings
-alone.
+Restricting $`-w_0` to the base is what lets a condition imposed on the values of the _simple_
+coroot functionals be transported along it. Its companion
+{module}`TauCeti.LinearAlgebra.RootSystem.LongestElement` already transports one such condition:
+{name}`TauCeti.neg_smul_mem_dominantChamber_longestElement` says $`-(w_0 \cdot x)` is dominant
+whenever $`x` is, and that argument needs only that $`-w_0` carries positive roots to positive
+roots. Integrality is the condition that needs the restriction to the base itself.
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.Basic")}`TauCeti.IsDominantIntegral` in
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Basic` is such a condition —
+$`\forall i \in \operatorname{support}(b),\ \exists n \in \mathbb{N},\ \operatorname{lam}(\operatorname{coroot}(i)) = (n : K)`
+— and transporting it along $`-w_0` asks for the natural value of $`\operatorname{lam}` at the
+_simple_ index $`\operatorname{opposition}(i)`, so it needs exactly
+{forward}`TauCeti.opposition_mem_support` and {forward}`TauCeti.coroot'_opposition`. That transport
+is
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.LowestWeight")}`TauCeti.IsDominantIntegral.neg_longestElement_smul`
+in {module -checked}`TauCeti.Algebra.Lie.HighestWeight.LowestWeight`; the statements here involve
+root pairings alone.
 
 ## Main definitions
 
-* `TauCeti.opposition` is the opposition involution `i ↦ -w₀ i` on root indices.
-* `TauCeti.oppositionPerm` is the permutation of the base that it induces.
+* {forward}`TauCeti.opposition` is the opposition involution $`i \mapsto -w_0 i` on root indices.
+* {forward}`TauCeti.oppositionPerm` is the permutation of the base that it induces.
 
 ## Main results
 
-* `TauCeti.root_opposition`, `TauCeti.coroot'_opposition` and `TauCeti.opposition_involutive`: the
-  opposition map is an involution of the root indices realising `α ↦ -w₀ α` on roots, and negating
-  the longest-element translate on the coroot functionals.
-* `RootPairing.coroot_opposition`: the coroot of `opposition i` is `-w₀` applied to the coroot of
-  `i`.
-* `RootPairing.pairing_opposition` and `RootPairing.pairingIn_opposition`: the opposition
-  involution preserves the root pairings, also when they are valued in a coefficient subring.
-* `RootPairing.cartanMatrix_oppositionPerm` and
-  `RootPairing.oppositionPerm_mem_matrixSymmetryGroup`: the opposition involution preserves the
-  Cartan matrix, with its orientation, so it is a symmetry of the Cartan matrix.
-* `TauCeti.opposition_mem_support`: **the opposition involution permutes the simple roots.**
-* `TauCeti.neg_smul_mem_posRootCone_longestElement`: **`-w₀` preserves the positive root cone**, the
-  consequence of that permutation for nonnegative combinations of the simple roots;
-  `TauCeti.neg_smul_mem_posRootCone_longestElement_iff` is the resulting `simp` normalisation, `-w₀`
-  being an involution.
-* `TauCeti.neg_longestElement_smul_eq_self_iff`: when the coroots span, a weight is fixed by `-w₀`
-  exactly when its simple-coroot coordinates are constant on the orbits of the opposition
+* {forward}`TauCeti.root_opposition`, {forward}`TauCeti.coroot'_opposition` and
+  {forward}`TauCeti.opposition_involutive`: the opposition map is an involution of the root indices
+  realising $`\alpha \mapsto -w_0 \alpha` on roots, and negating the longest-element translate on
+  the coroot functionals.
+* {forward}`RootPairing.coroot_opposition`: the coroot of $`\operatorname{opposition}(i)` is $`-w_0`
+  applied to the coroot of $`i`.
+* {forward}`RootPairing.pairing_opposition` and {forward}`RootPairing.pairingIn_opposition`: the
+  opposition involution preserves the root pairings, also when they are valued in a coefficient
+  subring.
+* {forward}`RootPairing.cartanMatrix_oppositionPerm` and
+  {forward}`RootPairing.oppositionPerm_mem_matrixSymmetryGroup`: the opposition involution preserves
+  the Cartan matrix, with its orientation, so it is a symmetry of the Cartan matrix.
+* {forward}`TauCeti.opposition_mem_support`: *the opposition involution permutes the simple roots.*
+* {forward}`TauCeti.neg_smul_mem_posRootCone_longestElement`: *$`-w_0` preserves the positive root
+  cone*, the consequence of that permutation for nonnegative combinations of the simple roots;
+  {forward}`TauCeti.neg_smul_mem_posRootCone_longestElement_iff` is the resulting {tactic}`simp`
+  normalisation, $`-w_0` being an involution.
+* {forward}`TauCeti.neg_longestElement_smul_eq_self_iff`: when the coroots span, a weight is fixed
+  by $`-w_0` exactly when its simple-coroot coordinates are constant on the orbits of the opposition
   involution.
 
 ## Implementation notes
 
-`TauCeti.opposition` is defined on all of `ι`, not on the subtype `↥b.support`, so that it composes
-with the permutation action of the Weyl group without coercions; `TauCeti.oppositionPerm` is its
-restriction to the base. The definition spells root negation as `P.reflectionPerm i i` rather than
-through Mathlib's `RootPairing.indexNeg`, since the latter is not a global instance and would have
-to be introduced by a `let` at every use site. `TauCeti.oppositionPerm` is the
-`Equiv.Perm.subtypePerm` of the ambient `Function.Involutive.toPerm`; its membership hypothesis is
-rewritten along `Function.Involutive.coe_toPerm` instead of being supplied directly, because
-`TauCeti.opposition` is not `@[expose]` and the term is then not type-correct at reducible
-transparency, which blocks `rw` and `simp` on `TauCeti.coe_oppositionPerm`.
+{forward}`TauCeti.opposition` is defined on all of $`\iota`, not on the subtype
+$`\uparrow \operatorname{support}(b)`, so that it composes with the permutation action of the Weyl
+group without coercions; {forward}`TauCeti.oppositionPerm` is its restriction to the base. The
+definition spells root negation as {name}`RootPairing.reflectionPerm` of $`P` at $`i` applied to
+$`i` rather than through Mathlib's {name}`RootPairing.indexNeg`, since the latter is not a global
+instance and would have to be introduced by a {tactic}`let` at every use site.
+{forward}`TauCeti.oppositionPerm` is the {name}`Equiv.Perm.subtypePerm` of the ambient
+{name}`Function.Involutive.toPerm`; its membership hypothesis is rewritten along
+{name}`Function.Involutive.coe_toPerm` instead of being supplied directly, because
+{forward}`TauCeti.opposition` is not {attr}`@[expose]` and the term is then not type-correct at
+reducible transparency, which blocks {tactic}`rw` and {tactic}`simp` on
+{forward}`TauCeti.coe_oppositionPerm`.
 
 ## References
 
 The argument is the one in J. E. Humphreys, *Introduction to Lie Algebras and Representation
-Theory*, GTM 9, Ch. III, §10.3 and §13.1, and in N. Bourbaki, *Groupes et algèbres de Lie*,
+Theory*, GTM 9, Ch. III, §10.3 and §13.1, and in N. Bourbaki, _Groupes et algèbres de Lie_,
 Ch. VI, §1.6.
 -/
 
@@ -99,27 +112,29 @@ section Opposition
 variable [CharZero R] [Finite ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
   (b : P.Base)
 
-/-- **The opposition involution** of a base: the map `i ↦ -w₀ i` on root indices, where `w₀` is the
-longest element of the Weyl group. On root vectors it is `α ↦ -w₀ α`, so it permutes the positive
-roots; `TauCeti.opposition_mem_support` says that it permutes the simple roots. -/
+/-- *The opposition involution* of a base: the map $`i \mapsto -w_0 i` on root indices, where $`w_0`
+is the longest element of the Weyl group. On root vectors it is $`\alpha \mapsto -w_0 \alpha`, so it
+permutes the positive roots; {forward}`TauCeti.opposition_mem_support` says that it permutes the
+simple roots. -/
 noncomputable def opposition (i : ι) : ι :=
   P.reflectionPerm (P.weylGroupToPerm (longestElement P b) i)
     (P.weylGroupToPerm (longestElement P b) i)
 
-/-- **The opposition involution negates the longest-element translate of a root.** -/
+/-- *The opposition involution negates the longest-element translate of a root.* -/
 @[simp]
 theorem root_opposition (i : ι) :
     P.root (opposition P b i) = -(longestElement P b • P.root i) := by
   rw [opposition, RootPairing.root_reflectionPerm,
     RootPairing.reflection_apply_self, RootPairing.weylGroup_apply_root]
 
-/-- **The opposition involution negates the coroot functional along the longest element.** This is
-the coroot-side companion of `TauCeti.root_opposition`: dominance is a condition on the values of
+/-- *The opposition involution negates the coroot functional along the longest element.* This is the
+coroot-side companion of {name}`TauCeti.root_opposition`: dominance is a condition on the values of
 the simple coroot functionals, so this is the form in which the involution is applied to weights.
-Like its siblings `RootPairing.coroot'_smul` and
-`RootPairing.coroot'_weylGroupToPerm_smul` it is stated pointwise and tagged `@[grind =]`
-rather than `@[simp]`, since `P.coroot' j x` is not in simp-normal form: `simp` rewrites it to
-`P.toLinearMap x (P.coroot j)` by `LinearMap.flip_apply`. -/
+Like its siblings {name}`RootPairing.coroot'_smul` and
+{name}`RootPairing.coroot'_weylGroupToPerm_smul` it is stated pointwise and tagged
+{attr}`@[grind =]` rather than {attr}`@[simp]`, since {name}`RootPairing.coroot'` of $`P` at $`j`,
+evaluated at $`x` is not in simp-normal form: {tactic}`simp` rewrites it to
+$`\operatorname{toLinearMap}_P(x)(\operatorname{coroot}_P(j))` by {name}`LinearMap.flip_apply`. -/
 @[grind =]
 theorem coroot'_opposition (i : ι) (x : M) :
     P.coroot' (opposition P b i) x = -P.coroot' i (longestElement P b • x) := by
@@ -127,7 +142,7 @@ theorem coroot'_opposition (i : ι) (x : M) :
     LinearMap.neg_apply]
 
 variable {P b} in
-/-- **The opposition involution preserves positivity.** -/
+/-- *The opposition involution preserves positivity.* -/
 theorem isPos_opposition {i : ι} (hi : b.IsPos i) : b.IsPos (opposition P b i) := by
   -- The longest element sends a positive root to a negative root, and negating a negative root
   -- gives a positive one.
@@ -136,7 +151,7 @@ theorem isPos_opposition {i : ι} (hi : b.IsPos i) : b.IsPos (opposition P b i) 
     RootPairing.Base.IsPos.neg_iff_not, ← mem_negRoots]
   exact mapsTo_posRoots_negRoots_longestElement P b ((mem_posRoots P b i).mpr hi)
 
-/-- **The opposition involution is an involution.** -/
+/-- *The opposition involution is an involution.* -/
 @[simp]
 theorem opposition_opposition (i : ι) : opposition P b (opposition P b i) = i := by
   -- Root negation commutes with the Weyl-group action on indices, and the longest element is an
@@ -146,10 +161,10 @@ theorem opposition_opposition (i : ι) : opposition P b (opposition P b i) = i :
     ← RootPairing.indexNeg_neg, RootPairing.weylGroupToPerm_neg, neg_neg]
   exact weylGroupToPerm_longestElement_involutive P b i
 
-/-- **The opposition involution is an involution**, in bundled form. -/
+/-- *The opposition involution is an involution*, in bundled form. -/
 theorem opposition_involutive : Involutive (opposition P b) := opposition_opposition P b
 
-/-- **The opposition involution permutes the simple roots.** -/
+/-- *The opposition involution permutes the simple roots.* -/
 theorem opposition_mem_support {i : ι} (hi : i ∈ b.support) : opposition P b i ∈ b.support := by
   -- A simple root is an indecomposable positive root; `-w₀` is additive, preserves positivity and
   -- is its own inverse, so applying it to a decomposition of `-w₀ αᵢ` decomposes `αᵢ` itself.
@@ -170,9 +185,9 @@ theorem opposition_mem_support_iff {i : ι} : opposition P b i ∈ b.support ↔
   simpa only [opposition_opposition] using opposition_mem_support P b h
 
 variable {P b} in
-/-- **`-w₀` preserves the positive root cone.** The cone is the additive submonoid generated by the
-simple roots, and the opposition involution permutes those (`TauCeti.opposition_mem_support`), so
-it carries a nonnegative combination of simple roots to another one. -/
+/-- *$`-w_0` preserves the positive root cone.* The cone is the additive submonoid generated by the
+simple roots, and the opposition involution permutes those ({name}`TauCeti.opposition_mem_support`),
+so it carries a nonnegative combination of simple roots to another one. -/
 theorem neg_smul_mem_posRootCone_longestElement {u : M} (hu : u ∈ posRootCone P b) :
     -(longestElement P b • u) ∈ posRootCone P b := by
   obtain ⟨f, rfl⟩ := (mem_posRootCone P b).mp hu
@@ -187,8 +202,8 @@ theorem neg_smul_mem_posRootCone_longestElement {u : M} (hu : u ∈ posRootCone 
     (support_subset_posRoots P b (opposition_mem_support P b hj))
 
 variable {P b} in
-/-- **Membership of the positive root cone is invariant under `-w₀`**: the map preserves the cone
-(`TauCeti.neg_smul_mem_posRootCone_longestElement`) and is an involution, so applying it twice
+/-- *Membership of the positive root cone is invariant under $`-w_0`*: the map preserves the cone
+({name}`TauCeti.neg_smul_mem_posRootCone_longestElement`) and is an involution, so applying it twice
 returns the original vector. -/
 @[simp]
 theorem neg_smul_mem_posRootCone_longestElement_iff {u : M} :
@@ -197,8 +212,9 @@ theorem neg_smul_mem_posRootCone_longestElement_iff {u : M} :
   have h := neg_smul_mem_posRootCone_longestElement hu
   rwa [smul_neg, neg_neg, smul_smul_longestElement] at h
 
-/-- **The permutation of the base induced by the opposition involution**: the restriction of
-`TauCeti.opposition` to the simple roots, which it permutes by `TauCeti.opposition_mem_support`. -/
+/-- *The permutation of the base induced by the opposition involution*: the restriction of
+{name}`TauCeti.opposition` to the simple roots, which it permutes by
+{name}`TauCeti.opposition_mem_support`. -/
 noncomputable def oppositionPerm : Equiv.Perm b.support :=
   -- The membership hypothesis is rewritten along `Involutive.coe_toPerm` rather than supplied
   -- directly, so that the resulting term stays type-correct at reducible transparency and
@@ -216,7 +232,7 @@ theorem longestElement_smul_root_eq_neg_root_oppositionPerm (i : b.support) :
     longestElement P b • P.root (i : ι) = -P.root (oppositionPerm P b i : ι) := by
   rw [coe_oppositionPerm, root_opposition, neg_neg]
 
-/-- **The induced permutation of the base is an involution.** -/
+/-- *The induced permutation of the base is an involution.* -/
 @[simp]
 theorem oppositionPerm_oppositionPerm (i : b.support) :
     oppositionPerm P b (oppositionPerm P b i) = i :=
@@ -238,10 +254,11 @@ lemma _root_.RootPairing.Base.rootCoefficients_opposition (r : ι) (i : b.suppor
   rw [congrFun hfun (oppositionPerm P b i)]; simp
 
 variable {P b} in
-/-- **A weight is fixed by `-w₀` exactly when its simple-coroot coordinates are constant on the
-orbits of the opposition involution**: `-(w₀ • x) = x` exactly when `⟨x, α_{δ i}^∨⟩ = ⟨x, αᵢ^∨⟩`
-for every simple root `αᵢ`, where `δ` is the opposition involution. This needs the coroots to span
-the coweight space; without that, a weight is not determined by its coroot values. -/
+/-- *A weight is fixed by $`-w_0` exactly when its simple-coroot coordinates are constant on the
+orbits of the opposition involution*: $`-(w_0 \cdot x) = x` exactly when
+$`\langle x, \alpha_{\delta(i)}^\vee \rangle = \langle x, \alpha_i^\vee \rangle` for every simple
+root $`\alpha_i`, where $`\delta` is the opposition involution. This needs the coroots to span the
+coweight space; without that, a weight is not determined by its coroot values. -/
 theorem neg_longestElement_smul_eq_self_iff (hspan : P.corootSpan R = ⊤) {x : M} :
     -(longestElement P b • x) = x ↔
       ∀ i ∈ b.support, P.coroot' (opposition P b i) x = P.coroot' i x := by
@@ -269,9 +286,10 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   [Module R N] (P : RootPairing ι R M N)
   [CharZero R] [Finite ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- **The coroot of `opposition i` is `-w₀` applied to the coroot of `i`**, where an automorphism
-`g` acts on coweights by `g.coweightEquiv.symm`, the contragredient of its action on weights. This
-is the coroot companion of `TauCeti.root_opposition`. -/
+/-- *The coroot of $`\operatorname{opposition}(i)` is $`-w_0` applied to the coroot of {lean}`i`*,
+where an automorphism $`g` acts on coweights by {name}`LinearEquiv.symm` of
+{name}`RootPairing.Equiv.coweightEquiv` of $`g`, the contragredient of its action on weights. This
+is the coroot companion of {name}`TauCeti.root_opposition`. -/
 theorem coroot_opposition (i : ι) :
     P.coroot (opposition P b i) =
       -(longestElement P b : P.Aut).coweightEquiv.symm (P.coroot i) := by
@@ -283,22 +301,22 @@ theorem coroot_opposition (i : ι) :
   rw [h, P.coroot_eq_neg_iff, ← P.root_eq_neg_iff, root_opposition,
     Equiv.root_indexEquiv_eq_smul, Subgroup.smul_def]
 
-/-- **The opposition involution preserves the root pairings.** -/
+/-- *The opposition involution preserves the root pairings.* -/
 @[simp]
 theorem pairing_opposition (i j : ι) :
     P.pairing (opposition P b i) (opposition P b j) = P.pairing i j := by
   rw [← root_coroot'_eq_pairing, coroot'_opposition, root_opposition, smul_neg,
     smul_smul_longestElement, map_neg, neg_neg, root_coroot'_eq_pairing]
 
-/-- **The opposition involution is a symmetry of the Cartan matrix**, with its orientation: the
-entry at `(δ i, δ j)` is the entry at `(i, j)`. -/
+/-- *The opposition involution is a symmetry of the Cartan matrix*, with its orientation: the
+entry at $`(\delta i, \delta j)` is the entry at $`(i, j)`. -/
 @[simp]
 theorem cartanMatrix_oppositionPerm (i j : b.support) :
     b.cartanMatrix (oppositionPerm P b i) (oppositionPerm P b j) = b.cartanMatrix i j :=
   FaithfulSMul.algebraMap_injective ℤ R <| by
     simp only [Base.algebraMap_cartanMatrixIn_apply, coe_oppositionPerm, pairing_opposition]
 
-/-- **The opposition involution preserves the root pairings valued in a coefficient subring.** -/
+/-- *The opposition involution preserves the root pairings valued in a coefficient subring.* -/
 @[simp]
 theorem pairingIn_opposition (S : Type*) [CommRing S] [Algebra S R] [FaithfulSMul S R]
     [P.IsValuedIn S] (i j : ι) :
@@ -306,8 +324,8 @@ theorem pairingIn_opposition (S : Type*) [CommRing S] [Algebra S R] [FaithfulSMu
   FaithfulSMul.algebraMap_injective S R <| by
     simp only [algebraMap_pairingIn, pairing_opposition]
 
-/-- **The opposition involution is a symmetry of the Cartan matrix**, as an element of its symmetry
-group `TauCeti.matrixSymmetryGroup`. -/
+/-- *The opposition involution is a symmetry of the Cartan matrix*, as an element of its symmetry
+group {name}`TauCeti.matrixSymmetryGroup`. -/
 theorem oppositionPerm_mem_matrixSymmetryGroup :
     oppositionPerm P b ∈ matrixSymmetryGroup b.cartanMatrix :=
   mem_matrixSymmetryGroup_iff.mpr <| Matrix.ext fun i j ↦ by

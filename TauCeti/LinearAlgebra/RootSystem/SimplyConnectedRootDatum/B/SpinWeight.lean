@@ -11,66 +11,70 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Datum
 public import TauCeti.RepresentationTheory.Spin.Weight
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Matrix.Cartan.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Type `B` spin weights in the simply connected character lattice
+# Type $`B` spin weights in the simply connected character lattice
 
-The spinor module has weights `1 / 2 * (±e₀ ± ⋯ ± e_{n-1})` in the usual orthonormal
-coordinates.  The simply connected type `Bₙ` datum instead writes its character lattice in the
-fundamental-weight basis, so a weight is recorded by its pairings with the simple coroots
+The spinor module has weights $`1 / 2 \cdot (\pm e_0 \pm \cdots \pm e_{n-1})` in the usual
+orthonormal coordinates. The simply connected type $`B_n` datum instead writes its character lattice
+in the fundamental-weight basis, so a weight is recorded by its pairings with the simple coroots
 
-```text
+```
 eᵢ - eᵢ₊₁  (i + 1 < n),       2e_{n-1}  (i + 1 = n).
 ```
 
-In those coordinates all spin weights are integral.  This file defines the resulting sign-vector
-family `TauCeti.DynkinType.typeBSpinWeight`, compares it coordinate by coordinate with
-`TauCeti.spinWeight`, and proves that the family spans the full character lattice `Fin n → ℤ`.
-The spanning result is the full-weight input needed to construct the simply connected type `B`
-Chevalley carrier from the spin representation: the adjoint representation supplies only the
-index-two root lattice.
+In those coordinates all spin weights are integral. This file defines the resulting sign-vector
+family {forward}`TauCeti.DynkinType.typeBSpinWeight`, compares it coordinate by coordinate with
+{name}`TauCeti.spinWeight`, and proves that the family spans the full character lattice
+{forward_lean}`Fin n → ℤ`. The spanning result is the full-weight input needed to construct the
+simply connected type $`B` Chevalley carrier from the spin representation: the adjoint
+representation supplies only the index-two root lattice.
 
-The file then describes how the Weyl group moves these weights around, at every rank.  A spin
-weight is minuscule: each of its simple-coroot coordinates is `-1`, `0` or `1`, so the `i`-th
-simple reflection carries a spin weight to a spin weight, and it does so by exchanging the signs
-at the two nonterminal nodes `i` and `i + 1`, or by flipping the last sign at the terminal node.
-That involution of sign sets is `TauCeti.DynkinType.typeBSpinReflection`; it is identified with
+The file then describes how the Weyl group moves these weights around, at every rank. A spin weight
+is minuscule: each of its simple-coroot coordinates is $`-1`, $`0` or $`1`, so the $`i`-th simple
+reflection carries a spin weight to a spin weight, and it does so by exchanging the signs at the two
+nonterminal nodes $`i` and $`i + 1`, or by flipping the last sign at the terminal node. That
+involution of sign sets is {forward}`TauCeti.DynkinType.typeBSpinReflection`; it is identified with
 reflection in the pinned datum, distinct sign sets are shown to have distinct weights, and every
-sign set is reached from the all-negative one by a finite sequence of simple reflections.  So the
+sign set is reached from the all-negative one by a finite sequence of simple reflections. So the
 spin weights form a single Weyl orbit of pairwise distinct minuscule weights, which is what makes
-the spin module of the type-`B` Chevalley carrier irreducible in every characteristic.
+the spin module of the type-$`B` Chevalley carrier irreducible in every characteristic.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.typeBSpinWeight`: a spin weight in fundamental-weight coordinates.
-* `TauCeti.DynkinType.algebraMap_typeBSpinWeight_apply`: comparison with the half-integer
-  orthonormal coordinates of `TauCeti.spinWeight`.
-* `TauCeti.DynkinType.typeBSpinWeight_univ_eq_single`: the all-positive sign vector carries the
-  terminal fundamental weight.
-* `TauCeti.DynkinType.span_range_typeBSpinWeight_eq_top`: the spin weights generate the full
-  simply connected character lattice.
-* `TauCeti.DynkinType.typeBSpinReflection`: the `i`-th simple reflection as an involution of sign
-  sets, with `TauCeti.DynkinType.typeBSpinWeight_typeBSpinReflection_apply` the reflection formula
-  against the Bourbaki-numbered Cartan matrix and
-  `TauCeti.DynkinType.typeBSimplyConnectedRootDatum_reflection_typeBSpinWeight` its
+* {forward}`TauCeti.DynkinType.typeBSpinWeight`: a spin weight in fundamental-weight coordinates.
+* {forward}`TauCeti.DynkinType.algebraMap_typeBSpinWeight_apply`: comparison with the half-integer
+  orthonormal coordinates of {name}`TauCeti.spinWeight`.
+* {forward}`TauCeti.DynkinType.typeBSpinWeight_univ_eq_single`: the all-positive sign vector carries
+  the terminal fundamental weight.
+* {forward}`TauCeti.DynkinType.span_range_typeBSpinWeight_eq_top`: the spin weights generate the
+  full simply connected character lattice.
+* {forward}`TauCeti.DynkinType.typeBSpinReflection`: the $`i`-th simple reflection as an involution
+  of sign sets, with {forward}`TauCeti.DynkinType.typeBSpinWeight_typeBSpinReflection_apply` the
+  reflection formula against the Bourbaki-numbered Cartan matrix and
+  {forward}`TauCeti.DynkinType.typeBSimplyConnectedRootDatum_reflection_typeBSpinWeight` its
   identification with reflection in the pinned datum.
-* `TauCeti.DynkinType.typeBSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one`: the spin weights are
-  minuscule.
-* `TauCeti.DynkinType.typeBSpinWeight_injective`: distinct sign sets have distinct weights.
-* `TauCeti.DynkinType.typeBSpinReflection_eq_self_iff`: a simple reflection fixes a sign set
-  exactly when the matching coordinate of its weight vanishes.
-* `TauCeti.DynkinType.exists_typeBSpinReflections_eq`: the sign sets form a single orbit of the
-  simple reflections.
+* {forward}`TauCeti.DynkinType.typeBSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one`: the spin
+  weights are minuscule.
+* {forward}`TauCeti.DynkinType.typeBSpinWeight_injective`: distinct sign sets have distinct weights.
+* {forward}`TauCeti.DynkinType.typeBSpinReflection_eq_self_iff`: a simple reflection fixes a sign
+  set exactly when the matching coordinate of its weight vanishes.
+* {forward}`TauCeti.DynkinType.exists_typeBSpinReflections_eq`: the sign sets form a single orbit of
+  the simple reflections.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 13.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 13.2.
 
 The reflection interface follows the fixed-rank tables of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`, which the
-minuscule weights of type `E₆` carry; here the orbit is described uniformly in the rank instead.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`,
+which the minuscule weights of type $`E_6` carry; here the orbit is described uniformly in the rank
+instead.
 -/
 
 public section
@@ -81,18 +85,18 @@ open Set Submodule
 
 /-! ## Integral spin weights -/
 
-/-- The weight of a type `Bₙ` spinor basis vector in fundamental-weight coordinates.
+/-- The weight of a type $`B_n` spinor basis vector in fundamental-weight coordinates.
 
-The finite set `s` records the positive signs. At a nonterminal node the coordinate is the
-half-difference of two adjacent signs, hence `1`, `0`, or `-1`; at the terminal node it is the
-last sign, because the last simple coroot is `2e_{n-1}`. -/
+The finite set {lean}`s` records the positive signs. At a nonterminal node the coordinate is the
+half-difference of two adjacent signs, hence $`1`, $`0`, or $`-1`; at the terminal node it is the
+last sign, because the last simple coroot is $`2e_{n-1}`. -/
 def typeBSpinWeight {n : ℕ} (s : Finset (Fin n)) (i : Fin n) : ℤ :=
   if (i : ℕ) + 1 < n then
     (if i ∈ s then 1 else 0) -
       if Order.succ i ∈ s then 1 else 0
   else 2 * (if i ∈ s then 1 else 0) - 1
 
-/-- The coordinate formula for a type `B` spin weight. -/
+/-- The coordinate formula for a type {name}`B` spin weight. -/
 @[simp]
 theorem typeBSpinWeight_apply {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
     typeBSpinWeight s i =
@@ -102,27 +106,27 @@ theorem typeBSpinWeight_apply {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
       else 2 * (if i ∈ s then 1 else 0) - 1 :=
   (rfl)
 
-/-- At a nonterminal node, weight `-1` means that only the successor has positive sign. -/
+/-- At a nonterminal node, weight $`-1` means that only the successor has positive sign. -/
 theorem typeBSpinWeight_eq_neg_one_iff_of_lt {n : ℕ} {i : Fin n}
     (h : (i : ℕ) + 1 < n) (s : Finset (Fin n)) :
     typeBSpinWeight s i = -1 ↔ i ∉ s ∧ Order.succ i ∈ s := by
   by_cases hi : i ∈ s <;> by_cases hj : Order.succ i ∈ s <;>
     simp [typeBSpinWeight, h, hi, hj]
 
-/-- At a nonterminal node, weight `1` means that only the node has positive sign. -/
+/-- At a nonterminal node, weight $`1` means that only the node has positive sign. -/
 theorem typeBSpinWeight_eq_one_iff_of_lt {n : ℕ} {i : Fin n}
     (h : (i : ℕ) + 1 < n) (s : Finset (Fin n)) :
     typeBSpinWeight s i = 1 ↔ i ∈ s ∧ Order.succ i ∉ s := by
   by_cases hi : i ∈ s <;> by_cases hj : Order.succ i ∈ s <;>
     simp [typeBSpinWeight, h, hi, hj]
 
-/-- At the terminal node, weight `-1` means that its sign is negative. -/
+/-- At the terminal node, weight $`-1` means that its sign is negative. -/
 theorem typeBSpinWeight_eq_neg_one_iff_of_last {n : ℕ} {i : Fin n}
     (h : ¬(i : ℕ) + 1 < n) (s : Finset (Fin n)) :
     typeBSpinWeight s i = -1 ↔ i ∉ s := by
   by_cases hi : i ∈ s <;> simp [typeBSpinWeight, h, hi]
 
-/-- At the terminal node, weight `1` means that its sign is positive. -/
+/-- At the terminal node, weight $`1` means that its sign is positive. -/
 theorem typeBSpinWeight_eq_one_iff_of_last {n : ℕ} {i : Fin n}
     (h : ¬(i : ℕ) + 1 < n) (s : Finset (Fin n)) :
     typeBSpinWeight s i = 1 ↔ i ∈ s := by
@@ -143,8 +147,8 @@ private theorem algebraMap_indicator_sub_eq_spinWeight_sub {K : Type*} [CommRing
         (spinWeight_add_self_of_notMem (K := K) hi).symm
     · simp [hi, hj]
 
-/-- The coordinate comparison, in any commutative ring in which `2` is invertible:
-`typeBSpinWeight` is obtained from the orthonormal sign weight by pairing with the simple
+/-- The coordinate comparison, in any commutative ring in which $`2` is invertible:
+{name}`typeBSpinWeight` is obtained from the orthonormal sign weight by pairing with the simple
 coroot, that is, by taking an adjacent difference away from the terminal node and doubling the
 terminal coordinate. -/
 theorem algebraMap_typeBSpinWeight_apply {K : Type*} [CommRing K] [Invertible (2 : K)] {n : ℕ}
@@ -186,7 +190,7 @@ theorem typeBSpinWeight_univ_apply {n : ℕ} (i : Fin n) :
     rw [ite_eq_right hnext, ite_eq_left heq]
     simp
 
-/-- **The all-positive type-`B` spin weight is the terminal fundamental weight.** In
+/-- *The all-positive type-{name}`B` spin weight is the terminal fundamental weight.* In
 fundamental-weight coordinates it has value one at the terminal short node and zero at every
 other node. -/
 theorem typeBSpinWeight_univ_eq_single {n : ℕ} :
@@ -197,7 +201,7 @@ theorem typeBSpinWeight_univ_eq_single {n : ℕ} :
   rw [Fin.ext_iff, Fin.val_last]
   omega
 
-/-- The cut weight has a `1` at the cut, a `-1` at a later terminal node, and zero in every
+/-- The cut weight has a $`1` at the cut, a $`-1` at a later terminal node, and zero in every
 other coordinate. -/
 private theorem typeBSpinWeight_Iic_apply {n : ℕ} (i j : Fin n) :
     typeBSpinWeight (Finset.Iic i) j =
@@ -255,11 +259,12 @@ private theorem typeBSpinWeight_cut_add_univ_eq_single {n : ℕ} (i : Fin n)
     · simp [hji, hjlast]
     · simp [hji, hjlast]
 
-/-- **The type `Bₙ` spin weights generate the full simply connected character lattice.**
+/-- *The type $`B_n` spin weights generate the full simply connected character lattice.*
 
-For a nonterminal node `i`, the sign sequence positive through `i` has weight
-`ωᵢ - ω_{n-1}`, while the all-positive sequence has weight `ω_{n-1}`. At the terminal node the
-cut sequence is already `ω_{n-1}`. Thus every fundamental-weight basis vector lies in the span. -/
+For a nonterminal node $`i`, the sign sequence positive through $`i` has weight
+$`\omega_i - \omega_{n-1}`, while the all-positive sequence has weight $`\omega_{n-1}`. At the
+terminal node the cut sequence is already $`\omega_{n-1}`. Thus every fundamental-weight basis
+vector lies in the span. -/
 theorem span_range_typeBSpinWeight_eq_top (n : ℕ) :
     Submodule.span ℤ (Set.range (typeBSpinWeight (n := n))) = ⊤ := by
   apply top_unique
@@ -278,12 +283,12 @@ theorem span_range_typeBSpinWeight_eq_top (n : ℕ) :
 
 /-! ## The simple reflections on sign sets -/
 
-/-- **The `i`-th simple reflection of type `Bₙ`, acting on spin sign sets.**
+/-- *The {lean}`i`-th simple reflection of type $`B_n`, acting on spin sign sets.*
 
-The spin weights are indexed by the finite set of positive signs, and the Weyl group acts on them
-by signed permutations of the orthonormal coordinates. At a nonterminal node the simple root is
-`eᵢ - eᵢ₊₁`, so its reflection exchanges the signs at `i` and `i + 1`; at the terminal node the
-simple root is `e_{n-1}`, so its reflection flips the last sign. -/
+The spin weights are indexed by the finite set of positive signs, and the Weyl group acts on them by
+signed permutations of the orthonormal coordinates. At a nonterminal node the simple root is
+$`e_i - e_{i+1}`, so its reflection exchanges the signs at {lean}`i` and $`i + 1`; at the terminal
+node the simple root is $`e_{n-1}`, so its reflection flips the last sign. -/
 def typeBSpinReflection {n : ℕ} (i : Fin n) : Equiv.Perm (Finset (Fin n)) :=
   if (i : ℕ) + 1 < n then
     Equiv.finsetCongr (Equiv.swap i (Order.succ i))
@@ -303,7 +308,7 @@ theorem typeBSpinReflection_apply_of_last {n : ℕ} {i : Fin n} (h : ¬(i : ℕ)
     typeBSpinReflection i s = symmDiff s {i} := by
   simp [typeBSpinReflection, h]
 
-/-- **The simple reflections are involutions.** -/
+/-- *The simple reflections are involutions.* -/
 @[simp]
 theorem typeBSpinReflection_apply_apply {n : ℕ} (i : Fin n) (s : Finset (Fin n)) :
     typeBSpinReflection i (typeBSpinReflection i s) = s :=
@@ -408,7 +413,8 @@ private theorem typeBSpinWeight_apply_eq_of_ite_mem_eq {n : ℕ} {s t : Finset (
   · rw [ite_eq_left h, ite_eq_left h, hj, hsj]
   · rw [ite_eq_right h, ite_eq_right h, hj]
 
-/-- Reflecting in the `i`-th simple root negates the `i`-th coordinate of a spin weight. -/
+/-- Reflecting in the {lean}`i`-th simple root negates the {lean}`i`-th coordinate of a spin weight.
+-/
 private theorem typeBSpinWeight_typeBSpinReflection_apply_self {n : ℕ} (i : Fin n)
     (s : Finset (Fin n)) :
     typeBSpinWeight (typeBSpinReflection i s) i = -typeBSpinWeight s i := by
@@ -531,14 +537,16 @@ private theorem typeBSpinWeight_typeBSpinReflection_apply_of_not_adjacent {n : �
 
 /-! ### The formula -/
 
-/-- **The reflection formula for type-`Bₙ` spin weights.** Reflecting a sign set in the `i`-th
-simple root subtracts, from its weight, the `i`-th simple-coroot coordinate of that weight times
-the `i`-th simple root. In the fundamental-weight basis the `i`-th simple root is the `i`-th row
-of the Bourbaki-numbered Cartan matrix, so the spin weights are permuted by the Weyl group.
+/-- *The reflection formula for type-$`B_n` spin weights.* Reflecting a sign set in the {lean}`i`-th
+simple root subtracts, from its weight, the {lean}`i`-th simple-coroot coordinate of that weight
+times the {lean}`i`-th simple root. In the fundamental-weight basis the {lean}`i`-th simple root is
+the {lean}`i`-th row of the Bourbaki-numbered Cartan matrix, so the spin weights are permuted by the
+Weyl group.
 
-That row is the row of a chain of type `B`, `TauCeti.chainBEntry`, whose double edge points at the
-terminal node: the terminal simple root is the short one, so the root before it pairs to `-2` with
-the long terminal coroot, while the terminal root pairs to `-1` with the coroot before it. -/
+That row is the row of a chain of type {name}`B`, {name}`TauCeti.chainBEntry`, whose double edge
+points at the terminal node: the terminal simple root is the short one, so the root before it pairs
+to $`-2` with the long terminal coroot, while the terminal root pairs to $`-1` with the coroot
+before it. -/
 theorem typeBSpinWeight_typeBSpinReflection_apply {n : ℕ} (i : Fin n) (s : Finset (Fin n))
     (j : Fin n) :
     typeBSpinWeight (typeBSpinReflection i s) j =
@@ -570,7 +578,7 @@ theorem typeBSpinWeight_typeBSpinReflection_apply {n : ℕ} (i : Fin n) (s : Fin
 
 /-! ## Distinct weights and fixed points -/
 
-/-- Every simple-coroot coordinate of a type-`Bₙ` spin weight is `-1`, `0` or `1`: the spin
+/-- Every simple-coroot coordinate of a type-$`B_n` spin weight is $`-1`, $`0` or $`1`: the spin
 weights are minuscule. -/
 theorem typeBSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one {n : ℕ} (s : Finset (Fin n))
     (i : Fin n) :
@@ -605,7 +613,7 @@ private theorem mem_iff_mem_of_typeBSpinWeight_eq {n : ℕ} {s t : Finset (Fin n
     simpa only [Ne.ite_eq_left_iff one_ne_zero] using
       (congrArg (· = (1 : ℤ)) hind).to_iff
 
-/-- **Distinct sign sets have distinct type-`Bₙ` spin weights.** The last coordinate of the weight
+/-- *Distinct sign sets have distinct type-$`B_n` spin weights.* The last coordinate of the weight
 recovers the last sign, and the remaining signs follow from the adjacent differences. -/
 theorem typeBSpinWeight_injective {n : ℕ} : Function.Injective (typeBSpinWeight (n := n)) := by
   intro s t h
@@ -633,7 +641,7 @@ theorem typeBSpinReflection_eq_self_iff {n : ℕ} (i : Fin n) (s : Finset (Fin n
 
 /-- Moving the largest positive sign up to the terminal node and flipping it there reduces a sign
 set to one with a smaller support, which is the induction step behind
-`TauCeti.DynkinType.exists_typeBSpinReflections_eq`. -/
+{forward}`TauCeti.DynkinType.exists_typeBSpinReflections_eq`. -/
 private theorem exists_typeBSpinReflections_eq_aux {n : ℕ} (d : ℕ) :
     ∀ (a : Fin n) (s : Finset (Fin n)), n - 1 - (a : ℕ) = d → a ∈ s →
       (∀ b : Fin n, a < b → b ∉ s) →
@@ -678,7 +686,7 @@ private theorem exists_typeBSpinReflections_eq_aux {n : ℕ} (d : ℕ) :
     simp only [List.foldl_cons, List.foldl_nil]
     rw [← hrefl, typeBSpinReflection_apply_apply]
 
-/-- **The type-`Bₙ` spin weights form a single orbit of the simple reflections.** Every sign set is
+/-- *The type-$`B_n` spin weights form a single orbit of the simple reflections.* Every sign set is
 reached from the all-negative one by a finite sequence of simple reflections, so the spin module is
 minuscule with a connected weight graph. -/
 theorem exists_typeBSpinReflections_eq {n : ℕ} (s : Finset (Fin n)) :
@@ -692,9 +700,9 @@ theorem exists_typeBSpinReflections_eq {n : ℕ} (s : Finset (Fin n)) :
         (fun b hb hbs => absurd (s.le_max' b hbs) (not_le.2 hb))
         (ih _ (Finset.erase_ssubset (s.max'_mem hs)))
 
-/-- **The sign-set reflection is reflection in the pinned type-`Bₙ` datum.** The weight of a
+/-- *The sign-set reflection is reflection in the pinned type-$`B_n` datum.* The weight of a
 reflected sign set is the Weyl reflection of its weight in the corresponding simple root of
-`TauCeti.DynkinType.typeBSimplyConnectedRootDatum`. -/
+{name}`TauCeti.DynkinType.typeBSimplyConnectedRootDatum`. -/
 @[simp]
 theorem typeBSimplyConnectedRootDatum_reflection_typeBSpinWeight {n : ℕ} (i : Fin n)
     (s : Finset (Fin n)) :

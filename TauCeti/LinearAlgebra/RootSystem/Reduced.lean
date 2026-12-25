@@ -7,16 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A symmetry criterion for reduced root pairings
 
-A root pairing over a domain in which `2 ≠ 0`, with torsion-free weight module, is reduced as
-soon as its pairing is symmetric on roots and coroots. Indeed, if the roots indexed by `i` and
-`j` are linearly dependent, then `P.pairing j i • P.root i = 2 • P.root j` and
-`P.pairing i j • P.root j = 2 • P.root i`. Symmetry makes these two pairing values equal, so
-their common value squares to `4` and is `2` or `-2`; cancelling the factor `2` then identifies
-the two roots up to sign. No finiteness of the index type is needed.
+A root pairing over a domain in which $`2 \ne 0`, with torsion-free weight module, is reduced as
+soon as its pairing is symmetric on roots and coroots. Indeed, if the roots indexed by $`i` and $`j`
+are linearly dependent, then
+$`\operatorname{pairing}(j, i) \cdot \operatorname{root}(i) = 2 \cdot \operatorname{root}(j)` and
+$`\operatorname{pairing}(i, j) \cdot \operatorname{root}(j) = 2 \cdot \operatorname{root}(i)`.
+Symmetry makes these two pairing values equal, so their common value squares to $`4` and is $`2` or
+$`-2`; cancelling the factor $`2` then identifies the two roots up to sign. No finiteness of the
+index type is needed.
 
 This criterion is useful for root data presented in dual coordinate bases. Their roots and
 coroots need not be equal as coordinate vectors, while the pairing can still visibly be the
@@ -24,17 +29,21 @@ symmetric form of a simply-laced Cartan matrix.
 
 ## Main results
 
-* `RootPairing.isReduced_of_pairing_comm`: a root pairing with symmetric pairings is reduced.
-* `RootPairing.flip_isReduced`: a reduced root pairing on a finite index type has reduced coroots.
-* `RootPairing.ne_neg_of_root_eq_add_nsmul`: in a reduced root pairing, a root string through a
-  root `j ≠ -s` in the direction `s` never reaches `-s`.
-* `RootPairing.root_ne_and_root_ne_neg_of_root_eq_add`: in a reduced root pairing, a summand of a
-  root that is a sum of two roots is neither that root nor its negative.
-* `RootPairing.two_smul_sub_coroot'_smul_root_mem_ker_coroot'` and
-  `RootPairing.eq_or_eq_reflectionPerm_self_of_ker_coroot'_le`: in a root pairing with reduced
-  coroots and `2 ≠ 0`, inclusion of coroot kernels forces the indices to agree up to root negation.
-* `RootPairing.root_add_root_notMem_range_root_and_ne_zero_of_root_eq_add_of_root_eq_add`:
-  if `γ = α + β` and `δ = α + γ` are roots, then `β + δ` is neither a root nor zero.
+* {forward}`RootPairing.isReduced_of_pairing_comm`: a root pairing with symmetric pairings is
+  reduced.
+* {forward}`RootPairing.flip_isReduced`: a reduced root pairing on a finite index type has reduced
+  coroots.
+* {forward}`RootPairing.ne_neg_of_root_eq_add_nsmul`: in a reduced root pairing, a root string
+  through a root $`j \ne -s` in the direction $`s` never reaches $`-s`.
+* {forward}`RootPairing.root_ne_and_root_ne_neg_of_root_eq_add`: in a reduced root pairing, a
+  summand of a root that is a sum of two roots is neither that root nor its negative.
+* {forward}`RootPairing.two_smul_sub_coroot'_smul_root_mem_ker_coroot'` and
+  {forward}`RootPairing.eq_or_eq_reflectionPerm_self_of_ker_coroot'_le`: in a root pairing with
+  reduced coroots and $`2 \ne 0`, inclusion of coroot kernels forces the indices to agree up to root
+  negation.
+* {forward}`RootPairing.root_add_root_notMem_range_root_and_ne_zero_of_root_eq_add_of_root_eq_add`:
+  if $`\gamma = \alpha + \beta` and $`\delta = \alpha + \gamma` are roots, then $`\beta + \delta` is
+  neither a root nor zero.
 -/
 
 public section
@@ -62,8 +71,8 @@ theorem isReduced_of_pairing_comm
     exact .inr (smul_right_injective M two_ne_zero hi)
 
 omit [IsDomain R] [NeZero (2 : R)] [Module.IsTorsionFree R M] in
-/-- A root `k = j + n • s` with `j ≠ -s` is not `-s`: otherwise `-j` would be a positive multiple
-of `s`, which a reduced root pairing excludes. -/
+/-- A root $`k = j + n \cdot s` with $`j \ne -s` is not $`-s`: otherwise $`-j` would be a positive
+multiple of {lean}`s`, which a reduced root pairing excludes. -/
 lemma ne_neg_of_root_eq_add_nsmul [CharZero R] [HasUniqueDiv M] [P.IsReduced] (s : ι) {j k : ι}
     (hj : let _i := P.indexNeg; j ≠ -s) {n : ℕ} (hkroot : P.root k = P.root j + n • P.root s) :
     let _i := P.indexNeg; k ≠ -s := by
@@ -118,21 +127,26 @@ end Sum
 omit [NeZero (2 : R)] [Module.IsTorsionFree R M] in
 /-- A reduced root pairing has reduced coroots: both the weight and the coweight module are
 reflexive, being perfectly paired with each other, hence torsion free, which is what
-`RootPairing.instFlipIsReduced` needs. So `P.flip.IsReduced` need not be assumed separately. -/
+{name}`RootPairing.instFlipIsReduced` needs. So {lean}`P.flip.IsReduced` need not be assumed
+separately. -/
 theorem flip_isReduced [Finite ι] [CharZero R] [P.IsReduced] : P.flip.IsReduced :=
   have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap
   have : Module.IsReflexive R N := .of_isPerfPair P.flip.toLinearMap
   inferInstance
 
 omit [IsDomain R] [NeZero (2 : R)] [Module.IsTorsionFree R M] in
-/-- For any root `α` and weight `x`, `2 • x - ⟨x, α^∨⟩ • α` lies in `ker (P.coroot' α)`. -/
+/-- For any root {lean}`α` and weight {lean}`x`,
+$`2 \cdot x - \langle x, \alpha^\vee \rangle \cdot \alpha` lies in
+{lean}`LinearMap.ker (P.coroot' α)`.
+-/
 theorem two_smul_sub_coroot'_smul_root_mem_ker_coroot' (α : ι) (x : M) :
     (2 : R) • x - P.coroot' α x • P.root α ∈ LinearMap.ker (P.coroot' α) := by
   simp [mul_comm]
 
 omit [IsDomain R] [Module.IsTorsionFree R M] in
-/-- If `ker (P.coroot' α) ≤ ker (P.coroot' β)` in a root pairing with reduced coroots and `2 ≠ 0`,
-then `β` is either `α` or its negated index `P.reflectionPerm α α`. -/
+/-- If {lean}`LinearMap.ker (P.coroot' α) ≤ LinearMap.ker (P.coroot' β)` in a root pairing with
+reduced coroots and $`2 \ne 0`, then {lean}`β` is either {lean}`α` or its negated index
+{lean}`P.reflectionPerm α α`. -/
 theorem eq_or_eq_reflectionPerm_self_of_ker_coroot'_le [P.flip.IsReduced] {α β : ι}
     (h : LinearMap.ker (P.coroot' α) ≤ LinearMap.ker (P.coroot' β)) :
     β = α ∨ β = P.reflectionPerm α α := by

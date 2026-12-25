@@ -7,56 +7,62 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.ExchangeCondition
 public import TauCeti.LinearAlgebra.RootSystem.Finite.SimpleSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter presentation of a finite reflection group by a simple system
 
-Let `P` be a finite reduced root pairing over a linearly ordered field `R`, with no
-crystallographic hypothesis, so that its Weyl group may be any finite real reflection group, such
-as `H₃`, `H₄` or a dihedral group. Let `f` be a linear functional vanishing on no root, with
-positive system `RootPairing.positiveSystem P f` and simple system `RootPairing.simpleSystem P f`.
-This file proves that the Weyl group, with the reflections in the simple roots as generators, is a
-Coxeter system, following Humphreys, *Reflection Groups and Coxeter Groups*, §§1.6–1.9.
+Let $`P` be a finite reduced root pairing over a linearly ordered field $`R`, with no
+crystallographic hypothesis, so that its Weyl group may be any finite real reflection group, such as
+$`H_3`, $`H_4` or a dihedral group. Let $`f` be a linear functional vanishing on no root, with
+positive system {name}`RootPairing.positiveSystem` and simple system
+{name}`RootPairing.simpleSystem` of $`P` and $`f`. This file proves that the Weyl group, with the
+reflections in the simple roots as generators, is a Coxeter system, following Humphreys,
+_Reflection Groups and Coxeter Groups_, §§1.6–1.9.
 
-The Coxeter matrix `RootPairing.simpleSystemCoxeterMatrix P f` has as entry at two simple roots the
-order of the product of their reflections. These orders satisfy the Coxeter relations, so the
-abstract Coxeter group of this matrix maps onto the Weyl group, which the simple reflections
-generate (`RootPairing.weylGroup_eq_closure_simpleSystem`). The map is injective by the
-characterization of Coxeter systems by the exchange condition (`CoxeterSystem.ofExchange`), with
-the least length of a word in the simple reflections as length function. The exchange condition
-comes from the **deletion lemma**: if a word `s₁ ⋯ sᵣ` sends the simple root `αⱼ` to a negative
-root, then, at the last letter `sᵢ` for which `sᵢ₊₁ ⋯ sᵣ αⱼ` is still positive, that root is `αᵢ`,
-since `sᵢ` keeps every other positive root positive; so `sᵢ` is the conjugate of `sⱼ` by
-`sᵢ₊₁ ⋯ sᵣ`, and deleting the letter `sᵢ` spells `s₁ ⋯ sᵣ sⱼ`.
+The Coxeter matrix {forward}`RootPairing.simpleSystemCoxeterMatrix` of $`P` and $`f` has as entry at
+two simple roots the order of the product of their reflections. These orders satisfy the Coxeter
+relations, so the abstract Coxeter group of this matrix maps onto the Weyl group, which the simple
+reflections generate ({name}`RootPairing.weylGroup_eq_closure_simpleSystem`). The map is injective
+by the characterization of Coxeter systems by the exchange condition
+({name}`CoxeterSystem.ofExchange`), with the least length of a word in the simple reflections as
+length function. The exchange condition comes from the *deletion lemma*: if a word $`s_1 \cdots s_r`
+sends the simple root $`\alpha_j` to a negative root, then, at the last letter $`s_i` for which
+$`s_{i+1} \cdots s_r \alpha_j` is still positive, that root is $`\alpha_i`, since $`s_i` keeps every
+other positive root positive; so $`s_i` is the conjugate of $`s_j` by $`s_{i+1} \cdots s_r`, and
+deleting the letter $`s_i` spells $`s_1 \cdots s_r s_j`.
 
-The same argument shows that `w sⱼ` is shorter than `w` exactly when `w αⱼ` is negative, and that
-the Coxeter length of `w` is the number of positive roots it sends to negative roots.
+The same argument shows that $`w s_j` is shorter than $`w` exactly when $`w \alpha_j` is negative,
+and that the Coxeter length of $`w` is the number of positive roots it sends to negative roots.
 
-The structure of the proof is that of `TauCeti.weylCoxeterSystem`, the crystallographic case for a
-`RootPairing.Base`, where the integrality of the base supplies heights; here the cone of the simple
-roots and the positivity of `f` play their role.
+The structure of the proof is that of
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation")}`TauCeti.weylCoxeterSystem`,
+the crystallographic case for a {name}`RootPairing.Base`, where the integrality of the base supplies
+heights; here the cone of the simple roots and the positivity of $`f` play their role.
 
 ## Main definitions
 
-* `RootPairing.simpleSystemCoxeterMatrix`: the Coxeter matrix of the orders of the products of two
-  simple reflections.
-* `RootPairing.simpleSystemCoxeterSystem`: the Weyl group as a Coxeter system for this matrix, with
-  the simple reflections as generators.
+* {forward}`RootPairing.simpleSystemCoxeterMatrix`: the Coxeter matrix of the orders of the products
+  of two simple reflections.
+* {forward}`RootPairing.simpleSystemCoxeterSystem`: the Weyl group as a Coxeter system for this
+  matrix, with the simple reflections as generators.
 
 ## Main results
 
-* `RootPairing.simpleSystemCoxeterSystem_simple`: the simple reflections of the Coxeter system are
-  the reflections in the simple roots.
-* `RootPairing.isRightDescent_simpleSystemCoxeterSystem_iff`: `sⱼ` is a right descent of `w`
-  exactly when `w αⱼ` is a negative root.
-* `RootPairing.length_simpleSystemCoxeterSystem_eq`: the Coxeter length of `w` is the number of
-  positive roots that `w` sends to negative roots.
-* `RootPairing.isReflection_simpleSystemCoxeterSystem_iff`: the reflections of the Coxeter system
-  are exactly the reflections in the roots.
+* {forward}`RootPairing.simpleSystemCoxeterSystem_simple`: the simple reflections of the Coxeter
+  system are the reflections in the simple roots.
+* {forward}`RootPairing.isRightDescent_simpleSystemCoxeterSystem_iff`: $`s_j` is a right descent of
+  $`w` exactly when $`w \alpha_j` is a negative root.
+* {forward}`RootPairing.length_simpleSystemCoxeterSystem_eq`: the Coxeter length of $`w` is the
+  number of positive roots that $`w` sends to negative roots.
+* {forward}`RootPairing.isReflection_simpleSystemCoxeterSystem_iff`: the reflections of the Coxeter
+  system are exactly the reflections in the roots.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29 (1990), §§1.6–1.9.
 -/
 
@@ -70,8 +76,8 @@ variable {ι R M N : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N) (f : Module.Dual R M) [P.IsReduced]
 
-/-- The Coxeter matrix of the simple system of `f`: its entry at two simple roots is the order of
-the product of their reflections. -/
+/-- The Coxeter matrix of the simple system of {lean}`f`: its entry at two simple roots is the order
+of the product of their reflections. -/
 noncomputable def simpleSystemCoxeterMatrix : CoxeterMatrix (P.simpleSystem f) where
   M i j := orderOf (weylGroup.ofIdx P i * weylGroup.ofIdx P j)
   isSymm := Matrix.IsSymm.ext fun i j => by
@@ -116,8 +122,8 @@ private noncomputable def simpleWordLength (g : P.weylGroup) : ℕ :=
 
 variable {P f} [Finite ι]
 
-/-- **The deletion lemma.** If a word in the simple reflections sends the simple root `αⱼ` to a
-negative root, then deleting one of its letters spells the product of the word with `sⱼ`. -/
+/-- *The deletion lemma.* If a word in the simple reflections sends the simple root $`\alpha_j` to a
+negative root, then deleting one of its letters spells the product of the word with $`s_j`. -/
 private lemma exists_eraseIdx_prod_eq_mul_ofIdx (hf : ∀ k, f (P.root k) ≠ 0)
     (ω : List (P.simpleSystem f)) (j : P.simpleSystem f)
     (h : f (P.root (P.weylGroupToPerm
@@ -163,7 +169,7 @@ private lemma isLeast_simpleWordLength (hf : ∀ k, f (P.root k) ≠ 0) (g : P.w
   obtain ⟨ω, rfl⟩ := (P.simpleSystemCoxeterMatrix f).toCoxeterSystem.wordProd_surjective x
   exact ⟨Nat.sInf_mem ⟨_, ω, rfl, rfl⟩, fun n hn => Nat.sInf_le hn⟩
 
-/-- If `w αⱼ` is a positive root, then `w sⱼ` is longer than `w`. -/
+/-- If $`w \alpha_j` is a positive root, then $`w s_j` is longer than {lean}`w`. -/
 private lemma simpleWordLength_lt_mul_ofIdx (hf : ∀ k, f (P.root k) ≠ 0) (w : P.weylGroup)
     (j : P.simpleSystem f) (h : 0 < f (P.root (P.weylGroupToPerm w j))) :
     simpleWordLength P f w < simpleWordLength P f (w * weylGroup.ofIdx P j) := by
@@ -181,8 +187,8 @@ private lemma simpleWordLength_lt_mul_ofIdx (hf : ∀ k, f (P.root k) ≠ 0) (w 
   rw [List.length_eraseIdx_of_lt hk] at hle
   omega
 
-/-- **The exchange condition** for the simple reflections: if `sᵢ` does not lengthen a shortest
-word, deleting one of its letters spells the product of the word with `sᵢ`. -/
+/-- *The exchange condition* for the simple reflections: if $`s_i` does not lengthen a shortest
+word, deleting one of its letters spells the product of the word with $`s_i`. -/
 private lemma exchange_simpleSystemCoxeterHom (hf : ∀ k, f (P.root k) ≠ 0)
     (ω : List (P.simpleSystem f)) (i : P.simpleSystem f)
     (hω : simpleWordLength P f
@@ -203,7 +209,7 @@ private lemma exchange_simpleSystemCoxeterHom (hf : ∀ k, f (P.root k) ≠ 0)
   exact (simpleWordLength_lt_mul_ofIdx hf _ i h).not_ge (hω ▸ hle)
 
 variable (P) in
-/-- **The Weyl group of a finite reduced root pairing over an ordered field is a Coxeter system**
+/-- *The Weyl group of a finite reduced root pairing over an ordered field is a Coxeter system*
 for the orders of the products of its simple reflections, for the simple system of a linear
 functional vanishing on no root. -/
 noncomputable def simpleSystemCoxeterSystem (hf : ∀ k, f (P.root k) ≠ 0) :
@@ -241,8 +247,9 @@ private lemma length_lt_length_mul_ofIdx (w : P.weylGroup) (j : P.simpleSystem f
   simp only [simpleSystemCoxeterSystem, CoxeterSystem.length_ofExchange]
   exact simpleWordLength_lt_mul_ofIdx hf w j h
 
-/-- **Descents are negative roots.** The simple reflection `sⱼ` is a right descent of `w`, that is,
-`w sⱼ` is shorter than `w`, exactly when `w` sends the simple root `αⱼ` to a negative root. -/
+/-- *Descents are negative roots.* The simple reflection $`s_j` is a right descent of {lean}`w`,
+that is, $`w s_j` is shorter than {lean}`w`, exactly when {lean}`w` sends the simple root
+$`\alpha_j` to a negative root. -/
 theorem isRightDescent_simpleSystemCoxeterSystem_iff (w : P.weylGroup) (j : P.simpleSystem f) :
     (P.simpleSystemCoxeterSystem hf).IsRightDescent w j ↔
       f (P.root (P.weylGroupToPerm w j)) < 0 := by
@@ -255,8 +262,9 @@ theorem isRightDescent_simpleSystemCoxeterSystem_iff (w : P.weylGroup) (j : P.si
       exact neg_pos.mpr h)
     rwa [weylGroup.mul_ofIdx_mul_ofIdx_cancel_right] at this
 
-/-- Multiplying `w` on the right by a simple reflection `sⱼ` with `w αⱼ` positive adds the simple
-root `αⱼ` to the positive roots that `w` sends to negative roots, transported by `sⱼ`. -/
+/-- Multiplying {lean}`w` on the right by a simple reflection $`s_j` with $`w \alpha_j` positive
+adds the simple root $`\alpha_j` to the positive roots that {lean}`w` sends to negative roots,
+transported by $`s_j`. -/
 private lemma setOf_mul_ofIdx_eq_insert (hf : ∀ k, f (P.root k) ≠ 0) (w : P.weylGroup)
     (j : P.simpleSystem f)
     (h : 0 < f (P.root (P.weylGroupToPerm w j))) :
@@ -296,8 +304,8 @@ private lemma ncard_mul_ofIdx (hf : ∀ k, f (P.root k) ≠ 0) (w : P.weylGroup)
   exact (reflectionPerm_self_mem_positiveSystem_iff.mp hj).not_gt
     ((mem_positiveSystem P f).mp (simpleSystem_subset_positiveSystem P f j.property))
 
-/-- **Length equals inversions.** The Coxeter length of `w` is the number of positive roots that
-`w` sends to negative roots. -/
+/-- *Length equals inversions.* The Coxeter length of {lean}`w` is the number of positive roots that
+{lean}`w` sends to negative roots. -/
 theorem length_simpleSystemCoxeterSystem_eq (w : P.weylGroup) :
     (P.simpleSystemCoxeterSystem hf).length w =
       {i ∈ P.positiveSystem f | P.weylGroupToPerm w i ∉ P.positiveSystem f}.ncard := by
@@ -327,10 +335,10 @@ theorem length_simpleSystemCoxeterSystem_eq (w : P.weylGroup) :
       have hn := ncard_mul_ofIdx hf w j h
       omega
 
-/-- **The reflections of the Coxeter system of a simple system are the root reflections.** An
-element of the Weyl group is a reflection of the Coxeter system `simpleSystemCoxeterSystem P hf`,
-that is, a conjugate of a simple reflection, exactly when it is the reflection
-`weylGroup.ofIdx P i` in some root. -/
+/-- *The reflections of the Coxeter system of a simple system are the root reflections.* An element
+of the Weyl group is a reflection of the Coxeter system {lean}`simpleSystemCoxeterSystem P hf`, that
+is, a conjugate of a simple reflection, exactly when it is the reflection
+{name (full := RootPairing.weylGroup.ofIdx)}`weylGroup.ofIdx` of $`P` at $`i` in some root. -/
 theorem isReflection_simpleSystemCoxeterSystem_iff {w : P.weylGroup} :
     (P.simpleSystemCoxeterSystem hf).IsReflection w ↔ ∃ i : ι, w = weylGroup.ofIdx P i := by
   -- Every conjugate of a simple reflection is the reflection in the transported simple root, and

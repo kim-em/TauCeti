@@ -10,86 +10,97 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.LinearAlgebra.RootSystem.Inversions.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl chambers of a base
 
 The dominant chamber of a base is one of a family: its translates under the Weyl group are the
-**Weyl chambers**. This file introduces them, in both the closed and the open form, and proves
-that the Weyl group permutes them **simply transitively**.
+*Weyl chambers*. This file introduces them, in both the closed and the open form, and proves
+that the Weyl group permutes them *simply transitively*.
 
-Two facts drive everything. A weight interior to the dominant chamber is moved by every
-nontrivial Weyl-group element, indeed out of the closed dominant chamber
-(`TauCeti.eq_one_of_smul_mem_dominantChamber`); and every weight is Weyl-conjugate into the closed
-dominant chamber (`RootPairing.exists_mem_dominantChamber`). The first says an open chamber meets
-the closed chamber of no other Weyl-group element, so the labelling `w ↦ w • openDominantChamber` is
-injective, a point of the open dominant chamber distinguishing two labels (such a point exists:
-`TauCeti.openDominantChamber_nonempty`, twice the Weyl vector); the set of
-open chambers is by definition the range of that labelling, so surjectivity is free, and the two
-together make it a bijection from the Weyl group onto the set of open chambers, which is what simple
-transitivity means here. The second fact is what covers the weights: it is how every *regular*
-weight is shown to lie in an open chamber.
+Two facts drive everything. A weight interior to the dominant chamber is moved by every nontrivial
+Weyl-group element, indeed out of the closed dominant chamber
+({name}`TauCeti.eq_one_of_smul_mem_dominantChamber`); and every weight is Weyl-conjugate into the
+closed dominant chamber ({name}`RootPairing.exists_mem_dominantChamber`). The first says an open
+chamber meets the closed chamber of no other Weyl-group element, so the labelling
+$`w \mapsto w \cdot \operatorname{openDominantChamber}` is injective, a point of the open dominant
+chamber distinguishing two labels (such a point exists:
+{name}`TauCeti.openDominantChamber_nonempty`, twice the Weyl vector); the set of open chambers is by
+definition the range of that labelling, so surjectivity is free, and the two together make it a
+bijection from the Weyl group onto the set of open chambers, which is what simple transitivity means
+here. The second fact is what covers the weights: it is how every _regular_ weight is shown to lie
+in an open chamber.
 
-The weights lying in an open chamber are exactly the **regular** ones
-(`RootPairing.IsRegularWeight`), those killed by no coroot functional. That is the sense in
+The weights lying in an open chamber are exactly the *regular* ones
+({name}`RootPairing.IsRegularWeight`), those killed by no coroot functional. That is the sense in
 which the open chambers are the complement of the walls:
-`TauCeti.iUnion_openWeylChamber_eq_setOf_isRegularWeight` identifies their union with the regular
-weights, and `TauCeti.existsUnique_mem_openWeylChamber` puts each regular weight in exactly one of
-them.
+{forward}`TauCeti.iUnion_openWeylChamber_eq_setOf_isRegularWeight` identifies their union with the
+regular weights, and {forward}`TauCeti.existsUnique_mem_openWeylChamber` puts each regular weight in
+exactly one of them.
 
-Unlike the uniqueness statements, the bijection needs the open dominant chamber to be *nonempty*,
+Unlike the uniqueness statements, the bijection needs the open dominant chamber to be _nonempty_,
 because the open chambers are cut out by strict inequalities. Over a linearly ordered coefficient
 ring, for a reduced crystallographic pairing, this holds by
-`TauCeti.openDominantChamber_nonempty`: twice the Weyl vector is strictly dominant.
+{name}`TauCeti.openDominantChamber_nonempty`: twice the Weyl vector is strictly dominant.
 
 ## Main definitions
 
-* `TauCeti.weylChamber` and `TauCeti.openWeylChamber`: the Weyl translates of the closed and the
-  open dominant chamber.
-* `TauCeti.openWeylChambers`: the set of open Weyl chambers of a base, carrying the Weyl-group
-  action restricted from the pointwise action on `Set M`.
-* `TauCeti.weylGroupEquivOpenWeylChambers`: the Weyl group as an index set for the open chambers.
+* {forward}`TauCeti.weylChamber` and {forward}`TauCeti.openWeylChamber`: the Weyl translates of the
+  closed and the open dominant chamber.
+* {forward}`TauCeti.openWeylChambers`: the set of open Weyl chambers of a base, carrying the
+  Weyl-group action restricted from the pointwise action on {forward_lean}`Set M`.
+* {forward}`TauCeti.weylGroupEquivOpenWeylChambers`: the Weyl group as an index set for the open
+  chambers.
 
 ## Main results
 
-* `TauCeti.mem_weylChamber_iff` and `TauCeti.mem_openWeylChamber_iff`: the chamber of `w` is the
-  sign-pattern cone of the coroot functionals of the roots `w(αᵢ)`.
-* `TauCeti.eq_of_mem_openWeylChamber_of_mem_weylChamber`: an open chamber meets the closed chamber
-  of no other Weyl-group element; hence `TauCeti.pairwise_disjoint_openWeylChamber`.
-* `TauCeti.eq_of_smul_mem_dominantChamber_of_isRegularWeight`: at most one Weyl-group element
-  carries a regular weight into the closed dominant chamber.
-* `TauCeti.openWeylChamber_injective`, `TauCeti.stabilizer_openWeylChamber_eq_bot` and
-  `TauCeti.openWeylChambers.stabilizer_eq_bot`: the Weyl group acts freely on the open chambers.
-* `TauCeti.exists_smul_eq_of_mem_openWeylChambers` and the `MulAction.IsPretransitive` instance on
-  `TauCeti.openWeylChambers`: the Weyl group acts transitively on the open chambers.
-* `TauCeti.iUnion_openWeylChamber_eq_setOf_isRegularWeight` and
-  `TauCeti.existsUnique_mem_openWeylChamber`: the open chambers partition the regular weights.
-* `RootPairing.eq_one_of_isRegularWeight_of_smul_eq`: over any field of characteristic zero (with
-  no ordering or spanning assumption), the Weyl group of a finite reduced crystallographic root
-  pairing with a base acts freely on regular weights.
+* {forward}`TauCeti.mem_weylChamber_iff` and {forward}`TauCeti.mem_openWeylChamber_iff`: the chamber
+  of $`w` is the sign-pattern cone of the coroot functionals of the roots $`w(\alpha_i)`.
+* {forward}`TauCeti.eq_of_mem_openWeylChamber_of_mem_weylChamber`: an open chamber meets the closed
+  chamber of no other Weyl-group element; hence
+  {forward}`TauCeti.pairwise_disjoint_openWeylChamber`.
+* {forward}`TauCeti.eq_of_smul_mem_dominantChamber_of_isRegularWeight`: at most one Weyl-group
+  element carries a regular weight into the closed dominant chamber.
+* {forward}`TauCeti.openWeylChamber_injective`, {forward}`TauCeti.stabilizer_openWeylChamber_eq_bot`
+  and {forward}`TauCeti.openWeylChambers.stabilizer_eq_bot`: the Weyl group acts freely on the open
+  chambers.
+* {forward}`TauCeti.exists_smul_eq_of_mem_openWeylChambers` and the
+  {name}`MulAction.IsPretransitive` instance on {forward}`TauCeti.openWeylChambers`: the Weyl group
+  acts transitively on the open chambers.
+* {forward}`TauCeti.iUnion_openWeylChamber_eq_setOf_isRegularWeight` and
+  {forward}`TauCeti.existsUnique_mem_openWeylChamber`: the open chambers partition the regular
+  weights.
+* {forward}`RootPairing.eq_one_of_isRegularWeight_of_smul_eq`: over any field of characteristic zero
+  (with no ordering or spanning assumption), the Weyl group of a finite reduced crystallographic
+  root pairing with a base acts freely on regular weights.
 
 ## Implementation notes
 
 Chambers are indexed by Weyl-group elements rather than cut out one at a time by a sign pattern,
-because that is the form simple transitivity takes: the content of the theorem is that the
-indexing is injective. The sign-pattern description is recovered as
-`TauCeti.mem_openWeylChamber_iff`. Both readings of "acts simply transitively" are available: the
-labelling bijection `TauCeti.weylGroupEquivOpenWeylChambers`, and the transitive free action on
-the type `TauCeti.openWeylChambers P b`.
+because that is the form simple transitivity takes: the content of the theorem is that the indexing
+is injective. The sign-pattern description is recovered as
+{forward}`TauCeti.mem_openWeylChamber_iff`. Both readings of "acts simply transitively" are
+available: the labelling bijection {forward}`TauCeti.weylGroupEquivOpenWeylChambers`, and the
+transitive free action on the type {forward}`TauCeti.openWeylChambers` of $`P` and $`b`.
 
-The covering statements are proved as `..._of_finite_weylGroup`, which asks only that the Weyl
-group be finite, and the root-system forms are read off from those using
-`RootPairing.finite_weylGroup`; this follows the shape of
-`RootPairing.exists_mem_dominantChamber_of_finite_weylGroup`, which is what they consume.
+The covering statements are proved as
+{forward}`TauCeti.iUnion_openWeylChamber_eq_setOf_isRegularWeight_of_finite_weylGroup` and
+{forward}`TauCeti.existsUnique_mem_openWeylChamber_of_finite_weylGroup`, which ask only that the
+Weyl group be finite, and the root-system forms are read off from those using
+{name}`RootPairing.finite_weylGroup`; this follows the shape of
+{name}`RootPairing.exists_mem_dominantChamber_of_finite_weylGroup`, which is what they consume.
 
-Existence of a dominant representative is `RootPairing.exists_mem_dominantChamber`; for an
-interior dominant weight, `TauCeti.eq_one_of_smul_mem_dominantChamber` gives uniqueness and a
+Existence of a dominant representative is {name}`RootPairing.exists_mem_dominantChamber`; for an
+interior dominant weight, {name}`TauCeti.eq_one_of_smul_mem_dominantChamber` gives uniqueness and a
 trivial stabilizer. Together these yield simple transitivity on the open chambers.
 
 ## References
 
 The argument is the one in J. E. Humphreys, *Introduction to Lie Algebras and Representation
-Theory*, GTM 9, Ch. III, §10.3, and N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*,
+Theory*, GTM 9, Ch. III, §10.3, and N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_,
 Ch. V, §3.
 -/
 
@@ -109,11 +120,11 @@ variable [LinearOrder R] (b : P.Base)
 
 /-! ### The chambers -/
 
-/-- The **closed Weyl chamber** attached to a Weyl-group element: the translate of the closed
+/-- The *closed Weyl chamber* attached to a Weyl-group element: the translate of the closed
 dominant chamber by that element. -/
 noncomputable def weylChamber (w : P.weylGroup) : Set M := w • dominantChamber P b
 
-/-- The **open Weyl chamber** attached to a Weyl-group element: the translate of the open dominant
+/-- The *open Weyl chamber* attached to a Weyl-group element: the translate of the open dominant
 chamber by that element. -/
 noncomputable def openWeylChamber (w : P.weylGroup) : Set M := w • openDominantChamber P b
 
@@ -152,16 +163,16 @@ lemma openWeylChamber_subset_weylChamber (w : P.weylGroup) :
     openWeylChamber P b w ⊆ weylChamber P b w :=
   Set.smul_set_mono (openDominantChamber_subset_dominantChamber P b)
 
-/-- **A closed Weyl chamber is a sign-pattern cone**: the chamber of `w` is cut out by the coroot
-functionals of the roots `w(αᵢ)`, for `αᵢ` simple. -/
+/-- *A closed Weyl chamber is a sign-pattern cone*: the chamber of {lean}`w` is cut out by the
+coroot functionals of the roots $`w(\alpha_i)`, for $`\alpha_i` simple. -/
 lemma mem_weylChamber_iff (w : P.weylGroup) (x : M) :
     x ∈ weylChamber P b w ↔ ∀ i ∈ b.support, 0 ≤ P.coroot' (P.weylGroupToPerm w i) x := by
   rw [mem_weylChamber, mem_dominantChamber]
   exact forall₂_congr fun i _ ↦ by
     rw [← RootPairing.coroot'_weylGroupToPerm_smul P w i (w⁻¹ • x), smul_inv_smul]
 
-/-- **An open Weyl chamber is a sign-pattern cone**: the open chamber of `w` is cut out by the
-coroot functionals of the roots `w(αᵢ)`, for `αᵢ` simple. -/
+/-- *An open Weyl chamber is a sign-pattern cone*: the open chamber of {lean}`w` is cut out by the
+coroot functionals of the roots $`w(\alpha_i)`, for $`\alpha_i` simple. -/
 lemma mem_openWeylChamber_iff (w : P.weylGroup) (x : M) :
     x ∈ openWeylChamber P b w ↔ ∀ i ∈ b.support, 0 < P.coroot' (P.weylGroupToPerm w i) x := by
   rw [mem_openWeylChamber, mem_openDominantChamber]
@@ -170,7 +181,7 @@ lemma mem_openWeylChamber_iff (w : P.weylGroup) (x : M) :
 
 /-! ### The set of open chambers -/
 
-/-- The set of **open Weyl chambers** of a base: the Weyl translates of the open dominant
+/-- The set of *open Weyl chambers* of a base: the Weyl translates of the open dominant
 chamber. -/
 noncomputable def openWeylChambers : Set (Set M) := Set.range (openWeylChamber P b)
 
@@ -189,7 +200,7 @@ lemma openDominantChamber_mem_openWeylChambers :
     openDominantChamber P b ∈ openWeylChambers P b :=
   ⟨1, openWeylChamber_one P b⟩
 
-/-- **The Weyl group acts transitively on the open chambers.** -/
+/-- *The Weyl group acts transitively on the open chambers.* -/
 theorem exists_smul_eq_of_mem_openWeylChambers {C D : Set M} (hC : C ∈ openWeylChambers P b)
     (hD : D ∈ openWeylChambers P b) : ∃ u : P.weylGroup, u • C = D := by
   obtain ⟨v, rfl⟩ := hC
@@ -197,7 +208,7 @@ theorem exists_smul_eq_of_mem_openWeylChambers {C D : Set M} (hC : C ∈ openWey
   exact ⟨w * v⁻¹, by rw [smul_openWeylChamber, inv_mul_cancel_right]⟩
 
 /-- The Weyl group acts on the open chambers themselves: a translate of a chamber is a chamber, so
-the pointwise action on `Set M` restricts to `TauCeti.openWeylChambers`. -/
+the pointwise action on {lean}`Set M` restricts to {name}`TauCeti.openWeylChambers`. -/
 noncomputable instance : SMul P.weylGroup (openWeylChambers P b) where
   smul v C := ⟨v • (C : Set M), by
     obtain ⟨w, hw⟩ := C.property
@@ -208,12 +219,13 @@ noncomputable instance : SMul P.weylGroup (openWeylChambers P b) where
 lemma openWeylChambers.coe_smul (v : P.weylGroup) (C : openWeylChambers P b) :
     ((v • C : openWeylChambers P b) : Set M) = v • (C : Set M) := (rfl)
 
-/-- The restricted action is a `MulAction`, inherited from the pointwise action on `Set M`. -/
+/-- The restricted action is a {name}`MulAction`, inherited from the pointwise action on
+{lean}`Set M`. -/
 noncomputable instance : MulAction P.weylGroup (openWeylChambers P b) where
   one_smul _ := Subtype.ext (one_smul _ _)
   mul_smul _ _ _ := Subtype.ext (mul_smul _ _ _)
 
-/-- **The Weyl group acts transitively on the open chambers**, as an action on the chambers
+/-- *The Weyl group acts transitively on the open chambers*, as an action on the chambers
 themselves. -/
 instance : MulAction.IsPretransitive P.weylGroup (openWeylChambers P b) where
   exists_smul_eq C D := by
@@ -227,14 +239,14 @@ section Regular
 variable [IsStrictOrderedRing R] [Finite ι] [P.IsCrystallographic] [P.IsReduced]
   [P.flip.IsReduced]
 
-/-- **A weight in an open Weyl chamber is regular**, regularity being Weyl-invariant. -/
+/-- *A weight in an open Weyl chamber is regular*, regularity being Weyl-invariant. -/
 lemma isRegularWeight_of_mem_openWeylChamber {w : P.weylGroup} {x : M}
     (hx : x ∈ openWeylChamber P b w) : IsRegularWeight P x := by
   rw [mem_openWeylChamber] at hx
   have h := isRegularWeight_of_mem_openDominantChamber P b hx
   rwa [isRegularWeight_smul] at h
 
-/-- **An open Weyl chamber meets the closed chamber of no other Weyl-group element.** This is the
+/-- *An open Weyl chamber meets the closed chamber of no other Weyl-group element.* This is the
 uniqueness half of the fundamental-domain property, read as a statement about chambers: a weight
 interior to one chamber is dominant for no second translate of the base. -/
 theorem eq_of_mem_openWeylChamber_of_mem_weylChamber {v w : P.weylGroup} {x : M}
@@ -245,7 +257,7 @@ theorem eq_of_mem_openWeylChamber_of_mem_weylChamber {v w : P.weylGroup} {x : M}
     rwa [mul_smul, smul_inv_smul]
   exact (inv_mul_eq_one.mp (eq_one_of_smul_mem_dominantChamber P b (w⁻¹ * v) hv key)).symm
 
-/-- **The Weyl group acts freely on regular weights, read through the closed dominant chamber**:
+/-- *The Weyl group acts freely on regular weights, read through the closed dominant chamber*:
 if two Weyl-group elements carry a regular weight into the closed dominant chamber, they are
 equal. -/
 theorem eq_of_smul_mem_dominantChamber_of_isRegularWeight {u u' : P.weylGroup} {y : M}
@@ -257,7 +269,7 @@ theorem eq_of_smul_mem_dominantChamber_of_isRegularWeight {u u' : P.weylGroup} {
     (by rwa [mul_smul, inv_smul_smul])
   rwa [mul_inv_eq_one, eq_comm] at h
 
-/-- **Distinct Weyl-group elements give disjoint open chambers.** -/
+/-- *Distinct Weyl-group elements give disjoint open chambers.* -/
 theorem eq_of_mem_openWeylChamber {v w : P.weylGroup} {x : M}
     (hv : x ∈ openWeylChamber P b v) (hw : x ∈ openWeylChamber P b w) : v = w :=
   eq_of_mem_openWeylChamber_of_mem_weylChamber P b hv
@@ -269,13 +281,13 @@ theorem disjoint_openWeylChamber_weylChamber {v w : P.weylGroup} (h : v ≠ w) :
   Set.disjoint_left.mpr fun _ hv hw ↦
     h (eq_of_mem_openWeylChamber_of_mem_weylChamber P b hv hw)
 
-/-- **The open Weyl chambers are pairwise disjoint.** -/
+/-- *The open Weyl chambers are pairwise disjoint.* -/
 theorem pairwise_disjoint_openWeylChamber :
     Pairwise fun v w : P.weylGroup ↦ Disjoint (openWeylChamber P b v) (openWeylChamber P b w) :=
   fun _ _ h ↦ Set.disjoint_left.mpr fun _ hv hw ↦ h (eq_of_mem_openWeylChamber P b hv hw)
 
-/-- **Distinct Weyl-group elements give distinct open chambers**: the point of the open dominant
-chamber supplied by `TauCeti.openDominantChamber_nonempty` separates the labels. -/
+/-- *Distinct Weyl-group elements give distinct open chambers*: the point of the open dominant
+chamber supplied by {name}`TauCeti.openDominantChamber_nonempty` separates the labels. -/
 theorem openWeylChamber_injective :
     Function.Injective (openWeylChamber P b) := by
   intro v w h
@@ -288,21 +300,21 @@ theorem openWeylChamber_inj {v w : P.weylGroup} :
     openWeylChamber P b v = openWeylChamber P b w ↔ v = w :=
   (openWeylChamber_injective P b).eq_iff
 
-/-- **The Weyl group acts freely on the open chambers**: only the identity fixes one. -/
+/-- *The Weyl group acts freely on the open chambers*: only the identity fixes one. -/
 theorem eq_one_of_smul_openWeylChamber_eq {v w : P.weylGroup}
     (h : v • openWeylChamber P b w = openWeylChamber P b w) : v = 1 := by
   rw [smul_openWeylChamber] at h
   simpa using openWeylChamber_injective P b h
 
-/-- **The stabilizer of an open Weyl chamber is trivial.** -/
+/-- *The stabilizer of an open Weyl chamber is trivial.* -/
 theorem stabilizer_openWeylChamber_eq_bot (w : P.weylGroup) :
     MulAction.stabilizer P.weylGroup (openWeylChamber P b w) = ⊥ := by
   ext v
   rw [MulAction.mem_stabilizer_iff, Subgroup.mem_bot]
   exact ⟨eq_one_of_smul_openWeylChamber_eq P b, fun h ↦ by rw [h, one_smul]⟩
 
-/-- **The Weyl group acts freely on the open chambers**: the stabilizer of a chamber, as an element
-of `TauCeti.openWeylChambers`, is trivial. Together with the transitivity instance above this is
+/-- *The Weyl group acts freely on the open chambers*: the stabilizer of a chamber, as an element of
+{name}`TauCeti.openWeylChambers`, is trivial. Together with the transitivity instance above this is
 simple transitivity of the action on the chambers. -/
 theorem openWeylChambers.stabilizer_eq_bot (C : openWeylChambers P b) :
     MulAction.stabilizer P.weylGroup C = ⊥ := by
@@ -312,11 +324,11 @@ theorem openWeylChambers.stabilizer_eq_bot (C : openWeylChambers P b) :
     Subgroup.mem_bot]
   exact ⟨eq_one_of_smul_openWeylChamber_eq P b, fun h ↦ by rw [h, one_smul]⟩
 
-/-- **The Weyl group acts simply transitively on the open Weyl chambers**: labelling a chamber by
+/-- *The Weyl group acts simply transitively on the open Weyl chambers*: labelling a chamber by
 the Weyl-group element carrying the dominant one to it is a bijection.
 
-Transitivity of the action is `TauCeti.exists_smul_eq_of_mem_openWeylChambers` and freeness is
-`TauCeti.stabilizer_openWeylChamber_eq_bot`; this packages the two as an equivalence. -/
+Transitivity of the action is {name}`TauCeti.exists_smul_eq_of_mem_openWeylChambers` and freeness is
+{name}`TauCeti.stabilizer_openWeylChamber_eq_bot`; this packages the two as an equivalence. -/
 noncomputable def weylGroupEquivOpenWeylChambers :
     P.weylGroup ≃ openWeylChambers P b :=
   Equiv.ofInjective (openWeylChamber P b) (openWeylChamber_injective P b)
@@ -350,7 +362,7 @@ section FiniteWeylGroup
 
 variable [Finite P.weylGroup]
 
-/-- **The open Weyl chambers cover exactly the regular weights**, for a pairing whose Weyl group is
+/-- *The open Weyl chambers cover exactly the regular weights*, for a pairing whose Weyl group is
 finite. A regular weight is Weyl-conjugate into the closed dominant chamber, and regularity
 upgrades that to the open one; conversely every weight in an open chamber is regular. -/
 theorem iUnion_openWeylChamber_eq_setOf_isRegularWeight_of_finite_weylGroup :
@@ -362,7 +374,7 @@ theorem iUnion_openWeylChamber_eq_setOf_isRegularWeight_of_finite_weylGroup :
     rw [mem_openWeylChamber, inv_inv]
     exact mem_openDominantChamber_of_isRegularWeight P b hw ((isRegularWeight_smul P w x).mpr hx)
 
-/-- **Every regular weight lies in exactly one open Weyl chamber**, for a pairing whose Weyl group
+/-- *Every regular weight lies in exactly one open Weyl chamber*, for a pairing whose Weyl group
 is finite. -/
 theorem existsUnique_mem_openWeylChamber_of_finite_weylGroup {x : M} (hx : IsRegularWeight P x) :
     ∃! w : P.weylGroup, x ∈ openWeylChamber P b w := by
@@ -374,13 +386,13 @@ theorem existsUnique_mem_openWeylChamber_of_finite_weylGroup {x : M} (hx : IsReg
 
 end FiniteWeylGroup
 
-/-- **The open Weyl chambers cover exactly the regular weights.** -/
+/-- *The open Weyl chambers cover exactly the regular weights.* -/
 theorem iUnion_openWeylChamber_eq_setOf_isRegularWeight [P.IsRootSystem] :
     ⋃ w : P.weylGroup, openWeylChamber P b w = {x : M | IsRegularWeight P x} :=
   letI := RootPairing.finite_weylGroup P
   iUnion_openWeylChamber_eq_setOf_isRegularWeight_of_finite_weylGroup P b
 
-/-- **Every regular weight lies in exactly one open Weyl chamber.** -/
+/-- *Every regular weight lies in exactly one open Weyl chamber.* -/
 theorem existsUnique_mem_openWeylChamber [P.IsRootSystem] {x : M} (hx : IsRegularWeight P x) :
     ∃! w : P.weylGroup, x ∈ openWeylChamber P b w :=
   letI := RootPairing.finite_weylGroup P
@@ -400,8 +412,10 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] (P : RootPairing ι K M N)
   [Finite ι] [P.IsCrystallographic] [P.IsReduced]
 
-/-- For a regular weight `x` over a characteristic-zero field, some `ℚ`-linear functional `φ` and
-Weyl translate `v • x` make `φ (P.coroot' k (v • x)) > 0` for every positive root `k`. -/
+/-- For a regular weight {lean}`x` over a characteristic-zero field, some $`\mathbb{Q}`-linear
+functional $`\varphi` and Weyl translate $`v \cdot x` make
+{lean}`fun (φ : K →ₗ[ℚ] ℚ) (v : P.weylGroup) (k : ι) => φ (P.coroot' k (v • x)) > 0` for every
+positive root $`k`. -/
 private theorem exists_weylGroup_forall_mem_posRoots_pos (b : P.Base) {x : M}
     (hx : P.IsRegularWeight x) :
     ∃ (φ : K →ₗ[ℚ] ℚ) (v : P.weylGroup), ∀ k ∈ posRoots P b, 0 < φ (P.coroot' k (v • x)) := by
@@ -426,9 +440,10 @@ private theorem exists_weylGroup_forall_mem_posRoots_pos (b : P.Base) {x : M}
   rw [happly, map_sum]
   exact Finset.sum_nonneg fun i hi ↦ by rw [map_nsmul]; exact nsmul_nonneg (hpos_supp hi).le (c i)
 
-/-- **The Weyl group acts freely on regular weights:** for a finite reduced crystallographic root
-pairing with a base `b` over any field of characteristic zero, if `x` lies on no root hyperplane and
-`w • x = x`, then `w = 1`. No ordering on `K` or spanning assumption on the roots is needed. -/
+/-- *The Weyl group acts freely on regular weights:* for a finite reduced crystallographic root
+pairing with a base {lean}`b` over any field of characteristic zero, if {lean}`x` lies on no root
+hyperplane and $`w \cdot x = x`, then $`w = 1`. No ordering on {lean}`K` or spanning assumption on
+the roots is needed. -/
 theorem eq_one_of_isRegularWeight_of_smul_eq (b : P.Base) {x : M} (hx : P.IsRegularWeight x)
     {w : P.weylGroup} (hw : w • x = x) : w = 1 := by
   obtain ⟨φ, v, hpos_all⟩ := P.exists_weylGroup_forall_mem_posRoots_pos b hx

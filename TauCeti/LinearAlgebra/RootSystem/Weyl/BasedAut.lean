@@ -11,78 +11,88 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Chamber
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Transport
 import TauCeti.LinearAlgebra.RootSystem.Isomorphism.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group complements the stabilizer of a base
 
-Let `P` be a finite reduced crystallographic root pairing over a characteristic-zero domain, and
-let `b` be a base. The automorphisms of `P` that carry the simple roots of `b` onto themselves
-form a subgroup `b.basedAut` of the automorphism group `P.Aut`. This file proves that the Weyl
-group is a complement of that subgroup, so that every automorphism `g` factors uniquely as
-`g = w δ` with `w` in the Weyl group and `δ` fixing `b`. Since the Weyl group is normal
-(`RootPairing.weylGroup_normal`), this is a semidirect product decomposition
-`Aut(P) ≃ W ⋊ Aut(P, b)`, with `Aut(P, b)` acting on `W` by conjugation.
+Let $`P` be a finite reduced crystallographic root pairing over a characteristic-zero domain, and
+let $`b` be a base. The automorphisms of $`P` that carry the simple roots of $`b` onto themselves
+form a subgroup {forward}`RootPairing.Base.basedAut` of the automorphism group
+{name}`RootPairing.Aut` of $`P`. This file
+proves that the Weyl group is a complement of that subgroup, so that every automorphism $`g` factors
+uniquely as $`g = w \delta` with $`w` in the Weyl group and $`\delta` fixing $`b`. Since the Weyl
+group is normal ({name}`RootPairing.weylGroup_normal`), this is a semidirect product decomposition
+$`\operatorname{Aut}(P) \simeq W \rtimes \operatorname{Aut}(P, b)`, with $`\operatorname{Aut}(P, b)`
+acting on $`W` by conjugation.
 
-The proof is the classical one. The automorphism `g` carries `b` to a base `b.map g`, and the Weyl
-group acts simply transitively on the bases (`RootPairing.Base.existsUnique_map_eq`): there is
-exactly one `w` in the Weyl group with `b.map w = b.map g`, and then `w⁻¹ g` fixes `b`. Applied to
-the base `b` itself, uniqueness says that the only Weyl-group element fixing `b` is the identity.
+The proof is the classical one. The automorphism $`g` carries $`b` to a base $`g(b)`, and the Weyl
+group acts simply transitively on the bases ({name}`RootPairing.Base.existsUnique_map_eq`): there is
+exactly one $`w` in the Weyl group with $`w(b) = g(b)`, and then $`w^{-1} g` fixes $`b`.
+Applied to the base $`b` itself, uniqueness says that the only Weyl-group element fixing $`b` is the
+identity.
 
-Neither spanning nor an order on the coefficients is assumed, so the theorem applies to root
-data, that is, to root pairings over `ℤ`, with arbitrary character and cocharacter lattices.
+Neither spanning nor an order on the coefficients is assumed, so the theorem applies to root data,
+that is, to root pairings over $`\mathbb{Z}`, with arbitrary character and cocharacter lattices.
 
-The subgroup `b.basedAut` is described in three equivalent ways: as the setwise stabilizer of the
-simple roots (its definition), as the stabilizer of the base (`b.map g = b`), and, for finite
-crystallographic pairings over a characteristic-zero domain, as the stabilizer of the set of
-positive roots. Over a linearly ordered coefficient ring it is also the stabilizer of the open
-dominant chamber.
+The subgroup {forward}`RootPairing.Base.basedAut` of $`b` is described in three equivalent ways: as
+the setwise stabilizer of the simple roots (its definition), as the stabilizer of the base
+($`g(b) = b`), and, for finite crystallographic pairings over a characteristic-zero domain, as the
+stabilizer of the set of positive roots. Over a linearly ordered coefficient ring it is also the
+stabilizer of the open dominant chamber.
 
 For a root system (roots and coroots both spanning), every permutation of the simple roots
 preserving the Cartan matrix extends uniquely to a based automorphism
-(`RootPairing.Base.existsUnique_basedAut_of_cartanMatrix`).
+({forward}`RootPairing.Base.existsUnique_basedAut_of_cartanMatrix`).
 
 ## Main definitions
 
-* `RootPairing.Base.basedAut`: the automorphisms of a root pairing carrying the simple roots of a
-  base onto themselves.
-* `RootPairing.Base.conjWeylGroup`: the action of the based automorphisms on the Weyl group by
-  conjugation, `δ • w = δ w δ⁻¹` (`RootPairing.Base.coe_conjWeylGroup_apply`).
-* `RootPairing.Base.semidirectProductMulEquiv`: the multiplicative equivalence
-  `W ⋊ Aut(P, b) ≃* Aut(P)`, sending `(w, δ)` to `w δ`.
+* {forward}`RootPairing.Base.basedAut`: the automorphisms of a root pairing carrying the simple
+  roots of a base onto themselves.
+* {forward}`RootPairing.Base.conjWeylGroup`: the action of the based automorphisms on the Weyl group
+  by conjugation, $`\delta \cdot w = \delta w \delta^{-1}`
+  ({forward}`RootPairing.Base.coe_conjWeylGroup_apply`).
+* {forward}`RootPairing.Base.semidirectProductMulEquiv`: the multiplicative equivalence
+  $`W \rtimes \operatorname{Aut}(P, b) \simeq_{*} \operatorname{Aut}(P)`, sending $`(w, \delta)` to
+  $`w \delta`.
 
 ## Main results
 
-* `RootPairing.Base.mem_basedAut_iff`, `RootPairing.Base.mem_basedAut_iff_forall_mem_support`
-  and `RootPairing.Base.mem_basedAut_iff_map_eq`: an automorphism is based exactly when it carries
-  the simple roots onto, or into, themselves, and exactly when it fixes the base.
-* `RootPairing.Base.autCongr_mem_basedAut_map_iff`: conjugation by an equivalence `e` carries the
-  based automorphisms of `b` onto those of `b.map e`.
-* `RootPairing.Base.mem_basedAut_iff_image_posRoots`: an automorphism is based exactly when it
-  carries the positive roots onto themselves.
-* `RootPairing.Base.mem_basedAut_iff_smul_openDominantChamber`: over a linearly ordered
+* {forward}`RootPairing.Base.mem_basedAut_iff`,
+  {forward}`RootPairing.Base.mem_basedAut_iff_forall_mem_support` and
+  {forward}`RootPairing.Base.mem_basedAut_iff_map_eq`: an automorphism is based exactly when it
+  carries the simple roots onto, or into, themselves, and exactly when it fixes the base.
+* {forward}`RootPairing.Base.autCongr_mem_basedAut_map_iff`: conjugation by an equivalence $`e`
+  carries the based automorphisms of $`b` onto those of {name}`RootPairing.Base.map` applied to $`b`
+  and $`e`.
+* {forward}`RootPairing.Base.mem_basedAut_iff_image_posRoots`: an automorphism is based exactly when
+  it carries the positive roots onto themselves.
+* {forward}`RootPairing.Base.mem_basedAut_iff_smul_openDominantChamber`: over a linearly ordered
   coefficient ring, an automorphism is based exactly when it preserves the open dominant chamber.
-* `RootPairing.Base.isComplement'_weylGroup_basedAut`: **the Weyl group complements the based
-  automorphisms**.
-* `RootPairing.Base.existsUnique_basedAut_of_cartanMatrix`: for a root system, each symmetry of
-  the Cartan matrix extends uniquely to a based automorphism.
-* `RootPairing.Base.coe_mul_left`: the product formula `(w, δ) (v, η) = (w δ v δ⁻¹, δ η)` in the
-  semidirect product.
-* `RootPairing.Base.semidirectProductMulEquiv_symm_mul` and
-  `RootPairing.Base.coe_semidirectProductMulEquiv_symm_right`: the factors of `w δ` are `w` and
-  `δ`, and the based factor of `g` is `w⁻¹ g` for its Weyl factor `w`.
-* `RootPairing.Base.root_indexEquiv_semidirectProductMulEquiv` and
-  `RootPairing.Base.coroot'_indexEquiv_semidirectProductMulEquiv`: the roots and coroots are
-  transported by the based factor and then by the Weyl factor.
-* `RootPairing.Base.map_semidirectProductMulEquiv` and
-  `RootPairing.Base.map_semidirectProductMulEquiv_symm_left`: the Weyl factor of an automorphism
-  `g` is the Weyl-group element carrying `b` to `b.map g`.
+* {forward}`RootPairing.Base.isComplement'_weylGroup_basedAut`: *the Weyl group complements the
+  based automorphisms*.
+* {forward}`RootPairing.Base.existsUnique_basedAut_of_cartanMatrix`: for a root system, each
+  symmetry of the Cartan matrix extends uniquely to a based automorphism.
+* {forward}`RootPairing.Base.coe_mul_left`: the product formula
+  $`(w, \delta) (v, \eta) = (w \delta v \delta^{-1}, \delta \eta)` in the semidirect product.
+* {forward}`RootPairing.Base.semidirectProductMulEquiv_symm_mul` and
+  {forward}`RootPairing.Base.coe_semidirectProductMulEquiv_symm_right`: the factors of $`w \delta`
+  are $`w` and $`\delta`, and the based factor of $`g` is $`w^{-1} g` for its Weyl factor $`w`.
+* {forward}`RootPairing.Base.root_indexEquiv_semidirectProductMulEquiv` and
+  {forward}`RootPairing.Base.coroot'_indexEquiv_semidirectProductMulEquiv`: the roots and coroots
+  are transported by the based factor and then by the Weyl factor.
+* {forward}`RootPairing.Base.map_semidirectProductMulEquiv` and
+  {forward}`RootPairing.Base.map_semidirectProductMulEquiv_symm_left`: the Weyl factor of an
+  automorphism $`g` is the Weyl-group element carrying $`b` to $`g(b)`.
 
 ## References
 
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, Lemma 6.7.1
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, Lemma 6.7.1
   and Proposition 6.7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.5, Proposition 16.
-* J. S. Milne, *Algebraic Groups*, Cambridge Studies in Advanced Mathematics 170, Appendix C,
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.5, Proposition 16.
+* J. S. Milne, _Algebraic Groups_, Cambridge Studies in Advanced Mathematics 170, Appendix C,
   Proposition C.53.
 -/
 
@@ -95,9 +105,10 @@ namespace RootPairing.Base
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N}
 
-/-- The **based automorphisms** of a base `b`: the automorphisms of the root pairing whose action
-on the root indices carries the simple roots of `b` onto themselves. This is the inverse image of
-the setwise stabilizer of `b.support` under the permutation representation on root indices. -/
+/-- The *based automorphisms* of a base {lean}`b`: the automorphisms of the root pairing whose
+action on the root indices carries the simple roots of {lean}`b` onto themselves. This is the
+inverse image of the setwise stabilizer of {lean}`b.support` under the permutation representation on
+root indices. -/
 noncomputable def basedAut (b : P.Base) : Subgroup P.Aut :=
   (MulAction.stabilizer (Equiv.Perm ι) (b.support : Set ι)).comap (Equiv.indexHom P)
 
@@ -110,7 +121,7 @@ theorem mem_basedAut_iff : g ∈ b.basedAut ↔ g.indexEquiv '' b.support = b.su
   simp only [basedAut, Subgroup.mem_comap, MulAction.mem_stabilizer_iff, ← Set.image_smul,
     Equiv.Perm.smul_def, Equiv.indexHom_apply]
 
-/-- **An automorphism is based exactly when it fixes the base.** -/
+/-- *An automorphism is based exactly when it fixes the base.* -/
 theorem mem_basedAut_iff_map_eq : g ∈ b.basedAut ↔ b.map g = b := by
   classical
   rw [mem_basedAut_iff, Base.ext_iff, support_map_eq, ← Finset.coe_inj, Finset.coe_image]
@@ -126,8 +137,9 @@ theorem mem_basedAut_iff_forall_mem_support :
   rw [← Finset.mem_coe, ← mem_basedAut_iff.mp h]
   exact Set.mem_image_of_mem _ hi
 
-/-- **Based automorphisms are transported along equivalences**: conjugation by an equivalence `e`
-carries the based automorphisms of `b` onto those of the transported base `b.map e`. -/
+/-- *Based automorphisms are transported along equivalences*: conjugation by an equivalence
+{lean}`e` carries the based automorphisms of {lean}`b` onto those of the transported base
+{lean}`b.map e`. -/
 theorem autCongr_mem_basedAut_map_iff {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module R M₂]
     [AddCommGroup N₂] [Module R N₂] {Q : RootPairing ι₂ R M₂ N₂} (e : P.Equiv Q) :
     e.autCongr g ∈ (b.map e).basedAut ↔ g ∈ b.basedAut := by
@@ -144,7 +156,7 @@ theorem image_posRoots_of_mem_basedAut [CharZero R] (h : g ∈ b.basedAut) :
     g.indexEquiv '' posRoots P b = posRoots P b := by
   rw [← posRoots_map, map_eq_of_mem_basedAut h]
 
-/-- **An automorphism is based exactly when it carries the positive roots onto themselves.** -/
+/-- *An automorphism is based exactly when it carries the positive roots onto themselves.* -/
 theorem mem_basedAut_iff_image_posRoots [CharZero R] [Finite ι] [IsDomain R]
     [P.IsCrystallographic] :
     g ∈ b.basedAut ↔ g.indexEquiv '' posRoots P b = posRoots P b := by
@@ -163,7 +175,7 @@ theorem smul_openDominantChamber_of_mem_basedAut [Preorder R] (h : g ∈ b.based
     g • openDominantChamber P b = openDominantChamber P b := by
   rw [smul_openDominantChamber, map_eq_of_mem_basedAut h]
 
-/-- **An automorphism is based exactly when it preserves the open dominant chamber**, over a
+/-- *An automorphism is based exactly when it preserves the open dominant chamber*, over a
 linearly ordered coefficient ring. -/
 theorem mem_basedAut_iff_smul_openDominantChamber [LinearOrder R] [IsStrictOrderedRing R]
     [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.flip.IsReduced] :
@@ -184,21 +196,22 @@ end Chamber
 
 section Conj
 
-/-- The action of the based automorphisms on the normal subgroup `W` by conjugation, the action
-defining the semidirect product `RootPairing.Base.semidirectProductMulEquiv`. -/
+/-- The action of the based automorphisms on the normal subgroup $`W` by conjugation, the action
+defining the semidirect product {forward}`RootPairing.Base.semidirectProductMulEquiv`. -/
 noncomputable def conjWeylGroup (b : P.Base) : b.basedAut →* MulAut P.weylGroup :=
   P.weylGroup.normalizerMonoidHom.comp
     (Subgroup.inclusion (P.weylGroup.normalizer_eq_top ▸ le_top))
 
-/-- A based automorphism `δ` acts on the Weyl group by `w ↦ δ w δ⁻¹`. -/
+/-- A based automorphism {lean}`δ` acts on the Weyl group by $`w \mapsto \delta w \delta^{-1}`. -/
 @[simp]
 theorem coe_conjWeylGroup_apply (δ : b.basedAut) (w : P.weylGroup) :
     (b.conjWeylGroup δ w : P.Aut) = δ * w * (δ : P.Aut)⁻¹ := by
   rw [conjWeylGroup]
   rfl
 
-/-- **The product formula of the semidirect product**: `(w, δ) (v, η)` has Weyl factor
-`w δ v δ⁻¹`, and based factor `δ η` by `SemidirectProduct.mul_right`. -/
+/-- *The product formula of the semidirect product*: $`(w, \delta) (v, \eta)` has Weyl factor
+$`w \delta v \delta^{-1}`, and based factor $`\delta \eta` by {name}`SemidirectProduct.mul_right`.
+-/
 theorem coe_mul_left (x y : P.weylGroup ⋊[b.conjWeylGroup] b.basedAut) :
     ((x * y).left : P.Aut) = x.left * (x.right * y.left * (x.right : P.Aut)⁻¹) := by
   rw [SemidirectProduct.mul_left, Subgroup.coe_mul, coe_conjWeylGroup_apply]
@@ -207,9 +220,9 @@ end Conj
 
 variable [Finite ι] [CharZero R] [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **The Weyl group complements the based automorphisms**: every automorphism of a finite reduced
-crystallographic root pairing over a characteristic-zero domain is uniquely the product `w δ` of
-an element `w` of the Weyl group and a based automorphism `δ`. -/
+/-- *The Weyl group complements the based automorphisms*: every automorphism of a finite reduced
+crystallographic root pairing over a characteristic-zero domain is uniquely the product $`w \delta`
+of an element $`w` of the Weyl group and a based automorphism $`\delta`. -/
 theorem isComplement'_weylGroup_basedAut (b : P.Base) :
     P.weylGroup.IsComplement' b.basedAut := by
   refine Subgroup.isComplement'_of_disjoint_and_mul_eq_univ ?_ ?_
@@ -226,10 +239,10 @@ theorem isComplement'_weylGroup_basedAut (b : P.Base) :
     rw [SetLike.mem_coe, mem_basedAut_iff_map_eq, Base.map_mul, ← hw, ← Base.map_mul,
       inv_mul_cancel, Base.map_one]
 
-/-- **Every symmetry of the Cartan matrix extends uniquely to a based automorphism.** For a finite
-reduced crystallographic root system over a characteristic-zero domain, every permutation `σ` of
-the simple roots of `b` preserving the Cartan matrix is the action on the simple roots of exactly
-one based automorphism. -/
+/-- *Every symmetry of the Cartan matrix extends uniquely to a based automorphism.* For a finite
+reduced crystallographic root system over a characteristic-zero domain, every permutation {lean}`σ`
+of the simple roots of {lean}`b` preserving the Cartan matrix is the action on the simple roots of
+exactly one based automorphism. -/
 theorem existsUnique_basedAut_of_cartanMatrix [P.IsRootSystem] (b : P.Base)
     (σ : Equiv.Perm b.support) (hσ : ∀ i j, b.cartanMatrix (σ i) (σ j) = b.cartanMatrix i j) :
     ∃! g : b.basedAut, ∀ i : b.support, (g : P.Aut).indexEquiv i = σ i := by
@@ -245,14 +258,15 @@ theorem existsUnique_basedAut_of_cartanMatrix [P.IsRootSystem] (b : P.Base)
     simp [hgi]
   exact Subtype.ext (inv_mul_eq_one.mp h).symm
 
-/-- **The automorphism group is the semidirect product of the Weyl group and the based
-automorphisms**, the based automorphisms acting on the normal subgroup `W` by conjugation. The
-equivalence sends `(w, δ)` to `w δ`. -/
+/-- *The automorphism group is the semidirect product of the Weyl group and the based
+automorphisms*, the based automorphisms acting on the normal subgroup $`W` by conjugation. The
+equivalence sends $`(w, \delta)` to $`w \delta`. -/
 noncomputable def semidirectProductMulEquiv (b : P.Base) :
     P.weylGroup ⋊[b.conjWeylGroup] b.basedAut ≃* P.Aut :=
   SemidirectProduct.mulEquivSubgroup (isComplement'_weylGroup_basedAut b)
 
-/-- The equivalence `W ⋊ Aut(P, b) ≃* Aut(P)` multiplies the two factors. -/
+/-- The equivalence $`W \rtimes \operatorname{Aut}(P, b) \simeq_{*} \operatorname{Aut}(P)`
+multiplies the two factors. -/
 @[simp]
 theorem semidirectProductMulEquiv_apply (b : P.Base) (x) :
     b.semidirectProductMulEquiv x = (x.left : P.Aut) * x.right :=
@@ -264,42 +278,42 @@ theorem semidirectProductMulEquiv_symm_left_mul_right (b : P.Base) (g : P.Aut) :
       = g := by
   rw [← semidirectProductMulEquiv_apply, MulEquiv.apply_symm_apply]
 
-/-- **The factors of `w δ` are `w` and `δ`**: the decomposition into a Weyl-group element and a
-based automorphism is unique.
+/-- *The factors of $`w \delta` are {lean}`w` and {lean}`δ`*: the decomposition into a Weyl-group
+element and a based automorphism is unique.
 
-Not a `simp` lemma: `RootPairing.Equiv.mul_eq_comp` rewrites the product `w δ` in `P.Aut`
-first. -/
+Not a {tactic}`simp` lemma: {name}`RootPairing.Equiv.mul_eq_comp` rewrites the product $`w \delta`
+in {lean}`P.Aut` first. -/
 theorem semidirectProductMulEquiv_symm_mul (w : P.weylGroup) (δ : b.basedAut) :
     b.semidirectProductMulEquiv.symm ((w : P.Aut) * δ) = ⟨w, δ⟩ := by
   rw [MulEquiv.symm_apply_eq, semidirectProductMulEquiv_apply]
 
-/-- The based factor of an automorphism `g` is `w⁻¹ g`, for `w` its Weyl factor. -/
+/-- The based factor of an automorphism {lean}`g` is $`w^{-1} g`, for $`w` its Weyl factor. -/
 theorem coe_semidirectProductMulEquiv_symm_right (b : P.Base) (g : P.Aut) :
     ((b.semidirectProductMulEquiv.symm g).right : P.Aut) =
       ((b.semidirectProductMulEquiv.symm g).left : P.Aut)⁻¹ * g :=
   eq_inv_mul_of_mul_eq (semidirectProductMulEquiv_symm_left_mul_right b g)
 
-/-- **Roots are transported by the based factor, then by the Weyl factor.** -/
+/-- *Roots are transported by the based factor, then by the Weyl factor.* -/
 theorem root_indexEquiv_semidirectProductMulEquiv (b : P.Base) (x) (i : ι) :
     P.root ((b.semidirectProductMulEquiv x).indexEquiv i) =
       (x.left : P.Aut) • (x.right : P.Aut) • P.root i := by
   rw [Equiv.root_indexEquiv_eq_smul, semidirectProductMulEquiv_apply, mul_smul]
 
-/-- **Coroots are transported by the based factor, then by the Weyl factor**: the coroot of the
+/-- *Coroots are transported by the based factor, then by the Weyl factor*: the coroot of the
 image root pairs with the image weight as the original coroot pairs with the original weight. -/
 theorem coroot'_indexEquiv_semidirectProductMulEquiv (b : P.Base) (x) (i : ι) (y : M) :
     P.coroot' ((b.semidirectProductMulEquiv x).indexEquiv i)
       ((x.left : P.Aut) • (x.right : P.Aut) • y) = P.coroot' i y := by
   rw [← mul_smul, ← semidirectProductMulEquiv_apply, coroot'_smul, _root_.Equiv.symm_apply_apply]
 
-/-- **The equivalence changes the base through its Weyl factor alone**: the based factor fixes
-`b`. -/
+/-- *The equivalence changes the base through its Weyl factor alone*: the based factor fixes
+{lean}`b`. -/
 theorem map_semidirectProductMulEquiv (b : P.Base) (x) :
     b.map (b.semidirectProductMulEquiv x) = b.map (x.left : P.Aut) := by
   rw [semidirectProductMulEquiv_apply, Base.map_mul, map_eq_of_mem_basedAut x.right.property]
 
-/-- **The Weyl factor of an automorphism `g` carries `b` to `b.map g`**; by simple transitivity
-it is the unique Weyl-group element doing so. -/
+/-- *The Weyl factor of an automorphism {lean}`g` carries {lean}`b` to {lean}`b.map g`*; by simple
+transitivity it is the unique Weyl-group element doing so. -/
 theorem map_semidirectProductMulEquiv_symm_left (b : P.Base) (g : P.Aut) :
     b.map ((b.semidirectProductMulEquiv.symm g).left : P.Aut) = b.map g := by
   rw [← map_semidirectProductMulEquiv, MulEquiv.apply_symm_apply]

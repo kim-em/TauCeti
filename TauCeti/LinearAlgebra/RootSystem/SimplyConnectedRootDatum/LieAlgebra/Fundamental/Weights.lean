@@ -8,18 +8,20 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Fundamental.Lattice
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Comparison
 
+set_option doc.verso true
+
 /-!
 # The weights of the fundamental lattices
 
 The integral weight slices of the fundamental lattice span the corresponding rational generalized
-weight spaces of `L(ϖᵢ)`. Thus the lattice and the rational fundamental module have the same
+weight spaces of $`L(\varpi_i)`. Thus the lattice and the rational fundamental module have the same
 weights. Coordinates are values on the numbered simple coroots, that is, fundamental-weight
-coordinates. The comparison is over `ℚ` and requires no algebraic closure.
+coordinates. The comparison is over $`\mathbb{Q}` and requires no algebraic closure.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2, Corollary 1 to Theorem 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2, Corollary 1 to Theorem 2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.1.
 -/
 
 public section
@@ -49,7 +51,7 @@ theorem span_weightSublattice_fundamentalLattice_eq_genWeightSpace (i : Fin t.ra
     (fun _ _ => by rw [t.iSup_jointWeightSpace_eq_top ht i]; trivial) χ μ hχ
 
 /-- An integral weight occurs in the fundamental lattice if and only if the corresponding
-rational weight occurs in `L(ϖᵢ)`. -/
+rational weight occurs in $`L(\varpi_i)`. -/
 theorem weightSublattice_fundamentalLattice_ne_bot_iff (i : Fin t.rank)
     (χ : Dual ℚ (t.cartanSubalgebra ht)) (μ : Fin t.rank → ℤ)
     (hχ : ∀ j, χ ((t.lieBasis ht).h' j) = (μ j : ℚ)) :

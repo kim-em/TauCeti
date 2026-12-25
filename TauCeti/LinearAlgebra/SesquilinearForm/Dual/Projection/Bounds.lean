@@ -8,11 +8,13 @@ module
 public import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Submodule
 import TauCeti.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Bounds for projections of integral submodules
 
-If `B q z = 0` for `q ∈ Q` and `z ∈ Z`, with the complement `Q` in the first argument, the
-projection of an integral lattice onto `Z` pairs integrally with its intersection with `Z`. A
+If $`B(q, z) = 0` for $`q \in Q` and $`z \in Z`, with the complement $`Q` in the first argument,
+the projection of an integral lattice onto $`Z` pairs integrally with its intersection with $`Z`. A
 lower bound on that intersection gives a conjugately scaled upper bound on the projection, with
 no reflexivity or finiteness assumption. At a component where the reference dual image is not
 contained in the reference image, the local alternative requires one-sided scaling inclusions and
@@ -21,8 +23,10 @@ projection to have equal images there. The motivating case uses integral units a
 residue enlargement.
 
 This component argument is the duality step of
-`New.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt` in
-[lsernau/grh-lean, `New/UpperBound/Seesaw/Sandwich.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean).
+[New.Grading.SpansLattice.hasLatticeBounds\_or\_latticeSplitsAt][Sandwich-208] in [lsernau/grh-lean,
+New/UpperBound/Seesaw/Sandwich.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean).
+
+[Sandwich-208]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean#L208
 -/
 
 public section
@@ -35,9 +39,10 @@ variable {R K V : Type*} [CommSemiring R] [CommRing K] [Algebra R K]
   [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V] {σ : K →+* K}
   (B : V →ₛₗ[σ] V →ₗ[K] K) (hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K))
 
-/-- A lower bound on the intersection with `Z` of an integral submodule gives a conjugately
-scaled upper bound on its projection to `Z`, in terms of the dual of the reference lower bound.
-The orthogonality required is `B q z = 0` for `q ∈ Q` and `z ∈ Z`. -/
+/-- A lower bound on the intersection with {lean}`Z` of an integral submodule gives a conjugately
+scaled upper bound on its projection to {lean}`Z`, in terms of the dual of the reference lower
+bound. The orthogonality required is {lean}`∀ q ∈ Q, ∀ z ∈ Z, B q z = 0` for $`q \in Q` and
+$`z \in Z`. -/
 theorem smul_map_projectionOnto_le_dualSubmodule_of_smul_le {Z Q : Submodule K V}
     (h : IsCompl Z Q) (hQ : Z ≤ Q.orthogonalBilin B)
     {M : Submodule R V} (hM : M ≤ B.dualSubmodule hσ M) (c : K) {L : Submodule R Z}
@@ -47,13 +52,14 @@ theorem smul_map_projectionOnto_le_dualSubmodule_of_smul_le {Z Q : Submodule K V
   exact (smul_mono_right c (B.map_projectionOnto_le_dualSubmodule_comap_subtype hσ h hQ hM)).trans
     ((B.domRestrict₁₂ Z Z).smul_dualSubmodule_le_of_smul_le hσ c hL)
 
-/-- The local alternative for an integral lattice when `B q z = 0` for `q ∈ Q` and `z ∈ Z`.
-Write `P` for its projection onto `Z` and `I` for its intersection with `Z`. From `σ(c) • L ≤ I`,
-either `c • I ≤ L`, or at a component where this bound fails the image of `I` equals that of `P`.
+/-- The local alternative for an integral lattice when {lean}`∀ q ∈ Q, ∀ z ∈ Z, B q z = 0` for
+$`q \in Q` and $`z \in Z`. Write $`P` for its projection onto {lean}`Z` and $`I` for its
+intersection with {lean}`Z`. From $`\sigma(c) \cdot L \le I`, either $`c \cdot I \le L`, or at a
+component where this bound fails the image of $`I` equals that of $`P`.
 
-The component maps must detect containment in `L`. At each component where the image of the
-reference dual is not contained in the image of `L`, the three one-sided scaling inclusions and
-the weak cover are required. Integral units are a motivating case for the scaling inclusions. -/
+The component maps must detect containment in {lean}`L`. At each component where the image of the
+reference dual is not contained in the image of {lean}`L`, the three one-sided scaling inclusions
+and the weak cover are required. Integral units are a motivating case for the scaling inclusions. -/
 theorem smul_comap_le_or_exists_map_comap_eq_map_projectionOnto {Z Q : Submodule K V}
     (h : IsCompl Z Q) (hQ : Z ≤ Q.orthogonalBilin B)
     {M : Submodule R V} (hM : M ≤ B.dualSubmodule hσ M) (c : K) {L : Submodule R Z}

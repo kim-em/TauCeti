@@ -8,48 +8,53 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Subsystem.BaseChange
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.BaseChange
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the positive Geck carrier
 
 For a valid Dynkin type, the positive Geck carrier is the closed subgroup scheme generated over
-`ℤ` by the numbered positive simple-root subgroups and the represented weight torus. It is the
-scheme-theoretic candidate for the Borel member of the Geck carrier's pinning.
+$`\mathbb{Z}` by the numbered positive simple-root subgroups and the represented weight torus. It is
+the scheme-theoretic candidate for the Borel member of the Geck carrier's pinning.
 
 This file specializes the generic Kostant torus-subsystem base-change API to that carrier. Its
 coordinate Hopf algebra is the quotient by the scalar extension of the positive defining ideal,
 canonically identified with the base change of the integral positive coordinate algebra. The
 positive simple-root maps and the weight-torus map are transported through the same comparison.
 
-The positive carrier and its transported generators remain in tensor-product coordinates. The
-full carrier uses the coordinate algebra constructed directly over the new base. The inclusion
-defined here bridges those presentations: its source is the canonical full Geck carrier from
-`GeckLattice.BaseChange`, and its target is the tensor presentation of the positive carrier. Its
-compatibility equations identify the transported positive generators with the canonical
-full-carrier generators after the standard scalar-tensor comparisons.
+The positive carrier and its transported generators remain in tensor-product coordinates. The full
+carrier uses the coordinate algebra constructed directly over the new base. The inclusion defined
+here bridges those presentations: its source is the canonical full Geck carrier from
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.BaseChange`, and its
+target is the tensor presentation of the positive carrier. Its compatibility equations identify the
+transported positive generators with the canonical full-carrier generators after the standard
+scalar-tensor comparisons.
 
 No reductivity, Borel maximality, or maximal-torus assertion is made here. Those are the remaining
 geometric inputs needed to turn this base-change-compatible candidate into a pinning.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckTorusPositiveBaseChangeIdeal`: the generic subsystem base-change ideal
-  specialized to the positive Geck data.
-* `TauCeti.DynkinType.geckTorusPositiveBaseChangeCoordinateIso`: the corresponding quotient
+* {forward}`TauCeti.DynkinType.geckTorusPositiveBaseChangeIdeal`: the generic subsystem base-change
+  ideal specialized to the positive Geck data.
+* {forward}`TauCeti.DynkinType.geckTorusPositiveBaseChangeCoordinateIso`: the corresponding quotient
   comparison.
-* `TauCeti.DynkinType.geckRootSubgroupToTorusPositiveBaseChangeCoordinateMap`: the transported
-  positive simple-root maps.
-* `TauCeti.DynkinType.geckWeightTorusToTorusPositiveBaseChangeCoordinateMap`: the transported
-  weight torus.
-* `TauCeti.DynkinType.geckTorusPositiveBaseChangeInclusionCoordinateMap`: the coordinate map from
-  the canonical base-changed full Geck carrier to the tensor presentation of the positive carrier.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupToTorusPositiveBaseChangeCoordinateMap`: the
+  transported positive simple-root maps.
+* {forward}`TauCeti.DynkinType.geckWeightTorusToTorusPositiveBaseChangeCoordinateMap`: the
+  transported weight torus.
+* {forward}`TauCeti.DynkinType.geckTorusPositiveBaseChangeInclusionCoordinateMap`: the coordinate
+  map from the canonical base-changed full Geck carrier to the tensor presentation of the positive
+  carrier.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* B. Conrad, _Reductive Group Schemes_, §1.
 -/
 
 public section
@@ -77,8 +82,9 @@ def geckTorusPositiveBaseChangeIdeal :
         (GeneralLinear.coordinateHopfAlgebra ℤ (t.geckDim ht))) :=
   CommHopfAlgCat.baseChangeHopfIdeal (t.geckTorusPositiveDefiningIdeal ht)
 
-/-- The base-changed Kostant torus-subsystem ideal of the positive Geck datum over `A`, equal to
-`geckTorusPositiveBaseChangeIdeal` via `geckTorusPositiveBaseChangeIdeal_eq_kostant`. -/
+/-- The base-changed Kostant torus-subsystem ideal of the positive Geck datum over {name}`A`, equal
+to {name}`geckTorusPositiveBaseChangeIdeal` via {name}`geckTorusPositiveBaseChangeIdeal_eq_kostant`.
+-/
 private abbrev geckTorusPositiveKostantIdeal :
     HopfIdeal A
       (CommHopfAlgCat.baseChange (K := A)
@@ -209,8 +215,8 @@ theorem mkQuotient_comp_geckTorusPositiveBaseChangeCoordinateIso_hom :
 
 /-! ## The transported generators -/
 
-/-- The coordinate map of the `i`th positive simple-root subgroup after base change, specialized
-from the generic Kostant subsystem map. -/
+/-- The coordinate map of the {lean}`i`th positive simple-root subgroup after base change,
+specialized from the generic Kostant subsystem map. -/
 def geckRootSubgroupToTorusPositiveBaseChangeCoordinateMap (i : Fin t.rank) :
     CommHopfAlgCat.quotient
         (CommHopfAlgCat.baseChange (K := A)
@@ -337,8 +343,8 @@ theorem geckTorusPositiveBaseChangeCoordinateIso_hom_comp_weightTorus :
 /-! ## Inclusion from the canonical full carrier -/
 
 /-- The coordinate morphism representing the base-changed inclusion of the positive Geck carrier
-into the full Geck carrier. Its source is the canonical carrier over `A`; its target is the tensor
-presentation of the transported positive carrier. -/
+into the full Geck carrier. Its source is the canonical carrier over {name}`A`; its target is the
+tensor presentation of the transported positive carrier. -/
 def geckTorusPositiveBaseChangeInclusionCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht))
         (t.geckBaseChangeDefiningIdeal ht A) ⟶
@@ -409,7 +415,7 @@ theorem geckTorusPositiveBaseChangeInclusionCoordinateMap_surjective :
 
 /-- The base-changed inclusion intertwines each transported positive simple-root map with the
 canonical full-carrier map after identifying the scalar-tensor additive coordinate algebra with
-the coordinate algebra constructed over `A`. -/
+the coordinate algebra constructed over {name}`A`. -/
 @[simp]
 theorem geckTorusPositiveBaseChangeInclusionCoordinateMap_comp_root
     (i : Fin t.rank) :

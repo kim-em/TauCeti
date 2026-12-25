@@ -15,15 +15,20 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Datum
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Datum
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned simply connected root datum of a Dynkin type
 
 This file assembles the explicit simply connected root data for the nine irreducible
 crystallographic Dynkin families into one construction indexed by a valid
-`TauCeti.DynkinType`. Both lattices are `Fin t.rank → ℤ`: the character lattice uses the
-fundamental-weight basis and the cocharacter lattice uses the simple-coroot basis. Roots are
-indexed by `Fin t.numRoots`, with the first `t.rank` indices the Bourbaki-numbered simple roots.
+{name}`TauCeti.DynkinType`. Both lattices are
+$`\operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}`: the character lattice uses the
+fundamental-weight basis and the cocharacter lattice uses the simple-coroot basis. Roots are indexed
+by $`\operatorname{Fin}(\operatorname{numRoots}(t))`, with the first {name}`TauCeti.DynkinType.rank`
+of $`t` indices the Bourbaki-numbered simple roots.
 
 The construction dispatches directly to the coordinate data in the family modules imported
 above. It does not choose a root datum from a realization theorem. The branch equations below
@@ -31,42 +36,52 @@ make this explicit data available without requiring downstream users to unfold t
 
 ## Main definitions
 
-* `TauCeti.DynkinType.simplyConnectedRootDatum`: the pinned datum of a valid Dynkin type.
-* `TauCeti.DynkinType.simplyConnectedBase`: its Bourbaki-numbered base.
-* `TauCeti.DynkinType.simpleIndex`: the first `t.rank` root indices in Bourbaki order.
+* {forward}`TauCeti.DynkinType.simplyConnectedRootDatum`: the pinned datum of a valid Dynkin type.
+* {forward}`TauCeti.DynkinType.simplyConnectedBase`: its Bourbaki-numbered base.
+* {forward}`TauCeti.DynkinType.simpleIndex`: the first {name}`TauCeti.DynkinType.rank` of $`t` root
+  indices in Bourbaki order.
 
 ## Main results
 
-* `TauCeti.DynkinType.hasCartanType_simplyConnectedRootDatum`: the pinned datum realizes its
-  indexing Dynkin type.
-* `TauCeti.DynkinType.span_coroot_simplyConnectedRootDatum`: its coroots span the cocharacter
-  lattice.
-* `TauCeti.DynkinType.root_simpleIndex`, `coroot_simpleIndex`, and
-  `mem_support_simplyConnectedBase`: the entrywise pinning of the simple roots and base.
-* `TauCeti.DynkinType.pairing_simpleIndex` and `TauCeti.DynkinType.pairingIn_simpleIndex`: the
-  Cartan integers at the simple indices are the entries of the Bourbaki-numbered Cartan matrix.
-* `TauCeti.DynkinType.chainBotCoeff_simpleIndex`,
-  `TauCeti.DynkinType.root_simpleIndex_add_nsmul_mem_range_iff` and
-  `TauCeti.DynkinType.root_reflectionPerm_simpleIndex_simpleIndex`: for distinct nodes `i` and
-  `j`, the `α_i`-string through `α_j` starts at `α_j` and has length `-⟨α_j, α_i^∨⟩`, and
-  `s_i α_j = α_j - ⟨α_j, α_i^∨⟩ α_i`.
-* `TauCeti.DynkinType.card_support_simplyConnectedBase`: the pinned base has `t.rank` elements.
-* `TauCeti.DynkinType.toLinearMap_simplyConnectedRootDatum_apply_apply` and
-  `TauCeti.DynkinType.coroot'_simplyConnectedRootDatum_apply`: the pinned pairing and coroot
-  functionals are given by the dot product, uniformly in the type.
-* `TauCeti.DynkinType.coroot'_simpleIndex_apply`: evaluation at a simple coroot extracts the
-  corresponding fundamental-weight coordinate.
-* `TauCeti.DynkinType.simpleIndex_B`, `simpleIndex_F4` and `simpleIndex_G2`: the simple-root
-  index of the dispatcher is the type-`B` simple-root index `typeBSimpleIndex`, resp. the first
-  four (`Fin.castAdd 44`) and two (`Fin.castAdd 10`) root indices of the `F₄` and `G₂` modules,
-  for the three families carrying a special isogeny.
-* `TauCeti.DynkinType.g2_root_add_iff` and `TauCeti.DynkinType.root_castAdd_eq_add_g2`: root sums in
-  the assembled `G₂` datum, and the additive relations among its first six (positive) roots.
+* {forward}`TauCeti.DynkinType.hasCartanType_simplyConnectedRootDatum`: the pinned datum realizes
+  its indexing Dynkin type.
+* {forward}`TauCeti.DynkinType.span_coroot_simplyConnectedRootDatum`: its coroots span the
+  cocharacter lattice.
+* {forward}`TauCeti.DynkinType.root_simpleIndex`,
+  {forward (full := TauCeti.DynkinType.coroot_simpleIndex)}`coroot_simpleIndex`, and
+  {forward (full := TauCeti.DynkinType.mem_support_simplyConnectedBase)}`mem_support_simplyConnectedBase`:
+  the entrywise pinning of the simple roots and base.
+* {forward}`TauCeti.DynkinType.pairing_simpleIndex` and
+  {forward}`TauCeti.DynkinType.pairingIn_simpleIndex`: the Cartan integers at the simple indices are
+  the entries of the Bourbaki-numbered Cartan matrix.
+* {forward}`TauCeti.DynkinType.chainBotCoeff_simpleIndex`,
+  {forward}`TauCeti.DynkinType.root_simpleIndex_add_nsmul_mem_range_iff` and
+  {forward}`TauCeti.DynkinType.root_reflectionPerm_simpleIndex_simpleIndex`: for distinct nodes $`i`
+  and $`j`, the $`\alpha_i`-string through $`\alpha_j` starts at $`\alpha_j` and has length
+  $`-\langle \alpha_j, \alpha_i^\vee \rangle`, and
+  $`s_i \alpha_j = \alpha_j - \langle \alpha_j, \alpha_i^\vee \rangle \alpha_i`.
+* {forward}`TauCeti.DynkinType.card_support_simplyConnectedBase`: the pinned base has
+  {name}`TauCeti.DynkinType.rank` of $`t` elements.
+* {forward}`TauCeti.DynkinType.toLinearMap_simplyConnectedRootDatum_apply_apply` and
+  {forward}`TauCeti.DynkinType.coroot'_simplyConnectedRootDatum_apply`: the pinned pairing and
+  coroot functionals are given by the dot product, uniformly in the type.
+* {forward}`TauCeti.DynkinType.coroot'_simpleIndex_apply`: evaluation at a simple coroot extracts
+  the corresponding fundamental-weight coordinate.
+* {forward}`TauCeti.DynkinType.simpleIndex_B`,
+  {forward (full := TauCeti.DynkinType.simpleIndex_F4)}`simpleIndex_F4` and
+  {forward (full := TauCeti.DynkinType.simpleIndex_G2)}`simpleIndex_G2`: the simple-root index of
+  the dispatcher is the type-$`B` simple-root index
+  {forward_lean (ns := TauCeti.DynkinType)}`typeBSimpleIndex`, resp. the first four
+  ({lean}`Fin.castAdd 44`) and two ({lean}`Fin.castAdd 10`) root indices of the $`F_4` and $`G_2`
+  modules, for the three families carrying a special isogeny.
+* {forward}`TauCeti.DynkinType.g2_root_add_iff` and
+  {forward}`TauCeti.DynkinType.root_castAdd_eq_add_g2`: root sums in the assembled $`G_2` datum, and
+  the additive relations among its first six (positive) roots.
 
 ## References
 
-The family data and numbering follow N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*,
-Plates I--IX, and J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+The family data and numbering follow N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_,
+Plates I--IX, and J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 Chapter 11.
 -/
 
@@ -80,9 +95,9 @@ noncomputable section
 
 /-- The pinned simply connected root datum attached to a valid Dynkin type.
 
-This is a definition by cases into the nine explicit family data. The validity proof is used only
-by the type `D` construction, whose coordinate model requires `4 ≤ n`; the other family models are
-defined at every rank, while validity controls which of them enter the classification list. -/
+This is a definition by cases into the nine explicit family data. The validity proof is used only by
+the type {name}`D` construction, whose coordinate model requires $`4 \le n`; the other family models
+are defined at every rank, while validity controls which of them enter the classification list. -/
 def simplyConnectedRootDatum (t : DynkinType) (ht : t.Valid) :
     RootDatum (Fin t.numRoots) (Fin t.rank → ℤ) (Fin t.rank → ℤ) :=
   match t with
@@ -96,8 +111,8 @@ def simplyConnectedRootDatum (t : DynkinType) (ht : t.Valid) :
   | .F4 => f4SimplyConnectedRootDatum
   | .G2 => g2SimplyConnectedRootDatum
 
-/-- The Bourbaki-numbered base of `simplyConnectedRootDatum`, supported on its first `t.rank`
-root indices. -/
+/-- The Bourbaki-numbered base of {name}`simplyConnectedRootDatum`, supported on its first
+{lean}`t.rank` root indices. -/
 def simplyConnectedBase (t : DynkinType) (ht : t.Valid) :
     (t.simplyConnectedRootDatum ht).Base :=
   match t with
@@ -148,9 +163,9 @@ theorem g2_root_add_iff {ht : G2.Valid} (i j k : Fin G2.numRoots) :
   simp +instances only [simplyConnectedRootDatum_G2, g2SimplyConnectedRootDatum_root,
     rank, numRoots]
 
-/-- **Additive relations among the positive roots of `G₂`.** Writing `rₖ` for the root at index
-`k` of the native root table: `r₂ = r₀ + r₁`, `r₃ = r₀ + r₂`, `r₄ = r₀ + r₃`, `r₅ = r₃ + r₂` and
-`r₅ = r₁ + r₄`. -/
+/-- *Additive relations among the positive roots of $`G_2`.* Writing $`r_k` for the root at index
+$`k` of the native root table: $`r_2 = r_0 + r_1`, $`r_3 = r_0 + r_2`, $`r_4 = r_0 + r_3`,
+$`r_5 = r_3 + r_2` and $`r_5 = r_1 + r_4`. -/
 theorem root_castAdd_eq_add_g2 (ht : G2.Valid) :
     (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 2) =
         (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 0) +
@@ -211,7 +226,7 @@ theorem root_castAdd_eq_add_g2 (ht : G2.Valid) :
 
 /-! ## The uniform Bourbaki pinning -/
 
-/-- The index of the `i`-th Bourbaki simple root in the pinned root enumeration. -/
+/-- The index of the {lean}`i`-th Bourbaki simple root in the pinned root enumeration. -/
 def simpleIndex (t : DynkinType) (ht : t.Valid) (i : Fin t.rank) : Fin t.numRoots :=
   Fin.castLE (rank_le_numRoots ht) i
 
@@ -228,10 +243,10 @@ theorem simpleIndex_injective (t : DynkinType) (ht : t.Valid) :
     t.simpleIndex ht i = t.simpleIndex ht j ↔ i = j :=
   (t.simpleIndex_injective ht).eq_iff
 
-/-! The families `A` to `E₈` each enumerate their own roots and name their own simple-root index.
-The equations below identify the dispatcher with those names, so a statement proved for one family
-about its own index transfers to the uniform one. The `F₄` and `G₂` modules name no such index;
-for them the equations give the dispatcher index as `Fin.castAdd`. -/
+/-! The families {name}`A` to $`E_8` each enumerate their own roots and name their own simple-root
+index. The equations below identify the dispatcher with those names, so a statement proved for one
+family about its own index transfers to the uniform one. The $`F_4` and $`G_2` modules name no such
+index; for them the equations give the dispatcher index as {name}`Fin.castAdd`. -/
 
 /-- The type A dispatcher uses the existing type A simple-root index. -/
 @[simp] theorem simpleIndex_A (n : ℕ) (ht : (A n).Valid) (i : Fin n) :
@@ -240,7 +255,8 @@ for them the equations give the dispatcher index as `Fin.castAdd`. -/
   rw [typeASimpleIndex_val]
   exact val_simpleIndex (A n) ht i
 
-/-- The simple-root index of the dispatcher at type `B n` is type `B`'s own simple-root index. -/
+/-- The simple-root index of the dispatcher at type {lean}`B n` is type {name}`B`'s own simple-root
+index. -/
 @[simp] theorem simpleIndex_B (n : ℕ) (ht : (B n).Valid) (i : Fin n) :
     (B n).simpleIndex ht i = typeBSimpleIndex n i := by
   apply Fin.ext
@@ -277,13 +293,13 @@ private theorem simpleIndex_E8 (ht : E8.Valid) (i : Fin 8) :
   rw [e8SimpleIndex_val]
   exact val_simpleIndex E8 ht i
 
-/-- The simple-root index of the dispatcher at type `F₄` is the first four root indices of the `F₄`
-module, `Fin.castAdd 44`. -/
+/-- The simple-root index of the dispatcher at type $`F_4` is the first four root indices of the
+$`F_4` module, {lean}`Fin.castAdd 44`. -/
 @[simp] theorem simpleIndex_F4 (ht : F4.Valid) (i : Fin 4) :
     F4.simpleIndex ht i = Fin.castAdd 44 i := Fin.ext rfl
 
-/-- The simple-root index of the dispatcher at type `G₂` is the first two root indices of the `G₂`
-module, `Fin.castAdd 10`. -/
+/-- The simple-root index of the dispatcher at type $`G_2` is the first two root indices of the
+$`G_2` module, {lean}`Fin.castAdd 10`. -/
 @[simp] theorem simpleIndex_G2 (ht : G2.Valid) (i : Fin 2) :
     G2.simpleIndex ht i = Fin.castAdd 10 i := Fin.ext rfl
 
@@ -324,7 +340,7 @@ module, `Fin.castAdd 10`. -/
     | exact root_typeDSimpleIndex _ _ | exact root_e6SimpleIndex _ | exact root_e7SimpleIndex _
     | exact root_e8SimpleIndex _ | exact f4Root_castAdd _ | exact g2Root_castAdd _
 
-/-- The pinned base is supported exactly on the first `t.rank` root indices. -/
+/-- The pinned base is supported exactly on the first {lean}`t.rank` root indices. -/
 @[simp] theorem mem_support_simplyConnectedBase (t : DynkinType) (ht : t.Valid)
     {k : Fin t.numRoots} :
     k ∈ (t.simplyConnectedBase ht).support ↔ (k : ℕ) < t.rank := by
@@ -388,7 +404,7 @@ theorem card_support_simplyConnectedBase (t : DynkinType) (ht : t.Valid) :
   rw [← Fintype.card_coe,
     ← Fintype.card_congr (t.simpleSupportEquivSimplyConnectedBase ht), Fintype.card_fin]
 
-/-- **The pinned pairing is the dot product** of the fundamental-weight and simple-coroot
+/-- *The pinned pairing is the dot product* of the fundamental-weight and simple-coroot
 coordinates, uniformly in the Dynkin type. -/
 theorem toLinearMap_simplyConnectedRootDatum_apply_apply (t : DynkinType) (ht : t.Valid)
     (x y : Fin t.rank → ℤ) :
@@ -429,26 +445,29 @@ theorem toLinearMap_simplyConnectedRootDatum_apply_apply (t : DynkinType) (ht : 
 /-- Evaluation of a coroot functional of the pinned datum on a weight is the dot product with the
 corresponding coroot vector.
 
-Not a `simp` lemma: `RootPairing.coroot'` is an abbreviation for a `LinearMap.flip`, so `simp`
-rewrites the left-hand side with `LinearMap.flip_apply` before this could fire. -/
+Not a {tactic}`simp` lemma: {name}`RootPairing.coroot'` is an abbreviation for a
+{name}`LinearMap.flip`, so {tactic}`simp` rewrites the left-hand side with
+{name}`LinearMap.flip_apply` before this could fire. -/
 theorem coroot'_simplyConnectedRootDatum_apply (t : DynkinType) (ht : t.Valid)
     (k : Fin t.numRoots) (mu : Fin t.rank → ℤ) :
     (t.simplyConnectedRootDatum ht).coroot' k mu =
       mu ⬝ᵥ (t.simplyConnectedRootDatum ht).coroot k := by
   rw [LinearMap.flip_apply, t.toLinearMap_simplyConnectedRootDatum_apply_apply ht]
 
-/-- Evaluation at the `i`-th simple coroot extracts the `i`-th fundamental-weight coordinate.
+/-- Evaluation at the {lean}`i`-th simple coroot extracts the {lean}`i`-th fundamental-weight
+coordinate.
 
-Not a `simp` lemma: `RootPairing.coroot'` is an abbreviation for a `LinearMap.flip`, so `simp`
-rewrites the left-hand side with `LinearMap.flip_apply` before this could fire. -/
+Not a {tactic}`simp` lemma: {name}`RootPairing.coroot'` is an abbreviation for a
+{name}`LinearMap.flip`, so {tactic}`simp` rewrites the left-hand side with
+{name}`LinearMap.flip_apply` before this could fire. -/
 theorem coroot'_simpleIndex_apply (t : DynkinType) (ht : t.Valid)
     (i : Fin t.rank) (mu : Fin t.rank → ℤ) :
     (t.simplyConnectedRootDatum ht).coroot' (t.simpleIndex ht i) mu = mu i := by
   rw [t.coroot'_simplyConnectedRootDatum_apply ht, t.coroot_simpleIndex ht,
     dotProduct_single, mul_one]
 
-/-- **The Cartan integers of the pinned datum at the simple indices are the entries of its
-Bourbaki-numbered Cartan matrix.** The simple root is a row of the Cartan matrix and the simple
+/-- *The Cartan integers of the pinned datum at the simple indices are the entries of its
+Bourbaki-numbered Cartan matrix.* The simple root is a row of the Cartan matrix and the simple
 coroot is a standard basis vector, so the dot product picks out one entry. -/
 @[simp] theorem pairing_simpleIndex (t : DynkinType) (ht : t.Valid) (i j : Fin t.rank) :
     (t.simplyConnectedRootDatum ht).pairing (t.simpleIndex ht i) (t.simpleIndex ht j) =
@@ -456,18 +475,19 @@ coroot is a standard basis vector, so the dot product picks out one entry. -/
   rw [← RootPairing.root_coroot_eq_pairing, toLinearMap_simplyConnectedRootDatum_apply_apply,
     root_simpleIndex, coroot_simpleIndex, dotProduct_single, mul_one]
 
-/-- The integral form of `TauCeti.DynkinType.pairing_simpleIndex`.
+/-- The integral form of {name}`TauCeti.DynkinType.pairing_simpleIndex`.
 
-The priority makes this specialized rule fire before `RootPairing.pairingIn_eq_pairing` when
-`TauCeti.LinearAlgebra.RootSystem.PairingInvariance` is also imported. -/
+The priority makes this specialized rule fire before
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.PairingInvariance")}`RootPairing.pairingIn_eq_pairing`
+when {module}`TauCeti.LinearAlgebra.RootSystem.PairingInvariance` is also imported. -/
 @[simp 1100] theorem pairingIn_simpleIndex (t : DynkinType) (ht : t.Valid) (i j : Fin t.rank) :
     (t.simplyConnectedRootDatum ht).pairingIn ℤ (t.simpleIndex ht i) (t.simpleIndex ht j) =
       t.cartanMatrix i j := by
   simpa using (t.simplyConnectedRootDatum ht).algebraMap_pairingIn ℤ (t.simpleIndex ht i)
     (t.simpleIndex ht j) |>.trans (pairing_simpleIndex t ht i j)
 
-/-- The root string of one simple root through another starts at the latter: `α_j - α_i` is not
-a root. -/
+/-- The root string of one simple root through another starts at the latter: $`\alpha_j - \alpha_i`
+is not a root. -/
 @[simp]
 theorem chainBotCoeff_simpleIndex {t : DynkinType} {ht : t.Valid} (i j : Fin t.rank) :
     (t.simplyConnectedRootDatum ht).chainBotCoeff (t.simpleIndex ht i) (t.simpleIndex ht j) =
@@ -478,8 +498,9 @@ theorem chainBotCoeff_simpleIndex {t : DynkinType} {ht : t.Valid} (i j : Fin t.r
   rwa [coe_simpleSupportEquivSimplyConnectedBase_apply,
     coe_simpleSupportEquivSimplyConnectedBase_apply] at h
 
-/-- **Root strings through simple roots.** For distinct nodes `i` and `j`, the vector
-`α_j + n α_i` is a root exactly when `n ≤ -⟨α_j, α_i^∨⟩`. -/
+/-- *Root strings through simple roots.* For distinct nodes {lean}`i` and {lean}`j`, the vector
+$`\alpha_j + n \alpha_i` is a root exactly when $`n \le -\langle \alpha_j, \alpha_i^\vee \rangle`.
+-/
 theorem root_simpleIndex_add_nsmul_mem_range_iff {t : DynkinType} {ht : t.Valid}
     {i j : Fin t.rank} (hij : i ≠ j) (n : ℕ) :
     (t.simplyConnectedRootDatum ht).root (t.simpleIndex ht j) +
@@ -494,8 +515,8 @@ theorem root_simpleIndex_add_nsmul_mem_range_iff {t : DynkinType} {ht : t.Valid}
   simp only [coe_simpleSupportEquivSimplyConnectedBase_apply, pairingIn_simpleIndex] at hli htop
   rw [RootPairing.root_add_nsmul_mem_range_iff_le_chainTopCoeff hli, ← htop, Nat.cast_le]
 
-/-- The reflection of the simple root `α_j` in the simple root `α_i` is
-`α_j - ⟨α_j, α_i^∨⟩ α_i`. -/
+/-- The reflection of the simple root $`\alpha_j` in the simple root $`\alpha_i` is
+$`\alpha_j - \langle \alpha_j, \alpha_i^\vee \rangle \alpha_i`. -/
 theorem root_reflectionPerm_simpleIndex_simpleIndex {t : DynkinType} {ht : t.Valid}
     (i j : Fin t.rank) :
     (t.simplyConnectedRootDatum ht).root
@@ -507,9 +528,9 @@ theorem root_reflectionPerm_simpleIndex_simpleIndex {t : DynkinType} {ht : t.Val
 
 /-! ## Uniform theorems -/
 
-/-- The pinned datum has Cartan type `t`: its base Cartan matrix agrees with the standard one after
-a relabelling of the support. The entrywise Bourbaki pinning is given by `root_simpleIndex` and
-`coroot_simpleIndex`. -/
+/-- The pinned datum has Cartan type {lean}`t`: its base Cartan matrix agrees with the standard one
+after a relabelling of the support. The entrywise Bourbaki pinning is given by
+{name}`root_simpleIndex` and {name}`coroot_simpleIndex`. -/
 theorem hasCartanType_simplyConnectedRootDatum (t : DynkinType) (ht : t.Valid) :
     HasCartanType (t.simplyConnectedRootDatum ht) (t.simplyConnectedBase ht) t := by
   cases t with

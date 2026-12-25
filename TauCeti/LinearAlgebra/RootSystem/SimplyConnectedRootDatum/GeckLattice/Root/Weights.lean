@@ -8,20 +8,23 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.AdjointWeight
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.BaseChange
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint characters of the integral Geck root vectors
 
-The normalized differentials of the `2 · rank` numbered root subgroups of the integral Geck
-carrier of a valid Dynkin type are eigenvectors for its weight torus. The eigencharacters are the
-integral signed simple roots `TauCeti.DynkinType.rootGeneratorWeight`, the Bourbaki rows of the
-Cartan matrix and their negatives, not their reductions modulo the characteristic of a value
-ring, so opposite roots stay distinct in characteristic two. The adjoint-action equation holds
-with values in every commutative ring, including nonreduced rings, without a smoothness assumption
-on the carrier.
+The normalized differentials of the $`2 \cdot \operatorname{rank}` numbered root subgroups of the
+integral Geck carrier of a valid Dynkin type are eigenvectors for its weight torus. The
+eigencharacters are the integral signed simple roots {name}`TauCeti.DynkinType.rootGeneratorWeight`,
+the Bourbaki rows of the Cartan matrix and their negatives, not their reductions modulo the
+characteristic of a value ring, so opposite roots stay distinct in characteristic two. The
+adjoint-action equation holds with values in every commutative ring, including nonreduced rings,
+without a smoothness assumption on the carrier.
 
 When the integral augmentation cotangent module is projective, the same vectors, transported
-through `Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
+through {name}`Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
 spaces, and those characters are nontrivial adjoint weights. This is the weight compatibility of
 the normalized differentials used in a pinning. It does not prove cotangent projectivity, that the
 root lines exhaust their weight spaces, maximality of the torus, or the existence of a Borel
@@ -31,28 +34,29 @@ module.
 
 ## Main results
 
-* `TauCeti.DynkinType.adDerivation_geckWeightTorus_geckRootVector`: torus points act on each
-  normalized root differential through its signed simple-root character.
-* `TauCeti.DynkinType.mem_adjointWeightSpace_geckWeightTorus_iff`: the integral carrier's
+* {forward}`TauCeti.DynkinType.adDerivation_geckWeightTorus_geckRootVector`: torus points act on
+  each normalized root differential through its signed simple-root character.
+* {forward}`TauCeti.DynkinType.mem_adjointWeightSpace_geckWeightTorus_iff`: the integral carrier's
   adjoint weight-space criterion in matrix coordinates, assuming cotangent projectivity.
-* `TauCeti.DynkinType.geckRootVector_mem_adjointWeightSpace`: the normalized root differentials,
-  viewed in the cotangent dual, have their prescribed adjoint weights.
-* `TauCeti.DynkinType.rootGeneratorWeight_mem_nontrivialAdjointWeights_geckWeightTorus`: every
-  signed simple root is a nontrivial adjoint weight.
+* {forward}`TauCeti.DynkinType.geckRootVector_mem_adjointWeightSpace`: the normalized root
+  differentials, viewed in the cotangent dual, have their prescribed adjoint weights.
+* {forward}`TauCeti.DynkinType.rootGeneratorWeight_mem_nontrivialAdjointWeights_geckWeightTorus`:
+  every signed simple root is a nontrivial adjoint weight.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
 The Geck carrier is a Kostant toral closure, so these statements specialize the generic
 adjoint-weight layer of
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.AdjointWeight`;
-the weight-space interpretation is `TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`.
-The interface follows the type-`D` spin carrier in
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Weights`.
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.AdjointWeight`;
+the weight-space interpretation is
+{name}`TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`. The interface follows the
+type-$`D` spin carrier in
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Weights`.
 -/
 
 public section

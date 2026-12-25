@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bourbaki coordinate model of type `E₈`
+# The Bourbaki coordinate model of type $`E_8`
 
-The simple roots of type `E₈` have half-integral coordinates in the orthonormal basis
-`ε₁, ..., ε₈` of Bourbaki's Plate VII, so the table recorded here is twice them: row `i` of
-`TauCeti.DynkinType.e8DoubledSimpleRoot` is twice the `i`-th simple root, which makes all entries
-integers. `E₈` being simply laced, the same rows are twice the simple coroots.
+The simple roots of type $`E_8` have half-integral coordinates in the orthonormal basis
+$`\varepsilon_1, \ldots, \varepsilon_8` of Bourbaki's Plate VII, so the table recorded here is twice
+them: row $`i` of {forward}`TauCeti.DynkinType.e8DoubledSimpleRoot` is twice the $`i`-th simple
+root, which makes all entries integers. $`E_8` being simply laced, the same rows are twice the
+simple coroots.
 
-This is the single coordinate model of type `E₈` in the library, and it is integral so that its
+This is the single coordinate model of type $`E_8` in the library, and it is integral so that its
 consumers can read what they need off it: the finite-type proof
-`TauCeti.DynkinType.isFiniteType_cartanMatrix_E8` scales it back by one half over `ℚ`, the
-completeness of the coroot enumeration in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice` uses it as it stands, the
-doubling being exactly what makes the Euclidean lattice `2 · Γ₈` there integral, and
-`TauCeti.IntegralLattice.e8GlueRoot` halves it back into the Conway--Sloane model of `D₈`.
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin")}`TauCeti.DynkinType.isFiniteType_cartanMatrix_E8`
+scales it back by one half over $`\mathbb{Q}`, the completeness of the coroot enumeration in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice` uses it as
+it stands, the doubling being exactly what makes the Euclidean lattice $`2 \cdot \Gamma_8` there
+integral, and
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry")}`TauCeti.IntegralLattice.e8GlueRoot`
+halves it back into the Conway--Sloane model of $`D_8`.
 
-Three properties of the table are recorded, all checked by `decide`: the Gram matrix of the rows is
-four times the `E₈` Cartan matrix, the factor four coming from the doubling, and the rows satisfy
-the two congruences describing `2 · Γ₈`, namely that the entries of a row agree modulo two and that
-its coordinate sum is divisible by four. The Gram identity is also stated entrywise, as a sum over
-coordinates, since that is the form its consumers rewrite with.
+Three properties of the table are recorded, all checked by {name}`decide`: the Gram matrix of the
+rows is four times the $`E_8` Cartan matrix, the factor four coming from the doubling, and the rows
+satisfy the two congruences describing $`2 \cdot \Gamma_8`, namely that the entries of a row agree
+modulo two and that its coordinate sum is divisible by four. The Gram identity is also stated
+entrywise, as a sum over coordinates, since that is the form its consumers rewrite with.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.e8DoubledSimpleRoot`
+* {forward}`TauCeti.DynkinType.e8DoubledSimpleRoot`
 
 ## References
 
-The coordinates and the node numbering are Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*,
-Plate VII. See also Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+The coordinates and the node numbering are Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_,
+Plate VII. See also Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 Chapter 11.
 -/
 
@@ -48,7 +54,7 @@ open _root_.Matrix
 
 namespace DynkinType
 
-/-- The doubled Bourbaki simple roots of type `E₈`: row `i` is twice the `i`-th simple root of
+/-- The doubled Bourbaki simple roots of type $`E_8`: row $`i` is twice the $`i`-th simple root of
 Plate VII, in the orthonormal coordinates of the model, so that all entries are integers. -/
 def e8DoubledSimpleRoot : Matrix (Fin 8) (Fin 8) ℤ :=
   !![ 1, -1, -1, -1, -1, -1, -1,  1;
@@ -60,13 +66,13 @@ def e8DoubledSimpleRoot : Matrix (Fin 8) (Fin 8) ℤ :=
       0,  0,  0,  0, -2,  2,  0,  0;
       0,  0,  0,  0,  0, -2,  2,  0]
 
-/-- The doubled simple roots have the `E₈` Cartan matrix as their Gram matrix, up to the factor
+/-- The doubled simple roots have the $`E_8` Cartan matrix as their Gram matrix, up to the factor
 four that doubling introduces. -/
 lemma e8DoubledSimpleRoot_mul_transpose :
     e8DoubledSimpleRoot * e8DoubledSimpleRootᵀ = (4 : ℤ) • CartanMatrix.E 8 := by decide
 
-/-- The Gram identity entrywise: the standard dot product of the `i`-th and `j`-th doubled simple
-roots is four times the `(i, j)` entry of the `E₈` Cartan matrix. -/
+/-- The Gram identity entrywise: the standard dot product of the {lean}`i`-th and {lean}`j`-th
+doubled simple roots is four times the $`(i, j)` entry of the $`E_8` Cartan matrix. -/
 theorem sum_e8DoubledSimpleRoot_mul_e8DoubledSimpleRoot (i j : Fin 8) :
     ∑ k, e8DoubledSimpleRoot i k * e8DoubledSimpleRoot j k = 4 * CartanMatrix.E 8 i j := by
   have h := congrFun (congrFun e8DoubledSimpleRoot_mul_transpose i) j

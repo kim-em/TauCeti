@@ -8,42 +8,50 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 public import Mathlib.LinearAlgebra.RootSystem.RootPositive
 public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalisation of an invariant form against the coroots
 
-Mathlib's `RootPairing.InvariantForm.two_mul_apply_root_root` computes an invariant form on two
-roots through the Cartan integers: `2 ⟨αᵢ, αⱼ⟩ = ⟨αᵢ, αⱼ^∨⟩ ⟨αⱼ, αⱼ⟩`. Nothing in that argument
-uses that the first argument is a root, and this file records the identity for an arbitrary
-vector of the weight space:
+Mathlib's {name}`RootPairing.InvariantForm.two_mul_apply_root_root` computes an invariant form on
+two roots through the Cartan integers:
+$`2 \langle \alpha_i, \alpha_j \rangle = \langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_j \rangle`.
+Nothing in that argument uses that the first argument is a root, and this file records the identity
+for an arbitrary vector of the weight space:
 
-`2 ⟨x, α⟩ = ⟨x, α^∨⟩ ⟨α, α⟩`,
+$`2 \langle x, \alpha \rangle = \langle x, \alpha^\vee \rangle \langle \alpha, \alpha \rangle`,
 
-that is, the coroot `α^∨` is `2α / ⟨α, α⟩` under the identification of weights and coweights that
-the form provides. It converts any expression in the pairings `⟨x, α⟩` of an invariant form into
-one in the coroot values `⟨x, α^∨⟩`, which is how the Weyl dimension formula passes from the
-form in which it is proved to its division-free integer statement.
+that is, the coroot $`\alpha^\vee` is $`2\alpha / \langle\alpha, \alpha\rangle` under the
+identification of weights and coweights that the form provides. It converts any expression in the
+pairings $`\langle x, \alpha\rangle` of an invariant form into one in the coroot values
+$`\langle x, \alpha^\vee \rangle`, which is how the Weyl dimension formula passes from the form in
+which it is proved to its division-free integer statement.
 
-The identity also controls vectors of equal length that differ by a natural combination of
-roots: expanding `⟨y - x, y - x⟩` for `⟨x, x⟩ = ⟨y, y⟩` shows that some root occurring in
-`y - x` has negative coroot value on `x`. For minuscule weights this is the existence of a raising
-step towards a higher weight.
+The identity also controls vectors of equal length that differ by a natural combination of roots:
+expanding $`\langle y - x, y - x\rangle` for $`\langle x, x\rangle = \langle y, y\rangle` shows that
+some root occurring in $`y - x` has negative coroot value on $`x`. For minuscule weights this is the
+existence of a raising step towards a higher weight.
 
 ## Main results
 
-* `RootPairing.InvariantForm.form_root_add_root_self`: the squared length of a sum of two roots.
-* `RootPairing.InvariantForm.apply_weylGroup_smul_left` and
-  `RootPairing.rootForm_weylGroup_smul_left`: moving a Weyl group element across an invariant
-  form, respectively across the canonical root form.
-* `RootPairing.InvariantForm.two_mul_apply_root`: `2 ⟨x, α⟩ = ⟨x, α^∨⟩ ⟨α, α⟩` for every `x`.
-* `RootPairing.InvariantForm.exists_pos_and_coroot'_neg_of_apply_self_eq`: if `x` and `y` have
-  equal length and `y - x`, of positive length, is a nonnegative combination of roots of
-  nonnegative length, some root with positive coefficient has negative coroot value on `x`.
-* `RootPairing.InvariantForm.apply_self_eq_of_forall_exists_foldl`: vectors reached from one
-  another by reflections have equal length.
-* `RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum`: iterating such raising steps joins two
-  vectors of an injective family of equal length whose difference is a natural combination of
+* {forward}`RootPairing.InvariantForm.form_root_add_root_self`: the squared length of a sum of two
   roots.
+* {forward}`RootPairing.InvariantForm.apply_weylGroup_smul_left` and
+  {forward}`RootPairing.rootForm_weylGroup_smul_left`: moving a Weyl group element across an
+  invariant form, respectively across the canonical root form.
+* {forward}`RootPairing.InvariantForm.two_mul_apply_root`:
+  $`2 \langle x, \alpha \rangle = \langle x, \alpha^\vee \rangle \langle \alpha, \alpha \rangle` for
+  every $`x`.
+* {forward}`RootPairing.InvariantForm.exists_pos_and_coroot'_neg_of_apply_self_eq`: if $`x` and $`y`
+  have equal length and $`y - x`, of positive length, is a nonnegative combination of roots of
+  nonnegative length, some root with positive coefficient has negative coroot value on $`x`.
+* {forward}`RootPairing.InvariantForm.apply_self_eq_of_forall_exists_foldl`: vectors reached from
+  one another by reflections have equal length.
+* {forward}`RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum`: iterating such raising steps
+  joins two vectors of an injective family of equal length whose difference is a natural combination
+  of roots.
 -/
 
 public section
@@ -53,9 +61,10 @@ namespace RootPairing.InvariantForm
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N} (B : P.InvariantForm)
 
-/-- **The normalisation of an invariant form against a coroot**: `2 ⟨x, α⟩ = ⟨x, α^∨⟩ ⟨α, α⟩`
-for every vector `x` of the weight space. This extends
-`RootPairing.InvariantForm.two_mul_apply_root_root` from the roots to all of `M`. -/
+/-- *The normalisation of an invariant form against a coroot*:
+$`2 \langle x, \alpha \rangle = \langle x, \alpha^\vee \rangle \langle \alpha, \alpha \rangle` for
+every vector {lean}`x` of the weight space. This extends
+{name}`RootPairing.InvariantForm.two_mul_apply_root_root` from the roots to all of {lean}`M`. -/
 theorem two_mul_apply_root (x : M) (j : ι) :
     2 * B.form x (P.root j) = P.coroot' j x * B.form (P.root j) (P.root j) := by
   -- The reflection in `α := P.root j` preserves the form, sends `x` to `x - ⟨x, α^∨⟩ α` and `α`
@@ -65,10 +74,10 @@ theorem two_mul_apply_root (x : M) (j : ι) :
     map_neg, smul_eq_mul] at h
   linear_combination -h
 
-/-- **A raising root between vectors of the same length.** Let `x` and `y` have the same length
-for an invariant form, and let `y - x`, of positive length, be a nonnegative combination
-`∑ j ∈ s, c j • α_{f j}` of roots `α_{f j}` of nonnegative length. Then some root `α_{f j}` with
-`c j > 0` has negative coroot value on `x`. -/
+/-- *A raising root between vectors of the same length.* Let {lean}`x` and {lean}`y` have the same
+length for an invariant form, and let $`y - x`, of positive length, be a nonnegative combination
+$`\sum_{j \in s} c(j) \cdot \alpha_{f j}` of roots $`\alpha_{f j}` of nonnegative length. Then some
+root $`\alpha_{f j}` with $`c(j) > 0` has negative coroot value on {lean}`x`. -/
 theorem exists_pos_and_coroot'_neg_of_apply_self_eq [LinearOrder R] [IsStrictOrderedRing R]
     {x y : M} (hxy : B.form x x = B.form y y) (hpos : 0 < B.form (y - x) (y - x))
     {κ : Type*} {s : Finset κ} {f : κ → ι} {c : κ → R} (hc : ∀ j ∈ s, 0 ≤ c j)
@@ -89,9 +98,9 @@ theorem exists_pos_and_coroot'_neg_of_apply_self_eq [LinearOrder R] [IsStrictOrd
   · simp [← hcj]
   · exact mul_nonneg hcj.le (mul_nonneg (hnonneg j hj hcj) (hroot j hj))
 
-/-- **Equal length along a reflection orbit.** Let `s i` act on the indices of a family `μ` by
-lifting the reflection in `α_{e i}`. If every index is reached from `a₀` by successively applying
-the `s i`, all vectors `μ a` have the same length. -/
+/-- *Equal length along a reflection orbit.* Let $`s(i)` act on the indices of a family {lean}`μ` by
+lifting the reflection in $`\alpha_{e i}`. If every index is reached from {lean}`a₀` by successively
+applying the $`s(i)`, all vectors {lean}`μ a` have the same length. -/
 theorem apply_self_eq_of_forall_exists_foldl {X κ : Type*} {μ : X → M} {e : κ → ι}
     {s : κ → X → X} (hs : ∀ i a, P.reflection (e i) (μ a) = μ (s i a)) {a₀ : X}
     (h : ∀ a, ∃ l : List κ, l.foldl (fun b i ↦ s i b) a₀ = a) (a b : X) :
@@ -106,11 +115,12 @@ theorem apply_self_eq_of_forall_exists_foldl {X κ : Type*} {μ : X → M} {e : 
   obtain ⟨l', rfl⟩ := h b
   rw [hfold, hfold]
 
-/-- **Raising paths between vectors of equal length.** Let `μ` be an injective family of vectors of
-equal length for an invariant form that is positive on the nonzero vectors of the root span.
-Suppose that whenever a root `α_{f j}` has negative coroot value on `μ a`, an `r`-step leads from
-`a` to an index `a'` with `μ a' = μ a + α_{f j}`. Then `r`-paths lead from `a` to every `b` for
-which `μ b - μ a` is a natural combination of the roots `α_{f j}`. -/
+/-- *Raising paths between vectors of equal length.* Let {lean}`μ` be an injective family of vectors
+of equal length for an invariant form that is positive on the nonzero vectors of the root span.
+Suppose that whenever a root $`\alpha_{f j}` has negative coroot value on {lean}`μ a`, an
+{lean}`r`-step leads from {lean}`a` to an index $`a'` with $`\mu a' = \mu a + \alpha_{f j}`. Then
+{lean}`r`-paths lead from {lean}`a` to every {lean}`b` for which {lean}`μ b - μ a` is a natural
+combination of the roots $`\alpha_{f j}`. -/
 theorem reflTransGen_of_sub_eq_sum [LinearOrder R] [IsStrictOrderedRing R]
     (hpos : ∀ v ∈ P.rootSpan R, v ≠ 0 → 0 < B.form v v)
     {X : Type*} {μ : X → M} (hμ : Function.Injective μ)
@@ -159,8 +169,8 @@ theorem form_root_add_root_self (i j : ι) :
   simp only [map_add, LinearMap.add_apply]
   linear_combination hcross - hsym
 
-/-- An invariant form moves a Weyl group element `g` from its first argument to its second as
-`g⁻¹`. -/
+/-- An invariant form moves a Weyl group element {lean}`g` from its first argument to its second as
+$`g^{-1}`. -/
 theorem apply_weylGroup_smul_left (g : P.weylGroup) (u v : M) :
     B.form (g • u) v = B.form u (g⁻¹ • v) := by
   rw [← InvariantForm.apply_weylGroup_smul P (B := B) g u (g⁻¹ • v), smul_inv_smul]
@@ -172,8 +182,8 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N}
 
-/-- The canonical root form moves a Weyl group element `g` across its arguments as `g⁻¹`,
-exchanging them: `(g u, v) = (g⁻¹ v, u)`. -/
+/-- The canonical root form moves a Weyl group element {lean}`g` across its arguments as $`g^{-1}`,
+exchanging them: $`(g u, v) = (g^{-1} v, u)`. -/
 theorem rootForm_weylGroup_smul_left [Fintype ι] [P.IsAnisotropic] (g : P.weylGroup) (u v : M) :
     P.RootForm (g • u) v = P.RootForm (g⁻¹ • v) u :=
   (P.toInvariantForm.apply_weylGroup_smul_left g u v).trans (P.rootForm_symmetric.eq _ _)

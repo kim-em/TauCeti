@@ -15,66 +15,74 @@ import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Dominance
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Positive
 import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Chamber
 import TauCeti.LinearAlgebra.RootSystem.Stembridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant Stembridge step by orbit sums
 
-Let `b` be a base of a finite crystallographic root pairing `P` over a linearly ordered commutative
-ring, and let `σ` be an automorphism of `P` permuting the simple roots. Stembridge's lemma
-(`RootPairing.stembridge_step`) climbs from a dominant weight `λ` to a dominant weight `μ` above it
-in the integral root order by a single positive root. When `λ` and `μ` are fixed by `σ`, one wants
-a `σ`-fixed step. This file shows that the distinct orbit sum `β = ∑_{j ∈ O} αⱼ` of a suitably
-chosen orbit `O` of positive roots works: `λ + β` is dominant and `μ - (λ + β)` is still a natural
-combination of simple roots (`RootPairing.OrbitSumRealization.invariant_step`).
+Let $`b` be a base of a finite crystallographic root pairing $`P` over a linearly ordered
+commutative ring, and let $`\sigma` be an automorphism of $`P` permuting the simple roots.
+Stembridge's lemma ({name}`RootPairing.stembridge_step`) climbs from a dominant weight $`\lambda` to
+a dominant weight $`\mu` above it in the integral root order by a single positive root. When
+$`\lambda` and $`\mu` are fixed by $`\sigma`, one wants a $`\sigma`-fixed step. This file shows that
+the distinct orbit sum $`\beta = \sum_{j \in O} \alpha_j` of a suitably chosen orbit $`O` of
+positive roots works: $`\lambda + \beta` is dominant and $`\mu - (\lambda + \beta)` is still a
+natural combination of simple roots ({forward}`RootPairing.OrbitSumRealization.invariant_step`).
 
-The orbit has to be chosen. In `D₄`, with central node `2` and triality permuting the outer nodes
-`1, 3, 4`, take `λ = 2ρ` and `μ = λ + θ` for the highest root `θ = α₁ + 2α₂ + α₃ + α₄`. Each
-translate of `α₁ + α₂` is a valid ordinary step from `λ` towards `μ`, but their orbit sum
-`α₁ + 3α₂ + α₃ + α₄` is not below `θ` in the integral root order; the fixed root `θ` is a valid
-invariant step.
+The orbit has to be chosen. In $`D_4`, with central node $`2` and triality permuting the outer nodes
+$`1, 3, 4`, take $`\lambda = 2\rho` and $`\mu = \lambda + \theta` for the highest root
+$`\theta = \alpha_1 + 2\alpha_2 + \alpha_3 + \alpha_4`. Each translate of $`\alpha_1 + \alpha_2` is
+a valid ordinary step from $`\lambda` towards $`\mu`, but their orbit sum
+$`\alpha_1 + 3\alpha_2 + \alpha_3 + \alpha_4` is not below $`\theta` in the integral root order; the
+fixed root $`\theta` is a valid invariant step.
 
-The proof passes to the fold. For any orbit-sum realization `F` of `(P, b, σ)`, a fixed weight is
-dominant for `b` exactly when it is dominant for `F.base`
-(`RootPairing.OrbitSumRealization.coe_mem_dominantChamber_iff`), and a fixed vector lies in the
-positive root monoid of `b` exactly when it lies in that of `F.base`
-(`RootPairing.OrbitSumRealization.coe_mem_posRootCone_iff`). Stembridge's lemma in the folded root
-pairing gives a positive folded root, and a positive folded root is the orbit sum of a positive
-root of `P` (`RootPairing.OrbitSumRealization.isPos_iff_exists_isPos`). Every orbit-sum
+The proof passes to the fold. For any orbit-sum realization $`F` of $`(P, b, \sigma)`, a fixed
+weight is dominant for $`b` exactly when it is dominant for
+{name}`RootPairing.OrbitSumRealization.base` of $`F`
+({name}`RootPairing.OrbitSumRealization.coe_mem_dominantChamber_iff`), and a fixed vector lies in
+the positive root monoid of $`b` exactly when it lies in that of this base
+({name}`RootPairing.OrbitSumRealization.coe_mem_posRootCone_iff`). Stembridge's lemma in the folded
+root pairing gives a positive folded root, and a positive folded root is the orbit sum of a positive
+root of $`P` ({name}`RootPairing.OrbitSumRealization.isPos_iff_exists_isPos`). Every orbit-sum
 realization therefore yields the step; for instance, apply
-`RootPairing.OrbitSumRealization.invariant_step` to the general fold
-`RootPairing.orbitSumRealization`.
+{forward}`RootPairing.OrbitSumRealization.invariant_step` to the general fold
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.OrbitSum.Fold")}`RootPairing.orbitSumRealization`.
 
-The roots of `P` need not span. Over a linearly ordered field, the weights may have central
+The roots of $`P` need not span. Over a linearly ordered field, the weights may have central
 components outside the root span: projecting them to the root span along the common kernel of the
-coroots (`RootPairing.rootSpanProj`) and applying the step to the restriction of `P` to its root
-span gives a step from `λ` itself (`RootPairing.OrbitSumRealization.ambient_invariant_step`). Since
-an orbit sum is a sum of roots, the step keeps the central component of `λ`, and `λ + β` stays in
-any additive subgroup that contains `λ` and the roots (`RootPairing.orbitSum_mem`).
+coroots ({name}`RootPairing.rootSpanProj`) and applying the step to the restriction of $`P` to its
+root span gives a step from $`\lambda` itself
+({forward}`RootPairing.OrbitSumRealization.ambient_invariant_step`). Since an orbit sum is a sum of
+roots, the step keeps the central component of $`\lambda`, and $`\lambda + \beta` stays in any
+additive subgroup that contains $`\lambda` and the roots ({name}`RootPairing.orbitSum_mem`).
 
-The step also holds in an abelian group `A`, possibly with torsion, given lifts of the roots to `A`
-and an additive realization `A → M` injective on the subgroup the lifts generate, again over a
-linearly ordered field and given an orbit-sum realization of the restriction of `P` to its root
-span (`RootPairing.OrbitSumRealization.torsion_invariant_step`). Fixedness and the natural-sum
-condition are then required and obtained in `A` itself, so the step keeps the torsion of the
-endpoints; this is the form needed for coinvariant cocharacter lattices. Applied to the flipped
-root pairing and the flipped base, these results give steps by orbit sums of positive coroots
-between fixed dominant coweights.
+The step also holds in an abelian group $`A`, possibly with torsion, given lifts of the roots to
+$`A` and an additive realization $`A \to M` injective on the subgroup the lifts generate, again over
+a linearly ordered field and given an orbit-sum realization of the restriction of $`P` to its root
+span ({forward}`RootPairing.OrbitSumRealization.torsion_invariant_step`). Fixedness and the
+natural-sum condition are then required and obtained in $`A` itself, so the step keeps the torsion
+of the endpoints; this is the form needed for coinvariant cocharacter lattices. Applied to the
+flipped root pairing and the flipped base, these results give steps by orbit sums of positive
+coroots between fixed dominant coweights.
 
 ## Main results
 
-* `RootPairing.OrbitSumRealization.invariant_step`: for any orbit-sum realization of `(P, b, σ)`,
-  two distinct `σ`-fixed dominant weights `λ ≤ μ` admit a step `λ + β` by the orbit sum `β` of a
-  positive root.
-* `RootPairing.OrbitSumRealization.ambient_invariant_step`: the step for weights with central
-  components, given an orbit-sum realization of the restriction of `P` to its root span.
-* `RootPairing.OrbitSumRealization.torsion_invariant_step`: the step in an abelian group of lifts,
-  keeping torsion, given an orbit-sum realization of the restriction of `P` to its root span.
+* {forward}`RootPairing.OrbitSumRealization.invariant_step`: for any orbit-sum realization of
+  $`(P, b, \sigma)`, two distinct $`\sigma`-fixed dominant weights $`\lambda \le \mu` admit a step
+  $`\lambda + \beta` by the orbit sum $`\beta` of a positive root.
+* {forward}`RootPairing.OrbitSumRealization.ambient_invariant_step`: the step for weights with
+  central components, given an orbit-sum realization of the restriction of $`P` to its root span.
+* {forward}`RootPairing.OrbitSumRealization.torsion_invariant_step`: the step in an abelian group of
+  lifts, keeping torsion, given an orbit-sum realization of the restriction of $`P` to its root
+  span.
 
 ## References
 
-* M. Rapoport, *A positivity property of the Satake isomorphism*, Manuscripta Math. 101 (2000),
+* M. Rapoport, _A positivity property of the Satake isomorphism_, Manuscripta Math. 101 (2000),
   153–166, Lemma 2.3.
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, Claim 4.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, Claim 4.
 * M. Kisin, R. Zhou, *Independence of ℓ for Frobenius conjugacy classes attached to abelian
   varieties*, Ann. of Math. 202 (2025), 1077–1156, proof of Proposition 5.2.3.
 -/
@@ -109,15 +117,17 @@ namespace OrbitSumRealization
 
 variable {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic] {b : P.Base} {σ : P.Aut}
 
-/-- **The invariant Stembridge step.** Let `F` be an orbit-sum realization of a based automorphism
-`σ`, and let `lam ≠ mu` be `σ`-fixed dominant weights with `mu - lam` in the positive root monoid
-`Q⁺`. Then there is a positive root whose distinct orbit sum `β` makes `lam + β` dominant with
-`mu - (lam + β)` still in `Q⁺`.
+/-- *The invariant Stembridge step.* Let {lean}`F` be an orbit-sum realization of a based
+automorphism {lean}`σ`, and let {lean}`lam ≠ mu` be {lean}`σ`-fixed dominant weights with
+{lean}`mu - lam` in the positive root monoid $`Q^+`. Then there is a positive root whose distinct
+orbit sum $`\beta` makes $`\mathit{lam} + \beta` dominant with
+$`\mathit{mu} - (\mathit{lam} + \beta)` still in $`Q^+`.
 
-The orbit sum `β` is nonzero and lies in `Q⁺` (`RootPairing.orbitSum_ne_zero`,
-`RootPairing.orbitSum_mem_posRootCone`), so the step strictly increases `lam` in the integral root
-order, and `lam + β` is again `σ`-fixed (`RootPairing.orbitSum_mem_fixedSubmodule`). Neither
-endpoint needs integral simple-coroot values. -/
+The orbit sum $`\beta` is nonzero and lies in $`Q^+` ({name}`RootPairing.orbitSum_ne_zero`,
+{name}`RootPairing.orbitSum_mem_posRootCone`), so the step strictly increases {lean}`lam` in the
+integral root order, and $`\mathit{lam} + \beta` is again {lean}`σ`-fixed
+({name}`RootPairing.orbitSum_mem_fixedSubmodule`). Neither endpoint needs integral simple-coroot
+values. -/
 theorem invariant_step (F : P.OrbitSumRealization b σ)
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {lam mu : M}
     (hlamσ : lam ∈ LinearMap.fixedSubmodule σ.weightMap)
@@ -157,15 +167,16 @@ variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] [Module L
 
 namespace OrbitSumRealization
 
-/-- **The invariant Stembridge step for weights with central components.** Let `P` be a finite
-crystallographic root pairing over a linearly ordered field, whose roots need not span, and let `F`
-be an orbit-sum realization of the restriction of a based automorphism `σ` to the root span. If
-`lam ≠ mu` are `σ`-fixed dominant weights with `mu - lam` in `Q⁺`, there is a positive root whose
-distinct orbit sum `β` makes `lam + β` dominant with `mu - (lam + β)` still in `Q⁺`.
+/-- *The invariant Stembridge step for weights with central components.* Let {lean}`P` be a finite
+crystallographic root pairing over a linearly ordered field, whose roots need not span, and let
+{lean}`F` be an orbit-sum realization of the restriction of a based automorphism {lean}`σ` to the
+root span. If {lean}`lam ≠ mu` are {lean}`σ`-fixed dominant weights with {lean}`mu - lam` in $`Q^+`,
+there is a positive root whose distinct orbit sum $`\beta` makes $`\mathit{lam} + \beta` dominant
+with $`\mathit{mu} - (\mathit{lam} + \beta)` still in $`Q^+`.
 
-The step is taken from `lam` itself, not from its projection to the root span: since `β` lies in
-the root span, `lam + β` has the central component of `lam`, and it lies in every additive subgroup
-containing `lam` and the roots. -/
+The step is taken from {lean}`lam` itself, not from its projection to the root span: since $`\beta`
+lies in the root span, $`\mathit{lam} + \beta` has the central component of {lean}`lam`, and it lies
+in every additive subgroup containing {lean}`lam` and the roots. -/
 theorem ambient_invariant_step
     (F : (P.restrictScalars' L).OrbitSumRealization (b.restrictScalars' L) (σ.restrictScalars' L))
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {lam mu : M}
@@ -206,21 +217,22 @@ theorem ambient_invariant_step
   rwa [mem_posRootCone_restrictScalars'_iff, P.coe_sub_rootSpanProj_eq_sub_of_sub_mem hsub']
     at hicone
 
-/-- **The invariant Stembridge step in an abelian group with torsion.** Let `P` be a finite
-crystallographic root pairing over a linearly ordered field, whose roots need not span, and let `F`
-be an orbit-sum realization of the restriction of a based automorphism `σ` to the root span. Let `A`
-be an abelian group, possibly with torsion, with lifts `r i ∈ A` of the roots under an additive
-realization `f : A →+ M` that is injective on the subgroup generated by the lifts, and an additive
-endomorphism `τ` of `A`, for instance an automorphism, compatible with `σ` on `f` and on the
-lifts. Let `lam ≠ mu` be `τ`-fixed elements of `A`
-with dominant images such that `mu - lam` is a natural combination of the lifts of the simple roots.
-Then for some positive root, the sum `β` of the lifts of its distinct `σ`-orbit is such that
-`lam + β` is `τ`-fixed with dominant image, and `β` and `mu - (lam + β)` are natural combinations of
-the lifts of the simple roots.
+/-- *The invariant Stembridge step in an abelian group with torsion.* Let {lean}`P` be a finite
+crystallographic root pairing over a linearly ordered field, whose roots need not span, and let
+{lean}`F` be an orbit-sum realization of the restriction of a based automorphism {lean}`σ` to the
+root span. Let {lean}`A` be an abelian group, possibly with torsion, with lifts $`r i \in A` of the
+roots under an additive realization {lean}`f : A →+ M` that is injective on the subgroup generated
+by the lifts, and an additive endomorphism {lean}`τ` of {lean}`A`, for instance an automorphism,
+compatible with {lean}`σ` on {lean}`f` and on the lifts. Let {lean}`lam ≠ mu` be {lean}`τ`-fixed
+elements of {lean}`A` with dominant images such that {lean}`mu - lam` is a natural combination of
+the lifts of the simple roots. Then for some positive root, the sum $`\beta` of the lifts of its
+distinct {lean}`σ`-orbit is such that $`\mathit{lam} + \beta` is {lean}`τ`-fixed with dominant
+image, and $`\beta` and $`\mathit{mu} - (\mathit{lam} + \beta)` are natural combinations of the
+lifts of the simple roots.
 
-Fixedness and the comparison hold in `A` itself, not only after realization, so the step keeps the
-torsion of `lam` and `mu`. Fixedness of the image of `lam` alone would not suffice: a `τ` acting
-trivially on `M` can move a torsion class. -/
+Fixedness and the comparison hold in {lean}`A` itself, not only after realization, so the step keeps
+the torsion of {lean}`lam` and {lean}`mu`. Fixedness of the image of {lean}`lam` alone would not
+suffice: a {lean}`τ` acting trivially on {lean}`M` can move a torsion class. -/
 theorem torsion_invariant_step {A : Type*} [AddCommGroup A]
     (F : (P.restrictScalars' L).OrbitSumRealization (b.restrictScalars' L) (σ.restrictScalars' L))
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {r : ι → A} {f : A →+ M}

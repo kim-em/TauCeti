@@ -13,32 +13,36 @@ import TauCeti.FieldTheory.Galois.Trace
 import TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobson's theorem for Hermitian forms
 
-Let `E/F` be a quadratic field extension of characteristic different from two, with nontrivial
-conjugation `σ`. Half the trace of the diagonal values of a Hermitian form is a quadratic form on
-the underlying base-field vector space (`TauCeti.SignedHermitianSpace.toQuadraticForm`). For this
-conjugation it is regular and detects isotropy; see
-`TauCeti/LinearAlgebra/SesquilinearForm/SignedHermitianSpace/ToQuadraticForm.lean`.
+Let $`E/F` be a quadratic field extension of characteristic different from two, with nontrivial
+conjugation $`\sigma`. Half the trace of the diagonal values of a Hermitian form is a quadratic form
+on the underlying base-field vector space ({name}`TauCeti.SignedHermitianSpace.toQuadraticForm`).
+For this conjugation it is regular and detects isotropy; see
+{module}`TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.ToQuadraticForm`.
 
-* `TauCeti.SignedHermitianSpace.equivalent_iff_toQuadraticForm_equivalent` (**Jacobson's
-  theorem**): two finite-dimensional Hermitian spaces for `σ` are isometric exactly when their
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_iff_toQuadraticForm_equivalent` (*Jacobson's
+  theorem*): two finite-dimensional Hermitian spaces for $`\sigma` are isometric exactly when their
   quadratic forms are.
-* `TauCeti.SignedHermitianSpace.toQuadraticForm_equivalent_tmul`: for `E = F(√d)` with `d` a
-  nonsquare of `F`, and a finite orthogonal basis of the Hermitian space with diagonal coefficients
-  `a₁, …, aₙ ∈ F`, the quadratic form is isometric to the tensor product `⟨1, -d⟩ ⊗ ⟨a₁, …, aₙ⟩` of
-  the norm form of `E/F` with the diagonal form.
+* {forward}`TauCeti.SignedHermitianSpace.toQuadraticForm_equivalent_tmul`: for $`E = F(\sqrt{d})`
+  with $`d` a nonsquare of $`F`, and a finite orthogonal basis of the Hermitian space with diagonal
+  coefficients $`a_1, \ldots, a_n \in F`, the quadratic form is isometric to the tensor product
+  $`\langle1, -d\rangle \otimes \langle a_1, \ldots, a_n\rangle` of the norm form of $`E/F` with the
+  diagonal form.
 
 The converse in Jacobson's theorem is proved by induction on the dimension: split off the line
-spanned by an anisotropic vector `x` and by its image `y` under the quadratic isometry, which has
+spanned by an anisotropic vector $`x` and by its image $`y` under the quadratic isometry, which has
 the same Hermitian value, and cancel the isometric quadratic forms of these lines by Witt
-cancellation for quadratic forms, `TauCeti.equivalent_of_equivalent_prod`.
+cancellation for quadratic forms, {name}`TauCeti.equivalent_of_equivalent_prod`.
 
 ## Reference
 
-N. Jacobson, *A note on Hermitian forms*, Bull. Amer. Math. Soc. 46 (1940), 264–268.
+N. Jacobson, _A note on Hermitian forms_, Bull. Amer. Math. Soc. 46 (1940), 264–268.
 -/
 
 public section
@@ -96,12 +100,12 @@ private theorem finiteDimensional_of_toQuadraticForm_equivalent [FiniteDimension
   exact Module.Finite.of_restrictScalars_finite F E W
 
 open Submodule in
-/-- **Jacobson's theorem.** Let `E/F` be a quadratic extension of characteristic different from
-two with nontrivial conjugation `σ`. Two Hermitian spaces for `σ`, the first finite-dimensional,
-are isometric exactly when their quadratic forms are isometric. The forward direction is
-`TauCeti.SignedHermitianSpace.Equivalent.toQuadraticForm`; the converse splits off anisotropic
-lines and cancels them with Witt cancellation for quadratic forms,
-`TauCeti.equivalent_of_equivalent_prod`. -/
+/-- *Jacobson's theorem.* Let $`E/F` be a quadratic extension of characteristic different from two
+with nontrivial conjugation {lean}`σ`. Two Hermitian spaces for {lean}`σ`, the first
+finite-dimensional, are isometric exactly when their quadratic forms are isometric. The forward
+direction is {name}`TauCeti.SignedHermitianSpace.Equivalent.toQuadraticForm`; the converse splits
+off anisotropic lines and cancels them with Witt cancellation for quadratic forms,
+{name}`TauCeti.equivalent_of_equivalent_prod`. -/
 theorem equivalent_iff_toQuadraticForm_equivalent [FiniteDimensional E V]
     (H' : SignedHermitianSpace E W (σ : E →+* E) 1) (hσ : σ ≠ 1) :
     H.Equivalent H' ↔ (H.toQuadraticForm (F := F)).Equivalent H'.toQuadraticForm := by
@@ -152,9 +156,10 @@ end Jacobson
 
 /-! ### The tensor-product model -/
 
-/-- For `s` with `σ s = -s`, the restriction-of-scalars basis `b i, s • b i` of a Hermitian
-orthogonal basis `b` is orthogonal for the polar form of the quadratic form: the mixed values
-`Tr (s h (b i) (b i))` vanish because `s h (b i) (b i)` is negated by `σ`. -/
+/-- For {lean}`s` with {lean}`σ s = -s`, the restriction-of-scalars basis $`b i, s \cdot b i` of a
+Hermitian orthogonal basis {lean}`b` is orthogonal for the polar form of the quadratic form: the
+mixed values $`\operatorname{Tr}(s(h, b(i), b(i)))` vanish because $`s\, h(b(i), b(i))` is negated
+by {lean}`σ`. -/
 private theorem isOrthoᵢ_associated_toQuadraticForm_smulTower [Invertible (2 : F)] (hσ : σ ≠ 1)
     {s : E} (hs' : s ∉ Set.range (algebraMap F E)) (hsneg : σ s = -s)
     {ι : Type*} (b : Basis ι E V) (hb : H.form.IsOrthoᵢ b) :
@@ -185,8 +190,8 @@ private theorem isOrthoᵢ_associated_toQuadraticForm_smulTower [Invertible (2 :
     · exact (hrt rfl).elim
   · simp [hb hij]
 
-/-- For `s ^ 2 = d` with `s ∉ F`, the quadratic form takes the value `a i` on `b i` and the value
-`N(s) a i = -d * a i` on `s • b i`. -/
+/-- For $`s^2 = d` with $`s \notin F`, the quadratic form takes the value $`a(i)` on $`b(i)` and the
+value $`N(s)\, a(i) = -d \cdot a(i)` on $`s \cdot b i`. -/
 private theorem toQuadraticForm_smulTower [NeZero (2 : F)] (hσ : σ ≠ 1) {d : F} {s : E}
     (hs' : s ∉ Set.range (algebraMap F E)) (hs : s ^ 2 = algebraMap F E d)
     {ι : Type*} (b : Basis ι E V) (a : ι → F)
@@ -205,10 +210,11 @@ private theorem toQuadraticForm_smulTower [NeZero (2 : F)] (hσ : σ ≠ 1) {d :
     rw [← mul_assoc, ← Algebra.IsQuadraticExtension.algebraMap_norm_eq_mul F E hσ,
       Algebra.IsQuadraticExtension.norm_eq_neg_of_sq_eq hs' hs]
 
-/-- **The tensor-product model.** Let `E = F(√d)` for a nonsquare `d` of `F`, so that `s ^ 2 = d`,
-and let `σ` be the nontrivial conjugation. If a Hermitian space has a finite orthogonal basis `b`
-with diagonal coefficients `a i ∈ F`, its quadratic form is isometric to `⟨1, -d⟩ ⊗ ⟨a₁, …, aₙ⟩`,
-the tensor product of the norm form of `E/F` in the basis `1, s` with the diagonal form. -/
+/-- *The tensor-product model.* Let $`E = F(\sqrt{d})` for a nonsquare {lean}`d` of {lean}`F`, so
+that $`s^2 = d`, and let {lean}`σ` be the nontrivial conjugation. If a Hermitian space has a finite
+orthogonal basis {lean}`b` with diagonal coefficients $`a i \in F`, its quadratic form is isometric
+to $`\langle1, -d\rangle \otimes \langle a_1, \ldots, a_n\rangle`, the tensor product of the norm
+form of $`E/F` in the basis $`1, s` with the diagonal form. -/
 theorem toQuadraticForm_equivalent_tmul [Invertible (2 : F)] (hσ : σ ≠ 1)
     {d : F} (hd : ¬IsSquare d) {s : E} (hs : s ^ 2 = algebraMap F E d)
     {ι : Type*} [Fintype ι] (b : Basis ι E V) (hb : H.form.IsOrthoᵢ b)

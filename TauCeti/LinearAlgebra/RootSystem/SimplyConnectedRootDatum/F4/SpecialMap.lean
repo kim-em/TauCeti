@@ -9,72 +9,76 @@ public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
 public import TauCeti.LinearAlgebra.Matrix.DotProduct
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.RootString
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special length-exchanging map of the pinned type `F₄` root datum
+# The special length-exchanging map of the pinned type $`F_4` root datum
 
-In characteristic two, the Ree construction of the families `²F₄` and the Tits group uses a special
-isogeny of the simply connected group of type `F₄`. At the root-datum level its character-lattice
-map reverses the four Bourbaki nodes and multiplies in the long-root direction. In the
-fundamental-weight coordinates of `TauCeti.DynkinType.f4Root`, that map is
+In characteristic two, the Ree construction of the families $`{}^2F_4` and the Tits group uses a
+special isogeny of the simply connected group of type $`F_4`. At the root-datum level its
+character-lattice map reverses the four Bourbaki nodes and multiplies in the long-root direction. In
+the fundamental-weight coordinates of {name}`TauCeti.DynkinType.f4Root`, that map is the integer
+matrix $`A` given by
 
-```text
-A = !![0, 0, 0, 1; 0, 0, 1, 0; 0, 2, 0, 0; 2, 0, 0, 0].
+```leanTerm
+(!![0, 0, 0, 1; 0, 0, 1, 0; 0, 2, 0, 0; 2, 0, 0, 0] : Matrix (Fin 4) (Fin 4) ℤ)
 ```
 
-This file computes the action of `A` on every root and of `Aᵀ` on every coroot. The induced
+This file computes the action of $`A` on every root and of $`A^T` on every coroot. The induced
 permutation of the forty-eight root indices exchanges long roots with short ones, preserves
 positivity, and commutes with root negation. The rescaling exponent is the squared-length table
-`TauCeti.DynkinType.f4Length`: it is `1` on short roots and `2` on long roots. Applying the data
-twice multiplies both lattices by `2`, and the two exponents along each orbit multiply to `2`.
-The dual map on torus points, its character evaluation, and transport of root-addition edges are
-computed here as well.
+{name}`TauCeti.DynkinType.f4Length`: it is $`1` on short roots and $`2` on long roots. Applying the
+data twice multiplies both lattices by $`2`, and the two exponents along each orbit multiply to
+$`2`. The dual map on torus points, its character evaluation, and transport of root-addition edges
+are computed here as well.
 
-These equations are the explicit `F₄` input for the root-datum special-isogeny construction, the
-last of the three beside the type `B₂` case of
-`TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/B/SpecialMap.lean` and the same-shape
-`G₂` implementation of
-`TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/G2/SpecialMap.lean` from
-[Tau Ceti PR #4116](https://github.com/TauCetiProject/TauCeti/pull/4116).
-They do not construct a group-scheme morphism: that is a lift of these data, together with its
-action on root subgroups.
+These equations are the explicit $`F_4` input for the root-datum special-isogeny construction, the
+last of the three beside the type $`B_2` case of
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.SpecialMap` and the
+same-shape $`G_2` implementation of
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.SpecialMap` from [Tau
+Ceti PR #4116](https://github.com/TauCetiProject/TauCeti/pull/4116). They do not construct a
+group-scheme morphism: that is a lift of these data, together with its action on root subgroups.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.f4SpecialIsogenyMatrix`: the character-lattice matrix.
-* `TauCeti.DynkinType.f4SpecialIsogenyIndex`: the induced permutation of the forty-eight root
-  indices, and `TauCeti.DynkinType.f4SpecialIsogenyIndexEquiv` the same permutation as an
-  `Equiv.Perm`.
+* {forward}`TauCeti.DynkinType.f4SpecialIsogenyMatrix`: the character-lattice matrix.
+* {forward}`TauCeti.DynkinType.f4SpecialIsogenyIndex`: the induced permutation of the forty-eight
+  root indices, and {forward}`TauCeti.DynkinType.f4SpecialIsogenyIndexEquiv` the same permutation as
+  an {name}`Equiv.Perm`.
 
-The rescaling exponent needs no definition of its own here. The pinned `F₄` datum is tabulated on
-its own root indices, so `TauCeti.DynkinType.f4Length` already is that exponent; the rank-two type
-`B` datum is indexed uniformly in the rank instead, which is why its exponent carries a name of its
-own.
+The rescaling exponent needs no definition of its own here. The pinned $`F_4` datum is tabulated on
+its own root indices, so {name}`TauCeti.DynkinType.f4Length` already is that exponent; the rank-two
+type $`B` datum is indexed uniformly in the rank instead, which is why its exponent carries a name
+of its own.
 
 ## Main results
 
-* `TauCeti.DynkinType.f4SpecialIsogenyMatrix_mulVec_root` and
-  `TauCeti.DynkinType.f4SpecialIsogenyMatrix_transpose_mulVec_coroot`: the equations on the pinned
-  datum.
-* `TauCeti.DynkinType.f4SpecialIsogenyMatrix_mul_self` and its transpose counterpart: applying the
-  lattice map twice is multiplication by `2`.
-* `TauCeti.DynkinType.det_f4SpecialIsogenyMatrix`: the map has determinant `4`, so it is an
-  isogeny and not a lattice automorphism.
-* `TauCeti.DynkinType.f4Length_mul_f4Length_specialIsogenyIndex`: the two rescaling exponents on an
-  orbit multiply to the defining characteristic.
-* `TauCeti.DynkinType.f4SpecialIsogenyIndex_castAdd`: on the four simple roots the index
-  permutation is `TauCeti.lengthPermF4`, the pinned length-exchanging permutation of the diagram.
-* `TauCeti.DynkinType.f4Length_mul_pairing_f4SpecialIsogenyIndex`: the Cartan integers transform by
-  the rule a special isogeny forces.
-* `TauCeti.DynkinType.f4_root_add_smul_iff_specialIsogenyIndexEquiv_root_add`: root-addition
-  edges transported by the special map.
+* {forward}`TauCeti.DynkinType.f4SpecialIsogenyMatrix_mulVec_root` and
+  {forward}`TauCeti.DynkinType.f4SpecialIsogenyMatrix_transpose_mulVec_coroot`: the equations on the
+  pinned datum.
+* {forward}`TauCeti.DynkinType.f4SpecialIsogenyMatrix_mul_self` and its transpose counterpart:
+  applying the lattice map twice is multiplication by $`2`.
+* {forward}`TauCeti.DynkinType.det_f4SpecialIsogenyMatrix`: the map has determinant $`4`, so it is
+  an isogeny and not a lattice automorphism.
+* {forward}`TauCeti.DynkinType.f4Length_mul_f4Length_specialIsogenyIndex`: the two rescaling
+  exponents on an orbit multiply to the defining characteristic.
+* {forward}`TauCeti.DynkinType.f4SpecialIsogenyIndex_castAdd`: on the four simple roots the index
+  permutation is {name}`TauCeti.lengthPermF4`, the pinned length-exchanging permutation of the
+  diagram.
+* {forward}`TauCeti.DynkinType.f4Length_mul_pairing_f4SpecialIsogenyIndex`: the Cartan integers
+  transform by the rule a special isogeny forces.
+* {forward}`TauCeti.DynkinType.f4_root_add_smul_iff_specialIsogenyIndexEquiv_root_add`:
+  root-addition edges transported by the special map.
 
 ## References
 
-The node numbering and coordinates follow Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*,
+The node numbering and coordinates follow Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_,
 Plate VIII. The special-isogeny equations follow R. Steinberg, *Endomorphisms of Linear Algebraic
-Groups*, §11; the Ree convention is also described in R. W. Carter, *Simple Groups of Lie Type*,
-§§12.3--12.4. The exponent is `1` on long root subgroups and the characteristic on short root
+Groups*, §11; the Ree convention is also described in R. W. Carter, _Simple Groups of Lie Type_,
+§§12.3--12.4. The exponent is $`1` on long root subgroups and the characteristic on short root
 subgroups when the group-scheme map is read contravariantly on its root datum. Here the lattice map
 consequently rescales a root by its own squared length before exchanging its index.
 -/
@@ -89,7 +93,7 @@ open scoped _root_.Matrix
 
 /-! ## The lattice map and the root permutation -/
 
-/-- The character-lattice matrix of the special length-exchanging map of the pinned `F₄` root
+/-- The character-lattice matrix of the special length-exchanging map of the pinned $`F_4` root
 datum, in the fundamental-weight basis. -/
 def f4SpecialIsogenyMatrix : Matrix (Fin 4) (Fin 4) ℤ :=
   !![0, 0, 0, 1; 0, 0, 1, 0; 0, 2, 0, 0; 2, 0, 0, 0]
@@ -102,9 +106,9 @@ theorem f4SpecialIsogenyMatrix_def :
     f4SpecialIsogenyMatrix = !![0, 0, 0, 1; 0, 0, 1, 0; 0, 2, 0, 0; 2, 0, 0, 0] :=
   f4SpecialIsogenyMatrix_def_private
 
-/-- The permutation of the forty-eight `F₄` roots induced by
-`TauCeti.DynkinType.f4SpecialIsogenyMatrix`. It exchanges long roots with short roots and commutes
-with root negation. -/
+/-- The permutation of the forty-eight $`F_4` roots induced by
+{name}`TauCeti.DynkinType.f4SpecialIsogenyMatrix`. It exchanges long roots with short roots and
+commutes with root negation. -/
 def f4SpecialIsogenyIndex : Fin 48 → Fin 48 :=
   ![3, 2, 1, 0, 10, 7, 13, 5, 16, 11, 4, 9,
     15, 6, 18, 12, 8, 21, 14, 22, 23, 17, 19, 20,
@@ -116,7 +120,7 @@ theorem f4SpecialIsogenyIndex_involutive : Involutive f4SpecialIsogenyIndex := b
   intro i
   decide +revert
 
-/-- The special permutation of the root indices of the pinned type `F₄` datum. -/
+/-- The special permutation of the root indices of the pinned type $`F_4` datum. -/
 def f4SpecialIsogenyIndexEquiv : Equiv.Perm (Fin 48) :=
   f4SpecialIsogenyIndex_involutive.toPerm _
 
@@ -145,8 +149,8 @@ private theorem f4SpecialIsogenyIndex_castAdd_rev (i : Fin 4) :
     f4SpecialIsogenyIndex (Fin.castAdd 44 i) = Fin.castAdd 44 i.rev := by
   decide +revert
 
-/-- **On the four simple roots the special permutation is the pinned length-exchanging permutation
-of the diagram**, namely reversal of the four-node chain. -/
+/-- *On the four simple roots the special permutation is the pinned length-exchanging permutation
+of the diagram*, namely reversal of the four-node chain. -/
 @[simp] theorem f4SpecialIsogenyIndex_castAdd (i : Fin 4) :
     f4SpecialIsogenyIndex (Fin.castAdd 44 i) = Fin.castAdd 44 (lengthPermF4 i) := by
   rw [f4SpecialIsogenyIndex_castAdd_rev, lengthPermF4_apply]
@@ -177,16 +181,16 @@ private theorem f4SpecialIsogenyMatrix_transpose_mulVec_f4Coroot (i : Fin 48) :
   rw [f4Length_def]
   decide +revert
 
-/-- **The special matrix carries every root of the pinned datum to its indexed image with the
-prescribed exponent.** -/
+/-- *The special matrix carries every root of the pinned datum to its indexed image with the
+prescribed exponent.* -/
 theorem f4SpecialIsogenyMatrix_mulVec_root (i : Fin 48) :
     f4SpecialIsogenyMatrix *ᵥ f4SimplyConnectedRootDatum.root i =
       f4Length i • f4SimplyConnectedRootDatum.root (f4SpecialIsogenyIndexEquiv i) := by
   rw [f4SimplyConnectedRootDatum_root, f4SpecialIsogenyIndexEquiv_apply]
   exact f4SpecialIsogenyMatrix_mulVec_f4Root i
 
-/-- **The transposed special matrix satisfies the contragredient equation on every coroot of the
-pinned datum.** -/
+/-- *The transposed special matrix satisfies the contragredient equation on every coroot of the
+pinned datum.* -/
 theorem f4SpecialIsogenyMatrix_transpose_mulVec_coroot (i : Fin 48) :
     f4SpecialIsogenyMatrixᵀ *ᵥ f4SimplyConnectedRootDatum.coroot (f4SpecialIsogenyIndexEquiv i) =
       f4Length i • f4SimplyConnectedRootDatum.coroot i := by
@@ -209,14 +213,14 @@ theorem f4SpecialIsogenyMatrix_transpose_mul_self :
     Matrix.transpose_one]
 
 /-- Applying the character-lattice special map twice is multiplication by the characteristic
-`2`. -/
+$`2`. -/
 theorem f4SpecialIsogenyMatrix_mulVec_self (x : Fin 4 → ℤ) :
     f4SpecialIsogenyMatrix *ᵥ (f4SpecialIsogenyMatrix *ᵥ x) = (2 : ℤ) • x := by
   rw [Matrix.mulVec_mulVec, f4SpecialIsogenyMatrix_mul_self, Matrix.smul_mulVec,
     Matrix.one_mulVec]
 
 /-- Applying the cocharacter-lattice special map twice is multiplication by the characteristic
-`2`. -/
+$`2`. -/
 theorem f4SpecialIsogenyMatrix_transpose_mulVec_self (x : Fin 4 → ℤ) :
     f4SpecialIsogenyMatrixᵀ *ᵥ (f4SpecialIsogenyMatrixᵀ *ᵥ x) = (2 : ℤ) • x := by
   rw [Matrix.mulVec_mulVec, f4SpecialIsogenyMatrix_transpose_mul_self, Matrix.smul_mulVec,
@@ -238,8 +242,8 @@ theorem f4SpecialIsogenyMatrix_transpose_mulVecLin_comp_self :
   ext x
   simp
 
-/-- **The special map is an isogeny and not an automorphism of the character lattice**: its
-determinant is `4`, the square of the characteristic, matching the two long simple directions in
+/-- *The special map is an isogeny and not an automorphism of the character lattice*: its
+determinant is $`4`, the square of the characteristic, matching the two long simple directions in
 which it multiplies. -/
 @[simp] theorem det_f4SpecialIsogenyMatrix : f4SpecialIsogenyMatrix.det = 4 := by
   unfold f4SpecialIsogenyMatrix
@@ -247,19 +251,19 @@ which it multiplies. -/
 
 /-! ## Length and exponent conventions -/
 
-/-- The exponents at a root index and its image multiply to the characteristic `2`. -/
+/-- The exponents at a root index and its image multiply to the characteristic $`2`. -/
 @[simp] theorem f4Length_mul_f4Length_specialIsogenyIndex (i : Fin 48) :
     f4Length i * f4Length (f4SpecialIsogenyIndex i) = 2 := by
   rw [f4Length_def]
   decide +revert
 
-/-- **The special permutation exchanges long roots with short ones.** -/
+/-- *The special permutation exchanges long roots with short ones.* -/
 @[simp] theorem f4Length_specialIsogenyIndex_eq_one_iff (i : Fin 48) :
     f4Length (f4SpecialIsogenyIndex i) = 1 ↔ f4Length i = 2 := by
   rw [f4Length_def]
   decide +revert
 
-/-- **The special permutation sends a short root to a long root.** -/
+/-- *The special permutation sends a short root to a long root.* -/
 @[simp] theorem f4Length_specialIsogenyIndex_eq_two_iff (i : Fin 48) :
     f4Length (f4SpecialIsogenyIndex i) = 2 ↔ f4Length i = 1 := by
   have h := (f4Length_specialIsogenyIndex_eq_one_iff (f4SpecialIsogenyIndex i)).symm
@@ -278,10 +282,11 @@ theorem f4Length_f4SpecialIsogenyIndexEquiv_eq_two_iff (i : Fin 48) :
   simpa only [f4SpecialIsogenyIndexEquiv_apply] using
     f4Length_specialIsogenyIndex_eq_two_iff i
 
-/-- **The Cartan integers transform by the rule a special isogeny forces.** Writing `α'` for the
-image of a root `α` under the special permutation, pairing the root equation against the coroot
-equation gives `ℓ(α) ⟨α', β'∨⟩ = ℓ(β) ⟨α, β∨⟩`. No diagram automorphism satisfies this, since the
-two lengths differ. -/
+/-- *The Cartan integers transform by the rule a special isogeny forces.* Writing $`\alpha'` for the
+image of a root $`\alpha` under the special permutation, pairing the root equation against the
+coroot equation gives
+$`\mathcal{l}(\alpha) \langle\alpha', \beta'\lor\rangle = \mathcal{l}(\beta) \langle\alpha, \beta\lor\rangle`.
+No diagram automorphism satisfies this, since the two lengths differ. -/
 theorem f4Length_mul_pairing_f4SpecialIsogenyIndex (i j : Fin 48) :
     f4Length i *
         f4SimplyConnectedRootDatum.pairing
@@ -339,9 +344,9 @@ private theorem f4SpecialIsogenyMatrix_mulVec_injective :
     Function.Injective (Matrix.mulVec f4SpecialIsogenyMatrix) :=
   Matrix.mulVec_injective_of_det_ne_zero (by simp)
 
-/-- **Root-addition edges transport through the F4 special root permutation.** If `β` and `γ`
-are long, applying the special matrix removes their exponent and leaves exactly the exponent of
-the possibly short root `α`. -/
+/-- *Root-addition edges transport through the F4 special root permutation.* If {lean}`β` and
+{lean}`γ` are long, applying the special matrix removes their exponent and leaves exactly the
+exponent of the possibly short root {lean}`α`. -/
 theorem f4_root_add_smul_iff_specialIsogenyIndexEquiv_root_add
     (α β γ : Fin 48) (hβ : f4Length β = 2) (hγ : f4Length γ = 2) :
     f4SimplyConnectedRootDatum.root γ =

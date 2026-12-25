@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subwords of a word in the reflections of a root pairing
 
-Let `ω = i₁ ⋯ iᵣ` be a word in the indices of the roots of a root pairing `P`, reduced or not, and
-let `ε ∈ {0,1}^r` select a subword. This file defines the Weyl group elements
-`w_j = s_{i₁}^{ε₁} ⋯ s_{iⱼ}^{εⱼ}` spelled by the selected letters of the first `j` positions and
-the roots `β_j = w_j αᵢⱼ = (-1)^{ε_j} w_{j-1} αᵢⱼ`. These are the combinatorial data of the
-torus-fixed points of a Bott–Samelson variety: the `2^r` choices `ε` index the fixed points and
-`β_1, …, β_r` are the weights of the torus on the tangent space there.
+Let $`\omega = i_1 \cdots i_r` be a word in the indices of the roots of a root pairing $`P`, reduced
+or not, and let $`\varepsilon \in \{0,1\}^r` select a subword. This file defines the Weyl group
+elements $`w_j = s_{i_1}^{\varepsilon_1} \cdots s_{i_j}^{\varepsilon_j}` spelled by the selected
+letters of the first $`j` positions and the roots
+$`\beta_j = w_j \alpha_{ij} = (-1)^{\varepsilon_j} w_{j-1} \alpha_{ij}`. These are the combinatorial
+data of the torus-fixed points of a Bott–Samelson variety: the $`2^r` choices $`\varepsilon` index
+the fixed points and $`\beta_1, \ldots, \beta_r` are the weights of the torus on the tangent space
+there.
 
 ## Main definitions
 
-* `RootPairing.subwordPrefixProd ω ε j`: the Weyl group element `w_j = s_{i₁}^{ε₁} ⋯ s_{iⱼ}^{εⱼ}`.
-* `RootPairing.subwordProd ω ε`: the element `w_r` of the whole word.
-* `RootPairing.subwordRoot ω ε k`: the root `β = w_j αᵢⱼ` at the position `k` of the word.
+* {forward}`RootPairing.subwordPrefixProd` ω ε j: the Weyl group element
+  $`w_j = s_{i_1}^{\varepsilon_1} \cdots s_{i_j}^{\varepsilon_j}`.
+* {forward}`RootPairing.subwordProd` ω ε: the element $`w_r` of the whole word.
+* {forward}`RootPairing.subwordRoot` ω ε k: the root $`\beta = w_j \alpha_{ij}` at the position $`k`
+  of the word.
 
 ## Main results
 
-* `RootPairing.subwordRoot_eq_ite`: `β_j = (-1)^{ε_j} w_{j-1} αᵢⱼ`.
-* `RootPairing.subwordProd_cons`, `RootPairing.subwordRoot_cons_zero` and
-  `RootPairing.subwordRoot_cons_succ`: the recursion on the first letter of the word.
+* {forward}`RootPairing.subwordRoot_eq_ite`: $`\beta_j = (-1)^{\varepsilon_j} w_{j-1} \alpha_{ij}`.
+* {forward}`RootPairing.subwordProd_cons`, {forward}`RootPairing.subwordRoot_cons_zero` and
+  {forward}`RootPairing.subwordRoot_cons_succ`: the recursion on the first letter of the word.
 
 ## References
 
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Ann. Sci. École
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Ann. Sci. École
   Norm. Sup. (4) 7 (1974), §2.
 -/
 
@@ -44,21 +51,25 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N)
 
-/-- For a word `ω = i₁ ⋯ iᵣ` and a choice `ε ∈ {0,1}^r`, the Weyl group element
-`w_j = s_{i₁}^{ε₁} ⋯ s_{iⱼ}^{εⱼ}` spelled by the letters of the first `j` positions that `ε`
-selects. For `j ≥ r` it is the whole product `RootPairing.subwordProd ω ε`. -/
+/-- For a word $`\omega = i_1 \cdots i_r` and a choice $`\varepsilon \in \{0,1\}^r`, the Weyl group
+element $`w_j = s_{i_1}^{\varepsilon_1} \cdots s_{i_j}^{\varepsilon_j}` spelled by the letters of
+the first {lean}`j` positions that {lean}`ε` selects. For $`j \ge r` it is the whole product
+{forward}`RootPairing.subwordProd` ω ε. -/
 def subwordPrefixProd (ω : List ι) (ε : Fin ω.length → Bool) (j : ℕ) : P.weylGroup :=
   ((List.ofFn fun k ↦ if ε k then weylGroup.ofIdx P ω[k] else 1).take j).prod
 
-/-- For a word `ω = i₁ ⋯ iᵣ` and a choice `ε ∈ {0,1}^r`, the Weyl group element
-`w_r = s_{i₁}^{ε₁} ⋯ s_{iᵣ}^{εᵣ}` spelled by the subword that `ε` selects. -/
+/-- For a word $`\omega = i_1 \cdots i_r` and a choice $`\varepsilon \in \{0,1\}^r`, the Weyl group
+element $`w_r = s_{i_1}^{\varepsilon_1} \cdots s_{i_r}^{\varepsilon_r}` spelled by the subword that
+{lean}`ε` selects. -/
 def subwordProd (ω : List ι) (ε : Fin ω.length → Bool) : P.weylGroup :=
   P.subwordPrefixProd ω ε ω.length
 
-/-- For a word `ω = i₁ ⋯ iᵣ`, a choice `ε ∈ {0,1}^r` and a position `j`, the root
-`β_j = w_j αᵢⱼ`, which is `w_{j-1} αᵢⱼ` when `ε_j = 0` and `-w_{j-1} αᵢⱼ` when `ε_j = 1`
-(`RootPairing.subwordRoot_eq_ite`). At the torus-fixed point `ε` of the Bott–Samelson variety of
-`ω` these are the weights of the torus on the tangent space. Positions are zero-based. -/
+/-- For a word $`\omega = i_1 \cdots i_r`, a choice $`\varepsilon \in \{0,1\}^r` and a position
+$`j`, the root $`\beta_j = w_j \alpha_{ij}`, which is $`w_{j-1} \alpha_{ij}` when
+$`\varepsilon_j = 0` and $`-w_{j-1} \alpha_{ij}` when $`\varepsilon_j = 1`
+({forward}`RootPairing.subwordRoot_eq_ite`). At the torus-fixed point {lean}`ε` of the Bott–Samelson
+variety of {lean}`ω` these are the weights of the torus on the tangent space. Positions are
+zero-based. -/
 def subwordRoot (ω : List ι) (ε : Fin ω.length → Bool) (k : Fin ω.length) : M :=
   P.subwordPrefixProd ω ε (k + 1) • P.root ω[k]
 
@@ -100,7 +111,7 @@ theorem subwordProd_cons (i : ι) (ω : List ι) (e : Bool) (ε : Fin ω.length 
       (if e then weylGroup.ofIdx P i else 1) * P.subwordProd ω ε :=
   subwordPrefixProd_cons_succ i ω e ε ω.length
 
-/-- **The roots of a subword**: `β_j = (-1)^{ε_j} w_{j-1} αᵢⱼ`. -/
+/-- *The roots of a subword*: $`\beta_j = (-1)^{\varepsilon_j} w_{j-1} \alpha_{ij}`. -/
 theorem subwordRoot_eq_ite (ω : List ι) (ε : Fin ω.length → Bool) (k : Fin ω.length) :
     P.subwordRoot ω ε k =
       if ε k then -(P.subwordPrefixProd ω ε k • P.root ω[k])

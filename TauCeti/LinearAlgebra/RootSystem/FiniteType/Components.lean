@@ -7,25 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected-component decomposition of finite-type Cartan matrices
 
 A generalized Cartan matrix with a symmetric vanishing pattern decomposes into independent blocks
-along the connected components of its diagram `TauCeti.diagramGraph A`, and more generally any
-matrix vanishing between distinct fibres of a map `b : B → ι` decomposes along those fibres.
-Consequently, a finite matrix is of finite type if and only if its vanishing pattern is symmetric
-and the restriction of `A` to each connected component of `diagramGraph A` is of finite type.
+along the connected components of its diagram {forward_lean}`TauCeti.diagramGraph A`, and more
+generally any matrix vanishing between distinct fibres of a map $`b : B \to \iota` decomposes along
+those fibres. Consequently, a finite matrix is of finite type if and only if its vanishing pattern
+is symmetric and the restriction of $`A` to each connected component of
+{forward_lean (ns := TauCeti)}`diagramGraph A` is of finite type.
 
 ## Main results
 
-* `TauCeti.isFiniteType_of_forall_fiber`: if `A` vanishes between distinct fibres of `b` and every
-  fibre restriction of `A` is of finite type, then `A` is of finite type.
-* `TauCeti.isFiniteType_of_forall_connectedComponent`: if `A` has a symmetric vanishing pattern and
-  every connected component restriction of `A` is of finite type, then `A` is of finite type.
-* `TauCeti.isFiniteType_iff_forall_connectedComponent`: a finite matrix is of finite type if and
-  only if its vanishing pattern is symmetric and every connected component restriction is of finite
-  type.
+* {forward}`TauCeti.isFiniteType_of_forall_fiber`: if $`A` vanishes between distinct fibres of $`b`
+  and every fibre restriction of $`A` is of finite type, then $`A` is of finite type.
+* {forward}`TauCeti.isFiniteType_of_forall_connectedComponent`: if $`A` has a symmetric vanishing
+  pattern and every connected component restriction of $`A` is of finite type, then $`A` is of
+  finite type.
+* {forward}`TauCeti.isFiniteType_iff_forall_connectedComponent`: a finite matrix is of finite type
+  if and only if its vanishing pattern is symmetric and every connected component restriction is of
+  finite type.
 -/
 
 public section
@@ -48,8 +53,8 @@ private theorem apply_eq_zero_of_connectedComponentMk_ne {A : Matrix B B ℤ}
     diagramGraph_adj.mpr ⟨hij, hA, fun hji ↦ hA (hzero j i hji)⟩
   exact hne (SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj hadj)
 
-/-- **Block-diagonal assembly for finite type.** A matrix over a finite index type that vanishes
-between distinct fibres of `b` is of finite type whenever its restriction to every fibre is of
+/-- *Block-diagonal assembly for finite type.* A matrix over a finite index type that vanishes
+between distinct fibres of {lean}`b` is of finite type whenever its restriction to every fibre is of
 finite type. -/
 theorem isFiniteType_of_forall_fiber [Finite B] {ι : Type*} {A : Matrix B B ℤ} (b : B → ι)
     (hA : ∀ i j, b i ≠ b j → A i j = 0)
@@ -70,9 +75,9 @@ theorem isFiniteType_of_forall_fiber [Finite B] {ι : Type*} {A : Matrix B B ℤ
   subst hi
   simp
 
-/-- **Connected-component assembly for finite type.** A matrix over a finite index type with a
+/-- *Connected-component assembly for finite type.* A matrix over a finite index type with a
 symmetric vanishing pattern is of finite type whenever its restriction to every connected component
-of `diagramGraph A` is of finite type. -/
+of {lean}`diagramGraph A` is of finite type. -/
 theorem isFiniteType_of_forall_connectedComponent [Finite B] {A : Matrix B B ℤ}
     (hzero : ∀ i j, A i j = 0 → A j i = 0)
     (hcomp : ∀ C : (diagramGraph A).ConnectedComponent,
@@ -81,9 +86,9 @@ theorem isFiniteType_of_forall_connectedComponent [Finite B] {A : Matrix B B ℤ
   isFiniteType_of_forall_fiber (diagramGraph A).connectedComponentMk
     (fun _ _ ↦ apply_eq_zero_of_connectedComponentMk_ne hzero) hcomp
 
-/-- **Characterization of finite type via connected components.** Over a finite index type, a
+/-- *Characterization of finite type via connected components.* Over a finite index type, a
 matrix is of finite type if and only if its vanishing pattern is symmetric and its restriction to
-each connected component of `diagramGraph A` is of finite type. -/
+each connected component of {lean}`diagramGraph A` is of finite type. -/
 theorem isFiniteType_iff_forall_connectedComponent [Finite B] {A : Matrix B B ℤ} :
     IsFiniteType A ↔
       (∀ i j, A i j = 0 → A j i = 0) ∧

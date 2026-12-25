@@ -11,74 +11,80 @@ import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 import Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
 import TauCeti.LinearAlgebra.RootSystem.IsValuedIn
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The highest root of an irreducible root system
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root system `P`. Order the
-weights by `μ ≤ λ` when `λ - μ` lies in the positive root cone `Q⁺` of nonnegative integer
-combinations of the simple roots. This file proves that the roots have a greatest element `θ` for
-this order, the **highest root**, and records its standard properties:
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root system $`P`. Order the
+weights by $`\mu \le \lambda` when $`\lambda - \mu` lies in the positive root cone $`Q^+` of
+nonnegative integer combinations of the simple roots. This file proves that the roots have a
+greatest element $`\theta` for this order, the *highest root*, and records its standard properties:
 
-* every coefficient of `θ` in the simple roots is positive;
-* `θ` is dominant: it pairs nonnegatively with every simple coroot;
-* `θ` is long: no root is longer than `θ` for any root-positive form.
+* every coefficient of $`\theta` in the simple roots is positive;
+* $`\theta` is dominant: it pairs nonnegatively with every simple coroot;
+* $`\theta` is long: no root is longer than $`\theta` for any root-positive form.
 
-The highest root is the extra datum an affine root system adds to a finite one: the affine
-function `1 - θ` is the last wall of the fundamental alcove and the coefficients of `θ` are the
+The highest root is the extra datum an affine root system adds to a finite one: the affine function
+$`1 - \theta` is the last wall of the fundamental alcove and the coefficients of $`\theta` are the
 marks of the affine Dynkin diagram.
 
-The definition `RootPairing.Base.highestRoot` picks a root of maximal height, which makes sense
-for any finite root pairing with a base; the theorems identify it as the greatest root once the
-root system is reduced and irreducible, and in particular show it does not depend on the choice.
+The definition {forward}`RootPairing.Base.highestRoot` picks a root of maximal height, which makes
+sense for any finite root pairing with a base; the theorems identify it as the greatest root once
+the root system is reduced and irreducible, and in particular show it does not depend on the choice.
 
 ## Main definitions
 
-* `RootPairing.Base.highestRoot`: a root of maximal height relative to `b`; for a reduced
+* {forward}`RootPairing.Base.highestRoot`: a root of maximal height relative to $`b`; for a reduced
   irreducible root system, the highest root.
 
 ## Main results
 
-* `RootPairing.Base.root_highestRoot_sub_mem_posRootCone`: **every root lies below the highest
-  root**, `θ - α ∈ Q⁺`.
-* `RootPairing.Base.forall_root_sub_mem_posRootCone_iff`: the highest root is the only root
+* {forward}`RootPairing.Base.root_highestRoot_sub_mem_posRootCone`: *every root lies below the
+  highest root*, $`\theta - \alpha \in Q^+`.
+* {forward}`RootPairing.Base.forall_root_sub_mem_posRootCone_iff`: the highest root is the only root
   lying above every root.
-* `RootPairing.Base.highestRoot_eq_of_support_eq_singleton`: in rank one the highest root is the
-  simple root.
-* `RootPairing.Base.height_lt_height_highestRoot`: every other root has strictly smaller height.
-* `RootPairing.Base.indexEquiv_highestRoot`: an automorphism of the root system permuting the
-  simple roots fixes the highest root.
-* `RootPairing.Base.neg_height_highestRoot_lt_height`: every root other than `-θ` has height
-  strictly greater than `-ht(θ)`.
-* `RootPairing.Base.exists_root_highestRoot_eq_sum_nat`: the coefficients of the highest root in
-  the simple roots are all positive.
-* `RootPairing.Base.pairingIn_highestRoot_nonneg`: the highest root is dominant.
-* `RootPairing.Base.rootLength_le_rootLength_highestRoot`: the highest root is long.
-* `RootPairing.Base.pairingIn_highestRoot_right_nonneg`: a positive root pairs nonnegatively with
-  the coroot `θ^∨`.
-* `RootPairing.Base.pairingIn_highestRoot_right_mem`: a root other than `±θ` pairs with `θ^∨` to
-  `-1`, `0` or `1`.
-* `RootPairing.root'_le_root'_highestRoot`: at a point of the coweight space where every simple
-  root is nonnegative, the highest root takes the largest value of all roots.
-* `RootPairing.Base.mul_coroot'_le_mul_coroot'_highestRoot`: for weights `d` with `d_β β^∨ = ψ(β)`
-  for a linear map `ψ`, `d_θ ⟨y, θ^∨⟩` is the largest of the `d_β ⟨y, β^∨⟩` at a weight `y` where
-  the simple coroots are nonnegative.
+* {forward}`RootPairing.Base.highestRoot_eq_of_support_eq_singleton`: in rank one the highest root
+  is the simple root.
+* {forward}`RootPairing.Base.height_lt_height_highestRoot`: every other root has strictly smaller
+  height.
+* {forward}`RootPairing.Base.indexEquiv_highestRoot`: an automorphism of the root system permuting
+  the simple roots fixes the highest root.
+* {forward}`RootPairing.Base.neg_height_highestRoot_lt_height`: every root other than $`-\theta` has
+  height strictly greater than $`-ht(\theta)`.
+* {forward}`RootPairing.Base.exists_root_highestRoot_eq_sum_nat`: the coefficients of the highest
+  root in the simple roots are all positive.
+* {forward}`RootPairing.Base.pairingIn_highestRoot_nonneg`: the highest root is dominant.
+* {forward}`RootPairing.Base.rootLength_le_rootLength_highestRoot`: the highest root is long.
+* {forward}`RootPairing.Base.pairingIn_highestRoot_right_nonneg`: a positive root pairs
+  nonnegatively with the coroot $`\theta^\vee`.
+* {forward}`RootPairing.Base.pairingIn_highestRoot_right_mem`: a root other than $`\pm\theta` pairs
+  with $`\theta^\vee` to $`-1`, $`0` or $`1`.
+* {forward}`RootPairing.root'_le_root'_highestRoot`: at a point of the coweight space where every
+  simple root is nonnegative, the highest root takes the largest value of all roots.
+* {forward}`RootPairing.Base.mul_coroot'_le_mul_coroot'_highestRoot`: for weights $`d` with
+  $`d_\beta \beta^\vee = \psi(\beta)` for a linear map $`\psi`,
+  $`d_\theta \langle y, \theta^\vee \rangle` is the largest of the
+  $`d_\beta \langle y, \beta^\vee \rangle` at a weight $`y` where the simple coroots are
+  nonnegative.
 
-Two general facts about a positive root `α` to which no simple root can be added lie behind
+Two general facts about a positive root $`\alpha` to which no simple root can be added lie behind
 these: such a root is dominant
-(`RootPairing.Base.pairingIn_nonneg_of_forall_root_add_root_notMem`), and in an irreducible system
-all its coefficients are positive
-(`RootPairing.Base.exists_root_eq_sum_nat_of_forall_root_add_root_notMem`). Both rest on
-`RootPairing.pairingIn_eq_sum_of_root_eq_sum`, which reads the Cartan integers of an integral
+({forward}`RootPairing.Base.pairingIn_nonneg_of_forall_root_add_root_notMem`), and in an irreducible
+system all its coefficients are positive
+({forward}`RootPairing.Base.exists_root_eq_sum_nat_of_forall_root_add_root_notMem`). Both rest on
+{name}`RootPairing.pairingIn_eq_sum_of_root_eq_sum`, which reads the Cartan integers of an integral
 combination of roots off those of its summands.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §10.4:
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §10.4:
   Lemma A (the maximal root) and the lemma there that the maximal root is long. The proof of
   length maximality below replaces Humphreys' Weyl conjugation to a dominant root by the choice of
   a longest root of greatest height.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1.8.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1.8.
 -/
 
 public section
@@ -94,25 +100,25 @@ section HighestRoot
 
 variable [Finite ι] [Nonempty ι]
 
-/-- A root of maximal height relative to the base `b`. When the root system is reduced and
-irreducible this is the **highest root**: the unique root `θ` with `θ - α` a nonnegative integer
-combination of the simple roots for every root `α`
-(`RootPairing.Base.forall_root_sub_mem_posRootCone_iff`). -/
+/-- A root of maximal height relative to the base {lean}`b`. When the root system is reduced and
+irreducible this is the *highest root*: the unique root $`\theta` with $`\theta - \alpha` a
+nonnegative integer combination of the simple roots for every root $`\alpha`
+({forward}`RootPairing.Base.forall_root_sub_mem_posRootCone_iff`). -/
 noncomputable def highestRoot : ι :=
   (Finite.exists_max b.height).choose
 
-/-- No root is higher than `RootPairing.Base.highestRoot`. -/
+/-- No root is higher than {name}`RootPairing.Base.highestRoot`. -/
 theorem height_le_height_highestRoot (j : ι) : b.height j ≤ b.height b.highestRoot :=
   (Finite.exists_max b.height).choose_spec j
 
-/-- `RootPairing.Base.highestRoot` is a positive root. -/
+/-- {name}`RootPairing.Base.highestRoot` is a positive root. -/
 theorem isPos_highestRoot : b.IsPos b.highestRoot := by
   let := P.indexNeg
   have h := b.height_le_height_highestRoot (-b.highestRoot)
   rw [height_reflectionPerm_self] at h
   exact b.isPos_iff'.mpr (by omega)
 
-/-- No root is lower than the negative of `RootPairing.Base.highestRoot`. -/
+/-- No root is lower than the negative of {name}`RootPairing.Base.highestRoot`. -/
 theorem neg_height_highestRoot_le_height (j : ι) : -b.height b.highestRoot ≤ b.height j := by
   let := P.indexNeg
   have h := b.height_le_height_highestRoot (-j)
@@ -127,7 +133,7 @@ private theorem root_ne_neg_root_highestRoot {j : ι} (hj : b.IsPos j) :
   have h := (TauCeti.isPos_reflectionPerm_self_iff_mem_negRoots P b b.highestRoot).mp (hj' ▸ hj)
   exact (TauCeti.mem_negRoots P b _).mp h b.isPos_highestRoot
 
-/-- No simple root can be added to `RootPairing.Base.highestRoot`: the sum would be a higher
+/-- No simple root can be added to {name}`RootPairing.Base.highestRoot`: the sum would be a higher
 root. -/
 theorem root_highestRoot_add_root_notMem {k : ι} (hk : k ∈ b.support) :
     P.root b.highestRoot + P.root k ∉ range P.root := by
@@ -138,8 +144,8 @@ theorem root_highestRoot_add_root_notMem {k : ι} (hk : k ∈ b.support) :
 
 open TauCeti in
 variable {b} in
-/-- **In rank one the highest root is the simple root**: a positive root is a natural multiple of
-the simple root `α`, hence `α` itself since the root system is reduced. -/
+/-- *In rank one the highest root is the simple root*: a positive root is a natural multiple of
+the simple root $`\alpha`, hence $`\alpha` itself since the root system is reduced. -/
 theorem highestRoot_eq_of_support_eq_singleton [P.IsReduced] {i : ι} (h : b.support = {i}) :
     b.highestRoot = i := by
   have hi : i ∈ posRoots P b :=
@@ -161,7 +167,7 @@ end HighestRoot
 
 variable [P.IsCrystallographic] [Finite ι] [IsDomain R]
 
-/-- **A positive root to which no simple root can be added is dominant**: it pairs nonnegatively
+/-- *A positive root to which no simple root can be added is dominant*: it pairs nonnegatively
 with every simple coroot. -/
 theorem pairingIn_nonneg_of_forall_root_add_root_notMem {i : ι} (hi : b.IsPos i)
     (h : ∀ k ∈ b.support, P.root i + P.root k ∉ range P.root) {k : ι} (hk : k ∈ b.support) :
@@ -174,8 +180,8 @@ theorem pairingIn_nonneg_of_forall_root_add_root_notMem {i : ι} (hi : b.IsPos i
     ((TauCeti.mem_posRoots P b k).mpr (b.isPos_of_mem_support hk))
     ((TauCeti.mem_posRoots P b _).mpr (hik ▸ hi))
 
-/-- **In an irreducible root system, a positive root to which no simple root can be added has
-every coefficient positive**: it is a combination of the simple roots with positive natural
+/-- *In an irreducible root system, a positive root to which no simple root can be added has
+every coefficient positive*: it is a combination of the simple roots with positive natural
 coefficients. -/
 theorem exists_root_eq_sum_nat_of_forall_root_add_root_notMem [P.IsReduced] [P.IsIrreducible]
     {i : ι} (hi : b.IsPos i) (h : ∀ k ∈ b.support, P.root i + P.root k ∉ range P.root) :
@@ -216,14 +222,15 @@ theorem exists_root_eq_sum_nat_of_forall_root_add_root_notMem [P.IsReduced] [P.I
 
 variable [Nonempty ι]
 
-/-- **The highest root is dominant**: it pairs nonnegatively with every simple coroot. -/
+/-- *The highest root is dominant*: it pairs nonnegatively with every simple coroot. -/
 theorem pairingIn_highestRoot_nonneg {k : ι} (hk : k ∈ b.support) :
     0 ≤ P.pairingIn ℤ b.highestRoot k :=
   b.pairingIn_nonneg_of_forall_root_add_root_notMem b.isPos_highestRoot
     (fun _ ↦ b.root_highestRoot_add_root_notMem) hk
 
-/-- **A positive root pairs nonnegatively with the coroot of the highest root**,
-`0 ≤ ⟨α, θ^∨⟩`: if the pairing were negative, `α + θ` would be a root higher than `θ`. -/
+/-- *A positive root pairs nonnegatively with the coroot of the highest root*,
+$`0 \le \langle \alpha, \theta^\vee \rangle`: if the pairing were negative, $`\alpha + \theta` would
+be a root higher than $`\theta`. -/
 theorem pairingIn_highestRoot_right_nonneg {j : ι} (hj : b.IsPos j) :
     0 ≤ P.pairingIn ℤ j b.highestRoot := by
   by_contra! hneg
@@ -235,15 +242,15 @@ theorem pairingIn_highestRoot_right_nonneg {j : ι} (hj : b.IsPos j) :
 
 variable [P.IsReduced] [P.IsIrreducible]
 
-/-- **The coefficients of the highest root in the simple roots are all positive.** -/
+/-- *The coefficients of the highest root in the simple roots are all positive.* -/
 theorem exists_root_highestRoot_eq_sum_nat :
     ∃ f : ι → ℕ, (∀ k ∈ b.support, 0 < f k) ∧
       P.root b.highestRoot = ∑ k ∈ b.support, f k • P.root k :=
   b.exists_root_eq_sum_nat_of_forall_root_add_root_notMem b.isPos_highestRoot
     fun _ ↦ b.root_highestRoot_add_root_notMem
 
-/-- The step of `RootPairing.Base.root_highestRoot_sub_mem_posRootCone` for a positive root to
-which no simple root can be added. -/
+/-- The step of {forward}`RootPairing.Base.root_highestRoot_sub_mem_posRootCone` for a positive root
+to which no simple root can be added. -/
 private lemma root_highestRoot_sub_mem_posRootCone_of_forall_root_add_root_notMem {j : ι}
     (hj : b.IsPos j) (h : ∀ k ∈ b.support, P.root j + P.root k ∉ range P.root) :
     P.root b.highestRoot - P.root j ∈ TauCeti.posRootCone P b := by
@@ -273,8 +280,8 @@ private lemma root_highestRoot_sub_mem_posRootCone_of_forall_root_add_root_notMe
   rw [b.height_sub hm]
   linarith [b.height_le_height_highestRoot j, b.height_le_height_highestRoot m]
 
-/-- **Every root lies below the highest root**: for every root `α`, `θ - α` is a nonnegative
-integer combination of the simple roots. -/
+/-- *Every root lies below the highest root*: for every root $`\alpha`, $`\theta - \alpha` is a
+nonnegative integer combination of the simple roots. -/
 theorem root_highestRoot_sub_mem_posRootCone (j : ι) :
     P.root b.highestRoot - P.root j ∈ TauCeti.posRootCone P b := by
   set θ := b.highestRoot
@@ -310,7 +317,7 @@ theorem root_highestRoot_sub_mem_posRootCone (j : ι) :
   exact add_mem hmθ (TauCeti.root_mem_posRootCone_of_mem_posRoots P b
     ((TauCeti.mem_posRoots P b k).mpr (b.isPos_of_mem_support hk)))
 
-/-- **The highest root is the only root lying above every root.** -/
+/-- *The highest root is the only root lying above every root.* -/
 theorem forall_root_sub_mem_posRootCone_iff {i : ι} :
     (∀ j, P.root i - P.root j ∈ TauCeti.posRootCone P b) ↔ i = b.highestRoot := by
   refine ⟨fun hi ↦ P.root.injective ?_, fun h ↦ h ▸ b.root_highestRoot_sub_mem_posRootCone⟩
@@ -318,7 +325,7 @@ theorem forall_root_sub_mem_posRootCone_iff {i : ι} :
     (hi b.highestRoot) (b.root_highestRoot_sub_mem_posRootCone i) ?_)
   abel
 
-/-- **Every root other than the highest root has strictly smaller height.** -/
+/-- *Every root other than the highest root has strictly smaller height.* -/
 theorem height_lt_height_highestRoot {j : ι} (hj : j ≠ b.highestRoot) :
     b.height j < b.height b.highestRoot := by
   refine (b.height_le_height_highestRoot j).lt_of_ne fun h ↦ hj (P.root.injective ?_)
@@ -326,16 +333,16 @@ theorem height_lt_height_highestRoot {j : ι} (hj : j ≠ b.highestRoot) :
     (b.root_highestRoot_sub_mem_posRootCone j) ?_)).symm
   simp [h]
 
-/-- **An automorphism permuting the simple roots fixes the highest root**: it preserves heights,
-and `θ` is the only root of maximal height. -/
+/-- *An automorphism permuting the simple roots fixes the highest root*: it preserves heights,
+and $`\theta` is the only root of maximal height. -/
 theorem indexEquiv_highestRoot (u : P.Aut)
     (hu : ∀ j ∈ b.support, u.indexEquiv j ∈ b.support) :
     u.indexEquiv b.highestRoot = b.highestRoot := by
   by_contra h
   exact (b.height_lt_height_highestRoot h).ne (b.height_indexEquiv hu _)
 
-/-- **Every root other than the negative of the highest root has height strictly greater than
-`-ht(θ)`.** -/
+/-- *Every root other than the negative of the highest root has height strictly greater than
+$`-ht(\theta)`.* -/
 theorem neg_height_highestRoot_lt_height {j : ι}
     (hj : j ≠ P.reflectionPerm b.highestRoot b.highestRoot) :
     -b.height b.highestRoot < b.height j := by
@@ -345,9 +352,9 @@ theorem neg_height_highestRoot_lt_height {j : ι}
   omega
 
 variable {b} in
-/-- **The highest root takes the largest value of all roots** at a point where every simple root
-is nonnegative, since `θ - α` is a nonnegative combination of the simple roots for every root
-`α`. -/
+/-- *The highest root takes the largest value of all roots* at a point where every simple root is
+nonnegative, since $`\theta - \alpha` is a nonnegative combination of the simple roots for every
+root $`\alpha`. -/
 theorem _root_.RootPairing.root'_le_root'_highestRoot [Preorder R] [IsOrderedAddMonoid R]
     {x : N} (hx : ∀ i ∈ b.support, 0 ≤ P.root' i x) (j : ι) :
     P.root' j x ≤ P.root' b.highestRoot x := by
@@ -355,10 +362,11 @@ theorem _root_.RootPairing.root'_le_root'_highestRoot [Preorder R] [IsOrderedAdd
     (b.root_highestRoot_sub_mem_posRootCone j)
   rwa [map_sub, LinearMap.sub_apply, sub_nonneg] at h
 
-/-- **The symmetrized highest-root bound**: if `ψ` sends each root `β` to `d_β β^∨` and the `dᵢ`
-of the simple roots are nonnegative, then at a weight `y` where every simple coroot is
-nonnegative, `d_β ⟨y, β^∨⟩ ≤ d_θ ⟨y, θ^∨⟩` for every root `β`, since `θ - β` is a natural
-combination of the simple roots. -/
+/-- *The symmetrized highest-root bound*: if {lean}`ψ` sends each root $`\beta` to
+$`d_\beta \beta^\vee` and the $`d_i` of the simple roots are nonnegative, then at a weight {lean}`y`
+where every simple coroot is nonnegative,
+$`d_\beta \langle y, \beta^\vee \rangle \le d_\theta \langle y, \theta^\vee \rangle` for every root
+$`\beta`, since $`\theta - \beta` is a natural combination of the simple roots. -/
 theorem mul_coroot'_le_mul_coroot'_highestRoot [PartialOrder R] [IsOrderedRing R] {d : ι → R}
     {ψ : M →ₗ[R] N} (hψ : ∀ i, ψ (P.root i) = d i • P.coroot i)
     (hd : ∀ i ∈ b.support, 0 ≤ d i) {y : M} (hy : ∀ i ∈ b.support, 0 ≤ P.coroot' i y) (j : ι) :
@@ -374,7 +382,7 @@ theorem mul_coroot'_le_mul_coroot'_highestRoot [PartialOrder R] [IsOrderedRing R
     exact nsmul_nonneg (mul_nonneg (hd i hi) (hy i hi)) _
   rwa [map_sub, hg, hg, sub_nonneg] at hnn
 
-/-- **The highest root is long**: for every root-positive form, no root is longer than the
+/-- *The highest root is long*: for every root-positive form, no root is longer than the
 highest root. -/
 theorem rootLength_le_rootLength_highestRoot {S : Type*} [CommRing S] [LinearOrder S]
     [IsStrictOrderedRing S] [Algebra S R] [FaithfulSMul S R] [Module S M] [IsScalarTower S R M]
@@ -420,8 +428,8 @@ theorem rootLength_le_rootLength_highestRoot {S : Type*} [CommRing S] [LinearOrd
     exact_mod_cast add_nonneg (b.pairingIn_highestRoot_nonneg hk) (hdom k hk)
   linarith
 
-/-- **A root other than `±θ` pairs with the coroot of the highest root to `-1`, `0` or `1`**,
-because the highest root is long. -/
+/-- *A root other than $`\pm\theta` pairs with the coroot of the highest root to $`-1`, $`0` or
+$`1`*, because the highest root is long. -/
 theorem pairingIn_highestRoot_right_mem {j : ι} (h : P.root j ≠ P.root b.highestRoot)
     (h' : P.root j ≠ -P.root b.highestRoot) :
     P.pairingIn ℤ j b.highestRoot ∈ ({-1, 0, 1} : Set ℤ) := by
@@ -430,7 +438,8 @@ theorem pairingIn_highestRoot_right_mem {j : ι} (h : P.root j ≠ P.root b.high
   exact ((P.posRootForm ℤ).rootLength_lt_of_pairingIn_notMem h h' hmem).not_ge
     (b.rootLength_le_rootLength_highestRoot (P.posRootForm ℤ) j)
 
-/-- **A positive root other than `θ` pairs with the coroot of the highest root to `0` or `1`.** -/
+/-- *A positive root other than $`\theta` pairs with the coroot of the highest root to $`0` or
+$`1`.* -/
 theorem pairingIn_highestRoot_right_eq_zero_or_eq_one {j : ι} (hj : b.IsPos j)
     (hne : j ≠ b.highestRoot) :
     P.pairingIn ℤ j b.highestRoot = 0 ∨ P.pairingIn ℤ j b.highestRoot = 1 := by

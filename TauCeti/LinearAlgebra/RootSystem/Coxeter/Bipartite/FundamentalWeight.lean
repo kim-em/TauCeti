@@ -8,25 +8,29 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.Walk
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Coefficients
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartite Weyl walks on fundamental weights
 
-Let `c` be a two-colouring of the Dynkin diagram of a base `b`, and write `ϖ_i` for the
-fundamental weights (the fundamental coweights of the coroot flip `b.flip`). The colour-class
-product of colour `x` subtracts `α_i` from `ϖ_i` when `i` has colour `x` and fixes `ϖ_i`
-otherwise. Consequently, the Weyl walks `b.weylWalk c x m` move a simple root `α_j` to a
-difference of two walk images of `ϖ_j`, and the root form pairs the walk images of simple roots
-against fundamental weights symmetrically.
+Let $`c` be a two-colouring of the Dynkin diagram of a base $`b`, and write $`\varpi_i` for the
+fundamental weights (the fundamental coweights of the coroot flip {name}`RootPairing.Base.flip` of
+$`b`). The colour-class product of colour $`x` subtracts $`\alpha_i` from $`\varpi_i` when $`i` has
+colour $`x` and fixes $`\varpi_i` otherwise. Consequently, the Weyl walks
+{name}`RootPairing.Base.weylWalk` of $`b`, $`c`, $`x` and $`m` move a simple root $`\alpha_j` to a
+difference of two walk images of $`\varpi_j`, and the root form pairs the walk images of simple
+roots against fundamental weights symmetrically.
 
 ## Main results
 
-* `RootPairing.Base.colorClassProd_smul_fundamentalCoweightBasis_flip`: a colour-class product on
-  `ϖ_i`.
-* `RootPairing.Base.weylWalk_smul_fundamentalCoweightBasis_flip_sub`: a walk image of `α_j` as a
-  difference of walk images of `ϖ_j`.
-* `RootPairing.Base.rootForm_weylWalk_smul_root_fundamentalCoweightBasis_flip`: exchanging the
-  roles of `i` and `j` in `(w_m α_j, ϖ_i)`.
+* {forward}`RootPairing.Base.colorClassProd_smul_fundamentalCoweightBasis_flip`: a colour-class
+  product on $`\varpi_i`.
+* {forward}`RootPairing.Base.weylWalk_smul_fundamentalCoweightBasis_flip_sub`: a walk image of
+  $`\alpha_j` as a difference of walk images of $`\varpi_j`.
+* {forward}`RootPairing.Base.rootForm_weylWalk_smul_root_fundamentalCoweightBasis_flip`: exchanging
+  the roles of $`i` and $`j` in $`(w_m \alpha_j, \varpi_i)`.
 -/
 
 public noncomputable section
@@ -40,8 +44,8 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] {P : RootPairing ι K M N} [Finite ι]
   [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem] (b : P.Base)
 
-/-- The colour-class product of colour `x` subtracts `α_i` from the fundamental weight `ϖ_i` when
-`i` has colour `x`, and fixes `ϖ_i` otherwise. -/
+/-- The colour-class product of colour {lean}`x` subtracts $`\alpha_i` from the fundamental weight
+$`\varpi_i` when {lean}`i` has colour {lean}`x`, and fixes $`\varpi_i` otherwise. -/
 theorem colorClassProd_smul_fundamentalCoweightBasis_flip
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (i : b.support) :
     (weylCoxeterSystem P b).colorClassProd c x •
@@ -56,8 +60,8 @@ theorem colorClassProd_smul_fundamentalCoweightBasis_flip
     rw [b.coroot'_fundamentalCoweightBasis_flip, ite_eq_right hji, ite_self, zero_smul]
   · exact fun h ↦ absurd (Finset.mem_univ i) h
 
-/-- A walk image of the simple root `α_j` of colour `x` is the difference of two walk images of
-the fundamental weight `ϖ_j`. -/
+/-- A walk image of the simple root $`\alpha_j` of colour {lean}`x` is the difference of two walk
+images of the fundamental weight $`\varpi_j`. -/
 theorem weylWalk_smul_fundamentalCoweightBasis_flip_sub
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) {j : b.support} (hj : c j = x)
     (m : ℕ) :
@@ -84,10 +88,10 @@ theorem weylWalk_smul_fundamentalCoweightBasis_flip_sub
       exact b.weylWalk_succ_succ c x (m + 1)
     rw [hleft1, hleft2, mul_smul, mul_smul, ← smul_sub, ih, hw, mul_smul]
 
-/-- The first factor applied by the Weyl walk `b.weylWalk c (!y) (k + 2)` (its second step, after
-the initial identity step) is the colour-class product of colour `y`. When `y` differs from the
-colour of `i`, this factor fixes `ϖ_i`, so the walk acts on `ϖ_i` as the shorter walk
-`b.weylWalk c y (k + 1)`. -/
+/-- The first factor applied by the Weyl walk {lean}`b.weylWalk c (!y) (k + 2)` (its second step,
+after the initial identity step) is the colour-class product of colour {lean}`y`. When {lean}`y`
+differs from the colour of {lean}`i`, this factor fixes $`\varpi_i`, so the walk acts on $`\varpi_i`
+as the shorter walk {lean}`b.weylWalk c y (k + 1)`. -/
 theorem weylWalk_smul_fundamentalCoweightBasis_flip_of_ne
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {y : Bool} {i : b.support}
     (hi : c i ≠ y) (k : ℕ) :
@@ -153,10 +157,10 @@ private lemma rootForm_weylWalk_smul_root_fundamentalCoweightBasis_flip_add_two 
       rw [b.weylWalk_smul_fundamentalCoweightBasis_flip_of_ne c hci_ne_y k, hy,
         b.weylWalk_smul_fundamentalCoweightBasis_flip_sub c (c i) rfl k]
 
-/-- **Exchanging the roles of `i` and `j`** in the root form of a walk image of `α_j` against
-`ϖ_i`: for `m ≥ 1` (excluding `m = 1` with `i`, `j` of different colours),
-`(w^{c j}_m α_j, ϖ_i) = (w^{c i}_{m'} α_i, ϖ_j)`, where `m' = m` if the last step of the walk has
-the colour of `i` and `m' = m - 1` otherwise. -/
+/-- *Exchanging the roles of {lean}`i` and {lean}`j`* in the root form of a walk image of
+$`\alpha_j` against $`\varpi_i`: for $`m \ge 1` (excluding $`m = 1` with {lean}`i`, {lean}`j` of
+different colours), $`(w^{c j}_m \alpha_j, \varpi_i) = (w^{c i}_{m'} \alpha_i, \varpi_j)`, where
+$`m' = m` if the last step of the walk has the colour of {lean}`i` and $`m' = m - 1` otherwise. -/
 theorem rootForm_weylWalk_smul_root_fundamentalCoweightBasis_flip [Fintype ι]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (i j : b.support) {m : ℕ}
     (hm1 : 1 ≤ m) (hnot : ¬ (m = 1 ∧ c i ≠ c j)) :

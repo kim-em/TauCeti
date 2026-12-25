@@ -9,28 +9,32 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo.Positive
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo.Transport
 import TauCeti.Algebra.Group.Subgroup.OrderedProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered products of positive B₂ root subgroups
 
-The four positive root subgroups of the pinned B₂ datum admit product expressions in any
-prescribed order, on every Kostant-stable lattice with nilpotent simple root operators and over
-every commutative value ring. The indices are the first four entries of the native `b2Index`
-table: the long simple root, the short simple root, their sum, and the highest root.
+The four positive root subgroups of the pinned B₂ datum admit product expressions in any prescribed
+order, on every Kostant-stable lattice with nilpotent simple root operators and over every
+commutative value ring. The indices are the first four entries of the native
+{forward_lean (ns := TauCeti.DynkinType)}`b2Index` table: the long simple root, the short simple
+root, their sum, and the highest root.
 
 The two nontrivial positive-root commutators land in later entries of this table. The two-factor
 formula is used integrally, so no division by two in the value ring is needed. In particular,
 the result includes characteristic two and nonreduced rings. This is existence of root
 coordinates, not uniqueness or generation by the two positive simple root groups.
 
-We apply the graded collection theorem `TauCeti.mem_biSup_iff_exists_list_prod_map` to the
+We apply the graded collection theorem {name}`TauCeti.mem_biSup_iff_exists_list_prod_map` to the
 native Chevalley root homomorphisms. These product coordinates supply the positive unipotent
 part of Bruhat normal forms.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 15 and 17.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorems 5.2.2 and 5.3.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 15 and 17.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorems 5.2.2 and 5.3.3.
 -/
 
 public section

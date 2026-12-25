@@ -10,6 +10,9 @@ import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NotG2
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.NotG2
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.G2
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Punctured-positive normalization
@@ -24,20 +27,26 @@ commutative value ring is arbitrary. No structure constant is inverted, and neit
 by positive simple root groups nor uniqueness of the factors is asserted.
 
 Outside G₂, positive normalization follows from the commutator height bound in
-`Root.Collection.NotG2`: commutator factors have height greater than one, so cannot be the
-omitted simple root. This includes F₄ by `instIsNotG2RationalRootSystemF4`; positive-root
-collection there is supplied by `mem_iSup_posRoots_chevalleyRootSubgroup_iff_exists_list_prod`.
-In G₂, the native table-index bound in `commutator_range_chevalleyRootSubgroup_g2_le`
-from `Root.Collection.G2` keeps commutator factors away from the omitted simple root.
-Rank-one normalization and factorization then use
-`closure_simpleRootPair_le_normalizer_posRoots_diff_singleton_of_le_normalizer` and
-`mem_iSup_posRoots_iff_exists_posRoots_diff_singleton_mul_of_le_normalizer`
-from `Root.Positive`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.NotG2`:
+commutator factors have height greater than one, so cannot be the omitted simple root. This includes
+F₄ by {forward_lean (ns := TauCeti.DynkinType)}`instIsNotG2RationalRootSystemF4`; positive-root
+collection there is supplied by
+{name (full := TauCeti.DynkinType.mem_iSup_posRoots_chevalleyRootSubgroup_iff_exists_list_prod)}`mem_iSup_posRoots_chevalleyRootSubgroup_iff_exists_list_prod`.
+In G₂, the native table-index bound in
+{name (full := TauCeti.DynkinType.commutator_range_chevalleyRootSubgroup_g2_le)}`commutator_range_chevalleyRootSubgroup_g2_le`
+from
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.G2`
+keeps commutator factors away from the omitted simple root. Rank-one normalization and factorization
+then use
+{name (full := TauCeti.DynkinType.closure_simpleRootPair_le_normalizer_posRoots_diff_singleton_of_le_normalizer)}`closure_simpleRootPair_le_normalizer_posRoots_diff_singleton_of_le_normalizer`
+and
+{name (full := TauCeti.DynkinType.mem_iSup_posRoots_iff_exists_posRoots_diff_singleton_mul_of_le_normalizer)}`mem_iSup_posRoots_iff_exists_posRoots_diff_singleton_mul_of_le_normalizer`
+from {module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Positive`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, proof of Theorem 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §§5.2 and 8.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, proof of Theorem 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §§5.2 and 8.3.
 -/
 
 public section

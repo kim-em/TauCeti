@@ -7,39 +7,42 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.FixedPoints
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.RootSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on every root subgroup of the Geck carrier
 
-Every root subgroup of the Geck carrier is obtained by conjugating a numbered raising subgroup by
-an integral Weyl-word representative. Since those representatives are defined over `ℤ`, Frobenius
-fixes them. It consequently preserves the subgroup at every root and raises its parameter to the
-corresponding prime-power exponent:
+Every root subgroup of the Geck carrier is obtained by conjugating a numbered raising subgroup by an
+integral Weyl-word representative. Since those representatives are defined over $`\mathbb{Z}`,
+Frobenius fixes them. It consequently preserves the subgroup at every root and raises its parameter
+to the corresponding prime-power exponent:
 
-```text
+```
 Frob_{p^k}(x_{w αᵢ}(u)) = x_{w αᵢ}(u^{p^k}).
 ```
 
-The fixed points in such a root subgroup are therefore exactly the elements whose parameters lie
-in the Frobenius-fixed subring. The bundled map
-`TauCeti.DynkinType.geckWeylRootSubgroupFixedPoints` realizes that copy of the additive group of
-the fixed subring inside the fixed subgroup of the carrier.
+The fixed points in such a root subgroup are therefore exactly the elements whose parameters lie in
+the Frobenius-fixed subring. The bundled map
+{forward}`TauCeti.DynkinType.geckWeylRootSubgroupFixedPoints` realizes that copy of the additive
+group of the fixed subring inside the fixed subgroup of the carrier.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckFrobenius_geckWeylWordPoint`: Frobenius fixes every integral Weyl-word
-  representative.
-* `TauCeti.DynkinType.geckFrobenius_geckWeylRootSubgroupPoints`: Frobenius preserves every root
-  subgroup and raises its parameter.
-* `TauCeti.DynkinType.geckWeylRootSubgroupPoints_mem_fixedSubgroup_geckFrobenius_iff`: a point in a
-  root subgroup is Frobenius-fixed exactly when its parameter is.
-* `TauCeti.DynkinType.geckWeylRootSubgroupFixedPoints`: the root subgroup over the fixed subring,
-  as a subgroup of the Frobenius-fixed carrier points.
+* {forward}`TauCeti.DynkinType.geckFrobenius_geckWeylWordPoint`: Frobenius fixes every integral
+  Weyl-word representative.
+* {forward}`TauCeti.DynkinType.geckFrobenius_geckWeylRootSubgroupPoints`: Frobenius preserves every
+  root subgroup and raises its parameter.
+* {forward}`TauCeti.DynkinType.geckWeylRootSubgroupPoints_mem_fixedSubgroup_geckFrobenius_iff`: a
+  point in a root subgroup is Frobenius-fixed exactly when its parameter is.
+* {forward}`TauCeti.DynkinType.geckWeylRootSubgroupFixedPoints`: the root subgroup over the fixed
+  subring, as a subgroup of the Frobenius-fixed carrier points.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 -/
 
 public section
@@ -59,8 +62,8 @@ attribute [local instance high] Algebra.toModule
 variable (t : DynkinType) (ht : t.Valid) (p k : ℕ)
 variable (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- **Frobenius fixes every Weyl-word representative of the Geck carrier.** These points are
-defined over `ℤ`, so functoriality along the `p ^ k`-power Frobenius leaves them unchanged. -/
+/-- *Frobenius fixes every Weyl-word representative of the Geck carrier.* These points are defined
+over $`\mathbb{Z}`, so functoriality along the $`p^k`-power Frobenius leaves them unchanged. -/
 @[simp]
 theorem geckFrobenius_geckWeylWordPoint (l : List (Fin t.rank)) :
     t.geckFrobenius ht p k A (t.geckWeylWordPoint ht l A) =
@@ -72,8 +75,8 @@ theorem geckFrobenius_geckWeylWordPoint (l : List (Fin t.rank)) :
   rw [TauCeti.GeneralLinear.IntegralPointsPresentation.coe_map] at h
   exact h
 
-/-- **Frobenius raises the parameter of every root subgroup of the Geck carrier to its
-`p ^ k`-th power.** The root `w αᵢ` itself is unchanged. -/
+/-- *Frobenius raises the parameter of every root subgroup of the Geck carrier to its
+$`p^k`-th power.* The root $`w \alpha_i` itself is unchanged. -/
 -- Not a `simp` lemma: the existing pointwise and map lemmas already prove it, so `simpNF` rejects
 -- the annotation as a duplicate.
 theorem geckFrobenius_geckWeylRootSubgroupPoints (l : List (Fin t.rank))
@@ -101,8 +104,9 @@ theorem geckWeylRootSubgroupPoints_mem_fixedSubgroup_geckFrobenius_iff
   rw [(t.geckWeylRootSubgroupPoints_injective ht l i A).eq_iff,
     ← Multiplicative.toAdd.injective.eq_iff, toAdd_ofAdd, mem_frobeniusFixedSubring]
 
-/-- **The root subgroup over the Frobenius-fixed subring**, embedded in the fixed points of the
-Geck carrier. Its underlying point is `x_{w αᵢ}(u)` after including the parameter into `A`. -/
+/-- *The root subgroup over the Frobenius-fixed subring*, embedded in the fixed points of the Geck
+carrier. Its underlying point is $`x_{w \alpha_i}(u)` after including the parameter into {name}`A`.
+-/
 def geckWeylRootSubgroupFixedPoints (l : List (Fin t.rank)) (i : Fin t.rank) :
     Multiplicative (frobeniusFixedSubring A p k) →*
       fixedSubgroup (t.geckFrobenius ht p k A) :=
@@ -110,7 +114,7 @@ def geckWeylRootSubgroupFixedPoints (l : List (Fin t.rank)) (i : Fin t.rank) :
     (t.geckWeylRootSubgroupPoints ht l i ↥(frobeniusFixedSubring A p k))
 
 /-- The fixed-root-subgroup map is the original root-subgroup parametrization after including the
-parameter from the Frobenius-fixed subring into `A`. -/
+parameter from the Frobenius-fixed subring into {name}`A`. -/
 @[simp]
 theorem coe_geckWeylRootSubgroupFixedPoints (l : List (Fin t.rank)) (i : Fin t.rank)
     (u : Multiplicative (frobeniusFixedSubring A p k)) :
@@ -132,8 +136,8 @@ theorem geckWeylRootSubgroupFixedPoints_injective (l : List (Fin t.rank)) (i : F
   (t.geckPointsMulEquivFixedSubgroupGeckFrobenius ht p k A).injective.comp
     (t.geckWeylRootSubgroupPoints_injective ht l i ↥(frobeniusFixedSubring A p k))
 
-/-- **The fixed points in a Geck root subgroup are exactly its points over the Frobenius-fixed
-subring.** This identifies the intersection inside the ambient carrier, not merely a one-sided
+/-- *The fixed points in a Geck root subgroup are exactly its points over the Frobenius-fixed
+subring.* This identifies the intersection inside the ambient carrier, not merely a one-sided
 inclusion. -/
 theorem map_subtype_range_geckWeylRootSubgroupFixedPoints_eq
     (l : List (Fin t.rank)) (i : Fin t.rank) :

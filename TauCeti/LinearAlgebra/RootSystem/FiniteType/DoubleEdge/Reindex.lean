@@ -10,34 +10,38 @@ import TauCeti.Logic.Equiv.Fin.Basic
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Basic
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.TwoDoubleEdges
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing path-shaped diagrams with a double edge
 
-The classification of the model matrices `TauCeti.doubleEdgeCartanMatrix p q` is already known:
-when both chains are nonempty, finite type leaves precisely the families `B_n`, `C_n`, and the
-exceptional type `F_4`. To apply that result to an arbitrary Cartan matrix, its diagram must first
-be reindexed onto the model.
+The classification of the model matrices {forward_lean}`TauCeti.doubleEdgeCartanMatrix p q` is
+already known: when both chains are nonempty, finite type leaves precisely the families $`B_n`,
+$`C_n`, and the exceptional type $`F_4`. To apply that result to an arbitrary Cartan matrix, its
+diagram must first be reindexed onto the model.
 
 This file performs that reindexing for the branchless case. A preconnected finite-type diagram in
 which every vertex has degree at most two is a path. After orienting the path so that a chosen
-double edge points from `-1` to `-2`, cutting at that edge gives two nonempty chains. No other edge
-of the path is multiple: applying the affine-diagram exclusion
-`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_chain_of_two_le` inductively along the path rules
-out a second one. Hence every other edge is simple, and the matrix itself -- not merely its
-underlying graph -- is `TauCeti.doubleEdgeCartanMatrix p q` after one simultaneous relabelling.
+double edge points from $`-1` to $`-2`, cutting at that edge gives two nonempty chains. No other
+edge of the path is multiple: applying the affine-diagram exclusion
+{name}`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_chain_of_two_le` inductively along the path
+rules out a second one. Hence every other edge is simple, and the matrix itself -- not merely its
+underlying graph -- is {forward_lean}`TauCeti.doubleEdgeCartanMatrix p q` after one simultaneous
+relabelling.
 
 ## Main result
 
-* `TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix`: a preconnected finite-type
-  matrix of maximum degree two containing one oriented double edge reindexes to a nonempty
-  `TauCeti.doubleEdgeCartanMatrix p q`.
+* {forward}`TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix`: a preconnected
+  finite-type matrix of maximum degree two containing one oriented double edge reindexes to a
+  nonempty {forward_lean}`TauCeti.doubleEdgeCartanMatrix p q`.
 
 This is the reindexing bridge in the double-edge branch of the classification of finite-type
 Cartan matrices under the degree-at-most-two hypothesis. Excluding branch vertices in a general
 connected diagram containing a double edge is a separate result. See J. E. Humphreys,
-*Introduction to Lie Algebras and Representation Theory*, section 11.4, and Bourbaki,
-*Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI, section 4.
+_Introduction to Lie Algebras and Representation Theory_, section 11.4, and Bourbaki,
+_Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI, section 4.
 -/
 
 public section
@@ -51,7 +55,7 @@ variable {B : Type*} {A : Matrix B B ℤ} {n : ℕ}
 /-! ## The double-edge model read along its path -/
 
 /-- The entries of a double-edge model, read along its underlying path. The only oriented
-exception to the value `-1` on adjacent vertices is the `-2` half of the double edge. -/
+exception to the value $`-1` on adjacent vertices is the $`-2` half of the double edge. -/
 private lemma doubleEdgeCartanMatrix_apply_eq_path (p q n : ℕ) (hp : 0 < p) (hq : 0 < q)
     (hpq : p + q = n) (x y : Fin p ⊕ Fin q) :
     doubleEdgeCartanMatrix p q x y =
@@ -147,9 +151,9 @@ private theorem exists_equiv_forall_eq_doubleEdgeCartanMatrix_of_pathEquiv
     exact ha (h.diagramGraph_adj_iff.mpr ⟨hij, hne⟩)
 
 /-- The reindexing theorem with the uniqueness of the multiple edge assumed. The hypothesis
-`hsimple` on off-diagonal entries is the matrix form of saying that the chosen edge is the only
-multiple edge; in particular it already forces the opposite entry `A u v` to be `-1`. The path
-argument below discharges it. -/
+{lean}`hsimple` on off-diagonal entries is the matrix form of saying that the chosen edge is the
+only multiple edge; in particular it already forces the opposite entry {lean}`A u v` to be $`-1`.
+The path argument below discharges it. -/
 private theorem IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_of_simple
     [Fintype B] [DecidableEq B] (h : IsFiniteType A)
     (hconn : (diagramGraph A).Connected) (hdeg : ∀ i, (diagramGraph A).degree i ≤ 2)
@@ -179,7 +183,7 @@ private theorem IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_of_si
 
 /-! ## A path carries at most one multiple edge -/
 
-/-- Starting from a multiple edge at position `a` in a path numbering, every later edge is
+/-- Starting from a multiple edge at position {lean}`a` in a path numbering, every later edge is
 single. -/
 private theorem apply_mul_apply_eq_one_of_isoPathGraph_of_lt (h : IsFiniteType A)
     (k : diagramGraph A ≃g pathGraph n)
@@ -312,10 +316,11 @@ private theorem apply_mul_apply_eq_one_of_isoPathGraph (h : IsFiniteType A)
     rw [mul_comm]
     exact hfirst
 
-/-- **A path-shaped finite-type matrix containing an oriented double edge is a double-edge model.**
-Suppose the diagram is preconnected, every vertex has degree at most two, and the edge `u -- v`
-carries `A v u = -2`. Then there are nonempty chains of lengths `p` and `q` and a simultaneous
-relabelling under which `A` is `TauCeti.doubleEdgeCartanMatrix p q`.
+/-- *A path-shaped finite-type matrix containing an oriented double edge is a double-edge model.*
+Suppose the diagram is preconnected, every vertex has degree at most two, and the edge $`u -- v`
+carries {lean}`A v u = -2`. Then there are nonempty chains of lengths $`p` and $`q` and a
+simultaneous relabelling under which {lean}`A` is
+{forward_lean}`TauCeti.doubleEdgeCartanMatrix p q`.
 
 Nothing is assumed about the other edges: the path argument above proves that the chosen edge is
 the only multiple edge, and the finite-type sign conditions then determine every remaining nonzero

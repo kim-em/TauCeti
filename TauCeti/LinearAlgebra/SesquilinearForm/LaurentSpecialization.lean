@@ -7,39 +7,46 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import TauCeti.Algebra.Polynomial.Laurent.Specialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specializing q-sesquilinear forms at a unit
 
-Let `R` be a commutative ring.  For a unit `ε` of `R` and a module `N` over `R[q,q⁻¹]`, the
-specialization `N_ε = TauCeti.LaurentSpecialization ε N` is the base change of `N` along
-evaluation at `q = ε`; on it `q` acts as `ε`.
+Let $`R` be a commutative ring. For a unit $`\varepsilon` of $`R` and a module $`N` over
+$`R[q,q^{-1}]`, the specialization $`N_\varepsilon` =
+{forward_lean (ns := TauCeti)}`TauCeti.LaurentSpecialization ε N` is the base change of $`N` along
+evaluation at $`q = \varepsilon`; on it $`q` acts as $`\varepsilon`.
 
-A sesquilinear form `b : N₁ × N₂ → R[q,q⁻¹]`, antilinear in its first argument for the involution
-`q ↦ q⁻¹` (`LaurentPolynomial.invert`) and linear in its second, specializes to an `R`-bilinear
-form on `N₁_ε₁ × N₂_ε₂` with values `laurentEval ε₂ (b x y)` whenever `ε₁⁻¹ = ε₂`: evaluating
-`invert p` at `ε₂` is evaluating `p` at `ε₂⁻¹`.  Taking `ε₁ = ε₂ = ε` needs `ε⁻¹ = ε`; over
-`R = ℤ` this is automatic, the two units being `q = 1` and `q = -1`.  This is how the q-Euler form
-of a graded category specializes.
+A sesquilinear form $`b : N_1 \times N_2 \to R[q,q^{-1}]`, antilinear in its first argument for the
+involution $`q \mapsto q^{-1}` ({name}`LaurentPolynomial.invert`) and linear in its second,
+specializes to an $`R`-bilinear form on $`{N_1}_{\varepsilon_1} \times {N_2}_{\varepsilon_2}` with
+values $`\operatorname{laurentEval}(\varepsilon_2, b(x, y))` whenever
+$`\varepsilon_1^{-1} = \varepsilon_2`: evaluating $`\operatorname{invert}(p)` at $`\varepsilon_2` is
+evaluating $`p` at $`\varepsilon_2^{-1}`. Taking $`\varepsilon_1 = \varepsilon_2 = \varepsilon`
+needs $`\varepsilon^{-1} = \varepsilon`; over $`R = \mathbb{Z}` this is automatic, the two units
+being $`q = 1` and $`q = -1`. This is how the q-Euler form of a graded category specializes.
 
 Specialization does not preserve nondegeneracy: over a nontrivial coefficient ring, the Laurent
-matrix with rows `(1, q)` and `(q, 1)` has determinant `1 - q²`, which is a non-zero-divisor,
-while its value at any `ε` with `ε⁻¹ = ε` has determinant zero.
+matrix with rows $`(1, q)` and $`(q, 1)` has determinant $`1 - q^2`, which is a non-zero-divisor,
+while its value at any $`\varepsilon` with $`\varepsilon^{-1} = \varepsilon` has determinant zero.
 
 ## Main definitions
 
-* `LinearMap.laurentSpecialize`: the specialization of a q-sesquilinear form.
+* {forward}`LinearMap.laurentSpecialize`: the specialization of a q-sesquilinear form.
 
 ## Main results
 
-* `LinearMap.laurentSpecialize_mk_mk`: the specialized form is evaluation of the original one.
-* `TauCeti.exists_nondegenerate_and_not_nondegenerate_map_laurentEval`: nondegeneracy of a
-  Laurent-polynomial matrix need not survive evaluation at `q = ±1`.
+* {forward}`LinearMap.laurentSpecialize_mk_mk`: the specialized form is evaluation of the original
+  one.
+* {forward}`TauCeti.exists_nondegenerate_and_not_nondegenerate_map_laurentEval`: nondegeneracy of a
+  Laurent-polynomial matrix need not survive evaluation at $`q = \pm1`.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Sections 1.2 and 3.1, on the specialization of
+  Combinatorial Theory, Series A* *185* (2022), Sections 1.2 and 3.1, on the specialization of
   the q-Euler form and the warning that it may become degenerate.
 -/
 
@@ -56,8 +63,8 @@ variable {N₁ N₂ : Type*} [AddCommGroup N₁] [Module R[T;T⁻¹] N₁] [Modu
   [IsScalarTower R R[T;T⁻¹] N₁] [AddCommGroup N₂] [Module R[T;T⁻¹] N₂] [Module R N₂]
   [IsScalarTower R R[T;T⁻¹] N₂]
 
-/-- A q-sesquilinear form evaluated at `q = ε₂`, as an `R`-bilinear form on the unspecialized
-modules. -/
+/-- A q-sesquilinear form evaluated at $`q = \varepsilon_2`, as an {lean}`R`-bilinear form on the
+unspecialized modules. -/
 private noncomputable def laurentEvalForm
     (b : N₁ →ₛₗ[(invert (R := R)).toRingEquiv.toRingHom] N₂ →ₗ[R[T;T⁻¹]] R[T;T⁻¹]) :
     N₁ →ₗ[R] N₂ →ₗ[R] R :=
@@ -71,19 +78,20 @@ private noncomputable def laurentEvalForm
       rw [← algebraMap_smul (A := R[T;T⁻¹]) r y, map_smul, smul_eq_mul, map_mul]
       simp)
 
-/-- The evaluated form takes the values of `b` evaluated at `ε₂`. -/
+/-- The evaluated form takes the values of {lean}`b` evaluated at {lean}`ε₂`. -/
 private theorem laurentEvalForm_apply
     (b : N₁ →ₛₗ[(invert (R := R)).toRingEquiv.toRingHom] N₂ →ₗ[R[T;T⁻¹]] R[T;T⁻¹])
     (x : N₁) (y : N₂) :
     laurentEvalForm (ε₂ := ε₂) b x y = laurentEval ε₂ (b x y) :=
   LinearMap.mk₂_apply ..
 
-/-- **The specialization of a q-sesquilinear form**, at `q = ε₁` in the first argument and at
-`q = ε₂` in the second, for units with `ε₁⁻¹ = ε₂`.  The form `b` is antilinear in its first
-argument for `q ↦ q⁻¹` and linear in its second; its specialization is the `R`-bilinear form on
-the specialized modules whose values are the values of `b` evaluated at `ε₂`.  Taking
-`ε₁ = ε₂ = ε` specializes both arguments at a unit with `ε⁻¹ = ε`; over `ℤ` this holds for both
-units, `q = 1` and `q = -1`. -/
+/-- *The specialization of a q-sesquilinear form*, at $`q = \varepsilon_1` in the first argument and
+at $`q = \varepsilon_2` in the second, for units with $`\varepsilon_1^{-1} = \varepsilon_2`. The
+form {lean}`b` is antilinear in its first argument for $`q \mapsto q^{-1}` and linear in its second;
+its specialization is the {lean}`R`-bilinear form on the specialized modules whose values are the
+values of {lean}`b` evaluated at {lean}`ε₂`. Taking $`\varepsilon_1 = \varepsilon_2 = \varepsilon`
+specializes both arguments at a unit with $`\varepsilon^{-1} = \varepsilon`; over $`\mathbb{Z}` this
+holds for both units, $`q = 1` and $`q = -1`. -/
 noncomputable def laurentSpecialize
     (b : N₁ →ₛₗ[(invert (R := R)).toRingEquiv.toRingHom] N₂ →ₗ[R[T;T⁻¹]] R[T;T⁻¹])
     (hε : ε₁⁻¹ = ε₂) :
@@ -101,8 +109,8 @@ noncomputable def laurentSpecialize
       rw [map_smul, smul_eq_mul, map_mul, laurentEval_T_one]
       rfl)).flip
 
-/-- **The specialized form is the evaluated form**: on specialized elements its value is the value
-of the Laurent form evaluated at `ε₂`. -/
+/-- *The specialized form is the evaluated form*: on specialized elements its value is the value
+of the Laurent form evaluated at {lean}`ε₂`. -/
 @[simp]
 theorem laurentSpecialize_mk_mk
     (b : N₁ →ₛₗ[(invert (R := R)).toRingEquiv.toRingHom] N₂ →ₗ[R[T;T⁻¹]] R[T;T⁻¹])
@@ -117,10 +125,11 @@ namespace TauCeti
 
 open scoped Polynomial
 
-/-- **Specialization need not preserve nondegeneracy.**  Over a nontrivial commutative ring `R`,
-some two-by-two Laurent-polynomial matrix is nondegenerate while its value at every unit `ε` with
-`ε⁻¹ = ε` is degenerate; over `ℤ` these are both specializations `q = 1` and `q = -1`.  The
-witness has rows `(1, q)` and `(q, 1)`, with determinant `1 - q²`, a non-zero-divisor. -/
+/-- *Specialization need not preserve nondegeneracy.* Over a nontrivial commutative ring {lean}`R`,
+some two-by-two Laurent-polynomial matrix is nondegenerate while its value at every unit
+$`\varepsilon` with $`\varepsilon^{-1} = \varepsilon` is degenerate; over $`\mathbb{Z}` these are
+both specializations $`q = 1` and $`q = -1`. The witness has rows $`(1, q)` and $`(q, 1)`, with
+determinant $`1 - q^2`, a non-zero-divisor. -/
 theorem exists_nondegenerate_and_not_nondegenerate_map_laurentEval (R : Type*) [CommRing R]
     [Nontrivial R] :
     ∃ M : Matrix (Fin 2) (Fin 2) R[T;T⁻¹], M.Nondegenerate ∧

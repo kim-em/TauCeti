@@ -9,43 +9,47 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Lattice
 import TauCeti.Algebra.Group.Submonoid.Closure
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simply connected root datum of type `E₇`
+# The simply connected root datum of type $`E_7`
 
-This file builds the pinned integral root datum of type `E₇` on the character and cocharacter
-lattices `Fin 7 → ℤ`. The character lattice is written in the fundamental-weight basis and the
-cocharacter lattice in the simple-coroot basis. Thus the `i`-th simple root is the `i`-th row of
-the Bourbaki-numbered Cartan matrix `CartanMatrix.E 7`, while the `i`-th simple coroot is the
-`i`-th standard basis vector.
+This file builds the pinned integral root datum of type $`E_7` on the character and cocharacter
+lattices {lean}`Fin 7 → ℤ`. The character lattice is written in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis. Thus the $`i`-th simple root is the $`i`-th row of
+the Bourbaki-numbered Cartan matrix {lean}`CartanMatrix.E 7`, while the $`i`-th simple coroot is the
+$`i`-th standard basis vector.
 
-Reflection in a norm-two vector preserves the `E₇` Gram form. The completeness theorem
-`TauCeti.DynkinType.exists_e7Coroot_eq` therefore supplies the reflected coroot from the pinned
-enumeration, and Mathlib's `RootPairing.mk'` constructs the required permutations of the 126 root
-indices. In particular, no reflection table is needed.
+Reflection in a norm-two vector preserves the $`E_7` Gram form. The completeness theorem
+{name}`TauCeti.DynkinType.exists_e7Coroot_eq` therefore supplies the reflected coroot from the
+pinned enumeration, and Mathlib's {name}`RootPairing.mk'` constructs the required permutations of
+the 126 root indices. In particular, no reflection table is needed.
 
 The coroots span their lattice, which is the simply connected condition consumed by the pinned
 Chevalley--Demazure construction. The roots instead span a sublattice of index two in the weight
-lattice, as recorded by the determinant of `CartanMatrix.E 7`.
+lattice, as recorded by the determinant of {lean}`CartanMatrix.E 7`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.e7SimplyConnectedRootDatum`: the pinned root datum of type `E₇`.
-* `TauCeti.DynkinType.e7SimplyConnectedBase`: the base formed by the first seven root indices.
+* {forward}`TauCeti.DynkinType.e7SimplyConnectedRootDatum`: the pinned root datum of type $`E_7`.
+* {forward}`TauCeti.DynkinType.e7SimplyConnectedBase`: the base formed by the first seven root
+  indices.
 
 ## Main results
 
-* `TauCeti.DynkinType.hasCartanType_e7SimplyConnectedRootDatum`: the pinned base has Cartan type
-  `E7`.
-* `TauCeti.DynkinType.corootSpan_e7SimplyConnectedRootDatum_eq_top`: the coroots span the
+* {forward}`TauCeti.DynkinType.hasCartanType_e7SimplyConnectedRootDatum`: the pinned base has Cartan
+  type $`E_7`.
+* {forward}`TauCeti.DynkinType.corootSpan_e7SimplyConnectedRootDatum_eq_top`: the coroots span the
   cocharacter lattice.
 
 ## References
 
-The coordinates and node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*,
-Plate VI, and Humphreys, *Introduction to Lie Algebras and Representation Theory*, section 12.1. Its
-assembly follows the `E₈` construction in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Datum`.
+The coordinates and node numbering follow Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_,
+Plate VI, and Humphreys, _Introduction to Lie Algebras and Representation Theory_, section 12.1. Its
+assembly follows the $`E_8` construction in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Datum`.
 -/
 
 public section
@@ -58,7 +62,8 @@ namespace DynkinType
 
 /-! ## Reflection stability -/
 
-/-- The pairing of the pinned root and coroot tables is symmetric, as type `E₇` is simply laced. -/
+/-- The pairing of the pinned root and coroot tables is symmetric, as type $`E_7` is simply laced.
+-/
 theorem e7Root_dotProduct_e7Coroot_comm (i j : Fin 126) :
     e7Root i ⬝ᵥ e7Coroot j = e7Root j ⬝ᵥ e7Coroot i := by
   rw [e7Root_apply, e7Root_apply, vecMul_dotProduct_comm (CartanMatrix.E_isSymm 7)]
@@ -76,11 +81,11 @@ private lemma exists_e7Coroot_reflection (i j : Fin 126) :
 
 /-! ## The pinned datum -/
 
-/-- The pinned simply connected root datum of type `E₇`.
+/-- The pinned simply connected root datum of type $`E_7`.
 
-Both lattices are `Fin 7 → ℤ`: the character lattice in the fundamental-weight basis and the
-cocharacter lattice in the simple-coroot basis. Root indices `0` through `6` are the Bourbaki
-simple roots; see `TauCeti.DynkinType.root_e7SimpleIndex`. -/
+Both lattices are {lean}`Fin 7 → ℤ`: the character lattice in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis. Root indices $`0` through $`6` are the Bourbaki
+simple roots; see {name}`TauCeti.DynkinType.root_e7SimpleIndex`. -/
 noncomputable def e7SimplyConnectedRootDatum : RootDatum (Fin 126) (Fin 7 → ℤ) (Fin 7 → ℤ) :=
   RootPairing.mk' (dotProductEquiv ℤ (Fin 7)).toLinearMap e7Root e7Coroot
     e7Root_dotProduct_coroot
@@ -100,10 +105,10 @@ noncomputable def e7SimplyConnectedRootDatum : RootDatum (Fin 126) (Fin 7 → �
       refine ⟨k, ?_⟩
       simpa [Module.preReflection_apply, dotProductEquiv_apply_apply] using hk)
 
-/-- The root embedding of the pinned `E₇` datum is the explicit table `e7Root`. -/
+/-- The root embedding of the pinned $`E_7` datum is the explicit table {name}`e7Root`. -/
 @[simp] lemma e7SimplyConnectedRootDatum_root : e7SimplyConnectedRootDatum.root = e7Root := (rfl)
 
-/-- The coroot embedding of the pinned `E₇` datum is the explicit table `e7Coroot`. -/
+/-- The coroot embedding of the pinned $`E_7` datum is the explicit table {name}`e7Coroot`. -/
 @[simp] lemma e7SimplyConnectedRootDatum_coroot :
     e7SimplyConnectedRootDatum.coroot = e7Coroot := (rfl)
 
@@ -111,19 +116,19 @@ noncomputable def e7SimplyConnectedRootDatum : RootDatum (Fin 126) (Fin 7 → �
 @[simp] lemma e7SimplyConnectedRootDatum_toLinearMap_apply (x y : Fin 7 → ℤ) :
     e7SimplyConnectedRootDatum.toLinearMap x y = x ⬝ᵥ y := (rfl)
 
-/-- Pairing a pinned `E₇` root with a coroot computes as their coordinate dot product. -/
+/-- Pairing a pinned $`E_7` root with a coroot computes as their coordinate dot product. -/
 @[simp] lemma e7SimplyConnectedRootDatum_pairing (i j : Fin 126) :
     e7SimplyConnectedRootDatum.pairing i j = e7Root i ⬝ᵥ e7Coroot j := (rfl)
 
 /-! ## The pinned base -/
 
-/-- The coroots of the pinned type `E₇` datum span the cocharacter lattice. This is the simply
+/-- The coroots of the pinned type $`E_7` datum span the cocharacter lattice. This is the simply
 connected lattice condition required by the pinned Chevalley--Demazure construction. -/
 theorem corootSpan_e7SimplyConnectedRootDatum_eq_top :
     e7SimplyConnectedRootDatum.corootSpan ℤ = ⊤ :=
   corootSpan_eq_top_of_coroot_eq_single coroot_e7SimpleIndex
 
-/-- The support of the pinned base of type `E₇`: the first seven root indices. -/
+/-- The support of the pinned base of type $`E_7`: the first seven root indices. -/
 private abbrev e7SimpleSupport : Finset (Fin 126) := simpleSupport e7SimpleIndex_injective
 
 private lemma e7Coroot_nonneg_or_nonpos (j : Fin 126) :
@@ -156,7 +161,7 @@ private lemma linearIndependent_coroot_e7SimpleIndex :
     LinearIndependent ℤ fun i : Fin 7 ↦ e7Coroot (e7SimpleIndex i) := by
   simpa only [coroot_e7SimpleIndex] using Pi.linearIndependent_single_one (Fin 7) ℤ
 
-/-- The Bourbaki-numbered base of the pinned simply connected root datum of type `E₇`. Its support
+/-- The Bourbaki-numbered base of the pinned simply connected root datum of type $`E_7`. Its support
 is the first seven root indices, carrying the simple roots in Bourbaki order. -/
 noncomputable def e7SimplyConnectedBase : e7SimplyConnectedRootDatum.Base where
   support := e7SimpleSupport
@@ -183,7 +188,7 @@ indices. -/
   rw [e7SimplyConnectedBase_support]
   exact mem_simpleSupport_iff_lt e7SimpleIndex_injective e7SimpleIndex_val
 
-/-- The Cartan integers at the first seven root indices are Mathlib's Bourbaki-numbered `E₇`
+/-- The Cartan integers at the first seven root indices are Mathlib's Bourbaki-numbered $`E_7`
 matrix. -/
 theorem pairing_e7SimpleIndex (i j : Fin 7) :
     e7SimplyConnectedRootDatum.pairing (e7SimpleIndex i) (e7SimpleIndex j) =
@@ -191,7 +196,7 @@ theorem pairing_e7SimpleIndex (i j : Fin 7) :
   rw [e7SimplyConnectedRootDatum_pairing, root_e7SimpleIndex, coroot_e7SimpleIndex,
     dotProduct_single, mul_one]
 
-/-- The pinned datum of type `E₇` has Cartan type `E7`, in Bourbaki node order. -/
+/-- The pinned datum of type $`E_7` has Cartan type {name}`E7`, in Bourbaki node order. -/
 theorem hasCartanType_e7SimplyConnectedRootDatum :
     HasCartanType e7SimplyConnectedRootDatum e7SimplyConnectedBase E7 :=
   hasCartanType_of_pairing_eq e7SimpleIndex_injective rfl fun i j ↦

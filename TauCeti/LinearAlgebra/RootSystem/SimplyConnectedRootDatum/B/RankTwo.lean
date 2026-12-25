@@ -7,65 +7,79 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.RootLength
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Datum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rank-two type `B` root datum in explicit coordinates
+# The rank-two type $`B` root datum in explicit coordinates
 
-`TauCeti.DynkinType.typeBSimplyConnectedRootDatum` is built uniformly in the rank, out of signed
-basis vectors and a rotated product enumeration, so its public interface reads off the simple roots
-and the simple coroots and nothing else. A consumer that has to check an equation on *every* root
-of a fixed small rank cannot work with that: it needs a coordinate table, in the same shape as the
-ones `TauCeti.DynkinType.g2Root` and `TauCeti.DynkinType.f4Root` carry for the two exceptional
-types built directly from coordinates.
+{name}`TauCeti.DynkinType.typeBSimplyConnectedRootDatum` is built uniformly in the rank, out of
+signed basis vectors and a rotated product enumeration, so its public interface reads off the simple
+roots and the simple coroots and nothing else. A consumer that has to check an equation on _every_
+root of a fixed small rank cannot work with that: it needs a coordinate table, in the same shape as
+the ones
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Basic")}`TauCeti.DynkinType.g2Root`
+and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Basic")}`TauCeti.DynkinType.f4Root`
+carry for the two exceptional types built directly from coordinates.
 
-This file supplies the missing rank-two table. It names the eight roots of `B₂` by reflection words
-in the two Bourbaki simple indices, and identifies their character and cocharacter coordinates.
+This file supplies the missing rank-two table. It names the eight roots of $`B_2` by reflection
+words in the two Bourbaki simple indices, and identifies their character and cocharacter
+coordinates.
 
 ## Coordinates
 
 The character lattice is the weight lattice in the fundamental-weight basis and the cocharacter
 lattice is the coroot lattice in the simple-coroot basis, so the coordinates of a root are its
 Cartan integers against the two simple coroots and the coordinates of a coroot are its coefficients
-on the two simple coroots. With `α₀` the long simple root and `α₁` the short one, the Cartan matrix
-being `!![2, -2; -1, 2]` (`TauCeti.DynkinType.cartanMatrix_B_two_eq`), the enumeration is
+on the two simple coroots. With $`\alpha_0` the long simple root and $`\alpha_1` the short one, the
+Cartan matrix being {lean}`!![2, -2; -1, 2]`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.RankTwo")}`TauCeti.DynkinType.cartanMatrix_B_two_eq`),
+the enumeration is
 
-```text
+```
 α₀,  α₁,  α₀ + α₁,  α₀ + 2 α₁,  -α₀,  -α₁,  -α₀ - α₁,  -α₀ - 2 α₁,
 ```
 
-so that index `k + 4` is the negative of index `k`. The four positive roots come first, the two
+so that index $`k + 4` is the negative of index $`k`. The four positive roots come first, the two
 simple ones first among them, matching the convention of
-`TauCeti.DynkinType.typeBSimpleIndex`.
+{name}`TauCeti.DynkinType.typeBSimpleIndex`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.b2Root` and `TauCeti.DynkinType.b2Coroot`: the coordinate tables.
-* `TauCeti.DynkinType.b2Index`: the eight root indices of `typeBSimplyConnectedRootDatum 2`, as
-  reflection words in the two simple indices, listed in the order above.
-* `TauCeti.DynkinType.b2IndexEquiv`: the resulting reindexing `Fin 8 ≃ Fin (2 * 2 ^ 2)`.
-* `TauCeti.DynkinType.b2Coeff`: the simple-root coordinates of the eight roots.
-* `TauCeti.DynkinType.b2Length`: their squared lengths, normalised as
-  `TauCeti.DynkinType.rootLength` normalises the simple ones.
+* {forward}`TauCeti.DynkinType.b2Root` and {forward}`TauCeti.DynkinType.b2Coroot`: the coordinate
+  tables.
+* {forward}`TauCeti.DynkinType.b2Index`: the eight root indices of
+  {forward_lean (ns := TauCeti.DynkinType)}`typeBSimplyConnectedRootDatum 2`, as reflection words in
+  the two simple indices, listed in the order above.
+* {forward}`TauCeti.DynkinType.b2IndexEquiv`: the resulting reindexing
+  {lean}`Fin 8 ≃ Fin (2 * 2 ^ 2)`.
+* {forward}`TauCeti.DynkinType.b2Coeff`: the simple-root coordinates of the eight roots.
+* {forward}`TauCeti.DynkinType.b2Length`: their squared lengths, normalised as
+  {name}`TauCeti.DynkinType.rootLength` normalises the simple ones.
 
 ## Main results
 
-* `TauCeti.DynkinType.typeBSimplyConnectedBase_two_support`: the base is the two simple indices.
-* `TauCeti.DynkinType.root_b2Index` and `TauCeti.DynkinType.coroot_b2Index`: the tables are the
-  roots and the coroots of the pinned rank-two type `B` datum.
-* `TauCeti.DynkinType.b2Index_bijective` and
-  `TauCeti.DynkinType.range_root_typeBSimplyConnectedRootDatum_two`: the eight named indices are
-  all of them, so the table is exhaustive.
-* `TauCeti.DynkinType.pairing_b2Index`: every Cartan integer of the datum is a dot product of two
-  table entries, hence a decidable computation.
-* `TauCeti.DynkinType.b2Length_mul_b2Coroot`: the length table is the one forced by the simple
-  lengths, `ℓ(β) β^∨ᵢ = cᵢ(β) ℓ(αᵢ)`, and `TauCeti.DynkinType.b2Length_castLE` matches it against
-  `TauCeti.DynkinType.rootLength` on the two simple roots.
+* {forward}`TauCeti.DynkinType.typeBSimplyConnectedBase_two_support`: the base is the two simple
+  indices.
+* {forward}`TauCeti.DynkinType.root_b2Index` and {forward}`TauCeti.DynkinType.coroot_b2Index`: the
+  tables are the roots and the coroots of the pinned rank-two type $`B` datum.
+* {forward}`TauCeti.DynkinType.b2Index_bijective` and
+  {forward}`TauCeti.DynkinType.range_root_typeBSimplyConnectedRootDatum_two`: the eight named
+  indices are all of them, so the table is exhaustive.
+* {forward}`TauCeti.DynkinType.pairing_b2Index`: every Cartan integer of the datum is a dot product
+  of two table entries, hence a decidable computation.
+* {forward}`TauCeti.DynkinType.b2Length_mul_b2Coroot`: the length table is the one forced by the
+  simple lengths, $`\ell(\beta) \beta^\vee_i = c_i(\beta) \ell(\alpha_i)`, and
+  {forward}`TauCeti.DynkinType.b2Length_castLE` matches it against
+  {name}`TauCeti.DynkinType.rootLength` on the two simple roots.
 
 ## References
 
 The coordinates and the node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
-4--6*, Plate II. The table is the rank-two input of the special isogeny of type `B₂` in
-characteristic two, which the uniformly built pinned type `B` datum could not be computed against.
+4--6*, Plate II. The table is the rank-two input of the special isogeny of type $`B_2` in
+characteristic two, which the uniformly built pinned type $`B` datum could not be computed against.
 -/
 
 public section
@@ -74,13 +88,14 @@ namespace TauCeti.DynkinType
 
 open Function Set
 
-/-- The eight roots of the pinned rank-two type `B` datum, in the fundamental-weight basis of the
-character lattice, with the four positive roots first and the two simple ones first among them. -/
+/-- The eight roots of the pinned rank-two type {name}`B` datum, in the fundamental-weight basis of
+the character lattice, with the four positive roots first and the two simple ones first among them.
+-/
 @[expose] def b2Root : Fin 8 → (Fin 2 → ℤ) :=
   ![![2, -2], ![-1, 2], ![1, 0], ![0, 2], ![-2, 2], ![1, -2], ![-1, 0], ![0, -2]]
 
-/-- The eight coroots of the pinned rank-two type `B` datum, in the simple-coroot basis of the
-cocharacter lattice, ordered compatibly with `TauCeti.DynkinType.b2Root`. -/
+/-- The eight coroots of the pinned rank-two type {name}`B` datum, in the simple-coroot basis of the
+cocharacter lattice, ordered compatibly with {name}`TauCeti.DynkinType.b2Root`. -/
 @[expose] def b2Coroot : Fin 8 → (Fin 2 → ℤ) :=
   ![![1, 0], ![0, 1], ![2, 1], ![1, 1], ![-1, 0], ![0, -1], ![-2, -1], ![-1, -1]]
 
@@ -90,7 +105,7 @@ lemma b2Root_injective : Injective b2Root := by decide
 /-- The eight tabulated coroots are pairwise distinct. -/
 lemma b2Coroot_injective : Injective b2Coroot := by decide
 
-/-- A root and the coroot listed beside it pair to `2`, as a root datum asks. -/
+/-- A root and the coroot listed beside it pair to $`2`, as a root datum asks. -/
 lemma b2Root_dotProduct_b2Coroot_self (k : Fin 8) : b2Root k ⬝ᵥ b2Coroot k = 2 := by
   decide +revert
 
@@ -100,8 +115,8 @@ lemma b2Root_dotProduct_b2Coroot_self (k : Fin 8) : b2Root k ⬝ᵥ b2Coroot k =
 /-- The last four coroots are the negatives of the first four. -/
 @[simp] lemma b2Coroot_add_four (k : Fin 8) : b2Coroot (k + 4) = -b2Coroot k := by decide +revert
 
-/-- The eight root indices of the pinned rank-two type `B` datum, named by reflection words in the
-two Bourbaki simple indices and ordered as `TauCeti.DynkinType.b2Root` is. -/
+/-- The eight root indices of the pinned rank-two type {name}`B` datum, named by reflection words in
+the two Bourbaki simple indices and ordered as {name}`TauCeti.DynkinType.b2Root` is. -/
 @[expose] def b2Index : Fin 8 → Fin (2 * 2 ^ 2) :=
   ![typeBSimpleIndex 2 0, typeBSimpleIndex 2 1,
     (typeBSimplyConnectedRootDatum 2).reflectionPerm (typeBSimpleIndex 2 0)
@@ -125,7 +140,8 @@ two Bourbaki simple indices and ordered as `TauCeti.DynkinType.b2Root` is. -/
 /-- The second named index is the second Bourbaki simple root. -/
 @[simp] lemma b2Index_one : b2Index 1 = typeBSimpleIndex 2 1 := rfl
 
-/-- The base of the pinned rank-two type `B` datum is supported on the first two named indices. -/
+/-- The base of the pinned rank-two type {name}`B` datum is supported on the first two named
+indices. -/
 @[simp] lemma typeBSimplyConnectedBase_two_support :
     (typeBSimplyConnectedBase 2).support = {b2Index 0, b2Index 1} := by
   ext k
@@ -217,12 +233,12 @@ private lemma b2_root_coroot_b2Index (k : Fin 8) :
 
 /-! ## The table is the datum -/
 
-/-- **The eight named indices carry the tabulated roots.** -/
+/-- *The eight named indices carry the tabulated roots.* -/
 @[simp] theorem root_b2Index (k : Fin 8) :
     (typeBSimplyConnectedRootDatum 2).root (b2Index k) = b2Root k := by
   exact (b2_root_coroot_b2Index k).1
 
-/-- **The eight named indices carry the tabulated coroots.** -/
+/-- *The eight named indices carry the tabulated coroots.* -/
 @[simp] theorem coroot_b2Index (k : Fin 8) :
     (typeBSimplyConnectedRootDatum 2).coroot (b2Index k) = b2Coroot k := by
   exact (b2_root_coroot_b2Index k).2
@@ -231,33 +247,35 @@ private lemma b2_root_coroot_b2Index (k : Fin 8) :
 theorem b2Index_injective : Injective b2Index := fun k l h =>
   b2Root_injective (by rw [← root_b2Index, ← root_b2Index, h])
 
-/-- **The eight reflection words exhaust the root indices.** The pinned rank-two type `B` datum has
-`2 * 2 ^ 2 = 8` roots, so the injective list `TauCeti.DynkinType.b2Index` is all of them. -/
+/-- *The eight reflection words exhaust the root indices.* The pinned rank-two type {name}`B` datum
+has $`2 \cdot 2^2 = 8` roots, so the injective list {name}`TauCeti.DynkinType.b2Index` is all of
+them. -/
 theorem b2Index_bijective : Bijective b2Index := by
   rw [Fintype.bijective_iff_injective_and_card]
   exact ⟨b2Index_injective, rfl⟩
 
-/-- The reindexing of the roots of the pinned rank-two type `B` datum by the coordinate table. -/
+/-- The reindexing of the roots of the pinned rank-two type {name}`B` datum by the coordinate table.
+-/
 @[expose] noncomputable def b2IndexEquiv : Fin 8 ≃ Fin (2 * 2 ^ 2) :=
   Equiv.ofBijective b2Index b2Index_bijective
 
 /-- The reindexing is the named list of indices. -/
 @[simp] lemma b2IndexEquiv_apply (k : Fin 8) : b2IndexEquiv k = b2Index k := rfl
 
-/-- **The tabulated roots are all the roots.** -/
+/-- *The tabulated roots are all the roots.* -/
 theorem range_root_typeBSimplyConnectedRootDatum_two :
     range (typeBSimplyConnectedRootDatum 2).root = range b2Root := by
   rw [← b2Index_bijective.surjective.range_comp ⇑(typeBSimplyConnectedRootDatum 2).root]
   exact congrArg range (funext root_b2Index)
 
-/-- **The tabulated coroots are all the coroots.** -/
+/-- *The tabulated coroots are all the coroots.* -/
 theorem range_coroot_typeBSimplyConnectedRootDatum_two :
     range (typeBSimplyConnectedRootDatum 2).coroot = range b2Coroot := by
   rw [← b2Index_bijective.surjective.range_comp ⇑(typeBSimplyConnectedRootDatum 2).coroot]
   exact congrArg range (funext coroot_b2Index)
 
-/-- **Every Cartan integer of the pinned rank-two type `B` datum is a dot product of table
-entries**, hence a decidable computation. -/
+/-- *Every Cartan integer of the pinned rank-two type {name}`B` datum is a dot product of table
+entries*, hence a decidable computation. -/
 @[simp] theorem pairing_b2Index (k l : Fin 8) :
     (typeBSimplyConnectedRootDatum 2).pairing (b2Index k) (b2Index l) =
       b2Root k ⬝ᵥ b2Coroot l := by
@@ -265,12 +283,12 @@ entries**, hence a decidable computation. -/
 
 /-! ## Simple-root coordinates and lengths -/
 
-/-- The simple-root coordinates of the eight roots of the pinned rank-two type `B` datum: the pair
-`(c₀, c₁)` with `β = c₀ α₀ + c₁ α₁`. -/
+/-- The simple-root coordinates of the eight roots of the pinned rank-two type {name}`B` datum: the
+pair $`(c_0, c_1)` with $`\beta = c_0 \alpha_0 + c_1 \alpha_1`. -/
 @[expose] def b2Coeff : Fin 8 → (Fin 2 → ℤ) :=
   ![![1, 0], ![0, 1], ![1, 1], ![1, 2], ![-1, 0], ![0, -1], ![-1, -1], ![-1, -2]]
 
-/-- **The coefficient table expands each root on the two simple roots.** -/
+/-- *The coefficient table expands each root on the two simple roots.* -/
 theorem b2Root_eq_smul_add_smul (k : Fin 8) :
     b2Root k = b2Coeff k 0 • b2Root 0 + b2Coeff k 1 • b2Root 1 := by decide +revert
 
@@ -300,14 +318,16 @@ theorem b2Coeff_nonneg (k : Fin 8) (hk : (k : ℕ) < 4) (i : Fin 2) : 0 ≤ b2Co
 theorem b2Coeff_nonpos (k : Fin 8) (hk : 4 ≤ (k : ℕ)) (i : Fin 2) : b2Coeff k i ≤ 0 := by
   decide +revert
 
-/-- The squared lengths of the eight roots of the pinned rank-two type `B` datum, normalised as
-`TauCeti.DynkinType.rootLength` normalises the simple ones: `1` on the four short roots
-`± α₁, ± (α₀ + α₁)` and `2` on the four long ones `± α₀, ± (α₀ + 2 α₁)`. -/
+/-- The squared lengths of the eight roots of the pinned rank-two type {name}`B` datum, normalised
+as {name}`TauCeti.DynkinType.rootLength` normalises the simple ones: $`1` on the four short roots
+$`\pm \alpha_1, \pm (\alpha_0 + \alpha_1)` and $`2` on the four long ones
+$`\pm \alpha_0, \pm (\alpha_0 + 2 \alpha_1)`. -/
 @[expose] def b2Length : Fin 8 → ℤ := ![2, 1, 1, 2, 2, 1, 1, 2]
 
-/-- **The length table is the one forced by the simple lengths.** Writing `β = Σ cᵢ αᵢ` and
-`β∨ = Σ dᵢ αᵢ∨`, the identity `β∨ = 2 β / (β, β)` reads `ℓ(β) dᵢ = cᵢ ℓ(αᵢ)` once both sides are
-expanded on the simple coroots. -/
+/-- *The length table is the one forced by the simple lengths.* Writing
+$`\beta = \Sigma c_i \alpha_i` and $`\beta\lor = \Sigma d_i \alpha_i\lor`, the identity
+$`\beta\lor = 2 \beta / (\beta, \beta)` reads $`\mathcal{l}(\beta) d_i = c_i \mathcal{l}(\alpha_i)`
+once both sides are expanded on the simple coroots. -/
 theorem b2Length_mul_b2Coroot (k : Fin 8) (i : Fin 2) :
     b2Length k * b2Coroot k i = b2Coeff k i * (B 2).rootLength i := by
   rw [rootLength_B]
@@ -315,14 +335,14 @@ theorem b2Length_mul_b2Coroot (k : Fin 8) (i : Fin 2) :
 
 private lemma b2_exists_b2Coroot_ne_zero (k : Fin 8) : ∃ i, b2Coroot k i ≠ 0 := by decide +revert
 
-/-- No coroot vanishes, so `TauCeti.DynkinType.b2Length_mul_b2Coroot` determines the length
+/-- No coroot vanishes, so {name}`TauCeti.DynkinType.b2Length_mul_b2Coroot` determines the length
 table. -/
 theorem eq_b2Length_of_mul_b2Coroot {k : Fin 8} {c : ℤ}
     (h : ∀ i, c * b2Coroot k i = b2Coeff k i * (B 2).rootLength i) : c = b2Length k := by
   obtain ⟨i, hi⟩ := b2_exists_b2Coroot_ne_zero k
   exact mul_right_cancel₀ hi ((h i).trans (b2Length_mul_b2Coroot k i).symm)
 
-/-- On the two simple roots the length table is `TauCeti.DynkinType.rootLength`. -/
+/-- On the two simple roots the length table is {name}`TauCeti.DynkinType.rootLength`. -/
 @[simp] theorem b2Length_castLE (i : Fin 2) :
     b2Length (Fin.castLE (by omega) i) = (B 2).rootLength i := by
   rw [rootLength_B]
@@ -332,8 +352,9 @@ theorem eq_b2Length_of_mul_b2Coroot {k : Fin 8} {c : ℤ}
 @[simp] theorem b2Length_add_four (k : Fin 8) : b2Length (k + 4) = b2Length k := by
   decide +revert
 
-/-- **The long simple roots are the ones of length two**, which is the convention
-`TauCeti.DynkinType.rootLength` fixes and the one a length-exchanging map is pinned against. -/
+/-- *The long simple roots are the ones of length two*, which is the convention
+{name}`TauCeti.DynkinType.rootLength` fixes and the one a length-exchanging map is pinned against.
+-/
 theorem isLongSimpleRoot_iff_b2Length_eq_two (i : Fin 2) :
     (B 2).IsLongSimpleRoot i ↔ b2Length (Fin.castLE (by omega) i) = 2 := by
   rw [isLongSimpleRoot_B]

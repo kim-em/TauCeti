@@ -9,50 +9,64 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.DotAction
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Sign
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl denominator moved by a Weyl-group element
 
-A Weyl-group element `w` acts on the integral group algebra `ℤ[M]` of the weight space through
-its linear action on the exponents. It sends the Weyl denominator `Δ = ∏_{α > 0} (1 - e^{-α})` to
-`w Δ = ∏_{α > 0} (1 - e^{-w α})`, and this file computes that product exactly, factor by factor:
+A Weyl-group element $`w` acts on the integral group algebra $`\mathbb{Z}[M]` of the weight space
+through its linear action on the exponents. It sends the Weyl denominator
+$`\Delta = \prod_{\alpha > 0} (1 - e^{-\alpha})` to
+$`w \Delta = \prod_{\alpha > 0} (1 - e^{-w \alpha})`, and this file computes that product exactly,
+factor by factor:
 
-`w Δ = (-1)^{ℓ} e^{∑_{β > 0, w⁻¹ β < 0} β} Δ`,
+$`w \Delta = (-1)^{\ell} e^{\sum_{\beta > 0, w^{-1} \beta < 0} \beta} \Delta`,
 
-where `ℓ` is the number of positive roots `β` with `w⁻¹ β < 0`. The factors of the positive roots
-that `w` keeps positive are permuted among the factors of `Δ`. Each positive root `α` that `w`
-inverts gives `β = -w α`, a positive root that `w⁻¹` inverts, and its factor is inverted:
-`1 - e^{β} = -e^{β} (1 - e^{-β})`. Every inverted factor contributes one sign and one shift by
-its root, and neither the crystallographic nor the reduced hypothesis is used.
+where $`\mathcal{l}` is the number of positive roots $`\beta` with $`w^{-1} \beta < 0`. The factors
+of the positive roots that $`w` keeps positive are permuted among the factors of $`\Delta`. Each
+positive root $`\alpha` that $`w` inverts gives $`\beta = -w \alpha`, a positive root that $`w^{-1}`
+inverts, and its factor is inverted: $`1 - e^{\beta} = -e^{\beta} (1 - e^{-\beta})`. Every inverted
+factor contributes one sign and one shift by its root, and neither the crystallographic nor the
+reduced hypothesis is used.
 
-With the Weyl vector `ρ`, the shift is `ρ - w ρ` (`TauCeti.smul_weylVector_sub_weylVector`) and
-the sign is `sgn(w)`, so `w Δ = sgn(w) e^{ρ - w ρ} Δ`. Multiplied by `e^{w λ}` this says
+With the Weyl vector $`\rho`, the shift is $`\rho - w \rho`
+({name}`TauCeti.smul_weylVector_sub_weylVector`) and the sign is $`\operatorname{sgn}(w)`, so
+$`w \Delta = \operatorname{sgn}(w) e^{\rho - w \rho} \Delta`. Multiplied by $`e^{w \lambda}` this
+says
 
-`e^{w λ} Δ = sgn(w) e^{w ⬝ λ} (w Δ)`,
+$`e^{w \lambda} \Delta = \operatorname{sgn}(w) e^{w \cdot \lambda} (w \Delta)`,
 
-the denominator-free form of `e^{w λ} / ∏_{α > 0} (1 - e^{-w α}) = sgn(w) e^{w ⬝ λ} / Δ`. Summed
-over `W`, the right-hand sides add up to the Weyl numerator over `Δ`, which is how the fixed-point
-form `∑_{w ∈ W} e^{w λ} / ∏_{α > 0} (1 - e^{-w α})` of the Weyl character formula is compared with
-its normalized form `∑_{w ∈ W} sgn(w) e^{w(λ + ρ) - ρ} / ∏_{α > 0} (1 - e^{-α})`.
+the denominator-free form of
+$`e^{w \lambda} / \prod_{\alpha > 0} (1 - e^{-w \alpha}) = \operatorname{sgn}(w) e^{w \cdot \lambda} / \Delta`.
+Summed over $`W`, the right-hand sides add up to the Weyl numerator over $`\Delta`, which is how the
+fixed-point form $`\sum_{w \in W} e^{w \lambda} / \prod_{\alpha > 0} (1 - e^{-w \alpha})` of the
+Weyl character formula is compared with its normalized form
+$`\sum_{w \in W} \operatorname{sgn}(w) e^{w(\lambda + \rho) - \rho} / \prod_{\alpha > 0} (1 - e^{-\alpha})`.
 
 ## Main results
 
-* `RootPairing.mapDomain_smul_weylDenominator_eq_prod`: `w Δ = ∏_{α > 0} (1 - e^{-w α})`.
-* `TauCeti.mapDomain_smul_weylDenominator`: `w Δ = (-1)^{ℓ} e^{∑_{β > 0, w⁻¹ β < 0} β} Δ`.
-* `TauCeti.coeff_weylDenominator_of_mem_dominantChamber`: over a linearly ordered coefficient ring,
-  the constant term `1` is the only coefficient of `Δ` on the dominant chamber, since a dominant
-  weight in the negative cone is `0`.
-* `TauCeti.mapDomain_smul_weylDenominator_eq_zsmul`: `w Δ = sgn(w) e^{ρ - w ρ} Δ`.
-* `TauCeti.coeff_weylDenominator_dotAction`: the coefficient function of `Δ` transforms by the
-  sign character under the dot action of the whole Weyl group.
-* `TauCeti.single_smul_mul_weylDenominator`: `e^{w λ} Δ = sgn(w) e^{w ⬝ λ} (w Δ)`.
-* `RootPairing.map_mapDomain_smul_weylDenominator_ne_zero`: `f (w Δ) ≠ 0` when `f Δ ≠ 0`, for
-  any ring homomorphism `f` out of `ℤ[M]`.
+* {forward}`RootPairing.mapDomain_smul_weylDenominator_eq_prod`:
+  $`w \Delta = \prod_{\alpha > 0} (1 - e^{-w \alpha})`.
+* {forward}`TauCeti.mapDomain_smul_weylDenominator`:
+  $`w \Delta = (-1)^{\ell} e^{\sum_{\beta > 0, w^{-1} \beta < 0} \beta} \Delta`.
+* {forward}`TauCeti.coeff_weylDenominator_of_mem_dominantChamber`: over a linearly ordered
+  coefficient ring, the constant term $`1` is the only coefficient of $`\Delta` on the dominant
+  chamber, since a dominant weight in the negative cone is $`0`.
+* {forward}`TauCeti.mapDomain_smul_weylDenominator_eq_zsmul`:
+  $`w \Delta = \operatorname{sgn}(w) e^{\rho - w \rho} \Delta`.
+* {forward}`TauCeti.coeff_weylDenominator_dotAction`: the coefficient function of $`\Delta`
+  transforms by the sign character under the dot action of the whole Weyl group.
+* {forward}`TauCeti.single_smul_mul_weylDenominator`:
+  $`e^{w \lambda} \Delta = \operatorname{sgn}(w) e^{w \cdot \lambda} (w \Delta)`.
+* {forward}`RootPairing.map_mapDomain_smul_weylDenominator_ne_zero`: $`f(w \Delta) \ne 0` when
+  $`f \Delta \ne 0`, for any ring homomorphism $`f` out of $`\mathbb{Z}[M]`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Ch. VI, §3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Ch. VI, §3.
 -/
 
 public section
@@ -67,8 +81,8 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] (b : P.Base) (w : P.weylGroup)
 
-/-- **A Weyl-group element moves the Weyl denominator factor by factor**:
-`w Δ = ∏_{α > 0} (1 - e^{-w α})`. -/
+/-- *A Weyl-group element moves the Weyl denominator factor by factor*:
+$`w \Delta = \prod_{\alpha > 0} (1 - e^{-w \alpha})`. -/
 theorem mapDomain_smul_weylDenominator_eq_prod :
     AddMonoidAlgebra.mapDomain (w • ·) (weylDenominator P b) =
       ∏ i ∈ posRootsFinset P b, (1 - AddMonoidAlgebra.single (-(w • P.root i)) 1) := by
@@ -91,9 +105,9 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] (b : P.Base) (w : P.weylGroup)
 
-/-- **A Weyl-group element sends the Weyl denominator to a signed monomial multiple of itself**:
-`w Δ = (-1)^{ℓ} e^{∑_{β > 0, w⁻¹ β < 0} β} Δ`, where `ℓ` is the number of positive roots `β` with
-`w⁻¹ β < 0`. -/
+/-- *A Weyl-group element sends the Weyl denominator to a signed monomial multiple of itself*:
+$`w \Delta = (-1)^{\ell} e^{\sum_{\beta > 0, w^{-1} \beta < 0} \beta} \Delta`, where $`\mathcal{l}`
+is the number of positive roots $`\beta` with $`w^{-1} \beta < 0`. -/
 theorem mapDomain_smul_weylDenominator :
     AddMonoidAlgebra.mapDomain (w • ·) (weylDenominator P b) =
       AddMonoidAlgebra.single (∑ i ∈ inversionsFinset P b w⁻¹, P.root i)
@@ -127,9 +141,10 @@ theorem mapDomain_smul_weylDenominator :
   rw [hflip, hinv, mul_left_comm,
     Finset.prod_sdiff (inversionsFinset_subset_posRootsFinset P b w⁻¹)]
 
-/-- **On the dominant chamber the Weyl denominator has only its constant term `1`.** A weight
-carrying a nonzero coefficient of `Δ` is minus a member of the positive root cone, and a dominant
-such weight is `0` (`TauCeti.eq_zero_of_mem_dominantChamber_of_neg_mem_posRootCone`). -/
+/-- *On the dominant chamber the Weyl denominator has only its constant term $`1`.* A weight
+carrying a nonzero coefficient of $`\Delta` is minus a member of the positive root cone, and a
+dominant such weight is $`0`
+({name}`TauCeti.eq_zero_of_mem_dominantChamber_of_neg_mem_posRootCone`). -/
 theorem coeff_weylDenominator_of_mem_dominantChamber [LinearOrder R] [IsStrictOrderedRing R]
     [P.IsCrystallographic] [P.IsReduced] [P.flip.IsReduced] {y : M}
     (hy : y ∈ RootPairing.dominantChamber P b) :
@@ -144,8 +159,8 @@ theorem coeff_weylDenominator_of_mem_dominantChamber [LinearOrder R] [IsStrictOr
 
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [Invertible (2 : R)]
 
-/-- **A Weyl-group element multiplies the Weyl denominator by its sign and a shift by the Weyl
-vector**: `w Δ = sgn(w) e^{ρ - w ρ} Δ`. -/
+/-- *A Weyl-group element multiplies the Weyl denominator by its sign and a shift by the Weyl
+vector*: $`w \Delta = \operatorname{sgn}(w) e^{\rho - w \rho} \Delta`. -/
 theorem mapDomain_smul_weylDenominator_eq_zsmul :
     AddMonoidAlgebra.mapDomain (w • ·) (weylDenominator P b) =
       (weylSign P b w : ℤ) • (AddMonoidAlgebra.single (weylVector P b - w • weylVector P b) 1 *
@@ -154,9 +169,11 @@ theorem mapDomain_smul_weylDenominator_eq_zsmul :
     card_inversionsFinset, ncard_inversions_inv, weylSign_apply, ← smul_mul_assoc,
     AddMonoidAlgebra.smul_single', mul_one, Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one]
 
-/-- **The fixed-point term against the normalized term**: `e^{w λ} Δ = sgn(w) e^{w ⬝ λ} (w Δ)`.
-This is the denominator-free form of
-`e^{w λ} / ∏_{α > 0} (1 - e^{-w α}) = sgn(w) e^{w(λ + ρ) - ρ} / ∏_{α > 0} (1 - e^{-α})`. -/
+/-- *The fixed-point term against the normalized term*:
+$`e^{w \lambda} \Delta = \operatorname{sgn}(w) e^{w \cdot \lambda} (w \Delta)`. This is the
+denominator-free form of
+$`e^{w \lambda} / \prod_{\alpha > 0} (1 - e^{-w \alpha}) = \operatorname{sgn}(w) e^{w(\lambda + \rho) - \rho} / \prod_{\alpha > 0} (1 - e^{-\alpha})`.
+-/
 theorem single_smul_mul_weylDenominator (lam : M) :
     AddMonoidAlgebra.single (w • lam) 1 * weylDenominator P b =
       (weylSign P b w : ℤ) • (AddMonoidAlgebra.single (dotAction P b w lam) 1 *
@@ -167,9 +184,9 @@ theorem single_smul_mul_weylDenominator (lam : M) :
   congr 2
   abel
 
-/-- **The coefficients of the Weyl denominator transform by the sign character under the dot
-action of the whole Weyl group:**
-`[e^{w ⬝ x}] Δ = sgn(w) [e^x] Δ`. -/
+/-- *The coefficients of the Weyl denominator transform by the sign character under the dot
+action of the whole Weyl group:*
+$`[e^{w \cdot x}] \Delta = \operatorname{sgn}(w) [e^x] \Delta`. -/
 @[simp]
 theorem coeff_weylDenominator_dotAction (w : P.weylGroup) (x : M) :
     (weylDenominator P b).coeff (dotAction P b w x) =
@@ -201,9 +218,9 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] (b : P.Base)
 
-/-- **The moved Weyl denominator does not vanish where the Weyl denominator does not**: for a ring
-homomorphism `f` into a semiring, if `f Δ ≠ 0` then `f (w Δ) ≠ 0`, since `w Δ` is `Δ` times a
-signed exponential, a unit of `ℤ[M]`. -/
+/-- *The moved Weyl denominator does not vanish where the Weyl denominator does not*: for a ring
+homomorphism {lean}`f` into a semiring, if $`f \Delta \ne 0` then $`f(w \Delta) \ne 0`, since
+$`w \Delta` is $`\Delta` times a signed exponential, a unit of $`\mathbb{Z}[M]`. -/
 theorem map_mapDomain_smul_weylDenominator_ne_zero {S : Type y} [Semiring S]
     (f : AddMonoidAlgebra ℤ M →+* S) (hf : f (weylDenominator P b) ≠ 0) (w : P.weylGroup) :
     f (AddMonoidAlgebra.mapDomain (w • ·) (weylDenominator P b)) ≠ 0 := by

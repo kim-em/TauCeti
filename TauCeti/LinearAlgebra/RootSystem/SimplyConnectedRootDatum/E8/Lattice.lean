@@ -8,15 +8,18 @@ module
 import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Basic
 import TauCeti.LinearAlgebra.RootSystem.E8Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The listed `E₈` coroots are all the norm-two vectors
+# The listed $`E_8` coroots are all the norm-two vectors
 
-The two hundred and forty coroots of type `E₈` are enumerated in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Basic` as coordinate vectors in the
-simple-coroot basis. This file proves that the enumeration is *complete*: a vector of
-`Fin 8 → ℤ` whose `E₈` norm is two is one of the two hundred and forty listed coroots
-(`TauCeti.DynkinType.exists_e8Coroot_eq`).
+The two hundred and forty coroots of type $`E_8` are enumerated in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Basic` as coordinate vectors
+in the simple-coroot basis. This file proves that the enumeration is _complete_: a vector of
+{lean}`Fin 8 → ℤ` whose $`E_8` norm is two is one of the two hundred and forty listed coroots
+({forward}`TauCeti.DynkinType.exists_e8Coroot_eq`).
 
 Completeness is what turns reflection into a permutation of the root indices, since the reflection
 of a norm-two vector in another one is again of norm two, by an identity of bilinear algebra. It
@@ -25,36 +28,37 @@ that a direct construction would have to tabulate and check.
 
 ## The argument
 
-The `E₈` norm `(v ᵥ* CartanMatrix.E 8) ⬝ᵥ v` is the Gram form of the simple-coroot basis, so the
-norm-two vectors are the minimal vectors of the `E₈` lattice, read in that basis. They are counted
-in the Euclidean model instead, where the lattice is described by congruences rather than by a Gram
-matrix. To keep the coordinates integral the model is scaled by two: `IsDoubledE8` describes
-`2 · Γ₈`, whose vectors of norm eight are of exactly two shapes, `(±2)` in two coordinates and
-`(±1)` in all eight with an even number of minus signs. Those shapes are the 112 even minimal
-vectors (the norm-two roots of type `D₈` scaled by two, supplied by
-`TauCeti.DynkinType.typeDRootEquiv`) and the 128 odd minimal vectors with an even number of minus
-signs.
+The $`E_8` norm {forward_lean (ns := Matrix)}`(v ᵥ* CartanMatrix.E 8) ⬝ᵥ v` is the Gram form of the
+simple-coroot basis, so the norm-two vectors are the minimal vectors of the $`E_8` lattice, read in
+that basis. They are counted in the Euclidean model instead, where the lattice is described by
+congruences rather than by a Gram matrix. To keep the coordinates integral the model is scaled by
+two: {forward}`TauCeti.DynkinType.IsDoubledE8` describes $`2 \cdot \Gamma_8`, whose vectors of norm
+eight are of exactly two shapes, $`(\pm2)` in two coordinates and $`(\pm1)` in all eight with an
+even number of minus signs. Those shapes are the 112 even minimal vectors (the norm-two roots of
+type $`D_8` scaled by two, supplied by {name}`TauCeti.DynkinType.typeDRootEquiv`) and the 128 odd
+minimal vectors with an even number of minus signs.
 
-The map `e8DoubledEmbed` sends the simple-coroot coordinates to the doubled Euclidean model by
-multiplying with `TauCeti.DynkinType.e8DoubledSimpleRoot`, the shared integral table of
-`TauCeti.LinearAlgebra.RootSystem.E8Coordinates`; it multiplies the norm by four, so it carries
-norm-two vectors to norm-eight vectors of `2 · Γ₈`. It is injective, and the listed coroots are two
-hundred and forty distinct norm-two vectors, so their images already exhaust the two hundred and
-forty vectors of the enumeration, and no norm-two vector is left over. The classification is used
-only through this counting step: neither the surjectivity of `e8DoubledEmbed` onto `2 · Γ₈` nor the
-equality of the two lattices is needed, and neither is proved. The counting scaffold built on the
-table is therefore private to this file; the completeness statement is its only public consequence.
+The map {forward}`TauCeti.DynkinType.e8DoubledEmbed` sends the simple-coroot coordinates to the
+doubled Euclidean model by multiplying with {name}`TauCeti.DynkinType.e8DoubledSimpleRoot`, the
+shared integral table of {module}`TauCeti.LinearAlgebra.RootSystem.E8Coordinates`; it multiplies the
+norm by four, so it carries norm-two vectors to norm-eight vectors of $`2 \cdot \Gamma_8`. It is
+injective, and the listed coroots are two hundred and forty distinct norm-two vectors, so their
+images already exhaust the two hundred and forty vectors of the enumeration, and no norm-two vector
+is left over. The classification is used only through this counting step: neither the surjectivity
+of {forward}`TauCeti.DynkinType.e8DoubledEmbed` onto $`2 \cdot \Gamma_8` nor the equality of the two
+lattices is needed, and neither is proved. The counting scaffold built on the table is therefore
+private to this file; the completeness statement is its only public consequence.
 
 ## Main results
 
-* `TauCeti.DynkinType.exists_e8Coroot_eq`: a norm-two vector of the simple-coroot lattice is one of
-  the listed `E₈` coroots.
+* {forward}`TauCeti.DynkinType.exists_e8Coroot_eq`: a norm-two vector of the simple-coroot lattice
+  is one of the listed $`E_8` coroots.
 
 ## References
 
-The Euclidean model of the `E₈` lattice and its two hundred and forty minimal vectors are Bourbaki,
-*Lie Groups and Lie Algebras, Chapters 4--6*, Plate VII, and Conway--Sloane, *Sphere Packings,
-Lattices and Groups*, chapter 4, section 8.
+The Euclidean model of the $`E_8` lattice and its two hundred and forty minimal vectors are
+Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VII, and Conway--Sloane, *Sphere
+Packings, Lattices and Groups*, chapter 4, section 8.
 -/
 
 public section
@@ -65,20 +69,20 @@ open _root_.Matrix
 
 namespace DynkinType
 
-/-! ## The doubled `E₈` lattice and its vectors of norm eight -/
+/-! ## The doubled $`E_8` lattice and its vectors of norm eight -/
 
-/-- The doubled `E₈` lattice `2 · Γ₈` in Euclidean coordinates: a vector all of whose coordinates
-are congruent modulo two and whose coordinate sum is divisible by four.
+/-- The doubled $`E_8` lattice $`2 \cdot \Gamma_8` in Euclidean coordinates: a vector all of whose
+coordinates are congruent modulo two and whose coordinate sum is divisible by four.
 
-Doubling clears the half-integral coordinates of `Γ₈`, so this is a sublattice of `ℤ⁸`: an integral
-vector of `Γ₈` doubles to an all-even vector with coordinate sum in `4ℤ`, and a half-integral one
-doubles to an all-odd vector with the same property. Only the inclusion
-`isDoubledE8_e8DoubledEmbed` is needed below, so this file never proves that the condition cuts out
-exactly the doubled lattice. -/
+Doubling clears the half-integral coordinates of $`\Gamma_8`, so this is a sublattice of
+$`\mathbb{Z}^8`: an integral vector of $`\Gamma_8` doubles to an all-even vector with coordinate sum
+in $`4\mathbb{Z}`, and a half-integral one doubles to an all-odd vector with the same property. Only
+the inclusion {forward}`TauCeti.DynkinType.isDoubledE8_e8DoubledEmbed` is needed below, so this file
+never proves that the condition cuts out exactly the doubled lattice. -/
 private def IsDoubledE8 (x : Fin 8 → ℤ) : Prop :=
   (∀ j, (2 : ℤ) ∣ x j - x 0) ∧ (4 : ℤ) ∣ ∑ j, x j
 
-/-- The vectors `(2 : ℤ) • y` where `y` is a norm-two vector of type `D₈`. -/
+/-- The vectors $`(2 : \mathbb{Z}) \cdot y` where $`y` is a norm-two vector of type $`D_8`. -/
 private noncomputable def e8DoubledEvenMinimalVector (k : Fin 112) : Fin 8 → ℤ :=
   (2 : ℤ) • (typeDRootEquiv 8 (by omega) k).val
 
@@ -86,7 +90,7 @@ private noncomputable def e8DoubledEvenMinimalVector (k : Fin 112) : Fin 8 → �
 private abbrev E8DoubledOddIndex : Type :=
   {s : Fin 8 → Bool // Even (Finset.univ.filter fun j ↦ s j = true).card}
 
-/-- The vectors with all coordinates `±1` and an even number of minus signs. -/
+/-- The vectors with all coordinates $`\pm1` and an even number of minus signs. -/
 private def e8DoubledOddMinimalVector (s : E8DoubledOddIndex) : Fin 8 → ℤ :=
   fun j ↦ if s.val j then 1 else -1
 
@@ -113,9 +117,9 @@ private lemma abs_le_two_of_dotProduct_self {x : Fin 8 → ℤ} (hx : x ⬝ᵥ x
     exact Finset.single_le_sum (fun i _ ↦ mul_self_nonneg (x i)) (Finset.mem_univ j)
   constructor <;> nlinarith [hsq]
 
-/-- **A norm-eight integer vector with every coordinate even is twice a norm-two vector.**
+/-- *A norm-eight integer vector with every coordinate even is twice a norm-two vector.*
 
-The index type is an arbitrary `Fintype`; the dimension plays no part. -/
+The index type is an arbitrary {name}`Fintype`; the dimension plays no part. -/
 private theorem exists_eq_two_smul_of_forall_even {ι : Type*} [Fintype ι] {x : ι → ℤ}
     (heven : ∀ j, (2 : ℤ) ∣ x j) (hnorm : x ⬝ᵥ x = 8) :
     ∃ y : ι → ℤ, x = (2 : ℤ) • y ∧ y ⬝ᵥ y = 2 := by
@@ -130,8 +134,8 @@ private theorem exists_eq_two_smul_of_forall_even {ι : Type*} [Fintype ι] {x :
     ring
   omega
 
-/-- **For a `±1` vector in eight coordinates whose sum is divisible by four, the number of `+1`
-coordinates is even.** -/
+/-- *For a $`\pm1` vector in eight coordinates whose sum is divisible by four, the number of $`+1`
+coordinates is even.* -/
 private theorem even_card_filter_eq_one {x : Fin 8 → ℤ} (hvals : ∀ j, x j = 1 ∨ x j = -1)
     (hsum : (4 : ℤ) ∣ ∑ j, x j) :
     Even (Finset.univ.filter (fun j ↦ x j = 1)).card := by
@@ -183,10 +187,13 @@ private theorem mem_e8DoubledMinimalSet_of_isDoubledE8 {x : Fin 8 → ℤ} (hlat
 /-! ## The doubled Euclidean model -/
 
 /-- Simple-coroot coordinates read in the doubled Euclidean model: the combination of the doubled
-simple roots of `TauCeti.LinearAlgebra.RootSystem.E8Coordinates` with the given coordinates. -/
+simple roots of {Lean.Doc.module}`TauCeti.LinearAlgebra.RootSystem.E8Coordinates` with the given
+coordinates.
+-/
 private def e8DoubledEmbed (v : Fin 8 → ℤ) : Fin 8 → ℤ := v ᵥ* e8DoubledSimpleRoot
 
-/-- Reading the simple-coroot coordinates in the doubled model multiplies the `E₈` norm by four. -/
+/-- Reading the simple-coroot coordinates in the doubled model multiplies the $`E_8` norm by four.
+-/
 private theorem e8DoubledEmbed_dotProduct_self (v : Fin 8 → ℤ) :
     e8DoubledEmbed v ⬝ᵥ e8DoubledEmbed v = 4 * ((v ᵥ* CartanMatrix.E 8) ⬝ᵥ v) := by
   rw [e8DoubledEmbed]
@@ -208,7 +215,7 @@ private theorem e8DoubledEmbed_injective : Function.Injective e8DoubledEmbed := 
   rw [e8DoubledSimpleRoot_mul_transpose, Matrix.vecMul_smul] at h1
   exact (smul_eq_zero.mp h1).resolve_left (by norm_num)
 
-/-- Simple-coroot coordinates land in the doubled `E₈` lattice. -/
+/-- Simple-coroot coordinates land in the doubled $`E_8` lattice. -/
 private theorem isDoubledE8_e8DoubledEmbed (v : Fin 8 → ℤ) : IsDoubledE8 (e8DoubledEmbed v) := by
   constructor
   · intro j
@@ -227,7 +234,7 @@ private theorem isDoubledE8_e8DoubledEmbed (v : Fin 8 → ℤ) : IsDoubledE8 (e8
 
 /-! ## Completeness of the enumeration -/
 
-/-- **The listed `E₈` coroots are all the norm-two vectors of the simple-coroot lattice.** The
+/-- *The listed $`E_8` coroots are all the norm-two vectors of the simple-coroot lattice.* The
 enumeration of the two hundred and forty coroots is complete: nothing of norm two is missing from
 it. -/
 theorem exists_e8Coroot_eq {v : Fin 8 → ℤ} (hv : (v ᵥ* CartanMatrix.E 8) ⬝ᵥ v = 2) :

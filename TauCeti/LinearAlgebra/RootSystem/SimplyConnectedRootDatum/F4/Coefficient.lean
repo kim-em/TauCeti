@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numbered simple-root coefficients in type F₄
 
 The numbered simple-root coefficients of the pinned F₄ root datum agree with its explicit
-positive-root table and its negative. The positive roots are ordered as in `f4RootCoefficients`;
-the simple-root numbering follows Bourbaki, Lie Groups and Lie Algebras, Chapters 4--6, Plate VIII.
+positive-root table and its negative. The positive roots are ordered as in
+{forward_lean (ns := TauCeti.DynkinType)}`f4RootCoefficients`; the simple-root numbering follows
+Bourbaki, Lie Groups and Lie Algebras, Chapters 4--6, Plate VIII.
 
-The coefficient bridge follows the G₂ formalization `simpleRootCoefficients_G2`.
+The coefficient bridge follows the G₂ formalization
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Coefficient")}`simpleRootCoefficients_G2`.
 -/
 
 public noncomputable section

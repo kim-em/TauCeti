@@ -8,53 +8,62 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.LinearAlgebra.LinearIndependent.NonnegCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral weights of the roots relative to a base
 
-Let `b` be a base of a finite crystallographic root system `P`. A root `αⱼ` determines the integral
-family `k ↦ ⟨αⱼ, αₖ∨⟩` indexed by the simple roots, its weight. The weight of a simple root `αᵢ` is
-the `i`-th row of the Cartan matrix, and the simple reflection `sᵢ` acts on weights by
-`χ ↦ χ - χ i • b.cartanMatrix.row i`. Since every root is obtained from a simple root by simple
-reflections, a property of integral weights can be propagated from the rows of the Cartan matrix to
-the weights of all roots. This is how the weight spaces of a Lie algebra presented by Serre's
-relations are compared at all the roots, starting from the simple ones.
+Let $`b` be a base of a finite crystallographic root system $`P`. A root $`\alpha_j` determines the
+integral family $`k \mapsto \langle\alpha_j, \alpha_k\lor\rangle` indexed by the simple roots, its
+weight. The weight of a simple root $`\alpha_i` is the $`i`-th row of the Cartan matrix, and the
+simple reflection $`s_i` acts on weights by $`\chi \mapsto \chi - \chi(i) \cdot C_i`, where $`C_i`
+is the {name}`Matrix.row` $`i` of the Cartan matrix {name}`RootPairing.Base.cartanMatrix` of $`b`.
+Since every root is obtained from a simple root by simple reflections, a property of integral
+weights can be propagated from the rows of the Cartan matrix to the weights of all roots. This is
+how the weight spaces of a Lie algebra presented by Serre's relations are compared at all the roots,
+starting from the simple ones.
 
 Conversely, the weights of the roots and their positive multiples are the only weights whose whole
 orbit under the simple reflections consists of positive and negative weights, positive meaning a
 nonzero sum of rows of the Cartan matrix. Starting from a positive weight, reflect at a simple root
-`αₖ` with `χ k > 0`, which exists because the Cartan matrix is positive definite after rescaling
-its columns. Either the height drops, or the reflected weight is negative, which forces `χ` to be
-a multiple of the row of `αₖ`. This is the combinatorial half of Serre's theorem: it shows that a
-Lie algebra presented by Serre's relations has no weights other than `0` and the roots.
+$`\alpha_k` with $`\chi k > 0`, which exists because the Cartan matrix is positive definite after
+rescaling its columns. Either the height drops, or the reflected weight is negative, which forces
+$`\chi` to be a multiple of the row of $`\alpha_k`. This is the combinatorial half of Serre's
+theorem: it shows that a Lie algebra presented by Serre's relations has no weights other than $`0`
+and the roots.
 
 Over a linearly ordered field the same facts are available for vectors of the root space, through
-the canonical Weyl-invariant form: `TauCeti.eq_zero_of_mem_posRootCone_of_forall_coroot'_nonpos`
-and `RootPairing.exists_weylGroup_repr_smul_pos_and_neg`. The statements here are in integral
-weight coordinates and hold over any domain of characteristic zero, such as the field of
-definition of a split Lie algebra, using only the rescaled positive definiteness of the Cartan
-matrix (`RootPairing.Base.exists_cartanMatrix_mul_diagonal_posDef`).
+the canonical Weyl-invariant form:
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.DominantCone")}`TauCeti.eq_zero_of_mem_posRootCone_of_forall_coroot'_nonpos`
+and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.MixedSign")}`RootPairing.exists_weylGroup_repr_smul_pos_and_neg`.
+The statements here are in integral weight coordinates and hold over any domain of characteristic
+zero, such as the field of definition of a split Lie algebra, using only the rescaled positive
+definiteness of the Cartan matrix
+({name}`RootPairing.Base.exists_cartanMatrix_mul_diagonal_posDef`).
 
 ## Main results
 
-* `RootPairing.pairingIn_reflectionPerm_left_eq_sub`: the action of a reflection on the pairings of
-  a root.
-* `RootPairing.Base.cartanMatrix_row_eq_pairingIn`: the rows of the Cartan matrix are the weights
-  of the simple roots.
-* `RootPairing.Base.linearIndependent_cartanMatrix_row`: the rows of the Cartan matrix are linearly
-  independent over `ℤ`.
-* `RootPairing.Base.induction_pairingIn_reflection`: the induction principle on weights.
-* `RootPairing.Base.exists_pos_of_mem_closure_range_cartanMatrix_row`: a nonzero sum of rows of
-  the Cartan matrix has a positive coordinate.
-* `RootPairing.Base.exists_eq_nsmul_pairingIn_of_reflection`: a property of weights that is stable
-  under the simple reflections and holds only at positive and negative weights holds only at
+* {forward}`RootPairing.pairingIn_reflectionPerm_left_eq_sub`: the action of a reflection on the
+  pairings of a root.
+* {forward}`RootPairing.Base.cartanMatrix_row_eq_pairingIn`: the rows of the Cartan matrix are the
+  weights of the simple roots.
+* {forward}`RootPairing.Base.linearIndependent_cartanMatrix_row`: the rows of the Cartan matrix are
+  linearly independent over $`\mathbb{Z}`.
+* {forward}`RootPairing.Base.induction_pairingIn_reflection`: the induction principle on weights.
+* {forward}`RootPairing.Base.exists_pos_of_mem_closure_range_cartanMatrix_row`: a nonzero sum of
+  rows of the Cartan matrix has a positive coordinate.
+* {forward}`RootPairing.Base.exists_eq_nsmul_pairingIn_of_reflection`: a property of weights that is
+  stable under the simple reflections and holds only at positive and negative weights holds only at
   positive multiples of the weights of roots.
 
 ## References
 
-* [J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972],
+* {cite "humphreys1972"}[J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
   §10.3 and §18.3
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965], chapter VI, appendix
+* {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix
 -/
 
 public section
@@ -63,7 +72,8 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   {P : RootPairing ι R M N}
 
 /-- A reflection acts on the pairings of a root by
-`⟨sᵢ αⱼ, αₖ∨⟩ = ⟨αⱼ, αₖ∨⟩ - ⟨αⱼ, αᵢ∨⟩ * ⟨αᵢ, αₖ∨⟩`. -/
+$`\langle s_i(\alpha_j), \alpha_k\lor\rangle = \langle\alpha_j, \alpha_k\lor\rangle - \langle\alpha_j, \alpha_i\lor\rangle \cdot \langle\alpha_i, \alpha_k\lor\rangle`.
+-/
 theorem RootPairing.pairingIn_reflectionPerm_left_eq_sub (S : Type*) [CommRing S] [Algebra S R]
     [FaithfulSMul S R] [P.IsValuedIn S] (i j k : ι) :
     P.pairingIn S (P.reflectionPerm i j) k =
@@ -76,7 +86,8 @@ theorem RootPairing.pairingIn_reflectionPerm_left_eq_sub (S : Type*) [CommRing S
 
 namespace RootPairing.Base
 
-/-- The `i`-th row of the Cartan matrix is the weight `k ↦ ⟨αᵢ, αₖ∨⟩` of the simple root `αᵢ`. -/
+/-- The {lean}`i`-th row of the Cartan matrix is the weight
+$`k \mapsto \langle\alpha_i, \alpha_k\lor\rangle` of the simple root $`\alpha_i`. -/
 theorem cartanMatrix_row_eq_pairingIn [P.IsCrystallographic] (b : P.Base) (i : b.support) :
     b.cartanMatrix.row i = fun k : b.support ↦ P.pairingIn ℤ i k := by
   funext k
@@ -96,7 +107,7 @@ private theorem neg_reflection_stable [P.IsCrystallographic] (b : P.Base)
 variable [P.IsCrystallographic] [CharZero R] [Finite ι] [IsDomain R]
 
 /-- The rows of the Cartan matrix of a base of a finite crystallographic root system are linearly
-independent over `ℤ`. -/
+independent over $`\mathbb{Z}`. -/
 theorem linearIndependent_cartanMatrix_row [P.IsRootSystem] (b : P.Base) :
     LinearIndependent ℤ b.cartanMatrix.row := by
   classical
@@ -104,7 +115,7 @@ theorem linearIndependent_cartanMatrix_row [P.IsRootSystem] (b : P.Base) :
   rw [← Matrix.nondegenerate_iff_det_ne_zero]
   exact b.cartanMatrix_nondegenerate
 
-/-- **Induction on the weights of the roots.** For a base of a finite reduced crystallographic root
+/-- *Induction on the weights of the roots.* For a base of a finite reduced crystallographic root
 pairing, a property of integral weights that holds at the rows of the Cartan matrix (the weights of
 the simple roots) and is stable under the simple reflections holds at the weight of every root. -/
 theorem induction_pairingIn_reflection [P.IsReduced] (b : P.Base) {Q : (b.support → ℤ) → Prop}
@@ -139,9 +150,9 @@ theorem induction_pairingIn_reflection [P.IsReduced] (b : P.Base) {Q : (b.suppor
 
 /-! ## Weights whose orbit is signed -/
 
-/-- **A positive weight has a positive coordinate.** A nonzero sum `χ` of rows of the Cartan
-matrix, that is, the weight `k ↦ ⟨μ, αₖ∨⟩` of a nonzero sum `μ` of simple roots, pairs positively
-with some simple coroot. -/
+/-- *A positive weight has a positive coordinate.* A nonzero sum {lean}`χ` of rows of the Cartan
+matrix, that is, the weight $`k \mapsto \langle\mu, \alpha_k\lor\rangle` of a nonzero sum $`\mu` of
+simple roots, pairs positively with some simple coroot. -/
 theorem exists_pos_of_mem_closure_range_cartanMatrix_row [P.IsRootSystem] (b : P.Base)
     {χ : b.support → ℤ} (hχ : χ ∈ AddSubsemigroup.closure (Set.range b.cartanMatrix.row)) :
     ∃ k, 0 < χ k := by
@@ -165,8 +176,8 @@ theorem exists_pos_of_mem_closure_range_cartanMatrix_row [P.IsRootSystem] (b : P
   rw [Matrix.mulVec_diagonal, ← hcoord]
   nlinarith [hle k, mul_nonneg (hd k).le (hn k)]
 
-/-- A positive weight `χ` whose reflection at the simple root `αₖ` is negative is a positive
-multiple of the `k`-th row of the Cartan matrix. -/
+/-- A positive weight {lean}`χ` whose reflection at the simple root $`\alpha_k` is negative is a
+positive multiple of the {lean}`k`-th row of the Cartan matrix. -/
 private theorem exists_eq_nsmul_cartanMatrix_row_of_neg_reflection [P.IsRootSystem] (b : P.Base)
     {χ : b.support → ℤ} (k : b.support)
     (hC : χ ∈ AddSubsemigroup.closure (Set.range b.cartanMatrix.row))
@@ -205,8 +216,9 @@ private theorem exists_eq_nsmul_cartanMatrix_row_of_neg_reflection [P.IsRootSyst
   obtain ⟨m, hm⟩ := Int.eq_ofNat_of_zero_le hnk.le
   exact ⟨m, by omega, by rw [hχk, hm, natCast_zsmul]⟩
 
-/-- The positive case of `RootPairing.Base.exists_eq_nsmul_pairingIn_of_reflection`: writing the
-weight as `∑ⱼ nⱼ αⱼ` with `nⱼ ≥ 0`, by strong induction on its height `∑ⱼ nⱼ`. -/
+/-- The positive case of {forward}`RootPairing.Base.exists_eq_nsmul_pairingIn_of_reflection`:
+writing the weight as $`\sum_j n_j \alpha_j` with $`n_j \ge 0`, by strong induction on its height
+$`\sum_j n_j`. -/
 private theorem exists_eq_nsmul_pairingIn_of_mem_closure [P.IsRootSystem] (b : P.Base)
     {Q : (b.support → ℤ) → Prop}
     (hrefl : ∀ (χ : b.support → ℤ) (i : b.support), Q χ → Q (χ - χ i • b.cartanMatrix.row i))
@@ -259,11 +271,13 @@ private theorem exists_eq_nsmul_pairingIn_of_mem_closure [P.IsRootSystem] (b : P
     obtain ⟨m, hm, hχk⟩ := b.exists_eq_nsmul_cartanMatrix_row_of_neg_reflection k hC hneg
     exact ⟨k, m, hm, by rw [hχk, cartanMatrix_row_eq_pairingIn]⟩
 
-/-- **The weights with a signed orbit are multiples of roots.** Let `Q` be a property of integral
-weights `χ : b.support → ℤ` that is stable under the simple reflections
-`χ ↦ χ - χ i • b.cartanMatrix.row i` and holds only at positive weights (nonzero sums of rows of
-the Cartan matrix) and at negative ones. Then every weight with property `Q` is a positive
-multiple of the weight `k ↦ ⟨α, αₖ∨⟩` of a root `α`. -/
+/-- *The weights with a signed orbit are multiples of roots.* Let {lean}`Q` be a property of
+integral weights {lean}`χ : b.support → ℤ` that is stable under the simple reflections
+$`\chi \mapsto \chi - \chi(i) \cdot C_i`, where $`C_i` is the {name}`Matrix.row` $`i` of the Cartan
+matrix {name}`RootPairing.Base.cartanMatrix` of $`b` and holds only at positive weights (nonzero
+sums of rows of the Cartan matrix) and at negative ones. Then every weight with property {lean}`Q`
+is a positive multiple of the weight $`k \mapsto \langle\alpha, \alpha_k\lor\rangle` of a root
+$`\alpha`. -/
 theorem exists_eq_nsmul_pairingIn_of_reflection [P.IsRootSystem] (b : P.Base)
     {Q : (b.support → ℤ) → Prop}
     (hrefl : ∀ (χ : b.support → ℤ) (i : b.support), Q χ → Q (χ - χ i • b.cartanMatrix.row i))

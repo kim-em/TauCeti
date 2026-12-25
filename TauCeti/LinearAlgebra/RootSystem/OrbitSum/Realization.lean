@@ -13,39 +13,56 @@ public import TauCeti.LinearAlgebra.RootSystem.EquivComp
 public import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Basic
 import TauCeti.LinearAlgebra.RootSystem.HomInvariance
 import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-sum realizations of a root-pairing automorphism
 
-When an automorphism `σ` of a root system `P` permutes `b.support` for a base `b`, a weight is
-fixed by `σ` iff its `b.toWeightBasis` coordinates are constant along the `σ`-cycles of `b.support`,
-giving a basis `RootPairing.Base.fixedSubmoduleBasis` of `LinearMap.fixedSubmodule σ.weightMap`.
-When `ι` is finite, its basis vectors are the simple-orbit sums `P.orbitSum σ j` (`j ∈ b.support`),
-so `RootPairing.foldedRootEmb P σ` spans the fixed submodule and the simple-orbit sums are linearly
-independent and positively generate all positive orbit sums.
+When an automorphism $`\sigma` of a root system $`P` permutes {name}`RootPairing.Base.support` of
+$`b` for a base $`b`, a weight is fixed by $`\sigma` iff its {name}`RootPairing.Base.toWeightBasis`
+(of $`b`) coordinates are constant along the $`\sigma`-cycles of $`\operatorname{support}(b)`,
+giving a basis {forward}`RootPairing.Base.fixedSubmoduleBasis` of
+$`\operatorname{fixedSubmodule}(\operatorname{weightMap}(\sigma))`. When $`\iota` is finite, its
+basis vectors are the simple-orbit sums $`\operatorname{orbitSum}_P(\sigma, j)`
+($`j \in \operatorname{support}(b)`), so $`\operatorname{foldedRootEmb}(P, \sigma)` spans the fixed
+submodule and the simple-orbit sums are linearly independent and positively generate all positive
+orbit sums.
 
-`RootPairing.OrbitSumRealization P b σ` bundles a reduced crystallographic root system on
-`LinearMap.fixedSubmodule σ.weightMap` and its linear dual, indexed by `P.foldedIndices σ`, paired
-by evaluation, with orbit-sum roots and simple-orbit base. Over a characteristic-zero domain it is
-unique (`ext`, `Subsingleton`), and a folded coroot is determined by any automorphism of `P`
-commuting with `σ` that acts on fixed weights as the corresponding reflection
-(`OrbitSumRealization.coroot_eq_of_commute`); when `σ` stabilizes `b` over a characteristic-zero
-ring, positivity in `F.base` matches `b`. We also construct `OrbitSumRealization.one`
-(`equivOne`) and transport along intertwining based equivalences (`map`, `mapEquiv`, `equivOfMap`).
+{forward_lean (ns := RootPairing)}`OrbitSumRealization P b σ` bundles a reduced crystallographic
+root system on $`\operatorname{fixedSubmodule}(\operatorname{weightMap}(\sigma))` and its linear
+dual, indexed by $`\operatorname{foldedIndices}(P, \sigma)`, paired by evaluation, with orbit-sum
+roots and simple-orbit base. Over a characteristic-zero domain it is unique
+({forward (full := RootPairing.OrbitSumRealization.ext)}`ext`, {name}`Subsingleton`), and a folded
+coroot is determined by any automorphism of $`P` commuting with $`\sigma` that acts on fixed weights
+as the corresponding reflection
+({forward (full := RootPairing.OrbitSumRealization.coroot_eq_of_commute)}`OrbitSumRealization.coroot_eq_of_commute`);
+when $`\sigma` stabilizes $`b` over a characteristic-zero ring, positivity in
+{name}`RootPairing.OrbitSumRealization.base` of $`F` matches $`b`. We also construct
+{forward (full := RootPairing.OrbitSumRealization.one)}`OrbitSumRealization.one`
+({forward (full := RootPairing.OrbitSumRealization.equivOne)}`equivOne`) and transport along
+intertwining based equivalences ({forward (full := RootPairing.OrbitSumRealization.map)}`map`,
+{forward (full := RootPairing.OrbitSumRealization.mapEquiv)}`mapEquiv`,
+{forward (full := RootPairing.OrbitSumRealization.equivOfMap)}`equivOfMap`).
 
-The folded integral structures are the invariant parts of the original ones: when `σ` stabilizes
-`b.support`, a `σ`-fixed vector lies in the positive root monoid, respectively the root lattice, of
-`b` exactly when it lies in that of `F` (`OrbitSumRealization.coe_mem_posRootCone_iff`,
-`OrbitSumRealization.coe_mem_rootSpan_int_iff`). So integral root dominance between fixed vectors
-is folded integral dominance (`OrbitSumRealization.rootLE_coe_iff`), with no integrality of the
-endpoints, and the `F.base`-coordinate of a fixed vector at a simple-orbit sum `β_O` is its
-`b`-coordinate at any member of `O` (`OrbitSumRealization.base_toWeightBasis_repr`). These rest on
-the regrouping of fixed natural and integral combinations of simple roots in
-`TauCeti.LinearAlgebra.RootSystem.OrbitSum.Cone`.
+The folded integral structures are the invariant parts of the original ones: when $`\sigma`
+stabilizes {name}`RootPairing.Base.support` of $`b`, a $`\sigma`-fixed vector lies in the positive
+root monoid, respectively the root lattice, of $`b` exactly when it lies in that of $`F`
+({forward (full := RootPairing.OrbitSumRealization.coe_mem_posRootCone_iff)}`OrbitSumRealization.coe_mem_posRootCone_iff`,
+{forward (full := RootPairing.OrbitSumRealization.coe_mem_rootSpan_int_iff)}`OrbitSumRealization.coe_mem_rootSpan_int_iff`).
+So integral root dominance between fixed vectors is folded integral dominance
+({forward (full := RootPairing.OrbitSumRealization.rootLE_coe_iff)}`OrbitSumRealization.rootLE_coe_iff`),
+with no integrality of the endpoints, and the {name}`RootPairing.OrbitSumRealization.base` of
+$`F`-coordinate of a fixed vector at a simple-orbit sum $`\beta_O` is its $`b`-coordinate at any
+member of $`O`
+({forward (full := RootPairing.OrbitSumRealization.base_toWeightBasis_repr)}`OrbitSumRealization.base_toWeightBasis_repr`).
+These rest on the regrouping of fixed natural and integral combinations of simple roots in
+{module}`TauCeti.LinearAlgebra.RootSystem.OrbitSum.Cone`.
 
 ## References
 
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, pp. 1–3.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, pp. 1–3.
 -/
 
 public section
@@ -60,7 +77,8 @@ section FixedSubmoduleBasis
 
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The canonical embedding of `P.foldedIndices σ` into `LinearMap.fixedSubmodule σ.weightMap`. -/
+/-- The canonical embedding of {lean}`P.foldedIndices σ` into
+{lean}`LinearMap.fixedSubmodule σ.weightMap`. -/
 def foldedRootEmb (P : RootPairing ι R M N) [Finite ι] (σ : P.Aut) :
     P.foldedIndices σ ↪ LinearMap.fixedSubmodule σ.weightMap where
   toFun u := ⟨(u : M),
@@ -89,8 +107,8 @@ private theorem equivFun_comp_weightMap (hσ : ∀ j ∈ b.support, σ.indexEqui
     Finsupp.single_apply, Finsupp.single_apply]
   exact if_congr (b.supportPerm hσ).symm_apply_eq.symm rfl rfl
 
-/-- **The simple-orbit basis of the `σ`-fixed weight submodule**, indexed by the `σ`-cycles of
-`b.support`. -/
+/-- *The simple-orbit basis of the {lean}`σ`-fixed weight submodule*, indexed by the
+{lean}`σ`-cycles of {lean}`b.support`. -/
 noncomputable def fixedSubmoduleBasis (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) :
     Module.Basis (Quotient (Equiv.Perm.SameCycle.setoid (b.supportPerm hσ))) R
       (LinearMap.fixedSubmodule σ.weightMap) :=
@@ -100,8 +118,8 @@ noncomputable def fixedSubmoduleBasis (hσ : ∀ j ∈ b.support, σ.indexEquiv 
   ((Equiv.Perm.permutationFixedBasis (R := R) (b.supportPerm hσ)⁻¹).reindex qCongr).map
     (b.toWeightBasis.equivFun.fixedSubmoduleCongr (b.equivFun_comp_weightMap hσ)).symm
 
-/-- The coordinate of a `σ`-fixed vector on the simple orbit of `j` is its `b.toWeightBasis`
-coordinate at `j`. -/
+/-- The coordinate of a {lean}`σ`-fixed vector on the simple orbit of {lean}`j` is its
+{lean}`b.toWeightBasis` coordinate at {lean}`j`. -/
 @[simp] theorem fixedSubmoduleBasis_repr (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (x : LinearMap.fixedSubmodule σ.weightMap) (j : b.support) :
     (b.fixedSubmoduleBasis hσ).repr x (Quotient.mk _ j) = b.toWeightBasis.repr (x : M) j := by
@@ -115,8 +133,8 @@ coordinate at `j`. -/
   exact congrFun (LinearEquiv.fixedSubmoduleCongr_apply b.toWeightBasis.equivFun
     (b.equivFun_comp_weightMap hσ) x) j
 
-/-- The coordinate of a `σ`-fixed vector on a simple cycle `O` is its `b.toWeightBasis` coordinate
-at `O.out`. -/
+/-- The coordinate of a {lean}`σ`-fixed vector on a simple cycle {lean}`O` is its
+{lean}`b.toWeightBasis` coordinate at {lean}`O.out`. -/
 theorem fixedSubmoduleBasis_repr_out (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (x : LinearMap.fixedSubmodule σ.weightMap)
     (O : Quotient (Equiv.Perm.SameCycle.setoid (b.supportPerm hσ))) :
@@ -127,7 +145,7 @@ section Finite
 
 variable [Finite ι]
 
-/-- The coordinates of a simple-orbit sum in the simple roots: `1` on its orbit and `0`
+/-- The coordinates of a simple-orbit sum in the simple roots: $`1` on its orbit and $`0`
 elsewhere. -/
 theorem toWeightBasis_repr_orbitSum [DecidableEq ι]
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i : ι} (hi : i ∈ b.support)
@@ -141,7 +159,8 @@ theorem toWeightBasis_repr_orbitSum [DecidableEq ι]
   rw [orbitSum_def, map_sum, sum_apply, Finset.sum_congr rfl hterm,
     Finset.sum_ite_eq']
 
-/-- Each basis vector of `fixedSubmoduleBasis` at a cycle `O` is `P.orbitSum σ O.out`. -/
+/-- Each basis vector of {name}`fixedSubmoduleBasis` at a cycle {lean}`O` is
+{lean}`P.orbitSum σ O.out`. -/
 theorem coe_fixedSubmoduleBasis_out (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (O : Quotient (Equiv.Perm.SameCycle.setoid (b.supportPerm hσ))) :
     ((b.fixedSubmoduleBasis hσ O) : M) = P.orbitSum σ (O.out : ι) := by
@@ -157,22 +176,24 @@ theorem coe_fixedSubmoduleBasis_out (hσ : ∀ j ∈ b.support, σ.indexEquiv j 
       fun h ↦ (Quotient.exact (h.trans (Quotient.out_eq O).symm)).symm⟩
   exact if_congr hmem.symm rfl rfl
 
-/-- The `fixedSubmoduleBasis` vector at the cycle of `j : b.support` is `P.orbitSum σ j`. -/
+/-- The {name}`fixedSubmoduleBasis` vector at the cycle of {lean}`j : b.support` is
+{lean}`P.orbitSum σ j`. -/
 @[simp] theorem coe_fixedSubmoduleBasis_mk (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (j : b.support) : ((b.fixedSubmoduleBasis hσ (Quotient.mk _ j)) : M) = P.orbitSum σ j := by
   let O : Quotient (Equiv.Perm.SameCycle.setoid (b.supportPerm hσ)) := Quotient.mk _ j
   exact (b.coe_fixedSubmoduleBasis_out hσ O).trans (orbitSum_eq_of_mem (mem_orbitIndices.mpr
     ((b.sameCycle_supportPerm_iff hσ).mp (Quotient.exact (Quotient.out_eq O))).symm))
 
-/-- When `σ` stabilizes `b.support`, `P.foldedRootEmb σ` spans the `σ`-fixed weight submodule. -/
+/-- When {lean}`σ` stabilizes {lean}`b.support`, {lean}`P.foldedRootEmb σ` spans the {lean}`σ`-fixed
+weight submodule. -/
 theorem span_foldedRootEmb_eq_top (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) :
     Submodule.span R (range (P.foldedRootEmb σ)) = ⊤ := by
   rw [eq_top_iff, ← (b.fixedSubmoduleBasis hσ).span_eq]
   exact Submodule.span_mono fun _ ⟨O, hO⟩ ↦ hO ▸ ⟨⟨P.orbitSum σ (O.out : ι),
     P.orbitSum_mem_foldedIndices σ _⟩, Subtype.ext (b.coe_fixedSubmoduleBasis_out hσ O).symm⟩
 
-/-- When `σ` stabilizes `b.support`, the distinct simple-orbit sums are linearly independent in
-`LinearMap.fixedSubmodule σ.weightMap`. -/
+/-- When {lean}`σ` stabilizes {lean}`b.support`, the distinct simple-orbit sums are linearly
+independent in {lean}`LinearMap.fixedSubmodule σ.weightMap`. -/
 theorem linearIndepOn_foldedRootEmb (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) :
     LinearIndepOn R (P.foldedRootEmb σ)
       {u : P.foldedIndices σ | ∃ j ∈ b.support, P.orbitSum σ j = (u : M)} := by
@@ -193,8 +214,9 @@ theorem linearIndepOn_foldedRootEmb (hσ : ∀ k ∈ b.support, σ.indexEquiv k 
       exact ⟨O, Subtype.ext ((orbitSum_eq_of_mem (mem_orbitIndices.mpr hsc.symm)).trans hju)⟩
     exact hrange ▸ (linearIndepOn_range_iff (Injective.of_comp hli.injective) _).mpr hli
 
-/-- Over a characteristic-zero ring, when `σ` stabilizes `b.support`, the orbit sum of every
-`b`-positive root belongs to the additive submonoid generated by the simple-orbit sums. -/
+/-- Over a characteristic-zero ring, when {lean}`σ` stabilizes {lean}`b.support`, the orbit sum of
+every {lean}`b`-positive root belongs to the additive submonoid generated by the simple-orbit sums.
+-/
 theorem foldedRootEmb_orbitSum_mem_closure_of_isPos [CharZero R]
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) {r : ι} (hr : b.IsPos r) :
     P.foldedRootEmb σ ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩ ∈
@@ -224,8 +246,8 @@ theorem foldedRootEmb_orbitSum_mem_closure_of_isPos [CharZero R]
   exact ⟨⟨P.orbitSum σ (O.out : ι), P.orbitSum_mem_foldedIndices σ _⟩, ⟨O.out, O.out.property, rfl⟩,
     Subtype.ext (b.coe_fixedSubmoduleBasis_out hσ O).symm⟩
 
-/-- Over a characteristic-zero ring, when `σ` stabilizes `b.support`, every orbit sum or its
-negative belongs to the additive submonoid generated by the simple-orbit sums. -/
+/-- Over a characteristic-zero ring, when {lean}`σ` stabilizes {lean}`b.support`, every orbit sum or
+its negative belongs to the additive submonoid generated by the simple-orbit sums. -/
 theorem foldedRootEmb_mem_closure_or_neg_mem_closure [CharZero R]
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) (u : P.foldedIndices σ) :
     P.foldedRootEmb σ u ∈ AddSubmonoid.closure (P.foldedRootEmb σ ''
@@ -252,14 +274,14 @@ end FixedSubmoduleBasis
 
 /-! ### Bundled orbit-sum realizations -/
 
-/-- An **orbit-sum realization** of `(P, b, σ)` bundles a reduced crystallographic root system on
-`LinearMap.fixedSubmodule σ.weightMap` and its `R`-linear dual, indexed by `P.foldedIndices σ`,
-paired by evaluation, whose roots are the orbit sums and whose simple roots are the simple-orbit
-sums. -/
+/-- An *orbit-sum realization* of $`(P, b, \sigma)` bundles a reduced crystallographic root system
+on {lean}`LinearMap.fixedSubmodule σ.weightMap` and its {lean}`R`-linear dual, indexed by
+{lean}`P.foldedIndices σ`, paired by evaluation, whose roots are the orbit sums and whose simple
+roots are the simple-orbit sums. -/
 structure OrbitSumRealization {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (P : RootPairing ι R M N) [Finite ι]
     (b : P.Base) (σ : P.Aut) where
-  /-- The root pairing on the `σ`-fixed submodule and its linear dual. -/
+  /-- The root pairing on the {lean}`σ`-fixed submodule and its linear dual. -/
   pairing : RootPairing (P.foldedIndices σ) R (LinearMap.fixedSubmodule σ.weightMap)
     (Module.Dual R (LinearMap.fixedSubmodule σ.weightMap))
   /-- Its simple base. -/
@@ -272,9 +294,10 @@ structure OrbitSumRealization {ι R M N : Type*} [CommRing R] [AddCommGroup M] [
   crystallographic : pairing.IsCrystallographic
   /-- The perfect pairing is evaluation against the fixed-space dual. -/
   evaluation : ∀ x y, pairing.toLinearMap x y = y x
-  /-- Each folded root is its literal orbit-sum vector in the ambient space `M`. -/
+  /-- Each folded root is its literal orbit-sum vector in the ambient space {lean}`M`. -/
   root_eq : ∀ i, (pairing.root i : M) = (i : M)
-  /-- Simple roots of `base` are precisely the orbit sums of simple roots of `b`. -/
+  /-- Simple roots of {name (full := RootPairing.OrbitSumRealization.base)}`base` are precisely the
+  orbit sums of simple roots of {lean}`b`. -/
   base_eq : ∀ i, i ∈ base.support ↔ ∃ j ∈ b.support, P.orbitSum σ j = (i : M)
 
 attribute [instance] OrbitSumRealization.rootSystem OrbitSumRealization.reduced
@@ -305,8 +328,8 @@ theorem orbitSum_mem_support_base {j : ι} (hj : j ∈ b.support) :
     ⟨P.orbitSum σ j, P.orbitSum_mem_foldedIndices σ j⟩ ∈ F.base.support :=
   F.mem_support_base_iff.mpr ⟨j, hj, rfl⟩
 
-/-- A property holds at every simple index of `F.base` exactly when it holds at the orbit sum of
-every simple root of `b`. -/
+/-- A property holds at every simple index of {lean}`F.base` exactly when it holds at the orbit sum
+of every simple root of {lean}`b`. -/
 theorem forall_mem_support_base_iff {p : P.foldedIndices σ → Prop} :
     (∀ u ∈ F.base.support, p u) ↔
       ∀ j ∈ b.support, p ⟨P.orbitSum σ j, P.orbitSum_mem_foldedIndices σ j⟩ := by
@@ -336,13 +359,13 @@ variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] {b : P.Base} {σ : P.Aut}
 
-/-- Any two orbit-sum realizations of `(P, b, σ)` over a characteristic-zero domain have the same
-underlying root pairing. -/
+/-- Any two orbit-sum realizations of $`(P, b, \sigma)` over a characteristic-zero domain have the
+same underlying root pairing. -/
 theorem pairing_eq (F₁ F₂ : P.OrbitSumRealization b σ) : F₁.pairing = F₂.pairing :=
   IsRootSystem.ext (F₁.toLinearMap_eq_eval.trans F₂.toLinearMap_eq_eval.symm)
     (DFunLike.ext _ _ fun i ↦ Subtype.ext ((F₁.coe_root i).trans (F₂.coe_root i).symm))
 
-/-- **Uniqueness of an orbit-sum realization** over a domain of characteristic zero. -/
+/-- *Uniqueness of an orbit-sum realization* over a domain of characteristic zero. -/
 @[ext] theorem ext (F₁ F₂ : P.OrbitSumRealization b σ) : F₁ = F₂ := by
   have hP := pairing_eq F₁ F₂
   cases F₁ with | mk p₁ b₁ _ _ _ _ _ bs₁ =>
@@ -352,9 +375,10 @@ theorem pairing_eq (F₁ F₂ : P.OrbitSumRealization b σ) : F₁.pairing = F�
 
 instance : Subsingleton (P.OrbitSumRealization b σ) := ⟨ext⟩
 
-/-- **Folded coroots from block reflections.** In an orbit-sum realization over a
-characteristic-zero domain, the folded coroot of `u` is any functional `φ` with `φ u = 2` for which
-some automorphism of `P` commuting with `σ` acts on `σ`-fixed weights by `x ↦ x - φ x • u`. -/
+/-- *Folded coroots from block reflections.* In an orbit-sum realization over a characteristic-zero
+domain, the folded coroot of {lean}`u` is any functional {lean}`φ` with $`\varphi u = 2` for which
+some automorphism of {lean}`P` commuting with {lean}`σ` acts on {lean}`σ`-fixed weights by
+$`x \mapsto x - \varphi x \cdot u`. -/
 theorem coroot_eq_of_commute (F : P.OrbitSumRealization b σ) (u : P.foldedIndices σ) {g : P.Aut}
     (hg : g * σ = σ * g) {φ : Module.Dual R (LinearMap.fixedSubmodule σ.weightMap)}
     (hφ : φ (F.pairing.root u) = 2)
@@ -389,7 +413,7 @@ section Cone
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] {b : P.Base} {σ : P.Aut} (F : P.OrbitSumRealization b σ)
 
-/-- The ambient vectors of the simple roots of `F.base` are exactly the simple-orbit sums. -/
+/-- The ambient vectors of the simple roots of {lean}`F.base` are exactly the simple-orbit sums. -/
 theorem image_coe_root_support :
     Subtype.val '' (F.pairing.root '' F.base.support) = P.orbitSum σ '' b.support := by
   ext x
@@ -397,15 +421,15 @@ theorem image_coe_root_support :
   refine ⟨fun ⟨u, ⟨j, hj, hju⟩, hux⟩ ↦ ⟨j, hj, hju.trans hux⟩, fun ⟨j, hj, hjx⟩ ↦ ?_⟩
   exact ⟨⟨P.orbitSum σ j, P.orbitSum_mem_foldedIndices σ j⟩, ⟨j, hj, rfl⟩, hjx⟩
 
-/-- The positive root monoid of `F.base`, viewed in `M`, is the monoid generated by the
+/-- The positive root monoid of {lean}`F.base`, viewed in {lean}`M`, is the monoid generated by the
 simple-orbit sums. -/
 theorem map_posRootCone :
     (posRootCone F.pairing F.base).map (LinearMap.fixedSubmodule σ.weightMap).subtype =
       AddSubmonoid.closure (P.orbitSum σ '' b.support) := by
   rw [posRootCone_def, AddMonoidHom.map_mclosure, Submodule.coe_subtype, image_coe_root_support]
 
-/-- The root lattice of `F.pairing`, viewed in `M`, is the group generated by the simple-orbit
-sums. -/
+/-- The root lattice of {lean}`F.pairing`, viewed in {lean}`M`, is the group generated by the
+simple-orbit sums. -/
 theorem map_rootSpan_int :
     (F.pairing.rootSpan ℤ).map
         ((LinearMap.fixedSubmodule σ.weightMap).subtype.restrictScalars ℤ) =
@@ -413,19 +437,20 @@ theorem map_rootSpan_int :
   rw [rootSpan, ← F.base.span_int_root_support, Submodule.map_span, LinearMap.coe_restrictScalars,
     Submodule.coe_subtype, image_coe_root_support]
 
-/-- **The invariant positive root monoid is the folded one.** When `σ` permutes the simple roots
-of `b`, a `σ`-fixed vector lies in the positive root monoid `Q⁺` of `b` exactly when it lies in the
-positive root monoid of `F.base`, that is, when it is a natural combination of the simple-orbit
-sums. -/
+/-- *The invariant positive root monoid is the folded one.* When {lean}`σ` permutes the simple roots
+of {lean}`b`, a {lean}`σ`-fixed vector lies in the positive root monoid $`Q^+` of {lean}`b` exactly
+when it lies in the positive root monoid of {lean}`F.base`, that is, when it is a natural
+combination of the simple-orbit sums. -/
 theorem coe_mem_posRootCone_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     {x : LinearMap.fixedSubmodule σ.weightMap} :
     (x : M) ∈ posRootCone P b ↔ x ∈ posRootCone F.pairing F.base := by
   rw [mem_posRootCone_iff_mem_closure_orbitSum hσ x.property, ← F.map_posRootCone]
   exact AddSubmonoid.mem_map_iff_mem Subtype.val_injective
 
-/-- **The invariant root lattice is the folded one.** When `σ` permutes the simple roots of `b`,
-a `σ`-fixed vector lies in the root lattice of `P` exactly when it lies in the root lattice of
-`F.pairing`, that is, when it is an integral combination of the simple-orbit sums. -/
+/-- *The invariant root lattice is the folded one.* When {lean}`σ` permutes the simple roots of
+{lean}`b`, a {lean}`σ`-fixed vector lies in the root lattice of {lean}`P` exactly when it lies in
+the root lattice of {lean}`F.pairing`, that is, when it is an integral combination of the
+simple-orbit sums. -/
 theorem coe_mem_rootSpan_int_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     {x : LinearMap.fixedSubmodule σ.weightMap} :
     (x : M) ∈ P.rootSpan ℤ ↔ x ∈ F.pairing.rootSpan ℤ := by
@@ -433,19 +458,21 @@ theorem coe_mem_rootSpan_int_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈
     Submodule.map_coe]
   exact Subtype.val_injective.mem_set_image
 
-/-- **Integral root dominance between fixed vectors is folded dominance.** When `σ` permutes the
-simple roots of `b`, two `σ`-fixed vectors are comparable for `b` exactly when they are comparable
-for `F.base`. No integrality of the endpoints is needed, since only their difference is tested. -/
+/-- *Integral root dominance between fixed vectors is folded dominance.* When {lean}`σ` permutes the
+simple roots of {lean}`b`, two {lean}`σ`-fixed vectors are comparable for {lean}`b` exactly when
+they are comparable for {lean}`F.base`. No integrality of the endpoints is needed, since only their
+difference is tested. -/
 theorem rootLE_coe_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     {x y : LinearMap.fixedSubmodule σ.weightMap} :
     P.rootLE b x y ↔ F.pairing.rootLE F.base x y := by
   rw [rootLE_iff_sub_mem_posRootCone, rootLE_iff_sub_mem_posRootCone, ← Submodule.coe_sub,
     F.coe_mem_posRootCone_iff hσ]
 
-/-- **The folded simple-root coordinates of a fixed vector.** When `σ` permutes the simple roots
-of `b`, the coordinate of a `σ`-fixed vector at the simple root `β_O` of `F.base` is its
-`b`-coordinate at any simple root `αⱼ` with `j ∈ O`. So the unique expansion of a fixed vector in
-the simple-orbit sums has, at `β_O`, the common `b`-coordinate of the members of `O`. -/
+/-- *The folded simple-root coordinates of a fixed vector.* When {lean}`σ` permutes the simple roots
+of {lean}`b`, the coordinate of a {lean}`σ`-fixed vector at the simple root $`\beta_O` of
+{lean}`F.base` is its {lean}`b`-coordinate at any simple root $`\alpha_j` with $`j \in O`. So the
+unique expansion of a fixed vector in the simple-orbit sums has, at $`\beta_O`, the common
+{lean}`b`-coordinate of the members of $`O`. -/
 theorem base_toWeightBasis_repr [P.IsRootSystem]
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) (x : LinearMap.fixedSubmodule σ.weightMap)
     {j : ι} (hj : j ∈ b.support) :
@@ -476,8 +503,8 @@ variable {ι R M N : Type*} [CommRing R] [CharZero R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] {b : P.Base} {σ : P.Aut} (F : P.OrbitSumRealization b σ)
 
-/-- **Positivity of an orbit sum in `F.base` matches positivity in `b`** when `σ` stabilizes
-`b.support` over a characteristic-zero ring. -/
+/-- *Positivity of an orbit sum in {lean}`F.base` matches positivity in {lean}`b`* when {lean}`σ`
+stabilizes {lean}`b.support` over a characteristic-zero ring. -/
 theorem isPos_orbitSum_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) (j : ι) :
     F.base.IsPos ⟨P.orbitSum σ j, P.orbitSum_mem_foldedIndices σ j⟩ ↔ b.IsPos j := by
   have hpos {k : ι} (hk : b.IsPos k) :
@@ -504,8 +531,8 @@ theorem isPos_orbitSum_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.sup
   exact orbitSum_ne_zero hσ j
     (eq_zero_of_add_eq_zero_of_mem_posRootCone P b h₁ h₂ (add_neg_cancel _))
 
-/-- **Over a characteristic-zero ring, when `σ` stabilizes `b.support`, a folded root is
-`F.base`-positive if and only if it is the orbit sum of a `b`-positive root.** -/
+/-- *Over a characteristic-zero ring, when {lean}`σ` stabilizes {lean}`b.support`, a folded root is
+{lean}`F.base`-positive if and only if it is the orbit sum of a {lean}`b`-positive root.* -/
 theorem isPos_iff_exists_isPos (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (u : P.foldedIndices σ) :
     F.base.IsPos u ↔ ∃ j, b.IsPos j ∧ P.orbitSum σ j = (u : M) := by
@@ -534,8 +561,10 @@ private noncomputable def foldedIndicesOneEquiv : ι ≃ P.foldedIndices 1 :=
 
 variable [P.IsRootSystem] [P.IsReduced] [P.IsCrystallographic] (b : P.Base)
 
-/-- **The identity automorphism realizes the original based root system** on
-`LinearMap.fixedSubmodule (1 : P.Aut).weightMap` (including the empty root system on `{0}`). -/
+/-- *The identity automorphism realizes the original based root system* on
+{lean}`LinearMap.fixedSubmodule (1 : P.Aut).weightMap` (including the empty root system on
+$`\{0\}`).
+-/
 noncomputable def one : P.OrbitSumRealization b 1 :=
   let e := foldedIndicesOneEquiv P
   let f := (LinearEquiv.ofTop (LinearMap.fixedSubmodule (1 : P.Aut).weightMap)
@@ -560,7 +589,7 @@ noncomputable def one : P.OrbitSumRealization b 1 :=
       · rw [← hju, equivMapDual_indexEquiv, coe_foldedIndicesOneEquiv_apply, orbitSum_one]
       · rw [equivMapDual_indexEquiv, coe_foldedIndicesOneEquiv_apply, ← hju, orbitSum_one] }
 
-/-- The canonical equivalence from `P` to `(OrbitSumRealization.one P b).pairing`. -/
+/-- The canonical equivalence from {lean}`P` to {lean}`(OrbitSumRealization.one P b).pairing`. -/
 noncomputable def equivOne : P.Equiv (one P b).pairing :=
   P.equivMapDual (foldedIndicesOneEquiv P)
     (LinearEquiv.ofTop (LinearMap.fixedSubmodule (1 : P.Aut).weightMap)
@@ -613,7 +642,7 @@ variable {b : P.Base} {b₂ : P₂.Base} {σ : P.Aut} {τ : P₂.Aut}
   (hw : e.weightEquiv.toLinearMap ∘ₗ σ.weightMap = τ.weightMap ∘ₗ e.weightEquiv.toLinearMap)
   (hb : b.map e = b₂)
 
-/-- **Transport an orbit-sum realization along an intertwining based equivalence.** -/
+/-- *Transport an orbit-sum realization along an intertwining based equivalence.* -/
 noncomputable def map : P₂.OrbitSumRealization b₂ τ :=
   let e_idx := foldedIndicesCongr e (e.indexEquiv_apply_of_weightEquiv_comp_weightMap hw)
   let f_fix := e.weightEquiv.fixedSubmoduleCongr hw
@@ -642,7 +671,7 @@ noncomputable def map : P₂.OrbitSumRealization b₂ τ :=
         rw [equivMapDual_indexEquiv, coe_foldedIndicesCongr_apply, weightMap_orbitSum e hidx j,
           hjv] }
 
-/-- The canonical based equivalence from `F.pairing` to `(F.map e hw hb).pairing`. -/
+/-- The canonical based equivalence from {lean}`F.pairing` to {lean}`(F.map e hw hb).pairing`. -/
 noncomputable def mapEquiv : F.pairing.Equiv (F.map e hw hb).pairing :=
   F.pairing.equivMapDual
     (foldedIndicesCongr e (e.indexEquiv_apply_of_weightEquiv_comp_weightMap hw))
@@ -678,8 +707,8 @@ section EquivOfMap
 variable [IsDomain R] [CharZero R] {b : P.Base} {b₂ : P₂.Base} {σ : P.Aut} {τ : P₂.Aut}
   (F₁ : P.OrbitSumRealization b σ) (F₂ : P₂.OrbitSumRealization b₂ τ)
 
-/-- Over a characteristic-zero domain, an intertwining based equivalence `e : P.Equiv P₂` induces a
-canonical based equivalence between **any** two realizations `F₁` and `F₂`. -/
+/-- Over a characteristic-zero domain, an intertwining based equivalence {lean}`e : P.Equiv P₂`
+induces a canonical based equivalence between *any* two realizations {lean}`F₁` and {lean}`F₂`. -/
 noncomputable def equivOfMap (e : P.Equiv P₂)
     (hw : e.weightEquiv.toLinearMap ∘ₗ σ.weightMap = τ.weightMap ∘ₗ e.weightEquiv.toLinearMap)
     (hb : b.map e = b₂) : F₁.pairing.Equiv F₂.pairing :=

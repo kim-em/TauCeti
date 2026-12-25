@@ -10,23 +10,25 @@ public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.C.Datum
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.C.Classical
 
+set_option doc.verso true
+
 /-!
 # Simple-root coordinates and the highest root of type C
 
-The positive roots in the pinned type `Cₙ` datum are `eₐ - e_b` for `a < b`, and
-`eₐ + e_b` for `b ≤ a`, including `2eₐ` on the diagonal. This file computes their
-coefficients in the Bourbaki-numbered simple roots. The last simple root is `2eₙ₋₁`,
+The positive roots in the pinned type $`C_n` datum are $`e_a - e_b` for $`a < b`, and
+$`e_a + e_b` for $`b \le a`, including $`2e_a` on the diagonal. This file computes their
+coefficients in the Bourbaki-numbered simple roots. The last simple root is $`2e_{n-1}`,
 so its coefficient is half the sum of the classical coordinates; every earlier
 coefficient is a partial sum of those coordinates.
 
-These formulas identify the actual index of the highest root as that of `2e₀`,
-with coefficients `(2, …, 2, 1)`. The calculations take place in the integral
+These formulas identify the actual index of the highest root as that of $`2e_0`,
+with coefficients $`(2, \ldots, 2, 1)`. The calculations take place in the integral
 root lattice and include ranks one and two, independently of conventions for
 valid Dynkin classification indices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 -/
 
 public noncomputable section
@@ -98,8 +100,8 @@ private theorem typeC_rootCoefficients_mul (j : Fin (2 * n ^ 2)) (k : Fin n) :
     Finset.sum_ite_eq', mem_univ, ite_true] at h
   simpa [simpleEquiv, classicalPrefix] using h
 
-/-- The simple-root coefficients of the short root `±(eₐ - e_b)`, for `a < b`,
-are `±1` on the interval from `a` through `b - 1` and zero elsewhere. -/
+/-- The simple-root coefficients of the short root $`\pm(e_a - e_b)`, for $`a < b`,
+are $`\pm1` on the interval from {lean}`a` through $`b - 1` and zero elsewhere. -/
 @[simp]
 theorem rootCoefficients_typeCIndexEquiv_of_lt {a d : Fin n} (had : a < d)
     (s : Bool) (k : Fin n) :
@@ -120,9 +122,9 @@ theorem rootCoefficients_typeCIndexEquiv_of_lt {a d : Fin n} (had : a < d)
   cases s <;> simp only [Bool.false_eq_true, ↓reduceIte, one_mul, neg_one_mul] at h' ⊢
   all_goals split_ifs at h' ⊢ <;> simp only [Fin.le_def, Fin.lt_def] at * <;> omega
 
-/-- The simple-root coefficients of `±(eₐ + e_b)`, for `b ≤ a`.
+/-- The simple-root coefficients of $`\pm(e_a + e_b)`, for $`b \le a`.
 Before the final node they are the sum of the two interval indicators; the final
-coefficient is `±1`. The diagonal includes the long roots `±2eₐ`. -/
+coefficient is $`\pm1`. The diagonal includes the long roots $`\pm2e_a`. -/
 @[simp]
 theorem rootCoefficients_typeCIndexEquiv_of_not_lt {a d : Fin n} (had : ¬ a < d)
     (s : Bool) (k : Fin n) :
@@ -143,8 +145,8 @@ theorem rootCoefficients_typeCIndexEquiv_of_not_lt {a d : Fin n} (had : ¬ a < d
   cases s <;> simp only [Bool.false_eq_true, ↓reduceIte, one_mul, neg_one_mul] at h' ⊢
   all_goals split_ifs at h' ⊢ <;> simp only [Fin.le_def, Fin.lt_def] at * <;> omega
 
-/-- In Bourbaki numbering, no root of type `Cₙ` has a coefficient greater than
-`2` at an earlier node or greater than `1` at the final node. -/
+/-- In Bourbaki numbering, no root of type $`C_n` has a coefficient greater than
+$`2` at an earlier node or greater than $`1` at the final node. -/
 theorem rootCoefficients_typeC_le (j : Fin (2 * n ^ 2)) (k : Fin n) :
     (b).rootCoefficients j ⟨typeCSimpleIndex n k, by simp⟩ ≤
       if (k : ℕ) + 1 = n then 1 else 2 := by
@@ -155,16 +157,16 @@ theorem rootCoefficients_typeC_le (j : Fin (2 * n ^ 2)) (k : Fin n) :
   · rw [rootCoefficients_typeCIndexEquiv_of_not_lt had]
     cases s <;> split_ifs <;> norm_num
 
-/-- The highest root of the pinned integral type `Cₙ` datum is the root with
-classical coordinates `2e₀`. This specifies its actual enumerated root index. -/
+/-- The highest root of the pinned integral type $`C_n` datum is the root with
+classical coordinates $`2e_0`. This specifies its actual enumerated root index. -/
 theorem highestRoot_typeCSimplyConnectedBase [NeZero n] :
     (b).highestRoot = typeCIndexEquiv n (0, 0, false) := by
   refine ((b).eq_highestRoot_of_forall_rootCoefficients_le fun j k ↦ ?_).symm
   obtain ⟨i, rfl⟩ := (simpleEquiv n).surjective k
   simpa [simpleEquiv, Fin.le_def] using rootCoefficients_typeC_le j i
 
-/-- The simple-root coefficients of the highest root of type `Cₙ` are
-`(2, …, 2, 1)` in the pinned Bourbaki numbering. -/
+/-- The simple-root coefficients of the highest root of type $`C_n` are
+$`(2, \ldots, 2, 1)` in the pinned Bourbaki numbering. -/
 @[simp]
 theorem rootCoefficients_highestRoot_typeC [NeZero n] (k : Fin n) :
     (b).rootCoefficients (b).highestRoot ⟨typeCSimpleIndex n k, by simp⟩ =
@@ -172,7 +174,7 @@ theorem rootCoefficients_highestRoot_typeC [NeZero n] (k : Fin n) :
   rw [highestRoot_typeCSimplyConnectedBase]
   simp
 
-/-- The highest root of the integral type `Cₙ` datum lies above every root in
+/-- The highest root of the integral type $`C_n` datum lies above every root in
 the positive root cone. No integral spanning or irreducibility assumption is needed. -/
 theorem root_highestRoot_sub_mem_posRootCone_typeC [NeZero n] (j : Fin (2 * n ^ 2)) :
     (P).root (b).highestRoot - (P).root j ∈ posRootCone P b := by
@@ -181,7 +183,7 @@ theorem root_highestRoot_sub_mem_posRootCone_typeC [NeZero n] (j : Fin (2 * n ^ 
   obtain ⟨i, rfl⟩ := (simpleEquiv n).surjective k
   exact (rootCoefficients_typeC_le j i).trans_eq (rootCoefficients_highestRoot_typeC i).symm
 
-/-- The height of the highest root of type `Cₙ` is `2n - 1`. -/
+/-- The height of the highest root of type $`C_n` is $`2n - 1`. -/
 @[simp]
 theorem height_highestRoot_typeCSimplyConnectedBase [NeZero n] :
     (b).height (b).highestRoot = 2 * (n : ℤ) - 1 := by
@@ -193,7 +195,7 @@ theorem height_highestRoot_typeCSimplyConnectedBase [NeZero n] :
   simp [hi]
   omega
 
-/-- The sign bit of an encoded type `Cₙ` root detects positivity in the pinned base. -/
+/-- The sign bit of an encoded type $`C_n` root detects positivity in the pinned base. -/
 @[simp]
 theorem isPos_typeCIndexEquiv_iff (a d : Fin n) (s : Bool) :
     (b).IsPos (typeCIndexEquiv n (a, d, s)) ↔ s = false := by
@@ -220,7 +222,7 @@ theorem isPos_typeCIndexEquiv_iff (a d : Fin n) (s : Bool) :
     · rw [rootCoefficients_typeCIndexEquiv_of_not_lt had]
       split_ifs <;> simp_all
 
-/-- The pinned type `Cₙ` datum has `n²` positive roots, including rank zero. -/
+/-- The pinned type $`C_n` datum has $`n^2` positive roots, including rank zero. -/
 theorem ncard_posRoots_typeCSimplyConnectedBase (n : ℕ) :
     (posRoots (typeCSimplyConnectedRootDatum n) (typeCSimplyConnectedBase n)).ncard = n ^ 2 := by
   have h := two_mul_ncard_posRoots (typeCSimplyConnectedRootDatum n) (typeCSimplyConnectedBase n)

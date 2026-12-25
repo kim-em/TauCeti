@@ -11,52 +11,56 @@ public import TauCeti.LinearAlgebra.RootSystem.Positive
 import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl translates of vectors that are not multiples of roots
 
-Let `P` be a finite crystallographic reduced root system over a linearly ordered field, with a base
-`b`. Every root is a combination of the simple roots whose coefficients are all of one sign. This
-file proves a converse for the Weyl orbit: if a nonzero vector `x` is not a multiple of any root,
-then some Weyl translate of `x` has a strictly positive and a strictly negative coefficient with
+Let $`P` be a finite crystallographic reduced root system over a linearly ordered field, with a base
+$`b`. Every root is a combination of the simple roots whose coefficients are all of one sign. This
+file proves a converse for the Weyl orbit: if a nonzero vector $`x` is not a multiple of any root,
+then some Weyl translate of $`x` has a strictly positive and a strictly negative coefficient with
 respect to the simple roots. In particular that translate lies neither in the positive root cone
-`Q⁺` nor in its negative.
+$`Q^+` nor in its negative.
 
 This is the root-system input to Serre's theorem that the Lie algebra presented by the Serre
-relations of a Cartan matrix is finite-dimensional: the weights of the presented algebra other
-than `0` lie in `Q⁺ ∪ -Q⁺` and are permuted by the Weyl group together with their weight spaces,
+relations of a Cartan matrix is finite-dimensional: the weights of the presented algebra other than
+$`0` lie in $`Q^+ \cup -Q^+` and are permuted by the Weyl group together with their weight spaces,
 so the weight space of a weight that is not a multiple of a root vanishes.
 
 ## The argument
 
-Write `B` for the canonical Weyl-invariant form `RootPairing.RootForm`, which is positive definite
-on a root system over an ordered field.
+Write $`B` for the canonical Weyl-invariant form {name}`RootPairing.RootForm`, which is positive
+definite on a root system over an ordered field.
 
-* Because `x` is not a multiple of the root `α`, the vector `B(x, x) α - B(α, x) x` is nonzero and
-  `B`-orthogonal to `x`, and it is not orthogonal to `α`. Since a vector space over an infinite
-  field is not a finite union of proper subspaces, some single vector `v` orthogonal to `x` is
-  orthogonal to no root (`RootPairing.exists_isRegularWeight_rootForm_eq_zero`). Such a `v` is a
-  regular weight.
-* A Weyl-group element `w` moves `v` into the open dominant chamber, so `B(αᵢ, w v) > 0` for every
-  simple root `αᵢ`, while `B(w x, w v) = B(x, v) = 0`. Expanding `w x = ∑ cᵢ αᵢ`, the sum
-  `∑ cᵢ B(αᵢ, w v)` vanishes with positive weights `B(αᵢ, w v)` and not all `cᵢ` zero, so the
-  `cᵢ` take both signs.
+* Because $`x` is not a multiple of the root $`\alpha`, the vector
+  $`B(x, x) \alpha - B(\alpha, x) x` is nonzero and $`B`-orthogonal to $`x`, and it is not
+  orthogonal to $`\alpha`. Since a vector space over an infinite field is not a finite union of
+  proper subspaces, some single vector $`v` orthogonal to $`x` is orthogonal to no root
+  ({forward}`RootPairing.exists_isRegularWeight_rootForm_eq_zero`). Such a $`v` is a regular weight.
+* A Weyl-group element $`w` moves $`v` into the open dominant chamber, so $`B(\alpha_i, w v) > 0`
+  for every simple root $`\alpha_i`, while $`B(w x, w v) = B(x, v) = 0`. Expanding
+  $`w x = \sum c_i \alpha_i`, the sum $`\sum c_i B(\alpha_i, w v)` vanishes with positive weights
+  $`B(\alpha_i, w v)` and not all $`c_i` zero, so the $`c_i` take both signs.
 
 ## Main results
 
-* `RootPairing.exists_isRegularWeight_rootForm_eq_zero`: a vector that is not a multiple of any
-  root is orthogonal, for the canonical form, to a regular weight.
-* `RootPairing.exists_weylGroup_repr_smul_pos_and_neg`: a nonzero vector that is not a multiple of
-  any root has a Weyl translate with coefficients of both signs in the basis of simple roots.
-* `RootPairing.exists_weylGroup_smul_notMem_posRootCone_and_neg_notMem`: such a translate lies
-  neither in the positive root cone nor in its negative.
-* `RootPairing.exists_weylGroup_smul_eq_smul_root_or_notMem_posRootCone`: the Weyl orbit of every
-  nonzero vector meets the line of a simple root or the complement of `Q⁺ ∪ -Q⁺`.
+* {forward}`RootPairing.exists_isRegularWeight_rootForm_eq_zero`: a vector that is not a multiple of
+  any root is orthogonal, for the canonical form, to a regular weight.
+* {forward}`RootPairing.exists_weylGroup_repr_smul_pos_and_neg`: a nonzero vector that is not a
+  multiple of any root has a Weyl translate with coefficients of both signs in the basis of simple
+  roots.
+* {forward}`RootPairing.exists_weylGroup_smul_notMem_posRootCone_and_neg_notMem`: such a translate
+  lies neither in the positive root cone nor in its negative.
+* {forward}`RootPairing.exists_weylGroup_smul_eq_smul_root_or_notMem_posRootCone`: the Weyl orbit of
+  every nonzero vector meets the line of a simple root or the complement of $`Q^+ \cup -Q^+`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §18.3.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, Appendix.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §18.3.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, Appendix.
 -/
 
 public section
@@ -73,9 +77,9 @@ section RootForm
 
 variable [Fintype ι]
 
-/-- **A vector that is not a multiple of any root is orthogonal to a regular weight**: for the
-canonical form `B` of a finite root system over a linearly ordered field, there is a regular
-weight `v` with `B(x, v) = 0`. -/
+/-- *A vector that is not a multiple of any root is orthogonal to a regular weight*: for the
+canonical form $`B` of a finite root system over a linearly ordered field, there is a regular
+weight $`v` with $`B(x, v) = 0`. -/
 theorem exists_isRegularWeight_rootForm_eq_zero {x : M}
     (hx : ∀ (i : ι) (c : R), x ≠ c • P.root i) :
     ∃ v : M, IsRegularWeight P v ∧ P.RootForm x v = 0 := by
@@ -112,10 +116,10 @@ end RootForm
 
 variable [Finite ι] [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- **A vector that is not a multiple of a root has a Weyl translate of mixed sign.** For a
-nonzero vector `x` of a finite crystallographic reduced root system over a linearly ordered field
-that is not a multiple of any root, some Weyl translate of `x` has a positive and a negative
-coefficient in the basis of simple roots of the base `b`. -/
+/-- *A vector that is not a multiple of a root has a Weyl translate of mixed sign.* For a nonzero
+vector {lean}`x` of a finite crystallographic reduced root system over a linearly ordered field that
+is not a multiple of any root, some Weyl translate of {lean}`x` has a positive and a negative
+coefficient in the basis of simple roots of the base {lean}`b`. -/
 theorem exists_weylGroup_repr_smul_pos_and_neg {x : M} (hx₀ : x ≠ 0)
     (hx : ∀ (i : ι) (c : R), x ≠ c • P.root i) :
     ∃ w : P.weylGroup, (∃ i, 0 < b.toWeightBasis.repr (w • x) i) ∧
@@ -158,10 +162,10 @@ theorem exists_weylGroup_repr_smul_pos_and_neg {x : M} (hx₀ : x ≠ 0)
     (neg_ne_zero.mpr hne)
   exact ⟨w, hexists c hsum hne, j, by simpa using hj⟩
 
-/-- **A vector that is not a multiple of a root has a Weyl translate outside `Q⁺ ∪ -Q⁺`.** For a
-nonzero vector `x` of a finite crystallographic reduced root system over a linearly ordered field
-that is not a multiple of any root, some Weyl translate of `x` lies neither in the positive root
-cone of the base `b` nor in its negative. -/
+/-- *A vector that is not a multiple of a root has a Weyl translate outside $`Q^+ \cup -Q^+`.* For a
+nonzero vector {lean}`x` of a finite crystallographic reduced root system over a linearly ordered
+field that is not a multiple of any root, some Weyl translate of {lean}`x` lies neither in the
+positive root cone of the base {lean}`b` nor in its negative. -/
 theorem exists_weylGroup_smul_notMem_posRootCone_and_neg_notMem {x : M} (hx₀ : x ≠ 0)
     (hx : ∀ (i : ι) (c : R), x ≠ c • P.root i) :
     ∃ w : P.weylGroup, w • x ∉ posRootCone P b ∧ -(w • x) ∉ posRootCone P b := by
@@ -171,10 +175,10 @@ theorem exists_weylGroup_smul_notMem_posRootCone_and_neg_notMem {x : M} (hx₀ :
   rw [map_neg, neg_apply, neg_nonneg] at this
   exact this.not_gt hi
 
-/-- **The Weyl orbit of a nonzero vector meets a simple-root line or leaves `Q⁺ ∪ -Q⁺`.** For a
-nonzero vector `x` of a finite crystallographic reduced root system over a linearly ordered field,
-either some Weyl translate of `x` is a multiple of a simple root of the base `b`, or some Weyl
-translate of `x` lies neither in the positive root cone nor in its negative. -/
+/-- *The Weyl orbit of a nonzero vector meets a simple-root line or leaves $`Q^+ \cup -Q^+`.* For a
+nonzero vector {lean}`x` of a finite crystallographic reduced root system over a linearly ordered
+field, either some Weyl translate of {lean}`x` is a multiple of a simple root of the base {lean}`b`,
+or some Weyl translate of {lean}`x` lies neither in the positive root cone nor in its negative. -/
 theorem exists_weylGroup_smul_eq_smul_root_or_notMem_posRootCone {x : M} (hx₀ : x ≠ 0) :
     (∃ w : P.weylGroup, ∃ i ∈ b.support, ∃ c : R, w • x = c • P.root i) ∨
       ∃ w : P.weylGroup, w • x ∉ posRootCone P b ∧ -(w • x) ∉ posRootCone P b := by

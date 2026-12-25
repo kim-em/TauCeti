@@ -10,53 +10,58 @@ import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Algebra.Polynomial.XPow.Regular
 import TauCeti.Data.Multiset.CountLE
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of roots and factorizations of the Poincaré polynomial
 
-Let `P` be a finite reduced crystallographic root system over a linearly ordered ring in which `2`
-is invertible, with a base, Weyl group `W` and length function `ℓ`. For a family `d₁, …, dₙ` of
-positive integers, this file proves that the Poincaré polynomial factors as
+Let $`P` be a finite reduced crystallographic root system over a linearly ordered ring in which $`2`
+is invertible, with a base, Weyl group $`W` and length function $`\mathcal{l}`. For a family
+$`d_1, \ldots, d_n` of positive integers, this file proves that the Poincaré polynomial factors as
 
-`∑_{w ∈ W} t^{ℓ(w)} = ∏ᵢ (1 + t + ⋯ + t^{dᵢ - 1})`
+$`\sum_{w \in W} t^{\ell(w)} = \prod_i (1 + t + \cdots + t^{d_i - 1})`
 
-if and only if, for every `j ≥ 1`, the number of roots of height `j` is the number of `i` with
-`dᵢ > j` (`RootPairing.poincarePolynomial_weylCoxeterSystem_eq_prod_iff`).
+if and only if, for every $`j \ge 1`, the number of roots of height $`j` is the number of $`i` with
+$`d_i > j` ({forward}`RootPairing.poincarePolynomial_weylCoxeterSystem_eq_prod_iff`).
 
-When the `dᵢ` are the degrees of a system of basic invariants of `W`, the factorization is a
+When the $`d_i` are the degrees of a system of basic invariants of $`W`, the factorization is a
 theorem of Chevalley and Solomon, not proved here. Given it, the forward direction
-(`RootPairing.card_height_eq_card_of_poincarePolynomial_weylCoxeterSystem_eq_prod`) is Kostant's
-theorem that the partition of the positive roots by height is dual to the partition formed by the
-exponents `dᵢ - 1`: there are `#{i : dᵢ - 1 ≥ j}` positive roots of height `j`. In the other
-direction, the heights of the roots determine the factorization.
+({forward}`RootPairing.card_height_eq_card_of_poincarePolynomial_weylCoxeterSystem_eq_prod`) is
+Kostant's theorem that the partition of the positive roots by height is dual to the partition formed
+by the exponents $`d_i - 1`: there are $`\#\{i : d_i - 1 \ge j\}` positive roots of height $`j`. In
+the other direction, the heights of the roots determine the factorization.
 
 ## The argument
 
 It is Macdonald's. His product formula
-(`RootPairing.poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod`) reads
-`∑_w t^{ℓ(w)} = ∏_{α > 0} (1 - t^{ht(α) + 1}) / (1 - t^{ht(α)})`, and
-`∏ᵢ (1 + ⋯ + t^{dᵢ - 1}) = ∏ᵢ (1 - t^{dᵢ}) / (1 - t)`. Clearing denominators, the two agree
-exactly when the multisets `{dᵢ} + {ht(α)}` and `{1, …, 1} + {ht(α) + 1}` (with `n` ones) are
-equal, since a product of the polynomials `1 - t^k`, `k ≥ 1`, determines the multiset of the `k`
-(`Multiset.eq_of_prod_map_one_sub_X_pow_eq`, applied in the power series ring `ℤ⟦t⟧`).
-Comparing multiplicities, this says that the number of roots of height `j` minus the number of
-height `j + 1` is the number of `dᵢ` equal to `j + 1`, for every `j ≥ 1`, and that the number of
-roots of height `1` is the number of `dᵢ > 1`; this telescopes to the count above.
+({name}`RootPairing.poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod`) reads
+$`\sum_w t^{\mathcal{l}(w)} = \prod_{\alpha > 0} (1 - t^{ht(\alpha) + 1}) / (1 - t^{ht(\alpha)})`,
+and $`\prod_i (1 + \cdots + t^{d_i - 1}) = \prod_i (1 - t^{d_i}) / (1 - t)`. Clearing denominators,
+the two agree exactly when the multisets $`\{d_i\} + \{\operatorname{ht}(\alpha)\}` and
+$`\{1, \ldots, 1\} + \{\operatorname{ht}(\alpha) + 1\}` (with $`n` ones) are equal, since a product
+of the polynomials $`1 - t^k`, $`k \ge 1`, determines the multiset of the $`k`
+({name}`Multiset.eq_of_prod_map_one_sub_X_pow_eq`, applied in the power series ring
+$`\mathbb{Z}[[t]]`). Comparing multiplicities, this says that the number of roots of height $`j`
+minus the number of height $`j + 1` is the number of $`d_i` equal to $`j + 1`, for every $`j \ge 1`,
+and that the number of roots of height $`1` is the number of $`d_i > 1`; this telescopes to the
+count above.
 
 ## Main results
 
-* `RootPairing.poincarePolynomial_weylCoxeterSystem_eq_prod_iff`: for positive integers `dᵢ`,
-  `∑_w t^{ℓ(w)} = ∏ᵢ (1 + ⋯ + t^{dᵢ - 1})` if and only if every `j ≥ 1` is the height of exactly
-  `#{i : j < dᵢ}` roots.
-* `RootPairing.card_height_eq_card_of_poincarePolynomial_weylCoxeterSystem_eq_prod`: the forward
-  direction, where positivity of the `dᵢ` is automatic.
+* {forward}`RootPairing.poincarePolynomial_weylCoxeterSystem_eq_prod_iff`: for positive integers
+  $`d_i`, $`\sum_w t^{\ell(w)} = \prod_i (1 + \cdots + t^{d_i - 1})` if and only if every $`j \ge 1`
+  is the height of exactly $`\#\{i : j < d_i\}` roots.
+* {forward}`RootPairing.card_height_eq_card_of_poincarePolynomial_weylCoxeterSystem_eq_prod`: the
+  forward direction, where positivity of the $`d_i` is automatic.
 
 ## References
 
-* I. G. Macdonald, *The Poincaré series of a Coxeter group*, Math. Ann. **199** (1972), 161–174,
+* I. G. Macdonald, _The Poincaré series of a Coxeter group_, Math. Ann. *199* (1972), 161–174,
   Corollary (2.7) and the remark following it, p. 164.
 * B. Kostant, *The principal three-dimensional subgroup and the Betti numbers of a complex simple
-  Lie group*, Amer. J. Math. **81** (1959), 973–1032.
+  Lie group*, Amer. J. Math. *81* (1959), 973–1032.
 -/
 
 public section
@@ -80,8 +85,8 @@ private lemma zero_notMem_posRootHeights : 0 ∉ posRootHeights P b := by
   intro i hi
   omega
 
-/-- The number of roots of height `j ≥ 1` is the multiplicity of `j` among the heights of the
-positive roots. -/
+/-- The number of roots of height $`j \ge 1` is the multiplicity of {lean}`j` among the heights of
+the positive roots. -/
 private lemma natCard_height_eq_count {j : ℕ} (hj : 1 ≤ j) :
     Nat.card {i : ι // b.height i = j} = (posRootHeights P b).count j := by
   classical
@@ -106,10 +111,11 @@ private lemma poincarePolynomial_mul_prod_posRootHeights :
   rw [Finset.prod_eq_multiset_prod, Finset.prod_eq_multiset_prod] at this
   simpa only [posRootHeights, Multiset.map_map, Function.comp_def] using this
 
-/-- **Heights of roots and factorizations of the Poincaré polynomial.** For positive integers
-`dₖ`, the Poincaré polynomial `∑_{w ∈ W} t^{ℓ(w)}` of the Weyl group is
-`∏ₖ (1 + t + ⋯ + t^{dₖ - 1})` if and only if, for every `j ≥ 1`, exactly `#{k : j < dₖ}` roots
-have height `j`, that is, as many as there are `k` with `dₖ - 1 ≥ j`. -/
+/-- *Heights of roots and factorizations of the Poincaré polynomial.* For positive integers $`d_k`,
+the Poincaré polynomial $`\sum_{w \in W} t^{\mathcal{l}(w)}` of the Weyl group is
+$`\prod_k (1 + t + \cdots + t^{d_k - 1})` if and only if, for every $`j \ge 1`, exactly
+$`\#\{k : j < d_k\}` roots have height $`j`, that is, as many as there are $`k` with
+$`d_k - 1 \ge j`. -/
 theorem poincarePolynomial_weylCoxeterSystem_eq_prod_iff {κ : Type*} [Fintype κ] (d : κ → ℕ)
     (hd : ∀ k, 0 < d k) :
     letI := P.finite_weylGroup_of_base b
@@ -167,10 +173,11 @@ theorem poincarePolynomial_weylCoxeterSystem_eq_prod_iff {κ : Type*} [Fintype �
   rw [← natCard_height_eq_count P b hj, hDdef, Multiset.countP_map, ← Finset.filter_val,
     Finset.card_val]
 
-/-- **Kostant's height partition, from the Poincaré polynomial.** If the Poincaré polynomial of
-the Weyl group is `∏ₖ (1 + t + ⋯ + t^{dₖ - 1})` for some natural numbers `dₖ`, then for every
-`j ≥ 1` the number of roots of height `j` is the number of `k` with `dₖ - 1 ≥ j`. For the degrees
-`dₖ` of a system of basic invariants of the Weyl group this is Kostant's theorem. -/
+/-- *Kostant's height partition, from the Poincaré polynomial.* If the Poincaré polynomial of the
+Weyl group is $`\prod_k (1 + t + \cdots + t^{d_k - 1})` for some natural numbers $`d_k`, then for
+every $`j \ge 1` the number of roots of height {lean}`j` is the number of $`k` with
+$`d_k - 1 \ge j`. For the degrees $`d_k` of a system of basic invariants of the Weyl group this is
+Kostant's theorem. -/
 theorem card_height_eq_card_of_poincarePolynomial_weylCoxeterSystem_eq_prod {κ : Type*}
     [Fintype κ] (d : κ → ℕ)
     (h : letI := P.finite_weylGroup_of_base b

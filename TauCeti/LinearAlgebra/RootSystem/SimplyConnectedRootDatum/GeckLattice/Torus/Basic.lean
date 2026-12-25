@@ -9,20 +9,23 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.GroupScheme
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.WeightSpan
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split torus in the Geck carrier
 
-The represented Geck lattice of a valid Dynkin type `t` gives a morphism from the split torus
-of rank `t.rank` into the explicit Kostant toral-closure carrier
-`TauCeti.DynkinType.geckGroupScheme`. This file proves that the morphism is a closed immersion
+The represented Geck lattice of a valid Dynkin type $`t` gives a morphism from the split torus
+of rank {name}`TauCeti.DynkinType.rank` of $`t` into the explicit Kostant toral-closure carrier
+{name}`TauCeti.DynkinType.geckGroupScheme`. This file proves that the morphism is a closed immersion
 whenever the Geck weights span the full character lattice.
 
 The proof is deliberately conditional in the general case. The Geck weights generate exactly the
 root lattice, which is usually a proper sublattice of the weight lattice used by the simply
 connected root datum. Consequently the represented torus need not embed in the Geck carrier for
 an arbitrary Dynkin type. The spanning condition is known for the three unimodular exceptional
-types `E₈`, `F₄`, and `G₂`, where the root and weight lattices coincide, and this file records
+types $`E_8`, $`F_4`, and $`G_2`, where the root and weight lattices coincide, and this file records
 the resulting closed immersions explicitly.
 
 This supplies a candidate for the closed split-torus component of a pinning for those three types.
@@ -31,17 +34,17 @@ stated root datum, and full-weight admissible lattices for the remaining types a
 
 ## Main declarations
 
-* `TauCeti.DynkinType.isClosedImmersion_geckWeightTorus_of_span_eq_top`: the Geck weight torus is
-  a closed immersion under the exact character-spanning hypothesis.
-* `TauCeti.DynkinType.geckWeightTorusClosedSubgroup`: the corresponding closed subgroup scheme of
-  the Geck carrier.
-* `TauCeti.DynkinType.isClosedImmersion_geckWeightTorus_E8`, and the analogous `F4` and `G2`
-  instances: the spanning hypothesis holds for the three unimodular exceptional types.
+* {forward}`TauCeti.DynkinType.isClosedImmersion_geckWeightTorus_of_span_eq_top`: the Geck weight
+  torus is a closed immersion under the exact character-spanning hypothesis.
+* {forward}`TauCeti.DynkinType.geckWeightTorusClosedSubgroup`: the corresponding closed subgroup
+  scheme of the Geck carrier.
+* {forward}`TauCeti.DynkinType.isClosedImmersion_geckWeightTorus_E8`, and the analogous $`F_4` and
+  $`G_2` instances: the spanning hypothesis holds for the three unimodular exceptional types.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §§7.1 and 8.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§7.1 and 8.2.
 -/
 
 public section
@@ -55,16 +58,16 @@ noncomputable section
 variable (t : DynkinType) (ht : t.Valid)
 
 /-- Reindexing the Geck coordinates by a finite ordinal does not change the integral span of their
-weights. This relates the intrinsic `GeckIndex`-indexed weight calculation to the finite basis
-used to represent the group scheme in `GL`. -/
+weights. This relates the intrinsic {name}`GeckIndex`-indexed weight calculation to the finite basis
+used to represent the group scheme in $`\operatorname{GL}`. -/
 private theorem span_range_geckWeightFin_eq_span_range_geckWeight :
     Submodule.span ℤ (Set.range (t.geckWeightFin ht)) =
       Submodule.span ℤ (Set.range (t.geckWeight ht)) := by
   exact congrArg (Submodule.span ℤ)
     ((Fintype.equivFin (t.GeckIndex ht)).symm.surjective.range_comp (t.geckWeight ht))
 
-/-- **Full character span makes the represented Geck torus a closed subgroup of the Geck
-carrier.** The hypothesis is exact: it says that the characters occurring in the Geck lattice
+/-- *Full character span makes the represented Geck torus a closed subgroup of the Geck
+carrier.* The hypothesis is exact: it says that the characters occurring in the Geck lattice
 generate the character lattice of the source split torus. -/
 theorem isClosedImmersion_geckWeightTorus_of_span_eq_top
     (hwt : Submodule.span ℤ (Set.range (t.geckWeight ht)) = ⊤) :
@@ -114,20 +117,20 @@ theorem coe_geckWeightTorusClosedSubgroup
 
 /-! ## The unimodular exceptional types -/
 
-/-- **The represented Geck weight torus of type `E₈` is a closed immersion.** The type `E₈` roots
+/-- *The represented Geck weight torus of type $`E_8` is a closed immersion.* The type $`E_8` roots
 span the full weight lattice because its Cartan matrix is unimodular. -/
 instance isClosedImmersion_geckWeightTorus_E8 (ht : E8.Valid) :
     IsClosedImmersion (E8.geckWeightTorus ht).hom.hom.left := by
   exact E8.isClosedImmersion_geckWeightTorus_of_span_eq_top ht
     (span_range_geckWeight_E8_eq_top ht)
 
-/-- **The represented Geck weight torus of type `F₄` is a closed immersion.** -/
+/-- *The represented Geck weight torus of type $`F_4` is a closed immersion.* -/
 instance isClosedImmersion_geckWeightTorus_F4 (ht : F4.Valid) :
     IsClosedImmersion (F4.geckWeightTorus ht).hom.hom.left := by
   exact F4.isClosedImmersion_geckWeightTorus_of_span_eq_top ht
     (span_range_geckWeight_F4_eq_top ht)
 
-/-- **The represented Geck weight torus of type `G₂` is a closed immersion.** -/
+/-- *The represented Geck weight torus of type $`G_2` is a closed immersion.* -/
 instance isClosedImmersion_geckWeightTorus_G2 (ht : G2.Valid) :
     IsClosedImmersion (G2.geckWeightTorus ht).hom.hom.left := by
   exact G2.isClosedImmersion_geckWeightTorus_of_span_eq_top ht

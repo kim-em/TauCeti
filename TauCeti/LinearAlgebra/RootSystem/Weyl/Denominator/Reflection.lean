@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.WeylGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections of the Weyl denominator
 
-The Weyl denominator
-`Δ = ∏_{α > 0} (1 - e^{-α})` is alternating under the dot action of the Weyl group. This file
-establishes the simple-reflection case, the cancellation step behind the Weyl denominator identity
-`Δ = N(0)`.
+The Weyl denominator $`\Delta = \prod_{\alpha > 0} (1 - e^{-\alpha})` is alternating under the dot
+action of the Weyl group. This file establishes the simple-reflection case, the cancellation step
+behind the Weyl denominator identity $`\Delta = N(0)`.
 
-A simple reflection `sᵢ` permutes all positive roots other than `αᵢ` and sends `αᵢ` to `-αᵢ`.
-Consequently its linear action on the integral group algebra sends
+A simple reflection $`s_i` permutes all positive roots other than $`\alpha_i` and sends $`\alpha_i`
+to $`-\alpha_i`. Consequently its linear action on the integral group algebra sends
 
-`Δ` to `-e^{αᵢ} Δ`.
+$`\Delta` to $`-e^{\alpha_i} \Delta`.
 
-The dot action includes the compensating translation by `-αᵢ`, so the coefficients of `Δ` at
-`x` and `sᵢ ⬝ x` are negatives of one another.
+The dot action includes the compensating translation by $`-\alpha_i`, so the coefficients of
+$`\Delta` at $`x` and $`s_i \cdot x` are negatives of one another.
 
 The consequences of that transformation law — in particular the vanishing of a coefficient at a
 weight fixed by an odd Weyl-group element, so on a dot-action wall — are proved once for every
-alternating element in `TauCeti/LinearAlgebra/RootSystem/Weyl/Alternating.lean`, and reach `Δ`
-through `TauCeti.isDotAlternating_weylDenominator`.
+alternating element in {module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.Alternating`, and
+reach $`\Delta` through
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Alternating")}`TauCeti.isDotAlternating_weylDenominator`.
 
 ## Main results
 
-* `TauCeti.mapDomain_reflection_weylDenominator`: a simple reflection sends `Δ` to
-  `-e^{αᵢ} Δ`.
+* {forward}`TauCeti.mapDomain_reflection_weylDenominator`: a simple reflection sends $`\Delta` to
+  $`-e^{\alpha_i} \Delta`.
 
 ## References
 
 This is the simple-reflection cancellation step in the combinatorial proof of the Weyl denominator
 identity.
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Ch. VII.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Ch. VII.
 -/
 
 public section
@@ -53,10 +56,10 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] (b : P.Base)
   [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **A simple reflection sends the Weyl denominator to `-e^{αᵢ} Δ`.**
+/-- *A simple reflection sends the Weyl denominator to $`-e^{\alpha_i} \Delta`.*
 
-This is the case `w = sᵢ` of
-`TauCeti.mapDomain_smul_weylDenominator`, `αᵢ` being the only inversion of `sᵢ`. -/
+This is the case $`w = s_i` of
+{name}`TauCeti.mapDomain_smul_weylDenominator`, $`\alpha_i` being the only inversion of $`s_i`. -/
 @[simp]
 theorem mapDomain_reflection_weylDenominator {i : ι} (hi : i ∈ b.support) :
     AddMonoidAlgebra.mapDomain (P.reflection i) (weylDenominator P b) =

@@ -8,55 +8,62 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import TauCeti.LinearAlgebra.RootSystem.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kostant partition function
 
-The Kostant partition function `P(ν)` counts the ways of writing an element `ν` of the ambient root
-module as a sum of positive roots with multiplicity. This file defines it for a base of an arbitrary
-root pairing, together with the finiteness statement that makes the count meaningful.
+The Kostant partition function $`P(\nu)` counts the ways of writing an element $`\nu` of the ambient
+root module as a sum of positive roots with multiplicity. This file defines it for a base of an
+arbitrary root pairing, together with the finiteness statement that makes the count meaningful.
 
-The multiplicities are recorded as a function `c : ι → ℕ` on root indices, supported on the
-positive roots, and `TauCeti.IsKostantPartition P b ν c` says that `∑ᵢ cᵢ αᵢ = ν`. There are
-not necessarily finitely many functions `ι → ℕ` when the index type is finite, so finiteness must be
-proved before `Nat.card` represents the intended finite cardinality. The theorem
-`TauCeti.finite_setOf_isKostantPartition` supplies this proof.
+The multiplicities are recorded as a function $`c : \iota \to \mathbb{N}` on root indices, supported
+on the positive roots. For a root pairing $`P` with base $`b`, the predicate
+{forward}`TauCeti.IsKostantPartition` applied to $`P`, $`b`, $`\nu` and $`c` says that
+$`\sum_i c_i \alpha_i = \nu`. There are not necessarily finitely many functions
+$`\iota \to \mathbb{N}` when the index type is finite, so finiteness must be proved before
+{name}`Nat.card` represents the intended finite cardinality. The theorem
+{forward}`TauCeti.finite_setOf_isKostantPartition` supplies this proof.
 
 The bound comes from a fact about heights proved in
-`TauCeti/LinearAlgebra/RootSystem/Height.lean`, since it has nothing to do with positivity:
-`TauCeti.sum_mul_height_eq_zero_of_sum_zsmul_root_eq_zero` says that height respects
-every integral relation among roots, so the total height `∑ᵢ cᵢ ht(αᵢ)` depends only on `ν` and not
-on the partition. Fixing one partition of `ν`, its total height therefore bounds the total
-multiplicity, and hence each multiplicity, of every other partition of `ν`.
+{module}`TauCeti.LinearAlgebra.RootSystem.Height`, since it has nothing to do with positivity:
+{name}`TauCeti.sum_mul_height_eq_zero_of_sum_zsmul_root_eq_zero` says that height respects every
+integral relation among roots, so the total height $`\sum_i c_i \operatorname{ht}(\alpha_i)` depends
+only on $`\nu` and not on the partition. Fixing one partition of $`\nu`, its total height therefore
+bounds the total multiplicity, and hence each multiplicity, of every other partition of $`\nu`.
 
 ## Main definitions
 
-* `TauCeti.IsKostantPartition`: the predicate that a multiplicity function writes `ν` as a sum of
-  positive roots.
-* `TauCeti.kostantPartition`: the Kostant partition function, the number of such multiplicity
-  functions.
+* {forward}`TauCeti.IsKostantPartition`: the predicate that a multiplicity function writes $`\nu` as
+  a sum of positive roots.
+* {forward}`TauCeti.kostantPartition`: the Kostant partition function, the number of such
+  multiplicity functions.
 
 ## Main results
 
-* `TauCeti.sum_natCast_mul_height_eq_of_isKostantPartition`: two Kostant partitions of the same
-  element have the same total height.
-* `TauCeti.finite_setOf_isKostantPartition`: an element has only finitely many Kostant partitions.
-* `TauCeti.kostantPartition_zero`: `P(0) = 1`, the empty partition being the only one.
-* `TauCeti.kostantPartition_root_of_mem_support`: `P(αᵢ) = 1` for a simple root `αᵢ`, which is the
-  statement that a simple root is a sum of positive roots in only the obvious way.
+* {forward}`TauCeti.sum_natCast_mul_height_eq_of_isKostantPartition`: two Kostant partitions of the
+  same element have the same total height.
+* {forward}`TauCeti.finite_setOf_isKostantPartition`: an element has only finitely many Kostant
+  partitions.
+* {forward}`TauCeti.kostantPartition_zero`: $`P(0) = 1`, the empty partition being the only one.
+* {forward}`TauCeti.kostantPartition_root_of_mem_support`: $`P(\alpha_i) = 1` for a simple root
+  $`\alpha_i`, which is the statement that a simple root is a sum of positive roots in only the
+  obvious way.
 
 ## Implementation notes
 
 The Kostant partition function is a combinatorial object attached to the positive roots: it gives
 the weight multiplicities of a Verma module and enters Kostant's multiplicity formula. Nothing in
 the definition uses a Lie algebra, so it is stated here for a base of an arbitrary root pairing,
-alongside `TauCeti.posRoots` in `TauCeti/LinearAlgebra/RootSystem/Positive.lean`, and specializes
-to a base of the root system of a Killing-semisimple Lie algebra.
+alongside {name}`TauCeti.posRoots` in {module}`TauCeti.LinearAlgebra.RootSystem.Positive`, and
+specializes to a base of the root system of a Killing-semisimple Lie algebra.
 
 ## References
 
-* B. Kostant, *A formula for the multiplicity of a weight*, Trans. Amer. Math. Soc. **93** (1959).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §24.2.
+* B. Kostant, _A formula for the multiplicity of a weight_, Trans. Amer. Math. Soc. *93* (1959).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §24.2.
 -/
 
 public section
@@ -75,16 +82,17 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 
 variable [Finite ι]
 
-/-- **A Kostant partition of `ν`**: a multiplicity function `c` on root indices, supported on the
-positive roots, whose weighted sum of positive roots is `ν`. -/
+/-- *A Kostant partition of {lean}`ν`*: a multiplicity function {lean}`c` on root indices, supported
+on the positive roots, whose weighted sum of positive roots is {lean}`ν`. -/
 def IsKostantPartition (ν : M) (c : ι → ℕ) : Prop :=
   support c ⊆ posRoots P b ∧ ∑ i ∈ posRootsFinset P b, c i • P.root i = ν
 
 /-- A multiplicity function is a Kostant partition exactly when it is supported on the positive
 roots and its weighted root sum is the element being partitioned.
 
-This is deliberately not a `simp` lemma: unfolding the predicate on sight would put every other
-statement about it — `isKostantPartition_zero_iff` first of all — out of simp normal form. -/
+This is deliberately not a {tactic}`simp` lemma: unfolding the predicate on sight would put every
+other statement about it — {forward}`isKostantPartition_zero_iff` first of all — out of simp normal
+form. -/
 theorem isKostantPartition_iff (ν : M) (c : ι → ℕ) :
     IsKostantPartition P b ν c ↔
       support c ⊆ posRoots P b ∧ ∑ i ∈ posRootsFinset P b, c i • P.root i = ν :=
@@ -99,7 +107,7 @@ theorem sum_zsmul_root_of_isKostantPartition {ν : M} {c : ι → ℕ}
   simp_rw [natCast_zsmul]
   exact hc.2
 
-/-- **The total height of a Kostant partition depends only on the element partitioned.** This is
+/-- *The total height of a Kostant partition depends only on the element partitioned.* This is
 what bounds the multiplicities, and hence what makes the partitions finite in number. -/
 theorem sum_natCast_mul_height_eq_of_isKostantPartition {ν : M} {c c' : ι → ℕ}
     (hc : IsKostantPartition P b ν c) (hc' : IsKostantPartition P b ν c') :
@@ -148,13 +156,13 @@ theorem finite_setOf_isKostantPartition (ν : M) :
     rw [hempty]
     exact Set.finite_empty
 
-/-- The Kostant partitions of an element form a finite type, so their `Nat.card` is their finite
-cardinality. -/
+/-- The Kostant partitions of an element form a finite type, so their {name}`Nat.card` is their
+finite cardinality. -/
 instance instFiniteSubtypeIsKostantPartition (ν : M) :
     Finite {c : ι → ℕ // IsKostantPartition P b ν c} :=
   (finite_setOf_isKostantPartition P b ν).to_subtype
 
-/-- **The Kostant partition function** `P(ν)`: the number of ways of writing `ν` as a sum of
+/-- *The Kostant partition function* $`P(\nu)`: the number of ways of writing {lean}`ν` as a sum of
 positive roots with multiplicity. -/
 noncomputable def kostantPartition (ν : M) : ℕ :=
   Nat.card {c : ι → ℕ // IsKostantPartition P b ν c}
@@ -201,7 +209,7 @@ roots. -/
   · rintro rfl
     exact ⟨by simp, by simp⟩
 
-/-- `P(0) = 1`. -/
+/-- $`P(0) = 1`. -/
 @[simp] theorem kostantPartition_zero : kostantPartition P b (0 : M) = 1 := by
   rw [kostantPartition_def, Nat.card_eq_one_iff_unique]
   refine ⟨⟨fun x y ↦ Subtype.ext ?_⟩, ⟨⟨0, (isKostantPartition_zero_iff P b).mpr rfl⟩⟩⟩
@@ -271,7 +279,7 @@ theorem eq_single_of_isKostantPartition_root_of_mem_support [DecidableEq ι] {i 
     simp
   rw [hcsingle, P.root.injective hroot]
 
-/-- `P(αᵢ) = 1` for a simple root `αᵢ`. -/
+/-- $`P(\alpha_i) = 1` for a simple root $`\alpha_i`. -/
 @[simp] theorem kostantPartition_root_of_mem_support {i : ι} (hi : i ∈ b.support) :
     kostantPartition P b (P.root i) = 1 := by
   classical

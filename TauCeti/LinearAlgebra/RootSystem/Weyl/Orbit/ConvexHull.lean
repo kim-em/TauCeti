@@ -14,63 +14,70 @@ import TauCeti.Analysis.Convex.Extreme
 import TauCeti.LinearAlgebra.RootSystem.Flip
 import TauCeti.LinearAlgebra.RootSystem.FundamentalDomain
 import TauCeti.LinearAlgebra.RootSystem.Inversions.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convex hull of a Weyl orbit
 
-Let `P` be a finite crystallographic reduced root pairing with a base `b`, and `W` its Weyl group.
-For a weight `χ`, the convex hull of the orbit `W χ` is the polytope that bounds the weights of a
-representation of highest weight `χ`. This file describes it by the cone dominance
-`RootPairing.rootConeLE` of `b`, the order in which `ν ≤ χ` when `χ - ν` is a nonnegative
-combination of the simple roots.
+Let $`P` be a finite crystallographic reduced root pairing with a base $`b`, and $`W` its Weyl
+group. For a weight $`\chi`, the convex hull of the orbit $`W \chi` is the polytope that bounds the
+weights of a representation of highest weight $`\chi`. This file describes it by the cone dominance
+{name}`RootPairing.rootConeLE` of $`b`, the order in which $`\nu \le \chi` when $`\chi - \nu` is a
+nonnegative combination of the simple roots.
 
-* A dominant weight `μ` with `μ ≤ χ` lies in the convex hull of `W χ`
-  (`RootPairing.mem_convexHull_orbit_weylGroup_of_rootConeLE`). Consequently every weight `ν` with
-  `w ν ≤ χ` for all `w ∈ W` lies in it
-  (`RootPairing.mem_convexHull_orbit_weylGroup_of_forall_rootConeLE`); for a dominant `χ` these
-  two conditions characterize the convex hull, and its dominant points are the dominant `μ ≤ χ`.
-* The convex hull of `W χ` has exactly the points of `W χ` as extreme points
-  (`RootPairing.extremePoints_convexHull_orbit_weylGroup`).
+* A dominant weight $`\mu` with $`\mu \le \chi` lies in the convex hull of $`W \chi`
+  ({forward}`RootPairing.mem_convexHull_orbit_weylGroup_of_rootConeLE`). Consequently every weight
+  $`\nu` with $`w \nu \le \chi` for all $`w \in W` lies in it
+  ({forward}`RootPairing.mem_convexHull_orbit_weylGroup_of_forall_rootConeLE`); for a dominant
+  $`\chi` these two conditions characterize the convex hull, and its dominant points are the
+  dominant $`\mu \le \chi`.
+* The convex hull of $`W \chi` has exactly the points of $`W \chi` as extreme points
+  ({forward}`RootPairing.extremePoints_convexHull_orbit_weylGroup`).
 
-The roots need not span the weight space. For a root pairing of a reductive group with a
-nontrivial centre, a weight has a central component, invisible to the coroots, that every Weyl
-translate and every weight below it shares; the statements hold with that component retained.
-This is unlike `RootPairing.zero_mem_convexHull_orbit_weylGroup`, which needs the roots to span.
+The roots need not span the weight space. For a root pairing of a reductive group with a nontrivial
+centre, a weight has a central component, invisible to the coroots, that every Weyl translate and
+every weight below it shares; the statements hold with that component retained. This is unlike
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Barycenter")}`RootPairing.zero_mem_convexHull_orbit_weylGroup`,
+which needs the roots to span.
 
 ## Main results
 
-* `RootPairing.rootConeLE_weylGroup_smul_of_mem_dominantChamber`: the Weyl orbit of a dominant
-  weight lies below it in cone dominance.
-* `RootPairing.convexHull_orbit_weylGroup_subset_setOf_rootConeLE`: so for a dominant `χ`, the
-  convex hull of `W χ` lies below `χ`.
-* `RootPairing.mem_convexHull_orbit_weylGroup_of_rootConeLE`: **a dominant weight below `χ` lies
-  in the convex hull of `W χ`.**
-* `RootPairing.mem_convexHull_orbit_weylGroup_iff_forall_rootConeLE` and
-  `RootPairing.mem_convexHull_orbit_weylGroup_iff_rootConeLE`: for a dominant `χ`, a weight lies in
-  the convex hull of `W χ` exactly when all its Weyl translates lie below `χ`, and a dominant
-  weight exactly when it lies below `χ`.
-* `RootPairing.extremePoints_convexHull_orbit_weylGroup`: **the extreme points of the convex hull
-  of a Weyl orbit are the points of the orbit.**
+* {forward}`RootPairing.rootConeLE_weylGroup_smul_of_mem_dominantChamber`: the Weyl orbit of a
+  dominant weight lies below it in cone dominance.
+* {forward}`RootPairing.convexHull_orbit_weylGroup_subset_setOf_rootConeLE`: so for a dominant
+  $`\chi`, the convex hull of $`W \chi` lies below $`\chi`.
+* {forward}`RootPairing.mem_convexHull_orbit_weylGroup_of_rootConeLE`: *a dominant weight below
+  $`\chi` lies in the convex hull of $`W \chi`.*
+* {forward}`RootPairing.mem_convexHull_orbit_weylGroup_iff_forall_rootConeLE` and
+  {forward}`RootPairing.mem_convexHull_orbit_weylGroup_iff_rootConeLE`: for a dominant $`\chi`, a
+  weight lies in the convex hull of $`W \chi` exactly when all its Weyl translates lie below
+  $`\chi`, and a dominant weight exactly when it lies below $`\chi`.
+* {forward}`RootPairing.extremePoints_convexHull_orbit_weylGroup`: *the extreme points of the convex
+  hull of a Weyl orbit are the points of the orbit.*
 
 ## The argument
 
-The orbit of a dominant weight `μ` lies below it: along a reduced word, appending a simple
-reflection `sᵢ` that lengthens `v` subtracts `⟨μ, αᵢ^∨⟩ · v αᵢ`, a nonnegative multiple of the
-positive root `v αᵢ`. For the convex hull, a weight lies in the convex hull of a finite set exactly
-when every linear form takes at it a value at most the greatest value on the set
-(`IsCompact.mem_convexHull_image_iff_forall_exists_apply_le`). A linear form is a coweight `c`, and
-some Weyl translate `c'` of `c` is nonnegative on the simple roots: it lies in the dominant chamber
-of the flipped root pairing. If `c'` corresponds to `w ∈ W`, then
-`⟨μ, c⟩ = ⟨w μ, c'⟩ ≤ ⟨μ, c'⟩ ≤ ⟨χ, c'⟩ = ⟨w⁻¹ χ, c⟩`, by monotonicity of `c'` for cone dominance.
-A dominant weight strictly maximizes over its orbit the pairing with a coweight positive on the
-simple roots (`RootPairing.toLinearMap_smul_apply_lt_of_mem_dominantChamber`), which makes it an
-extreme point; the Weyl group permutes the orbit and carries this to every point.
+The orbit of a dominant weight $`\mu` lies below it: along a reduced word, appending a simple
+reflection $`s_i` that lengthens $`v` subtracts
+$`\langle\mu, \alpha_i^\vee\rangle \cdot v(\alpha_i)`, a nonnegative multiple of the positive root
+$`v \alpha_i`. For the convex hull, a weight lies in the convex hull of a finite set exactly when
+every linear form takes at it a value at most the greatest value on the set
+({name}`IsCompact.mem_convexHull_image_iff_forall_exists_apply_le`). A linear form is a coweight
+$`c`, and some Weyl translate $`c'` of $`c` is nonnegative on the simple roots: it lies in the
+dominant chamber of the flipped root pairing. If $`c'` corresponds to $`w \in W`, then
+$`\langle\mu, c\rangle = \langle w \mu, c'\rangle \le \langle\mu, c'\rangle \le \langle\chi, c'\rangle = \langle w^{-1} \chi, c\rangle`,
+by monotonicity of $`c'` for cone dominance. A dominant weight strictly maximizes over its orbit the
+pairing with a coweight positive on the simple roots
+({name}`RootPairing.toLinearMap_smul_apply_lt_of_mem_dominantChamber`), which makes it an extreme
+point; the Weyl group permutes the orbit and carries this to every point.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §10.3 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §10.3 and
   §13.2, for the dominant chamber and the dominant weights below a dominant weight.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 7–9*, Ch. VIII, §7, for the weights of the
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_, Ch. VIII, §7, for the weights of the
   simple modules and the convex hull of the Weyl orbit of the highest weight.
 -/
 
@@ -92,10 +99,12 @@ section OrderedRing
 variable [IsDomain R] [PartialOrder R] [IsOrderedRing R] [Finite ι] (P : RootPairing ι R M N)
   [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- **The Weyl orbit of a dominant weight lies below it in cone dominance**: for `x` in the closed
-dominant chamber and `w` in the Weyl group, `x - w • x` is a nonnegative combination of the simple
-roots. The integral form, for a weight with natural values on the simple coroots, is
-`TauCeti.sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral`. -/
+/-- *The Weyl orbit of a dominant weight lies below it in cone dominance*: for {lean}`x` in the
+closed dominant chamber and {lean}`w` in the Weyl group, $`x - w \cdot x` is a nonnegative
+combination of the simple roots. The integral form, for a weight with natural values on the simple
+coroots, is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral")}`TauCeti.sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral`.
+-/
 theorem rootConeLE_weylGroup_smul_of_mem_dominantChamber {x : M}
     (hx : x ∈ dominantChamber P b) (w : P.weylGroup) : P.rootConeLE b (w • x) x := by
   induction w using P.weylGroup_induction_on_mul_ofIdx b with
@@ -107,7 +116,7 @@ theorem rootConeLE_weylGroup_smul_of_mem_dominantChamber {x : M}
       (PointedCone.smul_mem _ ((mem_dominantChamber P b x).mp hx i hi) ?_)
     exact P.root_mem_hull_of_mem_posRoots b ((mem_posRoots P b _).mpr hvpos)
 
-/-- **The convex hull of the Weyl orbit of a dominant weight lies below it** in cone dominance. -/
+/-- *The convex hull of the Weyl orbit of a dominant weight lies below it* in cone dominance. -/
 theorem convexHull_orbit_weylGroup_subset_setOf_rootConeLE {x : M}
     (hx : x ∈ dominantChamber P b) :
     convexHull R (MulAction.orbit P.weylGroup x) ⊆ {y | P.rootConeLE b y x} :=
@@ -126,7 +135,7 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
 variable [Finite ι] [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
 include b in
-/-- **The extreme points of the convex hull of a Weyl orbit are the points of the orbit.** No
+/-- *The extreme points of the convex hull of a Weyl orbit are the points of the orbit.* No
 dominance or spanning hypothesis is needed. -/
 theorem extremePoints_convexHull_orbit_weylGroup (x : M) :
     (convexHull 𝕜 (MulAction.orbit P.weylGroup x)).extremePoints 𝕜 =
@@ -150,16 +159,16 @@ theorem extremePoints_convexHull_orbit_weylGroup (x : M) :
 
 end LinearOrderedField
 
-/-! ### Dominant weights below `χ` lie in the convex hull of `W χ` -/
+/-! ### Dominant weights below $`\chi` lie in the convex hull of $`W \chi` -/
 
 section Real
 
 variable [Module ℝ M] [Module ℝ N] [Finite ι] (P : RootPairing ι ℝ M N) [P.IsCrystallographic]
   [P.IsReduced] (b : P.Base)
 
-/-- **A dominant weight below `χ` lies in the convex hull of the Weyl orbit of `χ`.** Here `μ` is
-dominant, and `χ - μ` is a nonnegative real combination of the simple roots; `χ` itself need not
-be dominant, and the roots need not span the weight space. -/
+/-- *A dominant weight below {lean}`χ` lies in the convex hull of the Weyl orbit of {lean}`χ`.* Here
+{lean}`μ` is dominant, and $`\chi - \mu` is a nonnegative real combination of the simple roots;
+{lean}`χ` itself need not be dominant, and the roots need not span the weight space. -/
 theorem mem_convexHull_orbit_weylGroup_of_rootConeLE {χ μ : M} (hμ : μ ∈ dominantChamber P b)
     (h : P.rootConeLE b μ χ) : μ ∈ convexHull ℝ (MulAction.orbit P.weylGroup χ) := by
   have := P.finite_weylGroup_of_base b
@@ -194,8 +203,8 @@ theorem mem_convexHull_orbit_weylGroup_of_rootConeLE {χ μ : M} (hμ : μ ∈ d
     _ ≤ P.toLinearMap χ (weylGroupFlipEquiv P w • c) := P.toLinearMap_apply_le_of_rootConeLE b h hc
     _ = P.toLinearMap (w⁻¹ • χ) c := by rw [← key, smul_inv_smul]
 
-/-- **A weight whose Weyl translates all lie below `χ` lies in the convex hull of `W χ`.** Here `χ`
-need not be dominant. -/
+/-- *A weight whose Weyl translates all lie below {lean}`χ` lies in the convex hull of $`W \chi`.*
+Here {lean}`χ` need not be dominant. -/
 theorem mem_convexHull_orbit_weylGroup_of_forall_rootConeLE {χ ν : M}
     (h : ∀ w : P.weylGroup, P.rootConeLE b (w • ν) χ) :
     ν ∈ convexHull ℝ (MulAction.orbit P.weylGroup χ) := by
@@ -205,8 +214,8 @@ theorem mem_convexHull_orbit_weylGroup_of_forall_rootConeLE {χ ν : M}
     (P.mem_convexHull_orbit_weylGroup_of_rootConeLE b hu (h u))
   rwa [MulAction.smul_convexHull_orbit, inv_smul_smul] at hmem
 
-/-- **The convex hull of the Weyl orbit of a dominant weight `χ`** consists of the weights all of
-whose Weyl translates lie below `χ` in cone dominance. -/
+/-- *The convex hull of the Weyl orbit of a dominant weight {lean}`χ`* consists of the weights all
+of whose Weyl translates lie below {lean}`χ` in cone dominance. -/
 theorem mem_convexHull_orbit_weylGroup_iff_forall_rootConeLE {χ ν : M}
     (hχ : χ ∈ dominantChamber P b) :
     ν ∈ convexHull ℝ (MulAction.orbit P.weylGroup χ) ↔
@@ -215,8 +224,8 @@ theorem mem_convexHull_orbit_weylGroup_iff_forall_rootConeLE {χ ν : M}
     (MulAction.smul_convexHull_orbit (𝕜 := ℝ) w χ ▸ Set.smul_mem_smul_set hν),
     P.mem_convexHull_orbit_weylGroup_of_forall_rootConeLE b⟩
 
-/-- **The dominant points of the convex hull of the Weyl orbit of a dominant weight `χ`** are the
-dominant weights below `χ` in cone dominance. -/
+/-- *The dominant points of the convex hull of the Weyl orbit of a dominant weight {lean}`χ`* are
+the dominant weights below {lean}`χ` in cone dominance. -/
 theorem mem_convexHull_orbit_weylGroup_iff_rootConeLE {χ μ : M} (hχ : χ ∈ dominantChamber P b)
     (hμ : μ ∈ dominantChamber P b) :
     μ ∈ convexHull ℝ (MulAction.orbit P.weylGroup χ) ↔ P.rootConeLE b μ χ :=

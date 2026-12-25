@@ -13,82 +13,91 @@ public import TauCeti.LinearAlgebra.BilinearForm.Prod
 public import TauCeti.LinearAlgebra.Prod.Diagonal
 import TauCeti.LinearAlgebra.Prod.Graph
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The doubled space of a sesquilinear form
 
-For a sesquilinear form `B` on an `R`-module `M`, the *doubled form* `B.doubled` on `W = M × M`
-is the orthogonal sum `B ⊕ (-B)`:
-`B.doubled (x, y) (x', y') = B x x' - B y y'`.
-For a bilinear form this is the product form `LinearMap.BilinForm.prod B (-B)`; the definition
-here allows both arguments to be semilinear, which hermitian forms need.
-For a hermitian form `h` on a space `V` over a quadratic étale algebra this is the doubled
-hermitian space `V ⊕ (-V)` of the doubling method of Piatetski-Shapiro and Rallis, on which
-`U(V) × U(-V)` acts blockwise and whose Siegel parabolic is the stabilizer of the diagonal.
-Its geometry is governed by two subspaces, which we write as graphs:
+For a sesquilinear form $`B` on an $`R`-module $`M`, the _doubled form_ {forward}`LinearMap.doubled`
+of $`B` on $`W = M \times M` is the orthogonal sum $`B \oplus (-B)`:
+$`\operatorname{doubled}(B)((x, y), (x', y')) = B(x, x') - B(y, y')`. For a bilinear form this is
+the product form {name}`LinearMap.BilinForm.prod` of $`B` and $`-B`; the definition here allows both
+arguments to be semilinear, which hermitian forms need. For a hermitian form $`h` on a space $`V`
+over a quadratic étale algebra this is the doubled hermitian space $`V \oplus (-V)` of the doubling
+method of Piatetski-Shapiro and Rallis, on which $`U(V) \times U(-V)` acts blockwise and whose
+Siegel parabolic is the stabilizer of the diagonal. Its geometry is governed by two subspaces, which
+we write as graphs:
 
-* the diagonal `D = {(x, x)}`, which is `(LinearMap.id : M →ₗ[R] M).graph`;
-* the antidiagonal `A = {(x, -x)}`, which is `(-LinearMap.id : M →ₗ[R] M).graph`.
+* the diagonal $`D = \{(x, x)\}`, the {name}`LinearMap.graph` of {name}`LinearMap.id`;
+* the antidiagonal $`A = \{(x, -x)\}`, the {name}`LinearMap.graph` of $`-`{name}`LinearMap.id`.
 
-More generally the graph of `φ` is isotropic exactly when `φ` is an isometry of `B`, and the
-graph of an invertible isometry equals its own orthogonal exactly when `B` is right-separating.
-Taking `φ = ±LinearMap.id`, both `D` and `A` are isotropic for every `B`, and for a nondegenerate
-form both are maximal isotropic.
+More generally the graph of $`\varphi` is isotropic exactly when $`\varphi` is an isometry of $`B`,
+and the graph of an invertible isometry equals its own orthogonal exactly when $`B` is
+right-separating. Taking $`\varphi = \pm` {name}`LinearMap.id`, both $`D` and $`A` are isotropic for
+every $`B`, and for a nondegenerate form both are maximal isotropic.
 
-When `2` is invertible in `R`, the map `(x, y) ↦ (x, -x) + (y, y)` is a linear automorphism of
-`M × M` (`TauCeti.antidiagDiagEquiv`, in `TauCeti.LinearAlgebra.Prod`) with inverse
-`(u, v) ↦ ((u - v) / 2, (u + v) / 2)`; it carries the two coordinate axes onto `A` and `D`, so
-`W = A ⊕ D` (`TauCeti.isCompl_graph_neg_id_graph_id`), and a linear map or a sesquilinear form on
-`W` is determined by its values on `A` and `D` (`TauCeti.linearMap_ext_antidiag_diag`,
-`TauCeti.linearMap_ext₂_antidiag_diag`). These polarization coordinates do not involve `B`; in
-them the doubled form becomes twice the hyperbolic pairing between `A` and `D`. In particular
-`B.doubled (x, -x) (y, y) = 2 • B x y`.
+When $`2` is invertible in $`R`, the map $`(x, y) \mapsto (x, -x) + (y, y)` is a linear automorphism
+of $`M \times M` ({name}`TauCeti.antidiagDiagEquiv`, in
+{module -checked}`TauCeti.LinearAlgebra.Prod`) with inverse
+$`(u, v) \mapsto ((u - v) / 2, (u + v) / 2)`; it carries the two coordinate axes onto $`A` and $`D`,
+so $`W = A \oplus D` ({name}`TauCeti.isCompl_graph_neg_id_graph_id`), and a linear map or a
+sesquilinear form on $`W` is determined by its values on $`A` and $`D`
+({name}`TauCeti.linearMap_ext_antidiag_diag`, {name}`TauCeti.linearMap_ext₂_antidiag_diag`). These
+polarization coordinates do not involve $`B`; in them the doubled form becomes twice the hyperbolic
+pairing between $`A` and $`D`. In particular
+$`\operatorname{doubled}(B)((x, -x), (y, y)) = 2 \cdot B(x, y)`.
 
 The forms are semilinear in both arguments with respect to arbitrary ring endomorphisms
-`I₁ I₂ : R →+* R`. This covers hermitian forms over a field with involution, and also over a
-split quadratic algebra `F × F` with the coordinate swap, where no field structure is available.
+$`I_1, I_2` of $`R`. This covers hermitian forms over a field with involution, and also over a split
+quadratic algebra $`F \times F` with the coordinate swap, where no field structure is available.
 
 ## Main definitions
 
-* `LinearMap.doubled`: the doubled form `B ⊕ (-B)` on `M × M`.
-* `LinearMap.doubledIsometryHom`: the blockwise embedding `U(B) × U(-B) → U(B ⊕ (-B))` of
-  isometry groups.
-* `LinearMap.doubledSimilitudeDomain`: the equal-multiplier fibre product of the similitude groups
-  of `B` and `-B`.
-* `LinearMap.doubledSimilitudeHom`: the blockwise embedding of this fibre product into the
-  similitude group of `B ⊕ (-B)`.
+* {forward}`LinearMap.doubled`: the doubled form $`B \oplus (-B)` on $`M \times M`.
+* {forward}`LinearMap.doubledIsometryHom`: the blockwise embedding
+  $`U(B) \times U(-B) \to U(B \oplus (-B))` of isometry groups.
+* {forward}`LinearMap.doubledSimilitudeDomain`: the equal-multiplier fibre product of the similitude
+  groups of $`B` and $`-B`.
+* {forward}`LinearMap.doubledSimilitudeHom`: the blockwise embedding of this fibre product into the
+  similitude group of $`B \oplus (-B)`.
 
 ## Main results
 
-* `LinearMap.toMatrix₂_prod_doubled`: in a basis of the form `b.prod b` the Gram matrix of the
-  doubled form is `Matrix.fromBlocks H 0 0 (-H)`.
-* `LinearMap.graph_le_orthogonalBilin_doubled_iff`: the graph of `φ` is isotropic exactly when
-  `φ` is an isometry of `B`.
-* `LinearMap.orthogonalBilin_graph_doubled_eq_iff`: the graph of a surjective isometry is its own
-  orthogonal if and only if `B` is right-separating.
-* `LinearMap.orthogonalBilin_graph_id_doubled_eq_iff`,
-  `LinearMap.orthogonalBilin_graph_neg_id_doubled_eq_iff`: the diagonal and the antidiagonal are
-  their own orthogonals if and only if `B` is right-separating.
-* `LinearMap.doubled_antidiagDiagEquiv`: the doubled form in polarization coordinates.
-* `LinearMap.toMatrix₂_antidiagDiagEquiv_doubled`: in the polarized basis, antidiagonal vectors
-  first and diagonal vectors second, the Gram matrix of the doubled form is
-  `Matrix.fromBlocks 0 (2 • H) (2 • H) 0`.
-* `LinearMap.forall_doubled_prodMap_eq_smul_iff`: `f × g` scales the doubled forms by `c` if and
-  only if `f` and `g` both scale the original forms by the same `c`; for `c = 1` this is the
-  blockwise embedding of isometries.
-* `LinearMap.doubledIsometryHom_injective`, `LinearMap.doubledSimilitudeHom_injective`: the
-  blockwise embeddings of isometry and similitude groups are injective.
-* `LinearMap.BilinForm.doubled_eq_prod_neg`: for a bilinear form, `B.doubled` is the product
-  form `B.prod (-B)`.
+* {forward}`LinearMap.toMatrix₂_prod_doubled`: in a basis of the form {name}`Module.Basis.prod` of
+  $`b` with itself the Gram matrix of the doubled form is {name}`Matrix.fromBlocks` with blocks
+  $`H`, $`0`, $`0`, $`-H`.
+* {forward}`LinearMap.graph_le_orthogonalBilin_doubled_iff`: the graph of $`\varphi` is isotropic
+  exactly when $`\varphi` is an isometry of $`B`.
+* {forward}`LinearMap.orthogonalBilin_graph_doubled_eq_iff`: the graph of a surjective isometry is
+  its own orthogonal if and only if $`B` is right-separating.
+* {forward}`LinearMap.orthogonalBilin_graph_id_doubled_eq_iff`,
+  {forward}`LinearMap.orthogonalBilin_graph_neg_id_doubled_eq_iff`: the diagonal and the
+  antidiagonal are their own orthogonals if and only if $`B` is right-separating.
+* {forward}`LinearMap.doubled_antidiagDiagEquiv`: the doubled form in polarization coordinates.
+* {forward}`LinearMap.toMatrix₂_antidiagDiagEquiv_doubled`: in the polarized basis, antidiagonal
+  vectors first and diagonal vectors second, the Gram matrix of the doubled form is
+  {name}`Matrix.fromBlocks` with blocks $`0`, $`2 \cdot H`, $`2 \cdot H`, $`0`.
+* {forward}`LinearMap.forall_doubled_prodMap_eq_smul_iff`: $`f \times g` scales the doubled forms by
+  $`c` if and only if $`f` and $`g` both scale the original forms by the same $`c`; for $`c = 1`
+  this is the blockwise embedding of isometries.
+* {forward}`LinearMap.doubledIsometryHom_injective`,
+  {forward}`LinearMap.doubledSimilitudeHom_injective`: the blockwise embeddings of isometry and
+  similitude groups are injective.
+* {forward}`LinearMap.BilinForm.doubled_eq_prod_neg`: for a bilinear form,
+  {forward}`LinearMap.doubled` of $`B` is the product form {name}`LinearMap.BilinForm.prod` of $`B`
+  and $`-B`.
 
-A surjective map acting diagonally on `M × M` carries `D` onto `D` and `A` onto `A`; this is the
-special case `ψ = φ = ±LinearMap.id` of `LinearMap.map_prodMap_graph`.
+A surjective map acting diagonally on $`M \times M` carries $`D` onto $`D` and $`A` onto $`A`; this
+is the special case $`\psi = \varphi = \pm` {name}`LinearMap.id` of
+{name}`LinearMap.map_prodMap_graph`.
 
 ## References
 
 * S. Gelbart, I. Piatetski-Shapiro and S. Rallis, *Explicit constructions of automorphic
   L-functions*, Lecture Notes in Math. 1254 (1987), Part A.
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.1.1.
 -/
 
@@ -101,8 +110,8 @@ namespace LinearMap
 variable {R M M' N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup M'] [Module R M'] [AddCommGroup N] [Module R N] {I₁ I₂ : R →+* R}
 
-/-- The doubled form `B ⊕ (-B)` on `M × M`, given by
-`B.doubled (x, y) (x', y') = B x x' - B y y'`. -/
+/-- The doubled form $`B \oplus (-B)` on $`M \times M`, given by
+$`\operatorname{doubled}(B)((x, y), (x', y')) = B(x, x') - B(y, y')`. -/
 def doubled (B : M →ₛₗ[I₁] M →ₛₗ[I₂] N) : M × M →ₛₗ[I₁] M × M →ₛₗ[I₂] N :=
   (B.comp (fst R M M)).compl₂ (fst R M M) - (B.comp (snd R M M)).compl₂ (snd R M M)
 
@@ -157,7 +166,8 @@ theorem isSymm_doubled_iff {I : R →+* R} {B : M →ₛₗ[I] M →ₗ[R] R} :
 
 /-! ### Graphs of isometries; the diagonal and the antidiagonal are maximal isotropic -/
 
-/-- The graph of `φ` is isotropic for the doubled form exactly when `φ` is an isometry of `B`. -/
+/-- The graph of {lean}`φ` is isotropic for the doubled form exactly when {lean}`φ` is an isometry
+of {lean}`B`. -/
 theorem graph_le_orthogonalBilin_doubled_iff (φ : M →ₗ[R] M) :
     φ.graph ≤ φ.graph.orthogonalBilin B.doubled ↔ ∀ x y, B (φ x) (φ y) = B x y := by
   refine ⟨fun h x y ↦ ?_, fun h ⟨x, y⟩ hv ⟨x', y'⟩ hu ↦ ?_⟩
@@ -167,8 +177,8 @@ theorem graph_le_orthogonalBilin_doubled_iff (φ : M →ₗ[R] M) :
   · simp only [mem_graph_iff] at hu hv
     simp [hu, hv, h]
 
-/-- The graph of a surjective isometry `φ` of `B` is its own orthogonal for the doubled form
-exactly when `B` is right-separating. -/
+/-- The graph of a surjective isometry {lean}`φ` of {lean}`B` is its own orthogonal for the doubled
+form exactly when {lean}`B` is right-separating. -/
 theorem orthogonalBilin_graph_doubled_eq_iff (φ : M →ₗ[R] M) (hφs : Function.Surjective φ)
     (hφ : ∀ x y, B (φ x) (φ y) = B x y) :
     φ.graph.orthogonalBilin B.doubled = φ.graph ↔ B.SeparatingRight := by
@@ -196,14 +206,14 @@ theorem graph_neg_id_le_orthogonalBilin_doubled :
     (-LinearMap.id : M →ₗ[R] M).graph ≤ ((-LinearMap.id).graph).orthogonalBilin B.doubled :=
   (B.graph_le_orthogonalBilin_doubled_iff _).2 fun _ _ ↦ by simp
 
-/-- The diagonal is its own orthogonal for the doubled form exactly when `B` is
+/-- The diagonal is its own orthogonal for the doubled form exactly when {lean}`B` is
 right-separating. -/
 theorem orthogonalBilin_graph_id_doubled_eq_iff :
     (LinearMap.id.graph).orthogonalBilin B.doubled = (LinearMap.id : M →ₗ[R] M).graph ↔
       B.SeparatingRight :=
   B.orthogonalBilin_graph_doubled_eq_iff _ Function.surjective_id fun _ _ ↦ rfl
 
-/-- The antidiagonal is its own orthogonal for the doubled form exactly when `B` is
+/-- The antidiagonal is its own orthogonal for the doubled form exactly when {lean}`B` is
 right-separating. -/
 theorem orthogonalBilin_graph_neg_id_doubled_eq_iff :
     ((-LinearMap.id).graph).orthogonalBilin B.doubled = (-LinearMap.id : M →ₗ[R] M).graph ↔
@@ -212,8 +222,8 @@ theorem orthogonalBilin_graph_neg_id_doubled_eq_iff :
 
 /-! ### Similitudes acting blockwise -/
 
-/-- A blockwise map `f × g` scales the doubled forms by `c` exactly when `f` and `g` both scale
-the original forms by the same `c`. -/
+/-- A blockwise map $`f \times g` scales the doubled forms by {lean}`c` exactly when {lean}`f` and
+{lean}`g` both scale the original forms by the same {lean}`c`. -/
 theorem forall_doubled_prodMap_eq_smul_iff (B' : M' →ₛₗ[I₁] M' →ₛₗ[I₂] N)
     (f g : M →ₗ[R] M') (c : R) :
     (∀ u v, B'.doubled (f.prodMap g u) (f.prodMap g v) = c • B.doubled u v) ↔
@@ -222,23 +232,23 @@ theorem forall_doubled_prodMap_eq_smul_iff (B' : M' →ₛₗ[I₁] M' →ₛₗ
     fun x y ↦ by simpa [smul_sub] using h (0, x) (0, y)⟩, fun ⟨hf, hg⟩ u v ↦ ?_⟩
   simp [hf, hg, smul_sub]
 
-/-- A blockwise map `f × g` is an isometry of the doubled forms exactly when `f` and `g` are
-isometries of the original forms. -/
+/-- A blockwise map $`f \times g` is an isometry of the doubled forms exactly when {lean}`f` and
+{lean}`g` are isometries of the original forms. -/
 theorem forall_doubled_prodMap_eq_iff (B' : M' →ₛₗ[I₁] M' →ₛₗ[I₂] N) (f g : M →ₗ[R] M') :
     (∀ u v, B'.doubled (f.prodMap g u) (f.prodMap g v) = B.doubled u v) ↔
       (∀ x y, B' (f x) (f y) = B x y) ∧ ∀ x y, B' (g x) (g y) = B x y := by
   simpa using B.forall_doubled_prodMap_eq_smul_iff B' f g 1
 
-/-- For a bilinear form, the doubled form is the product form `B ⊕ (-B)`. -/
+/-- For a bilinear form, the doubled form is the product form $`B \oplus (-B)`. -/
 theorem BilinForm.doubled_eq_prod_neg (B : LinearMap.BilinForm R M) :
     B.doubled = B.prod (-B) :=
   ext₂ fun u v ↦ by simp [sub_eq_add_neg]
 
 /-! ### Blockwise embeddings of the isometry and similitude groups -/
 
-/-- The blockwise embedding `(f, g) ↦ f × g` of the isometry groups of `B` and `-B` into the
-isometry group of the doubled form. For a hermitian form on `V` this is the embedding
-`U(V) × U(-V) → U(V ⊕ (-V))` of the doubling method. -/
+/-- The blockwise embedding $`(f, g) \mapsto f \times g` of the isometry groups of {lean}`B` and
+$`-B` into the isometry group of the doubled form. For a hermitian form on $`V` this is the
+embedding $`U(V) \times U(-V) \to U(V \oplus (-V))` of the doubling method. -/
 def doubledIsometryHom : B.isometryGroup × (-B).isometryGroup →* B.doubled.isometryGroup where
   toFun p := ⟨(p.1 : M ≃ₗ[R] M).prodCongr (p.2 : M ≃ₗ[R] M), mem_isometryGroup_iff.2 fun u v ↦ by
     have h₂ (x y : M) : B ((p.2 : M ≃ₗ[R] M) x) ((p.2 : M ≃ₗ[R] M) y) = B x y := by
@@ -252,8 +262,8 @@ theorem doubledIsometryHom_apply (p : B.isometryGroup × (-B).isometryGroup) (u 
     (B.doubledIsometryHom p : (M × M) ≃ₗ[R] (M × M)) u =
       ((p.1 : M ≃ₗ[R] M) u.1, (p.2 : M ≃ₗ[R] M) u.2) := (rfl)
 
-/-- The blockwise embedding `(f, g) ↦ f × g` of the isometry groups of `B` and `-B` into the
-isometry group of the doubled form is injective. -/
+/-- The blockwise embedding $`(f, g) \mapsto f \times g` of the isometry groups of {lean}`B` and
+$`-B` into the isometry group of the doubled form is injective. -/
 theorem doubledIsometryHom_injective : Function.Injective B.doubledIsometryHom := by
   intro p q h
   have h' (u : M × M) := congrArg (fun e : B.doubled.isometryGroup ↦
@@ -267,15 +277,15 @@ section Similitude
 
 variable (S : Type*) [Monoid S] [DistribMulAction S N]
 
-/-- The equal-multiplier fibre product of the similitude groups of `B` and `-B`: the pairs of
-similitudes of `B` and of `-B` with the same multiplier. For a hermitian form on `V` this is the
-group `G(U(V) × U(-V))` of the doubling method. -/
+/-- The equal-multiplier fibre product of the similitude groups of {lean}`B` and $`-B`: the pairs of
+similitudes of {lean}`B` and of $`-B` with the same multiplier. For a hermitian form on $`V` this is
+the group $`G(U(V) \times U(-V))` of the doubling method. -/
 def doubledSimilitudeDomain : Subgroup (B.similitudeGroup S × (-B).similitudeGroup S) :=
   ((B.similitudeMultiplier S).comp (MonoidHom.fst _ _)).eqLocus
     (((-B).similitudeMultiplier S).comp (MonoidHom.snd _ _))
 
-/-- A pair of similitudes of `B` and of `-B` lies in the equal-multiplier fibre product exactly
-when the two multipliers agree. -/
+/-- A pair of similitudes of {lean}`B` and of $`-B` lies in the equal-multiplier fibre product
+exactly when the two multipliers agree. -/
 @[simp]
 theorem mem_doubledSimilitudeDomain_iff {p : B.similitudeGroup S × (-B).similitudeGroup S} :
     p ∈ B.doubledSimilitudeDomain S ↔
@@ -288,10 +298,10 @@ theorem similitudeMultiplier_eq_of_doubledSimilitudeDomain (p : B.doubledSimilit
     B.similitudeMultiplier S p.val.1 = (-B).similitudeMultiplier S p.val.2 :=
   (B.mem_doubledSimilitudeDomain_iff S).1 p.property
 
-/-- The blockwise embedding `((f, λ), (g, λ)) ↦ (f × g, λ)` of the equal-multiplier fibre product
-of the similitude groups of `B` and `-B` into the similitude group of the doubled form. For a
-hermitian form on `V` this is the embedding of the fibre product `G(U(V) × U(-V))` into
-`GU(V ⊕ (-V))` of the doubling method. -/
+/-- The blockwise embedding $`((f, \lambda), (g, \lambda)) \mapsto (f \times g, \lambda)` of the
+equal-multiplier fibre product of the similitude groups of {lean}`B` and $`-B` into the similitude
+group of the doubled form. For a hermitian form on $`V` this is the embedding of the fibre product
+$`G(U(V) \times U(-V))` into $`\operatorname{GU}(V \oplus (-V))` of the doubling method. -/
 def doubledSimilitudeHom : B.doubledSimilitudeDomain S →* B.doubled.similitudeGroup S where
   toFun p := ⟨((p.val.1 : (M ≃ₗ[R] M) × Sˣ).1.prodCongr (p.val.2 : (M ≃ₗ[R] M) × Sˣ).1,
       (p.val.1 : (M ≃ₗ[R] M) × Sˣ).2), mem_similitudeGroup_iff.2 fun u v ↦ by
@@ -310,9 +320,9 @@ theorem coe_doubledSimilitudeHom (p : B.doubledSimilitudeDomain S) :
       ((p.val.1 : (M ≃ₗ[R] M) × Sˣ).1.prodCongr (p.val.2 : (M ≃ₗ[R] M) × Sˣ).1,
         (p.val.1 : (M ≃ₗ[R] M) × Sˣ).2) := (rfl)
 
-/-- The blockwise embedding `((f, λ), (g, λ)) ↦ (f × g, λ)` of the equal-multiplier fibre product
-of the similitude groups of `B` and `-B` into the similitude group of the doubled form is
-injective. -/
+/-- The blockwise embedding $`((f, \lambda), (g, \lambda)) \mapsto (f \times g, \lambda)` of the
+equal-multiplier fibre product of the similitude groups of {lean}`B` and $`-B` into the similitude
+group of the doubled form is injective. -/
 theorem doubledSimilitudeHom_injective : Function.Injective (B.doubledSimilitudeHom S) := by
   intro p q h
   have hp := B.similitudeMultiplier_eq_of_doubledSimilitudeDomain S p
@@ -331,8 +341,8 @@ end Similitude
 
 /-! ### Gram matrices -/
 
-/-- In the basis `b.prod b` of `M × M`, the Gram matrix of the doubled form is the block
-diagonal matrix with blocks the Gram matrix `H` of `B` and `-H`. -/
+/-- In the basis {lean}`b.prod b` of $`M \times M`, the Gram matrix of the doubled form is the block
+diagonal matrix with blocks the Gram matrix $`H` of {lean}`B` and $`-H`. -/
 theorem toMatrix₂_prod_doubled {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι R M) :
     toMatrix₂ (b.prod b) (b.prod b) B.doubled =
       Matrix.fromBlocks (toMatrix₂ b b B) 0 0 (-toMatrix₂ b b B) := by
@@ -355,9 +365,9 @@ theorem doubled_antidiagDiagEquiv (p q : M × M) :
     LinearMap.add_apply, LinearMap.sub_apply]
   abel
 
-/-- In the polarized basis of `M × M`, antidiagonal vectors `(b i, -b i)` first and diagonal
-vectors `(b i, b i)` second, the Gram matrix of the doubled form has zero diagonal blocks and
-off-diagonal blocks twice the Gram matrix `H` of `B`. -/
+/-- In the polarized basis of $`M \times M`, antidiagonal vectors $`(b(i), -b(i))` first and
+diagonal vectors $`(b(i), b(i))` second, the Gram matrix of the doubled form has zero diagonal
+blocks and off-diagonal blocks twice the Gram matrix $`H` of {lean}`B`. -/
 theorem toMatrix₂_antidiagDiagEquiv_doubled {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι R M) :
     toMatrix₂ ((b.prod b).map (antidiagDiagEquiv R M)) ((b.prod b).map (antidiagDiagEquiv R M))

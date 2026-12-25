@@ -8,23 +8,28 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.SimplyLaced
 public import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Realization
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal root orbits of a simply laced root system
 
-Let `P` be a finite reduced crystallographic root system over a linearly ordered field `K`, `b` a
-simply laced base of `P`, and `σ` an automorphism of `P` permuting `b.support` with pairwise
-orthogonal simple orbits (`∀ i ∈ b.support, ∀ j ∈ P.orbitIndices σ i, i ≠ j → P.pairing i j = 0`).
-Following Stembridge's note *Folding by automorphisms*, this file proves Stembridge's Claim 4
-(`RootPairing.pairwise_isOrthogonal_orbitIndices`): every root orbit is then pairwise orthogonal.
-The proof is a height descent along simple-orbit block reflections
-(`RootPairing.exists_weylGroup_comm_and_mem_support_of_isPos`). It then derives per-orbit and
-global coroot, reflection, and Cartan formulas valid in every orbit-sum realization
-(`OrbitSumRealization`), such as the general fold `RootPairing.orbitSumRealization`.
+Let $`P` be a finite reduced crystallographic root system over a linearly ordered field $`K`, $`b` a
+simply laced base of $`P`, and $`\sigma` an automorphism of $`P` permuting
+{name}`RootPairing.Base.support` of $`b` with pairwise orthogonal simple orbits
+($`\forall i \in \operatorname{support}(b), \forall j \in \operatorname{orbitIndices}(\sigma, i), i \ne j \to \operatorname{pairing}(i, j) = 0`).
+Following Stembridge's note _Folding by automorphisms_, this file proves Stembridge's Claim 4
+({forward}`RootPairing.pairwise_isOrthogonal_orbitIndices`): every root orbit is then pairwise
+orthogonal. The proof is a height descent along simple-orbit block reflections
+({forward}`RootPairing.exists_weylGroup_comm_and_mem_support_of_isPos`). It then derives per-orbit
+and global coroot, reflection, and Cartan formulas valid in every orbit-sum realization
+({name (full := RootPairing.OrbitSumRealization)}`OrbitSumRealization`), such as the general fold
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.OrbitSum.Fold")}`RootPairing.orbitSumRealization`.
 
 ## References
 
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, Claims 1 and 4, pp. 1–3.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, Claims 1 and 4, pp. 1–3.
 -/
 
 public section
@@ -41,8 +46,8 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 variable (P : RootPairing ι R M N) [Finite ι]
 
-/-- If `i` has zero Cartan pairing with every other root in its `σ`-orbit, then the entire orbit
-`P.orbitIndices σ i` is pairwise orthogonal. -/
+/-- If {lean}`i` has zero Cartan pairing with every other root in its {lean}`σ`-orbit, then the
+entire orbit {lean}`P.orbitIndices σ i` is pairwise orthogonal. -/
 theorem pairwise_isOrthogonal_orbitIndices_of_pairing_eq_zero (σ : P.Aut) {i : ι}
     (horth : ∀ j ∈ P.orbitIndices σ i, i ≠ j → P.pairing i j = 0) :
     (P.orbitIndices σ i : Set ι).Pairwise P.IsOrthogonal := by
@@ -62,7 +67,8 @@ theorem pairwise_isOrthogonal_orbitIndices_of_pairing_eq_zero (σ : P.Aut) {i : 
     rwa [_root_.Equiv.apply_symm_apply, horth _ hv' hne, hg_idx] at hpair
   exact fun _ hj _ hk hjk ↦ ⟨hp hj hk hjk, hp hk hj hjk.symm⟩
 
-/-- For a pairwise-orthogonal `σ`-orbit `P.orbitIndices σ r`, `P.coroot' r (P.orbitSum σ r) = 2`. -/
+/-- For a pairwise-orthogonal {lean}`σ`-orbit {lean}`P.orbitIndices σ r`,
+{lean}`P.coroot' r (P.orbitSum σ r) = 2`. -/
 theorem coroot'_orbitSum_self_of_pairwise (σ : P.Aut) {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal) :
     P.coroot' r (P.orbitSum σ r) = 2 := by
@@ -73,15 +79,16 @@ theorem coroot'_orbitSum_self_of_pairwise (σ : P.Aut) {r : ι}
       rw [root_coroot'_eq_pairing, (hr hj (self_mem_orbitIndices P σ r) hjr).1]
   · exact fun hnot ↦ absurd (self_mem_orbitIndices P σ r) hnot
 
-/-- The product of reflections over a pairwise-orthogonal `σ`-orbit commutes with `σ`. -/
+/-- The product of reflections over a pairwise-orthogonal {lean}`σ`-orbit commutes with {lean}`σ`.
+-/
 theorem orthogonalProd_orbitIndices_comm_aut (σ : P.Aut) {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal) :
     (P.orthogonalProd (P.orbitIndices σ r) hr : P.Aut) * σ =
       σ * (P.orthogonalProd (P.orbitIndices σ r) hr : P.Aut) :=
   P.orthogonalProd_comm_aut _ _ σ fun _ hj ↦ indexEquiv_mem_orbitIndices_iff.mpr hj
 
-/-- On a `σ`-fixed weight `x`, the product of reflections over a pairwise-orthogonal `σ`-orbit acts
-by `x - P.coroot' r x • P.orbitSum σ r` (reflection in the orbit sum). -/
+/-- On a {lean}`σ`-fixed weight {lean}`x`, the product of reflections over a pairwise-orthogonal
+{lean}`σ`-orbit acts by {lean}`x - P.coroot' r x • P.orbitSum σ r` (reflection in the orbit sum). -/
 theorem orthogonalProd_orbitIndices_smul_of_mem_fixedSubmodule (σ : P.Aut) {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal)
     {x : M} (hx : x ∈ LinearMap.fixedSubmodule σ.weightMap) :
@@ -94,15 +101,16 @@ section SimpleOrbit
 
 variable (b : P.Base) (σ : P.Aut)
 
-/-- Pairwise orthogonality of simple orbits at the representative `i ∈ b.support` extends to every
-pair of distinct elements of `P.orbitIndices σ i`. -/
+/-- Pairwise orthogonality of simple orbits at the representative {lean}`i ∈ b.support` extends to
+every pair of distinct elements of {lean}`P.orbitIndices σ i`. -/
 theorem pairwise_isOrthogonal_orbitIndices_of_mem_support
     (horth : ∀ i ∈ b.support, ∀ j ∈ P.orbitIndices σ i, i ≠ j → P.pairing i j = 0)
     {i : ι} (hi : i ∈ b.support) :
     (P.orbitIndices σ i : Set ι).Pairwise P.IsOrthogonal :=
   P.pairwise_isOrthogonal_orbitIndices_of_pairing_eq_zero σ (horth i hi)
 
-/-- **The commuting block reflection of a simple orbit** `P.orbitIndices σ i` (`i ∈ b.support`). -/
+/-- *The commuting block reflection of a simple orbit* {lean}`P.orbitIndices σ i`
+({lean}`i ∈ b.support`). -/
 noncomputable def simpleOrbitWeyl
     (horth : ∀ i ∈ b.support, ∀ j ∈ P.orbitIndices σ i, i ≠ j → P.pairing i j = 0)
     {i : ι} (hi : i ∈ b.support) : P.weylGroup :=
@@ -132,8 +140,8 @@ theorem simpleOrbitWeyl_comm_aut {i : ι} (hi : i ∈ b.support) :
     (P.simpleOrbitWeyl b σ horth hi : P.Aut) * σ = σ * (P.simpleOrbitWeyl b σ horth hi : P.Aut) :=
   P.orthogonalProd_orbitIndices_comm_aut σ _
 
-/-- On any `σ`-fixed weight `x`, `simpleOrbitWeyl` acts as `x - P.coroot' i x • P.orbitSum σ i`
-(reflection in the simple-orbit sum). -/
+/-- On any {lean}`σ`-fixed weight {lean}`x`, {name}`simpleOrbitWeyl` acts as
+{lean}`x - P.coroot' i x • P.orbitSum σ i` (reflection in the simple-orbit sum). -/
 theorem simpleOrbitWeyl_smul_of_mem_fixedSubmodule {i : ι} (hi : i ∈ b.support) {x : M}
     (hx : x ∈ LinearMap.fixedSubmodule σ.weightMap) :
     P.simpleOrbitWeyl b σ horth hi • x = x - P.coroot' i x • P.orbitSum σ i :=
@@ -153,8 +161,8 @@ variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R]
   {P : RootPairing ι R M N} [Finite ι] {b : P.Base} {σ : P.Aut} (F : P.OrbitSumRealization b σ)
 
 /-- In any orbit-sum realization over a characteristic-zero domain, for any pairwise-orthogonal
-orbit `P.orbitIndices σ r`, the folded coroot of `P.orbitSum σ r` is `(P.coroot' r)` restricted to
-`LinearMap.fixedSubmodule σ.weightMap`. -/
+orbit {lean}`P.orbitIndices σ r`, the folded coroot of {lean}`P.orbitSum σ r` is
+{lean}`(P.coroot' r)` restricted to {lean}`LinearMap.fixedSubmodule σ.weightMap`. -/
 theorem coroot_orbitSum_of_pairwise {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal) :
     F.pairing.coroot ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩ =
@@ -165,8 +173,8 @@ theorem coroot_orbitSum_of_pairwise {r : ι}
     fun x ↦ P.orthogonalProd_orbitIndices_smul_of_mem_fixedSubmodule σ hr x.property
 
 /-- In any orbit-sum realization over a characteristic-zero domain, for any pairwise-orthogonal
-orbit `P.orbitIndices σ r`, evaluating the folded coroot of `P.orbitSum σ r` on `x` gives
-`P.coroot' r x`. -/
+orbit {lean}`P.orbitIndices σ r`, evaluating the folded coroot of {lean}`P.orbitSum σ r` on
+{lean}`x` gives {lean}`P.coroot' r x`. -/
 theorem coroot_orbitSum_apply_of_pairwise {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
@@ -175,7 +183,8 @@ theorem coroot_orbitSum_apply_of_pairwise {r : ι}
   rw [F.coroot_orbitSum_of_pairwise hr, LinearMap.comp_apply, Submodule.coe_subtype]
 
 /-- In any orbit-sum realization over a characteristic-zero domain, for any pairwise-orthogonal
-orbit `P.orbitIndices σ r`, `F.pairing.coroot'` at `P.orbitSum σ r` acts as `P.coroot' r`. -/
+orbit {lean}`P.orbitIndices σ r`, {lean}`F.pairing.coroot'` at {lean}`P.orbitSum σ r` acts as
+{lean}`P.coroot' r`. -/
 theorem coroot'_orbitSum_of_pairwise {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
@@ -184,8 +193,8 @@ theorem coroot'_orbitSum_of_pairwise {r : ι}
   rw [F.coroot'_apply, F.coroot_orbitSum_apply_of_pairwise hr]
 
 /-- In any orbit-sum realization over a characteristic-zero domain, for any pairwise-orthogonal
-orbit `P.orbitIndices σ r`, the folded reflection in `P.orbitSum σ r` acts on fixed weights as
-`P.orthogonalProd (P.orbitIndices σ r) hr`. -/
+orbit {lean}`P.orbitIndices σ r`, the folded reflection in {lean}`P.orbitSum σ r` acts on fixed
+weights as {lean}`P.orthogonalProd (P.orbitIndices σ r) hr`. -/
 theorem coe_reflection_orbitSum_of_pairwise {r : ι}
     (hr : (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
@@ -195,9 +204,9 @@ theorem coe_reflection_orbitSum_of_pairwise {r : ι}
     F.coroot'_orbitSum_of_pairwise hr x,
     P.orthogonalProd_orbitIndices_smul_of_mem_fixedSubmodule σ hr x.property]
 
-/-- In any orbit-sum realization over a characteristic-zero domain, when `P.orbitIndices σ s` is
-pairwise orthogonal, pairing `P.orbitSum σ r` with the folded coroot of `P.orbitSum σ s` equals
-`∑ k ∈ P.orbitIndices σ r, P.pairing k s`. -/
+/-- In any orbit-sum realization over a characteristic-zero domain, when {lean}`P.orbitIndices σ s`
+is pairwise orthogonal, pairing {lean}`P.orbitSum σ r` with the folded coroot of
+{lean}`P.orbitSum σ s` equals {lean}`∑ k ∈ P.orbitIndices σ r, P.pairing k s`. -/
 theorem pairing_orbitSum_of_pairwise (r : ι) {s : ι}
     (hs : (P.orbitIndices σ s : Set ι).Pairwise P.IsOrthogonal) :
     F.pairing.pairing ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩
@@ -207,8 +216,9 @@ theorem pairing_orbitSum_of_pairwise (r : ι) {s : ι}
   simp only [orbitSum_def, map_sum, root_coroot'_eq_pairing]
 
 /-- In any orbit-sum realization of a crystallographic root pairing over a characteristic-zero
-domain, when `P.orbitIndices σ s` is pairwise orthogonal, the folded integer Cartan pairing of
-`P.orbitSum σ r` with `P.orbitSum σ s` equals `∑ k ∈ P.orbitIndices σ r, P.pairingIn ℤ k s`. -/
+domain, when {lean}`P.orbitIndices σ s` is pairwise orthogonal, the folded integer Cartan pairing of
+{lean}`P.orbitSum σ r` with {lean}`P.orbitSum σ s` equals
+{lean}`∑ k ∈ P.orbitIndices σ r, P.pairingIn ℤ k s`. -/
 theorem pairingIn_orbitSum_of_pairwise [P.IsCrystallographic] (r : ι) {s : ι}
     (hs : (P.orbitIndices σ s : Set ι).Pairwise P.IsOrthogonal) :
     F.pairing.pairingIn ℤ ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩
@@ -220,9 +230,10 @@ theorem pairingIn_orbitSum_of_pairwise [P.IsCrystallographic] (r : ι) {s : ι}
 
 end Pairwise
 
-/-- In any orbit-sum realization over a characteristic-zero field `K`, when `P.orbitIndices σ s` is
-pairwise orthogonal, pairing `P.orbitSum σ r` with the folded coroot of `P.orbitSum σ s` equals the
-double sum of `P.pairing k l` over both orbits divided by `#(P.orbitIndices σ s)`. -/
+/-- In any orbit-sum realization over a characteristic-zero field {lean}`K`, when
+{lean}`P.orbitIndices σ s` is pairwise orthogonal, pairing {lean}`P.orbitSum σ r` with the folded
+coroot of {lean}`P.orbitSum σ s` equals the double sum of $`\operatorname{pairing}(k, l)` over both
+orbits divided by {lean}`#(P.orbitIndices σ s)`. -/
 theorem pairing_orbitSum_eq_div_of_pairwise {ι K M N : Type*} [Field K] [CharZero K]
     [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
     {P : RootPairing ι K M N} [Finite ι] {b : P.Base} {σ : P.Aut} (F : P.OrbitSumRealization b σ)
@@ -251,8 +262,8 @@ variable {ι R M N : Type*} [CommRing R] [CharZero R] [IsDomain R]
   (P : RootPairing ι R M N) [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem]
   (b : P.Base) (σ : P.Aut)
 
-/-- Under `b.simplyLacedForm`, pairing a `σ`-fixed weight `x` with `P.orbitSum σ r` multiplies
-`P.coroot' r x` by `#(P.orbitIndices σ r)`. -/
+/-- Under {lean}`b.simplyLacedForm`, pairing a {lean}`σ`-fixed weight {lean}`x` with
+{lean}`P.orbitSum σ r` multiplies {lean}`P.coroot' r x` by {lean}`#(P.orbitIndices σ r)`. -/
 theorem simplyLacedForm_apply_orbitSum_of_mem_fixedSubmodule
     (hsl : b.cartanMatrix.IsSimplyLaced) {x : M} (hx : x ∈ LinearMap.fixedSubmodule σ.weightMap)
     (r : ι) : (b.simplyLacedForm hsl).form x (P.orbitSum σ r) =
@@ -330,10 +341,10 @@ variable (hsl : b.cartanMatrix.IsSimplyLaced) (hσ : ∀ k ∈ b.support, σ.ind
   (horth : ∀ i ∈ b.support, ∀ j ∈ P.orbitIndices σ i, i ≠ j → P.pairing i j = 0)
 include hsl hσ horth
 
-/-- **Height descent to a simple orbit.** When `P` is a simply laced root system over a linearly
-ordered field and `σ` permutes `b.support` with pairwise-orthogonal simple orbits, every
-`b`-positive root `r` is the image of some `i ∈ b.support` under `w : P.weylGroup` commuting with
-`σ`. -/
+/-- *Height descent to a simple orbit.* When {lean}`P` is a simply laced root system over a linearly
+ordered field and {lean}`σ` permutes {lean}`b.support` with pairwise-orthogonal simple orbits, every
+{lean}`b`-positive root {lean}`r` is the image of some $`i` in {lean}`b.support` under $`w` in
+{lean}`P.weylGroup` commuting with {lean}`σ`. -/
 theorem exists_weylGroup_comm_and_mem_support_of_isPos {r : ι} (hr : b.IsPos r) :
     ∃ w : P.weylGroup, (w : P.Aut) * σ = σ * (w : P.Aut) ∧
       ∃ i ∈ b.support, P.weylGroupToPerm w i = r := by
@@ -358,9 +369,9 @@ theorem exists_weylGroup_comm_and_mem_support_of_isPos {r : ι} (hr : b.IsPos r)
       · rw [map_mul, Equiv.Perm.mul_apply, hw'i₀, ← Equiv.Perm.mul_apply, ← map_mul,
           P.simpleOrbitWeyl_mul_self b σ horth hi, map_one, Equiv.Perm.one_apply]
 
-/-- **Stembridge's Claim 4.** When `P` is a simply laced root system over a linearly ordered field
-and `σ` permutes `b.support` with pairwise-orthogonal simple orbits, **every** `σ`-orbit
-`P.orbitIndices σ r` is pairwise orthogonal. -/
+/-- *Stembridge's Claim 4.* When {lean}`P` is a simply laced root system over a linearly ordered
+field and {lean}`σ` permutes {lean}`b.support` with pairwise-orthogonal simple orbits, *every*
+{lean}`σ`-orbit {lean}`P.orbitIndices σ r` is pairwise orthogonal. -/
 theorem pairwise_isOrthogonal_orbitIndices (r : ι) :
     (P.orbitIndices σ r : Set ι).Pairwise P.IsOrthogonal := by
   have hpos_case {s : ι} (hs : b.IsPos s) :
@@ -396,34 +407,35 @@ theorem pairwise_isOrthogonal_orbitIndices (r : ι) :
       rw [P.pairing_reflectionPerm_self_left, P.pairing_reflectionPerm_self_right, neg_neg]
     exact ⟨(hp j k).symm.trans horth_neg.1, (hp k j).symm.trans horth_neg.2⟩
 
-/-- When `P` is a simply laced root system over a linearly ordered field and `σ` permutes
-`b.support` with pairwise-orthogonal simple orbits, distinct roots in any `σ`-orbit have zero Cartan
-pairing. -/
+/-- When {lean}`P` is a simply laced root system over a linearly ordered field and {lean}`σ`
+permutes {lean}`b.support` with pairwise-orthogonal simple orbits, distinct roots in any
+{lean}`σ`-orbit have zero Cartan pairing. -/
 theorem pairing_eq_zero_of_mem_orbitIndices {r j k : ι} (hj : j ∈ P.orbitIndices σ r)
     (hk : k ∈ P.orbitIndices σ r) (hjk : j ≠ k) : P.pairing j k = 0 :=
   (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r hj hk hjk).1
 
-/-- When `P` is a simply laced root system over a linearly ordered field and `σ` permutes
-`b.support` with pairwise-orthogonal simple orbits, distinct roots in any `σ`-orbit have zero
-integer Cartan pairing. -/
+/-- When {lean}`P` is a simply laced root system over a linearly ordered field and {lean}`σ`
+permutes {lean}`b.support` with pairwise-orthogonal simple orbits, distinct roots in any
+{lean}`σ`-orbit have zero integer Cartan pairing. -/
 theorem pairingIn_eq_zero_of_mem_orbitIndices {r j k : ι} (hj : j ∈ P.orbitIndices σ r)
     (hk : k ∈ P.orbitIndices σ r) (hjk : j ≠ k) : P.pairingIn ℤ j k = 0 :=
   FaithfulSMul.algebraMap_injective ℤ K <| by
     rw [algebraMap_pairingIn, map_zero]
     exact P.pairing_eq_zero_of_mem_orbitIndices b σ hsl hσ horth hj hk hjk
 
-/-- **Squared length of every orbit sum.** When `P` is a simply laced root system over a linearly
-ordered field and `σ` permutes `b.support` with pairwise-orthogonal simple orbits,
-`P.orbitSum σ r` has squared length `2 * #(P.orbitIndices σ r)` under `b.simplyLacedForm`. -/
+/-- *Squared length of every orbit sum.* When {lean}`P` is a simply laced root system over a
+linearly ordered field and {lean}`σ` permutes {lean}`b.support` with pairwise-orthogonal simple
+orbits, {lean}`P.orbitSum σ r` has squared length {lean}`2 * #(P.orbitIndices σ r)` under
+{lean}`b.simplyLacedForm`. -/
 theorem simplyLacedForm_apply_orbitSum_self (r : ι) :
     (b.simplyLacedForm hsl).form (P.orbitSum σ r) (P.orbitSum σ r) =
       2 * (#(P.orbitIndices σ r) : K) :=
   P.simplyLacedForm_apply_orbitSum_self_of_pairwise b σ hsl
     (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r)
 
-/-- **The commuting block reflection of an arbitrary root orbit**, when `P` is a simply laced root
-system over a linearly ordered field and `σ` permutes `b.support` with pairwise-orthogonal simple
-orbits. -/
+/-- *The commuting block reflection of an arbitrary root orbit*, when {lean}`P` is a simply laced
+root system over a linearly ordered field and {lean}`σ` permutes {lean}`b.support` with
+pairwise-orthogonal simple orbits. -/
 noncomputable def orbitWeyl (r : ι) : P.weylGroup :=
   P.orthogonalProd (P.orbitIndices σ r) (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r)
 
@@ -453,8 +465,8 @@ theorem orbitWeyl_comm_aut (r : ι) :
     (P.orbitWeyl b σ hsl hσ horth r : P.Aut) * σ = σ * (P.orbitWeyl b σ hsl hσ horth r : P.Aut) :=
   P.orthogonalProd_orbitIndices_comm_aut σ _
 
-/-- On any `σ`-fixed weight `x`, `orbitWeyl` acts as `x - P.coroot' r x • P.orbitSum σ r`
-(reflection in the orbit sum). -/
+/-- On any {lean}`σ`-fixed weight {lean}`x`, {name}`orbitWeyl` acts as
+{lean}`x - P.coroot' r x • P.orbitSum σ r` (reflection in the orbit sum). -/
 theorem orbitWeyl_smul_of_mem_fixedSubmodule (r : ι) {x : M}
     (hx : x ∈ LinearMap.fixedSubmodule σ.weightMap) :
     P.orbitWeyl b σ hsl hσ horth r • x = x - P.coroot' r x • P.orbitSum σ r :=
@@ -472,56 +484,59 @@ variable {P b σ} (F : P.OrbitSumRealization b σ)
 include hsl hσ horth
 
 /-- In any orbit-sum realization of an orthogonal simply laced fold over a linearly ordered field,
-the folded coroot of `P.orbitSum σ r` is `(P.coroot' r)` restricted to
-`LinearMap.fixedSubmodule σ.weightMap`. -/
+the folded coroot of {lean}`P.orbitSum σ r` is {lean}`(P.coroot' r)` restricted to
+{lean}`LinearMap.fixedSubmodule σ.weightMap`. -/
 theorem coroot_orbitSum (r : ι) :
     F.pairing.coroot ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩ =
       (P.coroot' r).comp (LinearMap.fixedSubmodule σ.weightMap).subtype :=
   F.coroot_orbitSum_of_pairwise (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r)
 
 /-- In any orbit-sum realization of an orthogonal simply laced fold over a linearly ordered field,
-evaluating the folded coroot of `P.orbitSum σ r` on a fixed weight `x` gives `P.coroot' r x`. -/
+evaluating the folded coroot of {lean}`P.orbitSum σ r` on a fixed weight {lean}`x` gives
+{lean}`P.coroot' r x`. -/
 theorem coroot_orbitSum_apply (r : ι) (x : LinearMap.fixedSubmodule σ.weightMap) :
     F.pairing.coroot ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩ x = P.coroot' r (x : M) :=
   F.coroot_orbitSum_apply_of_pairwise (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r) x
 
 /-- In any orbit-sum realization of an orthogonal simply laced fold over a linearly ordered field,
-`F.pairing.coroot'` at `P.orbitSum σ r` acts on fixed weights as `P.coroot' r`. -/
+{lean}`F.pairing.coroot'` at {lean}`P.orbitSum σ r` acts on fixed weights as {lean}`P.coroot' r`. -/
 theorem coroot'_orbitSum (r : ι) (x : LinearMap.fixedSubmodule σ.weightMap) :
     F.pairing.coroot' ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩ x = P.coroot' r (x : M) :=
   F.coroot'_orbitSum_of_pairwise (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r) x
 
 /-- In any orbit-sum realization of an orthogonal simply laced fold over a linearly ordered field,
-the folded reflection in `P.orbitSum σ r` acts on `LinearMap.fixedSubmodule σ.weightMap` as
-`P.orbitWeyl b σ hsl hσ horth r`. -/
+the folded reflection in {lean}`P.orbitSum σ r` acts on {lean}`LinearMap.fixedSubmodule σ.weightMap`
+as {lean}`P.orbitWeyl b σ hsl hσ horth r`. -/
 theorem coe_reflection_orbitSum (r : ι) (x : LinearMap.fixedSubmodule σ.weightMap) :
     (F.pairing.reflection ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩ x : M) =
       P.orbitWeyl b σ hsl hσ horth r • (x : M) := by
   rw [F.coe_reflection_orbitSum_of_pairwise
     (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth r) x, orbitWeyl_def]
 
-/-- **Folded Cartan pairing formula.** In any orbit-sum realization of an orthogonal simply laced
-fold over a linearly ordered field, pairing `P.orbitSum σ r` with the folded coroot of
-`P.orbitSum σ s` sums `P.pairing k s` over `k ∈ P.orbitIndices σ r`. -/
+/-- *Folded Cartan pairing formula.* In any orbit-sum realization of an orthogonal simply laced fold
+over a linearly ordered field, pairing {lean}`P.orbitSum σ r` with the folded coroot of
+{lean}`P.orbitSum σ s` sums {lean}`P.pairing` of $`k` and {lean}`s` over $`k` in
+{lean}`P.orbitIndices σ r`. -/
 theorem pairing_orbitSum (r s : ι) :
     F.pairing.pairing ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩
       ⟨P.orbitSum σ s, P.orbitSum_mem_foldedIndices σ s⟩ =
       ∑ k ∈ P.orbitIndices σ r, P.pairing k s :=
   F.pairing_orbitSum_of_pairwise r (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth s)
 
-/-- **Folded integer Cartan pairing formula.** In any orbit-sum realization of an orthogonal simply
-laced fold over a linearly ordered field, the folded integer Cartan pairing of `P.orbitSum σ r` with
-`P.orbitSum σ s` equals `∑ k ∈ P.orbitIndices σ r, P.pairingIn ℤ k s`. -/
+/-- *Folded integer Cartan pairing formula.* In any orbit-sum realization of an orthogonal simply
+laced fold over a linearly ordered field, the folded integer Cartan pairing of
+{lean}`P.orbitSum σ r` with {lean}`P.orbitSum σ s` equals
+{lean}`∑ k ∈ P.orbitIndices σ r, P.pairingIn ℤ k s`. -/
 theorem pairingIn_orbitSum (r s : ι) :
     F.pairing.pairingIn ℤ ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩
       ⟨P.orbitSum σ s, P.orbitSum_mem_foldedIndices σ s⟩ =
       ∑ k ∈ P.orbitIndices σ r, P.pairingIn ℤ k s :=
   F.pairingIn_orbitSum_of_pairwise r (P.pairwise_isOrthogonal_orbitIndices b σ hsl hσ horth s)
 
-/-- **Stembridge's oriented Cartan formula (equation (3)).** In any orbit-sum realization of an
-orthogonal simply laced fold over a linearly ordered field, pairing `P.orbitSum σ r` with the folded
-coroot of `P.orbitSum σ s` equals the double sum of `P.pairing k l` over both orbits divided by
-`#(P.orbitIndices σ s)`. -/
+/-- *Stembridge's oriented Cartan formula (equation (3)).* In any orbit-sum realization of an
+orthogonal simply laced fold over a linearly ordered field, pairing {lean}`P.orbitSum σ r` with the
+folded coroot of {lean}`P.orbitSum σ s` equals the double sum of $`\operatorname{pairing}(k, l)`
+over both orbits divided by {lean}`#(P.orbitIndices σ s)`. -/
 theorem pairing_orbitSum_eq_div (r s : ι) :
     F.pairing.pairing ⟨P.orbitSum σ r, P.orbitSum_mem_foldedIndices σ r⟩
       ⟨P.orbitSum σ s, P.orbitSum_mem_foldedIndices σ s⟩ =

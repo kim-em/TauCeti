@@ -8,22 +8,26 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.RootProfile.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Coefficient
 
+set_option doc.verso true
+
 /-!
 # Adjoint root profiles in type F₄
 
 The forty-eight roots of the pinned F₄ datum, given by the positive coefficient table and its
 negative in the Bourbaki-numbered simple-root basis, compute the adjoint profile of any integral
-labelled F₄ diagram. Among diagrams labelled by `0`, `1`, `2`, the profile determines the diagram,
-without imposing the necessary inequalities on the graded multiplicities of a triple.
+labelled F₄ diagram. Among diagrams labelled by $`0`, $`1`, $`2`, the profile determines the
+diagram, without imposing the necessary inequalities on the graded multiplicities of a triple.
 
 The profile formula and separation proof follow the G₂ formalizations
-`adjointRootProfile_G2_apply` and `adjointRootProfile_G2_injective`.
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.RootProfile.G2")}`adjointRootProfile_G2_apply`
+and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.RootProfile.G2")}`adjointRootProfile_G2_injective`.
 
 ## References
 
 * D. Ciubotaru and M. Harris, *On the generalized Ramanujan and Arthur conjectures over function
   fields*, arXiv:2311.15300v1, Appendix, Lemma 10.9 and Table 3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public noncomputable section
@@ -39,7 +43,7 @@ theorem adjointRootProfile_F4_apply (ht : F4.Valid) (a : Fin 4 → ℤ) (m : ℤ
   simpa +instances only [rank, numRoots, simpleRootCoefficients_F4] using
     F4.adjointRootProfile_apply ht a m
 
-/-- In F₄ the adjoint root profile separates all diagrams with labels `0`, `1`, `2`, without
+/-- In F₄ the adjoint root profile separates all diagrams with labels $`0`, $`1`, $`2`, without
 needing the extra inequalities satisfied by characteristics of triples. -/
 theorem adjointRootProfile_F4_injective (ht : F4.Valid) :
     Function.Injective fun a : Fin 4 → Fin 3 ↦

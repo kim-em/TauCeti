@@ -9,41 +9,52 @@ public import TauCeti.Algebra.Lie.HighestWeight.Lattice
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Fundamental.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattices of the fundamental modules
 
-For a valid Dynkin type `t` and a Bourbaki node `i`, the **fundamental lattice**
-`TauCeti.DynkinType.fundamentalLattice t ht i` is the orbit `U_ℤ · v⁺ᵢ` of the highest weight
-vector of the fundamental module `L(ϖᵢ)` under the simple-generator Kostant form
-`TauCeti.DynkinType.kostantForm` of the pinned rational Lie algebra. It is the integral structure
-on `L(ϖᵢ)` from which the root subgroups and the torus of the simply connected Chevalley group act
-over every commutative ring.
+For a valid Dynkin type $`t` and a Bourbaki node $`i`, the *fundamental lattice*
+{forward}`TauCeti.DynkinType.fundamentalLattice` applied to $`t`, $`ht` and $`i` is the orbit
+$`U_{\mathbb{Z}} \cdot v^+_i` of the highest weight vector of the fundamental module $`L(\varpi_i)`
+under the simple-generator Kostant form {name}`TauCeti.DynkinType.kostantForm` of the pinned
+rational Lie algebra. It is the integral structure on $`L(\varpi_i)` from which the root subgroups
+and the torus of the simply connected Chevalley group act over every commutative ring.
 
 This file proves the properties that make it an admissible lattice in the sense of Steinberg,
 Chapter 2, and Humphreys, §27:
 
 * it is stable under the Kostant form, by construction;
-* it is the `ℤ`-span of the lowering words `fⱼ₁⁽ⁿ¹⁾ ⋯ fⱼₖ⁽ⁿᵏ⁾ v⁺ᵢ` (Steinberg's `U_ℤ v = U⁻_ℤ v`);
-* it is a full lattice: finitely generated over `ℤ`, and spanning `L(ϖᵢ)` over `ℚ`;
+* it is the $`\mathbb{Z}`-span of the lowering words $`f_{j1}^{(n1)} \cdots f_{jk}^{(nk)} v^+_i`
+  (Steinberg's $`U_{\mathbb{Z}} v = U^-_{\mathbb{Z}} v`);
+* it is a full lattice: finitely generated over $`\mathbb{Z}`, and spanning $`L(\varpi_i)` over
+  $`\mathbb{Q}`;
 * it lies in the span of the integral weight spaces of the Cartan generators.
 
-The last two are exactly the inputs of `TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis`,
-which therefore gives `fundamentalLattice t ht i` a basis of weight vectors.
+The last two are exactly the inputs of
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis`, which therefore gives
+{forward}`TauCeti.DynkinType.fundamentalLattice` applied to $`t`, $`ht` and $`i` a basis of weight
+vectors.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.fundamentalLattice`: the orbit `U_ℤ · v⁺ᵢ` in `L(ϖᵢ)`.
-* `TauCeti.DynkinType.representation_mem_fundamentalLattice`: its stability under the Kostant form.
-* `TauCeti.DynkinType.fundamentalLattice_eq_span_loweringWord`: its description by lowering words.
-* `TauCeti.DynkinType.instIsFullLatticeFundamentalLattice`: it is a full lattice in `L(ϖᵢ)`.
-* `TauCeti.DynkinType.iSup_jointWeightSpace_eq_top`: the integral weight spaces span it.
+* {forward}`TauCeti.DynkinType.fundamentalLattice`: the orbit $`U_{\mathbb{Z}} \cdot v^+_i` in
+  $`L(\varpi_i)`.
+* {forward}`TauCeti.DynkinType.representation_mem_fundamentalLattice`: its stability under the
+  Kostant form.
+* {forward}`TauCeti.DynkinType.fundamentalLattice_eq_span_loweringWord`: its description by lowering
+  words.
+* {forward}`TauCeti.DynkinType.instIsFullLatticeFundamentalLattice`: it is a full lattice in
+  $`L(\varpi_i)`.
+* {forward}`TauCeti.DynkinType.iSup_jointWeightSpace_eq_top`: the integral weight spaces span it.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 2, Corollary 1 to Theorem 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §27.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §27.1.
 -/
 
 public section
@@ -56,9 +67,10 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **The fundamental lattice** `U_ℤ · v⁺ᵢ`: the integral orbit of the highest weight vector of the
-fundamental module `L(ϖᵢ)` under the simple-generator Kostant form of the pinned rational Lie
-algebra, acting through the enveloping-algebra representation of `L(ϖᵢ)`. -/
+/-- *The fundamental lattice* $`U_{\mathbb{Z}} \cdot v^+_i`: the integral orbit of the highest
+weight vector of the fundamental module $`L(\varpi_i)` under the simple-generator Kostant form of
+the pinned rational Lie algebra, acting through the enveloping-algebra representation of
+$`L(\varpi_i)`. -/
 def fundamentalLattice (i : Fin t.rank) : Submodule ℤ (t.fundamentalModule ht i) :=
   (t.lieBasis ht).highestWeightLattice (t.fundamentalWeight ht i)
 
@@ -69,13 +81,13 @@ theorem fundamentalLattice_def (i : Fin t.rank) :
       {t.fundamentalModuleGenerator ht i} := by
   rw [fundamentalLattice, LieAlgebra.Basis.highestWeightLattice_def, t.kostantForm_def ht]
 
-/-- The highest weight vector `v⁺ᵢ` lies in the fundamental lattice. -/
+/-- The highest weight vector $`v^+_i` lies in the fundamental lattice. -/
 theorem fundamentalModuleGenerator_mem_fundamentalLattice (i : Fin t.rank) :
     t.fundamentalModuleGenerator ht i ∈ t.fundamentalLattice ht i := by
   rw [fundamentalLattice]
   exact (t.lieBasis ht).irreducibleQuotientGenerator_mem_highestWeightLattice _
 
-/-- **The fundamental lattice is stable under the Kostant form.** -/
+/-- *The fundamental lattice is stable under the Kostant form.* -/
 theorem representation_mem_fundamentalLattice {i : Fin t.rank}
     {u : _root_.UniversalEnvelopingAlgebra ℚ (t.lieAlgebra ht)} (hu : u ∈ t.kostantForm ht)
     {x : t.fundamentalModule ht i} (hx : x ∈ t.fundamentalLattice ht i) :
@@ -102,9 +114,10 @@ theorem lie_lieBasis_f_fundamentalModuleGenerator_mem_fundamentalLattice (i : Fi
     t.lie_rootGenerator_mem_fundamentalLattice ht i (.inr i)
       (t.fundamentalModuleGenerator_mem_fundamentalLattice ht i)
 
-/-- `v⁺ᵢ` is a weight vector of weight `Pi.single i 1 = (δᵢⱼ)ⱼ` for the Cartan generators `hⱼ`:
-in the coordinates `μ ↦ (μ(hⱼ))ⱼ`, the fundamental weight `ϖᵢ` is the `i`-th standard basis
-vector. -/
+/-- $`v^+_i` is a weight vector of weight {lean}`(Pi.single i 1 : Fin t.rank → ℤ)`, that is
+$`(\delta_{ij})_j`, for the Cartan generators $`h_j`:
+in the coordinates $`\mu \mapsto (\mu(h_j))_j`, the fundamental weight $`\varpi_i` is the
+{lean}`i`-th standard basis vector. -/
 theorem isCartanWeightVector_fundamentalModuleGenerator (i : Fin t.rank) :
     IsCartanWeightVector (t.lieBasis ht).h
       (representation ℚ (t.lieAlgebra ht) (t.fundamentalModule ht i))
@@ -116,8 +129,9 @@ theorem isCartanWeightVector_fundamentalModuleGenerator (i : Fin t.rank) :
     simp
   · simp [hji]
 
-/-- **The fundamental lattice is spanned by the lowering words applied to `v⁺ᵢ`**: it is the
-`ℤ`-span of the vectors `fⱼ₁⁽ⁿ¹⁾ ⋯ fⱼₖ⁽ⁿᵏ⁾ v⁺ᵢ` (Steinberg's `U_ℤ v⁺ = U⁻_ℤ v⁺`). -/
+/-- *The fundamental lattice is spanned by the lowering words applied to $`v^+_i`*: it is the
+$`\mathbb{Z}`-span of the vectors $`f_{j1}^{(n1)} \cdots f_{jk}^{(nk)} v^+_i` (Steinberg's
+$`U_{\mathbb{Z}} v^+ = U^-_{\mathbb{Z}} v^+`). -/
 theorem fundamentalLattice_eq_span_loweringWord (i : Fin t.rank) :
     t.fundamentalLattice ht i = Submodule.span ℤ (range fun l =>
       representation ℚ (t.lieAlgebra ht) (t.fundamentalModule ht i)
@@ -126,19 +140,20 @@ theorem fundamentalLattice_eq_span_loweringWord (i : Fin t.rank) :
   exact (t.lieBasis ht).highestWeightLattice_eq_span_loweringWord _
     (t.isDominantIntegral_fundamentalWeight ht i).isIntegralWeight
 
-/-- **The fundamental lattice is a full lattice in `L(ϖᵢ)`**: it is finitely generated over `ℤ`
-and spans `L(ϖᵢ)` over `ℚ`. Finite generation comes from finite-dimensionality of `L(ϖᵢ)`:
-only lowering words of bounded degree survive on `v⁺ᵢ`. -/
+/-- *The fundamental lattice is a full lattice in $`L(\varpi_i)`*: it is finitely generated over
+$`\mathbb{Z}` and spans $`L(\varpi_i)` over $`\mathbb{Q}`. Finite generation comes from
+finite-dimensionality of $`L(\varpi_i)`: only lowering words of bounded degree survive on $`v^+_i`.
+-/
 instance instIsFullLatticeFundamentalLattice (i : Fin t.rank) :
     Submodule.IsFullLattice ℚ (t.fundamentalLattice ht i) := by
   rw [fundamentalLattice]
   exact (t.lieBasis ht).isFullLattice_highestWeightLattice _
     (t.isDominantIntegral_fundamentalWeight ht i)
 
-/-- **The integral weight spaces of the Cartan generators span `L(ϖᵢ)`**, since they contain the
-fundamental lattice, which spans it. With finite generation and stability under the Kostant form of
-the lattice, this is what `TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` needs to give the
-fundamental lattice a basis of weight vectors. -/
+/-- *The integral weight spaces of the Cartan generators span $`L(\varpi_i)`*, since they contain
+the fundamental lattice, which spans it. With finite generation and stability under the Kostant form
+of the lattice, this is what {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` needs to
+give the fundamental lattice a basis of weight vectors. -/
 @[simp]
 theorem iSup_jointWeightSpace_eq_top (i : Fin t.rank) :
     (⨆ μ : Fin t.rank → ℤ, jointWeightSpace (t.lieBasis ht).h

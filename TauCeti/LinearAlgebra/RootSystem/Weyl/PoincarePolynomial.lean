@@ -10,65 +10,72 @@ public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
 public import TauCeti.LinearAlgebra.RootSystem.Height
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Identity
 import TauCeti.LinearAlgebra.RootSystem.Weyl.HalfSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Macdonald's formula for the Poincaré polynomial of a Weyl group
 
-Let `P` be a finite reduced crystallographic root system over a linearly ordered ring in which `2`
-is invertible, with a base, Weyl group `W` and length function `ℓ`. This file proves
-**Macdonald's product formula**
+Let $`P` be a finite reduced crystallographic root system over a linearly ordered ring in which $`2`
+is invertible, with a base, Weyl group $`W` and length function $`\mathcal{l}`. This file proves
+*Macdonald's product formula*
 
-`∑_{w ∈ W} t^{ℓ(w)} = ∏_{α > 0} (1 - t^{ht(α) + 1}) / (1 - t^{ht(α)})`,
+$`\sum_{w \in W} t^{\mathcal{l}(w)} = \prod_{\alpha > 0} (1 - t^{ht(\alpha) + 1}) / (1 - t^{ht(\alpha)})`,
 
 in the division-free form
-`poincarePolynomial (weylCoxeterSystem P b) * ∏_{α>0} (1 - X^{ht α}) = ∏_{α>0} (1 - X^{ht α + 1})`
-of polynomials over `ℤ` (`RootPairing.poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod`).
+$`\operatorname{poincarePolynomial}(\operatorname{weylCoxeterSystem}(P, b)) \cdot \prod_{\alpha>0} (1 - X^{\operatorname{ht}(\alpha)}) = \prod_{\alpha>0} (1 - X^{\operatorname{ht}(\alpha) + 1})`
+of polynomials over $`\mathbb{Z}`
+({forward}`RootPairing.poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod`).
 
-Together with the factorization `∑_w t^{ℓ(w)} = ∏ᵢ (1 + t + ⋯ + t^{dᵢ - 1})` through the degrees
-`dᵢ` of the basic invariants, a separate theorem not proved here, it determines the number of
-positive roots of each height: both sides are products of integer powers of the polynomials
-`1 - t^k`, and such an expression is unique.
+Together with the factorization $`\sum_w t^{\ell(w)} = \prod_i (1 + t + \cdots + t^{d_i - 1})`
+through the degrees $`d_i` of the basic invariants, a separate theorem not proved here, it
+determines the number of positive roots of each height: both sides are products of integer powers of
+the polynomials $`1 - t^k`, and such an expression is unique.
 
 ## The argument
 
 It is Macdonald's. The first step is a lemma on the Weyl numerators
-`N(λ) = ∑_w sgn(w) e^{w ⬝ λ}` of the weights `-∑_{α ∈ S} α`, `S` a set of positive roots:
+$`N(\lambda) = \sum_w \operatorname{sgn}(w) e^{w \cdot \lambda}` of the weights
+$`-\sum_{\alpha \in S} \alpha`, $`S` a set of positive roots:
 
-* `N(-∑_{α ∈ S} α) = sgn(w) Δ` if `S` is the inversion set of `w`
-  (`RootPairing.weylNumerator_neg_sum_inversionsFinset`), where `Δ = ∏_{α>0}(1 - e^{-α})` is
-  the Weyl denominator;
-* `N(-∑_{α ∈ S} α) = 0` if `S` is not an inversion set
-  (`RootPairing.weylNumerator_neg_sum_eq_zero`).
+* $`N(-\sum_{\alpha \in S} \alpha) = \operatorname{sgn}(w) \Delta` if $`S` is the inversion set of
+  $`w` ({forward}`RootPairing.weylNumerator_neg_sum_inversionsFinset`), where
+  $`\Delta = \prod_{\alpha>0}(1 - e^{-\alpha})` is the Weyl denominator;
+* $`N(-\sum_{\alpha \in S} \alpha) = 0` if $`S` is not an inversion set
+  ({forward}`RootPairing.weylNumerator_neg_sum_eq_zero`).
 
-The first is the Weyl denominator identity, since `-∑_{α ∈ S} α = w⁻¹ ⬝ 0`. For the second, the
-whole dot orbit of `-∑_{α ∈ S} α` consists of weights `-∑_{α ∈ A} α`, `A` a set of positive roots
-(`RootPairing.exists_dotAction_sub_sum_root`). Such a weight lies in the open chamber of the dot
-action only if it is `0`, because the only antidominant member of the positive root cone is `0`; and
-the translate by `w` is `0` only when `S` is the inversion set of `w`. The Weyl numerator is
-alternating, and an alternating element vanishing on the open dot chamber is zero. (Macdonald
-reaches the same two facts through the length of `ρ - ∑_{α ∈ S} α` for an invariant inner product,
-which is not needed here.)
+The first is the Weyl denominator identity, since $`-\sum_{\alpha \in S} \alpha = w^{-1} \cdot 0`.
+For the second, the whole dot orbit of $`-\sum_{\alpha \in S} \alpha` consists of weights
+$`-\sum_{\alpha \in A} \alpha`, $`A` a set of positive roots
+({name}`RootPairing.exists_dotAction_sub_sum_root`). Such a weight lies in the open chamber of the
+dot action only if it is $`0`, because the only antidominant member of the positive root cone is
+$`0`; and the translate by $`w` is $`0` only when $`S` is the inversion set of $`w`. The Weyl
+numerator is alternating, and an alternating element vanishing on the open dot chamber is zero.
+(Macdonald reaches the same two facts through the length of $`\rho - \sum_{\alpha \in S} \alpha` for
+an invariant inner product, which is not needed here.)
 
-Expanding the product then gives **Macdonald's identity**
-`∑_w sgn(w) e^{w ⬝ 0} ∏_{α>0}(1 - t e^{-w α}) = (∑_w t^{ℓ(w)}) Δ`,
-proved here after any ring homomorphism out of `ℤ[M]` and for any value of `t`
-(`RootPairing.sum_weylSign_smul_map_mul_prod_eq`). For the product formula specialize `e^{x}` to
-`q^{-ht(x)}` and `t` to `q`, where `ht` is the height functional
-(`TauCeti.heightLinearMap`). For `w ≠ 1` some positive root `β` has `w β = -αᵢ` for a simple root
-`αᵢ`, so the factor `1 - q · q^{-ht(αᵢ)}` of the term of `w` vanishes, and only the term of
-`w = 1` survives.
+Expanding the product then gives *Macdonald's identity*
+$`\sum_w \operatorname{sgn}(w) e^{w \cdot 0} \prod_{\alpha>0}(1 - t e^{-w \alpha}) = (\sum_w t^{\mathcal{l}(w)}) \Delta`,
+proved here after any ring homomorphism out of $`\mathbb{Z}[M]` and for any value of $`t`
+({forward}`RootPairing.sum_weylSign_smul_map_mul_prod_eq`). For the product formula specialize
+$`e^x` to $`q^{-ht(x)}` and $`t` to $`q`, where $`\operatorname{ht}` is the height functional
+({name}`TauCeti.heightLinearMap`). For $`w \ne 1` some positive root $`\beta` has
+$`w \beta = -\alpha_i` for a simple root $`\alpha_i`, so the factor $`1 - q \cdot q^{-ht(\alpha_i)}`
+of the term of $`w` vanishes, and only the term of $`w = 1` survives.
 
 ## Main results
 
-* `RootPairing.weylNumerator_neg_sum_inversionsFinset` and
-  `RootPairing.weylNumerator_neg_sum_eq_zero`: the Weyl numerator of minus a sum of positive roots.
-* `RootPairing.sum_weylSign_smul_map_mul_prod_eq`: Macdonald's identity.
-* `RootPairing.poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod`: Macdonald's product formula
-  for the Poincaré polynomial of the Weyl group.
+* {forward}`RootPairing.weylNumerator_neg_sum_inversionsFinset` and
+  {forward}`RootPairing.weylNumerator_neg_sum_eq_zero`: the Weyl numerator of minus a sum of
+  positive roots.
+* {forward}`RootPairing.sum_weylSign_smul_map_mul_prod_eq`: Macdonald's identity.
+* {forward}`RootPairing.poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod`: Macdonald's product
+  formula for the Poincaré polynomial of the Weyl group.
 
 ## References
 
-* I. G. Macdonald, *The Poincaré series of a Coxeter group*, Math. Ann. **199** (1972), 161–174,
+* I. G. Macdonald, _The Poincaré series of a Coxeter group_, Math. Ann. *199* (1972), 161–174,
   Theorem (2.4), Corollary (2.5) and the proof in §2, (2.8)–(2.14).
 -/
 
@@ -88,8 +95,8 @@ section Numerator
 variable [LinearOrder R] [IsStrictOrderedRing R] [Invertible (2 : R)] [P.IsCrystallographic]
   [P.IsReduced]
 
-/-- **The dot orbit of minus a sum of positive roots meets the open dot chamber only through the
-elements inverting exactly that set.** -/
+/-- *The dot orbit of minus a sum of positive roots meets the open dot chamber only through the
+elements inverting exactly that set.* -/
 private lemma eq_inversionsFinset_of_dotAction_mem [P.IsRootSystem] (w : P.weylGroup)
     {S : Finset ι} (hS : S ⊆ posRootsFinset P b)
     (h : dotAction P b w (-∑ i ∈ S, P.root i) ∈ openDotDominantChamber P b) :
@@ -104,16 +111,16 @@ private lemma eq_inversionsFinset_of_dotAction_mem [P.IsRootSystem] (w : P.weylG
 
 variable [P.IsRootSystem] [Fintype P.weylGroup]
 
-/-- **The Weyl numerator of minus the sum of an inversion set** is the Weyl denominator times the
-sign: `N(-∑_{α > 0, w α < 0} α) = sgn(w) Δ`. -/
+/-- *The Weyl numerator of minus the sum of an inversion set* is the Weyl denominator times the
+sign: $`N(-\sum_{\alpha > 0, w \alpha < 0} \alpha) = \operatorname{sgn}(w) \Delta`. -/
 theorem weylNumerator_neg_sum_inversionsFinset (w : P.weylGroup) :
     weylNumerator P b (-∑ i ∈ inversionsFinset P b w, P.root i) =
       (weylSign P b w : ℤ) • weylDenominator P b := by
   rw [← dotAction_inv_zero, weylNumerator_dotAction, ← weylDenominator_eq_weylNumerator_zero,
     map_inv, Int.units_inv_eq_self]
 
-/-- **The Weyl numerator of minus the sum of a set of positive roots vanishes unless that set is
-an inversion set.** -/
+/-- *The Weyl numerator of minus the sum of a set of positive roots vanishes unless that set is
+an inversion set.* -/
 theorem weylNumerator_neg_sum_eq_zero {S : Finset ι} (hS : S ⊆ posRootsFinset P b)
     (h : ∀ w : P.weylGroup, inversionsFinset P b w ≠ S) :
     weylNumerator P b (-∑ i ∈ S, P.root i) = 0 := by
@@ -127,8 +134,9 @@ end Numerator
 
 /-! ### Macdonald's identity and the product formula -/
 
-/-- The expansion `∏_{α>0}(1 - t e^{-w α}) = ∑_{S} (-t)^{|S|} e^{-w ∑_{α ∈ S} α}` over the sets of
-positive roots, after a ring homomorphism. -/
+/-- The expansion
+$`\prod_{\alpha>0}(1 - t e^{-w \alpha}) = \sum_{S} (-t)^{|S|} e^{-w \sum_{\alpha \in S} \alpha}`
+over the sets of positive roots, after a ring homomorphism. -/
 private lemma prod_one_sub_mul_map_single [CharZero R] {A : Type*} [CommRing A]
     (φ : AddMonoidAlgebra ℤ M →+* A) (q : A) (w : P.weylGroup) :
     ∏ i ∈ posRootsFinset P b, (1 - q * φ (single (-(w • P.root i)) 1)) =
@@ -147,14 +155,16 @@ section Macdonald
 variable [LinearOrder R] [IsStrictOrderedRing R] [Invertible (2 : R)] [P.IsCrystallographic]
   [P.IsReduced] [P.IsRootSystem]
 
-/-- **Macdonald's identity**: for every ring homomorphism `φ` out of `ℤ[M]` and every `q`,
+/-- *Macdonald's identity*: for every ring homomorphism {lean}`φ` out of $`\mathbb{Z}[M]` and every
+{lean}`q`,
 
-`∑_{w ∈ W} sgn(w) φ(e^{w ⬝ 0}) ∏_{α > 0} (1 - q φ(e^{-w α})) = (∑_{w ∈ W} q^{ℓ(w)}) φ(Δ)`,
+$`\sum_{w \in W} \operatorname{sgn}(w) \varphi(e^{w \cdot 0}) \prod_{\alpha > 0} (1 - q \varphi(e^{-w \alpha})) = (\sum_{w \in W} q^{\mathcal{l}(w)}) \varphi(\Delta)`,
 
-where `ℓ` is the length of the Coxeter system of the Weyl group and `Δ` the Weyl denominator.
-Taking for `φ` the inclusion of `ℤ[M]` in the fraction field of `ℤ[M][q]`, on which `W` acts
-through `M`, and dividing by `Δ`, it reads
-`∑_w w(∏_{α>0} (1 - q e^{-α}) / (1 - e^{-α})) = ∑_w q^{ℓ(w)}`. -/
+where $`\mathcal{l}` is the length of the Coxeter system of the Weyl group and $`\Delta` the Weyl
+denominator. Taking for {lean}`φ` the inclusion of $`\mathbb{Z}[M]` in the fraction field of
+$`\mathbb{Z}[M][q]`, on which $`W` acts through {lean}`M`, and dividing by $`\Delta`, it reads
+$`\sum_w w(\prod_{\alpha>0} (1 - q e^{-\alpha}) / (1 - e^{-\alpha})) = \sum_w q^{\mathcal{l}(w)}`.
+-/
 theorem sum_weylSign_smul_map_mul_prod_eq [Fintype P.weylGroup] {A : Type*} [CommRing A]
     (φ : AddMonoidAlgebra ℤ M →+* A) (q : A) :
     ∑ w : P.weylGroup, (weylSign P b w : ℤ) • (φ (single (dotAction P b w 0) 1) *
@@ -201,13 +211,14 @@ theorem sum_weylSign_smul_map_mul_prod_eq [Fintype P.weylGroup] {A : Type*} [Com
   push_cast
   rw [← mul_assoc, ← mul_pow, mul_neg_one, neg_neg]
 
-/-- **Macdonald's product formula** for the Poincaré polynomial of a Weyl group: with `ht` the
-height relative to the base,
+/-- *Macdonald's product formula* for the Poincaré polynomial of a Weyl group: with
+$`\operatorname{ht}` the height relative to the base,
 
-`(∑_{w ∈ W} X^{ℓ(w)}) ∏_{α > 0} (1 - X^{ht α}) = ∏_{α > 0} (1 - X^{ht α + 1})`,
+$`(\sum_{w \in W} X^{\mathcal{l}(w)}) \prod_{\alpha > 0} (1 - X^{ht \alpha}) = \prod_{\alpha > 0} (1 - X^{ht \alpha + 1})`,
 
-that is, `∑_w X^{ℓ(w)} = ∏_{α>0} (1 - X^{ht α + 1}) / (1 - X^{ht α})`. The Weyl group is finite
-by `RootPairing.finite_weylGroup_of_base`. -/
+that is,
+$`\sum_w X^{\mathcal{l}(w)} = \prod_{\alpha>0} (1 - X^{ht \alpha + 1}) / (1 - X^{ht \alpha})`. The
+Weyl group is finite by {name}`RootPairing.finite_weylGroup_of_base`. -/
 theorem poincarePolynomial_weylCoxeterSystem_mul_prod_eq_prod :
     letI := P.finite_weylGroup_of_base b
     poincarePolynomial (weylCoxeterSystem P b) *

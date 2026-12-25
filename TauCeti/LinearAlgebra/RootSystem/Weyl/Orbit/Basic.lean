@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl orbit of the simple roots
@@ -18,33 +21,33 @@ concerns lengths: a root-positive form takes on the roots exactly the values it 
 roots.
 
 The proof is the lowering argument, packaged by Mathlib as
-`RootPairing.Base.induction_reflect`: reflecting a positive root in a suitable simple root
+{name}`RootPairing.Base.induction_reflect`: reflecting a positive root in a suitable simple root
 decreases its height, and reflection in a root sends that root to its negative, so induction on
 height reaches a simple root from anywhere.
 
 ## Main results
 
-* `TauCeti.exists_mem_support_weylGroupToPerm_eq`: **every root index is the image of a simple root
-  index under the Weyl group.**
-* `RootPairing.Base.induction_simple_reflect`: a property of root indices holding at the simple
-  roots and preserved by the simple reflections holds at every root.
-* `RootPairing.Base.exists_weylGroupToPerm_eq_of_isSimplyLaced`: **in a simply laced irreducible
-  root system the Weyl group is transitive on the roots.**
-* `RootPairing.Base.orbit_root_eq_range_of_isSimplyLaced` and
-  `RootPairing.Base.card_weylGroup_eq_card_mul_card_stabilizer_of_isSimplyLaced`: the Weyl orbit of
-  any root is the set of all roots, so the Weyl group has order the number of roots times the order
-  of the stabilizer of a root.
-* `RootPairing.RootPositiveForm.rootLength_weylGroupToPerm`: root length is a Weyl-group
-  invariant, with `RootPairing.RootPositiveForm.rootLength_reflectionPerm` the special case
+* {forward}`TauCeti.exists_mem_support_weylGroupToPerm_eq`: *every root index is the image of a
+  simple root index under the Weyl group.*
+* {forward}`RootPairing.Base.induction_simple_reflect`: a property of root indices holding at the
+  simple roots and preserved by the simple reflections holds at every root.
+* {forward}`RootPairing.Base.exists_weylGroupToPerm_eq_of_isSimplyLaced`: *in a simply laced
+  irreducible root system the Weyl group is transitive on the roots.*
+* {forward}`RootPairing.Base.orbit_root_eq_range_of_isSimplyLaced` and
+  {forward}`RootPairing.Base.card_weylGroup_eq_card_mul_card_stabilizer_of_isSimplyLaced`: the Weyl
+  orbit of any root is the set of all roots, so the Weyl group has order the number of roots times
+  the order of the stabilizer of a root.
+* {forward}`RootPairing.RootPositiveForm.rootLength_weylGroupToPerm`: root length is a Weyl-group
+  invariant, with {forward}`RootPairing.RootPositiveForm.rootLength_reflectionPerm` the special case
   of a single reflection.
-* `RootPairing.RootPositiveForm.exists_mem_support_rootLength_eq`: **every root has the
-  length of some simple root.** This is what turns a statement about the two entries of a rank-two
+* {forward}`RootPairing.RootPositiveForm.exists_mem_support_rootLength_eq`: *every root has the
+  length of some simple root.* This is what turns a statement about the two entries of a rank-two
   Cartan matrix into a statement about all the roots.
 
 ## References
 
-See Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §1.5, and Humphreys,
-*Introduction to Lie Algebras and Representation Theory*, §10.3, where the same statement is proved
+See Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §1.5, and Humphreys,
+_Introduction to Lie Algebras and Representation Theory_, §10.3, where the same statement is proved
 by the same induction.
 -/
 
@@ -55,13 +58,13 @@ namespace TauCeti
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N}
 
-/-- **Every root is Weyl-conjugate to a simple root.** Stated on root indices: for a base `b`, each
-index `j` satisfies `P.weylGroupToPerm w i = j` for some `i` in the support of `b` and some
-Weyl-group element `w`.
+/-- *Every root is Weyl-conjugate to a simple root.* Stated on root indices: for a base {lean}`b`,
+each index {lean}`j` satisfies {lean}`fun (w : P.weylGroup) (i : ι) => P.weylGroupToPerm w i = j`
+for some $`i` in the support of {lean}`b` and some Weyl-group element $`w`.
 
 The Weyl-group element is far from unique — the stabilizer of a simple root index is generally
 nontrivial — so this is an existence statement and not a parametrization of the roots by
-`b.support × P.weylGroup`. -/
+{lean}`b.support × P.weylGroup`. -/
 theorem exists_mem_support_weylGroupToPerm_eq [CharZero R] [Finite ι] [IsDomain R]
     [P.IsCrystallographic] [P.IsReduced] (b : P.Base) (j : ι) :
     ∃ i ∈ b.support, ∃ w : P.weylGroup, P.weylGroupToPerm w i = j := by
@@ -75,13 +78,13 @@ theorem exists_mem_support_weylGroupToPerm_eq [CharZero R] [Finite ι] [IsDomain
   exact b.induction_reflect j (fun k hk ↦ step k k hk) (fun i hi ↦ ⟨i, hi, 1, by simp⟩)
     fun x k hx _ ↦ step k x hx
 
-/-- **Simple reflections carry the simple roots onto every root.** A property of root indices
+/-- *Simple reflections carry the simple roots onto every root.* A property of root indices
 that holds at the simple roots of a base and is preserved by the reflection in each simple root
 holds at every root index.
 
-Unlike `RootPairing.Base.induction_reflect`, closure under negation is not asked for: the negative
-of a simple root `αᵢ` is its reflection `sᵢ αᵢ`, so the simple reflections already reach the
-negative roots. -/
+Unlike {name}`RootPairing.Base.induction_reflect`, closure under negation is not asked for: the
+negative of a simple root $`\alpha_i` is its reflection $`s_i \alpha_i`, so the simple reflections
+already reach the negative roots. -/
 theorem _root_.RootPairing.Base.induction_simple_reflect [CharZero R] [Finite ι] [IsDomain R]
     [P.IsCrystallographic] [P.IsReduced] (b : P.Base) (i : ι) {p : ι → Prop}
     (h₁ : ∀ i ∈ b.support, p i)
@@ -101,8 +104,9 @@ theorem _root_.RootPairing.Base.induction_simple_reflect [CharZero R] [Finite ι
     rw [hneg]
     exact h₂ _ j hk.2 hj
 
-/-- Two roots whose Cartan integers against each other are both `-1` are exchanged by a product of
-two reflections: `sᵢ (sⱼ αᵢ) = sᵢ (αᵢ + αⱼ) = -αᵢ + (αⱼ + αᵢ) = αⱼ`. -/
+/-- Two roots whose Cartan integers against each other are both $`-1` are exchanged by a product of
+two reflections:
+$`s_i(s_j(\alpha_i)) = s_i(\alpha_i + \alpha_j) = -\alpha_i + (\alpha_j + \alpha_i) = \alpha_j`. -/
 theorem _root_.RootPairing.reflectionPerm_reflectionPerm_of_pairing_eq_neg_one {i j : ι}
     (hij : P.pairing i j = -1) (hji : P.pairing j i = -1) :
     P.reflectionPerm i (P.reflectionPerm j i) = j := by
@@ -111,27 +115,29 @@ theorem _root_.RootPairing.reflectionPerm_reflectionPerm_of_pairing_eq_neg_one {
     map_smul, RootPairing.pairing_same, hji]
   module
 
-/-- If `⟨αⱼ, αᵢ∨⟩ = -1`, the reflection of `αⱼ` in `αᵢ` is `αⱼ + αᵢ`. -/
+/-- If $`\langle\alpha_j, \alpha_i\lor\rangle = -1`, the reflection of $`\alpha_j` in $`\alpha_i` is
+$`\alpha_j + \alpha_i`. -/
 theorem _root_.RootPairing.root_reflectionPerm_of_pairing_eq_neg_one {i j : ι}
     (h : P.pairing j i = -1) : P.root (P.reflectionPerm i j) = P.root j + P.root i := by
   simp [RootPairing.reflection_apply_root, h, sub_eq_add_neg]
 
-/-- If `⟨αᵢ, αⱼ∨⟩ = -1`, the coroot of `sᵢ αⱼ` is `αⱼ∨ + αᵢ∨`. -/
+/-- If $`\langle\alpha_i, \alpha_j\lor\rangle = -1`, the coroot of $`s_i \alpha_j` is
+$`\alpha_j\lor + \alpha_i\lor`. -/
 theorem _root_.RootPairing.coroot'_reflectionPerm_of_pairing_eq_neg_one {i j : ι}
     (h : P.pairing i j = -1) : P.coroot' (P.reflectionPerm i j) = P.coroot' j + P.coroot' i := by
   ext x
   simp [RootPairing.coreflection_apply_coroot, h, sub_eq_add_neg]
 
-/-- **In a simply laced irreducible root system the Weyl group is transitive on the roots.** Stated
-on root indices: any root index `i` is carried to any other `j` by some Weyl-group element.
+/-- *In a simply laced irreducible root system the Weyl group is transitive on the roots.* Stated on
+root indices: any root index {lean}`i` is carried to any other {lean}`j` by some Weyl-group element.
 
-The simple roots are Weyl-conjugate to one another, because adjacent simple roots `αᵢ`, `αⱼ` of a
-simply laced base satisfy `sᵢ sⱼ αᵢ = αⱼ` and the Dynkin diagram of an irreducible system is
-connected; every root is Weyl-conjugate to a simple root by
-`TauCeti.exists_mem_support_weylGroupToPerm_eq`.
+The simple roots are Weyl-conjugate to one another, because adjacent simple roots $`\alpha_i`,
+$`\alpha_j` of a simply laced base satisfy $`s_i s_j \alpha_i = \alpha_j` and the Dynkin diagram of
+an irreducible system is connected; every root is Weyl-conjugate to a simple root by
+{name}`TauCeti.exists_mem_support_weylGroupToPerm_eq`.
 
-Both hypotheses are needed. In `A₁ × A₁` the two simple roots lie in different orbits, and in
-`B₂` the long and the short roots do. -/
+Both hypotheses are needed. In $`A_1 \times A_1` the two simple roots lie in different orbits, and
+in $`B_2` the long and the short roots do. -/
 theorem _root_.RootPairing.Base.exists_weylGroupToPerm_eq_of_isSimplyLaced [CharZero R] [Finite ι]
     [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible] (b : P.Base)
     (hsl : b.cartanMatrix.IsSimplyLaced) (i j : ι) :
@@ -162,8 +168,8 @@ theorem _root_.RootPairing.Base.exists_weylGroupToPerm_eq_of_isSimplyLaced [Char
     Equiv.Perm.inv_def, Equiv.symm_apply_apply]
   exact congrArg (P.weylGroupToPerm v) hw
 
-/-- **In a simply laced irreducible root system the Weyl orbit of any root is the set of all
-roots.** This is `RootPairing.Base.exists_weylGroupToPerm_eq_of_isSimplyLaced`, stated on the
+/-- *In a simply laced irreducible root system the Weyl orbit of any root is the set of all
+roots.* This is {name}`RootPairing.Base.exists_weylGroupToPerm_eq_of_isSimplyLaced`, stated on the
 roots themselves. -/
 theorem _root_.RootPairing.Base.orbit_root_eq_range_of_isSimplyLaced [CharZero R] [Finite ι]
     [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible] (b : P.Base)
@@ -177,9 +183,9 @@ theorem _root_.RootPairing.Base.orbit_root_eq_range_of_isSimplyLaced [CharZero R
     obtain ⟨w, hw⟩ := b.exists_weylGroupToPerm_eq_of_isSimplyLaced hsl i j
     exact ⟨w, (P.weylGroup_apply_root w i).trans (congrArg P.root hw)⟩
 
-/-- **The order of the Weyl group of a simply laced irreducible root system** is the number of
+/-- *The order of the Weyl group of a simply laced irreducible root system* is the number of
 roots times the order of the stabilizer of any one of them, by the orbit-stabilizer theorem and
-`RootPairing.Base.orbit_root_eq_range_of_isSimplyLaced`. -/
+{name}`RootPairing.Base.orbit_root_eq_range_of_isSimplyLaced`. -/
 theorem _root_.RootPairing.Base.card_weylGroup_eq_card_mul_card_stabilizer_of_isSimplyLaced
     [CharZero R] [Finite ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
     (b : P.Base) (hsl : b.cartanMatrix.IsSimplyLaced) (i : ι) :
@@ -194,9 +200,9 @@ section
 variable {S : Type*} [CommRing S] [LinearOrder S] [Algebra S R]
   [FaithfulSMul S R] [Module S M] [IsScalarTower S R M] [P.IsValuedIn S]
 
-/-- **Root length is a Weyl-group invariant.** A root-positive form is invariant under the Weyl
-group by construction, and the Weyl group carries the root indexed by `i` to the root indexed by
-`P.weylGroupToPerm w i`. -/
+/-- *Root length is a Weyl-group invariant.* A root-positive form is invariant under the Weyl group
+by construction, and the Weyl group carries the root indexed by {lean}`i` to the root indexed by
+{lean}`P.weylGroupToPerm w i`. -/
 -- Not a `simp` lemma: `simp` unfolds `P.weylGroupToPerm w i` to `(↑↑w).indexEquiv i` through
 -- `MonoidHom.domRestrict_apply` and `RootPairing.Equiv.indexHom_apply`, so this left-hand side is
 -- never in normal form. The `reflectionPerm` form below is the usable `simp` lemma.
@@ -208,7 +214,7 @@ theorem _root_.RootPairing.RootPositiveForm.rootLength_weylGroupToPerm
   exact _root_.RootPairing.InvariantForm.apply_weylGroup_smul P (B := B.toInvariantForm) w _ _
 
 /-- Reflection in any root preserves root lengths. Mathlib's
-`RootPairing.RootPositiveForm.rootLength_reflectionPerm_self` is the case `i = j`. -/
+{name}`RootPairing.RootPositiveForm.rootLength_reflectionPerm_self` is the case $`i = j`. -/
 @[simp]
 theorem _root_.RootPairing.RootPositiveForm.rootLength_reflectionPerm
     (B : P.RootPositiveForm S) (i j : ι) :
@@ -216,7 +222,7 @@ theorem _root_.RootPairing.RootPositiveForm.rootLength_reflectionPerm
   rw [← RootPairing.weylGroupToPerm_ofIdx_apply P i j]
   exact RootPairing.RootPositiveForm.rootLength_weylGroupToPerm B _ j
 
-/-- **Every root has the length of one of the simple roots.** Consequently the set of root lengths
+/-- *Every root has the length of one of the simple roots.* Consequently the set of root lengths
 of a root pairing is read off its base, which is what lets a rank-two Cartan matrix control the
 lengths of all the roots and not only of the two simple ones. -/
 theorem _root_.RootPairing.RootPositiveForm.exists_mem_support_rootLength_eq

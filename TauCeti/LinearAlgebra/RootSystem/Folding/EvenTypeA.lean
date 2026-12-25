@@ -10,31 +10,35 @@ public import TauCeti.LinearAlgebra.RootSystem.KostantPartition.TypeA
 import TauCeti.Data.Fin.Rev
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NonSimplyLaced
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folding the even type-A chain by reversal
 
-The adjacent middle nodes of the chain of type `A₂ₙ` form a single orbit. Their sum is itself
+The adjacent middle nodes of the chain of type $`A_{2n}` form a single orbit. Their sum is itself
 a root. On fixed weights its folded coroot doubles the value of either middle coroot, while
 the other simple coroots restrict unchanged. In the order from the outside towards the middle
-this gives the Cartan matrix of type `Bₙ`, with the short root last.
+this gives the Cartan matrix of type $`B_n`, with the short root last.
 
-In the zero-based interval coordinates of `TauCeti.typeAPosRootEquiv`, set
-`fᵢ = eᵢ - e_{2n-i}` for `0 ≤ i < n`. The simple roots are consecutive differences of these
-vectors followed by the last vector. The theorem `RootPairing.mem_foldedIndices_iff_of_evenTypeA`
-identifies the full image with both signs of `fᵢ` and `fᵢ ± fⱼ` for `i < j`. A short vector has
-both a fixed lift and a lift meeting the central letter, so counting orbits would overcount
-the roots.
+In the zero-based interval coordinates of {name}`TauCeti.typeAPosRootEquiv`, set
+$`f_i = e_i - e_{2n-i}` for $`0 \le i < n`. The simple roots are consecutive differences of these
+vectors followed by the last vector. The theorem
+{forward}`RootPairing.mem_foldedIndices_iff_of_evenTypeA` identifies the full image with both signs
+of $`f_i` and $`f_i \pm f_j` for $`i < j`. A short vector has both a fixed lift and a lift meeting
+the central letter, so counting orbits would overcount the roots.
 
 The Cartan and counting theorems apply to any realization, in particular the general fold
-`RootPairing.orbitSumRealization` over a linearly ordered field. The count uses the pinned
-type-B datum via `RootPairing.Base.indexEquivOfCartanMatrixEq`. The vector description only
-needs a finite reduced crystallographic pairing over a characteristic-zero domain.
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.OrbitSum.Fold")}`RootPairing.orbitSumRealization`
+over a linearly ordered field. The count uses the pinned type-B datum via
+{name}`RootPairing.Base.indexEquivOfCartanMatrixEq`. The vector description only needs a finite
+reduced crystallographic pairing over a characteristic-zero domain.
 
-We use the distinct sums of J. R. Stembridge, *Folding by Automorphisms* (2008), p. 1.
+We use the distinct sums of J. R. Stembridge, _Folding by Automorphisms_ (2008), p. 1.
 His orthogonality condition (1) excludes this reversal. The calculation here uses the coroot
-formulas for individual orbits in `RootPairing.OrbitSumRealization` and the numbering of
-Bourbaki, *Lie Groups and Lie Algebras*, Chapter VI, Plates I and II.
+formulas for individual orbits in {name}`RootPairing.OrbitSumRealization` and the numbering of
+Bourbaki, _Lie Groups and Lie Algebras_, Chapter VI, Plates I and II.
 -/
 
 public section
@@ -156,7 +160,8 @@ theorem cartanMatrix_evenTypeASupportEquiv (i j : Fin n) :
   rw [← h, map_mul, apply_ite (algebraMap ℤ R), map_ofNat, map_one]
 
 include he hrev in
-/-- Reversal of the chain of type `A₂ₙ` folds to type `Bₙ` in the distinct-sum normalization. -/
+/-- Reversal of the chain of type $`A_{2n}` folds to type $`B_n` in the distinct-sum normalization.
+-/
 theorem hasCartanType_B_of_evenTypeA :
     HasCartanType F.pairing F.base (.B n) := by
   let f := F.evenTypeASupportEquiv hrev
@@ -167,8 +172,8 @@ theorem hasCartanType_B_of_evenTypeA :
   exact h
 
 include F he hrev in
-/-- There are `2n²` distinct orbit sums. The comparison with the pinned datum also works
-in rank one, where `CartanMatrix.B_one` identifies the matrix with that of type `A₁`. -/
+/-- There are $`2n^2` distinct orbit sums. The comparison with the pinned datum also works
+in rank one, where {name}`CartanMatrix.B_one` identifies the matrix with that of type $`A_1`. -/
 theorem natCard_foldedIndices_of_evenTypeA :
     Nat.card (P.foldedIndices σ) = 2 * n ^ 2 := by
   obtain ⟨f, hf⟩ := (F.hasCartanType_B_of_evenTypeA hrev he).exists_supportEquiv_cartanMatrix_eq
@@ -180,7 +185,7 @@ end OrbitSumRealization
 
 end Simple
 
-/-! ### Interval coordinates -/
+/-! ## Interval coordinates -/
 
 section Coordinates
 
@@ -207,8 +212,8 @@ private theorem tailSum_sub_eq_sum {a c : Fin (2 * n + 1)} (hac : a < c) :
   simp only [Finset.filter_filter, hcut, not_le, add_sub_cancel_left]
 
 variable (b) in
-/-- The short coordinate vector `fᵢ = eᵢ - e_{2n-i}` in zero-based letter coordinates.
-It is the sum along the symmetric interval of simple roots starting at node `i`. -/
+/-- The short coordinate vector $`f_i = e_i - e_{2n-i}` in zero-based letter coordinates.
+It is the sum along the symmetric interval of simple roots starting at node {lean}`i`. -/
 noncomputable def Base.typeAFoldAxis (e : Fin (2 * n) ≃ b.support) (i : Fin n) : M :=
   chord e (i.castLE (by omega))
 
@@ -247,7 +252,7 @@ private theorem orbitSum_eq_chord_sub (k : Fin (2 * n)) :
 
 include hrev in
 /-- The simple orbit sums in outside-to-inside order are the consecutive differences
-`fᵢ - fᵢ₊₁`, followed by the single short vector `fₙ₋₁` (zero-based indices). -/
+$`f_i - f_{i+1}`, followed by the single short vector $`f_{n-1}` (zero-based indices). -/
 theorem Base.orbitSum_simple_of_evenTypeA (i : Fin n) :
     P.orbitSum σ (e (i.castLE (by omega))) =
       if h : i.val + 1 < n then b.typeAFoldAxis e i - b.typeAFoldAxis e ⟨i.val + 1, h⟩
@@ -299,7 +304,7 @@ private theorem root_symmetric_interval (i : Fin n) :
   simp only [Fin.val_rev, Fin.val_castLE, Nat.succ_sub_succ_eq_sub]
 
 include hrev in
-/-- The interval `(i, 2n - i)` gives a fixed positive root whose orbit sum is `fᵢ`. -/
+/-- The interval $`(i, 2n - i)` gives a fixed positive root whose orbit sum is $`f_i`. -/
 theorem Base.indexEquiv_eq_self_and_orbitSum_eq_typeAFoldAxis (i : Fin n) :
     let a : Fin (2 * n + 1) := i.castLE (by omega)
     let ha : a < a.rev := by simp [a, Fin.lt_def, Fin.val_rev]; omega
@@ -311,7 +316,7 @@ theorem Base.indexEquiv_eq_self_and_orbitSum_eq_typeAFoldAxis (i : Fin n) :
   exact ⟨hfix, (orbitSum_eq_root_of_indexEquiv_eq hfix).trans (root_symmetric_interval he i)⟩
 
 include hrev in
-/-- The interval `(i, n)` gives a positive root in a two-member orbit whose sum is `fᵢ`. -/
+/-- The interval $`(i, n)` gives a positive root in a two-member orbit whose sum is $`f_i`. -/
 theorem Base.card_orbitIndices_eq_two_and_orbitSum_eq_typeAFoldAxis (i : Fin n) :
     let a : Fin (2 * n + 1) := i.castLE (by omega)
     let c : Fin (2 * n + 1) := ⟨n, by omega⟩
@@ -351,8 +356,9 @@ private theorem orbitSum_interval_cases {a c : Fin (2 * n + 1)} (hac : a < c) :
     exact Or.inr ⟨_, hlt, Or.inr rfl⟩
 
 include hrev he in
-/-- The positive orbit sums for reversal of `A₂ₙ` are exactly `fᵢ`, `fᵢ - fⱼ`, and `fᵢ + fⱼ`
-with `i < j` in the two-letter cases. Each displayed vector has a positive original lift. -/
+/-- The positive orbit sums for reversal of $`A_{2n}` are exactly $`f_i`, $`f_i - f_j`, and
+$`f_i + f_j` with $`i < j` in the two-letter cases. Each displayed vector has a positive original
+lift. -/
 theorem Base.exists_isPos_orbitSum_eq_iff_of_evenTypeA {x : M} :
     (∃ r, b.IsPos r ∧ P.orbitSum σ r = x) ↔
       ∃ i, x = b.typeAFoldAxis e i ∨ ∃ j, i < j ∧
@@ -383,7 +389,7 @@ theorem Base.exists_isPos_orbitSum_eq_iff_of_evenTypeA {x : M} :
 
 include he hrev in
 /-- The complete image of the distinct-sum map under even type-A reversal consists of both
-signs of the short roots `fᵢ` and of the long roots `fᵢ ± fⱼ` for `i < j`. -/
+signs of the short roots $`f_i` and of the long roots $`f_i \pm f_j` for $`i < j`. -/
 theorem mem_foldedIndices_iff_of_evenTypeA {x : M} :
     x ∈ P.foldedIndices σ ↔ ∃ y, (x = y ∨ x = -y) ∧
       ∃ i, y = b.typeAFoldAxis e i ∨ ∃ j, i < j ∧

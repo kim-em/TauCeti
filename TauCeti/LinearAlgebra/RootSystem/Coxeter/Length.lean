@@ -8,11 +8,13 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
 public import TauCeti.GroupTheory.Coxeter.Length
 
+set_option doc.verso true
+
 /-!
 # Length and descents in the marked Weyl presentation
 
-The isomorphism stored in `TauCeti.weylCoxeterSystem` identifies the Weyl group with the
-abstract Coxeter group of its base. Its inverse is the original `TauCeti.weylCoxeterHom`,
+The isomorphism stored in {name}`TauCeti.weylCoxeterSystem` identifies the Weyl group with the
+abstract Coxeter group of its base. Its inverse is the original {name}`TauCeti.weylCoxeterHom`,
 not an isomorphism with an unspecified permutation of the simple generators.
 
 This file gives the generator and word equations in the reverse direction and identifies
@@ -26,8 +28,8 @@ No spanning assumption on the root or coroot families is required.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI, §1, no. 5.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, §§1.7--1.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI, §1, no. 5.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, §§1.7--1.9.
 -/
 
 public section
@@ -118,7 +120,7 @@ theorem isReduced_presentation_iff (l : List b.support) :
     weylCoxeterHom_wordProd, weylCoxeterSystem_wordProd, length_weylCoxeterSystem_eq]
 
 /-- Right descents in the Weyl Coxeter system are exactly the simple roots whose images
-are negative. The root on the right is positive before applying `w`. -/
+are negative. The root on the right is positive before applying {lean}`w`. -/
 theorem isRightDescent_weylCoxeterSystem_iff (w : P.weylGroup) (i : b.support) :
     (weylCoxeterSystem P b).IsRightDescent w i ↔
       ¬ b.IsPos (P.weylGroupToPerm w (i : ι)) := by
@@ -146,7 +148,7 @@ theorem isRightDescent_presentation_iff_not_isPos
 
 /-- Any Coxeter system on the Weyl group with the same indexed simple reflections has
 length equal to the intrinsic inversion count. The matrix need not be definitionally
-`coxeterMatrixOfBase P b`. -/
+{lean}`coxeterMatrixOfBase P b`. -/
 theorem length_eq_ncard_inversions_of_simple_eq {C : CoxeterMatrix b.support}
     (cs : CoxeterSystem C P.weylGroup)
     (hcs : ∀ i, cs.simple i = weylGroup.ofIdx P (i : ι)) (w : P.weylGroup) :

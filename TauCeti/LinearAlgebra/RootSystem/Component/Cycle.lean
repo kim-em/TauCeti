@@ -22,8 +22,8 @@ components ({name}`RootPairing.Equiv.componentEquiv`). Let $`C` be a component a
 of its cycle $`C, \sigma C, \ldots, \sigma^{c-1} C`, the minimal period of $`C`. Then $`\sigma^c`
 maps $`C` to itself and restricts, by {name}`RootPairing.Equiv.componentPairingEquiv`, to an
 automorphism $`\tau` of the component pairing of $`C`, the *return map*
-`RootPairing.Equiv.componentReturn σ C`. When $`\sigma` permutes the simple roots of a base $`b`, so
-does $`\tau` for the base $`b` restricted to $`C` of the component.
+{forward_lean}`RootPairing.Equiv.componentReturn σ C`. When $`\sigma` permutes the simple roots
+of a base $`b`, so does $`\tau` for the base $`b` restricted to $`C` of the component.
 
 The cycle sum $`D x = \sum_{r < c} \sigma^r x` ({forward}`RootPairing.Equiv.componentCycleSum`) is
 the map through which folding by $`\sigma` is compared with folding the component $`C` by its return

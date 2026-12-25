@@ -9,58 +9,66 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Model
 import TauCeti.Algebra.Group.Submonoid.Closure
 import TauCeti.Algebra.Group.Submonoid.Telescoping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simply connected root datum of type `Bₙ`
+# The simply connected root datum of type $`B_n`
 
 This file assembles the coordinate model of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Model` into the pinned integral root
-datum of type `Bₙ`, uniformly in the rank `n`, on the character and cocharacter lattices
-`Fin n → ℤ`. The character lattice is written in the fundamental-weight basis and the cocharacter
-lattice in the simple-coroot basis, so the `i`-th simple root is the `i`-th row of the
-Bourbaki-numbered Cartan matrix `CartanMatrix.B n` and the `i`-th simple coroot is the `i`-th
-standard basis vector.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Model` into the pinned integral
+root datum of type $`B_n`, uniformly in the rank $`n`, on the character and cocharacter lattices
+{forward_lean}`Fin n → ℤ`. The character lattice is written in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis, so the $`i`-th simple root is the $`i`-th row of the
+Bourbaki-numbered Cartan matrix {forward_lean}`CartanMatrix.B n` and the $`i`-th simple coroot is
+the $`i`-th standard basis vector.
 
 ## The enumeration
 
-The roots are indexed by `Fin (2 * n ^ 2)`, which is `TauCeti.DynkinType.numRoots (.B n)`. The
-model names a root by a signed basis vector `u` together with a cyclic offset `d`, so the raw index
-type is `Fin (2 * n) × Fin n`; the enumeration rotates the first coordinate and reverses the second
-so that the Bourbaki simple roots come first. All but the last simple root are long and the last
-one is short, so they cannot occupy a single block of a product enumeration: the rotation puts
-`α₀, …, α_{n-2}` at indices `0, …, n - 2` and sends the short `α_{n-1}` elsewhere, and a single
-transposition then brings that one to index `n - 1`.
+The roots are indexed by {forward_lean}`Fin (2 * n ^ 2)`, where $`2n^2` is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.NumberOfRoots")}`TauCeti.DynkinType.numRoots`
+evaluated at type $`B_n`. The model names a root by a signed basis vector $`u` together
+with a cyclic offset $`d`, so the raw index type is {forward_lean}`Fin (2 * n) × Fin n`; the
+enumeration rotates the first coordinate and reverses the second so that the Bourbaki simple roots
+come first. All but the last simple root are long and the last one is short, so they cannot occupy a
+single block of a product enumeration: the rotation puts $`\alpha_0, \ldots, \alpha_{n-2}` at
+indices $`0, \ldots, n - 2` and sends the short $`\alpha_{n-1}` elsewhere, and a single
+transposition then brings that one to index $`n - 1`.
 
 Only the coroots are asked to span their lattice, and only that half is recorded, in
-`TauCeti.DynkinType.corootSpan_typeBSimplyConnectedRootDatum_eq_top`. The roots span the root
-lattice, which for `0 < n` sits inside the weight lattice with index `2` (Bourbaki, Plate II); at
-`n = 0` both lattices are trivial and the two coincide. So the datum is a `RootDatum` carrying no
-`RootPairing.IsRootSystem` instance. That asymmetry is what "simply connected" means here.
+{forward}`TauCeti.DynkinType.corootSpan_typeBSimplyConnectedRootDatum_eq_top`. The roots span the
+root lattice, which for $`0 < n` sits inside the weight lattice with index $`2` (Bourbaki, Plate
+II); at $`n = 0` both lattices are trivial and the two coincide. So the datum is a {name}`RootDatum`
+carrying no {name}`RootPairing.IsRootSystem` instance. That asymmetry is what "simply connected"
+means here.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.typeBSimplyConnectedRootDatum`: the pinned root datum of type `Bₙ`.
-* `TauCeti.DynkinType.typeBSimpleIndex`: the first `n` root indices, the Bourbaki-numbered simple
-  roots.
-* `TauCeti.DynkinType.typeBSimplyConnectedBase`: the base they form.
+* {forward}`TauCeti.DynkinType.typeBSimplyConnectedRootDatum`: the pinned root datum of type $`B_n`.
+* {forward}`TauCeti.DynkinType.typeBSimpleIndex`: the first $`n` root indices, the Bourbaki-numbered
+  simple roots.
+* {forward}`TauCeti.DynkinType.typeBSimplyConnectedBase`: the base they form.
 
-Nothing here is `@[expose]`d: the datum, its enumeration and its base are used through the lemmas
-below, not by unfolding.
+Nothing here is {attr}`@[expose]`d: the datum, its enumeration and its base are used through the
+lemmas below, not by unfolding.
 
 ## Main results
 
-* `TauCeti.DynkinType.root_typeBSimpleIndex` and `TauCeti.DynkinType.coroot_typeBSimpleIndex`: the
-  `i`-th simple root is the `i`-th row of `CartanMatrix.B n` and the `i`-th simple coroot is
-  `Pi.single i 1`, which is what pins the two lattices as the weight and coroot lattices.
-* `TauCeti.DynkinType.hasCartanType_typeBSimplyConnectedRootDatum`: the pinned base has Cartan
-  type `B n`.
-* `TauCeti.DynkinType.corootSpan_typeBSimplyConnectedRootDatum_eq_top`: the coroots span the
-  cocharacter lattice, the simply connected condition.
+* {forward}`TauCeti.DynkinType.root_typeBSimpleIndex` and
+  {forward}`TauCeti.DynkinType.coroot_typeBSimpleIndex`: the $`i`-th simple root is the $`i`-th row
+  of {forward_lean}`CartanMatrix.B n` and the $`i`-th simple coroot is
+  {forward_lean}`(Pi.single i 1 : Fin n → ℤ)`, which is what pins the two lattices as the weight and
+  coroot lattices.
+* {forward}`TauCeti.DynkinType.hasCartanType_typeBSimplyConnectedRootDatum`: the pinned base has
+  Cartan type {forward_lean (ns := TauCeti.DynkinType)}`B n`.
+* {forward}`TauCeti.DynkinType.corootSpan_typeBSimplyConnectedRootDatum_eq_top`: the coroots span
+  the cocharacter lattice, the simply connected condition.
 
 ## References
 
 The coordinates and the node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
-4--6*, Plate II, and Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+4--6*, Plate II, and Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 section 12.1.
 -/
 
@@ -114,7 +122,7 @@ private lemma typeB_signedCoweight_mk_lt {a : ℕ} (h2 : a < 2 * n) (h : a < n) 
 
 /-! ## The reflection permutation on the raw index type -/
 
-/-- The reflection in the root indexed by `z`, acting on the raw index type. -/
+/-- The reflection in the root indexed by {lean}`z`, acting on the raw index type. -/
 private def typeBReflIdx (z w : Fin (2 * n) × Fin n) : Fin (2 * n) × Fin n :=
   index (reflMap z.1 (shift z.1 z.2) w.1) (reflMap z.1 (shift z.1 z.2) (shift w.1 w.2))
 
@@ -188,14 +196,15 @@ private lemma corootIdx_injective : Injective (corootIdx : Fin (2 * n) × Fin n 
 
 /-! ## The enumeration of the roots -/
 
-/-- There is room for the first `n` indices in the type `Bₙ` enumeration of `2 * n ^ 2` roots. -/
+/-- There is room for the first {lean}`n` indices in the type $`B_n` enumeration of $`2 \cdot n^2`
+roots. -/
 private lemma typeB_le_two_mul_sq (n : ℕ) : n ≤ 2 * n ^ 2 :=
   le_trans (Nat.le_self_pow (by norm_num) n) (Nat.le_mul_of_pos_left (n ^ 2) (by norm_num))
 
 private lemma typeB_lt_two_mul_sq {i : ℕ} (hi : i < n) : i < 2 * n ^ 2 :=
   lt_of_lt_of_le hi (typeB_le_two_mul_sq n)
 
-/-- The rotation of the signed basis vectors by `n - 1` steps. Composed with the reversal of the
+/-- The rotation of the signed basis vectors by $`n - 1` steps. Composed with the reversal of the
 offsets it moves the long simple roots to the front of the enumeration. -/
 private def typeBRot (n : ℕ) : Equiv.Perm (Fin (2 * n)) where
   toFun u := ⟨if (u : ℕ) + (n - 1) < 2 * n then (u : ℕ) + (n - 1) else (u : ℕ) + (n - 1) - 2 * n,
@@ -226,29 +235,30 @@ private lemma coe_typeBEnum₀ {a b : ℕ} (ha : a < 2 * n) (hb : b < n) :
       (if a + (n - 1) < 2 * n then a + (n - 1) else a + (n - 1) - 2 * n) +
         2 * n * (n - (b + 1)) := (rfl)
 
-/-- The raw index of the short simple root `α_{n-1} = e_{n-1}`. -/
+/-- The raw index of the short simple root $`\alpha_{n-1} = e_{n-1}`. -/
 private def typeBShortPair (n : ℕ) (h : 0 < n) : Fin (2 * n) × Fin n :=
   (⟨n - 1, by omega⟩, ⟨0, h⟩)
 
-/-- The transposition bringing the short simple root to index `n - 1`. -/
+/-- The transposition bringing the short simple root to index $`n - 1`. -/
 private def typeBSwapLast (n : ℕ) : Equiv.Perm (Fin (2 * n ^ 2)) :=
   if h : 0 < n then
     Equiv.swap (⟨n - 1, typeB_lt_two_mul_sq (by omega)⟩ : Fin (2 * n ^ 2))
       (typeBEnum₀ n (typeBShortPair n h))
   else Equiv.refl _
 
-/-- The pinned enumeration of the roots of type `Bₙ` by `Fin (2 * n ^ 2)`, arranged so that the
-Bourbaki simple roots occupy the first `n` indices. -/
+/-- The pinned enumeration of the roots of type $`B_n` by {lean}`Fin (2 * n ^ 2)`, arranged so that
+the Bourbaki simple roots occupy the first {lean}`n` indices. -/
 private def typeBEnum (n : ℕ) : Fin (2 * n) × Fin n ≃ Fin (2 * n ^ 2) :=
   (typeBEnum₀ n).trans (typeBSwapLast n)
 
-/-- The raw index of the `i`-th Bourbaki simple root: the short root `e_{n-1}` at the last node,
-and the pair `{-e_{i+1}, e_i}` otherwise. -/
+/-- The raw index of the {lean}`i`-th Bourbaki simple root: the short root $`e_{n-1}` at the last
+node, and the pair $`\{-e_{i+1}, e_i\}` otherwise. -/
 private def typeBSimplePair (i : Fin n) : Fin (2 * n) × Fin n :=
   if h : (i : ℕ) + 1 = n then typeBShortPair n (by have := i.isLt; omega)
   else (⟨n + (i : ℕ) + 1, by have := i.isLt; omega⟩, ⟨n - 1, by have := i.isLt; omega⟩)
 
-/-- The `i`-th simple root of type `Bₙ` sits at root index `i`, the Bourbaki node `i + 1`. -/
+/-- The {lean}`i`-th simple root of type $`B_n` sits at root index {lean}`i`, the Bourbaki node
+$`i + 1`. -/
 def typeBSimpleIndex (n : ℕ) (i : Fin n) : Fin (2 * n ^ 2) :=
   Fin.castLE (typeB_le_two_mul_sq n) i
 
@@ -296,7 +306,7 @@ private lemma typeBEnum_symm_typeBSimpleIndex (i : Fin n) :
 
 /-! ## The root datum -/
 
-/-- The reflection in the root at index `k`, transported to the enumerated index type. -/
+/-- The reflection in the root at index {lean}`k`, transported to the enumerated index type. -/
 private def typeBReflPerm (n : ℕ) (k : Fin (2 * n ^ 2)) : Equiv.Perm (Fin (2 * n ^ 2)) :=
   ((typeBEnum n).symm.trans
     (Involutive.toPerm _ (typeBReflIdx_involutive ((typeBEnum n).symm k)))).trans (typeBEnum n)
@@ -327,12 +337,12 @@ private lemma rootIdx_dotProduct_corootIdx (z : Fin (2 * n) × Fin n) :
   rw [rootIdx_def, corootIdx_def]
   exact rootOfPair_dotProduct_corootOfPair (isPair_shift z.1 z.2)
 
-/-- The pinned simply connected root datum of type `Bₙ`.
+/-- The pinned simply connected root datum of type $`B_n`.
 
-Both lattices are `Fin n → ℤ`: the character lattice in the fundamental-weight basis and the
-cocharacter lattice in the simple-coroot basis. The `2 * n ^ 2` roots are the classical
-`± e_a ± e_b` and `± e_a`, enumerated with the simple roots first; see
-`TauCeti.DynkinType.root_typeBSimpleIndex`. -/
+Both lattices are {lean}`Fin n → ℤ`: the character lattice in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis. The $`2 \cdot n^2` roots are the classical
+$`\pm e_a \pm e_b` and $`\pm e_a`, enumerated with the simple roots first; see
+{forward}`TauCeti.DynkinType.root_typeBSimpleIndex`. -/
 def typeBSimplyConnectedRootDatum (n : ℕ) :
     RootDatum (Fin (2 * n ^ 2)) (Fin n → ℤ) (Fin n → ℤ) where
   toLinearMap := dotProductBilin ℤ ℤ
@@ -361,7 +371,7 @@ private lemma pairing_typeBSimplyConnectedRootDatum (k l : Fin (2 * n ^ 2)) :
       (typeBSimplyConnectedRootDatum n).root k ⬝ᵥ (typeBSimplyConnectedRootDatum n).coroot l :=
   (rfl)
 
-/-- Every Cartan integer between roots of the pinned type `B` datum has absolute value at most
+/-- Every Cartan integer between roots of the pinned type {name}`B` datum has absolute value at most
 two. -/
 theorem abs_pairing_typeBSimplyConnectedRootDatum_le_two (k l : Fin (2 * n ^ 2)) :
     |(typeBSimplyConnectedRootDatum n).pairing k l| ≤ 2 := by
@@ -374,7 +384,7 @@ theorem abs_pairing_typeBSimplyConnectedRootDatum_le_two (k l : Fin (2 * n ^ 2))
     (q := shift ((typeBEnum n).symm l).1 ((typeBEnum n).symm l).2)
     (isPair_shift _ _) (isPair_shift _ _)
 
-/-- The roots of the pinned type `Bₙ` datum are exactly the roots constructed from admissible
+/-- The roots of the pinned type $`B_n` datum are exactly the roots constructed from admissible
 unordered pairs of signed basis vectors. -/
 theorem mem_range_root_typeBSimplyConnectedRootDatum_iff {x : Fin n → ℤ} :
     x ∈ range (typeBSimplyConnectedRootDatum n).root ↔
@@ -388,7 +398,7 @@ theorem mem_range_root_typeBSimplyConnectedRootDatum_iff {x : Fin n → ℤ} :
     refine ⟨typeBEnum n (index u v), ?_⟩
     rw [root_typeBSimplyConnectedRootDatum, Equiv.symm_apply_apply, rootIdx_index huv]
 
-/-- The coroots of the pinned type `Bₙ` datum are exactly the coroots constructed from admissible
+/-- The coroots of the pinned type $`B_n` datum are exactly the coroots constructed from admissible
 unordered pairs of signed basis vectors. -/
 theorem mem_range_coroot_typeBSimplyConnectedRootDatum_iff {x : Fin n → ℤ} :
     x ∈ range (typeBSimplyConnectedRootDatum n).coroot ↔
@@ -404,8 +414,8 @@ theorem mem_range_coroot_typeBSimplyConnectedRootDatum_iff {x : Fin n → ℤ} :
 
 /-! ## The simple roots and coroots -/
 
-/-- The character coordinates of the `i`-th simple root, in the uniform form
-`weight n i - weight n (i + 1)`, the second summand vanishing at the last node. -/
+/-- The character coordinates of the {lean}`i`-th simple root, in the uniform form
+{lean}`weight n i - weight n (i + 1)`, the second summand vanishing at the last node. -/
 private lemma rootIdx_typeBSimplePair (i : Fin n) :
     rootIdx (typeBSimplePair i) = weight n (i : ℕ) - weight n ((i : ℕ) + 1) := by
   have hi := i.isLt
@@ -430,18 +440,18 @@ private lemma rootIdx_typeBSimplePair (i : Fin n) :
       show n + (i : ℕ) + 1 - n = (i : ℕ) + 1 by omega]
     abel
 
-/-- In the fundamental-weight basis, the `i`-th simple root of the pinned type `Bₙ` datum is the
-classical `e_i - e_{i+1}`, written `weight n i - weight n (i + 1)`; the second summand vanishes at
-the last node, where the simple root is the short root `e_{n-1}`. -/
+/-- In the fundamental-weight basis, the {lean}`i`-th simple root of the pinned type $`B_n` datum is
+the classical $`e_i - e_{i+1}`, written {lean}`weight n i - weight n (i + 1)`; the second summand
+vanishes at the last node, where the simple root is the short root $`e_{n-1}`. -/
 theorem root_typeBSimpleIndex_eq_sub (i : Fin n) :
     (typeBSimplyConnectedRootDatum n).root (typeBSimpleIndex n i) =
       weight n (i : ℕ) - weight n ((i : ℕ) + 1) := by
   rw [root_typeBSimplyConnectedRootDatum, typeBEnum_symm_typeBSimpleIndex,
     rootIdx_typeBSimplePair]
 
-/-- **The simple roots are the rows of the Cartan matrix.** In the fundamental-weight basis the
-`i`-th simple root of the pinned type `Bₙ` datum is the `i`-th row of `CartanMatrix.B n`, which is
-what pins the character lattice as the weight lattice. -/
+/-- *The simple roots are the rows of the Cartan matrix.* In the fundamental-weight basis the
+{lean}`i`-th simple root of the pinned type $`B_n` datum is the {lean}`i`-th row of
+{lean}`CartanMatrix.B n`, which is what pins the character lattice as the weight lattice. -/
 @[simp] theorem root_typeBSimpleIndex (i : Fin n) :
     (typeBSimplyConnectedRootDatum n).root (typeBSimpleIndex n i) =
       fun k => CartanMatrix.B n i k := by
@@ -452,7 +462,7 @@ what pins the character lattice as the weight lattice. -/
   simp only [weight_apply, Pi.sub_apply, CartanMatrix.B, Matrix.of_apply, Fin.ext_iff]
   split_ifs <;> omega
 
-/-- **The simple coroots are the standard basis.** This is what pins the cocharacter lattice as the
+/-- *The simple coroots are the standard basis.* This is what pins the cocharacter lattice as the
 coroot lattice, so that the datum is the simply connected one. -/
 @[simp] theorem coroot_typeBSimpleIndex (i : Fin n) :
     (typeBSimplyConnectedRootDatum n).coroot (typeBSimpleIndex n i) = Pi.single i 1 := by
@@ -485,8 +495,8 @@ coroot lattice, so that the datum is the simply connected one. -/
 
 /-! ## The pinned base -/
 
-/-- The covector dual to the simple roots, up to the factor `2`: the simple-coroot coordinates of
-`2 (e₀ + ⋯ + e_j)`. -/
+/-- The covector dual to the simple roots, up to the factor $`2`: the simple-coroot coordinates of
+$`2 (e_0 + \cdots + e_j)`. -/
 private def typeBDualVec (n j : ℕ) : Fin n → ℤ := ∑ b ∈ Finset.range (j + 1), coweight n b
 
 private lemma weight_dotProduct_typeBDualVec {a j : ℕ} (ha : a < n) :
@@ -519,7 +529,7 @@ private lemma linearIndependent_typeBSimpleRoot (n : ℕ) :
     (fun i => by rw [typeBSimpleRoot_dotProduct_typeBDualVec]; simp)
     (fun i j hij => by rw [typeBSimpleRoot_dotProduct_typeBDualVec]; simp [hij])
 
-/-- The support of the pinned base of type `Bₙ`: the first `n` root indices. -/
+/-- The support of the pinned base of type $`B_n`: the first {lean}`n` root indices. -/
 private abbrev typeBSimpleSupport (n : ℕ) : Finset (Fin (2 * n ^ 2)) :=
   simpleSupport (typeBSimpleIndex_injective (n := n))
 
@@ -611,8 +621,8 @@ private lemma typeB_corootOfPair_nonpos_of_sgn_eq_one_of_sgn_eq_neg_one_of_axis_
   · rw [corootOfPair_apply_of_ne hj, hsu, hsv]
     split_ifs <;> omega
 
-/-- Every root of the pinned type `Bₙ` datum is, up to sign, an `ℕ`-combination of the simple
-roots. -/
+/-- Every root of the pinned type $`B_n` datum is, up to sign, an $`\mathbb{N}`-combination of the
+simple roots. -/
 private lemma typeB_root_mem_or_neg_mem (k : Fin (2 * n ^ 2)) :
     (typeBSimplyConnectedRootDatum n).root k ∈
         AddSubmonoid.closure ((typeBSimplyConnectedRootDatum n).root ''
@@ -651,8 +661,8 @@ private lemma typeB_root_mem_or_neg_mem (k : Fin (2 * n ^ 2)) :
         (by simp [sgn_opp, hsu])
         (by simp [sgn_opp, hsv])
 
-/-- Every coroot of the pinned type `Bₙ` datum is, up to sign, an `ℕ`-combination of the simple
-coroots. -/
+/-- Every coroot of the pinned type $`B_n` datum is, up to sign, an $`\mathbb{N}`-combination of the
+simple coroots. -/
 private lemma typeB_coroot_mem_or_neg_mem (k : Fin (2 * n ^ 2)) :
     (typeBSimplyConnectedRootDatum n).coroot k ∈
         AddSubmonoid.closure ((typeBSimplyConnectedRootDatum n).coroot ''
@@ -685,8 +695,8 @@ private lemma typeB_coroot_mem_or_neg_mem (k : Fin (2 * n ^ 2)) :
   · exact Or.inr (typeB_mem_closure_single fun j =>
       neg_nonneg.mpr (typeB_corootOfPair_nonpos_of_sgn_eq_neg_one hsu hsv j))
 
-/-- The Bourbaki-numbered base of the pinned simply connected root datum of type `Bₙ`. Its support
-is the set of the first `n` root indices, carrying the simple roots in Bourbaki order. -/
+/-- The Bourbaki-numbered base of the pinned simply connected root datum of type $`B_n`. Its support
+is the set of the first {lean}`n` root indices, carrying the simple roots in Bourbaki order. -/
 def typeBSimplyConnectedBase (n : ℕ) : (typeBSimplyConnectedRootDatum n).Base where
   support := typeBSimpleSupport n
   linearIndepOn_root :=
@@ -705,32 +715,32 @@ def typeBSimplyConnectedBase (n : ℕ) : (typeBSimplyConnectedRootDatum n).Base 
   root_mem_or_neg_mem := typeB_root_mem_or_neg_mem
   coroot_mem_or_neg_mem := typeB_coroot_mem_or_neg_mem
 
-/-- Membership in the pinned base support is exactly membership among the first `n` root
+/-- Membership in the pinned base support is exactly membership among the first {lean}`n` root
 indices. -/
 @[simp] theorem mem_typeBSimplyConnectedBase_support {k : Fin (2 * n ^ 2)} :
     k ∈ (typeBSimplyConnectedBase n).support ↔ (k : ℕ) < n :=
   mem_typeBSimpleSupport
 
 /-- The pairing of two Bourbaki-indexed simple roots and coroots is the corresponding entry of
-the type-`B` Cartan matrix. -/
+the type-{name}`B` Cartan matrix. -/
 @[simp] lemma pairing_typeBSimpleIndex (i j : Fin n) :
     (typeBSimplyConnectedRootDatum n).pairing (typeBSimpleIndex n i) (typeBSimpleIndex n j) =
       CartanMatrix.B n i j := by
   rw [pairing_typeBSimplyConnectedRootDatum, root_typeBSimpleIndex, coroot_typeBSimpleIndex,
     dotProduct_single, mul_one]
 
-/-- **The pinned datum of type `Bₙ` has Cartan type `B n`.** Its Bourbaki-numbered base realizes
-the standard Cartan matrix `CartanMatrix.B n`, with the node numbering of
-`TauCeti.DynkinType`. -/
+/-- *The pinned datum of type $`B_n` has Cartan type {lean}`B n`.* Its Bourbaki-numbered base
+realizes the standard Cartan matrix {lean}`CartanMatrix.B n`, with the node numbering of
+{name}`TauCeti.DynkinType`. -/
 theorem hasCartanType_typeBSimplyConnectedRootDatum (n : ℕ) :
     HasCartanType (typeBSimplyConnectedRootDatum n) (typeBSimplyConnectedBase n) (.B n) :=
   hasCartanType_of_pairing_eq (typeBSimpleIndex_injective (n := n)) rfl fun i j =>
     (pairing_typeBSimpleIndex i j).trans (by simp)
 
-/-- **The coroots of the pinned type `Bₙ` datum span the cocharacter lattice.** This is the simply
+/-- *The coroots of the pinned type $`B_n` datum span the cocharacter lattice.* This is the simply
 connected lattice condition required by the pinned Chevalley--Demazure construction. Its
-counterpart for the roots is deliberately absent: they span the root lattice, which for `0 < n`
-sits inside the weight lattice with index `2` (Bourbaki, Plate II), the degenerate rank `n = 0`
+counterpart for the roots is deliberately absent: they span the root lattice, which for $`0 < n`
+sits inside the weight lattice with index $`2` (Bourbaki, Plate II), the degenerate rank $`n = 0`
 being the only case where the two lattices agree. -/
 theorem corootSpan_typeBSimplyConnectedRootDatum_eq_top (n : ℕ) :
     (typeBSimplyConnectedRootDatum n).corootSpan ℤ = ⊤ :=

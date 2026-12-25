@@ -11,93 +11,103 @@ public import TauCeti.Algebra.Lie.Basis.Reindex
 import TauCeti.Algebra.Lie.Weights.Automorphism
 public import TauCeti.LinearAlgebra.RootSystem.GeckConstruction.ChevalleyInvolution
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned split Lie algebra of a Dynkin type
 
-`TauCeti.DynkinType.simplyConnectedRootDatum` pins one integral root datum per valid Dynkin type,
-and `TauCeti.DynkinType.rationalRootSystem` reads it as a root system over `ℚ`. This file feeds
-that root system to Geck's construction and names the resulting Lie algebra:
-`TauCeti.DynkinType.lieAlgebra` is a Lie subalgebra of the square matrices indexed by one
-coordinate per element of the pinned base support and one per root, spanned by the explicit
-matrices Geck writes down from the root data. The base support is identified with the Bourbaki
-nodes below. No existence theorem is invoked: every element of the carrier traces back to the
-pinned root tables.
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` pins one integral root datum per valid Dynkin
+type, and {name}`TauCeti.DynkinType.rationalRootSystem` reads it as a root system over
+$`\mathbb{Q}`. This file feeds that root system to Geck's construction and names the resulting Lie
+algebra: {forward}`TauCeti.DynkinType.lieAlgebra` is a Lie subalgebra of the square matrices indexed
+by one coordinate per element of the pinned base support and one per root, spanned by the explicit
+matrices Geck writes down from the root data. The base support is identified with the Bourbaki nodes
+below. No existence theorem is invoked: every element of the carrier traces back to the pinned root
+tables.
 
 The two hypotheses Geck's construction needs beyond a root system, reducedness and irreducibility,
-are supplied by `TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/Rational.lean`, so what
-remains here is the numbering. Geck indexes his generators by the support of a base, which is a
+are supplied by {module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational`, so
+what remains here is the numbering. Geck indexes his generators by the support of a base, which is a
 subtype of the root index type, whereas the conventions a consumer states — which node is long,
-which pair of nodes a diagram automorphism exchanges — are stated against `Fin t.rank` in the
-Bourbaki numbering. `TauCeti.DynkinType.lieBasis` is therefore Geck's basis renumbered along
-`TauCeti.DynkinType.simpleSupportEquiv`, and its Cartan matrix is then literally
-`TauCeti.DynkinType.cartanMatrix`, not a reindexed copy of it that would have to be compared with
-the pinned one.
+which pair of nodes a diagram automorphism exchanges — are stated against
+{forward_lean (ns := TauCeti)}`Fin (DynkinType.rank t)` in the Bourbaki numbering.
+{forward}`TauCeti.DynkinType.lieBasis` is therefore Geck's basis renumbered along
+{name}`TauCeti.DynkinType.simpleSupportEquiv`, and its Cartan matrix is then literally
+{name}`TauCeti.DynkinType.cartanMatrix`, not a reindexed copy of it that would have to be compared
+with the pinned one.
 
 Nothing is claimed here about the Lie algebra beyond the relations carried by a
-`LieAlgebra.Basis`. In particular it is not asserted to be semisimple: Mathlib derives that from
-Geck's construction over an algebraically closed field, and `ℚ` is not one. The Cartan subalgebra
-is a Cartan subalgebra, which is what the basis does give, and the one fact a Chevalley--Demazure
-construction consumes next that the basis does not already carry is recorded: the generators `e`
-and `f` are nilpotent as matrices. Their generation of the whole Lie algebra is exposed as
-`TauCeti.DynkinType.lieSpan_lieBasis_e_union_f_eq_top`.
+{name}`LieAlgebra.Basis`. In particular it is not asserted to be semisimple: Mathlib derives that
+from Geck's construction over an algebraically closed field, and $`\mathbb{Q}` is not one. The
+Cartan subalgebra is a Cartan subalgebra, which is what the basis does give, and the one fact a
+Chevalley--Demazure construction consumes next that the basis does not already carry is recorded:
+the generators $`e` and $`f` are nilpotent as matrices. Their generation of the whole Lie algebra is
+exposed as {forward}`TauCeti.DynkinType.lieSpan_lieBasis_e_union_f_eq_top`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.GeckIndex`: the index set of the matrices, one coordinate per element of the
-  pinned base support and one per root.
-* `TauCeti.DynkinType.geckDim`: the number of Geck coordinates.
-* `TauCeti.DynkinType.lieAlgebra`: the split Lie algebra of a valid Dynkin type.
-* `TauCeti.DynkinType.cartanSubalgebra`: its distinguished Cartan subalgebra.
-* `TauCeti.DynkinType.lieBasis`: its Chevalley generators, numbered by Bourbaki node.
-* `TauCeti.DynkinType.geckLieEquiv`: the identification of the named carrier with Geck's, as an
-  equivalence of Lie algebras.
-* `TauCeti.DynkinType.chevalleyInvolution`: its signed Chevalley involution.
+* {forward}`TauCeti.DynkinType.GeckIndex`: the index set of the matrices, one coordinate per element
+  of the pinned base support and one per root.
+* {forward}`TauCeti.DynkinType.geckDim`: the number of Geck coordinates.
+* {forward}`TauCeti.DynkinType.lieAlgebra`: the split Lie algebra of a valid Dynkin type.
+* {forward}`TauCeti.DynkinType.cartanSubalgebra`: its distinguished Cartan subalgebra.
+* {forward}`TauCeti.DynkinType.lieBasis`: its Chevalley generators, numbered by Bourbaki node.
+* {forward}`TauCeti.DynkinType.geckLieEquiv`: the identification of the named carrier with Geck's,
+  as an equivalence of Lie algebras.
+* {forward}`TauCeti.DynkinType.chevalleyInvolution`: its signed Chevalley involution.
 
 ## Main results
 
-* `TauCeti.DynkinType.lieBasis_A_eq`: the Cartan matrix of the basis is the pinned Cartan matrix of
-  the Dynkin type.
-* `TauCeti.DynkinType.geckDim_eq_rank_add_numRoots`: the Geck dimension is the rank plus the number
-  of roots.
-* `TauCeti.DynkinType.coe_lieBasis_h`, `coe_lieBasis_e`, and `coe_lieBasis_f`: each generator is
-  the explicit matrix Geck attaches to the corresponding simple root.
-* `TauCeti.DynkinType.lie_lieBasis_h_e` and `TauCeti.DynkinType.lie_lieBasis_h_f`: the two
-  relations that mention the Cartan matrix, read against the pinned numbering.
-* `TauCeti.DynkinType.lieSpan_lieBasis_e_union_f_eq_top`: the raising and lowering generators
-  span the pinned Lie algebra.
-* `TauCeti.DynkinType.lieHom_ext` and `TauCeti.DynkinType.lieEquiv_ext`: Lie homomorphisms and
-  equivalences out of the pinned Lie algebra agreeing on the raising and lowering generators are
-  equal.
-* `TauCeti.DynkinType.isNilpotent_coe_lieBasis_e` and
-  `TauCeti.DynkinType.isNilpotent_coe_lieBasis_f`: the raising and lowering generators are
+* {forward}`TauCeti.DynkinType.lieBasis_A_eq`: the Cartan matrix of the basis is the pinned Cartan
+  matrix of the Dynkin type.
+* {forward}`TauCeti.DynkinType.geckDim_eq_rank_add_numRoots`: the Geck dimension is the rank plus
+  the number of roots.
+* {forward}`TauCeti.DynkinType.coe_lieBasis_h`,
+  {forward (full := TauCeti.DynkinType.coe_lieBasis_e)}`coe_lieBasis_e`, and
+  {forward (full := TauCeti.DynkinType.coe_lieBasis_f)}`coe_lieBasis_f`: each generator is the
+  explicit matrix Geck attaches to the corresponding simple root.
+* {forward}`TauCeti.DynkinType.lie_lieBasis_h_e` and {forward}`TauCeti.DynkinType.lie_lieBasis_h_f`:
+  the two relations that mention the Cartan matrix, read against the pinned numbering.
+* {forward}`TauCeti.DynkinType.lieSpan_lieBasis_e_union_f_eq_top`: the raising and lowering
+  generators span the pinned Lie algebra.
+* {forward}`TauCeti.DynkinType.lieHom_ext` and {forward}`TauCeti.DynkinType.lieEquiv_ext`: Lie
+  homomorphisms and equivalences out of the pinned Lie algebra agreeing on the raising and lowering
+  generators are equal.
+* {forward}`TauCeti.DynkinType.isNilpotent_coe_lieBasis_e` and
+  {forward}`TauCeti.DynkinType.isNilpotent_coe_lieBasis_f`: the raising and lowering generators are
   nilpotent matrices.
-* `TauCeti.DynkinType.finrank_cartanSubalgebra`: the Cartan subalgebra has dimension `t.rank`.
-* `TauCeti.DynkinType.coe_geckLieEquiv` and `TauCeti.DynkinType.coe_geckLieEquiv_symm`: the
-  identification with Geck's carrier does not move the underlying matrix.
-* `TauCeti.DynkinType.geckLieEquiv_chevalleyInvolution`: the involution is Geck's, read through
-  that identification.
-* `TauCeti.DynkinType.chevalleyInvolution_lieBasis_h`,
-  `TauCeti.DynkinType.chevalleyInvolution_lieBasis_e` and
-  `TauCeti.DynkinType.chevalleyInvolution_lieBasis_f`: the involution on the numbered generators.
-* `TauCeti.DynkinType.chevalleyInvolution_cartan`: the involution acts by negation on the entire
-  distinguished Cartan subalgebra.
-* `TauCeti.DynkinType.map_rootSpace_chevalleyInvolution`: it exchanges the root spaces indexed by
-  opposite Cartan functionals.
+* {forward}`TauCeti.DynkinType.finrank_cartanSubalgebra`: the Cartan subalgebra has dimension
+  {forward_lean (ns := TauCeti)}`DynkinType.rank t`.
+* {forward}`TauCeti.DynkinType.coe_geckLieEquiv` and
+  {forward}`TauCeti.DynkinType.coe_geckLieEquiv_symm`: the identification with Geck's carrier does
+  not move the underlying matrix.
+* {forward}`TauCeti.DynkinType.geckLieEquiv_chevalleyInvolution`: the involution is Geck's, read
+  through that identification.
+* {forward}`TauCeti.DynkinType.chevalleyInvolution_lieBasis_h`,
+  {forward}`TauCeti.DynkinType.chevalleyInvolution_lieBasis_e` and
+  {forward}`TauCeti.DynkinType.chevalleyInvolution_lieBasis_f`: the involution on the numbered
+  generators.
+* {forward}`TauCeti.DynkinType.chevalleyInvolution_cartan`: the involution acts by negation on the
+  entire distinguished Cartan subalgebra.
+* {forward}`TauCeti.DynkinType.map_rootSpace_chevalleyInvolution`: it exchanges the root spaces
+  indexed by opposite Cartan functionals.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates I--IX, for the numbering.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2, for the Chevalley basis of a split semisimple
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates I--IX, for the numbering.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2, for the Chevalley basis of a split semisimple
   Lie algebra.
 
-Chevalley's construction builds the split reductive group scheme over `ℤ` with root datum
-`DynkinType.simplyConnectedRootDatum` from a Chevalley basis and the Kostant `ℤ`-form of the
-enveloping algebra; the group scheme itself is not formalised here. This file supplies the Lie
-algebra and the numbered Chevalley generators that the Kostant `ℤ`-form of
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/` is formed from.
+Chevalley's construction builds the split reductive group scheme over $`\mathbb{Z}` with root datum
+{name (full := TauCeti.DynkinType.simplyConnectedRootDatum)}`DynkinType.simplyConnectedRootDatum`
+from a Chevalley basis and the Kostant $`\mathbb{Z}`-form of the enveloping algebra; the group
+scheme itself is not formalised here. This file supplies the Lie algebra and the numbered Chevalley
+generators that the Kostant $`\mathbb{Z}`-form of the
+TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/ directory is formed from.
 -/
 
 public section
@@ -116,7 +126,7 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-- The index set of the matrices realizing the pinned Lie algebra: one coordinate for each
 element of the pinned base support and one for each root of the pinned root system. The former is
-identified with the Bourbaki nodes by `TauCeti.DynkinType.simpleSupportEquiv`. -/
+identified with the Bourbaki nodes by {name}`TauCeti.DynkinType.simpleSupportEquiv`. -/
 abbrev GeckIndex : Type := (t.rationalBase ht).support ⊕ Fin t.numRoots
 
 /-- The number of Geck coordinates. -/
@@ -127,9 +137,10 @@ theorem geckDim_eq_rank_add_numRoots : t.geckDim ht = t.rank + t.numRoots := by
   rw [geckDim, Fintype.card_sum, Fintype.card_fin,
     Fintype.card_congr (t.simpleSupportEquiv ht).symm, Fintype.card_fin]
 
-/-- **The split Lie algebra of a valid Dynkin type.** This is Geck's construction applied to the
-pinned rational root system: the Lie subalgebra of `GeckIndex`-indexed matrices generated by the
-explicit matrices `RootPairing.GeckConstruction.h`, `e` and `f` attached to the simple roots. -/
+/-- *The split Lie algebra of a valid Dynkin type.* This is Geck's construction applied to the
+pinned rational root system: the Lie subalgebra of {name}`GeckIndex`-indexed matrices generated by
+the explicit matrices {name}`RootPairing.GeckConstruction.h`, {name}`e` and {name}`f` attached to
+the simple roots. -/
 def lieAlgebra : LieSubalgebra ℚ (Matrix (t.GeckIndex ht) (t.GeckIndex ht) ℚ) :=
   RootPairing.GeckConstruction.lieAlgebra (t.rationalBase ht)
 
@@ -137,7 +148,7 @@ def lieAlgebra : LieSubalgebra ℚ (Matrix (t.GeckIndex ht) (t.GeckIndex ht) ℚ
 @[simp] theorem lieAlgebra_def :
     t.lieAlgebra ht = RootPairing.GeckConstruction.lieAlgebra (t.rationalBase ht) := (rfl)
 
-/-- The distinguished Cartan subalgebra of `TauCeti.DynkinType.lieAlgebra`, spanned by the
+/-- The distinguished Cartan subalgebra of {name}`TauCeti.DynkinType.lieAlgebra`, spanned by the
 diagonal matrices attached to the simple coroots. -/
 def cartanSubalgebra : LieSubalgebra ℚ (t.lieAlgebra ht) :=
   RootPairing.GeckConstruction.cartanSubalgebra' (t.rationalBase ht)
@@ -148,9 +159,9 @@ def cartanSubalgebra : LieSubalgebra ℚ (t.lieAlgebra ht) :=
       (RootPairing.GeckConstruction.cartanSubalgebra (t.rationalBase ht)).comap
         (t.lieAlgebra ht).incl := (rfl)
 
-/-- **The Chevalley generators of the pinned Lie algebra, numbered by Bourbaki node.** This is
+/-- *The Chevalley generators of the pinned Lie algebra, numbered by Bourbaki node.* This is
 Geck's basis, whose nodes are the support of the pinned base, renumbered along
-`TauCeti.DynkinType.simpleSupportEquiv`. -/
+{name}`TauCeti.DynkinType.simpleSupportEquiv`. -/
 def lieBasis : LieAlgebra.Basis (Fin t.rank) (t.cartanSubalgebra ht) :=
   (RootPairing.GeckConstruction.basis (t.rationalBase ht)).reindex (t.simpleSupportEquiv ht).symm
 
@@ -191,8 +202,8 @@ theorem lieSpan_lieBasis_e_union_f_eq_top :
   (t.lieBasis ht).span_ef
 
 variable {t} in
-/-- **A Lie homomorphism out of the pinned Lie algebra is determined by its values on the raising
-and lowering generators.** -/
+/-- *A Lie homomorphism out of the pinned Lie algebra is determined by its values on the raising
+and lowering generators.* -/
 theorem lieHom_ext {L : Type*} [LieRing L] [LieAlgebra ℚ L] {g₁ g₂ : t.lieAlgebra ht →ₗ⁅ℚ⁆ L}
     (he : ∀ i, g₁ ((t.lieBasis ht).e i) = g₂ ((t.lieBasis ht).e i))
     (hf : ∀ i, g₁ ((t.lieBasis ht).f i) = g₂ ((t.lieBasis ht).f i)) : g₁ = g₂ := by
@@ -209,8 +220,8 @@ theorem lieHom_ext {L : Type*} [LieRing L] [LieAlgebra ℚ L] {g₁ g₂ : t.lie
   | lie _ _ _ _ h₁ h₂ => rw [LieHom.map_lie, LieHom.map_lie, h₁, h₂]
 
 variable {t} in
-/-- **A Lie equivalence out of the pinned Lie algebra is determined by its values on the raising and
-lowering generators**, the equivalence form of `TauCeti.DynkinType.lieHom_ext`. -/
+/-- *A Lie equivalence out of the pinned Lie algebra is determined by its values on the raising and
+lowering generators*, the equivalence form of {name}`TauCeti.DynkinType.lieHom_ext`. -/
 theorem lieEquiv_ext {L : Type*} [LieRing L] [LieAlgebra ℚ L] {e₁ e₂ : t.lieAlgebra ht ≃ₗ⁅ℚ⁆ L}
     (he : ∀ i, e₁ ((t.lieBasis ht).e i) = e₂ ((t.lieBasis ht).e i))
     (hf : ∀ i, e₁ ((t.lieBasis ht).f i) = e₂ ((t.lieBasis ht).f i)) : e₁ = e₂ :=
@@ -218,8 +229,8 @@ theorem lieEquiv_ext {L : Type*} [LieRing L] [LieAlgebra ℚ L] {e₁ e₂ : t.l
 
 /-! ## The pinned Cartan matrix and the relations -/
 
-/-- **The Cartan matrix of the pinned Chevalley generators is the Cartan matrix of the Dynkin
-type**, in the Bourbaki numbering. -/
+/-- *The Cartan matrix of the pinned Chevalley generators is the Cartan matrix of the Dynkin
+type*, in the Bourbaki numbering. -/
 @[simp] theorem lieBasis_A_eq : (t.lieBasis ht).A = t.cartanMatrix := by
   ext i j
   rw [lieBasis, LieAlgebra.Basis.reindex_A, Matrix.submatrix_apply, Equiv.symm_symm,
@@ -261,18 +272,18 @@ instance instIsCartanSubalgebraCartanSubalgebra : (t.cartanSubalgebra ht).IsCart
 def cartanBasis : Module.Basis (Fin t.rank) ℚ (t.cartanSubalgebra ht) :=
   (t.lieBasis ht).cartanBasis
 
-/-- The `i`-th vector of that basis is the `i`-th Cartan generator. -/
+/-- The {lean}`i`-th vector of that basis is the {lean}`i`-th Cartan generator. -/
 @[simp] theorem coe_cartanBasis (i : Fin t.rank) :
     (t.cartanBasis ht i : t.lieAlgebra ht) = (t.lieBasis ht).h i := by simp [cartanBasis]
 
-/-- **The Cartan subalgebra has dimension the rank of the Dynkin diagram.** -/
+/-- *The Cartan subalgebra has dimension the rank of the Dynkin diagram.* -/
 theorem finrank_cartanSubalgebra : Module.finrank ℚ (t.cartanSubalgebra ht) = t.rank := by
   simpa using (t.lieBasis ht).finrank_cartan
 
 /-! ## The Chevalley involution -/
 
 /-- The pinned Lie algebra and Geck's construction on the pinned rational base are the same
-subalgebra of matrices, `TauCeti.DynkinType.lieAlgebra_def`; this is that identification as an
+subalgebra of matrices, {name}`TauCeti.DynkinType.lieAlgebra_def`; this is that identification as an
 equivalence of Lie algebras. It carries Geck's automorphisms over to the named carrier without
 unfolding it. -/
 def geckLieEquiv :
@@ -290,10 +301,10 @@ def geckLieEquiv :
     ((t.geckLieEquiv ht).symm x : Matrix (t.GeckIndex ht) (t.GeckIndex ht) ℚ) = x :=
   (rfl)
 
-/-- **The Chevalley involution of the pinned split Lie algebra**: the automorphism
-`hᵢ ↦ -hᵢ`, `eᵢ ↦ -fᵢ`, `fᵢ ↦ -eᵢ` of `TauCeti.DynkinType.lieAlgebra`. It is
-`TauCeti.geckChevalleyInvolution` of the pinned rational base, read against the Bourbaki
-numbering. -/
+/-- *The Chevalley involution of the pinned split Lie algebra*: the automorphism
+$`h_i \mapsto -h_i`, $`e_i \mapsto -f_i`, $`f_i \mapsto -e_i` of
+{name}`TauCeti.DynkinType.lieAlgebra`. It is {name}`TauCeti.geckChevalleyInvolution` of the pinned
+rational base, read against the Bourbaki numbering. -/
 def chevalleyInvolution : t.lieAlgebra ht ≃ₗ⁅ℚ⁆ t.lieAlgebra ht :=
   ((t.geckLieEquiv ht).trans (geckChevalleyInvolution (t.rationalBase ht))).trans
     (t.geckLieEquiv ht).symm
@@ -320,23 +331,23 @@ private theorem geckLieEquiv_lieBasis_f (i : Fin t.rank) : t.geckLieEquiv ht ((t
     ⟨RootPairing.GeckConstruction.f (t.simpleSupportEquiv ht i), f_mem_lieAlgebra _⟩ :=
   Subtype.ext (t.coe_lieBasis_f ht i)
 
-/-- **The Chevalley involution negates each Cartan generator**, `hᵢ ↦ -hᵢ`. -/
+/-- *The Chevalley involution negates each Cartan generator*, $`h_i \mapsto -h_i`. -/
 @[simp] theorem chevalleyInvolution_lieBasis_h (i : Fin t.rank) :
     t.chevalleyInvolution ht ((t.lieBasis ht).h i) = -(t.lieBasis ht).h i := by
   rw [← EmbeddingLike.apply_eq_iff_eq (t.geckLieEquiv ht), geckLieEquiv_chevalleyInvolution,
     map_neg, geckLieEquiv_lieBasis_h]
   exact geckChevalleyInvolution_h (t.rationalBase ht) (t.simpleSupportEquiv ht i)
 
-/-- **The Chevalley involution sends each raising generator to minus the lowering generator with
-the same Bourbaki number**, `eᵢ ↦ -fᵢ`. -/
+/-- *The Chevalley involution sends each raising generator to minus the lowering generator with
+the same Bourbaki number*, $`e_i \mapsto -f_i`. -/
 @[simp] theorem chevalleyInvolution_lieBasis_e (i : Fin t.rank) :
     t.chevalleyInvolution ht ((t.lieBasis ht).e i) = -(t.lieBasis ht).f i := by
   rw [← EmbeddingLike.apply_eq_iff_eq (t.geckLieEquiv ht), geckLieEquiv_chevalleyInvolution,
     map_neg, geckLieEquiv_lieBasis_e, geckLieEquiv_lieBasis_f]
   exact geckChevalleyInvolution_e (t.rationalBase ht) (t.simpleSupportEquiv ht i)
 
-/-- **The Chevalley involution sends each lowering generator to minus the raising generator with
-the same Bourbaki number**, `fᵢ ↦ -eᵢ`. -/
+/-- *The Chevalley involution sends each lowering generator to minus the raising generator with
+the same Bourbaki number*, $`f_i \mapsto -e_i`. -/
 @[simp] theorem chevalleyInvolution_lieBasis_f (i : Fin t.rank) :
     t.chevalleyInvolution ht ((t.lieBasis ht).f i) = -(t.lieBasis ht).e i := by
   rw [← EmbeddingLike.apply_eq_iff_eq (t.geckLieEquiv ht), geckLieEquiv_chevalleyInvolution,
@@ -353,8 +364,8 @@ the same Bourbaki number**, `fᵢ ↦ -eᵢ`. -/
 
 /-! ## Action on the Cartan subalgebra and weights -/
 
-/-- **The pinned Chevalley involution acts by negation on the entire distinguished Cartan
-subalgebra.** The numbered Cartan generators are a module basis, so their defining formula
+/-- *The pinned Chevalley involution acts by negation on the entire distinguished Cartan
+subalgebra.* The numbered Cartan generators are a module basis, so their defining formula
 determines the restriction of the involution. -/
 @[simp]
 theorem chevalleyInvolution_cartan (x : t.cartanSubalgebra ht) :
@@ -432,8 +443,8 @@ theorem comp_chevalleyInvolution_ofSubalgebras_symm
   rw [Function.comp_apply, t.chevalleyInvolution_ofSubalgebras_symm_apply ht]
   simp
 
-/-- **The pinned Chevalley involution exchanges opposite root spaces.** For every Cartan
-functional `χ`, it carries the `χ`-root space onto the root space indexed by `-χ`. -/
+/-- *The pinned Chevalley involution exchanges opposite root spaces.* For every Cartan functional
+{lean}`χ`, it carries the {lean}`χ`-root space onto the root space indexed by $`-\chi`. -/
 @[simp↓]
 theorem map_rootSpace_chevalleyInvolution
     (χ : Module.Dual ℚ (t.cartanSubalgebra ht)) :

@@ -9,51 +9,56 @@ public import TauCeti.LinearAlgebra.RootSystem.Isomorphism.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Chevalley
 
 import TauCeti.LinearAlgebra.RootSystem.HomInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root system of the pinned rational Lie algebra
 
-This file identifies the rational root system attached to a valid Dynkin type with the Killing
-root system of its pinned rational Geck Lie algebra. The identification is pinned: on simple roots
-it follows the common Bourbaki numbering supplied by `Fin t.rank`. Unlike
-`RootPairing.GeckConstruction.equivRootSystem`, which assumes an algebraically closed coefficient
-field, this construction works over `ℚ` by using the rational splitting and distinguished basis
-already established for the pinned Lie algebra.
+This file identifies the rational root system attached to a valid Dynkin type with the Killing root
+system of its pinned rational Geck Lie algebra. The identification is pinned: on simple roots it
+follows the common Bourbaki numbering supplied by $`\operatorname{Fin}(\operatorname{rank}(t))`.
+Unlike {name}`RootPairing.GeckConstruction.equivRootSystem`, which assumes an algebraically closed
+coefficient field, this construction works over $`\mathbb{Q}` by using the rational splitting and
+distinguished basis already established for the pinned Lie algebra.
 
 Through this identification the roots of the Lie algebra, its nonzero weights, are numbered by the
-root indices of `TauCeti.DynkinType.simplyConnectedRootDatum`, so that root vectors, structure
+root indices of {name}`TauCeti.DynkinType.simplyConnectedRootDatum`, so that root vectors, structure
 constants and root subgroups can all be indexed by the one enumeration of the roots fixed there.
 The general theory of normalized root-vector systems indexes its families by all weights, the zero
 weight included, so the file also translates a family indexed by the root numbers into that form.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.rationalRootSystemEquiv`: the pinned equivalence from the rational root
-  system to the Killing root system of the rational Lie algebra.
-* `TauCeti.DynkinType.rootEquiv`: the resulting enumeration of the roots of the rational Lie
-  algebra by the root indices `Fin t.numRoots` of the pinned root datum.
-* `TauCeti.DynkinType.rootEquiv_apply_cartanBasis` and `TauCeti.DynkinType.coe_rootEquiv_eq_iff`:
-  the root numbered `α` takes the values of root `α` of the pinned datum on the Cartan generators,
-  and is characterized by them.
-* `TauCeti.DynkinType.rootEquiv_simpleIndex`,
-  `TauCeti.DynkinType.pairingIn_rootEquiv`,
-  `TauCeti.DynkinType.rootEquiv_reflectionPerm_self` and
-  `TauCeti.DynkinType.rootEquiv_reflectionPerm`: the enumeration matches the numbered simple
-  roots, preserves the integer Cartan pairing, and commutes with negation and with reflections.
-* `TauCeti.DynkinType.coe_rootEquiv_eq_add`: the enumeration carries sums of roots of the
+* {forward}`TauCeti.DynkinType.rationalRootSystemEquiv`: the pinned equivalence from the rational
+  root system to the Killing root system of the rational Lie algebra.
+* {forward}`TauCeti.DynkinType.rootEquiv`: the resulting enumeration of the roots of the rational
+  Lie algebra by the root indices $`\operatorname{Fin}(\operatorname{numRoots}(t))` of the pinned
+  root datum.
+* {forward}`TauCeti.DynkinType.rootEquiv_apply_cartanBasis` and
+  {forward}`TauCeti.DynkinType.coe_rootEquiv_eq_iff`: the root numbered $`\alpha` takes the values
+  of root $`\alpha` of the pinned datum on the Cartan generators, and is characterized by them.
+* {forward}`TauCeti.DynkinType.rootEquiv_simpleIndex`,
+  {forward}`TauCeti.DynkinType.pairingIn_rootEquiv`,
+  {forward}`TauCeti.DynkinType.rootEquiv_reflectionPerm_self` and
+  {forward}`TauCeti.DynkinType.rootEquiv_reflectionPerm`: the enumeration matches the numbered
+  simple roots, preserves the integer Cartan pairing, and commutes with negation and with
+  reflections.
+* {forward}`TauCeti.DynkinType.coe_rootEquiv_eq_add`: the enumeration carries sums of roots of the
   rational root system to sums of weights.
-* `TauCeti.DynkinType.coe_rootEquiv_eq_add_iff`: a weight sum of enumerated roots is an enumerated
-  root exactly when the corresponding sum holds in the pinned integral datum.
-* `TauCeti.DynkinType.coe_rootEquiv_add_eq_zero_iff`: two enumerated roots are opposite exactly when
-  they are opposite in the pinned integral datum.
-* `TauCeti.DynkinType.chainBotCoeff_rootEquiv`: at a root sum, the descending root-string
+* {forward}`TauCeti.DynkinType.coe_rootEquiv_eq_add_iff`: a weight sum of enumerated roots is an
+  enumerated root exactly when the corresponding sum holds in the pinned integral datum.
+* {forward}`TauCeti.DynkinType.coe_rootEquiv_add_eq_zero_iff`: two enumerated roots are opposite
+  exactly when they are opposite in the pinned integral datum.
+* {forward}`TauCeti.DynkinType.chainBotCoeff_rootEquiv`: at a root sum, the descending root-string
   coefficient of the Lie weights is that of the pinned integral datum.
-* `TauCeti.DynkinType.extendRootFamily`: a family of vectors indexed by the root numbers, extended
-  by `0` to the weight-indexed family that `TauCeti.IsSl2System` and `TauCeti.IsChevalleySystem`
-  take.
-* `TauCeti.DynkinType.isSl2System_extendRootFamily_iff` and
-  `TauCeti.DynkinType.isChevalleySystem_extendRootFamily_iff`: the two conditions read in the root
-  numbering.
+* {forward}`TauCeti.DynkinType.extendRootFamily`: a family of vectors indexed by the root numbers,
+  extended by $`0` to the weight-indexed family that {name}`TauCeti.IsSl2System` and
+  {name}`TauCeti.IsChevalleySystem` take.
+* {forward}`TauCeti.DynkinType.isSl2System_extendRootFamily_iff` and
+  {forward}`TauCeti.DynkinType.isChevalleySystem_extendRootFamily_iff`: the two conditions read in
+  the root numbering.
 -/
 
 public section
@@ -85,8 +90,8 @@ private theorem cartanMatrix_rationalLieBaseSupportEquiv (i j : (t.rationalBase 
     LieAlgebra.Basis.cartanMatrix_base_eq, Matrix.reindex_apply, Matrix.submatrix_apply,
     lieBasis_A_eq, cartanMatrix_rationalBase]
 
-/-- **The pinned rational root system is equivalent to the Killing root system of the pinned
-rational Lie algebra.** The equivalence sends each rational simple root to the root attached to
+/-- *The pinned rational root system is equivalent to the Killing root system of the pinned
+rational Lie algebra.* The equivalence sends each rational simple root to the root attached to
 the correspondingly numbered generator of the distinguished Lie-algebra basis. -/
 def rationalRootSystemEquiv :
     (t.rationalRootSystem ht).Equiv (rootSystem (t.cartanSubalgebra ht)) :=
@@ -95,21 +100,22 @@ def rationalRootSystemEquiv :
 
 /-! ## The pinned enumeration of the roots -/
 
-/-- **The pinned enumeration of the roots of the rational Lie algebra.** The roots of
-`TauCeti.DynkinType.lieAlgebra` are its nonzero weights for the distinguished Cartan subalgebra,
-collected in `LieSubalgebra.root`. This is their bijection with the root indices `Fin t.numRoots`
-of `TauCeti.DynkinType.simplyConnectedRootDatum`, carried by
-`TauCeti.DynkinType.rationalRootSystemEquiv`; no second enumeration of the roots is introduced. -/
+/-- *The pinned enumeration of the roots of the rational Lie algebra.* The roots of
+{name}`TauCeti.DynkinType.lieAlgebra` are its nonzero weights for the distinguished Cartan
+subalgebra, collected in {name}`LieSubalgebra.root`. This is their bijection with the root indices
+{lean}`Fin t.numRoots` of {name}`TauCeti.DynkinType.simplyConnectedRootDatum`, carried by
+{name}`TauCeti.DynkinType.rationalRootSystemEquiv`; no second enumeration of the roots is
+introduced. -/
 def rootEquiv : Fin t.numRoots ≃ (t.cartanSubalgebra ht).root :=
   (t.rationalRootSystemEquiv ht).indexEquiv
 
 /-- The root enumeration is the index bijection of the pinned root-system equivalence. Rewriting
-with this equation makes the general `RootPairing.Hom` API available for the enumeration. -/
+with this equation makes the general {name}`RootPairing.Hom` API available for the enumeration. -/
 theorem rootEquiv_eq_indexEquiv :
     t.rootEquiv ht = (t.rationalRootSystemEquiv ht).indexEquiv := (rfl)
 
 /-- The Killing root system of the pinned rational Lie algebra has the exact Cartan integers of
-`TauCeti.DynkinType.simplyConnectedRootDatum` under `TauCeti.DynkinType.rootEquiv`. -/
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` under {name}`TauCeti.DynkinType.rootEquiv`. -/
 @[simp] theorem pairingIn_rootEquiv (i j : Fin t.numRoots) :
     (rootSystem (t.cartanSubalgebra ht)).pairingIn ℤ (t.rootEquiv ht i) (t.rootEquiv ht j) =
       (t.simplyConnectedRootDatum ht).pairing i j :=
@@ -159,7 +165,8 @@ simple Killing coroot of the correspondingly numbered Lie-algebra generator. -/
         (t.simpleSupportEquiv ht i)
   simpa only [coroot_rationalRootSystem_simpleIndex] using h
 
-/-- The `i`-th vector of the Cartan basis is the `i`-th coroot generator of the numbered basis. -/
+/-- The {lean}`i`-th vector of the Cartan basis is the {lean}`i`-th coroot generator of the numbered
+basis. -/
 private theorem cartanBasis_eq_h' (i : Fin t.rank) : t.cartanBasis ht i = (t.lieBasis ht).h' i :=
   Subtype.ext (t.coe_cartanBasis ht i)
 
@@ -188,9 +195,10 @@ theorem coroot_rootEquiv_eq_sum (α : Fin t.numRoots) :
     AddSubmonoidClass.coe_finsetSum, SetLike.val_smul_of_tower, coe_cartanBasis] using
     congrArg Subtype.val hexp
 
-/-- **The enumerated roots are the roots of the pinned root datum.** Root number `α` takes the
-value `⟨α, αᵢ^∨⟩` on the `i`-th Cartan generator `hᵢ = αᵢ^∨`, which is the `i`-th coordinate of
-`α` in `TauCeti.DynkinType.simplyConnectedRootDatum`, written against the fundamental weights. -/
+/-- *The enumerated roots are the roots of the pinned root datum.* Root number {lean}`α` takes the
+value $`\langle \alpha, \alpha_i^\vee \rangle` on the {lean}`i`-th Cartan generator
+$`h_i = \alpha_i^\vee`, which is the {lean}`i`-th coordinate of {lean}`α` in
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum`, written against the fundamental weights. -/
 @[simp] theorem rootEquiv_apply_cartanBasis (α : Fin t.numRoots) (i : Fin t.rank) :
     (t.rootEquiv ht α : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)) (t.cartanBasis ht i) =
       (t.simplyConnectedRootDatum ht).root α i := by
@@ -207,8 +215,8 @@ value `⟨α, αᵢ^∨⟩` on the `i`-th Cartan generator `hᵢ = αᵢ^∨`, w
   rw [← rootEquiv_eq_indexEquiv, rootEquiv_simpleIndex, rootSystem_pairing_apply, hcoroot] at h
   exact (congrArg _ (cartanBasis_eq_h' t ht i)).trans (h.trans hpairing)
 
-/-- **A weight is the root with a given number exactly when it takes the values of that root of the
-pinned datum on the Cartan generators.** The Cartan generators are a basis of the Cartan
+/-- *A weight is the root with a given number exactly when it takes the values of that root of the
+pinned datum on the Cartan generators.* The Cartan generators are a basis of the Cartan
 subalgebra, so this characterizes the enumeration completely. -/
 theorem coe_rootEquiv_eq_iff {α : Fin t.numRoots}
     {χ : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)} :
@@ -221,8 +229,9 @@ theorem coe_rootEquiv_eq_iff {α : Fin t.numRoots}
       simp only [Weight.toLinear_apply, rootEquiv_apply_cartanBasis, h]
   exact Weight.ext fun x => LinearMap.congr_fun hlin x
 
-/-- **The enumeration is additive**: when root `γ` of the rational root system is the sum of roots
-`α` and `β`, the root numbered `γ` of the Lie algebra is the sum of those numbered `α` and `β`. -/
+/-- *The enumeration is additive*: when root {lean}`γ` of the rational root system is the sum of
+roots {lean}`α` and {lean}`β`, the root numbered {lean}`γ` of the Lie algebra is the sum of those
+numbered {lean}`α` and {lean}`β`. -/
 theorem coe_rootEquiv_eq_add {α β γ : Fin t.numRoots}
     (h : (t.rationalRootSystem ht).root γ =
       (t.rationalRootSystem ht).root α + (t.rationalRootSystem ht).root β) :
@@ -238,9 +247,9 @@ theorem coe_rootEquiv_eq_add {α β γ : Fin t.numRoots}
 
 variable {t ht}
 
-/-- **Root sums in the root numbering.** The root numbered `γ` of the rational Lie algebra is the
-sum of those numbered `α` and `β` exactly when root `γ` of the pinned integral datum is the sum of
-roots `α` and `β`. -/
+/-- *Root sums in the root numbering.* The root numbered {lean}`γ` of the rational Lie algebra is
+the sum of those numbered {lean}`α` and {lean}`β` exactly when root {lean}`γ` of the pinned integral
+datum is the sum of roots {lean}`α` and {lean}`β`. -/
 theorem coe_rootEquiv_eq_add_iff {α β γ : Fin t.numRoots} :
     ((t.rootEquiv ht γ : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)) :
         t.cartanSubalgebra ht → ℚ) =
@@ -275,9 +284,10 @@ private theorem chainBotCoeff_eq_rootSystem_chainBotCoeff {α β : Fin t.numRoot
     (b := (t.rootEquiv ht β : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)))
     (by simpa only [rootSystem_root_apply] using hlin)).2.symm
 
-/-- **Root strings in the root numbering.** If `α + β` is a root of the pinned integral datum,
-the number of times the Lie weight numbered `α` can be subtracted from the one numbered `β` and
-remain a weight is the descending root-string coefficient `chainBotCoeff α β` of the datum. -/
+/-- *Root strings in the root numbering.* If $`\alpha + \beta` is a root of the pinned integral
+datum, the number of times the Lie weight numbered {lean}`α` can be subtracted from the one numbered
+{lean}`β` and remain a weight is the descending root-string coefficient
+$`\operatorname{chainBotCoeff}(\alpha, \beta)` of the datum. -/
 theorem chainBotCoeff_rootEquiv {α β : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∈
       Set.range (t.simplyConnectedRootDatum ht).root) :
@@ -299,17 +309,18 @@ theorem chainBotCoeff_rootEquiv {α β : Fin t.numRoots}
 
 variable (t ht)
 
-/-- **The enumeration commutes with negation**: the root indexed by the reflection of `α` in itself,
-which is the index of `-α` in the pinned datum, is the negative of the root indexed by `α`. -/
+/-- *The enumeration commutes with negation*: the root indexed by the reflection of {lean}`α` in
+itself, which is the index of $`-\alpha` in the pinned datum, is the negative of the root indexed by
+{lean}`α`. -/
 @[simp] theorem rootEquiv_reflectionPerm_self (α : Fin t.numRoots) :
     t.rootEquiv ht ((t.simplyConnectedRootDatum ht).reflectionPerm α α) = -t.rootEquiv ht α := by
   rw [← reflectionPerm_rationalRootSystem]
   exact ((t.rationalRootSystemEquiv ht).toHom.indexEquiv_reflectionPerm α α).trans
     (rootSystem_reflectionPerm_self_eq_neg _)
 
-/-- **The enumeration commutes with reflections**: the root numbered by the reflection of `β` in
-`α` in the pinned datum is the reflection, in the Killing root system, of the root numbered `β` in
-the root numbered `α`. -/
+/-- *The enumeration commutes with reflections*: the root numbered by the reflection of {lean}`β` in
+{lean}`α` in the pinned datum is the reflection, in the Killing root system, of the root numbered
+{lean}`β` in the root numbered {lean}`α`. -/
 theorem rootEquiv_reflectionPerm (α β : Fin t.numRoots) :
     t.rootEquiv ht ((t.simplyConnectedRootDatum ht).reflectionPerm α β) =
       (rootSystem (t.cartanSubalgebra ht)).reflectionPerm (t.rootEquiv ht α)
@@ -318,8 +329,9 @@ theorem rootEquiv_reflectionPerm (α β : Fin t.numRoots) :
   exact (t.rationalRootSystemEquiv ht).toHom.indexEquiv_reflectionPerm α β
 
 variable {t ht} in
-/-- **Opposite roots in the root numbering.** The weights numbered `α` and `β` of the rational Lie
-algebra sum to zero exactly when roots `α` and `β` of the pinned integral datum do. -/
+/-- *Opposite roots in the root numbering.* The weights numbered {lean}`α` and {lean}`β` of the
+rational Lie algebra sum to zero exactly when roots {lean}`α` and {lean}`β` of the pinned integral
+datum do. -/
 theorem coe_rootEquiv_add_eq_zero_iff {α β : Fin t.numRoots} :
     ((t.rootEquiv ht α : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)) :
         t.cartanSubalgebra ht → ℚ) +
@@ -339,8 +351,8 @@ theorem coe_rootEquiv_add_eq_zero_iff {α β : Fin t.numRoots} :
     funext x
     simp
 
-/-- The numbered raising generator `eᵢ` is a root vector for the enumerated simple root
-`αᵢ`. -/
+/-- The numbered raising generator $`e_i` is a root vector for the enumerated simple root
+$`\alpha_i`. -/
 theorem lieBasis_e_mem_rootSpace_rootEquiv (i : Fin t.rank) :
     (t.lieBasis ht).e i ∈ rootSpace (t.cartanSubalgebra ht)
       (t.rootEquiv ht (t.simpleIndex ht i) :
@@ -348,8 +360,8 @@ theorem lieBasis_e_mem_rootSpace_rootEquiv (i : Fin t.rank) :
   rw [rootEquiv_simpleIndex]
   exact lieBasis_e_mem_rootSpace (t.lieBasis ht) i
 
-/-- The numbered lowering generator `fᵢ` is a root vector for the negative of the enumerated simple
-root `αᵢ`. -/
+/-- The numbered lowering generator $`f_i` is a root vector for the negative of the enumerated
+simple root $`\alpha_i`. -/
 theorem lieBasis_f_mem_rootSpace_rootEquiv (i : Fin t.rank) :
     (t.lieBasis ht).f i ∈ rootSpace (t.cartanSubalgebra ht)
       (-(t.rootEquiv ht (t.simpleIndex ht i) :
@@ -365,29 +377,30 @@ theorem exists_coe_rootEquiv_eq {χ : Weight ℚ (t.cartanSubalgebra ht) (t.lieA
 
 /-! ## Root-indexed families of root vectors
 
-`TauCeti.IsSl2System` and `TauCeti.IsChevalleySystem` are stated for families indexed by all
-weights of the Cartan subalgebra, including the zero weight, where they ask for the value `0`. A
-family indexed by the pinned root numbering is turned into such a family by
-`TauCeti.DynkinType.extendRootFamily`, and the two conditions are restated in that numbering. -/
+{name}`TauCeti.IsSl2System` and {name}`TauCeti.IsChevalleySystem` are stated for families indexed by
+all weights of the Cartan subalgebra, including the zero weight, where they ask for the value $`0`.
+A family indexed by the pinned root numbering is turned into such a family by
+{forward}`TauCeti.DynkinType.extendRootFamily`, and the two conditions are restated in that
+numbering. -/
 
 variable {t ht}
 
-/-- **The weight-indexed family of a root-indexed family.** It takes the value `x α` at the root
-numbered `α` and the value `0` at the zero weight, which is the value `TauCeti.IsSl2System`
-prescribes there. -/
+/-- *The weight-indexed family of a root-indexed family.* It takes the value $`x \alpha` at the root
+numbered $`\alpha` and the value $`0` at the zero weight, which is the value
+{name}`TauCeti.IsSl2System` prescribes there. -/
 def extendRootFamily (x : Fin t.numRoots → t.lieAlgebra ht) :
     Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht) → t.lieAlgebra ht :=
   Function.extend
     (fun α => (t.rootEquiv ht α : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht))) x 0
 
-/-- The extended family takes the value `x α` at the root numbered `α`. -/
+/-- The extended family takes the value {lean}`x α` at the root numbered {lean}`α`. -/
 @[simp] theorem extendRootFamily_rootEquiv (x : Fin t.numRoots → t.lieAlgebra ht)
     (α : Fin t.numRoots) :
     extendRootFamily x (t.rootEquiv ht α) = x α :=
   (Subtype.val_injective.comp (t.rootEquiv ht).injective).extend_apply x 0 α
 
-/-- The extended family takes the value `x (-α)` at the negative of the root numbered `α`, where
-`-α` is numbered by the reflection of `α` in itself. -/
+/-- The extended family takes the value {lean}`x (-α)` at the negative of the root numbered
+{lean}`α`, where $`-\alpha` is numbered by the reflection of {lean}`α` in itself. -/
 @[simp] theorem extendRootFamily_neg_rootEquiv (x : Fin t.numRoots → t.lieAlgebra ht)
     (α : Fin t.numRoots) :
     extendRootFamily x (-(t.rootEquiv ht α : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht))) =
@@ -414,9 +427,9 @@ theorem extendRootFamily_restrict
   · have hχ' : χ.IsZero := not_not.mp hχ
     rw [extendRootFamily_of_isZero _ hχ', hy χ hχ']
 
-/-- **The `sl₂` normalization in the root numbering.** The extension of a root-indexed family is
-a `TauCeti.IsSl2System` exactly when each `x α` lies in the root space of the root numbered `α`
-and `⁅x α, x (-α)⁆` is the coroot of that root. -/
+/-- *The $`sl_2` normalization in the root numbering.* The extension of a root-indexed family is a
+{name}`TauCeti.IsSl2System` exactly when each $`x \alpha` lies in the root space of the root
+numbered $`\alpha` and $`[x(\alpha), x(-\alpha)]` is the coroot of that root. -/
 theorem isSl2System_extendRootFamily_iff (x : Fin t.numRoots → t.lieAlgebra ht) :
     IsSl2System (extendRootFamily x) ↔
       (∀ α, x α ∈ rootSpace (t.cartanSubalgebra ht)
@@ -436,9 +449,9 @@ theorem isSl2System_extendRootFamily_iff (x : Fin t.numRoots → t.lieAlgebra ht
   · obtain ⟨α, rfl⟩ := t.exists_coe_rootEquiv_eq ht hχ
     simpa using hlie α
 
-/-- **Chevalley systems in the root numbering.** The extension of a root-indexed family is a
-`TauCeti.IsChevalleySystem` for `ω` exactly when it is normalized and `ω (x α) = -x (-α)` for every
-root number `α`. -/
+/-- *Chevalley systems in the root numbering.* The extension of a root-indexed family is a
+{name}`TauCeti.IsChevalleySystem` for {lean}`ω` exactly when it is normalized and
+$`\omega(x(\alpha)) = -x(-\alpha)` for every root number $`\alpha`. -/
 theorem isChevalleySystem_extendRootFamily_iff (ω : t.lieAlgebra ht ≃ₗ⁅ℚ⁆ t.lieAlgebra ht)
     (x : Fin t.numRoots → t.lieAlgebra ht) :
     IsChevalleySystem ω (extendRootFamily x) ↔

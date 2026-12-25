@@ -7,53 +7,62 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 public import TauCeti.LinearAlgebra.RootSystem.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of Dynkin types
 
-Interchanging the roots and the coroots of a root pairing (`RootPairing.flip`) transposes every
-pairing `⟨αᵢ, αⱼ^∨⟩`, hence transposes the Cartan matrix of a base
-(`RootPairing.Base.cartanMatrix_flip`, proved in `TauCeti.LinearAlgebra.RootSystem.Flip`).
-On the classification side that operation permutes the Dynkin types, and this file pins the
-permutation: `TauCeti.DynkinType.dual` exchanges `Bₙ` with `Cₙ` and fixes every other type.
-Duality is what makes the orientation carried by `TauCeti.HasCartanType` meaningful, since `Bₙ` and
-`Cₙ` are exactly the pair of types that the orientation separates.
+Interchanging the roots and the coroots of a root pairing ({name}`RootPairing.flip`) transposes
+every pairing $`\langle \alpha_i, \alpha_j^\vee \rangle`, hence transposes the Cartan matrix of a
+base ({name}`RootPairing.Base.cartanMatrix_flip`, proved in
+{module}`TauCeti.LinearAlgebra.RootSystem.Flip`). On the classification side that operation permutes
+the Dynkin types, and this file pins the permutation: {forward}`TauCeti.DynkinType.dual` exchanges
+$`B_n` with $`C_n` and fixes every other type. Duality is what makes the orientation carried by
+{name}`TauCeti.HasCartanType` meaningful, since $`B_n` and $`C_n` are exactly the pair of types that
+the orientation separates.
 
 The dual type is not read off the transposed matrix on the nose. Transposing a Cartan matrix does
-not merely relabel the diagram, it reverses every arrow, and for `F₄` and `G₂` the reversed diagram
-is the original one read backwards. So duality carries a relabelling of the nodes as well as a
-change of type, and `TauCeti.DynkinType.dualNodeEquiv` is that relabelling: the identity for the
-classical families and the `E` types, and the reversal `Fin.revPerm` for `F₄` and `G₂`.
+not merely relabel the diagram, it reverses every arrow, and for $`F_4` and $`G_2` the reversed
+diagram is the original one read backwards. So duality carries a relabelling of the nodes as well as
+a change of type, and {forward}`TauCeti.DynkinType.dualNodeEquiv` is that relabelling: the identity
+for the classical families and the $`E` types, and the reversal {name}`Fin.revPerm` for $`F_4` and
+$`G_2`.
 
-`TauCeti.DynkinType.Valid` is deliberately *not* preserved by duality, and the failure is exactly
-the low-rank coincidence `B 2 = C 2`: `B 2` is valid and its dual `C 2` is not, because the two
-name the same root system and the enumeration keeps only one of the names. Away from that pair
-validity does transfer (`TauCeti.DynkinType.valid_dual_iff`). The last section shows that nothing
-is lost there: at rank at most two a base has a Cartan type exactly when it has the dual type
-(`TauCeti.hasCartanType_dual_iff_of_rank_le_two`), because transposing a matrix with constant
-diagonal and at most two indices is itself a simultaneous relabelling.
+{name}`TauCeti.DynkinType.Valid` is deliberately _not_ preserved by duality, and the failure is
+exactly the low-rank coincidence {forward_lean (ns := TauCeti.DynkinType)}`B 2 = C 2`:
+{forward_lean (ns := TauCeti.DynkinType)}`B 2` is valid and its dual
+{forward_lean (ns := TauCeti.DynkinType)}`C 2` is not, because the two name the same root system and
+the enumeration keeps only one of the names. Away from that pair validity does transfer
+({forward}`TauCeti.DynkinType.valid_dual_iff`). The last section shows that nothing is lost there:
+at rank at most two a base has a Cartan type exactly when it has the dual type
+({forward}`TauCeti.hasCartanType_dual_iff_of_rank_le_two`), because transposing a matrix with
+constant diagonal and at most two indices is itself a simultaneous relabelling.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.dual`: the dual Dynkin type, exchanging `Bₙ` and `Cₙ`.
-* `TauCeti.DynkinType.dualNodeEquiv`: the relabelling of nodes that duality carries.
+* {forward}`TauCeti.DynkinType.dual`: the dual Dynkin type, exchanging $`B_n` and $`C_n`.
+* {forward}`TauCeti.DynkinType.dualNodeEquiv`: the relabelling of nodes that duality carries.
 
 ## Main results
 
-* `TauCeti.DynkinType.cartanMatrix_dual`: the standard Cartan matrix of the dual type is the
-  transpose of the standard Cartan matrix, read through `dualNodeEquiv`.
-* `TauCeti.hasCartanType_flip_iff`: **the Cartan type of a base and the Cartan type of the flipped
-  base are dual**. In particular a base is of type `Bₙ` exactly when the flipped base is of type
-  `Cₙ` (`TauCeti.hasCartanType_flip_C_iff`, and `TauCeti.hasCartanType_flip_B_iff` for the other
-  orientation).
-* `TauCeti.DynkinType.valid_dual_iff`: validity transfers along duality except for the pair
-  `B 2`, `C 2`.
-* `TauCeti.hasCartanType_dual_iff_of_rank_le_two`: at rank at most two a type and its dual match
-  the same bases, which is why dropping `C 2` from the valid types loses nothing.
+* {forward}`TauCeti.DynkinType.cartanMatrix_dual`: the standard Cartan matrix of the dual type is
+  the transpose of the standard Cartan matrix, read through
+  {forward (full := TauCeti.DynkinType.dualNodeEquiv)}`dualNodeEquiv`.
+* {forward}`TauCeti.hasCartanType_flip_iff`: *the Cartan type of a base and the Cartan type of the
+  flipped base are dual*. In particular a base is of type $`B_n` exactly when the flipped base is of
+  type $`C_n` ({forward}`TauCeti.hasCartanType_flip_C_iff`, and
+  {forward}`TauCeti.hasCartanType_flip_B_iff` for the other orientation).
+* {forward}`TauCeti.DynkinType.valid_dual_iff`: validity transfers along duality except for the pair
+  {forward_lean (ns := TauCeti.DynkinType)}`B 2`, {forward_lean (ns := TauCeti.DynkinType)}`C 2`.
+* {forward}`TauCeti.hasCartanType_dual_iff_of_rank_le_two`: at rank at most two a type and its dual
+  match the same bases, which is why dropping {forward_lean (ns := TauCeti.DynkinType)}`C 2` from
+  the valid types loses nothing.
 
 ## References
 
-See Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, plates I-IX, for the standard Cartan
+See Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, plates I-IX, for the standard Cartan
 matrices and their duals.
 -/
 
@@ -63,13 +72,14 @@ namespace TauCeti
 
 namespace DynkinType
 
-/-- **The dual Dynkin type.** Duality reverses the arrows of a diagram, which exchanges the types
-`Bₙ` and `Cₙ` — the one pair whose standard Cartan matrices are transposes of one another without
-being equal — and fixes all the others. It is realized on root systems by `RootPairing.flip`; see
-`TauCeti.hasCartanType_flip_iff`.
+/-- *The dual Dynkin type.* Duality reverses the arrows of a diagram, which exchanges the types
+$`B_n` and $`C_n` — the one pair whose standard Cartan matrices are transposes of one another
+without being equal — and fixes all the others. It is realized on root systems by
+{name}`RootPairing.flip`; see {forward}`TauCeti.hasCartanType_flip_iff`.
 
-This is `@[expose]`d because it occurs in the *type* of `TauCeti.DynkinType.dualNodeEquiv` below,
-whose constructor equations do not even elaborate unless `(.A n).dual.rank` reduces to `n`. -/
+This is {attr}`@[expose]`d because it occurs in the _type_ of
+{forward}`TauCeti.DynkinType.dualNodeEquiv` below, whose constructor equations do not even elaborate
+unless {forward_lean}`(TauCeti.DynkinType.A n).dual.rank` reduces to $`n`. -/
 @[expose] def dual : DynkinType → DynkinType
   | .A n => .A n
   | .B n => .C n
@@ -106,12 +116,13 @@ does. -/
 @[simp] lemma isSimplyLaced_dual (t : DynkinType) : t.dual.IsSimplyLaced ↔ t.IsSimplyLaced := by
   cases t <;> simp
 
-/-- **Validity transfers along duality away from the pair `B 2`, `C 2`.** The excluded pair is the
-low-rank coincidence `B 2 = C 2`: both names describe the same root system, and the enumeration
-keeps only `B 2` valid. So both orientations of that pair genuinely fail — `B 2` is valid while its
-dual `C 2` is not, and `C 2` is not valid while its dual `B 2` is (`simp` proves either from
-`TauCeti.DynkinType.valid_B`, `TauCeti.DynkinType.valid_C` and `dual_B`, `dual_C`). No base is lost
-by keeping only the first name; see `TauCeti.hasCartanType_dual_iff_of_rank_le_two`. -/
+/-- *Validity transfers along duality away from the pair {lean}`B 2`, {lean}`C 2`.* The excluded
+pair is the low-rank coincidence {lean}`B 2 = C 2`: both names describe the same root system, and
+the enumeration keeps only {lean}`B 2` valid. So both orientations of that pair genuinely fail —
+{lean}`B 2` is valid while its dual {lean}`C 2` is not, and {lean}`C 2` is not valid while its dual
+{lean}`B 2` is ({tactic}`simp` proves either from {name}`TauCeti.DynkinType.valid_B`,
+{name}`TauCeti.DynkinType.valid_C` and {name}`dual_B`, {name}`dual_C`). No base is lost by keeping
+only the first name; see {forward}`TauCeti.hasCartanType_dual_iff_of_rank_le_two`. -/
 lemma valid_dual_iff {t : DynkinType} (hB : t ≠ B 2) (hC : t ≠ C 2) :
     t.dual.Valid ↔ t.Valid := by
   cases t with
@@ -125,11 +136,11 @@ lemma valid_dual_iff {t : DynkinType} (hB : t ≠ B 2) (hC : t ≠ C 2) :
       omega
   | _ => simp
 
-/-- **The relabelling of nodes carried by duality.** Transposing a Cartan matrix reverses the
-arrows of its diagram, and for the classical families and the `E` types the result is the standard
-matrix of the dual type already in the Bourbaki numbering. For `F₄` and `G₂` — the two types that
-are self-dual without being simply laced — the reversed diagram is the original one read backwards,
-so the relabelling there is `Fin.revPerm`. -/
+/-- *The relabelling of nodes carried by duality.* Transposing a Cartan matrix reverses the arrows
+of its diagram, and for the classical families and the $`E` types the result is the standard matrix
+of the dual type already in the Bourbaki numbering. For $`F_4` and $`G_2` — the two types that are
+self-dual without being simply laced — the reversed diagram is the original one read backwards, so
+the relabelling there is {name}`Fin.revPerm`. -/
 def dualNodeEquiv : (t : DynkinType) → Fin t.rank ≃ Fin t.dual.rank
   | .A _ => Equiv.refl _
   | .B _ => Equiv.refl _
@@ -156,11 +167,11 @@ def dualNodeEquiv : (t : DynkinType) → Fin t.rank ≃ Fin t.dual.rank
 @[simp] lemma dualNodeEquiv_F4 : F4.dualNodeEquiv = Fin.revPerm := (rfl)
 @[simp] lemma dualNodeEquiv_G2 : G2.dualNodeEquiv = Fin.revPerm := (rfl)
 
-/-- **The standard Cartan matrix of the dual type is the transpose**, read through the node
-relabelling `TauCeti.DynkinType.dualNodeEquiv`. For the simply-laced types the standard matrices
-are symmetric and there is nothing to move; for `Bₙ` and `Cₙ` the transposition is
-`CartanMatrix.B_transpose`; and for `F₄` and `G₂` the transpose is the matrix itself with its nodes
-reversed. -/
+/-- *The standard Cartan matrix of the dual type is the transpose*, read through the node
+relabelling {name}`TauCeti.DynkinType.dualNodeEquiv`. For the simply-laced types the standard
+matrices are symmetric and there is nothing to move; for $`B_n` and $`C_n` the transposition is
+{name}`CartanMatrix.B_transpose`; and for $`F_4` and $`G_2` the transpose is the matrix itself with
+its nodes reversed. -/
 @[simp] theorem cartanMatrix_dual (t : DynkinType) (i j : Fin t.rank) :
     t.dual.cartanMatrix (t.dualNodeEquiv i) (t.dualNodeEquiv j) = t.cartanMatrix j i := by
   -- Splitting on `t` leaves the dependent indices to be reduced by hand; `change` carries out that
@@ -206,16 +217,17 @@ reversed. -/
       rw [cartanMatrix_G2]
       fin_cases i <;> fin_cases j <;> decide
 
-/-- `TauCeti.DynkinType.cartanMatrix_dual` as an identity of matrices rather than of entries. -/
+/-- {name}`TauCeti.DynkinType.cartanMatrix_dual` as an identity of matrices rather than of entries.
+-/
 theorem cartanMatrix_dual_eq_reindex (t : DynkinType) :
     t.dual.cartanMatrix = t.cartanMatrix.transpose.reindex t.dualNodeEquiv t.dualNodeEquiv := by
   ext i j
   simpa using cartanMatrix_dual t (t.dualNodeEquiv.symm i) (t.dualNodeEquiv.symm j)
 
-/-- **Reversing the nodes of a standard Cartan matrix of rank at most two transposes it.** With at
+/-- *Reversing the nodes of a standard Cartan matrix of rank at most two transposes it.* With at
 most two indices the only off-diagonal entries form a single transposed pair, which the reversal
 swaps, while the diagonal is constant. This is why the orientation built into
-`TauCeti.HasCartanType` carries no information at rank at most two. -/
+{name}`TauCeti.HasCartanType` carries no information at rank at most two. -/
 lemma cartanMatrix_rev_of_rank_le_two {t : DynkinType} (ht : t.rank ≤ 2) (i j : Fin t.rank) :
     t.cartanMatrix j.rev i.rev = t.cartanMatrix i j := by
   rcases eq_or_ne i j with rfl | hij
@@ -236,9 +248,9 @@ section HasCartanType
 variable {ι R M N : Type*} [CommRing R] [CharZero R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} [P.IsCrystallographic]
 
-/-- **The Cartan type of a flipped base is the dual type.** Flipping transposes the Cartan matrix
-(`RootPairing.Base.cartanMatrix_flip`), and transposing a standard Cartan matrix is passing
-to the dual type up to the node relabelling `TauCeti.DynkinType.dualNodeEquiv`. -/
+/-- *The Cartan type of a flipped base is the dual type.* Flipping transposes the Cartan matrix
+({name}`RootPairing.Base.cartanMatrix_flip`), and transposing a standard Cartan matrix is passing
+to the dual type up to the node relabelling {name}`TauCeti.DynkinType.dualNodeEquiv`. -/
 theorem HasCartanType.flip {b : P.Base} {t : DynkinType} (h : HasCartanType P b t) :
     HasCartanType P.flip b.flip t.dual := by
   obtain ⟨e, he⟩ := (hasCartanType_iff b t).mp h
@@ -247,9 +259,9 @@ theorem HasCartanType.flip {b : P.Base} {t : DynkinType} (h : HasCartanType P b 
   simp only [Equiv.trans_apply]
   rw [RootPairing.Base.cartanMatrix_flip b i j, he _ _, DynkinType.cartanMatrix_dual]
 
-/-- **A base has Cartan type `t` exactly when the flipped base has the dual type.** This is what
-gives `TauCeti.DynkinType.dual` its meaning: passing from a root system to its dual is passing from
-a Dynkin type to its dual. -/
+/-- *A base has Cartan type {lean}`t` exactly when the flipped base has the dual type.* This is what
+gives {name}`TauCeti.DynkinType.dual` its meaning: passing from a root system to its dual is passing
+from a Dynkin type to its dual. -/
 @[simp] theorem hasCartanType_flip_iff {b : P.Base} {t : DynkinType} :
     HasCartanType P.flip b.flip t.dual ↔ HasCartanType P b t := by
   refine ⟨fun h ↦ ?_, HasCartanType.flip⟩
@@ -257,19 +269,20 @@ a Dynkin type to its dual. -/
   rw [DynkinType.dual_dual, RootPairing.Base.flip_flip] at h'
   exact h'
 
-/-- **A base is of type `Bₙ` exactly when the flipped base is of type `Cₙ`.** This is the worked
-instance of `TauCeti.hasCartanType_flip_iff`: `Bₙ` and `Cₙ` are the pair of types that the oriented
-matching of `TauCeti.HasCartanType` keeps apart, and duality is what identifies them.
+/-- *A base is of type $`B_n` exactly when the flipped base is of type $`C_n`.* This is the worked
+instance of {name}`TauCeti.hasCartanType_flip_iff`: $`B_n` and $`C_n` are the pair of types that the
+oriented matching of {name}`TauCeti.HasCartanType` keeps apart, and duality is what identifies them.
 
-It is stated separately from `TauCeti.hasCartanType_flip_iff` because that lemma matches a flipped
-type `t.dual` syntactically, so neither `simp` nor `rw` recovers this instance from it: doing so
-would mean solving `.C n = ?t.dual` for `?t`. -/
+It is stated separately from {name}`TauCeti.hasCartanType_flip_iff` because that lemma matches a
+flipped type {name}`TauCeti.DynkinType.dual` of $`t` syntactically, so neither {tactic}`simp` nor
+{tactic}`rw` recovers this instance from it: doing so would mean solving
+{lean}`TauCeti.DynkinType.C n = (?t : TauCeti.DynkinType).dual` for {lean}`?t`. -/
 @[simp] theorem hasCartanType_flip_C_iff {b : P.Base} {n : ℕ} :
     HasCartanType P.flip b.flip (.C n) ↔ HasCartanType P b (.B n) :=
   hasCartanType_flip_iff (t := .B n)
 
-/-- The other orientation of `TauCeti.hasCartanType_flip_C_iff`: a base is of type `Cₙ` exactly
-when the flipped base is of type `Bₙ`. -/
+/-- The other orientation of {name}`TauCeti.hasCartanType_flip_C_iff`: a base is of type $`C_n`
+exactly when the flipped base is of type $`B_n`. -/
 @[simp] theorem hasCartanType_flip_B_iff {b : P.Base} {n : ℕ} :
     HasCartanType P.flip b.flip (.B n) ↔ HasCartanType P b (.C n) :=
   hasCartanType_flip_iff (t := .C n)
@@ -281,10 +294,11 @@ section RankLeTwo
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} [P.IsCrystallographic]
 
-/-- **At rank at most two a base has a Cartan type exactly when it has the dual type.** The
-enumeration keeps `B 2` valid and drops `C 2`, and this is what makes that choice harmless: the two
-names match exactly the same bases. From rank three on the statement fails, since `Bₙ` and `Cₙ` are
-then genuinely different root systems. -/
+/-- *At rank at most two a base has a Cartan type exactly when it has the dual type.* The
+enumeration keeps {forward_lean (ns := TauCeti.DynkinType)}`B 2` valid and drops
+{forward_lean (ns := TauCeti.DynkinType)}`C 2`, and this is what makes that choice harmless: the two
+names match exactly the same bases. From rank three on the statement fails, since $`B_n` and $`C_n`
+are then genuinely different root systems. -/
 theorem hasCartanType_dual_iff_of_rank_le_two {b : P.Base} {t : DynkinType} (ht : t.rank ≤ 2) :
     HasCartanType P b t.dual ↔ HasCartanType P b t := by
   -- Both directions are the same computation, so prove the general step once and apply it twice.
@@ -298,8 +312,10 @@ theorem hasCartanType_dual_iff_of_rank_le_two {b : P.Base} {t : DynkinType} (ht 
   refine ⟨fun h ↦ ?_, key t ht⟩
   simpa using key t.dual (by simpa using ht) h
 
-/-- Types `B 2` and `C 2` match exactly the same bases, the low-rank coincidence that
-`TauCeti.DynkinType.Valid` resolves by keeping only `B 2`. -/
+/-- Types {forward_lean (ns := TauCeti.DynkinType)}`B 2` and
+{forward_lean (ns := TauCeti.DynkinType)}`C 2` match exactly the same bases, the low-rank
+coincidence that {name}`TauCeti.DynkinType.Valid` resolves by keeping only
+{forward_lean (ns := TauCeti.DynkinType)}`B 2`. -/
 @[simp] theorem hasCartanType_C_two_iff_B_two {b : P.Base} :
     HasCartanType P b (.C 2) ↔ HasCartanType P b (.B 2) :=
   hasCartanType_dual_iff_of_rank_le_two (t := .B 2) le_rfl

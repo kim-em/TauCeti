@@ -10,23 +10,25 @@ public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Raising paths in the E₆ minuscule weight diagram
 
 A raising step adds a numbered simple root to a minuscule weight: it is the simple reflection at
-a node where the weight has coordinate `-1`. A path of such steps exists exactly when the
+a node where the weight has coordinate $`-1`. A path of such steps exists exactly when the
 difference of its endpoints lies in the integral positive root cone. The empty path accounts for
 equal endpoints. This is the combinatorial input describing which matrix entries a positive
 subgroup of the twenty-seven-dimensional minuscule representation can reach.
 
 All minuscule weights have the same length for the reflection-invariant root form, so
-`RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum` builds the path: it takes raising steps
+{name}`RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum` builds the path: it takes raising steps
 from the lower endpoint, by induction on the simple-root coefficients.
 Positivity is used only on a nonzero difference in the root lattice; the roots need not span the
 full fundamental-weight lattice over the integers.
 
-The construction follows the type-`E₇` one in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight.Positive`.
+The construction follows the type-$`E_7` one in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight.Positive`.
 -/
 
 public section

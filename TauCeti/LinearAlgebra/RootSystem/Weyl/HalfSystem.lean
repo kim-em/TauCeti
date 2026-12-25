@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.DotAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dot action on sums of positive roots
 
-Let `ρ` be the half-sum of the positive roots of a root pairing. For a set `S` of positive roots,
-`2 (ρ - ∑_{α ∈ S} α)` is the sum of the positive roots outside `S` and the negatives of the roots in
-`S`. These roots form a half system: a set containing exactly one of `β` and `-β` for every root
-`β`. The Weyl group permutes the half systems, and each of them comes from exactly one set of
-positive roots. So the Weyl group permutes the vectors `ρ - ∑_{α ∈ S} α`. In terms of the dot
-action, for `w` and `S` there is a set `A` of positive roots with
-`w ⬝ (x - ∑_{α ∈ S} α) = w x - ∑_{α ∈ A} α` for every `x`.
+Let $`\rho` be the half-sum of the positive roots of a root pairing. For a set $`S` of positive
+roots, $`2 (\rho - \sum_{\alpha \in S} \alpha)` is the sum of the positive roots outside $`S` and
+the negatives of the roots in $`S`. These roots form a half system: a set containing exactly one of
+$`\beta` and $`-\beta` for every root $`\beta`. The Weyl group permutes the half systems, and each
+of them comes from exactly one set of positive roots. So the Weyl group permutes the vectors
+$`\rho - \sum_{\alpha \in S} \alpha`. In terms of the dot action, for $`w` and $`S` there is a set
+$`A` of positive roots with
+$`w \cdot (x - \sum_{\alpha \in S} \alpha) = w x - \sum_{\alpha \in A} \alpha` for every $`x`.
 
 ## Main results
 
-* `RootPairing.exists_dotAction_sub_sum_root`: the existence of `A`, and that `A` is empty exactly
-  when `S` is the set of positive roots that `w` makes negative.
-* `RootPairing.dotAction_eq_sub_sum_root_iff`: if `y - w⁻¹ x` lies in the positive root cone, then
-  `w ⬝ y = x - ∑_{α ∈ S} α` exactly when `x = w y` and `S` is the set of positive roots that `w⁻¹`
-  makes negative.
+* {forward}`RootPairing.exists_dotAction_sub_sum_root`: the existence of $`A`, and that $`A` is
+  empty exactly when $`S` is the set of positive roots that $`w` makes negative.
+* {forward}`RootPairing.dotAction_eq_sub_sum_root_iff`: if $`y - w^{-1} x` lies in the positive root
+  cone, then $`w \cdot y = x - \sum_{\alpha \in S} \alpha` exactly when $`x = w y` and $`S` is the
+  set of positive roots that $`w^{-1}` makes negative.
 
 ## References
 
-* I. G. Macdonald, *The Poincaré series of a Coxeter group*, Math. Ann. **199** (1972), 161–174,
+* I. G. Macdonald, _The Poincaré series of a Coxeter group_, Math. Ann. *199* (1972), 161–174,
   §2.
 -/
 
@@ -41,13 +45,14 @@ open TauCeti
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N) [Finite ι] (b : P.Base) [CharZero R]
 
-/-- The half system of roots made of the positive roots outside `S` and the negatives of the
-positive roots in `S`. -/
+/-- The half system of roots made of the positive roots outside {lean}`S` and the negatives of the
+positive roots in {lean}`S`. -/
 private def halfSystem (S : Finset ι) (j : ι) : Prop :=
   (b.IsPos j ∧ j ∉ S) ∨ (¬ b.IsPos j ∧ P.reflectionPerm j j ∈ S)
 
 omit [Finite ι] in
-/-- The half system of `S` contains exactly one of `β`, `-β` for every root `β`. -/
+/-- The half system of {lean}`S` contains exactly one of $`\beta`, $`-\beta` for every root
+$`\beta`. -/
 private lemma halfSystem_reflectionPerm_self_iff (S : Finset ι) (j : ι) :
     halfSystem P b S (P.reflectionPerm j j) ↔ ¬ halfSystem P b S j := by
   let := P.indexNeg
@@ -55,7 +60,7 @@ private lemma halfSystem_reflectionPerm_self_iff (S : Finset ι) (j : ι) :
   by_cases hj : b.IsPos j <;> simp [hj]
 
 open Classical in
-/-- The positive roots outside the half system of `S` are the roots of `S`. -/
+/-- The positive roots outside the half system of {lean}`S` are the roots of {lean}`S`. -/
 private lemma filter_not_halfSystem {S : Finset ι} (hS : S ⊆ posRootsFinset P b) :
     (posRootsFinset P b).filter (fun j ↦ ¬ halfSystem P b S j) = S := by
   ext j
@@ -64,8 +69,8 @@ private lemma filter_not_halfSystem {S : Finset ι} (hS : S ⊆ posRootsFinset P
   · simp only [Finset.mem_filter, mem_posRootsFinset, mem_posRoots, hj, false_and, false_iff]
     exact fun hjS ↦ hj (by simpa using hS hjS)
 
-/-- The half system of `S`, moved by `w`, contains every positive root if and only if `S` is the
-inversion set of `w`. -/
+/-- The half system of {lean}`S`, moved by {lean}`w`, contains every positive root if and only if
+{lean}`S` is the inversion set of {lean}`w`. -/
 private lemma forall_halfSystem_iff {S : Finset ι} (hS : S ⊆ posRootsFinset P b)
     (w : P.weylGroup) : (∀ j, b.IsPos j → halfSystem P b S (P.weylGroupToPerm w⁻¹ j)) ↔
       S = inversionsFinset P b w := by
@@ -100,9 +105,9 @@ private lemma forall_halfSystem_iff {S : Finset ι} (hS : S ⊆ posRootsFinset P
 
 variable [Invertible (2 : R)]
 
-/-- **The Weyl group permutes the vectors `ρ - ∑_{α ∈ S} α`**, for `S` a set of positive roots. The
-element `w` sends the vector of `S` to the vector of the set of positive roots outside the half
-system of `S` moved by `w`. -/
+/-- *The Weyl group permutes the vectors $`\rho - \sum_{\alpha \in S} \alpha`*, for {lean}`S` a set
+of positive roots. The element {lean}`w` sends the vector of {lean}`S` to the vector of the set of
+positive roots outside the half system of {lean}`S` moved by {lean}`w`. -/
 private lemma smul_weylVector_sub_sum_root (w : P.weylGroup) {S : Finset ι}
     (hS : S ⊆ posRootsFinset P b) :
     ∃ A ⊆ posRootsFinset P b,
@@ -127,10 +132,10 @@ private lemma smul_weylVector_sub_sum_root (w : P.weylGroup) {S : Finset ι}
   · rw [← forall_halfSystem_iff P b hS w, Finset.filter_eq_empty_iff]
     simp [mem_posRoots]
 
-/-- **The dot action on a vector minus a sum of distinct positive roots.** For an element `w` of
-the Weyl group and a set `S` of positive roots there is a set `A` of positive roots with
-`w ⬝ (x - ∑_{α ∈ S} α) = w x - ∑_{α ∈ A} α` for every `x`. It is empty exactly when `S` is the set
-of positive roots that `w` makes negative. -/
+/-- *The dot action on a vector minus a sum of distinct positive roots.* For an element {lean}`w` of
+the Weyl group and a set {lean}`S` of positive roots there is a set $`A` of positive roots with
+$`w \cdot (x - \sum_{\alpha \in S} \alpha) = w x - \sum_{\alpha \in A} \alpha` for every $`x`. It is
+empty exactly when {lean}`S` is the set of positive roots that {lean}`w` makes negative. -/
 theorem exists_dotAction_sub_sum_root (w : P.weylGroup) {S : Finset ι}
     (hS : S ⊆ posRootsFinset P b) :
     ∃ A ⊆ posRootsFinset P b,
@@ -141,9 +146,9 @@ theorem exists_dotAction_sub_sum_root (w : P.weylGroup) {S : Finset ι}
   rw [dotAction_def, sub_add_eq_add_sub, add_sub_assoc, smul_add, hSA]
   abel
 
-/-- Let `S` be a set of positive roots and let `y - w⁻¹ x` lie in the positive root cone. Then
-`w ⬝ y = x - ∑_{α ∈ S} α` if and only if `x = w y` and `S` is the set of positive roots that `w⁻¹`
-makes negative. -/
+/-- Let {lean}`S` be a set of positive roots and let $`y - w^{-1} x` lie in the positive root cone.
+Then $`w \cdot y = x - \sum_{\alpha \in S} \alpha` if and only if $`x = w y` and {lean}`S` is the
+set of positive roots that $`w^{-1}` makes negative. -/
 theorem dotAction_eq_sub_sum_root_iff {w : P.weylGroup} {S : Finset ι}
     (hS : S ⊆ posRootsFinset P b) {x y : M} (hxy : y - w⁻¹ • x ∈ posRootCone P b) :
     dotAction P b w y = x - ∑ i ∈ S, P.root i ↔

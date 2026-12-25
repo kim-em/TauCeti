@@ -7,74 +7,83 @@ module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Orthogonal.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Witt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic spaces, isotropic vectors and hyperbolic frames
 
-Let `K` be a commutative ring with an involution `σ` and `ε = ±1`. The **hyperbolic space**
-`H^ι` is `(ι → K) × (ι → K)` with the `ε`-hermitian form
-`h ((a, b), (c, d)) = ∑ σ (aᵢ) dᵢ + ε σ (bᵢ) cᵢ`, whose Gram matrix in the standard basis is
-`[[0, 1], [ε, 0]]` in blocks; for `ι` with one element it is the **hyperbolic plane** `H`.
+Let $`K` be a commutative ring with an involution $`\sigma` and $`\varepsilon = \pm1`. The
+*hyperbolic space* $`H^{\iota}` is $`(\iota \to K) \times (\iota \to K)` with the
+$`\varepsilon`-hermitian form
+$`h((a, b), (c, d)) = \sum \sigma(a_i) d_i + \varepsilon \sigma(b_i) c_i`, whose Gram matrix in the
+standard basis is $`[[0, 1], [\varepsilon, 0]]` in blocks; for $`\iota` with one element it is the
+*hyperbolic plane* $`H`.
 
-A vector `x` of a signed hermitian space is **isotropic** if `h x x = 0` and `K x` is free of
-rank one, that is `c • x = 0` only for `c = 0`; over a field this says `x ≠ 0`, while over the
-split algebra `F × F` it excludes the vectors with a zero component, which lie in no hyperbolic
-plane. A space is **anisotropic** if it has no isotropic vector. A **hyperbolic frame** of
-`(V, h)` is a pair of families `xᵢ`, `yᵢ` with `h xᵢ xⱼ = h yᵢ yⱼ = 0` and `h xᵢ yⱼ = δᵢⱼ`:
-equivalently, an isometric linear map `H^ι → V` (`TauCeti.SignedHermitianSpace.hyperbolicFrameMap`),
-necessarily injective.
+A vector $`x` of a signed hermitian space is *isotropic* if $`h(x, x) = 0` and $`K x` is free of
+rank one, that is $`c \cdot x = 0` only for $`c = 0`; over a field this says $`x \ne 0`, while over
+the split algebra $`F \times F` it excludes the vectors with a zero component, which lie in no
+hyperbolic plane. A space is *anisotropic* if it has no isotropic vector. A *hyperbolic frame* of
+$`(V, h)` is a pair of families $`x_i`, $`y_i` with $`h x_i x_j = h y_i y_j = 0` and
+$`h x_i y_j = \delta_{ij}`: equivalently, an isometric linear map $`H^{\iota} \to V`
+({forward}`TauCeti.SignedHermitianSpace.hyperbolicFrameMap`), necessarily injective.
 
-Over a field whose involution is not the identity, every finite linearly independent family
-spanning a totally isotropic subspace is the first half of a hyperbolic frame
-(`TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame`); in particular every isotropic vector
-lies in a hyperbolic plane (`TauCeti.SignedHermitianSpace.IsIsotropic.exists_isHyperbolicFrame`).
-The span of a hyperbolic frame is nondegenerate, so it splits off: `V ≅ H^ι ⊥ Pᗮ`
-(`TauCeti.SignedHermitianSpace.IsHyperbolicFrame.equivalent_hyperbolic_prod`).
+Over a field whose involution is not the identity, every finite linearly independent family spanning
+a totally isotropic subspace is the first half of a hyperbolic frame
+({forward}`TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame`); in particular every isotropic
+vector lies in a hyperbolic plane
+({forward}`TauCeti.SignedHermitianSpace.IsIsotropic.exists_isHyperbolicFrame`). The span of a
+hyperbolic frame is nondegenerate, so it splits off: $`V \cong H^{\iota} \perp P^{\perp}`
+({forward}`TauCeti.SignedHermitianSpace.IsHyperbolicFrame.equivalent_hyperbolic_prod`).
 
-The dual vectors `yⱼ` are first chosen with `h xᵢ yⱼ = δᵢⱼ`, which nondegeneracy allows; then
-`yⱼ` is corrected by a combination of the `xᵢ` to make the `yⱼ` mutually orthogonal and isotropic.
-For `i < j` the correction kills `h yᵢ yⱼ` directly, and for `i = j` it uses that every
-`c` with `σ c = ε c` is `s + ε σ s` (`TauCeti.exists_units_add_smul_eq`); this is where the
-nontrivial involution replaces division by `2`.
+The dual vectors $`y_j` are first chosen with $`h x_i y_j = \delta_{ij}`, which nondegeneracy
+allows; then $`y_j` is corrected by a combination of the $`x_i` to make the $`y_j` mutually
+orthogonal and isotropic. For $`i < j` the correction kills $`h y_i y_j` directly, and for $`i = j`
+it uses that every $`c` with $`\sigma c = \varepsilon c` is $`s + \varepsilon \sigma s`
+({name}`TauCeti.exists_units_add_smul_eq`); this is where the nontrivial involution replaces
+division by $`2`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.hyperbolic K σ ε ι`: the hyperbolic space `H^ι`.
-* `TauCeti.SignedHermitianSpace.IsIsotropic`, `TauCeti.SignedHermitianSpace.Anisotropic`.
-* `TauCeti.SignedHermitianSpace.IsHyperbolicFrame`: hyperbolic frames, and
-  `TauCeti.SignedHermitianSpace.hyperbolicFrameMap`, the map `H^ι → V` of a frame.
-* `TauCeti.SignedHermitianSpace.IsometryEquiv.hyperbolicSum`: `H^(ι ⊕ κ) ≅ H^ι ⊥ H^κ`, and
-  `TauCeti.SignedHermitianSpace.IsometryEquiv.hyperbolicCongr`: reindexing.
+* `TauCeti.SignedHermitianSpace.hyperbolic K σ ε ι`: the hyperbolic space $`H^{\iota}`.
+* {forward}`TauCeti.SignedHermitianSpace.IsIsotropic`,
+  {forward}`TauCeti.SignedHermitianSpace.Anisotropic`.
+* {forward}`TauCeti.SignedHermitianSpace.IsHyperbolicFrame`: hyperbolic frames, and
+  {forward}`TauCeti.SignedHermitianSpace.hyperbolicFrameMap`, the map $`H^{\iota} \to V` of a frame.
+* {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.hyperbolicSum`:
+  $`H^{\iota \oplus \kappa} \cong H^{\iota} \bot H^{\kappa}`, and
+  {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.hyperbolicCongr`: reindexing.
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.isIsotropic_iff`: over a field, `x` is isotropic exactly when
-  `h x x = 0` and `x ≠ 0`.
-* `TauCeti.SignedHermitianSpace.IsHyperbolicFrame.form_hyperbolicFrameMap`: a hyperbolic frame is
-  an isometric map from `H^ι`.
-* `TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame`: over a field whose involution is not
-  the identity, a finite linearly independent totally isotropic family extends to a hyperbolic
+* {forward}`TauCeti.SignedHermitianSpace.isIsotropic_iff`: over a field, $`x` is isotropic exactly
+  when $`h(x, x) = 0` and $`x \ne 0`.
+* {forward}`TauCeti.SignedHermitianSpace.IsHyperbolicFrame.form_hyperbolicFrameMap`: a hyperbolic
+  frame is an isometric map from $`H^{\iota}`.
+* {forward}`TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame`: over a field whose involution is
+  not the identity, a finite linearly independent totally isotropic family extends to a hyperbolic
   frame.
-* `TauCeti.SignedHermitianSpace.IsIsotropic.exists_isHyperbolicFrame`,
-  `TauCeti.SignedHermitianSpace.exists_form_eq_zero_form_eq_one`: over a field whose involution is
-  not the identity, every isotropic vector lies in a hyperbolic plane.
-* `TauCeti.SignedHermitianSpace.IsHyperbolicFrame.equivalent_hyperbolic_prod`: a hyperbolic frame
-  splits off as an orthogonal summand.
+* {forward}`TauCeti.SignedHermitianSpace.IsIsotropic.exists_isHyperbolicFrame`,
+  {forward}`TauCeti.SignedHermitianSpace.exists_form_eq_zero_form_eq_one`: over a field whose
+  involution is not the identity, every isotropic vector lies in a hyperbolic plane.
+* {forward}`TauCeti.SignedHermitianSpace.IsHyperbolicFrame.equivalent_hyperbolic_prod`: a hyperbolic
+  frame splits off as an orthogonal summand.
 
 ## Attribution
 
-The extension of an isotropic frame to a pair of dual isotropic frames, and the splitting of `V`
+The extension of an isotropic frame to a pair of dual isotropic frames, and the splitting of $`V`
 along it, follow grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/Adelic/Witt/IwasawaDecomposition.lean`:
-`New.Space.exists_splitting_of_perp_eq`, which corrects a dual frame `e` to `e - ½ k (eᴴ J e)`
-over a CM field. Here the correction is triangular, so that it works in every characteristic, and
-the statements are for signed hermitian spaces of either sign over any field with a nontrivial
-involution; the splitting goes through orthogonal complements
-(`TauCeti/LinearAlgebra/SesquilinearForm/SignedHermitianSpace/Orthogonal/Basic.lean`).
+Anthropic, PBC), file src/Lib/Adelic/Witt/IwasawaDecomposition.lean: the source's splitting lemma
+for a frame whose orthogonal complement is given, which corrects a dual frame $`e` to
+$`e - \frac{1}{2} k (e^{H} J e)` over a CM field. Here the correction is triangular, so that it
+works in every characteristic, and the statements are for signed hermitian spaces of either sign
+over any field with a nontrivial involution; the splitting goes through orthogonal complements
+({module}`TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Orthogonal.Basic`).
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften
   270, Springer (1985), Chapter 7, §2.
 -/
 
@@ -98,10 +107,11 @@ section Spaces
 variable [RingHomInvPair σ σ]
 
 variable (K σ ε) in
-/-- The **hyperbolic space** `H^ι`: the module `(ι → K) × (ι → K)` with the form
-`h ((a, b), (c, d)) = ∑ i, (σ (a i) * d i + ε • (σ (b i) * c i))`. The two factors are totally
-isotropic and paired by `h`; for `ι` with one element this is the **hyperbolic plane**, with Gram
-matrix `[[0, 1], [ε, 0]]`. -/
+/-- The *hyperbolic space* $`H^{\iota}`: the module $`(\iota \to K) \times (\iota \to K)` with the
+form
+$`h((a, b), (c, d)) = \sum_i (\sigma(a(i)) \cdot d(i) + \varepsilon \cdot (\sigma(b(i)) \cdot c(i)))`.
+The two factors are totally isotropic and paired by $`h`; for {lean}`ι` with one element this is the
+*hyperbolic plane*, with Gram matrix $`[[0, 1], [\varepsilon, 0]]`. -/
 def hyperbolic (ι : Type*) [Fintype ι] : SignedHermitianSpace K ((ι → K) × (ι → K)) σ ε where
   form := LinearMap.mk₂'ₛₗ σ (RingHom.id K)
     (fun x y ↦ ∑ i, (σ (x.1 i) * y.2 i + ε • (σ (x.2 i) * y.1 i)))
@@ -133,21 +143,23 @@ def hyperbolic (ι : Type*) [Fintype ι] : SignedHermitianSpace K ((ι → K) ×
     · simpa [Pi.single_apply] using hx (0, Pi.single j 1)
     · simpa [Pi.single_apply, smul_smul] using congrArg (ε • ·) (hx (Pi.single j 1, 0))
 
-/-- The form of `H^ι` is `∑ i, (σ (a i) * d i + ε • (σ (b i) * c i))`. -/
+/-- The form of $`H^{\iota}` is
+$`\sum_i (\sigma(a(i)) \cdot d(i) + \varepsilon \cdot (\sigma(b(i)) \cdot c(i)))`. -/
 @[simp]
 theorem hyperbolic_form_apply (ι : Type*) [Fintype ι] (x y : (ι → K) × (ι → K)) :
     (hyperbolic K σ ε ι).form x y = ∑ i, (σ (x.1 i) * y.2 i + ε • (σ (x.2 i) * y.1 i)) :=
   (rfl)
 
 open Matrix in
-/-- The form of `H^ι` in terms of dot products: `h x y = σ (x.1) ⬝ y.2 + ε • (σ (x.2) ⬝ y.1)`. -/
+/-- The form of $`H^{\iota}` in terms of dot products:
+$`h(x, y) = \sigma(x_1) \cdot y_2 + \varepsilon \cdot (\sigma(x_2) \cdot y_1)`. -/
 theorem hyperbolic_form_apply_eq_dotProduct (ι : Type*) [Fintype ι] (x y : (ι → K) × (ι → K)) :
     (hyperbolic K σ ε ι).form x y = (σ ∘ x.1) ⬝ᵥ y.2 + ε • ((σ ∘ x.2) ⬝ᵥ y.1) := by
   simp only [hyperbolic_form_apply, Finset.sum_add_distrib, dotProduct, Function.comp_apply,
     Finset.smul_sum]
 
 /-- The hyperbolic space of a sum of index types is the orthogonal sum of the hyperbolic spaces:
-`H^(ι ⊕ κ) ≅ H^ι ⊥ H^κ`. -/
+$`H^{\iota \oplus \kappa} \cong H^{\iota} \bot H^{\kappa}`. -/
 def IsometryEquiv.hyperbolicSum (ι κ : Type*) [Fintype ι] [Fintype κ] :
     IsometryEquiv (hyperbolic K σ ε (ι ⊕ κ)) ((hyperbolic K σ ε ι).prod (hyperbolic K σ ε κ)) :=
   { ((LinearEquiv.sumArrowLequivProdArrow ι κ K K).prodCongr
@@ -155,7 +167,8 @@ def IsometryEquiv.hyperbolicSum (ι κ : Type*) [Fintype ι] [Fintype κ] :
       (LinearEquiv.prodProdProdComm K _ _ _ _) with
     map_app' := fun x y ↦ by simp [Fintype.sum_sum_type] }
 
-/-- `H^(ι ⊕ κ) ≅ H^ι ⊥ H^κ` restricts both coordinates to `ι` and to `κ`. -/
+/-- $`H^{\iota \oplus \kappa} \cong H^{\iota} \bot H^{\kappa}` restricts both coordinates to
+{lean}`ι` and to {lean}`κ`. -/
 @[simp]
 theorem IsometryEquiv.hyperbolicSum_apply (ι κ : Type*) [Fintype ι] [Fintype κ]
     (x : (ι ⊕ κ → K) × (ι ⊕ κ → K)) :
@@ -163,7 +176,8 @@ theorem IsometryEquiv.hyperbolicSum_apply (ι κ : Type*) [Fintype ι] [Fintype 
       ((x.1 ∘ Sum.inl, x.2 ∘ Sum.inl), (x.1 ∘ Sum.inr, x.2 ∘ Sum.inr)) :=
   (rfl)
 
-/-- Reindexing the hyperbolic space along `e : ι ≃ κ` is an isometry `H^ι ≅ H^κ`. -/
+/-- Reindexing the hyperbolic space along $`e : \iota \simeq \kappa` is an isometry
+$`H^{\iota} \cong H^{\kappa}`. -/
 def IsometryEquiv.hyperbolicCongr {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι ≃ κ) :
     IsometryEquiv (hyperbolic K σ ε ι) (hyperbolic K σ ε κ) :=
   { (LinearEquiv.funCongrLeft K K e.symm).prodCongr (LinearEquiv.funCongrLeft K K e.symm) with
@@ -171,7 +185,8 @@ def IsometryEquiv.hyperbolicCongr {ι κ : Type*} [Fintype ι] [Fintype κ] (e :
       simp only [hyperbolic_form_apply]
       exact e.symm.sum_comp (fun i ↦ σ (x.1 i) * y.2 i + ε • (σ (x.2 i) * y.1 i)) }
 
-/-- Reindexing `H^ι ≅ H^κ` along `e` composes both coordinates with `e.symm`. -/
+/-- Reindexing $`H^{\iota} \cong H^{\kappa}` along {lean}`e` composes both coordinates with
+{lean}`e.symm`. -/
 @[simp]
 theorem IsometryEquiv.hyperbolicCongr_apply {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι ≃ κ)
     (x : (ι → K) × (ι → K)) :
@@ -184,24 +199,24 @@ end Spaces
 
 variable (H : SignedHermitianSpace K V σ ε)
 
-/-- A vector `x` of a signed hermitian space is **isotropic** if `h x x = 0` and the submodule
-`K x` is free of rank one: `c • x = 0` only for `c = 0`. Over a field the second condition says
-`x ≠ 0` (`TauCeti.SignedHermitianSpace.isIsotropic_iff`). -/
+/-- A vector {lean}`x` of a signed hermitian space is *isotropic* if $`h(x, x) = 0` and the
+submodule $`K x` is free of rank one: $`c \cdot x = 0` only for $`c = 0`. Over a field the second
+condition says $`x \ne 0` ({forward}`TauCeti.SignedHermitianSpace.isIsotropic_iff`). -/
 def IsIsotropic (x : V) : Prop :=
   H.form x x = 0 ∧ ∀ c : K, c • x = 0 → c = 0
 
-/-- A signed hermitian space is **anisotropic** if it has no isotropic vector. -/
+/-- A signed hermitian space is *anisotropic* if it has no isotropic vector. -/
 def Anisotropic : Prop :=
   ∀ x, ¬H.IsIsotropic x
 
 variable {H}
 
-/-- Unfolding `IsIsotropic`. -/
+/-- Unfolding {name}`IsIsotropic`. -/
 theorem isIsotropic_def {x : V} :
     H.IsIsotropic x ↔ H.form x x = 0 ∧ ∀ c : K, c • x = 0 → c = 0 :=
   Iff.rfl
 
-/-- Unfolding `Anisotropic`. -/
+/-- Unfolding {name}`Anisotropic`. -/
 theorem anisotropic_iff : H.Anisotropic ↔ ∀ x, ¬H.IsIsotropic x :=
   Iff.rfl
 
@@ -228,37 +243,37 @@ theorem not_anisotropic_prod {H₁ : SignedHermitianSpace K V₁ σ ε}
 /-! ### Hyperbolic frames -/
 
 variable (H) in
-/-- A **hyperbolic frame** of a signed hermitian space, indexed by `ι`: two families `x`, `y`
-with `h (x i) (x j) = 0`, `h (y i) (y j) = 0` and `h (x i) (y j) = δᵢⱼ`. For `ι` with one element
-this is a hyperbolic pair, a basis of a hyperbolic plane. -/
+/-- A *hyperbolic frame* of a signed hermitian space, indexed by {lean}`ι`: two families {lean}`x`,
+{lean}`y` with $`h(x_i, x_j) = 0`, $`h(y_i, y_j) = 0` and $`h(x_i, y_j) = \delta_{ij}`. For
+{lean}`ι` with one element this is a hyperbolic pair, a basis of a hyperbolic plane. -/
 structure IsHyperbolicFrame {ι : Type*} [DecidableEq ι] (x y : ι → V) : Prop where
   form_left : ∀ i j, H.form (x i) (x j) = 0
   form_right : ∀ i j, H.form (y i) (y j) = 0
   form_left_right : ∀ i j, H.form (x i) (y j) = if i = j then 1 else 0
 
 variable (K) in
-/-- The linear map `H^ι → V` of a pair of families `x`, `y`: `(a, b) ↦ ∑ aᵢ xᵢ + ∑ bᵢ yᵢ`. It is
-isometric for a hyperbolic frame
-(`TauCeti.SignedHermitianSpace.IsHyperbolicFrame.form_hyperbolicFrameMap`). -/
+/-- The linear map $`H^{\iota} \to V` of a pair of families {lean}`x`, {lean}`y`:
+$`(a, b) \mapsto \sum a_i x_i + \sum b_i y_i`. It is isometric for a hyperbolic frame
+({forward}`TauCeti.SignedHermitianSpace.IsHyperbolicFrame.form_hyperbolicFrameMap`). -/
 def hyperbolicFrameMap {ι : Type*} [Fintype ι] (x y : ι → V) : (ι → K) × (ι → K) →ₗ[K] V :=
   (Fintype.linearCombination K x).coprod (Fintype.linearCombination K y)
 
 variable (K) in
-/-- The map of a pair of families sends `(a, b)` to `∑ aᵢ xᵢ + ∑ bᵢ yᵢ`. -/
+/-- The map of a pair of families sends $`(a, b)` to $`\sum a_i x_i + \sum b_i y_i`. -/
 @[simp]
 theorem hyperbolicFrameMap_apply {ι : Type*} [Fintype ι] (x y : ι → V) (u : (ι → K) × (ι → K)) :
     hyperbolicFrameMap K x y u = ∑ i, u.1 i • x i + ∑ i, u.2 i • y i := by
   simp [hyperbolicFrameMap, Fintype.linearCombination_apply]
 
 variable (K) in
-/-- The range of `hyperbolicFrameMap K x y` is the span of the two families. -/
+/-- The range of {lean}`hyperbolicFrameMap K x y` is the span of the two families. -/
 theorem range_hyperbolicFrameMap {ι : Type*} [Fintype ι] (x y : ι → V) :
     LinearMap.range (hyperbolicFrameMap K x y) =
       Submodule.span K (Set.range x) ⊔ Submodule.span K (Set.range y) := by
   rw [hyperbolicFrameMap, LinearMap.range_coprod, Fintype.range_linearCombination,
     Fintype.range_linearCombination]
 
-/-- The standard hyperbolic frame of `H^ι`: the vectors `(eᵢ, 0)` and `(0, eᵢ)`. -/
+/-- The standard hyperbolic frame of $`H^{\iota}`: the vectors $`(e_i, 0)` and $`(0, e_i)`. -/
 theorem isHyperbolicFrame_hyperbolic [RingHomInvPair σ σ] {ι : Type*} [Fintype ι]
     [DecidableEq ι] :
     (hyperbolic K σ ε ι).IsHyperbolicFrame (fun i ↦ (Pi.single i 1, 0))
@@ -267,7 +282,7 @@ theorem isHyperbolicFrame_hyperbolic [RingHomInvPair σ σ] {ι : Type*} [Fintyp
   form_right i j := by simp
   form_left_right i j := by simp [Pi.single_apply, eq_comm]
 
-/-- If `h (x i) (y j) = δᵢⱼ`, then `h (y i) (x j) = ε δᵢⱼ`. -/
+/-- If $`h(x_i, y_j) = \delta_{ij}`, then $`h(y_i, x_j) = \varepsilon \delta_{ij}`. -/
 theorem form_right_left_of_form_left_right {ι : Type*} [DecidableEq ι] {x y : ι → V}
     (hxy : ∀ i j, H.form (x i) (y j) = if i = j then 1 else 0) (i j : ι) :
     H.form (y i) (x j) = if i = j then ((ε : ℤ) : K) else 0 := by
@@ -278,7 +293,7 @@ namespace IsHyperbolicFrame
 
 variable {ι : Type*} [DecidableEq ι] {x y : ι → V}
 
-/-- In a hyperbolic frame, `h (y i) (x j) = ε δᵢⱼ`. -/
+/-- In a hyperbolic frame, $`h(y_i, x_j) = \varepsilon \delta_{ij}`. -/
 theorem form_right_left (hxy : H.IsHyperbolicFrame x y) (i j : ι) :
     H.form (y i) (x j) = if i = j then ((ε : ℤ) : K) else 0 :=
   form_right_left_of_form_left_right hxy.form_left_right i j
@@ -299,7 +314,7 @@ theorem comp {κ : Type*} [DecidableEq κ] (hxy : H.IsHyperbolicFrame x y) {e : 
   form_right i j := hxy.form_right _ _
   form_left_right i j := by simp [hxy.form_left_right, he.eq_iff]
 
-/-- A signed hermitian space with a nonempty hyperbolic frame has `σ ∘ σ = id`. -/
+/-- A signed hermitian space with a nonempty hyperbolic frame has $`\sigma \circ \sigma = id`. -/
 theorem ringHomInvPair (hxy : H.IsHyperbolicFrame x y) (i : ι) : RingHomInvPair σ σ := by
   have h (c : K) : σ (σ c) = c := by
     have h₁ : H.form (x i) (c • y i) = c := by simp [hxy.form_left_right]
@@ -331,7 +346,7 @@ theorem form_hyperbolicFrameMap [RingHomInvPair σ σ] [Fintype ι] (hxy : H.IsH
     ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun _ _ ↦ by rw [Int.units_smul_eq_cast_mul]; ring
 
-/-- The map `H^ι → V` of a hyperbolic frame is injective. -/
+/-- The map $`H^{\iota} \to V` of a hyperbolic frame is injective. -/
 theorem injective_hyperbolicFrameMap [RingHomInvPair σ σ] [Fintype ι]
     (hxy : H.IsHyperbolicFrame x y) : Function.Injective (hyperbolicFrameMap K x y) :=
   injective_of_form_apply_eq (K := K) (H₁ := SignedHermitianSpace.hyperbolic K σ ε ι) (H₂ := H)
@@ -348,7 +363,7 @@ theorem linearIndependent_left [RingHomInvPair σ σ] [Finite ι] (hxy : H.IsHyp
 
 end IsHyperbolicFrame
 
-/-- The standard hyperbolic frame of `H^ι`, in the orthogonal sum `H^ι ⊥ H₁`. -/
+/-- The standard hyperbolic frame of $`H^{\iota}`, in the orthogonal sum $`H^{\iota} \bot H_1`. -/
 theorem isHyperbolicFrame_hyperbolic_prod [RingHomInvPair σ σ] {ι : Type*} [Fintype ι]
     [DecidableEq ι] (H₁ : SignedHermitianSpace K V₁ σ ε) :
     ((hyperbolic K σ ε ι).prod H₁).IsHyperbolicFrame (fun i ↦ ((Pi.single i 1, 0), 0))
@@ -362,15 +377,16 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {σ : K →+* K} {ε : ℤˣ}
   {H : SignedHermitianSpace K V σ ε}
 
-/-- Over a field, a vector is isotropic exactly when it is nonzero with `h x x = 0`. -/
+/-- Over a field, a vector is isotropic exactly when it is nonzero with $`h(x, x) = 0`. -/
 theorem isIsotropic_iff {x : V} : H.IsIsotropic x ↔ H.form x x = 0 ∧ x ≠ 0 :=
   and_congr_right fun _ ↦ ⟨fun h hx ↦ one_ne_zero (h 1 (by simp [hx])),
     fun hx _ hc ↦ (smul_eq_zero.1 hc).resolve_right hx⟩
 
 variable [RingHomInvPair σ σ]
 
-/-- The triangular correction making a dual frame isotropic: for a matrix `G` with
-`σ (G j i) = ε • G i j`, some `μ` has `G i j + ε • μ i j + σ (μ j i) = 0` for all `i`, `j`. -/
+/-- The triangular correction making a dual frame isotropic: for a matrix {lean}`G` with
+{lean}`∀ i j, σ (G j i) = ε • G i j`, some $`\mu` has
+$`G(i, j) + \varepsilon \cdot \mu(i, j) + \sigma(\mu(j, i)) = 0` for all $`i`, $`j`. -/
 private theorem exists_add_smul_add_eq_zero (hσ : ∃ z, σ z ≠ z) {ι : Type*} [LinearOrder ι]
     {G : ι → ι → K} (hG : ∀ i j, σ (G j i) = ε • G i j) :
     ∃ μ : ι → ι → K, ∀ i j, G i j + ε • μ i j + σ (μ j i) = 0 := by
@@ -385,9 +401,9 @@ private theorem exists_add_smul_add_eq_zero (hσ : ∃ z, σ z ≠ z) {ι : Type
     rw [add_assoc, add_comm (ε • σ _), hs i, add_neg_cancel]
   · simp [hij, hij.not_gt, hij.ne', hG, smul_smul]
 
-/-- **Hyperbolic frames from isotropic frames.** Over a field whose involution is not the
-identity, a finite linearly independent family `x` spanning a totally isotropic subspace is the
-first half of a hyperbolic frame. The space need not be finite-dimensional. -/
+/-- *Hyperbolic frames from isotropic frames.* Over a field whose involution is not the identity, a
+finite linearly independent family {lean}`x` spanning a totally isotropic subspace is the first half
+of a hyperbolic frame. The space need not be finite-dimensional. -/
 theorem exists_isHyperbolicFrame (hσ : ∃ z, σ z ≠ z) {ι : Type*} [Finite ι] [DecidableEq ι]
     {x : ι → V} (hx : LinearIndependent K x) (hxx : ∀ i j, H.form (x i) (x j) = 0) :
     ∃ y, H.IsHyperbolicFrame x y := by
@@ -417,17 +433,17 @@ theorem exists_isHyperbolicFrame (hσ : ∃ z, σ z ≠ z) {ι : Type*} [Finite 
   rw [hyy, hey]
   exact hμ i j
 
-/-- **Every isotropic vector is the first half of a hyperbolic pair.** Over a field whose
-involution is not the identity, an isotropic vector `x` is the first half of a hyperbolic frame
-indexed by `Fin 1`. -/
+/-- *Every isotropic vector is the first half of a hyperbolic pair.* Over a field whose involution
+is not the identity, an isotropic vector {lean}`x` is the first half of a hyperbolic frame indexed
+by {lean}`Fin 1`. -/
 theorem IsIsotropic.exists_isHyperbolicFrame (hσ : ∃ z, σ z ≠ z) {x : V}
     (hx : H.IsIsotropic x) : ∃ y : Fin 1 → V, H.IsHyperbolicFrame (fun _ ↦ x) y :=
   SignedHermitianSpace.exists_isHyperbolicFrame hσ
     (linearIndependent_unique_iff.2 (isIsotropic_iff.1 hx).2) fun _ _ ↦ hx.1
 
-/-- **Every isotropic vector lies in a hyperbolic plane.** Over a field whose involution is not
-the identity, for every nonzero `x` with `h x x = 0` there is `y` with `h y y = 0` and
-`h x y = 1`. -/
+/-- *Every isotropic vector lies in a hyperbolic plane.* Over a field whose involution is not
+the identity, for every nonzero {lean}`x` with $`h(x, x) = 0` there is $`y` with $`h(y, y) = 0` and
+$`h(x, y) = 1`. -/
 theorem exists_form_eq_zero_form_eq_one (hσ : ∃ z, σ z ≠ z) {x : V} (hx : H.IsIsotropic x) :
     ∃ y, H.form y y = 0 ∧ H.form x y = 1 := by
   obtain ⟨y, hy⟩ := hx.exists_isHyperbolicFrame hσ
@@ -443,8 +459,8 @@ theorem separatingLeft_domRestrict_range (hxy : H.IsHyperbolicFrame x y) :
       (LinearMap.range (hyperbolicFrameMap K x y))).SeparatingLeft :=
   separatingLeft_domRestrict_range_of_form_apply_eq hxy.form_hyperbolicFrameMap
 
-/-- **Splitting off a hyperbolic frame.** If `x`, `y` is a hyperbolic frame of `(V, h)` and `P`
-its span, then `V ≅ H^ι ⊥ Pᗮ`. -/
+/-- *Splitting off a hyperbolic frame.* If {lean}`x`, {lean}`y` is a hyperbolic frame of $`(V, h)`
+and $`P` its span, then $`V \cong H^{\iota} \perp P^{\perp}`. -/
 theorem equivalent_hyperbolic_prod (hxy : H.IsHyperbolicFrame x y) :
     Equivalent H ((SignedHermitianSpace.hyperbolic K σ ε ι).prod
       (H.restrict ((LinearMap.range (hyperbolicFrameMap K x y)).orthogonalBilin H.form)

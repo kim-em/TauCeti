@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Root.Weights
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.RootSubgroup
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # All roots occur as adjoint weights of the Geck carrier
@@ -23,18 +26,19 @@ or identification with an independently pinned simply connected group scheme is 
 
 ## Main results
 
-* `TauCeti.DynkinType.geckWeightTorus_comp_pointConjugation_weylWord`: the coordinate-algebra
-  equation for inverse conjugation by an integral Weyl representative.
-* `TauCeti.DynkinType.geckWeylCharacterAut_mem_nontrivialAdjointWeights_iff`: Weyl invariance of
-  the set of nontrivial adjoint weights.
-* `TauCeti.DynkinType.root_mem_nontrivialAdjointWeights_geckWeightTorus`: every root occurs.
+* {forward}`TauCeti.DynkinType.geckWeightTorus_comp_pointConjugation_weylWord`: the
+  coordinate-algebra equation for inverse conjugation by an integral Weyl representative.
+* {forward}`TauCeti.DynkinType.geckWeylCharacterAut_mem_nontrivialAdjointWeights_iff`: Weyl
+  invariance of the set of nontrivial adjoint weights.
+* {forward}`TauCeti.DynkinType.root_mem_nontrivialAdjointWeights_geckWeightTorus`: every root
+  occurs.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups* (2017).
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_ (2017).
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 
-The transport uses `Derivation.mem_nontrivialAdjointWeights_apply_iff` and the existing
+The transport uses {name}`Derivation.mem_nontrivialAdjointWeights_apply_iff` and the existing
 Geck Weyl-word torus-conjugation equation.
 -/
 

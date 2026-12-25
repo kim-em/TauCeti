@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Subsystem.Flat
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Flatness of the positive Geck carrier
 
-The positive Geck carrier has torsion-free coordinate algebra over `ℤ`. Thus its structural
-morphism is flat, as are its pullbacks. The coordinate algebra presented by the positive
-base-change ideal is flat over every commutative base ring: the named comparison identifies it
-with scalar extension of the integral coordinate algebra.
+The positive Geck carrier has torsion-free coordinate algebra over $`\mathbb{Z}`. Thus its
+structural morphism is flat, as are its pullbacks. The coordinate algebra presented by the positive
+base-change ideal is flat over every commutative base ring: the named comparison identifies it with
+scalar extension of the integral coordinate algebra.
 -/
 
 public section
@@ -30,7 +32,7 @@ attribute [local instance high] Algebra.toModule
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- The positive Geck coordinate algebra has no scalar torsion over `ℤ`. -/
+/-- The positive Geck coordinate algebra has no scalar torsion over $`\mathbb{Z}`. -/
 instance isTorsionFree_geckTorusPositiveCoordinateHopfAlgebra :
     Module.IsTorsionFree ℤ
       (CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ (t.geckDim ht))

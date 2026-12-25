@@ -11,55 +11,68 @@ module
 -- It re-exports `Mathlib.LinearAlgebra.RootSystem.CartanMatrix`, hence that theorem.
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root systems of the same Dynkin type are isomorphic
 
 The Cartan-Killing classification has two halves. One is combinatorial: the Cartan matrix of a base
 of an irreducible reduced crystallographic finite root system is, after relabelling the nodes, one
-of the standard matrices `TauCeti.DynkinType.cartanMatrix`. The other is the rigidity statement
-that the type is a complete invariant, and this file supplies it: two root systems carrying bases
-of the same Dynkin type are isomorphic as root pairings.
+of the standard matrices {name}`TauCeti.DynkinType.cartanMatrix`. The other is the rigidity
+statement that the type is a complete invariant, and this file supplies it: two root systems
+carrying bases of the same Dynkin type are isomorphic as root pairings.
 
-For root systems over a common base ring, `TauCeti.nonempty_equiv_of_hasCartanType` applies
-Mathlib's `RootPairing.Base.equivOfCartanMatrixEq` directly, with
-`TauCeti.HasCartanType.exists_supportEquiv_cartanMatrix_eq` supplying the relabelling: two bases of
-type `t` are each labelled by the nodes of `t`, and composing the two labellings identifies their
-supports compatibly with the Cartan matrices.
+For root systems over a common base ring, {forward}`TauCeti.nonempty_equiv_of_hasCartanType` applies
+Mathlib's {name}`RootPairing.Base.equivOfCartanMatrixEq` directly, with
+{name}`TauCeti.HasCartanType.exists_supportEquiv_cartanMatrix_eq` supplying the relabelling: two
+bases of type $`t` are each labelled by the nodes of $`t`, and composing the two labellings
+identifies their supports compatibly with the Cartan matrices.
 
-Over arbitrary characteristic-zero domains and without `[IsRootSystem]`, a
-Cartan-matrix-preserving bijection `e : b.support ≃ b₂.support` between the simple roots of two
+Over arbitrary characteristic-zero domains and without {name}`RootPairing.IsRootSystem`, a
+Cartan-matrix-preserving bijection
+$`e : \operatorname{support}(b) \simeq \operatorname{support}(b_2)` between the simple roots of two
 finite reduced crystallographic root pairings extends via
-`RootPairing.Base.indexEquivOfCartanMatrixEq` to a bijection `ι ≃ ι₂` between their root index
-types. It relabels simple-root coordinates along `e.symm`, intertwines `P.rootSpanMem ℤ` with
-`b.toWeightBasisInt.equiv b₂.toWeightBasisInt e`, and preserves root heights, positivity, the
-positive roots, maximal root height (when the root sets are nonempty), and the highest root (when
-`P₂` is irreducible).
+{forward}`RootPairing.Base.indexEquivOfCartanMatrixEq` to a bijection $`\iota \simeq \iota_2`
+between their root index types. It relabels simple-root coordinates along {name}`Equiv.symm` of
+$`e`, intertwines {name}`RootPairing.rootSpanMem` of $`P` over $`\mathbb{Z}` (ℤ) with
+$`\operatorname{equiv}(\operatorname{toWeightBasisInt}(b), \operatorname{toWeightBasisInt}(b_2), e)`,
+and preserves root heights, positivity, the positive roots, maximal root height (when the root sets
+are nonempty), and the highest root (when $`P_2` is irreducible).
 
 ## Main results
 
-* `RootPairing.Base.indexEquivOfCartanMatrixEq`: bijection `ι ≃ ι₂` induced by a
-  Cartan-matrix-preserving bijection of simple roots, without `[IsRootSystem]` or equal base rings,
-  together with `rootCoefficients_indexEquivOfCartanMatrixEq`, `indexEquivOfCartanMatrixEq_symm`,
-  `rootSpanMem_indexEquivOfCartanMatrixEq`, `indexEquivOfCartanMatrixEq_apply_support`,
-  `indexEquivOfCartanMatrixEq_mem_support_iff`,
-  `height_indexEquivOfCartanMatrixEq`, `isPos_indexEquivOfCartanMatrixEq_iff`,
-  `image_indexEquivOfCartanMatrixEq_posRoots`, `height_highestRoot_eq_of_cartanMatrixEq`, and
-  `indexEquivOfCartanMatrixEq_highestRoot`.
-* `TauCeti.HasCartanType.height_highestRoot_eq`: bases of the same Cartan type, over possibly
-  different characteristic-zero domains, have highest roots of the same height.
-* `TauCeti.equivOfCartanMatrixEq_indexEquiv_apply`: the isomorphism constructed from a Cartan
-  matrix relabelling carries each simple-root index according to that relabelling.
-* `TauCeti.map_equivOfCartanMatrixEq`: transporting the first base along that isomorphism gives
-  the second base exactly.
-* `TauCeti.nonempty_equiv_of_hasCartanType`: **two root systems carrying bases of the same Cartan
-  type are isomorphic.**
+* {forward}`RootPairing.Base.indexEquivOfCartanMatrixEq`: bijection $`\iota \simeq \iota_2` induced
+  by a Cartan-matrix-preserving bijection of simple roots, without {name}`RootPairing.IsRootSystem`
+  or equal base rings, together with
+  {forward (full := RootPairing.Base.rootCoefficients_indexEquivOfCartanMatrixEq)}`rootCoefficients_indexEquivOfCartanMatrixEq`,
+  {forward (full := RootPairing.Base.indexEquivOfCartanMatrixEq_symm)}`indexEquivOfCartanMatrixEq_symm`,
+  {forward (full := RootPairing.Base.rootSpanMem_indexEquivOfCartanMatrixEq)}`rootSpanMem_indexEquivOfCartanMatrixEq`,
+  {forward (full := RootPairing.Base.indexEquivOfCartanMatrixEq_apply_support)}`indexEquivOfCartanMatrixEq_apply_support`,
+  {forward (full := RootPairing.Base.indexEquivOfCartanMatrixEq_mem_support_iff)}`indexEquivOfCartanMatrixEq_mem_support_iff`,
+  {forward (full := RootPairing.Base.height_indexEquivOfCartanMatrixEq)}`height_indexEquivOfCartanMatrixEq`,
+  {forward (full := RootPairing.Base.isPos_indexEquivOfCartanMatrixEq_iff)}`isPos_indexEquivOfCartanMatrixEq_iff`,
+  {forward (full := RootPairing.Base.image_indexEquivOfCartanMatrixEq_posRoots)}`image_indexEquivOfCartanMatrixEq_posRoots`,
+  {forward (full := RootPairing.Base.height_highestRoot_eq_of_cartanMatrixEq)}`height_highestRoot_eq_of_cartanMatrixEq`,
+  and
+  {forward (full := RootPairing.Base.indexEquivOfCartanMatrixEq_highestRoot)}`indexEquivOfCartanMatrixEq_highestRoot`.
+* {forward}`TauCeti.HasCartanType.height_highestRoot_eq`: bases of the same Cartan type, over
+  possibly different characteristic-zero domains, have highest roots of the same height.
+* {forward}`TauCeti.equivOfCartanMatrixEq_indexEquiv_apply`: the isomorphism constructed from a
+  Cartan matrix relabelling carries each simple-root index according to that relabelling.
+* {forward}`TauCeti.map_equivOfCartanMatrixEq`: transporting the first base along that isomorphism
+  gives the second base exactly.
+* {forward}`TauCeti.nonempty_equiv_of_hasCartanType`: *two root systems carrying bases of the same
+  Cartan type are isomorphic.*
 
 ## References
 
-This file proves `nonempty_equiv_of_hasCartanType`. See Bourbaki, *Lie Groups and Lie Algebras,
-Chapters 4-6*, chapter VI, §4, and Humphreys, *Introduction to Lie Algebras and Representation
-Theory*, §11.1, for the isomorphism theorem in the classical language.
+This file proves
+{forward (full := TauCeti.nonempty_equiv_of_hasCartanType)}`nonempty_equiv_of_hasCartanType`. See
+Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, chapter VI, §4, and Humphreys, *Introduction
+to Lie Algebras and Representation Theory*, §11.1, for the isomorphism theorem in the classical
+language.
 -/
 
 public section
@@ -90,9 +103,9 @@ private lemma comp_mem_range_rootCoefficients
     ext u; simp [Pi.single_apply, e.symm_apply_eq]
   rwa [hs] at h
 
-/-- **A Cartan-matrix-preserving bijection between the simple roots of two finite reduced
-crystallographic root pairings extends to a bijection between their root index types**, without
-requiring `[IsRootSystem]` or equal ambient scalar rings. -/
+/-- *A Cartan-matrix-preserving bijection between the simple roots of two finite reduced
+crystallographic root pairings extends to a bijection between their root index types*, without
+requiring {name}`RootPairing.IsRootSystem` or equal ambient scalar rings. -/
 noncomputable def indexEquivOfCartanMatrixEq
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
     (he : ∀ i j, b₂.cartanMatrix (e i) (e j) = b.cartanMatrix i j) : ι ≃ ι₂ :=
@@ -108,8 +121,8 @@ noncomputable def indexEquivOfCartanMatrixEq
   (Equiv.ofInjective b.rootCoefficients b.rootCoefficients_injective).trans <|
     hbij.equiv.trans (Equiv.ofInjective b₂.rootCoefficients b₂.rootCoefficients_injective).symm
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` relabels simple-root coefficient columns along
-`e.symm`. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` relabels simple-root coefficient columns
+along {lean}`e.symm`. -/
 @[simp]
 theorem rootCoefficients_indexEquivOfCartanMatrixEq
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -119,8 +132,8 @@ theorem rootCoefficients_indexEquivOfCartanMatrixEq
   simp only [indexEquivOfCartanMatrixEq, Equiv.trans_apply]
   exact Equiv.apply_ofInjective_symm b₂.rootCoefficients_injective _
 
-/-- The inverse of `RootPairing.Base.indexEquivOfCartanMatrixEq` is the equivalence induced by
-`e.symm`. -/
+/-- The inverse of {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` is the equivalence induced by
+{lean}`e.symm`. -/
 @[simp]
 theorem indexEquivOfCartanMatrixEq_symm
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -136,8 +149,9 @@ theorem indexEquivOfCartanMatrixEq_symm
     ((b.indexEquivOfCartanMatrixEq b₂ e he).symm j)) (e k)
   simpa using h.symm
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` intertwines `rootSpanMem ℤ` with the linear
-equivalence `b.toWeightBasisInt.equiv b₂.toWeightBasisInt e` of root lattices. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` intertwines
+$`\operatorname{rootSpanMem}(\mathbb{Z})` with the linear equivalence
+{lean}`b.toWeightBasisInt.equiv b₂.toWeightBasisInt e` of root lattices. -/
 @[simp]
 theorem rootSpanMem_indexEquivOfCartanMatrixEq
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -159,7 +173,7 @@ theorem rootSpanMem_indexEquivOfCartanMatrixEq
   exact (e.sum_comp fun u ↦ b.rootCoefficients i (e.symm u) • P₂.root u).symm.trans
     (Finset.sum_congr rfl fun k _ ↦ by simp)
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` extends `e` on simple-root indices. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` extends {lean}`e` on simple-root indices. -/
 @[simp]
 theorem indexEquivOfCartanMatrixEq_apply_support
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -171,7 +185,8 @@ theorem indexEquivOfCartanMatrixEq_apply_support
     b₂.rootCoefficients_coe (e i)]
   ext u; simp [Pi.single_apply, e.symm_apply_eq]
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` preserves and reflects simplicity of roots. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` preserves and reflects simplicity of roots.
+-/
 @[simp]
 theorem indexEquivOfCartanMatrixEq_mem_support_iff
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -184,7 +199,7 @@ theorem indexEquivOfCartanMatrixEq_mem_support_iff
   · rw [b.indexEquivOfCartanMatrixEq_apply_support b₂ e he ⟨i, h⟩]
     exact (e ⟨i, h⟩).property
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` preserves root heights. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` preserves root heights. -/
 @[simp]
 theorem height_indexEquivOfCartanMatrixEq
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -194,7 +209,7 @@ theorem height_indexEquivOfCartanMatrixEq
     ← b.sum_rootCoefficients_eq_height]
   exact e.symm.sum_comp (b.rootCoefficients i)
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` preserves positivity of roots. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` preserves positivity of roots. -/
 @[simp]
 theorem isPos_indexEquivOfCartanMatrixEq_iff
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -204,8 +219,8 @@ theorem isPos_indexEquivOfCartanMatrixEq_iff
     rootCoefficients_indexEquivOfCartanMatrixEq]
   exact ⟨fun h k ↦ by simpa using h (e k), fun h u ↦ h (e.symm u)⟩
 
-/-- `RootPairing.Base.indexEquivOfCartanMatrixEq` maps the positive roots of `b` onto the positive
-roots of `b₂`. -/
+/-- {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` maps the positive roots of {lean}`b` onto
+the positive roots of {lean}`b₂`. -/
 @[simp]
 theorem image_indexEquivOfCartanMatrixEq_posRoots
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -229,8 +244,8 @@ theorem height_highestRoot_eq_of_cartanMatrixEq [Nonempty ι] [Nonempty ι₂]
     rw [← height_indexEquivOfCartanMatrixEq b₂ b e.symm hsymm b₂.highestRoot]
     exact b.height_le_height_highestRoot _
 
-/-- When `P₂` is irreducible, `RootPairing.Base.indexEquivOfCartanMatrixEq` sends the highest root
-of `b` to the highest root of `b₂`. -/
+/-- When {lean}`P₂` is irreducible, {name}`RootPairing.Base.indexEquivOfCartanMatrixEq` sends the
+highest root of {lean}`b` to the highest root of {lean}`b₂`. -/
 @[simp]
 theorem indexEquivOfCartanMatrixEq_highestRoot [Nonempty ι] [Nonempty ι₂] [P₂.IsIrreducible]
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
@@ -256,7 +271,7 @@ variable {ι R M N ι₂ R₂ M₂ N₂ : Type*}
   {P : RootPairing ι R M N} [Finite ι] [Nonempty ι] [P.IsCrystallographic] [P.IsReduced]
   {P₂ : RootPairing ι₂ R₂ M₂ N₂} [Finite ι₂] [Nonempty ι₂] [P₂.IsCrystallographic] [P₂.IsReduced]
 
-/-- **Bases of the same Cartan type have highest roots of the same height**, for finite reduced
+/-- *Bases of the same Cartan type have highest roots of the same height*, for finite reduced
 crystallographic root pairings over possibly different characteristic-zero domains. -/
 theorem HasCartanType.height_highestRoot_eq {b : P.Base} {b₂ : P₂.Base} {t : DynkinType}
     (h : HasCartanType P b t) (h₂ : HasCartanType P₂ b₂ t) :
@@ -330,14 +345,15 @@ relabelling as an equivalence of based root systems. -/
     refine ⟨i, i.property, ?_⟩
     simp [i]
 
-/-- **Two root systems carrying bases of the same Cartan type are isomorphic.** This is the
+/-- *Two root systems carrying bases of the same Cartan type are isomorphic.* This is the
 rigidity half of the Cartan-Killing classification: the Dynkin type is not merely an invariant of a
 finite reduced crystallographic root system, it is a complete one.
 
 Only the existence of an isomorphism is asserted. The isomorphism produced depends on the two
-labellings of the supports by the nodes of `t`, which `TauCeti.HasCartanType` quantifies
+labellings of the supports by the nodes of {lean}`t`, which {name}`TauCeti.HasCartanType` quantifies
 existentially, so there is no canonical choice to name; a caller that needs one destructures the two
-`HasCartanType` witnesses and applies `RootPairing.Base.equivOfCartanMatrixEq` itself. -/
+{name}`HasCartanType` witnesses and applies {name}`RootPairing.Base.equivOfCartanMatrixEq` itself.
+-/
 theorem nonempty_equiv_of_hasCartanType (b : P.Base) (b₂ : P₂.Base) (t : DynkinType)
     (h : HasCartanType P b t) (h₂ : HasCartanType P₂ b₂ t) :
     Nonempty (P.Equiv P₂) :=

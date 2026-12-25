@@ -8,19 +8,21 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Chain
 import TauCeti.LinearAlgebra.RootSystem.Chain
 
+set_option doc.verso true
+
 /-!
 # Double root chains
 
-For a finite crystallographic root pairing, a double chain `β, α + β, 2α + β` has
-linearly independent step and initial roots, and ascending coefficient at least two.
-A local bound on the string length determines its descending and ascending coefficients.
-The exclusions `3α + β` and `α + 2β` needed in the Chevalley commutator formula follow
-from these coefficients, without reducedness or a global Cartan-integer bound.
+For a finite crystallographic root pairing, a double chain $`\beta, \alpha + \beta, 2\alpha + \beta`
+has linearly independent step and initial roots, and ascending coefficient at least two. A local
+bound on the string length determines its descending and ascending coefficients. The exclusions
+$`3\alpha + \beta` and $`\alpha + 2\beta` needed in the Chevalley commutator formula follow from
+these coefficients, without reducedness or a global Cartan-integer bound.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 -/
 
 public section
@@ -84,8 +86,9 @@ theorem chainTopCoeff_eq_two_of_chainTopCoeff_le_two {α β γ δ : ι}
     (htop : P.chainTopCoeff α β ≤ 2) : P.chainTopCoeff α β = 2 :=
   htop.antisymm (P.two_le_chainTopCoeff_of_root_eq_add_of_root_eq_add hγ hδ)
 
-/-- The sum `α + δ = 3α + β` is not a root if the `α`-string through `β` has top
-coefficient at most two, where `γ = α + β` and `δ = α + γ`. -/
+/-- The sum $`\alpha + \delta = 3\alpha + \beta` is not a root if the {lean}`α`-string through
+{lean}`β` has top coefficient at most two, where $`\gamma = \alpha + \beta` and
+$`\delta = \alpha + \gamma`. -/
 theorem root_add_root_notMem_range_root_of_chainTopCoeff_le_two {α β γ δ : ι}
     (hγ : P.root γ = P.root α + P.root β)
     (hδ : P.root δ = P.root α + P.root γ)
@@ -99,8 +102,8 @@ theorem root_add_root_notMem_range_root_of_chainTopCoeff_le_two {α β γ δ : �
     module
   simpa only [had] using hthree
 
-/-- If the `α`-string through `β` starts at `β` and has top coefficient two, then
-`β + γ = α + 2β` is not a root, where `γ = α + β`. -/
+/-- If the {lean}`α`-string through {lean}`β` starts at {lean}`β` and has top coefficient two, then
+$`\beta + \gamma = \alpha + 2\beta` is not a root, where $`\gamma = \alpha + \beta`. -/
 theorem root_add_root_notMem_range_root_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_two
     {α β γ : ι} (hγ : P.root γ = P.root α + P.root β)
     (hbot : P.chainBotCoeff α β = 0) (htop : P.chainTopCoeff α β = 2) :

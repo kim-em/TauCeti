@@ -6,52 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite-type Cartan inequality has finitely many natural solutions
 
-Let `A` be an integer matrix of finite type, that is a generalized Cartan matrix carrying a
-positive symmetrizer whose symmetrization is positive definite (`TauCeti.IsFiniteType`). This file
-proves that for every integer vector `y` the system of inequalities
+Let $`A` be an integer matrix of finite type, that is a generalized Cartan matrix carrying a
+positive symmetrizer whose symmetrization is positive definite ({name}`TauCeti.IsFiniteType`). This
+file proves that for every integer vector $`y` the system of inequalities
 
-`∑ j, A i j * c j ≤ y i`  (for every index `i`)
+$`\sum_j A(i, j) \cdot c(j) \le y(i)`  (for every index $`i`)
 
-has only finitely many solutions `c` in the **nonnegative** integers.
+has only finitely many solutions $`c` in the *nonnegative* integers.
 
-The system is the shape in which dominance bounds a weight from below. A weight `mu` lying under
-`lam` is `lam - ∑ j, c j • αⱼ` for natural numbers `c j`, and its value on the simple coroot
-`αᵢ^∨` is `lam (αᵢ^∨) - ∑ j, c j * ⟨αⱼ, αᵢ^∨⟩`; asking that value to be a natural number is exactly
-the displayed inequality for the transposed Cartan matrix. Finiteness of the solution set is
-therefore finiteness of the set of dominant weights under `lam`, which is how
-`TauCeti/LinearAlgebra/RootSystem/DominantCone.lean` uses it.
+The system is the shape in which dominance bounds a weight from below. A weight $`\mu` lying under
+$`\lambda` is $`\lambda - \sum_j c(j) \cdot \alpha_j` for natural numbers $`c(j)`, and its value on
+the simple coroot $`\alpha_i^\vee` is
+$`\lambda(\alpha_i^\vee) - \sum_j c(j) \cdot \langle \alpha_j, \alpha_i^\vee \rangle`; asking that
+value to be a natural number is exactly the displayed inequality for the transposed Cartan matrix.
+Finiteness of the solution set is therefore finiteness of the set of dominant weights under
+$`\lambda`, which is how {module -checked}`TauCeti.LinearAlgebra.RootSystem.DominantCone` uses it.
 
 ## Main results
 
-* `TauCeti.finite_setOf_forall_sum_mul_le`: **an inequality whose matrix has a positive
-  symmetrizer has finitely many natural solutions.**
+* {forward}`TauCeti.finite_setOf_forall_sum_mul_le`: *an inequality whose matrix has a positive
+  symmetrizer has finitely many natural solutions.*
 
 ## The argument
 
-Everything happens in the rational bilinear form `F u v = u ⬝ᵥ S *ᵥ v` of the symmetrization
-`S i j = d i * A i j`, which is symmetric and positive definite. Positive definiteness makes `S`
-invertible, so every linear functional on `B → ℚ` is `F (·) w` for some `w`; the two functionals
-this file represents that way are `c ↦ ∑ i, d i * y i * c i` and, for each index `k`, the `k`-th
-coordinate.
+Everything happens in the rational bilinear form $`F(u, v) = u \cdot (S v)` of the symmetrization
+$`S(i, j) = d(i) \cdot A(i, j)`, which is symmetric and positive definite. Positive definiteness
+makes $`S` invertible, so every linear functional on $`B \to \mathbb{Q}` is $`F (\cdot) w` for some
+$`w`; the two functionals this file represents that way are
+$`c \mapsto \sum_i d(i) \cdot y(i) \cdot c(i)` and, for each index $`k`, the $`k`-th coordinate.
 
-* Because the entries of `c` are nonnegative and the symmetrizer is positive, the inequalities sum
-  to `F x x ≤ F x z`, where `x` is `c` viewed rationally and `z` represents the first functional.
-  Cauchy-Schwarz for a positive semidefinite symmetric form
-  (`LinearMap.BilinForm.apply_sq_le_of_symm`) turns that into `F x x ≤ F z z`: a bound on the
-  length of `x` that does not depend on `c`.
-* Cauchy-Schwarz applied a second time, against the vector representing the `k`-th coordinate,
-  bounds each `c k` in terms of `F x x`. So the solutions lie in a product of finite intervals.
+* Because the entries of $`c` are nonnegative and the symmetrizer is positive, the inequalities sum
+  to $`F x x \le F x z`, where $`x` is $`c` viewed rationally and $`z` represents the first
+  functional. Cauchy-Schwarz for a positive semidefinite symmetric form
+  ({name}`LinearMap.BilinForm.apply_sq_le_of_symm`) turns that into $`F x x \le F z z`: a bound on
+  the length of $`x` that does not depend on $`c`.
+* Cauchy-Schwarz applied a second time, against the vector representing the $`k`-th coordinate,
+  bounds each $`c(k)` in terms of $`F(x, x)`. So the solutions lie in a product of finite intervals.
 
 No compactness, completeness or eigenvalue theory enters; the two applications of Cauchy-Schwarz
-replace them, which is what keeps the argument inside `ℚ`.
+replace them, which is what keeps the argument inside $`\mathbb{Q}`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §13.2, Lemma B.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §13.2, Lemma B.
 -/
 
 public section
@@ -62,14 +66,14 @@ namespace TauCeti
 
 variable {B : Type*} [Fintype B] {A : Matrix B B ℤ}
 
-/-- **A positively symmetrized matrix inequality has finitely many natural solutions.** Let `d` be
-a positive rational vector such that the matrix with entries `d i * A i j` is positive definite.
-For any integer vector `y`, only finitely many vectors `c` of natural numbers satisfy
-`∑ j, A i j * c j ≤ y i` at every index `i`.
+/-- *A positively symmetrized matrix inequality has finitely many natural solutions.* Let {lean}`d`
+be a positive rational vector such that the matrix with entries $`d(i) \cdot A(i, j)` is positive
+definite. For any integer vector {lean}`y`, only finitely many vectors $`c` of natural numbers
+satisfy $`\sum_j A(i, j) \cdot c(j) \le y(i)` at every index $`i`.
 
-Positive definiteness of the symmetrization of `A` is what makes the solution set bounded: the
-inequalities force the length of `c` in the symmetrized form to stay below a bound read off from
-`y` alone. -/
+Positive definiteness of the symmetrization of {lean}`A` is what makes the solution set bounded: the
+inequalities force the length of $`c` in the symmetrized form to stay below a bound read off from
+{lean}`y` alone. -/
 theorem finite_setOf_forall_sum_mul_le (d : B → ℚ) (hd : ∀ i, 0 < d i)
     (hpd : (Matrix.of fun i j ↦ d i * (A i j : ℚ)).PosDef) (y : B → ℤ) :
     {c : B → ℕ | ∀ i, ∑ j, A i j * (c j : ℤ) ≤ y i}.Finite := by

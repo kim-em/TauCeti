@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.TripledWeight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spin indices in the tripled type-D4 weight table
 
-The last sixteen entries of `TauCeti.DynkinType.d4TripledWeight` are the weights of the two
-half-spin representations of type `D₄`. This file identifies them precisely with the sign sets
+The last sixteen entries of {name}`TauCeti.DynkinType.d4TripledWeight` are the weights of the two
+half-spin representations of type $`D_4`. This file identifies them precisely with the sign sets
 that index the exterior spin basis.
 
-The index `d4SpinIndex s` is characterized by having weight `typeDSpinWeight s`. Injectivity of
-the two weight families makes this choice unique. Odd sign sets give the block `V(ϖ₃)`, numbered
-`1` by `d4TripledSummand`, and even sign sets give `V(ϖ₄)`, numbered `2`. Consequently the
-index map is an equivalence from all sixteen sign sets onto the complement of the natural
-eight-dimensional block.
+The index {forward_lean (ns := TauCeti.DynkinType)}`d4SpinIndex s` is characterized by having weight
+{forward_lean (ns := TauCeti.DynkinType)}`typeDSpinWeight s`. Injectivity of the two weight families
+makes this choice unique. Odd sign sets give the block $`V(\varpi_3)`, numbered $`1` by
+{forward_lean (ns := TauCeti.DynkinType)}`d4TripledSummand`, and even sign sets give $`V(\varpi_4)`,
+numbered $`2`. Consequently the index map is an equivalence from all sixteen sign sets onto the
+complement of the natural eight-dimensional block.
 
 The equivalence also conjugates the simple reflections on sign sets to the restrictions of the
 tripled simple reflections. Thus it fixes both the Bourbaki node numbering and the target basis
@@ -27,18 +31,18 @@ then treat the scalar signs of the root operators separately.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.d4SpinIndex`: the tripled-table index of a type-`D₄` spin sign set.
-* `TauCeti.DynkinType.d4TripledSummand_d4SpinIndex`: the half-spin block is determined by the
-  parity of the sign set.
-* `TauCeti.DynkinType.d4SpinIndexEquiv`: the sixteen spin sign sets are equivalent to the
+* {forward}`TauCeti.DynkinType.d4SpinIndex`: the tripled-table index of a type-$`D_4` spin sign set.
+* {forward}`TauCeti.DynkinType.d4TripledSummand_d4SpinIndex`: the half-spin block is determined by
+  the parity of the sign set.
+* {forward}`TauCeti.DynkinType.d4SpinIndexEquiv`: the sixteen spin sign sets are equivalent to the
   non-natural entries of the tripled table.
-* `TauCeti.DynkinType.d4SpinIndexEquiv_typeDSpinReflection`: this equivalence intertwines all
-  four simple reflections.
+* {forward}`TauCeti.DynkinType.d4SpinIndexEquiv_typeDSpinReflection`: this equivalence intertwines
+  all four simple reflections.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -47,16 +51,16 @@ namespace TauCeti.DynkinType
 
 /-! ## The spin index and its weight -/
 
-/-- The unique entry of the tripled type-`D₄` table carrying the weight of a spin sign set.
+/-- The unique entry of the tripled type-$`D_4` table carrying the weight of a spin sign set.
 
-Existence comes from `range_typeDSpinWeight_four_subset_range_d4TripledWeight`; uniqueness follows
-from `d4TripledWeight_injective`. The map from sign sets is itself injective by
-`d4SpinIndex_injective`. -/
+Existence comes from {name}`range_typeDSpinWeight_four_subset_range_d4TripledWeight`; uniqueness
+follows from {name}`d4TripledWeight_injective`. The map from sign sets is itself injective by
+{forward}`d4SpinIndex_injective`. -/
 noncomputable def d4SpinIndex (s : Finset (Fin 4)) : Fin 24 :=
   Classical.choose
     (range_typeDSpinWeight_four_subset_range_d4TripledWeight ⟨s, rfl⟩)
 
-/-- The tripled weight at the spin index is the integral type-`D₄` spin weight. -/
+/-- The tripled weight at the spin index is the integral type-$`D_4` spin weight. -/
 @[simp]
 theorem d4TripledWeight_d4SpinIndex (s : Finset (Fin 4)) :
     d4TripledWeight (d4SpinIndex s) = typeDSpinWeight s :=
@@ -80,7 +84,8 @@ theorem d4SpinIndex_typeDSpinReflection (i : Fin 4) (s : Finset (Fin 4)) :
 
 /-! ## The two half-spin blocks -/
 
-/-- Odd spin sign sets index the `V(ϖ₃)` block and even sign sets index the `V(ϖ₄)` block. -/
+/-- Odd spin sign sets index the $`V(\varpi_3)` block and even sign sets index the $`V(\varpi_4)`
+block. -/
 @[simp]
 theorem d4TripledSummand_d4SpinIndex (s : Finset (Fin 4)) :
     d4TripledSummand (d4SpinIndex s) = if Even s.card then 2 else 1 :=
@@ -121,13 +126,13 @@ private theorem d4SpinIndexSubtype_bijective : Function.Bijective d4SpinIndexSub
     obtain ⟨s, hs⟩ := ha
     exact ⟨s, Subtype.ext hs⟩
 
-/-- The type-`D₄` spin sign sets are equivalent to the two half-spin blocks of the tripled
+/-- The type-$`D_4` spin sign sets are equivalent to the two half-spin blocks of the tripled
 weight table. -/
 noncomputable def d4SpinIndexEquiv :
     Finset (Fin 4) ≃ {a : Fin 24 // d4TripledSummand a ≠ 0} :=
   Equiv.ofBijective d4SpinIndexSubtype d4SpinIndexSubtype_bijective
 
-/-- The underlying table index of `d4SpinIndexEquiv s` is `d4SpinIndex s`. -/
+/-- The underlying table index of {lean}`d4SpinIndexEquiv s` is {lean}`d4SpinIndex s`. -/
 @[simp]
 theorem coe_d4SpinIndexEquiv (s : Finset (Fin 4)) :
     (d4SpinIndexEquiv s : Fin 24) = d4SpinIndex s := by

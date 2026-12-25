@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 
+set_option doc.verso true
+
 /-!
 # Comparing Weyl groups through their reflection permutations
 
@@ -16,8 +18,8 @@ indices. This comparison does not require an equivalence of weight lattices: it 
 for example, to the full coordinate-difference (GLₙ) datum and the adjoint datum
 of type A, whose character lattices have different ranks.
 
-The construction compares the ranges of Mathlib's `RootPairing.weylGroupToPerm`,
-using `RootPairing.range_weylGroupToPerm`. The resulting equivalence preserves the
+The construction compares the ranges of Mathlib's {name}`RootPairing.weylGroupToPerm`,
+using {name}`RootPairing.range_weylGroupToPerm`. The resulting equivalence preserves the
 root-index action and each indexed reflection.
 -/
 
@@ -43,8 +45,9 @@ def weylGroupEquivOfReflectionPermEq : P.weylGroup ≃* Q.weylGroup :=
       rw [range_weylGroupToPerm, range_weylGroupToPerm, h])).trans
       (MonoidHom.ofInjective hQ).symm)
 
-/-- The reflection-permutation comparison preserves the entire action on root indices.
-Use this with `rw`; simplification unfolds `weylGroupToPerm` to `indexEquiv`. -/
+/-- The reflection-permutation comparison preserves the entire action on root indices. Use this with
+{tactic}`rw`; simplification unfolds {name}`weylGroupToPerm` to
+{name (full := RootPairing.Hom.indexEquiv)}`indexEquiv`. -/
 theorem weylGroupToPerm_weylGroupEquivOfReflectionPermEq (w : P.weylGroup) :
     Q.weylGroupToPerm (weylGroupEquivOfReflectionPermEq P Q h hP hQ w) =
       P.weylGroupToPerm w := by

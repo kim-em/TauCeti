@@ -8,65 +8,71 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Reduced
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NonSimplyLaced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducedness of the pinned root data
 
-The pinned simply connected root data of types `A`, `D`, `E₆`, `E₇`, and `E₈` are reduced. Their
-character and cocharacter lattices use different preferred bases, so reducedness is not obtained
-by identifying each root with its coroot. Instead, their coordinate constructions all exhibit a
-symmetric root--coroot pairing. `RootPairing.isReduced_of_pairing_comm` then rules out nontrivial
-multiples among their roots.
+The pinned simply connected root data of types $`A`, $`D`, $`E_6`, $`E_7`, and $`E_8` are reduced.
+Their character and cocharacter lattices use different preferred bases, so reducedness is not
+obtained by identifying each root with its coroot. Instead, their coordinate constructions all
+exhibit a symmetric root--coroot pairing. {name}`RootPairing.isReduced_of_pairing_comm` then rules
+out nontrivial multiples among their roots.
 
-These instances supply the reducedness hypothesis needed to apply Mathlib's Geck construction to
-the rational scalar extensions of the pinned data. The non-simply-laced cases are supplied by
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NonSimplyLaced`; the final theorem here
-collects all the cases uniformly.
+These instances supply the reducedness hypothesis needed to apply Mathlib's Geck construction to the
+rational scalar extensions of the pinned data. The non-simply-laced cases are supplied by
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NonSimplyLaced`; the final
+theorem here collects all the cases uniformly.
 
 ## Main results
 
-* Reducedness results for `DynkinType.typeASimplyConnectedRootDatum`,
-  `typeDSimplyConnectedRootDatum`, `e6SimplyConnectedRootDatum`,
-  `e7SimplyConnectedRootDatum`, and `e8SimplyConnectedRootDatum`.
-* `DynkinType.isReduced_simplyConnectedRootDatum`: the uniform reducedness theorem for every
-  valid Dynkin type.
+* Reducedness results for
+  {name (full := TauCeti.DynkinType.typeASimplyConnectedRootDatum)}`DynkinType.typeASimplyConnectedRootDatum`,
+  {forward_lean (ns := TauCeti.DynkinType)}`typeDSimplyConnectedRootDatum`,
+  {forward_lean (ns := TauCeti.DynkinType)}`e6SimplyConnectedRootDatum`,
+  {forward_lean (ns := TauCeti.DynkinType)}`e7SimplyConnectedRootDatum`, and
+  {forward_lean (ns := TauCeti.DynkinType)}`e8SimplyConnectedRootDatum`.
+* {forward (full := TauCeti.DynkinType.isReduced_simplyConnectedRootDatum)}`DynkinType.isReduced_simplyConnectedRootDatum`:
+  the uniform reducedness theorem for every valid Dynkin type.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates I, IV--VII.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates I, IV--VII.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- The pinned simply connected root datum of type `A` is reduced. -/
+/-- The pinned simply connected root datum of type {name}`A` is reduced. -/
 instance isReduced_typeASimplyConnectedRootDatum (n : ℕ) :
     (typeASimplyConnectedRootDatum n).IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ pairing_typeASimplyConnectedRootDatum_comm
 
-/-- The pinned simply connected root datum of type `D` is reduced. -/
+/-- The pinned simply connected root datum of type {name}`D` is reduced. -/
 instance isReduced_typeDSimplyConnectedRootDatum (n : ℕ) (hn : 4 ≤ n) :
     (typeDSimplyConnectedRootDatum n hn).IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ (pairing_typeDSimplyConnectedRootDatum_comm hn)
 
-/-- The pinned simply connected root datum of type `E₆` is reduced. -/
+/-- The pinned simply connected root datum of type $`E_6` is reduced. -/
 instance instIsReducedE6SimplyConnectedRootDatum : e6SimplyConnectedRootDatum.IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ fun i j => by
     simpa only [e6SimplyConnectedRootDatum_pairing] using e6Root_dotProduct_e6Coroot_comm i j
 
-/-- The pinned simply connected root datum of type `E₇` is reduced. -/
+/-- The pinned simply connected root datum of type $`E_7` is reduced. -/
 instance instIsReducedE7SimplyConnectedRootDatum : e7SimplyConnectedRootDatum.IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ fun i j => by
     simpa only [e7SimplyConnectedRootDatum_pairing] using e7Root_dotProduct_e7Coroot_comm i j
 
-/-- The pinned simply connected root datum of type `E₈` is reduced. -/
+/-- The pinned simply connected root datum of type $`E_8` is reduced. -/
 instance instIsReducedE8SimplyConnectedRootDatum : e8SimplyConnectedRootDatum.IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ fun i j => by
     simpa only [e8SimplyConnectedRootDatum_pairing] using e8Root_dotProduct_e8Coroot_comm i j
 
-/-- **The pinned integral datum is reduced**, uniformly in the valid Dynkin type. -/
+/-- *The pinned integral datum is reduced*, uniformly in the valid Dynkin type. -/
 theorem isReduced_simplyConnectedRootDatum (t : DynkinType) (ht : t.Valid) :
     (t.simplyConnectedRootDatum ht).IsReduced := by
   cases t with

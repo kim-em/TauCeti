@@ -12,63 +12,74 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Star.Pi
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed hermitian spaces and adjoints
 
-Let `K` be a commutative ring with a ring endomorphism `σ` (the involution: the identity for
+Let $`K` be a commutative ring with a ring endomorphism $`\sigma` (the involution: the identity for
 orthogonal and symplectic forms, the Galois conjugation of a quadratic extension for hermitian and
-skew-hermitian forms) and let `ε = ±1`. A **signed hermitian space** is a `K`-module `V` with a
-nondegenerate `ε`-hermitian form: a pairing `h : V × V → K`, `σ`-semilinear in the first
-variable and linear in the second, with `h w v = ε σ (h v w)`.
+skew-hermitian forms) and let $`\varepsilon = \pm1`. A *signed hermitian space* is a $`K`-module
+$`V` with a nondegenerate $`\varepsilon`-hermitian form: a pairing $`h : V \times V \to K`,
+$`\sigma`-semilinear in the first variable and linear in the second, with
+$`h(w, v) = \varepsilon \sigma(h(v, w))`.
 
-Over a field, let `(V₁, h₁)` and `(V₂, h₂)` be signed hermitian spaces of the same sign, with `V₁`
-finite-dimensional. Every linear map `X : V₁ → V₂` has a unique adjoint `X^τ : V₂ → V₁`,
-characterized by `h₂ (X v) w = h₁ v (X^τ w)`. The adjoint is `σ`-semilinear in `X` and reverses
-composition; when `V₂` is finite-dimensional too it is an involution. The two spaces must carry
-their own forms: for the lines `⟨1⟩` and `⟨a⟩`, with forms `σ x * y` and `σ x * a * y`, the adjoint
-of the identity map from `⟨a⟩` to `⟨1⟩` is multiplication by `a⁻¹`, not the identity.
+Over a field, let $`(V_1, h_1)` and $`(V_2, h_2)` be signed hermitian spaces of the same sign, with
+$`V_1` finite-dimensional. Every linear map $`X : V_1 \to V_2` has a unique adjoint
+$`X^{\tau} : V_2 \to V_1`, characterized by $`h_2(X(v), w) = h_1(v, X^{\tau}(w))`. The adjoint is
+$`\sigma`-semilinear in $`X` and reverses composition; when $`V_2` is finite-dimensional too it is
+an involution. The two spaces must carry their own forms: for the lines $`\langle1\rangle` and
+$`\langle a\rangle`, with forms $`\sigma(x) \cdot y` and $`\sigma(x) \cdot a \cdot y`, the adjoint
+of the identity map from $`\langle a\rangle` to $`\langle1\rangle` is multiplication by $`a^{-1}`,
+not the identity.
 
-On a single finite-dimensional signed hermitian space this gives the adjoint `a*` of an
-endomorphism `a`, characterized by `h (a v) w = h v (a* w)`. This is the adjoint that defines the
-unitary group `{g | g* g = 1}` and its Lie algebra `{X | X* = -X}`.
+On a single finite-dimensional signed hermitian space this gives the adjoint $`a^*` of an
+endomorphism $`a`, characterized by $`h(a(v), w) = h(v, a^*(w))`. This is the adjoint that defines
+the unitary group {lean}`{g | g* g = 1}` and its Lie algebra $`\{X \mid X^* = -X\}`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace K V σ ε`: a nondegenerate `ε`-hermitian form on `V`;
-* `TauCeti.signedHermitianHomAdjoint H₁ H₂`: the adjoint, as a `σ`-semilinear map
-  `(V₁ →ₗ[K] V₂) →ₛₗ[σ] (V₂ →ₗ[K] V₁)`;
-* `TauCeti.signedHermitianAdjoint H`: the adjoint `signedHermitianHomAdjoint H H`, as a
-  `σ`-semilinear map on `Module.End K V`;
-* `TauCeti.SignedHermitianSpace.standard`: the standard hermitian form `∑ σ (v i) * w i` on
-  `n → K`, whose adjoint is the conjugate transpose
-  (`TauCeti.signedHermitianHomAdjoint_standard_toLin'`,
-  `TauCeti.signedHermitianAdjoint_standard_toLin'`);
-* `TauCeti.SignedHermitianSpace.diagonal σ ε a`: the diagonal space `⟨a₁, …, aₙ⟩`, the form
-  `∑ σ (v i) * a i * w i` on `n → K`.
-* `TauCeti.SignedHermitianSpace.ofMatrix A`: the hermitian space of a left-separating hermitian
-  matrix `A` over a commutative star ring, the form `star x ⬝ᵥ A *ᵥ y` on `n → K`.
+* {forward}`TauCeti.SignedHermitianSpace` K V σ ε: a nondegenerate $`\varepsilon`-hermitian form on
+  $`V`;
+* {forward}`TauCeti.signedHermitianHomAdjoint` H₁ H₂: the adjoint, as a $`\sigma`-semilinear map
+  from $`K`-linear maps $`V_1 \to V_2` to $`K`-linear maps $`V_2 \to V_1`;
+* {forward}`TauCeti.signedHermitianAdjoint` H: the adjoint
+  {forward}`TauCeti.signedHermitianHomAdjoint` H H, as a $`\sigma`-semilinear map on
+  {name}`Module.End` K V;
+* {forward}`TauCeti.SignedHermitianSpace.standard`: the standard hermitian form
+  $`\sum \sigma(v(i)) \cdot w(i)` on $`n \to K`, whose adjoint is the conjugate transpose
+  ({forward}`TauCeti.signedHermitianHomAdjoint_standard_toLin'`,
+  {forward}`TauCeti.signedHermitianAdjoint_standard_toLin'`);
+* {forward}`TauCeti.SignedHermitianSpace.diagonal` σ ε a: the diagonal space
+  $`\langle a_1, \ldots, a_n\rangle`, the form $`\sum \sigma(v(i)) \cdot a(i) \cdot w(i)` on
+  $`n \to K`.
+* {forward}`TauCeti.SignedHermitianSpace.ofMatrix` A: the hermitian space of a left-separating
+  hermitian matrix $`A` over a commutative star ring, the form $`\operatorname{star}(x) \cdot (A y)`
+  on $`n \to K`.
 
 ## Main statements
 
-* `TauCeti.signedHermitianHomAdjoint_unique`, `TauCeti.signedHermitianAdjoint_unique`: a map `Y`
-  with `h₂ (X v) w = h₁ v (Y w)` is the adjoint of `X`;
-* `TauCeti.signedHermitianHomAdjoint_comp`, `TauCeti.signedHermitianAdjoint_comp`: the adjoint
-  reverses composition;
-* `TauCeti.signedHermitianHomAdjoint_signedHermitianHomAdjoint`,
-  `TauCeti.signedHermitianAdjoint_involutive`: `X^τ^τ = X`;
-* `TauCeti.signedHermitianAdjoint_id`: the adjoint of the identity is the identity;
-* `TauCeti.signedHermitianHomAdjoint_apply_signedHermitianHomAdjoint_symm_apply` and
-  `TauCeti.signedHermitianHomAdjoint_symm_apply_signedHermitianHomAdjoint_apply`: the adjoint of
-  the inverse of a linear equivalence is the inverse of its adjoint;
-* `TauCeti.signedHermitianAdjoint_symm_of_signedHermitianAdjoint_eq`: the inverse of a
+* {forward}`TauCeti.signedHermitianHomAdjoint_unique`,
+  {forward}`TauCeti.signedHermitianAdjoint_unique`: a map $`Y` with $`h_2(X(v), w) = h_1(v, Y(w))`
+  is the adjoint of $`X`;
+* {forward}`TauCeti.signedHermitianHomAdjoint_comp`, {forward}`TauCeti.signedHermitianAdjoint_comp`:
+  the adjoint reverses composition;
+* {forward}`TauCeti.signedHermitianHomAdjoint_signedHermitianHomAdjoint`,
+  {forward}`TauCeti.signedHermitianAdjoint_involutive`: $`X^{\tau^{\tau}} = X`;
+* {forward}`TauCeti.signedHermitianAdjoint_id`: the adjoint of the identity is the identity;
+* {forward}`TauCeti.signedHermitianHomAdjoint_apply_signedHermitianHomAdjoint_symm_apply` and
+  {forward}`TauCeti.signedHermitianHomAdjoint_symm_apply_signedHermitianHomAdjoint_apply`: the
+  adjoint of the inverse of a linear equivalence is the inverse of its adjoint;
+* {forward}`TauCeti.signedHermitianAdjoint_symm_of_signedHermitianAdjoint_eq`: the inverse of a
   self-adjoint automorphism is self-adjoint;
-* `TauCeti.SignedHermitianSpace.map_map_eq_of_nontrivial`: on a nonzero signed hermitian space
-  over a domain, `σ σ = id`.
+* {forward}`TauCeti.SignedHermitianSpace.map_map_eq_of_nontrivial`: on a nonzero signed hermitian
+  space over a domain, $`\sigma \sigma = id`.
 
 ## References
 
-* R. Kurinczuk, D. Skodlerack and S. Stevens, *Endo-parameters for p-adic classical groups*,
+* R. Kurinczuk, D. Skodlerack and S. Stevens, _Endo-parameters for p-adic classical groups_,
   Invent. Math. 223 (2021), 597–723, §3.3.
 -/
 
@@ -83,19 +94,21 @@ section CommRing
 variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V] {σ : K →+* K} {ε : ℤˣ}
 
 variable (K V σ ε) in
-/-- A **signed hermitian space** `(V, h)` over a commutative ring `K` with involution `σ`, of sign
-`ε = ±1`: a form `h` on `V`, `σ`-semilinear in the first variable and linear in the second, which is
-`ε`-hermitian, `h w v = ε σ (h v w)`, and nondegenerate. For `σ = id` and `ε = 1` (resp. `-1`)
-these are the nondegenerate symmetric (resp. skew-symmetric) bilinear forms; for the conjugation
-of a quadratic extension they are the hermitian (resp. skew-hermitian) forms.
+/-- A *signed hermitian space* $`(V, h)` over a commutative ring {lean}`K` with involution
+{lean}`σ`, of sign $`\varepsilon = \pm1`: a form $`h` on {lean}`V`, {lean}`σ`-semilinear in the
+first variable and linear in the second, which is {lean}`ε`-hermitian,
+$`h(w, v) = \varepsilon \sigma(h(v, w))`, and nondegenerate. For $`\sigma = id` and
+$`\varepsilon = 1` (resp. $`-1`) these are the nondegenerate symmetric (resp. skew-symmetric)
+bilinear forms; for the conjugation of a quadratic extension they are the hermitian (resp.
+skew-hermitian) forms.
 
-Only left separation is stored: by `ε`-hermitian symmetry it gives right separation
-(`SignedHermitianSpace.nondegenerate`). -/
+Only left separation is stored: by {lean}`ε`-hermitian symmetry it gives right separation
+({forward}`SignedHermitianSpace.nondegenerate`). -/
 @[ext]
 structure SignedHermitianSpace where
-  /-- The form, `σ`-semilinear in the first variable and linear in the second. -/
+  /-- The form, {lean}`σ`-semilinear in the first variable and linear in the second. -/
   form : V →ₛₗ[σ] V →ₗ[K] K
-  /-- The form is `ε`-hermitian. -/
+  /-- The form is {lean}`ε`-hermitian. -/
   form_swap : ∀ v w, form w v = ε • σ (form v w)
   /-- The only vector orthogonal to every vector is zero. -/
   separatingLeft : form.SeparatingLeft
@@ -104,18 +117,19 @@ namespace SignedHermitianSpace
 
 variable (H : SignedHermitianSpace K V σ ε)
 
-/-- A signed hermitian form is reflexive: `h v w = 0` if and only if `h w v = 0`. -/
+/-- A signed hermitian form is reflexive: $`h(v, w) = 0` if and only if $`h(w, v) = 0`. -/
 theorem isRefl : H.form.IsRefl := fun v w hvw ↦ by
   rw [H.form_swap, hvw, map_zero, smul_zero]
 
-/-- The value `h x x` of an `ε`-hermitian form satisfies `σ (h x x) = ε h x x`: it is fixed by the
-involution for a hermitian form and negated by it for a skew-hermitian one. -/
+/-- The value $`h(x, x)` of an {lean}`ε`-hermitian form satisfies
+$`\sigma(h(x, x)) = \varepsilon h(x, x)`: it is fixed by the involution for a hermitian form and
+negated by it for a skew-hermitian one. -/
 theorem apply_form_self (x : V) : σ (H.form x x) = ε • H.form x x := by
   conv_rhs => rw [H.form_swap x x]
   rw [smul_smul, Int.units_mul_self, one_smul]
 
 /-- The value of a signed hermitian form on two scaled vectors:
-`h(c x, d y) = σ c * (d * h(x, y))`. -/
+$`h(c(x), d(y)) = \sigma(c) \cdot (d \cdot h(x, y))`. -/
 theorem form_smul_smul (c d : K) (x y : V) :
     H.form (c • x) (d • y) = σ c * (d * H.form x y) := by
   simp only [map_smulₛₗ, LinearMap.smul_apply, smul_eq_mul, RingHom.id_apply]
@@ -129,8 +143,8 @@ theorem separatingRight : H.form.SeparatingRight := fun w hw ↦
 theorem nondegenerate : H.form.Nondegenerate :=
   ⟨H.separatingLeft, H.separatingRight⟩
 
-/-- A signed hermitian form of sign `1` is hermitian symmetric in the sense of Mathlib's
-`LinearMap.IsSymm`. -/
+/-- A signed hermitian form of sign $`1` is hermitian symmetric in the sense of Mathlib's
+{name}`LinearMap.IsSymm`. -/
 theorem isSymm (H : SignedHermitianSpace K V σ 1) : H.form.IsSymm :=
   ⟨fun v w ↦ by rw [H.form_swap v w, one_smul]⟩
 
@@ -141,9 +155,11 @@ section Diagonal
 variable [RingHomInvPair σ σ]
 
 variable (σ ε) in
-/-- The **diagonal space** `⟨a₁, …, aₙ⟩`: the module `n → K` with the form
-`h x y = ∑ σ (x i) * a i * y i` of the diagonal matrix `diag (a₁, …, aₙ)`, for non-zero-divisors
-`a i` with `σ (a i) = ε • a i`. Over a field, `standard σ n` is the case `ε = 1`, `a i = 1`. -/
+/-- The *diagonal space* $`\langle a_1, \ldots, a_n\rangle`: the module $`n \to K` with the form
+$`h(x, y) = \sum \sigma(x(i)) \cdot a(i) \cdot y(i)` of the diagonal matrix
+$`\operatorname{diag}(a_1, \ldots, a_n)`, for non-zero-divisors $`a(i)` with
+{lean}`∀ i, σ (a i) = ε • a i`. Over a field, {forward}`TauCeti.SignedHermitianSpace.standard` σ n
+is the case $`\varepsilon = 1`, $`a(i) = 1`. -/
 def diagonal {n : Type*} [Fintype n] [DecidableEq n] (a : n → K) (ha : ∀ i, σ (a i) = ε • a i)
     (ha₀ : ∀ i, a i ∈ nonZeroDivisors K) : SignedHermitianSpace K (n → K) σ ε where
   form := Matrix.toLinearMapₛₗ₂' K σ (RingHom.id K) (Matrix.diagonal a)
@@ -159,15 +175,15 @@ def diagonal {n : Type*} [Fintype n] [DecidableEq n] (a : n → K) (ha : ∀ i, 
     have := (mul_right_mem_nonZeroDivisors_eq_zero_iff (ha₀ j)).1 hj
     exact (map_eq_zero_iff _ (RingHomInvPair.toRingEquiv σ σ).injective).1 this
 
-/-- The form of `⟨a₁, …, aₙ⟩` is the sesquilinear form of the diagonal matrix
-`diag (a₁, …, aₙ)`. -/
+/-- The form of $`\langle a_1, \ldots, a_n\rangle` is the sesquilinear form of the diagonal matrix
+$`\operatorname{diag}(a_1, \ldots, a_n)`. -/
 theorem diagonal_form {n : Type*} [Fintype n] [DecidableEq n] (a : n → K)
     (ha : ∀ i, σ (a i) = ε • a i) (ha₀ : ∀ i, a i ∈ nonZeroDivisors K) :
     (diagonal σ ε a ha ha₀).form =
       Matrix.toLinearMapₛₗ₂' K σ (RingHom.id K) (Matrix.diagonal a) := by
   rw [diagonal]
 
-/-- The form of `⟨a₁, …, aₙ⟩` is `∑ σ (x i) * a i * y i`. -/
+/-- The form of $`\langle a_1, \ldots, a_n\rangle` is $`\sum \sigma(x(i)) \cdot a(i) \cdot y(i)`. -/
 @[simp]
 theorem diagonal_form_apply {n : Type*} [Fintype n] [DecidableEq n] (a : n → K)
     (ha : ∀ i, σ (a i) = ε • a i) (ha₀ : ∀ i, a i ∈ nonZeroDivisors K) (x y : n → K) :
@@ -184,15 +200,20 @@ open Matrix
 
 variable [StarRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The **hermitian space of a left-separating hermitian matrix** `A`, for instance an invertible
-one: the module `n → K` with the form `⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y` (`ofMatrix_form_apply`), whose
-Gram matrix in the standard basis is `A`.
+/-- The *hermitian space of a left-separating hermitian matrix* {lean}`A`, for instance an
+invertible one: the module $`n \to K` with the form
+$`\langle x, y\rangle = \operatorname{star}(x) \cdot (A y)` ({forward}`ofMatrix_form_apply`), whose
+Gram matrix in the standard basis is {lean}`A`.
 
-The construction is adapted from the hermitian space of a matrix built in the proof of
-`New.witt_of_quasiReflection_mem` in `src/Lib/Adelic/Witt/WittTheorem.lean` of
-leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0; it descends from
-https://github.com/lsernau/grh-lean), there for an invertible matrix over a field:
+The construction is adapted from the hermitian space of a matrix built in the proof of the source's
+lemma on Witt's theorem for quasi-reflections in [src/Lib/Adelic/Witt/WittTheorem.lean][WittTheorem]
+of leanprover-community/riemann-hypothesis at commit [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache
+2.0; it descends from https://github.com/lsernau/grh-lean), there for an invertible matrix over a
+field:
 https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Witt/WittTheorem.lean#L158
+
+[WittTheorem]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Witt/WittTheorem.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 def ofMatrix (A : Matrix n n K) (hA : A.IsHermitian) (hSep : A.SeparatingLeft) :
     SignedHermitianSpace K (n → K) (starRingEnd K) 1 where
@@ -207,12 +228,13 @@ def ofMatrix (A : Matrix n n K) (hA : A.IsHermitian) (hSep : A.SeparatingLeft) :
     refine star_eq_zero.mp (separatingLeft_def.mp hSep (star x) fun y ↦ ?_)
     simpa only [Matrix.toLinearMapₛₗ₂'_apply', TauCeti.starRingEnd_comp_eq_star] using hx y
 
-/-- The form of `ofMatrix A` is the sesquilinear form of the matrix `A`. -/
+/-- The form of {lean}`ofMatrix A` is the sesquilinear form of the matrix {lean}`A`. -/
 theorem ofMatrix_form (A : Matrix n n K) (hA : A.IsHermitian) (hSep : A.SeparatingLeft) :
     (ofMatrix A hA hSep).form = Matrix.toLinearMapₛₗ₂' K (starRingEnd K) (RingHom.id K) A := by
   rw [ofMatrix]
 
-/-- The form of `ofMatrix A` is `⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y`. -/
+/-- The form of {lean}`ofMatrix A` is $`\langle x, y\rangle = \operatorname{star}(x) \cdot (A y)`.
+-/
 @[simp]
 theorem ofMatrix_form_apply (A : Matrix n n K) (hA : A.IsHermitian) (hSep : A.SeparatingLeft)
     (x y : n → K) : (ofMatrix A hA hSep).form x y = star x ⬝ᵥ A *ᵥ y := by
@@ -221,7 +243,9 @@ theorem ofMatrix_form_apply (A : Matrix n n K) (hA : A.IsHermitian) (hSep : A.Se
 end OfMatrix
 
 /-- On a nonzero signed hermitian space over a domain, the involution squares to the identity:
-`σ σ` fixes every value of the form, in particular `a h v w` for a nonzero value `h v w`. -/
+$`\sigma \sigma` fixes every value of the form, in particular $`a \cdot h(v, w)` for a nonzero value
+$`h(v, w)`.
+-/
 theorem map_map_eq_of_nontrivial [IsDomain K] (H : SignedHermitianSpace K V σ ε) [Nontrivial V]
     (a : K) : σ (σ a) = a := by
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
@@ -264,7 +288,7 @@ private theorem exists_form_apply_eq (X : V₁ →ₗ[K] V₂) :
   LinearMap.exists_linearMap_forall_apply_eq_apply H₁.separatingRight
     (H₂.form.comp X : V₁ →ₛₗ[σ] V₂ →ₗ[K] K)
 
-/-- A chosen adjoint of `X`, before its semilinearity in `X` is established. -/
+/-- A chosen adjoint of {lean}`X`, before its semilinearity in {lean}`X` is established. -/
 private noncomputable def homAdjointAux (X : V₁ →ₗ[K] V₂) : V₂ →ₗ[K] V₁ :=
   (exists_form_apply_eq H₁ H₂ X).choose
 
@@ -272,10 +296,11 @@ private theorem form_homAdjointAux (X : V₁ →ₗ[K] V₂) (v : V₁) (w : V�
     H₁.form v (homAdjointAux H₁ H₂ X w) = H₂.form (X v) w :=
   ((exists_form_apply_eq H₁ H₂ X).choose_spec v w).symm
 
-/-- The **adjoint** `X^τ : V₂ → V₁` of a linear map `X : V₁ → V₂` between signed hermitian spaces
-of the same sign, `V₁` finite-dimensional: the unique linear map with `h₂ (X v) w = h₁ v (X^τ w)`
-(`signedHermitianHomAdjoint_form_right`, `signedHermitianHomAdjoint_unique`). It is
-`σ`-semilinear in `X`: `(c • X)^τ = σ c • X^τ`. -/
+/-- The *adjoint* $`X^{\tau} : V_2 \to V_1` of a linear map $`X : V_1 \to V_2` between signed
+hermitian spaces of the same sign, {lean}`V₁` finite-dimensional: the unique linear map with
+$`h_2(X(v), w) = h_1(v, X^{\tau}(w))` ({forward}`signedHermitianHomAdjoint_form_right`,
+{forward}`signedHermitianHomAdjoint_unique`). It is {lean}`σ`-semilinear in $`X`:
+$`(c \cdot X)^{\tau} = \sigma c \cdot X^{\tau}`. -/
 noncomputable def signedHermitianHomAdjoint : (V₁ →ₗ[K] V₂) →ₛₗ[σ] (V₂ →ₗ[K] V₁) where
   toFun := homAdjointAux H₁ H₂
   map_add' X Y := eq_of_forall_form_apply_eq H₁ fun v w ↦ by
@@ -283,47 +308,47 @@ noncomputable def signedHermitianHomAdjoint : (V₁ →ₗ[K] V₂) →ₛₗ[σ
   map_smul' c X := eq_of_forall_form_apply_eq H₁ fun v w ↦ by
     simp [form_homAdjointAux]
 
-/-- The defining property of the adjoint: `h₁ v (X^τ w) = h₂ (X v) w`. -/
+/-- The defining property of the adjoint: $`h_1(v, X^{\tau}(w)) = h_2(X(v), w)`. -/
 @[simp]
 theorem signedHermitianHomAdjoint_form_right (X : V₁ →ₗ[K] V₂) (v : V₁) (w : V₂) :
     H₁.form v (signedHermitianHomAdjoint H₁ H₂ X w) = H₂.form (X v) w :=
   form_homAdjointAux H₁ H₂ X v w
 
-/-- The adjoint moves to the other side: `h₁ (X^τ w) v = h₂ w (X v)`. -/
+/-- The adjoint moves to the other side: $`h_1(X^{\tau}(w), v) = h_2(w, X(v))`. -/
 @[simp]
 theorem signedHermitianHomAdjoint_form_left (X : V₁ →ₗ[K] V₂) (w : V₂) (v : V₁) :
     H₁.form (signedHermitianHomAdjoint H₁ H₂ X w) v = H₂.form w (X v) := by
   rw [H₁.form_swap, signedHermitianHomAdjoint_form_right, ← H₂.form_swap]
 
-/-- **Uniqueness of the adjoint.** A linear map `Y : V₂ → V₁` with `h₂ (X v) w = h₁ v (Y w)` for
-all `v`, `w` is the adjoint of `X`. -/
+/-- *Uniqueness of the adjoint.* A linear map $`Y : V_2 \to V_1` with $`h_2(X(v), w) = h_1(v, Y(w))`
+for all $`v`, $`w` is the adjoint of {lean}`X`. -/
 theorem signedHermitianHomAdjoint_unique {X : V₁ →ₗ[K] V₂} {Y : V₂ →ₗ[K] V₁}
     (h : ∀ v w, H₂.form (X v) w = H₁.form v (Y w)) : signedHermitianHomAdjoint H₁ H₂ X = Y :=
   eq_of_forall_form_apply_eq H₁ fun v w ↦ by rw [signedHermitianHomAdjoint_form_right, h]
 
-/-- A linear map `Y` is the adjoint of `X` exactly when `h₂ (X v) w = h₁ v (Y w)` for all `v`,
-`w`. -/
+/-- A linear map {lean}`Y` is the adjoint of {lean}`X` exactly when $`h_2(X(v), w) = h_1(v, Y(w))`
+for all $`v`, $`w`. -/
 theorem signedHermitianHomAdjoint_eq_iff {X : V₁ →ₗ[K] V₂} {Y : V₂ →ₗ[K] V₁} :
     signedHermitianHomAdjoint H₁ H₂ X = Y ↔ ∀ v w, H₂.form (X v) w = H₁.form v (Y w) :=
   ⟨fun h v w ↦ by rw [← h, signedHermitianHomAdjoint_form_right],
     signedHermitianHomAdjoint_unique H₁ H₂⟩
 
-/-- The adjoint of the adjoint is the original map: `X^τ^τ = X`. -/
+/-- The adjoint of the adjoint is the original map: $`X^{\tau^{\tau}} = X`. -/
 @[simp]
 theorem signedHermitianHomAdjoint_signedHermitianHomAdjoint [FiniteDimensional K V₂]
     (X : V₁ →ₗ[K] V₂) :
     signedHermitianHomAdjoint H₂ H₁ (signedHermitianHomAdjoint H₁ H₂ X) = X :=
   signedHermitianHomAdjoint_unique H₂ H₁ fun w v ↦ signedHermitianHomAdjoint_form_left H₁ H₂ X w v
 
-/-- The adjoint reverses composition: `(Y ∘ X)^τ = X^τ ∘ Y^τ`. -/
+/-- The adjoint reverses composition: $`(Y \circ X)^{\tau} = X^{\tau} \circ Y^{\tau}`. -/
 theorem signedHermitianHomAdjoint_comp [FiniteDimensional K V₂] (H₃ : SignedHermitianSpace K V₃ σ ε)
     (X : V₁ →ₗ[K] V₂) (Y : V₂ →ₗ[K] V₃) :
     signedHermitianHomAdjoint H₁ H₃ (Y ∘ₗ X) =
       signedHermitianHomAdjoint H₁ H₂ X ∘ₗ signedHermitianHomAdjoint H₂ H₃ Y :=
   signedHermitianHomAdjoint_unique H₁ H₃ fun v w ↦ by simp
 
-/-- The adjoint of the inverse of a linear equivalence `X` is a right inverse of the adjoint of
-`X`: `X^τ ((X⁻¹)^τ v) = v`. -/
+/-- The adjoint of the inverse of a linear equivalence {lean}`X` is a right inverse of the adjoint
+of {lean}`X`: $`X^{\tau} ((X^{-1})^{\tau} v) = v`. -/
 @[simp]
 theorem signedHermitianHomAdjoint_apply_signedHermitianHomAdjoint_symm_apply
     [FiniteDimensional K V₂] (X : V₁ ≃ₗ[K] V₂) (v : V₁) :
@@ -332,8 +357,8 @@ theorem signedHermitianHomAdjoint_apply_signedHermitianHomAdjoint_symm_apply
     (LinearMap.congr_fun
       (signedHermitianHomAdjoint_comp H₁ H₂ H₁ X.toLinearMap X.symm.toLinearMap) v).symm
 
-/-- The adjoint of the inverse of a linear equivalence `X` is a left inverse of the adjoint of
-`X`: `(X⁻¹)^τ (X^τ w) = w`. -/
+/-- The adjoint of the inverse of a linear equivalence {lean}`X` is a left inverse of the adjoint of
+{lean}`X`: $`(X^{-1})^{\tau} (X^{\tau} w) = w`. -/
 @[simp]
 theorem signedHermitianHomAdjoint_symm_apply_signedHermitianHomAdjoint_apply
     [FiniteDimensional K V₂] (X : V₁ ≃ₗ[K] V₂) (w : V₂) :
@@ -342,9 +367,9 @@ theorem signedHermitianHomAdjoint_symm_apply_signedHermitianHomAdjoint_apply
     (LinearMap.congr_fun
       (signedHermitianHomAdjoint_comp H₂ H₁ H₂ X.symm.toLinearMap X.toLinearMap) w).symm
 
-/-- The adjoint commutes with scalars from a ring `F` of scalars of `K` that `σ` fixes:
-`(c • X)^τ = c • X^τ` when `σ c = c`, for instance for `c` in the base field of a quadratic
-extension. -/
+/-- The adjoint commutes with scalars from a ring {lean}`F` of scalars of {lean}`K` that {lean}`σ`
+fixes: $`(c \cdot X)^{\tau} = c \cdot X^{\tau}` when $`\sigma c = c`, for instance for {lean}`c` in
+the base field of a quadratic extension. -/
 theorem signedHermitianHomAdjoint_smul_of_map_algebraMap {F : Type*} [CommSemiring F]
     [Algebra F K] [Module F V₁] [Module F V₂] [IsScalarTower F K V₁] [IsScalarTower F K V₂]
     {c : F} (hc : σ (algebraMap F K c) = algebraMap F K c) (X : V₁ →ₗ[K] V₂) :
@@ -359,11 +384,12 @@ section Adjoint
 
 variable (H : SignedHermitianSpace K V σ ε) [FiniteDimensional K V]
 
-/-- The **adjoint** `a*` of an endomorphism `a` of a finite-dimensional signed hermitian space
-`(V, h)`: the unique endomorphism with `h (a v) w = h v (a* w)`
-(`signedHermitianAdjoint_form_right`, `signedHermitianAdjoint_unique`). It is `σ`-semilinear in
-`a`: `(c • a)* = σ c • a*`. It is the adjoint `signedHermitianHomAdjoint H H` of `a` as a linear
-map from `(V, h)` to itself (`signedHermitianHomAdjoint_self`). -/
+/-- The *adjoint* $`a^*` of an endomorphism $`a` of a finite-dimensional signed hermitian space
+$`(V, h)`: the unique endomorphism with $`h(a(v), w) = h(v, a^*(w))`
+({forward}`signedHermitianAdjoint_form_right`, {forward}`signedHermitianAdjoint_unique`). It is
+{lean}`σ`-semilinear in $`a`: $`(c \cdot a)^* = \sigma c \cdot a^*`. It is the adjoint
+{lean}`signedHermitianHomAdjoint H H` of $`a` as a linear map from $`(V, h)` to itself
+({forward}`signedHermitianHomAdjoint_self`). -/
 noncomputable def signedHermitianAdjoint : Module.End K V →ₛₗ[σ] Module.End K V :=
   signedHermitianHomAdjoint H H
 
@@ -373,32 +399,33 @@ theorem signedHermitianHomAdjoint_self (a : Module.End K V) :
     signedHermitianHomAdjoint H H a = signedHermitianAdjoint H a :=
   (rfl)
 
-/-- The defining property of the adjoint: `h v (a* w) = h (a v) w`. -/
+/-- The defining property of the adjoint: $`h(v, a^*(w)) = h(a(v), w)`. -/
 @[simp]
 theorem signedHermitianAdjoint_form_right (a : Module.End K V) (v w : V) :
     H.form v (signedHermitianAdjoint H a w) = H.form (a v) w :=
   signedHermitianHomAdjoint_form_right H H a v w
 
-/-- The adjoint moves to the other side: `h (a* v) w = h v (a w)`. -/
+/-- The adjoint moves to the other side: $`h(a^*(v), w) = h(v, a(w))`. -/
 @[simp]
 theorem signedHermitianAdjoint_form_left (a : Module.End K V) (v w : V) :
     H.form (signedHermitianAdjoint H a v) w = H.form v (a w) :=
   signedHermitianHomAdjoint_form_left H H a v w
 
-/-- **Uniqueness of the adjoint.** An endomorphism `b` with `h (a v) w = h v (b w)` for all `v`,
-`w` is the adjoint of `a`. -/
+/-- *Uniqueness of the adjoint.* An endomorphism {lean}`b` with $`h(a(v), w) = h(v, b(w))` for all
+$`v`, $`w` is the adjoint of {lean}`a`. -/
 theorem signedHermitianAdjoint_unique {a b : Module.End K V}
     (h : ∀ v w, H.form (a v) w = H.form v (b w)) : signedHermitianAdjoint H a = b :=
   signedHermitianHomAdjoint_unique H H h
 
-/-- An endomorphism `b` is the adjoint of `a` exactly when `h (a v) w = h v (b w)` for all `v`,
-`w`. -/
+/-- An endomorphism {lean}`b` is the adjoint of {lean}`a` exactly when $`h(a(v), w) = h(v, b(w))`
+for all $`v`, $`w`. -/
 theorem signedHermitianAdjoint_eq_iff {a b : Module.End K V} :
     signedHermitianAdjoint H a = b ↔ ∀ v w, H.form (a v) w = H.form v (b w) :=
   signedHermitianHomAdjoint_eq_iff H H
 
-/-- The adjoint `a*` is the left adjoint of `a` for the flipped form, in the sense of Mathlib's
-`LinearMap.IsAdjointPair` (`h.flip (a* v) w = h.flip v (a w)`). -/
+/-- The adjoint $`a^*` is the left adjoint of {lean}`a` for the flipped form, in the sense of
+Mathlib's {name}`LinearMap.IsAdjointPair`
+($`\operatorname{flip}(h)(a^*(v), w) = \operatorname{flip}(h)(v, a(w))`). -/
 theorem isAdjointPair_signedHermitianAdjoint (a : Module.End K V) :
     LinearMap.IsAdjointPair H.form.flip H.form.flip (signedHermitianAdjoint H a) a :=
   fun v w ↦ signedHermitianAdjoint_form_right H a w v
@@ -408,19 +435,20 @@ theorem isAdjointPair_signedHermitianAdjoint (a : Module.End K V) :
 theorem signedHermitianAdjoint_id : signedHermitianAdjoint H LinearMap.id = LinearMap.id :=
   signedHermitianAdjoint_unique H fun _ _ ↦ rfl
 
-/-- The adjoint reverses composition: `(a ∘ b)* = b* ∘ a*`. -/
+/-- The adjoint reverses composition: $`(a \circ b)^* = b^* \circ a^*`. -/
 @[simp]
 theorem signedHermitianAdjoint_comp (a b : Module.End K V) :
     signedHermitianAdjoint H (a ∘ₗ b) =
       signedHermitianAdjoint H b ∘ₗ signedHermitianAdjoint H a :=
   signedHermitianHomAdjoint_comp H H H b a
 
-/-- The adjoint of the identity is the identity, stated with the unit of `Module.End K V`. -/
+/-- The adjoint of the identity is the identity, stated with the unit of {lean}`Module.End K V`. -/
 @[simp]
 theorem signedHermitianAdjoint_one : signedHermitianAdjoint H 1 = 1 :=
   signedHermitianAdjoint_id H
 
-/-- The adjoint reverses multiplication in `Module.End K V`: `(a * b)* = b* * a*`. -/
+/-- The adjoint reverses multiplication in {lean}`Module.End K V`: $`(a \cdot b)^* = b^* \cdot a^*`.
+-/
 @[simp]
 theorem signedHermitianAdjoint_mul (a b : Module.End K V) :
     signedHermitianAdjoint H (a * b) = signedHermitianAdjoint H b * signedHermitianAdjoint H a :=
@@ -436,7 +464,8 @@ theorem signedHermitianAdjoint_signedHermitianAdjoint (a : Module.End K V) :
 theorem signedHermitianAdjoint_involutive : Function.Involutive (signedHermitianAdjoint H) :=
   signedHermitianAdjoint_signedHermitianAdjoint H
 
-/-- The inverse of a self-adjoint automorphism is self-adjoint: `a* = a` gives `(a⁻¹)* = a⁻¹`. -/
+/-- The inverse of a self-adjoint automorphism is self-adjoint: $`a^* = a` gives
+$`(a^{-1})^* = a^{-1}`. -/
 theorem signedHermitianAdjoint_symm_of_signedHermitianAdjoint_eq {a : V ≃ₗ[K] V}
     (ha : signedHermitianAdjoint H a = a) :
     signedHermitianAdjoint H a.symm = a.symm := by
@@ -453,9 +482,9 @@ namespace SignedHermitianSpace
 
 variable (σ) [RingHomInvPair σ σ] (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- The **standard hermitian space** of rank `n` over a field with involution `σ`: the form
-`h v w = ∑ i, σ (v i) * w i` on `n → K`, with Gram matrix the identity. For `σ = id` it is the
-dot product. -/
+/-- The *standard hermitian space* of rank {lean}`n` over a field with involution {lean}`σ`: the
+form $`h(v, w) = \sum_i \sigma(v(i)) \cdot w(i)` on $`n \to K`, with Gram matrix the identity. For
+$`\sigma = id` it is the dot product. -/
 noncomputable def standard : SignedHermitianSpace K (n → K) σ 1 where
   form := Matrix.toLinearMapₛₗ₂' K σ (RingHom.id K) 1
   form_swap v w := by
@@ -466,7 +495,7 @@ noncomputable def standard : SignedHermitianSpace K (n → K) σ 1 where
 
 variable {σ n}
 
-/-- The standard hermitian form is `h v w = ∑ i, σ (v i) * w i`. -/
+/-- The standard hermitian form is $`h(v, w) = \sum_i \sigma(v(i)) \cdot w(i)`. -/
 @[simp]
 theorem standard_form_apply (v w : n → K) :
     (standard σ n).form v w = ∑ i, σ (v i) * w i := by
@@ -475,8 +504,8 @@ theorem standard_form_apply (v w : n → K) :
 end SignedHermitianSpace
 
 /-- Between standard hermitian spaces the adjoint of a matrix is its conjugate transpose: the
-transpose of the matrix with `σ` applied to each entry. For a star ring and `σ = starRingEnd K`
-this is `Matrix.conjTranspose`. -/
+transpose of the matrix with {lean}`σ` applied to each entry. For a star ring and
+$`\sigma = \operatorname{starRingEnd}(K)` this is {name}`Matrix.conjTranspose`. -/
 theorem signedHermitianHomAdjoint_standard_toLin' [RingHomInvPair σ σ] {m n : Type*} [Fintype m]
     [DecidableEq m] [Fintype n] [DecidableEq n] (A : Matrix m n K) :
     signedHermitianHomAdjoint (SignedHermitianSpace.standard σ n)
@@ -491,8 +520,8 @@ theorem signedHermitianHomAdjoint_standard_toLin' [RingHomInvPair σ σ] {m n : 
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
 
 /-- In the standard hermitian space the adjoint of a matrix is its conjugate transpose: the
-transpose of the matrix with `σ` applied to each entry. For a star ring and `σ = starRingEnd K`
-this is `Matrix.conjTranspose`. -/
+transpose of the matrix with {lean}`σ` applied to each entry. For a star ring and
+$`\sigma = \operatorname{starRingEnd}(K)` this is {name}`Matrix.conjTranspose`. -/
 theorem signedHermitianAdjoint_standard_toLin' [RingHomInvPair σ σ] {n : Type*} [Fintype n]
     [DecidableEq n] (A : Matrix n n K) :
     signedHermitianAdjoint (SignedHermitianSpace.standard σ n) (Matrix.toLin' A) =

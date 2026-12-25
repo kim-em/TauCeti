@@ -10,53 +10,57 @@ public import TauCeti.LinearAlgebra.RootSystem.KostantPartition.IntervalMatrix
 public import TauCeti.LinearAlgebra.RootSystem.KostantPartition.VectorPartition
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Positive
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A Kostant partition function as an interval-matrix count
 
-Let `b` be a base of Cartan type `Aₙ` of a finite reduced crystallographic root pairing over a
-characteristic-zero integral domain. Its simple roots `α₀, …, α_{n-1}` are labelled by `Fin n` in
-Bourbaki order (label `i` is Bourbaki node `i + 1`).
-The positive roots are then the sums
-`α_i + ⋯ + α_{j-1}` for `0 ≤ i < j ≤ n`, that is the roots `e_i - e_j` of the classical model, and
-the column of simple-root coefficients of `e_i - e_j` is the indicator of the interval of nodes
-`i ≤ k < j`. These columns are the columns of the interval matrix `TauCeti.intervalMatrix (n + 1)`,
-so the Kostant partition function of `b` is its vector partition function:
-`P(∑ₖ cₖ αₖ) =
-  #{d : PositiveInterval (n + 1) → ℕ | intervalMatrix (n + 1) *ᵥ (fun p ↦ (d p : ℤ)) = c}`
-(`TauCeti.kostantPartition_eq_vectorPartitionCount_intervalMatrix`).
+Let $`b` be a base of Cartan type $`A_n` of a finite reduced crystallographic root pairing over a
+characteristic-zero integral domain. Its simple roots $`\alpha_0, \ldots, \alpha_{n-1}` are labelled
+by {forward_lean}`Fin n` in Bourbaki order (label $`i` is Bourbaki node $`i + 1`). The positive
+roots are then the sums $`\alpha_i + \cdots + \alpha_{j-1}` for $`0 \le i < j \le n`, that is the
+roots $`e_i - e_j` of the classical model, and the column of simple-root coefficients of
+$`e_i - e_j` is the indicator of the interval of nodes $`i \le k < j`. These columns are the columns
+of the interval matrix {forward_lean}`TauCeti.intervalMatrix (n + 1)`, so the Kostant partition
+function of $`b` is its vector partition function:
+$`P\left(\sum_k c_k \alpha_k\right) = \#\{d : \operatorname{PositiveInterval}(n + 1) \to \mathbb{N} \mid \operatorname{intervalMatrix}(n + 1) \cdot d = c\}`
+({forward}`TauCeti.kostantPartition_eq_vectorPartitionCount_intervalMatrix`).
 
-This identifies the native Kostant partition function of every root system of type `A` in this
+This identifies the native Kostant partition function of every root system of type $`A` in this
 setting with the count to which the chamber theory of unimodular vector partition functions applies:
-the interval matrix is totally unimodular (`TauCeti.intervalMatrix_isTotallyUnimodular`) and the
-all-ones covector is positive on its columns (`TauCeti.sum_intervalMatrix_apply_pos`).
+the interval matrix is totally unimodular ({name}`TauCeti.intervalMatrix_isTotallyUnimodular`) and
+the all-ones covector is positive on its columns ({name}`TauCeti.sum_intervalMatrix_apply_pos`).
 
 The positive roots are identified with intervals through the pinned datum
-`TauCeti.DynkinType.typeASimplyConnectedRootDatum n`, whose roots are indexed by ordered pairs and
-whose root coefficients are known explicitly
-(`TauCeti.DynkinType.rootCoefficients_typeASimplyConnectedBase`). A labelling of the simple roots
-of `b` realizing the Cartan matrix `Aₙ` extends to a bijection of root indices with the pinned
-datum preserving root coefficients (`RootPairing.Base.indexEquivOfCartanMatrixEq`).
+{forward_lean}`TauCeti.DynkinType.typeASimplyConnectedRootDatum n`, whose roots are indexed by
+ordered pairs and whose root coefficients are known explicitly
+({name}`TauCeti.DynkinType.rootCoefficients_typeASimplyConnectedBase`). A labelling of the simple
+roots of $`b` realizing the Cartan matrix $`A_n` extends to a bijection of root indices with the
+pinned datum preserving root coefficients ({name}`RootPairing.Base.indexEquivOfCartanMatrixEq`).
 
 ## Main definitions
 
-* `TauCeti.typeAPosRootEquiv`: the labelling of the positive roots of a base of Cartan type `Aₙ` by
-  the intervals `(i, j)`, `0 ≤ i < j ≤ n`.
+* {forward}`TauCeti.typeAPosRootEquiv`: the labelling of the positive roots of a base of Cartan type
+  $`A_n` by the intervals $`(i, j)`, $`0 \le i < j \le n`.
 
 ## Main results
 
-* `TauCeti.rootCoefficients_typeAPosRootEquiv`: the column of simple-root coefficients of the
-  positive root labelled by the interval `(i, j)` is the column `(i, j)` of the interval matrix.
-* `TauCeti.kostantPartition_eq_vectorPartitionCount_intervalMatrix`: the Kostant partition
-  function of a base of Cartan type `Aₙ` is the vector partition function of the interval matrix.
-* `TauCeti.kostantPartition_typeASimplyConnectedRootDatum_two`: in type `A₂`, `a α₀ + b α₁` has
-  `min a b + 1` Kostant partitions when `a, b ≥ 0` and none otherwise.
+* {forward}`TauCeti.rootCoefficients_typeAPosRootEquiv`: the column of simple-root coefficients of
+  the positive root labelled by the interval $`(i, j)` is the column $`(i, j)` of the interval
+  matrix.
+* {forward}`TauCeti.kostantPartition_eq_vectorPartitionCount_intervalMatrix`: the Kostant partition
+  function of a base of Cartan type $`A_n` is the vector partition function of the interval matrix.
+* {forward}`TauCeti.kostantPartition_typeASimplyConnectedRootDatum_two`: in type $`A_2`,
+  $`a \alpha_0 + b \alpha_1` has {forward_lean}`min a b + 1` Kostant partitions when $`a, b \ge 0`
+  and none otherwise.
 
 ## References
 
 * S. Billey, V. Guillemin and E. Rassart, *A vector partition function for the multiplicities
-  of `sl_k ℂ`*, J. Algebra **278** (2004), 251–293, §1.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
+  of $`sl_k \mathbb{C}`*, J. Algebra *278* (2004), 251–293, §1.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
 -/
 
 public section
@@ -69,8 +73,8 @@ variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R] [AddCommGroup
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic]
   [P.IsReduced] {b : P.Base} {n : ℕ}
 
-/-- The relabelling of the simple roots of `b` along which its Cartan matrix is that of the pinned
-base of type `Aₙ`. -/
+/-- The relabelling of the simple roots of {lean}`b` along which its Cartan matrix is that of the
+pinned base of type $`A_n`. -/
 private def pinnedSupportEquiv (e : Fin n ≃ b.support) :
     b.support ≃ (typeASimplyConnectedBase n).support :=
   e.symm.trans (typeASimpleSupportEquiv n)
@@ -85,8 +89,8 @@ private lemma cartanMatrix_pinnedSupportEquiv {e : Fin n ≃ b.support}
 
 variable {e : Fin n ≃ b.support} (he : ∀ i j, b.cartanMatrix (e i) (e j) = CartanMatrix.A n i j)
 
-/-- The bijection of root indices with the pinned datum of type `Aₙ` extending the labelling `e`
-of the simple roots. -/
+/-- The bijection of root indices with the pinned datum of type $`A_n` extending the labelling
+{lean}`e` of the simple roots. -/
 private noncomputable def pinnedIndexEquiv : ι ≃ Fin (n * (n + 1)) :=
   b.indexEquivOfCartanMatrixEq (typeASimplyConnectedBase n) (pinnedSupportEquiv e)
     (cartanMatrix_pinnedSupportEquiv he)
@@ -106,8 +110,9 @@ private lemma isPos_pinnedIndexEquiv_symm_iff (j : Fin (n * (n + 1))) :
   simpa [mem_posRootsFinset, mem_posRoots] using
     isPos_pinnedIndexEquiv_iff he ((pinnedIndexEquiv he).symm j)
 
-/-- The positive roots of a base `b` of Cartan type `Aₙ`, labelled along `e` by the intervals of
-the classical model: the interval `(i, j)` labels the positive root `α_i + ⋯ + α_{j-1}`. -/
+/-- The positive roots of a base {lean}`b` of Cartan type $`A_n`, labelled along {lean}`e` by the
+intervals of the classical model: the interval $`(i, j)` labels the positive root
+$`\alpha_i + \cdots + \alpha_{j-1}`. -/
 noncomputable def typeAPosRootEquiv : PositiveInterval (n + 1) ≃ posRootsFinset P b :=
   ((Equiv.subtypeSubtypeEquivSubtype (p := fun q : Fin (n + 1) × Fin (n + 1) ↦ q.1 ≠ q.2)
       (q := fun q ↦ q.1 < q.2) fun h ↦ h.ne).symm.trans
@@ -137,9 +142,9 @@ private lemma rootCoefficients_pinned_interval (p : PositiveInterval (n + 1)) (k
   simp only [Fin.le_def, Fin.lt_def, Fin.val_castSucc] at hp ⊢
   split_ifs <;> omega
 
-/-- **The positive roots of type `Aₙ` are the intervals of simple roots.** The column of
-simple-root coefficients of the positive root labelled by the interval `(i, j)` is the column
-`(i, j)` of the interval matrix: the coefficient of `α_k` is `1` for `i ≤ k < j` and `0`
+/-- *The positive roots of type $`A_n` are the intervals of simple roots.* The column of
+simple-root coefficients of the positive root labelled by the interval $`(i, j)` is the column
+$`(i, j)` of the interval matrix: the coefficient of $`\alpha_k` is $`1` for $`i \le k < j` and $`0`
 otherwise. -/
 @[simp]
 theorem rootCoefficients_typeAPosRootEquiv (p : PositiveInterval (n + 1)) (k : Fin n) :
@@ -147,8 +152,8 @@ theorem rootCoefficients_typeAPosRootEquiv (p : PositiveInterval (n + 1)) (k : F
   rw [← rootCoefficients_pinnedIndexEquiv he, pinnedIndexEquiv_typeAPosRootEquiv]
   exact rootCoefficients_pinned_interval p k
 
-/-- The positive root labelled by `(a, c)` is the sum of the simple roots from `a` up to
-but excluding `c`. -/
+/-- The positive root labelled by $`(a, c)` is the sum of the simple roots from $`a` up to
+but excluding $`c`. -/
 theorem root_typeAPosRootEquiv (p : PositiveInterval (n + 1)) :
     P.root (typeAPosRootEquiv he p) =
       ∑ k : Fin n, if p.val.1.val ≤ k.val ∧ k.val < p.val.2.val then P.root (e k) else 0 := by
@@ -157,8 +162,8 @@ theorem root_typeAPosRootEquiv (p : PositiveInterval (n + 1)) :
   rw [rootCoefficients_typeAPosRootEquiv, intervalMatrix_apply]
   split <;> simp
 
-/-- Reversing the simple chain sends the positive root `eₐ - eᵦ` to
-`e_{n-b} - e_{n-a}` in the interval labelling of `TauCeti.typeAPosRootEquiv`. -/
+/-- Reversing the simple chain sends the positive root $`e_a - e_b` to
+$`e_{n-b} - e_{n-a}` in the interval labelling of {name}`TauCeti.typeAPosRootEquiv`. -/
 theorem _root_.RootPairing.Base.indexEquiv_typeAPosRootEquiv_of_rev {σ : P.Aut}
     (hr : ∀ i, σ.indexEquiv (e i) = e i.rev) {a c : Fin (n + 1)} (hac : a < c) :
     σ.indexEquiv (typeAPosRootEquiv he ⟨(a, c), hac⟩) =
@@ -170,8 +175,8 @@ theorem _root_.RootPairing.Base.indexEquiv_typeAPosRootEquiv_of_rev {σ : P.Aut}
   simp only [Fin.revPerm_apply, Fin.val_rev]
   split_ifs <;> first | omega | simp [RootPairing.Hom.root_weightMap_apply, hr]
 
-/-- A positive root has interval label `p` exactly when its simple-root coefficient column is the
-interval column of `p`. -/
+/-- A positive root has interval label {lean}`p` exactly when its simple-root coefficient column is
+the interval column of {lean}`p`. -/
 theorem typeAPosRootEquiv_symm_apply_eq_iff (i : posRootsFinset P b)
     (p : PositiveInterval (n + 1)) :
     (typeAPosRootEquiv he).symm i = p ↔
@@ -188,21 +193,21 @@ theorem typeAPosRootEquiv_symm_apply_eq_iff (i : posRootsFinset P b)
     exact (h k).trans (rootCoefficients_typeAPosRootEquiv he p k).symm
 
 include he in
-/-- **The Kostant partition function of type `Aₙ` is the vector partition function of the interval
-matrix.** For a base `b` of a finite reduced crystallographic root pairing whose simple roots,
-labelled by `e`, realize the Cartan matrix `Aₙ`, the number of ways of writing `∑ₖ cₖ αₖ` as a
-sum of positive roots is the number of vectors `d` of natural numbers with
-`intervalMatrix (n + 1) *ᵥ d = c`. -/
+/-- *The Kostant partition function of type $`A_n` is the vector partition function of the interval
+matrix.* For a base {lean}`b` of a finite reduced crystallographic root pairing whose simple roots,
+labelled by {lean}`e`, realize the Cartan matrix $`A_n`, the number of ways of writing
+$`\sum_k c_k \alpha_k` as a sum of positive roots is the number of vectors $`d` of natural numbers
+with $`\operatorname{intervalMatrix}(n + 1) \cdot d = c`. -/
 theorem kostantPartition_eq_vectorPartitionCount_intervalMatrix (c : Fin n → ℤ) :
     kostantPartition P b (∑ k, c k • P.root (e k)) =
       (intervalMatrix (n + 1)).vectorPartitionCount c :=
   kostantPartition_eq_vectorPartitionCount (r := e) (s := typeAPosRootEquiv he)
     (fun k p ↦ (rootCoefficients_typeAPosRootEquiv he p k).symm) c
 
-/-! ### The example of `A₂` -/
+/-! ### The example of $`A_2` -/
 
-/-- The columns `(0, 1)`, `(1, 2)`, `(0, 2)` of the interval matrix of `A₂`, which are the simple
-roots `α₀`, `α₁` and the highest root `α₀ + α₁`. -/
+/-- The columns $`(0, 1)`, $`(1, 2)`, $`(0, 2)` of the interval matrix of $`A_2`, which are the
+simple roots $`\alpha_0`, $`\alpha_1` and the highest root $`\alpha_0 + \alpha_1`. -/
 private def positiveIntervalThreeEquiv : Fin 3 ≃ PositiveInterval 3 where
   toFun := ![⟨(0, 1), by decide⟩, ⟨(1, 2), by decide⟩, ⟨(0, 2), by decide⟩]
   invFun p := if p.val = (0, 1) then 0 else if p.val = (1, 2) then 1 else 2
@@ -214,9 +219,10 @@ private lemma intervalMatrix_three_submatrix :
   ext k l
   fin_cases k <;> fin_cases l <;> simp [positiveIntervalThreeEquiv]
 
-/-- **The Kostant partition function of `A₂`.** In the pinned root datum of type `A₂`, the element
-`a α₀ + b α₁` is a sum of positive roots in `min a b + 1` ways when `a, b ≥ 0`, and in none
-otherwise: the partitions are `(a - z) α₀ + (b - z) α₁ + z (α₀ + α₁)` for `0 ≤ z ≤ min a b`. -/
+/-- *The Kostant partition function of $`A_2`.* In the pinned root datum of type $`A_2`, the element
+$`a \alpha_0 + b \alpha_1` is a sum of positive roots in {lean}`min a b + 1` ways when
+$`a, b \ge 0`, and in none otherwise: the partitions are
+$`(a - z) \alpha_0 + (b - z) \alpha_1 + z (\alpha_0 + \alpha_1)` for $`0 \le z \le \min a b`. -/
 theorem kostantPartition_typeASimplyConnectedRootDatum_two (a b : ℤ) :
     kostantPartition (typeASimplyConnectedRootDatum 2) (typeASimplyConnectedBase 2)
       (a • (typeASimplyConnectedRootDatum 2).root (typeASimpleIndex 2 0) +

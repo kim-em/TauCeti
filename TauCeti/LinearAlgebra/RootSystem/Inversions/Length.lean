@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange
 
 import Mathlib.Data.Set.Finite.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length equals inversions
@@ -15,56 +18,58 @@ import Mathlib.Data.Set.Finite.List
 The number of positive roots that a Weyl-group element sends to negative roots is exactly the
 number of letters in a shortest word in the simple reflections spelling that element. One
 inequality is the exchange step: a letter changes the inversion count by exactly one, so a word of
-`k` letters cannot spell an element with more than `k` inversions. The other is a descent
-induction: an element other than the identity inverts some *simple* root, and removing that simple
+$`k` letters cannot spell an element with more than $`k` inversions. The other is a descent
+induction: an element other than the identity inverts some _simple_ root, and removing that simple
 reflection from the right lowers the inversion count by one, so a word of exactly as many letters
 as there are inversions is built up one letter at a time.
 
-The identification is packaged as an `IsLeast` statement, `TauCeti.isLeast_ncard_inversions`, so
-that both halves are available at once. Everything here is stated and proved purely at the root
-level, in terms of `TauCeti.inversions` and `TauCeti.wordProd`: no Coxeter presentation is
-mentioned, assumed, or needed. Downstream it *is* the root-level form of the Coxeter length of a
-Weyl group, because Mathlib defines `CoxeterSystem.length` to be exactly the least length of a
-word in the simple reflections; so the Coxeter-length spelling of this theorem is a rewrite of it
-rather than a further theorem.
+The identification is packaged as an {name}`IsLeast` statement,
+{forward}`TauCeti.isLeast_ncard_inversions`, so that both halves are available at once. Everything
+here is stated and proved purely at the root level, in terms of {name}`TauCeti.inversions` and
+{name}`TauCeti.wordProd`: no Coxeter presentation is mentioned, assumed, or needed. Downstream it
+_is_ the root-level form of the Coxeter length of a Weyl group, because Mathlib defines
+{name (scope := "Mathlib.GroupTheory.Coxeter.Length")}`CoxeterSystem.length` to be exactly the least
+length of a word in the simple reflections; so the Coxeter-length spelling of this theorem is a
+rewrite of it rather than a further theorem.
 
 The subadditivity, inversion-invariance and descent consequences recorded here are the standard
 length-function axioms in their inversion-count spelling.
 
 ## Main results
 
-* `TauCeti.ncard_inversions_wordProd_le_length`: a word spells an element with at most as many
-  inversions as the word has letters.
-* `TauCeti.exists_wordProd_eq_and_length_eq_ncard_inversions`: some word spells the element with
-  exactly as many letters as it has inversions.
-* `TauCeti.isLeast_ncard_inversions`: the inversion count is the least length of a word spelling
-  the element.
-* `TauCeti.ncard_inversions_wordProd_modEq_length` and
-  `TauCeti.length_modEq_length_of_wordProd_eq`: every word spelling a given element has the same
-  length parity, namely that of the inversion count.
-* `RootPairing.finite_weylGroup_of_base`: the Weyl group of a base with finitely many roots is
-  finite, whether or not the roots span.
-* `TauCeti.ncard_inversions_mul_le`: the inversion count is subadditive.
-* `TauCeti.ncard_inversions_mul_ofIdx_lt_of_mem`,
-  `TauCeti.ncard_inversions_mul_ofIdx_lt_iff` and
-  `TauCeti.lt_ncard_inversions_mul_ofIdx_iff`: right multiplication by the reflection in a
+* {forward}`TauCeti.ncard_inversions_wordProd_le_length`: a word spells an element with at most as
+  many inversions as the word has letters.
+* {forward}`TauCeti.exists_wordProd_eq_and_length_eq_ncard_inversions`: some word spells the element
+  with exactly as many letters as it has inversions.
+* {forward}`TauCeti.isLeast_ncard_inversions`: the inversion count is the least length of a word
+  spelling the element.
+* {forward}`TauCeti.ncard_inversions_wordProd_modEq_length` and
+  {forward}`TauCeti.length_modEq_length_of_wordProd_eq`: every word spelling a given element has the
+  same length parity, namely that of the inversion count.
+* {forward}`RootPairing.finite_weylGroup_of_base`: the Weyl group of a base with finitely many roots
+  is finite, whether or not the roots span.
+* {forward}`TauCeti.ncard_inversions_mul_le`: the inversion count is subadditive.
+* {forward}`TauCeti.ncard_inversions_mul_ofIdx_lt_of_mem`,
+  {forward}`TauCeti.ncard_inversions_mul_ofIdx_lt_iff` and
+  {forward}`TauCeti.lt_ncard_inversions_mul_ofIdx_iff`: right multiplication by the reflection in a
   positive root lowers the inversion count exactly when that root is an inversion. The reflecting
   root need not be simple, because the strong exchange condition does not require it to be.
-* `TauCeti.ncard_inversions_ofIdx_mul_lt_iff` and
-  `TauCeti.lt_ncard_inversions_ofIdx_mul_iff`: the same criteria for left multiplication, read off
-  the inverse element.
-* `RootPairing.weylGroup_induction_on_mul_ofIdx`: induction on the Weyl group along ascents, the
-  right multiplications by simple reflections that lengthen.
+* {forward}`TauCeti.ncard_inversions_ofIdx_mul_lt_iff` and
+  {forward}`TauCeti.lt_ncard_inversions_ofIdx_mul_iff`: the same criteria for left multiplication,
+  read off the inverse element.
+* {forward}`RootPairing.weylGroup_induction_on_mul_ofIdx`: induction on the Weyl group along
+  ascents, the right multiplications by simple reflections that lengthen.
 
 ## References
 
 This file iterates over a whole word the root-level exchange step of
-`TauCeti/LinearAlgebra/RootSystem/Inversions/StrongExchange.lean`. The Coxeter-length identity
-`TauCeti.length_weylCoxeterSystem_eq` is not proved here but in
-`TauCeti/LinearAlgebra/RootSystem/Coxeter/Presentation.lean`, which builds on this file.
+{module}`TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange`. The Coxeter-length identity
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation")}`TauCeti.length_weylCoxeterSystem_eq`
+is not proved here but in {module -checked}`TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation`,
+which builds on this file.
 
 The argument is the one in J. E. Humphreys, *Introduction to Lie Algebras and Representation
-Theory*, GTM 9, Ch. III, §10.3, and in Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6.
+Theory*, GTM 9, Ch. III, §10.3, and in Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6.
 -/
 
 public section
@@ -80,7 +85,7 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] [IsDomain R]
   [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- **A word spells an element with at most as many inversions as the word has letters.** Each
+/-- *A word spells an element with at most as many inversions as the word has letters.* Each
 letter changes the inversion count by exactly one, so the count cannot outrun the length. -/
 theorem ncard_inversions_wordProd_le_length (l : List b.support) :
     (inversions P b (wordProd P b l)).ncard ≤ l.length := by
@@ -92,7 +97,7 @@ theorem ncard_inversions_wordProd_le_length (l : List b.support) :
     simp only [List.length_append, List.length_cons, List.length_nil]
     omega
 
-/-- **The inversion count of the element spelled by a word has the parity of the word length.**
+/-- *The inversion count of the element spelled by a word has the parity of the word length.*
 Each letter changes the count by exactly one. -/
 theorem ncard_inversions_wordProd_modEq_length (l : List b.support) :
     (inversions P b (wordProd P b l)).ncard ≡ l.length [MOD 2] := by
@@ -105,7 +110,7 @@ theorem ncard_inversions_wordProd_modEq_length (l : List b.support) :
     omega
 
 variable {P b} in
-/-- **Two words spelling the same Weyl-group element have the same length parity.** This is the
+/-- *Two words spelling the same Weyl-group element have the same length parity.* This is the
 well-definedness of the sign character of a Weyl group. -/
 theorem length_modEq_length_of_wordProd_eq {l l' : List b.support}
     (h : wordProd P b l = wordProd P b l') : l.length ≡ l'.length [MOD 2] := by
@@ -113,12 +118,12 @@ theorem length_modEq_length_of_wordProd_eq {l l' : List b.support}
   rw [h] at hl
   exact hl.symm.trans (ncard_inversions_wordProd_modEq_length P b l')
 
-/-- **Induction along ascents.** A property of Weyl-group elements that holds at `1`, and passes
-from `v` to `v sᵢ` whenever the simple reflection `sᵢ` lengthens `v`, that is, whenever `v` sends
-the simple root `αᵢ` to a positive root, holds at every element. The induction is on the number of
-inversions: an element `w ≠ 1` inverts some simple root `αᵢ`, and then `v = w sᵢ` has one
-inversion fewer and does not invert `αᵢ`. This is the root-level form of induction along right
-descents in a Coxeter group. -/
+/-- *Induction along ascents.* A property of Weyl-group elements that holds at $`1`, and passes from
+$`v` to $`v s_i` whenever the simple reflection $`s_i` lengthens $`v`, that is, whenever $`v` sends
+the simple root $`\alpha_i` to a positive root, holds at every element. The induction is on the
+number of inversions: an element $`w \ne 1` inverts some simple root $`\alpha_i`, and then
+$`v = w s_i` has one inversion fewer and does not invert $`\alpha_i`. This is the root-level form of
+induction along right descents in a Coxeter group. -/
 @[elab_as_elim]
 theorem _root_.RootPairing.weylGroup_induction_on_mul_ofIdx {motive : P.weylGroup → Prop}
     (w : P.weylGroup) (one : motive 1)
@@ -141,9 +146,9 @@ theorem _root_.RootPairing.weylGroup_induction_on_mul_ofIdx {motive : P.weylGrou
       (not_not.mp fun hneg ↦ hnotinv ((mem_inversions P b _ i).mpr ⟨hipos, hneg⟩))
       (ih _ (by omega) _ rfl)
 
-/-- **Some word spells a Weyl-group element with exactly as many letters as it has inversions.**
-Along an ascent `v ↦ v sᵢ` the inversion count goes up by one, and the word gains the letter
-`sᵢ`. -/
+/-- *Some word spells a Weyl-group element with exactly as many letters as it has inversions.*
+Along an ascent $`v \mapsto v s_i` the inversion count goes up by one, and the word gains the letter
+$`s_i`. -/
 theorem exists_wordProd_eq_and_length_eq_ncard_inversions (w : P.weylGroup) :
     ∃ l : List b.support, wordProd P b l = w ∧ l.length = (inversions P b w).ncard := by
   induction w using P.weylGroup_induction_on_mul_ofIdx b with
@@ -155,7 +160,7 @@ theorem exists_wordProd_eq_and_length_eq_ncard_inversions (w : P.weylGroup) :
     rw [ncard_inversions_mul_ofIdx_of_notMem P v b hi hnotinv, List.length_append, hlen,
       List.length_singleton]
 
-/-- **Length equals inversions.** The number of inversions of a Weyl-group element is the least
+/-- *Length equals inversions.* The number of inversions of a Weyl-group element is the least
 number of simple reflections needed to spell it. -/
 theorem isLeast_ncard_inversions (w : P.weylGroup) :
     IsLeast {n | ∃ l : List b.support, wordProd P b l = w ∧ l.length = n}
@@ -165,7 +170,7 @@ theorem isLeast_ncard_inversions (w : P.weylGroup) :
   exact ncard_inversions_wordProd_le_length P b l
 
 include b in
-/-- **The Weyl group of a base with finitely many roots is finite.** Each element is spelled by a
+/-- *The Weyl group of a base with finitely many roots is finite.* Each element is spelled by a
 word in the finitely many simple reflections with as many letters as it has inversions, and there
 are at most as many inversions as positive roots. The roots need not span. -/
 theorem _root_.RootPairing.finite_weylGroup_of_base : Finite P.weylGroup := by
@@ -175,8 +180,8 @@ theorem _root_.RootPairing.finite_weylGroup_of_base : Finite P.weylGroup := by
   obtain ⟨l, hl, hlen⟩ := exists_wordProd_eq_and_length_eq_ncard_inversions P b w
   exact ⟨l, hlen.trans_le (ncard_inversions_le P b w), hl⟩
 
-/-- **The inversion count is subadditive**: concatenating shortest words for `v` and `w` spells
-`v * w`. -/
+/-- *The inversion count is subadditive*: concatenating shortest words for {lean}`v` and {lean}`w`
+spells $`v \cdot w`. -/
 theorem ncard_inversions_mul_le (v w : P.weylGroup) :
     (inversions P b (v * w)).ncard ≤ (inversions P b v).ncard + (inversions P b w).ncard := by
   obtain ⟨l, hl, hlen⟩ := exists_wordProd_eq_and_length_eq_ncard_inversions P b v
@@ -188,7 +193,7 @@ theorem ncard_inversions_mul_le (v w : P.weylGroup) :
     _ = (inversions P b v).ncard + (inversions P b w).ncard := by
       rw [List.length_append, hlen, hlen']
 
-/-- **Right multiplication by the reflection in an inversion shortens.** The reflecting root is an
+/-- *Right multiplication by the reflection in an inversion shortens.* The reflecting root is an
 arbitrary inversion, not necessarily a simple root, so this is the length inequality for a general
 reflection of the Weyl group. -/
 theorem ncard_inversions_mul_ofIdx_lt_of_mem (w : P.weylGroup) {i : ι}
@@ -204,7 +209,7 @@ theorem ncard_inversions_mul_ofIdx_lt_of_mem (w : P.weylGroup) {i : ι}
   have hlen' := List.length_eraseIdx_add_one hj
   omega
 
-/-- **Descent criterion.** Right multiplication by the reflection in a positive root shortens an
+/-- *Descent criterion.* Right multiplication by the reflection in a positive root shortens an
 element exactly when that root is already an inversion. -/
 @[simp]
 theorem ncard_inversions_mul_ofIdx_lt_iff (w : P.weylGroup) {i : ι} (hi : b.IsPos i) :
@@ -216,7 +221,7 @@ theorem ncard_inversions_mul_ofIdx_lt_iff (w : P.weylGroup) {i : ι} (hi : b.IsP
   rw [mul_assoc, RootPairing.weylGroup.ofIdx_mul_self, mul_one] at hback
   omega
 
-/-- **Ascent criterion.** Right multiplication by the reflection in a positive root lengthens an
+/-- *Ascent criterion.* Right multiplication by the reflection in a positive root lengthens an
 element exactly when that root is not yet an inversion. -/
 @[simp]
 theorem lt_ncard_inversions_mul_ofIdx_iff (w : P.weylGroup) {i : ι} (hi : b.IsPos i) :
@@ -229,7 +234,7 @@ theorem lt_ncard_inversions_mul_ofIdx_iff (w : P.weylGroup) {i : ι} (hi : b.IsP
       ((mem_inversions_mul_ofIdx_iff_not_mem P w b hi).mpr h)
     rwa [mul_assoc, RootPairing.weylGroup.ofIdx_mul_self, mul_one] at hback
 
-/-- **Left descent criterion.** Left multiplication by the reflection in a positive root shortens
+/-- *Left descent criterion.* Left multiplication by the reflection in a positive root shortens
 an element exactly when that root is an inversion of the inverse element. -/
 @[simp]
 theorem ncard_inversions_ofIdx_mul_lt_iff (w : P.weylGroup) {i : ι} (hi : b.IsPos i) :
@@ -238,7 +243,7 @@ theorem ncard_inversions_ofIdx_mul_lt_iff (w : P.weylGroup) {i : ι} (hi : b.IsP
   rw [ncard_inversions_ofIdx_mul, ← ncard_inversions_inv P b w,
     ncard_inversions_mul_ofIdx_lt_iff P b w⁻¹ hi]
 
-/-- **Left ascent criterion.** Left multiplication by the reflection in a positive root lengthens
+/-- *Left ascent criterion.* Left multiplication by the reflection in a positive root lengthens
 an element exactly when that root is not yet an inversion of the inverse element. -/
 @[simp]
 theorem lt_ncard_inversions_ofIdx_mul_iff (w : P.weylGroup) {i : ι} (hi : b.IsPos i) :

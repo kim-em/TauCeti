@@ -7,70 +7,79 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
 public import TauCeti.LinearAlgebra.RootSystem.HomInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries of Geck's construction
 
-Geck's construction attaches to a root pairing `P` with base `b` an explicit Lie subalgebra of the
-matrices indexed by `b.support ⊕ ι`, generated as a Lie subalgebra by the numbered matrices
-`RootPairing.GeckConstruction.h i`, `RootPairing.GeckConstruction.e i` and
-`RootPairing.GeckConstruction.f i`. Every entry of those matrices is a Cartan integer, a root-string
-coefficient, or the truth value of an additive relation between roots: *no sign is chosen*, unlike
-the construction of a Lie algebra directly on `H ⊕ K^Φ`, whose structure constants need a choice of
-extraspecial pairs.
+Geck's construction attaches to a root pairing $`P` with base $`b` an explicit Lie subalgebra of the
+matrices indexed by $`\operatorname{support}(b) \oplus \iota`, generated as a Lie subalgebra by the
+numbered matrices {name}`RootPairing.GeckConstruction.h` $`i`,
+{name}`RootPairing.GeckConstruction.e` $`i` and {name}`RootPairing.GeckConstruction.f` $`i`. Every
+entry of those matrices is a Cartan integer, a root-string coefficient, or the truth value of an
+additive relation between roots: _no sign is chosen_, unlike the construction of a Lie algebra
+directly on $`H \oplus K^{\Phi}`, whose structure constants need a choice of extraspecial pairs.
 
-This file is about the consequence of that. An equivalence `g` of root pairings whose index
-bijection restricts to an equivalence `τ` of their bases identifies the corresponding index types,
-and reindexing a matrix along that equivalence carries each of the three numbered families to the
-other, moving the number along:
+This file is about the consequence of that. An equivalence $`g` of root pairings whose index
+bijection restricts to an equivalence $`\tau` of their bases identifies the corresponding index
+types, and reindexing a matrix along that equivalence carries each of the three numbered families to
+the other, moving the number along:
 
-```text
+```
 h i ↦ h (τ i),   e i ↦ e (τ i),   f i ↦ f (τ i).
 ```
 
 So reindexing restricts to an equivalence of the two Geck Lie algebras. On the defining modules it
-is a permutation of coordinates, `RootPairing.Equiv.geckModuleEquiv`, intended as input to
+is a permutation of coordinates, {forward}`RootPairing.Equiv.geckModuleEquiv`, intended as input to
 Chevalley--Demazure descent; unlike an automorphism moving root vectors by signs, it needs no
 further renormalisation first.
 
-Nothing here uses `RootPairing.Base.equivOfCartanMatrixEq` or any other rigidity statement. The
-equivalence `g` is data supplied by the caller, and the hypothesis `hτ` says only that its index
-bijection restricts to `τ`. In the automorphism case, a caller holding only a permutation `τ` of the
-nodes that preserves the Cartan matrix gets such a `g` from Mathlib's
-`RootPairing.Base.equivOfCartanMatrixEq`, and `hτ` is
-then `TauCeti.equivOfCartanMatrixEq_indexEquiv_apply` read in the other direction.
+Nothing here uses {name}`RootPairing.Base.equivOfCartanMatrixEq` or any other rigidity statement.
+The equivalence $`g` is data supplied by the caller, and the hypothesis $`h_{\tau}` says only that
+its index bijection restricts to $`\tau`. In the automorphism case, a caller holding only a
+permutation $`\tau` of the nodes that preserves the Cartan matrix gets such a $`g` from Mathlib's
+{name}`RootPairing.Base.equivOfCartanMatrixEq`, and $`h_{\tau}` is then
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Isomorphism.Basic")}`TauCeti.equivOfCartanMatrixEq_indexEquiv_apply`
+read in the other direction.
 
 ## Main definitions
 
-* `RootPairing.Equiv.geckIndexEquiv`: the sum of an equivalence of base supports and the index
-  equivalence of root pairings.
-* `RootPairing.Equiv.geckModuleEquiv`: the resulting coordinate permutation of the defining module.
-* `RootPairing.Equiv.geckLieEquivOfEquiv`: the resulting equivalence of Geck's Lie algebras.
+* {forward}`RootPairing.Equiv.geckIndexEquiv`: the sum of an equivalence of base supports and the
+  index equivalence of root pairings.
+* {forward}`RootPairing.Equiv.geckModuleEquiv`: the resulting coordinate permutation of the defining
+  module.
+* {forward}`RootPairing.Equiv.geckLieEquivOfEquiv`: the resulting equivalence of Geck's Lie
+  algebras.
 
 ## Main results
 
-* `RootPairing.Equiv.reindex_geckIndexEquiv_h`, `RootPairing.Equiv.reindex_geckIndexEquiv_e` and
-  `RootPairing.Equiv.reindex_geckIndexEquiv_f`: conjugation carries the numbered matrix at `i` to
-  the one at `τ i`.
-* `RootPairing.Equiv.map_lieAlgebra_geckIndexEquiv`: reindexing carries one Geck Lie algebra onto
-  the other.
-* `RootPairing.Equiv.geckLieEquivOfEquiv_h`, `RootPairing.Equiv.geckLieEquivOfEquiv_e` and
-  `RootPairing.Equiv.geckLieEquivOfEquiv_f`: the Lie equivalence carries each numbered generator
-  to its counterpart.
-* `RootPairing.Equiv.geckModuleEquiv_mulVec_h`, `RootPairing.Equiv.geckModuleEquiv_mulVec_e` and
-  `RootPairing.Equiv.geckModuleEquiv_mulVec_f`: the coordinate permutation intertwines the action
-  of the numbered matrix at `i` with the action of the one at `τ i`.
+* {forward}`RootPairing.Equiv.reindex_geckIndexEquiv_h`,
+  {forward}`RootPairing.Equiv.reindex_geckIndexEquiv_e` and
+  {forward}`RootPairing.Equiv.reindex_geckIndexEquiv_f`: conjugation carries the numbered matrix at
+  $`i` to the one at $`\tau i`.
+* {forward}`RootPairing.Equiv.map_lieAlgebra_geckIndexEquiv`: reindexing carries one Geck Lie
+  algebra onto the other.
+* {forward}`RootPairing.Equiv.geckLieEquivOfEquiv_h`,
+  {forward}`RootPairing.Equiv.geckLieEquivOfEquiv_e` and
+  {forward}`RootPairing.Equiv.geckLieEquivOfEquiv_f`: the Lie equivalence carries each numbered
+  generator to its counterpart.
+* {forward}`RootPairing.Equiv.geckModuleEquiv_mulVec_h`,
+  {forward}`RootPairing.Equiv.geckModuleEquiv_mulVec_e` and
+  {forward}`RootPairing.Equiv.geckModuleEquiv_mulVec_f`: the coordinate permutation intertwines the
+  action of the numbered matrix at $`i` with the action of the one at $`\tau i`.
 
 To use this coordinate permutation in a Chevalley--Demazure construction, a caller must transport
 the matrix intertwining relation to Geck's representation and prove preservation of its integral
 lattice before applying
-`TauCeti.UniversalEnvelopingAlgebra.kostantElementaryNumberedSymmetryAut`.
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.NumberedSymmetry")}`TauCeti.UniversalEnvelopingAlgebra.kostantElementaryNumberedSymmetryAut`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
 -/
 
 public section
@@ -91,12 +100,12 @@ variable {ι ι₂ R M N M₂ N₂ : Type*}
   {b : P.Base} {b₂ : P₂.Base}
   (g : P.Equiv P₂) (τ : b.support ≃ b₂.support)
 
-/-- The equivalence of the index types of Geck's matrices formed from an equivalence `τ` of base
-supports and the index equivalence of a root-pairing equivalence `g`.
+/-- The equivalence of the index types of Geck's matrices formed from an equivalence {lean}`τ` of
+base supports and the index equivalence of a root-pairing equivalence {lean}`g`.
 
-The `b.support` summand indexes the Cartan coordinates and the `ι` summand indexes the root
-coordinates, so the permutation is `τ` on the first and `g.indexEquiv` on the second. The numbered
-matrix lemmas separately assume that these agree on the base. -/
+The {lean}`b.support` summand indexes the Cartan coordinates and the {lean}`ι` summand indexes the
+root coordinates, so the permutation is {lean}`τ` on the first and {lean}`g.indexEquiv` on the
+second. The numbered matrix lemmas separately assume that these agree on the base. -/
 def geckIndexEquiv : (b.support ⊕ ι) ≃ (b₂.support ⊕ ι₂) :=
   Equiv.sumCongr τ g.indexEquiv
 
@@ -122,8 +131,8 @@ theorem geckIndexEquiv_symm_apply_inr (i : ι₂) :
 
 /-! ## The coordinate permutation of the defining module -/
 
-/-- The coordinate equivalence of the defining modules induced by `geckIndexEquiv`. The numbered
-matrix lemmas separately assume that the two component equivalences agree on the base. -/
+/-- The coordinate equivalence of the defining modules induced by {name}`geckIndexEquiv`. The
+numbered matrix lemmas separately assume that the two component equivalences agree on the base. -/
 def geckModuleEquiv : ((b.support ⊕ ι) → R) ≃ₗ[R] ((b₂.support ⊕ ι₂) → R) :=
   LinearEquiv.funCongrLeft R R (geckIndexEquiv g τ).symm
 
@@ -138,9 +147,9 @@ theorem geckModuleEquiv_symm_apply (v : (b₂.support ⊕ ι₂) → R) (x : b.s
   simp [geckModuleEquiv, LinearEquiv.funCongrLeft_symm, LinearEquiv.funCongrLeft_apply,
     LinearMap.funLeft_apply]
 
-/-- The coordinate permutation carries the coordinate vector at `x` to the one at
-`geckIndexEquiv g τ x`. Taking `r = 1` this says that it carries Geck's `u i` and `v i` to `u (τ i)`
-and `v (g.indexEquiv i)`. -/
+/-- The coordinate permutation carries the coordinate vector at {lean}`x` to the one at
+{lean}`geckIndexEquiv g τ x`. Taking $`r = 1` this says that it carries Geck's $`u(i)` and $`v(i)`
+to $`u(\tau(i))` and $`v(g(i))`. -/
 @[simp]
 theorem geckModuleEquiv_single [DecidableEq ι] [DecidableEq ι₂] (x : b.support ⊕ ι) (r : R) :
     geckModuleEquiv g τ (Pi.single x r) = Pi.single (geckIndexEquiv g τ x) r := by
@@ -173,9 +182,9 @@ variable [P.IsCrystallographic] [P₂.IsCrystallographic]
 
 /-! ## Conjugating the numbered matrices -/
 
-/-- The entrywise computation behind `RootPairing.Equiv.reindex_geckIndexEquiv_h`: pulling back
-`RootPairing.GeckConstruction.h (τ i)` along the index equivalence gives the matrix numbered by
-`i`. -/
+/-- The entrywise computation behind {forward}`RootPairing.Equiv.reindex_geckIndexEquiv_h`: pulling
+back {lean}`RootPairing.GeckConstruction.h (τ i)` along the index equivalence gives the matrix
+numbered by {lean}`i`. -/
 private theorem submatrix_geckIndexEquiv_h (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) :
     (GeckConstruction.h (b := b₂) (τ i)).submatrix
@@ -193,9 +202,9 @@ section RootGenerators
 
 variable [Finite ι] [Finite ι₂] [IsDomain R] [CharZero R]
 
-/-- The entrywise computation behind `RootPairing.Equiv.reindex_geckIndexEquiv_e`: pulling back
-`RootPairing.GeckConstruction.e (τ i)` along the index equivalence gives the matrix numbered by
-`i`. -/
+/-- The entrywise computation behind {forward}`RootPairing.Equiv.reindex_geckIndexEquiv_e`: pulling
+back {lean}`RootPairing.GeckConstruction.e (τ i)` along the index equivalence gives the matrix
+numbered by {lean}`i`. -/
 private theorem submatrix_geckIndexEquiv_e (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) :
     (GeckConstruction.e (b := b₂) (τ i)).submatrix
@@ -213,9 +222,9 @@ private theorem submatrix_geckIndexEquiv_e (hτ : ∀ i : b.support, (τ i : ι�
       g.toHom.root_indexEquiv_eq_add_iff g.bijective_weightMap.injective,
       Hom.chainBotCoeff_indexEquiv]
 
-/-- The entrywise computation behind `RootPairing.Equiv.reindex_geckIndexEquiv_f`: pulling back
-`RootPairing.GeckConstruction.f (τ i)` along the index equivalence gives the matrix numbered by
-`i`. -/
+/-- The entrywise computation behind {forward}`RootPairing.Equiv.reindex_geckIndexEquiv_f`: pulling
+back {lean}`RootPairing.GeckConstruction.f (τ i)` along the index equivalence gives the matrix
+numbered by {lean}`i`. -/
 private theorem submatrix_geckIndexEquiv_f (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) :
     (GeckConstruction.f (b := b₂) (τ i)).submatrix
@@ -240,8 +249,8 @@ section Reindex
 variable [DecidableEq ι] [Fintype ι] [DecidableEq ι₂] [Fintype ι₂]
 
 omit [DecidableEq ι] [DecidableEq ι₂] in
-/-- Conjugation by the index permutation carries the Cartan generator `h i` to the one
-numbered by `τ i`. -/
+/-- Conjugation by the index permutation carries the Cartan generator
+{name (full := RootPairing.GeckConstruction.h)}`h` $`i` to the one numbered by {lean}`τ i`. -/
 @[simp]
 theorem reindex_geckIndexEquiv_h (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) :
@@ -256,8 +265,8 @@ section LieAlgebra
 variable [IsDomain R] [CharZero R]
 
 omit [DecidableEq ι] [DecidableEq ι₂] in
-/-- Conjugation by the index permutation carries the raising matrix numbered by `i` to the one
-numbered by `τ i`. -/
+/-- Conjugation by the index permutation carries the raising matrix numbered by {lean}`i` to the one
+numbered by {lean}`τ i`. -/
 @[simp]
 theorem reindex_geckIndexEquiv_e (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) :
@@ -268,8 +277,8 @@ theorem reindex_geckIndexEquiv_e (hτ : ∀ i : b.support, (τ i : ι₂) = g.in
     (submatrix_geckIndexEquiv_e g τ hτ i).symm
 
 omit [DecidableEq ι] [DecidableEq ι₂] in
-/-- Conjugation by the index permutation carries the lowering matrix numbered by `i` to the one
-numbered by `τ i`. -/
+/-- Conjugation by the index permutation carries the lowering matrix numbered by {lean}`i` to the
+one numbered by {lean}`τ i`. -/
 @[simp]
 theorem reindex_geckIndexEquiv_f (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) :
@@ -281,7 +290,7 @@ theorem reindex_geckIndexEquiv_f (hτ : ∀ i : b.support, (τ i : ι₂) = g.in
 
 /-! ## The equivalence of Geck's Lie algebras -/
 
-/-- **Geck's Lie algebra is invariant under base-preserving equivalence of root pairings.**
+/-- *Geck's Lie algebra is invariant under base-preserving equivalence of root pairings.*
 Reindexing carries the Lie subalgebra spanned by the source numbered matrices onto the target one,
 because it carries each of the three numbered families onto its target counterpart. -/
 theorem map_lieAlgebra_geckIndexEquiv (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i) :
@@ -322,8 +331,8 @@ theorem geckLieEquivOfEquiv_symm_apply (x : GeckConstruction.lieAlgebra b₂) :
       (reindexAlgEquiv R R (geckIndexEquiv g τ)).symm x :=
   LieEquiv.ofSubalgebras_symm_apply _ _ _ _ x
 
-/-- The Geck Lie equivalence carries the Cartan generator numbered by `i` to the one numbered by
-`τ i`. -/
+/-- The Geck Lie equivalence carries the Cartan generator numbered by {lean}`i` to the one numbered
+by {lean}`τ i`. -/
 @[simp]
 theorem geckLieEquivOfEquiv_h (i : b.support) :
     geckLieEquivOfEquiv g τ hτ
@@ -332,8 +341,8 @@ theorem geckLieEquivOfEquiv_h (i : b.support) :
   apply Subtype.ext
   simpa using reindex_geckIndexEquiv_h g τ hτ i
 
-/-- The Geck Lie equivalence carries the raising generator numbered by `i` to the one numbered by
-`τ i`. -/
+/-- The Geck Lie equivalence carries the raising generator numbered by {lean}`i` to the one numbered
+by {lean}`τ i`. -/
 @[simp]
 theorem geckLieEquivOfEquiv_e (i : b.support) :
     geckLieEquivOfEquiv g τ hτ
@@ -342,8 +351,8 @@ theorem geckLieEquivOfEquiv_e (i : b.support) :
   apply Subtype.ext
   simpa using reindex_geckIndexEquiv_e g τ hτ i
 
-/-- The Geck Lie equivalence carries the lowering generator numbered by `i` to the one numbered by
-`τ i`. -/
+/-- The Geck Lie equivalence carries the lowering generator numbered by {lean}`i` to the one
+numbered by {lean}`τ i`. -/
 @[simp]
 theorem geckLieEquivOfEquiv_f (i : b.support) :
     geckLieEquivOfEquiv g τ hτ
@@ -360,8 +369,9 @@ section MulVecAction
 
 variable [Fintype ι] [Fintype ι₂]
 
-/-- The coordinate permutation carries the action of the Cartan generator `h i` to the
-action of the one numbered by `τ i`. -/
+/-- The coordinate permutation carries the action of the Cartan generator
+{name (full := RootPairing.GeckConstruction.h)}`h` $`i` to the action of the one numbered by
+{lean}`τ i`. -/
 theorem geckModuleEquiv_mulVec_h (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) (v : (b.support ⊕ ι) → R) :
     geckModuleEquiv g τ (GeckConstruction.h (b := b) (R := R) i *ᵥ v) =
@@ -373,9 +383,9 @@ section RootMulVec
 
 variable [IsDomain R] [CharZero R]
 
-/-- The coordinate permutation carries the action of the raising matrix numbered by `i` to the
-action of the one numbered by `τ i`. This is the intertwining relation that a numbered symmetry of
-the Kostant data is built from. -/
+/-- The coordinate permutation carries the action of the raising matrix numbered by {lean}`i` to the
+action of the one numbered by {lean}`τ i`. This is the intertwining relation that a numbered
+symmetry of the Kostant data is built from. -/
 theorem geckModuleEquiv_mulVec_e (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) (v : (b.support ⊕ ι) → R) :
     geckModuleEquiv g τ (GeckConstruction.e (b := b) (R := R) i *ᵥ v) =
@@ -383,8 +393,8 @@ theorem geckModuleEquiv_mulVec_e (hτ : ∀ i : b.support, (τ i : ι₂) = g.in
   classical
   rw [geckModuleEquiv_mulVec, reindex_geckIndexEquiv_e g τ hτ]
 
-/-- The coordinate permutation carries the action of the lowering matrix numbered by `i` to the
-action of the one numbered by `τ i`. -/
+/-- The coordinate permutation carries the action of the lowering matrix numbered by {lean}`i` to
+the action of the one numbered by {lean}`τ i`. -/
 theorem geckModuleEquiv_mulVec_f (hτ : ∀ i : b.support, (τ i : ι₂) = g.indexEquiv i)
     (i : b.support) (v : (b.support ⊕ ι) → R) :
     geckModuleEquiv g τ (GeckConstruction.f (b := b) (R := R) i *ᵥ v) =

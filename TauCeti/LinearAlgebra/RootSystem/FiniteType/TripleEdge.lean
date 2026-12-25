@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 public import TauCeti.LinearAlgebra.RootSystem.RankTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triple-edge case of the finite-type classification
@@ -15,29 +18,30 @@ A triple edge in a finite-type Cartan matrix is isolated: neither endpoint can h
 neighbour.  This file combines that local obstruction with preconnectedness.  If the whole diagram
 is preconnected, the two endpoints are therefore all its vertices.  The rank-two classification then
 identifies the matrix, up to one simultaneous relabelling of rows and columns, with the standard
-Bourbaki Cartan matrix of type `G₂`.
+Bourbaki Cartan matrix of type $`G_2`.
 
 The point of the result is the passage from the local estimate to a complete classification branch.
-`TauCeti.IsFiniteType.apply_eq_zero_of_apply_mul_apply_eq_three` alone allows other connected
+{name}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_mul_apply_eq_three` alone allows other connected
 components, while the theorem here says that an indecomposable finite-type matrix containing a
-triple edge is precisely `G₂`.
+triple edge is precisely $`G_2`.
 
 ## Main results
 
-* `TauCeti.IsFiniteType.eq_or_eq_of_apply_mul_apply_eq_three`: every vertex of a preconnected
-  finite-type diagram containing a triple edge is one of its endpoints.
-* `TauCeti.IsFiniteType.card_eq_two_of_apply_mul_apply_eq_three`: such a diagram has two vertices.
-* `TauCeti.IsFiniteType.exists_equiv_cartanMatrix_eq_G2_of_apply_mul_apply_eq_three`: the matrix
-  reindexes to the standard Cartan matrix of type `G₂`.
-* `TauCeti.IsFiniteType.exists_apply_mul_apply_eq_three_iff_exists_equiv_cartanMatrix_eq_G2`: a
-  preconnected finite-type matrix has a triple edge exactly when it has Cartan type `G₂`.
+* {forward}`TauCeti.IsFiniteType.eq_or_eq_of_apply_mul_apply_eq_three`: every vertex of a
+  preconnected finite-type diagram containing a triple edge is one of its endpoints.
+* {forward}`TauCeti.IsFiniteType.card_eq_two_of_apply_mul_apply_eq_three`: such a diagram has two
+  vertices.
+* {forward}`TauCeti.IsFiniteType.exists_equiv_cartanMatrix_eq_G2_of_apply_mul_apply_eq_three`: the
+  matrix reindexes to the standard Cartan matrix of type $`G_2`.
+* {forward}`TauCeti.IsFiniteType.exists_apply_mul_apply_eq_three_iff_exists_equiv_cartanMatrix_eq_G2`:
+  a preconnected finite-type matrix has a triple edge exactly when it has Cartan type $`G_2`.
 
 ## References
 
 This is the triple-edge branch of the classification of finite-type Cartan matrices.  See
-N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI, §4, and J. E. Humphreys,
-*Introduction to Lie Algebras and Representation Theory*, §11.4.  The convention is Bourbaki's
-`G₂` matrix `!![2, -1; -3, 2]`, with the short simple root first.
+N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI, §4, and J. E. Humphreys,
+_Introduction to Lie Algebras and Representation Theory_, §11.4.  The convention is Bourbaki's
+$`G_2` matrix {lean}`!![2, -1; -3, 2]`, with the short simple root first.
 -/
 
 public section
@@ -50,11 +54,11 @@ namespace IsFiniteType
 
 variable {B : Type*} {A : Matrix B B ℤ}
 
-/-- **A preconnected finite-type diagram containing a triple edge consists only of its endpoints.**
+/-- *A preconnected finite-type diagram containing a triple edge consists only of its endpoints.*
 
 Both endpoints have no other neighbour by
-`TauCeti.IsFiniteType.apply_eq_zero_of_apply_mul_apply_eq_three`.  The induced subgraph on the two
-endpoints is therefore closed under taking neighbours.  Preconnectedness forces every vertex into
+{name}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_mul_apply_eq_three`. The induced subgraph on the
+two endpoints is therefore closed under taking neighbours. Preconnectedness forces every vertex into
 that induced subgraph. -/
 theorem eq_or_eq_of_apply_mul_apply_eq_three (h : IsFiniteType A)
     (hconn : (diagramGraph A).Preconnected) {i j : B} (hij : A i j * A j i = 3) (k : B) :
@@ -91,7 +95,7 @@ theorem eq_or_eq_of_apply_mul_apply_eq_three (h : IsFiniteType A)
     (hconn i k).mem_subgraphVerts hclosed hiH
   simpa [H, eq_comm] using hkH
 
-/-- **A preconnected finite-type diagram containing a triple edge has exactly two vertices.** -/
+/-- *A preconnected finite-type diagram containing a triple edge has exactly two vertices.* -/
 theorem card_eq_two_of_apply_mul_apply_eq_three [Fintype B] (h : IsFiniteType A)
     (hconn : (diagramGraph A).Preconnected) {i j : B} (hij : A i j * A j i = 3) :
     Fintype.card B = 2 := by
@@ -104,11 +108,11 @@ theorem card_eq_two_of_apply_mul_apply_eq_three [Fintype B] (h : IsFiniteType A)
   intro k
   simpa [eq_comm] using h.eq_or_eq_of_apply_mul_apply_eq_three hconn hij k
 
-/-- **The triple-edge branch of the finite-type classification is `G₂`.**
+/-- *The triple-edge branch of the finite-type classification is $`G_2`.*
 
 For a preconnected finite-type matrix, a Cartan product of three first forces the index type to have
 two elements.  Rank-two classification supplies its unique valid Dynkin type.  The Cartan product
-is invariant under relabelling and distinguishes `G₂` from `A₂` and `B₂`. -/
+is invariant under relabelling and distinguishes $`G_2` from $`A_2` and $`B_2`. -/
 theorem exists_equiv_cartanMatrix_eq_G2_of_apply_mul_apply_eq_three (h : IsFiniteType A)
     (hconn : (diagramGraph A).Preconnected) {i j : B} (hij : A i j * A j i = 3) :
     ∃ e : B ≃ Fin DynkinType.G2.rank,
@@ -138,9 +142,9 @@ theorem exists_equiv_cartanMatrix_eq_G2_of_apply_mul_apply_eq_three (h : IsFinit
   · omega
   · exact ⟨e, he⟩
 
-/-- **A preconnected finite-type matrix contains a triple edge exactly when it has type `G₂`.**
+/-- *A preconnected finite-type matrix contains a triple edge exactly when it has type $`G_2`.*
 
-The right side uses the same simultaneous row-and-column relabelling as `HasCartanType`.  No
+The right side uses the same simultaneous row-and-column relabelling as {name}`HasCartanType`.  No
 orientation is imposed on the witness edge on the left: reversing its endpoints does not change
 the Cartan product. -/
 theorem exists_apply_mul_apply_eq_three_iff_exists_equiv_cartanMatrix_eq_G2 (h : IsFiniteType A)

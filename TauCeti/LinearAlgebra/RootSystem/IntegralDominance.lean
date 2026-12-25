@@ -7,20 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
 public import Mathlib.RingTheory.Finiteness.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant generators of an integral character lattice
 
-For a finite reduced crystallographic root pairing over `ℤ`, every element of the weight
+For a finite reduced crystallographic root pairing over $`\mathbb{Z}`, every element of the weight
 module is a difference of two dominant elements. Indeed, adding a sufficiently large
 nonnegative multiple of the sum of the positive roots makes all simple-coroot pairings
 nonnegative: that sum pairs to two with every simple coroot.
 
-Consequently the dominant elements span the whole module over `ℤ`. If the module is finitely
-generated, a finite set of dominant elements already spans it. Applied to the actual character
-lattice of a reductive root datum, this supplies highest weights for a finite collection of
-highest-weight modules whose combined weights generate that lattice. It does not construct
-those modules or their integral forms.
+Consequently the dominant elements span the whole module over $`\mathbb{Z}`. If the module is
+finitely generated, a finite set of dominant elements already spans it. Applied to the actual
+character lattice of a reductive root datum, this supplies highest weights for a finite collection
+of highest-weight modules whose combined weights generate that lattice. It does not construct those
+modules or their integral forms.
 
 No root-spanning hypothesis is needed: central character directions are retained, and the
 result also applies to a root-free datum. In particular the weight module
@@ -28,18 +31,18 @@ is not replaced by the root lattice or the abstract full weight lattice.
 
 ## Main results
 
-* `RootPairing.exists_add_nsmul_twoWeylVector_mem_dominantChamber`: a sufficiently large shift
-  by the sum of positive roots is dominant.
-* `RootPairing.exists_mem_dominantChamber_sub_eq`: every integral weight is a difference
+* {forward}`RootPairing.exists_add_nsmul_twoWeylVector_mem_dominantChamber`: a sufficiently large
+  shift by the sum of positive roots is dominant.
+* {forward}`RootPairing.exists_mem_dominantChamber_sub_eq`: every integral weight is a difference
   of dominant weights.
-* `RootPairing.span_dominantChamber_eq_top`: dominant weights generate the integral module.
-* `RootPairing.exists_finset_dominantChamber_span_eq_top`: finitely many dominant weights
+* {forward}`RootPairing.span_dominantChamber_eq_top`: dominant weights generate the integral module.
+* {forward}`RootPairing.exists_finset_dominantChamber_span_eq_top`: finitely many dominant weights
   generate a finitely generated weight module.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1 (integral highest-weight modules).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1 (integral highest-weight modules).
 -/
 
 public section

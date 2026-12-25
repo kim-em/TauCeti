@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coefficient
 public import Mathlib.Data.Finsupp.Weight
 
+set_option doc.verso true
+
 /-!
 # Adjoint root profiles
 
@@ -23,7 +25,7 @@ labels are the characteristic of an sl₂ triple. In particular, no orbit classi
 
 ## References
 
-* W. A. de Graaf, *Computing with nilpotent orbits in simple Lie algebras of exceptional type*,
+* W. A. de Graaf, _Computing with nilpotent orbits in simple Lie algebras of exceptional type_,
   §2: dimensions of the graded pieces from the root values.
 * D. Ciubotaru and M. Harris, *On the generalized Ramanujan and Arthur conjectures over function
   fields*, arXiv:2311.15300v1, Appendix, Lemma 10.9 and Tables 2–4.

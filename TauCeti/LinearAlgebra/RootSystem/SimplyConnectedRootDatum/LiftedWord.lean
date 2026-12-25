@@ -8,37 +8,40 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Word
 import TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong-exchange shortening for lifted Weyl words
 
-Let `G` be a group with a subgroup `T`, elements `nᵢ` lifting the simple reflections of the Weyl
-group of the pinned simply connected root datum of a valid Dynkin type `t` (including `G₂`), and
-for each root `γ` a set `W γ` of lifts of the reflection `s_γ`, such that
+Let $`G` be a group with a subgroup $`T`, elements $`n_i` lifting the simple reflections of the Weyl
+group of the pinned simply connected root datum of a valid Dynkin type $`t` (including $`G_2`), and
+for each root $`\gamma` a set $`W \gamma` of lifts of the reflection $`s_{\gamma}`, such that
 
-* conjugation by `nᵢ` carries `W γ` into `W (sᵢ γ)`,
-* each `nᵢ` normalizes `T`, and `nᵢ` times an element of `W αᵢ` lies in `T`,
-* `nᵢ` itself lies in `W αᵢ`.
+* conjugation by $`n_i` carries $`W \gamma` into $`W(s_i \gamma)`,
+* each $`n_i` normalizes $`T`, and $`n_i` times an element of $`W \alpha_i` lies in $`T`,
+* $`n_i` itself lies in $`W \alpha_i`.
 
-Then every word in the `nᵢ` spelling `1` in the Weyl group lies in `T`. The proof transports
-the strong-exchange witness
-(`RootPairing.exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx`) from
-`TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange` to lifted words, deleting a crossing
-letter up to a factor in `T`.
+Then every word in the $`n_i` spelling $`1` in the Weyl group lies in $`T`. The proof transports the
+strong-exchange witness
+({name}`RootPairing.exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx`) from
+{module}`TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange` to lifted words, deleting a
+crossing letter up to a factor in $`T`.
 
-The statement involves no group of Lie type: it serves both the Chevalley groups `G_sc(t)` and
+The statement involves no group of Lie type: it serves both the Chevalley groups $`G_{sc}(t)` and
 Steinberg's presented group, whose Weyl elements satisfy these hypotheses.
 
 ## Main results
 
-* `TauCeti.DynkinType.list_prod_mem_of_simplyConnectedWeylWordProd_eq_one`: under the hypotheses
-  above, a lifted word spelling `1` in the Weyl group lies in `T`.
+* {forward}`TauCeti.DynkinType.list_prod_mem_of_simplyConnectedWeylWordProd_eq_one`: under the
+  hypotheses above, a lifted word spelling $`1` in the Weyl group lies in $`T`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–22.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. III, §10.3.
-* R. W. Carter, *Simple Groups of Lie Type*, §7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–22.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. III, §10.3.
+* R. W. Carter, _Simple Groups of Lie Type_, §7.2.
 -/
 
 public section
@@ -48,8 +51,8 @@ namespace TauCeti.DynkinType
 variable {t : DynkinType} {ht : t.Valid} {G : Type*} [Group G] {T : Subgroup G}
   {n : Fin t.rank → G} {W : Fin t.numRoots → Set G}
 
-/-- Conjugating an element of `W γ` by a lifted word lands in `W (w γ)`, for `w` the Weyl element
-the word spells. -/
+/-- Conjugating an element of {lean}`W γ` by a lifted word lands in $`W(w \gamma)`, for $`w` the
+Weyl element the word spells. -/
 private theorem list_prod_conj_mem
     (hconj : ∀ i γ, ∀ x ∈ W γ, n i * x * (n i)⁻¹ ∈
       W ((t.simplyConnectedRootDatum ht).reflectionPerm (t.simpleIndex ht i) γ))
@@ -65,9 +68,9 @@ private theorem list_prod_conj_mem
       RootPairing.weylGroupToPerm_ofIdx_mul_apply]
     simpa only [mul_assoc] using h
 
-/-- **Strong-exchange shortening of lifted words.** If `l` spells a Weyl element sending a positive
-root `γ` to a negative root, multiplying the lifted word on the right by an element of `W γ`
-deletes a letter from `l` up to a left factor in `T`. -/
+/-- *Strong-exchange shortening of lifted words.* If {lean}`l` spells a Weyl element sending a
+positive root {lean}`γ` to a negative root, multiplying the lifted word on the right by an element
+of {lean}`W γ` deletes a letter from {lean}`l` up to a left factor in {lean}`T`. -/
 private theorem exists_eraseIdx_list_prod_mul
     (hconj : ∀ i γ, ∀ x ∈ W γ, n i * x * (n i)⁻¹ ∈
       W ((t.simplyConnectedRootDatum ht).reflectionPerm (t.simpleIndex ht i) γ))
@@ -122,10 +125,11 @@ private theorem exists_eraseIdx_list_prod_mul
     _ = _ := by
           rw [List.eraseIdx_eq_take_drop_succ, List.map_append, List.prod_append]
 
-/-- **A lifted word spelling `1` in the Weyl group lies in `T`.** Let `nᵢ ∈ G` lift the simple
-reflections and `W γ ⊆ G` the reflection in each root `γ`, so that conjugation by `nᵢ` carries
-`W γ` into `W (sᵢ γ)`, each `nᵢ` normalizes `T`, `nᵢ` times an element of `W αᵢ` lies in `T`, and
-`nᵢ ∈ W αᵢ`. Then every word in the `nᵢ` whose product of simple reflections is `1` lies in `T`. -/
+/-- *A lifted word spelling $`1` in the Weyl group lies in {lean}`T`.* Let $`n_i \in G` lift the
+simple reflections and $`W \gamma \subseteq G` the reflection in each root $`\gamma`, so that
+conjugation by $`n_i` carries $`W \gamma` into $`W(s_i \gamma)`, each $`n_i` normalizes {lean}`T`,
+$`n_i` times an element of $`W \alpha_i` lies in {lean}`T`, and $`n_i \in W \alpha_i`. Then every
+word in the $`n_i` whose product of simple reflections is $`1` lies in {lean}`T`. -/
 theorem list_prod_mem_of_simplyConnectedWeylWordProd_eq_one
     (hconj : ∀ i γ, ∀ x ∈ W γ, n i * x * (n i)⁻¹ ∈
       W ((t.simplyConnectedRootDatum ht).reflectionPerm (t.simpleIndex ht i) γ))

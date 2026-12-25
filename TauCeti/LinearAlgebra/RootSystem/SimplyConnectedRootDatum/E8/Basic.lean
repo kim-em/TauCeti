@@ -9,20 +9,23 @@ public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 public import Mathlib.Data.Fin.Tuple.Embedding
 public import Mathlib.LinearAlgebra.Matrix.Dual
 
+set_option doc.verso true
+
 /-!
 # The integral roots of type E8
 
-This file enumerates the 240 roots of type `E8` in the lattices used by the pinned simply connected
-root datum, which is built from these tables in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Datum`; that the enumeration below
-misses no root is proved in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice`.
-Coroots are expressed in the simple-coroot basis and roots in the
-fundamental-weight basis. Both tables are indexed by the same `Fin 240`: the first eight entries
-of the root table are the Bourbaki simple roots and the first eight entries of the coroot table
-are the corresponding simple coroots. The remaining positive entries are ordered by height, and
-the last 120 entries are the negatives of the first 120.
+This file enumerates the 240 roots of type $`E_8` in the lattices used by the pinned simply
+connected root datum, which is built from these tables in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Datum`; that the
+enumeration below misses no root is proved in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice`. Coroots are
+expressed in the simple-coroot basis and roots in the fundamental-weight basis. Both tables are
+indexed by the same {lean}`Fin 240`: the first eight entries of the root table are the Bourbaki
+simple roots and the first eight entries of the coroot table are the corresponding simple coroots.
+The remaining positive entries are ordered by height, and the last 120 entries are the negatives of
+the first 120.
 
-The enumeration follows Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VII.
+The enumeration follows Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VII.
 -/
 
 public section
@@ -33,7 +36,7 @@ open _root_.Matrix
 
 namespace DynkinType
 
-/-- The 120 positive `E8` coroots in the simple-coroot basis. The first eight entries are the
+/-- The 120 positive {name}`E8` coroots in the simple-coroot basis. The first eight entries are the
 Bourbaki simple coroots and the rest are ordered by height. -/
 def e8PositiveCoroot : Fin 120 ↪ (Fin 8 → ℤ) :=
   let e8PositiveCorootTable : Fin 12 → Fin 10 → (Fin 8 → ℤ) := ![
@@ -193,13 +196,13 @@ def e8PositiveCoroot : Fin 120 ↪ (Fin 8 → ℤ) :=
       decide +kernel
   }
 
-/-- There are 63 positive `E₈` coroots in the principal `E₇` subsystem, characterized by
+/-- There are 63 positive $`E_8` coroots in the principal $`E_7` subsystem, characterized by
 having zero final simple-coroot coordinate. -/
 theorem card_filter_e8PositiveCoroot_last_eq_zero :
     (Finset.univ.filter fun i => e8PositiveCoroot i 7 = 0).card = 63 := by
   decide +kernel
 
-/-- Every positive `E8` coroot has nonnegative simple-coroot coordinates. -/
+/-- Every positive {name}`E8` coroot has nonnegative simple-coroot coordinates. -/
 theorem e8PositiveCoroot_nonneg (i : Fin 120) (j : Fin 8) :
     0 ≤ e8PositiveCoroot i j := by
   fin_cases i <;> fin_cases j <;> decide
@@ -217,7 +220,7 @@ private lemma e8PositiveCoroot_ne_neg (i j : Fin 120) :
   have hi : 0 < ∑ k, e8PositiveCoroot i k := e8PositiveCoroot_sum_pos i
   omega
 
-/-- The negatives of the 120 positive `E8` coroots. -/
+/-- The negatives of the 120 positive {name}`E8` coroots. -/
 private def e8NegativeCoroot : Fin 120 ↪ (Fin 8 → ℤ) :=
   e8PositiveCoroot.trans (Equiv.neg (Fin 8 → ℤ)).toEmbedding
 
@@ -227,12 +230,12 @@ private lemma e8PositiveCoroot_range_disjoint :
   rintro _ ⟨i, rfl⟩ ⟨j, hj⟩
   exact e8PositiveCoroot_ne_neg i j hj.symm
 
-/-- The 240 `E8` coroots in the simple-coroot basis, with the positive coroots followed by their
-negatives. -/
+/-- The 240 {name}`E8` coroots in the simple-coroot basis, with the positive coroots followed by
+their negatives. -/
 def e8Coroot : Fin 240 ↪ (Fin 8 → ℤ) :=
   Fin.Embedding.append e8PositiveCoroot_range_disjoint
 
-/-- The 240 `E8` roots in the fundamental-weight basis. -/
+/-- The 240 {name}`E8` roots in the fundamental-weight basis. -/
 def e8Root : Fin 240 ↪ (Fin 8 → ℤ) where
   toFun i := e8Coroot i ᵥ* CartanMatrix.E 8
   inj' := by
@@ -243,11 +246,11 @@ def e8Root : Fin 240 ↪ (Fin 8 → ℤ) where
     rw [sub_vecMul]
     exact sub_eq_zero.mpr hij
 
-/-- The `E8` roots are obtained from the coroot coordinates using the Cartan matrix. -/
+/-- The {name}`E8` roots are obtained from the coroot coordinates using the Cartan matrix. -/
 theorem e8Root_apply (i : Fin 240) :
     e8Root i = e8Coroot i ᵥ* CartanMatrix.E 8 := (rfl)
 
-/-- The `E8` roots are the images of the coroots under the Cartan matrix, read on the left or,
+/-- The {name}`E8` roots are the images of the coroots under the Cartan matrix, read on the left or,
 equivalently, on the right, the matrix being symmetric. -/
 theorem e8Root_eq_mulVec (i : Fin 240) : e8Root i = CartanMatrix.E 8 *ᵥ e8Coroot i := by
   rw [e8Root_apply, ← mulVec_transpose, (CartanMatrix.E_isSymm 8)]
@@ -285,7 +288,7 @@ private theorem e8PositiveCoroot_norm (i : Fin 120) :
   rw [hi]
   exact e8PositiveCoroot_norm_chunk c r
 
-/-- Every listed `E8` root pairs to two with its corresponding coroot. -/
+/-- Every listed {name}`E8` root pairs to two with its corresponding coroot. -/
 @[simp] theorem e8Root_dotProduct_coroot (i : Fin 240) : e8Root i ⬝ᵥ e8Coroot i = 2 := by
   induction i using Fin.addCases (m := 120) (n := 120) with
   | left i =>
@@ -296,7 +299,7 @@ private theorem e8PositiveCoroot_norm (i : Fin 120) :
         neg_dotProduct_neg]
       exact e8PositiveCoroot_norm i
 
-/-- The index of the `i`-th Bourbaki simple root in the pinned `E₈` enumeration. -/
+/-- The index of the {lean}`i`-th Bourbaki simple root in the pinned $`E_8` enumeration. -/
 def e8SimpleIndex (i : Fin 8) : Fin 240 := Fin.castAdd 232 i
 
 @[simp] lemma e8SimpleIndex_val (i : Fin 8) : (e8SimpleIndex i : ℕ) = i := (rfl)
@@ -304,17 +307,17 @@ def e8SimpleIndex (i : Fin 8) : Fin 240 := Fin.castAdd 232 i
 lemma e8SimpleIndex_injective : Function.Injective e8SimpleIndex :=
   Fin.castAdd_injective 8 232
 
-/-- The simple roots of the pinned `E₈` datum are the rows of the Bourbaki Cartan matrix. -/
+/-- The simple roots of the pinned $`E_8` datum are the rows of the Bourbaki Cartan matrix. -/
 @[simp] theorem root_e8SimpleIndex (i : Fin 8) :
     e8Root (e8SimpleIndex i) = CartanMatrix.E 8 i := by
   fin_cases i <;> decide
 
-/-- The simple coroots of the pinned `E₈` datum are the standard basis vectors. -/
+/-- The simple coroots of the pinned $`E_8` datum are the standard basis vectors. -/
 @[simp] theorem coroot_e8SimpleIndex (i : Fin 8) :
     e8Coroot (e8SimpleIndex i) = Pi.single i 1 := by
   fin_cases i <;> decide
 
-/-- The last positive `E8` coroot has Bourbaki marks `(2, 3, 4, 6, 5, 4, 3, 2)`. -/
+/-- The last positive {name}`E8` coroot has Bourbaki marks $`(2, 3, 4, 6, 5, 4, 3, 2)`. -/
 theorem e8Coroot_apply_last_positive :
     e8Coroot 119 = ![2, 3, 4, 6, 5, 4, 3, 2] := by decide
 

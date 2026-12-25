@@ -8,19 +8,26 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Sections of a Hermitian quadric by a linear coordinate
 
-For a vector `z` with invertible self-pairing `B z z = u`, the fibre of `B z` over `t` is the
-translate of its kernel by `(t * u⁻¹) • z`. On a Hermitian quadric `B y y = c`, this identifies
-the slice with the quadric of level `c - star t * t * u⁻¹` in the kernel. The unit condition,
-rather than a nonzero condition over a field, permits finite products of local fields.
+For a vector $`z` with invertible self-pairing $`B(z, z) = u`, the fibre of $`B(z)` over $`t` is the
+translate of its kernel by $`(t \cdot u^{-1}) \cdot z`. On a Hermitian quadric $`B(y, y) = c`, this
+identifies the slice with the quadric of level $`c - \operatorname{star}(t) \cdot t \cdot u^{-1}` in
+the kernel. The unit condition, rather than a nonzero condition over a field, permits finite
+products of local fields.
 
-The last-entry coordinates follow the statements of `New.Floors.vectorOfLastEntry` and
-`New.Floors.lastEntrySphereIndex` in `grh/src/New/Spanning/Frames/StandardLevel.lean` and
-`FiberMeasures.lean` of [grh-lean][short-proof].
+The last-entry coordinates follow the statements of the source's last-entry vector construction and
+the source's last-entry sphere index in
+[grh/src/New/Spanning/Frames/StandardLevel.lean][StandardLevel] and
+[FiberMeasures.lean][FiberMeasures] of [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[StandardLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/StandardLevel.lean
+[FiberMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiberMeasures.lean
 -/
 
 public section
@@ -33,7 +40,7 @@ variable {R V : Type*} [CommRing R] [StarRing R] [AddCommGroup V] [Module R V]
 variable {B : V →ₛₗ[starRingEnd R] V →ₗ[R] R} {z : V} {u : Rˣ}
 
 /-- The self-pairing on a coordinate fibre is the orthogonal self-pairing plus
-`star t * t * u⁻¹` from the distinguished line. -/
+{lean}`star t * t * u⁻¹` from the distinguished line. -/
 theorem IsSymm.apply_self_add_smul_inv_unit (hB : B.IsSymm) (hz : B z z = (u : R))
     (t : R) (x : (B z).ker) :
     B ((x : V) + (t * (↑u⁻¹ : R)) • z) ((x : V) + (t * (↑u⁻¹ : R)) • z) =
@@ -66,7 +73,7 @@ theorem IsSymm.add_smul_inv_unit_mem_quadricFiber_iff (hB : B.IsSymm)
 
 section Topology
 
-/-- The affine chart is a closed embedding when the coordinate `B z` is continuous. -/
+/-- The affine chart is a closed embedding when the coordinate {lean}`B z` is continuous. -/
 theorem isClosedEmbedding_add_smul_inv_unit [TopologicalSpace R] [TopologicalSpace V]
     [ContinuousAdd V] [T1Space R] (B : V →ₛₗ[starRingEnd R] V →ₗ[R] R)
     (z : V) (u : Rˣ) (hcont : Continuous (B z)) (t : R) :
@@ -76,8 +83,9 @@ theorem isClosedEmbedding_add_smul_inv_unit [TopologicalSpace R] [TopologicalSpa
 
 variable [TopologicalSpace V] [ContinuousAdd V]
 
-/-- The slice of a Hermitian quadric of level `c` with coordinate `B z y = t` is homeomorphic
-to the quadric of level `c - star t * t * u⁻¹` in the orthogonal complement of `z`. -/
+/-- The slice of a Hermitian quadric of level {lean}`c` with coordinate $`B(z, y) = t` is
+homeomorphic to the quadric of level {lean}`c - star t * t * u⁻¹` in the orthogonal complement of
+{lean}`z`. -/
 def IsSymm.quadricFiberHomeomorph (hB : B.IsSymm)
     (hz : B z z = (u : R)) (t c : R) :
     {x : (B z).ker // B x x = c - star t * t * (↑u⁻¹ : R)} ≃ₜ
@@ -98,13 +106,13 @@ def IsSymm.quadricFiberHomeomorph (hB : B.IsSymm)
     simp only [sub_eq_add_neg]
     exact continuous_subtypeVal.add_const _
 
-/-- The forward chart adds the unique multiple of `z` giving last entry `t`. -/
+/-- The forward chart adds the unique multiple of {lean}`z` giving last entry {lean}`t`. -/
 @[simp] theorem IsSymm.quadricFiberHomeomorph_apply_coe (hB : B.IsSymm)
     (hz : B z z = (u : R)) (t c : R)
     (x : {x : (B z).ker // B x x = c - star t * t * (↑u⁻¹ : R)}) :
     (hB.quadricFiberHomeomorph hz t c x : V) = (x.val : V) + (t * (↑u⁻¹ : R)) • z := (rfl)
 
-/-- The inverse chart removes the component along `z`. -/
+/-- The inverse chart removes the component along {lean}`z`. -/
 @[simp] theorem IsSymm.quadricFiberHomeomorph_symm_apply_coe (hB : B.IsSymm)
     (hz : B z z = (u : R)) (t c : R) (y : {y : V // B z y = t ∧ B y y = c}) :
     (((hB.quadricFiberHomeomorph hz t c).symm y).val : V) =

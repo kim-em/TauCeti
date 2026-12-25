@@ -9,46 +9,50 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLatt
 import TauCeti.Algebra.Group.OneParameterGauss
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Gauss
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-simple-root Gauss factorization in the Geck carrier
 
-For a valid Dynkin type `t`, the numbered simple raising and lowering generators at each Bourbaki
-node `i : Fin t.rank` form an `sl₂` pair in the defining matrix representation of Geck's Lie
-algebra. Unlike minuscule or standard classical representations, Geck's representation is modeled on
-the adjoint module, where root operators do not square to zero (root strings have length three for
-simply laced or long roots and four in type `G₂`).
+For a valid Dynkin type $`t`, the numbered simple raising and lowering generators at each Bourbaki
+node $`i \in \operatorname{Fin}(\operatorname{rank}(t))` form an $`sl_2` pair in the defining matrix
+representation of Geck's Lie algebra. Unlike minuscule or standard classical representations, Geck's
+representation is modeled on the adjoint module, where root operators do not square to zero (root
+strings have length three for simply laced or long roots and four in type $`G_2`).
 
 This file specializes the general Kostant opposite-root Gauss factorizations to the pinned Geck
-lattice and its toral-closure group scheme. Over any commutative ring `A` and for any `a, b ∈ A`
-such that `u = 1 + a b` is a unit of `A`, the opposite simple-root elements at Bourbaki node `i`
-factor in both multiplication orders through the `i`-th coordinate of the represented split weight
-torus (which corresponds to the simple coroot `αᵢ^∨`):
+lattice and its toral-closure group scheme. Over any commutative ring $`A` and for any $`a, b \in A`
+such that $`u = 1 + ab` is a unit of $`A`, the opposite simple-root elements at Bourbaki node $`i`
+factor in both multiplication orders through the $`i`-th coordinate of the represented split weight
+torus (which corresponds to the simple coroot $`\alpha_i^\vee`):
 
-```text
+```
 xᵢ(a) x₋ᵢ(b) = x₋ᵢ(b u⁻¹) t(Pi.mulSingle i u) xᵢ(a u⁻¹),
 x₋ᵢ(b) xᵢ(a) = xᵢ(a u⁻¹) t(Pi.mulSingle i u⁻¹) x₋ᵢ(b u⁻¹).
 ```
 
 Weyl-word transport of these factorizations to every root of the simply connected root datum is
-developed in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Gauss`.
+developed in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Gauss`.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckRootSubgroupParam_inl_mul_inr` and
-  `TauCeti.DynkinType.geckRootSubgroupParam_inr_mul_inl`: opposite-simple-root Gauss factorizations
-  on base-changed Geck lattice automorphisms.
-* `TauCeti.DynkinType.geckRootSubgroupPoints_inl_mul_inr` and
-  `TauCeti.DynkinType.geckRootSubgroupPoints_inr_mul_inl`: opposite-simple-root Gauss factorizations
-  inside the matrix point group `TauCeti.DynkinType.geckPoints`.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupParam_inl_mul_inr` and
+  {forward}`TauCeti.DynkinType.geckRootSubgroupParam_inr_mul_inl`: opposite-simple-root Gauss
+  factorizations on base-changed Geck lattice automorphisms.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupPoints_inl_mul_inr` and
+  {forward}`TauCeti.DynkinType.geckRootSubgroupPoints_inr_mul_inl`: opposite-simple-root Gauss
+  factorizations inside the matrix point group {name}`TauCeti.DynkinType.geckPoints`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 3, Lemmas 19--20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.1.
 -/
 
 public section
@@ -71,9 +75,9 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-! ## Lattice-automorphism Gauss factorizations -/
 
-/-- **Opposite-simple-root Gauss factorization on Geck lattice automorphisms (raising times
-lowering).** Whenever `u = 1 + a b` is a unit of `A`, the product `xᵢ(a) x₋ᵢ(b)` at Bourbaki node
-`i` factors through the `i`-th coordinate of `geckTorusPoints`. -/
+/-- *Opposite-simple-root Gauss factorization on Geck lattice automorphisms (raising times
+lowering).* Whenever $`u = 1 + ab` is a unit of {name}`A`, the product $`x_i(a) x_{-i}(b)` at
+Bourbaki node {lean}`i` factors through the {lean}`i`-th coordinate of {name}`geckTorusPoints`. -/
 theorem geckRootSubgroupParam_inl_mul_inr (i : Fin t.rank) (A : CommAlgCat.{v} ℤ)
     (a b : A) (u : Aˣ) (hu : (u : A) = 1 + a * b) :
     t.geckRootSubgroupParam ht (.inl i) A (Multiplicative.ofAdd a) *
@@ -97,9 +101,10 @@ theorem geckRootSubgroupParam_inl_mul_inr (i : Fin t.rank) (A : CommAlgCat.{v} �
       A a b u hu
   rwa [UniversalEnvelopingAlgebra.kostantCoordinateCocharacter_apply] at h
 
-/-- **Opposite-simple-root Gauss factorization on Geck lattice automorphisms (lowering times
-raising).** Whenever `u = 1 + a b` is a unit of `A`, the product `x₋ᵢ(b) xᵢ(a)` at Bourbaki node
-`i` factors through the inverse of the `i`-th coordinate of `geckTorusPoints`. -/
+/-- *Opposite-simple-root Gauss factorization on Geck lattice automorphisms (lowering times
+raising).* Whenever $`u = 1 + ab` is a unit of {name}`A`, the product $`x_{-i}(b) x_i(a)` at
+Bourbaki node {lean}`i` factors through the inverse of the {lean}`i`-th coordinate of
+{name}`geckTorusPoints`. -/
 theorem geckRootSubgroupParam_inr_mul_inl (i : Fin t.rank) (A : CommAlgCat.{v} ℤ)
     (a b : A) (u : Aˣ) (hu : (u : A) = 1 + a * b) :
     t.geckRootSubgroupParam ht (.inr i) A (Multiplicative.ofAdd b) *
@@ -113,10 +118,10 @@ theorem geckRootSubgroupParam_inr_mul_inl (i : Fin t.rank) (A : CommAlgCat.{v} �
 
 /-! ## Point-group Gauss factorizations -/
 
-/-- **Opposite-simple-root Gauss factorization in the Geck carrier point group (raising times
-lowering).** Over every commutative ring `A` and whenever `u = 1 + a b` is a unit of `A`, the
-product `xᵢ(a) x₋ᵢ(b)` in `t.geckPoints ht A` factors through the represented weight-torus point
-`Pi.mulSingle i u`. -/
+/-- *Opposite-simple-root Gauss factorization in the Geck carrier point group (raising times
+lowering).* Over every commutative ring {name}`A` and whenever $`u = 1 + ab` is a unit of {name}`A`,
+the product $`x_i(a) x_{-i}(b)` in {lean}`t.geckPoints ht A` factors through the represented
+weight-torus point {lean}`(Pi.mulSingle i u : Fin t.rank → Aˣ)`. -/
 theorem geckRootSubgroupPoints_inl_mul_inr (i : Fin t.rank) (A : Type v) [CommRing A]
     (a b : A) (u : Aˣ) (hu : (u : A) = 1 + a * b) :
     t.geckRootSubgroupPoints ht (.inl i) A (Multiplicative.ofAdd a) *
@@ -142,10 +147,10 @@ theorem geckRootSubgroupPoints_inl_mul_inr (i : Fin t.rank) (A : Type v) [CommRi
   exact congrArg
     (MulEquiv.subgroupCongr (t.geckPoints_eq_kostantToralPointsSubgroup ht A).symm) h
 
-/-- **Opposite-simple-root Gauss factorization in the Geck carrier point group (lowering times
-raising).** Over every commutative ring `A` and whenever `u = 1 + a b` is a unit of `A`, the
-product `x₋ᵢ(b) xᵢ(a)` in `t.geckPoints ht A` factors through the represented weight-torus point
-`Pi.mulSingle i u⁻¹`. -/
+/-- *Opposite-simple-root Gauss factorization in the Geck carrier point group (lowering times
+raising).* Over every commutative ring {name}`A` and whenever $`u = 1 + ab` is a unit of {name}`A`,
+the product $`x_{-i}(b) x_i(a)` in {lean}`t.geckPoints ht A` factors through the represented
+weight-torus point {lean}`(Pi.mulSingle i u⁻¹ : Fin t.rank → Aˣ)`. -/
 theorem geckRootSubgroupPoints_inr_mul_inl (i : Fin t.rank) (A : Type v) [CommRing A]
     (a b : A) (u : Aˣ) (hu : (u : A) = 1 + a * b) :
     t.geckRootSubgroupPoints ht (.inr i) A (Multiplicative.ofAdd b) *

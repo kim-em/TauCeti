@@ -7,42 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 import TauCeti.Algebra.Group.Submonoid.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simply connected root datum of type F4
 
-This file constructs the pinned integral root datum of type `F4` on the character and cocharacter
-lattices `Fin 4 → ℤ`. The character lattice is written in the fundamental-weight basis and the
+This file constructs the pinned integral root datum of type $`F_4` on the character and cocharacter
+lattices {lean}`Fin 4 → ℤ`. The character lattice is written in the fundamental-weight basis and the
 cocharacter lattice in the simple-coroot basis. Thus the first four roots are the rows of the
 Bourbaki-numbered Cartan matrix, while their coroots are the standard basis vectors.
 
-The forty-eight roots are ordered with the four Bourbaki simple roots at indices `0` through `3`,
-then at indices `4` through `23` the remaining twenty positive roots in increasing lexicographic
-order of their tuple of simple-root coefficients — the order in which `f4RootCoefficients` lists
-those tuples — and finally at index `i + 24` the negative of the root at index `i`. The coordinate
-tables make both the carrier and every reflection explicit. The first two simple roots are long and
-the last two are short.
+The forty-eight roots are ordered with the four Bourbaki simple roots at indices $`0` through $`3`,
+then at indices $`4` through $`23` the remaining twenty positive roots in increasing lexicographic
+order of their tuple of simple-root coefficients — the order in which
+{forward (full := TauCeti.DynkinType.f4RootCoefficients)}`f4RootCoefficients` lists those tuples —
+and finally at index $`i + 24` the negative of the root at index $`i`. The coordinate tables make
+both the carrier and every reflection explicit. The first two simple roots are long and the last two
+are short.
 
 ## Main definitions and results
 
-* `TauCeti.DynkinType.f4SimplyConnectedRootDatum` is the pinned forty-eight-root datum.
-* `TauCeti.DynkinType.f4ReflectionIndex` is its explicit action on root indices.
-* The `RootPairing.IsRootSystem` instance for `TauCeti.DynkinType.f4SimplyConnectedRootDatum` says
-  that its roots span the character lattice and its coroots span the cocharacter lattice. The
-  latter, `span_coroot_eq_top`, is the simply connected condition the file is named for: the datum
-  has cocharacter lattice equal to the coroot lattice, so no central isogeny quotient of the simply
-  connected form is taken.
-* `TauCeti.DynkinType.f4SimplyConnectedBase` is its Bourbaki-numbered base.
-* `TauCeti.DynkinType.f4SimplyConnectedRootDatum_pairing_eq_cartanMatrix_F₄` pins the numbering.
-* `TauCeti.DynkinType.hasCartanType_f4SimplyConnectedRootDatum` identifies its Cartan type.
+* {forward}`TauCeti.DynkinType.f4SimplyConnectedRootDatum` is the pinned forty-eight-root datum.
+* {forward}`TauCeti.DynkinType.f4ReflectionIndex` is its explicit action on root indices.
+* The {name}`RootPairing.IsRootSystem` instance for
+  {forward}`TauCeti.DynkinType.f4SimplyConnectedRootDatum` says that its roots span the character
+  lattice and its coroots span the cocharacter lattice. The latter,
+  {name (full := RootPairing.IsRootSystem.span_coroot_eq_top)}`span_coroot_eq_top`, is the simply
+  connected condition the file is named for: the datum has cocharacter lattice equal to the coroot
+  lattice, so no central isogeny quotient of the simply connected form is taken.
+* {forward}`TauCeti.DynkinType.f4SimplyConnectedBase` is its Bourbaki-numbered base.
+* {forward}`TauCeti.DynkinType.f4SimplyConnectedRootDatum_pairing_eq_cartanMatrix_F₄` pins the
+  numbering.
+* {forward}`TauCeti.DynkinType.hasCartanType_f4SimplyConnectedRootDatum` identifies its Cartan type.
 
 ## References
 
-The node numbering and the Cartan matrix follow Bourbaki, *Lie Groups and Lie Algebras,
-Chapters 4--6*, Plate VIII. The coordinate tables here are not in Bourbaki's orthonormal model, in
-which the long roots are `±eᵢ ± eⱼ` and the short roots are `±eᵢ` and `(±e₁ ± e₂ ± e₃ ± e₄) / 2`:
-they are written in the fundamental-weight basis for the roots and the simple-coroot basis for the
-coroots.
+The node numbering and the Cartan matrix follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
+4--6*, Plate VIII. The coordinate tables here are not in Bourbaki's orthonormal model, in which the
+long roots are $`\pm e_i \pm e_j` and the short roots are $`\pm e_i` and
+$`(\pm e_1 \pm e_2 \pm e_3 \pm e_4) / 2`: they are written in the fundamental-weight basis for the
+roots and the simple-coroot basis for the coroots.
 -/
 
 public section
@@ -53,7 +59,7 @@ open _root_.Matrix Module Set Submodule
 
 namespace DynkinType
 
-/-- The roots of `F4` in the fundamental-weight basis, with the simple roots first and the
+/-- The roots of {name}`F4` in the fundamental-weight basis, with the simple roots first and the
 negative roots in the second half. -/
 @[expose] def f4Root : Fin 48 ↪ (Fin 4 → ℤ) where
   toFun := ![
@@ -71,7 +77,7 @@ negative roots in the second half. -/
     ![0, 0, 0, -1], ![0, 1, -2, 0], ![1, -1, 0, 0], ![-1, 0, 0, 0]]
   inj' := by decide
 
-/-- The coroots of `F4` in the simple-coroot basis, ordered compatibly with `f4Root`. -/
+/-- The coroots of {name}`F4` in the simple-coroot basis, ordered compatibly with {name}`f4Root`. -/
 @[expose] def f4Coroot : Fin 48 ↪ (Fin 4 → ℤ) where
   toFun := ![
     ![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1],
@@ -88,21 +94,21 @@ negative roots in the second half. -/
     ![-2, -4, -3, -2], ![-1, -2, -2, -1], ![-1, -3, -2, -1], ![-2, -3, -2, -1]]
   inj' := by decide
 
-/-- The simple roots of `F4` sit at the first four indices, where they are the rows of Mathlib's
-Bourbaki-numbered Cartan matrix. -/
+/-- The simple roots of {name}`F4` sit at the first four indices, where they are the rows of
+Mathlib's Bourbaki-numbered Cartan matrix. -/
 @[simp] lemma f4Root_castAdd (i : Fin 4) : f4Root (Fin.castAdd 44 i) = CartanMatrix.F₄ i := by
   fin_cases i <;> decide
 
-/-- The simple coroots of `F4` sit at the first four indices, where they are the standard basis of
-the cocharacter lattice. -/
+/-- The simple coroots of {name}`F4` sit at the first four indices, where they are the standard
+basis of the cocharacter lattice. -/
 @[simp] lemma f4Coroot_castAdd (i : Fin 4) : f4Coroot (Fin.castAdd 44 i) = Pi.single i 1 := by
   fin_cases i <;> decide
 
-/-- The root at index `i + 24` is the negative of the root at index `i`. -/
+/-- The root at index $`i + 24` is the negative of the root at index {lean}`i`. -/
 @[simp] lemma f4Root_addNat (i : Fin 24) :
     f4Root (Fin.addNat i 24) = -f4Root (Fin.castAdd 24 i) := by fin_cases i <;> decide
 
-/-- The coroot at index `i + 24` is the negative of the coroot at index `i`. -/
+/-- The coroot at index $`i + 24` is the negative of the coroot at index {lean}`i`. -/
 @[simp] lemma f4Coroot_addNat (i : Fin 24) :
     f4Coroot (Fin.addNat i 24) = -f4Coroot (Fin.castAdd 24 i) := by fin_cases i <;> decide
 
@@ -119,8 +125,8 @@ opposite. -/
   Fin.ext (by
     simp only [f4PositiveIndex, Fin.val_addNat, Nat.add_mod_right, Nat.mod_eq_of_lt i.isLt])
 
-/-- The permutation table for reflection in each of the twenty-four positive `F4` roots. Reflection
-in the corresponding negative root is the same permutation. -/
+/-- The permutation table for reflection in each of the twenty-four positive {name}`F4` roots.
+Reflection in the corresponding negative root is the same permutation. -/
 @[expose] def f4ReflectionTable : Fin 24 → Fin 48 → Fin 48 := ![
   ![24, 10, 2, 3, 4, 11, 12, 13, 14, 15, 1, 5, 6, 7, 8, 9,
     16, 17, 18, 19, 20, 21, 23, 22, 0, 34, 26, 27, 28, 35, 36, 37,
@@ -195,12 +201,12 @@ in the corresponding negative root is the same permutation. -/
     39, 38, 37, 36, 35, 34, 24, 47, 22, 25, 26, 27, 28, 29, 30, 31,
     32, 33, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 0, 23]]
 
-/-- The explicit action of the reflection in the root of index `i` on root indices: it sends the
-index `j` to `f4ReflectionIndex i j`. -/
+/-- The explicit action of the reflection in the root of index {lean}`i` on root indices: it sends
+the index {lean}`j` to {lean}`f4ReflectionIndex i j`. -/
 @[expose] def f4ReflectionIndex (i j : Fin 48) : Fin 48 := f4ReflectionTable (f4PositiveIndex i) j
 
 /-- Reflection in one of the first twenty-four roots permutes root indices by the corresponding row
-of `f4ReflectionTable`. -/
+of {name}`f4ReflectionTable`. -/
 @[simp]
 lemma f4ReflectionIndex_castAdd (i : Fin 24) (j : Fin 48) :
     f4ReflectionIndex (Fin.castAdd 24 i) j = f4ReflectionTable i j := by
@@ -265,10 +271,10 @@ private lemma f4Root_coroot_two (i : Fin 48) : f4Root i ⬝ᵥ f4Coroot i = 2 :=
     rw [Fin.natAdd_eq_addNat, f4Root_addNat, f4Coroot_addNat, neg_dotProduct_neg]
     exact f4Root_coroot_two_castAdd k
 
-/-- The pinned simply connected root datum of type `F4`.
+/-- The pinned simply connected root datum of type {name}`F4`.
 
-Both lattices use `Fin 4 → ℤ`: fundamental weights on the root side and simple coroots on the
-coroot side. Root indices `0` through `3` are the Bourbaki simple roots. -/
+Both lattices use {lean}`Fin 4 → ℤ`: fundamental weights on the root side and simple coroots on the
+coroot side. Root indices $`0` through $`3` are the Bourbaki simple roots. -/
 noncomputable def f4SimplyConnectedRootDatum :
     RootDatum (Fin 48) (Fin 4 → ℤ) (Fin 4 → ℤ) :=
   RootPairing.mk' (dotProductEquiv ℤ (Fin 4)).toLinearMap f4Root f4Coroot
@@ -284,33 +290,33 @@ noncomputable def f4SimplyConnectedRootDatum :
       simpa [preReflection_apply, dotProductEquiv_apply_apply] using
         (f4ReflectionIndex_coroot i j).symm)
 
-/-- The root embedding of the pinned `F4` datum is the explicit table `f4Root`. -/
+/-- The root embedding of the pinned {name}`F4` datum is the explicit table {name}`f4Root`. -/
 @[simp] lemma f4SimplyConnectedRootDatum_root : f4SimplyConnectedRootDatum.root = f4Root := (rfl)
 
-/-- The coroot embedding of the pinned `F4` datum is the explicit table `f4Coroot`. -/
+/-- The coroot embedding of the pinned {name}`F4` datum is the explicit table {name}`f4Coroot`. -/
 @[simp] lemma f4SimplyConnectedRootDatum_coroot :
     f4SimplyConnectedRootDatum.coroot = f4Coroot := (rfl)
 
-/-- The perfect pairing of the pinned `F4` datum is the standard dot product. -/
+/-- The perfect pairing of the pinned {name}`F4` datum is the standard dot product. -/
 @[simp] lemma f4SimplyConnectedRootDatum_toLinearMap_apply_apply (x y : Fin 4 → ℤ) :
     f4SimplyConnectedRootDatum.toLinearMap x y = x ⬝ᵥ y :=
   dotProductEquiv_apply_apply ℤ (Fin 4) x y
 
-/-- Pairing a pinned `F4` root with a coroot computes as their coordinate dot product. -/
+/-- Pairing a pinned {name}`F4` root with a coroot computes as their coordinate dot product. -/
 @[simp] lemma f4SimplyConnectedRootDatum_pairing (i j : Fin 48) :
     f4SimplyConnectedRootDatum.pairing i j = f4Root i ⬝ᵥ f4Coroot j := by
   rw [← RootPairing.root_coroot_eq_pairing]
   simp
 
-/-- Every Cartan integer between roots of the pinned type `F₄` datum has absolute value at most
+/-- Every Cartan integer between roots of the pinned type $`F_4` datum has absolute value at most
 two. -/
 theorem abs_pairing_f4SimplyConnectedRootDatum_le_two (i j : Fin 48) :
     |f4SimplyConnectedRootDatum.pairing i j| ≤ 2 := by
   simp only [f4SimplyConnectedRootDatum_pairing]
   decide +revert
 
-/-- Reflection in the root of index `i` permutes the root indices of the pinned `F4` datum by the
-explicit table `f4ReflectionIndex i`. -/
+/-- Reflection in the root of index {lean}`i` permutes the root indices of the pinned {name}`F4`
+datum by the explicit table {lean}`f4ReflectionIndex i`. -/
 @[simp] lemma f4SimplyConnectedRootDatum_reflectionPerm (i j : Fin 48) :
     f4SimplyConnectedRootDatum.reflectionPerm i j = f4ReflectionIndex i j := by
   refine f4Root.injective ?_
@@ -333,7 +339,7 @@ private lemma span_eq_top_of_pi_single {f : Fin 48 → (Fin 4 → ℤ)}
   rintro _ ⟨i, rfl⟩
   simpa only [Pi.basisFun_apply, SetLike.mem_coe] using h i
 
-/-- **The roots of the pinned type `F₄` datum span the character lattice.** -/
+/-- *The roots of the pinned type $`F_4` datum span the character lattice.* -/
 theorem span_root_f4SimplyConnectedRootDatum_eq_top :
     span ℤ (range f4SimplyConnectedRootDatum.root) = ⊤ := by
   rw [f4SimplyConnectedRootDatum_root]
@@ -349,21 +355,21 @@ private lemma span_f4Coroot_eq_top : span ℤ (range f4Coroot) = ⊤ :=
   corootSpan_eq_top_of_coroot_eq_single (P := f4SimplyConnectedRootDatum) (e := Fin.castAdd 44)
     f4Coroot_castAdd
 
-/-- The pinned `F4` datum is a root system: its roots and coroots span the character and
+/-- The pinned {name}`F4` datum is a root system: its roots and coroots span the character and
 cocharacter lattices. Coroot spanning is the simply connected lattice condition. -/
 instance : f4SimplyConnectedRootDatum.IsRootSystem where
   span_root_eq_top := span_root_f4SimplyConnectedRootDatum_eq_top
   span_coroot_eq_top := span_f4Coroot_eq_top
 
-/-- The support of the Bourbaki-numbered base of the pinned `F4` datum: the first four root
+/-- The support of the Bourbaki-numbered base of the pinned {name}`F4` datum: the first four root
 indices, which carry the simple roots. -/
 def f4Support : Finset (Fin 48) := simpleSupport (Fin.castAdd_injective 4 44)
 
-/-- The support of the base consists exactly of the four indices below `4`. -/
+/-- The support of the base consists exactly of the four indices below $`4`. -/
 @[simp] lemma mem_f4Support {i : Fin 48} : i ∈ f4Support ↔ (i : ℕ) < 4 :=
   mem_simpleSupport_iff_lt (Fin.castAdd_injective 4 44) (fun _ ↦ Fin.val_castAdd 44 _)
 
-/-- The coefficients of the twenty-four positive `F4` roots in the Bourbaki-numbered
+/-- The coefficients of the twenty-four positive {name}`F4` roots in the Bourbaki-numbered
 simple-root basis. -/
 def f4RootCoefficients : Fin 24 → Fin 4 → ℕ := ![
   ![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1],
@@ -383,9 +389,9 @@ theorem f4RootCoefficients_apply (i : Fin 24) :
       ![1, 2, 2, 0], ![1, 2, 2, 1], ![1, 2, 2, 2], ![1, 2, 3, 1],
       ![1, 2, 3, 2], ![1, 2, 4, 2], ![1, 3, 4, 2], ![2, 3, 4, 2]] i := (rfl)
 
-/-- The coefficients of the positive `F4` coroots in the ordered simple-coroot basis. The
+/-- The coefficients of the positive {name}`F4` coroots in the ordered simple-coroot basis. The
 cocharacter lattice is written in that very basis, so these are the nonnegative coordinates of
-`f4Coroot` itself. -/
+{name}`f4Coroot` itself. -/
 private def f4CorootCoefficients (i : Fin 24) (k : Fin 4) : ℕ :=
   (f4Coroot (Fin.castAdd 24 i) k).toNat
 
@@ -500,8 +506,8 @@ private lemma linearIndepOn_f4Coroot :
     rw [hcomp]
     exact Pi.linearIndependent_single_one (Fin 4) ℤ
 
-/-- The Bourbaki-numbered base of the pinned simply connected `F4` datum. Its support is the first
-four root indices, with the two long simple roots followed by the two short simple roots. -/
+/-- The Bourbaki-numbered base of the pinned simply connected {name}`F4` datum. Its support is the
+first four root indices, with the two long simple roots followed by the two short simple roots. -/
 def f4SimplyConnectedBase : f4SimplyConnectedRootDatum.Base where
   support := f4Support
   linearIndepOn_root := by simpa only [f4SimplyConnectedRootDatum_root] using linearIndepOn_f4Root
@@ -514,16 +520,16 @@ def f4SimplyConnectedBase : f4SimplyConnectedRootDatum.Base where
     f4SimplyConnectedBase.support = f4Support := (rfl)
 
 /-- The Cartan integers of the pinned datum at the first four root indices are Mathlib's
-Bourbaki-numbered `F4` matrix. This pins the node order independently of the existential
-relabelling in `HasCartanType`. -/
+Bourbaki-numbered {name}`F4` matrix. This pins the node order independently of the existential
+relabelling in {name}`HasCartanType`. -/
 theorem f4SimplyConnectedRootDatum_pairing_eq_cartanMatrix_F₄ (i j : Fin 4) :
     f4SimplyConnectedRootDatum.pairing (Fin.castAdd 44 i) (Fin.castAdd 44 j) =
       CartanMatrix.F₄ i j := by
   rw [f4SimplyConnectedRootDatum_pairing, f4Root_castAdd, f4Coroot_castAdd, dotProduct_single_one]
 
-/-- The pinned simply connected `F4` datum has Cartan type `F4`. Its Bourbaki-numbered base
-realizes the standard Cartan matrix `CartanMatrix.F₄`, with the node numbering of
-`TauCeti.DynkinType`. -/
+/-- The pinned simply connected {name}`F4` datum has Cartan type {name}`F4`. Its Bourbaki-numbered
+base realizes the standard Cartan matrix {name}`CartanMatrix.F₄`, with the node numbering of
+{name}`TauCeti.DynkinType`. -/
 theorem hasCartanType_f4SimplyConnectedRootDatum :
     HasCartanType f4SimplyConnectedRootDatum f4SimplyConnectedBase F4 :=
   hasCartanType_of_pairing_eq (Fin.castAdd_injective 4 44) rfl fun i j =>

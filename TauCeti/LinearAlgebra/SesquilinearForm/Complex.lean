@@ -8,26 +8,33 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian sesquilinear forms over the complex numbers
 
-A sesquilinear form `H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ`, conjugate-linear in its first argument, is Hermitian
-(`LinearMap.IsSymm` for the conjugation `starRingEnd ℂ`, that is `starRingEnd ℂ (H x y) = H y x`)
-as soon as every diagonal value `H x x` is real.  This is special to `ℂ`: by polarization the
+A sesquilinear form
+{lean}`fun (V : Type) [AddCommMonoid V] [Module ℂ V] (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) => H`,
+conjugate-linear in its first argument, is Hermitian ({name}`LinearMap.IsSymm` for the conjugation
+{lean}`starRingEnd ℂ`, that is $`\operatorname{starRingEnd}(\mathbb{C}, H(x, y)) = H(y, x)`) as soon
+as every diagonal value $`H(x, x)` is real. This is special to $`\mathbb{C}`: by polarization the
 diagonal of a complex sesquilinear form determines the whole form, whereas the diagonal of a real
-bilinear form only sees its symmetric part, so over `ℝ` real diagonal values say nothing.
+bilinear form only sees its symmetric part, so over $`\mathbb{R}` real diagonal values say nothing.
 
-In particular a form that is nonnegative on the diagonal is Hermitian.  Nonnegativity here is
-Mathlib's `LinearMap.IsNonneg` for the partial order on `ℂ` of the `ComplexOrder` scope (activate it
-with `open scoped ComplexOrder`), and Mathlib's `LinearMap.IsPosSemidef` bundles `LinearMap.IsSymm`
-with it; over `ℂ` the nonnegativity half alone therefore already gives positive semidefiniteness.
+In particular a form that is nonnegative on the diagonal is Hermitian. Nonnegativity here is
+Mathlib's {name}`LinearMap.IsNonneg` for the scoped partial order {name}`Complex.partialOrder` on
+$`\mathbb{C}` (activate it with {syntax command}`open scoped ComplexOrder`), and Mathlib's
+{name}`LinearMap.IsPosSemidef` bundles {name}`LinearMap.IsSymm` with it; over $`\mathbb{C}` the
+nonnegativity half alone therefore already gives positive semidefiniteness.
 
 ## Main statements
 
-* `LinearMap.isSymm_iff_forall_isSelfAdjoint`: a sesquilinear form over `ℂ` is Hermitian exactly
-  when all its diagonal values are self-adjoint, that is, real.
-* `LinearMap.IsNonneg.isSymm`: a nonnegative sesquilinear form over `ℂ` is Hermitian.
+* {forward}`LinearMap.isSymm_iff_forall_isSelfAdjoint`: a sesquilinear form over $`\mathbb{C}` is
+  Hermitian exactly when all its diagonal values are self-adjoint, that is, real.
+* {forward}`LinearMap.IsNonneg.isSymm`: a nonnegative sesquilinear form over $`\mathbb{C}` is
+  Hermitian.
 -/
 
 public section
@@ -36,9 +43,9 @@ namespace LinearMap
 
 variable {V : Type*} [AddCommMonoid V] [Module ℂ V]
 
-/-- **A sesquilinear form over `ℂ` is Hermitian exactly when its diagonal is real**:
-`starRingEnd ℂ (H x y) = H y x` for all `x` and `y` if and only if `H x x` is self-adjoint for
-every `x`.  No order on `ℂ` is involved. -/
+/-- *A sesquilinear form over $`\mathbb{C}` is Hermitian exactly when its diagonal is real*:
+$`\operatorname{starRingEnd}(\mathbb{C}, H(x, y)) = H(y, x)` for all $`x` and $`y` if and only if
+$`H(x, x)` is self-adjoint for every $`x`. No order on $`\mathbb{C}` is involved. -/
 theorem isSymm_iff_forall_isSelfAdjoint {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} :
     H.IsSymm ↔ ∀ x, IsSelfAdjoint (H x x) := by
   refine ⟨fun hH x => (starRingEnd_apply (H x x)).symm.trans (hH.eq x x), fun h => ⟨fun x y => ?_⟩⟩
@@ -53,9 +60,10 @@ theorem isSymm_iff_forall_isSelfAdjoint {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
     (1 / 2 : ℂ) * (h1 + Complex.I * h2)
 
 open scoped ComplexOrder in
-/-- **A nonnegative sesquilinear form over `ℂ` is Hermitian**: for the partial order of the
-`ComplexOrder` scope, `0 ≤ H x x` for every `x` already gives `starRingEnd ℂ (H x y) = H y x`.  So
-`H.IsNonneg` alone yields `H.IsPosSemidef`, as `⟨hH.isSymm, hH⟩`. -/
+/-- *A nonnegative sesquilinear form over $`\mathbb{C}` is Hermitian*: for the scoped partial order
+{name}`Complex.partialOrder`, $`0 \le H x x` for every $`x` already gives
+$`\operatorname{starRingEnd}(\mathbb{C}, H(x, y)) = H(y, x)`. So {lean}`H.IsNonneg` alone yields
+{lean}`H.IsPosSemidef`, as {lean}`(⟨hH.isSymm, hH⟩ : H.IsPosSemidef)`. -/
 theorem IsNonneg.isSymm {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} (hH : H.IsNonneg) : H.IsSymm :=
   isSymm_iff_forall_isSelfAdjoint.mpr fun x => IsSelfAdjoint.of_nonneg (hH.nonneg x)
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.RootString
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Basic
 
+set_option doc.verso true
+
 /-!
 # Short-root neighbours of long roots in type F4
 
@@ -19,8 +21,8 @@ public section
 
 namespace TauCeti.DynkinType
 
-/-- Every long F₄ root pairs to `-1` with some short root: a short root pairing nontrivially with
-it pairs to `±1`, and reflecting it in itself flips the sign. -/
+/-- Every long F₄ root pairs to $`-1` with some short root: a short root pairing nontrivially with
+it pairs to $`\pm1`, and reflecting it in itself flips the sign. -/
 theorem exists_f4Length_eq_one_pairing_eq_neg_one (α : Fin 48) (hα : f4Length α = 2) :
     ∃ β : Fin 48, f4Length β = 1 ∧ f4SimplyConnectedRootDatum.pairing β α = -1 := by
   let P := f4SimplyConnectedRootDatum
@@ -49,8 +51,9 @@ theorem exists_f4Length_eq_one_pairing_eq_neg_one (α : Fin 48) (hα : f4Length 
     exact ⟨β, hβ, hβpair⟩
 
 /-- Every long F₄ root has a short neighbour one step away in a descending-free root string.
-Concretely, for a long root `α` there is a short root `β` with `⟨β, α∨⟩ = -1`; then `β + α`
-is a short root and the root string through `β` in the `α` direction has bottom coefficient zero.
+Concretely, for a long root {lean}`α` there is a short root $`\beta` with
+$`\langle\beta, \alpha\lor\rangle = -1`; then $`\beta + \alpha` is a short root and the root string
+through $`\beta` in the {lean}`α` direction has bottom coefficient zero.
 -/
 theorem exists_f4_short_neighbor_of_long (α : Fin 48) (hα : f4Length α = 2) :
     ∃ β γ : Fin 48,

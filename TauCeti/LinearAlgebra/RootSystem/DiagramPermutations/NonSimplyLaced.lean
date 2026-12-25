@@ -8,25 +8,27 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Classical
 
+set_option doc.verso true
+
 /-!
 # Rigidity of nonsimply-laced numbered diagrams
 
-The oriented Cartan matrices of `Bₙ`, `Cₙ`, `F₄`, and `G₂` have no nontrivial node
+The oriented Cartan matrices of $`B_n`, $`C_n`, $`F_4`, and $`G_2` have no nontrivial node
 symmetries. The classical cases come from chain rigidity; the exceptional cases are
 finite calculations. These results concern Cartan-preserving permutations, not the
 length exchanges that transpose the matrices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, plates II–III, VIII–IX.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, plates II–III, VIII–IX.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- The identity is the only permutation of the two `G₂` nodes preserving its Cartan matrix, the
-`G₂` matrix being asymmetric. -/
+/-- The identity is the only permutation of the two $`G_2` nodes preserving its Cartan matrix, the
+$`G_2` matrix being asymmetric. -/
 theorem eq_one_of_cartanMatrix_G2 {ρ : Equiv.Perm (Fin 2)}
     (h : ∀ i j : Fin 2, G2.cartanMatrix (ρ i) (ρ j) = G2.cartanMatrix i j) : ρ = 1 := by
   have key : ∀ f : Fin 2 → Fin 2,
@@ -37,10 +39,10 @@ theorem eq_one_of_cartanMatrix_G2 {ρ : Equiv.Perm (Fin 2)}
   rw [Equiv.Perm.one_apply]
   exact key ρ (fun p => by simpa using h p.1 p.2) i
 
-/-- The identity is the only permutation of the four `F₄` nodes preserving its Cartan matrix.
+/-- The identity is the only permutation of the four $`F_4` nodes preserving its Cartan matrix.
 
-The entry `-2` occurs once, at the double bond `(1, 2)`, so a Cartan-preserving permutation fixes
-both of those nodes; the two end nodes are then pinned by the entries `-1` beside them. -/
+The entry $`-2` occurs once, at the double bond $`(1, 2)`, so a Cartan-preserving permutation fixes
+both of those nodes; the two end nodes are then pinned by the entries $`-1` beside them. -/
 theorem eq_one_of_cartanMatrix_F4 {ρ : Equiv.Perm (Fin 4)}
     (h : ∀ i j : Fin 4, F4.cartanMatrix (ρ i) (ρ j) = F4.cartanMatrix i j) : ρ = 1 := by
   have h' : ∀ i j : Fin 4, CartanMatrix.F₄ (ρ i) (ρ j) = CartanMatrix.F₄ i j := by

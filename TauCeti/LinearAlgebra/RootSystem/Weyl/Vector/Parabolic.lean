@@ -10,43 +10,48 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Levi
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
 import TauCeti.GroupTheory.Coxeter.LongestElement
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl vector of a standard parabolic subgroup
 
-Let `b` be a base of a finite reduced crystallographic root system and let `J` be a set of simple
-roots, with standard parabolic subgroup `P_J`, Levi Weyl group
-`W_J = (weylCoxeterSystem P b).parabolic J` and unipotent-radical roots `TauCeti.unipotentRoots`
-(see `TauCeti.LinearAlgebra.RootSystem.Weyl.Levi`). This file studies the
-**parabolic Weyl vector** `2ρ_J^u = ∑_{α ∈ Φ_u} α` (`TauCeti.twoParabolicWeylVector`), the sum of
-the roots of the unipotent radical.
-The main points are:
+Let $`b` be a base of a finite reduced crystallographic root system and let $`J` be a set of simple
+roots, with standard parabolic subgroup $`P_J`, Levi Weyl group $`W_J`, the
+{name}`CoxeterSystem.parabolic` subgroup for $`J` of {name}`TauCeti.weylCoxeterSystem`, and
+unipotent-radical roots {name}`TauCeti.unipotentRoots` (see
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.Levi`). This file studies the *parabolic Weyl vector*
+$`2\rho_J^u = \sum_{\alpha \in \Phi_u} \alpha` ({forward}`TauCeti.twoParabolicWeylVector`),
+the sum of the roots of the unipotent radical. The main points are:
 
-* `W_J` permutes the roots of the unipotent radical, hence fixes `2ρ_J^u`
-  (`TauCeti.smul_twoParabolicWeylVector`).
-* The longest element `w₀,J` of `W_J` inverts exactly the positive roots of `M_J`, so it moves the
-  Weyl vector to `w₀,J ρ = 2ρ_J^u - ρ`
-  (`TauCeti.smul_weylVector_eq_twoParabolicWeylVector_sub`).
-* For a minimal representative `w` of its coset `W_J w`, the positive roots that `w` carries into
-  the unipotent radical sum to `w⁻¹ 2ρ_J^u + ∑_{α > 0, w α < 0} α`
-  (`TauCeti.inv_smul_twoParabolicWeylVector_add_sum_inversionsFinset`), with no invertibility of
-  `2`. When `2` is invertible this sum is `w⁻¹ w₀,J ρ + ρ`
-  (`TauCeti.inv_mul_smul_weylVector_add_weylVector`). In higher Hida theory it is the trace factor
-  of the Hecke operators on the stratum of `w`.
+* $`W_J` permutes the roots of the unipotent radical, hence fixes $`2\rho_J^u`
+  ({forward}`TauCeti.smul_twoParabolicWeylVector`).
+* The longest element $`w_0,J` of $`W_J` inverts exactly the positive roots of $`M_J`, so it moves
+  the Weyl vector to $`w_0,J \rho = 2\rho_J^u - \rho`
+  ({forward}`TauCeti.smul_weylVector_eq_twoParabolicWeylVector_sub`).
+* For a minimal representative $`w` of its coset $`W_J w`, the positive roots that $`w` carries into
+  the unipotent radical sum to $`w^{-1} 2\rho_J^u + \sum_{\alpha > 0, w \alpha < 0} \alpha`
+  ({forward}`TauCeti.inv_smul_twoParabolicWeylVector_add_sum_inversionsFinset`), with no
+  invertibility of $`2`. When $`2` is invertible this sum is $`w^{-1} w_0,J \rho + \rho`
+  ({forward}`TauCeti.inv_mul_smul_weylVector_add_weylVector`). In higher Hida theory it is the trace
+  factor of the Hecke operators on the stratum of $`w`.
 
-The identity `w₀,J ρ = 2ρ_J^u - ρ` is what makes the weight shift `κ ↦ -w₀,J κ - 2ρ_J^u` of
-coherent Serre duality on a flag variety, or on a Shimura variety with Hodge parabolic `P_J`, an
-involution compatible with the `ρ`-shifted Weyl action: `(-w₀,J κ - 2ρ_J^u) + ρ = -w₀,J (κ + ρ)`.
+The identity $`w_0,J \rho = 2\rho_J^u - \rho` is what makes the weight shift
+$`\kappa \mapsto -w_0,J \kappa - 2\rho_J^u` of coherent Serre duality on a flag variety, or on a
+Shimura variety with Hodge parabolic $`P_J`, an involution compatible with the $`\rho`-shifted Weyl
+action: $`(-w_0,J \kappa - 2\rho_J^u) + \rho = -w_0,J (\kappa + \rho)`.
 
 ## Main definitions
 
-* `TauCeti.twoParabolicWeylVector`: the sum `2ρ_J^u` of the roots of the unipotent radical.
+* {forward}`TauCeti.twoParabolicWeylVector`: the sum $`2\rho_J^u` of the roots of the unipotent
+  radical.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 1.10.
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, §1.1 and §5.11.
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §4.3.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 1.10.
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, §1.1 and §5.11.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §4.3.
 -/
 
 public section
@@ -74,25 +79,25 @@ lemma mem_unipotentRootsFinset {i : ι} :
     i ∈ unipotentRootsFinset P b J ↔ i ∈ unipotentRoots P b J :=
   Set.Finite.mem_toFinset _
 
-/-- **Twice the parabolic Weyl vector**: the sum `2ρ_J^u` of the roots of the unipotent radical of
-the standard parabolic subgroup of `J`. For `J = ∅` it is `2ρ`
-(`TauCeti.twoParabolicWeylVector_empty`), and for `J` all the simple roots it is `0`
-(`TauCeti.twoParabolicWeylVector_univ`). -/
+/-- *Twice the parabolic Weyl vector*: the sum $`2\rho_J^u` of the roots of the unipotent radical of
+the standard parabolic subgroup of {lean}`J`. For $`J = \emptyset` it is $`2\rho`
+({forward}`TauCeti.twoParabolicWeylVector_empty`), and for {lean}`J` all the simple roots it is $`0`
+({forward}`TauCeti.twoParabolicWeylVector_univ`). -/
 noncomputable def twoParabolicWeylVector : M := ∑ i ∈ unipotentRootsFinset P b J, P.root i
 
 lemma twoParabolicWeylVector_def :
     twoParabolicWeylVector P b J = ∑ i ∈ unipotentRootsFinset P b J, P.root i :=
   (rfl)
 
-/-- For the Borel subgroup, `J = ∅`, the parabolic Weyl vector is the Weyl vector: every positive
-root is a root of the unipotent radical. -/
+/-- For the Borel subgroup, $`J = \emptyset`, the parabolic Weyl vector is the Weyl vector: every
+positive root is a root of the unipotent radical. -/
 @[simp]
 theorem twoParabolicWeylVector_empty : twoParabolicWeylVector P b ∅ = twoWeylVector P b := by
   rw [twoParabolicWeylVector_def, twoWeylVector_def]
   refine Finset.sum_congr (Finset.ext fun i ↦ ?_) fun _ _ ↦ rfl
   simp [P.ne_zero]
 
-/-- For the whole group, `J` all the simple roots, the parabolic Weyl vector vanishes: every root
+/-- For the whole group, $`J` all the simple roots, the parabolic Weyl vector vanishes: every root
 lies in the span of the simple roots. -/
 @[simp]
 theorem twoParabolicWeylVector_univ : twoParabolicWeylVector P b Set.univ = 0 := by
@@ -107,7 +112,7 @@ theorem twoParabolicWeylVector_univ : twoParabolicWeylVector P b Set.univ = 0 :=
 
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **The Weyl group of the Levi subgroup fixes the parabolic Weyl vector.** -/
+/-- *The Weyl group of the Levi subgroup fixes the parabolic Weyl vector.* -/
 theorem smul_twoParabolicWeylVector {w : P.weylGroup}
     (hw : w ∈ (weylCoxeterSystem P b).parabolic J) :
     w • twoParabolicWeylVector P b J = twoParabolicWeylVector P b J := by
@@ -119,13 +124,15 @@ theorem smul_twoParabolicWeylVector {w : P.weylGroup}
 
 open scoped Classical in
 variable {P b J} in
-/-- **The positive roots carried into the unipotent radical by a minimal coset representative.**
-If `w` is the minimal representative of its coset `W_J w`, the positive roots `α` with `w α` in the
-unipotent radical sum to `w⁻¹ 2ρ_J^u + ∑_{α > 0, w α < 0} α`. The roots of the unipotent radical
-that `w⁻¹` makes negative are the inversions of `w⁻¹`, and `w⁻¹` carries them to the negatives of
-the inversions of `w`; it sends the others onto the positive roots `α` with `w α` in the unipotent
-radical. The hypothesis on `w` is needed: for `J` the simple root `α` of `A₁` and `w` its
-reflection, the left side is `α` and the right side `0`. -/
+/-- *The positive roots carried into the unipotent radical by a minimal coset representative.* If
+{lean}`w` is the minimal representative of its coset $`W_J w`, the positive roots $`\alpha` with
+$`w \alpha` in the unipotent radical sum to
+$`w^{-1} 2\rho_J^u + \sum_{\alpha > 0, w \alpha < 0} \alpha`. The roots of the unipotent radical
+that $`w^{-1}` makes negative are the inversions of $`w^{-1}`, and $`w^{-1}` carries them to the
+negatives of the inversions of {lean}`w`; it sends the others onto the positive roots $`\alpha` with
+$`w \alpha` in the unipotent radical. The hypothesis on {lean}`w` is needed: for {lean}`J` the
+simple root $`\alpha` of $`A_1` and {lean}`w` its reflection, the left side is $`\alpha` and the
+right side $`0`. -/
 theorem inv_smul_twoParabolicWeylVector_add_sum_inversionsFinset {w : P.weylGroup}
     (hw : (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹) :
     w⁻¹ • twoParabolicWeylVector P b J + ∑ i ∈ inversionsFinset P b w, P.root i =
@@ -158,7 +165,7 @@ variable {P b J} {w₀ : P.weylGroup} (hw₀ : w₀ ∈ (weylCoxeterSystem P b).
     (weylCoxeterSystem P b).length v ≤ (weylCoxeterSystem P b).length w₀)
 
 include hw₀ hmax in
-/-- **The longest element of the Levi Weyl group moves `2ρ` to `2 (2ρ_J^u) - 2ρ`.** -/
+/-- *The longest element of the Levi Weyl group moves $`2\rho` to $`2 (2\rho_J^u) - 2\rho`.* -/
 theorem smul_twoWeylVector_eq_two_smul_twoParabolicWeylVector_sub :
     w₀ • twoWeylVector P b = (2 : R) • twoParabolicWeylVector P b J - twoWeylVector P b := by
   classical
@@ -177,8 +184,8 @@ theorem smul_twoWeylVector_eq_two_smul_twoParabolicWeylVector_sub :
   module
 
 include hw₀ hmax in
-/-- **The longest element of the Levi Weyl group moves the Weyl vector to `2ρ_J^u - ρ`**:
-`w₀,J ρ = 2ρ_J^u - ρ`. -/
+/-- *The longest element of the Levi Weyl group moves the Weyl vector to $`2\rho_J^u - \rho`*:
+$`w_0,J \rho = 2\rho_J^u - \rho`. -/
 theorem smul_weylVector_eq_twoParabolicWeylVector_sub [Invertible (2 : R)] :
     w₀ • weylVector P b = twoParabolicWeylVector P b J - weylVector P b := by
   rw [weylVector_def, smul_comm,
@@ -187,11 +194,11 @@ theorem smul_weylVector_eq_twoParabolicWeylVector_sub [Invertible (2 : R)] :
 
 open scoped Classical in
 include hw₀ hmax in
-/-- **`w⁻¹ w₀,J ρ + ρ` for a minimal coset representative.** If `w` is the minimal representative
-of its coset `W_J w`, then `w⁻¹ w₀,J ρ + ρ` is the sum of the positive roots that `w` carries into
-the unipotent radical; for `w = 1` it is `2ρ_J^u`. Since `w₀,J ρ = 2ρ_J^u - ρ` and
-`ρ - w⁻¹ ρ = ∑_{α > 0, w α < 0} α`, this is
-`TauCeti.inv_smul_twoParabolicWeylVector_add_sum_inversionsFinset`. -/
+/-- *$`w^{-1} w_0,J \rho + \rho` for a minimal coset representative.* If {lean}`w` is the minimal
+representative of its coset $`W_J w`, then $`w^{-1} w_0,J \rho + \rho` is the sum of the positive
+roots that {lean}`w` carries into the unipotent radical; for $`w = 1` it is $`2\rho_J^u`. Since
+$`w_0,J \rho = 2\rho_J^u - \rho` and $`\rho - w^{-1} \rho = \sum_{\alpha > 0, w \alpha < 0} \alpha`,
+this is {name}`TauCeti.inv_smul_twoParabolicWeylVector_add_sum_inversionsFinset`. -/
 theorem inv_mul_smul_weylVector_add_weylVector [Invertible (2 : R)] {w : P.weylGroup}
     (hw : (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹) :
     (w⁻¹ * w₀) • weylVector P b + weylVector P b =
@@ -222,9 +229,10 @@ section LongestElement
 variable [Finite ι] [CharZero R] [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
   [Invertible (2 : R)] (b : P.Base)
 
-/-- **The longest element negates the Weyl vector**: `w₀ ρ = -ρ`. This is
-`TauCeti.smul_weylVector_eq_twoParabolicWeylVector_sub` for `J = Set.univ`, whose standard
-parabolic is the whole group, so its unipotent radical has no roots and `2ρ_J^u = 0`. -/
+/-- *The longest element negates the Weyl vector*: $`w_0 \rho = -\rho`. This is
+{name}`TauCeti.smul_weylVector_eq_twoParabolicWeylVector_sub` for {forward_lean}`J = Set.univ`,
+whose standard parabolic is the whole group, so its unipotent radical has no roots and
+$`2\rho_J^u = 0`. -/
 @[simp]
 theorem longestElement_smul_weylVector :
     longestElement P b • weylVector P b = -weylVector P b := by

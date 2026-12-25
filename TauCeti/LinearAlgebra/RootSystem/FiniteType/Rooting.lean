@@ -7,44 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.TwoDoubleEdges
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rooting the diagram of a finite-type matrix
 
-A *rooting* of the diagram of an integer matrix `A` is a height function on the indices for which
+A _rooting_ of the diagram of an integer matrix $`A` is a height function on the indices for which
 adjacent indices have distinct heights and every index has at most one neighbour of smaller height,
 its parent. The diagram is then a forest, each component hanging from its unique index of least
-height. This file asks moreover that each index `j` be joined to its parent `i` by the entry
-`A j i = -1`: on its own side, every child is joined simply to its parent, whatever the
+height. This file asks moreover that each index $`j` be joined to its parent $`i` by the entry
+$`A(j, i) = -1`: on its own side, every child is joined simply to its parent, whatever the
 multiplicity of the edge.
 
 Such a rooting is what lets one solve, one child at a time, equations of the shape
-`μ j ^ (-A j i) = c i j * μ i ^ (-A i j)` along the edges in any group: the exponent on the child
-side is `1`. Every finite-type matrix has one. Root each component of its diagram at an index of
-least symmetrizer, and take the distance to the root as the height. The symmetrizer `d` changes
-only across a multiple edge, and then the side with `A j i = -1` has the larger value. A child
-joined to its parent by an entry below `-1` would therefore be lighter than its parent. The
+$`\mu(j)^{-A(j, i)} = c(i, j) \cdot \mu(i)^{-A(i, j)}` along the edges in any group: the exponent on
+the child side is $`1`. Every finite-type matrix has one. Root each component of its diagram at an
+index of least symmetrizer, and take the distance to the root as the height. The symmetrizer $`d`
+changes only across a multiple edge, and then the side with $`A(j, i) = -1` has the larger value. A
+child joined to its parent by an entry below $`-1` would therefore be lighter than its parent. The
 symmetrizer would increase and then decrease along the path from the root, so that path would carry
 two multiple edges, which a finite-type diagram forbids
-(`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_chain_of_two_le`).
+({name}`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_chain_of_two_le`).
 
 ## Main definitions
 
-* `TauCeti.IsRooting`: a height function rooting the diagram of a matrix so that every child is
-  joined to its parent by the entry `-1` on its own side.
+* {forward}`TauCeti.IsRooting`: a height function rooting the diagram of a matrix so that every
+  child is joined to its parent by the entry $`-1` on its own side.
 
 ## Main results
 
-* `TauCeti.IsRooting.isAcyclic`: a diagram with a rooting is a forest.
-* `TauCeti.IsRooting.neg_one_le_or_neg_one_le`: under a rooting, one of the two entries of every
-  transposed pair of distinct indices is at least `-1`.
-* `TauCeti.IsFiniteType.exists_isRooting`: **the diagram of a finite-type matrix has a rooting.**
+* {forward}`TauCeti.IsRooting.isAcyclic`: a diagram with a rooting is a forest.
+* {forward}`TauCeti.IsRooting.neg_one_le_or_neg_one_le`: under a rooting, one of the two entries of
+  every transposed pair of distinct indices is at least $`-1`.
+* {forward}`TauCeti.IsFiniteType.exists_isRooting`: *the diagram of a finite-type matrix has a
+  rooting.*
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups II*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups II_,
   final section, for solving rescaling equations along a forest.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §11.4, for the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §11.4, for the
   single multiple edge of a connected finite-type diagram.
 -/
 
@@ -56,31 +60,31 @@ open SimpleGraph
 
 variable {B : Type*} {A : Matrix B B ℤ}
 
-/-- A height function **roots** the diagram of `A` when adjacent indices have distinct heights,
-every index has at most one neighbour of smaller height (its *parent*), and every index `j` with
-parent `i` has `A j i = -1`. -/
+/-- A height function *roots* the diagram of {lean}`A` when adjacent indices have distinct heights,
+every index has at most one neighbour of smaller height (its _parent_), and every index $`j` with
+parent $`i` has $`A(j, i) = -1`. -/
 structure IsRooting (A : Matrix B B ℤ) (height : B → ℕ) : Prop where
   /-- Adjacent indices have distinct heights. -/
   ne_of_adj ⦃i j : B⦄ : (diagramGraph A).Adj i j → height i ≠ height j
   /-- Every index has at most one neighbour of smaller height. -/
   eq_of_adj_of_lt ⦃i i' j : B⦄ : (diagramGraph A).Adj i j → (diagramGraph A).Adj i' j →
     height i < height j → height i' < height j → i = i'
-  /-- Every child is joined to its parent by the entry `-1` on its own side. -/
+  /-- Every child is joined to its parent by the entry $`-1` on its own side. -/
   apply_eq_neg_one ⦃i j : B⦄ : (diagramGraph A).Adj i j → height i < height j → A j i = -1
 
 namespace IsRooting
 
 variable {height : B → ℕ}
 
-/-- **A diagram with a rooting is a forest**: on a cycle, an index of greatest height would have two
+/-- *A diagram with a rooting is a forest*: on a cycle, an index of greatest height would have two
 neighbours of smaller height. -/
 theorem isAcyclic (h : IsRooting A height) : (diagramGraph A).IsAcyclic :=
   isAcyclic_of_forall_adj_le_eq height fun _ _ _ hu hw hle hle' ↦
     h.eq_of_adj_of_lt hu.symm hw.symm (lt_of_le_of_ne hle (h.ne_of_adj hu.symm))
       (lt_of_le_of_ne hle' (h.ne_of_adj hw.symm))
 
-/-- **Under a rooting, one entry of each transposed pair of distinct indices is at least `-1`.**
-Entries off the diagram vanish on one side, and on an edge the child's entry is `-1`. -/
+/-- *Under a rooting, one entry of each transposed pair of distinct indices is at least $`-1`.*
+Entries off the diagram vanish on one side, and on an edge the child's entry is $`-1`. -/
 theorem neg_one_le_or_neg_one_le (h : IsRooting A height) {i j : B} (hij : i ≠ j) :
     -1 ≤ A i j ∨ -1 ≤ A j i := by
   by_cases hi : A i j = 0
@@ -96,11 +100,11 @@ end IsRooting
 
 namespace IsFiniteType
 
-/-- **If the symmetrizer differs at the start and at the penultimate vertex of a path of a
-finite-type diagram, the last edge of the path is single.** The symmetrizer changes only across
+/-- *If the symmetrizer differs at the start and at the penultimate vertex of a path of a
+finite-type diagram, the last edge of the path is single.* The symmetrizer changes only across
 multiple edges, so the path from its last change to the end would otherwise be a chain whose first
 and last edges are multiple, which
-`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_chain_of_two_le` forbids; the diagram being a
+{name}`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_chain_of_two_le` forbids; the diagram being a
 forest, the path has no chords. -/
 private theorem apply_mul_apply_le_one_of_isPath (h : IsFiniteType A) {d : B → ℚ}
     (hd : ∀ i, 0 < d i) (hsym : ∀ i j, d i * (A i j : ℚ) = d j * (A j i : ℚ)) {u v : B}
@@ -155,9 +159,10 @@ private theorem apply_mul_apply_le_one_of_isPath (h : IsFiniteType A) {d : B →
   have hend : s + (q.length - s - 2 + 2) = q.length := by omega
   rwa [hpen, hend, q.getVert_length] at hchain
 
-/-- **On a path from an index `r` to `j` whose penultimate vertex is `i`, if `r` has symmetrizer at
-most that of `j`, then `A j i = -1`.** Otherwise the edge from `i` to `j` is multiple with `i` the
-heavier end, so the symmetrizer differs at `r` and at `i`, and the last edge would be single. -/
+/-- *On a path from an index {lean}`r` to {lean}`j` whose penultimate vertex is {lean}`i`, if
+{lean}`r` has symmetrizer at most that of {lean}`j`, then {lean}`A j i = -1`.* Otherwise the edge
+from {lean}`i` to {lean}`j` is multiple with {lean}`i` the heavier end, so the symmetrizer differs
+at {lean}`r` and at {lean}`i`, and the last edge would be single. -/
 private theorem apply_eq_neg_one_of_isPath (h : IsFiniteType A) {d : B → ℚ} (hd : ∀ i, 0 < d i)
     (hsym : ∀ i j, d i * (A i j : ℚ) = d j * (A j i : ℚ)) {r i j : B}
     {q : (diagramGraph A).Walk r j} (hq : q.IsPath) (hpen : q.getVert (q.length - 1) = i)
@@ -188,9 +193,9 @@ private theorem apply_eq_neg_one_of_isPath (h : IsFiniteType A) {d : B → ℚ} 
   rw [hpen, hi1] at hlast
   linarith
 
-/-- **The diagram of a finite-type matrix has a rooting**: a height function for which adjacent
+/-- *The diagram of a finite-type matrix has a rooting*: a height function for which adjacent
 indices have distinct heights, every index has at most one neighbour of smaller height, and every
-index `j` with such a neighbour `i` has `A j i = -1`.
+index $`j` with such a neighbour $`i` has $`A(j, i) = -1`.
 
 Each component is rooted at an index of least symmetrizer, with the distance to that root as the
 height. -/

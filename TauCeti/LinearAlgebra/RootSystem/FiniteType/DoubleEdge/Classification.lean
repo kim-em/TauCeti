@@ -8,43 +8,48 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Classification
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.NoBranch
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of finite double-edge chains
 
-The double-edge bound in
-`TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Basic` leaves exactly three possible shapes
-for two nonempty chains joined by a double edge: one chain has one vertex, giving the families
-`B_n` and `C_n`, or both chains have two vertices, giving `F_4`. That file realizes the two infinite
-families and deliberately leaves the exceptional case to the assembly step of the classification.
+The double-edge bound in {module}`TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Basic`
+leaves exactly three possible shapes for two nonempty chains joined by a double edge: one chain has
+one vertex, giving the families $`B_n` and $`C_n`, or both chains have two vertices, giving $`F_4`.
+That file realizes the two infinite families and deliberately leaves the exceptional case to the
+assembly step of the classification.
 
-This file supplies that step. The equivalence `TauCeti.doubleEdgeF4Equiv` reads the second chain
-towards the double edge, followed by the first chain away from it. Under this ordering the matrix
-`TauCeti.doubleEdgeCartanMatrix 2 2` is Mathlib's Bourbaki-numbered `CartanMatrix.F₄`. Its finite
-type follows from `TauCeti.DynkinType.isFiniteType_cartanMatrix_F4`, and combining this with the
-double-edge bound gives a complete characterization of when the model diagram is of finite type.
+This file supplies that step. The equivalence {forward}`TauCeti.doubleEdgeF4Equiv` reads the second
+chain towards the double edge, followed by the first chain away from it. Under this ordering the
+matrix {lean}`TauCeti.doubleEdgeCartanMatrix 2 2` is Mathlib's Bourbaki-numbered
+{name}`CartanMatrix.F₄`. Its finite type follows from
+{name}`TauCeti.DynkinType.isFiniteType_cartanMatrix_F4`, and combining this with the double-edge
+bound gives a complete characterization of when the model diagram is of finite type.
 
 This file classifies the model double-edge chains themselves, and combines this with the no-branch
 extraction theorem to establish the double-edge branch of the classification: every connected
 finite-type Cartan matrix carrying a double edge has a unique valid Dynkin type
-(`Bₙ`, `Cₙ`, or `F₄`).
+($`B_n`, $`C_n`, or $`F_4`).
 
 ## Main results
 
-* `TauCeti.doubleEdgeCartanMatrix_two_two`: the exceptional surviving matrix is `F₄`, up to its
-  explicit simultaneous reindexing.
-* `TauCeti.isFiniteType_doubleEdgeCartanMatrix_iff`: two nonempty chains joined by a double edge
-  are of finite type exactly for the `B_n`, `C_n`, and `F₄` shapes.
-* `TauCeti.IsFiniteType.existsUnique_dynkinType_of_apply_mul_apply_eq_two`: a connected finite-type
-  Cartan matrix with a double edge has a unique valid Dynkin type (`Bₙ`, `Cₙ`, or `F₄`).
-* `TauCeti.existsUnique_dynkinType_of_apply_mul_apply_eq_two`: the root-system counterpart for
-  an irreducible reduced crystallographic finite root system with a double edge.
+* {forward}`TauCeti.doubleEdgeCartanMatrix_two_two`: the exceptional surviving matrix is $`F_4`, up
+  to its explicit simultaneous reindexing.
+* {forward}`TauCeti.isFiniteType_doubleEdgeCartanMatrix_iff`: two nonempty chains joined by a double
+  edge are of finite type exactly for the $`B_n`, $`C_n`, and $`F_4` shapes.
+* {forward}`TauCeti.IsFiniteType.existsUnique_dynkinType_of_apply_mul_apply_eq_two`: a connected
+  finite-type Cartan matrix with a double edge has a unique valid Dynkin type ($`B_n`, $`C_n`, or
+  $`F_4`).
+* {forward}`TauCeti.existsUnique_dynkinType_of_apply_mul_apply_eq_two`: the root-system counterpart
+  for an irreducible reduced crystallographic finite root system with a double edge.
 
 ## References
 
 This is the double-edge assembly step in the classification of finite-type Cartan matrices. The
-numbering of `F₄` is Bourbaki's; see Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI,
-§4 and plate VIII, or J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+numbering of $`F_4` is Bourbaki's; see Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch.
+VI, §4 and plate VIII, or J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 §11.4.
 -/
 
@@ -54,32 +59,33 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The ordering of a double-edge chain with two vertices on each side that identifies it with
-the Bourbaki-numbered `F₄` diagram. It reads the second chain from its outer vertex to the double
+/-- The ordering of a double-edge chain with two vertices on each side that identifies it with the
+Bourbaki-numbered $`F_4` diagram. It reads the second chain from its outer vertex to the double
 edge, then the first chain from the double edge to its outer vertex. Thus
-`inr 0, inr 1, inl 1, inl 0` become nodes `0, 1, 2, 3`. -/
+{lean}`(.inr 0 : Fin 2 ⊕ Fin 2)`, {lean}`(.inr 1 : Fin 2 ⊕ Fin 2)`,
+{lean}`(.inl 1 : Fin 2 ⊕ Fin 2)`, {lean}`(.inl 0 : Fin 2 ⊕ Fin 2)` become nodes $`0, 1, 2, 3`. -/
 def doubleEdgeF4Equiv : Fin 2 ⊕ Fin 2 ≃ Fin 4 :=
   ((Equiv.sumCongr Fin.revPerm (Equiv.refl _)).trans (Equiv.sumComm _ _)).trans finSumFinEquiv
 
-/-- The outer vertex of the first chain is node `3` under `doubleEdgeF4Equiv`. -/
+/-- The outer vertex of the first chain is node $`3` under {name}`doubleEdgeF4Equiv`. -/
 @[simp] lemma doubleEdgeF4Equiv_inl_zero :
     doubleEdgeF4Equiv (Sum.inl (0 : Fin 2)) = 3 := by decide
 
-/-- The inner vertex of the first chain is node `2` under `doubleEdgeF4Equiv`. -/
+/-- The inner vertex of the first chain is node $`2` under {name}`doubleEdgeF4Equiv`. -/
 @[simp] lemma doubleEdgeF4Equiv_inl_one :
     doubleEdgeF4Equiv (Sum.inl (1 : Fin 2)) = 2 := by decide
 
-/-- The outer vertex of the second chain is node `0` under `doubleEdgeF4Equiv`. -/
+/-- The outer vertex of the second chain is node $`0` under {name}`doubleEdgeF4Equiv`. -/
 @[simp] lemma doubleEdgeF4Equiv_inr_zero :
     doubleEdgeF4Equiv (Sum.inr (0 : Fin 2)) = 0 := by decide
 
-/-- The inner vertex of the second chain is node `1` under `doubleEdgeF4Equiv`. -/
+/-- The inner vertex of the second chain is node $`1` under {name}`doubleEdgeF4Equiv`. -/
 @[simp] lemma doubleEdgeF4Equiv_inr_one :
     doubleEdgeF4Equiv (Sum.inr (1 : Fin 2)) = 1 := by decide
 
-/-- **The exceptional double-edge chain is `F₄`.** After ordering its four vertices from one outer
-end to the other, with the double edge in the middle, `doubleEdgeCartanMatrix 2 2` is the standard
-Bourbaki-numbered Cartan matrix of the Dynkin type `F₄`. -/
+/-- *The exceptional double-edge chain is $`F_4`.* After ordering its four vertices from one outer
+end to the other, with the double edge in the middle, {lean}`doubleEdgeCartanMatrix 2 2` is the
+standard Bourbaki-numbered Cartan matrix of the Dynkin type $`F_4`. -/
 theorem doubleEdgeCartanMatrix_two_two :
     doubleEdgeCartanMatrix 2 2 =
       DynkinType.F4.cartanMatrix.submatrix doubleEdgeF4Equiv doubleEdgeF4Equiv := by
@@ -95,15 +101,15 @@ theorem doubleEdgeCartanMatrix_two_two :
       _root_.Matrix.cons_val_three]
 
 /-- The double-edge chain with two vertices on each side is of finite type, since it is the
-standard Cartan matrix of type `F₄` after reindexing. -/
+standard Cartan matrix of type $`F_4` after reindexing. -/
 theorem isFiniteType_doubleEdgeCartanMatrix_two_two :
     IsFiniteType (doubleEdgeCartanMatrix 2 2) := by
   rw [doubleEdgeCartanMatrix_two_two]
   exact DynkinType.isFiniteType_cartanMatrix_F4.submatrix doubleEdgeF4Equiv.injective
 
 /-- The equivalence identifying the double-edge chain with one vertex on the first chain with the
-standard Bourbaki-numbered `B_{q+1}` diagram. It puts the `q` vertices of the second chain first,
-followed by the lone vertex of the first chain. -/
+standard Bourbaki-numbered $`B_{q+1}` diagram. It puts the {lean}`q` vertices of the second chain
+first, followed by the lone vertex of the first chain. -/
 def doubleEdgeBEquiv (q : ℕ) : Fin 1 ⊕ Fin q ≃ Fin (q + 1) :=
   (Equiv.sumComm (Fin 1) (Fin q)).trans finSumFinEquiv
 
@@ -115,7 +121,7 @@ def doubleEdgeBEquiv (q : ℕ) : Fin 1 ⊕ Fin q ≃ Fin (q + 1) :=
     (doubleEdgeBEquiv q (Sum.inr i) : ℕ) = i := by
   simp [doubleEdgeBEquiv]
 
-/-- **A double-edge chain whose first chain is a single vertex is of type `Bₙ`.** -/
+/-- *A double-edge chain whose first chain is a single vertex is of type $`B_n`.* -/
 theorem doubleEdgeCartanMatrix_one_left (q : ℕ) :
     doubleEdgeCartanMatrix 1 q =
       (CartanMatrix.B (q + 1)).submatrix (doubleEdgeBEquiv q) (doubleEdgeBEquiv q) := by
@@ -129,10 +135,10 @@ theorem doubleEdgeCartanMatrix_one_left (q : ℕ) :
       CartanMatrix.B, Matrix.of_apply, chainEntry_def, Fin.ext_iff] <;>
     split_ifs <;> omega
 
-/-- **Classification of finite double-edge chains.** Suppose both chains are nonempty. Their
+/-- *Classification of finite double-edge chains.* Suppose both chains are nonempty. Their
 double-edge diagram is of finite type exactly when the second chain is a single vertex (type
-`C_n`), the first chain is a single vertex (type `B_n`), or both chains have two vertices (type
-`F₄`). -/
+$`C_n`), the first chain is a single vertex (type $`B_n`), or both chains have two vertices (type
+$`F_4`). -/
 @[simp] theorem isFiniteType_doubleEdgeCartanMatrix_iff {p q : ℕ} (hp : 0 < p) (hq : 0 < q) :
     IsFiniteType (doubleEdgeCartanMatrix p q) ↔ q = 1 ∨ p = 1 ∨ (p = 2 ∧ q = 2) := by
   constructor
@@ -177,8 +183,8 @@ namespace IsFiniteType
 
 variable {B : Type*} {A : Matrix B B ℤ}
 
-/-- **The double-edge branch of the finite-type classification.** A connected finite-type matrix
-containing a double edge has a unique valid Dynkin type. It is one of `Bₙ`, `Cₙ`, or `F₄`. -/
+/-- *The double-edge branch of the finite-type classification.* A connected finite-type matrix
+containing a double edge has a unique valid Dynkin type. It is one of $`B_n`, $`C_n`, or $`F_4`. -/
 theorem existsUnique_dynkinType_of_apply_mul_apply_eq_two
     (h : IsFiniteType A) (hconn : (diagramGraph A).Preconnected)
     {u v : B} (huv : A u v * A v u = 2) :
@@ -203,8 +209,8 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   {P : RootPairing ι R M N} [Finite ι] [CharZero R] [IsDomain R]
   [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
 
-/-- **An irreducible root system with a double edge has a unique valid Dynkin type.** The type is
-one of `Bₙ`, `Cₙ`, or `F₄`. -/
+/-- *An irreducible root system with a double edge has a unique valid Dynkin type.* The type is
+one of $`B_n`, $`C_n`, or $`F_4`. -/
 theorem existsUnique_dynkinType_of_apply_mul_apply_eq_two (b : P.Base)
     {u v : b.support} (huv : b.cartanMatrix u v * b.cartanMatrix v u = 2) :
     ∃! t : DynkinType, t.Valid ∧ HasCartanType P b t := by

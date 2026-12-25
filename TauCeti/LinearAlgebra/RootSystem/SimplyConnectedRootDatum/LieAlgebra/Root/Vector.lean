@@ -7,62 +7,67 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.System
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley system of the pinned rational Lie algebra
 
-`TauCeti.DynkinType.exists_isChevalleySystem` shows that the pinned rational Lie algebra
-`TauCeti.DynkinType.lieAlgebra` has a Chevalley system for its signed Chevalley involution `ω`
-whose root vectors at `±αᵢ` are the Bourbaki-numbered generators `eᵢ` and `fᵢ`. Those conditions
-fix such a system only up to signs at the non-simple roots. This file names one,
-`TauCeti.DynkinType.chevalleySystem`, indexed by the root numbers `Fin t.numRoots` of
-`TauCeti.DynkinType.simplyConnectedRootDatum` and written down from Geck's generators, by
+{name}`TauCeti.DynkinType.exists_isChevalleySystem` shows that the pinned rational Lie algebra
+{name}`TauCeti.DynkinType.lieAlgebra` has a Chevalley system for its signed Chevalley involution
+$`\omega` whose root vectors at $`\pm\alpha_i` are the Bourbaki-numbered generators $`e_i` and
+$`f_i`. Those conditions fix such a system only up to signs at the non-simple roots. This file names
+one, {forward}`TauCeti.DynkinType.chevalleySystem`, indexed by the root numbers
+{forward_lean (ns := TauCeti)}`Fin (DynkinType.numRoots t)` of
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` and written down from Geck's generators, by
 recursion on the height of a root:
 
-* at a simple root `αᵢ` it is `eᵢ`;
-* at a positive root `γ` that is not simple, let `i` be the least Bourbaki node for which
-  `γ - αᵢ` is a root `β`; then it is `(r + 1)⁻¹ • ⁅eᵢ, e_β⁆`, where `r` is the largest integer
-  with `β - r αᵢ` a root;
-* at a negative root `-γ` it is `-ω (e_γ)`.
+* at a simple root $`\alpha_i` it is $`e_i`;
+* at a positive root $`\gamma` that is not simple, let $`i` be the least Bourbaki node for which
+  $`\gamma - \alpha_i` is a root $`\beta`; then it is $`(r + 1)^{-1} \cdot [e_i, e_{\beta}]`, where
+  $`r` is the largest integer with $`\beta - r \alpha_i` a root;
+* at a negative root $`-\gamma` it is $`-\omega (e_{\gamma})`.
 
 Compared step by step with any Chevalley system pinned to the generators, through the root-string
-normalization `TauCeti.IsChevalleySystem.inv_smul_lie_eq_or_eq_neg`, the named family agrees with
-it up to a sign that is the same at `γ` and at `-γ`. It is therefore itself a Chevalley system for
-`ω`, so its structure constants are the integers `±(r + 1)` of
-`TauCeti.IsChevalleySystem.intStructureConstant`, and it names a root vector for every root, as the
-Kostant `ℤ`-form and the root subgroups of non-simple roots require.
+normalization {name}`TauCeti.IsChevalleySystem.inv_smul_lie_eq_or_eq_neg`, the named family agrees
+with it up to a sign that is the same at $`\gamma` and at $`-\gamma`. It is therefore itself a
+Chevalley system for $`\omega`, so its structure constants are the integers $`\pm(r + 1)` of
+{name}`TauCeti.IsChevalleySystem.intStructureConstant`, and it names a root vector for every root,
+as the Kostant $`\mathbb{Z}`-form and the root subgroups of non-simple roots require.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.chevalleySystem`: the root vector attached to each root number.
+* {forward}`TauCeti.DynkinType.chevalleySystem`: the root vector attached to each root number.
 
 ## Main results
 
-* `TauCeti.DynkinType.chevalleySystem_simpleIndex` and
-  `TauCeti.DynkinType.chevalleySystem_reflectionPerm_simpleIndex`: the root vectors at `αᵢ` and
-  `-αᵢ` are the numbered generators `eᵢ` and `fᵢ`.
-* `TauCeti.DynkinType.exists_chevalleySystem_eq_inv_smul_lie`: the recursion at a positive root
-  that is not simple.
-* `TauCeti.DynkinType.chevalleyInvolution_chevalleySystem`: the Chevalley involution sends the
-  root vector of `γ` to minus that of `-γ`.
-* `TauCeti.DynkinType.isChevalleySystem_chevalleySystem`: the family is a Chevalley system for the
-  signed Chevalley involution.
-* `TauCeti.DynkinType.chevalleySystem_mem_rootSpace` and
-  `TauCeti.DynkinType.lie_chevalleySystem_reflectionPerm_self`: each root vector lies in its root
-  space, and the root vectors of `γ` and `-γ` bracket to the coroot of `γ`.
-* `TauCeti.DynkinType.lie_lieBasis_h_chevalleySystem`: the numbered Cartan generators act on each
-  root vector through the coordinates of its root.
-* `TauCeti.DynkinType.isSl2Triple_chevalleySystem` and
-  `TauCeti.DynkinType.isNilpotent_ad_chevalleySystem`: the root vectors of `γ` and `-γ` span an
-  `sl₂` triple with the coroot of `γ`, and act nilpotently.
-* `TauCeti.DynkinType.eq_of_chevalleySystem_eq_smul`: proportional root vectors belong to the same
-  root.
+* {forward}`TauCeti.DynkinType.chevalleySystem_simpleIndex` and
+  {forward}`TauCeti.DynkinType.chevalleySystem_reflectionPerm_simpleIndex`: the root vectors at
+  $`\alpha_i` and $`-\alpha_i` are the numbered generators $`e_i` and $`f_i`.
+* {forward}`TauCeti.DynkinType.exists_chevalleySystem_eq_inv_smul_lie`: the recursion at a positive
+  root that is not simple.
+* {forward}`TauCeti.DynkinType.chevalleyInvolution_chevalleySystem`: the Chevalley involution sends
+  the root vector of $`\gamma` to minus that of $`-\gamma`.
+* {forward}`TauCeti.DynkinType.isChevalleySystem_chevalleySystem`: the family is a Chevalley system
+  for the signed Chevalley involution.
+* {forward}`TauCeti.DynkinType.chevalleySystem_mem_rootSpace` and
+  {forward}`TauCeti.DynkinType.lie_chevalleySystem_reflectionPerm_self`: each root vector lies in
+  its root space, and the root vectors of $`\gamma` and $`-\gamma` bracket to the coroot of
+  $`\gamma`.
+* {forward}`TauCeti.DynkinType.lie_lieBasis_h_chevalleySystem`: the numbered Cartan generators act
+  on each root vector through the coordinates of its root.
+* {forward}`TauCeti.DynkinType.isSl2Triple_chevalleySystem` and
+  {forward}`TauCeti.DynkinType.isNilpotent_ad_chevalleySystem`: the root vectors of $`\gamma` and
+  $`-\gamma` span an $`sl_2` triple with the coroot of $`\gamma`, and act nilpotently.
+* {forward}`TauCeti.DynkinType.eq_of_chevalleySystem_eq_smul`: proportional root vectors belong to
+  the same root.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
 -/
 
 public section
@@ -81,7 +86,7 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-! ## Removing a simple root from a positive root -/
 
-/-- Root `γ` of the rational root system is the simple root `αᵢ` plus a root. -/
+/-- Root {lean}`γ` of the rational root system is the simple root $`\alpha_i` plus a root. -/
 private abbrev IsSimpleSummand (γ : Fin t.numRoots) (i : Fin t.rank) : Prop :=
   ∃ β, (t.rationalRootSystem ht).root γ =
     (t.rationalRootSystem ht).root (t.simpleIndex ht i) + (t.rationalRootSystem ht).root β
@@ -95,11 +100,11 @@ private theorem exists_isSimpleSummand {γ : Fin t.numRoots} (hγ : (t.rationalB
   refine ⟨(t.simpleSupportEquiv ht).symm ⟨j, hj⟩, β, ?_⟩
   rw [← coe_simpleSupportEquiv, Equiv.apply_symm_apply, hβ, add_comm]
 
-/-- The least Bourbaki node `i` for which `γ - αᵢ` is a root. -/
+/-- The least Bourbaki node $`i` for which $`\gamma - \alpha_i` is a root. -/
 private def peelNode {γ : Fin t.numRoots} (h : ∃ i, t.IsSimpleSummand ht γ i) : Fin t.rank :=
   Fin.find _ h
 
-/-- The root `γ - αᵢ`, for `i` the node `TauCeti.DynkinType.peelNode`. -/
+/-- The root $`\gamma - \alpha_i`, for $`i` the node {name}`TauCeti.DynkinType.peelNode`. -/
 private def peelRoot {γ : Fin t.numRoots} (h : ∃ i, t.IsSimpleSummand ht γ i) : Fin t.numRoots :=
   Fin.find _ (Fin.find_spec h)
 
@@ -135,11 +140,12 @@ variable (t ht)
 
 /-! ## The named Chevalley system -/
 
-/-- **The Chevalley system of the pinned rational Lie algebra.** The root vector attached to the
-root numbered `γ`: the generator `eᵢ` at a simple root `αᵢ`; at a positive root `γ` that is not
-simple, `(r + 1)⁻¹ • ⁅eᵢ, e_β⁆` for `i` the least Bourbaki node with `γ - αᵢ` a root `β` and `r`
-the largest integer with `β - r αᵢ` a root; and `-ω (e_{-γ})` at a negative root `γ`, for `ω` the
-signed Chevalley involution. -/
+/-- *The Chevalley system of the pinned rational Lie algebra.* The root vector attached to the root
+numbered {lean}`γ`: the generator $`e_i` at a simple root $`\alpha_i`; at a positive root {lean}`γ`
+that is not simple, $`(r + 1)^{-1} \cdot [e_i, e_{\beta}]` for $`i` the least Bourbaki node with
+$`\gamma - \alpha_i` a root $`\beta` and $`r` the largest integer with $`\beta - r \alpha_i` a root;
+and $`-\omega (e_{-\gamma})` at a negative root {lean}`γ`, for $`\omega` the signed Chevalley
+involution. -/
 def chevalleySystem (γ : Fin t.numRoots) : t.lieAlgebra ht :=
   if hs : γ ∈ (t.rationalBase ht).support then
     (t.lieBasis ht).e ((t.simpleSupportEquiv ht).symm ⟨γ, hs⟩)
@@ -191,10 +197,11 @@ private theorem coe_rootEquiv_reflectionPerm_self (γ : Fin t.numRoots) :
       -(t.rootEquiv ht γ : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)) := by
   rw [rootEquiv_reflectionPerm_self, LieAlgebra.IsKilling.val_neg_root]
 
-/-- **The recursion at a positive root that is not simple.** Such a root `γ` is `αᵢ + β` for a
-root `β`, where `i` is the least Bourbaki node for which `γ - αᵢ` is a root, and its root vector is
-`(r + 1)⁻¹ • ⁅eᵢ, e_β⁆`, where `r` is the largest integer with `β - r αᵢ` a root. Since `γ` and `i`
-determine `β`, this characterizes the root vector of `γ` from those of lower height. -/
+/-- *The recursion at a positive root that is not simple.* Such a root {lean}`γ` is
+$`\alpha_i + \beta` for a root $`\beta`, where $`i` is the least Bourbaki node for which
+$`\gamma - \alpha_i` is a root, and its root vector is $`(r + 1)^{-1} \cdot [e_i, e_{\beta}]`, where
+$`r` is the largest integer with $`\beta - r \alpha_i` a root. Since {lean}`γ` and $`i` determine
+$`\beta`, this characterizes the root vector of {lean}`γ` from those of lower height. -/
 theorem exists_chevalleySystem_eq_inv_smul_lie {γ : Fin t.numRoots}
     (hγ : (t.rationalBase ht).IsPos γ) (hs : γ ∉ (t.rationalBase ht).support) :
     ∃ i β, (t.rationalRootSystem ht).root γ =
@@ -216,7 +223,7 @@ theorem exists_chevalleySystem_eq_inv_smul_lie {γ : Fin t.numRoots}
 
 variable (t ht)
 
-/-- **The root vector at a simple root `αᵢ` is the numbered generator `eᵢ`.** -/
+/-- *The root vector at a simple root $`\alpha_i` is the numbered generator $`e_i`.* -/
 @[simp] theorem chevalleySystem_simpleIndex (i : Fin t.rank) :
     t.chevalleySystem ht (t.simpleIndex ht i) = (t.lieBasis ht).e i := by
   rw [chevalleySystem_of_mem_support (simpleIndex_mem_support i)]
@@ -224,8 +231,8 @@ variable (t ht)
   rw [Equiv.symm_apply_eq]
   exact Subtype.ext (coe_simpleSupportEquiv t ht i).symm
 
-/-- **The Chevalley involution exchanges opposite root vectors**: it sends the root vector of `γ`
-to minus that of `-γ`. -/
+/-- *The Chevalley involution exchanges opposite root vectors*: it sends the root vector of
+{lean}`γ` to minus that of $`-\gamma`. -/
 @[simp] theorem chevalleyInvolution_chevalleySystem (γ : Fin t.numRoots) :
     t.chevalleyInvolution ht (t.chevalleySystem ht γ) =
       -t.chevalleySystem ht ((t.simplyConnectedRootDatum ht).reflectionPerm γ γ) := by
@@ -241,7 +248,7 @@ to minus that of `-γ`. -/
     rw [chevalleyInvolution_symm] at hinv
     rw [chevalleySystem_of_height_nonpos hγ, map_neg, hinv]
 
-/-- **The root vector at a negative simple root `-αᵢ` is the numbered generator `fᵢ`.** -/
+/-- *The root vector at a negative simple root $`-\alpha_i` is the numbered generator $`f_i`.* -/
 @[simp] theorem chevalleySystem_reflectionPerm_simpleIndex (i : Fin t.rank) :
     t.chevalleySystem ht ((t.simplyConnectedRootDatum ht).reflectionPerm (t.simpleIndex ht i)
       (t.simpleIndex ht i)) = (t.lieBasis ht).f i := by
@@ -253,13 +260,13 @@ variable {t ht}
 
 /-! ## Comparison with a pinned Chevalley system
 
-The sign comparison is carried out for any root-indexed family satisfying the defining equations
-of `TauCeti.DynkinType.chevalleySystem`, against the root-indexed family `X` of a pinned Chevalley
-system, with the root-string coefficient left abstract. -/
+The sign comparison is carried out for any root-indexed family satisfying the defining equations of
+{forward}`TauCeti.DynkinType.chevalleySystem`, against the root-indexed family $`X` of a pinned
+Chevalley system, with the root-string coefficient left abstract. -/
 
-/-- At a positive root, a family `y` satisfying the simple-root and recursion equations is a sign
-times a family `X` that has the same simple root vectors and whose recursion step holds up to
-sign. -/
+/-- At a positive root, a family {lean}`y` satisfying the simple-root and recursion equations is a
+sign times a family {lean}`X` that has the same simple root vectors and whose recursion step holds
+up to sign. -/
 private theorem exists_eq_smul_of_height_pos {X y : Fin t.numRoots → t.lieAlgebra ht}
     {c : Fin t.rank → Fin t.numRoots → ℚ}
     (hX : ∀ γ i β, (t.rationalRootSystem ht).root γ =
@@ -297,8 +304,9 @@ private theorem exists_eq_smul_of_height_pos {X y : Fin t.numRoots → t.lieAlge
     · exact ⟨s, hs₂, by rw [h]⟩
     · exact ⟨-s, by rw [neg_mul_neg, hs₂], by rw [h, smul_neg, neg_smul]⟩
 
-/-- At every root `γ`, a family `y` satisfying the defining equations agrees with `X` at `γ` and at
-`-γ` up to one common sign, when both are exchanged with a sign by the Chevalley involution. -/
+/-- At every root {lean}`γ`, a family {lean}`y` satisfying the defining equations agrees with
+{lean}`X` at {lean}`γ` and at $`-\gamma` up to one common sign, when both are exchanged with a sign
+by the Chevalley involution. -/
 private theorem exists_eq_smul {X y : Fin t.numRoots → t.lieAlgebra ht}
     {c : Fin t.rank → Fin t.numRoots → ℚ}
     (hX : ∀ γ i β, (t.rationalRootSystem ht).root γ =
@@ -335,7 +343,7 @@ private theorem exists_eq_smul {X y : Fin t.numRoots → t.lieAlgebra ht}
     exact ⟨s, hs, (t.simplyConnectedRootDatum ht).reflectionPerm_reflectionPerm_self γ ▸ h₂, h₁⟩
 
 /-- A pinned Chevalley system, read in the root numbering: its root vectors at the simple roots are
-the generators `eᵢ`. -/
+the generators $`e_i`. -/
 private theorem exists_isChevalleySystem_rootEquiv_simpleIndex :
     ∃ x : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht) → t.lieAlgebra ht,
       IsChevalleySystem (t.chevalleyInvolution ht) x ∧
@@ -346,7 +354,7 @@ private theorem exists_isChevalleySystem_rootEquiv_simpleIndex :
   exact (hxe i).1
 
 /-- A Chevalley system for the Chevalley involution, read in the root numbering, exchanges the root
-vectors of `γ` and `-γ` with a sign. -/
+vectors of {lean}`γ` and $`-\gamma` with a sign. -/
 private theorem map_root_rootEquiv
     {x : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht) → t.lieAlgebra ht}
     (hx : IsChevalleySystem (t.chevalleyInvolution ht) x) (γ : Fin t.numRoots) :
@@ -364,8 +372,8 @@ private theorem mem_rootSpace_of_eq_smul
   rw [h]
   exact Submodule.smul_mem _ s (hx.toIsSl2System.mem_rootSpace _)
 
-/-- A family that agrees with a Chevalley system up to signs, equal at `γ` and `-γ`, brackets its
-vectors at `γ` and `-γ` to the coroot of `γ`. -/
+/-- A family that agrees with a Chevalley system up to signs, equal at {lean}`γ` and $`-\gamma`,
+brackets its vectors at {lean}`γ` and $`-\gamma` to the coroot of {lean}`γ`. -/
 private theorem lie_eq_coroot_of_eq_smul
     {x : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht) → t.lieAlgebra ht}
     (hx : IsChevalleySystem (t.chevalleyInvolution ht) x) {y : Fin t.numRoots → t.lieAlgebra ht}
@@ -383,9 +391,9 @@ private theorem lie_eq_coroot_of_eq_smul
   exact (congrArg₂ (fun a b => ⁅a, b⁆) h₁ h₂).trans ((hss _ _).trans
     (hx.toIsSl2System.lie_neg _ (LieSubalgebra.isNonZero_coe_root _)))
 
-/-- A family satisfying the defining equations of `TauCeti.DynkinType.chevalleySystem`, extended
-by `0` at the zero weight, is a Chevalley system for the Chevalley involution: it agrees with the
-root vectors of a pinned Chevalley system up to signs that are equal at opposite roots. -/
+/-- A family satisfying the defining equations of {name}`TauCeti.DynkinType.chevalleySystem`,
+extended by $`0` at the zero weight, is a Chevalley system for the Chevalley involution: it agrees
+with the root vectors of a pinned Chevalley system up to signs that are equal at opposite roots. -/
 private theorem isChevalleySystem_extendRootFamily_of_recursion
     {y : Fin t.numRoots → t.lieAlgebra ht}
     (hys : ∀ i, y (t.simpleIndex ht i) = (t.lieBasis ht).e i)
@@ -414,8 +422,8 @@ private theorem isChevalleySystem_extendRootFamily_of_recursion
 
 variable (t ht)
 
-/-- **The named family is a Chevalley system.** Extended by `0` at the zero weight, the root
-vectors `TauCeti.DynkinType.chevalleySystem` form a Chevalley system for the signed Chevalley
+/-- *The named family is a Chevalley system.* Extended by $`0` at the zero weight, the root
+vectors {name}`TauCeti.DynkinType.chevalleySystem` form a Chevalley system for the signed Chevalley
 involution of the pinned rational Lie algebra. -/
 theorem isChevalleySystem_chevalleySystem :
     IsChevalleySystem (t.chevalleyInvolution ht) (extendRootFamily (t.chevalleySystem ht)) :=
@@ -431,15 +439,15 @@ theorem chevalleySystem_mem_rootSpace (γ : Fin t.numRoots) :
   ((isSl2System_extendRootFamily_iff _).1
     (t.isChevalleySystem_chevalleySystem ht).toIsSl2System).1 γ
 
-/-- **Each named root vector is a weight vector of its root**: the numbered Cartan generator `hⱼ`
-acts on `e_γ` by the `j`-th coordinate of the root `γ` of the pinned datum. -/
+/-- *Each named root vector is a weight vector of its root*: the numbered Cartan generator $`h_j`
+acts on $`e_{\gamma}` by the {lean}`j`-th coordinate of the root {lean}`γ` of the pinned datum. -/
 theorem lie_lieBasis_h_chevalleySystem (γ : Fin t.numRoots) (j : Fin t.rank) :
     ⁅(t.lieBasis ht).h j, t.chevalleySystem ht γ⁆ =
       (((t.simplyConnectedRootDatum ht).root γ j : ℤ) : ℚ) • t.chevalleySystem ht γ := by
   have h := lie_eq_smul_of_mem_rootSpace (t.chevalleySystem_mem_rootSpace ht γ) (t.cartanBasis ht j)
   rwa [LieSubalgebra.coe_bracket_of_module, coe_cartanBasis, rootEquiv_apply_cartanBasis] at h
 
-/-- The named root vectors of `γ` and `-γ` bracket to the coroot of `γ`. -/
+/-- The named root vectors of {lean}`γ` and $`-\gamma` bracket to the coroot of {lean}`γ`. -/
 theorem lie_chevalleySystem_reflectionPerm_self (γ : Fin t.numRoots) :
     ⁅t.chevalleySystem ht γ,
         t.chevalleySystem ht ((t.simplyConnectedRootDatum ht).reflectionPerm γ γ)⁆ =
@@ -448,7 +456,8 @@ theorem lie_chevalleySystem_reflectionPerm_self (γ : Fin t.numRoots) :
   ((isSl2System_extendRootFamily_iff _).1
     (t.isChevalleySystem_chevalleySystem ht).toIsSl2System).2 γ
 
-/-- The coroot of `γ` and the named root vectors of `γ` and `-γ` form an `sl₂` triple. -/
+/-- The coroot of {lean}`γ` and the named root vectors of {lean}`γ` and $`-\gamma` form an $`sl_2`
+triple. -/
 theorem isSl2Triple_chevalleySystem (γ : Fin t.numRoots) :
     IsSl2Triple ((coroot (t.rootEquiv ht γ : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht)) :
         t.cartanSubalgebra ht) : t.lieAlgebra ht) (t.chevalleySystem ht γ)

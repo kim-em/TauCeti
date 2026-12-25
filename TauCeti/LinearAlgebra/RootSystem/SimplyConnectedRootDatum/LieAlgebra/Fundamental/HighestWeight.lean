@@ -7,31 +7,35 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Fundamental.Lattice
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Orbit.HighestWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The highest weight line in a fundamental lattice
 
-The rational highest weight space of `L(ϖᵢ)` is the line through its distinguished vector `v⁺ᵢ`.
-Its intersection with the integral Kostant orbit is exactly `ℤ · v⁺ᵢ`, rather than a larger
-lattice in that line. Thus the chosen highest weight vector fixes the integral normalization:
-a rational multiple of it lies in the fundamental lattice precisely when its coefficient is an
-integer. This is the integral highest weight line used when constructing root subgroup actions
-on fundamental lattices.
+The rational highest weight space of $`L(\varpi_i)` is the line through its distinguished vector
+$`v^+_i`. Its intersection with the integral Kostant orbit is exactly $`\mathbb{Z} \cdot v^+_i`,
+rather than a larger lattice in that line. Thus the chosen highest weight vector fixes the integral
+normalization: a rational multiple of it lies in the fundamental lattice precisely when its
+coefficient is an integer. This is the integral highest weight line used when constructing root
+subgroup actions on fundamental lattices.
 
-The main result `TauCeti.DynkinType.fundamentalLattice_inf_genWeightSpace` identifies that
+The main result {forward}`TauCeti.DynkinType.fundamentalLattice_inf_genWeightSpace` identifies that
 intersection as a submodule of the rational fundamental module. The coefficient criterion
-`TauCeti.DynkinType.smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff` lets callers use
-this normalization without manipulating weight spaces.
+{forward}`TauCeti.DynkinType.smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff` lets
+callers use this normalization without manipulating weight spaces.
 
 The integral assertion specializes
-`LieAlgebra.Basis.exists_eq_zsmul_of_mem_orbitOfRep_kostantForm`; the rational highest weight
-space is identified by `TauCeti.DynkinType.genWeightSpace_fundamentalModule_fundamentalWeight`.
+{name}`LieAlgebra.Basis.exists_eq_zsmul_of_mem_orbitOfRep_kostantForm`; the rational highest weight
+space is identified by
+{name}`TauCeti.DynkinType.genWeightSpace_fundamentalModule_fundamentalWeight`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 2, Corollary 1 to Theorem 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §27.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §27.1.
 -/
 
 public section

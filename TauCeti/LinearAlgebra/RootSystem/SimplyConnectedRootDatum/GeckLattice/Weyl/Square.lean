@@ -8,26 +8,28 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
 
+set_option doc.verso true
+
 /-!
 # Weyl squares in the Geck carrier
 
 The pinned opposite-root word at a unit parameter satisfies
-`(xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u))² = αᵢ∨(-1)` in the Geck carrier over every commutative ring.
-Here the simple coroot is the coordinate cocharacter of the represented weight torus in
+$`(x_i(u) x_{-i}(-u^{-1}) x_i(u))^2 = \alpha_i\lor(-1)` in the Geck carrier over every commutative
+ring. Here the simple coroot is the coordinate cocharacter of the represented weight torus in
 fundamental-weight coordinates. In particular, the pinned simple Weyl representative has fourth
 power one, but its square need not be one.
 
 These relations record the torus correction in the normalizer representatives used to transport
 numbered root subgroups. They do not identify the explicit carrier with an independently pinned
 group scheme. The proof transports
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq` through the Geck coordinate basis; no
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq` through the Geck coordinate basis; no
 factorial or bad prime is inverted in the value ring.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups* (2017).
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_ (2017).
 -/
 
 public section
@@ -71,7 +73,7 @@ private theorem coe_torus_eq_basisMatrix (A : Type v) [CommRing A]
     (t.geckWeightFin ht) s).symm
 
 /-- The square of the opposite-root Weyl word, at any unit parameter, is the simple-coroot
-value at `-1`. This holds in the carrier itself, over arbitrary commutative value rings. -/
+value at $`-1`. This holds in the carrier itself, over arbitrary commutative value rings. -/
 @[simp↓]
 theorem geckRootSubgroupPoints_weyl_sq (i : Fin t.rank) (A : Type v) [CommRing A]
     (u : Aˣ) :
@@ -111,7 +113,7 @@ theorem geckRootSubgroupPoints_weyl_sq (i : Fin t.rank) (A : Type v) [CommRing A
     UniversalEnvelopingAlgebra.kostantCoordinateCocharacter_apply, map_pow, map_mul,
     MulEquiv.toMonoidHom_eq_coe] using hmatrix
 
-/-- The pinned simple Weyl representative squares to the simple-coroot value at `-1`. -/
+/-- The pinned simple Weyl representative squares to the simple-coroot value at $`-1`. -/
 @[simp]
 theorem geckSimpleWeylPoint_sq (i : Fin t.rank) (A : Type v) [CommRing A] :
     t.geckSimpleWeylPoint ht i A ^ 2 =

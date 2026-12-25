@@ -8,15 +8,21 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.CharacterMap
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.DiagramAutomorphism.ToralClosure
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character maps of the full-weight diagram action
 
-The character pullback of `scToralDiagramAutPoints` on the represented weight torus is the
-weight map of the inverse root-datum diagram automorphism.
-To compute the pullback of its composite with Frobenius, combine
-`isCharacterMap_scToralDiagramAutPoints` with `isCharacterMap_kostantToralFrobenius` via
-`IsCharacterMap.comp`, obtaining `p ^ k • (diagramAut σ)⁻¹.weightMap`.
+The character pullback of {forward_lean (ns := TauCeti.DynkinType)}`scToralDiagramAutPoints` on the
+represented weight torus is the weight map of the inverse root-datum diagram automorphism. To
+compute the pullback of its composite with Frobenius, combine
+{forward (full := TauCeti.DynkinType.isCharacterMap_scToralDiagramAutPoints)}`isCharacterMap_scToralDiagramAutPoints`
+with
+{name (full := TauCeti.UniversalEnvelopingAlgebra.isCharacterMap_kostantToralFrobenius)}`isCharacterMap_kostantToralFrobenius`
+via {name (full := TauCeti.IsCharacterMap.comp)}`IsCharacterMap.comp`, obtaining $`p^k` times the
+weight map of $`\operatorname{diagramAut}(\sigma)^{-1}`.
 
 The proof uses the weight-torus action formula and identifies inverse relabelling with the
 dual of the diagram weight map. It does not require the diagram action to permute the weight
@@ -24,8 +30,8 @@ basis, nor generation of the point group by root subgroups.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type*, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type_, §§1.15–1.17.
 -/
 
 public section

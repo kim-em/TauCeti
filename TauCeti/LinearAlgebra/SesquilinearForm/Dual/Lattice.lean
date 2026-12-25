@@ -18,54 +18,63 @@ import TauCeti.LinearAlgebra.Dual.Submodule
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Dual
 import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Witt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of lattices for a sesquilinear form
 
-Let `R` be a domain with fraction field `K`, `σ` a ring endomorphism of `K` mapping `R` into itself
-(`σ = id` is allowed), `V` a finite-dimensional `K`-space and `B` a form on `V`, `σ`-semilinear in
-its first variable and `K`-linear in its second, which is `ε`-hermitian, `B w v = ε σ (B v w)` for a
-sign `ε = ±1`, and nondegenerate; the symmetry then forces `σ` to be an involution
-(`TauCeti.SignedHermitianSpace.map_map_eq_of_nontrivial`). The dual of an `R`-submodule `L` is
-`L^∨ = {x ∈ V | B x y ∈ R for all y ∈ L}` (`LinearMap.dualSubmodule`). This file proves that duality
-is an involution on the full lattices of `V` when `R` is a Dedekind domain: the dual of a full
-lattice is a full lattice (`LinearMap.isFullLattice_dualSubmodule`) and `(L^∨)^∨ = L`
-(`LinearMap.dualSubmodule_dualSubmodule`). Consequently duality exchanges sums and intersections of
-full lattices (`LinearMap.dualSubmodule_sup` and `LinearMap.dualSubmodule_inf`).
+Let $`R` be a domain with fraction field $`K`, $`\sigma` a ring endomorphism of $`K` mapping $`R`
+into itself ($`\sigma = id` is allowed), $`V` a finite-dimensional $`K`-space and $`B` a form on
+$`V`, $`\sigma`-semilinear in its first variable and $`K`-linear in its second, which is
+$`\varepsilon`-hermitian, $`B(w, v) = \varepsilon \sigma(B(v, w))` for a sign $`\varepsilon = \pm1`,
+and nondegenerate; the symmetry then forces $`\sigma` to be an involution
+({name}`TauCeti.SignedHermitianSpace.map_map_eq_of_nontrivial`). The dual of an $`R`-submodule $`L`
+is $`L^\vee = \{x \in V \mid B(x, y) \in R \text{ for all } y \in L\}`
+({name}`LinearMap.dualSubmodule`). This file proves that duality is an involution on the full
+lattices of $`V` when $`R` is a Dedekind domain: the dual of a full lattice is a full lattice
+({forward}`LinearMap.isFullLattice_dualSubmodule`) and $`(L^\vee)^\vee = L`
+({forward}`LinearMap.dualSubmodule_dualSubmodule`). Consequently duality exchanges sums and
+intersections of full lattices ({name}`LinearMap.dualSubmodule_sup` and
+{forward}`LinearMap.dualSubmodule_inf`).
 
-No freeness and no integrality of `L` are assumed, which is the point: over the ring of integers of
+No freeness and no integrality of $`L` are assumed, which is the point: over the ring of integers of
 a number field, lattices need not be free, and the dual of a hermitian or skew-hermitian lattice is
 taken for lattices on which the form need not be integral.
 
-The route goes through linear forms. The vector `x` gives the `K`-linear form `B x`, and
-`x ↦ B x` is a `σ`-semilinear bijection of `V` onto its dual space
-(`TauCeti.SignedHermitianSpace.form_bijective`). Every `R`-linear form on a full
-lattice `L` extends uniquely to a `K`-linear form on `V`
-(`Submodule.exists_dual_apply_eq_algebraMap`), so `L^∨` is identified with the forms mapping `L`
-into `R` (`LinearMap.exists_mem_dualSubmodule_apply_eq`). A vector `y` with `B x y ∈ R` for all
-`x ∈ L^∨` therefore evaluates every `R`-linear form on `L` into `R`, and reflexivity of the finite
-projective module `L` (every finitely generated torsion-free module over a Dedekind domain is
-projective) produces a vector of `L` with the same evaluations, which is `y`
-(`LinearMap.dualSubmodule_dualSubmodule_of_projective`). Finite generation of `L^∨` comes from a
-basis of `V` inside `L` and its dual basis for `B`
-(`TauCeti.SignedHermitianSpace.exists_form_apply_eq_ite`): over a noetherian
-`R`, the dual of the span of the basis lies in the span of the dual basis. The hermitian facts used
-throughout (right separation, `σ` an involution, nondegeneracy of `B` on a complemented subspace)
-are those of the signed hermitian space `⟨B, hB, hnd⟩ : TauCeti.SignedHermitianSpace K V σ ε`.
+The route goes through linear forms. The vector $`x` gives the $`K`-linear form $`B(x)`, and
+$`x \mapsto B x` is a $`\sigma`-semilinear bijection of $`V` onto its dual space
+({name}`TauCeti.SignedHermitianSpace.form_bijective`). Every $`R`-linear form on a full lattice $`L`
+extends uniquely to a $`K`-linear form on $`V` ({name}`Submodule.exists_dual_apply_eq_algebraMap`),
+so $`L^\vee` is identified with the forms mapping $`L` into $`R`
+({forward}`LinearMap.exists_mem_dualSubmodule_apply_eq`). A vector $`y` with $`B x y \in R` for all
+$`x \in L^\vee` therefore evaluates every $`R`-linear form on $`L` into $`R`, and reflexivity of the
+finite projective module $`L` (every finitely generated torsion-free module over a Dedekind domain
+is projective) produces a vector of $`L` with the same evaluations, which is $`y`
+({forward}`LinearMap.dualSubmodule_dualSubmodule_of_projective`). Finite generation of $`L^\vee`
+comes from a basis of $`V` inside $`L` and its dual basis for $`B`
+({name}`TauCeti.SignedHermitianSpace.exists_form_apply_eq_ite`): over a noetherian $`R`, the dual of
+the span of the basis lies in the span of the dual basis. The hermitian facts used throughout (right
+separation, $`\sigma` an involution, nondegeneracy of $`B` on a complemented subspace) are those of
+the signed hermitian space $`\langle B, \mathit{hB}, \mathit{hnd} \rangle`, an element of
+{name}`TauCeti.SignedHermitianSpace` for $`K`, $`V`, $`\sigma` and $`\varepsilon`.
 
 ## Main statements
 
-* `LinearMap.exists_mem_dualSubmodule_apply_eq`: for `B` onto the dual space, an `R`-linear form
-  on an `R`-submodule `L` is `B x` restricted to `L` for some `x ∈ L^∨`.
-* `LinearMap.isFullLattice_dualSubmodule`: the dual of a full lattice is a full lattice.
-* `LinearMap.dualSubmodule_dualSubmodule_of_projective`: `(L^∨)^∨ = L` for a projective full
-  lattice `L`.
-* `LinearMap.dualSubmodule_dualSubmodule`: `(L^∨)^∨ = L` for every full lattice over a Dedekind
-  domain.
-* `LinearMap.dualSubmodule_inf`: over a Dedekind domain, `(L ⊓ M)^∨ = L^∨ ⊔ M^∨` for full lattices.
-* `LinearMap.dualSubmodule_comap_subtype`: for `V = Z ⊕ Z^⊥` with projection `P` onto `Z`, the dual
-  of `M ∩ Z` inside `Z` is `P (M^∨)`. (That `M ∩ Z` is a full lattice of `Z` is the special case
-  `Submodule.isFullLattice_comap M Z.subtype Z.injective_subtype`.)
+* {forward}`LinearMap.exists_mem_dualSubmodule_apply_eq`: for $`B` onto the dual space, an
+  $`R`-linear form on an $`R`-submodule $`L` is $`B(x)` restricted to $`L` for some $`x \in L^\vee`.
+* {forward}`LinearMap.isFullLattice_dualSubmodule`: the dual of a full lattice is a full lattice.
+* {forward}`LinearMap.dualSubmodule_dualSubmodule_of_projective`: $`(L^\vee)^\vee = L` for a
+  projective full lattice $`L`.
+* {forward}`LinearMap.dualSubmodule_dualSubmodule`: $`(L^\vee)^\vee = L` for every full lattice over
+  a Dedekind domain.
+* {forward}`LinearMap.dualSubmodule_inf`: over a Dedekind domain,
+  $`(L \sqcap M)^\vee = L^\vee \sqcup M^\vee` for full lattices.
+* {forward}`LinearMap.dualSubmodule_comap_subtype`: for $`V = Z \oplus Z^\perp` with projection $`P`
+  onto $`Z`, the dual of $`M \cap Z` inside $`Z` is $`P(M^\vee)`. (That $`M \cap Z` is a full
+  lattice of $`Z` is the special case {name}`Submodule.isFullLattice_comap` applied to $`M`,
+  {name}`Submodule.subtype` of $`Z` and {name}`Submodule.injective_subtype` of $`Z`.)
 -/
 
 public section
@@ -80,10 +89,11 @@ variable {R K V : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R 
   [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V] {σ : K →+* K}
   (B : V →ₛₗ[σ] V →ₗ[K] K) (hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K))
 
-/-- **Linear forms on a submodule come from its dual.** Let `B` map `V` onto its dual space, as a
-nondegenerate form on a finite-dimensional space does for surjective `σ`
-(`TauCeti.SignedHermitianSpace.form_bijective`). Every `R`-linear form `f` on an `R`-submodule `L`
-is the restriction of `B x` for a vector `x` of the dual `L^∨`. -/
+/-- *Linear forms on a submodule come from its dual.* Let {lean}`B` map {lean}`V` onto its dual
+space, as a nondegenerate form on a finite-dimensional space does for surjective {lean}`σ`
+({name}`TauCeti.SignedHermitianSpace.form_bijective`). Every {lean}`R`-linear form {lean}`f` on an
+{lean}`R`-submodule {lean}`L` is the restriction of $`B(x)` for a vector $`x` of the dual $`L^\vee`.
+-/
 theorem exists_mem_dualSubmodule_apply_eq (hB : Function.Surjective B) (L : Submodule R V)
     (f : L →ₗ[R] R) : ∃ x ∈ B.dualSubmodule hσ L, ∀ y : L, B x y = algebraMap R K (f y) := by
   obtain ⟨fK, hfK⟩ := L.exists_dual_apply_eq_algebraMap K (nonZeroDivisors R) f
@@ -101,7 +111,8 @@ variable {R K V : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R 
   {B : V →ₛₗ[σ] V →ₗ[K] K} {hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K)} {ε : ℤˣ}
 
 omit [IsFractionRing R K] in
-/-- The dual of the `R`-span of a basis `b` lies in the `R`-span of a dual basis `e` for `B`. -/
+/-- The dual of the {lean}`R`-span of a basis {lean}`b` lies in the {lean}`R`-span of a dual basis
+{lean}`e` for {lean}`B`. -/
 theorem dualSubmodule_span_le_span_dualBasis (hσ₂ : ∀ a, σ (σ a) = a)
     (hB : B.SeparatingLeft) {ι : Type*} [Finite ι] [DecidableEq ι] (b : Basis ι K V)
     {e : ι → V} (he : ∀ i j, B (e i) (b j) = if i = j then 1 else 0) :
@@ -118,9 +129,10 @@ theorem dualSubmodule_span_le_span_dualBasis (hσ₂ : ∀ a, σ (σ a) = a)
 
 variable [IsNoetherianRing R]
 
-/-- **The dual of a full lattice is a full lattice.** Let `R` be a noetherian domain with fraction
-field `K`, `σ` a ring endomorphism of `K` with `σ(R) ⊆ R` and `B` an `ε`-hermitian form, separating
-in its first variable. Then the dual `L^∨` of a full lattice `L` is a full lattice. -/
+/-- *The dual of a full lattice is a full lattice.* Let {lean}`R` be a noetherian domain with
+fraction field {lean}`K`, {lean}`σ` a ring endomorphism of {lean}`K` with $`\sigma(R) \subseteq R`
+and {lean}`B` an {lean}`ε`-hermitian form, separating in its first variable. Then the dual $`L^\vee`
+of a full lattice {lean}`L` is a full lattice. -/
 theorem isFullLattice_dualSubmodule (hB : ∀ v w, B w v = ε • σ (B v w))
     (hnd : B.SeparatingLeft) (L : Submodule R V) [L.IsFullLattice K] :
     (B.dualSubmodule hσ L).IsFullLattice K := by
@@ -161,9 +173,10 @@ theorem isFullLattice_dualSubmodule (hB : ∀ v w, B w v = ε • σ (B v w))
   rwa [smul_smul, inv_mul_cancel₀ hσc, one_smul] at this
 
 omit [IsNoetherianRing R] in
-/-- **Double duality for projective lattices.** Let `R` be a domain with fraction field `K`, `σ`
-a ring endomorphism of `K` with `σ(R) ⊆ R` and `B` an `ε`-hermitian form, separating in its first
-variable. A full lattice `L` that is projective as an `R`-module satisfies `(L^∨)^∨ = L`. -/
+/-- *Double duality for projective lattices.* Let {lean}`R` be a domain with fraction field
+{lean}`K`, {lean}`σ` a ring endomorphism of {lean}`K` with $`\sigma(R) \subseteq R` and {lean}`B` an
+{lean}`ε`-hermitian form, separating in its first variable. A full lattice {lean}`L` that is
+projective as an {lean}`R`-module satisfies $`(L^\vee)^\vee = L`. -/
 theorem dualSubmodule_dualSubmodule_of_projective (hB : ∀ v w, B w v = ε • σ (B v w))
     (hnd : B.SeparatingLeft) (L : Submodule R V) [L.IsFullLattice K] [Module.Projective R L] :
     B.dualSubmodule hσ (B.dualSubmodule hσ L) = L := by
@@ -226,10 +239,10 @@ variable {R K V : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R 
   {σ : K →+* K} {B : V →ₛₗ[σ] V →ₗ[K] K}
   {hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K)} {ε : ℤˣ}
 
-/-- **Double duality for lattices over a Dedekind domain.** Let `R` be a Dedekind domain with
-fraction field `K`, `σ` a ring endomorphism of `K` with `σ(R) ⊆ R` and `B` an `ε`-hermitian form,
-separating in its first variable. Every full lattice `L`, free or not, integral or not, satisfies
-`(L^∨)^∨ = L`. -/
+/-- *Double duality for lattices over a Dedekind domain.* Let {lean}`R` be a Dedekind domain with
+fraction field {lean}`K`, {lean}`σ` a ring endomorphism of {lean}`K` with $`\sigma(R) \subseteq R`
+and {lean}`B` an {lean}`ε`-hermitian form, separating in its first variable. Every full lattice
+{lean}`L`, free or not, integral or not, satisfies $`(L^\vee)^\vee = L`. -/
 theorem dualSubmodule_dualSubmodule (hB : ∀ v w, B w v = ε • σ (B v w))
     (hnd : B.SeparatingLeft) (L : Submodule R V) [L.IsFullLattice K] :
     B.dualSubmodule hσ (B.dualSubmodule hσ L) = L := by
@@ -241,7 +254,7 @@ theorem dualSubmodule_dualSubmodule (hB : ∀ v w, B w v = ε • σ (B v w))
   exact dualSubmodule_dualSubmodule_of_projective hB hnd L
 
 /-- Over a Dedekind domain the dual of an intersection of full lattices is the sum of their
-duals: `(L ⊓ M)^∨ = L^∨ ⊔ M^∨`. -/
+duals: $`(L \sqcap M)^\vee = L^\vee \sqcup M^\vee`. -/
 theorem dualSubmodule_inf (hB : ∀ v w, B w v = ε • σ (B v w))
     (hnd : B.SeparatingLeft) (L M : Submodule R V) [L.IsFullLattice K] [M.IsFullLattice K] :
     B.dualSubmodule hσ (L ⊓ M) = B.dualSubmodule hσ L ⊔ B.dualSubmodule hσ M := by
@@ -251,11 +264,12 @@ theorem dualSubmodule_inf (hB : ∀ v w, B w v = ε • σ (B v w))
     (B.dualSubmodule hσ L ⊔ B.dualSubmodule hσ M), dualSubmodule_sup,
     dualSubmodule_dualSubmodule hB hnd, dualSubmodule_dualSubmodule hB hnd]
 
-/-- **Projection and intersection, the second duality.** Let `R` be a Dedekind domain, `B` an
-`ε`-hermitian form separating in its first variable, and `Z` a subspace with `V = Z ⊕ Z^⊥`, `P` the
-projection onto `Z` along `Z^⊥`. For a full lattice `M` of `V`, the dual of `M ∩ Z` taken inside
-`Z` for the restricted form is `P (M^∨)`. The first duality, `(P M)^∨ = M^∨ ∩ Z` for every
-submodule `M`, is `LinearMap.dualSubmodule_map_projectionOnto_orthogonalBilin`. -/
+/-- *Projection and intersection, the second duality.* Let {lean}`R` be a Dedekind domain, {lean}`B`
+an {lean}`ε`-hermitian form separating in its first variable, and {lean}`Z` a subspace with
+$`V = Z \oplus Z^\perp`, $`P` the projection onto {lean}`Z` along $`Z^\perp`. For a full lattice
+{lean}`M` of {lean}`V`, the dual of $`M \cap Z` taken inside {lean}`Z` for the restricted form is
+$`P(M^\vee)`. The first duality, $`(P(M))^\vee = M^\vee \cap Z` for every submodule {lean}`M`, is
+{name}`LinearMap.dualSubmodule_map_projectionOnto_orthogonalBilin`. -/
 theorem dualSubmodule_comap_subtype (hB : ∀ v w, B w v = ε • σ (B v w))
     (hnd : B.SeparatingLeft) {Z : Submodule K V} (h : IsCompl Z (Z.orthogonalBilin B))
     (M : Submodule R V) [M.IsFullLattice K] :

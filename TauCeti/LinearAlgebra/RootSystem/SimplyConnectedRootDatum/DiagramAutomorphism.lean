@@ -8,73 +8,83 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Isomorphism.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram automorphisms of the pinned simply connected root datum
 
-A symmetry of the Bourbaki-numbered Dynkin diagram of a valid `TauCeti.DynkinType` is a permutation
-`σ` of `Fin t.rank` preserving the Cartan matrix. This file turns each such permutation into an
-automorphism of the pinned simply connected root datum
-`TauCeti.DynkinType.simplyConnectedRootDatum`, multiplicatively in `σ`.
+A symmetry of the Bourbaki-numbered Dynkin diagram of a valid {name}`TauCeti.DynkinType` is a
+permutation $`\sigma` of {forward_lean (ns := TauCeti)}`Fin (t : DynkinType).rank` preserving the
+Cartan matrix. This file turns each such permutation into an automorphism of the pinned simply
+connected root datum {name}`TauCeti.DynkinType.simplyConnectedRootDatum`, multiplicatively in
+$`\sigma`.
 
 Both pinned lattices are coordinate spaces, so both maps of the automorphism are permutations of
 coordinates, but the two permutations are transpose to one another and must be told apart. The
 character lattice carries the fundamental weights as its standard basis, and its map is
-precomposition with `σ⁻¹`, which permutes the fundamental weights by `σ`. Mathlib's coweight slot
-holds the transpose of that map, so the cocharacter lattice, which carries the simple coroots as
-its standard basis, receives precomposition with `σ`, which permutes the simple coroots by `σ⁻¹`;
-the coroots themselves are nevertheless permuted by `σ`, by
-`TauCeti.DynkinType.coroot_diagramRootPerm`.
+precomposition with $`\sigma^{-1}`, which permutes the fundamental weights by $`\sigma`. Mathlib's
+coweight slot holds the transpose of that map, so the cocharacter lattice, which carries the simple
+coroots as its standard basis, receives precomposition with $`\sigma`, which permutes the simple
+coroots by $`\sigma^{-1}`; the coroots themselves are nevertheless permuted by $`\sigma`, by
+{forward}`TauCeti.DynkinType.coroot_diagramRootPerm`.
 
 What is not visible from the coordinates is the accompanying permutation of the root enumeration
-`Fin t.numRoots`, since the non-simple roots are stored as explicit coordinate tables per family.
-That permutation is obtained here from Mathlib's `RootPairing.Base.equivOfCartanMatrixEq` applied
-to the rational root system `TauCeti.DynkinType.rationalRootSystem`, which is where the roots span
-and a base therefore determines an isomorphism; the resulting equations transport back to `ℤ`
-because the base change is the coordinatewise cast.
+{forward_lean (ns := TauCeti)}`Fin (t : DynkinType).numRoots`, since the non-simple roots are stored
+as explicit coordinate tables per family. That permutation is obtained here from Mathlib's
+{name}`RootPairing.Base.equivOfCartanMatrixEq` applied to the rational root system
+{name}`TauCeti.DynkinType.rationalRootSystem`, which is where the roots span and a base therefore
+determines an isomorphism; the resulting equations transport back to $`\mathbb{Z}` because the base
+change is the coordinatewise cast.
 
 The multiplicativity is the point rather than a bonus. A Steinberg endomorphism of a graph-twisted
 finite group of Lie type composes the field Frobenius with the graph automorphism attached to a
-diagram symmetry of order two or three, and the relation `γ ^ 2 = 1` or `γ ^ 3 = 1` it needs is the
-image of the corresponding relation on `σ` under the homomorphism
-`TauCeti.DynkinType.diagramAutHom` built below.
+diagram symmetry of order two or three, and the relation $`\gamma^2 = 1` or $`\gamma^3 = 1` it needs
+is the image of the corresponding relation on $`\sigma` under the homomorphism
+{forward}`TauCeti.DynkinType.diagramAutHom` built below.
 
 The group of node permutations that the construction consumes is
-`TauCeti.DynkinType.diagramSymmetry`, pinned in
-`TauCeti/LinearAlgebra/RootSystem/DiagramPermutations/Basic.lean`.
+{name}`TauCeti.DynkinType.diagramSymmetry`, pinned in
+{module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.diagramRootPerm`: the induced permutation of the pinned root enumeration.
-* `TauCeti.DynkinType.rationalDiagramAut` and `TauCeti.DynkinType.diagramAut`: the induced
-  automorphisms of the rational root system and of the pinned integral datum.
-* `TauCeti.DynkinType.diagramAutHom`: the homomorphism out of `diagramSymmetry` sending each
-  diagram symmetry to the automorphism `diagramAut` it induces on the pinned integral datum.
+* {forward}`TauCeti.DynkinType.diagramRootPerm`: the induced permutation of the pinned root
+  enumeration.
+* {forward}`TauCeti.DynkinType.rationalDiagramAut` and {forward}`TauCeti.DynkinType.diagramAut`: the
+  induced automorphisms of the rational root system and of the pinned integral datum.
+* {forward}`TauCeti.DynkinType.diagramAutHom`: the homomorphism out of
+  {forward_lean (ns := TauCeti.DynkinType)}`diagramSymmetry` sending each diagram symmetry to the
+  automorphism {forward (full := TauCeti.DynkinType.diagramAut)}`diagramAut` it induces on the
+  pinned integral datum.
 
 ## Main results
 
-* `TauCeti.DynkinType.diagramRootPerm_simpleIndex`: the induced permutation extends `σ` along the
-  Bourbaki numbering of the simple roots.
-* `TauCeti.DynkinType.root_diagramRootPerm` and `TauCeti.DynkinType.coroot_diagramRootPerm`: every
-  root and coroot has its coordinates permuted by `σ`.
-* `TauCeti.DynkinType.diagramRootPerm_eq_self_of_root_eq_add`: the sum of two roots exchanged by
-  the induced permutation is fixed by it.
-* `TauCeti.DynkinType.eq_diagramAut`: an automorphism of the pinned datum whose weight map is the
-  coordinate permutation is the diagram automorphism, so the construction is the unique such
+* {forward}`TauCeti.DynkinType.diagramRootPerm_simpleIndex`: the induced permutation extends
+  $`\sigma` along the Bourbaki numbering of the simple roots.
+* {forward}`TauCeti.DynkinType.root_diagramRootPerm` and
+  {forward}`TauCeti.DynkinType.coroot_diagramRootPerm`: every root and coroot has its coordinates
+  permuted by $`\sigma`.
+* {forward}`TauCeti.DynkinType.diagramRootPerm_eq_self_of_root_eq_add`: the sum of two roots
+  exchanged by the induced permutation is fixed by it.
+* {forward}`TauCeti.DynkinType.eq_diagramAut`: an automorphism of the pinned datum whose weight map
+  is the coordinate permutation is the diagram automorphism, so the construction is the unique such
   automorphism.
-* `TauCeti.DynkinType.diagramAut_eq_one_iff`: the induced automorphism is trivial exactly when the
-  node permutation is trivial.
-* `TauCeti.DynkinType.diagramAut_pow_eq_one`, `TauCeti.DynkinType.diagramRootPerm_pow_eq_one`: a
-  node permutation of finite order induces an automorphism, and a permutation of the root
-  enumeration, of the same finite order relation.
+* {forward}`TauCeti.DynkinType.diagramAut_eq_one_iff`: the induced automorphism is trivial exactly
+  when the node permutation is trivial.
+* {forward}`TauCeti.DynkinType.diagramAut_pow_eq_one`,
+  {forward}`TauCeti.DynkinType.diagramRootPerm_pow_eq_one`: a node permutation of finite order
+  induces an automorphism, and a permutation of the root enumeration, of the same finite order
+  relation.
 
 ## References
 
 The pinning is what makes the graph automorphism attached to a diagram symmetry well defined, so
 it is data rather than a property. It is the isomorphism of root data that the isomorphism theorem
 for pinned groups lifts to a group scheme, and it enters the graph-twisted Steinberg maps. See
-R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15, and
-N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4.
+R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15, and
+N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4.
 -/
 
 public section
@@ -89,8 +99,8 @@ noncomputable section
 
 variable (ht : t.Valid)
 
-/-- Transported along the Bourbaki numbering by `Equiv.permCongr`, a symmetry of the Cartan matrix
-of `t` is a symmetry of the Cartan matrix of the pinned rational base. -/
+/-- Transported along the Bourbaki numbering by {name}`Equiv.permCongr`, a symmetry of the Cartan
+matrix of {lean}`t` is a symmetry of the Cartan matrix of the pinned rational base. -/
 private theorem cartanMatrix_rationalBase_permCongr (hσ : σ ∈ t.diagramSymmetry)
     (i j : (t.rationalBase ht).support) :
     (t.rationalBase ht).cartanMatrix ((t.simpleSupportEquiv ht).permCongr σ i)
@@ -102,20 +112,20 @@ private theorem cartanMatrix_rationalBase_permCongr (hσ : σ ∈ t.diagramSymme
   rw [cartanMatrix_rationalBase, cartanMatrix_rationalBase]
   exact mem_diagramSymmetry_iff.mp hσ i j
 
-/-- **The automorphism of the rational root system** attached to a symmetry of the Bourbaki-numbered
-Cartan matrix. Over `ℚ` the roots span, so a self-map of the base which preserves the Cartan matrix
-extends to the whole root system, by Mathlib's rigidity theorem. -/
+/-- *The automorphism of the rational root system* attached to a symmetry of the Bourbaki-numbered
+Cartan matrix. Over $`\mathbb{Q}` the roots span, so a self-map of the base which preserves the
+Cartan matrix extends to the whole root system, by Mathlib's rigidity theorem. -/
 def rationalDiagramAut (hσ : σ ∈ t.diagramSymmetry) : (t.rationalRootSystem ht).Aut :=
   (t.rationalBase ht).equivOfCartanMatrixEq (t.rationalBase ht)
     ((t.simpleSupportEquiv ht).permCongr σ) (cartanMatrix_rationalBase_permCongr ht hσ)
 
-/-- **The permutation of the pinned root enumeration** realized by a symmetry of the Cartan
+/-- *The permutation of the pinned root enumeration* realized by a symmetry of the Cartan
 matrix. -/
 def diagramRootPerm (hσ : σ ∈ t.diagramSymmetry) : Equiv.Perm (Fin t.numRoots) :=
   (rationalDiagramAut ht hσ).indexEquiv
 
 /-- The rational diagram automorphism acts on the root enumeration by
-`TauCeti.DynkinType.diagramRootPerm`. -/
+{name}`TauCeti.DynkinType.diagramRootPerm`. -/
 @[simp] theorem rationalDiagramAut_indexEquiv (hσ : σ ∈ t.diagramSymmetry) :
     (rationalDiagramAut ht hσ).indexEquiv = diagramRootPerm ht hσ := by
   rw [diagramRootPerm]
@@ -132,8 +142,8 @@ numbering of the simple roots. -/
 
 /-! ## The coordinates are permuted by the node permutation -/
 
-/-- The weight map of the rational automorphism is precomposition with `σ⁻¹`, so it permutes the
-fundamental weights, the standard basis of the character lattice, by `σ`. -/
+/-- The weight map of the rational automorphism is precomposition with $`\sigma^{-1}`, so it
+permutes the fundamental weights, the standard basis of the character lattice, by {lean}`σ`. -/
 @[simp] theorem rationalDiagramAut_weightMap (hσ : σ ∈ t.diagramSymmetry) :
     (rationalDiagramAut ht hσ).toHom.weightMap =
       (LinearEquiv.funCongrLeft ℚ ℚ σ.symm).toLinearMap := by
@@ -147,7 +157,7 @@ fundamental weights, the standard basis of the character lattice, by `σ`. -/
     root_rationalRootSystem, root_simpleIndex]
   exact congrArg _ (by simpa using mem_diagramSymmetry_iff.mp hσ i (σ.symm k))
 
-/-- **Every root of the pinned datum has its fundamental-weight coordinates permuted** by a symmetry
+/-- *Every root of the pinned datum has its fundamental-weight coordinates permuted* by a symmetry
 of the Cartan matrix. -/
 @[simp] theorem root_diagramRootPerm (hσ : σ ∈ t.diagramSymmetry) (k : Fin t.numRoots) :
     (t.simplyConnectedRootDatum ht).root (diagramRootPerm ht hσ k) =
@@ -161,7 +171,7 @@ of the Cartan matrix. -/
     root_rationalRootSystem] at this
   exact_mod_cast this.symm
 
-/-- **The sum of two roots exchanged by a diagram symmetry is fixed by it.** -/
+/-- *The sum of two roots exchanged by a diagram symmetry is fixed by it.* -/
 theorem diagramRootPerm_eq_self_of_root_eq_add (hσ : σ ∈ t.diagramSymmetry)
     {α β γ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -176,10 +186,10 @@ theorem diagramRootPerm_eq_self_of_root_eq_add (hσ : σ ∈ t.diagramSymmetry)
     simpa only [root_diagramRootPerm, Pi.add_apply] using congrFun hγ (σ.symm j)
   rw [hadd, hα, hβ, hγ, add_comm]
 
-/-- The *inverse* of the coweight equivalence of the rational automorphism is precomposition with
-`σ⁻¹`, so it permutes the simple coroots, the standard basis of the cocharacter lattice, by `σ`.
-It is this inverse, and not the coweight map itself, which carries a coroot to the coroot of the
-permuted index. -/
+/-- The _inverse_ of the coweight equivalence of the rational automorphism is precomposition with
+$`\sigma^{-1}`, so it permutes the simple coroots, the standard basis of the cocharacter lattice, by
+{lean}`σ`. It is this inverse, and not the coweight map itself, which carries a coroot to the coroot
+of the permuted index. -/
 @[simp] theorem rationalDiagramAut_coweightEquiv_symm (hσ : σ ∈ t.diagramSymmetry) :
     (RootPairing.Equiv.coweightEquiv (rationalDiagramAut ht hσ)).symm =
       LinearEquiv.funCongrLeft ℚ ℚ σ.symm := by
@@ -204,8 +214,8 @@ permuted index. -/
   · have h' : ¬ (σ.symm k = i) := fun hc => h (by rw [← hc, Equiv.apply_symm_apply])
     simp [h, h']
 
-/-- The coweight map of the rational automorphism is precomposition with `σ`, the transpose of the
-weight map, so it permutes the simple coroots by `σ⁻¹`. -/
+/-- The coweight map of the rational automorphism is precomposition with {lean}`σ`, the transpose of
+the weight map, so it permutes the simple coroots by $`\sigma^{-1}`. -/
 @[simp] theorem rationalDiagramAut_coweightMap (hσ : σ ∈ t.diagramSymmetry) :
     (rationalDiagramAut ht hσ).toHom.coweightMap =
       (LinearEquiv.funCongrLeft ℚ ℚ σ).toLinearMap := by
@@ -217,7 +227,7 @@ weight map, so it permutes the simple coroots by `σ⁻¹`. -/
   ext j
   simp
 
-/-- **Every coroot of the pinned datum has its simple-coroot coordinates permuted** by a symmetry of
+/-- *Every coroot of the pinned datum has its simple-coroot coordinates permuted* by a symmetry of
 the Cartan matrix. -/
 @[simp] theorem coroot_diagramRootPerm (hσ : σ ∈ t.diagramSymmetry) (k : Fin t.numRoots) :
     (t.simplyConnectedRootDatum ht).coroot (diagramRootPerm ht hσ k) =
@@ -257,7 +267,7 @@ private theorem funCongrLeft_dualMap_comp_toPerfPair :
     (Finset.sum_congr rfl fun i _ => by rw [Equiv.symm_apply_apply])
 
 /-- The permutation of the fundamental-weight coordinates carries the root enumeration along
-`TauCeti.DynkinType.diagramRootPerm`. -/
+{name}`TauCeti.DynkinType.diagramRootPerm`. -/
 private theorem funCongrLeft_comp_root (hσ : σ ∈ t.diagramSymmetry) :
     ⇑(LinearEquiv.funCongrLeft ℤ ℤ σ.symm).toLinearMap ∘ (t.simplyConnectedRootDatum ht).root =
       (t.simplyConnectedRootDatum ht).root ∘ diagramRootPerm ht hσ := by
@@ -266,7 +276,7 @@ private theorem funCongrLeft_comp_root (hσ : σ ∈ t.diagramSymmetry) :
     LinearMap.funLeft_apply] using congrFun (root_diagramRootPerm ht hσ k) j |>.symm
 
 /-- The permutation of the simple-coroot coordinates carries the coroot enumeration along the
-inverse of `TauCeti.DynkinType.diagramRootPerm`. -/
+inverse of {name}`TauCeti.DynkinType.diagramRootPerm`. -/
 private theorem funCongrLeft_comp_coroot (hσ : σ ∈ t.diagramSymmetry) :
     ⇑(LinearEquiv.funCongrLeft ℤ ℤ σ).toLinearMap ∘ (t.simplyConnectedRootDatum ht).coroot =
       (t.simplyConnectedRootDatum ht).coroot ∘ (diagramRootPerm ht hσ).symm := by
@@ -276,10 +286,10 @@ private theorem funCongrLeft_comp_coroot (hσ : σ ∈ t.diagramSymmetry) :
   simpa only [Function.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.funCongrLeft_apply,
     LinearMap.funLeft_apply] using h
 
-/-- **The diagram automorphism of the pinned simply connected root datum** attached to a symmetry of
+/-- *The diagram automorphism of the pinned simply connected root datum* attached to a symmetry of
 the Bourbaki-numbered Cartan matrix. Both lattice maps are precompositions, the character one with
-`σ⁻¹` and the cocharacter one, its transpose, with `σ`, and the root enumeration is permuted by
-`TauCeti.DynkinType.diagramRootPerm`. -/
+$`\sigma^{-1}` and the cocharacter one, its transpose, with {lean}`σ`, and the root enumeration is
+permuted by {name}`TauCeti.DynkinType.diagramRootPerm`. -/
 def diagramAut (hσ : σ ∈ t.diagramSymmetry) :
     (t.simplyConnectedRootDatum ht).Aut where
   weightMap := (LinearEquiv.funCongrLeft ℤ ℤ σ.symm).toLinearMap
@@ -292,19 +302,19 @@ def diagramAut (hσ : σ ∈ t.diagramSymmetry) :
   bijective_coweightMap := (LinearEquiv.funCongrLeft ℤ ℤ σ).bijective
 
 /-- The diagram automorphism acts on the root enumeration by
-`TauCeti.DynkinType.diagramRootPerm`. -/
+{name}`TauCeti.DynkinType.diagramRootPerm`. -/
 @[simp] theorem diagramAut_indexEquiv (hσ : σ ∈ t.diagramSymmetry) :
     (diagramAut ht hσ).indexEquiv = diagramRootPerm ht hσ :=
   (rfl)
 
-/-- The weight map of the diagram automorphism is precomposition with `σ⁻¹`, so it permutes the
-fundamental weights, the standard basis of the character lattice, by `σ`. -/
+/-- The weight map of the diagram automorphism is precomposition with $`\sigma^{-1}`, so it permutes
+the fundamental weights, the standard basis of the character lattice, by {lean}`σ`. -/
 @[simp] theorem diagramAut_weightMap (hσ : σ ∈ t.diagramSymmetry) :
     (diagramAut ht hσ).toHom.weightMap = (LinearEquiv.funCongrLeft ℤ ℤ σ.symm).toLinearMap :=
   (rfl)
 
-/-- The coweight map of the diagram automorphism is precomposition with `σ`, the transpose of the
-weight map, so it permutes the simple coroots by `σ⁻¹`. -/
+/-- The coweight map of the diagram automorphism is precomposition with {lean}`σ`, the transpose of
+the weight map, so it permutes the simple coroots by $`\sigma^{-1}`. -/
 @[simp] theorem diagramAut_coweightMap (hσ : σ ∈ t.diagramSymmetry) :
     (diagramAut ht hσ).toHom.coweightMap = (LinearEquiv.funCongrLeft ℤ ℤ σ).toLinearMap :=
   (rfl)
@@ -352,7 +362,7 @@ theorem diagramAut_coweightEquiv_symm_coroot (hσ : σ ∈ t.diagramSymmetry) (j
   rw [LinearEquiv.apply_symm_apply, diagramAut_coweightEquiv_coroot,
     Equiv.symm_apply_apply]
 
-/-- **An automorphism of the pinned datum is the diagram automorphism as soon as its weight map is**
+/-- *An automorphism of the pinned datum is the diagram automorphism as soon as its weight map is*
 the coordinate permutation, since an automorphism of a root pairing is determined by that map. -/
 theorem eq_diagramAut {g : (t.simplyConnectedRootDatum ht).Aut} (hσ : σ ∈ t.diagramSymmetry)
     (hg : g.toHom.weightMap = (LinearEquiv.funCongrLeft ℤ ℤ σ.symm).toLinearMap) :
@@ -400,7 +410,7 @@ particular, the construction is faithful on diagram symmetries. -/
   simp [RootPairing.Equiv.mul_eq_comp, Equiv.Perm.mul_def]
 
 /-- The induced permutation of the root enumeration is the index component of the diagram
-automorphism, so it inherits multiplicativity from `TauCeti.DynkinType.diagramAut_mul`. -/
+automorphism, so it inherits multiplicativity from {name}`TauCeti.DynkinType.diagramAut_mul`. -/
 @[simp] theorem diagramRootPerm_mul (hσ : σ ∈ t.diagramSymmetry) (hτ : τ ∈ t.diagramSymmetry) :
     diagramRootPerm ht (t.diagramSymmetry.mul_mem hσ hτ) =
       diagramRootPerm ht hσ * diagramRootPerm ht hτ := by
@@ -416,7 +426,7 @@ automorphism, so it inherits multiplicativity from `TauCeti.DynkinType.diagramAu
   rw [map_one] at h
   exact h
 
-/-- **The diagram automorphisms of the pinned datum, as a homomorphism** out of the symmetry group
+/-- *The diagram automorphisms of the pinned datum, as a homomorphism* out of the symmetry group
 of the Bourbaki-numbered Cartan matrix. This is what converts a relation satisfied by a node
 permutation into the same relation for the automorphism it induces. -/
 def diagramAutHom : t.diagramSymmetry →* (t.simplyConnectedRootDatum ht).Aut where
@@ -444,7 +454,8 @@ of the induced permutation. -/
   -- (`diagramAut_indexEquiv`). So `h` is the claim once these two definitions are unfolded.
   exact h
 
-/-- The root permutation of a diagram symmetry `σ` with `σ ^ n = 1` has `n`-th power one. -/
+/-- The root permutation of a diagram symmetry {lean}`σ` with $`\sigma^n = 1` has {lean}`n`-th power
+one. -/
 theorem diagramRootPerm_pow_eq_one (hσ : σ ∈ t.diagramSymmetry) {n : ℕ} (hn : σ ^ n = 1) :
     diagramRootPerm ht hσ ^ n = 1 := by
   have aux {τ : Equiv.Perm (Fin t.rank)} (hτ : τ ∈ t.diagramSymmetry) (h : τ = 1) :
@@ -461,15 +472,15 @@ automorphism. -/
   map_inv (diagramAutHom ht) ⟨σ, hσ⟩
 
 /-- The weight map of the inverse diagram automorphism is precomposition with the node permutation
-itself, so it permutes the fundamental weights by `σ⁻¹`. This is the pullback of characters along a
-pinned automorphism moving the simple root subgroups by `σ`. -/
+itself, so it permutes the fundamental weights by $`\sigma^{-1}`. This is the pullback of characters
+along a pinned automorphism moving the simple root subgroups by {lean}`σ`. -/
 @[simp] theorem diagramAut_inv_weightMap (hσ : σ ∈ t.diagramSymmetry) :
     (diagramAut ht hσ)⁻¹.toHom.weightMap = (LinearEquiv.funCongrLeft ℤ ℤ σ).toLinearMap := by
   rw [← diagramAut_inv, diagramAut_weightMap, Equiv.Perm.inv_def, Equiv.symm_symm]
 
-/-- **A node permutation of finite order induces an automorphism satisfying the same relation.**
-This is the source of `γ ^ 2 = 1` for the order-two diagram symmetries of `Aₙ`, `Dₙ` and `E₆`, and
-of `γ ^ 3 = 1` for the triality of `D₄`. -/
+/-- *A node permutation of finite order induces an automorphism satisfying the same relation.* This
+is the source of $`\gamma^2 = 1` for the order-two diagram symmetries of $`A_n`, $`D_n` and $`E_6`,
+and of $`\gamma^3 = 1` for the triality of $`D_4`. -/
 theorem diagramAut_pow_eq_one (hσ : σ ∈ t.diagramSymmetry) {n : ℕ} (hn : σ ^ n = 1) :
     diagramAut ht hσ ^ n = 1 := by
   have h : (⟨σ, hσ⟩ : t.diagramSymmetry) ^ n = 1 := Subtype.ext (by simpa using hn)

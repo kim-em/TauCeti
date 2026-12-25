@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Lagrangian
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Hyperbolic
 
+set_option doc.verso true
+
 /-!
 # Lagrangians and complete hyperbolic splittings
 
@@ -17,15 +19,16 @@ More precisely, any prescribed basis of the Lagrangian extends to a complete hyp
 the resulting isometry from a hyperbolic space sends its first coordinate vectors to that basis.
 The ambient space need not be assumed finite-dimensional.
 
-Complete splittings are expressed using the existing `SignedHermitianSpace.IsometryEquiv`
-rather than a second bundle of frames. The coordinate characterization identifies a Lagrangian
-with the vectors whose second hyperbolic coordinate vanishes. These coordinates are the
-algebraic input for parabolic subgroups and zero terms of theta functions.
+Complete splittings are expressed using the existing
+{name (full := TauCeti.SignedHermitianSpace.IsometryEquiv)}`SignedHermitianSpace.IsometryEquiv`
+rather than a second bundle of frames. The coordinate characterization identifies a Lagrangian with
+the vectors whose second hyperbolic coordinate vanishes. These coordinates are the algebraic input
+for parabolic subgroups and zero terms of theta functions.
 
 The construction extends the prescribed basis using
-`SignedHermitianSpace.exists_isHyperbolicFrame`. Subtracting the component dual to the first
-frame leaves a vector orthogonal to that frame, hence in the Lagrangian and in its span.
-No choice of a second basis of the Lagrangian is required.
+{name (full := TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame)}`SignedHermitianSpace.exists_isHyperbolicFrame`.
+Subtracting the component dual to the first frame leaves a vector orthogonal to that frame, hence in
+the Lagrangian and in its span. No choice of a second basis of the Lagrangian is required.
 -/
 
 public noncomputable section
@@ -196,8 +199,8 @@ theorem isLagrangian_iff_exists_isometryEquiv [FiniteDimensional K U]
 
 end Field
 
-/-- For a hermitian, left-separating matrix `A`, the Lagrangians of the hermitian space `ofMatrix A`
-are the Lagrangians of the matrix `A`. -/
+/-- For a hermitian, left-separating matrix {lean}`A`, the Lagrangians of the hermitian space
+{lean}`ofMatrix A` are the Lagrangians of the matrix {lean}`A`. -/
 theorem _root_.Matrix.IsHermitian.isLagrangian_ofMatrix_iff {K n : Type*} [CommRing K] [StarRing K]
     [Fintype n] [DecidableEq n] {A : Matrix n n K} (hA : A.IsHermitian) (hSep : A.SeparatingLeft)
     {L : Submodule K (n → K)} : (ofMatrix A hA hSep).IsLagrangian L ↔ A.IsLagrangian L := by

@@ -7,23 +7,26 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 public import TauCeti.LinearAlgebra.RootSystem.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special and extraspecial pairs of roots
 
-Fix a base `b` of a reduced crystallographic root pairing together with a linear order on the root
-indices that is *additive*: adding a positive root to a positive root moves an index strictly
-upwards. A **special pair** is a pair of positive roots `α ≺ β` whose sum is again a root, and a
-special pair is **extraspecial** when its first member is as small as possible among the special
-pairs with the same sum.
+Fix a base $`b` of a reduced crystallographic root pairing together with a linear order on the root
+indices that is _additive_: adding a positive root to a positive root moves an index strictly
+upwards. A *special pair* is a pair of positive roots $`\alpha \prec \beta` whose sum is again a
+root, and a special pair is *extraspecial* when its first member is as small as possible among the
+special pairs with the same sum.
 
 The point of the notion is the enumeration proved here: a positive root is the sum of an
-extraspecial pair exactly when it is not simple, and that pair is then unique. Carter's
-construction of a Chevalley basis chooses the sign of one structure constant `N(α, β)` for each
+extraspecial pair exactly when it is not simple, and that pair is then unique. Carter's construction
+of a Chevalley basis chooses the sign of one structure constant $`N(\alpha, \beta)` for each
 extraspecial pair and determines every remaining structure constant by recursion over the sum
-`α + β`, which is why the two members of the pair lying strictly below their sum is recorded here
-beside the enumeration. Counting the pairs, there are `|Φ⁺| - ℓ` of them, one for each non-simple
-positive root.
+$`\alpha + \beta`, which is why the two members of the pair lying strictly below their sum is
+recorded here beside the enumeration. Counting the pairs, there are $`|\Phi^+| - \mathcal{l}` of
+them, one for each non-simple positive root.
 
 Additivity of the order is used only for those strict inequalities: existence and uniqueness of the
 extraspecial pair with a prescribed sum hold for an arbitrary linear order on the indices, and are
@@ -31,43 +34,46 @@ stated that way.
 
 ## Main definitions
 
-* `TauCeti.IsAdditiveRootOrder`: a linear order on root indices that increases strictly when a
-  positive root is added to a positive root.
-* `TauCeti.IsSpecialPair`: an ordered pair of positive roots whose sum is a root.
-* `TauCeti.IsExtraspecialPair`: a special pair whose first member is smallest among the special
-  pairs with the same sum.
-* `TauCeti.extraspecialPairs`: the set of all extraspecial pairs.
+* {forward}`TauCeti.IsAdditiveRootOrder`: a linear order on root indices that increases strictly
+  when a positive root is added to a positive root.
+* {forward}`TauCeti.IsSpecialPair`: an ordered pair of positive roots whose sum is a root.
+* {forward}`TauCeti.IsExtraspecialPair`: a special pair whose first member is smallest among the
+  special pairs with the same sum.
+* {forward}`TauCeti.extraspecialPairs`: the set of all extraspecial pairs.
 
 ## Main results
 
-* `TauCeti.exists_isAdditiveRootOrder`: additive orders exist, so the hypothesis is not vacuous.
-  Ordering by height and breaking ties arbitrarily is one.
-* `TauCeti.exists_isSpecialPair_root_eq_add`: a positive root that is not simple is the sum of a
-  special pair.
-* `TauCeti.existsUnique_isExtraspecialPair`: a positive root that is not simple is the sum of
-  exactly one extraspecial pair.
-* `TauCeti.exists_isExtraspecialPair_lt`: in an additive order both members of that pair lie
-  strictly below the sum, which is the recursion step Carter's construction runs on.
-* `TauCeti.IsExtraspecialPair.le_of_isPos`: the first member of an extraspecial pair is smallest
-  among the first members of *all* decompositions of its sum into two positive roots, ordered or
-  not.
-* `TauCeti.ncard_extraspecialPairs`: there are `|Φ⁺| - ℓ` extraspecial pairs.
+* {forward}`TauCeti.exists_isAdditiveRootOrder`: additive orders exist, so the hypothesis is not
+  vacuous. Ordering by height and breaking ties arbitrarily is one.
+* {forward}`TauCeti.exists_isSpecialPair_root_eq_add`: a positive root that is not simple is the sum
+  of a special pair.
+* {forward}`TauCeti.existsUnique_isExtraspecialPair`: a positive root that is not simple is the sum
+  of exactly one extraspecial pair.
+* {forward}`TauCeti.exists_isExtraspecialPair_lt`: in an additive order both members of that pair
+  lie strictly below the sum, which is the recursion step Carter's construction runs on.
+* {forward}`TauCeti.IsExtraspecialPair.le_of_isPos`: the first member of an extraspecial pair is
+  smallest among the first members of _all_ decompositions of its sum into two positive roots,
+  ordered or not.
+* {forward}`TauCeti.ncard_extraspecialPairs`: there are $`|\Phi^+| - \mathcal{l}` extraspecial
+  pairs.
 
 ## Implementation notes
 
-Chevalley's construction builds the split reductive group scheme over `ℤ` from a Chevalley basis and
-the Kostant `ℤ`-form of the enveloping algebra; the group scheme itself is not formalised here.
-`TauCeti.IsChevalleySystem` of `TauCeti/Algebra/Lie/Weights/Chevalley/System.lean` is that Chevalley
-basis, carried as a hypothesis, and
-`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem` of
-`TauCeti/Algebra/Lie/Weights/Chevalley/Involution.lean` reduces producing one to normalising the
-structure constants to `±(p + 1)`. Carter's §4.2 performs that normalisation by recursion over the
-extraspecial pairs enumerated here.
+Chevalley's construction builds the split reductive group scheme over $`\mathbb{Z}` from a Chevalley
+basis and the Kostant $`\mathbb{Z}`-form of the enveloping algebra; the group scheme itself is not
+formalised here.
+{name (scope := "TauCeti.Algebra.Lie.Weights.Chevalley.System")}`TauCeti.IsChevalleySystem` of
+{module -checked}`TauCeti.Algebra.Lie.Weights.Chevalley.System` is that Chevalley basis, carried as
+a hypothesis, and
+{name (scope := "TauCeti.Algebra.Lie.Weights.Chevalley.Involution")}`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem`
+of {module -checked}`TauCeti.Algebra.Lie.Weights.Chevalley.Involution` reduces producing one to
+normalising the structure constants to $`\pm(p + 1)`. Carter's §4.2 performs that normalisation by
+recursion over the extraspecial pairs enumerated here.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
 -/
 
 public section
@@ -82,13 +88,14 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [CharZero R] (P : RootPairing ι R M N)
 
-/-- A linear order on the root index type is an **additive root order** for a base `b` when adding
-a positive root to a positive root strictly increases the index: if `α` and `β` are positive roots
-whose sum `γ` is again a root, then the index of `α` lies strictly below the index of `γ`.
+/-- A linear order on the root index type is an *additive root order* for a base {lean}`b` when
+adding a positive root to a positive root strictly increases the index: if $`\alpha` and $`\beta`
+are positive roots whose sum $`\gamma` is again a root, then the index of $`\alpha` lies strictly
+below the index of $`\gamma`.
 
 Carter orders the roots by a linear functional that is positive on the positive roots, which is
 additive in this sense. Only this consequence of that choice is used below, so it is the hypothesis
-carried here; `TauCeti.exists_isAdditiveRootOrder` shows that such orders exist. -/
+carried here; {forward}`TauCeti.exists_isAdditiveRootOrder` shows that such orders exist. -/
 structure IsAdditiveRootOrder [l : LinearOrder ι] (b : P.Base) : Prop where
   /-- Adding a positive root to a positive root strictly increases the index. -/
   lt_of_root_eq_add {i j k : ι} (hi : b.IsPos i) (hj : b.IsPos j)
@@ -96,11 +103,11 @@ structure IsAdditiveRootOrder [l : LinearOrder ι] (b : P.Base) : Prop where
 
 variable {P}
 
-/-- **Additive root orders exist.** Ordering the indices by the height of their root and breaking
+/-- *Additive root orders exist.* Ordering the indices by the height of their root and breaking
 ties by an arbitrary well-order gives one: heights add, and a positive root has height at least one.
 
-The order is passed to `TauCeti.IsAdditiveRootOrder` as an explicit argument here, because it is
-the object asserted to exist rather than an instance available in the context. -/
+The order is passed to {name}`TauCeti.IsAdditiveRootOrder` as an explicit argument here, because it
+is the object asserted to exist rather than an instance available in the context. -/
 theorem exists_isAdditiveRootOrder (b : P.Base) :
     ∃ l : LinearOrder ι, @IsAdditiveRootOrder ι R M N _ _ _ _ _ _ P l b := by
   let f : ι → Ordinal := Ordinal.typein WellOrderingRel
@@ -120,8 +127,8 @@ section Pairs
 
 variable (P) [LinearOrder ι] (b : P.Base)
 
-/-- A **special pair** for a base `b` and a linear order on the root indices is a pair of positive
-roots, the first strictly below the second, whose sum is again a root. -/
+/-- A *special pair* for a base {lean}`b` and a linear order on the root indices is a pair of
+positive roots, the first strictly below the second, whose sum is again a root. -/
 structure IsSpecialPair (i j : ι) : Prop where
   /-- The first root of a special pair is positive. -/
   isPos_left : b.IsPos i
@@ -132,7 +139,7 @@ structure IsSpecialPair (i j : ι) : Prop where
   /-- The sum of the two roots of a special pair is again a root. -/
   add_mem_range : P.root i + P.root j ∈ range P.root
 
-/-- A special pair is **extraspecial** when its first root is smallest, in the chosen order, among
+/-- A special pair is *extraspecial* when its first root is smallest, in the chosen order, among
 the first roots of all the special pairs with the same sum. -/
 structure IsExtraspecialPair (i j : ι) : Prop extends IsSpecialPair P b i j where
   /-- No special pair with the same sum has a smaller first root. -/
@@ -191,7 +198,7 @@ namespace IsExtraspecialPair
 
 variable {i j i' j' : ι}
 
-/-- The first root of an extraspecial pair is smallest among the first roots of *all* the
+/-- The first root of an extraspecial pair is smallest among the first roots of _all_ the
 decompositions of its sum into two positive roots, ordered or not. -/
 theorem le_of_isPos (h : IsExtraspecialPair P b i j) (hi' : b.IsPos i') (hj' : b.IsPos j')
     (hsum : P.root i' + P.root j' = P.root i + P.root j) : i ≤ i' := by
@@ -201,7 +208,7 @@ theorem le_of_isPos (h : IsExtraspecialPair P b i j) (hi' : b.IsPos i') (hj' : b
   · exact (h.le_left j' i' hs (by rw [← hsum]; abel)).trans hs.lt.le
 
 omit [IsDomain R] [P.IsReduced] in
-/-- **An extraspecial pair is determined by its sum.** -/
+/-- *An extraspecial pair is determined by its sum.* -/
 theorem eq_of_root_add_eq (h : IsExtraspecialPair P b i j) (h' : IsExtraspecialPair P b i' j')
     (hsum : P.root i' + P.root j' = P.root i + P.root j) : i' = i ∧ j' = j := by
   have hii : i' = i :=
@@ -214,7 +221,7 @@ end IsExtraspecialPair
 
 variable [Finite ι] [P.IsCrystallographic]
 
-/-- **A positive root that is not simple is the sum of a special pair.** -/
+/-- *A positive root that is not simple is the sum of a special pair.* -/
 theorem exists_isSpecialPair_root_eq_add {k : ι} (hk : b.IsPos k) (hk' : k ∉ b.support) :
     ∃ i j, IsSpecialPair P b i j ∧ P.root k = P.root i + P.root j := by
   obtain ⟨j, hj, m, hm, hmj⟩ := exists_isPos_root_eq_add_of_notMem_support hk hk'
@@ -222,7 +229,7 @@ theorem exists_isSpecialPair_root_eq_add {k : ι} (hk : b.IsPos k) (hk' : k ∉ 
   · exact ⟨m, j, h, hmj⟩
   · exact ⟨j, m, h, by rw [hmj]; abel⟩
 
-/-- **A positive root that is not simple is the sum of an extraspecial pair.** The pair is found by
+/-- *A positive root that is not simple is the sum of an extraspecial pair.* The pair is found by
 minimising the first member over the special pairs with the prescribed sum. -/
 theorem exists_isExtraspecialPair {k : ι} (hk : b.IsPos k) (hk' : k ∉ b.support) :
     ∃ i j, IsExtraspecialPair P b i j ∧ P.root k = P.root i + P.root j := by
@@ -234,7 +241,7 @@ theorem exists_isExtraspecialPair {k : ι} (hk : b.IsPos k) (hk' : k ∉ b.suppo
   obtain ⟨j, hij, hsum⟩ := hiS
   exact ⟨i, j, ⟨hij, fun i' j' hs hsum' ↦ hmin i' ⟨j', hs, hsum.trans hsum'.symm⟩⟩, hsum⟩
 
-/-- **A positive root that is not simple is the sum of exactly one extraspecial pair.** -/
+/-- *A positive root that is not simple is the sum of exactly one extraspecial pair.* -/
 theorem existsUnique_isExtraspecialPair {k : ι} (hk : b.IsPos k) (hk' : k ∉ b.support) :
     ∃! p : ι × ι, IsExtraspecialPair P b p.1 p.2 ∧ P.root k = P.root p.1 + P.root p.2 := by
   obtain ⟨i, j, h, hsum⟩ := exists_isExtraspecialPair hk hk'
@@ -243,7 +250,7 @@ theorem existsUnique_isExtraspecialPair {k : ι} (hk : b.IsPos k) (hk' : k ∉ b
   obtain ⟨rfl, rfl⟩ := h.eq_of_root_add_eq h' (hsum'.symm.trans hsum)
   rfl
 
-/-- **The recursion step behind Carter's construction of a Chevalley basis.** In an additive order a
+/-- *The recursion step behind Carter's construction of a Chevalley basis.* In an additive order a
 positive root that is not simple is the sum of a unique extraspecial pair, and both members of that
 pair lie strictly below it. A structure constant attached to a root can therefore be defined by
 recursion along the order, with the extraspecial pairs carrying the free sign choices. -/
@@ -270,7 +277,7 @@ theorem mem_extraspecialPairs (b : P.Base) {p : ι × ι} :
 
 variable [Finite ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- **Extraspecial pairs biject with the non-simple positive roots**, by taking the sum. -/
+/-- *Extraspecial pairs biject with the non-simple positive roots*, by taking the sum. -/
 theorem bijOn_add_extraspecialPairs :
     Set.BijOn (fun p : ι × ι ↦ P.root p.1 + P.root p.2) (extraspecialPairs P b)
       (P.root '' (posRoots P b \ (b.support : Set ι))) := by
@@ -288,7 +295,8 @@ theorem bijOn_add_extraspecialPairs :
       exists_isExtraspecialPair ((mem_posRoots P b k).mp hk) (by simpa using hk')
     exact ⟨(i, j), h, hsum.symm⟩
 
-/-- **There are `|Φ⁺| - ℓ` extraspecial pairs**, one for each positive root that is not simple. -/
+/-- *There are $`|\Phi^+| - \mathcal{l}` extraspecial pairs*, one for each positive root that is not
+simple. -/
 theorem ncard_extraspecialPairs :
     (extraspecialPairs P b).ncard = (posRoots P b).ncard - b.support.card := by
   have hbij := bijOn_add_extraspecialPairs b

@@ -8,16 +8,20 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.BasedAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram automorphisms preserve the positive roots
 
-A symmetry `σ` of the Bourbaki-numbered Dynkin diagram of a valid `TauCeti.DynkinType` induces the
-automorphism `TauCeti.DynkinType.rationalDiagramAut` of the rational root system, which carries
-the simple root at node `i` to the simple root at node `σ i`. It therefore fixes the pinned base
-`TauCeti.DynkinType.rationalBase`, so it is a based automorphism in the sense of
-`RootPairing.Base.basedAut`, and the induced permutation `TauCeti.DynkinType.diagramRootPerm` of
-the root enumeration maps the positive roots of that base onto themselves.
+A symmetry $`\sigma` of the Bourbaki-numbered Dynkin diagram of a valid {name}`TauCeti.DynkinType`
+induces the automorphism {name}`TauCeti.DynkinType.rationalDiagramAut` of the rational root system,
+which carries the simple root at node $`i` to the simple root at node $`\sigma i`. It therefore
+fixes the pinned base {name}`TauCeti.DynkinType.rationalBase`, so it is a based automorphism in the
+sense of {name}`RootPairing.Base.basedAut`, and the induced permutation
+{name}`TauCeti.DynkinType.diagramRootPerm` of the root enumeration maps the positive roots of that
+base onto themselves.
 
 This is the root-datum fact behind the statement that a graph automorphism of a Chevalley group
 carries positive root subgroups to positive root subgroups, and so preserves the Borel subgroup as
@@ -25,17 +29,18 @@ well as the torus.
 
 ## Main results
 
-* `TauCeti.DynkinType.rationalDiagramAut_mem_basedAut`: the rational diagram automorphism fixes
-  the pinned base.
-* `TauCeti.DynkinType.image_diagramRootPerm_posRoots`: the induced permutation of the roots maps
-  the positive roots onto themselves.
-* `TauCeti.DynkinType.diagramRootPerm_mem_posRoots_iff` and
-  `TauCeti.DynkinType.isPos_diagramRootPerm_iff`: a root is positive exactly when its image is.
+* {forward}`TauCeti.DynkinType.rationalDiagramAut_mem_basedAut`: the rational diagram automorphism
+  fixes the pinned base.
+* {forward}`TauCeti.DynkinType.image_diagramRootPerm_posRoots`: the induced permutation of the roots
+  maps the positive roots onto themselves.
+* {forward}`TauCeti.DynkinType.diagramRootPerm_mem_posRoots_iff` and
+  {forward}`TauCeti.DynkinType.isPos_diagramRootPerm_iff`: a root is positive exactly when its image
+  is.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
 -/
 
 public section
@@ -45,8 +50,8 @@ namespace TauCeti.DynkinType
 variable {t : DynkinType} (ht : t.Valid) {σ : Equiv.Perm (Fin t.rank)}
   (hσ : σ ∈ t.diagramSymmetry)
 
-/-- **A diagram automorphism fixes the pinned base**: it carries the simple root at node `i` to
-the simple root at node `σ i`, so it is a based automorphism of the rational root system. -/
+/-- *A diagram automorphism fixes the pinned base*: it carries the simple root at node $`i` to
+the simple root at node $`\sigma i`, so it is a based automorphism of the rational root system. -/
 theorem rationalDiagramAut_mem_basedAut :
     rationalDiagramAut ht hσ ∈ (t.rationalBase ht).basedAut := by
   refine RootPairing.Base.mem_basedAut_iff_forall_mem_support.mpr fun k hk => ?_
@@ -55,7 +60,7 @@ theorem rationalDiagramAut_mem_basedAut :
   rw [hk', rationalDiagramAut_indexEquiv, diagramRootPerm_simpleIndex]
   exact simpleIndex_mem_support (σ i)
 
-/-- **A diagram automorphism permutes the positive roots**: the induced permutation of the root
+/-- *A diagram automorphism permutes the positive roots*: the induced permutation of the root
 enumeration maps the positive roots of the pinned base onto themselves. -/
 @[simp] theorem image_diagramRootPerm_posRoots :
     diagramRootPerm ht hσ '' posRoots (t.rationalRootSystem ht) (t.rationalBase ht) =

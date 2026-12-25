@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.GeckConstruction.Symmetry
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram symmetries of the pinned Geck lattice
@@ -21,10 +24,10 @@ pinned data and proves the two facts needed by the Chevalley--Demazure group-sch
 * it intertwines the represented simple raising and lowering generators.
 
 The first point is not a consequence of an abstract root-datum isomorphism: the group-scheme
-construction acts on the concrete lattice `TauCeti.DynkinType.geckCoordinateLattice`. Here it is
-proved directly from the integer-coordinate characterization of that lattice. The second point is
+construction acts on the concrete lattice {name}`TauCeti.DynkinType.geckCoordinateLattice`. Here it
+is proved directly from the integer-coordinate characterization of that lattice. The second point is
 the representation-level pinning equation which can be passed to
-`TauCeti.UniversalEnvelopingAlgebra.kostantGeneratedNumberedSymmetryIso`.
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Generated.NumberedSymmetry")}`TauCeti.UniversalEnvelopingAlgebra.kostantGeneratedNumberedSymmetryIso`.
 
 The weight equation in this file also records how the same coordinate permutation normalizes the
 represented split torus. It is the remaining input for extending the root-generated symmetry to
@@ -32,35 +35,35 @@ the toral carrier.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.geckDiagramIndexEquiv`: the coordinate permutation of the pinned Geck
+* {forward}`TauCeti.DynkinType.geckDiagramIndexEquiv`: the coordinate permutation of the pinned Geck
   module.
-* `TauCeti.DynkinType.geckDiagramModuleEquiv`: the resulting rational linear equivalence.
-* `TauCeti.DynkinType.geckDiagramFinPerm`: the same coordinate permutation in the finite-ordinal
-  indexing used by the group-scheme construction.
-* `TauCeti.DynkinType.diagramRootGeneratorPerm`: the induced permutation of the simple raising and
-  lowering indices.
+* {forward}`TauCeti.DynkinType.geckDiagramModuleEquiv`: the resulting rational linear equivalence.
+* {forward}`TauCeti.DynkinType.geckDiagramFinPerm`: the same coordinate permutation in the
+  finite-ordinal indexing used by the group-scheme construction.
+* {forward}`TauCeti.DynkinType.diagramRootGeneratorPerm`: the induced permutation of the simple
+  raising and lowering indices.
 
 ## Main results
 
-* `TauCeti.DynkinType.coe_geckDiagramBaseEquiv_apply`: the transported node permutation agrees with
-  the root permutation of the rational diagram automorphism on the base.
-* `TauCeti.DynkinType.geckDiagramModuleEquiv_mem_geckCoordinateLattice_iff`: the coordinate
+* {forward}`TauCeti.DynkinType.coe_geckDiagramBaseEquiv_apply`: the transported node permutation
+  agrees with the root permutation of the rational diagram automorphism on the base.
+* {forward}`TauCeti.DynkinType.geckDiagramModuleEquiv_mem_geckCoordinateLattice_iff`: the coordinate
   permutation preserves the pinned integral lattice in both directions.
-* `TauCeti.DynkinType.geckWeight_geckDiagramIndexEquiv`: the weights are permuted
+* {forward}`TauCeti.DynkinType.geckWeight_geckDiagramIndexEquiv`: the weights are permuted
   contragrediently.
-* `TauCeti.DynkinType.geckDiagramModuleEquiv_geckCoordinateBasisFin` and
-  `TauCeti.DynkinType.geckWeightFin_geckDiagramFinPerm`: the finite-ordinal basis and weight
-  equations consumed by the Kostant toral-closure symmetry construction.
-* `TauCeti.DynkinType.geckDiagramModuleEquiv_geckRepresentation_rootGenerator`: the defining
-  representation intertwines every numbered root generator with its permuted generator.
-* `TauCeti.DynkinType.geckDiagramIndexEquiv_pow_eq_one` and
-  `TauCeti.DynkinType.geckDiagramFinPerm_pow_eq_one`: the coordinate permutation satisfies every
-  order relation the node permutation satisfies.
+* {forward}`TauCeti.DynkinType.geckDiagramModuleEquiv_geckCoordinateBasisFin` and
+  {forward}`TauCeti.DynkinType.geckWeightFin_geckDiagramFinPerm`: the finite-ordinal basis and
+  weight equations consumed by the Kostant toral-closure symmetry construction.
+* {forward}`TauCeti.DynkinType.geckDiagramModuleEquiv_geckRepresentation_rootGenerator`: the
+  defining representation intertwines every numbered root generator with its permuted generator.
+* {forward}`TauCeti.DynkinType.geckDiagramIndexEquiv_pow_eq_one` and
+  {forward}`TauCeti.DynkinType.geckDiagramFinPerm_pow_eq_one`: the coordinate permutation satisfies
+  every order relation the node permutation satisfies.
 
 ## References
 
 The coordinate construction is due to M. Geck, *On the construction of semisimple Lie algebras
-and Chevalley groups*, Proc. Amer. Math. Soc. **145** (2017), 3233--3247. The passage from a pinned
+and Chevalley groups*, Proc. Amer. Math. Soc. *145* (2017), 3233--3247. The passage from a pinned
 diagram symmetry to a graph automorphism follows R. W. Carter, *Finite Groups of Lie Type:
 Conjugacy Classes and Complex Characters*, §1.15.
 
@@ -101,7 +104,7 @@ theorem coe_geckDiagramBaseEquiv_apply (hsigma : sigma ∈ t.diagramSymmetry)
 
 /-- The coordinate permutation of the pinned Geck module induced by a symmetry of its
 Bourbaki-numbered Dynkin diagram. It acts by the node permutation on the base-support coordinates
-and by `TauCeti.DynkinType.diagramRootPerm` on the root coordinates. -/
+and by {name}`TauCeti.DynkinType.diagramRootPerm` on the root coordinates. -/
 def geckDiagramIndexEquiv (hsigma : sigma ∈ t.diagramSymmetry) :
     t.GeckIndex ht ≃ t.GeckIndex ht :=
   (t.rationalDiagramAut ht hsigma).geckIndexEquiv (t.geckDiagramBaseEquiv ht sigma)
@@ -133,7 +136,7 @@ theorem geckDiagramIndexEquiv_apply_inr (hsigma : sigma ∈ t.diagramSymmetry)
       (t.geckDiagramBaseEquiv ht sigma) i
 
 /-- The rational linear equivalence of the pinned Geck module induced by a diagram symmetry. It is
-the permutation of coordinate functions along `TauCeti.DynkinType.geckDiagramIndexEquiv`. -/
+the permutation of coordinate functions along {name}`TauCeti.DynkinType.geckDiagramIndexEquiv`. -/
 def geckDiagramModuleEquiv (hsigma : sigma ∈ t.diagramSymmetry) :
     (t.GeckIndex ht → ℚ) ≃ₗ[ℚ] (t.GeckIndex ht → ℚ) :=
   (t.rationalDiagramAut ht hsigma).geckModuleEquiv (t.geckDiagramBaseEquiv ht sigma)
@@ -166,13 +169,13 @@ theorem geckDiagramModuleEquiv_single (hsigma : sigma ∈ t.diagramSymmetry)
     (t.rationalDiagramAut ht hsigma).geckModuleEquiv_single
       (t.geckDiagramBaseEquiv ht sigma) i r
 
-/-- **A diagram symmetry preserves the pinned integral Geck lattice.** Membership is equivalent in
+/-- *A diagram symmetry preserves the pinned integral Geck lattice.* Membership is equivalent in
 both directions because the symmetry merely permutes the integer-valued coordinates. This is the
 lattice-stability hypothesis used by the Kostant group-scheme symmetry construction.
 
-This is deliberately not a `simp` lemma: `TauCeti.DynkinType.mem_geckCoordinateLattice_iff` is
-itself `simp`, so both sides are unfolded into coordinate conditions before this statement could
-ever fire. -/
+This is deliberately not a {tactic}`simp` lemma:
+{name}`TauCeti.DynkinType.mem_geckCoordinateLattice_iff` is itself {tactic}`simp`, so both sides are
+unfolded into coordinate conditions before this statement could ever fire. -/
 theorem geckDiagramModuleEquiv_mem_geckCoordinateLattice_iff
     (hsigma : sigma ∈ t.diagramSymmetry) (v : t.GeckIndex ht → ℚ) :
     t.geckDiagramModuleEquiv ht hsigma v ∈ t.geckCoordinateLattice ht ↔
@@ -187,9 +190,9 @@ theorem geckDiagramModuleEquiv_mem_geckCoordinateLattice_iff
     obtain ⟨z, hz⟩ := hv ((t.geckDiagramIndexEquiv ht hsigma).symm i)
     exact ⟨z, by simpa using hz⟩
 
-/-- **The coordinate permutation carries weights contragrediently.** Equivalently, the weight of
-the permuted coordinate at node `sigma i` is the original weight at node `i`. This is the equation
-which makes the same permutation normalize the represented split torus. -/
+/-- *The coordinate permutation carries weights contragrediently.* Equivalently, the weight of the
+permuted coordinate at node {lean}`sigma i` is the original weight at node {lean}`i`. This is the
+equation which makes the same permutation normalize the represented split torus. -/
 @[simp]
 theorem geckWeight_geckDiagramIndexEquiv (hsigma : sigma ∈ t.diagramSymmetry)
     (x : t.GeckIndex ht) (i : Fin t.rank) :
@@ -206,10 +209,10 @@ theorem geckWeight_geckDiagramIndexEquiv (hsigma : sigma ∈ t.diagramSymmetry)
 
 /-! ## The coordinate permutation in the finite-ordinal indexing -/
 
-/-- **The coordinate permutation of a diagram symmetry, in the finite-ordinal indexing.** The
-group-scheme construction indexes the Geck coordinate basis by `Fin (t.geckDim ht)` through
-`Fintype.equivFin`; this is `TauCeti.DynkinType.geckDiagramIndexEquiv` transported along that
-reindexing. -/
+/-- *The coordinate permutation of a diagram symmetry, in the finite-ordinal indexing.* The
+group-scheme construction indexes the Geck coordinate basis by {lean}`Fin (t.geckDim ht)` through
+{name}`Fintype.equivFin`; this is {name}`TauCeti.DynkinType.geckDiagramIndexEquiv` transported along
+that reindexing. -/
 def geckDiagramFinPerm (hsigma : sigma ∈ t.diagramSymmetry) :
     Equiv.Perm (Fin (t.geckDim ht)) :=
   (Fintype.equivFin (t.GeckIndex ht)).permCongr (t.geckDiagramIndexEquiv ht hsigma)
@@ -224,10 +227,11 @@ theorem equivFin_symm_geckDiagramFinPerm (hsigma : sigma ∈ t.diagramSymmetry)
 /-- The pinned Geck-module symmetry permutes the finite-ordinal coordinate basis. This is the
 basis-permutation hypothesis of the Kostant toral-closure symmetry construction.
 
-This is deliberately not a `simp` lemma: `TauCeti.DynkinType.coe_geckCoordinateBasisFin` and
-`TauCeti.DynkinType.geckDiagramModuleEquiv_single` are themselves `simp`, so both sides are
-already rewritten to the same standard coordinate vector and `simp` proves this statement
-outright. -/
+This is deliberately not a {tactic}`simp` lemma:
+{name}`TauCeti.DynkinType.coe_geckCoordinateBasisFin` and
+{name}`TauCeti.DynkinType.geckDiagramModuleEquiv_single` are themselves {tactic}`simp`, so both
+sides are already rewritten to the same standard coordinate vector and {tactic}`simp` proves this
+statement outright. -/
 theorem geckDiagramModuleEquiv_geckCoordinateBasisFin (hsigma : sigma ∈ t.diagramSymmetry)
     (i : Fin (t.geckDim ht)) :
     t.geckDiagramModuleEquiv ht hsigma
@@ -288,8 +292,8 @@ private def geckDiagramIndexEquivHom : t.diagramSymmetry →* Equiv.Perm (t.Geck
   map_one' := geckDiagramIndexEquiv_one ht
   map_mul' g₁ g₂ := geckDiagramIndexEquiv_mul ht g₁.property g₂.property
 
-/-- **A node permutation of finite order induces a coordinate permutation of the pinned Geck
-module satisfying the same relation.** -/
+/-- *A node permutation of finite order induces a coordinate permutation of the pinned Geck
+module satisfying the same relation.* -/
 theorem geckDiagramIndexEquiv_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) {m : ℕ}
     (hm : sigma ^ m = 1) : t.geckDiagramIndexEquiv ht hsigma ^ m = 1 := by
   have h : (⟨sigma, hsigma⟩ : t.diagramSymmetry) ^ m = 1 := Subtype.ext (by simpa using hm)
@@ -297,8 +301,8 @@ theorem geckDiagramIndexEquiv_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) 
       = geckDiagramIndexEquivHom ht (⟨sigma, hsigma⟩ ^ m) := by rw [map_pow]; rfl
     _ = 1 := by rw [h, map_one]
 
-/-- **A node permutation of finite order induces a finite-ordinal coordinate permutation
-satisfying the same relation.** This is the source of the order relation for the graph
+/-- *A node permutation of finite order induces a finite-ordinal coordinate permutation
+satisfying the same relation.* This is the source of the order relation for the graph
 automorphism on the algebra-valued points of the pinned Geck carrier. -/
 theorem geckDiagramFinPerm_pow_eq_one (hsigma : sigma ∈ t.diagramSymmetry) {m : ℕ}
     (hm : sigma ^ m = 1) : t.geckDiagramFinPerm ht hsigma ^ m = 1 := by
@@ -315,23 +319,23 @@ def diagramRootGeneratorPerm (sigma : Equiv.Perm (Fin t.rank)) :
     Equiv.Perm (Fin t.rank ⊕ Fin t.rank) :=
   Equiv.sumCongr sigma sigma
 
-/-- The diagram permutation acts on a raising-generator index through `sigma`. -/
+/-- The diagram permutation acts on a raising-generator index through {lean}`sigma`. -/
 @[simp]
 theorem diagramRootGeneratorPerm_apply_inl (i : Fin t.rank) :
     diagramRootGeneratorPerm sigma (Sum.inl i) = Sum.inl (sigma i) := by
   rw [diagramRootGeneratorPerm]
   rfl
 
-/-- The diagram permutation acts on a lowering-generator index through `sigma`. -/
+/-- The diagram permutation acts on a lowering-generator index through {lean}`sigma`. -/
 @[simp]
 theorem diagramRootGeneratorPerm_apply_inr (i : Fin t.rank) :
     diagramRootGeneratorPerm sigma (Sum.inr i) = Sum.inr (sigma i) := by
   rw [diagramRootGeneratorPerm]
   rfl
 
-/-- **A relation satisfied by a diagram symmetry is satisfied by the permutation it induces on the
-numbered generator indices.** The induced permutation is the diagonal value of the bundled
-homomorphism `Equiv.Perm.sumCongrHom`, so it inherits that homomorphism's power law. -/
+/-- *A relation satisfied by a diagram symmetry is satisfied by the permutation it induces on the
+numbered generator indices.* The induced permutation is the diagonal value of the bundled
+homomorphism {name}`Equiv.Perm.sumCongrHom`, so it inherits that homomorphism's power law. -/
 theorem diagramRootGeneratorPerm_pow_eq_one {m : ℕ} (hm : sigma ^ m = 1) :
     diagramRootGeneratorPerm sigma ^ m = 1 := by
   have hsum : diagramRootGeneratorPerm sigma =
@@ -341,8 +345,8 @@ theorem diagramRootGeneratorPerm_pow_eq_one {m : ℕ} (hm : sigma ^ m = 1) :
     Prod.ext hm hm
   rw [hsum, ← map_pow, hpair, map_one]
 
-/-- **The pinned Geck-module symmetry intertwines every represented simple root generator with
-the generator carrying the permuted number.** This is exactly the additive pinning equation
+/-- *The pinned Geck-module symmetry intertwines every represented simple root generator with
+the generator carrying the permuted number.* This is exactly the additive pinning equation
 required to construct the corresponding automorphism of the root-generated Kostant group scheme.
 -/
 @[simp]

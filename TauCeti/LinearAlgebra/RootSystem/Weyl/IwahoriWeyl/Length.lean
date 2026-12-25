@@ -7,44 +7,51 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Bruhat
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.IwahoriWeyl.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length and Bruhat order on the Iwahori–Weyl group of a root datum
 
-Let `b` be a base of a reduced finite root datum `P` with cocharacter lattice `N`. The Iwahori–Weyl
-group `N ⋊ W` (`RootPairing.extendedAffineWeylGroup`) is the semidirect product `W_aff ⋊ Ω` of a
-Coxeter group and the subgroup `Ω` of the elements that stabilize the fundamental alcove of every
-irreducible component (`RootPairing.componentAlcoveStabilizerMulEquiv`). The length of `wω` is the
-Coxeter length of `w`, and `wω ≤ vτ` in the Bruhat order when `ω = τ` and `w ≤ v`.
+Let $`b` be a base of a reduced finite root datum $`P` with cocharacter lattice $`N`. The
+Iwahori–Weyl group $`N \rtimes W` ({name}`RootPairing.extendedAffineWeylGroup`) is the semidirect
+product $`W_{\mathrm{aff}} \rtimes \Omega` of a Coxeter group and the subgroup $`\Omega` of the
+elements that stabilize the fundamental alcove of every irreducible component
+({name}`RootPairing.componentAlcoveStabilizerMulEquiv`). The length of $`w\omega` is the Coxeter
+length of $`w`, and $`w\omega \le v\tau` in the Bruhat order when $`\omega = \tau` and $`w \le v`.
 
 Both are computed on the irreducible components. The length is the sum of the lengths
-`RootPairing.Base.extendedAffineLength` of the images in the extended affine Weyl groups of the
-components, and two elements with the same class in `N / Q∨` are comparable exactly when all
+{name}`RootPairing.Base.extendedAffineLength` of the images in the extended affine Weyl groups of
+the components, and two elements with the same class in $`N / Q\lor` are comparable exactly when all
 their images are. The length is given by the formula of Iwahori and Matsumoto
-(`RootPairing.Base.iwahoriWeylLength_eq_sum_toNat`); the translation by a cocharacter `x` has
-length `∑ |αⱼ(x)|`, the sum over the positive roots. For the root datum of a split reductive group
-this is the dimension of the Iwahori orbit in the affine flag variety indexed by the element.
+({forward}`RootPairing.Base.iwahoriWeylLength_eq_sum_toNat`); the translation by a cocharacter $`x`
+has length $`\sum |\alpha_j(x)|`, the sum over the positive roots. For the root datum of a split
+reductive group this is the dimension of the Iwahori orbit in the affine flag variety indexed by the
+element.
 
 ## Main definitions
 
-* `RootPairing.Base.iwahoriWeylLength`: the length on `N ⋊ W`.
-* `RootPairing.Base.IwahoriWeylBruhatLE` and `RootPairing.Base.iwahoriWeylBruhatPartialOrder`: the
-  Bruhat order on `N ⋊ W`.
+* {forward}`RootPairing.Base.iwahoriWeylLength`: the length on $`N \rtimes W`.
+* {forward}`RootPairing.Base.IwahoriWeylBruhatLE` and
+  {forward}`RootPairing.Base.iwahoriWeylBruhatPartialOrder`: the Bruhat order on $`N \rtimes W`.
 
 ## Main results
 
-* `RootPairing.Base.iwahoriWeylLength_eq_sum` and `RootPairing.Base.iwahoriWeylBruhatLE_iff_forall`:
-  the length and the Bruhat order in terms of the irreducible components.
-* `RootPairing.Base.iwahoriWeylLength_eq_zero_iff`: the elements of length zero are those of `Ω`.
-* `RootPairing.Base.iwahoriWeylLength_eq_sum_toNat` and
-  `RootPairing.Base.iwahoriWeylLength_constVAdd`: **the Iwahori–Matsumoto length formula** and the
-  length of a translation.
+* {forward}`RootPairing.Base.iwahoriWeylLength_eq_sum` and
+  {forward}`RootPairing.Base.iwahoriWeylBruhatLE_iff_forall`: the length and the Bruhat order in
+  terms of the irreducible components.
+* {forward}`RootPairing.Base.iwahoriWeylLength_eq_zero_iff`: the elements of length zero are those
+  of $`\Omega`.
+* {forward}`RootPairing.Base.iwahoriWeylLength_eq_sum_toNat` and
+  {forward}`RootPairing.Base.iwahoriWeylLength_constVAdd`: *the Iwahori–Matsumoto length formula*
+  and the length of a translation.
 
 ## References
 
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §1.
-* G. Pappas and M. Rapoport, *Twisted loop groups and their affine flag varieties*, §8.
+* G. Pappas and M. Rapoport, _Twisted loop groups and their affine flag varieties_, §8.
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace RootPairing.Base
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] {P : RootPairing ι ℤ M N}
   [Finite ι] [Free ℤ N] [Module.Finite ℤ N] [P.IsReduced] (b : P.Base)
 
-/-- The image of `wω` in the extended affine Weyl group of a component is the product of the
-component of `w` and the image of `ω`. -/
+/-- The image of $`w\omega` in the extended affine Weyl group of a component is the product of the
+component of $`w` and the image of $`\omega`. -/
 private theorem extendedAffineWeylGroupComponentHom_mulEquiv
     (x : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
       (Subgroup.inclusion (componentAlcoveStabilizer_le_normalizer_affineWeylGroup b))]
@@ -81,8 +88,8 @@ variable [DecidableEq ι] [Fintype P.rationalRootSystem.Component]
 
 /-! ### The length -/
 
-/-- The **length on the Iwahori–Weyl group** `N ⋊ W` of a reduced root datum: the Coxeter length of
-the affine factor in `N ⋊ W = W_aff ⋊ Ω`. -/
+/-- The *length on the Iwahori–Weyl group* $`N \rtimes W` of a reduced root datum: the Coxeter
+length of the affine factor in $`N \rtimes W = W_{\mathrm{aff}} \rtimes \Omega`. -/
 noncomputable def iwahoriWeylLength (f : P.extendedAffineWeylGroup) : ℕ :=
   b.componentAffineWeylCoxeterSystem.length ((P.componentAlcoveStabilizerMulEquiv b).symm f).left
 
@@ -92,7 +99,7 @@ theorem iwahoriWeylLength_def (f : P.extendedAffineWeylGroup) :
       ((P.componentAlcoveStabilizerMulEquiv b).symm f).left :=
   (rfl)
 
-/-- The length of `wω` is the Coxeter length of `w`. -/
+/-- The length of $`w\omega` is the Coxeter length of $`w`. -/
 @[simp]
 theorem iwahoriWeylLength_mulEquiv
     (x : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
@@ -110,7 +117,7 @@ theorem iwahoriWeylLength_inclusion_affineWeylGroup (w : P.affineWeylGroup) :
   rw [inclusion_affineWeylGroup_eq_componentAlcoveStabilizerMulEquiv_inl b,
     iwahoriWeylLength_mulEquiv, SemidirectProduct.left_inl]
 
-/-- **The length is the sum over the irreducible components** of the lengths of the images in their
+/-- *The length is the sum over the irreducible components* of the lengths of the images in their
 extended affine Weyl groups. -/
 theorem iwahoriWeylLength_eq_sum (f : P.extendedAffineWeylGroup) :
     b.iwahoriWeylLength f = ∑ C, (b.rationalBase.componentBase C).extendedAffineLength
@@ -119,7 +126,7 @@ theorem iwahoriWeylLength_eq_sum (f : P.extendedAffineWeylGroup) :
   simp only [iwahoriWeylLength_mulEquiv, extendedAffineWeylGroupComponentHom_mulEquiv,
     extendedAffineLength_mulEquiv, componentAffineWeylCoxeterSystem_length]
 
-/-- **The elements of length zero are those of `Ω`.** -/
+/-- *The elements of length zero are those of $`\Omega`.* -/
 @[simp]
 theorem iwahoriWeylLength_eq_zero_iff (f : P.extendedAffineWeylGroup) :
     b.iwahoriWeylLength f = 0 ↔ (f : N ≃ᵃ[ℤ] N) ∈ P.componentAlcoveStabilizer b := by
@@ -131,7 +138,7 @@ theorem iwahoriWeylLength_eq_zero_iff (f : P.extendedAffineWeylGroup) :
 theorem iwahoriWeylLength_one : b.iwahoriWeylLength 1 = 0 := by
   simp [iwahoriWeylLength_eq_sum]
 
-/-- An element of `Ω` has length zero. -/
+/-- An element of $`\Omega` has length zero. -/
 @[simp]
 theorem iwahoriWeylLength_inclusion_componentAlcoveStabilizer
     (ω : P.componentAlcoveStabilizer b) :
@@ -151,7 +158,7 @@ theorem iwahoriWeylLength_inv (f : P.extendedAffineWeylGroup) :
     b.iwahoriWeylLength f⁻¹ = b.iwahoriWeylLength f := by
   simp [iwahoriWeylLength_eq_sum]
 
-/-- Right multiplication by an element of `Ω` preserves the length. -/
+/-- Right multiplication by an element of $`\Omega` preserves the length. -/
 @[simp]
 theorem iwahoriWeylLength_mul_inclusion_componentAlcoveStabilizer
     (f : P.extendedAffineWeylGroup) (ω : P.componentAlcoveStabilizer b) :
@@ -163,7 +170,7 @@ theorem iwahoriWeylLength_mul_inclusion_componentAlcoveStabilizer
     iwahoriWeylLength_mulEquiv, iwahoriWeylLength_mulEquiv]
   simp
 
-/-- Left multiplication by an element of `Ω` preserves the length. -/
+/-- Left multiplication by an element of $`\Omega` preserves the length. -/
 @[simp]
 theorem iwahoriWeylLength_inclusion_componentAlcoveStabilizer_mul
     (f : P.extendedAffineWeylGroup) (ω : P.componentAlcoveStabilizer b) :
@@ -175,10 +182,11 @@ theorem iwahoriWeylLength_inclusion_componentAlcoveStabilizer_mul
 
 /-! ### The Iwahori–Matsumoto formula -/
 
-/-- **The Iwahori–Matsumoto length formula.** Let `f` be an element of `N ⋊ W` whose linear part
-carries the root functional `αⱼ` to `α_{π j}`, so that `αⱼ ∘ f = α_{π j} + αⱼ(f 0)`, and let `nⱼ` be
-`0` for a positive root `αⱼ` and `-1` for a negative one. Then the length of `f` is the sum over all
-roots of the positive parts of `nⱼ - n_{π j} - αⱼ(f 0)`. -/
+/-- *The Iwahori–Matsumoto length formula.* Let {lean}`f` be an element of $`N \rtimes W` whose
+linear part carries the root functional $`\alpha_j` to $`\alpha_{\pi j}`, so that
+$`\alpha_j \circ f = \alpha_{\pi j} + \alpha_j(f 0)`, and let $`n_j` be $`0` for a positive root
+$`\alpha_j` and $`-1` for a negative one. Then the length of {lean}`f` is the sum over all roots of
+the positive parts of $`n_j - n_{\pi j} - \alpha_j(f 0)`. -/
 theorem iwahoriWeylLength_eq_sum_toNat [Fintype ι] [DecidablePred b.IsPos]
     (f : P.extendedAffineWeylGroup) {π : ι → ι}
     (hπ : ∀ j x, P.root' j (f.val.linear x) = P.root' (π j) x) :
@@ -204,9 +212,9 @@ theorem iwahoriWeylLength_eq_sum_toNat [Fintype ι] [DecidablePred b.IsPos]
   rw [hlen, ← hF]
   simp only [isPos_componentBase_iff, isPos_rationalBase_iff, F]
 
-/-- **The length of the translation by a cocharacter `x`** is the sum of the positive parts of the
-integers `-αⱼ(x)` over all roots. Since the roots come in pairs `±αⱼ`, this is `∑ |αⱼ(x)|` over the
-positive roots. -/
+/-- *The length of the translation by a cocharacter {lean}`x`* is the sum of the positive parts of
+the integers $`-\alpha_j(x)` over all roots. Since the roots come in pairs $`\pm\alpha_j`, this is
+$`\sum |\alpha_j(x)|` over the positive roots. -/
 theorem iwahoriWeylLength_constVAdd [Fintype ι] (x : N)
     (h : AffineEquiv.constVAdd ℤ N x ∈ P.extendedAffineWeylGroup) :
     b.iwahoriWeylLength ⟨_, h⟩ = ∑ j, (-P.root' j x).toNat := by
@@ -216,8 +224,9 @@ theorem iwahoriWeylLength_constVAdd [Fintype ι] (x : N)
 
 /-! ### The Bruhat order -/
 
-/-- The **Bruhat order on the Iwahori–Weyl group** `N ⋊ W = W_aff ⋊ Ω` of a reduced root datum:
-equal factors in `Ω` and Bruhat-comparable factors in the affine Weyl group. -/
+/-- The *Bruhat order on the Iwahori–Weyl group* $`N \rtimes W = W_{\mathrm{aff}} \rtimes \Omega` of
+a reduced root datum: equal factors in $`\Omega` and Bruhat-comparable factors in the affine Weyl
+group. -/
 def IwahoriWeylBruhatLE (f g : P.extendedAffineWeylGroup) : Prop :=
   ((P.componentAlcoveStabilizerMulEquiv b).symm f).right =
       ((P.componentAlcoveStabilizerMulEquiv b).symm g).right ∧
@@ -235,7 +244,7 @@ theorem iwahoriWeylBruhatLE_def (f g : P.extendedAffineWeylGroup) :
           ((P.componentAlcoveStabilizerMulEquiv b).symm g).left :=
   Iff.rfl
 
-/-- The defining comparison `wω ≤ vτ ↔ ω = τ ∧ w ≤ v`. -/
+/-- The defining comparison $`w\omega \le v\tau \iff \omega = \tau \land w \le v`. -/
 @[simp]
 theorem iwahoriWeylBruhatLE_mulEquiv_iff
     (x y : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
@@ -256,9 +265,9 @@ theorem iwahoriWeylBruhatLE_inclusion_affineWeylGroup_iff (u w : P.affineWeylGro
     iwahoriWeylBruhatLE_mulEquiv_iff, SemidirectProduct.right_inl, SemidirectProduct.left_inl,
     true_and]
 
-/-- **The Bruhat order in terms of the irreducible components**: `f ≤ g` exactly when `f 0` and
-`g 0` are congruent modulo the coroot lattice and the images of `f` and `g` in the extended affine
-Weyl group of every component are comparable. -/
+/-- *The Bruhat order in terms of the irreducible components*: $`f \le g` exactly when $`f(0)` and
+$`g(0)` are congruent modulo the coroot lattice and the images of {lean}`f` and {lean}`g` in the
+extended affine Weyl group of every component are comparable. -/
 theorem iwahoriWeylBruhatLE_iff_forall (f g : P.extendedAffineWeylGroup) :
     b.IwahoriWeylBruhatLE f g ↔ f.val 0 - g.val 0 ∈ P.corootSpan ℤ ∧
       ∀ C, (b.rationalBase.componentBase C).ExtendedAffineBruhatLE
@@ -292,7 +301,7 @@ def iwahoriWeylBruhatPartialOrder : PartialOrder P.extendedAffineWeylGroup where
   le_antisymm _ _ hfg hgf := (P.componentAlcoveStabilizerMulEquiv b).symm.injective
     (SemidirectProduct.ext (hfg.2.antisymm hgf.2) hfg.1)
 
-/-- The order relation of `iwahoriWeylBruhatPartialOrder` is `IwahoriWeylBruhatLE`. -/
+/-- The order relation of {name}`iwahoriWeylBruhatPartialOrder` is {name}`IwahoriWeylBruhatLE`. -/
 @[simp]
 theorem iwahoriWeylBruhatPartialOrder_le_iff (f g : P.extendedAffineWeylGroup) :
     @LE.le _ b.iwahoriWeylBruhatPartialOrder.toLE f g ↔ b.IwahoriWeylBruhatLE f g :=
@@ -310,7 +319,7 @@ theorem IwahoriWeylBruhatLE.length_le {f g : P.extendedAffineWeylGroup}
   simpa only [iwahoriWeylLength_def] using h.2.length_le
 
 /-- Every length-zero element is minimal in the Bruhat order. In particular distinct elements of
-`Ω` are incomparable. -/
+$`\Omega` are incomparable. -/
 theorem iwahoriWeylBruhatLE_iff_eq_of_length_eq_zero {f g : P.extendedAffineWeylGroup}
     (hg : b.iwahoriWeylLength g = 0) : b.IwahoriWeylBruhatLE f g ↔ f = g := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ b.iwahoriWeylBruhatPartialOrder.le_refl _⟩

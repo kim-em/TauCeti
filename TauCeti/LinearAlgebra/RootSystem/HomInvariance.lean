@@ -10,68 +10,80 @@ public import Mathlib.LinearAlgebra.RootSystem.Chain
 public import TauCeti.LinearAlgebra.RootSystem.Basic
 
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance under homomorphisms of root pairings
 
-A homomorphism `f : P.Hom P₂` of root pairings consists of a linear map of weight spaces,
-its transpose on coweight spaces, and a bijection `f.indexEquiv` of the indexing sets, subject to
-`f.weightMap (P.root i) = P₂.root (f.indexEquiv i)`. The index bijection preserves Cartan pairings,
-commutes with root reflections, and (for finite crystallographic pairings in characteristic zero)
-preserves the root-string coefficients `RootPairing.chainTopCoeff` and `RootPairing.chainBotCoeff`.
-When the weight map is injective, it also preserves and reflects root membership, additive relations
-between roots, and linear independence.
+A homomorphism $`f` from $`P` to $`P_2` (a {name}`RootPairing.Hom`) of root pairings consists of a
+linear map of weight spaces, its transpose on coweight spaces, and a bijection
+$`\operatorname{indexEquiv}_f` of the indexing sets, subject to
+$`\operatorname{weightMap}_f(\operatorname{root}_P(i)) = \operatorname{root}_{P_2}(\operatorname{indexEquiv}_f(i))`.
+The index bijection preserves Cartan pairings, commutes with root reflections, and (for finite
+crystallographic pairings in characteristic zero) preserves the root-string coefficients
+{name}`RootPairing.chainTopCoeff` and {name}`RootPairing.chainBotCoeff`. When the weight map is
+injective, it also preserves and reflects root membership, additive relations between roots, and
+linear independence.
 
 The weight map need not be surjective: these results also apply when the target has extra toral
 directions outside the span of its roots. An equivalence of root pairings supplies the injectivity
-hypothesis through `g.bijective_weightMap.injective`. Coefficient-valuedness is transported by
-`RootPairing.Hom.isValuedIn`; the root-string results likewise derive target finiteness from the
-index bijection. Only the source coefficient-valuedness and finiteness instances are required.
+hypothesis through {name}`RootPairing.Equiv.bijective_weightMap` of $`g` followed by
+{name}`Function.Bijective.injective`. Coefficient-valuedness is transported by
+{forward}`RootPairing.Hom.isValuedIn`; the root-string results likewise derive target finiteness
+from the index bijection. Only the source coefficient-valuedness and finiteness instances are
+required.
 
-Mathlib's `RootPairing.Hom.pairing` gives the pairing in the coefficient ring. The invariance
+Mathlib's {name}`RootPairing.Hom.pairing` gives the pairing in the coefficient ring. The invariance
 lemmas here also apply to combinatorial expressions in the index bijection, without introducing
 weight-space vectors.
 
 ## Main results
 
-* `RootPairing.Hom.weightMap_mem_range_root_iff`: the weight map carries roots to roots and
+* {forward}`RootPairing.Hom.weightMap_mem_range_root_iff`: the weight map carries roots to roots and
   nothing else to a root.
-* `RootPairing.Hom.weightMap_mem_rootSpan` and `RootPairing.Hom.coweightMap_mem_corootSpan`:
-  the weight map carries the `S`-span of roots into that of the target, and the coweight map
-  carries the `S`-span of target coroots into that of the source.
-* `RootPairing.Equiv.weightMap_mem_corootKer_iff` and `RootPairing.Equiv.map_corootKer`:
-  an equivalence of root pairings maps the central kernel onto the target central kernel.
-* `RootPairing.Hom.isValuedIn`: the target root pairing takes values in any coefficient ring in
-  which the source root pairing takes values.
-* `RootPairing.Hom.pairingIn_indexEquiv`: the index bijection preserves pairings valued in a
-  coefficient ring.
-* `RootPairing.Base.map_equiv_cartanMatrixIn`: pushing a base forward along an equivalence of root
-  pairings reindexes its `S`-valued Cartan matrix (defined via Mathlib's chosen `S`-valued lifts)
-  without requiring `S → R` to be injective.
-* `RootPairing.Hom.indexEquiv_reflectionPerm`: it commutes with `RootPairing.reflectionPerm`, and
-  therefore with the negation of an index, which is `RootPairing.reflectionPerm i i` by definition
-  and is rewritten to that form by the `simp` lemma `RootPairing.indexNeg_neg`.
-* `RootPairing.Hom.root_indexEquiv_eq_add_iff` and
-  `RootPairing.Hom.root_indexEquiv_eq_sub_iff`: it preserves and reflects the relations
-  `α = β + γ` and `α = β - γ` between roots.
-* `RootPairing.Hom.linearIndependent_root_indexEquiv_iff`: it preserves and reflects linear
-  independence of a pair of roots; consequently `RootPairing.Hom.isReduced` and
-  `RootPairing.Equiv.isReduced` transport reducedness to the target pairing.
-* `RootPairing.Hom.chainTopCoeff_indexEquiv` and `RootPairing.Hom.chainBotCoeff_indexEquiv`: it
-  preserves the two root-string coefficients.
-* `RootPairing.Hom.coroot'_weightMap` and `RootPairing.Hom.weightMap_reflection`: the weight map
-  preserves coroot values and intertwines the reflection at a root with the reflection at its
-  image. These generalise Mathlib's `RootPairing.Equiv.coroot'_weightEquiv` and
-  `RootPairing.Equiv.weightEquiv_reflection` from equivalences to morphisms.
-* `RootPairing.smul_eq_self_of_mem_ker_indexHom`: an automorphism fixing every root index fixes
-  the root span pointwise.
+* {forward}`RootPairing.Hom.weightMap_mem_rootSpan` and
+  {forward}`RootPairing.Hom.coweightMap_mem_corootSpan`: the weight map carries the $`S`-span of
+  roots into that of the target, and the coweight map carries the $`S`-span of target coroots into
+  that of the source.
+* {forward}`RootPairing.Equiv.weightMap_mem_corootKer_iff` and
+  {forward}`RootPairing.Equiv.map_corootKer`: an equivalence of root pairings maps the central
+  kernel onto the target central kernel.
+* {forward}`RootPairing.Hom.isValuedIn`: the target root pairing takes values in any coefficient
+  ring in which the source root pairing takes values.
+* {forward}`RootPairing.Hom.pairingIn_indexEquiv`: the index bijection preserves pairings valued in
+  a coefficient ring.
+* {forward}`RootPairing.Base.map_equiv_cartanMatrixIn`: pushing a base forward along an equivalence
+  of root pairings reindexes its $`S`-valued Cartan matrix (defined via Mathlib's chosen $`S`-valued
+  lifts) without requiring $`S \to R` to be injective.
+* {forward}`RootPairing.Hom.indexEquiv_reflectionPerm`: it commutes with
+  {name}`RootPairing.reflectionPerm`, and therefore with the negation of an index, which is
+  {name}`RootPairing.reflectionPerm` at $`i` applied to $`i` by definition and is rewritten to that
+  form by the {tactic}`simp` lemma {name}`RootPairing.indexNeg_neg`.
+* {forward}`RootPairing.Hom.root_indexEquiv_eq_add_iff` and
+  {forward}`RootPairing.Hom.root_indexEquiv_eq_sub_iff`: it preserves and reflects the relations
+  $`\alpha = \beta + \gamma` and $`\alpha = \beta - \gamma` between roots.
+* {forward}`RootPairing.Hom.linearIndependent_root_indexEquiv_iff`: it preserves and reflects linear
+  independence of a pair of roots; consequently {forward}`RootPairing.Hom.isReduced` and
+  {forward}`RootPairing.Equiv.isReduced` transport reducedness to the target pairing.
+* {forward}`RootPairing.Hom.chainTopCoeff_indexEquiv` and
+  {forward}`RootPairing.Hom.chainBotCoeff_indexEquiv`: it preserves the two root-string
+  coefficients.
+* {forward}`RootPairing.Hom.coroot'_weightMap` and {forward}`RootPairing.Hom.weightMap_reflection`:
+  the weight map preserves coroot values and intertwines the reflection at a root with the
+  reflection at its image. These generalise Mathlib's {name}`RootPairing.Equiv.coroot'_weightEquiv`
+  and {name}`RootPairing.Equiv.weightEquiv_reflection` from equivalences to morphisms.
+* {forward}`RootPairing.smul_eq_self_of_mem_ker_indexHom`: an automorphism fixing every root index
+  fixes the root span pointwise.
 
 These invariance facts show that an automorphism of a root system permutes the matrices of Geck's
-construction, as developed in `TauCeti.LinearAlgebra.RootSystem.GeckConstruction.Symmetry`.
+construction, as developed in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.GeckConstruction.Symmetry`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section
@@ -98,8 +110,8 @@ theorem isValuedIn (f : P.Hom P₂) (S : Type*) [CommRing S] [Algebra S R]
     exact P.exists_value i j
 
 /-- The index bijection of a homomorphism of root pairings preserves the pairing valued in a
-coefficient ring. The map `S → R` need not be injective: `RootPairing.pairingIn` is chosen from
-the pairing in `R` alone, which `f` preserves. -/
+coefficient ring. The map $`S \to R` need not be injective: {name}`RootPairing.pairingIn` is chosen
+from the pairing in {lean}`R` alone, which {lean}`f` preserves. -/
 @[simp]
 theorem pairingIn_indexEquiv (f : P.Hom P₂) (S : Type*) [CommRing S] [Algebra S R]
     [P.IsValuedIn S] (i j : ι) :
@@ -107,8 +119,8 @@ theorem pairingIn_indexEquiv (f : P.Hom P₂) (S : Type*) [CommRing S] [Algebra 
     P₂.pairingIn S (f.indexEquiv i) (f.indexEquiv j) = P.pairingIn S i j := by
   simp only [pairingIn, f.pairing]
 
-/-- The weight map of a root-pairing homomorphism carries the `S`-span of the roots into the
-`S`-span of the target roots, for any scalar ring `S` compatible with `R`. -/
+/-- The weight map of a root-pairing homomorphism carries the {lean}`S`-span of the roots into the
+{lean}`S`-span of the target roots, for any scalar ring {lean}`S` compatible with {lean}`R`. -/
 theorem weightMap_mem_rootSpan {S : Type*} [CommRing S] [Module S M] [Module S M₂]
     [LinearMap.CompatibleSMul M M₂ S R] (f : P.Hom P₂) {x : M} (hx : x ∈ P.rootSpan S) :
     f.weightMap x ∈ P₂.rootSpan S :=
@@ -116,9 +128,9 @@ theorem weightMap_mem_rootSpan {S : Type*} [CommRing S] [Module S M] [Module S M
     rintro _ ⟨i, rfl⟩
     exact ⟨f.indexEquiv i, (f.root_weightMap_apply P P₂ i).symm⟩) hx
 
-/-- The contravariant coweight map of a root-pairing homomorphism carries the `S`-span of the
-target coroots into the `S`-span of the source coroots, for any scalar ring `S` compatible with
-`R`. -/
+/-- The contravariant coweight map of a root-pairing homomorphism carries the {lean}`S`-span of the
+target coroots into the {lean}`S`-span of the source coroots, for any scalar ring {lean}`S`
+compatible with {lean}`R`. -/
 theorem coweightMap_mem_corootSpan {S : Type*} [CommRing S] [Module S N] [Module S N₂]
     [LinearMap.CompatibleSMul N₂ N S R] (f : P.Hom P₂) {y : N₂} (hy : y ∈ P₂.corootSpan S) :
     f.coweightMap y ∈ P.corootSpan S :=
@@ -136,8 +148,9 @@ theorem indexEquiv_reflectionPerm (f : P.Hom P₂) (i j : ι) :
   simp [root_reflectionPerm, reflection_apply_root, Hom.root_weightMap_apply]
 
 /-- The weight map of a homomorphism of root pairings preserves coroot values: pulling the coroot
-functional at `f.indexEquiv i` back along `f.weightMap` gives the coroot functional at `i`. This
-generalises Mathlib's `RootPairing.Equiv.coroot'_weightEquiv` from equivalences to morphisms. -/
+functional at {lean}`f.indexEquiv i` back along {lean}`f.weightMap` gives the coroot functional at
+{lean}`i`. This generalises Mathlib's {name}`RootPairing.Equiv.coroot'_weightEquiv` from
+equivalences to morphisms. -/
 @[grind =]
 theorem coroot'_weightMap (f : P.Hom P₂) (i : ι) (x : M) :
     P₂.coroot' (f.indexEquiv i) (f.weightMap x) = P.coroot' i x := by
@@ -145,8 +158,8 @@ theorem coroot'_weightMap (f : P.Hom P₂) (i : ι) (x : M) :
     congrArg (fun g : Module.Dual R M ↦ g x)
       (f.weight_coweight_transpose_apply P P₂ (P₂.coroot (f.indexEquiv i)))
 
-/-- The weight map of a homomorphism of root pairings intertwines the reflection at a root with
-the reflection at its image. This generalises Mathlib's `RootPairing.Equiv.weightEquiv_reflection`
+/-- The weight map of a homomorphism of root pairings intertwines the reflection at a root with the
+reflection at its image. This generalises Mathlib's {name}`RootPairing.Equiv.weightEquiv_reflection`
 from equivalences to morphisms, with the same proof. -/
 theorem weightMap_reflection (f : P.Hom P₂) (i : ι) (x : M) :
     f.weightMap (P.reflection i x) = P₂.reflection (f.indexEquiv i) (f.weightMap x) := by
@@ -165,7 +178,7 @@ theorem weightMap_mem_range_root_iff {m : M} :
   rw [← hf.mem_set_image, ← range_comp, f.root_weightMap, EquivLike.range_comp]
 
 /-- The index bijection of a homomorphism with injective weight map preserves and reflects
-the relation `α = β + γ` between roots. -/
+the relation $`\alpha = \beta + \gamma` between roots. -/
 @[simp]
 theorem root_indexEquiv_eq_add_iff (k i j : ι) :
     P₂.root (f.indexEquiv k) = P₂.root (f.indexEquiv i) + P₂.root (f.indexEquiv j) ↔
@@ -173,7 +186,7 @@ theorem root_indexEquiv_eq_add_iff (k i j : ι) :
   simp only [← Hom.root_weightMap_apply, ← map_add, hf.eq_iff]
 
 /-- The index bijection of a homomorphism with injective weight map preserves and reflects
-the relation `α = β - γ` between roots. -/
+the relation $`\alpha = \beta - \gamma` between roots. -/
 @[simp]
 theorem root_indexEquiv_eq_sub_iff (k j i : ι) :
     P₂.root (f.indexEquiv k) = P₂.root (f.indexEquiv j) - P₂.root (f.indexEquiv i) ↔
@@ -208,7 +221,7 @@ section Chain
 variable (f : P.Hom P₂) [Finite ι] [CharZero R] [IsDomain R] [P.IsCrystallographic]
 
 /-- The index bijection of a homomorphism of finite crystallographic root pairings preserves the
-number of times one may add `P.root i` to `P.root j` and stay among the roots. -/
+number of times one may add {lean}`P.root i` to {lean}`P.root j` and stay among the roots. -/
 @[simp]
 theorem chainTopCoeff_indexEquiv (i j : ι) :
     letI := Finite.of_equiv ι f.indexEquiv
@@ -218,7 +231,7 @@ theorem chainTopCoeff_indexEquiv (i j : ι) :
   exact chainTopCoeff_eq_of_pairingIn f.indexEquiv (f.pairingIn_indexEquiv ℤ) i j
 
 /-- The index bijection of a homomorphism of finite crystallographic root pairings preserves the
-number of times one may subtract `P.root i` from `P.root j` and stay among the roots. -/
+number of times one may subtract {lean}`P.root i` from {lean}`P.root j` and stay among the roots. -/
 @[simp]
 theorem chainBotCoeff_indexEquiv (i j : ι) :
     letI := Finite.of_equiv ι f.indexEquiv
@@ -260,11 +273,11 @@ theorem Equiv.map_corootKer (e : P.Equiv P₂) :
   · rw [← e.weightMap_mem_corootKer_iff, e.weightMap_weightEquiv_symm]
     exact hy
 
-/-- Pushing a base forward along an equivalence of root pairings reindexes its `S`-valued Cartan
-matrix, without requiring `S → R` to be injective: `RootPairing.pairingIn` is chosen solely from
-the pairing in `R`, which `e` preserves (`RootPairing.Hom.pairingIn_indexEquiv`). When `S → R` is
-not injective this transports Mathlib's chosen `S`-valued lifts rather than a uniquely determined
-integral Cartan matrix. -/
+/-- Pushing a base forward along an equivalence of root pairings reindexes its {lean}`S`-valued
+Cartan matrix, without requiring $`S \to R` to be injective: {name}`RootPairing.pairingIn` is chosen
+solely from the pairing in {lean}`R`, which {lean}`e` preserves
+({name}`RootPairing.Hom.pairingIn_indexEquiv`). When $`S \to R` is not injective this transports
+Mathlib's chosen {lean}`S`-valued lifts rather than a uniquely determined integral Cartan matrix. -/
 theorem Base.map_equiv_cartanMatrixIn (S : Type*) [CommRing S] [Algebra S R]
     [P.IsValuedIn S] [P₂.IsValuedIn S] [DecidableEq ι₂] (b : P.Base) (e : P.Equiv P₂) :
     (b.map e).cartanMatrixIn S =
@@ -276,8 +289,8 @@ theorem Base.map_equiv_cartanMatrixIn (S : Type*) [CommRing S] [Algebra S R]
 
 end Equiv
 
-/-- An automorphism in the kernel of `RootPairing.Equiv.indexHom` fixes every element of the root
-span `P.rootSpan R`. -/
+/-- An automorphism in the kernel of {name}`RootPairing.Equiv.indexHom` fixes every element of the
+root span {lean}`P.rootSpan R`. -/
 theorem smul_eq_self_of_mem_ker_indexHom (P : RootPairing ι R M N) {g : P.Aut}
     (hg : g ∈ (Equiv.indexHom P).ker) {x : M} (hx : x ∈ P.rootSpan R) :
     g • x = x :=

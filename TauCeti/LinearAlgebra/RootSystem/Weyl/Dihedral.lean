@@ -7,36 +7,40 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
 public import TauCeti.LinearAlgebra.RootSystem.BraidRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of a rank-two root system is dihedral
 
 A base with two simple roots presents its Weyl group by two generators: the two simple reflections
-generate it (`TauCeti.weylGroup_eq_closure_simple`), they are involutions, and the order of their
-product is the corresponding entry of the Coxeter matrix of the base
-(`RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_coxeterMatrixOfBase`). That is exactly
-the input of `TauCeti.nonempty_dihedralGroup_mulEquiv`, so the Weyl group *is* the dihedral group
-of order twice that entry — and, unlike the presentation of the Weyl group in general, this needs
-no completeness statement for the braid relations, since in rank two there is only one of them.
+generate it ({name}`TauCeti.weylGroup_eq_closure_simple`), they are involutions, and the order of
+their product is the corresponding entry of the Coxeter matrix of the base
+({name}`RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_coxeterMatrixOfBase`). That is exactly the
+input of {name}`TauCeti.nonempty_dihedralGroup_mulEquiv`, so the Weyl group _is_ the dihedral group
+of order twice that entry — and, unlike the presentation of the Weyl group in general, this needs no
+completeness statement for the braid relations, since in rank two there is only one of them.
 
 Reading the entry off the Cartan type —
-`TauCeti.coxeterMatrixOfBase_eq_six_of_hasCartanType_G2` and its two companions — turns this into
-the three rank-two cases. The Weyl groups of the types `A₂`, `B₂` and `G₂` are the dihedral groups
-of orders `6`, `8` and `12`.
+{name}`TauCeti.coxeterMatrixOfBase_eq_six_of_hasCartanType_G2` and its two companions — turns this
+into the three rank-two cases. The Weyl groups of the types $`A_2`, $`B_2` and $`G_2` are the
+dihedral groups of orders $`6`, $`8` and $`12`.
 
 ## Main results
 
-* `TauCeti.nonempty_dihedralGroup_mulEquiv_weylGroup`: **the Weyl group of a base with two simple
-  roots is the dihedral group of order twice the Coxeter entry of its two simple roots**, and
-  `TauCeti.card_weylGroup_of_card_support_eq_two` is its order.
-* `TauCeti.nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_G2`: **a root system of type
-  `G₂` has Weyl group the dihedral group of order `12`**, with
-  `TauCeti.card_weylGroup_of_hasCartanType_G2` its order; the same for types `A₂` and `B₂`.
+* {forward}`TauCeti.nonempty_dihedralGroup_mulEquiv_weylGroup`: *the Weyl group of a base with two
+  simple roots is the dihedral group of order twice the Coxeter entry of its two simple roots*, and
+  {forward}`TauCeti.card_weylGroup_of_card_support_eq_two` is its order.
+* {forward}`TauCeti.nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_G2`: *a root system
+  of type $`G_2` has Weyl group the dihedral group of order $`12`*, with
+  {forward}`TauCeti.card_weylGroup_of_hasCartanType_G2` its order; the same for types $`A_2` and
+  $`B_2`.
 
 ## References
 
-The computation is the one in N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI
-§1.3, and J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §9.
+The computation is the one in N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI
+§1.3, and J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §9.
 -/
 
 public section
@@ -77,12 +81,12 @@ theorem closure_pair_ofIdx_eq_top (hb : b.support.card = 2) {i j : b.support} (h
 
 /-! ## The dihedral structure -/
 
-/-- **The Weyl group of a base with two simple roots is dihedral.** Its order is twice the entry of
+/-- *The Weyl group of a base with two simple roots is dihedral.* Its order is twice the entry of
 the Coxeter matrix of the base at the two simple roots, which is the order of the product of the two
 simple reflections.
 
 Only rank two is available this cheaply. In higher rank the braid relations still hold, but that
-they *present* the Weyl group is the Coxeter-presentation theorem, which is not proved here; in
+they _present_ the Weyl group is the Coxeter-presentation theorem, which is not proved here; in
 rank two the single braid relation is the whole presentation. -/
 theorem nonempty_dihedralGroup_mulEquiv_weylGroup (hb : b.support.card = 2) {i j : b.support}
     (hij : i ≠ j) :
@@ -94,7 +98,7 @@ theorem nonempty_dihedralGroup_mulEquiv_weylGroup (hb : b.support.card = 2) {i j
     (closure_pair_ofIdx_eq_top P b hb hij)
 
 /-- The Weyl group of a base with two simple roots has order twice the Coxeter entry of those two
-roots, read through `DihedralGroup.nat_card`. -/
+roots, read through {name}`DihedralGroup.nat_card`. -/
 theorem card_weylGroup_of_card_support_eq_two (hb : b.support.card = 2) {i j : b.support}
     (hij : i ≠ j) :
     Nat.card P.weylGroup = 2 * coxeterMatrixOfBase P b i j := by
@@ -112,8 +116,8 @@ private lemma exists_ne_support (hb : b.support.card = 2) : ∃ i j : b.support,
   obtain ⟨x, y, hxy, hsupp⟩ := Finset.card_eq_two.mp hb
   exact ⟨⟨x, by simp [hsupp]⟩, ⟨y, by simp [hsupp]⟩, by simpa using hxy⟩
 
-/-- **A root system of type `A₂` has Weyl group the symmetric group on three letters**, in the
-guise of the dihedral group of order `6`. -/
+/-- *A root system of type $`A_2` has Weyl group the symmetric group on three letters*, in the
+guise of the dihedral group of order $`6`. -/
 theorem nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_A_two
     (h : HasCartanType P b (.A 2)) : Nonempty (DihedralGroup 3 ≃* P.weylGroup) := by
   have hb : b.support.card = 2 := by simpa using h.card_support
@@ -121,7 +125,7 @@ theorem nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_A_two
   exact coxeterMatrixOfBase_eq_three_of_hasCartanType_A_two P b h hij ▸
     nonempty_dihedralGroup_mulEquiv_weylGroup P b hb hij
 
-/-- **A root system of type `B₂` has Weyl group the dihedral group of order `8`.** -/
+/-- *A root system of type $`B_2` has Weyl group the dihedral group of order $`8`.* -/
 theorem nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_B_two
     (h : HasCartanType P b (.B 2)) : Nonempty (DihedralGroup 4 ≃* P.weylGroup) := by
   have hb : b.support.card = 2 := by simpa using h.card_support
@@ -129,7 +133,7 @@ theorem nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_B_two
   exact coxeterMatrixOfBase_eq_four_of_hasCartanType_B_two P b h hij ▸
     nonempty_dihedralGroup_mulEquiv_weylGroup P b hb hij
 
-/-- **A root system of type `G₂` has Weyl group the dihedral group of order `12`.** -/
+/-- *A root system of type $`G_2` has Weyl group the dihedral group of order $`12`.* -/
 theorem nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_G2
     (h : HasCartanType P b .G2) : Nonempty (DihedralGroup 6 ≃* P.weylGroup) := by
   have hb : b.support.card = 2 := by simpa using h.card_support
@@ -137,19 +141,19 @@ theorem nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_G2
   exact coxeterMatrixOfBase_eq_six_of_hasCartanType_G2 P b h hij ▸
     nonempty_dihedralGroup_mulEquiv_weylGroup P b hb hij
 
-/-- The Weyl group of a root system of type `A₂` has order `6`. -/
+/-- The Weyl group of a root system of type $`A_2` has order $`6`. -/
 theorem card_weylGroup_of_hasCartanType_A_two (h : HasCartanType P b (.A 2)) :
     Nat.card P.weylGroup = 6 := by
   obtain ⟨e⟩ := nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_A_two P b h
   rw [← Nat.card_congr e.toEquiv, DihedralGroup.nat_card]
 
-/-- The Weyl group of a root system of type `B₂` has order `8`. -/
+/-- The Weyl group of a root system of type $`B_2` has order $`8`. -/
 theorem card_weylGroup_of_hasCartanType_B_two (h : HasCartanType P b (.B 2)) :
     Nat.card P.weylGroup = 8 := by
   obtain ⟨e⟩ := nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_B_two P b h
   rw [← Nat.card_congr e.toEquiv, DihedralGroup.nat_card]
 
-/-- The Weyl group of a root system of type `G₂` has order `12`. -/
+/-- The Weyl group of a root system of type $`G_2` has order $`12`. -/
 theorem card_weylGroup_of_hasCartanType_G2 (h : HasCartanType P b .G2) :
     Nat.card P.weylGroup = 12 := by
   obtain ⟨e⟩ := nonempty_dihedralGroup_mulEquiv_weylGroup_of_hasCartanType_G2 P b h

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coefficient
 
+set_option doc.verso true
+
 /-!
 # Numbered simple-root coefficients in type G₂
 

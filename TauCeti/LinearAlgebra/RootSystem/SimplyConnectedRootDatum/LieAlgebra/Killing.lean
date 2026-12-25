@@ -7,39 +7,44 @@ module
 
 public import TauCeti.Algebra.Lie.Killing.BaseChange
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing form of the pinned Dynkin-type Lie algebra
 
-For a valid Dynkin type `t`, `TauCeti.DynkinType.lieAlgebra t ht` is the explicit rational
-matrix Lie algebra obtained by applying Geck's construction to
-`TauCeti.DynkinType.simplyConnectedRootDatum t ht`. This file proves that its Killing form is
-nondegenerate.
+For a valid Dynkin type $`t`, {name}`TauCeti.DynkinType.lieAlgebra` applied to $`t` and the validity
+proof ht is the explicit rational matrix Lie algebra obtained by applying Geck's construction to
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` applied to $`t` and ht. This file proves that
+its Killing form is nondegenerate.
 
 Mathlib proves that Geck's Lie algebra has trivial solvable radical over an algebraically closed
-field, hence has nondegenerate Killing form in characteristic zero. The rational carrier itself
-does not satisfy the algebraic-closure hypothesis. We therefore extend scalars to
-`AlgebraicClosure ℚ`, identify that scalar extension with Geck's construction over the extended
-root system via `TauCeti.DynkinType.lieAlgebraBaseChangeEquiv`, and descend nondegeneracy along
-`ℚ → AlgebraicClosure ℚ` using `TauCeti.isKilling_of_isKilling_baseChange`.
+field, hence has nondegenerate Killing form in characteristic zero. The rational carrier itself does
+not satisfy the algebraic-closure hypothesis. We therefore extend scalars to
+{lean}`AlgebraicClosure ℚ`, identify that scalar extension with Geck's construction over the
+extended root system via {name}`TauCeti.DynkinType.lieAlgebraBaseChangeEquiv`, and descend
+nondegeneracy along {lean}`ℚ → AlgebraicClosure ℚ` using
+{name}`TauCeti.isKilling_of_isKilling_baseChange`.
 
 The result is installed as an instance because the root-space and Chevalley-system APIs take
-`LieAlgebra.IsKilling` as a typeclass assumption. The final instance transports it to
-`TauCeti.DynkinType.lieAlgebraBaseChange t ht K` over every integral domain carrying a rational
-algebra structure; algebraic closedness is needed only once, in the descent argument over `ℚ`.
+{name}`LieAlgebra.IsKilling` as a typeclass assumption. The final instance transports it to
+{name}`TauCeti.DynkinType.lieAlgebraBaseChange` applied to $`t`, ht and $`K`, over every integral
+domain $`K` carrying a rational algebra structure; algebraic closedness is needed only once, in the
+descent argument over $`\mathbb{Q}`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.instIsKillingLieAlgebra`: the rational pinned Dynkin-type Lie algebra has
-  nondegenerate Killing form.
-* `TauCeti.DynkinType.instIsKillingLieAlgebraBaseChange`: its explicit Geck realization after
-  extension to any rational integral domain also has nondegenerate Killing form.
+* {forward}`TauCeti.DynkinType.instIsKillingLieAlgebra`: the rational pinned Dynkin-type Lie algebra
+  has nondegenerate Killing form.
+* {forward}`TauCeti.DynkinType.instIsKillingLieAlgebraBaseChange`: its explicit Geck realization
+  after extension to any rational integral domain also has nondegenerate Killing form.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247, Lemma 4.3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §5.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247, Lemma 4.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §5.1.
 
 -/
 
@@ -54,7 +59,7 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **The pinned rational Lie algebra of a valid Dynkin type has nondegenerate Killing form.** -/
+/-- *The pinned rational Lie algebra of a valid Dynkin type has nondegenerate Killing form.* -/
 instance instIsKillingLieAlgebra : IsKilling ℚ (t.lieAlgebra ht) := by
   let K := AlgebraicClosure ℚ
   let e : (K ⊗[ℚ] t.lieAlgebra ht) ≃ₗ⁅K⁆ t.lieAlgebraBaseChange ht K :=
@@ -69,9 +74,9 @@ instance instIsKillingLieAlgebra : IsKilling ℚ (t.lieAlgebra ht) := by
   let _ : IsKilling K (K ⊗[ℚ] t.lieAlgebra ht) := hscalar
   exact TauCeti.isKilling_of_isKilling_baseChange ℚ K (t.lieAlgebra ht)
 
-/-- **Every characteristic-zero scalar extension of the pinned Dynkin-type Lie algebra has
-nondegenerate Killing form.** This is stated for the explicit Geck realization over `K`, rather
-than for the tensor product, using `TauCeti.DynkinType.lieAlgebraBaseChangeEquiv`. -/
+/-- *Every characteristic-zero scalar extension of the pinned Dynkin-type Lie algebra has
+nondegenerate Killing form.* This is stated for the explicit Geck realization over {lean}`K`, rather
+than for the tensor product, using {name}`TauCeti.DynkinType.lieAlgebraBaseChangeEquiv`. -/
 instance instIsKillingLieAlgebraBaseChange (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K] :
     IsKilling K (t.lieAlgebraBaseChange ht K) := by
   let e : (K ⊗[ℚ] t.lieAlgebra ht) ≃ₗ⁅K⁆ t.lieAlgebraBaseChange ht K :=

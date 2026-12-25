@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Subgroup
 import TauCeti.Algebra.Group.Subgroup.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Simple Weyl elements and positive root subgroups
 
@@ -27,14 +29,14 @@ weight basis, or assertion that positive simple root subgroups generate all posi
 subgroups is needed. The generated subgroups are written as suprema of root-subgroup ranges.
 
 We use the signed conjugation formula of
-`TauCeti.DynkinType.kostantWeylGL_conj_chevalleyRootSubgroup` and the root-set permutation
-`TauCeti.bijOn_reflectionPerm_posRoots_diff_singleton`. Signs disappear on subgroup ranges
+{name}`TauCeti.DynkinType.kostantWeylGL_conj_chevalleyRootSubgroup` and the root-set permutation
+{name}`TauCeti.bijOn_reflectionPerm_posRoots_diff_singleton`. Signs disappear on subgroup ranges
 because multiplication by a sign is bijective even in bad characteristic.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, proof of Theorem 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §8.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, proof of Theorem 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §8.3.
 -/
 
 public section

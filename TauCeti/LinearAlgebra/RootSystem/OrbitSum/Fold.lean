@@ -11,38 +11,47 @@ import TauCeti.LinearAlgebra.RootSystem.Base.Chain
 import TauCeti.LinearAlgebra.RootSystem.Positive.Coordinates
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-sum fold of an arbitrary diagram automorphism
 
-Let `P` be a finite reduced crystallographic root system over a linearly ordered field `K`, `b` a
-base of `P`, and `σ` an automorphism of `P` permuting the simple roots of `b`. This file constructs
-`RootPairing.orbitSumRealization`: the distinct orbit sums `β_r = ∑_{k ∈ σ-orbit of r} αₖ` are the
-roots of a reduced crystallographic root system on the `σ`-fixed weights, with simple roots the
-simple-orbit sums. No hypothesis on the diagram, on the orbits or on irreducibility is needed; in
-particular the adjacent simple orbit of the reversal of `A₂ₙ` is allowed.
+Let $`P` be a finite reduced crystallographic root system over a linearly ordered field $`K`, $`b` a
+base of $`P`, and $`\sigma` an automorphism of $`P` permuting the simple roots of $`b`. This file
+constructs {forward}`RootPairing.orbitSumRealization`: the distinct orbit sums
+$`\beta_r = \sum_{k \in \sigma\text{-orbit of } r} \alpha_k` are the roots of a reduced
+crystallographic root system on the $`\sigma`-fixed weights, with simple roots the simple-orbit
+sums. No hypothesis on the diagram, on the orbits or on irreducibility is needed; in particular the
+adjacent simple orbit of the reversal of $`A_{2n}` is allowed.
 
-The construction does not go through the classification. Every orbit sum `β = β_r` satisfies
-`⟨β, αᵣ∨⟩ ∈ {1, 2}` (`RootPairing.coroot'_orbitSum_self_eq_one_or_two`), and a Weyl group element
-commuting with `σ` acts on fixed weights as the reflection `x ↦ x - (2 / ⟨β, αᵣ∨⟩) ⟨x, αᵣ∨⟩ β`
-(`RootPairing.exists_weylGroup_commute_smul_eq_orbitSum`). This gives the folded coroots, their
-integrality and the stability of the orbit sums under the folded reflections; the folded root
-system is then assembled with `RootPairing.mk''`.
+The construction does not go through the classification. Every orbit sum $`\beta = \beta_r`
+satisfies $`\langle\beta, \alpha_r\lor\rangle \in \{1, 2\}`
+({name}`RootPairing.coroot'_orbitSum_self_eq_one_or_two`), and a Weyl group element commuting with
+$`\sigma` acts on fixed weights as the reflection
+$`x \mapsto x - (2 / \langle\beta, \alpha_r\lor\rangle) \langle x, \alpha_r\lor\rangle \beta`
+({forward}`RootPairing.exists_weylGroup_commute_smul_eq_orbitSum`). This gives the folded coroots,
+their integrality and the stability of the orbit sums under the folded reflections; the folded root
+system is then assembled with {name}`RootPairing.mk''`.
 
 Reducedness takes more work. By height descent along these block reflections, the orbit sum of a
-positive root is carried by an automorphism commuting with `σ` to a positive multiple `c • β_O` of
-a simple-orbit sum. A positive root supported on a simple orbit `O` is a simple root of `O` or the
-sum of two adjacent members of `O`, so `c = 1`; hence proportional orbit sums differ by a sign.
+positive root is carried by an automorphism commuting with $`\sigma` to a positive multiple
+$`c \cdot \beta_O` of a simple-orbit sum. A positive root supported on a simple orbit $`O` is a
+simple root of $`O` or the sum of two adjacent members of $`O`, so $`c = 1`; hence proportional
+orbit sums differ by a sign.
 
 ## Main results
 
-* `RootPairing.exists_weylGroup_commute_smul_eq_orbitSum`: the block reflection of an orbit sum.
-* `RootPairing.eq_one_or_neg_one_of_orbitSum_eq_smul`: proportional orbit sums differ by a sign.
-* `RootPairing.orbitSumRealization`: the orbit-sum realization of `(P, b, σ)`.
+* {forward}`RootPairing.exists_weylGroup_commute_smul_eq_orbitSum`: the block reflection of an orbit
+  sum.
+* {forward}`RootPairing.eq_one_or_neg_one_of_orbitSum_eq_smul`: proportional orbit sums differ by a
+  sign.
+* {forward}`RootPairing.orbitSumRealization`: the orbit-sum realization of $`(P, b, \sigma)`.
 
 ## References
 
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, Claims 1 and 4, pp. 1–3.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, Claims 1 and 4, pp. 1–3.
 -/
 
 public section
@@ -77,7 +86,8 @@ private theorem sum_height_pos (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b
     (orbitIndices_nonempty P σ t)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- A `σ`-fixed vector whose coordinates vanish off a simple orbit `O` is a multiple of `β_O`. -/
+/-- A {lean}`σ`-fixed vector whose coordinates vanish off a simple orbit $`O` is a multiple of
+$`\beta_O`. -/
 private theorem eq_smul_orbitSum_of_toWeightBasis_repr_eq_zero
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i : ι} (hi : i ∈ b.support) {x : M}
     (hx : x ∈ LinearMap.fixedSubmodule σ.weightMap)
@@ -102,9 +112,9 @@ section Orbit
 
 variable [Finite ι] [P.IsCrystallographic]
 
-/-- **The block reflection of an orbit sum.** For every root `αᵣ` with orbit sum `β`, some Weyl
-group element commutes with `σ` and acts on `σ`-fixed weights as the reflection
-`x ↦ x - (2 / ⟨β, αᵣ∨⟩) ⟨x, αᵣ∨⟩ β`. -/
+/-- *The block reflection of an orbit sum.* For every root $`\alpha_r` with orbit sum $`\beta`, some
+Weyl group element commutes with {lean}`σ` and acts on {lean}`σ`-fixed weights as the reflection
+$`x \mapsto x - (2 / \langle\beta, \alpha_r\lor\rangle) \langle x, \alpha_r\lor\rangle \beta`. -/
 theorem exists_weylGroup_commute_smul_eq_orbitSum
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) (r : ι) :
     ∃ w : P.weylGroup, (w : P.Aut) * σ = σ * w ∧ ∀ x ∈ LinearMap.fixedSubmodule σ.weightMap,
@@ -118,7 +128,7 @@ theorem exists_weylGroup_commute_smul_eq_orbitSum
       div_self two_ne_zero, one_mul]
 
 /-- If the sum of two distinct simple roots in one simple orbit is a root, their Cartan integer is
-`-1`. -/
+$`-1`. -/
 private theorem pairingIn_eq_neg_one_of_root_add_mem
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i a c : ι} (hi : i ∈ b.support)
     (ha : a ∈ P.orbitIndices σ i) (hc : c ∈ P.orbitIndices σ i) (hac : a ≠ c)
@@ -138,8 +148,8 @@ private theorem pairingIn_eq_neg_one_of_root_add_mem
   simp only at htop
   omega
 
-/-- If `αₐ` and `αₐ'` are distinct members of an orbit `O` with `⟨αₐ', αₐ∨⟩ = -1`, then
-`⟨β_O, αₐ∨⟩ = 1`. -/
+/-- If $`\alpha_a` and $`\alpha_a'` are distinct members of an orbit $`O` with
+$`\langle\alpha_a', \alpha_a\lor\rangle = -1`, then $`\langle\beta_O, \alpha_a\lor\rangle = 1`. -/
 private theorem coroot'_orbitSum_eq_one_of_pairingIn_eq_neg_one
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i a a' : ι}
     (ha : a ∈ P.orbitIndices σ i) (ha' : a' ∈ P.orbitIndices σ i) (hne : a ≠ a')
@@ -165,9 +175,10 @@ section Descent
 
 variable [Finite ι] [P.IsCrystallographic] [P.IsRootSystem]
 
-/-- **One step of the height descent.** If `⟨β_r, αᵢ∨⟩ > 0` for a root `αᵣ` and a simple
-root `αᵢ`, and `β_r` has a positive coordinate off the orbit `O` of `i`, then the block reflection
-of `β_O` carries `β_r` to the orbit sum of a positive root of smaller total height. -/
+/-- *One step of the height descent.* If $`\langle\beta_r, \alpha_i\lor\rangle > 0` for a root
+$`\alpha_r` and a simple root $`\alpha_i`, and $`\beta_r` has a positive coordinate off the orbit
+$`O` of {lean}`i`, then the block reflection of $`\beta_O` carries $`\beta_r` to the orbit sum of a
+positive root of smaller total height. -/
 private theorem exists_commute_smul_orbitSum_lt
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {r i : ι}
     (hi : i ∈ b.support) (hri : 0 < P.coroot' i (P.orbitSum σ r)) {j : b.support}
@@ -197,8 +208,8 @@ private theorem exists_commute_smul_orbitSum_lt
       Int.cast_pos.mpr (sum_height_pos hσ (b.isPos_of_mem_support hi))
     exact Int.cast_lt.mp (by rw [h]; nlinarith)
 
-/-- **Height descent to a simple orbit.** The orbit sum of a positive root is carried by an
-automorphism commuting with `σ` to a positive multiple of a simple-orbit sum. -/
+/-- *Height descent to a simple orbit.* The orbit sum of a positive root is carried by an
+automorphism commuting with {lean}`σ` to a positive multiple of a simple-orbit sum. -/
 private theorem exists_commute_smul_orbitSum_eq_smul
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {r : ι} (hr : b.IsPos r) :
     ∃ g : P.Aut, g * σ = σ * g ∧ ∃ i ∈ b.support, ∃ c : K, 0 < c ∧
@@ -229,8 +240,8 @@ private theorem exists_commute_smul_orbitSum_eq_smul
   · rw [mul_assoc, hwσ, ← mul_assoc, hg, mul_assoc]
   · rw [mul_smul, hwr, hgr]
 
-/-- If `αₛ = αₐ + αₐ'` for adjacent members `αₐ`, `αₐ'` of a simple orbit `O`, and the orbit sum
-`β_s` is a multiple `c • β_O`, then `c = 1`. -/
+/-- If $`\alpha_s = \alpha_a + \alpha_a'` for adjacent members $`\alpha_a`, $`\alpha_a'` of a simple
+orbit $`O`, and the orbit sum $`\beta_s` is a multiple $`c \cdot \beta_O`, then $`c = 1`. -/
 private theorem eq_one_of_orbitSum_eq_smul_of_root_eq_add
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i s a a' : ι} (hi : i ∈ b.support)
     {c : K} (h : P.orbitSum σ s = c • P.orbitSum σ i) (hs : b.IsPos s)
@@ -282,7 +293,7 @@ variable [Finite ι] [P.IsCrystallographic]
 
 variable (P σ)
 
-/-- A root whose orbit sum is the folded root `u`. -/
+/-- A root whose orbit sum is the folded root {lean}`u`. -/
 private noncomputable def foldRep (u : P.foldedIndices σ) : ι :=
   (mem_foldedIndices.mp u.property).choose
 
@@ -291,7 +302,8 @@ private theorem orbitSum_foldRep (u : P.foldedIndices σ) :
     P.orbitSum σ (P.foldRep σ u) = u :=
   (mem_foldedIndices.mp u.property).choose_spec
 
-/-- The folded coroot of `u = β_r`: the functional `(2 / ⟨β_r, αᵣ∨⟩) αᵣ∨` on fixed weights. -/
+/-- The folded coroot of $`u = \beta_r`: the functional
+$`(2 / \langle\beta_r, \alpha_r\lor\rangle) \alpha_r\lor` on fixed weights. -/
 private noncomputable def foldCoroot (u : P.foldedIndices σ) :
     Module.Dual K (LinearMap.fixedSubmodule σ.weightMap) :=
   (2 / P.coroot' (P.foldRep σ u) u) •
@@ -365,8 +377,8 @@ section Reduced
 
 variable [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem]
 
-/-- If `αₐ` and `α_c` are adjacent members of a simple orbit, then `αₐ + α_c + αⱼ` is not a root
-for any `j` in the orbit. -/
+/-- If $`\alpha_a` and $`\alpha_c` are adjacent members of a simple orbit, then
+$`\alpha_a + \alpha_c + \alpha_j` is not a root for any {lean}`j` in the orbit. -/
 private theorem root_add_notMem_range_root
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i a c j t : ι} (hi : i ∈ b.support)
     (ha : a ∈ P.orbitIndices σ i) (hc : c ∈ P.orbitIndices σ i) (hj : j ∈ P.orbitIndices σ i)
@@ -397,8 +409,9 @@ private theorem root_add_notMem_range_root
     P.pairingIn_eq_zero_iff.mp hja', P.pairingIn_eq_zero_iff.mp hjc']
   simp
 
-/-- **Positive roots supported on a simple orbit.** A positive root whose coordinates vanish off
-a simple orbit `O` is a simple root of `O` or the sum `αₐ + α_c` of two adjacent members of `O`. -/
+/-- *Positive roots supported on a simple orbit.* A positive root whose coordinates vanish off a
+simple orbit $`O` is a simple root of $`O` or the sum $`\alpha_a + \alpha_c` of two adjacent members
+of $`O`. -/
 private theorem mem_orbitIndices_or_root_eq_add
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i t : ι} (hi : i ∈ b.support)
     (ht : b.IsPos t)
@@ -435,8 +448,8 @@ private theorem mem_orbitIndices_or_root_eq_add
       pairingIn_eq_neg_one_of_root_add_mem hσ hi hjO htO hne.symm ⟨k, by rw [hk, add_comm]⟩, hk⟩
   · exact (root_add_notMem_range_root hσ hi ha hc hjO hac hca hta ⟨k, hk⟩).elim
 
-/-- **Positive multiples of a simple-orbit sum.** If an orbit sum is a positive multiple `c • β_O`
-of a simple-orbit sum, then `c = 1`. -/
+/-- *Positive multiples of a simple-orbit sum.* If an orbit sum is a positive multiple
+$`c \cdot \beta_O` of a simple-orbit sum, then $`c = 1`. -/
 private theorem eq_one_of_orbitSum_eq_smul (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     {i s : ι} (hi : i ∈ b.support) {c : K} (hc : 0 < c)
     (h : P.orbitSum σ s = c • P.orbitSum σ i) : c = 1 := by
@@ -462,8 +475,8 @@ private theorem eq_one_of_orbitSum_eq_smul (hσ : ∀ j ∈ b.support, σ.indexE
     exact (sub_eq_zero.mp ((smul_eq_zero.mp h').resolve_right (orbitSum_ne_zero hσ i))).symm
   · exact eq_one_of_orbitSum_eq_smul_of_root_eq_add hσ hi h hs ha ha' haa' ha'a hsa
 
-/-- **Proportional orbit sums differ by a sign.** If one orbit sum is a scalar multiple `c` of
-another, then `c = 1` or `c = -1`. -/
+/-- *Proportional orbit sums differ by a sign.* If one orbit sum is a scalar multiple {lean}`c` of
+another, then $`c = 1` or $`c = -1`. -/
 theorem eq_one_or_neg_one_of_orbitSum_eq_smul
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {r₁ r₂ : ι} {c : K}
     (h : P.orbitSum σ r₂ = c • P.orbitSum σ r₁) : c = 1 ∨ c = -1 := by
@@ -497,7 +510,7 @@ section Realization
 
 variable (P b σ) (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
 
-/-- The root pairing of the fold, on the `σ`-fixed weights and their dual. -/
+/-- The root pairing of the fold, on the {lean}`σ`-fixed weights and their dual. -/
 private noncomputable def foldPairing :
     RootPairing (P.foldedIndices σ) K (LinearMap.fixedSubmodule σ.weightMap)
       (Module.Dual K (LinearMap.fixedSubmodule σ.weightMap)) :=
@@ -542,10 +555,10 @@ private noncomputable def foldBase : (P.foldPairing b σ hσ).Base :=
     {u : P.foldedIndices σ | ∃ j ∈ b.support, P.orbitSum σ j = (u : M)}
     (b.linearIndepOn_foldedRootEmb hσ) (b.foldedRootEmb_mem_closure_or_neg_mem_closure hσ)
 
-/-- **The general orbit-sum fold.** For a finite reduced crystallographic root system `P` over a
-linearly ordered field, with base `b`, and an automorphism `σ` permuting the simple roots, the
-distinct orbit sums form a reduced crystallographic root system on the `σ`-fixed weights, with
-simple roots the simple-orbit sums. -/
+/-- *The general orbit-sum fold.* For a finite reduced crystallographic root system {lean}`P` over a
+linearly ordered field, with base {lean}`b`, and an automorphism {lean}`σ` permuting the simple
+roots, the distinct orbit sums form a reduced crystallographic root system on the {lean}`σ`-fixed
+weights, with simple roots the simple-orbit sums. -/
 noncomputable def orbitSumRealization : P.OrbitSumRealization b σ where
   pairing := P.foldPairing b σ hσ
   base := P.foldBase b σ hσ

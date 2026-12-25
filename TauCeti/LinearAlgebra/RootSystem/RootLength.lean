@@ -7,97 +7,116 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long and short simple roots of a Dynkin type
 
 A Cartan matrix records more than an unoriented diagram: the ratio of a transposed pair of its
 off-diagonal entries is the ratio of the squared lengths of the two simple roots. This file reads
-that information off the standard Cartan matrices of `TauCeti.DynkinType`, pinning for each type
-which of its nodes carry long simple roots and which carry short ones, and then proves that the
-reading is correct against Mathlib's `RootPairing.RootPositiveForm.rootLength`.
+that information off the standard Cartan matrices of {name}`TauCeti.DynkinType`, pinning for each
+type which of its nodes carry long simple roots and which carry short ones, and then proves that the
+reading is correct against Mathlib's {name}`RootPairing.RootPositiveForm.rootLength`.
 
 Two pieces of data are attached to a type, both read off family by family.
-`TauCeti.DynkinType.rootLength` gives the relative squared length of each simple root, normalised
-for a *valid* type so that a shortest one has length `1`; it symmetrises the standard Cartan matrix
-*on the right*, `A i j * ℓ j = A j i * ℓ i`, so it is integral where the symmetriser `d` asked for
-by `TauCeti.IsFiniteType`, which scales the matrix on the left, is rational: that one is the
-reciprocal `d i = (ℓ i)⁻¹`. `TauCeti.DynkinType.IsLongSimpleRoot` then singles out the long nodes.
-Away from the degenerate `B 1` those are exactly the nodes of maximal length
-(`TauCeti.DynkinType.isLongSimpleRoot_iff`), in particular for a valid type.
+{forward}`TauCeti.DynkinType.rootLength` gives the relative squared length of each simple root,
+normalised for a _valid_ type so that a shortest one has length $`1`; it symmetrises the standard
+Cartan matrix _on the right_, $`A(i, j) \cdot \mathcal{l}(j) = A(j, i) \cdot \mathcal{l}(i)`, so it
+is integral where the symmetriser $`d` asked for by
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic")}`TauCeti.IsFiniteType`, which
+scales the matrix on the left, is rational: that one is the reciprocal
+$`d i = (\mathcal{l} i)^{-1}`. {forward}`TauCeti.DynkinType.IsLongSimpleRoot` then singles out the
+long nodes. Away from the degenerate {forward_lean (ns := TauCeti.DynkinType)}`B 1` those are
+exactly the nodes of maximal length ({forward}`TauCeti.DynkinType.isLongSimpleRoot_iff`), in
+particular for a valid type.
 
 A handful of degenerate types stand between the family-wise reading and its intended meaning, and
-each of the four statements below that meets one is proved first in its exact form, naming the
-types it excludes, and then specialised to a valid type for the downstream consumers, which reach a
-type through `TauCeti.HasCartanType` and so have validity and nothing else. The sole node of `C 1`
-is the last node of the `Cₙ` family, hence long, of length `2`: nothing shorter sits beside it to
-normalise against, so `rootLength` is off by the factor `2` there. The sole node of `B 1` is the
-last node of the `Bₙ` family, hence short, while being of maximal length for want of competition:
-that is the one type where the family-wise reading and the maximality reading of
-`IsLongSimpleRoot` part company. Finally the rank-zero types `A 0`, `B 0`, `C 0` and `D 0` have no
-node at all. A statement quantified over the nodes cannot see that, but an existential one can.
+each of the four statements below that meets one is proved first in its exact form, naming the types
+it excludes, and then specialised to a valid type for the downstream consumers, which reach a type
+through {name}`TauCeti.HasCartanType` and so have validity and nothing else. The sole node of
+{forward_lean (ns := TauCeti.DynkinType)}`C 1` is the last node of the $`C_n` family, hence long, of
+length $`2`: nothing shorter sits beside it to normalise against, so
+{forward (full := TauCeti.DynkinType.rootLength)}`rootLength` is off by the factor $`2` there. The
+sole node of {forward_lean (ns := TauCeti.DynkinType)}`B 1` is the last node of the $`B_n` family,
+hence short, while being of maximal length for want of competition: that is the one type where the
+family-wise reading and the maximality reading of
+{forward (full := TauCeti.DynkinType.IsLongSimpleRoot)}`IsLongSimpleRoot` part company. Finally the
+rank-zero types {forward_lean (ns := TauCeti.DynkinType)}`A 0`,
+{forward_lean (ns := TauCeti.DynkinType)}`B 0`, {forward_lean (ns := TauCeti.DynkinType)}`C 0` and
+{forward_lean (ns := TauCeti.DynkinType)}`D 0` have no node at all. A statement quantified over the
+nodes cannot see that, but an existential one can.
 
 ## The Bourbaki numbering
 
-Everything here is stated against the node numbering of `TauCeti.DynkinType.cartanMatrix`, which is
-Bourbaki's with node `i` at `Fin` index `i - 1`. Zero-based `Fin` indices against one-based
-Bourbaki labels are the standing trap, so the numbering is pinned explicitly: the `Aₙ` chain runs
-`0, 1, …, n - 1` in order; `Bₙ` and `Cₙ` continue that chain with the double edge between `n - 2`
-and `n - 1`, the short simple root being the last node of `Bₙ` and the long one the last node of
-`Cₙ`; `Dₙ` forks at `n - 3`; `Eₙ` follows Bourbaki with index `1` the branch node; `F₄` has
-`0, 1` long and `2, 3` short; and `G₂` is short then long, so `TauCeti.DynkinType.IsLongSimpleRoot`
-selects index `1` there.
+Everything here is stated against the node numbering of {name}`TauCeti.DynkinType.cartanMatrix`,
+which is Bourbaki's with node $`i` at {name}`Fin` index $`i - 1`. Zero-based {name}`Fin` indices
+against one-based Bourbaki labels are the standing trap, so the numbering is pinned explicitly: the
+$`A_n` chain runs $`0, 1, \ldots, n - 1` in order; $`B_n` and $`C_n` continue that chain with the
+double edge between $`n - 2` and $`n - 1`, the short simple root being the last node of $`B_n` and
+the long one the last node of $`C_n`; $`D_n` forks at $`n - 3`; $`E_n` follows Bourbaki with index
+$`1` the branch node; $`F_4` has $`0, 1` long and $`2, 3` short; and $`G_2` is short then long, so
+{forward}`TauCeti.DynkinType.IsLongSimpleRoot` selects index $`1` there.
 
-`G₂` is the one place where Mathlib's convention differs from Bourbaki's, and
-`TauCeti.DynkinType.cartanMatrix` follows Bourbaki: Mathlib's `CartanMatrix.G₂ = !![2, -3; -1, 2]`
-is documented as the transpose of Bourbaki's plate IX matrix, so the standard matrix pinned here is
-`CartanMatrix.G₂ᵀ = !![2, -1; -3, 2]`, whose short simple root comes first. That orientation is
-what `TauCeti.DynkinType.cartanMatrix_mul_rootLength` forces: reading the lengths off the
-transposed matrix instead would make that identity false.
+$`G_2` is the one place where Mathlib's convention differs from Bourbaki's, and
+{name}`TauCeti.DynkinType.cartanMatrix` follows Bourbaki: Mathlib's
+{lean}`CartanMatrix.G₂ = !![2, -3; -1, 2]` is documented as the transpose of Bourbaki's plate IX
+matrix, so the standard matrix pinned here is
+$`G_2^{T} = \begin{pmatrix} 2 & -1 \\ -3 & 2 \end{pmatrix}`, whose short simple root comes first.
+That orientation is what {forward}`TauCeti.DynkinType.cartanMatrix_mul_rootLength` forces: reading
+the lengths off the transposed matrix instead would make that identity false.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.rootLength`: the relative squared length of each simple root of a type.
-* `TauCeti.DynkinType.IsLongSimpleRoot`: the nodes its family calls long, which for a valid type
-  are exactly those carrying a simple root of maximal length.
-* `TauCeti.DynkinType.toSymmetrizableDatumTranspose`: packages `t.cartanMatrixᵀ` with the root
-  length vector `t.rootLength` as a `TauCeti.SymmetrizableDatum`.
+* {forward}`TauCeti.DynkinType.rootLength`: the relative squared length of each simple root of a
+  type.
+* {forward}`TauCeti.DynkinType.IsLongSimpleRoot`: the nodes its family calls long, which for a valid
+  type are exactly those carrying a simple root of maximal length.
+* {forward}`TauCeti.DynkinType.toSymmetrizableDatumTranspose`: packages the transpose of
+  {forward}`TauCeti.DynkinType.cartanMatrix` of $`t` with the root length vector
+  {forward}`TauCeti.DynkinType.rootLength` of $`t` as a {name}`TauCeti.SymmetrizableDatum`.
 
 ## Main results
 
-* `TauCeti.DynkinType.cartanMatrix_mul_rootLength`: the standard Cartan matrix of a type is
-  symmetrised on the right by `rootLength`, that is `A i j * ℓ j = A j i * ℓ i`. This is the
-  identity that pins the relative lengths, and it holds for every type, valid or not.
-* `TauCeti.DynkinType.exists_rootLength_eq_one_iff`: a type has a simple root of length `1` exactly
-  when it has a node at all and is not `C 1`, whose sole node has length `2`; with
-  `TauCeti.DynkinType.rootLength_pos` this is the normalisation of the lengths.
-  `TauCeti.DynkinType.exists_rootLength_eq_one` is the corollary for a valid type.
-* `TauCeti.DynkinType.isLongSimpleRoot_iff`: outside the degenerate `B 1`, a node is long exactly
-  when its simple root has maximal length; `B 1` has a single node, which is of maximal length
-  while `IsLongSimpleRoot` calls it short, because it is the short node of the `Bₙ` family.
-  `TauCeti.DynkinType.isLongSimpleRoot_iff_of_valid` is the corollary for a valid type.
-* `TauCeti.DynkinType.forall_isLongSimpleRoot_iff`: a type has all its simple roots long exactly
-  when it is simply laced, has no node at all, or is `C 1`; for a valid type this is
-  `TauCeti.DynkinType.forall_isLongSimpleRoot_iff_isSimplyLaced`.
-* `TauCeti.DynkinType.exists_isLongSimpleRoot_iff`: a type has a long simple root exactly when it
-  has a node at all and is not `B 1`; `TauCeti.DynkinType.exists_isLongSimpleRoot` is the corollary
-  for a valid type.
-* `TauCeti.DynkinType.isLongSimpleRoot_congr`: the predicate transports along an equality of
-  diagrams.
-* `TauCeti.DynkinType.isLongSimpleRoot_C_iff_not_isLongSimpleRoot_B`: `Bₙ` and `Cₙ` carry the same
-  diagram with the lengths exchanged.
-* `RootPairing.RootPositiveForm.rootLength_le_iff_pairingIn_le`: in any root pairing
+* {forward}`TauCeti.DynkinType.cartanMatrix_mul_rootLength`: the standard Cartan matrix of a type is
+  symmetrised on the right by {forward (full := TauCeti.DynkinType.rootLength)}`rootLength`, that is
+  $`A(i, j) \cdot \mathcal{l}(j) = A(j, i) \cdot \mathcal{l}(i)`. This is the identity that pins the
+  relative lengths, and it holds for every type, valid or not.
+* {forward}`TauCeti.DynkinType.exists_rootLength_eq_one_iff`: a type has a simple root of length
+  $`1` exactly when it has a node at all and is not {forward_lean (ns := TauCeti.DynkinType)}`C 1`,
+  whose sole node has length $`2`; with {forward}`TauCeti.DynkinType.rootLength_pos` this is the
+  normalisation of the lengths. {forward}`TauCeti.DynkinType.exists_rootLength_eq_one` is the
+  corollary for a valid type.
+* {forward}`TauCeti.DynkinType.isLongSimpleRoot_iff`: outside the degenerate
+  {forward_lean (ns := TauCeti.DynkinType)}`B 1`, a node is long exactly when its simple root has
+  maximal length; {forward_lean (ns := TauCeti.DynkinType)}`B 1` has a single node, which is of
+  maximal length while {forward (full := TauCeti.DynkinType.IsLongSimpleRoot)}`IsLongSimpleRoot`
+  calls it short, because it is the short node of the $`B_n` family.
+  {forward}`TauCeti.DynkinType.isLongSimpleRoot_iff_of_valid` is the corollary for a valid type.
+* {forward}`TauCeti.DynkinType.forall_isLongSimpleRoot_iff`: a type has all its simple roots long
+  exactly when it is simply laced, has no node at all, or is
+  {forward_lean (ns := TauCeti.DynkinType)}`C 1`; for a valid type this is
+  {forward}`TauCeti.DynkinType.forall_isLongSimpleRoot_iff_isSimplyLaced`.
+* {forward}`TauCeti.DynkinType.exists_isLongSimpleRoot_iff`: a type has a long simple root exactly
+  when it has a node at all and is not {forward_lean (ns := TauCeti.DynkinType)}`B 1`;
+  {forward}`TauCeti.DynkinType.exists_isLongSimpleRoot` is the corollary for a valid type.
+* {forward}`TauCeti.DynkinType.isLongSimpleRoot_congr`: the predicate transports along an equality
+  of diagrams.
+* {forward}`TauCeti.DynkinType.isLongSimpleRoot_C_iff_not_isLongSimpleRoot_B`: $`B_n` and $`C_n`
+  carry the same diagram with the lengths exchanged.
+* {forward}`RootPairing.RootPositiveForm.rootLength_le_iff_pairingIn_le`: in any root pairing
   carrying a root-positive form, two roots meeting at a strictly negative pairing compare in length
   exactly as the transposed pair of pairings compares. This is the statement that makes the
   Cartan-matrix reading above meaningful.
-* `RootPairing.RootPositiveForm.rootLength_le_iff_dynkinRootLength_le`: for a base matched
+* {forward}`RootPairing.RootPositiveForm.rootLength_le_iff_dynkinRootLength_le`: for a base matched
   to a Dynkin type, adjacent simple roots compare in length exactly as
-  `TauCeti.DynkinType.rootLength` says they do.
+  {forward}`TauCeti.DynkinType.rootLength` says they do.
 
 ## References
 
-See Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, plates I-IX, for the numbering and the
-root lengths, and Kac, *Infinite Dimensional Lie Algebras*, Chapter 2, for symmetrisable Cartan
+See Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, plates I-IX, for the numbering and the
+root lengths, and Kac, _Infinite Dimensional Lie Algebras_, Chapter 2, for symmetrisable Cartan
 matrices.
 -/
 
@@ -108,21 +127,22 @@ namespace TauCeti
 namespace DynkinType
 
 /-- The relative squared length of the simple roots of a Dynkin type, in the Bourbaki numbering of
-`TauCeti.DynkinType.cartanMatrix`, given family by family and normalised, for a valid type, so that
-a shortest simple root has length `1`.
+{name}`TauCeti.DynkinType.cartanMatrix`, given family by family and normalised, for a valid type, so
+that a shortest simple root has length $`1`.
 
-"Length" is squared length, as in Mathlib's `RootPairing.RootPositiveForm.rootLength`: it is the
-value of an invariant form on a root with itself. The vector symmetrises the standard Cartan matrix
-on the right (`TauCeti.DynkinType.cartanMatrix_mul_rootLength`), the symmetriser `d` that scales it
-on the left, as in `TauCeti.IsFiniteType`, being the reciprocal `d i = (ℓ i)⁻¹`. Either way the
-matrix alone determines the vector up to a positive factor once the diagram is connected; the
-normalisation fixes that factor.
+"Length" is squared length, as in Mathlib's {name}`RootPairing.RootPositiveForm.rootLength`: it is
+the value of an invariant form on a root with itself. The vector symmetrises the standard Cartan
+matrix on the right ({forward}`TauCeti.DynkinType.cartanMatrix_mul_rootLength`), the symmetriser
+$`d` that scales it on the left, as in
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic")}`TauCeti.IsFiniteType`, being
+the reciprocal $`d i = (\mathcal{l} i)^{-1}`. Either way the matrix alone determines the vector up
+to a positive factor once the diagram is connected; the normalisation fixes that factor.
 
-Validity is what the normalisation needs, and among the types of positive rank `C 1` is the one
-that lacks it (the rank-zero types have no node to normalise against): its sole node is
-the last node of the `Cₙ` family, hence of length `2`, with no shorter node beside it, so every
-length there is twice what the normalisation would ask. That type is excluded by
-`TauCeti.DynkinType.Valid`, and `rootLength` keeps the family-wise reading on it. -/
+Validity is what the normalisation needs, and among the types of positive rank {lean}`C 1` is the
+one that lacks it (the rank-zero types have no node to normalise against): its sole node is the last
+node of the $`C_n` family, hence of length $`2`, with no shorter node beside it, so every length
+there is twice what the normalisation would ask. That type is excluded by
+{name}`TauCeti.DynkinType.Valid`, and {name}`rootLength` keeps the family-wise reading on it. -/
 def rootLength : (t : DynkinType) → Fin t.rank → ℤ
   | .A _, _ | .D _, _ | .E6, _ | .E7, _ | .E8, _ => 1
   | .B n, i => if (i : ℕ) + 1 = n then 1 else 2
@@ -158,14 +178,14 @@ lemma rootLength_pos (t : DynkinType) (i : Fin t.rank) : 0 < t.rootLength i := b
   cases t <;> simp only [rootLength_A, rootLength_B, rootLength_C, rootLength_D, rootLength_E6,
     rootLength_E7, rootLength_E8, rootLength_F4, rootLength_G2] <;> (try split_ifs) <;> norm_num
 
-/-- **A Dynkin type has a simple root of length `1` exactly when it has a node at all and is not
-`C 1`.** With `TauCeti.DynkinType.rootLength_pos` this is the normalisation that
-`TauCeti.DynkinType.rootLength` is stated up to: away from the two exceptions the shortest simple
-roots are exactly those of length `1`.
+/-- *A Dynkin type has a simple root of length $`1` exactly when it has a node at all and is not
+{lean}`C 1`.* With {name}`TauCeti.DynkinType.rootLength_pos` this is the normalisation that
+{name}`TauCeti.DynkinType.rootLength` is stated up to: away from the two exceptions the shortest
+simple roots are exactly those of length $`1`.
 
-Both exceptions are degenerate. The rank-zero types `A 0`, `B 0`, `C 0` and `D 0` have no simple
-root at all to exhibit; and the sole node of `C 1` is the last node of the `Cₙ` family, which that
-family calls long and gives length `2`. -/
+Both exceptions are degenerate. The rank-zero types {lean}`A 0`, {lean}`B 0`, {lean}`C 0` and
+{lean}`D 0` have no simple root at all to exhibit; and the sole node of {lean}`C 1` is the last node
+of the $`C_n` family, which that family calls long and gives length $`2`. -/
 theorem exists_rootLength_eq_one_iff (t : DynkinType) :
     (∃ i, t.rootLength i = 1) ↔ 0 < t.rank ∧ t ≠ C 1 := by
   refine ⟨fun ⟨i, hi⟩ ↦ ⟨i.pos, ?_⟩, fun ⟨hr, hne⟩ ↦ ?_⟩
@@ -188,23 +208,25 @@ theorem exists_rootLength_eq_one_iff (t : DynkinType) :
     | F4 => exact ⟨⟨2, by simp⟩, by simp⟩
     | G2 => exact ⟨⟨0, by simp⟩, by simp⟩
 
-/-- **A valid Dynkin type has a simple root of length `1`.** This is
-`TauCeti.DynkinType.exists_rootLength_eq_one_iff` for a valid type, which excludes both of its
-exceptions: the rank-zero types and `C 1`. -/
+/-- *A valid Dynkin type has a simple root of length $`1`.* This is
+{name}`TauCeti.DynkinType.exists_rootLength_eq_one_iff` for a valid type, which excludes both of its
+exceptions: the rank-zero types and {lean}`C 1`. -/
 theorem exists_rootLength_eq_one {t : DynkinType} (ht : t.Valid) : ∃ i, t.rootLength i = 1 :=
   (exists_rootLength_eq_one_iff t).mpr ⟨rank_pos ht, by rintro rfl; simp at ht⟩
 
-/-- A simply-laced type has all its simple roots of length `1`. -/
+/-- A simply-laced type has all its simple roots of length $`1`. -/
 lemma rootLength_eq_one_of_isSimplyLaced {t : DynkinType} (ht : t.IsSimplyLaced)
     (i : Fin t.rank) : t.rootLength i = 1 := by
   cases t <;> simp_all
 
-/-- **The standard Cartan matrix of a Dynkin type is symmetrised on the right by `rootLength`.**
-Writing `A = t.cartanMatrix` and `ℓ = t.rootLength`, the products `A i j * ℓ j` are symmetric in
-`i` and `j`, so `ℓ i / ℓ j = A i j / A j i` whenever the two nodes are joined. This is what fixes
-the relative lengths, and with `TauCeti.DynkinType.rootLength_pos` it exhibits the rational
-symmetriser `d i = (ℓ i)⁻¹` that `TauCeti.IsFiniteType` asks for, which scales the matrix on the
-left rather than on the right as `ℓ` does.
+/-- *The standard Cartan matrix of a Dynkin type is symmetrised on the right by {name}`rootLength`.*
+Writing $`A =` {lean}`t.cartanMatrix` and $`\mathcal{l} =` {lean}`t.rootLength`, the products
+$`A(i, j) \cdot \mathcal{l}(j)` are symmetric in {lean}`i` and {lean}`j`, so
+$`\mathcal{l} i / \mathcal{l} j = A i j / A j i` whenever the two nodes are joined. This is what
+fixes the relative lengths, and with {name}`TauCeti.DynkinType.rootLength_pos` it exhibits the
+rational symmetriser $`d i = (\mathcal{l} i)^{-1}` that
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic")}`TauCeti.IsFiniteType` asks
+for, which scales the matrix on the left rather than on the right as $`\mathcal{l}` does.
 
 No validity hypothesis is needed: the identity holds for the degenerate low-rank types too. -/
 theorem cartanMatrix_mul_rootLength (t : DynkinType) (i j : Fin t.rank) :
@@ -235,8 +257,8 @@ section
 
 open scoped Matrix
 
-/-- Package the transposed Cartan matrix `t.cartanMatrixᵀ` with the root length vector
-`t.rootLength` as a `TauCeti.SymmetrizableDatum`. -/
+/-- Package the transposed Cartan matrix {lean}`t.cartanMatrixᵀ` with the root length vector
+{lean}`t.rootLength` as a {name}`TauCeti.SymmetrizableDatum`. -/
 def toSymmetrizableDatumTranspose (t : DynkinType) :
     SymmetrizableDatum (Fin t.rank) where
   cartan := t.cartanMatrixᵀ
@@ -262,16 +284,17 @@ theorem toSymmetrizableDatumTranspose_symmetrizer (t : DynkinType) (i : Fin t.ra
 
 end
 
-/-- A simple root of a Dynkin type is **long** when its type's family calls that node long, in the
-Bourbaki numbering of `TauCeti.DynkinType.cartanMatrix`: simply-laced types have all their simple
-roots of the same length, hence all long; `Bₙ` is short at its last node, `Cₙ` long only at its
-last node, `F₄` long at its first two nodes and `G₂` long at its second, following Bourbaki's
-numbering as `TauCeti.DynkinType.cartanMatrix` pins it.
+/-- A simple root of a Dynkin type is *long* when its type's family calls that node long, in the
+Bourbaki numbering of {name}`TauCeti.DynkinType.cartanMatrix`: simply-laced types have all their
+simple roots of the same length, hence all long; $`B_n` is short at its last node, $`C_n` long only
+at its last node, $`F_4` long at its first two nodes and $`G_2` long at its second, following
+Bourbaki's numbering as {name}`TauCeti.DynkinType.cartanMatrix` pins it.
 
-Away from the degenerate `B 1` this is exactly maximality of length among the simple roots
-(`TauCeti.DynkinType.isLongSimpleRoot_iff`), in particular for a valid type
-(`TauCeti.DynkinType.isLongSimpleRoot_iff_of_valid`). `B 1` really is an exception: it has a single
-node, of maximal length, that this predicate calls short as the short node of the `Bₙ` family. -/
+Away from the degenerate {lean}`B 1` this is exactly maximality of length among the simple roots
+({forward}`TauCeti.DynkinType.isLongSimpleRoot_iff`), in particular for a valid type
+({forward}`TauCeti.DynkinType.isLongSimpleRoot_iff_of_valid`). {lean}`B 1` really is an exception:
+it has a single node, of maximal length, that this predicate calls short as the short node of the
+$`B_n` family. -/
 def IsLongSimpleRoot : (t : DynkinType) → Fin t.rank → Prop
   | .A _, _ | .D _, _ | .E6, _ | .E7, _ | .E8, _ => True
   | .B n, i => (i : ℕ) + 1 < n
@@ -286,8 +309,8 @@ instance : ∀ t : DynkinType, DecidablePred t.IsLongSimpleRoot
   | .F4 => fun i ↦ inferInstanceAs (Decidable ((i : ℕ) < 2))
   | .G2 => fun i ↦ inferInstanceAs (Decidable ((i : ℕ) = 1))
 
-/-- **The long-root predicate transports along an equality of diagrams.** Transporting the
-statement together with its index type avoids dependent rewriting through `DynkinType.rank`. -/
+/-- *The long-root predicate transports along an equality of diagrams.* Transporting the statement
+together with its index type avoids dependent rewriting through {name}`DynkinType.rank`. -/
 theorem isLongSimpleRoot_congr {t u : DynkinType} (h : t = u) (i : Fin t.rank) :
     t.IsLongSimpleRoot i ↔ u.IsLongSimpleRoot (finCongr (congrArg DynkinType.rank h) i) := by
   subst u
@@ -311,12 +334,12 @@ theorem isLongSimpleRoot_congr {t u : DynkinType} (h : t = u) (i : Fin t.rank) :
 @[simp] lemma isLongSimpleRoot_G2 :
     G2.IsLongSimpleRoot = fun i : Fin G2.rank ↦ (i : ℕ) = 1 := (rfl)
 
-/-- **A node of a Dynkin type other than `B 1` is long exactly when its simple root has maximal
-length.**
+/-- *A node of a Dynkin type other than {lean}`B 1` is long exactly when its simple root has maximal
+length.*
 
-The exception is not decoration. The degenerate type `B 1` has a single node, necessarily of maximal
-length, but `TauCeti.DynkinType.IsLongSimpleRoot` calls it short because it is the short node of
-the `Bₙ` family; that node is the only counterexample among all the types. -/
+The exception is not decoration. The degenerate type {lean}`B 1` has a single node, necessarily of
+maximal length, but {name}`TauCeti.DynkinType.IsLongSimpleRoot` calls it short because it is the
+short node of the $`B_n` family; that node is the only counterexample among all the types. -/
 theorem isLongSimpleRoot_iff {t : DynkinType} (ht : t ≠ B 1) (i : Fin t.rank) :
     t.IsLongSimpleRoot i ↔ ∀ j, t.rootLength j ≤ t.rootLength i := by
   cases t with
@@ -351,9 +374,9 @@ theorem isLongSimpleRoot_iff {t : DynkinType} (ht : t ≠ B 1) (i : Fin t.rank) 
         have h₀ := h j₀
         split_ifs at h₀ <;> omega
 
-/-- **A node of a valid Dynkin type is long exactly when its simple root has maximal length.** This
-is `TauCeti.DynkinType.isLongSimpleRoot_iff` for a valid type, which excludes its one exception
-`B 1`. -/
+/-- *A node of a valid Dynkin type is long exactly when its simple root has maximal length.* This is
+{name}`TauCeti.DynkinType.isLongSimpleRoot_iff` for a valid type, which excludes its one exception
+{lean}`B 1`. -/
 theorem isLongSimpleRoot_iff_of_valid {t : DynkinType} (ht : t.Valid) (i : Fin t.rank) :
     t.IsLongSimpleRoot i ↔ ∀ j, t.rootLength j ≤ t.rootLength i :=
   isLongSimpleRoot_iff (by rintro rfl; simp at ht) i
@@ -363,11 +386,12 @@ lemma isLongSimpleRoot_of_isSimplyLaced {t : DynkinType} (ht : t.IsSimplyLaced) 
     t.IsLongSimpleRoot i := by
   cases t <;> simp_all
 
-/-- **A Dynkin type has all its simple roots long exactly when it is simply laced, has no node at
-all, or is `C 1`.** The multiply-laced types `Bₙ`, `Cₙ`, `F₄` and `G₂` each have a short simple
-root, save in the two degenerate cases the right-hand side names: the rank-zero `B 0` and `C 0`,
-which have no node at all to be short, and `C 1`, whose sole node the `Cₙ` family calls long. The
-remaining degenerate type `B 1` is no exception, its sole node being short. -/
+/-- *A Dynkin type has all its simple roots long exactly when it is simply laced, has no node at
+all, or is {lean}`C 1`.* The multiply-laced types $`B_n`, $`C_n`, $`F_4` and $`G_2` each have a
+short simple root, save in the two degenerate cases the right-hand side names: the rank-zero
+{lean}`B 0` and {lean}`C 0`, which have no node at all to be short, and {lean}`C 1`, whose sole node
+the $`C_n` family calls long. The remaining degenerate type {lean}`B 1` is no exception, its sole
+node being short. -/
 theorem forall_isLongSimpleRoot_iff (t : DynkinType) :
     (∀ i, t.IsLongSimpleRoot i) ↔ t.IsSimplyLaced ∨ t.rank = 0 ∨ t = C 1 := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -407,9 +431,9 @@ theorem forall_isLongSimpleRoot_iff (t : DynkinType) :
       simp only [isLongSimpleRoot_C]
       omega
 
-/-- **A valid Dynkin type has all its simple roots long exactly when it is simply laced.** This is
-`TauCeti.DynkinType.forall_isLongSimpleRoot_iff` for a valid type, which excludes both of its
-degenerate cases: the rank-zero `B 0` and `C 0`, and `C 1`. -/
+/-- *A valid Dynkin type has all its simple roots long exactly when it is simply laced.* This is
+{name}`TauCeti.DynkinType.forall_isLongSimpleRoot_iff` for a valid type, which excludes both of its
+degenerate cases: the rank-zero {lean}`B 0` and {lean}`C 0`, and {lean}`C 1`. -/
 theorem forall_isLongSimpleRoot_iff_isSimplyLaced {t : DynkinType} (ht : t.Valid) :
     (∀ i, t.IsLongSimpleRoot i) ↔ t.IsSimplyLaced := by
   refine (forall_isLongSimpleRoot_iff t).trans (or_iff_left ?_)
@@ -418,9 +442,9 @@ theorem forall_isLongSimpleRoot_iff_isSimplyLaced {t : DynkinType} (ht : t.Valid
     omega
   · simp at ht
 
-/-- **A Dynkin type has a long simple root exactly when it has a node at all and is not `B 1`.**
+/-- *A Dynkin type has a long simple root exactly when it has a node at all and is not {lean}`B 1`.*
 Both exceptions are degenerate: the rank-zero types have no node to be long, and the sole node of
-`B 1` is the short last node of the `Bₙ` family. -/
+{lean}`B 1` is the short last node of the $`B_n` family. -/
 theorem exists_isLongSimpleRoot_iff (t : DynkinType) :
     (∃ i, t.IsLongSimpleRoot i) ↔ 0 < t.rank ∧ t ≠ B 1 := by
   refine ⟨fun ⟨i, hi⟩ ↦ ⟨i.pos, ?_⟩, fun ⟨hr, hne⟩ ↦ ?_⟩
@@ -436,14 +460,14 @@ theorem exists_isLongSimpleRoot_iff (t : DynkinType) :
     exact ⟨i, (isLongSimpleRoot_iff hne i).mpr fun j ↦ hi j (Finset.mem_univ j)⟩
 
 /-- Every valid Dynkin type has a long simple root. This is
-`TauCeti.DynkinType.exists_isLongSimpleRoot_iff` for a valid type, which excludes both of its
-exceptions: the rank-zero types and `B 1`. -/
+{name}`TauCeti.DynkinType.exists_isLongSimpleRoot_iff` for a valid type, which excludes both of its
+exceptions: the rank-zero types and {lean}`B 1`. -/
 theorem exists_isLongSimpleRoot {t : DynkinType} (ht : t.Valid) : ∃ i, t.IsLongSimpleRoot i :=
   (exists_isLongSimpleRoot_iff t).mpr ⟨rank_pos ht, by rintro rfl; simp at ht⟩
 
-/-- **Types `Bₙ` and `Cₙ` have the same diagram with long and short exchanged.** Their standard
-Cartan matrices are transposes of one another (`CartanMatrix.B_transpose`), and this is that duality
-read at the level of root lengths: a node long in one type is short in the other. -/
+/-- *Types $`B_n` and $`C_n` have the same diagram with long and short exchanged.* Their standard
+Cartan matrices are transposes of one another ({name}`CartanMatrix.B_transpose`), and this is that
+duality read at the level of root lengths: a node long in one type is short in the other. -/
 theorem isLongSimpleRoot_C_iff_not_isLongSimpleRoot_B (n : ℕ) (i : Fin n) :
     (C n).IsLongSimpleRoot i ↔ ¬ (B n).IsLongSimpleRoot i := by
   have hi : (i : ℕ) < n := i.isLt
@@ -462,10 +486,10 @@ variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] [Algeb
   [FaithfulSMul S R] [Module S M] [IsScalarTower S R M]
   {P : RootPairing ι R M N} [P.IsValuedIn S]
 
-/-- **Two roots meeting at a strictly negative pairing compare in length exactly as their
-transposed pair of pairings compares.** This is the content behind reading root lengths off a
-Cartan matrix: `⟨αᵢ, αⱼ^∨⟩ / ⟨αⱼ, αᵢ^∨⟩` is the ratio `‖αᵢ‖² / ‖αⱼ‖²`, so the more negative entry
-belongs to the longer root.
+/-- *Two roots meeting at a strictly negative pairing compare in length exactly as their transposed
+pair of pairings compares.* This is the content behind reading root lengths off a Cartan matrix:
+$`\langle \alpha_i, \alpha_j^\vee \rangle / \langle \alpha_j, \alpha_i^\vee \rangle` is the ratio
+$`\|\alpha_i\|^2 / \|\alpha_j\|^2`, so the more negative entry belongs to the longer root.
 
 The negativity hypothesis is what pins the direction. It is automatic for two distinct simple roots
 of a base, whose pairings are nonpositive, once they are not orthogonal; for a pair with positive
@@ -483,14 +507,14 @@ section IsCrystallographic
 
 variable [CharZero R] {P : RootPairing ι R M N} [P.IsCrystallographic]
 
-/-- **A base matched to a Dynkin type has its adjacent simple roots comparing in length exactly as
-`TauCeti.DynkinType.rootLength` says.** The matching `e` is taken as data rather than through
-`TauCeti.HasCartanType` so that the statement names the node the comparison is made at; any witness
-of `TauCeti.HasCartanType` supplies one, and since the left-hand side does not mention `e`, the
-comparison read off the type is the same for every witness.
+/-- *A base matched to a Dynkin type has its adjacent simple roots comparing in length exactly as
+{name}`TauCeti.DynkinType.rootLength` says.* The matching {lean}`e` is taken as data rather than
+through {name}`TauCeti.HasCartanType` so that the statement names the node the comparison is made
+at; any witness of {name}`TauCeti.HasCartanType` supplies one, and since the left-hand side does not
+mention {lean}`e`, the comparison read off the type is the same for every witness.
 
 The hypothesis that the two nodes are joined is necessary: two simple roots that are orthogonal are
-constrained by nothing, and in `Cₙ` for instance the first node is short although no neighbour of
+constrained by nothing, and in $`C_n` for instance the first node is short although no neighbour of
 it is longer. -/
 theorem _root_.RootPairing.RootPositiveForm.rootLength_le_iff_dynkinRootLength_le
     {b : P.Base} {t : DynkinType}

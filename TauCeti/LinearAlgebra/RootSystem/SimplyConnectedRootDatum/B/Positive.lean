@@ -10,23 +10,25 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.SpinWe
 import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Raising paths between type-B spin weights
 
-A positive simple-root step reflects a spin weight whose simple-coroot coordinate is `-1`.
+A positive simple-root step reflects a spin weight whose simple-coroot coordinate is $`-1`.
 Such steps join two spin weights exactly when their difference lies in the integral positive
 root cone of the pinned type-B datum. This gives the weight-order criterion needed to propagate
 invariant coordinate lines in the spin representation, without a restriction on characteristic.
 The construction includes ranks zero and one; it does not require a valid classification index.
 
 The proof uses the equal length of the spin weights and the invariant-form raising-path theorem
-`RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum`. It follows the minuscule argument in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight.Positive`.
+{name}`RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum`. It follows the minuscule argument in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight.Positive`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.2.
 -/
 
 public section
@@ -44,7 +46,7 @@ local notation "μ" => typeBSpinWeight (n := n)
 def TypeBSpinRaisingStep (s t : Finset (Fin n)) : Prop :=
   ∃ i : Fin n, μ s i = -1 ∧ typeBSpinReflection i s = t
 
-/-- A raising step is a simple reflection at which the source has coroot coordinate `-1`. -/
+/-- A raising step is a simple reflection at which the source has coroot coordinate $`-1`. -/
 theorem typeBSpinRaisingStep_iff (s t : Finset (Fin n)) :
     TypeBSpinRaisingStep s t ↔
       ∃ i : Fin n, μ s i = -1 ∧ typeBSpinReflection i s = t := Iff.rfl
@@ -58,7 +60,7 @@ theorem mem_typeB_posRootCone_iff {x : Fin n → ℤ} :
     fun j hj ↦ ⟨⟨j, mem_typeBSimplyConnectedBase_support.mp hj⟩, trivial,
       Fin.ext (by simp)⟩⟩
 
-/-- **Raising paths are exactly the positive integral differences of spin weights.**
+/-- *Raising paths are exactly the positive integral differences of spin weights.*
 The reflexive path accounts for equal weights, including the sole weight in rank zero. -/
 theorem typeBSpin_raisingPath_iff_mem_posRootCone (s t : Finset (Fin n)) :
     Relation.ReflTransGen TypeBSpinRaisingStep s t ↔

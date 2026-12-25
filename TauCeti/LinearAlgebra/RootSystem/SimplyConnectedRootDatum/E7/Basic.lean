@@ -8,17 +8,20 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 public import Mathlib.Data.Fin.Tuple.Embedding
 
+set_option doc.verso true
+
 /-!
 # The integral roots of type E7
 
-This file enumerates the 126 roots of type `E7` in the lattices used by the pinned simply connected
-root datum constructed in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Datum`.
-Coroots are expressed in the simple-coroot basis and roots in the fundamental-weight basis. The
-first seven entries are the Bourbaki simple roots; the remaining positive roots are ordered by
-height, followed by their negatives. Completeness of the table among the norm-two vectors is proved
-in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Lattice`.
+This file enumerates the 126 roots of type $`E_7` in the lattices used by the pinned simply
+connected root datum constructed in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Datum`. Coroots are
+expressed in the simple-coroot basis and roots in the fundamental-weight basis. The first seven
+entries are the Bourbaki simple roots; the remaining positive roots are ordered by height, followed
+by their negatives. Completeness of the table among the norm-two vectors is proved in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Lattice`.
 
-The enumeration follows Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
+The enumeration follows Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
 -/
 
 public section
@@ -29,7 +32,7 @@ open _root_.Matrix
 
 namespace DynkinType
 
-/-- The 63 positive `E7` coroots in the simple-coroot basis, ordered by height. -/
+/-- The 63 positive {name}`E7` coroots in the simple-coroot basis, ordered by height. -/
 -- The literals below are laid out as seven rows of nine so that a table lookup unfolds through at
 -- most sixteen entries; the grouping has no mathematical content.
 @[expose] def e7PositiveCoroot (i : Fin 63) : Fin 7 → ℤ :=
@@ -114,7 +117,8 @@ private lemma e7Coroot_disjoint :
   rw [Set.disjoint_range_iff]
   exact e7PositiveCoroot_ne_neg
 
-/-- The 126 `E7` coroots in the simple-coroot basis, with positive roots followed by negatives. -/
+/-- The 126 {name}`E7` coroots in the simple-coroot basis, with positive roots followed by
+negatives. -/
 def e7Coroot : Fin 126 ↪ (Fin 7 → ℤ) :=
   Fin.Embedding.append e7Coroot_disjoint
 
@@ -122,7 +126,7 @@ private theorem e7Coroot_coe :
     ⇑e7Coroot = Fin.append (⇑e7PositiveCorootEmbedding) fun i ↦ -e7PositiveCoroot i :=
   Fin.Embedding.coe_append _
 
-/-- Evaluate an `E7` coroot through the exposed table of positive coroots. -/
+/-- Evaluate an {name}`E7` coroot through the exposed table of positive coroots. -/
 @[grind =] theorem e7Coroot_apply (i : Fin 126) :
     e7Coroot i = if hi : (i : ℕ) < 63 then e7PositiveCoroot ⟨i, hi⟩ else
       -e7PositiveCoroot ⟨(i : ℕ) - 63, by omega⟩ := by
@@ -135,7 +139,7 @@ private theorem e7Coroot_coe :
     rw [e7Coroot_coe, Fin.append_right]
     simp
 
-/-- The 126 `E7` roots in the fundamental-weight basis. -/
+/-- The 126 {name}`E7` roots in the fundamental-weight basis. -/
 def e7Root : Fin 126 ↪ (Fin 7 → ℤ) where
   toFun i := e7Coroot i ᵥ* CartanMatrix.E 7
   inj' := by
@@ -146,11 +150,11 @@ def e7Root : Fin 126 ↪ (Fin 7 → ℤ) where
     rw [sub_vecMul]
     exact sub_eq_zero.mpr hij
 
-/-- Each `E7` root is the `E7` Cartan matrix applied to the corresponding coroot. -/
+/-- Each {name}`E7` root is the {name}`E7` Cartan matrix applied to the corresponding coroot. -/
 -- This is not a simp theorem because it would rewrite the root-table lemmas below.
 theorem e7Root_apply (i : Fin 126) : e7Root i = e7Coroot i ᵥ* CartanMatrix.E 7 := (rfl)
 
-/-- The `E7` roots are the images of the coroots under the Cartan matrix, read on the left or,
+/-- The {name}`E7` roots are the images of the coroots under the Cartan matrix, read on the left or,
 equivalently, on the right, the matrix being symmetric. -/
 theorem e7Root_eq_mulVec (i : Fin 126) : e7Root i = CartanMatrix.E 7 *ᵥ e7Coroot i := by
   rw [e7Root_apply, ← mulVec_transpose, (CartanMatrix.E_isSymm 7)]
@@ -166,11 +170,11 @@ theorem e7Root_eq_mulVec (i : Fin 126) : e7Root i = CartanMatrix.E 7 *ᵥ e7Coro
     e7Root (Fin.addNat i 63) = -e7Root (Fin.castAdd 63 i) := by
   rw [e7Root_apply, e7Root_apply, e7Coroot_addNat, Matrix.neg_vecMul]
 
-/-- Every listed `E7` root pairs to two with its corresponding coroot. -/
+/-- Every listed {name}`E7` root pairs to two with its corresponding coroot. -/
 @[simp, grind =] theorem e7Root_dotProduct_coroot (i : Fin 126) : e7Root i ⬝ᵥ e7Coroot i = 2 := by
   fin_cases i <;> decide
 
-/-- The index of the `i`-th Bourbaki simple root in the pinned `E₇` enumeration. -/
+/-- The index of the {lean}`i`-th Bourbaki simple root in the pinned $`E_7` enumeration. -/
 def e7SimpleIndex (i : Fin 7) : Fin 126 := Fin.castAdd 119 i
 
 @[simp] lemma e7SimpleIndex_val (i : Fin 7) : (e7SimpleIndex i : ℕ) = i := (rfl)
@@ -178,29 +182,29 @@ def e7SimpleIndex (i : Fin 7) : Fin 126 := Fin.castAdd 119 i
 lemma e7SimpleIndex_injective : Function.Injective e7SimpleIndex :=
   Fin.castAdd_injective 7 119
 
-/-- The simple coroots of the pinned `E₇` datum are the standard basis vectors. -/
+/-- The simple coroots of the pinned $`E_7` datum are the standard basis vectors. -/
 @[simp, grind =] theorem coroot_e7SimpleIndex (i : Fin 7) :
     e7Coroot (e7SimpleIndex i) = Pi.single i 1 := by
   fin_cases i <;> decide
 
-/-- The simple roots of the pinned `E₇` datum are the rows of the Bourbaki Cartan matrix. -/
+/-- The simple roots of the pinned $`E_7` datum are the rows of the Bourbaki Cartan matrix. -/
 @[simp, grind =] theorem root_e7SimpleIndex (i : Fin 7) :
     e7Root (e7SimpleIndex i) = CartanMatrix.E 7 i := by
   rw [e7Root_apply, coroot_e7SimpleIndex, Matrix.single_one_vecMul]
   rfl
 
-/-- Every positive `E7` coroot has nonnegative simple-coroot coordinates. -/
+/-- Every positive {name}`E7` coroot has nonnegative simple-coroot coordinates. -/
 theorem e7Coroot_nonneg (i : Fin 63) (j : Fin 7) : 0 ≤ e7Coroot (Fin.castAdd 63 i) j := by
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The last positive entry of the coroot table has the Bourbaki marks `(2, 2, 3, 4, 3, 2, 1)`. -/
+/-- The last positive entry of the coroot table has the Bourbaki marks $`(2, 2, 3, 4, 3, 2, 1)`. -/
 @[simp, grind =] theorem e7Coroot_apply_62 : e7Coroot 62 = ![2, 2, 3, 4, 3, 2, 1] := by decide
 
 /-- The last positive entry of the root table has fundamental-weight coordinates
-`(1, 0, 0, 0, 0, 0, 0)`. -/
+$`(1, 0, 0, 0, 0, 0, 0)`. -/
 @[simp, grind =] theorem e7Root_apply_62 : e7Root 62 = ![1, 0, 0, 0, 0, 0, 0] := by decide
 
-/-- The last positive entry is the highest `E7` coroot: it dominates every entry of the table
+/-- The last positive entry is the highest {name}`E7` coroot: it dominates every entry of the table
 in each simple-coroot coordinate. -/
 theorem e7Coroot_le_apply_62 (i : Fin 126) (j : Fin 7) : e7Coroot i j ≤ e7Coroot 62 j := by
   revert j

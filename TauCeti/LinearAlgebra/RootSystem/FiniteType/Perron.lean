@@ -11,32 +11,35 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Perron eigenvector of a finite-type Cartan matrix
 
-Let `A` be an indecomposable integer matrix of finite type on at least two indices. The matrix
-`2 - A` has zero diagonal and nonnegative off-diagonal entries, and its positive entries connect
-all indices, so it is irreducible and the Perron–Frobenius theorem gives it an eigenvector `y`
-with strictly positive entries, for a strictly positive eigenvalue `r`. Then `A y = κ y` with
-`κ = 2 - r < 2`. Positive definiteness of the symmetrization of `A` evaluated at `y` gives
-`0 < κ`.
+Let $`A` be an indecomposable integer matrix of finite type on at least two indices. The matrix
+$`2 - A` has zero diagonal and nonnegative off-diagonal entries, and its positive entries connect
+all indices, so it is irreducible and the Perron–Frobenius theorem gives it an eigenvector $`y`
+with strictly positive entries, for a strictly positive eigenvalue $`r`. Then $`A y = \kappa y` with
+$`\kappa = 2 - r < 2`. Positive definiteness of the symmetrization of $`A` evaluated at $`y` gives
+$`0 < \kappa`.
 
 This positive eigenvector is the input of Steinberg's construction of a regular eigenvector of a
-bipartite Coxeter element: the colour classes of `y` span the plane on which the Coxeter element
+bipartite Coxeter element: the colour classes of $`y` span the plane on which the Coxeter element
 acts as a rotation.
 
 ## Main results
 
-* `TauCeti.IsFiniteType.exists_pos_mulVec_eq_smul` and
-  `TauCeti.IsFiniteType.exists_pos_vecMul_eq_smul`: an indecomposable finite-type matrix on at
-  least two indices has a right and a left eigenvector with strictly positive real entries, for
-  an eigenvalue strictly between `0` and `2`.
+* {forward}`TauCeti.IsFiniteType.exists_pos_mulVec_eq_smul` and
+  {forward}`TauCeti.IsFiniteType.exists_pos_vecMul_eq_smul`: an indecomposable finite-type matrix on
+  at least two indices has a right and a left eigenvector with strictly positive real entries, for
+  an eigenvalue strictly between $`0` and $`2`.
 
 ## References
 
-* R. Steinberg, *Finite reflection groups*, Trans. Amer. Math. Soc. **91** (1959), 493–504.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* R. Steinberg, _Finite reflection groups_, Trans. Amer. Math. Soc. *91* (1959), 493–504.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   §3.17.
 -/
 
@@ -50,7 +53,7 @@ namespace IsFiniteType
 
 variable {B : Type*} {A : Matrix B B ℤ}
 
-/-- The real matrix `2 - A`, with zero diagonal and entries `-A i j` off the diagonal. -/
+/-- The real matrix $`2 - A`, with zero diagonal and entries $`-A(i, j)` off the diagonal. -/
 private noncomputable def offDiagNeg [DecidableEq B] (A : Matrix B B ℤ) : Matrix B B ℝ :=
   of fun i j ↦ if i = j then 0 else -(A i j : ℝ)
 
@@ -62,7 +65,7 @@ private theorem map_intCast_eq_two_smul_one_sub [DecidableEq B] (h : IsFiniteTyp
     simp [offDiagNeg, h.isGeneralizedCartan.diag]
   · simp [offDiagNeg, hij]
 
-/-- For an indecomposable finite-type matrix on at least two indices, the matrix `2 - A` is
+/-- For an indecomposable finite-type matrix on at least two indices, the matrix $`2 - A` is
 irreducible. -/
 private theorem isIrreducible_offDiagNeg [DecidableEq B] [Nontrivial B] (h : IsFiniteType A)
     (hA : A.IsIndecomposable) : (offDiagNeg A).IsIrreducible := by
@@ -91,9 +94,9 @@ private theorem isIrreducible_offDiagNeg [DecidableEq B] [Nontrivial B] (h : IsF
   obtain ⟨k, hk⟩ := exists_ne j
   exact TransGen.trans_right (hrefl i j) ((htrans hk.symm).trans (htrans hk))
 
-/-- **The Perron eigenvector of a finite-type Cartan matrix.** An indecomposable integer matrix of
+/-- *The Perron eigenvector of a finite-type Cartan matrix.* An indecomposable integer matrix of
 finite type on at least two indices has an eigenvector whose entries are strictly positive reals,
-for a real eigenvalue `κ` with `0 < κ < 2`. -/
+for a real eigenvalue $`\kappa` with $`0 < \kappa < 2`. -/
 theorem exists_pos_mulVec_eq_smul [Fintype B] [Nontrivial B] (h : IsFiniteType A)
     (hA : A.IsIndecomposable) :
     ∃ κ : ℝ, 0 < κ ∧ κ < 2 ∧
@@ -121,9 +124,9 @@ theorem exists_pos_mulVec_eq_smul [Fintype B] [Nontrivial B] (h : IsFiniteType A
   rw [smul_eq_mul] at hpos
   exact pos_of_mul_pos_left hpos hsum.le
 
-/-- **The left Perron eigenvector of a finite-type Cartan matrix.** An indecomposable integer
+/-- *The left Perron eigenvector of a finite-type Cartan matrix.* An indecomposable integer
 matrix of finite type on at least two indices has a left eigenvector whose entries are strictly
-positive reals, for a real eigenvalue `κ` with `0 < κ < 2`. -/
+positive reals, for a real eigenvalue $`\kappa` with $`0 < \kappa < 2`. -/
 theorem exists_pos_vecMul_eq_smul [Fintype B] [Nontrivial B] (h : IsFiniteType A)
     (hA : A.IsIndecomposable) :
     ∃ κ : ℝ, 0 < κ ∧ κ < 2 ∧

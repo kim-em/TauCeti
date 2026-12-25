@@ -8,27 +8,33 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.DiagramAutomorphism.ToralClosure
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.DiagramAutomorphism.Root.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram action on every root subgroup
 
 Conjugation by a lattice symmetry intertwining the diagram action sends the divided-power
 exponential at a root to that at its diagram image, with parameter multiplied by
-`chevalleyDiagramSign`. Unlike at simple roots, this sign need not be one. The formula holds
-on any Kostant-stable lattice with nilpotent simple-root actions, over every commutative value
-ring. Its matrix form holds in any lattice basis.
+{forward_lean (ns := TauCeti.DynkinType)}`chevalleyDiagramSign`. Unlike at simple roots, this sign
+need not be one. The formula holds on any Kostant-stable lattice with nilpotent simple-root actions,
+over every commutative value ring. Its matrix form holds in any lattice basis.
 
 Specializing to the integral full-weight diagram symmetry gives
-`scToralDiagramAutPoints_chevalleyToralRootSubgroupPoints`, the all-root action on the simply
-connected Chevalley point group. No generation hypothesis on the point group is needed.
+{forward (full := TauCeti.DynkinType.scToralDiagramAutPoints_chevalleyToralRootSubgroupPoints)}`scToralDiagramAutPoints_chevalleyToralRootSubgroupPoints`,
+the all-root action on the simply connected Chevalley point group. No generation hypothesis on the
+point group is needed.
 
-The Lie-level formula `diagramLieEquiv_chevalleySystem` supplies the signs; the integral
-intertwining theorem for nilpotent exponentials carries it to the base-changed lattice.
+The Lie-level formula
+{name (full := TauCeti.DynkinType.diagramLieEquiv_chevalleySystem)}`diagramLieEquiv_chevalleySystem`
+supplies the signs; the integral intertwining theorem for nilpotent exponentials carries it to the
+base-changed lattice.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section

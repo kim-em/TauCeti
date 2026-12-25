@@ -8,58 +8,65 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ParabolicQuotient
 
 import TauCeti.LinearAlgebra.RootSystem.Inversions.DominantChamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root signs at the orbit weights of a dominant weight
 
-Let `λ` be a dominant weight for a base of a finite crystallographic reduced root system, with
-stabilizer the standard parabolic subgroup `W_λ` of its walls
-(`RootPairing.parabolic_wallIndices_eq_stabilizer`). Each orbit weight is `w λ` for a unique
-minimal representative `w` of its coset in `W / W_λ`
-(`TauCeti.existsUnique_isMinimalCosetRep_smul_eq`). This file counts the positive roots by the sign
-of their pairing with `w λ`:
+Let $`\lambda` be a dominant weight for a base of a finite crystallographic reduced root system,
+with stabilizer the standard parabolic subgroup $`W_\lambda` of its walls
+({name}`RootPairing.parabolic_wallIndices_eq_stabilizer`). Each orbit weight is $`w \lambda` for a
+unique minimal representative $`w` of its coset in $`W / W_\lambda`
+({name}`TauCeti.existsUnique_isMinimalCosetRep_smul_eq`). This file counts the positive roots by the
+sign of their pairing with $`w \lambda`:
 
-* exactly `ℓ(w)` positive roots pair negatively with `w λ`;
-* exactly `N_λ - ℓ(w)` pair positively, where `N_λ` is the number of positive roots not orthogonal
-  to `λ`, that is, the positive roots outside the root subsystem of the stabilizer.
+* exactly $`\mathcal{l}(w)` positive roots pair negatively with $`w \lambda`;
+* exactly $`N_\lambda - \ell(w)` pair positively, where $`N_\lambda` is the number of positive roots
+  not orthogonal to $`\lambda`, that is, the positive roots outside the root subsystem of the
+  stabilizer.
 
 The first count holds because the negatively pairing positive roots are exactly the inversions of
-`w⁻¹` (`TauCeti.setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv`). Every inversion `β` of `w⁻¹`
-pairs nonpositively with `w λ`; if it paired to zero, `s_β` would fix `w λ`, so `s_β w` would be a
-shorter element of the coset `w W_λ`. This characterizes minimality
-(`TauCeti.isMinimalCosetRep_iff_forall_mem_inversions_inv_coroot'_smul_ne_zero`). The second count
-uses that the number of positive roots not orthogonal to a weight is invariant under the Weyl group
-(`TauCeti.ncard_setOf_isPos_and_coroot'_smul_ne_zero`), since root negation exchanges the positive
-roots pairing positively with the negative roots pairing negatively. The roots orthogonal to `λ`,
-which on a chamber wall form a nonempty subsystem, are excluded from both counts.
+$`w^{-1}` ({forward}`TauCeti.setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv`). Every inversion
+$`\beta` of $`w^{-1}` pairs nonpositively with $`w \lambda`; if it paired to zero, $`s_{\beta}`
+would fix $`w \lambda`, so $`s_{\beta} w` would be a shorter element of the coset $`w W_\lambda`.
+This characterizes minimality
+({forward}`TauCeti.isMinimalCosetRep_iff_forall_mem_inversions_inv_coroot'_smul_ne_zero`). The
+second count uses that the number of positive roots not orthogonal to a weight is invariant under
+the Weyl group ({name}`TauCeti.ncard_setOf_isPos_and_coroot'_smul_ne_zero`), since root negation
+exchanges the positive roots pairing positively with the negative roots pairing negatively. The
+roots orthogonal to $`\lambda`, which on a chamber wall form a nonempty subsystem, are excluded from
+both counts.
 
-In the Morse theory of a height function `f_X = ⟨·, X⟩` on a coadjoint orbit, the critical point
-at `w λ` has index twice the number of positive roots `β` with `⟨X, β^∨⟩ ⟨w λ, β^∨⟩ > 0`. For `X`
-in the open dominant chamber that number is `N_λ - ℓ(w)`, and for `X` in the open antidominant
-chamber it is `ℓ(w)`
-(`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber`,
-`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_of_neg_mem_openDominantChamber`). The
+In the Morse theory of a height function $`f_X = \langle\cdot, X\rangle` on a coadjoint orbit, the
+critical point at $`w \lambda` has index twice the number of positive roots $`\beta` with
+$`\langle X, \beta^\vee \rangle \langle w \lambda, \beta^\vee \rangle > 0`. For $`X` in the open
+dominant chamber that number is $`N_\lambda - \ell(w)`, and for $`X` in the open antidominant
+chamber it is $`\mathcal{l}(w)`
+({forward}`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber`,
+{forward}`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_of_neg_mem_openDominantChamber`). The
 statements here are about root pairings only; for a compact Lie group they are applied to the root
 system of a maximal torus.
 
 ## Main results
 
-* `TauCeti.isMinimalCosetRep_iff_forall_mem_inversions_inv_coroot'_smul_ne_zero`: `w` is minimal in
-  `w W_λ` exactly when no inversion of `w⁻¹` is orthogonal to `w λ`.
-* `TauCeti.setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv`: for minimal `w`, the positive
-  roots pairing negatively with `w λ` are the inversions of `w⁻¹`.
-* `TauCeti.ncard_setOf_isPos_and_coroot'_smul_neg`: there are `ℓ(w)` of them.
-* `TauCeti.ncard_setOf_isPos_and_coroot'_smul_pos_add_length`: for minimal `w`, the number of
-  positive roots pairing positively with `w λ`, plus `ℓ(w)`, is `N_λ`.
-* `TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber` and
-  `TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_of_neg_mem_openDominantChamber`: the index
-  counts for `X` in the open dominant and antidominant chambers.
+* {forward}`TauCeti.isMinimalCosetRep_iff_forall_mem_inversions_inv_coroot'_smul_ne_zero`: $`w` is
+  minimal in $`w W_\lambda` exactly when no inversion of $`w^{-1}` is orthogonal to $`w \lambda`.
+* {forward}`TauCeti.setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv`: for minimal $`w`, the
+  positive roots pairing negatively with $`w \lambda` are the inversions of $`w^{-1}`.
+* {forward}`TauCeti.ncard_setOf_isPos_and_coroot'_smul_neg`: there are $`\mathcal{l}(w)` of them.
+* {forward}`TauCeti.ncard_setOf_isPos_and_coroot'_smul_pos_add_length`: for minimal $`w`, the number
+  of positive roots pairing positively with $`w \lambda`, plus $`\mathcal{l}(w)`, is $`N_\lambda`.
+* {forward}`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber`
+  and {forward}`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_of_neg_mem_openDominantChamber`:
+  the index counts for $`X` in the open dominant and antidominant chambers.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 2.4.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Sections 1.7 and 1.10.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Sections 1.7 and 1.10.
 -/
 
 public section
@@ -79,10 +86,10 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 
 variable [P.IsCrystallographic] [P.IsReduced] [P.flip.IsReduced] {lam : M}
 
-/-- **Minimal coset representatives are detected by their inversions.** For a dominant weight `λ`,
-a Weyl-group element `w` is the minimal representative of its coset `w W_λ` exactly when no
-inversion of `w⁻¹` is orthogonal to `w λ`. If an inversion `β` were orthogonal to `w λ`, then
-`s_β w` would be a shorter element of the same coset. -/
+/-- *Minimal coset representatives are detected by their inversions.* For a dominant weight
+$`\lambda`, a Weyl-group element {lean}`w` is the minimal representative of its coset $`w W_\lambda`
+exactly when no inversion of $`w^{-1}` is orthogonal to $`w \lambda`. If an inversion $`\beta` were
+orthogonal to $`w \lambda`, then $`s_{\beta} w` would be a shorter element of the same coset. -/
 theorem isMinimalCosetRep_iff_forall_mem_inversions_inv_coroot'_smul_ne_zero
     (hlam : lam ∈ dominantChamber P b) {w : P.weylGroup} :
     (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w ↔
@@ -109,8 +116,8 @@ theorem isMinimalCosetRep_iff_forall_mem_inversions_inv_coroot'_smul_ne_zero
       hlam).le ((weylCoxeterSystem P b).simple_mem_parabolic hj))]
     exact (coroot'_smul_nonpos_of_mem_inversions_inv P b hlam hi).lt_of_ne (h i hi)
 
-/-- **The positive roots pairing negatively with an orbit weight are the inversions of the inverse
-of its minimal coset representative.** -/
+/-- *The positive roots pairing negatively with an orbit weight are the inversions of the inverse
+of its minimal coset representative.* -/
 theorem setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv (hlam : lam ∈ dominantChamber P b)
     {w : P.weylGroup} (hw : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w) :
     {i | b.IsPos i ∧ P.coroot' i (w • lam) < 0} = inversions P b w⁻¹ := by
@@ -120,19 +127,19 @@ theorem setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv (hlam : lam ∈ domin
     ⟨((mem_inversions P b _ i).mp hi).1,
       (coroot'_smul_nonpos_of_mem_inversions_inv P b hlam hi).lt_of_ne (h i hi)⟩⟩
 
-/-- **Length formula on `W / W_λ`, negative side.** For a dominant weight `λ` and the minimal
-representative `w` of a coset of its stabilizer, exactly `ℓ(w)` positive roots pair negatively with
-`w λ`. -/
+/-- *Length formula on $`W / W_\lambda`, negative side.* For a dominant weight $`\lambda` and the
+minimal representative {lean}`w` of a coset of its stabilizer, exactly $`\mathcal{l}(w)` positive
+roots pair negatively with $`w \lambda`. -/
 theorem ncard_setOf_isPos_and_coroot'_smul_neg (hlam : lam ∈ dominantChamber P b)
     {w : P.weylGroup} (hw : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w) :
     {i | b.IsPos i ∧ P.coroot' i (w • lam) < 0}.ncard = (weylCoxeterSystem P b).length w := by
   rw [setOf_isPos_and_coroot'_smul_neg_eq_inversions_inv hlam hw, ncard_inversions_inv,
     length_weylCoxeterSystem_eq]
 
-/-- **Length formula on `W / W_λ`, positive side.** For a dominant weight `λ` and the minimal
-representative `w` of a coset of its stabilizer, the number of positive roots pairing positively
-with `w λ`, plus `ℓ(w)`, is the number of positive roots not orthogonal to `λ`. The roots of the
-stabilizer, orthogonal to `λ`, are not counted. -/
+/-- *Length formula on $`W / W_\lambda`, positive side.* For a dominant weight $`\lambda` and the
+minimal representative {lean}`w` of a coset of its stabilizer, the number of positive roots pairing
+positively with $`w \lambda`, plus $`\mathcal{l}(w)`, is the number of positive roots not orthogonal
+to $`\lambda`. The roots of the stabilizer, orthogonal to $`\lambda`, are not counted. -/
 theorem ncard_setOf_isPos_and_coroot'_smul_pos_add_length (hlam : lam ∈ dominantChamber P b)
     {w : P.weylGroup} (hw : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w) :
     {i | b.IsPos i ∧ 0 < P.coroot' i (w • lam)}.ncard + (weylCoxeterSystem P b).length w =
@@ -141,10 +148,11 @@ theorem ncard_setOf_isPos_and_coroot'_smul_pos_add_length (hlam : lam ∈ domina
     ncard_setOf_isPos_and_coroot'_ne_zero_eq_add, ncard_setOf_isPos_and_coroot'_smul_neg hlam hw,
     add_comm]
 
-/-- **Index count for a height in the open dominant chamber.** For `X` in the open dominant chamber,
-a dominant weight `λ` and the minimal representative `w` of a coset of its stabilizer, the number of
-positive roots `β` with `⟨X, β^∨⟩ ⟨w λ, β^∨⟩ > 0`, plus `ℓ(w)`, is the number of positive roots not
-orthogonal to `λ`. -/
+/-- *Index count for a height in the open dominant chamber.* For {lean}`X` in the open dominant
+chamber, a dominant weight $`\lambda` and the minimal representative {lean}`w` of a coset of its
+stabilizer, the number of positive roots $`\beta` with
+$`\langle X, \beta^\vee \rangle \langle w \lambda, \beta^\vee \rangle > 0`, plus $`\mathcal{l}(w)`,
+is the number of positive roots not orthogonal to $`\lambda`. -/
 theorem ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber
     (hlam : lam ∈ dominantChamber P b)
     {w : P.weylGroup} (hw : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w)
@@ -158,9 +166,10 @@ theorem ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominan
   refine and_congr_right fun hi ↦ mul_pos_iff_of_pos_left ?_
   exact coroot'_pos_of_mem_posRoots P b hX ((mem_posRoots P b i).mpr hi)
 
-/-- **Index count for a height in the open antidominant chamber.** For `-X` in the open dominant
-chamber, a dominant weight `λ` and the minimal representative `w` of a coset of its stabilizer,
-exactly `ℓ(w)` positive roots `β` have `⟨X, β^∨⟩ ⟨w λ, β^∨⟩ > 0`. -/
+/-- *Index count for a height in the open antidominant chamber.* For $`-X` in the open dominant
+chamber, a dominant weight $`\lambda` and the minimal representative {lean}`w` of a coset of its
+stabilizer, exactly $`\mathcal{l}(w)` positive roots $`\beta` have
+$`\langle X, \beta^\vee \rangle \langle w \lambda, \beta^\vee \rangle > 0`. -/
 theorem ncard_setOf_isPos_and_mul_coroot'_smul_pos_of_neg_mem_openDominantChamber
     (hlam : lam ∈ dominantChamber P b)
     {w : P.weylGroup} (hw : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w)

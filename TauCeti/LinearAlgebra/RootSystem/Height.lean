@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Base.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height and integral relations among roots
@@ -22,31 +25,32 @@ simple root subtracts the corresponding Cartan integer.
 
 ## Main definitions
 
-* `TauCeti.heightLinearMap` is the linear extension of root height to the weight
+* {forward}`TauCeti.heightLinearMap` is the linear extension of root height to the weight
   space of a root system.
 
 ## Main results
 
-* `RootPairing.Base.height_map` and `RootPairing.Base.isPos_map_iff`: an equivalence of root
-  pairings carries the height and the positivity of a root relative to a base to those of its
-  image relative to the transported base; `RootPairing.Base.height_indexEquiv` and
-  `RootPairing.Base.isPos_indexEquiv_iff` say an automorphism permuting the simple roots preserves
-  both.
-* `RootPairing.Base.height_eq_one_iff`: the roots of height one are exactly the simple roots.
-* `RootPairing.Base.height_reflectionPerm` computes the height after an arbitrary root reflection;
-  `RootPairing.Base.height_reflectionPerm_lt_iff` characterizes strict height decrease under a
-  simple reflection by positivity of the corresponding Cartan integer.
-* `RootPairing.Base.apply_root_eq_height_zsmul`: over a coefficient ring of characteristic zero,
-  an additive homomorphism taking the value `c` on every simple root sends each root `α` to
-  `ht(α) • c`.
-* `TauCeti.sum_mul_height_eq_zero_of_sum_zsmul_root_eq_zero` says that height respects integral
-  relations among roots.
-* `TauCeti.sum_mul_height_eq_of_sum_zsmul_root_eq` compares the heights of two integral
+* {forward}`RootPairing.Base.height_map` and {forward}`RootPairing.Base.isPos_map_iff`: an
+  equivalence of root pairings carries the height and the positivity of a root relative to a base to
+  those of its image relative to the transported base; {forward}`RootPairing.Base.height_indexEquiv`
+  and {forward}`RootPairing.Base.isPos_indexEquiv_iff` say an automorphism permuting the simple
+  roots preserves both.
+* {forward}`RootPairing.Base.height_eq_one_iff`: the roots of height one are exactly the simple
+  roots.
+* {forward}`RootPairing.Base.height_reflectionPerm` computes the height after an arbitrary root
+  reflection; {forward}`RootPairing.Base.height_reflectionPerm_lt_iff` characterizes strict height
+  decrease under a simple reflection by positivity of the corresponding Cartan integer.
+* {forward}`RootPairing.Base.apply_root_eq_height_zsmul`: over a coefficient ring of characteristic
+  zero, an additive homomorphism taking the value $`c` on every simple root sends each root
+  $`\alpha` to $`ht(\alpha) \cdot c`.
+* {forward}`TauCeti.sum_mul_height_eq_zero_of_sum_zsmul_root_eq_zero` says that height respects
+  integral relations among roots.
+* {forward}`TauCeti.sum_mul_height_eq_of_sum_zsmul_root_eq` compares the heights of two integral
   combinations of roots with the same value.
 
 ## References
 
-The argument follows Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6.
+The argument follows Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6.
 -/
 
 public section
@@ -61,9 +65,9 @@ section Map
 variable {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module R M₂] [AddCommGroup N₂] [Module R N₂]
   {P₂ : RootPairing ι₂ R M₂ N₂}
 
-/-- **Heights are transported along equivalences of root pairings.** The image of a root under an
-equivalence `e` has, relative to the transported base `b.map e`, the height of the original root
-relative to `b`. -/
+/-- *Heights are transported along equivalences of root pairings.* The image of a root under an
+equivalence {lean}`e` has, relative to the transported base {lean}`b.map e`, the height of the
+original root relative to {lean}`b`. -/
 @[simp]
 theorem height_map [CharZero R] (b : P.Base) (e : P.Equiv P₂) (i : ι) :
     (b.map e).height (e.indexEquiv i) = b.height i := by
@@ -78,22 +82,22 @@ theorem height_map [CharZero R] (b : P.Base) (e : P.Equiv P₂) (i : ι) :
     height_eq_sum hf]
   simp
 
-/-- **Positivity is transported along equivalences of root pairings.** -/
+/-- *Positivity is transported along equivalences of root pairings.* -/
 @[simp]
 theorem isPos_map_iff [CharZero R] (b : P.Base) (e : P.Equiv P₂) (i : ι) :
     (b.map e).IsPos (e.indexEquiv i) ↔ b.IsPos i := by
   rw [isPos_iff, isPos_iff, height_map]
 
-/-- **An automorphism permuting the simple roots preserves heights.** If an automorphism `u` of a
-root pairing carries every simple root of the base `b` to a simple root, then `u` fixes `b`, so
-`u α` has the same height as `α` for every root `α`. -/
+/-- *An automorphism permuting the simple roots preserves heights.* If an automorphism {lean}`u` of
+a root pairing carries every simple root of the base {lean}`b` to a simple root, then {lean}`u`
+fixes {lean}`b`, so $`u \alpha` has the same height as $`\alpha` for every root $`\alpha`. -/
 theorem height_indexEquiv [CharZero R] (b : P.Base) {u : P.Aut}
     (hu : ∀ j ∈ b.support, u.indexEquiv j ∈ b.support) (i : ι) :
     b.height (u.indexEquiv i) = b.height i := by
   rw [← b.height_map u i, map_eq_of_forall_mem_support hu]
 
-/-- An automorphism permuting the simple roots of the base `b` preserves positivity of roots
-relative to `b`. -/
+/-- An automorphism permuting the simple roots of the base {lean}`b` preserves positivity of roots
+relative to {lean}`b`. -/
 theorem isPos_indexEquiv_iff [CharZero R] (b : P.Base) {u : P.Aut}
     (hu : ∀ j ∈ b.support, u.indexEquiv j ∈ b.support) (i : ι) :
     b.IsPos (u.indexEquiv i) ↔ b.IsPos i := by
@@ -101,7 +105,7 @@ theorem isPos_indexEquiv_iff [CharZero R] (b : P.Base) {u : P.Aut}
 
 end Map
 
-/-- **The roots of height one are exactly the simple roots.** -/
+/-- *The roots of height one are exactly the simple roots.* -/
 theorem height_eq_one_iff [CharZero R] (b : P.Base) {i : ι} :
     b.height i = 1 ↔ i ∈ b.support := by
   classical
@@ -126,11 +130,11 @@ theorem height_eq_one_iff [CharZero R] (b : P.Base) {i : ι} :
     have : ∑ j ∈ b.support, -(f j : ℤ) ≤ 0 := Finset.sum_nonpos fun _ _ ↦ by omega
     omega
 
-/-- **A map constant on the simple roots is the height acting on that constant.** Over a
-coefficient ring of characteristic zero, where the height of a root is defined, an additive
-homomorphism `g` from the weight space that takes the value `c` on every simple root sends each
-root `α` to `ht(α) • c`. As for `map_zsmul`, the target `A` need only be a subtraction monoid: it
-need not be commutative, nor a group. -/
+/-- *A map constant on the simple roots is the height acting on that constant.* Over a coefficient
+ring of characteristic zero, where the height of a root is defined, an additive homomorphism
+{lean}`g` from the weight space that takes the value {lean}`c` on every simple root sends each root
+$`\alpha` to $`ht(\alpha) \cdot c`. As for {name}`map_zsmul`, the target {lean}`A` need only be a
+subtraction monoid: it need not be commutative, nor a group. -/
 theorem apply_root_eq_height_zsmul [CharZero R] (b : P.Base) {F A : Type*}
     [SubtractionMonoid A] [FunLike F M A] [AddMonoidHomClass F M A] (g : F) {c : A}
     (hg : ∀ j ∈ b.support, g (P.root j) = c) (i : ι) :
@@ -153,8 +157,8 @@ section Reflection
 
 variable [CharZero R] [P.IsCrystallographic] (b : P.Base)
 
-/-- Reflection in the root indexed by `i` changes the height of `j` by the Cartan integer
-`P.pairingIn ℤ j i` times the height of `i`. -/
+/-- Reflection in the root indexed by {lean}`i` changes the height of {lean}`j` by the Cartan
+integer {lean}`P.pairingIn ℤ j i` times the height of {lean}`i`. -/
 lemma height_reflectionPerm (i j : ι) :
     b.height (P.reflectionPerm i j) = b.height j - P.pairingIn ℤ j i * b.height i := by
   rw [b.height_add_zsmul (i := j) (j := i) (z := -P.pairingIn ℤ j i)
@@ -189,9 +193,9 @@ section HeightLinearMap
 
 variable [P.IsRootSystem]
 
-/-- **The height functional on the weight space of a root system.** A base of a root system is a
+/-- *The height functional on the weight space of a root system.* A base of a root system is a
 basis of its weight space; summing the coordinates in that basis extends the integer-valued height
-of roots to an `R`-linear map on the whole weight space. -/
+of roots to an {lean}`R`-linear map on the whole weight space. -/
 noncomputable def heightLinearMap (b : P.Base) : M →ₗ[R] R :=
   b.toWeightBasis.sumCoords
 

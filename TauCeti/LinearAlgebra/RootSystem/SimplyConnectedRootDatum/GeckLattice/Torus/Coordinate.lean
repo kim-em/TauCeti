@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLatt
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic weight-torus ideal of the Geck carrier
@@ -28,20 +31,20 @@ specialization of the integral carrier, not the subgroup generated over the new 
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckWeightTorusIntegralDefiningIdeal`: the integral torus ideal.
-* `TauCeti.DynkinType.geckWeightTorusDefiningIdeal`: the ideal in the specialized carrier.
-* `TauCeti.DynkinType.geckWeightTorusCoordinateIso`: the split-torus quotient.
-* `TauCeti.DynkinType.map_quotientPointsSubgroup_geckWeightTorusDefiningIdeal`: its points.
-* `TauCeti.DynkinType.map_baseChangeHopfIdeal_geckWeightTorusIntegralDefiningIdeal`: scalar
+* {forward}`TauCeti.DynkinType.geckWeightTorusIntegralDefiningIdeal`: the integral torus ideal.
+* {forward}`TauCeti.DynkinType.geckWeightTorusDefiningIdeal`: the ideal in the specialized carrier.
+* {forward}`TauCeti.DynkinType.geckWeightTorusCoordinateIso`: the split-torus quotient.
+* {forward}`TauCeti.DynkinType.map_quotientPointsSubgroup_geckWeightTorusDefiningIdeal`: its points.
+* {forward}`TauCeti.DynkinType.map_baseChangeHopfIdeal_geckWeightTorusIntegralDefiningIdeal`: scalar
   extension of the intrinsic ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233–3247.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233–3247.
 * The quotient, point and scalar-extension constructions adapt
-  `TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus` to the Geck carrier.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus` to the Geck carrier.
 -/
 
 public section
@@ -112,7 +115,8 @@ theorem mem_geckWeightTorusDefiningIdeal
       (t.geckWeightTorusToBaseChangeCoordinateMap ht R).hom x = 0 := by
   rw [geckWeightTorusDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The quotient by the intrinsic torus ideal is its rank-`t.rank` split coordinate algebra. -/
+/-- The quotient by the intrinsic torus ideal is its rank-{lean}`t.rank` split coordinate algebra.
+-/
 def geckWeightTorusCoordinateIso :
     CommHopfAlgCat.quotient _ (t.geckWeightTorusDefiningIdeal ht hwt R) ≅
       (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (Fin t.rank))).obj :=

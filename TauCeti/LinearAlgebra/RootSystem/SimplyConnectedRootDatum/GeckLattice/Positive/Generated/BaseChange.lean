@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free base change of the generated positive Geck subgroup
@@ -24,27 +27,27 @@ specialization of the integral toral closure is made.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.map_baseChangeHopfIdeal_geckPositiveGeneratedDefiningIdeal`:
+* {forward}`TauCeti.DynkinType.map_baseChangeHopfIdeal_geckPositiveGeneratedDefiningIdeal`:
   free base change carries the positive generated defining ideal onto its counterpart.
-* `TauCeti.DynkinType.geckPositiveGeneratedCoordinateHopfAlgebraBaseChangeIso`:
+* {forward}`TauCeti.DynkinType.geckPositiveGeneratedCoordinateHopfAlgebraBaseChangeIso`:
   the coordinate-algebra comparison.
-* `baseChangeMap_geckPositiveGeneratedRestriction_comp_baseChangeIso_hom`:
+* {forward (full := TauCeti.DynkinType.baseChangeMap_geckPositiveGeneratedRestriction_comp_baseChangeIso_hom)}`baseChangeMap_geckPositiveGeneratedRestriction_comp_baseChangeIso_hom`:
   compatibility with restriction from the full generated subgroup.
-* `map_baseChangeHopfIdeal_geckPositiveGeneratedCarrierDefiningIdeal`:
+* {forward (full := TauCeti.DynkinType.map_baseChangeHopfIdeal_geckPositiveGeneratedCarrierDefiningIdeal)}`map_baseChangeHopfIdeal_geckPositiveGeneratedCarrierDefiningIdeal`:
   transport of the intrinsic positive ideal inside the full generated subgroup.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* B. Conrad, _Reductive Group Schemes_, §1.
 
 The construction follows the full generated subgroup comparison in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.Basic`, using
-the common-kernel base-change construction in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient-transport constructions
-in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`. The intrinsic-ideal transport follows
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.BaseChange`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.Basic`,
+using the common-kernel base-change construction in
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient-transport
+constructions in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`. The intrinsic-ideal
+transport follows {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.BaseChange`.
 -/
 
 public section
@@ -83,7 +86,7 @@ theorem geckPositiveGeneratorCoordinateMap_baseChange (j : Sum (Fin t.rank) Unit
       geckPositiveGeneratorCoordinateAlgebraBaseChangeIso] using
       t.geckGeneratorCoordinateMap_baseChange ht k K (.inr ())
 
-/-- **Generation of the positive Geck subgroup commutes with free base change.** The ideal
+/-- *Generation of the positive Geck subgroup commutes with free base change.* The ideal
 is transported through the ambient general-linear coordinate-algebra comparison. -/
 theorem map_baseChangeHopfIdeal_geckPositiveGeneratedDefiningIdeal [Module.Free k K] :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := K)

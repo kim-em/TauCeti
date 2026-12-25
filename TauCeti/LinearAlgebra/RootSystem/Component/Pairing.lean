@@ -21,8 +21,8 @@ component. It is a root system, irreducible when $`2 \ne 0` in the field, so eac
 irreducible root system and, by {name}`RootPairing.isInternal_componentSpace`, the ambient space is
 the direct sum of their spaces. The component pairing inherits being crystallographic and being
 reduced. An equivalence of root pairings $`e : P \simeq Q` restricts to an equivalence from the
-pairing of each component $`C` of $`P` to that of the corresponding component `e.componentEquiv C`
-of $`Q`.
+pairing of each component $`C` of $`P` to that of the corresponding component of $`Q`, the image
+of $`C` under {name}`RootPairing.Equiv.componentEquiv`.
 
 The pairing between the two component spaces is perfect because a root or coroot of a component is
 orthogonal to everything in the other components, so nondegeneracy of the ambient pairing already

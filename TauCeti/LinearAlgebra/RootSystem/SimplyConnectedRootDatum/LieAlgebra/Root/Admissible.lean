@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.SimplyConnectedModule.Lattice
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Subgroup
 
+set_option doc.verso true
+
 /-!
 # All-root admissibility of Kostant-stable lattices
 
@@ -17,16 +19,17 @@ simple-generator Kostant form implies stability under divided powers of every na
 root vector. In particular the full-weight lattice is admissible for the all-root Kostant form,
 not merely for the simple-generator form used to construct it.
 
-All-root stability follows from `DynkinType.kostantForm_chevalleySystem_smul_mem`.
+All-root stability follows from
+{name (full := TauCeti.DynkinType.kostantForm_chevalleySystem_smul_mem)}`DynkinType.kostantForm_chevalleySystem_smul_mem`.
 The required simple-generator nilpotence follows from
-`DynkinType.isNilpotent_representation_rootGenerator`, using the represented sl₂ triples
-without requiring a weight decomposition of the module. No equality of the two integral
-subrings of the universal enveloping algebra is asserted.
+{name (full := TauCeti.DynkinType.isNilpotent_representation_rootGenerator)}`DynkinType.isNilpotent_representation_rootGenerator`,
+using the represented sl₂ triples without requiring a weight decomposition of the module. No
+equality of the two integral subrings of the universal enveloping algebra is asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.
 -/
 
 public section

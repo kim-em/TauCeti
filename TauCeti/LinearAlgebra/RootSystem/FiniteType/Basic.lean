@@ -8,98 +8,103 @@ module
 import TauCeti.LinearAlgebra.Determinant.Basic
 public import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan matrices of finite type
 
 The Cartan-Killing classification is, at bottom, a statement about integer matrices: the Cartan
 matrix of a finite crystallographic root system is a generalized Cartan matrix that is
-*symmetrizable with positive definite symmetrization*, and only finitely many combinatorial shapes
-of such a matrix exist. This file introduces the matrix-level condition, `TauCeti.IsFiniteType`,
-develops the tools that eliminate diagrams from the list, and proves that the Cartan matrix of a
-base of a finite crystallographic root system satisfies it.
+_symmetrizable with positive definite symmetrization_, and only finitely many combinatorial shapes
+of such a matrix exist. This file introduces the matrix-level condition,
+{forward}`TauCeti.IsFiniteType`, develops the tools that eliminate diagrams from the list, and
+proves that the Cartan matrix of a base of a finite crystallographic root system satisfies it.
 
-Positive definiteness is asked for over `ℚ`, not over `ℤ`.
-`TauCeti.Matrix.posDef_map_intCast` shows that positive definiteness over `ℤ` implies positive
-definiteness over `ℚ`, and the rational form is the one downstream arguments use, since a test
-vector produced by a diagram computation need not have integer entries. The symmetrizer `d` is
-likewise rational: it is the vector of inverse root lengths, which is integral only after clearing
-denominators. The symmetrization itself is not redone here: Mathlib packages it over `ℤ` as
-`RootPairing.Base.exists_cartanMatrix_diagonal_mul_posDef`, resting on
-`RootPairing.posRootForm_rootFormIn_posDef`.
+Positive definiteness is asked for over $`\mathbb{Q}`, not over $`\mathbb{Z}`.
+{name}`TauCeti.Matrix.posDef_map_intCast` shows that positive definiteness over $`\mathbb{Z}`
+implies positive definiteness over $`\mathbb{Q}`, and the rational form is the one downstream
+arguments use, since a test vector produced by a diagram computation need not have integer entries.
+The symmetrizer $`d` is likewise rational: it is the vector of inverse root lengths, which is
+integral only after clearing denominators. The symmetrization itself is not redone here: Mathlib
+packages it over $`\mathbb{Z}` as {name}`RootPairing.Base.exists_cartanMatrix_diagonal_mul_posDef`,
+resting on {name}`RootPairing.posRootForm_rootFormIn_posDef`.
 
 ## Main definitions
 
-* `TauCeti.IsFiniteType`: an integer matrix over a finite index type is a generalized Cartan
-  matrix admitting a positive rational symmetrizer whose symmetrization is positive definite.
+* {forward}`TauCeti.IsFiniteType`: an integer matrix over a finite index type is a generalized
+  Cartan matrix admitting a positive rational symmetrizer whose symmetrization is positive definite.
 
 ## Main results
 
-* `TauCeti.isFiniteType_of`: a constructor that does not ask for the symmetric vanishing pattern,
-  which the symmetrizer already forces.
-* `TauCeti.isFiniteType_of_posDef_map_intCast`: the constructor for a generalized Cartan matrix
-  whose rational cast is itself positive definite, with the constant-one symmetrizer. The
+* {forward}`TauCeti.isFiniteType_of`: a constructor that does not ask for the symmetric vanishing
+  pattern, which the symmetrizer already forces.
+* {forward}`TauCeti.isFiniteType_of_posDef_map_intCast`: the constructor for a generalized Cartan
+  matrix whose rational cast is itself positive definite, with the constant-one symmetrizer. The
   simply-laced Cartan matrices are of this kind.
-* `TauCeti.isFiniteType_of_conjTranspose_mul_self_of_det_ne_zero`: the constructor used for a
-  matrix presented by its entries. Positive definiteness of the symmetrization is certified by an
-  explicit Gram model `Cᴴ * C` together with nonsingularity, both of which are finite
+* {forward}`TauCeti.isFiniteType_of_conjTranspose_mul_self_of_det_ne_zero`: the constructor used for
+  a matrix presented by its entries. Positive definiteness of the symmetrization is certified by an
+  explicit Gram model $`C^{\mathsf{H}} C` together with nonsingularity, both of which are finite
   computations.
-* `TauCeti.IsFiniteType.submatrix`: principal submatrices of a finite-type matrix are of finite
-  type. This is what lets a forbidden subdiagram rule out a diagram containing it.
-* `TauCeti.IsFiniteType.transpose`: finite type is invariant under matrix transposition.
-* `TauCeti.IsFiniteType.symmetrization_apply_comm`: entrywise symmetry of the symmetrization,
-  `d q * A q p = d p * A p q`.
-* `TauCeti.IsFiniteType.sum_apply_mul_apply_lt_four`: the star bound. The Cartan products joining
-  an index to pairwise non-adjacent neighbours sum to less than `4`. This is the first of the two
-  positive-definiteness estimates behind the local shape of a finite-type diagram.
-* `TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`: the rank-two bound. For `i ≠ j` the Cartan
-  product `A i j * A j i` lies in `{0, 1, 2, 3}`, so every edge of the diagram is single, double or
-  triple.
-* `TauCeti.IsFiniteType.isSimplyLaced_iff`: **a finite-type matrix is simply laced exactly when
-  none of its edges is multiple**, that is, when no Cartan product of two distinct indices exceeds
-  `1`. Together with the rank-two bound this is how the classification enters its simply-laced
-  branch, having excluded the Cartan products `2` and `3`.
-* `TauCeti.IsFiniteType.exists_apply_succ_eq_zero`: **a finite-type diagram carries no cycle**. A
-  cyclic list of at least three distinct indices has a missing edge. This is the second estimate:
-  the test vector is supported on the indices of the putative cycle, its coordinate at each of them
-  being the reciprocal of the symmetrizer, and each edge of the cycle then cancels the diagonal
-  contribution of one of its ends.
-* `TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero`: **a finite-type diagram carries no
-  triangle**, the three-index case of the previous item: two distinct neighbours of an index are
-  never adjacent to one another. `TauCeti.IsFiniteType.pairwise_apply_eq_zero` is the same statement
-  for a whole neighbourhood, in the shape the star bound consumes.
+* {forward}`TauCeti.IsFiniteType.submatrix`: principal submatrices of a finite-type matrix are of
+  finite type. This is what lets a forbidden subdiagram rule out a diagram containing it.
+* {forward}`TauCeti.IsFiniteType.transpose`: finite type is invariant under matrix transposition.
+* {forward}`TauCeti.IsFiniteType.symmetrization_apply_comm`: entrywise symmetry of the
+  symmetrization, $`d(q) \cdot A(q, p) = d(p) \cdot A(p, q)`.
+* {forward}`TauCeti.IsFiniteType.sum_apply_mul_apply_lt_four`: the star bound. The Cartan products
+  joining an index to pairwise non-adjacent neighbours sum to less than $`4`. This is the first of
+  the two positive-definiteness estimates behind the local shape of a finite-type diagram.
+* {forward}`TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`: the rank-two bound. For $`i \ne j` the
+  Cartan product $`A(i, j) \cdot A(j, i)` lies in $`\{0, 1, 2, 3\}`, so every edge of the diagram is
+  single, double or triple.
+* {forward}`TauCeti.IsFiniteType.isSimplyLaced_iff`: *a finite-type matrix is simply laced exactly
+  when none of its edges is multiple*, that is, when no Cartan product of two distinct indices
+  exceeds $`1`. Together with the rank-two bound this is how the classification enters its
+  simply-laced branch, having excluded the Cartan products $`2` and $`3`.
+* {forward}`TauCeti.IsFiniteType.exists_apply_succ_eq_zero`: *a finite-type diagram carries no
+  cycle*. A cyclic list of at least three distinct indices has a missing edge. This is the second
+  estimate: the test vector is supported on the indices of the putative cycle, its coordinate at
+  each of them being the reciprocal of the symmetrizer, and each edge of the cycle then cancels the
+  diagonal contribution of one of its ends.
+* {forward}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero`: *a finite-type diagram carries no
+  triangle*, the three-index case of the previous item: two distinct neighbours of an index are
+  never adjacent to one another. {forward}`TauCeti.IsFiniteType.pairwise_apply_eq_zero` is the same
+  statement for a whole neighbourhood, in the shape the star bound consumes.
 
 The star bound selects its neighbours through a pairwise non-adjacency hypothesis; with the triangle
 excluded that hypothesis comes for free, and the consequences below are the unconditional graph
 statements the classification runs on.
 
-* `TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero`: **the degree bound**. No index has
-  four neighbours; the affine type `D̃₄` is ruled out in `TauCeti.not_isFiniteType_affineD₄`.
-* `TauCeti.IsFiniteType.apply_mul_apply_le_one_of_two_le`: **at most one edge at an index is
-  multiple**.
-* `TauCeti.IsFiniteType.apply_eq_zero_of_apply_mul_apply_eq_three`: **a triple edge is isolated**,
-  so it is a connected component of the diagram; this is why `G₂` has rank `2`.
-* `TauCeti.IsFiniteType.apply_mul_apply_eq_two_of_two_le`: a multiple edge with a further edge at
-  one end is double.
-* `TauCeti.IsFiniteType.apply_mul_apply_eq_one_of_three_le_card`: **a branch vertex is simply
-  laced**. Three neighbours of an index are each joined to it by a single edge.
-* `TauCeti.IsFiniteType.det_ne_zero`: a finite-type matrix is nonsingular. Since the extended
-  Dynkin diagrams have singular Cartan matrices, this is the third elimination tool; the affine
-  type `Ã₂` is ruled out in `TauCeti.not_isFiniteType_affineA₂`. It does not subsume the
-  no-triangle theorem: `TauCeti.not_isFiniteType_doubleEdgeTriangle` exhibits a nonsingular
-  triangle.
-* `TauCeti.IsFiniteType.eq_zero_of_forall_mul_sum_apply_mul_nonpos`: **a finite-type matrix has no
-  nonzero subdominant vector**, one with `xᵢ · (A x)ᵢ ≤ 0` at every index. This is the fourth
-  elimination tool, and unlike `TauCeti.IsFiniteType.det_ne_zero` it does not ask the certificate to
-  be a null vector, only to point away from the positive cone coordinatewise, so a single vector can
-  rule out a whole family of diagrams.
-* `TauCeti.isFiniteType_cartanMatrix`: **the Cartan matrix of a base of a finite crystallographic
-  root system is of finite type**, and `TauCeti.HasCartanType.isFiniteType`: so is the standard
-  Cartan matrix of any Dynkin type realized by such a base.
+* {forward}`TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero`: *the degree bound*. No
+  index has four neighbours; the affine type $`\tilde{D}_4` is ruled out in
+  {forward}`TauCeti.not_isFiniteType_affineD₄`.
+* {forward}`TauCeti.IsFiniteType.apply_mul_apply_le_one_of_two_le`: *at most one edge at an index is
+  multiple*.
+* {forward}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_mul_apply_eq_three`: *a triple edge is
+  isolated*, so it is a connected component of the diagram; this is why $`G_2` has rank $`2`.
+* {forward}`TauCeti.IsFiniteType.apply_mul_apply_eq_two_of_two_le`: a multiple edge with a further
+  edge at one end is double.
+* {forward}`TauCeti.IsFiniteType.apply_mul_apply_eq_one_of_three_le_card`: *a branch vertex is
+  simply laced*. Three neighbours of an index are each joined to it by a single edge.
+* {forward}`TauCeti.IsFiniteType.det_ne_zero`: a finite-type matrix is nonsingular. Since the
+  extended Dynkin diagrams have singular Cartan matrices, this is the third elimination tool; the
+  affine type {forward_lean}`Ã₂` is ruled out in {forward}`TauCeti.not_isFiniteType_affineA₂`. It
+  does not subsume the no-triangle theorem: {forward}`TauCeti.not_isFiniteType_doubleEdgeTriangle`
+  exhibits a nonsingular triangle.
+* {forward}`TauCeti.IsFiniteType.eq_zero_of_forall_mul_sum_apply_mul_nonpos`: *a finite-type matrix
+  has no nonzero subdominant vector*, one with $`x_i \cdot (A x)_i \le 0` at every index. This is
+  the fourth elimination tool, and unlike {forward}`TauCeti.IsFiniteType.det_ne_zero` it does not
+  ask the certificate to be a null vector, only to point away from the positive cone coordinatewise,
+  so a single vector can rule out a whole family of diagrams.
+* {forward}`TauCeti.isFiniteType_cartanMatrix`: *the Cartan matrix of a base of a finite
+  crystallographic root system is of finite type*, and
+  {forward}`TauCeti.HasCartanType.isFiniteType`: so is the standard Cartan matrix of any Dynkin type
+  realized by such a base.
 
 ## References
 
-See V. G. Kac, *Infinite Dimensional Lie Algebras*, 3rd ed., Chapter 4, for the
+See V. G. Kac, _Infinite Dimensional Lie Algebras_, 3rd ed., Chapter 4, for the
 finite/affine/indefinite trichotomy of generalized Cartan matrices, and Humphreys, *Introduction to
 Lie Algebras and Representation Theory*, Chapter 11, for the classification of the finite-type
 case.
@@ -113,30 +118,30 @@ namespace TauCeti
 
 variable {B : Type*} {A : Matrix B B ℤ}
 
-/-- A square integer matrix is **of finite type** when its index type is finite and it is a
-generalized Cartan matrix (`Matrix.IsGeneralizedCartan`: diagonal entries `2`, nonpositive
+/-- A square integer matrix is *of finite type* when its index type is finite and it is a
+generalized Cartan matrix ({name}`Matrix.IsGeneralizedCartan`: diagonal entries $`2`, nonpositive
 off-diagonal entries, and a symmetric vanishing pattern) which is symmetrizable with positive
-definite symmetrization: there is a positive rational vector `d` making `fun i j ↦ d i * A i j`
-positive definite (in particular symmetric).
+definite symmetrization: there is a positive rational vector $`d` making
+$`(i, j) \mapsto d(i) \cdot A(i, j)` positive definite (in particular symmetric).
 
-Finiteness of `B` is a conjunct of the condition rather than an instance argument. It has to be
-asked for explicitly: `Matrix.PosDef` tests only finitely supported vectors, so without the
+Finiteness of {lean}`B` is a conjunct of the condition rather than an instance argument. It has to
+be asked for explicitly: {name}`Matrix.PosDef` tests only finitely supported vectors, so without the
 conjunct the condition would be strictly weaker than being a finite-type Cartan matrix, and the
-infinite path matrix on `ℕ` would satisfy it. Asking for it as a conjunct rather than as
-`[Finite B]` is what lets the consequences below take finiteness from the hypothesis instead of
-carrying an instance argument of their own.
+infinite path matrix on $`\mathbb{N}` would satisfy it. Asking for it as a conjunct rather than as
+{lean}`[Finite B]` is what lets the consequences below take finiteness from the hypothesis instead
+of carrying an instance argument of their own.
 
-For finite `B` the Cartan matrices of finite root systems are exactly the matrices of this kind, up
-to irreducibility; `TauCeti.isFiniteType_cartanMatrix` proves one direction. -/
+For finite {lean}`B` the Cartan matrices of finite root systems are exactly the matrices of this
+kind, up to irreducibility; {forward}`TauCeti.isFiniteType_cartanMatrix` proves one direction. -/
 def IsFiniteType (A : Matrix B B ℤ) : Prop :=
   Finite B ∧ A.IsGeneralizedCartan ∧
     ∃ d : B → ℚ, (∀ i, 0 < d i) ∧ (Matrix.of fun i j ↦ d i * (A i j : ℚ)).PosDef
 
 
-/-- **Building a finite-type matrix.** The symmetric vanishing pattern demanded by
-`TauCeti.IsFiniteType` need not be checked: a positive symmetrizer already forces
-`d j * A j i = d i * A i j`, so one entry of a transposed pair vanishes exactly when the other
-does. The clause is kept in the definition because it is one of the defining axioms of a
+/-- *Building a finite-type matrix.* The symmetric vanishing pattern demanded by
+{name}`TauCeti.IsFiniteType` need not be checked: a positive symmetrizer already forces
+$`d(j) \cdot A(j, i) = d(i) \cdot A(i, j)`, so one entry of a transposed pair vanishes exactly when
+the other does. The clause is kept in the definition because it is one of the defining axioms of a
 generalized Cartan matrix. -/
 theorem isFiniteType_of [Finite B] (h2 : ∀ i, A i i = 2) (hle : ∀ i j, i ≠ j → A i j ≤ 0)
     {d : B → ℚ} (hd : ∀ i, 0 < d i)
@@ -150,11 +155,11 @@ theorem isFiniteType_of [Finite B] (h2 : ∀ i, A i i = 2) (hle : ∀ i j, i ≠
     exact_mod_cast this
   exact ⟨‹Finite B›, ⟨h2, hle, fun i j ↦ ⟨hzero i j, hzero j i⟩⟩, d, hd, hpd⟩
 
-/-- **A generalized Cartan matrix that is positive definite over `ℚ` is of finite type.** The
-symmetrizer is the constant-one vector, whose symmetrization of `A` is `A` itself read over `ℚ`;
-so the diagonal and sign conditions of `TauCeti.isFiniteType_of` are still required, and only
-the symmetrizer is fixed. This is the constructor for the simply-laced Cartan matrices, which are
-symmetric and are the Gram matrices of their own simple roots. -/
+/-- *A generalized Cartan matrix that is positive definite over $`\mathbb{Q}` is of finite type.*
+The symmetrizer is the constant-one vector, whose symmetrization of {lean}`A` is {lean}`A` itself
+read over $`\mathbb{Q}`; so the diagonal and sign conditions of {name}`TauCeti.isFiniteType_of` are
+still required, and only the symmetrizer is fixed. This is the constructor for the simply-laced
+Cartan matrices, which are symmetric and are the Gram matrices of their own simple roots. -/
 theorem isFiniteType_of_posDef_map_intCast [Finite B] (h2 : ∀ i, A i i = 2)
     (hle : ∀ i j, i ≠ j → A i j ≤ 0)
     (hpd : (A.map (Int.cast : ℤ → ℚ)).PosDef) : IsFiniteType A := by
@@ -164,12 +169,12 @@ theorem isFiniteType_of_posDef_map_intCast [Finite B] (h2 : ∀ i, A i i = 2)
   rw [h1]
   exact hpd
 
-/-- **A nonsingular generalized Cartan matrix with a rational Gram model is of finite type.** This
-is the working form of `TauCeti.isFiniteType_of` for a matrix given by an explicit list of entries:
-positive definiteness of the symmetrization is certified by exhibiting it as `Cᴴ * C` for a matrix
-`C` of coordinates - the columns of `C` being simple coroots, in the intended application - which
-makes it positive *semi*definite, with nonsingularity of `A` upgrading that to positive
-definiteness. -/
+/-- *A nonsingular generalized Cartan matrix with a rational Gram model is of finite type.* This is
+the working form of {name}`TauCeti.isFiniteType_of` for a matrix given by an explicit list of
+entries: positive definiteness of the symmetrization is certified by exhibiting it as {lean}`Cᴴ * C`
+for a matrix {lean}`C` of coordinates - the columns of {lean}`C` being simple coroots, in the
+intended application - which makes it positive *semi*definite, with nonsingularity of {lean}`A`
+upgrading that to positive definiteness. -/
 theorem isFiniteType_of_conjTranspose_mul_self_of_det_ne_zero [Fintype B] [DecidableEq B]
     {m : Type*}
     [Fintype m] (h2 : ∀ i, A i i = 2) (hle : ∀ i j, i ≠ j → A i j ≤ 0) {d : B → ℚ}
@@ -197,14 +202,14 @@ lemma isGeneralizedCartan (h : IsFiniteType A) : A.IsGeneralizedCartan := h.2.1
 lemma exists_symmetrizer (h : IsFiniteType A) :
     ∃ d : B → ℚ, (∀ i, 0 < d i) ∧ (Matrix.of fun i j ↦ d i * (A i j : ℚ)).PosDef := h.2.2
 
-/-- **The symmetrizer intertwines the two entries of a transposed pair.** The symmetrization is
+/-- *The symmetrizer intertwines the two entries of a transposed pair.* The symmetrization is
 symmetric, being positive definite, and this is what that says entrywise. -/
 theorem symmetrization_apply_comm {d : B → ℚ}
     (hpd : (Matrix.of fun i j ↦ d i * (A i j : ℚ)).PosDef) (p q : B) :
     d q * (A q p : ℚ) = d p * (A p q : ℚ) := by
   simpa using hpd.isHermitian.apply p q
 
-/-- **A principal submatrix of a finite-type matrix is of finite type.** This is the form in which
+/-- *A principal submatrix of a finite-type matrix is of finite type.* This is the form in which
 a forbidden subdiagram excludes every diagram containing it. -/
 theorem submatrix {C : Type*} (h : IsFiniteType A) {e : C → B}
     (he : Function.Injective e) :
@@ -220,7 +225,7 @@ theorem submatrix {C : Type*} (h : IsFiniteType A) {e : C → B}
       fun i j ↦ hA.zero_comm _ _⟩, d ∘ e, fun i ↦ hd _, ?_⟩
   exact hpd.submatrix he
 
-/-- **Finite type is invariant under transposition.** The reciprocal vector is a symmetrizer for
+/-- *Finite type is invariant under transposition.* The reciprocal vector is a symmetrizer for
 the transpose. Its symmetrization is obtained from the original one by conjugating with the
 invertible diagonal matrix whose entries are those reciprocals. -/
 theorem transpose (h : IsFiniteType A) : IsFiniteType A.transpose := by
@@ -246,9 +251,9 @@ theorem transpose (h : IsFiniteType A) : IsFiniteType A.transpose := by
   field_simp [(hd i).ne', (hd j).ne']
   linarith
 
-/-- **A nonzero entry has Cartan product at least `1`.** Off the diagonal both entries of such a
-transposed pair are at most `-1`: they are nonpositive, and neither vanishes, because the vanishing
-pattern is symmetric. On the diagonal the product is `2 * 2`. -/
+/-- *A nonzero entry has Cartan product at least $`1`.* Off the diagonal both entries of such a
+transposed pair are at most $`-1`: they are nonpositive, and neither vanishes, because the vanishing
+pattern is symmetric. On the diagonal the product is $`2 \cdot 2`. -/
 theorem one_le_apply_mul_apply (h : IsFiniteType A) {i j : B} (hne : A i j ≠ 0) :
     1 ≤ A i j * A j i := by
   rcases eq_or_ne i j with rfl | hij
@@ -260,28 +265,29 @@ theorem one_le_apply_mul_apply (h : IsFiniteType A) {i j : B} (hne : A i j ≠ 0
     omega
   nlinarith
 
-/-- **A pairwise non-adjacent block of the symmetrization is diagonal.** Along a set of indices
-that are pairwise non-adjacent, the `l`-th column of the symmetrization `fun p q ↦ d p * A p q`
-meets only the index `l` itself, so the sum collapses to that one term. This is what makes the
-coordinates of a pairwise non-adjacent star independent of one another, so that each can be chosen
-to minimize the quadratic form separately. -/
+/-- *A pairwise non-adjacent block of the symmetrization is diagonal.* Along a set of indices that
+are pairwise non-adjacent, the {lean}`l`-th column of the symmetrization
+{lean}`fun p q ↦ d p * A p q` meets only the index {lean}`l` itself, so the sum collapses to that
+one term. This is what makes the coordinates of a pairwise non-adjacent star independent of one
+another, so that each can be chosen to minimize the quadratic form separately. -/
 private theorem sum_mul_symmetrization_mul_eq_of_pairwise_apply_eq_zero {d x : B → ℚ}
     {s : Finset B} (hs : (s : Set B).Pairwise fun j k ↦ A j k = 0) {l : B} (hl : l ∈ s) :
     ∑ k ∈ s, x k * (d k * (A k l : ℚ)) * x l = x l * (d l * (A l l : ℚ)) * x l :=
   Finset.sum_eq_single_of_mem l hl fun k hk hkl ↦ by
     simp [hs (by exact_mod_cast hk) (by exact_mod_cast hl) hkl]
 
-/-- **The value of the symmetrized quadratic form at the test vector of a non-adjacent star.** For
-`i` outside a pairwise non-adjacent `s`, any vector taking the value `1` at `i`, the value
-`-dᵢAᵢₖ / 2dₖ` at each `k ∈ s` and `0` at every other index evaluates the form at
-`2dᵢ - (dᵢ/2) ∑ⱼ AᵢⱼAⱼᵢ`. When the symmetrizer is positive, as it is at the one call site below,
-that value at `k ∈ s` is the one minimizing the `k`-th coordinate of the form — a legitimate choice
-one coordinate at a time because `s` is pairwise non-adjacent. The evaluation itself needs no sign
-condition, only `dₖ ≠ 0`.
+/-- *The value of the symmetrized quadratic form at the test vector of a non-adjacent star.* For
+{lean}`i` outside a pairwise non-adjacent {lean}`s`, any vector taking the value $`1` at {lean}`i`,
+the value $`-d_iA_{ik} / 2d_k` at each $`k \in s` and $`0` at every other index evaluates the form
+at $`2d_i - (d_i/2) \sum_j A_{ij}A_{ji}`. When the symmetrizer is positive, as it is at the one call
+site below, that value at $`k \in s` is the one minimizing the $`k`-th coordinate of the form — a
+legitimate choice one coordinate at a time because {lean}`s` is pairwise non-adjacent. The
+evaluation itself needs no sign condition, only $`d_k \ne 0`.
 
-Of the matrix data only the nonvanishing of the symmetrizer on `s`, the diagonal entries at `i` and
-on `s`, and the symmetrization identity `dⱼAⱼᵢ = dᵢAᵢⱼ` for `j ∈ s` are used; positive definiteness
-enters in `TauCeti.IsFiniteType.sum_apply_mul_apply_lt_four`, which is what turns this value into a
+Of the matrix data only the nonvanishing of the symmetrizer on {lean}`s`, the diagonal entries at
+{lean}`i` and on {lean}`s`, and the symmetrization identity $`d_jA_{ji} = d_iA_{ij}` for $`j \in s`
+are used; positive definiteness enters in
+{forward}`TauCeti.IsFiniteType.sum_apply_mul_apply_lt_four`, which is what turns this value into a
 bound. -/
 private theorem dotProduct_mulVec_symmetrization_eq_of_pairwise_apply_eq_zero [Fintype B]
     {d : B → ℚ} {i : B} {s : Finset B} (hd : ∀ p ∈ s, d p ≠ 0) (h2i : A i i = 2)
@@ -319,14 +325,14 @@ private theorem dotProduct_mulVec_symmetrization_eq_of_pairwise_apply_eq_zero [F
     field_simp [hd j hj]
     ring
 
-/-- **The star bound.** If `i` is distinct from every index of `s` and the indices of `s` are
-pairwise non-adjacent, then the Cartan products of `i` with the indices of `s` sum to less than
-`4`.
+/-- *The star bound.* If {lean}`i` is distinct from every index of {lean}`s` and the indices of
+{lean}`s` are pairwise non-adjacent, then the Cartan products of {lean}`i` with the indices of
+{lean}`s` sum to less than $`4`.
 
 This is the first of the two positive-definiteness estimates behind the local shape of a finite-type
-diagram: inside a pairwise non-adjacent star at `i` there are at most three neighbours, at most one
-of the edges to them is multiple, and a triple edge among them stands alone. The second,
-`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero`, removes the pairwise hypothesis. -/
+diagram: inside a pairwise non-adjacent star at {lean}`i` there are at most three neighbours, at
+most one of the edges to them is multiple, and a triple edge among them stands alone. The second,
+{forward}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero`, removes the pairwise hypothesis. -/
 theorem sum_apply_mul_apply_lt_four (h : IsFiniteType A) {i : B} {s : Finset B}
     (his : i ∉ s) (hs : (s : Set B).Pairwise fun j k ↦ A j k = 0) :
     ∑ j ∈ s, A i j * A j i < 4 := by
@@ -354,8 +360,8 @@ theorem sum_apply_mul_apply_lt_four (h : IsFiniteType A) {i : B} {s : Finset B}
     nlinarith [hd i]
   exact_mod_cast hcast
 
-/-- **The Cartan product of two distinct indices of a finite-type matrix is `0`, `1`, `2` or `3`.**
-These are exactly the values that name the orders `2, 3, 4, 6` of a product of two simple
+/-- *The Cartan product of two distinct indices of a finite-type matrix is $`0`, $`1`, $`2` or
+$`3`.* These are exactly the values that name the orders $`2, 3, 4, 6` of a product of two simple
 reflections. -/
 theorem apply_mul_apply_mem_of_ne (h : IsFiniteType A) {i j : B} (hij : i ≠ j) :
     A i j * A j i ∈ ({0, 1, 2, 3} : Set ℤ) := by
@@ -368,13 +374,13 @@ theorem apply_mul_apply_mem_of_ne (h : IsFiniteType A) {i j : B} (hij : i ≠ j)
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   omega
 
-/-- **A finite-type matrix is simply laced exactly when none of its edges is multiple.** The Cartan
-product `A i j * A j i` is the multiplicity of the edge joining `i` and `j`, so the condition on the
-right says that every edge is single: no double edge, and no triple edge.
+/-- *A finite-type matrix is simply laced exactly when none of its edges is multiple.* The Cartan
+product $`A(i, j) \cdot A(j, i)` is the multiplicity of the edge joining $`i` and $`j`, so the
+condition on the right says that every edge is single: no double edge, and no triple edge.
 
 Only the off-diagonal entries are constrained, one entry of a transposed pair at a time, and that
 is enough because the entries of such a pair vanish together and a product of two nonpositive
-integers is `1` only when both are `-1`. -/
+integers is $`1` only when both are $`-1`. -/
 theorem isSimplyLaced_iff (h : IsFiniteType A) :
     A.IsSimplyLaced ↔ ∀ i j, i ≠ j → A i j * A j i ≤ 1 := by
   constructor
@@ -392,9 +398,9 @@ theorem isSimplyLaced_iff (h : IsFiniteType A) :
         omega
       · exact Or.inr hij'
 
-/-- **On a cycle of length at least three an index and its two cyclic neighbours are pairwise
-distinct.** Successor and predecessor are the cyclic ones, taken in the additive group `Fin m`.
-Three is the exact threshold: on `Fin 2` an index has a single neighbour, `i + 1 = i - 1`. -/
+/-- *On a cycle of length at least three an index and its two cyclic neighbours are pairwise
+distinct.* Successor and predecessor are the cyclic ones, taken in the additive group {lean}`Fin m`.
+Three is the exact threshold: on {lean}`Fin 2` an index has a single neighbour, $`i + 1 = i - 1`. -/
 private theorem cyclic_neighbors_pairwise_ne {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m) :
     i + 1 ≠ i ∧ i - 1 ≠ i ∧ i + 1 ≠ i - 1 := by
   have hval1 : ((1 : Fin m) : ℕ) = 1 := by
@@ -417,10 +423,10 @@ private theorem cyclic_neighbors_pairwise_ne {m : ℕ} [NeZero m] (hm : 3 ≤ m)
   · refine htwo (add_left_cancel (a := i) ?_)
     rw [← add_assoc, hc, sub_add_cancel, add_zero]
 
-/-- **A symmetric cycle form with the given diagonal and edge bounds has rows summing to a
-difference of reciprocals.** For `f` symmetric with `f i i = 2 / dᵢ`, nonpositive off the diagonal
-and at most `-1/dᵢ` along each cycle edge, the `i`th row sums to at most `1/dᵢ - 1/dᵢ₋₁`. Summing
-this over the cycle makes the right-hand side telescope to zero. -/
+/-- *A symmetric cycle form with the given diagonal and edge bounds has rows summing to a difference
+of reciprocals.* For {lean}`f` symmetric with $`f i i = 2 / d_i`, nonpositive off the diagonal and
+at most $`-1/d_i` along each cycle edge, the {lean}`i`th row sums to at most $`1/d_i - 1/d_{i-1}`.
+Summing this over the cycle makes the right-hand side telescope to zero. -/
 private theorem sum_le_inv_sub_inv {m : ℕ} [NeZero m] (hm : 3 ≤ m)
     {d : Fin m → ℚ} {f : Fin m → Fin m → ℚ} (hfsymm : ∀ i j, f i j = f j i)
     (hdiag : ∀ i, f i i = 2 / d i) (hnonpos : ∀ i j : Fin m, j ≠ i → f i j ≤ 0)
@@ -448,23 +454,25 @@ private theorem sum_le_inv_sub_inv {m : ℕ} [NeZero m] (hm : 3 ≤ m)
   rw [hthree]
   linarith
 
-/-- **A cyclic diagram is not of finite type.** On an index type of size at least three, no
-finite-type matrix joins every index to its cyclic successor: some `Tₖ,ₖ₊₁` vanishes.
+/-- *A cyclic diagram is not of finite type.* On an index type of size at least three, no
+finite-type matrix joins every index to its cyclic successor: some $`T_{k,k+1}` vanishes.
 
 This is the positive-definiteness estimate behind the acyclicity of a finite-type diagram, and the
-test vector is the reciprocal `xᵢ = 1/dᵢ` of the symmetrizer. At it the symmetrized form
-`∑ᵢⱼ xᵢ dᵢTᵢⱼ xⱼ` collects `2/dᵢ` from each diagonal entry and `Tᵢⱼ/dⱼ` from each off-diagonal one,
-and the latter is nonpositive throughout. The two entries of the pair `{k, k+1}` contribute equally,
-each `Tₖ₊₁,ₖ/dₖ ≤ -1/dₖ`, since the symmetrization identity `dₖTₖ,ₖ₊₁ = dₖ₊₁Tₖ₊₁,ₖ` is exactly what
-makes `Tᵢⱼ/dⱼ` symmetric in `i` and `j`. So the value is at most `∑ₖ 2/dₖ - 2∑ₖ 1/dₖ = 0`, which
-positive definiteness forbids. Edges off the cycle only lower the value further, so the cycle need
-not be chordless, and the scaling by the symmetrizer is what keeps the test vector rational: the
-geometric argument takes unit vectors along the coroots and needs their square roots.
+test vector is the reciprocal $`x_i = 1/d_i` of the symmetrizer. At it the symmetrized form
+$`\sum_{ij} x_i d_iT_{ij} x_j` collects $`2/d_i` from each diagonal entry and $`T_{ij}/d_j` from
+each off-diagonal one, and the latter is nonpositive throughout. The two entries of the pair
+$`\{k, k+1\}` contribute equally, each $`T_{k+1,k}/d_k \le -1/d_k`, since the symmetrization
+identity $`d_kT_{k,k+1} = d_{k+1}T_{k+1,k}` is exactly what makes $`T_{ij}/d_j` symmetric in $`i`
+and $`j`. So the value is at most $`\sum_k 2/d_k - 2\sum_k 1/d_k = 0`, which positive definiteness
+forbids. Edges off the cycle only lower the value further, so the cycle need not be chordless, and
+the scaling by the symmetrizer is what keeps the test vector rational: the geometric argument takes
+unit vectors along the coroots and needs their square roots.
 
-The affine diagrams `Ãₙ` for `n ≥ 2`, the ones whose diagrams are cycles, are what this excludes,
-and at three indices every triangle: `TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero` is the
-case `m = 3`. The remaining affine diagram `Ã₁` is a double edge on two indices rather than a cycle,
-and is excluded instead by the rank-two bound `TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`. -/
+The affine diagrams {forward_lean}`Ãₙ` for $`n \ge 2`, the ones whose diagrams are cycles, are what
+this excludes, and at three indices every triangle:
+{forward}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero` is the case $`m = 3`. The remaining
+affine diagram {forward_lean}`Ã₁` is a double edge on two indices rather than a cycle, and is
+excluded instead by the rank-two bound {name}`TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`. -/
 private theorem exists_apply_succ_eq_zero_fin {m : ℕ} [NeZero m] (hm : 3 ≤ m)
     {T : Matrix (Fin m) (Fin m) ℤ} (h : IsFiniteType T) :
     ∃ k, T k (k + 1) = 0 := by
@@ -520,27 +528,28 @@ private theorem exists_apply_succ_eq_zero_fin {m : ℕ} [NeZero m] (hm : 3 ≤ m
   rw [Finset.sum_sub_distrib, hshift, sub_self] at hle
   linarith
 
-/-- **A finite-type diagram carries no cycle.** A cyclic list of at least three distinct indices
+/-- *A finite-type diagram carries no cycle.* A cyclic list of at least three distinct indices
 has a missing edge: some index of the cycle is not joined to its successor. The cycle is not
 required to be chordless, and no edge of it is required to be simple.
 
 Only the principal submatrix on the indices of the cycle is involved, so this is
-`TauCeti.IsFiniteType.exists_apply_succ_eq_zero_fin` transported along the injection.
-`TauCeti.IsFiniteType.isAcyclic_diagramGraph` is the same statement in the language of graphs. -/
+{name}`TauCeti.IsFiniteType.exists_apply_succ_eq_zero_fin` transported along the injection.
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram")}`TauCeti.IsFiniteType.isAcyclic_diagramGraph`
+is the same statement in the language of graphs. -/
 theorem exists_apply_succ_eq_zero (h : IsFiniteType A) {m : ℕ} [NeZero m] (hm : 3 ≤ m)
     {v : Fin m → B} (hv : Function.Injective v) :
     ∃ k, A (v k) (v (k + 1)) = 0 := by
   obtain ⟨k, hk⟩ := exists_apply_succ_eq_zero_fin hm (h.submatrix hv)
   exact ⟨k, hk⟩
 
-/-- **A finite-type diagram carries no triangle.** Two distinct neighbours of an index are never
+/-- *A finite-type diagram carries no triangle.* Two distinct neighbours of an index are never
 adjacent to one another, so the neighbourhood of an index is pairwise non-adjacent and the star
 bound applies to it with no side condition.
 
-This is the three-index case of `TauCeti.IsFiniteType.exists_apply_succ_eq_zero`, and it is what
-turns the conditional consequences of the star bound into graph statements: the degree bound
-`TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero`, the fact that at most one edge at an
-index is multiple, and the isolation of a triple edge. -/
+This is the three-index case of {name}`TauCeti.IsFiniteType.exists_apply_succ_eq_zero`, and it is
+what turns the conditional consequences of the star bound into graph statements: the degree bound
+{forward}`TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero`, the fact that at most one
+edge at an index is multiple, and the isolation of a triple edge. -/
 theorem apply_eq_zero_of_apply_ne_zero (h : IsFiniteType A) {i j k : B} (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) (hj : A i j ≠ 0) (hk : A i k ≠ 0) :
     A j k = 0 := by
@@ -556,9 +565,10 @@ theorem apply_eq_zero_of_apply_ne_zero (h : IsFiniteType A) {i j k : B} (hij : i
   · exact hjk0 (by simpa using ht)
   · exact hki (by simpa using ht)
 
-/-- **The neighbourhood of an index is pairwise non-adjacent.** This is the no-triangle theorem in
-the form the star bound consumes: a set of neighbours of `i`, none of them `i` itself, satisfies the
-pairwise hypothesis of `TauCeti.IsFiniteType.sum_apply_mul_apply_lt_four` for free. -/
+/-- *The neighbourhood of an index is pairwise non-adjacent.* This is the no-triangle theorem in the
+form the star bound consumes: a set of neighbours of {lean}`i`, none of them {lean}`i` itself,
+satisfies the pairwise hypothesis of {name}`TauCeti.IsFiniteType.sum_apply_mul_apply_lt_four` for
+free. -/
 theorem pairwise_apply_eq_zero (h : IsFiniteType A) {i : B} {s : Finset B} (his : i ∉ s)
     (hadj : ∀ j ∈ s, A i j ≠ 0) :
     (s : Set B).Pairwise fun j k ↦ A j k = 0 := by
@@ -568,11 +578,12 @@ theorem pairwise_apply_eq_zero (h : IsFiniteType A) {i : B} {s : Finset B} (his 
   · rintro rfl; exact his hj
   · rintro rfl; exact his hk
 
-/-- **The two-index case of the star bound.** Three pairwise distinct indices `i`, `j`, `k` are such
-that the Cartan products of `i` with `j` and with `k` sum to less than `4`; neither `j` nor `k` is
-required to be a neighbour of `i`, an absent edge contributing `0`. No non-adjacency of `j` and `k`
-is assumed: if both are neighbours of `i` the no-triangle theorem supplies it, and otherwise the
-rank-two bound alone already caps the sum at `3`. -/
+/-- *The two-index case of the star bound.* Three pairwise distinct indices {lean}`i`, {lean}`j`,
+{lean}`k` are such that the Cartan products of {lean}`i` with {lean}`j` and with {lean}`k` sum to
+less than $`4`; neither {lean}`j` nor {lean}`k` is required to be a neighbour of {lean}`i`, an
+absent edge contributing $`0`. No non-adjacency of {lean}`j` and {lean}`k` is assumed: if both are
+neighbours of {lean}`i` the no-triangle theorem supplies it, and otherwise the rank-two bound alone
+already caps the sum at $`3`. -/
 theorem apply_mul_apply_add_apply_mul_apply_lt_four (h : IsFiniteType A) {i j k : B}
     (hij : i ≠ j)
     (hik : i ≠ k) (hjk : j ≠ k) :
@@ -601,9 +612,9 @@ theorem apply_mul_apply_add_apply_mul_apply_lt_four (h : IsFiniteType A) {i j k 
   have hlt := h.sum_apply_mul_apply_lt_four hi hp
   rwa [Finset.sum_insert (by simpa using hjk), Finset.sum_singleton] at hlt
 
-/-- **At most one edge at an index is multiple.** An index carrying a multiple edge to `j` is
-joined to every index other than `j` by at most a single edge. No non-adjacency of the far ends is
-assumed: the no-triangle theorem supplies it. -/
+/-- *At most one edge at an index is multiple.* An index carrying a multiple edge to {lean}`j` is
+joined to every index other than {lean}`j` by at most a single edge. No non-adjacency of the far
+ends is assumed: the no-triangle theorem supplies it. -/
 theorem apply_mul_apply_le_one_of_two_le (h : IsFiniteType A) {i j k : B}
     (hij : i ≠ j)
     (hik : i ≠ k) (hjk : j ≠ k) (hj : 2 ≤ A i j * A j i) :
@@ -612,10 +623,10 @@ theorem apply_mul_apply_le_one_of_two_le (h : IsFiniteType A) {i j k : B}
   have := h.apply_mul_apply_add_apply_mul_apply_lt_four hij hik hjk
   omega
 
-/-- **A triple edge is isolated.** An index joined to `j` by a triple edge is joined to no index
-other than `j` at all; applied at both ends of the edge this says that a triple edge is a connected
-component of the diagram, which is why `G₂` has rank `2`. Here `i ≠ j` need not be assumed: it
-follows from the Cartan product being `3` rather than the diagonal value `4`. -/
+/-- *A triple edge is isolated.* An index joined to {lean}`j` by a triple edge is joined to no index
+other than {lean}`j` at all; applied at both ends of the edge this says that a triple edge is a
+connected component of the diagram, which is why $`G_2` has rank $`2`. Here $`i \ne j` need not be
+assumed: it follows from the Cartan product being $`3` rather than the diagonal value $`4`. -/
 theorem apply_eq_zero_of_apply_mul_apply_eq_three (h : IsFiniteType A) {i j k : B}
     (hik : i ≠ k)
     (hjk : j ≠ k) (hj : A i j * A j i = 3) :
@@ -630,9 +641,9 @@ theorem apply_eq_zero_of_apply_mul_apply_eq_three (h : IsFiniteType A) {i j k : 
   have := h.apply_mul_apply_add_apply_mul_apply_lt_four hij hik hjk
   omega
 
-/-- **A multiple edge with a further edge at one end is double**: a triple edge is isolated, so an
-edge `i - j` with Cartan product at least `2`, at whose end `j` a third index `k` is attached, has
-Cartan product exactly `2`. -/
+/-- *A multiple edge with a further edge at one end is double*: a triple edge is isolated, so an
+edge $`i - j` with Cartan product at least $`2`, at whose end {lean}`j` a third index {lean}`k` is
+attached, has Cartan product exactly $`2`. -/
 theorem apply_mul_apply_eq_two_of_two_le (h : IsFiniteType A) {i j k : B} (hij : i ≠ j)
     (hik : i ≠ k) (hjk : j ≠ k) (h2 : 2 ≤ A i j * A j i) (hk : A j k ≠ 0) :
     A i j * A j i = 2 := by
@@ -643,7 +654,7 @@ theorem apply_mul_apply_eq_two_of_two_le (h : IsFiniteType A) {i j k : B} (hij :
   generalize A i j * A j i = p at *
   omega
 
-/-- **The degree bound: an index of a finite-type matrix has at most three neighbours**, so a
+/-- *The degree bound: an index of a finite-type matrix has at most three neighbours*, so a
 finite-type diagram branches into at most three arms. By the no-triangle theorem the neighbours are
 automatically pairwise non-adjacent, so the star bound applies to them directly. -/
 theorem card_le_three_of_forall_apply_ne_zero (h : IsFiniteType A) {i : B}
@@ -658,10 +669,11 @@ theorem card_le_three_of_forall_apply_ne_zero (h : IsFiniteType A) {i : B}
   have := h.sum_apply_mul_apply_lt_four his (h.pairwise_apply_eq_zero his hadj)
   omega
 
-/-- **A three-armed star of a finite-type matrix is simply laced.** An index with three neighbours
-meets each of them along a single edge, since three Cartan products of value at least `1` already
-exhaust the star bound. Together with `TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero`
-this says that a branch vertex of a finite-type diagram carries exactly three simple edges. -/
+/-- *A three-armed star of a finite-type matrix is simply laced.* An index with three neighbours
+meets each of them along a single edge, since three Cartan products of value at least $`1` already
+exhaust the star bound. Together with
+{name}`TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero` this says that a branch vertex of
+a finite-type diagram carries exactly three simple edges. -/
 theorem apply_mul_apply_eq_one_of_three_le_card (h : IsFiniteType A) {i : B}
     {s : Finset B}
     (his : i ∉ s) (hadj : ∀ j ∈ s, A i j ≠ 0) (hcard : 3 ≤ s.card) {j : B} (hj : j ∈ s) :
@@ -680,7 +692,7 @@ theorem apply_mul_apply_eq_one_of_three_le_card (h : IsFiniteType A) {i : B}
   have hj1 := hone j hj
   omega
 
-/-- **A finite-type matrix is nonsingular.** This is the elimination tool for the extended Dynkin
+/-- *A finite-type matrix is nonsingular.* This is the elimination tool for the extended Dynkin
 diagrams, whose Cartan matrices are singular. -/
 theorem det_ne_zero [Fintype B] [DecidableEq B] (h : IsFiniteType A) : A.det ≠ 0 := by
   -- The symmetrization is a positive definite matrix over a field, hence invertible, and the
@@ -692,17 +704,18 @@ theorem det_ne_zero [Fintype B] [DecidableEq B] (h : IsFiniteType A) : A.det ≠
   rw [hdet] at hu
   simp at hu
 
-/-- **A finite-type matrix admits no nonzero subdominant vector.** Call a rational vector `x`
-*subdominant* for `A` when `xᵢ · (A x)ᵢ ≤ 0` at every index `i`; then `x = 0`.
+/-- *A finite-type matrix admits no nonzero subdominant vector.* Call a rational vector {lean}`x`
+_subdominant_ for {lean}`A` when $`x_i \cdot (A x)_i \le 0` at every index $`i`; then $`x = 0`.
 
-The symmetrized quadratic form of `A` at `x` is `∑ᵢ dᵢ · xᵢ · (A x)ᵢ`, because scaling the `i`-th
-row by `dᵢ` scales the `i`-th summand by `dᵢ`, and the symmetrizer is positive. So a subdominant
-vector makes the form nonpositive, which positive definiteness allows only at `0`.
+The symmetrized quadratic form of {lean}`A` at {lean}`x` is $`\sum_i d_i \cdot x_i \cdot (A x)_i`,
+because scaling the $`i`-th row by $`d_i` scales the $`i`-th summand by $`d_i`, and the symmetrizer
+is positive. So a subdominant vector makes the form nonpositive, which positive definiteness allows
+only at $`0`.
 
 This is the elimination tool for a diagram carrying an explicit certificate. It is weaker than
-asking for a null vector, as `TauCeti.IsFiniteType.det_ne_zero` does: the certificate is allowed to
-be strictly subdominant at some indices, which is what lets a single vector rule out a whole family
-of diagrams rather than only the critical ones. -/
+asking for a null vector, as {name}`TauCeti.IsFiniteType.det_ne_zero` does: the certificate is
+allowed to be strictly subdominant at some indices, which is what lets a single vector rule out a
+whole family of diagrams rather than only the critical ones. -/
 theorem eq_zero_of_forall_mul_sum_apply_mul_nonpos [Fintype B] (h : IsFiniteType A) {x : B → ℚ}
     (hx : ∀ i, x i * ∑ j, (A i j : ℚ) * x j ≤ 0) : x = 0 := by
   by_contra hne
@@ -720,12 +733,13 @@ theorem eq_zero_of_forall_mul_sum_apply_mul_nonpos [Fintype B] (h : IsFiniteType
 
 end IsFiniteType
 
-/-- **The Cartan matrix of the affine diagram `Ã₂` is not of finite type.** The three-cycle is a
-genuine generalized Cartan matrix, symmetric with every Cartan product equal to `1`, so neither the
-combinatorial axioms nor the rank-two bound exclude it; it is positive *semi*definite. The proof
-below rules it out by `TauCeti.IsFiniteType.det_ne_zero`, which is merely the tool it uses: being a
-triangle, `Ã₂` is excluded by `TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero` as well, and it
-is exactly the equality case of that estimate. -/
+/-- *The Cartan matrix of the affine diagram {forward_lean}`Ã₂` is not of finite type.* The
+three-cycle is a genuine generalized Cartan matrix, symmetric with every Cartan product equal to
+$`1`, so neither the combinatorial axioms nor the rank-two bound exclude it; it is positive
+*semi*definite. The proof below rules it out by {name}`TauCeti.IsFiniteType.det_ne_zero`, which is
+merely the tool it uses: being a triangle, {forward_lean}`Ã₂` is excluded by
+{name}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero` as well, and it is exactly the equality
+case of that estimate. -/
 theorem not_isFiniteType_affineA₂ :
     ¬ IsFiniteType (!![2, -1, -1; -1, 2, -1; -1, -1, 2] : Matrix (Fin 3) (Fin 3) ℤ) := by
   intro h
@@ -733,10 +747,10 @@ theorem not_isFiniteType_affineA₂ :
   norm_num [Matrix.det_fin_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons]
 
-/-- **The Cartan matrix of the affine diagram `D̃₄` is not of finite type.** The four-armed star is
-the smallest diagram excluded by the degree bound; unlike `Ã₂` it needs no determinant, since
-`TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero` applies to the central index
-directly. -/
+/-- *The Cartan matrix of the affine diagram $`\tilde{D}_4` is not of finite type.* The four-armed
+star is the smallest diagram excluded by the degree bound; unlike {forward_lean}`Ã₂` it needs no
+determinant, since {name}`TauCeti.IsFiniteType.card_le_three_of_forall_apply_ne_zero` applies to the
+central index directly. -/
 theorem not_isFiniteType_affineD₄ :
     ¬ IsFiniteType (!![2, -1, -1, -1, -1;
                       -1, 2, 0, 0, 0;
@@ -749,14 +763,15 @@ theorem not_isFiniteType_affineD₄ :
   revert hcard
   decide
 
-/-- **A triangle carrying double edges is not of finite type.** This matrix is a generalized Cartan
-matrix; it is symmetrizable, by `d = (1, 2, 1)`; its Cartan products `2`, `1`, `2` all lie in the
-rank-two range; and it is nonsingular, with determinant `-6`. So neither the combinatorial axioms,
-nor `TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`, nor `TauCeti.IsFiniteType.det_ne_zero`
-excludes it. Neither does the star bound: no two of the three indices are non-adjacent, so the only
-neighbour sets meeting its pairwise non-adjacency hypothesis are the empty and the singleton ones,
-whose Cartan products sum to at most `2` and so stay clear of the bound. It is
-`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero` that rules it out. -/
+/-- *A triangle carrying double edges is not of finite type.* This matrix is a generalized Cartan
+matrix; it is symmetrizable, by $`d = (1, 2, 1)`; its Cartan products $`2`, $`1`, $`2` all lie in
+the rank-two range; and it is nonsingular, with determinant $`-6`. So neither the combinatorial
+axioms, nor {name}`TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`, nor
+{name}`TauCeti.IsFiniteType.det_ne_zero` excludes it. Neither does the star bound: no two of the
+three indices are non-adjacent, so the only neighbour sets meeting its pairwise non-adjacency
+hypothesis are the empty and the singleton ones, whose Cartan products sum to at most $`2` and so
+stay clear of the bound. It is {name}`TauCeti.IsFiniteType.apply_eq_zero_of_apply_ne_zero` that
+rules it out. -/
 theorem not_isFiniteType_doubleEdgeTriangle :
     ¬ IsFiniteType (!![2, -2, -1; -1, 2, -1; -1, -2, 2] : Matrix (Fin 3) (Fin 3) ℤ) := by
   intro h
@@ -770,7 +785,7 @@ section RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N}
 
-/-- **The Cartan matrix of a base of a finite crystallographic root system is of finite type.** The
+/-- *The Cartan matrix of a base of a finite crystallographic root system is of finite type.* The
 symmetrizer is the vector of inverse root lengths for the canonical form.
 
 Reducedness is not assumed: positive definiteness of the canonical form does not need it. -/
@@ -788,7 +803,7 @@ theorem isFiniteType_cartanMatrix [Finite ι] [CharZero R] [IsDomain R]
   ext i j
   simp [Matrix.diagonal_mul]
 
-/-- **The standard Cartan matrix of a Dynkin type realized by a base is of finite type.** This is
+/-- *The standard Cartan matrix of a Dynkin type realized by a base is of finite type.* This is
 the shape in which the finite-type condition eliminates candidate Dynkin types. -/
 theorem HasCartanType.isFiniteType [Finite ι] [CharZero R] [IsDomain R]
     [P.IsRootSystem] [P.IsCrystallographic] {b : P.Base} {t : DynkinType}

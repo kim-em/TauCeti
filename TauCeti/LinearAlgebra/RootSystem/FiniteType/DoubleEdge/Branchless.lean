@@ -10,29 +10,32 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Basic
 import TauCeti.Data.Int.MulEqTwo
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Reindex
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.TwoDoubleEdges
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The branchless double-edge case of the finite-type classification
 
 A connected finite-type Cartan diagram of maximum degree two is a path. If one edge of that path is
-double, `TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix` reindexes the diagram
-onto `TauCeti.doubleEdgeCartanMatrix p q`, and the double-edge bound
-`TauCeti.eq_one_or_eq_one_or_eq_two_two_of_isFiniteType_doubleEdge` leaves precisely the families
-`B_n`, `C_n`, and the exceptional type `F_4`.
+double, {name}`TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix` reindexes the
+diagram onto {forward_lean}`TauCeti.doubleEdgeCartanMatrix p q`, and the double-edge bound
+{name}`TauCeti.eq_one_or_eq_one_or_eq_two_two_of_isFiniteType_doubleEdge` leaves precisely the
+families $`B_n`, $`C_n`, and the exceptional type $`F_4`.
 
-The double edge is taken here in the orientation-free form `A u v * A v u = 2`, which is what the
-sign conditions of a finite-type matrix produce at a multiple edge. Its two orientations reindex to
-the two transposed models, and the alternatives below are stated so as to cover both.
+The double edge is taken here in the orientation-free form $`A(u, v) \cdot A(v, u) = 2`, which is
+what the sign conditions of a finite-type matrix produce at a multiple edge. Its two orientations
+reindex to the two transposed models, and the alternatives below are stated so as to cover both.
 
 Excluding a branch vertex from a connected finite-type diagram containing a double edge remains the
 final extraction step before this result applies to the unrestricted double-edge branch.
 
 ## Main results
 
-* `IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_eq_one_or_eq_one_or_eq_two_two`
-  (in the `TauCeti` namespace, the full name being too long for one line): a preconnected
-  finite-type diagram of maximum degree two containing a double edge is a double-edge model whose
-  two nonempty arms have one of the `B`, `C`, and `F_4` shapes.
+* {forward (full := TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_eq_one_or_eq_one_or_eq_two_two)}`IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_eq_one_or_eq_one_or_eq_two_two`
+  (shown without its project namespace prefix, the full name being too long for one line):
+  a preconnected finite-type diagram of maximum degree two containing a double edge
+  is a double-edge model whose two nonempty arms have one of the $`B`, $`C`, and $`F_4` shapes.
 
 ## References
 
@@ -51,13 +54,13 @@ open SimpleGraph
 
 variable {B : Type*} [Fintype B] {A : Matrix B B ℤ}
 
-/-- **The branchless double-edge case is a double-edge model of one of the admissible shapes.** A
-preconnected finite-type diagram of maximum degree two in which the edge `u -- v` is double
+/-- *The branchless double-edge case is a double-edge model of one of the admissible shapes.* A
+preconnected finite-type diagram of maximum degree two in which the edge $`u -- v` is double
 reindexes to two nonempty chains joined by that edge, and those chains have one of the three shapes
-in the Cartan--Killing list: the second is a singleton (type `C`), the first is a singleton (type
-`B`), or both have two vertices (type `F_4`).
+in the Cartan--Killing list: the second is a singleton (type $`C`), the first is a singleton (type
+{lean}`B`), or both have two vertices (type $`F_4`).
 
-The double edge is given by the orientation-free hypothesis `A u v * A v u = 2`; the two
+The double edge is given by the orientation-free hypothesis {lean}`A u v * A v u = 2`; the two
 orientations of the edge give the two transposed models, both of which the disjunction covers. -/
 -- `degree` needs finite neighbour sets while the theorem type is elaborated, so this decidability
 -- instance cannot be confined to the proof.

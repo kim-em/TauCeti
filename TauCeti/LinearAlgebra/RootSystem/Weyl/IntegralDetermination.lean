@@ -6,65 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Alternating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An alternating element below a weight is determined by its dominant integral coefficients
 
-An element of the integral group algebra `ℤ[M]` of the weight space of a root system is
-*alternating* for the dot action (`TauCeti.IsDotAlternating`) when its coefficients transform by
-the sign character. Such an element is determined by its coefficients on a fundamental domain of
-the dot action, and `TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq` says so with
-the fundamental domain taken to be the open dominant chamber of the dot action. That statement
-needs a `[LinearOrder R]` on the coefficient ring compatible with its ring structure
-(`[IsStrictOrderedRing R]`), because a chamber is cut out by inequalities.
+An element of the integral group algebra $`\mathbb{Z}[M]` of the weight space of a root system is
+_alternating_ for the dot action ({name}`TauCeti.IsDotAlternating`) when its coefficients transform
+by the sign character. Such an element is determined by its coefficients on a fundamental domain of
+the dot action, and {name}`TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq` says so
+with the fundamental domain taken to be the open dominant chamber of the dot action. That statement
+needs a {forward_lean}`[LinearOrder R]` on the coefficient ring compatible with its ring structure
+({name}`IsStrictOrderedRing` on $`R`), because a chamber is cut out by inequalities.
 
-This file proves the same determination without any order on `R`, for an alternating element whose
-support is **integral** — every simple coroot takes an integer value on it — and lies **below** a
-fixed weight `lam`, in the sense that `lam - x` is a nonnegative integer combination of the simple
-roots. The fundamental domain is then described arithmetically rather than by inequalities: a
-weight `x` is taken to be *dominant integral* when every simple coroot takes a **natural** value
-on it. Since `⟨ρ, αᵢ^∨⟩ = 1`, that is exactly the condition `⟨x + ρ, αᵢ^∨⟩ > 0` cutting out the
-open dominant chamber of the dot action, read off arithmetically.
+This file proves the same determination without any order on $`R`, for an alternating element whose
+support is *integral* — every simple coroot takes an integer value on it — and lies *below* a fixed
+weight $`\mathit{lam}`, in the sense that $`\mathit{lam} - x` is a nonnegative integer combination
+of the simple roots. The fundamental domain is then described arithmetically rather than by
+inequalities: a weight $`x` is taken to be _dominant integral_ when every simple coroot takes a
+*natural* value on it. Since $`\langle \rho, \alpha_i^\vee \rangle = 1`, that is exactly the
+condition $`\langle x + \rho, \alpha_i^\vee \rangle > 0` cutting out the open dominant chamber of
+the dot action, read off arithmetically.
 
 Both hypotheses are met by the object the Weyl character formula is about: for a finite-dimensional
-highest weight module of weight `lam`, the product of the formal character with the Weyl
-denominator is alternating and supported in `lam - Q⁺`, while the coefficient ring there is an
-algebraically closed field, which carries no linear order making it a strictly ordered ring, so
-that the chamber statement does not apply to it.
+highest weight module of weight $`\mathit{lam}`, the product of the formal character with the Weyl
+denominator is alternating and supported in $`\mathit{lam} - Q^+`, while the coefficient ring there
+is an algebraically closed field, which carries no linear order making it a strictly ordered ring,
+so that the chamber statement does not apply to it.
 
 ## Main results
 
-* `TauCeti.IsDotAlternating.eq_zero_of_forall_coeff_dominantIntegral_eq_zero`: **an alternating
-  element below `lam` whose dominant integral coefficients all vanish is zero.**
-* `TauCeti.IsDotAlternating.eq_of_forall_coeff_dominantIntegral_eq`: **two alternating elements
-  below `lam` agreeing at every dominant integral weight are equal.**
+* {forward}`TauCeti.IsDotAlternating.eq_zero_of_forall_coeff_dominantIntegral_eq_zero`: *an
+  alternating element below $`\mathit{lam}` whose dominant integral coefficients all vanish is
+  zero.*
+* {forward}`TauCeti.IsDotAlternating.eq_of_forall_coeff_dominantIntegral_eq`: *two alternating
+  elements below $`\mathit{lam}` agreeing at every dominant integral weight are equal.*
 
 ## The argument
 
-Suppose `f.coeff x ≠ 0` and `x` is not dominant integral, so that some simple coroot takes a
-negative integer value `z` on `x`.
+Suppose the coefficient of $`f` at $`x` is nonzero and $`x` is not dominant integral, so that some
+simple coroot takes a negative integer value $`z` on $`x`.
 
-* If `z = -1` then `x` lies on the wall of the simple reflection `sᵢ` for the dot action, and an
+* If $`z = -1` then $`x` lies on the wall of the simple reflection $`s_i` for the dot action, and an
   alternating element vanishes there
-  (`TauCeti.IsDotAlternating.coeff_eq_zero_of_coroot'_eq_neg_one`).
-* Otherwise `z ≤ -2` and the dot reflection `sᵢ ⬝ x = x - (z + 1) αᵢ` *raises* `x` by the positive
-  multiple `-(z+1)` of `αᵢ`. Its coefficient is `-f.coeff x`, again nonzero, so it too lies below
-  `lam`, and the height of `lam - sᵢ ⬝ x` is smaller by `-(z+1) ≥ 1`.
+  ({name}`TauCeti.IsDotAlternating.coeff_eq_zero_of_coroot'_eq_neg_one`).
+* Otherwise $`z \le -2` and the dot reflection $`s_i \cdot x = x - (z + 1) \alpha_i` _raises_ $`x`
+  by the positive multiple $`-(z+1)` of $`\alpha_i`. Its coefficient is minus the coefficient of
+  $`f` at $`x`, again nonzero, so it too lies below $`\mathit{lam}`, and the height of
+  $`\mathit{lam} - s_i \cdot x` is smaller by $`-(z+1) \ge 1`.
 
-Induction on that height — a natural number, because `lam - x` lies in the positive root cone
-(`TauCeti.exists_natCast_eq_heightLinearMap_of_mem_posRootCone`) — therefore reaches a dominant
-integral weight, where the hypothesis applies. No Weyl-group orbit and no finiteness of the Weyl
-group enters: the raising is by a single simple reflection at a time.
+Induction on that height — a natural number, because $`\mathit{lam} - x` lies in the positive root
+cone ({name}`TauCeti.exists_natCast_eq_heightLinearMap_of_mem_posRootCone`) — therefore reaches a
+dominant integral weight, where the hypothesis applies. No Weyl-group orbit and no finiteness of the
+Weyl group enters: the raising is by a single simple reflection at a time.
 
 ## References
 
 This supplies the order-free replacement for the chamber step of the Weyl character formula, which
-`TauCeti/Algebra/Lie/HighestWeight/Character.lean` uses.
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Character` uses.
 
-The raising induction is the one of `TauCeti/LinearAlgebra/RootSystem/DominantCone.lean`, run for
-the dot action instead of the linear one.
+The raising induction is the one of
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.DominantCone`, run for the dot action instead of
+the linear one.
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §13.2 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §13.2 and
   §24.2.
 -/
 
@@ -83,9 +90,10 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 namespace IsDotAlternating
 
 /-- The raising induction behind
-`TauCeti.IsDotAlternating.eq_zero_of_forall_coeff_dominantIntegral_eq_zero`, run on the height of
-`lam - x`: a weight on which some simple coroot takes a value below `-1` is moved by the dot
-reflection in that root to a weight of strictly smaller height and opposite coefficient. -/
+{forward}`TauCeti.IsDotAlternating.eq_zero_of_forall_coeff_dominantIntegral_eq_zero`, run on the
+height of {lean}`lam - x`: a weight on which some simple coroot takes a value below $`-1` is moved
+by the dot reflection in that root to a weight of strictly smaller height and opposite coefficient.
+-/
 private theorem coeff_eq_zero_of_heightLinearMap_eq (hf : IsDotAlternating P b f)
     (hcone : ∀ x : M, f.coeff x ≠ 0 → lam - x ∈ posRootCone P b)
     (hint : ∀ x : M, f.coeff x ≠ 0 → ∀ i ∈ b.support, ∃ z : ℤ, P.coroot' i x = (z : R))
@@ -130,12 +138,13 @@ private theorem coeff_eq_zero_of_heightLinearMap_eq (hf : IsDotAlternating P b f
       omega
     exact hyc (ih m (by exact_mod_cast hmn) y hm)
 
-/-- **An alternating element below `lam` whose dominant integral coefficients all vanish is zero.**
+/-- *An alternating element below {lean}`lam` whose dominant integral coefficients all vanish is
+zero.*
 
-The support is assumed to lie in `lam - Q⁺` and to be integral on the simple coroots; the
+The support is assumed to lie in $`\mathit{lam} - Q^+` and to be integral on the simple coroots; the
 conclusion is that a coefficient at a weight with a negative simple coroot value is forced to
 vanish as well, either because the weight lies on a wall of the dot action or because the dot
-reflection carries it to a weight strictly closer to `lam`. -/
+reflection carries it to a weight strictly closer to {lean}`lam`. -/
 theorem eq_zero_of_forall_coeff_dominantIntegral_eq_zero (hf : IsDotAlternating P b f)
     (hcone : ∀ x : M, f.coeff x ≠ 0 → lam - x ∈ posRootCone P b)
     (hint : ∀ x : M, f.coeff x ≠ 0 → ∀ i ∈ b.support, ∃ z : ℤ, P.coroot' i x = (z : R))
@@ -148,12 +157,13 @@ theorem eq_zero_of_forall_coeff_dominantIntegral_eq_zero (hf : IsDotAlternating 
   obtain ⟨n, hn⟩ := exists_natCast_eq_heightLinearMap_of_mem_posRootCone P b (hcone x hne)
   exact absurd (hf.coeff_eq_zero_of_heightLinearMap_eq hcone hint hdom n x hn) hne
 
-/-- **Two alternating elements below `lam` agreeing at every dominant integral weight are equal.**
+/-- *Two alternating elements below {lean}`lam` agreeing at every dominant integral weight are
+equal.*
 
 This is the order-free counterpart of
-`TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq`: the dominant integral weights
-replace the open dominant chamber of the dot action, at the cost of the two support hypotheses,
-which the character of a highest weight module satisfies. -/
+{name}`TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq`: the dominant integral
+weights replace the open dominant chamber of the dot action, at the cost of the two support
+hypotheses, which the character of a highest weight module satisfies. -/
 theorem eq_of_forall_coeff_dominantIntegral_eq (hf : IsDotAlternating P b f)
     (hg : IsDotAlternating P b g)
     (hconef : ∀ x : M, f.coeff x ≠ 0 → lam - x ∈ posRootCone P b)

@@ -9,74 +9,80 @@ public import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
 public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Base.Exists
 public import TauCeti.LinearAlgebra.RootSystem.ProportionalRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The indivisible roots of a root pairing
 
-A root `α` of a root pairing is *indivisible* when `α / 2` is not a root, that is, when `α` is not
-twice a root (`RootPairing.IsIndivisible`). A reflection carries roots to roots and twice a root to
-twice a root, so it permutes the indivisible roots. Hence the indivisible roots, with their coroots,
-form a root pairing on the same weight and coweight spaces (`RootPairing.indivisible`), with the
-same pairing.
+A root $`\alpha` of a root pairing is _indivisible_ when $`\alpha / 2` is not a root, that is, when
+$`\alpha` is not twice a root ({forward}`RootPairing.IsIndivisible`). A reflection carries roots to
+roots and twice a root to twice a root, so it permutes the indivisible roots. Hence the indivisible
+roots, with their coroots, form a root pairing on the same weight and coweight spaces
+({forward}`RootPairing.indivisible`), with the same pairing.
 
-A crystallographic root pairing may be nonreduced: the restricted roots of `𝔰𝔲(n, 1)`, `n ≥ 2`, are
-`±λ` and `±2λ`. In a finite crystallographic root pairing over a domain of characteristic zero, the
-two pairings of a pair of roots are integers with product at most `4`
-(Mathlib's `RootPairing.pairingIn_pairingIn_mem_set_of_isCrystallographic`). Four times a root
-would pair to `8` with it, so a root that is not indivisible is twice an indivisible root
-(`RootPairing.exists_isIndivisible_root_eq_two_smul`), and two linearly dependent indivisible roots
-agree up to sign: the indivisible subsystem is reduced (`RootPairing.instIsReducedIndivisible`).
-Its roots span the same space; over a field, so do its coroots, since the coroot of `2α` is half
-that of `α`. The reflections at `α` and `2α` agree (`RootPairing.reflection_eq_of_root_eq_smul`),
-so the indivisible subsystem has the same reflections and the same Weyl group as the root pairing.
+A crystallographic root pairing may be nonreduced: the restricted roots of $`\mathfrak{su}(n, 1)`,
+$`n \ge 2`, are $`\pm\lambda` and $`\pm 2\lambda`. In a finite crystallographic root pairing over a
+domain of characteristic zero, the two pairings of a pair of roots are integers with product at most
+$`4` (Mathlib's {name}`RootPairing.pairingIn_pairingIn_mem_set_of_isCrystallographic`). Four times a
+root would pair to $`8` with it, so a root that is not indivisible is twice an indivisible root
+({forward}`RootPairing.exists_isIndivisible_root_eq_two_smul`), and two linearly dependent
+indivisible roots agree up to sign: the indivisible subsystem is reduced
+({forward}`RootPairing.instIsReducedIndivisible`). Its roots span the same space; over a field, so
+do its coroots, since the coroot of $`2\alpha` is half that of $`\alpha`. The reflections at
+$`\alpha` and $`2\alpha` agree ({name}`RootPairing.reflection_eq_of_root_eq_smul`), so the
+indivisible subsystem has the same reflections and the same Weyl group as the root pairing.
 
 This is the standard reduction of nonreduced root systems to reduced ones: results stated for
-reduced root pairings, such as Mathlib's `RootPairing.nonempty_base`, apply to the indivisible
+reduced root pairings, such as Mathlib's {name}`RootPairing.nonempty_base`, apply to the indivisible
 subsystem, and every root is a nonnegative or a nonpositive integer combination of the simple roots
-of one of its bases (`RootPairing.root_mem_or_neg_mem_closure_indivisible`). Over a linearly
-ordered field this identifies the positive systems, the sets of roots on which a linear form `f`
-vanishing on no root is positive, with the bases of the indivisible subsystem: each positive
-system is the set of roots that are nonnegative integer combinations of the simple roots of some
-base (`RootPairing.exists_base_indivisible_forall_pos_iff`), and each base arises in this way
-(`RootPairing.exists_dual_forall_pos_iff_mem_closure_indivisible`).
+of one of its bases ({forward}`RootPairing.root_mem_or_neg_mem_closure_indivisible`). Over a
+linearly ordered field this identifies the positive systems, the sets of roots on which a linear
+form $`f` vanishing on no root is positive, with the bases of the indivisible subsystem: each
+positive system is the set of roots that are nonnegative integer combinations of the simple roots of
+some base ({forward}`RootPairing.exists_base_indivisible_forall_pos_iff`), and each base arises in
+this way ({forward}`RootPairing.exists_dual_forall_pos_iff_mem_closure_indivisible`).
 
 ## Main definitions
 
-* `RootPairing.IsIndivisible`: the root indexed by `i` is not twice a root.
-* `RootPairing.indivisible`: the root pairing of the indivisible roots.
+* {forward}`RootPairing.IsIndivisible`: the root indexed by $`i` is not twice a root.
+* {forward}`RootPairing.indivisible`: the root pairing of the indivisible roots.
 
 ## Main results
 
-* `RootPairing.isIndivisible_reflectionPerm_iff`: reflections preserve indivisibility.
-* `RootPairing.isIndivisible_of_isReduced`: in a reduced root pairing every root is indivisible.
-* `RootPairing.exists_isIndivisible_root_eq_two_smul`: in a finite crystallographic root pairing,
-  a root that is not indivisible is twice an indivisible root.
-* `RootPairing.instIsReducedIndivisible`: the indivisible subsystem is reduced.
-* `RootPairing.isReduced_of_forall_isIndivisible`: a finite crystallographic root pairing in which
-  no root is twice a root is reduced.
-* `RootPairing.instIsRootSystemIndivisible`: over a field, the indivisible subsystem of a root
-  system is a root system.
-* `RootPairing.range_reflection_indivisible`,
-  `RootPairing.range_weylGroup_weightHom_indivisible`: the indivisible subsystem has the same
-  reflections and the same Weyl group, acting on the weight space;
-  `RootPairing.exists_weylGroup_indivisible_smul_eq` and
-  `RootPairing.exists_weylGroup_smul_eq_indivisible` match their elements.
-* `RootPairing.root_mem_or_neg_mem_closure_indivisible`: every root is a nonnegative or a
+* {forward}`RootPairing.isIndivisible_reflectionPerm_iff`: reflections preserve indivisibility.
+* {forward}`RootPairing.isIndivisible_of_isReduced`: in a reduced root pairing every root is
+  indivisible.
+* {forward}`RootPairing.exists_isIndivisible_root_eq_two_smul`: in a finite crystallographic root
+  pairing, a root that is not indivisible is twice an indivisible root.
+* {forward}`RootPairing.instIsReducedIndivisible`: the indivisible subsystem is reduced.
+* {forward}`RootPairing.isReduced_of_forall_isIndivisible`: a finite crystallographic root pairing
+  in which no root is twice a root is reduced.
+* {forward}`RootPairing.instIsRootSystemIndivisible`: over a field, the indivisible subsystem of a
+  root system is a root system.
+* {forward}`RootPairing.range_reflection_indivisible`,
+  {forward}`RootPairing.range_weylGroup_weightHom_indivisible`: the indivisible subsystem has the
+  same reflections and the same Weyl group, acting on the weight space;
+  {forward}`RootPairing.exists_weylGroup_indivisible_smul_eq` and
+  {forward}`RootPairing.exists_weylGroup_smul_eq_indivisible` match their elements.
+* {forward}`RootPairing.root_mem_or_neg_mem_closure_indivisible`: every root is a nonnegative or a
   nonpositive integer combination of the simple roots of a base of the indivisible subsystem.
-* `RootPairing.pos_apply_smul_root_iff_of_forall_isIndivisible`: an automorphism carrying the
-  indivisible roots positive for a linear form `f`, vanishing on no root, to roots positive for `g`
-  carries every root positive for `f` to a root positive for `g`, and conversely.
-* `RootPairing.pos_apply_root_iff_mem_closure_indivisible`: a linear form positive on the simple
-  roots is positive on a root exactly when the root is a nonnegative integer combination of them.
-* `RootPairing.exists_base_indivisible_forall_pos_iff`,
-  `RootPairing.exists_dual_forall_pos_iff_mem_closure_indivisible`: every positive system is cut
-  out by a base of the indivisible subsystem, and every such base by a positive system.
+* {forward}`RootPairing.pos_apply_smul_root_iff_of_forall_isIndivisible`: an automorphism carrying
+  the indivisible roots positive for a linear form $`f`, vanishing on no root, to roots positive for
+  $`g` carries every root positive for $`f` to a root positive for $`g`, and conversely.
+* {forward}`RootPairing.pos_apply_root_iff_mem_closure_indivisible`: a linear form positive on the
+  simple roots is positive on a root exactly when the root is a nonnegative integer combination of
+  them.
+* {forward}`RootPairing.exists_base_indivisible_forall_pos_iff`,
+  {forward}`RootPairing.exists_dual_forall_pos_iff_mem_closure_indivisible`: every positive system
+  is cut out by a base of the indivisible subsystem, and every such base by a positive system.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter II, §5 and Chapter VI, §4.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Ch. V, §8–9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter II, §5 and Chapter VI, §4.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Ch. V, §8–9.
 -/
 
 public section
@@ -90,7 +96,7 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 /-! ### Indivisible roots -/
 
-/-- The root indexed by `i` is **indivisible** when it is not twice a root. -/
+/-- The root indexed by {lean}`i` is *indivisible* when it is not twice a root. -/
 def IsIndivisible (i : ι) : Prop :=
   ∀ j, P.root i ≠ (2 : R) • P.root j
 
@@ -118,7 +124,7 @@ theorem isIndivisible_of_isReduced [CharZero R] [HasUniqueDiv M] [P.IsReduced] (
 
 /-! ### The indivisible subsystem -/
 
-/-- The **indivisible subsystem** of a root pairing: the root pairing on the same weight and
+/-- The *indivisible subsystem* of a root pairing: the root pairing on the same weight and
 coweight spaces, with the same pairing, whose roots are the indivisible roots and whose coroots are
 their coroots. -/
 def indivisible : RootPairing {i // P.IsIndivisible i} R M N where
@@ -253,7 +259,7 @@ theorem span_root_indivisible :
     · exact smul_mem _ _ (subset_span ⟨j, rfl⟩)
 
 /-- The indivisible subsystem has the same reflections as the root pairing: the reflection at
-`2α` is the reflection at `α`. -/
+$`2\alpha` is the reflection at $`\alpha`. -/
 theorem range_reflection_indivisible : range P.indivisible.reflection = range P.reflection := by
   have : IsReflexive R M := .of_isPerfPair P.toLinearMap
   have : IsReflexive R N := .of_isPerfPair P.flip.toLinearMap
@@ -315,9 +321,11 @@ section OrderedRing
 variable [LinearOrder R] [IsStrictOrderedRing R] [Finite ι] [P.IsCrystallographic]
 
 variable {P} in
-/-- An automorphism `w` carrying every indivisible root positive for `f` to a root positive for `g`
-carries the positive system of `f` onto that of `g`, provided `f` vanishes on no root:
-`g (w α) > 0` exactly when `f α > 0`, for every root `α`. -/
+/-- An automorphism {lean}`w` carrying every indivisible root positive for {lean}`f` to a root
+positive for {lean}`g` carries the positive system of {lean}`f` onto that of {lean}`g`, provided
+{lean}`f` vanishes on no root: $`g(w \alpha) > 0` exactly when $`f \alpha > 0`, for every root
+$`\alpha`.
+-/
 theorem pos_apply_smul_root_iff_of_forall_isIndivisible {f g : Dual R M} {w : P.Aut}
     (hf : ∀ i, f (P.root i) ≠ 0)
     (h : ∀ i, P.IsIndivisible i → 0 < f (P.root i) → 0 < g (w • P.root i)) (i : ι) :
@@ -346,7 +354,7 @@ variable {K : Type*} [Field K] [CharZero K] [Module K M] [Module K N] (P : RootP
   [Finite ι] [P.IsCrystallographic]
 
 /-- Over a field, the coroots of the indivisible subsystem span the same space as all the
-coroots: the coroot of `2α` is half that of `α`. -/
+coroots: the coroot of $`2\alpha` is half that of $`\alpha`. -/
 theorem span_coroot_indivisible :
     span K (range P.indivisible.coroot) = span K (range P.coroot) := by
   refine le_antisymm (span_mono ?_) (span_le.mpr ?_)
@@ -381,8 +389,8 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Module K
 
 omit [Finite ι] [P.IsCrystallographic] in
 variable {P} in
-/-- If a linear form `f` is positive on the simple roots of a base of the indivisible subsystem,
-then it is positive on every root that is a nonnegative integer combination of them. -/
+/-- If a linear form {lean}`f` is positive on the simple roots of a base of the indivisible
+subsystem, then it is positive on every root that is a nonnegative integer combination of them. -/
 theorem pos_apply_root_of_mem_closure_indivisible {b : P.indivisible.Base} {f : Dual K M}
     (hf : ∀ i ∈ b.support, 0 < f (P.indivisible.root i)) {i : ι}
     (hi : P.root i ∈ AddSubmonoid.closure (P.indivisible.root '' b.support)) :
@@ -394,8 +402,8 @@ theorem pos_apply_root_of_mem_closure_indivisible {b : P.indivisible.Base} {f : 
 
 omit [Finite ι] [P.IsCrystallographic] in
 variable {P} in
-/-- If a linear form `f` is positive on the simple roots of a base of the indivisible subsystem,
-then it is negative on every root that is a nonpositive integer combination of them. -/
+/-- If a linear form {lean}`f` is positive on the simple roots of a base of the indivisible
+subsystem, then it is negative on every root that is a nonpositive integer combination of them. -/
 theorem apply_root_neg_of_neg_mem_closure_indivisible {b : P.indivisible.Base} {f : Dual K M}
     (hf : ∀ i ∈ b.support, 0 < f (P.indivisible.root i)) {i : ι}
     (hi : -P.root i ∈ AddSubmonoid.closure (P.indivisible.root '' b.support)) :
@@ -403,9 +411,9 @@ theorem apply_root_neg_of_neg_mem_closure_indivisible {b : P.indivisible.Base} {
   simpa using pos_apply_root_of_mem_closure_indivisible hf (i := P.reflectionPerm i i) (by simpa)
 
 variable {P} in
-/-- If a linear form `f` is positive on the simple roots of a base of the indivisible subsystem,
-then a root is positive under `f` exactly when it is a nonnegative integer combination of the
-simple roots. -/
+/-- If a linear form {lean}`f` is positive on the simple roots of a base of the indivisible
+subsystem, then a root is positive under {lean}`f` exactly when it is a nonnegative integer
+combination of the simple roots. -/
 theorem pos_apply_root_iff_mem_closure_indivisible {b : P.indivisible.Base} {f : Dual K M}
     (hf : ∀ i ∈ b.support, 0 < f (P.indivisible.root i)) (i : ι) :
     0 < f (P.root i) ↔ P.root i ∈ AddSubmonoid.closure (P.indivisible.root '' b.support) :=
@@ -422,9 +430,9 @@ theorem apply_root_ne_zero_of_forall_mem_support {b : P.indivisible.Base} {f : D
   · exact (pos_apply_root_of_mem_closure_indivisible hf hi).ne'
   · exact (apply_root_neg_of_neg_mem_closure_indivisible hf hi).ne
 
-/-- **The base of a positive system.** For a linear form `f` that vanishes on no root, there is a
-base of the indivisible subsystem whose nonnegative integer combinations contain exactly the roots
-on which `f` is positive. -/
+/-- *The base of a positive system.* For a linear form {lean}`f` that vanishes on no root, there is
+a base of the indivisible subsystem whose nonnegative integer combinations contain exactly the roots
+on which {lean}`f` is positive. -/
 theorem exists_base_indivisible_forall_pos_iff [P.IsRootSystem] (f : Dual K M)
     (hf : ∀ i, f (P.root i) ≠ 0) :
     ∃ b : P.indivisible.Base, ∀ i,
@@ -438,7 +446,7 @@ theorem exists_base_indivisible_forall_pos_iff [P.IsRootSystem] (f : Dual K M)
   refine ⟨b, pos_apply_root_iff_mem_closure_indivisible fun j hj ↦ ?_⟩
   exact IsAddIndecomposable.baseOf_subset_pos _ _ ((Base.mem_support_mk' ..).mp hj)
 
-/-- **The positive system of a base.** Every base of the indivisible subsystem arises from a
+/-- *The positive system of a base.* Every base of the indivisible subsystem arises from a
 positive system: some linear form vanishing on no root is positive on a root exactly when the root
 is a nonnegative integer combination of the simple roots. -/
 theorem exists_dual_forall_pos_iff_mem_closure_indivisible (b : P.indivisible.Base) :

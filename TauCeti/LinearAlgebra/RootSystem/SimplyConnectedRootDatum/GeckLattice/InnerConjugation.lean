@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # Inner conjugation of the Geck carrier
 
@@ -26,8 +28,8 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **Inner conjugation by an integral Geck point**, as an automorphism of the Geck group scheme.
-On points over a commutative ring it sends `x` to `g x g⁻¹`. -/
+/-- *Inner conjugation by an integral Geck point*, as an automorphism of the Geck group scheme.
+On points over a commutative ring it sends $`x` to $`g x g^{-1}`. -/
 def geckInnerConjugation (g : t.geckPoints ht ℤ) : Aut (t.geckGroupScheme ht) :=
   .of <| (eqToIso (t.geckGroupScheme_eq_hopfSpec ht)).trans
     ((hopfSpec (CommRingCat.of ℤ)).mapIso
@@ -35,7 +37,7 @@ def geckInnerConjugation (g : t.geckPoints ht ℤ) : Aut (t.geckGroupScheme ht) 
         (t.geckCoordinatePoint ht g)).op) |>.trans
     (eqToIso (t.geckGroupScheme_eq_hopfSpec ht)).symm
 
-/-- Inner conjugation by `g` is transported from the coordinate Hopf-algebra automorphism. -/
+/-- Inner conjugation by {lean}`g` is transported from the coordinate Hopf-algebra automorphism. -/
 theorem geckInnerConjugation_def (g : t.geckPoints ht ℤ) :
     t.geckInnerConjugation ht g = .of
       (((eqToIso (t.geckGroupScheme_eq_hopfSpec ht)).trans
@@ -45,8 +47,8 @@ theorem geckInnerConjugation_def (g : t.geckPoints ht ℤ) :
           (eqToIso (t.geckGroupScheme_eq_hopfSpec ht)).symm) :=
   (rfl)
 
-/-- On presented scheme-valued points, `geckInnerConjugation` is induced by the coordinate inner
-automorphism. -/
+/-- On presented scheme-valued points, {name}`geckInnerConjugation` is induced by the coordinate
+inner automorphism. -/
 theorem geckGroupSchemePointMulEquiv_comp_geckInnerConjugation
     (g : t.geckPoints ht ℤ) (A : Type) [CommRing A]
     (q : HopfAlgebra.points (R := ℤ) (H := t.geckCoordinateHopfAlgebra ht)
@@ -66,8 +68,8 @@ theorem geckGroupSchemePointMulEquiv_comp_geckInnerConjugation
     ((t.geckCoordinateHopfAlgebra ht).innerConjugationIso
       (t.geckCoordinatePoint ht g)).hom q
 
-/-- **On scheme-valued points, inner conjugation by an integral point is conjugation by its
-image in the value ring.** -/
+/-- *On scheme-valued points, inner conjugation by an integral point is conjugation by its
+image in the value ring.* -/
 @[simp]
 theorem geckSchemePointsMulEquiv_comp_geckInnerConjugation
     (g : t.geckPoints ht ℤ) (A : Type) [CommRing A]

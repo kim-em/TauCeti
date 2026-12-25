@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.BaseChange
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the integral Geck carrier
@@ -21,29 +24,29 @@ toral tangent image is spanned by these opposite-root brackets. No smoothness or
 projectivity hypothesis is used.
 
 The integral matrix calculation follows from the rational Geck sl₂ triples by injectivity of
-`ℤ → ℚ`, so it retains the normalization in bad characteristic and over nonreduced rings.
-The weight-torus parametrization need not be an immersion for an arbitrary diagram; no
-independence of these differentials, torus maximality, or identification of the carrier with
-an independently pinned simply connected group is asserted.
+$`\mathbb{Z} \to \mathbb{Q}`, so it retains the normalization in bad characteristic and over
+nonreduced rings. The weight-torus parametrization need not be an immersion for an arbitrary
+diagram; no independence of these differentials, torus maximality, or identification of the carrier
+with an independently pinned simply connected group is asserted.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckCorootCocharacter_eq_cocharacter_coroot_simpleIndex` identifies the
-  cocharacters with the Bourbaki-numbered simple coroots.
-* `TauCeti.DynkinType.lie_geckRootVector_eq_derivationComp_geckCorootCocharacter` identifies
-  their differentials with the normalized opposite-root brackets.
-* `TauCeti.DynkinType.range_derivationCompLieHom_geckWeightTorusIntegralCoordinateMap_eq_span`
+* {forward}`TauCeti.DynkinType.geckCorootCocharacter_eq_cocharacter_coroot_simpleIndex` identifies
+  the cocharacters with the Bourbaki-numbered simple coroots.
+* {forward}`TauCeti.DynkinType.lie_geckRootVector_eq_derivationComp_geckCorootCocharacter`
+  identifies their differentials with the normalized opposite-root brackets.
+* {forward}`TauCeti.DynkinType.range_derivationCompLieHom_geckWeightTorusIntegralCoordinateMap_eq_span`
   identifies the toral tangent image.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233–3247.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233–3247.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
 The cocharacter and tangent-image interface follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`; the root vectors are those of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Root.Differential`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`; the root vectors are those of
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Root.Differential`.
 -/
 
 public section

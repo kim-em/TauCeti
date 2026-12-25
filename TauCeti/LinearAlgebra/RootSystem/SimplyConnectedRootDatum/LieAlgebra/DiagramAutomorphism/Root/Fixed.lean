@@ -9,56 +9,64 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.NonSimplyLaced
 import TauCeti.LinearAlgebra.RootSystem.OrbitSum.FixedWeylGroup
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root vectors fixed by a pinned diagram automorphism
 
-Let `σ` be a symmetry of the Dynkin diagram of a valid Dynkin type, `ρ` the permutation of the
-roots it induces (`TauCeti.DynkinType.diagramRootPerm`), and `τ` the pinned diagram automorphism of
-the rational Lie algebra (`TauCeti.DynkinType.diagramLieEquiv`). It acts on the named Chevalley
-root vectors by `τ e_α = ε_α e_{ρ α}` with signs `ε_α = ±1`
-(`TauCeti.DynkinType.chevalleyDiagramSign`). The signs depend on the Chevalley system, except at
-the roots fixed by `ρ`, where `ε_α` is the eigenvalue of `τ` on the root space of `α`.
+Let $`\sigma` be a symmetry of the Dynkin diagram of a valid Dynkin type, $`\rho` the permutation of
+the roots it induces ({name}`TauCeti.DynkinType.diagramRootPerm`), and $`\tau` the pinned diagram
+automorphism of the rational Lie algebra ({name}`TauCeti.DynkinType.diagramLieEquiv`). It acts on
+the named Chevalley root vectors by $`\tau e_{\alpha} = \varepsilon_{\alpha} e_{\rho \alpha}` with
+signs $`\varepsilon_{\alpha} = \pm1` ({name}`TauCeti.DynkinType.chevalleyDiagramSign`). The signs
+depend on the Chevalley system, except at the roots fixed by $`\rho`, where $`\varepsilon_{\alpha}`
+is the eigenvalue of $`\tau` on the root space of $`\alpha`.
 
-This file proves that this eigenvalue is `1` whenever the nodes of each cycle of `σ` are pairwise
-non-adjacent in the Dynkin diagram: then `τ` fixes the root vector of every root fixed by `ρ`.
-The hypothesis holds for every diagram symmetry of a valid Dynkin type except the chain reversal
-of type `A₂ₙ` (`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even`), and it cannot
-be dropped: in type `A₂` the chain reversal exchanges `e_{α₁}` and `e_{α₂}`, so it negates their
-bracket, which spans the root space of the fixed root `α₁ + α₂`.
+This file proves that this eigenvalue is $`1` whenever the nodes of each cycle of $`\sigma` are
+pairwise non-adjacent in the Dynkin diagram: then $`\tau` fixes the root vector of every root fixed
+by $`\rho`. The hypothesis holds for every diagram symmetry of a valid Dynkin type except the chain
+reversal of type $`A_{2n}`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced")}`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even`),
+and it cannot be dropped: in type $`A_2` the chain reversal exchanges $`e_{\alpha_1}` and
+$`e_{\alpha_2}`, so it negates their bracket, which spans the root space of the fixed root
+$`\alpha_1 + \alpha_2`.
 
-Applied to the powers of `σ`, the theorem shows that the signs of `σ` multiply to one along every
-orbit of `ρ`. This is the sign condition in the description of the twisted root groups of the
-graph-twisted groups of types `²A₂ₙ₋₁`, `²Dₙ`, `³D₄` and `²E₆`: the root group of a `ρ`-orbit of
-length `k` is parametrized by the solutions of `a ^ q ^ k = a`, with no sign.
+Applied to the powers of $`\sigma`, the theorem shows that the signs of $`\sigma` multiply to one
+along every orbit of $`\rho`. This is the sign condition in the description of the twisted root
+groups of the graph-twisted groups of types $`{}^2A_{2n-1}`, $`{}^2D_n`, $`{}^3D_4` and $`{}^2E_6`:
+the root group of a $`\rho`-orbit of length $`k` is parametrized by the solutions of $`a^{q^k} = a`,
+with no sign.
 
-The proof follows the folding of the root system by `σ`. For a simple root `αᵢ`, the simple roots
-of the `σ`-orbit of `i` are pairwise orthogonal, so their Weyl automorphisms commute
-(`TauCeti.weylAut_comm`), and their product commutes with `τ`, which permutes the factors. This
-product carries `e_γ` to `± e_{s γ}`, for `s` the block reflection of the orbit
-(`RootPairing.simpleOrbitWeyl`), so it carries root vectors fixed by `τ` to root vectors fixed by
-`τ`. Every root fixed by `ρ` is obtained from a simple root fixed by `σ`, whose root vector `τ`
-fixes, by a product of block reflections
-(`RootPairing.exists_weylGroup_comm_and_mem_support_of_isPos`,
-`RootPairing.fixedWeylGroup_eq_closure_simpleOrbitWeyl`).
+The proof follows the folding of the root system by $`\sigma`. For a simple root $`\alpha_i`, the
+simple roots of the $`\sigma`-orbit of $`i` are pairwise orthogonal, so their Weyl automorphisms
+commute ({name}`TauCeti.weylAut_comm`), and their product commutes with $`\tau`, which permutes the
+factors. This product carries $`e_{\gamma}` to $`\pm e_{s \gamma}`, for $`s` the block reflection of
+the orbit ({name}`RootPairing.simpleOrbitWeyl`), so it carries root vectors fixed by $`\tau` to root
+vectors fixed by $`\tau`. Every root fixed by $`\rho` is obtained from a simple root fixed by
+$`\sigma`, whose root vector $`\tau` fixes, by a product of block reflections
+({name}`RootPairing.exists_weylGroup_comm_and_mem_support_of_isPos`,
+{name}`RootPairing.fixedWeylGroup_eq_closure_simpleOrbitWeyl`).
 
 ## Main results
 
-* `TauCeti.DynkinType.diagramLieEquiv_chevalleySystem_eq_self_iff`: `τ` fixes `e_α` if and only if
-  `ρ α = α` and `ε_α = 1`.
-* `TauCeti.DynkinType.diagramLieEquiv_chevalleySystem_eq_self_of_diagramRootPerm_eq`: if the nodes
-  of each cycle of `σ` are pairwise non-adjacent, `τ` fixes the root vector of every root fixed by
-  `ρ`.
-* `TauCeti.DynkinType.chevalleyDiagramSign_eq_one_of_diagramRootPerm_eq`: the sign of such a `σ` at
-  a root fixed by `ρ` is one.
-* `TauCeti.DynkinType.prod_range_chevalleyDiagramSign_iterate_eq_one_of_iterate_eq`: the signs of
-  such a `σ` multiply to one along `n` steps of the orbit of a root fixed by `ρ ^ n`.
+* {forward}`TauCeti.DynkinType.diagramLieEquiv_chevalleySystem_eq_self_iff`: $`\tau` fixes
+  $`e_{\alpha}` if and only if $`\rho \alpha = \alpha` and $`\varepsilon_{\alpha} = 1`.
+* {forward}`TauCeti.DynkinType.diagramLieEquiv_chevalleySystem_eq_self_of_diagramRootPerm_eq`: if
+  the nodes of each cycle of $`\sigma` are pairwise non-adjacent, $`\tau` fixes the root vector of
+  every root fixed by $`\rho`.
+* {forward}`TauCeti.DynkinType.chevalleyDiagramSign_eq_one_of_diagramRootPerm_eq`: the sign of such
+  a $`\sigma` at a root fixed by $`\rho` is one.
+* {forward}`TauCeti.DynkinType.prod_range_chevalleyDiagramSign_iterate_eq_one_of_iterate_eq`: the
+  signs of such a $`\sigma` multiply to one along $`n` steps of the orbit of a root fixed by
+  $`\rho^n`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
-* R. W. Carter, *Simple Groups of Lie Type*, Proposition 12.2.3 and §13.6.
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, Claims 3 and 4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Proposition 12.2.3 and §13.6.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, Claims 3 and 4.
 -/
 
 public section
@@ -73,9 +81,9 @@ variable {t : DynkinType} (ht : t.Valid) {σ : Equiv.Perm (Fin t.rank)}
 
 /-! ## Root vectors fixed by the diagram automorphism -/
 
-/-- **Root vectors fixed by a pinned diagram automorphism.** The diagram automorphism of `σ` fixes
-the named root vector `e_α` if and only if the root permutation of `σ` fixes `α` and the sign of
-`σ` at `α` is one. -/
+/-- *Root vectors fixed by a pinned diagram automorphism.* The diagram automorphism of {lean}`σ`
+fixes the named root vector $`e_{\alpha}` if and only if the root permutation of {lean}`σ` fixes
+{lean}`α` and the sign of {lean}`σ` at {lean}`α` is one. -/
 theorem diagramLieEquiv_chevalleySystem_eq_self_iff (hσ : σ ∈ t.diagramSymmetry)
     {α : Fin t.numRoots} :
     t.diagramLieEquiv ht hσ (t.chevalleySystem ht α) = t.chevalleySystem ht α ↔
@@ -90,8 +98,8 @@ theorem diagramLieEquiv_chevalleySystem_eq_self_iff (hσ : σ ∈ t.diagramSymme
 
 /-! ## Products of Weyl automorphisms -/
 
-/-- The Weyl automorphism of the `sl₂` triple of the root `α` in the named Chevalley system, as a
-linear endomorphism of the pinned Lie algebra. -/
+/-- The Weyl automorphism of the $`sl_2` triple of the root {lean}`α` in the named Chevalley system,
+as a linear endomorphism of the pinned Lie algebra. -/
 private def weylEnd (α : Fin t.numRoots) : Module.End ℚ (t.lieAlgebra ht) :=
   (weylAut (t.isSl2Triple_chevalleySystem ht α)
     (t.isNilpotent_ad_chevalleySystem ht α).exists_pow_apply_eq_zero
@@ -103,8 +111,8 @@ private theorem weylEnd_apply (α : Fin t.numRoots) (x : t.lieAlgebra ht) :
       (t.isNilpotent_ad_chevalleySystem ht _).exists_pow_apply_eq_zero x := by
   rfl
 
-/-- The Weyl automorphisms of two roots `α` and `β` commute when none of `α ± β` is a root or
-zero. -/
+/-- The Weyl automorphisms of two roots {lean}`α` and {lean}`β` commute when none of
+$`\alpha \pm \beta` is a root or zero. -/
 private theorem commute_weylEnd {α β : Fin t.numRoots}
     (hadd : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∉
       Set.range (t.simplyConnectedRootDatum ht).root)
@@ -183,11 +191,11 @@ private theorem diagramLieEquiv_prod_weylEnd {l : List (Fin t.numRoots)}
       ih fun β hβ => hl β (List.mem_cons_of_mem α hβ), List.map_cons, List.map_cons,
       List.prod_cons, mul_apply_eq_comp]
 
-/-- **Block reflections preserve the fixed root vectors.** Let `l` be a list of distinct roots,
-mapped into itself by the root permutation of `σ`, at which the sign of `σ` is one, and such that
-no sum or difference of two distinct roots of `l` is a root or zero. If the diagram automorphism
-of `σ` fixes the root vector `e_γ`, it fixes the root vector of the image of `γ` under the product
-of the reflections in the roots of `l`. -/
+/-- *Block reflections preserve the fixed root vectors.* Let {lean}`l` be a list of distinct roots,
+mapped into itself by the root permutation of {lean}`σ`, at which the sign of {lean}`σ` is one, and
+such that no sum or difference of two distinct roots of {lean}`l` is a root or zero. If the diagram
+automorphism of {lean}`σ` fixes the root vector $`e_{\gamma}`, it fixes the root vector of the image
+of {lean}`γ` under the product of the reflections in the roots of {lean}`l`. -/
 private theorem diagramLieEquiv_chevalleySystem_prod_reflectionPerm {l : List (Fin t.numRoots)}
     (hnodup : l.Nodup) (hρ : ∀ α ∈ l, t.diagramRootPerm ht hσ α ∈ l)
     (hl : ∀ α ∈ l, t.chevalleyDiagramSign ht hσ α = 1)
@@ -316,10 +324,11 @@ private theorem diagramLieEquiv_chevalleySystem_of_isPos (hsl : t.IsSimplyLaced)
       ((diagramLieEquiv_chevalleySystem_eq_self_iff ht hσ).mpr
         ⟨hi', chevalleyDiagramSign_simpleIndex ht hσ a⟩)
 
-/-- **A pinned diagram automorphism fixes the root vectors of the fixed roots.** If the nodes of
-each cycle of the diagram symmetry `σ` are pairwise non-adjacent, the diagram automorphism of `σ`
-fixes the named root vector `e_α` of every root `α` fixed by the root permutation of `σ`. This
-fails for the chain reversal in type `A₂`, which negates the root vector of `α₁ + α₂`. -/
+/-- *A pinned diagram automorphism fixes the root vectors of the fixed roots.* If the nodes of each
+cycle of the diagram symmetry {lean}`σ` are pairwise non-adjacent, the diagram automorphism of
+{lean}`σ` fixes the named root vector $`e_{\alpha}` of every root {lean}`α` fixed by the root
+permutation of {lean}`σ`. This fails for the chain reversal in type $`A_2`, which negates the root
+vector of $`\alpha_1 + \alpha_2`. -/
 theorem diagramLieEquiv_chevalleySystem_eq_self_of_diagramRootPerm_eq {α : Fin t.numRoots}
     (hα : t.diagramRootPerm ht hσ α = α) :
     t.diagramLieEquiv ht hσ (t.chevalleySystem ht α) = t.chevalleySystem ht α := by
@@ -342,18 +351,19 @@ theorem diagramLieEquiv_chevalleySystem_eq_self_of_diagramRootPerm_eq {α : Fin 
     rw [chevalleyDiagramSign_reflectionPerm_self] at h
     exact (diagramLieEquiv_chevalleySystem_eq_self_iff ht hσ).mpr ⟨hα, h.2⟩
 
-/-- **The sign of a diagram symmetry at a fixed root is one.** If the nodes of each cycle of the
-diagram symmetry `σ` are pairwise non-adjacent, then `chevalleyDiagramSign` is one at every root
-fixed by the root permutation of `σ`. -/
+/-- *The sign of a diagram symmetry at a fixed root is one.* If the nodes of each cycle of the
+diagram symmetry {lean}`σ` are pairwise non-adjacent, then {name}`chevalleyDiagramSign` is one at
+every root fixed by the root permutation of {lean}`σ`. -/
 theorem chevalleyDiagramSign_eq_one_of_diagramRootPerm_eq {α : Fin t.numRoots}
     (hα : t.diagramRootPerm ht hσ α = α) : t.chevalleyDiagramSign ht hσ α = 1 :=
   ((diagramLieEquiv_chevalleySystem_eq_self_iff ht hσ).mp
     (diagramLieEquiv_chevalleySystem_eq_self_of_diagramRootPerm_eq ht hσ horth hα)).2
 
-/-- **The signs of a diagram symmetry multiply to one along an orbit of roots.** If the nodes of
-each cycle of the diagram symmetry `σ` are pairwise non-adjacent and `n` steps of the root
-permutation of `σ` return the root `α` to itself, then the signs of `σ` at the first `n` roots of
-the orbit of `α` multiply to one. Here `σ ^ n` need not be the identity. -/
+/-- *The signs of a diagram symmetry multiply to one along an orbit of roots.* If the nodes of each
+cycle of the diagram symmetry {lean}`σ` are pairwise non-adjacent and {lean}`n` steps of the root
+permutation of {lean}`σ` return the root {lean}`α` to itself, then the signs of {lean}`σ` at the
+first {lean}`n` roots of the orbit of {lean}`α` multiply to one. Here $`\sigma^n` need not be the
+identity. -/
 theorem prod_range_chevalleyDiagramSign_iterate_eq_one_of_iterate_eq {n : ℕ}
     {α : Fin t.numRoots} (hα : (⇑(t.diagramRootPerm ht hσ))^[n] α = α) :
     ∏ i ∈ Finset.range n,

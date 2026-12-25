@@ -13,76 +13,79 @@ public import Mathlib.LinearAlgebra.RootSystem.Hom
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import TauCeti.Algebra.Module.LinearMap.Defs
 import TauCeti.GroupTheory.Index.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies of root pairings
 
-A morphism of root pairings carries each root to a root. An *isogeny* is allowed to rescale: it
+A morphism of root pairings carries each root to a root. An _isogeny_ is allowed to rescale: it
 carries each root to a positive integer multiple of a root, with the multiple depending on the
 root. This is the notion of SGA III, Exposé XXI, 6.8, and it is what an isogeny of reductive group
 schemes induces on root data; the special isogenies in characteristics two and three, which are not
 isomorphisms, are the reason the notion is needed at all.
 
-`TauCeti.RootPairingIsogeny P Q` carries a linear map of weight spaces, its transpose on coweight
-spaces, and a bijection of index sets, together with a family `exponent : ι → ℤ` of positive
-integers, and it asks
+{forward}`TauCeti.RootPairingIsogeny` from $`P` to $`Q` carries a linear map of weight spaces, its
+transpose on coweight spaces, and a bijection of index sets, together with a family
+$`\operatorname{exponent} : \iota \to \mathbb{Z}` of positive integers, and it asks
 
-```text
+```
 weightMap (P.root i) = exponent i • Q.root (indexEquiv i),
 coweightMap (Q.coroot (indexEquiv i)) = exponent i • P.coroot i.
 ```
 
-Both lattice maps are required to be injective with finite-index image. At `exponent = 1` the root
-and coroot equations are those of a `RootPairing.Hom`,
-`TauCeti.RootPairingIsogeny.toHom` performs that conversion, and
-`TauCeti.RootPairingIsogeny.ofEquiv` turns a `RootPairing.Equiv` into an isogeny. The transpose
-condition is stated as the
-bilinear identity `Q.toLinearMap (weightMap x) y = P.toLinearMap x (coweightMap y)`, which is the
-unfolded form of the corresponding `RootPairing.Hom` field.
+Both lattice maps are required to be injective with finite-index image. At
+$`\operatorname{exponent} = 1` the root and coroot equations are those of a {name}`RootPairing.Hom`,
+{forward}`TauCeti.RootPairingIsogeny.toHom` performs that conversion, and
+{forward}`TauCeti.RootPairingIsogeny.ofEquiv` turns a {name}`RootPairing.Equiv` into an isogeny. The
+transpose condition is stated as the bilinear identity
+$`\operatorname{toLinearMap}_Q(\operatorname{weightMap}(x), y) = \operatorname{toLinearMap}_P(x, \operatorname{coweightMap}(y))`,
+which is the unfolded form of the corresponding {name}`RootPairing.Hom` field.
 
 The two conditions are not independent of the pairings: they force
-`TauCeti.RootPairingIsogeny.exponent_mul_pairing`,
+{forward}`TauCeti.RootPairingIsogeny.exponent_mul_pairing`,
 
-```text
+```
 exponent i * Q.pairing (indexEquiv i) (indexEquiv j) = exponent j * P.pairing i j,
 ```
 
 so an isogeny with a nonconstant exponent transforms the Cartan matrix rather than preserving it.
 That is exactly what a length-exchanging map of a non-simply-laced diagram does, and it is why
-`RootPairing.Hom`, whose index bijection preserves all Cartan integers, cannot express one.
+{name}`RootPairing.Hom`, whose index bijection preserves all Cartan integers, cannot express one.
 
 Isogenies compose, with exponents multiplying along the composite, and for each positive integer
-`c` the scaling `TauCeti.RootPairingIsogeny.smulId P c` is an isogeny of a finite free
-`ℤ`-root pairing `P` with itself with constant exponent `c`. At `c` a prime `p` the latter is the
-root-datum shadow of the `p`-power Frobenius
-isogeny, which is what makes `f.comp f = smulId P p` the root-datum form of the relation
-`τ ^ 2 = Frob_p` satisfied by a special isogeny.
+$`c` the scaling {forward}`TauCeti.RootPairingIsogeny.smulId` applied to $`P` and $`c` is an isogeny
+of a finite free $`\mathbb{Z}`-root pairing $`P` with itself with constant exponent $`c`. At $`c` a
+prime $`p` the latter is the root-datum shadow of the $`p`-power Frobenius isogeny, which is what
+makes $`f \circ f = \operatorname{smulId}(P, p)` the root-datum form of the relation
+$`\tau^2 = \operatorname{Frob}_p` satisfied by a special isogeny.
 
 ## Main definitions
 
-* `TauCeti.RootPairingIsogeny`: an isogeny of root pairings.
-* `TauCeti.RootPairingIsogeny.comp`: the composite of two isogenies.
-* `TauCeti.RootPairingIsogeny.smulId`: multiplication by a scalar, as an isogeny.
-* `TauCeti.RootPairingIsogeny.ofMatrix`: an isogeny between root data on coordinate lattices,
-  presented by an integer matrix.
-* `TauCeti.RootPairingIsogeny.toHom`: an isogeny with constant exponent `1` as a root-pairing
-  morphism.
-* `TauCeti.RootPairingIsogeny.ofEquiv`: an equivalence of root pairings is an isogeny with all
-  exponents `1`.
+* {forward}`TauCeti.RootPairingIsogeny`: an isogeny of root pairings.
+* {forward}`TauCeti.RootPairingIsogeny.comp`: the composite of two isogenies.
+* {forward}`TauCeti.RootPairingIsogeny.smulId`: multiplication by a scalar, as an isogeny.
+* {forward}`TauCeti.RootPairingIsogeny.ofMatrix`: an isogeny between root data on coordinate
+  lattices, presented by an integer matrix.
+* {forward}`TauCeti.RootPairingIsogeny.toHom`: an isogeny with constant exponent $`1` as a
+  root-pairing morphism.
+* {forward}`TauCeti.RootPairingIsogeny.ofEquiv`: an equivalence of root pairings is an isogeny with
+  all exponents $`1`.
 
 ## Main results
 
-* `TauCeti.RootPairingIsogeny.exponent_mul_pairing`: the exponents intertwine the two Cartan
-  matrices.
-* `TauCeti.RootPairingIsogeny.comp_smulId`: every isogeny intertwines scaling on its source with
-  scaling on its target, so scaling is central among the endo-isogenies of one pairing.
-* `TauCeti.RootPairingIsogeny.comp_ofEquiv_smulId_eq_iff`: an automorphism composed with a scaling
-  is that scaling exactly when the automorphism is trivial.
+* {forward}`TauCeti.RootPairingIsogeny.exponent_mul_pairing`: the exponents intertwine the two
+  Cartan matrices.
+* {forward}`TauCeti.RootPairingIsogeny.comp_smulId`: every isogeny intertwines scaling on its source
+  with scaling on its target, so scaling is central among the endo-isogenies of one pairing.
+* {forward}`TauCeti.RootPairingIsogeny.comp_ofEquiv_smulId_eq_iff`: an automorphism composed with a
+  scaling is that scaling exactly when the automorphism is trivial.
 
 ## References
 
 * Schémas en groupes (SGA 3), Exposé XXI, 6.8.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
 -/
 
 public section
@@ -98,7 +101,7 @@ variable {ι ι₂ ι₃ R M N M₂ N₂ M₃ N₃ : Type*} [CommRing R]
 and a bijection of index sets, carrying each root to a prescribed scalar multiple of a root and
 each coroot to the same multiple of a coroot.
 
-With all exponents equal to `1` this is a `RootPairing.Hom`; the extra generality is what an
+With all exponents equal to $`1` this is a {name}`RootPairing.Hom`; the extra generality is what an
 isogeny of reductive group schemes that is not an isomorphism induces on root data. -/
 @[ext]
 structure RootPairingIsogeny (P : RootPairing ι R M N) (Q : RootPairing ι₂ R M₂ N₂) : Type _ where
@@ -135,7 +138,7 @@ namespace RootPairingIsogeny
 
 variable {P : RootPairing ι R M N} {Q : RootPairing ι₂ R M₂ N₂} {S : RootPairing ι₃ R M₃ N₃}
 
-/-- An isogeny whose exponents are all `1`, as a morphism of root pairings. -/
+/-- An isogeny whose exponents are all $`1`, as a morphism of root pairings. -/
 def toHom (f : RootPairingIsogeny P Q) (h : ∀ i, f.exponent i = 1) : RootPairing.Hom P Q where
   weightMap := f.weightMap
   coweightMap := f.coweightMap
@@ -173,8 +176,9 @@ theorem exponent_mul_pairing (f : RootPairingIsogeny P Q) (i j : ι) :
   simpa only [map_smul, LinearMap.smul_apply, smul_eq_mul,
     _root_.RootPairing.root_coroot_eq_pairing] using h
 
-/-- Multiplication by a positive integer, as an isogeny of a finite free `ℤ`-root pairing with
-itself. At a prime `p` this is the isogeny of root data underlying the `p`-power Frobenius. -/
+/-- Multiplication by a positive integer, as an isogeny of a finite free $`\mathbb{Z}`-root pairing
+with itself. At a prime $`p` this is the isogeny of root data underlying the $`p`-power Frobenius.
+-/
 def smulId [Module.Free ℤ M] [Module.Finite ℤ M] [Module.Free ℤ N] [Module.Finite ℤ N]
     (P : RootPairing ι ℤ M N) (c : ℕ+) : RootPairingIsogeny P P where
   weightMap := (c : ℕ) • LinearMap.id
@@ -304,7 +308,7 @@ private lemma matrix_mulVecLin_finiteIndex_of_det_ne_zero
     rw [map_neg, Matrix.mulVecLin_apply, Matrix.mulVec_cramer, ← neg_smul]
     exact congrArg (· • x) (Int.ofNat_natAbs_of_nonpos hdet).symm
 
-/-- An isogeny between root data on the coordinate lattices `Fin n → ℤ` with the
+/-- An isogeny between root data on the coordinate lattices {lean}`Fin n → ℤ` with the
 dot-product pairing, presented by the integer matrix acting on the character lattice. The map on
 the cocharacter lattice is the transposed matrix, which is what the transpose condition forces.
 Nonvanishing of the determinant supplies injectivity and finite-index image for both maps. -/
@@ -380,7 +384,7 @@ end Coordinates
 
 end RootPairingIsogeny
 
-/-- An equivalence of root pairings is an isogeny all of whose exponents are `1`. -/
+/-- An equivalence of root pairings is an isogeny all of whose exponents are $`1`. -/
 def RootPairingIsogeny.ofEquiv {P : RootPairing ι R M N} {Q : RootPairing ι₂ R M₂ N₂}
     (f : RootPairing.Equiv P Q) : RootPairingIsogeny P Q where
   weightMap := f.toHom.weightMap
@@ -456,7 +460,7 @@ def id (P : RootPairing ι R M N) : RootPairingIsogeny P P :=
     (id P).exponent i = 1 := by
   rw [id, ofEquiv]
 
-/-- **The identity automorphism becomes the identity isogeny.** -/
+/-- *The identity automorphism becomes the identity isogeny.* -/
 @[simp] theorem ofEquiv_one : ofEquiv (1 : RootPairing.Equiv P P) = id P := by
   ext <;> simp
 
@@ -477,11 +481,12 @@ variable {ι₄ M₄ N₄ : Type*} [AddCommGroup M₄] [Module R M₄]
     (f : RootPairingIsogeny P Q) : comp (comp h g) f = comp h (comp g f) := by
   ext <;> simp [comp, mul_assoc]
 
-/-- **Scaling is natural**: an isogeny `f : P ⟶ Q` intertwines multiplication by a positive integer
-on `P` with multiplication by the same integer on `Q`. At `P = Q` this says that scaling is central
-in the monoid of endo-isogenies, and since `TauCeti.RootPairingIsogeny.smulId` at a prime power `q`
-is the root-datum shadow of the `q`-power Frobenius, that specialization is the root-datum form of
-the fact that a Frobenius commutes with every endo-isogeny of the datum. -/
+/-- *Scaling is natural*: an isogeny $`f : P \longrightarrow Q` intertwines multiplication by a
+positive integer on {lean}`P` with multiplication by the same integer on {lean}`Q`. At $`P = Q` this
+says that scaling is central in the monoid of endo-isogenies, and since
+{name}`TauCeti.RootPairingIsogeny.smulId` at a prime power $`q` is the root-datum shadow of the
+$`q`-power Frobenius, that specialization is the root-datum form of the fact that a Frobenius
+commutes with every endo-isogeny of the datum. -/
 theorem comp_smulId [Module.Free ℤ M] [Module.Finite ℤ M] [Module.Free ℤ N] [Module.Finite ℤ N]
     [Module.Free ℤ M₂] [Module.Finite ℤ M₂] [Module.Free ℤ N₂] [Module.Finite ℤ N₂]
     {P : RootPairing ι ℤ M N} {Q : RootPairing ι₂ ℤ M₂ N₂}
@@ -489,10 +494,11 @@ theorem comp_smulId [Module.Free ℤ M] [Module.Finite ℤ M] [Module.Free ℤ N
     comp f (smulId P c) = comp (smulId Q c) f := by
   ext <;> simp [mul_comm]
 
-/-- **Scaling cancels an automorphism factor**: composing an automorphism of a finite free
-`ℤ`-root pairing with multiplication by a positive integer returns that multiplication exactly when
-the automorphism is trivial. Multiplication by `c` is injective on a torsion-free weight lattice, so
-it cancels, and an automorphism of a root pairing is determined by its weight map. -/
+/-- *Scaling cancels an automorphism factor*: composing an automorphism of a finite free
+$`\mathbb{Z}`-root pairing with multiplication by a positive integer returns that multiplication
+exactly when the automorphism is trivial. Multiplication by {lean}`c` is injective on a torsion-free
+weight lattice, so it cancels, and an automorphism of a root pairing is determined by its weight
+map. -/
 theorem comp_ofEquiv_smulId_eq_iff [Module.Free ℤ M] [Module.Finite ℤ M]
     [Module.Free ℤ N] [Module.Finite ℤ N] {P : RootPairing ι ℤ M N}
     (f : RootPairing.Equiv P P) (c : ℕ+) :

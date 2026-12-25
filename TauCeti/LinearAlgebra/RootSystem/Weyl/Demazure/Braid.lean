@@ -8,67 +8,75 @@ module
 public import TauCeti.GroupTheory.Coxeter.DemazureProduct
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid relations for the Demazure operators
 
-Let `P` be a root datum with weight lattice `M`, and let `Dᵢ` be the integral Demazure operator
-of the root `αᵢ` on `ℤ[M]` (`RootPairing.demazureOperator`). This file proves that the Demazure
-operators of two roots satisfy the braid relation of the dihedral group they generate: for roots
-`αᵢ`, `αⱼ` with Cartan entries `⟨αᵢ, αⱼ^∨⟩ = -1` and `⟨αⱼ, αᵢ^∨⟩ = -k` (`k = 1, 2, 3`), the two
-alternating products of `Dᵢ` and `Dⱼ` of length `3`, `4`, `6` agree, and orthogonal roots give
-commuting operators. For the simple roots of a base these are exactly the braid relations of the
-Coxeter matrix of the base, so by Matsumoto's theorem the product `D_{i₁} ⋯ D_{iᵣ}` along a
-reduced word depends only on the Weyl group element `s_{i₁} ⋯ s_{iᵣ}`. This word independence
-is what makes `D_w = D_{i₁} ⋯ D_{iᵣ}` a well-defined operator for each Weyl group element `w`, the
-operator in the Demazure character formula `char H⁰(X(w), L_λ) = D_w(e^λ)`.
+Let $`P` be a root datum with weight lattice $`M`, and let $`D_i` be the integral Demazure operator
+of the root $`\alpha_i` on $`\mathbb{Z}[M]` ({name}`RootPairing.demazureOperator`). This file proves
+that the Demazure operators of two roots satisfy the braid relation of the dihedral group they
+generate: for roots $`\alpha_i`, $`\alpha_j` with Cartan entries
+$`\langle \alpha_i, \alpha_j^\vee \rangle = -1` and $`\langle \alpha_j, \alpha_i^\vee \rangle = -k`
+($`k = 1, 2, 3`), the two alternating products of $`D_i` and $`D_j` of length $`3`, $`4`, $`6`
+agree, and orthogonal roots give commuting operators. For the simple roots of a base these are
+exactly the braid relations of the Coxeter matrix of the base, so by Matsumoto's theorem the product
+$`D_{i_1} \cdots D_{i_r}` along a reduced word depends only on the Weyl group element
+$`s_{i_1} \cdots s_{i_r}`. This word independence is what makes $`D_w = D_{i_1} \cdots D_{i_r}` a
+well-defined operator for each Weyl group element $`w`, the operator in the Demazure character
+formula $`\operatorname{char} H^0(X(w), L_\lambda) = D_w(e^\lambda)`.
 
 ## Method
 
-Write `a = e^{-αᵢ}`, `b = e^{-αⱼ}` and `sᵢ`, `sⱼ` for the reindexing of `ℤ[M]` along the two
-reflections. Let `w₀` be the longest element of the rank-two Weyl group `⟨sᵢ, sⱼ⟩` and `Δ` the
-product of the factors `1 - e^{-β}` over its positive roots `β` (those of the rank-two subsystem
-with simple roots `αᵢ`, `αⱼ`). For either reduced word of `w₀` the operator `D_{w₀}` satisfies
-Demazure's formula
+Write $`a = e^{-\alpha_i}`, $`b = e^{-\alpha_j}` and $`s_i`, $`s_j` for the reindexing of
+$`\mathbb{Z}[M]` along the two reflections. Let $`w_0` be the longest element of the rank-two Weyl
+group $`\langle s_i, s_j\rangle` and $`\Delta` the product of the factors $`1 - e^{-\beta}` over its
+positive roots $`\beta` (those of the rank-two subsystem with simple roots $`\alpha_i`,
+$`\alpha_j`). For either reduced word of $`w_0` the operator $`D_{w_0}` satisfies Demazure's formula
 
-`Δ · D_{w₀}(f) = ∑_{w ∈ ⟨sᵢ, sⱼ⟩} (-1)^{ℓ(w)} e^{w ρ - ρ} w(f)`,
+$`\Delta \cdot D_{w_0}(f) = \sum_{w \in \langle s_i, s_j\rangle} (-1)^{\mathcal{l}(w)} e^{w \rho - \rho} w(f)`,
 
-where `ρ` is the half sum of those positive roots; only the differences `w ρ - ρ`, which lie in
-the root lattice, occur. The right-hand side does not depend on the word. Each instance is
-derived from the localization identity `(1 - e^{-αₖ}) Dₖ(g) = g - e^{-αₖ} sₖ(g)` of
-`TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic`, transported by the reflections already
-applied, and from the invariance `sₖ(Dₖ g) = Dₖ g`: peeling off the operators from the outside
-in, the coefficient of each term `w(Dₖ g)` is divisible by `1 - e^{-w αₖ}` with `w αₖ` positive,
-and the resulting `linear_combination` certificate is checked by `ring`. Since multiplication by
-`1 - e^{-β}` is injective (`RootPairing.isRegular_one_sub_single_neg_root`), the two words
-give the same operator. No rank-two root system needs to be classified: the computation only uses
-the two Cartan entries.
+where $`\rho` is the half sum of those positive roots; only the differences $`w \rho - \rho`, which
+lie in the root lattice, occur. The right-hand side does not depend on the word. Each instance is
+derived from the localization identity $`(1 - e^{-\alpha_k}) D_k(g) = g - e^{-\alpha_k} s_k(g)` of
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic`, transported by the reflections
+already applied, and from the invariance $`s_k(D_k g) = D_k g`: peeling off the operators from the
+outside in, the coefficient of each term $`w(D_k g)` is divisible by $`1 - e^{-w \alpha_k}` with
+$`w \alpha_k` positive, and the resulting {tactic}`linear_combination` certificate is checked by
+{tactic}`ring`. Since multiplication by $`1 - e^{-\beta}` is injective
+({name}`RootPairing.isRegular_one_sub_single_neg_root`), the two words give the same operator. No
+rank-two root system needs to be classified: the computation only uses the two Cartan entries.
 
 ## Main results
 
-* `RootPairing.commute_demazureOperator_of_isOrthogonal`: the Demazure operators of orthogonal
-  roots commute.
-* `RootPairing.demazureOperator_braid_three`, `RootPairing.demazureOperator_braid_four` and
-  `RootPairing.demazureOperator_braid_six`: the braid relations of types `A₂`, `B₂` and `G₂`.
-* `RootPairing.prod_map_demazureOperator_braidWord`: the braid relations of the Coxeter matrix of
-  a base.
-* `RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq`: **word independence**, the product
-  of the Demazure operators along a reduced word depends only on the Weyl group element it spells.
-* `RootPairing.demazureOperator_mul_prod_map_demazureOperator_of_isLeftDescent`: `Dᵢ D_w = D_w`
-  when `sᵢ` is a left descent of `w`.
-* `RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq_demazureProd`: **word independence along
-  arbitrary words**, the product of the Demazure operators along any word, reduced or not, is
-  `D_{δ(ω)}` for the Demazure product `δ(ω)` of the word.
+* {forward}`RootPairing.commute_demazureOperator_of_isOrthogonal`: the Demazure operators of
+  orthogonal roots commute.
+* {forward}`RootPairing.demazureOperator_braid_three`,
+  {forward}`RootPairing.demazureOperator_braid_four` and
+  {forward}`RootPairing.demazureOperator_braid_six`: the braid relations of types $`A_2`, $`B_2` and
+  $`G_2`.
+* {forward}`RootPairing.prod_map_demazureOperator_braidWord`: the braid relations of the Coxeter
+  matrix of a base.
+* {forward}`RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq`: *word independence*, the
+  product of the Demazure operators along a reduced word depends only on the Weyl group element it
+  spells.
+* {forward}`RootPairing.demazureOperator_mul_prod_map_demazureOperator_of_isLeftDescent`:
+  $`D_i D_w = D_w` when $`s_i` is a left descent of $`w`.
+* {forward}`RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq_demazureProd`: *word
+  independence along arbitrary words*, the product of the Demazure operators along any word, reduced
+  or not, is $`D_{\delta(\omega)}` for the Demazure product $`\delta(\omega)` of the word.
 
 ## References
 
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Ann. Sci. École
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Ann. Sci. École
   Norm. Sup. (4) 7 (1974).
-* S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Progress in
+* S. Kumar, _Kac–Moody Groups, their Flag Varieties and Representation Theory_, Progress in
   Mathematics 204, Birkhäuser (2002), Chapter 8.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part II, Chapter 14.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part II, Chapter 14.
 
-Matsumoto's theorem is `TauCeti.matsumoto`.
+Matsumoto's theorem is {name}`TauCeti.matsumoto`.
 -/
 
 public section
@@ -83,9 +91,9 @@ variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι 
 
 /-! ### The localization identity transported by a ring automorphism -/
 
-/-- The localization identity `(1 - e^{-αₖ}) Dₖ(X) = X - e^{-αₖ} sₖ(X)`, transported by a ring
-automorphism `σ` of `ℤ[M]` (in practice, the reindexing along a Weyl group element `w`, which
-sends `e^{-αₖ}` to `c = e^{-w αₖ}`). -/
+/-- The localization identity $`(1 - e^{-\alpha_k}) D_k(X) = X - e^{-\alpha_k} s_k(X)`, transported
+by a ring automorphism {lean}`σ` of $`\mathbb{Z}[M]` (in practice, the reindexing along a Weyl group
+element $`w`, which sends $`e^{-\alpha_k}` to $`c = e^{-w \alpha_k}`). -/
 private lemma one_sub_mul_map_demazureOperator (σ : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M)
     {k : ι} {S : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
     (hS : mapDomainRingEquiv ℤ (P.reflection k).toAddEquiv = S) (X : AddMonoidAlgebra ℤ M)
@@ -94,8 +102,8 @@ private lemma one_sub_mul_map_demazureOperator (σ : AddMonoidAlgebra ℤ M ≃+
   have := congr(σ $(P.one_sub_single_neg_root_mul_demazureOperator k X))
   simpa [hc, hS] using this
 
-/-- Multiplication by `1 - c` is injective when `c` is the image of `e^{-αₖ}` under a ring
-automorphism of `ℤ[M]`. -/
+/-- Multiplication by $`1 - c` is injective when {lean}`c` is the image of $`e^{-\alpha_k}` under a
+ring automorphism of $`\mathbb{Z}[M]`. -/
 private lemma isLeftRegular_one_sub_map (σ : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M)
     (k : ι) {c : AddMonoidAlgebra ℤ M} (hc : σ (single (-P.root k) 1) = c) :
     IsLeftRegular (1 - c) := by
@@ -104,8 +112,8 @@ private lemma isLeftRegular_one_sub_map (σ : AddMonoidAlgebra ℤ M ≃+* AddMo
   simp only [map_mul, map_sub, map_one, ← hc, RingEquiv.symm_apply_apply] at h'
   exact σ.symm.injective ((P.isRegular_one_sub_single_neg_root k).left h')
 
-/-- The reindexings `sᵢ`, `sⱼ` of `ℤ[M]` satisfy the braid relation of length `2`: orthogonal
-reflections commute (`RootPairing.isOrthogonal_comm`). -/
+/-- The reindexings $`s_i`, $`s_j` of $`\mathbb{Z}[M]` satisfy the braid relation of length $`2`:
+orthogonal reflections commute ({name}`RootPairing.isOrthogonal_comm`). -/
 private lemma map_braid_A1A1 (hij : P.pairing i j = 0) (hji : P.pairing j i = 0)
     {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
     (hS : mapDomainRingEquiv ℤ (P.reflection i).toAddEquiv = S)
@@ -118,8 +126,8 @@ private lemma map_braid_A1A1 (hij : P.pairing i j = 0) (hji : P.pairing j i = 0)
   ext x
   simpa using congr($g x)
 
-/-- The reindexings `sᵢ`, `sⱼ` of `ℤ[M]` satisfy the braid relation of length `3`, transported from
-the Weyl group (`RootPairing.weylGroup.ofIdx_braid_three`). -/
+/-- The reindexings $`s_i`, $`s_j` of $`\mathbb{Z}[M]` satisfy the braid relation of length $`3`,
+transported from the Weyl group ({name}`RootPairing.weylGroup.ofIdx_braid_three`). -/
 private lemma map_braid_A2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -1)
     {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
     (hS : mapDomainRingEquiv ℤ (P.reflection i).toAddEquiv = S)
@@ -132,8 +140,8 @@ private lemma map_braid_A2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -1)
   ext x
   simpa [mul_smul] using congr($g • x)
 
-/-- The reindexings `sᵢ`, `sⱼ` of `ℤ[M]` satisfy the braid relation of length `4`, transported from
-the Weyl group (`RootPairing.weylGroup.ofIdx_braid_four`). -/
+/-- The reindexings $`s_i`, $`s_j` of $`\mathbb{Z}[M]` satisfy the braid relation of length $`4`,
+transported from the Weyl group ({name}`RootPairing.weylGroup.ofIdx_braid_four`). -/
 private lemma map_braid_B2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -2)
     {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
     (hS : mapDomainRingEquiv ℤ (P.reflection i).toAddEquiv = S)
@@ -146,8 +154,8 @@ private lemma map_braid_B2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -2)
   ext x
   simpa [mul_smul] using congr($g • x)
 
-/-- The reindexings `sᵢ`, `sⱼ` of `ℤ[M]` satisfy the braid relation of length `6`, transported from
-the Weyl group (`RootPairing.weylGroup.ofIdx_braid_six`). -/
+/-- The reindexings $`s_i`, $`s_j` of $`\mathbb{Z}[M]` satisfy the braid relation of length $`6`,
+transported from the Weyl group ({name}`RootPairing.weylGroup.ofIdx_braid_six`). -/
 private lemma map_braid_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
     {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
     (hS : mapDomainRingEquiv ℤ (P.reflection i).toAddEquiv = S)
@@ -162,18 +170,18 @@ private lemma map_braid_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
 
 /-! ### Demazure's formula for the longest element of a rank-two subsystem
 
-Each lemma below proves `Δ · D_{w₀}(f) = ∑ (-1)^{ℓ(w)} e^{w ρ - ρ} w(f)` for one reduced word of
-`w₀`, with `a = e^{-αᵢ}`, `b = e^{-αⱼ}`, `S = sᵢ`, `T = sⱼ`. Writing the word as
-`D_{k₁}(D_{k₂}(⋯ D_{k_m}(f)))`, the hypothesis `hₙ` is the localization identity of one operator
-`D_{k_l}`, transported by the product `w` of reflections that multiplies it after the outer
-operators have been expanded:
-`(1 - e^{-w α_{k_l}}) w(D_{k_l} g) = w(g) - e^{-w α_{k_l}} w(s_{k_l} g)`.
-The `linear_combination` coefficient of `hₙ` is the coefficient of `w(D_{k_l} g)` at that stage
-divided by `1 - e^{-w α_{k_l}}`; the `simp only [iS, iT]` step uses `sₖ(Dₖ g) = Dₖ g` to merge the
-terms `w sₖ(Dₖ g)` and `w(Dₖ g)`. -/
+Each lemma below proves $`\Delta \cdot D_{w_0}(f) = \sum (-1)^{\ell(w)} e^{w \rho - \rho} w(f)` for
+one reduced word of $`w_0`, with $`a = e^{-\alpha_i}`, $`b = e^{-\alpha_j}`, $`S = s_i`, $`T = s_j`.
+Writing the word as $`D_{k_1}(D_{k_2}(\cdots D_{k_m}(f)))`, the hypothesis $`h_n` is the
+localization identity of one operator $`D_{k_l}`, transported by the product $`w` of reflections
+that multiplies it after the outer operators have been expanded:
+$`(1 - e^{-w \alpha_{k_l}}) w(D_{k_l} g) = w(g) - e^{-w \alpha_{k_l}} w(s_{k_l} g)`. The
+{tactic}`linear_combination` coefficient of $`h_n` is the coefficient of $`w(D_{k_l} g)` at that
+stage divided by $`1 - e^{-w \alpha_{k_l}}`; the {tactic}`simp only [iS, iT]` step uses
+$`s_k(D_k g) = D_k g` to merge the terms $`w s_k(D_k g)` and $`w(D_k g)`. -/
 
-/-- The expansion of `Dᵢ Dⱼ` in type `A₁ × A₁`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_i D_j` in type $`A_1 \times A_1`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem. -/
 private lemma mul_demazureOperator_ij_A1A1 (hji : P.pairing j i = 0) {a b : AddMonoidAlgebra ℤ M}
     (ha : single (-P.root i) 1 = a) (hb : single (-P.root j) 1 = b)
     {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -195,9 +203,9 @@ private lemma mul_demazureOperator_ij_A1A1 (hji : P.pairing j i = 0) {a b : AddM
   simp only [RingEquiv.refl_apply, iS, iT] at *
   linear_combination (1 - b) * h1 + h2 + (-a) * h3
 
-/-- The expansion of `Dⱼ Dᵢ` in type `A₁ × A₁`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem: the expansion of `Dᵢ Dⱼ` with
-the two roots exchanged. -/
+/-- The expansion of $`D_j D_i` in type $`A_1 \times A_1`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem: the expansion of
+$`D_i D_j` with the two roots exchanged. -/
 private lemma mul_demazureOperator_ji_A1A1 (hij : P.pairing i j = 0) {a b : AddMonoidAlgebra ℤ M}
     (ha : single (-P.root i) 1 = a) (hb : single (-P.root j) 1 = b)
     {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -207,8 +215,8 @@ private lemma mul_demazureOperator_ji_A1A1 (hij : P.pairing i j = 0) {a b : AddM
       f - a * S f - b * T f + a * b * T (S f) := by
   linear_combination P.mul_demazureOperator_ij_A1A1 (i := j) (j := i) hij hb ha hT hS f
 
-/-- The expansion of `Dᵢ Dⱼ Dᵢ` in type `A₂`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_i D_j D_i` in type $`A_2`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem. -/
 private lemma mul_demazureOperator_ij_A2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -1)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -240,9 +248,9 @@ private lemma mul_demazureOperator_ij_A2 (hij : P.pairing i j = -1) (hji : P.pai
   linear_combination ((1 - b) * (1 - a * b)) * h1 + (1 - a * b) * h2 + (-a * (1 - b)) * h3 + h4 +
     (-b) * h5 + (a ^ 2 * b) * h6
 
-/-- The expansion of `Dⱼ Dᵢ Dⱼ` in type `A₂`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem: the expansion of `Dᵢ Dⱼ Dᵢ` with
-the two roots exchanged. -/
+/-- The expansion of $`D_j D_i D_j` in type $`A_2`, cleared of the denominators $`1 - e^{-\beta}`
+for the positive roots $`\beta` of the rank-two subsystem: the expansion of $`D_i D_j D_i` with the
+two roots exchanged. -/
 private lemma mul_demazureOperator_ji_A2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -1)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -254,8 +262,8 @@ private lemma mul_demazureOperator_ji_A2 (hij : P.pairing i j = -1) (hji : P.pai
         - a ^ 2 * b ^ 2 * T (S (T f)) := by
   linear_combination P.mul_demazureOperator_ij_A2 (i := j) (j := i) hji hij hb ha hT hS f
 
-/-- The expansion of `Dᵢ Dⱼ Dᵢ Dⱼ` in type `B₂`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_i D_j D_i D_j` in type $`B_2`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem. -/
 private lemma mul_demazureOperator_ij_B2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -2)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -300,8 +308,8 @@ private lemma mul_demazureOperator_ij_B2 (hij : P.pairing i j = -1) (hji : P.pai
     ((1 + a * b) * (1 - a * b)) * h4 + (-b * (1 - a ^ 2 * b)) * h5 + (a ^ 3 * b * (1 - b)) * h6 +
     h7 + (-a) * h8 + (a * b ^ 2) * h9 + (-a ^ 4 * b ^ 2) * h10
 
-/-- The expansion of `Dⱼ Dᵢ Dⱼ Dᵢ` in type `B₂`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_j D_i D_j D_i` in type $`B_2`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem. -/
 private lemma mul_demazureOperator_ji_B2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -2)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -347,8 +355,9 @@ private lemma mul_demazureOperator_ji_B2 (hij : P.pairing i j = -1) (hji : P.pai
     (1 - a ^ 2 * b) * h4 + (-a * (1 - a * b)) * h5 + (a * b ^ 2 * (1 - a)) * h6 + h7 + (-b) * h8 +
     (a ^ 3 * b) * h9 + (-a ^ 3 * b ^ 3) * h10
 
-/-- The expansion of `Dᵢ Dⱼ Dᵢ Dⱼ Y` in type `G₂` for an element `Y` fixed by `sᵢ`, cleared of the
-denominators `1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_i D_j D_i D_j Y` in type $`G_2` for an element {lean}`Y` fixed by $`s_i`,
+cleared of the denominators $`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two
+subsystem. -/
 private lemma mul_demazureOperator_ijij_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -401,8 +410,8 @@ private lemma mul_demazureOperator_ijij_G2 (hij : P.pairing i j = -1) (hji : P.p
     (a * b ^ 2 * (1 - a ^ 2 * b) * (1 - a ^ 3 * b)) * h9 +
     (-a ^ 6 * b ^ 2 * (1 - b) * (1 - a * b)) * h10
 
-/-- The expansion of `Dᵢ Dⱼ Dᵢ Dⱼ Dᵢ Dⱼ` in type `G₂`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_i D_j D_i D_j D_i D_j` in type $`G_2`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem. -/
 private lemma mul_demazureOperator_ij_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -457,8 +466,9 @@ private lemma mul_demazureOperator_ij_G2 (hij : P.pairing i j = -1) (hji : P.pai
     (-a ^ 4 * b ^ 4 * (1 - a ^ 3 * b)) * h4 + (a ^ 9 * b ^ 4 * (1 - b)) * h5 + h6 + (-a) * h7 +
     (a * b ^ 2) * h8 + (-a ^ 6 * b ^ 2) * h9 + (a ^ 6 * b ^ 5) * h10 + (-a ^ 10 * b ^ 5) * h11
 
-/-- The expansion of `Dⱼ Dᵢ Dⱼ Dᵢ Y` in type `G₂` for an element `Y` fixed by `sⱼ`, cleared of the
-denominators `1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_j D_i D_j D_i Y` in type $`G_2` for an element {lean}`Y` fixed by $`s_j`,
+cleared of the denominators $`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two
+subsystem. -/
 private lemma mul_demazureOperator_jiji_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -511,8 +521,8 @@ private lemma mul_demazureOperator_jiji_G2 (hij : P.pairing i j = -1) (hji : P.p
     (a ^ 4 * b * (1 - a * b) * (1 - a ^ 3 * b ^ 2)) * h9 +
     (-a ^ 4 * b ^ 4 * (1 - a) * (1 - a ^ 3 * b)) * h10
 
-/-- The expansion of `Dⱼ Dᵢ Dⱼ Dᵢ Dⱼ Dᵢ` in type `G₂`, cleared of the denominators
-`1 - e^{-β}` for the positive roots `β` of the rank-two subsystem. -/
+/-- The expansion of $`D_j D_i D_j D_i D_j D_i` in type $`G_2`, cleared of the denominators
+$`1 - e^{-\beta}` for the positive roots $`\beta` of the rank-two subsystem. -/
 private lemma mul_demazureOperator_ji_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) {S T : AddMonoidAlgebra ℤ M ≃+* AddMonoidAlgebra ℤ M}
@@ -567,16 +577,16 @@ private lemma mul_demazureOperator_ji_G2 (hij : P.pairing i j = -1) (hji : P.pai
 
 /-! ### The braid relations -/
 
-/-- The product of the factors `1 - e^{-β}` over the positive roots `β` of the rank-two
-subsystem of type `A₁ × A₁` is not a zero divisor. -/
+/-- The product of the factors $`1 - e^{-\beta}` over the positive roots $`\beta` of the rank-two
+subsystem of type $`A_1 \times A_1` is not a zero divisor. -/
 private lemma isLeftRegular_A1A1 {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) : IsLeftRegular ((1 - b) * (1 - a)) := by
   subst ha hb
   exact (P.isRegular_one_sub_single_neg_root j).left.mul
     (P.isRegular_one_sub_single_neg_root i).left
 
-/-- The product of the factors `1 - e^{-β}` over the positive roots `β` of the rank-two
-subsystem of type `A₂` is not a zero divisor. -/
+/-- The product of the factors $`1 - e^{-\beta}` over the positive roots $`\beta` of the rank-two
+subsystem of type $`A_2` is not a zero divisor. -/
 private lemma isLeftRegular_A2 (hji : P.pairing j i = -1) {a b : AddMonoidAlgebra ℤ M}
     (ha : single (-P.root i) 1 = a) (hb : single (-P.root j) 1 = b) :
     IsLeftRegular ((1 - b) * (1 - a) * (1 - a * b)) := by
@@ -590,8 +600,8 @@ private lemma isLeftRegular_A2 (hji : P.pairing j i = -1) {a b : AddMonoidAlgebr
     (by subst ha hb hS hT; simp [reflection_apply_root, hji])
   exact (r1.mul r2).mul r3
 
-/-- The product of the factors `1 - e^{-β}` over the positive roots `β` of the rank-two
-subsystem of type `B₂` is not a zero divisor. -/
+/-- The product of the factors $`1 - e^{-\beta}` over the positive roots $`\beta` of the rank-two
+subsystem of type $`B_2` is not a zero divisor. -/
 private lemma isLeftRegular_B2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -2)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) :
@@ -608,8 +618,8 @@ private lemma isLeftRegular_B2 (hij : P.pairing i j = -1) (hji : P.pairing j i =
     (by subst ha hb hS hT; simp [reflection_apply_root, hji]; congr 1; module)
   exact ((r1.mul r2).mul r3).mul r4
 
-/-- The product of the factors `1 - e^{-β}` over the positive roots `β` of the rank-two
-subsystem of type `G₂` is not a zero divisor. -/
+/-- The product of the factors $`1 - e^{-\beta}` over the positive roots $`\beta` of the rank-two
+subsystem of type $`G_2` is not a zero divisor. -/
 private lemma isLeftRegular_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i = -3)
     {a b : AddMonoidAlgebra ℤ M} (ha : single (-P.root i) 1 = a)
     (hb : single (-P.root j) 1 = b) : IsLeftRegular
@@ -631,7 +641,7 @@ private lemma isLeftRegular_G2 (hij : P.pairing i j = -1) (hji : P.pairing j i =
     (by subst ha hb hS hT; simp [reflection_apply_root, hij, hji]; congr 1; module)
   exact ((((r1.mul r2).mul r3).mul r4).mul r5).mul r6
 
-/-- **The Demazure operators of orthogonal roots commute.** -/
+/-- *The Demazure operators of orthogonal roots commute.* -/
 theorem commute_demazureOperator_of_isOrthogonal (h : P.IsOrthogonal i j) :
     Commute (P.demazureOperator i) (P.demazureOperator j) := by
   obtain ⟨hij, hji⟩ := h
@@ -641,8 +651,8 @@ theorem commute_demazureOperator_of_isOrthogonal (h : P.IsOrthogonal i j) :
     P.mul_demazureOperator_ji_A1A1 hij rfl rfl rfl rfl,
     P.map_braid_A1A1 hij hji rfl rfl]
 
-/-- **The braid relation of length three** for the Demazure operators of two roots with Cartan
-entries `-1` and `-1`, the `A₂` configuration: `Dᵢ Dⱼ Dᵢ = Dⱼ Dᵢ Dⱼ`. -/
+/-- *The braid relation of length three* for the Demazure operators of two roots with Cartan
+entries $`-1` and $`-1`, the $`A_2` configuration: $`D_i D_j D_i = D_j D_i D_j`. -/
 theorem demazureOperator_braid_three (hij : P.pairing i j = -1) (hji : P.pairing j i = -1) :
     P.demazureOperator i * P.demazureOperator j * P.demazureOperator i =
       P.demazureOperator j * P.demazureOperator i * P.demazureOperator j := by
@@ -652,9 +662,9 @@ theorem demazureOperator_braid_three (hij : P.pairing i j = -1) (hji : P.pairing
     P.mul_demazureOperator_ji_A2 hij hji rfl rfl rfl rfl,
     P.map_braid_A2 hij hji rfl rfl]
 
-/-- **The braid relation of length four** for the Demazure operators of two roots with Cartan
-entries `⟨αᵢ, αⱼ^∨⟩ = -1` and `⟨αⱼ, αᵢ^∨⟩ = -2`, the `B₂` configuration:
-`Dᵢ Dⱼ Dᵢ Dⱼ = Dⱼ Dᵢ Dⱼ Dᵢ`. -/
+/-- *The braid relation of length four* for the Demazure operators of two roots with Cartan entries
+$`\langle \alpha_i, \alpha_j^\vee \rangle = -1` and $`\langle \alpha_j, \alpha_i^\vee \rangle = -2`,
+the $`B_2` configuration: $`D_i D_j D_i D_j = D_j D_i D_j D_i`. -/
 theorem demazureOperator_braid_four (hij : P.pairing i j = -1) (hji : P.pairing j i = -2) :
     P.demazureOperator i * P.demazureOperator j * P.demazureOperator i * P.demazureOperator j =
       P.demazureOperator j * P.demazureOperator i * P.demazureOperator j *
@@ -665,9 +675,9 @@ theorem demazureOperator_braid_four (hij : P.pairing i j = -1) (hji : P.pairing 
     P.mul_demazureOperator_ji_B2 hij hji rfl rfl rfl rfl,
     P.map_braid_B2 hij hji rfl rfl]
 
-/-- **The braid relation of length six** for the Demazure operators of two roots with Cartan
-entries `⟨αᵢ, αⱼ^∨⟩ = -1` and `⟨αⱼ, αᵢ^∨⟩ = -3`, the `G₂` configuration:
-`(Dᵢ Dⱼ)³ = (Dⱼ Dᵢ)³`. -/
+/-- *The braid relation of length six* for the Demazure operators of two roots with Cartan entries
+$`\langle \alpha_i, \alpha_j^\vee \rangle = -1` and $`\langle \alpha_j, \alpha_i^\vee \rangle = -3`,
+the $`G_2` configuration: $`(D_i D_j)^3 = (D_j D_i)^3`. -/
 theorem demazureOperator_braid_six (hij : P.pairing i j = -1) (hji : P.pairing j i = -3) :
     P.demazureOperator i * P.demazureOperator j * P.demazureOperator i * P.demazureOperator j *
         P.demazureOperator i * P.demazureOperator j =
@@ -685,9 +695,9 @@ section Base
 
 variable [Finite ι] (b : P.Base)
 
-/-- **The Demazure operators of the simple roots of a base satisfy the braid relations of its
-Coxeter matrix**: for simple roots `αₖ`, `αₗ` with Coxeter entry `m`, the two alternating
-products of `Dₖ` and `Dₗ` of length `m` agree. -/
+/-- *The Demazure operators of the simple roots of a base satisfy the braid relations of its Coxeter
+matrix*: for simple roots $`\alpha_k`, $`\alpha_l` with Coxeter entry $`m`, the two alternating
+products of $`D_k` and $`D_l` of length $`m` agree. -/
 theorem prod_map_demazureOperator_braidWord (k l : b.support) :
     ((braidWord (TauCeti.coxeterMatrixOfBase P b) k l).map
         fun m : b.support ↦ P.demazureOperator m).prod =
@@ -698,9 +708,9 @@ theorem prod_map_demazureOperator_braidWord (k l : b.support) :
     (fun _ _ ↦ P.demazureOperator_braid_three) (fun _ _ ↦ P.demazureOperator_braid_four)
     (fun _ _ ↦ P.demazureOperator_braid_six) k l
 
-/-- **Word independence of the Demazure operators**: the product `D_{k₁} ⋯ D_{kᵣ}` of the Demazure
-operators along a reduced word in the simple reflections of a base depends only on the element
-`s_{k₁} ⋯ s_{kᵣ}` of the Weyl group that the word spells. -/
+/-- *Word independence of the Demazure operators*: the product $`D_{k_1} \cdots D_{k_r}` of the
+Demazure operators along a reduced word in the simple reflections of a base depends only on the
+element $`s_{k_1} \cdots s_{k_r}` of the Weyl group that the word spells. -/
 theorem prod_map_demazureOperator_eq_of_wordProd_eq [P.IsReduced] {ω ω' : List b.support}
     (hω : (TauCeti.weylCoxeterSystem P b).IsReduced ω)
     (hω' : (TauCeti.weylCoxeterSystem P b).IsReduced ω')
@@ -710,10 +720,10 @@ theorem prod_map_demazureOperator_eq_of_wordProd_eq [P.IsReduced] {ω ω' : List
   TauCeti.matsumoto (TauCeti.weylCoxeterSystem P b) _ (P.prod_map_demazureOperator_braidWord b)
     hω hω' h
 
-/-- **A Demazure operator absorbs into a product along a word it can start.** If `ω` is a reduced
-word and `sᵢ` is a left descent of `w = s_{k₁} ⋯ s_{kᵣ}`, then
-`Dᵢ D_{k₁} ⋯ D_{kᵣ} = D_{k₁} ⋯ D_{kᵣ}`: some reduced word for `w` starts with `i`, and
-`Dᵢ² = Dᵢ`. -/
+/-- *A Demazure operator absorbs into a product along a word it can start.* If {lean}`ω` is a
+reduced word and $`s_i` is a left descent of $`w = s_{k_1} \cdots s_{k_r}`, then
+$`D_i D_{k_1} \cdots D_{k_r} = D_{k_1} \cdots D_{k_r}`: some reduced word for $`w` starts with
+{lean}`i`, and $`D_i^2 = D_i`. -/
 theorem demazureOperator_mul_prod_map_demazureOperator_of_isLeftDescent [P.IsReduced]
     {ω : List b.support} (hω : (TauCeti.weylCoxeterSystem P b).IsReduced ω) {i : b.support}
     (hi : (TauCeti.weylCoxeterSystem P b).IsLeftDescent
@@ -724,11 +734,12 @@ theorem demazureOperator_mul_prod_map_demazureOperator_of_isLeftDescent [P.IsRed
     (P.prod_map_demazureOperator_braidWord b)
     (LinearMap.ext (P.demazureOperator_demazureOperator i)) hω hi
 
-/-- **Word independence along arbitrary words.** For any word `ω` in the simple reflections of a
-base, reduced or not, the product `D_{i₁} ⋯ D_{iᵣ}` of the Demazure operators along `ω` equals
-their product along any reduced word `ν` for the Demazure product `δ(ω)`
-(`CoxeterSystem.demazureProd`). So `D_{i₁} ⋯ D_{iᵣ} = D_{δ(ω)}`, the Demazure operator of a single
-Weyl group element. -/
+/-- *Word independence along arbitrary words.* For any word {lean}`ω` in the simple reflections of a
+base, reduced or not, the product $`D_{i_1} \cdots D_{i_r}` of the Demazure operators along
+{lean}`ω` equals their product along any reduced word {lean}`ν` for the Demazure product
+$`\delta(\omega)` ({name}`CoxeterSystem.demazureProd`). So
+$`D_{i_1} \cdots D_{i_r} = D_{\delta(\omega)}`, the Demazure operator of a single Weyl group
+element. -/
 theorem prod_map_demazureOperator_eq_of_wordProd_eq_demazureProd [P.IsReduced]
     {ω ν : List b.support} (hν : (TauCeti.weylCoxeterSystem P b).IsReduced ν)
     (h : (TauCeti.weylCoxeterSystem P b).wordProd ν =

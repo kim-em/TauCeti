@@ -8,30 +8,36 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed hermitian spaces over a ring with involution
 
-Let `K` be a commutative ring with an involution `star`, and let `ε = ±1`. A signed hermitian
-space `TauCeti.SignedHermitianSpace K V (starRingEnd K) ε` is a module `V` with a nondegenerate
-`ε`-hermitian form, conjugate-linear in its first argument and linear in its second, with
-`h y x = ε • star (h x y)`. For `ε = 1` these are the hermitian forms, for `ε = -1` the
-skew-hermitian ones; when the involution is trivial they are the symmetric and the
-skew-symmetric bilinear forms. These are the spaces whose isometry groups are the unitary,
-symplectic and orthogonal groups over local fields, as in Kurinczuk–Skodlerack–Stevens.
+Let $`K` be a commutative ring with an involution {name}`star`, and let $`\varepsilon = \pm1`. A
+signed hermitian space (a {name}`TauCeti.SignedHermitianSpace` over $`K` with involution
+{name}`starRingEnd` and sign $`\varepsilon`) is a module $`V` with a nondegenerate
+$`\varepsilon`-hermitian form, conjugate-linear in its first argument and linear in its second, with $`h(y, x) = \varepsilon \cdot \operatorname{star}(h(x, y))`. For $`\varepsilon = 1`
+these are the hermitian forms, for $`\varepsilon = -1` the skew-hermitian ones; when the involution
+is trivial they are the symmetric and the skew-symmetric bilinear forms. These are the spaces whose
+isometry groups are the unitary, symplectic and orthogonal groups over local fields, as in
+Kurinczuk–Skodlerack–Stevens.
 
-This file adds to the carrier and adjoint of `TauCeti/LinearAlgebra/SesquilinearForm/
-SignedHermitianSpace/Basic.lean` the rank-one spaces, the induced isomorphism onto the dual, and
-the adjoint as an equivalence.
+This file adds to the carrier and adjoint of
+{module}`TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Basic` the rank-one spaces,
+the induced isomorphism onto the dual, and the adjoint as an equivalence.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.line a`: the rank-one space `K` with form `star x * a * y`, for
-  a non-zero-divisor `a` with `star a = ε • a`.
-* `TauCeti.SignedHermitianSpace.toDual`: over a field, for finite-dimensional `V`, the
-  conjugate-linear isomorphism `V ≃ Dual K V` induced by the form.
-* `TauCeti.SignedHermitianSpace.adjointEquiv`: the adjoint `TauCeti.signedHermitianAdjoint`,
-  bundled as a `σ`-semilinear involutive equivalence of `Module.End K V` with itself.
+* {name}`TauCeti.SignedHermitianSpace.line` applied to $`a`: the rank-one space $`K` with form
+  $`\operatorname{star}(x) \cdot a \cdot y`, for a non-zero-divisor $`a` with
+  $`\operatorname{star}(a) = \varepsilon \cdot a`.
+* {forward}`TauCeti.SignedHermitianSpace.toDual`: over a field, for finite-dimensional $`V`, the
+  conjugate-linear isomorphism $`V \simeq \operatorname{Dual}(K, V)` induced by the form.
+* {forward}`TauCeti.SignedHermitianSpace.adjointEquiv`: the adjoint
+  {name}`TauCeti.signedHermitianAdjoint`, bundled as a $`\sigma`-semilinear involutive equivalence
+  of $`\operatorname{End}_K(V)` with itself.
 
 Finite dimension is essential for the adjoint: on the direct sum of countably many rational
 lines with the dot pairing, the endomorphism sending every basis vector to the first one has no
@@ -39,13 +45,14 @@ adjoint, as the adjoint would send the first basis vector to the vector with eve
 
 ## Implementation notes
 
-`toDual` adapts Mathlib's `LinearMap.BilinForm.toDual` (in
-`Mathlib/LinearAlgebra/BilinearForm/Properties.lean`) to a form that is conjugate-linear in its
-first argument.
+{forward (full := TauCeti.SignedHermitianSpace.toDual)}`toDual` adapts Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.BilinearForm.Properties")}`LinearMap.BilinForm.toDual` (in
+{module -checked}`Mathlib.LinearAlgebra.BilinearForm.Properties`) to a form that is conjugate-linear
+in its first argument.
 
 ## References
 
-* R. Kurinczuk, D. Skodlerack and S. Stevens, *Endo-parameters for p-adic classical groups*,
+* R. Kurinczuk, D. Skodlerack and S. Stevens, _Endo-parameters for p-adic classical groups_,
   Invent. Math. 223 (2021), §3.3.
 -/
 
@@ -62,14 +69,15 @@ section CommRing
 variable {K V : Type*} [CommRing K] [StarRing K] [AddCommGroup V] [Module K V] {ε : ℤˣ}
   (h : SignedHermitianSpace K V (starRingEnd K) ε)
 
-/-- Conjugating the value of the form exchanges its arguments, up to the sign `ε`. -/
+/-- Conjugating the value of the form exchanges its arguments, up to the sign {lean}`ε`. -/
 @[simp]
 theorem star_form (x y : V) : star (h.form x y) = ε • h.form y x := by
   rw [h.form_swap x y, smul_smul, Int.units_mul_self, one_smul, starRingEnd_apply]
 
-/-- The rank-one signed hermitian space `⟨a⟩`: the ring `K` with the form
-`form x y = star x * a * y`, for a non-zero-divisor `a` with `star a = ε • a`. Over a field this
-is the line `⟨a⟩` for any nonzero `a`. -/
+/-- The rank-one signed hermitian space $`\langle a\rangle`: the ring {lean}`K` with the form
+$`\operatorname{form}(x, y) = \operatorname{star}(x) \cdot a \cdot y`, for a non-zero-divisor
+{lean}`a` with {lean}`star a = ε • a`. Over a field this is the line $`\langle a\rangle` for any
+nonzero {lean}`a`. -/
 def line (a : K) (ha : star a = ε • a) (ha₀ : a ∈ nonZeroDivisors K) :
     SignedHermitianSpace K K (starRingEnd K) ε where
   form := LinearMap.mk₂'ₛₗ (starRingEnd K) (RingHom.id K) (fun x y => star x * a * y)
@@ -100,8 +108,8 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {σ : K →+* K} [RingHomSurjective σ]
   {ε : ℤˣ} (h : SignedHermitianSpace K V σ ε) [FiniteDimensional K V]
 
-/-- Over a field and in finite dimension, `v ↦ form v ·` is bijective onto the dual, for any
-surjective `σ`. -/
+/-- Over a field and in finite dimension, {lean}`fun v => h.form v` is bijective onto the dual, for
+any surjective {lean}`σ`. -/
 theorem form_bijective : Function.Bijective h.form := by
   have hinj : Function.Injective h.form :=
     LinearMap.ker_eq_bot.1 (LinearMap.separatingLeft_iff_ker_eq_bot.1 h.separatingLeft)
@@ -122,7 +130,7 @@ variable {K V : Type*} [Field K] [StarRing K] [AddCommGroup V] [Module K V] {ε 
   (h : SignedHermitianSpace K V (starRingEnd K) ε) [FiniteDimensional K V]
 
 /-- Over a field and in finite dimension, the form of a signed hermitian space induces a
-conjugate-linear isomorphism `v ↦ form v ·` of `V` onto its dual. -/
+conjugate-linear isomorphism {lean}`fun v => h.form v` of {lean}`V` onto its dual. -/
 noncomputable def toDual : V ≃ₗ⋆[K] Dual K V :=
   LinearEquiv.ofBijective h.form h.form_bijective
 
@@ -141,9 +149,9 @@ section AdjointEquiv
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {σ : K →+* K}
   [RingHomInvPair σ σ] {ε : ℤˣ} (h : SignedHermitianSpace K V σ ε) [FiniteDimensional K V]
 
-/-- The adjoint `TauCeti.signedHermitianAdjoint` of a finite-dimensional signed hermitian space
-over a field with an involution `σ`, bundled as a `σ`-semilinear equivalence of `Module.End K V`
-with itself; it is its own inverse (`adjointEquiv_symm`). -/
+/-- The adjoint {name}`TauCeti.signedHermitianAdjoint` of a finite-dimensional signed hermitian
+space over a field with an involution {lean}`σ`, bundled as a {lean}`σ`-semilinear equivalence of
+{lean}`Module.End K V` with itself; it is its own inverse ({forward}`adjointEquiv_symm`). -/
 noncomputable def adjointEquiv : Module.End K V ≃ₛₗ[σ] Module.End K V where
   __ := signedHermitianAdjoint h
   invFun := signedHermitianAdjoint h

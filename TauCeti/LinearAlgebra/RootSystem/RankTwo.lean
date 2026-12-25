@@ -11,6 +11,9 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
 
 import TauCeti.LinearAlgebra.Matrix.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan-Killing classification in rank at most two
@@ -18,57 +21,62 @@ import TauCeti.LinearAlgebra.Matrix.Reindex
 The classification of finite-type Cartan matrices proceeds by induction on the number of nodes, and
 its base cases are the diagrams with one and with two nodes. This file settles them: an
 indecomposable finite-type matrix on two indices is, after a single simultaneous relabelling of its
-rows and columns, exactly one of the three standard rank-two Cartan matrices `A₂`, `B₂`, `G₂`, and
-on one index it is `A₁`.
+rows and columns, exactly one of the three standard rank-two Cartan matrices $`A_2`, $`B_2`, $`G_2`,
+and on one index it is $`A_1`.
 
-Producing the type turns on one invariant. The **Cartan product** `AᵢⱼAⱼᵢ` of the two nodes is
-unchanged by relabelling, is at least `1` because the diagram is connected, and is at most `3`
-because the matrix is of finite type (`TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`). Its three
-possible values `1`, `2`, `3` separate the three types, and each value pins the pair of off-diagonal
-entries to `(-1, -1)`, to `(-1, -2)` and to `(-1, -3)` respectively. What is left to the
-relabelling is then only the *orientation* of the multiple edge, which is what
-`TauCeti.HasCartanType` records and why the equivalence produced below is not always the one the
-ambient indexing suggests. That the type so produced is the only valid one is not proved here: it is
-`TauCeti.DynkinType.eq_of_valid_of_forall_eq`, which says that of any rank.
+Producing the type turns on one invariant. The *Cartan product* $`A_{ij}A_{ji}` of the two nodes is
+unchanged by relabelling, is at least $`1` because the diagram is connected, and is at most $`3`
+because the matrix is of finite type ({name}`TauCeti.IsFiniteType.apply_mul_apply_mem_of_ne`). Its
+three possible values $`1`, $`2`, $`3` separate the three types, and each value pins the pair of
+off-diagonal entries to $`(-1, -1)`, to $`(-1, -2)` and to $`(-1, -3)` respectively. What is left to
+the relabelling is then only the _orientation_ of the multiple edge, which is what
+{name}`TauCeti.HasCartanType` records and why the equivalence produced below is not always the one
+the ambient indexing suggests. That the type so produced is the only valid one is not proved here:
+it is {name}`TauCeti.DynkinType.eq_of_valid_of_forall_eq`, which says that of any rank.
 
-Two remarks on what the statements say. First, `C 2` is absent from the list, and must be: it is the
-transpose of `B 2` and names the same root system, so `TauCeti.DynkinType.Valid` keeps only the name
-`B 2` (see `TauCeti.hasCartanType_dual_iff_of_rank_le_two`). Uniqueness of the type would be false
-without that exclusion. Second, connectedness is a genuine hypothesis at the matrix level, and is
-supplied by irreducibility at the root-system level through
-`TauCeti.cartanMatrix_ne_zero_of_card_support_eq_two`: a matrix whose two nodes are orthogonal is
-the Cartan matrix of `A₁ × A₁`, of finite type but not irreducible.
+Two remarks on what the statements say. First, {forward_lean (ns := TauCeti.DynkinType)}`C 2` is
+absent from the list, and must be: it is the transpose of
+{forward_lean (ns := TauCeti.DynkinType)}`B 2` and names the same root system, so
+{name}`TauCeti.DynkinType.Valid` keeps only the name {forward_lean (ns := TauCeti.DynkinType)}`B 2`
+(see
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Duality")}`TauCeti.hasCartanType_dual_iff_of_rank_le_two`).
+Uniqueness of the type would be false without that exclusion. Second, connectedness is a genuine
+hypothesis at the matrix level, and is supplied by irreducibility at the root-system level through
+{forward}`TauCeti.cartanMatrix_ne_zero_of_card_support_eq_two`: a matrix whose two nodes are
+orthogonal is the Cartan matrix of $`A_1 \times A_1`, of finite type but not irreducible.
 
 ## Main results
 
-* `TauCeti.DynkinType.valid_and_rank_eq_two_iff`: the valid Dynkin types of rank two are exactly
-  `A 2`, `B 2` and `G2`.
-* `Matrix.dynkinType_cases_of_equiv`: a matrix matching a valid rank-two Cartan matrix
+* {forward}`TauCeti.DynkinType.valid_and_rank_eq_two_iff`: the valid Dynkin types of rank two are
+  exactly {forward_lean (ns := TauCeti.DynkinType)}`A 2`,
+  {forward_lean (ns := TauCeti.DynkinType)}`B 2` and $`G_2`.
+* {forward}`Matrix.dynkinType_cases_of_equiv`: a matrix matching a valid rank-two Cartan matrix
   has Cartan product one, two or three according to its type.
-* `TauCeti.IsFiniteType.existsUnique_dynkinType_of_card_eq_two`: **an indecomposable finite-type
-  matrix on two indices has exactly one valid Dynkin type.**
-* `TauCeti.cartanMatrix_ne_zero_of_card_support_eq_two`: the Cartan matrix of a base of an
+* {forward}`TauCeti.IsFiniteType.existsUnique_dynkinType_of_card_eq_two`: *an indecomposable
+  finite-type matrix on two indices has exactly one valid Dynkin type.*
+* {forward}`TauCeti.cartanMatrix_ne_zero_of_card_support_eq_two`: the Cartan matrix of a base of an
   irreducible reduced pairing with two simple roots has no off-diagonal zero entry.
-* `TauCeti.existsUnique_dynkinType_of_card_support_eq_two`: **an irreducible reduced
-  crystallographic finite root system with two simple roots is of exactly one of the types `A₂`,
-  `B₂`, `G₂`**; `TauCeti.hasCartanType_of_card_support_eq_two` is the same statement as a three-way
-  disjunction.
-* `TauCeti.isG2_of_hasCartanType_G2`: a base of type `G₂` makes its pairing Mathlib's
-  `RootPairing.IsG2`.
-* `TauCeti.hasCartanType_G2_of_isG2`: **conversely, a base of an `IsG2` pairing is of type `G₂`**,
-  so the two conditions agree (`TauCeti.hasCartanType_G2_iff_isG2`). This is the direction that
-  needs the roots away from the base, and it closes the recognition step that Mathlib's `G₂` file
-  lists as a TODO.
-* `TauCeti.existsUnique_dynkinType_of_card_support_eq_one`: the rank-one case, which turns on the
-  diagonal entry `2` alone and so needs neither finiteness, finite type nor irreducibility.
+* {forward}`TauCeti.existsUnique_dynkinType_of_card_support_eq_two`: *an irreducible reduced
+  crystallographic finite root system with two simple roots is of exactly one of the types $`A_2`,
+  $`B_2`, $`G_2`*; {forward}`TauCeti.hasCartanType_of_card_support_eq_two` is the same statement as
+  a three-way disjunction.
+* {forward}`TauCeti.isG2_of_hasCartanType_G2`: a base of type $`G_2` makes its pairing Mathlib's
+  {name}`RootPairing.IsG2`.
+* {forward}`TauCeti.hasCartanType_G2_of_isG2`: *conversely, a base of an
+  {name (full := RootPairing.IsG2)}`IsG2` pairing is of type $`G_2`*, so the two conditions agree
+  ({forward}`TauCeti.hasCartanType_G2_iff_isG2`). This is the direction that needs the roots away
+  from the base, and it closes the recognition step that Mathlib's $`G_2` file lists as a TODO.
+* {forward}`TauCeti.existsUnique_dynkinType_of_card_support_eq_one`: the rank-one case, which turns
+  on the diagonal entry $`2` alone and so needs neither finiteness, finite type nor irreducibility.
 
 ## References
 
 This file supplies the rank-one and rank-two cases of the classification of finite-type Cartan
-matrices, whose statement `existsUnique_dynkinType` these theorems specialize. See Bourbaki, *Lie
-Groups and Lie Algebras, Chapters 4-6*, Ch. VI §4, and Humphreys, *Introduction to Lie Algebras and
-Representation Theory*, §11.1, where the rank-two diagrams are enumerated first for exactly this
-reason.
+matrices, whose statement
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification")}`TauCeti.IsFiniteType.existsUnique_dynkinType`
+these theorems specialize. See Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §4, and
+Humphreys, *Introduction to Lie Algebras and Representation Theory*, §11.1, where the rank-two
+diagrams are enumerated first for exactly this reason.
 -/
 
 public section
@@ -79,9 +87,9 @@ namespace TauCeti
 
 namespace DynkinType
 
-/-- **The valid Dynkin types of rank two are `A₂`, `B₂` and `G₂`.** The type `C 2` is excluded by
-`TauCeti.DynkinType.Valid`, being `B 2` transposed; every other type either has a different rank or
-fails validity at rank two. -/
+/-- *The valid Dynkin types of rank two are $`A_2`, $`B_2` and $`G_2`.* The type {lean}`C 2` is
+excluded by {name}`TauCeti.DynkinType.Valid`, being {lean}`B 2` transposed; every other type either
+has a different rank or fails validity at rank two. -/
 @[simp]
 theorem valid_and_rank_eq_two_iff {t : DynkinType} :
     t.Valid ∧ t.rank = 2 ↔ t = .A 2 ∨ t = .B 2 ∨ t = .G2 := by
@@ -96,21 +104,21 @@ theorem valid_and_rank_eq_two_iff {t : DynkinType} :
     | _ => simp at hr
   · rintro (rfl | rfl | rfl) <;> exact ⟨by simp, rfl⟩
 
-/-- The standard Cartan matrix of type `A₂`. -/
+/-- The standard Cartan matrix of type $`A_2`. -/
 theorem cartanMatrix_A_two_eq : (A 2).cartanMatrix = !![2, -1; -1, 2] := by
   ext i j
   rw [cartanMatrix_A]
   fin_cases i <;> fin_cases j <;> simp [CartanMatrix.A]
 
-/-- The standard Cartan matrix of type `B₂`: the arrow of the double edge runs from the long simple
-root at Bourbaki node `1` to the short simple root at node `2`. -/
+/-- The standard Cartan matrix of type $`B_2`: the arrow of the double edge runs from the long
+simple root at Bourbaki node $`1` to the short simple root at node $`2`. -/
 theorem cartanMatrix_B_two_eq : (B 2).cartanMatrix = !![2, -2; -1, 2] := by
   ext i j
   rw [cartanMatrix_B]
   fin_cases i <;> fin_cases j <;> simp [CartanMatrix.B]
 
-/-- The standard Cartan matrix of type `G₂` in the Bourbaki numbering, node `1` short and node `2`
-long. -/
+/-- The standard Cartan matrix of type $`G_2` in the Bourbaki numbering, node $`1` short and node
+$`2` long. -/
 theorem cartanMatrix_G2_eq : G2.cartanMatrix = !![2, -1; -3, 2] := by
   ext i j
   rw [cartanMatrix_G2]
@@ -133,9 +141,9 @@ namespace Matrix
 
 variable {B : Type*} {A : Matrix B B ℤ}
 
-/-- **The Cartan product is the invariant of a two-node diagram.** A relabelling matching `A` with
-`C` carries the product of the two off-diagonal entries of `A` to that of `C`, whichever way round
-it sends the two indices, because the product is symmetric. -/
+/-- *The Cartan product is the invariant of a two-node diagram.* A relabelling matching {lean}`A`
+with {lean}`C` carries the product of the two off-diagonal entries of {lean}`A` to that of
+{lean}`C`, whichever way round it sends the two indices, because the product is symmetric. -/
 theorem mul_apply_mul_apply_eq_of_equiv_fin_two {C : Matrix (Fin 2) (Fin 2) ℤ} (e : B ≃ Fin 2)
     (he : ∀ i j, A i j = C (e i) (e j)) {x y : B} (hxy : x ≠ y) :
     A x y * A y x = C 0 1 * C 1 0 := by
@@ -176,19 +184,19 @@ namespace IsFiniteType
 
 variable {B : Type*} [Fintype B] {A : Matrix B B ℤ}
 
-/-- **Two integers at most `-1` satisfy `ac + a + c + 1 ≥ 0`,** being `(a + 1)(c + 1) ≥ 0` expanded.
-Applied to the two off-diagonal entries of a connected finite-type matrix on two indices, it bounds
-their sum below by the negative of the Cartan product minus two, which together with the value of
-that product pins both entries. -/
+/-- *Two integers at most $`-1` satisfy $`ac + a + c + 1 \ge 0`,* being $`(a + 1)(c + 1) \ge 0`
+expanded. Applied to the two off-diagonal entries of a connected finite-type matrix on two indices,
+it bounds their sum below by the negative of the Cartan product minus two, which together with the
+value of that product pins both entries. -/
 private theorem zero_le_mul_add_add_add {a c : ℤ} (ha : a ≤ -1) (hc : c ≤ -1) :
     0 ≤ a * c + a + c + 1 := by
   have hmul : 0 ≤ (a + 1) * (c + 1) := mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
   nlinarith [hmul]
 
 omit [Fintype B] in
-/-- **A finite-type matrix on two indices with Cartan product `1` is `A₂`.** The two off-diagonal
-entries at the two nodes `e₀.symm 0`, `e₀.symm 1` are both `-1`, so `e₀` matches `A` with the
-standard matrix. -/
+/-- *A finite-type matrix on two indices with Cartan product $`1` is $`A_2`.* The two off-diagonal
+entries at the two nodes {lean}`e₀.symm 0`, {lean}`e₀.symm 1` are both $`-1`, so {lean}`e₀` matches
+{lean}`A` with the standard matrix. -/
 private theorem exists_equiv_A_two_of_apply_mul_apply_eq_one (hdiag : ∀ i, A i i = 2)
     (e₀ : B ≃ Fin 2) (hxy0 : A (e₀.symm 0) (e₀.symm 1) ≤ -1)
     (hyx0 : A (e₀.symm 1) (e₀.symm 0) ≤ -1)
@@ -202,9 +210,9 @@ private theorem exists_equiv_A_two_of_apply_mul_apply_eq_one (hdiag : ∀ i, A i
   exact Matrix.forall_eq_of_apply_offDiag_two hdiag e₀ (by omega) (by omega)
 
 omit [Fintype B] in
-/-- **A finite-type matrix on two indices with Cartan product `2` is `B₂`.** The two off-diagonal
-entries at the nodes `e₀.symm 0`, `e₀.symm 1` are `-1` and `-2` in some order; when the short root
-is at the first node, the relabelling has to reverse the two nodes. -/
+/-- *A finite-type matrix on two indices with Cartan product $`2` is $`B_2`.* The two off-diagonal
+entries at the nodes {lean}`e₀.symm 0`, {lean}`e₀.symm 1` are $`-1` and $`-2` in some order; when
+the short root is at the first node, the relabelling has to reverse the two nodes. -/
 private theorem exists_equiv_B_two_of_apply_mul_apply_eq_two (hdiag : ∀ i, A i i = 2)
     (e₀ : B ≃ Fin 2) (hxy0 : A (e₀.symm 0) (e₀.symm 1) ≤ -1)
     (hyx0 : A (e₀.symm 1) (e₀.symm 0) ≤ -1)
@@ -223,10 +231,10 @@ private theorem exists_equiv_B_two_of_apply_mul_apply_eq_two (hdiag : ∀ i, A i
     exact ⟨e₀, Matrix.forall_eq_of_apply_offDiag_two hdiag e₀ hc h10⟩
 
 omit [Fintype B] in
-/-- **A finite-type matrix on two indices with Cartan product `3` is `G₂`.** The two off-diagonal
-entries at the nodes `e₀.symm 0`, `e₀.symm 1` are `-1` and `-3` in some order (`-2` is excluded by
-the product); when the short root is at the second node, the relabelling has to reverse the two
-nodes. -/
+/-- *A finite-type matrix on two indices with Cartan product $`3` is $`G_2`.* The two off-diagonal
+entries at the nodes {lean}`e₀.symm 0`, {lean}`e₀.symm 1` are $`-1` and $`-3` in some order ($`-2`
+is excluded by the product); when the short root is at the second node, the relabelling has to
+reverse the two nodes. -/
 private theorem exists_equiv_G2_of_apply_mul_apply_eq_three (hdiag : ∀ i, A i i = 2)
     (e₀ : B ≃ Fin 2) (hxy0 : A (e₀.symm 0) (e₀.symm 1) ≤ -1)
     (hyx0 : A (e₀.symm 1) (e₀.symm 0) ≤ -1)
@@ -246,10 +254,10 @@ private theorem exists_equiv_G2_of_apply_mul_apply_eq_three (hdiag : ∀ i, A i 
     refine ⟨e₀.trans (Equiv.swap 0 1), ?_⟩
     exact Matrix.forall_eq_of_apply_offDiag_two hdiag _ (by simpa using h10) (by simpa using hc)
 
-/-- **The rank-two classification of finite-type matrices.** A finite-type matrix on two indices
-whose off-diagonal entries are nonzero — that is, whose diagram is connected — has exactly one
-valid Dynkin type: it is `A₂`, `B₂` or `G₂` according as the Cartan product of its two nodes is
-`1`, `2` or `3`. -/
+/-- *The rank-two classification of finite-type matrices.* A finite-type matrix on two indices whose
+off-diagonal entries are nonzero — that is, whose diagram is connected — has exactly one valid
+Dynkin type: it is $`A_2`, $`B_2` or $`G_2` according as the Cartan product of its two nodes is
+$`1`, $`2` or $`3`. -/
 theorem existsUnique_dynkinType_of_card_eq_two (h : IsFiniteType A) (hcard : Fintype.card B = 2)
     (hconn : ∀ i j : B, i ≠ j → A i j ≠ 0) :
     ∃! t : DynkinType, t.Valid ∧
@@ -289,8 +297,8 @@ theorem existsUnique_dynkinType_of_card_eq_two (h : IsFiniteType A) (hcard : Fin
 
 end IsFiniteType
 
-/-- **A matrix on one index with diagonal entry `2` is `A₁`.** Only that entry is in play, so the
-hypothesis is the diagonal equation itself rather than `TauCeti.IsFiniteType`: neither the
+/-- *A matrix on one index with diagonal entry $`2` is $`A_1`.* Only that entry is in play, so the
+hypothesis is the diagonal equation itself rather than {name}`TauCeti.IsFiniteType`: neither the
 finite-type inequalities nor connectedness are used. -/
 theorem existsUnique_dynkinType_of_card_eq_one {B : Type*} [Fintype B] {A : Matrix B B ℤ}
     (hdiag : ∀ i, A i i = 2) (hcard : Fintype.card B = 1) :
@@ -312,10 +320,10 @@ section RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [P.IsCrystallographic]
 
-/-- **A rank-two irreducible diagram is connected.** With only two simple roots, irreducibility
-leaves no room for the diagram to split: the single off-diagonal pair of Cartan entries cannot
-vanish. This is the hypothesis that `TauCeti.IsFiniteType.existsUnique_dynkinType_of_card_eq_two`
-asks for, and the reason `A₁ × A₁` is not a counterexample to the classification. -/
+/-- *A rank-two irreducible diagram is connected.* With only two simple roots, irreducibility leaves
+no room for the diagram to split: the single off-diagonal pair of Cartan entries cannot vanish. This
+is the hypothesis that {name}`TauCeti.IsFiniteType.existsUnique_dynkinType_of_card_eq_two` asks for,
+and the reason $`A_1 \times A_1` is not a counterexample to the classification. -/
 theorem cartanMatrix_ne_zero_of_card_support_eq_two [Finite ι] [CharZero R] [IsDomain R]
     [P.IsReduced] [P.IsIrreducible] (b : P.Base)
     (hb : b.support.card = 2) {i j : b.support} (hij : i ≠ j) :
@@ -339,8 +347,8 @@ theorem cartanMatrix_ne_zero_of_card_support_eq_two [Finite ι] [CharZero R] [Is
       · rfl)
   exact hij ((hreach i).trans (hreach j).symm)
 
-/-- **A root system with two simple roots is of type `A₂`, `B₂` or `G₂`, and of exactly one of
-them.** This is the rank-two case of the Cartan-Killing classification: existence and uniqueness of
+/-- *A root system with two simple roots is of type $`A_2`, $`B_2` or $`G_2`, and of exactly one of
+them.* This is the rank-two case of the Cartan-Killing classification: existence and uniqueness of
 a valid Dynkin type for an irreducible reduced crystallographic finite root system. -/
 theorem existsUnique_dynkinType_of_card_support_eq_two [Finite ι] [CharZero R] [IsDomain R]
     [P.IsRootSystem] [P.IsReduced] [P.IsIrreducible] (b : P.Base) (hb : b.support.card = 2) :
@@ -349,7 +357,7 @@ theorem existsUnique_dynkinType_of_card_support_eq_two [Finite ι] [CharZero R] 
   exact (isFiniteType_cartanMatrix b).existsUnique_dynkinType_of_card_eq_two (by simpa using hb)
     fun i j hij ↦ cartanMatrix_ne_zero_of_card_support_eq_two b hb hij
 
-/-- **The rank-two classification, as a three-way disjunction.** -/
+/-- *The rank-two classification, as a three-way disjunction.* -/
 theorem hasCartanType_of_card_support_eq_two [Finite ι] [CharZero R] [IsDomain R]
     [P.IsRootSystem] [P.IsReduced] [P.IsIrreducible] (b : P.Base) (hb : b.support.card = 2) :
     HasCartanType P b (.A 2) ∨ HasCartanType P b (.B 2) ∨ HasCartanType P b .G2 := by
@@ -360,11 +368,13 @@ theorem hasCartanType_of_card_support_eq_two [Finite ι] [CharZero R] [IsDomain 
   · exact Or.inr (Or.inl ht)
   · exact Or.inr (Or.inr ht)
 
-/-- **A base of Cartan type `G₂` makes its root pairing Mathlib's `RootPairing.IsG2`.** The entry
-`-3` of the standard `G₂` Cartan matrix is the pairing of two simple roots, which is exactly the
-datum `RootPairing.IsG2` asks for; `RootPairing.IsG2.card_base_support_eq_two` is the matching fact
-that an `IsG2` pairing has a rank-two base. `TauCeti.hasCartanType_G2_of_isG2` is the converse, and
-needs more: excluding type `A₂` turns on the pairings of *all* roots, not only the simple ones. -/
+/-- *A base of Cartan type $`G_2` makes its root pairing Mathlib's {name}`RootPairing.IsG2`.* The
+entry $`-3` of the standard $`G_2` Cartan matrix is the pairing of two simple roots, which is
+exactly the datum {name}`RootPairing.IsG2` asks for;
+{name}`RootPairing.IsG2.card_base_support_eq_two` is the matching fact that an
+{name (full := RootPairing.IsG2)}`IsG2` pairing has a rank-two base.
+{forward}`TauCeti.hasCartanType_G2_of_isG2` is the converse, and needs more: excluding type $`A_2`
+turns on the pairings of _all_ roots, not only the simple ones. -/
 theorem isG2_of_hasCartanType_G2 [P.IsReduced] [P.IsIrreducible] {b : P.Base}
     (h : HasCartanType P b .G2) : P.IsG2 := by
   obtain ⟨e, he⟩ : ∃ e : b.support ≃ Fin 2, ∀ i j,
@@ -376,9 +386,10 @@ theorem isG2_of_hasCartanType_G2 [P.IsReduced] [P.IsIrreducible] {b : P.Base}
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at hentry
   simpa [RootPairing.Base.cartanMatrixIn_def] using hentry
 
-/-- **Two simple roots of an `IsG2` pairing pair to `-3` and `-1`.** This is the root-length bridge
-of `TauCeti.hasCartanType_G2_of_isG2`: the two simple roots differ in squared length by the factor
-`3`, and reading the ratio back off the Cartan matrix gives the two off-diagonal entries. -/
+/-- *Two simple roots of an {name (full := RootPairing.IsG2)}`IsG2` pairing pair to $`-3` and
+$`-1`.* This is the root-length bridge of {forward}`TauCeti.hasCartanType_G2_of_isG2`: the two
+simple roots differ in squared length by the factor $`3`, and reading the ratio back off the Cartan
+matrix gives the two off-diagonal entries. -/
 private theorem exists_pairingIn_eq_neg_three_of_isG2 [Finite ι] [CharZero R] [IsDomain R]
     (hG2 : P.IsG2) (b : P.Base) :
     ∃ p q : b.support, p ≠ q ∧ P.pairingIn ℤ p q = -3 ∧ P.pairingIn ℤ q p = -1 := by
@@ -426,17 +437,17 @@ private theorem exists_pairingIn_eq_neg_three_of_isG2 [Finite ι] [CharZero R] [
   have hpq' : P.pairingIn ℤ p q = -3 := by rw [hratio, hqp]; norm_num
   exact ⟨⟨p, hp⟩, ⟨q, hq⟩, hne, hpq', hqp⟩
 
-/-- **An `IsG2` root pairing has Cartan type `G₂`.** This is the converse of
-`TauCeti.isG2_of_hasCartanType_G2`, and it is the harder direction, because `RootPairing.IsG2` asks
-only that *some* pair of roots pair to `-3`, while the conclusion is about the two simple roots of
-the given base.
+/-- *An {name (full := RootPairing.IsG2)}`IsG2` root pairing has Cartan type $`G_2`.* This is the
+converse of {name}`TauCeti.isG2_of_hasCartanType_G2`, and it is the harder direction, because
+{name}`RootPairing.IsG2` asks only that _some_ pair of roots pair to $`-3`, while the conclusion is
+about the two simple roots of the given base.
 
-The bridge is root length. A pair of roots pairing to `-3` has its transposed pairing `-1`, so the
-two differ in squared length by the factor `3`; every root has the length of a simple root
-(`RootPairing.RootPositiveForm.exists_mem_support_rootLength_eq`), so two of the simple
+The bridge is root length. A pair of roots pairing to $`-3` has its transposed pairing $`-1`, so the
+two differ in squared length by the factor $`3`; every root has the length of a simple root
+({name}`RootPairing.RootPositiveForm.exists_mem_support_rootLength_eq`), so two of the simple
 roots already differ by that factor, and reading the ratio back off the Cartan matrix makes their
-two off-diagonal entries `-3` and `-1`. Since the base has two elements, these entries and the
-diagonal entries `2` identify its Cartan matrix with the standard matrix of `G₂`. -/
+two off-diagonal entries $`-3` and $`-1`. Since the base has two elements, these entries and the
+diagonal entries $`2` identify its Cartan matrix with the standard matrix of $`G_2`. -/
 theorem hasCartanType_G2_of_isG2 [Finite ι] [CharZero R] [IsDomain R]
     (hG2 : P.IsG2) (b : P.Base) : HasCartanType P b .G2 := by
   classical
@@ -465,19 +476,21 @@ theorem hasCartanType_G2_of_isG2 [Finite ι] [CharZero R] [IsDomain R]
       b.cartanMatrix p' q' = P.pairingIn ℤ p' q' := RootPairing.Base.cartanMatrixIn_def _ _ _ _
       _ = _ := by rw [hpq']; decide
 
-/-- **Cartan type `G₂` and Mathlib's `RootPairing.IsG2` are the same condition.** The right-hand
-side does not mention the base, so an irreducible reduced crystallographic finite root pairing with
-one base of type `G₂` has every base of type `G₂`. The `IsG2` hypothesis of
-`TauCeti.hasCartanType_G2_of_isG2` is taken as an argument rather than as an instance, so that it
-can be supplied by the right-hand side here. -/
+/-- *Cartan type $`G_2` and Mathlib's {name}`RootPairing.IsG2` are the same condition.* The
+right-hand side does not mention the base, so an irreducible reduced crystallographic finite root
+pairing with one base of type $`G_2` has every base of type $`G_2`. The
+{name (full := RootPairing.IsG2)}`IsG2` hypothesis of {name}`TauCeti.hasCartanType_G2_of_isG2` is
+taken as an argument rather than as an instance, so that it can be supplied by the right-hand side
+here. -/
 @[simp] theorem hasCartanType_G2_iff_isG2 [Finite ι] [CharZero R] [IsDomain R]
     [P.IsReduced] [P.IsIrreducible] (b : P.Base) :
     HasCartanType P b .G2 ↔ P.IsG2 :=
   ⟨isG2_of_hasCartanType_G2, fun h ↦ hasCartanType_G2_of_isG2 h b⟩
 
-/-- **A pairing with a single simple root is of type `A₁`.** Neither finiteness nor irreducibility
-is needed, nor even that the pairing is a root system: the Cartan matrix is the `1 × 1` matrix `[2]`
-by `RootPairing.Base.cartanMatrix_apply_same`, which is all the rank-one classification consumes. -/
+/-- *A pairing with a single simple root is of type $`A_1`.* Neither finiteness nor irreducibility
+is needed, nor even that the pairing is a root system: the Cartan matrix is the $`1 \times 1` matrix
+$`[2]` by {name}`RootPairing.Base.cartanMatrix_apply_same`, which is all the rank-one classification
+consumes. -/
 theorem existsUnique_dynkinType_of_card_support_eq_one [CharZero R] (b : P.Base)
     (hb : b.support.card = 1) :
     ∃! t : DynkinType, t.Valid ∧ HasCartanType P b t := by

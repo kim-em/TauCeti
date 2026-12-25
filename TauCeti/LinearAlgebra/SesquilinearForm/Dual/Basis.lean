@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Submodule
 public import TauCeti.LinearAlgebra.Basis.RangeSpan
 
+set_option doc.verso true
+
 /-!
 # Double duality in basis coordinates
 
 The span over a coefficient subring of an ambient basis is reflexive for a perfect
-`ε`-Hermitian pairing. This version does not require the ambient ring to be a field and applies
-to lattices in finite adelic vector spaces.
+$`\varepsilon`-Hermitian pairing. This version does not require the ambient ring to be a field and
+applies to lattices in finite adelic vector spaces.
 -/
 
 public section
@@ -22,7 +24,7 @@ namespace LinearMap
 
 open Module
 
-/-- The coefficient-ring span of an ambient basis equals its double dual for an `ε`-Hermitian
+/-- The coefficient-ring span of an ambient basis equals its double dual for an {lean}`ε`-Hermitian
 form that represents every linear functional. -/
 theorem dualSubmodule_dualSubmodule_span_basis
     {R A M ι : Type*} [CommRing R] [CommRing A] [Algebra R A]

@@ -11,62 +11,73 @@ public import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Orthogonal
 import TauCeti.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
 import TauCeti.LinearAlgebra.RootSystem.HomInvariance
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folded coroots and the folded dominant chamber
 
-Let `b` be a base of a finite crystallographic root pairing `P` over a linearly ordered commutative
-ring, let `σ` be an automorphism of `P` permuting the simple roots, and let `F` be any orbit-sum
-realization of `(P, b, σ)`. For a root orbit `O` write `β_O = ∑_{j ∈ O} αⱼ`. This file computes
-the folded coroot of `β_O` on `σ`-fixed weights, for every root orbit, without classifying `σ`.
+Let $`b` be a base of a finite crystallographic root pairing $`P` over a linearly ordered
+commutative ring, let $`\sigma` be an automorphism of $`P` permuting the simple roots, and let $`F`
+be any orbit-sum realization of $`(P, b, \sigma)`. For a root orbit $`O` write
+$`\beta_O = \sum_{j \in O} \alpha_j`. This file computes the folded coroot of $`\beta_O` on
+$`\sigma`-fixed weights, for every root orbit, without classifying $`\sigma`.
 
-The integer `s = ⟨β_O, αᵢ∨⟩` (`i ∈ O`) is `1` or `2`
-(`RootPairing.coroot'_orbitSum_self_eq_one_or_two`). It is positive because
-`2 (β_O, β_O) = (∑_{j ∈ O} (αⱼ, αⱼ)) ⟨β_O, αᵢ∨⟩` for the canonical root form
-(`RootPairing.zero_lt_coroot'_orbitSum_self`), and it is at most `2` because distinct roots of
-one orbit pair nonpositively (`RootPairing.pairingIn_le_zero_of_mem_orbitIndices`). When `s = 2`
-the orbit is pairwise orthogonal. When `s = 1` each root of `O` is joined to exactly one other, so
-`O` is a disjoint union of pairs `{αⱼ, αⱼ'}` spanning copies of `A₂`. The roots `αⱼ + αⱼ'` are
-then pairwise orthogonal, and the product of their reflections commutes with `σ` and acts on fixed
-weights by `x ↦ x - 2 ⟨x, αᵢ∨⟩ β_O`
-(`RootPairing.exists_weylGroup_commute_smul_eq_of_coroot'_orbitSum_self_eq_one`). By uniqueness of
-coroots (`RootPairing.OrbitSumRealization.coroot_eq_of_commute`), the folded coroot of `β_O` is
-`(2 / s) αᵢ∨` on fixed weights
-(`RootPairing.OrbitSumRealization.coroot'_orbitSum_self_mul_coroot'_orbitSum`). So the folded
-simple coroot values of a fixed weight are its original values `dₒ` on orthogonal orbits and
-`2 dₒ` on orbits of adjacent pairs, as in the reversal of `A₂ₙ`.
+The integer $`s = \langle\beta_O, \alpha_i\lor\rangle` ($`i \in O`) is $`1` or $`2`
+({forward}`RootPairing.coroot'_orbitSum_self_eq_one_or_two`). It is positive because
+$`2 (\beta_O, \beta_O) = (\sum_{j \in O} (\alpha_j, \alpha_j)) \langle\beta_O, \alpha_i\lor\rangle`
+for the canonical root form ({forward}`RootPairing.zero_lt_coroot'_orbitSum_self`), and it is at
+most $`2` because distinct roots of one orbit pair nonpositively
+({forward}`RootPairing.pairingIn_le_zero_of_mem_orbitIndices`). When $`s = 2` the orbit is pairwise
+orthogonal. When $`s = 1` each root of $`O` is joined to exactly one other, so $`O` is a disjoint
+union of pairs $`\{\alpha_j, \alpha_j'\}` spanning copies of $`A_2`. The roots
+$`\alpha_j + \alpha_j'` are then pairwise orthogonal, and the product of their reflections commutes
+with $`\sigma` and acts on fixed weights by
+$`x \mapsto x - 2 \langle x, \alpha_i\lor\rangle \beta_O`
+({forward}`RootPairing.exists_weylGroup_commute_smul_eq_of_coroot'_orbitSum_self_eq_one`). By
+uniqueness of coroots ({name}`RootPairing.OrbitSumRealization.coroot_eq_of_commute`), the folded
+coroot of $`\beta_O` is $`(2 / s) \alpha_i\lor` on fixed weights
+({forward}`RootPairing.OrbitSumRealization.coroot'_orbitSum_self_mul_coroot'_orbitSum`). So the
+folded simple coroot values of a fixed weight are its original values $`d_o` on orthogonal orbits
+and $`2 d_o` on orbits of adjacent pairs, as in the reversal of $`A_{2n}`.
 
-Consequently a fixed weight is dominant for `b` exactly when it is dominant for the folded base
-`F.base`, for the closed and the open chamber alike, and integral original simple coroot values give
-integral folded simple coroot values. The converse of the last statement fails: under the reversal
-of `A₂`, the fixed weight `(α₁ + α₂) / 2` has folded value `1` and original values `1 / 2`.
+Consequently a fixed weight is dominant for $`b` exactly when it is dominant for the folded base
+{name}`RootPairing.OrbitSumRealization.base` of $`F`, for the closed and the open chamber alike, and
+integral original simple coroot values give integral folded simple coroot values. The converse of
+the last statement fails: under the reversal of $`A_2`, the fixed weight
+$`(\alpha_1 + \alpha_2) / 2` has folded value $`1` and original values $`1 / 2`.
 
 ## Main results
 
-* `RootPairing.zero_lt_coroot'_orbitSum_self`: a nonzero orbit sum pairs positively with the
-  coroot of each root in its orbit.
-* `RootPairing.pairingIn_le_zero_of_mem_orbitIndices`: distinct roots of one orbit pair
+* {forward}`RootPairing.zero_lt_coroot'_orbitSum_self`: a nonzero orbit sum pairs positively with
+  the coroot of each root in its orbit.
+* {forward}`RootPairing.pairingIn_le_zero_of_mem_orbitIndices`: distinct roots of one orbit pair
   nonpositively.
-* `RootPairing.sum_pairingIn_orbitIndices_eq_one_or_two`,
-  `RootPairing.coroot'_orbitSum_self_eq_one_or_two`: for every root `αᵢ`, `⟨β_O, αᵢ∨⟩` is `1`
-  or `2`.
-* `RootPairing.pairingIn_eq_zero_of_pairingIn_eq_neg_one`: a member of `O` with Cartan integer
-  `-1` at `αₐ` is the only member of `O` other than `a` not orthogonal to `αₐ`.
-* `RootPairing.pairwise_isOrthogonal_orbitIndices_of_coroot'_orbitSum_self_eq_two`: an orbit with
-  `⟨β_O, αᵢ∨⟩ = 2` is pairwise orthogonal.
-* `RootPairing.exists_weylGroup_commute_smul_eq_of_coroot'_orbitSum_self_eq_one`: on an orbit of
-  adjacent pairs, a Weyl group element commuting with `σ` reflects fixed weights in `β_O`.
-* `RootPairing.OrbitSumRealization.coroot'_orbitSum_self_mul_coroot'_orbitSum`: the folded coroot
-  of `β_O` is `(2 / ⟨β_O, αᵢ∨⟩) αᵢ∨` on fixed weights.
-* `RootPairing.OrbitSumRealization.coe_mem_dominantChamber_iff`,
-  `RootPairing.OrbitSumRealization.coe_mem_openDominantChamber_iff`: a fixed weight is dominant for
-  `b` exactly when it is dominant for `F.base`.
-* `RootPairing.OrbitSumRealization.exists_coroot'_eq_intCast_of_mem_support`: integral original
-  simple coroot values give integral folded simple coroot values.
+* {forward}`RootPairing.sum_pairingIn_orbitIndices_eq_one_or_two`,
+  {forward}`RootPairing.coroot'_orbitSum_self_eq_one_or_two`: for every root $`\alpha_i`,
+  $`\langle\beta_O, \alpha_i\lor\rangle` is $`1` or $`2`.
+* {forward}`RootPairing.pairingIn_eq_zero_of_pairingIn_eq_neg_one`: a member of $`O` with Cartan
+  integer $`-1` at $`\alpha_a` is the only member of $`O` other than $`a` not orthogonal to
+  $`\alpha_a`.
+* {forward}`RootPairing.pairwise_isOrthogonal_orbitIndices_of_coroot'_orbitSum_self_eq_two`: an
+  orbit with $`\langle\beta_O, \alpha_i\lor\rangle = 2` is pairwise orthogonal.
+* {forward}`RootPairing.exists_weylGroup_commute_smul_eq_of_coroot'_orbitSum_self_eq_one`: on an
+  orbit of adjacent pairs, a Weyl group element commuting with $`\sigma` reflects fixed weights in
+  $`\beta_O`.
+* {forward}`RootPairing.OrbitSumRealization.coroot'_orbitSum_self_mul_coroot'_orbitSum`: the folded
+  coroot of $`\beta_O` is $`(2 / \langle\beta_O, \alpha_i\lor\rangle) \alpha_i\lor` on fixed
+  weights.
+* {forward}`RootPairing.OrbitSumRealization.coe_mem_dominantChamber_iff`,
+  {forward}`RootPairing.OrbitSumRealization.coe_mem_openDominantChamber_iff`: a fixed weight is
+  dominant for $`b` exactly when it is dominant for {name}`RootPairing.OrbitSumRealization.base` of
+  $`F`.
+* {forward}`RootPairing.OrbitSumRealization.exists_coroot'_eq_intCast_of_mem_support`: integral
+  original simple coroot values give integral folded simple coroot values.
 
 ## References
 
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, equation (2), p. 1.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, equation (2), p. 1.
 -/
 
 public section
@@ -114,15 +125,17 @@ section Orbit
 variable [CommRing R] [Module R M] [Module R N] {P : RootPairing ι R M N} [Finite ι]
   [P.IsCrystallographic] {b : P.Base} {σ : P.Aut} {i : ι}
 
-/-- The coroot value `⟨β_O, αᵢ∨⟩` is the sum over the orbit of the Cartan entries at `i`. -/
+/-- The coroot value $`\langle\beta_O, \alpha_i\lor\rangle` is the sum over the orbit of the Cartan
+entries at {lean}`i`. -/
 theorem coroot'_orbitSum_self_eq_sum :
     P.coroot' i (P.orbitSum σ i) =
       algebraMap ℤ R (∑ k ∈ P.orbitIndices σ i, P.pairingIn ℤ k i) := by
   rw [orbitSum_def, map_sum, map_sum]
   exact Finset.sum_congr rfl fun k _ ↦ by rw [root_coroot'_eq_pairing, algebraMap_pairingIn]
 
-/-- **Distinct roots of one orbit pair nonpositively.** If `σ` permutes the simple roots of `b`,
-then `⟨αₐ, α_c∨⟩ ≤ 0` for distinct members `a`, `c` of one root orbit. -/
+/-- *Distinct roots of one orbit pair nonpositively.* If {lean}`σ` permutes the simple roots of
+{lean}`b`, then $`\langle\alpha_a, \alpha_c\lor\rangle \le 0` for distinct members {lean}`a`,
+{lean}`c` of one root orbit. -/
 theorem pairingIn_le_zero_of_mem_orbitIndices [IsDomain R] [CharZero R]
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {a c : ι}
     (ha : a ∈ P.orbitIndices σ i) (hc : c ∈ P.orbitIndices σ i) (hac : a ≠ c) :
@@ -149,7 +162,8 @@ theorem pairingIn_le_zero_of_mem_orbitIndices [IsDomain R] [CharZero R]
   have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap
   exact orbitSum_ne_zero hσ g ((smul_eq_zero.mp hsum).resolve_left (Nat.cast_ne_zero.mpr hd))
 
-/-- Within an orbit, the integer `⟨β_O, αₐ∨⟩` does not depend on the member `a`. -/
+/-- Within an orbit, the integer $`\langle\beta_O, \alpha_a\lor\rangle` does not depend on the
+member {lean}`a`. -/
 private theorem sum_pairingIn_orbitIndices_eq [CharZero R] {a : ι} (ha : a ∈ P.orbitIndices σ i) :
     ∑ k ∈ P.orbitIndices σ i, P.pairingIn ℤ k a =
       ∑ k ∈ P.orbitIndices σ i, P.pairingIn ℤ k i := by
@@ -158,15 +172,16 @@ private theorem sum_pairingIn_orbitIndices_eq [CharZero R] {a : ι} (ha : a ∈ 
     ← coroot'_orbitSum_self_eq_sum, orbitSum_eq_of_mem ha,
     coroot'_eq_of_mem_orbitIndices ha (P.orbitSum_mem_fixedSubmodule σ i)]
 
-/-- The integer `⟨β_O, αₐ∨⟩` is `2` plus the Cartan entries at `a` of the other members of `O`. -/
+/-- The integer $`\langle\beta_O, \alpha_a\lor\rangle` is $`2` plus the Cartan entries at {lean}`a`
+of the other members of $`O`. -/
 private theorem sum_pairingIn_orbitIndices_eq_two_add [CharZero R] [DecidableEq ι] {a : ι}
     (ha : a ∈ P.orbitIndices σ i) :
     ∑ k ∈ P.orbitIndices σ i, P.pairingIn ℤ k a =
       2 + ∑ k ∈ (P.orbitIndices σ i).erase a, P.pairingIn ℤ k a := by
   rw [← Finset.add_sum_erase _ _ ha, pairingIn_same]
 
-/-- The Cartan entries at `αₐ` of members of the orbit of `a` other than `a` have a nonpositive sum
-over every set of such members. -/
+/-- The Cartan entries at $`\alpha_a` of members of the orbit of {lean}`a` other than {lean}`a` have
+a nonpositive sum over every set of such members. -/
 theorem sum_pairingIn_nonpos_of_subset_erase [IsDomain R] [CharZero R] [DecidableEq ι]
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {a : ι} (ha : a ∈ P.orbitIndices σ i)
     {s : Finset ι} (hs : s ⊆ (P.orbitIndices σ i).erase a) :
@@ -174,9 +189,9 @@ theorem sum_pairingIn_nonpos_of_subset_erase [IsDomain R] [CharZero R] [Decidabl
   Finset.sum_nonpos fun _ hk ↦ pairingIn_le_zero_of_mem_orbitIndices hσ
     (Finset.mem_of_mem_erase (hs hk)) ha (Finset.ne_of_mem_erase (hs hk))
 
-/-- If the Cartan entries at `αₐ` of the other members of the orbit `O` of `a` sum to at least
-`-1`, and one of them, `c`, has `⟨α_c, αₐ∨⟩ = -1`, then every other member of `O` is orthogonal to
-`αₐ`. -/
+/-- If the Cartan entries at $`\alpha_a` of the other members of the orbit $`O` of {lean}`a` sum to
+at least $`-1`, and one of them, {lean}`c`, has $`\langle\alpha_c, \alpha_a\lor\rangle = -1`, then
+every other member of $`O` is orthogonal to $`\alpha_a`. -/
 theorem pairingIn_eq_zero_of_pairingIn_eq_neg_one [IsDomain R] [CharZero R] [DecidableEq ι]
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {a c m : ι}
     (ha : a ∈ P.orbitIndices σ i) (hc : c ∈ P.orbitIndices σ i) (hm : m ∈ P.orbitIndices σ i)
@@ -200,7 +215,8 @@ section OneOrTwo
 variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Module R M] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic] {b : P.Base} {σ : P.Aut} {i : ι}
 
-/-- The integer `⟨β_O, αᵢ∨⟩` is `1` or `2`: it is positive and at most `2`. -/
+/-- The integer $`\langle\beta_O, \alpha_i\lor\rangle` is $`1` or $`2`: it is positive and at most
+$`2`. -/
 theorem sum_pairingIn_orbitIndices_eq_one_or_two
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) :
     ∑ k ∈ P.orbitIndices σ i, P.pairingIn ℤ k i = 1 ∨
@@ -213,7 +229,8 @@ theorem sum_pairingIn_orbitIndices_eq_one_or_two
   have := sum_pairingIn_nonpos_of_subset_erase hσ (self_mem_orbitIndices P σ i) subset_rfl
   omega
 
-/-- Within an orbit, the Cartan entries at `αₐ` of the other members sum to at least `-1`. -/
+/-- Within an orbit, the Cartan entries at $`\alpha_a` of the other members sum to at least $`-1`.
+-/
 theorem neg_one_le_sum_pairingIn_erase [DecidableEq ι]
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {a : ι} (ha : a ∈ P.orbitIndices σ i) :
     -1 ≤ ∑ k ∈ (P.orbitIndices σ i).erase a, P.pairingIn ℤ k a := by
@@ -221,7 +238,8 @@ theorem neg_one_le_sum_pairingIn_erase [DecidableEq ι]
   rw [orbitIndices_eq_of_mem ha, sum_pairingIn_orbitIndices_eq_two_add ha] at h
   omega
 
-/-- For every root `αᵢ` with orbit sum `β_O`, the coroot value `⟨β_O, αᵢ∨⟩` is `1` or `2`. -/
+/-- For every root $`\alpha_i` with orbit sum $`\beta_O`, the coroot value
+$`\langle\beta_O, \alpha_i\lor\rangle` is $`1` or $`2`. -/
 theorem coroot'_orbitSum_self_eq_one_or_two (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) :
     P.coroot' i (P.orbitSum σ i) = 1 ∨ P.coroot' i (P.orbitSum σ i) = 2 := by
   rw [coroot'_orbitSum_self_eq_sum]
@@ -236,8 +254,8 @@ section Orthogonal
 variable [CommRing R] [IsDomain R] [CharZero R] [Module R M] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic] {b : P.Base} {σ : P.Aut} {i : ι}
 
-/-- An orbit with `⟨β_O, αᵢ∨⟩ = 2` is pairwise orthogonal. The converse is
-`RootPairing.coroot'_orbitSum_self_of_pairwise`. -/
+/-- An orbit with $`\langle\beta_O, \alpha_i\lor\rangle = 2` is pairwise orthogonal. The converse is
+{name}`RootPairing.coroot'_orbitSum_self_of_pairwise`. -/
 theorem pairwise_isOrthogonal_orbitIndices_of_coroot'_orbitSum_self_eq_two
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) (h2 : P.coroot' i (P.orbitSum σ i) = 2) :
     (P.orbitIndices σ i : Set ι).Pairwise P.IsOrthogonal := by
@@ -288,7 +306,8 @@ private theorem reflectionPerm_partner_partner {a : ι} (ha : a ∈ P.orbitIndic
       root_reflectionPerm_of_pairing_eq_neg_one (hneg a ha), hqq a ha, add_comm (P.root a)]
 
 include hqO hqq hneg hzero in
-/-- Two members `a`, `c` of the orbit give the same root `αₐ + α_{q a}` only if `a ∈ {c, q c}`. -/
+/-- Two members {lean}`a`, {lean}`c` of the orbit give the same root $`\alpha_a + \alpha_{q a}` only
+if {lean}`a ∈ ({c, q c} : Set ι)`. -/
 private theorem eq_or_eq_partner_of_reflectionPerm_eq [CharZero R] {a c : ι}
     (ha : a ∈ P.orbitIndices σ i) (hc : c ∈ P.orbitIndices σ i)
     (h : P.reflectionPerm a (q a) = P.reflectionPerm c (q c)) : a = c ∨ a = q c := by
@@ -305,7 +324,8 @@ private theorem eq_or_eq_partner_of_reflectionPerm_eq [CharZero R] {a c : ι}
   norm_num at h1
 
 include hqO hqq hneg hzero in
-/-- The roots `αₐ + α_{q a}` and `α_c + α_{q c}` are orthogonal unless they coincide. -/
+/-- The roots $`\alpha_a + \alpha_{q a}` and $`\alpha_c + \alpha_{q c}` are orthogonal unless they
+coincide. -/
 private theorem pairing_reflectionPerm_partner_eq_zero {a c : ι} (ha : a ∈ P.orbitIndices σ i)
     (hc : c ∈ P.orbitIndices σ i) (h : P.reflectionPerm a (q a) ≠ P.reflectionPerm c (q c)) :
     P.pairing (P.reflectionPerm a (q a)) (P.reflectionPerm c (q c)) = 0 := by
@@ -323,7 +343,7 @@ private theorem pairing_reflectionPerm_partner_eq_zero {a c : ι} (ha : a ∈ P.
   simp
 
 include hqO hqq hneg hzero in
-/-- The roots `αₐ + α_{q a}` for `a` in the orbit are pairwise orthogonal. -/
+/-- The roots $`\alpha_a + \alpha_{q a}` for $`a` in the orbit are pairwise orthogonal. -/
 private theorem pairwise_isOrthogonal_image_reflectionPerm_partner [DecidableEq ι] :
     (((P.orbitIndices σ i).image fun a ↦ P.reflectionPerm a (q a) : Finset ι) : Set ι).Pairwise
       P.IsOrthogonal := by
@@ -334,8 +354,9 @@ private theorem pairwise_isOrthogonal_image_reflectionPerm_partner [DecidableEq 
     pairing_reflectionPerm_partner_eq_zero hqO hqq hneg hzero hc ha (Ne.symm huv)⟩
 
 include hqO hqq hneg hzero in
-/-- The roots `αₐ + α_{q a}`, one for each pair `{a, q a}`, sum to the orbit sum. It is stated
-after multiplying by `2`, since summing over all members `a` of the orbit counts each pair twice. -/
+/-- The roots $`\alpha_a + \alpha_{q a}`, one for each pair $`\{a, q(a)\}`, sum to the orbit sum. It
+is stated after multiplying by $`2`, since summing over all members $`a` of the orbit counts each
+pair twice. -/
 private theorem two_smul_sum_image_reflectionPerm_partner [CharZero R] [DecidableEq ι] :
     (2 : R) • ∑ u ∈ (P.orbitIndices σ i).image (fun a ↦ P.reflectionPerm a (q a)), P.root u =
       (2 : R) • P.orbitSum σ i := by
@@ -362,8 +383,9 @@ section BlockReflection
 variable [CommRing R] [IsDomain R] [CharZero R] [Module R M] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic] {b : P.Base} {σ : P.Aut} {i : ι}
 
-/-- If `⟨β_O, αᵢ∨⟩ = 1`, some power `q` of `σ` pairs each member `a` of `O` with the unique other
-member `q a` not orthogonal to it, and `⟨α_{q a}, αₐ∨⟩ = -1`. -/
+/-- If $`\langle\beta_O, \alpha_i\lor\rangle = 1`, some power $`q` of {lean}`σ` pairs each member
+$`a` of $`O` with the unique other member $`q(a)` not orthogonal to it, and
+$`\langle\alpha_{q a}, \alpha_a\lor\rangle = -1`. -/
 private theorem exists_pow_partner (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (h1 : ∑ k ∈ P.orbitIndices σ i, P.pairingIn ℤ k i = 1) :
     ∃ m : ℕ, ∀ a ∈ P.orbitIndices σ i, P.pairingIn ℤ ((σ.indexEquiv ^ m) a) a = -1 ∧
@@ -402,9 +424,9 @@ private theorem exists_pow_partner (hσ : ∀ j ∈ b.support, σ.indexEquiv j �
   exact ⟨hqa1, fun k hk hka hkq ↦ pairingIn_eq_zero_of_pairingIn_eq_neg_one hσ ha
     (Finset.mem_of_mem_erase hqa) hk (by omega) hqa1 hka hkq⟩
 
-/-- **Block reflection of an orbit of adjacent pairs.** If `⟨β_O, αᵢ∨⟩ = 1` for a root `αᵢ`
-with orbit sum `β_O`, some Weyl group element commutes with `σ` and acts on `σ`-fixed weights by
-`x ↦ x - 2 ⟨x, αᵢ∨⟩ β_O`. -/
+/-- *Block reflection of an orbit of adjacent pairs.* If $`\langle\beta_O, \alpha_i\lor\rangle = 1`
+for a root $`\alpha_i` with orbit sum $`\beta_O`, some Weyl group element commutes with {lean}`σ`
+and acts on {lean}`σ`-fixed weights by $`x \mapsto x - 2 \langle x, \alpha_i\lor\rangle \beta_O`. -/
 theorem exists_weylGroup_commute_smul_eq_of_coroot'_orbitSum_self_eq_one
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (h1 : P.coroot' i (P.orbitSum σ i) = 1) :
@@ -459,8 +481,8 @@ variable [CommRing R] [IsDomain R] [CharZero R] [Module R M] [Module R N]
 
 variable [P.IsCrystallographic] {i : ι}
 
-/-- On an orbit of adjacent pairs (`⟨β_O, αᵢ∨⟩ = 1`), the folded coroot of `β_O` is `2 αᵢ∨` on
-`σ`-fixed weights. -/
+/-- On an orbit of adjacent pairs ($`\langle\beta_O, \alpha_i\lor\rangle = 1`), the folded coroot of
+$`\beta_O` is $`2 \alpha_i\lor` on {lean}`σ`-fixed weights. -/
 theorem coroot'_orbitSum_of_coroot'_orbitSum_self_eq_one
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (h1 : P.coroot' i (P.orbitSum σ i) = 1) (x : LinearMap.fixedSubmodule σ.weightMap) :
@@ -480,9 +502,10 @@ variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Module R M] [Modu
   {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic] {b : P.Base} {σ : P.Aut}
   (F : P.OrbitSumRealization b σ) {i : ι}
 
-/-- **Folded coroots.** For a root `αᵢ` with orbit sum `β_O`, the folded coroot of `β_O` is
-`(2 / ⟨β_O, αᵢ∨⟩) αᵢ∨` on `σ`-fixed weights, where `⟨β_O, αᵢ∨⟩` is `2` on an orthogonal orbit and
-`1` on an orbit of adjacent pairs. -/
+/-- *Folded coroots.* For a root $`\alpha_i` with orbit sum $`\beta_O`, the folded coroot of
+$`\beta_O` is $`(2 / \langle\beta_O, \alpha_i\lor\rangle) \alpha_i\lor` on {lean}`σ`-fixed weights,
+where $`\langle\beta_O, \alpha_i\lor\rangle` is $`2` on an orthogonal orbit and $`1` on an orbit of
+adjacent pairs. -/
 theorem coroot'_orbitSum_self_mul_coroot'_orbitSum
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
@@ -494,8 +517,8 @@ theorem coroot'_orbitSum_self_mul_coroot'_orbitSum
   · rw [h, F.coroot'_orbitSum_of_pairwise
       (P.pairwise_isOrthogonal_orbitIndices_of_coroot'_orbitSum_self_eq_two hσ h)]
 
-/-- The folded coroot at `β_O` and the original coroot at any `i ∈ O` have the same sign on a
-`σ`-fixed weight. -/
+/-- The folded coroot at $`\beta_O` and the original coroot at any $`i \in O` have the same sign on
+a {lean}`σ`-fixed weight. -/
 private theorem sign_coroot'_orbitSum (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
     (0 ≤ F.pairing.coroot' ⟨P.orbitSum σ i, P.orbitSum_mem_foldedIndices σ i⟩ x ↔
@@ -507,26 +530,26 @@ private theorem sign_coroot'_orbitSum (hσ : ∀ j ∈ b.support, σ.indexEquiv 
   exact ⟨by rw [← mul_nonneg_iff_of_pos_left hs, h, mul_nonneg_iff_of_pos_left two_pos],
     by rw [← mul_pos_iff_of_pos_left hs, h, mul_pos_iff_of_pos_left two_pos]⟩
 
-/-- **The folded dominant chamber.** A `σ`-fixed weight lies in the closed dominant chamber of `b`
-exactly when it lies in the closed dominant chamber of the folded base `F.base`. -/
+/-- *The folded dominant chamber.* A {lean}`σ`-fixed weight lies in the closed dominant chamber of
+{lean}`b` exactly when it lies in the closed dominant chamber of the folded base {lean}`F.base`. -/
 theorem coe_mem_dominantChamber_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
     (x : M) ∈ dominantChamber P b ↔ x ∈ dominantChamber F.pairing F.base := by
   simp only [mem_dominantChamber, F.forall_mem_support_base_iff]
   exact forall₂_congr fun j _ ↦ (F.sign_coroot'_orbitSum (i := j) hσ x).1.symm
 
-/-- A `σ`-fixed weight lies in the open dominant chamber of `b` exactly when it lies in the open
-dominant chamber of the folded base `F.base`. -/
+/-- A {lean}`σ`-fixed weight lies in the open dominant chamber of {lean}`b` exactly when it lies in
+the open dominant chamber of the folded base {lean}`F.base`. -/
 theorem coe_mem_openDominantChamber_iff (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     (x : LinearMap.fixedSubmodule σ.weightMap) :
     (x : M) ∈ openDominantChamber P b ↔ x ∈ openDominantChamber F.pairing F.base := by
   simp only [mem_openDominantChamber, F.forall_mem_support_base_iff]
   exact forall₂_congr fun j _ ↦ (F.sign_coroot'_orbitSum (i := j) hσ x).2.symm
 
-/-- **Folded integrality.** If every simple coroot of `b` takes an integral value on a `σ`-fixed
-weight `x`, so does every simple coroot of the folded base `F.base`. The converse fails: under the
-reversal of `A₂`, the fixed weight `(α₁ + α₂) / 2` has folded value `1` and original values
-`1 / 2`. -/
+/-- *Folded integrality.* If every simple coroot of {lean}`b` takes an integral value on a
+{lean}`σ`-fixed weight {lean}`x`, so does every simple coroot of the folded base {lean}`F.base`. The
+converse fails: under the reversal of $`A_2`, the fixed weight $`(\alpha_1 + \alpha_2) / 2` has
+folded value $`1` and original values $`1 / 2`. -/
 theorem exists_coroot'_eq_intCast_of_mem_support (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support)
     {x : LinearMap.fixedSubmodule σ.weightMap}
     (hx : ∀ j ∈ b.support, ∃ z : ℤ, P.coroot' j (x : M) = z) {u : P.foldedIndices σ}

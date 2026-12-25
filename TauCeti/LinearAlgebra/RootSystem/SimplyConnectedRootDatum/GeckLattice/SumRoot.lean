@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLatt
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.ClassTwo
 
+set_option doc.verso true
+
 /-!
 # The sum-root subgroup at a single bond of the Geck diagram
 
@@ -18,14 +20,15 @@ subgroup inside the Geck carrier over every commutative ring. Its sign is fixed 
 bracket of the two pinned simple root vectors, so reversing the nodes changes the normalization.
 No reductivity or identification of the carrier with a pinned group is asserted here.
 
-The construction specializes `kostantToralBracketRootSubgroupPoints`, the integral
-central-bracket exponential in the toral carrier. Serre's relations verify its hypotheses
-without a restriction on the nilpotency degree of the Geck matrices.
+The construction specializes
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBracketRootSubgroupPoints`, the integral
+central-bracket exponential in the toral carrier. Serre's relations verify its hypotheses without a
+restriction on the nilpotency degree of the Geck matrices.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups* (2017).
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_ (2017).
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 -/
 
 public section

@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Isomorphism.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer pairings under Cartan-matching root bijections
 
 A bijection between simple-root supports preserving the Cartan matrix determines the root-index
-bijection `RootPairing.Base.indexEquivOfCartanMatrixEq`. This file proves that it preserves every
-integer root-coroot pairing. The coefficient rings may be different characteristic-zero domains,
-and neither the roots nor the coroots need span their ambient modules. This allows comparison of
-a component of a reductive root datum with a semisimple model without discarding the central
-lattice directions.
+bijection {name}`RootPairing.Base.indexEquivOfCartanMatrixEq`. This file proves that it preserves
+every integer root-coroot pairing. The coefficient rings may be different characteristic-zero
+domains, and neither the roots nor the coroots need span their ambient modules. This allows
+comparison of a component of a reductive root datum with a semisimple model without discarding the
+central lattice directions.
 
-The comparison uses the simple-root coordinates of `RootPairing.Base.rootCoefficients` and the
-column reflections of `Matrix.columnReflection`. Pairings with simple coroots read the corresponding
-Cartan columns; reflection induction then determines all pairings.
+The comparison uses the simple-root coordinates of {name}`RootPairing.Base.rootCoefficients` and the
+column reflections of {name}`Matrix.columnReflection`. Pairings with simple coroots read the
+corresponding Cartan columns; reflection induction then determines all pairings.
 
 ## Main results
 
-* `RootPairing.Base.indexEquivOfCartanMatrixEq_reflectionPerm`: compatibility with simple
+* {forward}`RootPairing.Base.indexEquivOfCartanMatrixEq_reflectionPerm`: compatibility with simple
   reflections.
-* `RootPairing.Base.indexEquivOfCartanMatrixEq_reflectionPerm_self`: compatibility with opposition.
-* `RootPairing.Base.pairingIn_indexEquivOfCartanMatrixEq`: preservation of all integer pairings.
+* {forward}`RootPairing.Base.indexEquivOfCartanMatrixEq_reflectionPerm_self`: compatibility with
+  opposition.
+* {forward}`RootPairing.Base.pairingIn_indexEquivOfCartanMatrixEq`: preservation of all integer
+  pairings.
 
 ## References
 
-Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter VI, §1: bases and the
+Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter VI, §1: bases and the
 Cartan-matrix isomorphism theorem.
 -/
 

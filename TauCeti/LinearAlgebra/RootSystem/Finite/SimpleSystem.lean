@@ -12,21 +12,24 @@ import Mathlib.LinearAlgebra.QuadraticForm.Dual
 import TauCeti.Geometry.Convex.Cone.Basic
 import TauCeti.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple systems of a finite root pairing over an ordered field
 
-Let `P` be a finite reduced root pairing over a linearly ordered field `R`, with no
-crystallographic hypothesis, so that `P` may be the root system of any finite real reflection
-group, such as `H₃`, `H₄` or a dihedral group `I₂(m)`. Mathlib's `RootPairing.Base` asks for
-integral coefficients, which such root systems lack. This file develops the real-coefficient
-replacement, following Humphreys, *Reflection Groups and Coxeter Groups*, §§1.3–1.5.
+Let $`P` be a finite reduced root pairing over a linearly ordered field $`R`, with no
+crystallographic hypothesis, so that $`P` may be the root system of any finite real reflection
+group, such as $`H_3`, $`H_4` or a dihedral group $`I_2(m)`. Mathlib's {name}`RootPairing.Base` asks
+for integral coefficients, which such root systems lack. This file develops the real-coefficient
+replacement, following Humphreys, _Reflection Groups and Coxeter Groups_, §§1.3–1.5.
 
-A linear functional `f` on the weight space cuts out the **positive system**
-`RootPairing.positiveSystem P f`, the roots on which `f` is positive. Its **simple system**
-`RootPairing.simpleSystem P f` consists of the positive roots that are not nonnegative
-combinations of the other positive roots, so their rays are the extreme rays of the cone spanned
-by the positive roots. When `f` vanishes on no root:
+A linear functional $`f` on the weight space cuts out the *positive system*
+{forward}`RootPairing.positiveSystem` of $`P` and $`f`, the roots on which $`f` is positive. Its
+*simple system* {forward}`RootPairing.simpleSystem` of $`P` and $`f` consists of the positive roots
+that are not nonnegative combinations of the other positive roots, so their rays are the extreme
+rays of the cone spanned by the positive roots. When $`f` vanishes on no root:
 
 * every positive root is a nonnegative combination of simple roots, and every root is a
   nonnegative or a nonpositive one;
@@ -43,41 +46,48 @@ Coxeter presentation by the simple reflections, are built.
 
 Unlike Humphreys, we define the simple system canonically as the set of extreme positive roots
 rather than as a minimal spanning subset; the two agree by
-`RootPairing.eq_simpleSystem_of_linearIndepOn`. The proof of linear independence follows Mathlib's
-`RootPairing.linearIndepOn_root_baseOf'`, with the simple system in place of `baseOf`: it applies
-`LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero` to the positive definite form
-`RootPairing.posRootForm` (compare Serre, *Complex Semisimple Lie Algebras*, Ch. V §9,
-Lemmas 3–4).
+{forward}`RootPairing.eq_simpleSystem_of_linearIndepOn`. The proof of linear independence follows
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.BaseExists")}`RootPairing.linearIndepOn_root_baseOf'`,
+with the simple system in place of
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.BaseExists")}`RootPairing.baseOf`: it applies
+{name}`LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero` to the positive definite form
+{name}`RootPairing.posRootForm` (compare Serre, _Complex Semisimple Lie Algebras_, Ch. V §9, Lemmas
+3–4).
 
 ## Main definitions
 
-* `RootPairing.positiveSystem`: the roots on which a linear functional is positive.
-* `RootPairing.simpleSystem`: the positive roots spanning extreme rays of the positive cone.
+* {forward}`RootPairing.positiveSystem`: the roots on which a linear functional is positive.
+* {forward}`RootPairing.simpleSystem`: the positive roots spanning extreme rays of the positive
+  cone.
 
 ## Main results
 
-* `RootPairing.root_ne_smul_root_of_mem_positiveSystem`: distinct positive roots are not
+* {forward}`RootPairing.root_ne_smul_root_of_mem_positiveSystem`: distinct positive roots are not
   proportional.
-* `RootPairing.ofIdx_eq_ofIdx_iff_of_mem_positiveSystem`: distinct positive roots have distinct
-  reflections.
-* `RootPairing.root_mem_hull_simpleSystem`: every positive root lies in the cone spanned by the
-  simple roots.
-* `RootPairing.root_mem_hull_simpleSystem_or_neg_mem`: every root or its negative lies there.
-* `RootPairing.pairing_nonpos_of_mem_simpleSystem`: distinct simple roots have nonpositive pairing.
-* `RootPairing.linearIndepOn_root_simpleSystem`: the simple roots are linearly independent.
-* `RootPairing.span_root_simpleSystem` and `RootPairing.ncard_simpleSystem`: the simple roots
-  span the span of the roots, and their number is its dimension.
-* `RootPairing.eq_simpleSystem_of_linearIndepOn`: uniqueness of the simple system.
-* `RootPairing.reflectionPerm_mem_positiveSystem`: a simple reflection sends every positive root
-  other than its own root to a positive root.
-* `RootPairing.exists_weylGroupToPerm_mem_simpleSystem`: every root is conjugate to a simple root
-  under the subgroup generated by the simple reflections.
-* `RootPairing.weylGroup_eq_closure_simpleSystem`: the simple reflections generate the Weyl group.
+* {forward}`RootPairing.ofIdx_eq_ofIdx_iff_of_mem_positiveSystem`: distinct positive roots have
+  distinct reflections.
+* {forward}`RootPairing.root_mem_hull_simpleSystem`: every positive root lies in the cone spanned by
+  the simple roots.
+* {forward}`RootPairing.root_mem_hull_simpleSystem_or_neg_mem`: every root or its negative lies
+  there.
+* {forward}`RootPairing.pairing_nonpos_of_mem_simpleSystem`: distinct simple roots have nonpositive
+  pairing.
+* {forward}`RootPairing.linearIndepOn_root_simpleSystem`: the simple roots are linearly independent.
+* {forward}`RootPairing.span_root_simpleSystem` and {forward}`RootPairing.ncard_simpleSystem`: the
+  simple roots span the span of the roots, and their number is its dimension.
+* {forward}`RootPairing.eq_simpleSystem_of_linearIndepOn`: uniqueness of the simple system.
+* {forward}`RootPairing.reflectionPerm_mem_positiveSystem`: a simple reflection sends every positive
+  root other than its own root to a positive root.
+* {forward}`RootPairing.exists_weylGroupToPerm_mem_simpleSystem`: every root is conjugate to a
+  simple root under the subgroup generated by the simple reflections.
+* {forward}`RootPairing.weylGroup_eq_closure_simpleSystem`: the simple reflections generate the Weyl
+  group.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, §§1.3–1.5.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Ch. V §9.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, §§1.3–1.5.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Ch. V §9.
 -/
 
 public section
@@ -90,11 +100,12 @@ variable {ι R M N : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N) (f : Dual R M)
 
-/-- The positive system of a linear functional `f`: the roots on which `f` is positive. -/
+/-- The positive system of a linear functional {lean}`f`: the roots on which {lean}`f` is positive.
+-/
 def positiveSystem : Set ι :=
   {i | 0 < f (P.root i)}
 
-/-- The simple system of a linear functional `f`: the positive roots that are not nonnegative
+/-- The simple system of a linear functional {lean}`f`: the positive roots that are not nonnegative
 combinations of the other positive roots. -/
 def simpleSystem : Set ι :=
   {i | 0 < f (P.root i) ∧
@@ -148,10 +159,10 @@ lemma ofIdx_eq_ofIdx_iff_of_mem_positiveSystem (hi : i ∈ P.positiveSystem f)
   refine root_ne_smul_root_of_mem_positiveSystem hj hi hij (P.pairing i j / 2) ?_
   linear_combination (norm := module) (-(1 / 2) : R) • h'
 
-/-- The key cone computation behind the simple system. Suppose `T` is a set of positive roots
-whose cone contains every positive root. If a positive root `αᵢ` is a nonnegative combination of
-the other positive roots, then it is already a nonnegative combination of the members of `T`
-other than itself. -/
+/-- The key cone computation behind the simple system. Suppose {lean}`T` is a set of positive roots
+whose cone contains every positive root. If a positive root $`\alpha_i` is a nonnegative combination
+of the other positive roots, then it is already a nonnegative combination of the members of
+{lean}`T` other than itself. -/
 private lemma root_mem_hull_sdiff_singleton {T : Set ι} (hT : T ⊆ P.positiveSystem f)
     (hTspan : ∀ j ∈ P.positiveSystem f, P.root j ∈ PointedCone.hull R (P.root '' T))
     (hi : i ∈ P.positiveSystem f)
@@ -202,7 +213,7 @@ private lemma root_mem_hull_sdiff_singleton {T : Set ι} (hT : T ⊆ P.positiveS
   rw [this]
   exact D.smul_mem (inv_nonneg.mpr hb.le) hu
 
-/-- **Uniqueness of the simple system.** A linearly independent set of positive roots whose cone
+/-- *Uniqueness of the simple system.* A linearly independent set of positive roots whose cone
 contains every positive root is the simple system. -/
 theorem eq_simpleSystem_of_linearIndepOn {S : Set ι} (hS : S ⊆ P.positiveSystem f)
     (hli : LinearIndepOn R P.root S)

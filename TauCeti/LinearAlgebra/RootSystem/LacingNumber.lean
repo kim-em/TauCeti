@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.RootLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lacing number of a Dynkin type
 
 The lacing number of a type records the ratio of the squared length of a long root to that of a
-short one: it is `1` for `A`, `D`, `E`, `2` for `B`, `C`, `F₄` and `3` for `G₂`. This file defines
-it family by family and compares it with the length table `TauCeti.DynkinType.rootLength`. It is
-the number `r` for which the squared root lengths of an invariant form on an irreducible root
-system are `s` and `r * s`.
+short one: it is $`1` for $`A`, $`D`, $`E`, $`2` for $`B`, $`C`, $`F_4` and $`3` for $`G_2`. This
+file defines it family by family and compares it with the length table
+{name}`TauCeti.DynkinType.rootLength`. It is the number $`r` for which the squared root lengths of
+an invariant form on an irreducible root system are $`s` and $`r \cdot s`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.lacingNumber`: the ratio of the long and short squared lengths of a type.
+* {forward}`TauCeti.DynkinType.lacingNumber`: the ratio of the long and short squared lengths of a
+  type.
 
 ## Main results
 
-* `TauCeti.DynkinType.lacingNumber_eq_one_iff`: a type has lacing number `1` exactly when it is
-  simply laced.
-* `TauCeti.DynkinType.range_rootLength`: a valid type has exactly the lengths `1` and its lacing
-  number.
+* {forward}`TauCeti.DynkinType.lacingNumber_eq_one_iff`: a type has lacing number $`1` exactly when
+  it is simply laced.
+* {forward}`TauCeti.DynkinType.range_rootLength`: a valid type has exactly the lengths $`1` and its
+  lacing number.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- The **lacing number** of a Dynkin type: the ratio of the squared length of a long root to that
-of a short one, which is `1` for `A`, `D`, `E`, `2` for `B`, `C`, `F₄` and `3` for `G₂`.
-`TauCeti.DynkinType.range_rootLength` is the comparison with the length table. -/
+/-- The *lacing number* of a Dynkin type: the ratio of the squared length of a long root to that of
+a short one, which is $`1` for {name}`A`, {name}`D`, $`E`, $`2` for {name}`B`, {name}`C`, $`F_4` and
+$`3` for $`G_2`. {forward}`TauCeti.DynkinType.range_rootLength` is the comparison with the length
+table. -/
 def lacingNumber : DynkinType → ℤ
   | .A _ | .D _ | .E6 | .E7 | .E8 => 1
   | .B _ | .C _ | .F4 => 2
@@ -50,11 +55,11 @@ def lacingNumber : DynkinType → ℤ
 @[simp] lemma lacingNumber_F4 : F4.lacingNumber = 2 := (rfl)
 @[simp] lemma lacingNumber_G2 : G2.lacingNumber = 3 := (rfl)
 
-/-- A type has lacing number `1` exactly when it is simply laced. -/
+/-- A type has lacing number $`1` exactly when it is simply laced. -/
 theorem lacingNumber_eq_one_iff {t : DynkinType} : t.lacingNumber = 1 ↔ t.IsSimplyLaced := by
   cases t <;> simp
 
-/-- **The lengths occurring in a valid Dynkin type are `1` and its lacing number.** In particular
+/-- *The lengths occurring in a valid Dynkin type are $`1` and its lacing number.* In particular
 both occur, including the long and the short length of a type that is not simply laced. -/
 theorem range_rootLength {t : DynkinType} (ht : t.Valid) :
     Set.range t.rootLength = {1, t.lacingNumber} := by

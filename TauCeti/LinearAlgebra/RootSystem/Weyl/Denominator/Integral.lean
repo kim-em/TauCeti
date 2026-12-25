@@ -10,69 +10,79 @@ public import TauCeti.LinearAlgebra.RootSystem.Chamber
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Invariant
 import TauCeti.LinearAlgebra.RootSystem.Inversions.DominantChamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dot alternatization and the Weyl denominator identity for a root datum
 
-Let `P` be a root datum, a root pairing over `ℤ`, with a base and weight lattice `M`, and let
-`ℤ[M]` be its integral group algebra, with `e^x` the basis element at `x`. In a root datum the Weyl
-vector `ρ` need not be a weight (for `PGL₂` it is half a root), but for every Weyl-group element
-`w` the difference `ρ - w ρ = ∑_{β > 0, w⁻¹ β < 0} β` is a sum of roots. This file defines the
-**dot alternatization**
+Let $`P` be a root datum, a root pairing over $`\mathbb{Z}`, with a base and weight lattice $`M`,
+and let $`\mathbb{Z}[M]` be its integral group algebra, with $`e^x` the basis element at $`x`. In a
+root datum the Weyl vector $`\rho` need not be a weight (for $`\operatorname{PGL}_2` it is half a
+root), but for every Weyl-group element $`w` the difference
+$`\rho - w \rho = \sum_{\beta > 0, w^{-1} \beta < 0} \beta` is a sum of roots. This file defines the
+*dot alternatization*
 
-`J(f) = ∑_{w ∈ W} sgn(w) e^{-(ρ - w ρ)} w(f)`,
+$`J(f) = \sum_{w \in W} \operatorname{sgn}(w) e^{-(\rho - w \rho)} w(f)`,
 
-a `ℤ`-linear endomorphism of `ℤ[M]` (`RootPairing.dotAlternatization`). On a basis element it is
-the alternating sum `J(e^x) = ∑_w sgn(w) e^{w ⬝ x}` over the dot orbit `w ⬝ x = w(x + ρ) - ρ`,
-the Weyl numerator of `x` (compare `TauCeti.weylNumerator`, which needs `ρ` to be a weight). Its
-basic properties are that it is linear over the Weyl-invariant elements, and that it is
-antisymmetric for the twisted simple reflections, `J(e^{-αᵢ} sᵢ(f)) = -J(f)`.
+a $`\mathbb{Z}`-linear endomorphism of $`\mathbb{Z}[M]` ({forward}`RootPairing.dotAlternatization`).
+On a basis element it is the alternating sum $`J(e^x) = \sum_w \operatorname{sgn}(w) e^{w \cdot x}`
+over the dot orbit $`w \cdot x = w(x + \rho) - \rho`, the Weyl numerator of $`x` (compare
+{name}`TauCeti.weylNumerator`, which needs $`\rho` to be a weight). Its basic properties are that it
+is linear over the Weyl-invariant elements, and that it is antisymmetric for the twisted simple
+reflections, $`J(e^{-\alpha_i} s_i(f)) = -J(f)`.
 
-The main result is the **Weyl denominator identity** for a root datum:
+The main result is the *Weyl denominator identity* for a root datum:
 
-`J(1) = ∑_{w ∈ W} sgn(w) e^{-(ρ - w ρ)} = ∏_{α > 0} (1 - e^{-α}) = Δ`.
+$`J(1) = \sum_{w \in W} \operatorname{sgn}(w) e^{-(\rho - w \rho)} = \prod_{\alpha > 0} (1 - e^{-\alpha}) = \Delta`.
 
-The version `TauCeti.weylDenominator_eq_weylNumerator_zero` is stated for a root system over an
-ordered ring in which `2` is invertible, so that `ρ` is a weight and the roots span. Neither holds
-for a general root datum such as that of `GLₙ` (roots do not span) or `PGL₂` (`ρ` is not a weight).
-The identity here is the form needed for the integral Demazure operators of
-`TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic`, which live on such root data.
+The version
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Identity")}`TauCeti.weylDenominator_eq_weylNumerator_zero`
+is stated for a root system over an ordered ring in which $`2` is invertible, so that $`\rho` is a
+weight and the roots span. Neither holds for a general root datum such as that of
+$`\operatorname{GL}_n` (roots do not span) or $`\operatorname{PGL}_2` ($`\rho` is not a weight). The
+identity here is the form needed for the integral Demazure operators of
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic`, which live on such root
+data.
 
 ## The argument
 
-Write `T_w(f) = e^{-(ρ - w ρ)} w(f)`, the twisted reindexing `TauCeti.twistedWeylReindex`. Since
-`ρ - v w ρ = (ρ - v ρ) + v(ρ - w ρ)`, the `T_w` compose like the group, `T_v T_w = T_{v w}`, and so
-`T_v J = sgn(v) J`; also `T_w Δ = sgn(w) Δ`. Hence
-`J(1) - Δ` is alternating for the twisted action. Such an element is determined by its coefficients
-on the dominant chamber: every weight `x` has a Weyl translate `w ⬝ x` with `2(w ⬝ x) + 2ρ = w(2x +
-2ρ)` dominant, and if `w ⬝ x` is not itself dominant it pairs to `-1` with some simple coroot, so
-the twisted simple reflection fixes it and changes the sign of its coefficient. Only `2ρ`, which is
-always a weight, enters. On the dominant chamber both `J(1)` and `Δ` have only the constant term
-`1`: a weight `-(ρ - w ρ)` is dominant only for `w = 1`, because `2ρ` is strictly dominant
-(`TauCeti.twoWeylVector_mem_openDominantChamber`), and the Weyl denominator has only its constant
-term there (`TauCeti.coeff_weylDenominator_of_mem_dominantChamber`).
+Write $`T_w(f) = e^{-(\rho - w \rho)} w(f)`, the twisted reindexing
+{name}`TauCeti.twistedWeylReindex`. Since $`\rho - v w \rho = (\rho - v \rho) + v(\rho - w \rho)`,
+the $`T_w` compose like the group, $`T_v T_w = T_{v w}`, and so $`T_v J = \operatorname{sgn}(v) J`;
+also $`T_w \Delta = \operatorname{sgn}(w) \Delta`. Hence $`J(1) - \Delta` is alternating for the
+twisted action. Such an element is determined by its coefficients on the dominant chamber: every
+weight $`x` has a Weyl translate $`w \cdot x` with $`2(w \cdot x) + 2\rho = w(2x + 2\rho)` dominant,
+and if $`w \cdot x` is not itself dominant it pairs to $`-1` with some simple coroot, so the twisted
+simple reflection fixes it and changes the sign of its coefficient. Only $`2\rho`, which is always a
+weight, enters. On the dominant chamber both $`J(1)` and $`\Delta` have only the constant term $`1`:
+a weight $`-(\rho - w \rho)` is dominant only for $`w = 1`, because $`2\rho` is strictly dominant
+({name}`TauCeti.twoWeylVector_mem_openDominantChamber`), and the Weyl denominator has only its
+constant term there ({name}`TauCeti.coeff_weylDenominator_of_mem_dominantChamber`).
 
 ## Main definitions
 
-* `RootPairing.dotAlternatization`: the dot alternatization `J` of `ℤ[M]`.
+* {forward}`RootPairing.dotAlternatization`: the dot alternatization $`J` of $`\mathbb{Z}[M]`.
 
 ## Main results
 
-* `RootPairing.dotAlternatization_apply` and `RootPairing.dotAlternatization_single`: the defining
-  formula, and its value on a basis element.
-* `RootPairing.dotAlternatization_mul_of_isWeylInvariant`: `J(g f) = g J(f)` for Weyl-invariant
-  `g`.
-* `RootPairing.dotAlternatization_single_neg_root_mul`: `J(e^{-αᵢ} sᵢ(f)) = -J(f)` for a simple
-  root `αᵢ`.
-* `RootPairing.dotAlternatization_single_reflection_sub_root`: `J(e^{sᵢ x - αᵢ}) = -J(e^x)` for a
-  simple root `αᵢ`.
-* `RootPairing.dotAlternatization_one`: **the Weyl denominator identity** `J(1) = Δ`.
+* {forward}`RootPairing.dotAlternatization_apply` and
+  {forward}`RootPairing.dotAlternatization_single`: the defining formula, and its value on a basis
+  element.
+* {forward}`RootPairing.dotAlternatization_mul_of_isWeylInvariant`: $`J(g f) = g J(f)` for
+  Weyl-invariant $`g`.
+* {forward}`RootPairing.dotAlternatization_single_neg_root_mul`: $`J(e^{-\alpha_i} s_i(f)) = -J(f)`
+  for a simple root $`\alpha_i`.
+* {forward}`RootPairing.dotAlternatization_single_reflection_sub_root`:
+  $`J(e^{s_i x - \alpha_i}) = -J(e^x)` for a simple root $`\alpha_i`.
+* {forward}`RootPairing.dotAlternatization_one`: *the Weyl denominator identity* $`J(1) = \Delta`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Ch. VI, §3, no. 3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part II, §5.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Ch. VI, §3, no. 3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part II, §5.
 -/
 
 public section
@@ -86,14 +96,15 @@ open AddMonoidAlgebra TauCeti
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι ℤ M N) [Finite ι]
   (b : P.Base)
 
-/-! ### The shift `ρ - w ρ` and the twisted reindexing `T_w` -/
+/-! ### The shift $`\rho - w \rho` and the twisted reindexing $`T_w` -/
 
-/-- The shift `ρ - w ρ = ∑_{β > 0, w⁻¹ β < 0} β`, which is a weight even when `ρ` is not. -/
+/-- The shift $`\rho - w \rho = \sum_{\beta > 0, w^{-1} \beta < 0} \beta`, which is a weight even
+when $`\rho` is not. -/
 private abbrev rhoShift (w : P.weylGroup) : M := ∑ i ∈ inversionsFinset P b w⁻¹, P.root i
 
 omit [Finite ι] in
 include P in
-/-- The weight lattice of a root datum is torsion free, so `2` can be cancelled. -/
+/-- The weight lattice of a root datum is torsion free, so $`2` can be cancelled. -/
 private lemma eq_of_two_smul_eq {x y : M} (h : (2 : ℤ) • x = (2 : ℤ) • y) : x = y := by
   have : Module.IsReflexive ℤ M := .of_isPerfPair P.toLinearMap
   exact smul_right_injective M two_ne_zero h
@@ -103,7 +114,8 @@ private lemma smul_twoWeylVector_eq (w : P.weylGroup) :
   rw [sub_eq_iff_eq_add.mp (smul_twoWeylVector_sub_twoWeylVector P b w), neg_smul]
   abel
 
-/-- The cocycle identity `ρ - v w ρ = (ρ - v ρ) + v(ρ - w ρ)`, proved through `2ρ`. -/
+/-- The cocycle identity $`\rho - v w \rho = (\rho - v \rho) + v(\rho - w \rho)`, proved through
+$`2\rho`. -/
 private lemma rhoShift_mul (v w : P.weylGroup) :
     rhoShift P b (v * w) = rhoShift P b v + v • rhoShift P b w := by
   refine eq_of_two_smul_eq P ?_
@@ -116,7 +128,7 @@ private lemma rhoShift_mul (v w : P.weylGroup) :
 private lemma rhoShift_one : rhoShift P b 1 = 0 := by
   simp [rhoShift, inversionsFinset_one]
 
-/-- `2(w ⬝ x) + 2ρ = w(2x + 2ρ)`, where `w ⬝ x = w x - (ρ - w ρ)`. -/
+/-- $`2(w \cdot x) + 2\rho = w(2x + 2\rho)`, where $`w \cdot x = w x - (\rho - w \rho)`. -/
 private lemma two_smul_smul_sub_rhoShift_add (w : P.weylGroup) (x : M) :
     (2 : ℤ) • (w • x - rhoShift P b w) + twoWeylVector P b =
       w • ((2 : ℤ) • x + twoWeylVector P b) := by
@@ -124,7 +136,8 @@ private lemma two_smul_smul_sub_rhoShift_add (w : P.weylGroup) (x : M) :
   generalize w • x = a
   module
 
-/-- The twisted reindexing `T_w(f) = e^{-(ρ - w ρ)} w(f)`, under which `e^x ↦ e^{w ⬝ x}`. -/
+/-- The twisted reindexing $`T_w(f) = e^{-(\rho - w \rho)} w(f)`, under which
+$`e^x \mapsto e^{w \cdot x}`. -/
 private abbrev dotReindex (w : P.weylGroup) : AddMonoidAlgebra ℤ M →ₗ[ℤ] AddMonoidAlgebra ℤ M :=
   twistedWeylReindex P (-rhoShift P b w) w
 
@@ -133,7 +146,7 @@ private lemma dotReindex_dotReindex (v w : P.weylGroup) (f : AddMonoidAlgebra �
   simp only [twistedWeylReindex_apply, smul_mul', mul_smul, ← mul_assoc, rhoShift_mul,
     comapSMul_single, single_mul_single, mul_one, smul_neg, neg_add]
 
-/-- The coefficient of `T_w(f)` at `w ⬝ x` is the coefficient of `f` at `x`. -/
+/-- The coefficient of $`T_w(f)` at $`w \cdot x` is the coefficient of {lean}`f` at {lean}`x`. -/
 private lemma coeff_dotReindex (w : P.weylGroup) (f : AddMonoidAlgebra ℤ M) (x : M) :
     (dotReindex P b w f).coeff (w • x - rhoShift P b w) = f.coeff x := by
   rw [coeff_twistedWeylReindex, sub_neg_eq_add, sub_add_cancel, inv_smul_smul]
@@ -150,7 +163,8 @@ private lemma dotReindex_ofIdx {i : ι} (hi : i ∈ b.support) (f : AddMonoidAlg
   rw [twistedWeylReindex_apply, rhoShift_ofIdx P b hi,
     weylGroup_ofIdx_smul_eq_mapDomainRingEquiv]
 
-/-- The Weyl denominator is alternating for the twisted action: `T_w Δ = sgn(w) Δ`. -/
+/-- The Weyl denominator is alternating for the twisted action:
+$`T_w \Delta = \operatorname{sgn}(w) \Delta`. -/
 private lemma dotReindex_weylDenominator (w : P.weylGroup) :
     dotReindex P b w (weylDenominator P b) = (weylSign P b w : ℤ) • weylDenominator P b := by
   have hcancel : single (-rhoShift P b w) (1 : ℤ) * single (rhoShift P b w) 1 = 1 := by
@@ -170,7 +184,7 @@ private lemma coeff_smul_sub_rhoShift {f : AddMonoidAlgebra ℤ M}
   rw [hf w, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at h
   rw [← h, ← mul_assoc, Int.units_coe_mul_self, one_mul]
 
-/-- An element alternating for the twisted action and vanishing on the dominant chamber is `0`. -/
+/-- An element alternating for the twisted action and vanishing on the dominant chamber is $`0`. -/
 private lemma eq_zero_of_coeff_dominantChamber {f : AddMonoidAlgebra ℤ M}
     (hf : ∀ w, dotReindex P b w f = (weylSign P b w : ℤ) • f)
     (h : ∀ y ∈ dominantChamber P b, f.coeff y = 0) : f = 0 := by
@@ -205,10 +219,12 @@ private lemma eq_zero_of_coeff_dominantChamber {f : AddMonoidAlgebra ℤ M}
 
 variable [Fintype P.weylGroup]
 
-/-- **The dot alternatization** `J(f) = ∑_{w ∈ W} sgn(w) e^{-(ρ - w ρ)} w(f)` of the integral group
-algebra of a root datum, where `ρ - w ρ = ∑_{β > 0, w⁻¹ β < 0} β`. On a basis element it is the
-alternating sum `J(e^x) = ∑_w sgn(w) e^{w ⬝ x}` over the dot orbit `w ⬝ x = w(x + ρ) - ρ`
-(`RootPairing.dotAlternatization_single`). -/
+/-- *The dot alternatization*
+$`J(f) = \sum_{w \in W} \operatorname{sgn}(w) e^{-(\rho - w \rho)} w(f)` of the integral group
+algebra of a root datum, where $`\rho - w \rho = \sum_{\beta > 0, w^{-1} \beta < 0} \beta`. On a
+basis element it is the alternating sum $`J(e^x) = \sum_w \operatorname{sgn}(w) e^{w \cdot x}` over
+the dot orbit $`w \cdot x = w(x + \rho) - \rho` ({forward}`RootPairing.dotAlternatization_single`).
+-/
 def dotAlternatization : AddMonoidAlgebra ℤ M →ₗ[ℤ] AddMonoidAlgebra ℤ M :=
   ∑ w : P.weylGroup, (weylSign P b w : ℤ) • dotReindex P b w
 
@@ -216,15 +232,16 @@ private lemma dotAlternatization_eq_sum (f : AddMonoidAlgebra ℤ M) :
     dotAlternatization P b f = ∑ w : P.weylGroup, (weylSign P b w : ℤ) • dotReindex P b w f := by
   simp [dotAlternatization]
 
-/-- The defining formula of `RootPairing.dotAlternatization`. -/
+/-- The defining formula of {name}`RootPairing.dotAlternatization`. -/
 theorem dotAlternatization_apply (f : AddMonoidAlgebra ℤ M) :
     dotAlternatization P b f = ∑ w : P.weylGroup, (weylSign P b w : ℤ) •
       (single (-∑ i ∈ inversionsFinset P b w⁻¹, P.root i) 1 * mapDomain (w • ·) f) := by
   simp only [dotAlternatization_eq_sum, twistedWeylReindex_apply,
     comapSMul_eq_mapDomain]
 
-/-- The dot alternatization of a basis element `e^x` is `∑_w sgn(w) e^{w x - (ρ - w ρ)}`, the
-alternating sum over the dot orbit of `x`. -/
+/-- The dot alternatization of a basis element $`e^x` is
+$`\sum_w \operatorname{sgn}(w) e^{w x - (\rho - w \rho)}`, the alternating sum over the dot orbit of
+{lean}`x`. -/
 theorem dotAlternatization_single (x : M) :
     dotAlternatization P b (single x 1) = ∑ w : P.weylGroup, (weylSign P b w : ℤ) •
       single (w • x - ∑ i ∈ inversionsFinset P b w⁻¹, P.root i) 1 := by
@@ -247,15 +264,15 @@ private lemma dotReindex_dotAlternatization (v : P.weylGroup) (f : AddMonoidAlge
   refine Fintype.sum_equiv (Equiv.mulLeft v) _ _ fun w ↦ ?_
   rw [Equiv.coe_mulLeft, map_mul, Units.val_mul, ← mul_assoc, Int.units_coe_mul_self, one_mul]
 
-/-- **The dot alternatization is linear over the Weyl-invariant elements**: `J(g f) = g J(f)`. -/
+/-- *The dot alternatization is linear over the Weyl-invariant elements*: $`J(g f) = g J(f)`. -/
 theorem dotAlternatization_mul_of_isWeylInvariant {g : AddMonoidAlgebra ℤ M}
     (hg : IsWeylInvariant P g) (f : AddMonoidAlgebra ℤ M) :
     dotAlternatization P b (g * f) = g * dotAlternatization P b f := by
   simp only [dotAlternatization_eq_sum, Finset.mul_sum, mul_smul_comm,
     twistedWeylReindex_mul_of_smul_eq (FixedPoints.mem_subring.mp hg _)]
 
-/-- **The dot alternatization is antisymmetric for a twisted simple reflection**:
-`J(e^{-αᵢ} sᵢ(f)) = -J(f)`. -/
+/-- *The dot alternatization is antisymmetric for a twisted simple reflection*:
+$`J(e^{-\alpha_i} s_i(f)) = -J(f)`. -/
 theorem dotAlternatization_single_neg_root_mul {i : ι} (hi : i ∈ b.support)
     (f : AddMonoidAlgebra ℤ M) :
     dotAlternatization P b
@@ -264,8 +281,8 @@ theorem dotAlternatization_single_neg_root_mul {i : ι} (hi : i ∈ b.support)
   rw [← dotReindex_ofIdx P b hi, dotAlternatization_dotReindex, weylSign_ofIdx]
   simp
 
-/-- **The dot alternatization changes sign under the dot action of a simple reflection**:
-`J(e^{sᵢ ⬝ x}) = -J(e^x)` for the dot action `sᵢ ⬝ x = sᵢ x - αᵢ`. -/
+/-- *The dot alternatization changes sign under the dot action of a simple reflection*:
+$`J(e^{s_i \cdot x}) = -J(e^x)` for the dot action $`s_i \cdot x = s_i x - \alpha_i`. -/
 theorem dotAlternatization_single_reflection_sub_root {i : ι} (hi : i ∈ b.support) (x : M) :
     dotAlternatization P b (single (P.reflection i x - P.root i) 1) =
       -dotAlternatization P b (single x 1) := by
@@ -273,8 +290,9 @@ theorem dotAlternatization_single_reflection_sub_root {i : ι} (hi : i ∈ b.sup
     single_mul_single, mul_one, neg_add_eq_sub]
   simp
 
-/-- On the dominant chamber, `J(1) = ∑_w sgn(w) e^{-(ρ - w ρ)}` has only its constant term `1`: a
-weight `-(ρ - w ρ)` is dominant only for `w = 1`, because `2ρ` is strictly dominant. -/
+/-- On the dominant chamber, $`J(1) = \sum_w \operatorname{sgn}(w) e^{-(\rho - w \rho)}` has only
+its constant term $`1`: a weight $`-(\rho - w \rho)` is dominant only for $`w = 1`, because $`2\rho`
+is strictly dominant. -/
 private lemma coeff_dotAlternatization_one {y : M} (hy : y ∈ dominantChamber P b) :
     (dotAlternatization P b 1).coeff y = (1 : AddMonoidAlgebra ℤ M).coeff y := by
   have : Module.IsReflexive ℤ M := .of_isPerfPair P.toLinearMap
@@ -292,12 +310,13 @@ private lemma coeff_dotAlternatization_one {y : M} (hy : y ∈ dominantChamber P
   rw [map_neg] at this
   linarith
 
-/-- **The Weyl denominator identity for a root datum**:
+/-- *The Weyl denominator identity for a root datum*:
 
-`∑_{w ∈ W} sgn(w) e^{-(ρ - w ρ)} = ∏_{α > 0} (1 - e^{-α})`,
+$`\sum_{w \in W} \operatorname{sgn}(w) e^{-(\rho - w \rho)} = \prod_{\alpha > 0} (1 - e^{-\alpha})`,
 
-where `ρ - w ρ = ∑_{β > 0, w⁻¹ β < 0} β`. Unlike `TauCeti.weylDenominator_eq_weylNumerator_zero`,
-this needs neither `ρ` to be a weight nor the roots to span. -/
+where $`\rho - w \rho = \sum_{\beta > 0, w^{-1} \beta < 0} \beta`. Unlike
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Identity")}`TauCeti.weylDenominator_eq_weylNumerator_zero`,
+this needs neither $`\rho` to be a weight nor the roots to span. -/
 @[simp]
 theorem dotAlternatization_one : dotAlternatization P b 1 = weylDenominator P b := by
   have : Module.IsReflexive ℤ M := .of_isPerfPair P.toLinearMap

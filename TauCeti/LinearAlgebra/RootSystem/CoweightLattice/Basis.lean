@@ -22,17 +22,18 @@ $`\varpi_i` of $`N`, characterized by $`\langle\alpha_i, \varpi_j\rangle = \delt
 coordinate of a coweight $`x` at $`\varpi_i` is $`\langle\alpha_i, x\rangle`.
 
 Every root is, up to sign, a natural combination of the simple roots, so a coweight lies in the
-coweight lattice `P∨ = RootPairing.coweightLattice` (the coweights at which every root is an
-integer) as soon as the simple roots are integers at it. Hence, over a coefficient ring of
+coweight lattice $`P\lor` ({name}`RootPairing.coweightLattice`) (the coweights at which every root
+is an integer) as soon as the simple roots are integers at it. Hence, over a coefficient ring of
 characteristic zero, the fundamental coweights form a $`\mathbb{Z}`-basis of $`P\lor`.
 
 The simple coroots form a $`\mathbb{Z}`-basis of the coroot lattice $`Q\lor`, and the coordinates of
-`αⱼ^∨` in the fundamental coweights are the Cartan integers `⟨αᵢ, αⱼ^∨⟩`. So the matrix of the
-inclusion $`Q\lor \subseteq P\lor` in these bases is the Cartan matrix, and the index of $`Q\lor` in
-$`P\lor` is the absolute value of its determinant. For an irreducible root system the finite group
-$`P\lor / Q\lor` is the stabilizer of the fundamental alcove in the extended affine Weyl group and
-the centre of the simply connected compact group; the determinant computes its order, for instance
-$`r + 1` in type $`A_r`, $`4` in type $`D_4` and $`3` in type $`E_6`.
+$`\alpha_j^\vee` in the fundamental coweights are the Cartan integers
+$`\langle \alpha_i, \alpha_j^\vee \rangle`. So the matrix of the inclusion $`Q\lor \subseteq P\lor`
+in these bases is the Cartan matrix, and the index of $`Q\lor` in $`P\lor` is the absolute value of
+its determinant. For an irreducible root system the finite group $`P\lor / Q\lor` is the stabilizer
+of the fundamental alcove in the extended affine Weyl group and the centre of the simply connected
+compact group; the determinant computes its order, for instance $`r + 1` in type $`A_r`, $`4` in
+type $`D_4` and $`3` in type $`E_6`.
 
 ## Main definitions
 

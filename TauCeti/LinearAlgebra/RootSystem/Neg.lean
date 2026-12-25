@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.EquivComp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The automorphism `-1` of a root pairing
+# The automorphism $`-1` of a root pairing
 
 Negation on the weight and coweight spaces is an automorphism of every root pairing: it carries the
-root `αᵢ` to `-αᵢ`, which is again a root, and the coroot `αᵢ^∨` to `-αᵢ^∨`, and the two
-negations are mutually transposed. On root indices it is the root negation
-`i ↦ P.reflectionPerm i i` of Mathlib's `RootPairing.indexNeg`. This file bundles it as an element
-`RootPairing.Equiv.neg P` of the automorphism group `P.Aut`.
+root $`\alpha_i` to $`-\alpha_i`, which is again a root, and the coroot $`\alpha_i^\vee` to
+$`-\alpha_i^\vee`, and the two negations are mutually transposed. On root indices it is the root
+negation $`i \mapsto \operatorname{reflectionPerm}(P, i, i)` of Mathlib's
+{name}`RootPairing.indexNeg`. This file bundles it as the element
+{forward}`RootPairing.Equiv.neg` of the automorphism group {name}`RootPairing.Aut` of $`P`.
 
-The automorphism `-1` is natural: it commutes with every morphism and every equivalence of root
-pairings, since these act linearly on weights. In particular it is central in `P.Aut`, and it is an
-involution. It is in general not in the Weyl group; when it is, it is the longest
-element of every base. Composing it with the longest element is how the opposition involution
-`-w₀` of a base becomes an automorphism of the root pairing.
+The automorphism $`-1` is natural: it commutes with every morphism and every equivalence of root
+pairings, since these act linearly on weights. In particular it is central in
+{name}`RootPairing.Aut` of $`P`, and it is an involution. It is in general not in the Weyl group;
+when it is, it is the longest element of every base. Composing it with the longest element is how
+the opposition involution $`-w_0` of a base becomes an automorphism of the root pairing.
 
 ## Main definitions
 
-* `RootPairing.Equiv.neg`: the automorphism `-1` of a root pairing.
+* {forward}`RootPairing.Equiv.neg`: the automorphism $`-1` of a root pairing.
 
 ## Main results
 
-* `RootPairing.Equiv.neg_smul_eq_neg`, `RootPairing.Equiv.neg_indexEquiv_apply`: `-1` negates
-  weights and negates roots on indices.
-* `RootPairing.Hom.comp_neg`, `RootPairing.Equiv.comp_neg`, `RootPairing.Equiv.autCongr_neg`:
-  `-1` is natural with respect to morphisms and equivalences of root pairings.
-* `RootPairing.Equiv.commute_neg` and `RootPairing.Equiv.neg_mem_center`: `-1` is central in the
-  automorphism group.
-* `RootPairing.Equiv.neg_mul_neg`: `-1` is an involution.
+* {forward}`RootPairing.Equiv.neg_smul_eq_neg`, {forward}`RootPairing.Equiv.neg_indexEquiv_apply`:
+  $`-1` negates weights and negates roots on indices.
+* {forward}`RootPairing.Hom.comp_neg`, {forward}`RootPairing.Equiv.comp_neg`,
+  {forward}`RootPairing.Equiv.autCongr_neg`: $`-1` is natural with respect to morphisms and
+  equivalences of root pairings.
+* {forward}`RootPairing.Equiv.commute_neg` and {forward}`RootPairing.Equiv.neg_mem_center`: $`-1` is
+  central in the automorphism group.
+* {forward}`RootPairing.Equiv.neg_mul_neg`: $`-1` is an involution.
 -/
 
 public section
@@ -48,8 +53,9 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 namespace Equiv
 
-/-- **The automorphism `-1` of a root pairing**: negation on weights and on coweights, and root
-negation `i ↦ P.reflectionPerm i i` on the root indices. -/
+/-- *The automorphism $`-1` of a root pairing*: negation on weights and on coweights, and root
+negation $`i \mapsto \sigma_i(i)`, where $`\sigma_i` is {name}`RootPairing.reflectionPerm` of $`P`
+at $`i` on the root indices. -/
 def neg : P.Aut where
   weightMap := -LinearMap.id
   coweightMap := -LinearMap.id
@@ -60,37 +66,37 @@ def neg : P.Aut where
   bijective_weightMap := by simpa using (LinearEquiv.neg R (M := M)).bijective
   bijective_coweightMap := by simpa using (LinearEquiv.neg R (M := N)).bijective
 
-/-- **`-1` negates weights.** -/
+/-- *$`-1` negates weights.* -/
 @[simp]
 theorem neg_smul_eq_neg (x : M) : neg P • x = -x :=
   (rfl)
 
-/-- The weight map of `-1` is `-1`. -/
+/-- The weight map of $`-1` is $`-1`. -/
 @[simp]
 theorem neg_weightMap : (neg P).toHom.weightMap = -LinearMap.id :=
   (rfl)
 
-/-- The coweight map of `-1` is `-1`. -/
+/-- The coweight map of $`-1` is $`-1`. -/
 @[simp]
 theorem neg_coweightMap : (neg P).toHom.coweightMap = -LinearMap.id :=
   (rfl)
 
-/-- `-1` acts on weights by the linear equivalence `-1`. -/
+/-- $`-1` acts on weights by the linear equivalence $`-1`. -/
 @[simp]
 theorem neg_weightEquiv : (neg P).weightEquiv = LinearEquiv.neg R :=
   LinearEquiv.ext fun _ ↦ (rfl)
 
-/-- `-1` acts on coweights by the linear equivalence `-1`. -/
+/-- $`-1` acts on coweights by the linear equivalence $`-1`. -/
 @[simp]
 theorem neg_coweightEquiv : (neg P).coweightEquiv = LinearEquiv.neg R :=
   LinearEquiv.ext fun _ ↦ (rfl)
 
-/-- **`-1` negates the roots on indices.** -/
+/-- *$`-1` negates the roots on indices.* -/
 @[simp]
 theorem neg_indexEquiv_apply (i : ι) : (neg P).indexEquiv i = P.reflectionPerm i i :=
   (rfl)
 
-/-- The action of `-1` on root indices is its own inverse. -/
+/-- The action of $`-1` on root indices is its own inverse. -/
 @[simp]
 theorem neg_indexEquiv_symm : (neg P).indexEquiv.symm = (neg P).indexEquiv :=
   letI := P.indexNeg; _root_.Equiv.neg_symm
@@ -98,7 +104,7 @@ theorem neg_indexEquiv_symm : (neg P).indexEquiv.symm = (neg P).indexEquiv :=
 end Equiv
 
 variable {P} in
-/-- **`-1` is natural with respect to morphisms of root pairings**: every morphism acts linearly on
+/-- *$`-1` is natural with respect to morphisms of root pairings*: every morphism acts linearly on
 weights and coweights, so commutes with negation. -/
 theorem Hom.comp_neg (f : P.Hom Q) :
     f.comp (Equiv.neg P).toHom = (Equiv.neg Q).toHom.comp f := by
@@ -113,7 +119,7 @@ theorem Hom.comp_neg (f : P.Hom Q) :
 namespace Equiv
 
 variable {P} in
-/-- **`-1` is natural with respect to equivalences of root pairings.** -/
+/-- *$`-1` is natural with respect to equivalences of root pairings.* -/
 theorem comp_neg (e : P.Equiv Q) : e.comp (neg P) = (neg Q).comp e := by
   have h := Hom.comp_neg e.toHom
   ext i
@@ -122,40 +128,41 @@ theorem comp_neg (e : P.Equiv Q) : e.comp (neg P) = (neg Q).comp e := by
   · exact congr(Hom.indexEquiv $h i)
 
 variable {P} in
-/-- **Conjugation by an equivalence of root pairings carries `-1` to `-1`.** -/
+/-- *Conjugation by an equivalence of root pairings carries $`-1` to $`-1`.* -/
 @[simp]
 theorem autCongr_neg (e : P.Equiv Q) : e.autCongr (neg P) = neg Q := by
   rw [autCongr_apply, ← comp_neg, ← comp_assoc]
   simp
 
 variable {P} in
-/-- **`-1` is central** in the automorphism group of a root pairing: every automorphism acts
+/-- *$`-1` is central* in the automorphism group of a root pairing: every automorphism acts
 linearly on weights, so commutes with negation. -/
 theorem commute_neg (g : P.Aut) : Commute (neg P) g := by
   rw [commute_iff_eq, mul_eq_comp, mul_eq_comp, comp_neg]
 
-/-- **`-1` lies in the center** of the automorphism group of a root pairing. -/
+/-- *$`-1` lies in the center* of the automorphism group of a root pairing. -/
 theorem neg_mem_center : neg P ∈ Subgroup.center P.Aut :=
   Subgroup.mem_center_iff.mpr fun g ↦ (commute_neg g).symm.eq
 
-/-- **`-1` is an involution.**
+/-- *$`-1` is an involution.*
 
-Not a `simp` lemma: `RootPairing.Equiv.mul_eq_comp` rewrites the product in `P.Aut` first. -/
+Not a {tactic}`simp` lemma: {name}`RootPairing.Equiv.mul_eq_comp` rewrites the product in
+{lean}`P.Aut` first. -/
 theorem neg_mul_neg : neg P * neg P = 1 :=
   weightHom_injective P (LinearEquiv.ext fun x ↦ by simp)
 
-/-- `-1` is an involution, stated with `RootPairing.Equiv.comp`, the `simp` normal form of products
-in `P.Aut`. -/
+/-- $`-1` is an involution, stated with {name}`RootPairing.Equiv.comp`, the {tactic}`simp` normal
+form of products in {lean}`P.Aut`. -/
 @[simp]
 theorem neg_comp_neg : (neg P).comp (neg P) = 1 := by
   rw [← mul_eq_comp, neg_mul_neg]
 
-/-- The square of `-1` is trivial. -/
+/-- The square of $`-1` is trivial. -/
 @[simp]
 theorem neg_sq : neg P ^ 2 = 1 := by
   rw [sq, neg_mul_neg]
 
-/-- `-1` is its own inverse. -/
+/-- $`-1` is its own inverse. -/
 @[simp]
 theorem neg_inv : (neg P)⁻¹ = neg P :=
   inv_eq_of_mul_eq_one_right (neg_mul_neg P)

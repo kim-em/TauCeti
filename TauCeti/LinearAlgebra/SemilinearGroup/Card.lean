@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.SemilinearGroup.Basic
 public import TauCeti.FieldTheory.Finite.RingAut
 
+set_option doc.verso true
+
 /-!
 # Order of the semilinear group
 
 Counting the fibers of the companion homomorphism gives the order of the
 semilinear group from that of the linear group. The kernel formula for
-`Nat.card` also applies in infinite dimension.
+{name}`Nat.card` also applies in infinite dimension.
 -/
 
 public section
@@ -34,8 +36,8 @@ theorem natCard_semilinearGroup_eq_mul (K : Type*) [DivisionRing K] (V : Type*)
     (range_linearToInt_le_semilinearGroup K V)).trans
       (MonoidHom.ofInjective (linearToInt_injective K V)).symm).toEquiv
 
-/-- Over a field of order `p ^ e` the order of the semilinear group of a nonzero
-space is `e` times the order of its linear group. -/
+/-- Over a field of order $`p^e` the order of the semilinear group of a nonzero
+space is {lean}`e` times the order of its linear group. -/
 theorem natCard_semilinearGroup (K : Type*) [Field K] (V : Type*) [AddCommGroup V]
     [Module K V] [Nontrivial V] {p e : ℕ} (hp : p.Prime) (hK : Nat.card K = p ^ e) :
     Nat.card (semilinearGroup K V) = e * Nat.card (V ≃ₗ[K] V) := by

@@ -8,44 +8,50 @@ module
 public import Mathlib.RingTheory.Localization.Defs
 public import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Submodule
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of lattices commute with localization
 
-Let `R` be a commutative semiring, `S ⊆ R` a submonoid and `Rₛ` the localization of `R` at `S`,
-both mapping compatibly to a commutative semiring `K` (typically a field), and let `B` be a form
-on a `K`-module `V`, `σ`-semilinear in its first variable and `K`-linear in its second, with `σ`
-mapping the images of `R` and `Rₛ` into themselves. For an `R`-submodule `N` of `V` write
-`N^∨ = {x | B x N ⊆ R}` and `Rₛ N` for the `Rₛ`-span of `N` (`LinearMap.dualSubmodule`).
-This file proves
+Let $`R` be a commutative semiring, $`S \subseteq R` a submonoid and $`R_s` the localization of $`R`
+at $`S`, both mapping compatibly to a commutative semiring $`K` (typically a field), and let $`B` be
+a form on a $`K`-module $`V`, $`\sigma`-semilinear in its first variable and $`K`-linear in its
+second, with $`\sigma` mapping the images of $`R` and $`R_s` into themselves. For an $`R`-submodule
+$`N` of $`V` write $`N^\vee = \{x \mid B(x, N) \subseteq R\}` and $`R_s N` for the $`R_s`-span of
+$`N` ({name}`LinearMap.dualSubmodule`). This file proves
 
-`(Rₛ N)^∨ = Rₛ (N^∨)`
+$`(R_s N)^\vee = R_s (N^\vee)`
 
-for every finitely generated `N`, provided every `s ∈ S` is `σ(s')` for some `s' ∈ S`
-(`LinearMap.dualSubmodule_span_of_isLocalization`); this holds for `σ = id`, and for an involution
-of `R` stabilizing `S`, such as the conjugation of a quadratic extension and the complement of a
-prime ideal stable under it. With localization at a prime `𝔭` this is how statements about lattices
-over a Dedekind domain `R` pass to the discrete valuation ring `R_𝔭`: taking `Rₛ`-spans also
-commutes with intersecting with a `K`-subspace
-(`Submodule.span_inf_restrictScalars_of_isLocalization`) and with `K`-linear images (Mathlib's
-`Submodule.map_span`), and the `Rₛ`-span of a full lattice is a full lattice
-(`Submodule.isFullLattice_span_of_isFractionRing`). Consequently a hypothesis
-`a (M ∩ Z) ⊆ M^∨` on an `R`-submodule `M` passes to its localization
-(`LinearMap.smul_mem_dualSubmodule_span_of_isLocalization`, which needs only the inclusion below),
-which is the form in which `LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le` uses it
-over `R_𝔭`.
+for every finitely generated $`N`, provided every $`s \in S` is $`\sigma(s')` for some $`s' \in S`
+({forward}`LinearMap.dualSubmodule_span_of_isLocalization`); this holds for $`\sigma = id`, and for
+an involution of $`R` stabilizing $`S`, such as the conjugation of a quadratic extension and the
+complement of a prime ideal stable under it. With localization at a prime $`\mathfrak{p}` this is
+how statements about lattices over a Dedekind domain $`R` pass to the discrete valuation ring
+$`R_{\mathfrak{p}}`: taking $`R_s`-spans also commutes with intersecting with a $`K`-subspace
+({name}`Submodule.span_inf_restrictScalars_of_isLocalization`) and with $`K`-linear images
+(Mathlib's {name}`Submodule.map_span`), and the $`R_s`-span of a full lattice is a full lattice
+({name (scope := "TauCeti.Algebra.Module.Lattice.BaseChange")}`Submodule.isFullLattice_span_of_isFractionRing`).
+Consequently a hypothesis $`a (M \cap Z) \subseteq M^\vee` on an $`R`-submodule $`M` passes to its
+localization ({forward}`LinearMap.smul_mem_dualSubmodule_span_of_isLocalization`, which needs only
+the inclusion below), which is the form in which
+{name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.Dual.Projection.Length")}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`
+uses it over $`R_{\mathfrak{p}}`.
 
-The inclusion `Rₛ (N^∨) ⊆ (Rₛ N)^∨` holds for every `N`. For the converse, a vector `x` of
-`(Rₛ N)^∨` has `B x yᵢ = rᵢ / sᵢ` on generators `yᵢ` of `N`; with `s = ∏ sᵢ = σ(s')` the vector
-`s' x` lies in `N^∨`, so `x = s'⁻¹ (s' x)` lies in `Rₛ (N^∨)`.
+The inclusion $`R_s (N^\vee) \subseteq (R_s N)^\vee` holds for every $`N`. For the converse, a
+vector $`x` of $`(R_s N)^\vee` has $`B x y_i = r_i / s_i` on generators $`y_i` of $`N`; with
+$`s = \prod s_i = \sigma(s')` the vector $`s' x` lies in $`N^\vee`, so $`x = s'^{-1} (s' x)` lies in
+$`R_s (N^\vee)`.
 
 ## Main statements
 
-* `LinearMap.span_dualSubmodule_le_dualSubmodule_span`: `Rₛ (N^∨) ⊆ (Rₛ N)^∨`.
-* `LinearMap.dualSubmodule_span_of_isLocalization`: `(Rₛ N)^∨ = Rₛ (N^∨)` for finitely generated
-  `N`.
-* `LinearMap.smul_mem_dualSubmodule_span_of_isLocalization`: `a (M ∩ Z) ⊆ M^∨` implies
-  `a (Rₛ M ∩ Z) ⊆ (Rₛ M)^∨`.
+* {forward}`LinearMap.span_dualSubmodule_le_dualSubmodule_span`:
+  $`R_s (N^\vee) \subseteq (R_s N)^\vee`.
+* {forward}`LinearMap.dualSubmodule_span_of_isLocalization`: $`(R_s N)^\vee = R_s (N^\vee)` for
+  finitely generated $`N`.
+* {forward}`LinearMap.smul_mem_dualSubmodule_span_of_isLocalization`:
+  $`a (M \cap Z) \subseteq M^\vee` implies $`a (R_s M \cap Z) \subseteq (R_s M)^\vee`.
 -/
 
 public section
@@ -63,7 +69,8 @@ variable {σ : K →+* K} (B : V →ₛₗ[σ] V →ₗ[K] K)
   (hσₛ : ∀ r : Rₛ, σ (algebraMap Rₛ K r) ∈ (1 : Submodule Rₛ K))
 
 omit [IsScalarTower R Rₛ V] in
-/-- The `Rₛ`-span of the dual of an `R`-submodule `N` lies in the dual of the `Rₛ`-span of `N`. -/
+/-- The {lean}`Rₛ`-span of the dual of an {lean}`R`-submodule {lean}`N` lies in the dual of the
+{lean}`Rₛ`-span of {lean}`N`. -/
 theorem span_dualSubmodule_le_dualSubmodule_span (N : Submodule R V) :
     Submodule.span Rₛ (B.dualSubmodule hσ N : Set V) ≤
       B.dualSubmodule hσₛ (Submodule.span Rₛ (N : Set V)) := by
@@ -81,9 +88,10 @@ theorem span_dualSubmodule_le_dualSubmodule_span (N : Submodule R V) :
     obtain ⟨b, hb⟩ := Submodule.mem_one.1 hy
     exact Submodule.mem_one.2 ⟨a * b, by rw [map_mul, hb]⟩
 
-/-- **Duals commute with localization.** For a finitely generated `R`-submodule `N`, the dual of
-the `Rₛ`-span of `N` is the `Rₛ`-span of the dual of `N`, provided every `s ∈ S` is `σ(s')` for some
-`s' ∈ S` (automatic for `σ = id`, and for an involution stabilizing `S`). -/
+/-- *Duals commute with localization.* For a finitely generated {lean}`R`-submodule {lean}`N`, the
+dual of the {lean}`Rₛ`-span of {lean}`N` is the {lean}`Rₛ`-span of the dual of {lean}`N`, provided
+every $`s \in S` is $`\sigma(s')` for some $`s' \in S` (automatic for $`\sigma = id`, and for an
+involution stabilizing {lean}`S`). -/
 theorem dualSubmodule_span_of_isLocalization (S : Submonoid R) [IsLocalization S Rₛ]
     (hS : ∀ s ∈ S, ∃ s' ∈ S, σ (algebraMap R K s') = algebraMap R K s) {N : Submodule R V}
     (hN : N.FG) :
@@ -106,10 +114,12 @@ theorem dualSubmodule_span_of_isLocalization (S : Submonoid R) [IsLocalization S
     smul_eq_mul, hσr', ← Algebra.smul_def]
   exact hrN _ ⟨y, hy, rfl⟩
 
-/-- **Passing an integrality hypothesis to the localization.** If `a (M ∩ Z) ⊆ M^∨` for an
-`R`-submodule `M`, a `K`-subspace `Z` and `a ∈ R`, then the same holds for the `Rₛ`-span of `M`:
-`a (Rₛ M ∩ Z) ⊆ (Rₛ M)^∨`. This is the hypothesis of
-`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le` for the localized lattice. -/
+/-- *Passing an integrality hypothesis to the localization.* If $`a (M \cap Z) \subseteq M^\vee` for
+an {lean}`R`-submodule {lean}`M`, a {lean}`K`-subspace {lean}`Z` and $`a \in R`, then the same holds
+for the {lean}`Rₛ`-span of {lean}`M`: $`a (R_s M \cap Z) \subseteq (R_s M)^\vee`. This is the
+hypothesis of
+{name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.Dual.Projection.Length")}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`
+for the localized lattice. -/
 theorem smul_mem_dualSubmodule_span_of_isLocalization (S : Submonoid R) [IsLocalization S Rₛ]
     {M : Submodule R V} {Z : Submodule K V} {a : R}
     (haM : ∀ z ∈ Z, z ∈ M → a • z ∈ B.dualSubmodule hσ M) {z : V} (hzZ : z ∈ Z)

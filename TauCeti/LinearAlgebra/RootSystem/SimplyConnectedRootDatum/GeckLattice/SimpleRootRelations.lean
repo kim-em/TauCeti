@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLatt
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting simple-root subgroups of the Geck carrier
@@ -25,15 +28,16 @@ nonorthogonal roots require the higher root-string formulas.
 
 ## Main results
 
-* `TauCeti.DynkinType.commute_geckSimpleRaisingPoints` and its lowering and mixed-sign variants
-  give the relations in the represented matrix group.
-* `TauCeti.DynkinType.commute_geckSimpleRaisingSchemePoints` and its lowering and mixed-sign
-  variants give the same relations for the root-subgroup morphisms of the Geck group scheme.
+* {forward}`TauCeti.DynkinType.commute_geckSimpleRaisingPoints` and its lowering and mixed-sign
+  variants give the relations in the represented matrix group.
+* {forward}`TauCeti.DynkinType.commute_geckSimpleRaisingSchemePoints` and its lowering and
+  mixed-sign variants give the same relations for the root-subgroup morphisms of the Geck group
+  scheme.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §5.2.
 -/
 
 public section

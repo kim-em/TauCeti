@@ -10,6 +10,9 @@ import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Data.Int.MulEqTwo
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.ForkedDoubleEdge
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.TwoDoubleEdges
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite-type component with a double edge has no branch vertex
@@ -18,31 +21,32 @@ The double-edge branch of the Cartan--Killing classification is already classifi
 diagram is known to be a path.  This file supplies the missing global extraction: a connected
 finite-type diagram containing a double edge has maximum degree two.
 
-Suppose instead that `c` has degree three.  Follow the unique path from `c` to the farther endpoint
-of the double edge and retain two unused neighbours of `c`.  These vertices have the shape of the
-affine diagram `B̃ₗ`, or its transpose according to the orientation of the double edge.  The
-selected principal submatrix need not equal the affine Cartan matrix: intervening edges might
-still be multiple.  What is enough, and avoids assuming their uniqueness, is that it is entrywise
-at most the affine matrix.  The positive comark vector `TauCeti.affineBComark` is therefore
-subdominant for the selected matrix, contradicting finite type.
+Suppose instead that $`c` has degree three. Follow the unique path from $`c` to the farther endpoint
+of the double edge and retain two unused neighbours of $`c`. These vertices have the shape of the
+affine diagram $`\tilde{B}_l`, or its transpose according to the orientation of the double edge. The
+selected principal submatrix need not equal the affine Cartan matrix: intervening edges might still
+be multiple. What is enough, and avoids assuming their uniqueness, is that it is entrywise at most
+the affine matrix. The positive comark vector {name}`TauCeti.affineBComark` is therefore subdominant
+for the selected matrix, contradicting finite type.
 
 Combining the degree bound with the existing branchless theorem gives the unrestricted
-classification of the double-edge case into the `B`, `C`, and `F₄` shapes.
+classification of the double-edge case into the $`B`, $`C`, and $`F_4` shapes.
 
 ## Main results
 
-* `TauCeti.IsFiniteType.degree_le_two_of_reachable_of_apply_mul_apply_eq_two`: a finite-type
-  component containing a double edge has no branch vertex.
-* `TauCeti.IsFiniteType.degree_le_two_of_apply_mul_apply_eq_two`: the connected specialization.
-* `TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_of_apply_mul_apply_eq_two`:
-  the component is a double-edge chain of type `B`, `C`, or `F₄`.
+* {forward}`TauCeti.IsFiniteType.degree_le_two_of_reachable_of_apply_mul_apply_eq_two`: a
+  finite-type component containing a double edge has no branch vertex.
+* {forward}`TauCeti.IsFiniteType.degree_le_two_of_apply_mul_apply_eq_two`: the connected
+  specialization.
+* {forward}`TauCeti.IsFiniteType.exists_equiv_forall_eq_doubleEdgeCartanMatrix_of_apply_mul_apply_eq_two`:
+  the component is a double-edge chain of type $`B`, $`C`, or $`F_4`.
 
 ## References
 
 This is the multiple-edge extraction step in the classification of finite-type Cartan matrices.
 The affine-diagram exclusion is the
-argument in J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section
-11.4, and N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI, Section 4.
+argument in J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section
+11.4, and N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI, Section 4.
 -/
 
 public section
@@ -56,14 +60,14 @@ namespace IsFiniteType
 variable {B : Type*} [DecidableEq B] {A : Matrix B B ℤ}
 
 omit [DecidableEq B] in
-/-- Along an edge of a finite-type diagram, the corresponding Cartan entry is at most `-1`. -/
+/-- Along an edge of a finite-type diagram, the corresponding Cartan entry is at most $`-1`. -/
 private lemma apply_le_neg_one_of_adj (h : IsFiniteType A) {i j : B}
     (hij : (diagramGraph A).Adj i j) : A i j ≤ -1 := by
   have hij' := h.diagramGraph_adj_iff.mp hij
   have hle := h.isGeneralizedCartan.offDiag_nonpos _ _ hij'.1
   omega
 
-/-- Add an off-path vertex to a path, using `none` for the extra vertex. -/
+/-- Add an off-path vertex to a path, using {name}`none` for the extra vertex. -/
 private def forkedPathEmbedding {u v x : B} {n : ℕ} (r : (diagramGraph A).Walk u v) :
     Option (Fin (n + 3)) → B
   | none => x
@@ -93,7 +97,8 @@ private lemma forkedPathEmbedding_injective {u v x : B} {n : ℕ}
       (by simpa only [Set.mem_Iic, hlen] using hj') hij
 
 omit [DecidableEq B] in
-/-- A forked path ending in an oriented double edge is bounded above by the affine `B` matrix. -/
+/-- A forked path ending in an oriented double edge is bounded above by the affine {lean}`B` matrix.
+-/
 private lemma submatrix_forkedPath_le_affineBCartanMatrix
     (h : IsFiniteType A) {u v x : B} {n : ℕ} {r : (diagramGraph A).Walk u v}
     (hr : r.IsPath) (hlen : r.length = n + 2) (hx : x ∉ r.support)
@@ -165,9 +170,10 @@ private lemma false_of_forkedPath_of_apply_eq_neg_two
   exact (affineBComark_pos n none).ne' (congrFun hzero none)
 
 omit [DecidableEq B] in
-/-- At a branch vertex `c` of the diagram, a path `q` from `c` of length `n + 1` extends, by a
-neighbour of `c` off `q`, to a path `r` of length `n + 2`; a further neighbour `x` of `c` is off
-`r` and adjacent to its second vertex, and `q` is the tail of `r`. -/
+/-- At a branch vertex {lean}`c` of the diagram, a path {lean}`q` from {lean}`c` of length $`n + 1`
+extends, by a neighbour of {lean}`c` off {lean}`q`, to a path $`r` of length $`n + 2`; a further
+neighbour $`x` of {lean}`c` is off $`r` and adjacent to its second vertex, and {lean}`q` is the tail
+of $`r`. -/
 private lemma exists_forkedPath_of_three_le_degree
     (h : IsFiniteType A) {c far : B} [Fintype ((diagramGraph A).neighborSet c)]
     (hc : 3 ≤ (diagramGraph A).degree c)
@@ -193,9 +199,10 @@ private lemma exists_forkedPath_of_three_le_degree
   exact ⟨unusedVertex 0, unusedVertex 1, r, hr, hrlen, hxoff, hx1, fun k ↦ by simp [r]⟩
 
 omit [DecidableEq B] in
-/-- A branch vertex and a directed double edge produce a forbidden affine dominated submatrix.
-The double edge from `near` to `far` points away from `c`; it is an edge of the diagram, and
-reachable from `c`, because `far` is one step farther from `c` than `near`. -/
+/-- A branch vertex and a directed double edge produce a forbidden affine dominated submatrix. The
+double edge from {lean}`near` to {lean}`far` points away from {lean}`c`; it is an edge of the
+diagram, and reachable from {lean}`c`, because {lean}`far` is one step farther from {lean}`c` than
+{lean}`near`. -/
 private lemma false_of_three_le_degree_of_dist_eq_add_one_of_apply_eq_neg_two
     (h : IsFiniteType A) {c near far : B} [Fintype ((diagramGraph A).neighborSet c)]
     (hc : 3 ≤ (diagramGraph A).degree c)
@@ -231,7 +238,7 @@ private lemma false_of_three_le_degree_of_dist_eq_add_one_of_apply_eq_neg_two
     exact hnfEntry
   exact false_of_forkedPath_of_apply_eq_neg_two h hr hrlen hxoff hx1 hlast
 
-/-- **A finite-type component containing a double edge has maximum degree two.**
+/-- *A finite-type component containing a double edge has maximum degree two.*
 
 Every vertex reachable from the double edge has degree at most two. -/
 theorem degree_le_two_of_reachable_of_apply_mul_apply_eq_two [Fintype B] (h : IsFiniteType A)
@@ -266,7 +273,7 @@ theorem degree_le_two_of_reachable_of_apply_mul_apply_eq_two [Fintype B] (h : Is
     · exact false_of_three_le_degree_of_dist_eq_add_one_of_apply_eq_neg_two
         (c := c) (near := u) (far := v) h hc hdist huvEntry
 
-/-- **A connected finite-type diagram containing a double edge has maximum degree two.**
+/-- *A connected finite-type diagram containing a double edge has maximum degree two.*
 
 Thus the component has no branch vertex.  This is the extraction step that makes the branchless
 double-edge classification apply without an extra shape hypothesis. -/
@@ -276,9 +283,9 @@ theorem degree_le_two_of_apply_mul_apply_eq_two [Fintype B] (h : IsFiniteType A)
   h.degree_le_two_of_reachable_of_apply_mul_apply_eq_two (hconn c u) huv
 
 omit [DecidableEq B] in
-/-- **Classification of the double-edge case.** A connected finite-type diagram containing a
-double edge reindexes to two nonempty chains of one of the admissible shapes: type `C` (the second
-chain is a singleton), type `B` (the first is a singleton), or type `F₄` (both have two vertices).
+/-- *Classification of the double-edge case.* A connected finite-type diagram containing a double
+edge reindexes to two nonempty chains of one of the admissible shapes: type $`C` (the second chain
+is a singleton), type {lean}`B` (the first is a singleton), or type $`F_4` (both have two vertices).
 -/
 theorem exists_equiv_forall_eq_doubleEdgeCartanMatrix_of_apply_mul_apply_eq_two
     (h : IsFiniteType A) (hconn : (diagramGraph A).Preconnected)

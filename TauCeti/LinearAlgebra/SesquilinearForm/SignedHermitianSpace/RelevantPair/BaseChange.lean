@@ -8,45 +8,48 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.BaseChange
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.RelevantPair.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of relevant pairs
 
-Let `K → K'` be a map of commutative rings carrying compatible involutions `σ` of `K` and `σ'` of
-`K'`, and let `i : W → V` make `(W, V)` a relevant pair of hermitian spaces over `K`, of
-codimension `2 r + 1`. Extending scalars gives the embedding `1 ⊗ i : K' ⊗[K] W → K' ⊗[K] V` of
-the base-changed hermitian spaces (`TauCeti.SignedHermitianSpace.baseChange`). When `K` is a
-field, this is again a relevant pair of codimension `2 r + 1`, for any commutative `K`-algebra
-`K'` with a compatible involution.
+Let $`K \to K'` be a map of commutative rings carrying compatible involutions $`\sigma` of $`K` and
+$`\sigma'` of $`K'`, and let $`i : W \to V` make $`(W, V)` a relevant pair of hermitian spaces over
+$`K`, of codimension $`2 r + 1`. Extending scalars gives the embedding
+$`1 \otimes i : K' \otimes_{K} W \to K' \otimes_{K} V` of the base-changed hermitian spaces
+({name}`TauCeti.SignedHermitianSpace.baseChange`). When $`K` is a field, this is again a relevant
+pair of codimension $`2 r + 1`, for any commutative $`K`-algebra $`K'` with a compatible involution.
 
-The proof goes through frames, which base change whenever `K` is artinian and the spaces are
-finite free. A frame `x`, `y`, `e` of `i` base changes to the frame
-`1 ⊗ x`, `1 ⊗ y`, `1 ⊗ e` of `1 ⊗ i`, whose line vector has norm the image of `h e e`; so the
-relevant complement `H^r ⊥ ⟨a⟩` of `i` becomes the relevant complement `H^r ⊥ ⟨a⟩` of `1 ⊗ i`,
-with `a` read in `K'`. In particular the orthogonal complement of the base-changed image is the
-base change of the orthogonal complement.
+The proof goes through frames, which base change whenever $`K` is artinian and the spaces are finite
+free. A frame $`x`, $`y`, $`e` of $`i` base changes to the frame $`1 \otimes x`, $`1 \otimes y`,
+$`1 \otimes e` of $`1 \otimes i`, whose line vector has norm the image of $`h(e, e)`; so the
+relevant complement $`H^r \bot \langle a\rangle` of $`i` becomes the relevant complement
+$`H^r \bot \langle a\rangle` of $`1 \otimes i`, with $`a` read in $`K'`. In particular the
+orthogonal complement of the base-changed image is the base change of the orthogonal complement.
 
-The ring `K'` need not be a field. For a quadratic field extension `E/F` and a field extension
-`F'/F` splitting `E`, the algebra `K' = E ⊗_F F'` is `F' × F'` with the involution exchanging the
-factors, and `K' ⊗[E] V = F' ⊗_F V`: this is the base change of a unitary relevant pair to the
-split, general linear, case.
+The ring $`K'` need not be a field. For a quadratic field extension $`E/F` and a field extension
+$`F'/F` splitting $`E`, the algebra $`K' = E \otimes_F F'` is $`F' \times F'` with the involution
+exchanging the factors, and $`K' \otimes_{E} V = F' \otimes_F V`: this is the base change of a
+unitary relevant pair to the split, general linear, case.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.RelevantFrame.baseChange`: the base change `1 ⊗ x`, `1 ⊗ y`,
-  `1 ⊗ e` of a frame.
+* {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.baseChange`: the base change $`1 \otimes x`,
+  $`1 \otimes y`, $`1 \otimes e` of a frame.
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.range_relevantComplementMap_one_tmul`: the span of `1 ⊗ x`,
-  `1 ⊗ y`, `1 ⊗ e` is the base change of the span of `x`, `y`, `e`.
-* `TauCeti.SignedHermitianSpace.RelevantFrame.baseChange_map`: base change commutes with the
-  transport of frames along isometries.
-* `TauCeti.SignedHermitianSpace.RelevantFrame.orthogonalBilin_range_baseChange`,
-  `TauCeti.SignedHermitianSpace.IsRelevantPair.orthogonalBilin_range_baseChange`: the
-  orthogonal complement of `(1 ⊗ i) (K' ⊗ W)` is the base change of `(i W)ᗮ`.
-* `TauCeti.SignedHermitianSpace.IsRelevantPair.baseChange`: over a field, base change preserves
-  relevance.
+* {forward}`TauCeti.SignedHermitianSpace.range_relevantComplementMap_one_tmul`: the span of
+  $`1 \otimes x`, $`1 \otimes y`, $`1 \otimes e` is the base change of the span of $`x`, $`y`, $`e`.
+* {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.baseChange_map`: base change commutes with
+  the transport of frames along isometries.
+* {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.orthogonalBilin_range_baseChange`,
+  {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair.orthogonalBilin_range_baseChange`: the
+  orthogonal complement of $`(1 \otimes i) (K' \otimes W)` is the base change of $`i(W)^{\perp}`.
+* {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair.baseChange`: over a field, base change
+  preserves relevance.
 
 ## References
 
@@ -68,8 +71,8 @@ section CommRing
 variable {K K' V : Type*} [CommRing K] [CommRing K'] [Algebra K K'] [AddCommGroup V] [Module K V]
 
 variable (K') in
-/-- The span of the vectors `1 ⊗ xⱼ`, `1 ⊗ yⱼ`, `1 ⊗ e` of `K' ⊗[K] V` is the base change of the
-span of `xⱼ`, `yⱼ`, `e`. -/
+/-- The span of the vectors $`1 \otimes x_j`, $`1 \otimes y_j`, $`1 \otimes e` of
+$`K' \otimes_{K} V` is the base change of the span of $`x_j`, $`y_j`, {lean}`e`. -/
 theorem range_relevantComplementMap_one_tmul {r : ℕ} (x y : Fin r → V) (e : V) :
     LinearMap.range (relevantComplementMap K' (fun j ↦ (1 : K') ⊗ₜ[K] x j)
       (fun j ↦ (1 : K') ⊗ₜ[K] y j) ((1 : K') ⊗ₜ[K] e)) =
@@ -84,7 +87,8 @@ variable {W W' V' : Type*} [IsArtinianRing K] {σ : K →+* K} {σ' : K' →+* K
   {HW : SignedHermitianSpace K W σ 1} {HV : SignedHermitianSpace K V σ 1} {i : W →ₗ[K] V}
 
 include hσ in
-/-- If `v` is orthogonal to `i W`, then `1 ⊗ v` is orthogonal to `(1 ⊗ i) (K' ⊗ W)`. -/
+/-- If {lean}`v` is orthogonal to $`i(W)`, then $`1 \otimes v` is orthogonal to
+$`(1 \otimes i) (K' \otimes W)`. -/
 private theorem baseChange_form_baseChange_one_tmul {v : V} (hv : ∀ w, HV.form (i w) v = 0)
     (u : K' ⊗[K] W) : (HV.baseChange K' σ' hσ).form (i.baseChange K' u) (1 ⊗ₜ v) = 0 := by
   induction u using TensorProduct.inductionOn with
@@ -96,10 +100,11 @@ namespace RelevantFrame
 variable [Module.Free K W] [Module.Finite K W] {r : ℕ} (f : RelevantFrame HW HV i r)
 
 variable (K' σ') in
-/-- **Base change of frames.** A frame `x`, `y`, `e` of a relevant pair `i : W → V` gives the frame
-`1 ⊗ x`, `1 ⊗ y`, `1 ⊗ e` of the base-changed pair `1 ⊗ i : K' ⊗[K] W → K' ⊗[K] V`. The line vector
-`1 ⊗ e` has norm the image of `h e e`, so the complement `H^r ⊥ ⟨h e e⟩` of the frame becomes the
-complement `H^r ⊥ ⟨h e e⟩` over `K'`. -/
+/-- *Base change of frames.* A frame {name}`x`, {name}`y`, {name}`e` of a relevant pair
+$`i : W \to V` gives the frame $`1 \otimes x`, $`1 \otimes y`, $`1 \otimes e` of the base-changed
+pair $`1 \otimes i : K' \otimes_{K} W \to K' \otimes_{K} V`. The line vector $`1 \otimes e` has norm
+the image of $`h(e, e)`, so the complement $`H^r \bot \langle h e e\rangle` of the frame becomes the
+complement $`H^r \bot \langle h e e\rangle` over {lean}`K'`. -/
 noncomputable def baseChange :
     RelevantFrame (HW.baseChange K' σ' hσ) (HV.baseChange K' σ' hσ) (i.baseChange K') r where
   x j := 1 ⊗ₜ f.x j
@@ -122,25 +127,25 @@ noncomputable def baseChange :
     rw [LinearMap.range_baseChange, range_relevantComplementMap_one_tmul,
       ← Submodule.baseChange_sup, f.sup_eq_top, Submodule.baseChange_top]
 
-/-- The base-changed frame has hyperbolic vectors `1 ⊗ xⱼ`. -/
+/-- The base-changed frame has hyperbolic vectors $`1 \otimes x_j`. -/
 @[simp]
 theorem baseChange_x (j : Fin r) : (f.baseChange K' σ' hσ).x j = 1 ⊗ₜ f.x j :=
   (rfl)
 
-/-- The base-changed frame has dual hyperbolic vectors `1 ⊗ yⱼ`. -/
+/-- The base-changed frame has dual hyperbolic vectors $`1 \otimes y_j`. -/
 @[simp]
 theorem baseChange_y (j : Fin r) : (f.baseChange K' σ' hσ).y j = 1 ⊗ₜ f.y j :=
   (rfl)
 
-/-- The base-changed frame has line vector `1 ⊗ e`. -/
+/-- The base-changed frame has line vector $`1 \otimes e`. -/
 @[simp]
 theorem baseChange_e : (f.baseChange K' σ' hσ).e = 1 ⊗ₜ f.e :=
   (rfl)
 
 include f in
-/-- **Base change of the orthogonal complement.** For a framed relevant pair `i : W → V`, the
-orthogonal complement of the base-changed image `(1 ⊗ i) (K' ⊗[K] W)` is the base change of the
-orthogonal complement `(i W)ᗮ`. -/
+/-- *Base change of the orthogonal complement.* For a framed relevant pair $`i : W \to V`, the
+orthogonal complement of the base-changed image $`(1 \otimes i) (K' \otimes_{K} W)` is the base
+change of the orthogonal complement $`i(W)^{\perp}`. -/
 theorem orthogonalBilin_range_baseChange :
     (LinearMap.range (i.baseChange K')).orthogonalBilin (HV.baseChange K' σ' hσ).form =
       ((LinearMap.range i).orthogonalBilin HV.form).baseChange K' := by
@@ -151,9 +156,9 @@ variable [AddCommGroup W'] [Module K W'] [Module.Free K W'] [Module.Finite K W']
   [AddCommGroup V'] [Module K V'] [Module.Free K V'] [Module.Finite K V']
   {HW' : SignedHermitianSpace K W' σ 1} {HV' : SignedHermitianSpace K V' σ 1} {i' : W' →ₗ[K] V'}
 
-/-- **Base change commutes with transport.** Base changing the transport of a frame along
-isometries `φ`, `ψ` intertwining `i` and `i'` gives the transport of the base-changed frame along
-the base-changed isometries `1 ⊗ φ`, `1 ⊗ ψ`. -/
+/-- *Base change commutes with transport.* Base changing the transport of a frame along isometries
+{lean}`φ`, {lean}`ψ` intertwining {lean}`i` and {lean}`i'` gives the transport of the base-changed
+frame along the base-changed isometries $`1 \otimes \varphi`, $`1 \otimes \psi`. -/
 theorem baseChange_map (φ : IsometryEquiv HW HW') (ψ : IsometryEquiv HV HV')
     (hi : ∀ w, ψ (i w) = i' (φ w)) :
     (f.map φ ψ hi).baseChange K' σ' hσ =
@@ -177,16 +182,18 @@ variable {K K' W V : Type*} [Field K] [CommRing K'] [Algebra K K'] {σ : K →+*
   {HW : SignedHermitianSpace K W σ 1} {HV : SignedHermitianSpace K V σ 1} {i : W →ₗ[K] V}
   {r : ℕ}
 
-/-- **Base change of relevant pairs.** Over a field `K`, if `i : W → V` makes `(W, V)` a relevant
-pair of codimension `2 r + 1`, then so does `1 ⊗ i : K' ⊗[K] W → K' ⊗[K] V` for the base-changed
-hermitian spaces over any `K`-algebra `K'` with a compatible involution. -/
+/-- *Base change of relevant pairs.* Over a field {lean}`K`, if $`i : W \to V` makes $`(W, V)` a
+relevant pair of codimension $`2 r + 1`, then so does
+$`1 \otimes i : K' \otimes_{K} W \to K' \otimes_{K} V` for the base-changed hermitian spaces over
+any {lean}`K`-algebra {lean}`K'` with a compatible involution. -/
 theorem IsRelevantPair.baseChange (h : IsRelevantPair HW HV i r) :
     IsRelevantPair (HW.baseChange K' σ' hσ) (HV.baseChange K' σ' hσ) (i.baseChange K') r :=
   (h.nonempty_relevantFrame.some.baseChange K' σ' hσ).isRelevantPair
 
-/-- **Base change of the orthogonal complement.** Over a field `K`, for a relevant pair
-`i : W → V`, the orthogonal complement of the base-changed image `(1 ⊗ i) (K' ⊗[K] W)` is the base
-change of the orthogonal complement `(i W)ᗮ`. -/
+/-- *Base change of the orthogonal complement.* Over a field {lean}`K`, for a relevant pair
+$`i : W \to V`, the orthogonal complement of the base-changed image
+$`(1 \otimes i) (K' \otimes_{K} W)` is the base change of the orthogonal complement $`i(W)^{\perp}`.
+-/
 theorem IsRelevantPair.orthogonalBilin_range_baseChange (h : IsRelevantPair HW HV i r) :
     (LinearMap.range (i.baseChange K')).orthogonalBilin (HV.baseChange K' σ' hσ).form =
       ((LinearMap.range i).orthogonalBilin HV.form).baseChange K' :=

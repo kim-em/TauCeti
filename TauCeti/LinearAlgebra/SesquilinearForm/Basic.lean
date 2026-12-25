@@ -8,49 +8,56 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Star
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry, alternating properties, and diagonal vanishing of sesquilinear maps
 
-Mathlib's `LinearMap.IsAlt.neg` says that an alternating sesquilinear map `ω` is skew-symmetric:
-`-ω x y = ω y x`. Conversely, skew symmetry at `y = x` gives `ω x x + ω x x = 0`, so a
-skew-symmetric map is alternating as soon as doubling is injective on its values. Nothing else is
-asked of the scalars or of the values, so this holds over commutative semirings and for values in
-any module that is an additive group. It is a module-valued, semiring form of the reverse
-direction of `LinearMap.isAlt_iff_eq_neg_flip`, which is stated for scalar-valued forms over a
-`CharZero` integral domain.
+Mathlib's {name}`LinearMap.IsAlt.neg` says that an alternating sesquilinear map $`\omega` is
+skew-symmetric: $`-\omega x y = \omega y x`. Conversely, skew symmetry at $`y = x` gives
+$`\omega x x + \omega x x = 0`, so a skew-symmetric map is alternating as soon as doubling is
+injective on its values. Nothing else is asked of the scalars or of the values, so this holds over
+commutative semirings and for values in any module that is an additive group. It is a module-valued,
+semiring form of the reverse direction of {name}`LinearMap.isAlt_iff_eq_neg_flip`, which is stated
+for scalar-valued forms over a {name}`CharZero` integral domain.
 
-For a star-sesquilinear form `a : V →ₗ⋆[R] V →ₗ[R] R` over a commutative star semiring, Mathlib's
-`LinearMap.IsSymm` (`∀ u v, starRingEnd R (a u v) = a v u`) is equivalent to the Hermitian
-identity `∀ u v, a u v = star (a v u)` (`LinearMap.isSymm_iff_eq_star`).
+For a star-sesquilinear form $`a`, a map from $`V` to $`R`-linear maps $`V \to R` that is
+star-semilinear in its first argument over a commutative star semiring, Mathlib's
+{name}`LinearMap.IsSymm` ($`\forall u, v,\ \operatorname{starRingEnd}_R(a(u, v)) = a(v, u)`) is
+equivalent to the Hermitian identity $`\forall u, v,\ a(u, v) = \operatorname{star}(a(v, u))`
+({forward}`LinearMap.isSymm_iff_eq_star`).
 
-A sesquilinear form `B` with `B x x = 0` for every `x` is skew-symmetric. If moreover the
-involution `σ` moves some `z` with `z - σ z` cancellable, then `B` is zero: the skew symmetry for
-`x` and `z • y` gives `(z - σ z) B x y = 0`. This needs no hypothesis on `2`, so in characteristic
-two it replaces polarization.
+A sesquilinear form $`B` with $`B(x, x) = 0` for every $`x` is skew-symmetric. If moreover the
+involution $`\sigma` moves some $`z` with $`z - \sigma z` cancellable, then $`B` is zero: the skew
+symmetry for $`x` and $`z \cdot y` gives $`(z - \sigma z) B x y = 0`. This needs no hypothesis on
+$`2`, so in characteristic two it replaces polarization.
 
-A nonzero `σ`-Hermitian form over a commutative semiring without zero divisors forces `σ` to be
-involutive: `σ (σ (B x y)) = B x y` for all `x` and `y`, and scaling `y` by `a` cancels a nonzero
-value `B x y`.
+A nonzero $`\sigma`-Hermitian form over a commutative semiring without zero divisors forces
+$`\sigma` to be involutive: $`\sigma(\sigma(B(x, y))) = B(x, y)` for all $`x` and $`y`, and scaling
+$`y` by $`a` cancels a nonzero value $`B(x, y)`.
 
 ## Main results
 
-* `LinearMap.isSymm_iff_eq_star`: `a.IsSymm` holds if and only if `∀ u v, a u v = star (a v u)`.
-* `LinearMap.IsAlt.of_neg_eq_flip`: a skew-symmetric sesquilinear map is alternating when doubling
-  is injective on its values.
-* `LinearMap.IsSymm.involutive_of_ne_zero`: a nonzero `σ`-Hermitian form forces `σ` to be
-  involutive.
-* `LinearMap.eq_zero_of_forall_apply_self_eq_zero`: over a commutative ring with an involution
-  moving some `z` with `z - σ z` cancellable, a sesquilinear form vanishing on the diagonal is
-  zero.
+* {forward}`LinearMap.isSymm_iff_eq_star`: {name}`LinearMap.IsSymm` of $`a` holds if and only if
+  $`\forall u, v,\ a(u, v) = \operatorname{star}(a(v, u))`.
+* {forward}`LinearMap.IsAlt.of_neg_eq_flip`: a skew-symmetric sesquilinear map is alternating when
+  doubling is injective on its values.
+* {forward}`LinearMap.IsSymm.involutive_of_ne_zero`: a nonzero $`\sigma`-Hermitian form forces
+  $`\sigma` to be involutive.
+* {forward}`LinearMap.eq_zero_of_forall_apply_self_eq_zero`: over a commutative ring with an
+  involution moving some $`z` with $`z - \sigma z` cancellable, a sesquilinear form vanishing on the
+  diagonal is zero.
 -/
 
 public section
 
 namespace LinearMap
 
-/-- A sesquilinear form `a : V →ₗ⋆[R] V →ₗ[R] R` is symmetric in Mathlib's `LinearMap.IsSymm`
-sense precisely when `a u v = star (a v u)` for all `u` and `v`. -/
+/-- A sesquilinear form {lean}`a : V →ₗ⋆[R] V →ₗ[R] R` is symmetric in Mathlib's
+{name}`LinearMap.IsSymm` sense precisely when $`a(u, v) = \operatorname{star}(a(v, u))` for all $`u`
+and $`v`. -/
 theorem isSymm_iff_eq_star {R V : Type*} [CommSemiring R] [StarRing R] [AddCommMonoid V]
     [Module R V] {a : V →ₗ⋆[R] V →ₗ[R] R} :
     a.IsSymm ↔ ∀ u v, a u v = star (a v u) := by
@@ -60,9 +67,9 @@ theorem isSymm_iff_eq_star {R V : Type*} [CommSemiring R] [StarRing R] [AddCommM
 
 namespace IsAlt
 
-/-- A skew-symmetric sesquilinear map is alternating when doubling is injective on its values.
-This is the converse of `LinearMap.IsAlt.neg`, and a module-valued, semiring form of the reverse
-direction of `LinearMap.isAlt_iff_eq_neg_flip`. -/
+/-- A skew-symmetric sesquilinear map is alternating when doubling is injective on its values. This
+is the converse of {name}`LinearMap.IsAlt.neg`, and a module-valued, semiring form of the reverse
+direction of {name}`LinearMap.isAlt_iff_eq_neg_flip`. -/
 theorem of_neg_eq_flip {R R₁ M N : Type*} [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M]
     [Module R₁ M] [AddCommGroup N] [Module R N] {I₁ I₂ : R₁ →+* R}
     {ω : M →ₛₗ[I₁] M →ₛₗ[I₂] N} (h2 : IsSMulRegular N (2 : ℕ))
@@ -72,9 +79,10 @@ theorem of_neg_eq_flip {R R₁ M N : Type*} [CommSemiring R] [CommSemiring R₁]
 
 end IsAlt
 
-/-- **A nonzero Hermitian form forces an involution**: if `B` is `σ`-Hermitian and nonzero over a
-commutative semiring without zero divisors, then `σ` is involutive. Indeed `σ (σ (B x y)) = B x y`
-for all `x` and `y`, and for `B u v ≠ 0` the case `y = a • v` gives `σ (σ a) * B u v = a * B u v`.
+/-- *A nonzero Hermitian form forces an involution*: if {lean}`B` is {lean}`σ`-Hermitian and nonzero
+over a commutative semiring without zero divisors, then {lean}`σ` is involutive. Indeed
+$`\sigma(\sigma(B(x, y))) = B(x, y)` for all {lean}`x` and $`y`, and for $`B u v \ne 0` the case
+$`y = a \cdot v` gives $`\sigma(\sigma(a)) \cdot B(u, v) = a \cdot B(u, v)`.
 -/
 theorem IsSymm.involutive_of_ne_zero {R M : Type*} [CommSemiring R] [IsCancelMulZero R]
     [AddCommMonoid M] [Module R M] {σ : R →+* R} {B : M →ₛₗ[σ] M →ₗ[R] R} (hB : B.IsSymm)
@@ -88,9 +96,11 @@ theorem IsSymm.involutive_of_ne_zero {R M : Type*} [CommSemiring R] [IsCancelMul
   rw [map_smul, smul_eq_mul, map_mul, map_mul, h2] at h
   exact mul_right_cancel₀ huv h
 
-/-- **A sesquilinear form vanishing on the diagonal is zero** when the involution moves some `z`
-with `z - σ z` cancellable. Indeed `B y x = -B x y` by `LinearMap.IsAlt.neg`, and the
-same identity for `z • y` gives `(z - σ z) B x y = 0`. This needs no hypothesis on `2`. -/
+/-- *A sesquilinear form vanishing on the diagonal is zero* when the involution moves some {lean}`z`
+with {lean}`z - σ z` cancellable. Indeed {lean}`∀ x y, B y x = -B x y` by
+{name}`LinearMap.IsAlt.neg`, and the same identity for $`z \cdot y` gives
+$`(z - \sigma z) B x y = 0`. This needs no hypothesis on $`2`.
+-/
 theorem eq_zero_of_forall_apply_self_eq_zero {K V : Type*} [CommRing K] [AddCommGroup V]
     [Module K V] {σ : K →+* K} {B : V →ₛₗ[σ] V →ₗ[K] K} {z : K}
     (hz : z - σ z ∈ nonZeroDivisors K) (hB : ∀ x, B x x = 0) : B = 0 := by

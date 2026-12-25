@@ -8,24 +8,30 @@ module
 public import Mathlib.Data.Finset.NoncommProd
 public import Mathlib.LinearAlgebra.RootSystem.Base
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of commuting orthogonal reflections in the Weyl group
 
-Given a finset `s` of pairwise-orthogonal root indices of a root pairing `P`, the simple
-reflections `weylGroup.ofIdx P j` (`j ∈ s`) pairwise commute, so their product
-`RootPairing.orthogonalProd P s hs` in `P.weylGroup` is independent of an ordering of `s`.
+Given a finset $`s` of pairwise-orthogonal root indices of a root pairing $`P`, the simple
+reflections {name}`RootPairing.weylGroup.ofIdx` of $`P` and $`j` ($`j \in s`) pairwise commute, so
+their product {forward}`RootPairing.orthogonalProd` of $`P`, $`s` and $`hs` in
+{name}`RootPairing.weylGroup` of $`P` is independent of an ordering of $`s`.
 
 ## Main definitions and results
 
-* `RootPairing.orthogonalProd`: product in `P.weylGroup` of `weylGroup.ofIdx P j` over `j ∈ s`.
-* `RootPairing.orthogonalProd_smul`, `RootPairing.orthogonalProd_mul_self`, and
-  `RootPairing.orthogonalProd_inv`: weight-space action and involutivity of `orthogonalProd`.
-* `RootPairing.orthogonalProd_comm_aut`: commutation with automorphisms stabilizing `s`.
-* `RootPairing.weylGroupToPerm_orthogonalProd`: the induced permutation of the root indices as a
-  product of reflection permutations.
-* `RootPairing.isPos_weylGroupToPerm_orthogonalProd`: positivity preservation outside
-  `s ⊆ b.support`.
+* {forward}`RootPairing.orthogonalProd`: product in {name}`RootPairing.weylGroup` of $`P` of
+  $`\operatorname{ofIdx}(P, j)` over $`j \in s`.
+* {forward}`RootPairing.orthogonalProd_smul`, {forward}`RootPairing.orthogonalProd_mul_self`, and
+  {forward}`RootPairing.orthogonalProd_inv`: weight-space action and involutivity of
+  {forward (full := RootPairing.orthogonalProd)}`orthogonalProd`.
+* {forward}`RootPairing.orthogonalProd_comm_aut`: commutation with automorphisms stabilizing $`s`.
+* {forward}`RootPairing.weylGroupToPerm_orthogonalProd`: the induced permutation of the root indices
+  as a product of reflection permutations.
+* {forward}`RootPairing.isPos_weylGroupToPerm_orthogonalProd`: positivity preservation outside
+  $`s \subseteq \operatorname{support}(b)`.
 -/
 
 public section
@@ -35,8 +41,8 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N)
 
-/-- The product in `P.weylGroup` of `weylGroup.ofIdx P j` over a finset `s` of pairwise-orthogonal
-root indices. -/
+/-- The product in {lean}`P.weylGroup` of $`\operatorname{ofIdx}(P, j)` over a finset {lean}`s` of
+pairwise-orthogonal root indices. -/
 noncomputable def orthogonalProd (s : Finset ι) (hs : (s : Set ι).Pairwise P.IsOrthogonal) :
     P.weylGroup :=
   s.noncommProd (fun j ↦ weylGroup.ofIdx P j) fun _ hj _ hk hjk ↦
@@ -60,7 +66,7 @@ theorem orthogonalProd_cons {a : ι} {s : Finset ι} (ha : a ∉ s)
       P.orthogonalProd s (hs.mono fun _ h ↦ Finset.mem_cons.mpr (Or.inr h)) :=
   Finset.noncommProd_cons s a (fun j ↦ weylGroup.ofIdx P j) ha _
 
-/-- A product of pairwise-orthogonal reflections subtracts the projections onto `s`
+/-- A product of pairwise-orthogonal reflections subtracts the projections onto {lean}`s`
 independently. -/
 theorem orthogonalProd_smul (s : Finset ι) (hs : (s : Set ι).Pairwise P.IsOrthogonal) (x : M) :
     P.orthogonalProd s hs • x = x - ∑ j ∈ s, P.coroot' j x • P.root j := by
@@ -88,7 +94,8 @@ theorem orthogonalProd_smul (s : Finset ι) (hs : (s : Set ι).Pairwise P.IsOrth
     (P.orthogonalProd s hs)⁻¹ = P.orthogonalProd s hs :=
   inv_eq_of_mul_eq_one_right (P.orthogonalProd_mul_self s hs)
 
-/-- Every automorphism `g` mapping `s` into `s` commutes with `P.orthogonalProd s hs`. -/
+/-- Every automorphism {lean}`g` mapping {lean}`s` into {lean}`s` commutes with
+{lean}`P.orthogonalProd s hs`. -/
 theorem orthogonalProd_comm_aut (s : Finset ι) (hs : (s : Set ι).Pairwise P.IsOrthogonal)
     (g : P.Aut) (hg : ∀ j ∈ s, g.indexEquiv j ∈ s) :
     (P.orthogonalProd s hs : P.Aut) * g = g * (P.orthogonalProd s hs : P.Aut) := by
@@ -107,8 +114,8 @@ theorem orthogonalProd_comm_aut (s : Finset ι) (hs : (s : Set ι).Pairwise P.Is
     rw [P.coroot'_smul g (g.indexEquiv j) x, _root_.Equiv.symm_apply_apply,
       Equiv.root_indexEquiv_eq_smul, ← smul_comm]
 
-/-- The permutation of the root indices induced by `P.orthogonalProd s hs` is the product of the
-reflection permutations `P.reflectionPerm j` over an enumeration of `s`. -/
+/-- The permutation of the root indices induced by {lean}`P.orthogonalProd s hs` is the product of
+the reflection permutations {lean}`P.reflectionPerm` $`j` over an enumeration of {lean}`s`. -/
 theorem weylGroupToPerm_orthogonalProd (s : Finset ι)
     (hs : (s : Set ι).Pairwise P.IsOrthogonal) :
     P.weylGroupToPerm (P.orthogonalProd s hs) = (s.toList.map P.reflectionPerm).prod := by
@@ -120,8 +127,8 @@ theorem weylGroupToPerm_orthogonalProd (s : Finset ι)
   exact congrArg List.prod
     (List.map_congr_left fun j _ ↦ _root_.Equiv.ext (weylGroupToPerm_ofIdx_apply P j))
 
-/-- If `s` consists of pairwise-orthogonal simple roots of `b`, then `P.orthogonalProd s hs`
-keeps every `b`-positive root outside `s` positive. -/
+/-- If {lean}`s` consists of pairwise-orthogonal simple roots of {lean}`b`, then
+{lean}`P.orthogonalProd s hs` keeps every {lean}`b`-positive root outside {lean}`s` positive. -/
 theorem isPos_weylGroupToPerm_orthogonalProd [Finite ι] [CharZero R] [IsDomain R]
     [P.IsCrystallographic] [P.IsReduced] {b : P.Base} {s : Finset ι}
     (hs : (s : Set ι).Pairwise P.IsOrthogonal) (hsub : s ⊆ b.support) {r : ι} (hr : b.IsPos r)

@@ -7,62 +7,68 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.SpinWeight
 import TauCeti.Data.List.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tripled minuscule weight table of type D4
 
-The three eight-dimensional representations of type `D₄`, the natural representation `V(ϖ₁)` and
-the two half-spin representations `V(ϖ₃)` and `V(ϖ₄)`, are minuscule: every pairing of one of
-their weights with a simple coroot is `-1`, `0` or `1`. This file enumerates their twenty-four
-weights in the fundamental-weight basis `Fin 4 → ℤ`, eight per summand, beginning each block at
-its fundamental weight, and records the structure a Chevalley carrier built on this weight family
-needs.
+The three eight-dimensional representations of type $`D_4`, the natural representation
+$`V(\varpi_1)` and the two half-spin representations $`V(\varpi_3)` and $`V(\varpi_4)`, are
+minuscule: every pairing of one of their weights with a simple coroot is $`-1`, $`0` or $`1`. This
+file enumerates their twenty-four weights in the fundamental-weight basis {lean}`Fin 4 → ℤ`, eight
+per summand, beginning each block at its fundamental weight, and records the structure a Chevalley
+carrier built on this weight family needs.
 
-The table is closed under the four simple reflections through explicit
-permutations of `Fin 24`, with the reflection equation `s_i μ = μ - ⟨μ, αᵢ∨⟩ αᵢ`, and the orbits
-of those reflections are exactly the three summands. Its weights
-generate the full character lattice of `D₄`: the three blocks represent the three nonzero cosets
-of the root lattice in the weight lattice, and their weights together generate the whole of it.
-What makes all three blocks necessary is not that generation but stability under triality, which
-cycles the blocks, so that no one block and no pair of blocks is stable.
+The table is closed under the four simple reflections through explicit permutations of
+{lean}`Fin 24`, with the reflection equation
+$`s_i \mu = \mu - \langle\mu, \alpha_i\lor\rangle \alpha_i`, and the orbits of those reflections are
+exactly the three summands. Its weights generate the full character lattice of $`D_4`: the three
+blocks represent the three nonzero cosets of the root lattice in the weight lattice, and their
+weights together generate the whole of it. What makes all three blocks necessary is not that
+generation but stability under triality, which cycles the blocks, so that no one block and no pair
+of blocks is stable.
 
-Triality, the order-three symmetry `TauCeti.trialityPermD4` of the `D₄` diagram, fixes the central
-node and cycles the three outer nodes, so it cycles the three fundamental weights `ϖ₁`, `ϖ₃`, `ϖ₄`
-and with them the three summands. The table is stable under it: `d4TripledTrialityPerm` is the
-permutation of `Fin 24` carrying each weight `μ` to `μ ∘ σ⁻¹`, which is the equivariance
-`wt (π a) (σ k) = wt a k` under which a numbered permutation of the coordinates of a Kostant
-toral-closure carrier extends to an automorphism of the carrier. Its action on this table has order
-three.
+Triality, the order-three symmetry {name}`TauCeti.trialityPermD4` of the $`D_4` diagram, fixes the
+central node and cycles the three outer nodes, so it cycles the three fundamental weights
+$`\varpi_1`, $`\varpi_3`, $`\varpi_4` and with them the three summands. The table is stable under
+it: {forward (full := TauCeti.DynkinType.d4TripledTrialityPerm)}`d4TripledTrialityPerm` is the
+permutation of {lean}`Fin 24` carrying each weight $`\mu` to $`\mu \circ \sigma^{-1}`, which is the
+equivariance $`\operatorname{wt}(\pi(a), \sigma(k)) = \operatorname{wt}(a, k)` under which a
+numbered permutation of the coordinates of a Kostant toral-closure carrier extends to an
+automorphism of the carrier. Its action on this table has order three.
 
 No representation or group scheme is constructed here. This is the weight-diagram input for the
-tripled type-`D₄` Chevalley carrier, the carrier on which triality acts.
+tripled type-$`D_4` Chevalley carrier, the carrier on which triality acts.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.d4TripledWeight`: the twenty-four weights in fundamental coordinates.
-* `TauCeti.DynkinType.d4TripledReflection`: the permutation induced by a simple reflection, with
-  `TauCeti.DynkinType.d4TripledWeight_reflection` the simple-reflection equation.
-* `TauCeti.DynkinType.d4TripledSummand`: the summand containing a weight, with
-  `TauCeti.DynkinType.exists_foldl_d4TripledReflection_eq_iff` identifying the three summands
-  with the orbits of the simple reflections.
-* `TauCeti.DynkinType.span_range_d4TripledWeight_eq_top`: the weights span the character lattice.
-* `TauCeti.DynkinType.d4TripledTrialityPerm`: the permutation of the table realizing triality,
-  with `TauCeti.DynkinType.d4TripledWeight_d4TripledTrialityPerm_apply` its equivariance and
-  `TauCeti.DynkinType.d4TripledTrialityPerm_pow_three` its order relation, whose pointwise forms
-  for the permutation and its inverse are
-  `TauCeti.DynkinType.d4TripledTrialityPerm_apply_apply_apply` and
-  `TauCeti.DynkinType.d4TripledTrialityPerm_symm_apply_symm_apply_symm_apply`.
+* {forward}`TauCeti.DynkinType.d4TripledWeight`: the twenty-four weights in fundamental coordinates.
+* {forward}`TauCeti.DynkinType.d4TripledReflection`: the permutation induced by a simple reflection,
+  with {forward}`TauCeti.DynkinType.d4TripledWeight_reflection` the simple-reflection equation.
+* {forward}`TauCeti.DynkinType.d4TripledSummand`: the summand containing a weight, with
+  {forward}`TauCeti.DynkinType.exists_foldl_d4TripledReflection_eq_iff` identifying the three
+  summands with the orbits of the simple reflections.
+* {forward}`TauCeti.DynkinType.span_range_d4TripledWeight_eq_top`: the weights span the character
+  lattice.
+* {forward}`TauCeti.DynkinType.d4TripledTrialityPerm`: the permutation of the table realizing
+  triality, with {forward}`TauCeti.DynkinType.d4TripledWeight_d4TripledTrialityPerm_apply` its
+  equivariance and {forward}`TauCeti.DynkinType.d4TripledTrialityPerm_pow_three` its order relation,
+  whose pointwise forms for the permutation and its inverse are
+  {forward}`TauCeti.DynkinType.d4TripledTrialityPerm_apply_apply_apply` and
+  {forward}`TauCeti.DynkinType.d4TripledTrialityPerm_symm_apply_symm_apply_symm_apply`.
 
 ## References
 
 The identification of the three minuscule weights follows Bourbaki, *Lie Groups and Lie Algebras,
-Chapters 4--6*, Plate IV; the node numbering is that of Mathlib's `CartanMatrix.D`, the reverse
-of Bourbaki's. The minuscule-orbit description of the
-representations follows J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*,
-§13.4. That triality permutes the three eight-dimensional representations, and the conventions
-for `³D₄(q)` that make this relevant, are R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-The formal organization follows the type-`E₆` minuscule orbit in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`.
+Chapters 4--6*, Plate IV; the node numbering is that of Mathlib's {name}`CartanMatrix.D`, the
+reverse of Bourbaki's. The minuscule-orbit description of the representations follows J. E.
+Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.4. That triality permutes
+the three eight-dimensional representations, and the conventions for $`{}^3D_4(q)` that make this
+relevant, are R. W. Carter, _Simple Groups of Lie Type_, §12.2. The formal organization follows the
+type-$`E_6` minuscule orbit in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`.
 -/
 
 public section
@@ -73,15 +79,18 @@ open Set
 
 /-! ## The weight table -/
 
-/-- **The twenty-four weights of the type-`D₄` representation `V(ϖ₁) ⊕ V(ϖ₃) ⊕ V(ϖ₄)`.**
+/-- *The twenty-four weights of the type-$`D_4` representation
+$`V(\varpi_1) \oplus V(\varpi_3) \oplus V(\varpi_4)`.*
 
-Coordinates are pairings with the four simple coroots in the numbering of `CartanMatrix.D 4`, in
-which Bourbaki node `i` is at index `4 - i`; so `ϖ₁`, `ϖ₃` and `ϖ₄` are `Pi.single 3 1`,
-`Pi.single 1 1` and `Pi.single 0 1`. Indices `0` to `7` carry the weights of the natural
-representation, beginning at `ϖ₁ = (0, 0, 0, 1)`; indices `8` to `15`
-those of the half-spin representation `V(ϖ₃)`, beginning at `ϖ₃`; and indices `16` to `23` those
-of `V(ϖ₄)`, beginning at `ϖ₄`. Within each block every weight after the first is a simple
-reflection of an earlier weight of the block; no mathematical structure depends on the ordering. -/
+Coordinates are pairings with the four simple coroots in the numbering of {lean}`CartanMatrix.D 4`,
+in which Bourbaki node $`i` is at index $`4 - i`; so $`\varpi_1`, $`\varpi_3` and $`\varpi_4` are
+{lean}`(Pi.single 3 1 : Fin 4 → ℤ)`, {lean}`(Pi.single 1 1 : Fin 4 → ℤ)` and
+{lean}`(Pi.single 0 1 : Fin 4 → ℤ)`. Indices $`0` to $`7` carry the weights of the natural
+representation, beginning at $`\varpi_1 = (0, 0, 0, 1)`; indices $`8` to $`15` those of the
+half-spin representation $`V(\varpi_3)`, beginning at $`\varpi_3`; and indices $`16` to $`23` those
+of $`V(\varpi_4)`, beginning at $`\varpi_4`. Within each block every weight after the first is a
+simple reflection of an earlier weight of the block; no mathematical structure depends on the
+ordering. -/
 @[expose] def d4TripledWeight : Fin 24 → Fin 4 → ℤ := ![
   ![0, 0, 0, 1], ![0, 0, 1, -1], ![1, 1, -1, 0], ![1, -1, 0, 0],
   ![-1, 1, 0, 0], ![-1, -1, 1, 0], ![0, 0, -1, 1], ![0, 0, 0, -1],
@@ -94,7 +103,8 @@ reflection of an earlier weight of the block; no mathematical structure depends 
 theorem d4TripledWeight_injective : Function.Injective d4TripledWeight := by
   decide +kernel +revert
 
-/-- The first weight of the natural block is the first fundamental weight `ϖ₁`, at index `3`. -/
+/-- The first weight of the natural block is the first fundamental weight $`\varpi_1`, at index
+$`3`. -/
 @[simp]
 theorem d4TripledWeight_zero : d4TripledWeight 0 = Pi.single 3 1 := by
   decide
@@ -134,23 +144,23 @@ theorem d4TripledWeight_six : d4TripledWeight 6 = ![0, 0, -1, 1] := by
 theorem d4TripledWeight_seven : d4TripledWeight 7 = ![0, 0, 0, -1] := by
   decide
 
-/-- The first weight of the second block is the fundamental weight `ϖ₃`, at index `1`. -/
+/-- The first weight of the second block is the fundamental weight $`\varpi_3`, at index $`1`. -/
 @[simp]
 theorem d4TripledWeight_eight : d4TripledWeight 8 = Pi.single 1 1 := by
   decide
 
-/-- The first weight of the third block is the fundamental weight `ϖ₄`, at index `0`. -/
+/-- The first weight of the third block is the fundamental weight $`\varpi_4`, at index $`0`. -/
 @[simp]
 theorem d4TripledWeight_sixteen : d4TripledWeight 16 = Pi.single 0 1 := by
   decide
 
-/-- Every pairing of a tripled weight with a simple coroot is `-1`, `0`, or `1`: the three
+/-- Every pairing of a tripled weight with a simple coroot is $`-1`, $`0`, or $`1`: the three
 summands are minuscule. -/
 theorem d4TripledWeight_apply_eq_neg_one_or_eq_zero_or_eq_one (a : Fin 24) (i : Fin 4) :
     d4TripledWeight a i = -1 ∨ d4TripledWeight a i = 0 ∨ d4TripledWeight a i = 1 := by
   decide +kernel +revert
 
-/-- Every simple-coroot coordinate takes the value `-1` on some tripled weight. Equivalently,
+/-- Every simple-coroot coordinate takes the value $`-1` on some tripled weight. Equivalently,
 every positive simple-root operator has a nonzero step on the tripled weight graph. -/
 theorem exists_d4TripledWeight_apply_eq_neg_one (i : Fin 4) :
     ∃ a : Fin 24, d4TripledWeight a i = -1 := by
@@ -158,8 +168,8 @@ theorem exists_d4TripledWeight_apply_eq_neg_one (i : Fin 4) :
 
 /-! ## Simple reflections -/
 
-/-- **The permutation of the twenty-four tripled weights induced by the `i`-th simple
-reflection.** It preserves each of the three blocks. -/
+/-- *The permutation of the twenty-four tripled weights induced by the {lean}`i`-th simple
+reflection.* It preserves each of the three blocks. -/
 @[expose] def d4TripledReflection (i : Fin 4) : Equiv.Perm (Fin 24) :=
   let reflectionIndex : Fin 4 → Fin 24 → Fin 24 := ![
     ![0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15, 17, 16, 18, 19, 20, 21, 23, 22],
@@ -177,9 +187,9 @@ theorem d4TripledReflection_apply_apply (i : Fin 4) (a : Fin 24) :
   revert i a
   decide +kernel
 
-/-- **The coordinate equation for a simple reflection on the tripled weights.** Reflection in the
-`i`-th simple root subtracts the pairing with the `i`-th simple coroot times that root, the root
-being the `i`-th row of the type-`D₄` Cartan matrix. -/
+/-- *The coordinate equation for a simple reflection on the tripled weights.* Reflection in the
+{lean}`i`-th simple root subtracts the pairing with the {lean}`i`-th simple coroot times that root,
+the root being the {lean}`i`-th row of the type-$`D_4` Cartan matrix. -/
 theorem d4TripledWeight_reflection (i : Fin 4) (a : Fin 24) :
     d4TripledWeight (d4TripledReflection i a) =
       d4TripledWeight a - d4TripledWeight a i • CartanMatrix.D 4 i := by
@@ -195,9 +205,10 @@ theorem d4TripledWeight_reflection_apply (i : Fin 4) (a : Fin 24) (j : Fin 4) :
 
 /-! ## The three summands -/
 
-/-- **The summand containing a tripled weight**, numbered `0`, `1` and `2` for `V(ϖ₁)`, `V(ϖ₃)`
-and `V(ϖ₄)`: the table lists the eight weights of each summand consecutively. The label is an
-integer so that it can serve directly as a block labelling of the coordinates of `GL₂₄`. -/
+/-- *The summand containing a tripled weight*, numbered $`0`, $`1` and $`2` for $`V(\varpi_1)`,
+$`V(\varpi_3)` and $`V(\varpi_4)`: the table lists the eight weights of each summand consecutively.
+The label is an integer so that it can serve directly as a block labelling of the coordinates of
+$`\operatorname{GL}_{24}`. -/
 @[expose] def d4TripledSummand (a : Fin 24) : ℤ :=
   ((a : ℕ) / 8 : ℕ)
 
@@ -232,7 +243,7 @@ private theorem foldl_d4TripledSummandWord (a b : Fin 24)
   revert a b
   decide +kernel
 
-/-- **The summands are the orbits of the simple reflections on the tripled table.** One index is
+/-- *The summands are the orbits of the simple reflections on the tripled table.* One index is
 carried to another by a word in the simple reflections exactly when the two lie in the same
 summand. -/
 theorem exists_foldl_d4TripledReflection_eq_iff (a b : Fin 24) :
@@ -248,7 +259,7 @@ theorem exists_foldl_d4TripledReflection_eq_iff (a b : Fin 24) :
 
 /-! ## Generation of the character lattice -/
 
-/-- Every type-`D₄` spin weight occurs in one of the two half-spin blocks of the tripled table. -/
+/-- Every type-$`D_4` spin weight occurs in one of the two half-spin blocks of the tripled table. -/
 theorem range_typeDSpinWeight_four_subset_range_d4TripledWeight :
     Set.range (typeDSpinWeight (n := 4)) ⊆ Set.range d4TripledWeight := by
   rintro _ ⟨s, rfl⟩
@@ -266,7 +277,7 @@ private theorem d4TripledSummand_eq_of_weight_apply_eq_typeDSpinWeight (a : Fin 
   simp only [typeDSpinWeight_apply]
   decide +kernel
 
-/-- A tripled-table entry carrying a type-`D₄` spin weight belongs to the odd half-spin block
+/-- A tripled-table entry carrying a type-$`D_4` spin weight belongs to the odd half-spin block
 for an odd sign set and to the even half-spin block for an even sign set. -/
 theorem d4TripledSummand_eq_of_weight_eq_typeDSpinWeight (a : Fin 24)
     (s : Finset (Fin 4)) (h : d4TripledWeight a = typeDSpinWeight s) :
@@ -280,7 +291,7 @@ private theorem exists_typeDSpinWeight_apply_eq_d4TripledWeight_iff (a : Fin 24)
   simp only [typeDSpinWeight_apply]
   decide +kernel
 
-/-- A tripled-table weight is a type-`D₄` spin weight exactly when it belongs to one of the
+/-- A tripled-table weight is a type-$`D_4` spin weight exactly when it belongs to one of the
 two half-spin blocks rather than the natural block. -/
 theorem exists_typeDSpinWeight_eq_d4TripledWeight_iff (a : Fin 24) :
     (∃ s : Finset (Fin 4), typeDSpinWeight s = d4TripledWeight a) ↔
@@ -290,8 +301,8 @@ theorem exists_typeDSpinWeight_eq_d4TripledWeight_iff (a : Fin 24) :
   intro s
   exact ⟨fun h i ↦ congrFun h i, fun h ↦ funext h⟩
 
-/-- **The tripled weights span the full type-`D₄` character lattice.** The last sixteen entries
-are the two half-spin blocks, hence contain the full type-`D₄` spin-weight family, which already
+/-- *The tripled weights span the full type-$`D_4` character lattice.* The last sixteen entries
+are the two half-spin blocks, hence contain the full type-$`D_4` spin-weight family, which already
 spans the simply connected character lattice. -/
 theorem span_range_d4TripledWeight_eq_top :
     Submodule.span ℤ (Set.range d4TripledWeight) = ⊤ := by
@@ -301,18 +312,20 @@ theorem span_range_d4TripledWeight_eq_top :
 
 /-! ## Triality on the weight table -/
 
-/-- The node table of `TauCeti.trialityPermD4`. The permutation itself lives in another module,
-so the kernel cannot evaluate it while checking the weight table below; this table can be
-evaluated and is identified with it by `trialityPermD4_apply_eq_d4TrialityNode`. -/
+/-- The node table of {name}`TauCeti.trialityPermD4`. The permutation itself lives in another
+module, so the kernel cannot evaluate it while checking the weight table below; this table can be
+evaluated and is identified with it by
+{forward}`TauCeti.DynkinType.trialityPermD4_apply_eq_d4TrialityNode`. -/
 private def d4TrialityNode : Fin 4 → Fin 4 := ![3, 0, 2, 1]
 
 private theorem trialityPermD4_apply_eq_d4TrialityNode (i : Fin 4) :
     trialityPermD4 i = d4TrialityNode i := by
   fin_cases i <;> simp [d4TrialityNode]
 
-/-- **The permutation of the twenty-four tripled weights realizing triality.** It carries the
-weight `μ` to `μ ∘ σ⁻¹`, where `σ = TauCeti.trialityPermD4`, so it cycles the three blocks
-`V(ϖ₁) → V(ϖ₃) → V(ϖ₄) → V(ϖ₁)`. Its inverse is its own square. -/
+/-- *The permutation of the twenty-four tripled weights realizing triality.* It carries the weight
+$`\mu` to $`\mu \circ \sigma^{-1}`, where {forward_lean}`σ = TauCeti.trialityPermD4`, so it cycles
+the three blocks $`V(\varpi_1) \to V(\varpi_3) \to V(\varpi_4) \to V(\varpi_1)`. Its inverse is its
+own square. -/
 @[expose] def d4TripledTrialityPerm : Equiv.Perm (Fin 24) :=
   let index : Fin 24 → Fin 24 :=
     ![8, 9, 10, 12, 11, 13, 14, 15, 16, 17, 18, 20, 19, 21, 22, 23,
@@ -324,7 +337,7 @@ weight `μ` to `μ ∘ σ⁻¹`, where `σ = TauCeti.trialityPermD4`, so it cycl
     right_inv := by decide +kernel
   }
 
-/-- Triality carries block `j` to the next block in the cycle `0 → 1 → 2 → 0`. -/
+/-- Triality carries block {lean}`j` to the next block in the cycle $`0 \to 1 \to 2 \to 0`. -/
 @[simp]
 theorem d4TripledSummand_d4TripledTrialityPerm_eq_iff (a : Fin 24) (j : Fin 3) :
     d4TripledSummand (d4TripledTrialityPerm a) = ((j + 1 : Fin 3) : ℤ) ↔
@@ -332,24 +345,24 @@ theorem d4TripledSummand_d4TripledTrialityPerm_eq_iff (a : Fin 24) (j : Fin 3) :
   revert a j
   decide +kernel
 
-/-- Triality carries the highest weight `ϖ₁` of the natural block to the highest weight `ϖ₃` of
-the second block. -/
+/-- Triality carries the highest weight $`\varpi_1` of the natural block to the highest weight
+$`\varpi_3` of the second block. -/
 @[simp]
 theorem d4TripledTrialityPerm_zero : d4TripledTrialityPerm 0 = 8 := by
   decide +kernel
 
-/-- Triality carries the highest weight `ϖ₃` of the second block to the highest weight `ϖ₄` of
-the third block. -/
+/-- Triality carries the highest weight $`\varpi_3` of the second block to the highest weight
+$`\varpi_4` of the third block. -/
 @[simp]
 theorem d4TripledTrialityPerm_eight : d4TripledTrialityPerm 8 = 16 := by
   decide +kernel
 
-/-- Triality carries the highest weight `ϖ₄` of the third block back to `ϖ₁`. -/
+/-- Triality carries the highest weight $`\varpi_4` of the third block back to $`\varpi_1`. -/
 @[simp]
 theorem d4TripledTrialityPerm_sixteen : d4TripledTrialityPerm 16 = 0 := by
   decide +kernel
 
-/-- **The triality permutation of the weight table has order dividing three.** -/
+/-- *The triality permutation of the weight table has order dividing three.* -/
 @[simp]
 theorem d4TripledTrialityPerm_pow_three : d4TripledTrialityPerm ^ 3 = 1 := by
   ext a
@@ -387,10 +400,11 @@ theorem d4TripledTrialityPerm_symm_apply_symm_apply_symm_apply (a : Fin 24) :
       a := by
   simp only [d4TripledTrialityPerm_symm_apply, d4TripledTrialityPerm_apply_apply_apply]
 
-/-- **The tripled weight family is equivariant for triality**: the weight at the image index,
-read at the image node, is the weight at the original index read at the original node. This is
-the hypothesis `wt (π a) (σ k) = wt a k` under which a numbered permutation of the coordinates of a
-Kostant toral-closure carrier extends to an automorphism of the carrier. -/
+/-- *The tripled weight family is equivariant for triality*: the weight at the image index, read at
+the image node, is the weight at the original index read at the original node. This is the
+hypothesis $`\operatorname{wt}(\pi(a), \sigma(k)) = \operatorname{wt}(a, k)` under which a numbered
+permutation of the coordinates of a Kostant toral-closure carrier extends to an automorphism of the
+carrier. -/
 @[simp]
 theorem d4TripledWeight_d4TripledTrialityPerm_apply (a : Fin 24) (i : Fin 4) :
     d4TripledWeight (d4TripledTrialityPerm a) (trialityPermD4 i) = d4TripledWeight a i := by
@@ -398,16 +412,16 @@ theorem d4TripledWeight_d4TripledTrialityPerm_apply (a : Fin 24) (i : Fin 4) :
   revert a i
   decide +kernel
 
-/-- The functional form of `d4TripledWeight_d4TripledTrialityPerm_apply`: triality carries the
-weight `μ` to `μ ∘ σ⁻¹`. -/
+/-- The functional form of {name}`d4TripledWeight_d4TripledTrialityPerm_apply`: triality carries the
+weight $`\mu` to $`\mu \circ \sigma^{-1}`. -/
 theorem d4TripledWeight_d4TripledTrialityPerm (a : Fin 24) :
     d4TripledWeight (d4TripledTrialityPerm a) = d4TripledWeight a ∘ trialityPermD4.symm := by
   funext j
   rw [Function.comp_apply, ← d4TripledWeight_d4TripledTrialityPerm_apply a (trialityPermD4.symm j),
     Equiv.apply_symm_apply]
 
-/-- **Triality intertwines the simple reflections of the weight table with the diagram
-permutation**: `π ∘ s_i = s_{σ i} ∘ π`. -/
+/-- *Triality intertwines the simple reflections of the weight table with the diagram
+permutation*: $`\pi \circ s_i = s_{\sigma i} \circ \pi`. -/
 @[simp]
 theorem d4TripledReflection_d4TripledTrialityPerm (i : Fin 4) (a : Fin 24) :
     d4TripledReflection (trialityPermD4 i) (d4TripledTrialityPerm a) =

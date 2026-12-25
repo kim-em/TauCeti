@@ -8,22 +8,36 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Isogeny.Power
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.BasedAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based endo-isogenies of root pairings
 
-An endo-isogeny `f : RootPairingIsogeny P P` is *based* (`RootPairingIsogeny.IsBased b f`) relative
-to `b : P.Base` if `f.indexEquiv` preserves `posRoots P b`, in which case it permutes `posRoots P b`
-bijectively (`IsBased.image_posRoots`). Based endo-isogenies are closed under `id`, `1`, `comp`,
-`*`, and `^`, contain `smulId P c` (`isBased_smulId`), and are invariant under left and right
-multiplication by `smulId P c` (`isBased_smulId_mul_iff`, `isBased_mul_smulId_iff`), while no
-reflection is based (`not_isBased_ofEquiv_reflection`). For finite crystallographic pairings over a
-char-zero domain,
-`(ofEquiv g).IsBased b ↔ g ∈ b.basedAut` (`isBased_ofEquiv_iff`).
+An endo-isogeny $`f` of type {forward_lean (ns := TauCeti)}`RootPairingIsogeny P P` is _based_
+({forward_lean (ns := TauCeti)}`RootPairingIsogeny.IsBased b f`) relative to $`b` a base of $`P`
+({name}`RootPairing.Base`) if
+{name}`TauCeti.RootPairingIsogeny.indexEquiv` of $`f` preserves $`\operatorname{posRoots}(P, b)`, in
+which case it permutes $`\operatorname{posRoots}(P, b)` bijectively
+({forward (full := TauCeti.RootPairingIsogeny.IsBased.image_posRoots)}`IsBased.image_posRoots`).
+Based endo-isogenies are closed under {name}`id`, $`1`,
+{forward (full := TauCeti.RootPairingIsogeny.IsBased.comp)}`comp`, $`*`, and powers
+({forward (full := TauCeti.RootPairingIsogeny.IsBased.pow)}`IsBased.pow`), contain
+$`\operatorname{smulId}(P, c)`
+({forward (full := TauCeti.RootPairingIsogeny.isBased_smulId)}`isBased_smulId`), and are invariant
+under left and right multiplication by $`\operatorname{smulId}(P, c)`
+({forward (full := TauCeti.RootPairingIsogeny.isBased_smulId_mul_iff)}`isBased_smulId_mul_iff`,
+{forward (full := TauCeti.RootPairingIsogeny.isBased_mul_smulId_iff)}`isBased_mul_smulId_iff`),
+while no reflection is based
+({forward (full := TauCeti.RootPairingIsogeny.not_isBased_ofEquiv_reflection)}`not_isBased_ofEquiv_reflection`).
+For finite crystallographic pairings over a char-zero domain, $`\operatorname{ofEquiv}(g)` is based
+relative to $`b` if and only if $`g` lies in {name}`RootPairing.Base.basedAut` of $`b`
+({forward (full := TauCeti.RootPairingIsogeny.isBased_ofEquiv_iff)}`isBased_ofEquiv_iff`).
 
 ## References
 
-* R. Steinberg, *Endomorphisms of Linear Algebraic Groups*, Mem. Amer. Math. Soc. **80** (1968),
+* R. Steinberg, _Endomorphisms of Linear Algebraic Groups_, Mem. Amer. Math. Soc. *80* (1968),
   §11; Schémas en groupes (SGA 3), Exposé XXI, §6.8.
 -/
 
@@ -33,11 +47,12 @@ namespace TauCeti.RootPairingIsogeny
 variable {ι R M N : Type*} [CommRing R] [CharZero R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {P : RootPairing ι R M N}
 
-/-- **A based endo-isogeny relative to `b`**: `f.indexEquiv` preserves `posRoots P b`. -/
+/-- *A based endo-isogeny relative to {lean}`b`*: {lean}`f.indexEquiv` preserves
+{lean}`posRoots P b`. -/
 def IsBased (b : P.Base) (f : RootPairingIsogeny P P) : Prop :=
   Set.MapsTo f.indexEquiv (posRoots P b) (posRoots P b)
 
-/-- Unfolding characterization of `RootPairingIsogeny.IsBased`. -/
+/-- Unfolding characterization of {name}`RootPairingIsogeny.IsBased`. -/
 theorem isBased_def (b : P.Base) (f : RootPairingIsogeny P P) :
     f.IsBased b ↔ Set.MapsTo f.indexEquiv (posRoots P b) (posRoots P b) := Iff.rfl
 
@@ -46,20 +61,20 @@ theorem IsBased.indexEquiv_mem_posRoots {b : P.Base} {f : RootPairingIsogeny P P
     (hf : f.IsBased b) {i : ι} (hi : i ∈ posRoots P b) : f.indexEquiv i ∈ posRoots P b :=
   (isBased_def b f).mp hf hi
 
-/-- The identity isogeny `RootPairingIsogeny.id P` is based for every base `b`. -/
+/-- The identity isogeny {lean}`RootPairingIsogeny.id P` is based for every base {lean}`b`. -/
 @[simp] theorem isBased_id (b : P.Base) : (RootPairingIsogeny.id P).IsBased b := by
   rw [isBased_def, id_indexEquiv]; exact Set.mapsTo_id _
 
-/-- The multiplicative unit `1 : RootPairingIsogeny P P` is based for every base `b`. -/
+/-- The multiplicative unit {lean}`1 : RootPairingIsogeny P P` is based for every base {lean}`b`. -/
 @[simp] theorem isBased_one (b : P.Base) : (1 : RootPairingIsogeny P P).IsBased b := by
   rw [one_def]; exact isBased_id b
 
-/-- Based endo-isogenies are closed under `RootPairingIsogeny.comp`. -/
+/-- Based endo-isogenies are closed under {name}`RootPairingIsogeny.comp`. -/
 theorem IsBased.comp {b : P.Base} {g f : RootPairingIsogeny P P} (hg : g.IsBased b)
     (hf : f.IsBased b) : (g.comp f).IsBased b := by
   rw [isBased_def, comp_indexEquiv]; exact ((isBased_def b g).mp hg).comp ((isBased_def b f).mp hf)
 
-/-- Based endo-isogenies are closed under composition (`*`). -/
+/-- Based endo-isogenies are closed under composition ($`*`). -/
 theorem IsBased.mul {b : P.Base} {f g : RootPairingIsogeny P P} (hf : f.IsBased b)
     (hg : g.IsBased b) : (f * g).IsBased b := by rw [mul_def]; exact hf.comp hg
 
@@ -70,7 +85,7 @@ theorem IsBased.pow {b : P.Base} {f : RootPairingIsogeny P P} (hf : f.IsBased b)
   | zero => rw [pow_zero]; exact isBased_one b
   | succ n ih => rw [pow_succ']; exact hf.mul ih
 
-/-- Every based endo-isogeny maps `posRoots P b` bijectively onto itself. -/
+/-- Every based endo-isogeny maps {lean}`posRoots P b` bijectively onto itself. -/
 @[simp] theorem IsBased.image_posRoots {b : P.Base} {f : RootPairingIsogeny P P}
     (hf : f.IsBased b) : f.indexEquiv '' posRoots P b = posRoots P b := by
   refine Set.Subset.antisymm ((isBased_def b f).mp hf).image_subset fun j hj => ?_
@@ -98,35 +113,37 @@ theorem IsBased.pow {b : P.Base} {f : RootPairingIsogeny P P} (hf : f.IsBased b)
     (AddSubmonoid.nsmul_mem _
       (root_mem_posRootCone_of_mem_posRoots P b (hf.indexEquiv_mem_posRoots hipos)) _)) hsum'
 
-/-- An endo-isogeny is based iff `f.indexEquiv '' posRoots P b = posRoots P b`. -/
+/-- An endo-isogeny is based iff {lean}`f.indexEquiv '' posRoots P b = posRoots P b`. -/
 theorem isBased_iff_image_posRoots (b : P.Base) (f : RootPairingIsogeny P P) :
     f.IsBased b ↔ f.indexEquiv '' posRoots P b = posRoots P b :=
   ⟨IsBased.image_posRoots, fun h => (isBased_def b f).mpr (Set.mapsTo_iff_image_subset.mpr h.le)⟩
 
-/-- The inverse index bijection of a based endo-isogeny preserves `posRoots P b`. -/
+/-- The inverse index bijection of a based endo-isogeny preserves {lean}`posRoots P b`. -/
 theorem IsBased.indexEquiv_symm_mem_posRoots {b : P.Base} {f : RootPairingIsogeny P P}
     (hf : f.IsBased b) {j : ι} (hj : j ∈ posRoots P b) : f.indexEquiv.symm j ∈ posRoots P b := by
   rw [← hf.image_posRoots] at hj; rcases hj with ⟨i, hi, rfl⟩; simpa using hi
 
-/-- A based endo-isogeny maps a root index into `posRoots P b` iff the root index is positive. -/
+/-- A based endo-isogeny maps a root index into {lean}`posRoots P b` iff the root index is positive.
+-/
 -- Note: `@[simp]` is on `isPos_indexEquiv_iff` because `TauCeti.mem_posRoots` simplifies
 -- `∈ posRoots P b` to `b.IsPos`.
 theorem IsBased.indexEquiv_mem_posRoots_iff {b : P.Base} {f : RootPairingIsogeny P P}
     (hf : f.IsBased b) {i : ι} : f.indexEquiv i ∈ posRoots P b ↔ i ∈ posRoots P b :=
   ⟨fun h => by simpa using hf.indexEquiv_symm_mem_posRoots h, hf.indexEquiv_mem_posRoots⟩
 
-/-- A based endo-isogeny preserves `b.IsPos` on root indices. -/
+/-- A based endo-isogeny preserves {lean}`b.IsPos` on root indices. -/
 @[simp] theorem IsBased.isPos_indexEquiv_iff {b : P.Base} {f : RootPairingIsogeny P P}
     (hf : f.IsBased b) {i : ι} : b.IsPos (f.indexEquiv i) ↔ b.IsPos i := by
   simp only [← mem_posRoots]
   exact hf.indexEquiv_mem_posRoots_iff
 
-/-- An automorphism `ofEquiv g` is based iff `g.indexEquiv` maps `posRoots P b` into itself. -/
+/-- An automorphism {lean}`ofEquiv g` is based iff {lean}`g.indexEquiv` maps {lean}`posRoots P b`
+into itself. -/
 theorem isBased_ofEquiv_iff_mapsTo (b : P.Base) (g : P.Aut) :
     (ofEquiv g).IsBased b ↔ Set.MapsTo g.indexEquiv (posRoots P b) (posRoots P b) := by
   rw [isBased_def, ofEquiv_indexEquiv]
 
-/-- **No reflection automorphism is based**, relative to any base `b`. -/
+/-- *No reflection automorphism is based*, relative to any base {lean}`b`. -/
 @[simp] theorem not_isBased_ofEquiv_reflection (b : P.Base) (i : ι) :
     ¬ (ofEquiv (RootPairing.Equiv.reflection P i)).IsBased b := fun h => by
   by_cases hi : i ∈ posRoots P b
@@ -136,8 +153,8 @@ theorem isBased_ofEquiv_iff_mapsTo (b : P.Base) (g : P.Aut) :
         ((not_mem_posRoots_iff_mem_negRoots P b i).mp hi)
     exact hi (by simpa [P.reflectionPerm_self] using h.indexEquiv_mem_posRoots hneg)
 
-/-- For a finite crystallographic pairing over a char-zero domain, `ofEquiv g` is based iff
-`g ∈ b.basedAut`. -/
+/-- For a finite crystallographic pairing over a char-zero domain, {lean}`ofEquiv g` is based iff
+{lean}`g ∈ b.basedAut`. -/
 @[simp] theorem isBased_ofEquiv_iff [Finite ι] [IsDomain R] [P.IsCrystallographic]
     (b : P.Base) (g : P.Aut) : (ofEquiv g).IsBased b ↔ g ∈ b.basedAut := by
   rw [isBased_iff_image_posRoots, ofEquiv_indexEquiv,
@@ -147,7 +164,7 @@ section Int
 variable {ι M N : Type*} [AddCommGroup M] [Module.Free ℤ M] [Module.Finite ℤ M]
   [AddCommGroup N] [Module.Free ℤ N] [Module.Finite ℤ N]
 
-/-- Every positive integer scaling `smulId P c` is based for every base `b : P.Base`. -/
+/-- Every positive integer scaling {lean}`smulId P c` is based for every base {lean}`b : P.Base`. -/
 @[simp] theorem isBased_smulId (P : RootPairing ι ℤ M N) (b : P.Base) (c : ℕ+) :
     (smulId P c).IsBased b := by rw [isBased_def, smulId_indexEquiv]; exact Set.mapsTo_id _
 

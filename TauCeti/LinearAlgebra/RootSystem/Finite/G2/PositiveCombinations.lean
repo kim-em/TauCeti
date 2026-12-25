@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Positive combinations of two roots in G₂
 
@@ -16,15 +18,15 @@ coefficients (1,1), (2,1), (1,2), (3,1), (1,3), (3,2), or (2,3). Its existence a
 forces α + β to be a root. These restrictions specify the possible factors in the
 Chevalley commutator formula; they do not assert that every listed factor occurs.
 
-The proof uses Mathlib's `RootPairing.EmbeddedG2.allCoeffs` and its enumeration theorem,
+The proof uses Mathlib's {name}`RootPairing.EmbeddedG2.allCoeffs` and its enumeration theorem,
 so no second choice of roots or normalization is introduced. In the coefficient table,
 it suffices to check one short and one long root: the two simple reflections transport
 the calculation to all other roots.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, §5.2, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, §5.2, Theorem 5.2.2.
 -/
 
 public section

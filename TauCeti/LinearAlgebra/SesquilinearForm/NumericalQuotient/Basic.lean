@@ -8,15 +8,19 @@ module
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical quotients of a sesquilinear map
 
-For a possibly nonsymmetric sesquilinear map `b : L →ₛₗ[ρ] M →ₛₗ[σ] P`, its left radical and
-right radical need not agree—indeed, its two arguments need not even have the same type. This file
-defines the two radicals separately, quotients each argument by the appropriate radical, and
-descends `b` to a nondegenerate pairing between the resulting quotients. A biadditive pairing of
-additive groups can be fed to this construction through `AddMonoidHom.toIntLinearMap₂`.
+For a possibly nonsymmetric sesquilinear map $`b \colon L \to_{\rho} M \to_{\sigma} P`, its left
+radical and right radical need not agree—indeed, its two arguments need not even have the same
+type. This file defines the two radicals separately, quotients each argument by the appropriate
+radical, and descends $`b` to a nondegenerate pairing between the resulting quotients. A biadditive
+pairing of additive groups can be fed to this construction through
+{name (scope := "TauCeti.LinearAlgebra.BilinearMap.IntLinear")}`AddMonoidHom.toIntLinearMap₂`.
 
 The intermediate pairings with only one argument quotiented are also provided.  Quotienting the
 left argument makes the pairing left-separating, while quotienting the right argument makes it
@@ -24,33 +28,36 @@ right-separating; no assertion is made about the other side until both quotients
 
 ## Main definitions
 
-* `TauCeti.leftRadical` and `TauCeti.rightRadical`: the two radicals of a sesquilinear map.
-* `TauCeti.LeftNumericalQuotient` and `TauCeti.RightNumericalQuotient`: the corresponding
-  quotient modules.
-* `TauCeti.leftNumericalPairing` and `TauCeti.rightNumericalPairing`: the one-sided quotient
-  pairings.
-* `TauCeti.numericalPairing`: the pairing between both numerical quotients.
+* {forward}`TauCeti.leftRadical` and {forward}`TauCeti.rightRadical`: the two radicals of a
+  sesquilinear map.
+* {forward}`TauCeti.LeftNumericalQuotient` and {forward}`TauCeti.RightNumericalQuotient`: the
+  corresponding quotient modules.
+* {forward}`TauCeti.leftNumericalPairing` and {forward}`TauCeti.rightNumericalPairing`: the
+  one-sided quotient pairings.
+* {forward}`TauCeti.numericalPairing`: the pairing between both numerical quotients.
 
 ## Main results
 
-* `TauCeti.leftRadical_zero` and `TauCeti.leftRadical_mul`, with their right-hand analogues: the
-  zero pairing has everything in both radicals, while the multiplication pairing of a unital
-  algebra has both radicals trivial.
-* `TauCeti.leftNumericalQuotientMk_injective_iff` and
-  `TauCeti.rightNumericalQuotientMk_injective_iff`: a numerical quotient map is injective exactly
-  when the pairing is separating on that side.
-* `TauCeti.leftRadical_eq_bot_of_isPerfPair` and
-  `TauCeti.leftNumericalQuotientMk_bijective_of_isPerfPair`, with their right-hand analogues: a
-  perfect pairing has trivial radicals, so both of its numerical quotient maps are bijective.
-* `TauCeti.leftNumericalPairing_separatingLeft` and
-  `TauCeti.rightNumericalPairing_separatingRight`: the precise one-sided nondegeneracy results.
-* `TauCeti.numericalPairing_nondegenerate`: the pairing between both quotients has zero left and
-  right radicals.
+* {forward}`TauCeti.leftRadical_zero` and {forward}`TauCeti.leftRadical_mul`, with their right-hand
+  analogues: the zero pairing has everything in both radicals, while the multiplication pairing of a
+  unital algebra has both radicals trivial.
+* {forward}`TauCeti.leftNumericalQuotientMk_injective_iff` and
+  {forward}`TauCeti.rightNumericalQuotientMk_injective_iff`: a numerical quotient map is injective
+  exactly when the pairing is separating on that side.
+* {forward}`TauCeti.leftRadical_eq_bot_of_isPerfPair` and
+  {forward}`TauCeti.leftNumericalQuotientMk_bijective_of_isPerfPair`, with their right-hand
+  analogues: a perfect pairing has trivial radicals, so both of its numerical quotient maps are
+  bijective.
+* {forward}`TauCeti.leftNumericalPairing_separatingLeft` and
+  {forward}`TauCeti.rightNumericalPairing_separatingRight`: the precise one-sided nondegeneracy
+  results.
+* {forward}`TauCeti.numericalPairing_nondegenerate`: the pairing between both quotients has zero
+  left and right radicals.
 
-The quotient construction uses Mathlib's asymmetric `LinearMap.liftQ₂`, so the two arguments may
-be modules over different commutative rings, each semilinear along its own ring homomorphism into
-the scalars of the target. The terminology and the warning that the two radicals remain distinct
-follow Dancso–Licata, *Koszul algebras and flow lattices*, Section 3.1.
+The quotient construction uses Mathlib's asymmetric {name}`LinearMap.liftQ₂`, so the two arguments
+may be modules over different commutative rings, each semilinear along its own ring homomorphism
+into the scalars of the target. The terminology and the warning that the two radicals remain
+distinct follow Dancso–Licata, _Koszul algebras and flow lattices_, Section 3.1.
 -/
 
 public section
@@ -69,12 +76,12 @@ variable [AddCommMonoid P] [Module R P]
 variable {ρ : R₁ →+* R} {σ : R₂ →+* R}
 variable (b : L →ₛₗ[ρ] M →ₛₗ[σ] P)
 
-/-- The **left radical** of a sesquilinear map: the elements in the first argument which pair to
+/-- The *left radical* of a sesquilinear map: the elements in the first argument which pair to
 zero with every element of the second argument. -/
 def leftRadical : Submodule R₁ L :=
   b.ker
 
-/-- The **right radical** of a sesquilinear map: the elements in the second argument which pair to
+/-- The *right radical* of a sesquilinear map: the elements in the second argument which pair to
 zero with every element of the first argument. -/
 def rightRadical : Submodule R₂ M :=
   b.flip.ker
@@ -146,15 +153,15 @@ section Mul
 variable (R : Type*) (A : Type*) [CommSemiring R] [NonAssocSemiring A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A]
 
-/-- The multiplication pairing `(x, y) ↦ x * y` of a unital algebra has trivial left radical,
-since `x * 1 = x`. -/
+/-- The multiplication pairing $`(x, y) \mapsto x \cdot y` of a unital algebra has trivial left
+radical, since $`x \cdot 1 = x`. -/
 @[simp]
 theorem leftRadical_mul : leftRadical (LinearMap.mul R A) = ⊥ :=
   (Submodule.eq_bot_iff _).mpr fun x hx ↦ by
     simpa using (mem_leftRadical_iff _ x).mp hx 1
 
-/-- The multiplication pairing `(x, y) ↦ x * y` of a unital algebra has trivial right radical,
-since `1 * y = y`. -/
+/-- The multiplication pairing $`(x, y) \mapsto x \cdot y` of a unital algebra has trivial right
+radical, since $`1 \cdot y = y`. -/
 @[simp]
 theorem rightRadical_mul : rightRadical (LinearMap.mul R A) = ⊥ :=
   (Submodule.eq_bot_iff _).mpr fun y hy ↦ by

@@ -7,17 +7,20 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Torus
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.RootSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl words on the pinned F₄ root table
 
-The empty-word and cons equations for `TauCeti.DynkinType.geckWeylRootIndex`, specialized
-to `Fin 4`, evaluate Weyl transport using the explicit forty-eight-root F₄ reflection table.
+The empty-word and cons equations for {name}`TauCeti.DynkinType.geckWeylRootIndex`, specialized
+to {lean}`Fin 4`, evaluate Weyl transport using the explicit forty-eight-root F₄ reflection table.
 They use the generic Weyl-word equations and the pinned F₄ simple-root and reflection indices.
 
-`TauCeti.DynkinType.geckSimpleReflectionTorusPoint_F4` writes the action of a simple reflection
-on a torus point in the four fundamental-weight coordinates, and
-`TauCeti.DynkinType.torusCharacter_root_geckWeylRootIndex_singleton_F4` evaluates the root
+{forward}`TauCeti.DynkinType.geckSimpleReflectionTorusPoint_F4` writes the action of a simple
+reflection on a torus point in the four fundamental-weight coordinates, and
+{forward}`TauCeti.DynkinType.torusCharacter_root_geckWeylRootIndex_singleton_F4` evaluates the root
 attached to a one-letter Weyl word on a torus point through this reflection.
 -/
 
@@ -41,9 +44,9 @@ namespace TauCeti.DynkinType
       rw [simplyConnectedRootDatum_F4, simpleIndex_F4 valid_F4 j]
       exact f4SimplyConnectedRootDatum_reflectionPerm _ _
 
-/-- The simple reflection at node `i` changes only the `i`-th fundamental-weight coordinate of a
-torus point: it inverts it and multiplies by the neighbouring coordinates, the neighbour `s₂` of
-the node `1` across the double bond counted twice. -/
+/-- The simple reflection at node {lean}`i` changes only the {lean}`i`-th fundamental-weight
+coordinate of a torus point: it inverts it and multiplies by the neighbouring coordinates, the
+neighbour $`s_2` of the node $`1` across the double bond counted twice. -/
 theorem geckSimpleReflectionTorusPoint_F4 {A : Type*} [CommRing A] (i : Fin 4)
     (s : Fin 4 → Aˣ) :
     F4.geckSimpleReflectionTorusPoint valid_F4 i A s =
@@ -61,9 +64,10 @@ theorem geckSimpleReflectionTorusPoint_F4 {A : Type*} [CommRing A] (i : Fin 4)
     abel
   · exact (weylReflectTorusPoint_apply_of_ne _ hj s).trans (Function.update_of_ne hj _ _).symm
 
-/-- **The roots `sⱼ αᵢ` of `F₄` as characters of the torus.** The root attached to the one-letter
-Weyl word `[j]` and the node `i` takes at a torus point `s` the value of the simple root at `i`
-at the reflection of `s` at the node `j`, written in fundamental-weight coordinates. -/
+/-- *The roots $`s_j \alpha_i` of $`F_4` as characters of the torus.* The root attached to the
+one-letter Weyl word $`[j]` and the node {lean}`i` takes at a torus point {lean}`s` the value of the
+simple root at {lean}`i` at the reflection of {lean}`s` at the node {lean}`j`, written in
+fundamental-weight coordinates. -/
 theorem torusCharacter_root_geckWeylRootIndex_singleton_F4 {A : Type*} [CommRing A] (j i : Fin 4)
     (s : Fin 4 → Aˣ) :
     torusCharacter s

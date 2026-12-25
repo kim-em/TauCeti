@@ -8,27 +8,30 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Coxeter
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Semidirect
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length on extended affine Weyl groups
 
-Multiplication identifies the extended affine Weyl group with `W_aff ⋊ Ω`, where `Ω` stabilizes
-the fundamental alcove. Its length is the Coxeter length of the first factor. More generally
-the same construction applies to every intermediate lattice between the coroot and coweight
-lattices.
+Multiplication identifies the extended affine Weyl group with $`W_{\mathrm{aff}} \rtimes \Omega`,
+where $`\Omega` stabilizes the fundamental alcove. Its length is the Coxeter length of the first
+factor. More generally the same construction applies to every intermediate lattice between the
+coroot and coweight lattices.
 
 The length counts the affine root hyperplanes separating the fundamental alcove from its image
-(`RootPairing.Base.extendedAffineLength_eq_ncard`), which gives the Iwahori–Matsumoto length formula
-(`RootPairing.Base.extendedAffineLength_eq_sum_toNat`). Conjugation by `Ω` preserves the length of
-the affine Weyl group, since it preserves the number of separating affine root hyperplanes.
-Consequently it permutes the simple reflections.
+({forward}`RootPairing.Base.extendedAffineLength_eq_ncard`), which gives the Iwahori–Matsumoto
+length formula ({forward}`RootPairing.Base.extendedAffineLength_eq_sum_toNat`). Conjugation by
+$`\Omega` preserves the length of the affine Weyl group, since it preserves the number of separating
+affine root hyperplanes. Consequently it permutes the simple reflections.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §2.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §2.3.
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §1.
-* G. Pappas and M. Rapoport, *Twisted loop groups and their affine flag varieties*, §8.
+* G. Pappas and M. Rapoport, _Twisted loop groups and their affine flag varieties_, §8.
 -/
 
 public section
@@ -83,7 +86,7 @@ theorem image_conj_range_affineWeylCoxeterSystem_simple
 variable [Archimedean R]
 
 /-- Length on the extended affine Weyl group: the Coxeter length of the affine factor in
-`W_ext = W_aff ⋊ Ω`. -/
+$`W_{\mathrm{ext}} = W_{\mathrm{aff}} \rtimes \Omega`. -/
 noncomputable def extendedAffineLength (f : P.extendedAffineWeylGroup) : ℕ :=
   b.affineWeylCoxeterSystem.length ((P.extendedAffineWeylGroupMulEquiv b).symm f).left
 
@@ -93,7 +96,7 @@ theorem extendedAffineLength_def (f : P.extendedAffineWeylGroup) :
       b.affineWeylCoxeterSystem.length ((P.extendedAffineWeylGroupMulEquiv b).symm f).left :=
   (rfl)
 
-/-- The length of `wω` is the Coxeter length of `w`. -/
+/-- The length of $`w\omega` is the Coxeter length of $`w`. -/
 @[simp]
 theorem extendedAffineLength_mulEquiv
     (x : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
@@ -147,10 +150,11 @@ theorem extendedAffineLength_eq_ncard (f : P.extendedAffineWeylGroup) {x : N}
     AffineEquiv.coe_mul, comp_apply]
   exact and_congr_left fun _ ↦ ((mem_fundamentalAlcove_iff_of_mem hx).mp hωx p.1 p.2).1
 
-/-- **The Iwahori–Matsumoto length formula.** Let `f` be an element of the extended affine Weyl
-group with `αⱼ ∘ f = α_{π j} + mⱼ`, and let `nⱼ` be `0` for a positive root `αⱼ` and `-1` for a
-negative one, so that `αⱼ` takes values between `nⱼ` and `nⱼ + 1` on the fundamental alcove. Then
-the length of `f` is the sum over all roots of the positive parts of `nⱼ - n_{π j} - mⱼ`. -/
+/-- *The Iwahori–Matsumoto length formula.* Let {lean}`f` be an element of the extended affine Weyl
+group with $`\alpha_j \circ f = \alpha_{\pi j} + m_j`, and let $`n_j` be $`0` for a positive root
+$`\alpha_j` and $`-1` for a negative one, so that $`\alpha_j` takes values between $`n_j` and
+$`n_j + 1` on the fundamental alcove. Then the length of {lean}`f` is the sum over all roots of the
+positive parts of $`n_j - n_{\pi j} - m_j`. -/
 theorem extendedAffineLength_eq_sum_toNat [Fintype ι] [DecidablePred b.IsPos]
     (f : P.extendedAffineWeylGroup) {π : ι → ι} {m : ι → ℤ}
     (hf : ∀ j x, P.root' j ((f : N ≃ᵃ[R] N) x) = P.root' (π j) x + m j) :
@@ -257,7 +261,7 @@ theorem latticeAffineLength_eq_extendedAffineLength
       (Subgroup.inclusion (P.latticeAffineWeylGroup_le_extendedAffineWeylGroup hQ hP) f) :=
   (rfl)
 
-/-- The semidirect normal form `wω` has length equal to the Coxeter length of `w`. -/
+/-- The semidirect normal form $`w\omega` has length equal to the Coxeter length of $`w`. -/
 @[simp]
 theorem latticeAffineLength_mulEquiv
     (g : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp

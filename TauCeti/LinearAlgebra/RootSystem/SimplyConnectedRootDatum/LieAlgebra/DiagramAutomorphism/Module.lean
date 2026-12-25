@@ -11,63 +11,76 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 -- Non-public: these supply the inputs of the proofs, never the vocabulary of a statement.
 import TauCeti.Algebra.Lie.DirectSum
 import TauCeti.Algebra.Lie.HighestWeight.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram symmetries of the fundamental modules and of the full-weight module
 
-Let `σ` be a symmetry of the Bourbaki-numbered Cartan matrix of a valid Dynkin type `t`, and
-`TauCeti.DynkinType.diagramLieEquiv` the automorphism `hᵢ ↦ h_{σ i}`, `eᵢ ↦ e_{σ i}`,
-`fᵢ ↦ f_{σ i}` of the pinned rational Lie algebra. Twisting the fundamental module `L(ϖ_{σ i})` by
-this automorphism gives an irreducible module in which `v⁺_{σ i}` is a highest weight vector of
-weight `ϖᵢ`, since `ϖ_{σ i}(h_{σ j}) = ϖᵢ(hⱼ)`. By the classification of irreducible highest
-weight modules it is therefore `L(ϖᵢ)`. The result is a linear equivalence
+Let $`\sigma` be a symmetry of the Bourbaki-numbered Cartan matrix of a valid Dynkin type $`t`, and
+{name}`TauCeti.DynkinType.diagramLieEquiv` the automorphism $`h_i \mapsto h_{\sigma i}`,
+$`e_i \mapsto e_{\sigma i}`, $`f_i \mapsto f_{\sigma i}` of the pinned rational Lie algebra.
+Twisting the fundamental module $`L(\varpi_{\sigma i})` by this automorphism gives an irreducible
+module in which $`v^+_{\sigma i}` is a highest weight vector of weight $`\varpi_i`, since
+$`\varpi_{\sigma i}(h_{\sigma j}) = \varpi_i(h_j)`. By the classification of irreducible highest
+weight modules it is therefore $`L(\varpi_i)`. The result is a linear equivalence
 
-```text
+```
 θ_{σ,i} : L(ϖᵢ) ≃ L(ϖ_{σ i}),   θ_{σ,i} v⁺ᵢ = v⁺_{σ i},   θ_{σ,i} (x v) = σ(x) θ_{σ,i}(v),
 ```
 
 and it is the only linear map with these two properties. It also matches the integral structures:
 the enveloping-algebra map of the diagram automorphism permutes the generators of the
-simple-generator Kostant form `U_ℤ`, so `θ_{σ,i}` maps the fundamental lattice `U_ℤ v⁺ᵢ` of
-`L(ϖᵢ)` onto the fundamental lattice `U_ℤ v⁺_{σ i}` of `L(ϖ_{σ i})`.
+simple-generator Kostant form $`U_{\mathbb{Z}}`, so $`\theta_{\sigma,i}` maps the fundamental
+lattice $`U_{\mathbb{Z}} v^+_i` of $`L(\varpi_i)` onto the fundamental lattice
+$`U_{\mathbb{Z}} v^+_{\sigma i}` of $`L(\varpi_{\sigma i})`.
 
-Assembling these over the summands gives the automorphism `θ_σ` of the full-weight module
-`V_sc(t) = ⨁ᵢ L(ϖᵢ)` that carries the `i`-th summand to the `σ i`-th one. It intertwines the
-action of `x` with that of `σ(x)`, in particular the action of `e_{±αᵢ}` with that of
-`e_{±α_{σ i}}`, which is the intertwining hypothesis of the numbered symmetries of Kostant data in
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.NumberedSymmetry`. Uniqueness
-makes `σ ↦ θ_σ` a homomorphism from the diagram symmetry group: `θ_1 = 1` and
-`θ_{στ} = θ_σ ∘ θ_τ`. The direct sum of all fundamental modules is stable under every diagram
-symmetry, so one module carries all of them, and since each `θ_{σ,i}` matches the fundamental
-lattices, `θ_σ` maps the full-weight lattice `⨁ᵢ U_ℤ v⁺ᵢ` onto itself.
+Assembling these over the summands gives the automorphism $`\theta_{\sigma}` of the full-weight
+module $`V_{\mathrm{sc}}(t) = \bigoplus_i L(\varpi_i)` that carries the $`i`-th summand to the
+$`\sigma i`-th one. It intertwines the action of $`x` with that of $`\sigma(x)`, in particular the
+action of $`e_{\pm\alpha_i}` with that of $`e_{\pm\alpha_{\sigma i}}`, which is the intertwining
+hypothesis of the numbered symmetries of Kostant data in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.NumberedSymmetry`.
+Uniqueness makes $`\sigma \mapsto \theta_{\sigma}` a homomorphism from the diagram symmetry group:
+$`\theta_1 = 1` and $`\theta_{\sigma\tau} = \theta_{\sigma} \circ \theta_{\tau}`. The direct sum of
+all fundamental modules is stable under every diagram symmetry, so one module carries all of them,
+and since each $`\theta_{\sigma,i}` matches the fundamental lattices, $`\theta_{\sigma}` maps the
+full-weight lattice $`\bigoplus_i U_{\mathbb{Z}} v^+_i` onto itself.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.fundamentalModuleDiagramEquiv`: the equivalence `L(ϖᵢ) ≃ L(ϖ_{σ i})`.
-* `TauCeti.DynkinType.scModuleDiagramEquiv`: the automorphism `θ_σ` of `V_sc(t)`.
+* {forward}`TauCeti.DynkinType.fundamentalModuleDiagramEquiv`: the equivalence
+  $`L(\varpi_i) \simeq L(\varpi_{\sigma i})`.
+* {forward}`TauCeti.DynkinType.scModuleDiagramEquiv`: the automorphism $`\theta_{\sigma}` of
+  $`V_{\mathrm{sc}}(t)`.
 
 ## Main results
 
-* `TauCeti.DynkinType.fundamentalModuleDiagramEquiv_fundamentalModuleGenerator` and
-  `TauCeti.DynkinType.fundamentalModuleDiagramEquiv_lie`: `v⁺ᵢ ↦ v⁺_{σ i}`, and the action of `x`
-  becomes the action of the diagram automorphism applied to `x`;
-  `TauCeti.DynkinType.eq_fundamentalModuleDiagramEquiv`: these characterize it.
-* `TauCeti.DynkinType.fundamentalModuleDiagramEquiv_mem_fundamentalLattice_iff`: `θ_{σ,i}` maps
-  the fundamental lattice of `L(ϖᵢ)` onto that of `L(ϖ_{σ i})`.
-* `TauCeti.DynkinType.scModuleDiagramEquiv_lof` and `TauCeti.DynkinType.scModuleDiagramEquiv_lie`:
-  `θ_σ` maps the `i`-th summand to the `σ i`-th one by `θ_{σ,i}`, and intertwines the action of
-  `x` with that of its image under the diagram automorphism;
-  `TauCeti.DynkinType.eq_scModuleDiagramEquiv`: these characterize it.
-* `TauCeti.DynkinType.scModuleDiagramEquiv_one`, `TauCeti.DynkinType.scModuleDiagramEquiv_mul`
-  and `TauCeti.DynkinType.scModuleDiagramEquiv_symm`: `σ ↦ θ_σ` is a homomorphism.
-* `TauCeti.DynkinType.scModuleDiagramEquiv_mem_scLattice_iff`: `θ_σ` maps the full-weight lattice
-  `⨁ᵢ U_ℤ v⁺ᵢ` onto itself.
+* {forward}`TauCeti.DynkinType.fundamentalModuleDiagramEquiv_fundamentalModuleGenerator` and
+  {forward}`TauCeti.DynkinType.fundamentalModuleDiagramEquiv_lie`: $`v^+_i \mapsto v^+_{\sigma i}`,
+  and the action of $`x` becomes the action of the diagram automorphism applied to $`x`;
+  {forward}`TauCeti.DynkinType.eq_fundamentalModuleDiagramEquiv`: these characterize it.
+* {forward}`TauCeti.DynkinType.fundamentalModuleDiagramEquiv_mem_fundamentalLattice_iff`:
+  $`\theta_{\sigma,i}` maps the fundamental lattice of $`L(\varpi_i)` onto that of
+  $`L(\varpi_{\sigma i})`.
+* {forward}`TauCeti.DynkinType.scModuleDiagramEquiv_lof` and
+  {forward}`TauCeti.DynkinType.scModuleDiagramEquiv_lie`: $`\theta_{\sigma}` maps the $`i`-th
+  summand to the $`\sigma i`-th one by $`\theta_{\sigma,i}`, and intertwines the action of $`x` with
+  that of its image under the diagram automorphism;
+  {forward}`TauCeti.DynkinType.eq_scModuleDiagramEquiv`: these characterize it.
+* {forward}`TauCeti.DynkinType.scModuleDiagramEquiv_one`,
+  {forward}`TauCeti.DynkinType.scModuleDiagramEquiv_mul` and
+  {forward}`TauCeti.DynkinType.scModuleDiagramEquiv_symm`: $`\sigma \mapsto \theta_{\sigma}` is a
+  homomorphism.
+* {forward}`TauCeti.DynkinType.scModuleDiagramEquiv_mem_scLattice_iff`: $`\theta_{\sigma}` maps the
+  full-weight lattice $`\bigoplus_i U_{\mathbb{Z}} v^+_i` onto itself.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 2, Corollary 1 to Theorem 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §20.3 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §20.3 and
   §27.1.
 -/
 
@@ -88,7 +101,7 @@ variable {t : DynkinType} (ht : t.Valid) {σ τ : Equiv.Perm (Fin t.rank)}
 
 /-! ### The fundamental modules -/
 
-/-- Renumbering the Cartan generators by `σ` turns `ϖ_{σ i}` into `ϖᵢ`. -/
+/-- Renumbering the Cartan generators by {lean}`σ` turns $`\varpi_{\sigma i}` into $`\varpi_i`. -/
 private theorem fundamentalWeight_cartanBasis_equiv (i : Fin t.rank)
     (x : t.cartanSubalgebra ht) :
     t.fundamentalWeight ht (σ i) ((t.cartanBasis ht).equiv (t.cartanBasis ht) σ x) =
@@ -103,7 +116,8 @@ private theorem fundamentalWeight_cartanBasis_equiv (i : Fin t.rank)
       simp only [σ.injective.eq_iff]
   exact congr($h x)
 
-/-- Through the diagram automorphism, the Cartan subalgebra acts on `v⁺_{σ i}` by `ϖᵢ`. -/
+/-- Through the diagram automorphism, the Cartan subalgebra acts on $`v^+_{\sigma i}` by
+$`\varpi_i`. -/
 private theorem lie_diagramLieEquiv_fundamentalModuleGenerator (hσ : σ ∈ t.diagramSymmetry)
     (i : Fin t.rank) (x : t.cartanSubalgebra ht) :
     ⁅t.diagramLieEquiv ht hσ x, t.fundamentalModuleGenerator ht (σ i)⁆ =
@@ -112,7 +126,7 @@ private theorem lie_diagramLieEquiv_fundamentalModuleGenerator (hσ : σ ∈ t.d
     (t.isHighestWeightVector_fundamentalModuleGenerator ht (σ i)).lie_eq_smul,
     fundamentalWeight_cartanBasis_equiv]
 
-/-- Through the diagram automorphism, the positive nilradical annihilates `v⁺_{σ i}`: it is
+/-- Through the diagram automorphism, the positive nilradical annihilates $`v^+_{\sigma i}`: it is
 generated by the raising generators, which the automorphism permutes. -/
 private theorem lie_diagramLieEquiv_fundamentalModuleGenerator_of_mem
     (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.rank) {x : t.lieAlgebra ht}
@@ -127,9 +141,10 @@ private theorem lie_diagramLieEquiv_fundamentalModuleGenerator_of_mem
       simp
   simpa using hle hx
 
-/-- **The diagram symmetry of the fundamental modules**: the linear equivalence
-`θ_{σ,i} : L(ϖᵢ) ≃ L(ϖ_{σ i})` carrying `v⁺ᵢ` to `v⁺_{σ i}` and the action of each `x` to the
-action of its image under the diagram automorphism `TauCeti.DynkinType.diagramLieEquiv`. -/
+/-- *The diagram symmetry of the fundamental modules*: the linear equivalence
+$`\theta_{\sigma,i} : L(\varpi_i) \simeq L(\varpi_{\sigma i})` carrying $`v^+_i` to
+$`v^+_{\sigma i}` and the action of each $`x` to the action of its image under the diagram
+automorphism {name}`TauCeti.DynkinType.diagramLieEquiv`. -/
 def fundamentalModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.rank) :
     t.fundamentalModule ht i ≃ₗ[ℚ] t.fundamentalModule ht (σ i) :=
   twistedEquivOfIsHighestWeightVector (t.diagramLieEquiv ht hσ).toLieHom
@@ -138,7 +153,7 @@ def fundamentalModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.ra
     (lie_diagramLieEquiv_fundamentalModuleGenerator ht hσ i)
     fun _ hx => lie_diagramLieEquiv_fundamentalModuleGenerator_of_mem ht hσ i hx
 
-/-- `θ_{σ,i}` carries the highest weight vector `v⁺ᵢ` to `v⁺_{σ i}`. -/
+/-- $`\theta_{\sigma,i}` carries the highest weight vector $`v^+_i` to $`v^+_{\sigma i}`. -/
 @[simp]
 theorem fundamentalModuleDiagramEquiv_fundamentalModuleGenerator (hσ : σ ∈ t.diagramSymmetry)
     (i : Fin t.rank) :
@@ -146,17 +161,17 @@ theorem fundamentalModuleDiagramEquiv_fundamentalModuleGenerator (hσ : σ ∈ t
       t.fundamentalModuleGenerator ht (σ i) :=
   twistedEquivOfIsHighestWeightVector_apply_self _ _ _ _ _
 
-/-- **`θ_{σ,i}` intertwines the action of `x` with that of its image under the diagram
-automorphism.** -/
+/-- *$`\theta_{\sigma,i}` intertwines the action of {lean}`x` with that of its image under the
+diagram automorphism.* -/
 theorem fundamentalModuleDiagramEquiv_lie (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.rank)
     (x : t.lieAlgebra ht) (m : t.fundamentalModule ht i) :
     t.fundamentalModuleDiagramEquiv ht hσ i ⁅x, m⁆ =
       ⁅t.diagramLieEquiv ht hσ x, t.fundamentalModuleDiagramEquiv ht hσ i m⁆ :=
   twistedEquivOfIsHighestWeightVector_lie _ _ _ _ _ x m
 
-/-- **`θ_{σ,i}` is characterized by its two defining properties**: a linear map
-`L(ϖᵢ) → L(ϖ_{σ i})` carrying `v⁺ᵢ` to `v⁺_{σ i}` and the action of each `x` to the action of its
-image under the diagram automorphism is `θ_{σ,i}`. -/
+/-- *$`\theta_{\sigma,i}` is characterized by its two defining properties*: a linear map
+$`L(\varpi_i) \to L(\varpi_{\sigma i})` carrying $`v^+_i` to $`v^+_{\sigma i}` and the action of
+each $`x` to the action of its image under the diagram automorphism is $`\theta_{\sigma,i}`. -/
 theorem eq_fundamentalModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.rank)
     {f : t.fundamentalModule ht i →ₗ[ℚ] t.fundamentalModule ht (σ i)}
     (hf : ∀ x m, f ⁅x, m⁆ = ⁅t.diagramLieEquiv ht hσ x, f m⁆)
@@ -180,7 +195,7 @@ private theorem map_diagramLieEquiv_kostantForm_le (hσ : σ ∈ t.diagramSymmet
     · simpa using (t.lieBasis ht).dividedPower_mem_kostantForm (.inr (σ j)) n
   · simpa using (t.lieBasis ht).ringChoose_mem_kostantForm (σ i) n
 
-/-- `θ_{σ,i}` intertwines the action of `u ∈ U(L)` with that of its image under the
+/-- $`\theta_{\sigma,i}` intertwines the action of $`u \in U(L)` with that of its image under the
 enveloping-algebra map of the diagram automorphism. -/
 private theorem fundamentalModuleDiagramEquiv_representation (hσ : σ ∈ t.diagramSymmetry)
     (i : Fin t.rank) (u : _root_.UniversalEnvelopingAlgebra ℚ (t.lieAlgebra ht))
@@ -209,7 +224,8 @@ private theorem fundamentalModuleDiagramEquiv_representation (hσ : σ ∈ t.dia
     LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hu
   exact hu
 
-/-- `θ_{σ,i}` carries the fundamental lattice of `L(ϖᵢ)` into that of `L(ϖ_{σ i})`. -/
+/-- $`\theta_{\sigma,i}` carries the fundamental lattice of $`L(\varpi_i)` into that of
+$`L(\varpi_{\sigma i})`. -/
 private theorem fundamentalModuleDiagramEquiv_mem_fundamentalLattice (hσ : σ ∈ t.diagramSymmetry)
     (i : Fin t.rank) {m : t.fundamentalModule ht i} (hm : m ∈ t.fundamentalLattice ht i) :
     t.fundamentalModuleDiagramEquiv ht hσ i m ∈ t.fundamentalLattice ht (σ i) := by
@@ -225,9 +241,9 @@ private theorem fundamentalModuleDiagramEquiv_mem_fundamentalLattice (hσ : σ �
       (t.fundamentalModuleGenerator_mem_fundamentalLattice ht (σ i))
   exact hle hm
 
-/-- **`θ_{σ,i}` matches the fundamental lattices**: it carries a vector of `L(ϖᵢ)` into the
-fundamental lattice of `L(ϖ_{σ i})` exactly when the vector lies in the fundamental lattice of
-`L(ϖᵢ)`. -/
+/-- *$`\theta_{\sigma,i}` matches the fundamental lattices*: it carries a vector of $`L(\varpi_i)`
+into the fundamental lattice of $`L(\varpi_{\sigma i})` exactly when the vector lies in the
+fundamental lattice of $`L(\varpi_i)`. -/
 @[simp]
 theorem fundamentalModuleDiagramEquiv_mem_fundamentalLattice_iff (hσ : σ ∈ t.diagramSymmetry)
     (i : Fin t.rank) {m : t.fundamentalModule ht i} :
@@ -262,9 +278,9 @@ theorem fundamentalModuleDiagramEquiv_mem_fundamentalLattice_iff (hσ : σ ∈ t
 
 /-! ### The full-weight module -/
 
-/-- **A linear endomorphism of `V_sc(t)` intertwining the action of `x` with that of `φ x` is
-determined by the images of the highest weight vectors `v⁺ᵢ` of the summands**, which generate
-`V_sc(t)`. -/
+/-- *A linear endomorphism of $`V_{\mathrm{sc}}(t)` intertwining the action of $`x` with that of
+$`\varphi x` is determined by the images of the highest weight vectors $`v^+_i` of the summands*,
+which generate $`V_{\mathrm{sc}}(t)`. -/
 private theorem scModule_linearMap_ext (φ : t.lieAlgebra ht → t.lieAlgebra ht)
     {f g : t.scModule ht →ₗ[ℚ] t.scModule ht} (hf : ∀ x v, f ⁅x, v⁆ = ⁅φ x, f v⁆)
     (hg : ∀ x v, g ⁅x, v⁆ = ⁅φ x, g v⁆)
@@ -277,8 +293,8 @@ private theorem scModule_linearMap_ext (φ : t.lieAlgebra ht → t.lieAlgebra ht
       (fun x m => by simp only [LinearMap.comp_apply, lof_lie ℚ, hg])
       (Set.eqOn_singleton.mpr (h i))
 
-/-- The underlying linear map of `θ_σ`: the sum over `i` of `θ_{σ,i}` followed by the inclusion
-of the `σ i`-th summand. -/
+/-- The underlying linear map of $`\theta_{\sigma}`: the sum over $`i` of $`\theta_{\sigma,i}`
+followed by the inclusion of the $`\sigma i`-th summand. -/
 private def scModuleDiagramMap (hσ : σ ∈ t.diagramSymmetry) :
     t.scModule ht →ₗ[ℚ] t.scModule ht :=
   toModule ℚ _ _ fun i =>
@@ -332,10 +348,11 @@ private theorem scModuleDiagramMap_mul (hσ : σ ∈ t.diagramSymmetry)
     -- `(σ * τ) i` reduces to `σ (τ i)`, so the two summand indices agree by `rfl`.
     rfl
 
-/-- **The diagram symmetry `θ_σ` of the full-weight module** `V_sc(t) = ⨁ᵢ L(ϖᵢ)`: the
-automorphism mapping the `i`-th summand to the `σ i`-th one by
-`TauCeti.DynkinType.fundamentalModuleDiagramEquiv`. It carries the action of each `x` to the
-action of its image under the diagram automorphism `TauCeti.DynkinType.diagramLieEquiv`. -/
+/-- *The diagram symmetry $`\theta_{\sigma}` of the full-weight module*
+$`V_{\mathrm{sc}}(t) = \bigoplus_i L(\varpi_i)`: the automorphism mapping the $`i`-th summand to the
+$`\sigma i`-th one by {name}`TauCeti.DynkinType.fundamentalModuleDiagramEquiv`. It carries the
+action of each $`x` to the action of its image under the diagram automorphism
+{name}`TauCeti.DynkinType.diagramLieEquiv`. -/
 def scModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry) : t.scModule ht ≃ₗ[ℚ] t.scModule ht :=
   LinearEquiv.ofLinearMap (scModuleDiagramMap ht hσ)
     (scModuleDiagramMap ht (t.diagramSymmetry.inv_mem hσ))
@@ -344,7 +361,8 @@ def scModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry) : t.scModule ht ≃ₗ
     (by rw [← scModuleDiagramMap_mul, ← scModuleDiagramMap_one ht]
         exact scModuleDiagramMap_congr ht (inv_mul_cancel σ))
 
-/-- **`θ_σ` maps the `i`-th summand to the `σ i`-th one** by `θ_{σ,i}`. -/
+/-- *$`\theta_{\sigma}` maps the {lean}`i`-th summand to the {lean}`σ i`-th one* by
+$`\theta_{\sigma,i}`. -/
 @[simp]
 theorem scModuleDiagramEquiv_lof (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.rank)
     (m : t.fundamentalModule ht i) :
@@ -352,19 +370,19 @@ theorem scModuleDiagramEquiv_lof (hσ : σ ∈ t.diagramSymmetry) (i : Fin t.ran
       lof ℚ _ (t.fundamentalModule ht) (σ i) (t.fundamentalModuleDiagramEquiv ht hσ i m) :=
   scModuleDiagramMap_lof ht hσ i m
 
-/-- **`θ_σ` intertwines the action of `x` with that of its image under the diagram
-automorphism.** In particular it carries the action of `eᵢ`, `fᵢ` and `hᵢ` to that of `e_{σ i}`,
-`f_{σ i}` and `h_{σ i}`. -/
+/-- *$`\theta_{\sigma}` intertwines the action of {lean}`x` with that of its image under the diagram
+automorphism.* In particular it carries the action of $`e_i`, $`f_i` and $`h_i` to that of
+$`e_{\sigma i}`, $`f_{\sigma i}` and $`h_{\sigma i}`. -/
 theorem scModuleDiagramEquiv_lie (hσ : σ ∈ t.diagramSymmetry) (x : t.lieAlgebra ht)
     (v : t.scModule ht) :
     t.scModuleDiagramEquiv ht hσ ⁅x, v⁆ =
       ⁅t.diagramLieEquiv ht hσ x, t.scModuleDiagramEquiv ht hσ v⁆ :=
   scModuleDiagramMap_lie ht hσ x v
 
-/-- **`θ_σ` is characterized by its defining properties**: a linear endomorphism of `V_sc(t)`
-carrying the action of each `x` to the action of its image under the diagram automorphism, and
-each highest weight vector `v⁺ᵢ` of the `i`-th summand to `v⁺_{σ i}` in the `σ i`-th summand, is
-`θ_σ`. -/
+/-- *$`\theta_{\sigma}` is characterized by its defining properties*: a linear endomorphism of
+$`V_{\mathrm{sc}}(t)` carrying the action of each $`x` to the action of its image under the diagram
+automorphism, and each highest weight vector $`v^+_i` of the $`i`-th summand to $`v^+_{\sigma i}` in
+the $`\sigma i`-th summand, is $`\theta_{\sigma}`. -/
 theorem eq_scModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry)
     {f : t.scModule ht →ₗ[ℚ] t.scModule ht}
     (hf : ∀ x v, f ⁅x, v⁆ = ⁅t.diagramLieEquiv ht hσ x, f v⁆)
@@ -374,19 +392,20 @@ theorem eq_scModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry)
   scModule_linearMap_ext ht (t.diagramLieEquiv ht hσ) hf (scModuleDiagramEquiv_lie ht hσ)
     fun i => by simp [hfv]
 
-/-- The identity symmetry of the diagram gives the identity of `V_sc(t)`. -/
+/-- The identity symmetry of the diagram gives the identity of $`V_{\mathrm{sc}}(t)`. -/
 @[simp]
 theorem scModuleDiagramEquiv_one :
     t.scModuleDiagramEquiv ht t.diagramSymmetry.one_mem = LinearEquiv.refl ℚ _ :=
   LinearEquiv.toLinearMap_injective (scModuleDiagramMap_one ht)
 
-/-- **`θ_{στ} = θ_σ ∘ θ_τ`**, the right-hand symmetry acting first. -/
+/-- *$`\theta_{\sigma\tau} = \theta_{\sigma} \circ \theta_{\tau}`*, the right-hand symmetry acting
+first. -/
 theorem scModuleDiagramEquiv_mul (hσ : σ ∈ t.diagramSymmetry) (hτ : τ ∈ t.diagramSymmetry) :
     t.scModuleDiagramEquiv ht (t.diagramSymmetry.mul_mem hσ hτ) =
       (t.scModuleDiagramEquiv ht hτ).trans (t.scModuleDiagramEquiv ht hσ) :=
   LinearEquiv.toLinearMap_injective (scModuleDiagramMap_mul ht hσ hτ)
 
-/-- The inverse of `θ_σ` is `θ_{σ⁻¹}`. -/
+/-- The inverse of $`\theta_{\sigma}` is $`\theta_{\sigma^{-1}}`. -/
 @[simp]
 theorem scModuleDiagramEquiv_symm (hσ : σ ∈ t.diagramSymmetry) :
     (t.scModuleDiagramEquiv ht hσ).symm =
@@ -394,7 +413,7 @@ theorem scModuleDiagramEquiv_symm (hσ : σ ∈ t.diagramSymmetry) :
   -- Both sides are built from the maps of `σ⁻¹` and of `σ⁻¹⁻¹`, which is `σ` by `rfl`.
   rw [scModuleDiagramEquiv, scModuleDiagramEquiv, LinearEquiv.symm_ofLinearMap]
 
-/-- `θ_σ` carries the full-weight lattice into itself. -/
+/-- $`\theta_{\sigma}` carries the full-weight lattice into itself. -/
 private theorem scModuleDiagramEquiv_mem_scLattice (hσ : σ ∈ t.diagramSymmetry)
     {v : t.scModule ht} (hv : v ∈ t.scLattice ht) :
     t.scModuleDiagramEquiv ht hσ v ∈ t.scLattice ht := by
@@ -404,8 +423,9 @@ private theorem scModuleDiagramEquiv_mem_scLattice (hσ : σ ∈ t.diagramSymmet
     fundamentalModuleDiagramEquiv_mem_fundamentalLattice_iff]
   exact mem_scLattice_iff.mp hv i
 
-/-- **`θ_σ` matches the full-weight lattice**: it carries a vector of `V_sc(t)` into
-`TauCeti.DynkinType.scLattice` exactly when the vector lies in `scLattice`. -/
+/-- *$`\theta_{\sigma}` matches the full-weight lattice*: it carries a vector of
+$`V_{\mathrm{sc}}(t)` into {name}`TauCeti.DynkinType.scLattice` exactly when the vector lies in
+{name}`scLattice`. -/
 @[simp]
 theorem scModuleDiagramEquiv_mem_scLattice_iff (hσ : σ ∈ t.diagramSymmetry)
     {v : t.scModule ht} :

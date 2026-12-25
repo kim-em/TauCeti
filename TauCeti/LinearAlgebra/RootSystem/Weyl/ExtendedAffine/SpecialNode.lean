@@ -7,68 +7,79 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.CoweightLattice.Basis
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Wall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ω` acts simply transitively on the special nodes
+# $`\Omega` acts simply transitively on the special nodes
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root pairing `P` over a
-linearly ordered field, with fundamental alcove `A` in the coweight space `N`, affine simple roots
-`aₖ` (`a₀ = 1 - θ` and `aᵢ = αᵢ`) and marks `mₖ`. The stabilizer `Ω` of `A` in the extended
-affine Weyl group `W_ext = P∨ ⋊ W` acts on the nodes of the affine Dynkin diagram through its
-action on the walls of `A` (`RootPairing.fundamentalAlcoveStabilizerToPerm`, written `ω ↦ σ_ω`),
-by symmetries of the affine Cartan matrix. This file proves that the map `ω ↦ σ_ω(0)` is a
-bijection from `Ω` onto the **special nodes**, the nodes of mark `1`
-(`RootPairing.fundamentalAlcoveStabilizerEquivSpecialNodes`), and deduces that every symmetry of
-the affine Cartan matrix is, in exactly one way, the action of an element of `Ω` composed with the
-extension of a symmetry of the finite Cartan matrix fixing the affine node.
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root pairing $`P` over a
+linearly ordered field, with fundamental alcove $`A` in the coweight space $`N`, affine simple roots
+$`a_k` ($`a_0 = 1 - \theta` and $`a_i = \alpha_i`) and marks $`m_k`. The stabilizer $`\Omega` of
+$`A` in the extended affine Weyl group $`W_{\mathrm{ext}} = P^{\vee} \rtimes W` acts on the nodes of
+the affine Dynkin diagram through its action on the walls of $`A`
+({name}`RootPairing.fundamentalAlcoveStabilizerToPerm`, written $`\omega \mapsto \sigma_{\omega}`),
+by symmetries of the affine Cartan matrix. This file proves that the map
+$`\omega \mapsto \sigma_{\omega}(0)` is a bijection from $`\Omega` onto the *special nodes*, the
+nodes of mark $`1` ({forward}`RootPairing.fundamentalAlcoveStabilizerEquivSpecialNodes`), and
+deduces that every symmetry of the affine Cartan matrix is, in exactly one way, the action of an
+element of $`\Omega` composed with the extension of a symmetry of the finite Cartan matrix fixing
+the affine node.
 
 ## The argument
 
-Since `ω` permutes the walls, it preserves the closed fundamental alcove `Ā`, the set where every
-`aₖ` is nonnegative. The origin is the vertex of `Ā` at which `a₀ = 1` and every other `aₖ`
-vanishes, so `ω 0` is the vertex at which `a_{σ_ω 0} = 1` and every other `aₖ` vanishes. The
-null-root relation `∑ₖ mₖ aₖ = 1` at this point shows that `σ_ω(0)` is special. Its translation
-part `ω 0` is a coweight in `Ā`, and conversely:
+Since $`\omega` permutes the walls, it preserves the closed fundamental alcove {forward_lean}`Ā`,
+the set where every $`a_k` is nonnegative. The origin is the vertex of {forward_lean}`Ā` at which
+$`a_0 = 1` and every other $`a_k` vanishes, so $`\omega 0` is the vertex at which
+$`a_{\sigma_{\omega} 0} = 1` and every other $`a_k` vanishes. The null-root relation
+$`\sum_k m_k a_k = 1` at this point shows that $`\sigma_{\omega}(0)` is special. Its translation
+part $`\omega 0` is a coweight in {forward_lean}`Ā`, and conversely:
 
-* **Uniqueness.** Two elements of `Ω` with the same translation part are equal, because
-  `Ω → P∨ / Q∨` is injective. For a root system `ω 0` is determined by the values of the simple
-  roots, hence by `σ_ω(0)`, so `ω ↦ σ_ω(0)` is injective.
-* **Existence.** Over an archimedean field, let `p` be a coweight in `Ā`. The affine Weyl group
-  carries the alcove `A - p` back to `A`, by some `g`, and then `ω = g ∘ t_{-p}` lies in `Ω`. The
-  point `ω p = g 0` lies in `Ā` and in the coroot lattice `Q∨`; every root takes a value in
-  `[-1, 1]` on `Ā`, and the only such element of `Q∨` is `0`. So `ω⁻¹ 0 = p`. For a special node
-  `j`, the fundamental coweight `ϖⱼ` is the vertex of `Ā` opposite the wall `aⱼ = 0`, since
-  `θ(ϖⱼ) = mⱼ = 1`, so it is `ω 0` for some `ω` with `σ_ω(0) = j`.
+* *Uniqueness.* Two elements of $`\Omega` with the same translation part are equal, because
+  $`\Omega \to P\lor / Q\lor` is injective. For a root system $`\omega 0` is determined by the
+  values of the simple roots, hence by $`\sigma_{\omega}(0)`, so
+  $`\omega \mapsto \sigma_{\omega}(0)` is injective.
+* *Existence.* Over an archimedean field, let $`p` be a coweight in {forward_lean}`Ā`. The affine
+  Weyl group carries the alcove $`A - p` back to $`A`, by some $`g`, and then
+  $`\omega = g \circ t_{-p}` lies in $`\Omega`. The point $`\omega p = g 0` lies in
+  {forward_lean}`Ā` and in the coroot lattice $`Q\lor`; every root takes a value in $`[-1, 1]` on
+  {forward_lean}`Ā`, and the only such element of $`Q\lor` is $`0`. So $`\omega^{-1} 0 = p`. For a
+  special node $`j`, the fundamental coweight $`\varpi_j` is the vertex of {forward_lean}`Ā`
+  opposite the wall $`a_j = 0`, since $`\theta(\varpi_j) = m_j = 1`, so it is $`\omega 0` for some
+  $`\omega` with $`\sigma_{\omega}(0) = j`.
 
-Finally, a symmetry `σ` of the affine Cartan matrix carries the affine node to a special node
-(`RootPairing.Base.apply_mem_specialNodes_iff`), which is `σ_ω(0)` for a unique `ω ∈ Ω`; then
-`σ_ω⁻¹ σ` fixes the affine node, so it is the extension of a symmetry of the finite Cartan matrix
-(`RootPairing.Base.range_affineExtension`).
+Finally, a symmetry $`\sigma` of the affine Cartan matrix carries the affine node to a special node
+({name}`RootPairing.Base.apply_mem_specialNodes_iff`), which is $`\sigma_{\omega}(0)` for a unique
+$`\omega \in \Omega`; then $`\sigma_{\omega}^{-1} \sigma` fixes the affine node, so it is the
+extension of a symmetry of the finite Cartan matrix
+({name}`RootPairing.Base.range_affineExtension`).
 
 ## Main definitions
 
-* `RootPairing.fundamentalAlcoveStabilizerEquivSpecialNodes`: the bijection `ω ↦ σ_ω(0)` from `Ω`
-  onto the special nodes.
+* {forward}`RootPairing.fundamentalAlcoveStabilizerEquivSpecialNodes`: the bijection
+  $`\omega \mapsto \sigma_{\omega}(0)` from $`\Omega` onto the special nodes.
 
 ## Main results
 
-* `RootPairing.apply_mem_closedFundamentalAlcove_iff`: `Ω` preserves the closed fundamental
-  alcove.
-* `RootPairing.exists_mem_fundamentalAlcoveStabilizer_apply_zero_eq`: every coweight in the
-  closed fundamental alcove is the translation part of an element of `Ω`.
-* `RootPairing.fundamentalAlcoveStabilizerToPerm_apply_none_mem_specialNodes`: `σ_ω(0)` is a
-  special node.
-* `RootPairing.fundamentalAlcoveStabilizerToPerm_apply_none_injective` and
-  `RootPairing.exists_fundamentalAlcoveStabilizerToPerm_apply_none_eq`: **`Ω` acts simply
-  transitively on the special nodes.**
-* `RootPairing.existsUnique_fundamentalAlcoveStabilizerToMatrixSymmetryGroup_mul_affineExtension`:
-  **every symmetry of the affine Cartan matrix is uniquely `σ_ω ∘ τ̂`**, for `ω ∈ Ω` and `τ̂` the
-  extension of a symmetry `τ` of the finite Cartan matrix.
+* {forward}`RootPairing.apply_mem_closedFundamentalAlcove_iff`: $`\Omega` preserves the closed
+  fundamental alcove.
+* {forward}`RootPairing.exists_mem_fundamentalAlcoveStabilizer_apply_zero_eq`: every coweight in the
+  closed fundamental alcove is the translation part of an element of $`\Omega`.
+* {forward}`RootPairing.fundamentalAlcoveStabilizerToPerm_apply_none_mem_specialNodes`:
+  $`\sigma_{\omega}(0)` is a special node.
+* {forward}`RootPairing.fundamentalAlcoveStabilizerToPerm_apply_none_injective` and
+  {forward}`RootPairing.exists_fundamentalAlcoveStabilizerToPerm_apply_none_eq`: *$`\Omega` acts
+  simply transitively on the special nodes.*
+* {forward}`RootPairing.existsUnique_fundamentalAlcoveStabilizerToMatrixSymmetryGroup_mul_affineExtension`:
+  *every symmetry of the affine Cartan matrix is uniquely $`\sigma_{\omega} \circ \hat{\tau}`*, for
+  $`\omega \in \Omega` and $`\hat{\tau}` the extension of a symmetry $`\tau` of the finite Cartan
+  matrix.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §2.3 (the group `Ω` and the
-  special vertices of the alcove) and §4.3 (the automorphism group of the extended Dynkin
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §2.3 (the group $`\Omega` and
+  the special vertices of the alcove) and §4.3 (the automorphism group of the extended Dynkin
   diagram).
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §1.
@@ -84,9 +95,9 @@ variable {ι R M N : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [A
   [Module R M] [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} (b : P.Base) [Finite ι]
   [Nonempty ι] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
 
-/-! ### `Ω` preserves the closed fundamental alcove -/
+/-! ### $`\Omega` preserves the closed fundamental alcove -/
 
-/-- **The stabilizer of the fundamental alcove preserves the closed fundamental alcove.** -/
+/-- *The stabilizer of the fundamental alcove preserves the closed fundamental alcove.* -/
 theorem apply_mem_closedFundamentalAlcove_iff (ω : P.fundamentalAlcoveStabilizer b) {x : N} :
     ω.val x ∈ closedFundamentalAlcove P b ↔ x ∈ closedFundamentalAlcove P b := by
   -- `ω` permutes the affine simple roots, whose nonnegativity cuts out the closed alcove.
@@ -95,15 +106,16 @@ theorem apply_mem_closedFundamentalAlcove_iff (ω : P.fundamentalAlcoveStabilize
     (fundamentalAlcoveStabilizerToPerm b ω)).symm.trans ?_
   simp
 
-/-! ### The translation part of an element of `Ω` -/
+/-! ### The translation part of an element of $`\Omega` -/
 
-/-- The translation part `ω 0` of an element of `Ω` lies in the closed fundamental alcove. -/
+/-- The translation part $`\omega 0` of an element of $`\Omega` lies in the closed fundamental
+alcove. -/
 theorem apply_zero_mem_closedFundamentalAlcove (ω : P.fundamentalAlcoveStabilizer b) :
     ω.val 0 ∈ closedFundamentalAlcove P b :=
   (apply_mem_closedFundamentalAlcove_iff b ω).2 zero_mem_closedFundamentalAlcove
 
-/-- **Every coweight in the closed fundamental alcove is the translation part of an element of
-`Ω`.** -/
+/-- *Every coweight in the closed fundamental alcove is the translation part of an element of
+$`\Omega`.* -/
 theorem exists_mem_fundamentalAlcoveStabilizer_apply_zero_eq [Archimedean R] {p : N}
     (hp : p ∈ P.coweightLattice) (hp' : p ∈ closedFundamentalAlcove P b) :
     ∃ ω ∈ P.fundamentalAlcoveStabilizer b, ω 0 = p := by
@@ -120,10 +132,11 @@ theorem exists_mem_fundamentalAlcoveStabilizer_apply_zero_eq [Archimedean R] {p 
   refine ⟨ω.val⁻¹, inv_mem ω.property, ?_⟩
   rw [← hωp, AffineEquiv.inv_def, AffineEquiv.symm_apply_apply]
 
-/-! ### The action of `Ω` on the special nodes -/
+/-! ### The action of $`\Omega` on the special nodes -/
 
-/-- At the translation part `ω 0` of `ω ∈ Ω`, every affine simple root other than `a_{σ_ω 0}`
-vanishes: `ω 0` is the vertex of the closed alcove opposite the wall `a_{σ_ω 0} = 0`. -/
+/-- At the translation part $`\omega 0` of $`\omega \in \Omega`, every affine simple root other than
+$`a_{\sigma_{\omega} 0}` vanishes: $`\omega 0` is the vertex of the closed alcove opposite the wall
+$`a_{\sigma_{\omega} 0} = 0`. -/
 private lemma affineSimpleRoot_apply_zero_eq_zero (ω : P.fundamentalAlcoveStabilizer b)
     {l : Option b.support} (hl : l ≠ fundamentalAlcoveStabilizerToPerm b ω none) :
     b.affineSimpleRoot l (ω.val 0) = 0 := by
@@ -133,7 +146,7 @@ private lemma affineSimpleRoot_apply_zero_eq_zero (ω : P.fundamentalAlcoveStabi
   · exact absurd rfl hl
   · simp
 
-/-- **`Ω` carries the affine node to a special node**: `σ_ω(0)` has mark `1`. -/
+/-- *$`\Omega` carries the affine node to a special node*: $`\sigma_{\omega}(0)` has mark $`1`. -/
 theorem fundamentalAlcoveStabilizerToPerm_apply_none_mem_specialNodes
     (ω : P.fundamentalAlcoveStabilizer b) :
     fundamentalAlcoveStabilizerToPerm b ω none ∈ b.specialNodes := by
@@ -147,8 +160,8 @@ theorem fundamentalAlcoveStabilizerToPerm_apply_none_mem_specialNodes
   rw [hk, mul_one] at h
   exact b.mem_specialNodes.mpr (by exact_mod_cast h)
 
-/-- **`Ω` acts freely on the special nodes**: for a root system, an element `ω` of `Ω` is
-determined by the node `σ_ω(0)`. -/
+/-- *$`\Omega` acts freely on the special nodes*: for a root system, an element $`\omega` of
+$`\Omega` is determined by the node $`\sigma_{\omega}(0)`. -/
 theorem fundamentalAlcoveStabilizerToPerm_apply_none_injective [P.IsRootSystem] :
     Function.Injective fun ω : P.fundamentalAlcoveStabilizer b ↦
       fundamentalAlcoveStabilizerToPerm b ω none := by
@@ -166,8 +179,8 @@ theorem fundamentalAlcoveStabilizerToPerm_apply_none_injective [P.IsRootSystem] 
   -- The simple roots are the coordinates in the fundamental coweights.
   exact b.fundamentalCoweightBasis.ext_elem fun i ↦ by simpa using heq (some i)
 
-/-- **`Ω` acts transitively on the special nodes**: for a root system over an archimedean field,
-every special node is `σ_ω(0)` for some `ω ∈ Ω`. -/
+/-- *$`\Omega` acts transitively on the special nodes*: for a root system over an archimedean field,
+every special node is $`\sigma_{\omega}(0)` for some $`\omega \in \Omega`. -/
 theorem exists_fundamentalAlcoveStabilizerToPerm_apply_none_eq [P.IsRootSystem] [Archimedean R]
     {k : Option b.support} (hk : k ∈ b.specialNodes) :
     ∃ ω : P.fundamentalAlcoveStabilizer b, fundamentalAlcoveStabilizerToPerm b ω none = k := by
@@ -185,9 +198,10 @@ theorem exists_fundamentalAlcoveStabilizerToPerm_apply_none_eq [P.IsRootSystem] 
   rw [hx0 _ hne] at h
   simp at h
 
-/-- **`Ω` acts simply transitively on the special nodes**: for a root system over an archimedean
-linearly ordered field, `ω ↦ σ_ω(0)` is a bijection from the stabilizer of the fundamental alcove
-onto the special nodes of the affine Dynkin diagram, the nodes of mark `1`. -/
+/-- *$`\Omega` acts simply transitively on the special nodes*: for a root system over an archimedean
+linearly ordered field, $`\omega \mapsto \sigma_{\omega}(0)` is a bijection from the stabilizer of
+the fundamental alcove onto the special nodes of the affine Dynkin diagram, the nodes of mark $`1`.
+-/
 noncomputable def fundamentalAlcoveStabilizerEquivSpecialNodes [P.IsRootSystem] [Archimedean R] :
     P.fundamentalAlcoveStabilizer b ≃ b.specialNodes :=
   Equiv.ofBijective
@@ -204,8 +218,8 @@ lemma coe_fundamentalAlcoveStabilizerEquivSpecialNodes_apply [P.IsRootSystem] [A
       fundamentalAlcoveStabilizerToPerm b ω none :=
   (rfl)
 
-/-- The inverse of `RootPairing.fundamentalAlcoveStabilizerEquivSpecialNodes` carries a special
-node `k` to the element `ω` of `Ω` with `σ_ω(0) = k`. -/
+/-- The inverse of {name}`RootPairing.fundamentalAlcoveStabilizerEquivSpecialNodes` carries a
+special node {lean}`k` to the element $`\omega` of $`\Omega` with $`\sigma_{\omega}(0) = k`. -/
 @[simp]
 lemma fundamentalAlcoveStabilizerToPerm_fundamentalAlcoveStabilizerEquivSpecialNodes_symm_apply
     [P.IsRootSystem] [Archimedean R] (k : b.specialNodes) :
@@ -215,12 +229,13 @@ lemma fundamentalAlcoveStabilizerToPerm_fundamentalAlcoveStabilizerEquivSpecialN
 
 /-! ### The symmetries of the affine Cartan matrix -/
 
-/-- **Every symmetry of the affine Cartan matrix is uniquely the action of an element of `Ω`
-composed with the extension of a symmetry of the finite Cartan matrix**: for a root system over an
-archimedean linearly ordered field, each automorphism `σ` of the affine Dynkin diagram is
-`σ_ω ∘ τ̂` for exactly one pair of `ω ∈ Ω` and a symmetry `τ` of the finite Cartan matrix, with
-`τ̂ = RootPairing.Base.affineExtension τ` fixing the affine node. The element `ω` is the one with
-`σ_ω(0) = σ(0)`. -/
+/-- *Every symmetry of the affine Cartan matrix is uniquely the action of an element of $`\Omega`
+composed with the extension of a symmetry of the finite Cartan matrix*: for a root system over an
+archimedean linearly ordered field, each automorphism {lean}`σ` of the affine Dynkin diagram is
+$`\sigma_{\omega} \circ \hat{\tau}` for exactly one pair of $`\omega \in \Omega` and a symmetry
+$`\tau` of the finite Cartan matrix, with $`\hat{\tau}` given by
+{name}`RootPairing.Base.affineExtension` applied to $`\tau` fixing the affine node. The element
+$`\omega` is the one with $`\sigma_{\omega}(0) = \sigma(0)`. -/
 theorem existsUnique_fundamentalAlcoveStabilizerToMatrixSymmetryGroup_mul_affineExtension
     [P.IsRootSystem] [Archimedean R] (σ : TauCeti.matrixSymmetryGroup b.affineCartanMatrix) :
     ∃! p : P.fundamentalAlcoveStabilizer b × TauCeti.matrixSymmetryGroup b.cartanMatrix,

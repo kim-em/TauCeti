@@ -9,76 +9,86 @@ public import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pinned coordinate model of the roots of type `Bₙ`
+# The pinned coordinate model of the roots of type $`B_n`
 
-This file records the roots of type `Bₙ` in the two lattices pinned by the Bourbaki numbering: the
-character lattice `Fin n → ℤ` written in the fundamental-weight basis, and the cocharacter lattice
-`Fin n → ℤ` written in the simple-coroot basis. It stops just short of assembling a `RootDatum`,
-which is done in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Datum` once the roots
-have been enumerated by `Fin (2 * n ^ 2)`.
+This file records the roots of type $`B_n` in the two lattices pinned by the Bourbaki numbering: the
+character lattice {forward_lean}`Fin n → ℤ` written in the fundamental-weight basis, and the
+cocharacter lattice {forward_lean}`Fin n → ℤ` written in the simple-coroot basis. It stops just
+short of assembling a root datum, which is done in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Datum` once the roots
+have been enumerated by {forward_lean}`Fin (2 * n ^ 2)`.
 
 ## The coordinates
 
-Write `e₀, …, e_{n-1}` for the standard basis of the classical model `ℤ ^ n`, in which the roots of
-type `Bₙ` are the `2 * n ^ 2` vectors `± e_a ± e_b` (`a ≠ b`) and `± e_a`, the simple roots are
-`αᵢ = eᵢ - eᵢ₊₁` for `i + 1 < n` and `α_{n-1} = e_{n-1}`, and the coroot of a root `α` is
-`2 α / (α, α)`, so the long roots are self-dual while `(± e_a)^∨ = ± 2 e_a`. Everything below is the
-image of that model in the two pinned lattices:
+Write $`e_0, \ldots, e_{n-1}` for the standard basis of the classical model $`\mathbb{Z}^n`, in
+which the roots of type $`B_n` are the $`2 \cdot n^2` vectors $`\pm e_a \pm e_b` ($`a \ne b`) and
+$`\pm e_a`, the simple roots are $`\alpha_i = e_i - e_{i+1}` for $`i + 1 < n` and
+$`\alpha_{n-1} = e_{n-1}`, and the coroot of a root $`\alpha` is $`2 \alpha / (\alpha, \alpha)`, so
+the long roots are self-dual while $`(\pm e_a)^\vee = \pm 2 e_a`. Everything below is the image of
+that model in the two pinned lattices:
 
-```text
+```
 weight n a   = (⟨e_a, αₖ^∨⟩)ₖ,          the character coordinates of `e_a`,
 coweight n b = the simple-coroot coordinates of `2 e_b`.
 ```
 
-The doubling in `coweight` is not a normalisation: `e_b` itself is a half-integral combination of
-the simple coroots, because `α_{n-1}^∨ = 2 e_{n-1}`, while `2 e_b` is integral. The single identity
-`TauCeti.DynkinType.TypeB.weight_dotProduct_coweight`, that the two families pair to `2 * [a = b]`,
-is what the rest of the file computes with.
+The doubling in {forward (full := TauCeti.DynkinType.TypeB.coweight)}`coweight` is not a
+normalisation: $`e_b` itself is a half-integral combination of the simple coroots, because
+$`\alpha_{n-1}^\vee = 2 e_{n-1}`, while $`2 e_b` is integral. The single identity
+{forward}`TauCeti.DynkinType.TypeB.weight_dotProduct_coweight`, that the two families pair to
+$`2 \cdot [a = b]`, is what the rest of the file computes with.
 
 ## Signed basis vectors and the pairs naming a root
 
-A root is a sum of one or two signed basis vectors on distinct axes, so `Fin (2 * n)` indexes the
-signed basis vectors, `u < n` standing for `e_u` and `u ≥ n` for `-e_{u-n}`, and a root is named by
-an unordered pair `{u, v}`, with `u = v` for a short root. Two devices make this uniform.
+A root is a sum of one or two signed basis vectors on distinct axes, so {forward_lean}`Fin (2 * n)`
+indexes the signed basis vectors, $`u < n` standing for $`e_u` and $`u \ge n` for $`-e_{u-n}`, and a
+root is named by an unordered pair $`\{u, v\}`, with $`u = v` for a short root. Two devices make
+this uniform.
 
-The cyclic offset `TauCeti.DynkinType.TypeB.shift` turns the unordered pair into the ordered datum
-`(u, d) : Fin (2 * n) × Fin n`. For a distinct admissible pair, exactly one of the two orders has
-its offset in the range `Fin n`; a short root uses the coincident order with offset zero. This is
-the index type the datum is built on, and `TauCeti.DynkinType.TypeB.index` is the inverse
-normalisation.
+The cyclic offset {forward}`TauCeti.DynkinType.TypeB.shift` turns the unordered pair into the
+ordered datum $`(u, d) \in \operatorname{Fin}(2 n) \times \operatorname{Fin}(n)`. For a distinct
+admissible pair, exactly one of the two orders has its offset in the range {forward_lean}`Fin n`; a
+short root uses the coincident order with offset zero. This is the index type the datum is built on,
+and {forward}`TauCeti.DynkinType.TypeB.index` is the inverse normalisation.
 
-The coroot is *uniform* in the pair while the root is not:
-`TauCeti.DynkinType.TypeB.corootOfPair` computes
-the simple-coroot coordinates of the coroot from the pair, and specialises to the short coroot when
-the two entries agree, since `(e_a)^∨ = 2 e_a = e_a + e_a`. It is a genuine half, and the integral
-identity `TauCeti.DynkinType.TypeB.two_smul_corootOfPair` is how the reflection identity for
-coroots is proved.
+The coroot is _uniform_ in the pair while the root is not:
+{forward}`TauCeti.DynkinType.TypeB.corootOfPair` computes the simple-coroot coordinates of the
+coroot from the pair, and specialises to the short coroot when the two entries agree, since
+$`(e_a)^\vee = 2 e_a = e_a + e_a`. It is a genuine half, and the integral identity
+{forward}`TauCeti.DynkinType.TypeB.two_smul_corootOfPair` is how the reflection identity for coroots
+is proved.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.TypeB.signedWeight` and `TauCeti.DynkinType.TypeB.signedCoweight`: the
-  coordinates of a signed basis vector and of its double.
-* `TauCeti.DynkinType.TypeB.rootOfPair` and `TauCeti.DynkinType.TypeB.corootOfPair`: the root and
-  coroot named by a pair of signed basis vectors.
-* `TauCeti.DynkinType.TypeB.reflMap`: the signed permutation realising the reflection in a root.
+* {forward}`TauCeti.DynkinType.TypeB.signedWeight` and
+  {forward}`TauCeti.DynkinType.TypeB.signedCoweight`: the coordinates of a signed basis vector and
+  of its double.
+* {forward}`TauCeti.DynkinType.TypeB.rootOfPair` and
+  {forward}`TauCeti.DynkinType.TypeB.corootOfPair`: the root and coroot named by a pair of signed
+  basis vectors.
+* {forward}`TauCeti.DynkinType.TypeB.reflMap`: the signed permutation realising the reflection in a
+  root.
 
 The coordinate definitions are used through their defining and case-characterization lemmas below;
 their bodies are not exposed to importing modules.
 
 ## Main results
 
-* `TauCeti.DynkinType.TypeB.signedWeight_reflMap` and
-  `TauCeti.DynkinType.TypeB.signedCoweight_reflMap`: the reflection
+* {forward}`TauCeti.DynkinType.TypeB.signedWeight_reflMap` and
+  {forward}`TauCeti.DynkinType.TypeB.signedCoweight_reflMap`: the reflection
   formulas on a single signed basis vector, from which the root-datum axioms follow additively.
-* `TauCeti.DynkinType.TypeB.index_eq_of_pair_mem_iff`: an index is recovered from its unordered
-  signed-vector pair.
+* {forward}`TauCeti.DynkinType.TypeB.index_eq_of_pair_mem_iff`: an index is recovered from its
+  unordered signed-vector pair.
 
 ## References
 
 The coordinates and the node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
-4--6*, Plate II, and Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+4--6*, Plate II, and Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 section 12.1.
 -/
 
@@ -90,10 +100,10 @@ variable {n : ℕ}
 
 /-! ## The two coordinate families -/
 
-/-- The character-lattice coordinates of the classical basis vector `e_a` of type `Bₙ`, namely its
-pairings `⟨e_a, αₖ^∨⟩` against the simple coroots. The last simple coroot is `2 e_{n-1}`, which is
-why the diagonal entry doubles there. The value is `0` for `n ≤ a`, where there is no basis
-vector. -/
+/-- The character-lattice coordinates of the classical basis vector $`e_a` of type $`B_n`, namely
+its pairings $`\langle e_a, \alpha_k^\vee \rangle` against the simple coroots. The last simple
+coroot is $`2 e_{n-1}`, which is why the diagonal entry doubles there. The value is $`0` for
+$`n \le a`, where there is no basis vector. -/
 def weight (n a : ℕ) : Fin n → ℤ := fun k =>
   (if a = (k : ℕ) then (if (k : ℕ) + 1 = n then 2 else 1) else 0) -
     (if a = (k : ℕ) + 1 ∧ (k : ℕ) + 1 < n then 1 else 0)
@@ -101,9 +111,9 @@ def weight (n a : ℕ) : Fin n → ℤ := fun k =>
     (if a = (k : ℕ) then (if (k : ℕ) + 1 = n then 2 else 1) else 0) -
       (if a = (k : ℕ) + 1 ∧ (k : ℕ) + 1 < n then 1 else 0) := (rfl)
 
-/-- The cocharacter-lattice coordinates of `2 e_b`, that is, its coordinates in the simple coroots
-`αₖ^∨ = e_k - e_{k+1}` and `α_{n-1}^∨ = 2 e_{n-1}`. The vector `e_b` alone is half-integral in that
-basis, so it is its double that is recorded. -/
+/-- The cocharacter-lattice coordinates of $`2 e_b`, that is, its coordinates in the simple coroots
+$`\alpha_k^\vee = e_k - e_{k+1}` and $`\alpha_{n-1}^\vee = 2 e_{n-1}`. The vector $`e_b` alone is
+half-integral in that basis, so it is its double that is recorded. -/
 def coweight (n b : ℕ) : Fin n → ℤ := fun k =>
   (if (k : ℕ) + 1 = n then 1 else 2) * (if b ≤ (k : ℕ) then 1 else 0)
 @[simp] lemma coweight_apply (n b : ℕ) (k : Fin n) : coweight n b k =
@@ -122,8 +132,8 @@ def coweight (n b : ℕ) : Fin n → ℤ := fun k =>
   simp only [coweight, Pi.zero_apply]
   rw [ite_eq_right (show ¬ b ≤ (k : ℕ) by omega), mul_zero]
 
-/-- **The fundamental pairing identity of type `Bₙ`.** In the classical model `⟨e_a, 2 e_b⟩` is
-`2 * [a = b]`, and the two pinned lattices see exactly that. -/
+/-- *The fundamental pairing identity of type $`B_n`.* In the classical model
+$`\langle e_a, 2 e_b\rangle` is $`2 \cdot [a = b]`, and the two pinned lattices see exactly that. -/
 lemma weight_dotProduct_coweight {a b : ℕ} (ha : a < n) :
     weight n a ⬝ᵥ coweight n b = if a = b then 2 else 0 := by
   simp only [dotProduct, weight_apply, coweight_apply, sub_mul, Finset.sum_sub_distrib]
@@ -141,12 +151,12 @@ lemma weight_dotProduct_coweight {a b : ℕ} (ha : a < n) :
 
 /-! ## Signed basis vectors -/
 
-/-- The axis of the signed basis vector indexed by `u`, which stands for `e_u` when `u < n` and for
-`-e_{u-n}` otherwise. -/
+/-- The axis of the signed basis vector indexed by {lean}`u`, which stands for $`e_u` when $`u < n`
+and for $`-e_{u-n}` otherwise. -/
 def axis (u : Fin (2 * n)) : ℕ := if (u : ℕ) < n then (u : ℕ) else (u : ℕ) - n
 lemma axis_def (u : Fin (2 * n)) : axis u = if (u : ℕ) < n then (u : ℕ) else (u : ℕ) - n := (rfl)
 
-/-- The sign of the signed basis vector indexed by `u`. -/
+/-- The sign of the signed basis vector indexed by {lean}`u`. -/
 def sgn (u : Fin (2 * n)) : ℤ := if (u : ℕ) < n then 1 else -1
 lemma sgn_def (u : Fin (2 * n)) : sgn u = if (u : ℕ) < n then 1 else -1 := (rfl)
 
@@ -200,11 +210,11 @@ lemma eq_or_eq_opp_of_axis_eq {u v : Fin (2 * n)} (h : axis u = axis v) : u = v 
 
 lemma ne_of_axis_ne {u v : Fin (2 * n)} (h : axis u ≠ axis v) : u ≠ v := fun hc => h (by rw [hc])
 
-/-- The character coordinates of the signed basis vector indexed by `u`. -/
+/-- The character coordinates of the signed basis vector indexed by {lean}`u`. -/
 def signedWeight (u : Fin (2 * n)) : Fin n → ℤ := sgn u • weight n (axis u)
 lemma signedWeight_def (u : Fin (2 * n)) : signedWeight u = sgn u • weight n (axis u) := (rfl)
 
-/-- The cocharacter coordinates of twice the signed basis vector indexed by `u`. -/
+/-- The cocharacter coordinates of twice the signed basis vector indexed by {lean}`u`. -/
 def signedCoweight (u : Fin (2 * n)) : Fin n → ℤ := sgn u • coweight n (axis u)
 lemma signedCoweight_def (u : Fin (2 * n)) :
     signedCoweight u = sgn u • coweight n (axis u) := (rfl)
@@ -216,8 +226,8 @@ lemma signedCoweight_def (u : Fin (2 * n)) :
     signedCoweight (opp u) = -signedCoweight u := by
   simp only [signedCoweight, sgn_opp, axis_opp, neg_smul]
 
-/-- The pairing of two signed basis vectors: `2` on the diagonal, `-2` on opposite vectors, and `0`
-on different axes. -/
+/-- The pairing of two signed basis vectors: $`2` on the diagonal, $`-2` on opposite vectors, and
+$`0` on different axes. -/
 lemma signedWeight_dotProduct_signedCoweight (u v : Fin (2 * n)) :
     signedWeight u ⬝ᵥ signedCoweight v = if u = v then 2 else if u = opp v then -2 else 0 := by
   have h := weight_dotProduct_coweight (n := n) (a := axis u) (b := axis v) (axis_lt u)
@@ -247,9 +257,9 @@ lemma signedWeight_dotProduct_of_axis_ne {u v : Fin (2 * n)} (h : axis u ≠ axi
 
 /-! ## The coroot attached to a pair of signed basis vectors -/
 
-/-- The simple-coroot coordinates of the coroot named by the pair `{u, v}`: the half of
-`signedCoweight u + signedCoweight v`, which is integral. When `u = v` this is the short coroot
-`signedCoweight u`, and otherwise it is the long coroot `± e_a ± e_b` itself. -/
+/-- The simple-coroot coordinates of the coroot named by the pair $`\{u, v\}`: the half of
+{lean}`signedCoweight u + signedCoweight v`, which is integral. When $`u = v` this is the short
+coroot {lean}`signedCoweight u`, and otherwise it is the long coroot $`\pm e_a \pm e_b` itself. -/
 def corootOfPair (u v : Fin (2 * n)) : Fin n → ℤ := fun k =>
   if (k : ℕ) + 1 = n then (if sgn u = sgn v then sgn u else 0)
   else sgn u * (if axis u ≤ (k : ℕ) then 1 else 0) + sgn v * (if axis v ≤ (k : ℕ) then 1 else 0)
@@ -279,8 +289,8 @@ lemma corootOfPair_comm (u v : Fin (2 * n)) : corootOfPair u v = corootOfPair v 
   · rw [ite_eq_right hk, ite_eq_right hk]
     ring
 
-/-- **The integral form of the halving**: twice the coroot named by `{u, v}` is
-`signedCoweight u + signedCoweight v`. -/
+/-- *The integral form of the halving*: twice the coroot named by $`\{u, v\}` is
+{lean}`signedCoweight u + signedCoweight v`. -/
 lemma two_smul_corootOfPair (u v : Fin (2 * n)) :
     (2 : ℤ) • corootOfPair u v = signedCoweight u + signedCoweight v := by
   rw [two_smul]
@@ -298,7 +308,8 @@ lemma two_smul_corootOfPair (u v : Fin (2 * n)) :
 
 /-! ## Cyclic offsets and the index of a pair -/
 
-/-- The signed basis vector `d` steps after `u` in the cyclic order on `Fin (2 * n)`. -/
+/-- The signed basis vector {lean}`d` steps after {lean}`u` in the cyclic order on
+{lean}`Fin (2 * n)`. -/
 def shift (u : Fin (2 * n)) (d : Fin n) : Fin (2 * n) :=
   ⟨if (u : ℕ) + (d : ℕ) < 2 * n then (u : ℕ) + (d : ℕ) else (u : ℕ) + (d : ℕ) - 2 * n,
     by have := u.isLt; have := d.isLt; split <;> omega⟩
@@ -317,7 +328,7 @@ lemma axis_shift_ne {u : Fin (2 * n)} {d : Fin n} (hd : (d : ℕ) ≠ 0) :
   simp only [axis, coe_shift]
   split_ifs <;> omega
 
-/-- The cyclic distance from `u` to `v` in `Fin (2 * n)`. -/
+/-- The cyclic distance from {lean}`u` to {lean}`v` in {lean}`Fin (2 * n)`. -/
 def cyclicDistance (u v : Fin (2 * n)) : ℕ :=
   if (u : ℕ) ≤ (v : ℕ) then (v : ℕ) - (u : ℕ) else (v : ℕ) + 2 * n - (u : ℕ)
 
@@ -363,8 +374,8 @@ lemma cyclicDistance_eq_rank_iff {u v : Fin (2 * n)} : cyclicDistance u v = n �
 axes, for a long root. -/
 def IsPair (u v : Fin (2 * n)) : Prop := u = v ∨ axis u ≠ axis v
 
-/-- Characterization of the signed-vector pairs that name roots of type `Bₙ`. This is the public
-introduction and elimination rule for the body-hidden predicate `IsPair`. -/
+/-- Characterization of the signed-vector pairs that name roots of type $`B_n`. This is the public
+introduction and elimination rule for the body-hidden predicate {name}`IsPair`. -/
 lemma isPair_iff (u v : Fin (2 * n)) : IsPair u v ↔ u = v ∨ axis u ≠ axis v := Iff.rfl
 
 lemma IsPair.symm {u v : Fin (2 * n)} (h : IsPair u v) : IsPair v u := h.imp Eq.symm Ne.symm
@@ -386,9 +397,9 @@ lemma isPair_shift (u : Fin (2 * n)) (d : Fin n) : IsPair u (shift u d) := by
   · exact Or.inl (shift_eq_self hd).symm
   · exact Or.inr fun hc => axis_shift_ne (n := n) (u := u) (d := d) (by omega) hc.symm
 
-/-- The canonical index in `Fin (2 * n) × Fin n` of the root named by a pair of signed basis
+/-- The canonical index in {lean}`Fin (2 * n) × Fin n` of the root named by a pair of signed basis
 vectors. For a distinct admissible pair it uses the unique order whose cyclic offset lies in
-`Fin n`; a short pair uses the coincident order with offset zero. -/
+{lean}`Fin n`; a short pair uses the coincident order with offset zero. -/
 def index (u v : Fin (2 * n)) : Fin (2 * n) × Fin n :=
   if h : cyclicDistance u v < n then (u, ⟨cyclicDistance u v, h⟩)
   else if h' : cyclicDistance v u < n then (v, ⟨cyclicDistance v u, h'⟩)
@@ -443,11 +454,11 @@ lemma rootOfPair_comm (u v : Fin (2 * n)) : rootOfPair u v = rootOfPair v u := b
     rootOfPair u v = signedWeight u + signedWeight v := by
   rw [rootOfPair, ite_eq_right h]
 
-/-- The root indexed by an element of `Fin (2 * n) × Fin n`. -/
+/-- The root indexed by an element of {lean}`Fin (2 * n) × Fin n`. -/
 def rootIdx (z : Fin (2 * n) × Fin n) : Fin n → ℤ := rootOfPair z.1 (shift z.1 z.2)
 lemma rootIdx_def (z : Fin (2 * n) × Fin n) : rootIdx z = rootOfPair z.1 (shift z.1 z.2) := (rfl)
 
-/-- The coroot indexed by an element of `Fin (2 * n) × Fin n`. -/
+/-- The coroot indexed by an element of {lean}`Fin (2 * n) × Fin n`. -/
 def corootIdx (z : Fin (2 * n) × Fin n) : Fin n → ℤ :=
   corootOfPair z.1 (shift z.1 z.2)
 lemma corootIdx_def (z : Fin (2 * n) × Fin n) :
@@ -465,8 +476,8 @@ lemma corootIdx_def (z : Fin (2 * n) × Fin n) :
   · rw [corootIdx, h2, h1]
   · rw [corootIdx, h2, h1, corootOfPair_comm]
 
-/-- Twice the pairing of any character with the coroot named by `{p, q}` is its pairing with
-`signedCoweight p + signedCoweight q`. -/
+/-- Twice the pairing of any character with the coroot named by $`\{p, q\}` is its pairing with
+{lean}`signedCoweight p + signedCoweight q`. -/
 lemma two_mul_dotProduct_corootOfPair (x : Fin n → ℤ) (p q : Fin (2 * n)) :
     2 * (x ⬝ᵥ corootOfPair p q) = x ⬝ᵥ signedCoweight p + x ⬝ᵥ signedCoweight q := by
   rw [← dotProduct_add, ← two_smul_corootOfPair, dotProduct_smul, smul_eq_mul]
@@ -483,7 +494,7 @@ lemma rootOfPair_dotProduct_corootOfPair {u v : Fin (2 * n)} (h : IsPair u v) :
     rw [rootOfPair_of_ne huv, add_dotProduct]
     omega
 
-/-- Cartan integers between roots in the classical type `B` model have absolute value at most
+/-- Cartan integers between roots in the classical type $`B` model have absolute value at most
 two. -/
 lemma abs_rootOfPair_dotProduct_corootOfPair_le_two {u v p q : Fin (2 * n)}
     (huv : IsPair u v) (hpq : IsPair p q) :
@@ -525,8 +536,8 @@ lemma abs_rootOfPair_dotProduct_corootOfPair_le_two {u v p q : Fin (2 * n)}
 /-! ## The reflection in a root -/
 
 /-- The signed permutation of the basis vectors realising the reflection in the root named by the
-pair `{p, q}`. On a long root it exchanges `p` with `-q` and `q` with `-p`; on a short root, where
-`p = q`, it is the sign change on the axis of `p`. -/
+pair $`\{p, q\}`. On a long root it exchanges {lean}`p` with $`-q` and {lean}`q` with $`-p`; on a
+short root, where $`p = q`, it is the sign change on the axis of {lean}`p`. -/
 def reflMap (p q u : Fin (2 * n)) : Fin (2 * n) :=
   if u = p then (if p = q then opp p else opp q)
   else if u = q then opp p
@@ -554,7 +565,8 @@ lemma reflMap_of_ne {u : Fin (2 * n)} (h1 : u ≠ p) (h2 : u ≠ q) (h3 : u ≠ 
     reflMap p q u = u := by
   rw [reflMap, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
 
-/-- The eight inequalities between `p`, `q` and their opposites available on a long root. -/
+/-- The eight inequalities between {lean}`p`, {lean}`q` and their opposites available on a long
+root. -/
 private lemma long_ne (hax : axis p ≠ axis q) :
     p ≠ q ∧ p ≠ opp q ∧ q ≠ p ∧ q ≠ opp p ∧ opp p ≠ q ∧ opp p ≠ opp q ∧ opp q ≠ p ∧
       opp q ≠ opp p :=
@@ -674,7 +686,7 @@ private lemma signedWeight_reflMap_of_axis_ne (hax : axis p ≠ axis q) (u : Fin
     simp only [hpair, reflMap_of_ne c1 c2 c3 c4]
     module
 
-/-- **The reflection formula on a single signed basis vector.** -/
+/-- *The reflection formula on a single signed basis vector.* -/
 lemma signedWeight_reflMap (h : IsPair p q) (u : Fin (2 * n)) :
     signedWeight (reflMap p q u) =
       signedWeight u - (signedWeight u ⬝ᵥ corootOfPair p q) • rootOfPair p q := by
@@ -727,7 +739,7 @@ private lemma signedCoweight_reflMap_of_axis_ne (hax : axis p ≠ axis q) (u : F
     simp only [c1', c2', c3', c4', reflMap_of_ne c1 c2 c3 c4, ↓reduceIte, add_zero, zero_smul,
       sub_zero]
 
-/-- **The reflection formula on the double of a single signed basis vector.** -/
+/-- *The reflection formula on the double of a single signed basis vector.* -/
 lemma signedCoweight_reflMap (h : IsPair p q) (u : Fin (2 * n)) :
     signedCoweight (reflMap p q u) =
       signedCoweight u - (rootOfPair p q ⬝ᵥ signedCoweight u) • corootOfPair p q := by
@@ -752,7 +764,7 @@ end Refl
 
 /-! ## Recovering the index from the root -/
 
-/-- The signed basis vectors occurring in a root are exactly those pairing to `2` with it. -/
+/-- The signed basis vectors occurring in a root are exactly those pairing to $`2` with it. -/
 lemma rootIdx_dotProduct_signedCoweight_eq_two_iff (z : Fin (2 * n) × Fin n) (m : Fin (2 * n)) :
     rootIdx z ⬝ᵥ signedCoweight m = 2 ↔ (m = z.1 ∨ m = shift z.1 z.2) := by
   rcases eq_or_ne z.1 (shift z.1 z.2) with heq | hne

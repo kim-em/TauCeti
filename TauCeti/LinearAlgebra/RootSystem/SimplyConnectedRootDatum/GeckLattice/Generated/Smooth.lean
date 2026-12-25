@@ -9,28 +9,31 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.Geometricall
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.Basic
 import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the generated Geck subgroup
 
 Over any field, the numbered Geck root subgroups and the Geck weight torus of a valid Dynkin type
-generate a smooth closed subgroup of `GLₙ`. Their coordinate algebras are geometrically reduced:
-an affine line for each root subgroup and a split torus for the weight torus. Smoothness follows
-from the common-kernel criterion for geometrically reduced generators.
+generate a smooth closed subgroup of $`\operatorname{GL}_n`. Their coordinate algebras are
+geometrically reduced: an affine line for each root subgroup and a split torus for the weight torus.
+Smoothness follows from the common-kernel criterion for geometrically reduced generators.
 
 ## Main results
 
-* `TauCeti.DynkinType.smoothCommHopfAlgProperty_geckGeneratedCoordinateHopfAlgebra`: the generated
-  subgroup is smooth over any field.
-* `TauCeti.DynkinType.isReduced_geckGeneratedCoordinateHopfAlgebra`: the generated subgroup has
-  reduced coordinate algebra over any field.
+* {forward}`TauCeti.DynkinType.smoothCommHopfAlgProperty_geckGeneratedCoordinateHopfAlgebra`: the
+  generated subgroup is smooth over any field.
+* {forward}`TauCeti.DynkinType.isReduced_geckGeneratedCoordinateHopfAlgebra`: the generated subgroup
+  has reduced coordinate algebra over any field.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* J. S. Milne, *Algebraic Groups* (2017), §2.h.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h.
 -/
 
 public section

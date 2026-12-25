@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Subgroup
 public import TauCeti.Algebra.Module.Primitive.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive images of root vectors and Weyl transport
 
@@ -18,7 +20,7 @@ This transports integral detection of root operators beyond the simple roots.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19.
 -/
 
 public section

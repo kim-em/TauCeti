@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The values of a root and of its coroot
 
-For a root pairing over `ℤ`, the values of a root on the coweight lattice and the values of its
-coroot on the weight lattice cannot all be even. Either family may be even on its own: the root of
-`SL₂` and the coroot of `PGL₂` are divisible by two.
+For a root pairing over $`\mathbb{Z}`, the values of a root on the coweight lattice and the values
+of its coroot on the weight lattice cannot all be even. Either family may be even on its own: the
+root of $`\operatorname{SL}_2` and the coroot of $`\operatorname{PGL}_2` are divisible by two.
 
 ## Main results
 
-* `RootPairing.eq_zero_of_forall_root'_smul_eq_zero_of_forall_coroot'_smul_eq_zero`: an element of
-  an additive group annihilated by all values of a root and of its coroot is zero.
+* {forward}`RootPairing.eq_zero_of_forall_root'_smul_eq_zero_of_forall_coroot'_smul_eq_zero`: an
+  element of an additive group annihilated by all values of a root and of its coroot is zero.
 -/
 
 public section

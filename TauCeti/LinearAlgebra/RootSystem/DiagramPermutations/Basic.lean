@@ -8,95 +8,107 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 public import TauCeti.LinearAlgebra.RootSystem.RootLength
 public import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numbered diagram permutations for the finite groups of Lie type
 
 This file pins the permutations of Bourbaki-numbered simple roots used by the graph automorphisms
-and exceptional isogenies in the construction of finite groups of Lie type.  Bourbaki node `i` is
-represented by `Fin` index `i - 1`, as in `TauCeti.DynkinType.cartanMatrix`, except in type `D`,
-where the numbering is Mathlib's `CartanMatrix.D`: the fork nodes are `0` and `1`, the branch node
-is `2`, and the chain continues from `2` to `n - 1`, so Bourbaki node `i` is at index `n - i`.
+and exceptional isogenies in the construction of finite groups of Lie type. Bourbaki node $`i` is
+represented by {name}`Fin` index $`i - 1`, as in {name}`TauCeti.DynkinType.cartanMatrix`, except in
+type $`D`, where the numbering is Mathlib's {name}`CartanMatrix.D`: the fork nodes are $`0` and
+$`1`, the branch node is $`2`, and the chain continues from $`2` to $`n - 1`, so Bourbaki node $`i`
+is at index $`n - i`.
 
 The ordinary graph automorphisms preserve the relevant Cartan matrix.  The Suzuki--Ree
 permutations instead exchange long and short nodes; the corresponding special isogenies attach
 different field exponents to the two root lengths.
 
-The conventions follow Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, plates I--IX.
+The conventions follow Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, plates I--IX.
 
 ## Main definitions
 
-* `TauCeti.graphPermA`: reversal of the `Aₙ` chain.
-* `TauCeti.graphPermD`: exchange of the indices `0` and `1`, giving the fork symmetry of `Dₙ` for
-  `4 ≤ n`.
-* `TauCeti.graphPermE6`: the order-two symmetry of `E₆`.
-* `TauCeti.trialityPermD4`: the order-three triality symmetry of `D₄`.
-* `TauCeti.lengthPermRankTwo`: the length-exchanging permutation for `B₂` and `G₂`.
-* `TauCeti.lengthPermF4`: the length-exchanging permutation for `F₄`.
-* `TauCeti.DynkinType.diagramSymmetry`: the group of node permutations preserving the Cartan matrix
-  of a Dynkin type, of which the graph permutations above are members.
+* {forward}`TauCeti.graphPermA`: reversal of the $`A_n` chain.
+* {forward}`TauCeti.graphPermD`: exchange of the indices $`0` and $`1`, giving the fork symmetry of
+  $`D_n` for $`4 \le n`.
+* {forward}`TauCeti.graphPermE6`: the order-two symmetry of $`E_6`.
+* {forward}`TauCeti.trialityPermD4`: the order-three triality symmetry of $`D_4`.
+* {forward}`TauCeti.lengthPermRankTwo`: the length-exchanging permutation for $`B_2` and $`G_2`.
+* {forward}`TauCeti.lengthPermF4`: the length-exchanging permutation for $`F_4`.
+* {forward}`TauCeti.DynkinType.diagramSymmetry`: the group of node permutations preserving the
+  Cartan matrix of a Dynkin type, of which the graph permutations above are members.
 
 ## Main results
 
-* `TauCeti.orderOf_graphPermA`, `TauCeti.orderOf_graphPermD`, `TauCeti.orderOf_graphPermE6` and
-  `TauCeti.orderOf_trialityPermD4`: the graph permutations have order exactly two (for
-  `graphPermA`, on at least two nodes), except for triality, which has order three, with
-  `TauCeti.trialityPermD4_apply_apply_apply` the pointwise form of that order relation.
-* `TauCeti.cartanMatrix_A_graphPermA`, `TauCeti.cartanMatrix_D_graphPermD`,
-  `TauCeti.cartanMatrix_E6_graphPermE6` and `TauCeti.cartanMatrix_D4_trialityPermD4`: each graph
-  permutation is an automorphism of the corresponding Cartan matrix, and
-  `TauCeti.reindex_cartanMatrix_A_graphPermA` restates the type-`A` case in `Matrix.reindex` form.
-* `TauCeti.cartanMatrix_B2_lengthPermRankTwo`, `TauCeti.cartanMatrix_G2_lengthPermRankTwo` and
-  `TauCeti.cartanMatrix_F4_lengthPermF4`: each length permutation instead carries its Cartan matrix
-  to the transposed matrix, and `TauCeti.cartanMatrix_B2_submatrix_lengthPermRankTwo_ne` and its
-  two counterparts record that this is a different matrix, so a length permutation is not a
-  diagram symmetry.
-* `TauCeti.lengthPermRankTwo_lengthPermRankTwo` and `TauCeti.lengthPermF4_lengthPermF4`: the length
-  permutations are involutions, and `TauCeti.lengthPermRankTwo_apply`,
-  `TauCeti.graphPermA_apply` and `TauCeti.lengthPermF4_apply` evaluate them as reversals.
-* `TauCeti.DynkinType.graphPermA_mem_diagramSymmetry`,
-  `TauCeti.DynkinType.graphPermD_mem_diagramSymmetry`,
-  `TauCeti.DynkinType.graphPermE6_mem_diagramSymmetry` and
-  `TauCeti.DynkinType.trialityPermD4_mem_diagramSymmetry`: each graph permutation lies in the
-  corresponding `diagramSymmetry` group.
-* `TauCeti.DynkinType.diagramSymmetry_E8_eq_bot`: the diagram of `E₈` has no nontrivial symmetry.
-* `TauCeti.DynkinType.mem_diagramSymmetry_of_mem_matrixSymmetryGroup`: a numbering identifying a
-  matrix with a Cartan matrix carries the symmetries of the matrix to diagram symmetries.
+* {forward}`TauCeti.orderOf_graphPermA`, {forward}`TauCeti.orderOf_graphPermD`,
+  {forward}`TauCeti.orderOf_graphPermE6` and {forward}`TauCeti.orderOf_trialityPermD4`: the graph
+  permutations have order exactly two (for {forward (full := TauCeti.graphPermA)}`graphPermA`, on at
+  least two nodes), except for triality, which has order three, with
+  {forward}`TauCeti.trialityPermD4_apply_apply_apply` the pointwise form of that order relation.
+* {forward}`TauCeti.cartanMatrix_A_graphPermA`, {forward}`TauCeti.cartanMatrix_D_graphPermD`,
+  {forward}`TauCeti.cartanMatrix_E6_graphPermE6` and
+  {forward}`TauCeti.cartanMatrix_D4_trialityPermD4`: each graph permutation is an automorphism of
+  the corresponding Cartan matrix, and {forward}`TauCeti.reindex_cartanMatrix_A_graphPermA` restates
+  the type-$`A` case in {name}`Matrix.reindex` form.
+* {forward}`TauCeti.cartanMatrix_B2_lengthPermRankTwo`,
+  {forward}`TauCeti.cartanMatrix_G2_lengthPermRankTwo` and
+  {forward}`TauCeti.cartanMatrix_F4_lengthPermF4`: each length permutation instead carries its
+  Cartan matrix to the transposed matrix, and
+  {forward}`TauCeti.cartanMatrix_B2_submatrix_lengthPermRankTwo_ne` and its two counterparts record
+  that this is a different matrix, so a length permutation is not a diagram symmetry.
+* {forward}`TauCeti.lengthPermRankTwo_lengthPermRankTwo` and
+  {forward}`TauCeti.lengthPermF4_lengthPermF4`: the length permutations are involutions, and
+  {forward}`TauCeti.lengthPermRankTwo_apply`, {forward}`TauCeti.graphPermA_apply` and
+  {forward}`TauCeti.lengthPermF4_apply` evaluate them as reversals.
+* {forward}`TauCeti.DynkinType.graphPermA_mem_diagramSymmetry`,
+  {forward}`TauCeti.DynkinType.graphPermD_mem_diagramSymmetry`,
+  {forward}`TauCeti.DynkinType.graphPermE6_mem_diagramSymmetry` and
+  {forward}`TauCeti.DynkinType.trialityPermD4_mem_diagramSymmetry`: each graph permutation lies in
+  the corresponding {forward (full := TauCeti.DynkinType.diagramSymmetry)}`diagramSymmetry` group.
+* {forward}`TauCeti.DynkinType.diagramSymmetry_E8_eq_bot`: the diagram of $`E_8` has no nontrivial
+  symmetry.
+* {forward}`TauCeti.DynkinType.mem_diagramSymmetry_of_mem_matrixSymmetryGroup`: a numbering
+  identifying a matrix with a Cartan matrix carries the symmetries of the matrix to diagram
+  symmetries.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The `Aₙ` diagram automorphism, reversing its chain of Bourbaki-numbered nodes. -/
+/-- The $`A_n` diagram automorphism, reversing its chain of Bourbaki-numbered nodes. -/
 def graphPermA (n : ℕ) : Equiv.Perm (Fin n) :=
   Fin.revPerm
 
-/-- The permutation exchanging the indices `0` and `1` of `Fin n`. For `4 ≤ n`, this is the `Dₙ`
-diagram automorphism exchanging its two fork nodes and fixing the chain, in the numbering of
-`CartanMatrix.D`. -/
+/-- The permutation exchanging the indices $`0` and $`1` of {lean}`Fin n`. For $`4 \le n`, this is
+the $`D_n` diagram automorphism exchanging its two fork nodes and fixing the chain, in the numbering
+of {name}`CartanMatrix.D`. -/
 def graphPermD (n : ℕ) (hn : 2 ≤ n) : Equiv.Perm (Fin n) :=
   Equiv.swap ⟨0, by omega⟩ ⟨1, by omega⟩
 
-/-- The `E₆` diagram automorphism, exchanging Bourbaki nodes `1 ↔ 6` and `3 ↔ 5`. -/
+/-- The $`E_6` diagram automorphism, exchanging Bourbaki nodes $`1 \leftrightarrow 6` and
+$`3 \leftrightarrow 5`. -/
 def graphPermE6 : Equiv.Perm (Fin 6) :=
   Equiv.swap 0 5 * Equiv.swap 2 4
 
-/-- Triality of `D₄`, cycling its three outer nodes `(3 1 0)` and fixing the central node `2`, in
-the numbering of `CartanMatrix.D`. In Bourbaki's numbering this is `α₁ ↦ α₃ ↦ α₄ ↦ α₁`. -/
+/-- Triality of $`D_4`, cycling its three outer nodes $`(3\;1\;0)` and fixing the central node $`2`,
+in the numbering of {name}`CartanMatrix.D`. In Bourbaki's numbering this is
+$`\alpha_1 \mapsto \alpha_3 \mapsto \alpha_4 \mapsto \alpha_1`. -/
 def trialityPermD4 : Equiv.Perm (Fin 4) :=
   Equiv.swap 3 0 * Equiv.swap 3 1
 
-/-- The length-exchanging permutation of the two nodes of `B₂` and `G₂`. -/
+/-- The length-exchanging permutation of the two nodes of $`B_2` and $`G_2`. -/
 def lengthPermRankTwo : Equiv.Perm (Fin 2) :=
   Equiv.swap 0 1
 
-/-- The length-exchanging permutation of `F₄`, reversing its four-node diagram. -/
+/-- The length-exchanging permutation of $`F_4`, reversing its four-node diagram. -/
 def lengthPermF4 : Equiv.Perm (Fin 4) :=
   graphPermA 4
 
 /-- Reversal of a chain of at least two nodes moves the first node, so it is not the identity.
-The bound is necessary: `graphPermA 0` and `graphPermA 1` are the identity. -/
+The bound is necessary: {lean}`graphPermA 0` and {lean}`graphPermA 1` are the identity. -/
 theorem graphPermA_ne_one {n : ℕ} (hn : 2 ≤ n) : graphPermA n ≠ 1 := by
   intro h
   have h0 : n - (0 + 1) = 0 := by
@@ -105,7 +117,7 @@ theorem graphPermA_ne_one {n : ℕ} (hn : 2 ≤ n) : graphPermA n ≠ 1 := by
     exact congrArg Fin.val h1
   omega
 
-/-- Reversing the `Aₙ` chain twice is the identity. -/
+/-- Reversing the $`A_n` chain twice is the identity. -/
 @[simp] theorem graphPermA_sq (n : ℕ) : graphPermA n ^ 2 = 1 := by
   ext i
   simp [graphPermA, pow_two, Equiv.Perm.mul_apply]
@@ -118,20 +130,20 @@ theorem graphPermA_ne_one {n : ℕ} (hn : 2 ≤ n) : graphPermA n ≠ 1 := by
 @[simp] theorem orderOf_graphPermA {n : ℕ} (hn : 2 ≤ n) : orderOf (graphPermA n) = 2 :=
   orderOf_eq_prime (graphPermA_sq n) (graphPermA_ne_one hn)
 
-/-- The fork swap sends index `0` to index `1`; for `4 ≤ n`, these are the two `Dₙ` fork
+/-- The fork swap sends index $`0` to index $`1`; for $`4 \le n`, these are the two $`D_n` fork
 nodes. -/
 @[simp] lemma graphPermD_apply_left (n : ℕ) (hn : 2 ≤ n) :
     graphPermD n hn ⟨0, by omega⟩ = ⟨1, by omega⟩ := by
   simp [graphPermD]
 
-/-- The fork swap sends index `1` to index `0`; for `4 ≤ n`, these are the two `Dₙ` fork
+/-- The fork swap sends index $`1` to index $`0`; for $`4 \le n`, these are the two $`D_n` fork
 nodes. -/
 @[simp] lemma graphPermD_apply_right (n : ℕ) (hn : 2 ≤ n) :
     graphPermD n hn ⟨1, by omega⟩ = ⟨0, by omega⟩ := by
   simp [graphPermD]
 
-/-- The fork swap fixes every index except `0` and `1`; for `4 ≤ n`, these are the two `Dₙ` fork
-nodes. -/
+/-- The fork swap fixes every index except $`0` and $`1`; for $`4 \le n`, these are the two $`D_n`
+fork nodes. -/
 @[simp] lemma graphPermD_apply_of_ne_of_ne (n : ℕ) (hn : 2 ≤ n) (i : Fin n)
     (hi : (i : ℕ) ≠ 0) (hi' : (i : ℕ) ≠ 1) : graphPermD n hn i = i := by
   apply Equiv.swap_apply_of_ne_of_ne <;> simpa [Fin.ext_iff]
@@ -167,22 +179,23 @@ namespace DynkinType
 def typeDBourbakiForkSwap (n : ℕ) (hn : 2 ≤ n) : Equiv.Perm (Fin n) :=
   Equiv.swap ⟨n - 2, by omega⟩ ⟨n - 1, by omega⟩
 
-/-- The Bourbaki fork swap sends index `n - 2` to index `n - 1`. -/
+/-- The Bourbaki fork swap sends index $`n - 2` to index $`n - 1`. -/
 @[simp] lemma typeDBourbakiForkSwap_apply_left (n : ℕ) (hn : 2 ≤ n) :
     typeDBourbakiForkSwap n hn ⟨n - 2, by omega⟩ = ⟨n - 1, by omega⟩ := by
   simp [typeDBourbakiForkSwap]
 
-/-- The Bourbaki fork swap sends index `n - 1` to index `n - 2`. -/
+/-- The Bourbaki fork swap sends index $`n - 1` to index $`n - 2`. -/
 @[simp] lemma typeDBourbakiForkSwap_apply_right (n : ℕ) (hn : 2 ≤ n) :
     typeDBourbakiForkSwap n hn ⟨n - 1, by omega⟩ = ⟨n - 2, by omega⟩ := by
   simp [typeDBourbakiForkSwap]
 
-/-- The Bourbaki fork swap fixes every index except `n - 2` and `n - 1`. -/
+/-- The Bourbaki fork swap fixes every index except $`n - 2` and $`n - 1`. -/
 @[simp] lemma typeDBourbakiForkSwap_apply_of_ne_of_ne (n : ℕ) (hn : 2 ≤ n) (i : Fin n)
     (hi : (i : ℕ) ≠ n - 2) (hi' : (i : ℕ) ≠ n - 1) : typeDBourbakiForkSwap n hn i = i := by
   apply Equiv.swap_apply_of_ne_of_ne <;> simpa [Fin.ext_iff]
 
-/-- The Bourbaki fork swap is `TauCeti.graphPermD` conjugated by the reversal of `Fin n`. -/
+/-- The Bourbaki fork swap is {name}`TauCeti.graphPermD` conjugated by the reversal of
+{lean}`Fin n`. -/
 theorem typeDBourbakiForkSwap_apply_rev (n : ℕ) (hn : 2 ≤ n) (i : Fin n) :
     typeDBourbakiForkSwap n hn i.rev = (graphPermD n hn i).rev := by
   by_cases h0 : (i : ℕ) = 0
@@ -204,43 +217,43 @@ theorem typeDBourbakiForkSwap_apply_rev (n : ℕ) (hn : 2 ≤ n) (i : Fin n) :
 
 end DynkinType
 
-/-- The `E₆` graph permutation sends node `0` to node `5`. -/
+/-- The $`E_6` graph permutation sends node $`0` to node $`5`. -/
 @[simp] lemma graphPermE6_apply_zero : graphPermE6 0 = 5 := by decide
-/-- The `E₆` graph permutation fixes node `1`. -/
+/-- The $`E_6` graph permutation fixes node $`1`. -/
 @[simp] lemma graphPermE6_apply_one : graphPermE6 1 = 1 := by decide
-/-- The `E₆` graph permutation sends node `2` to node `4`. -/
+/-- The $`E_6` graph permutation sends node $`2` to node $`4`. -/
 @[simp] lemma graphPermE6_apply_two : graphPermE6 2 = 4 := by decide
-/-- The `E₆` graph permutation fixes node `3`. -/
+/-- The $`E_6` graph permutation fixes node $`3`. -/
 @[simp] lemma graphPermE6_apply_three : graphPermE6 3 = 3 := by decide
-/-- The `E₆` graph permutation sends node `4` to node `2`. -/
+/-- The $`E_6` graph permutation sends node $`4` to node $`2`. -/
 @[simp] lemma graphPermE6_apply_four : graphPermE6 4 = 2 := by decide
-/-- The `E₆` graph permutation sends node `5` to node `0`. -/
+/-- The $`E_6` graph permutation sends node $`5` to node $`0`. -/
 @[simp] lemma graphPermE6_apply_five : graphPermE6 5 = 0 := by decide
 
-/-- Applying the `E₆` graph permutation twice is the identity. -/
+/-- Applying the $`E_6` graph permutation twice is the identity. -/
 @[simp] theorem graphPermE6_sq : graphPermE6 ^ 2 = 1 := by decide
 
-/-- The `E₆` graph permutation is its own inverse. -/
+/-- The $`E_6` graph permutation is its own inverse. -/
 @[simp] lemma graphPermE6_symm : graphPermE6.symm = graphPermE6 := by decide
 
-/-- The `E₆` graph permutation has order exactly two. -/
+/-- The $`E_6` graph permutation has order exactly two. -/
 @[simp] theorem orderOf_graphPermE6 : orderOf graphPermE6 = 2 :=
   orderOf_eq_prime graphPermE6_sq (by decide)
 
-/-- Triality sends outer node `0` to outer node `3`. -/
+/-- Triality sends outer node $`0` to outer node $`3`. -/
 @[simp] lemma trialityPermD4_apply_zero : trialityPermD4 0 = 3 := by decide
-/-- Triality sends outer node `1` to outer node `0`. -/
+/-- Triality sends outer node $`1` to outer node $`0`. -/
 @[simp] lemma trialityPermD4_apply_one : trialityPermD4 1 = 0 := by decide
-/-- Triality fixes the central node `2`. -/
+/-- Triality fixes the central node $`2`. -/
 @[simp] lemma trialityPermD4_apply_two : trialityPermD4 2 = 2 := by decide
-/-- Triality sends outer node `3` to outer node `1`. -/
+/-- Triality sends outer node $`3` to outer node $`1`. -/
 @[simp] lemma trialityPermD4_apply_three : trialityPermD4 3 = 1 := by decide
 
 /-- Applying triality three times is the identity. -/
 @[simp] theorem trialityPermD4_pow_three : trialityPermD4 ^ 3 = 1 := by decide
 
-/-- Applying triality three times fixes every node of the `D₄` diagram; the pointwise form of
-`TauCeti.trialityPermD4_pow_three`. -/
+/-- Applying triality three times fixes every node of the $`D_4` diagram; the pointwise form of
+{name}`TauCeti.trialityPermD4_pow_three`. -/
 @[simp] theorem trialityPermD4_apply_apply_apply (i : Fin 4) :
     trialityPermD4 (trialityPermD4 (trialityPermD4 i)) = i := by
   have h := congrArg (fun π : Equiv.Perm (Fin 4) => π i) trialityPermD4_pow_three
@@ -250,9 +263,9 @@ end DynkinType
 @[simp] theorem orderOf_trialityPermD4 : orderOf trialityPermD4 = 3 :=
   orderOf_eq_prime trialityPermD4_pow_three (by decide)
 
-/-- The rank-two length permutation sends node `0` to node `1`. -/
+/-- The rank-two length permutation sends node $`0` to node $`1`. -/
 @[simp] lemma lengthPermRankTwo_apply_zero : lengthPermRankTwo 0 = 1 := by decide
-/-- The rank-two length permutation sends node `1` to node `0`. -/
+/-- The rank-two length permutation sends node $`1` to node $`0`. -/
 @[simp] lemma lengthPermRankTwo_apply_one : lengthPermRankTwo 1 = 0 := by decide
 
 /-- Exchanging the two rank-two nodes twice is the identity. -/
@@ -278,7 +291,7 @@ theorem lengthPermRankTwo_apply (i : Fin 2) : lengthPermRankTwo i = i.rev := by
 theorem graphPermA_apply (n : ℕ) (i : Fin n) : graphPermA n i = i.rev := by
   simp only [graphPermA, Fin.revPerm_apply]
 
-/-- Reversal of the `F₄` diagram sends node `i` to the node at the mirrored index. -/
+/-- Reversal of the $`F_4` diagram sends node {lean}`i` to the node at the mirrored index. -/
 lemma lengthPermF4_apply (i : Fin 4) : lengthPermF4 i = i.rev :=
   graphPermA_apply 4 i
 
@@ -286,11 +299,11 @@ lemma lengthPermF4_apply (i : Fin 4) : lengthPermF4 i = i.rev :=
 @[simp] theorem graphPermA_graphPermA (n : ℕ) (i : Fin n) : graphPermA n (graphPermA n i) = i := by
   simp only [graphPermA, Fin.revPerm_apply, Fin.rev_rev]
 
-/-- Reversing the `F₄` diagram is an involution. -/
+/-- Reversing the $`F_4` diagram is an involution. -/
 @[simp] theorem lengthPermF4_lengthPermF4 (i : Fin 4) : lengthPermF4 (lengthPermF4 i) = i :=
   graphPermA_graphPermA 4 i
 
-/-- Reversal is an automorphism of the type-`A` Cartan matrix. -/
+/-- Reversal is an automorphism of the type-$`A` Cartan matrix. -/
 @[simp] theorem cartanMatrix_A_graphPermA (n : ℕ) (i j : Fin n) :
     (DynkinType.A n).cartanMatrix (graphPermA n i) (graphPermA n j) =
       (DynkinType.A n).cartanMatrix i j := by
@@ -298,14 +311,14 @@ lemma lengthPermF4_apply (i : Fin 4) : lengthPermF4 i = i.rev :=
     Fin.revPerm_apply, Fin.ext_iff, Fin.val_rev]
   split_ifs <;> omega
 
-/-- Reversal is an automorphism of the type-`A` Cartan matrix, in `Matrix.reindex` form. -/
+/-- Reversal is an automorphism of the type-$`A` Cartan matrix, in {name}`Matrix.reindex` form. -/
 theorem reindex_cartanMatrix_A_graphPermA (n : ℕ) :
     (CartanMatrix.A n).reindex (graphPermA n) (graphPermA n) = CartanMatrix.A n := by
   ext i j
   rw [Matrix.reindex_apply, Matrix.submatrix_apply, graphPermA_symm, ← DynkinType.cartanMatrix_A]
   exact cartanMatrix_A_graphPermA n i j
 
-/-- Swapping the fork nodes is an automorphism of the type-`D` Cartan matrix. -/
+/-- Swapping the fork nodes is an automorphism of the type-$`D` Cartan matrix. -/
 @[simp] theorem cartanMatrix_D_graphPermD (n : ℕ) (hn : 4 ≤ n) (i j : Fin n) :
     (DynkinType.D n).cartanMatrix (graphPermD n (by omega) i) (graphPermD n (by omega) j) =
       (DynkinType.D n).cartanMatrix i j := by
@@ -318,32 +331,32 @@ theorem reindex_cartanMatrix_A_graphPermA (n : ℕ) :
   rw [DynkinType.cartanMatrix_D]
   exact congrFun₂ h i j
 
-/-- The pinned order-two permutation is an automorphism of the type-`E₆` Cartan matrix. -/
+/-- The pinned order-two permutation is an automorphism of the type-$`E_6` Cartan matrix. -/
 @[simp] theorem cartanMatrix_E6_graphPermE6 (i j : Fin 6) :
     DynkinType.E6.cartanMatrix (graphPermE6 i) (graphPermE6 j) =
       DynkinType.E6.cartanMatrix i j := by
   fin_cases i <;> fin_cases j <;> simp [DynkinType.cartanMatrix_E6, CartanMatrix.E]
 
-/-- The pinned triality permutation is an automorphism of the type-`D₄` Cartan matrix. -/
+/-- The pinned triality permutation is an automorphism of the type-$`D_4` Cartan matrix. -/
 @[simp] theorem cartanMatrix_D4_trialityPermD4 (i j : Fin 4) :
     (DynkinType.D 4).cartanMatrix (trialityPermD4 i) (trialityPermD4 j) =
       (DynkinType.D 4).cartanMatrix i j := by
   fin_cases i <;> fin_cases j <;>
     simp [DynkinType.cartanMatrix_D, CartanMatrix.D]
 
-/-- The rank-two permutation exchanges the long and short nodes of `B₂`. -/
+/-- The rank-two permutation exchanges the long and short nodes of $`B_2`. -/
 @[simp] theorem isLongSimpleRoot_lengthPermRankTwo_iff_not_isLongSimpleRoot_B2 (i : Fin 2) :
     (DynkinType.B 2).IsLongSimpleRoot (lengthPermRankTwo i) ↔
       ¬ (DynkinType.B 2).IsLongSimpleRoot i := by
   fin_cases i <;> simp [DynkinType.isLongSimpleRoot_B, lengthPermRankTwo]
 
-/-- The rank-two permutation exchanges the long and short nodes of `G₂`. -/
+/-- The rank-two permutation exchanges the long and short nodes of $`G_2`. -/
 @[simp] theorem isLongSimpleRoot_lengthPermRankTwo_iff_not_isLongSimpleRoot_G2 (i : Fin 2) :
     DynkinType.G2.IsLongSimpleRoot (lengthPermRankTwo i) ↔
       ¬ DynkinType.G2.IsLongSimpleRoot i := by
   fin_cases i <;> simp [DynkinType.isLongSimpleRoot_G2, lengthPermRankTwo]
 
-/-- Diagram reversal exchanges the long and short nodes of `F₄`. -/
+/-- Diagram reversal exchanges the long and short nodes of $`F_4`. -/
 @[simp] theorem isLongSimpleRoot_lengthPermF4_iff_not_isLongSimpleRoot_F4 (i : Fin 4) :
     DynkinType.F4.IsLongSimpleRoot (lengthPermF4 i) ↔
       ¬ DynkinType.F4.IsLongSimpleRoot i := by
@@ -353,46 +366,46 @@ theorem reindex_cartanMatrix_A_graphPermA (n : ℕ) :
 
 A length-exchanging permutation is not a symmetry of its diagram: it carries the Cartan matrix to
 the transposed matrix, which is the Cartan matrix of the dual diagram. That is the reason the
-families `²B₂`, `²G₂` and `²F₄` are built from an odd power of a half-Frobenius rather than from a
-graph automorphism composed with a field Frobenius, and it is what makes the exceptional isogeny
-attach the two different exponents `1` and `p` to the two root lengths. -/
+families $`{}^2B_2`, $`{}^2G_2` and $`{}^2F_4` are built from an odd power of a half-Frobenius
+rather than from a graph automorphism composed with a field Frobenius, and it is what makes the
+exceptional isogeny attach the two different exponents $`1` and $`p` to the two root lengths. -/
 
-/-- The rank-two length permutation carries the `B₂` Cartan matrix to its transpose. -/
+/-- The rank-two length permutation carries the $`B_2` Cartan matrix to its transpose. -/
 @[simp] theorem cartanMatrix_B2_lengthPermRankTwo (i j : Fin 2) :
     (DynkinType.B 2).cartanMatrix (lengthPermRankTwo i) (lengthPermRankTwo j) =
       (DynkinType.B 2).cartanMatrix j i := by
   fin_cases i <;> fin_cases j <;> simp [DynkinType.cartanMatrix_B, CartanMatrix.B]
 
-/-- The rank-two length permutation carries the `G₂` Cartan matrix to its transpose. -/
+/-- The rank-two length permutation carries the $`G_2` Cartan matrix to its transpose. -/
 @[simp] theorem cartanMatrix_G2_lengthPermRankTwo (i j : Fin 2) :
     DynkinType.G2.cartanMatrix (lengthPermRankTwo i) (lengthPermRankTwo j) =
       DynkinType.G2.cartanMatrix j i := by
   fin_cases i <;> fin_cases j <;> simp [DynkinType.cartanMatrix_G2, CartanMatrix.G₂]
 
-/-- Diagram reversal carries the `F₄` Cartan matrix to its transpose. -/
+/-- Diagram reversal carries the $`F_4` Cartan matrix to its transpose. -/
 @[simp] theorem cartanMatrix_F4_lengthPermF4 (i j : Fin 4) :
     DynkinType.F4.cartanMatrix (lengthPermF4 i) (lengthPermF4 j) =
       DynkinType.F4.cartanMatrix j i := by
   fin_cases i <;> fin_cases j <;>
     simp [DynkinType.cartanMatrix_F4, CartanMatrix.F₄, lengthPermF4, graphPermA]
 
-/-- The rank-two length permutation is not an automorphism of the `B₂` Cartan matrix: the entry it
-moves to the corner `(0, 1)` is `-1` rather than `-2`. -/
+/-- The rank-two length permutation is not an automorphism of the $`B_2` Cartan matrix: the entry it
+moves to the corner $`(0, 1)` is $`-1` rather than $`-2`. -/
 theorem cartanMatrix_B2_submatrix_lengthPermRankTwo_ne :
     (DynkinType.B 2).cartanMatrix.submatrix lengthPermRankTwo lengthPermRankTwo ≠
       (DynkinType.B 2).cartanMatrix := fun h => by
   have := congrFun (congrFun h 0) 1
   simp [Matrix.submatrix_apply, DynkinType.cartanMatrix_B, CartanMatrix.B] at this
 
-/-- The rank-two length permutation is not an automorphism of the `G₂` Cartan matrix. -/
+/-- The rank-two length permutation is not an automorphism of the $`G_2` Cartan matrix. -/
 theorem cartanMatrix_G2_submatrix_lengthPermRankTwo_ne :
     DynkinType.G2.cartanMatrix.submatrix lengthPermRankTwo lengthPermRankTwo ≠
       DynkinType.G2.cartanMatrix := fun h => by
   have := congrFun (congrFun h 0) 1
   simp [Matrix.submatrix_apply, DynkinType.cartanMatrix_G2, CartanMatrix.G₂] at this
 
-/-- Diagram reversal is not an automorphism of the `F₄` Cartan matrix: it exchanges the two entries
-`-1` and `-2` across the double bond. -/
+/-- Diagram reversal is not an automorphism of the $`F_4` Cartan matrix: it exchanges the two
+entries $`-1` and $`-2` across the double bond. -/
 theorem cartanMatrix_F4_submatrix_lengthPermF4_ne :
     DynkinType.F4.cartanMatrix.submatrix lengthPermF4 lengthPermF4 ≠ DynkinType.F4.cartanMatrix :=
   fun h => by
@@ -404,30 +417,32 @@ theorem cartanMatrix_F4_submatrix_lengthPermF4_ne :
 
 namespace DynkinType
 
-/-- **The symmetry group of a Bourbaki-numbered Dynkin diagram**: the permutations of the nodes
-which preserve the Cartan matrix. This is `TauCeti.matrixSymmetryGroup` at that matrix. -/
+/-- *The symmetry group of a Bourbaki-numbered Dynkin diagram*: the permutations of the nodes
+which preserve the Cartan matrix. This is {name}`TauCeti.matrixSymmetryGroup` at that matrix. -/
 def diagramSymmetry (t : DynkinType) : Subgroup (Equiv.Perm (Fin t.rank)) :=
   matrixSymmetryGroup t.cartanMatrix
 
 variable {t : DynkinType} {σ : Equiv.Perm (Fin t.rank)}
 
-/-- The matrix form of membership in `TauCeti.DynkinType.diagramSymmetry`. This is the shape in
-which `TauCeti.serreDiagramAut` takes a Cartan-matrix symmetry. -/
+/-- The matrix form of membership in {name}`TauCeti.DynkinType.diagramSymmetry`. This is the shape
+in which
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Automorphism")}`TauCeti.serreDiagramAut`
+takes a Cartan-matrix symmetry. -/
 theorem mem_diagramSymmetry_iff_submatrix :
     σ ∈ t.diagramSymmetry ↔ t.cartanMatrix.submatrix σ σ = t.cartanMatrix :=
   mem_matrixSymmetryGroup_iff
 
-/-- The entrywise form of membership in `TauCeti.DynkinType.diagramSymmetry`. This is the shape in
-which the graph permutations above are shown to be diagram symmetries. -/
+/-- The entrywise form of membership in {name}`TauCeti.DynkinType.diagramSymmetry`. This is the
+shape in which the graph permutations above are shown to be diagram symmetries. -/
 theorem mem_diagramSymmetry_iff :
     σ ∈ t.diagramSymmetry ↔ ∀ i j, t.cartanMatrix (σ i) (σ j) = t.cartanMatrix i j :=
   mem_diagramSymmetry_iff_submatrix.trans
     ⟨fun h i j => congrFun₂ h i j, fun h => by ext i j; exact h i j⟩
 
-/-- **A numbering identifying a matrix with a Cartan matrix carries its symmetries to diagram
-symmetries.** If `e` numbers the indices of `A` so that `A i j` is the entry of the Cartan matrix of
-`t` at `(e i, e j)`, then conjugating a symmetry of `A` by `e` gives a symmetry of the numbered
-diagram of `t`. -/
+/-- *A numbering identifying a matrix with a Cartan matrix carries its symmetries to diagram
+symmetries.* If {lean}`e` numbers the indices of {name}`A` so that $`A(i, j)` is the entry of the
+Cartan matrix of {lean}`t` at $`(e(i), e(j))`, then conjugating a symmetry of {name}`A` by {lean}`e`
+gives a symmetry of the numbered diagram of {lean}`t`. -/
 theorem mem_diagramSymmetry_of_mem_matrixSymmetryGroup {κ : Type*} {A : Matrix κ κ ℤ}
     {e : κ ≃ Fin t.rank} (he : ∀ i j, A i j = t.cartanMatrix (e i) (e j)) {φ : Equiv.Perm κ}
     (hφ : φ ∈ matrixSymmetryGroup A) : e.permCongr φ ∈ t.diagramSymmetry :=
@@ -436,29 +451,29 @@ theorem mem_diagramSymmetry_of_mem_matrixSymmetryGroup {κ : Type*} {A : Matrix 
     rw [Matrix.submatrix_apply, he, he, Equiv.apply_symm_apply, Equiv.apply_symm_apply] at hij
     simpa only [Equiv.permCongr_apply] using hij
 
-/-- Chain reversal lies in the diagram symmetry group of `Aₙ`. -/
+/-- Chain reversal lies in the diagram symmetry group of $`A_n`. -/
 @[simp]
 theorem graphPermA_mem_diagramSymmetry (n : ℕ) : graphPermA n ∈ (A n).diagramSymmetry :=
   mem_diagramSymmetry_iff.mpr (cartanMatrix_A_graphPermA n)
 
-/-- Exchanging the two fork nodes lies in the diagram symmetry group of `Dₙ` for `4 ≤ n`. -/
+/-- Exchanging the two fork nodes lies in the diagram symmetry group of $`D_n` for $`4 \le n`. -/
 @[simp]
 theorem graphPermD_mem_diagramSymmetry {n : ℕ} (hn : 4 ≤ n) :
     graphPermD n (by omega) ∈ (D n).diagramSymmetry :=
   mem_diagramSymmetry_iff.mpr (cartanMatrix_D_graphPermD n hn)
 
-/-- The order-two symmetry lies in the diagram symmetry group of `E₆`. -/
+/-- The order-two symmetry lies in the diagram symmetry group of $`E_6`. -/
 @[simp]
 theorem graphPermE6_mem_diagramSymmetry : graphPermE6 ∈ E6.diagramSymmetry :=
   mem_diagramSymmetry_iff.mpr cartanMatrix_E6_graphPermE6
 
-/-- Triality lies in the diagram symmetry group of `D₄`. -/
+/-- Triality lies in the diagram symmetry group of $`D_4`. -/
 @[simp]
 theorem trialityPermD4_mem_diagramSymmetry : trialityPermD4 ∈ (D 4).diagramSymmetry :=
   mem_diagramSymmetry_iff.mpr cartanMatrix_D4_trialityPermD4
 
 open _root_.Matrix in
-/-- A permutation of the nodes of `E₈` preserving the Cartan matrix is the identity. -/
+/-- A permutation of the nodes of $`E_8` preserving the Cartan matrix is the identity. -/
 private theorem eq_one_of_submatrix_cartanMatrix_E8 {σ : Equiv.Perm (Fin 8)}
     (hσ : (CartanMatrix.E 8).submatrix σ σ = CartanMatrix.E 8) : σ = 1 := by
   -- `σ` fixes every vector obtained from the constant vector `1` by repeated multiplication by the
@@ -475,7 +490,7 @@ private theorem eq_one_of_submatrix_cartanMatrix_E8 {σ : Equiv.Perm (Fin 8)}
   ext i
   exact congrArg Fin.val (hinj (congrFun hfix i))
 
-/-- **The Dynkin diagram of `E₈` has no nontrivial symmetry.** -/
+/-- *The Dynkin diagram of $`E_8` has no nontrivial symmetry.* -/
 theorem diagramSymmetry_E8_eq_bot : E8.diagramSymmetry = ⊥ :=
   (Subgroup.eq_bot_iff_forall _).mpr fun _ hσ ↦
     eq_one_of_submatrix_cartanMatrix_E8 (cartanMatrix_E8 ▸ mem_diagramSymmetry_iff_submatrix.mp hσ)

@@ -7,13 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate table of the assembled type `B₂` root datum
+# The coordinate table of the assembled type $`B_2` root datum
 
-These transport lemmas let root-subgroup calculations use the `b2Root` coordinate table with
-`(B 2).simplyConnectedRootDatum`, whose index and lattice types are written using `numRoots`
-and `rank`. They serve both positive-root collection and the exceptional isogeny.
+These transport lemmas let root-subgroup calculations use the
+{forward_lean (ns := TauCeti.DynkinType)}`b2Root` coordinate table with
+{forward_lean (ns := TauCeti.DynkinType)}`(B 2).simplyConnectedRootDatum`, whose index and lattice
+types are written using {forward_lean (ns := TauCeti.DynkinType)}`numRoots` and
+$`\operatorname{rank}`. They serve both positive-root collection and the exceptional isogeny.
 -/
 
 public section
@@ -30,7 +35,7 @@ theorem b2RootIndex_def (a : Fin 8) : b2RootIndex a = b2Index a := (rfl)
 theorem b2RootIndex_surjective : Function.Surjective b2RootIndex :=
   b2Index_bijective.surjective
 
-/-- A tabulated root has the same coordinates in the assembled type `B₂` datum. -/
+/-- A tabulated root has the same coordinates in the assembled type $`B_2` datum. -/
 theorem root_b2RootIndex (ht : (B 2).Valid) (a : Fin 8) :
     ((B 2).simplyConnectedRootDatum ht).root (b2RootIndex a) = b2Root a := by
   -- Unfold rank and numRoots to align the assembled lattice and index types with the table.

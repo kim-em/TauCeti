@@ -10,30 +10,35 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLatt
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 
+set_option doc.verso true
+
 /-!
 # The closed weight torus of the generated Geck subgroup
 
-When the Geck weights span the full weight lattice, restriction from the generated Geck
-subgroup to its weight torus is surjective. Its kernel defines a closed split torus of rank
-`t.rank`. The quotient identification retains the original torus parameters: on every value
-algebra its inclusion is the diagonal matrix of the corresponding Geck weight characters.
-The defining ideal is compatible with free scalar extension.
+When the Geck weights span the full weight lattice, restriction from the generated Geck subgroup to
+its weight torus is surjective. Its kernel defines a closed split torus of rank
+$`\operatorname{rank}(t)`. The quotient identification retains the original torus parameters: on
+every value algebra its inclusion is the diagonal matrix of the corresponding Geck weight
+characters. The defining ideal is compatible with free scalar extension.
 
 The spanning hypothesis holds for E₈, F₄ and G₂ by
-`span_range_geckWeight_E8_eq_top`, `span_range_geckWeight_F4_eq_top` and
-`span_range_geckWeight_G2_eq_top`. It is not imposed on the point formula, which also describes
-nonfaithful torus maps for the other types. No maximality assertion is made. The generated
-subgroup is not identified with the specialized integral Geck carrier or the pinned simply
-connected group; transferring its constructions to either requires such an identification.
+{name (full := TauCeti.DynkinType.span_range_geckWeight_E8_eq_top)}`span_range_geckWeight_E8_eq_top`,
+{name (full := TauCeti.DynkinType.span_range_geckWeight_F4_eq_top)}`span_range_geckWeight_F4_eq_top`
+and
+{name (full := TauCeti.DynkinType.span_range_geckWeight_G2_eq_top)}`span_range_geckWeight_G2_eq_top`.
+It is not imposed on the point formula, which also describes nonfaithful torus maps for the other
+types. No maximality assertion is made. The generated subgroup is not identified with the
+specialized integral Geck carrier or the pinned simply connected group; transferring its
+constructions to either requires such an identification.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 
 The kernel, quotient and scalar-extension constructions follow
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`.
 -/
 
 public section
@@ -108,7 +113,7 @@ theorem mem_geckGeneratedWeightTorusDefiningIdeal
       (t.geckGeneratedWeightTorusCoordinateMap ht R).hom x = 0 := by
   rw [geckGeneratedWeightTorusDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The closed generated weight torus has the coordinate Hopf algebra of the rank-`t.rank`
+/-- The closed generated weight torus has the coordinate Hopf algebra of the rank-{lean}`t.rank`
 split torus, with its specified character coordinates. -/
 def geckGeneratedWeightTorusCoordinateIso :
     FiniteTypeCommHopfAlgCat.quotient

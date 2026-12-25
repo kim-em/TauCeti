@@ -7,27 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Dominance
 import TauCeti.Geometry.Convex.Cone.FiniteDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cone dominance through coweights
 
-Cone dominance `x ≤ y` (`RootPairing.rootConeLE`) says that `y - x` is a nonnegative combination
-of the simple roots. A coweight `c` nonnegative on the simple roots is monotone for it
-(`RootPairing.toLinearMap_apply_le_of_rootConeLE`), and over an ordered field these coweights
-detect the order: `x ≤ y` exactly when `⟨x, c⟩ ≤ ⟨y, c⟩` for all of them. This is Farkas' lemma
-for the finitely generated cone of the simple roots, whose separating linear forms are pairings
-with coweights because the root pairing is perfect. The coweights vanishing on the simple roots
-are among them, together with their negatives, so the test includes the equality of central
-components (`RootPairing.toLinearMap_apply_eq_of_rootConeLE`).
+Cone dominance $`x \le y` ({name}`RootPairing.rootConeLE`) says that $`y - x` is a nonnegative
+combination of the simple roots. A coweight $`c` nonnegative on the simple roots is monotone for it
+({name}`RootPairing.toLinearMap_apply_le_of_rootConeLE`), and over an ordered field these coweights
+detect the order: $`x \le y` exactly when $`\langle x, c\rangle \le \langle y, c\rangle` for all of
+them. This is Farkas' lemma for the finitely generated cone of the simple roots, whose separating
+linear forms are pairings with coweights because the root pairing is perfect. The coweights
+vanishing on the simple roots are among them, together with their negatives, so the test includes
+the equality of central components ({name}`RootPairing.toLinearMap_apply_eq_of_rootConeLE`).
 
 ## Main results
 
-* `RootPairing.rootConeLE_iff_forall_toLinearMap_apply_le`: over an ordered field, cone dominance
-  is detected by the coweights nonnegative on the simple roots.
+* {forward}`RootPairing.rootConeLE_iff_forall_toLinearMap_apply_le`: over an ordered field, cone
+  dominance is detected by the coweights nonnegative on the simple roots.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, §5.9, where slopes are compared in cone
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, §5.9, where slopes are compared in cone
   dominance.
 -/
 
@@ -38,11 +41,11 @@ namespace RootPairing
 variable {ι K M N : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup M]
   [Module K M] [AddCommGroup N] [Module K N] (P : RootPairing ι K M N) (b : P.Base)
 
-/-- **Cone dominance is detected by the coweights nonnegative on the simple roots**: over an
-ordered field, `x ≤ y` exactly when `⟨x, c⟩ ≤ ⟨y, c⟩` for every coweight `c` with `⟨αᵢ, c⟩ ≥ 0`
-for all simple roots `αᵢ`. These coweights include those vanishing on the simple roots and their
-negatives, so the condition includes the equality of the pairings with these, the central
-components. -/
+/-- *Cone dominance is detected by the coweights nonnegative on the simple roots*: over an ordered
+field, $`x \le y` exactly when $`\langle x, c\rangle \le \langle y, c\rangle` for every coweight
+$`c` with $`\langle\alpha_i, c\rangle \ge 0` for all simple roots $`\alpha_i`. These coweights
+include those vanishing on the simple roots and their negatives, so the condition includes the
+equality of the pairings with these, the central components. -/
 theorem rootConeLE_iff_forall_toLinearMap_apply_le {x y : M} :
     P.rootConeLE b x y ↔
       ∀ c : N, (∀ i ∈ b.support, 0 ≤ P.root' i c) → P.toLinearMap x c ≤ P.toLinearMap y c := by

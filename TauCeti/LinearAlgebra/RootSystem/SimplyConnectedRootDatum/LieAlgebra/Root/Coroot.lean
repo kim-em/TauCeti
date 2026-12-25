@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.CartanLattice
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Subgroup
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Coroot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coroot coordinates and rank-one words at every root
@@ -18,25 +21,24 @@ vectors specified by the simply connected root datum. Consequently its binomial 
 belong to the simple-generator Kostant form. These are the Cartan inputs for the rank-one
 root-word identities at nonsimple roots.
 
-`TauCeti.DynkinType.chevalleyRootSubgroup_mul_mul_eq_kostantTorusPoints_mul` identifies
-`x_α(s) x_{-α}(-s⁻¹) x_α(s)` with the coroot value times the same word at `s = 1`,
-for every root on a Kostant-stable weight lattice over every commutative value ring.
-The torus used here is the full-weight parametrization; the theorem
-identifies its coroot values and does not assert that this parametrization reaches the entire
-torus of an arbitrary datum.
+{forward}`TauCeti.DynkinType.chevalleyRootSubgroup_mul_mul_eq_kostantTorusPoints_mul` identifies
+$`x_{\alpha}(s) x_{-\alpha}(-s^{-1}) x_{\alpha}(s)` with the coroot value times the same word at
+$`s = 1`, for every root on a Kostant-stable weight lattice over every commutative value ring. The
+torus used here is the full-weight parametrization; the theorem identifies its coroot values and
+does not assert that this parametrization reaches the entire torus of an arbitrary datum.
 
 The coordinate transport generalizes the type-F₄ simple-coroot calculation, using
-`TauCeti.DynkinType.coroot_rootEquiv_eq_sum` from
-`TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/LieAlgebra/Root/System.lean`.
-The root-word identity applies the generic
-`kostantRootSubgroupParam_mul_mul_eq_kostantCoordinateCocharacter_mul_kostantWeylGL`
-from `TauCeti.UniversalEnvelopingAlgebra` to the single Cartan vector of the chosen coroot;
-the integral-coordinate calculation supplies its admissibility and weight equations.
+{name}`TauCeti.DynkinType.coroot_rootEquiv_eq_sum` from
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.System`. The
+root-word identity applies the generic
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam_mul_mul_eq_kostantCoordinateCocharacter_mul_kostantWeylGL)}`kostantRootSubgroupParam_mul_mul_eq_kostantCoordinateCocharacter_mul_kostantWeylGL`
+from the namespace TauCeti.UniversalEnvelopingAlgebra to the single Cartan vector of the chosen
+coroot; the integral-coordinate calculation supplies its admissibility and weight equations.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 1–3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 1–3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
 -/
 
 public section
@@ -118,7 +120,7 @@ attribute [local instance high] Algebra.toModule
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The root maps presented with the single Cartan vector of a numbered coroot are the root
-subgroups `chevalleyRootSubgroup` presented with the simple Cartan vectors. -/
+subgroups {name}`chevalleyRootSubgroup` presented with the simple Cartan vectors. -/
 theorem kostantRootSubgroupParam_coroot_eq_chevalleyRootSubgroup (α γ : Fin t.numRoots)
     (A : CommAlgCat ℤ)
     (u : Multiplicative A) :
@@ -134,8 +136,9 @@ theorem kostantRootSubgroupParam_coroot_eq_chevalleyRootSubgroup (α γ : Fin t.
 variable {η : Type*} (b : Module.Basis η ℤ M) (wt : η → Fin t.rank → ℤ)
 
 omit [Module ℚ V] in
-/-- The coordinate cocharacter of the coroot weights `j ↦ ⟨wt j, α^∨⟩` is the full-weight torus
-point with coordinates `i ↦ s ^ α^∨(i)`. -/
+/-- The coordinate cocharacter of the coroot weights
+$`j \mapsto \langle \operatorname{wt}(j), \alpha^\vee \rangle` is the full-weight torus point with
+coordinates $`i \mapsto s^{\alpha^\vee(i)}`. -/
 theorem kostantCoordinateCocharacter_coroot_eq_kostantTorusPoints (α : Fin t.numRoots)
     (A : CommAlgCat ℤ) (s : Aˣ) :
     kostantCoordinateCocharacter M b

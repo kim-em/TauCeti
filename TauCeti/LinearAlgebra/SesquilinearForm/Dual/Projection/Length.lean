@@ -10,49 +10,56 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Localization
 public import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Submodule
 import TauCeti.Algebra.Module.Lattice.BaseChange
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual index of a projected lattice
 
-Let `O` be a Noetherian domain of dimension at most one with fraction field `K` (for instance a
-discrete valuation ring), `V` a finite-dimensional `K`-space and `B` a form on `V`,
-`σ`-semilinear in its first variable and `K`-linear in its second, with `σ(O) ⊆ O`. Write
-`v(a) = WithZero.log (Ring.ordFrac O a)`, the normalized valuation when `O` is a discrete valuation
-ring, and `L^∨ = {x | B x L ⊆ O}` for the dual (`LinearMap.dualSubmodule`).
+Let $`O` be a Noetherian domain of dimension at most one with fraction field $`K` (for instance a
+discrete valuation ring), $`V` a finite-dimensional $`K`-space and $`B` a form on $`V`,
+$`\sigma`-semilinear in its first variable and $`K`-linear in its second, with
+$`\sigma(O) \subseteq O`. Write $`v(a) = \log(\operatorname{ordFrac}_O(a))` ({name}`WithZero.log` of
+{name}`Ring.ordFrac`), the normalized valuation when $`O` is a discrete valuation ring, and
+$`L^\vee = \{x \mid B(x, L) \subseteq O\}` for the dual ({name}`LinearMap.dualSubmodule`).
 
-For a subspace `Z` with a complement `Q` orthogonal to `Z` (for instance `Q = Z^⊥` when
-`V = Z ⊕ Z^⊥`), the projection `P` onto `Z` along `Q` and a full lattice `M`, the dual of `P M`
-inside `Z` is `M^∨ ∩ Z` (`LinearMap.dualSubmodule_map_projectionOnto`). If `a ∈ O` is nonzero and
-`a (M ∩ Z) ⊆ M^∨`, then `a (M ∩ Z) ⊆ P M ∩ (P M)^∨`, so
+For a subspace $`Z` with a complement $`Q` orthogonal to $`Z` (for instance $`Q = Z^\perp` when
+$`V = Z \oplus Z^\perp`), the projection $`P` onto $`Z` along $`Q` and a full lattice $`M`, the dual
+of $`P M` inside $`Z` is $`M^\vee \cap Z` ({name}`LinearMap.dualSubmodule_map_projectionOnto`). If
+$`a \in O` is nonzero and $`a (M \cap Z) \subseteq M^\vee`, then
+$`a (M \cap Z) \subseteq P M \cap (P M)^\vee`, so
 
-`length (P M / (P M ∩ (P M)^∨)) ≤ length (P M / (M ∩ Z)) + v(a) · dim Z`
+$`\operatorname{length}(P M / (P M \cap (P M)^\vee)) \le \operatorname{length}(P M / (M \cap Z)) + v(a) \cdot \dim Z`
 
-(`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`), because `M ∩ Z` is a full
-lattice of `Z` whose quotient by `a (M ∩ Z)` has length `v(a) · dim Z`. The same bound holds for
-the index `idx(P M, (P M)^∨)`, which is at most the left side
-(`LinearMap.lengthIndex_map_projectionOnto_dualSubmodule_le`), and with `a = d b` for
-`d M' ⊆ M^∨` and `b (M ∩ Z) ⊆ M'`
-(`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le_of_smul_mem_of_smul_mem`).
+({forward}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`), because $`M \cap Z` is a
+full lattice of $`Z` whose quotient by $`a (M \cap Z)` has length $`v(a) \cdot \dim Z`. The same
+bound holds for the index $`\operatorname{idx}(P M, (P M)^\vee)`, which is at most the left side
+({forward}`LinearMap.lengthIndex_map_projectionOnto_dualSubmodule_le`), and with $`a = d b` for
+$`d M' \subseteq M^\vee` and $`b (M \cap Z) \subseteq M'`
+({forward}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le_of_smul_mem_of_smul_mem`).
 
-Over a ring `R` with a localization `O = R_S` (for instance a Dedekind domain and its localization
-at a prime `𝔭`), the bound holds for the `O`-span of a full
-`R`-lattice `N` as soon as `a (N ∩ Z) ⊆ N^∨` over `R`
-(`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_span_le`): the hypothesis passes to
-the localization by `LinearMap.smul_mem_dualSubmodule_span_of_isLocalization`.
+Over a ring $`R` with a localization $`O = R_S` (for instance a Dedekind domain and its localization
+at a prime $`\mathfrak{p}`), the bound holds for the $`O`-span of a full $`R`-lattice $`N` as soon
+as $`a (N \cap Z) \subseteq N^\vee` over $`R`
+({forward}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_span_le`): the hypothesis
+passes to the localization by {name}`LinearMap.smul_mem_dualSubmodule_span_of_isLocalization`.
 
-The underlying lattice statement is `Submodule.length_quotient_le_of_smul_mem`: for full
-lattices `X ≤ A` and a submodule `Y` with `a X ⊆ Y`,
-`length (A / (A ∩ Y)) ≤ length (A / X) + v(a) · dim V`.
+The underlying lattice statement is {name}`Submodule.length_quotient_le_of_smul_mem`: for full
+lattices $`X \le A` and a submodule $`Y` with $`a X \subseteq Y`,
+$`\operatorname{length}(A / (A \cap Y)) \le \operatorname{length}(A / X) + v(a) \cdot \dim V`.
 
 ## Main statements
 
-* `LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`: the dual index bound for a
-  projected lattice.
-* `LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le_of_smul_mem_of_smul_mem`: the
-  same bound through an auxiliary lattice `M'` with `d M' ⊆ M^∨` and `b (M ∩ Z) ⊆ M'`.
-* `LinearMap.lengthIndex_map_projectionOnto_dualSubmodule_le`: the bound for the signed index.
-* `LinearMap.length_quotient_dualSubmodule_map_projectionOnto_span_le`: the bound for the
-  localization of a lattice over `R`, from a hypothesis over `R`.
+* {forward}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`: the dual index bound for
+  a projected lattice.
+* {forward}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le_of_smul_mem_of_smul_mem`:
+  the same bound through an auxiliary lattice $`M'` with $`d M' \subseteq M^\vee` and
+  $`b (M \cap Z) \subseteq M'`.
+* {forward}`LinearMap.lengthIndex_map_projectionOnto_dualSubmodule_le`: the bound for the signed
+  index.
+* {forward}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_span_le`: the bound for the
+  localization of a lattice over $`R`, from a hypothesis over $`R`.
 -/
 
 public section
@@ -67,10 +74,12 @@ variable {O K V : Type*} [CommRing O] [Field K] [Algebra O K] [IsFractionRing O 
   (hσ : ∀ r : O, σ (algebraMap O K r) ∈ (1 : Submodule O K))
   {Z Q : Submodule K V} (h : IsCompl Z Q) (M : Submodule O V) [M.IsFullLattice K]
 
-/-- **The dual index of a projected lattice.** Let `Z` have a complement `Q` orthogonal to `Z`,
-`P` the projection onto `Z` along `Q`, `M` a full lattice and `a ∈ O` nonzero with
-`a (M ∩ Z) ⊆ M^∨`. Then, with duals in `Z` taken for the restricted form,
-`length (P M / (P M ∩ (P M)^∨)) ≤ length (P M / (M ∩ Z)) + v(a) · dim Z`. -/
+/-- *The dual index of a projected lattice.* Let {lean}`Z` have a complement {lean}`Q` orthogonal to
+{lean}`Z`, $`P` the projection onto {lean}`Z` along {lean}`Q`, {lean}`M` a full lattice and
+$`a \in O` nonzero with $`a (M \cap Z) \subseteq M^\vee`. Then, with duals in {lean}`Z` taken for
+the restricted form,
+$`\operatorname{length}(P M / (P M \cap (P M)^\vee)) \le \operatorname{length}(P M / (M \cap Z)) + v(a) \cdot \dim Z`.
+-/
 theorem length_quotient_dualSubmodule_map_projectionOnto_le (hQ : Q ≤ Z.orthogonalBilin B) {a : O}
     (ha : a ≠ 0)
     (hM : ∀ z : Z, (z : V) ∈ M → a • (z : V) ∈ B.dualSubmodule hσ M) :
@@ -90,10 +99,11 @@ theorem length_quotient_dualSubmodule_map_projectionOnto_le (hQ : Q ≤ Z.orthog
   rw [dualSubmodule_map_projectionOnto B hσ h hQ, Submodule.mem_comap]
   simpa using hM z hz
 
-/-- **The dual index of a projected lattice, through an auxiliary lattice.** If `d M' ⊆ M^∨` and
-`b (M ∩ Z) ⊆ M'` for nonzero `b, d ∈ O`, then
-`length (P M / (P M ∩ (P M)^∨)) ≤ length (P M / (M ∩ Z)) + (v(b) + v(d)) · dim Z`. For a discrete
-valuation ring and `b = ϖ ^ J` this is the bound with `dim Z · (J + v(d))`. -/
+/-- *The dual index of a projected lattice, through an auxiliary lattice.* If
+$`d M' \subseteq M^\vee` and $`b (M \cap Z) \subseteq M'` for nonzero $`b, d \in O`, then
+$`\operatorname{length}(P M / (P M \cap (P M)^\vee)) \le \operatorname{length}(P M / (M \cap Z)) + (v(b) + v(d)) \cdot \dim Z`.
+For a discrete valuation ring and $`b = \varpi^J` this is the bound with $`\dim Z \cdot (J + v(d))`.
+-/
 theorem length_quotient_dualSubmodule_map_projectionOnto_le_of_smul_mem_of_smul_mem
     (hQ : Q ≤ Z.orthogonalBilin B) {M' : Submodule O V}
     {b d : O} (hb : b ≠ 0) (hd : d ≠ 0) (hdM : ∀ x ∈ M', d • x ∈ B.dualSubmodule hσ M)
@@ -115,9 +125,11 @@ theorem length_quotient_dualSubmodule_map_projectionOnto_le_of_smul_mem_of_smul_
     (by simpa using hinj.ne hb)] at h
   linarith
 
-/-- **The signed dual index of a projected lattice.** Under the hypotheses of
-`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`, the index of `(P M)^∨` in `P M`
-satisfies `idx(P M, (P M)^∨) ≤ length (P M / (M ∩ Z)) + v(a) · dim Z`. -/
+/-- *The signed dual index of a projected lattice.* Under the hypotheses of
+{name}`LinearMap.length_quotient_dualSubmodule_map_projectionOnto_le`, the index of $`(P M)^\vee` in
+$`P M` satisfies
+$`\operatorname{idx}(P M, (P M)^\vee) \le \operatorname{length}(P M / (M \cap Z)) + v(a) \cdot \dim Z`.
+-/
 theorem lengthIndex_map_projectionOnto_dualSubmodule_le (hQ : Q ≤ Z.orthogonalBilin B) {a : O}
     (ha : a ≠ 0)
     (hM : ∀ z : Z, (z : V) ∈ M → a • (z : V) ∈ B.dualSubmodule hσ M) :
@@ -131,10 +143,12 @@ theorem lengthIndex_map_projectionOnto_dualSubmodule_le (hQ : Q ≤ Z.orthogonal
   (Submodule.lengthIndex_le _ _).trans
     (length_quotient_dualSubmodule_map_projectionOnto_le B hσ h M hQ ha hM)
 
-/-- **The dual index of a projected lattice, from a global hypothesis.** Let `O` be the
-localization of `R` at `S` (for instance a Dedekind domain at a prime `𝔭`), `N` a full `R`-lattice
-and `a ∈ R` with nonzero image in `O` and `a (N ∩ Z) ⊆ N^∨`. Then for `M = O N` the bound
-`length (P M / (P M ∩ (P M)^∨)) ≤ length (P M / (M ∩ Z)) + v(a) · dim Z` holds over `O`. -/
+/-- *The dual index of a projected lattice, from a global hypothesis.* Let {lean}`O` be the
+localization of {lean}`R` at {lean}`S` (for instance a Dedekind domain at a prime $`\mathfrak{p}`),
+{lean}`N` a full {lean}`R`-lattice and $`a \in R` with nonzero image in {lean}`O` and
+$`a (N \cap Z) \subseteq N^\vee`. Then for $`M = O N` the bound
+$`\operatorname{length}(P M / (P M \cap (P M)^\vee)) \le \operatorname{length}(P M / (M \cap Z)) + v(a) \cdot \dim Z`
+holds over {lean}`O`. -/
 theorem length_quotient_dualSubmodule_map_projectionOnto_span_le {R : Type*} [CommRing R]
     [Algebra R O] [Algebra R K] [IsScalarTower R O K] [Module R V] [IsScalarTower R K V]
     [IsScalarTower R O V] (S : Submonoid R) [IsLocalization S O]

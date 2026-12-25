@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.SpinWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graph automorphism of the pinned type `Dₙ` root datum
+# The graph automorphism of the pinned type $`D_n` root datum
 
-For `4 ≤ n`, the Dynkin diagram of type `Dₙ` has an involution exchanging its two fork nodes.
-On the classical realization by roots `±e_a ± e_b`, this involution changes the sign of the last
-coordinate. On the character and cocharacter lattices of the pinned simply connected datum, both
-written in bases indexed by the simple nodes, it exchanges the two fork coordinates `0` and `1`
-(the nodes are numbered as in Mathlib's `CartanMatrix.D`).
+For $`4 \le n`, the Dynkin diagram of type $`D_n` has an involution exchanging its two fork nodes.
+On the classical realization by roots $`\pm e_a \pm e_b`, this involution changes the sign of the
+last coordinate. On the character and cocharacter lattices of the pinned simply connected datum,
+both written in bases indexed by the simple nodes, it exchanges the two fork coordinates $`0` and
+$`1` (the nodes are numbered as in Mathlib's {name}`CartanMatrix.D`).
 
 This file packages those maps as an automorphism of
-`TauCeti.DynkinType.typeDSimplyConnectedRootDatum`. The induced permutation of all root indices is
-obtained by conjugating the last-coordinate sign change through the existing enumeration
-`TauCeti.DynkinType.typeDRootEquiv`. Its restriction to the pinned simple roots is the numbered
-permutation `TauCeti.graphPermD` used by the graph-twisted finite groups of Lie type.
+{name}`TauCeti.DynkinType.typeDSimplyConnectedRootDatum`. The induced permutation of all root
+indices is obtained by conjugating the last-coordinate sign change through the existing enumeration
+{name}`TauCeti.DynkinType.typeDRootEquiv`. Its restriction to the pinned simple roots is the
+numbered permutation {name}`TauCeti.graphPermD` used by the graph-twisted finite groups of Lie type.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.typeDGraphIndexEquiv`: the permutation of every root index induced by the
-  fork symmetry.
-* `TauCeti.DynkinType.typeDGraphAut`: the resulting automorphism of the pinned simply connected
-  root datum.
-* `TauCeti.DynkinType.typeDGraphAut_sq`: the automorphism has square one.
-* `TauCeti.DynkinType.typeDGraphAut_weightMap_typeDSpinWeight`: its weight map toggles the final
-  sign in the spin-weight indexing.
-* `TauCeti.DynkinType.image_typeDGraphAut_indexEquiv_typeDSimplyConnectedBase_support`: the
+* {forward}`TauCeti.DynkinType.typeDGraphIndexEquiv`: the permutation of every root index induced by
+  the fork symmetry.
+* {forward}`TauCeti.DynkinType.typeDGraphAut`: the resulting automorphism of the pinned simply
+  connected root datum.
+* {forward}`TauCeti.DynkinType.typeDGraphAut_sq`: the automorphism has square one.
+* {forward}`TauCeti.DynkinType.typeDGraphAut_weightMap_typeDSpinWeight`: its weight map toggles the
+  final sign in the spin-weight indexing.
+* {forward}`TauCeti.DynkinType.image_typeDGraphAut_indexEquiv_typeDSimplyConnectedBase_support`: the
   pinned base support is preserved.
 
 ## References
 
-The coordinates follow Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV; the
-node numbering is that of Mathlib's `CartanMatrix.D`, the reverse of Bourbaki's. The graph
-automorphism and its role in the twisted family `²Dₙ` follow R. W. Carter, *Simple Groups of Lie
-Type*, §12.2.
+The coordinates follow Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV; the node
+numbering is that of Mathlib's {name}`CartanMatrix.D`, the reverse of Bourbaki's. The graph
+automorphism and its role in the twisted family $`{}^2D_n` follow R. W. Carter, *Simple Groups of
+Lie Type*, §12.2.
 
 By the isomorphism theorem for pinned reductive groups, this root-datum automorphism lifts to the
 group-scheme automorphism used in the graph-twisted Steinberg endomorphism.
@@ -57,7 +60,7 @@ variable {n : ℕ}
 
 /-! ## The classical sign change -/
 
-/-- Change the sign of the final coordinate in the classical type-`Dₙ` realization. -/
+/-- Change the sign of the final coordinate in the classical type-$`D_n` realization. -/
 private def typeDLastSign (n : ℕ) (x : Fin n → ℤ) : Fin n → ℤ :=
   fun i => if (i : ℕ) = n - 1 then -x i else x i
 
@@ -77,7 +80,7 @@ private lemma typeDLastSign_dotProduct (x y : Fin n → ℤ) :
   simp only [typeDLastSign_apply]
   split_ifs <;> ring
 
-/-- The involution of the classical type-`Dₙ` roots induced by changing the sign of the last
+/-- The involution of the classical type-$`D_n` roots induced by changing the sign of the last
 coordinate. -/
 private def typeDClassicalGraphEquiv (n : ℕ) : TypeDRoot n ≃ TypeDRoot n where
   toFun x := ⟨typeDLastSign n x, by rw [typeDLastSign_dotProduct, x.property]⟩
@@ -97,12 +100,12 @@ private lemma typeDClassicalGraphEquiv_involutive :
 /-! ## Root and lattice permutations -/
 
 /-- The permutation of all roots induced by the fork symmetry, expressed on the native root
-indices of the pinned type-`Dₙ` datum. -/
+indices of the pinned type-$`D_n` datum. -/
 noncomputable def typeDGraphIndexEquiv (n : ℕ) (hn : 4 ≤ n) :
     Equiv.Perm (Fin (2 * n * (n - 1))) :=
   (typeDRootEquiv n hn).trans ((typeDClassicalGraphEquiv n).trans (typeDRootEquiv n hn).symm)
 
-/-- Applying the type-`D` root permutation and then enumerating gives the last-coordinate sign
+/-- Applying the type-{name}`D` root permutation and then enumerating gives the last-coordinate sign
 change of the original classical root. -/
 private theorem typeDRootEquiv_typeDGraphIndexEquiv (hn : 4 ≤ n)
     (i : Fin (2 * n * (n - 1))) :
@@ -110,8 +113,8 @@ private theorem typeDRootEquiv_typeDGraphIndexEquiv (hn : 4 ≤ n)
       typeDClassicalGraphEquiv n (typeDRootEquiv n hn i) := by
   simp [typeDGraphIndexEquiv]
 
-/-- On every classical type-`D` root, the root-index permutation changes exactly the sign of the
-final coordinate. -/
+/-- On every classical type-{name}`D` root, the root-index permutation changes exactly the sign of
+the final coordinate. -/
 theorem typeDRootEquiv_typeDGraphIndexEquiv_apply (hn : 4 ≤ n)
     (i : Fin (2 * n * (n - 1))) (j : Fin n) :
     (typeDRootEquiv n hn (typeDGraphIndexEquiv n hn i)).val j =
@@ -120,7 +123,7 @@ theorem typeDRootEquiv_typeDGraphIndexEquiv_apply (hn : 4 ≤ n)
   rw [typeDRootEquiv_typeDGraphIndexEquiv, typeDClassicalGraphEquiv_val]
   exact typeDLastSign_apply _ _
 
-/-- The type-`D` root permutation is an involution. -/
+/-- The type-{name}`D` root permutation is an involution. -/
 @[simp] theorem typeDGraphIndexEquiv_apply_apply (hn : 4 ≤ n)
     (i : Fin (2 * n * (n - 1))) :
     typeDGraphIndexEquiv n hn (typeDGraphIndexEquiv n hn i) = i := by
@@ -178,7 +181,7 @@ private lemma typeDClassicalGraphEquiv_typeDSimpleRoot (hn : 4 ≤ n) (i : Fin n
   exact typeDLastSign_typeDSimpleRoot hn i
 
 /-- On the pinned simple-root indices, the induced permutation is the numbered fork swap
-`TauCeti.graphPermD`. -/
+{name}`TauCeti.graphPermD`. -/
 @[simp] theorem typeDGraphIndexEquiv_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     typeDGraphIndexEquiv n hn (typeDSimpleIndex n hn i) =
       typeDSimpleIndex n hn (graphPermD n (by omega) i) := by
@@ -254,7 +257,7 @@ private lemma typeDGraphLatticeEquiv_coroot (hn : 4 ≤ n)
 
 /-! ## The root-datum automorphism -/
 
-/-- The fork symmetry as an automorphism of the pinned simply connected root datum of type `Dₙ`.
+/-- The fork symmetry as an automorphism of the pinned simply connected root datum of type $`D_n`.
 Both lattice maps exchange the two fork node coordinates, and the root-index map is the induced
 last-coordinate sign change in the classical realization. -/
 noncomputable def typeDGraphAut (n : ℕ) (hn : 4 ≤ n) :
@@ -294,26 +297,26 @@ noncomputable def typeDGraphAut (n : ℕ) (hn : 4 ≤ n) :
   bijective_weightMap := (typeDGraphLatticeEquiv n hn).bijective
   bijective_coweightMap := (typeDGraphLatticeEquiv n hn).bijective
 
-/-- The root-index action bundled in the type-`D` graph automorphism is the explicit permutation
-induced by changing the sign of the final classical coordinate. -/
+/-- The root-index action bundled in the type-{name}`D` graph automorphism is the explicit
+permutation induced by changing the sign of the final classical coordinate. -/
 @[simp] theorem indexEquiv_typeDGraphAut (hn : 4 ≤ n)
     (i : Fin (2 * n * (n - 1))) :
     (typeDGraphAut n hn).indexEquiv i = typeDGraphIndexEquiv n hn i :=
   by rw [typeDGraphAut]
 
-/-- The character-lattice action of the type-`D` graph automorphism exchanges the two fork
+/-- The character-lattice action of the type-{name}`D` graph automorphism exchanges the two fork
 node coordinates. -/
 @[simp] theorem weightMap_typeDGraphAut_apply (hn : 4 ≤ n) (x : Fin n → ℤ) (i : Fin n) :
     (typeDGraphAut n hn).weightMap x i = x (graphPermD n (by omega) i) :=
   typeDGraphLatticeEquiv_apply hn x i
 
-/-- The cocharacter-lattice action of the type-`D` graph automorphism exchanges the two fork
+/-- The cocharacter-lattice action of the type-{name}`D` graph automorphism exchanges the two fork
 node coordinates. -/
 @[simp] theorem coweightMap_typeDGraphAut_apply (hn : 4 ≤ n) (x : Fin n → ℤ) (i : Fin n) :
     (typeDGraphAut n hn).coweightMap x i = x (graphPermD n (by omega) i) :=
   typeDGraphLatticeEquiv_apply hn x i
 
-/-- **The type-`D` root-datum graph automorphism permutes the full spin-weight family** by
+/-- *The type-{name}`D` root-datum graph automorphism permutes the full spin-weight family* by
 toggling the final sign. This is the weight-basis compatibility needed to lift the symmetry to the
 full-weight spin carrier. -/
 @[simp]
@@ -324,14 +327,14 @@ theorem typeDGraphAut_weightMap_typeDSpinWeight (hn : 4 ≤ n) (s : Finset (Fin 
   rw [weightMap_typeDGraphAut_apply]
   exact (typeDSpinWeight_typeDSpinGraphPerm_apply (by omega) s i).symm
 
-/-- The root-index action of the type-`D` graph automorphism restricts to the fork swap on the
+/-- The root-index action of the type-{name}`D` graph automorphism restricts to the fork swap on the
 pinned simple roots. -/
 theorem indexEquiv_typeDGraphAut_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     (typeDGraphAut n hn).indexEquiv (typeDSimpleIndex n hn i) =
       typeDSimpleIndex n hn (graphPermD n (by omega) i) :=
   typeDGraphIndexEquiv_typeDSimpleIndex hn i
 
-/-- Applying the type-`D` graph automorphism twice is the identity. -/
+/-- Applying the type-{name}`D` graph automorphism twice is the identity. -/
 @[simp] theorem typeDGraphAut_sq (n : ℕ) (hn : 4 ≤ n) :
     typeDGraphAut n hn ^ 2 = 1 := by
   -- The generated extensionality theorem leaves bundled maps; expose each as the concrete
@@ -350,7 +353,7 @@ theorem indexEquiv_typeDGraphAut_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     change typeDGraphIndexEquiv n hn (typeDGraphIndexEquiv n hn i) = i
     exact typeDGraphIndexEquiv_apply_apply hn i
 
-/-- The type-`D` graph automorphism is nontrivial: it exchanges the two fork simple roots. -/
+/-- The type-{name}`D` graph automorphism is nontrivial: it exchanges the two fork simple roots. -/
 theorem typeDGraphAut_ne_one (n : ℕ) (hn : 4 ≤ n) : typeDGraphAut n hn ≠ 1 := by
   intro h
   have hindex := congrArg (fun e => e.indexEquiv (typeDSimpleIndex n hn
@@ -363,8 +366,8 @@ theorem typeDGraphAut_ne_one (n : ℕ) (hn : 4 ≤ n) : typeDGraphAut n hn ≠ 1
   simp only [typeDSimpleIndex_val] at this
   omega
 
-/-- The fork symmetry preserves the support of the pinned type-`D` base. Together with
-`RootPairing.Base.support_map_eq`, this computes the support of the transported base. -/
+/-- The fork symmetry preserves the support of the pinned type-{name}`D` base. Together with
+{name}`RootPairing.Base.support_map_eq`, this computes the support of the transported base. -/
 @[simp] theorem image_typeDGraphAut_indexEquiv_typeDSimplyConnectedBase_support
     (n : ℕ) (hn : 4 ≤ n) :
     (typeDSimplyConnectedBase n hn).support.image (typeDGraphAut n hn).indexEquiv =

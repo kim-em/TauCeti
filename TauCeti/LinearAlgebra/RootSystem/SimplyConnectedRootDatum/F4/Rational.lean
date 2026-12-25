@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
 
+set_option doc.verso true
+
 /-!
 # Heights and positive roots in the rational F₄ system
 
@@ -16,7 +18,7 @@ pinned integral table. In particular, their positive roots are the first twenty-
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section

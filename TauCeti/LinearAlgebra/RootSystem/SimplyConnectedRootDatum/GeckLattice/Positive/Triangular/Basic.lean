@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Triangular.Matrices
 
+set_option doc.verso true
+
 /-!
 # Triangularity of the positive Geck subgroup scheme
 
@@ -145,8 +147,9 @@ instance isClosedImmersion_geckTorusPositiveToUpperTriangular :
     CommHopfAlgCat.isClosedImmersion_hopfSpec_map_iff]
   exact t.geckTorusPositiveUpperTriangularCoordinateMap_surjective ht
 
-/-- The triangular realization is conjugation of the existing positive-carrier inclusion into
-the ambient general linear group. The final equality identifies `GL` with its Hopf spectrum. -/
+/-- The triangular realization is conjugation of the existing positive-carrier inclusion into the
+ambient general linear group. The final equality identifies $`\operatorname{GL}` with its Hopf
+spectrum. -/
 @[simp]
 theorem geckTorusPositiveToUpperTriangular_comp_inclusion :
     t.geckTorusPositiveToUpperTriangular ht ≫

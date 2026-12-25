@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Exchange
 public import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong exchange condition and the identity criterion for inversion sets
@@ -17,42 +20,44 @@ one of its letters deleted. This is the strong exchange condition, and it is the
 the identification of the inversion set as the obstruction to being the identity: an element with
 an empty inversion set is spelled by the empty word, so it is the identity.
 
-Two features of the statement are what make it usable and are not shared by the weaker "some
-shorter word exists" form. The reflecting root ranges over *all* positive roots, not just the
-simple ones, so the condition applies to an arbitrary reflection of the Weyl group; and the
-shorter word is `l.eraseIdx j` for a named position `j`, a deletion that can be replayed verbatim
-on the corresponding word over any other family of generators indexed by `b.support`, in particular
-over the generators of the presented Coxeter group. The weaker form asserts only that some shorter
-word exists inside the Weyl group; it names no word over those generators to carry the assertion
-back through the presentation map, which is why the word property behind Tits' theorem consumes the
-deletion form.
+Two features of the statement are what make it usable and are not shared by the weaker "some shorter
+word exists" form. The reflecting root ranges over _all_ positive roots, not just the simple ones,
+so the condition applies to an arbitrary reflection of the Weyl group; and the shorter word is
+{name}`List.eraseIdx` applied to $`l` at $`j` for a named position $`j`, a deletion that can be
+replayed verbatim on the corresponding word over any other family of generators indexed by
+{name}`RootPairing.Base.support` of $`b`, in particular over the generators of the presented Coxeter
+group. The weaker form asserts only that some shorter word exists inside the Weyl group; it names no
+word over those generators to carry the assertion back through the presentation map, which is why
+the word property behind Tits' theorem consumes the deletion form.
 
-The proof is an induction on the word. Peeling off the leading simple reflection `sⱼ`, either the
+The proof is an induction on the word. Peeling off the leading simple reflection $`s_j`, either the
 shorter word already sends the root to a negative root, and the inductive hypothesis deletes a
-letter from it, or the shorter word sends it to a positive root that `sⱼ` makes negative. In the
-second case that positive root must be the simple root `αⱼ` itself, because a simple reflection
-permutes the remaining positive roots, and then conjugation identifies `sⱼ` with the appended
-reflection, so the leading letter is the one deleted.
+letter from it, or the shorter word sends it to a positive root that $`s_j` makes negative. In the
+second case that positive root must be the simple root $`\alpha_j` itself, because a simple
+reflection permutes the remaining positive roots, and then conjugation identifies $`s_j` with the
+appended reflection, so the leading letter is the one deleted.
 
 ## Main results
 
-* `RootPairing.exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx` is the strong
-  exchange condition.
-* `TauCeti.eq_one_of_inversions_eq_empty` and `TauCeti.inversions_eq_empty_iff_eq_one` say that the
-  inversion set of a Weyl-group element is empty exactly when the element is the identity.
-* `TauCeti.eq_one_of_mapsTo_posRoots` restates this as: a Weyl-group element keeping every positive
-  root positive is the identity.
-* `TauCeti.inversions_nonempty_of_ne_one` and `TauCeti.ncard_inversions_pos_of_ne_one` are the
-  contrapositive forms used to detect nontrivial Weyl-group elements.
-* `TauCeti.exists_mem_support_mem_inversions_of_ne_one` sharpens the first of those to a *simple*
-  inversion, which is what makes induction along right multiplication by simple reflections
+* {forward}`RootPairing.exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx` is the
+  strong exchange condition.
+* {forward}`TauCeti.eq_one_of_inversions_eq_empty` and
+  {forward}`TauCeti.inversions_eq_empty_iff_eq_one` say that the inversion set of a Weyl-group
+  element is empty exactly when the element is the identity.
+* {forward}`TauCeti.eq_one_of_mapsTo_posRoots` restates this as: a Weyl-group element keeping every
+  positive root positive is the identity.
+* {forward}`TauCeti.inversions_nonempty_of_ne_one` and
+  {forward}`TauCeti.ncard_inversions_pos_of_ne_one` are the contrapositive forms used to detect
+  nontrivial Weyl-group elements.
+* {forward}`TauCeti.exists_mem_support_mem_inversions_of_ne_one` sharpens the first of those to a
+  _simple_ inversion, which is what makes induction along right multiplication by simple reflections
   available.
 
 ## References
 
 This file supplies the root-level exchange condition, the step through which the Coxeter
 presentation proves that the braid relations are complete. The argument is the one in
-J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. III, §10.3.
+J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. III, §10.3.
 -/
 
 public section
@@ -70,10 +75,11 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] [IsDomain R]
   [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- **The strong exchange condition with crossing suffix.** If the word `l` spells a Weyl-group
-element sending the positive root `αₖ` to a negative root, then there is an index `j < l.length`
-such that the suffix `l.drop (j + 1)` carries `αₖ` to the simple root `l[j]` and the deleted word
-`l.eraseIdx j` spells `l` with the reflection `sₖ` appended. The root `αₖ` is an arbitrary
+/-- *The strong exchange condition with crossing suffix.* If the word {lean}`l` spells a Weyl-group
+element sending the positive root $`\alpha_k` to a negative root, then there is an index $`j <`
+{lean}`l.length` such that the suffix {name}`List.drop` applied to $`l` with count $`j + 1` carries
+$`\alpha_k` to the simple root $`l[j]` and the deleted word {name}`List.eraseIdx` applied to $`l` at
+$`j` spells {lean}`l` with the reflection $`s_k` appended. The root $`\alpha_k` is an arbitrary
 positive root, not necessarily a simple one. -/
 theorem exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx {k : ι} (hk : b.IsPos k)
     (l : List b.support) (h : ¬ b.IsPos (P.weylGroupToPerm (wordProd P b l) k)) :
@@ -115,7 +121,7 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 
 variable {P b}
 
-/-- **A Weyl-group element with an empty inversion set is the identity.** A shortest word spelling
+/-- *A Weyl-group element with an empty inversion set is the identity.* A shortest word spelling
 it must be empty: otherwise its final simple reflection is an inversion of the word it follows, and
 the strong exchange condition produces a shorter word. -/
 theorem eq_one_of_inversions_eq_empty {w : P.weylGroup} (h : inversions P b w = ∅) : w = 1 := by
@@ -149,7 +155,7 @@ theorem eq_one_of_inversions_eq_empty {w : P.weylGroup} (h : inversions P b w = 
 theorem inversions_eq_empty_iff_eq_one {w : P.weylGroup} : inversions P b w = ∅ ↔ w = 1 :=
   ⟨eq_one_of_inversions_eq_empty, fun h ↦ by rw [h, inversions_one]⟩
 
-/-- **A Weyl-group element keeping every positive root positive is the identity.** -/
+/-- *A Weyl-group element keeping every positive root positive is the identity.* -/
 theorem eq_one_of_mapsTo_posRoots {w : P.weylGroup}
     (h : MapsTo (P.weylGroupToPerm w) (posRoots P b) (posRoots P b)) : w = 1 :=
   eq_one_of_inversions_eq_empty ((inversions_eq_empty_iff P b w).mpr h)
@@ -167,11 +173,12 @@ theorem ncard_inversions_pos_of_ne_one {w : P.weylGroup} (hw : w ≠ 1) :
 variable (P b)
 
 omit [P.IsReduced] in
-/-- **A Weyl-group element sending every simple root to a positive root sends every positive root
-to a positive root.** A positive root is built up from simple roots by adding one simple root at a
-time, and a sum of two positive roots is positive. Positivity of the images may be measured against
-a second base `b'`. This is the mirror image of
-`TauCeti.mapsTo_posRoots_negRoots_of_forall_mem_support`. -/
+/-- *A Weyl-group element sending every simple root to a positive root sends every positive root to
+a positive root.* A positive root is built up from simple roots by adding one simple root at a time,
+and a sum of two positive roots is positive. Positivity of the images may be measured against a
+second base {lean}`b'`. This is the mirror image of
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.LongestElement")}`TauCeti.mapsTo_posRoots_negRoots_of_forall_mem_support`.
+-/
 theorem mapsTo_posRoots_of_forall_mem_support {b' : P.Base} {w : P.weylGroup}
     (h : ∀ i ∈ b.support, P.weylGroupToPerm w i ∈ posRoots P b') :
     MapsTo (P.weylGroupToPerm w) (posRoots P b) (posRoots P b') := fun i hi ↦
@@ -184,10 +191,10 @@ theorem eq_one_of_forall_mem_support_mem_posRoots {w : P.weylGroup}
     (h : ∀ i ∈ b.support, P.weylGroupToPerm w i ∈ posRoots P b) : w = 1 :=
   eq_one_of_mapsTo_posRoots (b := b) (mapsTo_posRoots_of_forall_mem_support P b h)
 
-/-- **A Weyl-group element other than the identity inverts some simple root.** Sharpening
-`TauCeti.inversions_nonempty_of_ne_one` to a simple inversion is what makes induction along right
-multiplication by simple reflections available, since only a simple inversion is removed by
-`TauCeti.ncard_inversions_mul_ofIdx_of_mem`. -/
+/-- *A Weyl-group element other than the identity inverts some simple root.* Sharpening
+{name}`TauCeti.inversions_nonempty_of_ne_one` to a simple inversion is what makes induction along
+right multiplication by simple reflections available, since only a simple inversion is removed by
+{name}`TauCeti.ncard_inversions_mul_ofIdx_of_mem`. -/
 theorem exists_mem_support_mem_inversions_of_ne_one {w : P.weylGroup} (hw : w ≠ 1) :
     ∃ i ∈ b.support, i ∈ inversions P b w := by
   by_contra hcon

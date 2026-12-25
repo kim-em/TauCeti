@@ -9,39 +9,43 @@ public import Mathlib.LinearAlgebra.RootSystem.Chain
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms along root strings
 
-This file records how an invariant bilinear form changes between consecutive roots in a root
-string. It also shows that any integer-valued length function symmetrizing the Cartan integers is
-quadratic along integral root relations. The results are the root-system calculation behind the
-integrality of Chevalley structure constants. For symmetric integer Cartan pairings, a root sum
-`γ = α + β` has pairing `⟨α, β^∨⟩ = -1`, and `α + γ` is not a root; these consequences require
-no finiteness or spanning assumption.
+This file records how an invariant bilinear form changes between consecutive roots in a root string.
+It also shows that any integer-valued length function symmetrizing the Cartan integers is quadratic
+along integral root relations. The results are the root-system calculation behind the integrality of
+Chevalley structure constants. For symmetric integer Cartan pairings, a root sum
+$`\gamma = \alpha + \beta` has pairing $`\langle \alpha, \beta^\vee \rangle = -1`, and
+$`\alpha + \gamma` is not a root; these consequences require no finiteness or spanning assumption.
 
 ## Main results
 
-* `RootPairing.length_of_root_eq_add_zsmul`: a symmetrizing integer-valued length function is
-  quadratic along integral root relations `γ = β + n • α`.
-* `RootPairing.pairing_eq_neg_one_of_root_eq_add`: with symmetric integer pairings, roots whose
-  sum is a root pair to `-1`.
-* `RootPairing.pairing_eq_one_of_root_eq_add`: a summand pairs to `1` with the root sum.
-* `RootPairing.root_add_notMem_of_root_eq_add`: a root sum cannot be extended to another root.
-* `RootPairing.chainBotCoeff_comm_of_root_add_mem`: `chainBotCoeff` is symmetric when the sum of
-  two roots is a root.
-* `RootPairing.chainBotCoeff_eq_one_and_chainTopCoeff_eq_one_of_pairingIn_eq_zero`:
+* {forward}`RootPairing.length_of_root_eq_add_zsmul`: a symmetrizing integer-valued length function
+  is quadratic along integral root relations $`\gamma = \beta + n \cdot \alpha`.
+* {forward}`RootPairing.pairing_eq_neg_one_of_root_eq_add`: with symmetric integer pairings, roots
+  whose sum is a root pair to $`-1`.
+* {forward}`RootPairing.pairing_eq_one_of_root_eq_add`: a summand pairs to $`1` with the root sum.
+* {forward}`RootPairing.root_add_notMem_of_root_eq_add`: a root sum cannot be extended to another
+  root.
+* {forward}`RootPairing.chainBotCoeff_comm_of_root_add_mem`: {name}`RootPairing.chainBotCoeff` is
+  symmetric when the sum of two roots is a root.
+* {forward}`RootPairing.chainBotCoeff_eq_one_and_chainTopCoeff_eq_one_of_pairingIn_eq_zero`:
   orthogonal roots whose sum is a root have one string step in each direction.
-* `RootPairing.InvariantForm.apply_root_self_eq_of_root_add_of_pairing_eq_zero`: orthogonal roots
-  whose sum is a root have equal squared length under any invariant form.
-* `RootPairing.InvariantForm.chainTopCoeff_mul_apply_root_self_eq`: along a root string,
-  `q B(γ, γ) = (p + 1) B(β, β)` for `γ = α + β`.
+* {forward}`RootPairing.InvariantForm.apply_root_self_eq_of_root_add_of_pairing_eq_zero`: orthogonal
+  roots whose sum is a root have equal squared length under any invariant form.
+* {forward}`RootPairing.InvariantForm.chainTopCoeff_mul_apply_root_self_eq`: along a root string,
+  $`q B(\gamma, \gamma) = (p + 1) B(\beta, \beta)` for $`\gamma = \alpha + \beta`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Chapter VI, §1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Chapter VI, §1.
 -/
 
 public section
@@ -100,7 +104,7 @@ variable (hcomm : ∀ i j, P.pairing i j = P.pairing j i) {α β γ : I}
 
 include hcomm
 
-/-- With symmetric integer pairings, roots whose sum is a root have Cartan pairing `-1`. -/
+/-- With symmetric integer pairings, roots whose sum is a root have Cartan pairing $`-1`. -/
 theorem pairing_eq_neg_one_of_root_eq_add (hγ : P.root γ = P.root α + P.root β) :
     P.pairing α β = -1 := by
   have hlen := P.length_of_root_eq_add_zsmul (fun _ ↦ 1)
@@ -109,7 +113,8 @@ theorem pairing_eq_neg_one_of_root_eq_add (hγ : P.root γ = P.root α + P.root 
   norm_num at hlen
   omega
 
-/-- With symmetric integer pairings, a summand pairs to `1` with the root sum `γ = α + β`. -/
+/-- With symmetric integer pairings, a summand pairs to $`1` with the root sum
+$`\gamma = \alpha + \beta`. -/
 theorem pairing_eq_one_of_root_eq_add (hγ : P.root γ = P.root α + P.root β) :
     P.pairing α γ = 1 := by
   have h₁ := pairing_eq_neg_one_of_root_eq_add hcomm hγ
@@ -118,7 +123,8 @@ theorem pairing_eq_one_of_root_eq_add (hγ : P.root γ = P.root α + P.root β) 
   simp only [pairing_same] at h₂
   omega
 
-/-- With symmetric integer pairings, a root sum `γ = α + β` cannot be extended to `α + γ`. -/
+/-- With symmetric integer pairings, a root sum $`\gamma = \alpha + \beta` cannot be extended to
+$`\alpha + \gamma`. -/
 theorem root_add_notMem_of_root_eq_add (hγ : P.root γ = P.root α + P.root β) :
     P.root α + P.root γ ∉ Set.range P.root := by
   rintro ⟨δ, hδ⟩
@@ -129,7 +135,7 @@ theorem root_add_notMem_of_root_eq_add (hγ : P.root γ = P.root α + P.root β)
 end SymmetricPairing
 
 /-- Distinct non-opposite roots of equal nonzero length in a finite integral root pairing have
-Cartan pairing `-1`, `0`, or `1`. -/
+Cartan pairing $`-1`, $`0`, or $`1`. -/
 theorem pairing_mem_neg_one_zero_one_of_length_eq [Finite I]
     (length : I → ℤ)
     (hsym : ∀ α β, length α * P.pairing β α = length β * P.pairing α β)
@@ -227,7 +233,7 @@ theorem chainBotCoeff_eq_one_of_short_add_short_eq_long
     (by simpa using (P.algebraMap_pairingIn ℤ β α).trans hp)).1
 
 /-- If adding twice a length-one root to a length-two root gives a root, the endpoint has length
-two and the two Cartan pairings are `-2` and `-1`. -/
+two and the two Cartan pairings are $`-2` and $`-1`. -/
 theorem pairings_of_long_add_two_short
     (length : I → ℤ)
     (hsym : ∀ α β, length α * P.pairing β α = length β * P.pairing α β)
@@ -432,13 +438,14 @@ theorem InvariantForm.apply_root_self_eq_of_root_add_of_pairing_eq_zero
   linear_combination hi - hj
 
 /-- Along a root string, the squared lengths of two consecutive roots have the ratio of the
-corresponding raising coefficients. If `γ = α + β`, then
+corresponding raising coefficients. If $`\gamma = \alpha + \beta`, then
 
-```text
+```
 q (γ, γ) = (p + 1) (β, β),
 ```
 
-where `p = chainBotCoeff α β` and `q = chainTopCoeff α β`. -/
+where $`p = \operatorname{chainBotCoeff}(\alpha, \beta)` and
+$`q = \operatorname{chainTopCoeff}(\alpha, \beta)`. -/
 theorem InvariantForm.chainTopCoeff_mul_apply_root_self_eq
     (B : P.InvariantForm) {i j k : I}
     (hk : P.root k = P.root i + P.root j) :

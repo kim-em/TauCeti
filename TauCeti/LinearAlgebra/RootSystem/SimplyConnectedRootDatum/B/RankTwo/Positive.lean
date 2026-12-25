@@ -8,28 +8,34 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NonSimplyLaced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The positive roots of the rank-two type `B` root datum
+# The positive roots of the rank-two type $`B` root datum
 
-For the pinned simply connected root datum of type `B₂`, with `α₀` the long and `α₁` the short
-simple root, the positive roots are the first four entries `α₀`, `α₁`, `α₀ + α₁` and `α₀ + 2 α₁`
-of its coordinate tables, the roots at the indices `b2Index 0` to `b2Index 3`.
+For the pinned simply connected root datum of type $`B_2`, with $`\alpha_0` the long and $`\alpha_1`
+the short simple root, the positive roots are the first four entries $`\alpha_0`, $`\alpha_1`,
+$`\alpha_0 + \alpha_1` and $`\alpha_0 + 2 \alpha_1` of its coordinate tables, the roots at the
+indices {forward_lean (ns := TauCeti.DynkinType)}`b2Index 0` to
+{forward_lean (ns := TauCeti.DynkinType)}`b2Index 3`.
 
 The heights of the coroots against the simple coroots are the coordinate sums in the table
-`TauCeti.DynkinType.b2Coroot`, and a root is positive exactly when its coroot is, that is, when
-this height is positive.
+{name}`TauCeti.DynkinType.b2Coroot`, and a root is positive exactly when its coroot is, that is,
+when this height is positive.
 
 ## Main results
 
-* `TauCeti.DynkinType.height_flip_b2Index`: the heights of the coroots.
-* `TauCeti.DynkinType.b2Index_mem_posRoots_iff`: the positive roots are the first four table
-  entries.
-* `TauCeti.DynkinType.posRootsFinset_typeB_two`: the positive roots of the pinned `B₂` datum.
+* {forward}`TauCeti.DynkinType.height_flip_b2Index`: the heights of the coroots.
+* {forward}`TauCeti.DynkinType.b2Index_mem_posRoots_iff`: the positive roots are the first four
+  table entries.
+* {forward}`TauCeti.DynkinType.posRootsFinset_typeB_two`: the positive roots of the pinned $`B_2`
+  datum.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -40,9 +46,10 @@ open RootPairing
 
 namespace DynkinType
 
-/-- **The height of a coroot of the pinned `B₂` datum**, against the simple coroots, is the sum
-of its coordinates. It is tagged `simp↓` so that it fires at `b2Index 0` and `b2Index 1` before
-`TauCeti.DynkinType.b2Index_zero` and `TauCeti.DynkinType.b2Index_one` rewrite the index. -/
+/-- *The height of a coroot of the pinned $`B_2` datum*, against the simple coroots, is the sum of
+its coordinates. It is tagged {attr}`simp↓` so that it fires at {lean}`b2Index 0` and
+{lean}`b2Index 1` before {name}`TauCeti.DynkinType.b2Index_zero` and
+{name}`TauCeti.DynkinType.b2Index_one` rewrite the index. -/
 @[simp↓] theorem height_flip_b2Index (k : Fin 8) :
     (typeBSimplyConnectedBase 2).flip.height (b2Index k) = b2Coroot k 0 + b2Coroot k 1 := by
   -- The coordinate sum takes the value `1` on both simple coroots, the standard basis vectors.
@@ -57,7 +64,7 @@ of its coordinates. It is tagged `simp↓` so that it fires at `b2Index 0` and `
       Finset.mem_singleton] at hj
     rcases hj with rfl | rfl <;> rw [flip_root, coroot_b2Index] <;> decide
 
-/-- The positive roots of the pinned `B₂` datum are the first four entries of its coordinate
+/-- The positive roots of the pinned $`B_2` datum are the first four entries of its coordinate
 table. -/
 theorem b2Index_mem_posRoots_iff (k : Fin 8) :
     b2Index k ∈ posRoots (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2) ↔
@@ -65,8 +72,8 @@ theorem b2Index_mem_posRoots_iff (k : Fin 8) :
   rw [mem_posRoots, ← Base.isPos_flip_iff, Base.isPos_iff, height_flip_b2Index]
   decide +revert
 
-/-- **The positive roots of the pinned `B₂` datum are `α₀`, `α₁`, `α₀ + α₁` and
-`α₀ + 2 α₁`.** -/
+/-- *The positive roots of the pinned $`B_2` datum are $`\alpha_0`, $`\alpha_1`,
+$`\alpha_0 + \alpha_1` and $`\alpha_0 + 2 \alpha_1`.* -/
 theorem posRootsFinset_typeB_two :
     posRootsFinset (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2) =
       {b2Index 0, b2Index 1, b2Index 2, b2Index 3} := by

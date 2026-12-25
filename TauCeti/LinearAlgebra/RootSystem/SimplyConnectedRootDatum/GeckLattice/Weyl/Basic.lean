@@ -9,14 +9,17 @@ import TauCeti.Algebra.Algebra.Hom
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Weyl
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.RootDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl words in the Geck carrier
 
 For a valid Dynkin type, the numbered raising and lowering generators in the Geck carrier form an
-`sl₂` pair at every Bourbaki node.  The usual product
+$`sl_2` pair at every Bourbaki node.  The usual product
 
-```text
+```
 nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)
 ```
 
@@ -33,21 +36,22 @@ to nonsimple roots and to construct the normalizer-to-Weyl-group comparison.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckSimpleWeylPoint`: the pinned representative attached to one Bourbaki
-  node.
-* `TauCeti.DynkinType.geckWeylWordPoint`: the product of the pinned representatives along a word.
-* `TauCeti.DynkinType.geckWeylWordTorusAction`: the corresponding composite of simple reflections
-  on split-torus points.
-* `TauCeti.DynkinType.geckWeylWordPoint_conj_geckWeightTorusPoints`: conjugation by the word
-  representative realizes that composite action.
-* `TauCeti.DynkinType.geckWeylWordPoint_mem_normalizer_geckWeightTorusPoints`: every word
+* {forward}`TauCeti.DynkinType.geckSimpleWeylPoint`: the pinned representative attached to one
+  Bourbaki node.
+* {forward}`TauCeti.DynkinType.geckWeylWordPoint`: the product of the pinned representatives along a
+  word.
+* {forward}`TauCeti.DynkinType.geckWeylWordTorusAction`: the corresponding composite of simple
+  reflections on split-torus points.
+* {forward}`TauCeti.DynkinType.geckWeylWordPoint_conj_geckWeightTorusPoints`: conjugation by the
+  word representative realizes that composite action.
+* {forward}`TauCeti.DynkinType.geckWeylWordPoint_mem_normalizer_geckWeightTorusPoints`: every word
   representative normalizes the represented torus.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 
 -/
 
@@ -73,8 +77,8 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-! ## A simple Weyl representative -/
 
-/-- **The pinned simple Weyl representative in the Geck carrier.**  At node `i` this is
-`xᵢ(1) x₋ᵢ(-1) xᵢ(1)`. -/
+/-- *The pinned simple Weyl representative in the Geck carrier.*  At node {lean}`i` this is
+$`x_i(1) x_{-i}(-1) x_i(1)`. -/
 def geckSimpleWeylPoint (i : Fin t.rank) (A : Type v) [CommRing A] : t.geckPoints ht A :=
   (MulEquiv.subgroupCongr (geckPoints_eq_kostantToralPointsSubgroup t ht A).symm)
     (UniversalEnvelopingAlgebra.kostantToralWeylPoint
@@ -97,7 +101,7 @@ theorem geckSimpleWeylPoint_eq_mul (i : Fin t.rank) (A : Type v) [CommRing A] :
     UniversalEnvelopingAlgebra.coe_kostantToralRootSubgroupPoints]
 
 /-- In the Geck coordinate basis, the simple Weyl representative is the integral Weyl
-automorphism supplied by the corresponding numbered `sl₂` pair. -/
+automorphism supplied by the corresponding numbered $`sl_2` pair. -/
 @[simp]
 theorem coe_geckSimpleWeylPoint (i : Fin t.rank) (A : Type v) [CommRing A] :
     (t.geckSimpleWeylPoint ht i A :
@@ -140,7 +144,7 @@ theorem map_geckSimpleWeylPoint {A : Type v} {B : Type v'}
   simpa only [geckSimpleWeylPoint, MulEquiv.subgroupCongr_apply] using hmatrix
 
 /-- Conjugation by the simple Weyl representative exchanges the raising root subgroup at node
-`i` with its lowering root subgroup and negates the parameter. -/
+{lean}`i` with its lowering root subgroup and negates the parameter. -/
 @[simp]
 theorem geckSimpleWeylPoint_conj_geckRootSubgroupPoints (i : Fin t.rank)
     (A : Type v) [CommRing A] (u : A) :
@@ -164,7 +168,7 @@ theorem geckSimpleWeylPoint_conj_geckRootSubgroupPoints (i : Fin t.rank)
 
 /-! ## The action on the represented torus -/
 
-/-- The simple reflection at node `i`, acting on points of the pinned split torus. -/
+/-- The simple reflection at node {lean}`i`, acting on points of the pinned split torus. -/
 def geckSimpleReflectionTorusPoint (i : Fin t.rank) (A : Type v) [CommRing A] :
     (Fin t.rank → Aˣ) →* (Fin t.rank → Aˣ) :=
   TauCeti.weylReflectTorusPoint
@@ -258,7 +262,7 @@ theorem geckSimpleWeylPoint_mem_normalizer_geckWeightTorusPoints (i : Fin t.rank
 
 /-! ## Products along words -/
 
-/-- **The representative in the Geck carrier spelled by a word in the simple reflections.** -/
+/-- *The representative in the Geck carrier spelled by a word in the simple reflections.* -/
 def geckWeylWordPoint (l : List (Fin t.rank)) (A : Type v) [CommRing A] : t.geckPoints ht A :=
   (l.map fun i ↦ t.geckSimpleWeylPoint ht i A).prod
 
@@ -297,8 +301,8 @@ theorem map_geckWeylWordPoint {A : Type v} {B : Type v'}
     rw [geckWeylWordPoint_cons, map_mul, map_geckSimpleWeylPoint,
       ih, geckWeylWordPoint_cons]
 
-/-- **The action on split-torus points spelled by a word in simple reflections.**  The recursion
-has the same multiplication order as `geckWeylWordPoint`: the head reflection acts last on the
+/-- *The action on split-torus points spelled by a word in simple reflections.*  The recursion
+has the same multiplication order as {name}`geckWeylWordPoint`: the head reflection acts last on the
 parameter obtained from the tail when the corresponding product acts by conjugation. -/
 def geckWeylWordTorusAction (l : List (Fin t.rank)) (A : Type v) [CommRing A] :
     (Fin t.rank → Aˣ) →* (Fin t.rank → Aˣ) :=
@@ -346,9 +350,9 @@ theorem map_geckWeylWordTorusAction {A : Type v} {B : Type v'}
       simp only [geckWeylWordTorusAction_cons, MonoidHom.comp_apply,
         map_geckSimpleReflectionTorusPoint, ih]
 
-/-- **Weyl-word conjugation in any group.** If each `n j` conjugates `T s` to the image under `T`
-of the pinned simple reflection at `j` applied to `s`, then the product of the `n j` along a word
-conjugates `T s` to the image of the word's torus action on `s`. -/
+/-- *Weyl-word conjugation in any group.* If each $`n(j)` conjugates {lean}`T s` to the image under
+{lean}`T` of the pinned simple reflection at $`j` applied to {lean}`s`, then the product of the
+$`n(j)` along a word conjugates {lean}`T s` to the image of the word's torus action on {lean}`s`. -/
 theorem list_prod_conj_eq_geckWeylWordTorusAction {G : Type*} [Group G] {A : Type v}
     [CommRing A] (T : (Fin t.rank → Aˣ) → G) (n : Fin t.rank → G)
     (hn : ∀ j s, n j * T s * (n j)⁻¹ = T (t.geckSimpleReflectionTorusPoint ht j A s))
@@ -361,8 +365,8 @@ theorem list_prod_conj_eq_geckWeylWordTorusAction {G : Type*} [Group G] {A : Typ
         ← hn, ← ih]
       group
 
-/-- **Conjugation by a Weyl-word representative realizes the word's action on the represented
-weight torus.** -/
+/-- *Conjugation by a Weyl-word representative realizes the word's action on the represented
+weight torus.* -/
 @[simp]
 theorem geckWeylWordPoint_conj_geckWeightTorusPoints (l : List (Fin t.rank))
     (A : Type v) [CommRing A] (s : Fin t.rank → Aˣ) :
@@ -372,7 +376,7 @@ theorem geckWeylWordPoint_conj_geckWeightTorusPoints (l : List (Fin t.rank))
   t.list_prod_conj_eq_geckWeylWordTorusAction ht _ _
     (t.geckSimpleWeylPoint_conj_geckWeightTorusPoints ht · A) l s
 
-/-- **Every Weyl-word representative normalizes the represented weight torus.** -/
+/-- *Every Weyl-word representative normalizes the represented weight torus.* -/
 theorem geckWeylWordPoint_mem_normalizer_geckWeightTorusPoints (l : List (Fin t.rank))
     (A : Type v) [CommRing A] :
     t.geckWeylWordPoint ht l A ∈

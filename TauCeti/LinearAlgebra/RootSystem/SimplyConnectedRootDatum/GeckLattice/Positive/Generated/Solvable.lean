@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Generated.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Solvable
 
+set_option doc.verso true
+
 /-!
 # Solvability of the generated positive Geck subgroup
 
@@ -22,14 +24,15 @@ points. This is an input to recognizing it as a Borel subgroup; maximality among
 connected solvable closed subgroups is a further requirement.
 
 The containment proof uses the transported positive-root and torus factorizations in
-`GeckLattice.Positive.BaseChange`. The solvability argument reuses the integral triangular
-realization in `GeckLattice.Positive.Triangular.Basic`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.BaseChange`.
+The solvability argument reuses the integral triangular realization in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Triangular.Basic`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--28.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--28.
 -/
 
 public section

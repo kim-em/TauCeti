@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the generated Geck group
@@ -29,21 +32,25 @@ identification with an independently pinned simply connected group is asserted.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckGeneratedCorootCocharacter`: the numbered simple cocharacters.
-* `TauCeti.DynkinType.geckGeneratedCorootVector`: their normalized differentials.
-* `TauCeti.DynkinType.tangentMatrix_geckGeneratedCorootVector`: their weight-pairing matrices.
-* `TauCeti.DynkinType.linearIndependent_geckGeneratedCorootVector`: independence under full span.
-* `TauCeti.DynkinType.geckGeneratedCorootBasis`: a basis of their span, the toral tangent image.
+* {forward}`TauCeti.DynkinType.geckGeneratedCorootCocharacter`: the numbered simple cocharacters.
+* {forward}`TauCeti.DynkinType.geckGeneratedCorootVector`: their normalized differentials.
+* {forward}`TauCeti.DynkinType.tangentMatrix_geckGeneratedCorootVector`: their weight-pairing
+  matrices.
+* {forward}`TauCeti.DynkinType.linearIndependent_geckGeneratedCorootVector`: independence under full
+  span.
+* {forward}`TauCeti.DynkinType.geckGeneratedCorootBasis`: a basis of their span, the toral tangent
+  image.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233–3247.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233–3247.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
-The interface follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` and the integral
-Geck calculation in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Coroot`.
-The represented-cocharacter matrix formula and split-torus tangent basis are reused directly.
+The interface follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` and the
+integral Geck calculation in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Coroot`. The
+represented-cocharacter matrix formula and split-torus tangent basis are reused directly.
 -/
 
 public section
@@ -55,7 +62,7 @@ noncomputable section
 variable (t : DynkinType) (ht : t.Valid) (R : Type*) [CommRing R]
 
 /-- The simple cocharacter obtained by evaluating a fundamental-weight coordinate and including
-its weight torus into the Geck group generated over `R`. -/
+its weight torus into the Geck group generated over {lean}`R`. -/
 def geckGeneratedCorootCocharacter (i : Fin t.rank) :
     t.geckGeneratedCoordinateHopfAlgebra ht R →ₐc[R] LaurentPolynomial R :=
   (t.geckGeneratedWeightTorusCoordinateMap ht R).hom.cocharacter
@@ -102,8 +109,8 @@ theorem tangentMatrix_derivationComp_geckGeneratedCorootCocharacter (i : Fin t.r
     GeneralLinear.tangentMatrix_derivationComp_cocharacter_of_weightTorus _ _ _ hπ]
   simp
 
-/-- The differential of the numbered simple coroot at the tangent vector of `𝔾ₘ` with value one
-on its standard character. -/
+/-- The differential of the numbered simple coroot at the tangent vector of $`\mathbb{G}_m` with
+value one on its standard character. -/
 def geckGeneratedCorootVector (i : Fin t.rank) :
     Derivation R (t.geckGeneratedCoordinateHopfAlgebra ht R)
       (Bialgebra.CounitAlgebra R (t.geckGeneratedCoordinateHopfAlgebra ht R) B) :=

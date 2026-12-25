@@ -8,76 +8,85 @@ module
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Numerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating elements of the group algebra of a weight space
 
-An element `f` of the integral group algebra `ℤ[M]` of the weight space of a root pairing is
-**alternating** for the dot action when its coefficients transform by the sign character,
+An element $`f` of the integral group algebra $`\mathbb{Z}[M]` of the weight space of a root pairing
+is *alternating* for the dot action when its coefficients transform by the sign character,
 
-`[e^{w ⬝ x}] f = sgn(w) · [e^x] f`.
+$`[e^{w \cdot x}] f = \operatorname{sgn}(w) \cdot [e^x] f`.
 
 Both universal elements of the Weyl character formula are alternating: the Weyl denominator
-`Δ = ∏_{α>0}(1 - e^{-α})` (`TauCeti.coeff_weylDenominator_dotAction`) and the Weyl numerator
-`N(λ) = ∑_{w} sgn(w) e^{w ⬝ λ}` of any weight. This file proves that the numerators exhaust them:
-an alternating element is the sign-symmetrization of its coefficients on a fundamental domain, so
-that `ℤ[M]`'s alternating elements are freely spanned by the numerators. That is the step by which
-the Weyl character formula is concluded: the product `ch L(λ) · Δ` is alternating, being a product
-of a Weyl-invariant and an alternating element, and the formula is then the identification of which
+$`\Delta = \prod_{\alpha>0}(1 - e^{-\alpha})` ({name}`TauCeti.coeff_weylDenominator_dotAction`) and
+the Weyl numerator $`N(\lambda) = \sum_{w} \operatorname{sgn}(w) e^{w \cdot \lambda}` of any weight.
+This file proves that the numerators exhaust them: an alternating element is the sign-symmetrization
+of its coefficients on a fundamental domain, so that $`\mathbb{Z}[M]`'s alternating elements are
+freely spanned by the numerators. That is the step by which the Weyl character formula is concluded:
+the product $`\operatorname{ch} L(\lambda) \cdot \Delta` is alternating, being a product of a
+Weyl-invariant and an alternating element, and the formula is then the identification of which
 combination of numerators it is.
 
-The Weyl denominator identity `Δ = N(0)`
-(`TauCeti.weylDenominator_eq_weylNumerator_zero`) is that identification carried out for `Δ`
-itself, and is the case `λ = 0` of the character formula.
+The Weyl denominator identity $`\Delta = N(0)`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Identity")}`TauCeti.weylDenominator_eq_weylNumerator_zero`)
+is that identification carried out for $`\Delta` itself, and is the case $`\lambda = 0` of the
+character formula.
 
 ## The fundamental domain
 
-The dot action `w ⬝ x = w(x + ρ) - ρ` has its walls at `⟨x, αᵢ^∨⟩ = -1`, so its open chamber is
-`TauCeti.openDotDominantChamber`, the weights whose `ρ`-shift is strictly dominant, which for a
-general coefficient ring may be strictly larger than the closed dominant chamber. Two facts about it
-drive everything here. The dot action is **free** on it, so a numerator `N(μ)` with `μ` in the
-chamber has coefficient `1` at `μ` and `0` at every other point of the chamber. And every weight is
-carried into the closed shifted chamber by some Weyl-group element, whose boundary is a union of
-walls, where an alternating element vanishes because an odd element fixes the point. Together these
-say an alternating element is determined by its restriction to the open dot chamber
-(`TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq`), which is the mechanism behind
-every result below.
+The dot action $`w \cdot x = w(x + \rho) - \rho` has its walls at
+$`\langle x, \alpha_i^\vee \rangle = -1`, so its open chamber is
+{name}`TauCeti.openDotDominantChamber`, the weights whose $`\rho`-shift is strictly dominant, which
+for a general coefficient ring may be strictly larger than the closed dominant chamber. Two facts
+about it drive everything here. The dot action is *free* on it, so a numerator $`N(\mu)` with $`\mu`
+in the chamber has coefficient $`1` at $`\mu` and $`0` at every other point of the chamber. And
+every weight is carried into the closed shifted chamber by some Weyl-group element, whose boundary
+is a union of walls, where an alternating element vanishes because an odd element fixes the point.
+Together these say an alternating element is determined by its restriction to the open dot chamber
+({forward}`TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq`), which is the mechanism
+behind every result below.
 
 ## Main definitions
 
-* `TauCeti.dotAlternatingSubmodule`: the alternating elements as a `ℤ`-submodule of `ℤ[M]`, the
-  intersection of the kernels of the coefficient functionals `[e^{w ⬝ x}] - sgn(w) · [e^x]`.
-* `TauCeti.IsDotAlternating`: membership in `TauCeti.dotAlternatingSubmodule`, that is, the
-  coefficients of `f` transform by the sign character under the dot
-  action. `TauCeti.isDotAlternating_iff` is the preferred way to introduce it and
-  `TauCeti.IsDotAlternating.coeff_dotAction` the preferred way to eliminate it, so that the
+* {forward}`TauCeti.dotAlternatingSubmodule`: the alternating elements as a $`\mathbb{Z}`-submodule
+  of $`\mathbb{Z}[M]`, the intersection of the kernels of the coefficient functionals
+  $`[e^{w \cdot x}] - \operatorname{sgn}(w) \cdot [e^x]`.
+* {forward}`TauCeti.IsDotAlternating`: membership in {forward}`TauCeti.dotAlternatingSubmodule`,
+  that is, the coefficients of $`f` transform by the sign character under the dot action.
+  {forward}`TauCeti.isDotAlternating_iff` is the preferred way to introduce it and
+  {forward}`TauCeti.IsDotAlternating.coeff_dotAction` the preferred way to eliminate it, so that the
   definition itself need not be unfolded.
-* `TauCeti.weylNumeratorBasis`: its basis of Weyl numerators, indexed by the open dot chamber, whose
-  coordinates are read off by `TauCeti.weylNumeratorBasis_repr_apply`.
+* {forward}`TauCeti.weylNumeratorBasis`: its basis of Weyl numerators, indexed by the open dot
+  chamber, whose coordinates are read off by {forward}`TauCeti.weylNumeratorBasis_repr_apply`.
 
 ## Main results
 
-* `TauCeti.isDotAlternating_weylNumerator` and `TauCeti.isDotAlternating_weylDenominator`: the Weyl
-  numerator of any weight, and the Weyl denominator, are alternating.
-* `TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq`: an alternating element is
-  determined by its coefficients on the open chamber of the dot action.
-* `TauCeti.IsDotAlternating.eq_sum_weylNumerator`: **an alternating element is the sum of the Weyl
-  numerators of the points of the open dot chamber in its support, weighted by its coefficients
-  there**, and `TauCeti.eq_zero_of_sum_smul_weylNumerator_eq_zero`: those weights are unique.
-  Together they are the spanning and independence halves of `TauCeti.weylNumeratorBasis`.
-* `TauCeti.IsDotAlternating.eq_weylNumerator`: **an alternating element whose only nonvanishing
-  coefficient on the open dot chamber is a `1` at `λ` is `N(λ)`**, the form in which the Weyl
-  character formula consumes all of this.
+* {forward}`TauCeti.isDotAlternating_weylNumerator` and
+  {forward}`TauCeti.isDotAlternating_weylDenominator`: the Weyl numerator of any weight, and the
+  Weyl denominator, are alternating.
+* {forward}`TauCeti.IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq`: an alternating element
+  is determined by its coefficients on the open chamber of the dot action.
+* {forward}`TauCeti.IsDotAlternating.eq_sum_weylNumerator`: *an alternating element is the sum of
+  the Weyl numerators of the points of the open dot chamber in its support, weighted by its
+  coefficients there*, and {forward}`TauCeti.eq_zero_of_sum_smul_weylNumerator_eq_zero`: those
+  weights are unique. Together they are the spanning and independence halves of
+  {forward}`TauCeti.weylNumeratorBasis`.
+* {forward}`TauCeti.IsDotAlternating.eq_weylNumerator`: *an alternating element whose only
+  nonvanishing coefficient on the open dot chamber is a $`1` at $`\lambda` is $`N(\lambda)`*, the
+  form in which the Weyl character formula consumes all of this.
 
 ## References
 
 This is the Weyl-alternation step that concludes the proof of the Weyl character formula. As with
-`TauCeti.weylNumerator` and `TauCeti.weylDenominator`, nothing here needs a Lie algebra, so it is
-stated for an abstract root pairing and the Lie-algebra statement is a specialization rather than a
-rebuild.
+{name}`TauCeti.weylNumerator` and {name}`TauCeti.weylDenominator`, nothing here needs a Lie algebra,
+so it is stated for an abstract root pairing and the Lie-algebra statement is a specialization
+rather than a rebuild.
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24.2.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Ch. VII, §7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24.2.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Ch. VII, §7.
 -/
 
 public section
@@ -96,47 +105,49 @@ section Alternating
 
 variable [IsDomain R] [Invertible (2 : R)] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **The alternating elements of the integral group algebra `ℤ[M]`, as a `ℤ`-submodule**: the
-intersection, over `w` in the Weyl group and `x ∈ M`, of the kernels of the functionals
-`f ↦ [e^{w ⬝ x}] f - sgn(w) · [e^x] f`. Membership is `TauCeti.IsDotAlternating`, so the closure
-properties are those of a submodule (`zero_mem`, `add_mem`, `sub_mem`, `sum_mem`, …);
-`TauCeti.weylNumeratorBasis` is its basis of Weyl numerators. -/
+/-- *The alternating elements of the integral group algebra $`\mathbb{Z}[M]`, as a
+$`\mathbb{Z}`-submodule*: the intersection, over $`w` in the Weyl group and $`x \in M`, of the
+kernels of the functionals $`f \mapsto [e^{w \cdot x}] f - \operatorname{sgn}(w) \cdot [e^x] f`.
+Membership is {forward}`TauCeti.IsDotAlternating`, so the closure properties are those of a
+submodule ({name}`zero_mem`, {name}`add_mem`, {name}`sub_mem`, {name}`sum_mem`, …);
+{forward}`TauCeti.weylNumeratorBasis` is its basis of Weyl numerators. -/
 noncomputable def dotAlternatingSubmodule : Submodule ℤ (AddMonoidAlgebra ℤ M) :=
   ⨅ (w : P.weylGroup) (x : M), LinearMap.ker
     ((FunLike.evalLinearMap ℤ (M →₀ ℤ) (dotAction P b w x) -
         (weylSign P b w : ℤ) • FunLike.evalLinearMap ℤ (M →₀ ℤ) x) ∘ₗ
       (AddMonoidAlgebra.coeffLinearEquiv ℤ).toLinearMap)
 
-/-- An element of the integral group algebra of the weight space is **alternating** for the dot
-action when it lies in `TauCeti.dotAlternatingSubmodule`, that is, when its coefficients transform
-by the sign character of the Weyl group, `[e^{w ⬝ x}] f = sgn(w) · [e^x] f`
-(`TauCeti.isDotAlternating_iff`).
+/-- An element of the integral group algebra of the weight space is *alternating* for the dot action
+when it lies in {name}`TauCeti.dotAlternatingSubmodule`, that is, when its coefficients transform by
+the sign character of the Weyl group, $`[e^{w \cdot x}] f = \operatorname{sgn}(w) \cdot [e^x] f`
+({forward}`TauCeti.isDotAlternating_iff`).
 
-The dot action `w ⬝ x = w(x + ρ) - ρ` is used rather than the linear one because that is the
-normalization in which the Weyl denominator `∏_{α>0}(1 - e^{-α})` is alternating: the linear action
-sends it to `sgn(w) e^{w(ρ) - ρ}` times itself. -/
+The dot action $`w \cdot x = w(x + \rho) - \rho` is used rather than the linear one because that is
+the normalization in which the Weyl denominator $`\prod_{\alpha>0}(1 - e^{-\alpha})` is alternating:
+the linear action sends it to $`\operatorname{sgn}(w) e^{w(\rho) - \rho}` times itself. -/
 abbrev IsDotAlternating (f : AddMonoidAlgebra ℤ M) : Prop :=
   f ∈ dotAlternatingSubmodule P b
 
-/-- The defining condition of `TauCeti.IsDotAlternating`, as an `Iff`: this is the preferred way to
-introduce the predicate, and `TauCeti.IsDotAlternating.coeff_dotAction` the preferred way to
-eliminate it, so that callers need not unfold the definition.
+/-- The defining condition of {name}`TauCeti.IsDotAlternating`, as an {name}`Iff`: this is the
+preferred way to introduce the predicate, and {forward}`TauCeti.IsDotAlternating.coeff_dotAction`
+the preferred way to eliminate it, so that callers need not unfold the definition.
 
-Not a `simp` lemma: unfolding the predicate would dissolve `IsDotAlternating` out of the goals its
-own API is stated about. -/
+Not a {tactic}`simp` lemma: unfolding the predicate would dissolve {name}`IsDotAlternating` out of
+the goals its own API is stated about. -/
 lemma isDotAlternating_iff (f : AddMonoidAlgebra ℤ M) :
     IsDotAlternating P b f ↔ ∀ (w : P.weylGroup) (x : M),
       f.coeff (dotAction P b w x) = ((weylSign P b w : ℤ)) * f.coeff x := by
   rw [IsDotAlternating, dotAlternatingSubmodule]
   simp [Submodule.mem_iInf, sub_eq_zero]
 
-/-- **The Weyl denominator is alternating.** This is
-`TauCeti.coeff_weylDenominator_dotAction`, packaged as the predicate. -/
+/-- *The Weyl denominator is alternating.* This is
+{name}`TauCeti.coeff_weylDenominator_dotAction`, packaged as the predicate. -/
 theorem isDotAlternating_weylDenominator : IsDotAlternating P b (weylDenominator P b) :=
   (isDotAlternating_iff P b _).mpr (coeff_weylDenominator_dotAction P b)
 
-/-- **The Weyl numerator of any weight is alternating.** Reindexing the defining sum by `v ↦ w⁻¹v`
-matches the term at `w ⬝ x` with the term at `x`, at the cost of the sign of `w`. -/
+/-- *The Weyl numerator of any weight is alternating.* Reindexing the defining sum by
+$`v \mapsto w^{-1}v` matches the term at $`w \cdot x` with the term at $`x`, at the cost of the sign
+of $`w`. -/
 theorem isDotAlternating_weylNumerator [Fintype P.weylGroup] (lam : M) :
     IsDotAlternating P b (weylNumerator P b lam) :=
   (isDotAlternating_iff P b _).mpr (coeff_weylNumerator_dotAction P b lam)
@@ -150,8 +161,8 @@ theorem coeff_dotAction (hf : IsDotAlternating P b f) (w : P.weylGroup) (x : M) 
     f.coeff (dotAction P b w x) = ((weylSign P b w : ℤ)) * f.coeff x :=
   (isDotAlternating_iff P b f).mp hf w x
 
-/-- **A coefficient of an alternating element at a weight fixed by an odd Weyl-group element
-vanishes**: the alternating identity turns such a fixed point into `c = -c`. -/
+/-- *A coefficient of an alternating element at a weight fixed by an odd Weyl-group element
+vanishes*: the alternating identity turns such a fixed point into $`c = -c`. -/
 theorem coeff_eq_zero_of_dotAction_eq_self (hf : IsDotAlternating P b f) {w : P.weylGroup} {x : M}
     (hw : weylSign P b w = -1) (hx : dotAction P b w x = x) : f.coeff x = 0 := by
   have h := hf.coeff_dotAction w x
@@ -159,9 +170,9 @@ theorem coeff_eq_zero_of_dotAction_eq_self (hf : IsDotAlternating P b f) {w : P.
   norm_num at h
   omega
 
-/-- **A coefficient of an alternating element on a wall of the dot action vanishes.** The wall of
-the simple reflection `sᵢ` is the affine hyperplane `⟨x, αᵢ^∨⟩ = -1`, and a simple reflection is
-odd. -/
+/-- *A coefficient of an alternating element on a wall of the dot action vanishes.* The wall of the
+simple reflection $`s_i` is the affine hyperplane $`\langle x, \alpha_i^\vee \rangle = -1`, and a
+simple reflection is odd. -/
 theorem coeff_eq_zero_of_coroot'_eq_neg_one (hf : IsDotAlternating P b f) {i : ι}
     (hi : i ∈ b.support) {x : M} (hx : P.coroot' i x = -1) : f.coeff x = 0 :=
   hf.coeff_eq_zero_of_dotAction_eq_self (weylSign_ofIdx P b i)
@@ -174,8 +185,8 @@ end Alternating
 /-! ### The open chamber of the dot action as a fundamental domain
 
 Everything below reads an alternating element off its coefficients on
-`TauCeti.openDotDominantChamber`. The linearly ordered hypotheses already supply `IsDomain R`
-through `IsStrictOrderedRing.isDomain`, so it is not repeated.
+{name}`TauCeti.openDotDominantChamber`. The linearly ordered hypotheses already supply
+{lean}`IsDomain R` through {name}`IsStrictOrderedRing.isDomain`, so it is not repeated.
 -/
 
 section Dominant
@@ -187,8 +198,8 @@ section Numerator
 
 variable [Fintype P.weylGroup]
 
-/-- **The numerator of a weight of the open dot chamber vanishes at every other weight of that
-chamber**: the chamber meets each dot orbit at most once. -/
+/-- *The numerator of a weight of the open dot chamber vanishes at every other weight of that
+chamber*: the chamber meets each dot orbit at most once. -/
 @[simp]
 theorem coeff_weylNumerator_eq_zero_of_mem_openDotDominantChamber {lam nu : M}
     (hlam : lam ∈ openDotDominantChamber P b) (hnu : nu ∈ openDotDominantChamber P b)
@@ -205,10 +216,10 @@ section Determination
 
 variable [P.IsRootSystem]
 
-/-- **An alternating element vanishing on the open chamber of the dot action vanishes
-identically.**
+/-- *An alternating element vanishing on the open chamber of the dot action vanishes
+identically.*
 
-Every weight is carried by some Weyl-group element to one whose `ρ`-shift is dominant. If that
+Every weight is carried by some Weyl-group element to one whose $`\rho`-shift is dominant. If that
 shift is strictly dominant the hypothesis applies; otherwise the weight lies on a wall, where an
 alternating element vanishes. Either way the coefficient there vanishes, and it differs from the
 original coefficient by a sign. -/
@@ -234,8 +245,8 @@ theorem IsDotAlternating.coeff_eq_zero_of_forall_mem_openDotDominantChamber
   exact (mul_eq_zero.mp hcoeff.symm).resolve_left
     (by exact_mod_cast Units.ne_zero (weylSign P b w))
 
-/-- **An alternating element is determined by its coefficients on the open chamber of the dot
-action.** -/
+/-- *An alternating element is determined by its coefficients on the open chamber of the dot
+action.* -/
 theorem IsDotAlternating.eq_of_coeff_openDotDominantChamber_eq (hf : IsDotAlternating P b f)
     (hg : IsDotAlternating P b g)
     (h : ∀ x ∈ openDotDominantChamber P b, f.coeff x = g.coeff x) : f = g := by
@@ -251,13 +262,13 @@ section Basis
 variable [P.IsRootSystem] [Fintype P.weylGroup]
 
 open scoped Classical in
-/-- **An alternating element is the combination of the Weyl numerators of the weights of the open
-dot chamber in its support**, taken with its own coefficients there as multipliers.
+/-- *An alternating element is the combination of the Weyl numerators of the weights of the open
+dot chamber in its support*, taken with its own coefficients there as multipliers.
 
-This is the spanning half of `TauCeti.weylNumeratorBasis`; with
-`TauCeti.eq_zero_of_sum_smul_weylNumerator_eq_zero`, which says those coefficients are uniquely
-determined, it exhibits the numerators `N(μ)` for `μ` in the open dot chamber as a basis of the
-alternating elements of `ℤ[M]`. -/
+This is the spanning half of {forward}`TauCeti.weylNumeratorBasis`; with
+{forward}`TauCeti.eq_zero_of_sum_smul_weylNumerator_eq_zero`, which says those coefficients are
+uniquely determined, it exhibits the numerators $`N(\mu)` for $`\mu` in the open dot chamber as a
+basis of the alternating elements of $`\mathbb{Z}[M]`. -/
 theorem IsDotAlternating.eq_sum_weylNumerator (hf : IsDotAlternating P b f) :
     f = ∑ mu ∈ f.coeff.support.filter (· ∈ openDotDominantChamber P b),
       f.coeff mu • weylNumerator P b mu := by
@@ -280,9 +291,9 @@ theorem IsDotAlternating.eq_sum_weylNumerator (hf : IsDotAlternating P b f) :
       (Finset.mem_filter.mp hmu).2 hnu fun hc ↦ hmem (hc ▸ hmu), mul_zero]
 
 omit [P.IsRootSystem] in
-/-- **The Weyl numerators of the weights of the open dot chamber are linearly independent over
-`ℤ`**: a vanishing combination has vanishing multipliers, since the coefficient of the combination
-at `ν` is exactly the multiplier of `N(ν)`. -/
+/-- *The Weyl numerators of the weights of the open dot chamber are linearly independent over
+$`\mathbb{Z}`*: a vanishing combination has vanishing multipliers, since the coefficient of the
+combination at $`\nu` is exactly the multiplier of $`N(\nu)`. -/
 theorem eq_zero_of_sum_smul_weylNumerator_eq_zero {s : Finset M} {c : M → ℤ}
     (hs : ∀ mu ∈ s, mu ∈ openDotDominantChamber P b)
     (h : ∑ mu ∈ s, c mu • weylNumerator P b mu = 0) {nu : M} (hnu : nu ∈ s) : c nu = 0 := by
@@ -296,13 +307,13 @@ theorem eq_zero_of_sum_smul_weylNumerator_eq_zero {s : Finset M} {c : M → ℤ}
     coeff_weylNumerator_self_of_mem_openDotDominantChamber P b (hs nu hnu), mul_one] at h'
 
 variable (P b) in
-/-- **The Weyl numerators of the weights of the open dot chamber, as a basis of the alternating
-elements of `ℤ[M]`.**
+/-- *The Weyl numerators of the weights of the open dot chamber, as a basis of the alternating
+elements of $`\mathbb{Z}[M]`.*
 
-The two halves are `TauCeti.IsDotAlternating.eq_sum_weylNumerator`, which spans, and
-`TauCeti.eq_zero_of_sum_smul_weylNumerator_eq_zero`, which is the independence; those are what
-`Module.Basis.mk` consumes here, and `TauCeti.weylNumeratorBasis_repr_apply` reads the resulting
-coordinates back as the coefficients of the element on the chamber. -/
+The two halves are {name}`TauCeti.IsDotAlternating.eq_sum_weylNumerator`, which spans, and
+{name}`TauCeti.eq_zero_of_sum_smul_weylNumerator_eq_zero`, which is the independence; those are what
+{name}`Module.Basis.mk` consumes here, and {forward}`TauCeti.weylNumeratorBasis_repr_apply` reads
+the resulting coordinates back as the coefficients of the element on the chamber. -/
 noncomputable def weylNumeratorBasis :
     Module.Basis (openDotDominantChamber P b) ℤ (dotAlternatingSubmodule P b) :=
   Module.Basis.mk (v := fun mu ↦ ⟨weylNumerator P b mu, isDotAlternating_weylNumerator P b mu⟩)
@@ -338,16 +349,16 @@ noncomputable def weylNumeratorBasis :
         (Submodule.subset_span ⟨⟨(mu : M), (Finset.mem_filter.mp mu.property).2⟩, rfl⟩))
 
 variable (P b) in
-/-- The basis vector of `TauCeti.weylNumeratorBasis` at a weight of the open dot chamber is the
-Weyl numerator of that weight. -/
+/-- The basis vector of {name}`TauCeti.weylNumeratorBasis` at a weight of the open dot chamber is
+the Weyl numerator of that weight. -/
 @[simp]
 lemma coe_weylNumeratorBasis (mu : openDotDominantChamber P b) :
     (weylNumeratorBasis P b mu : AddMonoidAlgebra ℤ M) = weylNumerator P b mu :=
   congrArg Subtype.val (Module.Basis.mk_apply _ _ mu)
 
 variable (P b) in
-/-- **The coordinates of an alternating element in the basis of Weyl numerators are its
-coefficients on the open dot chamber.** -/
+/-- *The coordinates of an alternating element in the basis of Weyl numerators are its
+coefficients on the open dot chamber.* -/
 @[simp]
 lemma weylNumeratorBasis_repr_apply (f : dotAlternatingSubmodule P b)
     (mu : openDotDominantChamber P b) :
@@ -365,13 +376,14 @@ lemma weylNumeratorBasis_repr_apply (f : dotAlternatingSubmodule P b)
         nu.property
       fun h ↦ hne (Subtype.ext h).symm
 
-/-- **An alternating element whose only nonvanishing coefficient on the open dot chamber is a `1`
-at `λ` is the Weyl numerator of `λ`.**
+/-- *An alternating element whose only nonvanishing coefficient on the open dot chamber is a $`1`
+at $`\lambda` is the Weyl numerator of $`\lambda`.*
 
 This is the form in which the Weyl denominator identity
-(`TauCeti.weylDenominator_eq_weylNumerator_zero`) is proved, and the form the Weyl character
-formula is meant to be concluded in: for an alternating element the hypotheses are two coefficient
-computations on the open dot chamber, and nothing else about it is needed. -/
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Identity")}`TauCeti.weylDenominator_eq_weylNumerator_zero`)
+is proved, and the form the Weyl character formula is meant to be concluded in: for an alternating
+element the hypotheses are two coefficient computations on the open dot chamber, and nothing else
+about it is needed. -/
 theorem IsDotAlternating.eq_weylNumerator (hf : IsDotAlternating P b f) {lam : M}
     (hlam : lam ∈ openDotDominantChamber P b) (hcoeff : f.coeff lam = 1)
     (hsupp : ∀ x ∈ openDotDominantChamber P b, f.coeff x ≠ 0 → x = lam) :

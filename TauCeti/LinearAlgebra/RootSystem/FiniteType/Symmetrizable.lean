@@ -8,28 +8,32 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 public import TauCeti.LinearAlgebra.RootSystem.LacingNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrizers of indecomposable finite-type Cartan matrices
 
-For a `TauCeti.SymmetrizableDatum` on a finite index type, connectedness of its diagram graph is
-equivalent to nonemptiness together with `Matrix.IsIndecomposable`
-(`TauCeti.SymmetrizableDatum.connected_diagramGraph_iff`). Combined with the classification of
-connected finite-type Cartan matrices (`TauCeti.IsFiniteType.existsUnique_dynkinType`) and the
-uniqueness of the normalized symmetrizer of an indecomposable datum
-(`TauCeti.SymmetrizableDatum.normalizeSymmetrizer_eq_of_isIndecomposable`), this identifies the
-normalized symmetrizer of any nonempty indecomposable finite-type datum: its entries take values in
-`{1, r}` for a lacing number `r ∈ {1, 2, 3}`, attaining both `1` and `r`
-(`TauCeti.SymmetrizableDatum.exists_lacing_normalizeSymmetrizer_of_isFiniteType`).
+For a {name}`TauCeti.SymmetrizableDatum` on a finite index type, connectedness of its diagram graph
+is equivalent to nonemptiness together with {name}`Matrix.IsIndecomposable`
+({forward}`TauCeti.SymmetrizableDatum.connected_diagramGraph_iff`). Combined with the classification
+of connected finite-type Cartan matrices ({name}`TauCeti.IsFiniteType.existsUnique_dynkinType`) and
+the uniqueness of the normalized symmetrizer of an indecomposable datum
+({name}`TauCeti.SymmetrizableDatum.normalizeSymmetrizer_eq_of_isIndecomposable`), this identifies
+the normalized symmetrizer of any nonempty indecomposable finite-type datum: its entries take values
+in $`\{1, r\}` for a lacing number $`r \in \{1, 2, 3\}`, attaining both $`1` and $`r`
+({forward}`TauCeti.SymmetrizableDatum.exists_lacing_normalizeSymmetrizer_of_isFiniteType`).
 
 ## Main results
 
-* `TauCeti.SymmetrizableDatum.connected_diagramGraph_iff`: on a finite index type, the diagram of
-  `A.cartan` is connected if and only if the index type is nonempty and `A.cartan` is
+* {forward}`TauCeti.SymmetrizableDatum.connected_diagramGraph_iff`: on a finite index type, the
+  diagram of the Cartan matrix {name}`TauCeti.SymmetrizableDatum.cartan` of $`A` is connected if
+  and only if the index type is nonempty and {name}`TauCeti.SymmetrizableDatum.cartan` of $`A` is
   indecomposable.
-* `TauCeti.SymmetrizableDatum.exists_lacing_normalizeSymmetrizer_of_isFiniteType`: the normalized
-  symmetrizer of a nonempty indecomposable finite-type datum has range `{1, r}` with
-  `r ∈ {1, 2, 3}`.
+* {forward}`TauCeti.SymmetrizableDatum.exists_lacing_normalizeSymmetrizer_of_isFiniteType`: the
+  normalized symmetrizer of a nonempty indecomposable finite-type datum has range $`\{1, r\}` with
+  $`r \in \{1, 2, 3\}`.
 -/
 
 public section
@@ -38,8 +42,8 @@ namespace TauCeti.SymmetrizableDatum
 
 variable {I : Type*} (A : SymmetrizableDatum I)
 
-/-- On a finite index type, the diagram of `A` is connected if and only if `I` is nonempty and
-`A.cartan` is indecomposable. -/
+/-- On a finite index type, the diagram of {lean}`A` is connected if and only if {lean}`I` is
+nonempty and {lean}`A.cartan` is indecomposable. -/
 theorem connected_diagramGraph_iff [Finite I] :
     (diagramGraph A.cartan).Connected ↔ Nonempty I ∧ A.cartan.IsIndecomposable := by
   rw [SimpleGraph.connected_iff, and_comm, Matrix.isIndecomposable_iff_reflTransGen]
@@ -57,8 +61,8 @@ theorem connected_diagramGraph_iff [Finite I] :
       · exact ih.trans (SimpleGraph.Adj.reachable
           (diagramGraph_adj.mpr ⟨hne, hkl, (A.isGeneralizedCartan.zero_comm k l).not.mp hkl⟩))
 
-/-- Explicit normalized symmetrizer of a datum reindexed from a valid `DynkinType`, given by
-`r / rootLength` where `r` is the lacing number. -/
+/-- Explicit normalized symmetrizer of a datum reindexed from a valid {name}`DynkinType`, given by
+$`r / \operatorname{rootLength}` where $`r` is the lacing number. -/
 private theorem exists_symmetrizer_of_dynkinType (t : DynkinType) (ht : t.Valid)
     (e : I ≃ Fin t.rank) (he : ∀ i j, A.cartan i j = t.cartanMatrix (e i) (e j)) :
     ∃ (r : ℕ) (A₀ : SymmetrizableDatum I),
@@ -105,9 +109,10 @@ private theorem exists_symmetrizer_of_dynkinType (t : DynkinType) (ht : t.Valid)
   · obtain ⟨k, hk⟩ := DynkinType.exists_rootLength_eq_one ht
     exact ⟨e.symm k, by simp [p, hk]⟩
 
-/-- **Normalized symmetrizer of an indecomposable finite-type datum.** On a nonempty index type, if
-`A.cartan` is indecomposable of finite type, there is a lacing number `r ∈ {1, 2, 3}` such that
-`A.normalizeSymmetrizer.symmetrizer` takes values in `{1, r}` and attains both `1` and `r`. -/
+/-- *Normalized symmetrizer of an indecomposable finite-type datum.* On a nonempty index type, if
+{lean}`A.cartan` is indecomposable of finite type, there is a lacing number $`r \in \{1, 2, 3\}`
+such that {lean}`A.normalizeSymmetrizer.symmetrizer` takes values in $`\{1, r\}` and attains both
+$`1` and $`r`. -/
 theorem exists_lacing_normalizeSymmetrizer_of_isFiniteType [Fintype I] [Nonempty I]
     (hft : IsFiniteType A.cartan) (hA : A.cartan.IsIndecomposable) :
     ∃ r ∈ ({1, 2, 3} : Set ℕ),

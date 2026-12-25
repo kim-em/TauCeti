@@ -13,49 +13,58 @@ import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.MonoidAlgebra.Telescope
 import TauCeti.Algebra.MonoidAlgebra.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters at multiples of the Weyl vector
 
-At a multiple `k ρ` of the Weyl vector the Weyl character formula can be divided out in closed
-form: the character `ch` with `ch · Δ = N(k ρ)` is
+At a multiple $`k \rho` of the Weyl vector the Weyl character formula can be divided out in closed
+form: the character $`ch` with $`ch \cdot \Delta = N(k \rho)` is
 
-`ch = e^{k ρ} ∏_{α>0} (1 + e^{-α} + ⋯ + e^{-k α})`,
+$`ch = e^{k \rho} \prod_{\alpha>0} (1 + e^{-\alpha} + \cdots + e^{-k \alpha})`,
 
 a product of one geometric root string for each positive root. At an even multiple
-`2 n ρ = n · 2ρ`, where `e^{2 n ρ} = ∏_{α>0} e^{n α}`, every string is centred:
+$`2 n \rho = n \cdot 2\rho`, where $`e^{2 n \rho} = \prod_{\alpha>0} e^{n \alpha}`, every string is
+centred:
 
-`ch = ∏_{α>0} ∑_{j = -n}^{n} e^{j α}`.
+$`ch = \prod_{\alpha>0} \sum_{j = -n}^n e^{j \alpha}`.
 
-This is a statement about the integral group algebra `ℤ[M]` of the weight space of a root pairing,
-proved with no Lie algebra in sight. The argument is the dilation `e^x ↦ e^{(k + 1) x}` of `ℤ[M]`,
-a ring endomorphism. The un-shifted numerator `e^{ρ} N(λ) = ∑_{w ∈ W} sgn(w) e^{w(λ + ρ)}` at
-`λ = k ρ` is the dilation of `e^{ρ} N(0)`, because `w((k + 1) ρ) = (k + 1) w(ρ)`. Granting the
-denominator identity `Δ = N(0)`, the dilation of `e^{ρ} Δ` is
-`e^{(k + 1) ρ} ∏_{α>0} (1 - e^{-(k + 1) α})`, and each factor `1 - e^{-(k + 1) α}` is
-`1 - e^{-α}` times a geometric sum. Cancelling the regular element `e^{ρ} Δ` leaves the product.
+This is a statement about the integral group algebra $`\mathbb{Z}[M]` of the weight space of a root
+pairing, proved with no Lie algebra in sight. The argument is the dilation
+$`e^x \mapsto e^{(k + 1) x}` of $`\mathbb{Z}[M]`, a ring endomorphism. The un-shifted numerator
+$`e^{\rho} N(\lambda) = \sum_{w \in W} \operatorname{sgn}(w) e^{w(\lambda + \rho)}` at
+$`\lambda = k \rho` is the dilation of $`e^{\rho} N(0)`, because
+$`w((k + 1) \rho) = (k + 1) w(\rho)`. Granting the denominator identity $`\Delta = N(0)`, the
+dilation of $`e^{\rho} \Delta` is $`e^{(k + 1) \rho} \prod_{\alpha>0} (1 - e^{-(k + 1) \alpha})`,
+and each factor $`1 - e^{-(k + 1) \alpha}` is $`1 - e^{-\alpha}` times a geometric sum. Cancelling
+the regular element $`e^{\rho} \Delta` leaves the product.
 
-The denominator identity is taken as a hypothesis. It is proved for root pairings over ordered
-rings (`TauCeti.weylDenominator_eq_weylNumerator_zero`), and for the root system of a semisimple
-Lie algebra over an algebraically closed field from the character formula of the trivial module
-(`TauCeti.weylDenominator_rootSystem_eq_weylNumerator_zero`); that is how the closed form reaches
-the characters of Lie algebra modules. Cancelling `Δ` uses `TauCeti.isRegular_weylDenominator`.
+The denominator identity is taken as a hypothesis. It is proved for root pairings over ordered rings
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Identity")}`TauCeti.weylDenominator_eq_weylNumerator_zero`),
+and for the root system of a semisimple Lie algebra over an algebraically closed field from the
+character formula of the trivial module
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.Weyl.Dimension")}`TauCeti.weylDenominator_rootSystem_eq_weylNumerator_zero`);
+that is how the closed form reaches the characters of Lie algebra modules. Cancelling $`\Delta` uses
+{name}`TauCeti.isRegular_weylDenominator`.
 
 ## Main results
 
-* `TauCeti.single_weylVector_mul_weylNumerator`: the un-shifted numerator,
-  `e^{ρ} N(λ) = ∑_{w ∈ W} sgn(w) e^{w(λ + ρ)}`.
-* `TauCeti.eq_single_nsmul_weylVector_mul_prod_of_mul_weylDenominator_eq`: if `f Δ = N(k ρ)` then
-  `f = e^{k ρ} ∏_{α>0} ∑_{j=0}^{k} e^{-j α}`.
-* `TauCeti.eq_prod_sum_Icc_of_mul_weylDenominator_eq`: if `f Δ = N(n · 2ρ)` then
-  `f = ∏_{α>0} ∑_{j=-n}^{n} e^{j α}`.
+* {forward}`TauCeti.single_weylVector_mul_weylNumerator`: the un-shifted numerator,
+  $`e^{\rho} N(\lambda) = \sum_{w \in W} \operatorname{sgn}(w) e^{w(\lambda + \rho)}`.
+* {forward}`TauCeti.eq_single_nsmul_weylVector_mul_prod_of_mul_weylDenominator_eq`: if
+  $`f \Delta = N(k \rho)` then $`f = e^{k \rho} \prod_{\alpha>0} \sum_{j=0}^k e^{-j \alpha}`.
+* {forward}`TauCeti.eq_prod_sum_Icc_of_mul_weylDenominator_eq`: if $`f \Delta = N(n \cdot 2\rho)`
+  then $`f = \prod_{\alpha>0} \sum_{j=-n}^n e^{j \alpha}`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §24.3, for the
-  character formula with the un-shifted numerator `∑_w sgn(w) e^{w(λ + ρ)}`.
-* C. Fu, *Stability of elliptic Fargues–Scholze L-packets*, arXiv:2501.00652, Lemma 3.1.2, for the
-  centred root-string product at the weights `2 n ρ`.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §24.3, for the
+  character formula with the un-shifted numerator
+  $`\sum_w \operatorname{sgn}(w) e^{w(\lambda + \rho)}`.
+* C. Fu, _Stability of elliptic Fargues–Scholze L-packets_, arXiv:2501.00652, Lemma 3.1.2, for the
+  centred root-string product at the weights $`2 n \rho`.
 -/
 
 public section
@@ -75,8 +84,9 @@ section Numerator
 variable [CharZero R] [IsDomain R] [Invertible (2 : R)] [P.IsCrystallographic] [P.IsReduced]
   [Fintype P.weylGroup]
 
-/-- **The un-shifted Weyl numerator**: `e^{ρ} N(λ) = ∑_{w ∈ W} sgn(w) e^{w(λ + ρ)}`, the
-alternating sum over the linear orbit of `λ + ρ`. -/
+/-- *The un-shifted Weyl numerator*:
+$`e^{\rho} N(\lambda) = \sum_{w \in W} \operatorname{sgn}(w) e^{w(\lambda + \rho)}`, the alternating
+sum over the linear orbit of $`\lambda + \rho`. -/
 theorem single_weylVector_mul_weylNumerator (lam : M) :
     single (weylVector P b) 1 * weylNumerator P b lam =
       ∑ w : P.weylGroup, single (w • (lam + weylVector P b)) ((weylSign P b w : ℤ)) := by
@@ -84,7 +94,7 @@ theorem single_weylVector_mul_weylNumerator (lam : M) :
   refine Finset.sum_congr rfl fun w _ ↦ ?_
   rw [single_mul_single, one_mul, add_comm, dotAction_add_weylVector]
 
-/-- The dilation `e^x ↦ e^{(k + 1) x}` carries `e^{ρ} N(0)` to `e^{ρ} N(k ρ)`. -/
+/-- The dilation $`e^x \mapsto e^{(k + 1) x}` carries $`e^{\rho} N(0)` to $`e^{\rho} N(k \rho)`. -/
 private theorem mapDomainRingHom_single_weylVector_mul_weylNumerator_zero (k : ℕ) :
     mapDomainRingHom ℤ (DistribSMul.toAddMonoidHom M (k + 1))
         (single (weylVector P b) 1 * weylNumerator P b 0) =
@@ -96,13 +106,13 @@ private theorem mapDomainRingHom_single_weylVector_mul_weylNumerator_zero (k : �
 
 variable {P b}
 
-/-- **The character at a multiple of the Weyl vector.** If `f · Δ = N(k ρ)`, and the denominator
-identity `Δ = N(0)` holds, then
+/-- *The character at a multiple of the Weyl vector.* If $`f \cdot \Delta = N(k \rho)`, and the
+denominator identity $`\Delta = N(0)` holds, then
 
-`f = e^{k ρ} ∏_{α>0} ∑_{j=0}^{k} e^{-j α}`.
+$`f = e^{k \rho} \prod_{\alpha>0} \sum_{j=0}^k e^{-j \alpha}`.
 
-For a Lie algebra, `f` is the character of the irreducible module of highest weight `k ρ`, and
-its dimension is `(k + 1)` to the number of positive roots. -/
+For a Lie algebra, {lean}`f` is the character of the irreducible module of highest weight $`k \rho`,
+and its dimension is $`(k + 1)` to the number of positive roots. -/
 theorem eq_single_nsmul_weylVector_mul_prod_of_mul_weylDenominator_eq
     {f : AddMonoidAlgebra ℤ M} {k : ℕ} (hΔ : weylDenominator P b = weylNumerator P b 0)
     (hf : f * weylDenominator P b = weylNumerator P b (k • weylVector P b)) :
@@ -129,13 +139,14 @@ theorem eq_single_nsmul_weylVector_mul_prod_of_mul_weylDenominator_eq
   rw [← one_mul f, ← single_neg_mul_single (R := ℤ) (weylVector P b), mul_assoc, this,
     ← mul_assoc, single_neg_mul_single, one_mul]
 
-/-- **The character at an even multiple of the Weyl vector is a product of centred root
-strings.** If `f · Δ = N(n · 2ρ)`, and the denominator identity `Δ = N(0)` holds, then
+/-- *The character at an even multiple of the Weyl vector is a product of centred root strings.* If
+$`f \cdot \Delta = N(n \cdot 2\rho)`, and the denominator identity $`\Delta = N(0)` holds, then
 
-`f = ∏_{α>0} ∑_{j=-n}^{n} e^{j α}`.
+$`f = \prod_{\alpha>0} \sum_{j=-n}^n e^{j \alpha}`.
 
-For a Lie algebra, `f` is the character of the irreducible module of highest weight `n · 2ρ`,
-whose weights are the sums `∑_{α>0} j_α α` with every `|j_α| ≤ n`, counted with multiplicity. -/
+For a Lie algebra, {lean}`f` is the character of the irreducible module of highest weight
+$`n \cdot 2\rho`, whose weights are the sums $`\sum_{\alpha>0} j_{\alpha} \alpha` with every
+$`|j_{\alpha}| \le n`, counted with multiplicity. -/
 theorem eq_prod_sum_Icc_of_mul_weylDenominator_eq
     {f : AddMonoidAlgebra ℤ M} {n : ℕ} (hΔ : weylDenominator P b = weylNumerator P b 0)
     (hf : f * weylDenominator P b = weylNumerator P b (n • twoWeylVector P b)) :

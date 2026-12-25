@@ -12,19 +12,22 @@ import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.LinearAlgebra.Dual.Codimension
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 
+set_option doc.verso true
+
 /-!
 # Dimension of sesquilinear orthogonal complements
 
 A left-separating pairing identifies a subspace of its first argument with a subspace of the
 second argument's dual; its orthogonal complement is the coannihilator of that image.
 
-Without any finiteness of the ambient spaces, a pairing `B : M₁ →ₗ[K] M₂ →ₗ[K] K` still bounds
-the size of orthogonal complements: the orthogonal complement of a finite-dimensional `S ≤ M₁`
-has codimension at most `finrank K S` in `M₂`, since `M₂ ⧸ S.orthogonalBilin B` embeds into the
-dual of `S`; and if `B` is right-separating, the orthogonal complement of a subspace `S` of
-finite codimension has dimension at most that codimension, since it embeds into the dual of
-`M₁ ⧸ S`. For the continuous dual pairing these bound the codimension of a preannihilator and the
-dimension of an annihilator.
+Without any finiteness of the ambient spaces, a pairing $`B`, a $`K`-linear map from $`M_1` to the
+$`K`-linear maps from $`M_2` to $`K`, still bounds the size of orthogonal complements: the
+orthogonal complement of a finite-dimensional $`S \le M_1` has codimension at most
+$`\operatorname{finrank}(K, S)` in $`M_2`, since the quotient of $`M_2` by the orthogonal complement
+{name}`Submodule.orthogonalBilin` of $`S` with respect to $`B` embeds into the dual of $`S`; and if
+$`B` is right-separating, the orthogonal complement of a subspace $`S` of finite codimension has
+dimension at most that codimension, since it embeds into the dual of $`M_1 / S`. For the continuous
+dual pairing these bound the codimension of a preannihilator and the dimension of an annihilator.
 -/
 
 public section
@@ -64,15 +67,15 @@ instance [FiniteDimensional K S] : FiniteDimensional K (M₂ ⧸ S.orthogonalBil
   dualCoannihilator_map_eq_orthogonalBilin (B := B) S ▸
     Subspace.finiteDimensional_quot_dualCoannihilator_iff.mpr inferInstance
 
-/-- The orthogonal complement of a finite-dimensional subspace `S` has codimension at most
-`finrank K S`. No finiteness of `M₁` or `M₂` is assumed. -/
+/-- The orthogonal complement of a finite-dimensional subspace {lean}`S` has codimension at most
+{lean}`finrank K S`. No finiteness of {lean}`M₁` or {lean}`M₂` is assumed. -/
 theorem finrank_quotient_orthogonalBilin_le [FiniteDimensional K S] :
     finrank K (M₂ ⧸ S.orthogonalBilin B) ≤ finrank K S := by
   rw [← dualCoannihilator_map_eq_orthogonalBilin]
   exact (Subspace.finrank_quotient_dualCoannihilator_eq (S.map B)).le.trans (finrank_map_le B S)
 
-/-- The orthogonal complement of a subspace of dimension at most `n` has codimension at most
-`n`. -/
+/-- The orthogonal complement of a subspace of dimension at most {lean}`n` has codimension at most
+{lean}`n`. -/
 theorem rank_quotient_orthogonalBilin_le_of_le {n : ℕ} (h : Module.rank K S ≤ n) :
     Module.rank K (M₂ ⧸ S.orthogonalBilin B) ≤ n := by
   have := Module.finite_of_rank_le_nat h
@@ -92,9 +95,9 @@ theorem finiteDimensional_orthogonalBilin (hB : B.SeparatingRight)
   rw [← comap_dualAnnihilator_eq_orthogonalBilin]
   infer_instance
 
-/-- For a right-separating pairing, the orthogonal complement of a subspace `S` of finite
-codimension has dimension at most the codimension of `S`. No finiteness of `M₁` or `M₂` is
-assumed. -/
+/-- For a right-separating pairing, the orthogonal complement of a subspace {lean}`S` of finite
+codimension has dimension at most the codimension of {lean}`S`. No finiteness of {lean}`M₁` or
+{lean}`M₂` is assumed. -/
 theorem finrank_orthogonalBilin_le (hB : B.SeparatingRight) [FiniteDimensional K (M₁ ⧸ S)] :
     finrank K (S.orthogonalBilin B) ≤ finrank K (M₁ ⧸ S) := by
   have := finite_dualAnnihilator_iff.mpr ‹FiniteDimensional K (M₁ ⧸ S)›
@@ -104,7 +107,7 @@ theorem finrank_orthogonalBilin_le (hB : B.SeparatingRight) [FiniteDimensional K
   exact finrank_mono (map_comap_le _ _)
 
 /-- For a right-separating pairing, the orthogonal complement of a subspace of codimension at
-most `n` has dimension at most `n`. -/
+most {lean}`n` has dimension at most {lean}`n`. -/
 theorem rank_orthogonalBilin_le_of_le (hB : B.SeparatingRight) {n : ℕ}
     (h : Module.rank K (M₁ ⧸ S) ≤ n) : Module.rank K (S.orthogonalBilin B) ≤ n := by
   have := Module.finite_of_rank_le_nat h

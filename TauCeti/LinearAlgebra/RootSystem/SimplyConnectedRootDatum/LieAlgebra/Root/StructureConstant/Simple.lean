@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.StructureConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structure constants at simple roots
 
-For two distinct nodes `i` and `j` of a Dynkin type joined in the Dynkin diagram, the sum
-`α_i + α_j` of the two simple roots of the pinned simply connected root datum is a root, and the
-root string of `α_i` through `α_j` starts at `α_j`, because `α_j - α_i` is not a root
-(`TauCeti.DynkinType.chainBotCoeff_simpleIndex`). This file records the resulting value
-`N_{α_i,α_j} = ±1` of the structure constant of the pinned Chevalley system at the two simple
-roots.
+For two distinct nodes $`i` and $`j` of a Dynkin type joined in the Dynkin diagram, the sum
+$`\alpha_i + \alpha_j` of the two simple roots of the pinned simply connected root datum is a root,
+and the root string of $`\alpha_i` through $`\alpha_j` starts at $`\alpha_j`, because
+$`\alpha_j - \alpha_i` is not a root ({name}`TauCeti.DynkinType.chainBotCoeff_simpleIndex`). This
+file records the resulting value $`N_{\alpha_i,\alpha_j} = \pm1` of the structure constant of the
+pinned Chevalley system at the two simple roots.
 
 ## Main results
 
-* `TauCeti.DynkinType.structureConstant_simpleIndex_eq_one_or_eq_neg_one`: `N_{α_i,α_j} = ±1`
-  for nodes joined in the Dynkin diagram.
+* {forward}`TauCeti.DynkinType.structureConstant_simpleIndex_eq_one_or_eq_neg_one`:
+  $`N_{\alpha_i,\alpha_j} = \pm1` for nodes joined in the Dynkin diagram.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 4.2.1 for the structure constants.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 4.2.1 for the structure constants.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti.DynkinType
 
 variable {t : DynkinType} {ht : t.Valid} {i j : Fin t.rank}
 
-/-- **Structure constants at simple roots.** If two distinct nodes `i` and `j` are joined in the
-Dynkin diagram, then `α_i + α_j` is a root and `N_{α_i,α_j} = ±1`. -/
+/-- *Structure constants at simple roots.* If two distinct nodes {lean}`i` and {lean}`j` are joined
+in the Dynkin diagram, then $`\alpha_i + \alpha_j` is a root and $`N_{\alpha_i,\alpha_j} = \pm1`. -/
 theorem structureConstant_simpleIndex_eq_one_or_eq_neg_one (hij : i ≠ j)
     (h : t.cartanMatrix j i ≠ 0) :
     t.structureConstant ht (t.simpleIndex ht i) (t.simpleIndex ht j) = 1 ∨

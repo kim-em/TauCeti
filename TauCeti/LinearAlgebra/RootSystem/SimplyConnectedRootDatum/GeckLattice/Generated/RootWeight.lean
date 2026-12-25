@@ -8,20 +8,23 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.StandardComodule
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root differentials and adjoint weights of the generated Geck subgroup
 
-For a valid Dynkin type, the numbered positive and negative root subgroups of the subgroup
-generated over a commutative ring by Geck's root subgroups and weight torus are closed copies of
-`𝔾ₐ`. Their differentials are injective over every value algebra, including nonreduced ones.
-The image of the unit additive tangent vector is the normalized root vector
-`TauCeti.DynkinType.geckGeneratedRootVector`. Its matrix is the integral Geck root matrix,
+For a valid Dynkin type, the numbered positive and negative root subgroups of the subgroup generated
+over a commutative ring by Geck's root subgroups and weight torus are closed copies of
+$`\mathbb{G}_a`. Their differentials are injective over every value algebra, including nonreduced
+ones. The image of the unit additive tangent vector is the normalized root vector
+{forward}`TauCeti.DynkinType.geckGeneratedRootVector`. Its matrix is the integral Geck root matrix,
 and its differential image is exactly the line it spans. Coefficient change preserves it.
 
 With projective augmentation cotangent module, these vectors have the integral signed
 simple-root characters for the generated weight torus. Over a nontrivial ring those characters
-are actual nontrivial adjoint weights. The weight-space statements use base rings in `Type`;
+are actual nontrivial adjoint weights. The weight-space statements use base rings in {lean}`Type`;
 the differential statements allow independently sized base and value algebras.
 
 No assertion of torus maximality, exhaustion of weight spaces by these lines, or existence of
@@ -30,25 +33,25 @@ or with an independently pinned simply connected group. In particular the full-w
 need not embed for every Dynkin type; the weight statements concern its specified morphism.
 
 The construction follows the generated E₇ root-vector interface in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`. The matrix normalization and weight
-support use the integral Geck root vectors, rather than a new matrix calculation.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`. The matrix normalization
+and weight support use the integral Geck root vectors, rather than a new matrix calculation.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckGeneratedRootVector`: the normalized root differential.
-* `TauCeti.DynkinType.tangentMatrix_geckGeneratedRootVector`: its integral matrix.
-* `TauCeti.DynkinType.range_derivationCompLieHom_geckGeneratedCoordinateLift_eq_span`:
+* {forward}`TauCeti.DynkinType.geckGeneratedRootVector`: the normalized root differential.
+* {forward}`TauCeti.DynkinType.tangentMatrix_geckGeneratedRootVector`: its integral matrix.
+* {forward}`TauCeti.DynkinType.range_derivationCompLieHom_geckGeneratedCoordinateLift_eq_span`:
   the exact image of a numbered root differential.
-* `TauCeti.DynkinType.geckGeneratedRootVector_mem_adjointWeightSpace`: its root character.
-* `TauCeti.DynkinType.rootGeneratorWeight_mem_nontrivialAdjointWeights_geckGeneratedWeightTorus`:
+* {forward}`TauCeti.DynkinType.geckGeneratedRootVector_mem_adjointWeightSpace`: its root character.
+* {forward}`TauCeti.DynkinType.rootGeneratorWeight_mem_nontrivialAdjointWeights_geckGeneratedWeightTorus`:
   every signed simple root occurs as a nontrivial adjoint weight.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section
@@ -67,7 +70,8 @@ section Differential
 
 variable (R : Type u) [CommRing R]
 
-/-- The numbered root subgroups of the generated Geck subgroup are closed copies of `𝔾ₐ`. -/
+/-- The numbered root subgroups of the generated Geck subgroup are closed copies of $`\mathbb{G}_a`.
+-/
 theorem geckGeneratedCoordinateLift_inl_surjective (i : Fin t.rank ⊕ Fin t.rank) :
     Function.Surjective (t.geckGeneratedCoordinateLift ht R (.inl i)).hom := by
   have h : Function.Surjective
@@ -89,7 +93,7 @@ theorem derivationComp_geckGeneratedCoordinateLift_injective (i : Fin t.rank ⊕
       (t.geckGeneratedCoordinateLift ht R (.inl i)).hom) :=
   derivationComp_injective_of_surjective _ (t.geckGeneratedCoordinateLift_inl_surjective ht R i)
 
-/-- The normalized root vector of the generated Geck subgroup, with values in `B`, is the
+/-- The normalized root vector of the generated Geck subgroup, with values in {name}`B`, is the
 image of the unit tangent vector of its numbered additive root subgroup. -/
 def geckGeneratedRootVector (i : Fin t.rank ⊕ Fin t.rank) :
     Derivation R (t.geckGeneratedCoordinateHopfAlgebra ht R)
@@ -171,8 +175,8 @@ variable (R : Type) [CommRing R]
 variable [Module.Projective R
   (Bialgebra.CotangentSpace R (t.geckGeneratedCoordinateHopfAlgebra ht R))]
 
-/-- A generated Geck tangent vector has character `α` exactly when its matrix has support
-only at coordinate pairs with Geck weight difference `α`. -/
+/-- A generated Geck tangent vector has character {lean}`α` exactly when its matrix has support
+only at coordinate pairs with Geck weight difference {lean}`α`. -/
 theorem mem_adjointWeightSpace_geckGeneratedWeightTorus_iff
     (α : Multiplicative (Fin t.rank →₀ ℤ))
     (x : Module.Dual R (Bialgebra.CotangentSpace R

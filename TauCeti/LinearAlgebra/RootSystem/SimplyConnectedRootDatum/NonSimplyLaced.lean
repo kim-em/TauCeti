@@ -7,33 +7,41 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducedness of the non-simply-laced pinned root data
 
-The pinned simply connected root data of types `B`, `C`, `F₄`, and `G₂` are reduced. For `B`,
-`C`, and `F₄`, the proof uses a criterion tailored to crystallographic root data over `ℤ`: if
-every Cartan integer has absolute value at most two, then two dependent roots have equal or
-opposite signs. Indeed, dependence forces the product of the two Cartan integers to be four, and
-the bound leaves only the pairs `(2, 2)` and `(-2, -2)`. Type `G₂` also has Cartan integers of
-absolute value three, so its small explicit coordinate table is checked directly instead.
+The pinned simply connected root data of types $`B`, $`C`, $`F_4`, and $`G_2` are reduced. For $`B`,
+$`C`, and $`F_4`, the proof uses a criterion tailored to crystallographic root data over
+$`\mathbb{Z}`: if every Cartan integer has absolute value at most two, then two dependent roots have
+equal or opposite signs. Indeed, dependence forces the product of the two Cartan integers to be
+four, and the bound leaves only the pairs $`(2, 2)` and $`(-2, -2)`. Type $`G_2` also has Cartan
+integers of absolute value three, so its small explicit coordinate table is checked directly
+instead.
 
 For the classical families, the bound follows uniformly from their signed-coordinate models. For
-`F₄`, it is checked against the explicit coordinate table that defines its root datum. These
+$`F_4`, it is checked against the explicit coordinate table that defines its root datum. These
 instances provide the remaining reducedness hypotheses needed to apply
 Mathlib's Geck construction to the rational scalar extensions of the pinned data.
 
 ## Main results
 
-* `DynkinType.instIsReducedTypeBSimplyConnectedRootDatum` and
-  `DynkinType.instIsReducedTypeCSimplyConnectedRootDatum`: reducedness in every rank.
-* `DynkinType.instIsReducedF4SimplyConnectedRootDatum` and
-  `DynkinType.instIsReducedG2SimplyConnectedRootDatum`: reducedness of the exceptional data.
+* {forward (full := TauCeti.DynkinType.instIsReducedTypeBSimplyConnectedRootDatum)}`DynkinType.instIsReducedTypeBSimplyConnectedRootDatum`
+  and
+  {forward (full := TauCeti.DynkinType.instIsReducedTypeCSimplyConnectedRootDatum)}`DynkinType.instIsReducedTypeCSimplyConnectedRootDatum`:
+  reducedness in every rank.
+* {forward (full := TauCeti.DynkinType.instIsReducedF4SimplyConnectedRootDatum)}`DynkinType.instIsReducedF4SimplyConnectedRootDatum`
+  and
+  {name (full := TauCeti.DynkinType.instIsReducedG2SimplyConnectedRootDatum)}`DynkinType.instIsReducedG2SimplyConnectedRootDatum`:
+  reducedness of the exceptional data.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates II, III, VIII, and IX.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates II, III, VIII, and IX.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_.
 -/
 
 public section
@@ -70,19 +78,19 @@ end RootPairing
 
 namespace TauCeti.DynkinType
 
-/-- The pinned simply connected root datum of type `B` is reduced. -/
+/-- The pinned simply connected root datum of type {name}`B` is reduced. -/
 instance instIsReducedTypeBSimplyConnectedRootDatum (n : ℕ) :
     (typeBSimplyConnectedRootDatum n).IsReduced :=
   RootPairing.isReduced_of_abs_pairing_le_two _
     abs_pairing_typeBSimplyConnectedRootDatum_le_two
 
-/-- The pinned simply connected root datum of type `C` is reduced. -/
+/-- The pinned simply connected root datum of type {name}`C` is reduced. -/
 instance instIsReducedTypeCSimplyConnectedRootDatum (n : ℕ) :
     (typeCSimplyConnectedRootDatum n).IsReduced :=
   RootPairing.isReduced_of_abs_pairing_le_two _
     abs_pairing_typeCSimplyConnectedRootDatum_le_two
 
-/-- The pinned simply connected root datum of type `F₄` is reduced. -/
+/-- The pinned simply connected root datum of type $`F_4` is reduced. -/
 instance instIsReducedF4SimplyConnectedRootDatum : f4SimplyConnectedRootDatum.IsReduced :=
   RootPairing.isReduced_of_abs_pairing_le_two _ abs_pairing_f4SimplyConnectedRootDatum_le_two
 

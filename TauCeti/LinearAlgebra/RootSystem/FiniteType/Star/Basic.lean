@@ -8,77 +8,84 @@ module
 public import Mathlib.NumberTheory.ADEInequality
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Chain
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fork bound for finite-type Cartan matrices
 
 A connected finite-type diagram is a tree whose vertices have degree at most three. Such a tree may
 branch at several vertices, and a branch vertex together with a choice of path into each of its
-three branches carries a **star**: that vertex as the centre, with three arms hanging off it. Which
+three branches carries a *star*: that vertex as the centre, with three arms hanging off it. Which
 stars survive is the fork half of the "chain/fork length constraints" of the Cartan-Killing
-classification, and it is an arithmetic constraint. Writing `p, q, r` for the numbers of vertices on
-the three arms *counting the centre*, a star of finite type satisfies
+classification, and it is an arithmetic constraint. Writing $`p, q, r` for the numbers of vertices
+on the three arms _counting the centre_, a star of finite type satisfies
 
-`1 / p + 1 / q + 1 / r > 1`,
+$`1 / p + 1 / q + 1 / r > 1`,
 
-whose solutions with `p ≤ q ≤ r` are `(1, q, r)`, `(2, 2, r)`, `(2, 3, 3)`, `(2, 3, 4)` and
-`(2, 3, 5)` - the chains `Aₙ`, the forks `Dₙ`, and `E₆`, `E₇`, `E₈`.
+whose solutions with $`p \le q \le r` are $`(1, q, r)`, $`(2, 2, r)`, $`(2, 3, 3)`, $`(2, 3, 4)` and
+$`(2, 3, 5)` - the chains $`A_n`, the forks $`D_n`, and $`E_6`, $`E_7`, $`E_8`.
 
 Only that arithmetic constraint is proved here. The step that produces a star from a diagram with a
 branch vertex is outside this file, and so is the constraint governing a multiple edge (the one
-behind `B`, `C`, `F₄`), which is
-`TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Basic`.
+behind $`B`, $`C`, $`F_4`), which is
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Basic`.
 
-This file builds the star as a matrix, `TauCeti.starCartanMatrix`, out of the chain entries of
-`TauCeti.LinearAlgebra.Matrix.Cartan.Chain`, over an arbitrary finite index type of arms, and proves
-the bound. The elimination tool is a new one, living with the others in
-`TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic`: a finite-type matrix admits no nonzero
-**subdominant** vector, one whose every coordinate `xᵢ` has `xᵢ · (A x)ᵢ ≤ 0`
-(`TauCeti.IsFiniteType.eq_zero_of_forall_mul_sum_apply_mul_nonpos`), because the symmetrized
-quadratic form evaluates at such a vector to `∑ᵢ dᵢ xᵢ (A x)ᵢ ≤ 0`. The certificate for a star is
-its vector of **marks** `TauCeti.starMark`, which decreases linearly along each arm, from `p q r` at
-the centre down to `q r` at the far end of the first arm. The marks are annihilated by the matrix
-at every arm vertex, and at the centre they take the value `qr + pr + pq - pqr`, which is `≤ 0`
-exactly when the fork bound fails.
+This file builds the star as a matrix, {forward}`TauCeti.starCartanMatrix`, out of the chain entries
+of {module}`TauCeti.LinearAlgebra.Matrix.Cartan.Chain`, over an arbitrary finite index type of arms,
+and proves the bound. The elimination tool is a new one, living with the others in
+{module}`TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic`: a finite-type matrix admits no nonzero
+*subdominant* vector, one whose every coordinate $`x_i` has $`x_i \cdot (A x)_i \le 0`
+({name}`TauCeti.IsFiniteType.eq_zero_of_forall_mul_sum_apply_mul_nonpos`), because the symmetrized
+quadratic form evaluates at such a vector to $`\sum_i d_i x_i (A x)_i \le 0`. The certificate for a
+star is its vector of *marks* {forward}`TauCeti.starMark`, which decreases linearly along each arm,
+from $`p q r` at the centre down to $`q r` at the far end of the first arm. The marks are
+annihilated by the matrix at every arm vertex, and at the centre they take the value
+$`qr + pr + pq - pqr`, which is $`\le 0` exactly when the fork bound fails.
 
 The three critical stars, where the marks are a genuine null vector, are the extended Dynkin
-diagrams `Ẽ₆ = T(3, 3, 3)`, `Ẽ₇ = T(2, 4, 4)` and `Ẽ₈ = T(2, 3, 6)`; they are recorded as
-corollaries. Since the argument is uniform in the number of arms, the `n`-armed form of the bound,
-`∑ᵢ 1 / pᵢ > n - 2`, comes out at the same time, and at `n = 4` with every `pᵢ = 2` it reproves the
-exclusion of `D̃₄` that `TauCeti.not_isFiniteType_affineD₄` gets from the degree bound.
+diagrams $`\tilde{E}_6 = T(3, 3, 3)`, $`\tilde{E}_7 = T(2, 4, 4)` and $`\tilde{E}_8 = T(2, 3, 6)`;
+they are recorded as corollaries. Since the argument is uniform in the number of arms, the
+$`n`-armed form of the bound, $`\sum_i 1 / p_i > n - 2`, comes out at the same time, and at $`n = 4`
+with every $`p_i = 2` it reproves the exclusion of $`\tilde{D}_4` that
+{name}`TauCeti.not_isFiniteType_affineD₄` gets from the degree bound.
 
 ## Main definitions
 
-* `TauCeti.StarIndex`: the vertices of a star - a centre `none`, and `ℓ i` further vertices on the
-  arm `i`, the vertex `some ⟨i, t⟩` sitting at distance `t + 1` from the centre.
-* `TauCeti.starCartanMatrix`: the Cartan matrix of a star, simply laced by construction.
-* `TauCeti.starIndexCongrArms`: the relabelling of the vertices of a star induced by a relabelling
-  of its arms, under which both the Cartan matrix (`TauCeti.starCartanMatrix_comp`) and finite type
-  (`TauCeti.isFiniteType_starCartanMatrix_comp_iff`) are invariant.
-* `TauCeti.starMark`: the marks of a star, the test vector the bound is proved with.
+* {forward}`TauCeti.StarIndex`: the vertices of a star - a centre {name}`none`, and $`\mathcal{l} i`
+  further vertices on the arm $`i`, the vertex $`\operatorname{some} \langle i, t \rangle` sitting
+  at distance $`t + 1` from the centre.
+* {forward}`TauCeti.starCartanMatrix`: the Cartan matrix of a star, simply laced by construction.
+* {forward}`TauCeti.starIndexCongrArms`: the relabelling of the vertices of a star induced by a
+  relabelling of its arms, under which both the Cartan matrix
+  ({forward}`TauCeti.starCartanMatrix_comp`) and finite type
+  ({forward}`TauCeti.isFiniteType_starCartanMatrix_comp_iff`) are invariant.
+* {forward}`TauCeti.starMark`: the marks of a star, the test vector the bound is proved with.
 
 ## Main results
 
-* `TauCeti.card_sub_two_lt_sum_inv_of_isFiniteType_star` and
-  `TauCeti.not_isFiniteType_starCartanMatrix_of_sum_inv_le`: **the fork bound**,
-  `∑ᵢ 1 / (ℓ i + 1) > n - 2` for a star of finite type with `n` arms, and its contrapositive.
-* `TauCeti.one_lt_sum_inv_of_isFiniteType_star_three` and
-  `TauCeti.not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one`: the same pair for three arms,
-  where the bound reads `1 / p + 1 / q + 1 / r > 1`.
-* `TauCeti.eq_zero_or_eq_one_one_or_eq_one_two_le_four_of_isFiniteType_star_three`:
-  **the admissible three-armed shapes**. A finite-type
-  star with arms of `a ≤ b ≤ c` further vertices has `a = 0` (a chain), or `a = b = 1` (a fork of
-  type `D`), or `a = 1`, `b = 2` and `c ≤ 4` (types `E₆`, `E₇`, `E₈`). The solutions are read off
-  Mathlib's `Rat.one_lt_one_div_add_one_div_add_one_div_iff`.
-* `TauCeti.not_isFiniteType_affineE₆`, `TauCeti.not_isFiniteType_affineE₇`,
-  `TauCeti.not_isFiniteType_affineE₈`: the three critical stars are not of finite type.
+* {forward}`TauCeti.card_sub_two_lt_sum_inv_of_isFiniteType_star` and
+  {forward}`TauCeti.not_isFiniteType_starCartanMatrix_of_sum_inv_le`: *the fork bound*,
+  $`\sum_i 1 / (\ell(i) + 1) > n - 2` for a star of finite type with $`n` arms, and its
+  contrapositive.
+* {forward}`TauCeti.one_lt_sum_inv_of_isFiniteType_star_three` and
+  {forward}`TauCeti.not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one`: the same pair for
+  three arms, where the bound reads $`1 / p + 1 / q + 1 / r > 1`.
+* {forward}`TauCeti.eq_zero_or_eq_one_one_or_eq_one_two_le_four_of_isFiniteType_star_three`: *the
+  admissible three-armed shapes*. A finite-type star with arms of $`a \le b \le c` further vertices
+  has $`a = 0` (a chain), or $`a = b = 1` (a fork of type $`D`), or $`a = 1`, $`b = 2` and
+  $`c \le 4` (types $`E_6`, $`E_7`, $`E_8`). The solutions are read off Mathlib's
+  {name}`Rat.one_lt_one_div_add_one_div_add_one_div_iff`.
+* {forward}`TauCeti.not_isFiniteType_affineE₆`, {forward}`TauCeti.not_isFiniteType_affineE₇`,
+  {forward}`TauCeti.not_isFiniteType_affineE₈`: the three critical stars are not of finite type.
 
 ## References
 
 This file supplies the fork half of the chain and fork length constraints of the classification of
 finite-type Cartan matrices. See J. E. Humphreys, *Introduction to Lie Algebras and Representation
-Theory*, §11.4, step (7), where the inequality `1/p + 1/q + 1/r > 1` is obtained from the same
-linear weighting of the arms, and Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §4.
+Theory*, §11.4, step (7), where the inequality $`1/p + 1/q + 1/r > 1` is obtained from the same
+linear weighting of the arms, and Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §4.
 -/
 
 public section
@@ -89,15 +96,16 @@ namespace TauCeti
 
 variable {α : Type*} [DecidableEq α] {ℓ : α → ℕ}
 
-/-- The vertices of the **star** with arms of lengths `ℓ`: a centre, written `none`, together with
-`ℓ i` further vertices on the arm `i`, the vertex `some ⟨i, t⟩` sitting at distance `t + 1` from
-the centre. An arm with `ℓ i = 0` is absent, so the degree of the centre is the number of `i` with
-`ℓ i ≠ 0`. -/
+/-- The vertices of the *star* with arms of lengths {lean}`ℓ`: a centre, written {name}`none`,
+together with $`\mathcal{l} i` further vertices on the arm $`i`, the vertex
+$`\operatorname{some} \langle i, t \rangle` sitting at distance $`t + 1` from the centre. An arm
+with $`\mathcal{l} i = 0` is absent, so the degree of the centre is the number of $`i` with
+$`\mathcal{l} i \ne 0`. -/
 abbrev StarIndex (ℓ : α → ℕ) : Type _ := Option ((i : α) × Fin (ℓ i))
 
-/-- The **Cartan matrix of a star**: the simply-laced matrix whose diagram is the star with arms of
-lengths `ℓ`. Two vertices are joined exactly when they are consecutive along a common arm, the
-centre counting as position `0` of every arm. -/
+/-- The *Cartan matrix of a star*: the simply-laced matrix whose diagram is the star with arms of
+lengths {lean}`ℓ`. Two vertices are joined exactly when they are consecutive along a common arm, the
+centre counting as position $`0` of every arm. -/
 def starCartanMatrix (ℓ : α → ℕ) : Matrix (StarIndex ℓ) (StarIndex ℓ) ℤ :=
   Matrix.of fun v w ↦
     match v, w with
@@ -132,7 +140,7 @@ private lemma starCartanMatrix_some_some_chain (v w : (i : α) × Fin (ℓ i)) :
   rw [starCartanMatrix_some_none_chain]
   simp [chainEntry_def]
 
-/-- Two arm vertices have entry `2` when equal, `-1` when consecutive on the same arm, and `0`
+/-- Two arm vertices have entry $`2` when equal, $`-1` when consecutive on the same arm, and $`0`
 otherwise. -/
 @[simp] lemma starCartanMatrix_some_some (v w : (i : α) × Fin (ℓ i)) :
     starCartanMatrix ℓ (some v) (some w) = if v.1 = w.1 then
@@ -167,9 +175,10 @@ section Relabel
 variable {β : Type*} [DecidableEq β]
 
 omit [DecidableEq α] [DecidableEq β] in
-/-- Relabelling the arms of a star: an equivalence `e : α ≃ β` of arm indices carries the star with
-arms `ℓ ∘ e` isomorphically onto the star with arms `ℓ`, moving the vertex at position `t` of the
-arm `i` to the same position of the arm `e i` and fixing the centre. -/
+/-- Relabelling the arms of a star: an equivalence $`e : \alpha \simeq \beta` of arm indices carries
+the star with arms $`\mathcal{l} \circ e` isomorphically onto the star with arms {lean}`ℓ`, moving
+the vertex at position $`t` of the arm $`i` to the same position of the arm $`e(i)` and fixing the
+centre. -/
 def starIndexCongrArms (e : α ≃ β) (ℓ : β → ℕ) : StarIndex (ℓ ∘ e) ≃ StarIndex ℓ :=
   (Equiv.sigmaCongrLeft (β := fun j ↦ Fin (ℓ j)) e).optionCongr
 
@@ -193,10 +202,10 @@ omit [DecidableEq α] [DecidableEq β] in
 
 /-- Relabelling the arms reindexes the Cartan matrix of a star.
 
-Deliberately not `@[simp]`: it replaces the compact `starCartanMatrix (ℓ ∘ e)` by a submatrix, so
-it would preempt the normalizations that strip the relabelling outright, such as
-`TauCeti.isFiniteType_starCartanMatrix_comp_iff`. The entrywise
-`TauCeti.starCartanMatrix_comp_apply` is the simp-normal form of a relabelled entry. -/
+Deliberately not {attr}`@[simp]`: it replaces the compact {lean}`starCartanMatrix (ℓ ∘ e)` by a
+submatrix, so it would preempt the normalizations that strip the relabelling outright, such as
+{forward}`TauCeti.isFiniteType_starCartanMatrix_comp_iff`. The entrywise
+{name}`TauCeti.starCartanMatrix_comp_apply` is the simp-normal form of a relabelled entry. -/
 theorem starCartanMatrix_comp (e : α ≃ β) (ℓ : β → ℕ) :
     starCartanMatrix (ℓ ∘ e) =
       (starCartanMatrix ℓ).submatrix (starIndexCongrArms e ℓ) (starIndexCongrArms e ℓ) := by
@@ -226,13 +235,14 @@ end Relabel
 
 variable [Fintype α]
 
-/-- The **marks** of a star: the value `∏ᵢ (ℓ i + 1)` at the centre, decreasing linearly along the
-arm `i` in steps of `∏_{j ≠ i} (ℓ j + 1)`, down to that step itself at the far end of the arm.
+/-- The *marks* of a star: the value $`\prod_i (\ell(i) + 1)` at the centre, decreasing linearly
+along the arm $`i` in steps of $`\prod_{j \ne i} (\mathcal{l} j + 1)`, down to that step itself at
+the far end of the arm.
 
 In the critical cases these are a positive multiple of the marks of the corresponding extended
-Dynkin diagram - for `ℓ = ![2, 2, 2]` they are `9` times the marks of `Ẽ₆` - and the same formula
-serves in general: the Cartan matrix annihilates them at every arm vertex whatever the arm lengths
-are, and only the value at the centre feels the fork bound. -/
+Dynkin diagram - for {forward_lean}`ℓ = ![2, 2, 2]` they are $`9` times the marks of $`\tilde{E}_6`
+- and the same formula serves in general: the Cartan matrix annihilates them at every arm vertex
+whatever the arm lengths are, and only the value at the centre feels the fork bound. -/
 def starMark (ℓ : α → ℕ) : StarIndex ℓ → ℚ
   | none => ∏ i, ((ℓ i : ℚ) + 1)
   | some v => ((ℓ v.1 : ℚ) - (v.2 : ℕ)) * ∏ j ∈ ({v.1}ᶜ : Finset α), ((ℓ j : ℚ) + 1)
@@ -251,17 +261,19 @@ lemma starMark_pos (v : StarIndex ℓ) : 0 < starMark ℓ v := by
     have hlt : ((v.2 : ℕ) : ℚ) < (ℓ v.1 : ℚ) := by exact_mod_cast v.2.isLt
     exact mul_pos (by linarith) (Finset.prod_pos fun i _ ↦ by positivity)
 
-/-- The mark at the centre, factored along the arm `i`: it is the product of `ℓ i + 1` with the
-weight `∏_{j ≠ i} (ℓ j + 1)` that the arm `i` decreases by. This is what makes the marks the value
-at position `0` of the linear function that describes the arm `i`. -/
+/-- The mark at the centre, factored along the arm {lean}`i`: it is the product of {lean}`ℓ i + 1`
+with the weight $`\prod_{j \ne i} (\mathcal{l} j + 1)` that the arm {lean}`i` decreases by. This is
+what makes the marks the value at position $`0` of the linear function that describes the arm
+{lean}`i`. -/
 private lemma starMark_none_eq_mul_prod_compl (i : α) :
     starMark ℓ none = ((ℓ i : ℚ) + 1) * ∏ j ∈ ({i}ᶜ : Finset α), ((ℓ j : ℚ) + 1) := by
   rw [starMark_none, Finset.compl_singleton]
   exact (Finset.mul_prod_erase _ _ (Finset.mem_univ i)).symm
 
-/-- The mark at the vertex of the arm `i` at distance `s + 1` from the centre, in the shape the row
-computations consume: the same weight `∏_{j ≠ i} (ℓ j + 1)`, times the value at `s + 1` of the
-linear function that takes the value `ℓ i + 1` at the centre and drops by one per step. -/
+/-- The mark at the vertex of the arm {lean}`i` at distance $`s + 1` from the centre, in the shape
+the row computations consume: the same weight $`\prod_{j \ne i} (\mathcal{l} j + 1)`, times the
+value at $`s + 1` of the linear function that takes the value {lean}`ℓ i + 1` at the centre and
+drops by one per step. -/
 private lemma starMark_some_eq_mul_prod_compl (i : α) (s : Fin (ℓ i)) :
     starMark ℓ (some ⟨i, s⟩)
       = ((ℓ i : ℚ) + 1 - ((s : ℕ) + 1)) * ∏ j ∈ ({i}ᶜ : Finset α), ((ℓ j : ℚ) + 1) := by
@@ -273,14 +285,16 @@ section RowSums
 
 /-! ### The rows of a star at its marks
 
-The two computations behind the bound: the row of `starCartanMatrix` at an arm vertex annihilates
-the marks, and the row at the centre evaluates to `∑ᵢ ∏_{j ≠ i} (ℓ j + 1) - (n - 2) ∏ᵢ (ℓ i + 1)`.
-Both are assembled from the chain row of `TauCeti.LinearAlgebra.Matrix.Cartan.Chain`,
-`TauCeti.sum_range_chainEntry_mul`, taken at an abstract weight function `g`.
+The two computations behind the bound: the row of {forward}`starCartanMatrix` at an arm vertex
+annihilates the marks, and the row at the centre evaluates to
+$`\sum_i \prod_{j \ne i} (\ell(j) + 1) - (n - 2) \prod_i (\ell(i) + 1)`. Both are assembled from the
+chain row of {module}`TauCeti.LinearAlgebra.Matrix.Cartan.Chain`,
+{name}`TauCeti.sum_range_chainEntry_mul`, taken at an abstract weight function $`g`.
 -/
 
-/-- The full row of a star at an arm vertex, in chain coordinates: the centre contributes `-g 0` at
-the near end of the arm and nothing elsewhere, which is exactly the term the chain sum omits. -/
+/-- The full row of a star at an arm vertex, in chain coordinates: the centre contributes
+{lean}`-g 0` at the near end of the arm and nothing elsewhere, which is exactly the term the chain
+sum omits. -/
 private theorem chainEntry_arm_row {n m : ℕ} (hm : m < n) (g : ℕ → ℚ) :
     (chainEntry (m + 1) 0 : ℚ) * g 0
         + ∑ s ∈ Finset.range n, (chainEntry (m + 1) (s + 1) : ℚ) * g (s + 1)
@@ -319,8 +333,9 @@ private theorem sum_starIndex (f : StarIndex ℓ → ℚ) :
     ∑ v, f v = f none + ∑ i, ∑ s : Fin (ℓ i), f (some ⟨i, s⟩) := by
   rw [Fintype.sum_option, ← Finset.univ_sigma_univ, Finset.sum_sigma]
 
-/-- **The arm of a star other than the one of `v` is annihilated by the row at `v`**, and along the
-arm of `v` the row is the chain row at the abstract weight `g` that agrees with the marks. -/
+/-- *The arm of a star other than the one of {lean}`v` is annihilated by the row at {lean}`v`*, and
+along the arm of {lean}`v` the row is the chain row at the abstract weight {lean}`g` that agrees
+with the marks. -/
 private lemma sum_arm_starCartanMatrix_some_mul_starMark (v : (i : α) × Fin (ℓ i)) (i : α)
     (g : ℕ → ℚ) (hgarm : ∀ s : Fin (ℓ v.1), g ((s : ℕ) + 1) = starMark ℓ (some ⟨v.1, s⟩)) :
     ∑ s : Fin (ℓ i), (starCartanMatrix ℓ (some v) (some ⟨i, s⟩) : ℚ) * starMark ℓ (some ⟨i, s⟩)
@@ -336,7 +351,8 @@ private lemma sum_arm_starCartanMatrix_some_mul_starMark (v : (i : α) × Fin (�
     rw [starCartanMatrix_some_some_chain, ite_eq_right (Ne.symm hi)]
     norm_num
 
-/-- **The arm `i` of a star contributes `-ℓ i · ∏_{j ≠ i} (ℓ j + 1)` to the centre row.** -/
+/-- *The arm {lean}`i` of a star contributes
+$`-\mathcal{l} i \cdot \prod_{j \ne i} (\mathcal{l} j + 1)` to the centre row.* -/
 private lemma sum_arm_starCartanMatrix_none_mul_starMark (i : α) :
     ∑ s : Fin (ℓ i), (starCartanMatrix ℓ none (some ⟨i, s⟩) : ℚ) * starMark ℓ (some ⟨i, s⟩)
       = -((ℓ i : ℚ) * ∏ j ∈ ({i}ᶜ : Finset α), ((ℓ j : ℚ) + 1)) := by
@@ -361,17 +377,18 @@ private lemma sum_arm_starCartanMatrix_none_mul_starMark (i : α) :
     push_cast
     ring
 
-/-- **The rows of a star at an arm vertex annihilate the marks.** The marks are linear along each
-arm, and the centre supplies exactly the value the linear function takes at position `0`, so the
+/-- *The rows of a star at an arm vertex annihilate the marks.* The marks are linear along each
+arm, and the centre supplies exactly the value the linear function takes at position $`0`, so the
 three-term recurrence of a chain closes at both ends.
 
-This is not a `simp` lemma, and neither is the companion
-`TauCeti.sum_starCartanMatrix_mul_starMark_none`: the left-hand side is not in simp-normal form.
-`Fintype.sum_option` splits the sum over `TauCeti.StarIndex` into the centre and the arms, and the
-entry lemmas above then rewrite the summands, so `simp` has dismantled the left-hand side before
-this equation could fire; the attribute reports only as a `simpNF` violation. Both rows are stated
-in the shape `TauCeti.IsFiniteType.eq_zero_of_forall_mul_sum_apply_mul_nonpos` consumes, and their
-call sites reach them by `rw`. -/
+This is not a {tactic}`simp` lemma, and neither is the companion
+{forward}`TauCeti.sum_starCartanMatrix_mul_starMark_none`: the left-hand side is not in simp-normal
+form. {name}`Fintype.sum_option` splits the sum over {name}`TauCeti.StarIndex` into the centre and
+the arms, and the entry lemmas above then rewrite the summands, so {tactic}`simp` has dismantled the
+left-hand side before this equation could fire; the attribute reports only as a
+{name}`Batteries.Linter.simpNF` violation. Both rows are stated in the shape
+{name}`TauCeti.IsFiniteType.eq_zero_of_forall_mul_sum_apply_mul_nonpos` consumes, and their call
+sites reach them by {tactic}`rw`. -/
 theorem sum_starCartanMatrix_mul_starMark_some_eq_zero (v : (i : α) × Fin (ℓ i)) :
     ∑ w, (starCartanMatrix ℓ (some v) w : ℚ) * starMark ℓ w = 0 := by
   set Q : ℚ := ∏ j ∈ ({v.1}ᶜ : Finset α), ((ℓ j : ℚ) + 1) with hQ
@@ -403,12 +420,14 @@ theorem sum_starCartanMatrix_mul_starMark_some_eq_zero (v : (i : α) × Fin (ℓ
     push_cast
     ring
 
-/-- **The row of a star at the centre, evaluated at the marks.** With `n` arms and `pᵢ = ℓ i + 1`
-vertices on the arm `i` counting the centre, the value is `∑ᵢ ∏_{j ≠ i} pⱼ - (n - 2) ∏ᵢ pᵢ`, that
-is, `(∑ᵢ 1 / pᵢ - (n - 2)) ∏ᵢ pᵢ`. This is the only place the shape of the star is felt.
+/-- *The row of a star at the centre, evaluated at the marks.* With $`n` arms and
+$`p_i = \mathcal{l} i + 1` vertices on the arm $`i` counting the centre, the value is
+$`\sum_i \prod_{j \ne i} p_j - (n - 2) \prod_i p_i`, that is,
+$`\left(\sum_i 1 / p_i - (n - 2)\right) \prod_i p_i`. This is the only place the shape of the star
+is felt.
 
-Not a `simp` lemma, for the reason given at
-`TauCeti.sum_starCartanMatrix_mul_starMark_some_eq_zero`. -/
+Not a {tactic}`simp` lemma, for the reason given at
+{name}`TauCeti.sum_starCartanMatrix_mul_starMark_some_eq_zero`. -/
 theorem sum_starCartanMatrix_mul_starMark_none :
     ∑ w, (starCartanMatrix ℓ none w : ℚ) * starMark ℓ w
       = ∑ i, (∏ j ∈ ({i}ᶜ : Finset α), ((ℓ j : ℚ) + 1))
@@ -430,12 +449,12 @@ theorem sum_starCartanMatrix_mul_starMark_none :
   push_cast
   ring
 
-/-- **The fork bound.** A star of finite type with `n` arms carrying `ℓ i` vertices each, so `pᵢ =
-ℓ i + 1` vertices counting the centre, satisfies `∑ᵢ 1 / pᵢ > n - 2`.
+/-- *The fork bound.* A star of finite type with $`n` arms carrying $`\mathcal{l} i` vertices each,
+so $`p_i = \ell(i) + 1` vertices counting the centre, satisfies $`\sum_i 1 / p_i > n - 2`.
 
-For three arms this is `1 / p + 1 / q + 1 / r > 1`, the inequality that leaves only the forks of
-types `D` and `E`; see
-`TauCeti.eq_zero_or_eq_one_one_or_eq_one_two_le_four_of_isFiniteType_star_three`. -/
+For three arms this is $`1 / p + 1 / q + 1 / r > 1`, the inequality that leaves only the forks of
+types $`D` and $`E`; see
+{forward}`TauCeti.eq_zero_or_eq_one_one_or_eq_one_two_le_four_of_isFiniteType_star_three`. -/
 theorem card_sub_two_lt_sum_inv_of_isFiniteType_star (h : IsFiniteType (starCartanMatrix ℓ)) :
     (Fintype.card α : ℚ) - 2 < ∑ i, ((ℓ i : ℚ) + 1)⁻¹ := by
   rw [← not_le]
@@ -464,12 +483,13 @@ theorem card_sub_two_lt_sum_inv_of_isFiniteType_star (h : IsFiniteType (starCart
     · rw [sum_starCartanMatrix_mul_starMark_some_eq_zero v, mul_zero]
   · exact (starMark_pos (ℓ := ℓ) none).ne'
 
-/-- The contrapositive of `TauCeti.card_sub_two_lt_sum_inv_of_isFiniteType_star`: a star violating
-the fork bound is not of finite type.
+/-- The contrapositive of {name}`TauCeti.card_sub_two_lt_sum_inv_of_isFiniteType_star`: a star
+violating the fork bound is not of finite type.
 
 This is the shape the classification consumes. A candidate diagram is excluded by exhibiting an
-embedded star with `∑ᵢ 1 / pᵢ ≤ n - 2`, that is, by `TauCeti.IsFiniteType.submatrix` along an
-injection `e` with `A.submatrix e e = starCartanMatrix ℓ`. -/
+embedded star with $`\sum_i 1 / p_i \le n - 2`, that is, by {name}`TauCeti.IsFiniteType.submatrix`
+along an injection $`e` with $`A` restricted by {name}`Matrix.submatrix` along $`e` on rows and
+columns equal to {lean}`starCartanMatrix ℓ`. -/
 theorem not_isFiniteType_starCartanMatrix_of_sum_inv_le
     (h : ∑ i, ((ℓ i : ℚ) + 1)⁻¹ ≤ (Fintype.card α : ℚ) - 2) :
     ¬ IsFiniteType (starCartanMatrix ℓ) := fun hft ↦
@@ -480,11 +500,11 @@ section Three
 /-! ### The three-armed case
 
 The classification meets the bound at a branch vertex, where there are exactly three arms and the
-inequality reads `1 / p + 1 / q + 1 / r > 1`. Its solutions are the chains, the forks of type `D`,
+inequality reads $`1 / p + 1 / q + 1 / r > 1`. Its solutions are the chains, the forks of type $`D`,
 and the three exceptional shapes.
 -/
 
-/-- The fork bound written out for three arms: `n - 2` is `1`, and the sum has three terms. -/
+/-- The fork bound written out for three arms: $`n - 2` is $`1`, and the sum has three terms. -/
 private lemma card_sub_two_lt_sum_inv_three_iff (a b c : ℕ) :
     (Fintype.card (Fin 3) : ℚ) - 2 < ∑ i, (((![a, b, c] : Fin 3 → ℕ) i : ℚ) + 1)⁻¹
       ↔ 1 < ((a : ℚ) + 1)⁻¹ + ((b : ℚ) + 1)⁻¹ + ((c : ℚ) + 1)⁻¹ := by
@@ -492,14 +512,14 @@ private lemma card_sub_two_lt_sum_inv_three_iff (a b c : ℕ) :
   rw [hcard, Fin.sum_univ_three]
   simp
 
-/-- **The fork bound for three arms**, `1 / p + 1 / q + 1 / r > 1`. -/
+/-- *The fork bound for three arms*, $`1 / p + 1 / q + 1 / r > 1`. -/
 theorem one_lt_sum_inv_of_isFiniteType_star_three {a b c : ℕ}
     (h : IsFiniteType (starCartanMatrix ![a, b, c])) :
     1 < ((a : ℚ) + 1)⁻¹ + ((b : ℚ) + 1)⁻¹ + ((c : ℚ) + 1)⁻¹ :=
   (card_sub_two_lt_sum_inv_three_iff a b c).1 (card_sub_two_lt_sum_inv_of_isFiniteType_star h)
 
-/-- The contrapositive of `TauCeti.one_lt_sum_inv_of_isFiniteType_star_three`: a three-armed star
-with `1 / p + 1 / q + 1 / r ≤ 1` is not of finite type. -/
+/-- The contrapositive of {name}`TauCeti.one_lt_sum_inv_of_isFiniteType_star_three`: a three-armed
+star with $`1 / p + 1 / q + 1 / r \le 1` is not of finite type. -/
 theorem not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one {a b c : ℕ}
     (h : ((a : ℚ) + 1)⁻¹ + ((b : ℚ) + 1)⁻¹ + ((c : ℚ) + 1)⁻¹ ≤ 1) :
     ¬ IsFiniteType (starCartanMatrix ![a, b, c]) := by
@@ -507,17 +527,23 @@ theorem not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one {a b c : ℕ}
   rw [← not_lt, card_sub_two_lt_sum_inv_three_iff]
   exact not_lt.2 h
 
-/-- **The admissible three-armed shapes.** A star of finite type whose three arms carry
-`a ≤ b ≤ c` vertices besides the centre is a chain (`a = 0`), a fork of type `D` (`a = b = 1`), or
-one of `E₆`, `E₇`, `E₈` (`a = 1`, `b = 2` and `c ≤ 4`).
+/-- *The admissible three-armed shapes.* A star of finite type whose three arms carry
+$`a \le b \le c` vertices besides the centre is a chain ($`a = 0`), a fork of type $`D`
+($`a = b = 1`), or one of $`E_6`, $`E_7`, $`E_8` ($`a = 1`, $`b = 2` and $`c \le 4`).
 
 This is the exclusion half of the classification of forks, and the converse is not proved here. It
-is in `TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Classification.lean`:
-`TauCeti.isFiniteType_starCartanMatrix_three_iff` shows that each of these shapes is of finite
-type, and `TauCeti.starHasCartanType_D`, `TauCeti.starHasCartanType_E6`,
-`TauCeti.starHasCartanType_E7` and `TauCeti.starHasCartanType_E8` identify the non-chain shapes
-with their standard Cartan matrices. That every valid Dynkin type is the type of an actual root
-system is `TauCeti.DynkinType.hasCartanType_rationalRootSystem`. -/
+is in {module -checked}`TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification`:
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification")}`TauCeti.isFiniteType_starCartanMatrix_three_iff`
+shows that each of these shapes is of finite type, and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification")}`TauCeti.starHasCartanType_D`,
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification")}`TauCeti.starHasCartanType_E6`,
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification")}`TauCeti.starHasCartanType_E7`
+and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification")}`TauCeti.starHasCartanType_E8`
+identify the non-chain shapes with their standard Cartan matrices. That every valid Dynkin type is
+the type of an actual root system is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational")}`TauCeti.DynkinType.hasCartanType_rationalRootSystem`.
+-/
 theorem eq_zero_or_eq_one_one_or_eq_one_two_le_four_of_isFiniteType_star_three
     {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c)
     (h : IsFiniteType (starCartanMatrix ![a, b, c])) :
@@ -528,18 +554,18 @@ theorem eq_zero_or_eq_one_one_or_eq_one_two_le_four_of_isFiniteType_star_three
     (by omega) (by omega)).1 (by push_cast; simpa only [one_div] using hsum)
   omega
 
-/-- The extended Dynkin diagram `Ẽ₆`, the star with three arms of two vertices each, is not of
-finite type: its marks are a null vector. -/
+/-- The extended Dynkin diagram $`\tilde{E}_6`, the star with three arms of two vertices each, is
+not of finite type: its marks are a null vector. -/
 theorem not_isFiniteType_affineE₆ : ¬ IsFiniteType (starCartanMatrix ![2, 2, 2]) :=
   not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one (by norm_num)
 
-/-- The extended Dynkin diagram `Ẽ₇`, the star with arms of one, three and three vertices, is not
-of finite type. -/
+/-- The extended Dynkin diagram $`\tilde{E}_7`, the star with arms of one, three and three vertices,
+is not of finite type. -/
 theorem not_isFiniteType_affineE₇ : ¬ IsFiniteType (starCartanMatrix ![1, 3, 3]) :=
   not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one (by norm_num)
 
-/-- The extended Dynkin diagram `Ẽ₈`, the star with arms of one, two and five vertices, is not of
-finite type. -/
+/-- The extended Dynkin diagram $`\tilde{E}_8`, the star with arms of one, two and five vertices, is
+not of finite type. -/
 theorem not_isFiniteType_affineE₈ : ¬ IsFiniteType (starCartanMatrix ![1, 2, 5]) :=
   not_isFiniteType_starCartanMatrix_three_of_sum_inv_le_one (by norm_num)
 

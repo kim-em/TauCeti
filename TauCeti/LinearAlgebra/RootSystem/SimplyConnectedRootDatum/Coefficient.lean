@@ -7,44 +7,53 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-root coefficients in the numbered simply connected root datum
 
-In the pinned datum `TauCeti.DynkinType.simplyConnectedRootDatum`, simple roots are numbered by
-`Fin t.rank` in the Bourbaki order and the simple root `i` is row `i` of the Cartan matrix. This
-file renumbers the columns of `RootPairing.Base.rootCoefficients` and the reflections
-`RootPairing.Base.coefficientReflection` by that order, so that they become statements about
-`t.cartanMatrix` alone: reflecting at `i` is `Matrix.columnReflection`, evaluation of a column in
-the root lattice is the product `c ᵥ* t.cartanMatrix`, and the root columns are recovered as the
-orbits of the coordinate columns. These are simple-root coordinates, not the fundamental-weight
-coordinates of the character lattice of the datum.
+In the pinned datum {name}`TauCeti.DynkinType.simplyConnectedRootDatum`, simple roots are numbered
+by {forward_lean}`Fin (t : TauCeti.DynkinType).rank` in the Bourbaki order and the simple root $`i`
+is row $`i` of the Cartan matrix. This file renumbers the columns of
+{name}`RootPairing.Base.rootCoefficients` and the reflections
+{name}`RootPairing.Base.coefficientReflection` by that order, so that they become statements about
+{forward_lean}`(t : TauCeti.DynkinType).cartanMatrix` alone: reflecting at $`i` is
+{name}`Matrix.columnReflection`, evaluation of a column in the root lattice is the product
+$`c \cdot \operatorname{cartanMatrix}(t)` ({name}`Matrix.vecMul`), and the root columns are
+recovered as the orbits of the coordinate columns.
+These are simple-root coordinates, not the fundamental-weight coordinates of the character lattice
+of the datum.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.simpleRootCoefficients`: the numbered column of a root.
+* {forward}`TauCeti.DynkinType.simpleRootCoefficients`: the numbered column of a root.
 
 ## Main results
 
-* `TauCeti.DynkinType.columnReflection_comp_simpleSupportEquiv`: the numbered reflection is the
-  reflection of the base, relabelled.
-* `TauCeti.DynkinType.reflection_vecMul_cartanMatrix`: `c ↦ c ᵥ* t.cartanMatrix` intertwines the
-  numbered reflection with the actual reflection.
-* `TauCeti.DynkinType.simpleRootCoefficients_eq_iff`: the characterization of the numbered column.
-* `TauCeti.DynkinType.columnReflection_simpleRootCoefficients`: the numbered reflection computes the
-  numbered column of the reflected root.
-* `TauCeti.DynkinType.iUnion_orbit_single_eq_range_simpleRootCoefficients`: the root columns are the
-  orbits of the coordinate columns.
-* `TauCeti.DynkinType.iUnion_orbit_single_inter_Ici_eq_image_isPos`: the nonnegative ones are the
-  columns of the positive roots.
-* `TauCeti.DynkinType.pairing_simpleIndex_equiv`, `TauCeti.DynkinType.root_simpleIndex_equiv_comp`
-  and `TauCeti.DynkinType.coroot_simpleIndex_equiv_comp`: the simple-pairing, simple-root and
-  simple-coroot equations of `TauCeti.DynkinType.pairing_simpleIndex`,
-  `TauCeti.DynkinType.root_simpleIndex` and `TauCeti.DynkinType.coroot_simpleIndex`, read in any
-  other numbering of the nodes, given by a relabelling under which a matrix `A` is the Cartan
-  matrix (the coroot equation needs no matrix).
-* `TauCeti.DynkinType.simpleRootCoefficients_comp_eq_iff` and
-  `TauCeti.DynkinType.iUnion_orbit_single_eq_range_simpleRootCoefficients_comp`: the
+* {forward}`TauCeti.DynkinType.columnReflection_comp_simpleSupportEquiv`: the numbered reflection is
+  the reflection of the base, relabelled.
+* {forward}`TauCeti.DynkinType.reflection_vecMul_cartanMatrix`:
+  $`c \mapsto c \cdot \operatorname{cartanMatrix}(t)` (the vector–matrix product
+  {name}`Matrix.vecMul`) intertwines the numbered reflection with the actual reflection.
+* {forward}`TauCeti.DynkinType.simpleRootCoefficients_eq_iff`: the characterization of the numbered
+  column.
+* {forward}`TauCeti.DynkinType.columnReflection_simpleRootCoefficients`: the numbered reflection
+  computes the numbered column of the reflected root.
+* {forward}`TauCeti.DynkinType.iUnion_orbit_single_eq_range_simpleRootCoefficients`: the root
+  columns are the orbits of the coordinate columns.
+* {forward}`TauCeti.DynkinType.iUnion_orbit_single_inter_Ici_eq_image_isPos`: the nonnegative ones
+  are the columns of the positive roots.
+* {forward}`TauCeti.DynkinType.pairing_simpleIndex_equiv`,
+  {forward}`TauCeti.DynkinType.root_simpleIndex_equiv_comp` and
+  {forward}`TauCeti.DynkinType.coroot_simpleIndex_equiv_comp`: the simple-pairing, simple-root and
+  simple-coroot equations of {name}`TauCeti.DynkinType.pairing_simpleIndex`,
+  {name}`TauCeti.DynkinType.root_simpleIndex` and {name}`TauCeti.DynkinType.coroot_simpleIndex`,
+  read in any other numbering of the nodes, given by a relabelling under which a matrix $`A` is the
+  Cartan matrix (the coroot equation needs no matrix).
+* {forward}`TauCeti.DynkinType.simpleRootCoefficients_comp_eq_iff` and
+  {forward}`TauCeti.DynkinType.iUnion_orbit_single_eq_range_simpleRootCoefficients_comp`: the
   characterization of the root columns and the orbit description of all root columns, read in
   such a relabelled numbering.
 -/
@@ -94,8 +103,8 @@ theorem coe_toWeightBasisInt_equivFun_symm_comp_symm (c : Fin t.rank → ℤ) :
     ← (t.simpleSupportEquivSimplyConnectedBase ht).sum_comp]
   simpa using t.sum_smul_root_simpleIndex ht c
 
-/-- **The product with the Cartan matrix intertwines the numbered reflection on columns with the
-actual reflection.** -/
+/-- *The product with the Cartan matrix intertwines the numbered reflection on columns with the
+actual reflection.* -/
 theorem reflection_vecMul_cartanMatrix (i : Fin t.rank) (c : Fin t.rank → ℤ) :
     (t.simplyConnectedRootDatum ht).reflection (t.simpleIndex ht i) (c ᵥ* t.cartanMatrix) =
       t.cartanMatrix.columnReflection t.cartanMatrix_apply_same i c ᵥ* t.cartanMatrix := by
@@ -147,7 +156,7 @@ theorem simpleRootCoefficients_simpleIndex (i : Fin t.rank) :
     rw [← sum_smul_root_simpleIndex t ht]
     simp [Pi.single_apply, ite_smul]
 
-/-- **The numbered reflection on columns computes the numbered column of the reflected root.** -/
+/-- *The numbered reflection on columns computes the numbered column of the reflected root.* -/
 theorem columnReflection_simpleRootCoefficients (i : Fin t.rank) (k : Fin t.numRoots) :
     t.cartanMatrix.columnReflection t.cartanMatrix_apply_same i (t.simpleRootCoefficients ht k) =
       t.simpleRootCoefficients ht
@@ -163,7 +172,7 @@ theorem zero_le_simpleRootCoefficients_iff {k : Fin t.numRoots} :
   exact ⟨fun h j ↦ by simpa using h ((t.simpleSupportEquivSimplyConnectedBase ht).symm j),
     fun h i ↦ h _⟩
 
-/-- **The union of the orbits of the coordinate columns is the set of numbered root columns**,
+/-- *The union of the orbits of the coordinate columns is the set of numbered root columns*,
 including those of negative roots. -/
 theorem iUnion_orbit_single_eq_range_simpleRootCoefficients :
     ⋃ i : Fin t.rank,
@@ -190,8 +199,8 @@ theorem iUnion_orbit_single_eq_range_simpleRootCoefficients :
       simp [Pi.single_apply, Equiv.eq_symm_apply]
     rwa [hs] at h
 
-/-- **The nonnegative numbered columns in the orbits of the coordinate columns are the columns of
-the positive roots.** -/
+/-- *The nonnegative numbered columns in the orbits of the coordinate columns are the columns of
+the positive roots.* -/
 theorem iUnion_orbit_single_inter_Ici_eq_image_isPos :
     (⋃ i : Fin t.rank,
         MulAction.orbit (t.cartanMatrix.columnReflectionGroup t.cartanMatrix_apply_same)
@@ -204,13 +213,14 @@ theorem iUnion_orbit_single_inter_Ici_eq_image_isPos :
 
 /-! ### Relabelled numberings
 
-Any other numbering of the nodes by a type `κ` is given by a relabelling `σ : κ ≃ Fin t.rank`
-under which a matrix `A` is the Bourbaki-numbered Cartan matrix. In such a numbering this section
-reads the simple-pairing, simple-root and simple-coroot equations of
-`TauCeti.DynkinType.pairing_simpleIndex`, `TauCeti.DynkinType.root_simpleIndex` and
-`TauCeti.DynkinType.coroot_simpleIndex`, the characterization of the root columns, and the orbit
-description of all root columns. The simple roots, simple coroots and columns are read through
-`σ`, so the comparison retains the actual root indices of the pinned datum. -/
+Any other numbering of the nodes by a type $`\kappa` is given by a relabelling $`\sigma` from
+$`\kappa` to $`\operatorname{Fin}(\operatorname{rank}(t))` (an equivalence) under which a matrix
+{name}`A` is the Bourbaki-numbered Cartan matrix. In such a numbering this section reads the
+simple-pairing, simple-root and simple-coroot equations of
+{name}`TauCeti.DynkinType.pairing_simpleIndex`, {name}`TauCeti.DynkinType.root_simpleIndex` and
+{name}`TauCeti.DynkinType.coroot_simpleIndex`, the characterization of the root columns, and the
+orbit description of all root columns. The simple roots, simple coroots and columns are read through
+$`\sigma`, so the comparison retains the actual root indices of the pinned datum. -/
 
 section Relabel
 
@@ -218,15 +228,15 @@ variable {κ : Type*} (σ : κ ≃ Fin t.rank) {A : Matrix κ κ ℤ}
   (hA : ∀ i j, A i j = t.cartanMatrix (σ i) (σ j))
 include hA
 
-/-- Under a relabelling matching `A` with the Cartan matrix, the Cartan integers of the pinned datum
-at the relabelled simple indices are the entries of `A`. -/
+/-- Under a relabelling matching {name}`A` with the Cartan matrix, the Cartan integers of the pinned
+datum at the relabelled simple indices are the entries of {name}`A`. -/
 theorem pairing_simpleIndex_equiv (i j : κ) :
     (t.simplyConnectedRootDatum ht).pairing (t.simpleIndex ht (σ i)) (t.simpleIndex ht (σ j)) =
       A i j := by
   rw [pairing_simpleIndex, hA]
 
-/-- Under a relabelling matching `A` with the Cartan matrix, the relabelled simple root, read in the
-relabelled fundamental-weight coordinates, is the row of `A`. -/
+/-- Under a relabelling matching {name}`A` with the Cartan matrix, the relabelled simple root, read
+in the relabelled fundamental-weight coordinates, is the row of {name}`A`. -/
 theorem root_simpleIndex_equiv_comp (i : κ) :
     (t.simplyConnectedRootDatum ht).root (t.simpleIndex ht (σ i)) ∘ σ = A i := by
   ext k
@@ -239,8 +249,8 @@ theorem coroot_simpleIndex_equiv_comp [DecidableEq κ] (i : κ) :
     (t.simplyConnectedRootDatum ht).coroot (t.simpleIndex ht (σ i)) ∘ σ = Pi.single i 1 := by
   rw [coroot_simpleIndex, Pi.single_comp_equiv, Equiv.symm_apply_apply]
 
-/-- The relabelled column of a root is the only column whose product with `A` is the root, read in
-the relabelled fundamental-weight coordinates. -/
+/-- The relabelled column of a root is the only column whose product with {name}`A` is the root,
+read in the relabelled fundamental-weight coordinates. -/
 theorem simpleRootCoefficients_comp_eq_iff [Fintype κ] {k : Fin t.numRoots} {c : κ → ℤ} :
     t.simpleRootCoefficients ht k ∘ σ = c ↔
       c ᵥ* A = (t.simplyConnectedRootDatum ht).root k ∘ σ := by
@@ -248,8 +258,8 @@ theorem simpleRootCoefficients_comp_eq_iff [Fintype κ] {k : Fin t.numRoots} {c 
   simpa only [submatrix_vecMul_equiv, σ.surjective.injective_comp_right.eq_iff,
     Equiv.eq_comp_symm] using t.simpleRootCoefficients_eq_iff ht (c := c ∘ σ.symm)
 
-/-- **The union of the orbits of the coordinate columns under the reflections of `A` is the set of
-relabelled root columns**, including those of negative roots. -/
+/-- *The union of the orbits of the coordinate columns under the reflections of {name}`A` is the set
+of relabelled root columns*, including those of negative roots. -/
 theorem iUnion_orbit_single_eq_range_simpleRootCoefficients_comp [Fintype κ] [DecidableEq κ] :
     ⋃ i : κ, MulAction.orbit
         (A.columnReflectionGroup fun i ↦ (hA i i).trans (t.cartanMatrix_apply_same (σ i)))

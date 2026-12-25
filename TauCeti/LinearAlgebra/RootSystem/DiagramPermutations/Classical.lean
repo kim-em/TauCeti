@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.LinearAlgebra.Matrix.Cartan.Basic
 
+set_option doc.verso true
+
 /-!
 # Rigidity of the numbered B and C diagrams
 
-A permutation preserving the oriented Cartan matrix of `Bₙ` or `Cₙ` fixes every node.
-For rank at least two, the unique entry `-2` pins the last edge with its orientation;
+A permutation preserving the oriented Cartan matrix of $`B_n` or $`C_n` fixes every node.
+For rank at least two, the unique entry $`-2` pins the last edge with its orientation;
 the remaining nodes are then determined successively along the chain. Transposition
 identifies the two rigidity problems. The statements include ranks zero and one.
 
@@ -23,14 +25,14 @@ irreducible root systems.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, plates II and III.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, plates II and III.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- Every permutation preserving the oriented Cartan matrix of `Bₙ` is the identity,
+/-- Every permutation preserving the oriented Cartan matrix of $`B_n` is the identity,
 including in ranks zero and one. -/
 theorem eq_one_of_cartanMatrix_B {n : ℕ} {ρ : Equiv.Perm (Fin n)}
     (h : ∀ i j, (B n).cartanMatrix (ρ i) (ρ j) = (B n).cartanMatrix i j) : ρ = 1 := by
@@ -58,7 +60,7 @@ theorem eq_one_of_cartanMatrix_B {n : ℕ} {ρ : Equiv.Perm (Fin n)}
     simp only [Equiv.Perm.one_apply]
     omega
 
-/-- Every permutation preserving the oriented Cartan matrix of `Cₙ` is the identity.
+/-- Every permutation preserving the oriented Cartan matrix of $`C_n` is the identity.
 The assertion is the transpose of the type-B assertion and includes all ranks. -/
 theorem eq_one_of_cartanMatrix_C {n : ℕ} {ρ : Equiv.Perm (Fin n)}
     (h : ∀ i j, (C n).cartanMatrix (ρ i) (ρ j) = (C n).cartanMatrix i j) : ρ = 1 := by

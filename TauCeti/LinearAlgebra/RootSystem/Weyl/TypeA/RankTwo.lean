@@ -8,32 +8,39 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Dimension
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots and the Weyl dimension product in type A₂
 
-For the pinned simply connected root datum of type `A₂`, the three positive roots are
-`α₁`, `α₂`, and `α₁ + α₂`.  Consequently the Weyl dimension product at the
-dominant weight with fundamental-weight coordinates `(a, b)` is
+For the pinned simply connected root datum of type $`A_2`, the three positive roots are $`\alpha_1`,
+$`\alpha_2`, and $`\alpha_1 + \alpha_2`. Consequently the Weyl dimension product at the dominant
+weight with fundamental-weight coordinates $`(a, b)` is
 
-`(a + 1)(b + 1)(a + b + 2) / 2`.
+$`(a + 1)(b + 1)(a + b + 2) / 2`.
 
-This is the root-datum computation needed to specialize the abstract Weyl dimension formula to
-the `A₂` worked example.  The numerator and denominator are first stated integrally, making the
-factor `2` contributed by the nonsimple positive root explicit; their quotient is stated in `ℚ`.
-The highest-root relation also holds in the rational root system with the same numbered
-indices; it is positive and distinct from both simple roots.
+This is the root-datum computation needed to specialize the abstract Weyl dimension formula to the
+$`A_2` worked example. The numerator and denominator are first stated integrally, making the factor
+$`2` contributed by the nonsimple positive root explicit; their quotient is stated in $`\mathbb{Q}`.
+The highest-root relation also holds in the rational root system with the same numbered indices; it
+is positive and distinct from both simple roots.
 
 ## Main results
 
-* `DynkinType.posRootsFinset_typeA_two`: the positive roots of the pinned `A₂` datum.
-* `DynkinType.prod_shiftedCorootPairing_typeA_two`: the numerator in the Weyl dimension formula.
-* `DynkinType.prod_positiveCorootHeight_typeA_two`: the denominator in the formula.
-* `DynkinType.weylDimensionProduct_typeA_two`: the `A₂` Weyl dimension product.
+* {forward (full := TauCeti.DynkinType.posRootsFinset_typeA_two)}`DynkinType.posRootsFinset_typeA_two`:
+  the positive roots of the pinned $`A_2` datum.
+* {forward (full := TauCeti.DynkinType.prod_shiftedCorootPairing_typeA_two)}`DynkinType.prod_shiftedCorootPairing_typeA_two`:
+  the numerator in the Weyl dimension formula.
+* {forward (full := TauCeti.DynkinType.prod_positiveCorootHeight_typeA_two)}`DynkinType.prod_positiveCorootHeight_typeA_two`:
+  the denominator in the formula.
+* {forward (full := TauCeti.DynkinType.weylDimensionProduct_typeA_two)}`DynkinType.weylDimensionProduct_typeA_two`:
+  the $`A_2` Weyl dimension product.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §24.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §24.3.
 -/
 
 public section
@@ -44,8 +51,8 @@ open RootPairing
 
 namespace DynkinType
 
-/-- The highest positive root of the pinned `A₂` datum, indexed by the classical root
-`e₀ - e₂ = α₁ + α₂`. -/
+/-- The highest positive root of the pinned $`A_2` datum, indexed by the classical root
+$`e_0 - e_2 = \alpha_1 + \alpha_2`. -/
 def typeA2HighestRootIndex : Fin 6 :=
   typeAIndexEquiv 2 ⟨(⟨0, by omega⟩, ⟨2, by omega⟩), by decide⟩
 
@@ -62,7 +69,7 @@ private theorem typeASimpleIndex_two_ne : typeASimpleIndex 2 0 ≠ typeASimpleIn
   have h' := congrArg Fin.val h
   norm_num [typeASimpleIndex_val] at h'
 
-/-- The root indexed by `typeA2HighestRootIndex` is the sum of the two simple roots. -/
+/-- The root indexed by {name}`typeA2HighestRootIndex` is the sum of the two simple roots. -/
 theorem root_typeA2HighestRootIndex :
     (typeASimplyConnectedRootDatum 2).root typeA2HighestRootIndex =
       (typeASimplyConnectedRootDatum 2).root (typeASimpleIndex 2 0) +
@@ -88,8 +95,8 @@ private theorem typeA2HighestRootIndex_mem_posRoots :
       rw [mem_typeASimplyConnectedBase_support]
       simp)) root_typeA2HighestRootIndex
 
-/-- **The positive roots of the pinned `A₂` datum are `α₁`, `α₂`, and
-`α₁ + α₂`.** -/
+/-- *The positive roots of the pinned $`A_2` datum are $`\alpha_1`, $`\alpha_2`, and
+$`\alpha_1 + \alpha_2`.* -/
 theorem posRootsFinset_typeA_two :
     posRootsFinset (typeASimplyConnectedRootDatum 2) (typeASimplyConnectedBase 2) =
       {typeASimpleIndex 2 0, typeASimpleIndex 2 1, typeA2HighestRootIndex} := by
@@ -116,7 +123,7 @@ theorem posRootsFinset_typeA_two :
     · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
       exact ⟨typeASimpleIndex_two_ne, (typeA2HighestRootIndex_ne_simple 0).symm⟩
 
-/-- Pairing a weight with the highest coroot of type `A₂` sums its two
+/-- Pairing a weight with the highest coroot of type $`A_2` sums its two
 fundamental-weight coordinates. -/
 theorem pairing_typeA2HighestRootIndex (x : Fin 2 → ℤ) :
     (typeASimplyConnectedRootDatum 2).toLinearMap x
@@ -135,7 +142,7 @@ private theorem pairing_typeASimpleIndex_two (x : Fin 2 → ℤ) (i : Fin 2) :
   rw [coroot_typeASimpleIndex, toLinearMap_typeASimplyConnectedRootDatum]
   fin_cases i <;> simp [dotProduct, Pi.single_apply]
 
-/-- The coroot indexed by `typeA2HighestRootIndex` is the sum of the two simple coroots. -/
+/-- The coroot indexed by {name}`typeA2HighestRootIndex` is the sum of the two simple coroots. -/
 theorem coroot_typeA2HighestRootIndex :
     (typeASimplyConnectedRootDatum 2).coroot typeA2HighestRootIndex =
       (typeASimplyConnectedRootDatum 2).coroot (typeASimpleIndex 2 0) +
@@ -153,7 +160,7 @@ private theorem height_flip_typeASimpleIndex_two (i : Fin 2) :
     rw [mem_typeASimplyConnectedBase_support, typeASimpleIndex_val]
     exact i.isLt)
 
-/-- The highest coroot of type `A₂` has height two. -/
+/-- The highest coroot of type $`A_2` has height two. -/
 theorem height_flip_typeA2HighestRootIndex :
     (typeASimplyConnectedBase 2).flip.height typeA2HighestRootIndex = 2 := by
   rw [(typeASimplyConnectedBase 2).flip.height_add coroot_typeA2HighestRootIndex]
@@ -174,8 +181,8 @@ private theorem prod_posRootsFinset_typeA_two (f : Fin 6 → ℤ) :
     Finset.prod_singleton]
   simp only [mul_assoc]
 
-/-- **The Weyl numerator product in type `A₂`.** At the fundamental-weight coordinates
-`(a, b)`, its three factors are `a + 1`, `b + 1`, and `a + b + 2`. -/
+/-- *The Weyl numerator product in type $`A_2`.* At the fundamental-weight coordinates
+$`(a, b)`, its three factors are $`a + 1`, $`b + 1`, and $`a + b + 2`. -/
 theorem prod_shiftedCorootPairing_typeA_two (a b : ℤ) :
     ∏ i ∈ posRootsFinset (typeASimplyConnectedRootDatum 2) (typeASimplyConnectedBase 2),
         ((typeASimplyConnectedRootDatum 2).toLinearMap ![a, b]
@@ -188,8 +195,8 @@ theorem prod_shiftedCorootPairing_typeA_two (a b : ℤ) :
     height_flip_typeASimpleIndex_two, height_flip_typeA2HighestRootIndex]
   simp
 
-/-- The denominator in the `A₂` Weyl dimension formula is `2`: its factors are `1`, `1`, and
-`2`, the heights of the three positive coroots. -/
+/-- The denominator in the $`A_2` Weyl dimension formula is $`2`: its factors are $`1`, $`1`, and
+$`2`, the heights of the three positive coroots. -/
 theorem prod_positiveCorootHeight_typeA_two :
     ∏ i ∈ posRootsFinset (typeASimplyConnectedRootDatum 2) (typeASimplyConnectedBase 2),
       (typeASimplyConnectedBase 2).flip.height i = 2 := by
@@ -197,9 +204,9 @@ theorem prod_positiveCorootHeight_typeA_two :
     height_flip_typeASimpleIndex_two, height_flip_typeA2HighestRootIndex]
   norm_num
 
-/-- **The Weyl dimension product for type `A₂`.** At the weight with fundamental-weight
-coordinates `(a, b)`, the quotient of the shifted coroot-pairing product by the positive-coroot
-height product is `(a + 1)(b + 1)(a + b + 2) / 2`. -/
+/-- *The Weyl dimension product for type $`A_2`.* At the weight with fundamental-weight
+coordinates $`(a, b)`, the quotient of the shifted coroot-pairing product by the positive-coroot
+height product is $`(a + 1)(b + 1)(a + b + 2) / 2`. -/
 theorem weylDimensionProduct_typeA_two (a b : ℤ) :
     ((∏ i ∈ posRootsFinset
           (typeASimplyConnectedRootDatum 2) (typeASimplyConnectedBase 2),

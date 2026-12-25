@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.NumberedSymmetry
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.DiagramAutomorphism.NumberedSymmetry
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram automorphisms of the full-weight toral closure
 
 The integral toral closure in the full-weight representation carries the action of the
 Bourbaki-numbered Dynkin diagram. This file descends the existing lattice automorphisms
-`TauCeti.DynkinType.scModuleDiagramEquiv` to that group scheme. The construction acts on the
+{name}`TauCeti.DynkinType.scModuleDiagramEquiv` to that group scheme. The construction acts on the
 native Kostant toral closure itself; no separate group carrier is introduced.
 
 The root maps at the positive and negative simple roots are permuted without changing their
@@ -29,28 +32,29 @@ a fundamental representation.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.scToralDiagramAut`: the descended diagram automorphism.
-* `TauCeti.DynkinType.scToralDiagramAutHom`: the action bundled as a group homomorphism.
-* `TauCeti.DynkinType.scToralDiagramAut_pow_eq_one`: every order relation of the node permutation
-  holds on the group scheme.
-* `TauCeti.DynkinType.map_kostantToralPointsSubgroup_conj_scModuleDiagramEquiv`: the lattice
-  symmetry matrix of a diagram symmetry normalizes the algebra-valued points.
-* `TauCeti.DynkinType.kostantNumberedSymmetryMatrix_scModuleDiagramEquiv_pow_eq_one`: the lattice
-  symmetry matrix satisfies every order relation of the node permutation.
-* `TauCeti.DynkinType.scToralDiagramAutPoints`: conjugation on all algebra-valued points,
+* {forward}`TauCeti.DynkinType.scToralDiagramAut`: the descended diagram automorphism.
+* {forward}`TauCeti.DynkinType.scToralDiagramAutHom`: the action bundled as a group homomorphism.
+* {forward}`TauCeti.DynkinType.scToralDiagramAut_pow_eq_one`: every order relation of the node
+  permutation holds on the group scheme.
+* {forward}`TauCeti.DynkinType.map_kostantToralPointsSubgroup_conj_scModuleDiagramEquiv`: the
+  lattice symmetry matrix of a diagram symmetry normalizes the algebra-valued points.
+* {forward}`TauCeti.DynkinType.kostantNumberedSymmetryMatrix_scModuleDiagramEquiv_pow_eq_one`: the
+  lattice symmetry matrix satisfies every order relation of the node permutation.
+* {forward}`TauCeti.DynkinType.scToralDiagramAutPoints`: conjugation on all algebra-valued points,
   with matrix formulas, value-ring naturality, composition, inverse and order laws, and
   root-subgroup and weight-torus action formulas. These point-level constructions do not require
   generation by root subgroups.
-* `TauCeti.DynkinType.scToralDiagramAutPointsHom`: the action on points bundled as a group
+* {forward}`TauCeti.DynkinType.scToralDiagramAutPointsHom`: the action on points bundled as a group
   homomorphism.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §§1.15–1.17.
 
-The descent uses `kostantToralNumberedSymmetryIso`; the representation and weight-component
-compatibility are supplied by the existing full-weight numbered-symmetry construction.
+The descent uses {name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralNumberedSymmetryIso`; the
+representation and weight-component compatibility are supplied by the existing full-weight
+numbered-symmetry construction.
 -/
 
 public section
@@ -67,9 +71,9 @@ attribute [local instance high] Algebra.toModule
 
 variable {t : DynkinType} (ht : t.Valid) {σ τ : Equiv.Perm (Fin t.rank)}
 
-/-- **The lattice symmetry matrix of a diagram symmetry normalizes the full-weight toral
-closure**: conjugation by the matrix of `scModuleDiagramEquiv` maps the algebra-valued points of
-the full-weight Kostant toral closure onto themselves. -/
+/-- *The lattice symmetry matrix of a diagram symmetry normalizes the full-weight toral closure*:
+conjugation by the matrix of {name}`scModuleDiagramEquiv` maps the algebra-valued points of the
+full-weight Kostant toral closure onto themselves. -/
 theorem map_kostantToralPointsSubgroup_conj_scModuleDiagramEquiv (hσ : σ ∈ t.diagramSymmetry)
     (A : Type v) [CommRing A] :
     (kostantToralPointsSubgroup (t.lieBasis ht).rootGenerator (t.lieBasis ht).h
@@ -97,7 +101,7 @@ theorem map_kostantToralPointsSubgroup_conj_scModuleDiagramEquiv (hσ : σ ∈ t
     (fun _ _ hxy => t.scWeight_apply_eq_of_repr_scModuleDiagramEquiv_ne_zero ht hσ hxy) A
 
 /-- The diagram automorphism on all points of the full-weight Kostant toral closure, given by
-conjugation by the scalar extension of `scModuleDiagramEquiv` on the lattice. -/
+conjugation by the scalar extension of {name}`scModuleDiagramEquiv` on the lattice. -/
 noncomputable def scToralDiagramAutPoints (hσ : σ ∈ t.diagramSymmetry)
     (A : Type v) [CommRing A] :
     MulAut (kostantToralPointsSubgroup (t.lieBasis ht).rootGenerator (t.lieBasis ht).h
@@ -311,7 +315,7 @@ noncomputable section
 variable {t : DynkinType} (ht : t.Valid) {σ τ : Equiv.Perm (Fin t.rank)}
 
 /-- The diagram automorphism of the integral toral closure in the full-weight representation.
-It descends the lattice automorphism `scModuleDiagramEquiv`, using preservation of weight
+It descends the lattice automorphism {name}`scModuleDiagramEquiv`, using preservation of weight
 components rather than a monomial action on the weight basis. -/
 def scToralDiagramAut (hσ : σ ∈ t.diagramSymmetry) :
     Aut (kostantToralGroupScheme (t.lieBasis ht).rootGenerator (t.lieBasis ht).h
@@ -370,8 +374,8 @@ theorem scToralDiagramAut_one :
     cases i <;> simp
   · simp
 
-/-- Diagram automorphisms of the integral toral closure form an action: the lift of `σ * τ`
-is the composite of the lifts of `τ` and `σ`. -/
+/-- Diagram automorphisms of the integral toral closure form an action: the lift of
+$`\sigma \cdot \tau` is the composite of the lifts of {lean}`τ` and {lean}`σ`. -/
 @[simp]
 theorem scToralDiagramAut_mul (hσ : σ ∈ t.diagramSymmetry) (hτ : τ ∈ t.diagramSymmetry) :
     t.scToralDiagramAut ht (t.diagramSymmetry.mul_mem hσ hτ) =

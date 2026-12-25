@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root-level exchange step
@@ -20,20 +23,20 @@ identification of Coxeter length with the number of inversions.
 
 ## Main results
 
-* `TauCeti.mem_inversions_mul_ofIdx_iff_not_mem` shows that the reflecting root toggles
+* {forward}`TauCeti.mem_inversions_mul_ofIdx_iff_not_mem` shows that the reflecting root toggles
   membership in the inversion set. It needs only that the root is positive, so it covers the
   reflection in an arbitrary positive root and not just a simple one.
-* `TauCeti.ncard_inversions_mul_ofIdx_of_notMem` and `TauCeti.ncard_inversions_mul_ofIdx_of_mem`
-  say in which direction the count moves: it goes up exactly when the defining simple root is not
-  already an inversion.
-* `TauCeti.ncard_inversions_mul_ofIdx` proves that the inversion count changes by one.
-* `TauCeti.ncard_inversions_mul_orthogonalProd`: right multiplication by the product of pairwise
-  orthogonal simple reflections, all of whose simple roots are inversions, lowers the count by the
-  number of factors.
+* {forward}`TauCeti.ncard_inversions_mul_ofIdx_of_notMem` and
+  {forward}`TauCeti.ncard_inversions_mul_ofIdx_of_mem` say in which direction the count moves: it
+  goes up exactly when the defining simple root is not already an inversion.
+* {forward}`TauCeti.ncard_inversions_mul_ofIdx` proves that the inversion count changes by one.
+* {forward}`TauCeti.ncard_inversions_mul_orthogonalProd`: right multiplication by the product of
+  pairwise orthogonal simple reflections, all of whose simple roots are inversions, lowers the count
+  by the number of factors.
 
 ## References
 
-The mathematical convention follows Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6.
+The mathematical convention follows Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6.
 -/
 
 public section
@@ -103,7 +106,7 @@ private lemma ncard_inversions_mul_ofIdx_sdiff {i : ι} (hi : i ∈ b.support) :
       (inversions P b w \ {i}).ncard :=
   Set.ncard_congr' (puncturedInversionsEquiv P w b hi)
 
-/-- Right multiplication by a simple reflection whose simple root is **not** yet an inversion
+/-- Right multiplication by a simple reflection whose simple root is *not* yet an inversion
 raises the number of inversions by one. -/
 theorem ncard_inversions_mul_ofIdx_of_notMem {i : ι} (hi : i ∈ b.support)
     (hiw : i ∉ inversions P b w) :
@@ -147,9 +150,9 @@ theorem ncard_inversions_mul_ofIdx {i : ι} (hi : i ∈ b.support) :
   · exact Or.inr (ncard_inversions_mul_ofIdx_of_mem P w b hi hiw)
   · exact Or.inl (ncard_inversions_mul_ofIdx_of_notMem P w b hi hiw)
 
-/-- Right multiplication by the product of the reflections in a set `s` of pairwise orthogonal
-simple roots, each of them an inversion, lowers the number of inversions by the size of `s`. Each
-factor fixes the other simple roots of `s`, so they stay inversions after each step. -/
+/-- Right multiplication by the product of the reflections in a set {lean}`s` of pairwise orthogonal
+simple roots, each of them an inversion, lowers the number of inversions by the size of {lean}`s`.
+Each factor fixes the other simple roots of {lean}`s`, so they stay inversions after each step. -/
 theorem ncard_inversions_mul_orthogonalProd {s : Finset ι}
     (hs : (s : Set ι).Pairwise P.IsOrthogonal) (hsub : s ⊆ b.support)
     (hsw : ∀ j ∈ s, j ∈ inversions P b w) :

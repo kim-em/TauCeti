@@ -10,44 +10,49 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.G2.Basic
 import TauCeti.LinearAlgebra.RootSystem.Finite.G2.RootString
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short–long root collection and element commutators in type G₂
 
-For roots α, β with the three-step string β, α + β, 2α + β, 3α + β, this file
-computes the integral coefficients of the four-factor Chevalley multiplication formula.
-The divisions by two and three are exact in ℤ, before passing to the value ring.
-The formulas on Kostant-stable lattices therefore include characteristics two and three.
-All four integer coefficients are units by `RootPairing.g2_short_long_coefficients_isUnit`,
-whose hypothesis on the table holds for `t.structureConstant ht` by
-`TauCeti.DynkinType.natAbs_structureConstant`.
+For roots α, β with the three-step string β, α + β, 2α + β, 3α + β, this file computes the integral
+coefficients of the four-factor Chevalley multiplication formula. The divisions by two and three are
+exact in ℤ, before passing to the value ring. The formulas on Kostant-stable lattices therefore
+include characteristics two and three. All four integer coefficients are units by
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Finite.G2.StructureConstants")}`RootPairing.g2_short_long_coefficients_isUnit`,
+whose hypothesis on the table holds for {name}`TauCeti.DynkinType.structureConstant` of $`t` and
+$`ht` by {name}`TauCeti.DynkinType.natAbs_structureConstant`.
 
-The short–long element commutator has factors in increasing root height at α + β, 2α + β,
-3α + β and 3α + 2β. Moving the long-root factor in the collection identity to the right
-changes its highest-root coefficient from b to 2b. The correction follows from the
-class-two relation for β and 3α + β and the Jacobi identity, using
-`commutatorElement_chevalleyRootSubgroup_of_lie_eq`. No faithfulness or weight-basis
-assumption is needed.
+The short–long element commutator has factors in increasing root height at α + β, 2α + β, 3α + β and
+3α + 2β. Moving the long-root factor in the collection identity to the right changes its
+highest-root coefficient from b to 2b. The correction follows from the class-two relation for β and
+3α + β and the Jacobi identity, using
+{name (full := TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_lie_eq)}`commutatorElement_chevalleyRootSubgroup_of_lie_eq`.
+No faithfulness or weight-basis assumption is needed.
 
 The long–short element commutator follows from
-`chevalleyRootSubgroup_mul_of_g2_short_long` at the negative long-root parameter.
-For a short root `α` and a long root `β`, its four factors are ordered by increasing total
-degree: `α + β`, `2α + β`, `3α + β`, `3α + 2β`. Their coefficients are `-c`, `-d`, `-a`, `b`
-in the collection formula's notation. The highest-root coefficient is `b`, rather than the
-`2b` appearing when the short-root element comes first; this distinction matters when
-collecting arbitrary root products in a fixed order. The four root equations specify the
-full G₂ string without additional bracket or nilpotence assumptions on nonsimple root vectors.
+{forward (full := TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_g2_short_long)}`chevalleyRootSubgroup_mul_of_g2_short_long`
+at the negative long-root parameter. For a short root $`\alpha` and a long root $`\beta`, its four
+factors are ordered by increasing total degree: $`\alpha + \beta`, $`2\alpha + \beta`,
+$`3\alpha + \beta`, $`3\alpha + 2\beta`. Their coefficients are $`-c`, $`-d`, $`-a`, $`b` in the
+collection formula's notation. The highest-root coefficient is $`b`, rather than the $`2b` appearing
+when the short-root element comes first; this distinction matters when collecting arbitrary root
+products in a fixed order. The four root equations specify the full G₂ string without additional
+bracket or nilpotence assumptions on nonsimple root vectors.
 
 The exponential argument follows
-`kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul`; here its bracket hypotheses are
-discharged from the numbered root datum rather than supplied by the caller.
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul)}`kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul`;
+here its bracket hypotheses are discharged from the numbered root datum rather than supplied by the
+caller.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2. The commutator convention here is
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2. The commutator convention here is
   x y x⁻¹ y⁻¹, not Carter's x⁻¹ y⁻¹ x y.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -158,8 +163,8 @@ private theorem three_step_highest_root {α β γ δ ε ζ : Fin t.numRoots}
   rw [hζ, hε, hδ, hγ]
   abel
 
-/-- In a three-step root string, `a * N β ε = b`, where `a` and `b` are the coefficients
-of 3α + β and 3α + 2β in the collection formula. All divisions in these coefficients
+/-- In a three-step root string, $`a \cdot N(\beta, \varepsilon) = b`, where $`a` and $`b` are the
+coefficients of 3α + β and 3α + 2β in the collection formula. All divisions in these coefficients
 are performed in ℤ. -/
 private theorem mul_structureConstant_three_step_eq {α β γ δ ε ζ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -208,7 +213,7 @@ private theorem mul_structureConstant_three_step_eq {α β γ δ ε ζ : Fin t.n
 /-- Three vanishing brackets among the root vectors of α and the G₂ string
 β, α + β, 2α + β, 3α + β, 3α + 2β, used when collecting root-subgroup factors.
 The brackets of β with 2α + β and 3α + 2β are given separately by
-`lie_chevalleySystem_three_step_eq_zero`, for every valid Dynkin type. -/
+{name}`lie_chevalleySystem_three_step_eq_zero`, for every valid Dynkin type. -/
 private theorem lie_chevalleySystem_g2_three_step_eq_zero (ht : G2.Valid)
     {α β γ δ ε ζ : Fin G2.numRoots}
     (hγ : (G2.simplyConnectedRootDatum ht).root γ =
@@ -348,10 +353,10 @@ theorem commutatorElement_chevalleyRootSubgroup_of_g2_short_long {α β γ δ ε
     (fun z => x γ ((c : A) * (u * v)) * x δ ((d : A) * (u ^ 2 * v)) *
       x ε ((a : A) * (u ^ 3 * v)) * z) hdouble
 
-/-- The long–short G₂ element commutator, with factors in increasing total degree in `α`, `β`.
-Here `α` is the short root, `β` is the long root, and the long-root element occurs first in the
-commutator. The integer highest-root coefficient is the collection coefficient `b`, not `2b`.
-All coefficients are computed before passage to the commutative value ring. -/
+/-- The long–short G₂ element commutator, with factors in increasing total degree in {lean}`α`,
+{lean}`β`. Here {lean}`α` is the short root, {lean}`β` is the long root, and the long-root element
+occurs first in the commutator. The integer highest-root coefficient is the collection coefficient
+$`b`, not $`2b`. All coefficients are computed before passage to the commutative value ring. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_g2_long_short
     {α β γ δ ε ζ : Fin G2.numRoots}
     (hγ : (G2.simplyConnectedRootDatum ht).root γ =

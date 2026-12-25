@@ -8,74 +8,83 @@ module
 public import TauCeti.LinearAlgebra.SesquilinearForm.Doubling.Siegel.Parabolic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.SkewAdjoint
 import TauCeti.Algebra.Star.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus character of the Siegel parabolic of a doubled hermitian space
 
-Let `E / F` be a quadratic étale algebra with involution `star` (formally: a commutative
-`F`-algebra whose `star` has fixed ring `F` and which has a unit `t` with `star t = -t`), and let
-`(V, h)` be a signed hermitian space over `E` of rank `n`. The Siegel parabolic `P = M N` of the
-doubled space `V ⊕ (-V)` (`LinearMap.siegelParabolic`) has unipotent radical the maps `n(X)` for
-the skew-adjoint endomorphisms `X` of `V`
-(`LinearMap.mem_siegelRadical_iff_exists_siegelUnipotentHom`), an `F`-vector space of dimension
-`n ^ 2` (`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`,
-`TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`).
-A Levi element `m(a, d)`, acting by `d` on the diagonal, with multiplier `c ∈ F`,
-`h (a x) (d y) = c h x y`, acts on it by conjugation, `m(a, d) n(X) m(a, d)⁻¹ = n(d X a⁻¹)`
-(`TauCeti.SignedHermitianSpace.siegelLeviConj`). More generally every `p ∈ P` normalizes `N`, and
-conjugation by `p` is an `F`-linear action `Ad(p)` on these coordinates
-(`TauCeti.SignedHermitianSpace.siegelRadicalConj`), which for `p = m(a, d) n(Z)` is
-`X ↦ d X a⁻¹`. The modulus character of `P` is the absolute value of the determinant of this
-action (`TauCeti.SignedHermitianSpace.siegelModulus`), and this file computes the determinant:
+Let $`E / F` be a quadratic étale algebra with involution {name}`star` (formally: a commutative
+$`F`-algebra whose {name}`star` has fixed ring $`F` and which has a unit $`t` with
+{forward_lean}`star t = -t`), and let $`(V, h)` be a signed hermitian space over $`E` of rank $`n`.
+The Siegel parabolic $`P = M N` of the doubled space $`V \oplus (-V)`
+({name}`LinearMap.siegelParabolic`) has unipotent radical the maps $`n(X)` for the skew-adjoint
+endomorphisms $`X` of $`V` ({name}`LinearMap.mem_siegelRadical_iff_exists_siegelUnipotentHom`), an
+$`F`-vector space of dimension $`n^2` ({name}`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`,
+{name}`TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`). A Levi element $`m(a, d)`,
+acting by $`d` on the diagonal, with multiplier $`c \in F`, $`h(a(x), d(y)) = c \cdot h(x, y)`, acts
+on it by conjugation, $`m(a, d) n(X) m(a, d)^{-1} = n(d X a^{-1})`
+({forward}`TauCeti.SignedHermitianSpace.siegelLeviConj`). More generally every $`p \in P` normalizes
+$`N`, and conjugation by $`p` is an $`F`-linear action $`\operatorname{Ad}(p)` on these coordinates
+({forward}`TauCeti.SignedHermitianSpace.siegelRadicalConj`), which for $`p = m(a, d) n(Z)` is
+$`X \mapsto d X a^{-1}`. The modulus character of $`P` is the absolute value of the determinant of
+this action ({forward}`TauCeti.SignedHermitianSpace.siegelModulus`), and this file computes the
+determinant:
 
-`det_F (X ↦ d X a⁻¹) = c ^ (-n ^ 2) * N_{E/F}(det d) ^ n`
+$`\det_F (X \mapsto d X a^{-1}) = c^{-n^2} \cdot N_{E/F}(\det d)^n`
 
-(`TauCeti.SignedHermitianSpace.det_siegelLeviConj`). On the unitary group, `c = 1`, this is
-`N_{E/F}(det Δ(m)) ^ n` for the restriction `Δ` to the diagonal. Here maps compose as functions.
-With matrices acting on row vectors, as in Eischen–Harris–Li–Skinner, matrix products compose
-maps in the opposite order, matrix conjugation `n ↦ m n m⁻¹` is the action of `m⁻¹`, and the
-determinant becomes `c ^ (n ^ 2) * N_{E/F}(det d) ^ (-n)`
-(`TauCeti.SignedHermitianSpace.det_siegelLeviConj_symm`): this is
-`δ(m(B, λ)) = |λ|_F ^ (n ^ 2) |det B|_E ^ (-n)` before taking absolute values. Taking them,
-`δ(p) = |ν(p)|_F ^ (-n ^ 2) |det Δ(p)|_E ^ n` for the multiplier `ν(p)` and the restriction
-`Δ(p)` to the diagonal (`TauCeti.SignedHermitianSpace.siegelModulus_eq`); on the unitary group
-this is `δ_EHLS(p) = |det Δ(p)|_E ^ n`, which becomes `δ_EHLS⁻¹` in the row-vector convention.
+({forward}`TauCeti.SignedHermitianSpace.det_siegelLeviConj`). On the unitary group, $`c = 1`, this
+is $`N_{E/F}(\det \Delta(m))^n` for the restriction $`\Delta` to the diagonal. Here maps compose as
+functions. With matrices acting on row vectors, as in Eischen–Harris–Li–Skinner, matrix products
+compose maps in the opposite order, matrix conjugation $`n \mapsto m n m^{-1}` is the action of
+$`m^{-1}`, and the determinant becomes $`c^{n^2} \cdot N_{E/F}(\det d)^{-n}`
+({forward}`TauCeti.SignedHermitianSpace.det_siegelLeviConj_symm`): this is
+$`\delta(m(B, \lambda)) = |\lambda|_F^{n^2} |\det B|_E^{-n}` before taking absolute values. Taking
+them, $`\delta(p) = |\nu(p)|_F^{-n^2} |\det \Delta(p)|_E^n` for the multiplier $`\nu(p)` and the
+restriction $`\Delta(p)` to the diagonal ({forward}`TauCeti.SignedHermitianSpace.siegelModulus_eq`);
+on the unitary group this is $`\delta_{EHLS}(p) = |\det \Delta(p)|_E^n`, which becomes
+$`\delta_{EHLS}^{-1}` in the row-vector convention.
 
-The proof chooses a basis and passes to the coordinates `X ↦ U [X]`, where `U` is the Gram
-matrix of `h` rescaled to be hermitian. They identify the skew-adjoint endomorphisms with the
-skew-hermitian matrices (`TauCeti.SignedHermitianSpace.exists_skewAdjointSubmodule_equiv`) and the
-action with the scaled congruence `Y ↦ c⁻¹ C Y Cᴴ` for a matrix
-`C` with `det C = det d`, whose determinant is `Matrix.det_smul_skewAdjointConjugate`.
+The proof chooses a basis and passes to the coordinates $`X \mapsto U [X]`, where $`U` is the Gram
+matrix of $`h` rescaled to be hermitian. They identify the skew-adjoint endomorphisms with the
+skew-hermitian matrices ({name}`TauCeti.SignedHermitianSpace.exists_skewAdjointSubmodule_equiv`) and
+the action with the scaled congruence $`Y \mapsto c^{-1} C Y C^H` for a matrix $`C` with
+$`\det C = \det d`, whose determinant is {name}`Matrix.det_smul_skewAdjointConjugate`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.siegelLeviConj`: the action `X ↦ d X a⁻¹` of a Levi element
-  `m(a, d)` with multiplier `c` on the skew-adjoint endomorphisms
-  `TauCeti.SignedHermitianSpace.skewAdjointSubmodule`, the coordinates of the unipotent radical.
-* `TauCeti.SignedHermitianSpace.siegelRadicalConj`: the conjugation action of the Siegel
+* {forward}`TauCeti.SignedHermitianSpace.siegelLeviConj`: the action $`X \mapsto d X a^{-1}` of a
+  Levi element $`m(a, d)` with multiplier $`c` on the skew-adjoint endomorphisms
+  {name}`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`, the coordinates of the unipotent
+  radical.
+* {forward}`TauCeti.SignedHermitianSpace.siegelRadicalConj`: the conjugation action of the Siegel
   parabolic on these coordinates, as a monoid homomorphism.
-* `TauCeti.SignedHermitianSpace.siegelModulus`: the modulus character `p ↦ v (det Ad(p))` for a
-  multiplicative map `v`, such as the normalized absolute value of a local field.
+* {forward}`TauCeti.SignedHermitianSpace.siegelModulus`: the modulus character
+  $`p \mapsto v(\det \operatorname{Ad}(p))` for a multiplicative map $`v`, such as the normalized
+  absolute value of a local field.
 
 ## Main results
 
-* `TauCeti.SignedHermitianSpace.siegelUnipotentHom_siegelLeviConj`: this action is conjugation in
-  the Siegel parabolic.
-* `TauCeti.SignedHermitianSpace.det_siegelLeviConj`: its determinant is
-  `c ^ (-n ^ 2) * N_{E/F}(det d) ^ n`.
-* `TauCeti.SignedHermitianSpace.det_siegelLeviConj_symm`: the determinant of the action of the
-  inverse, `c ^ (n ^ 2) * N_{E/F}(det d) ^ (-n)`.
-* `TauCeti.SignedHermitianSpace.siegelUnipotentHom_siegelRadicalConj`: `p n(X) p⁻¹ = n(Ad(p) X)`.
-* `TauCeti.SignedHermitianSpace.det_siegelRadicalConj`: the determinant of `Ad(p)` is
-  `ν(p) ^ (-n ^ 2) * N_{E/F}(det Δ(p)) ^ n`.
-* `TauCeti.SignedHermitianSpace.siegelModulus_eq`, `TauCeti.SignedHermitianSpace.siegelModulus_inv`:
-  the modulus character in the function and the row-vector conventions.
-* `TauCeti.SignedHermitianSpace.siegelModulus_eq_of_snd_eq_one`: on the unitary group the modulus
-  character is `|det Δ(p)|_E ^ n`.
+* {forward}`TauCeti.SignedHermitianSpace.siegelUnipotentHom_siegelLeviConj`: this action is
+  conjugation in the Siegel parabolic.
+* {forward}`TauCeti.SignedHermitianSpace.det_siegelLeviConj`: its determinant is
+  $`c^{-n^2} \cdot N_{E/F}(\det d)^n`.
+* {forward}`TauCeti.SignedHermitianSpace.det_siegelLeviConj_symm`: the determinant of the action of
+  the inverse, $`c^{n^2} \cdot N_{E/F}(\det d)^{-n}`.
+* {forward}`TauCeti.SignedHermitianSpace.siegelUnipotentHom_siegelRadicalConj`:
+  $`p n(X) p^{-1} = n(\operatorname{Ad}(p) X)`.
+* {forward}`TauCeti.SignedHermitianSpace.det_siegelRadicalConj`: the determinant of
+  $`\operatorname{Ad}(p)` is $`\nu(p)^{-n^2} \cdot N_{E/F}(\det \Delta(p))^n`.
+* {forward}`TauCeti.SignedHermitianSpace.siegelModulus_eq`,
+  {forward}`TauCeti.SignedHermitianSpace.siegelModulus_inv`: the modulus character in the function
+  and the row-vector conventions.
+* {forward}`TauCeti.SignedHermitianSpace.siegelModulus_eq_of_snd_eq_one`: on the unitary group the
+  modulus character is $`|\det \Delta(p)|_E^n`.
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.1.1–4.1.2.
 * S. Gelbart, I. Piatetski-Shapiro and S. Rallis, *Explicit constructions of automorphic
   L-functions*, Lecture Notes in Math. 1254 (1987), Part A.
@@ -94,7 +103,8 @@ variable {F E V : Type*} [CommRing F] [StarMul F] [TrivialStar F] [CommRing E] [
   [IsScalarTower F E V] {ε : ℤˣ} (H : SignedHermitianSpace E V (starRingEnd E) ε)
 
 omit [Module F V] [IsScalarTower F E V] in
-/-- If `h (a x) (d y) = c h x y` for a scalar `c ∈ F`, then also `h (d x) (a y) = c h x y`. -/
+/-- If $`h(a(x), d(y)) = c \cdot h(x, y)` for a scalar $`c \in F`, then also
+$`h(d(x), a(y)) = c \cdot h(x, y)`. -/
 private theorem form_apply_apply_swap {a d : V ≃ₗ[E] V} {c : Fˣ}
     (h : ∀ x y, H.form (a x) (d y) = c • H.form x y) (x y : V) :
     H.form (d x) (a y) = c • H.form x y := by
@@ -103,19 +113,20 @@ private theorem form_apply_apply_swap {a d : V ≃ₗ[E] V} {c : Fˣ}
   simp [Units.smul_def, Algebra.smul_def, starRingEnd_apply, mul_left_comm]
 
 omit [Module F V] [IsScalarTower F E V] [StarMul F] [TrivialStar F] [StarModule F E] in
-/-- If `m(a, d)` has multiplier `c`, `h (a x) (d y) = c h x y`, then `m(a⁻¹, d⁻¹)` has
-multiplier `c⁻¹`. -/
+/-- If $`m(a, d)` has multiplier {lean}`c`, $`h(a(x), d(y)) = c \cdot h(x, y)`, then
+$`m(a^{-1}, d^{-1})` has multiplier $`c^{-1}`. -/
 theorem form_symm_apply_symm_apply {a d : V ≃ₗ[E] V} {c : Fˣ}
     (h : ∀ x y, H.form (a x) (d y) = c • H.form x y) (x y : V) :
     H.form (a.symm x) (d.symm y) = c⁻¹ • H.form x y := by
   conv_rhs => rw [← a.apply_symm_apply x, ← d.apply_symm_apply y, h, inv_smul_smul]
 
 variable (F) in
-/-- The conjugation action `X ↦ d X a⁻¹` of a Levi element `m(a, d)` of the Siegel parabolic of
-`V ⊕ (-V)` with multiplier `c ∈ F`, `h (a x) (d y) = c h x y`, on the skew-adjoint endomorphisms
-of `V`. These are the coordinates `X` of the unipotent radical `n(X)`, and
-`m(a, d) n(X) m(a, d)⁻¹ = n(d X a⁻¹)` (`siegelUnipotentHom_siegelLeviConj`), so this is the
-adjoint action of the Levi factor on the unipotent radical. -/
+/-- The conjugation action $`X \mapsto d X a^{-1}` of a Levi element $`m(a, d)` of the Siegel
+parabolic of $`V \oplus (-V)` with multiplier $`c \in F`, $`h(a(x), d(y)) = c \cdot h(x, y)`, on the
+skew-adjoint endomorphisms of {lean}`V`. These are the coordinates $`X` of the unipotent radical
+$`n(X)`, and $`m(a, d) n(X) m(a, d)^{-1} = n(d X a^{-1})`
+({forward}`siegelUnipotentHom_siegelLeviConj`), so this is the adjoint action of the Levi factor on
+the unipotent radical. -/
 def siegelLeviConj (a d : V ≃ₗ[E] V) (c : Fˣ) (h : ∀ x y, H.form (a x) (d y) = c • H.form x y) :
     H.skewAdjointSubmodule F →ₗ[F] H.skewAdjointSubmodule F :=
   (LinearMap.mulLeft F (d : Module.End E V) ∘ₗ
@@ -137,8 +148,8 @@ theorem coe_siegelLeviConj_apply (a d : V ≃ₗ[E] V) (c : Fˣ)
       (d : Module.End E V) ∘ₗ (X : Module.End E V) ∘ₗ (a.symm : Module.End E V) :=
   (rfl)
 
-/-- The action `siegelLeviConj` is conjugation in the Siegel parabolic:
-`m(a, d) n(X) m(a, d)⁻¹ = n(d X a⁻¹)`. -/
+/-- The action {name}`siegelLeviConj` is conjugation in the Siegel parabolic:
+$`m(a, d) n(X) m(a, d)^{-1} = n(d X a^{-1})`. -/
 theorem siegelUnipotentHom_siegelLeviConj [Invertible (2 : E)] (a d : V ≃ₗ[E] V) (c : Fˣ)
     (h : ∀ x y, H.form (a x) (d y) = c • H.form x y) (X : H.skewAdjointSubmodule F) :
     siegelUnipotentHom E V (.ofAdd (H.siegelLeviConj F a d c h X : Module.End E V)) =
@@ -156,7 +167,7 @@ variable {F E V : Type*} [Field F] [StarMul F] [TrivialStar F] [CommRing E] [Sta
   (H : SignedHermitianSpace E V (starRingEnd E) ε)
 
 omit [Module.Free E V] [Module.Finite E V] in
-/-- `det_siegelLeviConj` in a chosen basis. -/
+/-- {forward}`det_siegelLeviConj` in a chosen basis. -/
 private theorem det_siegelLeviConj_of_basis
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) {ι : Type*} [Fintype ι] (b : Basis ι E V)
@@ -195,11 +206,12 @@ private theorem det_siegelLeviConj_of_basis
   rw [hconj, LinearMap.det_conj, det_smul_skewAdjointConjugate hfix ht, det_units_conj,
     LinearMap.det_toMatrix]
 
-/-- **The determinant of the Levi action on the Siegel radical.** For a quadratic étale algebra
-`E / F` and a signed hermitian space `V` over `E` of rank `n`, the conjugation `X ↦ d X a⁻¹` of a
-Levi element `m(a, d)` with multiplier `c` on the skew-adjoint endomorphisms of `V` has
-`F`-determinant `c ^ (-n ^ 2) * N_{E/F}(det d) ^ n`. Its absolute value is the modulus character
-of the Siegel parabolic of `V ⊕ (-V)` at `m(a, d)`. -/
+/-- *The determinant of the Levi action on the Siegel radical.* For a quadratic étale algebra
+$`E / F` and a signed hermitian space {lean}`V` over {lean}`E` of rank $`n`, the conjugation
+$`X \mapsto d X a^{-1}` of a Levi element $`m(a, d)` with multiplier {lean}`c` on the skew-adjoint
+endomorphisms of {lean}`V` has {lean}`F`-determinant $`c^{-n^2} \cdot N_{E/F}(\det d)^n`. Its
+absolute value is the modulus character of the Siegel parabolic of $`V \oplus (-V)` at $`m(a, d)`.
+-/
 theorem det_siegelLeviConj (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E))
     {t : Eˣ} (ht : (t : E) ∈ skewAdjoint E) (a d : V ≃ₗ[E] V) (c : Fˣ)
     (h : ∀ x y, H.form (a x) (d y) = c • H.form x y) :
@@ -210,11 +222,12 @@ theorem det_siegelLeviConj (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.rang
   rw [Module.finrank_eq_card_chooseBasisIndex,
     H.det_siegelLeviConj_of_basis hfix ht (Module.Free.chooseBasis E V)]
 
-/-- **The modulus in the row-vector convention.** For matrices acting on row vectors, products
-compose maps in the opposite order, so the matrix conjugation `n ↦ m n m⁻¹` is
-`n ↦ m⁻¹ ∘ n ∘ m` on maps: the action of `m(a, d)⁻¹ = m(a⁻¹, d⁻¹)`, of multiplier `c⁻¹`, on the
-radical. Its `F`-determinant is `c ^ (n ^ 2) * N(det d)⁻¹ ^ n`, which is
-`δ(m(B, λ)) = |λ| ^ (n ^ 2) |det B|_E ^ (-n)` before absolute values. -/
+/-- *The modulus in the row-vector convention.* For matrices acting on row vectors, products compose
+maps in the opposite order, so the matrix conjugation $`n \mapsto m n m^{-1}` is
+$`n \mapsto m^{-1} \circ n \circ m` on maps: the action of $`m(a, d)^{-1} = m(a^{-1}, d^{-1})`, of
+multiplier $`c^{-1}`, on the radical. Its {lean}`F`-determinant is
+$`c^{n^2} \cdot N(\det d{)^{-1}}^n`, which is
+$`\delta(m(B, \lambda)) = |\lambda|^{n^2} |\det B|_E^{-n}` before absolute values. -/
 theorem det_siegelLeviConj_symm
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (a d : V ≃ₗ[E] V) (c : Fˣ)
@@ -238,9 +251,9 @@ variable {F E V : Type*} [CommRing F] [StarMul F] [TrivialStar F] [CommRing E] [
   [IsScalarTower F E V] [Invertible (2 : E)] {ε : ℤˣ}
   (H : SignedHermitianSpace E V (starRingEnd E) ε)
 
-/-- In the coordinates `p = m(a, d) n(Z)` of an element of the Siegel parabolic, conjugation by
-`p` acts on the unipotent radical through `siegelLeviConj`: as the `n(X)` commute,
-`p n(X) p⁻¹ = m(a, d) n(X) m(a, d)⁻¹`. -/
+/-- In the coordinates $`p = m(a, d) n(Z)` of an element of the Siegel parabolic, conjugation by
+{lean}`p` acts on the unipotent radical through {name}`siegelLeviConj`: as the $`n(X)` commute,
+$`p n(X) p^{-1} = m(a, d) n(X) m(a, d)^{-1}`. -/
 private theorem mul_siegelUnipotentHom_mul_inv_eq_siegelLeviConj
     (p : H.form.siegelParabolic F) {a d : V ≃ₗ[E] V} {Z : Module.End E V}
     (hp : siegelLeviHom E V (a, d) * siegelUnipotentHom E V (.ofAdd Z) =
@@ -260,7 +273,7 @@ private theorem mul_siegelUnipotentHom_mul_inv_eq_siegelLeviConj
   simp only [← hp, _root_.mul_inv_rev, mul_assoc]
 
 /-- An endomorphism of the coordinates of the unipotent radical is determined by the elements
-`n(L X)` of the radical. -/
+$`n(L X)` of the radical. -/
 private theorem ext_of_siegelUnipotentHom {L L' : Module.End F (H.skewAdjointSubmodule F)}
     (h : ∀ X : H.skewAdjointSubmodule F, siegelUnipotentHom E V (.ofAdd (L X : Module.End E V)) =
       siegelUnipotentHom E V (.ofAdd (L' X : Module.End E V))) :
@@ -280,11 +293,13 @@ private theorem exists_siegelRadicalConj (p : H.form.siegelParabolic F) :
     (H.mul_siegelUnipotentHom_mul_inv_eq_siegelLeviConj p hp h X).symm⟩
 
 variable (F) in
-/-- **The conjugation action of the Siegel parabolic on its unipotent radical.** An element `p`
-of the Siegel parabolic `P` of `V ⊕ (-V)` normalizes the unipotent radical `N`, the group of the
-`n(X)` for the skew-adjoint endomorphisms `X` of `V`, and acts on these coordinates `F`-linearly:
-`p n(X) p⁻¹ = n(Ad(p) X)` (`siegelUnipotentHom_siegelRadicalConj`). For `p = m(a, d) n(Z)` this
-is `X ↦ d X a⁻¹` (`siegelRadicalConj_eq_siegelLeviConj`). -/
+/-- *The conjugation action of the Siegel parabolic on its unipotent radical.* An element $`p` of
+the Siegel parabolic $`P` of $`V \oplus (-V)` normalizes the unipotent radical $`N`, the group of
+the $`n(X)` for the skew-adjoint endomorphisms $`X` of {lean}`V`, and acts on these coordinates
+{lean}`F`-linearly: $`p n(X) p^{-1} = n(\operatorname{Ad}(p) X)`
+({forward}`siegelUnipotentHom_siegelRadicalConj`). For $`p = m(a, d) n(Z)` this is
+$`X \mapsto d X a^{-1}` ({forward}`siegelRadicalConj_eq_siegelLeviConj`).
+-/
 noncomputable def siegelRadicalConj :
     H.form.siegelParabolic F →* Module.End F (H.skewAdjointSubmodule F) where
   toFun p := (H.exists_siegelRadicalConj p).choose
@@ -296,7 +311,8 @@ noncomputable def siegelRadicalConj :
       (H.exists_siegelRadicalConj p).choose_spec, (H.exists_siegelRadicalConj q).choose_spec]
     simp [mul_assoc]
 
-/-- The defining property of `siegelRadicalConj`: `p n(X) p⁻¹ = n(Ad(p) X)`. -/
+/-- The defining property of {name}`siegelRadicalConj`:
+$`p n(X) p^{-1} = n(\operatorname{Ad}(p) X)`. -/
 theorem siegelUnipotentHom_siegelRadicalConj (p : H.form.siegelParabolic F)
     (X : H.skewAdjointSubmodule F) :
     siegelUnipotentHom E V (.ofAdd (H.siegelRadicalConj F p X : Module.End E V)) =
@@ -305,7 +321,7 @@ theorem siegelUnipotentHom_siegelRadicalConj (p : H.form.siegelParabolic F)
           (p : ((V × V) ≃ₗ[E] V × V) × Fˣ).1⁻¹ :=
   (H.exists_siegelRadicalConj p).choose_spec X
 
-/-- `siegelRadicalConj` is characterized by its defining property. -/
+/-- {name}`siegelRadicalConj` is characterized by its defining property. -/
 theorem siegelRadicalConj_eq_iff (p : H.form.siegelParabolic F)
     (L : Module.End F (H.skewAdjointSubmodule F)) :
     H.siegelRadicalConj F p = L ↔ ∀ X : H.skewAdjointSubmodule F,
@@ -317,8 +333,8 @@ theorem siegelRadicalConj_eq_iff (p : H.form.siegelParabolic F)
   refine H.ext_of_siegelUnipotentHom fun X ↦ ?_
   rw [H.siegelUnipotentHom_siegelRadicalConj, h]
 
-/-- **The conjugation action in Levi coordinates.** For `p = m(a, d) n(Z)` in the Siegel parabolic,
-of multiplier `c`, conjugation by `p` acts on the radical as `X ↦ d X a⁻¹`. -/
+/-- *The conjugation action in Levi coordinates.* For $`p = m(a, d) n(Z)` in the Siegel parabolic,
+of multiplier $`c`, conjugation by {lean}`p` acts on the radical as $`X \mapsto d X a^{-1}`. -/
 theorem siegelRadicalConj_eq_siegelLeviConj (p : H.form.siegelParabolic F)
     {a d : V ≃ₗ[E] V} {Z : Module.End E V}
     (hp : siegelLeviHom E V (a, d) * siegelUnipotentHom E V (.ofAdd Z) =
@@ -340,11 +356,12 @@ theorem siegelRadicalConj_eq_one_of_mem_siegelRadical (p : H.form.siegelParaboli
 variable {G₀ : Type*} [MonoidWithZero G₀]
 
 variable (F) in
-/-- **The modulus character of the Siegel parabolic.** For a multiplicative map `v : F → G₀`,
-the character `p ↦ v (det_F Ad(p))` of the Siegel parabolic `P = M N` of `V ⊕ (-V)`, where
-`Ad(p)` is the conjugation action `siegelRadicalConj` of `p` on the unipotent radical `N`. For
-the normalized absolute value `v = |·|_F` of a local field `F` this is the modulus character
-`δ_P(p) = |det Ad(p)|_{Lie N}|_F` of `P`. -/
+/-- *The modulus character of the Siegel parabolic.* For a multiplicative map $`v : F \to G_0`, the
+character $`p \mapsto v(\det_F \operatorname{Ad}(p))` of the Siegel parabolic $`P = M N` of
+$`V \oplus (-V)`, where $`\operatorname{Ad}(p)` is the conjugation action {name}`siegelRadicalConj`
+of $`p` on the unipotent radical $`N`. For the normalized absolute value $`v = |\cdot|_F` of a local
+field {lean}`F` this is the modulus character
+$`\delta_P(p) = |\det \operatorname{Ad}(p)|_{\operatorname{Lie} N}|_F` of $`P`. -/
 noncomputable def siegelModulus (v : F →*₀ G₀) : H.form.siegelParabolic F →* G₀ :=
   (v : F →* G₀).comp (LinearMap.det.comp (H.siegelRadicalConj F))
 
@@ -369,10 +386,11 @@ variable {F E V : Type*} [Field F] [StarMul F] [TrivialStar F] [CommRing E] [Sta
   [IsScalarTower F E V] [Module.Free E V] [Module.Finite E V] [Invertible (2 : E)] {ε : ℤˣ}
   (H : SignedHermitianSpace E V (starRingEnd E) ε)
 
-/-- **The determinant of the conjugation action of the Siegel parabolic.** For a quadratic étale
-algebra `E / F` and a signed hermitian space `V` over `E` of rank `n`, an element `p` of the
-Siegel parabolic of `V ⊕ (-V)` with multiplier `ν(p)` and restriction `Δ(p)` to the diagonal acts
-on the unipotent radical with `F`-determinant `ν(p) ^ (-n ^ 2) * N_{E/F}(det Δ(p)) ^ n`. -/
+/-- *The determinant of the conjugation action of the Siegel parabolic.* For a quadratic étale
+algebra $`E / F` and a signed hermitian space {lean}`V` over {lean}`E` of rank $`n`, an element
+{lean}`p` of the Siegel parabolic of $`V \oplus (-V)` with multiplier $`\nu(p)` and restriction
+$`\Delta(p)` to the diagonal acts on the unipotent radical with {lean}`F`-determinant
+$`\nu(p)^{-n^2} \cdot N_{E/F}(\det \Delta(p))^n`. -/
 theorem det_siegelRadicalConj
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (p : H.form.siegelParabolic F) :
@@ -389,11 +407,11 @@ theorem det_siegelRadicalConj
   rw [H.siegelRadicalConj_eq_siegelLeviConj p hp h, det_siegelLeviConj H hfix ht,
     LinearMap.siegelDiagHom_eq_of_eq_siegelLeviHom_mul_siegelUnipotentHom p hp]
 
-/-- **The modulus character of the Siegel parabolic.** For a multiplicative `v : F → G₀`, such as
-the normalized absolute value of a local field, and with `|z|_E = v (N_{E/F} z)`, the modulus
-character of the Siegel parabolic of `V ⊕ (-V)`, `V` of rank `n`, is
-`δ(p) = v (ν(p)) ^ (-n ^ 2) * |det Δ(p)|_E ^ n` in terms of the multiplier `ν(p)` and the
-restriction `Δ(p)` to the diagonal. -/
+/-- *The modulus character of the Siegel parabolic.* For a multiplicative $`v : F \to G_0`, such as
+the normalized absolute value of a local field, and with $`|z|_E = v (N_{E/F} z)`, the modulus
+character of the Siegel parabolic of $`V \oplus (-V)`, {lean}`V` of rank $`n`, is
+$`\delta(p) = v(\nu(p))^{-n^2} \cdot |\det \Delta(p)|_E^n` in terms of the multiplier $`\nu(p)` and
+the restriction $`\Delta(p)` to the diagonal. -/
 theorem siegelModulus_eq {G₀ : Type*} [GroupWithZero G₀]
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (v : F →*₀ G₀) (p : H.form.siegelParabolic F) :
@@ -403,12 +421,12 @@ theorem siegelModulus_eq {G₀ : Type*} [GroupWithZero G₀]
           finrank E V := by
   rw [siegelModulus_apply, H.det_siegelRadicalConj hfix ht, map_mul, map_pow, map_pow, map_inv₀]
 
-/-- **The modulus character in the row-vector convention.** With matrices acting on row vectors,
-as in Eischen–Harris–Li–Skinner, matrix products compose maps in the opposite order, so the
-matrix group of `V ⊕ (-V)` is identified with the group of its automorphisms through
-`M ↦ p⁻¹`, where `p` is the map `x ↦ x M`. The element `m(B, λ)`, whose map `p` has
-multiplier `λ` and restriction `x ↦ x B` to the diagonal, thus has modulus
-`δ(p⁻¹) = v(λ) ^ (n ^ 2) * |det B|_E ^ (-n)`. -/
+/-- *The modulus character in the row-vector convention.* With matrices acting on row vectors, as in
+Eischen–Harris–Li–Skinner, matrix products compose maps in the opposite order, so the matrix group
+of $`V \oplus (-V)` is identified with the group of its automorphisms through $`M \mapsto p^{-1}`,
+where {lean}`p` is the map $`x \mapsto x M`. The element $`m(B, \lambda)`, whose map {lean}`p` has
+multiplier $`\lambda` and restriction $`x \mapsto x B` to the diagonal, thus has modulus
+$`\delta(p^{-1}) = v(\lambda)^{n^2} \cdot |\det B|_E^{-n}`. -/
 theorem siegelModulus_inv {G₀ : Type*} [GroupWithZero G₀]
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (v : F →*₀ G₀) (p : H.form.siegelParabolic F) :
@@ -419,10 +437,11 @@ theorem siegelModulus_inv {G₀ : Type*} [GroupWithZero G₀]
   rw [map_inv, H.siegelModulus_eq hfix ht, _root_.mul_inv_rev, inv_pow, inv_inv, inv_pow]
   exact (((Commute.all _ _).map v).pow_pow _ _).inv_left₀.eq
 
-/-- **The modulus character on the unitary group.** On the elements of the Siegel parabolic of
-multiplier `1`, the modulus character is `δ(p) = |det Δ(p)|_E ^ n`, the character
-`δ_EHLS` of Eischen–Harris–Li–Skinner. Their matrices act on row vectors, which replaces `p` by
-`p⁻¹` (`siegelModulus_inv`), so in their convention the modulus is `δ_EHLS⁻¹`. -/
+/-- *The modulus character on the unitary group.* On the elements of the Siegel parabolic of
+multiplier $`1`, the modulus character is $`\delta(p) = |\det \Delta(p)|_E^n`, the character
+$`\delta_{EHLS}` of Eischen–Harris–Li–Skinner. Their matrices act on row vectors, which replaces
+{lean}`p` by $`p^{-1}` ({name}`siegelModulus_inv`), so in their convention the modulus is
+$`\delta_{EHLS}^{-1}`. -/
 theorem siegelModulus_eq_of_snd_eq_one {G₀ : Type*} [GroupWithZero G₀]
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (v : F →*₀ G₀) (p : H.form.siegelParabolic F)

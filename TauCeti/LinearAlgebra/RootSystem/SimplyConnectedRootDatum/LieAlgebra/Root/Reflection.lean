@@ -7,28 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Weyl representatives at every root
 
 On a Kostant-stable lattice, Steinberg's word
-`n_α(s) = x_α(s) x_{-α}(-s⁻¹) x_α(s)` is defined for every numbered root and every
-unit of the coefficient ring. Its value at one acts on all root subgroups by the
-root reflection, with the sign of the pinned Chevalley system. These representatives
-supply the root-reflection action needed to construct the Weyl group from root words.
+$`n_{\alpha}(s) = x_{\alpha}(s) x_{-\alpha}(-s^{-1}) x_{\alpha}(s)` is defined for every numbered
+root and every unit of the coefficient ring. Its value at one acts on all root subgroups by the root
+reflection, with the sign of the pinned Chevalley system. These representatives supply the
+root-reflection action needed to construct the Weyl group from root words.
 
-The construction uses `chevalleyRootSubgroup` and the existing generic Kostant Weyl
-conjugation theorem. Integrality of divided powers at every root permits applying
-that theorem to the root generators alone; no additional lattice-stability assumption
-is imposed. The argument is the all-root version of
-`kostantWeylGL_conj_chevalleyRootSubgroup`, which concerns simple Weyl representatives.
-All statements hold over arbitrary commutative rings, including characteristics two
-and three and nonreduced rings.
+The construction uses
+{name (full := TauCeti.DynkinType.chevalleyRootSubgroup)}`chevalleyRootSubgroup` and the existing
+generic Kostant Weyl conjugation theorem. Integrality of divided powers at every root permits
+applying that theorem to the root generators alone; no additional lattice-stability assumption is
+imposed. The argument is the all-root version of
+{name (full := TauCeti.DynkinType.kostantWeylGL_conj_chevalleyRootSubgroup)}`kostantWeylGL_conj_chevalleyRootSubgroup`,
+which concerns simple Weyl representatives. All statements hold over arbitrary commutative rings,
+including characteristics two and three and nonreduced rings.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 3, Lemmas 19–20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section

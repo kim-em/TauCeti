@@ -7,65 +7,78 @@ module
 
 public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Alcove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extended affine Weyl group as a semidirect product, and intermediate lattices
 
-Let `P` be a root pairing with coweight space `N`, Weyl group `W` (acting on `N` through the
-coreflections), coroot lattice `Q∨ = P.corootSpan ℤ` and coweight lattice
-`P∨ = P.coweightLattice`. For a lattice `Y` with `Q∨ ⊆ Y ⊆ P∨`, the group
+Let $`P` be a root pairing with coweight space $`N`, Weyl group $`W` (acting on $`N` through the
+coreflections), coroot lattice $`Q\lor`, the {name}`RootPairing.corootSpan` of $`P` over
+$`\mathbb{Z}` and coweight lattice $`P\lor`, the {name}`RootPairing.coweightLattice` of $`P`. For a
+lattice $`Y` with $`Q\lor \subseteq Y \subseteq P\lor`, the group
 
-`W_Y = Y ⋊ W`
+$`W_Y = Y \rtimes W`
 
-of affine automorphisms of `N` (`RootPairing.latticeAffineWeylGroup`, in
-`TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Basic`) lies between the affine Weyl group
-`W_aff` and the extended affine Weyl group `W_ext`, and the class of the translation part modulo
-`Q∨` is a homomorphism `W_Y → Y / Q∨` with kernel `W_aff`
-(`RootPairing.ker_latticeAffineWeylGroupToQuotient`).
+of affine automorphisms of $`N` ({name}`RootPairing.latticeAffineWeylGroup`, in
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Basic`) lies between the affine Weyl
+group $`W_{\mathrm{aff}}` and the extended affine Weyl group $`W_{\mathrm{ext}}`, and the class of
+the translation part modulo $`Q\lor` is a homomorphism $`W_Y \to Y / Q\lor` with kernel
+$`W_{\mathrm{aff}}` ({name}`RootPairing.ker_latticeAffineWeylGroupToQuotient`).
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic pairing over a linearly
-ordered field, `A` its fundamental alcove and `Ω = Stab_{W_ext}(A)`. The stabilizer of `A` in `W_Y`
-is `Ω_Y = Ω ∩ W_Y` (`RootPairing.latticeFundamentalAlcoveStabilizer`), the elements of `Ω` whose
-translation part lies in `Y`; this definition and its elementary API only need a commutative ring
-with a preorder, like `Ω` itself. Since `W_aff` acts freely on the alcoves it meets `Ω_Y`
-trivially, and over an archimedean field it is transitive on the alcoves, so `W_Y = W_aff ⊔ Ω_Y`.
-As `W_ext` normalizes `W_aff`, multiplication is therefore an isomorphism
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic pairing over a linearly
+ordered field, $`A` its fundamental alcove and
+$`\Omega = \operatorname{Stab}_{W_{\mathrm{ext}}}(A)`. The stabilizer of $`A` in $`W_Y` is
+$`\Omega_Y = \Omega \cap W_Y` ({forward}`RootPairing.latticeFundamentalAlcoveStabilizer`), the
+elements of $`\Omega` whose translation part lies in $`Y`; this definition and its elementary API
+only need a commutative ring with a preorder, like $`\Omega` itself. Since $`W_{\mathrm{aff}}` acts
+freely on the alcoves it meets $`\Omega_Y` trivially, and over an archimedean field it is transitive
+on the alcoves, so $`W_Y = W_{\mathrm{aff}} \sqcup \Omega_Y`. As $`W_{\mathrm{ext}}` normalizes
+$`W_{\mathrm{aff}}`, multiplication is therefore an isomorphism
 
-`W_aff ⋊ Ω_Y ≃* W_Y`
+$`W_{\mathrm{aff}} \rtimes \Omega_Y \simeq_{*} W_Y`
 
-(`RootPairing.latticeAffineWeylGroupMulEquiv`), and `Ω_Y ≃* Y / Q∨` through the class of the
-translation part (`RootPairing.latticeFundamentalAlcoveStabilizerEquivQuotient`). The inverse of
-the semidirect-product isomorphism takes `f` to the pair `(f ω⁻¹, ω)`, where `ω` is the unique
-element of `Ω_Y` whose translation part is congruent to that of `f` modulo `Q∨`
-(`RootPairing.latticeAffineWeylGroupMulEquiv_symm_apply_right`). The case `Y = P∨` is the classical
-decomposition `W_ext ≃* W_aff ⋊ Ω` (`RootPairing.extendedAffineWeylGroupMulEquiv`). For `Y = Q∨` the
-group `Ω_Y` is trivial, and for `Y = P∨` it is `Ω`.
+({forward}`RootPairing.latticeAffineWeylGroupMulEquiv`), and $`\Omega_Y \simeq_{*} Y / Q\lor`
+through the class of the translation part
+({forward}`RootPairing.latticeFundamentalAlcoveStabilizerEquivQuotient`). The inverse of the
+semidirect-product isomorphism takes $`f` to the pair $`(f \omega^{-1}, \omega)`, where $`\omega` is
+the unique element of $`\Omega_Y` whose translation part is congruent to that of $`f` modulo
+$`Q\lor` ({forward}`RootPairing.latticeAffineWeylGroupMulEquiv_symm_apply_right`). The case
+$`Y = P\lor` is the classical decomposition
+$`W_{\mathrm{ext}} \simeq_{*} W_{\mathrm{aff}} \rtimes \Omega`
+({forward}`RootPairing.extendedAffineWeylGroupMulEquiv`). For $`Y = Q\lor` the group $`\Omega_Y` is
+trivial, and for $`Y = P\lor` it is $`\Omega`.
 
 ## Main definitions
 
-* `RootPairing.latticeFundamentalAlcoveStabilizer`: the stabilizer `Ω_Y` of the fundamental alcove
-  in `W_Y`.
-* `RootPairing.latticeFundamentalAlcoveStabilizerEquivQuotient`: **the isomorphism
-  `Ω_Y ≃* Y / Q∨`.**
-* `RootPairing.latticeAffineWeylGroupMulEquiv`: **the isomorphism `W_aff ⋊ Ω_Y ≃* W_Y`.**
-* `RootPairing.extendedAffineWeylGroupMulEquiv`: **the isomorphism `W_aff ⋊ Ω ≃* W_ext`.**
+* {forward}`RootPairing.latticeFundamentalAlcoveStabilizer`: the stabilizer $`\Omega_Y` of the
+  fundamental alcove in $`W_Y`.
+* {forward}`RootPairing.latticeFundamentalAlcoveStabilizerEquivQuotient`: *the isomorphism
+  $`\Omega_Y \simeq_{*} Y / Q\lor`.*
+* {forward}`RootPairing.latticeAffineWeylGroupMulEquiv`: *the isomorphism
+  $`W_{\mathrm{aff}} \rtimes \Omega_Y \simeq_{*} W_Y`.*
+* {forward}`RootPairing.extendedAffineWeylGroupMulEquiv`: *the isomorphism
+  $`W_{\mathrm{aff}} \rtimes \Omega \simeq_{*} W_{\mathrm{ext}}`.*
 
 ## Main results
 
-* `RootPairing.mem_latticeFundamentalAlcoveStabilizer`: membership in `Ω_Y`.
-* `RootPairing.affineWeylGroup_inf_fundamentalAlcoveStabilizer` and
-  `RootPairing.affineWeylGroup_inf_latticeFundamentalAlcoveStabilizer`: `W_aff ∩ Ω` and
-  `W_aff ∩ Ω_Y` are trivial.
-* `RootPairing.affineWeylGroup_sup_latticeFundamentalAlcoveStabilizer`: `W_aff ⊔ Ω_Y = W_Y`.
-* `RootPairing.latticeFundamentalAlcoveStabilizer_corootSpan` and
-  `RootPairing.latticeFundamentalAlcoveStabilizer_coweightLattice`: `Ω_{Q∨} = 1` and `Ω_{P∨} = Ω`.
+* {forward}`RootPairing.mem_latticeFundamentalAlcoveStabilizer`: membership in $`\Omega_Y`.
+* {forward}`RootPairing.affineWeylGroup_inf_fundamentalAlcoveStabilizer` and
+  {forward}`RootPairing.affineWeylGroup_inf_latticeFundamentalAlcoveStabilizer`:
+  $`W_{\mathrm{aff}} \cap \Omega` and $`W_{\mathrm{aff}} \cap \Omega_Y` are trivial.
+* {forward}`RootPairing.affineWeylGroup_sup_latticeFundamentalAlcoveStabilizer`:
+  $`W_{\mathrm{aff}} \sqcup \Omega_Y = W_Y`.
+* {forward}`RootPairing.latticeFundamentalAlcoveStabilizer_corootSpan` and
+  {forward}`RootPairing.latticeFundamentalAlcoveStabilizer_coweightLattice`: $`\Omega_{Q\lor} = 1`
+  and $`\Omega_{P\lor} = \Omega`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §2.3 (the group `Ω` and the
-  decomposition of the extended affine Weyl group as `W_a ⋊ Ω`).
-* A. Garnier, *Fundamental domains for extended affine Weyl groups*, 2020, Proposition 2.3.1
-  (the decomposition `W_Y = W_aff ⋊ Ω_Y` for an intermediate lattice `Y`).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §2.3 (the group $`\Omega` and
+  the decomposition of the extended affine Weyl group as $`W_a \rtimes \Omega`).
+* A. Garnier, _Fundamental domains for extended affine Weyl groups_, 2020, Proposition 2.3.1
+  (the decomposition $`W_Y = W_{\mathrm{aff}} \rtimes \Omega_Y` for an intermediate lattice $`Y`).
 -/
 
 public section
@@ -80,20 +93,21 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   [Module R N] {P : RootPairing ι R M N} (b : P.Base) [CharZero R] [Preorder R]
   [Finite ι] [Nonempty ι]
 
-/-! ### The stabilizer `Ω_Y` of the fundamental alcove in `W_Y` -/
+/-! ### The stabilizer $`\Omega_Y` of the fundamental alcove in $`W_Y` -/
 
 section Lattice
 
 variable {Y : Submodule ℤ N} (hQ : P.corootSpan ℤ ≤ Y) (hP : Y ≤ P.coweightLattice)
 
 variable (P Y) in
-/-- The **stabilizer `Ω_Y` of the fundamental alcove** in the group `W_Y = Y ⋊ W` of a lattice
-`Q∨ ⊆ Y ⊆ P∨`: the elements of `W_Y` stabilizing the fundamental alcove of the base `b`, that is,
-`Ω ∩ W_Y`. -/
+/-- The *stabilizer $`\Omega_Y` of the fundamental alcove* in the group $`W_Y = Y \rtimes W` of a
+lattice $`Q\lor \subseteq Y \subseteq P\lor`: the elements of $`W_Y` stabilizing the fundamental
+alcove of the base {lean}`b`, that is, $`\Omega \cap W_Y`. -/
 def latticeFundamentalAlcoveStabilizer : Subgroup (N ≃ᵃ[R] N) :=
   P.fundamentalAlcoveStabilizer b ⊓ P.latticeAffineWeylGroup Y hQ hP
 
-/-- An element lies in `Ω_Y` exactly when it lies in `Ω` and its translation part lies in `Y`. -/
+/-- An element lies in $`\Omega_Y` exactly when it lies in $`\Omega` and its translation part lies
+in {lean}`Y`. -/
 @[simp]
 theorem mem_latticeFundamentalAlcoveStabilizer {f : N ≃ᵃ[R] N} :
     f ∈ P.latticeFundamentalAlcoveStabilizer b Y hQ hP ↔
@@ -103,12 +117,12 @@ theorem mem_latticeFundamentalAlcoveStabilizer {f : N ≃ᵃ[R] N} :
     (P.mem_extendedAffineWeylGroup_iff.1 (P.fundamentalAlcoveStabilizer_le_extendedAffineWeylGroup
       b hf)).1
 
-/-- `Ω_Y` is a subgroup of `Ω`. -/
+/-- $`\Omega_Y` is a subgroup of $`\Omega`. -/
 theorem latticeFundamentalAlcoveStabilizer_le_fundamentalAlcoveStabilizer :
     P.latticeFundamentalAlcoveStabilizer b Y hQ hP ≤ P.fundamentalAlcoveStabilizer b :=
   inf_le_left
 
-/-- `Ω_Y` is a subgroup of `W_Y`. -/
+/-- $`\Omega_Y` is a subgroup of $`W_Y`. -/
 theorem latticeFundamentalAlcoveStabilizer_le_latticeAffineWeylGroup :
     P.latticeFundamentalAlcoveStabilizer b Y hQ hP ≤ P.latticeAffineWeylGroup Y hQ hP :=
   inf_le_right
@@ -126,7 +140,7 @@ theorem inclusion_inclusion_latticeFundamentalAlcoveStabilizer
   apply Subtype.ext
   simp
 
-/-- `Ω_Y` normalizes the affine Weyl group, since `W_aff` is normal in `W_Y`. -/
+/-- $`\Omega_Y` normalizes the affine Weyl group, since $`W_{\mathrm{aff}}` is normal in $`W_Y`. -/
 theorem latticeFundamentalAlcoveStabilizer_le_normalizer_affineWeylGroup :
     P.latticeFundamentalAlcoveStabilizer b Y hQ hP ≤
       Subgroup.normalizer (P.affineWeylGroup : Set (N ≃ᵃ[R] N)) :=
@@ -134,9 +148,9 @@ theorem latticeFundamentalAlcoveStabilizer_le_normalizer_affineWeylGroup :
     (Subgroup.le_normalizer_of_normal_subgroupOf
       (P.affineWeylGroup_le_latticeAffineWeylGroup hQ hP))
 
-/-- The homomorphism from `Ω_Y` to `Y / Q∨` taking an element to the class of its translation part
-`ω 0` modulo the coroot lattice: the restriction of `RootPairing.latticeAffineWeylGroupToQuotient`
-to `Ω_Y`. -/
+/-- The homomorphism from $`\Omega_Y` to $`Y / Q\lor` taking an element to the class of its
+translation part $`\omega 0` modulo the coroot lattice: the restriction of
+{name}`RootPairing.latticeAffineWeylGroupToQuotient` to $`\Omega_Y`. -/
 def latticeFundamentalAlcoveStabilizerToQuotient :
     P.latticeFundamentalAlcoveStabilizer b Y hQ hP →*
       Multiplicative (Y ⧸ (P.corootSpan ℤ).comap Y.subtype) :=
@@ -155,7 +169,7 @@ end Lattice
 
 variable [P.IsCrystallographic]
 
-/-- The stabilizer `Ω` of the fundamental alcove normalizes the affine Weyl group. -/
+/-- The stabilizer $`\Omega` of the fundamental alcove normalizes the affine Weyl group. -/
 theorem fundamentalAlcoveStabilizer_le_normalizer_affineWeylGroup :
     P.fundamentalAlcoveStabilizer b ≤
       Subgroup.normalizer (P.affineWeylGroup : Set (N ≃ᵃ[R] N)) :=
@@ -166,7 +180,8 @@ section Lattice
 
 variable {Y : Submodule ℤ N} (hQ : P.corootSpan ℤ ≤ Y) (hP : Y ≤ P.coweightLattice)
 
-/-- For the coweight lattice, `Ω_{P∨}` is the stabilizer `Ω` of the fundamental alcove. -/
+/-- For the coweight lattice, $`\Omega_{P\lor}` is the stabilizer $`\Omega` of the fundamental
+alcove. -/
 theorem latticeFundamentalAlcoveStabilizer_coweightLattice :
     P.latticeFundamentalAlcoveStabilizer b P.coweightLattice P.corootSpan_le_coweightLattice
       le_rfl = P.fundamentalAlcoveStabilizer b :=
@@ -184,7 +199,8 @@ variable {ι R M N : Type*} [Field R] [AddCommGroup M] [Module R M] [AddCommGrou
   {P : RootPairing ι R M N} (b : P.Base) [LinearOrder R] [IsStrictOrderedRing R]
   [Finite ι] [Nonempty ι] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
 
-/-- **`W_aff ∩ Ω` is trivial**: the affine Weyl group acts freely on the alcoves. -/
+/-- *$`W_{\mathrm{aff}} \cap \Omega` is trivial*: the affine Weyl group acts freely on the alcoves.
+-/
 theorem affineWeylGroup_inf_fundamentalAlcoveStabilizer :
     P.affineWeylGroup ⊓ P.fundamentalAlcoveStabilizer b = ⊥ :=
   disjoint_iff.1 <| Subgroup.subgroupOf_eq_bot.1 <|
@@ -194,22 +210,22 @@ section Lattice
 
 variable {Y : Submodule ℤ N} (hQ : P.corootSpan ℤ ≤ Y) (hP : Y ≤ P.coweightLattice)
 
-/-- **`W_aff ∩ Ω_Y` is trivial.** -/
+/-- *$`W_{\mathrm{aff}} \cap \Omega_Y` is trivial.* -/
 theorem affineWeylGroup_inf_latticeFundamentalAlcoveStabilizer :
     P.affineWeylGroup ⊓ P.latticeFundamentalAlcoveStabilizer b Y hQ hP = ⊥ :=
   eq_bot_mono (inf_le_inf_left _
     (latticeFundamentalAlcoveStabilizer_le_fundamentalAlcoveStabilizer b hQ hP))
     (affineWeylGroup_inf_fundamentalAlcoveStabilizer b)
 
-/-- For the coroot lattice, `Ω_{Q∨}` is trivial. -/
+/-- For the coroot lattice, $`\Omega_{Q\lor}` is trivial. -/
 theorem latticeFundamentalAlcoveStabilizer_corootSpan :
     P.latticeFundamentalAlcoveStabilizer b (P.corootSpan ℤ) le_rfl
       P.corootSpan_le_coweightLattice = ⊥ := by
   rw [latticeFundamentalAlcoveStabilizer, latticeAffineWeylGroup_corootSpan, inf_comm,
     affineWeylGroup_inf_fundamentalAlcoveStabilizer]
 
-/-- **The homomorphism `Ω_Y → Y / Q∨` is injective**: its kernel lies in `W_aff ∩ Ω_Y`, which is
-trivial. -/
+/-- *The homomorphism $`\Omega_Y \to Y / Q\lor` is injective*: its kernel lies in
+$`W_{\mathrm{aff}} \cap \Omega_Y`, which is trivial. -/
 theorem latticeFundamentalAlcoveStabilizerToQuotient_injective :
     Injective (latticeFundamentalAlcoveStabilizerToQuotient b hQ hP) := by
   refine (injective_iff_map_eq_one _).2 fun ω hω ↦ Subtype.ext ?_
@@ -225,12 +241,13 @@ end Lattice
 
 variable [Archimedean R]
 
-/-! ### `W_ext = W_aff ⋊ Ω` -/
+/-! ### $`W_{\mathrm{ext}} = W_{\mathrm{aff}} \rtimes \Omega` -/
 
 variable (P) in
-/-- **The extended affine Weyl group is the semidirect product `W_aff ⋊ Ω`** of the affine Weyl
-group and the stabilizer of the fundamental alcove, which acts on `W_aff` by conjugation; the
-isomorphism is multiplication `(g, ω) ↦ g ω`. -/
+/-- *The extended affine Weyl group is the semidirect product $`W_{\mathrm{aff}} \rtimes \Omega`* of
+the affine Weyl group and the stabilizer of the fundamental alcove, which acts on
+$`W_{\mathrm{aff}}` by conjugation; the isomorphism is multiplication
+$`(g, \omega) \mapsto g \omega`. -/
 noncomputable def extendedAffineWeylGroupMulEquiv :
     P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
       (Subgroup.inclusion (fundamentalAlcoveStabilizer_le_normalizer_affineWeylGroup b))]
@@ -261,9 +278,10 @@ theorem inclusion_fundamentalAlcoveStabilizer_eq_mulEquiv_inr
   apply Subtype.ext
   simp
 
-/-- **The inverse of `W_aff ⋊ Ω ≃* W_ext`**: its `Ω`-component is the element of `Ω` whose
-translation part is congruent to that of `f` modulo `Q∨`, and the `W_aff`-component is then
-determined by `g ω = f`. -/
+/-- *The inverse of $`W_{\mathrm{aff}} \rtimes \Omega \simeq_{*} W_{\mathrm{ext}}`*: its
+$`\Omega`-component is the element of $`\Omega` whose translation part is congruent to that of
+{lean}`f` modulo $`Q\lor`, and the $`W_{\mathrm{aff}}`-component is then determined by
+$`g \omega = f`. -/
 theorem extendedAffineWeylGroupMulEquiv_symm_apply_right (f : P.extendedAffineWeylGroup) :
     ((P.extendedAffineWeylGroupMulEquiv b).symm f).right =
       (P.fundamentalAlcoveStabilizerEquivQuotient b).symm
@@ -283,22 +301,23 @@ theorem extendedAffineWeylGroupMulEquiv_symm_apply_right (f : P.extendedAffineWe
   rw [hf, map_mul, hleft, one_mul, fundamentalAlcoveStabilizerToQuotient_apply,
     extendedAffineWeylGroupToQuotient_apply]
 
-/-- The `W_aff`-component of the inverse of `W_aff ⋊ Ω ≃* W_ext` at `f` is `f ω⁻¹`, where `ω` is
-its `Ω`-component. -/
+/-- The $`W_{\mathrm{aff}}`-component of the inverse of
+$`W_{\mathrm{aff}} \rtimes \Omega \simeq_{*} W_{\mathrm{ext}}` at {lean}`f` is $`f \omega^{-1}`,
+where $`\omega` is its $`\Omega`-component. -/
 theorem coe_extendedAffineWeylGroupMulEquiv_symm_apply_left (f : P.extendedAffineWeylGroup) :
     (((P.extendedAffineWeylGroupMulEquiv b).symm f).left : N ≃ᵃ[R] N) =
       f * (((P.extendedAffineWeylGroupMulEquiv b).symm f).right : N ≃ᵃ[R] N)⁻¹ := by
   rw [eq_mul_inv_iff_mul_eq, ← coe_extendedAffineWeylGroupMulEquiv_apply,
     MulEquiv.apply_symm_apply]
 
-/-! ### `W_Y = W_aff ⋊ Ω_Y` and `Ω_Y ≃ Y / Q∨` -/
+/-! ### $`W_Y = W_{\mathrm{aff}} \rtimes \Omega_Y` and $`\Omega_Y \simeq Y / Q\lor` -/
 
 section Lattice
 
 variable {Y : Submodule ℤ N} (hQ : P.corootSpan ℤ ≤ Y) (hP : Y ≤ P.coweightLattice)
 
-/-- **`W_aff ⊔ Ω_Y = W_Y`**: the affine Weyl group is transitive on the alcoves, so it carries the
-alcove `f(A)` back to `A` for every `f ∈ W_Y`. -/
+/-- *$`W_{\mathrm{aff}} \sqcup \Omega_Y = W_Y`*: the affine Weyl group is transitive on the alcoves,
+so it carries the alcove $`f(A)` back to $`A` for every $`f \in W_Y`. -/
 theorem affineWeylGroup_sup_latticeFundamentalAlcoveStabilizer :
     P.affineWeylGroup ⊔ P.latticeFundamentalAlcoveStabilizer b Y hQ hP =
       P.latticeAffineWeylGroup Y hQ hP := by
@@ -310,8 +329,9 @@ theorem affineWeylGroup_sup_latticeFundamentalAlcoveStabilizer :
     ⟨hgf, mul_mem (P.affineWeylGroup_le_latticeAffineWeylGroup hQ hP hg) hf⟩
   simpa using mul_mem (Subgroup.mem_sup_left (inv_mem hg)) (Subgroup.mem_sup_right hgf')
 
-/-- **The homomorphism `Ω_Y → Y / Q∨` is onto**: every `y ∈ Y` is congruent modulo `Q∨` to the
-translation part of an element of `Ω`, and that translation part then lies in `Y`. -/
+/-- *The homomorphism $`\Omega_Y \to Y / Q\lor` is onto*: every $`y \in Y` is congruent modulo
+$`Q\lor` to the translation part of an element of $`\Omega`, and that translation part then lies in
+{lean}`Y`. -/
 theorem latticeFundamentalAlcoveStabilizerToQuotient_surjective :
     Surjective (latticeFundamentalAlcoveStabilizerToQuotient b hQ hP) := by
   intro q
@@ -325,8 +345,8 @@ theorem latticeFundamentalAlcoveStabilizerToQuotient_surjective :
   exact hωy
 
 variable (P Y) in
-/-- **`Ω_Y ≃ Y / Q∨`.** The stabilizer of the fundamental alcove in `W_Y` is isomorphic to the
-quotient of `Y` by the coroot lattice, through the class of the translation part. -/
+/-- *$`\Omega_Y \simeq Y / Q\lor`.* The stabilizer of the fundamental alcove in $`W_Y` is isomorphic
+to the quotient of {lean}`Y` by the coroot lattice, through the class of the translation part. -/
 noncomputable def latticeFundamentalAlcoveStabilizerEquivQuotient :
     P.latticeFundamentalAlcoveStabilizer b Y hQ hP ≃*
       Multiplicative (Y ⧸ (P.corootSpan ℤ).comap Y.subtype) :=
@@ -342,9 +362,9 @@ lemma latticeFundamentalAlcoveStabilizerEquivQuotient_apply
   (rfl)
 
 variable (P Y) in
-/-- **`W_Y` is the semidirect product `W_aff ⋊ Ω_Y`** of the affine Weyl group and the stabilizer
-of the fundamental alcove in `W_Y`, which acts on `W_aff` by conjugation; the isomorphism is
-multiplication `(g, ω) ↦ g ω`. -/
+/-- *$`W_Y` is the semidirect product $`W_{\mathrm{aff}} \rtimes \Omega_Y`* of the affine Weyl group
+and the stabilizer of the fundamental alcove in $`W_Y`, which acts on $`W_{\mathrm{aff}}` by
+conjugation; the isomorphism is multiplication $`(g, \omega) \mapsto g \omega`. -/
 noncomputable def latticeAffineWeylGroupMulEquiv :
     P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
       (Subgroup.inclusion
@@ -379,9 +399,9 @@ theorem inclusion_latticeAffineWeylGroupMulEquiv
   apply Subtype.ext
   simp
 
-/-- **The inverse of `W_aff ⋊ Ω_Y ≃* W_Y`**: its `Ω_Y`-component is the element of `Ω_Y` whose
-translation part is congruent to that of `f` modulo `Q∨`, and the `W_aff`-component is then
-determined by `g ω = f`. -/
+/-- *The inverse of $`W_{\mathrm{aff}} \rtimes \Omega_Y \simeq_{*} W_Y`*: its $`\Omega_Y`-component
+is the element of $`\Omega_Y` whose translation part is congruent to that of {lean}`f` modulo
+$`Q\lor`, and the $`W_{\mathrm{aff}}`-component is then determined by $`g \omega = f`. -/
 theorem latticeAffineWeylGroupMulEquiv_symm_apply_right (f : P.latticeAffineWeylGroup Y hQ hP) :
     ((P.latticeAffineWeylGroupMulEquiv b Y hQ hP).symm f).right =
       (P.latticeFundamentalAlcoveStabilizerEquivQuotient b Y hQ hP).symm
@@ -403,8 +423,9 @@ theorem latticeAffineWeylGroupMulEquiv_symm_apply_right (f : P.latticeAffineWeyl
   simp only [latticeFundamentalAlcoveStabilizerToQuotient_apply,
     latticeAffineWeylGroupToQuotient_apply, Subgroup.coe_inclusion]
 
-/-- The `W_aff`-component of the inverse of `W_aff ⋊ Ω_Y ≃* W_Y` at `f` is `f ω⁻¹`, where `ω` is
-its `Ω_Y`-component. -/
+/-- The $`W_{\mathrm{aff}}`-component of the inverse of
+$`W_{\mathrm{aff}} \rtimes \Omega_Y \simeq_{*} W_Y` at {lean}`f` is $`f \omega^{-1}`, where
+$`\omega` is its $`\Omega_Y`-component. -/
 theorem coe_latticeAffineWeylGroupMulEquiv_symm_apply_left (f : P.latticeAffineWeylGroup Y hQ hP) :
     (((P.latticeAffineWeylGroupMulEquiv b Y hQ hP).symm f).left : N ≃ᵃ[R] N) =
       f * (((P.latticeAffineWeylGroupMulEquiv b Y hQ hP).symm f).right : N ≃ᵃ[R] N)⁻¹ := by

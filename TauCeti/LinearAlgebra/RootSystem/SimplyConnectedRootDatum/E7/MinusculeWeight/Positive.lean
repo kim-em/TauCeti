@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Raising paths in the E7 minuscule weight diagram
 
@@ -18,7 +20,7 @@ exactly when the difference of its endpoints lies in the integral positive root 
 empty path accounts for equal endpoints.
 
 The proof uses the reflection-invariant root form and the existing weight table: all minuscule
-weights have the same length, so `RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum` builds
+weights have the same length, so {name}`RootPairing.InvariantForm.reflTransGen_of_sub_eq_sum` builds
 a raising path from the lower endpoint, by induction on the simple-root coefficients.
 Positivity is used only on a nonzero difference in the root lattice; the roots need not span the
 full fundamental-weight lattice over the integers.

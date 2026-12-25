@@ -7,77 +7,83 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Chamber
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The longest element of a finite Weyl group
 
 A finite Weyl group contains exactly one element sending every positive root to a negative root:
-the longest element `w₀`. This file constructs it, proves it unique, and records its three
+the longest element $`w_0`. This file constructs it, proves it unique, and records its three
 defining properties, namely that its inversion set is all of the positive roots, that it maximizes
 the number of inversions, and that it is an involution.
 
-The construction is the maximization argument. The Weyl group is finite, so some `w` has as many
-inversions as possible. If a simple root `αᵢ` were not an inversion of `w`, then `w sᵢ` would have
-one inversion more, so every simple root is an inversion of `w`; and a Weyl-group element sending
-every simple root to a negative root sends every positive root to a negative root, because a
-positive root is a sum of simple roots and heights add. Uniqueness is the observation that if `v`
-and `w` both reverse all the signs then `v⁻¹ w` preserves them, so it has no inversions and is the
-identity.
+The construction is the maximization argument. The Weyl group is finite, so some $`w` has as many
+inversions as possible. If a simple root $`\alpha_i` were not an inversion of $`w`, then $`w s_i`
+would have one inversion more, so every simple root is an inversion of $`w`; and a Weyl-group
+element sending every simple root to a negative root sends every positive root to a negative root,
+because a positive root is a sum of simple roots and heights add. Uniqueness is the observation that
+if $`v` and $`w` both reverse all the signs then $`v^{-1} w` preserves them, so it has no inversions
+and is the identity.
 
 Since the number of inversions of a Weyl-group element is its Coxeter length, the statements below
-are the usual ones about `w₀`: it is the unique element of maximal length, that length is the
-number of positive roots, and `w₀² = 1`. To work directly with root combinatorics, length is
-spelled throughout as `(inversions P b w).ncard`.
+are the usual ones about $`w_0`: it is the unique element of maximal length, that length is the
+number of positive roots, and $`w_0^2 = 1`. To work directly with root combinatorics, length is
+spelled throughout as the {name}`Set.ncard` of {forward}`TauCeti.inversions` $`P`, $`b`, $`w`.
 
 ## Main definitions
 
-* `TauCeti.longestElement` is the longest element `w₀` of the Weyl group of a finite
+* {forward}`TauCeti.longestElement` is the longest element $`w_0` of the Weyl group of a finite
   crystallographic reduced root pairing with a base. The roots need not span the weight space.
 
 ## Main results
 
-* `TauCeti.exists_inversions_eq_posRoots_of_finite_weylGroup` and
-  `TauCeti.eq_of_inversions_eq_posRoots`: exactly one Weyl-group element inverts every positive
-  root.
-* `TauCeti.inversions_longestElement` and `TauCeti.image_weylGroupToPerm_longestElement_posRoots`:
-  `w₀` exchanges the positive and the negative roots.
-* `TauCeti.ncard_inversions_le_ncard_inversions_longestElement` and
-  `TauCeti.eq_longestElement_iff_ncard_inversions`: `w₀` is the unique element of maximal length,
-  and that length is the number of positive roots.
-* `TauCeti.isLeast_ncard_posRoots_longestElement`: `|Φ⁺|` simple reflections spell `w₀`, and no
-  fewer do.
-* `TauCeti.longestElement_inv`, `TauCeti.longestElement_sq` and
-  `TauCeti.longestElement_mul_longestElement`: `w₀` is an involution.
-* `TauCeti.inversions_longestElement_mul`: `w₀ w` inverts exactly the positive roots that `w`
-  keeps positive; consequently `ℓ(w₀ w) = ℓ(w w₀) = ℓ(w₀) - ℓ(w)`
-  (`TauCeti.ncard_inversions_longestElement_mul_add_ncard_inversions` and
-  `TauCeti.ncard_inversions_mul_longestElement_add_ncard_inversions`).
-* `TauCeti.posRoots_sdiff_inversions_inv_mul_longestElement`: the positive roots `β` with
-  `w⁻¹ β` negative are the positive roots `β` with `(w w₀)⁻¹ β` positive.
-* `TauCeti.longestElement_smul_dominantChamber` and
-  `TauCeti.longestElement_smul_openDominantChamber`: `w₀` carries the dominant chamber, and its
-  interior, onto its negative, the antidominant chamber.
-* `TauCeti.toLinearMap_smul_longestElement_le_iff`: if `μ - ν` is a combination of the simple
-  coroots with strictly positive coefficients and `λ` is dominant, then `⟨w₀ λ, ν⟩ ≤ ⟨w₀ λ, μ⟩`
-  exactly when every simple coroot kills `λ`. This is the root-datum step of the Hodge–Newton
-  positivity argument of Gleason, Lim and Xu; there `ν` is a Newton point, `μ` a Galois average of
-  a Hodge cocharacter, and the conclusion is the root-datum input to showing that the derived
-  group acts trivially on a vector of highest weight `λ`.
+* {forward}`TauCeti.exists_inversions_eq_posRoots_of_finite_weylGroup` and
+  {forward}`TauCeti.eq_of_inversions_eq_posRoots`: exactly one Weyl-group element inverts every
+  positive root.
+* {forward}`TauCeti.inversions_longestElement` and
+  {forward}`TauCeti.image_weylGroupToPerm_longestElement_posRoots`: $`w_0` exchanges the positive
+  and the negative roots.
+* {forward}`TauCeti.ncard_inversions_le_ncard_inversions_longestElement` and
+  {forward}`TauCeti.eq_longestElement_iff_ncard_inversions`: $`w_0` is the unique element of maximal
+  length, and that length is the number of positive roots.
+* {forward}`TauCeti.isLeast_ncard_posRoots_longestElement`: $`|\Phi^+|` simple reflections spell
+  $`w_0`, and no fewer do.
+* {forward}`TauCeti.longestElement_inv`, {forward}`TauCeti.longestElement_sq` and
+  {forward}`TauCeti.longestElement_mul_longestElement`: $`w_0` is an involution.
+* {forward}`TauCeti.inversions_longestElement_mul`: $`w_0 w` inverts exactly the positive roots that
+  $`w` keeps positive; consequently
+  $`\mathcal{l}(w_0 w) = \mathcal{l}(w w_0) = \mathcal{l}(w_0) - \mathcal{l}(w)`
+  ({forward}`TauCeti.ncard_inversions_longestElement_mul_add_ncard_inversions` and
+  {forward}`TauCeti.ncard_inversions_mul_longestElement_add_ncard_inversions`).
+* {forward}`TauCeti.posRoots_sdiff_inversions_inv_mul_longestElement`: the positive roots $`\beta`
+  with $`w^{-1} \beta` negative are the positive roots $`\beta` with $`(w w_0)^{-1} \beta` positive.
+* {forward}`TauCeti.longestElement_smul_dominantChamber` and
+  {forward}`TauCeti.longestElement_smul_openDominantChamber`: $`w_0` carries the dominant chamber,
+  and its interior, onto its negative, the antidominant chamber.
+* {forward}`TauCeti.toLinearMap_smul_longestElement_le_iff`: if $`\mu - \nu` is a combination of the
+  simple coroots with strictly positive coefficients and $`\lambda` is dominant, then
+  $`\langle w_0 \lambda, \nu \rangle \le \langle w_0 \lambda, \mu \rangle` exactly when every simple
+  coroot kills $`\lambda`. This is the root-datum step of the Hodge–Newton positivity argument of
+  Gleason, Lim and Xu; there $`\nu` is a Newton point, $`\mu` a Galois average of a Hodge
+  cocharacter, and the conclusion is the root-datum input to showing that the derived group acts
+  trivially on a vector of highest weight $`\lambda`.
 
 ## Implementation notes
 
-`RootPairing.finite_weylGroup_of_base` supplies finiteness of the Weyl group without a
+{name}`RootPairing.finite_weylGroup_of_base` supplies finiteness of the Weyl group without a
 spanning assumption. In particular, the construction and chamber comparisons apply to reductive
 root data with a nontrivial central lattice, as well as to empty root systems. The existence
 theorem behind the definition takes finiteness of the Weyl group explicitly.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. III,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. III,
   §10.3, for the construction of the longest element.
 * I. Gleason, D. G. Lim and Y. Xu, *The connected components of affine Deligne–Lusztig
   varieties*, arXiv:2208.07195v3, end of the proof of Theorem 5.8(2), for
-  `TauCeti.toLinearMap_smul_longestElement_le_iff`.
+  {forward}`TauCeti.toLinearMap_smul_longestElement_le_iff`.
 -/
 
 public section
@@ -132,8 +138,8 @@ theorem inversions_inv_eq_posRoots {w : P.weylGroup} (h : inversions P b w = pos
 variable [Finite ι] [IsDomain R] [P.IsCrystallographic]
 
 variable {P b} in
-/-- **A Weyl-group element sending every simple root to a negative root sends every positive root
-to a negative root.** A positive root is built up from simple roots by addition, and the height of
+/-- *A Weyl-group element sending every simple root to a negative root sends every positive root
+to a negative root.* A positive root is built up from simple roots by addition, and the height of
 a sum of two roots is the sum of their heights, so the image again has negative height. -/
 theorem mapsTo_posRoots_negRoots_of_forall_mem_support {w : P.weylGroup}
     (h : ∀ i ∈ b.support, P.weylGroupToPerm w i ∈ negRoots P b) :
@@ -163,8 +169,8 @@ theorem inversions_eq_posRoots_of_support_subset {w : P.weylGroup}
 variable [P.IsReduced]
 
 variable {P b} in
-/-- **At most one Weyl-group element inverts every positive root.** If `v` and `w` both do, then
-`v⁻¹ w` keeps every positive root positive, hence is the identity. -/
+/-- *At most one Weyl-group element inverts every positive root.* If {lean}`v` and {lean}`w` both
+do, then $`v^{-1} w` keeps every positive root positive, hence is the identity. -/
 theorem eq_of_inversions_eq_posRoots {v w : P.weylGroup} (hv : inversions P b v = posRoots P b)
     (hw : inversions P b w = posRoots P b) : v = w := by
   have hmaps : MapsTo (P.weylGroupToPerm (v⁻¹ * w)) (posRoots P b) (posRoots P b) := by
@@ -178,7 +184,7 @@ section FiniteWeylGroup
 
 variable [Finite P.weylGroup]
 
-/-- **Some Weyl-group element inverts every positive root**, for a crystallographic reduced pairing
+/-- *Some Weyl-group element inverts every positive root*, for a crystallographic reduced pairing
 with finitely many roots whose Weyl group is finite. An element with as many inversions as possible
 has every simple root among its inversions, since otherwise appending that simple reflection would
 produce one inversion more. -/
@@ -193,20 +199,20 @@ theorem exists_inversions_eq_posRoots_of_finite_weylGroup :
 
 end FiniteWeylGroup
 
-/-- **The longest element `w₀` of a finite Weyl group**: the unique element sending every positive
+/-- *The longest element $`w_0` of a finite Weyl group*: the unique element sending every positive
 root to a negative root. Its inversion set is all of the positive roots, so among all Weyl-group
 elements it has the most inversions, that is, the greatest Coxeter length. -/
 noncomputable def longestElement : P.weylGroup :=
   letI := P.finite_weylGroup_of_base b
   (exists_inversions_eq_posRoots_of_finite_weylGroup P b).choose
 
-/-- **The longest element inverts every positive root.** -/
+/-- *The longest element inverts every positive root.* -/
 @[simp]
 theorem inversions_longestElement : inversions P b (longestElement P b) = posRoots P b :=
   letI := P.finite_weylGroup_of_base b
   (exists_inversions_eq_posRoots_of_finite_weylGroup P b).choose_spec
 
-/-- **The longest element sends every positive root to a negative root.** -/
+/-- *The longest element sends every positive root to a negative root.* -/
 theorem mapsTo_posRoots_negRoots_longestElement :
     MapsTo (P.weylGroupToPerm (longestElement P b)) (posRoots P b) (negRoots P b) :=
   (inversions_eq_posRoots_iff P b _).mp (inversions_longestElement P b)
@@ -217,7 +223,7 @@ theorem mapsTo_negRoots_posRoots_longestElement :
   mapsTo_negRoots_posRoots_of_inversions_eq_posRoots (inversions_longestElement P b)
 
 variable {P b} in
-/-- **The longest element is the only Weyl-group element inverting every positive root.** -/
+/-- *The longest element is the only Weyl-group element inverting every positive root.* -/
 theorem eq_longestElement_of_inversions_eq_posRoots {w : P.weylGroup}
     (h : inversions P b w = posRoots P b) : w = longestElement P b :=
   eq_of_inversions_eq_posRoots h (inversions_longestElement P b)
@@ -228,14 +234,14 @@ theorem eq_longestElement_iff {w : P.weylGroup} :
     w = longestElement P b ↔ inversions P b w = posRoots P b :=
   ⟨fun h ↦ h ▸ inversions_longestElement P b, eq_longestElement_of_inversions_eq_posRoots⟩
 
-/-- **The longest element is its own inverse.** The inverse also inverts every positive root, and
+/-- *The longest element is its own inverse.* The inverse also inverts every positive root, and
 only one element does. -/
 @[simp]
 theorem longestElement_inv : (longestElement P b)⁻¹ = longestElement P b :=
   eq_longestElement_of_inversions_eq_posRoots
     (inversions_inv_eq_posRoots (inversions_longestElement P b))
 
-/-- **The longest element squares to the identity.** -/
+/-- *The longest element squares to the identity.* -/
 @[simp]
 theorem longestElement_sq : longestElement P b ^ 2 = 1 := by
   rw [sq]
@@ -258,41 +264,41 @@ theorem weylGroupToPerm_longestElement_involutive :
   rw [← Equiv.Perm.mul_apply, ← map_mul, ← sq, longestElement_sq, map_one]
   rfl
 
-/-- **The longest element exchanges the positive and the negative roots.** -/
+/-- *The longest element exchanges the positive and the negative roots.* -/
 theorem image_weylGroupToPerm_longestElement_posRoots :
     P.weylGroupToPerm (longestElement P b) '' posRoots P b = negRoots P b :=
   Subset.antisymm (image_subset_iff.mpr (mapsTo_posRoots_negRoots_longestElement P b))
     fun i hi ↦ ⟨_, mapsTo_negRoots_posRoots_longestElement P b hi,
       weylGroupToPerm_longestElement_involutive P b i⟩
 
-/-- **The longest element exchanges the negative and the positive roots.** -/
+/-- *The longest element exchanges the negative and the positive roots.* -/
 theorem image_weylGroupToPerm_longestElement_negRoots :
     P.weylGroupToPerm (longestElement P b) '' negRoots P b = posRoots P b :=
   Subset.antisymm (image_subset_iff.mpr (mapsTo_negRoots_posRoots_longestElement P b))
     fun i hi ↦ ⟨_, mapsTo_posRoots_negRoots_longestElement P b hi,
       weylGroupToPerm_longestElement_involutive P b i⟩
 
-/-- **The length of the longest element is the number of positive roots.** -/
+/-- *The length of the longest element is the number of positive roots.* -/
 theorem ncard_inversions_longestElement :
     (inversions P b (longestElement P b)).ncard = (posRoots P b).ncard := by
   rw [inversions_longestElement]
 
-/-- **A shortest word spelling the longest element has one letter for each positive root.** This
-is the acceptance clause `ℓ(w₀) = |Φ⁺|` in its word-length spelling. -/
+/-- *A shortest word spelling the longest element has one letter for each positive root.* This
+is the acceptance clause $`\mathcal{l}(w_0) = |\Phi^+|` in its word-length spelling. -/
 theorem isLeast_ncard_posRoots_longestElement :
     IsLeast {n | ∃ l : List b.support, wordProd P b l = longestElement P b ∧ l.length = n}
       ((posRoots P b).ncard) := by
   rw [← ncard_inversions_longestElement P b]
   exact isLeast_ncard_inversions P b _
 
-/-- **No Weyl-group element is longer than the longest element.** -/
+/-- *No Weyl-group element is longer than the longest element.* -/
 theorem ncard_inversions_le_ncard_inversions_longestElement (w : P.weylGroup) :
     (inversions P b w).ncard ≤ (inversions P b (longestElement P b)).ncard := by
   rw [ncard_inversions_longestElement]
   exact ncard_inversions_le P b w
 
 variable {P b} in
-/-- **The longest element is the unique element of maximal length.** An element with as many
+/-- *The longest element is the unique element of maximal length.* An element with as many
 inversions as there are positive roots has all of them as inversions. -/
 theorem eq_longestElement_iff_ncard_inversions {w : P.weylGroup} :
     w = longestElement P b ↔ (inversions P b w).ncard = (posRoots P b).ncard := by
@@ -307,11 +313,11 @@ theorem longestElement_ne_one [Nonempty ι] : longestElement P b ≠ 1 := by
   rw [← inversions_longestElement P b, h, inversions_one] at hpos
   exact hpos.ne_empty rfl
 
-/-- **The longest element reverses the sign of every root**: the image of a root under `w₀` is
+/-- *The longest element reverses the sign of every root*: the image of a root under $`w_0` is
 positive exactly when the root is negative.
 
-This is not a `simp` lemma: `simp` unfolds `RootPairing.weylGroupToPerm` on its left-hand side
-through `MonoidHom.domRestrict_apply`. -/
+This is not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`RootPairing.weylGroupToPerm` on
+its left-hand side through {name}`MonoidHom.domRestrict_apply`. -/
 theorem isPos_weylGroupToPerm_longestElement_iff (i : ι) :
     b.IsPos (P.weylGroupToPerm (longestElement P b) i) ↔ ¬ b.IsPos i := by
   refine ⟨fun h hi ↦ ?_, fun h ↦ ?_⟩
@@ -320,29 +326,30 @@ theorem isPos_weylGroupToPerm_longestElement_iff (i : ι) :
   · exact (mem_posRoots P b _).mp
       (mapsTo_negRoots_posRoots_longestElement P b ((mem_negRoots P b i).mpr h))
 
-/-- **Left multiplication by the longest element complements inversion sets** within the positive
-roots: `w₀ w` inverts exactly the positive roots that `w` keeps positive. -/
+/-- *Left multiplication by the longest element complements inversion sets* within the positive
+roots: $`w_0 w` inverts exactly the positive roots that {lean}`w` keeps positive. -/
 theorem inversions_longestElement_mul (w : P.weylGroup) :
     inversions P b (longestElement P b * w) = posRoots P b \ inversions P b w := by
   ext i
   rw [mem_posRoots_sdiff_inversions, mem_inversions, map_mul, Equiv.Perm.mul_apply,
     isPos_weylGroupToPerm_longestElement_iff, not_not]
 
-/-- **Right multiplication by the longest element exchanges the two root subsets attached to
-`w`**: the positive roots `β` with `w⁻¹ β` negative are exactly the positive roots `β` with
-`(w w₀)⁻¹ β` positive. -/
+/-- *Right multiplication by the longest element exchanges the two root subsets attached to
+{lean}`w`*: the positive roots $`\beta` with $`w^{-1} \beta` negative are exactly the positive roots
+$`\beta` with $`(w w_0)^{-1} \beta` positive. -/
 theorem posRoots_sdiff_inversions_inv_mul_longestElement (w : P.weylGroup) :
     posRoots P b \ inversions P b (w * longestElement P b)⁻¹ = inversions P b w⁻¹ := by
   rw [mul_inv_rev, longestElement_inv, inversions_longestElement_mul,
     Set.sdiff_sdiff_cancel_left (inversions_subset_posRoots P b _)]
 
-/-- The element `w₀ sᵢ` inverts every positive root except the simple root `αᵢ`. -/
+/-- The element $`w_0 s_i` inverts every positive root except the simple root $`\alpha_i`. -/
 theorem inversions_longestElement_mul_ofIdx {i : ι} (hi : i ∈ b.support) :
     inversions P b (longestElement P b * RootPairing.weylGroup.ofIdx P i) =
       posRoots P b \ {i} := by
   rw [inversions_longestElement_mul, inversions_ofIdx P b hi]
 
-/-- **`ℓ(w₀ w) + ℓ(w) = ℓ(w₀)`**, with length spelled as the number of inversions. -/
+/-- *$`\mathcal{l}(w_0 w) + \mathcal{l}(w) = \mathcal{l}(w_0)`*, with length spelled as the number
+of inversions. -/
 theorem ncard_inversions_longestElement_mul_add_ncard_inversions (w : P.weylGroup) :
     (inversions P b (longestElement P b * w)).ncard + (inversions P b w).ncard =
       (posRoots P b).ncard := by
@@ -350,7 +357,8 @@ theorem ncard_inversions_longestElement_mul_add_ncard_inversions (w : P.weylGrou
   exact Set.ncard_sdiff_add_ncard_of_subset (inversions_subset_posRoots P b w)
     (posRoots_finite P b)
 
-/-- **`ℓ(w w₀) + ℓ(w) = ℓ(w₀)`**, with length spelled as the number of inversions. -/
+/-- *$`\mathcal{l}(w w_0) + \mathcal{l}(w) = \mathcal{l}(w_0)`*, with length spelled as the number
+of inversions. -/
 theorem ncard_inversions_mul_longestElement_add_ncard_inversions (w : P.weylGroup) :
     (inversions P b (w * longestElement P b)).ncard + (inversions P b w).ncard =
       (posRoots P b).ncard := by
@@ -358,9 +366,10 @@ theorem ncard_inversions_mul_longestElement_add_ncard_inversions (w : P.weylGrou
     ← ncard_inversions_inv P b w]
   exact ncard_inversions_longestElement_mul_add_ncard_inversions P b w⁻¹
 
-/-- Evaluating the coroot functional indexed by `i` on the longest-element translate of a weight
-`x` is the same as evaluating the coroot functional indexed by the longest-element image of `i` on
-`x` itself; no inverse appears because the longest element is an involution. -/
+/-- Evaluating the coroot functional indexed by {lean}`i` on the longest-element translate of a
+weight {lean}`x` is the same as evaluating the coroot functional indexed by the longest-element
+image of {lean}`i` on {lean}`x` itself; no inverse appears because the longest element is an
+involution. -/
 theorem coroot'_smul_longestElement (i : ι) (x : M) :
     P.coroot' i (longestElement P b • x) =
       P.coroot' (P.weylGroupToPerm (longestElement P b) i) x := by
@@ -375,9 +384,9 @@ variable [LinearOrder R] [IsStrictOrderedRing R] (b : P.Base)
   [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.flip.IsReduced]
 
 variable {P b} in
-/-- **The longest element carries the dominant chamber into its negative.** A simple coroot
-functional evaluated on `w₀ • x` is the coroot functional of a negative root evaluated on `x`,
-which is nonpositive when `x` is dominant. -/
+/-- *The longest element carries the dominant chamber into its negative.* A simple coroot functional
+evaluated on $`w_0 \cdot x` is the coroot functional of a negative root evaluated on {lean}`x`,
+which is nonpositive when {lean}`x` is dominant. -/
 theorem neg_smul_mem_dominantChamber_longestElement {x : M} (hx : x ∈ dominantChamber P b) :
     -(longestElement P b • x) ∈ dominantChamber P b := by
   rw [mem_dominantChamber]
@@ -397,8 +406,8 @@ theorem neg_smul_mem_openDominantChamber_longestElement {x : M}
   rw [map_neg, coroot'_smul_longestElement P b i x]
   simpa using coroot'_neg_of_mem_negRoots P b hx hneg
 
-/-- **The longest element carries the dominant chamber onto its negative**, the antidominant
-chamber. This is the weight-space form of the statement that `w₀` reverses the sign of every
+/-- *The longest element carries the dominant chamber onto its negative*, the antidominant
+chamber. This is the weight-space form of the statement that $`w_0` reverses the sign of every
 root. -/
 theorem longestElement_smul_dominantChamber :
     longestElement P b • dominantChamber P b = -dominantChamber P b := by
@@ -408,7 +417,7 @@ theorem longestElement_smul_dominantChamber :
   · simpa [smul_smul_longestElement] using neg_smul_mem_dominantChamber_longestElement h
   · simpa [smul_neg] using neg_smul_mem_dominantChamber_longestElement h
 
-/-- **The longest element carries the interior of the dominant chamber onto its negative**, the
+/-- *The longest element carries the interior of the dominant chamber onto its negative*, the
 interior of the antidominant chamber. -/
 theorem longestElement_smul_openDominantChamber :
     longestElement P b • openDominantChamber P b = -openDominantChamber P b := by
@@ -419,13 +428,15 @@ theorem longestElement_smul_openDominantChamber :
   · simpa [smul_neg] using neg_smul_mem_openDominantChamber_longestElement h
 
 variable {P b} in
-/-- **Strict Hodge–Newton positivity kills the simple coroot values of a dominant weight.** Let
-`λ` be dominant and let `μ - ν` be a combination of the simple coroots with strictly positive
-coefficients. Then `⟨w₀ λ, ν⟩ ≤ ⟨w₀ λ, μ⟩` exactly when every simple coroot kills `λ`; such a `λ`
-is then fixed by the Weyl group (`TauCeti.smul_eq_self_of_forall_coroot'_eq_zero`).
+/-- *Strict Hodge–Newton positivity kills the simple coroot values of a dominant weight.* Let
+$`\lambda` be dominant and let $`\mu - \nu` be a combination of the simple coroots with strictly
+positive coefficients. Then $`\langle w_0 \lambda, \nu \rangle \le \langle w_0 \lambda, \mu \rangle`
+exactly when every simple coroot kills $`\lambda`; such a $`\lambda` is then fixed by the Weyl group
+({name}`TauCeti.smul_eq_self_of_forall_coroot'_eq_zero`).
 
-The strict positivity cannot be weakened to `cᵢ ≥ 0`: for `GL₂` with `ν = μ = (1, 0)` and
-`λ = (1, 0)` both pairings are `0` while `⟨λ, α^∨⟩ = 1`. -/
+The strict positivity cannot be weakened to $`c_i \ge 0`: for $`\operatorname{GL}_2` with
+$`\nu = \mu = (1, 0)` and $`\lambda = (1, 0)` both pairings are $`0` while
+$`\langle \lambda, \alpha^\vee \rangle = 1`. -/
 theorem toLinearMap_smul_longestElement_le_iff {lam : M} (hlam : lam ∈ dominantChamber P b)
     {μ ν : N} {c : ι → R} (hc : ∀ i ∈ b.support, 0 < c i)
     (hμν : μ - ν = ∑ i ∈ b.support, c i • P.coroot i) :

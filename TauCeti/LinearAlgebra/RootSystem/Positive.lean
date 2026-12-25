@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Height
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive and negative roots
@@ -19,118 +22,126 @@ This file packages Mathlib's positivity predicate for a root-pairing base as the
 and negative root indices. It records their partition, their exchange under root negation, and the
 fact that a simple reflection permutes the positive roots other than its own simple root.
 
-A base `b` of a root pairing `P` is simultaneously a base `b.flip` of the flipped pairing `P.flip`,
-so the same positivity predicate measures both a root against the simple roots and the
-corresponding coroot against the simple coroots. The last part of the file proves that the two
-measurements agree, so that a base and its flip have the same positive roots and the coroot of a
-positive root is a nonnegative integer combination of the simple coroots.
+A base $`b` of a root pairing $`P` is simultaneously a base {name}`RootPairing.Base.flip` of the
+flipped pairing {name}`RootPairing.flip` of $`P`, so the same positivity predicate measures both a
+root against the simple roots and the corresponding coroot against the simple coroots. The last
+part of the file proves that the two measurements agree, so that a base and its flip have the same
+positive roots and the coroot of a positive root is a nonnegative integer combination of the simple
+coroots.
 
 ## Main definitions
 
-* `TauCeti.posRoots` is the set of positive roots relative to a base.
-* `TauCeti.negRoots` is its complementary set of negative roots.
-* `TauCeti.posRootsFinset` and `TauCeti.negRootsFinset` are the same two sets as finsets, for a
-  finite root index type, so that they can be summed over.
-* `TauCeti.posRootCone` is the additive monoid `Q⁺` of nonnegative integer combinations of the
-  simple roots.
+* {forward}`TauCeti.posRoots` is the set of positive roots relative to a base.
+* {forward}`TauCeti.negRoots` is its complementary set of negative roots.
+* {forward}`TauCeti.posRootsFinset` and {forward}`TauCeti.negRootsFinset` are the same two sets as
+  finsets, for a finite root index type, so that they can be summed over.
+* {forward}`TauCeti.posRootCone` is the additive monoid $`Q^+` of nonnegative integer combinations
+  of the simple roots.
 
 ## Main results
 
-* `TauCeti.image_reflectionPerm_self_posRoots` says root negation exchanges the two sets.
-* `TauCeti.posRoots_map` and `TauCeti.negRoots_map` say an equivalence of root pairings carries
-  the positive and negative roots of a base to those of the transported base.
-* `TauCeti.ncard_posRoots_eq_natCard_div_two` says that, for a finite root index type, exactly
-  half of the roots are positive, and `TauCeti.posRootsFinset_eq_filter`,
-  `TauCeti.card_posRootsFinset` read `TauCeti.posRootsFinset` as the filter of the positivity
-  predicate and its cardinality as the cardinality of `TauCeti.posRoots`.
-* `TauCeti.ncard_setOf_isPos_and_coroot'_ne_zero_eq_ncard_setOf_coroot'_neg` says the positive
-  roots not orthogonal to a weight are as many as the roots pairing negatively with it.
-* `RootPairing.root_reflectionPerm_self` says the root of the self-reflection of `i` is the
-  negative of the root of `i`.
-* `TauCeti.add_mem_posRoots` and `TauCeti.add_mem_negRoots` say each of the two sets is closed
-  under those sums of its members that are again roots,
-  `TauCeti.mem_posRoots_and_max_height_lt` says a root `jα + kβ` with `j, k > 0` and `α`, `β`
-  positive is positive and taller than both, and
-  `TauCeti.reflectionPerm_self_notMem_posRoots`, `TauCeti.reflectionPerm_self_notMem_negRoots` say
-  neither contains a root together with its negative, and `TauCeti.not_isPos_of_root_eq_neg` says
-  a root whose negative is positive is not positive.
-* `TauCeti.eq_of_isPos_of_reflection_eq` says that, in a reduced root pairing, a positive root is
-  determined by the effect of its reflection on any weight it moves;
-  `RootPairing.ker_coroot'_eq_iff_of_mem_posRoots` and
-  `RootPairing.ofIdx_eq_ofIdx_iff_of_mem_posRoots` deduce that distinct positive roots have
+* {forward}`TauCeti.image_reflectionPerm_self_posRoots` says root negation exchanges the two sets.
+* {forward}`TauCeti.posRoots_map` and {forward}`TauCeti.negRoots_map` say an equivalence of root
+  pairings carries the positive and negative roots of a base to those of the transported base.
+* {forward}`TauCeti.ncard_posRoots_eq_natCard_div_two` says that, for a finite root index type,
+  exactly half of the roots are positive, and {forward}`TauCeti.posRootsFinset_eq_filter`,
+  {forward}`TauCeti.card_posRootsFinset` read {forward}`TauCeti.posRootsFinset` as the filter of the
+  positivity predicate and its cardinality as the cardinality of {forward}`TauCeti.posRoots`.
+* {forward}`TauCeti.ncard_setOf_isPos_and_coroot'_ne_zero_eq_ncard_setOf_coroot'_neg` says the
+  positive roots not orthogonal to a weight are as many as the roots pairing negatively with it.
+* {forward}`RootPairing.root_reflectionPerm_self` says the root of the self-reflection of $`i` is
+  the negative of the root of $`i`.
+* {forward}`TauCeti.add_mem_posRoots` and {forward}`TauCeti.add_mem_negRoots` say each of the two
+  sets is closed under those sums of its members that are again roots,
+  {forward}`TauCeti.mem_posRoots_and_max_height_lt` says a root $`j\alpha + k\beta` with $`j, k > 0`
+  and $`\alpha`, $`\beta` positive is positive and taller than both, and
+  {forward}`TauCeti.reflectionPerm_self_notMem_posRoots`,
+  {forward}`TauCeti.reflectionPerm_self_notMem_negRoots` say neither contains a root together with
+  its negative, and {forward}`TauCeti.not_isPos_of_root_eq_neg` says a root whose negative is
+  positive is not positive.
+* {forward}`TauCeti.eq_of_isPos_of_reflection_eq` says that, in a reduced root pairing, a positive
+  root is determined by the effect of its reflection on any weight it moves;
+  {forward}`RootPairing.ker_coroot'_eq_iff_of_mem_posRoots` and
+  {forward}`RootPairing.ofIdx_eq_ofIdx_iff_of_mem_posRoots` deduce that distinct positive roots have
   distinct coroot hyperplanes and distinct reflections in the Weyl group.
-* `TauCeti.bijOn_reflectionPerm_posRoots_diff_singleton` says a simple reflection permutes the
-  positive roots other than its own simple root, and
-  `TauCeti.sum_posRootsFinset_erase_comp_reflectionPerm` is the resulting reindexing rule for sums
-  over those roots; `TauCeti.ncard_setOf_isPos_and_coroot'_reflection_add_one` compares the
-  numbers of positive roots whose pairing with a weight, and with its reflection, satisfies a
-  predicate. `TauCeti.reflectionPerm_mem_negRoots_diff_singleton_iff` says a simple reflection
-  also preserves the negative roots other than the negative of its simple root. For a simple root
-  `αᵢ`, a positive root `γ ≠ αᵢ` and `n > 0`,
-  `TauCeti.mem_posRoots_of_root_eq_nsmul_reflectionPerm_self_add` and
-  `TauCeti.ne_of_root_eq_nsmul_reflectionPerm_self_add` say a root `m(-αᵢ) + nγ` is positive and
-  different from `αᵢ`, when `-αᵢ` and `γ` are linearly independent, and
-  `TauCeti.ne_of_root_eq_nsmul_add` says a root `mα + nγ` with `n > 0` is not `α`, when `α` and
-  `γ` are linearly independent.
-* `TauCeti.mem_support_iff_isPos_and_forall_ne_add` says the simple roots are exactly the
+* {forward}`TauCeti.bijOn_reflectionPerm_posRoots_diff_singleton` says a simple reflection permutes
+  the positive roots other than its own simple root, and
+  {forward}`TauCeti.sum_posRootsFinset_erase_comp_reflectionPerm` is the resulting reindexing rule
+  for sums over those roots; {forward}`TauCeti.ncard_setOf_isPos_and_coroot'_reflection_add_one`
+  compares the numbers of positive roots whose pairing with a weight, and with its reflection,
+  satisfies a predicate. {forward}`TauCeti.reflectionPerm_mem_negRoots_diff_singleton_iff` says a
+  simple reflection also preserves the negative roots other than the negative of its simple root.
+  For a simple root $`\alpha_i`, a positive root $`\gamma \ne \alpha_i` and $`n > 0`,
+  {forward}`TauCeti.mem_posRoots_of_root_eq_nsmul_reflectionPerm_self_add` and
+  {forward}`TauCeti.ne_of_root_eq_nsmul_reflectionPerm_self_add` say a root
+  $`m(-\alpha_i) + n\gamma` is positive and different from $`\alpha_i`, when $`-\alpha_i` and
+  $`\gamma` are linearly independent, and {forward}`TauCeti.ne_of_root_eq_nsmul_add` says a root
+  $`m\alpha + n\gamma` with $`n > 0` is not $`\alpha`, when $`\alpha` and $`\gamma` are linearly
+  independent.
+* {forward}`TauCeti.mem_support_iff_isPos_and_forall_ne_add` says the simple roots are exactly the
   indecomposable positive roots: those that are not the sum of two positive roots.
-* `RootPairing.Base.isPos_flip_iff` says a root is positive for a base exactly when its
-  coroot is positive for that base, and `TauCeti.posRoots_flip` restates it for the sets.
-  Both are cases of `RootPairing.Base.isPos_iff_of_reflectionPerm_eq`: positivity agrees for bases
-  with the same simple indices of root pairings with the same reflection permutations.
-* `TauCeti.mem_posRootCone_iff_exists_nat_of_bijOn` describes `Q⁺` by nonnegative integer
+* {forward}`RootPairing.Base.isPos_flip_iff` says a root is positive for a base exactly when its
+  coroot is positive for that base, and {forward}`TauCeti.posRoots_flip` restates it for the sets.
+  Both are cases of {forward}`RootPairing.Base.isPos_iff_of_reflectionPerm_eq`: positivity agrees
+  for bases with the same simple indices of root pairings with the same reflection permutations.
+* {forward}`TauCeti.mem_posRootCone_iff_exists_nat_of_bijOn` describes $`Q^+` by nonnegative integer
   coefficients indexed by any finite type in bijection with the simple roots.
-* `TauCeti.mem_posRoots_iff_root_mem_posRootCone` says the positive roots are exactly the roots
-  lying in `Q⁺`, and `RootPairing.Base.isPos_iff_root_mem_closure` spells that as membership in
-  the additive submonoid generated by the simple roots,
-  `TauCeti.isPointed_posRootCone` says `Q⁺` is pointed,
-  `TauCeti.eq_zero_of_add_eq_zero_of_mem_posRootCone` is the same fact as a cancellation rule,
-  `TauCeti.root_add_ne_zero_of_mem_posRoots_of_mem_posRootCone` specializes that to a positive root
-  added to a member of `Q⁺`, and `TauCeti.sum_root_ne_zero_of_mem_posRoots` deduces that a nonempty
-  sum of positive roots is nonzero.
-* `TauCeti.sum_root_mem_posRootCone_of_subset` says the sum of a set of positive roots lies in `Q⁺`,
-  and `TauCeti.sum_root_eq_zero_iff_of_subset` says it is zero exactly when the set is empty.
-* `TauCeti.eq_of_nsmul_root_sub_root_mem_posRootCone` says that the only positive root lying below
-  a natural multiple of a simple root, in the order defined by `Q⁺`, is that simple root itself.
-* `TauCeti.one_le_height_of_mem_posRoots` says every positive root has height at least one, and
-  `TauCeti.height_neg_of_mem_negRoots` says every negative root has negative height.
-* `TauCeti.heightLinearMap_sum_nsmul_root` computes the height of a nonnegative integer
+* {forward}`TauCeti.mem_posRoots_iff_root_mem_posRootCone` says the positive roots are exactly the
+  roots lying in $`Q^+`, and {forward}`RootPairing.Base.isPos_iff_root_mem_closure` spells that as
+  membership in the additive submonoid generated by the simple roots,
+  {forward}`TauCeti.isPointed_posRootCone` says $`Q^+` is pointed,
+  {forward}`TauCeti.eq_zero_of_add_eq_zero_of_mem_posRootCone` is the same fact as a cancellation
+  rule, {forward}`TauCeti.root_add_ne_zero_of_mem_posRoots_of_mem_posRootCone` specializes that to a
+  positive root added to a member of $`Q^+`, and {forward}`TauCeti.sum_root_ne_zero_of_mem_posRoots`
+  deduces that a nonempty sum of positive roots is nonzero.
+* {forward}`TauCeti.sum_root_mem_posRootCone_of_subset` says the sum of a set of positive roots lies
+  in $`Q^+`, and {forward}`TauCeti.sum_root_eq_zero_iff_of_subset` says it is zero exactly when the
+  set is empty.
+* {forward}`TauCeti.eq_of_nsmul_root_sub_root_mem_posRootCone` says that the only positive root
+  lying below a natural multiple of a simple root, in the order defined by $`Q^+`, is that simple
+  root itself.
+* {forward}`TauCeti.one_le_height_of_mem_posRoots` says every positive root has height at least one,
+  and {forward}`TauCeti.height_neg_of_mem_negRoots` says every negative root has negative height.
+* {forward}`TauCeti.heightLinearMap_sum_nsmul_root` computes the height of a nonnegative integer
   combination of the simple roots, whence
-  `TauCeti.exists_natCast_eq_heightLinearMap_of_mem_posRootCone`, that the height functional takes
-  natural-number values on `Q⁺`, and
-  `TauCeti.eq_zero_of_mem_posRootCone_of_heightLinearMap_eq_zero`, that zero is the only member of
-  `Q⁺` of height zero.
-* `TauCeti.exists_intCast_eq_coroot'_of_mem_posRootCone` says a coroot functional takes integer
-  values on `Q⁺`, and `RootPairing.exists_intCast_eq_coroot'_of_forall_mem_support` says every
-  coroot functional takes an integer value on a weight on which the simple ones do.
-* `RootPairing.mul_coroot'_eq_of_forall_mem_support` extends scalar proportionality of simple coroot
-  pairings to all coroots, and `TauCeti.smul_eq_self_of_forall_coroot'_eq_zero` says a weight killed
-  by the simple coroots is fixed by the whole Weyl group.
-* `RootPairing.toLinearMap_apply_nonneg_of_mem_posRootCone` says a member of `Q⁺` is nonnegative
-  at a point of the coweight space where every simple root is nonnegative.
-  `TauCeti.toWeightBasis_repr_nonneg_of_mem_posRootCone` says its coordinates in the basis of
-  simple roots are nonnegative.
-* `RootPairing.coroot'_sum_nsmul_root_nonpos` says a natural combination of the simple roots
-  other than `αₖ` pairs nonpositively with `αₖ^∨`.
-* `TauCeti.exists_coroot_eq_sum_nat_of_mem_posRoots` says the coroot of a positive root is a
-  nonnegative integer combination of the simple coroots, and
-  `TauCeti.exists_coroot'_eq_sum_nat_of_mem_posRoots` restates that on the coroot functionals.
+  {forward}`TauCeti.exists_natCast_eq_heightLinearMap_of_mem_posRootCone`, that the height
+  functional takes natural-number values on $`Q^+`, and
+  {forward}`TauCeti.eq_zero_of_mem_posRootCone_of_heightLinearMap_eq_zero`, that zero is the only
+  member of $`Q^+` of height zero.
+* {forward}`TauCeti.exists_intCast_eq_coroot'_of_mem_posRootCone` says a coroot functional takes
+  integer values on $`Q^+`, and
+  {forward}`RootPairing.exists_intCast_eq_coroot'_of_forall_mem_support` says every coroot
+  functional takes an integer value on a weight on which the simple ones do.
+* {forward}`RootPairing.mul_coroot'_eq_of_forall_mem_support` extends scalar proportionality of
+  simple coroot pairings to all coroots, and
+  {forward}`TauCeti.smul_eq_self_of_forall_coroot'_eq_zero` says a weight killed by the simple
+  coroots is fixed by the whole Weyl group.
+* {forward}`RootPairing.toLinearMap_apply_nonneg_of_mem_posRootCone` says a member of $`Q^+` is
+  nonnegative at a point of the coweight space where every simple root is nonnegative.
+  {forward}`TauCeti.toWeightBasis_repr_nonneg_of_mem_posRootCone` says its coordinates in the basis
+  of simple roots are nonnegative.
+* {forward}`RootPairing.coroot'_sum_nsmul_root_nonpos` says a natural combination of the simple
+  roots other than $`\alpha_k` pairs nonpositively with $`\alpha_k^\vee`.
+* {forward}`TauCeti.exists_coroot_eq_sum_nat_of_mem_posRoots` says the coroot of a positive root is
+  a nonnegative integer combination of the simple coroots, and
+  {forward}`TauCeti.exists_coroot'_eq_sum_nat_of_mem_posRoots` restates that on the coroot
+  functionals.
 
 ## Implementation notes
 
 The indecomposability characterisation is stated with root vectors rather than with an index-level
-sum, matching Mathlib's `RootPairing.Base.height_add` and `RootPairing.Base.IsPos.add`, whose
-hypothesis is an equation between root vectors: an index-level statement would need a chosen index
-for the sum, which need not be unique for a non-reduced pairing.
+sum, matching Mathlib's {name}`RootPairing.Base.height_add` and {name}`RootPairing.Base.IsPos.add`,
+whose hypothesis is an equation between root vectors: an index-level statement would need a chosen
+index for the sum, which need not be unique for a non-reduced pairing.
 
 ## References
 
 The coroot-side positivity at the end of the file is the prerequisite of the fundamental-domain
 argument; that argument is the one in J. E. Humphreys, *Introduction to Lie Algebras and
 Representation Theory*, GTM 9, Ch. III, §10. The decomposition half of
-`TauCeti.mem_support_iff_isPos_and_forall_ne_add` is the step that Mathlib currently performs only
-inside the proof of `RootPairing.Base.IsPos.induction_on_add`, isolated here as a statement of its
-own.
+{forward}`TauCeti.mem_support_iff_isPos_and_forall_ne_add` is the step that Mathlib currently
+performs only inside the proof of {name}`RootPairing.Base.IsPos.induction_on_add`, isolated here as
+a statement of its own.
 -/
 
 public section
@@ -145,7 +156,7 @@ lemma root_neg_index {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R 
   let := P.indexNeg
   simp only [indexNeg_neg, root_reflectionPerm, reflection_apply_self]
 
-/-- The root of the self-reflection of `i` is the negative of the root of `i`. -/
+/-- The root of the self-reflection of {lean}`i` is the negative of the root of {lean}`i`. -/
 lemma root_reflectionPerm_self {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (P : RootPairing ι R M N) (i : ι) :
     P.root (P.reflectionPerm i i) = -P.root i := by
@@ -163,8 +174,8 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N)
 
-/-- Root negation is an involution of the root index type: it is the `InvolutiveNeg` supplied by
-`RootPairing.indexNeg`, written through the self-reflection permutation. -/
+/-- Root negation is an involution of the root index type: it is the {name}`InvolutiveNeg` supplied
+by {name}`RootPairing.indexNeg`, written through the self-reflection permutation. -/
 lemma reflectionPerm_self_involutive : Function.Involutive fun i : ι ↦ P.reflectionPerm i i := by
   let := P.indexNeg
   simpa only [← RootPairing.indexNeg_neg] using neg_involutive
@@ -211,8 +222,8 @@ section Map
 variable {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module R M₂] [AddCommGroup N₂] [Module R N₂]
   {P₂ : RootPairing ι₂ R M₂ N₂}
 
-/-- **An equivalence of root pairings carries positive roots to positive roots**: the positive
-roots of the transported base `b.map e` are the images of the positive roots of `b`. -/
+/-- *An equivalence of root pairings carries positive roots to positive roots*: the positive
+roots of the transported base {lean}`b.map e` are the images of the positive roots of {lean}`b`. -/
 @[simp]
 theorem posRoots_map (e : P.Equiv P₂) : posRoots P₂ (b.map e) = e.indexEquiv '' posRoots P b := by
   ext j
@@ -269,7 +280,7 @@ lemma mem_negRootsFinset [Finite ι] (i : ι) : i ∈ negRootsFinset P b ↔ i �
   (negRoots_finite P b).mem_toFinset
 
 /-- The finset of positive roots is the filter of the positivity predicate, which is the shape a
-consumer that counts positive roots by `Finset.filter` meets them in. -/
+consumer that counts positive roots by {name}`Finset.filter` meets them in. -/
 lemma posRootsFinset_eq_filter [Fintype ι] [DecidablePred b.IsPos] :
     posRootsFinset P b = Finset.univ.filter fun i ↦ b.IsPos i := by
   ext i
@@ -313,8 +324,8 @@ lemma reflectionPerm_self_mem_posRoots_iff_mem_negRoots (i : ι) :
     P.reflectionPerm i i ∈ posRoots P b ↔ i ∈ negRoots P b := by
   exact (mem_posRoots P b _).trans (isPos_reflectionPerm_self_iff_mem_negRoots P b i)
 
-/-- The negative of a root `j` is a positive root other than `i` exactly when `j` is a negative
-root other than `-i`. -/
+/-- The negative of a root {lean}`j` is a positive root other than {lean}`i` exactly when {lean}`j`
+is a negative root other than $`-i`. -/
 lemma reflectionPerm_self_mem_posRoots_diff_singleton_iff (i j : ι) :
     P.reflectionPerm j j ∈ posRoots P b \ {i} ↔ j ∈ negRoots P b \ {P.reflectionPerm i i} := by
   rw [Set.mem_sdiff, Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_singleton_iff,
@@ -339,9 +350,9 @@ theorem not_isPos_of_root_eq_neg {i j : ι} (hj : b.IsPos j) (h : P.root i = -P.
   exact hj
 
 variable {P b} in
-/-- **The positive root label of a reflection is unique.** In a reduced root pairing, if the
-reflections in two positive roots move a weight `x` to the same point, and that point is not `x`,
-then the two roots are equal. -/
+/-- *The positive root label of a reflection is unique.* In a reduced root pairing, if the
+reflections in two positive roots move a weight {lean}`x` to the same point, and that point is not
+{lean}`x`, then the two roots are equal. -/
 theorem eq_of_isPos_of_reflection_eq [P.IsReduced] {β γ : ι} (hβ : b.IsPos β) (hγ : b.IsPos γ)
     {x : M} (h : P.reflection β x = P.reflection γ x) (hx : P.reflection β x ≠ x) : β = γ := by
   have hc : P.coroot' β x • P.root β ≠ 0 := fun h0 ↦ hx (by rw [P.reflection_apply, h0, sub_zero])
@@ -369,7 +380,8 @@ theorem _root_.RootPairing.ker_coroot'_eq_iff_of_mem_posRoots [P.flip.IsReduced]
   · rfl
   · exact absurd hβ (reflectionPerm_self_notMem_posRoots P b hα)
 
-/-- Two positive roots define the same reflection in `P.weylGroup` if and only if they are equal. -/
+/-- Two positive roots define the same reflection in {lean}`P.weylGroup` if and only if they are
+equal. -/
 theorem _root_.RootPairing.ofIdx_eq_ofIdx_iff_of_mem_posRoots [P.IsReduced] {α β : ι}
     (hα : α ∈ posRoots P b) (hβ : β ∈ posRoots P b) :
     RootPairing.weylGroup.ofIdx P α = RootPairing.weylGroup.ofIdx P β ↔ α = β := by
@@ -390,8 +402,8 @@ lemma add_mem_posRoots {i j k : ι} (hi : i ∈ posRoots P b) (hj : j ∈ posRoo
   RootPairing.Base.IsPos.add hi hj hk
 
 variable {P b} in
-/-- A root `jα + kβ` with `j, k > 0` and `α`, `β` positive is positive, of height larger than
-those of `α` and `β`. -/
+/-- A root $`j\alpha + k\beta` with $`j, k > 0` and {lean}`α`, {lean}`β` positive is positive, of
+height larger than those of {lean}`α` and {lean}`β`. -/
 theorem mem_posRoots_and_max_height_lt {α β δ : ι} (hα : α ∈ posRoots P b)
     (hβ : β ∈ posRoots P b) {j k : ℕ} (hj : 0 < j) (hk : 0 < k)
     (hδ : P.root δ = j • P.root α + k • P.root β) :
@@ -445,7 +457,7 @@ lemma exists_root_eq_sum_nat_of_mem_posRoots {i : ι} (hi : i ∈ posRoots P b) 
 /-! ### The cone of nonnegative combinations of the simple roots -/
 
 omit [CharZero R] in
-/-- The **positive root cone** `Q⁺` of a base: the additive submonoid generated by the simple
+/-- The *positive root cone* $`Q^+` of a base: the additive submonoid generated by the simple
 roots, that is the set of nonnegative integer combinations of them. -/
 def posRootCone : AddSubmonoid M := AddSubmonoid.closure (P.root '' b.support)
 
@@ -464,8 +476,8 @@ theorem mem_posRootCone {v : M} :
   exact exists_congr fun _ => eq_comm
 
 omit [CharZero R] in
-/-- Membership in the positive root cone, spelled out in coordinates indexed by a finite type `κ`
-whose map `e` to the root indices is a bijection onto the simple roots. -/
+/-- Membership in the positive root cone, spelled out in coordinates indexed by a finite type
+{lean}`κ` whose map {lean}`e` to the root indices is a bijection onto the simple roots. -/
 theorem mem_posRootCone_iff_exists_nat_of_bijOn {κ : Type*} [Fintype κ] {e : κ → ι}
     (he : Set.BijOn e Set.univ b.support) {v : M} :
     v ∈ posRootCone P b ↔ ∃ c : κ → ℕ, v = ∑ i, c i • P.root (e i) := by
@@ -486,7 +498,7 @@ theorem root_mem_posRootCone_of_mem_posRoots {i : ι} (hi : i ∈ posRoots P b) 
   let ⟨f, _, hf⟩ := exists_root_eq_sum_nat_of_mem_posRoots P b hi
   (mem_posRootCone P b).mpr ⟨f, hf⟩
 
-/-- **A root is positive exactly when it lies in the positive root cone.** -/
+/-- *A root is positive exactly when it lies in the positive root cone.* -/
 theorem mem_posRoots_iff_root_mem_posRootCone {i : ι} :
     i ∈ posRoots P b ↔ P.root i ∈ posRootCone P b := by
   refine ⟨root_mem_posRootCone_of_mem_posRoots P b, fun hi => ?_⟩
@@ -497,20 +509,20 @@ theorem mem_posRoots_iff_root_mem_posRootCone {i : ι} :
   exact Finset.sum_nonneg fun j _ => Int.natCast_nonneg (f j)
 
 variable {P b} in
-/-- **The negative of a root lies in the positive root cone exactly when the root is negative.** -/
+/-- *The negative of a root lies in the positive root cone exactly when the root is negative.* -/
 theorem neg_root_mem_posRootCone_iff {i : ι} : -P.root i ∈ posRootCone P b ↔ ¬ b.IsPos i := by
   rw [← RootPairing.root_reflectionPerm_self, ← mem_posRoots_iff_root_mem_posRootCone,
     reflectionPerm_self_mem_posRoots_iff_mem_negRoots, mem_negRoots]
 
 variable {P} in
-/-- **A root is positive exactly when it lies in the additive submonoid generated by the simple
-roots.** -/
+/-- *A root is positive exactly when it lies in the additive submonoid generated by the simple
+roots.* -/
 theorem _root_.RootPairing.Base.isPos_iff_root_mem_closure {i : ι} :
     b.IsPos i ↔ P.root i ∈ AddSubmonoid.closure (P.root '' b.support) :=
   mem_posRoots_iff_root_mem_posRootCone P b
 
 omit [CharZero R] in
-/-- **The height of a nonnegative integer combination of the simple roots** is the total number of
+/-- *The height of a nonnegative integer combination of the simple roots* is the total number of
 simple roots occurring in it, every simple root having height one. -/
 theorem heightLinearMap_sum_nsmul_root [P.IsRootSystem] (f : ι → ℕ) :
     heightLinearMap P b (∑ j ∈ b.support, f j • P.root j)
@@ -520,7 +532,7 @@ theorem heightLinearMap_sum_nsmul_root [P.IsRootSystem] (f : ι → ℕ) :
     rw [map_nsmul, heightLinearMap_simpleRoot P b ⟨j, hj⟩, nsmul_eq_mul, mul_one]
 
 omit [CharZero R] in
-/-- **The height functional takes natural-number values on the positive root cone**: the height of
+/-- *The height functional takes natural-number values on the positive root cone*: the height of
 a nonnegative integer combination of simple roots is the total number of simple roots in it, every
 simple root having height one. This is what makes the height of a cone member a legitimate
 induction parameter. -/
@@ -529,7 +541,7 @@ theorem exists_natCast_eq_heightLinearMap_of_mem_posRootCone [P.IsRootSystem] {u
   obtain ⟨f, rfl⟩ := (mem_posRootCone P b).mp hu
   exact ⟨∑ j ∈ b.support, f j, heightLinearMap_sum_nsmul_root P b f⟩
 
-/-- **The only member of the positive root cone of height zero is zero.** The height counts the
+/-- *The only member of the positive root cone of height zero is zero.* The height counts the
 simple roots occurring in a member, so a member of height zero has no summand at all. -/
 theorem eq_zero_of_mem_posRootCone_of_heightLinearMap_eq_zero [P.IsRootSystem] {u : M}
     (hu : u ∈ posRootCone P b) (hheight : heightLinearMap P b u = 0) : u = 0 := by
@@ -538,7 +550,7 @@ theorem eq_zero_of_mem_posRootCone_of_heightLinearMap_eq_zero [P.IsRootSystem] {
   exact Finset.sum_eq_zero fun j hj => by rw [hheight j hj, zero_smul]
 
 omit [CharZero R] in
-/-- **A coroot functional takes integer values on the positive root cone**: a nonnegative integer
+/-- *A coroot functional takes integer values on the positive root cone*: a nonnegative integer
 combination of the simple roots pairs with a coroot to the matching combination of Cartan
 integers. -/
 theorem exists_intCast_eq_coroot'_of_mem_posRootCone [P.IsCrystallographic] {u : M}
@@ -554,8 +566,8 @@ theorem exists_intCast_eq_coroot'_of_mem_posRootCone [P.IsCrystallographic] {u :
     rw [map_nsmul, P.root_coroot'_eq_pairing, nsmul_eq_mul, hpair]
 
 omit [CharZero R] in
-/-- **A weight on which the simple coroots take integer values pairs integrally with every
-coroot**, since every coroot is an integer combination of the simple coroots. -/
+/-- *A weight on which the simple coroots take integer values pairs integrally with every
+coroot*, since every coroot is an integer combination of the simple coroots. -/
 theorem _root_.RootPairing.exists_intCast_eq_coroot'_of_forall_mem_support {x : M}
     (hx : ∀ i ∈ b.support, ∃ m : ℤ, P.coroot' i x = (m : R)) (j : ι) :
     ∃ m : ℤ, P.coroot' j x = (m : R) := by
@@ -576,7 +588,7 @@ theorem _root_.RootPairing.exists_intCast_eq_coroot'_of_forall_mem_support {x : 
     exact ⟨z * m, by simp [hm]⟩
 
 omit [CharZero R] in
-/-- **Scalar proportionality of simple coroot pairings extends to all coroots**, since every
+/-- *Scalar proportionality of simple coroot pairings extends to all coroots*, since every
 coroot is an integer combination of the simple coroots. -/
 theorem _root_.RootPairing.mul_coroot'_eq_of_forall_mem_support {𝕜 : Type*} [Ring 𝕜] [Algebra R 𝕜]
     {r₁ r₂ : 𝕜} {x₁ x₂ : M}
@@ -593,9 +605,9 @@ theorem _root_.RootPairing.mul_coroot'_eq_of_forall_mem_support {𝕜 : Type*} [
 
 omit [CharZero R] in
 variable {P} in
-/-- **A weight killed by the simple coroots is fixed by the Weyl group**: it is killed by every
-coroot (`RootPairing.coroot'_eq_zero_of_forall_mem_support`), so every reflection generating the
-Weyl group fixes it. -/
+/-- *A weight killed by the simple coroots is fixed by the Weyl group*: it is killed by every coroot
+({name}`RootPairing.coroot'_eq_zero_of_forall_mem_support`), so every reflection generating the Weyl
+group fixes it. -/
 theorem smul_eq_self_of_forall_coroot'_eq_zero {x : M} (hx : ∀ i ∈ b.support, P.coroot' i x = 0)
     (w : P.weylGroup) : w • x = x :=
   RootPairing.weylGroup_smul_eq_self_of_mem_corootKer
@@ -614,7 +626,7 @@ theorem _root_.RootPairing.toLinearMap_apply_nonneg_of_mem_posRootCone [Preorder
 
 omit [CharZero R] in
 variable {P b} in
-/-- **A member of the positive root cone has nonnegative coordinates** in the basis of simple
+/-- *A member of the positive root cone has nonnegative coordinates* in the basis of simple
 roots. -/
 theorem toWeightBasis_repr_nonneg_of_mem_posRootCone [PartialOrder R] [IsOrderedRing R]
     [P.IsRootSystem] {v : M} (hv : v ∈ posRootCone P b) (i : b.support) :
@@ -626,8 +638,9 @@ theorem toWeightBasis_repr_nonneg_of_mem_posRootCone [PartialOrder R] [IsOrdered
   exact Finset.sum_nonneg fun j _ ↦ nsmul_nonneg (Finsupp.single_nonneg.mpr zero_le_one i) _
 
 omit [CharZero R] in
-/-- A natural combination of simple roots in which `αₖ` does not occur pairs nonpositively with
-the simple coroot `αₖ^∨`, since distinct simple roots have nonpositive Cartan integers. -/
+/-- A natural combination of simple roots in which $`\alpha_k` does not occur pairs nonpositively
+with the simple coroot $`\alpha_k^\vee`, since distinct simple roots have nonpositive Cartan
+integers. -/
 theorem _root_.RootPairing.coroot'_sum_nsmul_root_nonpos [LinearOrder R] [IsStrictOrderedRing R]
     [Finite ι] [P.IsCrystallographic] {k : ι} (hk : k ∈ b.support) {c : ι → ℕ} (hck : c k = 0) :
     P.coroot' k (∑ j ∈ b.support, c j • P.root j) ≤ 0 := by
@@ -640,13 +653,14 @@ theorem _root_.RootPairing.coroot'_sum_nsmul_root_nonpos [LinearOrder R] [IsStri
     rw [← P.algebraMap_pairingIn ℤ, algebraMap_int_eq, eq_intCast, Int.cast_nonpos]
     exact b.pairingIn_le_zero_of_ne hjk hj hk
 
-/-- **The positive root cone is pointed**: the only member whose negative is again a member is
+/-- *The positive root cone is pointed*: the only member whose negative is again a member is
 zero. Expanding a member and its negative in the simple roots, the total coefficient vector is
 nonnegative and sums to zero and, the simple roots being linearly independent, must vanish, so each
 coefficient vector does.
 
-This is what makes the cone an order on weights: `μ ≤ λ` defined by `λ - μ ∈ Q⁺` is antisymmetric,
-and a weight cannot be reached from itself through a nonempty chain of positive roots. -/
+This is what makes the cone an order on weights: $`\mu \le \lambda` defined by
+$`\lambda - \mu \in Q^+` is antisymmetric, and a weight cannot be reached from itself through a
+nonempty chain of positive roots. -/
 theorem isPointed_posRootCone : (posRootCone P b).IsPointed := by
   classical
   intro u hu hu'
@@ -665,21 +679,21 @@ theorem isPointed_posRootCone : (posRootCone P b).IsPointed := by
   have : f j = 0 := by have := hzero j hj; omega
   rw [this, zero_smul]
 
-/-- **A member of the positive root cone that is cancelled by another member is zero**: pointedness
+/-- *A member of the positive root cone that is cancelled by another member is zero*: pointedness
 of the cone, in the additive form the weight order uses. -/
 theorem eq_zero_of_add_eq_zero_of_mem_posRootCone {u v : M} (hu : u ∈ posRootCone P b)
     (hv : v ∈ posRootCone P b) (huv : u + v = 0) : u = 0 :=
   (isPointed_posRootCone P b).eq_zero_of_mem_of_neg_mem hu
     (by rwa [neg_eq_of_add_eq_zero_right huv])
 
-/-- **A positive root is never cancelled inside the positive root cone.** A positive root is a
-nonzero member of the cone, so `TauCeti.eq_zero_of_add_eq_zero_of_mem_posRootCone` forbids it. -/
+/-- *A positive root is never cancelled inside the positive root cone.* A positive root is a nonzero
+member of the cone, so {name}`TauCeti.eq_zero_of_add_eq_zero_of_mem_posRootCone` forbids it. -/
 theorem root_add_ne_zero_of_mem_posRoots_of_mem_posRootCone {i : ι} (hi : i ∈ posRoots P b)
     {v : M} (hv : v ∈ posRootCone P b) : P.root i + v ≠ 0 := fun hsum =>
   P.ne_zero i (eq_zero_of_add_eq_zero_of_mem_posRootCone P b
     (root_mem_posRootCone_of_mem_posRoots P b hi) hv hsum)
 
-/-- **A nonempty sum of positive roots is nonzero.** Splitting off one summand, the rest is a
+/-- *A nonempty sum of positive roots is nonzero.* Splitting off one summand, the rest is a
 nonnegative integer combination of the simple roots, and a positive root is never cancelled inside
 that cone.
 
@@ -694,30 +708,30 @@ theorem sum_root_ne_zero_of_mem_posRoots {κ : Type*} {s : Finset κ} (hs : s.No
     (AddSubmonoid.sum_mem _ fun x hx =>
       root_mem_posRootCone_of_mem_posRoots P b (hf x (Finset.mem_of_mem_erase hx)))
 
-/-- **The sum of a set of positive roots lies in the positive root cone.** -/
+/-- *The sum of a set of positive roots lies in the positive root cone.* -/
 theorem sum_root_mem_posRootCone_of_subset [Finite ι] {A : Finset ι}
     (hA : A ⊆ posRootsFinset P b) : ∑ i ∈ A, P.root i ∈ posRootCone P b :=
   sum_mem fun i hi ↦
     root_mem_posRootCone_of_mem_posRoots P b ((mem_posRootsFinset P b i).mp (hA hi))
 
-/-- **The sum of a set of positive roots is zero exactly when the set is empty.** -/
+/-- *The sum of a set of positive roots is zero exactly when the set is empty.* -/
 theorem sum_root_eq_zero_iff_of_subset [Finite ι] {A : Finset ι}
     (hA : A ⊆ posRootsFinset P b) : ∑ i ∈ A, P.root i = 0 ↔ A = ∅ := by
   refine ⟨fun h ↦ Finset.not_nonempty_iff_eq_empty.mp fun hne ↦ ?_, fun h ↦ by simp [h]⟩
   exact sum_root_ne_zero_of_mem_posRoots P b hne (f := id)
     (fun i hi ↦ (mem_posRootsFinset P b i).mp (hA hi)) h
 
-/-- **A simple root dominates only itself.** If a natural multiple of a simple root `αᵢ` exceeds a
-positive root `αⱼ` inside the cone `Q⁺`, then `αⱼ` is `αᵢ`.
+/-- *A simple root dominates only itself.* If a natural multiple of a simple root $`\alpha_i`
+exceeds a positive root $`\alpha_j` inside the cone $`Q^+`, then $`\alpha_j` is $`\alpha_i`.
 
-Expanding both `αⱼ` and the difference in the simple roots and comparing coefficients, which is
-legitimate because the simple roots are linearly independent, leaves `αⱼ` a natural multiple of
-`αᵢ`; the multiple is `1` because a base contains no proper multiple of one of its members
-(`RootPairing.Base.eq_one_or_neg_one_of_mem_support_of_smul_mem`).
+Expanding both $`\alpha_j` and the difference in the simple roots and comparing coefficients, which
+is legitimate because the simple roots are linearly independent, leaves $`\alpha_j` a natural
+multiple of $`\alpha_i`; the multiple is $`1` because a base contains no proper multiple of one of
+its members ({name}`RootPairing.Base.eq_one_or_neg_one_of_mem_support_of_smul_mem`).
 
-This is the combinatorial input to the integrability relation of a highest weight module: it is
-what confines a positive root vector raising the weight `lam - (n + 1) αᵢ` to the single direction
-`αᵢ`. -/
+This is the combinatorial input to the integrability relation of a highest weight module: it is what
+confines a positive root vector raising the weight $`\lambda - (n + 1) \alpha_i` to the single
+direction $`\alpha_i`. -/
 theorem eq_of_nsmul_root_sub_root_mem_posRootCone [Finite ι] [HasUniqueDiv M]
     [HasUniqueDiv N] {i : ι} (hi : i ∈ b.support) {j : ι} (hj : j ∈ posRoots P b) {n : ℕ}
     (h : n • P.root i - P.root j ∈ posRootCone P b) : j = i := by
@@ -821,7 +835,7 @@ theorem ncard_posRoots_eq_natCard_div_two [Finite ι] :
   Nat.eq_div_of_mul_eq_right (by norm_num) (two_mul_ncard_posRoots P b)
 
 /-- Reflecting a positive root in a simple root never produces that simple root: the only root
-sent to a simple root `αᵢ` by `sᵢ` is `-αᵢ`, which is negative. -/
+sent to a simple root $`\alpha_i` by $`s_i` is $`-\alpha_i`, which is negative. -/
 lemma reflectionPerm_ne_of_mem_posRoots {i j : ι} (hi : i ∈ b.support)
     (hj : j ∈ posRoots P b) :
     P.reflectionPerm i j ≠ i := by
@@ -852,9 +866,9 @@ theorem ncard_setOf_isPos_and_coroot'_ne_zero_eq_add (x : M) :
     tauto
   · exact disjoint_left.mpr fun i hi hi' ↦ hi.2.not_gt hi'.2
 
-/-- **The positive roots not orthogonal to a weight are as many as the roots pairing negatively with
-it.** Root negation carries the positive roots pairing positively with `x` onto the negative roots
-pairing negatively with it. -/
+/-- *The positive roots not orthogonal to a weight are as many as the roots pairing negatively with
+it.* Root negation carries the positive roots pairing positively with {lean}`x` onto the negative
+roots pairing negatively with it. -/
 theorem ncard_setOf_isPos_and_coroot'_ne_zero_eq_ncard_setOf_coroot'_neg (x : M) :
     {i | b.IsPos i ∧ P.coroot' i x ≠ 0}.ncard = {i | P.coroot' i x < 0}.ncard := by
   have hall : {i | P.coroot' i x < 0} =
@@ -889,7 +903,7 @@ end NotOrthogonal
 section Indecomposable
 
 variable {P b} in
-/-- **A simple root is not the sum of two positive roots.** -/
+/-- *A simple root is not the sum of two positive roots.* -/
 theorem root_ne_add_of_mem_support {i : ι} (hi : i ∈ b.support) {j k : ι}
     (hj : b.IsPos j) (hk : b.IsPos k) : P.root i ≠ P.root j + P.root k := fun h ↦ by
   -- Heights add, a positive root has height at least `1`, and a simple root has height exactly `1`.
@@ -901,7 +915,7 @@ theorem root_ne_add_of_mem_support {i : ι} (hi : i ∈ b.support) {j k : ι}
 variable [Finite ι] [IsDomain R] [P.IsCrystallographic]
 
 variable {P b} in
-/-- **A positive root that is not simple is a positive root plus a simple root.** -/
+/-- *A positive root that is not simple is a positive root plus a simple root.* -/
 theorem exists_isPos_root_eq_add_of_notMem_support {i : ι} (hi : b.IsPos i)
     (hi' : i ∉ b.support) :
     ∃ j ∈ b.support, ∃ k, b.IsPos k ∧ P.root i = P.root k + P.root j := by
@@ -914,7 +928,7 @@ theorem exists_isPos_root_eq_add_of_notMem_support {i : ι} (hi : b.IsPos i)
   exact ⟨j, hj, k, hi.sub hj hk, by rw [hk]; module⟩
 
 variable {P b} in
-/-- **The simple roots are exactly the indecomposable positive roots.** This is the description of
+/-- *The simple roots are exactly the indecomposable positive roots.* This is the description of
 the base that mentions only the additive structure of the positive roots, so it is the one that
 transports along an additive bijection of the positive roots. -/
 theorem mem_support_iff_isPos_and_forall_ne_add {i : ι} :
@@ -929,7 +943,8 @@ theorem mem_support_iff_isPos_and_forall_ne_add {i : ι} :
 end Indecomposable
 
 variable {P} in
-/-- A root `m(-αᵢ) + nγ` with `n > 0` is not `αᵢ`, when `-αᵢ` and `γ` are linearly independent. -/
+/-- A root $`m(-\alpha_i) + n\gamma` with $`n > 0` is not $`\alpha_i`, when $`-\alpha_i` and
+{lean}`γ` are linearly independent. -/
 theorem ne_of_root_eq_nsmul_reflectionPerm_self_add {i γ δ : ι}
     (hlin : LinearIndependent R ![P.root (P.reflectionPerm i i), P.root γ]) {m n : ℕ} (hn : 0 < n)
     (hδ : P.root δ = m • P.root (P.reflectionPerm i i) + n • P.root γ) :
@@ -941,7 +956,8 @@ theorem ne_of_root_eq_nsmul_reflectionPerm_self_add {i γ δ : ι}
   exact hn.ne' (by exact_mod_cast h.2)
 
 variable {P} in
-/-- A root `mα + nγ` with `n > 0` is not `α`, when `α` and `γ` are linearly independent. -/
+/-- A root $`m\alpha + n\gamma` with $`n > 0` is not $`\alpha`, when $`\alpha` and {lean}`γ` are
+linearly independent. -/
 theorem ne_of_root_eq_nsmul_add {i γ δ : ι} (hlin : LinearIndependent R ![P.root i, P.root γ])
     {m n : ℕ} (hn : 0 < n) (hδ : P.root δ = m • P.root i + n • P.root γ) :
     δ ≠ i := by
@@ -953,7 +969,8 @@ theorem ne_of_root_eq_nsmul_add {i γ δ : ι} (hlin : LinearIndependent R ![P.r
 variable [Finite ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
 /-- A simple reflection preserves the set of positive roots other than its own simple root. Both
-directions follow from the forward implication because `P.reflectionPerm i` is an involution. -/
+directions follow from the forward implication because {lean}`P.reflectionPerm i` is an involution.
+-/
 lemma reflectionPerm_mem_posRoots_diff_singleton_iff {i : ι} (hi : i ∈ b.support) (j : ι) :
     P.reflectionPerm i j ∈ posRoots P b \ {i} ↔ j ∈ posRoots P b \ {i} := by
   have key : ∀ k : ι, k ∈ posRoots P b \ {i} → P.reflectionPerm i k ∈ posRoots P b \ {i} := by
@@ -965,8 +982,8 @@ lemma reflectionPerm_mem_posRoots_diff_singleton_iff {i : ι} (hi : i ∈ b.supp
   simpa only [P.reflectionPerm_self i j] using key _ h
 
 /-- A simple reflection preserves the set of negative roots other than the negative of its own
-simple root: `sᵢ` commutes with negation, and negation exchanges these roots with the positive
-roots other than `αᵢ`. -/
+simple root: $`s_i` commutes with negation, and negation exchanges these roots with the positive
+roots other than $`\alpha_i`. -/
 lemma reflectionPerm_mem_negRoots_diff_singleton_iff {i : ι} (hi : i ∈ b.support) (j : ι) :
     P.reflectionPerm i j ∈ negRoots P b \ {P.reflectionPerm i i} ↔
       j ∈ negRoots P b \ {P.reflectionPerm i i} := by
@@ -979,9 +996,10 @@ lemma reflectionPerm_mem_negRoots_diff_singleton_iff {i : ι} (hi : i ∈ b.supp
     reflectionPerm_self_mem_posRoots_diff_singleton_iff]
 
 variable {P b} in
-/-- A root `m(-αᵢ) + nγ`, for a simple root `αᵢ`, a positive root `γ ≠ αᵢ` and `n > 0`, is positive
-when `-αᵢ` and `γ` are linearly independent: its reflection in `αᵢ` is `mαᵢ + n sᵢγ`, a positive
-root other than `αᵢ`. -/
+/-- A root $`m(-\alpha_i) + n\gamma`, for a simple root $`\alpha_i`, a positive root
+$`\gamma \ne \alpha_i` and $`n > 0`, is positive when $`-\alpha_i` and {lean}`γ` are linearly
+independent: its reflection in $`\alpha_i` is $`m\alpha_i + n s_i\gamma`, a positive root other than
+$`\alpha_i`. -/
 theorem mem_posRoots_of_root_eq_nsmul_reflectionPerm_self_add {i γ δ : ι} (hi : i ∈ b.support)
     (hγ : γ ∈ posRoots P b \ {i})
     (hlin : LinearIndependent R ![P.root (P.reflectionPerm i i), P.root γ]) {m n : ℕ} (hn : 0 < n)
@@ -1011,7 +1029,7 @@ theorem bijOn_reflectionPerm_posRoots_diff_singleton {i : ι} (hi : i ∈ b.supp
     (fun _ hj ↦ (reflectionPerm_mem_posRoots_diff_singleton_iff P b hi _).mpr hj)
     (fun _ hj ↦ (reflectionPerm_mem_posRoots_diff_singleton_iff P b hi _).mpr hj)
 
-/-- The finset form of `reflectionPerm_mem_posRoots_diff_singleton_iff`. -/
+/-- The finset form of {name}`reflectionPerm_mem_posRoots_diff_singleton_iff`. -/
 lemma reflectionPerm_mem_posRootsFinset_erase_iff [DecidableEq ι] {i : ι} (hi : i ∈ b.support)
     (j : ι) :
     P.reflectionPerm i j ∈ (posRootsFinset P b).erase i ↔ j ∈ (posRootsFinset P b).erase i := by
@@ -1020,9 +1038,9 @@ lemma reflectionPerm_mem_posRootsFinset_erase_iff [DecidableEq ι] {i : ι} (hi 
   simp only [Finset.mem_erase, mem_posRootsFinset]
   tauto
 
-/-- **Reindexing along a simple reflection leaves a sum over the other positive roots unchanged.**
-Since `sᵢ` permutes the positive roots other than `αᵢ`, summing any function over them is
-insensitive to precomposition with `sᵢ`. -/
+/-- *Reindexing along a simple reflection leaves a sum over the other positive roots unchanged.*
+Since $`s_i` permutes the positive roots other than $`\alpha_i`, summing any function over them is
+insensitive to precomposition with $`s_i`. -/
 lemma sum_posRootsFinset_erase_comp_reflectionPerm [DecidableEq ι] {A : Type*} [AddCommMonoid A]
     {i : ι} (hi : i ∈ b.support) (f : ι → A) :
     ∑ j ∈ (posRootsFinset P b).erase i, f (P.reflectionPerm i j)
@@ -1031,10 +1049,11 @@ lemma sum_posRootsFinset_erase_comp_reflectionPerm [DecidableEq ι] {A : Type*} 
     (fun j ↦ (reflectionPerm_mem_posRootsFinset_erase_iff P b hi j).symm) fun _ _ ↦ rfl
 
 variable {P b} in
-/-- **Reflecting a weight in a simple root moves only that root across a predicate.** If the
-pairing of `x` with `αᵢ^∨` satisfies `p` and that of `sᵢ x` does not, then one positive root fewer
-pairs with `sᵢ x` inside `p` than with `x`: `sᵢ` matches up the other positive roots, since
-`⟨sᵢ x, γ^∨⟩ = ⟨x, (sᵢ γ)^∨⟩`. -/
+/-- *Reflecting a weight in a simple root moves only that root across a predicate.* If the pairing
+of {lean}`x` with $`\alpha_i^\vee` satisfies {lean}`p` and that of $`s_i x` does not, then one
+positive root fewer pairs with $`s_i x` inside {lean}`p` than with {lean}`x`: $`s_i` matches up the
+other positive roots, since
+$`\langle s_i x, \gamma^\vee \rangle = \langle x, (s_i \gamma)^\vee \rangle`. -/
 theorem ncard_setOf_isPos_and_coroot'_reflection_add_one {p : R → Prop} {i : ι}
     (hi : i ∈ b.support) {x : M} (hx : p (P.coroot' i x))
     (hix : ¬ p (P.coroot' i (P.reflection i x))) :
@@ -1069,10 +1088,11 @@ lemma _root_.RootPairing.Base.isPos_reflectionPerm_iff {i j : ι} (hj : j ∈ b.
   simpa [P.reflectionPerm_self] using h.reflectionPerm hj hne
 
 variable {P} in
-/-- **Positivity agrees for bases with the same simple indices of root pairings with the same
-reflection permutations**: if `Q` is a crystallographic reduced root pairing on the same indices
-whose reflections permute the indices as those of `P` do, and `b'` is a base of `Q` with the same
-support as `b`, then `b'.IsPos i ↔ b.IsPos i` for every index `i`. -/
+/-- *Positivity agrees for bases with the same simple indices of root pairings with the same
+reflection permutations*: if {lean}`Q` is a crystallographic reduced root pairing on the same
+indices whose reflections permute the indices as those of {lean}`P` do, and {lean}`b'` is a base of
+{lean}`Q` with the same support as {lean}`b`, then {lean}`b'.IsPos i ↔ b.IsPos i` for every index
+{lean}`i`. -/
 theorem _root_.RootPairing.Base.isPos_iff_of_reflectionPerm_eq {S M' N' : Type*} [CommRing S]
     [CharZero S] [IsDomain S] [AddCommGroup M'] [Module S M'] [AddCommGroup N'] [Module S N']
     {Q : RootPairing ι S M' N'} [Q.IsCrystallographic] [Q.IsReduced] (b' : Q.Base)
@@ -1099,7 +1119,7 @@ theorem _root_.RootPairing.Base.isPos_iff_of_reflectionPerm_eq {S M' N' : Type*}
       RootPairing.Base.isPos_reflectionPerm_iff Q b' (hs ▸ hk) hjk (by rwa [hQ k k])]
     exact hj
 
-/-- **A root is positive for a base exactly when its coroot is positive for that base.** -/
+/-- *A root is positive for a base exactly when its coroot is positive for that base.* -/
 @[simp]
 theorem _root_.RootPairing.Base.isPos_flip_iff
     [P.flip.IsReduced] (i : ι) : b.flip.IsPos i ↔ b.IsPos i :=

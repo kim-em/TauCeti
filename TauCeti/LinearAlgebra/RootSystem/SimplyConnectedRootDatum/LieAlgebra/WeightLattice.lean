@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.RootLattice
 
+set_option doc.verso true
+
 /-!
 # The root lattice lies in the weight lattice of a faithful representation
 
@@ -23,7 +25,7 @@ full weight lattice: the adjoint representation generally does not.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 27.
 -/
 
 public section

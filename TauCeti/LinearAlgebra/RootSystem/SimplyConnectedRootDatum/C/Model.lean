@@ -7,77 +7,86 @@ module
 
 public import TauCeti.Data.Fin.Basic
 public import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classical model of type `Cₙ` in the pinned coordinates
+# The classical model of type $`C_n` in the pinned coordinates
 
 This file sets up the coordinates in which
-`TauCeti.DynkinType.typeCSimplyConnectedRootDatum` is built, and proves everything about the roots
-of type `Cₙ` that can be said before they are indexed: the two coordinate families, the signed
-classical basis vectors `± e_a` out of which every root is a sum of two, and the action of a
-reflection on those signed basis vectors.
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.C.Datum")}`TauCeti.DynkinType.typeCSimplyConnectedRootDatum`
+is built, and proves everything about the roots of type $`C_n` that can be said before they are
+indexed: the two coordinate families, the signed classical basis vectors $`\pm e_a` out of which
+every root is a sum of two, and the action of a reflection on those signed basis vectors.
 
-Write `e₀, …, e_{n-1}` for the standard basis of the classical model `ℤ ^ n`, in which the roots of
-type `Cₙ` are the short roots `± e_a ± e_b` with `a ≠ b` and the long roots `± 2 e_a`, with simple
-roots `αᵢ = eᵢ - eᵢ₊₁` for `i < n - 1` and `α_{n-1} = 2 e_{n-1}`. The corresponding simple coroots
-are `αᵢ^∨ = eᵢ - eᵢ₊₁` and `α_{n-1}^∨ = e_{n-1}`, and they are a basis of the classical lattice,
-which is what makes `Cₙ` the classical family whose whole construction stays inside the classical
-basis vectors: both
+Write $`e_0, \ldots, e_{n-1}` for the standard basis of the classical model $`\mathbb{Z}^n`, in
+which the roots of type $`C_n` are the short roots $`\pm e_a \pm e_b` with $`a \ne b` and the long
+roots $`\pm 2 e_a`, with simple roots $`\alpha_i = e_i - e_{i+1}` for $`i < n - 1` and
+$`\alpha_{n-1} = 2 e_{n-1}`. The corresponding simple coroots are $`\alpha_i^\vee = e_i - e_{i+1}`
+and $`\alpha_{n-1}^\vee = e_{n-1}`, and they are a basis of the classical lattice, which is what
+makes $`C_n` the classical family whose whole construction stays inside the classical basis vectors:
+both
 
-```text
+```
 weight n a   = (⟨e_a, αₖ^∨⟩)ₖ         = ([a = k] - [a = k + 1])ₖ,
 coweight n a = (coefficient of αₖ^∨)ₖ = ([a ≤ k])ₖ
 ```
 
-are integral, the second because `e_a = ∑ a ≤ k, αₖ^∨`. Everything here is a finite calculation with
-these two families, resting on the single identity
-`TauCeti.DynkinType.TypeC.weight_dotProduct_coweight`, which says that the pinned pairing sees the
-classical pairing `⟨e_a, e_c⟩ = [a = c]` exactly.
+are integral, the second because $`e_a = \sum_{a \le k} \alpha_k^\vee`. Everything here is a finite
+calculation with these two families, resting on the single identity
+{forward}`TauCeti.DynkinType.TypeC.weight_dotProduct_coweight`, which says that the pinned pairing
+sees the classical pairing $`\langle e_a, e_c\rangle = [a = c]` exactly.
 
-The reflection in the root `p + q` acts on signed basis vectors by the involution exchanging `p`
-with `-q` and `-p` with `q`; that is `TauCeti.DynkinType.TypeC.signedReflection`, and its
-uniformity in the shape of the root is what makes the two reflection axioms one five-case
-calculation rather than one case per pair of shapes. The long roots are the case `p = q`, where the
-coroot is the halved `p` rather than `p + q`, and that is the only asymmetry between the two
+The reflection in the root $`p + q` acts on signed basis vectors by the involution exchanging $`p`
+with $`-q` and $`-p` with $`q`; that is {forward}`TauCeti.DynkinType.TypeC.signedReflection`, and
+its uniformity in the shape of the root is what makes the two reflection axioms one five-case
+calculation rather than one case per pair of shapes. The long roots are the case $`p = q`, where the
+coroot is the halved $`p` rather than $`p + q`, and that is the only asymmetry between the two
 calculations.
 
 ## The domain of the pair operations
 
-A pair `(p, q)` of signed basis vectors names a root only when `q ≠ signedNeg p`. On the excluded
-diagonal `q = -p` the sum `p + q` is zero, which is no root, and there is no reflection in it, so
-outside that hypothesis `TauCeti.DynkinType.TypeC.pairRoot`,
-`TauCeti.DynkinType.TypeC.pairCoroot` and `TauCeti.DynkinType.TypeC.signedReflection` are total
-functions carrying auxiliary data with no root-theoretic meaning. On the diagonal
-`pairRoot p (signedNeg p) = 0`, `pairCoroot p (signedNeg p) = 0`, and
-`signedReflection p (signedNeg p)` is the identity, so the reflection lemmas and the bound on the
-pairings hold for every pair, trivially on the diagonal.
-The other pairing lemmas below assume `q ≠ signedNeg p`, and the root indices of the datum are
-built so that the hypothesis always holds.
+A pair $`(p, q)` of signed basis vectors names a root only when
+{forward_lean (ns := TauCeti.DynkinType.TypeC)}`q ≠ signedNeg p`. On the excluded diagonal $`q = -p`
+the sum $`p + q` is zero, which is no root, and there is no reflection in it, so outside that
+hypothesis {forward}`TauCeti.DynkinType.TypeC.pairRoot`,
+{forward}`TauCeti.DynkinType.TypeC.pairCoroot` and
+{forward}`TauCeti.DynkinType.TypeC.signedReflection` are total functions carrying auxiliary data
+with no root-theoretic meaning. On the diagonal
+{forward_lean (ns := TauCeti.DynkinType.TypeC)}`pairRoot p (signedNeg p) = 0`,
+{forward_lean (ns := TauCeti.DynkinType.TypeC)}`pairCoroot p (signedNeg p) = 0`, and
+{forward_lean (ns := TauCeti.DynkinType.TypeC)}`signedReflection p (signedNeg p)` is the identity,
+so the reflection lemmas and the bound on the pairings hold for every pair, trivially on the
+diagonal. The other pairing lemmas below assume
+{forward_lean (ns := TauCeti.DynkinType.TypeC)}`q ≠ signedNeg p`, and the root indices of the datum
+are built so that the hypothesis always holds.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.TypeC.weight` and `TauCeti.DynkinType.TypeC.coweight`: the character- and
-  cocharacter-lattice coordinates of a classical basis vector.
-* `TauCeti.DynkinType.TypeC.pairRoot` and `TauCeti.DynkinType.TypeC.pairCoroot`: the root `p + q`
-  and its coroot, in those coordinates, for `q ≠ signedNeg p`.
-* `TauCeti.DynkinType.TypeC.signedReflection`: the reflection in `p + q`, on signed basis vectors,
-  for `q ≠ signedNeg p`.
+* {forward}`TauCeti.DynkinType.TypeC.weight` and {forward}`TauCeti.DynkinType.TypeC.coweight`: the
+  character- and cocharacter-lattice coordinates of a classical basis vector.
+* {forward}`TauCeti.DynkinType.TypeC.pairRoot` and {forward}`TauCeti.DynkinType.TypeC.pairCoroot`:
+  the root $`p + q` and its coroot, in those coordinates, for
+  {forward_lean (ns := TauCeti.DynkinType.TypeC)}`q ≠ signedNeg p`.
+* {forward}`TauCeti.DynkinType.TypeC.signedReflection`: the reflection in $`p + q`, on signed basis
+  vectors, for {forward_lean (ns := TauCeti.DynkinType.TypeC)}`q ≠ signedNeg p`.
 
 ## Main results
 
-* `TauCeti.DynkinType.TypeC.span_range_weight_eq_top`: the classical weights span the full
+* {forward}`TauCeti.DynkinType.TypeC.span_range_weight_eq_top`: the classical weights span the full
   character lattice in every rank.
-* `TauCeti.DynkinType.TypeC.signedWeight_signedReflection` and
-  `TauCeti.DynkinType.TypeC.signedCoweight_signedReflection`: the reflection acts as the reflection
-  formula says it does.
-* `TauCeti.DynkinType.TypeC.pairRoot_reflection` and
-  `TauCeti.DynkinType.TypeC.pairCoroot_reflection`: the transported form of those two identities,
-  which is what the root datum's reflection axioms consume.
+* {forward}`TauCeti.DynkinType.TypeC.signedWeight_signedReflection` and
+  {forward}`TauCeti.DynkinType.TypeC.signedCoweight_signedReflection`: the reflection acts as the
+  reflection formula says it does.
+* {forward}`TauCeti.DynkinType.TypeC.pairRoot_reflection` and
+  {forward}`TauCeti.DynkinType.TypeC.pairCoroot_reflection`: the transported form of those two
+  identities, which is what the root datum's reflection axioms consume.
 
 ## References
 
 The coordinates and the node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
-4--6*, Plate III, and Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+4--6*, Plate III, and Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 section 12.1.
 -/
 
@@ -97,8 +106,8 @@ variable {n : ℕ}
 
 /-! ## The two coordinate families -/
 
-/-- The character-lattice coordinates of the classical basis vector `e_a` of type `Cₙ`: its
-pairings `⟨e_a, αₖ^∨⟩ = [a = k] - [a = k + 1]` against the simple coroots. -/
+/-- The character-lattice coordinates of the classical basis vector $`e_a` of type $`C_n`: its
+pairings $`\langle e_a, \alpha_k^\vee\rangle = [a = k] - [a = k + 1]` against the simple coroots. -/
 def weight (n a : ℕ) : Fin n → ℤ :=
   fun k => (if a = (k : ℕ) then 1 else 0) - (if a = (k : ℕ) + 1 then 1 else 0)
 
@@ -106,8 +115,8 @@ def weight (n a : ℕ) : Fin n → ℤ :=
     weight n a k = (if a = (k : ℕ) then 1 else 0) - (if a = (k : ℕ) + 1 then 1 else 0) :=
   by rw [weight]
 
-/-- The cocharacter-lattice coordinates of the classical basis vector `e_a` of type `Cₙ`, read off
-`e_a = ∑ a ≤ k, αₖ^∨`: the `k`-th coordinate is `[a ≤ k]`. -/
+/-- The cocharacter-lattice coordinates of the classical basis vector $`e_a` of type $`C_n`, read
+off $`e_a = \sum_{a \le k} \alpha_k^\vee`: the $`k`-th coordinate is $`[a \le k]`. -/
 def coweight (n a : ℕ) : Fin n → ℤ :=
   fun k => if a ≤ (k : ℕ) then 1 else 0
 
@@ -120,9 +129,9 @@ lemma coweight_eq_zero_of_le {a : ℕ} (ha : n ≤ a) : coweight n a = 0 := by
   have := k.isLt
   exact ite_eq_right (by omega)
 
-/-- The fundamental pairing identity of type `Cₙ`: the two pinned lattices see the classical
-pairing `⟨e_a, e_c⟩ = [a = c]` exactly, with no correction term, because the simple coroots of `Cₙ`
-are a basis of the classical lattice. -/
+/-- The fundamental pairing identity of type $`C_n`: the two pinned lattices see the classical
+pairing $`\langle e_a, e_c\rangle = [a = c]` exactly, with no correction term, because the simple
+coroots of $`C_n` are a basis of the classical lattice. -/
 lemma weight_dotProduct_coweight {a c : ℕ} (ha : a < n) :
     weight n a ⬝ᵥ coweight n c = if a = c then 1 else 0 := by
   have key : ∀ b : ℕ, ∑ k : Fin n, (if b = (k : ℕ) then (1 : ℤ) else 0) *
@@ -143,7 +152,7 @@ lemma weight_dotProduct_coweight {a c : ℕ} (ha : a < n) :
 
 /-! ## Generation of the character lattice -/
 
-/-- **The classical type-`Cₙ` weights generate the full character lattice.** Each standard
+/-- *The classical type-$`C_n` weights generate the full character lattice.* Each standard
 coordinate character is the partial sum of the weights through that coordinate. -/
 theorem span_range_weight_eq_top (n : ℕ) :
     Submodule.span ℤ (Set.range (fun a : Fin n => weight n a)) = ⊤ := by
@@ -192,11 +201,11 @@ theorem span_range_weight_eq_top (n : ℕ) :
 
 /-! ## Signed basis vectors -/
 
-/-- A signed classical basis vector `± e_a`, the atom out of which every root of type `Cₙ` is built
-as a sum of two. -/
+/-- A signed classical basis vector $`\pm e_a`, the atom out of which every root of type $`C_n` is
+built as a sum of two. -/
 abbrev Signed (n : ℕ) := Fin n × Bool
 
-/-- The opposite `∓ e_a` of a signed basis vector. -/
+/-- The opposite $`\mp e_a` of a signed basis vector. -/
 def signedNeg (x : Signed n) : Signed n := (x.1, !x.2)
 
 @[simp] lemma signedNeg_mk (a : Fin n) (s : Bool) :
@@ -248,8 +257,8 @@ def signedCoweight (x : Signed n) : Fin n → ℤ :=
   obtain ⟨a, s⟩ := x
   cases s <;> simp [signedCoweight, signedNeg]
 
-/-- The pinned pairing of two signed basis vectors: `1` on the diagonal, `-1` on opposites, and `0`
-otherwise. -/
+/-- The pinned pairing of two signed basis vectors: $`1` on the diagonal, $`-1` on opposites, and
+$`0` otherwise. -/
 lemma signedWeight_dotProduct_signedCoweight (x y : Signed n) :
     signedWeight x ⬝ᵥ signedCoweight y =
       if x = y then 1 else if x = signedNeg y then -1 else 0 := by
@@ -295,20 +304,21 @@ lemma signedWeight_injective : Injective (signedWeight (n := n)) := by
 
 /-! ## Roots and coroots of a pair of signed basis vectors -/
 
-/-- The root `p + q` attached to a pair of signed basis vectors, in fundamental-weight coordinates.
+/-- The root $`p + q` attached to a pair of signed basis vectors, in fundamental-weight coordinates.
 
-This is a root only under `y ≠ signedNeg x`; on the excluded diagonal `y = -x` the value is `0`,
-which is no root. -/
+This is a root only under {lean}`y ≠ signedNeg x`; on the excluded diagonal $`y = -x` the value is
+$`0`, which is no root. -/
 def pairRoot (x y : Signed n) : Fin n → ℤ := signedWeight x + signedWeight y
 
 lemma pairRoot_def (x y : Signed n) : pairRoot x y = signedWeight x + signedWeight y := by
   rw [pairRoot]
 
-/-- The coroot of the root `p + q`, in simple-coroot coordinates. It is `p + q` again for the short
-roots `p ≠ q`, and the halved `p` for the long roots `p = q`.
+/-- The coroot of the root $`p + q`, in simple-coroot coordinates. It is $`p + q` again for the
+short roots $`p \ne q`, and the halved $`p` for the long roots $`p = q`.
 
-This is the coroot of a root only under `y ≠ signedNeg x`; on the excluded diagonal `y = -x` there
-is no root `x + y`, and the value is `0` (`TauCeti.DynkinType.TypeC.pairCoroot_self_signedNeg`). -/
+This is the coroot of a root only under {lean}`y ≠ signedNeg x`; on the excluded diagonal $`y = -x`
+there is no root $`x + y`, and the value is $`0`
+({forward}`TauCeti.DynkinType.TypeC.pairCoroot_self_signedNeg`). -/
 def pairCoroot (x y : Signed n) : Fin n → ℤ :=
   if x = y then signedCoweight x else signedCoweight x + signedCoweight y
 
@@ -322,11 +332,11 @@ def pairCoroot (x y : Signed n) : Fin n → ℤ :=
 lemma pairRoot_comm (x y : Signed n) : pairRoot x y = pairRoot y x :=
   add_comm _ _
 
-/-- On the diagonal `q = signedNeg p` the vector `p + q` is zero. -/
+/-- On the diagonal {forward_lean}`q = signedNeg p` the vector $`p + q` is zero. -/
 @[simp] lemma pairRoot_self_signedNeg (p : Signed n) : pairRoot p (signedNeg p) = 0 := by
   rw [pairRoot_def, signedWeight_signedNeg, add_neg_cancel]
 
-/-- The diagonal `q = signedNeg p` with the arguments swapped. -/
+/-- The diagonal {forward_lean}`q = signedNeg p` with the arguments swapped. -/
 @[simp] lemma pairRoot_signedNeg_self (p : Signed n) : pairRoot (signedNeg p) p = 0 := by
   rw [pairRoot_comm, pairRoot_self_signedNeg]
 
@@ -335,12 +345,12 @@ lemma pairCoroot_comm (x y : Signed n) : pairCoroot x y = pairCoroot y x := by
   · rfl
   · rw [pairCoroot, pairCoroot, ite_eq_right h, ite_eq_right h.symm, add_comm]
 
-/-- On the diagonal `q = signedNeg p` the coroot vector is zero, like the root vector
-(`TauCeti.DynkinType.TypeC.pairRoot_self_signedNeg`). -/
+/-- On the diagonal {forward_lean}`q = signedNeg p` the coroot vector is zero, like the root vector
+({name}`TauCeti.DynkinType.TypeC.pairRoot_self_signedNeg`). -/
 @[simp] lemma pairCoroot_self_signedNeg (p : Signed n) : pairCoroot p (signedNeg p) = 0 := by
   rw [pairCoroot_of_ne (signedNeg_ne p).symm, signedCoweight_signedNeg, add_neg_cancel]
 
-/-- The diagonal `q = signedNeg p` with the arguments swapped. -/
+/-- The diagonal {forward_lean}`q = signedNeg p` with the arguments swapped. -/
 @[simp] lemma pairCoroot_signedNeg_self (p : Signed n) : pairCoroot (signedNeg p) p = 0 := by
   rw [pairCoroot_comm, pairCoroot_self_signedNeg]
 
@@ -355,7 +365,7 @@ lemma pairRoot_dotProduct_pairCoroot_self {p q : Signed n} (h : q ≠ signedNeg 
       signedWeight_dotProduct_eq_zero hpq.symm h]
     ring
 
-/-- Cartan integers between roots in the classical type `C` model have absolute value at most
+/-- Cartan integers between roots in the classical type $`C` model have absolute value at most
 two. -/
 lemma abs_pairRoot_dotProduct_pairCoroot_le_two {x y p q : Signed n} :
     |pairRoot x y ⬝ᵥ pairCoroot p q| ≤ 2 := by
@@ -383,8 +393,9 @@ lemma abs_pairRoot_dotProduct_pairCoroot_le_two {x y p q : Signed n} :
       abs_add_le _ _
     _ ≤ 2 := by omega
 
-/-- A signed basis vector pairs to at least `1` with the coroot of `p + q` exactly when it is `p` or
-`q`. This is the recognition principle behind injectivity of the roots and coroots. -/
+/-- A signed basis vector pairs to at least $`1` with the coroot of $`p + q` exactly when it is
+{lean}`p` or {lean}`q`. This is the recognition principle behind injectivity of the roots and
+coroots. -/
 lemma one_le_dotProduct_pairCoroot_iff {p q : Signed n} (h : q ≠ signedNeg p)
     (z : Signed n) :
     1 ≤ signedWeight z ⬝ᵥ pairCoroot p q ↔ (z = p ∨ z = q) := by
@@ -416,7 +427,7 @@ lemma one_le_dotProduct_pairCoroot_iff {p q : Signed n} (h : q ≠ signedNeg p)
         have h2 := signedWeight_dotProduct_nonneg (x := q) (y := p) h
         omega
 
-/-- The root half of `TauCeti.DynkinType.TypeC.one_le_dotProduct_pairCoroot_iff`. -/
+/-- The root half of {name}`TauCeti.DynkinType.TypeC.one_le_dotProduct_pairCoroot_iff`. -/
 lemma one_le_pairRoot_dotProduct_iff {p q : Signed n} (h : q ≠ signedNeg p)
     (z : Signed n) :
     1 ≤ pairRoot p q ⬝ᵥ signedCoweight z ↔ (z = p ∨ z = q) := by
@@ -441,14 +452,14 @@ lemma one_le_pairRoot_dotProduct_iff {p q : Signed n} (h : q ≠ signedNeg p)
 
 /-! ## The reflection on signed basis vectors -/
 
-/-- Reflection in the root `p + q`, acting on signed basis vectors: it exchanges `p` with `-q` and
-`-p` with `q`, and fixes everything else. On a long root `p = q` the two exchanges coincide and this
-is the sign change at the index of `p`.
+/-- Reflection in the root $`p + q`, acting on signed basis vectors: it exchanges {lean}`p` with
+$`-q` and $`-p` with {lean}`q`, and fixes everything else. On a long root $`p = q` the two exchanges
+coincide and this is the sign change at the index of {lean}`p`.
 
-This is the reflection in a root only under `q ≠ signedNeg p`. On the diagonal `q = -p` there is
-no root `p + q` to reflect in; there the map is the identity
-(`TauCeti.DynkinType.TypeC.signedReflection_self_signedNeg`) and `p + q = 0`, so the reflection
-formulas below hold trivially. -/
+This is the reflection in a root only under {lean}`q ≠ signedNeg p`. On the diagonal $`q = -p` there
+is no root $`p + q` to reflect in; there the map is the identity
+({forward}`TauCeti.DynkinType.TypeC.signedReflection_self_signedNeg`) and $`p + q = 0`, so the
+reflection formulas below hold trivially. -/
 def signedReflection (p q z : Signed n) : Signed n :=
   if z = p then signedNeg q
   else if z = signedNeg q then p
@@ -490,8 +501,8 @@ def signedReflection (p q z : Signed n) : Signed n :=
     (h3 : z ≠ signedNeg p) (h4 : z ≠ signedNeg q) : signedReflection p q z = z := by
   rw [signedReflection, ite_eq_right h1, ite_eq_right h4, ite_eq_right h3, ite_eq_right h2]
 
-/-- On the diagonal `q = signedNeg p`, where `p + q` is not a root, `signedReflection p q` is the
-identity. -/
+/-- On the diagonal {forward_lean}`q = signedNeg p`, where $`p + q` is not a root,
+{forward_lean}`signedReflection p q` is the identity. -/
 @[simp] lemma signedReflection_self_signedNeg (p z : Signed n) :
     signedReflection p (signedNeg p) z = z := by
   by_cases h1 : z = p
@@ -500,7 +511,7 @@ identity. -/
   · rw [h3, signedReflection_signedNeg_left]
   exact signedReflection_of_ne h1 h3 h3 (by rwa [signedNeg_signedNeg])
 
-/-- The diagonal `q = signedNeg p` with the arguments swapped. -/
+/-- The diagonal {forward_lean}`q = signedNeg p` with the arguments swapped. -/
 @[simp] lemma signedReflection_signedNeg_self (p z : Signed n) :
     signedReflection (signedNeg p) p z = z := by
   simpa only [signedNeg_signedNeg] using signedReflection_self_signedNeg (signedNeg p) z
@@ -536,7 +547,7 @@ lemma pairRoot_dotProduct_of_ne {p q z : Signed n} (h1 : z ≠ p) (h2 : z ≠ q)
     signedWeight_dotProduct_eq_zero (Ne.symm h2)
       (fun hc => h4 (by rw [hc, signedNeg_signedNeg])), add_zero]
 
-/-- **The reflection in a root acts on signed basis vectors.** This is the whole content of the
+/-- *The reflection in a root acts on signed basis vectors.* This is the whole content of the
 reflection axiom for the roots, and it is uniform in the shapes of both roots involved: the same
 five-case calculation covers the short and the long reflecting root. -/
 lemma signedWeight_signedReflection (p q z : Signed n) :
@@ -561,7 +572,7 @@ lemma signedWeight_signedReflection (p q z : Signed n) :
         · rw [signedReflection_of_ne h1 h2 h3 h4, dotProduct_pairCoroot_of_ne h1 h2 h3 h4]
           module
 
-/-- The coroot half of `TauCeti.DynkinType.TypeC.signedWeight_signedReflection`. The long
+/-- The coroot half of {name}`TauCeti.DynkinType.TypeC.signedWeight_signedReflection`. The long
 reflecting root is a genuine second case here, its coroot being the halved one. -/
 lemma signedCoweight_signedReflection (p q z : Signed n) :
     signedCoweight (signedReflection p q z) =
@@ -608,8 +619,8 @@ lemma signedCoweight_signedReflection (p q z : Signed n) :
           · rw [signedReflection_of_ne h1 h2 h3 h4, pairRoot_dotProduct_of_ne h1 h2 h3 h4]
             module
 
-/-- Applying `TauCeti.DynkinType.TypeC.signedReflection p q` twice is the identity, for all `p`
-and `q`. -/
+/-- Applying {lean}`TauCeti.DynkinType.TypeC.signedReflection p q` twice is the identity, for all
+{lean}`p` and {lean}`q`. -/
 @[simp] lemma signedReflection_signedReflection (p q z : Signed n) :
     signedReflection p q (signedReflection p q z) = z := by
   by_cases h1 : z = p
@@ -622,7 +633,8 @@ and `q`. -/
   · rw [h4, signedReflection_signedNeg_right, signedReflection_left]
   rw [signedReflection_of_ne h1 h2 h3 h4, signedReflection_of_ne h1 h2 h3 h4]
 
-/-- `TauCeti.DynkinType.TypeC.signedReflection p q` is an involution, for all `p` and `q`. -/
+/-- {lean}`TauCeti.DynkinType.TypeC.signedReflection p q` is an involution, for all {lean}`p` and
+{lean}`q`. -/
 lemma signedReflection_involutive (p q : Signed n) : Involutive (signedReflection p q) :=
   signedReflection_signedReflection p q
 
@@ -637,7 +649,7 @@ lemma signedReflection_injective (p q : Signed n) : Injective (signedReflection 
     signedWeight_signedNeg z, neg_dotProduct, neg_smul]
   module
 
-/-- Reflection in the root `p + q` transports the root of a pair to the root of the reflected
+/-- Reflection in the root $`p + q` transports the root of a pair to the root of the reflected
 pair. -/
 lemma pairRoot_reflection (p q x y : Signed n) :
     pairRoot x y - (pairRoot x y ⬝ᵥ pairCoroot p q) • pairRoot p q
@@ -650,7 +662,7 @@ lemma pairRoot_reflection (p q x y : Signed n) :
   rw [signedWeight_signedReflection p q x, signedWeight_signedReflection p q y, add_dotProduct]
   module
 
-/-- The coroot half of `TauCeti.DynkinType.TypeC.pairRoot_reflection`. -/
+/-- The coroot half of {name}`TauCeti.DynkinType.TypeC.pairRoot_reflection`. -/
 lemma pairCoroot_reflection (p q x y : Signed n) :
     pairCoroot x y - (pairRoot p q ⬝ᵥ pairCoroot x y) • pairCoroot p q
       = pairCoroot (signedReflection p q x) (signedReflection p q y) := by

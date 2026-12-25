@@ -8,21 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.ActsBy
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.Reorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a Coxeter element does not depend on the ordering
 
-The two word moves of `TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.Reorder` preserve the
-characteristic polynomial of the matrix by which a word acts on the simple roots: a commutation
+The two word moves of {module}`TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.Reorder` preserve
+the characteristic polynomial of the matrix by which a word acts on the simple roots: a commutation
 move does not change the Weyl-group element, hence not its matrix
-(`RootPairing.Base.ActsBy.unique`), and a cyclic shift replaces `S W` by `W S`, which has the same
-characteristic polynomial.
+({name}`RootPairing.Base.ActsBy.unique`), and a cyclic shift replaces $`S W` by $`W S`, which has
+the same characteristic polynomial.
 
 ## Main results
 
-* `RootPairing.Base.charpoly_prod_reflMatrix_eq_of_isOneDegenerateOrder`: for a base whose Dynkin
-  diagram has a one-degenerate order, the matrices of all Coxeter elements on the simple roots have
-  the same characteristic polynomial.
+* {forward}`RootPairing.Base.charpoly_prod_reflMatrix_eq_of_isOneDegenerateOrder`: for a base whose
+  Dynkin diagram has a one-degenerate order, the matrices of all Coxeter elements on the simple
+  roots have the same characteristic polynomial.
 -/
 
 public section
@@ -34,7 +37,7 @@ namespace RootPairing.Base
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N} [P.IsCrystallographic] [IsDomain R] [CharZero R]
 
-/-- **All Coxeter elements have the same characteristic polynomial** (of their matrices on the
+/-- *All Coxeter elements have the same characteristic polynomial* (of their matrices on the
 simple roots) when the Dynkin diagram of the base has a one-degenerate order. -/
 theorem charpoly_prod_reflMatrix_eq_of_isOneDegenerateOrder [DecidableEq ι] (b : P.Base)
     {S : List b.support} (hnd : S.Nodup)

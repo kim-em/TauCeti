@@ -12,42 +12,47 @@ import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.Orbit
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Number
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartite factorisation of the longest element of a finite Weyl group
 
-Given a `Bool`-valued two-colouring `c` of the Dynkin diagram of a base `b` of a finite
-crystallographic reduced root system, let `w_T` and `w_F` be the products of the simple reflections
-of colour `true` and `false` (`CoxeterSystem.colorClassProd`), and let `u = w_T * w_F` be the
-corresponding bipartite Coxeter element (`CoxeterSystem.bipartiteCoxeterElement`), of order `h`.
+Given a {name}`Bool`-valued two-colouring $`c` of the Dynkin diagram of a base $`b` of a finite
+crystallographic reduced root system, let $`w_T` and $`w_F` be the products of the simple
+reflections of colour {name}`true` and {name}`false` ({name}`CoxeterSystem.colorClassProd`), and let
+$`u = w_T \cdot w_F` be the corresponding bipartite Coxeter element
+({name}`CoxeterSystem.bipartiteCoxeterElement`), of order $`h`.
 
 This file proves Bourbaki's alternating expression for the longest element
-`TauCeti.longestElement P b` when the Dynkin diagram is connected:
-* if `h` is even, `w₀ = u ^ (h / 2)`;
-* if `h` is odd, `w₀ = u ^ (h / 2) * w_T = (u⁻¹) ^ (h / 2) * w_F`.
+{name}`TauCeti.longestElement` of $`P` and $`b` when the Dynkin diagram is connected:
+* if $`h` is even, $`w_0 = u^{h / 2}`;
+* if $`h` is odd, $`w_0 = u^{h / 2} \cdot w_T = (u^{-1})^{h / 2} \cdot w_F`.
 
-As an immediate consequence, conjugating a colour-class product `w_x` by `w₀` fixes `w_x` when `h`
-is even and swaps `w_T` with `w_F` when `h` is odd; equivalently, the opposition involution
-`TauCeti.oppositionPerm P b` preserves `c` when `h` is even and reverses both colours when `h` is
-odd.
+As an immediate consequence, conjugating a colour-class product $`w_x` by $`w_0` fixes $`w_x` when
+$`h` is even and swaps $`w_T` with $`w_F` when $`h` is odd; equivalently, the opposition involution
+{name}`TauCeti.oppositionPerm` of $`P` and $`b` preserves $`c` when $`h` is even and reverses both
+colours when $`h` is odd.
 
 ## Main results
 
-* `RootPairing.isPos_weylGroupToPerm_bipartiteCoxeterElement_pow`: for `i` of colour `true` and
-  `2 * m < h`, `u ^ m • αᵢ` is a positive root.
-* `RootPairing.longestElement_eq_bipartiteCoxeterElement_pow`: `w₀ = u ^ (h / 2)` for even `h`.
-* `RootPairing.longestElement_eq_bipartiteCoxeterElement_pow_mul_colorClassProd`:
-  `w₀ = u ^ (h / 2) * w_T` for odd `h`.
-* `RootPairing.color_oppositionPerm_of_even` and
-  `RootPairing.color_oppositionPerm_of_odd`: the effect of `TauCeti.oppositionPerm` on the
-  two-colouring `c`.
+* {forward}`RootPairing.isPos_weylGroupToPerm_bipartiteCoxeterElement_pow`: for $`i` of colour
+  {name}`true` and $`2 \cdot m < h`, $`u^m \cdot \alpha_i` is a positive root.
+* {forward}`RootPairing.longestElement_eq_bipartiteCoxeterElement_pow`: $`w_0 = u^{h / 2}` for even
+  $`h`.
+* {forward}`RootPairing.longestElement_eq_bipartiteCoxeterElement_pow_mul_colorClassProd`:
+  $`w_0 = u^{h / 2} \cdot w_T` for odd $`h`.
+* {forward}`RootPairing.color_oppositionPerm_of_even` and
+  {forward}`RootPairing.color_oppositionPerm_of_odd`: the effect of {name}`TauCeti.oppositionPerm`
+  on the two-colouring $`c`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, Exercise 2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, Exercise 2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   §§3.18--3.19.
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*, Invent. Math.
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_, Invent. Math.
   154 (2003), Lemma 2.1.
 -/
 
@@ -221,8 +226,8 @@ private theorem bipartiteCoxeterElement_neg_monotonicity {i : b.support} (hi : c
       Base.IsPos.neg_iff_not, not_not]
     simpa only [← add_assoc] using hnext
 
-/-- For any simple root `i` of colour `true` and `2 * m < orderOf u`, `u ^ m • αᵢ` is a positive
-root. -/
+/-- For any simple root {lean}`i` of colour {name}`true` and
+$`2 \cdot m < \operatorname{orderOf}(u)`, $`u^m \cdot \alpha_i` is a positive root. -/
 theorem isPos_weylGroupToPerm_bipartiteCoxeterElement_pow {i : b.support} (hi : c i = true)
     {m : ℕ} (hm : 2 * m < orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c)) :
     b.IsPos
@@ -302,8 +307,8 @@ private theorem not_isPos_bipartiteCoxeterElement_pow_half_of_even
   · rw [← hs'eq, Base.IsPos.neg_iff_not, not_not]
     exact b.isPos_of_mem_support s'.property
 
-/-- **Bourbaki's bipartite formula for the longest element when `h` is even**:
-`w₀ = (w_T * w_F) ^ (h / 2)`. -/
+/-- *Bourbaki's bipartite formula for the longest element when $`h` is even*:
+$`w_0 = (w_T \cdot w_F)^{h / 2}`. -/
 theorem longestElement_eq_bipartiteCoxeterElement_pow
     (heven : Even (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c))) :
     longestElement P b =
@@ -332,7 +337,8 @@ theorem longestElement_eq_bipartiteCoxeterElement_pow
     rwa [hpow'] at hs'
   · exact not_isPos_bipartiteCoxeterElement_pow_half_of_even P b c hconn heven c hc rfl
 
-/-- If the bipartite Coxeter order is `2 * q`, its `q`-th power is the longest element. -/
+/-- If the bipartite Coxeter order is $`2 \cdot q`, its {lean}`q`-th power is the longest element.
+-/
 theorem longestElement_eq_bipartiteCoxeterElement_pow_of_orderOf_eq {q : ℕ}
     (hq : orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c) = 2 * q) :
     longestElement P b = (weylCoxeterSystem P b).bipartiteCoxeterElement c ^ q := by
@@ -341,8 +347,8 @@ theorem longestElement_eq_bipartiteCoxeterElement_pow_of_orderOf_eq {q : ℕ}
   rw [longestElement_eq_bipartiteCoxeterElement_pow P b c hconn heven, hq,
     Nat.mul_div_right _ (by decide)]
 
-/-- **Bourbaki's bipartite formula for the longest element when `h` is odd**:
-`w₀ = (w_T * w_F) ^ (h / 2) * w_T`. -/
+/-- *Bourbaki's bipartite formula for the longest element when $`h` is odd*:
+$`w_0 = (w_T \cdot w_F)^{h / 2} \cdot w_T`. -/
 theorem longestElement_eq_bipartiteCoxeterElement_pow_mul_colorClassProd
     (hodd : Odd (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c))) :
     longestElement P b =
@@ -391,7 +397,7 @@ theorem longestElement_eq_bipartiteCoxeterElement_pow_mul_colorClassProd
       weylGroupToPerm_neg, Base.IsPos.neg_iff_not, not_not]
     exact isPos_weylGroupToPerm_bipartiteCoxeterElement_pow P b c hconn hc hlt
 
-/-- The colour-swapped odd-`h` formula: `w₀ = (w_T * w_F)⁻¹ ^ (h / 2) * w_F`. -/
+/-- The colour-swapped odd-$`h` formula: $`w_0 = (w_T \cdot w_F{)^{-1}}^{h / 2} \cdot w_F`. -/
 theorem longestElement_eq_bipartiteCoxeterElement_inv_pow_mul_colorClassProd
     (hodd : Odd (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c))) :
     longestElement P b =
@@ -412,7 +418,7 @@ theorem longestElement_eq_bipartiteCoxeterElement_inv_pow_mul_colorClassProd
   exact longestElement_eq_bipartiteCoxeterElement_pow_mul_colorClassProd P b c' hconn
     (hord'.symm ▸ hodd)
 
-/-- Conjugating a colour-class product by `w₀` fixes it when `h` is even. -/
+/-- Conjugating a colour-class product by $`w_0` fixes it when $`h` is even. -/
 theorem longestElement_mul_colorClassProd_mul_longestElement_of_even
     (heven : Even (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c))) (x : Bool) :
     longestElement P b * (weylCoxeterSystem P b).colorClassProd c x * longestElement P b =
@@ -422,7 +428,7 @@ theorem longestElement_mul_colorClassProd_mul_longestElement_of_even
     (hs.pow_right _).eq, ← mul_assoc,
     inv_pow, mul_inv_cancel, one_mul]
 
-/-- Conjugating a colour-class product by `w₀` swaps the two colour classes when `h` is odd. -/
+/-- Conjugating a colour-class product by $`w_0` swaps the two colour classes when $`h` is odd. -/
 theorem longestElement_mul_colorClassProd_mul_longestElement_of_odd
     (hodd : Odd (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c))) (x : Bool) :
     longestElement P b * (weylCoxeterSystem P b).colorClassProd c x * longestElement P b =
@@ -457,8 +463,8 @@ theorem longestElement_mul_colorClassProd_mul_longestElement_of_odd
       ← mul_assoc, CoxeterSystem.colorClassProd_mul_self, one_mul]
 
 omit hconn [P.IsRootSystem] in
-/-- Conjugating `colorClassProd c x` by `w₀` reverses colour-class membership along
-`oppositionPerm`. -/
+/-- Conjugating $`\operatorname{colorClassProd}(c, x)` by $`w_0` reverses colour-class membership
+along {name}`oppositionPerm`. -/
 private theorem color_oppositionPerm_eq_of_conj (x y : Bool)
     (hconj : longestElement P b * (weylCoxeterSystem P b).colorClassProd c x * longestElement P b =
       (weylCoxeterSystem P b).colorClassProd c y)
@@ -482,7 +488,7 @@ private theorem color_oppositionPerm_eq_of_conj (x y : Bool)
   obtain ⟨j, hj, hjeq⟩ := hmem
   exact (Subtype.ext hjeq) ▸ hj
 
-/-- When `h` is even, the opposition involution preserves the two-colouring of the Dynkin
+/-- When $`h` is even, the opposition involution preserves the two-colouring of the Dynkin
 diagram. -/
 theorem color_oppositionPerm_of_even
     (heven : Even (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c)))
@@ -490,7 +496,7 @@ theorem color_oppositionPerm_of_even
   color_oppositionPerm_eq_of_conj P b c (c i) (c i)
     (longestElement_mul_colorClassProd_mul_longestElement_of_even P b c hconn heven (c i)) rfl
 
-/-- When `h` is odd, the opposition involution reverses both colours of the Dynkin diagram. -/
+/-- When $`h` is odd, the opposition involution reverses both colours of the Dynkin diagram. -/
 theorem color_oppositionPerm_of_odd
     (hodd : Odd (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c)))
     (i : b.support) : c (oppositionPerm P b i) = !c i :=
@@ -511,8 +517,8 @@ theorem longestElement_mul_colorClassProd (x : Bool) :
   · rw [(altBool_eq_not_iff_odd _ _).mpr h,
       longestElement_mul_colorClassProd_mul_longestElement_of_odd P b c hconn h]
 
-/-- The colour of `oppositionPerm P b i` equals the `h`-th alternating colour starting from
-`c i`. -/
+/-- The colour of {lean}`oppositionPerm P b i` equals the $`h`-th alternating colour starting from
+{lean}`c i`. -/
 theorem color_oppositionPerm_eq_altBool (i : b.support) :
     c (oppositionPerm P b i) =
       altBool (c i) (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c)) := by
@@ -541,7 +547,7 @@ variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R] [AddCommGroup
   [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem]
 
 /-- At each positive even step through the Coxeter order, the Weyl walk starting with
-`true` sends a simple root of colour `true` to a positive root. -/
+{name}`true` sends a simple root of colour {name}`true` to a positive root. -/
 lemma isPos_weylWalk_true_even (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) {i : b.support} (hi : c i = true) {k : ℕ}
@@ -590,8 +596,8 @@ lemma isPos_weylWalk_true_even (b : P.Base)
     rw [b.rootCoefficients_coe, b.rootCoefficients_colorClassProd_apply] at hc1
     simp [hne.symm, hjF'] at hc1
 
-/-- From step `1` through the Coxeter order, the Weyl walk starting with `true` sends a
-simple root of colour `true` to a positive root. -/
+/-- From step $`1` through the Coxeter order, the Weyl walk starting with {name}`true` sends a
+simple root of colour {name}`true` to a positive root. -/
 lemma isPos_weylWalk_true (b : P.Base) (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected)
     {i : b.support} (hi : c i = true) {m : ℕ} (hm1 : 1 ≤ m)

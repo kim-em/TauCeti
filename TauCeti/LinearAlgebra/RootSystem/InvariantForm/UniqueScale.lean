@@ -10,41 +10,46 @@ public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 public import Mathlib.LinearAlgebra.RootSystem.Irreducible
 public import TauCeti.LinearAlgebra.RootSystem.Basic
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on an irreducible root pairing differ by a scalar
 
 On an irreducible root pairing an invariant form is determined by its value on a single root: if
-`C (α, α) = c * B (α, α)` for one root `α`, then `C = c • B`. Indeed the coroot normalisation
-`2 ⟨x, α⟩ = ⟨x, α^∨⟩ ⟨α, α⟩` of `RootPairing.InvariantForm.two_mul_apply_root` puts `α` in the
-radical of `C - c • B`, this radical is stable under the reflections, and irreducibility then makes
-it the whole space.
+$`C(\alpha, \alpha) = c \cdot B(\alpha, \alpha)` for one root $`\alpha`, then $`C = c \cdot B`.
+Indeed the coroot normalisation
+$`2 \langle x, \alpha \rangle = \langle x, \alpha^\vee \rangle \langle \alpha, \alpha \rangle` of
+{name}`RootPairing.InvariantForm.two_mul_apply_root` puts $`\alpha` in the radical of
+$`C - c \cdot B`, this radical is stable under the reflections, and irreducibility then makes it the
+whole space.
 
 Over a field the scalar exists and is unique. Over a linearly ordered field, two positive-definite
 invariant forms differ by a unique positive scalar, and the positive-definite invariant forms of a
 finite irreducible root system are exactly the positive multiples of its canonical root form.
 Neither finiteness, reducedness nor crystallographicity is needed for the scalar itself, so the
-non-reduced rank-one pairing with roots `±1, ±2` is covered.
+non-reduced rank-one pairing with roots $`\pm1, \pm2` is covered.
 
 This is the rigidity on a single irreducible component behind the description of the invariant
 metrics of a general root system by one positive scale per component.
 
 ## Main results
 
-* `RootPairing.InvariantForm.form_eq_smul_of_apply_root_root_eq`: an invariant form is determined by
-  its value on one root.
-* `RootPairing.InvariantForm.existsUnique_form_eq_smul`: over a field, two invariant forms differ by
-  a unique scalar.
-* `RootPairing.invariantMetric_unique_scale`: two positive-definite invariant forms differ by a
-  unique positive scalar.
-* `RootPairing.rootForm_posDef`: the canonical root form of a finite root system is positive
-  definite over a linearly ordered field.
-* `RootPairing.InvariantForm.form_toQuadraticMap_posDef_iff`: the positive-definite invariant forms
-  are the positive multiples of the canonical root form.
+* {forward}`RootPairing.InvariantForm.form_eq_smul_of_apply_root_root_eq`: an invariant form is
+  determined by its value on one root.
+* {forward}`RootPairing.InvariantForm.existsUnique_form_eq_smul`: over a field, two invariant forms
+  differ by a unique scalar.
+* {forward}`RootPairing.invariantMetric_unique_scale`: two positive-definite invariant forms differ
+  by a unique positive scalar.
+* {forward}`RootPairing.rootForm_posDef`: the canonical root form of a finite root system is
+  positive definite over a linearly ordered field.
+* {forward}`RootPairing.InvariantForm.form_toQuadraticMap_posDef_iff`: the positive-definite
+  invariant forms are the positive multiples of the canonical root form.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press, 2017, Appendix C(g), which treats the
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press, 2017, Appendix C(g), which treats the
   reduced crystallographic case.
 -/
 
@@ -57,8 +62,8 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 namespace InvariantForm
 
-/-- **An invariant form on an irreducible root pairing is determined by its value on one root.**
-If `C (α, α) = c * B (α, α)` for one root `α`, then `C = c • B`. -/
+/-- *An invariant form on an irreducible root pairing is determined by its value on one root.* If
+$`C(\alpha, \alpha) = c \cdot B(\alpha, \alpha)` for one root $`\alpha`, then $`C = c \cdot B`. -/
 theorem form_eq_smul_of_apply_root_root_eq [IsDomain R] [NeZero (2 : R)] [P.IsIrreducible]
     (B C : P.InvariantForm) (i : ι) {c : R}
     (hc : C.form (P.root i) (P.root i) = c * B.form (P.root i) (P.root i)) :
@@ -88,8 +93,8 @@ theorem form_eq_smul_of_apply_root_root_eq [IsDomain R] [NeZero (2 : R)] [P.IsIr
     simpa using LinearMap.congr_fun₂ (LinearMap.ker_eq_top.mp htop) y x
   exact sub_eq_zero.mp hzero
 
-/-- **Two invariant forms on an irreducible root pairing over a field differ by a unique scalar.**
-The hypothesis `Nonempty ι` excludes the rootless case, where the zero form is invariant. -/
+/-- *Two invariant forms on an irreducible root pairing over a field differ by a unique scalar.*
+The hypothesis {lean}`Nonempty ι` excludes the rootless case, where the zero form is invariant. -/
 theorem existsUnique_form_eq_smul {K : Type*} [Field K] [NeZero (2 : K)] [Module K M] [Module K N]
     {P : RootPairing ι K M N} [P.IsIrreducible] [Nonempty ι] (B C : P.InvariantForm) :
     ∃! c : K, C.form = c • B.form := by
@@ -106,8 +111,8 @@ section LinearOrderedField
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Module K M] [Module K N]
 
-/-- **Two positive-definite invariant forms on an irreducible root system differ by a unique
-positive scalar.** -/
+/-- *Two positive-definite invariant forms on an irreducible root system differ by a unique
+positive scalar.* -/
 theorem invariantMetric_unique_scale (P : RootPairing ι K M N) [P.IsRootSystem] [P.IsIrreducible]
     (B C : P.InvariantForm) (hB : B.form.toQuadraticMap.PosDef)
     (hC : C.form.toQuadraticMap.PosDef) :
@@ -128,8 +133,8 @@ lemma rootForm_posDef [Fintype ι] (P : RootPairing ι K M N) [P.IsRootSystem] :
     P.RootForm.toQuadraticMap.PosDef :=
   fun _ hx ↦ P.rootForm_pos_of_ne_zero (by simp) hx
 
-/-- **The positive-definite invariant forms of a finite irreducible root system are exactly the
-positive multiples of the canonical root form.** -/
+/-- *The positive-definite invariant forms of a finite irreducible root system are exactly the
+positive multiples of the canonical root form.* -/
 theorem InvariantForm.form_toQuadraticMap_posDef_iff [Fintype ι]
     {P : RootPairing ι K M N} [P.IsRootSystem] [P.IsIrreducible] (B : P.InvariantForm) :
     B.form.toQuadraticMap.PosDef ↔ ∃ c : K, 0 < c ∧ B.form = c • P.RootForm := by

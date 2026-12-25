@@ -8,71 +8,80 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual submodule of a sesquilinear form
 
-Let `K` be a commutative ring with a ring endomorphism `σ`, let `R` be a commutative coefficient
-ring with `[Algebra R K]` (typically a ring of integers inside its fraction field) whose image in
-`K` is mapped into itself by `σ`, and let `B : V →ₛₗ[σ] V →ₗ[K] K` be a form, `σ`-semilinear in
-its first argument and linear in its second. The **dual** of an `R`-submodule
-`N` of `V` is
+Let $`K` be a commutative ring with a ring endomorphism $`\sigma`, let $`R` be a commutative
+coefficient ring with {name}`Algebra` $`R` $`K` (typically a ring of integers inside its fraction
+field) whose image in $`K` is mapped into itself by $`\sigma`, and let $`B`, a $`\sigma`-semilinear
+map from $`V` to the $`K`-linear maps from $`V` to $`K`, be a form, $`\sigma`-semilinear in its
+first argument and linear in its second. The *dual* of an $`R`-submodule $`N` of $`V` is
 
-`N^∨ = {x ∈ V | B x y ∈ R for all y ∈ N}`.
+$`N^\vee = \{x \in V \mid B(x, y) \in R \text{ for all } y \in N\}`.
 
-The stability of `R` under `σ` is what makes `N^∨` an `R`-submodule: `B (r • x) y = σ r * B x y`.
-For `σ = id` this is Mathlib's `LinearMap.BilinForm.dualSubmodule`
-(`LinearMap.dualSubmodule_eq_bilinFormDualSubmodule`); for the conjugation of a quadratic
-extension `E/F` and `R = 𝓞 E` it is the dual of a hermitian or skew-hermitian lattice.
+The stability of $`R` under $`\sigma` is what makes $`N^\vee` an $`R`-submodule:
+$`B(r \cdot x, y) = \sigma(r) \cdot B(x, y)`. For $`\sigma = id` this is Mathlib's
+{name}`LinearMap.BilinForm.dualSubmodule`
+({forward}`LinearMap.dualSubmodule_eq_bilinFormDualSubmodule`); for the conjugation of a quadratic
+extension $`E/F` and $`R = \mathcal{O} E` it is the dual of a hermitian or skew-hermitian lattice.
 
-Duals are compatible with adjoint maps: if `B' w (f v) = B (g w) v`, the dual of the image `f N` is
-the preimage of `N^∨` under `g` (`LinearMap.dualSubmodule_map`). The main application is the
-**duality of projection and intersection**: for a subspace `Z` with a complement `Q` orthogonal
-to `Z`, for instance `Q = Z^⊥` when `V = Z ⊕ Z^⊥`, and the projection `P` onto `Z` along `Q`, the
-dual of `P N` taken inside `Z` for the restricted form is `N^∨ ∩ Z`
-(`LinearMap.dualSubmodule_map_projectionOnto`). Only the identity `B z (P y) = B z y` for
-`z ∈ Z` enters (`LinearMap.apply_projection_of_le_orthogonalBilin`): `N` is an arbitrary
-`R`-submodule, and neither a symmetry of `B`, nor its nondegeneracy, nor any finiteness is
-assumed. Its case of the real inner product and `R = ℤ` is
-`ZLattice.dual_map_orthogonalProjectionOnto`.
+Duals are compatible with adjoint maps: if $`B'(w, f(v)) = B(g(w), v)`, the dual of the image
+$`f(N)` is the preimage of $`N^\vee` under $`g` ({forward}`LinearMap.dualSubmodule_map`). The main
+application is the *duality of projection and intersection*: for a subspace $`Z` with a complement
+$`Q` orthogonal to $`Z`, for instance $`Q = Z^\perp` when $`V = Z \oplus Z^\perp`, and the
+projection $`P` onto $`Z` along $`Q`, the dual of $`P(N)` taken inside $`Z` for the restricted form
+is $`N^\vee \cap Z` ({forward}`LinearMap.dualSubmodule_map_projectionOnto`). Only the identity
+$`B(z, P(y)) = B(z, y)` for $`z \in Z` enters
+({forward}`LinearMap.apply_projection_of_le_orthogonalBilin`): $`N` is an arbitrary $`R`-submodule,
+and neither a symmetry of $`B`, nor its nondegeneracy, nor any finiteness is assumed. Its case of
+the real inner product and $`R = \mathbb{Z}` is
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Dual")}`ZLattice.dual_map_orthogonalProjectionOnto`.
 
-For an `ε`-hermitian form, `B y x = ε σ (B x y)` with `ε = ±1`, membership in the dual may be
-tested with `x` in either argument (`LinearMap.mem_dualSubmodule_iff_flip`).
+For an $`\varepsilon`-hermitian form, $`B(y, x) = \varepsilon \sigma(B(x, y))` with
+$`\varepsilon = \pm1`, membership in the dual may be tested with $`x` in either argument
+({forward}`LinearMap.mem_dualSubmodule_iff_flip`).
 
 ## Main definitions
 
-* `LinearMap.dualSubmodule B hσ N`: the dual `{x | ∀ y ∈ N, B x y ∈ R}` of an `R`-submodule `N`.
+* {forward}`LinearMap.dualSubmodule` applied to $`B`, hσ and $`N`: the dual
+  $`\{x \mid \forall y \in N,\ B(x, y) \in R\}` of an $`R`-submodule $`N`.
 
 ## Main statements
 
-* `LinearMap.dualSubmodule_anti`, `LinearMap.dualSubmodule_sup`: dualizing reverses inclusions
-  and takes sums to intersections.
-* `LinearMap.smul_dualSubmodule_le_of_smul_le`: conjugate scales reverse direction under duality.
-* `LinearMap.dualSubmodule_map`: the dual of an image under a map with an adjoint is the preimage
-  of the dual under the adjoint.
-* `LinearMap.apply_projection_of_le_orthogonalBilin`: `B z (P v) = B z v` for `z ∈ Z` and the
-  projection `P` onto `Z` along a complement orthogonal to `Z`.
-* `LinearMap.dualSubmodule_map_projectionOnto`: the dual of the projection of `N` to `Z` along a
-  complement orthogonal to `Z` is `N^∨ ∩ Z`.
-* `LinearMap.map_projectionOnto_le_dualSubmodule_comap_subtype`: the projection of an integral
-  submodule lies in the dual of its intersection with `Z` when `B Q Z = 0`.
+* {forward}`LinearMap.dualSubmodule_anti`, {forward}`LinearMap.dualSubmodule_sup`: dualizing
+  reverses inclusions and takes sums to intersections.
+* {forward}`LinearMap.smul_dualSubmodule_le_of_smul_le`: conjugate scales reverse direction under
+  duality.
+* {forward}`LinearMap.dualSubmodule_map`: the dual of an image under a map with an adjoint is the
+  preimage of the dual under the adjoint.
+* {forward}`LinearMap.apply_projection_of_le_orthogonalBilin`: $`B(z, P(v)) = B(z, v)` for
+  $`z \in Z` and the projection $`P` onto $`Z` along a complement orthogonal to $`Z`.
+* {forward}`LinearMap.dualSubmodule_map_projectionOnto`: the dual of the projection of $`N` to $`Z`
+  along a complement orthogonal to $`Z` is $`N^\vee \cap Z`.
+* {forward}`LinearMap.map_projectionOnto_le_dualSubmodule_comap_subtype`: the projection of an
+  integral submodule lies in the dual of its intersection with $`Z` when $`B(Q, Z) = 0`.
 
 ## Provenance
 
-`LinearMap.dualSubmodule_map_projectionOnto` is adapted from `New.Grading.formFin_stringProj` and
-`New.Grading.mem_latticeMinus_iff_formFin` (file `src/Lib/Weil/Periods/PointLattice.lean`) in
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which
-prove it for a self-dual lattice over the finite adeles of a CM field and a coordinate projection
-along the string of a grading, testing membership with the lattice vector in the first argument.
-The dual submodule of a sesquilinear form, the statement for an arbitrary submodule, coefficient
-ring and complement, and the general adjoint form `LinearMap.dualSubmodule_map` are new here.
+{forward}`LinearMap.dualSubmodule_map_projectionOnto` is adapted from the source's lemma on the form
+of a string projection and the source's membership criterion for the minus lattice (file
+src/Lib/Weil/Periods/PointLattice.lean) in grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC), which prove it for a self-dual lattice over the finite adeles
+of a CM field and a coordinate projection along the string of a grading, testing membership with the
+lattice vector in the first argument. The dual submodule of a sesquilinear form, the statement for
+an arbitrary submodule, coefficient ring and complement, and the general adjoint form
+{forward}`LinearMap.dualSubmodule_map` are new here.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §82, for dual lattices.
-* T. Horesh and Y. Karasik, *Equidistribution of primitive lattices in `ℝⁿ`*, Quart. J. Math. 74
-  (2023), 1253–1294, Proposition B.5, for the duality of projection and intersection for lattices
-  in a euclidean space.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §82, for dual lattices.
+* T. Horesh and Y. Karasik, _Equidistribution of primitive lattices in $`\mathbb{R}^n`_, Quart. J.
+  Math. 74 (2023), 1253–1294, Proposition B.5, for the duality of projection and intersection for
+  lattices in a euclidean space.
 -/
 
 public section
@@ -88,9 +97,10 @@ variable {R K V W : Type*} [CommSemiring R] [CommSemiring K] [Algebra R K]
   [AddCommMonoid W] [Module K W] [Module R W] [IsScalarTower R K W] {σ : K →+* K}
   (B : V →ₛₗ[σ] V →ₗ[K] K) (hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K))
 
-/-- The **dual submodule** of an `R`-submodule `N` for a form `B`, `σ`-semilinear in its first
-argument: the vectors `x` with `B x y ∈ R` for every `y ∈ N`. The hypothesis `hσ`, that `σ` maps
-the image of `R` into itself, makes it an `R`-submodule. -/
+/-- The *dual submodule* of an {lean}`R`-submodule {lean}`N` for a form {lean}`B`,
+{lean}`σ`-semilinear in its first argument: the vectors $`x` with $`B x y \in R` for every
+$`y \in N`. The hypothesis {lean}`hσ`, that {lean}`σ` maps the image of {lean}`R` into itself, makes
+it an {lean}`R`-submodule. -/
 def dualSubmodule (N : Submodule R V) : Submodule R V where
   carrier := {x | ∀ y ∈ N, B x y ∈ (1 : Submodule R K)}
   add_mem' {a b} ha hb y hy := by
@@ -106,8 +116,8 @@ def dualSubmodule (N : Submodule R V) : Submodule R V where
     exact Submodule.mem_one.2 ⟨a * b, by rw [map_mul, ha, hb]⟩
 
 variable {B hσ} in
-/-- A vector lies in the dual of `N` if and only if its products with the vectors of `N` lie in
-`R`. -/
+/-- A vector lies in the dual of {lean}`N` if and only if its products with the vectors of {lean}`N`
+lie in {lean}`R`. -/
 theorem mem_dualSubmodule {N : Submodule R V} {x : V} :
     x ∈ B.dualSubmodule hσ N ↔ ∀ y ∈ N, B x y ∈ (1 : Submodule R K) :=
   Iff.rfl
@@ -134,9 +144,10 @@ theorem dualSubmodule_sup (N₁ N₂ : Submodule R V) :
   rw [map_add]
   exact add_mem (mem_dualSubmodule.1 hx₁ y₁ hy₁) (mem_dualSubmodule.1 hx₂ y₂ hy₂)
 
-/-- **Duals of images.** Let `B` and `B'` be forms on `V` and `W`, and `f : V → W`, `g : W → V`
-`R`-linear maps adjoint to each other, `B' w (f v) = B (g w) v`. The dual of the image `f N` is
-the preimage of the dual `N^∨` under `g`. -/
+/-- *Duals of images.* Let {lean}`B` and {lean}`B'` be forms on {lean}`V` and {lean}`W`, and
+$`f : V \to W`, $`g : W \to V` {lean}`R`-linear maps adjoint to each other,
+$`B'(w, f(v)) = B(g(w), v)`. The dual of the image $`f(N)` is the preimage of the dual $`N^\vee`
+under {lean}`g`. -/
 theorem dualSubmodule_map (B' : W →ₛₗ[σ] W →ₗ[K] K) {f : V →ₗ[R] W} {g : W →ₗ[R] V}
     (hfg : ∀ w v, B' w (f v) = B (g w) v) (N : Submodule R V) :
     B'.dualSubmodule hσ (N.map f) = (B.dualSubmodule hσ N).comap g := by
@@ -144,8 +155,8 @@ theorem dualSubmodule_map (B' : W →ₛₗ[σ] W →ₗ[K] K) {f : V →ₗ[R] 
   simp only [mem_dualSubmodule, Submodule.mem_comap, Submodule.mem_map, forall_exists_index,
     and_imp, forall_apply_eq_imp_iff₂, hfg]
 
-/-- Conjugate scales reverse direction under duality: a lower bound `σ(c) • L ≤ M`
-induces the upper bound `c • Mᵛ ≤ Lᵛ`. The scalar need not be invertible. -/
+/-- Conjugate scales reverse direction under duality: a lower bound $`\sigma(c) \cdot L \le M`
+induces the upper bound $`c \cdot M^v \le L^v`. The scalar need not be invertible. -/
 theorem smul_dualSubmodule_le_of_smul_le (c : K) {L M : Submodule R V} (h : σ c • L ≤ M) :
     c • B.dualSubmodule hσ M ≤ B.dualSubmodule hσ L := by
   have hscale : B.dualSubmodule hσ (σ c • L) =
@@ -159,8 +170,8 @@ end Semiring
 
 section Ring
 
-/-- If `B z q = 0` for all `z ∈ Z` and `q ∈ Q`, projecting the second argument along `Q` does
-not change its pairing with any `z ∈ Z`. -/
+/-- If $`B(z, q) = 0` for all $`z \in Z` and $`q \in Q`, projecting the second argument along
+{lean}`Q` does not change its pairing with any $`z \in Z`. -/
 theorem apply_projection_of_le_orthogonalBilin {K V : Type*} [CommRing K] [AddCommGroup V]
     [Module K V] {σ τ : K →+* K} (B : V →ₛₗ[σ] V →ₛₗ[τ] K)
     {Z Q : Submodule K V} (h : IsCompl Z Q) (hQ : Q ≤ Z.orthogonalBilin B)
@@ -172,10 +183,11 @@ variable {R K V : Type*} [CommSemiring R] [CommRing K] [Algebra R K]
   [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V] {σ : K →+* K}
   (B : V →ₛₗ[σ] V →ₗ[K] K) (hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K))
 
-/-- **Duality of projection and intersection.** Let `Z` be a subspace of `V` with a complement
-`Q` orthogonal to it (`B z q = 0` for `z ∈ Z`, `q ∈ Q`), for instance `Q = Z^⊥` when
-`V = Z ⊕ Z^⊥`, and let `P` be the projection onto `Z` along `Q`. For every `R`-submodule `N`,
-the dual of `P N` taken inside `Z` for the restricted form is `N^∨ ∩ Z`. -/
+/-- *Duality of projection and intersection.* Let {lean}`Z` be a subspace of {lean}`V` with a
+complement {lean}`Q` orthogonal to it ($`B(z, q) = 0` for $`z \in Z`, $`q \in Q`), for instance
+$`Q = Z^\perp` when $`V = Z \oplus Z^\perp`, and let $`P` be the projection onto {lean}`Z` along
+{lean}`Q`. For every {lean}`R`-submodule {lean}`N`, the dual of $`P(N)` taken inside {lean}`Z` for
+the restricted form is $`N^\vee \cap Z`. -/
 theorem dualSubmodule_map_projectionOnto {Z Q : Submodule K V} (h : IsCompl Z Q)
     (hQ : Q ≤ Z.orthogonalBilin B) (N : Submodule R V) :
     (B.domRestrict₁₂ Z Z).dualSubmodule hσ (N.map ((Z.projectionOnto Q h).restrictScalars R)) =
@@ -183,18 +195,19 @@ theorem dualSubmodule_map_projectionOnto {Z Q : Submodule K V} (h : IsCompl Z Q)
   dualSubmodule_map B hσ _ (fun z v ↦ by
     simp [domRestrict₁₂_apply, apply_projection_of_le_orthogonalBilin B h hQ z.property]) N
 
-/-- **Duality of projection and intersection** for the orthogonal decomposition
-`V = Z ⊕ Z^⊥`: for the projection `P` onto `Z` along `Z^⊥` and every `R`-submodule `N`, the dual
-of `P N` taken inside `Z` is `N^∨ ∩ Z`. -/
+/-- *Duality of projection and intersection* for the orthogonal decomposition
+$`V = Z \oplus Z^\perp`: for the projection $`P` onto {lean}`Z` along $`Z^\perp` and every
+{lean}`R`-submodule {lean}`N`, the dual of $`P(N)` taken inside {lean}`Z` is $`N^\vee \cap Z`. -/
 theorem dualSubmodule_map_projectionOnto_orthogonalBilin {Z : Submodule K V}
     (h : IsCompl Z (Z.orthogonalBilin B)) (N : Submodule R V) :
     (B.domRestrict₁₂ Z Z).dualSubmodule hσ (N.map ((Z.projectionOnto _ h).restrictScalars R)) =
       (B.dualSubmodule hσ N).comap (Z.subtype.restrictScalars R) :=
   dualSubmodule_map_projectionOnto B hσ h le_rfl N
 
-/-- For an integral submodule `M`, the projection to `Z` is contained in the dual of the
-intersection with `Z`, provided `B q z = 0` for `q ∈ Q` and `z ∈ Z`, with the complementary
-summand `Q` in the first argument. This bound does not require lattice biduality. -/
+/-- For an integral submodule {lean}`M`, the projection to {lean}`Z` is contained in the dual of the
+intersection with {lean}`Z`, provided $`B(q, z) = 0` for $`q \in Q` and $`z \in Z`, with the
+complementary summand {lean}`Q` in the first argument. This bound does not require lattice
+biduality. -/
 theorem map_projectionOnto_le_dualSubmodule_comap_subtype {Z Q : Submodule K V}
     (h : IsCompl Z Q) (hQ : Z ≤ Q.orthogonalBilin B)
     {M : Submodule R V} (hM : M ≤ B.dualSubmodule hσ M) :
@@ -220,9 +233,9 @@ variable {R K V : Type*} [CommRing R] [CommRing K] [Algebra R K]
   [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V] {σ : K →+* K}
   {B : V →ₛₗ[σ] V →ₗ[K] K} {hσ : ∀ r : R, σ (algebraMap R K r) ∈ (1 : Submodule R K)}
 
-/-- For an `ε`-hermitian form, `B w v = ε σ (B v w)` with `ε = ±1`, membership in the dual can
-be tested with the vector in the second argument: `x ∈ N^∨` if and only if `B y x ∈ R` for every
-`y ∈ N`. -/
+/-- For an {lean}`ε`-hermitian form, $`B(w, v) = \varepsilon \sigma(B(v, w))` with
+$`\varepsilon = \pm1`, membership in the dual can be tested with the vector in the second argument:
+$`x \in N^\vee` if and only if $`B y x \in R` for every $`y \in N`. -/
 theorem mem_dualSubmodule_iff_flip {ε : ℤˣ} (hB : ∀ v w, B w v = ε • σ (B v w))
     {N : Submodule R V} {x : V} :
     x ∈ B.dualSubmodule hσ N ↔ ∀ y ∈ N, B y x ∈ (1 : Submodule R K) := by
@@ -243,7 +256,7 @@ section BilinForm
 variable {R K V : Type*} [CommRing R] [Field K] [Algebra R K]
   [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V]
 
-/-- For `σ = id` the dual submodule is Mathlib's `LinearMap.BilinForm.dualSubmodule`. -/
+/-- For $`\sigma = id` the dual submodule is Mathlib's {name}`LinearMap.BilinForm.dualSubmodule`. -/
 theorem dualSubmodule_eq_bilinFormDualSubmodule (B : LinearMap.BilinForm K V)
     (hσ : ∀ r : R, RingHom.id K (algebraMap R K r) ∈ (1 : Submodule R K)) (N : Submodule R V) :
     LinearMap.dualSubmodule B hσ N = B.dualSubmodule N :=

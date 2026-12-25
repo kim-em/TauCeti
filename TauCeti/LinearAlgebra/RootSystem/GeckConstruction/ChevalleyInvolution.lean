@@ -8,20 +8,24 @@ module
 import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
 import TauCeti.Algebra.Lie.Subalgebra.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley involution of Geck's Lie algebra
 
 Geck's construction realizes a reduced crystallographic root system as an explicit matrix Lie
 algebra. Mathlib supplies an involutive conjugation exchanging its simple raising and lowering
-generators, but that conjugation has the unsigned formulas `eᵢ ↦ fᵢ` and `fᵢ ↦ eᵢ`.
+generators, but that conjugation has the unsigned formulas $`e_i \mapsto f_i` and
+$`f_i \mapsto e_i`.
 
 This file constructs the signed Chevalley involution. First conjugate by the diagonal matrix which
-acts on the coordinate indexed by a root `α` through `(-1) ^ height(α)`. Since every simple root
-has height one, this grading involution fixes `hᵢ` and negates both `eᵢ` and `fᵢ`. Composing it with
-Mathlib's opposition involution gives
+acts on the coordinate indexed by a root $`\alpha` through $`(-1)^{\operatorname{height}(\alpha)}`.
+Since every simple root has height one, this grading involution fixes $`h_i` and negates both $`e_i`
+and $`f_i`. Composing it with Mathlib's opposition involution gives
 
-```text
+```
 hᵢ ↦ -hᵢ,    eᵢ ↦ -fᵢ,    fᵢ ↦ -eᵢ.
 ```
 
@@ -30,35 +34,43 @@ the Chevalley involution on the concrete split semisimple Lie algebra produced f
 
 ## Main definitions and results
 
-* `TauCeti.geckChevalleyInvolution`: the signed involution of Geck's constructed Lie algebra.
-* `TauCeti.geckChevalleyInvolution_h`, `TauCeti.geckChevalleyInvolution_e`, and
-  `TauCeti.geckChevalleyInvolution_f`: its values on the Chevalley generators.
-* `TauCeti.eq_geckChevalleyInvolution`: uniqueness from those generator values.
-* `TauCeti.geckChevalleyInvolution_symm`: the involution is its own inverse.
+* {forward}`TauCeti.geckChevalleyInvolution`: the signed involution of Geck's constructed Lie
+  algebra.
+* {forward}`TauCeti.geckChevalleyInvolution_h`, {forward}`TauCeti.geckChevalleyInvolution_e`, and
+  {forward}`TauCeti.geckChevalleyInvolution_f`: its values on the Chevalley generators.
+* {forward}`TauCeti.eq_geckChevalleyInvolution`: uniqueness from those generator values.
+* {forward}`TauCeti.geckChevalleyInvolution_symm`: the involution is its own inverse.
 
 ## Implementation notes
 
-Chevalley's construction builds the split reductive group scheme over `ℤ` from a Chevalley basis and
-the Kostant `ℤ`-form of the enveloping algebra, which is formed in
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/`; the group scheme itself is not formalised here.
+Chevalley's construction builds the split reductive group scheme over $`\mathbb{Z}` from a Chevalley
+basis and the Kostant $`\mathbb{Z}`-form of the enveloping algebra, which is formed in the Kostant
+modules of the enveloping-algebra library, starting from
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form`; the group scheme itself is
+not formalised here.
 The involution constructed here is characterized on the simple generators and supplies the concrete
 compatibility needed when one chooses opposite root vectors; extended to a normalized root-vector
 system, it gives the sign symmetry of the structure constants (Humphreys §25.2, Carter §4.1).
-`TauCeti.serreChevalleyInvolution` of `TauCeti/Algebra/Lie/Presentation/Serre/Automorphism.lean` is
-that automorphism on the presented Lie algebra; this file supplies it on the concrete side. Geck's
-construction is the explicit realisation of a root datum by a matrix Lie algebra, proved semisimple
-with the given root system upstream, and `TauCeti.serreLift_comp_serreChevalleyInvolution`
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Automorphism")}`TauCeti.serreChevalleyInvolution`
+of {module -checked}`TauCeti.Algebra.Lie.Presentation.Serre.Automorphism` is that automorphism on
+the presented Lie algebra; this file supplies it on the concrete side. Geck's construction is the
+explicit realisation of a root datum by a matrix Lie algebra, proved semisimple with the given root
+system upstream, and
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Automorphism")}`TauCeti.serreLift_comp_serreChevalleyInvolution`
 transports the presented involution to any such concrete algebra once the two are identified. For
-the pinned algebra `TauCeti.DynkinType.lieAlgebra` the resulting intertwining is
-`TauCeti.DynkinType.serreLift_serreChevalleyInvolution`, which rests on the generator formulas
-`TauCeti.geckChevalleyInvolution_e` and `TauCeti.geckChevalleyInvolution_f` proved here.
+the pinned algebra
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Basic")}`TauCeti.DynkinType.lieAlgebra`
+the resulting intertwining is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation")}`TauCeti.DynkinType.serreLift_serreChevalleyInvolution`,
+which rests on the generator formulas {forward}`TauCeti.geckChevalleyInvolution_e` and
+{forward}`TauCeti.geckChevalleyInvolution_f` proved here.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -85,8 +97,8 @@ local instance geckIndexDecidableEq : DecidableEq ι := Classical.decEq ι
 /-! ## The height-parity involution -/
 
 /-- The height-parity sign on the natural basis of Geck's defining representation. The auxiliary
-summand indexed by the simple roots has sign `1`; a root coordinate has sign
-`(-1) ^ height(α)`. -/
+summand indexed by the simple roots has sign $`1`; a root coordinate has sign
+$`(-1)^{\operatorname{height}(\alpha)}`. -/
 private def geckHeightSign : b.support ⊕ ι → R
   | .inl _ => 1
   | .inr i => (b.height i).negOnePow
@@ -359,7 +371,7 @@ private theorem geckOppositionInvolution_f (i : b.support) :
 
 /-- The Chevalley involution of Geck's matrix Lie algebra. It is the composition of the opposition
 involution with the height-parity involution, and therefore sends the simple generators by
-`hᵢ ↦ -hᵢ`, `eᵢ ↦ -fᵢ`, and `fᵢ ↦ -eᵢ`. -/
+$`h_i \mapsto -h_i`, $`e_i \mapsto -f_i`, and $`f_i \mapsto -e_i`. -/
 def geckChevalleyInvolution : lieAlgebra b ≃ₗ⁅R⁆ lieAlgebra b :=
   (geckOppositionInvolution b).trans (geckHeightInvolution b)
 
@@ -425,8 +437,8 @@ private theorem geckLieHom_ext {g k : lieAlgebra b →ₗ⁅R⁆ lieAlgebra b}
   | smul c x _ hx => simp [hx]
   | lie x y _ _ hx hy => simp [hx, hy]
 
-/-- `TauCeti.geckChevalleyInvolution` is the unique Lie homomorphism with the signed formulas on
-Geck's simple Cartan, raising, and lowering generators. -/
+/-- {name}`TauCeti.geckChevalleyInvolution` is the unique Lie homomorphism with the signed formulas
+on Geck's simple Cartan, raising, and lowering generators. -/
 theorem eq_geckChevalleyInvolution {g : lieAlgebra b →ₗ⁅R⁆ lieAlgebra b}
     (hh : ∀ i, g ⟨h i, h_mem_lieAlgebra i⟩ = -⟨h i, h_mem_lieAlgebra i⟩)
     (he : ∀ i, g ⟨e i, e_mem_lieAlgebra i⟩ = -⟨f i, f_mem_lieAlgebra i⟩)

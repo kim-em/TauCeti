@@ -9,31 +9,34 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Weyl
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.StructureConstant
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram automorphisms on all Chevalley root vectors
 
-The pinned diagram automorphism sends a simple root vector to the renumbered simple root
-vector. On other roots a sign is necessary: the chosen Chevalley system need not be equivariant
-under diagram symmetries. This file defines `TauCeti.DynkinType.chevalleyDiagramSign` and proves
-that `diagramLieEquiv` sends `e_α` to that sign times `e_{σ α}` in the native root enumeration.
-The sign is one on positive and negative simple roots, agrees at opposite roots, and satisfies
-the composition law for diagram symmetries; hence the sign of a power is the product of the signs
-along an orbit (`TauCeti.DynkinType.chevalleyDiagramSign_pow`). The structure-constant equation
-gives its compatibility with root brackets.
+The pinned diagram automorphism sends a simple root vector to the renumbered simple root vector. On
+other roots a sign is necessary: the chosen Chevalley system need not be equivariant under diagram
+symmetries. This file defines {forward}`TauCeti.DynkinType.chevalleyDiagramSign` and proves that
+{forward_lean (ns := TauCeti.DynkinType)}`diagramLieEquiv` sends $`e_{\alpha}` to that sign times
+$`e_{\sigma \alpha}` in the native root enumeration. The sign is one on positive and negative simple
+roots, agrees at opposite roots, and satisfies the composition law for diagram symmetries; hence the
+sign of a power is the product of the signs along an orbit
+({forward}`TauCeti.DynkinType.chevalleyDiagramSign_pow`). The structure-constant equation gives its
+compatibility with root brackets.
 
 These equations identify the signs in the action of a pinned graph automorphism on root
 subgroups: exponentiating a signed root vector multiplies the additive parameter by the same
 sign. No sign-one assertion is made for nonsimple roots.
 
-The construction uses the signed Weyl action of
-`TauCeti.DynkinType.weylAut_chevalleySystem`, root-system induction, and the naturality theorem
-`LieHom.map_expAd`.
+The construction uses the signed Weyl action of {name}`TauCeti.DynkinType.weylAut_chevalleySystem`,
+root-system induction, and the naturality theorem {name}`LieHom.map_expAd`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
 -/
 
 public section
@@ -88,14 +91,14 @@ private theorem exists_diagramLieEquiv_chevalleySystem (hσ : σ ∈ t.diagramSy
     simpa only [reflectionPerm_rationalRootSystem] using step i β hβ
 
 /-- The integral sign in the action of a pinned diagram automorphism on a named Chevalley
-root vector. Its characteristic equation is `diagramLieEquiv_chevalleySystem`. -/
+root vector. Its characteristic equation is {forward}`diagramLieEquiv_chevalleySystem`. -/
 def chevalleyDiagramSign (hσ : σ ∈ t.diagramSymmetry) (α : Fin t.numRoots) : ℤˣ :=
   open Classical in
   if t.diagramLieEquiv ht hσ (t.chevalleySystem ht α) =
       t.chevalleySystem ht (t.diagramRootPerm ht hσ α) then 1 else -1
 
 /-- The pinned diagram automorphism acts on every root vector by its root permutation and
-the sign `chevalleyDiagramSign`. -/
+the sign {name}`chevalleyDiagramSign`. -/
 theorem diagramLieEquiv_chevalleySystem (hσ : σ ∈ t.diagramSymmetry) (α : Fin t.numRoots) :
     t.diagramLieEquiv ht hσ (t.chevalleySystem ht α) =
       (t.chevalleyDiagramSign ht hσ α : ℤ) •
@@ -176,8 +179,8 @@ theorem chevalleyDiagramSign_congr (h : σ = τ) (hσ : σ ∈ t.diagramSymmetry
   subst h
   rfl
 
-/-- The sign of a power of a diagram symmetry at `α` is the product of the signs of the symmetry
-along the first steps of the orbit of `α`. -/
+/-- The sign of a power of a diagram symmetry at {lean}`α` is the product of the signs of the
+symmetry along the first steps of the orbit of {lean}`α`. -/
 theorem chevalleyDiagramSign_pow (hσ : σ ∈ t.diagramSymmetry) (n : ℕ) (α : Fin t.numRoots) :
     t.chevalleyDiagramSign ht (t.diagramSymmetry.pow_mem hσ n) α =
       ∏ i ∈ Finset.range n,
@@ -194,8 +197,8 @@ theorem chevalleyDiagramSign_pow (hσ : σ ∈ t.diagramSymmetry) (n : ℕ) (α 
     simp only [Function.iterate_succ_apply]
     exact mul_comm _ _
 
-/-- If `σ ^ n = 1`, the signs of the diagram symmetry `σ` along `n` steps of the orbit of a root
-multiply to one. -/
+/-- If $`\sigma^n = 1`, the signs of the diagram symmetry {lean}`σ` along {lean}`n` steps of the
+orbit of a root multiply to one. -/
 theorem prod_range_chevalleyDiagramSign_iterate_eq_one (hσ : σ ∈ t.diagramSymmetry) {n : ℕ}
     (hn : σ ^ n = 1) (α : Fin t.numRoots) :
     ∏ i ∈ Finset.range n,

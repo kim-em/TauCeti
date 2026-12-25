@@ -7,33 +7,37 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising a root by simple roots
 
-Let `b` be a base of a finite crystallographic root pairing and order the roots by `α ≤ γ` when
-`γ - α` lies in the positive root cone `Q⁺`. This file proves that the order on the positive roots
-moves in steps of one simple root: below a strictly larger root `γ`, a positive root `α` can be
-raised to a root `α + αₖ` that still lies below `γ`. It also introduces simple raising steps, the
-reflections in simple roots which raise the height by exactly one.
+Let $`b` be a base of a finite crystallographic root pairing and order the roots by
+$`\alpha \le \gamma` when $`\gamma - \alpha` lies in the positive root cone $`Q^+`. This file proves
+that the order on the positive roots moves in steps of one simple root: below a strictly larger root
+$`\gamma`, a positive root $`\alpha` can be raised to a root $`\alpha + \alpha_k` that still lies
+below $`\gamma`. It also introduces simple raising steps, the reflections in simple roots which
+raise the height by exactly one.
 
 ## Main definitions
 
-* `RootPairing.Base.IsSimpleRaise`: the root `j` is the reflection of the root `i` in a simple root,
-  and is higher by exactly one.
+* {forward}`RootPairing.Base.IsSimpleRaise`: the root $`j` is the reflection of the root $`i` in a
+  simple root, and is higher by exactly one.
 
 ## Main results
 
-* `RootPairing.exists_pos_and_pairingIn_lt_of_root_sub_root_eq_sum`: if a difference of two distinct
-  roots is a natural combination of roots, some root occurring in it has a strictly larger Cartan
-  integer with the larger root.
-* `RootPairing.Base.exists_root_eq_add_root_and_sub_mem_posRootCone`: the raising step.
-* `RootPairing.Base.isSimpleRaise_iff`: a simple raising step is a reflection in a simple root with
-  Cartan integer `-1`.
+* {forward}`RootPairing.exists_pos_and_pairingIn_lt_of_root_sub_root_eq_sum`: if a difference of two
+  distinct roots is a natural combination of roots, some root occurring in it has a strictly larger
+  Cartan integer with the larger root.
+* {forward}`RootPairing.Base.exists_root_eq_add_root_and_sub_mem_posRootCone`: the raising step.
+* {forward}`RootPairing.Base.isSimpleRaise_iff`: a simple raising step is a reflection in a simple
+  root with Cartan integer $`-1`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1, no. 3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1, no. 3.
 -/
 
 public section
@@ -43,9 +47,10 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N}
 
-/-- **A root occurring in the difference of two roots pairs more with the larger root.** If a
-difference `αⱼ - αᵢ` of two distinct roots is a natural combination of roots, some root occurring
-in it with a positive coefficient has a strictly larger Cartan integer with `αⱼ` than with `αᵢ`. -/
+/-- *A root occurring in the difference of two roots pairs more with the larger root.* If a
+difference $`\alpha_j - \alpha_i` of two distinct roots is a natural combination of roots, some root
+occurring in it with a positive coefficient has a strictly larger Cartan integer with $`\alpha_j`
+than with $`\alpha_i`. -/
 theorem exists_pos_and_pairingIn_lt_of_root_sub_root_eq_sum [CharZero R] [IsDomain R] [Finite ι]
     [P.IsCrystallographic] {κ : Type*} {s : Finset κ} {f : κ → ι} {c : κ → ℕ} {i j : ι}
     (hij : i ≠ j) (h : P.root j - P.root i = ∑ k ∈ s, c k • P.root (f k)) :
@@ -110,10 +115,12 @@ section Raising
 
 variable [Finite ι] [IsDomain R] [P.IsCrystallographic]
 
-/-- **A positive root can be raised by a simple root towards any larger root**: if `αᵢ` is positive
-and `αⱼ - αᵢ` is a nonzero element of the positive root cone, there is a simple root `αₖ` such that
-`αᵢ + αₖ` is a root and `αⱼ - (αᵢ + αₖ)` still lies in the positive root cone. Positivity of `αᵢ`
-is needed: in `A₁`, `α - (-α)` is in the cone, but `-α + α` is not a root. -/
+/-- *A positive root can be raised by a simple root towards any larger root*: if $`\alpha_i` is
+positive and $`\alpha_j - \alpha_i` is a nonzero element of the positive root cone, there is a
+simple root $`\alpha_k` such that $`\alpha_i + \alpha_k` is a root and
+$`\alpha_j - (\alpha_i + \alpha_k)` still lies in the positive root cone. Positivity of $`\alpha_i`
+is needed: in $`A_1`, $`\alpha - (-\alpha)` is in the cone, but $`-\alpha + \alpha` is not a root.
+-/
 theorem exists_root_eq_add_root_and_sub_mem_posRootCone {i j : ι} (hi : b.IsPos i) (hij : i ≠ j)
     (h : P.root j - P.root i ∈ TauCeti.posRootCone P b) :
     ∃ k ∈ b.support, ∃ m, P.root m = P.root i + P.root k ∧
@@ -169,8 +176,8 @@ theorem exists_root_eq_add_root_and_sub_mem_posRootCone {i j : ι} (hi : b.IsPos
 
 end Raising
 
-/-- `b.IsSimpleRaise i j` says that the root `j` is the reflection of the root `i` in a simple root
-and is higher than `i` by exactly one. -/
+/-- {lean}`b.IsSimpleRaise i j` says that the root {lean}`j` is the reflection of the root {lean}`i`
+in a simple root and is higher than {lean}`i` by exactly one. -/
 def IsSimpleRaise (i j : ι) : Prop :=
   ∃ k ∈ b.support, P.reflectionPerm k i = j ∧ b.height j = b.height i + 1
 
@@ -193,7 +200,7 @@ theorem IsSimpleRaise.isPos {i j : ι} (h : b.IsSimpleRaise i j) (hi : b.IsPos i
 
 variable [P.IsCrystallographic]
 
-/-- A simple raising step is a reflection in a simple root with Cartan integer `-1`. -/
+/-- A simple raising step is a reflection in a simple root with Cartan integer $`-1`. -/
 theorem isSimpleRaise_iff {i j : ι} :
     b.IsSimpleRaise i j ↔ ∃ k ∈ b.support, P.reflectionPerm k i = j ∧ P.pairingIn ℤ i k = -1 := by
   refine exists_congr fun k ↦ and_congr_right fun hk ↦ and_congr_right fun hj ↦ ?_

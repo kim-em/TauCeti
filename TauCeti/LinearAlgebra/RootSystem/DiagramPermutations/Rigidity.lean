@@ -9,18 +9,21 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.NonSimplyLaced
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based automorphisms of nonsimply-laced irreducible root systems
 
 An irreducible finite reduced crystallographic root system with a multiple edge has
 no nontrivial based automorphism. The classification reduces this to rigidity of the
-oriented numbered Cartan matrices of `Bₙ`, `Cₙ`, `F₄`, and `G₂`. A length exchange is
+oriented numbered Cartan matrices of $`B_n`, $`C_n`, $`F_4`, and $`G_2`. A length exchange is
 not a counterexample: it transposes rather than preserves the Cartan matrix.
 
-`RootPairing.Base.eq_one_of_forall_mem_support_of_not_isSimplyLaced` identifies the
+{forward}`RootPairing.Base.eq_one_of_forall_mem_support_of_not_isSimplyLaced` identifies the
 automorphism itself;
-`RootPairing.Base.indexEquiv_eq_self_of_forall_mem_support_of_not_isSimplyLaced`
+{forward}`RootPairing.Base.indexEquiv_eq_self_of_forall_mem_support_of_not_isSimplyLaced`
 fixes every root index, not just the simple indices. They apply over any characteristic-zero
 domain with the native root-system hypotheses; no choice of real coordinates is involved.
 This is the nonsimply-laced branch in reducing finite diagram folding to simply-laced
@@ -28,7 +31,7 @@ components and cycles of components.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §4 and plates II–III, VIII–IX.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §4 and plates II–III, VIII–IX.
 -/
 
 public section

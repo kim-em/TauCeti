@@ -10,68 +10,76 @@ public import TauCeti.Algebra.Module.Equiv.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.Doubling.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Basic
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel parabolic of a doubled space and its Levi decomposition
 
-Let `B` be a sesquilinear form on an `R`-module `M`, and `W = M × M` with the doubled form
-`B ⊕ (-B)` (`LinearMap.doubled`). The diagonal `D = {(y, y)}` and the antidiagonal
-`A = {(x, -x)}` are isotropic, and when `2` is invertible `W = A ⊕ D`, the doubled form pairing
-`A` with `D` through `2 • B`. For a hermitian form `h` on a space `V` over a quadratic étale
-algebra this is the doubled hermitian space `V ⊕ (-V)` of the doubling method, and the
-stabilizer of `D` in its unitary similitude group `GU(W)` is the **Siegel parabolic** `P`,
-the parabolic subgroup from which the Siegel Eisenstein series of the doubling method is induced.
+Let $`B` be a sesquilinear form on an $`R`-module $`M`, and $`W = M \times M` with the doubled form
+$`B \oplus (-B)` ({name}`LinearMap.doubled`). The diagonal $`D = \{(y, y)\}` and the antidiagonal
+$`A = \{(x, -x)\}` are isotropic, and when $`2` is invertible $`W = A \oplus D`, the doubled form
+pairing $`A` with $`D` through $`2 \cdot B`. For a hermitian form $`h` on a space $`V` over a
+quadratic étale algebra this is the doubled hermitian space $`V \oplus (-V)` of the doubling method,
+and the stabilizer of $`D` in its unitary similitude group $`\operatorname{GU}(W)` is the *Siegel
+parabolic* $`P`, the parabolic subgroup from which the Siegel Eisenstein series of the doubling
+method is induced.
 
-Write automorphisms of `W` in the polarization coordinates `A ⊕ D`
-(`TauCeti.antidiagDiagEquiv`). An automorphism stabilizes `D` exactly when it is block
-triangular, acting by some `a` on `W / D ≅ A`, by some `d` on `D`, with an off-diagonal block
-`A → D`. This file proves the Levi decomposition of `P`:
+Write automorphisms of $`W` in the polarization coordinates $`A \oplus D`
+({name}`TauCeti.antidiagDiagEquiv`). An automorphism stabilizes $`D` exactly when it is block
+triangular, acting by some $`a` on $`W / D \cong A`, by some $`d` on $`D`, with an off-diagonal
+block $`A \to D`. This file proves the Levi decomposition of $`P`:
 
-* the **Levi subgroup** `L ≤ P`, the similitudes stabilizing both `A` and `D`, consists of the
-  block-diagonal maps `m(a, d)` (`TauCeti.siegelLeviHom`) with multiplier `c` such that
-  `B (a x) (d y) = c • B x y` and `B (d x) (a y) = c • B x y`. For a nondegenerate hermitian
-  form this says `a = c (d*)⁻¹`, so the Levi elements are the `m(c (d*)⁻¹, d)`;
-* the **unipotent radical** `N ≤ P`, the similitudes of multiplier `1` acting trivially on `D`
-  and on `W / D`, consists of the maps `n(X)` (`TauCeti.siegelUnipotentHom`) for the
-  skew-adjoint `X : A → D`, `B (X x) y = -B x (X y)`; and `n(X) n(Y) = n(X + Y)`;
-* every element of `P` is uniquely `m n` with `m ∈ L` and `n ∈ N`, `N` is normal in `P`, and
-  `m(a, d) n(X) m(a, d)⁻¹ = n(d X a⁻¹)`.
+* the *Levi subgroup* $`L \le P`, the similitudes stabilizing both $`A` and $`D`, consists of the
+  block-diagonal maps $`m(a, d)` ({forward}`TauCeti.siegelLeviHom`) with multiplier $`c` such that
+  $`B(a(x), d(y)) = c \cdot B(x, y)` and $`B(d(x), a(y)) = c \cdot B(x, y)`. For a nondegenerate
+  hermitian form this says $`a = c (d^*)^{-1}`, so the Levi elements are the $`m(c (d^*)^{-1}, d)`;
+* the *unipotent radical* $`N \le P`, the similitudes of multiplier $`1` acting trivially on $`D`
+  and on $`W / D`, consists of the maps $`n(X)` ({forward}`TauCeti.siegelUnipotentHom`) for the
+  skew-adjoint $`X : A \to D`, $`B(X(x), y) = -B(x, X(y))`; and $`n(X) n(Y) = n(X + Y)`;
+* every element of $`P` is uniquely $`m n` with $`m \in L` and $`n \in N`, $`N` is normal in $`P`,
+  and $`m(a, d) n(X) m(a, d)^{-1} = n(d X a^{-1})`.
 
-The restriction of an element of `P` to `D` is a group morphism `Δ : P → GL(M)`
-(`LinearMap.siegelDiagHom`). Its product `(Δ, ν)` with the multiplier is injective on `L` when
-`B` is left-separating (`LinearMap.eq_of_mem_siegelLevi`). On a signed hermitian space, `m(a, d)`
-with multiplier `c` fixed by the involution lies in `L` as soon as `h (a x) (d y) = c h x y`
-(`TauCeti.SignedHermitianSpace.siegelLeviHom_mem_siegelLevi`); this needs no field, so it covers
-split algebras such as `F × F`. On a finite-dimensional space over a field the adjoint provides
-such an `a` for every `d`, so the image of `(Δ, ν)` on `L` contains every pair `(d, c)` with `c`
-fixed by the involution (`TauCeti.SignedHermitianSpace.exists_siegelLeviHom_mem_siegelLevi`).
+The restriction of an element of $`P` to $`D` is a group morphism
+$`\Delta : P \to \operatorname{GL}(M)` ({forward}`LinearMap.siegelDiagHom`). Its product
+$`(\Delta, \nu)` with the multiplier is injective on $`L` when $`B` is left-separating
+({forward}`LinearMap.eq_of_mem_siegelLevi`). On a signed hermitian space, $`m(a, d)` with multiplier
+$`c` fixed by the involution lies in $`L` as soon as $`h(a(x), d(y)) = c \, h(x, y)`
+({forward}`TauCeti.SignedHermitianSpace.siegelLeviHom_mem_siegelLevi`); this needs no field, so it
+covers split algebras such as $`F \times F`. On a finite-dimensional space over a field the adjoint
+provides such an $`a` for every $`d`, so the image of $`(\Delta, \nu)` on $`L` contains every pair
+$`(d, c)` with $`c` fixed by the involution
+({forward}`TauCeti.SignedHermitianSpace.exists_siegelLeviHom_mem_siegelLevi`).
 
 ## Main definitions
 
-* `LinearMap.siegelParabolic`: the similitudes of the doubled form stabilizing the diagonal.
-* `LinearMap.siegelLevi`: the elements of the Siegel parabolic stabilizing the antidiagonal.
-* `LinearMap.siegelRadical`: the similitudes of multiplier `1` fixing the diagonal pointwise and
-  acting trivially modulo it.
-* `TauCeti.siegelLeviHom`, `TauCeti.siegelUnipotentHom`: the block-diagonal and the unipotent
-  automorphisms of `M × M` in polarization coordinates.
-* `LinearMap.siegelDiagHom`: the restriction of the Siegel parabolic to the diagonal.
+* {forward}`LinearMap.siegelParabolic`: the similitudes of the doubled form stabilizing the
+  diagonal.
+* {forward}`LinearMap.siegelLevi`: the elements of the Siegel parabolic stabilizing the
+  antidiagonal.
+* {forward}`LinearMap.siegelRadical`: the similitudes of multiplier $`1` fixing the diagonal
+  pointwise and acting trivially modulo it.
+* {forward}`TauCeti.siegelLeviHom`, {forward}`TauCeti.siegelUnipotentHom`: the block-diagonal and
+  the unipotent automorphisms of $`M \times M` in polarization coordinates.
+* {forward}`LinearMap.siegelDiagHom`: the restriction of the Siegel parabolic to the diagonal.
 
 ## Main results
 
-* `LinearMap.mem_siegelLevi_iff_exists_siegelLeviHom`: the Levi subgroup in coordinates.
-* `LinearMap.mem_siegelRadical_iff_exists_siegelUnipotentHom`: the unipotent radical is the
-  group of the `n(X)` for skew-adjoint `X`.
-* `LinearMap.mem_siegelParabolic_iff_exists_siegelLeviHom_mul_siegelUnipotentHom`: the Siegel
-  parabolic in coordinates.
-* `LinearMap.isComplement'_siegelLevi_siegelRadical`,
-  `LinearMap.normal_siegelRadical_subgroupOf` (an instance): the Levi decomposition
-  `P = L ⋉ N`.
-* `TauCeti.siegelLeviHom_mul_siegelUnipotentHom_mul_inv`: the conjugation action of the Levi
-  subgroup on the unipotent radical.
+* {forward}`LinearMap.mem_siegelLevi_iff_exists_siegelLeviHom`: the Levi subgroup in coordinates.
+* {forward}`LinearMap.mem_siegelRadical_iff_exists_siegelUnipotentHom`: the unipotent radical is the
+  group of the $`n(X)` for skew-adjoint $`X`.
+* {forward}`LinearMap.mem_siegelParabolic_iff_exists_siegelLeviHom_mul_siegelUnipotentHom`: the
+  Siegel parabolic in coordinates.
+* {forward}`LinearMap.isComplement'_siegelLevi_siegelRadical`,
+  {forward}`LinearMap.normal_siegelRadical_subgroupOf` (an instance): the Levi decomposition
+  $`P = L \ltimes N`.
+* {forward}`TauCeti.siegelLeviHom_mul_siegelUnipotentHom_mul_inv`: the conjugation action of the
+  Levi subgroup on the unipotent radical.
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.1.1–4.1.2.
 * S. Gelbart, I. Piatetski-Shapiro and S. Rallis, *Explicit constructions of automorphic
   L-functions*, Lecture Notes in Math. 1254 (1987), Part A.
@@ -88,18 +96,18 @@ namespace TauCeti
 
 variable (R M : Type*) [CommRing R] [Invertible (2 : R)] [AddCommGroup M] [Module R M]
 
-/-- The automorphism `m(a, d)` of `M × M` acting by `a` on the antidiagonal and by `d` on the
-diagonal: `(x, -x) ↦ (a x, -a x)` and `(y, y) ↦ (d y, d y)`. It is the block-diagonal map
-`a × d` read in the polarization coordinates `antidiagDiagEquiv`. -/
+/-- The automorphism $`m(a, d)` of $`M \times M` acting by $`a` on the antidiagonal and by $`d` on
+the diagonal: $`(x, -x) \mapsto (a x, -a x)` and $`(y, y) \mapsto (d y, d y)`. It is the
+block-diagonal map $`a \times d` read in the polarization coordinates {name}`antidiagDiagEquiv`. -/
 def siegelLeviHom : (M ≃ₗ[R] M) × (M ≃ₗ[R] M) →* (M × M) ≃ₗ[R] M × M :=
   (MulAut.conj (antidiagDiagEquiv R M)).toMonoidHom.comp
     { toFun := fun p ↦ p.1.prodCongr p.2
       map_one' := LinearEquiv.ext fun _ ↦ rfl
       map_mul' := fun _ _ ↦ LinearEquiv.ext fun _ ↦ rfl }
 
-/-- The unipotent automorphism `n(X)` of `M × M` fixing the diagonal pointwise and sending
-`(x, -x)` to `(x, -x) + (X x, X x)`. It is the shear `(u, v) ↦ (u, v + X u)` read in the
-polarization coordinates `antidiagDiagEquiv`; additively in `X`, `n(X + Y) = n(X) n(Y)`. -/
+/-- The unipotent automorphism $`n(X)` of $`M \times M` fixing the diagonal pointwise and sending
+$`(x, -x)` to $`(x, -x) + (X(x), X(x))`. It is the shear $`(u, v) \mapsto (u, v + X u)` read in the
+polarization coordinates {name}`antidiagDiagEquiv`; additively in $`X`, $`n(X + Y) = n(X) n(Y)`. -/
 def siegelUnipotentHom : Multiplicative (M →ₗ[R] M) →* (M × M) ≃ₗ[R] M × M :=
   (MulAut.conj (antidiagDiagEquiv R M)).toMonoidHom.comp
     { toFun := fun X ↦ (LinearEquiv.refl R M).skewProd (LinearEquiv.refl R M) X.toAdd
@@ -110,11 +118,11 @@ def siegelUnipotentHom : Multiplicative (M →ₗ[R] M) →* (M × M) ≃ₗ[R] 
 
 variable {R M}
 
-/-- `m(a, d)` is the conjugate of `a.prodCongr d` by the polarization coordinates. -/
+/-- $`m(a, d)` is the conjugate of {lean}`a.prodCongr d` by the polarization coordinates. -/
 theorem siegelLeviHom_def (a d : M ≃ₗ[R] M) :
     siegelLeviHom R M (a, d) = MulAut.conj (antidiagDiagEquiv R M) (a.prodCongr d) := (rfl)
 
-/-- `n(X)` is the conjugate of the shear `(u, v) ↦ (u, v + X u)` by the polarization
+/-- $`n(X)` is the conjugate of the shear $`(u, v) \mapsto (u, v + X u)` by the polarization
 coordinates. -/
 theorem siegelUnipotentHom_def (X : M →ₗ[R] M) :
     siegelUnipotentHom R M (.ofAdd X) = MulAut.conj (antidiagDiagEquiv R M)
@@ -126,35 +134,35 @@ private theorem antidiag_eq (x : M) : ((x, -x) : M × M) = antidiagDiagEquiv R M
 private theorem diag_eq (y : M) : ((y, y) : M × M) = antidiagDiagEquiv R M (0, y) := by
   simp
 
-/-- `m(a, d)` acts by `a` on the antidiagonal. -/
+/-- $`m(a, d)` acts by {lean}`a` on the antidiagonal. -/
 @[simp]
 theorem siegelLeviHom_apply_antidiag (a d : M ≃ₗ[R] M) (x : M) :
     siegelLeviHom R M (a, d) (x, -x) = (a x, -a x) := by
   rw [antidiag_eq (R := R), siegelLeviHom_def, LinearEquiv.mulAut_conj_apply_apply]
   simp
 
-/-- `m(a, d)` acts by `d` on the diagonal. -/
+/-- $`m(a, d)` acts by {lean}`d` on the diagonal. -/
 @[simp]
 theorem siegelLeviHom_apply_diag (a d : M ≃ₗ[R] M) (y : M) :
     siegelLeviHom R M (a, d) (y, y) = (d y, d y) := by
   rw [diag_eq (R := R), siegelLeviHom_def, LinearEquiv.mulAut_conj_apply_apply]
   simp
 
-/-- `n(X)` sends `(x, -x)` to `(x, -x) + (X x, X x)`. -/
+/-- $`n(X)` sends $`(x, -x)` to {lean}`(x, -x) + (X x, X x)`. -/
 @[simp]
 theorem siegelUnipotentHom_apply_antidiag (X : M →ₗ[R] M) (x : M) :
     siegelUnipotentHom R M (.ofAdd X) (x, -x) = (x + X x, -x + X x) := by
   rw [antidiag_eq (R := R), siegelUnipotentHom_def, LinearEquiv.mulAut_conj_apply_apply]
   simp [LinearEquiv.skewProd_apply, sub_eq_neg_add]
 
-/-- `n(X)` fixes the diagonal pointwise. -/
+/-- $`n(X)` fixes the diagonal pointwise. -/
 @[simp]
 theorem siegelUnipotentHom_apply_diag (X : M →ₗ[R] M) (y : M) :
     siegelUnipotentHom R M (.ofAdd X) (y, y) = (y, y) := by
   rw [diag_eq (R := R), siegelUnipotentHom_def, LinearEquiv.mulAut_conj_apply_apply]
   simp [LinearEquiv.skewProd_apply]
 
-/-- The block-diagonal map `m(a, d)` determines `a` and `d`. -/
+/-- The block-diagonal map $`m(a, d)` determines $`a` and $`d`. -/
 theorem siegelLeviHom_injective : Function.Injective (siegelLeviHom R M) := by
   rintro ⟨a, d⟩ ⟨a', d'⟩ h
   rw [siegelLeviHom_def, siegelLeviHom_def] at h
@@ -162,7 +170,7 @@ theorem siegelLeviHom_injective : Function.Injective (siegelLeviHom R M) := by
   rw [LinearEquiv.prodCongr_inj] at this
   rw [this.1, this.2]
 
-/-- The unipotent map `n(X)` determines `X`. -/
+/-- The unipotent map $`n(X)` determines $`X`. -/
 theorem siegelUnipotentHom_injective : Function.Injective (siegelUnipotentHom R M) := by
   intro X Y h
   obtain ⟨X, rfl⟩ := Multiplicative.ofAdd.surjective X
@@ -172,8 +180,8 @@ theorem siegelUnipotentHom_injective : Function.Injective (siegelUnipotentHom R 
   refine congrArg Multiplicative.ofAdd (LinearMap.ext fun x ↦ ?_)
   simpa [LinearEquiv.skewProd_apply] using congrArg Prod.snd (DFunLike.congr_fun h (x, 0))
 
-/-- **Conjugation of the unipotent radical by the Levi subgroup**:
-`m(a, d) n(X) m(a, d)⁻¹ = n(d X a⁻¹)`. -/
+/-- *Conjugation of the unipotent radical by the Levi subgroup*:
+$`m(a, d) n(X) m(a, d)^{-1} = n(d X a^{-1})`. -/
 theorem siegelLeviHom_mul_siegelUnipotentHom_mul_inv (a d : M ≃ₗ[R] M) (X : M →ₗ[R] M) :
     siegelLeviHom R M (a, d) * siegelUnipotentHom R M (.ofAdd X) * (siegelLeviHom R M (a, d))⁻¹ =
       siegelUnipotentHom R M (.ofAdd ((d : M →ₗ[R] M) ∘ₗ X ∘ₗ (a.symm : M →ₗ[R] M))) := by
@@ -194,9 +202,9 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-! ### The Siegel parabolic, its Levi subgroup and its unipotent radical -/
 
-/-- The **Siegel parabolic** of the doubled form `B ⊕ (-B)`: its similitudes (with multipliers in
-`Sˣ`) stabilizing the diagonal `D = {(y, y)}`. For a hermitian form on `V` this is the Siegel
-parabolic subgroup `P` of `GU(V ⊕ (-V))` of the doubling method. -/
+/-- The *Siegel parabolic* of the doubled form $`B \oplus (-B)`: its similitudes (with multipliers
+in $`S^x`) stabilizing the diagonal $`D = \{(y, y)\}`. For a hermitian form on $`V` this is the
+Siegel parabolic subgroup $`P` of $`\operatorname{GU}(V \oplus (-V))` of the doubling method. -/
 def siegelParabolic : Subgroup (((M × M) ≃ₗ[R] M × M) × Sˣ) :=
   B.doubled.similitudeGroup S ⊓
     (MulAction.stabilizer ((M × M) ≃ₗ[R] M × M) (LinearMap.id : M →ₗ[R] M).graph).comap
@@ -212,8 +220,8 @@ theorem mem_siegelParabolic_iff {g : ((M × M) ≃ₗ[R] M × M) × Sˣ} :
 /-- The Siegel parabolic consists of similitudes of the doubled form. -/
 theorem siegelParabolic_le : B.siegelParabolic S ≤ B.doubled.similitudeGroup S := inf_le_left
 
-/-- The **Levi subgroup** of the Siegel parabolic: its elements which also stabilize the
-antidiagonal `A = {(x, -x)}`. -/
+/-- The *Levi subgroup* of the Siegel parabolic: its elements which also stabilize the
+antidiagonal $`A = \{(x, -x)\}`. -/
 def siegelLevi : Subgroup (((M × M) ≃ₗ[R] M × M) × Sˣ) :=
   B.siegelParabolic S ⊓
     (MulAction.stabilizer ((M × M) ≃ₗ[R] M × M) (-LinearMap.id : M →ₗ[R] M).graph).comap
@@ -229,9 +237,9 @@ theorem mem_siegelLevi_iff {g : ((M × M) ≃ₗ[R] M × M) × Sˣ} :
 /-- The Levi subgroup lies in the Siegel parabolic. -/
 theorem siegelLevi_le_siegelParabolic : B.siegelLevi S ≤ B.siegelParabolic S := inf_le_left
 
-/-- The **unipotent radical** of the Siegel parabolic: the similitudes of multiplier `1` fixing
-the diagonal `D` pointwise and acting trivially on `W / D`, that is `g v - v ∈ D` for every
-`v`. -/
+/-- The *unipotent radical* of the Siegel parabolic: the similitudes of multiplier $`1` fixing
+the diagonal $`D` pointwise and acting trivially on $`W / D`, that is $`g v - v \in D` for every
+$`v`. -/
 def siegelRadical : Subgroup (((M × M) ≃ₗ[R] M × M) × Sˣ) where
   carrier := {g | g ∈ B.doubled.similitudeGroup S ∧ g.2 = 1 ∧ (∀ y, g.1 (y, y) = (y, y)) ∧
     ∀ v, g.1 v - v ∈ (LinearMap.id : M →ₗ[R] M).graph}
@@ -288,9 +296,9 @@ private theorem map_symm_graph_id {g : (M × M) ≃ₗ[R] M × M}
 
 end Diag
 
-/-- The **restriction to the diagonal** `Δ : P → GL(M)`: an element `p` of the Siegel parabolic
-maps `(y, y)` to `(Δ p y, Δ p y)` (`LinearMap.siegelDiagHom_apply_diag`). For a hermitian form
-this is `p ↦ p|_D`. -/
+/-- The *restriction to the diagonal* $`\Delta : P \to \operatorname{GL}(M)`: an element $`p` of the
+Siegel parabolic maps $`(y, y)` to $`(\Delta p y, \Delta p y)`
+({forward}`LinearMap.siegelDiagHom_apply_diag`). For a hermitian form this is $`p \mapsto p|_D`. -/
 def siegelDiagHom : B.siegelParabolic S →* M ≃ₗ[R] M where
   toFun p :=
     { toFun y := ((p : ((M × M) ≃ₗ[R] M × M) × Sˣ).1 (y, y)).1
@@ -311,13 +319,13 @@ def siegelDiagHom : B.siegelParabolic S →* M ≃ₗ[R] M where
     rw [apply_diag_eq (mem_siegelParabolic_iff.1 q.property).2]
 
 variable {B S} in
-/-- An element `p` of the Siegel parabolic maps `(y, y)` to `(Δ p y, Δ p y)`. -/
+/-- An element {lean}`p` of the Siegel parabolic maps $`(y, y)` to $`(\Delta p y, \Delta p y)`. -/
 @[simp]
 theorem siegelDiagHom_apply_diag (p : B.siegelParabolic S) (y : M) :
     (p : ((M × M) ≃ₗ[R] M × M) × Sˣ).1 (y, y) = (B.siegelDiagHom S p y, B.siegelDiagHom S p y) :=
   (apply_diag_eq (mem_siegelParabolic_iff.1 p.property).2 y).symm
 
-/-- The restriction to the diagonal reads off the first coordinate of the image of `(y, y)`. -/
+/-- The restriction to the diagonal reads off the first coordinate of the image of $`(y, y)`. -/
 theorem siegelDiagHom_apply (p : B.siegelParabolic S) (y : M) :
     B.siegelDiagHom S p y = ((p : ((M × M) ≃ₗ[R] M × M) × Sˣ).1 (y, y)).1 := (rfl)
 
@@ -335,8 +343,8 @@ section Polarization
 
 variable [Invertible (2 : R)]
 
-/-- The similitude condition for `B ⊕ (-B)` in polarization coordinates, where the doubled form
-is twice the hyperbolic pairing `(p, q) ↦ B p.1 q.2 + B p.2 q.1`. -/
+/-- The similitude condition for $`B \oplus (-B)` in polarization coordinates, where the doubled
+form is twice the hyperbolic pairing $`(p, q) \mapsto B(p_1, q_2) + B(p_2, q_1)`. -/
 private theorem conj_mem_similitudeGroup_doubled_iff (g : (M × M) ≃ₗ[R] M × M) (c : Sˣ) :
     (MulAut.conj (antidiagDiagEquiv R M) g, c) ∈ B.doubled.similitudeGroup S ↔
       ∀ p q : M × M, B (g p).1 (g q).2 + B (g p).2 (g q).1 = c • (B p.1 q.2 + B p.2 q.1) := by
@@ -352,9 +360,9 @@ private theorem conj_mem_similitudeGroup_doubled_iff (g : (M × M) ≃ₗ[R] M �
       doubled_antidiagDiagEquiv, doubled_antidiagDiagEquiv, h]
     simp only [two_nsmul, smul_add]
 
-/-- The block-diagonal map `m(a, d)` with multiplier `c` is a similitude of `B ⊕ (-B)` exactly
-when `B (a x) (d y) = c • B x y` and `B (d x) (a y) = c • B x y`. For a nondegenerate hermitian
-form the first condition says `a = c (d*)⁻¹`. -/
+/-- The block-diagonal map $`m(a, d)` with multiplier {lean}`c` is a similitude of $`B \oplus (-B)`
+exactly when $`B(a(x), d(y)) = c \cdot B(x, y)` and $`B(d(x), a(y)) = c \cdot B(x, y)`. For a
+nondegenerate hermitian form the first condition says $`a = c (d^*)^{-1}`. -/
 theorem siegelLeviHom_mem_similitudeGroup_iff (a d : M ≃ₗ[R] M) (c : Sˣ) :
     (siegelLeviHom R M (a, d), c) ∈ B.doubled.similitudeGroup S ↔
       (∀ x y, B (a x) (d y) = c • B x y) ∧ ∀ x y, B (d x) (a y) = c • B x y := by
@@ -363,8 +371,8 @@ theorem siegelLeviHom_mem_similitudeGroup_iff (a d : M ≃ₗ[R] M) (c : Sˣ) :
     fun x y ↦ by simpa using h (0, x) (y, 0)⟩, fun ⟨h₁, h₂⟩ p q ↦ ?_⟩
   simp [h₁, h₂, smul_add]
 
-/-- The unipotent map `n(X)` is an isometry of `B ⊕ (-B)` exactly when `X` is skew-adjoint for
-`B`. -/
+/-- The unipotent map $`n(X)` is an isometry of $`B \oplus (-B)` exactly when {lean}`X` is
+skew-adjoint for {lean}`B`. -/
 theorem siegelUnipotentHom_mem_similitudeGroup_iff (X : M →ₗ[R] M) :
     (siegelUnipotentHom R M (.ofAdd X), (1 : Sˣ)) ∈ B.doubled.similitudeGroup S ↔
       X ∈ B.skewAdjointAddSubgroup := by
@@ -397,9 +405,9 @@ private theorem map_graph_neg_id_conj_eq_iff (g : (M × M) ≃ₗ[R] M × M) :
 
 variable {B S}
 
-/-- **The Levi subgroup in coordinates.** An element of the Levi subgroup is a block-diagonal
-map `m(a, d)`, acting by `a` on the antidiagonal and by `d` on the diagonal, whose multiplier `c`
-satisfies `B (a x) (d y) = c • B x y` and `B (d x) (a y) = c • B x y`. -/
+/-- *The Levi subgroup in coordinates.* An element of the Levi subgroup is a block-diagonal map
+$`m(a, d)`, acting by $`a` on the antidiagonal and by $`d` on the diagonal, whose multiplier $`c`
+satisfies $`B(a(x), d(y)) = c \cdot B(x, y)` and $`B(d(x), a(y)) = c \cdot B(x, y)`. -/
 theorem mem_siegelLevi_iff_exists_siegelLeviHom {g : ((M × M) ≃ₗ[R] M × M) × Sˣ} :
     g ∈ B.siegelLevi S ↔ ∃ a d : M ≃ₗ[R] M, siegelLeviHom R M (a, d) = g.1 ∧
       (∀ x y, B (a x) (d y) = g.2 • B x y) ∧ ∀ x y, B (d x) (a y) = g.2 • B x y := by
@@ -430,9 +438,9 @@ theorem mem_siegelLevi_iff_exists_siegelLeviHom {g : ((M × M) ≃ₗ[R] M × M)
     · rw [← hg, siegelLeviHom_def, map_graph_neg_id_conj_eq_iff]
       exact LinearEquiv.map_range_inl_prodCongr a d
 
-/-- **The unipotent radical in coordinates.** The unipotent radical consists of the maps `n(X)`,
-`(x, -x) ↦ (x, -x) + (X x, X x)` fixing the diagonal, for the endomorphisms `X` skew-adjoint
-for `B`, with multiplier `1`. -/
+/-- *The unipotent radical in coordinates.* The unipotent radical consists of the maps $`n(X)`,
+$`(x, -x) \mapsto (x, -x) + (X x, X x)` fixing the diagonal, for the endomorphisms $`X` skew-adjoint
+for {lean}`B`, with multiplier $`1`. -/
 theorem mem_siegelRadical_iff_exists_siegelUnipotentHom {g : ((M × M) ≃ₗ[R] M × M) × Sˣ} :
     g ∈ B.siegelRadical S ↔
       g.2 = 1 ∧ ∃ X ∈ B.skewAdjointAddSubgroup, siegelUnipotentHom R M (.ofAdd X) = g.1 := by
@@ -471,9 +479,9 @@ theorem mem_siegelRadical_iff_exists_siegelUnipotentHom {g : ((M × M) ≃ₗ[R]
     rw [← hg, siegelUnipotentHom_def, LinearEquiv.mulAut_conj_apply_apply, ← map_sub]
     simp [LinearEquiv.skewProd_apply]
 
-/-- **The Siegel parabolic in coordinates.** Every element of the Siegel parabolic is
-`m(a, d) n(X)` for automorphisms `a`, `d` and an endomorphism `X` skew-adjoint for `B`, its
-multiplier `c` satisfying `B (a x) (d y) = c • B x y` and `B (d x) (a y) = c • B x y`; and each
+/-- *The Siegel parabolic in coordinates.* Every element of the Siegel parabolic is $`m(a, d) n(X)`
+for automorphisms $`a`, $`d` and an endomorphism $`X` skew-adjoint for {lean}`B`, its multiplier
+$`c` satisfying $`B(a(x), d(y)) = c \cdot B(x, y)` and $`B(d(x), a(y)) = c \cdot B(x, y)`; and each
 such product lies in the Siegel parabolic. -/
 theorem mem_siegelParabolic_iff_exists_siegelLeviHom_mul_siegelUnipotentHom
     {g : ((M × M) ≃ₗ[R] M × M) × Sˣ} :
@@ -512,7 +520,8 @@ theorem mem_siegelParabolic_iff_exists_siegelLeviHom_mul_siegelUnipotentHom
     have := mul_mem (siegelLevi_le_siegelParabolic B S hm) (siegelRadical_le_siegelParabolic B S hn)
     rwa [Prod.mk_mul_mk, hg, mul_one] at this
 
-/-- In the coordinates `p = m(a, d) n(X)`, the restriction of `p` to the diagonal is `d`. -/
+/-- In the coordinates $`p = m(a, d) n(X)`, the restriction of {lean}`p` to the diagonal is
+{lean}`d`. -/
 theorem siegelDiagHom_eq_of_eq_siegelLeviHom_mul_siegelUnipotentHom (p : B.siegelParabolic S)
     {a d : M ≃ₗ[R] M} {X : M →ₗ[R] M}
     (hp : siegelLeviHom R M (a, d) * siegelUnipotentHom R M (.ofAdd X) =
@@ -520,9 +529,10 @@ theorem siegelDiagHom_eq_of_eq_siegelLeviHom_mul_siegelUnipotentHom (p : B.siege
     B.siegelDiagHom S p = d :=
   LinearEquiv.ext fun y ↦ by simp [siegelDiagHom_apply, ← hp, mul_apply_eq_comp]
 
-/-- **Uniqueness of the Levi coordinates.** For a left-separating form, an element of the Levi
-subgroup is determined by its action on the diagonal and its multiplier. For a hermitian form
-this identifies the Levi subgroup with a subgroup of `GL(V) × Sˣ` through `(Δ, ν)`. -/
+/-- *Uniqueness of the Levi coordinates.* For a left-separating form, an element of the Levi
+subgroup is determined by its action on the diagonal and its multiplier. For a hermitian form this
+identifies the Levi subgroup with a subgroup of $`\operatorname{GL}(V) \times S^x` through
+$`(\Delta, \nu)`. -/
 theorem eq_of_mem_siegelLevi (hB : B.SeparatingLeft) {g g' : ((M × M) ≃ₗ[R] M × M) × Sˣ}
     (hg : g ∈ B.siegelLevi S) (hg' : g' ∈ B.siegelLevi S)
     (hd : ∀ y, g.1 (y, y) = g'.1 (y, y)) (hc : g.2 = g'.2) : g = g' := by
@@ -552,8 +562,8 @@ theorem disjoint_siegelLevi_siegelRadical : Disjoint (B.siegelLevi S) (B.siegelR
 
 variable (B S)
 
-/-- **The Levi decomposition, existence.** Every element of the Siegel parabolic is a product
-`m n` of an element `m` of the Levi subgroup and an element `n` of the unipotent radical. -/
+/-- *The Levi decomposition, existence.* Every element of the Siegel parabolic is a product
+$`m n` of an element $`m` of the Levi subgroup and an element $`n` of the unipotent radical. -/
 theorem exists_mem_siegelLevi_mem_siegelRadical_mul_eq {g : ((M × M) ≃ₗ[R] M × M) × Sˣ}
     (hg : g ∈ B.siegelParabolic S) :
     ∃ m ∈ B.siegelLevi S, ∃ n ∈ B.siegelRadical S, m * n = g := by
@@ -565,9 +575,9 @@ theorem exists_mem_siegelLevi_mem_siegelRadical_mul_eq {g : ((M × M) ≃ₗ[R] 
     mem_siegelRadical_iff_exists_siegelUnipotentHom.2 ⟨rfl, X, hX, rfl⟩,
     Prod.ext hg (mul_one _)⟩
 
-/-- **The Levi decomposition.** Inside the Siegel parabolic, the Levi subgroup and the unipotent
-radical are complements: every element of the Siegel parabolic is uniquely `m n` with `m` in the
-Levi subgroup and `n` in the unipotent radical. -/
+/-- *The Levi decomposition.* Inside the Siegel parabolic, the Levi subgroup and the unipotent
+radical are complements: every element of the Siegel parabolic is uniquely $`m n` with $`m` in the
+Levi subgroup and $`n` in the unipotent radical. -/
 theorem isComplement'_siegelLevi_siegelRadical :
     ((B.siegelLevi S).subgroupOf (B.siegelParabolic S)).IsComplement'
       ((B.siegelRadical S).subgroupOf (B.siegelParabolic S)) := by
@@ -613,10 +623,11 @@ section CommRing
 variable {K V : Type*} [CommRing K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   {σ : K →+* K} {ε : ℤˣ}
 
-/-- On a signed hermitian space `(V, h)`, a block-diagonal map `m(a, d)` with multiplier `c` fixed
-by the involution lies in the Levi subgroup of the Siegel parabolic of `V ⊕ (-V)` as soon as
-`h (a x) (d y) = c h x y`, that is `a = c (d*)⁻¹`: the second similitude condition follows by
-`ε`-hermitian symmetry. No field is needed, so this covers split algebras such as `F × F`. -/
+/-- On a signed hermitian space $`(V, h)`, a block-diagonal map $`m(a, d)` with multiplier {lean}`c`
+fixed by the involution lies in the Levi subgroup of the Siegel parabolic of $`V \oplus (-V)` as
+soon as $`h(a(x), d(y)) = c \, h(x, y)`, that is $`a = c (d^*)^{-1}`: the second similitude
+condition follows by {lean}`ε`-hermitian symmetry. No field is needed, so this covers split algebras
+such as $`F \times F`. -/
 theorem siegelLeviHom_mem_siegelLevi (H : SignedHermitianSpace K V σ ε) (S : Type*)
     [CommSemiring S] [Algebra S K] (a d : V ≃ₗ[K] V) (c : Sˣ)
     (hc : σ (algebraMap S K c) = algebraMap S K c)
@@ -634,12 +645,13 @@ section Field
 variable {K V : Type*} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {σ : K →+* K} {ε : ℤˣ}
 
-/-- **Surjectivity of the Levi coordinates.** On a finite-dimensional signed hermitian space
-`(V, h)` over a field, for every automorphism `d` of `V` and every multiplier `c` fixed by the
-involution there is a block-diagonal element `m(a, d)` of multiplier `c` in the Levi subgroup of
-the Siegel parabolic of `V ⊕ (-V)`: take `a = c (d*)⁻¹`. So the image of the Levi subgroup under
-`(Δ, ν)`, which is injective on it by `LinearMap.eq_of_mem_siegelLevi`, contains every pair
-`(d, c)` with `c` fixed by the involution. -/
+/-- *Surjectivity of the Levi coordinates.* On a finite-dimensional signed hermitian space $`(V, h)`
+over a field, for every automorphism {lean}`d` of {lean}`V` and every multiplier {lean}`c` fixed by
+the involution there is a block-diagonal element $`m(a, d)` of multiplier {lean}`c` in the Levi
+subgroup of the Siegel parabolic of $`V \oplus (-V)`: take $`a = c (d^*)^{-1}`. So the image of the
+Levi subgroup under $`(\Delta, \nu)`, which is injective on it by
+{name}`LinearMap.eq_of_mem_siegelLevi`, contains every pair $`(d, c)` with {lean}`c` fixed by the
+involution. -/
 theorem exists_siegelLeviHom_mem_siegelLevi (H : SignedHermitianSpace K V σ ε) (S : Type*)
     [CommSemiring S] [Algebra S K] (d : V ≃ₗ[K] V) (c : Sˣ)
     (hc : σ (algebraMap S K c) = algebraMap S K c) :

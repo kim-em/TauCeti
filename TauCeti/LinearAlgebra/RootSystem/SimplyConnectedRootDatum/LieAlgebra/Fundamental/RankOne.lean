@@ -9,31 +9,36 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.LinearAlgebra.Submodule.Primitive
 
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral rank-one string in a fundamental module
 
-For the fundamental module `L(ϖᵢ)`, write `v = v⁺ᵢ` and `w = fᵢ v`. The two vectors form the
-standard two-dimensional string for the numbered `sl₂` triple: `eᵢ w = v`, `fᵢ v = w`, and
-`eᵢ v = fᵢ w = 0`. This file proves that their integral span is a direct summand of the
+For the fundamental module $`L(\varpi_i)`, write $`v = v^+_i` and $`w = f_i v`. The two vectors form
+the standard two-dimensional string for the numbered $`sl_2` triple: $`e_i w = v`, $`f_i v = w`, and
+$`e_i v = f_i w = 0`. This file proves that their integral span is a direct summand of the
 fundamental lattice, not merely a rational subrepresentation.
 
-The integral assertion matters for root subgroups over arbitrary coefficient rings: the
-coefficient one in this string survives reduction in every characteristic. The split embedding
-`fundamentalRankOneEmbedding` supplies integral coordinate functionals recovering both string
-coefficients; these can be used to detect the additive parameter in a root exponential.
-No assertion that the complementary summand is stable under the Lie algebra is made.
+The integral assertion matters for root subgroups over arbitrary coefficient rings: the coefficient
+one in this string survives reduction in every characteristic. The split embedding
+{forward (full := TauCeti.DynkinType.fundamentalRankOneEmbedding)}`fundamentalRankOneEmbedding`
+supplies integral coordinate functionals recovering both string coefficients; these can be used to
+detect the additive parameter in a root exponential. No assertion that the complementary summand is
+stable under the Lie algebra is made.
 
-The normalization input is `smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff`.
-Applying `eᵢ` and `eᵢ fᵢ` to a vector in the rational string detects its two coefficients, so
-that input proves saturation of the integral string. The direct-summand assertion then uses
-the torsion-free quotient criterion for finitely generated modules over `ℤ`.
+The normalization input is
+{name (full := TauCeti.DynkinType.smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff)}`smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff`.
+Applying $`e_i` and $`e_i f_i` to a vector in the rational string detects its two coefficients, so
+that input proves saturation of the integral string. The direct-summand assertion then uses the
+torsion-free quotient criterion for finitely generated modules over $`\mathbb{Z}`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2, Corollary 1 to Theorem 2,
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2, Corollary 1 to Theorem 2,
   and Chapter 3 (integral root subgroup actions).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§7 and 27.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§7 and 27.
 -/
 
 public section
@@ -71,7 +76,7 @@ theorem smul_add_smul_lie_fundamentalModuleGenerator_mem_fundamentalLattice_iff
         (t.lie_lieBasis_f_fundamentalModuleGenerator_mem_fundamentalLattice ht i))
 
 /-- The integral standard rank-one string inside the fundamental lattice, with coordinates
-`(a, b) ↦ a v⁺ᵢ + b fᵢ v⁺ᵢ`. -/
+$`(a, b) \mapsto a v^+_i + b f_i v^+_i`. -/
 noncomputable def fundamentalRankOneEmbedding (i : Fin t.rank) :
     (ℤ × ℤ) →ₗ[ℤ] t.fundamentalLattice ht i :=
   (LinearMap.fst ℤ ℤ ℤ).smulRight

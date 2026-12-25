@@ -11,52 +11,58 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal bases of signed hermitian spaces
 
-Let `K` be a field with an involution `σ` that is not the identity, for instance a separable
-quadratic extension `E/F` with its Galois conjugation. Every finite-dimensional signed hermitian
-space `(V, h)` over `K` has an orthogonal basis `x₁, …, xₙ` with `h xᵢ xᵢ ≠ 0`. The values
-`h x x` satisfy `σ (h x x) = ε h x x` (`TauCeti.SignedHermitianSpace.apply_form_self`): for a
-hermitian form they lie in the fixed field `F` of `σ`, and for a skew-hermitian form in
-`δ F` for any `δ ≠ 0` with `σ δ = -δ`.
+Let $`K` be a field with an involution $`\sigma` that is not the identity, for instance a separable
+quadratic extension $`E/F` with its Galois conjugation. Every finite-dimensional signed hermitian
+space $`(V, h)` over $`K` has an orthogonal basis $`x_1, \ldots, x_n` with $`h x_i x_i \ne 0`. The
+values $`h(x, x)` satisfy $`\sigma(h(x, x)) = \varepsilon h(x, x)`
+({name}`TauCeti.SignedHermitianSpace.apply_form_self`): for a hermitian form they lie in the fixed
+field $`F` of $`\sigma`, and for a skew-hermitian form in $`\delta F` for any $`\delta \ne 0` with
+$`\sigma \delta = -\delta`.
 
-The nontrivial involution is essential. A sesquilinear form all of whose values `B x x` vanish is
-zero as soon as some `z` has `σ z ≠ z` (`LinearMap.eq_zero_of_forall_apply_self_eq_zero`); in
-characteristic two this replaces polarization, which is not available. For the trivial
-involution the alternating form `x₁ y₂ - x₂ y₁` on `K²` is a nondegenerate skew-symmetric form in
-which every vector is isotropic, so it has no orthogonal basis. No hypothesis on the
-characteristic is needed: over `𝔽₄/𝔽₂` the form `σ x₁ * y₁ + σ x₂ * y₂` has the orthogonal basis
-`e₁, e₂`, while its isotropic vector `(1, 1)` belongs to no orthogonal basis.
+The nontrivial involution is essential. A sesquilinear form all of whose values $`B(x, x)` vanish is
+zero as soon as some $`z` has $`\sigma z \ne z`
+({name}`LinearMap.eq_zero_of_forall_apply_self_eq_zero`); in characteristic two this replaces
+polarization, which is not available. For the trivial involution the alternating form
+$`x_1 y_2 - x_2 y_1` on $`K^2` is a nondegenerate skew-symmetric form in which every vector is
+isotropic, so it has no orthogonal basis. No hypothesis on the characteristic is needed: over
+$`\mathbb{F}_4/\mathbb{F}_2` the form $`\sigma(x_1) \cdot y_1 + \sigma(x_2) \cdot y_2` has the
+orthogonal basis $`e_1, e_2`, while its isotropic vector $`(1, 1)` belongs to no orthogonal basis.
 
-If moreover every element fixed by `σ` is a norm `σ z * z`, a hermitian space has an orthonormal
-basis, hence is isometric to the standard space `∑ σ (xᵢ) yᵢ` of the same dimension: the
-diagonal values `aᵢ = h(xᵢ, xᵢ)` of an orthogonal basis are fixed by `σ`, and rescaling `xᵢ` by
-`zᵢ` with `σ zᵢ * zᵢ = aᵢ⁻¹` makes it orthonormal.
+If moreover every element fixed by $`\sigma` is a norm $`\sigma(z) \cdot z`, a hermitian space has
+an orthonormal basis, hence is isometric to the standard space $`\sum \sigma(x_i) y_i` of the same
+dimension: the diagonal values $`a_i = h(x_i, x_i)` of an orthogonal basis are fixed by $`\sigma`,
+and rescaling $`x_i` by $`z_i` with $`\sigma(z_i) \cdot z_i = a_i^{-1}` makes it orthonormal.
 
 ## Main statements
 
-* `TauCeti.exists_isOrthoᵢ_basis_of_forall_form_swap`: every `ε`-hermitian form on a
-  finite-dimensional space, nondegenerate or not, has an orthogonal basis.
-* `TauCeti.SignedHermitianSpace.exists_isOrthoᵢ_basis`: a signed hermitian space has an
+* {forward}`TauCeti.exists_isOrthoᵢ_basis_of_forall_form_swap`: every $`\varepsilon`-hermitian form
+  on a finite-dimensional space, nondegenerate or not, has an orthogonal basis.
+* {forward}`TauCeti.SignedHermitianSpace.exists_isOrthoᵢ_basis`: a signed hermitian space has an
   orthogonal basis whose vectors are anisotropic.
-* `TauCeti.SignedHermitianSpace.exists_basis_form_eq_ite`: if every element fixed by `σ` is a
-  norm, a finite-dimensional hermitian space has an orthonormal basis.
-* `TauCeti.SignedHermitianSpace.equivalent_standard_of_forall_exists_mul_eq`: under the same
-  hypothesis, a finite-dimensional hermitian space is isometric to the standard one.
+* {forward}`TauCeti.SignedHermitianSpace.exists_basis_form_eq_ite`: if every element fixed by
+  $`\sigma` is a norm, a finite-dimensional hermitian space has an orthonormal basis.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_standard_of_forall_exists_mul_eq`: under the
+  same hypothesis, a finite-dimensional hermitian space is isometric to the standard one.
 
 ## Attribution
 
-The inductive construction of `TauCeti.exists_isOrthoᵢ_basis_of_forall_form_swap`, splitting off
-an anisotropic vector `x` and recursing on the kernel of `h x`, follows Mathlib's
-`LinearMap.BilinForm.exists_orthogonal_basis` (`Mathlib.LinearAlgebra.QuadraticForm.Basic`), which
-treats symmetric bilinear forms with `2` invertible; here the anisotropic vector comes from the
-nontrivial involution instead of polarization.
+The inductive construction of {forward}`TauCeti.exists_isOrthoᵢ_basis_of_forall_form_swap`,
+splitting off an anisotropic vector $`x` and recursing on the kernel of $`h(x)`, follows Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`LinearMap.BilinForm.exists_orthogonal_basis`
+({module -checked}`Mathlib.LinearAlgebra.QuadraticForm.Basic`), which treats symmetric bilinear
+forms with $`2` invertible; here the anisotropic vector comes from the nontrivial involution instead
+of polarization.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften
   270, Springer (1985), Chapter 7.
 -/
 
@@ -68,9 +74,10 @@ namespace TauCeti
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {σ : K →+* K} {ε : ℤˣ}
 
-/-- **Orthogonal bases of `ε`-hermitian forms.** Over a field whose involution `σ` is not the
-identity, every `ε`-hermitian form `B` on a finite-dimensional space, `B y x = ε σ (B x y)`, has an
-orthogonal basis. The form need not be nondegenerate. -/
+/-- *Orthogonal bases of {lean}`ε`-hermitian forms.* Over a field whose involution {lean}`σ` is not
+the identity, every {lean}`ε`-hermitian form {lean}`B` on a finite-dimensional space,
+{lean}`∀ x y, B y x = ε • σ (B x y)`, has an orthogonal basis. The form need not be nondegenerate.
+-/
 theorem exists_isOrthoᵢ_basis_of_forall_form_swap [FiniteDimensional K V] (hσ : ∃ z, σ z ≠ z)
     {B : V →ₛₗ[σ] V →ₗ[K] K} (hB : ∀ x y, B y x = ε • σ (B x y)) :
     ∃ b : Basis (Fin (finrank K V)) K V, B.IsOrthoᵢ b := by
@@ -117,9 +124,9 @@ namespace SignedHermitianSpace
 
 variable (H : SignedHermitianSpace K V σ ε)
 
-/-- **Orthogonal bases** (Scharlau, Chapter 7). Over a field whose involution `σ` is not the
-identity, a finite-dimensional signed hermitian space `(V, h)` has an orthogonal basis
-`x₁, …, xₙ` with every `h xᵢ xᵢ` nonzero. -/
+/-- *Orthogonal bases* (Scharlau, Chapter 7). Over a field whose involution {lean}`σ` is not the
+identity, a finite-dimensional signed hermitian space $`(V, h)` has an orthogonal basis
+$`x_1, \ldots, x_n` with every $`h x_i x_i` nonzero. -/
 theorem exists_isOrthoᵢ_basis [FiniteDimensional K V] (hσ : ∃ z, σ z ≠ z) :
     ∃ b : Basis (Fin (finrank K V)) K V, H.form.IsOrthoᵢ b ∧ ∀ i, H.form (b i) (b i) ≠ 0 := by
   obtain ⟨b, hb⟩ := exists_isOrthoᵢ_basis_of_forall_form_swap hσ H.form_swap
@@ -133,9 +140,9 @@ namespace SignedHermitianSpace
 
 variable (H : SignedHermitianSpace K V σ 1)
 
-/-- **Orthonormal bases.** Over a field whose involution `σ` is not the identity, if every element
-fixed by `σ` is a norm `σ z * z`, then a finite-dimensional hermitian space has an orthonormal
-basis. -/
+/-- *Orthonormal bases.* Over a field whose involution {lean}`σ` is not the identity, if every
+element fixed by {lean}`σ` is a norm $`\sigma(z) \cdot z`, then a finite-dimensional hermitian space
+has an orthonormal basis. -/
 theorem exists_basis_form_eq_ite [FiniteDimensional K V] (hσ : ∃ z, σ z ≠ z)
     (hN : ∀ a, σ a = a → ∃ z, σ z * z = a) :
     ∃ b : Basis (Fin (finrank K V)) K V,
@@ -157,9 +164,9 @@ theorem exists_basis_form_eq_ite [FiniteDimensional K V] (hσ : ∃ z, σ z ≠ 
     rw [← mul_assoc, hz, inv_mul_cancel₀ (hb₀ i)]
   · rw [LinearMap.isOrthoᵢ_def.mp hb i j h, mul_zero, mul_zero]
 
-/-- Over a field whose involution `σ` is not the identity, if every element fixed by `σ` is a norm
-`σ z * z`, then every finite-dimensional hermitian space is isometric to the standard space of the
-same dimension. -/
+/-- Over a field whose involution {lean}`σ` is not the identity, if every element fixed by {lean}`σ`
+is a norm $`\sigma(z) \cdot z`, then every finite-dimensional hermitian space is isometric to the
+standard space of the same dimension. -/
 theorem equivalent_standard_of_forall_exists_mul_eq [RingHomInvPair σ σ] [FiniteDimensional K V]
     (hσ : ∃ z, σ z ≠ z) (hN : ∀ a, σ a = a → ∃ z, σ z * z = a) :
     Equivalent H (standard σ (Fin (finrank K V))) := by

@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.UniqueBranch
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.TypeA
 
+set_option doc.verso true
+
 /-!
 # Coxeter graphs of Cartan matrices
 
@@ -21,7 +23,7 @@ The Coxeter graph of every valid Dynkin type is a tree.
 For simply laced Dynkin types every edge has label three.
 For valid D and E types the Cartan diagram and the Coxeter graph are
 trees with a unique trivalent vertex, as in Davis,
-*The Geometry and Topology of Coxeter Groups*, Table 6.1.
+_The Geometry and Topology of Coxeter Groups_, Table 6.1.
 -/
 
 public section

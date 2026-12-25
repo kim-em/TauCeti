@@ -7,62 +7,68 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Braid
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Demazure's character formula for the longest element
 
-Let `P` be a root datum with a base, weight lattice `M` and Weyl group `W`, and let `Dᵢ` be the
-integral Demazure operator of the simple root `αᵢ` on `ℤ[M]` (`RootPairing.demazureOperator`). For
-a reduced word `ω = (i₁, …, iᵣ)` of the longest element `w₀` of `W` write
-`D_{w₀} = D_{i₁} ⋯ D_{iᵣ}`; by word independence
-(`RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq`) it does not depend on `ω`. This file
-proves **Demazure's formula**
+Let $`P` be a root datum with a base, weight lattice $`M` and Weyl group $`W`, and let $`D_i` be the
+integral Demazure operator of the simple root $`\alpha_i` on $`\mathbb{Z}[M]`
+({name}`RootPairing.demazureOperator`). For a reduced word $`\omega = (i_1, \ldots, i_r)` of the
+longest element $`w_0` of $`W` write $`D_{w_0} = D_{i_1} \cdots D_{i_r}`; by word independence
+({name}`RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq`) it does not depend on $`\omega`.
+This file proves *Demazure's formula*
 
-`Δ · D_{w₀}(f) = ∑_{w ∈ W} sgn(w) e^{-(ρ - w ρ)} w(f)`,
+$`\Delta \cdot D_{w_0}(f) = \sum_{w \in W} \operatorname{sgn}(w) e^{-(\rho - w \rho)} w(f)`,
 
-where `Δ = ∏_{α > 0} (1 - e^{-α})` is the Weyl denominator and the right-hand side is the dot
-alternatization `J(f)` of `TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Integral`. For
-`f = e^λ` the right-hand side is `∑_w sgn(w) e^{w ⬝ λ}`, so `D_{w₀}(e^λ)` is Weyl's quotient
-`∑_w sgn(w) e^{w ⬝ λ} / Δ`. This is the combinatorial side of the Weyl character formula and of
-the longest-word case of the Demazure character formula; identifying `D_{w₀}(e^λ)` with a formal
-character (of a module, or of the sections of a line bundle on the flag variety) is not done
-here.
+where $`\Delta = \prod_{\alpha > 0} (1 - e^{-\alpha})` is the Weyl denominator and the right-hand
+side is the dot alternatization $`J(f)` of
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Integral`. For $`f = e^{\lambda}` the
+right-hand side is $`\sum_w \operatorname{sgn}(w) e^{w \cdot \lambda}`, so $`D_{w_0}(e^{\lambda})`
+is Weyl's quotient $`\sum_w \operatorname{sgn}(w) e^{w \cdot \lambda} / \Delta`. This is the
+combinatorial side of the Weyl character formula and of the longest-word case of the Demazure
+character formula; identifying $`D_{w_0}(e^{\lambda})` with a formal character (of a module, or of
+the sections of a line bundle on the flag variety) is not done here.
 
 ## The argument
 
 Three facts combine.
 
-* `J ∘ Dᵢ = J`. Put `u = Dᵢ f`. The localization identity
-  `(1 - e^{-αᵢ}) u = f - e^{-αᵢ} sᵢ(f)` and the invariance `sᵢ(u) = u` give
-  `u - e^{-αᵢ} sᵢ(u) = f - e^{-αᵢ} sᵢ(f)`. Since `J(e^{-αᵢ} sᵢ(g)) = -J(g)`, applying `J` gives
-  `2 J(u) = 2 J(f)`.
-* `D_{w₀}(f)` is Weyl-invariant. Each simple reflection `sᵢ` is a left descent of `w₀`, so `w₀` has
-  a reduced word beginning with `i`, and `D_{w₀} = Dᵢ D_{w'}` has image fixed by `sᵢ`.
-* `J` is linear over the Weyl-invariant elements and `J(1) = Δ`
-  (`RootPairing.dotAlternatization_one`).
+* $`J \circ D_i = J`. Put $`u = D_i f`. The localization identity
+  $`(1 - e^{-\alpha_i}) u = f - e^{-\alpha_i} s_i(f)` and the invariance $`s_i(u) = u` give
+  $`u - e^{-\alpha_i} s_i(u) = f - e^{-\alpha_i} s_i(f)`. Since $`J(e^{-\alpha_i} s_i(g)) = -J(g)`,
+  applying $`J` gives $`2 J(u) = 2 J(f)`.
+* $`D_{w_0}(f)` is Weyl-invariant. Each simple reflection $`s_i` is a left descent of $`w_0`, so
+  $`w_0` has a reduced word beginning with $`i`, and $`D_{w_0} = D_i D_{w'}` has image fixed by
+  $`s_i`.
+* $`J` is linear over the Weyl-invariant elements and $`J(1) = \Delta`
+  ({name}`RootPairing.dotAlternatization_one`).
 
-Hence `J(f) = J(D_{w₀} f) = D_{w₀}(f) · J(1) = Δ · D_{w₀}(f)`.
+Hence $`J(f) = J(D_{w_0} f) = D_{w_0}(f) \cdot J(1) = \Delta \cdot D_{w_0}(f)`.
 
 The longest element is described by the property used, that every simple reflection is a left
 descent; a reduced word with this property exists
-(`RootPairing.exists_isReduced_forall_isLeftDescent`).
+({name}`RootPairing.exists_isReduced_forall_isLeftDescent`).
 
 ## Main results
 
-* `RootPairing.dotAlternatization_demazureOperator`: `J(Dᵢ f) = J(f)`.
-* `RootPairing.dotAlternatization_prod_map_demazureOperator`: `J(D_{i₁} ⋯ D_{iᵣ} f) = J(f)` for
-  every word.
-* `RootPairing.isWeylInvariant_prod_map_demazureOperator`: `D_{w₀}(f)` is Weyl-invariant.
-* `RootPairing.weylDenominator_mul_prod_map_demazureOperator`: **Demazure's formula**
-  `Δ · D_{w₀}(f) = J(f)`, and `RootPairing.weylDenominator_mul_prod_map_demazureOperator_single`,
-  its value on `e^λ`.
+* {forward}`RootPairing.dotAlternatization_demazureOperator`: $`J(D_i f) = J(f)`.
+* {forward}`RootPairing.dotAlternatization_prod_map_demazureOperator`:
+  $`J(D_{i_1} \cdots D_{i_r} f) = J(f)` for every word.
+* {forward}`RootPairing.isWeylInvariant_prod_map_demazureOperator`: $`D_{w_0}(f)` is Weyl-invariant.
+* {forward}`RootPairing.weylDenominator_mul_prod_map_demazureOperator`: *Demazure's formula*
+  $`\Delta \cdot D_{w_0}(f) = J(f)`, and
+  {forward}`RootPairing.weylDenominator_mul_prod_map_demazureOperator_single`, its value on
+  $`e^{\lambda}`.
 
 ## References
 
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Ann. Sci. École
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Ann. Sci. École
   Norm. Sup. (4) 7 (1974), §2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part II, §14.
-* S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, §8.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part II, §14.
+* S. Kumar, _Kac–Moody Groups, their Flag Varieties and Representation Theory_, §8.2.
 -/
 
 public section
@@ -76,9 +82,9 @@ open AddMonoidAlgebra TauCeti
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι ℤ M N) [Finite ι]
   (b : P.Base) [P.IsReduced]
 
-/-- **The longest-element Demazure operator has Weyl-invariant image**: the product of the Demazure
-operators along a reduced word of the longest element `w₀` (an element of which every simple
-reflection is a left descent) sends every element of `ℤ[M]` to a Weyl-invariant one. -/
+/-- *The longest-element Demazure operator has Weyl-invariant image*: the product of the Demazure
+operators along a reduced word of the longest element $`w_0` (an element of which every simple
+reflection is a left descent) sends every element of $`\mathbb{Z}[M]` to a Weyl-invariant one. -/
 theorem isWeylInvariant_prod_map_demazureOperator {ω : List b.support}
     (hω : (weylCoxeterSystem P b).IsReduced ω)
     (hdesc : ∀ i, (weylCoxeterSystem P b).IsLeftDescent ((weylCoxeterSystem P b).wordProd ω) i)
@@ -96,8 +102,8 @@ theorem isWeylInvariant_prod_map_demazureOperator {ω : List b.support}
 
 variable [Fintype P.weylGroup]
 
-/-- **The dot alternatization absorbs the Demazure operators**: `J(Dᵢ f) = J(f)` for a simple root
-`αᵢ`. -/
+/-- *The dot alternatization absorbs the Demazure operators*: $`J(D_i f) = J(f)` for a simple root
+$`\alpha_i`. -/
 @[simp]
 theorem dotAlternatization_demazureOperator {i : ι} (hi : i ∈ b.support)
     (f : AddMonoidAlgebra ℤ M) :
@@ -113,7 +119,7 @@ theorem dotAlternatization_demazureOperator {i : ι} (hi : i ∈ b.support)
   exact smul_right_injective _ two_ne_zero h2
 
 /-- The dot alternatization absorbs every product of Demazure operators of simple roots,
-`J(D_{i₁} ⋯ D_{iᵣ} f) = J(f)`, whether or not the word is reduced. -/
+$`J(D_{i_1} \cdots D_{i_r} f) = J(f)`, whether or not the word is reduced. -/
 theorem dotAlternatization_prod_map_demazureOperator (ω : List b.support)
     (f : AddMonoidAlgebra ℤ M) :
     dotAlternatization P b ((ω.map fun m : b.support ↦ P.demazureOperator m).prod f) =
@@ -124,14 +130,15 @@ theorem dotAlternatization_prod_map_demazureOperator (ω : List b.support)
     rw [List.map_cons, List.prod_cons, mul_apply_eq_comp,
       dotAlternatization_demazureOperator P b i.property, ih]
 
-/-- **Demazure's formula for the longest element**: for a reduced word `ω` of the longest element
-`w₀` (an element of which every simple reflection is a left descent),
+/-- *Demazure's formula for the longest element*: for a reduced word {lean}`ω` of the longest
+element $`w_0` (an element of which every simple reflection is a left descent),
 
-`Δ · D_{w₀}(f) = ∑_{w ∈ W} sgn(w) e^{-(ρ - w ρ)} w(f)`,
+$`\Delta \cdot D_{w_0}(f) = \sum_{w \in W} \operatorname{sgn}(w) e^{-(\rho - w \rho)} w(f)`,
 
-where `D_{w₀}` is the product of the Demazure operators along `ω`, `Δ` is the Weyl denominator and
-the right-hand side is the dot alternatization (`RootPairing.dotAlternatization_apply`). Since `Δ`
-is not a zero divisor, this determines `D_{w₀}(f)`. -/
+where $`D_{w_0}` is the product of the Demazure operators along {lean}`ω`, $`\Delta` is the Weyl
+denominator and the right-hand side is the dot alternatization
+({name}`RootPairing.dotAlternatization_apply`). Since $`\Delta` is not a zero divisor, this
+determines $`D_{w_0}(f)`. -/
 theorem weylDenominator_mul_prod_map_demazureOperator {ω : List b.support}
     (hω : (weylCoxeterSystem P b).IsReduced ω)
     (hdesc : ∀ i, (weylCoxeterSystem P b).IsLeftDescent ((weylCoxeterSystem P b).wordProd ω) i)
@@ -142,12 +149,12 @@ theorem weylDenominator_mul_prod_map_demazureOperator {ω : List b.support}
     mul_comm, ← dotAlternatization_mul_of_isWeylInvariant P b
       (isWeylInvariant_prod_map_demazureOperator P b hω hdesc f), mul_one]
 
-/-- **Demazure's formula on a basis element**: `D_{w₀}(e^λ)` is Weyl's quotient. For a reduced word
-`ω` of the longest element `w₀` and a weight `λ`,
+/-- *Demazure's formula on a basis element*: $`D_{w_0}(e^{\lambda})` is Weyl's quotient. For a
+reduced word {lean}`ω` of the longest element $`w_0` and a weight $`\lambda`,
 
-`Δ · D_{w₀}(e^λ) = ∑_{w ∈ W} sgn(w) e^{w λ - (ρ - w ρ)}`,
+$`\Delta \cdot D_{w_0}(e^{\lambda}) = \sum_{w \in W} \operatorname{sgn}(w) e^{w \lambda - (\rho - w \rho)}`,
 
-the alternating sum over the dot orbit `w ⬝ λ = w(λ + ρ) - ρ`. -/
+the alternating sum over the dot orbit $`w \cdot \lambda = w(\lambda + \rho) - \rho`. -/
 theorem weylDenominator_mul_prod_map_demazureOperator_single {ω : List b.support}
     (hω : (weylCoxeterSystem P b).IsReduced ω)
     (hdesc : ∀ i, (weylCoxeterSystem P b).IsLeftDescent ((weylCoxeterSystem P b).wordProd ω) i)

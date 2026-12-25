@@ -8,58 +8,61 @@ module
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special length-exchanging map of the pinned type `B₂` root datum
+# The special length-exchanging map of the pinned type $`B_2` root datum
 
 In characteristic two, the Suzuki construction uses a special isogeny of the simply connected
-group of type `B₂`. At the root-datum level its character-lattice map exchanges the two Bourbaki
+group of type $`B_2`. At the root-datum level its character-lattice map exchanges the two Bourbaki
 nodes and multiplies in the long-root direction. In the fundamental-weight coordinates of
-`TauCeti.DynkinType.b2Root`, that map is
+{name}`TauCeti.DynkinType.b2Root`, that map is the matrix $`A`:
 
-```text
-A = !![0, 1; 2, 0].
+```leanTerm
+(!![0, 1; 2, 0] : Matrix (Fin 2) (Fin 2) ℤ)
 ```
 
-This file computes the action of `A` on every root and of `Aᵀ` on every coroot. The induced root
+This file computes the action of $`A` on every root and of $`A^T` on every coroot. The induced root
 permutation exchanges the two simple roots, the two other positive roots, and their negatives. The
-rescaling exponent is the existing squared-length table `TauCeti.DynkinType.b2Length`: it is `1`
-on short roots and `2` on long roots. Applying the data twice multiplies both lattices by `2`, and
-the two exponents along each orbit multiply to `2`.
+rescaling exponent is the existing squared-length table {name}`TauCeti.DynkinType.b2Length`: it is
+$`1` on short roots and $`2` on long roots. Applying the data twice multiplies both lattices by
+$`2`, and the two exponents along each orbit multiply to $`2`.
 
-These equations are the explicit `B₂` input for the root-datum special-isogeny construction. They
+These equations are the explicit $`B_2` input for the root-datum special-isogeny construction. They
 do not construct a group-scheme morphism: that is a lift of these data, together with its action
 on root subgroups.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.b2SpecialIsogenyMatrix`: the character-lattice matrix.
-* `TauCeti.DynkinType.b2SpecialIsogenyTableIndex`: the induced permutation of the coordinate-table
-  indices.
-* `TauCeti.DynkinType.b2SpecialIsogenyIndexEquiv`: the resulting permutation of the pinned datum's
-  root indices.
-* `TauCeti.DynkinType.b2SpecialIsogenyExponent`: the rescaling exponent on those indices.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyMatrix`: the character-lattice matrix.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyTableIndex`: the induced permutation of the
+  coordinate-table indices.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyIndexEquiv`: the resulting permutation of the pinned
+  datum's root indices.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyExponent`: the rescaling exponent on those indices.
 
 ## Main results
 
-* `TauCeti.DynkinType.b2SpecialIsogenyMatrix_mulVec_root` and
-  `TauCeti.DynkinType.b2SpecialIsogenyMatrix_transpose_mulVec_coroot`: the equations on the pinned
-  datum.
-* `TauCeti.DynkinType.b2SpecialIsogenyMatrix_mul_self` and its transpose counterpart: applying the
-  lattice map twice is multiplication by `2`.
-* `TauCeti.DynkinType.det_b2SpecialIsogenyMatrix`: the map has determinant `-2`, so it is an
-  isogeny and not a lattice automorphism.
-* `TauCeti.DynkinType.b2SpecialIsogenyExponent_mul_exponent`: the two rescaling exponents on an
-  orbit multiply to the defining characteristic.
-* `TauCeti.DynkinType.b2SpecialIsogenyExponent_mul_pairing`: the Cartan integers transform by the
-  rule a special isogeny forces.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyMatrix_mulVec_root` and
+  {forward}`TauCeti.DynkinType.b2SpecialIsogenyMatrix_transpose_mulVec_coroot`: the equations on the
+  pinned datum.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyMatrix_mul_self` and its transpose counterpart:
+  applying the lattice map twice is multiplication by $`2`.
+* {forward}`TauCeti.DynkinType.det_b2SpecialIsogenyMatrix`: the map has determinant $`-2`, so it is
+  an isogeny and not a lattice automorphism.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyExponent_mul_exponent`: the two rescaling exponents
+  on an orbit multiply to the defining characteristic.
+* {forward}`TauCeti.DynkinType.b2SpecialIsogenyExponent_mul_pairing`: the Cartan integers transform
+  by the rule a special isogeny forces.
 
 ## References
 
-The node numbering and coordinates follow Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*,
+The node numbering and coordinates follow Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_,
 Plate II. The special-isogeny equations follow R. Steinberg, *Endomorphisms of Linear Algebraic
 Groups*, §11; the Suzuki convention is also described in R. W. Carter, *Simple Groups of Lie
-Type*, §§12.3--12.4. The exponent is `1` on long root subgroups and the characteristic on short
+Type*, §§12.3--12.4. The exponent is $`1` on long root subgroups and the characteristic on short
 root subgroups when the group-scheme map is read contravariantly on its root datum. Here the
 lattice map consequently rescales a root by its own squared length before exchanging its index.
 -/
@@ -74,15 +77,16 @@ open scoped _root_.Matrix
 
 /-! ## The lattice map and the root permutation -/
 
-/-- The character-lattice matrix of the special length-exchanging map of the pinned `B₂` root
+/-- The character-lattice matrix of the special length-exchanging map of the pinned $`B_2` root
 datum, in the fundamental-weight basis. -/
 def b2SpecialIsogenyMatrix : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 2, 0]
 
 /-- The explicit entries of the character-lattice special-isogeny matrix. -/
 theorem b2SpecialIsogenyMatrix_def : b2SpecialIsogenyMatrix = !![0, 1; 2, 0] := (rfl)
 
-/-- The permutation of the eight `B₂` roots induced by `TauCeti.DynkinType.b2SpecialIsogenyMatrix`.
-It exchanges long roots with short roots and commutes with root negation. -/
+/-- The permutation of the eight $`B_2` roots induced by
+{name}`TauCeti.DynkinType.b2SpecialIsogenyMatrix`. It exchanges long roots with short roots and
+commutes with root negation. -/
 def b2SpecialIsogenyTableIndex : Fin 8 → Fin 8 := ![1, 0, 3, 2, 5, 4, 7, 6]
 
 /-- The explicit values of the special permutation on the coordinate-table indices. -/
@@ -111,8 +115,8 @@ private theorem b2SpecialIsogenyTableIndexEquiv_simple (i : Fin 2) :
     b2SpecialIsogenyTableIndex (i + 4) = b2SpecialIsogenyTableIndex i + 4 := by
   decide +revert
 
-/-- The special permutation on the native root indices of the pinned type `B₂` datum. It is the
-coordinate-table permutation conjugated by `TauCeti.DynkinType.b2IndexEquiv`. -/
+/-- The special permutation on the native root indices of the pinned type $`B_2` datum. It is the
+coordinate-table permutation conjugated by {name}`TauCeti.DynkinType.b2IndexEquiv`. -/
 noncomputable def b2SpecialIsogenyIndexEquiv : Equiv.Perm (Fin (2 * 2 ^ 2)) :=
   b2IndexEquiv.symm.trans (b2SpecialIsogenyTableIndexEquiv.trans b2IndexEquiv)
 
@@ -150,7 +154,7 @@ permutation. -/
   rw [← b2Index_castLE_eq_typeBSimpleIndex, b2SpecialIsogenyIndexEquiv_b2Index_simple,
     b2Index_castLE_eq_typeBSimpleIndex]
 
-/-- The exponent of the special map on the native root indices of the pinned type `B₂` datum. -/
+/-- The exponent of the special map on the native root indices of the pinned type $`B_2` datum. -/
 noncomputable def b2SpecialIsogenyExponent (i : Fin (2 * 2 ^ 2)) : ℤ :=
   b2Length (b2IndexEquiv.symm i)
 
@@ -179,8 +183,8 @@ private theorem b2SpecialIsogenyMatrix_transpose_mulVec_b2Coroot (i : Fin 8) :
       b2Length i • b2Coroot i := by
   decide +revert
 
-/-- **The special matrix carries every root of the pinned datum to its indexed image with the
-prescribed exponent.** -/
+/-- *The special matrix carries every root of the pinned datum to its indexed image with the
+prescribed exponent.* -/
 theorem b2SpecialIsogenyMatrix_mulVec_root (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyMatrix *ᵥ (typeBSimplyConnectedRootDatum 2).root i =
       b2SpecialIsogenyExponent i •
@@ -190,8 +194,8 @@ theorem b2SpecialIsogenyMatrix_mulVec_root (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyIndexEquiv_b2Index, root_b2Index]
   exact b2SpecialIsogenyMatrix_mulVec_b2Root j
 
-/-- **The transposed special matrix satisfies the contragredient equation on every coroot of the
-pinned datum.** -/
+/-- *The transposed special matrix satisfies the contragredient equation on every coroot of the
+pinned datum.* -/
 theorem b2SpecialIsogenyMatrix_transpose_mulVec_coroot
     (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyMatrixᵀ *ᵥ
@@ -217,16 +221,18 @@ theorem b2SpecialIsogenyMatrix_transpose_mul_self :
   rw [← Matrix.transpose_mul, b2SpecialIsogenyMatrix_mul_self, Matrix.transpose_smul,
     Matrix.transpose_one]
 
-/-- Applying the character-lattice special map twice is multiplication by the characteristic
-`2`. This is not a `simp` lemma: on `Fin 2` the simp set unfolds `*ᵥ` entrywise through
-`Matrix.mulVec_fin_two`, so the left-hand side is not in normal form. -/
+/-- Applying the character-lattice special map twice is multiplication by the characteristic $`2`.
+This is not a {tactic}`simp` lemma: on {lean}`Fin 2` the simp set unfolds
+{lean}`b2SpecialIsogenyMatrix *ᵥ x` entrywise through
+{name (scope := "Mathlib.Topology.Compactification.OnePoint.ProjectiveLine")}`Matrix.mulVec_fin_two`,
+so the left-hand side is not in normal form. -/
 theorem b2SpecialIsogenyMatrix_mulVec_self (x : Fin 2 → ℤ) :
     b2SpecialIsogenyMatrix *ᵥ (b2SpecialIsogenyMatrix *ᵥ x) = (2 : ℤ) • x := by
   rw [Matrix.mulVec_mulVec, b2SpecialIsogenyMatrix_mul_self, Matrix.smul_mulVec,
     Matrix.one_mulVec]
 
 /-- Applying the cocharacter-lattice special map twice is multiplication by the characteristic
-`2`. As for the character-lattice statement, this is not a `simp` lemma. -/
+$`2`. As for the character-lattice statement, this is not a {tactic}`simp` lemma. -/
 theorem b2SpecialIsogenyMatrix_transpose_mulVec_self (x : Fin 2 → ℤ) :
     b2SpecialIsogenyMatrixᵀ *ᵥ (b2SpecialIsogenyMatrixᵀ *ᵥ x) = (2 : ℤ) • x := by
   rw [Matrix.mulVec_mulVec, b2SpecialIsogenyMatrix_transpose_mul_self, Matrix.smul_mulVec,
@@ -248,8 +254,8 @@ theorem b2SpecialIsogenyMatrix_transpose_mulVecLin_comp_self :
   ext x
   simp
 
-/-- **The special map is an isogeny and not an automorphism of the character lattice**: its
-determinant is `-2`, of absolute value the characteristic. -/
+/-- *The special map is an isogeny and not an automorphism of the character lattice*: its
+determinant is $`-2`, of absolute value the characteristic. -/
 @[simp] theorem det_b2SpecialIsogenyMatrix : b2SpecialIsogenyMatrix.det = -2 := by
   rw [b2SpecialIsogenyMatrix_def, Matrix.det_fin_two_of]
   ring
@@ -260,7 +266,7 @@ private theorem b2Length_mul_b2Length_specialIsogenyTableIndex (i : Fin 8) :
     b2Length i * b2Length (b2SpecialIsogenyTableIndex i) = 2 := by
   decide +revert
 
-/-- The exponents at a native root index and its image multiply to the characteristic `2`. -/
+/-- The exponents at a native root index and its image multiply to the characteristic $`2`. -/
 @[simp] theorem b2SpecialIsogenyExponent_mul_exponent (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyExponent i *
       b2SpecialIsogenyExponent (b2SpecialIsogenyIndexEquiv i) = 2 := by
@@ -269,14 +275,14 @@ private theorem b2Length_mul_b2Length_specialIsogenyTableIndex (i : Fin 8) :
     b2SpecialIsogenyExponent_b2Index]
   exact b2Length_mul_b2Length_specialIsogenyTableIndex j
 
-/-- Every rescaling exponent of the special map is either `1` or the characteristic `2`. -/
+/-- Every rescaling exponent of the special map is either $`1` or the characteristic $`2`. -/
 theorem b2SpecialIsogenyExponent_eq_one_or_eq_two (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyExponent i = 1 ∨ b2SpecialIsogenyExponent i = 2 := by
   obtain ⟨j, rfl⟩ := b2Index_bijective.surjective i
   rw [b2SpecialIsogenyExponent_b2Index]
   decide +revert
 
-/-- **The special permutation exchanges long roots with short ones.** -/
+/-- *The special permutation exchanges long roots with short ones.* -/
 @[simp] theorem b2SpecialIsogenyExponent_indexEquiv_eq_one_iff (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyExponent (b2SpecialIsogenyIndexEquiv i) = 1 ↔
       b2SpecialIsogenyExponent i = 2 := by
@@ -285,7 +291,7 @@ theorem b2SpecialIsogenyExponent_eq_one_or_eq_two (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyExponent_b2Index]
   decide +revert
 
-/-- **The special permutation sends a short root to a long root.** -/
+/-- *The special permutation sends a short root to a long root.* -/
 @[simp] theorem b2SpecialIsogenyExponent_indexEquiv_eq_two_iff (i : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyExponent (b2SpecialIsogenyIndexEquiv i) = 2 ↔
       b2SpecialIsogenyExponent i = 1 := by
@@ -294,9 +300,11 @@ theorem b2SpecialIsogenyExponent_eq_one_or_eq_two (i : Fin (2 * 2 ^ 2)) :
   rw [b2SpecialIsogenyIndexEquiv_apply_apply] at h
   exact h
 
-/-- **The Cartan integers transform by the rule a special isogeny forces.** Writing `α'` for the
-image of a root `α` under the special permutation, pairing the root equation against the coroot
-equation gives `ℓ(α) ⟨α', β'∨⟩ = ℓ(β) ⟨α, β∨⟩`. -/
+/-- *The Cartan integers transform by the rule a special isogeny forces.* Writing $`\alpha'` for the
+image of a root $`\alpha` under the special permutation, pairing the root equation against the
+coroot equation gives
+$`\mathcal{l}(\alpha) \langle\alpha', \beta'\lor\rangle = \mathcal{l}(\beta) \langle\alpha, \beta\lor\rangle`.
+-/
 theorem b2SpecialIsogenyExponent_mul_pairing (i j : Fin (2 * 2 ^ 2)) :
     b2SpecialIsogenyExponent i *
         (typeBSimplyConnectedRootDatum 2).pairing
@@ -317,7 +325,7 @@ private theorem b2SpecialIsogenyExponent_b2Index_simple (i : Fin 2) :
     b2SpecialIsogenyExponent (typeBSimpleIndex 2 i) = (B 2).rootLength i := by
   rw [← b2Index_castLE_eq_typeBSimpleIndex, b2SpecialIsogenyExponent_b2Index_simple]
 
-/-- At a pinned simple-root index, the special exponent is `1` exactly on a short node. -/
+/-- At a pinned simple-root index, the special exponent is $`1` exactly on a short node. -/
 theorem b2SpecialIsogenyExponent_typeBSimpleIndex_eq_one_iff (i : Fin 2) :
     b2SpecialIsogenyExponent (typeBSimpleIndex 2 i) = 1 ↔
       ¬ (B 2).IsLongSimpleRoot i := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Generated.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Specialization of the positive generated Geck subgroup
 
@@ -22,15 +24,15 @@ schemes is not asserted for arbitrary extensions, nor is an identification with 
 of the integral toral closure.
 
 The construction uses the common-kernel base-change inclusion of
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient transport of
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`. The generator compatibility argument follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient transport of
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`. The generator compatibility argument
+follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* B. Conrad, _Reductive Group Schemes_, §1.
 -/
 
 public section

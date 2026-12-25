@@ -10,11 +10,13 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.Coeff
 -- The finite certificate evaluates the existing coroot table.
 import all TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjoint root profiles in type E₆
 
-The adjoint root profile separates the E₆ diagrams labelled by `0`, `1`, `2` that are fixed
-by opposition: in Bourbaki numbering these satisfy `a₁ = a₆` and `a₃ = a₅`. This includes all
+The adjoint root profile separates the E₆ diagrams labelled by $`0`, $`1`, $`2` that are fixed
+by opposition: in Bourbaki numbering these satisfy $`a_1 = a_6` and $`a_3 = a_5`. This includes all
 candidate characteristics, without requiring the inequalities on graded multiplicities.
 The opposition restriction matters: the end-node diagrams exchanged by the graph automorphism
 have equal profiles.
@@ -26,7 +28,7 @@ The finite separation argument follows the G₂ and F₄ profile formalizations.
 
 * D. Ciubotaru and M. Harris, *On the generalized Ramanujan and Arthur conjectures over function
   fields*, arXiv:2311.15300v1, Appendix, Lemma 10.9.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public noncomputable section
@@ -40,7 +42,7 @@ theorem adjointRootProfile_E6_apply (ht : E6.Valid) (a : Fin 6 → ℤ) (m : ℤ
   simpa +instances only [rank, numRoots, simpleRootCoefficients_E6] using
     E6.adjointRootProfile_apply ht a m
 
-/-- On E₆ diagrams with labels `0`, `1`, `2` fixed by opposition, the adjoint profile is
+/-- On E₆ diagrams with labels $`0`, $`1`, $`2` fixed by opposition, the adjoint profile is
 injective. The inequalities satisfied by characteristics of triples are not needed. -/
 theorem adjointRootProfile_E6_injOn (ht : E6.Valid) :
     Set.InjOn (fun a : Fin 6 → Fin 3 ↦ E6.adjointRootProfile ht (fun i ↦ (a i : ℤ)))

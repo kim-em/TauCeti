@@ -8,11 +8,13 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.RootProfile.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Coefficient
 
+set_option doc.verso true
+
 /-!
 # Adjoint root profiles in type G₂
 
 The twelve Bourbaki-numbered roots compute the adjoint profile of any integral labelled
-G₂ diagram. Among diagrams labelled by `0`, `1`, `2`, the profile determines the diagram;
+G₂ diagram. Among diagrams labelled by $`0`, $`1`, $`2`, the profile determines the diagram;
 indeed, just its coefficients in degrees zero through four suffice. Thus the separation
 holds even before imposing the necessary inequalities on the graded multiplicities of a triple.
 
@@ -20,7 +22,7 @@ holds even before imposing the necessary inequalities on the graded multipliciti
 
 * D. Ciubotaru and M. Harris, *On the generalized Ramanujan and Arthur conjectures over function
   fields*, arXiv:2311.15300v1, Appendix, Lemma 10.9 and Table 4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 -/
 
 public noncomputable section
@@ -35,7 +37,7 @@ theorem adjointRootProfile_G2_apply (ht : G2.Valid) (a : Fin 2 → ℤ) (m : ℤ
   simpa +instances only [rank, numRoots, simpleRootCoefficients_G2, Fin.sum_univ_two] using
     G2.adjointRootProfile_apply ht a m
 
-/-- In G₂ the adjoint root profile separates all diagrams with labels `0`, `1`, `2`, without
+/-- In G₂ the adjoint root profile separates all diagrams with labels $`0`, $`1`, $`2`, without
 needing the extra inequalities satisfied by characteristics of triples. -/
 theorem adjointRootProfile_G2_injective (ht : G2.Valid) :
     Function.Injective fun a : Fin 2 → Fin 3 ↦

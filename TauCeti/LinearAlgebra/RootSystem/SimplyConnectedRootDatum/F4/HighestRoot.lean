@@ -7,30 +7,33 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The height of the highest root of type `F₄`
+# The height of the highest root of type $`F_4`
 
-The heights of the roots of the pinned `F₄` datum are given by the functional `(11, 21, 15, 8)` on
-their fundamental-weight coordinates (`TauCeti.DynkinType.height_f4SimplyConnectedBase`). A finite
-check over the root table shows that the largest of them is `11`, the height of the highest root
-`2α₁ + 3α₂ + 4α₃ + 2α₄`.
+The heights of the roots of the pinned $`F_4` datum are given by the functional $`(11, 21, 15, 8)`
+on their fundamental-weight coordinates ({name}`TauCeti.DynkinType.height_f4SimplyConnectedBase`). A
+finite check over the root table shows that the largest of them is $`11`, the height of the highest
+root $`2\alpha_1 + 3\alpha_2 + 4\alpha_3 + 2\alpha_4`.
 
 ## Main results
 
-* `TauCeti.DynkinType.height_highestRoot_f4SimplyConnectedBase`: the highest root of the pinned
-  `F₄` datum has height `11`.
+* {forward}`TauCeti.DynkinType.height_highestRoot_f4SimplyConnectedBase`: the highest root of the
+  pinned $`F_4` datum has height $`11`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- **The highest root of `F₄` has height `11`.** -/
+/-- *The highest root of $`F_4` has height $`11`.* -/
 theorem height_highestRoot_f4SimplyConnectedBase :
     f4SimplyConnectedBase.height f4SimplyConnectedBase.highestRoot = 11 := by
   -- A finite check over the root table: every height is at most `11`, and `11` occurs.

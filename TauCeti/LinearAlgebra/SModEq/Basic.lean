@@ -7,29 +7,38 @@ module
 
 public import Mathlib.LinearAlgebra.SModEq.Basic
 public import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence modulo an ideal acting on the ring
 
-In a commutative ring `A`, adic completeness for an ideal `I` is phrased through congruences
-modulo the submodules `I ^ n • ⊤` of `A`. Since `I • ⊤ = I` as a submodule of `A`, such a
-congruence is membership of the difference in the ideal.
+In a commutative ring $`A`, adic completeness for an ideal $`I` is phrased through congruences
+modulo the submodules $`I^n \cdot \top` of $`A`. Since $`I \cdot \top = I` as a submodule of $`A`,
+such a congruence is membership of the difference in the ideal.
 
 ## Main results
 
-* `SModEq.ideal_smul_top_iff_sub_mem`: `x ≡ y [SMOD I • ⊤] ↔ x - y ∈ I`.
-* `TauCeti.exists_mem_ideal_dvd_mul_pow_add`: if `d ∣ τ * ∏ b ∈ Finset.range (v + 1), f b` and
-  `f (b + 1) - c ∈ I` for all `b < v`, then there exists `r ∈ I` with `d ∣ τ * f 0 * (c ^ v + r)`.
-* `TauCeti.exists_mul_pow_add_mul_eq_mul`: principal-divisor form of
-  `exists_mem_ideal_dvd_mul_pow_add`.
+* {forward}`SModEq.ideal_smul_top_iff_sub_mem`:
+  $`x \equiv y \;[\operatorname{SMOD}\; I \bullet \top] \iff x - y \in I`.
+* {forward}`TauCeti.exists_mem_ideal_dvd_mul_pow_add`: if
+  $`d \mid \tau \cdot \prod_{b \in \operatorname{range}(v + 1)} f(b)` and $`f (b + 1) - c \in I` for
+  all $`b < v`, then there exists $`r \in I` with $`d \mid \tau \cdot f(0) \cdot (c^v + r)`.
+* {forward}`TauCeti.exists_mul_pow_add_mul_eq_mul`: principal-divisor form of
+  {forward (full := TauCeti.exists_mem_ideal_dvd_mul_pow_add)}`exists_mem_ideal_dvd_mul_pow_add`.
 
 ## References
 
-* `TauCeti.exists_mem_ideal_dvd_mul_pow_add` and `TauCeti.exists_mul_pow_add_mul_eq_mul` are
-  adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  file `src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean`
-  (`New.Lift.Chart.exists_tau_mul_E_eq_mul_epsTilt_pow_sub_one`).
+* {forward}`TauCeti.exists_mem_ideal_dvd_mul_pow_add` and
+  {forward}`TauCeti.exists_mul_pow_add_mul_eq_mul` are adapted and generalized from grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis]
+  (the source's lemma on the period matrix basis).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
 -/
 
 public section
@@ -38,7 +47,8 @@ namespace SModEq
 
 variable {A : Type*} [CommRing A]
 
-/-- Congruence modulo `I • ⊤` in a commutative ring is congruence modulo the ideal `I`. -/
+/-- Congruence modulo $`I \cdot \top` in a commutative ring is congruence modulo the ideal
+{lean}`I`. -/
 theorem ideal_smul_top_iff_sub_mem {I : Ideal A} {x y : A} :
     x ≡ y [SMOD I • (⊤ : Submodule A A)] ↔ x - y ∈ I := by
   rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top]
@@ -49,9 +59,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- Ideal-congruence divisibility from a factored product: if `d` divides
-`τ * ∏ b ∈ Finset.range (v + 1), f b` and `f (b + 1) - c ∈ I` for all `b < v`, then there exists
-`r ∈ I` such that `d ∣ τ * f 0 * (c ^ v + r)`. -/
+/-- Ideal-congruence divisibility from a factored product: if {lean}`d` divides
+{lean}`τ * ∏ b ∈ Finset.range (v + 1), f b` and $`f (b + 1) - c \in I` for all $`b < v`, then there
+exists $`r \in I` such that $`d \mid \tau \cdot f(0) \cdot (c^v + r)`. -/
 theorem exists_mem_ideal_dvd_mul_pow_add {d τ c : R} {f : ℕ → R} {v : ℕ} {I : Ideal R}
     (hdvd : d ∣ τ * ∏ b ∈ Finset.range (v + 1), f b) (hcong : ∀ b < v, f (b + 1) - c ∈ I) :
     ∃ r ∈ I, d ∣ τ * f 0 * (c ^ v + r) := by
@@ -62,9 +72,10 @@ theorem exists_mem_ideal_dvd_mul_pow_add {d τ c : R} {f : ℕ → R} {v : ℕ} 
   · rw [add_sub_cancel, mul_assoc, mul_comm (f 0), ← Finset.prod_range_succ']
     exact hdvd
 
-/-- Principal-divisor form of `exists_mem_ideal_dvd_mul_pow_add`: if `d` divides
-`τ * ∏ b ∈ Finset.range (v + 1), f b` and `z ∣ f (b + 1) - c` for all `b < v`, then there exist
-`α β : R` such that `τ * f 0 * (c ^ v + β * z) = α * d`. -/
+/-- Principal-divisor form of {name}`exists_mem_ideal_dvd_mul_pow_add`: if {lean}`d` divides
+{lean}`τ * ∏ b ∈ Finset.range (v + 1), f b` and $`z \mid f (b + 1) - c` for all $`b < v`, then there
+exist $`\alpha \beta : R` such that $`\tau \cdot f(0) \cdot (c^v + \beta \cdot z) = \alpha \cdot d`.
+-/
 theorem exists_mul_pow_add_mul_eq_mul {d τ c z : R} {f : ℕ → R} {v : ℕ}
     (hdvd : d ∣ τ * ∏ b ∈ Finset.range (v + 1), f b) (hcong : ∀ b < v, z ∣ f (b + 1) - c) :
     ∃ α β : R, τ * f 0 * (c ^ v + β * z) = α * d := by

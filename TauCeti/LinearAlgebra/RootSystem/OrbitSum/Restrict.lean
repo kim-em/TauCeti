@@ -8,26 +8,32 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Basic
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Hom
 public import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root-orbit sums under scalar restriction
 
 This file shows that root orbits, root-orbit sums, and the set of folded root-orbit sums under a
-restricted automorphism `σ.restrictScalars' K` in `P.restrictScalars' K` coincide with those of
-`σ` in `P`. Over a field, the projection of a root-orbit sum to the root span is the corresponding
-root-orbit sum of the restriction of `P` to its root span.
+restricted automorphism $`\operatorname{restrictScalars'}(\sigma, K)` in
+{name}`RootPairing.restrictScalars'` of $`P` over $`K` coincide with those of $`\sigma` in $`P`.
+Over a field, the projection of a root-orbit sum to the root span is the corresponding root-orbit
+sum of the restriction of $`P` to its root span.
 
 ## Main results
 
-* `RootPairing.orbitIndices_restrictScalars'`, `RootPairing.coe_orbitSum_restrictScalars'`, and
-  `RootPairing.image_subtype_foldedIndices_restrictScalars'`: root orbits, root-orbit sums, and
-  folded root-orbit sums under a restricted automorphism agree with those in the ambient pairing.
-* `RootPairing.rootSpanProj_orbitSum`: the root-span projection of a root-orbit sum is the
-  root-orbit sum of the restricted automorphism in the restriction of `P` to its root span.
+* {forward}`RootPairing.orbitIndices_restrictScalars'`,
+  {forward}`RootPairing.coe_orbitSum_restrictScalars'`, and
+  {forward}`RootPairing.image_subtype_foldedIndices_restrictScalars'`: root orbits, root-orbit sums,
+  and folded root-orbit sums under a restricted automorphism agree with those in the ambient
+  pairing.
+* {forward}`RootPairing.rootSpanProj_orbitSum`: the root-span projection of a root-orbit sum is the
+  root-orbit sum of the restricted automorphism in the restriction of $`P` to its root span.
 
 ## References
 
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, page 1.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, page 1.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {ι L M N : Type*} [Field L] [AddCommGroup M] [AddCommGroup N] [Module 
   [Module K M] [Module K N] [IsScalarTower K L M] [IsScalarTower K L N]
   [P.IsBalanced] [P.IsValuedIn K] (σ : P.Aut)
 
-/-- Root orbits under a restricted automorphism in `P.restrictScalars' K` coincide with those in
-`P`. -/
+/-- Root orbits under a restricted automorphism in {lean}`P.restrictScalars' K` coincide with those
+in {lean}`P`. -/
 @[simp]
 theorem orbitIndices_restrictScalars' (i : ι) :
     (P.restrictScalars' K).orbitIndices (σ.restrictScalars' K) i =
@@ -48,8 +54,8 @@ theorem orbitIndices_restrictScalars' (i : ι) :
   ext j
   rw [mem_orbitIndices, mem_orbitIndices, Equiv.indexEquiv_restrictScalars']
 
-/-- Each root-orbit sum in `P.restrictScalars' K` coerces to the corresponding root-orbit sum in
-`P`. -/
+/-- Each root-orbit sum in {lean}`P.restrictScalars' K` coerces to the corresponding root-orbit sum
+in {lean}`P`. -/
 @[simp]
 theorem coe_orbitSum_restrictScalars' (i : ι) :
     ((P.restrictScalars' K).orbitSum (σ.restrictScalars' K) i : M) =
@@ -57,8 +63,8 @@ theorem coe_orbitSum_restrictScalars' (i : ι) :
   simp only [orbitSum_def, orbitIndices_restrictScalars', Submodule.coe_sum,
     restrictScalars_coe_root]
 
-/-- The set of folded root-orbit sums in `P.restrictScalars' K` maps under coercion onto
-`P.foldedIndices σ`. -/
+/-- The set of folded root-orbit sums in {lean}`P.restrictScalars' K` maps under coercion onto
+{lean}`P.foldedIndices σ`. -/
 @[simp]
 theorem image_subtype_foldedIndices_restrictScalars' :
     Subtype.val '' (P.restrictScalars' K).foldedIndices (σ.restrictScalars' K) =
@@ -70,7 +76,7 @@ theorem image_subtype_foldedIndices_restrictScalars' :
   exact ⟨i, (P.coe_orbitSum_restrictScalars' K σ i).symm⟩
 
 /-- The projection of a root-orbit sum to the root span along the central kernel is the
-corresponding root-orbit sum in the restriction of `P` to its root span. -/
+corresponding root-orbit sum in the restriction of {lean}`P` to its root span. -/
 @[simp]
 theorem rootSpanProj_orbitSum (i : ι) :
     P.rootSpanProj (P.orbitSum σ i) = (P.restrictScalars' L).orbitSum (σ.restrictScalars' L) i := by

@@ -7,21 +7,24 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.InnerConjugation
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.RootSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root-subgroup morphisms at every root of the Geck carrier
 
 The pinned Geck carrier has group-scheme morphisms for its numbered simple positive and negative
-root subgroups. A Weyl word `l` also determines an integral point `n_l` of the carrier. Inner
-conjugation by that point transports the positive simple-root morphism at a node `i` to a
+root subgroups. A Weyl word $`l` also determines an integral point $`n_l` of the carrier. Inner
+conjugation by that point transports the positive simple-root morphism at a node $`i` to a
 group-scheme morphism
 
-```text
+```
 x_{l,i} : 𝔾ₐ ⟶ G,    u ↦ n_l x_i(u) n_l⁻¹
 ```
 
-at the root `w α_i`, where `w` is the Weyl-group element spelled by `l`. Thus every root of the
-pinned simply connected root datum is represented by an actual closed root-subgroup scheme, not
+at the root $`w \alpha_i`, where $`w` is the Weyl-group element spelled by $`l`. Thus every root of
+the pinned simply connected root datum is represented by an actual closed root-subgroup scheme, not
 only by a homomorphism on points.
 
 The construction remains indexed by a Weyl word and a simple node. Different presentations of the
@@ -31,28 +34,28 @@ relations.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.geckWeylWordInnerConjugation`: inner conjugation by the integral Weyl-word
-  point, as an automorphism of the Geck group scheme.
-* `TauCeti.DynkinType.geckWeylRootSubgroup`: the transported root-subgroup morphism.
-* `TauCeti.DynkinType.geckRootSubgroupAt`: a chosen closed root-subgroup morphism indexed directly
-  by every root.
+* {forward}`TauCeti.DynkinType.geckWeylWordInnerConjugation`: inner conjugation by the integral
+  Weyl-word point, as an automorphism of the Geck group scheme.
+* {forward}`TauCeti.DynkinType.geckWeylRootSubgroup`: the transported root-subgroup morphism.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupAt`: a chosen closed root-subgroup morphism indexed
+  directly by every root.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckWeylRootSubgroup_nil`: the empty word recovers the numbered positive
-  simple-root morphism.
-* `TauCeti.DynkinType.geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup_eq_conj`: the transported
-  morphism is conjugation by the Weyl-word point on every commutative-ring-valued point.
-* `TauCeti.DynkinType.geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup`: evaluation agrees
-  directly with the existing all-root point homomorphism.
-* `TauCeti.DynkinType.isClosedImmersion_geckWeylRootSubgroup`: every transported root subgroup is
-  a closed immersion.
+* {forward}`TauCeti.DynkinType.geckWeylRootSubgroup_nil`: the empty word recovers the numbered
+  positive simple-root morphism.
+* {forward}`TauCeti.DynkinType.geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup_eq_conj`: the
+  transported morphism is conjugation by the Weyl-word point on every commutative-ring-valued point.
+* {forward}`TauCeti.DynkinType.geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup`: evaluation
+  agrees directly with the existing all-root point homomorphism.
+* {forward}`TauCeti.DynkinType.isClosedImmersion_geckWeylRootSubgroup`: every transported root
+  subgroup is a closed immersion.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.3.
 -/
 
 public section
@@ -66,19 +69,19 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **Inner conjugation by the integral Weyl-word point**, as an automorphism of the Geck group
-scheme. On points over a commutative ring it sends `g` to `n_l g n_l⁻¹`. -/
+/-- *Inner conjugation by the integral Weyl-word point*, as an automorphism of the Geck group
+scheme. On points over a commutative ring it sends $`g` to $`n_l g n_l^{-1}`. -/
 def geckWeylWordInnerConjugation (l : List (Fin t.rank)) : Aut (t.geckGroupScheme ht) :=
   t.geckInnerConjugation ht (t.geckWeylWordPoint ht l ℤ)
 
-/-- `geckWeylWordInnerConjugation` is inner conjugation by the integral Weyl-word point. -/
+/-- {name}`geckWeylWordInnerConjugation` is inner conjugation by the integral Weyl-word point. -/
 theorem geckWeylWordInnerConjugation_def (l : List (Fin t.rank)) :
     t.geckWeylWordInnerConjugation ht l =
       t.geckInnerConjugation ht (t.geckWeylWordPoint ht l ℤ) :=
   (rfl)
 
-/-- **On scheme-valued points, the Weyl-word automorphism is conjugation by the existing
-matrix-valued Weyl-word point.** -/
+/-- *On scheme-valued points, the Weyl-word automorphism is conjugation by the existing
+matrix-valued Weyl-word point.* -/
 @[simp]
 theorem geckSchemePointsMulEquiv_comp_geckWeylWordInnerConjugation
     (l : List (Fin t.rank)) (A : Type) [CommRing A]
@@ -98,9 +101,9 @@ theorem geckWeylWordInnerConjugation_nil :
     t.geckWeylWordInnerConjugation ht [] = 1 := by
   rw [geckWeylWordInnerConjugation_def, geckWeylWordPoint_nil, geckInnerConjugation_one]
 
-/-- **The root-subgroup morphism attached to a Weyl word and a simple node**: conjugate the
-positive simple-root subgroup at `i` by the integral Weyl-word point. Its root in the pinned root
-datum is `geckWeylRootIndex l i`. -/
+/-- *The root-subgroup morphism attached to a Weyl word and a simple node*: conjugate the positive
+simple-root subgroup at {lean}`i` by the integral Weyl-word point. Its root in the pinned root datum
+is {forward_lean}`geckWeylRootIndex l i`. -/
 def geckWeylRootSubgroup (l : List (Fin t.rank)) (i : Fin t.rank) :
     AdditiveGroup.groupScheme ℤ ⟶ t.geckGroupScheme ht :=
   t.geckRootSubgroup ht (.inl i) ≫ (t.geckWeylWordInnerConjugation ht l).asIso.hom
@@ -119,8 +122,8 @@ theorem geckWeylRootSubgroup_nil (i : Fin t.rank) :
   rw [geckWeylRootSubgroup_def, geckWeylWordInnerConjugation_nil, Aut.one_asIso, Iso.refl_hom,
     Category.comp_id]
 
-/-- **On scheme-valued points, the transported root-subgroup morphism is conjugation of the
-numbered positive simple-root morphism by the Weyl-word point.** -/
+/-- *On scheme-valued points, the transported root-subgroup morphism is conjugation of the
+numbered positive simple-root morphism by the Weyl-word point.* -/
 theorem geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup_eq_conj
     (l : List (Fin t.rank)) (i : Fin t.rank) (A : Type) [CommRing A]
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶
@@ -136,8 +139,8 @@ theorem geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup_eq_conj
   exact t.geckSchemePointsMulEquiv_comp_geckWeylWordInnerConjugation ht l A
     (p ≫ (t.geckRootSubgroup ht (.inl i)).hom.hom)
 
-/-- **The scheme morphism at an arbitrary root induces the existing all-root point
-homomorphism.** -/
+/-- *The scheme morphism at an arbitrary root induces the existing all-root point
+homomorphism.* -/
 @[simp]
 theorem geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup
     (l : List (Fin t.rank)) (i : Fin t.rank) (A : Type) [CommRing A]
@@ -153,8 +156,8 @@ theorem geckSchemePointsMulEquiv_comp_geckWeylRootSubgroup
 
 /-! ## The root-indexed family -/
 
-/-- **The selected root-subgroup morphism at a root index.** Its Weyl-word presentation is fixed
-by `geckRootSubgroupPresentation`; no presentation-independence claim is made. -/
+/-- *The selected root-subgroup morphism at a root index.* Its Weyl-word presentation is fixed
+by {name}`geckRootSubgroupPresentation`; no presentation-independence claim is made. -/
 def geckRootSubgroupAt (k : Fin t.numRoots) :
     AdditiveGroup.groupScheme ℤ ⟶ t.geckGroupScheme ht :=
   t.geckWeylRootSubgroup ht (t.geckRootSubgroupPresentation ht k).1

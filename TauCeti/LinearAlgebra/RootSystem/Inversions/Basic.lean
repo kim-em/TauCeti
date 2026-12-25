@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Card
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion sets in a Weyl group
@@ -20,41 +23,42 @@ These computations are the base cases for the root-level exchange step and the l
 of Coxeter length with the number of inversions.
 
 An inversion set and its complement in the positive roots are both closed under root addition. For
-the left action of `w` on roots, `inversions P b w⁻¹` and its complement are the positive roots
-`β` with `w⁻¹ β` negative, respectively positive. They index the root directions of the two
-complementary intersections `U⁺ ∩ w U⁻ w⁻¹` and `U⁺ ∩ w U⁺ w⁻¹` used as coordinates on Bruhat
-cells; closedness under root addition is the combinatorial condition for a set of positive roots
-to be the set of roots of a subgroup of `U⁺` normalized by the torus.
+the left action of $`w` on roots, $`\operatorname{inversions}(P, b, w^{-1})` and its complement are
+the positive roots $`\beta` with $`w^{-1} \beta` negative, respectively positive. They index the
+root directions of the two complementary intersections $`U^+ \cap w U^- w^{-1}` and
+$`U^+ \cap w U^+ w^{-1}` used as coordinates on Bruhat cells; closedness under root addition is the
+combinatorial condition for a set of positive roots to be the set of roots of a subgroup of $`U^+`
+normalized by the torus.
 
 ## Main definitions and results
 
-* `TauCeti.inversions` is the set of positive roots sent to negative roots.
-* `TauCeti.inversions_one` computes the inversion set of the identity.
-* `TauCeti.inversions_ofIdx` computes the inversion set of a simple reflection.
-* `TauCeti.add_mem_inversions` and `TauCeti.add_mem_posRoots_sdiff_inversions`: an inversion set
-  and its complement in the positive roots are closed under root addition.
-* `TauCeti.mem_inversions_or_mem_inversions_of_add_mem`: an inversion that is a sum of two positive
-  roots has an inversion among its summands.
-* `TauCeti.weylGroupToPerm_mem_posRoots_sdiff_inversions_inv_iff` and
-  `TauCeti.neg_weylGroupToPerm_mem_inversions_inv_iff`: `w` carries the positive roots it keeps
-  positive onto those that `w⁻¹` keeps positive, and, followed by negation, its inversions onto
-  the inversions of `w⁻¹`.
-* `TauCeti.ncard_inversions_inv` and `TauCeti.ncard_inversions_ofIdx_mul`: the inversion count is
-  invariant under inversion, and left multiplication by a reflection corresponds to right
-  multiplication on the inverse.
-* `TauCeti.ncard_setOf_isPos_and_coroot'_smul_ne_zero`: the number of positive roots not
+* {forward}`TauCeti.inversions` is the set of positive roots sent to negative roots.
+* {forward}`TauCeti.inversions_one` computes the inversion set of the identity.
+* {forward}`TauCeti.inversions_ofIdx` computes the inversion set of a simple reflection.
+* {forward}`TauCeti.add_mem_inversions` and {forward}`TauCeti.add_mem_posRoots_sdiff_inversions`: an
+  inversion set and its complement in the positive roots are closed under root addition.
+* {forward}`TauCeti.mem_inversions_or_mem_inversions_of_add_mem`: an inversion that is a sum of two
+  positive roots has an inversion among its summands.
+* {forward}`TauCeti.weylGroupToPerm_mem_posRoots_sdiff_inversions_inv_iff` and
+  {forward}`TauCeti.neg_weylGroupToPerm_mem_inversions_inv_iff`: $`w` carries the positive roots it
+  keeps positive onto those that $`w^{-1}` keeps positive, and, followed by negation, its inversions
+  onto the inversions of $`w^{-1}`.
+* {forward}`TauCeti.ncard_inversions_inv` and {forward}`TauCeti.ncard_inversions_ofIdx_mul`: the
+  inversion count is invariant under inversion, and left multiplication by a reflection corresponds
+  to right multiplication on the inverse.
+* {forward}`TauCeti.ncard_setOf_isPos_and_coroot'_smul_ne_zero`: the number of positive roots not
   orthogonal to a weight is invariant under the Weyl group.
-* `TauCeti.inversionsFinset`: the inversion set as a finset. Sums and products over it and over
-  its complement in the positive roots are reindexed along `w` by
-  `TauCeti.sum_inversionsFinset_comp_neg_weylGroupToPerm` and
-  `TauCeti.sum_posRootsFinset_sdiff_inversionsFinset_comp_weylGroupToPerm`, and their product
-  forms.
-* `TauCeti.image_root_inversions` identifies index-level inversions with vector roots.
-* `TauCeti.ncard_inversions_eq_ncard_vector_inversions` identifies their cardinalities.
+* {forward}`TauCeti.inversionsFinset`: the inversion set as a finset. Sums and products over it and
+  over its complement in the positive roots are reindexed along $`w` by
+  {forward}`TauCeti.sum_inversionsFinset_comp_neg_weylGroupToPerm` and
+  {forward}`TauCeti.sum_posRootsFinset_sdiff_inversionsFinset_comp_weylGroupToPerm`, and their
+  product forms.
+* {forward}`TauCeti.image_root_inversions` identifies index-level inversions with vector roots.
+* {forward}`TauCeti.ncard_inversions_eq_ncard_vector_inversions` identifies their cardinalities.
 
 ## References
 
-The mathematical convention follows Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6.
+The mathematical convention follows Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6.
 -/
 
 public section
@@ -69,7 +73,8 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N) [CharZero R]
 
-/-- The inversion set of `w`: the positive root indices that `w` sends to negative roots. -/
+/-- The inversion set of {lean}`w`: the positive root indices that {lean}`w` sends to negative
+roots. -/
 def inversions (b : P.Base) (w : P.weylGroup) : Set ι :=
   {i | b.IsPos i ∧ ¬ b.IsPos (P.weylGroupToPerm w i)}
 
@@ -139,8 +144,8 @@ lemma mem_posRoots_sdiff_inversions (i : ι) :
   simp only [Set.mem_sdiff, mem_posRoots, mem_inversions, not_and, not_not]
   exact ⟨fun h ↦ ⟨h.1, h.2 h.1⟩, fun h ↦ ⟨h.1, fun _ ↦ h.2⟩⟩
 
-/-- **Inversion sets are closed under root addition**: a root that is the sum of two inversions
-of `w` is again an inversion of `w`. -/
+/-- *Inversion sets are closed under root addition*: a root that is the sum of two inversions
+of {lean}`w` is again an inversion of {lean}`w`. -/
 theorem add_mem_inversions {i j k : ι} (hi : i ∈ inversions P b w) (hj : j ∈ inversions P b w)
     (hk : P.root k = P.root i + P.root j) : k ∈ inversions P b w :=
   ⟨hi.1.add hj.1 hk, fun hpos ↦ hi.2 (by
@@ -149,16 +154,17 @@ theorem add_mem_inversions {i j k : ι} (hi : i ∈ inversions P b w) (hj : j �
       ((mem_negRoots P b _).mpr hj.2) (P.root_weylGroupToPerm_eq_add w hk)
     exact absurd hpos ((mem_negRoots P b _).mp hneg))⟩
 
-/-- **The positive roots outside an inversion set are closed under root addition**: a root that is
-the sum of two positive roots kept positive by `w` is itself positive and kept positive by `w`. -/
+/-- *The positive roots outside an inversion set are closed under root addition*: a root that is the
+sum of two positive roots kept positive by {lean}`w` is itself positive and kept positive by
+{lean}`w`. -/
 theorem add_mem_posRoots_sdiff_inversions {i j k : ι} (hi : i ∈ posRoots P b \ inversions P b w)
     (hj : j ∈ posRoots P b \ inversions P b w) (hk : P.root k = P.root i + P.root j) :
     k ∈ posRoots P b \ inversions P b w := by
   rw [mem_posRoots_sdiff_inversions] at hi hj ⊢
   exact ⟨hi.1.add hj.1 hk, hi.2.add hj.2 (P.root_weylGroupToPerm_eq_add w hk)⟩
 
-/-- **Inversion sets are coclosed**: if a sum of two positive roots is an inversion of `w`, then
-one of the two summands is an inversion of `w`. -/
+/-- *Inversion sets are coclosed*: if a sum of two positive roots is an inversion of {lean}`w`, then
+one of the two summands is an inversion of {lean}`w`. -/
 theorem mem_inversions_or_mem_inversions_of_add_mem {i j k : ι} (hi : b.IsPos i)
     (hj : b.IsPos j) (hk : P.root k = P.root i + P.root j) (hkw : k ∈ inversions P b w) :
     i ∈ inversions P b w ∨ j ∈ inversions P b w := by
@@ -182,19 +188,19 @@ theorem inversions_one : inversions P b 1 = ∅ := by
 lemma ncard_inversions_one : (inversions P b 1).ncard = 0 := by
   rw [inversions_one, Set.ncard_empty]
 
-/-! ### `w` and `w⁻¹` -/
+/-! ### $`w` and $`w^{-1}` -/
 
-/-- `w` carries the positive roots that it keeps positive onto the positive roots that `w⁻¹`
-keeps positive. -/
+/-- {lean}`w` carries the positive roots that it keeps positive onto the positive roots that
+$`w^{-1}` keeps positive. -/
 theorem weylGroupToPerm_mem_posRoots_sdiff_inversions_inv_iff (i : ι) :
     P.weylGroupToPerm w i ∈ posRoots P b \ inversions P b w⁻¹ ↔
       i ∈ posRoots P b \ inversions P b w := by
   rw [mem_posRoots_sdiff_inversions, mem_posRoots_sdiff_inversions, map_inv, Equiv.Perm.inv_def,
     Equiv.symm_apply_apply, and_comm]
 
-/-- `w` followed by root negation carries the inversions of `w` onto the inversions of `w⁻¹`: a
-positive root `α` with `w α` negative gives the positive root `-w α`, which `w⁻¹` sends to the
-negative root `-α`. -/
+/-- {lean}`w` followed by root negation carries the inversions of {lean}`w` onto the inversions of
+$`w^{-1}`: a positive root $`\alpha` with $`w \alpha` negative gives the positive root $`-w \alpha`,
+which $`w^{-1}` sends to the negative root $`-\alpha`. -/
 theorem neg_weylGroupToPerm_mem_inversions_inv_iff (i : ι) :
     letI := P.indexNeg;
     -P.weylGroupToPerm w i ∈ inversions P b w⁻¹ ↔ i ∈ inversions P b w := by
@@ -203,8 +209,8 @@ theorem neg_weylGroupToPerm_mem_inversions_inv_iff (i : ι) :
     Equiv.symm_apply_apply, RootPairing.Base.IsPos.neg_iff_not,
     RootPairing.Base.IsPos.neg_iff_not, not_not, and_comm]
 
-/-- **The inversion count is invariant under inversion**: `w` followed by root negation is a
-bijection from the inversions of `w` onto those of `w⁻¹`. -/
+/-- *The inversion count is invariant under inversion*: {lean}`w` followed by root negation is a
+bijection from the inversions of {lean}`w` onto those of $`w^{-1}`. -/
 @[simp]
 theorem ncard_inversions_inv :
     (inversions P b w⁻¹).ncard = (inversions P b w).ncard := by
@@ -230,7 +236,7 @@ section NotOrthogonal
 
 variable [LinearOrder R] [IsStrictOrderedRing R] [Finite ι]
 
-/-- **The number of positive roots not orthogonal to a weight is invariant under the Weyl group.**
+/-- *The number of positive roots not orthogonal to a weight is invariant under the Weyl group.*
 For a dominant weight this is the number of positive roots outside the root subsystem of its
 stabilizer, and so it is the same at every point of its orbit. -/
 theorem ncard_setOf_isPos_and_coroot'_smul_ne_zero (x : M) :
@@ -257,7 +263,7 @@ section Finset
 
 variable [Finite ι]
 
-/-- The inversion set of `w` as a finset, so that it can be summed over. -/
+/-- The inversion set of {lean}`w` as a finset, so that it can be summed over. -/
 noncomputable def inversionsFinset : Finset ι := (Set.toFinite (inversions P b w)).toFinset
 
 @[simp]
@@ -283,8 +289,8 @@ lemma inversionsFinset_subset_posRootsFinset : inversionsFinset P b w ⊆ posRoo
   fun i hi ↦ (mem_posRootsFinset P b i).mpr
     (inversions_subset_posRoots P b w ((mem_inversionsFinset P b w i).mp hi))
 
-/-- Reindexing a product over the positive roots kept positive by `w` along `w`: they are carried
-onto the positive roots kept positive by `w⁻¹`. -/
+/-- Reindexing a product over the positive roots kept positive by {lean}`w` along {lean}`w`: they
+are carried onto the positive roots kept positive by $`w^{-1}`. -/
 @[to_additive (dont_translate := ι R M N)
   sum_posRootsFinset_sdiff_inversionsFinset_comp_weylGroupToPerm
   /-- Reindexing a sum over the positive roots kept positive by `w` along `w`: they are
@@ -297,8 +303,8 @@ theorem prod_posRootsFinset_sdiff_inversionsFinset_comp_weylGroupToPerm [Decidab
     simpa only [Finset.mem_sdiff, mem_posRootsFinset, mem_inversionsFinset, Set.mem_sdiff] using
       (weylGroupToPerm_mem_posRoots_sdiff_inversions_inv_iff P b w i).symm) fun _ _ ↦ rfl
 
-/-- Reindexing a product over the inversions of `w` along `w` followed by root negation: they are
-carried onto the inversions of `w⁻¹`. -/
+/-- Reindexing a product over the inversions of {lean}`w` along {lean}`w` followed by root negation:
+they are carried onto the inversions of $`w^{-1}`. -/
 @[to_additive (dont_translate := ι R M N) sum_inversionsFinset_comp_neg_weylGroupToPerm
   /-- Reindexing a sum over the inversions of `w` along `w` followed by root
 negation: they are carried onto the inversions of `w⁻¹`. -/]

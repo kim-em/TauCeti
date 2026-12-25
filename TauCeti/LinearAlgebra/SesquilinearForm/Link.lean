@@ -10,18 +10,22 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.SesquilinearForm.Doubling.Graph
 import TauCeti.LinearAlgebra.SesquilinearForm.Rank
 
+set_option doc.verso true
+
 /-!
 # Links of isometries on an isotropic reduction
 
-For an isotropic subspace `A`, a realization of `Aᗮ/A` in a space `X` sends the graph of an
-isometry to a linear relation on `X`: retain exactly the pairs whose entries both lie in `Aᗮ`,
-then take their classes. This preserves the dimension required of an isometry graph even when
-the relation on `X` is not the graph of a map. For a middle form with a negative summand,
-exchanging the negative coordinates between the two copies turns this relation into an
-isotropic subspace for the double of the corresponding positive form.
+For an isotropic subspace $`A`, a realization of $`A^{\perp}/A` in a space $`X` sends the graph of
+an isometry to a linear relation on $`X`: retain exactly the pairs whose entries both lie in
+$`A^{\perp}`, then take their classes. This preserves the dimension required of an isometry graph
+even when the relation on $`X` is not the graph of a map. For a middle form with a negative summand,
+exchanging the negative coordinates between the two copies turns this relation into an isotropic
+subspace for the double of the corresponding positive form.
 
-This construction and coordinate exchange are used for Bessel links in lsernau/grh-lean,
-revision `72fead1`, `grh/src/New/Spanning/Unfolding/Link.lean` (`New.Filling.linkIsometry`).
+This construction and coordinate exchange are used for Bessel links in lsernau/grh-lean, revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1),
+[grh/src/New/Spanning/Unfolding/Link.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Link.lean)
+(the source's declaration New.Filling.linkIsometry).
 -/
 
 public section
@@ -40,15 +44,15 @@ private def isometryLinkMap (r : A.orthogonalBilin B →ₗ[K] X) (g : V ≃ₗ[
   (r.comp (inclusion inf_le_left)).prod
     (r.comp ((g.toLinearMap.domRestrict _).codRestrict _ fun x ↦ x.property.2))
 
-/-- The reduced relation of `g`: project both entries of its graph via `r`, retaining only
-pairs with both entries in the orthogonal complement of `A`. When `r` realizes `Aᗮ/A`, this is
-the link of `g` on that quotient. -/
+/-- The reduced relation of {lean}`g`: project both entries of its graph via {lean}`r`, retaining
+only pairs with both entries in the orthogonal complement of {lean}`A`. When {lean}`r` realizes
+$`A^{\perp}/A`, this is the link of {lean}`g` on that quotient. -/
 def isometryLink (B : V →ₛₗ[σ] V →ₗ[K] K) (A : Submodule K V)
     (r : A.orthogonalBilin B →ₗ[K] X) (g : V ≃ₗ[K] V) : Submodule K (X × X) :=
   LinearMap.range (isometryLinkMap r g)
 
-/-- A pair lies in the reduced relation exactly when it lifts to a pair in the graph of `g` with
-both entries in `Aᗮ`. -/
+/-- A pair lies in the reduced relation exactly when it lifts to a pair in the graph of {lean}`g`
+with both entries in $`A^{\perp}`. -/
 @[simp]
 theorem mem_isometryLink_iff (B : V →ₛₗ[σ] V →ₗ[K] K) (A : Submodule K V)
     (r : A.orthogonalBilin B →ₗ[K] X) (g : V ≃ₗ[K] V) {z : X × X} :
@@ -94,8 +98,8 @@ theorem isometryLink_le_orthogonalBilin_doubled (B : V →ₛₗ[σ] V →ₗ[K]
   obtain ⟨u, v, huv, rfl⟩ := (B.mem_isometryLink_iff A r g.val).1 hw
   simp only [doubled_apply, hr u x, hr v y, ← hxy, ← huv, B.isometryGroup_map_app, sub_self]
 
-/-- For a left-separating form `B` and an isotropic subspace `A`, if `r` realizes `Aᗮ/A`
-as `X`, the link has dimension `finrank K X`. -/
+/-- For a left-separating form {lean}`B` and an isotropic subspace {lean}`A`, if {lean}`r` realizes
+$`A^{\perp}/A` as {lean}`X`, the link has dimension {lean}`finrank K X`. -/
 theorem finrank_isometryLink [FiniteDimensional K V] {τ : K ≃+* K}
     (B : V →ₛₗ[τ.toRingHom] V →ₗ[K] K) {A : Submodule K V}
     (r : A.orthogonalBilin B →ₗ[K] X) (g : B.isometryGroup)

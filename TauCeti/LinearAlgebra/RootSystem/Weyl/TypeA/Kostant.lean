@@ -9,52 +9,61 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Kostant
 public import TauCeti.GroupTheory.Perm.Parabolic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.Presentation
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kostant's representatives in type `A`
+# Kostant's representatives in type $`A`
 
-Let `b` be a base of type `A_n`, labelled by `e : b.support ≃ Fin n` so that its Cartan matrix is
-`CartanMatrix.A n`, and identify the Weyl group with the symmetric group on `n + 1` letters through
-`RootPairing.typeAWeylGroupEquiv`, which sends the reflection in the simple root labelled `k` to
-the transposition of `k` and `k + 1`. For the Levi subgroup of two blocks, whose simple roots are
-those labelled `k` with `k + 1 ≠ p` (for `GL_(n+1)` and `p ≤ n + 1`, the Levi subgroup
-`GL_p × GL_(n+1-p)`), Kostant's representatives `^MW`, the minimal elements of the cosets `W_M w`,
-are the shuffles:
+Let $`b` be a base of type $`A_n`, labelled by $`e`, a bijection from the support of $`b` to
+$`\operatorname{Fin}(n)` so that its Cartan matrix is {forward_lean}`CartanMatrix.A n`, and identify
+the Weyl group with the symmetric group on $`n + 1` letters through
+{name}`RootPairing.typeAWeylGroupEquiv`, which sends the reflection in the simple root labelled $`k`
+to the transposition of $`k` and $`k + 1`. For the Levi subgroup of two blocks, whose simple roots
+are those labelled $`k` with $`k + 1 \ne p` (for $`\operatorname{GL}_{n+1}` and $`p \le n + 1`, the
+Levi subgroup $`\operatorname{GL}_p \times \operatorname{GL}_{n+1-p}`), Kostant's representatives
+$`{}^M W`, the minimal elements of the cosets $`W_M w`, are the shuffles:
 
-* `w ∈ ^MW` exactly when the permutation of `w⁻¹` is increasing on the letters below `p` and on
-  the others (`RootPairing.isMinimalCosetRep_inv_iff_strictMonoOn`);
-* for `p ≤ n + 1` there are `(n + 1).choose p` of them
-  (`RootPairing.natCard_isMinimalCosetRep_inv_typeA`);
-* their lengths are exactly `0, 1, …, p (n + 1 - p)`
-  (`RootPairing.image_length_setOf_isMinimalCosetRep_inv_typeA`). This holds for every `p`, and for
-  `p ≤ n + 1` the top length `p (n + 1 - p)` is the dimension of the Grassmannian of `p`-planes in
-  `n + 1` dimensions.
+* $`w \in {}^M W` exactly when the permutation of $`w^{-1}` is increasing on the letters below $`p`
+  and on the others ({forward}`RootPairing.isMinimalCosetRep_inv_iff_strictMonoOn`);
+* for $`p \le n + 1` there are {forward_lean}`(n + 1).choose p` of them
+  ({forward}`RootPairing.natCard_isMinimalCosetRep_inv_typeA`);
+* their lengths are exactly $`0, 1, \ldots, p (n + 1 - p)`
+  ({forward}`RootPairing.image_length_setOf_isMinimalCosetRep_inv_typeA`). This holds for every
+  $`p`, and for $`p \le n + 1` the top length $`p(n + 1 - p)` is the dimension of the Grassmannian
+  of $`p`-planes in $`n + 1` dimensions.
 
-In type `A₂` with `W_M = ⟨s₁⟩`, for `s₁` and `s₂` the reflections in the simple roots `α₁` and
-`α₂` labelled `0` and `1`, the representatives are `1`, `s₂` and `s₂ s₁`
-(`RootPairing.setOf_isMinimalCosetRep_inv_typeATwo`). Kostant's cone criterion holds for `s₂`,
-since `⟨α₁, α₂^∨⟩ = -1` and so `s₂⁻¹ α₁ = α₁ + α₂ > 0`
-(`RootPairing.kostantCriterion_typeATwo_ofIdx_one`), and fails for `s₁`, since `s₁ α₁ = -α₁`; a
-dominant weight `ϖ` with `⟨ϖ, α₁^∨⟩ = 1` witnesses the failure
-(`TauCeti.kostantCriterion_ofIdx_self`). The half-space `⟨λ, α₁^∨⟩ ≥ 0` is the union of the
-chambers `C`, `s₂ C` and `s₂ s₁ C` (`RootPairing.leviDominantChamber_typeATwo`).
+In type $`A_2` with $`W_M = \langle s_1\rangle`, for $`s_1` and $`s_2` the reflections in the simple
+roots $`\alpha_1` and $`\alpha_2` labelled $`0` and $`1`, the representatives are $`1`, $`s_2` and
+$`s_2 s_1` ({forward}`RootPairing.setOf_isMinimalCosetRep_inv_typeATwo`). Kostant's cone criterion
+holds for $`s_2`, since $`\langle \alpha_1, \alpha_2^\vee \rangle = -1` and so
+$`s_2^{-1} \alpha_1 = \alpha_1 + \alpha_2 > 0`
+({forward}`RootPairing.kostantCriterion_typeATwo_ofIdx_one`), and fails for $`s_1`, since
+$`s_1 \alpha_1 = -\alpha_1`; a dominant weight $`\varpi` with
+$`\langle \varpi, \alpha_1^\vee \rangle = 1` witnesses the failure
+({name}`TauCeti.kostantCriterion_ofIdx_self`). The half-space
+$`\langle \lambda, \alpha_1^\vee \rangle \ge 0` is the union of the chambers $`C`, $`s_2 C` and
+$`s_2 s_1 C` ({forward}`RootPairing.leviDominantChamber_typeATwo`).
 
 ## Main results
 
-* `RootPairing.isMinimalCosetRep_inv_iff_strictMonoOn`: Kostant's representatives for two blocks
-  are the shuffles.
-* `RootPairing.natCard_isMinimalCosetRep_inv_typeA`: for `p ≤ n + 1`, there are
-  `(n + 1).choose p` of them.
-* `RootPairing.image_length_setOf_isMinimalCosetRep_inv_typeA`: their lengths are
-  `0, 1, …, p (n + 1 - p)`.
-* `RootPairing.setOf_isMinimalCosetRep_inv_typeATwo`: in `A₂`, `^MW = {1, s₂, s₂ s₁}`.
-* `RootPairing.leviDominantChamber_typeATwo`: in `A₂`, `X^{+,M} = C ∪ s₂ C ∪ s₂ s₁ C`.
+* {forward}`RootPairing.isMinimalCosetRep_inv_iff_strictMonoOn`: Kostant's representatives for two
+  blocks are the shuffles.
+* {forward}`RootPairing.natCard_isMinimalCosetRep_inv_typeA`: for $`p \le n + 1`, there are
+  {forward_lean}`(n + 1).choose p` of them.
+* {forward}`RootPairing.image_length_setOf_isMinimalCosetRep_inv_typeA`: their lengths are
+  $`0, 1, \ldots, p (n + 1 - p)`.
+* {forward}`RootPairing.setOf_isMinimalCosetRep_inv_typeATwo`: in $`A_2`,
+  $`{}^M W = \{1, s_2, s_2 s_1\}`.
+* {forward}`RootPairing.leviDominantChamber_typeATwo`: in $`A_2`,
+  $`X^{+,M} = C \cup s_2 C \cup s_2 s_1 C`.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Definition 1.3.1 and
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Definition 1.3.1 and
   §1.3.3.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 2.4.
 -/
 
@@ -73,9 +82,9 @@ section TypeA
 variable [CharZero R] [IsDomain R] {n : ℕ} (e : b.support ≃ Fin n)
   (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A n (e i) (e j))
 
-/-- **Minimal coset representatives in type `A`.** `u` is the minimal representative of its coset
-`u W_J` exactly when its permutation keeps the letters `e j` and `e j + 1` in order for every
-`j ∈ J`. -/
+/-- *Minimal coset representatives in type $`A`.* {lean}`u` is the minimal representative of its
+coset $`u W_J` exactly when its permutation keeps the letters $`e(j)` and $`e(j) + 1` in order for
+every $`j \in J`. -/
 theorem isMinimalCosetRep_iff_typeAWeylGroupEquiv {J : Set b.support} {u : P.weylGroup} :
     (weylCoxeterSystem P b).IsMinimalCosetRep J u ↔
       ∀ j ∈ J, P.typeAWeylGroupEquiv b e he u (e j).castSucc <
@@ -85,9 +94,9 @@ theorem isMinimalCosetRep_iff_typeAWeylGroupEquiv {J : Set b.support} {u : P.wey
 
 /-! ### The Levi subgroup of two blocks -/
 
-/-- The simple roots labelled `k` with `k + 1 ≠ p` are those of the Levi subgroup of the two
-blocks of `TauCeti.twoBlockPartition (n + 1) p`: `u` is minimal in `u W_J` exactly when its
-permutation is minimal for the stabilizer of the two blocks. -/
+/-- The simple roots labelled $`k` with $`k + 1 \ne p` are those of the Levi subgroup of the two
+blocks of {lean}`TauCeti.twoBlockPartition (n + 1) p`: {lean}`u` is minimal in $`u W_J` exactly when
+its permutation is minimal for the stabilizer of the two blocks. -/
 private theorem isMinimalCosetRep_iff_levelParabolicSet {p : ℕ} {u : P.weylGroup} :
     (weylCoxeterSystem P b).IsMinimalCosetRep {i | (e i : ℕ) + 1 ≠ p} u ↔
       (permCoxeterSystem (n + 1)).IsMinimalCosetRep
@@ -97,10 +106,11 @@ private theorem isMinimalCosetRep_iff_levelParabolicSet {p : ℕ} {u : P.weylGro
   rw [Set.mem_ofPred_eq, mem_levelParabolicSet_twoBlockPartition,
     isRightDescent_typeAWeylGroupEquiv_iff]
 
-/-- **Kostant's representatives for the Levi subgroup of two blocks are the shuffles.** For the
-Levi subgroup of the simple roots labelled `k` with `k + 1 ≠ p`, which for `GL_(n+1)` and
-`p ≤ n + 1` is `GL_p × GL_(n + 1 - p)`, `w` is the minimal element of its coset `W_M w` exactly
-when the permutation of `w⁻¹` is increasing on the letters below `p` and on the others. -/
+/-- *Kostant's representatives for the Levi subgroup of two blocks are the shuffles.* For the Levi
+subgroup of the simple roots labelled $`k` with $`k + 1 \ne p`, which for $`\operatorname{GL}_{n+1}`
+and $`p \le n + 1` is $`\operatorname{GL}_p \times \operatorname{GL}_{n + 1 - p}`, {lean}`w` is the
+minimal element of its coset $`W_M w` exactly when the permutation of $`w^{-1}` is increasing on the
+letters below {lean}`p` and on the others. -/
 theorem isMinimalCosetRep_inv_iff_strictMonoOn {p : ℕ} {w : P.weylGroup} :
     (weylCoxeterSystem P b).IsMinimalCosetRep {i | (e i : ℕ) + 1 ≠ p} w⁻¹ ↔
       StrictMonoOn ⇑(P.typeAWeylGroupEquiv b e he w)⁻¹ {a | (a : ℕ) < p} ∧
@@ -116,10 +126,10 @@ theorem isMinimalCosetRep_inv_iff_strictMonoOn {p : ℕ} {w : P.weylGroup} :
   · exact h₂ (not_lt.mp ha) (not_lt.mp (hp.not.mp ha)) hac
 
 include he in
-/-- **For `p ≤ n + 1` there are `(n + 1).choose p` Kostant representatives for the Levi subgroup of
-two blocks**, one for each `p`-element set of letters: the minimal coset representatives and the
-subgroup `S_p × S_(n + 1 - p)` of permutations preserving the blocks factor the `(n + 1)!`
-permutations. -/
+/-- *For $`p \le n + 1` there are {lean}`(n + 1).choose p` Kostant representatives for the Levi
+subgroup of two blocks*, one for each {lean}`p`-element set of letters: the minimal coset
+representatives and the subgroup $`S_p \times S_{n + 1 - p}` of permutations preserving the blocks
+factor the $`(n + 1)!` permutations. -/
 theorem natCard_isMinimalCosetRep_inv_typeA {p : ℕ} (hp : p ≤ n + 1) :
     Nat.card {w : P.weylGroup //
       (weylCoxeterSystem P b).IsMinimalCosetRep {i | (e i : ℕ) + 1 ≠ p} w⁻¹} =
@@ -143,10 +153,10 @@ theorem natCard_isMinimalCosetRep_inv_typeA {p : ℕ} (hp : p ≤ n + 1) :
   rw [hcount, mul_assoc]
 
 include he in
-/-- **Kostant's representatives for the Levi subgroup of two blocks have length at most
-`p (n + 1 - p)`**, which for `p ≤ n + 1` is the dimension of the Grassmannian of `p`-planes in
-`n + 1` dimensions: the permutation of `w⁻¹` is a shuffle, and its inversions are pairs of letters
-in different blocks. -/
+/-- *Kostant's representatives for the Levi subgroup of two blocks have length at most
+$`p(n + 1 - p)`*, which for $`p \le n + 1` is the dimension of the Grassmannian of {lean}`p`-planes
+in $`n + 1` dimensions: the permutation of $`w^{-1}` is a shuffle, and its inversions are pairs of
+letters in different blocks. -/
 theorem length_le_of_isMinimalCosetRep_inv_typeA {p : ℕ} {w : P.weylGroup}
     (hw : (weylCoxeterSystem P b).IsMinimalCosetRep {i | (e i : ℕ) + 1 ≠ p} w⁻¹) :
     (weylCoxeterSystem P b).length w ≤ p * (n + 1 - p) := by
@@ -159,9 +169,9 @@ theorem length_le_of_isMinimalCosetRep_inv_typeA {p : ℕ} {w : P.weylGroup}
     exact ⟨hq.1, hq.2.1⟩
 
 include he in
-/-- **The bound `p (n + 1 - p)` is attained**: the Kostant representative `w` such that the
-permutation of `w⁻¹`, a power of the rotation `finRotate (n + 1)`, moves the letters below `p`
-past the others has length `p (n + 1 - p)`. -/
+/-- *The bound $`p(n + 1 - p)` is attained*: the Kostant representative $`w` such that the
+permutation of $`w^{-1}`, a power of the rotation {lean}`finRotate (n + 1)`, moves the letters below
+{lean}`p` past the others has length $`p(n + 1 - p)`. -/
 theorem exists_isMinimalCosetRep_inv_length_eq_typeA (p : ℕ) :
     ∃ w : P.weylGroup, (weylCoxeterSystem P b).IsMinimalCosetRep {i | (e i : ℕ) + 1 ≠ p} w⁻¹ ∧
       (weylCoxeterSystem P b).length w = p * (n + 1 - p) := by
@@ -198,8 +208,8 @@ theorem exists_isMinimalCosetRep_inv_length_eq_typeA (p : ℕ) :
     split_ifs at hdq <;> omega
 
 include he in
-/-- **The lengths of Kostant's representatives for the Levi subgroup of two blocks are
-`0, 1, …, p (n + 1 - p)`.** -/
+/-- *The lengths of Kostant's representatives for the Levi subgroup of two blocks are
+$`0, 1, \ldots, p (n + 1 - p)`.* -/
 theorem image_length_setOf_isMinimalCosetRep_inv_typeA (p : ℕ) :
     (weylCoxeterSystem P b).length ''
         {w | (weylCoxeterSystem P b).IsMinimalCosetRep {i | (e i : ℕ) + 1 ≠ p} w⁻¹} =
@@ -213,9 +223,10 @@ theorem image_length_setOf_isMinimalCosetRep_inv_typeA (p : ℕ) :
 
 end TypeA
 
-/-! ### Type `A₂` with `W_M = ⟨s₁⟩`
+/-! ### Type $`A_2` with $`W_M = \langle s_1\rangle`
 
-Write `α₁, α₂` for the simple roots labelled `0, 1`, and `s₁, s₂` for their reflections. -/
+Write $`\alpha_1, \alpha_2` for the simple roots labelled $`0, 1`, and $`s_1, s_2` for their
+reflections. -/
 
 section TypeATwo
 
@@ -225,8 +236,8 @@ section Domain
 
 variable [CharZero R] [IsDomain R]
 
-/-- In type `A₂` the marked isomorphism sends `s₁` and `s₂` to the transpositions `(0 1)` and
-`(1 2)`. -/
+/-- In type $`A_2` the marked isomorphism sends $`s_1` and $`s_2` to the transpositions $`(0 \; 1)`
+and $`(1 \; 2)`. -/
 private theorem typeAWeylGroupEquiv_ofIdx_typeATwo :
     P.typeAWeylGroupEquiv b e he (weylGroup.ofIdx P (e.symm 0 : ι)) = Equiv.swap 0 1 ∧
       P.typeAWeylGroupEquiv b e he (weylGroup.ofIdx P (e.symm 1 : ι)) = Equiv.swap 1 2 := by
@@ -236,7 +247,8 @@ private theorem typeAWeylGroupEquiv_ofIdx_typeATwo :
   exact ⟨rfl, rfl⟩
 
 include he in
-/-- **Kostant's representatives of `A₂` for `W_M = ⟨s₁⟩`** are `1`, `s₂` and `s₂ s₁`. -/
+/-- *Kostant's representatives of $`A_2` for $`W_M = \langle s_1\rangle`* are $`1`, $`s_2` and
+$`s_2 s_1`. -/
 theorem setOf_isMinimalCosetRep_inv_typeATwo :
     {w : P.weylGroup | (weylCoxeterSystem P b).IsMinimalCosetRep {e.symm 0} w⁻¹} =
       {1, weylGroup.ofIdx P (e.symm 1 : ι),
@@ -284,9 +296,11 @@ variable [LinearOrder R] [IsStrictOrderedRing R]
 
 omit [Finite ι] [P.IsReduced] in
 include he in
-/-- **Kostant's cone criterion in `A₂` with `W_M = ⟨s₁⟩`: `s₂` passes it.** In `A₂`,
-`⟨α₁, α₂^∨⟩ = -1`, so `s₂⁻¹ α₁ = α₁ + α₂` is a positive root, and `s₂` maps the dominant chamber
-into the half-space `⟨λ, α₁^∨⟩ ≥ 0` (`TauCeti.kostantCriterion_ofIdx_of_pairing_eq_neg_one`). -/
+/-- *Kostant's cone criterion in $`A_2` with $`W_M = \langle s_1\rangle`: $`s_2` passes it.* In
+$`A_2`, $`\langle \alpha_1, \alpha_2^\vee \rangle = -1`, so
+$`s_2^{-1} \alpha_1 = \alpha_1 + \alpha_2` is a positive root, and $`s_2` maps the dominant chamber
+into the half-space $`\langle \lambda, \alpha_1^\vee \rangle \ge 0`
+({name}`TauCeti.kostantCriterion_ofIdx_of_pairing_eq_neg_one`). -/
 theorem kostantCriterion_typeATwo_ofIdx_one :
     P.root (P.weylGroupToPerm (weylGroup.ofIdx P (e.symm 1 : ι))⁻¹ (e.symm 0)) =
         P.root (e.symm 0) + P.root (e.symm 1) ∧
@@ -299,8 +313,9 @@ theorem kostantCriterion_typeATwo_ofIdx_one :
   rw [← b.algebraMap_cartanMatrixIn_apply ℤ, h, map_neg, map_one]
 
 include he in
-/-- **The Levi dominant cone of `A₂` with `W_M = ⟨s₁⟩`**: the half-space `⟨λ, α₁^∨⟩ ≥ 0` is the
-union of the closed chambers `C`, `s₂ C` and `s₂ s₁ C`. -/
+/-- *The Levi dominant cone of $`A_2` with $`W_M = \langle s_1\rangle`*: the half-space
+$`\langle \lambda, \alpha_1^\vee \rangle \ge 0` is the union of the closed chambers $`C`, $`s_2 C`
+and $`s_2 s_1 C`. -/
 theorem leviDominantChamber_typeATwo :
     P.leviDominantChamber b {e.symm 0} =
       dominantChamber P b ∪ weylChamber P b (weylGroup.ofIdx P (e.symm 1 : ι)) ∪

@@ -7,32 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Basic
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the E₇ coroot enumeration
 
-The 126 coroots of type `E₇` are enumerated in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Basic` as coordinate vectors in the
-simple-coroot basis. This file proves that the enumeration is complete: a vector of `Fin 7 → ℤ`
-whose `E₇` norm is two is one of the listed coroots.
+The 126 coroots of type $`E_7` are enumerated in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Basic` as coordinate vectors
+in the simple-coroot basis. This file proves that the enumeration is complete: a vector of
+{lean}`Fin 7 → ℤ` whose $`E_7` norm is two is one of the listed coroots.
 
-The proof realizes the `E₇` lattice as the principal seven-node sublattice of the pinned `E₈`
+The proof realizes the $`E_7` lattice as the principal seven-node sublattice of the pinned $`E_8`
 lattice. Extending a coordinate vector by zero preserves its norm, so the existing completeness
-theorem `TauCeti.DynkinType.exists_e8Coroot_eq` supplies an `E₈` root. The 63-entry map below checks
-that the positive `E₈` roots with zero eighth coordinate are exactly the listed positive `E₇`
-roots; the negative halves then agree automatically. This avoids a `126 × 126` reflection table.
+theorem {name}`TauCeti.DynkinType.exists_e8Coroot_eq` supplies an $`E_8` root. The 63-entry map
+below checks that the positive $`E_8` roots with zero eighth coordinate are exactly the listed
+positive $`E_7` roots; the negative halves then agree automatically. This avoids a $`126 \times 126`
+reflection table.
 
 ## Main result
 
-* `TauCeti.DynkinType.exists_e7Coroot_eq`: every norm-two vector of the `E₇` simple-coroot lattice
-  occurs in the pinned enumeration.
+* {forward}`TauCeti.DynkinType.exists_e7Coroot_eq`: every norm-two vector of the $`E_7`
+  simple-coroot lattice occurs in the pinned enumeration.
 
 ## References
 
 The principal-subsystem realization and coordinates follow Bourbaki, *Lie Groups and Lie
-Algebras, Chapters 4--6*, Plates VI and VII. The counting argument reuses the formal `E₈` lattice
+Algebras, Chapters 4--6*, Plates VI and VII. The counting argument reuses the formal $`E_8` lattice
 completeness development in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Lattice`.
 -/
 
 public section
@@ -43,7 +47,7 @@ open _root_.Matrix
 
 namespace DynkinType
 
-/-- Extend simple-coroot coordinates from the principal `E₇` subsystem to `E₈`. -/
+/-- Extend simple-coroot coordinates from the principal $`E_7` subsystem to $`E_8`. -/
 private def e7Extend (v : Fin 7 → ℤ) : Fin 8 → ℤ :=
   fun i => if hi : (i : ℕ) < 7 then v ⟨i, hi⟩ else 0
 
@@ -130,7 +134,7 @@ private theorem exists_e7PositiveToE8Index_of_last_eq_zero (j : Fin 120)
   have : j ∈ C := hCTeq ▸ Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
   simpa [C] using Finset.mem_image.mp this
 
-/-- **The listed `E₇` coroots are all the norm-two vectors of the simple-coroot lattice.** The
+/-- *The listed $`E_7` coroots are all the norm-two vectors of the simple-coroot lattice.* The
 enumeration of 126 coroots is complete. -/
 theorem exists_e7Coroot_eq {v : Fin 7 → ℤ}
     (hv : (v ᵥ* CartanMatrix.E 7) ⬝ᵥ v = 2) : ∃ k, e7Coroot k = v := by

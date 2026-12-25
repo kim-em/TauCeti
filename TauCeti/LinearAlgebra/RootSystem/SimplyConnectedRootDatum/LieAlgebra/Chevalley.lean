@@ -9,30 +9,34 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis
 public import TauCeti.Algebra.Lie.Weights.Chevalley.BaseSquare
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Killing
 import TauCeti.Algebra.Lie.Sl2.RangeKer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley systems for the pinned rational Lie algebra
 
 The signed Geck involution exchanges the simple raising and lowering generators of the pinned
 Lie-algebra basis. The generic base-square propagation theorem therefore constructs a Chevalley
-system over `ℚ` itself; no extension to an algebraic closure is needed for this choice. This does
-not establish nondegeneracy of the rational Killing form, which is an independent input supplied
-by the imported Killing-form module.
+system over $`\mathbb{Q}` itself; no extension to an algebraic closure is needed for this choice.
+This does not establish nondegeneracy of the rational Killing form, which is an independent input
+supplied by the imported Killing-form module.
 
 ## Main results
 
-* `TauCeti.DynkinType.instIsTriangularizableLieAlgebra`: the distinguished Cartan acts
+* {forward}`TauCeti.DynkinType.instIsTriangularizableLieAlgebra`: the distinguished Cartan acts
   triangularizably on the pinned rational Lie algebra.
-* `TauCeti.DynkinType.exists_isChevalleySystem`: the signed Geck involution admits a compatible
-  Chevalley system over `ℚ` whose simple root vectors are the numbered generators `eᵢ` and `fᵢ`.
-* `TauCeti.DynkinType.isNilpotent_representation_rootGenerator`: the numbered raising and
+* {forward}`TauCeti.DynkinType.exists_isChevalleySystem`: the signed Geck involution admits a
+  compatible Chevalley system over $`\mathbb{Q}` whose simple root vectors are the numbered
+  generators $`e_i` and $`f_i`.
+* {forward}`TauCeti.DynkinType.isNilpotent_representation_rootGenerator`: the numbered raising and
   lowering generators act nilpotently on every finite-dimensional rational module.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
 -/
 
 public section
@@ -45,16 +49,16 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- The Cartan action on the pinned rational Lie algebra is triangularizable over `ℚ`. -/
+/-- The Cartan action on the pinned rational Lie algebra is triangularizable over $`\mathbb{Q}`. -/
 instance instIsTriangularizableLieAlgebra :
     IsTriangularizable ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht) :=
   (t.lieBasis ht).isTriangularizable
 
-/-- **The pinned rational Lie algebra has a Chevalley system pinned to its Chevalley generators.**
-There is a Chevalley system for the signed Geck involution whose root vectors at the `i`-th simple
-root and its negative are the Bourbaki-numbered generators `eᵢ` and `fᵢ` of
-`TauCeti.DynkinType.lieBasis`. These equations fix it only up to signs at the non-simple roots
-(`TauCeti.IsChevalleySystem.eq_or_eq_neg`). -/
+/-- *The pinned rational Lie algebra has a Chevalley system pinned to its Chevalley generators.*
+There is a Chevalley system for the signed Geck involution whose root vectors at the $`i`-th simple
+root and its negative are the Bourbaki-numbered generators $`e_i` and $`f_i` of
+{name}`TauCeti.DynkinType.lieBasis`. These equations fix it only up to signs at the non-simple roots
+({name}`TauCeti.IsChevalleySystem.eq_or_eq_neg`). -/
 theorem exists_isChevalleySystem :
     ∃ x : Weight ℚ (t.cartanSubalgebra ht) (t.lieAlgebra ht) → t.lieAlgebra ht,
       TauCeti.IsChevalleySystem (t.chevalleyInvolution ht) x ∧

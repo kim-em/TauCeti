@@ -9,36 +9,40 @@ public import TauCeti.GroupTheory.Coxeter.LongestElement
 public import TauCeti.GroupTheory.Coxeter.Poincare
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
 public import TauCeti.LinearAlgebra.RootSystem.LongestElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length and subwords in the Weyl group
 
-This file relates the combinatorics of the native Weyl Coxeter system to roots and actual
-simple reflections. Its Poincaré polynomial counts Weyl elements by their number of inversions,
-and its Bruhat subword criterion uses `TauCeti.wordProd`, the product of the reflections in the
-specified simple roots. In particular, the criterion applies to every reduced expression, not
-just to a chosen expression.
+This file relates the combinatorics of the native Weyl Coxeter system to roots and actual simple
+reflections. Its Poincaré polynomial counts Weyl elements by their number of inversions, and its
+Bruhat subword criterion uses {name}`TauCeti.wordProd`, the product of the reflections in the
+specified simple roots. In particular, the criterion applies to every reduced expression, not just
+to a chosen expression.
 
-* `RootPairing.coeff_poincarePolynomial_weylCoxeterSystem` counts elements with a given number
-  of inversions. Finiteness of the Weyl group follows from the base; spanning is not needed.
-* `RootPairing.bruhatLE_wordProd_iff_exists_sublist` expresses Bruhat comparison using any word
-  whose inversion count equals its number of letters.
-* `RootPairing.bruhatLE_wordProd_iff_exists_reduced_sublist` additionally makes the subword
+* {forward}`RootPairing.coeff_poincarePolynomial_weylCoxeterSystem` counts elements with a given
+  number of inversions. Finiteness of the Weyl group follows from the base; spanning is not needed.
+* {forward}`RootPairing.bruhatLE_wordProd_iff_exists_sublist` expresses Bruhat comparison using any
+  word whose inversion count equals its number of letters.
+* {forward}`RootPairing.bruhatLE_wordProd_iff_exists_reduced_sublist` additionally makes the subword
   reduced, with its length equal to the inversion count of the lower element.
-* `RootPairing.length_weylCoxeterSystem_longestElement` identifies the length of the longest
-  element with the number of positive roots.
-* `RootPairing.isLongest_longestElement`: the longest element complements lengths,
-  `ℓ (w * w₀) + ℓ w = ℓ w₀`, so it reverses the Bruhat order of the Weyl group and of its
-  parabolic quotients (`TauCeti.GroupTheory.Coxeter.LongestElement`).
+* {forward}`RootPairing.length_weylCoxeterSystem_longestElement` identifies the length of the
+  longest element with the number of positive roots.
+* {forward}`RootPairing.isLongest_longestElement`: the longest element complements lengths,
+  $`\mathcal{l}(w \cdot w_0) + \mathcal{l}(w) = \mathcal{l}(w_0)`, so it reverses the Bruhat order
+  of the Weyl group and of its parabolic quotients
+  ({module}`TauCeti.GroupTheory.Coxeter.LongestElement`).
 
-The length and reducedness comparisons come from `TauCeti.length_weylCoxeterSystem_eq` and
-`TauCeti.isReduced_weylCoxeterSystem_iff`. The longest element here is the existing
-`TauCeti.longestElement`. None of these results requires the roots to span the weight space.
+The length and reducedness comparisons come from {name}`TauCeti.length_weylCoxeterSystem_eq` and
+{name}`TauCeti.isReduced_weylCoxeterSystem_iff`. The longest element here is the existing
+{name}`TauCeti.longestElement`. None of these results requires the roots to span the weight space.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter VI, §1, no. 6.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, §2.2 and Theorem 3.3.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter VI, §1, no. 6.
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, §2.2 and Theorem 3.3.1.
 -/
 
 public section
@@ -54,8 +58,8 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] [IsDomain R]
   [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
 
-/-- The coefficient of degree `k` in the Poincaré polynomial of the Weyl Coxeter system counts
-Weyl elements that send exactly `k` positive roots to negative roots. -/
+/-- The coefficient of degree {lean}`k` in the Poincaré polynomial of the Weyl Coxeter system counts
+Weyl elements that send exactly {lean}`k` positive roots to negative roots. -/
 theorem coeff_poincarePolynomial_weylCoxeterSystem (k : ℕ) :
     letI := P.finite_weylGroup_of_base b
     (poincarePolynomial (weylCoxeterSystem P b)).coeff k =
@@ -92,8 +96,8 @@ theorem length_weylCoxeterSystem_longestElement :
     (weylCoxeterSystem P b).length (longestElement P b) = (posRoots P b).ncard := by
   rw [length_weylCoxeterSystem_eq, ncard_inversions_longestElement]
 
-/-- **The longest element of the Weyl group is a longest element of the Weyl Coxeter system**:
-`ℓ (w * w₀) + ℓ w = ℓ w₀` for every `w`. -/
+/-- *The longest element of the Weyl group is a longest element of the Weyl Coxeter system*:
+$`\mathcal{l}(w \cdot w_0) + \mathcal{l}(w) = \mathcal{l}(w_0)` for every $`w`. -/
 theorem isLongest_longestElement :
     (weylCoxeterSystem P b).IsLongest (longestElement P b) := by
   simp only [CoxeterSystem.isLongest_iff, length_weylCoxeterSystem_eq, inversions_longestElement]

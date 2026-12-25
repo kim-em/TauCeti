@@ -13,19 +13,21 @@ import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.Algebra.Lie.Weights.Faithful
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Chevalley
 
+set_option doc.verso true
+
 /-!
 # Representations of the pinned Lie algebra
 
 Serre representations transport to the pinned rational Lie algebra via
-`TauCeti.UniversalEnvelopingAlgebra.map` and `TauCeti.DynkinType.serreLiftEquiv`, preserving
-Cartan weights and stability of any additive lattice under the simple-generator Kostant form.
-Independently, nonzero weight vectors whose weights span the rational weight space detect
+{name}`TauCeti.UniversalEnvelopingAlgebra.map` and {name}`TauCeti.DynkinType.serreLiftEquiv`,
+preserving Cartan weights and stability of any additive lattice under the simple-generator Kostant
+form. Independently, nonzero weight vectors whose weights span the rational weight space detect
 faithfulness.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
 -/
 
 public section

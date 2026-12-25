@@ -8,31 +8,35 @@ module
 public import TauCeti.GroupTheory.Coxeter.CoxeterElement
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of the Coxeter elements of a Weyl group
 
 The Dynkin diagram of a base of a finite reduced crystallographic root system is a forest
-(`RootPairing.isAcyclic_graph_coxeterMatrixOfBase`), so the conjugacy of Coxeter elements on a
-forest (`CoxeterSystem.isConj_wordProd_of_perm`) applies to the Coxeter system
-`TauCeti.weylCoxeterSystem` of the Weyl group: for a base `b`, any two orderings of the same set of
-distinct simple reflections of `b` have conjugate products in the Weyl group. In particular all
-Coxeter elements of `b` are conjugate, so their common order and their eigenvalues on the
-reflection representation depend only on `b`.
+({name}`RootPairing.isAcyclic_graph_coxeterMatrixOfBase`), so the conjugacy of Coxeter elements on a
+forest ({name}`CoxeterSystem.isConj_wordProd_of_perm`) applies to the Coxeter system
+{name}`TauCeti.weylCoxeterSystem` of the Weyl group: for a base $`b`, any two orderings of the same
+set of distinct simple reflections of $`b` have conjugate products in the Weyl group. In particular
+all Coxeter elements of $`b` are conjugate, so their common order and their eigenvalues on the
+reflection representation depend only on $`b`.
 
 ## Main results
 
-* `RootPairing.isConj_wordProd_of_perm`: for a reduced root system, rearranging a product of
-  distinct simple reflections of a base `b` gives a conjugate element of the Weyl group; in
-  particular all Coxeter elements of `b` are conjugate.
-* `RootPairing.orderOf_wordProd_eq_of_perm`: all Coxeter elements of `b` have the same order.
-* `RootPairing.orderOf_bipartiteCoxeterElement_eq_orderOf_wordProd`: the bipartite Coxeter element
-  of `b` has the order of every Coxeter element of `b`.
+* {forward}`RootPairing.isConj_wordProd_of_perm`: for a reduced root system, rearranging a product
+  of distinct simple reflections of a base $`b` gives a conjugate element of the Weyl group; in
+  particular all Coxeter elements of $`b` are conjugate.
+* {forward}`RootPairing.orderOf_wordProd_eq_of_perm`: all Coxeter elements of $`b` have the same
+  order.
+* {forward}`RootPairing.orderOf_bipartiteCoxeterElement_eq_orderOf_wordProd`: the bipartite Coxeter
+  element of $`b` has the order of every Coxeter element of $`b`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, no. 1, and Ch. VI, §4.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, no. 1, and Ch. VI, §4.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   § 3.16.
 -/
 
@@ -46,7 +50,7 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] [IsDomain R] [P.IsCrystallographic]
   (b : P.Base)
 
-/-- **The Coxeter elements of a Weyl group are conjugate.** For a base of a finite reduced
+/-- *The Coxeter elements of a Weyl group are conjugate.* For a base of a finite reduced
 crystallographic root system, rearranging a word in the simple reflections with no repeated letter
 gives a conjugate element of the Weyl group. In particular any two products of all the simple
 reflections, each exactly once, are conjugate. -/
@@ -56,7 +60,7 @@ theorem isConj_wordProd_of_perm [P.IsRootSystem] [P.IsReduced] {l l' : List b.su
   exact (weylCoxeterSystem P b).isConj_wordProd_of_perm hl
     ((isAcyclic_graph_coxeterMatrixOfBase P b).induce _) h
 
-/-- **The Coxeter elements of a Weyl group have the same order.** For a base of a finite reduced
+/-- *The Coxeter elements of a Weyl group have the same order.* For a base of a finite reduced
 crystallographic root system, rearranging a word in the simple reflections with no repeated letter
 does not change the order of the element it spells. -/
 theorem orderOf_wordProd_eq_of_perm [P.IsRootSystem] [P.IsReduced] {l l' : List b.support}
@@ -64,7 +68,7 @@ theorem orderOf_wordProd_eq_of_perm [P.IsRootSystem] [P.IsReduced] {l l' : List 
   obtain ⟨u, hu⟩ := P.isConj_wordProd_of_perm b hl h
   exact hu.orderOf_eq _
 
-/-- **The bipartite Coxeter element has the order of every Coxeter element.** For a base of a
+/-- *The bipartite Coxeter element has the order of every Coxeter element.* For a base of a
 finite reduced crystallographic root system and any colouring of its Dynkin diagram, the bipartite
 Coxeter element has the same order as the product of all the simple reflections, each exactly once,
 in any order. -/

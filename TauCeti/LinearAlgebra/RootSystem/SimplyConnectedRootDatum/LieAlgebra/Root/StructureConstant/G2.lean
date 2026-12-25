@@ -9,27 +9,33 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.RootS
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.StructureConstant
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Embedded
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Structure constants in type `G₂`
+# Structure constants in type $`G_2`
 
-For two short roots of the pinned `G₂` datum whose sum is long, the descending root string has
-length two. Thus the native integer Chevalley bracket coefficient is `±3`. This is the
+For two short roots of the pinned $`G_2` datum whose sum is long, the descending root string has
+length two. Thus the native integer Chevalley bracket coefficient is $`\pm3`. This is the
 coefficient-three phenomenon behind commutation of those root subgroups in characteristic three.
 
-The root-string calculation is `g2_chainBotCoeff_eq_two_of_short_add_short_eq_long`; the
-coefficient formula is
-`structureConstant_eq_natCast_or_eq_neg_natCast`.
+The root-string calculation is
+{name (full := TauCeti.DynkinType.g2_chainBotCoeff_eq_two_of_short_add_short_eq_long)}`g2_chainBotCoeff_eq_two_of_short_add_short_eq_long`;
+the coefficient formula is
+{forward_lean (ns := TauCeti.DynkinType)}`structureConstant_eq_natCast_or_eq_neg_natCast`.
 
-The long roots form a subsystem of type `A₂`. For the short simple root `α` and the long simple
-root `β`, the long roots `ε = 3α + β` and `ζ = 3α + 2β = β + ε` of
-`TauCeti.DynkinType.exists_g2_roots` have bracket coefficient `N_{β,ε} = ±1`, and neither
-`2β + ε` nor `β + 2ε` is a root (`exists_g2_long_roots`).
+The long roots form a subsystem of type $`A_2`. For the short simple root $`\alpha` and the long
+simple root $`\beta`, the long roots $`\varepsilon = 3\alpha + \beta` and
+$`\zeta = 3\alpha + 2\beta = \beta + \varepsilon` of {name}`TauCeti.DynkinType.exists_g2_roots` have
+bracket coefficient $`N_{\beta,\varepsilon} = \pm1`, and neither $`2\beta + \varepsilon` nor
+$`\beta + 2\varepsilon` is a root
+({forward (full := TauCeti.DynkinType.exists_g2_long_roots)}`exists_g2_long_roots`).
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 1, Theorem 1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 1, Theorem 1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
 -/
 
 public section
@@ -38,7 +44,7 @@ namespace TauCeti.DynkinType
 
 variable {ht : G2.Valid}
 
-/-- The bracket coefficient of two short `G₂` roots with a long sum is `±3`. -/
+/-- The bracket coefficient of two short $`G_2` roots with a long sum is $`\pm3`. -/
 theorem structureConstant_G2_eq_three_or_eq_neg_three {α β γ : Fin G2.numRoots}
     (hβ : g2Length β = 1) (hγ : g2Length γ = 3)
     (hadd : (G2.simplyConnectedRootDatum ht).root γ =
@@ -54,9 +60,11 @@ theorem structureConstant_G2_eq_three_or_eq_neg_three {α β γ : Fin G2.numRoot
   norm_num at h
   exact h
 
-/-- **The long roots of `G₂`.** For the short simple root `α` and the long simple root `β` of
-`G₂`, the long roots `ε = 3α + β = s_α β` and `ζ = 3α + 2β = s_β ε` satisfy `ζ = β + ε` with
-`N_{β,ε} = ±1`, while `2β + ε` and `β + 2ε` are not roots. -/
+/-- *The long roots of $`G_2`.* For the short simple root $`\alpha` and the long simple root
+$`\beta` of $`G_2`, the long roots $`\varepsilon = 3\alpha + \beta = s_{\alpha} \beta` and
+$`\zeta = 3\alpha + 2\beta = s_{\beta} \varepsilon` satisfy $`\zeta = \beta + \varepsilon` with
+$`N_{\beta,\varepsilon} = \pm1`, while $`2\beta + \varepsilon` and $`\beta + 2\varepsilon` are not
+roots. -/
 theorem exists_g2_long_roots {i j : Fin G2.rank} (hji : G2.cartanMatrix j i = -3) :
     ∃ ε ζ : Fin G2.numRoots,
       (G2.simplyConnectedRootDatum ht).root ζ =

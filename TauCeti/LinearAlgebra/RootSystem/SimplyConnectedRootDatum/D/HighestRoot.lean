@@ -7,28 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The height of the highest root of type `Dₙ`
+# The height of the highest root of type $`D_n`
 
-In the classical model of type `Dₙ` the roots are `± e_a ± e_b` (`a ≠ b`), and the Bourbaki simple
-roots are `e_i - e_{i+1}` together with the fork root `e_{n-2} + e_{n-1}`. The height of a root `x`
-is therefore `x ⬝ᵥ ρ`, with `ρ = (n - 1, n - 2, …, 1, 0)` (coordinates indexed from zero): `ρ` pairs
-to `1` with every simple root. The highest root is `e₀ + e₁`, of height `2n - 3`.
+In the classical model of type $`D_n` the roots are $`\pm e_a \pm e_b` ($`a \ne b`), and the
+Bourbaki simple roots are $`e_i - e_{i+1}` together with the fork root $`e_{n-2} + e_{n-1}`. The
+height of a root $`x` is therefore $`x \cdot \rho`, with $`\rho = (n - 1, n - 2, \ldots, 1, 0)`
+(coordinates indexed from zero): $`\rho` pairs to $`1` with every simple root. The highest root is
+$`e_0 + e_1`, of height $`2n - 3`.
 
-The pinned datum `TauCeti.DynkinType.typeDSimplyConnectedRootDatum` records a root `x` by its
-pairings `x ⬝ᵥ αⱼ` with the simple roots, so the height is read off by pairing with the
-simple-root coordinates of `2ρ`, which are integral although those of `ρ` need not be (its
-coordinate sum `n(n - 1)/2` may be odd).
+The pinned datum {name}`TauCeti.DynkinType.typeDSimplyConnectedRootDatum` records a root $`x` by its
+pairings $`x \cdot \alpha_j` with the simple roots, so the height is read off by pairing with the
+simple-root coordinates of $`2\rho`, which are integral although those of $`\rho` need not be (its
+coordinate sum $`n(n - 1)/2` may be odd).
 
 ## Main results
 
-* `TauCeti.DynkinType.height_highestRoot_typeDSimplyConnectedBase`: the highest root of the pinned
-  type `Dₙ` datum has height `2n - 3`.
+* {forward}`TauCeti.DynkinType.height_highestRoot_typeDSimplyConnectedBase`: the highest root of the
+  pinned type $`D_n` datum has height $`2n - 3`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 -/
 
 public section
@@ -40,13 +44,13 @@ variable {n : ℕ} (hn : 4 ≤ n)
 local notation "P" => typeDSimplyConnectedRootDatum n hn
 local notation "b" => typeDSimplyConnectedBase n hn
 
-/-- The classical vector `2ρ = (2(n - 1), 2(n - 2), …, 2, 0)`. -/
+/-- The classical vector $`2\rho = (2(n - 1), 2(n - 2), \ldots, 2, 0)`. -/
 private def twoRho (n : ℕ) : Fin n → ℤ := fun a ↦ 2 * ((n : ℤ) - 1 - a)
 
 private lemma even_sum_twoRho : Even (∑ a : Fin n, twoRho n a) :=
   Finset.even_sum _ fun _ _ ↦ even_two_mul _
 
-/-- `2ρ` pairs to `2` with every simple root. -/
+/-- $`2\rho` pairs to $`2` with every simple root. -/
 private lemma typeDSimpleRoot_dotProduct_twoRho (i : Fin n) :
     typeDSimpleRoot n (by omega) i ⬝ᵥ twoRho n = 2 := by
   rw [typeDSimpleRoot_eq]
@@ -62,8 +66,8 @@ private lemma typeDSimpleRoot_dotProduct_twoRho (i : Fin n) :
     simp only [*]
     norm_num
 
-/-- Twice the height of a root of the pinned type `Dₙ` datum is the pairing of the corresponding
-classical root with `2ρ`. -/
+/-- Twice the height of a root of the pinned type $`D_n` datum is the pairing of the corresponding
+classical root with $`2\rho`. -/
 private lemma two_mul_height (k : Fin (2 * n * (n - 1))) :
     2 * (b).height k = (typeDRootEquiv n hn k).val ⬝ᵥ twoRho n := by
   have h := (b).apply_root_eq_height_zsmul
@@ -78,7 +82,7 @@ private lemma two_mul_height (k : Fin (2 * n * (n - 1))) :
     root_dotProduct_typeDSimpleRootCoordinates hn _ even_sum_twoRho,
     typeDRootEquiv_apply_typeDSimpleIndex, typeDSimpleRoot_dotProduct_twoRho hn]
 
-/-- Every root of the pinned type `Dₙ` datum has height at most `2n - 3`. -/
+/-- Every root of the pinned type $`D_n` datum has height at most $`2n - 3`. -/
 private lemma height_le (k : Fin (2 * n * (n - 1))) : (b).height k ≤ 2 * (n : ℤ) - 3 := by
   have h := two_mul_height hn k
   obtain ⟨i, j, hij, hx | hx | hx⟩ :=
@@ -91,7 +95,7 @@ private lemma height_le (k : Fin (2 * n * (n - 1))) : (b).height k ≤ 2 * (n : 
       twoRho] at h
     omega
 
-/-- The root `e₀ + e₁` of the pinned type `Dₙ` datum has height `2n - 3`. -/
+/-- The root $`e_0 + e_1` of the pinned type $`D_n` datum has height $`2n - 3`. -/
 private lemma exists_height_eq : ∃ k, (b).height k = 2 * (n : ℤ) - 3 := by
   have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by simp
   refine ⟨(typeDRootEquiv n hn).symm (typeDRootAdd h01), ?_⟩
@@ -101,8 +105,8 @@ private lemma exists_height_eq : ∃ k, (b).height k = 2 * (n : ℤ) - 3 := by
   push_cast at h
   omega
 
-/-- **The highest root of type `Dₙ` has height `2n - 3`**, in the pinned integral datum. The root
-indices are nonempty for `n ≥ 4`; the instance argument only makes the highest root definable. -/
+/-- *The highest root of type $`D_n` has height $`2n - 3`*, in the pinned integral datum. The root
+indices are nonempty for $`n \ge 4`; the instance argument only makes the highest root definable. -/
 @[simp]
 theorem height_highestRoot_typeDSimplyConnectedBase [Nonempty (Fin (2 * n * (n - 1)))] :
     (b).height (b).highestRoot = 2 * (n : ℤ) - 3 := by

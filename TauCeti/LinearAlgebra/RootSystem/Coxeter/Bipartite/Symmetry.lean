@@ -7,23 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.Walk
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.ActsBy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix symmetry of bipartite Weyl walks
 
 This file establishes the weighted symmetry identity for the simple-root coefficients of a simple
 root transported along an alternating bipartite walk in the Weyl group
-(`RootPairing.Base.rootCoefficients_weylWalk_weighted_symm`), via the matrix conjugation identity
-between `diag(d) * W(c, x)` and `-(K * W(c, !x)ᵀ * K * diag(d))`.
+({forward}`RootPairing.Base.rootCoefficients_weylWalk_weighted_symm`), via the matrix conjugation
+identity between $`\operatorname{diag}(d) \cdot W(c, x)` and
+$`-(K \cdot W(c, \lnot x)^{\top} \cdot K \cdot \operatorname{diag}(d))`.
 
 ## Main results
 
-* `RootPairing.Base.rootCoefficients_weylWalk_weighted_symm`: weighted symmetry of the
-  simple-root coefficients along alternating bipartite walks in `P.weylGroup`.
+* {forward}`RootPairing.Base.rootCoefficients_weylWalk_weighted_symm`: weighted symmetry of the
+  simple-root coefficients along alternating bipartite walks in {name}`RootPairing.weylGroup` of
+  $`P`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §3.
 -/
 

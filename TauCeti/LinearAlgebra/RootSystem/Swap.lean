@@ -8,20 +8,22 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Logic.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Swapping two entries of an additive family
 
 This file records the elementary identity expressing a transposition of an additive family as a
-reflection. It is shared by coordinate and type-`A` root-datum constructions.
+reflection. It is shared by coordinate and type-$`A` root-datum constructions.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Transposing a family along `Equiv.swap a b` subtracts the integer multiple
-`[c = a] - [c = b]` of `f a - f b`. This is the elementary identity behind coordinate reflection
-formulas. -/
+/-- Transposing a family along {lean}`Equiv.swap a b` subtracts the integer multiple
+$`[c = a] - [c = b]` of {lean}`f a - f b`. This is the elementary identity behind coordinate
+reflection formulas. -/
 theorem apply_swap_eq {ι M : Type*} [DecidableEq ι] [AddCommGroup M] (f : ι → M)
     (a b c : ι) :
     f (Equiv.swap a b c) =

@@ -7,38 +7,44 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root systems whose automorphisms are all Weyl
 
-An automorphism `u` of a finite reduced crystallographic root system carries a base `b` to a base,
+An automorphism $`u` of a finite reduced crystallographic root system carries a base $`b` to a base,
 and the Weyl group acts simply transitively on the bases
-(`RootPairing.Base.existsUnique_map_eq`). So `u = w v` with `w` in the Weyl group and `v` carrying
-`b` onto itself. Such a `v` permutes the simple roots of `b` by a symmetry of the Cartan matrix,
-and, when the roots span the weight space, `v` is determined by that permutation. Hence, when the
-Cartan matrix of `b` has no nontrivial symmetry, every automorphism lies in the Weyl group.
+({name}`RootPairing.Base.existsUnique_map_eq`). So $`u = w v` with $`w` in the Weyl group and $`v`
+carrying $`b` onto itself. Such a $`v` permutes the simple roots of $`b` by a symmetry of the Cartan
+matrix, and, when the roots span the weight space, $`v` is determined by that permutation. Hence,
+when the Cartan matrix of $`b` has no nontrivial symmetry, every automorphism lies in the Weyl
+group.
 
-This is the half of the decomposition `Aut(Φ) = W(Φ) ⋊ Aut(Dynkin diagram)` needed to identify
-the full automorphism group of a root system of rigid type, such as `E₈`, with its Weyl group.
+This is the half of the decomposition
+$`\operatorname{Aut}(\Phi) = W(\Phi) \rtimes \operatorname{Aut}(\text{Dynkin diagram})` needed to
+identify the full automorphism group of a root system of rigid type, such as $`E_8`, with its Weyl
+group.
 
 ## Main results
 
-* `RootPairing.Base.eq_one_of_forall_indexEquiv_eq`: an automorphism of a root system fixing every
-  simple root of a base is the identity.
-* `RootPairing.Base.mem_support_map_iff`: the simple roots of a transported base.
-* `RootPairing.Base.subtypePerm_mem_matrixSymmetryGroup`: an automorphism carrying the simple roots
-  of a base onto themselves permutes them by a symmetry of the Cartan matrix.
-* `RootPairing.Base.weylGroup_eq_top_of_matrixSymmetryGroup_eq_bot`: **if the Cartan matrix of a
-  base has no nontrivial symmetry, every automorphism lies in the Weyl group.**
-* `TauCeti.HasCartanType.weylGroup_eq_top`: the same for a base of a Dynkin type whose diagram has
-  no nontrivial symmetry, and `TauCeti.weylGroup_eq_top_of_hasCartanType_E8` its instance for
-  `E₈`.
+* {forward}`RootPairing.Base.eq_one_of_forall_indexEquiv_eq`: an automorphism of a root system
+  fixing every simple root of a base is the identity.
+* {forward}`RootPairing.Base.mem_support_map_iff`: the simple roots of a transported base.
+* {forward}`RootPairing.Base.subtypePerm_mem_matrixSymmetryGroup`: an automorphism carrying the
+  simple roots of a base onto themselves permutes them by a symmetry of the Cartan matrix.
+* {forward}`RootPairing.Base.weylGroup_eq_top_of_matrixSymmetryGroup_eq_bot`: *if the Cartan matrix
+  of a base has no nontrivial symmetry, every automorphism lies in the Weyl group.*
+* {forward}`TauCeti.HasCartanType.weylGroup_eq_top`: the same for a base of a Dynkin type whose
+  diagram has no nontrivial symmetry, and {forward}`TauCeti.weylGroup_eq_top_of_hasCartanType_E8`
+  its instance for $`E_8`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.5, Proposition 16 and §4,
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.5, Proposition 16 and §4,
   Plate VII.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §12.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §12.2.
 -/
 
 public section
@@ -48,7 +54,7 @@ namespace TauCeti
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N}
 
-/-- **An automorphism of a root system fixing every simple root of a base is the identity.** The
+/-- *An automorphism of a root system fixing every simple root of a base is the identity.* The
 simple roots span the root span, which is everything for a root system. -/
 theorem _root_.RootPairing.Base.eq_one_of_forall_indexEquiv_eq [P.IsRootSystem] (b : P.Base)
     {u : P.Aut} (hu : ∀ i ∈ b.support, u.indexEquiv i = i) : u = 1 := by
@@ -59,16 +65,16 @@ theorem _root_.RootPairing.Base.eq_one_of_forall_indexEquiv_eq [P.IsRootSystem] 
   · rintro _ ⟨i, hi, rfl⟩
     simp [RootPairing.Hom.root_weightMap_apply, hu i hi]
 
-/-- A root index is simple for the transported base `b.map e` exactly when its preimage under `e`
-is simple for `b`. -/
+/-- A root index is simple for the transported base {lean}`b.map e` exactly when its preimage under
+{lean}`e` is simple for {lean}`b`. -/
 theorem _root_.RootPairing.Base.mem_support_map_iff (b : P.Base) (e : P.Aut) (j : ι) :
     j ∈ (b.map e).support ↔ e.indexEquiv.symm j ∈ b.support := by
   classical
   rw [RootPairing.Base.support_map_eq, Finset.mem_image]
   exact ⟨by rintro ⟨i, hi, rfl⟩; simpa using hi, fun h ↦ ⟨_, h, by simp⟩⟩
 
-/-- **An automorphism carrying the simple roots of a base onto themselves induces a symmetry of the
-Cartan matrix**: its index bijection, restricted to the simple roots, preserves the Cartan
+/-- *An automorphism carrying the simple roots of a base onto themselves induces a symmetry of the
+Cartan matrix*: its index bijection, restricted to the simple roots, preserves the Cartan
 matrix. -/
 theorem _root_.RootPairing.Base.subtypePerm_mem_matrixSymmetryGroup [P.IsCrystallographic]
     (b : P.Base) (u : P.Aut) (hu : ∀ i, u.indexEquiv i ∈ b.support ↔ i ∈ b.support) :
@@ -80,8 +86,8 @@ theorem _root_.RootPairing.Base.subtypePerm_mem_matrixSymmetryGroup [P.IsCrystal
 
 variable [Finite ι] [IsDomain R] [CharZero R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **If the Cartan matrix of a base has no nontrivial symmetry, every automorphism of the root
-system lies in the Weyl group.** -/
+/-- *If the Cartan matrix of a base has no nontrivial symmetry, every automorphism of the root
+system lies in the Weyl group.* -/
 theorem _root_.RootPairing.Base.weylGroup_eq_top_of_matrixSymmetryGroup_eq_bot [P.IsRootSystem]
     (b : P.Base) (hb : matrixSymmetryGroup b.cartanMatrix = ⊥) : P.weylGroup = ⊤ := by
   classical
@@ -100,8 +106,8 @@ theorem _root_.RootPairing.Base.weylGroup_eq_top_of_matrixSymmetryGroup_eq_bot [
   rw [inv_mul_eq_one] at hv
   exact hv ▸ w.property
 
-/-- **A root system with a base of a Dynkin type whose diagram has no nontrivial symmetry has
-every automorphism in its Weyl group.** -/
+/-- *A root system with a base of a Dynkin type whose diagram has no nontrivial symmetry has
+every automorphism in its Weyl group.* -/
 theorem HasCartanType.weylGroup_eq_top [P.IsRootSystem] {b : P.Base} {t : DynkinType}
     (h : HasCartanType P b t) (ht : t.diagramSymmetry = ⊥) : P.weylGroup = ⊤ := by
   obtain ⟨e, he⟩ := (hasCartanType_iff b t).mp h
@@ -114,7 +120,7 @@ theorem HasCartanType.weylGroup_eq_top [P.IsRootSystem] {b : P.Base} {t : Dynkin
   simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, Equiv.Perm.coe_one, id_eq] at hi
   simp [e.injective hi]
 
-/-- **Every automorphism of a root system of type `E₈` lies in its Weyl group.** -/
+/-- *Every automorphism of a root system of type $`E_8` lies in its Weyl group.* -/
 theorem weylGroup_eq_top_of_hasCartanType_E8 [P.IsRootSystem] {b : P.Base}
     (h : HasCartanType P b .E8) : P.weylGroup = ⊤ :=
   h.weylGroup_eq_top DynkinType.diagramSymmetry_E8_eq_bot

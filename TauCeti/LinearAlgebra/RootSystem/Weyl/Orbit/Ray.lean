@@ -11,41 +11,45 @@ public import TauCeti.LinearAlgebra.Ray
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 import TauCeti.LinearAlgebra.RootSystem.Positive
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays and translates of Weyl orbits of weights
 
-Two facts about the Weyl orbit `W λ` of a weight `λ` of a root pairing over a linearly ordered
-field. When the Weyl group is finite, no two distinct weights of `W λ` lie in the same ray, so a
-vector in `W λ` is determined by its direction. Adding a weight `χ` fixed by the Weyl group maps
-`W λ` into `W (λ + χ)`, since `w λ + χ = w (λ + χ)`.
+Two facts about the Weyl orbit $`W \lambda` of a weight $`\lambda` of a root pairing over a linearly
+ordered field. When the Weyl group is finite, no two distinct weights of $`W \lambda` lie in the
+same ray, so a vector in $`W \lambda` is determined by its direction. Adding a weight $`\chi` fixed
+by the Weyl group maps $`W \lambda` into $`W (\lambda + \chi)`, since
+$`w \lambda + \chi = w (\lambda + \chi)`.
 
-These are the hypotheses under which a path with velocities in `W λ` has a unique distinguished
-presentation, and its central shift by `χ` has velocities in `W (λ + χ)`; see
-`TauCeti/RepresentationTheory/LSPath/Distinguished.lean`.
+These are the hypotheses under which a path with velocities in $`W \lambda` has a unique
+distinguished presentation, and its central shift by $`\chi` has velocities in
+$`W (\lambda + \chi)`; see {module -checked}`TauCeti.RepresentationTheory.LSPath.Distinguished`.
 
-Each Weyl orbit is stable under root reflections. For a root pairing over `ℤ`, an additive map
-`f` from the weight lattice to a vector space carries
-the reflection `s_i` in the root `αᵢ` to the reflection in `f αᵢ` along a linear form agreeing
-with the coroot `αᵢ^∨`, so the image `f (W λ)` is stable under the latter. This is the hypothesis
-under which the root operators preserve paths with velocities in `f (W λ)`; see
-`TauCeti/RepresentationTheory/LSPath/OrbitStable.lean`. When `f` admits a compatible family of
-simple-coroot forms, it is automatically injective on each Weyl orbit and separates distinct orbit
-points by rays.
+Each Weyl orbit is stable under root reflections. For a root pairing over $`\mathbb{Z}`, an additive
+map $`f` from the weight lattice to a vector space carries the reflection $`s_i` in the root
+$`\alpha_i` to the reflection in $`f \alpha_i` along a linear form agreeing with the coroot
+$`\alpha_i^\vee`, so the image $`f (W \lambda)` is stable under the latter. This is the hypothesis
+under which the root operators preserve paths with velocities in $`f (W \lambda)`; see
+{module -checked}`TauCeti.RepresentationTheory.LSPath.OrbitStable`. When $`f` admits a compatible
+family of simple-coroot forms, it is automatically injective on each Weyl orbit and separates
+distinct orbit points by rays.
 
 ## Main results
 
-* `RootPairing.pairwise_not_sameRay_orbit_weylGroup`: when the Weyl group is finite, no two
+* {forward}`RootPairing.pairwise_not_sameRay_orbit_weylGroup`: when the Weyl group is finite, no two
   distinct weights of a Weyl orbit lie in the same ray.
-* `RootPairing.mapsTo_add_orbit_weylGroup`: adding a Weyl-invariant weight `χ` maps `W λ` into
-  `W (λ + χ)`.
-* `RootPairing.mapsTo_preReflection_image_orbit_weylGroup`: the image `f (W λ)` of a Weyl orbit
-  in a vector space is stable under the reflection in an image root `f αᵢ`, along a linear form
-  agreeing with the coroot `αᵢ^∨`.
-* `RootPairing.injOn_orbit_of_compatible`: an additive map from the weight lattice equipped with
-  compatible simple-coroot forms is injective on each Weyl orbit.
-* `RootPairing.pairwise_not_sameRay_image_orbit_of_compatible`: no two distinct points in the
-  image of a Weyl orbit under a compatible realization lie on the same ray.
+* {forward}`RootPairing.mapsTo_add_orbit_weylGroup`: adding a Weyl-invariant weight $`\chi` maps
+  $`W \lambda` into $`W (\lambda + \chi)`.
+* {forward}`RootPairing.mapsTo_preReflection_image_orbit_weylGroup`: the image $`f (W \lambda)` of a
+  Weyl orbit in a vector space is stable under the reflection in an image root $`f \alpha_i`, along
+  a linear form agreeing with the coroot $`\alpha_i^\vee`.
+* {forward}`RootPairing.injOn_orbit_of_compatible`: an additive map from the weight lattice equipped
+  with compatible simple-coroot forms is injective on each Weyl orbit.
+* {forward}`RootPairing.pairwise_not_sameRay_image_orbit_of_compatible`: no two distinct points in
+  the image of a Weyl orbit under a compatible realization lie on the same ray.
 -/
 
 public section
@@ -57,16 +61,17 @@ section Field
 variable {ι 𝕜 V N : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V]
   [Module 𝕜 V] [AddCommGroup N] [Module 𝕜 N] (P : RootPairing ι 𝕜 V N)
 
-/-- When the Weyl group is finite, no two distinct weights of a Weyl orbit lie in the same ray.
-So a path with velocities in `W λ` has at most one distinguished presentation for `W λ`. -/
+/-- When the Weyl group is finite, no two distinct weights of a Weyl orbit lie in the same ray. So a
+path with velocities in $`W \lambda` has at most one distinguished presentation for $`W \lambda`. -/
 theorem pairwise_not_sameRay_orbit_weylGroup [Finite P.weylGroup] (lam : V) :
     (MulAction.orbit P.weylGroup lam).Pairwise fun u v ↦ ¬ SameRay 𝕜 u v :=
   fun _ hu _ hv huv h ↦ huv (h.eq_of_mem_orbit hu hv (Set.finite_range _))
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- Adding a weight `χ` fixed by the Weyl group maps the Weyl orbit `W λ` to `W (λ + χ)`, since
-`w λ + χ = w (λ + χ)`. So the central shift by `χ` transports paths with velocities in `W λ` to
-paths with velocities in `W (λ + χ)`. -/
+/-- Adding a weight {lean}`χ` fixed by the Weyl group maps the Weyl orbit $`W \lambda` to
+$`W (\lambda + \chi)`, since $`w \lambda + \chi = w (\lambda + \chi)`. So the central shift by
+{lean}`χ` transports paths with velocities in $`W \lambda` to paths with velocities in
+$`W (\lambda + \chi)`. -/
 theorem mapsTo_add_orbit_weylGroup {χ : V} (hχ : ∀ w : P.weylGroup, w • χ = χ) (lam : V) :
     Set.MapsTo (· + χ) (MulAction.orbit P.weylGroup lam)
       (MulAction.orbit P.weylGroup (lam + χ)) := by
@@ -95,17 +100,17 @@ section Realization
 variable {ι M N 𝕜 V : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι ℤ M N)
   [Field 𝕜] [AddCommGroup V] [Module 𝕜 V] {f : M →+ V}
 
-/-- An additive map `f` from the weight lattice intertwines the reflection `s_i` in the root `αᵢ`
-with the reflection in the image root `f αᵢ` along a linear form `F` agreeing with the coroot
-`αᵢ^∨` on the weight lattice. -/
+/-- An additive map {lean}`f` from the weight lattice intertwines the reflection $`s_i` in the root
+$`\alpha_i` with the reflection in the image root $`f \alpha_i` along a linear form {lean}`F`
+agreeing with the coroot $`\alpha_i^\vee` on the weight lattice. -/
 theorem map_reflection_eq_preReflection (i : ι) {F : Module.Dual 𝕜 V}
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜)) (m : M) :
     f (P.reflection i m) = Module.preReflection (f (P.root i)) F (f m) := by
   simp [P.reflection_apply, Module.preReflection_apply, hF, Int.cast_smul_eq_zsmul]
 
-/-- The image `f (W λ)` of a Weyl orbit under an additive map `f` from the weight lattice is
-stable under the reflection in the image root `f αᵢ` along a linear form `F` agreeing with the
-coroot `αᵢ^∨` on the weight lattice. -/
+/-- The image $`f (W \lambda)` of a Weyl orbit under an additive map {lean}`f` from the weight
+lattice is stable under the reflection in the image root $`f \alpha_i` along a linear form {lean}`F`
+agreeing with the coroot $`\alpha_i^\vee` on the weight lattice. -/
 theorem mapsTo_preReflection_image_orbit_weylGroup (i : ι) {F : Module.Dual 𝕜 V}
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜)) (lam : M) :
     Set.MapsTo (Module.preReflection (f (P.root i)) F) (f '' MulAction.orbit P.weylGroup lam)
@@ -133,8 +138,8 @@ theorem injOn_orbit_of_compatible (b : P.Base) [Finite ι] [CharZero 𝕜]
   exact sub_eq_zero.mp <| P.eq_zero_of_mem_rootSpan_of_forall_coroot'_eq_zero hroot
     (P.coroot'_eq_zero_of_forall_mem_support b hzero)
 
-/-- In any compatible realization `(𝕜, V, f, F)`, no two distinct points of a realized Weyl orbit
-lie on the same ray. -/
+/-- In any compatible realization $`(\mathbb{k}, V, f, F)`, no two distinct points of a realized
+Weyl orbit lie on the same ray. -/
 theorem pairwise_not_sameRay_image_orbit_of_compatible (b : P.Base) [Finite ι]
     [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {F : b.support → Module.Dual 𝕜 V}
     (hF : ∀ (i : b.support) (x : M), F i (f x) = (P.coroot' i x : 𝕜)) (lam : M) :

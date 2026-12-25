@@ -9,33 +9,37 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.G2.ShortPair
 import TauCeti.LinearAlgebra.RootSystem.Finite.DoubleChain
 import TauCeti.LinearAlgebra.RootSystem.Finite.G2.RootString
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native G₂ short-pair Chevalley relation
 
-For short roots `α`, `β` whose sum `γ = α + β` is short, the other roots in their positive
-cone are `δ = 2α + β` and `ε = α + 2β`. This file derives the three-factor Chevalley relation
-from the pinned root datum and its integer structure constants, on any Kostant-stable lattice
-and over every commutative value ring. The hypotheses are that `γ`, `δ` and `ε` are roots; the
-lengths are not assumed. The roots need not be positive in the pinned base.
+For short roots $`\alpha`, $`\beta` whose sum $`\gamma = \alpha + \beta` is short, the other roots
+in their positive cone are $`\delta = 2\alpha + \beta` and $`\varepsilon = \alpha + 2\beta`. This
+file derives the three-factor Chevalley relation from the pinned root datum and its integer
+structure constants, on any Kostant-stable lattice and over every commutative value ring. The
+hypotheses are that $`\gamma`, $`\delta` and $`\varepsilon` are roots; the lengths are not assumed.
+The roots need not be positive in the pinned base.
 
-The integral coefficients are `c = N_{α,β}/2`, `d = c (N_{α,γ}/3)` and
-`a = c (N_{γ,β}/3)`. The divisions take place in ℤ before scalar extension. In the product
-relation the three parameters are `2cuv`, `3du²v` and `3auv²` after the initial `x_β(v)`;
-in the element commutator they are `2cuv`, `3du²v` and `-3auv²`. Moving the initial `x_β(v)`
-past `x_γ(2cuv)` accounts for this last sign.
+The integral coefficients are $`c = N_{\alpha,\beta}/2`, $`d = c (N_{\alpha,\gamma}/3)` and
+$`a = c (N_{\gamma,\beta}/3)`. The divisions take place in ℤ before scalar extension. In the product
+relation the three parameters are $`2cuv`, $`3du^2v` and $`3auv^2` after the initial
+$`x_{\beta}(v)`; in the element commutator they are $`2cuv`, $`3du^2v` and $`-3auv^2`. Moving the
+initial $`x_{\beta}(v)` past $`x_{\gamma}(2cuv)` accounts for this last sign.
 
 ## Main results
 
-* `TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_g2_short_pair`: the product relation.
-* `TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_g2_short_pair`: the ordered
-  element-commutator formula.
+* {forward}`TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_g2_short_pair`: the product relation.
+* {forward}`TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_g2_short_pair`: the
+  ordered element-commutator formula.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -128,11 +132,11 @@ variable (hnil : ∀ r, IsNilpotent
 -- Match the tensor-product module to the algebra structure stored by the value ring.
 attribute [local instance high] Algebra.toModule
 
-/-- The three-factor product relation for any G₂ roots `i`, `j` such that `i+j`, `2i+j` and
-`i+2j` are roots (equivalently, short roots with short sum), on every Kostant-stable lattice
-over every commutative value ring. The representation is assumed to act nilpotently on the
-generators `(G2.lieBasis ht).rootGenerator` (the hypothesis `hnil`); nilpotence of the operators of
-all root vectors, and all bracket relations, are derived. -/
+/-- The three-factor product relation for any G₂ roots {lean}`i`, {lean}`j` such that $`i+j`,
+$`2i+j` and $`i+2j` are roots (equivalently, short roots with short sum), on every Kostant-stable
+lattice over every commutative value ring. The representation is assumed to act nilpotently on the
+generators {lean}`(G2.lieBasis ht).rootGenerator` (the hypothesis {lean}`hnil`); nilpotence of the
+operators of all root vectors, and all bracket relations, are derived. -/
 theorem chevalleyRootSubgroup_mul_of_g2_short_pair
     (hij : (G2.simplyConnectedRootDatum ht).root k =
       (G2.simplyConnectedRootDatum ht).root i + (G2.simplyConnectedRootDatum ht).root j)
@@ -166,10 +170,10 @@ theorem chevalleyRootSubgroup_mul_of_g2_short_pair
     (dividedPower_chevalleySystem_smul_mem ρ M hM hnil l)
     (dividedPower_chevalleySystem_smul_mem ρ M hM hnil m) u v
 
-/-- The Chevalley element-commutator formula for any G₂ roots `i`, `j` such that `i+j`, `2i+j` and
-`i+2j` are roots (equivalently, short roots with short sum).
-The factors occur at `i+j`, `2i+j`, `i+2j`, in increasing total degree. The last coefficient
-has the opposite sign from the product relation with an initial `x_j(v)`. -/
+/-- The Chevalley element-commutator formula for any G₂ roots {lean}`i`, {lean}`j` such that $`i+j`,
+$`2i+j` and $`i+2j` are roots (equivalently, short roots with short sum). The factors occur at
+$`i+j`, $`2i+j`, $`i+2j`, in increasing total degree. The last coefficient has the opposite sign
+from the product relation with an initial $`x_j(v)`. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_g2_short_pair
     (hij : (G2.simplyConnectedRootDatum ht).root k =
       (G2.simplyConnectedRootDatum ht).root i + (G2.simplyConnectedRootDatum ht).root j)

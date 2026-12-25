@@ -11,6 +11,9 @@ public import TauCeti.LinearAlgebra.RootSystem.HomInvariance
 import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 import TauCeti.LinearAlgebra.RootSystem.Flip
 import TauCeti.LinearAlgebra.RootSystem.RootSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation actions of Weyl groups
@@ -28,83 +31,92 @@ permutes the root functionals, and permutes the coroots compatibly, preserving t
 
 ## Main results
 
-* `RootPairing.Equiv.weightHom_apply_eq_smul` says that an automorphism of a root pairing acts on
-  the weight space by its weight map.
-* `RootPairing.Equiv.indexHom_injective` says that an automorphism of a root system is
+* {forward}`RootPairing.Equiv.weightHom_apply_eq_smul` says that an automorphism of a root pairing
+  acts on the weight space by its weight map.
+* {forward}`RootPairing.Equiv.indexHom_injective` says that an automorphism of a root system is
   determined by its permutation of the roots.
-* `RootPairing.Equiv.indexHom_injective_of_corootSpan_eq_top` gives the same faithfulness
+* {forward}`RootPairing.Equiv.indexHom_injective_of_corootSpan_eq_top` gives the same faithfulness
   when the coroots span, in particular for simply connected integral root data.
-* `RootPairing.weylGroupToPerm_injective_of_corootSpan_eq_top` deduces that the Weyl group then
-  acts faithfully on the root indices.
-* `RootPairing.weylGroup_smul_eq_self_of_mem_corootKer` says the Weyl group fixes `P.corootKer`
-  pointwise.
-* `RootPairing.reflectionPerm_reflectionPerm_self` says negating a root index twice gives it back.
-* `RootPairing.coroot'_reflection_self` says a reflection reverses the sign of its own
+* {forward}`RootPairing.weylGroupToPerm_injective_of_corootSpan_eq_top` deduces that the Weyl group
+  then acts faithfully on the root indices.
+* {forward}`RootPairing.weylGroup_smul_eq_self_of_mem_corootKer` says the Weyl group fixes
+  {name}`RootPairing.corootKer` of $`P` pointwise.
+* {forward}`RootPairing.reflectionPerm_reflectionPerm_self` says negating a root index twice gives
+  it back.
+* {forward}`RootPairing.coroot'_reflection_self` says a reflection reverses the sign of its own
   coroot functional.
-* `RootPairing.coroot'_smul` and `RootPairing.coroot'_weylGroupToPerm_smul` say an
+* {forward}`RootPairing.coroot'_smul` and {forward}`RootPairing.coroot'_weylGroupToPerm_smul` say an
   automorphism, and in particular a Weyl-group element, carries the coroot functional of a root to
-  the coroot functional of its image; `RootPairing.sum_coroot'_sq_smul` deduces that the sum of
-  squares of all coroot pairings is Weyl-invariant.
-* `RootPairing.weylGroupToPerm_ofIdx_apply` evaluates the action of a simple reflection.
-* `RootPairing.weylGroupToPerm_neg`, `RootPairing.weylGroupToPerm_reflectionPerm_self`, and
-  `RootPairing.reflectionPerm_reflectionPerm_self_right` say the action commutes with root
-  negation, and `RootPairing.root_weylGroupToPerm_mul_ofIdx_self` says `w sⱼ` sends `αⱼ` to
-  `-(w αⱼ)`.
-* `RootPairing.sub_mul_ofIdx_smul` says appending a simple reflection `sᵢ` to `w` changes
-  `x - w x` by `⟨x, αᵢ^∨⟩ · w αᵢ`.
-* `RootPairing.range_weylGroupToPerm_induction` is induction on the permutations of the roots
-  induced by the Weyl group, and `RootPairing.two_nsmul_sum_range_weylGroupToPerm_eq_zero` says the
-  sum over them of a family changing sign with the roots is annihilated by two.
-* `RootPairing.reflection_indexNeg_neg` says the reflection in `-β` is the reflection in `β`.
-* `RootPairing.root_weylGroupToPerm_eq_add` says the action preserves decompositions of roots as
-  sums of two roots.
-* `RootPairing.weylGroup.mk_reflection_eq_ofIdx` identifies the Weyl-group subtype element
-  constructed from `Equiv.reflection P i` with `weylGroup.ofIdx P i`.
-* `RootPairing.weylGroup.ofIdx_mul_self` says a simple reflection is an involution, and
-  `RootPairing.weylGroup.mul_ofIdx_mul_ofIdx_cancel_right` says `w sᵢ sᵢ = w`.
-* `RootPairing.weylGroup.ofIdx_ne_one` says a simple reflection is not the identity over a
-  ring with no zero divisors in which `2 ≠ 0`.
-* `RootPairing.weylGroup.smul_sub_mem_rootSpan` says every Weyl-group element moves each weight by
-  an element of the root span.
-* `RootPairing.weylGroup.toLinearMap_smul_apply_of_mem_corootKer_flip` says the Weyl group
+  the coroot functional of its image; {forward}`RootPairing.sum_coroot'_sq_smul` deduces that the
+  sum of squares of all coroot pairings is Weyl-invariant.
+* {forward}`RootPairing.weylGroupToPerm_ofIdx_apply` evaluates the action of a simple reflection.
+* {forward}`RootPairing.weylGroupToPerm_neg`,
+  {forward}`RootPairing.weylGroupToPerm_reflectionPerm_self`, and
+  {forward}`RootPairing.reflectionPerm_reflectionPerm_self_right` say the action commutes with root
+  negation, and {forward}`RootPairing.root_weylGroupToPerm_mul_ofIdx_self` says $`w s_j` sends
+  $`\alpha_j` to $`-(w \alpha_j)`.
+* {forward}`RootPairing.sub_mul_ofIdx_smul` says appending a simple reflection $`s_i` to $`w`
+  changes $`x - w x` by $`\langle x, \alpha_i^\vee \rangle \cdot w \alpha_i`.
+* {forward}`RootPairing.range_weylGroupToPerm_induction` is induction on the permutations of the
+  roots induced by the Weyl group, and
+  {forward}`RootPairing.two_nsmul_sum_range_weylGroupToPerm_eq_zero` says the sum over them of a
+  family changing sign with the roots is annihilated by two.
+* {forward}`RootPairing.reflection_indexNeg_neg` says the reflection in $`-\beta` is the reflection
+  in $`\beta`.
+* {forward}`RootPairing.root_weylGroupToPerm_eq_add` says the action preserves decompositions of
+  roots as sums of two roots.
+* {forward}`RootPairing.weylGroup.mk_reflection_eq_ofIdx` identifies the Weyl-group subtype element
+  constructed from {name}`RootPairing.Equiv.reflection` applied to $`P` and $`i` with
+  {name}`RootPairing.weylGroup.ofIdx` applied to $`P` and $`i`.
+* {forward}`RootPairing.weylGroup.ofIdx_mul_self` says a simple reflection is an involution, and
+  {forward}`RootPairing.weylGroup.mul_ofIdx_mul_ofIdx_cancel_right` says $`w s_i s_i = w`.
+* {forward}`RootPairing.weylGroup.ofIdx_ne_one` says a simple reflection is not the identity over a
+  ring with no zero divisors in which $`2 \ne 0`.
+* {forward}`RootPairing.weylGroup.smul_sub_mem_rootSpan` says every Weyl-group element moves each
+  weight by an element of the root span.
+* {forward}`RootPairing.weylGroup.toLinearMap_smul_apply_of_mem_corootKer_flip` says the Weyl group
   preserves the pairing with a coweight killed by every root.
-* `RootPairing.weylGroup.smul_mem_iff_of_forall_mapsTo` says a set of weights mapped into itself
-  by every reflection is stable under the Weyl group.
-* `RootPairing.weylGroup.eq_one_of_smul_eq_self` says a Weyl-group element acting trivially
+* {forward}`RootPairing.weylGroup.smul_mem_iff_of_forall_mapsTo` says a set of weights mapped into
+  itself by every reflection is stable under the Weyl group.
+* {forward}`RootPairing.weylGroup.eq_one_of_smul_eq_self` says a Weyl-group element acting trivially
   on the weight space is the identity.
-* `RootPairing.weylGroup.ext` says two Weyl-group elements agreeing on the weight space are
+* {forward}`RootPairing.weylGroup.ext` says two Weyl-group elements agreeing on the weight space are
   equal.
-* `RootPairing.weylGroupRootRep_apply`, `RootPairing.weylGroupRootRep_ofIdx_apply`,
-  `RootPairing.weylGroupRootRep_injective`, and `RootPairing.ker_weylGroupRootRep` identify the
-  action of `P.weylGroupRootRep` with scalar multiplication and record its faithfulness.
-* `RootPairing.weylGroupCorootRep_apply` identifies the action of `P.weylGroupCorootRep` with
-  scalar multiplication.
-* `RootPairing.weylGroup.eq_one_of_forall_smul_root_eq` says a Weyl-group element fixing every root
-  of a finite anisotropic root pairing over a domain is the identity, whether or not the roots
-  span.
-* `RootPairing.weylGroup.ofIdx_weylGroupToPerm_eq_conj` says that conjugating a simple
+* {forward}`RootPairing.weylGroupRootRep_apply`,
+  {forward}`RootPairing.weylGroupRootRep_ofIdx_apply`,
+  {forward}`RootPairing.weylGroupRootRep_injective`, and {forward}`RootPairing.ker_weylGroupRootRep`
+  identify the action of {name}`RootPairing.weylGroupRootRep` with scalar multiplication and record
+  its faithfulness.
+* {forward}`RootPairing.weylGroupCorootRep_apply` identifies the action of
+  {name}`RootPairing.weylGroupCorootRep` with scalar multiplication.
+* {forward}`RootPairing.weylGroup.eq_one_of_forall_smul_root_eq` says a Weyl-group element fixing
+  every root of a finite anisotropic root pairing over a domain is the identity, whether or not the
+  roots span.
+* {forward}`RootPairing.weylGroup.ofIdx_weylGroupToPerm_eq_conj` says that conjugating a simple
   reflection by a Weyl-group element gives the reflection in the image root index.
-* `RootPairing.reflection_weylGroupToPerm_smul` says the reflection in the image `w β` of a root
-  index sends `w x` to `w (s_β x)`.
-* `RootPairing.weylGroup.commute_ofIdx_of_isOrthogonal` says orthogonal roots have
+* {forward}`RootPairing.reflection_weylGroupToPerm_smul` says the reflection in the image $`w \beta`
+  of a root index sends $`w x` to $`w (s_\beta x)`.
+* {forward}`RootPairing.weylGroup.commute_ofIdx_of_isOrthogonal` says orthogonal roots have
   commuting reflections.
-* `RootPairing.weylGroupCorootRep_equivOp_apply` evaluates the coroot representation
-  `RootPairing.weylGroupCorootRep` on `Subgroup.equivOp _ w` as `(w : P.Aut).coweightEquiv`.
-* `RootPairing.weylGroup.ofIdx_reflectionPerm_self` and `RootPairing.weylGroup.ofIdx_neg` say
-  negating a root index does not change the associated Weyl-group reflection.
-* `RootPairing.exists_flip_weylGroup_smul_eq_coweightEquiv` realizes each coweight action of the
-  Weyl group as a weight action of the flipped Weyl group.
-* `RootPairing.mem_corootSpan_of_mem_closure_range_coreflection` and
-  `RootPairing.exists_root'_apply_eq_of_mem_closure_range_coreflection` say an element of the
-  group generated by the coreflections preserves the coroot lattice and permutes the root
+* {forward}`RootPairing.weylGroupCorootRep_equivOp_apply` evaluates the coroot representation
+  {name}`RootPairing.weylGroupCorootRep` on the image of $`w` under {name}`Subgroup.equivOp` as
+  the coweight map {name}`RootPairing.Equiv.coweightEquiv` of $`w` viewed as an automorphism.
+* {forward}`RootPairing.weylGroup.ofIdx_reflectionPerm_self` and
+  {forward}`RootPairing.weylGroup.ofIdx_neg` say negating a root index does not change the
+  associated Weyl-group reflection.
+* {forward}`RootPairing.exists_flip_weylGroup_smul_eq_coweightEquiv` realizes each coweight action
+  of the Weyl group as a weight action of the flipped Weyl group.
+* {forward}`RootPairing.mem_corootSpan_of_mem_closure_range_coreflection` and
+  {forward}`RootPairing.exists_root'_apply_eq_of_mem_closure_range_coreflection` say an element of
+  the group generated by the coreflections preserves the coroot lattice and permutes the root
   functionals.
-* `RootPairing.exists_root'_apply_eq_and_apply_coroot_eq_of_mem_closure_range_coreflection`,
-  `RootPairing.apply_coroot_eq_of_root'_apply_eq` and `RootPairing.pairing_eq_of_root'_apply_eq`
-  say such an element permutes the coroots along its action on the root functionals, and so
-  preserves the pairing of roots and coroots.
-* `RootPairing.finite_aut` proves that the automorphism group of a finite root system is
-  finite, and `RootPairing.finite_subgroup_aut` deduces the same for every subgroup of it.
-* `RootPairing.finite_weylGroup` is the resulting finiteness theorem for the Weyl group.
+* {forward}`RootPairing.exists_root'_apply_eq_and_apply_coroot_eq_of_mem_closure_range_coreflection`,
+  {forward}`RootPairing.apply_coroot_eq_of_root'_apply_eq` and
+  {forward}`RootPairing.pairing_eq_of_root'_apply_eq` say such an element permutes the coroots along
+  its action on the root functionals, and so preserves the pairing of roots and coroots.
+* {forward}`RootPairing.finite_aut` proves that the automorphism group of a finite root system is
+  finite, and {forward}`RootPairing.finite_subgroup_aut` deduces the same for every subgroup of it.
+* {forward}`RootPairing.finite_weylGroup` is the resulting finiteness theorem for the Weyl group.
 -/
 
 public section
@@ -120,8 +132,8 @@ section RootSystem
 variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N)
 
-/-- The action of an automorphism `g` of a root pairing on the weight space is application of its
-weight map `RootPairing.Equiv.weightHom P g`; this is how Mathlib defines the action. -/
+/-- The action of an automorphism {lean}`g` of a root pairing on the weight space is application of
+its weight map {lean}`RootPairing.Equiv.weightHom P g`; this is how Mathlib defines the action. -/
 theorem Equiv.weightHom_apply_eq_smul (g : P.Aut) (x : M) : Equiv.weightHom P g x = g • x :=
   rfl
 
@@ -168,8 +180,9 @@ end
 
 section
 
-/-- Negating a root index twice gives it back: the root of index `P.reflectionPerm j j` for
-`j = P.reflectionPerm i i` is `-(-P.root i) = P.root i`. -/
+/-- Negating a root index twice gives it back: the root of index {name}`RootPairing.reflectionPerm`
+of $`P` applied to $`j` and $`j` for $`j =` {lean}`P.reflectionPerm i i` is
+{lean}`-(-P.root i) = P.root i`. -/
 @[simp]
 theorem reflectionPerm_reflectionPerm_self (i : ι) :
     P.reflectionPerm (P.reflectionPerm i i) (P.reflectionPerm i i) = i :=
@@ -203,8 +216,8 @@ lemma coroot'_smul (g : P.Aut) (i : ι) (x : M) :
   change P.coroot' i (g.weightMap x) = _
   simpa using g.toHom.coroot'_weightMap (g.indexEquiv.symm i) x
 
-/-- **A Weyl-group element matches the coroot functional of a root with the coroot functional of
-its image.** -/
+/-- *A Weyl-group element matches the coroot functional of a root with the coroot functional of
+its image.* -/
 @[grind =]
 lemma coroot'_weylGroupToPerm_smul (w : P.weylGroup) (i : ι) (x : M) :
     P.coroot' (P.weylGroupToPerm w i) (w • x) = P.coroot' i x := by
@@ -213,7 +226,7 @@ lemma coroot'_weylGroupToPerm_smul (w : P.weylGroup) (i : ι) (x : M) :
   exact h
 
 variable {P} in
-/-- The Weyl group fixes `P.corootKer` pointwise. -/
+/-- The Weyl group fixes {lean}`P.corootKer` pointwise. -/
 theorem weylGroup_smul_eq_self_of_mem_corootKer {x : M} (hx : x ∈ P.corootKer)
     (w : P.weylGroup) : w • x = x := by
   obtain ⟨g, hg⟩ := w
@@ -225,7 +238,7 @@ theorem weylGroup_smul_eq_self_of_mem_corootKer {x : M} (hx : x ∈ P.corootKer)
     rw [Subgroup.mk_smul] at h₁ h₂ ⊢
     rw [mul_smul, h₂, h₁]
 
-/-- **The sum of squares of all coroot pairings at a weight is invariant under the Weyl group.** -/
+/-- *The sum of squares of all coroot pairings at a weight is invariant under the Weyl group.* -/
 theorem sum_coroot'_sq_smul {𝕜 : Type*} [Fintype ι] [CommSemiring 𝕜] [Algebra R 𝕜]
     (w : P.weylGroup) (lam : M) :
     ∑ j : ι, (algebraMap R 𝕜 (P.coroot' j (w • lam))) ^ 2 =
@@ -257,7 +270,7 @@ theorem weylGroupToPerm_injective
   (Equiv.indexHom_injective P).comp Subtype.val_injective
 
 /-- The Weyl-group permutation is the root-index equivalence of the underlying automorphism.
-Use this explicitly: `MonoidHom.domRestrict_apply` already simplifies its left-hand side. -/
+Use this explicitly: {name}`MonoidHom.domRestrict_apply` already simplifies its left-hand side. -/
 lemma weylGroupToPerm_apply (w : P.weylGroup) (i : ι) :
     P.weylGroupToPerm w i = (w : P.Aut).indexEquiv i :=
   rfl
@@ -293,21 +306,21 @@ lemma weylGroupToPerm_neg (w : P.weylGroup) (j : ι) :
     P.weylGroupToPerm w (-j) = -(P.weylGroupToPerm w j) :=
   by simp [indexNeg_neg]
 
-/-- The Weyl-group action on root indices commutes with self-reflection `s_j(j) = -j`. -/
+/-- The Weyl-group action on root indices commutes with self-reflection $`s_j(j) = -j`. -/
 lemma weylGroupToPerm_reflectionPerm_self (w : P.weylGroup) (j : ι) :
     P.weylGroupToPerm w (P.reflectionPerm j j) =
       P.reflectionPerm (P.weylGroupToPerm w j) (P.weylGroupToPerm w j) := by
   let := P.indexNeg
   simpa only [← P.indexNeg_neg] using P.weylGroupToPerm_neg w j
 
-/-- The element `w sⱼ` sends the root `αⱼ` to `-(w αⱼ)`. -/
+/-- The element $`w s_j` sends the root $`\alpha_j` to $`-(w \alpha_j)`. -/
 lemma root_weylGroupToPerm_mul_ofIdx_self (w : P.weylGroup) (j : ι) :
     P.root (P.weylGroupToPerm (w * weylGroup.ofIdx P j) j) = -P.root (P.weylGroupToPerm w j) := by
   rw [weylGroupToPerm_mul_ofIdx_apply, weylGroupToPerm_reflectionPerm_self, root_reflectionPerm,
     reflection_apply_self]
 
-/-- **Appending a simple reflection moves a weight along a root**:
-`x - w sᵢ x = (x - w x) + ⟨x, αᵢ^∨⟩ · w αᵢ`. -/
+/-- *Appending a simple reflection moves a weight along a root*:
+$`x - w s_i x = (x - w x) + \langle x, \alpha_i^\vee \rangle \cdot w \alpha_i`. -/
 lemma sub_mul_ofIdx_smul (w : P.weylGroup) (i : ι) (x : M) :
     x - (w * weylGroup.ofIdx P i) • x =
       (x - w • x) + P.coroot' i x • P.root (P.weylGroupToPerm w i) := by
@@ -342,7 +355,7 @@ theorem range_weylGroupToPerm_induction
 
 /-- The sum of a family which changes sign with the roots, over the permutations of the roots
 induced by the Weyl group, is annihilated by two. The sum itself can be nonzero when a reflection
-permutes the roots trivially, as for the zero root and coroot over `ZMod 2`. -/
+permutes the roots trivially, as for the zero root and coroot over {lean}`ZMod 2`. -/
 theorem two_nsmul_sum_range_weylGroupToPerm_eq_zero [Fintype P.weylGroupToPerm.range]
     {V : Type*} [AddCommGroup V] {v : ι → V}
     (hv : ∀ i, v (P.reflectionPerm i i) = -v i) (i : ι) :
@@ -358,8 +371,8 @@ theorem two_nsmul_sum_range_weylGroupToPerm_eq_zero [Fintype P.weylGroupToPerm.r
       subst hw
       rw [Subgroup.coe_mul, Equiv.Perm.mul_apply, weylGroupToPerm_reflectionPerm_self, hv]
 
-/-- Reflecting a root's negative in `i` equals negating its `i`-reflection:
-`s_i(-j) = -s_i(j)`. -/
+/-- Reflecting a root's negative in {lean}`i` equals negating its {lean}`i`-reflection:
+$`s_i(-j) = -s_i(j)`. -/
 lemma reflectionPerm_reflectionPerm_self_right (i j : ι) :
     P.reflectionPerm i (P.reflectionPerm j j) =
       P.reflectionPerm (P.reflectionPerm i j) (P.reflectionPerm i j) := by
@@ -367,7 +380,8 @@ lemma reflectionPerm_reflectionPerm_self_right (i j : ι) :
     P.weylGroupToPerm_reflectionPerm_self (weylGroup.ofIdx P i) j
 
 variable {P} in
-/-- The reflection in the negative `-β = s_β β` of a root is the reflection in `β`. -/
+/-- The reflection in the negative $`-\beta = s_{\beta} \beta` of a root is the reflection in
+{lean}`β`. -/
 theorem reflection_indexNeg_neg (β : ι) :
     letI := P.indexNeg
     P.reflection (-β) = P.reflection β := by
@@ -393,8 +407,8 @@ lemma weylGroup.coe_ofIdx (i : ι) :
       Equiv.reflection P i :=
   rfl
 
-/-- The Weyl-group subtype element constructed from `Equiv.reflection P i` equals
-`weylGroup.ofIdx P i`. -/
+/-- The Weyl-group subtype element constructed from {lean}`Equiv.reflection P i` equals
+{lean}`weylGroup.ofIdx P i`. -/
 @[simp]
 lemma weylGroup.mk_reflection_eq_ofIdx (i : ι) {h : Equiv.reflection P i ∈ P.weylGroup} :
     (⟨Equiv.reflection P i, h⟩ : P.weylGroup) = weylGroup.ofIdx P i :=
@@ -412,14 +426,14 @@ lemma weylGroup.ofIdx_mul_self (i : ι) :
     weylGroup.ofIdx P i * weylGroup.ofIdx P i = 1 := by
   rw [mul_eq_one_iff_eq_inv, weylGroup.ofIdx_inv_eq]
 
-/-- Multiplying `w` on the right by a simple reflection twice gives back `w`. -/
+/-- Multiplying {lean}`w` on the right by a simple reflection twice gives back {lean}`w`. -/
 @[simp]
 lemma weylGroup.mul_ofIdx_mul_ofIdx_cancel_right (w : P.weylGroup) (i : ι) :
     w * weylGroup.ofIdx P i * weylGroup.ofIdx P i = w := by
   rw [mul_assoc, weylGroup.ofIdx_mul_self, mul_one]
 
-/-- **A simple reflection is not the identity** over a ring with no zero divisors in which
-`2 ≠ 0`. -/
+/-- *A simple reflection is not the identity* over a ring with no zero divisors in which
+$`2 \ne 0`. -/
 theorem weylGroup.ofIdx_ne_one [NoZeroDivisors R] [NeZero (2 : R)] (i : ι) :
     weylGroup.ofIdx P i ≠ 1 := by
   intro h
@@ -448,8 +462,8 @@ theorem weylGroup.smul_sub_mem_rootSpan (w : P.weylGroup) (x : M) :
     exact add_mem (iha _) (ihb x)
 
 variable {P} in
-/-- **The Weyl group preserves the pairing with a coweight killed by every root**: `x` and `w • x`
-pair to the same value with it. -/
+/-- *The Weyl group preserves the pairing with a coweight killed by every root*: {lean}`x` and
+$`w \cdot x` pair to the same value with it. -/
 theorem weylGroup.toLinearMap_smul_apply_of_mem_corootKer_flip {z : N}
     (hz : z ∈ P.flip.corootKer) (w : P.weylGroup) (x : M) :
     P.toLinearMap (w • x) z = P.toLinearMap x z := by
@@ -457,9 +471,9 @@ theorem weylGroup.toLinearMap_smul_apply_of_mem_corootKer_flip {z : N}
   exact toLinearMap_apply_eq_zero_of_mem_rootSpan hz (weylGroup.smul_sub_mem_rootSpan w x)
 
 variable {P} in
-/-- **A set of weights stable under the reflections is stable under the Weyl group**: if every
-reflection maps `S` into itself, then a Weyl-group element sends a weight into `S` exactly when
-the weight lies in `S`. -/
+/-- *A set of weights stable under the reflections is stable under the Weyl group*: if every
+reflection maps {lean}`S` into itself, then a Weyl-group element sends a weight into {lean}`S`
+exactly when the weight lies in {lean}`S`. -/
 theorem weylGroup.smul_mem_iff_of_forall_mapsTo {S : Set M}
     (hS : ∀ i, MapsTo (P.reflection i) S S) (w : P.weylGroup) {x : M} :
     w • x ∈ S ↔ x ∈ S := by
@@ -515,15 +529,15 @@ theorem weylGroup.ext
   refine weylGroup.eq_one_of_smul_eq_self fun x ↦ ?_
   rw [mul_smul, h, smul_inv_smul]
 
-/-- The weight-space representation `P.weylGroupRootRep` acts by the Weyl-group scalar
-multiplication on `M`. -/
+/-- The weight-space representation {lean}`P.weylGroupRootRep` acts by the Weyl-group scalar
+multiplication on {lean}`M`. -/
 @[simp]
 theorem weylGroupRootRep_apply (w : P.weylGroup) (x : M) :
     P.weylGroupRootRep w x = w • x :=
   (rfl)
 
-/-- The coroot-space representation `P.weylGroupCorootRep` acts by the scalar multiplication of the
-opposite Weyl group on `N`. -/
+/-- The coroot-space representation {lean}`P.weylGroupCorootRep` acts by the scalar multiplication
+of the opposite Weyl group on {lean}`N`. -/
 @[simp]
 theorem weylGroupCorootRep_apply (w : P.weylGroup.op) (y : N) :
     P.weylGroupCorootRep w y = w • y :=
@@ -533,17 +547,18 @@ theorem weylGroupCorootRep_apply (w : P.weylGroup.op) (y : N) :
 theorem weylGroupRootRep_injective : Function.Injective P.weylGroupRootRep :=
   fun _ _ h ↦ weylGroup.ext fun x ↦ congr($h x)
 
-/-- On the weight space, the Weyl-group generator `weylGroup.ofIdx P i` acts as `P.reflection i`. -/
+/-- On the weight space, the Weyl-group generator {lean}`weylGroup.ofIdx P i` acts as
+{lean}`P.reflection i`. -/
 theorem weylGroupRootRep_ofIdx_apply (i : ι) (x : M) :
     P.weylGroupRootRep (weylGroup.ofIdx P i) x = P.reflection i x :=
   rfl
 
-/-- The kernel of `P.weylGroupRootRep` is trivial. -/
+/-- The kernel of {lean}`P.weylGroupRootRep` is trivial. -/
 @[simp]
 theorem ker_weylGroupRootRep : P.weylGroupRootRep.ker = ⊥ :=
   eq_bot_iff.mpr fun _ hw ↦ P.weylGroupRootRep_injective (by simpa using hw)
 
-/-- **Conjugating a simple reflection transports it along the permutation action**: the reflection
+/-- *Conjugating a simple reflection transports it along the permutation action*: the reflection
 in the image of a root index is the conjugate of the reflection in that root index. -/
 theorem weylGroup.ofIdx_weylGroupToPerm_eq_conj (w : P.weylGroup) (i : ι) :
     weylGroup.ofIdx P (P.weylGroupToPerm w i) =
@@ -564,14 +579,14 @@ theorem weylGroup.ofIdx_weylGroupToPerm_eq_conj (w : P.weylGroup) (i : ι) :
       simp [mul_smul, reflection_apply]
 
 variable {P} in
-/-- **Transporting a reflection by the Weyl group.** The reflection in the image `w β` of a root
-index `β` sends `w x` to `w (s_β x)`. -/
+/-- *Transporting a reflection by the Weyl group.* The reflection in the image $`w \beta` of a root
+index {lean}`β` sends $`w x` to $`w (s_\beta x)`. -/
 theorem reflection_weylGroupToPerm_smul (w : P.weylGroup) (β : ι) (x : M) :
     P.reflection (P.weylGroupToPerm w β) (w • x) = w • P.reflection β x := by
   rw [← Equiv.reflection_smul, ← weylGroup.ofIdx_smul, weylGroup.ofIdx_weylGroupToPerm_eq_conj,
     mul_smul, mul_smul, inv_smul_smul, weylGroup.ofIdx_smul, Equiv.reflection_smul]
 
-/-- **Orthogonal roots have commuting reflections** in the Weyl group. -/
+/-- *Orthogonal roots have commuting reflections* in the Weyl group. -/
 theorem weylGroup.commute_ofIdx_of_isOrthogonal
     {i j : ι} (h : P.IsOrthogonal i j) :
     Commute (weylGroup.ofIdx P i) (weylGroup.ofIdx P j) := by
@@ -596,7 +611,8 @@ theorem weylGroup.ofIdx_neg (i : ι) :
   let := P.indexNeg
   simp [indexNeg_neg]
 
-/-- Every coweight action of `P.weylGroup` is realized as a weight action of `P.flip.weylGroup`. -/
+/-- Every coweight action of {lean}`P.weylGroup` is realized as a weight action of
+{lean}`P.flip.weylGroup`. -/
 theorem exists_flip_weylGroup_smul_eq_coweightEquiv (w : P.weylGroup) :
     ∃ w' : P.flip.weylGroup, ∀ z : N, w' • z = (w : P.Aut).coweightEquiv z := by
   refine ⟨⟨Equiv.autFlip P ((w⁻¹ : P.weylGroup) : P.Aut),
@@ -608,8 +624,8 @@ end
 
 section
 
-/-- Evaluating the coroot representation `P.weylGroupCorootRep` on `Subgroup.equivOp _ w` applies
-the coweight equivalence of `w`. -/
+/-- Evaluating the coroot representation {lean}`P.weylGroupCorootRep` on
+{lean}`Subgroup.equivOp _ w` applies the coweight equivalence of {lean}`w`. -/
 theorem weylGroupCorootRep_equivOp_apply (w : P.weylGroup) (x : N) :
     P.weylGroupCorootRep (Subgroup.equivOp P.weylGroup w) x =
       (w : P.Aut).coweightEquiv x := by
@@ -634,7 +650,8 @@ lemma mem_corootSpan_of_mem_closure_range_coreflection {w : N ≃ₗ[R] N}
   | one => exact hv
   | mul _ w₂ _ _ h₁ h₂ => exact h₁ (h₂ hv)
 
-/-- A coreflection permutes the root functionals: `⟨αⱼ, s_{αᵢ} x⟩ = ⟨s_{αᵢ} αⱼ, x⟩`. -/
+/-- A coreflection permutes the root functionals:
+$`\langle\alpha_j, s_{\alpha_i} x\rangle = \langle s_{\alpha_i} \alpha_j, x\rangle`. -/
 lemma root'_coreflection (i j : ι) (x : N) :
     P.root' j (P.coreflection i x) = P.root' (P.reflectionPerm i j) x :=
   -- `RootPairing.coroot'_reflection` for `P.flip`, whose `coroot'` is `P.root'` and whose
@@ -642,8 +659,8 @@ lemma root'_coreflection (i j : ι) (x : N) :
   P.flip.coroot'_reflection x
 
 /-- An element of the group generated by the coreflections acts on the root functionals and on the
-coroots through a single index map `π`: it carries the root functional `αⱼ` to `α_{π j}`, and the
-coroot `α_{π j}^∨` to `αⱼ^∨`. -/
+coroots through a single index map $`\pi`: it carries the root functional $`\alpha_j` to
+$`\alpha_{\pi j}`, and the coroot $`\alpha_{\pi j}^\vee` to $`\alpha_j^\vee`. -/
 lemma exists_root'_apply_eq_and_apply_coroot_eq_of_mem_closure_range_coreflection
     {w : N ≃ₗ[R] N} (hw : w ∈ Subgroup.closure (range P.coreflection)) :
     ∃ π : ι → ι, (∀ j x, P.root' j (w x) = P.root' (π j) x) ∧
@@ -676,9 +693,9 @@ lemma exists_root'_apply_eq_of_mem_closure_range_coreflection {w : N ≃ₗ[R] N
   let ⟨π, hπ, _⟩ := P.exists_root'_apply_eq_and_apply_coroot_eq_of_mem_closure_range_coreflection hw
   ⟨π j, hπ j⟩
 
-/-- An element of the group generated by the coreflections moves the coroots along its action on
-the root functionals: if it carries the root functional `αⱼ` to `αⱼ'`, then it carries the coroot
-`αⱼ'^∨` to `αⱼ^∨`. -/
+/-- An element of the group generated by the coreflections moves the coroots along its action on the
+root functionals: if it carries the root functional $`\alpha_j` to $`\alpha_j'`, then it carries the
+coroot $`{\alpha_j'}^\vee` to $`\alpha_j^\vee`. -/
 lemma apply_coroot_eq_of_root'_apply_eq {w : N ≃ₗ[R] N}
     (hw : w ∈ Subgroup.closure (range P.coreflection)) {j j' : ι}
     (h : ∀ x, P.root' j (w x) = P.root' j' x) : w (P.coroot j') = P.coroot j := by
@@ -690,8 +707,9 @@ lemma apply_coroot_eq_of_root'_apply_eq {w : N ≃ₗ[R] N}
   rw [P.root.injective hj, hπ']
 
 /-- An element of the group generated by the coreflections preserves the pairing between the root
-functionals and the coroots it permutes: if it carries `αᵢ` to `αᵢ'` and `αⱼ` to `αⱼ'`, then
-`⟨αᵢ', αⱼ'^∨⟩ = ⟨αᵢ, αⱼ^∨⟩`. -/
+functionals and the coroots it permutes: if it carries $`\alpha_i` to $`\alpha_i'` and $`\alpha_j`
+to $`\alpha_j'`, then
+$`\langle \alpha_i', {\alpha_j'}^\vee \rangle = \langle \alpha_i, \alpha_j^\vee \rangle`. -/
 lemma pairing_eq_of_root'_apply_eq {w : N ≃ₗ[R] N}
     (hw : w ∈ Subgroup.closure (range P.coreflection)) {i i' j j' : ι}
     (hi : ∀ x, P.root' i (w x) = P.root' i' x) (hj : ∀ x, P.root' j (w x) = P.root' j' x) :

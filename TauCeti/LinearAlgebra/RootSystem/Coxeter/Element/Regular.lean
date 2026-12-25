@@ -16,49 +16,54 @@ import TauCeti.Algebra.Group.Action.Pow
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Perron
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Chamber
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A regular eigenvector of the bipartite Coxeter element
 
-Let `b` be a base of a finite irreducible reduced crystallographic root system, and colour its
-Dynkin diagram, which is a tree, by `Bool`. The bipartite Coxeter element `c` is the product of
-the simple reflections of colour `true`, followed by those of colour `false`. Over a
-field `K` containing `ℝ` and algebraically closed, such as `ℂ`, this file proves Steinberg's
-theorem that `c` has a **regular eigenvector**, lying on no reflecting hyperplane, whose
-eigenvalue is a primitive root of unity of order exactly the order `h` of `c`
-(`RootPairing.exists_isRegularWeight_bipartiteCoxeterElement_smul_eq_smul_isPrimitiveRoot`).
+Let $`b` be a base of a finite irreducible reduced crystallographic root system, and colour its
+Dynkin diagram, which is a tree, by {name}`Bool`. The bipartite Coxeter element $`c` is the product
+of the simple reflections of colour {name}`true`, followed by those of colour {name}`false`. Over a
+field $`K` containing $`\mathbb{R}` and algebraically closed, such as $`\mathbb{C}`, this file
+proves Steinberg's theorem that $`c` has a *regular eigenvector*, lying on no reflecting hyperplane,
+whose eigenvalue is a primitive root of unity of order exactly the order $`h` of $`c`
+({forward}`RootPairing.exists_isRegularWeight_bipartiteCoxeterElement_smul_eq_smul_isPrimitiveRoot`).
 
 This is the geometric input of the uniform identification of the eigenvalues of a Coxeter element
-with `ζ ^ (dᵢ - 1)` for the invariant degrees `dᵢ`: at a regular eigenvector, the invariant
+with $`\zeta^{d_i - 1}` for the invariant degrees $`d_i`: at a regular eigenvector, the invariant
 degrees compute the characteristic polynomial.
 
 ## The argument
 
-The Cartan matrix `C` of `b` is indecomposable and of finite type, so it has a left eigenvector
-`y` with strictly positive real entries, for an eigenvalue `κ` with `0 < κ < 2` (when `b` has at
-least two simple roots). Write `u₀` and `u₁` for the parts `∑ yᵢ αᵢ` of colour `true` and
-`false`. Since simple roots of equal colour are orthogonal, the product of the reflections of one
-colour negates the part of that colour and adds `λ = 2 - κ` times it to the other part. Hence `c`
-preserves the real plane spanned by `u₀` and `u₁`, acting there by a matrix of trace `λ² - 2` and
-determinant `1`. As `0 < λ < 2` its eigenvalues `μ` and `μ⁻¹` are not real, and the eigenvector
-`(1 + μ) u₀ + λ u₁` is regular: every coroot takes real values on `u₀` and `u₁` whose sum, the
-value on `u₀ + u₁`, is nonzero because `u₀ + u₁ = ∑ yᵢ αᵢ` is strictly positive on every simple
-coroot. Finally if `μ ^ l = 1` then `c ^ l` fixes both eigenvectors, hence fixes `u₀ + u₁`, so
-`c ^ l = 1` because the Weyl group acts freely on such vectors. With a single simple root `α`,
-the element `c` is the reflection in `α` and `α` is a regular eigenvector for `-1`.
+The Cartan matrix $`C` of $`b` is indecomposable and of finite type, so it has a left eigenvector
+$`y` with strictly positive real entries, for an eigenvalue $`\kappa` with $`0 < \kappa < 2` (when
+$`b` has at least two simple roots). Write $`u_0` and $`u_1` for the parts $`\sum_i y_i \alpha_i` of
+colour {name}`true` and {name}`false`. Since simple roots of equal colour are orthogonal, the
+product of the reflections of one colour negates the part of that colour and adds
+$`\lambda = 2 - \kappa` times it to the other part. Hence $`c` preserves the real plane spanned by
+$`u_0` and $`u_1`, acting there by a matrix of trace $`\lambda^2 - 2` and determinant $`1`. As
+$`0 < \lambda < 2` its eigenvalues $`\mu` and $`\mu^{-1}` are not real, and the eigenvector
+$`(1 + \mu) u_0 + \lambda u_1` is regular: every coroot takes real values on $`u_0` and $`u_1` whose
+sum, the value on $`u_0 + u_1`, is nonzero because $`u_0 + u_1 = \sum_i y_i \alpha_i` is strictly
+positive on every simple coroot. Finally if $`\mu^l = 1` then $`c^l` fixes both eigenvectors, hence
+fixes $`u_0 + u_1`, so $`c^l = 1` because the Weyl group acts freely on such vectors. With a single
+simple root $`\alpha`, the element $`c` is the reflection in $`\alpha` and $`\alpha` is a regular
+eigenvector for $`-1`.
 
 ## Main results
 
-* `RootPairing.exists_isRegularWeight_bipartiteCoxeterElement_smul_eq_smul_isPrimitiveRoot`: the
-  bipartite Coxeter element has a regular eigenvector whose eigenvalue is a primitive root of
+* {forward}`RootPairing.exists_isRegularWeight_bipartiteCoxeterElement_smul_eq_smul_isPrimitiveRoot`:
+  the bipartite Coxeter element has a regular eigenvector whose eigenvalue is a primitive root of
   unity of order equal to the order of the element.
 
 ## References
 
-* R. Steinberg, *Finite reflection groups*, Trans. Amer. Math. Soc. **91** (1959), 493–504.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* R. Steinberg, _Finite reflection groups_, Trans. Amer. Math. Soc. *91* (1959), 493–504.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   §§3.16–3.19.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. V, §6, no. 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. V, §6, no. 2.
 -/
 
 public section
@@ -87,7 +92,8 @@ section Plane
 
 variable [Algebra ℝ K]
 
-/-- The part `∑ yᵢ αᵢ` of colour `x` of a real combination of the simple roots. -/
+/-- The part $`\sum_i y_i \alpha_i` of colour {lean}`x` of a real combination of the simple roots.
+-/
 private noncomputable def colorPart (c : b.support → Bool) (y : b.support → ℝ) (x : Bool) : M :=
   ∑ i : b.support, algebraMap ℝ K (if c i = x then y i else 0) • P.root i
 
@@ -120,7 +126,7 @@ private theorem coroot'_colorPart_add
   rw [colorPart_add, coroot'_sum_algebraMap_smul_root, hy]
 
 omit [P.IsReduced] in
-/-- The value of a simple coroot of colour `x` on the colour part of colour `z`. -/
+/-- The value of a simple coroot of colour {lean}`x` on the colour part of colour {lean}`z`. -/
 private theorem coroot'_colorPart
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j) {x : Bool}
     {j : b.support} (hj : c j = x) (z : Bool) :
@@ -148,8 +154,8 @@ private theorem coroot'_colorPart
     rw [hsame (!z) (by cases z <;> cases x <;> simp_all)] at htotal
     linarith
 
-/-- The product of the simple reflections of colour `x` negates the colour part of colour `x`,
-and adds `2 - κ` times it to the colour part of the other colour. -/
+/-- The product of the simple reflections of colour {lean}`x` negates the colour part of colour
+{lean}`x`, and adds $`2 - \kappa` times it to the colour part of the other colour. -/
 private theorem colorClassProd_smul_colorPart
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j) (x z : Bool) :
     (weylCoxeterSystem P b).colorClassProd c x • colorPart P b c y z =
@@ -163,8 +169,9 @@ private theorem colorClassProd_smul_colorPart
   · simp only [hj, ↓reduceIte, coroot'_colorPart hy hj, map_mul]
   · simp only [hj, ↓reduceIte, map_zero, mul_zero]
 
-/-- The bipartite Coxeter element maps the colour part `u₀` of colour `true` to
-`(λ ^ 2 - 1) u₀ + λ u₁`, where `λ = 2 - κ` and `u₁` is the colour part of colour `false`. -/
+/-- The bipartite Coxeter element maps the colour part $`u_0` of colour {name}`true` to
+$`(\lambda^2 - 1) u_0 + \lambda u_1`, where $`\lambda = 2 - \kappa` and $`u_1` is the colour part of
+colour {name}`false`. -/
 private theorem bipartiteCoxeterElement_smul_colorPart_true
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j) :
     (weylCoxeterSystem P b).bipartiteCoxeterElement c • colorPart P b c y true =
@@ -176,8 +183,9 @@ private theorem bipartiteCoxeterElement_smul_colorPart_true
   simp only [Bool.true_eq_false, Bool.false_eq_true, ↓reduceIte, map_sub, map_ofNat]
   module
 
-/-- The bipartite Coxeter element maps the colour part `u₁` of colour `false` to `-u₁ - λ u₀`,
-where `λ = 2 - κ` and `u₀` is the colour part of colour `true`. -/
+/-- The bipartite Coxeter element maps the colour part $`u_1` of colour {name}`false` to
+$`-u_1 - \lambda u_0`, where $`\lambda = 2 - \kappa` and $`u_0` is the colour part of colour
+{name}`true`. -/
 private theorem bipartiteCoxeterElement_smul_colorPart_false
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j) :
     (weylCoxeterSystem P b).bipartiteCoxeterElement c • colorPart P b c y false =
@@ -188,8 +196,9 @@ private theorem bipartiteCoxeterElement_smul_colorPart_false
   simp only [Bool.false_eq_true, ↓reduceIte, map_sub, map_ofNat]
   module
 
-/-- For a root `μ` of `X ^ 2 + (2 - λ ^ 2) X + 1`, the vector `(1 + μ) u₀ + λ u₁` of the Coxeter
-plane is an eigenvector of the bipartite Coxeter element for `μ`. -/
+/-- For a root {lean}`μ` of $`X^2 + (2 - \lambda^2) X + 1`, the vector
+$`(1 + \mu) u_0 + \lambda u_1` of the Coxeter plane is an eigenvector of the bipartite Coxeter
+element for {lean}`μ`. -/
 private theorem bipartiteCoxeterElement_smul_eigen
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j) {μ : K}
     (hμ : μ ^ 2 + (2 - algebraMap ℝ K (2 - κ) ^ 2) * μ + 1 = 0) :
@@ -202,7 +211,7 @@ private theorem bipartiteCoxeterElement_smul_eigen
   linear_combination (norm := module) (-1 : K) • hμ • colorPart P b c y true
 
 omit [P.IsCrystallographic] [Finite ι] [P.IsReduced] in
-/-- For `0 < κ < 2`, the polynomial `X ^ 2 + (2 - (2 - κ) ^ 2) X + 1` has no real root, its
+/-- For $`0 < \kappa < 2`, the polynomial $`X^2 + (2 - (2 - \kappa)^2) X + 1` has no real root, its
 discriminant being negative. -/
 private theorem ne_algebraMap_of_quadratic (hκ : 0 < κ) (hκ2 : κ < 2) {μ : K}
     (hμ : μ ^ 2 + (2 - algebraMap ℝ K (2 - κ) ^ 2) * μ + 1 = 0) (r : ℝ) :
@@ -214,9 +223,9 @@ private theorem ne_algebraMap_of_quadratic (hκ : 0 < κ) (hκ2 : κ < 2) {μ : 
     mul_pos (mul_pos (pow_pos (sub_pos.2 hκ2) 2) hκ) (by linarith : (0 : ℝ) < 4 - κ)]
 
 omit [P.IsCrystallographic] [Finite ι] [P.IsReduced] in
-/-- The value `(1 + μ) p + λ q` of a coroot on the eigenvector `(1 + μ) u₀ + λ u₁`, where `p` and
-`q` are the real values on `u₀` and `u₁`, is nonzero as soon as `p + q` is: otherwise `μ` would
-be real. -/
+/-- The value $`(1 + \mu) p + \lambda q` of a coroot on the eigenvector
+$`(1 + \mu) u_0 + \lambda u_1`, where {lean}`p` and {lean}`q` are the real values on $`u_0` and
+$`u_1`, is nonzero as soon as $`p + q` is: otherwise {lean}`μ` would be real. -/
 private theorem one_add_mul_add_mul_ne_zero (hκ : 0 < κ) (hκ2 : κ < 2) {μ : K}
     (hμ : μ ^ 2 + (2 - algebraMap ℝ K (2 - κ) ^ 2) * μ + 1 = 0) {p q : ℝ} (hpq : p + q ≠ 0) :
     (1 + μ) * algebraMap ℝ K p + algebraMap ℝ K (2 - κ) * algebraMap ℝ K q ≠ 0 := by
@@ -232,8 +241,9 @@ private theorem one_add_mul_add_mul_ne_zero (hκ : 0 < κ) (hκ2 : κ < 2) {μ :
     linear_combination h
 
 omit [CharZero K] [Finite ι] [P.IsReduced] in
-/-- The sum `u₀ + u₁ = ∑ yᵢ αᵢ` of the two colour parts of a positive left eigenvector of the
-Cartan matrix, for a positive eigenvalue, takes a positive real value on every simple coroot. -/
+/-- The sum $`u_0 + u_1 = \sum_i y_i \alpha_i` of the two colour parts of a positive left
+eigenvector of the Cartan matrix, for a positive eigenvalue, takes a positive real value on every
+simple coroot. -/
 private theorem exists_pos_coroot'_colorPart_add
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j)
     (hy0 : ∀ i, 0 < y i) (hκ : 0 < κ) :
@@ -241,8 +251,9 @@ private theorem exists_pos_coroot'_colorPart_add
       P.coroot' j (colorPart P b c y true + colorPart P b c y false) = algebraMap ℝ K t :=
   fun j hj ↦ ⟨κ * y ⟨j, hj⟩, mul_pos hκ (hy0 _), coroot'_colorPart_add hy ⟨j, hj⟩⟩
 
-/-- For `0 < κ < 2` and a root `ν` of `X ^ 2 + (2 - λ ^ 2) X + 1`, where `λ = 2 - κ`, the
-eigenvector `(1 + ν) u₀ + λ u₁` of the Coxeter plane is regular. -/
+/-- For $`0 < \kappa < 2` and a root {lean}`ν` of $`X^2 + (2 - \lambda^2) X + 1`, where
+$`\lambda = 2 - \kappa`, the eigenvector $`(1 + \nu) u_0 + \lambda u_1` of the Coxeter plane is
+regular. -/
 private theorem isRegularWeight_one_add_smul_colorPart_add_smul
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j)
     (hy0 : ∀ i, 0 < y i) (hκ : 0 < κ) (hκ2 : κ < 2) {ν : K}
@@ -260,8 +271,9 @@ private theorem isRegularWeight_one_add_smul_colorPart_add_smul
   exact one_add_mul_add_mul_ne_zero hκ hκ2 hν (by rw [hpq]; exact ht)
 
 omit [P.IsCrystallographic] [Finite ι] [P.IsReduced] in
-/-- For `0 < κ < 2`, the two roots `μ` and `μ⁻¹` of `X ^ 2 + (2 - (2 - κ) ^ 2) X + 1` are
-distinct, since its only candidates for a double root, `±1`, are real. -/
+/-- For $`0 < \kappa < 2`, the two roots {lean}`μ` and $`\mu^{-1}` of
+$`X^2 + (2 - (2 - \kappa)^2) X + 1` are distinct, since its only candidates for a double root,
+$`\pm1`, are real. -/
 private theorem ne_inv_of_quadratic (hκ : 0 < κ) (hκ2 : κ < 2) {μ : K}
     (hμ : μ ^ 2 + (2 - algebraMap ℝ K (2 - κ) ^ 2) * μ + 1 = 0) : μ ≠ μ⁻¹ := by
   intro h
@@ -274,9 +286,10 @@ private theorem ne_inv_of_quadratic (hκ : 0 < κ) (hκ2 : κ < 2) {μ : K}
   · exact ne_algebraMap_of_quadratic hκ hκ2 hμ (-1)
       (by rw [map_neg, map_one]; linear_combination h1)
 
-/-- If `μ ^ l = 1` for the eigenvalue `μ` of the bipartite Coxeter element `c` on the Coxeter
-plane, then `c ^ l = 1`: the power fixes both eigenvectors `(1 + μ) u₀ + λ u₁` and
-`(1 + μ⁻¹) u₀ + λ u₁`, hence `u₀` and `u₁`, hence `u₀ + u₁`, on which the Weyl group acts freely. -/
+/-- If $`\mu^l = 1` for the eigenvalue {lean}`μ` of the bipartite Coxeter element {lean}`c` on the
+Coxeter plane, then $`c^l = 1`: the power fixes both eigenvectors $`(1 + \mu) u_0 + \lambda u_1` and
+$`(1 + \mu^{-1}) u_0 + \lambda u_1`, hence $`u_0` and $`u_1`, hence $`u_0 + u_1`, on which the Weyl
+group acts freely. -/
 private theorem pow_eq_one_of_pow_eq_one
     (hy : ∀ j : b.support, ∑ i : b.support, y i * P.pairingIn ℤ i j = κ * y j)
     (hy0 : ∀ i, 0 < y i) (hκ : 0 < κ) (hκ2 : κ < 2) {μ : K}
@@ -316,7 +329,7 @@ private theorem pow_eq_one_of_pow_eq_one
 end Plane
 
 omit [P.IsCrystallographic] [Finite ι] [P.IsReduced] in
-/-- Over an algebraically closed field of characteristic zero, `X ^ 2 + (2 - L ^ 2) X + 1` has a
+/-- Over an algebraically closed field of characteristic zero, $`X^2 + (2 - L^2) X + 1` has a
 root. -/
 private theorem exists_quadratic_root [IsAlgClosed K] (L : K) :
     ∃ μ : K, μ ^ 2 + (2 - L ^ 2) * μ + 1 = 0 := by
@@ -326,8 +339,8 @@ private theorem exists_quadratic_root [IsAlgClosed K] (L : K) :
 
 variable [Algebra ℝ K]
 
-/-- With a single simple root `α`, the bipartite Coxeter element is the reflection in `α`, and `α`
-is a regular eigenvector for `-1`. -/
+/-- With a single simple root $`\alpha`, the bipartite Coxeter element is the reflection in
+$`\alpha`, and $`\alpha` is a regular eigenvector for $`-1`. -/
 private theorem exists_isRegularWeight_smul_eq_of_subsingleton
     [Nonempty ι] [Subsingleton b.support] (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) :
     ∃ (x : M) (μ : K), P.IsRegularWeight x ∧
@@ -353,11 +366,12 @@ private theorem exists_isRegularWeight_smul_eq_of_subsingleton
     P.eq_one_of_isRegularWeight_of_smul_eq b hreg
       (by rw [pow_smul_eq_of_smul_eq hgx, hl, one_smul])⟩
 
-/-- **Steinberg's regular eigenvector of the bipartite Coxeter element.** Let `b` be a base of a
-finite irreducible reduced crystallographic root system over a field `K` which contains `ℝ` and is
-algebraically closed, such as `ℂ`. For every colouring of its Dynkin diagram by `Bool`, the
-bipartite Coxeter element `c` has a regular eigenvector, one on which no coroot vanishes, whose
-eigenvalue is a primitive root of unity of order exactly the order of `c`. -/
+/-- *Steinberg's regular eigenvector of the bipartite Coxeter element.* Let {lean}`b` be a base of a
+finite irreducible reduced crystallographic root system over a field {lean}`K` which contains
+$`\mathbb{R}` and is algebraically closed, such as $`\mathbb{C}`. For every colouring of its Dynkin
+diagram by {name}`Bool`, the bipartite Coxeter element {lean}`c` has a regular eigenvector, one on
+which no coroot vanishes, whose eigenvalue is a primitive root of unity of order exactly the order
+of {lean}`c`. -/
 theorem exists_isRegularWeight_bipartiteCoxeterElement_smul_eq_smul_isPrimitiveRoot
     [IsAlgClosed K] [Nonempty ι] [P.IsIrreducible]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) :

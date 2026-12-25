@@ -9,64 +9,71 @@ public import TauCeti.Data.Fin.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.Datum
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minuscule weight orbit of type E7
 
-This file enumerates the Weyl orbit of the seventh fundamental weight of the pinned simply
-connected root datum `TauCeti.DynkinType.e7SimplyConnectedRootDatum`. The fifty-six weights are
-expressed in the fundamental-weight basis `Fin 7 → ℤ`. The first weight is `ϖ₇`, and the table
-is closed under the seven Bourbaki-numbered simple reflections through explicit permutations of
-`Fin 56`.
+This file enumerates the Weyl orbit of the seventh fundamental weight of the pinned simply connected
+root datum {name}`TauCeti.DynkinType.e7SimplyConnectedRootDatum`. The fifty-six weights are
+expressed in the fundamental-weight basis {lean}`Fin 7 → ℤ`. The first weight is $`\varpi_7`, and
+the table is closed under the seven Bourbaki-numbered simple reflections through explicit
+permutations of {lean}`Fin 56`.
 
-The table is the weight diagram of the 56-dimensional minuscule representation. Every simple-
-coroot coordinate is `-1`, `0`, or `1`; the table is exactly the Weyl orbit of `ϖ₇`; and its
+The table is the weight diagram of the 56-dimensional minuscule representation. Every simple- coroot
+coordinate is $`-1`, $`0`, or $`1`; the table is exactly the Weyl orbit of $`\varpi_7`; and its
 weights span the complete character lattice. The spanning statement is the input that lets the
 weight torus in the eventual integral minuscule carrier be a closed immersion, rather than seeing
 only the index-two root lattice of the adjoint representation.
 
-The table is closed under negation, and it carries an alternating sign, normalized to `1` at
-`ϖ₇`, which reverses along every nontrivial simple reflection and between a weight and its
+The table is closed under negation, and it carries an alternating sign, normalized to $`1` at
+$`\varpi_7`, which reverses along every nontrivial simple reflection and between a weight and its
 negative. The sign supplies the entries of the invariant alternating form of the minuscule
 carrier.
 
 Twice the inverse Cartan matrix defines an integral quadratic form on the weight lattice.
-The table is exactly the set of weights with quadratic value `3` under this form.
+The table is exactly the set of weights with quadratic value $`3` under this form.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.e7MinusculeWeight`: the fifty-six weights in fundamental coordinates.
-* `TauCeti.DynkinType.e7TwiceInverse`: the integral twice-inverse Cartan matrix.
-* `TauCeti.DynkinType.cartanMatrix_E7_mul_e7TwiceInverse`: its product with the Cartan matrix
-  is twice the identity.
-* `TauCeti.DynkinType.mem_range_e7MinusculeWeight_of_quadratic_eq_three`: weights with
-  quadratic value `3` belong to the table.
-* `TauCeti.DynkinType.odd_e7MinusculeWeight_add_add`: every weight pairs oddly with the sum of
-  the simple coroots at the Bourbaki nodes `2`, `5` and `7`.
-* `TauCeti.DynkinType.e7MinusculeReflection`: the permutation induced by a simple reflection.
-* `TauCeti.DynkinType.e7MinusculeWeight_reflection`: the simple-reflection equation.
-* `TauCeti.DynkinType.exists_e7MinusculeWeight_apply_eq_neg_one_iff_ne_zero`: the highest weight
-  `ϖ₇`, at index `0`, is the only weight with no simple-coroot coordinate equal to `-1`.
-* `TauCeti.DynkinType.exists_e7MinusculeReflections_eq`: every table index is reached from
+* {forward}`TauCeti.DynkinType.e7MinusculeWeight`: the fifty-six weights in fundamental coordinates.
+* {forward}`TauCeti.DynkinType.e7TwiceInverse`: the integral twice-inverse Cartan matrix.
+* {forward}`TauCeti.DynkinType.cartanMatrix_E7_mul_e7TwiceInverse`: its product with the Cartan
+  matrix is twice the identity.
+* {forward}`TauCeti.DynkinType.mem_range_e7MinusculeWeight_of_quadratic_eq_three`: weights with
+  quadratic value $`3` belong to the table.
+* {forward}`TauCeti.DynkinType.odd_e7MinusculeWeight_add_add`: every weight pairs oddly with the sum
+  of the simple coroots at the Bourbaki nodes $`2`, $`5` and $`7`.
+* {forward}`TauCeti.DynkinType.e7MinusculeReflection`: the permutation induced by a simple
+  reflection.
+* {forward}`TauCeti.DynkinType.e7MinusculeWeight_reflection`: the simple-reflection equation.
+* {forward}`TauCeti.DynkinType.exists_e7MinusculeWeight_apply_eq_neg_one_iff_ne_zero`: the highest
+  weight $`\varpi_7`, at index $`0`, is the only weight with no simple-coroot coordinate equal to
+  $`-1`.
+* {forward}`TauCeti.DynkinType.exists_e7MinusculeReflections_eq`: every table index is reached from
   the highest weight by simple reflections.
-* `TauCeti.DynkinType.range_e7MinusculeWeight`: the table is exactly the Weyl orbit of `ϖ₇`.
-* `TauCeti.DynkinType.span_range_e7MinusculeWeight_eq_top`: the weights span the character
+* {forward}`TauCeti.DynkinType.range_e7MinusculeWeight`: the table is exactly the Weyl orbit of
+  $`\varpi_7`.
+* {forward}`TauCeti.DynkinType.span_range_e7MinusculeWeight_eq_top`: the weights span the character
   lattice.
-* `TauCeti.DynkinType.e7MinusculeSign`: the alternating sign on the weight graph, normalized to
-  `1` at `ϖ₇`, with `e7MinusculeSign_reflection` reversing it along nontrivial simple
-  reflections.
-* `TauCeti.DynkinType.exists_e7MinusculeWeight_eq_neg`: the table is closed under negation, and
-  `TauCeti.DynkinType.e7MinusculeSign_eq_neg_of_weight_eq_neg`: opposite weights have opposite
-  signs.
+* {forward}`TauCeti.DynkinType.e7MinusculeSign`: the alternating sign on the weight graph,
+  normalized to $`1` at $`\varpi_7`, with
+  {forward (full := TauCeti.DynkinType.e7MinusculeSign_reflection)}`e7MinusculeSign_reflection`
+  reversing it along nontrivial simple reflections.
+* {forward}`TauCeti.DynkinType.exists_e7MinusculeWeight_eq_neg`: the table is closed under negation,
+  and {forward}`TauCeti.DynkinType.e7MinusculeSign_eq_neg_of_weight_eq_neg`: opposite weights have
+  opposite signs.
 
 ## References
 
-The node numbering and the choice of the minuscule weight `ϖ₇` follow Bourbaki, *Lie Groups and
-Lie Algebras, Chapters 4--6*, Plate VI. The 56-dimensional minuscule weight diagram follows
-J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.4, and J. C.
-Jantzen, *Representations of Algebraic Groups*, II.2. The formal organization follows the
-type-`E₆` minuscule orbit in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`.
+The node numbering and the choice of the minuscule weight $`\varpi_7` follow Bourbaki, *Lie Groups
+and Lie Algebras, Chapters 4--6*, Plate VI. The 56-dimensional minuscule weight diagram follows J.
+E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.4, and J. C. Jantzen,
+_Representations of Algebraic Groups_, II.2. The formal organization follows the type-$`E_6`
+minuscule orbit in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`.
 -/
 
 public section
@@ -77,10 +84,10 @@ open Set
 
 /-! ## The weight table -/
 
-/-- **The fifty-six weights in the Weyl orbit of the type-`E₇` minuscule weight `ϖ₇`.**
+/-- *The fifty-six weights in the Weyl orbit of the type-$`E_7` minuscule weight $`\varpi_7`.*
 
 Coordinates are pairings with the seven Bourbaki-numbered simple coroots. The ordering begins at
-`ϖ₇ = (0, 0, 0, 0, 0, 0, 1)` and then lists weights reached successively by simple
+$`\varpi_7 = (0, 0, 0, 0, 0, 0, 1)` and then lists weights reached successively by simple
 reflections; no mathematical structure depends on the ordering. -/
 def e7MinusculeWeight : Fin 56 → Fin 7 → ℤ := ![
   ![0, 0, 0, 0, 0, 0, 1], ![0, 0, 0, 0, 0, 1, -1],
@@ -112,7 +119,7 @@ def e7MinusculeWeight : Fin 56 → Fin 7 → ℤ := ![
   ![0, 0, 0, -1, 1, 0, 0], ![0, 0, 0, 0, -1, 1, 0],
   ![0, 0, 0, 0, 0, -1, 1], ![0, 0, 0, 0, 0, 0, -1]]
 
-/-- Twice the inverse of the type-`E₇` Cartan matrix in Bourbaki node order (Plate VI).
+/-- Twice the inverse of the type-$`E_7` Cartan matrix in Bourbaki node order (Plate VI).
 Its integral entries allow finite checks of the weight-lattice quadratic form. -/
 def e7TwiceInverse : Matrix (Fin 7) (Fin 7) ℤ := !![
   4, 4, 6, 8, 6, 4, 2;
@@ -136,7 +143,7 @@ private theorem bounded_weights_exhaustion : ∀ w : Fin 7 → Fin 3,
   decide +kernel
 
 /-- The quadratic form of twice the inverse Cartan matrix is positive semidefinite: it is the
-sum of the squares of the rows of its `LDLᵀ` decomposition. -/
+sum of the squares of the rows of its $`LDL^{\top}` decomposition. -/
 private theorem quadratic_e7TwiceInverse_nonneg (v : Fin 7 → ℤ) :
     0 ≤ ∑ i, (∑ j, e7TwiceInverse i j * v j) * v i := by
   simp only [e7TwiceInverse, Fin.sum_univ_seven, Matrix.of_apply, Matrix.cons_val]
@@ -146,8 +153,9 @@ private theorem quadratic_e7TwiceInverse_nonneg (v : Fin 7 → ℤ) :
     sq_nonneg (4 * v 3 + 3 * v 4 + 2 * v 5 + v 6),
     sq_nonneg (3 * v 4 + 2 * v 5 + v 6), sq_nonneg (2 * v 5 + v 6), sq_nonneg (v 6)]
 
-/-- Reflecting `2 w` in the `i`-th coroot direction by `w i` lowers the quadratic form: the value
-at `2 w - w i * (i-th column of the Cartan matrix)` is `4 Q w - 4 (w i)²`. -/
+/-- Reflecting {lean}`2 * w` in the {lean}`i`-th coroot direction by {lean}`w i` lowers the
+quadratic form: the value at $`2 w - w(i) \cdot (i\text{-th column of the Cartan matrix})` is
+$`4 Q w - 4 (w i)^2`. -/
 private theorem quadratic_e7TwiceInverse_reflect (w : Fin 7 → ℤ) (i : Fin 7) :
     (∑ k, (∑ j, e7TwiceInverse k j * (2 * w j - w i * CartanMatrix.E 7 j i)) *
         (2 * w k - w i * CartanMatrix.E 7 k i)) =
@@ -157,7 +165,7 @@ private theorem quadratic_e7TwiceInverse_reflect (w : Fin 7 → ℤ) (i : Fin 7)
     simp only [e7TwiceInverse, Fin.sum_univ_seven, Matrix.of_apply, Matrix.cons_val,
       Fin.reduceFinMk, Fin.isValue] <;> ring
 
-/-- An integral weight with quadratic value `3` under twice the inverse Cartan matrix belongs to
+/-- An integral weight with quadratic value $`3` under twice the inverse Cartan matrix belongs to
 the minuscule table. -/
 theorem mem_range_e7MinusculeWeight_of_quadratic_eq_three (w : Fin 7 → ℤ)
     (hn : (∑ i, (∑ j, e7TwiceInverse i j * w j) * w i) = 3) :
@@ -180,27 +188,27 @@ theorem mem_range_e7MinusculeWeight_of_quadratic_eq_three (w : Fin 7 → ℤ)
 theorem e7MinusculeWeight_injective : Function.Injective e7MinusculeWeight := by
   decide +kernel +revert
 
-/-- The first weight in the table is the seventh fundamental weight `ϖ₇`. -/
+/-- The first weight in the table is the seventh fundamental weight $`\varpi_7`. -/
 @[simp]
 theorem e7MinusculeWeight_zero : e7MinusculeWeight 0 = Pi.single 6 1 := by
   decide
 
-/-- Every pairing of an `E₇` minuscule weight with a simple coroot is `-1`, `0`, or `1`. -/
+/-- Every pairing of an $`E_7` minuscule weight with a simple coroot is $`-1`, $`0`, or $`1`. -/
 theorem e7MinusculeWeight_apply_eq_neg_one_or_eq_zero_or_eq_one (a : Fin 56) (i : Fin 7) :
     e7MinusculeWeight a i = -1 ∨ e7MinusculeWeight a i = 0 ∨
       e7MinusculeWeight a i = 1 := by
   fin_cases a <;> fin_cases i <;> decide
 
-/-- **Every `E₇` minuscule weight pairs oddly with the sum of the simple coroots at the Bourbaki
-nodes `2`, `5` and `7`** (zero-based indices `1`, `4` and `6`). These are the nodes at which `ϖ₇`
-has a half-integral coefficient in the simple-root basis, and the parity is constant along the
-Weyl orbit. -/
+/-- *Every $`E_7` minuscule weight pairs oddly with the sum of the simple coroots at the Bourbaki
+nodes $`2`, $`5` and $`7`* (zero-based indices $`1`, $`4` and $`6`). These are the nodes at which
+$`\varpi_7` has a half-integral coefficient in the simple-root basis, and the parity is constant
+along the Weyl orbit. -/
 theorem odd_e7MinusculeWeight_add_add (a : Fin 56) :
     Odd (e7MinusculeWeight a 1 + e7MinusculeWeight a 4 + e7MinusculeWeight a 6) := by
   fin_cases a <;> decide
 
-/-- The highest weight `ϖ₇`, at index `0`, is the only weight of the table with no simple-coroot
-coordinate equal to `-1`. -/
+/-- The highest weight $`\varpi_7`, at index $`0`, is the only weight of the table with no
+simple-coroot coordinate equal to $`-1`. -/
 theorem exists_e7MinusculeWeight_apply_eq_neg_one_iff_ne_zero (a : Fin 56) :
     (∃ i, e7MinusculeWeight a i = -1) ↔ a ≠ 0 := by
   decide +kernel +revert
@@ -242,8 +250,8 @@ private theorem e7MinusculeReflectionIndex_involutive (i : Fin 7) :
     Function.Involutive (e7MinusculeReflectionIndex i) := by
   fin_cases i <;> intro a <;> fin_cases a <;> decide
 
-/-- **The permutation of the fifty-six minuscule weights induced by the `i`-th simple
-reflection.** -/
+/-- *The permutation of the fifty-six minuscule weights induced by the {lean}`i`-th simple
+reflection.* -/
 def e7MinusculeReflection (i : Fin 7) : Equiv.Perm (Fin 56) :=
   (e7MinusculeReflectionIndex_involutive i).toPerm
 
@@ -265,13 +273,13 @@ private theorem e7MinusculeWeight_distinguished_one_step (i : Fin 7) :
         ![8, 5, 6, 4, 3, 2, 1] i := by
   fin_cases i <;> decide
 
-/-- Every simple coroot has pairing `-1` with some minuscule weight. -/
+/-- Every simple coroot has pairing $`-1` with some minuscule weight. -/
 theorem exists_e7MinusculeWeight_apply_eq_neg_one (i : Fin 7) :
     ∃ a, e7MinusculeWeight a i = -1 :=
   ⟨![8, 5, 6, 4, 3, 2, 1] i,
     (e7MinusculeWeight_distinguished_neg_one_step i).1⟩
 
-/-- Every simple coroot has pairing `1` with some minuscule weight. -/
+/-- Every simple coroot has pairing $`1` with some minuscule weight. -/
 theorem exists_e7MinusculeWeight_apply_eq_one (i : Fin 7) :
     ∃ a, e7MinusculeWeight a i = 1 :=
   ⟨![6, 4, 4, 3, 2, 1, 0] i,
@@ -283,8 +291,9 @@ private theorem e7MinusculeWeight_reflection_table (i : Fin 7) (a : Fin 56) :
   rw [CartanMatrix.E_seven_eq]
   decide +kernel +revert
 
-/-- **The coordinate equation for a simple reflection on the minuscule weights.** Reflection in
-the `i`-th simple root subtracts the pairing with the `i`-th simple coroot times that root. -/
+/-- *The coordinate equation for a simple reflection on the minuscule weights.* Reflection in the
+{lean}`i`-th simple root subtracts the pairing with the {lean}`i`-th simple coroot times that root.
+-/
 theorem e7MinusculeWeight_reflection (i : Fin 7) (a : Fin 56) :
     e7MinusculeWeight (e7MinusculeReflection i a) =
       e7MinusculeWeight a - e7MinusculeWeight a i • e7Root (e7SimpleIndex i) := by
@@ -308,8 +317,8 @@ theorem e7MinusculeReflection_eq_self_iff (i : Fin 7) (a : Fin 56) :
     rw [e7MinusculeWeight_reflection]
     simp [h]
 
-/-- A simple reflection moves an `E₇` minuscule weight earlier in the explicit table exactly
-when its simple-coroot coordinate is `-1`. -/
+/-- A simple reflection moves an $`E_7` minuscule weight earlier in the explicit table exactly
+when its simple-coroot coordinate is $`-1`. -/
 @[simp]
 theorem e7MinusculeReflection_lt_iff (i : Fin 7) (a : Fin 56) :
     e7MinusculeReflection i a < a ↔ e7MinusculeWeight a i = -1 := by
@@ -382,7 +391,7 @@ private theorem e7MinusculeWeight_mem_orbit (a : Fin 56) :
       exact MulAction.mem_orbit_of_mem_orbit
         (RootPairing.weylGroup.ofIdx e7SimplyConnectedRootDatum (e7SimpleIndex i)) ih
 
-/-- **The explicit table is exactly the Weyl orbit of the seventh fundamental weight `ϖ₇`.** -/
+/-- *The explicit table is exactly the Weyl orbit of the seventh fundamental weight $`\varpi_7`.* -/
 theorem range_e7MinusculeWeight :
     Set.range e7MinusculeWeight =
       MulAction.orbit e7SimplyConnectedRootDatum.weylGroup
@@ -417,7 +426,7 @@ theorem range_e7MinusculeWeight :
           RootPairing.Equiv.reflection_smul,
           e7SimplyConnectedRootDatum_reflection_e7MinusculeWeight]
 
-/-- The Weyl orbit of `ϖ₇` has fifty-six elements. -/
+/-- The Weyl orbit of $`\varpi_7` has fifty-six elements. -/
 theorem ncard_orbit_e7MinusculeWeight :
     (MulAction.orbit e7SimplyConnectedRootDatum.weylGroup
       (Pi.single 6 1 : Fin 7 → ℤ)).ncard = 56 := by
@@ -426,7 +435,7 @@ theorem ncard_orbit_e7MinusculeWeight :
 
 /-! ## Generation of the character lattice -/
 
-/-- **The fifty-six minuscule weights span the full type-`E₇` character lattice.** In
+/-- *The fifty-six minuscule weights span the full type-$`E_7` character lattice.* In
 particular, a diagonal torus acting with these weights is represented faithfully. -/
 theorem span_range_e7MinusculeWeight_eq_top :
     Submodule.span ℤ (Set.range e7MinusculeWeight) = ⊤ := by
@@ -488,7 +497,7 @@ private def e7MinusculeSignAux : ℕ → Fin 56 → ℤ
   | n + 1, a => if h : a = 0 then 1 else -e7MinusculeSignAux n
       (e7MinusculeParent (a.pred h))
 
-/-- The alternating sign on the minuscule weight graph, normalized to `1` at `ϖ₇`. -/
+/-- The alternating sign on the minuscule weight graph, normalized to $`1` at $`\varpi_7`. -/
 def e7MinusculeSign (a : Fin 56) : ℤ := e7MinusculeSignAux a.val a
 
 @[simp]

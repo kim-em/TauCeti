@@ -9,12 +9,14 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Hyperb
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso true
+
 /-!
 # Levi elements in hyperbolic coordinates
 
-For a commutative ring `R` with involution `σ`, the hyperbolic signed hermitian space
-`H^ι` has two totally isotropic coordinate subspaces. An invertible matrix `a` acting on
-the second subspace extends to the isometry `((σ(a⁻¹))ᵀ, a)` of `H^ι`. These extensions
+For a commutative ring $`R` with involution $`\sigma`, the hyperbolic signed hermitian space
+$`H^{\iota}` has two totally isotropic coordinate subspaces. An invertible matrix $`a` acting on the
+second subspace extends to the isometry $`((\sigma(a^{-1}))^T, a)` of $`H^{\iota}`. These extensions
 give the Levi action in this polarization.
 
 The construction works over rings, so it applies to rational, local and adelic coordinates.
@@ -23,8 +25,8 @@ hyperbolic splitting.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Springer (1985), Chapter 7.
-* S. Kudla, *Notes on the local theta correspondence* (1996), §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_, Springer (1985), Chapter 7.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), §1.
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace TauCeti.SignedHermitianSpace
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
   (σ : R →+* R)
 
-/-- The Levi action on hyperbolic coordinates: act by `a` on the second coordinate
-and by the inverse `σ`-transpose of `a` on the first coordinate. -/
+/-- The Levi action on hyperbolic coordinates: act by $`a` on the second coordinate
+and by the inverse {lean}`σ`-transpose of $`a` on the first coordinate. -/
 def hyperbolicLevi : GL ι R →* ((ι → R) × (ι → R)) ≃ₗ[R] ((ι → R) × (ι → R)) where
   toFun a := (toLin (inverseTranspose (GeneralLinearGroup.map σ a))).toLinearEquiv.prodCongr
     (toLin a).toLinearEquiv
@@ -82,7 +84,7 @@ theorem hyperbolicLevi_diagGL_apply (d : ι → Rˣ) (x : (ι → R) × (ι → 
       diagonal_map, mulVec_diagonal]
 
 /-- The determinant of a Levi element is the determinant of its prescribed action divided
-by its `σ`-conjugate, written using the inverse matrix to work over any commutative ring. -/
+by its {lean}`σ`-conjugate, written using the inverse matrix to work over any commutative ring. -/
 theorem det_hyperbolicLevi (a : GL ι R) :
     LinearMap.det (hyperbolicLevi σ a : Module.End R ((ι → R) × (ι → R))) =
       σ (((a⁻¹ : GL ι R) : Matrix ι ι R).det) * (a : Matrix ι ι R).det := by
@@ -159,8 +161,8 @@ theorem eq_hyperbolicLevi_iff
     exact eq_hyperbolicLevi_of_apply_snd g hg a hfirst hsecond
 
 /-- An isometry of the hyperbolic space preserving the first coordinate subspace acts on the second
-coordinates through an invertible matrix `a`, and on the first coordinate subspace as the Levi
-element `m(a)` does. -/
+coordinates through an invertible matrix $`a`, and on the first coordinate subspace as the Levi
+element $`m(a)` does. -/
 theorem exists_hyperbolicLevi_apply_inl_eq
     (g : ((ι → R) × (ι → R)) ≃ₗ[R] ((ι → R) × (ι → R)))
     (hg : g ∈ (hyperbolic R σ ε ι).form.isometryGroup) (hfirst : ∀ x, (g (x, 0)).2 = 0) :
@@ -190,8 +192,8 @@ variable {V : Type*} [AddCommGroup V] [Module R V]
 
 namespace IsometryEquiv
 
-/-- The Levi action in a complete hyperbolic splitting `e`: conjugate the coordinate
-Levi action by `e`, as an element of the isometry group of the target space. -/
+/-- The Levi action in a complete hyperbolic splitting {lean}`e`: conjugate the coordinate
+Levi action by {lean}`e`, as an element of the isometry group of the target space. -/
 def levi (e : IsometryEquiv (hyperbolic R σ ε ι) H) : GL ι R →* H.form.isometryGroup :=
   e.isometryGroupCongr.toMonoidHom.comp
     ((hyperbolicLevi σ).codRestrict _ (hyperbolicLevi_mem_isometryGroup (ε := ε)))
@@ -224,7 +226,8 @@ theorem levi_apply_image (e : IsometryEquiv (hyperbolic R σ ε ι) H)
     (e.levi a : V ≃ₗ[R] V) (e x) = e (hyperbolicLevi σ a x) := by
   rw [levi_apply, e.symm_apply_apply]
 
-/-- Conjugating the Levi element of `a` by the splitting gives back the coordinate Levi element. -/
+/-- Conjugating the Levi element of {lean}`a` by the splitting gives back the coordinate Levi
+element. -/
 @[simp]
 theorem coe_isometryGroupCongr_symm_levi (e : IsometryEquiv (hyperbolic R σ ε ι) H)
     (a : GL ι R) :

@@ -10,30 +10,37 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SimplyLaced
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.RootString
 
+set_option doc.verso true
+
 /-!
 # Commutators of the pinned all-root subgroups in simply-laced types
 
-The root subgroups `DynkinType.chevalleyRootSubgroup` of a Kostant-stable lattice satisfy
-Steinberg's commutator formula in types A, D and E over every commutative value ring. If
-`γ = α + β` is a root, the commutator is `x_γ(N_{α,β}uv)`, with the integer and sign supplied by
-`DynkinType.structureConstant`. The type-independent commuting case is
-`DynkinType.commute_chevalleyRootSubgroup`.
+The root subgroups
+{name (full := TauCeti.DynkinType.chevalleyRootSubgroup)}`DynkinType.chevalleyRootSubgroup` of a
+Kostant-stable lattice satisfy Steinberg's commutator formula in types A, D and E over every
+commutative value ring. If $`\gamma = \alpha + \beta` is a root, the commutator is
+$`x_{\gamma}(N_{\alpha,\beta}uv)`, with the integer and sign supplied by
+{name (full := TauCeti.DynkinType.structureConstant)}`DynkinType.structureConstant`. The
+type-independent commuting case is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Commutator.Basic")}`TauCeti.DynkinType.commute_chevalleyRootSubgroup`.
 
 The root-string conditions are consequences of the pinned datum, not additional Lie-bracket
-hypotheses on the representation. In a simply-laced type, a root sum has Cartan pairing `-1`,
-so neither `2α + β` nor `α + 2β` is a root or zero. The corresponding brackets vanish, and the
-native relation `DynkinType.commutatorElement_chevalleyRootSubgroup_of_lie_eq`, based on the
-integral exponential identity `baseChangeExp_mul_baseChangeExp_of_commutator_eq`, gives the formula
-without inverting factorials in the value ring. No faithfulness or weight basis is
+hypotheses on the representation. In a simply-laced type, a root sum has Cartan pairing $`-1`, so
+neither $`2\alpha + \beta` nor $`\alpha + 2\beta` is a root or zero. The corresponding brackets
+vanish, and the native relation
+{name (full := TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_lie_eq)}`DynkinType.commutatorElement_chevalleyRootSubgroup_of_lie_eq`,
+based on the integral exponential identity
+{name (full := TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq)}`baseChangeExp_mul_baseChangeExp_of_commutator_eq`,
+gives the formula without inverting factorials in the value ring. No faithfulness or weight basis is
 required of the representation beyond the hypotheses of the existing root-subgroup construction.
 
-The commutator convention is `⁅x, y⁆ = x * y * x⁻¹ * y⁻¹`.
+The commutator convention is $`[x, y] = x y x^{-1} y^{-1}`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -57,9 +64,10 @@ variable (hnil : ∀ i, IsNilpotent
 -- Match tensor products to the `ℤ`-algebra instance stored by `CommAlgCat` objects.
 attribute [local instance high] Algebra.toModule
 
-/-- **The simply-laced Chevalley commutator formula.** At every root sum `γ = α + β`,
-`⁅x_α(u), x_β(v)⁆ = x_γ(N_{α,β}uv)`. The structure constant and both vanishing higher brackets
-are determined by the pinned Chevalley system. The value ring may have arbitrary characteristic. -/
+/-- *The simply-laced Chevalley commutator formula.* At every root sum $`\gamma = \alpha + \beta`,
+$`[x_{\alpha}(u), x_{\beta}(v)] = x_{\gamma}(N_{\alpha,\beta}uv)`. The structure constant and both
+vanishing higher brackets are determined by the pinned Chevalley system. The value ring may have
+arbitrary characteristic. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_isSimplyLaced (hs : t.IsSimplyLaced)
     {α β γ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =

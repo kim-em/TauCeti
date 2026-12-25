@@ -11,6 +11,9 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Transport
 -- on the bases, `RootPairing.Base.existsUnique_map_eq`, behind the independence of the Cartan type
 -- from the base. It appears in no statement here.
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group is an invariant of the Cartan type
@@ -30,14 +33,14 @@ of a given type carries no preferred labelling of its base by the nodes of the D
 
 ## Main results
 
-* `TauCeti.nonempty_weylGroup_mulEquiv_of_hasCartanType`: **two root systems carrying bases of the
-  same Cartan type have isomorphic Weyl groups.**
-* `TauCeti.HasCartanType.of_base`: the Cartan type does not depend on the base, because the Weyl
-  group acts transitively on the bases (`RootPairing.Base.existsUnique_map_eq`).
+* {forward}`TauCeti.nonempty_weylGroup_mulEquiv_of_hasCartanType`: *two root systems carrying bases
+  of the same Cartan type have isomorphic Weyl groups.*
+* {forward}`TauCeti.HasCartanType.of_base`: the Cartan type does not depend on the base, because the
+  Weyl group acts transitively on the bases ({name}`RootPairing.Base.existsUnique_map_eq`).
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.5 and §4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.5 and §4.
 -/
 
 public section
@@ -52,22 +55,23 @@ variable {ι ι₂ R M N M₂ N₂ : Type*} [CommRing R]
   [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]
   [Q.IsRootSystem] [Q.IsCrystallographic] [Q.IsReduced]
 
-/-- **Two root systems carrying bases of the same Cartan type have isomorphic Weyl groups.** The
+/-- *Two root systems carrying bases of the same Cartan type have isomorphic Weyl groups.* The
 Weyl group is therefore an invariant of the Dynkin type alone, so it may be computed on any one
 pinned model of that type and read off on every root system of that type.
 
 Only the existence of an isomorphism is asserted, because
-`TauCeti.nonempty_equiv_of_hasCartanType` only asserts the existence of an isomorphism of root
-systems: the one produced depends on the two labellings of the supports by the nodes of `t`. -/
+{name}`TauCeti.nonempty_equiv_of_hasCartanType` only asserts the existence of an isomorphism of root
+systems: the one produced depends on the two labellings of the supports by the nodes of {lean}`t`.
+-/
 theorem nonempty_weylGroup_mulEquiv_of_hasCartanType (b : P.Base) (b₂ : Q.Base) (t : DynkinType)
     (h : HasCartanType P b t) (h₂ : HasCartanType Q b₂ t) :
     Nonempty (RootPairing.weylGroup P ≃* RootPairing.weylGroup Q) :=
   (nonempty_equiv_of_hasCartanType b b₂ t h h₂).elim fun e ↦ ⟨e.weylGroupEquiv⟩
 
 omit [P.IsRootSystem] in
-/-- **The Cartan type does not depend on the base.** Any two bases are related by an element of the
-Weyl group (`RootPairing.Base.existsUnique_map_eq`), and the Cartan type of a base is transported
-along it (`TauCeti.HasCartanType.map`). -/
+/-- *The Cartan type does not depend on the base.* Any two bases are related by an element of the
+Weyl group ({name}`RootPairing.Base.existsUnique_map_eq`), and the Cartan type of a base is
+transported along it ({name}`TauCeti.HasCartanType.map`). -/
 theorem HasCartanType.of_base {b : P.Base} {t : DynkinType} (h : HasCartanType P b t)
     (b' : P.Base) : HasCartanType P b' t := by
   obtain ⟨w, rfl, -⟩ := b.existsUnique_map_eq b'

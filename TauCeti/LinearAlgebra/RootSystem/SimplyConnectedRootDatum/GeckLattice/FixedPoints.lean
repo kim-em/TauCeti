@@ -6,82 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius-fixed points of the pinned Geck carrier are its points over the fixed subring
 
-`TauCeti.DynkinType.geckFrobenius` is the `p ^ k`-power Frobenius endomorphism of the points of the
-pinned Geck carrier over a value ring `A` of exponential characteristic `p`. Which points it fixes
-is settled in general: the carrier is a closed subgroup scheme of `GLₙ` presented by a Hopf ideal,
-and `TauCeti.GeneralLinear.frobeniusFixedHopfIdealPointsMulEquiv` identifies the Frobenius-fixed
-matrix points of such a scheme with its points over the Frobenius-fixed subring. What is missing is
-that statement in the named Geck API.
+{name}`TauCeti.DynkinType.geckFrobenius` is the $`p^k`-power Frobenius endomorphism of the points of
+the pinned Geck carrier over a value ring $`A` of exponential characteristic $`p`. Which points it
+fixes is settled in general: the carrier is a closed subgroup scheme of $`\operatorname{GL}_n`
+presented by a Hopf ideal, and {name}`TauCeti.GeneralLinear.frobeniusFixedHopfIdealPointsMulEquiv`
+identifies the Frobenius-fixed matrix points of such a scheme with its points over the
+Frobenius-fixed subring. What is missing is that statement in the named Geck API.
 
 This file supplies it. The isomorphism
 
-```text
+```
 G(𝔽) ≃* G(A)^F,        𝔽 = frobeniusFixedSubring A p k,
 ```
 
-is the general one transported by `TauCeti.GeneralLinear.frobeniusFixedMulEquivOfCoeEq`, which is
-fed `TauCeti.DynkinType.geckPoints_def` and `TauCeti.DynkinType.coe_geckFrobenius`, exactly as
-`GeneralLinear.IntegralPointsPresentation.map` consumes
-`TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup` and
-`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckFrobenius_eq` consumes
-`TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_frobeniusFixedSubring`. Nothing is reproved: the
-transport changes no matrix, and the one thing it has to check is that the two Frobenius
-endomorphisms correspond under it, which they do because both act entrywise.
+is the general one transported by {name}`TauCeti.GeneralLinear.frobeniusFixedMulEquivOfCoeEq`, which
+is fed {name}`TauCeti.DynkinType.geckPoints_def` and {name}`TauCeti.DynkinType.coe_geckFrobenius`,
+exactly as
+{name (full := TauCeti.GeneralLinear.IntegralPointsPresentation.map)}`GeneralLinear.IntegralPointsPresentation.map`
+consumes {name}`TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup` and
+{name}`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckFrobenius_eq` consumes
+{name}`TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_frobeniusFixedSubring`. Nothing is
+reproved: the transport changes no matrix, and the one thing it has to check is that the two
+Frobenius endomorphisms correspond under it, which they do because both act entrywise.
 
 What the isomorphism adds over
-`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckFrobenius_eq`, which is already available, is a
-map. That lemma equates two subgroups of the ambient `GLₙ(A)`: the image of the fixed subgroup and
-the image of the points over `𝔽`. It names no map between `G(𝔽)` and `G(A)^F` themselves, and a
-consumer that wants to read a property of `G(A)^F` off the same property of `G(𝔽)` needs one. The
-isomorphism below packages that equality of embedded subgroups as an explicit `MulEquiv` between
-the two element types.
+{name}`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckFrobenius_eq`, which is already available,
+is a map. That lemma equates two subgroups of the ambient $`\operatorname{GL}_n(A)`: the image of
+the fixed subgroup and the image of the points over $`\mathbb{F}`. It names no map between
+$`G(\mathbb{F})` and $`G(A)^F` themselves, and a consumer that wants to read a property of $`G(A)^F`
+off the same property of $`G(\mathbb{F})` needs one. The isomorphism below packages that equality of
+embedded subgroups as an explicit {name}`MulEquiv` between the two element types.
 
 Naturality on the pinned generating families is not restated: the isomorphism is the entrywise
-inclusion, by `TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius`, so
-`TauCeti.DynkinType.map_geckRootSubgroupPoints` and
-`TauCeti.DynkinType.map_geckWeightTorusPoints` at the inclusion of `𝔽` already describe
-its action on the numbered root subgroups and on the weight torus.
+inclusion, by {forward}`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius`, so
+{name}`TauCeti.DynkinType.map_geckRootSubgroupPoints` and
+{name}`TauCeti.DynkinType.map_geckWeightTorusPoints` at the inclusion of $`\mathbb{F}` already
+describe its action on the numbered root subgroups and on the weight torus.
 
 Two limitations carry over from the file this one builds on. The Geck carrier is built from the
-adjoint module, so outside the types `E₈`, `F₄` and `G₂` its weights span the root lattice rather
-than the whole character lattice and it is not the simply connected form; and no statement here
-restricts to the elementary subgroup generated by the root subgroups, since the generation theorem
-that would identify the two is not available. Nothing below asserts that a group in sight is
+adjoint module, so outside the types $`E_8`, $`F_4` and $`G_2` its weights span the root lattice
+rather than the whole character lattice and it is not the simply connected form; and no statement
+here restricts to the elementary subgroup generated by the root subgroups, since the generation
+theorem that would identify the two is not available. Nothing below asserts that a group in sight is
 finite, perfect, simple, or a named finite group of Lie type.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.geckPointsMulEquivFixedSubgroupGeckFrobenius`: the isomorphism from the points
-  of the carrier over the Frobenius-fixed subring onto the Frobenius-fixed points.
+* {forward}`TauCeti.DynkinType.geckPointsMulEquivFixedSubgroupGeckFrobenius`: the isomorphism from
+  the points of the carrier over the Frobenius-fixed subring onto the Frobenius-fixed points.
 
 ## Main results
 
-* `TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius` and
-  `TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_apply`: the isomorphism is
-  the entrywise inclusion of the Frobenius-fixed subring into the value ring.
-* `TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_symm_apply` and
-  `TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_symm_apply_apply`: the same
-  read backwards, so that a Frobenius-fixed point is recovered from its inverse image entry by
-  entry.
+* {forward}`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius` and
+  {forward}`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_apply`: the
+  isomorphism is the entrywise inclusion of the Frobenius-fixed subring into the value ring.
+* {forward}`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_symm_apply` and
+  {forward}`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_symm_apply_apply`:
+  the same read backwards, so that a Frobenius-fixed point is recovered from its inverse image entry
+  by entry.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247, for the matrix realization of the carrier.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247, for the matrix realization of the carrier.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The type-`A` counterpart is
-`TauCeti/Algebra/Lie/SpecialLinear/StandardCarrier/FixedPoints.lean`, which identifies the
-Frobenius-fixed points of `TauCeti.SlStd` with `SL_{r+1}` over the fixed subfield; no such
-identification with a classical matrix group is available here, so the fixed group is described as
-the carrier's points over the fixed subring instead. The coordinate-free form of the isomorphism,
-for the points of a Hopf algebra rather than for matrix points, is
-`TauCeti.Bialgebra.frobeniusFixedPointsMulEquiv`.
+The type-$`A` counterpart is
+{module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.FixedPoints`, which identifies
+the Frobenius-fixed points of
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.FixedPoints")}`TauCeti.SlStd`
+with $`\operatorname{SL}_{r+1}` over the fixed subfield; no such identification with a classical
+matrix group is available here, so the fixed group is described as the carrier's points over the
+fixed subring instead. The coordinate-free form of the isomorphism, for the points of a Hopf algebra
+rather than for matrix points, is {name}`TauCeti.Bialgebra.frobeniusFixedPointsMulEquiv`.
 -/
 
 public section
@@ -98,19 +103,20 @@ variable (A : Type v) [CommRing A] [ExpChar A p]
 
 /-! ## The fixed points as points over the fixed subring -/
 
-/-- **The Frobenius-fixed points of the pinned Geck carrier are its points over the Frobenius-fixed
-subring**, as an isomorphism between the two element types rather than as the equality of their
-images in `GLₙ(A)` recorded by
-`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckFrobenius_eq`. For `p` prime, `0 < k` and `A` an
-algebraic closure of `ZMod p` this reads `G(𝔽_q) ≃* G(A)^F` with `q = p ^ k`.
+/-- *The Frobenius-fixed points of the pinned Geck carrier are its points over the Frobenius-fixed
+subring*, as an isomorphism between the two element types rather than as the equality of their
+images in $`\operatorname{GL}_n(A)` recorded by
+{name}`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckFrobenius_eq`. For {lean}`p` prime, $`0 < k`
+and {name}`A` an algebraic closure of {lean}`ZMod p` this reads $`G(\mathbb{F}_q) \simeq_{*} G(A)^F`
+with $`q = p^k`.
 
-It is `TauCeti.GeneralLinear.frobeniusFixedHopfIdealPointsMulEquiv`, the same isomorphism for the
-matrix points cut out by a Hopf ideal, transported into the named Geck API by
-`TauCeti.GeneralLinear.frobeniusFixedMulEquivOfCoeEq`, which consumes only the presentation
-`TauCeti.DynkinType.geckPoints_def` of the point group and the entrywise description
-`TauCeti.DynkinType.coe_geckFrobenius` of the carrier Frobenius; nothing is reproved.
-`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius` says that the transport
-leaves the matrices alone, so the isomorphism is the entrywise inclusion. -/
+It is {name}`TauCeti.GeneralLinear.frobeniusFixedHopfIdealPointsMulEquiv`, the same isomorphism for
+the matrix points cut out by a Hopf ideal, transported into the named Geck API by
+{name}`TauCeti.GeneralLinear.frobeniusFixedMulEquivOfCoeEq`, which consumes only the presentation
+{name}`TauCeti.DynkinType.geckPoints_def` of the point group and the entrywise description
+{name}`TauCeti.DynkinType.coe_geckFrobenius` of the carrier Frobenius; nothing is reproved.
+{forward}`TauCeti.DynkinType.coe_geckPointsMulEquivFixedSubgroupGeckFrobenius` says that the
+transport leaves the matrices alone, so the isomorphism is the entrywise inclusion. -/
 def geckPointsMulEquivFixedSubgroupGeckFrobenius :
     t.geckPoints ht ↥(frobeniusFixedSubring A p k) ≃*
       ↥(fixedSubgroup (t.geckFrobenius ht p k A)) :=
@@ -118,7 +124,7 @@ def geckPointsMulEquivFixedSubgroupGeckFrobenius :
     (t.geckFrobenius ht p k A) (t.geckPoints_def ht A)
     (t.geckPoints_def ht ↥(frobeniusFixedSubring A p k)) (t.coe_geckFrobenius ht p k A)
 
-/-- **The isomorphism onto the Frobenius-fixed points includes the matrix entries** of a point over
+/-- *The isomorphism onto the Frobenius-fixed points includes the matrix entries* of a point over
 the Frobenius-fixed subring into the value ring, and does nothing else. -/
 @[simp]
 theorem coe_geckPointsMulEquivFixedSubgroupGeckFrobenius
@@ -144,9 +150,9 @@ theorem coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_apply
   rw [coe_geckPointsMulEquivFixedSubgroupGeckFrobenius, Matrix.GeneralLinearGroup.map_apply,
     Subring.coe_subtype]
 
-/-- **The inverse of the isomorphism reads a Frobenius-fixed point as a point over the
-Frobenius-fixed subring**: including its matrix back into the `A`-valued points returns the point
-one started from. -/
+/-- *The inverse of the isomorphism reads a Frobenius-fixed point as a point over the
+Frobenius-fixed subring*: including its matrix back into the {name}`A`-valued points returns the
+point one started from. -/
 @[simp]
 theorem coe_geckPointsMulEquivFixedSubgroupGeckFrobenius_symm_apply
     (x : ↥(fixedSubgroup (t.geckFrobenius ht p k A))) :

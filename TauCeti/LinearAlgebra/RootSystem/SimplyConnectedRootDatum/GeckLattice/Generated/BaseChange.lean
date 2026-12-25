@@ -7,28 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arbitrary base change of the generated Geck subgroup
 
-The subgroup generated over an extension ring by the numbered Geck root subgroups and weight
-torus is a closed subgroup of the scalar extension of the subgroup generated over the original
-ring. Its coordinate map `TauCeti.DynkinType.geckGeneratedCoordinateHopfAlgebraBaseChangeMap`
-is surjective, is characterized by its ambient general-linear coordinate square, and preserves
-every generating coordinate lift. For free extensions it is the existing base-change isomorphism.
+The subgroup generated over an extension ring by the numbered Geck root subgroups and weight torus
+is a closed subgroup of the scalar extension of the subgroup generated over the original ring. Its
+coordinate map {forward}`TauCeti.DynkinType.geckGeneratedCoordinateHopfAlgebraBaseChangeMap` is
+surjective, is characterized by its ambient general-linear coordinate square, and preserves every
+generating coordinate lift. For free extensions it is the existing base-change isomorphism.
 
 The comparison applies to non-flat specialization, in particular reduction from the integers to
 a prime field. It does not assert equality of the two subgroup schemes under arbitrary base
 change, nor identify either with a pinned simply connected group scheme. The construction uses
 the common-kernel base-change inclusion and the universal property of Hopf-ideal quotients.
 The generator compatibility argument follows the relative E₇ minuscule comparison in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
 -/
 
 public section

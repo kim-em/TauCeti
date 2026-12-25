@@ -9,19 +9,22 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.RootString
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.StructureConstant.CharTwo
 
+set_option doc.verso true
+
 /-!
 # Chevalley commutators for orthogonal roots with a root sum
 
 Orthogonal roots need not have commuting root subgroups: if their sum is a root, the
-commutator is the subgroup of that sum with coefficient `N = ±2`. This file proves that
+commutator is the subgroup of that sum with coefficient $`N = \pm2`. This file proves that
 formula for the numbered pinned Chevalley system on any Kostant-stable lattice, over every
 commutative value ring. In characteristic two these root subgroups do commute.
 
-For `γ = α + β`, the orthogonal root-string facts show that neither `2α + β` nor `α + 2β` is a
-root, and the structure constant is `N_{α,β} = ±2`. The commutator formula is the orthogonal-sum
-case of `TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add`.
-See Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15, and Carter,
-*Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
+For $`\gamma = \alpha + \beta`, the orthogonal root-string facts show that neither
+$`2\alpha + \beta` nor $`\alpha + 2\beta` is a root, and the structure constant is
+$`N_{\alpha,\beta} = \pm2`. The commutator formula is the orthogonal-sum case of
+{name}`TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add`. See Steinberg,
+_Lectures on Chevalley Groups_, Chapter 3, Lemma 15, and Carter, _Simple Groups of Lie Type_, §4.2
+and Theorem 5.2.2.
 -/
 
 public section

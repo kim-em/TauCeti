@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.SesquilinearForm.Doubling.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Isotropic graphs in an anisotropic double
 

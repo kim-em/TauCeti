@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Finite.G2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive combinations of two roots outside G₂
 
-For independent roots `α, β` in a finite crystallographic reduced root pairing without G₂,
-the only roots `mα + nβ` with `m, n > 0` are among `α + β`, `2α + β`, and `α + 2β`.
-Moreover, the latter two cannot both occur. These statements classify the possible root
-factors in the Chevalley commutator formula without choosing a base of the rank-two subsystem.
-The roots need not be positive in any previously chosen base.
+For independent roots $`\alpha, \beta` in a finite crystallographic reduced root pairing without G₂,
+the only roots $`m\alpha + n\beta` with $`m, n > 0` are among $`\alpha + \beta`, $`2\alpha + \beta`,
+and $`\alpha + 2\beta`. Moreover, the latter two cannot both occur. These statements classify the
+possible root factors in the Chevalley commutator formula without choosing a base of the rank-two
+subsystem. The roots need not be positive in any previously chosen base.
 
-`RootPairing.pos_nsmul_add_pos_nsmul_mem_range_root_iff` gives the exact membership criterion.
-`RootPairing.not_double_root_add_and_root_add_double_mem` excludes simultaneous double strings.
-The results use Mathlib's root-string bounds and its nonacute-angle theorem outside G₂;
-no structure constants or group commutator identities are assumed.
+{forward}`RootPairing.pos_nsmul_add_pos_nsmul_mem_range_root_iff` gives the exact membership
+criterion. {forward}`RootPairing.not_double_root_add_and_root_add_double_mem` excludes simultaneous
+double strings. The results use Mathlib's root-string bounds and its nonacute-angle theorem outside
+G₂; no structure constants or group commutator identities are assumed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, §5.2, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, §5.2, Theorem 5.2.2.
 -/
 
 public section
@@ -37,7 +40,7 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {α β : ι} {m n : ℕ}
 
 /-- If a strictly positive integral combination of two independent roots is a root, their sum
-is a root. This need not hold for dependent roots, for example `2α + (-α) = α`. -/
+is a root. This need not hold for dependent roots, for example $`2\alpha + (-\alpha) = \alpha`. -/
 theorem root_add_mem_of_pos_nsmul_add_pos_nsmul_mem
     (hlin : LinearIndependent R ![P.root α, P.root β]) (hm : 0 < m) (hn : 0 < n)
     (h : m • P.root α + n • P.root β ∈ Set.range P.root) :
@@ -74,7 +77,7 @@ theorem root_add_mem_of_pos_nsmul_add_pos_nsmul_mem
   exact hsum (by simpa [hm1, hn1] using Set.mem_range.mpr ⟨γ, hγ⟩)
 
 /-- Outside G₂, the strictly positive coefficients of a root in the span of two independent
-roots are `(1, 1)`, `(2, 1)`, or `(1, 2)`. -/
+roots are $`(1, 1)`, $`(2, 1)`, or $`(1, 2)`. -/
 theorem coefficients_of_pos_nsmul_add_pos_nsmul_mem
     (hlin : LinearIndependent R ![P.root α, P.root β]) (hm : 0 < m) (hn : 0 < n)
     (h : m • P.root α + n • P.root β ∈ Set.range P.root) :

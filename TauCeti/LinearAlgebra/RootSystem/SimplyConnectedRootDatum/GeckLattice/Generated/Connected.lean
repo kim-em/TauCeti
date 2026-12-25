@@ -9,32 +9,35 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.Generated
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
 import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.CoordinateBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of the generated Geck subgroup
 
-Over every field, the numbered Geck root subgroups and the Geck weight torus of a valid Dynkin
-type generate a geometrically connected closed subgroup of `GLₙ`. Each generator, an affine line
-or a split torus, is geometrically connected, and the closed subgroup they generate inherits that
-property.
+Over every field, the numbered Geck root subgroups and the Geck weight torus of a valid Dynkin type
+generate a geometrically connected closed subgroup of $`\operatorname{GL}_n`. Each generator, an
+affine line or a split torus, is geometrically connected, and the closed subgroup they generate
+inherits that property.
 
 Connectedness is one of the geometric properties a split reductive group scheme has, so it is an
 input to recognizing the Geck carrier as the pinned simply connected group of its type.
 
 ## Main results
 
-* `TauCeti.DynkinType.geometricallyConnectedCommHopfAlgProperty_geckGeneratedCoordinateHopfAlgebra`:
+* {forward}`TauCeti.DynkinType.geometricallyConnectedCommHopfAlgProperty_geckGeneratedCoordinateHopfAlgebra`:
   the generated subgroup is geometrically connected over every field.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 2.37 and 2.48.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 2.37 and 2.48.
 
 The argument follows the parallel minuscule statements in
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Connected` and
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Connected`.
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Connected` and
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Connected`.
 -/
 
 public section

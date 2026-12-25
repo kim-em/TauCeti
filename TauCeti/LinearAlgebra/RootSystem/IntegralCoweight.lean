@@ -10,54 +10,58 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Bases
 import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making an integral coweight dominant
 
-Let `P` be a reduced crystallographic root system over a field of characteristic zero, and let
-`x` be a coweight on which every root takes an integer value. This file proves that some base of
-`P` makes `x` dominant: every simple root takes a natural-number value at `x`
-(`RootPairing.exists_base_forall_exists_nat_root'_apply`).
+Let $`P` be a reduced crystallographic root system over a field of characteristic zero, and let
+$`x` be a coweight on which every root takes an integer value. This file proves that some base of
+$`P` makes $`x` dominant: every simple root takes a natural-number value at $`x`
+({forward}`RootPairing.exists_base_forall_exists_nat_root'_apply`).
 
-The coefficient field carries no order, so the usual argument through Weyl chambers is not
-available directly. The base is instead built with Mathlib's `IsAddIndecomposable.baseOf`, as in
-the proof of `RootPairing.nonempty_base`.
+The coefficient field carries no order, so the usual argument through Weyl chambers is not available
+directly. The base is instead built with Mathlib's {name}`IsAddIndecomposable.baseOf`, as in the
+proof of {name}`RootPairing.nonempty_base`.
 
 Since the Weyl group acts simply transitively on the bases
-(`RootPairing.Base.existsUnique_map_eq`), the base may instead be fixed in advance and the coweight
-moved: some element of the Weyl group carries `x` to a coweight that is dominant for the given base
-(`RootPairing.Base.exists_forall_exists_nat_root'_coweightEquiv_apply`). For integral coweights
-this is the counterpart, over a field of characteristic zero carrying no order, of the
-ordered-field statement `RootPairing.exists_mem_dominantChamber`.
+({name}`RootPairing.Base.existsUnique_map_eq`), the base may instead be fixed in advance and the
+coweight moved: some element of the Weyl group carries $`x` to a coweight that is dominant for the
+given base ({forward}`RootPairing.Base.exists_forall_exists_nat_root'_coweightEquiv_apply`). For
+integral coweights this is the counterpart, over a field of characteristic zero carrying no order,
+of the ordered-field statement {name}`RootPairing.exists_mem_dominantChamber`.
 
-Passing to the dual root pairing `P.flip` identifies coweights with weights and simple roots with
-simple coroots, so `TauCeti.weylGroup_smul_eq_self_of_dominantIntegral` shows—already over any
-characteristic-zero domain—that a dominant integral coweight is the unique dominant coweight in its
-Weyl orbit (`RootPairing.Base.coweightEquiv_eq_self_of_forall_exists_nat_root'_apply`). Together
-with existence, every integral coweight of a reduced crystallographic root system over a field of
+Passing to the dual root pairing {name}`RootPairing.flip` of $`P` identifies coweights with weights
+and simple roots with simple coroots, so {name}`TauCeti.weylGroup_smul_eq_self_of_dominantIntegral`
+shows—already over any characteristic-zero domain—that a dominant integral coweight is the unique
+dominant coweight in its Weyl orbit
+({forward}`RootPairing.Base.coweightEquiv_eq_self_of_forall_exists_nat_root'_apply`). Together with
+existence, every integral coweight of a reduced crystallographic root system over a field of
 characteristic zero has a unique dominant representative in its Weyl orbit
-(`RootPairing.Base.existsUnique_coweightEquiv_eq_and_forall_exists_nat_root'_apply`).
+({forward}`RootPairing.Base.existsUnique_coweightEquiv_eq_and_forall_exists_nat_root'_apply`).
 
-In the Lie-theoretic application `x` is the neutral element `h` of an `sl₂` triple lying in a
-splitting Cartan subalgebra: its roots take integer values, a base making `h` dominant puts the
+In the Lie-theoretic application $`x` is the neutral element $`h` of an $`sl_2` triple lying in a
+splitting Cartan subalgebra: its roots take integer values, a base making $`h` dominant puts the
 nilpositive element of the triple into the positive nilradical, and uniqueness shows that at most
-one element in the Weyl orbit of `h` is dominant for a fixed base.
+one element in the Weyl orbit of $`h` is dominant for a fixed base.
 
 ## Main results
 
-* `RootPairing.Base.coweightEquiv_eq_self_of_forall_exists_nat_root'_apply` and
-  `RootPairing.Base.coweightEquiv_eq_coweightEquiv_of_forall_exists_nat_root'_apply`: a dominant
-  integral coweight is the only dominant integral coweight in its Weyl orbit.
-* `RootPairing.exists_base_forall_exists_nat_root'_apply`: a coweight on which every root takes an
-  integer value is dominant for some base.
-* `RootPairing.Base.exists_forall_exists_nat_root'_coweightEquiv_apply` and
-  `RootPairing.Base.existsUnique_coweightEquiv_eq_and_forall_exists_nat_root'_apply`: such a
-  coweight is carried by the Weyl group to a unique coweight that is dominant for a given base.
+* {forward}`RootPairing.Base.coweightEquiv_eq_self_of_forall_exists_nat_root'_apply` and
+  {forward}`RootPairing.Base.coweightEquiv_eq_coweightEquiv_of_forall_exists_nat_root'_apply`: a
+  dominant integral coweight is the only dominant integral coweight in its Weyl orbit.
+* {forward}`RootPairing.exists_base_forall_exists_nat_root'_apply`: a coweight on which every root
+  takes an integer value is dominant for some base.
+* {forward}`RootPairing.Base.exists_forall_exists_nat_root'_coweightEquiv_apply` and
+  {forward}`RootPairing.Base.existsUnique_coweightEquiv_eq_and_forall_exists_nat_root'_apply`: such
+  a coweight is carried by the Weyl group to a unique coweight that is dominant for a given base.
 
 ## References
 
-* J.-P. Serre, *Algèbres de Lie semi-simples complexes*, Benjamin, 1966, Ch. V, §8.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §10.3 and
+* J.-P. Serre, _Algèbres de Lie semi-simples complexes_, Benjamin, 1966, Ch. V, §8.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §10.3 and
   §13.2.
 -/
 
@@ -73,9 +77,10 @@ variable {ι R M N : Type*} [Finite ι] [CommRing R] [CharZero R] [IsDomain R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [P.IsCrystallographic] [P.IsReduced]
 
-/-- **A dominant integral coweight is the only dominant integral coweight in its Weyl orbit.** If
-every simple root of `b` takes a natural value at both `x` and `(w : P.Aut).coweightEquiv x` for
-`w ∈ P.weylGroup`, then `(w : P.Aut).coweightEquiv x = x`. -/
+/-- *A dominant integral coweight is the only dominant integral coweight in its Weyl orbit.* If
+every simple root of {lean}`b` takes a natural value at both {lean}`x` and
+{lean}`(w : P.Aut).coweightEquiv x` for {lean}`(w : P.Aut) ∈ P.weylGroup`, then
+{lean}`(w : P.Aut).coweightEquiv x = x`. -/
 theorem Base.coweightEquiv_eq_self_of_forall_exists_nat_root'_apply (b : P.Base)
     {w : P.weylGroup} {x : N}
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.root' i x = n)
@@ -93,9 +98,9 @@ theorem Base.coweightEquiv_eq_self_of_forall_exists_nat_root'_apply (b : P.Base)
     simpa only [hv, coroot', root', flip_toLinearMap, flip_coroot, LinearMap.flip_flip] using
       hwx i hi
 
-/-- **Two dominant Weyl translates of a coweight coincide.** If `(v : P.Aut).coweightEquiv x` and
-`(w : P.Aut).coweightEquiv x` both take natural values at every simple root of `b`, then they are
-equal. -/
+/-- *Two dominant Weyl translates of a coweight coincide.* If {lean}`(v : P.Aut).coweightEquiv x`
+and {lean}`(w : P.Aut).coweightEquiv x` both take natural values at every simple root of {lean}`b`,
+then they are equal. -/
 theorem Base.coweightEquiv_eq_coweightEquiv_of_forall_exists_nat_root'_apply (b : P.Base)
     {v w : P.weylGroup} {x : N}
     (hv : ∀ i ∈ b.support, ∃ n : ℕ, P.root' i ((v : P.Aut).coweightEquiv x) = n)
@@ -112,9 +117,9 @@ variable {ι R M N : Type*} [Finite ι] [AddCommGroup M] [AddCommGroup N] [Field
   [Module R M] [Module R N] (P : RootPairing ι R M N) [P.IsRootSystem] [P.IsCrystallographic]
   [P.IsReduced]
 
-/-- **An integral coweight is dominant for some base.** If every root takes an integer value at
-the coweight `x`, then some base of `P` makes `x` dominant: every simple root takes a natural
-value at `x`. -/
+/-- *An integral coweight is dominant for some base.* If every root takes an integer value at the
+coweight {lean}`x`, then some base of {lean}`P` makes {lean}`x` dominant: every simple root takes a
+natural value at {lean}`x`. -/
 theorem exists_base_forall_exists_nat_root'_apply (x : N) (hx : ∀ i, ∃ z : ℤ, P.root' i x = z) :
     ∃ b : P.Base, ∀ i ∈ b.support, ∃ n : ℕ, P.root' i x = n := by
   -- Pairing with `x`, followed by a `ℚ`-linear retraction of `R` onto `ℚ`, is an additive map `g`
@@ -167,10 +172,10 @@ theorem exists_base_forall_exists_nat_root'_apply (x : N) (hx : ∀ i, ∃ z : �
   rw [hz i, ← Int.cast_natCast, Int.toNat_of_nonneg (hpos i (baseOf_subset_pos P.root f hi'))]
 
 variable {P} in
-/-- **An integral coweight is Weyl-conjugate to a dominant one.** Fix a base `b`. If every root
-takes an integer value at the coweight `x`, then some element `w` of the Weyl group carries `x`,
-through its action `RootPairing.Equiv.coweightEquiv` on coweights, to a coweight at which every
-simple root of `b` takes a natural value. -/
+/-- *An integral coweight is Weyl-conjugate to a dominant one.* Fix a base {lean}`b`. If every root
+takes an integer value at the coweight {lean}`x`, then some element $`w` of the Weyl group carries
+{lean}`x`, through its action {name}`RootPairing.Equiv.coweightEquiv` on coweights, to a coweight at
+which every simple root of {lean}`b` takes a natural value. -/
 theorem Base.exists_forall_exists_nat_root'_coweightEquiv_apply (b : P.Base) (x : N)
     (hx : ∀ i, ∃ z : ℤ, P.root' i x = z) :
     ∃ w : P.weylGroup, ∀ i ∈ b.support, ∃ n : ℕ, P.root' i ((w : P.Aut).coweightEquiv x) = n := by
@@ -187,9 +192,10 @@ theorem Base.exists_forall_exists_nat_root'_coweightEquiv_apply (b : P.Base) (x 
   simp
 
 variable {P} in
-/-- **An integral coweight has a unique dominant representative in its Weyl orbit.** Fix a base
-`b`. If every root takes an integer value at the coweight `x`, then there is a unique coweight `y`
-in the Weyl orbit of `x` at which every simple root of `b` takes a natural value. -/
+/-- *An integral coweight has a unique dominant representative in its Weyl orbit.* Fix a base
+{lean}`b`. If every root takes an integer value at the coweight {lean}`x`, then there is a unique
+coweight $`y` in the Weyl orbit of {lean}`x` at which every simple root of {lean}`b` takes a natural
+value. -/
 theorem Base.existsUnique_coweightEquiv_eq_and_forall_exists_nat_root'_apply (b : P.Base) (x : N)
     (hx : ∀ i, ∃ z : ℤ, P.root' i x = z) :
     ∃! y : N, (∃ w : P.weylGroup, (w : P.Aut).coweightEquiv x = y) ∧

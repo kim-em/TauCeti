@@ -9,34 +9,37 @@ public import TauCeti.LinearAlgebra.Matrix.Hermitian.Congruence
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Determinant
 import TauCeti.Algebra.Star.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skew-adjoint endomorphisms of a signed hermitian space
 
-Let `(V, h)` be a signed hermitian space over a commutative ring `E` with involution, and let `F`
-be a ring whose image in `E` is fixed by the involution. The skew-adjoint endomorphisms `X` of
-`V`, `h (X x) y = -h x (X y)`, form an `F`-subspace of `End_E V`
-(`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`): the Lie algebra of the unitary group of
-`(V, h)`.
+Let $`(V, h)` be a signed hermitian space over a commutative ring $`E` with involution, and let $`F`
+be a ring whose image in $`E` is fixed by the involution. The skew-adjoint endomorphisms $`X` of
+$`V`, `h (X x) y = -h x (X y)`, form an $`F`-subspace of $`\operatorname{End}_E V`
+({forward}`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`): the Lie algebra of the unitary group
+of $`(V, h)`.
 
-When the Gram matrix `G` of `h` in a basis is invertible, for instance over an artinian ring, and
-`u` is a unit making `U = u • G` hermitian, the coordinates `X ↦ U [X]` identify the skew-adjoint
-endomorphisms with the skew-hermitian matrices
-(`TauCeti.SignedHermitianSpace.exists_skewAdjointSubmodule_equiv`). For a quadratic étale algebra
-`E / F` and `V` of rank `n`, the skew-adjoint endomorphisms therefore have dimension `n ^ 2` over
-`F` (`TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`).
+When the Gram matrix $`G` of $`h` in a basis is invertible, for instance over an artinian ring, and
+$`u` is a unit making $`U = u \cdot G` hermitian, the coordinates $`X \mapsto U [X]` identify the
+skew-adjoint endomorphisms with the skew-hermitian matrices
+({forward}`TauCeti.SignedHermitianSpace.exists_skewAdjointSubmodule_equiv`). For a quadratic étale
+algebra $`E / F` and $`V` of rank $`n`, the skew-adjoint endomorphisms therefore have dimension
+$`n^2` over $`F` ({forward}`TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`).
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.skewAdjointSubmodule`: the skew-adjoint endomorphisms of a
-  signed hermitian space, as an `F`-subspace.
+* {forward}`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`: the skew-adjoint endomorphisms of a
+  signed hermitian space, as an $`F`-subspace.
 
 ## Main results
 
-* `TauCeti.SignedHermitianSpace.exists_skewAdjointSubmodule_equiv`: hermitian coordinates
+* {forward}`TauCeti.SignedHermitianSpace.exists_skewAdjointSubmodule_equiv`: hermitian coordinates
   identify the skew-adjoint endomorphisms with the skew-hermitian matrices.
-* `TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`: the skew-adjoint endomorphisms
-  have dimension `n ^ 2` over `F`.
+* {forward}`TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`: the skew-adjoint
+  endomorphisms have dimension $`n^2` over $`F`.
 -/
 
 public section
@@ -52,9 +55,9 @@ variable {F E V : Type*} [CommRing F] [StarMul F] [TrivialStar F] [CommRing E] [
   [IsScalarTower F E V] {ε : ℤˣ} (H : SignedHermitianSpace E V (starRingEnd E) ε)
 
 variable (F) in
-/-- The skew-adjoint endomorphisms `X` of a signed hermitian space `(V, h)` over `E`,
-`h (X x) y = -h x (X y)`, as a subspace over a ring `F` whose image in `E` is fixed by the
-involution. -/
+/-- The skew-adjoint endomorphisms $`X` of a signed hermitian space $`(V, h)` over {lean}`E`,
+`h (X x) y = -h x (X y)`, as a subspace over a ring {lean}`F` whose image in {lean}`E` is fixed by
+the involution. -/
 def skewAdjointSubmodule : Submodule F (Module.End E V) where
   toAddSubmonoid := H.form.skewAdjointAddSubgroup.toAddSubmonoid
   smul_mem' r X hX := by
@@ -70,8 +73,8 @@ theorem mem_skewAdjointSubmodule_iff {X : Module.End E V} :
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- In a basis, with `U = u • G` a hermitian rescaling of the Gram matrix by a unit `u`, an
-endomorphism `X` is skew-adjoint exactly when `U [X]` is skew-hermitian. -/
+/-- In a basis, with $`U = u \cdot G` a hermitian rescaling of the Gram matrix by a unit {lean}`u`,
+an endomorphism {lean}`X` is skew-adjoint exactly when `U [X]` is skew-hermitian. -/
 private theorem mem_skewAdjointSubmodule_iff_mul_toMatrix_mem (b : Basis ι E V) {u : Eˣ}
     (hu : ((u : E) • LinearMap.toMatrix₂ b b H.form)ᴴ = (u : E) • LinearMap.toMatrix₂ b b H.form)
     (X : Module.End E V) :
@@ -93,10 +96,11 @@ private theorem mem_skewAdjointSubmodule_iff_mul_toMatrix_mem (b : Basis ι E V)
     LinearMap.mem_skewAdjointAddSubgroup_iff_basis b]
   simp
 
-/-- **Hermitian coordinates on the skew-adjoint endomorphisms.** In a basis, with `U = u G` the
-Gram matrix rescaled by a unit `u` to be hermitian, `X ↦ U [X]` is an `F`-linear equivalence from
-the skew-adjoint endomorphisms onto the skew-hermitian matrices. The rescaling exists given a unit
-`t` with `star t = -t`, and `U` is invertible over an artinian ring. -/
+/-- *Hermitian coordinates on the skew-adjoint endomorphisms.* In a basis, with `U = u G` the Gram
+matrix rescaled by a unit $`u` to be hermitian, $`X \mapsto U [X]` is an {lean}`F`-linear
+equivalence from the skew-adjoint endomorphisms onto the skew-hermitian matrices. The rescaling
+exists given a unit {lean}`t` with {lean}`star t = -t`, and $`U` is invertible over an artinian
+ring. -/
 theorem exists_skewAdjointSubmodule_equiv [IsArtinianRing E] {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (b : Basis ι E V) :
     ∃ (u : Eˣ) (U : (Matrix ι ι E)ˣ)
@@ -131,8 +135,8 @@ variable {F E V : Type*} [Field F] [StarMul F] [TrivialStar F] [CommRing E] [Sta
   [IsScalarTower F E V] [Module.Free E V] [Module.Finite E V] [Invertible (2 : F)] {ε : ℤˣ}
   (H : SignedHermitianSpace E V (starRingEnd E) ε)
 
-/-- The skew-adjoint endomorphisms of a signed hermitian space of rank `n` over a quadratic étale
-algebra `E / F` form an `F`-vector space of dimension `n ^ 2`. -/
+/-- The skew-adjoint endomorphisms of a signed hermitian space of rank $`n` over a quadratic étale
+algebra $`E / F` form an {lean}`F`-vector space of dimension $`n^2`. -/
 theorem finrank_skewAdjointSubmodule
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) : finrank F (H.skewAdjointSubmodule F) = finrank E V ^ 2 := by

@@ -10,30 +10,34 @@ public import TauCeti.LinearAlgebra.RootSystem.Reduced
 public import TauCeti.RingTheory.DividedPowers.Associative
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral divided powers in Geck's representation
 
-For a crystallographic reduced root pairing, Geck's construction gives numbered raising and
-lowering matrices `RootPairing.GeckConstruction.e` and `RootPairing.GeckConstruction.f` over
-`\mathbb{Q}`. This file proves that every divided power of either matrix has integer entries.
+For a crystallographic reduced root pairing, Geck's construction gives numbered raising and lowering
+matrices {name}`RootPairing.GeckConstruction.e` and {name}`RootPairing.GeckConstruction.f` over
+$`\mathbb{Q}`. This file proves that every divided power of either matrix has integer entries.
 
-On a root vector, the `n`-th power of a raising matrix has coefficient
-`(p + 1).ascFactorial n`, where `p` is the distance to the bottom of its root string. Dividing by
-`n!` leaves the binomial coefficient `(p + n).choose n`. The exceptional three-dimensional
-string through the simple root is handled separately. The lowering result is transported through
-Geck's involution `RootPairing.GeckConstruction.ω`.
+On a root vector, the $`n`-th power of a raising matrix has coefficient
+{forward_lean}`(p + 1).ascFactorial n`, where $`p` is the distance to the bottom of its root string.
+Dividing by $`n!` leaves the binomial coefficient $`\binom{p + n}{n}`. The exceptional
+three-dimensional string through the simple root is handled separately. The lowering result is
+transported through Geck's involution {name}`RootPairing.GeckConstruction.ω`.
 
 The coefficient-tracking root-string induction refines the proof pattern of Mathlib's private
-nilpotence helper `RootPairing.GeckConstruction.isNilpotent_e_aux` in
-`Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Semisimple`. The matrices and their relations
-come from Geck's construction in [Geck](Geck2017).
+nilpotence helper
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Semisimple")}`RootPairing.GeckConstruction.isNilpotent_e_aux`
+in {module}`Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Semisimple`. The matrices and their
+relations come from Geck's construction in [Geck](Geck2017).
 
 ## Main declarations
 
-* `RootPairing.GeckConstruction.exists_intCast_dividedPower_e_apply`: divided powers of
+* {forward}`RootPairing.GeckConstruction.exists_intCast_dividedPower_e_apply`: divided powers of
   raising matrices have integer entries.
-* `RootPairing.GeckConstruction.exists_intCast_dividedPower_f_apply`: divided powers of
+* {forward}`RootPairing.GeckConstruction.exists_intCast_dividedPower_f_apply`: divided powers of
   lowering matrices have integer entries.
 -/
 
@@ -119,8 +123,8 @@ private lemma dividedPower_f_eq_omega_mul_dividedPower_e_mul_omega (s : b.suppor
 variable [P.IsReduced]
 
 omit [P.IsReduced] in
-/-- The raising operator kills the root vector of `k = j + n • s` if `k ≠ -s` and
-`j + (n + 1) • s` is not a root. -/
+/-- The raising operator kills the root vector of $`k = j + n \cdot s` if $`k \ne -s` and
+$`j + (n + 1) \cdot s` is not a root. -/
 private lemma e_mulVec_v_eq_zero_of_notMem_range_add (s : b.support) {j k : ι} {n : ℕ}
     (hks : let _i := P.indexNeg; k ≠ -s) (hkroot : P.root k = P.root j + n • P.root s)
     (hmem : P.root j + (n + 1) • P.root s ∉ range P.root) :
@@ -324,7 +328,7 @@ private theorem exists_intCast_dividedPower_f_mulVec_single (s : b.support) (n :
 section
 
 /-- The distinguished upper-right coordinate of a divided power of a Geck raising generator.
-It is `1` in degree one and vanishes in every other degree. -/
+It is $`1` in degree one and vanishes in every other degree. -/
 theorem _root_.RootPairing.GeckConstruction.dividedPower_e_apply_inl_inr_neg
     (s : b.support) (n : ℕ) :
     let _i := P.indexNeg
@@ -345,7 +349,7 @@ theorem _root_.RootPairing.GeckConstruction.dividedPower_e_apply_inl_inr_neg
   | n + 3 => simp
 
 /-- The distinguished upper-right coordinate of a divided power of a Geck lowering generator.
-It is `1` in degree one and vanishes in every other degree. -/
+It is $`1` in degree one and vanishes in every other degree. -/
 @[simp]
 theorem _root_.RootPairing.GeckConstruction.dividedPower_f_apply_inl_inr (s : b.support) (n : ℕ) :
     TauCeti.Associative.dividedPower n (f s) (Sum.inl s) (Sum.inr (s : ι)) =

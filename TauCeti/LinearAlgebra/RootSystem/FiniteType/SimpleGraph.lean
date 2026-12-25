@@ -10,45 +10,49 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.SimplyLaced
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.ZMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple graphs of finite type
 
-A finite simple graph `G` with adjacency matrix `A` is read as a simply-laced diagram through its
-generalized Cartan matrix `2I - A` (`SimpleGraph.graphCartanMatrix`). This file connects that
-matrix with the finite-type Cartan matrices of `TauCeti.IsFiniteType` and their classification:
-the diagram of `2I - A` is `G` itself, a positive definite `2I - A` over any linear ordered field is
-of finite type, and a connected graph whose `2I - A` is of finite type is isomorphic to the diagram
-of the standard Cartan matrix of a valid simply-laced Dynkin type. In other words, a connected
-simple graph has a positive definite form `2I - A` exactly when it is a Dynkin diagram of type `A`,
-`D` or `E`.
+A finite simple graph $`G` with adjacency matrix $`A` is read as a simply-laced diagram through its
+generalized Cartan matrix $`2I - A` ({name}`SimpleGraph.graphCartanMatrix`). This file connects that
+matrix with the finite-type Cartan matrices of {name}`TauCeti.IsFiniteType` and their
+classification: the diagram of $`2I - A` is $`G` itself, a positive definite $`2I - A` over any
+linear ordered field is of finite type, and a connected graph whose $`2I - A` is of finite type is
+isomorphic to the diagram of the standard Cartan matrix of a valid simply-laced Dynkin type. In
+other words, a connected simple graph has a positive definite form $`2I - A` exactly when it is a
+Dynkin diagram of type $`A`, $`D` or $`E`.
 
 ## Main results
 
-* `SimpleGraph.diagramGraph_graphCartanMatrix`: the diagram of `2I - A` is `G`.
-* `SimpleGraph.isFiniteType_graphCartanMatrix_of_posDef`: if `2I - A` is positive definite over a
-  linear ordered field, then it is of finite type.
-* `SimpleGraph.exists_dynkinType_iso_of_isFiniteType_graphCartanMatrix`: a connected graph whose
-  `2I - A` is of finite type is isomorphic to the diagram of a valid simply-laced Dynkin type.
-* `SimpleGraph.graphCartanMatrix_diagramGraph_cartanMatrix`: the standard Cartan matrix of a
-  Dynkin type whose Cartan matrix is simply laced is `2I - A` of its diagram.
-* `SimpleGraph.posDef_graphCartanMatrix_iff`: a connected graph has a positive definite `2I - A`
-  exactly when it is isomorphic to the diagram of a valid simply-laced Dynkin type.
-* `SimpleGraph.exists_valid_isSimplyLaced_dynkinType_iso_iff`: every standard Dynkin diagram is
-  isomorphic as a simple graph to the diagram of a simply-laced Dynkin type.
-* `TauCeti.DynkinType.isAcyclic_diagramGraph_cartanMatrix` and
-  `TauCeti.DynkinType.isBipartite_diagramGraph_cartanMatrix`: every standard Dynkin diagram is
-  acyclic and bipartite.
-* `SimpleGraph.exists_pos_two_mul_le_sum_of_not_exists_dynkinType_iso`: a connected graph which is
-  not a Dynkin diagram carries a positive weight `δ` with `2 δ i ≤ ∑_{j ∼ i} δ j` at every vertex;
-  such a graph has no isolated vertex
-  (`SimpleGraph.exists_adj_of_pos_two_mul_le_sum`,
-  in `Combinatorics/SimpleGraph/AdditiveFunction.lean`).
+* {forward}`SimpleGraph.diagramGraph_graphCartanMatrix`: the diagram of $`2I - A` is $`G`.
+* {forward}`SimpleGraph.isFiniteType_graphCartanMatrix_of_posDef`: if $`2I - A` is positive definite
+  over a linear ordered field, then it is of finite type.
+* {forward}`SimpleGraph.exists_dynkinType_iso_of_isFiniteType_graphCartanMatrix`: a connected graph
+  whose $`2I - A` is of finite type is isomorphic to the diagram of a valid simply-laced Dynkin
+  type.
+* {forward}`SimpleGraph.graphCartanMatrix_diagramGraph_cartanMatrix`: the standard Cartan matrix of
+  a Dynkin type whose Cartan matrix is simply laced is $`2I - A` of its diagram.
+* {forward}`SimpleGraph.posDef_graphCartanMatrix_iff`: a connected graph has a positive definite
+  $`2I - A` exactly when it is isomorphic to the diagram of a valid simply-laced Dynkin type.
+* {forward}`SimpleGraph.exists_valid_isSimplyLaced_dynkinType_iso_iff`: every standard Dynkin
+  diagram is isomorphic as a simple graph to the diagram of a simply-laced Dynkin type.
+* {forward}`TauCeti.DynkinType.isAcyclic_diagramGraph_cartanMatrix` and
+  {forward}`TauCeti.DynkinType.isBipartite_diagramGraph_cartanMatrix`: every standard Dynkin diagram
+  is acyclic and bipartite.
+* {forward}`SimpleGraph.exists_pos_two_mul_le_sum_of_not_exists_dynkinType_iso`: a connected graph
+  which is not a Dynkin diagram carries a positive weight $`\delta` with
+  $`2 \delta i \le \sum_{j \sim i} \delta j` at every vertex; such a graph has no isolated vertex
+  ({name}`SimpleGraph.exists_adj_of_pos_two_mul_le_sum`, in
+  {module}`TauCeti.Combinatorics.SimpleGraph.AdditiveFunction`).
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4.
-* V. G. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4.
+* V. G. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4.
 -/
 
 public section
@@ -59,7 +63,7 @@ open Matrix TauCeti
 
 variable {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The diagram of the generalized Cartan matrix `2I - A` of a simple graph is the graph itself. -/
+/-- The diagram of the generalized Cartan matrix $`2I - A` of a simple graph is the graph itself. -/
 @[simp]
 theorem diagramGraph_graphCartanMatrix : diagramGraph (G.graphCartanMatrix ℤ) = G := by
   ext i j
@@ -71,8 +75,8 @@ theorem diagramGraph_graphCartanMatrix : diagramGraph (G.graphCartanMatrix ℤ) 
 
 variable {G} [Finite V]
 
-/-- **A positive definite graph Cartan matrix is of finite type.** If `2I - A` is positive
-definite over some linear ordered field, then the integer matrix `2I - A` is of finite type. -/
+/-- *A positive definite graph Cartan matrix is of finite type.* If $`2I - A` is positive
+definite over some linear ordered field, then the integer matrix $`2I - A` is of finite type. -/
 theorem isFiniteType_graphCartanMatrix_of_posDef {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [StarRing R] (h : (G.graphCartanMatrix R).PosDef) :
     IsFiniteType (G.graphCartanMatrix ℤ) := by
@@ -95,10 +99,11 @@ theorem isFiniteType_graphCartanMatrix_of_posDef {R : Type*} [Field R] [LinearOr
   rwa [star_trivial]
 
 omit [Finite V] in
-/-- **A connected graph of finite type is a simply-laced Dynkin diagram.** If the generalized
-Cartan matrix `2I - A` of a connected simple graph `G` is of finite type, then `G` is isomorphic to
-the diagram of the standard Cartan matrix of a valid Dynkin type, which is of type `A`, `D` or `E`:
-the standard matrix is a relabelling of `2I - A`, whose off-diagonal entries are `0` or `-1`. -/
+/-- *A connected graph of finite type is a simply-laced Dynkin diagram.* If the generalized Cartan
+matrix $`2I - A` of a connected simple graph {lean}`G` is of finite type, then {lean}`G` is
+isomorphic to the diagram of the standard Cartan matrix of a valid Dynkin type, which is of type
+$`A`, $`D` or $`E`: the standard matrix is a relabelling of $`2I - A`, whose off-diagonal entries
+are $`0` or $`-1`. -/
 theorem exists_dynkinType_iso_of_isFiniteType_graphCartanMatrix (hG : G.Connected)
     (h : IsFiniteType (G.graphCartanMatrix ℤ)) :
     ∃ t : DynkinType, t.Valid ∧ t.IsSimplyLaced ∧
@@ -118,8 +123,8 @@ theorem exists_dynkinType_iso_of_isFiniteType_graphCartanMatrix (hG : G.Connecte
   rw [hG']
   exact Iso.comap e _
 
-/-- **The diagram of a simply-laced standard Cartan matrix recovers that matrix**: for a Dynkin
-type whose Cartan matrix is simply laced, the matrix is `2I - A` of its diagram. -/
+/-- *The diagram of a simply-laced standard Cartan matrix recovers that matrix*: for a Dynkin
+type whose Cartan matrix is simply laced, the matrix is $`2I - A` of its diagram. -/
 @[simp]
 theorem graphCartanMatrix_diagramGraph_cartanMatrix {t : DynkinType}
     (ht : t.cartanMatrix.IsSimplyLaced) :
@@ -131,11 +136,12 @@ theorem graphCartanMatrix_diagramGraph_cartanMatrix {t : DynkinType}
   rcases ht hij with h | h <;> simp [h] at hzero <;> simp [hij, h, hzero]
 
 omit [Finite V] in
-/-- **A graph isomorphic to the diagram of a standard Cartan matrix has a positive definite
-`2I - A`.** The underlying graph of every standard Dynkin diagram is isomorphic to that of a
-simply-laced one (`TauCeti.DynkinType.exists_isSimplyLaced_diagramGraph_iso`), whose matrix `2I - A`
-is the standard Cartan matrix (`SimpleGraph.graphCartanMatrix_diagramGraph_cartanMatrix`), which is
-positive definite; an isomorphism of graphs relabels `2I - A`. -/
+/-- *A graph isomorphic to the diagram of a standard Cartan matrix has a positive definite
+$`2I - A`.* The underlying graph of every standard Dynkin diagram is isomorphic to that of a
+simply-laced one ({name}`TauCeti.DynkinType.exists_isSimplyLaced_diagramGraph_iso`), whose matrix
+$`2I - A` is the standard Cartan matrix
+({name}`SimpleGraph.graphCartanMatrix_diagramGraph_cartanMatrix`), which is positive definite; an
+isomorphism of graphs relabels $`2I - A`. -/
 theorem posDef_graphCartanMatrix_of_iso {t : DynkinType} (φ : G ≃g diagramGraph t.cartanMatrix) :
     (G.graphCartanMatrix ℚ).PosDef := by
   obtain ⟨s, hs, -, ⟨e⟩⟩ := t.exists_isSimplyLaced_diagramGraph_iso
@@ -151,8 +157,8 @@ theorem posDef_graphCartanMatrix_of_iso {t : DynkinType} (φ : G ≃g diagramGra
   rw [hrel]
   exact (s.posDef_map_intCast_cartanMatrix_of_isSimplyLaced hs').submatrix ψ.injective
 
-/-- **A connected graph has a positive definite `2I - A` exactly when it is a simply-laced Dynkin
-diagram**, that is, isomorphic to the diagram of a valid Dynkin type of type `A`, `D` or `E`. -/
+/-- *A connected graph has a positive definite $`2I - A` exactly when it is a simply-laced Dynkin
+diagram*, that is, isomorphic to the diagram of a valid Dynkin type of type $`A`, $`D` or $`E`. -/
 theorem posDef_graphCartanMatrix_iff (hG : G.Connected) :
     (G.graphCartanMatrix ℚ).PosDef ↔ ∃ t : DynkinType, t.Valid ∧ t.IsSimplyLaced ∧
       Nonempty (G ≃g diagramGraph t.cartanMatrix) := by
@@ -187,8 +193,9 @@ theorem exists_valid_isSimplyLaced_dynkinType_iso_iff (G : SimpleGraph V) :
 /-! ### Superadditive weights on graphs of infinite type -/
 
 omit [Finite V] in
-/-- **A graph whose `2I - A` is not positive definite carries a superadditive weight**: a nonzero
-nonnegative real weight `δ` with `2 δ i ≤ ∑_{j ∼ i} δ j` at every vertex. -/
+/-- *A graph whose $`2I - A` is not positive definite carries a superadditive weight*: a nonzero
+nonnegative real weight $`\delta` with $`2 \delta i \le \sum_{j \sim i} \delta j` at every vertex.
+-/
 theorem exists_nonneg_two_mul_le_sum_of_not_posDef [Fintype V]
     (h : ¬ (G.graphCartanMatrix ℝ).PosDef) :
     ∃ δ : V → ℝ, 0 ≤ δ ∧ δ ≠ 0 ∧ ∀ i, 2 * δ i ≤ ∑ j ∈ G.neighborFinset i, δ j := by
@@ -202,9 +209,10 @@ theorem exists_nonneg_two_mul_le_sum_of_not_posDef [Fintype V]
   linarith
 
 omit [Finite V] [DecidableEq V] in
-/-- **A connected non-Dynkin graph carries a positive superadditive weight.** If a connected finite
-simple graph `G` is not isomorphic to the diagram of any valid Dynkin type, then some real weight
-`δ`, positive at every vertex, satisfies `2 δ i ≤ ∑_{j ∼ i} δ j` at every vertex. -/
+/-- *A connected non-Dynkin graph carries a positive superadditive weight.* If a connected finite
+simple graph {lean}`G` is not isomorphic to the diagram of any valid Dynkin type, then some real
+weight $`\delta`, positive at every vertex, satisfies $`2 \delta i \le \sum_{j \sim i} \delta j` at
+every vertex. -/
 theorem exists_pos_two_mul_le_sum_of_not_exists_dynkinType_iso [Fintype V] (hG : G.Connected)
     (hD : ¬ ∃ t : DynkinType, t.Valid ∧ Nonempty (G ≃g diagramGraph t.cartanMatrix)) :
     ∃ δ : V → ℝ, (∀ i, 0 < δ i) ∧ ∀ i, 2 * δ i ≤ ∑ j ∈ G.neighborFinset i, δ j := by

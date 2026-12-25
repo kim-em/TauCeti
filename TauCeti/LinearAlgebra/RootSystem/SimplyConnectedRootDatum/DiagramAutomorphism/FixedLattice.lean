@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.FixedSubmodule.Permutation
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism
 
+set_option doc.verso true
+
 /-!
 # The integral fixed lattice of a native diagram automorphism
 

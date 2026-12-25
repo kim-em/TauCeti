@@ -8,60 +8,66 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.GeneralLinearBaseChange
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.ClosedRootSubgroup
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the pinned Geck carrier
 
-For a valid Dynkin type `t`, `DynkinType.geckGroupScheme` is the explicit integral affine group
-scheme obtained by closing the numbered Geck root subgroups and the Geck weight torus inside a
-general linear group. This file specializes the base-change construction for a general Kostant
-toral closure to that pinned carrier.
+For a valid Dynkin type $`t`,
+{name (full := TauCeti.DynkinType.geckGroupScheme)}`DynkinType.geckGroupScheme` is the explicit
+integral affine group scheme obtained by closing the numbered Geck root subgroups and the Geck
+weight torus inside a general linear group. This file specializes the base-change construction for a
+general Kostant toral closure to that pinned carrier.
 
-For every commutative ring `A`, `geckBaseChangeDefiningIdeal` is an ideal in `O(GLₙ/A)` whose
-quotient is canonically the scalar extension of the integral coordinate Hopf algebra. The
-transported numbered root-subgroup maps and weight-torus map factor through that quotient. Thus
-the explicit integral carrier and its pinned generators base-change together; none of the data is
-chosen anew over `A`. The numbered root-subgroup coordinate maps remain surjective, so these
-copies of the additive group remain closed after arbitrary base change.
+For every commutative ring $`A`,
+{forward (full := TauCeti.DynkinType.geckBaseChangeDefiningIdeal)}`geckBaseChangeDefiningIdeal` is
+an ideal in $`O(\operatorname{GL}_n/A)` whose quotient is canonically the scalar extension of the
+integral coordinate Hopf algebra. The transported numbered root-subgroup maps and weight-torus map
+factor through that quotient. Thus the explicit integral carrier and its pinned generators
+base-change together; none of the data is chosen anew over $`A`. The numbered root-subgroup
+coordinate maps remain surjective, so these copies of the additive group remain closed after
+arbitrary base change.
 
-The defining ideal transported from `ℤ` is contained in the common kernel of the transported
-generators. Equality is not asserted over an arbitrary, possibly non-flat, base: additional
-equations can appear after specialization. Nor does this file assert that the carrier is
+The defining ideal transported from $`\mathbb{Z}` is contained in the common kernel of the
+transported generators. Equality is not asserted over an arbitrary, possibly non-flat, base:
+additional equations can appear after specialization. Nor does this file assert that the carrier is
 reductive or that the represented weight torus is maximal.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckBaseChangeDefiningIdeal`: the transported defining ideal in
-  `O(GLₙ/A)`.
-* `TauCeti.DynkinType.geckBaseChangeCoordinateIso`: its quotient is the scalar extension of the
-  integral Geck coordinate Hopf algebra.
-* `TauCeti.DynkinType.geckBaseChangePointsMulEquiv`: the points of that quotient in a commutative
-  `A`-algebra are the matrix points of the integral carrier over that algebra.
-* `TauCeti.DynkinType.geckRootSubgroupToBaseChangeCoordinateMap`: the transported numbered root
-  subgroup factored through the specialized carrier.
-* `TauCeti.DynkinType.geckWeightTorusToBaseChangeCoordinateMap`: the transported weight torus
-  factored through the specialized carrier.
-* `TauCeti.DynkinType.geckGeneratorCoordinateAlgebra` and
-  `TauCeti.DynkinType.geckGeneratorCoordinateMap`: the transported numbered root subgroups and
-  weight torus as one family of coordinate maps into `GLₙ/A`.
-* `TauCeti.DynkinType.geckGeneratorCoordinateAlgebraBaseChangeIso`: the coordinate algebras of
-  that family over `K` are the scalar extensions of those over `k`.
+* {forward}`TauCeti.DynkinType.geckBaseChangeDefiningIdeal`: the transported defining ideal in
+  $`O(\operatorname{GL}_n/A)`.
+* {forward}`TauCeti.DynkinType.geckBaseChangeCoordinateIso`: its quotient is the scalar extension of
+  the integral Geck coordinate Hopf algebra.
+* {forward}`TauCeti.DynkinType.geckBaseChangePointsMulEquiv`: the points of that quotient in a
+  commutative $`A`-algebra are the matrix points of the integral carrier over that algebra.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupToBaseChangeCoordinateMap`: the transported numbered
+  root subgroup factored through the specialized carrier.
+* {forward}`TauCeti.DynkinType.geckWeightTorusToBaseChangeCoordinateMap`: the transported weight
+  torus factored through the specialized carrier.
+* {forward}`TauCeti.DynkinType.geckGeneratorCoordinateAlgebra` and
+  {forward}`TauCeti.DynkinType.geckGeneratorCoordinateMap`: the transported numbered root subgroups
+  and weight torus as one family of coordinate maps into $`\operatorname{GL}_n/A`.
+* {forward}`TauCeti.DynkinType.geckGeneratorCoordinateAlgebraBaseChangeIso`: the coordinate algebras
+  of that family over $`K` are the scalar extensions of those over $`k`.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckBaseChangeDefiningIdeal_le_commonKernel`: the transported carrier
+* {forward}`TauCeti.DynkinType.geckBaseChangeDefiningIdeal_le_commonKernel`: the transported carrier
   contains the subgroup generated after base change by those maps.
-* `TauCeti.DynkinType.pointToGeneralLinear_mapDomain_geckRootSubgroupToBaseChangeCoordinateMap`:
+* {forward}`TauCeti.DynkinType.pointToGeneralLinear_mapDomain_geckRootSubgroupToBaseChangeCoordinateMap`:
   on points, the factored root-subgroup map is the numbered Geck root-subgroup matrix.
-* `TauCeti.DynkinType.geckGeneratorCoordinateMap_baseChange`: the generator family over `K` is the
-  scalar extension of the family over `k`.
+* {forward}`TauCeti.DynkinType.geckGeneratorCoordinateMap_baseChange`: the generator family over
+  $`K` is the scalar extension of the family over $`k`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* B. Conrad, _Reductive Group Schemes_, §1.
 -/
 
 public section
@@ -78,8 +84,8 @@ noncomputable section
 variable (t : DynkinType) (ht : t.Valid)
 variable (A : Type v) [CommRing A]
 
-/-- The Hopf ideal in `O(GLₙ/A)` obtained by transporting the defining ideal of the integral Geck
-carrier along `ℤ → A`. -/
+/-- The Hopf ideal in $`O(\operatorname{GL}_n/A)` obtained by transporting the defining ideal of the
+integral Geck carrier along $`\mathbb{Z} \to A`. -/
 def geckBaseChangeDefiningIdeal :
     HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht)) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIdeal
@@ -89,7 +95,7 @@ def geckBaseChangeDefiningIdeal :
     (t.isNilpotent_geckRepresentation_rootGenerator ht)
     (t.geckCoordinateBasisFin ht) (t.geckWeightFin ht) A
 
-/-- The coordinate Hopf algebra cut out over `A` by the transported Geck defining ideal is
+/-- The coordinate Hopf algebra cut out over {name}`A` by the transported Geck defining ideal is
 canonically the scalar extension of the integral coordinate Hopf algebra. -/
 def geckBaseChangeCoordinateIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht))
@@ -106,7 +112,7 @@ def geckBaseChangeCoordinateIso :
     (t.geckDefiningIdeal_def ht)
 
 /-- The base-change coordinate isomorphism is compatible with the quotient presentation inside
-`GLₙ`. -/
+$`\operatorname{GL}_n`. -/
 @[simp]
 theorem mkQuotient_comp_geckBaseChangeCoordinateIso_hom :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht))
@@ -128,17 +134,17 @@ theorem mkQuotient_comp_geckBaseChangeCoordinateIso_hom :
 
 /-! ## Points of the base-changed carrier -/
 
-/-- **The points of the base-changed Geck carrier are its matrix-valued points over the new
-base.**
+/-- *The points of the base-changed Geck carrier are its matrix-valued points over the new
+base.*
 
-This is `CommHopfAlgCat.baseChangeIsoPointsMulEquiv`, read at the transport
-`geckBaseChangeCoordinateIso`, followed by the represented-points equivalence of the integral
+This is {name}`CommHopfAlgCat.baseChangeIsoPointsMulEquiv`, read at the transport
+{name}`geckBaseChangeCoordinateIso`, followed by the represented-points equivalence of the integral
 Geck carrier. Thus this definition uses the scalar extension constructed above rather than
-choosing a new carrier over `A`.
+choosing a new carrier over {name}`A`.
 
-The value algebra `B` is an arbitrary commutative `A`-algebra, so this identifies the points of
-the specialized carrier at every value algebra rather than only at `A`; taking `B` to be
-`CommAlgCat.of A A` reads its `A`-points. -/
+The value algebra {name}`B` is an arbitrary commutative {name}`A`-algebra, so this identifies the
+points of the specialized carrier at every value algebra rather than only at {name}`A`; taking
+{name}`B` to be {lean}`CommAlgCat.of A A` reads its {name}`A`-points. -/
 def geckBaseChangePointsMulEquiv (B : CommAlgCat.{w} A) :
     HopfAlgebra.points (R := A)
         (H := CommHopfAlgCat.quotient
@@ -149,11 +155,11 @@ def geckBaseChangePointsMulEquiv (B : CommAlgCat.{w} A) :
     (t.geckPointsPresentation ht
       (CommAlgCat.restrictScalarsObj (algebraMap ℤ A) B)).mulEquiv
 
-/-- Under `geckBaseChangePointsMulEquiv`, a quotient point has the same ambient invertible matrix
-as its composite with the quotient map over `A`.
+/-- Under {name}`geckBaseChangePointsMulEquiv`, a quotient point has the same ambient invertible
+matrix as its composite with the quotient map over {name}`A`.
 
-This is not a `simp` lemma: simp never retrieves it, because its discrimination-tree key records
-the unreduced carriers of the points groups, so apply it by name. -/
+This is not a {tactic}`simp` lemma: simp never retrieves it, because its discrimination-tree key
+records the unreduced carriers of the points groups, so apply it by name. -/
 theorem coe_geckBaseChangePointsMulEquiv_apply (B : CommAlgCat.{w} A)
     (q : HopfAlgebra.points (R := A)
       (H := CommHopfAlgCat.quotient
@@ -172,11 +178,11 @@ theorem coe_geckBaseChangePointsMulEquiv_apply (B : CommAlgCat.{w} A)
     (t.geckBaseChangeCoordinateIso ht A)
     (t.mkQuotient_comp_geckBaseChangeCoordinateIso_hom ht A) B q
 
-/-- Under the inverse of `geckBaseChangePointsMulEquiv`, the ambient point of the quotient point
-attached to a Geck point is the one read off its invertible matrix.
+/-- Under the inverse of {name}`geckBaseChangePointsMulEquiv`, the ambient point of the quotient
+point attached to a Geck point is the one read off its invertible matrix.
 
-This is not a `simp` lemma: simp never retrieves it, because its discrimination-tree key records
-the unreduced carriers of the points groups, so apply it by name. -/
+This is not a {tactic}`simp` lemma: simp never retrieves it, because its discrimination-tree key
+records the unreduced carriers of the points groups, so apply it by name. -/
 theorem quotientPointsHom_geckBaseChangePointsMulEquiv_symm (B : CommAlgCat.{w} A)
     (g : t.geckPoints ht B) :
     CommHopfAlgCat.quotientPointsHom
@@ -190,14 +196,15 @@ theorem quotientPointsHom_geckBaseChangePointsMulEquiv_symm (B : CommAlgCat.{w} 
   rw [MulEquiv.apply_symm_apply] at h
   rw [h, MulEquiv.symm_apply_apply]
 
-/-- **The identification of the base-changed Geck carrier's points is natural in the value
-algebra.** A morphism `χ : B ⟶ C` of value `A`-algebras acts on the specialized carrier's points
-by `HopfAlgebra.mapPoints` and on the Geck points by the shared presentation map along the same
-morphism with its scalars restricted to `ℤ`, and the equivalence intertwines the two. A consumer
-can therefore use it functorially without unfolding its composite implementation.
+/-- *The identification of the base-changed Geck carrier's points is natural in the value algebra.*
+A morphism $`\chi : B \longrightarrow C` of value {name}`A`-algebras acts on the specialized
+carrier's points by {name}`HopfAlgebra.mapPoints` and on the Geck points by the shared presentation
+map along the same morphism with its scalars restricted to $`\mathbb{Z}`, and the equivalence
+intertwines the two. A consumer can therefore use it functorially without unfolding its composite
+implementation.
 
-This is not a `simp` lemma: simp never retrieves it, because its discrimination-tree key records
-the unreduced carriers of the points groups, so apply it by name. -/
+This is not a {tactic}`simp` lemma: simp never retrieves it, because its discrimination-tree key
+records the unreduced carriers of the points groups, so apply it by name. -/
 theorem geckBaseChangePointsMulEquiv_mapPoints {B C : CommAlgCat.{w} A} (χ : B ⟶ C)
     (q : HopfAlgebra.points (R := A)
       (H := CommHopfAlgCat.quotient
@@ -220,8 +227,8 @@ theorem geckBaseChangePointsMulEquiv_mapPoints {B C : CommAlgCat.{w} A} (χ : B 
   -- Restricting the scalars of `χ` to `ℤ` leaves its underlying ring homomorphism unchanged.
   rfl
 
-/-- The base change to `A` of a numbered integral Geck root-subgroup coordinate map, transported
-to the coordinate Hopf algebras constructed directly over `A`. -/
+/-- The base change to {name}`A` of a numbered integral Geck root-subgroup coordinate map,
+transported to the coordinate Hopf algebras constructed directly over {name}`A`. -/
 def geckRootSubgroupBaseChangeCoordinateMap
     (i : Fin t.rank ⊕ Fin t.rank) :
     GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht) ⟶
@@ -245,7 +252,7 @@ theorem geckRootSubgroupBaseChangeCoordinateMap_def (i : Fin t.rank ⊕ Fin t.ra
         (t.geckCoordinateBasisFin ht) A :=
   (rfl)
 
-/-- The base-changed `i`th Geck root-subgroup coordinate map factored through the transported
+/-- The base-changed {lean}`i`th Geck root-subgroup coordinate map factored through the transported
 Geck carrier. -/
 def geckRootSubgroupToBaseChangeCoordinateMap
     (i : Fin t.rank ⊕ Fin t.rank) :
@@ -305,7 +312,7 @@ theorem pointToGeneralLinear_mapDomain_geckRootSubgroupToBaseChangeCoordinateMap
   erw [BialgHom.mapDomain_apply, CommHopfAlgCat.quotientPointsHom_apply,
     CommHopfAlgCat.Hom.mapPointsFunctor_app_apply]
 
-/-- Under the Geck coordinate isomorphism, the factored `i`th root-subgroup map is the
+/-- Under the Geck coordinate isomorphism, the factored {lean}`i`th root-subgroup map is the
 scalar extension of its integral coordinate map. -/
 @[simp]
 theorem geckBaseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap
@@ -345,8 +352,8 @@ theorem geckRootSubgroupToBaseChangeCoordinateMap_surjective
     (t.geckRootSubgroupCoordinateMap ht i) (t.geckRootSubgroupCoordinateMap_surjective ht i)
     (t.geckBaseChangeCoordinateIso ht A) (AdditiveGroup.coordinateHopfAlgebraBaseChangeIso ℤ A)
 
-/-- The base change to `A` of the integral Geck weight-torus coordinate map, transported to the
-coordinate Hopf algebras constructed directly over `A`. -/
+/-- The base change to {name}`A` of the integral Geck weight-torus coordinate map, transported to
+the coordinate Hopf algebras constructed directly over {name}`A`. -/
 def geckWeightTorusBaseChangeCoordinateMap :
     GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht) ⟶
       (DiagonalizableGroup.coordinateRing A
@@ -485,7 +492,7 @@ theorem geckBaseChangeCoordinateIso_hom_comp_weightTorusBaseChangeMap :
 
 /-- The coordinate algebras of the transported numbered Geck root subgroups and the transported
 Geck weight torus: an affine line for each numbered root subgroup, and the split torus of rank
-`t.rank`. -/
+{lean}`t.rank`. -/
 abbrev geckGeneratorCoordinateAlgebra :
     Sum (Fin t.rank ⊕ Fin t.rank) Unit → CommHopfAlgCat A
   | .inl _ => AdditiveGroup.coordinateHopfAlgebra A
@@ -493,7 +500,7 @@ abbrev geckGeneratorCoordinateAlgebra :
       (SplitTorus.characterGroup (Fin t.rank))).obj
 
 /-- The coordinate maps of the transported numbered Geck root subgroups and the transported Geck
-weight torus into `GLₙ/A`, as one family. -/
+weight torus into $`\operatorname{GL}_n/A`, as one family. -/
 def geckGeneratorCoordinateMap (j : Sum (Fin t.rank ⊕ Fin t.rank) Unit) :
     GeneralLinear.coordinateHopfAlgebra A (t.geckDim ht) ⟶
       t.geckGeneratorCoordinateAlgebra A j :=
@@ -515,8 +522,8 @@ theorem geckGeneratorCoordinateMap_inr :
       t.geckWeightTorusBaseChangeCoordinateMap ht A := by
   simp [geckGeneratorCoordinateMap]
 
-/-- The closed subgroup of `GLₙ/A` generated by the transported numbered Geck root subgroups and
-the transported weight torus lies in the base change of the integral Geck carrier.
+/-- The closed subgroup of $`\operatorname{GL}_n/A` generated by the transported numbered Geck root
+subgroups and the transported weight torus lies in the base change of the integral Geck carrier.
 
 The reverse inclusion is not asserted over an arbitrary base ring. -/
 theorem geckBaseChangeDefiningIdeal_le_commonKernel :
@@ -543,9 +550,9 @@ section Tower
 
 variable (k : Type v) (K : Type max v w) [CommRing k] [CommRing K] [Algebra k K]
 
-/-- The coordinate Hopf algebras of the Geck generators over `K` are the scalar extensions of
-those over `k`: the affine line for a numbered root subgroup, and the split torus of rank
-`t.rank` for the weight torus. -/
+/-- The coordinate Hopf algebras of the Geck generators over {lean}`K` are the scalar extensions of
+those over {lean}`k`: the affine line for a numbered root subgroup, and the split torus of rank
+{lean}`t.rank` for the weight torus. -/
 def geckGeneratorCoordinateAlgebraBaseChangeIso :
     ∀ j, CommHopfAlgCat.baseChange (K := K) (t.geckGeneratorCoordinateAlgebra k j) ≅
       t.geckGeneratorCoordinateAlgebra K j
@@ -554,9 +561,10 @@ def geckGeneratorCoordinateAlgebraBaseChangeIso :
       (MonoidAlgebra.scalarTensorBialgEquiv k K
         (G := SplitTorus.characterGroup (Fin t.rank)))
 
-/-- **The Geck generators commute with scalar extension.** For a ring map `k → K`, each numbered
-root-subgroup or weight-torus coordinate map over `K` is the scalar extension of the one over `k`,
-read through the coordinate identifications of `GLₙ` and of the generator's domain. -/
+/-- *The Geck generators commute with scalar extension.* For a ring map $`k \to K`, each numbered
+root-subgroup or weight-torus coordinate map over {lean}`K` is the scalar extension of the one over
+{lean}`k`, read through the coordinate identifications of $`\operatorname{GL}_n` and of the
+generator's domain. -/
 theorem geckGeneratorCoordinateMap_baseChange (j : Sum (Fin t.rank ⊕ Fin t.rank) Unit) :
     (GeneralLinear.coordinateHopfAlgebraBaseChangeIso k K (t.geckDim ht)).inv ≫
         CommHopfAlgCat.baseChangeMap (t.geckGeneratorCoordinateMap ht k j) ≫

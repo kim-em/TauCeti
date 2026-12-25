@@ -8,38 +8,42 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.SimplyLaced
 public import TauCeti.LinearAlgebra.RootSystem.Raising
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising a root to the highest root
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root system. The raising step
-`RootPairing.Base.exists_root_eq_add_root_and_sub_mem_posRootCone` characterizes the highest root
-`θ` by a root-string test: a positive root to which no simple root can be added is `θ`. So `θ` is
-greatest and not merely maximal, which also reads as a statement about coefficients in the simple
-roots: those of `θ` dominate those of every root, and `θ` is the unique maximum of every strictly
-positive weighting of the coefficients.
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root system. The raising step
+{name}`RootPairing.Base.exists_root_eq_add_root_and_sub_mem_posRootCone` characterizes the highest
+root $`\theta` by a root-string test: a positive root to which no simple root can be added is
+$`\theta`. So $`\theta` is greatest and not merely maximal, which also reads as a statement about
+coefficients in the simple roots: those of $`\theta` dominate those of every root, and $`\theta` is
+the unique maximum of every strictly positive weighting of the coefficients.
 
 When the Cartan matrix is simply laced the test can be run by reflections alone: all roots have the
-same length, so `α + αₖ` is the reflection of `α` in `αₖ`, and every maximal sequence of simple
-reflections raising the height by one ends at `θ`. Without the hypothesis, in `B₂` the positive root
-`e₁` lies below the root `e₁ + e₂` but its simple reflections do not raise its height by one.
+same length, so $`\alpha + \alpha_k` is the reflection of $`\alpha` in $`\alpha_k`, and every
+maximal sequence of simple reflections raising the height by one ends at $`\theta`. Without the
+hypothesis, in $`B_2` the positive root $`e_1` lies below the root $`e_1 + e_2` but its simple
+reflections do not raise its height by one.
 
 ## Main results
 
-* `RootPairing.Base.eq_highestRoot_of_forall_root_add_notMem`: a positive root to which no simple
-  root can be added is the highest root.
-* `RootPairing.Base.toWeightBasisInt_repr_le_highestRoot` and
-  `RootPairing.Base.sum_mul_toWeightBasisInt_repr_lt_highestRoot`: the highest root in the integral
-  coordinates given by the simple roots.
-* `RootPairing.Base.exists_isSimpleRaise`: in a simply laced system every positive root other than
-  `θ` admits a simple reflection raising its height by one.
-* `RootPairing.Base.getLast_eq_highestRoot_of_isChain`: every maximal sequence of such steps ends
-  at `θ`.
+* {forward}`RootPairing.Base.eq_highestRoot_of_forall_root_add_notMem`: a positive root to which no
+  simple root can be added is the highest root.
+* {forward}`RootPairing.Base.toWeightBasisInt_repr_le_highestRoot` and
+  {forward}`RootPairing.Base.sum_mul_toWeightBasisInt_repr_lt_highestRoot`: the highest root in the
+  integral coordinates given by the simple roots.
+* {forward}`RootPairing.Base.exists_isSimpleRaise`: in a simply laced system every positive root
+  other than $`\theta` admits a simple reflection raising its height by one.
+* {forward}`RootPairing.Base.getLast_eq_highestRoot_of_isChain`: every maximal sequence of such
+  steps ends at $`\theta`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1, nos. 3 and 8.
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press, 2017, Appendix C, C.24.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1, nos. 3 and 8.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press, 2017, Appendix C, C.24.
 -/
 
 public section
@@ -64,7 +68,7 @@ section HighestRoot
 variable [Finite ι] [Nonempty ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
   [P.IsIrreducible]
 
-/-- **A positive root to which no simple root can be added is the highest root**: the highest root
+/-- *A positive root to which no simple root can be added is the highest root*: the highest root
 is greatest among the roots, and not merely maximal. -/
 theorem eq_highestRoot_of_forall_root_add_notMem {i : ι} (hi : b.IsPos i)
     (h : ∀ k ∈ b.support, P.root i + P.root k ∉ range P.root) : i = b.highestRoot := by
@@ -79,7 +83,7 @@ theorem eq_highestRoot_iff_forall_root_add_notMem {i : ι} (hi : b.IsPos i) :
   ⟨fun h _ hk ↦ h ▸ b.root_highestRoot_add_root_notMem hk,
     b.eq_highestRoot_of_forall_root_add_notMem hi⟩
 
-/-- **The coefficients of the highest root dominate those of every root**, in the integral basis of
+/-- *The coefficients of the highest root dominate those of every root*, in the integral basis of
 the root lattice given by the simple roots. -/
 theorem toWeightBasisInt_repr_le_highestRoot (j : ι) (k : b.support) :
     b.toWeightBasisInt.repr (P.rootSpanMem ℤ j) k ≤
@@ -97,7 +101,7 @@ theorem toWeightBasisInt_repr_le_highestRoot (j : ι) (k : b.support) :
   rw [Finsupp.single_apply]
   split_ifs <;> simp
 
-/-- **The highest root is the unique maximum of every strictly positive weighting** of the integral
+/-- *The highest root is the unique maximum of every strictly positive weighting* of the integral
 coefficients in the simple roots. -/
 theorem sum_mul_toWeightBasisInt_repr_lt_highestRoot {w : b.support → ℤ} (hw : ∀ k, 0 < w k) {j : ι}
     (hj : j ≠ b.highestRoot) :
@@ -118,8 +122,8 @@ section SimplyLaced
 variable [Finite ι] [Nonempty ι] [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
   [P.IsIrreducible]
 
-/-- **In a simply laced irreducible root system, every positive root other than the highest root
-admits a simple reflection raising its height by exactly one.** -/
+/-- *In a simply laced irreducible root system, every positive root other than the highest root
+admits a simple reflection raising its height by exactly one.* -/
 theorem exists_isSimpleRaise (hsl : b.cartanMatrix.IsSimplyLaced) {i : ι} (hi : b.IsPos i)
     (hne : i ≠ b.highestRoot) : ∃ j, b.IsSimpleRaise i j := by
   by_contra! h
@@ -127,8 +131,8 @@ theorem exists_isSimpleRaise (hsl : b.cartanMatrix.IsSimplyLaced) {i : ι} (hi :
   exact h _ (b.isSimpleRaise_iff.mpr
     ⟨k, hk, rfl, b.pairingIn_eq_neg_one_of_isSimplyLaced hsl hm⟩)
 
-/-- **In a simply laced irreducible root system, the highest root is the only positive root without
-a simple raising step.** -/
+/-- *In a simply laced irreducible root system, the highest root is the only positive root without
+a simple raising step.* -/
 theorem eq_highestRoot_iff_forall_not_isSimpleRaise (hsl : b.cartanMatrix.IsSimplyLaced) {i : ι}
     (hi : b.IsPos i) : i = b.highestRoot ↔ ∀ j, ¬ b.IsSimpleRaise i j :=
   ⟨fun h ↦ h ▸ b.not_isSimpleRaise_highestRoot, fun h ↦ by
@@ -136,8 +140,8 @@ theorem eq_highestRoot_iff_forall_not_isSimpleRaise (hsl : b.cartanMatrix.IsSimp
     obtain ⟨j, hj⟩ := b.exists_isSimpleRaise hsl hi hne
     exact h j hj⟩
 
-/-- **In a simply laced irreducible root system, simple raising steps lead every positive root to
-the highest root.** -/
+/-- *In a simply laced irreducible root system, simple raising steps lead every positive root to
+the highest root.* -/
 theorem reflTransGen_isSimpleRaise_highestRoot (hsl : b.cartanMatrix.IsSimplyLaced) {i : ι}
     (hi : b.IsPos i) : Relation.ReflTransGen b.IsSimpleRaise i b.highestRoot := by
   induction hn : (b.height b.highestRoot - b.height i).toNat using Nat.strong_induction_on
@@ -152,8 +156,8 @@ theorem reflTransGen_isSimpleRaise_highestRoot (hsl : b.cartanMatrix.IsSimplyLac
     omega
   exact .head hj (ih _ hlt (hj.isPos hi) rfl)
 
-/-- **In a simply laced irreducible root system, every maximal sequence of simple raising steps
-ends at the highest root.** Such a sequence starts at a positive root and has no further step from
+/-- *In a simply laced irreducible root system, every maximal sequence of simple raising steps
+ends at the highest root.* Such a sequence starts at a positive root and has no further step from
 its last root. -/
 theorem getLast_eq_highestRoot_of_isChain (hsl : b.cartanMatrix.IsSimplyLaced) {l : List ι}
     (hl : l ≠ []) (hchain : l.IsChain b.IsSimpleRaise) (hhead : b.IsPos (l.head hl))

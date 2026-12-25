@@ -7,53 +7,57 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Generated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard comodule of the generated Geck subgroup
 
-For a valid Dynkin type `t`, the closed subgroup of `GLₙ` generated over a commutative ring `R` by
-the `2 · rank` numbered Geck root subgroups and the Geck weight torus acts on `Rⁿ`, with
-`n = t.geckDim`. This is its standard comodule, the corestriction of the standard
-`O(GLₙ)`-comodule along the quotient coordinate map. It is the Geck module, the adjoint
-representation in Geck's construction, read in its integral coordinate basis.
+For a valid Dynkin type $`t`, the closed subgroup of $`\operatorname{GL}_n` generated over a
+commutative ring $`R` by the $`2 \cdot \operatorname{rank}` numbered Geck root subgroups and the
+Geck weight torus acts on $`R^n`, with $`n = \operatorname{geckDim}(t)`. This is its standard
+comodule, the corestriction of the standard $`O(\operatorname{GL}_n)`-comodule along the quotient
+coordinate map. It is the Geck module, the adjoint representation in Geck's construction, read in
+its integral coordinate basis.
 
 This file records the type-independent facts about it that an argument eliminating normal
 unipotent subgroups starts from: the comodule is faithful over every commutative ring; its
 subcomodules are stable under the numbered root-subgroup matrices, with any parameter; and its
 restriction to the weight torus is the sum of the coordinate lines with the Geck weights
-`TauCeti.DynkinType.geckWeightFin`.
+{name}`TauCeti.DynkinType.geckWeightFin`.
 
 Unlike the minuscule and spin carriers, the Geck weights are not all distinct: the zero weight
-occurs with multiplicity `t.rank`, once for each coordinate indexed by a simple root. So the weight
-decomposition alone does not split a subcomodule into coordinate lines, and simplicity of the
-comodule, where it holds, depends on the type and on the characteristic of the field. None is
-asserted here, nor is the generated subgroup identified with the base change of the integral Geck
-carrier.
+occurs with multiplicity $`\operatorname{rank}(t)`, once for each coordinate indexed by a simple
+root. So the weight decomposition alone does not split a subcomodule into coordinate lines, and
+simplicity of the comodule, where it holds, depends on the type and on the characteristic of the
+field. None is asserted here, nor is the generated subgroup identified with the base change of the
+integral Geck carrier.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckGeneratedWeightTorusCoordinateMap`: the weight torus factored through
-  the generated subgroup.
-* `TauCeti.DynkinType.geckGeneratedStandardComodule`: the standard comodule on `Rⁿ`.
+* {forward}`TauCeti.DynkinType.geckGeneratedWeightTorusCoordinateMap`: the weight torus factored
+  through the generated subgroup.
+* {forward}`TauCeti.DynkinType.geckGeneratedStandardComodule`: the standard comodule on $`R^n`.
 
 ## Main results
 
-* `TauCeti.DynkinType.isFaithful_geckGeneratedStandardComodule`: faithfulness over every
+* {forward}`TauCeti.DynkinType.isFaithful_geckGeneratedStandardComodule`: faithfulness over every
   commutative ring.
-* `TauCeti.DynkinType.geckRootSubgroupPoints_mulVec_mem_geckGeneratedSubcomodule`: subcomodules
-  are stable under the numbered root-subgroup matrices.
-* `TauCeti.DynkinType.geckGeneratedTorusCorestrict_eq_ofWeights`: the weight decomposition under
-  the weight torus.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupPoints_mulVec_mem_geckGeneratedSubcomodule`:
+  subcomodules are stable under the numbered root-subgroup matrices.
+* {forward}`TauCeti.DynkinType.geckGeneratedTorusCorestrict_eq_ofWeights`: the weight decomposition
+  under the weight torus.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
-The construction follows the generated type-`E₇` minuscule subgroup in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.StandardComodule`.
+The construction follows the generated type-$`E_7` minuscule subgroup in
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.StandardComodule`.
 -/
 
 public section
@@ -67,7 +71,7 @@ universe u v
 
 variable (t : DynkinType) (ht : t.Valid) (R : Type u) [CommRing R]
 
-/-- The Geck weight torus factored through the subgroup generated over `R`. -/
+/-- The Geck weight torus factored through the subgroup generated over {lean}`R`. -/
 noncomputable def geckGeneratedWeightTorusCoordinateMap :
     t.geckGeneratedCoordinateHopfAlgebra ht R ⟶
       (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (Fin t.rank))).obj :=
@@ -120,7 +124,7 @@ theorem pointToGeneralLinear_mapDomain_geckGeneratedCoordinateLift_inl
     exact congrArg (fun f ↦ q.ofConv (f.hom x)) hcomp
   rw [hpoint, pointToGeneralLinear_mapDomain_geckRootSubgroupToBaseChangeCoordinateMap]
 
-/-- The standard right comodule of the generated Geck subgroup on `Rⁿ`. -/
+/-- The standard right comodule of the generated Geck subgroup on $`R^n`. -/
 @[instance_reducible]
 noncomputable def geckGeneratedStandardComodule :
     Comodule R (t.geckGeneratedCoordinateHopfAlgebra ht R) (Fin (t.geckDim ht) → R) :=
@@ -128,8 +132,8 @@ noncomputable def geckGeneratedStandardComodule :
 
 attribute [local instance] geckGeneratedStandardComodule
 
-/-- **The standard comodule of the generated Geck subgroup is faithful over every commutative
-ring.** -/
+/-- *The standard comodule of the generated Geck subgroup is faithful over every commutative
+ring.* -/
 theorem isFaithful_geckGeneratedStandardComodule :
     Comodule.IsFaithful (k := R) (H := t.geckGeneratedCoordinateHopfAlgebra ht R)
       (V := Fin (t.geckDim ht) → R) :=
@@ -152,8 +156,8 @@ theorem geckRootSubgroupPoints_mulVec_mem_geckGeneratedSubcomodule
     (CommAlgCat.of R R) q, MulEquiv.apply_symm_apply] at h
   exact h
 
-/-- **Restricting the generated Geck subgroup's standard comodule to the weight torus gives the
-direct sum of the coordinate lines, with the Geck weights.** The zero weight occurs on each
+/-- *Restricting the generated Geck subgroup's standard comodule to the weight torus gives the
+direct sum of the coordinate lines, with the Geck weights.* The zero weight occurs on each
 coordinate indexed by a simple root. -/
 theorem geckGeneratedTorusCorestrict_eq_ofWeights :
     Comodule.Corestrict (t.geckGeneratedWeightTorusCoordinateMap ht R).hom.toCoalgHom =

@@ -10,96 +10,109 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond
 import TauCeti.Data.Finset.Max
 import TauCeti.Data.Rat.NumDenDvd
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bond gcds and `a`-chains of saturated chains in `W / W_λ`
+# Bond gcds and $`a`-chains of saturated chains in $`W / W_\lambda`
 
-Let `λ` be a dominant weight for a base of a finite reduced root datum, so that the weights and the
-pairings with coroots are integers. Each cover `y ⋖ x` of the parabolic quotient `W / W_λ` has a
-unique positive root label `β` with `y λ = s_β (x λ)`, and a positive integer **bond**
-`b_λ(x, y) = ⟨y λ, β^∨⟩ = -⟨x λ, β^∨⟩`, by `TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond`. For a
-saturated chain `C : x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of `W / W_λ` this file defines
+Let $`\lambda` be a dominant weight for a base of a finite reduced root datum, so that the weights
+and the pairings with coroots are integers. Each cover $`y \lessdot x` of the parabolic quotient
+$`W / W_\lambda` has a unique positive root label $`\beta` with $`y\lambda = s_\beta(x\lambda)`, and
+a positive integer *bond*
+$`b_\lambda(x, y) = \langle y\lambda, \beta^\vee \rangle = -\langle x\lambda, \beta^\vee \rangle`,
+by {module}`TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond`. For a saturated chain
+$`C : x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of $`W / W_\lambda` this file defines
 
-* the **bond gcd** `d(C)`, the gcd of the bonds `b_λ(x_{h-1}, x_h)` of its covers, with the
-  convention `d(C) = 0` for the chain of length `0`;
-* for a rational number `a`, the **`a`-chain** condition of Littelmann: `a ⟨x_{h-1} λ, β_h^∨⟩` is
-  an integer for every cover `x_h ⋖ x_{h-1}` of `C` with root label `β_h`.
+* the *bond gcd* $`d(C)`, the gcd of the bonds $`b_\lambda(x_{h-1}, x_h)` of its covers, with the
+  convention $`d(C) = 0` for the chain of length $`0`;
+* for a rational number $`a`, the *$`a`-chain* condition of Littelmann:
+  $`a \langle x_{h-1}\lambda, \beta_h^\vee \rangle` is an integer for every cover
+  $`x_h \lessdot x_{h-1}` of $`C` with root label $`\beta_h`.
 
-The main result is the divisibility criterion: writing `a = p / q` in lowest terms with `q > 0`,
-the chain `C` is an `a`-chain exactly when `q` divides `d(C)`. Since `p` and `q` are coprime,
-`a b` is an integer exactly when `q ∣ b`, and `q` divides every bond exactly when it divides their
-gcd. The bond gcd of a concatenation of two chains is the gcd of their bond gcds, so being an
-`a`-chain is checked piece by piece.
+The main result is the divisibility criterion: writing $`a = p / q` in lowest terms with $`q > 0`,
+the chain $`C` is an $`a`-chain exactly when $`q` divides $`d(C)`. Since $`p` and $`q` are coprime,
+$`a b` is an integer exactly when $`q \mid b`, and $`q` divides every bond exactly when it divides
+their gcd. The bond gcd of a concatenation of two chains is the gcd of their bond gcds, so being an
+$`a`-chain is checked piece by piece.
 
-In Littelmann's description of the Lakshmibai–Seshadri paths of shape `λ`, a pair of cosets
-`τ > σ` can follow each other at a rational break `a` exactly when there is an `a`-chain for
-`(τ, σ)`; the bond gcd turns that condition into a divisibility. The gcd does not depend on the
-saturated chain from `τ` to `σ`, by `TauCeti.bondGcd_eq_intervalBondGcd` in
-`TauCeti.LinearAlgebra.RootSystem.Weyl.IntervalBondGcd`.
+In Littelmann's description of the Lakshmibai–Seshadri paths of shape $`\lambda`, a pair of cosets
+$`\tau > \sigma` can follow each other at a rational break $`a` exactly when there is an $`a`-chain
+for $`(\tau, \sigma)`; the bond gcd turns that condition into a divisibility. The gcd does not
+depend on the saturated chain from $`\tau` to $`\sigma`, by
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.IntervalBondGcd")}`TauCeti.bondGcd_eq_intervalBondGcd`
+in {module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.IntervalBondGcd`.
 
-The `a`-chain condition makes the corresponding Lakshmibai–Seshadri paths integral where it
-matters. Along an `a`-chain from `x` to `y` every integral pairing changes by an `a`-integral
-amount: `a (f (x λ) - f (y λ)) ∈ ℤ`. If moreover the chain crosses a simple wall,
-`⟨x λ, αᵢ^∨⟩ < 0 ≤ ⟨y λ, αᵢ^∨⟩`, then its first crossing cover is the simple reflection `sᵢ`, by the
-lifting property, and so `a ⟨x λ, αᵢ^∨⟩ ∈ ℤ`. For a path running along orbit weights `τ_k λ`
-between breaks `t_k` linked by `t_{k+1}`-chains, this makes the running height
-`⟨π(t), αᵢ^∨⟩` integral at every break where it stops decreasing, and at the endpoint; hence its
-minimum is an integer. These are the integrality properties under which Littelmann's root
-operators on such paths have the string lengths `ε_i = -min H_i` and `φ_i = H_i(1) - min H_i`.
+The $`a`-chain condition makes the corresponding Lakshmibai–Seshadri paths integral where it
+matters. Along an $`a`-chain from $`x` to $`y` every integral pairing changes by an $`a`-integral
+amount: $`a(f(x\lambda) - f(y\lambda)) \in \mathbb{Z}`. If moreover the chain crosses a simple wall,
+$`\langle x\lambda, \alpha_i^\vee \rangle < 0 \le \langle y\lambda, \alpha_i^\vee \rangle`, then its
+first crossing cover is the simple reflection $`s_i`, by the lifting property, and so
+$`a \langle x\lambda, \alpha_i^\vee \rangle \in \mathbb{Z}`. For a path running along orbit weights
+$`\tau_k \lambda` between breaks $`t_k` linked by $`t_{k+1}`-chains, this makes the running height
+$`\langle \pi(t), \alpha_i^\vee \rangle` integral at every break where it stops decreasing, and at
+the endpoint; hence its minimum is an integer. These are the integrality properties under which
+Littelmann's root operators on such paths have the string lengths $`\varepsilon_i = -\min H_i` and
+$`\varphi_i = H_i(1) - \min H_i`.
 
-The weights live in a root datum (a root pairing over `ℤ`) so that bonds are integers by
+The weights live in a root datum (a root pairing over $`\mathbb{Z}`) so that bonds are integers by
 construction and their gcd is defined.
 
 ## Main definitions
 
-* `TauCeti.bondGcd`: the gcd `d(C)` of the bonds of a saturated chain of `W / W_λ`.
-* `TauCeti.IsAChain`: the `a`-chain condition on a saturated chain of `W / W_λ`.
+* {forward}`TauCeti.bondGcd`: the gcd $`d(C)` of the bonds of a saturated chain of $`W / W_\lambda`.
+* {forward}`TauCeti.IsAChain`: the $`a`-chain condition on a saturated chain of $`W / W_\lambda`.
 
 ## Main results
 
-* `TauCeti.isAChain_iff_den_dvd_bondGcd`: **a saturated chain is an `a`-chain exactly when the
-  denominator of `a` divides its bond gcd**.
-* `TauCeti.isAChain_iff_forall_coroot'`: the `a`-chain condition in Littelmann's form,
-  `a ⟨x_{h-1} λ, β_h^∨⟩ ∈ ℤ` for the positive root label `β_h` of each cover.
-* `TauCeti.dvd_bondGcd_iff` and `TauCeti.bondGcd_dvd`: the bond gcd is the gcd of the bonds, as a
-  divisibility characterization.
-* `TauCeti.bondGcd_eq_zero_iff`: the bond gcd is positive exactly when the chain is nonempty;
-  `TauCeti.bondGcd_eq_zero_of_length_eq_zero` says a chain of length `0` has bond gcd `0`.
-* `TauCeti.bondGcd_smash` and `TauCeti.isAChain_smash_iff`: the bond gcd and the `a`-chain
-  condition of a concatenation of two chains; `TauCeti.bondGcd_snoc` and
-  `TauCeti.isAChain_snoc_iff` for the extension of a chain by one cover, and
-  `TauCeti.bondGcd_cons` and `TauCeti.bondGcd_eq_gcd_bondGcd_tail` at its start.
-* `TauCeti.bondGcd_dvd_sub`: the bond gcd of a chain from `x` to `y` divides
-  `f (x λ) - f (y λ)` for every integral linear form `f`.
-* `TauCeti.IsAChain.exists_mul_sub_eq_intCast`: along an `a`-chain from `x` to `y`,
-  `a (f (x λ) - f (y λ))` is an integer for every integral linear form `f`.
-* `TauCeti.IsAChain.exists_mul_coroot'_eq_intCast`: **an `a`-chain from `x` to `y` with
-  `⟨x λ, αᵢ^∨⟩ < 0 ≤ ⟨y λ, αᵢ^∨⟩` has `a ⟨x λ, αᵢ^∨⟩ ∈ ℤ`**.
-* `TauCeti.exists_sum_coroot'_eq_intCast_of_isAChain`,
-  `TauCeti.exists_sum_eq_intCast_of_isAChain` and
-  `TauCeti.exists_isLeast_sum_coroot'_eq_intCast_of_isAChain`: **the heights of a path along
-  `a`-chains are integral at the breaks where they stop decreasing and at the endpoint, and their
-  minimum is an integer**.
-* `TauCeti.exists_isLeast_sum_coroot'_Icc_of_isAChain_of_le` and
-  `TauCeti.exists_isLeast_sum_coroot'_Icc_of_isAChain`: the least height on a piece of such a path
-  is the height at one of its ends or an integer, and on a final piece the height at its start or an
-  integer.
-* `TauCeti.sum_coroot'_lt_sum_coroot'_succ_of_isAChain`,
-  `TauCeti.add_one_le_sum_coroot'_of_isAChain` and `TauCeti.exists_strictly_rising_of_isAChain`:
-  **after its last minimum `h`, the height of such a path rises strictly until it reaches `h + 1`,
-  and it stays at least `h + 1` afterwards**.
-* `TauCeti.sum_coroot'_succ_lt_sum_coroot'_of_isAChain`,
-  `TauCeti.add_one_le_sum_coroot'_of_isAChain_of_le` and
-  `TauCeti.exists_strictly_falling_of_isAChain`: **before its first minimum `h`, the height of such
-  a path falls strictly from the last time it is `h + 1`, and it is at least `h + 1` before**.
+* {forward}`TauCeti.isAChain_iff_den_dvd_bondGcd`: *a saturated chain is an $`a`-chain exactly when
+  the denominator of $`a` divides its bond gcd*.
+* {forward}`TauCeti.isAChain_iff_forall_coroot'`: the $`a`-chain condition in Littelmann's form,
+  $`a \langle x_{h-1}\lambda, \beta_h^\vee \rangle \in \mathbb{Z}` for the positive root label
+  $`\beta_h` of each cover.
+* {forward}`TauCeti.dvd_bondGcd_iff` and {forward}`TauCeti.bondGcd_dvd`: the bond gcd is the gcd of
+  the bonds, as a divisibility characterization.
+* {forward}`TauCeti.bondGcd_eq_zero_iff`: the bond gcd is positive exactly when the chain is
+  nonempty; {forward}`TauCeti.bondGcd_eq_zero_of_length_eq_zero` says a chain of length $`0` has
+  bond gcd $`0`.
+* {forward}`TauCeti.bondGcd_smash` and {forward}`TauCeti.isAChain_smash_iff`: the bond gcd and the
+  $`a`-chain condition of a concatenation of two chains; {forward}`TauCeti.bondGcd_snoc` and
+  {forward}`TauCeti.isAChain_snoc_iff` for the extension of a chain by one cover, and
+  {forward}`TauCeti.bondGcd_cons` and {forward}`TauCeti.bondGcd_eq_gcd_bondGcd_tail` at its start.
+* {forward}`TauCeti.bondGcd_dvd_sub`: the bond gcd of a chain from $`x` to $`y` divides
+  $`f(x\lambda) - f(y\lambda)` for every integral linear form $`f`.
+* {forward}`TauCeti.IsAChain.exists_mul_sub_eq_intCast`: along an $`a`-chain from $`x` to $`y`,
+  $`a(f(x\lambda) - f(y\lambda))` is an integer for every integral linear form $`f`.
+* {forward}`TauCeti.IsAChain.exists_mul_coroot'_eq_intCast`: *an $`a`-chain from $`x` to $`y` with
+  $`\langle x\lambda, \alpha_i^\vee \rangle < 0 \le \langle y\lambda, \alpha_i^\vee \rangle` has
+  $`a \langle x\lambda, \alpha_i^\vee \rangle \in \mathbb{Z}`*.
+* {forward}`TauCeti.exists_sum_coroot'_eq_intCast_of_isAChain`,
+  {forward}`TauCeti.exists_sum_eq_intCast_of_isAChain` and
+  {forward}`TauCeti.exists_isLeast_sum_coroot'_eq_intCast_of_isAChain`: *the heights of a path along
+  $`a`-chains are integral at the breaks where they stop decreasing and at the endpoint, and their
+  minimum is an integer*.
+* {forward}`TauCeti.exists_isLeast_sum_coroot'_Icc_of_isAChain_of_le` and
+  {forward}`TauCeti.exists_isLeast_sum_coroot'_Icc_of_isAChain`: the least height on a piece of such
+  a path is the height at one of its ends or an integer, and on a final piece the height at its
+  start or an integer.
+* {forward}`TauCeti.sum_coroot'_lt_sum_coroot'_succ_of_isAChain`,
+  {forward}`TauCeti.add_one_le_sum_coroot'_of_isAChain` and
+  {forward}`TauCeti.exists_strictly_rising_of_isAChain`: *after its last minimum $`h`, the height of
+  such a path rises strictly until it reaches $`h + 1`, and it stays at least $`h + 1` afterwards*.
+* {forward}`TauCeti.sum_coroot'_succ_lt_sum_coroot'_of_isAChain`,
+  {forward}`TauCeti.add_one_le_sum_coroot'_of_isAChain_of_le` and
+  {forward}`TauCeti.exists_strictly_falling_of_isAChain`: *before its first minimum $`h`, the height
+  of such a path falls strictly from the last time it is $`h + 1`, and it is at least $`h + 1`
+  before*.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Section 4.
-* R. Chirivì, X. Fang and P. Littelmann, *LS algebras, valuations and Schubert varieties*,
+* R. Chirivì, X. Fang and P. Littelmann, _LS algebras, valuations and Schubert varieties_,
   arXiv:2203.12992, Section 2.
 -/
 
@@ -114,20 +127,22 @@ open RootPairing
 variable {ι : Type u} {M : Type w} {N : Type x} [AddCommGroup M] [AddCommGroup N]
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced]
 
-/-- The **bond gcd** `d(C)` of a saturated chain `C : x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of the parabolic quotient
-`W / W_λ`: the gcd of the bonds `b_λ(x_{h-1}, x_h)` of its covers, where the bond of `y ⋖ x` is
-`⟨y λ, β^∨⟩` for the positive root `β` with `y λ = s_β (x λ)`. The chain of length `0` has bond gcd
-`0`. -/
+/-- The *bond gcd* $`d(C)` of a saturated chain $`C : x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of
+the parabolic quotient $`W / W_\lambda`: the gcd of the bonds $`b_\lambda(x_{h-1}, x_h)` of its
+covers, where the bond of $`y \lessdot x` is $`\langle y\lambda, \beta^\vee \rangle` for the
+positive root $`\beta` with $`y\lambda = s_\beta(x\lambda)`. The chain of length $`0` has bond gcd
+$`0`. -/
 noncomputable def bondGcd (lam : M)
     (C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)) : ℕ :=
   Finset.univ.gcd fun i : Fin C.length ↦
     (P.reflectionBond b ((C i.castSucc).val • lam) ((C i.succ).val • lam)).natAbs
 
-/-- A saturated chain `C : x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of the parabolic quotient `W / W_λ` is an
-**`a`-chain**, for a rational number `a`, when `a` times the bond `b_λ(x_{h-1}, x_h)` of each of its
-covers is an integer. With the positive root label `β_h` of the cover `x_h ⋖ x_{h-1}` this is
-Littelmann's condition that `a ⟨x_{h-1} λ, β_h^∨⟩` is an integer
-(`TauCeti.isAChain_iff_forall_coroot'`). -/
+/-- A saturated chain $`C : x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of the parabolic quotient
+$`W / W_\lambda` is an *{lean}`a`-chain*, for a rational number {lean}`a`, when {lean}`a` times the
+bond $`b_\lambda(x_{h-1}, x_h)` of each of its covers is an integer. With the positive root label
+$`\beta_h` of the cover $`x_h \lessdot x_{h-1}` this is Littelmann's condition that
+$`a \langle x_{h-1}\lambda, \beta_h^\vee \rangle` is an integer
+({forward}`TauCeti.isAChain_iff_forall_coroot'`). -/
 def IsAChain (a : ℚ) (lam : M)
     (C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)) : Prop :=
   ∀ i : Fin C.length,
@@ -135,14 +150,14 @@ def IsAChain (a : ℚ) (lam : M)
 
 variable {a : ℚ} {lam : M}
 
-/-- The `a`-chain condition is integrality of `a` times each reflection bond. -/
+/-- The {lean}`a`-chain condition is integrality of {lean}`a` times each reflection bond. -/
 theorem isAChain_iff_forall_reflectionBond
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} :
     IsAChain a lam C ↔ ∀ i : Fin C.length,
       ∃ z : ℤ, a * P.reflectionBond b ((C i.castSucc).val • lam) ((C i.succ).val • lam) = z :=
   Iff.rfl
 
-/-- A natural number divides the bond gcd `d(C)` of a saturated chain exactly when it divides the
+/-- A natural number divides the bond gcd $`d(C)` of a saturated chain exactly when it divides the
 bond of every cover of the chain. -/
 theorem dvd_bondGcd_iff {n : ℕ}
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} :
@@ -150,21 +165,21 @@ theorem dvd_bondGcd_iff {n : ℕ}
       n ∣ (P.reflectionBond b ((C i.castSucc).val • lam) ((C i.succ).val • lam)).natAbs := by
   simp only [bondGcd, Finset.dvd_gcd_iff, Finset.mem_univ, true_imp_iff]
 
-/-- The bond gcd `d(C)` of a saturated chain divides the bond of each cover of the chain. -/
+/-- The bond gcd $`d(C)` of a saturated chain divides the bond of each cover of the chain. -/
 theorem bondGcd_dvd
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} (i : Fin C.length) :
     bondGcd lam C ∣ (P.reflectionBond b ((C i.castSucc).val • lam) ((C i.succ).val • lam)).natAbs :=
   Finset.gcd_dvd (Finset.mem_univ i)
 
-/-- **A saturated chain is an `a`-chain exactly when the denominator of `a` divides its bond
-gcd.** Writing `a = p / q` in lowest terms with `q > 0`, the integrality of `a` times every bond of
-the chain `C` is the divisibility `q ∣ d(C)`. -/
+/-- *A saturated chain is an {lean}`a`-chain exactly when the denominator of {lean}`a` divides its
+bond gcd.* Writing $`a = p / q` in lowest terms with $`q > 0`, the integrality of {lean}`a` times
+every bond of the chain {lean}`C` is the divisibility $`q \mid d(C)`. -/
 theorem isAChain_iff_den_dvd_bondGcd
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} :
     IsAChain a lam C ↔ a.den ∣ bondGcd lam C := by
   simp only [IsAChain, dvd_bondGcd_iff, ← Int.natCast_dvd, Rat.den_dvd_iff_exists_mul_intCast_eq]
 
-/-- The chain of length `0` has bond gcd `0`. -/
+/-- The chain of length $`0` has bond gcd $`0`. -/
 @[simp]
 theorem bondGcd_singleton
     (y : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
@@ -200,8 +215,8 @@ theorem bondGcd_smash
       exact (Nat.gcd_dvd_right _ _).trans
         ((Finset.gcd_dvd (Finset.mem_univ i)).trans (hD i).symm.dvd)
 
-/-- The bond gcd of a saturated chain extended by one more cover `y ⋖ x_l` at its end is the gcd of
-its bond gcd and the bond `b_λ(x_l, y)` of the new cover. -/
+/-- The bond gcd of a saturated chain extended by one more cover $`y \lessdot x_l` at its end is the
+gcd of its bond gcd and the bond $`b_\lambda(x_l, y)` of the new cover. -/
 @[simp]
 theorem bondGcd_snoc {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     {y : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -237,8 +252,8 @@ theorem bondGcd_snoc {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIn
   · exact (Finset.gcd_dvd (Finset.mem_univ (i.castSucc : Fin (C.length + 1)))).trans (hC i).dvd
   · exact (Finset.gcd_dvd (Finset.mem_univ (Fin.last C.length))).trans hy.dvd
 
-/-- The bond gcd of a saturated chain extended by one more cover `x₀ ⋖ x` at its start is the gcd
-of the bond `b_λ(x, x₀)` of the new cover and the bond gcd of the chain. -/
+/-- The bond gcd of a saturated chain extended by one more cover $`x_0 \lessdot x` at its start is
+the gcd of the bond $`b_\lambda(x, x_0)` of the new cover and the bond gcd of the chain. -/
 @[simp]
 theorem bondGcd_cons {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     {x : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -267,8 +282,9 @@ theorem bondGcd_cons {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIn
       rw [Fin.castSucc_mk, Fin.succ_mk, hs j (by omega), hs (j + 1) (by omega)]
       exact (Nat.gcd_dvd_right _ _).trans (bondGcd_dvd ⟨j, by omega⟩)
 
-/-- The bond gcd of a saturated chain `x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of positive length is the gcd of the
-bond `b_λ(x₀, x₁)` of its first cover and the bond gcd of its tail `x₁ ⋗ ⋯ ⋗ x_l`. -/
+/-- The bond gcd of a saturated chain $`x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of positive
+length is the gcd of the bond $`b_\lambda(x_0, x_1)` of its first cover and the bond gcd of its tail
+$`x_1 \gtrdot \cdots \gtrdot x_l`. -/
 theorem bondGcd_eq_gcd_bondGcd_tail
     (C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)) (h : C.length ≠ 0) :
     bondGcd lam C = (P.reflectionBond b (C.head.val • lam) ((C.tail h).head.val • lam)).natAbs.gcd
@@ -279,22 +295,23 @@ theorem bondGcd_eq_gcd_bondGcd_tail
   rw [← bondGcd_cons hcov, hC]
 
 /-- The concatenation of two saturated chains, the second starting where the first ends, is an
-`a`-chain exactly when both pieces are. -/
+{lean}`a`-chain exactly when both pieces are. -/
 @[simp]
 theorem isAChain_smash_iff
     {C D : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (h : C.last = D.head) : IsAChain a lam (C.smash D h) ↔ IsAChain a lam C ∧ IsAChain a lam D := by
   simp only [isAChain_iff_den_dvd_bondGcd, bondGcd_smash, Nat.dvd_gcd_iff]
 
-/-- The chain of length `0` is an `a`-chain for every `a`. -/
+/-- The chain of length $`0` is an {lean}`a`-chain for every {lean}`a`. -/
 @[simp]
 theorem isAChain_singleton
     (y : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
     IsAChain a lam (RelSeries.singleton _ y) :=
   fun i ↦ i.elim0
 
-/-- A saturated chain extended by one more cover `y ⋖ x_l` at its end is an `a`-chain exactly when
-the chain is an `a`-chain and `a` times the bond `b_λ(x_l, y)` of the new cover is an integer. -/
+/-- A saturated chain extended by one more cover $`y \lessdot x_l` at its end is an {lean}`a`-chain
+exactly when the chain is an {lean}`a`-chain and {lean}`a` times the bond $`b_\lambda(x_l, y)` of
+the new cover is an integer. -/
 @[simp]
 theorem isAChain_snoc_iff
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
@@ -305,13 +322,15 @@ theorem isAChain_snoc_iff
   simp only [isAChain_iff_den_dvd_bondGcd, bondGcd_snoc, Nat.dvd_gcd_iff, ← Int.natCast_dvd,
     Rat.den_dvd_iff_exists_mul_intCast_eq]
 
-/-- An initial segment `x₀ ⋗ ⋯ ⋗ x_k` of an `a`-chain is an `a`-chain. -/
+/-- An initial segment $`x_0 \gtrdot \cdots \gtrdot x_k` of an {lean}`a`-chain is an
+{lean}`a`-chain. -/
 theorem IsAChain.take
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (k : Fin (C.length + 1)) : IsAChain a lam (C.take k) :=
   fun j ↦ hC ⟨j, Nat.lt_of_lt_of_le j.isLt (Nat.lt_succ_iff.mp k.isLt)⟩
 
-/-- A final segment `x_k ⋗ ⋯ ⋗ x_l` of an `a`-chain is an `a`-chain. -/
+/-- A final segment $`x_k \gtrdot \cdots \gtrdot x_l` of an {lean}`a`-chain is an {lean}`a`-chain.
+-/
 theorem IsAChain.drop
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (k : Fin (C.length + 1)) : IsAChain a lam (C.drop k) := fun j ↦ by
@@ -328,10 +347,11 @@ theorem IsAChain.drop
     simp only [Fin.ext_iff, Fin.val_succ]
     omega
 
-/-- **The bond gcd of the chain `sᵢ ⋗ 1`.** For a simple root `αᵢ` with `⟨λ, αᵢ^∨⟩ ≠ 0`, the
-simple reflection `sᵢ` covers the identity in `W / W_λ`, and the saturated chain `sᵢ ⋗ 1` has bond
-gcd `|⟨λ, αᵢ^∨⟩|`. So it is an `a`-chain exactly when the denominator of `a` divides
-`⟨λ, αᵢ^∨⟩`. -/
+/-- *The bond gcd of the chain $`s_i \gtrdot 1`.* For a simple root $`\alpha_i` with
+$`\langle \lambda, \alpha_i^\vee \rangle \ne 0`, the simple reflection $`s_i` covers the identity in
+$`W / W_\lambda`, and the saturated chain $`s_i \gtrdot 1` has bond gcd
+$`|\langle \lambda, \alpha_i^\vee \rangle|`. So it is an $`a`-chain exactly when the denominator of
+$`a` divides $`\langle \lambda, \alpha_i^\vee \rangle`. -/
 theorem bondGcd_snoc_singleton_simple_one {i : b.support} (hi : P.coroot' i lam ≠ 0) :
     bondGcd lam ((RelSeries.singleton _ ⟨(weylCoxeterSystem P b).simple i,
       (minimalCosetRepCovBy_one_simple_of_coroot'_ne_zero hi).isMinimalCosetRep_right⟩ :
@@ -343,11 +363,13 @@ theorem bondGcd_snoc_singleton_simple_one {i : b.support} (hi : P.coroot' i lam 
   rw [bondGcd_singleton, Nat.gcd_zero_left, RelSeries.last_singleton,
     reflectionBond_simple_smul_one_smul i]
 
-/-- **The `a`-chain condition in Littelmann's form.** A saturated chain `x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of
-`W / W_λ` is an `a`-chain exactly when `a ⟨x_{h-1} λ, β^∨⟩` is an integer for every cover
-`x_h ⋖ x_{h-1}` and every positive root `β` with `x_h λ = s_β (x_{h-1} λ)`. Such a root exists and
-is unique (`TauCeti.existsUnique_isPos_reflection_smul_eq_of_minimalCosetRepCovBy`), and
-`⟨x_{h-1} λ, β^∨⟩ < 0`. -/
+/-- *The {lean}`a`-chain condition in Littelmann's form.* A saturated chain
+$`x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of $`W / W_\lambda` is an {lean}`a`-chain exactly when
+$`a \langle x_{h-1}\lambda, \beta^\vee \rangle` is an integer for every cover
+$`x_h \lessdot x_{h-1}` and every positive root $`\beta` with
+$`x_h\lambda = s_\beta(x_{h-1}\lambda)`. Such a root exists and is unique
+({name}`TauCeti.existsUnique_isPos_reflection_smul_eq_of_minimalCosetRepCovBy`), and
+$`\langle x_{h-1}\lambda, \beta^\vee \rangle < 0`. -/
 theorem isAChain_iff_forall_coroot' (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} :
     IsAChain a lam C ↔ ∀ i : Fin C.length, ∀ β, b.IsPos β →
@@ -369,14 +391,14 @@ theorem isAChain_iff_forall_coroot' (hlam : lam ∈ dominantChamber P b)
     push_cast at hz ⊢
     linarith
 
-/-- A saturated chain of `W / W_λ` of length `0` has bond gcd `0`, the gcd of no bonds. -/
+/-- A saturated chain of $`W / W_\lambda` of length $`0` has bond gcd $`0`, the gcd of no bonds. -/
 theorem bondGcd_eq_zero_of_length_eq_zero
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} (h : C.length = 0) :
     bondGcd lam C = 0 :=
   Finset.gcd_eq_zero_iff.mpr fun i _ ↦ (Fin.cast h i).elim0
 
-/-- The bond gcd of a saturated chain of `W / W_λ` vanishes exactly when the chain has length `0`:
-the bonds of covers are positive. -/
+/-- The bond gcd of a saturated chain of $`W / W_\lambda` vanishes exactly when the chain has length
+$`0`: the bonds of covers are positive. -/
 theorem bondGcd_eq_zero_iff (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} :
     bondGcd lam C = 0 ↔ C.length = 0 := by
@@ -388,10 +410,10 @@ theorem bondGcd_eq_zero_iff (hlam : lam ∈ dominantChamber P b)
   have := h ⟨0, Nat.pos_of_ne_zero hC⟩ (Finset.mem_univ _)
   omega
 
-/-- **The bond gcd divides the change of every integral linear form along the chain.** If
-`C : x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` is a saturated chain of `W / W_λ`, then `d(C)` divides
-`f (x₀ λ) - f (x_l λ)` for every integral linear form `f` on the weight lattice: each cover changes
-the weight by its bond times a root. -/
+/-- *The bond gcd divides the change of every integral linear form along the chain.* If
+$`C : x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` is a saturated chain of $`W / W_\lambda`, then
+$`d(C)` divides $`f(x_0\lambda) - f(x_l\lambda)` for every integral linear form {lean}`f` on the
+weight lattice: each cover changes the weight by its bond times a root. -/
 theorem bondGcd_dvd_sub (hlam : lam ∈ dominantChamber P b)
     (C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam))
     (f : Module.Dual ℤ M) : (bondGcd lam C : ℤ) ∣ f (C.head.val • lam) - f (C.last.val • lam) := by
@@ -406,12 +428,13 @@ theorem bondGcd_dvd_sub (hlam : lam ∈ dominantChamber P b)
         (Int.natAbs_dvd.mpr (reflectionBond_dvd_sub hβ hβx f)))
       ((Int.natCast_dvd_natCast.mpr (Nat.gcd_dvd_right _ _)).trans ih)
 
-/-! ### Integrality along `a`-chains -/
+/-! ### Integrality along $`a`-chains -/
 
-/-- **Integral linear forms on the two ends of an `a`-chain differ by an `a`-integral amount.** If
-`C : x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` is an `a`-chain of `W / W_λ`, then `a (f (x₀ λ) - f (x_l λ))` is an
-integer for every integral linear form `f` on the weight lattice, for instance for the pairing
-`⟨-, β^∨⟩` with any coroot. -/
+/-- *Integral linear forms on the two ends of an {lean}`a`-chain differ by an {lean}`a`-integral
+amount.* If $`C : x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` is an {lean}`a`-chain of
+$`W / W_\lambda`, then $`a(f(x_0\lambda) - f(x_l\lambda))` is an integer for every integral linear
+form {lean}`f` on the weight lattice, for instance for the pairing $`\langle -, \beta^\vee \rangle`
+with any coroot. -/
 theorem IsAChain.exists_mul_sub_eq_intCast (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (f : Module.Dual ℤ M) :
@@ -420,9 +443,9 @@ theorem IsAChain.exists_mul_sub_eq_intCast (hlam : lam ∈ dominantChamber P b)
     ((Int.natCast_dvd_natCast.mpr (isAChain_iff_den_dvd_bondGcd.mp hC)).trans
       (bondGcd_dvd_sub hlam C f))
 
-/-- Along an `a`-chain, the scaled difference of its endpoint weights is an actual root-lattice
-vector, in every characteristic-zero linear realization. This retains the lattice information,
-not only its values under integral linear forms. -/
+/-- Along an {lean}`a`-chain, the scaled difference of its endpoint weights is an actual
+root-lattice vector, in every characteristic-zero linear realization. This retains the lattice
+information, not only its values under integral linear forms. -/
 theorem IsAChain.exists_mem_rootSpan_smul_sub_eq
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) {𝕜 V : Type*} [Field 𝕜] [CharZero 𝕜]
@@ -462,11 +485,14 @@ theorem IsAChain.exists_mem_rootSpan_smul_sub_eq
         _ = f m + f ((-z) • P.root β) := by rw [heq, hedge]
         _ = f (m + (-z) • P.root β) := (map_add f _ _).symm
 
-/-- **Littelmann's integrality at a simple wall.** Let `C : x₀ ⋗ ⋯ ⋗ x_l` be an `a`-chain of
-`W / W_λ` and `αᵢ` a simple root with `⟨x₀ λ, αᵢ^∨⟩ < 0 ≤ ⟨x_l λ, αᵢ^∨⟩`. Then `a ⟨x₀ λ, αᵢ^∨⟩`
-is an integer. At the first cover `x_h ⋖ x_{h-1}` crossing the wall, the root label is `αᵢ`
-(`TauCeti.reflection_smul_eq_of_minimalCosetRepCovBy_of_coroot'_neg`), so `a ⟨x_{h-1} λ, αᵢ^∨⟩`
-is an integer, and the part of `C` before it changes the pairing by an `a`-integral amount. -/
+/-- *Littelmann's integrality at a simple wall.* Let $`C : x_0 \gtrdot \cdots \gtrdot x_l` be an
+{lean}`a`-chain of $`W / W_\lambda` and $`\alpha_i` a simple root with
+$`\langle x_0\lambda, \alpha_i^\vee \rangle < 0 \le \langle x_l\lambda, \alpha_i^\vee \rangle`. Then
+$`a \langle x_0\lambda, \alpha_i^\vee \rangle` is an integer. At the first cover
+$`x_h \lessdot x_{h-1}` crossing the wall, the root label is $`\alpha_i`
+({name}`TauCeti.reflection_smul_eq_of_minimalCosetRepCovBy_of_coroot'_neg`), so
+$`a \langle x_{h-1}\lambda, \alpha_i^\vee \rangle` is an integer, and the part of {lean}`C` before
+it changes the pairing by an {lean}`a`-integral amount. -/
 theorem IsAChain.exists_mul_coroot'_eq_intCast (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (i : b.support) (hhead : P.coroot' i (C.head.val • lam) < 0)
@@ -501,17 +527,18 @@ theorem IsAChain.exists_mul_coroot'_eq_intCast (hlam : lam ∈ dominantChamber P
 
 /-! ### Heights of Lakshmibai–Seshadri paths at their breaks
 
-A Lakshmibai–Seshadri path of shape `λ` runs, for `0 ≤ k < s`, along the orbit weight `τ_k λ`
-during the time interval `[t_k, t_{k+1}]`, starting at time `t_0 = 0`, and each break `t_{k+1}`
-between `τ_k` and `τ_{k+1}` carries a `t_{k+1}`-chain from `τ_k` down to `τ_{k+1}`. Its value at
-the `j`-th break, paired with an integral linear form `f`, is the vertex height
-`∑_{k < j} (t_{k+1} - t_k) f (τ_k λ)`. The results below need only the chains, not the order of
-the cosets or of the times, except where stated. -/
+A Lakshmibai–Seshadri path of shape $`\lambda` runs, for $`0 \le k < s`, along the orbit weight
+$`\tau_k \lambda` during the time interval $`[t_k, t_{k+1}]`, starting at time $`t_0 = 0`, and each
+break $`t_{k+1}` between $`\tau_k` and $`\tau_{k+1}` carries a $`t_{k+1}`-chain from $`\tau_k` down
+to $`\tau_{k+1}`. Its value at the $`j`-th break, paired with an integral linear form $`f`, is the
+vertex height $`\sum_{k < j} (t_{k+1} - t_k) f(\tau_k \lambda)`. The results below need only the
+chains, not the order of the cosets or of the times, except where stated. -/
 
-/-- **Heights at breaks, up to integers.** If consecutive orbit weights `τ_k λ` and `τ_{k+1} λ` are
-joined by `t_{k+1}`-chains for `k + 1 < s` and `t_0 = 0`, then for `j < s` the height
-`∑_{k ≤ j} (t_{k+1} - t_k) f (τ_k λ)` at the break `t_{j+1}` differs from `t_{j+1} f (τ_j λ)` by
-an integer, for every integral linear form `f`. -/
+/-- *Heights at breaks, up to integers.* If consecutive orbit weights $`\tau_k \lambda` and
+$`\tau_{k+1} \lambda` are joined by $`t_{k+1}`-chains for $`k + 1 < s` and $`t_0 = 0`, then for
+$`j < s` the height $`\sum_{k \le j} (t_{k+1} - t_k) f(\tau_k \lambda)` at the break $`t_{j+1}`
+differs from $`t_{j+1} f(\tau_j \lambda)` by an integer, for every integral linear form {lean}`f`.
+-/
 theorem exists_sum_sub_mul_eq_intCast_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -531,11 +558,12 @@ theorem exists_sum_sub_mul_eq_intCast_of_isAChain (hlam : lam ∈ dominantChambe
     push_cast
     ring
 
-/-- **Littelmann's integrality of Lakshmibai–Seshadri paths at local minima.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, let `αᵢ` be a simple root such that the
-height `⟨-, αᵢ^∨⟩` stops decreasing at the break `t_{j+1}`: `⟨τ_j λ, αᵢ^∨⟩ < 0 ≤
-⟨τ_{j+1} λ, αᵢ^∨⟩`. Then the height `∑_{k ≤ j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩` there is an
-integer. -/
+/-- *Littelmann's integrality of Lakshmibai–Seshadri paths at local minima.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, let $`\alpha_i` be a simple root such
+that the height $`\langle -, \alpha_i^\vee \rangle` stops decreasing at the break $`t_{j+1}`:
+$`\langle \tau_j \lambda, \alpha_i^\vee \rangle < 0 \le \langle \tau_{j+1} \lambda, \alpha_i^\vee \rangle`.
+Then the height $`\sum_{k \le j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`
+there is an integer. -/
 theorem exists_sum_coroot'_eq_intCast_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -550,10 +578,11 @@ theorem exists_sum_coroot'_eq_intCast_of_isAChain (hlam : lam ∈ dominantChambe
   rw [hhead] at hz₂
   exact ⟨z₁ + z₂, by push_cast; linear_combination hz₁ + hz₂⟩
 
-/-- **The endpoint of a Lakshmibai–Seshadri path is integral.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, if the final time `t_s` is an integer (for a
-Lakshmibai–Seshadri path, `t_s = 1`), then the final height `∑_{k < s} (t_{k+1} - t_k) f (τ_k λ)`
-is an integer for every integral linear form `f`. -/
+/-- *The endpoint of a Lakshmibai–Seshadri path is integral.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, if the final time $`t_s` is an integer
+(for a Lakshmibai–Seshadri path, $`t_s = 1`), then the final height
+$`\sum_{k < s} (t_{k+1} - t_k) f(\tau_k \lambda)` is an integer for every integral linear form
+{lean}`f`. -/
 theorem exists_sum_eq_intCast_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -567,12 +596,12 @@ theorem exists_sum_eq_intCast_of_isAChain (hlam : lam ∈ dominantChamber P b)
   obtain ⟨z₂, hz₂⟩ := hs
   exact ⟨z₁ + z₂ * f (τ n • lam), by rw [hz₂] at hz₁; push_cast; linear_combination hz₁⟩
 
-/-- **Least heights of a Lakshmibai–Seshadri path on a piece.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, suppose the times increase strictly,
-`t_0 < t_1 < ⋯ < t_s`. Then for each simple root `αᵢ` and all `m ≤ n ≤ s`, the least vertex
-height `∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`, `m ≤ j ≤ n`, is the height at `m`, the height
-at `n` or an integer: away from `m` and `n`, it is attained at a break where the height stops
-decreasing. -/
+/-- *Least heights of a Lakshmibai–Seshadri path on a piece.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, suppose the times increase strictly,
+$`t_0 < t_1 < \cdots < t_s`. Then for each simple root $`\alpha_i` and all $`m \le n \le s`, the
+least vertex height $`\sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`,
+$`m \le j \le n`, is the height at {lean}`m`, the height at {lean}`n` or an integer: away from
+{lean}`m` and {lean}`n`, it is attained at a break where the height stops decreasing. -/
 theorem exists_isLeast_sum_coroot'_Icc_of_isAChain_of_le (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -626,12 +655,13 @@ theorem exists_isLeast_sum_coroot'_Icc_of_isAChain_of_le (hlam : lam ∈ dominan
     linarith
   exact exists_sum_coroot'_eq_intCast_of_isAChain hlam ht hchain i (by omega) hneg hnonneg
 
-/-- **Least heights of a Lakshmibai–Seshadri path on a final piece.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, suppose the times increase strictly,
-`t_0 < t_1 < ⋯ < t_s`, and the final time `t_s` is an integer. Then for each simple root `αᵢ` and
-each `m ≤ s`, the least vertex height `∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`, `m ≤ j ≤ s`, is
-either the height at `m` or an integer: away from `m`, it is attained at a break where the height
-stops decreasing or at the endpoint. -/
+/-- *Least heights of a Lakshmibai–Seshadri path on a final piece.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, suppose the times increase strictly,
+$`t_0 < t_1 < \cdots < t_s`, and the final time $`t_s` is an integer. Then for each simple root
+$`\alpha_i` and each $`m \le s`, the least vertex height
+$`\sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`, $`m \le j \le s`, is
+either the height at {lean}`m` or an integer: away from {lean}`m`, it is attained at a break where
+the height stops decreasing or at the endpoint. -/
 theorem exists_isLeast_sum_coroot'_Icc_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -649,12 +679,13 @@ theorem exists_isLeast_sum_coroot'_Icc_of_isAChain (hlam : lam ∈ dominantChamb
     exact ⟨z, hz, Or.inr ⟨n, hzs.trans hn⟩⟩
   · exact ⟨z, hz, Or.inr hzn⟩
 
-/-- **The minimal height of a Lakshmibai–Seshadri path is integral.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, suppose the times increase strictly,
-`t_0 < t_1 < ⋯ < t_s`, and the final time `t_s` is an integer. Then for each simple root `αᵢ`
-the least vertex height `∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`, `j ≤ s`, is an integer. Since
-the height is affine between breaks, this least vertex height is the minimum of the height along
-the whole path. -/
+/-- *The minimal height of a Lakshmibai–Seshadri path is integral.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, suppose the times increase strictly,
+$`t_0 < t_1 < \cdots < t_s`, and the final time $`t_s` is an integer. Then for each simple root
+$`\alpha_i` the least vertex height
+$`\sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`, $`j \le s`, is an
+integer. Since the height is affine between breaks, this least vertex height is the minimum of the
+height along the whole path. -/
 theorem exists_isLeast_sum_coroot'_eq_intCast_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -671,20 +702,21 @@ theorem exists_isLeast_sum_coroot'_eq_intCast_of_isAChain (hlam : lam ∈ domina
 
 /-! ### The height of a Lakshmibai–Seshadri path after a minimum
 
-Littelmann's lowering operator `f_αᵢ` reflects the piece of a path between the last time `t₀` at
-which the height `⟨π(t), αᵢ^∨⟩` is minimal and the first later time `t₁` at which it has risen by
-one. For a Lakshmibai–Seshadri path this piece is as simple as possible: the height rises
-strictly from `t₀` to `t₁`, and it stays at least the minimum plus one after `t₁`. Both statements
-hold more generally after any vertex at which the height is an integer, provided the height stays
-strictly above that integer afterwards. -/
+Littelmann's lowering operator $`f_{\alpha_i}` reflects the piece of a path between the last time
+$`t_0` at which the height $`\langle \pi(t), \alpha_i^\vee \rangle` is minimal and the first later
+time $`t_1` at which it has risen by one. For a Lakshmibai–Seshadri path this piece is as simple as
+possible: the height rises strictly from $`t_0` to $`t_1`, and it stays at least the minimum plus
+one after $`t_1`. Both statements hold more generally after any vertex at which the height is an
+integer, provided the height stays strictly above that integer afterwards. -/
 
-/-- **The height of a Lakshmibai–Seshadri path rises strictly after a minimum, up to the next
-integer.** With the chains of `TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly
+/-- *The height of a Lakshmibai–Seshadri path rises strictly after a minimum, up to the next
+integer.* With the chains of {name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly
 increasing times and an integral final time, write
-`H j = ∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`. Suppose that the height `H k₀` is an integer and
-that `H k > H k₀` for `k₀ < k ≤ s`. Then `H j < H (j + 1)` for every `k₀ ≤ j < s` with
-`H j < H k₀ + 1`: a stationary height would be integral, and a decreasing one would lead to a
-local minimum strictly between the integers `H k₀` and `H k₀ + 1`. -/
+$`H j = \sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`. Suppose that
+the height $`H k_0` is an integer and that $`H k > H k_0` for $`k_0 < k \le s`. Then
+$`H j < H (j + 1)` for every $`k_0 \le j < s` with $`H j < H k_0 + 1`: a stationary height would be
+integral, and a decreasing one would lead to a local minimum strictly between the integers $`H k_0`
+and $`H k_0 + 1`. -/
 theorem sum_coroot'_lt_sum_coroot'_succ_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -738,12 +770,14 @@ theorem sum_coroot'_lt_sum_coroot'_succ_of_isAChain (hlam : lam ∈ dominantCham
       have : n < z + 1 := by exact_mod_cast h₂
       omega
 
-/-- **The height of a Lakshmibai–Seshadri path stays up after rising by one from a minimum.** With
-the chains of `TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly increasing times and an
-integral final time, write `H j = ∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`. Suppose that the height
-`H k₀` is an integer and that `H k > H k₀` for `k₀ < k ≤ s`. If `H k₁ ≥ H k₀ + 1` for some
-`k₁ > k₀`, then `H j ≥ H k₀ + 1` for every `k₁ ≤ j ≤ s`: the least height after `k₁` is attained at
-`k₁` or is an integer greater than `H k₀`. -/
+/-- *The height of a Lakshmibai–Seshadri path stays up after rising by one from a minimum.* With the
+chains of {name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly increasing times and
+an integral final time, write
+$`H j = \sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`. Suppose that
+the height $`H k_0` is an integer and that $`H k > H k_0` for $`k_0 < k \le s`. If
+$`H k_1 \ge H k_0 + 1` for some $`k_1 > k_0`, then $`H j \ge H k_0 + 1` for every
+$`k_1 \le j \le s`: the least height after {lean}`k₁` is attained at {lean}`k₁` or is an integer
+greater than $`H k_0`. -/
 theorem add_one_le_sum_coroot'_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -777,14 +811,15 @@ theorem add_one_le_sum_coroot'_of_isAChain (hlam : lam ∈ dominantChamber P b)
     rw [hz]
     linarith
 
-/-- **The rising piece of a Lakshmibai–Seshadri path at a lowering step.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly increasing times and an integral final
-time, write `H j = ∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩` and suppose that the final height `H s`
-exceeds some height `H j`, `j ≤ s`, by at least one. Then there are vertices `k₀ < k₁ ≤ s` such
-that `H k₀` is the minimal height, an integer, the height rises strictly from `k₀` to `k₁` while
-staying below `H k₀ + 1` before `k₁`, and it is at least `H k₀ + 1` from `k₁` on. One may take
-for `k₀` the last vertex of minimal height and for `k₁` the first later vertex of height at least
-`H k₀ + 1`. -/
+/-- *The rising piece of a Lakshmibai–Seshadri path at a lowering step.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly increasing times and an integral
+final time, write
+$`H j = \sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle` and suppose that
+the final height $`H s` exceeds some height $`H j`, $`j \le s`, by at least one. Then there are
+vertices $`k_0 < k_1 \le s` such that $`H k_0` is the minimal height, an integer, the height rises
+strictly from $`k_0` to $`k_1` while staying below $`H k_0 + 1` before $`k_1`, and it is at least
+$`H k_0 + 1` from $`k_1` on. One may take for $`k_0` the last vertex of minimal height and for
+$`k_1` the first later vertex of height at least $`H k_0 + 1`. -/
 theorem exists_strictly_rising_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -840,19 +875,21 @@ theorem exists_strictly_rising_of_isAChain (hlam : lam ∈ dominantChamber P b)
 
 /-! ### The height of a Lakshmibai–Seshadri path before a minimum
 
-Littelmann's raising operator `e_αᵢ` reflects the piece of a path between the last time `t₀` at
-which the height `⟨π(t), αᵢ^∨⟩` is the minimum plus one, before the first time `t₁` at which it is
-minimal, and that time `t₁`. For a Lakshmibai–Seshadri path this piece is as simple as possible:
-the height falls strictly from `t₀` to `t₁`, and it is at least the minimum plus one before
-`t₀`. These are the mirror images of the statements for the lowering operator above. -/
+Littelmann's raising operator $`e_{\alpha_i}` reflects the piece of a path between the last time
+$`t_0` at which the height $`\langle \pi(t), \alpha_i^\vee \rangle` is the minimum plus one, before
+the first time $`t_1` at which it is minimal, and that time $`t_1`. For a Lakshmibai–Seshadri path
+this piece is as simple as possible: the height falls strictly from $`t_0` to $`t_1`, and it is at
+least the minimum plus one before $`t_0`. These are the mirror images of the statements for the
+lowering operator above. -/
 
-/-- **The height of a Lakshmibai–Seshadri path falls strictly to its first minimum, from the
-previous integer.** With the chains of `TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain` and
-strictly increasing times, write `H j = ∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`. Suppose that the
-height `H k₁` is an integer, that `H k > H k₁` for `k < k₁`, and that `H k < H k₁ + 1` for
-`k₀ < k ≤ k₁`, where `H k₀ ≥ H k₁ + 1`. Then `H (j + 1) < H j` for every `k₀ ≤ j < k₁`: a
-stationary height would be integral, and an increasing one would lead to a local minimum strictly
-between the integers `H k₁` and `H k₁ + 1`. -/
+/-- *The height of a Lakshmibai–Seshadri path falls strictly to its first minimum, from the previous
+integer.* With the chains of {name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain` and strictly
+increasing times, write
+$`H j = \sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`. Suppose that
+the height $`H k_1` is an integer, that $`H k > H k_1` for $`k < k_1`, and that $`H k < H k_1 + 1`
+for $`k_0 < k \le k_1`, where $`H k_0 \ge H k_1 + 1`. Then $`H (j + 1) < H j` for every
+$`k_0 \le j < k_1`: a stationary height would be integral, and an increasing one would lead to a
+local minimum strictly between the integers $`H k_1` and $`H k_1 + 1`. -/
 theorem sum_coroot'_succ_lt_sum_coroot'_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -914,12 +951,13 @@ theorem sum_coroot'_succ_lt_sum_coroot'_of_isAChain (hlam : lam ∈ dominantCham
       have : n < z + 1 := by exact_mod_cast h₂
       omega
 
-/-- **The height of a Lakshmibai–Seshadri path is high before it falls to its first minimum.**
-With the chains of `TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain` and strictly increasing
-times, write `H j = ∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩`. Suppose that the height `H k₁` is an
-integer at most `-1`, and that `H k > H k₁` for `k < k₁`. If `H k₀ ≥ H k₁ + 1` for some `k₀ < k₁`,
-then `H j ≥ H k₁ + 1` for every `j ≤ k₀`: the least height up to `k₀` is attained at `0`, at `k₀`,
-or is an integer greater than `H k₁`. -/
+/-- *The height of a Lakshmibai–Seshadri path is high before it falls to its first minimum.* With
+the chains of {name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain` and strictly increasing
+times, write $`H j = \sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle`.
+Suppose that the height $`H k_1` is an integer at most $`-1`, and that $`H k > H k_1` for
+$`k < k_1`. If $`H k_0 \ge H k_1 + 1` for some $`k_0 < k_1`, then $`H j \ge H k_1 + 1` for every
+$`j \le k_0`: the least height up to {lean}`k₀` is attained at $`0`, at {lean}`k₀`, or is an integer
+greater than $`H k_1`. -/
 theorem add_one_le_sum_coroot'_of_isAChain_of_le (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain
@@ -957,13 +995,15 @@ theorem add_one_le_sum_coroot'_of_isAChain_of_le (hlam : lam ∈ dominantChamber
     rw [hz]
     linarith
 
-/-- **The falling piece of a Lakshmibai–Seshadri path at a raising step.** With the chains of
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly increasing times and an integral final
-time, write `H j = ∑_{k < j} (t_{k+1} - t_k) ⟨τ_k λ, αᵢ^∨⟩` and suppose that some height `H j`,
-`j ≤ s`, is at most `-1`. Then there are vertices `k₀ < k₁ ≤ s` such that `H k₁` is the minimal
-height, the height falls strictly from `k₀` to `k₁` while staying below `H k₁ + 1` after `k₀`, and
-it is at least `H k₁ + 1` up to `k₀`. One may take for `k₁` the first vertex of minimal height and
-for `k₀` the last earlier vertex of height at least `H k₁ + 1`. -/
+/-- *The falling piece of a Lakshmibai–Seshadri path at a raising step.* With the chains of
+{name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain`, strictly increasing times and an integral
+final time, write
+$`H j = \sum_{k < j} (t_{k+1} - t_k) \langle \tau_k \lambda, \alpha_i^\vee \rangle` and suppose that
+some height $`H j`, $`j \le s`, is at most $`-1`. Then there are vertices $`k_0 < k_1 \le s` such
+that $`H k_1` is the minimal height, the height falls strictly from $`k_0` to $`k_1` while staying
+below $`H k_1 + 1` after $`k_0`, and it is at least $`H k_1 + 1` up to $`k_0`. One may take for
+$`k_1` the first vertex of minimal height and for $`k_0` the last earlier vertex of height at least
+$`H k_1 + 1`. -/
 theorem exists_strictly_falling_of_isAChain (hlam : lam ∈ dominantChamber P b)
     {s : ℕ} {τ : ℕ → P.weylGroup} {t : ℕ → ℚ} (ht : t 0 = 0)
     (hchain : ∀ k, k + 1 < s → ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain

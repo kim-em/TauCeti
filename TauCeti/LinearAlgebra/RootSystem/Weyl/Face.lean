@@ -6,76 +6,81 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ParabolicQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The faces of the closed dominant chamber
 
-Let `b` be a base of a root pairing over a commutative ring with a partial order compatible with
+Let $`b` be a base of a root pairing over a commutative ring with a partial order compatible with
 addition. The closed dominant chamber
-`C = {x | ⟨x, αᵢ^∨⟩ ≥ 0 for every simple root αᵢ}` (`RootPairing.dominantChamber`) is cut into
-its **open faces** by the set of simple walls through a point: two dominant weights `x` and `y`
-lie in the same open face when `RootPairing.wallIndices b x = RootPairing.wallIndices b y`, that
-is, when the same simple coroots vanish on them. This file shows that this face decides both
-which roots vanish at a dominant weight and its stabilizer in the Weyl group.
+$`C = \{x \mid \langle x, \alpha_i^\vee\rangle \ge 0 \text{ for every simple root } \alpha_i\}`
+({name}`RootPairing.dominantChamber`) is cut into its *open faces* by the set of simple walls
+through a point: two dominant weights $`x` and $`y` lie in the same open face when
+{name}`RootPairing.wallIndices` $`b` $`x` equals {name}`RootPairing.wallIndices` $`b` $`y`, that is,
+when the same simple coroots vanish on them. This file shows that this face decides both which roots
+vanish at a dominant weight and its stabilizer in the Weyl group.
 
-* **Which roots vanish on a face.** For dominant `x`, a coroot `β^∨` vanishes on `x` exactly when
-  it lies in the span of the simple coroots of the walls through `x`
-  (`TauCeti.coroot'_eq_zero_iff_coroot_mem_span_wallIndices`). Indeed `±β^∨` is a nonnegative
-  integer combination of simple coroots, each nonnegative on `x`, so the pairing vanishes only
-  when every simple coroot that occurs vanishes on `x`. Consequently the vanishing pattern of all
-  the roots at `x` is read off from its face: every root vanishing on `x` vanishes on `y` exactly
-  when every wall through `x` passes through `y`
-  (`TauCeti.wallIndices_subset_wallIndices_iff`). Here `y` need not be dominant.
-* **Stabilizers.** A reflection `s_β` fixes a weight exactly when `β^∨` vanishes on it
-  (`TauCeti.ofIdx_smul_eq_self_iff`), so the walls through any `x` pass through every weight fixed
-  by the stabilizer of `x` (`TauCeti.wallIndices_subset_of_stabilizer_le`). The Weyl stabilizer of
-  a dominant `x` is the standard parabolic subgroup of the walls through `x`
-  (`RootPairing.parabolic_wallIndices_eq_stabilizer`), so stabilizers are ordered like faces: for
-  dominant `x` and any `y`,
+* *Which roots vanish on a face.* For dominant $`x`, a coroot $`\beta^\vee` vanishes on $`x` exactly
+  when it lies in the span of the simple coroots of the walls through $`x`
+  ({forward}`TauCeti.coroot'_eq_zero_iff_coroot_mem_span_wallIndices`). Indeed $`\pm\beta^\vee` is a
+  nonnegative integer combination of simple coroots, each nonnegative on $`x`, so the pairing
+  vanishes only when every simple coroot that occurs vanishes on $`x`. Consequently the vanishing
+  pattern of all the roots at $`x` is read off from its face: every root vanishing on $`x` vanishes
+  on $`y` exactly when every wall through $`x` passes through $`y`
+  ({forward}`TauCeti.wallIndices_subset_wallIndices_iff`). Here $`y` need not be dominant.
+* *Stabilizers.* A reflection $`s_{\beta}` fixes a weight exactly when $`\beta^\vee` vanishes on it
+  ({name}`TauCeti.ofIdx_smul_eq_self_iff`), so the walls through any $`x` pass through every weight
+  fixed by the stabilizer of $`x` ({forward}`TauCeti.wallIndices_subset_of_stabilizer_le`). The Weyl
+  stabilizer of a dominant $`x` is the standard parabolic subgroup of the walls through $`x`
+  ({name}`RootPairing.parabolic_wallIndices_eq_stabilizer`), so stabilizers are ordered like faces:
+  for dominant $`x` and any $`y`,
 
-  `W_x ≤ W_y ↔ wallIndices x ⊆ wallIndices y ↔ (∀ β, ⟨x, β^∨⟩ = 0 → ⟨y, β^∨⟩ = 0)`
+  $`W_x \le W_y \iff \operatorname{wallIndices}(x) \subseteq \operatorname{wallIndices}(y) \iff (\forall \beta, \langle x, \beta^\vee\rangle = 0 \to \langle y, \beta^\vee\rangle = 0)`
 
-  (`TauCeti.stabilizer_le_stabilizer_iff_wallIndices_subset`,
-  `TauCeti.stabilizer_le_stabilizer_iff_forall_coroot'_eq_zero`), and two dominant weights have
-  the same stabilizer exactly when they lie in the same open face
-  (`TauCeti.stabilizer_eq_stabilizer_iff_wallIndices_eq`).
-* **Every face occurs.** Over a field with `0 ≤ 1`, every set of simple roots is the set of walls
-  through some dominant weight (`TauCeti.exists_mem_dominantChamber_wallIndices_eq`), so the open
-  faces are indexed by the subsets of the simple roots, and the stabilizers of dominant weights are
-  exactly the standard parabolic subgroups (`RootPairing.image_stabilizer_dominantChamber`).
+  ({forward}`TauCeti.stabilizer_le_stabilizer_iff_wallIndices_subset`,
+  {forward}`TauCeti.stabilizer_le_stabilizer_iff_forall_coroot'_eq_zero`), and two dominant weights
+  have the same stabilizer exactly when they lie in the same open face
+  ({forward}`TauCeti.stabilizer_eq_stabilizer_iff_wallIndices_eq`).
+* *Every face occurs.* Over a field with $`0 \le 1`, every set of simple roots is the set of walls
+  through some dominant weight ({forward}`TauCeti.exists_mem_dominantChamber_wallIndices_eq`), so
+  the open faces are indexed by the subsets of the simple roots, and the stabilizers of dominant
+  weights are exactly the standard parabolic subgroups
+  ({forward}`RootPairing.image_stabilizer_dominantChamber`).
 
 When the ring is a domain and its order is linear, every Weyl orbit meets the closed dominant
-chamber in exactly one point (`TauCeti.existsUnique_mem_orbit_inter_dominantChamber`), so the
+chamber in exactly one point ({name}`TauCeti.existsUnique_mem_orbit_inter_dominantChamber`), so the
 stabilizer of an arbitrary weight is conjugate to the stabilizer of the face containing its
 dominant representative. Conjugate
-stabilizers can come from different faces: in type `A₂` the two walls of the chamber have
+stabilizers can come from different faces: in type $`A_2` the two walls of the chamber have
 conjugate stabilizers, as the two simple reflections are conjugate. So the faces classify the
 stabilizers themselves, while the stabilizer types, their conjugacy classes, are a coarser
 invariant.
 
 These are the Weyl-group counterparts of the comparison of adjoint stabilizers of a compact Lie
-group by vanishing roots in `TauCeti.Geometry.Lie.Subgroup.Torus.OrbitType`.
+group by vanishing roots in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Torus.OrbitType`.
 
 ## Main results
 
-* `TauCeti.wallIndices_subset_of_stabilizer_le`: the walls through `x` pass through every weight
-  fixed by the stabilizer of `x`.
-* `TauCeti.coroot'_eq_zero_iff_coroot_mem_span_wallIndices`: on a dominant weight, the coroots
-  that vanish are those in the span of the simple coroots of its walls.
-* `TauCeti.wallIndices_subset_wallIndices_iff`: the walls through a dominant weight determine
-  the roots vanishing there.
-* `TauCeti.stabilizer_le_stabilizer_iff_wallIndices_subset`,
-  `TauCeti.stabilizer_eq_stabilizer_iff_wallIndices_eq`: Weyl stabilizers of dominant weights are
-  compared by their faces.
-* `TauCeti.exists_mem_dominantChamber_wallIndices_eq`,
-  `RootPairing.image_stabilizer_dominantChamber`: every face is nonempty, and the stabilizers of
-  dominant weights are the standard parabolic subgroups.
+* {forward}`TauCeti.wallIndices_subset_of_stabilizer_le`: the walls through $`x` pass through every
+  weight fixed by the stabilizer of $`x`.
+* {forward}`TauCeti.coroot'_eq_zero_iff_coroot_mem_span_wallIndices`: on a dominant weight, the
+  coroots that vanish are those in the span of the simple coroots of its walls.
+* {forward}`TauCeti.wallIndices_subset_wallIndices_iff`: the walls through a dominant weight
+  determine the roots vanishing there.
+* {forward}`TauCeti.stabilizer_le_stabilizer_iff_wallIndices_subset`,
+  {forward}`TauCeti.stabilizer_eq_stabilizer_iff_wallIndices_eq`: Weyl stabilizers of dominant
+  weights are compared by their faces.
+* {forward}`TauCeti.exists_mem_dominantChamber_wallIndices_eq`,
+  {forward}`RootPairing.image_stabilizer_dominantChamber`: every face is nonempty, and the
+  stabilizers of dominant weights are the standard parabolic subgroups.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter V, §1 and §3 (facets of a
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter V, §1 and §3 (facets of a
   chamber and their stabilizers).
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 1.12.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 1.12.
 -/
 
 public section
@@ -95,15 +100,16 @@ variable [CommRing R] [Module R M] [Module R N] {P : _root_.RootPairing ι R M N
 
 /-! ### Walls and the coroots vanishing on a face -/
 
-/-- If the stabilizer of `x` in the Weyl group fixes `y`, every simple wall through `x` passes
-through `y`. -/
+/-- If the stabilizer of {lean}`x` in the Weyl group fixes {lean}`y`, every simple wall through
+{lean}`x` passes through {lean}`y`. -/
 theorem wallIndices_subset_of_stabilizer_le [NeZero (2 : R)] [NoZeroDivisors R]
     (h : MulAction.stabilizer P.weylGroup x ≤ MulAction.stabilizer P.weylGroup y) :
     P.wallIndices b x ⊆ P.wallIndices b y := fun i hi ↦ by
   have hy := h (ofIdx_smul_eq_self_iff.mpr (mem_wallIndices.mp hi))
   exact mem_wallIndices.mpr (ofIdx_smul_eq_self_iff.mp hy)
 
-/-- A coroot in the span of the simple coroots of the walls through `x` vanishes on `x`. -/
+/-- A coroot in the span of the simple coroots of the walls through {lean}`x` vanishes on {lean}`x`.
+-/
 theorem coroot'_eq_zero_of_coroot_mem_span_wallIndices {i : ι}
     (h : P.coroot i ∈ span R ((fun j : b.support ↦ P.coroot j) '' P.wallIndices b x)) :
     P.coroot' i x = 0 := by
@@ -115,8 +121,8 @@ theorem coroot'_eq_zero_of_coroot_mem_span_wallIndices {i : ι}
     exact mem_wallIndices.mp hj
   exact hle h
 
-/-- **The coroots vanishing on a face.** A coroot vanishes on a dominant weight `x` exactly when it
-lies in the span of the simple coroots of the walls through `x`. -/
+/-- *The coroots vanishing on a face.* A coroot vanishes on a dominant weight {lean}`x` exactly when
+it lies in the span of the simple coroots of the walls through {lean}`x`. -/
 theorem coroot'_eq_zero_iff_coroot_mem_span_wallIndices [PartialOrder R] [IsOrderedAddMonoid R]
     (hx : x ∈ dominantChamber P b) (i : ι) :
     P.coroot' i x = 0 ↔
@@ -156,9 +162,9 @@ theorem coroot'_eq_zero_iff_coroot_mem_span_wallIndices [PartialOrder R] [IsOrde
   · exact hf ▸ hmem
   · exact hf ▸ neg_mem hmem
 
-/-- **The walls through a dominant weight determine the roots vanishing there.** For dominant `x`
-and any weight `y`, every coroot vanishing on `x` vanishes on `y` exactly when every simple wall
-through `x` passes through `y`. -/
+/-- *The walls through a dominant weight determine the roots vanishing there.* For dominant
+{lean}`x` and any weight {lean}`y`, every coroot vanishing on {lean}`x` vanishes on {lean}`y`
+exactly when every simple wall through {lean}`x` passes through {lean}`y`. -/
 theorem wallIndices_subset_wallIndices_iff [PartialOrder R] [IsOrderedAddMonoid R]
     (hx : x ∈ dominantChamber P b) :
     P.wallIndices b x ⊆ P.wallIndices b y ↔ ∀ i, P.coroot' i x = 0 → P.coroot' i y = 0 := by
@@ -173,8 +179,9 @@ section Ordered
 variable [CharZero R] [IsDomain R] [PartialOrder R] [IsOrderedAddMonoid R] [Finite ι]
   [P.IsCrystallographic] [P.IsReduced]
 
-/-- **Weyl stabilizers are ordered like faces.** For a dominant weight `x` and any weight `y`, the
-stabilizer of `x` fixes `y` exactly when every simple wall through `x` passes through `y`. -/
+/-- *Weyl stabilizers are ordered like faces.* For a dominant weight {lean}`x` and any weight
+{lean}`y`, the stabilizer of {lean}`x` fixes {lean}`y` exactly when every simple wall through
+{lean}`x` passes through {lean}`y`. -/
 theorem stabilizer_le_stabilizer_iff_wallIndices_subset (hx : x ∈ dominantChamber P b) :
     MulAction.stabilizer P.weylGroup x ≤ MulAction.stabilizer P.weylGroup y ↔
       P.wallIndices b x ⊆ P.wallIndices b y := by
@@ -183,15 +190,15 @@ theorem stabilizer_le_stabilizer_iff_wallIndices_subset (hx : x ∈ dominantCham
   exact ((weylCoxeterSystem P b).parabolic_mono h).trans
     (P.parabolic_wallIndices_le_stabilizer b y)
 
-/-- For a dominant weight `x` and any weight `y`, the stabilizer of `x` in the Weyl group fixes `y`
-exactly when every root vanishing on `x` vanishes on `y`. -/
+/-- For a dominant weight {lean}`x` and any weight {lean}`y`, the stabilizer of {lean}`x` in the
+Weyl group fixes {lean}`y` exactly when every root vanishing on {lean}`x` vanishes on {lean}`y`. -/
 theorem stabilizer_le_stabilizer_iff_forall_coroot'_eq_zero (hx : x ∈ dominantChamber P b) :
     MulAction.stabilizer P.weylGroup x ≤ MulAction.stabilizer P.weylGroup y ↔
       ∀ i, P.coroot' i x = 0 → P.coroot' i y = 0 := by
   rw [stabilizer_le_stabilizer_iff_wallIndices_subset hx, wallIndices_subset_wallIndices_iff hx]
 
-/-- **Two dominant weights have the same Weyl stabilizer exactly when they lie in the same open
-face** of the closed dominant chamber, that is, on the same simple walls. -/
+/-- *Two dominant weights have the same Weyl stabilizer exactly when they lie in the same open
+face* of the closed dominant chamber, that is, on the same simple walls. -/
 theorem stabilizer_eq_stabilizer_iff_wallIndices_eq (hx : x ∈ dominantChamber P b)
     (hy : y ∈ dominantChamber P b) :
     MulAction.stabilizer P.weylGroup x = MulAction.stabilizer P.weylGroup y ↔
@@ -209,7 +216,7 @@ section Field
 
 variable [Field R] [Module R M] [Module R N] {P : _root_.RootPairing ι R M N} {b : P.Base}
 
-/-- **Every open face of the closed dominant chamber is nonempty**: every set of simple roots is
+/-- *Every open face of the closed dominant chamber is nonempty*: every set of simple roots is
 the set of walls through some dominant weight. -/
 theorem exists_mem_dominantChamber_wallIndices_eq [Preorder R] [ZeroLEOneClass R]
     (S : Set b.support) : ∃ x ∈ dominantChamber P b, P.wallIndices b x = S := by
@@ -230,7 +237,7 @@ theorem exists_mem_dominantChamber_wallIndices_eq [Preorder R] [ZeroLEOneClass R
 variable (P b) [CharZero R] [PartialOrder R] [IsOrderedAddMonoid R] [ZeroLEOneClass R] [Finite ι]
   [P.IsCrystallographic] [P.IsReduced]
 
-/-- **The stabilizers of dominant weights are the standard parabolic subgroups**, the one of a
+/-- *The stabilizers of dominant weights are the standard parabolic subgroups*, the one of a
 dominant weight being generated by the reflections in the walls through it. -/
 theorem _root_.RootPairing.image_stabilizer_dominantChamber :
     (MulAction.stabilizer P.weylGroup) '' dominantChamber P b =

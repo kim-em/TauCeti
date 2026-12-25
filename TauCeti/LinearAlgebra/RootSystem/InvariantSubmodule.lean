@@ -9,30 +9,33 @@ public import Mathlib.Algebra.Module.Submodule.Invariant
 public import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection-invariant submodules of a root pairing
 
-A submodule of the root space invariant under the reflection at `v` that contains the root at
-`u`, where the pairing of `u` with `v` is a unit, also contains the root at `v`. Reflecting `u` in
-`v` stays inside the submodule, and subtracting leaves a multiple of the root at `v` whose
+A submodule of the root space invariant under the reflection at $`v` that contains the root at $`u`,
+where the pairing of $`u` with $`v` is a unit, also contains the root at $`v`. Reflecting $`u` in
+$`v` stays inside the submodule, and subtracting leaves a multiple of the root at $`v` whose
 coefficient is exactly that pairing.
 
-This is stated for a bare `RootPairing` over a commutative ring: no base, no crystallographic
+This is stated for a bare {name}`RootPairing` over a commutative ring: no base, no crystallographic
 structure and no finiteness. Over a field the unit hypothesis is just nonvanishing of the pairing,
 which is how consumers propagating membership along a Dynkin edge use it.
 
-Over a field in which `2 ≠ 0`, a submodule invariant under the reflections in a family of roots
+Over a field in which $`2 \ne 0`, a submodule invariant under the reflections in a family of roots
 whose coroots span, and containing none of these roots, is trivial: it lies in the kernel of every
 coroot of the family, and these coroots separate points.
 
 ## Main results
 
-* `RootPairing.root_mem_of_isUnit_pairing`: membership of a root in a reflection-invariant
+* {forward}`RootPairing.root_mem_of_isUnit_pairing`: membership of a root in a reflection-invariant
   submodule propagates along a pairing that is a unit.
-* `RootPairing.eq_bot_of_forall_root_not_mem_of_span_coroot_eq_top`: a submodule invariant under
-  the reflections in a family of roots whose coroots span, and containing none of these roots, is
-  trivial.
+* {forward}`RootPairing.eq_bot_of_forall_root_not_mem_of_span_coroot_eq_top`: a submodule invariant
+  under the reflections in a family of roots whose coroots span, and containing none of these roots,
+  is trivial.
 -/
 
 public section
@@ -42,10 +45,10 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N}
 
-/-- **Membership of a root in a reflection-invariant submodule propagates along a unit pairing.**
-If `q` is invariant under the reflection at `v`, the pairing of `u` with `v` is a unit, and the
-root at `u` lies in `q`, then so does the root at `v`. Over a field, the unit hypothesis is
-`P.pairing u v ≠ 0`. -/
+/-- *Membership of a root in a reflection-invariant submodule propagates along a unit pairing.* If
+{lean}`q` is invariant under the reflection at {lean}`v`, the pairing of {lean}`u` with {lean}`v` is
+a unit, and the root at {lean}`u` lies in {lean}`q`, then so does the root at {lean}`v`. Over a
+field, the unit hypothesis is {lean}`P.pairing u v ≠ 0`. -/
 theorem root_mem_of_isUnit_pairing {q : Submodule R M} {u v : ι}
     (hinvv : q ∈ Module.End.invtSubmodule (P.reflection v))
     (hpair : IsUnit (P.pairing u v)) (hu : P.root u ∈ q) : P.root v ∈ q := by
@@ -59,9 +62,9 @@ section Field
 variable {ι K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   {P : RootPairing ι K M N}
 
-/-- **A submodule invariant under the reflections in a family of roots whose coroots span, and
-containing none of these roots, is trivial.** Invariance is asked only under the reflections in the
-roots of the family, not under every reflection of `P`. -/
+/-- *A submodule invariant under the reflections in a family of roots whose coroots span, and
+containing none of these roots, is trivial.* Invariance is asked only under the reflections in the
+roots of the family, not under every reflection of {lean}`P`. -/
 theorem eq_bot_of_forall_root_not_mem_of_span_coroot_eq_top
     [NeZero (2 : K)] {J : Type*} {e : J → ι} {q : Submodule K M}
     (hinv : ∀ j, q ∈ Module.End.invtSubmodule (P.reflection (e j)))

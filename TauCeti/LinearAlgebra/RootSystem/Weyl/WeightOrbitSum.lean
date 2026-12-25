@@ -8,25 +8,29 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.DominantCone
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Invariant
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl orbit sums and the expansion of an invariant element
 
-Let `P` be a root pairing with weight space `M` and a finite Weyl group. The **orbit sum** of a
-weight `x` is the element `m_x = ∑_{y ∈ W x} e^y` of the integral group algebra `ℤ[M]`, each
-*distinct* weight of the Weyl orbit of `x` occurring once, with no stabilizer multiplicity. Orbit
-sums are the simplest Weyl-invariant elements, and this file shows that they are enough: a
-Weyl-invariant element of `ℤ[M]` whose support lies below a weight `lam` and is integral on the
-simple coroots is the combination
+Let $`P` be a root pairing with weight space $`M` and a finite Weyl group. The *orbit sum* of a
+weight $`x` is the element $`m_x = \sum_{y \in W x} e^y` of the integral group algebra
+$`\mathbb{Z}[M]`, each _distinct_ weight of the Weyl orbit of $`x` occurring once, with no
+stabilizer multiplicity. Orbit sums are the simplest Weyl-invariant elements, and this file shows
+that they are enough: a Weyl-invariant element of $`\mathbb{Z}[M]` whose support lies below a weight
+$`\mathit{lam}` and is integral on the simple coroots is the combination
 
-`f = ∑_{mu} f(mu) · m_mu`,
+$`f = \sum_{\mathit{mu}} f(\mathit{mu}) \cdot m_{\mathit{mu}}`,
 
-the sum running over the dominant integral weights `mu` below `lam`, which form a finite set. This
-is the orbit-sum expansion of a formal character: applied to the character of the irreducible
-module `L(lam)` it gives `ch L(lam) = m_lam + ∑_{mu < lam} c_mu m_mu`, unitriangular with respect
-to the dominance order. That specialization is
-`TauCeti.formalCharacter_eq_orbitSum_add_lower` in
-`TauCeti/Algebra/Lie/HighestWeight/OrbitSum.lean`; nothing here needs a Lie algebra.
+the sum running over the dominant integral weights $`\mathit{mu}` below $`\mathit{lam}`, which form
+a finite set. This is the orbit-sum expansion of a formal character: applied to the character of the
+irreducible module $`L(\mathit{lam})` it gives
+$`\operatorname{ch} L(\mathit{lam}) = m_{\mathit{lam}} + \sum_{\mathit{mu} < \mathit{lam}} c_{\mathit{mu}} m_{\mathit{mu}}`,
+unitriangular with respect to the dominance order. That specialization is
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.OrbitSum")}`TauCeti.formalCharacter_eq_orbitSum_add_lower`
+in {module -checked}`TauCeti.Algebra.Lie.HighestWeight.OrbitSum`; nothing here needs a Lie algebra.
 
 Dominance is the order-free condition that every simple coroot takes a natural value, so the
 results apply over any characteristic-zero domain, in particular over the algebraically closed
@@ -34,39 +38,42 @@ field of a Lie algebra, which carries no ordering.
 
 ## The argument
 
-The expansion compares coefficients at a weight `y`. Every term `f(mu) · m_mu` with `y` in the
-orbit of `mu` contributes `f(mu) = f(y)`, by invariance. If `f(y) ≠ 0`, the support of `f` is a set
-of weights below `lam`, integral on the simple coroots and stable under the simple reflections, so
-`y` has a dominant Weyl translate inside it
-(`TauCeti.exists_weylGroup_smul_dominant_of_forall_reflection_mem_of_sub_mem_posRootCone`); and a
-Weyl orbit contains at most one dominant integral weight
-(`TauCeti.weylGroup_smul_eq_self_of_dominantIntegral`). So exactly one term contributes, and it
-contributes `f(y)`.
+The expansion compares coefficients at a weight $`y`. Every term
+$`f(\mathit{mu}) \cdot m_{\mathit{mu}}` with $`y` in the orbit of $`\mathit{mu}` contributes
+$`f(\mathit{mu}) = f(y)`, by invariance. If $`f(y) \ne 0`, the support of $`f` is a set of weights
+below $`\mathit{lam}`, integral on the simple coroots and stable under the simple reflections, so
+$`y` has a dominant Weyl translate inside it
+({name}`TauCeti.exists_weylGroup_smul_dominant_of_forall_reflection_mem_of_sub_mem_posRootCone`);
+and a Weyl orbit contains at most one dominant integral weight
+({name}`TauCeti.weylGroup_smul_eq_self_of_dominantIntegral`). So exactly one term contributes, and
+it contributes $`f(y)`.
 
 ## Main definitions
 
-* `RootPairing.weylWeightOrbit`: the finite set of the distinct weights in the Weyl orbit of a
-  weight.
-* `RootPairing.weightOrbitSum`: the orbit sum `m_x = ∑_{y ∈ W x} e^y`.
+* {forward}`RootPairing.weylWeightOrbit`: the finite set of the distinct weights in the Weyl orbit
+  of a weight.
+* {forward}`RootPairing.weightOrbitSum`: the orbit sum $`m_x = \sum_{y \in W x} e^y`.
 
-The finite set of the dominant integral weights below `lam` over which the expansion runs is
-`RootPairing.dominantWeightsBelow`, from `TauCeti/LinearAlgebra/RootSystem/DominantCone.lean`.
+The finite set of the dominant integral weights below $`\mathit{lam}` over which the expansion runs
+is {name}`RootPairing.dominantWeightsBelow`, from
+{module}`TauCeti.LinearAlgebra.RootSystem.DominantCone`.
 
 ## Main results
 
-* `RootPairing.coeff_weightOrbitSum`: the coefficients of `m_x` are `1` on the orbit of `x` and `0`
-  elsewhere, and `RootPairing.isWeylInvariant_weightOrbitSum`: `m_x` is Weyl-invariant.
-* `RootPairing.isWeylInvariant_sum_single_smul`: the sum `∑_w e^{w x}` of all Weyl translates of
-  `x`, counted with repetition, is Weyl-invariant.
-* `TauCeti.IsWeylInvariant.eq_sum_coeff_smul_weightOrbitSum`: **a Weyl-invariant element supported
-  below `lam` on integral weights is the combination of the orbit sums of the dominant integral
-  weights below `lam`, with its own coefficients.**
+* {forward}`RootPairing.coeff_weightOrbitSum`: the coefficients of $`m_x` are $`1` on the orbit of
+  $`x` and $`0` elsewhere, and {forward}`RootPairing.isWeylInvariant_weightOrbitSum`: $`m_x` is
+  Weyl-invariant.
+* {forward}`RootPairing.isWeylInvariant_sum_single_smul`: the sum $`\sum_w e^{w x}` of all Weyl
+  translates of $`x`, counted with repetition, is Weyl-invariant.
+* {forward}`TauCeti.IsWeylInvariant.eq_sum_coeff_smul_weightOrbitSum`: *a Weyl-invariant element
+  supported below $`\mathit{lam}` on integral weights is the combination of the orbit sums of the
+  dominant integral weights below $`\mathit{lam}`, with its own coefficients.*
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §13.2 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §13.2 and
   §22.5.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 7-9*, Ch. VIII, §7.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7-9_, Ch. VIII, §7.
 -/
 
 public section
@@ -87,32 +94,36 @@ section OrbitSum
 
 variable [Finite P.weylGroup]
 
-/-- The **Weyl orbit** of a weight `x`, as the finite set of its *distinct* Weyl translates `w • x`.
-As a set it is Mathlib's `MulAction.orbit` (`RootPairing.coe_weylWeightOrbit`). -/
+/-- The *Weyl orbit* of a weight {lean}`x`, as the finite set of its _distinct_ Weyl translates
+$`w \cdot x`. As a set it is Mathlib's {name}`MulAction.orbit`
+({forward}`RootPairing.coe_weylWeightOrbit`). -/
 noncomputable def weylWeightOrbit (x : M) : Finset M :=
   (Set.finite_range fun w : P.weylGroup ↦ w • x).toFinset
 
-/-- The **orbit sum** `m_x = ∑_{y ∈ W x} e^y` of a weight `x` in the integral group algebra
-`ℤ[M]`: every distinct weight of the Weyl orbit of `x` occurs once, with coefficient `1`. -/
+/-- The *orbit sum* $`m_x = \sum_{y \in W x} e^y` of a weight {lean}`x` in the integral group
+algebra $`\mathbb{Z}[M]`: every distinct weight of the Weyl orbit of {lean}`x` occurs once, with
+coefficient $`1`. -/
 noncomputable def weightOrbitSum (x : M) : AddMonoidAlgebra ℤ M :=
   ∑ y ∈ P.weylWeightOrbit x, AddMonoidAlgebra.single y 1
 
 variable {P}
 
-/-- A weight lies in the Weyl orbit of `x` exactly when it is a Weyl translate of `x`. -/
+/-- A weight lies in the Weyl orbit of {lean}`x` exactly when it is a Weyl translate of {lean}`x`.
+-/
 @[simp]
 theorem mem_weylWeightOrbit {x y : M} :
     y ∈ P.weylWeightOrbit x ↔ ∃ w : P.weylGroup, w • x = y := by
   simp [weylWeightOrbit]
 
-/-- The Weyl orbit of `x`, as a set, is the orbit of `x` under the action of the Weyl group. -/
+/-- The Weyl orbit of {lean}`x`, as a set, is the orbit of {lean}`x` under the action of the Weyl
+group. -/
 @[simp, norm_cast]
 theorem coe_weylWeightOrbit (x : M) :
     (P.weylWeightOrbit x : Set M) = MulAction.orbit P.weylGroup x := by
   ext y
   simp [MulAction.mem_orbit_iff]
 
-/-- Every Weyl translate of `x` lies in the Weyl orbit of `x`. -/
+/-- Every Weyl translate of {lean}`x` lies in the Weyl orbit of {lean}`x`. -/
 theorem smul_mem_weylWeightOrbit (w : P.weylGroup) (x : M) : w • x ∈ P.weylWeightOrbit x :=
   mem_weylWeightOrbit.mpr ⟨w, rfl⟩
 
@@ -134,7 +145,8 @@ theorem weylWeightOrbit_eq_of_mem {x y : M} (h : y ∈ P.weylWeightOrbit x) :
   exact MulAction.orbit_eq_iff.mpr (by
     simpa only [← coe_weylWeightOrbit, Finset.mem_coe] using h)
 
-/-- A Weyl translate of `y` lies in the Weyl orbit of `x` exactly when `y` does. -/
+/-- A Weyl translate of {lean}`y` lies in the Weyl orbit of {lean}`x` exactly when {lean}`y` does.
+-/
 theorem smul_mem_weylWeightOrbit_iff {x y : M} (w : P.weylGroup) :
     w • y ∈ P.weylWeightOrbit x ↔ y ∈ P.weylWeightOrbit x := by
   simp only [← Finset.mem_coe, coe_weylWeightOrbit]
@@ -142,27 +154,27 @@ theorem smul_mem_weylWeightOrbit_iff {x y : M} (w : P.weylGroup) :
   · simpa only [inv_smul_smul] using MulAction.mem_orbit_of_mem_orbit w⁻¹ h
   · exact MulAction.mem_orbit_of_mem_orbit w h
 
-/-- The Weyl orbit of the zero weight is `{0}`. -/
+/-- The Weyl orbit of the zero weight is {lean}`({0} : Finset M)`. -/
 @[simp]
 theorem weylWeightOrbit_zero : P.weylWeightOrbit (0 : M) = {0} := by
   ext y
   simp [eq_comm]
 
-/-- **The coefficients of an orbit sum**: `m_x` has coefficient `1` at every weight of the Weyl
-orbit of `x` and `0` at every other weight. -/
+/-- *The coefficients of an orbit sum*: $`m_x` has coefficient $`1` at every weight of the Weyl
+orbit of {lean}`x` and $`0` at every other weight. -/
 @[simp]
 theorem coeff_weightOrbitSum [DecidableEq M] (x y : M) :
     (P.weightOrbitSum x).coeff y = if y ∈ P.weylWeightOrbit x then 1 else 0 := by
   simp [weightOrbitSum, AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_single,
     Finsupp.single_apply]
 
-/-- The orbit sum of `x` has coefficient `1` on the Weyl orbit of `x`. -/
+/-- The orbit sum of {lean}`x` has coefficient $`1` on the Weyl orbit of {lean}`x`. -/
 theorem coeff_weightOrbitSum_of_mem {x y : M} (h : y ∈ P.weylWeightOrbit x) :
     (P.weightOrbitSum x).coeff y = 1 := by
   classical
   simp [coeff_weightOrbitSum, h]
 
-/-- The orbit sum of `x` has coefficient `0` off the Weyl orbit of `x`. -/
+/-- The orbit sum of {lean}`x` has coefficient $`0` off the Weyl orbit of {lean}`x`. -/
 theorem coeff_weightOrbitSum_of_notMem {x y : M} (h : y ∉ P.weylWeightOrbit x) :
     (P.weightOrbitSum x).coeff y = 0 := by
   classical
@@ -174,12 +186,12 @@ theorem weightOrbitSum_smul (w : P.weylGroup) (x : M) :
     P.weightOrbitSum (w • x) = P.weightOrbitSum x := by
   rw [weightOrbitSum, weightOrbitSum, weylWeightOrbit_smul]
 
-/-- The orbit sum of the zero weight is the unit `e^0 = 1` of `ℤ[M]`. -/
+/-- The orbit sum of the zero weight is the unit $`e^0 = 1` of $`\mathbb{Z}[M]`. -/
 @[simp]
 theorem weightOrbitSum_zero : P.weightOrbitSum (0 : M) = 1 := by
   rw [weightOrbitSum, weylWeightOrbit_zero, sum_singleton, AddMonoidAlgebra.one_def]
 
-/-- **An orbit sum is Weyl-invariant.** -/
+/-- *An orbit sum is Weyl-invariant.* -/
 theorem isWeylInvariant_weightOrbitSum (x : M) : IsWeylInvariant P (P.weightOrbitSum x) := by
   classical
   refine (isWeylInvariant_iff P _).mpr fun w y ↦ ?_
@@ -188,8 +200,8 @@ theorem isWeylInvariant_weightOrbitSum (x : M) : IsWeylInvariant P (P.weightOrbi
 end OrbitSum
 
 variable {P} in
-/-- **The sum of all Weyl translates of a weight is Weyl-invariant.** In `∑_w e^{w x}` each weight
-of the Weyl orbit of `x` occurs once for every Weyl group element sending `x` to it, and
+/-- *The sum of all Weyl translates of a weight is Weyl-invariant.* In $`\sum_w e^{w x}` each weight
+of the Weyl orbit of {lean}`x` occurs once for every Weyl group element sending {lean}`x` to it, and
 translating by a Weyl group element permutes those elements. -/
 theorem isWeylInvariant_sum_single_smul [Fintype P.weylGroup] (x : M) :
     IsWeylInvariant P (∑ w : P.weylGroup, AddMonoidAlgebra.single (w • x) (1 : ℤ)) := by
@@ -213,15 +225,16 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [Finite ι] [CharZero R] [IsDomain R] [P.IsRootSystem] [P.IsCrystallographic]
   {b : P.Base} [P.IsReduced] [Finite P.weylGroup] {f : AddMonoidAlgebra ℤ M} {lam : M}
 
-/-- **The orbit-sum expansion of a Weyl-invariant element.** Let `f ∈ ℤ[M]` be Weyl-invariant,
-with every weight in its support lying below `lam` and integral on the simple coroots. Then `f`
-is the combination of the orbit sums of the dominant integral weights below `lam`, each weighted
-by its own coefficient in `f`:
+/-- *The orbit-sum expansion of a Weyl-invariant element.* Let $`f \in \mathbb{Z}[M]` be
+Weyl-invariant, with every weight in its support lying below {lean}`lam` and integral on the simple
+coroots. Then {lean}`f` is the combination of the orbit sums of the dominant integral weights below
+{lean}`lam`, each weighted by its own coefficient in {lean}`f`:
 
-`f = ∑_{mu ∈ dominantWeightsBelow lam} f(mu) · m_mu`.
+$`f = \sum_{\mathit{mu} \in \operatorname{dominantWeightsBelow}(\mathit{lam})} f(\mathit{mu}) \cdot m_{\mathit{mu}}`.
 
-Each Weyl orbit in the support of `f` contains exactly one dominant integral weight, which lies
-below `lam`, so the orbit sums of these weights account for every coefficient of `f` once. -/
+Each Weyl orbit in the support of {lean}`f` contains exactly one dominant integral weight, which
+lies below {lean}`lam`, so the orbit sums of these weights account for every coefficient of
+{lean}`f` once. -/
 theorem IsWeylInvariant.eq_sum_coeff_smul_weightOrbitSum (hf : IsWeylInvariant P f)
     (hcone : ∀ y, f.coeff y ≠ 0 → lam - y ∈ posRootCone P b)
     (hint : ∀ y, f.coeff y ≠ 0 → ∀ i ∈ b.support, ∃ z : ℤ, P.coroot' i y = (z : R)) :

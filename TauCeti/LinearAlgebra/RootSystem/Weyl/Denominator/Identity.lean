@@ -8,61 +8,69 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Alternating
 -- Non-public: the positive-cone argument is used only inside proofs.
 import TauCeti.LinearAlgebra.RootSystem.DominantCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl denominator identity
 
-The **Weyl denominator identity** is the equality
+The *Weyl denominator identity* is the equality
 
-`∏_{α > 0} (1 - e^{-α}) = ∑_{w ∈ W} sgn(w) e^{w ⬝ 0}`
+$`\prod_{\alpha > 0} (1 - e^{-\alpha}) = \sum_{w \in W} \operatorname{sgn}(w) e^{w \cdot 0}`
 
-in the integral group algebra `ℤ[M]` of the weight space of a root system: the Weyl denominator
-`TauCeti.weylDenominator` is the Weyl numerator `TauCeti.weylNumerator` of the weight `0`. Written
-without the dot action `w ⬝ 0 = w(ρ) - ρ` it is the familiar
-`∏_{α>0}(1 - e^{-α}) = ∑_w sgn(w) e^{w(ρ) - ρ}`, or, after multiplying by `e^{ρ}`, the symmetric
-form `∏_{α>0}(e^{α/2} - e^{-α/2}) = ∑_w sgn(w) e^{w(ρ)}`.
+in the integral group algebra $`\mathbb{Z}[M]` of the weight space of a root system: the Weyl
+denominator {name}`TauCeti.weylDenominator` is the Weyl numerator {name}`TauCeti.weylNumerator` of
+the weight $`0`. Written without the dot action $`w \cdot 0 = w(\rho) - \rho` it is the familiar
+$`\prod_{\alpha>0}(1 - e^{-\alpha}) = \sum_w \operatorname{sgn}(w) e^{w(\rho) - \rho}`, or, after
+multiplying by $`e^{\rho}`, the symmetric form
+$`\prod_{\alpha>0}(e^{\alpha/2} - e^{-\alpha/2}) = \sum_w \operatorname{sgn}(w) e^{w(\rho)}`.
 
-It is the case `λ = 0` of the Weyl character formula, which identifies the product of a formal
-character with the denominator with the numerator of a dominant weight. Thus the identity is proved
-first and on its own, with no representation theory involved.
+It is the case $`\lambda = 0` of the Weyl character formula, which identifies the product of a
+formal character with the denominator with the numerator of a dominant weight. Thus the identity is
+proved first and on its own, with no representation theory involved.
 
 ## The argument
 
-`Δ` is alternating for the dot action (`TauCeti.isDotAlternating_weylDenominator`), so
-`TauCeti.IsDotAlternating.eq_weylNumerator` reduces the identity to two coefficient computations on
-the open chamber of the dot action: the constant term of `Δ` is `1`
-(`TauCeti.coeff_weylDenominator_zero`, an elementary expansion proved with the denominator itself),
-and `0` is the only weight of that chamber where `Δ` does not vanish.
+$`\Delta` is alternating for the dot action ({name}`TauCeti.isDotAlternating_weylDenominator`), so
+{name}`TauCeti.IsDotAlternating.eq_weylNumerator` reduces the identity to two coefficient
+computations on the open chamber of the dot action: the constant term of $`\Delta` is $`1`
+({name}`TauCeti.coeff_weylDenominator_zero`, an elementary expansion proved with the denominator
+itself), and $`0` is the only weight of that chamber where $`\Delta` does not vanish.
 
 The second computation is the geometric heart of the identity, and is the only step specific to the
-denominator. An exponent of `Δ` is `-ν` for a sum `ν` of positive roots; lying in the open dot
-chamber makes `ρ - ν` strictly dominant, which bounds every `⟨ν, αᵢ^∨⟩` above by `1`; these
-pairings are integers, hence nonpositive; and the only antidominant member of the positive root
-cone is `0` (`TauCeti.eq_zero_of_mem_posRootCone_of_forall_coroot'_nonpos`).
+denominator. An exponent of $`\Delta` is $`-\nu` for a sum $`\nu` of positive roots; lying in the
+open dot chamber makes $`\rho - \nu` strictly dominant, which bounds every
+$`\langle \nu, \alpha_i^\vee \rangle` above by $`1`; these pairings are integers, hence nonpositive;
+and the only antidominant member of the positive root cone is $`0`
+({name}`TauCeti.eq_zero_of_mem_posRootCone_of_forall_coroot'_nonpos`).
 
 ## The coefficient ring
 
 Everything below is stated over a linearly ordered coefficient ring, which is where the chamber
-geometry the proof runs through lives: `TauCeti.openDotDominantChamber` is defined through
-`RootPairing.openDominantChamber`, whose orbit-existence theorem asks for `[LinearOrder R]`, and
-`TauCeti.IsDotAlternating.eq_weylNumerator` is stated over an ordered ring. The identity therefore
-specializes directly to an ordered root pairing — a rational or a real one — but not, without a
-base change, to one over an unordered field such as `ℂ`. Carrying it there is a scalar-restriction
-question about `RootPairing.restrictScalars'`, which produces a pairing on the span of the roots
-rather than on the ambient weight module, and is not attempted here.
+geometry the proof runs through lives: {name}`TauCeti.openDotDominantChamber` is defined through
+{name}`RootPairing.openDominantChamber`, whose orbit-existence theorem asks for
+{forward_lean}`[LinearOrder R]`, and {name}`TauCeti.IsDotAlternating.eq_weylNumerator` is stated
+over an ordered ring. The identity therefore specializes directly to an ordered root pairing — a
+rational or a real one — but not, without a base change, to one over an unordered field such as
+$`\mathbb{C}`. Carrying it there is a scalar-restriction question about
+{name}`RootPairing.restrictScalars'`, which produces a pairing on the span of the roots rather than
+on the ambient weight module, and is not attempted here.
 
 ## Main results
 
-* `TauCeti.weylDenominator_eq_weylNumerator_zero`: **the Weyl denominator identity**, `Δ = N(0)`.
-* `TauCeti.eq_zero_of_neg_mem_posRootCone_of_mem_openDotDominantChamber`: minus a member of the
-  positive root cone lies in the open dot chamber only if it is `0`.
-* `TauCeti.support_coeff_weylDenominator` and `TauCeti.card_support_coeff_weylDenominator`:
-  consequently `Δ` is supported on the dot orbit of `0` and has exactly `|W|` terms.
+* {forward}`TauCeti.weylDenominator_eq_weylNumerator_zero`: *the Weyl denominator identity*,
+  $`\Delta = N(0)`.
+* {forward}`TauCeti.eq_zero_of_neg_mem_posRootCone_of_mem_openDotDominantChamber`: minus a member of
+  the positive root cone lies in the open dot chamber only if it is $`0`.
+* {forward}`TauCeti.support_coeff_weylDenominator` and
+  {forward}`TauCeti.card_support_coeff_weylDenominator`: consequently $`\Delta` is supported on the
+  dot orbit of $`0` and has exactly $`|W|` terms.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24.3.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Ch. VII, §7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24.3.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Ch. VII, §7.
 -/
 
 public section
@@ -82,10 +90,11 @@ section Cone
 variable [LinearOrder R] [IsStrictOrderedRing R] [Invertible (2 : R)] [P.IsCrystallographic]
   [P.IsReduced] [P.IsRootSystem]
 
-/-- **Minus a member of the positive root cone lies in the open dot chamber only if it is `0`.**
+/-- *Minus a member of the positive root cone lies in the open dot chamber only if it is $`0`.*
 
-Strict dominance of `ρ + y` bounds every `⟨-y, αᵢ^∨⟩` above by `1`; these pairings are integers,
-hence nonpositive, and the only antidominant member of the positive root cone is `0`. -/
+Strict dominance of $`\rho + y` bounds every $`\langle -y, \alpha_i^\vee \rangle` above by $`1`;
+these pairings are integers, hence nonpositive, and the only antidominant member of the positive
+root cone is $`0`. -/
 theorem eq_zero_of_neg_mem_posRootCone_of_mem_openDotDominantChamber {y : M}
     (hcone : -y ∈ posRootCone P b) (hdom : y ∈ openDotDominantChamber P b) : y = 0 := by
   have hzero : -y = 0 := by
@@ -101,7 +110,7 @@ theorem eq_zero_of_neg_mem_posRootCone_of_mem_openDotDominantChamber {y : M}
   exact neg_eq_zero.mp hzero
 
 /-- The Weyl denominator vanishes at a weight of the open chamber of the dot action, unless that
-weight is `0`, since an exponent of `Δ` is minus a sum of positive roots. -/
+weight is $`0`, since an exponent of $`\Delta` is minus a sum of positive roots. -/
 private theorem eq_zero_of_coeff_weylDenominator_ne_zero {y : M}
     (hy : (weylDenominator P b).coeff y ≠ 0)
     (hdom : y ∈ openDotDominantChamber P b) : y = 0 :=
@@ -115,16 +124,16 @@ section Identity
 variable [LinearOrder R] [IsStrictOrderedRing R] [Invertible (2 : R)] [P.IsCrystallographic]
   [P.IsReduced] [P.IsRootSystem] [Fintype P.weylGroup]
 
-/-- **The Weyl denominator identity**: the Weyl denominator is the Weyl numerator of the weight
-`0`,
+/-- *The Weyl denominator identity*: the Weyl denominator is the Weyl numerator of the weight
+$`0`,
 
-`∏_{α > 0} (1 - e^{-α}) = ∑_{w ∈ W} sgn(w) e^{w ⬝ 0}`,
+$`\prod_{\alpha > 0} (1 - e^{-\alpha}) = \sum_{w \in W} \operatorname{sgn}(w) e^{w \cdot 0}`,
 
 an identity in the integral group algebra of the weight space. Written without the dot action, the
-right-hand side is `∑_{w ∈ W} sgn(w) e^{w(ρ) - ρ}`.
+right-hand side is $`\sum_{w \in W} \operatorname{sgn}(w) e^{w(\rho) - \rho}`.
 
-This is the case `λ = 0` of the Weyl character formula, in which the character of the trivial
-module is `1`. -/
+This is the case $`\lambda = 0` of the Weyl character formula, in which the character of the trivial
+module is $`1`. -/
 theorem weylDenominator_eq_weylNumerator_zero :
     weylDenominator P b = weylNumerator P b 0 := by
   have := P.flip_isReduced
@@ -132,7 +141,7 @@ theorem weylDenominator_eq_weylNumerator_zero :
     (zero_mem_openDotDominantChamber P b) (coeff_weylDenominator_zero P b)
     fun _ hx hne => eq_zero_of_coeff_weylDenominator_ne_zero P b hne hx
 
-/-- **The Weyl denominator is supported exactly on the dot orbit of `0`**, one term for each
+/-- *The Weyl denominator is supported exactly on the dot orbit of $`0`*, one term for each
 element of the Weyl group. -/
 theorem support_coeff_weylDenominator [DecidableEq M] :
     (weylDenominator P b).coeff.support
@@ -140,8 +149,8 @@ theorem support_coeff_weylDenominator [DecidableEq M] :
   rw [weylDenominator_eq_weylNumerator_zero]
   exact support_coeff_weylNumerator P b (zero_mem_dominantChamber P b)
 
-/-- **The Weyl denominator has exactly `|W|` terms.** Expanding the product over the positive roots
-gives `2^{|Φ⁺|}` terms, which collapse to one for each element of the Weyl group. -/
+/-- *The Weyl denominator has exactly $`|W|` terms.* Expanding the product over the positive roots
+gives $`2^{|\Phi^+|}` terms, which collapse to one for each element of the Weyl group. -/
 theorem card_support_coeff_weylDenominator :
     (weylDenominator P b).coeff.support.card = Fintype.card P.weylGroup := by
   rw [weylDenominator_eq_weylNumerator_zero]

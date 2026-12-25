@@ -7,29 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Datum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The height of the highest root of type `Bₙ`
+# The height of the highest root of type $`B_n`
 
-In the classical model of type `Bₙ` the roots are `± e_a ± e_b` (`a ≠ b`) and `± e_a`, and the
-Bourbaki simple roots are `e_i - e_{i+1}` together with `e_{n-1}`. The height of `e_a` is therefore
-`n - a` (with `a` indexed from zero), so the highest root is `e₀ + e₁`, of height `2n - 1`, and in
-rank one the short root `e₀`, of height `1 = 2 · 1 - 1`.
+In the classical model of type $`B_n` the roots are $`\pm e_a \pm e_b` ($`a \ne b`) and $`\pm e_a`,
+and the Bourbaki simple roots are $`e_i - e_{i+1}` together with $`e_{n-1}`. The height of $`e_a` is
+therefore $`n - a` (with $`a` indexed from zero), so the highest root is $`e_0 + e_1`, of height
+$`2n - 1`, and in rank one the short root $`e_0`, of height $`1 = 2 \cdot 1 - 1`.
 
-The pinned datum `TauCeti.DynkinType.typeBSimplyConnectedRootDatum` records roots in the
-fundamental-weight basis and coroots in the simple-coroot basis, where `2 e_a`, the coroot of a
-short root, is integral while `e_a` itself is not. So the height is read off by pairing with the
-integral coweight `2ρ^∨ = ∑ₐ (n - a) · 2 e_a`, which takes the value `2` on every simple root and
-hence `2 ht(α)` on every root `α`.
+The pinned datum {name}`TauCeti.DynkinType.typeBSimplyConnectedRootDatum` records roots in the
+fundamental-weight basis and coroots in the simple-coroot basis, where $`2 e_a`, the coroot of a
+short root, is integral while $`e_a` itself is not. So the height is read off by pairing with the
+integral coweight $`2\rho^\vee = \sum_a (n - a) \cdot 2 e_a`, which takes the value $`2` on every
+simple root and hence $`2 ht(\alpha)` on every root $`\alpha`.
 
 ## Main results
 
-* `TauCeti.DynkinType.height_highestRoot_typeBSimplyConnectedBase`: the highest root of the pinned
-  type `Bₙ` datum has height `2n - 1`.
+* {forward}`TauCeti.DynkinType.height_highestRoot_typeBSimplyConnectedBase`: the highest root of the
+  pinned type $`B_n` datum has height $`2n - 1`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -43,7 +46,8 @@ variable {n : ℕ}
 local notation "P" => typeBSimplyConnectedRootDatum n
 local notation "b" => typeBSimplyConnectedBase n
 
-/-- The simple-coroot coordinates of `2ρ^∨ = ∑ₐ (n - a) · 2 e_a`, the doubled height functional. -/
+/-- The simple-coroot coordinates of $`2\rho^\vee = \sum_a (n - a) \cdot 2 e_a`, the doubled height
+functional. -/
 private def twoRhoCheck (n : ℕ) : Fin n → ℤ :=
   ∑ a : Fin n, ((n : ℤ) - a) • coweight n a
 
@@ -58,7 +62,7 @@ private lemma signedWeight_dotProduct_twoRhoCheck (u : Fin (2 * n)) :
     signedWeight u ⬝ᵥ twoRhoCheck n = sgn u * (2 * ((n : ℤ) - axis u)) := by
   rw [signedWeight_def, smul_dotProduct, weight_dotProduct_twoRhoCheck (axis_lt u), smul_eq_mul]
 
-/-- Twice the height of a root of the pinned type `Bₙ` datum is its pairing with `2ρ^∨`. -/
+/-- Twice the height of a root of the pinned type $`B_n` datum is its pairing with $`2\rho^\vee`. -/
 private lemma two_mul_height (j : Fin (2 * n ^ 2)) :
     2 * (b).height j = (P).root j ⬝ᵥ twoRhoCheck n := by
   have h := (b).apply_root_eq_height_zsmul ((P).toLinearMap.flip (twoRhoCheck n)) (c := 2)
@@ -75,7 +79,7 @@ private lemma two_mul_height (j : Fin (2 * n ^ 2)) :
   · rw [weight_eq_zero_of_le (by omega), zero_dotProduct]
     omega
 
-/-- Every root of the pinned type `Bₙ` datum has height at most `2n - 1`. -/
+/-- Every root of the pinned type $`B_n` datum has height at most $`2n - 1`. -/
 private lemma height_le (j : Fin (2 * n ^ 2)) : (b).height j ≤ 2 * (n : ℤ) - 1 := by
   obtain ⟨u, v, huv, hj⟩ := mem_range_root_typeBSimplyConnectedRootDatum_iff.mp ⟨j, rfl⟩
   have h := two_mul_height j
@@ -90,8 +94,8 @@ private lemma height_le (j : Fin (2 * n ^ 2)) : (b).height j ≤ 2 * (n : ℤ) -
     rcases sgn_eq_one_or_neg_one u with hs | hs <;> rcases sgn_eq_one_or_neg_one v with ht | ht <;>
       rw [hs, ht] at h <;> omega
 
-/-- Some root of the pinned type `Bₙ` datum, of positive rank, has height `2n - 1`: the root
-`e₀ + e₁`, or `e₀` in rank one. -/
+/-- Some root of the pinned type $`B_n` datum, of positive rank, has height $`2n - 1`: the root
+$`e_0 + e_1`, or $`e_0` in rank one. -/
 private lemma exists_height_eq [NeZero n] : ∃ j, (b).height j = 2 * (n : ℤ) - 1 := by
   have hn := Nat.pos_of_ne_zero (NeZero.ne n)
   let u : Fin (2 * n) := ⟨0, by omega⟩
@@ -116,8 +120,8 @@ private lemma exists_height_eq [NeZero n] : ∃ j, (b).height j = 2 * (n : ℤ) 
       signedWeight_dotProduct_twoRhoCheck, hu.1, hu.2, hv.1, hv.2] at h
     omega
 
-/-- **The highest root of type `Bₙ` has height `2n - 1`**, in the pinned integral datum, for every
-positive rank `n` (including rank one, where it is the short root `e₀`). -/
+/-- *The highest root of type $`B_n` has height $`2n - 1`*, in the pinned integral datum, for every
+positive rank {lean}`n` (including rank one, where it is the short root $`e_0`). -/
 @[simp]
 theorem height_highestRoot_typeBSimplyConnectedBase [NeZero n] :
     (b).height (b).highestRoot = 2 * (n : ℤ) - 1 := by

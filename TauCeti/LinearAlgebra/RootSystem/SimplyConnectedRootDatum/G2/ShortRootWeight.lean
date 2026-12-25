@@ -7,17 +7,19 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Length
 
+set_option doc.verso true
+
 /-!
 # The short-root weight diagram of type G2
 
-This file records the seven weights of the fundamental type-`G₂` module `V(ϖ₁)` in
+This file records the seven weights of the fundamental type-$`G_2` module $`V(\varpi_1)` in
 fundamental-weight coordinates. They are the six short roots and zero, ordered from the highest
 weight to its negative. The table is root-datum data used by the integral representation in
-`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
 
-The numbering and coordinates follow N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*,
+The numbering and coordinates follow N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_,
 Plate IX. The weight diagram follows J. E. Humphreys, *Introduction to Lie Algebras and
-Representation Theory*, §19.3 (the `G₂` algebra) and §21.3 (weight strings and diagrams).
+Representation Theory*, §19.3 (the $`G_2` algebra) and §21.3 (weight strings and diagrams).
 -/
 
 public section
@@ -26,9 +28,10 @@ namespace TauCeti.G2ShortRoot
 
 open TauCeti.DynkinType
 
-/-- The seven weights of the fundamental module `V(ϖ₁)` of type `G₂` in fundamental-weight
+/-- The seven weights of the fundamental module $`V(\varpi_1)` of type $`G_2` in fundamental-weight
 coordinates: the six short roots and zero, ordered as
-`2α₁ + α₂, α₁ + α₂, α₁, 0, -α₁, -(α₁ + α₂), -(2α₁ + α₂)`. -/
+$`2\alpha_1 + \alpha_2, \alpha_1 + \alpha_2, \alpha_1, 0, -\alpha_1, -(\alpha_1 + \alpha_2), -(2\alpha_1 + \alpha_2)`.
+-/
 @[expose] def weight : Fin 7 → Fin 2 → ℤ :=
   ![![1, 0], ![-1, 1], ![2, -1], ![0, 0], ![-2, 1], ![1, -1], ![-1, 0]]
 
@@ -37,7 +40,7 @@ coordinates: the six short roots and zero, ordered as
     ![![1, 0], ![-1, 1], ![2, -1], ![0, 0], ![-2, 1], ![1, -1], ![-1, 0]] a i := by
   rw [weight]
 
-/-- The first listed weight is the highest weight `ϖ₁`. -/
+/-- The first listed weight is the highest weight $`\varpi_1`. -/
 theorem weight_zero : weight 0 = Pi.single 0 1 := by decide
 
 /-- The middle listed weight is zero. -/
@@ -49,7 +52,7 @@ theorem weight_zero_add_weight_one : weight 0 + weight 1 = Pi.single 1 1 := by d
 /-- The seven weights are injective in their index. -/
 theorem weight_injective : Function.Injective weight := by decide
 
-/-- **The weight diagram is symmetric about the origin.** Reversing the index negates the weight,
+/-- *The weight diagram is symmetric about the origin.* Reversing the index negates the weight,
 the middle index being the fixed point of that symmetry. Nothing is claimed here about a pairing
 carrying that symmetry. -/
 @[simp]
@@ -57,11 +60,11 @@ theorem weight_rev (a : Fin 7) : weight a.rev = -weight a := by
   revert a
   decide +kernel
 
-/-- **The weights sum to zero.** -/
+/-- *The weights sum to zero.* -/
 theorem sum_weight : ∑ a, weight a = 0 := by decide +kernel
 
-/-- **The weights are the short roots and zero.** The nonzero weights are exactly the roots of the
-pinned type-`G₂` datum of squared length one. -/
+/-- *The weights are the short roots and zero.* The nonzero weights are exactly the roots of the
+pinned type-$`G_2` datum of squared length one. -/
 theorem range_weight :
     Set.range weight = insert 0 (g2Root '' {k | g2Length k = 1}) := by
   ext v
@@ -93,7 +96,7 @@ theorem range_weight :
       · exact absurd hk (by decide)
       · exact absurd hk (by decide)
 
-/-- **The weights span the full character lattice.** The highest weight is the first fundamental
+/-- *The weights span the full character lattice.* The highest weight is the first fundamental
 weight, and it and the next weight sum to the second. -/
 theorem span_range_weight_eq_top : Submodule.span ℤ (Set.range weight) = ⊤ := by
   apply top_unique

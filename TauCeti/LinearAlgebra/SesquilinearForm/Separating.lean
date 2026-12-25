@@ -12,13 +12,16 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms definite off the origin separate vectors
 
-A semilinear map of two arguments `B` that is definite off the origin, `B x x ≠ 0` for `x ≠ 0`,
-**separates** vectors: two vectors pairing identically against every vector are equal, because
-their difference pairs to zero with itself. On a finite-dimensional space, a separating form
+A semilinear map of two arguments $`B` that is definite off the origin, $`B x x \ne 0` for
+$`x \ne 0`, *separates* vectors: two vectors pairing identically against every vector are equal,
+because their difference pairs to zero with itself. On a finite-dimensional space, a separating form
 represents every pairing by a linear map, and a form definite off the origin identifies the space
 semilinearly with its dual. In any dimension, the pairings of a vector with any finite linearly
 independent family can be prescribed independently through a separating bilinear pairing. The
@@ -27,36 +30,36 @@ target.
 
 ## Main results
 
-* `LinearMap.SeparatingLeft.exists_apply_ne_zero` and
-  `LinearMap.SeparatingLeft.exists_apply_ne_zero_and_apply_ne_zero`: through a left-separating
-  sesquilinear map, a nonzero vector pairs nontrivially with some vector, and two nonzero vectors
-  pair nontrivially with a common vector.
-* `LinearMap.eq_of_forall_sesq_eq`: a form definite off the origin separates vectors.
-* `LinearMap.exists_linearMap_forall_apply_eq_apply`: every pairing factors through a separating
-  form on a finite-dimensional space.
-* `LinearMap.bijective_of_apply_self_ne_zero`: on a finite-dimensional space, a form definite off
-  the origin is a bijection onto the dual.
-* `LinearMap.SeparatingLeft.exists_forall_apply_eq`: a left-separating bilinear pairing over a
-  field realizes prescribed values on any finite linearly independent family.
-* `LinearMap.SeparatingLeft.exists_apply_eq_and_apply_eq`: prescribe the two values on an
+* {forward}`LinearMap.SeparatingLeft.exists_apply_ne_zero` and
+  {forward}`LinearMap.SeparatingLeft.exists_apply_ne_zero_and_apply_ne_zero`: through a
+  left-separating sesquilinear map, a nonzero vector pairs nontrivially with some vector, and two
+  nonzero vectors pair nontrivially with a common vector.
+* {forward}`LinearMap.eq_of_forall_sesq_eq`: a form definite off the origin separates vectors.
+* {forward}`LinearMap.exists_linearMap_forall_apply_eq_apply`: every pairing factors through a
+  separating form on a finite-dimensional space.
+* {forward}`LinearMap.bijective_of_apply_self_ne_zero`: on a finite-dimensional space, a form
+  definite off the origin is a bijection onto the dual.
+* {forward}`LinearMap.SeparatingLeft.exists_forall_apply_eq`: a left-separating bilinear pairing
+  over a field realizes prescribed values on any finite linearly independent family.
+* {forward}`LinearMap.SeparatingLeft.exists_apply_eq_and_apply_eq`: prescribe the two values on an
   independent pair and obtain the two equations directly.
-* `LinearMap.SeparatingLeft.exists_apply_eq_zero_and_apply_ne_zero_and_apply_ne_zero`: through a
-  left-separating form, some vector pairs to zero with `u` and nontrivially with two given vectors
-  that are not multiples of `u`.
-* `LinearMap.SeparatingRight.exists_linearMap_apply_eq`: through a right-separating bilinear map,
-  the linear functionals on a finite-dimensional right space are pairings with vectors depending
-  linearly on the functional.
-* `LinearMap.pairing_sub_apply_eq_zero`: the range of `1 - A` annihilates the fixed points of
-  an adjoint map `B`.
-* `LinearMap.SeparatingRight.injective_of_surjective_of_adjoint`: surjectivity of one map
+* {forward}`LinearMap.SeparatingLeft.exists_apply_eq_zero_and_apply_ne_zero_and_apply_ne_zero`:
+  through a left-separating form, some vector pairs to zero with $`u` and nontrivially with two
+  given vectors that are not multiples of $`u`.
+* {forward}`LinearMap.SeparatingRight.exists_linearMap_apply_eq`: through a right-separating
+  bilinear map, the linear functionals on a finite-dimensional right space are pairings with vectors
+  depending linearly on the functional.
+* {forward}`LinearMap.pairing_sub_apply_eq_zero`: the range of $`1 - A` annihilates the fixed points
+  of an adjoint map $`B`.
+* {forward}`LinearMap.SeparatingRight.injective_of_surjective_of_adjoint`: surjectivity of one map
   implies injectivity of its adjoint for a right-separating pairing.
-* `LinearMap.SeparatingLeft.eq_zero_of_forall_addChar_apply_eq_one`: through a left-separating
-  form over a field and a nontrivial additive character `ψ`, the characters `u ↦ ψ (B u w)`
-  separate the vectors of `V`.
-* `LinearMap.eq_sum_dualBasis`: for an involution `σ` and a form separating in its first
-  variable, every vector expands in a dual basis of a finite basis.
-* `LinearMap.separatingLeft_of_isUnit_toMatrix₂`: for an injective `σ`, a form semilinear for `σ`
-  in its first variable with an invertible Gram matrix is left-separating.
+* {forward}`LinearMap.SeparatingLeft.eq_zero_of_forall_addChar_apply_eq_one`: through a
+  left-separating form over a field and a nontrivial additive character $`\psi`, the characters
+  $`u \mapsto \psi(B(u, w))` separate the vectors of $`V`.
+* {forward}`LinearMap.eq_sum_dualBasis`: for an involution $`\sigma` and a form separating in its
+  first variable, every vector expands in a dual basis of a finite basis.
+* {forward}`LinearMap.separatingLeft_of_isUnit_toMatrix₂`: for an injective $`\sigma`, a form
+  semilinear for $`\sigma` in its first variable with an invertible Gram matrix is left-separating.
 -/
 
 public section
@@ -93,18 +96,18 @@ end Separating
 variable {R S M P : Type*} [Semiring R] [CommSemiring S] [AddCommGroup M] [Module R M]
   [AddCommGroup P] [Module S P] {I₁ I₂ : R →+* S}
 
-/-- **A form definite off the origin separates vectors**: two vectors pairing identically against
-every vector are equal, because their difference pairs to zero with itself.  Mathlib's
-`LinearMap.SeparatingLeft` is the same separation stated as a property of the form; definiteness
-off the origin is what supplies it here, and is the shape the callers carry it in. -/
+/-- *A form definite off the origin separates vectors*: two vectors pairing identically against
+every vector are equal, because their difference pairs to zero with itself. Mathlib's
+{name}`LinearMap.SeparatingLeft` is the same separation stated as a property of the form;
+definiteness off the origin is what supplies it here, and is the shape the callers carry it in. -/
 theorem eq_of_forall_sesq_eq {B : M →ₛₗ[I₁] M →ₛₗ[I₂] P} (hdef : ∀ x : M, x ≠ 0 → B x x ≠ 0)
     {u v : M} (h : ∀ y : M, B u y = B v y) : u = v :=
   sub_eq_zero.1 <| not_not.1 fun hne ↦ hdef _ hne <| by simp [h]
 
-/-- **Representing a pairing through a separating form.** Let `B` be a form on a finite-dimensional
-space `V`, semilinear in the first variable and separating in the second, for instance a
-nondegenerate sesquilinear form. Every pairing `S` of `V` with `W` of the same type has the form
-`S x y = B x (T y)` for a linear map `T : W → V`. -/
+/-- *Representing a pairing through a separating form.* Let {lean}`B` be a form on a
+finite-dimensional space {lean}`V`, semilinear in the first variable and separating in the second,
+for instance a nondegenerate sesquilinear form. Every pairing {lean}`S` of {lean}`V` with {lean}`W`
+of the same type has the form $`S(x, y) = B(x, T(y))` for a linear map $`T : W \to V`. -/
 theorem exists_linearMap_forall_apply_eq_apply {K V W : Type*} [Field K] [AddCommGroup V]
     [Module K V] [AddCommGroup W] [Module K W] [FiniteDimensional K V] {I : K →+* K}
     {B : V →ₛₗ[I] V →ₗ[K] K} (hB : B.SeparatingRight) (S : V →ₛₗ[I] W →ₗ[K] K) :
@@ -121,10 +124,10 @@ theorem exists_linearMap_forall_apply_eq_apply {K V W : Type*} [Field K] [AddCom
     (congrFun (e.apply_symm_apply fun i ↦ S (b i) y) i).symm
   exact LinearMap.congr_fun h x
 
-/-- **Riesz representation for a form definite off the origin.** On a finite-dimensional space
-`V`, a form `B`, semilinear in the first variable for a surjective `I` and with `B x x ≠ 0` for
-`x ≠ 0`, identifies `V` semilinearly with its dual: every linear functional is `B u` for a unique
-`u`. -/
+/-- *Riesz representation for a form definite off the origin.* On a finite-dimensional space
+{lean}`V`, a form {lean}`B`, semilinear in the first variable for a surjective {lean}`I` and with
+$`B x x \ne 0` for $`x \ne 0`, identifies {lean}`V` semilinearly with its dual: every linear
+functional is $`B(u)` for a unique $`u`. -/
 theorem bijective_of_apply_self_ne_zero {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] {I : K →+* K} [RingHomSurjective I] {B : V →ₛₗ[I] V →ₗ[K] K}
     (hdef : ∀ x : V, x ≠ 0 → B x x ≠ 0) : Function.Bijective B := by
@@ -139,10 +142,12 @@ theorem bijective_of_apply_self_ne_zero {K V : Type*} [Field K] [AddCommGroup V]
   rw [hbot, finrank_bot, add_zero] at hW
   rw [hW, Subspace.dual_finrank_eq]
 
-/-- **Prescribing finitely many pairings through a left-separating pairing.** Over a field, let `B`
-pair `V` with `W` and separate the vectors of `V`. For any finite linearly independent family `v`
-in `V` and any scalars `c`, there is `w ∈ W` with `B (v i) w = c i` for all `i`. No
-finite-dimensionality of `V` or `W` is needed. -/
+/-- *Prescribing finitely many pairings through a left-separating pairing.* Over a field, let
+{lean}`B` pair {lean}`V` with {lean}`W` and separate the vectors of {lean}`V`. For any finite
+linearly independent family {lean}`v` in {lean}`V` and any scalars {lean}`c`, there is $`w \in W`
+with $`B(v(i), w) = c(i)` for all $`i`. No finite-dimensionality of {lean}`V` or {lean}`W` is
+needed.
+-/
 theorem SeparatingLeft.exists_forall_apply_eq {K V W : Type*}
     [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
     {B : V →ₗ[K] W →ₗ[K] K} (hB : B.SeparatingLeft) {ι : Type*} [Finite ι]
@@ -160,11 +165,12 @@ theorem SeparatingLeft.exists_apply_eq_and_apply_eq {K V W : Type*}
   obtain ⟨w, hw⟩ := hB.exists_forall_apply_eq hli ![a, b]
   exact ⟨w, by simpa [Fin.forall_fin_succ] using hw⟩
 
-/-- **A vector orthogonal to `u` and to neither of two vectors off the line of `u`.** Over a
-field, let `B` pair `V` with `W` and separate the vectors of `V`. If neither `x` nor `y` is a
-multiple of `u`, there is `w` with `B u w = 0`, `B x w ≠ 0` and `B y w ≠ 0`: neither `B x` nor
-`B y` vanishes on the kernel of `B u`, and two proper subspaces do not cover a space. No
-finiteness of `V` or `W` is needed, and `u` may be zero. -/
+/-- *A vector orthogonal to {lean}`u` and to neither of two vectors off the line of {lean}`u`.* Over
+a field, let {lean}`B` pair {lean}`V` with {lean}`W` and separate the vectors of {lean}`V`. If
+neither {lean}`x` nor {lean}`y` is a multiple of {lean}`u`, there is $`w` with $`B(u, w) = 0`,
+$`B x w \ne 0` and $`B y w \ne 0`: neither {lean}`B x` nor {lean}`B y` vanishes on the kernel of
+{lean}`B u`, and two proper subspaces do not cover a space. No finiteness of {lean}`V` or {lean}`W`
+is needed, and {lean}`u` may be zero. -/
 theorem SeparatingLeft.exists_apply_eq_zero_and_apply_ne_zero_and_apply_ne_zero {K V W : Type*}
     [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
     {B : V →ₗ[K] W →ₗ[K] K} (hB : B.SeparatingLeft) {u x y : V} (hx : x ∉ K ∙ u)
@@ -186,7 +192,7 @@ theorem SeparatingLeft.exists_apply_eq_zero_and_apply_ne_zero_and_apply_ne_zero 
     · exact ⟨w₂, hw₂u, h₂, hw₂y⟩
   · exact ⟨w₁, hw₁u, hw₁x, h₁⟩
 
-/-- For adjoint maps, the range of `1 - A` annihilates the fixed points of `B`. -/
+/-- For adjoint maps, the range of $`1 - A` annihilates the fixed points of {lean}`B`. -/
 theorem pairing_sub_apply_eq_zero {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N]
     [Module R N] {P : M →ₗ[R] N →ₗ[R] R} {A : M → M} {B : N → N}
@@ -216,10 +222,11 @@ theorem SeparatingRight.exists_linearMap_apply_eq {K M V : Type*} [Field K] [Add
   obtain ⟨ρ, hρ⟩ := P.exists_rightInverse_of_surjective (range_eq_top.mpr hPsurj)
   exact ⟨ρ, fun ℓ v ↦ LinearMap.congr_fun (LinearMap.congr_fun hρ ℓ) v⟩
 
-/-- **Characters of a left-separating pairing separate vectors.** Over a field, let `B` pair `V`
-with `W` and separate the vectors of `V`, and let `ψ` be a nontrivial additive character of `K`.
-A vector `u` with `ψ (B u w) = 1` for every `w` is zero: otherwise `B u` is onto `K`, so it takes a
-value at which `ψ` is not `1`. -/
+/-- *Characters of a left-separating pairing separate vectors.* Over a field, let {lean}`B` pair
+{lean}`V` with {lean}`W` and separate the vectors of {lean}`V`, and let {lean}`ψ` be a nontrivial
+additive character of {lean}`K`. A vector {lean}`u` with $`\psi(B(u, w)) = 1` for every $`w` is
+zero: otherwise {lean}`B u` is onto {lean}`K`, so it takes a value at which {lean}`ψ` is not $`1`.
+-/
 theorem SeparatingLeft.eq_zero_of_forall_addChar_apply_eq_one {K V W M : Type*} [Field K]
     [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] [Monoid M]
     {B : V →ₗ[K] W →ₗ[K] K} (hB : B.SeparatingLeft) {ψ : AddChar K M} (hψ : ψ ≠ 1) {u : V}
@@ -233,9 +240,9 @@ section DualBasis
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {σ : K →+* K}
   (B : V →ₛₗ[σ] V →ₗ[K] K)
 
-/-- **Expansion in a dual basis.** For an involution `σ`, a form `B` separating in its first
-variable, a finite basis `b` and a dual basis `e` for `B`, every vector is
-`x = ∑ j, σ (B x (b j)) • e j`. -/
+/-- *Expansion in a dual basis.* For an involution {lean}`σ`, a form {lean}`B` separating in its
+first variable, a finite basis {lean}`b` and a dual basis {lean}`e` for {lean}`B`, every vector is
+{lean}`x = ∑ j, σ (B x (b j)) • e j`. -/
 theorem eq_sum_dualBasis (hσ₂ : ∀ a, σ (σ a) = a) (hB : B.SeparatingLeft) {ι : Type*}
     [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K V) {e : ι → V}
     (he : ∀ i j, B (e i) (b j) = if i = j then 1 else 0) (x : V) :
@@ -250,11 +257,11 @@ theorem eq_sum_dualBasis (hσ₂ : ∀ a, σ (σ a) = a) (hB : B.SeparatingLeft)
 end DualBasis
 
 open Matrix in
-/-- **A form with an invertible Gram matrix is left-separating**, for a form semilinear in its
-first variable for an injective `σ`: the conjugated coordinates of a vector orthogonal to
-everything lie in the left kernel of the Gram matrix. Injectivity is needed: for the endomorphism
-`σ : X ↦ 0` of `k[X]`, the form `σ x * y` on `k[X]` has Gram matrix `(1)` but pairs `X` to
-zero. -/
+/-- *A form with an invertible Gram matrix is left-separating*, for a form semilinear in its first
+variable for an injective {lean}`σ`: the conjugated coordinates of a vector orthogonal to everything
+lie in the left kernel of the Gram matrix. Injectivity is needed: for the endomorphism
+$`\sigma : X \mapsto 0` of $`k[X]`, the form $`\sigma(x) \cdot y` on $`k[X]` has Gram matrix $`(1)`
+but pairs $`X` to zero. -/
 theorem separatingLeft_of_isUnit_toMatrix₂ {R M ι : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Fintype ι] [DecidableEq ι] {σ : R →+* R} (hσ : Function.Injective σ)
     {B : M →ₛₗ[σ] M →ₗ[R] R} (b : Module.Basis ι R M) (hB : IsUnit (toMatrix₂ b b B)) :

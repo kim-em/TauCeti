@@ -11,6 +11,8 @@ import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Hom
 
+set_option doc.verso true
+
 /-!
 # Positive-root order on type-D spin weights
 
@@ -25,11 +27,11 @@ constrain invariant flags of its connected solvable overgroups.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory*, §20.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory_, §20.2.
 
 The path argument follows
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight.Positive`;
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight.Positive`;
 the two half-spin orbits require the additional graph-automorphism comparison here.
 -/
 

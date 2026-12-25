@@ -7,48 +7,55 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Component
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Semidirect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwahori–Weyl group of a root datum: the length-zero subgroup
 
-The Iwahori–Weyl group of a split reductive group with cocharacter lattice `N` and Weyl group `W` is
-`N ⋊ W`. For a finite root datum `P` it is the extended affine Weyl group
-`RootPairing.extendedAffineWeylGroup`, which acts on `N` by affine automorphisms
-(`RootPairing.cocharacterSemidirectMulEquiv`). Here the roots need not span, so the group contains
-the translations by the cocharacters of the central torus, and the root system may be reducible or
-empty.
+The Iwahori–Weyl group of a split reductive group with cocharacter lattice $`N` and Weyl group $`W`
+is $`N \rtimes W`. For a finite root datum $`P` it is the extended affine Weyl group
+{name}`RootPairing.extendedAffineWeylGroup`, which acts on $`N` by affine automorphisms
+({name}`RootPairing.cocharacterSemidirectMulEquiv`). Here the roots need not span, so the group
+contains the translations by the cocharacters of the central torus, and the root system may be
+reducible or empty.
 
-Let `b` be a base of a reduced root datum. The group acts on the coroot space of each irreducible
-component `C` of the rational root system
-(`RootPairing.extendedAffineWeylGroupComponentHom`), and the base picks out a fundamental alcove
-there. The elements that stabilize the fundamental alcoves of all components form a subgroup `Ω`
-(`RootPairing.componentAlcoveStabilizer`). It is a complement of the affine Weyl group
-`W_aff = Q∨ ⋊ W`,
+Let $`b` be a base of a reduced root datum. The group acts on the coroot space of each irreducible
+component $`C` of the rational root system
+({name}`RootPairing.extendedAffineWeylGroupComponentHom`), and the base picks out a fundamental
+alcove there. The elements that stabilize the fundamental alcoves of all components form a subgroup
+$`\Omega` ({forward}`RootPairing.componentAlcoveStabilizer`). It is a complement of the affine Weyl
+group $`W_{\mathrm{aff}} = Q^\vee \rtimes W`,
 
-`W_aff ⋊ Ω ≃* N ⋊ W`
+$`W_{\mathrm{aff}} \rtimes \Omega \simeq_{*} N \rtimes W`
 
-(`RootPairing.componentAlcoveStabilizerMulEquiv`), and it is isomorphic to `N / Q∨`
-(`RootPairing.componentAlcoveStabilizerEquivQuotient`), the fundamental group of the root datum. In
-general `N / Q∨` is infinite and `Ω` acts on the alcoves with a kernel, which contains the
-translations by the central cocharacters. If there are no roots, `Ω` is the whole group.
+({forward}`RootPairing.componentAlcoveStabilizerMulEquiv`), and it is isomorphic to $`N / Q\lor`
+({forward}`RootPairing.componentAlcoveStabilizerEquivQuotient`), the fundamental group of the root
+datum. In general $`N / Q\lor` is infinite and $`\Omega` acts on the alcoves with a kernel, which
+contains the translations by the central cocharacters. If there are no roots, $`\Omega` is the whole
+group.
 
 ## Main definitions
 
-* `RootPairing.componentAlcoveStabilizer`: the subgroup `Ω`.
-* `RootPairing.componentAlcoveStabilizerMulEquiv`: **the isomorphism `W_aff ⋊ Ω ≃* N ⋊ W`.**
-* `RootPairing.componentAlcoveStabilizerEquivQuotient`: **the isomorphism `Ω ≃* N / Q∨`.**
+* {forward}`RootPairing.componentAlcoveStabilizer`: the subgroup $`\Omega`.
+* {forward}`RootPairing.componentAlcoveStabilizerMulEquiv`: *the isomorphism
+  $`W_{\mathrm{aff}} \rtimes \Omega \simeq_{*} N \rtimes W`.*
+* {forward}`RootPairing.componentAlcoveStabilizerEquivQuotient`: *the isomorphism
+  $`\Omega \simeq_{*} N / Q^\vee`.*
 
 ## Main results
 
-* `RootPairing.affineWeylGroup_inf_componentAlcoveStabilizer` and
-  `RootPairing.affineWeylGroup_sup_componentAlcoveStabilizer`: `W_aff ∩ Ω = 1` and
-  `W_aff ⊔ Ω = N ⋊ W`.
-* `RootPairing.componentAlcoveStabilizer_eq_of_isEmpty`: for a torus `Ω` is the whole group.
+* {forward}`RootPairing.affineWeylGroup_inf_componentAlcoveStabilizer` and
+  {forward}`RootPairing.affineWeylGroup_sup_componentAlcoveStabilizer`:
+  $`W_{\mathrm{aff}} \cap \Omega = 1` and $`W_{\mathrm{aff}} \sqcup \Omega = N \rtimes W`.
+* {forward}`RootPairing.componentAlcoveStabilizer_eq_of_isEmpty`: for a torus $`\Omega` is the whole
+  group.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §2.3.
-* G. Pappas and M. Rapoport, *Twisted loop groups and their affine flag varieties*, §8.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §2.3.
+* G. Pappas and M. Rapoport, _Twisted loop groups and their affine flag varieties_, §8.
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §1.
 -/
@@ -62,10 +69,10 @@ namespace RootPairing
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι ℤ M N)
   [Finite ι] [Free ℤ N] [Module.Finite ℤ N] (b : P.Base)
 
-/-! ### The subgroup `Ω` -/
+/-! ### The subgroup $`\Omega` -/
 
-/-- The **length-zero subgroup `Ω` of the Iwahori–Weyl group** of a root datum: the elements of
-`N ⋊ W` that stabilize the fundamental alcove of every irreducible component. -/
+/-- The *length-zero subgroup $`\Omega` of the Iwahori–Weyl group* of a root datum: the elements of
+$`N \rtimes W` that stabilize the fundamental alcove of every irreducible component. -/
 noncomputable def componentAlcoveStabilizer : Subgroup (N ≃ᵃ[ℤ] N) :=
   (⨅ C, (((P.rationalRootSystem.componentPairing C).fundamentalAlcoveStabilizer
     (b.rationalBase.componentBase C)).subgroupOf _).comap
@@ -73,8 +80,8 @@ noncomputable def componentAlcoveStabilizer : Subgroup (N ≃ᵃ[ℤ] N) :=
 
 variable {P}
 
-/-- An element of `N ⋊ W` lies in `Ω` exactly when its image in the extended affine Weyl group of
-every irreducible component stabilizes the fundamental alcove. -/
+/-- An element of $`N \rtimes W` lies in $`\Omega` exactly when its image in the extended affine
+Weyl group of every irreducible component stabilizes the fundamental alcove. -/
 theorem coe_mem_componentAlcoveStabilizer_iff {f : P.extendedAffineWeylGroup} :
     (f : N ≃ᵃ[ℤ] N) ∈ P.componentAlcoveStabilizer b ↔
       ∀ C, (P.extendedAffineWeylGroupComponentHom C f).val ∈
@@ -82,18 +89,18 @@ theorem coe_mem_componentAlcoveStabilizer_iff {f : P.extendedAffineWeylGroup} :
           (b.rationalBase.componentBase C) := by
   simp [componentAlcoveStabilizer, Subgroup.mem_iInf, Subgroup.mem_subgroupOf]
 
-/-- `Ω` is a subgroup of `N ⋊ W`. -/
+/-- $`\Omega` is a subgroup of $`N \rtimes W`. -/
 theorem componentAlcoveStabilizer_le_extendedAffineWeylGroup :
     P.componentAlcoveStabilizer b ≤ P.extendedAffineWeylGroup :=
   Subgroup.map_subtype_le _
 
-/-- `Ω` normalizes the affine Weyl group. -/
+/-- $`\Omega` normalizes the affine Weyl group. -/
 theorem componentAlcoveStabilizer_le_normalizer_affineWeylGroup :
     P.componentAlcoveStabilizer b ≤ Subgroup.normalizer (P.affineWeylGroup : Set (N ≃ᵃ[ℤ] N)) :=
   (componentAlcoveStabilizer_le_extendedAffineWeylGroup b).trans
     P.extendedAffineWeylGroup_le_normalizer_affineWeylGroup
 
-/-- For a torus, a root datum without roots, `Ω` is the whole Iwahori–Weyl group. -/
+/-- For a torus, a root datum without roots, $`\Omega` is the whole Iwahori–Weyl group. -/
 theorem componentAlcoveStabilizer_eq_of_isEmpty [IsEmpty ι] :
     P.componentAlcoveStabilizer b = P.extendedAffineWeylGroup := by
   refine (componentAlcoveStabilizer_le_extendedAffineWeylGroup b).antisymm fun f hf ↦ ?_
@@ -102,9 +109,9 @@ theorem componentAlcoveStabilizer_eq_of_isEmpty [IsEmpty ι] :
 
 variable [P.IsReduced]
 
-/-! ### `N ⋊ W = W_aff ⋊ Ω` -/
+/-! ### $`N \rtimes W = W_{\mathrm{aff}} \rtimes \Omega` -/
 
-/-- **`W_aff ∩ Ω` is trivial.** -/
+/-- *$`W_{\mathrm{aff}} \cap \Omega` is trivial.* -/
 theorem affineWeylGroup_inf_componentAlcoveStabilizer :
     P.affineWeylGroup ⊓ P.componentAlcoveStabilizer b = ⊥ := by
   refine (Subgroup.eq_bot_iff_forall _).mpr fun f hf ↦ ?_
@@ -117,7 +124,7 @@ theorem affineWeylGroup_inf_componentAlcoveStabilizer :
     exact (coe_mem_componentAlcoveStabilizer_iff b (f := ⟨f, _⟩)).mp hf.2 C
   exact congrArg Subtype.val ((map_eq_one_iff _ (MulEquiv.injective _)).mp h)
 
-/-- **`W_aff ⊔ Ω = N ⋊ W`.** -/
+/-- *$`W_{\mathrm{aff}} \sqcup \Omega = N \rtimes W`.* -/
 theorem affineWeylGroup_sup_componentAlcoveStabilizer :
     P.affineWeylGroup ⊔ P.componentAlcoveStabilizer b = P.extendedAffineWeylGroup := by
   refine le_antisymm (sup_le P.affineWeylGroup_le_extendedAffineWeylGroup
@@ -134,9 +141,10 @@ theorem affineWeylGroup_sup_componentAlcoveStabilizer :
   simpa using mul_mem (Subgroup.mem_sup_left (inv_mem w.property)) (Subgroup.mem_sup_right hwf)
 
 variable (P) in
-/-- **The Iwahori–Weyl group of a root datum is the semidirect product `W_aff ⋊ Ω`** of the affine
-Weyl group and the length-zero subgroup, which acts on `W_aff` by conjugation; the isomorphism is
-multiplication `(w, ω) ↦ w ω`. -/
+/-- *The Iwahori–Weyl group of a root datum is the semidirect product
+$`W_{\mathrm{aff}} \rtimes \Omega`* of the affine Weyl group and the length-zero subgroup, which
+acts on $`W_{\mathrm{aff}}` by conjugation; the isomorphism is multiplication
+$`(w, \omega) \mapsto w \omega`. -/
 noncomputable def componentAlcoveStabilizerMulEquiv :
     P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
       (Subgroup.inclusion (componentAlcoveStabilizer_le_normalizer_affineWeylGroup b))]
@@ -152,7 +160,7 @@ theorem coe_componentAlcoveStabilizerMulEquiv_apply
     (P.componentAlcoveStabilizerMulEquiv b x : N ≃ᵃ[ℤ] N) = x.left * x.right :=
   SemidirectProduct.coe_mulEquivSup_apply _ _ x
 
-/-- The affine Weyl component of `f = wω` is `fω⁻¹`. -/
+/-- The affine Weyl component of $`f = w \omega` is $`f \omega^{-1}`. -/
 theorem coe_componentAlcoveStabilizerMulEquiv_symm_apply_left
     (f : P.extendedAffineWeylGroup) :
     (((P.componentAlcoveStabilizerMulEquiv b).symm f).left : N ≃ᵃ[ℤ] N) =
@@ -167,14 +175,14 @@ theorem inclusion_affineWeylGroup_eq_componentAlcoveStabilizerMulEquiv_inl
       P.componentAlcoveStabilizerMulEquiv b (.inl w) :=
   Subtype.ext (by simp)
 
-/-- The inclusion of `Ω` is the inclusion of the second factor. -/
+/-- The inclusion of $`\Omega` is the inclusion of the second factor. -/
 theorem inclusion_componentAlcoveStabilizer_eq_componentAlcoveStabilizerMulEquiv_inr
     (ω : P.componentAlcoveStabilizer b) :
     Subgroup.inclusion (componentAlcoveStabilizer_le_extendedAffineWeylGroup b) ω =
       P.componentAlcoveStabilizerMulEquiv b (.inr ω) :=
   Subtype.ext (by simp)
 
-/-- The translation parts of `wω` and of `ω` have the same class in `N / Q∨`. -/
+/-- The translation parts of $`w \omega` and of $`\omega` have the same class in $`N / Q\lor`. -/
 theorem componentAlcoveStabilizerMulEquiv_apply_zero_sub_mem
     (x : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
       (Subgroup.inclusion (componentAlcoveStabilizer_le_normalizer_affineWeylGroup b))]
@@ -185,12 +193,12 @@ theorem componentAlcoveStabilizerMulEquiv_apply_zero_sub_mem
     AffineEquiv.apply_eq_linear_add x.left.val, add_sub_right_comm]
   exact add_mem (P.sub_mem_corootSpan_of_mem_closure_range_coreflection hl (by simp)) h0
 
-/-! ### `Ω ≃ N / Q∨` -/
+/-! ### $`\Omega \simeq N / Q\lor` -/
 
 omit [P.IsReduced] in
 variable (P) in
-/-- The homomorphism from `Ω` to `N / Q∨` taking an element to the class of its translation
-part. -/
+/-- The homomorphism from $`\Omega` to $`N / Q\lor` taking an element to the class of its
+translation part. -/
 private noncomputable def componentAlcoveStabilizerToQuotient :
     P.componentAlcoveStabilizer b →* Multiplicative (N ⧸ P.corootSpan ℤ) :=
   ((Submodule.Quotient.equiv _ _ (LinearEquiv.ofTop _ P.coweightLattice_eq_top) (by
@@ -226,8 +234,8 @@ private theorem componentAlcoveStabilizerToQuotient_bijective :
     simpa [hy] using componentAlcoveStabilizerMulEquiv_apply_zero_sub_mem b y
 
 variable (P) in
-/-- **`Ω ≃ N / Q∨`.** The length-zero subgroup of the Iwahori–Weyl group of a root datum is
-isomorphic to the quotient of the cocharacter lattice by the coroot lattice, through the class of
+/-- *$`\Omega \simeq N / Q\lor`.* The length-zero subgroup of the Iwahori–Weyl group of a root datum
+is isomorphic to the quotient of the cocharacter lattice by the coroot lattice, through the class of
 the translation part. -/
 noncomputable def componentAlcoveStabilizerEquivQuotient :
     P.componentAlcoveStabilizer b ≃* Multiplicative (N ⧸ P.corootSpan ℤ) :=
@@ -238,8 +246,9 @@ theorem componentAlcoveStabilizerEquivQuotient_apply (ω : P.componentAlcoveStab
     P.componentAlcoveStabilizerEquivQuotient b ω = .ofAdd (Submodule.Quotient.mk (ω.val 0)) :=
   componentAlcoveStabilizerToQuotient_apply b ω
 
-/-- **The inverse of `W_aff ⋊ Ω ≃* N ⋊ W`**: the `Ω`-component of `f` is the element of `Ω` whose
-translation part is congruent to that of `f` modulo `Q∨`. -/
+/-- *The inverse of $`W_{\mathrm{aff}} \rtimes \Omega \simeq_{*} N \rtimes W`*: the
+$`\Omega`-component of {lean}`f` is the element of $`\Omega` whose translation part is congruent to
+that of {lean}`f` modulo $`Q\lor`. -/
 theorem componentAlcoveStabilizerMulEquiv_symm_apply_right (f : P.extendedAffineWeylGroup) :
     ((P.componentAlcoveStabilizerMulEquiv b).symm f).right =
       (P.componentAlcoveStabilizerEquivQuotient b).symm

@@ -10,77 +10,93 @@ public import TauCeti.Data.Fin.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minuscule weight orbit of type E6
 
 This file enumerates the Weyl orbit of the first fundamental weight of the pinned simply connected
-root datum `TauCeti.DynkinType.e6SimplyConnectedRootDatum`. The twenty-seven weights are expressed
-in the fundamental-weight basis `Fin 6 → ℤ`. The first weight is `ϖ₁`, and the table is closed under
-the six Bourbaki-numbered simple reflections through explicit permutations of `Fin 27`.
+root datum {name}`TauCeti.DynkinType.e6SimplyConnectedRootDatum`. The twenty-seven weights are
+expressed in the fundamental-weight basis {lean}`Fin 6 → ℤ`. The first weight is $`\varpi_1`, and
+the table is closed under the six Bourbaki-numbered simple reflections through explicit permutations
+of {lean}`Fin 27`.
 
 The reflection equation is the key interface for the 27-dimensional minuscule representation
-`TauCeti.E6Minuscule.serreRepresentation`: a simple root operator can move a coordinate basis
-vector only when the corresponding weight pairs to `1` or `-1`. The table records that every such
-pairing lies in `{-1, 0, 1}`, identifies the table with the full Weyl orbit, and proves that its
-weights span the complete character lattice. The last property is what lets the represented weight
-torus of an admissible minuscule lattice be a closed immersion, rather than seeing only the
-index-three root lattice of the adjoint representation.
+{name (scope := "TauCeti.Algebra.Lie.E6.Minuscule.Basic")}`TauCeti.E6Minuscule.serreRepresentation`:
+a simple root operator can move a coordinate basis vector only when the corresponding weight pairs
+to $`1` or $`-1`. The table records that every such pairing lies in $`\{-1, 0, 1\}`, identifies the
+table with the full Weyl orbit, and proves that its weights span the complete character lattice. The
+last property is what lets the represented weight torus of an admissible minuscule lattice be a
+closed immersion, rather than seeing only the index-three root lattice of the adjoint
+representation.
 
-The table is *not* stable under the pinned diagram symmetry `TauCeti.graphPermE6`, which exchanges
-`ϖ₁` and `ϖ₆` and so carries the weights of `V(ϖ₁)` to those of `V(ϖ₆) = V(ϖ₁)ˣ`, their negatives.
-The last two sections make that exchange explicit and repair it: `e6MinusculeGraphDualPerm` is the
-involution of the index set implementing it, and `e6DoubledMinusculeWeight` is the fifty-four-weight
-family of `V(ϖ₁) ⊕ V(ϖ₆)`, which is stable, is still injective, and still spans. A carrier inherits
-a symmetry of its numbered data only when its weight family is equivariant, the hypothesis
-`wt (π i) (τ k) = wt i k` of
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralNumberedSymmetryIso`, which the doubled family
-meets and the minuscule family alone does not.
+The table is _not_ stable under the pinned diagram symmetry {name}`TauCeti.graphPermE6`, which
+exchanges $`\varpi_1` and $`\varpi_6` and so carries the weights of $`V(\varpi_1)` to those of
+$`V(\varpi_6) = V(\varpi_1)^x`, their negatives. The last two sections make that exchange explicit
+and repair it:
+{forward (full := TauCeti.DynkinType.e6MinusculeGraphDualPerm)}`e6MinusculeGraphDualPerm` is the
+involution of the index set implementing it, and
+{forward (full := TauCeti.DynkinType.e6DoubledMinusculeWeight)}`e6DoubledMinusculeWeight` is the
+fifty-four-weight family of $`V(\varpi_1) \oplus V(\varpi_6)`, which is stable, is still injective,
+and still spans. A carrier inherits a symmetry of its numbered data only when its weight family is
+equivariant, the hypothesis $`\operatorname{wt}(\pi(i), \tau(k)) = \operatorname{wt}(i, k)` of
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.NumberedSymmetry")}`TauCeti.UniversalEnvelopingAlgebra.kostantToralNumberedSymmetryIso`,
+which the doubled family meets and the minuscule family alone does not.
 
 Three times the inverse Cartan matrix defines an integral quadratic form on the weight lattice.
-Every weight with coordinates in `[-1, 1]` and quadratic value `4` under this form is one of the
+Every weight with coordinates in $`[-1, 1]` and quadratic value $`4` under this form is one of the
 fifty-four doubled weights; this is the finite input identifying the shortest dual vectors of the
-`E₆` root lattice.
+$`E_6` root lattice.
 
-No representation or group scheme is constructed here. This is the pinned weight-diagram input
-for the type-`E₆` full-weight Chevalley--Demazure carriers `TauCeti.E6Minuscule.groupScheme` and
-`TauCeti.E6DoubledMinuscule.groupScheme`, the doubled family being what the graph-twisted family
-`²E₆(q)` needs where `E₆(q)` does not.
+No representation or group scheme is constructed here. This is the pinned weight-diagram input for
+the type-$`E_6` full-weight Chevalley--Demazure carriers
+{name (scope := "TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme")}`TauCeti.E6Minuscule.groupScheme`
+and
+{name (scope := "TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme")}`TauCeti.E6DoubledMinuscule.groupScheme`,
+the doubled family being what the graph-twisted family $`{}^2E_6(q)` needs where $`E_6(q)` does not.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.e6MinusculeWeight`: the twenty-seven weights in fundamental coordinates.
-* `TauCeti.DynkinType.e6MinusculeReflection`: the permutation induced by a simple reflection.
-* `TauCeti.DynkinType.e6MinusculeWeight_reflection`: the simple-reflection equation.
-* `TauCeti.DynkinType.exists_e6MinusculeReflections_eq`: every table index is reached from the
-  highest-weight index by simple reflections.
-* `TauCeti.DynkinType.range_e6MinusculeWeight`: the table is exactly the Weyl orbit of `ϖ₁`.
-* `TauCeti.DynkinType.span_range_e6MinusculeWeight_eq_top`: the weights span the character lattice.
-* `TauCeti.DynkinType.e6MinusculeGraphDualPerm`: the involution of the index set induced by the
-  diagram symmetry followed by duality, and
-  `TauCeti.DynkinType.e6MinusculeWeight_e6MinusculeGraphDualPerm` its defining equation.
-* `TauCeti.DynkinType.e6MinusculeWeight_comp_graphPermE6_notMem_range`: the twenty-seven
+* {forward}`TauCeti.DynkinType.e6MinusculeWeight`: the twenty-seven weights in fundamental
+  coordinates.
+* {forward}`TauCeti.DynkinType.e6MinusculeReflection`: the permutation induced by a simple
+  reflection.
+* {forward}`TauCeti.DynkinType.e6MinusculeWeight_reflection`: the simple-reflection equation.
+* {forward}`TauCeti.DynkinType.exists_e6MinusculeReflections_eq`: every table index is reached from
+  the highest-weight index by simple reflections.
+* {forward}`TauCeti.DynkinType.range_e6MinusculeWeight`: the table is exactly the Weyl orbit of
+  $`\varpi_1`.
+* {forward}`TauCeti.DynkinType.span_range_e6MinusculeWeight_eq_top`: the weights span the character
+  lattice.
+* {forward}`TauCeti.DynkinType.e6MinusculeGraphDualPerm`: the involution of the index set induced by
+  the diagram symmetry followed by duality, and
+  {forward}`TauCeti.DynkinType.e6MinusculeWeight_e6MinusculeGraphDualPerm` its defining equation.
+* {forward}`TauCeti.DynkinType.e6MinusculeWeight_comp_graphPermE6_notMem_range`: the twenty-seven
   weights are not stable under the diagram symmetry.
-* `TauCeti.DynkinType.e6DoubledMinusculeWeight`: the fifty-four weights of `V(ϖ₁) ⊕ V(ϖ₆)`, with
-  `TauCeti.DynkinType.e6DoubledMinusculeWeight_injective`,
-  `TauCeti.DynkinType.span_range_e6DoubledMinusculeWeight_eq_top` and
-  `TauCeti.DynkinType.e6DoubledMinusculeWeight_e6DoubledMinusculeGraphPerm`, its equivariance for
-  the diagram symmetry.
-* `TauCeti.DynkinType.e6ThriceInverse`: the integral thrice-inverse Cartan matrix, with
-  `TauCeti.DynkinType.cartanMatrix_E6_mul_e6ThriceInverse` its product with the Cartan matrix.
-* `TauCeti.DynkinType.mem_range_e6DoubledMinusculeWeight_of_bounded_of_quadratic_eq_four`: weights
-  with coordinates in `[-1, 1]` and quadratic value `4` are doubled minuscule weights.
+* {forward}`TauCeti.DynkinType.e6DoubledMinusculeWeight`: the fifty-four weights of
+  $`V(\varpi_1) \oplus V(\varpi_6)`, with
+  {forward}`TauCeti.DynkinType.e6DoubledMinusculeWeight_injective`,
+  {forward}`TauCeti.DynkinType.span_range_e6DoubledMinusculeWeight_eq_top` and
+  {forward}`TauCeti.DynkinType.e6DoubledMinusculeWeight_e6DoubledMinusculeGraphPerm`, its
+  equivariance for the diagram symmetry.
+* {forward}`TauCeti.DynkinType.e6ThriceInverse`: the integral thrice-inverse Cartan matrix, with
+  {forward}`TauCeti.DynkinType.cartanMatrix_E6_mul_e6ThriceInverse` its product with the Cartan
+  matrix.
+* {forward}`TauCeti.DynkinType.mem_range_e6DoubledMinusculeWeight_of_bounded_of_quadratic_eq_four`:
+  weights with coordinates in $`[-1, 1]` and quadratic value $`4` are doubled minuscule weights.
 
 ## References
 
-The node numbering and the choice of the minuscule weight `ϖ₁` follow Bourbaki, *Lie Groups and Lie
-Algebras, Chapters 4--6*, Plate V. The minuscule-orbit description of the 27-dimensional
-representation follows J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*,
-§13.4, and J. C. Jantzen, *Representations of Algebraic Groups*, II.2. That the diagram
-automorphism exchanges the two twenty-seven dimensional representations, and the conventions for
-`²E₆(q)` that makes this relevant to, are R. W. Carter, *Simple Groups of Lie Type*, §12.2. The
-reflection-reachability argument follows the parallel type-`E₇` construction in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight`.
+The node numbering and the choice of the minuscule weight $`\varpi_1` follow Bourbaki, *Lie Groups
+and Lie Algebras, Chapters 4--6*, Plate V. The minuscule-orbit description of the 27-dimensional
+representation follows J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_,
+§13.4, and J. C. Jantzen, _Representations of Algebraic Groups_, II.2. That the diagram automorphism
+exchanges the two twenty-seven dimensional representations, and the conventions for $`{}^2E_6(q)`
+that makes this relevant to, are R. W. Carter, _Simple Groups of Lie Type_, §12.2. The
+reflection-reachability argument follows the parallel type-$`E_7` construction in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight`.
 -/
 
 public section
@@ -91,11 +107,11 @@ open Set
 
 /-! ## The weight table -/
 
-/-- **The twenty-seven weights in the Weyl orbit of the type-`E₆` minuscule weight `ϖ₁`.**
+/-- *The twenty-seven weights in the Weyl orbit of the type-$`E_6` minuscule weight $`\varpi_1`.*
 
 Coordinates are pairings with the six Bourbaki-numbered simple coroots. The ordering begins at
-`ϖ₁ = (1, 0, 0, 0, 0, 0)` and then lists weights reached successively by simple reflections; no
-mathematical structure depends on the ordering. -/
+$`\varpi_1 = (1, 0, 0, 0, 0, 0)` and then lists weights reached successively by simple reflections;
+no mathematical structure depends on the ordering. -/
 @[expose] def e6MinusculeWeight : Fin 27 → Fin 6 → ℤ := ![
   ![1, 0, 0, 0, 0, 0], ![-1, 0, 1, 0, 0, 0], ![0, 0, -1, 1, 0, 0],
   ![0, 1, 0, -1, 1, 0], ![0, -1, 0, 0, 1, 0], ![0, 1, 0, 0, -1, 1],
@@ -111,39 +127,43 @@ mathematical structure depends on the ordering. -/
 theorem e6MinusculeWeight_injective : Function.Injective e6MinusculeWeight := by
   decide +kernel +revert
 
-/-- The first weight in the table is the first fundamental weight `ϖ₁`. -/
+/-- The first weight in the table is the first fundamental weight $`\varpi_1`. -/
 @[simp]
 theorem e6MinusculeWeight_zero : e6MinusculeWeight 0 = Pi.single 0 1 := by
   decide
 
-/-- Every pairing of an `E₆` minuscule weight with a simple coroot is `-1`, `0`, or `1`. -/
+/-- Every pairing of an $`E_6` minuscule weight with a simple coroot is $`-1`, $`0`, or $`1`. -/
 theorem e6MinusculeWeight_apply_eq_neg_one_or_eq_zero_or_eq_one (a : Fin 27) (i : Fin 6) :
     e6MinusculeWeight a i = -1 ∨ e6MinusculeWeight a i = 0 ∨
       e6MinusculeWeight a i = 1 := by
   fin_cases a <;> fin_cases i <;> decide
 
-/-- For each node `i`, the first index `a` of the weight table with `e6MinusculeWeight a i = -1`,
-an explicit witness for `exists_e6MinusculeWeight_apply_eq_neg_one`. By
-`e6MinusculeWeight_reflection`, the `i`-th simple reflection adds the `i`-th simple root to this
-weight, so `e6MinusculeNegOneIndex i` and `e6MinusculeReflection i (e6MinusculeNegOneIndex i)` are
-the two ends of an edge of the minuscule weight graph labelled by the `i`-th simple root. -/
+/-- For each node $`i`, the first index $`a` of the weight table with
+{forward_lean}`e6MinusculeWeight a i = -1`, an explicit witness for
+{forward}`exists_e6MinusculeWeight_apply_eq_neg_one`. By {forward}`e6MinusculeWeight_reflection`,
+the $`i`-th simple reflection adds the $`i`-th simple root to this weight, so
+{forward_lean}`e6MinusculeNegOneIndex i` and
+{forward_lean}`e6MinusculeReflection i (e6MinusculeNegOneIndex i)` are the two ends of an edge of
+the minuscule weight graph labelled by the $`i`-th simple root. -/
 def e6MinusculeNegOneIndex : Fin 6 → Fin 27 := ![1, 4, 2, 3, 5, 7]
 
-/-- The weight indexed by `e6MinusculeNegOneIndex i` pairs to `-1` with the `i`-th simple coroot. -/
+/-- The weight indexed by {lean}`e6MinusculeNegOneIndex i` pairs to $`-1` with the {lean}`i`-th
+simple coroot. -/
 @[simp]
 theorem e6MinusculeWeight_e6MinusculeNegOneIndex (i : Fin 6) :
     e6MinusculeWeight (e6MinusculeNegOneIndex i) i = -1 := by
   decide +kernel +revert
 
-/-- Every simple-coroot coordinate takes the value `-1` on some weight of the type-`E₆`
+/-- Every simple-coroot coordinate takes the value $`-1` on some weight of the type-$`E_6`
 minuscule representation. Equivalently, every positive simple-root operator has a nonzero step
 on the minuscule weight graph. -/
 theorem exists_e6MinusculeWeight_apply_eq_neg_one (i : Fin 6) :
     ∃ a : Fin 27, e6MinusculeWeight a i = -1 :=
   ⟨e6MinusculeNegOneIndex i, e6MinusculeWeight_e6MinusculeNegOneIndex i⟩
 
-/-- At distinct nodes `i`, `j`, some minuscule weight has coordinates `0`, `-1` respectively. At
-adjacent nodes, raising first at `j` and then at `i` gives a nonzero height-two root operator. -/
+/-- At distinct nodes {lean}`i`, {lean}`j`, some minuscule weight has coordinates $`0`, $`-1`
+respectively. At adjacent nodes, raising first at {lean}`j` and then at {lean}`i` gives a nonzero
+height-two root operator. -/
 theorem exists_e6MinusculeWeight_apply_eq_zero_and_eq_neg_one {i j : Fin 6} (hij : i ≠ j) :
     ∃ b : Fin 27, e6MinusculeWeight b i = 0 ∧ e6MinusculeWeight b j = -1 := by
   revert i j
@@ -151,8 +171,8 @@ theorem exists_e6MinusculeWeight_apply_eq_zero_and_eq_neg_one {i j : Fin 6} (hij
 
 /-! ## Simple reflections -/
 
-/-- **The permutation of the twenty-seven minuscule weights induced by the `i`-th simple
-reflection.** -/
+/-- *The permutation of the twenty-seven minuscule weights induced by the {lean}`i`-th simple
+reflection.* -/
 @[expose] def e6MinusculeReflection (i : Fin 6) : Equiv.Perm (Fin 27) :=
   let reflectionIndex : Fin 6 → Fin 27 → Fin 27 := ![
     ![1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 11, 10, 15, 14, 13, 17, 16, 19, 18, 21, 20, 22, 23,
@@ -184,8 +204,9 @@ private theorem e6MinusculeWeight_reflection_table (i : Fin 6) (a : Fin 27) :
   rw [CartanMatrix.E_six_eq]
   decide +kernel +revert
 
-/-- **The coordinate equation for a simple reflection on the minuscule weights.** Reflection in
-the `i`-th simple root subtracts the pairing with the `i`-th simple coroot times that root. -/
+/-- *The coordinate equation for a simple reflection on the minuscule weights.* Reflection in the
+{lean}`i`-th simple root subtracts the pairing with the {lean}`i`-th simple coroot times that root.
+-/
 theorem e6MinusculeWeight_reflection (i : Fin 6) (a : Fin 27) :
     e6MinusculeWeight (e6MinusculeReflection i a) =
       e6MinusculeWeight a -
@@ -210,8 +231,8 @@ theorem e6MinusculeReflection_eq_self_iff (i : Fin 6) (a : Fin 27) :
     rw [e6MinusculeWeight_reflection]
     simp [h]
 
-/-- A simple reflection moves an `E₆` minuscule weight earlier in the explicit table exactly
-when its simple-coroot coordinate is `-1`. -/
+/-- A simple reflection moves an $`E_6` minuscule weight earlier in the explicit table exactly
+when its simple-coroot coordinate is $`-1`. -/
 @[simp]
 theorem e6MinusculeReflection_lt_iff (i : Fin 6) (a : Fin 27) :
     e6MinusculeReflection i a < a ↔ e6MinusculeWeight a i = -1 := by
@@ -279,7 +300,7 @@ private theorem e6MinusculeWeight_mem_orbit (a : Fin 27) :
       exact MulAction.mem_orbit_of_mem_orbit
         (RootPairing.weylGroup.ofIdx e6SimplyConnectedRootDatum (e6SimpleIndex i)) ih
 
-/-- **The explicit table is exactly the Weyl orbit of the first fundamental weight `ϖ₁`.** -/
+/-- *The explicit table is exactly the Weyl orbit of the first fundamental weight $`\varpi_1`.* -/
 theorem range_e6MinusculeWeight :
     Set.range e6MinusculeWeight =
       MulAction.orbit e6SimplyConnectedRootDatum.weylGroup
@@ -315,7 +336,7 @@ theorem range_e6MinusculeWeight :
           RootPairing.Equiv.reflection_smul,
           e6SimplyConnectedRootDatum_reflection_e6MinusculeWeight]
 
-/-- The Weyl orbit of `ϖ₁` has twenty-seven elements. -/
+/-- The Weyl orbit of $`\varpi_1` has twenty-seven elements. -/
 theorem ncard_orbit_e6MinusculeWeight :
     (MulAction.orbit e6SimplyConnectedRootDatum.weylGroup
       (Pi.single 0 1 : Fin 6 → ℤ)).ncard = 27 := by
@@ -324,7 +345,7 @@ theorem ncard_orbit_e6MinusculeWeight :
 
 /-! ## Generation of the character lattice -/
 
-/-- **The twenty-seven minuscule weights span the full type-`E₆` character lattice.** In
+/-- *The twenty-seven minuscule weights span the full type-$`E_6` character lattice.* In
 particular, a diagonal torus acting with these weights is represented faithfully. -/
 theorem span_range_e6MinusculeWeight_eq_top :
     Submodule.span ℤ (Set.range e6MinusculeWeight) = ⊤ := by
@@ -348,8 +369,8 @@ theorem span_range_e6MinusculeWeight_eq_top :
 
 /-! ## The diagram symmetry on the weight table -/
 
-/-- The index table of `e6MinusculeGraphDualPerm`, matching each minuscule weight with the one whose
-negative is its image under the diagram symmetry. -/
+/-- The index table of {forward}`e6MinusculeGraphDualPerm`, matching each minuscule weight with the
+one whose negative is its image under the diagram symmetry. -/
 private def e6MinusculeGraphDualIndex : Fin 27 → Fin 27 :=
   ![26, 25, 24, 23, 22, 21, 19, 20, 17, 18, 15, 16, 12, 13, 14, 10, 11, 8, 9, 6, 7, 5, 4, 3, 2, 1,
     0]
@@ -357,10 +378,10 @@ private def e6MinusculeGraphDualIndex : Fin 27 → Fin 27 :=
 private theorem e6MinusculeGraphDualIndex_involutive :
     Function.Involutive e6MinusculeGraphDualIndex := fun _ => by decide +kernel +revert
 
-/-- **The permutation of the twenty-seven minuscule weights induced by the `E₆` diagram symmetry
-followed by duality.** The symmetry `TauCeti.graphPermE6` does not preserve the weight table, so
-this permutation records the composite of that symmetry with duality: it matches the index `a` with
-the index whose weight is the negative of the image of the `a`-th weight. -/
+/-- *The permutation of the twenty-seven minuscule weights induced by the $`E_6` diagram symmetry
+followed by duality.* The symmetry {name}`TauCeti.graphPermE6` does not preserve the weight table,
+so this permutation records the composite of that symmetry with duality: it matches the index $`a`
+with the index whose weight is the negative of the image of the $`a`-th weight. -/
 def e6MinusculeGraphDualPerm : Equiv.Perm (Fin 27) :=
   e6MinusculeGraphDualIndex_involutive.toPerm
 
@@ -377,9 +398,9 @@ theorem e6MinusculeGraphDualPerm_symm :
     e6MinusculeGraphDualPerm.symm = e6MinusculeGraphDualPerm :=
   e6MinusculeGraphDualIndex_involutive.toPerm_symm
 
-/-- The node table of `TauCeti.graphPermE6`. The permutation itself lives in another module, so
-the kernel cannot evaluate it while checking the weight table below; this table can be evaluated
-and is identified with it by `graphPermE6_apply_eq_e6GraphNode`. -/
+/-- The node table of {name}`TauCeti.graphPermE6`. The permutation itself lives in another module,
+so the kernel cannot evaluate it while checking the weight table below; this table can be evaluated
+and is identified with it by {forward}`TauCeti.DynkinType.graphPermE6_apply_eq_e6GraphNode`. -/
 private def e6GraphNode : Fin 6 → Fin 6 := ![5, 1, 4, 3, 2, 0]
 
 private theorem graphPermE6_apply_eq_e6GraphNode (i : Fin 6) : graphPermE6 i = e6GraphNode i := by
@@ -389,15 +410,15 @@ private theorem e6MinusculeWeight_e6MinusculeGraphDualIndex_apply (a : Fin 27) (
     e6MinusculeWeight (e6MinusculeGraphDualIndex a) i = -e6MinusculeWeight a (e6GraphNode i) := by
   decide +kernel +revert
 
-/-- **The diagram symmetry carries each minuscule weight to the negative of another one.** The
-symmetry exchanges `ϖ₁` and `ϖ₆`, so on representations it carries `V(ϖ₁)` to
-`V(ϖ₆) = V(ϖ₁)ˣ`, whose weights are the negatives of these. -/
+/-- *The diagram symmetry carries each minuscule weight to the negative of another one.* The
+symmetry exchanges $`\varpi_1` and $`\varpi_6`, so on representations it carries $`V(\varpi_1)` to
+$`V(\varpi_6) = V(\varpi_1)^x`, whose weights are the negatives of these. -/
 theorem e6MinusculeWeight_e6MinusculeGraphDualPerm_apply (a : Fin 27) (i : Fin 6) :
     e6MinusculeWeight (e6MinusculeGraphDualPerm a) i = -e6MinusculeWeight a (graphPermE6 i) := by
   rw [graphPermE6_apply_eq_e6GraphNode]
   exact e6MinusculeWeight_e6MinusculeGraphDualIndex_apply a i
 
-/-- The functional form of `e6MinusculeWeight_e6MinusculeGraphDualPerm_apply`. -/
+/-- The functional form of {name}`e6MinusculeWeight_e6MinusculeGraphDualPerm_apply`. -/
 theorem e6MinusculeWeight_e6MinusculeGraphDualPerm (a : Fin 27) :
     e6MinusculeWeight (e6MinusculeGraphDualPerm a) = -(e6MinusculeWeight a ∘ graphPermE6) := by
   funext i
@@ -407,10 +428,10 @@ private theorem exists_e6MinusculeWeight_apply_ne_neg (a b : Fin 27) :
     ∃ i, e6MinusculeWeight a i ≠ -e6MinusculeWeight b i := by
   decide +kernel +revert
 
-/-- **The diagram symmetry moves every minuscule weight off the table.** Its image is the negative
-of a minuscule weight, and no minuscule weight is the negative of another; at the highest weight
-`ϖ₁` this is the image `ϖ₆`, not a weight of `V(ϖ₁)`. So a carrier built from this weight family
-alone does not inherit the diagram automorphism. -/
+/-- *The diagram symmetry moves every minuscule weight off the table.* Its image is the negative of
+a minuscule weight, and no minuscule weight is the negative of another; at the highest weight
+$`\varpi_1` this is the image $`\varpi_6`, not a weight of $`V(\varpi_1)`. So a carrier built from
+this weight family alone does not inherit the diagram automorphism. -/
 theorem e6MinusculeWeight_comp_graphPermE6_notMem_range (a : Fin 27) :
     e6MinusculeWeight a ∘ graphPermE6 ∉ range e6MinusculeWeight := by
   rintro ⟨b, hb⟩
@@ -421,10 +442,10 @@ theorem e6MinusculeWeight_comp_graphPermE6_notMem_range (a : Fin 27) :
 
 /-! ## The doubled weight family -/
 
-/-- **The fifty-four weights of the type-`E₆` representation `V(ϖ₁) ⊕ V(ϖ₆)`**, in coordinates
-given by the pairings with the six Bourbaki-numbered simple coroots. The left summand carries the
-twenty-seven minuscule weights and the right summand their negatives, which are the weights of the
-dual representation `V(ϖ₆)`. -/
+/-- *The fifty-four weights of the type-$`E_6` representation $`V(\varpi_1) \oplus V(\varpi_6)`*, in
+coordinates given by the pairings with the six Bourbaki-numbered simple coroots. The left summand
+carries the twenty-seven minuscule weights and the right summand their negatives, which are the
+weights of the dual representation $`V(\varpi_6)`. -/
 def e6DoubledMinusculeWeight : Fin 27 ⊕ Fin 27 → Fin 6 → ℤ :=
   Sum.elim e6MinusculeWeight fun a => -e6MinusculeWeight a
 
@@ -443,7 +464,7 @@ theorem neg_e6DoubledMinusculeWeight (x : Fin 27 ⊕ Fin 27) :
     -e6DoubledMinusculeWeight x = e6DoubledMinusculeWeight (Equiv.sumComm _ _ x) := by
   cases x <;> simp
 
-/-- Every pairing of a doubled weight with a simple coroot is `-1`, `0`, or `1`: both summands
+/-- Every pairing of a doubled weight with a simple coroot is $`-1`, $`0`, or $`1`: both summands
 are minuscule. -/
 theorem e6DoubledMinusculeWeight_apply_eq_neg_one_or_eq_zero_or_eq_one (x : Fin 27 ⊕ Fin 27)
     (i : Fin 6) :
@@ -453,9 +474,9 @@ theorem e6DoubledMinusculeWeight_apply_eq_neg_one_or_eq_zero_or_eq_one (x : Fin 
     rcases e6MinusculeWeight_apply_eq_neg_one_or_eq_zero_or_eq_one a i with h | h | h <;>
     simp [h]
 
-/-- **The fifty-four weights of `V(ϖ₁) ⊕ V(ϖ₆)` are pairwise distinct.** No minuscule weight is
-the negative of another, all twenty-seven of them lying in one nontrivial coset of the root
-lattice. -/
+/-- *The fifty-four weights of $`V(\varpi_1) \oplus V(\varpi_6)` are pairwise distinct.* No
+minuscule weight is the negative of another, all twenty-seven of them lying in one nontrivial coset
+of the root lattice. -/
 theorem e6DoubledMinusculeWeight_injective : Function.Injective e6DoubledMinusculeWeight := by
   have key (a b : Fin 27) : e6MinusculeWeight a ≠ -e6MinusculeWeight b := by
     obtain ⟨i, hi⟩ := exists_e6MinusculeWeight_apply_ne_neg a b
@@ -472,7 +493,7 @@ theorem ncard_range_e6DoubledMinusculeWeight :
     (range e6DoubledMinusculeWeight).ncard = 54 := by
   simpa using Set.ncard_range_of_injective e6DoubledMinusculeWeight_injective
 
-/-- **The doubled minuscule weights span the full type-`E₆` character lattice.** They include the
+/-- *The doubled minuscule weights span the full type-$`E_6` character lattice.* They include the
 twenty-seven minuscule weights, which already do. -/
 theorem span_range_e6DoubledMinusculeWeight_eq_top :
     Submodule.span ℤ (range e6DoubledMinusculeWeight) = ⊤ := by
@@ -480,9 +501,9 @@ theorem span_range_e6DoubledMinusculeWeight_eq_top :
   rintro _ ⟨a, rfl⟩
   exact ⟨.inl a, rfl⟩
 
-/-- **The permutation of the doubled index set realizing the `E₆` diagram symmetry.** It exchanges
-the two summands along `e6MinusculeGraphDualPerm`, which is what makes the doubled weight family
-equivariant where the minuscule family alone is not. -/
+/-- *The permutation of the doubled index set realizing the $`E_6` diagram symmetry.* It exchanges
+the two summands along {name}`e6MinusculeGraphDualPerm`, which is what makes the doubled weight
+family equivariant where the minuscule family alone is not. -/
 def e6DoubledMinusculeGraphPerm : Equiv.Perm (Fin 27 ⊕ Fin 27) :=
   (Equiv.sumCongr e6MinusculeGraphDualPerm e6MinusculeGraphDualPerm).trans (Equiv.sumComm _ _)
 
@@ -509,10 +530,11 @@ theorem e6DoubledMinusculeGraphPerm_symm :
   Equiv.ext fun x => by
     rw [Equiv.symm_apply_eq, e6DoubledMinusculeGraphPerm_apply_apply]
 
-/-- **The doubled minuscule weight family is equivariant for the `E₆` diagram symmetry.** This is
-the hypothesis `wt (π i) (τ k) = wt i k` under which a numbered symmetry of a Kostant toral-closure
-carrier extends to an automorphism of the carrier, and it is what
-`e6MinusculeWeight_comp_graphPermE6_notMem_range` denies to the minuscule family alone. -/
+/-- *The doubled minuscule weight family is equivariant for the $`E_6` diagram symmetry.* This is
+the hypothesis $`\operatorname{wt}(\pi(i), \tau(k)) = \operatorname{wt}(i, k)` under which a
+numbered symmetry of a Kostant toral-closure carrier extends to an automorphism of the carrier, and
+it is what {name}`e6MinusculeWeight_comp_graphPermE6_notMem_range` denies to the minuscule family
+alone. -/
 theorem e6DoubledMinusculeWeight_e6DoubledMinusculeGraphPerm (x : Fin 27 ⊕ Fin 27) (i : Fin 6) :
     e6DoubledMinusculeWeight (e6DoubledMinusculeGraphPerm x) i =
       e6DoubledMinusculeWeight x (graphPermE6 i) := by
@@ -520,9 +542,9 @@ theorem e6DoubledMinusculeWeight_e6DoubledMinusculeGraphPerm (x : Fin 27 ⊕ Fin
 
 /-! ## The weight-lattice quadratic form -/
 
-/-- Three times the inverse of the type-`E₆` Cartan matrix in Bourbaki node order (Plate V).
-Its rows are the simple-root coordinates of `3ϖ₁, …, 3ϖ₆`, so its integral entries allow finite
-checks of the weight-lattice quadratic form. -/
+/-- Three times the inverse of the type-$`E_6` Cartan matrix in Bourbaki node order (Plate V). Its
+rows are the simple-root coordinates of $`3\varpi_1, \ldots, 3\varpi_6`, so its integral entries
+allow finite checks of the weight-lattice quadratic form. -/
 def e6ThriceInverse : Matrix (Fin 6) (Fin 6) ℤ := !![
   4, 3, 5, 6, 4, 2;
   3, 6, 6, 9, 6, 3;
@@ -543,7 +565,7 @@ private theorem bounded_weights_exhaustion : ∀ w : Fin 6 → Fin 3,
   simp only [Fin.forall_fin_succ_pi, Fin.forall_fin_zero_pi]
   decide +kernel
 
-/-- An integral weight with simple-coroot coordinates in `[-1, 1]` and quadratic value `4`
+/-- An integral weight with simple-coroot coordinates in $`[-1, 1]` and quadratic value $`4`
 under three times the inverse Cartan matrix is one of the fifty-four doubled minuscule weights,
 that is, a minuscule weight or the negative of one. -/
 theorem mem_range_e6DoubledMinusculeWeight_of_bounded_of_quadratic_eq_four (w : Fin 6 → ℤ)

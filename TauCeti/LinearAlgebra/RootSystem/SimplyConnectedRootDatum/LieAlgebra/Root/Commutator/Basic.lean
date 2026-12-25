@@ -9,64 +9,72 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.StructureConstant
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley commutator formula for root strings of length at most three
 
-Let `x_α(u) = ∑ₙ uⁿ ρ(e_α)⁽ⁿ⁾` be the root subgroups of the pinned Chevalley system on a
-Kostant-stable lattice, over a commutative ring of values. For two linearly independent roots
-`α` and `β`, Chevalley's commutator formula expresses
+Let $`x_{\alpha}(u) = \sum_n u^n \rho(e_{\alpha})^{(n)}` be the root subgroups of the pinned
+Chevalley system on a Kostant-stable lattice, over a commutative ring of values. For two linearly
+independent roots $`\alpha` and $`\beta`, Chevalley's commutator formula expresses
 
-```text
+```
 ⁅x_α(u), x_β(v)⁆ = x_α(u) x_β(v) x_α(u)⁻¹ x_β(v)⁻¹ = ∏ x_{iα+jβ}(c_{ij} uⁱ vʲ)
 ```
 
-as a product over the roots `iα + jβ` with `i, j > 0`, in increasing `i + j`. This file proves
-the formula, with coefficients given by the native structure constants `N_{α,β}`, in the four
-cases in which at most two roots `iα + jβ` occur:
+as a product over the roots $`i\alpha + j\beta` with $`i, j > 0`, in increasing $`i + j`. This file
+proves the formula, with coefficients given by the native structure constants $`N_{\alpha,\beta}`,
+in the four cases in which at most two roots $`i\alpha + j\beta` occur:
 
-* `α + β` is neither a root nor zero: the root subgroups commute;
-* `α + β` is a root but `2α + β` and `α + 2β` are not:
-  `⁅x_α(u), x_β(v)⁆ = x_{α+β}(N_{α,β} u v)`;
-* `α + β` and `2α + β` are roots but `3α + β` and `α + 2β` are not:
-  `⁅x_α(u), x_β(v)⁆ = x_{α+β}(N_{α,β} u v) x_{2α+β}(M_{α,β,2} u² v)`, where
-  `M_{α,β,2} = N_{α,β} N_{α,α+β} / 2` is the integer with `(ad e_α)² e_β / 2 = M_{α,β,2} e_{2α+β}`;
-* `α + β` and `α + 2β` are roots but `2α + β` and `α + 3β` are not:
-  `⁅x_α(u), x_β(v)⁆ = x_{α+β}(N_{α,β} u v) x_{α+2β}(-M_{β,α,2} u v²)`, where
-  `M_{β,α,2} = N_{β,α} N_{β,α+β} / 2`.
+* $`\alpha + \beta` is neither a root nor zero: the root subgroups commute;
+* $`\alpha + \beta` is a root but $`2\alpha + \beta` and $`\alpha + 2\beta` are not:
+  $`[x_{\alpha}(u), x_{\beta}(v)] = x_{\alpha+\beta}(N_{\alpha,\beta} u v)`;
+* $`\alpha + \beta` and $`2\alpha + \beta` are roots but $`3\alpha + \beta` and $`\alpha + 2\beta`
+  are not:
+  $`[x_{\alpha}(u), x_{\beta}(v)] = x_{\alpha+\beta}(N_{\alpha,\beta} u v) x_{2\alpha+\beta}(M_{\alpha,\beta,2} u^2 v)`,
+  where $`M_{\alpha,\beta,2} = N_{\alpha,\beta} N_{\alpha,\alpha+\beta} / 2` is the integer with
+  $`(ad e_{\alpha})^2 e_{\beta} / 2 = M_{\alpha,\beta,2} e_{2\alpha+\beta}`;
+* $`\alpha + \beta` and $`\alpha + 2\beta` are roots but $`2\alpha + \beta` and $`\alpha + 3\beta`
+  are not:
+  $`[x_{\alpha}(u), x_{\beta}(v)] = x_{\alpha+\beta}(N_{\alpha,\beta} u v) x_{\alpha+2\beta}(-M_{\beta,\alpha,2} u v^2)`,
+  where $`M_{\beta,\alpha,2} = N_{\beta,\alpha} N_{\beta,\alpha+\beta} / 2`.
 
-The division by two is exact in `ℤ`: by Chevalley's theorem `N_{α,β} = ±(r + 1)` and
-`N_{α,α+β} = ±(r + 2)` for `r` the largest integer with `β - rα` a root. So the formulas hold
-over every commutative ring, in every characteristic. Together with the case `-β = α`, which is
-not a commutator relation, these cover every pair of roots in the simply laced types and every
-pair in the types `B`, `C` and `F₄` up to exchanging `α` and `β`. The remaining pairs of type
-`G₂` are treated by the straightening relations in the `G2` subdirectory of this one.
+The division by two is exact in $`\mathbb{Z}`: by Chevalley's theorem
+$`N_{\alpha,\beta} = \pm(r + 1)` and $`N_{\alpha,\alpha+\beta} = \pm(r + 2)` for $`r` the largest
+integer with $`\beta - r\alpha` a root. So the formulas hold over every commutative ring, in every
+characteristic. Together with the case $`-\beta = \alpha`, which is not a commutator relation, these
+cover every pair of roots in the simply laced types and every pair in the types $`B`, $`C` and
+$`F_4` up to exchanging $`\alpha` and $`\beta`. The remaining pairs of type $`G_2` are treated by
+the straightening relations in the $`G_2` subdirectory of this one.
 
-The proofs use the integral exponential identities and their transport to Kostant root
-subgroups in `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic`.
-In particular, the two-factor product relation specializes
-`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_lie_eq'`;
-here the bracket hypotheses are derived from the root datum rather than assumed.
+The proofs use the integral exponential identities and their transport to Kostant root subgroups in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic`. In
+particular, the two-factor product relation specializes
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_lie_eq'`; here the
+bracket hypotheses are derived from the root datum rather than assumed.
 
 ## Main results
 
-* `TauCeti.DynkinType.commute_chevalleyRootSubgroup`: root subgroups of roots whose sum is
+* {forward}`TauCeti.DynkinType.commute_chevalleyRootSubgroup`: root subgroups of roots whose sum is
   neither a root nor zero commute.
-* `TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add`: the one-factor
-  commutator formula.
-* `TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add_of_root_eq_add`: the
-  two-factor commutator formula along the root string `β`, `α + β`, `2α + β`.
-* `TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_root_eq_add_of_root_eq_add`: the corresponding
-  two-factor product relation.
-* `TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_add`: the single-term product relation
-  `x_α(u) x_β(v) = x_β(v) x_{α+β}(N_{α,β} u v) x_α(u)` when `e_{α+β}` commutes with `e_α` and
-  `e_β`, for every Dynkin type.
+* {forward}`TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add`: the
+  one-factor commutator formula.
+* {forward}`TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add_of_root_eq_add`:
+  the two-factor commutator formula along the root string $`\beta`, $`\alpha + \beta`,
+  $`2\alpha + \beta`.
+* {forward}`TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_root_eq_add_of_root_eq_add`: the
+  corresponding two-factor product relation.
+* {forward}`TauCeti.DynkinType.chevalleyRootSubgroup_mul_of_add`: the single-term product relation
+  $`x_{\alpha}(u) x_{\beta}(v) = x_{\beta}(v) x_{\alpha+\beta}(N_{\alpha,\beta} u v) x_{\alpha}(u)`
+  when $`e_{\alpha+\beta}` commutes with $`e_{\alpha}` and $`e_{\beta}`, for every Dynkin type.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter VI, §1, no. 3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter VI, §1, no. 3.
 -/
 
 public section
@@ -90,8 +98,9 @@ variable (ρ : _root_.UniversalEnvelopingAlgebra ℚ (t.lieAlgebra ht) →ₐ[�
 
 attribute [local instance high] Algebra.toModule
 
-/-- **Root subgroups commute when the roots do not sum to a root.** If `α + β` is neither a root
-nor zero, then `x_α(u)` and `x_β(v)` commute, over every commutative ring of values. -/
+/-- *Root subgroups commute when the roots do not sum to a root.* If $`\alpha + \beta` is neither a
+root nor zero, then $`x_{\alpha}(u)` and $`x_{\beta}(v)` commute, over every commutative ring of
+values. -/
 theorem commute_chevalleyRootSubgroup
     (h : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∉
       Set.range (t.simplyConnectedRootDatum ht).root)
@@ -105,8 +114,9 @@ theorem commute_chevalleyRootSubgroup
     (commute_baseChangeExp M (commute_of_lie_eq_zero ρ (lie_chevalleySystem_eq_zero h h₀))
       (hdp α) (hdp β) u v).eq
 
-/-- **The one-factor Chevalley commutator formula.** If `γ = α + β` is a root while `2α + β` and
-`α + 2β` are not, then `⁅x_α(u), x_β(v)⁆ = x_γ(N_{α,β} u v)` over every commutative ring of
+/-- *The one-factor Chevalley commutator formula.* If $`\gamma = \alpha + \beta` is a root while
+$`2\alpha + \beta` and $`\alpha + 2\beta` are not, then
+$`[x_{\alpha}(u), x_{\beta}(v)] = x_{\gamma}(N_{\alpha,\beta} u v)` over every commutative ring of
 values. In the simply laced types this covers every pair of roots whose sum is a root. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_root_eq_add
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -131,8 +141,9 @@ theorem commutatorElement_chevalleyRootSubgroup_of_root_eq_add
     (lie_chevalleySystem_eq_zero_of_add_eq hγ (hαγ ▸ hα))
     (lie_chevalleySystem_eq_zero_of_add_eq (hγ.trans (add_comm _ _)) (hβγ ▸ hβ)) A u v
 
-/-- Reordering root-subgroup elements with sum roots `α + β` and `2α + β`, when the
-further sums `3α + β` and `α + 2β` are not roots, uses the integral Chevalley coefficients. -/
+/-- Reordering root-subgroup elements with sum roots $`\alpha + \beta` and $`2\alpha + \beta`, when
+the further sums $`3\alpha + \beta` and $`\alpha + 2\beta` are not roots, uses the integral
+Chevalley coefficients. -/
 theorem chevalleyRootSubgroup_mul_of_root_eq_add_of_root_eq_add
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β)
@@ -170,15 +181,17 @@ theorem chevalleyRootSubgroup_mul_of_root_eq_add_of_root_eq_add
   simpa only [chevalleyRootSubgroup_eq_kostantRootSubgroupPoints,
     MulEquiv.apply_symm_apply, toAdd_ofAdd] using hcollection
 
-/-- **The two-factor Chevalley commutator formula.** If `γ = α + β` and `δ = 2α + β` are roots
-while `3α + β` and `α + 2β` are not, then over every commutative ring of values
+/-- *The two-factor Chevalley commutator formula.* If $`\gamma = \alpha + \beta` and
+$`\delta = 2\alpha + \beta` are roots while $`3\alpha + \beta` and $`\alpha + 2\beta` are not, then
+over every commutative ring of values
 
-```text
+```
 ⁅x_α(u), x_β(v)⁆ = x_γ(N_{α,β} u v) x_δ(M u² v),    M = N_{α,β} N_{α,γ} / 2,
 ```
 
-where `M` is the integer with `(ad e_α)² e_β / 2 = M e_δ`; the division is exact. In the types
-`B`, `C` and `F₄` this covers every pair `α`, `β` with `2α + β` a root. -/
+where {lean}`M` is the integer with $`(ad e_{\alpha})^2 e_{\beta} / 2 = M e_{\delta}`; the division
+is exact. In the types {name}`B`, {name}`C` and $`F_4` this covers every pair {lean}`α`, {lean}`β`
+with $`2\alpha + \beta` a root. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_root_eq_add_of_root_eq_add
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β)

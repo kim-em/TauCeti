@@ -10,19 +10,25 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Order
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.GroupScheme
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive Geck matrices in weight order
 
 The finite Geck coordinate basis is numbered independently of weight height. Reordering it by
-`weightDegree` gives an integral permutation matrix `geckWeightOrderingMatrix`. Conjugation by
-its image over any commutative ring writes the original Geck root and torus matrices in that
-ordered basis. The numbered raising root subgroups become upper unitriangular, and the torus
+{forward_lean (ns := TauCeti.DynkinType)}`weightDegree` gives an integral permutation matrix
+{forward (full := TauCeti.DynkinType.geckWeightOrderingMatrix)}`geckWeightOrderingMatrix`.
+Conjugation by its image over any commutative ring writes the original Geck root and torus matrices
+in that ordered basis. The numbered raising root subgroups become upper unitriangular, and the torus
 becomes diagonal with the reordered weight characters.
 
-The cardinality transport in `geckWeightOrderingEquiv` identifies the ordered-weight API's
-`Fin (Fintype.card (Fin n))` with the original matrix index `Fin n`. Thus the conjugation acts
-on the same ambient general linear group as the positive Geck carrier.
+The cardinality transport in
+{forward (full := TauCeti.DynkinType.geckWeightOrderingEquiv)}`geckWeightOrderingEquiv` identifies
+the ordered-weight API's {forward_lean}`Fin (Fintype.card (Fin n))` with the original matrix index
+{forward_lean}`Fin n`. Thus the conjugation acts on the same ambient general linear group as the
+positive Geck carrier.
 -/
 
 public section
@@ -63,7 +69,7 @@ theorem geckOrderedWeightBasis_eq_orderedWeightBasis :
   simp [geckOrderedWeightBasis, geckWeightOrderingEquiv, orderedWeightBasis_apply,
     Module.Basis.reindex_apply]
 
-/-- The reordered weights agree with `orderedWeight` after the cardinality identification. -/
+/-- The reordered weights agree with {name}`orderedWeight` after the cardinality identification. -/
 theorem geckOrderedWeight_eq_orderedWeight (r : Fin (t.geckDim ht)) :
     t.geckOrderedWeight ht r =
       orderedWeight (t.weightDegree ht) (t.geckWeightFin ht)
@@ -89,7 +95,8 @@ theorem coe_geckWeightOrderingMatrix :
 variable {A : Type*} [CommRing A]
 
 /-- Over every value ring, the weight-ordering matrix is the permutation matrix of
-`geckWeightOrderingEquiv`, so conjugation by it is `TauCeti.permutationGL_mul_mul_inv`. -/
+{name}`geckWeightOrderingEquiv`, so conjugation by it is {name}`TauCeti.permutationGL_mul_mul_inv`.
+-/
 theorem map_geckWeightOrderingMatrix :
     Matrix.GeneralLinearGroup.map (algebraMap ℤ A) (t.geckWeightOrderingMatrix ht) =
       permutationGL (k := A) (t.geckWeightOrderingEquiv ht) := by

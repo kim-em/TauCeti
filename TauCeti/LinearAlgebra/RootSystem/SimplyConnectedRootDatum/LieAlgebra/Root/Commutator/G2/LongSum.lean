@@ -8,23 +8,26 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.StructureConstant.G2
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Commutator.Basic
 
-/-!
-# Chevalley commutators with a long sum in type `G₂`
+set_option doc.verso true
 
-When `γ = α + β` is a long root of the pinned `G₂` datum, neither `α + γ` nor `β + γ` is a
-root or zero. Thus the root operators form a class-two system and the native root subgroups
-satisfy `⁅x_α(u), x_β(v)⁆ = x_γ(N_{α,β}uv)` over every commutative coefficient ring.
+/-!
+# Chevalley commutators with a long sum in type $`G_2`
+
+When $`\gamma = \alpha + \beta` is a long root of the pinned $`G_2` datum, neither
+$`\alpha + \gamma` nor $`\beta + \gamma` is a root or zero. Thus the root operators form a class-two
+system and the native root subgroups satisfy
+$`[x_\alpha(u), x_\beta(v)] = x_\gamma(N_{\alpha,\beta}uv)` over every commutative coefficient ring.
 The representation needs only nilpotence of the simple generators and a Kostant-stable additive
 subgroup; no weight basis or faithfulness is required.
 
-For two short summands the coefficient is `±3`, so the subgroups commute in characteristic
+For two short summands the coefficient is $`\pm3`, so the subgroups commute in characteristic
 three. The product and commutator relations specialize the type-independent native class-two
 relations to the long-sum root geometry.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 -/
 
 public section
@@ -77,8 +80,8 @@ theorem chevalleyRootSubgroup_mul_G2_of_long_sum {α β γ : Fin G2.numRoots}
     (lie_chevalleySystem_eq_zero_of_add_eq (hadd.trans (add_comm _ _))
       (g2_root_add_notMem_range_of_long_sum hγ (hadd.trans (add_comm _ _)))) A u v
 
-/-- If the sum of two `G₂` roots is long, their native root-subgroup commutator has the single
-factor `x_{α+β}(N_{α,β}uv)`, over any commutative coefficient ring. -/
+/-- If the sum of two $`G_2` roots is long, their native root-subgroup commutator has the single
+factor $`x_{\alpha+\beta}(N_{\alpha,\beta}uv)`, over any commutative coefficient ring. -/
 theorem commutatorElement_chevalleyRootSubgroup_G2_of_long_sum {α β γ : Fin G2.numRoots}
     (hγ : g2Length γ = 3)
     (hadd : (G2.simplyConnectedRootDatum ht).root γ =
@@ -96,7 +99,7 @@ theorem commutatorElement_chevalleyRootSubgroup_G2_of_long_sum {α β γ : Fin G
     mul_inv_cancel_right, hcomm.eq]
   simp
 
-/-- Short `G₂` root subgroups whose sum is long commute in characteristic three. -/
+/-- Short $`G_2` root subgroups whose sum is long commute in characteristic three. -/
 theorem commute_chevalleyRootSubgroup_G2_of_short_add_short_eq_long_of_char_three
     {α β γ : Fin G2.numRoots}
     (hβ : g2Length β = 1) (hγ : g2Length γ = 3)

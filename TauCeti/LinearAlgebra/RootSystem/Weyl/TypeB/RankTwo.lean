@@ -6,42 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl dimension product in type B₂
 
-For the pinned simply connected root datum of type `B₂`, with `α₀` the long and `α₁` the short
-simple root, the four positive roots are `α₀`, `α₁`, `α₀ + α₁` and `α₀ + 2 α₁`. Their coroots are
-`α₀^∨`, `α₁^∨`, `2 α₀^∨ + α₁^∨` and `α₀^∨ + α₁^∨`: the short root `α₀ + α₁` has a long coroot, in
-which the coroot `α₀^∨` of the long simple root, a short coroot, appears twice. Consequently the
-Weyl dimension product at the dominant weight with fundamental-weight coordinates `(a, b)` is
+For the pinned simply connected root datum of type $`B_2`, with $`\alpha_0` the long and $`\alpha_1`
+the short simple root, the four positive roots are $`\alpha_0`, $`\alpha_1`, $`\alpha_0 + \alpha_1`
+and $`\alpha_0 + 2 \alpha_1`. Their coroots are $`\alpha_0^\vee`, $`\alpha_1^\vee`,
+$`2 \alpha_0^\vee + \alpha_1^\vee` and $`\alpha_0^\vee + \alpha_1^\vee`: the short root
+$`\alpha_0 + \alpha_1` has a long coroot, in which the coroot $`\alpha_0^\vee` of the long simple
+root, a short coroot, appears twice. Consequently the Weyl dimension product at the dominant weight
+with fundamental-weight coordinates $`(a, b)` is
 
-`(a + 1)(b + 1)(2a + b + 3)(a + b + 2) / 6`.
+$`(a + 1)(b + 1)(2a + b + 3)(a + b + 2) / 6`.
 
-This is the root-datum computation needed to specialize the abstract Weyl dimension formula to
-type `B₂`. In type `A₂` a root and its coroot have the same coordinates; in type `B₂` they do not,
+This is the root-datum computation needed to specialize the abstract Weyl dimension formula to type
+$`B_2`. In type $`A_2` a root and its coroot have the same coordinates; in type $`B_2` they do not,
 so the computation checks that the positive-root product carries the right multiplicities. At
-`(1, 0)`, `(0, 1)` and `(0, 2)` it returns `5`, `4` and `10`, the dimensions of the vector, spin
-and adjoint representations of `𝔰𝔬₅`.
+$`(1, 0)`, $`(0, 1)` and $`(0, 2)` it returns $`5`, $`4` and $`10`, the dimensions of the vector,
+spin and adjoint representations of $`\mathfrak{so}_5`.
 
 The positive roots and the heights of their coroots come from
-`TauCeti.DynkinType.posRootsFinset_typeB_two` and `TauCeti.DynkinType.height_flip_b2Index`.
+{name}`TauCeti.DynkinType.posRootsFinset_typeB_two` and
+{name}`TauCeti.DynkinType.height_flip_b2Index`.
 
 ## Main results
 
-* `TauCeti.DynkinType.prod_shiftedCorootPairing_typeB_two`: the numerator in the Weyl dimension
-  formula.
-* `TauCeti.DynkinType.prod_positiveCorootHeight_typeB_two`: the denominator in the formula.
-* `TauCeti.DynkinType.weylDimensionProduct_typeB_two`: the `B₂` Weyl dimension product.
-* `TauCeti.DynkinType.weylDimensionProduct_typeB_two_one_zero`,
-  `TauCeti.DynkinType.weylDimensionProduct_typeB_two_zero_one` and
-  `TauCeti.DynkinType.weylDimensionProduct_typeB_two_zero_two`: its values `5`, `4` and `10` at the
-  two fundamental weights and at the highest root.
+* {forward}`TauCeti.DynkinType.prod_shiftedCorootPairing_typeB_two`: the numerator in the Weyl
+  dimension formula.
+* {forward}`TauCeti.DynkinType.prod_positiveCorootHeight_typeB_two`: the denominator in the formula.
+* {forward}`TauCeti.DynkinType.weylDimensionProduct_typeB_two`: the $`B_2` Weyl dimension product.
+* {forward}`TauCeti.DynkinType.weylDimensionProduct_typeB_two_one_zero`,
+  {forward}`TauCeti.DynkinType.weylDimensionProduct_typeB_two_zero_one` and
+  {forward}`TauCeti.DynkinType.weylDimensionProduct_typeB_two_zero_two`: its values $`5`, $`4` and
+  $`10` at the two fundamental weights and at the highest root.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §24.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §24.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -63,8 +69,8 @@ private theorem prod_posRootsFinset_typeB_two (f : Fin (2 * 2 ^ 2) → ℤ) :
     Finset.prod_pair (b2Index_injective.ne (by decide))]
   ring
 
-/-- **The Weyl numerator product in type `B₂`.** At the fundamental-weight coordinates `(a, b)`,
-its four factors are `a + 1`, `b + 1`, `2a + b + 3` and `a + b + 2`. -/
+/-- *The Weyl numerator product in type $`B_2`.* At the fundamental-weight coordinates $`(a, b)`,
+its four factors are $`a + 1`, $`b + 1`, $`2a + b + 3` and $`a + b + 2`. -/
 theorem prod_shiftedCorootPairing_typeB_two (a b : ℤ) :
     ∏ i ∈ posRootsFinset (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2),
         ((typeBSimplyConnectedRootDatum 2).toLinearMap ![a, b]
@@ -77,8 +83,8 @@ theorem prod_shiftedCorootPairing_typeB_two (a b : ℤ) :
     Matrix.cons_val_one]
   ring
 
-/-- The denominator in the `B₂` Weyl dimension formula is `6`: its factors are `1`, `1`, `3` and
-`2`, the heights of the four positive coroots. -/
+/-- The denominator in the $`B_2` Weyl dimension formula is $`6`: its factors are $`1`, $`1`, $`3`
+and $`2`, the heights of the four positive coroots. -/
 theorem prod_positiveCorootHeight_typeB_two :
     ∏ i ∈ posRootsFinset (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2),
       (typeBSimplyConnectedBase 2).flip.height i = 6 := by
@@ -86,9 +92,9 @@ theorem prod_positiveCorootHeight_typeB_two :
   simp only [height_flip_b2Index]
   decide
 
-/-- **The Weyl dimension product for type `B₂`.** At the weight with fundamental-weight
-coordinates `(a, b)`, the quotient of the shifted coroot-pairing product by the positive-coroot
-height product is `(a + 1)(b + 1)(2a + b + 3)(a + b + 2) / 6`. -/
+/-- *The Weyl dimension product for type $`B_2`.* At the weight with fundamental-weight
+coordinates $`(a, b)`, the quotient of the shifted coroot-pairing product by the positive-coroot
+height product is $`(a + 1)(b + 1)(2a + b + 3)(a + b + 2) / 6`. -/
 theorem weylDimensionProduct_typeB_two (a b : ℤ) :
     ((∏ i ∈ posRootsFinset
           (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2),
@@ -102,8 +108,8 @@ theorem weylDimensionProduct_typeB_two (a b : ℤ) :
   rw [prod_shiftedCorootPairing_typeB_two, prod_positiveCorootHeight_typeB_two]
   norm_num
 
-/-- At the fundamental weight of the long simple root the `B₂` Weyl dimension product is `5`, the
-dimension of the vector representation of `𝔰𝔬₅`. -/
+/-- At the fundamental weight of the long simple root the $`B_2` Weyl dimension product is $`5`, the
+dimension of the vector representation of $`\mathfrak{so}_5`. -/
 theorem weylDimensionProduct_typeB_two_one_zero :
     ((∏ i ∈ posRootsFinset
           (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2),
@@ -116,8 +122,8 @@ theorem weylDimensionProduct_typeB_two_one_zero :
   rw [weylDimensionProduct_typeB_two]
   norm_num
 
-/-- At the fundamental weight of the short simple root the `B₂` Weyl dimension product is `4`, the
-dimension of the spin representation of `𝔰𝔬₅`. -/
+/-- At the fundamental weight of the short simple root the $`B_2` Weyl dimension product is $`4`,
+the dimension of the spin representation of $`\mathfrak{so}_5`. -/
 theorem weylDimensionProduct_typeB_two_zero_one :
     ((∏ i ∈ posRootsFinset
           (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2),
@@ -130,8 +136,9 @@ theorem weylDimensionProduct_typeB_two_zero_one :
   rw [weylDimensionProduct_typeB_two]
   norm_num
 
-/-- At the highest root `α₀ + 2 α₁`, with fundamental-weight coordinates `(0, 2)`, the `B₂` Weyl
-dimension product is `10`, the dimension of the adjoint representation of `𝔰𝔬₅`. -/
+/-- At the highest root $`\alpha_0 + 2 \alpha_1`, with fundamental-weight coordinates $`(0, 2)`, the
+$`B_2` Weyl dimension product is $`10`, the dimension of the adjoint representation of
+$`\mathfrak{so}_5`. -/
 theorem weylDimensionProduct_typeB_two_zero_two :
     ((∏ i ∈ posRootsFinset
           (typeBSimplyConnectedRootDatum 2) (typeBSimplyConnectedBase 2),

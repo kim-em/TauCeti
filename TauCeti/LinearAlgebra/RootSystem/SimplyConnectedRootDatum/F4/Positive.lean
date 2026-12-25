@@ -8,17 +8,19 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 
+set_option doc.verso true
+
 /-!
 # Heights and positive roots in type F₄
 
 The first twenty-four entries of the pinned F₄ root table are exactly its positive roots.
-The height functional in fundamental-weight coordinates is `(11, 21, 15, 8)`; it takes value
+The height functional in fundamental-weight coordinates is $`(11, 21, 15, 8)`; it takes value
 one on each Bourbaki simple root. These formulas allow finite root-table calculations to use
 the existing positive system, rather than introducing another choice of positive roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section

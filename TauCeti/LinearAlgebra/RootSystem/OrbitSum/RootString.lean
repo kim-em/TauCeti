@@ -8,49 +8,55 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.OrbitSum.Orthogonal
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LinearAlgebra.RootSystem.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root strings between roots in one orbit of a based automorphism
 
-Let `b` be a base of a root pairing `P` and let `σ : P.Aut` be an automorphism permuting the simple
-roots of `b`. Then `σ` preserves the height relative to `b`, so two roots `α` and `β` on one cycle
-of `σ` have the same height. This file draws the consequences for the root string through such a
-pair:
+Let $`b` be a base of a root pairing $`P` and let $`\sigma` an automorphism of $`P` (a term of type
+{name}`RootPairing.Aut`) be an automorphism permuting the simple roots of $`b`. Then $`\sigma`
+preserves the height relative to $`b`, so two roots $`\alpha` and $`\beta` on one cycle of $`\sigma`
+have the same height. This file draws the consequences for the root string through such a pair:
 
-* `α - β` is never a root and `α + β` is never zero, because either would have height zero or
-  force the common height to vanish;
-* consequently the `α`-string through `β` starts at `β`, its length is `-⟨β, α^∨⟩`, and the
-  Cartan integers of two distinct roots of one orbit are nonpositive;
-* for `α ≠ β` the sum `α + β` is a root exactly when `α` and `β` are not orthogonal.
+* $`\alpha - \beta` is never a root and $`\alpha + \beta` is never zero, because either would have
+  height zero or force the common height to vanish;
+* consequently the $`\alpha`-string through $`\beta` starts at $`\beta`, its length is
+  $`-\langle \beta, \alpha^\vee \rangle`, and the Cartan integers of two distinct roots of one orbit
+  are nonpositive;
+* for $`\alpha \ne \beta` the sum $`\alpha + \beta` is a root exactly when $`\alpha` and $`\beta`
+  are not orthogonal.
 
 The last statement is the dichotomy behind the twisted root groups of the graph-twisted groups of
 Lie type. When the roots of an orbit are pairwise orthogonal, no sum of two of them is a root, the
-corresponding root subgroups commute, and the orbit is one class of the twisted root system. This
-is the case for every based automorphism of a simply laced root system whose simple orbits are
-pairwise orthogonal (Stembridge's Claim 4, `RootPairing.pairwise_isOrthogonal_orbitIndices`), which
-gives `RootPairing.root_add_root_notMem_range_root_of_sameCycle_of_isSimplyLaced`. Otherwise an
-orbit `{α, σ α}` with `α + σ α` a root occurs, which happens only for the chain reversal of type
-`A₂ₙ` (`RootPairing.simpleOrbit_pairing_eq_zero_or_typeA_even`).
+corresponding root subgroups commute, and the orbit is one class of the twisted root system. This is
+the case for every based automorphism of a simply laced root system whose simple orbits are pairwise
+orthogonal (Stembridge's Claim 4, {name}`RootPairing.pairwise_isOrthogonal_orbitIndices`), which
+gives {forward}`RootPairing.root_add_root_notMem_range_root_of_sameCycle_of_isSimplyLaced`.
+Otherwise an orbit $`\{\alpha, \sigma \alpha\}` with $`\alpha + \sigma \alpha` a root occurs, which
+happens only for the chain reversal of type $`A_{2n}`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Folding.Irreducible")}`RootPairing.simpleOrbit_pairing_eq_zero_or_typeA_even`).
 
 ## Main results
 
-* `RootPairing.Base.height_eq_of_sameCycle`: roots on one cycle have the same height.
-* `RootPairing.root_sub_root_notMem_range_root_of_sameCycle`,
-  `RootPairing.root_add_root_ne_zero_of_sameCycle`: the difference of two roots on one cycle is not
-  a root and their sum is not zero.
-* `RootPairing.chainBotCoeff_eq_zero_of_sameCycle`,
-  `RootPairing.chainTopCoeff_eq_neg_pairingIn_of_sameCycle`: the root string through two roots on
-  one cycle.
-* `RootPairing.root_add_root_mem_range_root_iff_of_sameCycle`: the sum of two distinct roots on one
-  cycle is a root exactly when their pairing is nonzero.
-* `RootPairing.root_add_root_notMem_range_root_of_sameCycle_of_isSimplyLaced`: under the
+* {forward}`RootPairing.Base.height_eq_of_sameCycle`: roots on one cycle have the same height.
+* {forward}`RootPairing.root_sub_root_notMem_range_root_of_sameCycle`,
+  {forward}`RootPairing.root_add_root_ne_zero_of_sameCycle`: the difference of two roots on one
+  cycle is not a root and their sum is not zero.
+* {forward}`RootPairing.chainBotCoeff_eq_zero_of_sameCycle`,
+  {forward}`RootPairing.chainTopCoeff_eq_neg_pairingIn_of_sameCycle`: the root string through two
+  roots on one cycle.
+* {forward}`RootPairing.root_add_root_mem_range_root_iff_of_sameCycle`: the sum of two distinct
+  roots on one cycle is a root exactly when their pairing is nonzero.
+* {forward}`RootPairing.root_add_root_notMem_range_root_of_sameCycle_of_isSimplyLaced`: under the
   hypotheses of Stembridge's Claim 4, no sum of two roots on one cycle is a root.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 13.
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, Claim 4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 13.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, Claim 4.
 -/
 
 public section
@@ -67,7 +73,7 @@ section Height
 variable [CharZero R] {b : P.Base} {σ : P.Aut} {i j : ι}
 
 variable (b) in
-/-- **Roots on one cycle of a based automorphism have the same height.** -/
+/-- *Roots on one cycle of a based automorphism have the same height.* -/
 theorem Base.height_eq_of_sameCycle (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support)
     (h : Equiv.Perm.SameCycle σ.indexEquiv i j) : b.height i = b.height j :=
   h.apply_eq_of_apply_eq (b.height_indexEquiv hσ)
@@ -78,7 +84,7 @@ theorem Base.isPos_iff_of_sameCycle (hσ : ∀ k ∈ b.support, σ.indexEquiv k 
     (h : Equiv.Perm.SameCycle σ.indexEquiv i j) : b.IsPos i ↔ b.IsPos j := by
   rw [Base.isPos_iff, Base.isPos_iff, b.height_eq_of_sameCycle hσ h]
 
-/-- **The difference of two roots on one cycle of a based automorphism is not a root**: it would
+/-- *The difference of two roots on one cycle of a based automorphism is not a root*: it would
 have height zero. -/
 theorem root_sub_root_notMem_range_root_of_sameCycle
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) (h : Equiv.Perm.SameCycle σ.indexEquiv i j) :
@@ -87,7 +93,7 @@ theorem root_sub_root_notMem_range_root_of_sameCycle
   apply b.height_ne_zero k
   rw [b.height_sub hk, b.height_eq_of_sameCycle hσ h, sub_self]
 
-/-- **Two roots on one cycle of a based automorphism are not opposite**: opposite roots have
+/-- *Two roots on one cycle of a based automorphism are not opposite*: opposite roots have
 opposite nonzero heights. -/
 theorem root_add_root_ne_zero_of_sameCycle
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) (h : Equiv.Perm.SameCycle σ.indexEquiv i j) :
@@ -133,9 +139,9 @@ theorem pairingIn_nonpos_of_sameCycle (hσ : ∀ k ∈ b.support, σ.indexEquiv 
 
 variable [P.IsReduced]
 
-/-- **The root string through two distinct roots on one cycle of a based automorphism.** The
-`α`-string through `β` starts at `β`, so its length is the negative of the Cartan integer
-`⟨β, α^∨⟩`. -/
+/-- *The root string through two distinct roots on one cycle of a based automorphism.* The
+$`\alpha`-string through $`\beta` starts at $`\beta`, so its length is the negative of the Cartan
+integer $`\langle \beta, \alpha^\vee \rangle`. -/
 theorem chainTopCoeff_eq_neg_pairingIn_of_sameCycle
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) (h : Equiv.Perm.SameCycle σ.indexEquiv i j)
     (hij : i ≠ j) : (P.chainTopCoeff i j : ℤ) = -P.pairingIn ℤ j i := by
@@ -143,9 +149,10 @@ theorem chainTopCoeff_eq_neg_pairingIn_of_sameCycle
   rw [chainBotCoeff_eq_zero_of_sameCycle hσ h] at hsub
   lia
 
-/-- **The sum of two distinct roots on one cycle of a based automorphism is a root exactly when
-the two roots are not orthogonal.** This separates the orbits whose root subgroups commute from
-the orbits `{α, σ α}` with `α + σ α` a root, which occur for the chain reversal of type `A₂ₙ`. -/
+/-- *The sum of two distinct roots on one cycle of a based automorphism is a root exactly when the
+two roots are not orthogonal.* This separates the orbits whose root subgroups commute from the
+orbits $`\{\alpha, \sigma \alpha\}` with $`\alpha + \sigma \alpha` a root, which occur for the chain
+reversal of type $`A_{2n}`. -/
 theorem root_add_root_mem_range_root_iff_of_sameCycle
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) (h : Equiv.Perm.SameCycle σ.indexEquiv i j)
     (hij : i ≠ j) : P.root i + P.root j ∈ range P.root ↔ P.pairing i j ≠ 0 := by
@@ -177,10 +184,10 @@ variable {ι K M N : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   {P : RootPairing ι K M N} [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem]
   {b : P.Base} {σ : P.Aut}
 
-/-- **No sum of two roots in one orbit of a folding automorphism is a root.** Let `σ` be a based
+/-- *No sum of two roots in one orbit of a folding automorphism is a root.* Let {lean}`σ` be a based
 automorphism of a simply laced root system whose simple orbits are pairwise orthogonal. By
-Stembridge's Claim 4 every `σ`-orbit of roots is pairwise orthogonal, so the sum of two roots of
-one orbit is not a root. -/
+Stembridge's Claim 4 every {lean}`σ`-orbit of roots is pairwise orthogonal, so the sum of two roots
+of one orbit is not a root. -/
 theorem root_add_root_notMem_range_root_of_sameCycle_of_isSimplyLaced
     (hsl : b.cartanMatrix.IsSimplyLaced) (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support)
     (horth : ∀ i ∈ b.support, ∀ j ∈ P.orbitIndices σ i, i ≠ j → P.pairing i j = 0) {i j : ι}

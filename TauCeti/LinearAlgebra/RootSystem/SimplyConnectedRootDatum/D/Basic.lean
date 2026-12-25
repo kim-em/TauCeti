@@ -9,81 +9,91 @@ public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 import TauCeti.Algebra.Group.Submonoid.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simply connected root datum of type `Dₙ`
+# The simply connected root datum of type $`D_n`
 
-This file constructs, uniformly in the rank `n ≥ 4`, the pinned integral root datum of type `Dₙ` on
-the character and cocharacter lattices `Fin n → ℤ`. The character lattice is written in the
-fundamental-weight basis and the cocharacter lattice in the simple-coroot basis, so the `i`-th
-simple root is the `i`-th row of the Bourbaki-numbered Cartan matrix `CartanMatrix.D n` and the
-`i`-th simple coroot is the `i`-th standard basis vector.
+This file constructs, uniformly in the rank $`n \ge 4`, the pinned integral root datum of type
+$`D_n` on the character and cocharacter lattices {forward_lean}`Fin n → ℤ`. The character lattice is
+written in the fundamental-weight basis and the cocharacter lattice in the simple-coroot basis, so
+the $`i`-th simple root is the $`i`-th row of the Bourbaki-numbered Cartan matrix
+{forward_lean}`CartanMatrix.D n` and the $`i`-th simple coroot is the $`i`-th standard basis vector.
 
 ## The coordinates
 
-Simple roots and coordinates alike are indexed from zero throughout: the simple root `αᵢ` is
-Bourbaki node `i + 1`, and `e_j` is the zero-based coordinate `j`, so what is called `α_{n-1}` here
-is Bourbaki's fork root `α_n`.
+Simple roots and coordinates alike are indexed from zero throughout: the simple root $`\alpha_i` is
+Bourbaki node $`i + 1`, and $`e_j` is the zero-based coordinate $`j`, so what is called
+$`\alpha_{n-1}` here is Bourbaki's fork root $`\alpha_n`.
 
-The classical model is `ℤ ^ n` with the dot product: the `2 * n * (n - 1)` roots are the vectors
-`±e_a ± e_b` with `a ≠ b`, which are exactly the integral vectors of squared length two, and the
-Bourbaki simple roots are `αᵢ = eᵢ - eᵢ₊₁` for `i + 1 < n` together with the fork root
-`α_{n-1} = e_{n-2} + e_{n-1}`. That model, its enumeration by `Fin (2 * n * (n - 1))` with the
-simple roots first, the expansion of every root in the simple roots, their linear independence and
-reflection in a root are all supplied by `TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic`
-and are consumed here rather than rebuilt.
+The classical model is $`\mathbb{Z}^n` with the dot product: the $`2 \cdot n \cdot (n - 1)` roots
+are the vectors $`\pm e_a \pm e_b` with $`a \ne b`, which are exactly the integral vectors of
+squared length two, and the Bourbaki simple roots are $`\alpha_i = e_i - e_{i+1}` for $`i + 1 < n`
+together with the fork root $`\alpha_{n-1} = e_{n-2} + e_{n-1}`. That model, its enumeration by
+{forward_lean}`Fin (2 * n * (n - 1))` with the simple roots first, the expansion of every root in
+the simple roots, their linear independence and reflection in a root are all supplied by
+{module}`TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic` and are consumed here rather than
+rebuilt.
 
-Type `Dₙ` is simply laced, so `α^∨ = α` under the dot product and both pinned lattices are images
-of the one classical model:
+Type $`D_n` is simply laced, so $`\alpha^\vee = \alpha` under the dot product and both pinned
+lattices are images of the one classical model:
 
-```text
+```
 typeDWeight x = (x ⬝ᵥ αⱼ)ⱼ,      typeDSimpleRootCoordinates x = the coefficients of x in the αᵢ.
 ```
 
-The first records a vector by its pairings against the simple coroots, the second by its
-coordinates in the simple coroots. Because the second family reconstructs the classical vector,
-the pinned pairing is the classical dot product, `typeDWeight_dotProduct_coordinates`, and every
-axiom of the datum reduces to a statement about `⬝ᵥ` on `ℤ ^ n`.
+The first records a vector by its pairings against the simple coroots, the second by its coordinates
+in the simple coroots. Because the second family reconstructs the classical vector, the pinned
+pairing is the classical dot product,
+{forward}`TauCeti.DynkinType.typeDWeight_dotProduct_coordinates`, and every axiom of the datum
+reduces to a statement about {lean}`(· ⬝ᵥ · : (Fin 2 → ℤ) → (Fin 2 → ℤ) → ℤ)` on $`\mathbb{Z}^n`.
 
-The roots are indexed by `Fin (2 * n * (n - 1))` through `TauCeti.DynkinType.typeDRootEquiv`, whose
-first `n` values are the simple roots in Bourbaki order. That index type is
-`Fin (DynkinType.D n).numRoots`, since `(DynkinType.D n).numRoots` is `2 * n * (n - 1)` by
-definition.
+The roots are indexed by {forward_lean}`Fin (2 * n * (n - 1))` through
+{name}`TauCeti.DynkinType.typeDRootEquiv`, whose first $`n` values are the simple roots in Bourbaki
+order. That index type is $`\operatorname{Fin}(\operatorname{numRoots}(D_n))`, with
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.NumberOfRoots")}`TauCeti.DynkinType.numRoots`,
+since $`\operatorname{numRoots}(D_n)` is $`2 \cdot n \cdot (n - 1)` by definition.
 
 Only the coroots are asked to span their lattice, and only that half is recorded, in
-`corootSpan_typeDSimplyConnectedRootDatum_eq_top`. The roots span the root lattice, which sits
-inside the weight lattice with index four (Bourbaki, Plate IV), so the datum is a `RootDatum`
-carrying no `RootPairing.IsRootSystem` instance. That asymmetry is what "simply connected" means
-here.
+{forward (full := TauCeti.DynkinType.corootSpan_typeDSimplyConnectedRootDatum_eq_top)}`corootSpan_typeDSimplyConnectedRootDatum_eq_top`.
+The roots span the root lattice, which sits inside the weight lattice with index four (Bourbaki,
+Plate IV), so the datum is a {name}`RootDatum` carrying no {name}`RootPairing.IsRootSystem`
+instance. That asymmetry is what "simply connected" means here.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.typeDSimplyConnectedRootDatum`: the pinned root datum of type `Dₙ`.
-* `TauCeti.DynkinType.typeDSimplyConnectedBase`: the base formed by the first `n` root indices.
+* {forward}`TauCeti.DynkinType.typeDSimplyConnectedRootDatum`: the pinned root datum of type $`D_n`.
+* {forward}`TauCeti.DynkinType.typeDSimplyConnectedBase`: the base formed by the first $`n` root
+  indices.
 
 ## Main results
 
-* `TauCeti.DynkinType.root_typeDSimpleIndex` and `TauCeti.DynkinType.coroot_typeDSimpleIndex`: the
-  `i`-th simple root is the `i`-th row of `CartanMatrix.D n` and the `i`-th simple coroot is
-  `Pi.single i 1`, which is what pins the two lattices as the weight and coroot lattices.
-* `TauCeti.DynkinType.toLinearMap_typeDSimplyConnectedRootDatum` and
-  `TauCeti.DynkinType.toLinearMap_typeDSimplyConnectedRootDatum_single_single`: the pinned pairing
-  is the classical dot product, and the standard basis of the character lattice is the family of
-  fundamental weights.
-* `TauCeti.DynkinType.hasCartanType_typeDSimplyConnectedRootDatum`: the pinned base has Cartan type
-  `D n`.
-* `TauCeti.DynkinType.corootSpan_typeDSimplyConnectedRootDatum_eq_top`: the coroots span the
-  cocharacter lattice, the simply connected condition.
+* {forward}`TauCeti.DynkinType.root_typeDSimpleIndex` and
+  {forward}`TauCeti.DynkinType.coroot_typeDSimpleIndex`: the $`i`-th simple root is the $`i`-th row
+  of {forward_lean}`CartanMatrix.D n` and the $`i`-th simple coroot is
+  {forward_lean}`(Pi.single i 1 : Fin n → ℤ)`, which is what pins the two lattices as the weight and
+  coroot lattices.
+* {forward}`TauCeti.DynkinType.toLinearMap_typeDSimplyConnectedRootDatum` and
+  {forward}`TauCeti.DynkinType.toLinearMap_typeDSimplyConnectedRootDatum_single_single`: the pinned
+  pairing is the classical dot product, and the standard basis of the character lattice is the
+  family of fundamental weights.
+* {forward}`TauCeti.DynkinType.hasCartanType_typeDSimplyConnectedRootDatum`: the pinned base has
+  Cartan type {forward_lean (ns := TauCeti.DynkinType)}`D n`.
+* {forward}`TauCeti.DynkinType.corootSpan_typeDSimplyConnectedRootDatum_eq_top`: the coroots span
+  the cocharacter lattice, the simply connected condition.
 
 ## References
 
 The coordinates and the node numbering follow Bourbaki, *Lie Groups and Lie Algebras, Chapters
-4--6*, Plate IV, and Humphreys, *Introduction to Lie Algebras and Representation Theory*, section
+4--6*, Plate IV, and Humphreys, _Introduction to Lie Algebras and Representation Theory_, section
 12.1. The layout of the file follows its sibling
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic` (#2594), whose type-agnostic
-scaffolding — the perfect pairing, the pinned support, the Cartan-type criterion and the coroot
-span — now lives in `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic` and is shared
-with this file.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic` (#2594), whose
+type-agnostic scaffolding — the perfect pairing, the pinned support, the Cartan-type criterion and
+the coroot span — now lives in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic` and is shared with this
+file.
 -/
 
 public section
@@ -109,7 +119,7 @@ private lemma sum_smul_typeDSimpleRoot_eq_zero (hn : 4 ≤ n) {c : Fin n → ℤ
 
 /-! ## The two pinned coordinate families -/
 
-/-- The character-lattice coordinates of a classical vector of type `Dₙ`: its pairings against the
+/-- The character-lattice coordinates of a classical vector of type $`D_n`: its pairings against the
 Bourbaki-numbered simple coroots, which for a simply laced type are the simple roots. Reading the
 simple roots as the rows of a matrix exhibits this as a linear map. -/
 private def typeDWeight (n : ℕ) (hn : 4 ≤ n) : (Fin n → ℤ) →ₗ[ℤ] Fin n → ℤ :=
@@ -120,7 +130,7 @@ private lemma typeDWeight_apply (hn : 4 ≤ n) (x : Fin n → ℤ) (j : Fin n) :
   rw [typeDWeight, Matrix.mulVecLin_apply]
   exact dotProduct_comm _ _
 
-/-- **The pinned pairing is the classical dot product.** Pairing the weight coordinates of a vector
+/-- *The pinned pairing is the classical dot product.* Pairing the weight coordinates of a vector
 against the coefficients of an integral vector of even coordinate sum, such as a root, evaluates
 the first vector on the second, because the coefficients reconstruct it. -/
 private lemma typeDWeight_dotProduct_coordinates (hn : 4 ≤ n) (x : Fin n → ℤ) {y : Fin n → ℤ}
@@ -169,7 +179,7 @@ private lemma typeDWeight_typeDRootReflection (hn : 4 ≤ n) (u v : TypeDRoot n)
       typeDWeight n hn v.val - (v.val ⬝ᵥ u.val) • typeDWeight n hn u.val := by
   rw [typeDRootReflection_val, map_sub, map_smul]
 
-/-- Reflection in the root indexed by `k`, transported to the enumeration of the roots. -/
+/-- Reflection in the root indexed by {lean}`k`, transported to the enumeration of the roots. -/
 private noncomputable def typeDReflectionPerm (n : ℕ) (hn : 4 ≤ n)
     (k : Fin (2 * n * (n - 1))) : Fin (2 * n * (n - 1)) ≃ Fin (2 * n * (n - 1)) :=
   ((typeDRootEquiv n hn).trans (typeDRootReflectionEquiv (typeDRootEquiv n hn k))).trans
@@ -202,12 +212,12 @@ private lemma typeDReflectionPerm_coroot (hn : 4 ≤ n) (k l : Fin (2 * n * (n -
 
 /-! ## The pinned root datum -/
 
-/-- The pinned simply connected root datum of type `Dₙ`, for `n ≥ 4`.
+/-- The pinned simply connected root datum of type $`D_n`, for $`n \ge 4`.
 
-Both lattices are `Fin n → ℤ`: the character lattice in the fundamental-weight basis and the
-cocharacter lattice in the simple-coroot basis. The `2 * n * (n - 1)` roots are the classical
-`±e_a ± e_b` with `a ≠ b`, enumerated with the simple roots first; see
-`TauCeti.DynkinType.root_typeDSimpleIndex`. -/
+Both lattices are {lean}`Fin n → ℤ`: the character lattice in the fundamental-weight basis and the
+cocharacter lattice in the simple-coroot basis. The $`2 \cdot n \cdot (n - 1)` roots are the
+classical $`\pm e_a \pm e_b` with $`a \ne b`, enumerated with the simple roots first; see
+{forward}`TauCeti.DynkinType.root_typeDSimpleIndex`. -/
 noncomputable def typeDSimplyConnectedRootDatum (n : ℕ) (hn : 4 ≤ n) :
     RootDatum (Fin (2 * n * (n - 1))) (Fin n → ℤ) (Fin n → ℤ) where
   toLinearMap := dotProductBilin ℤ ℤ
@@ -237,48 +247,50 @@ private lemma coroot_eq_typeDSimpleRootCoordinates (hn : 4 ≤ n) (k : Fin (2 * 
       typeDSimpleRootCoordinates n (by omega) (typeDRootEquiv n hn k) :=
   rfl
 
-/-- **The pinned pairing is the classical dot product**, in both the fundamental-weight and the
+/-- *The pinned pairing is the classical dot product*, in both the fundamental-weight and the
 simple-coroot coordinates. -/
 theorem toLinearMap_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) (x y : Fin n → ℤ) :
     (typeDSimplyConnectedRootDatum n hn).toLinearMap x y = x ⬝ᵥ y := by
   rw [toLinearMap_eq_dotProductBilin]
   rfl
 
-/-- **The standard basis of the character lattice is the family of fundamental weights.** By
-`TauCeti.DynkinType.coroot_typeDSimpleIndex` the `j`-th simple coroot is `Pi.single j 1`, so this
-says `⟨ωᵢ, αⱼ^∨⟩ = δᵢⱼ`. -/
+/-- *The standard basis of the character lattice is the family of fundamental weights.* By
+{forward}`TauCeti.DynkinType.coroot_typeDSimpleIndex` the {lean}`j`-th simple coroot is
+{lean}`(Pi.single j 1 : Fin n → ℤ)`, so this says
+$`\langle \omega_i, \alpha_j^\vee \rangle = \delta_{ij}`. -/
 @[simp] theorem toLinearMap_typeDSimplyConnectedRootDatum_single_single (hn : 4 ≤ n)
     (i j : Fin n) :
     (typeDSimplyConnectedRootDatum n hn).toLinearMap (Pi.single i 1) (Pi.single j 1) =
       if i = j then 1 else 0 := by
   rw [toLinearMap_typeDSimplyConnectedRootDatum, single_dotProduct, one_mul, Pi.single_apply]
 
-/-- The `k`-th root of the pinned datum, in the fundamental-weight basis: its `j`-th coordinate is
-the pairing of the `k`-th classical root with the `j`-th simple root. -/
+/-- The {lean}`k`-th root of the pinned datum, in the fundamental-weight basis: its {lean}`j`-th
+coordinate is the pairing of the {lean}`k`-th classical root with the {lean}`j`-th simple root. -/
 theorem root_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) (k : Fin (2 * n * (n - 1))) (j : Fin n) :
     (typeDSimplyConnectedRootDatum n hn).root k j =
       (typeDRootEquiv n hn k).val ⬝ᵥ typeDSimpleRoot n (by omega) j := by
   rw [root_eq_typeDWeight, typeDWeight_apply]
 
-/-- The `k`-th coroot of the pinned datum, in the simple-coroot basis: type `Dₙ` is simply laced,
-so it is the family of coefficients of the `k`-th classical root in the simple roots. -/
+/-- The {lean}`k`-th coroot of the pinned datum, in the simple-coroot basis: type $`D_n` is simply
+laced, so it is the family of coefficients of the {lean}`k`-th classical root in the simple roots.
+-/
 theorem coroot_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) (k : Fin (2 * n * (n - 1))) :
     (typeDSimplyConnectedRootDatum n hn).coroot k =
       typeDSimpleRootCoordinates n (by omega) (typeDRootEquiv n hn k) :=
   coroot_eq_typeDSimpleRootCoordinates hn k
 
-/-- Pairing the `k`-th root of the pinned datum with the simple-root coordinates of an integral
-vector `y` of even coordinate sum gives the classical pairing of the `k`-th classical root with
-`y`. For `y` a root this is the pinned root--coroot pairing. -/
+/-- Pairing the {lean}`k`-th root of the pinned datum with the simple-root coordinates of an
+integral vector {lean}`y` of even coordinate sum gives the classical pairing of the {lean}`k`-th
+classical root with {lean}`y`. For {lean}`y` a root this is the pinned root--coroot pairing. -/
 theorem root_dotProduct_typeDSimpleRootCoordinates (hn : 4 ≤ n) (k : Fin (2 * n * (n - 1)))
     {y : Fin n → ℤ} (hy : Even (∑ a, y a)) :
     (typeDSimplyConnectedRootDatum n hn).root k ⬝ᵥ typeDSimpleRootCoordinates n (by omega) y =
       (typeDRootEquiv n hn k).val ⬝ᵥ y := by
   rw [root_eq_typeDWeight, typeDWeight_dotProduct_coordinates hn _ hy]
 
-/-- The reflection of the pinned datum in the `k`-th root permutes the root indices as the
-classical reflection `TauCeti.DynkinType.typeDRootReflection` in the `k`-th classical root permutes
-the classical roots. -/
+/-- The reflection of the pinned datum in the {lean}`k`-th root permutes the root indices as the
+classical reflection {name}`TauCeti.DynkinType.typeDRootReflection` in the {lean}`k`-th classical
+root permutes the classical roots. -/
 @[simp] theorem typeDRootEquiv_reflectionPerm (hn : 4 ≤ n) (k l : Fin (2 * n * (n - 1))) :
     typeDRootEquiv n hn ((typeDSimplyConnectedRootDatum n hn).reflectionPerm k l) =
       typeDRootReflection (typeDRootEquiv n hn k) (typeDRootEquiv n hn l) :=
@@ -291,7 +303,7 @@ private lemma pairing_typeDSimplyConnectedRootDatum (hn : 4 ≤ n)
         (typeDSimplyConnectedRootDatum n hn).coroot l :=
   rfl
 
-/-- The root--coroot pairing of the pinned type `D` datum is symmetric. -/
+/-- The root--coroot pairing of the pinned type {name}`D` datum is symmetric. -/
 theorem pairing_typeDSimplyConnectedRootDatum_comm (hn : 4 ≤ n)
     (k l : Fin (2 * n * (n - 1))) :
     (typeDSimplyConnectedRootDatum n hn).pairing k l =
@@ -302,9 +314,9 @@ theorem pairing_typeDSimplyConnectedRootDatum_comm (hn : 4 ≤ n)
       (even_sum_typeDRoot _), typeDWeight_dotProduct_coordinates hn _ (even_sum_typeDRoot _),
     dotProduct_comm]
 
-/-- **The simple roots are the rows of the Cartan matrix.** In the fundamental-weight basis the
-`i`-th simple root of the pinned type `Dₙ` datum is the `i`-th row of `CartanMatrix.D n`, which is
-what pins the character lattice as the weight lattice. -/
+/-- *The simple roots are the rows of the Cartan matrix.* In the fundamental-weight basis the
+{lean}`i`-th simple root of the pinned type $`D_n` datum is the {lean}`i`-th row of
+{lean}`CartanMatrix.D n`, which is what pins the character lattice as the weight lattice. -/
 @[simp] theorem root_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     (typeDSimplyConnectedRootDatum n hn).root (typeDSimpleIndex n hn i) =
       fun k => CartanMatrix.D n i k := by
@@ -312,7 +324,7 @@ what pins the character lattice as the weight lattice. -/
   rw [root_typeDSimplyConnectedRootDatum, typeDRootEquiv_apply_typeDSimpleIndex]
   exact typeDSimpleRoot_dotProduct_typeDSimpleRoot (by omega) i k
 
-/-- **The simple coroots are the standard basis.** This is what pins the cocharacter lattice as the
+/-- *The simple coroots are the standard basis.* This is what pins the cocharacter lattice as the
 coroot lattice, so that the datum is the simply connected one. -/
 @[simp] theorem coroot_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     (typeDSimplyConnectedRootDatum n hn).coroot (typeDSimpleIndex n hn i) = Pi.single i 1 := by
@@ -329,7 +341,7 @@ Bourbaki-numbered Cartan matrix. -/
 
 /-! ## The pinned base -/
 
-/-- The support of the pinned base of type `Dₙ`: the first `n` root indices. -/
+/-- The support of the pinned base of type $`D_n`: the first {lean}`n` root indices. -/
 private abbrev typeDSimpleSupport (n : ℕ) (hn : 4 ≤ n) : Finset (Fin (2 * n * (n - 1))) :=
   simpleSupport (typeDSimpleIndex_injective hn)
 
@@ -392,8 +404,8 @@ private lemma linearIndependent_coroot_typeDSimpleIndex (hn : 4 ≤ n) :
       (typeDSimplyConnectedRootDatum n hn).coroot (typeDSimpleIndex n hn i) := by
   simpa only [coroot_typeDSimpleIndex] using Pi.linearIndependent_single_one (Fin n) ℤ
 
-/-- The Bourbaki-numbered base of the pinned simply connected root datum of type `Dₙ`. Its support
-is the set of the first `n` root indices, carrying the simple roots in Bourbaki order. -/
+/-- The Bourbaki-numbered base of the pinned simply connected root datum of type $`D_n`. Its support
+is the set of the first {lean}`n` root indices, carrying the simple roots in Bourbaki order. -/
 noncomputable def typeDSimplyConnectedBase (n : ℕ) (hn : 4 ≤ n) :
     (typeDSimplyConnectedRootDatum n hn).Base where
   support := typeDSimpleSupport n hn
@@ -410,7 +422,7 @@ noncomputable def typeDSimplyConnectedBase (n : ℕ) (hn : 4 ≤ n) :
     exact sum_smul_mem_or_neg_mem_closure _ _
       (typeDSimpleRootCoordinates_nonneg_or_nonpos (by omega) (typeDRootEquiv n hn k))
 
-/-- Membership in the pinned base support is exactly membership among the first `n` root
+/-- Membership in the pinned base support is exactly membership among the first {lean}`n` root
 indices. -/
 @[simp] theorem mem_typeDSimplyConnectedBase_support (hn : 4 ≤ n)
     {k : Fin (2 * n * (n - 1))} :
@@ -457,7 +469,7 @@ private lemma sum_typeDSimpleSupport {α : Type*} [AddCommMonoid α] (hn : 4 ≤
 
 /-! ## Positive roots in the pinned coordinates -/
 
-/-- Positive roots of the pinned type `Dₙ` datum are exactly those whose classical simple-root
+/-- Positive roots of the pinned type $`D_n` datum are exactly those whose classical simple-root
 coordinates are nonnegative. This sign criterion is the orientation input for the compatible
 Borel and its positive nilradical; it does not itself construct that nilradical.
 -/
@@ -503,14 +515,15 @@ theorem mem_posRoots_typeDSimplyConnectedBase_iff_nonneg (hn : 4 ≤ n)
       (typeDSimplyConnectedBase n hn).height_eq_sum hroot, hcoeff]
     exact Finset.sum_nonneg fun i _ => hnonneg i
 
-/-- **The pinned datum of type `Dₙ` has Cartan type `D n`.** Its Bourbaki-numbered base realizes
-the standard Cartan matrix `CartanMatrix.D n`, with the node numbering of `TauCeti.DynkinType`. -/
+/-- *The pinned datum of type $`D_n` has Cartan type {lean}`D n`.* Its Bourbaki-numbered base
+realizes the standard Cartan matrix {lean}`CartanMatrix.D n`, with the node numbering of
+{name}`TauCeti.DynkinType`. -/
 theorem hasCartanType_typeDSimplyConnectedRootDatum (n : ℕ) (hn : 4 ≤ n) :
     HasCartanType (typeDSimplyConnectedRootDatum n hn) (typeDSimplyConnectedBase n hn) (.D n) :=
   hasCartanType_of_pairing_eq (typeDSimpleIndex_injective (n := n) hn) rfl fun i j =>
     (pairing_typeDSimpleIndex hn i j).trans (by simp)
 
-/-- **The coroots of the pinned type `Dₙ` datum span the cocharacter lattice.** This is the simply
+/-- *The coroots of the pinned type $`D_n` datum span the cocharacter lattice.* This is the simply
 connected lattice condition required by the pinned Chevalley--Demazure construction. Its
 counterpart for the roots is deliberately absent: they span the root lattice, which sits inside the
 weight lattice with index four (Bourbaki, Plate IV). -/

@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.SpecialMap
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Weyl transport and the special F₄ root permutation
 
@@ -18,8 +20,8 @@ isogeny is applied to a Weyl-transported root subgroup.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of Linear Algebraic Groups*, §11.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* R. Steinberg, _Endomorphisms of Linear Algebraic Groups_, §11.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section

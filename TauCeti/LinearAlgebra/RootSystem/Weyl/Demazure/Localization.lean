@@ -9,62 +9,72 @@ public import Mathlib.Algebra.BigOperators.Field
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Subword
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point formula for products of Demazure operators
 
-Let `P` be a root datum with weight lattice `M`, let `Dᵢ` be the integral Demazure operator of the
-root `αᵢ` on `ℤ[M]` (`RootPairing.demazureOperator`), and let `ω = i₁ ⋯ iᵣ` be any word in the
-indices of the roots, reduced or not. This file proves the **fixed-point formula**
+Let $`P` be a root datum with weight lattice $`M`, let $`D_i` be the integral Demazure operator of
+the root $`\alpha_i` on $`\mathbb{Z}[M]` ({name}`RootPairing.demazureOperator`), and let
+$`\omega = i_1 \cdots i_r` be any word in the indices of the roots, reduced or not. This file proves
+the *fixed-point formula*
 
-`D_{i₁} ⋯ D_{iᵣ}(e^λ) = ∑_{ε ∈ {0,1}^r} e^{w_r λ} / ∏_{j=1}^r (1 - e^{-β_j})`,
+$`D_{i_1} \cdots D_{i_r}(e^{\lambda}) = \sum_{\varepsilon \in \{0,1\}^r} e^{w_r \lambda} / \prod_{j=1}^r (1 - e^{-\beta_j})`,
 
-where for each `ε` we write `w_j = s_{i₁}^{ε₁} ⋯ s_{iⱼ}^{εⱼ}` and
-`β_j = (-1)^{ε_j} w_{j-1} αᵢⱼ = w_j αᵢⱼ`. Geometrically, the `2^r` choices `ε` index the fixed
-points of the maximal torus on the Bott–Samelson variety of the word, `β_1, …, β_r` are the
-weights of the torus on the tangent space there, and `e^{w_r λ}` is its weight on the fibre of the
-pulled-back line bundle `L_λ`. The right-hand side is then the Atiyah–Bott localization of the
-torus-equivariant Euler characteristic of that line bundle, and the formula says that this a priori
-rational expression is the element `D_{i₁} ⋯ D_{iᵣ}(e^λ)` of the group algebra.
+where for each $`\varepsilon` we write
+$`w_j = s_{i_1}^{\varepsilon_1} \cdots s_{i_j}^{\varepsilon_j}` and
+$`\beta_j = (-1)^{\varepsilon_j} w_{j-1} \alpha_{ij} = w_j \alpha_{ij}`. Geometrically, the $`2^r`
+choices $`\varepsilon` index the fixed points of the maximal torus on the Bott–Samelson variety of
+the word, $`\beta_1, \ldots, \beta_r` are the weights of the torus on the tangent space there, and
+$`e^{w_r \lambda}` is its weight on the fibre of the pulled-back line bundle $`L_{\lambda}`. The
+right-hand side is then the Atiyah–Bott localization of the torus-equivariant Euler characteristic
+of that line bundle, and the formula says that this a priori rational expression is the element
+$`D_{i_1} \cdots D_{i_r}(e^{\lambda})` of the group algebra.
 
-Both sides are read after a ring homomorphism `φ : ℤ[M] →+* F` into a field under which every
-denominator `1 - e^{-β_j}` survives; for instance `φ` may be the inclusion of `ℤ[M]` into its field
-of fractions when `ℤ[M]` is a domain (as it is for a lattice `M`), or the evaluation of the
-exponentials at a regular point of a torus. The formula
-holds for every element `f` of `ℤ[M]` in place of `e^λ`, with `w_r f` in place of `e^{w_r λ}`.
+Both sides are read after a ring homomorphism $`\varphi` from $`\mathbb{Z}[M]` to $`F` into a field
+under which every denominator $`1 - e^{-\beta_j}` survives; for instance $`\varphi` may be the
+inclusion of $`\mathbb{Z}[M]` into its field of fractions when $`\mathbb{Z}[M]` is a domain (as it
+is for a lattice $`M`), or the evaluation of the exponentials at a regular point of a torus. The
+formula holds for every element $`f` of $`\mathbb{Z}[M]` in place of $`e^{\lambda}`, with $`w_r f`
+in place of $`e^{w_r \lambda}`.
 
 ## The argument
 
-For one root it is the localization identity `(1 - e^{-α}) Dᵢ(g) = g - e^{-α} sᵢ(g)` of
-`TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic`, rewritten with
-`-e^{-α} / (1 - e^{-α}) = 1 / (1 - e^{α})` as the two-point sum
-`Dᵢ(g) = g / (1 - e^{-α}) + sᵢ(g) / (1 - e^{α})`
-(`RootPairing.map_demazureOperator_eq_add_div`). For a longer word `i :: ω` apply this to
-`g = D_ω(f)`, and expand both `φ(g)` and `φ(sᵢ g)` by induction, the latter for the homomorphism
-`φ ∘ sᵢ`. The terms with `ε₁ = 0` come from `φ(g)` and those with `ε₁ = 1` from `φ(sᵢ g)`: moving
-`sᵢ` inside multiplies every later `w_j` on the left by `sᵢ`, and so applies `sᵢ` to every later
-weight `β_j`.
+For one root it is the localization identity $`(1 - e^{-\alpha}) D_i(g) = g - e^{-\alpha} s_i(g)` of
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.Basic`, rewritten with
+$`-e^{-\alpha} / (1 - e^{-\alpha}) = 1 / (1 - e^{\alpha})` as the two-point sum
+$`D_i(g) = g / (1 - e^{-\alpha}) + s_i(g) / (1 - e^{\alpha})`
+({forward}`RootPairing.map_demazureOperator_eq_add_div`). For a longer word $`i :: \omega` apply
+this to $`g = D_{\omega}(f)`, and expand both $`\varphi(g)` and $`\varphi(s_i g)` by induction, the
+latter for the homomorphism $`\varphi \circ s_i`. The terms with $`\varepsilon_1 = 0` come from
+$`\varphi(g)` and those with $`\varepsilon_1 = 1` from $`\varphi(s_i g)`: moving $`s_i` inside
+multiplies every later $`w_j` on the left by $`s_i`, and so applies $`s_i` to every later weight
+$`\beta_j`.
 
-The subword data `w_j` (`RootPairing.subwordPrefixProd`, `RootPairing.subwordProd`) and `β_j`
-(`RootPairing.subwordRoot`) are defined in `TauCeti.LinearAlgebra.RootSystem.Weyl.Subword`, and the
-reindexing step uses `RootPairing.mapDomainRingEquiv_reflection_mapDomain_smul` of
-`TauCeti.LinearAlgebra.RootSystem.Weyl.GroupAlgebra`.
+The subword data $`w_j` ({name}`RootPairing.subwordPrefixProd`, {name}`RootPairing.subwordProd`) and
+$`\beta_j` ({name}`RootPairing.subwordRoot`) are defined in
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.Subword`, and the reindexing step uses
+{name}`RootPairing.mapDomainRingEquiv_reflection_mapDomain_smul` of
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.GroupAlgebra`.
 
 ## Main results
 
-* `RootPairing.map_demazureOperator_eq_add_div`: the fixed-point formula for a single Demazure
-  operator.
-* `RootPairing.map_prod_map_demazureOperator_apply_eq_sum_div`: **the fixed-point formula** for the
-  product of the Demazure operators along any word, applied to any element of `ℤ[M]`, and
-  `RootPairing.map_prod_map_demazureOperator_single_eq_sum_div`: its form on a weight `e^λ`.
+* {forward}`RootPairing.map_demazureOperator_eq_add_div`: the fixed-point formula for a single
+  Demazure operator.
+* {forward}`RootPairing.map_prod_map_demazureOperator_apply_eq_sum_div`: *the fixed-point formula*
+  for the product of the Demazure operators along any word, applied to any element of
+  $`\mathbb{Z}[M]`, and {forward}`RootPairing.map_prod_map_demazureOperator_single_eq_sum_div`: its
+  form on a weight $`e^{\lambda}`.
 
 ## References
 
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Ann. Sci. École
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Ann. Sci. École
   Norm. Sup. (4) 7 (1974), §2.
 * M. F. Atiyah, R. Bott, *A Lefschetz fixed point formula for elliptic complexes. II.
   Applications*, Ann. of Math. 88 (1968), 451–491.
-* S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Progress in
+* S. Kumar, _Kac–Moody Groups, their Flag Varieties and Representation Theory_, Progress in
   Mathematics 204, Birkhäuser (2002), §8.1.
 -/
 
@@ -83,15 +93,15 @@ variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] {P : RootPairing ι 
   {F : Type*} [Field F]
 
 variable (P) in
-/-- **The fixed-point formula for one Demazure operator**: for a ring homomorphism
-`φ : ℤ[M] →+* F` into a field under which `1 - e^{-αᵢ}` does not vanish (and hence neither does
-`1 - e^{αᵢ}`, as `e^{αᵢ}` is the inverse of `e^{-αᵢ}`),
+/-- *The fixed-point formula for one Demazure operator*: for a ring homomorphism $`\varphi` from
+$`\mathbb{Z}[M]` to $`F` into a field under which $`1 - e^{-\alpha_i}` does not vanish (and hence
+neither does $`1 - e^{\alpha_i}`, as $`e^{\alpha_i}` is the inverse of $`e^{-\alpha_i}`),
 
-`φ(Dᵢ g) = φ(g) / (1 - φ(e^{-αᵢ})) + φ(sᵢ g) / (1 - φ(e^{αᵢ}))`.
+$`\varphi(D_i g) = \varphi(g) / (1 - \varphi(e^{-\alpha_i})) + \varphi(s_i g) / (1 - \varphi(e^{\alpha_i}))`.
 
-On `g = e^x` the right-hand side is the Atiyah–Bott two-fixed-point sum for the
-degree-`⟨x, αᵢ^∨⟩` line bundle on the projective line; this result is the algebraic identity
-only. -/
+On $`g = e^x` the right-hand side is the Atiyah–Bott two-fixed-point sum for the
+degree-$`\langle x, \alpha_i^\vee \rangle` line bundle on the projective line; this result is the
+algebraic identity only. -/
 theorem map_demazureOperator_eq_add_div (φ : AddMonoidAlgebra ℤ M →+* F) (i : ι)
     (h : 1 - φ (single (-P.root i) 1) ≠ 0) (g : AddMonoidAlgebra ℤ M) :
     φ (P.demazureOperator i g) =
@@ -109,14 +119,16 @@ theorem map_demazureOperator_eq_add_div (φ : AddMonoidAlgebra ℤ M →+* F) (i
   linear_combination (1 - φ (single (P.root i) 1)) * hloc +
     φ (mapDomainRingEquiv ℤ (P.reflection i).toAddEquiv g) * hunit
 
-/-- **The fixed-point formula for a product of Demazure operators.** Let `ω = i₁ ⋯ iᵣ` be any
-word, and let `φ : ℤ[M] →+* F` be a ring homomorphism into a field under which no denominator
-`1 - e^{-β_j}` vanishes, `β_j` being the roots `RootPairing.subwordRoot ω ε j` of the subwords
-`ε ∈ {0,1}^r`. Then for every `f ∈ ℤ[M]`,
+/-- *The fixed-point formula for a product of Demazure operators.* Let $`\omega = i_1 \cdots i_r` be
+any word, and let $`\varphi` from $`\mathbb{Z}[M]` to $`F` be a ring homomorphism into a field under
+which no denominator $`1 - e^{-\beta_j}` vanishes, $`\beta_j` being the roots
+{name}`RootPairing.subwordRoot` applied to {lean}`ω`, ε and j of the subwords
+$`\varepsilon \in \{0,1\}^r`. Then for every $`f \in \mathbb{Z}[M]`,
 
-`φ(D_{i₁} ⋯ D_{iᵣ} f) = ∑_{ε ∈ {0,1}^r} φ(w_r f) / ∏_{j} (1 - φ(e^{-β_j}))`,
+$`\varphi(D_{i_1} \cdots D_{i_r} f) = \sum_{\varepsilon \in \{0,1\}^r} \varphi(w_r f) / \prod_{j} (1 - \varphi(e^{-\beta_j}))`,
 
-where `w_r = s_{i₁}^{ε₁} ⋯ s_{iᵣ}^{εᵣ}` is `RootPairing.subwordProd ω ε`. -/
+where $`w_r = s_{i_1}^{\varepsilon_1} \cdots s_{i_r}^{\varepsilon_r}` is
+{name}`RootPairing.subwordProd` applied to {lean}`ω` and ε. -/
 theorem map_prod_map_demazureOperator_apply_eq_sum_div (φ : AddMonoidAlgebra ℤ M →+* F) (ω : List ι)
     (hφ : ∀ ε k, 1 - φ (single (-P.subwordRoot ω ε k) 1) ≠ 0) (f : AddMonoidAlgebra ℤ M) :
     φ ((ω.map P.demazureOperator).prod f) =
@@ -157,14 +169,15 @@ theorem map_prod_map_demazureOperator_apply_eq_sum_div (φ : AddMonoidAlgebra �
       rw [mul_comm]
     · rw [mul_comm]
 
-/-- **The fixed-point formula on a weight**: for any word `ω = i₁ ⋯ iᵣ` and any weight `λ`,
+/-- *The fixed-point formula on a weight*: for any word $`\omega = i_1 \cdots i_r` and any weight
+$`\lambda`,
 
-`φ(D_{i₁} ⋯ D_{iᵣ}(e^λ)) = ∑_{ε ∈ {0,1}^r} φ(e^{w_r λ}) / ∏_{j} (1 - φ(e^{-β_j}))`,
+$`\varphi(D_{i_1} \cdots D_{i_r}(e^{\lambda})) = \sum_{\varepsilon \in \{0,1\}^r} \varphi(e^{w_r \lambda}) / \prod_{j} (1 - \varphi(e^{-\beta_j}))`,
 
-whenever no denominator vanishes under `φ`. The right-hand side is the Atiyah–Bott localization
-sum, the expected fixed-point contributions of the pullback of `L_λ` to the Bott–Samelson variety
-of `ω`; identifying it with the torus-equivariant Euler characteristic is not part of this
-result. -/
+whenever no denominator vanishes under {lean}`φ`. The right-hand side is the Atiyah–Bott
+localization sum, the expected fixed-point contributions of the pullback of $`L_{\lambda}` to the
+Bott–Samelson variety of {lean}`ω`; identifying it with the torus-equivariant Euler characteristic
+is not part of this result. -/
 theorem map_prod_map_demazureOperator_single_eq_sum_div (φ : AddMonoidAlgebra ℤ M →+* F)
     (ω : List ι) (hφ : ∀ ε k, 1 - φ (single (-P.subwordRoot ω ε k) 1) ≠ 0) (lam : M) :
     φ ((ω.map P.demazureOperator).prod (single lam 1)) =

@@ -11,38 +11,45 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal families and orthogonal complements
 
-An indexed family `v` is orthogonal for a sesquilinear map `B` when `B (v i) (v j) = 0` for
-`i ≠ j`. Rescaling each member of the family by a scalar keeps it orthogonal; in particular
-rescaling the members of a basis by units, as in `Module.Basis.unitsSMul`, gives an orthogonal
-basis. The Gram matrix of `B` in an orthogonal basis `b` is the diagonal matrix of the values
-`B (b i) (b i)`.
+An indexed family $`v` is orthogonal for a sesquilinear map $`B` when $`B(v(i), v(j)) = 0` for
+$`i \ne j`. Rescaling each member of the family by a scalar keeps it orthogonal; in particular
+rescaling the members of a basis by units, as in {name}`Module.Basis.unitsSMul`, gives an orthogonal
+basis. The Gram matrix of $`B` in an orthogonal basis $`b` is the diagonal matrix of the values
+$`B(b(i), b(i))`.
 
-The orthogonal complement `Submodule.orthogonalBilin B S` has a chirality: it consists of the
-`y` with `B x y = 0` for all `x ∈ S`. For a reflexive form, such as a hermitian or an
-alternating one, exchanging the two arguments of `B` does not change it. The orthogonal complement
-of the range of a linear map `f` consists of the `y` with `B (f a) y = 0` for all `a`.
+The orthogonal complement {name}`Submodule.orthogonalBilin` of $`S` for $`B` has a chirality: it
+consists of the $`y` with $`B(x, y) = 0` for all $`x \in S`. For a reflexive form, such as a
+hermitian or an alternating one, exchanging the two arguments of $`B` does not change it. The
+orthogonal complement of the range of a linear map $`f` consists of the $`y` with $`B(f(a), y) = 0`
+for all $`a`.
 
 ## Main results
 
-* `LinearMap.IsOrthoᵢ.smul`: rescaling the members of an orthogonal family keeps it orthogonal.
-* `LinearMap.IsOrthoᵢ.unitsSMul`: rescaling an orthogonal basis by units keeps it orthogonal.
-* `LinearMap.IsOrthoᵢ.toMatrix₂_eq_diagonal`: the Gram matrix in an orthogonal basis is diagonal.
-* `LinearMap.IsRefl.orthogonalBilin_flip`: for a reflexive form `B`, the orthogonal complements
-  for `B` and for `B.flip` agree.
-* `Submodule.orthogonalBilin_inf_orthogonalBilin_flip`: for finite-dimensional `X`,
-  the right orthogonal of `S ∩ ᗮX` is `Sᗮ + X`.
-* `Submodule.mem_orthogonalBilin_range`: membership in the orthogonal complement of the range of
-  a linear map.
-* `Submodule.orthogonalBilin_compr₂_of_injective`: composing a pairing with an injective
+* {forward}`LinearMap.IsOrthoᵢ.smul`: rescaling the members of an orthogonal family keeps it
+  orthogonal.
+* {forward}`LinearMap.IsOrthoᵢ.unitsSMul`: rescaling an orthogonal basis by units keeps it
+  orthogonal.
+* {forward}`LinearMap.IsOrthoᵢ.toMatrix₂_eq_diagonal`: the Gram matrix in an orthogonal basis is
+  diagonal.
+* {forward}`LinearMap.IsRefl.orthogonalBilin_flip`: for a reflexive form $`B`, the orthogonal
+  complements for $`B` and for the flip {name}`LinearMap.flip` of $`B` agree.
+* {forward}`Submodule.orthogonalBilin_inf_orthogonalBilin_flip`: for finite-dimensional $`X`,
+  the right orthogonal of $`S \cap {}^{\perp}X` is $`S^{\perp} + X`.
+* {forward}`Submodule.mem_orthogonalBilin_range`: membership in the orthogonal complement of the
+  range of a linear map.
+* {forward}`Submodule.orthogonalBilin_compr₂_of_injective`: composing a pairing with an injective
   linear map preserves orthogonal complements.
-* `Submodule.map_comap_orthogonalBilin_of_isometry` and
-  `Submodule.finrank_inf_orthogonalBilin_eq_of_isometry`: a linear isomorphism of subspaces
+* {forward}`Submodule.map_comap_orthogonalBilin_of_isometry` and
+  {forward}`Submodule.finrank_inf_orthogonalBilin_eq_of_isometry`: a linear isomorphism of subspaces
   carrying one form to the other, up to an injective map of values, matches the radicals
-  `W ∩ W^⊥` of the restricted forms.
+  $`W \cap W^{\perp}` of the restricted forms.
 -/
 
 public section
@@ -74,8 +81,8 @@ section toMatrix₂
 variable {R M N ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] {σ₁ σ₂ : R →+* R} [Fintype ι] [DecidableEq ι]
 
-/-- The Gram matrix of a sesquilinear map in an orthogonal basis `b` is the diagonal matrix of the
-values `B (b i) (b i)`. -/
+/-- The Gram matrix of a sesquilinear map in an orthogonal basis {lean}`b` is the diagonal matrix of
+the values $`B(b(i), b(i))`. -/
 theorem toMatrix₂_eq_diagonal {B : M →ₛₗ[σ₁] M →ₛₗ[σ₂] N} {b : Basis ι R M}
     (hb : B.IsOrthoᵢ b) : toMatrix₂ b b B = Matrix.diagonal fun i ↦ B (b i) (b i) := by
   ext i j
@@ -93,8 +100,8 @@ variable {R R₁ M M₁ : Type*} [CommSemiring R] [CommSemiring R₁] [AddCommMo
   [Module R₁ M₁] [AddCommMonoid M] [Module R M] {I₁ I₂ : R₁ →+* R}
   {B : M₁ →ₛₗ[I₁] M₁ →ₛₗ[I₂] M}
 
-/-- For a reflexive form `B`, the orthogonal complement of `S` does not depend on the argument of
-`B` in which `S` is placed. -/
+/-- For a reflexive form {lean}`B`, the orthogonal complement of {lean}`S` does not depend on the
+argument of {lean}`B` in which {lean}`S` is placed. -/
 theorem orthogonalBilin_flip (hB : B.IsRefl) (S : Submodule R₁ M₁) :
     S.orthogonalBilin B.flip = S.orthogonalBilin B := by
   ext y
@@ -109,8 +116,9 @@ section Field
 
 variable {K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
 
-/-- For a finite-dimensional subspace `X`, imposing orthogonality to `X` on `S` enlarges
-the orthogonal of `S` by exactly `X`. The two orthogonals use opposite sides of the pairing. -/
+/-- For a finite-dimensional subspace {lean}`X`, imposing orthogonality to {lean}`X` on {lean}`S`
+enlarges the orthogonal of {lean}`S` by exactly {lean}`X`. The two orthogonals use opposite sides of
+the pairing. -/
 theorem orthogonalBilin_inf_orthogonalBilin_flip (S : Submodule K M) (B : M →ₗ[K] N →ₗ[K] K)
     (X : Submodule K N) [FiniteDimensional K X] :
     (S ⊓ X.orthogonalBilin B.flip).orthogonalBilin B = S.orthogonalBilin B ⊔ X := by
@@ -138,8 +146,8 @@ variable {R R₁ R₂ M M₁ M₂ N : Type*} [CommSemiring R] [CommSemiring R₁
   [Module R₂ M₂] [AddCommMonoid N] [Module R₁ N] {I₁ : R₁ →+* R} {I₂ : R₂ →+* R}
   {B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M}
 
-/-- A vector is orthogonal to the range of a linear map `f` exactly when it pairs to zero with
-every `f a`. -/
+/-- A vector is orthogonal to the range of a linear map {lean}`f` exactly when it pairs to zero with
+every $`f(a)`. -/
 theorem mem_orthogonalBilin_range {f : N →ₗ[R₁] M₁} {y : M₂} :
     y ∈ (LinearMap.range f).orthogonalBilin B ↔ ∀ a, B (f a) y = 0 := by
   simp only [mem_orthogonalBilin, LinearMap.mem_range, forall_exists_index,
@@ -164,9 +172,10 @@ variable {R M M' Q Q' : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [
   {B : M →ₗ[R] M →ₗ[R] Q} {B' : M' →ₗ[R] M' →ₗ[R] Q'} {W : Submodule R M} {W' : Submodule R M'}
   {c : Q →ₗ[R] Q'}
 
-/-- A linear isomorphism `L : W ≃ W'` with `B'(L x, L y) = c (B(x, y))`, for an injective `c`,
-maps the radical `W ∩ W^⊥` of `B` restricted to `W` onto the radical `W' ∩ W'^⊥` of `B'`
-restricted to `W'`, both seen inside `W` and `W'`. -/
+/-- A linear isomorphism $`L : W \simeq W'` with $`B'(L(x), L(y)) = c(B(x, y))`, for an injective
+{lean}`c`, maps the radical $`W \cap W^{\perp}` of {lean}`B` restricted to {lean}`W` onto the
+radical $`W' \cap W'^{\perp}` of {lean}`B'` restricted to {lean}`W'`, both seen inside {lean}`W` and
+{lean}`W'`. -/
 theorem map_comap_orthogonalBilin_of_isometry (hc : Function.Injective c) (L : W ≃ₗ[R] W')
     (hL : ∀ x y : W, B' (L x) (L y) = c (B x y)) :
     ((W.orthogonalBilin B).comap W.subtype).map (L : W →ₗ[R] W') =
@@ -181,9 +190,9 @@ theorem map_comap_orthogonalBilin_of_isometry (hc : Function.Injective c) (L : W
     rw [← hnm, hL, h m m.property, map_zero]
   · exact hc (by rw [← hL ⟨n, hn⟩ x, h _ (L ⟨n, hn⟩).property, map_zero])
 
-/-- A linear isomorphism `L : W ≃ W'` with `B'(L x, L y) = c (B(x, y))`, for an injective `c`,
-matches the radicals of the restricted forms, so `W ∩ W^⊥` and `W' ∩ W'^⊥` have the same
-dimension. -/
+/-- A linear isomorphism $`L : W \simeq W'` with $`B'(L(x), L(y)) = c(B(x, y))`, for an injective
+{lean}`c`, matches the radicals of the restricted forms, so $`W \cap W^{\perp}` and
+$`W' \cap W'^{\perp}` have the same dimension. -/
 theorem finrank_inf_orthogonalBilin_eq_of_isometry (hc : Function.Injective c)
     (L : W ≃ₗ[R] W') (hL : ∀ x y : W, B' (L x) (L y) = c (B x y)) :
     Module.finrank R ↥(W ⊓ W.orthogonalBilin B) =

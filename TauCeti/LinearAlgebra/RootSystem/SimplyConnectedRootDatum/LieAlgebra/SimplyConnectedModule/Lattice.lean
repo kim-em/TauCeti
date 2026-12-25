@@ -14,53 +14,65 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.Algebra.Lie.DirectSum
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.DirectSum
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattice of the full-weight module
 
-For a valid Dynkin type `t`, the **full-weight lattice** `TauCeti.DynkinType.scLattice t ht` is the
-direct sum `⨁ᵢ U_ℤ · v⁺ᵢ` of the fundamental lattices inside the full-weight module
-`V_sc(t) = ⨁ᵢ L(ϖᵢ)`: the vectors of `V_sc(t)` whose `i`-th component lies in the fundamental
-lattice of `L(ϖᵢ)` for every `i`. It is the integral structure on `V_sc(t)` from which the simply
-connected Chevalley group of type `t` is built.
+For a valid Dynkin type $`t`, the *full-weight lattice* {forward}`TauCeti.DynkinType.scLattice`
+applied to $`t` and $`ht` is the direct sum $`\bigoplus_i U_{\mathbb{Z}} \cdot v^+_i` of the
+fundamental lattices inside the full-weight module $`V_{\mathrm{sc}}(t) = \bigoplus_i L(\varpi_i)`:
+the vectors of $`V_{\mathrm{sc}}(t)` whose $`i`-th component lies in the fundamental lattice of
+$`L(\varpi_i)` for every $`i`. It is the integral structure on $`V_{\mathrm{sc}}(t)` from which the
+simply connected Chevalley group of type $`t` is built.
 
 This file proves that it is an admissible lattice and equips it with a weight basis whose weights
 span the whole weight lattice:
 
 * it is stable under the simple-generator Kostant form, because the enveloping algebra acts on a
   direct sum summand by summand;
-* it is a full lattice: finitely generated over `ℤ`, and spanning `V_sc(t)` over `ℚ`;
-* it lies in the span of the integral weight spaces of the Cartan generators `hⱼ`.
+* it is a full lattice: finitely generated over $`\mathbb{Z}`, and spanning $`V_{\mathrm{sc}}(t)`
+  over $`\mathbb{Q}`;
+* it lies in the span of the integral weight spaces of the Cartan generators $`h_j`.
 
-These are the inputs of `TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis`, which gives the
-weight basis `TauCeti.DynkinType.scWeightBasis`, numbered by `Fin`. The weight
-`TauCeti.DynkinType.scWeight x` of its `x`-th vector is read in the coordinates `μ ↦ (μ(hⱼ))ⱼ` of
-`Fin t.rank → ℤ`, which are the fundamental-weight coordinates. The highest weight vector `v⁺ᵢ` of
-the `i`-th summand lies in the lattice and has weight `ϖᵢ`, the `i`-th standard basis vector, so
-these weights span `Fin t.rank → ℤ`. This is the spanning condition under which the torus of a
-weight basis is a closed subgroup scheme of `GLₙ`
-(`TauCeti.GeneralLinear.isClosedImmersion_weightTorus`).
+These are the inputs of {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis`, which gives
+the weight basis {forward}`TauCeti.DynkinType.scWeightBasis`, numbered by {name}`Fin`. The weight
+{forward_lean}`TauCeti.DynkinType.scWeight x` of its $`x`-th vector is read in the coordinates
+$`\mu \mapsto (\mu(h_j))_j` of $`\operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}`, which
+are the fundamental-weight coordinates. The highest weight vector $`v^+_i` of the $`i`-th summand
+lies in the lattice and has weight $`\varpi_i`, the $`i`-th standard basis vector, so these weights
+span $`\operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}`. This is the spanning condition
+under which the torus of a weight basis is a closed subgroup scheme of $`\operatorname{GL}_n`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus")}`TauCeti.GeneralLinear.isClosedImmersion_weightTorus`).
 
 ## Main declarations
 
-* `TauCeti.DynkinType.scLattice`: the direct sum of the fundamental lattices in `V_sc(t)`, with
-  `TauCeti.DynkinType.mem_scLattice_iff` describing it componentwise.
-* `TauCeti.DynkinType.representation_mem_scLattice`: its stability under the Kostant form.
-* `TauCeti.DynkinType.scLattice_eq_orbitOfRep`: it is the Kostant orbit `U_ℤ · {v⁺ᵢ}` of the
-  highest weight vectors of the summands.
-* `TauCeti.DynkinType.instIsFullLatticeScLattice`: it is a full lattice in `V_sc(t)`.
-* `TauCeti.DynkinType.mem_iSup_jointWeightSpace_scModule`: the integral weight spaces span it.
-* `TauCeti.DynkinType.scWeightBasis` and `TauCeti.DynkinType.scWeight`: its numbered weight basis
-  and the weights of the basis vectors.
-* `TauCeti.DynkinType.scWeightBasisCard_eq_finrank`: the basis has one vector per unit of rank.
-* `TauCeti.DynkinType.single_mem_range_scWeight`: each fundamental weight is a weight of the basis.
-* `TauCeti.DynkinType.span_range_scWeight_eq_top`: those weights span `Fin t.rank → ℤ`.
+* {forward}`TauCeti.DynkinType.scLattice`: the direct sum of the fundamental lattices in
+  $`V_{\mathrm{sc}}(t)`, with {forward}`TauCeti.DynkinType.mem_scLattice_iff` describing it
+  componentwise.
+* {forward}`TauCeti.DynkinType.representation_mem_scLattice`: its stability under the Kostant form.
+* {forward}`TauCeti.DynkinType.scLattice_eq_orbitOfRep`: it is the Kostant orbit
+  $`U_{\mathbb{Z}} \cdot \{v^+_i\}` of the highest weight vectors of the summands.
+* {forward}`TauCeti.DynkinType.instIsFullLatticeScLattice`: it is a full lattice in
+  $`V_{\mathrm{sc}}(t)`.
+* {forward}`TauCeti.DynkinType.mem_iSup_jointWeightSpace_scModule`: the integral weight spaces span
+  it.
+* {forward}`TauCeti.DynkinType.scWeightBasis` and {forward}`TauCeti.DynkinType.scWeight`: its
+  numbered weight basis and the weights of the basis vectors.
+* {forward}`TauCeti.DynkinType.scWeightBasisCard_eq_finrank`: the basis has one vector per unit of
+  rank.
+* {forward}`TauCeti.DynkinType.single_mem_range_scWeight`: each fundamental weight is a weight of
+  the basis.
+* {forward}`TauCeti.DynkinType.span_range_scWeight_eq_top`: those weights span
+  $`\operatorname{Fin}(\operatorname{rank}(t)) \to \mathbb{Z}`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 2, Corollary 1 to Theorem 2, and Chapter 3, the remark after Lemma 27.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §27.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §27.
 -/
 
 public section
@@ -75,17 +87,17 @@ variable (t : DynkinType) (ht : t.Valid)
 
 /-! ### The lattice and its admissibility -/
 
-/-- **The full-weight lattice** `⨁ᵢ U_ℤ · v⁺ᵢ` in `V_sc(t) = ⨁ᵢ L(ϖᵢ)`: the direct sum of the
-fundamental lattices, that is, the vectors whose every component lies in the corresponding
-fundamental lattice. -/
+/-- *The full-weight lattice* $`\bigoplus_i U_{\mathbb{Z}} \cdot v^+_i` in
+$`V_{\mathrm{sc}}(t) = \bigoplus_i L(\varpi_i)`: the direct sum of the fundamental lattices, that
+is, the vectors whose every component lies in the corresponding fundamental lattice. -/
 def scLattice : Submodule ℤ (t.scModule ht) :=
   (Submodule.pi Set.univ (t.fundamentalLattice ht)).map
     (((linearEquivFunOnFintype ℚ (Fin t.rank) (t.fundamentalModule ht)).symm :
       (∀ i, t.fundamentalModule ht i) →ₗ[ℚ] t.scModule ht).restrictScalars ℤ)
 
 variable {t ht} in
-/-- A vector of `V_sc(t)` lies in the full-weight lattice exactly when each of its components lies
-in the corresponding fundamental lattice. -/
+/-- A vector of $`V_{\mathrm{sc}}(t)` lies in the full-weight lattice exactly when each of its
+components lies in the corresponding fundamental lattice. -/
 theorem mem_scLattice_iff {x : t.scModule ht} :
     x ∈ t.scLattice ht ↔ ∀ i, x i ∈ t.fundamentalLattice ht i := by
   rw [scLattice, Submodule.mem_map]
@@ -98,8 +110,8 @@ theorem mem_scLattice_iff {x : t.scModule ht} :
   exact hy i (Set.mem_univ i)
 
 variable {t ht} in
-/-- A vector of the `i`-th summand lies in the full-weight lattice exactly when it lies in the
-fundamental lattice of `L(ϖᵢ)`. -/
+/-- A vector of the {lean}`i`-th summand lies in the full-weight lattice exactly when it lies in the
+fundamental lattice of $`L(\varpi_i)`. -/
 @[simp]
 theorem lof_mem_scLattice_iff {i : Fin t.rank} {m : t.fundamentalModule ht i} :
     lof ℚ _ (t.fundamentalModule ht) i m ∈ t.scLattice ht ↔ m ∈ t.fundamentalLattice ht i := by
@@ -111,8 +123,8 @@ theorem lof_mem_scLattice_iff {i : Fin t.rank} {m : t.fundamentalModule ht i} :
   · rw [lof_eq_of, of_eq_of_ne i j m (Ne.symm hij)]
     exact zero_mem _
 
-/-- **The full-weight lattice is stable under the Kostant form**: the enveloping algebra acts on
-`V_sc(t)` summand by summand, and each fundamental lattice is stable. -/
+/-- *The full-weight lattice is stable under the Kostant form*: the enveloping algebra acts on
+$`V_{\mathrm{sc}}(t)` summand by summand, and each fundamental lattice is stable. -/
 theorem representation_mem_scLattice
     {u : _root_.UniversalEnvelopingAlgebra ℚ (t.lieAlgebra ht)} (hu : u ∈ t.kostantForm ht)
     {x : t.scModule ht} (hx : x ∈ t.scLattice ht) :
@@ -125,8 +137,8 @@ theorem representation_mem_scLattice
   rw [h]
   exact t.representation_mem_fundamentalLattice ht hu (hx i)
 
-/-- The inclusion of the `i`-th summand carries the fundamental lattice of `L(ϖᵢ)` into the Kostant
-orbit of the highest weight vectors of all the summands. -/
+/-- The inclusion of the {lean}`i`-th summand carries the fundamental lattice of $`L(\varpi_i)` into
+the Kostant orbit of the highest weight vectors of all the summands. -/
 private theorem fundamentalLattice_le_comap_orbitOfRep (i : Fin t.rank) :
     t.fundamentalLattice ht i ≤ (Subring.orbitOfRep (t.kostantForm ht)
       (representation ℚ (t.lieAlgebra ht) (t.scModule ht))
@@ -141,9 +153,10 @@ private theorem fundamentalLattice_le_comap_orbitOfRep (i : Fin t.rank) :
     (Set.mem_range_self i)
   rwa [representation_lof] at h
 
-/-- **The full-weight lattice is the Kostant orbit of the highest weight vectors**: it is the
-represented orbit `U_ℤ · {v⁺ᵢ}` of the highest weight vectors of the summands of `V_sc(t)` under
-the simple-generator Kostant form, the shape in which Steinberg defines an admissible lattice. -/
+/-- *The full-weight lattice is the Kostant orbit of the highest weight vectors*: it is the
+represented orbit $`U_{\mathbb{Z}} \cdot \{v^+_i\}` of the highest weight vectors of the summands of
+$`V_{\mathrm{sc}}(t)` under the simple-generator Kostant form, the shape in which Steinberg defines
+an admissible lattice. -/
 theorem scLattice_eq_orbitOfRep :
     t.scLattice ht = Subring.orbitOfRep (t.kostantForm ht)
       (representation ℚ (t.lieAlgebra ht) (t.scModule ht))
@@ -158,19 +171,20 @@ theorem scLattice_eq_orbitOfRep :
     exact t.representation_mem_scLattice ht hu
       (lof_mem_scLattice_iff.mpr (t.fundamentalModuleGenerator_mem_fundamentalLattice ht i))
 
-/-- **The full-weight lattice is a full lattice in `V_sc(t)`**: it is finitely generated over `ℤ`
-and spans `V_sc(t)` over `ℚ`, being the direct sum of full lattices of the summands. -/
+/-- *The full-weight lattice is a full lattice in $`V_{\mathrm{sc}}(t)`*: it is finitely generated
+over $`\mathbb{Z}` and spans $`V_{\mathrm{sc}}(t)` over $`\mathbb{Q}`, being the direct sum of full
+lattices of the summands. -/
 instance instIsFullLatticeScLattice : (t.scLattice ht).IsFullLattice ℚ :=
   Submodule.isFullLattice_map _ _
     (linearEquivFunOnFintype ℚ (Fin t.rank) (t.fundamentalModule ht)).symm.surjective
 
-/-- The full-weight lattice is a finite `ℤ`-module. -/
+/-- The full-weight lattice is a finite $`\mathbb{Z}`-module. -/
 instance instModuleFiniteScLattice : Module.Finite ℤ (t.scLattice ht) :=
   Submodule.IsLattice.finite ℚ _
 
-/-- **The integral weight spaces of the Cartan generators span `V_sc(t)`**:
+/-- *The integral weight spaces of the Cartan generators span $`V_{\mathrm{sc}}(t)`*:
 each component does, and the inclusion of a summand preserves weight vectors
-(`TauCeti.UniversalEnvelopingAlgebra.lof_mem_iSup_jointWeightSpace`). -/
+({name}`TauCeti.UniversalEnvelopingAlgebra.lof_mem_iSup_jointWeightSpace`). -/
 @[simp]
 theorem mem_iSup_jointWeightSpace_scModule (x : t.scModule ht) :
     x ∈ ⨆ μ : Fin t.rank → ℤ, jointWeightSpace (t.lieBasis ht).h
@@ -183,9 +197,9 @@ theorem mem_iSup_jointWeightSpace_scModule (x : t.scModule ht) :
 
 /-! ### The weight basis -/
 
-/-- **The full-weight lattice is stable under the Kostant form**, in the shape
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` consumes: the generic Kostant form of the
-pinned raising, lowering and Cartan generators, acting on the underlying additive subgroup. -/
+/-- *The full-weight lattice is stable under the Kostant form*, in the shape
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` consumes: the generic Kostant form of
+the pinned raising, lowering and Cartan generators, acting on the underlying additive subgroup. -/
 theorem kostantForm_apply_mem_scLattice :
     ∀ u ∈ UniversalEnvelopingAlgebra.kostantForm (LieAlgebra.Basis.rootGenerator (t.lieBasis ht))
         (t.lieBasis ht).h, ∀ x ∈ (t.scLattice ht).toAddSubgroup,
@@ -194,15 +208,15 @@ theorem kostantForm_apply_mem_scLattice :
     (by rwa [kostantForm_def, LieAlgebra.Basis.kostantForm_def]) hx
 
 /-- The number of vectors of the weight basis of the full-weight lattice, that is, the number of
-index values of `TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` for it. -/
+index values of {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` for it. -/
 noncomputable abbrev scWeightBasisCard : ℕ :=
   Nat.card (Σ μ : Fin t.rank → ℤ, Module.Free.ChooseBasisIndex ℤ
     (weightSublattice (t.lieBasis ht).h (representation ℚ (t.lieAlgebra ht) (t.scModule ht))
       (t.scLattice ht).toAddSubgroup μ))
 
-/-- **The weight basis of the full-weight lattice**, numbered by `Fin`: the Kostant weight basis of
-the admissible lattice `scLattice`, in the shape in which the split torus, the matrix coordinates
-and the generated group scheme read a basis. -/
+/-- *The weight basis of the full-weight lattice*, numbered by {name}`Fin`: the Kostant weight basis
+of the admissible lattice {name}`scLattice`, in the shape in which the split torus, the matrix
+coordinates and the generated group scheme read a basis. -/
 noncomputable def scWeightBasis :
     Module.Basis (Fin (t.scWeightBasisCard ht)) ℤ (t.scLattice ht).toAddSubgroup :=
   kostantWeightBasisFin (LieAlgebra.Basis.rootGenerator (t.lieBasis ht)) (t.lieBasis ht).h
@@ -210,9 +224,9 @@ noncomputable def scWeightBasis :
     (t.kostantForm_apply_mem_scLattice ht)
     (fun x => t.mem_iSup_jointWeightSpace_scModule ht x)
 
-/-- The defining equation of `TauCeti.DynkinType.scWeightBasis`, through which
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasisFin_apply` and the rest of the numbered-basis
-API apply to it. -/
+/-- The defining equation of {name}`TauCeti.DynkinType.scWeightBasis`, through which
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasisFin_apply` and the rest of the
+numbered-basis API apply to it. -/
 theorem scWeightBasis_def :
     t.scWeightBasis ht =
       kostantWeightBasisFin (LieAlgebra.Basis.rootGenerator (t.lieBasis ht)) (t.lieBasis ht).h
@@ -222,20 +236,20 @@ theorem scWeightBasis_def :
   (rfl)
 
 /-- The weight of each vector of the weight basis of the full-weight lattice, in the
-fundamental-weight coordinates `μ ↦ (μ(hⱼ))ⱼ`. -/
+fundamental-weight coordinates $`\mu \mapsto (\mu(h_j))_j`. -/
 noncomputable def scWeight : Fin (t.scWeightBasisCard ht) → Fin t.rank → ℤ :=
   kostantWeightFin (t.lieBasis ht).h (representation ℚ (t.lieAlgebra ht) (t.scModule ht))
     (t.scLattice ht).toAddSubgroup
 
-/-- The defining equation of `TauCeti.DynkinType.scWeight`. -/
+/-- The defining equation of {name}`TauCeti.DynkinType.scWeight`. -/
 theorem scWeight_def :
     t.scWeight ht =
       kostantWeightFin (t.lieBasis ht).h (representation ℚ (t.lieAlgebra ht) (t.scModule ht))
         (t.scLattice ht).toAddSubgroup :=
   (rfl)
 
-/-- **The weight basis of the full-weight lattice consists of weight vectors**: the Cartan
-generator `hⱼ` acts on the `x`-th basis vector by the scalar `scWeight x j`. -/
+/-- *The weight basis of the full-weight lattice consists of weight vectors*: the Cartan generator
+$`h_j` acts on the {lean}`x`-th basis vector by the scalar {forward_lean}`scWeight x j`. -/
 theorem isCartanWeightVector_scWeightBasis (x : Fin (t.scWeightBasisCard ht)) :
     IsCartanWeightVector (t.lieBasis ht).h (representation ℚ (t.lieAlgebra ht) (t.scModule ht))
       (t.scWeight ht x) ((t.scWeightBasis ht x : (t.scLattice ht).toAddSubgroup) : t.scModule ht) :=
@@ -248,9 +262,9 @@ theorem scWeightBasisCard_eq_finrank :
     (t.kostantForm_apply_mem_scLattice ht)
     fun x => t.mem_iSup_jointWeightSpace_scModule ht x
 
-/-- **Each fundamental weight is a weight of the weight basis**: its coordinate vector, the `i`-th
-standard basis vector of `Fin t.rank → ℤ`, is `scWeight x` for some `x`, since `v⁺ᵢ` is a nonzero
-vector of the full-weight lattice of weight `ϖᵢ`. -/
+/-- *Each fundamental weight is a weight of the weight basis*: its coordinate vector, the
+{lean}`i`-th standard basis vector of {lean}`Fin t.rank → ℤ`, is {forward_lean}`scWeight x` for some
+$`x`, since $`v^+_i` is a nonzero vector of the full-weight lattice of weight $`\varpi_i`. -/
 theorem single_mem_range_scWeight (i : Fin t.rank) :
     (Pi.single i 1 : Fin t.rank → ℤ) ∈ Set.range (t.scWeight ht) := by
   rw [scWeight_def, mem_range_kostantWeightFin_iff, Submodule.ne_bot_iff]
@@ -263,10 +277,12 @@ theorem single_mem_range_scWeight (i : Fin t.rank) :
   · rw [ne_eq, AddSubgroup.mk_eq_zero]
     exact (t.isHighestWeightVector_lof_fundamentalModuleGenerator ht i).ne_zero
 
-/-- **The weights of the full-weight lattice span the weight lattice**: the weights carried by the
-weight basis span `Fin t.rank → ℤ` over `ℤ`, since the highest weight vector of the `i`-th summand
-lies in the lattice with weight the `i`-th standard basis vector. This is the spanning condition
-of `TauCeti.GeneralLinear.isClosedImmersion_weightTorus`. -/
+/-- *The weights of the full-weight lattice span the weight lattice*: the weights carried by the
+weight basis span {lean}`Fin t.rank → ℤ` over $`\mathbb{Z}`, since the highest weight vector of the
+$`i`-th summand lies in the lattice with weight the $`i`-th standard basis vector. This is the
+spanning condition of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus")}`TauCeti.GeneralLinear.isClosedImmersion_weightTorus`.
+-/
 theorem span_range_scWeight_eq_top :
     Submodule.span ℤ (Set.range (t.scWeight ht)) = ⊤ := by
   refine eq_top_iff.mpr

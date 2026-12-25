@@ -8,46 +8,49 @@ module
 public import TauCeti.Combinatorics.VectorPartition.Basic
 public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
 public import TauCeti.LinearAlgebra.RootSystem.KostantPartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant partitions as vector partitions
 
-For a finite root pairing over a characteristic-zero commutative ring, a base `b` makes the root
-lattice free on the simple roots, so an element
-`ν = ∑ₖ cₖ αₖ` of the root lattice is recorded by its column `c` of simple-root coefficients, and a
-positive root `β` by its column `b.rootCoefficients β`. Collect the columns of the positive roots
-into an integer matrix `A`. Writing `ν` as a sum of positive roots with multiplicities `d` is then
-the same as writing `c` as the nonnegative integer combination `A *ᵥ d` of the columns of `A`.
-Hence the Kostant partition function of `b` is the vector partition function of `A`:
-`P(∑ₖ cₖ αₖ) = #{d : ι' → ℕ | A *ᵥ (fun p ↦ (d p : ℤ)) = c}`.
-Here `ι'` indexes the columns of `A`.
+For a finite root pairing over a characteristic-zero commutative ring, a base $`b` makes the root
+lattice free on the simple roots, so an element $`\nu = \sum_k c_k \alpha_k` of the root lattice is
+recorded by its column $`c` of simple-root coefficients, and a positive root $`\beta` by its column
+$`\operatorname{rootCoefficients}_b(\beta)`. Collect the columns of the positive roots into an
+integer matrix $`A`. Writing $`\nu` as a sum of positive roots with multiplicities $`d` is then the
+same as writing $`c` as the nonnegative integer combination $`A d` of the columns of $`A`. Hence the
+Kostant partition function of $`b` is the vector partition function of $`A`:
+$`P(\sum_k c_k \alpha_k) = \#\{d : \iota' \to \mathbb{N} \mid A d = c\}`. Here $`\iota'` indexes the
+columns of $`A`.
 
 This is what lets the chamber theory of vector partition functions be applied to Kostant partition
-functions. To apply it to a concrete coordinate model, such as the interval matrix of type `A`, the
-comparison is stated for any integer matrix `A` with rows labelled by the simple roots through an
-equivalence `r` and columns labelled by the positive roots through an equivalence `s`, such that
-the column `p` of `A` is the column of simple-root coefficients of the positive root `s p`. The
+functions. To apply it to a concrete coordinate model, such as the interval matrix of type $`A`, the
+comparison is stated for any integer matrix $`A` with rows labelled by the simple roots through an
+equivalence $`r` and columns labelled by the positive roots through an equivalence $`s`, such that
+the column $`p` of $`A` is the column of simple-root coefficients of the positive root $`s(p)`. The
 equivalence of partitions restricts a Kostant partition to the positive roots, and its inverse
 extends a vector partition by zero on the negative roots.
 
 ## Main definitions
 
-* `TauCeti.kostantPartitionEquivVectorPartitions`: the equivalence between the Kostant partitions
-  of `∑ₖ cₖ αₖ` and the vector partitions of `c`.
+* {forward}`TauCeti.kostantPartitionEquivVectorPartitions`: the equivalence between the Kostant
+  partitions of $`\sum_k c_k \alpha_k` and the vector partitions of $`c`.
 
 ## Main results
 
-* `TauCeti.sum_zsmul_root_eq_sum_mulVec_zsmul_root`: a combination of positive roots, expanded in
-  the simple roots.
-* `TauCeti.kostantPartition_eq_vectorPartitionCount`: the Kostant partition function is the vector
-  partition function of the matrix of simple-root coefficients of the positive roots.
+* {forward}`TauCeti.sum_zsmul_root_eq_sum_mulVec_zsmul_root`: a combination of positive roots,
+  expanded in the simple roots.
+* {forward}`TauCeti.kostantPartition_eq_vectorPartitionCount`: the Kostant partition function is the
+  vector partition function of the matrix of simple-root coefficients of the positive roots.
 
 ## References
 
-* B. Kostant, *A formula for the multiplicity of a weight*, Trans. Amer. Math. Soc. **93** (1959),
+* B. Kostant, _A formula for the multiplicity of a weight_, Trans. Amer. Math. Soc. *93* (1959),
   53–73.
 * S. Billey, V. Guillemin and E. Rassart, *A vector partition function for the multiplicities
-  of `sl_k ℂ`*, J. Algebra **278** (2004), 251–293, §1.
+  of $`sl_k \mathbb{C}`*, J. Algebra *278* (2004), 251–293, §1.
 -/
 
 public section
@@ -62,7 +65,7 @@ variable {ι R M N : Type*} [CommRing R] [CharZero R] [AddCommGroup M] [Module R
 
 /-! ### Extension by zero from the positive roots -/
 
-/-- The extension by zero of a function on the positive roots, labelled along `s`. -/
+/-- The extension by zero of a function on the positive roots, labelled along {lean}`s`. -/
 private noncomputable def extendPosRoots (s : ι' ≃ posRootsFinset P b) (d : ι' → ℕ) : ι → ℕ :=
   open scoped Classical in
   fun i ↦ if h : i ∈ posRootsFinset P b then d (s.symm ⟨i, h⟩) else 0
@@ -72,7 +75,7 @@ private lemma extendPosRoots_apply_coe (s : ι' ≃ posRootsFinset P b) (d : ι'
   simp [extendPosRoots]
 
 /-- A function supported on the positive roots is the extension by zero of its restriction to the
-positive roots, labelled along `s`. -/
+positive roots, labelled along {lean}`s`. -/
 private lemma extendPosRoots_comp {d : ι → ℕ} (hd : support d ⊆ posRoots P b) :
     extendPosRoots s (fun p ↦ d (s p)) = d := by
   funext i
@@ -92,9 +95,9 @@ private lemma mem_posRoots_of_extendPosRoots_ne_zero {d : ι' → ℕ} {i : ι}
 
 variable [Fintype κ] [Fintype ι']
 
-/-- **A combination of positive roots, expanded in the simple roots.** If the column `p` of `A` is
-the column of simple-root coefficients of the positive root `s p`, then `∑ₚ dₚ (s p)` is the
-combination of the simple roots with coefficients `A *ᵥ d`. -/
+/-- *A combination of positive roots, expanded in the simple roots.* If the column $`p` of {lean}`A`
+is the column of simple-root coefficients of the positive root $`s(p)`, then $`\sum_p d_p \, s(p)`
+is the combination of the simple roots with coefficients $`A d`. -/
 theorem sum_zsmul_root_eq_sum_mulVec_zsmul_root
     (hA : ∀ k p, A k p = b.rootCoefficients (s p) (r k)) (d : ι' → ℤ) :
     ∑ p, d p • P.root (s p) = ∑ k, (A *ᵥ d) k • P.root (r k) := by
@@ -106,14 +109,14 @@ theorem sum_zsmul_root_eq_sum_mulVec_zsmul_root
   rw [Finset.sum_comm]
   simp_rw [mulVec, dotProduct, Finset.sum_smul, mul_comm]
 
-/-- A sum over the positive roots, reindexed along a labelling `s` of the positive roots. -/
+/-- A sum over the positive roots, reindexed along a labelling {lean}`s` of the positive roots. -/
 private lemma sum_posRootsFinset_eq_sum (s : ι' ≃ posRootsFinset P b) (f : ι → M) :
     ∑ i ∈ posRootsFinset P b, f i = ∑ p, f (s p) :=
   ((posRootsFinset P b).sum_coe_sort f).symm.trans (s.sum_comp fun i ↦ f i).symm
 
-/-- If the columns of `A` are the simple-root coefficients of the positive roots labelled by `s`,
-then the sum with natural-number multiplicities `d` has simple-root coordinates
-`A *ᵥ (fun p ↦ (d (s p) : ℤ))`, with the simple roots labelled by `r`. -/
+/-- If the columns of {lean}`A` are the simple-root coefficients of the positive roots labelled by
+{lean}`s`, then the sum with natural-number multiplicities {lean}`d` has simple-root coordinates
+$`A \cdot (d(s(p)))_p`, with the simple roots labelled by {lean}`r`. -/
 theorem sum_posRootsFinset_smul_root_eq
     (hA : ∀ k p, A k p = b.rootCoefficients (s p) (r k)) (d : ι → ℕ) :
     ∑ i ∈ posRootsFinset P b, d i • P.root i =
@@ -121,10 +124,11 @@ theorem sum_posRootsFinset_smul_root_eq
   rw [← sum_zsmul_root_eq_sum_mulVec_zsmul_root hA, sum_posRootsFinset_eq_sum s]
   simp_rw [natCast_zsmul]
 
-/-- **Kostant partitions are vector partitions.** Let the column `p` of `A` be the column of
-simple-root coefficients of the positive root `s p`, with rows labelled by the simple roots along
-`r`. Restricting to the positive roots identifies the Kostant partitions of `∑ₖ cₖ α_{r k}` with
-the vector partitions of `c` with parts the columns of `A`; the inverse extends by zero. -/
+/-- *Kostant partitions are vector partitions.* Let the column $`p` of {lean}`A` be the column of
+simple-root coefficients of the positive root $`s(p)`, with rows labelled by the simple roots along
+{lean}`r`. Restricting to the positive roots identifies the Kostant partitions of
+$`\sum_k c_k \alpha_{r(k)}` with the vector partitions of {lean}`c` with parts the columns of
+{lean}`A`; the inverse extends by zero. -/
 noncomputable def kostantPartitionEquivVectorPartitions
     (hA : ∀ k p, A k p = b.rootCoefficients (s p) (r k)) (c : κ → ℤ) :
     {d : ι → ℕ // IsKostantPartition P b (∑ k, c k • P.root (r k)) d} ≃ A.vectorPartitions c where
@@ -151,8 +155,8 @@ theorem coe_kostantPartitionEquivVectorPartitions_apply
     (kostantPartitionEquivVectorPartitions hA c d : ι' → ℕ) p = d.val (s p) :=
   (rfl)
 
-/-- The Kostant partition attached to a vector partition `d` takes the value `d p` at the positive
-root `s p`. -/
+/-- The Kostant partition attached to a vector partition {lean}`d` takes the value {lean}`d.val p`
+at the positive root {lean}`s p`. -/
 @[simp]
 theorem coe_kostantPartitionEquivVectorPartitions_symm_apply
     (hA : ∀ k p, A k p = b.rootCoefficients (s p) (r k)) (c : κ → ℤ) (d : A.vectorPartitions c)
@@ -167,10 +171,10 @@ theorem coe_kostantPartitionEquivVectorPartitions_symm_apply_of_notMem
     ((kostantPartitionEquivVectorPartitions hA c).symm d : ι → ℕ) i = 0 := by
   simp [kostantPartitionEquivVectorPartitions, extendPosRoots, hi]
 
-/-- **The Kostant partition function is a vector partition function.** If the column `p` of `A` is
-the column of simple-root coefficients of the positive root `s p`, with rows labelled by the simple
-roots along `r`, then `P(∑ₖ cₖ α_{r k})` is the number of vectors `d` of natural numbers with
-`A *ᵥ d = c`. -/
+/-- *The Kostant partition function is a vector partition function.* If the column $`p` of {lean}`A`
+is the column of simple-root coefficients of the positive root $`s(p)`, with rows labelled by the
+simple roots along {lean}`r`, then $`P(\sum_k c_k \alpha_{r(k)})` is the number of vectors $`d` of
+natural numbers with $`A d = c`. -/
 theorem kostantPartition_eq_vectorPartitionCount
     (hA : ∀ k p, A k p = b.rootCoefficients (s p) (r k)) (c : κ → ℤ) :
     kostantPartition P b (∑ k, c k • P.root (r k)) = A.vectorPartitionCount c := by

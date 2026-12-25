@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.RootSystem.Irreducible
 public import TauCeti.LinearAlgebra.RootSystem.InvariantSubmodule
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility from a connected Dynkin diagram
@@ -18,8 +21,9 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 This file proves the converse to the standard implication from irreducibility of a root pairing to
 connectedness of its Dynkin diagram. Over a field of characteristic zero, a crystallographic root
 system whose base has connected diagram is irreducible. It then checks that the standard Cartan
-matrix of every valid `DynkinType` has connected diagram and packages the result in the form used by
-root systems identified through `TauCeti.HasCartanType`.
+matrix of every valid {forward_lean (ns := TauCeti.DynkinType)}`DynkinType` has connected diagram
+and packages the result in the form used by root systems identified through
+{name}`TauCeti.HasCartanType`.
 
 The argument follows the usual proof in Humphreys, *Introduction to Lie Algebras and Representation
 Theory*, §10. A nonzero reflection-invariant subspace contains a root, hence a simple root. Once
@@ -30,16 +34,17 @@ simple roots of a base, so that it also applies to a family known to span before
 
 ## Main results
 
-* `RootPairing.isIrreducible_of_connected_diagramGraph_pairingIn`: a family of roots whose roots
-  and coroots span, with connected diagram of Cartan integers, makes a root pairing irreducible.
-* `RootPairing.isIrreducible_of_connected_diagramGraph_cartanMatrix`: a connected base
+* {forward}`RootPairing.isIrreducible_of_connected_diagramGraph_pairingIn`: a family of roots whose
+  roots and coroots span, with connected diagram of Cartan integers, makes a root pairing
+  irreducible.
+* {forward}`RootPairing.isIrreducible_of_connected_diagramGraph_cartanMatrix`: a connected base
   diagram makes a root system irreducible.
-* `RootPairing.eq_bot_of_forall_root_not_mem`: a submodule invariant under the simple
+* {forward}`RootPairing.eq_bot_of_forall_root_not_mem`: a submodule invariant under the simple
   reflections and containing no simple root is trivial.
-* `TauCeti.DynkinType.connected_diagramGraph_cartanMatrix`: every valid standard Dynkin diagram is
-  connected; so is the graph of nonzero Cartan entries
-  (`TauCeti.DynkinType.connected_fromRel_cartanMatrix`).
-* `TauCeti.HasCartanType.isIrreducible`: a root system of valid Cartan type is irreducible.
+* {forward}`TauCeti.DynkinType.connected_diagramGraph_cartanMatrix`: every valid standard Dynkin
+  diagram is connected; so is the graph of nonzero Cartan entries
+  ({forward}`TauCeti.DynkinType.connected_fromRel_cartanMatrix`).
+* {forward}`TauCeti.HasCartanType.isIrreducible`: a root system of valid Cartan type is irreducible.
 -/
 
 public section
@@ -162,11 +167,11 @@ variable {K M N ι : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] {P : RootPairing ι K M N} [P.IsCrystallographic]
 
 omit [P.IsCrystallographic] [CharZero K] in
-/-- **A submodule invariant under the simple reflections and containing no simple root is
-trivial.** If `q` is invariant under the reflection at each element of the base's support and
-misses the root there, then `q = ⊥`.
+/-- *A submodule invariant under the simple reflections and containing no simple root is
+trivial.* If {lean}`q` is invariant under the reflection at each element of the base's support and
+misses the root there, then $`q = \bot`.
 
-Invariance is asked at the support only, not under every reflection of `P`. -/
+Invariance is asked at the support only, not under every reflection of {lean}`P`. -/
 theorem _root_.RootPairing.eq_bot_of_forall_root_not_mem
     [NeZero (2 : K)] [P.IsRootSystem] {b : P.Base} {q : Submodule K M}
     (hinv : ∀ i : b.support, q ∈ Module.End.invtSubmodule (P.reflection i))
@@ -174,8 +179,8 @@ theorem _root_.RootPairing.eq_bot_of_forall_root_not_mem
   RootPairing.eq_bot_of_forall_root_not_mem_of_span_coroot_eq_top
     (e := ((↑) : b.support → ι)) hinv h (by simp [range_comp])
 
-/-- **Over a field of characteristic zero, a crystallographic root pairing is irreducible when a
-family of roots whose roots and coroots both span has connected diagram** of Cartan integers.
+/-- *Over a field of characteristic zero, a crystallographic root pairing is irreducible when a
+family of roots whose roots and coroots both span has connected diagram* of Cartan integers.
 No base is needed: the family need not consist of simple roots. -/
 theorem _root_.RootPairing.isIrreducible_of_connected_diagramGraph_pairingIn
     {J : Type*} (e : J → ι)
@@ -217,7 +222,7 @@ theorem _root_.RootPairing.isIrreducible_of_connected_diagramGraph_pairingIn
 /-- A crystallographic root system with a connected Dynkin diagram is irreducible.
 
 Characteristic zero ensures that a nonzero integral Cartan entry stays nonzero in the field when
-membership propagates across an edge. It also supplies the standard `2 ≠ 0` hypothesis in
+membership propagates across an edge. It also supplies the standard $`2 \ne 0` hypothesis in
 Mathlib's invariant-submodule criterion for a reflection. -/
 theorem _root_.RootPairing.isIrreducible_of_connected_diagramGraph_cartanMatrix
     [P.IsRootSystem] (b : P.Base)

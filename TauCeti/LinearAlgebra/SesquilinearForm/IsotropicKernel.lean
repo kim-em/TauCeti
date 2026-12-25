@@ -13,30 +13,33 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 import TauCeti.LinearAlgebra.Eigenspace.KernelChain
 import TauCeti.LinearAlgebra.QuadraticForm.Complex
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic kernel vectors of skew-adjoint endomorphisms
 
-Let `f` be an endomorphism of a finite-dimensional vector space `V` that is skew-adjoint for a
-left-separating (for instance nondegenerate) bilinear form `B`, `B (f x) y = -B x (f y)`. The
-eigenvalue `0` of `f` is at least a double root of its characteristic polynomial as soon as the
-kernel of `f` contains a nonzero vector isotropic for `B`, and over an algebraically closed field
+Let $`f` be an endomorphism of a finite-dimensional vector space $`V` that is skew-adjoint for a
+left-separating (for instance nondegenerate) bilinear form $`B`, $`B(f(x), y) = -B(x, f(y))`. The
+eigenvalue $`0` of $`f` is at least a double root of its characteristic polynomial as soon as the
+kernel of $`f` contains a nonzero vector isotropic for $`B`, and over an algebraically closed field
 the converse holds.
 
-For the first statement, `-f` and `f` form an adjoint pair, so a nonzero vector in the generalized
-`0`-eigenspace pairs nontrivially with itself when `0` is a simple eigenvalue
-(`LinearMap.IsAdjointPair.apply_ne_zero_of_rootMultiplicity_eq_one`). For the converse, if the
-kernel has no isotropic vector then a vector killed by `f²` is killed by `f`, since its image is an
-isotropic kernel vector; so the generalized `0`-eigenspace is the kernel, an anisotropic space,
+For the first statement, $`-f` and $`f` form an adjoint pair, so a nonzero vector in the generalized
+$`0`-eigenspace pairs nontrivially with itself when $`0` is a simple eigenvalue
+({name}`LinearMap.IsAdjointPair.apply_ne_zero_of_rootMultiplicity_eq_one`). For the converse, if the
+kernel has no isotropic vector then a vector killed by $`f^2` is killed by $`f`, since its image is
+an isotropic kernel vector; so the generalized $`0`-eigenspace is the kernel, an anisotropic space,
 hence at most a line over an algebraically closed field.
 
 ## Main results
 
-* `LinearMap.IsSkewAdjoint.X_sq_dvd_charpoly_of_apply_eq_zero_of_apply_self_eq_zero`: a nonzero
-  isotropic kernel vector forces `X² ∣ χ_f`, for a left-separating `B`.
-* `LinearMap.IsSkewAdjoint.X_sq_dvd_charpoly_iff_exists_apply_eq_zero_and_apply_self_eq_zero`:
-  over an algebraically closed field and for a left-separating `B`, `X² ∣ χ_f` exactly when the
-  kernel of `f` contains a nonzero isotropic vector.
+* {forward}`LinearMap.IsSkewAdjoint.X_sq_dvd_charpoly_of_apply_eq_zero_of_apply_self_eq_zero`: a
+  nonzero isotropic kernel vector forces $`X^2 \mid \chi_f`, for a left-separating $`B`.
+* {forward}`LinearMap.IsSkewAdjoint.X_sq_dvd_charpoly_iff_exists_apply_eq_zero_and_apply_self_eq_zero`:
+  over an algebraically closed field and for a left-separating $`B`, $`X^2 \mid \chi_f` exactly when
+  the kernel of $`f` contains a nonzero isotropic vector.
 -/
 
 public section
@@ -48,9 +51,9 @@ namespace LinearMap.IsSkewAdjoint
 variable {K V M₂ : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup M₂] [Module K M₂] {f : Module.End K V}
 
-/-- If an endomorphism `f`, skew-adjoint for a left-separating bilinear map `B`, kills a nonzero
-vector `v` isotropic for `B`, `B v v = 0`, then `X²` divides the characteristic polynomial of `f`:
-`0` is not a simple eigenvalue. -/
+/-- If an endomorphism {lean}`f`, skew-adjoint for a left-separating bilinear map {lean}`B`, kills a
+nonzero vector {lean}`v` isotropic for {lean}`B`, {lean}`B v v = 0`, then $`X^2` divides the
+characteristic polynomial of {lean}`f`: $`0` is not a simple eigenvalue. -/
 theorem X_sq_dvd_charpoly_of_apply_eq_zero_of_apply_self_eq_zero
     {B : V →ₗ[K] V →ₗ[K] M₂} (hB : B.SeparatingLeft) (h : B.IsSkewAdjoint f) {v : V}
     (hv₀ : v ≠ 0) (hv : f v = 0) (hvv : B v v = 0) : X ^ 2 ∣ f.charpoly := by
@@ -68,10 +71,10 @@ theorem X_sq_dvd_charpoly_of_apply_eq_zero_of_apply_self_eq_zero
   simpa using (le_rootMultiplicity_iff (charpoly_monic f).ne_zero).1
     (by omega : 2 ≤ f.charpoly.rootMultiplicity 0)
 
-/-- **Double zero eigenvalues of skew-adjoint endomorphisms.** Over an algebraically closed field,
-`X²` divides the characteristic polynomial of an endomorphism `f` skew-adjoint for a
-left-separating bilinear form `B` exactly when the kernel of `f` contains a nonzero vector `v`
-isotropic for `B`, `B v v = 0`. -/
+/-- *Double zero eigenvalues of skew-adjoint endomorphisms.* Over an algebraically closed field,
+$`X^2` divides the characteristic polynomial of an endomorphism {lean}`f` skew-adjoint for a
+left-separating bilinear form {lean}`B` exactly when the kernel of {lean}`f` contains a nonzero
+vector $`v` isotropic for {lean}`B`, $`B(v, v) = 0`. -/
 theorem X_sq_dvd_charpoly_iff_exists_apply_eq_zero_and_apply_self_eq_zero [IsAlgClosed K]
     {B : LinearMap.BilinForm K V} (hB : B.SeparatingLeft) (h : B.IsSkewAdjoint f) :
     X ^ 2 ∣ f.charpoly ↔ ∃ v, v ≠ 0 ∧ f v = 0 ∧ B v v = 0 := by

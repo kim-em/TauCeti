@@ -9,36 +9,39 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.GroupScheme
 import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed root subgroups of the Geck carrier
 
 The numbered raising and lowering maps into the pinned Geck carrier are closed copies of the
 additive group. The parameter is recovered from one explicit matrix coordinate: for a simple root
-`i`, the raising divided-power exponential sends the coordinate vector at `-i` toward the Cartan
-coordinate at `i`, while the lowering exponential does the same from `i`. In both cases that
-coordinate is exactly the parameter, since its degree-one coefficient is `1` and every other
+$`i`, the raising divided-power exponential sends the coordinate vector at $`-i` toward the Cartan
+coordinate at $`i`, while the lowering exponential does the same from $`i`. In both cases that
+coordinate is exactly the parameter, since its degree-one coefficient is $`1` and every other
 divided-power coefficient vanishes.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.geckRootSubgroupMatrix_apply`: a distinguished matrix entry recovers the
-  parameter of a numbered root subgroup.
-* `TauCeti.DynkinType.geckRootSubgroupPoints_injective`: every numbered root-subgroup map on
-  points is injective.
-* `TauCeti.DynkinType.geckRootSubgroupCoordinateMap_surjective`: the coordinate map of every
-  numbered Geck root subgroup is surjective.
-* `TauCeti.DynkinType.isClosedImmersion_geckRootSubgroup`: every numbered root-subgroup map
-  `𝔾ₐ → G` is a closed immersion.
-* `TauCeti.DynkinType.geckRootSubgroupClosedSubgroupIso`: the resulting closed subgroup is
-  canonically isomorphic to `𝔾ₐ`.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupMatrix_apply`: a distinguished matrix entry recovers
+  the parameter of a numbered root subgroup.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupPoints_injective`: every numbered root-subgroup map
+  on points is injective.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupCoordinateMap_surjective`: the coordinate map of
+  every numbered Geck root subgroup is surjective.
+* {forward}`TauCeti.DynkinType.isClosedImmersion_geckRootSubgroup`: every numbered root-subgroup map
+  $`\mathbb{G}_a \to G` is a closed immersion.
+* {forward}`TauCeti.DynkinType.geckRootSubgroupClosedSubgroupIso`: the resulting closed subgroup is
+  canonically isomorphic to $`\mathbb{G}_a`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
 
 This supplies the closed-root-subgroup condition of a pinning.
 -/
@@ -159,7 +162,7 @@ theorem geckRootSubgroupMatrix_apply (i : Fin t.rank ⊕ Fin t.rank)
     have htwo := t.two_le_nilpotencyClass_geckRootOperator ht i
     exact (hnot (Finset.mem_range.mpr htwo)).elim
 
-/-- **Every parametrized numbered root subgroup in the Geck carrier points is injective.** -/
+/-- *Every parametrized numbered root subgroup in the Geck carrier points is injective.* -/
 theorem geckRootSubgroupPoints_injective (i : Fin t.rank ⊕ Fin t.rank)
     (A : Type v) [CommRing A] : Function.Injective (t.geckRootSubgroupPoints ht i A) := by
   intro u u' huu'
@@ -232,7 +235,7 @@ noncomputable abbrev geckRootSubgroupCoordinateMap (i : Fin t.rank ⊕ Fin t.ran
     (t.isNilpotent_geckRepresentation_rootGenerator ht)
     (t.geckCoordinateBasisFin ht) (t.geckWeightFin ht) i
 
-/-- **The coordinate morphism of every numbered Geck root subgroup is surjective.** The explicit
+/-- *The coordinate morphism of every numbered Geck root subgroup is surjective.* The explicit
 Cartan/root matrix coordinate recovers the polynomial generator before and after factorization
 through the common-kernel quotient defining the carrier. -/
 theorem geckRootSubgroupCoordinateMap_surjective (i : Fin t.rank ⊕ Fin t.rank) :
@@ -245,8 +248,9 @@ theorem geckRootSubgroupCoordinateMap_surjective (i : Fin t.rank ⊕ Fin t.rank)
       (t.geckCoordinateBasisFin ht) (t.geckWeightFin ht) i
       (t.geckRepresentedRootCoordinateMap_surjective ht i)
 
-/-- **Every numbered root-subgroup map into the Geck carrier is a closed immersion.** Thus its
-scheme-theoretic image is a closed copy of `𝔾ₐ`, as required of the root subgroups in a pinning. -/
+/-- *Every numbered root-subgroup map into the Geck carrier is a closed immersion.* Thus its
+scheme-theoretic image is a closed copy of $`\mathbb{G}_a`, as required of the root subgroups in a
+pinning. -/
 instance isClosedImmersion_geckRootSubgroup (i : Fin t.rank ⊕ Fin t.rank) :
     IsClosedImmersion (t.geckRootSubgroup ht i).hom.hom.left := by
   let e₂ := (eqToHom (t.geckGroupScheme_def ht).symm).hom.hom.left
@@ -275,7 +279,7 @@ theorem mono_geckRootSubgroup (i : Fin t.rank ⊕ Fin t.rank) :
     Mono (t.geckRootSubgroup ht i) :=
   Grp.mono_of_mono_left (t.geckRootSubgroup ht i)
 
-/-- **A numbered Geck root subgroup as a closed subgroup scheme of the carrier.** -/
+/-- *A numbered Geck root subgroup as a closed subgroup scheme of the carrier.* -/
 noncomputable def geckRootSubgroupClosedSubgroup (i : Fin t.rank ⊕ Fin t.rank) :
     ClosedSubgroupScheme (t.geckGroupScheme ht) :=
   ClosedSubgroupScheme.mk (t.geckRootSubgroup ht i)

@@ -9,58 +9,63 @@ public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.CartanType
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectionPerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl groups of type D
 
-The classical roots of type `Dₙ` are the vectors `±eᵢ ± eⱼ` (`i ≠ j`) of `ℤⁿ`, the integral
-vectors of squared length two (`TauCeti.DynkinType.TypeDRoot`). The hyperoctahedral group
-`ℤˣ ≀ Sym(n)` of signed permutations of the coordinates preserves the dot product, so it permutes
-these roots, and for `n ≥ 2` it acts on them faithfully. The reflection in `eᵢ - eⱼ` is the
-transposition of the coordinates `i` and `j`, and the reflection in `±(eᵢ + eⱼ)` is that
-transposition followed by the sign change of both coordinates. Transpositions and double sign
-changes generate the signed permutations with an even number of sign changes, the kernel of the
-product of the signs. So the classical reflections generate exactly the image of that kernel, of
-order `2ⁿ⁻¹ · n!`.
+The classical roots of type $`D_n` are the vectors $`\pm e_i \pm e_j` ($`i \ne j`) of
+$`\mathbb{Z}^n`, the integral vectors of squared length two ({name}`TauCeti.DynkinType.TypeDRoot`).
+The hyperoctahedral group $`\mathbb{Z}^\times \wr \operatorname{Sym}(n)` of signed permutations of
+the coordinates preserves the dot product, so it permutes these roots, and for $`n \ge 2` it acts on
+them faithfully. The reflection in $`e_i - e_j` is the transposition of the coordinates $`i` and
+$`j`, and the reflection in $`\pm(e_i + e_j)` is that transposition followed by the sign change of
+both coordinates. Transpositions and double sign changes generate the signed permutations with an
+even number of sign changes, the kernel of the product of the signs. So the classical reflections
+generate exactly the image of that kernel, of order $`2^{n-1} \cdot n!`.
 
-The pinned datum of type `Dₙ` permutes its root indices as the classical reflections permute the
-classical roots (`TauCeti.DynkinType.typeDRootEquiv_reflectionPerm`), and its Weyl group acts
+The pinned datum of type $`D_n` permutes its root indices as the classical reflections permute the
+classical roots ({name}`TauCeti.DynkinType.typeDRootEquiv_reflectionPerm`), and its Weyl group acts
 faithfully on its root indices. This identifies its Weyl group with the even-sign subgroup; the
 pinned rational root system has the same reflection permutations. Since the Weyl group of a root
-system over `ℚ` depends only on its Cartan type
-(`TauCeti.nonempty_weylGroup_mulEquiv_of_hasCartanType`), every root system over `ℚ` with a base
-of Cartan type `Dₙ` has Weyl group of order `2ⁿ⁻¹ · n!`.
+system over $`\mathbb{Q}` depends only on its Cartan type
+({name}`TauCeti.nonempty_weylGroup_mulEquiv_of_hasCartanType`), every root system over $`\mathbb{Q}`
+with a base of Cartan type $`D_n` has Weyl group of order $`2^{n-1} \cdot n!`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.typeDWeylSubgroup`: the signed permutations of `n` coordinates with an even
-  number of sign changes.
-* `TauCeti.DynkinType.negSwap`: the signed permutation exchanging two distinct coordinates and
-  changing both their signs.
-* `TauCeti.DynkinType.typeDRootPermHom`: the action of signed permutations on the pinned root
-  indices of type `Dₙ`.
-* `TauCeti.DynkinType.typeDWeylGroupEquiv`: the Weyl group of the pinned integral datum of type
-  `Dₙ` is the even-sign subgroup.
-* `TauCeti.DynkinType.typeDRationalWeylGroupEquiv`: the same for the pinned rational root system.
+* {forward}`TauCeti.DynkinType.typeDWeylSubgroup`: the signed permutations of $`n` coordinates with
+  an even number of sign changes.
+* {forward}`TauCeti.DynkinType.negSwap`: the signed permutation exchanging two distinct coordinates
+  and changing both their signs.
+* {forward}`TauCeti.DynkinType.typeDRootPermHom`: the action of signed permutations on the pinned
+  root indices of type $`D_n`.
+* {forward}`TauCeti.DynkinType.typeDWeylGroupEquiv`: the Weyl group of the pinned integral datum of
+  type $`D_n` is the even-sign subgroup.
+* {forward}`TauCeti.DynkinType.typeDRationalWeylGroupEquiv`: the same for the pinned rational root
+  system.
 
 ## Main results
 
-* `TauCeti.DynkinType.closure_range_typeDRootReflectionEquiv`: the classical reflections generate
-  the image of the even-sign subgroup in the permutations of the classical roots.
-* `TauCeti.DynkinType.coe_typeDWeylGroupEquiv_ofIdx_typeDRootSub` and
-  `TauCeti.DynkinType.coe_typeDWeylGroupEquiv_ofIdx_typeDRootAdd`: the reflection in `eᵢ - eⱼ` is
-  the transposition of `i` and `j`, and the reflection in `eᵢ + eⱼ` is `negSwap i j`; similarly
-  for the pinned rational root system.
-* `TauCeti.DynkinType.card_weylGroup_typeDSimplyConnectedRootDatum`: the Weyl group of the pinned
-  datum of type `Dₙ` has order `2ⁿ⁻¹ · n!`.
-* `RootPairing.card_weylGroup_of_hasCartanType_D`: so does the Weyl group of every finite reduced
-  crystallographic root system over `ℚ` with a base of Cartan type `Dₙ`.
+* {forward}`TauCeti.DynkinType.closure_range_typeDRootReflectionEquiv`: the classical reflections
+  generate the image of the even-sign subgroup in the permutations of the classical roots.
+* {forward}`TauCeti.DynkinType.coe_typeDWeylGroupEquiv_ofIdx_typeDRootSub` and
+  {forward}`TauCeti.DynkinType.coe_typeDWeylGroupEquiv_ofIdx_typeDRootAdd`: the reflection in
+  $`e_i - e_j` is the transposition of $`i` and $`j`, and the reflection in $`e_i + e_j` is
+  {forward_lean (ns := TauCeti.DynkinType)}`negSwap i j`; similarly for the pinned rational root
+  system.
+* {forward}`TauCeti.DynkinType.card_weylGroup_typeDSimplyConnectedRootDatum`: the Weyl group of the
+  pinned datum of type $`D_n` has order $`2^{n-1} \cdot n!`.
+* {forward}`RootPairing.card_weylGroup_of_hasCartanType_D`: so does the Weyl group of every finite
+  reduced crystallographic root system over $`\mathbb{Q}` with a base of Cartan type $`D_n`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Section 2.10.
-* S. Fomin and N. Reading, *Root systems and generalized associahedra*, Lecture 2, §2.5.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Section 2.10.
+* S. Fomin and N. Reading, _Root systems and generalized associahedra_, Lecture 2, §2.5.
 -/
 
 public section
@@ -79,19 +84,19 @@ variable {n : ℕ}
 
 /-! ## The even-sign subgroup -/
 
-/-- The Weyl group of type `Dₙ` in its classical model: the signed permutations of the `n`
+/-- The Weyl group of type $`D_n` in its classical model: the signed permutations of the {lean}`n`
 coordinates with an even number of sign changes, the kernel of the product of the signs on the
-hyperoctahedral group `ℤˣ ≀ Sym(n)`. -/
+hyperoctahedral group $`\mathbb{Z}^\times \wr \operatorname{Sym}(n)`. -/
 def typeDWeylSubgroup (n : ℕ) : Subgroup (WreathProduct ℤˣ (Fin n)) :=
   (WreathProduct.baseProd ℤˣ (Fin n)).ker
 
-/-- A signed permutation lies in the even-sign subgroup when the product of its signs is `1`. -/
+/-- A signed permutation lies in the even-sign subgroup when the product of its signs is $`1`. -/
 @[simp]
 theorem mem_typeDWeylSubgroup_iff {w : WreathProduct ℤˣ (Fin n)} :
     w ∈ typeDWeylSubgroup n ↔ ∏ i, w.left i = 1 := by
   rw [typeDWeylSubgroup, MonoidHom.mem_ker, WreathProduct.baseProd_apply]
 
-/-- In positive rank the even-sign subgroup has order `2ⁿ⁻¹ · n!`, half the order of the
+/-- In positive rank the even-sign subgroup has order $`2^{n-1} \cdot n!`, half the order of the
 hyperoctahedral group. -/
 theorem card_typeDWeylSubgroup (hn : 1 ≤ n) :
     Nat.card (typeDWeylSubgroup n) = 2 ^ (n - 1) * n.factorial := by
@@ -106,7 +111,7 @@ theorem card_typeDWeylSubgroup (hn : 1 ≤ n) :
 
 /-! ## The action on the classical roots -/
 
-/-- Signed permutations of the coordinates permute the classical roots of type `Dₙ`, the integral
+/-- Signed permutations of the coordinates permute the classical roots of type $`D_n`, the integral
 vectors of squared length two. -/
 instance : MulAction (WreathProduct ℤˣ (Fin n)) (TypeDRoot n) where
   smul w x := ⟨w • x.val, by rw [WreathProduct.smul_dotProduct_smul, x.property]⟩
@@ -119,8 +124,8 @@ theorem coe_smul_typeDRoot (w : WreathProduct ℤˣ (Fin n)) (x : TypeDRoot n) :
     ((w • x : TypeDRoot n) : Fin n → ℤ) = w • (x : Fin n → ℤ) :=
   (rfl)
 
-/-- A signed permutation fixing the roots `eᵢ + eⱼ` and `eᵢ - eⱼ` fixes the coordinate `i` with
-sign `1`. -/
+/-- A signed permutation fixing the roots $`e_i + e_j` and $`e_i - e_j` fixes the coordinate
+{lean}`i` with sign $`1`. -/
 private theorem right_apply_eq_and_left_eq_one {w : WreathProduct ℤˣ (Fin n)} {i j : Fin n}
     (hij : i ≠ j) (hadd : w • typeDRootAdd hij = typeDRootAdd hij)
     (hsub : w • typeDRootSub hij = typeDRootSub hij) :
@@ -136,7 +141,8 @@ private theorem right_apply_eq_and_left_eq_one {w : WreathProduct ℤˣ (Fin n)}
     by_cases hk : w.right i = i <;> by_cases hj : w.right i = j <;>
     simp_all
 
-/-- For `n ≥ 2` a signed permutation fixing every classical root of type `Dₙ` is the identity. -/
+/-- For $`n \ge 2` a signed permutation fixing every classical root of type $`D_n` is the identity.
+-/
 theorem eq_one_of_forall_smul_typeDRoot_eq (hn : 2 ≤ n) {w : WreathProduct ℤˣ (Fin n)}
     (hw : ∀ x : TypeDRoot n, w • x = x) : w = 1 := by
   have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
@@ -154,25 +160,27 @@ private theorem typeDRootReflectionEquiv_eq_toPerm {u : TypeDRoot n}
     rw [typeDRootReflectionEquiv_apply, typeDRootReflection_val, MulAction.toPerm_apply,
       coe_smul_typeDRoot, h]
 
-/-- For `i ≠ j`, the signed permutation exchanging the coordinates `i` and `j` and changing both
-their signs. For `i = j` the two sign changes cancel and `negSwap i i = 1`. -/
+/-- For $`i \ne j`, the signed permutation exchanging the coordinates {lean}`i` and {lean}`j` and
+changing both their signs. For $`i = j` the two sign changes cancel and {lean}`negSwap i i = 1`. -/
 def negSwap (i j : Fin n) : WreathProduct ℤˣ (Fin n) :=
   SemidirectProduct.inl (Pi.mulSingle i (-1) * Pi.mulSingle j (-1)) *
     SemidirectProduct.inr (Equiv.swap i j)
 
-/-- The signs of `negSwap i j`: for `i ≠ j`, `-1` at the coordinates `i` and `j` and `1`
-elsewhere (for `i = j` the two factors cancel). -/
+/-- The signs of {lean}`negSwap i j`: for $`i \ne j`, $`-1` at the coordinates {lean}`i` and
+{lean}`j` and $`1` elsewhere (for $`i = j` the two factors cancel). -/
 @[simp]
 theorem left_negSwap (i j : Fin n) :
     (negSwap i j).left = Pi.mulSingle i (-1) * Pi.mulSingle j (-1) := by
   simp [negSwap]
 
-/-- The underlying permutation of `negSwap i j` is the transposition of `i` and `j`. -/
+/-- The underlying permutation of {lean}`negSwap i j` is the transposition of {lean}`i` and
+{lean}`j`. -/
 @[simp]
 theorem right_negSwap (i j : Fin n) : (negSwap i j).right = Equiv.swap i j := by
   simp [negSwap]
 
-/-- The reflection in `eᵢ - eⱼ` is the transposition of the coordinates `i` and `j`. -/
+/-- The reflection in $`e_i - e_j` is the transposition of the coordinates {lean}`i` and {lean}`j`.
+-/
 private theorem typeDRootReflectionEquiv_typeDRootSub {i j : Fin n} (hij : i ≠ j) :
     typeDRootReflectionEquiv (typeDRootSub hij) =
       MulAction.toPerm (SemidirectProduct.inr (Equiv.swap i j) : WreathProduct ℤˣ (Fin n)) := by
@@ -183,8 +191,8 @@ private theorem typeDRootReflectionEquiv_typeDRootSub {i j : Fin n} (hij : i ≠
     · simp [coe_typeDRootSub, hki]
     · simp [coe_typeDRootSub, Equiv.swap_apply_of_ne_of_ne hki hkj, hki, hkj]
 
-/-- The reflection in a root `u` with `u = eᵢ + eⱼ` or `u = -(eᵢ + eⱼ)` exchanges the coordinates
-`i` and `j` and changes both their signs. -/
+/-- The reflection in a root {lean}`u` with $`u = e_i + e_j` or $`u = -(e_i + e_j)` exchanges the
+coordinates {lean}`i` and {lean}`j` and changes both their signs. -/
 private theorem typeDRootReflectionEquiv_eq_negSwap {i j : Fin n} (hij : i ≠ j) {u : TypeDRoot n}
     (hu : u.val = Pi.single i 1 + Pi.single j 1 ∨ u.val = -(Pi.single i 1 + Pi.single j 1)) :
     typeDRootReflectionEquiv u = MulAction.toPerm (negSwap i j) := by
@@ -210,7 +218,7 @@ private theorem negSwap_mem_typeDWeylSubgroup (i j : Fin n) :
     negSwap i j ∈ typeDWeylSubgroup n := by
   simp [mem_typeDWeylSubgroup_iff, negSwap, Finset.prod_mul_distrib]
 
-/-- **The classical reflections of type `Dₙ` generate the even-sign subgroup**: the subgroup of
+/-- *The classical reflections of type $`D_n` generate the even-sign subgroup*: the subgroup of
 permutations of the classical roots generated by the reflections is the image of the signed
 permutations with an even number of sign changes. -/
 theorem closure_range_typeDRootReflectionEquiv :
@@ -247,28 +255,28 @@ theorem closure_range_typeDRootReflectionEquiv :
 
 /-! ## The pinned root indices -/
 
-/-- The action of signed permutations on the pinned root indices of type `Dₙ`, transported from
-the classical roots along the enumeration `TauCeti.DynkinType.typeDRootEquiv`. -/
+/-- The action of signed permutations on the pinned root indices of type $`D_n`, transported from
+the classical roots along the enumeration {name}`TauCeti.DynkinType.typeDRootEquiv`. -/
 def typeDRootPermHom (n : ℕ) (hn : 4 ≤ n) :
     WreathProduct ℤˣ (Fin n) →* Equiv.Perm (Fin (2 * n * (n - 1))) :=
   (typeDRootEquiv n hn).symm.permCongrHom.toMonoidHom.comp (MulAction.toPermHom _ _)
 
-/-- A signed permutation moves the root index `k` to the index of its image of the `k`-th
-classical root. -/
+/-- A signed permutation moves the root index {lean}`k` to the index of its image of the
+{lean}`k`-th classical root. -/
 @[simp]
 theorem typeDRootEquiv_typeDRootPermHom_apply (hn : 4 ≤ n) (w : WreathProduct ℤˣ (Fin n))
     (k : Fin (2 * n * (n - 1))) :
     typeDRootEquiv n hn (typeDRootPermHom n hn w k) = w • typeDRootEquiv n hn k := by
   simp [typeDRootPermHom, Equiv.permCongrHom, Equiv.permCongr_apply]
 
-/-- The action of signed permutations on the pinned root indices of type `Dₙ` is faithful. -/
+/-- The action of signed permutations on the pinned root indices of type $`D_n` is faithful. -/
 theorem typeDRootPermHom_injective (hn : 4 ≤ n) : Injective (typeDRootPermHom n hn) := by
   refine (injective_iff_map_eq_one _).mpr fun w hw ↦ eq_one_of_forall_smul_typeDRoot_eq (by omega)
     fun x ↦ ?_
   obtain ⟨k, rfl⟩ := (typeDRootEquiv n hn).surjective x
   rw [← typeDRootEquiv_typeDRootPermHom_apply, hw, Equiv.Perm.one_apply]
 
-/-- The pinned reflection permutations of type `Dₙ` are the classical reflections, transported to
+/-- The pinned reflection permutations of type $`D_n` are the classical reflections, transported to
 the root indices. -/
 private theorem reflectionPerm_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) :
     (typeDSimplyConnectedRootDatum n hn).reflectionPerm =
@@ -278,7 +286,7 @@ private theorem reflectionPerm_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) :
   refine Equiv.ext fun l ↦ (typeDRootEquiv n hn).injective ?_
   simp [Equiv.permCongrHom, Equiv.permCongr_apply]
 
-/-- The pinned Weyl group of type `Dₙ` permutes the root indices exactly as the even-sign subgroup
+/-- The pinned Weyl group of type $`D_n` permutes the root indices exactly as the even-sign subgroup
 does. -/
 private theorem range_weylGroupToPerm_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) :
     (typeDSimplyConnectedRootDatum n hn).weylGroupToPerm.range =
@@ -292,9 +300,10 @@ private theorem typeDRootPermHom_domRestrict_injective (hn : 4 ≤ n) :
     Injective ((typeDRootPermHom n hn).domRestrict (typeDWeylSubgroup n)) :=
   fun _ _ h ↦ Subtype.ext (typeDRootPermHom_injective hn h)
 
-/-- **The Weyl group of the pinned integral datum of type `Dₙ` is the group of signed permutations
-of `n` coordinates with an even number of sign changes**, acting on the root indices as on the
-classical roots `±eᵢ ± eⱼ`; see `TauCeti.DynkinType.typeDRootPermHom_typeDWeylGroupEquiv`. -/
+/-- *The Weyl group of the pinned integral datum of type $`D_n` is the group of signed permutations
+of {lean}`n` coordinates with an even number of sign changes*, acting on the root indices as on the
+classical roots $`\pm e_i \pm e_j`; see
+{forward}`TauCeti.DynkinType.typeDRootPermHom_typeDWeylGroupEquiv`. -/
 noncomputable def typeDWeylGroupEquiv (n : ℕ) (hn : 4 ≤ n) :
     (typeDSimplyConnectedRootDatum n hn).weylGroup ≃* typeDWeylSubgroup n :=
   (MonoidHom.ofInjective (weylGroupToPerm_injective_of_corootSpan_eq_top _
@@ -302,7 +311,7 @@ noncomputable def typeDWeylGroupEquiv (n : ℕ) (hn : 4 ≤ n) :
     (MulEquiv.subgroupCongr (range_weylGroupToPerm_typeDSimplyConnectedRootDatum hn)).trans
       (MonoidHom.ofInjective (typeDRootPermHom_domRestrict_injective hn)).symm
 
-/-- The signed permutation attached to a Weyl-group element of the pinned datum of type `Dₙ`
+/-- The signed permutation attached to a Weyl-group element of the pinned datum of type $`D_n`
 induces its permutation of the root indices. -/
 @[simp]
 theorem typeDRootPermHom_typeDWeylGroupEquiv (hn : 4 ≤ n)
@@ -313,8 +322,8 @@ theorem typeDRootPermHom_typeDWeylGroupEquiv (hn : 4 ≤ n)
     ← MonoidHom.domRestrict_apply, MonoidHom.apply_ofInjective_symm, MulEquiv.subgroupCongr_apply,
     MonoidHom.ofInjective_apply]
 
-/-- The reflection in a classical root `u` goes to a signed permutation acting on the classical
-roots as the reflection in `u`. -/
+/-- The reflection in a classical root {lean}`u` goes to a signed permutation acting on the
+classical roots as the reflection in {lean}`u`. -/
 private theorem coe_typeDWeylGroupEquiv_ofIdx_symm (hn : 4 ≤ n) {u : TypeDRoot n}
     {w : WreathProduct ℤˣ (Fin n)} (h : typeDRootReflectionEquiv u = MulAction.toPerm w) :
     (typeDWeylGroupEquiv n hn (weylGroup.ofIdx (typeDSimplyConnectedRootDatum n hn)
@@ -326,8 +335,8 @@ private theorem coe_typeDWeylGroupEquiv_ofIdx_symm (hn : 4 ≤ n) {u : TypeDRoot
     typeDRootEquiv_typeDRootPermHom_apply, Equiv.apply_symm_apply, ← typeDRootReflectionEquiv_apply,
     h, MulAction.toPerm_apply]
 
-/-- Under the type-`Dₙ` Weyl-group equivalence, the reflection in the root `eᵢ - eⱼ` is the
-transposition of the coordinates `i` and `j`. -/
+/-- Under the type-$`D_n` Weyl-group equivalence, the reflection in the root $`e_i - e_j` is the
+transposition of the coordinates {lean}`i` and {lean}`j`. -/
 @[simp]
 theorem coe_typeDWeylGroupEquiv_ofIdx_typeDRootSub (hn : 4 ≤ n) {i j : Fin n} (hij : i ≠ j) :
     (typeDWeylGroupEquiv n hn (weylGroup.ofIdx (typeDSimplyConnectedRootDatum n hn)
@@ -335,9 +344,9 @@ theorem coe_typeDWeylGroupEquiv_ofIdx_typeDRootSub (hn : 4 ≤ n) {i j : Fin n} 
       SemidirectProduct.inr (Equiv.swap i j) :=
   coe_typeDWeylGroupEquiv_ofIdx_symm hn (typeDRootReflectionEquiv_typeDRootSub hij)
 
-/-- Under the type-`Dₙ` Weyl-group equivalence, the reflection in the root `eᵢ + eⱼ` exchanges
-the coordinates `i` and `j` and changes both their signs. The reflection in `-(eᵢ + eⱼ)` is the
-same Weyl-group element (`RootPairing.weylGroup.ofIdx_neg`). -/
+/-- Under the type-$`D_n` Weyl-group equivalence, the reflection in the root $`e_i + e_j` exchanges
+the coordinates {lean}`i` and {lean}`j` and changes both their signs. The reflection in
+$`-(e_i + e_j)` is the same Weyl-group element ({name}`RootPairing.weylGroup.ofIdx_neg`). -/
 @[simp]
 theorem coe_typeDWeylGroupEquiv_ofIdx_typeDRootAdd (hn : 4 ≤ n) {i j : Fin n} (hij : i ≠ j) :
     (typeDWeylGroupEquiv n hn (weylGroup.ofIdx (typeDSimplyConnectedRootDatum n hn)
@@ -356,7 +365,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGrou
 include hQ hinj
 
 /-- Compare a root pairing whose Weyl group acts faithfully on the root indices, with the pinned
-reflection permutations of type `Dₙ`, with the even-sign subgroup. -/
+reflection permutations of type $`D_n`, with the even-sign subgroup. -/
 private noncomputable def typeDWeylGroupEquivOf : Q.weylGroup ≃* typeDWeylSubgroup n :=
   (weylGroupEquivOfReflectionPermEq Q (typeDSimplyConnectedRootDatum n hn) hQ hinj
     (weylGroupToPerm_injective_of_corootSpan_eq_top _
@@ -374,7 +383,7 @@ private theorem typeDWeylGroupEquivOf_ofIdx (k : Fin (2 * n * (n - 1))) :
 
 end Realization
 
-/-- **The Weyl group of the pinned integral datum of type `Dₙ` has order `2ⁿ⁻¹ · n!`.** -/
+/-- *The Weyl group of the pinned integral datum of type $`D_n` has order $`2^{n-1} \cdot n!`.* -/
 theorem card_weylGroup_typeDSimplyConnectedRootDatum (hn : 4 ≤ n) :
     Nat.card (typeDSimplyConnectedRootDatum n hn).weylGroup = 2 ^ (n - 1) * n.factorial := by
   rw [Nat.card_congr (typeDWeylGroupEquiv n hn).toEquiv, card_typeDWeylSubgroup (by omega)]
@@ -384,9 +393,9 @@ private theorem reflectionPerm_rationalRootSystem_D (hn : 4 ≤ n) :
       (typeDSimplyConnectedRootDatum n hn).reflectionPerm := by
   rw [reflectionPerm_rationalRootSystem, simplyConnectedRootDatum_D]
 
-/-- The pinned rational root system of type `Dₙ` has as Weyl group the signed permutations of `n`
-coordinates with an even number of sign changes. It has the same reflection permutations as the
-integral datum, so the same comparison applies. -/
+/-- The pinned rational root system of type $`D_n` has as Weyl group the signed permutations of
+{lean}`n` coordinates with an even number of sign changes. It has the same reflection permutations
+as the integral datum, so the same comparison applies. -/
 noncomputable def typeDRationalWeylGroupEquiv (n : ℕ) (hn : 4 ≤ n) :
     ((DynkinType.D n).rationalRootSystem (DynkinType.valid_D.mpr hn)).weylGroup ≃*
       typeDWeylSubgroup n :=
@@ -394,7 +403,7 @@ noncomputable def typeDRationalWeylGroupEquiv (n : ℕ) (hn : 4 ≤ n) :
     (weylGroupToPerm_injective ((DynkinType.D n).rationalRootSystem (DynkinType.valid_D.mpr hn)))
 
 /-- The signed permutation attached to a Weyl-group element of the pinned rational root system of
-type `Dₙ` induces its permutation of the root indices. -/
+type $`D_n` induces its permutation of the root indices. -/
 @[simp]
 theorem typeDRootPermHom_typeDRationalWeylGroupEquiv (hn : 4 ≤ n)
     (w : ((DynkinType.D n).rationalRootSystem (DynkinType.valid_D.mpr hn)).weylGroup) :
@@ -402,8 +411,8 @@ theorem typeDRootPermHom_typeDRationalWeylGroupEquiv (hn : 4 ≤ n)
       ((DynkinType.D n).rationalRootSystem (DynkinType.valid_D.mpr hn)).weylGroupToPerm w :=
   typeDRootPermHom_typeDWeylGroupEquivOf hn _ _ _ w
 
-/-- Under the rational type-`Dₙ` Weyl-group equivalence, the reflection in the root `eᵢ - eⱼ` is
-the transposition of the coordinates `i` and `j`. -/
+/-- Under the rational type-$`D_n` Weyl-group equivalence, the reflection in the root $`e_i - e_j`
+is the transposition of the coordinates {lean}`i` and {lean}`j`. -/
 @[simp]
 theorem coe_typeDRationalWeylGroupEquiv_ofIdx_typeDRootSub (hn : 4 ≤ n) {i j : Fin n}
     (hij : i ≠ j) :
@@ -414,8 +423,8 @@ theorem coe_typeDRationalWeylGroupEquiv_ofIdx_typeDRootSub (hn : 4 ≤ n) {i j :
   (congrArg Subtype.val (typeDWeylGroupEquivOf_ofIdx hn _ _ _ _)).trans
     (coe_typeDWeylGroupEquiv_ofIdx_typeDRootSub hn hij)
 
-/-- Under the rational type-`Dₙ` Weyl-group equivalence, the reflection in the root `eᵢ + eⱼ`
-exchanges the coordinates `i` and `j` and changes both their signs. -/
+/-- Under the rational type-$`D_n` Weyl-group equivalence, the reflection in the root $`e_i + e_j`
+exchanges the coordinates {lean}`i` and {lean}`j` and changes both their signs. -/
 @[simp]
 theorem coe_typeDRationalWeylGroupEquiv_ofIdx_typeDRootAdd (hn : 4 ≤ n) {i j : Fin n}
     (hij : i ≠ j) :
@@ -439,8 +448,8 @@ open TauCeti
 variable {ι M N : Type*} [AddCommGroup M] [Module ℚ M] [AddCommGroup N] [Module ℚ N] [Finite ι]
   {P : RootPairing ι ℚ M N} [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced] {n : ℕ}
 
-/-- **The Weyl group of type `Dₙ` has order `2ⁿ⁻¹ · n!`**, for every finite reduced
-crystallographic root system over `ℚ` with a base of Cartan type `Dₙ`, `n ≥ 4`. -/
+/-- *The Weyl group of type $`D_n` has order $`2^{n-1} \cdot n!`*, for every finite reduced
+crystallographic root system over $`\mathbb{Q}` with a base of Cartan type $`D_n`, $`n \ge 4`. -/
 theorem card_weylGroup_of_hasCartanType_D (hn : 4 ≤ n) {b : P.Base}
     (h : HasCartanType P b (.D n)) :
     Nat.card P.weylGroup = 2 ^ (n - 1) * n.factorial := by

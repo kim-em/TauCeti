@@ -10,97 +10,102 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.Basic
 public import TauCeti.RepresentationTheory.Spin.Weight
 import TauCeti.Data.Finset.Basic
 import TauCeti.Data.List.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Type `D` spin weights in the simply connected character lattice
+# Type $`D` spin weights in the simply connected character lattice
 
-The spinor module has weights `1 / 2 * (±e₀ ± ⋯ ± e_{n-1})` in the usual orthonormal
-coordinates. The simply connected type `Dₙ` datum instead writes its character lattice in the
-fundamental-weight basis, so a weight is recorded by its pairings with the simple coroots. In
+The spinor module has weights $`1 / 2 \cdot (\pm e_0 \pm \cdots \pm e_{n-1})` in the usual
+orthonormal coordinates. The simply connected type $`D_n` datum instead writes its character lattice
+in the fundamental-weight basis, so a weight is recorded by its pairings with the simple coroots. In
 Bourbaki's numbering these are
 
-```text
+```
 eᵢ - eᵢ₊₁  (i + 1 < n),       e_{n-2} + e_{n-1}  (i + 1 = n),
 ```
 
-and the pinned datum uses the numbering of Mathlib's `CartanMatrix.D n`, its reverse: index `i`
-carries the Bourbaki coroot at index `i.rev`, so that the fork nodes are `0` and `1`.
+and the pinned datum uses the numbering of Mathlib's {forward_lean}`CartanMatrix.D n`, its reverse:
+index $`i` carries the Bourbaki coroot at index {forward_lean}`(i : Fin n).rev`, so that the fork
+nodes are $`0` and $`1`.
 
 In those coordinates all spin weights are integral. This file defines the resulting sign-vector
-family, first in Bourbaki's numbering (`TauCeti.DynkinType.typeDBourbakiSpinWeight`) and then in
-the numbering of `CartanMatrix.D n` (`TauCeti.DynkinType.typeDSpinWeight`), compares it
-coordinate by coordinate with `TauCeti.spinWeight`, and proves that the family spans the full
-character lattice `Fin n → ℤ`. Using all spinor weights is essential in even rank: either
-half-spin family alone reaches only one of the two nonzero spinor cosets of the root lattice.
+family, first in Bourbaki's numbering ({forward}`TauCeti.DynkinType.typeDBourbakiSpinWeight`) and
+then in the numbering of {forward_lean}`CartanMatrix.D n`
+({forward}`TauCeti.DynkinType.typeDSpinWeight`), compares it coordinate by coordinate with
+{name}`TauCeti.spinWeight`, and proves that the family spans the full character lattice
+{forward_lean}`Fin n → ℤ`. Using all spinor weights is essential in even rank: either half-spin
+family alone reaches only one of the two nonzero spinor cosets of the root lattice.
 
-The type-`D` graph automorphism changes the sign of the final orthonormal coordinate. On the
+The type-$`D` graph automorphism changes the sign of the final orthonormal coordinate. On the
 sign-set indexing the spin basis, this toggles membership of the final index. The resulting
 permutation exchanges the even and odd half-spin bases and carries each spin weight through the
-fork-node permutation `TauCeti.graphPermD`. Thus the full spin module, rather than either
+fork-node permutation {name}`TauCeti.graphPermD`. Thus the full spin module, rather than either
 half-spin summand by itself, is the weight-stable input for the graph-twisted carrier.
 
-The spanning result is the full-weight input needed to construct the simply connected type `D`
+The spanning result is the full-weight input needed to construct the simply connected type $`D`
 Chevalley carrier from the spin representation. The adjoint representation supplies only the
 index-four root lattice.
 
-The second half of the file describes how the Weyl group moves the spin basis around, uniformly
-in the rank. Reflection in a chain simple root `eᵢ - eᵢ₊₁` exchanges two adjacent signs;
-reflection in the fork simple root `e_{n-2} + e_{n-1}` exchanges the last two signs and reverses
-both. Both act on the indexing sign sets, giving `TauCeti.DynkinType.typeDSpinReflection`, and
-both change the number of positive signs by an even amount. Every pairing of a spin weight with
-a simple coroot is `-1`, `0`, or `1`, and the spin weights are pairwise distinct, so the spin
-module is multiplicity free, and the orbits of the simple reflections on its basis are exactly
-the two half-spin parity classes. So the weight basis of the full spin module splits into two
-Weyl orbits, and its weights alone do not exhibit it as irreducible.
+The second half of the file describes how the Weyl group moves the spin basis around, uniformly in
+the rank. Reflection in a chain simple root $`e_i - e_{i+1}` exchanges two adjacent signs;
+reflection in the fork simple root $`e_{n-2} + e_{n-1}` exchanges the last two signs and reverses
+both. Both act on the indexing sign sets, giving {forward}`TauCeti.DynkinType.typeDSpinReflection`,
+and both change the number of positive signs by an even amount. Every pairing of a spin weight with
+a simple coroot is $`-1`, $`0`, or $`1`, and the spin weights are pairwise distinct, so the spin
+module is multiplicity free, and the orbits of the simple reflections on its basis are exactly the
+two half-spin parity classes. So the weight basis of the full spin module splits into two Weyl
+orbits, and its weights alone do not exhibit it as irreducible.
 
 ## Main declarations
 
-The declarations below are in the numbering of `CartanMatrix.D n`; each has a counterpart with
-`Bourbaki` in its name in Bourbaki's numbering.
+The declarations below are in the numbering of {forward_lean}`CartanMatrix.D n`; each has a
+counterpart with {lit}`Bourbaki` in its name in Bourbaki's numbering.
 
-* `TauCeti.DynkinType.typeDSpinWeight`: a spin weight in fundamental-weight coordinates.
-* `TauCeti.DynkinType.algebraMap_typeDSpinWeight_eq_dotProduct`: comparison with the
-  half-integer orthonormal coordinates of `TauCeti.spinWeight`.
-* `TauCeti.DynkinType.typeDSpinWeight_univ_apply`,
-  `TauCeti.DynkinType.typeDSpinWeight_univ_eq_single`, and
-  `TauCeti.DynkinType.typeDSpinWeight_univ_erase_last_eq_single`: the fundamental weights of the
-  two fork nodes `0` and `1`.
-* `TauCeti.DynkinType.span_range_typeDSpinWeight_eq_top`: the spin weights generate the full
-  simply connected character lattice.
-* `TauCeti.DynkinType.typeDSpinGraphPerm`: the graph symmetry on the spin basis, with
-  `TauCeti.DynkinType.typeDSpinWeight_typeDSpinGraphPerm_apply` recording its action on weights,
-  and `TauCeti.DynkinType.typeDSpinGraphPerm_of_mem` and
-  `TauCeti.DynkinType.typeDSpinGraphPerm_of_notMem` reading the toggle as an erasure or an
+* {forward}`TauCeti.DynkinType.typeDSpinWeight`: a spin weight in fundamental-weight coordinates.
+* {forward}`TauCeti.DynkinType.algebraMap_typeDSpinWeight_eq_dotProduct`: comparison with the
+  half-integer orthonormal coordinates of {name}`TauCeti.spinWeight`.
+* {forward}`TauCeti.DynkinType.typeDSpinWeight_univ_apply`,
+  {forward}`TauCeti.DynkinType.typeDSpinWeight_univ_eq_single`, and
+  {forward}`TauCeti.DynkinType.typeDSpinWeight_univ_erase_last_eq_single`: the fundamental weights
+  of the two fork nodes $`0` and $`1`.
+* {forward}`TauCeti.DynkinType.span_range_typeDSpinWeight_eq_top`: the spin weights generate the
+  full simply connected character lattice.
+* {forward}`TauCeti.DynkinType.typeDSpinGraphPerm`: the graph symmetry on the spin basis, with
+  {forward}`TauCeti.DynkinType.typeDSpinWeight_typeDSpinGraphPerm_apply` recording its action on
+  weights, and {forward}`TauCeti.DynkinType.typeDSpinGraphPerm_of_mem` and
+  {forward}`TauCeti.DynkinType.typeDSpinGraphPerm_of_notMem` reading the toggle as an erasure or an
   insertion.
-* `TauCeti.DynkinType.typeDSpinReflection`: the `i`-th simple reflection on the sign sets, with
-  `TauCeti.DynkinType.typeDSpinReflection_apply_apply` for involutivity.
-* `TauCeti.DynkinType.typeDSpinWeight_typeDSpinReflection_apply` and
-  `TauCeti.DynkinType.typeDSimplyConnectedRootDatum_reflection_typeDSpinWeight`: the reflection
-  formula against the `i`-th row of `CartanMatrix.D n`, and its identification with reflection in
-  the pinned datum.
-* `TauCeti.DynkinType.typeDSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one` and
-  `TauCeti.DynkinType.typeDSpinWeight_injective`: every pairing of a spin weight with a simple
-  coroot is `-1`, `0`, or `1`, and the spin weights are pairwise distinct.
-* `TauCeti.DynkinType.typeDSpinReflection_eq_self_iff`: a simple reflection fixes a sign set
-  exactly where the corresponding weight coordinate vanishes.
-* `TauCeti.DynkinType.typeDSpinReflection_typeDSpinReflection_fork`: the two fork reflections
-  compose to the toggle of the last two signs.
-* `TauCeti.DynkinType.even_card_typeDSpinReflection_iff` and
-  `TauCeti.DynkinType.exists_typeDSpinReflections_eq_iff`: the simple reflections preserve the
-  parity of a sign set, and two sign sets lie in one reflection orbit exactly when their parities
-  agree.
+* {forward}`TauCeti.DynkinType.typeDSpinReflection`: the $`i`-th simple reflection on the sign sets,
+  with {forward}`TauCeti.DynkinType.typeDSpinReflection_apply_apply` for involutivity.
+* {forward}`TauCeti.DynkinType.typeDSpinWeight_typeDSpinReflection_apply` and
+  {forward}`TauCeti.DynkinType.typeDSimplyConnectedRootDatum_reflection_typeDSpinWeight`: the
+  reflection formula against the $`i`-th row of {forward_lean}`CartanMatrix.D n`, and its
+  identification with reflection in the pinned datum.
+* {forward}`TauCeti.DynkinType.typeDSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one` and
+  {forward}`TauCeti.DynkinType.typeDSpinWeight_injective`: every pairing of a spin weight with a
+  simple coroot is $`-1`, $`0`, or $`1`, and the spin weights are pairwise distinct.
+* {forward}`TauCeti.DynkinType.typeDSpinReflection_eq_self_iff`: a simple reflection fixes a sign
+  set exactly where the corresponding weight coordinate vanishes.
+* {forward}`TauCeti.DynkinType.typeDSpinReflection_typeDSpinReflection_fork`: the two fork
+  reflections compose to the toggle of the last two signs.
+* {forward}`TauCeti.DynkinType.even_card_typeDSpinReflection_iff` and
+  {forward}`TauCeti.DynkinType.exists_typeDSpinReflections_eq_iff`: the simple reflections preserve
+  the parity of a sign set, and two sign sets lie in one reflection orbit exactly when their
+  parities agree.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 13.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 13.2.
 
-The integral-coordinate and spanning API follows the parallel type `B` construction in Tau Ceti
-PR #4847. The fork coordinate and the use of both half-spin parities are the type `D` changes.
+The integral-coordinate and spanning API follows the parallel type $`B` construction in Tau Ceti
+PR #4847. The fork coordinate and the use of both half-spin parities are the type $`D` changes.
 The shape of the reflection interface, from the involution on basis indices through the
-coordinate equation to the orbit statement, follows the fixed-rank type-`E₆` one in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`.
+coordinate equation to the orbit statement, follows the fixed-rank type-$`E_6` one in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight`.
 -/
 
 public section
@@ -112,10 +117,10 @@ open scoped symmDiff
 
 /-! ## Integral spin weights -/
 
-/-- The weight of a type `Dₙ` spinor basis vector in fundamental-weight coordinates.
+/-- The weight of a type $`D_n` spinor basis vector in fundamental-weight coordinates.
 
-The finite set `s` records the positive signs. At a nonterminal node the coordinate is the
-half-difference of two adjacent signs, hence `1`, `0`, or `-1`. At the terminal fork node it is
+The finite set {lean}`s` records the positive signs. At a nonterminal node the coordinate is the
+half-difference of two adjacent signs, hence $`1`, $`0`, or $`-1`. At the terminal fork node it is
 the half-sum of the last two signs. -/
 def typeDBourbakiSpinWeight {n : ℕ} (s : Finset (Fin n)) (i : Fin n) : ℤ :=
   if h : (i : ℕ) + 1 < n then
@@ -125,7 +130,7 @@ def typeDBourbakiSpinWeight {n : ℕ} (s : Finset (Fin n)) (i : Fin n) : ℤ :=
     (if (⟨(i : ℕ) - 1, by have := i.isLt; omega⟩ : Fin n) ∈ s then 1 else 0) +
       (if i ∈ s then 1 else 0) - 1
 
-/-- The coordinate formula for a type `D` spin weight. -/
+/-- The coordinate formula for a type {name}`D` spin weight. -/
 @[simp]
 theorem typeDBourbakiSpinWeight_apply {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
     typeDBourbakiSpinWeight s i =
@@ -147,8 +152,8 @@ private theorem algebraMap_signIndicator {K : Type*} [CommRing K] [Invertible (2
   · rw [ite_eq_right hi, map_zero, spinWeight_of_notMem hi]
     simp
 
-/-- After mapping to any coefficient ring in which `2` is invertible,
-`typeDBourbakiSpinWeight` is obtained
+/-- After mapping to any coefficient ring in which $`2` is invertible,
+{name}`typeDBourbakiSpinWeight` is obtained
 from the orthonormal sign weight by pairing with the simple coroot: take an adjacent difference
 away from the terminal node and the sum of the last two coordinates at the terminal fork node. -/
 theorem algebraMap_typeDBourbakiSpinWeight_apply {K : Type*} [CommRing K] [Invertible (2 : K)]
@@ -181,9 +186,9 @@ theorem algebraMap_typeDBourbakiSpinWeight {K : Type*} [CommRing K] [Invertible 
   funext i
   exact algebraMap_typeDBourbakiSpinWeight_apply s i
 
-/-- For a valid type `Dₙ`, the integral coordinate of a spin weight is its pairing with the
-corresponding Bourbaki simple coroot in orthonormal coordinates. Type `D` is simply laced, so the
-simple coroot is `typeDBourbakiSimpleRoot n _ i`. -/
+/-- For a valid type $`D_n`, the integral coordinate of a spin weight is its pairing with the
+corresponding Bourbaki simple coroot in orthonormal coordinates. Type {name}`D` is simply laced, so
+the simple coroot is {lean}`typeDBourbakiSimpleRoot n _ i`. -/
 theorem algebraMap_typeDBourbakiSpinWeight_eq_dotProduct {K : Type*} [CommRing K]
     [Invertible (2 : K)] {n : ℕ} (hn : 4 ≤ n) (s : Finset (Fin n)) (i : Fin n) :
     algebraMap ℤ K (typeDBourbakiSpinWeight s i) =
@@ -225,14 +230,14 @@ theorem algebraMap_typeDBourbakiSpinWeight_eq_dotProduct {K : Type*} [CommRing K
 
 /-! ## The graph automorphism on spin weights -/
 
-/-- The permutation of the type-`D` spin basis induced by the graph automorphism: toggle the sign
-of the final orthonormal coordinate. A sign is encoded by membership in the indexing finset, so
+/-- The permutation of the type-{name}`D` spin basis induced by the graph automorphism: toggle the
+sign of the final orthonormal coordinate. A sign is encoded by membership in the indexing finset, so
 this takes the symmetric difference with the singleton containing the final index. -/
 def typeDSpinGraphPerm (n : ℕ) (hn : 1 ≤ n) : Equiv.Perm (Finset (Fin n)) :=
   let last : Fin n := ⟨n - 1, by omega⟩
   (symmDiff_left_involutive {last}).toPerm (· ∆ {last})
 
-/-- The type-`D` spin graph permutation acts by symmetric difference with the final index. -/
+/-- The type-{name}`D` spin graph permutation acts by symmetric difference with the final index. -/
 theorem typeDSpinGraphPerm_apply (n : ℕ) (hn : 1 ≤ n) (s : Finset (Fin n)) :
     typeDSpinGraphPerm n hn s = s ∆ {(⟨n - 1, by omega⟩ : Fin n)} :=
   by simp [typeDSpinGraphPerm]
@@ -243,14 +248,14 @@ private theorem symmDiff_singleton_eq_erase_or_insert {α : Type*} [DecidableEq 
   ext x
   by_cases ha : a ∈ s <;> simp [Finset.mem_symmDiff, ha] <;> aesop
 
-/-- **Toggling the final sign of a sign set that carries the final index erases it.** -/
+/-- *Toggling the final sign of a sign set that carries the final index erases it.* -/
 @[simp]
 theorem typeDSpinGraphPerm_of_mem (n : ℕ) (hn : 1 ≤ n) {s : Finset (Fin n)}
     (hs : (⟨n - 1, by omega⟩ : Fin n) ∈ s) :
     typeDSpinGraphPerm n hn s = s.erase (⟨n - 1, by omega⟩ : Fin n) := by
   rw [typeDSpinGraphPerm_apply, symmDiff_singleton_eq_erase_or_insert, ite_eq_left hs]
 
-/-- **Toggling the final sign of a sign set that lacks the final index inserts it.** -/
+/-- *Toggling the final sign of a sign set that lacks the final index inserts it.* -/
 @[simp]
 theorem typeDSpinGraphPerm_of_notMem (n : ℕ) (hn : 1 ≤ n) {s : Finset (Fin n)}
     (hs : (⟨n - 1, by omega⟩ : Fin n) ∉ s) :
@@ -319,7 +324,7 @@ theorem odd_card_typeDSpinGraphPerm_iff (n : ℕ) (hn : 1 ≤ n)
   rw [← Nat.not_even_iff_odd, even_card_typeDSpinGraphPerm_iff,
     Nat.not_odd_iff_even]
 
-/-- Toggling the final sign exchanges the two fork coordinates of a type-`D` spin weight. -/
+/-- Toggling the final sign exchanges the two fork coordinates of a type-{name}`D` spin weight. -/
 private theorem typeDBourbakiSpinWeight_typeDSpinGraphPerm_fork {n : ℕ} (hn : 2 ≤ n)
     (s : Finset (Fin n)) :
     typeDBourbakiSpinWeight (typeDSpinGraphPerm n (by omega) s) ⟨n - 2, by omega⟩ =
@@ -351,7 +356,7 @@ private theorem typeDBourbakiSpinWeight_typeDSpinGraphPerm_fork {n : ℕ} (hn : 
       by_cases hl : (⟨n - 1, by omega⟩ : Fin n) ∈ s <;>
       simp [hpen_ne_last, hp, hl]
 
-/-- **The final-sign toggle realizes the type-`D` graph automorphism on spin weights.** Applying
+/-- *The final-sign toggle realizes the type-{name}`D` graph automorphism on spin weights.* Applying
 the fork-node permutation to the fundamental-weight coordinates of a spin weight gives the weight
 indexed by the sign set with its final membership toggled. -/
 theorem typeDBourbakiSpinWeight_typeDSpinGraphPerm_apply {n : ℕ} (hn : 2 ≤ n)
@@ -386,7 +391,7 @@ theorem typeDBourbakiSpinWeight_typeDSpinGraphPerm_apply {n : ℕ} (hn : 2 ≤ n
       rw [hi, typeDBourbakiForkSwap_apply_right]
       exact (typeDBourbakiSpinWeight_typeDSpinGraphPerm_fork hn s).2
 
-/-- The type-`D` graph permutation preserves the full family of spin weights as a set. -/
+/-- The type-{name}`D` graph permutation preserves the full family of spin weights as a set. -/
 theorem image_comp_typeDBourbakiForkSwap_range_typeDBourbakiSpinWeight {n : ℕ} (hn : 2 ≤ n) :
     (fun wt : Fin n → ℤ => wt ∘ typeDBourbakiForkSwap n hn) ''
         Set.range (typeDBourbakiSpinWeight (n := n)) =
@@ -401,7 +406,7 @@ theorem image_comp_typeDBourbakiForkSwap_range_typeDBourbakiSpinWeight {n : ℕ}
 
 /-! ## A spanning family -/
 
-/-- The sign set which is positive through `i` and negative after `i`. -/
+/-- The sign set which is positive through {lean}`i` and negative after {lean}`i`. -/
 private def typeDSpinCut {n : ℕ} (i : Fin n) : Finset (Fin n) :=
   Finset.univ.filter fun j => j ≤ i
 
@@ -409,7 +414,7 @@ private theorem mem_typeDSpinCut_iff {n : ℕ} (i j : Fin n) :
     j ∈ typeDSpinCut i ↔ j ≤ i := by
   simp [typeDSpinCut]
 
-/-- The all-positive type-`D` spin weight, evaluated at an arbitrary fundamental-weight
+/-- The all-positive type-{name}`D` spin weight, evaluated at an arbitrary fundamental-weight
 coordinate. -/
 @[simp 1100] theorem typeDBourbakiSpinWeight_univ_apply {n : ℕ} (i : Fin n) :
     typeDBourbakiSpinWeight (Finset.univ : Finset (Fin n)) i =
@@ -423,8 +428,9 @@ coordinate. -/
     rw [dite_eq_right hnext, ite_eq_left heq]
     simp
 
-/-- **The all-positive type-`D` spin weight is the terminal fundamental weight.** In fundamental-
-weight coordinates it has value one at the final fork node and zero at every other node. -/
+/-- *The all-positive type-{name}`D` spin weight is the terminal fundamental weight.* In
+fundamental- weight coordinates it has value one at the final fork node and zero at every other
+node. -/
 theorem typeDBourbakiSpinWeight_univ_eq_single {n : ℕ} (hn : 1 ≤ n) :
     typeDBourbakiSpinWeight (Finset.univ : Finset (Fin n)) =
       Pi.single (⟨n - 1, by omega⟩ : Fin n) 1 := by
@@ -445,8 +451,8 @@ theorem typeDBourbakiSpinWeight_univ_eq_single {n : ℕ} (hn : 1 ≤ n) :
       omega
     rw [ite_eq_right hlast, ite_eq_right hi]
 
-/-- **Erasing the final sign from the all-positive type-`D` spin weight gives the penultimate
-fundamental weight.** This pins the order of the two fork weights under the diagram symmetry. -/
+/-- *Erasing the final sign from the all-positive type-{name}`D` spin weight gives the penultimate
+fundamental weight.* This pins the order of the two fork weights under the diagram symmetry. -/
 theorem typeDBourbakiSpinWeight_univ_erase_last_eq_single {n : ℕ} (hn : 2 ≤ n) :
     typeDBourbakiSpinWeight
         ((Finset.univ : Finset (Fin n)).erase (⟨n - 1, by omega⟩ : Fin n)) =
@@ -496,12 +502,12 @@ private theorem typeDBourbakiSpinWeight_cut_add_univ_eq_single {n : ℕ} (i : Fi
       Pi.single_apply]
   split_ifs <;> omega
 
-/-- **The type `Dₙ` spin weights generate the full simply connected character lattice.**
+/-- *The type $`D_n` spin weights generate the full simply connected character lattice.*
 
-The all-positive sign sequence has weight `ω_{n-1}`. A sign sequence positive through a node
-strictly before the fork has weight `ωᵢ - ω_{n-1}`; at the penultimate node it has weight
-`ω_{n-2}`. Thus the weights from both half-spin parities contain enough differences to generate
-every fundamental-weight basis vector. -/
+The all-positive sign sequence has weight $`\omega_{n-1}`. A sign sequence positive through a node
+strictly before the fork has weight $`\omega_i - \omega_{n-1}`; at the penultimate node it has
+weight $`\omega_{n-2}`. Thus the weights from both half-spin parities contain enough differences to
+generate every fundamental-weight basis vector. -/
 theorem span_range_typeDBourbakiSpinWeight_eq_top (n : ℕ) :
     Submodule.span ℤ (Set.range (typeDBourbakiSpinWeight (n := n))) = ⊤ := by
   apply top_unique
@@ -532,12 +538,13 @@ theorem span_range_typeDBourbakiSpinWeight_eq_top (n : ℕ) :
 
 /-! ## Simple reflections on the spin basis -/
 
-/-- **The `i`-th simple reflection of type `Dₙ`, acting on the sign sets that index the spin
-basis.**
+/-- *The {lean}`i`-th simple reflection of type $`D_n`, acting on the sign sets that index the spin
+basis.*
 
-A sign is recorded by membership in the finset. At a chain node `i`, whose simple root is
-`eᵢ - eᵢ₊₁`, the reflection exchanges the signs at `i` and `i + 1`. At the terminal fork node,
-whose simple root is `e_{n-2} + e_{n-1}`, it exchanges the last two signs and reverses both. -/
+A sign is recorded by membership in the finset. At a chain node {lean}`i`, whose simple root is
+$`e_i - e_{i+1}`, the reflection exchanges the signs at {lean}`i` and $`i + 1`. At the terminal fork
+node, whose simple root is $`e_{n-2} + e_{n-1}`, it exchanges the last two signs and reverses both.
+-/
 def typeDBourbakiSpinReflection {n : ℕ} (i : Fin n) (s : Finset (Fin n)) : Finset (Fin n) :=
   if h : (i : ℕ) + 1 < n then
     s.map (Equiv.swap i ⟨(i : ℕ) + 1, h⟩).toEmbedding
@@ -597,10 +604,10 @@ theorem typeDBourbakiSpinReflection_involutive {n : ℕ} (i : Fin n) :
 
 /-! ## The reflection formula -/
 
-/-- The sign vector of a sign set in the orthonormal coordinates: `1` at the indices it contains
-and `-1` elsewhere. It replaces the half-integer `TauCeti.spinWeight` over `ℤ`, where `2` is not
-invertible, at the cost of the factor of two in
-`TauCeti.DynkinType.typeDSpinSign_dotProduct_typeDBourbakiSimpleRoot` below. -/
+/-- The sign vector of a sign set in the orthonormal coordinates: $`1` at the indices it contains
+and $`-1` elsewhere. It replaces the half-integer {name}`TauCeti.spinWeight` over $`\mathbb{Z}`,
+where $`2` is not invertible, at the cost of the factor of two in
+{forward}`TauCeti.DynkinType.typeDSpinSign_dotProduct_typeDBourbakiSimpleRoot` below. -/
 private def typeDSpinSign {n : ℕ} (s : Finset (Fin n)) (i : Fin n) : ℤ :=
   if i ∈ s then 1 else -1
 
@@ -624,7 +631,7 @@ private theorem two_mul_typeDBourbakiSpinWeight_of_not_add_one_lt {n : ℕ} {i :
   split_ifs <;> omega
 
 /-- Pairing the sign vector with a simple root recovers twice the spin weight coordinate: this is
-the integral form of `TauCeti.DynkinType.algebraMap_typeDBourbakiSpinWeight_eq_dotProduct`. -/
+the integral form of {name}`TauCeti.DynkinType.algebraMap_typeDBourbakiSpinWeight_eq_dotProduct`. -/
 private theorem typeDSpinSign_dotProduct_typeDBourbakiSimpleRoot {n : ℕ} (hn : 4 ≤ n)
     (s : Finset (Fin n)) (j : Fin n) :
     typeDSpinSign s ⬝ᵥ typeDBourbakiSimpleRoot n (by omega) j =
@@ -680,9 +687,9 @@ private theorem typeDSpinSign_symmDiff_pair_map_swap {n : ℕ} {a b : Fin n} (ha
     · by_cases hxs : x ∈ s <;>
         simp [typeDSpinSign_apply, hmem, Equiv.swap_apply_of_ne_of_ne hx hx', hxs, hx, hx']
 
-/-- **The simple reflections act on the sign vectors by the classical orthogonal formula.** The
-reflection in the `i`-th simple root subtracts from the sign vector its pairing with that root,
-which is twice the `i`-th spin weight coordinate, times the root. -/
+/-- *The simple reflections act on the sign vectors by the classical orthogonal formula.* The
+reflection in the {lean}`i`-th simple root subtracts from the sign vector its pairing with that
+root, which is twice the {lean}`i`-th spin weight coordinate, times the root. -/
 private theorem typeDSpinSign_typeDBourbakiSpinReflection {n : ℕ} (hn : 4 ≤ n) (i : Fin n)
     (s : Finset (Fin n)) :
     typeDSpinSign (typeDBourbakiSpinReflection i s) =
@@ -737,10 +744,10 @@ private theorem typeDSpinSign_typeDBourbakiSpinReflection {n : ℕ} (hn : 4 ≤ 
       two_mul_typeDBourbakiSpinWeight_of_not_add_one_lt hi, hroot, Pi.sub_apply, Pi.smul_apply,
       smul_eq_mul]
 
-/-- **The coordinate equation for a simple reflection on the type-`Dₙ` spin weights.** Reflection
-in the `i`-th simple root subtracts the pairing with the `i`-th simple coroot, which is the `i`-th
-coordinate of the weight, times that root; in the fundamental-weight basis the root is the `i`-th
-row of the Bourbaki-numbered Cartan matrix. -/
+/-- *The coordinate equation for a simple reflection on the type-$`D_n` spin weights.* Reflection in
+the {lean}`i`-th simple root subtracts the pairing with the {lean}`i`-th simple coroot, which is the
+{lean}`i`-th coordinate of the weight, times that root; in the fundamental-weight basis the root is
+the {lean}`i`-th row of the Bourbaki-numbered Cartan matrix. -/
 theorem typeDBourbakiSpinWeight_typeDBourbakiSpinReflection_apply {n : ℕ} (hn : 4 ≤ n) (i j : Fin n)
     (s : Finset (Fin n)) :
     typeDBourbakiSpinWeight (typeDBourbakiSpinReflection i s) j =
@@ -756,7 +763,7 @@ theorem typeDBourbakiSpinWeight_typeDBourbakiSpinReflection_apply {n : ℕ} (hn 
   exact mul_left_cancel₀ (by norm_num) h2
 
 /-- The functional form of
-`TauCeti.DynkinType.typeDBourbakiSpinWeight_typeDBourbakiSpinReflection_apply`. -/
+{name}`TauCeti.DynkinType.typeDBourbakiSpinWeight_typeDBourbakiSpinReflection_apply`. -/
 theorem typeDBourbakiSpinWeight_typeDBourbakiSpinReflection {n : ℕ} (hn : 4 ≤ n) (i : Fin n)
     (s : Finset (Fin n)) :
     typeDBourbakiSpinWeight (typeDBourbakiSpinReflection i s) =
@@ -766,7 +773,7 @@ theorem typeDBourbakiSpinWeight_typeDBourbakiSpinReflection {n : ℕ} (hn : 4 �
   rw [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   exact typeDBourbakiSpinWeight_typeDBourbakiSpinReflection_apply hn i j s
 
-/-- **Every pairing of a type-`Dₙ` spin weight with a simple coroot is `-1`, `0`, or `1`**, that
+/-- *Every pairing of a type-$`D_n` spin weight with a simple coroot is $`-1`, $`0`, or $`1`*, that
 is, every coordinate in the fundamental-weight basis is one of the three. The corresponding bound
 over all coroots, which is what minusculeity asks for, is not proved here. -/
 theorem typeDBourbakiSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one {n : ℕ} (s : Finset (Fin n))
@@ -822,7 +829,7 @@ private theorem typeDSpinSign_eq_of_typeDBourbakiSpinWeight_eq {n : ℕ} (hn : 2
     rw [hjq]
     exact hsignq
 
-/-- **The type-`Dₙ` spin weights are pairwise distinct**, so the spin module is multiplicity
+/-- *The type-$`D_n` spin weights are pairwise distinct*, so the spin module is multiplicity
 free. -/
 theorem typeDBourbakiSpinWeight_injective {n : ℕ} :
     Function.Injective (typeDBourbakiSpinWeight (n := n)) := by
@@ -864,10 +871,10 @@ theorem typeDBourbakiSpinReflection_eq_self_iff {n : ℕ} (i : Fin n) (s : Finse
     by_cases h1 : (⟨(i : ℕ) - 1, by have := i.isLt; omega⟩ : Fin n) ∈ s <;>
       by_cases h2 : i ∈ s <;> simp [h1, h2]
 
-/-- **The simple reflections preserve the parity of a sign set**, so each of the two half-spin
+/-- *The simple reflections preserve the parity of a sign set*, so each of the two half-spin
 families of weights is stable under all of them. The graph automorphism behaves the other way
 round and exchanges the two parities, by
-`TauCeti.DynkinType.even_card_typeDSpinGraphPerm_iff`. -/
+{name}`TauCeti.DynkinType.even_card_typeDSpinGraphPerm_iff`. -/
 @[simp]
 theorem even_card_typeDBourbakiSpinReflection_iff {n : ℕ} (hn : 2 ≤ n) (i : Fin n)
     (s : Finset (Fin n)) :
@@ -885,7 +892,7 @@ theorem even_card_typeDBourbakiSpinReflection_iff {n : ℕ} (hn : 2 ≤ n) (i : 
 
 /-! ## The two Weyl orbits -/
 
-/-- **The two fork reflections compose to the toggle of the last two signs.** Their composite
+/-- *The two fork reflections compose to the toggle of the last two signs.* Their composite
 reverses both fork signs and leaves every other sign alone, so the reflections move a sign set
 inside its parity class by an arbitrary even number of sign changes. -/
 theorem typeDBourbakiSpinReflection_typeDBourbakiSpinReflection_fork {n : ℕ} {p q : Fin n}
@@ -915,8 +922,8 @@ private theorem exists_toggle_last_base {n : ℕ} (p q : Fin n) (hp : (p : ℕ) 
   simp only [List.foldl_cons, List.foldl_nil]
   exact typeDBourbakiSpinReflection_typeDBourbakiSpinReflection_fork hp hq s
 
-/-- **Every pair consisting of an index and the last one is toggled by a word of simple
-reflections.** Conjugating the fork toggle by the chain transpositions walks its first index down
+/-- *Every pair consisting of an index and the last one is toggled by a word of simple
+reflections.* Conjugating the fork toggle by the chain transpositions walks its first index down
 the diagram. -/
 private theorem exists_toggle_last {n : ℕ} (q : Fin n) (hq : (q : ℕ) + 1 = n) :
     ∀ (d : ℕ) (c : Fin n), n ≤ (c : ℕ) + 2 + d → (c : ℕ) + 2 ≤ n →
@@ -949,7 +956,7 @@ private theorem exists_toggle_last {n : ℕ} (q : Fin n) (hq : (q : ℕ) + 1 = n
             typeDBourbakiSpinReflection_apply_apply,
           Finset.map_swap_pair_right hqc hqc']
 
-/-- **Every pair of distinct indices is toggled by a word of simple reflections.** -/
+/-- *Every pair of distinct indices is toggled by a word of simple reflections.* -/
 private theorem exists_toggle_pair {n : ℕ} (hn : 2 ≤ n) {a b : Fin n} (hab : a ≠ b) :
     ∃ l : List (Fin n), ∀ s : Finset (Fin n),
       l.foldl (fun u j ↦ typeDBourbakiSpinReflection j u) s = s ∆ {a, b} := by
@@ -1026,8 +1033,8 @@ private theorem even_card_foldl_typeDBourbakiSpinReflection_iff {n : ℕ} (hn : 
     (fun u j h => (even_card_typeDBourbakiSpinReflection_iff hn j u).2 h)
     l s
 
-/-- **The orbits of the simple reflections on the type-`Dₙ` spin basis are exactly the two
-half-spin parity classes.** Each reflection preserves the parity of the sign set, and any two
+/-- *The orbits of the simple reflections on the type-$`D_n` spin basis are exactly the two
+half-spin parity classes.* Each reflection preserves the parity of the sign set, and any two
 sign sets of equal parity are joined by a word of reflections. So the two half-spin families of
 weights are the connected components of the reflection graph on the spin weights. -/
 theorem exists_typeDBourbakiSpinReflections_eq_iff {n : ℕ} (hn : 2 ≤ n) (s t : Finset (Fin n)) :
@@ -1040,30 +1047,33 @@ theorem exists_typeDBourbakiSpinReflections_eq_iff {n : ℕ} (hn : 2 ≤ n) (s t
     exact exists_foldl_typeDBourbakiSpinReflection_eq hn (s ∆ t).card s t le_rfl
       ((Finset.even_card_symmDiff_iff s t).2 hparity)
 
-/-! ## Spin weights in the numbering of `CartanMatrix.D`
+/-! ## Spin weights in the numbering of {name}`CartanMatrix.D`
 
-Mathlib's `CartanMatrix.D n` numbers the nodes in the reverse of Bourbaki's order, Bourbaki node
-`n - i` being at index `i`. The spin weights and simple reflections below are indexed that way: at
-index `i` they are the Bourbaki-numbered ones at index `i.rev`. The sign sets themselves are
-indexed by the orthonormal coordinates, which do not change. -/
+Mathlib's {forward_lean}`CartanMatrix.D n` numbers the nodes in the reverse of Bourbaki's order,
+Bourbaki node $`n - i` being at index $`i`. The spin weights and simple reflections below are
+indexed that way: at index $`i` they are the Bourbaki-numbered ones at index
+{forward_lean}`(i : Fin n).rev`. The sign sets themselves are indexed by the orthonormal
+coordinates, which do not change. -/
 
-/-- The weight of a type `Dₙ` spinor basis vector in fundamental-weight coordinates, numbered as
-in `CartanMatrix.D n`. -/
+/-- The weight of a type $`D_n` spinor basis vector in fundamental-weight coordinates, numbered as
+in {lean}`CartanMatrix.D n`. -/
 def typeDSpinWeight {n : ℕ} (s : Finset (Fin n)) (i : Fin n) : ℤ :=
   typeDBourbakiSpinWeight s i.rev
 
-/-- The spin weight at index `i` is the Bourbaki-numbered spin weight at index `i.rev`. -/
+/-- The spin weight at index {lean}`i` is the Bourbaki-numbered spin weight at index {lean}`i.rev`.
+-/
 theorem typeDSpinWeight_eq {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
     typeDSpinWeight s i = typeDBourbakiSpinWeight s i.rev := (rfl)
 
-/-- The spin weight at index `i.rev` is the Bourbaki-numbered spin weight at index `i`. -/
+/-- The spin weight at index {lean}`i.rev` is the Bourbaki-numbered spin weight at index {lean}`i`.
+-/
 @[simp] theorem typeDSpinWeight_rev {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
     typeDSpinWeight s i.rev = typeDBourbakiSpinWeight s i := by
   rw [typeDSpinWeight_eq, Fin.rev_rev]
 
-/-- The coordinate formula for a type `D` spin weight: at a nonzero index `i` it is the
-difference of the signs at `i.rev` and `i.rev + 1`, and at the fork index `0` the half-sum of the
-last two signs. -/
+/-- The coordinate formula for a type {name}`D` spin weight: at a nonzero index {lean}`i` it is the
+difference of the signs at {lean}`i.rev` and {lean}`(i.rev : ℕ) + 1`, and at the fork index $`0` the
+half-sum of the last two signs. -/
 theorem typeDSpinWeight_apply {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
     typeDSpinWeight s i =
       if h : 0 < (i : ℕ) then
@@ -1084,7 +1094,7 @@ theorem typeDSpinWeight_apply {n : ℕ} (s : Finset (Fin n)) (i : Fin n) :
     rw [dite_eq_right h', dite_eq_right h]
     congr 4 <;> ext <;> simp only [Fin.val_rev] <;> omega
 
-/-- After mapping to any coefficient ring in which `2` is invertible, the integral coordinate of a
+/-- After mapping to any coefficient ring in which $`2` is invertible, the integral coordinate of a
 spin weight is its pairing with the corresponding simple coroot in orthonormal coordinates. -/
 theorem algebraMap_typeDSpinWeight_eq_dotProduct {K : Type*} [CommRing K]
     [Invertible (2 : K)] {n : ℕ} (hn : 4 ≤ n) (s : Finset (Fin n)) (i : Fin n) :
@@ -1094,7 +1104,7 @@ theorem algebraMap_typeDSpinWeight_eq_dotProduct {K : Type*} [CommRing K]
   rw [typeDSpinWeight_eq, typeDSimpleRoot_eq]
   exact algebraMap_typeDBourbakiSpinWeight_eq_dotProduct hn s i.rev
 
-/-- **The final-sign toggle realizes the type-`D` graph automorphism on spin weights.** -/
+/-- *The final-sign toggle realizes the type-{name}`D` graph automorphism on spin weights.* -/
 theorem typeDSpinWeight_typeDSpinGraphPerm_apply {n : ℕ} (hn : 2 ≤ n)
     (s : Finset (Fin n)) (i : Fin n) :
     typeDSpinWeight (typeDSpinGraphPerm n (by omega) s) i =
@@ -1102,7 +1112,7 @@ theorem typeDSpinWeight_typeDSpinGraphPerm_apply {n : ℕ} (hn : 2 ≤ n)
   rw [typeDSpinWeight_eq, typeDSpinWeight_eq, typeDBourbakiSpinWeight_typeDSpinGraphPerm_apply hn,
     ← typeDBourbakiForkSwap_apply_rev]
 
-/-- The type-`D` graph permutation preserves the full family of spin weights as a set. -/
+/-- The type-{name}`D` graph permutation preserves the full family of spin weights as a set. -/
 theorem image_comp_graphPermD_range_typeDSpinWeight {n : ℕ} (hn : 2 ≤ n) :
     (fun wt : Fin n → ℤ => wt ∘ graphPermD n hn) ''
         Set.range (typeDSpinWeight (n := n)) =
@@ -1115,7 +1125,7 @@ theorem image_comp_graphPermD_range_typeDSpinWeight {n : ℕ} (hn : 2 ≤ n) :
     exact (typeDSpinWeight_typeDSpinGraphPerm_apply hn s i).symm
   rw [hcomp, Set.range_comp, EquivLike.range_eq_univ, Set.image_univ]
 
-/-- The all-positive type-`D` spin weight, evaluated at an arbitrary fundamental-weight
+/-- The all-positive type-{name}`D` spin weight, evaluated at an arbitrary fundamental-weight
 coordinate. -/
 @[simp 1100] theorem typeDSpinWeight_univ_apply {n : ℕ} (i : Fin n) :
     typeDSpinWeight (Finset.univ : Finset (Fin n)) i = if (i : ℕ) = 0 then 1 else 0 := by
@@ -1123,15 +1133,16 @@ coordinate. -/
   simp only [Fin.val_rev]
   split_ifs <;> omega
 
-/-- **The all-positive type-`D` spin weight is the fundamental weight of the fork node `0`.** -/
+/-- *The all-positive type-{name}`D` spin weight is the fundamental weight of the fork node $`0`.*
+-/
 theorem typeDSpinWeight_univ_eq_single {n : ℕ} (hn : 1 ≤ n) :
     typeDSpinWeight (Finset.univ : Finset (Fin n)) = Pi.single (⟨0, by omega⟩ : Fin n) 1 := by
   funext i
   rw [typeDSpinWeight_univ_apply, Pi.single_apply]
   simp only [Fin.ext_iff]
 
-/-- **Erasing the final sign from the all-positive type-`D` spin weight gives the fundamental
-weight of the fork node `1`.** This pins the order of the two fork weights under the diagram
+/-- *Erasing the final sign from the all-positive type-{name}`D` spin weight gives the fundamental
+weight of the fork node $`1`.* This pins the order of the two fork weights under the diagram
 symmetry. -/
 theorem typeDSpinWeight_univ_erase_last_eq_single {n : ℕ} (hn : 2 ≤ n) :
     typeDSpinWeight
@@ -1145,7 +1156,7 @@ theorem typeDSpinWeight_univ_erase_last_eq_single {n : ℕ} (hn : 2 ≤ n) :
   apply propext
   omega
 
-/-- **The type `Dₙ` spin weights generate the full simply connected character lattice.** -/
+/-- *The type $`D_n` spin weights generate the full simply connected character lattice.* -/
 theorem span_range_typeDSpinWeight_eq_top (n : ℕ) :
     Submodule.span ℤ (Set.range (typeDSpinWeight (n := n))) = ⊤ := by
   have h := span_range_typeDBourbakiSpinWeight_eq_top n
@@ -1159,28 +1170,30 @@ theorem span_range_typeDSpinWeight_eq_top (n : ℕ) :
     Submodule.span_image, h, Submodule.map_top, LinearMap.range_eq_top]
   exact (LinearEquiv.funCongrLeft ℤ ℤ Fin.revPerm).surjective
 
-/-- **The `i`-th simple reflection of type `Dₙ` on the sign sets**, numbered as in
-`CartanMatrix.D n`: the Bourbaki-numbered reflection at index `i.rev`. -/
+/-- *The {lean}`i`-th simple reflection of type $`D_n` on the sign sets*, numbered as in
+{lean}`CartanMatrix.D n`: the Bourbaki-numbered reflection at index {lean}`i.rev`. -/
 def typeDSpinReflection {n : ℕ} (i : Fin n) (s : Finset (Fin n)) : Finset (Fin n) :=
   typeDBourbakiSpinReflection i.rev s
 
-/-- The simple reflection at index `i` is the Bourbaki-numbered reflection at index `i.rev`. -/
+/-- The simple reflection at index {lean}`i` is the Bourbaki-numbered reflection at index
+{lean}`i.rev`. -/
 theorem typeDSpinReflection_eq {n : ℕ} (i : Fin n) (s : Finset (Fin n)) :
     typeDSpinReflection i s = typeDBourbakiSpinReflection i.rev s := (rfl)
 
-/-- The simple reflection at index `i.rev` is the Bourbaki-numbered reflection at index `i`. -/
+/-- The simple reflection at index {lean}`i.rev` is the Bourbaki-numbered reflection at index
+{lean}`i`. -/
 @[simp] theorem typeDSpinReflection_rev {n : ℕ} (i : Fin n) (s : Finset (Fin n)) :
     typeDSpinReflection i.rev s = typeDBourbakiSpinReflection i s := by
   rw [typeDSpinReflection_eq, Fin.rev_rev]
 
-/-- At a chain node, Bourbaki index `i` with `i + 1 < n`, the simple reflection is the
+/-- At a chain node, Bourbaki index {lean}`i` with $`i + 1 < n`, the simple reflection is the
 transposition of the two adjacent signs. -/
 theorem typeDSpinReflection_rev_of_add_one_lt {n : ℕ} {i : Fin n} (hi : (i : ℕ) + 1 < n)
     (s : Finset (Fin n)) :
     typeDSpinReflection i.rev s = s.map (Equiv.swap i ⟨(i : ℕ) + 1, hi⟩).toEmbedding := by
   rw [typeDSpinReflection_rev, typeDBourbakiSpinReflection_of_add_one_lt hi]
 
-/-- At the fork node `0`, Bourbaki index `n - 1`, the simple reflection transposes the last two
+/-- At the fork node $`0`, Bourbaki index $`n - 1`, the simple reflection transposes the last two
 signs and reverses both. -/
 theorem typeDSpinReflection_rev_of_not_add_one_lt {n : ℕ} {i : Fin n} (hi : ¬(i : ℕ) + 1 < n)
     (s : Finset (Fin n)) :
@@ -1200,8 +1213,8 @@ theorem typeDSpinReflection_involutive {n : ℕ} (i : Fin n) :
     Function.Involutive (typeDSpinReflection i) :=
   typeDSpinReflection_apply_apply i
 
-/-- **The reflection formula on the spin basis.** Reflection in the `i`-th simple root subtracts
-the `i`-th coordinate of the weight times the `i`-th row of `CartanMatrix.D n`. -/
+/-- *The reflection formula on the spin basis.* Reflection in the {lean}`i`-th simple root subtracts
+the {lean}`i`-th coordinate of the weight times the {lean}`i`-th row of {lean}`CartanMatrix.D n`. -/
 theorem typeDSpinWeight_typeDSpinReflection_apply {n : ℕ} (hn : 4 ≤ n) (i j : Fin n)
     (s : Finset (Fin n)) :
     typeDSpinWeight (typeDSpinReflection i s) j =
@@ -1209,7 +1222,7 @@ theorem typeDSpinWeight_typeDSpinReflection_apply {n : ℕ} (hn : 4 ≤ n) (i j 
   simpa only [typeDSpinWeight_eq, typeDSpinReflection_eq, Fin.rev_rev] using
     typeDBourbakiSpinWeight_typeDBourbakiSpinReflection_apply hn i.rev j.rev s
 
-/-- The functional form of `TauCeti.DynkinType.typeDSpinWeight_typeDSpinReflection_apply`. -/
+/-- The functional form of {name}`TauCeti.DynkinType.typeDSpinWeight_typeDSpinReflection_apply`. -/
 theorem typeDSpinWeight_typeDSpinReflection {n : ℕ} (hn : 4 ≤ n) (i : Fin n)
     (s : Finset (Fin n)) :
     typeDSpinWeight (typeDSpinReflection i s) =
@@ -1218,8 +1231,8 @@ theorem typeDSpinWeight_typeDSpinReflection {n : ℕ} (hn : 4 ≤ n) (i : Fin n)
   rw [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   exact typeDSpinWeight_typeDSpinReflection_apply hn i j s
 
-/-- **The simple reflections of the spin basis realize reflection in the pinned type-`Dₙ`
-datum.** -/
+/-- *The simple reflections of the spin basis realize reflection in the pinned type-$`D_n`
+datum.* -/
 @[simp]
 theorem typeDSimplyConnectedRootDatum_reflection_typeDSpinWeight {n : ℕ} (hn : 4 ≤ n)
     (i : Fin n) (s : Finset (Fin n)) :
@@ -1229,13 +1242,13 @@ theorem typeDSimplyConnectedRootDatum_reflection_typeDSpinWeight {n : ℕ} (hn :
   simp [RootPairing.reflection_apply, toLinearMap_typeDSimplyConnectedRootDatum,
     coroot_typeDSimpleIndex hn]
 
-/-- **Every pairing of a type-`Dₙ` spin weight with a simple coroot is `-1`, `0`, or `1`.** -/
+/-- *Every pairing of a type-$`D_n` spin weight with a simple coroot is $`-1`, $`0`, or $`1`.* -/
 theorem typeDSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one {n : ℕ} (s : Finset (Fin n))
     (i : Fin n) :
     typeDSpinWeight s i = -1 ∨ typeDSpinWeight s i = 0 ∨ typeDSpinWeight s i = 1 :=
   typeDBourbakiSpinWeight_apply_eq_neg_one_or_eq_zero_or_eq_one s i.rev
 
-/-- **The type-`Dₙ` spin weights are pairwise distinct.** -/
+/-- *The type-$`D_n` spin weights are pairwise distinct.* -/
 theorem typeDSpinWeight_injective {n : ℕ} :
     Function.Injective (typeDSpinWeight (n := n)) := fun s t h =>
   typeDBourbakiSpinWeight_injective (funext fun i => by
@@ -1255,8 +1268,8 @@ theorem even_card_typeDSpinReflection_iff {n : ℕ} (hn : 2 ≤ n) (i : Fin n)
     Even (typeDSpinReflection i s).card ↔ Even s.card :=
   even_card_typeDBourbakiSpinReflection_iff hn i.rev s
 
-/-- **The two fork reflections compose to the toggle of the last two signs.** The fork nodes are
-`1` and `0`, Bourbaki's `n - 1` and `n`. -/
+/-- *The two fork reflections compose to the toggle of the last two signs.* The fork nodes are
+$`1` and $`0`, Bourbaki's $`n - 1` and {lean}`n`. -/
 theorem typeDSpinReflection_typeDSpinReflection_fork {n : ℕ} (hn : 2 ≤ n) (s : Finset (Fin n)) :
     typeDSpinReflection ⟨1, by omega⟩ (typeDSpinReflection ⟨0, by omega⟩ s) =
       s ∆ {⟨n - 2, by omega⟩, ⟨n - 1, by omega⟩} := by
@@ -1265,8 +1278,8 @@ theorem typeDSpinReflection_typeDSpinReflection_fork {n : ℕ} (hn : 2 ≤ n) (s
     (by simp only [Fin.val_rev]; omega) (by simp only [Fin.val_rev]; omega) s |>.trans
       (by congr 2)
 
-/-- **The orbits of the simple reflections on the spin basis are the two half-spin parity
-classes.** -/
+/-- *The orbits of the simple reflections on the spin basis are the two half-spin parity
+classes.* -/
 theorem exists_typeDSpinReflections_eq_iff {n : ℕ} (hn : 2 ≤ n) (s t : Finset (Fin n)) :
     (∃ l : List (Fin n), l.foldl (fun u j ↦ typeDSpinReflection j u) s = t) ↔
       (Even s.card ↔ Even t.card) := by

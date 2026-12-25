@@ -10,23 +10,28 @@ public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
 public import TauCeti.LinearAlgebra.RootSystem.CoweightLattice.Basis
 public import TauCeti.LinearAlgebra.RootSystem.Flip
 import TauCeti.LinearAlgebra.RootSystem.CoweightLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical root form on simple-root coefficients and fundamental weights
 
-For a base `b` of a finite root system, the canonical root form `P.RootForm` reads off simple-root
-coefficients: against the fundamental weight `ϖ_i` (a fundamental coweight of the coroot flip
-`b.flip`) it gives `2 (α_r, ϖ_i) = (α_i, α_i) [α_r : α_i]`, and the coefficients of a coroot
-`α_r^∨` in the simple coroots are those of `α_r` rescaled by root lengths,
-`(α_r, α_r) [α_r^∨ : α_i^∨] = (α_i, α_i) [α_r : α_i]`.
+For a base $`b` of a finite root system, the canonical root form
+{name}`RootPairing.RootForm` reads off simple-root coefficients: against the fundamental weight
+$`\varpi_i` (a fundamental coweight of the coroot flip
+{name}`RootPairing.Base.flip` of $`b`) it gives
+$`2 (\alpha_r, \varpi_i) = (\alpha_i, \alpha_i) [\alpha_r : \alpha_i]`, and the coefficients of a
+coroot $`\alpha_r^\vee` in the simple coroots are those of $`\alpha_r` rescaled by root lengths,
+$`(\alpha_r, \alpha_r) [\alpha_r^\vee : \alpha_i^\vee] = (\alpha_i, \alpha_i) [\alpha_r : \alpha_i]`.
 
 ## Main results
 
-* `RootPairing.Base.coroot'_fundamentalCoweightBasis_flip`: the fundamental weights are dual to
-  the simple coroots.
-* `RootPairing.Base.two_mul_rootForm_fundamentalCoweightBasis_flip`: the root form against a
-  fundamental weight.
-* `RootPairing.Base.rootForm_mul_rootCoefficients_flip`: coroot coefficients from root
+* {forward}`RootPairing.Base.coroot'_fundamentalCoweightBasis_flip`: the fundamental weights are
+  dual to the simple coroots.
+* {forward}`RootPairing.Base.two_mul_rootForm_fundamentalCoweightBasis_flip`: the root form against
+  a fundamental weight.
+* {forward}`RootPairing.Base.rootForm_mul_rootCoefficients_flip`: coroot coefficients from root
   coefficients.
 -/
 
@@ -41,8 +46,9 @@ namespace Base
 
 variable (b : P.Base)
 
-/-- The fundamental weights `ϖ_i` (the fundamental coweights of the coroot flip `b.flip`) are dual
-to the simple coroots: `⟨ϖ_i, α_j^∨⟩ = δ_{ji}`. -/
+/-- The fundamental weights $`\varpi_i` (the fundamental coweights of the coroot flip
+{lean}`b.flip`) are dual to the simple coroots:
+$`\langle \varpi_i, \alpha_j^\vee \rangle = \delta_{ji}`. -/
 theorem coroot'_fundamentalCoweightBasis_flip [P.IsRootSystem] [DecidableEq ι] (j i : b.support) :
     P.coroot' j (b.flip.fundamentalCoweightBasis (b.flipSupportEquiv.symm i)) =
       if j = i then 1 else 0 := by
@@ -51,9 +57,9 @@ theorem coroot'_fundamentalCoweightBasis_flip [P.IsRootSystem] [DecidableEq ι] 
 
 variable [CharZero R] [Fintype ι]
 
-/-- **The root form against a fundamental weight** reads off a simple-root coefficient:
-`2 (α_r, ϖ_i) = (α_i, α_i) [α_r : α_i]`, where the fundamental weight `ϖ_i` is the fundamental
-coweight of the coroot flip `b.flip`. -/
+/-- *The root form against a fundamental weight* reads off a simple-root coefficient:
+$`2 (\alpha_r, \varpi_i) = (\alpha_i, \alpha_i) [\alpha_r : \alpha_i]`, where the fundamental weight
+$`\varpi_i` is the fundamental coweight of the coroot flip {lean}`b.flip`. -/
 theorem two_mul_rootForm_fundamentalCoweightBasis_flip [P.IsRootSystem] (r : ι) (i : b.support) :
     2 * P.RootForm (P.root r) (b.flip.fundamentalCoweightBasis (b.flipSupportEquiv.symm i)) =
       P.RootForm (P.root i) (P.root i) * (b.rootCoefficients r i : R) := by
@@ -79,9 +85,10 @@ theorem two_mul_rootForm_fundamentalCoweightBasis_flip [P.IsRootSystem] (r : ι)
       mul_zero]
   · exact fun h ↦ absurd (Finset.mem_univ i) h
 
-/-- **Coroot coefficients from root coefficients**: the coefficient of `α_i^∨` in a coroot
-`α_r^∨` is that of `α_i` in `α_r` rescaled by root lengths,
-`(α_r, α_r) [α_r^∨ : α_i^∨] = (α_i, α_i) [α_r : α_i]`. -/
+/-- *Coroot coefficients from root coefficients*: the coefficient of $`\alpha_i^\vee` in a coroot
+$`\alpha_r^\vee` is that of $`\alpha_i` in $`\alpha_r` rescaled by root lengths,
+$`(\alpha_r, \alpha_r) [\alpha_r^\vee : \alpha_i^\vee] = (\alpha_i, \alpha_i) [\alpha_r : \alpha_i]`.
+-/
 theorem rootForm_mul_rootCoefficients_flip (r : ι) (i : b.support) :
     P.RootForm (P.root r) (P.root r) * (b.flip.rootCoefficients r (b.flipSupportEquiv.symm i) : R) =
       P.RootForm (P.root (i : ι)) (P.root (i : ι)) * (b.rootCoefficients r i : R) := by

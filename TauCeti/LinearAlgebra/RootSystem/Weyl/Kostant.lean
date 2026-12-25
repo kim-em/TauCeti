@@ -11,50 +11,61 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Levi
 import TauCeti.LinearAlgebra.RootSystem.Base.SimplePairing
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.MinimalCosetRep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant's cone criterion and the cone of weights dominant for a Levi subgroup
 
-Let `b` be a base of a finite reduced crystallographic root pairing over a linearly ordered ring,
-and `J` a set of simple roots, with Levi subgroup `M` and Weyl group
-`W_M = (weylCoxeterSystem P b).parabolic J`. Kostant's representatives `^MW` are the minimal
-elements of the cosets `W_M w`, the `w` with `(weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹`,
-that is with `w⁻¹ αⱼ > 0` for every simple root `αⱼ` of `M`
-(`TauCeti.isMinimalCosetRep_iff_forall_mem_isPos`). The Weyl group acts on weights on the left,
-and the chamber of `w` is `w C = TauCeti.weylChamber P b w`, for `C` the dominant chamber.
+Let $`b` be a base of a finite reduced crystallographic root pairing over a linearly ordered ring,
+and $`J` a set of simple roots, with Levi subgroup $`M` and Weyl group $`W_M`, the parabolic
+subgroup ({name}`CoxeterSystem.parabolic`) of $`J` in {name}`TauCeti.weylCoxeterSystem` for $`P` and
+$`b`. Kostant's representatives $`{}^M W` are the minimal elements of the cosets $`W_M w`, the $`w`
+with $`w^{-1}` a minimal coset representative for $`J` in {name}`TauCeti.weylCoxeterSystem` for $`P`
+and $`b` ({name}`CoxeterSystem.IsMinimalCosetRep`), that is with $`w^{-1} \alpha_j > 0` for every
+simple root $`\alpha_j` of $`M` ({name}`TauCeti.isMinimalCosetRep_iff_forall_mem_isPos`). The Weyl
+group acts on weights on the left, and the chamber of $`w` is
+$`w C = \operatorname{weylChamber}(P, b, w)` ({name}`TauCeti.weylChamber`), for $`C` the dominant
+chamber.
 
-* **Kostant's cone criterion**: the chamber `w C` lies in the cone `X^{+,M}` of weights dominant
-  for `M` (`RootPairing.leviDominantChamber`) exactly when `w ∈ ^MW`
-  (`TauCeti.weylChamber_subset_leviDominantChamber_iff`).
-* **The cone `X^{+,M}` is the union of the chambers of `^MW`**, boundary weights included
-  (`TauCeti.biUnion_weylChamber_eq_leviDominantChamber`). These chambers overlap on their walls.
-* For the Levi subgroup of a single simple root `αᵢ`, the reflection `sⱼ` in a simple root `αⱼ`
-  with `⟨αᵢ, αⱼ^∨⟩ = -1` passes the criterion, since `sⱼ⁻¹ αᵢ = αᵢ + αⱼ > 0`
-  (`TauCeti.kostantCriterion_ofIdx_of_pairing_eq_neg_one`), and `sᵢ` fails it, since
-  `sᵢ⁻¹ αᵢ = -αᵢ`; a dominant weight `ϖ` with `⟨ϖ, αᵢ^∨⟩ = 1` witnesses the failure
-  (`TauCeti.kostantCriterion_ofIdx_self`). These two checks hold for a base of any root pairing
-  over a linearly ordered ring, finite or not.
+* *Kostant's cone criterion*: the chamber $`w C` lies in the cone $`X^{+,M}` of weights dominant
+  for $`M` ({name}`RootPairing.leviDominantChamber`) exactly when $`w \in {}^M W`
+  ({forward}`TauCeti.weylChamber_subset_leviDominantChamber_iff`).
+* *The cone $`X^{+,M}` is the union of the chambers of $`{}^M W`*, boundary weights included
+  ({forward}`TauCeti.biUnion_weylChamber_eq_leviDominantChamber`). These chambers overlap on their
+  walls.
+* For the Levi subgroup of a single simple root $`\alpha_i`, the reflection $`s_j` in a simple root
+  $`\alpha_j` with $`\langle \alpha_i, \alpha_j^\vee \rangle = -1` passes the criterion, since
+  $`s_j^{-1} \alpha_i = \alpha_i + \alpha_j > 0`
+  ({forward}`TauCeti.kostantCriterion_ofIdx_of_pairing_eq_neg_one`), and $`s_i` fails it, since
+  $`s_i^{-1} \alpha_i = -\alpha_i`; a dominant weight $`\varpi` with
+  $`\langle \varpi, \alpha_i^\vee \rangle = 1` witnesses the failure
+  ({forward}`TauCeti.kostantCriterion_ofIdx_self`). These two checks hold for a base of any root
+  pairing over a linearly ordered ring, finite or not.
 
-For `J = ∅`, the torus `M = T`, every element is a representative
-(`CoxeterSystem.isMinimalCosetRep_empty`) and `X^{+,T}` is the whole space
-(`RootPairing.leviDominantChamber_empty`), so both sides of the criterion hold for every `w`, and
-the decomposition says that every weight is conjugate to a dominant one. For `J` the set of all
-simple roots, `P = G`, only `1` is a representative (`CoxeterSystem.isMinimalCosetRep_univ_iff`)
-and `X^{+,G}` is the dominant chamber (`RootPairing.leviDominantChamber_univ`).
+For $`J = \emptyset`, the torus $`M = T`, every element is a representative
+({name}`CoxeterSystem.isMinimalCosetRep_empty`) and $`X^{+,T}` is the whole space
+({name}`RootPairing.leviDominantChamber_empty`), so both sides of the criterion hold for every $`w`,
+and the decomposition says that every weight is conjugate to a dominant one. For $`J` the set of all
+simple roots, $`P = G`, only $`1` is a representative
+({name}`CoxeterSystem.isMinimalCosetRep_univ_iff`) and $`X^{+,G}` is the dominant chamber
+({name}`RootPairing.leviDominantChamber_univ`).
 
 ## Main results
 
-* `TauCeti.weylChamber_subset_leviDominantChamber_iff`: Kostant's cone criterion.
-* `TauCeti.biUnion_weylChamber_eq_leviDominantChamber`: `X^{+,M} = ⋃_{w ∈ ^MW} w C`.
-* `TauCeti.kostantCriterion_ofIdx_of_pairing_eq_neg_one` and `TauCeti.kostantCriterion_ofIdx_self`:
-  a simple reflection passing, and one failing, the criterion for the Levi subgroup of a single
-  simple root.
+* {forward}`TauCeti.weylChamber_subset_leviDominantChamber_iff`: Kostant's cone criterion.
+* {forward}`TauCeti.biUnion_weylChamber_eq_leviDominantChamber`:
+  $`X^{+,M} = \bigcup_{w \in {}^M W} w C`.
+* {forward}`TauCeti.kostantCriterion_ofIdx_of_pairing_eq_neg_one` and
+  {forward}`TauCeti.kostantCriterion_ofIdx_self`: a simple reflection passing, and one failing, the
+  criterion for the Levi subgroup of a single simple root.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Definition 1.3.1,
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Definition 1.3.1,
   §1.3.3 and §3.1.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 1.10.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 1.10.
 -/
 
 public section
@@ -72,10 +83,11 @@ section Criterion
 
 variable [Finite ι] [P.IsCrystallographic] [P.IsReduced] {J : Set b.support}
 
-/-- **Kostant's cone criterion.** The Weyl chamber `w C` lies in the cone of weights dominant for
-the Levi subgroup exactly when `w` is the minimal element of its coset `W_J w`, that is when
-`w⁻¹ Φ_J⁺ ⊆ Φ⁺` (`TauCeti.isMinimalCosetRep_iff_forall_isPos`). If `w⁻¹ αⱼ < 0` for a simple root
-`αⱼ` of `J`, the strictly dominant weight `2ρ` witnesses the failure: `⟨w (2ρ), αⱼ^∨⟩ < 0`. -/
+/-- *Kostant's cone criterion.* The Weyl chamber $`w C` lies in the cone of weights dominant for the
+Levi subgroup exactly when {lean}`w` is the minimal element of its coset $`W_J w`, that is when
+$`w^{-1} \Phi_J^+ \subseteq \Phi^+` ({name}`TauCeti.isMinimalCosetRep_iff_forall_isPos`). If
+$`w^{-1} \alpha_j < 0` for a simple root $`\alpha_j` of {lean}`J`, the strictly dominant weight
+$`2\rho` witnesses the failure: $`\langle w(2\rho), \alpha_j^\vee \rangle < 0`. -/
 theorem weylChamber_subset_leviDominantChamber_iff {w : P.weylGroup} :
     weylChamber P b w ⊆ P.leviDominantChamber b J ↔
       (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹ := by
@@ -93,12 +105,12 @@ theorem weylChamber_subset_leviDominantChamber_iff {w : P.weylGroup} :
   · rw [mem_weylChamber] at hx
     simpa only [smul_inv_smul] using coroot'_smul_nonneg_of_not_isLeftDescent hx (h j hj)
 
-/-- **The cone of weights dominant for the Levi subgroup is the union of the Weyl chambers of
-Kostant's representatives**, `X^{+,M} = ⋃_{w ∈ ^MW} w C`, boundary weights included. A weight `x`
-dominant for the Levi subgroup is `w λ` for a dominant weight `λ` and the minimal representative
-`w` of a coset of the stabilizer of `λ`. The inversions of `w⁻¹` are then the positive roots
-pairing negatively with `x`, so `w⁻¹` keeps the simple roots of `J` positive: `w` is a Kostant
-representative. -/
+/-- *The cone of weights dominant for the Levi subgroup is the union of the Weyl chambers of
+Kostant's representatives*, $`X^{+,M} = \bigcup_{w \in {}^M W} w C`, boundary weights included. A
+weight $`x` dominant for the Levi subgroup is $`w \lambda` for a dominant weight $`\lambda` and the
+minimal representative $`w` of a coset of the stabilizer of $`\lambda`. The inversions of $`w^{-1}`
+are then the positive roots pairing negatively with $`x`, so $`w^{-1}` keeps the simple roots of
+{lean}`J` positive: $`w` is a Kostant representative. -/
 theorem biUnion_weylChamber_eq_leviDominantChamber :
     ⋃ w ∈ {w : P.weylGroup | (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹},
       weylChamber P b w = P.leviDominantChamber b J := by
@@ -124,10 +136,12 @@ theorem biUnion_weylChamber_eq_leviDominantChamber :
 
 end Criterion
 
-/-- **A simple reflection passing Kostant's cone criterion.** For simple roots `αᵢ` and `αⱼ` with
-`⟨αᵢ, αⱼ^∨⟩ = -1`, `sⱼ⁻¹ αᵢ = αᵢ + αⱼ` is a positive root, and `sⱼ` maps the dominant chamber
-into the half-space `⟨λ, αᵢ^∨⟩ ≥ 0` of weights dominant for the Levi subgroup of `αᵢ`, since
-`⟨αⱼ, αᵢ^∨⟩ ≤ 0` (`RootPairing.Base.pairing_le_zero_of_ne`). -/
+/-- *A simple reflection passing Kostant's cone criterion.* For simple roots $`\alpha_i` and
+$`\alpha_j` with $`\langle \alpha_i, \alpha_j^\vee \rangle = -1`,
+$`s_j^{-1} \alpha_i = \alpha_i + \alpha_j` is a positive root, and $`s_j` maps the dominant chamber
+into the half-space $`\langle \lambda, \alpha_i^\vee \rangle \ge 0` of weights dominant for the Levi
+subgroup of $`\alpha_i`, since $`\langle \alpha_j, \alpha_i^\vee \rangle \le 0`
+({name}`RootPairing.Base.pairing_le_zero_of_ne`). -/
 theorem kostantCriterion_ofIdx_of_pairing_eq_neg_one {i j : b.support}
     (hij : P.pairing i j = -1) :
     P.root (P.weylGroupToPerm (weylGroup.ofIdx P (j : ι))⁻¹ i) = P.root i + P.root j ∧
@@ -151,10 +165,12 @@ theorem kostantCriterion_ofIdx_of_pairing_eq_neg_one {i j : b.support}
   exact (mul_nonpos_of_nonneg_of_nonpos (hx j j.property)
     (b.pairing_le_zero_of_ne hne.symm j.property i.property)).trans (hx i i.property)
 
-/-- **A simple reflection failing Kostant's cone criterion.** For the Levi subgroup of a simple root
-`αⱼ`, `sⱼ⁻¹ αⱼ = -αⱼ` is a negative root; and for a dominant weight `ϖ` with `⟨ϖ, αⱼ^∨⟩ = 1`, such
-as the fundamental weight of `αⱼ`, the weight `sⱼ ϖ = ϖ - αⱼ` of the chamber `sⱼ C` has
-`⟨sⱼ ϖ, αⱼ^∨⟩ = -1`, so `sⱼ C` leaves the half-space `⟨λ, αⱼ^∨⟩ ≥ 0`. -/
+/-- *A simple reflection failing Kostant's cone criterion.* For the Levi subgroup of a simple root
+$`\alpha_j`, $`s_j^{-1} \alpha_j = -\alpha_j` is a negative root; and for a dominant weight
+$`\varpi` with $`\langle \varpi, \alpha_j^\vee \rangle = 1`, such as the fundamental weight of
+$`\alpha_j`, the weight $`s_j \varpi = \varpi - \alpha_j` of the chamber $`s_j C` has
+$`\langle s_j \varpi, \alpha_j^\vee \rangle = -1`, so $`s_j C` leaves the half-space
+$`\langle \lambda, \alpha_j^\vee \rangle \ge 0`. -/
 theorem kostantCriterion_ofIdx_self {j : b.support} {x : M} (hx : x ∈ dominantChamber P b)
     (hxj : P.coroot' j x = 1) :
     P.root (P.weylGroupToPerm (weylGroup.ofIdx P (j : ι))⁻¹ j) = -P.root j ∧

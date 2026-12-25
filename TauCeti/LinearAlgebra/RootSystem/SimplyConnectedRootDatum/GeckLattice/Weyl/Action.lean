@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Word
 import TauCeti.RepresentationTheory.ToMultiplicative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl-group action on the Geck torus
@@ -18,8 +21,8 @@ corresponding simple reflections. Products of those points were initially indexe
 Bourbaki nodes. This file proves that the resulting action on the torus depends only on the element
 of the Weyl group spelled by the word, and hence defines an action for every Weyl-group element.
 
-The key calculation is contravariant on characters: if a word spells `w`, evaluating a character
-at the transformed torus point is the same as evaluating `w⁻¹` applied to that character at the
+The key calculation is contravariant on characters: if a word spells $`w`, evaluating a character
+at the transformed torus point is the same as evaluating $`w^{-1}` applied to that character at the
 original point. Characters separate the points of a split torus, so this identifies the action
 over every commutative coefficient ring. The resulting comparison is the input for
 transporting the numbered simple root subgroups to all roots and for comparing the torus normalizer
@@ -27,19 +30,20 @@ with the abstract Weyl group.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.torusCharacter_geckWeylWordTorusAction`: the contravariant character formula
-  for the word-level action.
-* `TauCeti.DynkinType.geckWeylWordTorusAction_eq_of_simplyConnectedWeylWordProd_eq`: two words
-  spelling the same Weyl element induce the same torus action.
-* `TauCeti.DynkinType.geckWeylTorusAction`: the resulting action of an abstract Weyl-group element
-  on points of the split torus, with `TauCeti.DynkinType.geckWeylTorusAction_mulSingle` computing
-  its value on simple-coroot torus points.
+* {forward}`TauCeti.DynkinType.torusCharacter_geckWeylWordTorusAction`: the contravariant character
+  formula for the word-level action.
+* {forward}`TauCeti.DynkinType.geckWeylWordTorusAction_eq_of_simplyConnectedWeylWordProd_eq`: two
+  words spelling the same Weyl element induce the same torus action.
+* {forward}`TauCeti.DynkinType.geckWeylTorusAction`: the resulting action of an abstract Weyl-group
+  element on points of the split torus, with
+  {forward}`TauCeti.DynkinType.geckWeylTorusAction_mulSingle` computing its value on simple-coroot
+  torus points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§7.1--7.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§7.1--7.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -68,8 +72,8 @@ theorem torusCharacter_geckSimpleReflectionTorusPoint (i : Fin t.rank)
     RootPairing.weylGroup.ofIdx_smul, RootPairing.Equiv.reflection_smul,
     RootPairing.reflection_apply, t.coroot'_simpleIndex_apply ht]
 
-/-- **The character formula for a Geck Weyl word.** If the word spells `w`, its action on torus
-points is dual to the action of `w⁻¹` on the character lattice. -/
+/-- *The character formula for a Geck Weyl word.* If the word spells $`w`, its action on torus
+points is dual to the action of $`w^{-1}` on the character lattice. -/
 @[simp]
 theorem torusCharacter_geckWeylWordTorusAction (l : List (Fin t.rank))
     (A : Type v) [CommRing A] (s : Fin t.rank → Aˣ) (mu : Fin t.rank → ℤ) :
@@ -83,7 +87,7 @@ theorem torusCharacter_geckWeylWordTorusAction (l : List (Fin t.rank))
         simplyConnectedWeylWordProd_cons, mul_inv_rev, RootPairing.weylGroup.ofIdx_inv_eq,
         mul_smul]
 
-/-- **Weyl words spelling the same abstract element induce the same action on the split torus.**
+/-- *Weyl words spelling the same abstract element induce the same action on the split torus.*
 This holds over every commutative coefficient ring: the coordinate characters already separate
 torus points. -/
 theorem geckWeylWordTorusAction_eq_of_simplyConnectedWeylWordProd_eq
@@ -133,9 +137,9 @@ private theorem geckWeylTorusEndomorphism_mul
     t.geckWeylTorusEndomorphism_eq_word ht (l := l) rfl,
     t.geckWeylTorusEndomorphism_eq_word ht (l := l') rfl]
 
-/-- **The Weyl-group action by automorphisms of the represented split torus.** Its value at a
-Weyl-group element is characterized by `geckWeylTorusAction_eq_word`, so callers need not choose
-a word. -/
+/-- *The Weyl-group action by automorphisms of the represented split torus.* Its value at a
+Weyl-group element is characterized by {forward}`geckWeylTorusAction_eq_word`, so callers need not
+choose a word. -/
 noncomputable def geckWeylTorusAction (A : Type v) [CommRing A] :
     (t.simplyConnectedRootDatum ht).weylGroup →* MulAut (Fin t.rank → Aˣ) where
   toFun w := MonoidHom.toMulEquiv
@@ -171,7 +175,7 @@ theorem geckWeylTorusAction_eq_word {w : (t.simplyConnectedRootDatum ht).weylGro
     (t.geckWeylTorusAction ht A w).toMonoidHom = t.geckWeylWordTorusAction ht l A := by
   exact t.geckWeylTorusEndomorphism_eq_word ht hl A
 
-/-- Pointwise form of `geckWeylTorusAction_eq_word`. -/
+/-- Pointwise form of {name}`geckWeylTorusAction_eq_word`. -/
 theorem geckWeylTorusAction_apply_eq_word {w : (t.simplyConnectedRootDatum ht).weylGroup}
     {l : List (Fin t.rank)} (hl : t.simplyConnectedWeylWordProd ht l = w)
     (A : Type v) [CommRing A] (s : Fin t.rank → Aˣ) :
@@ -223,9 +227,9 @@ theorem torusCharacter_geckWeylTorusAction
   rw [t.geckWeylTorusAction_apply_eq_word ht (l := l) rfl]
   exact t.torusCharacter_geckWeylWordTorusAction ht l A s mu
 
-/-- **Weyl action on a simple-coroot torus point.** An abstract Weyl-group element `w` maps
-`Pi.mulSingle i u` to the cocharacter torus point of the translated coroot
-`weylGroupToPerm w (simpleIndex i)`. -/
+/-- *Weyl action on a simple-coroot torus point.* An abstract Weyl-group element {lean}`w` maps
+{lean}`(Pi.mulSingle i u : Fin t.rank → Aˣ)` to the cocharacter torus point of the translated coroot
+$`\operatorname{weylGroupToPerm}(w, \operatorname{simpleIndex}(i))`. -/
 theorem geckWeylTorusAction_mulSingle (w : (t.simplyConnectedRootDatum ht).weylGroup)
     (i : Fin t.rank) (A : Type v) [CommRing A] (u : Aˣ) :
     t.geckWeylTorusAction ht A w (Pi.mulSingle i u) =

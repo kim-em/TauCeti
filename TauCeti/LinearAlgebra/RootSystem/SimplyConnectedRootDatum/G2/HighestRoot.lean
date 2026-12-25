@@ -7,30 +7,33 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The height of the highest root of type `G₂`
+# The height of the highest root of type $`G_2`
 
-The heights of the roots of the pinned `G₂` datum are given by the functional `(3, 5)` on their
-fundamental-weight coordinates (`TauCeti.DynkinType.height_g2SimplyConnectedBase`). The largest of
-them is `5`, the height of the highest root `3α₁ + 2α₂`, which sits at index `5` of the root
-table.
+The heights of the roots of the pinned $`G_2` datum are given by the functional $`(3, 5)` on their
+fundamental-weight coordinates ({name}`TauCeti.DynkinType.height_g2SimplyConnectedBase`). The
+largest of them is $`5`, the height of the highest root $`3\alpha_1 + 2\alpha_2`, which sits at
+index $`5` of the root table.
 
 ## Main results
 
-* `TauCeti.DynkinType.height_highestRoot_g2SimplyConnectedBase`: the highest root of the pinned
-  `G₂` datum has height `5`.
+* {forward}`TauCeti.DynkinType.height_highestRoot_g2SimplyConnectedBase`: the highest root of the
+  pinned $`G_2` datum has height $`5`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- **The highest root of `G₂` has height `5`.** -/
+/-- *The highest root of $`G_2` has height $`5`.* -/
 theorem height_highestRoot_g2SimplyConnectedBase :
     g2SimplyConnectedBase.height g2SimplyConnectedBase.highestRoot = 5 := by
   refine le_antisymm ?_ ?_

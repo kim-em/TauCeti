@@ -11,46 +11,54 @@ public import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From Weyl-group elements to integer matrices on the simple roots
 
-For a base `b` of a root pairing `P`, an element `w` of the Weyl group *acts by* the integer matrix
-`W` (`RootPairing.Base.ActsBy b w W`) if `w • αⱼ = ∑ₖ W k j • αₖ` for every simple root `αⱼ`.
-Acting-by is multiplicative, and the simple reflection `sᵢ` acts by `reflMatrix b.cartanMatrix i`.
-The action is faithful for a finite anisotropic root pairing over a domain, in particular for a
-crystallographic one in characteristic zero (`RootPairing.weylGroup.eq_one_of_forall_smul_root_eq`;
-the roots need not span), so the order of `w` is the order of `W`.
+For a base $`b` of a root pairing $`P`, an element $`w` of the Weyl group _acts by_ the integer
+matrix $`W` ({forward}`RootPairing.Base.ActsBy` $`b` $`w` $`W`) if
+$`w \cdot \alpha_j = \sum_k W(k, j) \cdot \alpha_k` for every simple root $`\alpha_j`. Acting-by is
+multiplicative, and the simple reflection $`s_i` acts by
+$`\operatorname{reflMatrix}(\operatorname{cartanMatrix}(b), i)`. The action is faithful for a finite
+anisotropic root pairing over a domain, in particular for a crystallographic one in characteristic
+zero ({name}`RootPairing.weylGroup.eq_one_of_forall_smul_root_eq`; the roots need not span), so the
+order of $`w` is the order of $`W`.
 
 Every element of the Weyl group acts by some integer matrix, because every root is an integer
 combination of the simple roots. When the roots span, the simple roots form a basis of the weight
-space and `W` is the matrix of `w` in that basis. So the characteristic polynomial of every
+space and $`W` is the matrix of $`w` in that basis. So the characteristic polynomial of every
 Weyl-group element has integer coefficients, and its roots are closed under Galois conjugation.
 
 ## Main results
 
-* `RootPairing.Base.weylGroupToMatrix`: the integral matrix representation in simple-root
+* {forward}`RootPairing.Base.weylGroupToMatrix`: the integral matrix representation in simple-root
   coordinates, with coefficients cast to any ring.
-* `RootPairing.Base.actsBy_weylGroupToMatrix`: the integer matrix of a Weyl-group element
+* {forward}`RootPairing.Base.actsBy_weylGroupToMatrix`: the integer matrix of a Weyl-group element
   describes its action on the simple roots.
-* `RootPairing.Base.weylGroupToMatrix_injective`: the integer matrix representation is faithful.
-* `RootPairing.Base.actsBy_wordProd`: a word in the simple reflections acts by the product of the
-  corresponding reflection matrices.
-* `RootPairing.Base.ActsBy.orderOf_eq`: if `w` acts by `W`, then `orderOf w = orderOf W`.
-* `RootPairing.Base.exists_actsBy`: every element of the Weyl group acts by an integer matrix.
-* `RootPairing.Base.ActsBy.toMatrix_weylGroupRootRep` and
-  `RootPairing.Base.ActsBy.charpoly_weylGroupRootRep`: for a root system, the integer matrix of `w`
-  is its matrix on the weight space in the basis of simple roots, so the two have the same
-  characteristic polynomial.
-* `RootPairing.Base.exists_charpoly_weylGroupRootRep_eq_map`: the characteristic polynomial of
-  every Weyl-group element on the weight space of a root system has integer coefficients.
-* `RootPairing.Base.exists_charpoly_weylGroupRootRep_eq_map_rat`: over a `ℚ`-algebra, the same
-  characteristic polynomial has rational coefficients.
-* `RootPairing.Base.orderOf_wordProd_of_cartanMatrix_eq`: for a base whose Cartan matrix is `A` up
-  to a relabelling `e`, the Coxeter element spelled in the order `e` has the order of
-  `coxeterElement A`.
-* `RootPairing.Base.exists_weylGroupToMatrix_eq_reindex`: two Weyl groups whose bases have the
-  same Cartan matrix up to relabelling act by the same integer matrices.
+* {forward}`RootPairing.Base.weylGroupToMatrix_injective`: the integer matrix representation is
+  faithful.
+* {forward}`RootPairing.Base.actsBy_wordProd`: a word in the simple reflections acts by the product
+  of the corresponding reflection matrices.
+* {forward}`RootPairing.Base.ActsBy.orderOf_eq`: if $`w` acts by $`W`, then
+  $`\operatorname{orderOf}(w) = \operatorname{orderOf}(W)`.
+* {forward}`RootPairing.Base.exists_actsBy`: every element of the Weyl group acts by an integer
+  matrix.
+* {forward}`RootPairing.Base.ActsBy.toMatrix_weylGroupRootRep` and
+  {forward}`RootPairing.Base.ActsBy.charpoly_weylGroupRootRep`: for a root system, the integer
+  matrix of $`w` is its matrix on the weight space in the basis of simple roots, so the two have the
+  same characteristic polynomial.
+* {forward}`RootPairing.Base.exists_charpoly_weylGroupRootRep_eq_map`: the characteristic polynomial
+  of every Weyl-group element on the weight space of a root system has integer coefficients.
+* {forward}`RootPairing.Base.exists_charpoly_weylGroupRootRep_eq_map_rat`: over a
+  $`\mathbb{Q}`-algebra, the same characteristic polynomial has rational coefficients.
+* {forward}`RootPairing.Base.orderOf_wordProd_of_cartanMatrix_eq`: for a base whose Cartan matrix is
+  $`A` up to a relabelling $`e`, the Coxeter element spelled in the order $`e` has the order of
+  $`\operatorname{coxeterElement}(A)`.
+* {forward}`RootPairing.Base.exists_weylGroupToMatrix_eq_reindex`: two Weyl groups whose bases have
+  the same Cartan matrix up to relabelling act by the same integer matrices.
 -/
 
 public section
@@ -62,12 +70,13 @@ namespace RootPairing.Base
 variable {ι R M N : Type*} [DecidableEq ι] [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N}
 
-/-- The Weyl-group element `w` sends the simple root `αⱼ` of `b` to `∑ₖ W k j • αₖ`. -/
+/-- The Weyl-group element {lean}`w` sends the simple root $`\alpha_j` of {lean}`b` to
+$`\sum_k W(k, j) \cdot \alpha_k`. -/
 def ActsBy (b : P.Base) (w : P.weylGroup) (W : Matrix b.support b.support ℤ) : Prop :=
   ∀ j : b.support, w • P.root j = ∑ k, W k j • P.root k
 
 omit [DecidableEq ι] in
-/-- The defining property of `RootPairing.Base.ActsBy`. -/
+/-- The defining property of {name}`RootPairing.Base.ActsBy`. -/
 theorem actsBy_iff {b : P.Base} {w : P.weylGroup} {W : Matrix b.support b.support ℤ} :
     ActsBy b w W ↔ ∀ j : b.support, w • P.root j = ∑ k, W k j • P.root k :=
   Iff.rfl
@@ -92,14 +101,14 @@ theorem ActsBy.mul {b : P.Base} {v w : P.weylGroup} {V W : Matrix b.support b.su
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => by rw [mul_comm]
 
-/-- If `w` acts by `W`, then `w ^ k` acts by `W ^ k`. -/
+/-- If {lean}`w` acts by {lean}`W`, then $`w^k` acts by $`W^k`. -/
 theorem ActsBy.pow {b : P.Base} {w : P.weylGroup} {W : Matrix b.support b.support ℤ}
     (h : ActsBy b w W) (k : ℕ) : ActsBy b (w ^ k) (W ^ k) := by
   induction k with
   | zero => simpa using actsBy_one b
   | succ k ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
-/-- The simple reflection `sᵢ` acts by `reflMatrix b.cartanMatrix i`. -/
+/-- The simple reflection $`s_i` acts by {lean}`reflMatrix b.cartanMatrix i`. -/
 theorem actsBy_ofIdx [P.IsCrystallographic] (b : P.Base) (i : b.support) :
     ActsBy b (weylGroup.ofIdx P i) (reflMatrix b.cartanMatrix i) := by
   intro j
@@ -155,7 +164,7 @@ private theorem actsBy_rootCoefficients [CharZero R] (b : P.Base) (w : P.weylGro
   rw [P.weylGroup_apply_root, b.sum_rootCoefficients_smul_root]
 
 omit [P.IsCrystallographic] in
-/-- The Weyl group acts on the simple-root coordinates by integer matrices, cast to `S`. -/
+/-- The Weyl group acts on the simple-root coordinates by integer matrices, cast to {lean}`S`. -/
 noncomputable def weylGroupToMatrix [CharZero R] (b : P.Base) (S : Type*) [Ring S] :
     P.weylGroup →* Matrix b.support b.support S where
   toFun w := (Int.castRingHom S).mapMatrix (fun i j ↦
@@ -189,7 +198,7 @@ theorem actsBy_weylGroupToMatrix [CharZero R] (b : P.Base) (w : P.weylGroup) :
   simpa only [weylGroupToMatrix_apply, ← Int.coe_castRingHom, Int.castRingHom_int,
     RingHom.id_apply] using actsBy_rootCoefficients b w j
 
-/-- **The integer matrix representation of the Weyl group is faithful.** -/
+/-- *The integer matrix representation of the Weyl group is faithful.* -/
 theorem weylGroupToMatrix_injective [CharZero R] [Finite ι] [IsDomain R] (b : P.Base) :
     Function.Injective (b.weylGroupToMatrix ℤ) := by
   intro v w h
@@ -197,7 +206,8 @@ theorem weylGroupToMatrix_injective [CharZero R] [Finite ι] [IsDomain R] (b : P
   have h₁ := actsBy_weylGroupToMatrix b (v⁻¹ * w)
   rwa [map_mul, ← h, ← map_mul, inv_mul_cancel, map_one] at h₁
 
-/-- If `w` acts by the integer matrix `W`, then `w` and `W` have the same order. -/
+/-- If {lean}`w` acts by the integer matrix {lean}`W`, then {lean}`w` and {lean}`W` have the same
+order. -/
 theorem ActsBy.orderOf_eq [CharZero R] [Finite ι] [IsDomain R] {b : P.Base}
     {w : P.weylGroup} {W : Matrix b.support b.support ℤ} (h : ActsBy b w W) :
     orderOf w = orderOf W := by
@@ -224,7 +234,7 @@ theorem exists_actsBy_ofIdx (b : P.Base) (i : ι) :
     Int.cast_smul_eq_zsmul]
 
 omit [DecidableEq ι] in
-/-- **Every element of the Weyl group acts by an integer matrix**, since the reflections
+/-- *Every element of the Weyl group acts by an integer matrix*, since the reflections
 generating it do. -/
 theorem exists_actsBy (b : P.Base) (w : P.weylGroup) :
     ∃ W : Matrix b.support b.support ℤ, ActsBy b w W := by
@@ -244,8 +254,8 @@ section RootSystem
 variable [P.IsRootSystem]
 
 omit [P.IsCrystallographic] in
-/-- If `w` acts by `W`, then `W`, read in `R`, is the matrix of `w` acting on the weight space in
-the basis of simple roots of the root system. -/
+/-- If {lean}`w` acts by {lean}`W`, then {lean}`W`, read in {lean}`R`, is the matrix of {lean}`w`
+acting on the weight space in the basis of simple roots of the root system. -/
 theorem ActsBy.toMatrix_weylGroupRootRep {b : P.Base} {w : P.weylGroup}
     {W : Matrix b.support b.support ℤ} (h : ActsBy b w W) :
     LinearMap.toMatrix b.toWeightBasis b.toWeightBasis (P.weylGroupRootRep w) =
@@ -258,9 +268,10 @@ theorem ActsBy.toMatrix_weylGroupRootRep {b : P.Base} {w : P.weylGroup}
   simp
 
 omit [P.IsCrystallographic] in
-/-- **Integrality of the characteristic polynomial.** If `w` acts on the simple roots of a root
-system by the integer matrix `W`, then the characteristic polynomial of `w` acting on the weight
-space is the characteristic polynomial of `W`, with its coefficients cast to `R`. -/
+/-- *Integrality of the characteristic polynomial.* If {lean}`w` acts on the simple roots of a root
+system by the integer matrix {lean}`W`, then the characteristic polynomial of {lean}`w` acting on
+the weight space is the characteristic polynomial of {lean}`W`, with its coefficients cast to
+{lean}`R`. -/
 theorem ActsBy.charpoly_weylGroupRootRep [Module.Free R M] [Module.Finite R M] {b : P.Base}
     {w : P.weylGroup} {W : Matrix b.support b.support ℤ} (h : ActsBy b w W) :
     (P.weylGroupRootRep w).charpoly = W.charpoly.map (Int.castRingHom R) := by
@@ -268,7 +279,7 @@ theorem ActsBy.charpoly_weylGroupRootRep [Module.Free R M] [Module.Finite R M] {
     Matrix.charpoly_map]
 
 omit [DecidableEq ι] in
-/-- **The characteristic polynomials of the Weyl group are integral**: for a base of a
+/-- *The characteristic polynomials of the Weyl group are integral*: for a base of a
 crystallographic root system, every Weyl-group element has a characteristic polynomial on the
 weight space with integer coefficients. -/
 theorem exists_charpoly_weylGroupRootRep_eq_map [Module.Free R M] [Module.Finite R M]
@@ -279,9 +290,9 @@ theorem exists_charpoly_weylGroupRootRep_eq_map [Module.Free R M] [Module.Finite
   exact ⟨W.charpoly, (ActsBy.charpoly_weylGroupRootRep hW).symm⟩
 
 omit [DecidableEq ι] in
-/-- **The characteristic polynomials of the Weyl group are rational**: over a `ℚ`-algebra, every
-Weyl-group element of a crystallographic root system has a characteristic polynomial on the weight
-space with rational coefficients. -/
+/-- *The characteristic polynomials of the Weyl group are rational*: over a $`\mathbb{Q}`-algebra,
+every Weyl-group element of a crystallographic root system has a characteristic polynomial on the
+weight space with rational coefficients. -/
 theorem exists_charpoly_weylGroupRootRep_eq_map_rat [Algebra ℚ R] [Module.Free R M]
     [Module.Finite R M] (b : P.Base) (w : P.weylGroup) :
     ∃ q : Polynomial ℚ, q.map (algebraMap ℚ R) = (P.weylGroupRootRep w).charpoly := by
@@ -295,8 +306,8 @@ end RootSystem
 
 /-! ### Relabelling along a Dynkin numbering -/
 
-/-- The product of the simple-reflection matrices of `b`, in the order `e`, is the Coxeter
-element of `A`, relabelled. -/
+/-- The product of the simple-reflection matrices of {lean}`b`, in the order {lean}`e`, is the
+Coxeter element of {lean}`A`, relabelled. -/
 theorem prod_reflMatrix_eq {n : ℕ} (b : P.Base) (A : Matrix (Fin n) (Fin n) ℤ)
     (e : b.support ≃ Fin n) (hA : ∀ i j, b.cartanMatrix i j = A (e i) (e j)) :
     (((List.finRange n).map e.symm).map (reflMatrix b.cartanMatrix)).prod =
@@ -309,8 +320,8 @@ theorem prod_reflMatrix_eq {n : ℕ} (b : P.Base) (A : Matrix (Fin n) (Fin n) �
     coe_reindexAlgEquiv, reindex_apply, _root_.Equiv.symm_symm]
 
 omit [DecidableEq ι] in
-/-- **The Weyl-group Coxeter element has the order of the Coxeter element of its Cartan
-matrix.** -/
+/-- *The Weyl-group Coxeter element has the order of the Coxeter element of its Cartan
+matrix.* -/
 theorem orderOf_wordProd_of_cartanMatrix_eq [CharZero R] [Finite ι] [IsDomain R] {n : ℕ}
     (b : P.Base)
     (A : Matrix (Fin n) (Fin n) ℤ) (e : b.support ≃ Fin n)
@@ -321,11 +332,12 @@ theorem orderOf_wordProd_of_cartanMatrix_eq [CharZero R] [Finite ι] [IsDomain R
   exact orderOf_injective (reindexAlgEquiv ℤ ℤ e.symm).toRingEquiv.toMulEquiv.toMonoidHom
     (reindexAlgEquiv ℤ ℤ e.symm).injective _
 
-/-- **Weyl groups with the same Cartan matrix act by the same integer matrices.** Let `e`
-identify the simple roots of a base `b` of `P` with those of a base `b₂` of `P₂`, compatibly
-with their Cartan matrices; the two root pairings may have different coefficient rings. Then
-the integer matrix by which an element of the Weyl group of `P` acts on the simple roots of `b`,
-relabelled along `e`, is the integer matrix of an element of the Weyl group of `P₂`. -/
+/-- *Weyl groups with the same Cartan matrix act by the same integer matrices.* Let {lean}`e`
+identify the simple roots of a base {lean}`b` of {lean}`P` with those of a base {lean}`b₂` of
+{lean}`P₂`, compatibly with their Cartan matrices; the two root pairings may have different
+coefficient rings. Then the integer matrix by which an element of the Weyl group of {lean}`P` acts
+on the simple roots of {lean}`b`, relabelled along {lean}`e`, is the integer matrix of an element of
+the Weyl group of {lean}`P₂`. -/
 theorem exists_weylGroupToMatrix_eq_reindex [CharZero R] [Finite ι] [IsDomain R] [P.IsReduced]
     {ι₂ R₂ M₂ N₂ : Type*} [DecidableEq ι₂] [CommRing R₂] [CharZero R₂] [AddCommGroup M₂]
     [Module R₂ M₂] [AddCommGroup N₂] [Module R₂ N₂] {P₂ : RootPairing ι₂ R₂ M₂ N₂}

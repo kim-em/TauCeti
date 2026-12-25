@@ -12,37 +12,45 @@ import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Rigidity
 import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple orbits of based automorphisms of irreducible root pairings
 
-Let `P` be a finite reduced crystallographic irreducible root pairing over a characteristic-zero
-domain `R`, let `b` be a base of `P`, and let `σ : P.Aut` be an automorphism permuting the simple
-roots of `b`. When `b.cartanMatrix` is not simply laced, `σ = 1` by
-`RootPairing.Base.eq_one_of_forall_mem_support_of_not_isSimplyLaced` in
-`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Rigidity`, so its simple orbits are
-singletons. For the simply-laced case, transporting `σ` along the Cartan-Killing classification of
-`b` yields an element of `t.diagramSymmetry` for the unique valid `TauCeti.DynkinType` `t` of `b`
-(`TauCeti.DynkinType.mem_diagramSymmetry_of_mem_matrixSymmetryGroup`). Combining this transport
-with the classification and cycle orthogonality of `diagramSymmetry` in
-`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced` proves the irreducible dichotomy
-governing folding by diagram automorphisms:
+Let $`P` be a finite reduced crystallographic irreducible root pairing over a characteristic-zero
+domain $`R`, let $`b` be a base of $`P`, and let $`\sigma`, an element of {name}`RootPairing.Aut` of
+$`P`, be an automorphism permuting the simple roots of $`b`. When
+{name}`RootPairing.Base.cartanMatrix` of $`b` is not simply laced, $`\sigma = 1` by
+{name}`RootPairing.Base.eq_one_of_forall_mem_support_of_not_isSimplyLaced` in
+{module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Rigidity`, so its simple orbits are
+singletons. For the simply-laced case, transporting $`\sigma` along the Cartan-Killing
+classification of $`b` yields an element of $`\operatorname{diagramSymmetry}(t)` for the unique
+valid {name}`TauCeti.DynkinType` $`t` of $`b`
+({name}`TauCeti.DynkinType.mem_diagramSymmetry_of_mem_matrixSymmetryGroup`). Combining this
+transport with the classification and cycle orthogonality of
+{name}`TauCeti.DynkinType.diagramSymmetry` in
+{module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced` proves the irreducible
+dichotomy governing folding by diagram automorphisms:
 
-* **Simple-orbit dichotomy** (`RootPairing.simpleOrbit_pairing_eq_zero_or_typeA_even`): either
-  distinct roots in every simple `σ`-orbit are orthogonal (`P.pairing i j = 0`), or `b` has Cartan
-  type `A (2 * n)` (`1 ≤ n`) under a numbering `e : b.support ≃ Fin (2 * n)` in which `σ` reverses
-  the chain (`e j = (e i).rev`).
-* **Uniqueness of the non-orthogonal middle orbit in type `A₂ₙ`**
-  (`RootPairing.pairing_eq_zero_iff_of_typeA_even_rev`,
-  `RootPairing.pairing_typeA_even_mid`,
-  `RootPairing.not_forall_simpleOrbit_pairing_eq_zero_of_typeA_even_rev`): in the even-`A`
-  reversal case, the adjacent middle pair `{n - 1, n}` has pairing `-1` and is the unique
-  non-orthogonal simple `σ`-orbit, so the two branches of the dichotomy are mutually exclusive.
+* *Simple-orbit dichotomy* ({forward}`RootPairing.simpleOrbit_pairing_eq_zero_or_typeA_even`):
+  either distinct roots in every simple $`\sigma`-orbit are orthogonal ({name}`RootPairing.pairing`
+  of $`P` at $`i, j` is $`0`), or $`b` has Cartan type $`A(2 \cdot n)` ($`1 \le n`) under a
+  numbering $`e : \operatorname{support}(b) \simeq \operatorname{Fin}(2 \cdot n)` in which $`\sigma`
+  reverses the chain ($`e(j) = \operatorname{rev}(e(i))` ({name}`Fin.rev`)).
+* *Uniqueness of the non-orthogonal middle orbit in type $`A_{2n}`*
+  ({forward}`RootPairing.pairing_eq_zero_iff_of_typeA_even_rev`,
+  {forward}`RootPairing.pairing_typeA_even_mid`,
+  {forward}`RootPairing.not_forall_simpleOrbit_pairing_eq_zero_of_typeA_even_rev`): in the even-$`A`
+  reversal case, the adjacent middle pair $`\{n - 1, n\}` has pairing $`-1` and is the unique
+  non-orthogonal simple $`\sigma`-orbit, so the two branches of the dichotomy are mutually
+  exclusive.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4, Plates I--IX.
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, p. 1, condition (1).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4, Plates I--IX.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, p. 1, condition (1).
 -/
 
 public section
@@ -51,13 +59,15 @@ namespace RootPairing
 
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-! ### The dichotomy and the even-`A` middle orbit -/
+/-! ### The dichotomy and the even-$`A` middle orbit -/
 
-/-- **Simple-orbit dichotomy for irreducible root pairings.** For a based automorphism `σ` of an
+/-- *Simple-orbit dichotomy for irreducible root pairings.* For a based automorphism {lean}`σ` of an
 irreducible finite reduced crystallographic root pairing over a characteristic-zero domain, either
-distinct roots in every simple `σ`-orbit have zero pairing, or the base has Cartan type `A (2 * n)`
-(`1 ≤ n`) under a Bourbaki numbering `e : b.support ≃ Fin (2 * n)` in which `σ` reverses the chain.
-No simple-lacing hypothesis is needed: otherwise `σ = 1` and its orbits are singletons. -/
+distinct roots in every simple {lean}`σ`-orbit have zero pairing, or the base has Cartan type
+$`A(2 \cdot n)` ($`1 \le n`) under a Bourbaki numbering
+$`e : \operatorname{support}(b) \simeq \operatorname{Fin}(2 \cdot n)` in which {lean}`σ` reverses
+the chain. No simple-lacing hypothesis is needed: otherwise $`\sigma = 1` and its orbits are
+singletons. -/
 theorem simpleOrbit_pairing_eq_zero_or_typeA_even (P : RootPairing ι R M N) [Finite ι] [CharZero R]
     [IsDomain R] [P.IsReduced] [P.IsCrystallographic] [P.IsIrreducible]
     (b : P.Base) (σ : P.Aut) (hσ : ∀ i ∈ b.support, σ.indexEquiv i ∈ b.support) :
@@ -101,9 +111,9 @@ theorem simpleOrbit_pairing_eq_zero_or_typeA_even (P : RootPairing ι R M N) [Fi
         hrev (e i)
     exact ⟨n, hn, e, he, hrev'⟩
 
-/-- Under chain reversal of a base of type `A₂ₙ`, two distinct simple roots in the same `σ`-orbit
-are orthogonal if and only if neither is the middle node `n - 1` (equivalently, they do not form
-the adjacent middle pair `{n - 1, n}`). -/
+/-- Under chain reversal of a base of type $`A_{2n}`, two distinct simple roots in the same
+{lean}`σ`-orbit are orthogonal if and only if neither is the middle node $`n - 1` (equivalently,
+they do not form the adjacent middle pair $`\{n - 1, n\}`). -/
 theorem pairing_eq_zero_iff_of_typeA_even_rev {P : RootPairing ι R M N} [Finite ι] [CharZero R]
     [P.IsCrystallographic] {b : P.Base} {σ : P.Aut}
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) {n : ℕ} {e : b.support ≃ Fin (2 * n)}
@@ -123,7 +133,8 @@ theorem pairing_eq_zero_iff_of_typeA_even_rev {P : RootPairing ι R M N} [Finite
   rw [← b.cartanMatrix_apply_eq_zero_iff_pairing, he]
   exact TauCeti.DynkinType.cartanMatrix_A_even_graphPermA_eq_zero_iff hcycle (e.injective.ne hne)
 
-/-- Under chain reversal of `A₂ₙ` (`1 ≤ n`), `σ.indexEquiv` sends the middle node `n - 1` to `n`. -/
+/-- Under chain reversal of $`A_{2n}` ($`1 \le n`), {lean}`σ.indexEquiv` sends the middle node
+$`n - 1` to {lean}`n`. -/
 theorem indexEquiv_typeA_even_mid {P : RootPairing ι R M N} {b : P.Base} {σ : P.Aut}
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) {n : ℕ} (hn : 1 ≤ n)
     {e : b.support ≃ Fin (2 * n)}
@@ -141,8 +152,8 @@ theorem indexEquiv_typeA_even_mid {P : RootPairing ι R M N} {b : P.Base} {σ : 
   have hw_eq : w = e.symm ⟨n, by omega⟩ := e.injective (hw.trans (e.apply_symm_apply _).symm)
   exact congrArg Subtype.val hw_eq
 
-/-- Under chain reversal of `A₂ₙ` (`1 ≤ n`), the middle simple root `n` lies in the `σ`-orbit of
-`n - 1`. -/
+/-- Under chain reversal of $`A_{2n}` ($`1 \le n`), the middle simple root {lean}`n` lies in the
+{lean}`σ`-orbit of $`n - 1`. -/
 theorem mem_orbitIndices_typeA_even_mid {P : RootPairing ι R M N} [Finite ι] {b : P.Base}
     {σ : P.Aut} (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) {n : ℕ} (hn : 1 ≤ n)
     {e : b.support ≃ Fin (2 * n)}
@@ -151,8 +162,8 @@ theorem mem_orbitIndices_typeA_even_mid {P : RootPairing ι R M N} [Finite ι] {
       P.orbitIndices σ (e.symm ⟨n - 1, by omega⟩ : b.support) :=
   mem_orbitIndices_iff_exists_pow.mpr ⟨1, by simpa using indexEquiv_typeA_even_mid hσ hn hrev⟩
 
-/-- In a base of Cartan type `A₂ₙ` (`1 ≤ n`), the adjacent middle simple roots `n - 1` and `n` have
-pairing `-1`. -/
+/-- In a base of Cartan type $`A_{2n}` ($`1 \le n`), the adjacent middle simple roots $`n - 1` and
+{lean}`n` have pairing $`-1`. -/
 theorem pairing_typeA_even_mid {P : RootPairing ι R M N} [P.IsCrystallographic] {b : P.Base}
     {n : ℕ} (hn : 1 ≤ n) {e : b.support ≃ Fin (2 * n)}
     (he : ∀ i j : b.support,
@@ -168,9 +179,9 @@ theorem pairing_typeA_even_mid {P : RootPairing ι R M N} [P.IsCrystallographic]
   rw [Base.cartanMatrix, Base.cartanMatrixIn_def] at hmat
   rw [← P.algebraMap_pairingIn ℤ, hmat, map_neg, map_one]
 
-/-- In the even-`A` reversal case (`1 ≤ n`), the simple `σ`-orbits are not pairwise orthogonal,
-witnessed by the middle pair `{n - 1, n}` of pairing `-1`; hence the two branches of
-`RootPairing.simpleOrbit_pairing_eq_zero_or_typeA_even` are mutually exclusive. -/
+/-- In the even-$`A` reversal case ($`1 \le n`), the simple {lean}`σ`-orbits are not pairwise
+orthogonal, witnessed by the middle pair $`\{n - 1, n\}` of pairing $`-1`; hence the two branches of
+{name}`RootPairing.simpleOrbit_pairing_eq_zero_or_typeA_even` are mutually exclusive. -/
 theorem not_forall_simpleOrbit_pairing_eq_zero_of_typeA_even_rev {P : RootPairing ι R M N}
     [Finite ι] [Nontrivial R] [P.IsCrystallographic] {b : P.Base} {σ : P.Aut}
     (hσ : ∀ k ∈ b.support, σ.indexEquiv k ∈ b.support) {n : ℕ} (hn : 1 ≤ n)

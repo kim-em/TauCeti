@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of numerical quotients
@@ -26,26 +29,28 @@ underlying modules are not.
 The separate left and right hypotheses are essential for nonsymmetric pairings: neither radical
 condition follows from the other.
 
-As in `TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Basic`, the pairings have the
-shape `L →ₛₗ[ρ] M →ₛₗ[σ] P`: the two arguments may be modules over different commutative rings,
-each semilinear along its own ring homomorphism into the scalars of the target, and the maps of
-arguments are linear over the respective rings. The statements about radicals alone hold over
-commutative semirings.
+As in {module}`TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Basic`, the pairings have
+the shape $`L \to_{\mathrm{s}\ell[\rho]} M \to_{\mathrm{s}\ell[\sigma]} P` (a
+$`\rho`-semilinear map into $`\sigma`-semilinear maps): the two arguments may be modules over
+different commutative rings, each semilinear along its own ring homomorphism into the scalars of
+the target, and the maps of arguments are linear over the respective rings. The statements about
+radicals alone hold over commutative semirings.
 
 ## Main definitions
 
-* `TauCeti.leftNumericalMap` and `TauCeti.rightNumericalMap`: maps induced on the two numerical
-  quotients by a proved radical inclusion.
-* `TauCeti.leftNumericalEquiv` and `TauCeti.rightNumericalEquiv`: the equivalences induced by a
-  pairing-preserving pair of surjective linear maps.
+* {forward}`TauCeti.leftNumericalMap` and {forward}`TauCeti.rightNumericalMap`: maps induced on the
+  two numerical quotients by a proved radical inclusion.
+* {forward}`TauCeti.leftNumericalEquiv` and {forward}`TauCeti.rightNumericalEquiv`: the equivalences
+  induced by a pairing-preserving pair of surjective linear maps.
 
 ## Main results
 
-* `TauCeti.numericalPairing_map_map`: compatible quotient maps preserve the numerical pairing.
-* `TauCeti.leftNumericalMap_injective` and `TauCeti.rightNumericalMap_injective`: a map induced
-  by one half of a pairing-preserving pair is injective.
-* `TauCeti.numericalPairing_equiv_equiv`: the equivalences induced by a pairing-preserving pair of
-  surjective maps preserve the numerical pairing.
+* {forward}`TauCeti.numericalPairing_map_map`: compatible quotient maps preserve the numerical
+  pairing.
+* {forward}`TauCeti.leftNumericalMap_injective` and {forward}`TauCeti.rightNumericalMap_injective`:
+  a map induced by one half of a pairing-preserving pair is injective.
+* {forward}`TauCeti.numericalPairing_equiv_equiv`: the equivalences induced by a pairing-preserving
+  pair of surjective maps preserve the numerical pairing.
 -/
 
 public section

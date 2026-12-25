@@ -8,68 +8,77 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Congruence
 public import TauCeti.LinearAlgebra.Prod.Shear
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Parabolic.Levi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical elements and the Levi decomposition of the Siegel parabolic subgroup
 
-For a commutative ring `R` with involution `σ` and `ε = ±1`, the hyperbolic signed hermitian space
-`H^ι` on `(ι → R) × (ι → R)` has the first coordinate subspace `L = {(x, 0)}` as a Lagrangian
+For a commutative ring $`R` with involution $`\sigma` and $`\varepsilon = \pm1`, the hyperbolic
+signed hermitian space $`H^{\iota}` on $`(\iota \to R) \times (\iota \to R)` has the first
+coordinate subspace `L = {(x, 0)}` as a Lagrangian
 (`TauCeti.SignedHermitianSpace.isLagrangian_range_inl_hyperbolic`), and every finite-dimensional
-Lagrangian of a signed hermitian space over a field with nontrivial involution `σ` is the image
-of `L` under a complete hyperbolic splitting
-(`TauCeti.SignedHermitianSpace.IsLagrangian.exists_isometryEquiv_map_range_inl_eq`).
-The stabilizer of `L` in the unitary group is the Siegel parabolic subgroup of the splitting. This
-file constructs the elements of its unipotent radical and the conjugation action of the Levi
-elements on them, proves the Levi decomposition `P = N ⋊ M`, and transports all of this to a
-complete hyperbolic splitting `e : H^ι ≅ H`.
+Lagrangian of a signed hermitian space over a field with nontrivial involution $`\sigma` is the
+image of $`L` under a complete hyperbolic splitting
+(`TauCeti.SignedHermitianSpace.IsLagrangian.exists_isometryEquiv_map_range_inl_eq`). The stabilizer
+of $`L` in the unitary group is the Siegel parabolic subgroup of the splitting. This file constructs
+the elements of its unipotent radical and the conjugation action of the Levi elements on them,
+proves the Levi decomposition $`P = N \rtimes M`, and transports all of this to a complete
+hyperbolic splitting $`e : H^{\iota} \cong H`.
 
-* The **radical element** `n(β)` (`TauCeti.SignedHermitianSpace.hyperbolicRadical`), for a matrix
-  `β`, is the shear `(x, y) ↦ (x + β y, y)`. It fixes `L` pointwise and acts trivially modulo `L`,
-  and `n(β) n(β') = n(β + β')`. It is an isometry of `H^ι` exactly when `β` is `(-ε)`-hermitian,
-  `(β.map σ)ᵀ = -(ε • β)` (`TauCeti.SignedHermitianSpace.hyperbolicRadicalParams`); for a hermitian
-  form (`ε = 1`) these are the skew-hermitian matrices.
-* The Levi elements `m(a)` (`TauCeti.SignedHermitianSpace.hyperbolicLevi`) normalize the radical:
-  `m(a) n(β) m(a)⁻¹ = n(A β a⁻¹)` with `A = (σ(a⁻¹))ᵀ` the action of `m(a)` on `L`.
-* **Levi decomposition.** An isometry of `H^ι` preserves `L` exactly when it is `n(β) m(a)` for a
-  `(-ε)`-hermitian `β` and some `a`, and `β` and `a` are unique. The matrix `a` is the action on
-  the second coordinates; pairing `L` with them shows that the action on `L` is `(σ(a⁻¹))ᵀ`.
-* In a complete splitting `e`, the radical elements `e.radical β` are the conjugates of the `n(β)`
-  by `e`, next to the Levi elements `e.levi a` of `Parabolic/Levi.lean`, and the statements above
-  hold for the parabolic subgroup stabilizing the Lagrangian `e(L)`.
+* The *radical element* $`n(\beta)` ({forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical`), for
+  a matrix $`\beta`, is the shear $`(x, y) \mapsto (x + \beta y, y)`. It fixes $`L` pointwise and
+  acts trivially modulo $`L`, and $`n(\beta) n(\beta') = n(\beta + \beta')`. It is an isometry of
+  $`H^{\iota}` exactly when $`\beta` is $`(-\varepsilon)`-hermitian, `(β.map σ)ᵀ = -(ε • β)`
+  ({forward}`TauCeti.SignedHermitianSpace.hyperbolicRadicalParams`); for a hermitian form
+  ($`\varepsilon = 1`) these are the skew-hermitian matrices.
+* The Levi elements $`m(a)` ({name}`TauCeti.SignedHermitianSpace.hyperbolicLevi`) normalize the
+  radical: $`m(a) n(\beta) m(a)^{-1} = n(A \beta a^{-1})` with $`A = (\sigma(a^{-1}))^T` the action
+  of $`m(a)` on $`L`.
+* *Levi decomposition.* An isometry of $`H^{\iota}` preserves $`L` exactly when it is
+  $`n(\beta) m(a)` for a $`(-\varepsilon)`-hermitian $`\beta` and some $`a`, and $`\beta` and $`a`
+  are unique. The matrix $`a` is the action on the second coordinates; pairing $`L` with them shows
+  that the action on $`L` is $`(\sigma(a^{-1}))^T`.
+* In a complete splitting $`e`, the radical elements `e.radical β` are the conjugates of the
+  $`n(\beta)` by $`e`, next to the Levi elements `e.levi a` of
+  {module}`TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Parabolic.Levi`, and the
+  statements above hold for the parabolic subgroup stabilizing the Lagrangian $`e(L)`.
 
-Everything works over a commutative ring, with no assumption on `2` or on trace-zero units,
-because the radical is parametrized by the `(-ε)`-hermitian matrices themselves rather than by the
-hermitian part of an arbitrary matrix. Write `k` for the frame of `L` (the images of the first
-coordinate vectors) and `l` for the dual frame (those of the second). For a hermitian form over a
-ring containing `½` and a unit `j` with `σ j = -j`, the element `n(ν)` that fixes `k` and sends `l`
-to `l - k ½ j⁻¹ (ν + ν*)` is `n(β)` with `β = -½ j⁻¹ (ν + ν*)`. The same elements, written in a
-fixed basis for a Witt decomposition with a core and with that normalization, are
+Everything works over a commutative ring, with no assumption on $`2` or on trace-zero units, because
+the radical is parametrized by the $`(-\varepsilon)`-hermitian matrices themselves rather than by
+the hermitian part of an arbitrary matrix. Write $`k` for the frame of $`L` (the images of the first
+coordinate vectors) and $`l` for the dual frame (those of the second). For a hermitian form over a
+ring containing `½` and a unit $`j` with $`\sigma j = -j`, the element $`n(\nu)` that fixes $`k` and
+sends $`l` to `l - k ½ j⁻¹ (ν + ν*)` is $`n(\beta)` with `β = -½ j⁻¹ (ν + ν*)`. The same elements,
+written in a fixed basis for a Witt decomposition with a core and with that normalization, are
 `TauCeti.IsotropicSplitting.unipotent` and
 `TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.hyperbolicRadical`: the shears `n(β)` of `H^ι`.
-* `TauCeti.SignedHermitianSpace.hyperbolicRadicalParams σ ε ι`: the `(-ε)`-hermitian matrices.
-* `TauCeti.SignedHermitianSpace.IsometryEquiv.radical`: the radical elements of a complete
+* {forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical`: the shears $`n(\beta)` of $`H^{\iota}`.
+* `TauCeti.SignedHermitianSpace.hyperbolicRadicalParams σ ε ι`: the $`(-\varepsilon)`-hermitian
+  matrices.
+* {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.radical`: the radical elements of a complete
   splitting.
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.hyperbolicRadical_mem_isometryGroup_iff`: `n(β)` is an isometry
-  exactly when `β` is `(-ε)`-hermitian.
-* `TauCeti.SignedHermitianSpace.hyperbolicLevi_mul_hyperbolicRadical_mul_inv`: the conjugation
-  action of the Levi elements on the radical.
-* `TauCeti.SignedHermitianSpace.exists_eq_hyperbolicRadical_iff`: the radical is the group of the
-  isometries fixing `L` pointwise and acting trivially modulo `L`.
-* `TauCeti.SignedHermitianSpace.exists_eq_hyperbolicRadical_mul_hyperbolicLevi_iff` and
-  `TauCeti.SignedHermitianSpace.hyperbolicRadical_mul_hyperbolicLevi_inj`: the Levi
-  decomposition of the stabilizer of `L` and its uniqueness.
-* `TauCeti.SignedHermitianSpace.IsometryEquiv.exists_eq_radical_mul_levi_iff`,
-  `TauCeti.SignedHermitianSpace.IsometryEquiv.radical_mul_levi_inj`,
-  `TauCeti.SignedHermitianSpace.IsometryEquiv.exists_eq_radical_iff` and
-  `TauCeti.SignedHermitianSpace.IsometryEquiv.levi_mul_radical_mul_inv`: the same in a complete
-  splitting.
+* {forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical_mem_isometryGroup_iff`: $`n(\beta)` is an
+  isometry exactly when $`\beta` is $`(-\varepsilon)`-hermitian.
+* {forward}`TauCeti.SignedHermitianSpace.hyperbolicLevi_mul_hyperbolicRadical_mul_inv`: the
+  conjugation action of the Levi elements on the radical.
+* {forward}`TauCeti.SignedHermitianSpace.exists_eq_hyperbolicRadical_iff`: the radical is the group
+  of the isometries fixing $`L` pointwise and acting trivially modulo $`L`.
+* {forward}`TauCeti.SignedHermitianSpace.exists_eq_hyperbolicRadical_mul_hyperbolicLevi_iff` and
+  {forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical_mul_hyperbolicLevi_inj`: the Levi
+  decomposition of the stabilizer of $`L` and its uniqueness.
+* {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.exists_eq_radical_mul_levi_iff`,
+  {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.radical_mul_levi_inj`,
+  {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.exists_eq_radical_iff` and
+  {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.levi_mul_radical_mul_inv`: the same in a
+  complete splitting.
 
 ## Provenance
 
@@ -83,15 +92,16 @@ CM field, normalized by `½ j⁻¹`; here they are stated in the hyperbolic coor
 splitting of a signed hermitian space over a commutative ring with involution.
 
 The Lean code here is ported from the closed Tau Ceti pull request #47971 by dga471
-(https://github.com/TauCetiProject/TauCeti/pull/47971): its definitions of the `(-ε)`-hermitian
-matrices and the shears `n(β)`, the isometry criterion, the characterization of the radical, the
-conjugation by Levi elements and the Levi decomposition, with the congruence lemma generalized to
-rectangular matrices, and the radical elements of a complete splitting.
+(https://github.com/TauCetiProject/TauCeti/pull/47971): its definitions of the
+$`(-\varepsilon)`-hermitian matrices and the shears $`n(\beta)`, the isometry criterion, the
+characterization of the radical, the conjugation by Levi elements and the Levi decomposition, with
+the congruence lemma generalized to rectangular matrices, and the radical elements of a complete
+splitting.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Springer (1985), Chapter 7.
-* S. Kudla, *Notes on the local theta correspondence* (1996), §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_, Springer (1985), Chapter 7.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), §1.
 -/
 
 public section
@@ -106,10 +116,10 @@ section Params
 
 variable [Ring R] (σ : R →+* R) (ε : ℤˣ) (ι : Type*)
 
-/-- The **`(-ε)`-hermitian matrices** `β`, those with `(β.map σ)ᵀ = -(ε • β)`: the additive group
-parametrizing the unipotent radical of the Siegel parabolic subgroup of the hyperbolic space `H^ι`.
-For a hermitian form (`ε = 1`) these are the skew-hermitian matrices, and for a skew-hermitian form
-(`ε = -1`) the hermitian ones. -/
+/-- The *$`(-\varepsilon)`-hermitian matrices* $`\beta`, those with `(β.map σ)ᵀ = -(ε • β)`: the
+additive group parametrizing the unipotent radical of the Siegel parabolic subgroup of the
+hyperbolic space $`H^{\iota}`. For a hermitian form ($`\varepsilon = 1`) these are the
+skew-hermitian matrices, and for a skew-hermitian form ($`\varepsilon = -1`) the hermitian ones. -/
 def hyperbolicRadicalParams : AddSubgroup (Matrix ι ι R) where
   carrier := {β | (β.map σ)ᵀ = -(ε • β)}
   add_mem' {β β'} hβ hβ' := by
@@ -122,7 +132,7 @@ def hyperbolicRadicalParams : AddSubgroup (Matrix ι ι R) where
 
 variable {σ ε ι}
 
-/-- Membership in the `(-ε)`-hermitian matrices. -/
+/-- Membership in the $`(-\varepsilon)`-hermitian matrices. -/
 @[simp]
 theorem mem_hyperbolicRadicalParams {β : Matrix ι ι R} :
     β ∈ hyperbolicRadicalParams σ ε ι ↔ (β.map σ)ᵀ = -(ε • β) :=
@@ -134,11 +144,11 @@ variable [CommRing R] {ι : Type*} [Fintype ι]
 
 /-! ### Radical elements in hyperbolic coordinates -/
 
-/-- The **radical element** `n(β)` of the hyperbolic space in coordinates: the shear
-`(x, y) ↦ (x + β y, y)`, fixing the first coordinate subspace pointwise and acting trivially on the
-quotient by it. It is a homomorphism from the additive group of matrices, and an isometry of the
-hyperbolic form exactly for the `(-ε)`-hermitian `β`
-(`TauCeti.SignedHermitianSpace.hyperbolicRadical_mem_isometryGroup_iff`). -/
+/-- The *radical element* $`n(\beta)` of the hyperbolic space in coordinates: the shear
+$`(x, y) \mapsto (x + \beta y, y)`, fixing the first coordinate subspace pointwise and acting
+trivially on the quotient by it. It is a homomorphism from the additive group of matrices, and an
+isometry of the hyperbolic form exactly for the $`(-\varepsilon)`-hermitian $`\beta`
+({forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical_mem_isometryGroup_iff`). -/
 def hyperbolicRadical :
     Multiplicative (Matrix ι ι R) →* ((ι → R) × (ι → R)) ≃ₗ[R] ((ι → R) × (ι → R)) where
   toFun β := LinearMap.shear (mulVecLin (toAdd β))
@@ -146,19 +156,19 @@ def hyperbolicRadical :
   map_mul' β β' := by
     ext x <;> simp [add_assoc, add_comm (toAdd β' *ᵥ x.2)]
 
-/-- The formula for the radical element `n(β)` in hyperbolic coordinates. -/
+/-- The formula for the radical element $`n(\beta)` in hyperbolic coordinates. -/
 @[simp]
 theorem hyperbolicRadical_apply (β : Multiplicative (Matrix ι ι R))
     (x : (ι → R) × (ι → R)) : hyperbolicRadical β x = (x.1 + toAdd β *ᵥ x.2, x.2) :=
   LinearMap.shear_apply _ x
 
-/-- The inverse of the radical element `n(β)` is the shear by `-β`. -/
+/-- The inverse of the radical element $`n(\beta)` is the shear by $`-\beta`. -/
 @[simp]
 theorem hyperbolicRadical_symm_apply (β : Multiplicative (Matrix ι ι R))
     (x : (ι → R) × (ι → R)) : (hyperbolicRadical β).symm x = (x.1 - toAdd β *ᵥ x.2, x.2) :=
   LinearMap.shear_symm_apply _ x
 
-/-- The shear `n(β)` determines `β`. -/
+/-- The shear $`n(\beta)` determines $`\beta`. -/
 theorem hyperbolicRadical_injective :
     Function.Injective (hyperbolicRadical (R := R) (ι := ι)) := by
   intro β β' h
@@ -169,8 +179,9 @@ theorem hyperbolicRadical_injective :
 
 variable {σ : R →+* R} {ε : ℤˣ}
 
-/-- Congruence by any rectangular matrix `N` carries `(-ε)`-hermitian matrices to
-`(-ε)`-hermitian matrices: `(σ N)ᵀ β N` is `(-ε)`-hermitian with `β`. -/
+/-- Congruence by any rectangular matrix {lean}`N` carries $`(-\varepsilon)`-hermitian matrices to
+$`(-\varepsilon)`-hermitian matrices: $`(\sigma N)^T \beta N` is $`(-\varepsilon)`-hermitian with
+{lean}`β`. -/
 theorem transpose_map_mul_mul_mem_hyperbolicRadicalParams [RingHomInvPair σ σ] {κ : Type*}
     (N : Matrix ι κ R) {β : Matrix ι ι R} (hβ : β ∈ hyperbolicRadicalParams σ ε ι) :
     (N.map σ)ᵀ * β * N ∈ hyperbolicRadicalParams σ ε κ := by
@@ -179,8 +190,8 @@ theorem transpose_map_mul_mul_mem_hyperbolicRadicalParams [RingHomInvPair σ σ]
   rw [transpose_map_transpose_map_mul_mul hσ, hβ]
   simp only [Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_smul, Matrix.smul_mul]
 
-/-- The Levi elements normalize the radical: `m(a) n(β) m(a)⁻¹ = n(A β a⁻¹)`, where
-`A = (σ(a⁻¹))ᵀ` is the action of `m(a)` on the first coordinate subspace. -/
+/-- The Levi elements normalize the radical: $`m(a) n(\beta) m(a)^{-1} = n(A \beta a^{-1})`, where
+$`A = (\sigma(a^{-1}))^T` is the action of $`m(a)` on the first coordinate subspace. -/
 theorem hyperbolicLevi_mul_hyperbolicRadical_mul_inv [DecidableEq ι] (a : GL ι R)
     (β : Matrix ι ι R) :
     hyperbolicLevi σ a * hyperbolicRadical (ofAdd β) * (hyperbolicLevi σ a)⁻¹ =
@@ -191,7 +202,7 @@ theorem hyperbolicLevi_mul_hyperbolicRadical_mul_inv [DecidableEq ι] (a : GL ι
   · simp [mul_apply_eq_comp, mulVec_add, mulVec_mulVec, Matrix.mul_assoc]
   · simp [mul_apply_eq_comp]
 
-/-- The Levi decomposition `n(β) m(a)` is unique. -/
+/-- The Levi decomposition $`n(\beta) m(a)` is unique. -/
 @[simp]
 theorem hyperbolicRadical_mul_hyperbolicLevi_inj [DecidableEq ι] {β β' : Matrix ι ι R}
     {a a' : GL ι R} :
@@ -208,8 +219,8 @@ theorem hyperbolicRadical_mul_hyperbolicLevi_inj [DecidableEq ι] {β β' : Matr
 
 variable [RingHomInvPair σ σ]
 
-/-- The hyperbolic form changes under the shear `n(β)` by the pairing of the second coordinates
-through `(β.map σ)ᵀ + ε • β`. -/
+/-- The hyperbolic form changes under the shear $`n(\beta)` by the pairing of the second coordinates
+through {lean}`(β.map σ)ᵀ + ε • β`. -/
 theorem hyperbolic_form_hyperbolicRadical_apply (β : Matrix ι ι R) (x y : (ι → R) × (ι → R)) :
     (hyperbolic R σ ε ι).form (hyperbolicRadical (ofAdd β) x) (hyperbolicRadical (ofAdd β) y) =
       (hyperbolic R σ ε ι).form x y + (σ ∘ x.2) ⬝ᵥ (((β.map σ)ᵀ + ε • β) *ᵥ y.2) := by
@@ -221,8 +232,8 @@ theorem hyperbolic_form_hyperbolicRadical_apply (β : Matrix ι ι R) (x y : (ι
     add_dotProduct, dotProduct_add, h₁, add_mulVec, smul_mulVec, dotProduct_smul, smul_add]
   abel
 
-/-- The radical element `n(β)` is an isometry of the hyperbolic space exactly when `β` is
-`(-ε)`-hermitian. -/
+/-- The radical element $`n(\beta)` is an isometry of the hyperbolic space exactly when {lean}`β` is
+$`(-\varepsilon)`-hermitian. -/
 theorem hyperbolicRadical_mem_isometryGroup_iff (β : Matrix ι ι R) :
     hyperbolicRadical (ofAdd β) ∈ (hyperbolic R σ ε ι).form.isometryGroup ↔
       β ∈ hyperbolicRadicalParams σ ε ι := by
@@ -236,8 +247,9 @@ theorem hyperbolicRadical_mem_isometryGroup_iff (β : Matrix ι ι R) :
     simp [Pi.single_apply, apply_ite σ]
   simpa [hsingle, mulVec_single_one] using h (0, Pi.single i 1) (0, Pi.single j 1)
 
-/-- The radical elements `n(β)`, for `(-ε)`-hermitian `β`, are exactly the isometries of the
-hyperbolic space that fix the first coordinate subspace pointwise and act trivially modulo it. -/
+/-- The radical elements $`n(\beta)`, for $`(-\varepsilon)`-hermitian $`\beta`, are exactly the
+isometries of the hyperbolic space that fix the first coordinate subspace pointwise and act
+trivially modulo it. -/
 theorem exists_eq_hyperbolicRadical_iff
     (g : ((ι → R) × (ι → R)) ≃ₗ[R] ((ι → R) × (ι → R))) :
     (∃ β ∈ hyperbolicRadicalParams σ ε ι, g = hyperbolicRadical (ofAdd β)) ↔
@@ -260,9 +272,9 @@ theorem exists_eq_hyperbolicRadical_iff
     rw [← hyperbolicRadical_mem_isometryGroup_iff, ← hg_eq]
     exact hg
 
-/-- **Levi decomposition** of the Siegel parabolic subgroup in hyperbolic coordinates: an isometry
-of the hyperbolic space preserves the first coordinate subspace exactly when it is `n(β) m(a)` for
-a `(-ε)`-hermitian `β` and some `a ∈ GL_ι(R)`. -/
+/-- *Levi decomposition* of the Siegel parabolic subgroup in hyperbolic coordinates: an isometry of
+the hyperbolic space preserves the first coordinate subspace exactly when it is $`n(\beta) m(a)` for
+a $`(-\varepsilon)`-hermitian $`\beta` and some $`a \in \operatorname{GL}_{\iota}(R)`. -/
 theorem exists_eq_hyperbolicRadical_mul_hyperbolicLevi_iff [DecidableEq ι]
     (g : ((ι → R) × (ι → R)) ≃ₗ[R] ((ι → R) × (ι → R))) :
     (∃ β ∈ hyperbolicRadicalParams σ ε ι, ∃ a : GL ι R,
@@ -296,8 +308,9 @@ variable {V : Type*} [AddCommGroup V] [Module R V] {H : SignedHermitianSpace R V
 namespace IsometryEquiv
 
 /-- The radical elements of the parabolic subgroup of a complete hyperbolic splitting
-`e : H^ι ≅ H`, stabilizing the Lagrangian image of the first coordinate subspace: the conjugates
-by `e` of the shears `n(β)`, for the `(-ε)`-hermitian matrices `β`. -/
+$`e : H^{\iota} \cong H`, stabilizing the Lagrangian image of the first coordinate subspace: the
+conjugates by {lean}`e` of the shears $`n(\beta)`, for the $`(-\varepsilon)`-hermitian matrices
+$`\beta`. -/
 def radical (e : IsometryEquiv (hyperbolic R σ ε ι) H) :
     Multiplicative (hyperbolicRadicalParams σ ε ι) →* H.form.isometryGroup :=
   e.isometryGroupCongr.toMonoidHom.comp
@@ -367,8 +380,8 @@ theorem exists_eq_radical_iff (e : IsometryEquiv (hyperbolic R σ ε ι) H)
 
 variable [DecidableEq ι]
 
-/-- The Levi elements of a splitting normalize its radical: `m(a) n(β) m(a)⁻¹ = n(A β a⁻¹)`, where
-`A = (σ(a⁻¹))ᵀ`. -/
+/-- The Levi elements of a splitting normalize its radical:
+$`m(a) n(\beta) m(a)^{-1} = n(A \beta a^{-1})`, where $`A = (\sigma(a^{-1}))^T`. -/
 theorem levi_mul_radical_mul_inv (e : IsometryEquiv (hyperbolic R σ ε ι) H) (a : GL ι R)
     (β : hyperbolicRadicalParams σ ε ι) :
     e.levi a * e.radical (ofAdd β) * (e.levi a)⁻¹ =
@@ -380,9 +393,10 @@ theorem levi_mul_radical_mul_inv (e : IsometryEquiv (hyperbolic R σ ε ι) H) (
     coe_isometryGroupCongr_symm_levi, coe_isometryGroupCongr_symm_radical, toAdd_ofAdd]
   exact hyperbolicLevi_mul_hyperbolicRadical_mul_inv a β
 
-/-- **Levi decomposition** of the Siegel parabolic subgroup of a complete hyperbolic splitting
-`e : H^ι ≅ H`: an isometry `g` of `H` preserves the Lagrangian `e(L)`, the image of the first
-coordinate subspace, exactly when it is a radical element times a Levi element of the splitting. -/
+/-- *Levi decomposition* of the Siegel parabolic subgroup of a complete hyperbolic splitting
+$`e : H^{\iota} \cong H`: an isometry {lean}`g` of {lean}`H` preserves the Lagrangian $`e(L)`, the
+image of the first coordinate subspace, exactly when it is a radical element times a Levi element of
+the splitting. -/
 theorem exists_eq_radical_mul_levi_iff (e : IsometryEquiv (hyperbolic R σ ε ι) H)
     (g : H.form.isometryGroup) :
     (∃ β a, g = e.radical β * e.levi a) ↔

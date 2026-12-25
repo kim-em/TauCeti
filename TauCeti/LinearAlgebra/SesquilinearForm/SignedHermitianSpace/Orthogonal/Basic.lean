@@ -7,31 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Dual
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of nondegenerate subspaces
 
-Let `(V, h)` be a signed hermitian space over a field with involution `σ`, of any dimension, and
-let `W` be a finite-dimensional subspace on which `h` stays nondegenerate. Then `V` is the direct
-sum of `W` and its orthogonal `Wᗮ = {v | ∀ w ∈ W, h w v = 0}`, the form stays nondegenerate on
-`Wᗮ`, and `(V, h)` is isometric to the orthogonal sum `W ⊥ Wᗮ` of the two restrictions. This is
-how hyperbolic planes and anisotropic vectors are split off a hermitian space.
+Let $`(V, h)` be a signed hermitian space over a field with involution $`\sigma`, of any dimension,
+and let $`W` be a finite-dimensional subspace on which $`h` stays nondegenerate. Then $`V` is the
+direct sum of $`W` and its orthogonal $`W^{\perp} = \{v \mid \forall w \in W,\ h(w, v) = 0\}`, the
+form stays nondegenerate on $`W^{\perp}`, and $`(V, h)` is isometric to the orthogonal sum
+$`W \perp W^{\perp}` of the two restrictions. This is how hyperbolic planes and anisotropic vectors
+are split off a hermitian space.
 
-The decomposition `v = w + (v - w)` takes for `w` the vector of `W` representing the functional
-`h v ·` on `W`, which exists because `h` identifies the finite-dimensional `W` with its dual
-(`TauCeti.SignedHermitianSpace.form_bijective`).
+The decomposition $`v = w + (v - w)` takes for $`w` the vector of $`W` representing the functional
+$`h v \cdot` on $`W`, which exists because $`h` identifies the finite-dimensional $`W` with its dual
+({name}`TauCeti.SignedHermitianSpace.form_bijective`).
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.isCompl_orthogonalBilin`: `V = W ⊕ Wᗮ`.
-* `TauCeti.SignedHermitianSpace.separatingLeft_domRestrict_orthogonalBilin`: `h` is nondegenerate
-  on `Wᗮ`.
-* `TauCeti.SignedHermitianSpace.equivalent_restrict_prod_orthogonalBilin`: `V ≅ W ⊥ Wᗮ`.
-* `TauCeti.SignedHermitianSpace.separatingLeft_domRestrict_span_singleton`: `h` is nondegenerate
-  on the line spanned by an anisotropic vector, by Mathlib's
-  `LinearMap.span_singleton_inf_orthogonal_eq_bot`.
-* `TauCeti.SignedHermitianSpace.equivalent_restrict_span_singleton`: lines spanned by anisotropic
-  vectors with equal values are isometric.
+* {forward}`TauCeti.SignedHermitianSpace.isCompl_orthogonalBilin`: $`V = W \oplus W^{\perp}`.
+* {forward}`TauCeti.SignedHermitianSpace.separatingLeft_domRestrict_orthogonalBilin`: $`h` is
+  nondegenerate on $`W^{\perp}`.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_restrict_prod_orthogonalBilin`:
+  $`V \cong W \perp W^{\perp}`.
+* {forward}`TauCeti.SignedHermitianSpace.separatingLeft_domRestrict_span_singleton`: $`h` is
+  nondegenerate on the line spanned by an anisotropic vector, by Mathlib's
+  {name}`LinearMap.span_singleton_inf_orthogonal_eq_bot`.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_restrict_span_singleton`: lines spanned by
+  anisotropic vectors with equal values are isometric.
 -/
 
 public section
@@ -45,8 +50,9 @@ namespace SignedHermitianSpace
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {σ : K →+* K} {ε : ℤˣ}
   (H : SignedHermitianSpace K V σ ε) {W : Submodule K V}
 
-/-- **Orthogonal complement of a nondegenerate subspace.** If the form of a signed hermitian space
-`V` stays nondegenerate on a finite-dimensional subspace `W`, then `V = W ⊕ Wᗮ`. -/
+/-- *Orthogonal complement of a nondegenerate subspace.* If the form of a signed hermitian space
+{lean}`V` stays nondegenerate on a finite-dimensional subspace {lean}`W`, then
+$`V = W \oplus W^{\perp}`. -/
 theorem isCompl_orthogonalBilin [RingHomSurjective σ] [FiniteDimensional K W]
     (hW : (H.form.domRestrict₁₂ W W).SeparatingLeft) :
     IsCompl W (W.orthogonalBilin H.form) := by
@@ -62,7 +68,7 @@ theorem isCompl_orthogonalBilin [RingHomSurjective σ] [FiniteDimensional K W]
   simpa using Submodule.add_mem_sup w.property hvw
 
 /-- If the form of a signed hermitian space stays nondegenerate on a finite-dimensional subspace
-`W`, it also stays nondegenerate on the orthogonal `Wᗮ`. -/
+{lean}`W`, it also stays nondegenerate on the orthogonal $`W^{\perp}`. -/
 theorem separatingLeft_domRestrict_orthogonalBilin [RingHomSurjective σ] [FiniteDimensional K W]
     (hW : (H.form.domRestrict₁₂ W W).SeparatingLeft) :
     (H.form.domRestrict₁₂ (W.orthogonalBilin H.form)
@@ -76,8 +82,10 @@ theorem separatingLeft_domRestrict_orthogonalBilin [RingHomSurjective σ] [Finit
   rw [map_add, H.isRefl _ _ ((Submodule.mem_orthogonalBilin.1 hx) w hw),
     H.isRefl _ _ ((Submodule.mem_orthogonalBilin.1 hx') u hu), add_zero]
 
-/-- **Orthogonal splitting.** If the form of a signed hermitian space `V` stays nondegenerate on a
-finite-dimensional subspace `W`, then `V` is isometric to the orthogonal sum `W ⊥ Wᗮ`. -/
+/-- *Orthogonal splitting.* If the form of a signed hermitian space {lean}`V` stays nondegenerate on
+a finite-dimensional subspace {lean}`W`, then {lean}`V` is isometric to the orthogonal sum
+$`W \perp W^{\perp}`.
+-/
 theorem equivalent_restrict_prod_orthogonalBilin [RingHomSurjective σ] [FiniteDimensional K W]
     (hW : (H.form.domRestrict₁₂ W W).SeparatingLeft) :
     Equivalent H ((H.restrict W hW).prod (H.restrict (W.orthogonalBilin H.form)
@@ -91,15 +99,15 @@ theorem equivalent_restrict_prod_orthogonalBilin [RingHomSurjective σ] [FiniteD
 
 /-! ### Anisotropic lines -/
 
-/-- The form of a signed hermitian space stays nondegenerate on the line spanned by a vector `x`
-with `h x x ≠ 0`. -/
+/-- The form of a signed hermitian space stays nondegenerate on the line spanned by a vector
+{lean}`x` with $`h x x \ne 0`. -/
 theorem separatingLeft_domRestrict_span_singleton {x : V} (hx : H.form x x ≠ 0) :
     (H.form.domRestrict₁₂ (K ∙ x) (K ∙ x)).SeparatingLeft :=
   (H.separatingLeft_domRestrict_iff _).2
     (disjoint_iff.2 (LinearMap.span_singleton_inf_orthogonal_eq_bot H.form x hx))
 
-/-- Two lines spanned by vectors `x`, `y` with equal nonzero values `h x x = h' y y` are isometric,
-by the map `a • x ↦ a • y`. -/
+/-- Two lines spanned by vectors {lean}`x`, {lean}`y` with equal nonzero values
+$`h(x, x) = h'(y, y)` are isometric, by the map $`a \cdot x \mapsto a \cdot y`. -/
 theorem equivalent_restrict_span_singleton {V' : Type*} [AddCommGroup V'] [Module K V']
     (H' : SignedHermitianSpace K V' σ ε) {x : V} {y : V'} (hx : H.form x x ≠ 0)
     (hy : H'.form y y ≠ 0) (hxy : H.form x x = H'.form y y) :

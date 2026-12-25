@@ -10,26 +10,31 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 import TauCeti.LinearAlgebra.RootSystem.ConsecutiveDifferenceBase
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root pairings with the pairings of type `A`
+# Root pairings with the pairings of type $`A`
 
-The roots of a root system of type `A` are the differences `e_i - e_j`, `i ≠ j`, and the pairing of
-`e_i - e_j` with the coroot of `e_k - e_l` is `δ_ik - δ_il - δ_jk + δ_jl`. This file reads the
-structure of a root pairing off these two facts alone, for a root pairing whose roots are indexed,
-surjectively, by a family `idx i j hij`, `i ≠ j`. This is how the restricted root systems of
-`𝔰𝔩_n(ℝ)` and of `𝔰𝔩_n(ℂ)` viewed as real are recognised.
+The roots of a root system of type $`A` are the differences $`e_i - e_j`, $`i \ne j`, and the
+pairing of $`e_i - e_j` with the coroot of $`e_k - e_l` is
+$`\delta_{ik} - \delta_{il} - \delta_{jk} + \delta_{jl}`. This file reads the structure of a root
+pairing off these two facts alone, for a root pairing whose roots are indexed, surjectively, by a
+family $`\operatorname{idx}(i, j, hij)`, $`i \ne j`. This is how the restricted root systems of
+$`\mathfrak{sl}_n(\mathbb{R})` and of $`\mathfrak{sl}_n(\mathbb{C})` viewed as real are recognised.
 
 ## Main definitions
 
-* `RootPairing.typeABase`: for `n = r + 1` and roots of rank `r`, the base of consecutive
-  differences `e_k - e_{k+1}`, `k < r`.
+* {forward}`RootPairing.typeABase`: for $`n = r + 1` and roots of rank $`r`, the base of consecutive
+  differences $`e_k - e_{k+1}`, $`k < r`.
 
 ## Main results
 
-* `RootPairing.isReduced_of_pairing_eq_delta`: a root pairing with the pairings of type `A` is
-  reduced.
-* `RootPairing.hasCartanType_typeABase`: the base of consecutive differences has Cartan type `A_r`.
+* {forward}`RootPairing.isReduced_of_pairing_eq_delta`: a root pairing with the pairings of type
+  $`A` is reduced.
+* {forward}`RootPairing.hasCartanType_typeABase`: the base of consecutive differences has Cartan
+  type $`A_r`.
 -/
 
 public section
@@ -48,9 +53,10 @@ section Delta
 
 variable {n : Type*} [DecidableEq n] {idx : ∀ i j : n, i ≠ j → ι}
 
-/-- **A root pairing with the pairings of type `A` is reduced**: if every root is some `e_i - e_j`
-and the pairing of `e_i - e_j` with the coroot of `e_k - e_l` is `δ_ik - δ_il - δ_jk + δ_jl`, the
-only roots proportional to a root `α` are `±α`, by `RootPairing.isReduced_of_pairing_comm`. -/
+/-- *A root pairing with the pairings of type $`A` is reduced*: if every root is some $`e_i - e_j`
+and the pairing of $`e_i - e_j` with the coroot of $`e_k - e_l` is
+$`\delta_{ik} - \delta_{il} - \delta_{jk} + \delta_{jl}`, the only roots proportional to a root
+$`\alpha` are $`\pm\alpha`, by {name}`RootPairing.isReduced_of_pairing_comm`. -/
 theorem isReduced_of_pairing_eq_delta [IsDomain R] [NeZero (2 : R)] [IsTorsionFree R M]
     (hidx : ∀ μ, ∃ i j, ∃ hij : i ≠ j, μ = idx i j hij)
     (hpair : ∀ i j k l (hij : i ≠ j) (hkl : k ≠ l), P.pairing (idx i j hij) (idx k l hkl) =
@@ -72,8 +78,8 @@ section Base
 
 variable {r : ℕ} {idx : ∀ i j : Fin (r + 1), i ≠ j → ι} {s : Fin r → ι}
 
-/-- The pairing of the consecutive differences `e_a - e_{a+1}` and `e_b - e_{b+1}` is the
-`(a, b)` entry of the Cartan matrix of type `A_r`. -/
+/-- The pairing of the consecutive differences $`e_a - e_{a+1}` and $`e_b - e_{b+1}` is the
+$`(a, b)` entry of the Cartan matrix of type $`A_r`. -/
 theorem pairing_eq_cartanMatrix_A_of_pairing_eq_delta
     (hpair : ∀ i j k l (hij : i ≠ j) (hkl : k ≠ l), P.pairing (idx i j hij) (idx k l hkl) =
       (if i = k then 1 else 0) - (if i = l then 1 else 0) - (if j = k then 1 else 0) +
@@ -119,8 +125,9 @@ variable [Finite ι] [Field R] [CharZero R] [Module R M] [Module R N] {P : RootP
   (hv : ∀ i j (hij : i ≠ j), P.root (idx i j hij) = v i - v j)
   (hs : ∀ k, s k = idx k.castSucc k.succ Fin.castSucc_lt_succ.ne) (hrank : finrank R M = r)
 
-/-- **The base of consecutive differences** `e_k - e_{k+1}`, `k < r`, of a root system of rank `r`
-whose roots are the `e_i - e_j = v i - v j`, `i ≠ j`, with the pairings of type `A`. -/
+/-- *The base of consecutive differences* $`e_k - e_{k+1}`, $`k < r`, of a root system of rank
+{lean}`r` whose roots are the $`e_i - e_j = v i - v j`, $`i \ne j`, with the pairings of type $`A`.
+-/
 noncomputable def typeABase : P.Base :=
   have hsp := root_mem_or_neg_mem_closure_of_forall_exists_eq_sub v (fun k ↦ by rw [hs, hv])
     fun μ ↦ by
@@ -130,15 +137,15 @@ noncomputable def typeABase : P.Base :=
     (linearIndepOn_root_range_of_root_mem_or_neg_mem_closure
       (injective_of_pairing_eq_delta hpair hs) hsp hrank) hsp
 
-/-- The simple roots of `RootPairing.typeABase` are the consecutive differences. -/
+/-- The simple roots of {name}`RootPairing.typeABase` are the consecutive differences. -/
 theorem typeABase_support :
     (typeABase v hidx hpair hv hs hrank).support =
       simpleSupport (injective_of_pairing_eq_delta hpair hs) := by
   ext μ
   simp [typeABase, Base.mk']
 
-/-- **The base of consecutive differences has Cartan type `A_r`**: its Cartan matrix is
-`CartanMatrix.A r`. -/
+/-- *The base of consecutive differences has Cartan type $`A_r`*: its Cartan matrix is
+{lean}`CartanMatrix.A r`. -/
 theorem hasCartanType_typeABase :
     HasCartanType P (typeABase v hidx hpair hv hs hrank) (.A r) :=
   hasCartanType_of_pairing_eq (t := .A r) (injective_of_pairing_eq_delta hpair hs)

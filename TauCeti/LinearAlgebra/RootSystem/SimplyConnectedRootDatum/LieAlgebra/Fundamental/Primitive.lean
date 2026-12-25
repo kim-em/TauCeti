@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.Module.Primitive.Rational
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Fundamental.HighestWeight
 
+set_option doc.verso true
+
 /-!
 # Primitive highest vectors in fundamental lattices
 
-The distinguished highest vector of a fundamental representation is primitive in its
-integral Kostant lattice. Thus an integral linear functional takes it to one, and its
-scalar extensions remain detectable even in positive characteristic. The integral
-normalization is supplied by `smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff`.
+The distinguished highest vector of a fundamental representation is primitive in its integral
+Kostant lattice. Thus an integral linear functional takes it to one, and its scalar extensions
+remain detectable even in positive characteristic. The integral normalization is supplied by
+{name (full := TauCeti.DynkinType.smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff)}`smul_fundamentalModuleGenerator_mem_fundamentalLattice_iff`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2, Corollary 1 to Theorem 2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2, Corollary 1 to Theorem 2.
 -/
 
 public section

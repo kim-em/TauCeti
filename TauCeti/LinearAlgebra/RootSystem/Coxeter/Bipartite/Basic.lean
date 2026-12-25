@@ -13,42 +13,47 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Basic
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.FixedPoints
 import TauCeti.LinearAlgebra.RootSystem.Inversions.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-colouring of the Dynkin diagram of a Weyl group
 
-The Coxeter matrix of a base `b` of a finite crystallographic root pairing has entry `2` at a pair
+The Coxeter matrix of a base $`b` of a finite crystallographic root pairing has entry $`2` at a pair
 of simple roots exactly when they are orthogonal, that is, when their Cartan entries vanish. Its
-Coxeter graph is therefore the Dynkin diagram of `b` with edge multiplicities forgotten
-(`RootPairing.graph_coxeterMatrixOfBase`). For a root system this diagram is a forest, because the
-Cartan matrix is of finite type, so it admits a two-colouring by `Bool`; for an irreducible
-reduced root system it is a tree, so the two-colouring is unique up to exchanging the colours.
+Coxeter graph is therefore the Dynkin diagram of $`b` with edge multiplicities forgotten
+({forward}`RootPairing.graph_coxeterMatrixOfBase`). For a root system this diagram is a forest,
+because the Cartan matrix is of finite type, so it admits a two-colouring by {name}`Bool`; for an
+irreducible reduced root system it is a tree, so the two-colouring is unique up to exchanging the
+colours.
 
-Consequently the bipartite Coxeter element `CoxeterSystem.bipartiteCoxeterElement` of the Coxeter
-system `TauCeti.weylCoxeterSystem` of the Weyl group is available for every colouring of the
-Dynkin diagram, and for an irreducible reduced root system the bipartite Coxeter elements of the
-two colourings are mutually inverse and conjugate
-(`CoxeterSystem.isConj_bipartiteCoxeterElement` with
-`RootPairing.preconnected_graph_coxeterMatrixOfBase`).
+Consequently the bipartite Coxeter element {name}`CoxeterSystem.bipartiteCoxeterElement` of the
+Coxeter system {name}`TauCeti.weylCoxeterSystem` of the Weyl group is available for every colouring
+of the Dynkin diagram, and for an irreducible reduced root system the bipartite Coxeter elements of
+the two colourings are mutually inverse and conjugate
+({name}`CoxeterSystem.isConj_bipartiteCoxeterElement` with
+{forward}`RootPairing.preconnected_graph_coxeterMatrixOfBase`).
 
 ## Main results
 
-* `RootPairing.graph_coxeterMatrixOfBase`: the Coxeter graph of a base is its Dynkin diagram.
-* `RootPairing.isAcyclic_graph_coxeterMatrixOfBase` and
-  `RootPairing.nonempty_coloring_graph_coxeterMatrixOfBase`: for a root system it is a forest, and
-  so has a two-colouring.
-* `RootPairing.preconnected_graph_coxeterMatrixOfBase`: for an irreducible reduced root pairing it
-  is connected.
-* `RootPairing.colorClassProd_smul`: the product of the simple reflections of one colour subtracts
-  from a vector its components along the simple roots of that colour.
-* `RootPairing.inversions_colorClassProd`: the inversions of the product are precisely the simple
-  roots of the chosen colour.
-* `RootPairing.eq_zero_of_bipartiteCoxeterElement_smul_eq_self`: the bipartite Coxeter element
-  fixes only the zero vector.
+* {forward}`RootPairing.graph_coxeterMatrixOfBase`: the Coxeter graph of a base is its Dynkin
+  diagram.
+* {forward}`RootPairing.isAcyclic_graph_coxeterMatrixOfBase` and
+  {forward}`RootPairing.nonempty_coloring_graph_coxeterMatrixOfBase`: for a root system it is a
+  forest, and so has a two-colouring.
+* {forward}`RootPairing.preconnected_graph_coxeterMatrixOfBase`: for an irreducible reduced root
+  pairing it is connected.
+* {forward}`RootPairing.colorClassProd_smul`: the product of the simple reflections of one colour
+  subtracts from a vector its components along the simple roots of that colour.
+* {forward}`RootPairing.inversions_colorClassProd`: the inversions of the product are precisely the
+  simple roots of the chosen colour.
+* {forward}`RootPairing.eq_zero_of_bipartiteCoxeterElement_smul_eq_self`: the bipartite Coxeter
+  element fixes only the zero vector.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, and Ch. VI, §4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, and Ch. VI, §4.
 -/
 
 public section
@@ -63,7 +68,7 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   (P : RootPairing ι R M N) [Finite ι] [CharZero R] [IsDomain R] [P.IsCrystallographic]
   (b : P.Base)
 
-/-- **The Coxeter graph of a base is its Dynkin diagram**: two distinct simple roots are joined
+/-- *The Coxeter graph of a base is its Dynkin diagram*: two distinct simple roots are joined
 exactly when both of their Cartan entries are nonzero. -/
 theorem graph_coxeterMatrixOfBase :
     (coxeterMatrixOfBase P b).graph = diagramGraph b.cartanMatrix := by
@@ -71,20 +76,20 @@ theorem graph_coxeterMatrixOfBase :
   simp only [CoxeterMatrix.graph_adj, diagramGraph_adj, ne_eq, coxeterMatrixOfBase_eq_two_iff,
     ← cartanMatrix_mul_cartanMatrix_eq_zero_iff_isOrthogonal, mul_eq_zero, not_or]
 
-/-- **The Coxeter graph of a base of a root system is a forest.** -/
+/-- *The Coxeter graph of a base of a root system is a forest.* -/
 theorem isAcyclic_graph_coxeterMatrixOfBase [P.IsRootSystem] :
     (coxeterMatrixOfBase P b).graph.IsAcyclic := by
   rw [graph_coxeterMatrixOfBase]
   exact (isFiniteType_cartanMatrix b).isAcyclic_diagramGraph
 
-/-- **The Dynkin diagram of a root system has a two-colouring**: its simple roots can be coloured
-by `Bool` so that simple roots of the same colour are orthogonal. -/
+/-- *The Dynkin diagram of a root system has a two-colouring*: its simple roots can be coloured
+by {name}`Bool` so that simple roots of the same colour are orthogonal. -/
 theorem nonempty_coloring_graph_coxeterMatrixOfBase [P.IsRootSystem] :
     Nonempty ((coxeterMatrixOfBase P b).graph.Coloring Bool) :=
   Nonempty.map ((coxeterMatrixOfBase P b).graph.recolorOfEquiv finTwoEquiv)
     (isAcyclic_graph_coxeterMatrixOfBase P b).isBipartite
 
-/-- **The Coxeter graph of a base of an irreducible reduced root pairing is connected**, so its
+/-- *The Coxeter graph of a base of an irreducible reduced root pairing is connected*, so its
 two-colourings agree up to exchanging the colours. -/
 theorem preconnected_graph_coxeterMatrixOfBase [P.IsReduced] [P.IsIrreducible] :
     (coxeterMatrixOfBase P b).graph.Preconnected := by
@@ -94,8 +99,8 @@ theorem preconnected_graph_coxeterMatrixOfBase [P.IsReduced] [P.IsIrreducible] :
 /-! ### The action of a colour class -/
 
 omit [Finite ι] [CharZero R] [IsDomain R] [P.IsCrystallographic] in
-/-- A product of pairwise orthogonal simple reflections subtracts from `m` its components along
-their simple roots. -/
+/-- A product of pairwise orthogonal simple reflections subtracts from {lean}`m` its components
+along their simple roots. -/
 theorem noncommProd_ofIdx_smul (s : Finset b.support) (f : b.support → P.weylGroup)
     (hf : ∀ i, f i = weylGroup.ofIdx P (i : ι))
     (hs : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P.pairing i j = 0) (comm) (m : M) :
@@ -136,8 +141,8 @@ lemma Base.pairwise_cartanMatrix_eq_zero_of_color_eq
   rw [Base.cartanMatrix, Base.cartanMatrixIn_def]
   exact pairingIn_eq_zero_of_color_eq P b c hij.symm (hj.right.trans hi.right.symm)
 
-/-- The product of the simple reflections of colour `x` subtracts from `m` its components along
-the simple roots of colour `x`. -/
+/-- The product of the simple reflections of colour {lean}`x` subtracts from {lean}`m` its
+components along the simple roots of colour {lean}`x`. -/
 theorem colorClassProd_smul [P.IsReduced] (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (x : Bool) (m : M) :
     (weylCoxeterSystem P b).colorClassProd c x • m =
@@ -249,7 +254,8 @@ theorem isPos_weylGroupToPerm_colorClassProd_of_ne (x : Bool) {i : b.support} (h
     exact nsmul_mem (AddSubmonoid.subset_closure (Set.mem_image_of_mem _ j.property)) _
   · simp
 
-/-- The inversions of the `x`-colour-class product are precisely the simple roots of colour `x`. -/
+/-- The inversions of the {lean}`x`-colour-class product are precisely the simple roots of colour
+{lean}`x`. -/
 theorem inversions_colorClassProd (x : Bool) :
     inversions P b ((weylCoxeterSystem P b).colorClassProd c x) =
       Subtype.val '' {i : b.support | c i = x} := by
@@ -295,7 +301,8 @@ theorem mem_or_neg_mem_of_weylGroupToPerm_colorClassProd_eq_neg (x : Bool) {β :
     obtain ⟨i, hi, hiβ⟩ := hmem
     exact ⟨i, hi, (neg_eq_iff_eq_neg.mp hiβ.symm).symm⟩
 
-/-- The bipartite Coxeter element sends every simple root of colour `false` to a negative root. -/
+/-- The bipartite Coxeter element sends every simple root of colour {name}`false` to a negative
+root. -/
 theorem not_isPos_weylGroupToPerm_bipartiteCoxeterElement_of_false {i : b.support}
     (hi : c i = false) :
     ¬ b.IsPos (P.weylGroupToPerm ((weylCoxeterSystem P b).bipartiteCoxeterElement c) (i : ι)) := by
@@ -305,8 +312,8 @@ theorem not_isPos_weylGroupToPerm_bipartiteCoxeterElement_of_false {i : b.suppor
     Base.IsPos.neg_iff_not, not_not]
   exact isPos_weylGroupToPerm_colorClassProd_of_ne P b c true (by simp [hi])
 
-/-- The inverse bipartite Coxeter element sends every simple root of colour `true` to a negative
-root. -/
+/-- The inverse bipartite Coxeter element sends every simple root of colour {name}`true` to a
+negative root. -/
 theorem not_isPos_weylGroupToPerm_bipartiteCoxeterElement_inv_of_true {i : b.support}
     (hi : c i = true) :
     ¬ b.IsPos

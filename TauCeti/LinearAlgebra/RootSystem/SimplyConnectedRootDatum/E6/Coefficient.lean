@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numbered simple-root coefficients in type E₆
 
-Since E₆ is simply laced, the numbered simple-root coefficients of its pinned root datum
-are the simple-coroot coordinates in `e6Coroot`. The numbering is Bourbaki's, as in
-Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+Since E₆ is simply laced, the numbered simple-root coefficients of its pinned root datum are the
+simple-coroot coordinates in {forward_lean (ns := TauCeti.DynkinType)}`e6Coroot`. The numbering is
+Bourbaki's, as in Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public noncomputable section

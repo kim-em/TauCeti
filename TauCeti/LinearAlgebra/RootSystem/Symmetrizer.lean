@@ -8,34 +8,40 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Base
 public import Mathlib.LinearAlgebra.RootSystem.RootPositive
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrizers of a crystallographic root pairing
 
-A **symmetrizer** of a crystallographic root pairing `P` over a ring of characteristic zero,
-where the integer pairings `⟨αᵢ, αⱼ^∨⟩` are determined by `P`, is a family `d` of positive
-integers, one for each root, with `dᵢ ⟨αⱼ, αᵢ^∨⟩ = dⱼ ⟨αᵢ, αⱼ^∨⟩` (`RootPairing.IsSymmetrizer`).
-The root lengths of a root-positive form with integer values form a symmetrizer
-(`RootPairing.RootPositiveForm.isSymmetrizer`), and so do the numbers `d_β = (β, β)/2` for an
-invariant form taking even values on the roots, which is how the symmetrizer of a Cartan matrix is
-usually normalized.
+A *symmetrizer* of a crystallographic root pairing $`P` over a ring of characteristic zero, where
+the integer pairings $`\langle \alpha_i, \alpha_j^\vee \rangle` are determined by $`P`, is a family
+$`d` of positive integers, one for each root, with
+$`d_i \langle \alpha_j, \alpha_i^\vee \rangle = d_j \langle \alpha_i, \alpha_j^\vee \rangle`
+({forward}`RootPairing.IsSymmetrizer`). The root lengths of a root-positive form with integer values
+form a symmetrizer ({forward}`RootPairing.RootPositiveForm.isSymmetrizer`), and so do the numbers
+$`d_{\beta} = (\beta, \beta)/2` for an invariant form taking even values on the roots, which is how
+the symmetrizer of a Cartan matrix is usually normalized.
 
-A symmetrizer is invariant under the reflections (`RootPairing.IsSymmetrizer.apply_reflectionPerm`):
-reflections permute the roots of each length.
+A symmetrizer is invariant under the reflections
+({forward}`RootPairing.IsSymmetrizer.apply_reflectionPerm`): reflections permute the roots of each
+length.
 
 ## Main definitions
 
-* `RootPairing.IsSymmetrizer`: a positive symmetrizer of the pairings of a root pairing.
+* {forward}`RootPairing.IsSymmetrizer`: a positive symmetrizer of the pairings of a root pairing.
 
 ## Main results
 
-* `RootPairing.IsSymmetrizer.apply_reflectionPerm`: a symmetrizer is reflection invariant.
-* `RootPairing.IsSymmetrizer.gcd_dvd_gcd_mul_pairingIn`: for every `ℓ`, `gcd(ℓ, dⱼ)` divides
-  `gcd(ℓ, dᵢ) ⟨αⱼ, αᵢ^∨⟩`.
-* `RootPairing.IsSymmetrizer.exists_linearMap`: for a finite reduced pairing over a field with a
-  base, some linear map `ψ : M → N` sends every root `β` to `d_β β^∨`.
-* `RootPairing.RootPositiveForm.isSymmetrizer`: the root lengths of an integral root-positive form
-  are a symmetrizer.
+* {forward}`RootPairing.IsSymmetrizer.apply_reflectionPerm`: a symmetrizer is reflection invariant.
+* {forward}`RootPairing.IsSymmetrizer.gcd_dvd_gcd_mul_pairingIn`: for every $`\mathcal{l}`,
+  $`\gcd(\mathcal{l}, d_j)` divides $`\gcd(\ell, d_i) \langle \alpha_j, \alpha_i^\vee \rangle`.
+* {forward}`RootPairing.IsSymmetrizer.exists_linearMap`: for a finite reduced pairing over a field
+  with a base, some linear map $`\psi : M \to N` sends every root $`\beta` to
+  $`d_{\beta} \beta^\vee`.
+* {forward}`RootPairing.RootPositiveForm.isSymmetrizer`: the root lengths of an integral
+  root-positive form are a symmetrizer.
 -/
 
 public section
@@ -45,8 +51,9 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N) [P.IsCrystallographic]
 
-/-- A **symmetrizer** of a crystallographic root pairing: positive integers `dᵢ`, one for each
-root, with `dᵢ ⟨αⱼ, αᵢ^∨⟩ = dⱼ ⟨αᵢ, αⱼ^∨⟩`. -/
+/-- A *symmetrizer* of a crystallographic root pairing: positive integers $`d_i`, one for each root,
+with $`d_i \langle \alpha_j, \alpha_i^\vee \rangle = d_j \langle \alpha_i, \alpha_j^\vee \rangle`.
+-/
 structure IsSymmetrizer [CharZero R] (d : ι → ℕ) : Prop where
   pos (i : ι) : 0 < d i
   mul_pairingIn (i j : ι) : (d i : ℤ) * P.pairingIn ℤ j i = d j * P.pairingIn ℤ i j
@@ -56,7 +63,7 @@ namespace IsSymmetrizer
 variable [CharZero R] {P} {d : ι → ℕ} (hd : P.IsSymmetrizer d)
 include hd
 
-/-- **A symmetrizer is invariant under the reflections**: `d (sᵢ j) = d j`. -/
+/-- *A symmetrizer is invariant under the reflections*: $`d(s_i(j)) = d(j)`. -/
 theorem apply_reflectionPerm (i j : ι) : d (P.reflectionPerm i j) = d j := by
   by_cases hp : P.pairingIn ℤ i j = 0
   · rw [P.reflectionPerm_eq_of_pairing_eq_zero' (by rw [← P.algebraMap_pairingIn ℤ, hp, map_zero])]
@@ -71,7 +78,7 @@ theorem apply_reflectionPerm (i j : ι) : d (P.reflectionPerm i j) = d j := by
         hd.mul_pairingIn i j
     exact_mod_cast mul_right_cancel₀ hp h₃
 
-/-- `gcd(ℓ, dⱼ)` divides `gcd(ℓ, dᵢ) ⟨αⱼ, αᵢ^∨⟩`. -/
+/-- $`\gcd(\mathcal{l}, d_j)` divides $`\gcd(\ell, d_i) \langle \alpha_j, \alpha_i^\vee \rangle`. -/
 theorem gcd_dvd_gcd_mul_pairingIn (ℓ : ℕ) (i j : ι) :
     ((ℓ.gcd (d j) : ℕ) : ℤ) ∣ (ℓ.gcd (d i) : ℕ) * P.pairingIn ℤ j i := by
   -- it divides `ℓ ⟨αⱼ, αᵢ^∨⟩`, and it divides `dᵢ ⟨αⱼ, αᵢ^∨⟩ = dⱼ ⟨αᵢ, αⱼ^∨⟩`
@@ -85,9 +92,9 @@ theorem gcd_dvd_gcd_mul_pairingIn (ℓ : ℕ) (i j : ι) :
 
 end IsSymmetrizer
 
-/-- **A symmetrizer is the scaling of a linear map from roots to coroots**: for a finite reduced
-pairing over a field with a base, some linear map `ψ : M → N` satisfies `ψ β = d_β β^∨` for every
-root `β`. -/
+/-- *A symmetrizer is the scaling of a linear map from roots to coroots*: for a finite reduced
+pairing over a field with a base, some linear map $`\psi : M \to N` satisfies
+$`\psi(\beta) = d_{\beta} \beta^\vee` for every root $`\beta`. -/
 theorem IsSymmetrizer.exists_linearMap [Finite ι] {K : Type*} [Field K] [CharZero K] [Module K M]
     [Module K N] {Q : RootPairing ι K M N} [Q.IsCrystallographic] [Q.IsReduced] {d : ι → ℕ}
     (hd : Q.IsSymmetrizer d) (b : Q.Base) :
@@ -116,7 +123,7 @@ theorem IsSymmetrizer.exists_linearMap [Finite ι] {K : Type*} [Field K] [CharZe
   exact b.induction_reflect (p := fun j ↦ ψ (Q.root j) = (d j : K) • Q.coroot j) i
     (fun j hj ↦ hrefl j j hj hj) hsimple fun j k hj hk ↦ hrefl j k hj (hsimple k hk)
 
-/-- **The root lengths of an integral root-positive form are a symmetrizer.** -/
+/-- *The root lengths of an integral root-positive form are a symmetrizer.* -/
 theorem RootPositiveForm.isSymmetrizer [CharZero R] (B : P.RootPositiveForm ℤ) :
     P.IsSymmetrizer fun i ↦ (B.rootLength i).toNat where
   pos i := Int.lt_toNat.mpr (B.rootLength_pos i)

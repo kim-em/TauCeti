@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Pi
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 
+set_option doc.verso true
+
 /-!
 # Weyl groups under entrywise base change
 
@@ -25,7 +27,7 @@ No spanning hypothesis on the roots or coroots is required.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter VI, §1.
 -/
 
 public section
@@ -125,8 +127,9 @@ theorem weylGroupBaseChangeEquiv_symm_smul (w : (Q).weylGroup) (x : κ → R) :
   simpa only [MulEquiv.apply_symm_apply] using
     weylGroupBaseChangeEquiv_smul S P hP ((weylGroupBaseChangeEquiv S P hP).symm w) x
 
-/-- The base-change comparison leaves the root-index permutation unchanged.
-This is a rewrite rule, not a simp rule: `weylGroupToPerm` simplifies to `indexEquiv`. -/
+/-- The base-change comparison leaves the root-index permutation unchanged. This is a rewrite rule,
+not a simp rule: {name}`weylGroupToPerm` simplifies to
+{name (full := RootPairing.Hom.indexEquiv)}`indexEquiv`. -/
 theorem weylGroupToPerm_weylGroupBaseChangeEquiv (w : P.weylGroup) :
     (Q).weylGroupToPerm (weylGroupBaseChangeEquiv S P hP w) = P.weylGroupToPerm w := by
   ext i
@@ -135,7 +138,7 @@ theorem weylGroupToPerm_weylGroupBaseChangeEquiv (w : P.weylGroup) :
     weylGroup_apply_root, root_rootPairingBaseChange]
 
 /-- The inverse comparison also leaves the root-index permutation unchanged.
-As in the forward direction, use this with `rw` rather than `simp`. -/
+As in the forward direction, use this with {tactic}`rw` rather than {tactic}`simp`. -/
 theorem weylGroupToPerm_weylGroupBaseChangeEquiv_symm (w : (Q).weylGroup) :
     P.weylGroupToPerm ((weylGroupBaseChangeEquiv S P hP).symm w) =
       (Q).weylGroupToPerm w := by

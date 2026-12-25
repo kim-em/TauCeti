@@ -7,36 +7,43 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bourbaki-numbered Weyl words in the pinned simply connected root datum
 
-For a valid Dynkin type `t`, the pinned root datum `t.simplyConnectedRootDatum ht` has simple
-roots numbered by `Fin t.rank` in the Bourbaki order via `t.simpleIndex ht` and
-`t.simpleSupportEquivSimplyConnectedBase ht`. This file defines
-`TauCeti.DynkinType.simplyConnectedWeylWordProd`, evaluating a word `l : List (Fin t.rank)` into
-`(t.simplyConnectedRootDatum ht).weylGroup`, together with its basic word-homomorphism and
+For a valid Dynkin type $`t`, the pinned root datum
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` applied to $`t` and $`ht` has simple roots
+numbered by {name}`Fin` of {name}`TauCeti.DynkinType.rank` of $`t` in the Bourbaki order via
+{name}`TauCeti.DynkinType.simpleIndex` and
+{name}`TauCeti.DynkinType.simpleSupportEquivSimplyConnectedBase` applied to $`t` and $`ht`. This
+file defines {forward}`TauCeti.DynkinType.simplyConnectedWeylWordProd`, evaluating a word $`l`, a
+{name}`List` of elements of {name}`Fin` of the rank of $`t`, into the
+{name}`RootPairing.weylGroup` of that root datum, together with its basic word-homomorphism and
 surjectivity lemmas.
 
 Separating this root-datum word evaluator from the Geck torus action keeps the abstract
-Bourbaki-numbered Coxeter API (`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coxeter`)
-independent of the represented Geck carrier.
+Bourbaki-numbered Coxeter API
+({module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coxeter`) independent
+of the represented Geck carrier.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.simplyConnectedWeylWordProd`: the abstract Weyl-group element spelled by a
-  word in the Bourbaki nodes.
+* {forward}`TauCeti.DynkinType.simplyConnectedWeylWordProd`: the abstract Weyl-group element spelled
+  by a word in the Bourbaki nodes.
 
 ## Main results
 
-* `TauCeti.DynkinType.simplyConnectedWeylWordProd_nil`,
-  `TauCeti.DynkinType.simplyConnectedWeylWordProd_cons`, and
-  `TauCeti.DynkinType.simplyConnectedWeylWordProd_append`: evaluation on empty, cons, and
+* {forward}`TauCeti.DynkinType.simplyConnectedWeylWordProd_nil`,
+  {forward}`TauCeti.DynkinType.simplyConnectedWeylWordProd_cons`, and
+  {forward}`TauCeti.DynkinType.simplyConnectedWeylWordProd_append`: evaluation on empty, cons, and
   concatenated words.
-* `TauCeti.DynkinType.wordProd_map_simpleSupportEquiv`: the word product agrees with
-  `TauCeti.wordProd` of the transported word.
-* `TauCeti.DynkinType.simplyConnectedWeylWordProd_surjective`: every element of the Weyl group is
-  spelled by a word in the Bourbaki nodes.
+* {forward}`TauCeti.DynkinType.wordProd_map_simpleSupportEquiv`: the word product agrees with
+  {name}`TauCeti.wordProd` of the transported word.
+* {forward}`TauCeti.DynkinType.simplyConnectedWeylWordProd_surjective`: every element of the Weyl
+  group is spelled by a word in the Bourbaki nodes.
 -/
 
 public section
@@ -47,7 +54,7 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **The abstract Weyl-group element spelled by a word in the Bourbaki nodes.** The node indices
+/-- *The abstract Weyl-group element spelled by a word in the Bourbaki nodes.* The node indices
 are transported to the support of the pinned simply connected base before multiplying the simple
 reflections. -/
 def simplyConnectedWeylWordProd (l : List (Fin t.rank)) :
@@ -86,7 +93,7 @@ theorem simplyConnectedWeylWordProd_eq_prod_map (l : List (Fin t.rank)) :
   simp only [Function.comp_def, coe_simpleSupportEquivSimplyConnectedBase_apply]
 
 /-- Multiplying the simple reflections indexed by a Bourbaki-node word transported along
-`simpleSupportEquivSimplyConnectedBase` recovers `simplyConnectedWeylWordProd`. -/
+{name}`simpleSupportEquivSimplyConnectedBase` recovers {name}`simplyConnectedWeylWordProd`. -/
 @[simp]
 theorem wordProd_map_simpleSupportEquiv (l : List (Fin t.rank)) :
     TauCeti.wordProd (t.simplyConnectedRootDatum ht) (t.simplyConnectedBase ht)

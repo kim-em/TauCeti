@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Lengt
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NonSimplyLaced
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.RootString
 
+set_option doc.verso true
+
 /-!
 # Root strings in the pinned F₄ root system
 
@@ -25,7 +27,7 @@ public section
 
 namespace TauCeti.DynkinType
 
-/-- The pinned index of the root opposite to `α`. -/
+/-- The pinned index of the root opposite to {lean}`α`. -/
 noncomputable def f4OppositeRootIndex (α : Fin 48) : Fin 48 :=
   f4SimplyConnectedRootDatum.reflectionPerm α α
 
@@ -94,8 +96,8 @@ theorem f4_not_root_eq_add_nsmul_of_length_eq_of_two_le (α β γ : Fin 48) (n :
         rcases f4Length_eq_one_or_eq_two γ with hγ | hγ <;>
         omega) hneg hn h
 
-/-- **Endpoints of a double step.** If `γ = β + 2 α` as roots and `β` is not opposite to `α`, then
-`α` is short and `β` is long. -/
+/-- *Endpoints of a double step.* If $`\gamma = \beta + 2 \alpha` as roots and {lean}`β` is not
+opposite to {lean}`α`, then {lean}`α` is short and {lean}`β` is long. -/
 theorem f4Length_eq_one_and_eq_two_of_root_eq_add_two_zsmul (α β γ : Fin 48)
     (hneg : f4SimplyConnectedRootDatum.root β ≠ -f4SimplyConnectedRootDatum.root α)
     (h : f4SimplyConnectedRootDatum.root γ =
@@ -161,7 +163,7 @@ theorem f4_chainBotCoeff_eq_one_of_short_add_short_eq_long (α β γ : Fin 48)
     (f4Length_eq_one_of_root_eq_add_of_length_eq_one_of_length_eq_two α β γ hβ hγ h) hβ hγ h
 
 /-- If two steps in a short-root direction carry a long root to another root, the Cartan
-pairings are `-2` and `-1`, and the endpoint is long. This is the root string underlying the
+pairings are $`-2` and $`-1`, and the endpoint is long. This is the root string underlying the
 quadratic term in the characteristic-two special isogeny. -/
 theorem f4_pairings_of_long_add_two_short (α β γ : Fin 48)
     (hα : f4Length α = 1) (hβ : f4Length β = 2)

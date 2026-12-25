@@ -11,39 +11,44 @@ public import TauCeti.LinearAlgebra.RootSystem.HomInvariance
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.MulAction
 
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms under morphisms of root pairings
 
-A morphism `f : P.Hom Q` of root pairings intertwines the reflection at a root of `P` with the
-reflection at the corresponding root of `Q`, so an invariant form `B` of `Q` pulls back to the
-invariant form `(x, y) ↦ B (f x) (f y)` of `P`, written `comap f B`. Pulling back is functorial and
-commutes with rescaling, preserves positive definiteness when the weight map is injective, and
-along an equivalence of root pairings it is a bijection of invariant forms.
+A morphism $`f`, a {name}`RootPairing.Hom` from $`P` to $`Q`, of root pairings intertwines the
+reflection at a root of $`P` with the reflection at the corresponding root of $`Q`, so an invariant
+form $`B` of $`Q` pulls back to the invariant form $`(x, y) \mapsto B(f(x), f(y))` of $`P`, written
+{forward}`RootPairing.InvariantForm.comap` applied to $`f` and $`B`. Pulling back is functorial and
+commutes with rescaling, preserves positive definiteness when the weight map is injective, and along
+an equivalence of root pairings it is a bijection of invariant forms.
 
 A morphism of finite root pairings preserves the canonical root form: its index bijection
 reindexes the sum of products of coroot values. The weight map need not be bijective, and the
 roots need not span the weight space. In particular diagram automorphisms preserve lengths
-also on weights outside the root lattice. So the canonical invariant form of `Q` pulls back to that
-of `P`.
+also on weights outside the root lattice. So the canonical invariant form of $`Q` pulls back to that
+of $`P`.
 
 ## Main definitions
 
-* `RootPairing.InvariantForm.comap`: the pullback of an invariant form along a morphism.
-* `RootPairing.InvariantForm.comapEquiv`: pulling back along an equivalence, as a bijection of
-  invariant forms.
+* {forward}`RootPairing.InvariantForm.comap`: the pullback of an invariant form along a morphism.
+* {forward}`RootPairing.InvariantForm.comapEquiv`: pulling back along an equivalence, as a bijection
+  of invariant forms.
 
 ## Main results
 
-* `RootPairing.Hom.rootForm_weightMap`: a morphism of finite root pairings preserves the canonical
-  root form.
-* `RootPairing.InvariantForm.comap_toInvariantForm`: the canonical invariant form pulls back to the
-  canonical invariant form.
-* `RootPairing.InvariantForm.form_weightMap_pow`: an invariant form preserved by an automorphism is
-  preserved by its powers.
-* `RootPairing.InvariantForm.posDef_comap`, `RootPairing.InvariantForm.posDef_comap_iff`: the
-  pullback along a morphism with injective weight map of a positive-definite form is positive
-  definite, and along an equivalence the converse holds.
+* {forward}`RootPairing.Hom.rootForm_weightMap`: a morphism of finite root pairings preserves the
+  canonical root form.
+* {forward}`RootPairing.InvariantForm.comap_toInvariantForm`: the canonical invariant form pulls
+  back to the canonical invariant form.
+* {forward}`RootPairing.InvariantForm.form_weightMap_pow`: an invariant form preserved by an
+  automorphism is preserved by its powers.
+* {forward}`RootPairing.InvariantForm.posDef_comap`,
+  {forward}`RootPairing.InvariantForm.posDef_comap_iff`: the pullback along a morphism with
+  injective weight map of a positive-definite form is positive definite, and along an equivalence
+  the converse holds.
 -/
 
 public section
@@ -74,8 +79,8 @@ variable {ι ι₂ ι₃ R M N M₂ N₂ M₃ N₃ : Type*} [CommRing R]
   [AddCommGroup M₃] [Module R M₃] [AddCommGroup N₃] [Module R N₃]
   {P : RootPairing ι R M N} {Q : RootPairing ι₂ R M₂ N₂} {S : RootPairing ι₃ R M₃ N₃}
 
-/-- The **pullback of an invariant form** along a morphism of root pairings `f : P.Hom Q`: the
-invariant form `(x, y) ↦ B (f x) (f y)` of `P`. -/
+/-- The *pullback of an invariant form* along a morphism of root pairings {lean}`f : P.Hom Q`: the
+invariant form $`(x, y) \mapsto B(f(x), f(y))` of {lean}`P`. -/
 def comap (f : P.Hom Q) (B : Q.InvariantForm) : P.InvariantForm where
   form := B.form.compl₁₂ f.weightMap f.weightMap
   symm := ⟨fun x y ↦ by simpa using B.symm.eq (f.weightMap x) (f.weightMap y)⟩
@@ -107,7 +112,7 @@ theorem comap_smul (f : P.Hom Q) (c : Rˣ) (B : Q.InvariantForm) :
   ext x y
   simp
 
-/-- **The canonical invariant form pulls back to the canonical invariant form** along a morphism of
+/-- *The canonical invariant form pulls back to the canonical invariant form* along a morphism of
 finite anisotropic root pairings. -/
 @[simp]
 theorem comap_toInvariantForm [Fintype ι] [Fintype ι₂] [P.IsAnisotropic] [Q.IsAnisotropic]
@@ -157,7 +162,8 @@ theorem comapEquiv_symm (e : P.Equiv Q) : (comapEquiv e).symm = comapEquiv (Equi
   ext B x y
   simp
 
-/-- An invariant form preserved by an automorphism `σ` is preserved by every power of `σ`. -/
+/-- An invariant form preserved by an automorphism {lean}`σ` is preserved by every power of
+{lean}`σ`. -/
 theorem form_weightMap_pow {σ : P.Aut} {B : P.InvariantForm}
     (hB : ∀ x y, B.form (σ.weightMap x) (σ.weightMap y) = B.form x y) (n : ℕ) (x y : M) :
     B.form ((σ ^ n).weightMap x) ((σ ^ n).weightMap y) = B.form x y := by
@@ -176,8 +182,8 @@ theorem posDef_comap {f : P.Hom Q} (hf : Function.Injective f.weightMap) {B : Q.
     (hB : B.form.toQuadraticMap.PosDef) : (comap f B).form.toQuadraticMap.PosDef :=
   B.form.posDef_toQuadraticMap_compl₁₂ hB f.weightMap hf
 
-/-- **Along an equivalence, an invariant form is positive definite exactly when its pullback
-is.** -/
+/-- *Along an equivalence, an invariant form is positive definite exactly when its pullback
+is.* -/
 @[simp]
 theorem posDef_comap_iff (e : P.Equiv Q) {B : Q.InvariantForm} :
     (comap e.toHom B).form.toQuadraticMap.PosDef ↔ B.form.toQuadraticMap.PosDef := by

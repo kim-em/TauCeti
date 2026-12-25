@@ -6,18 +6,21 @@ Authors: Codex
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting Cartan coordinates with the short-root weights of type F4
 
-The type-`F₄` short-root weights span the integral character lattice. Consequently, their
+The type-$`F_4` short-root weights span the integral character lattice. Consequently, their
 pairings detect any four-tuple in an additive commutative group. This packages that consequence
 without extending scalars or choosing a basis after reduction.
 
 ## Main declaration
 
-* `TauCeti.DynkinType.eq_zero_of_f4ShortRootWeight_smul_eq_zero`: a four-tuple is zero if every
-  short-root weight gives the zero integral linear combination of its entries.
+* {forward}`TauCeti.DynkinType.eq_zero_of_f4ShortRootWeight_smul_eq_zero`: a four-tuple is zero if
+  every short-root weight gives the zero integral linear combination of its entries.
 -/
 
 public section
@@ -26,9 +29,9 @@ namespace TauCeti.DynkinType
 
 open scoped BigOperators
 
-/-- **The type-`F₄` short-root weights detect four Cartan coordinates.**
+/-- *The type-$`F_4` short-root weights detect four Cartan coordinates.*
 
-This works in any additive commutative group, using its canonical `ℤ`-module structure. In
+This works in any additive commutative group, using its canonical $`\mathbb{Z}`-module structure. In
 particular, it applies after reduction to characteristic two without a separate base-change
 spanning argument. -/
 theorem eq_zero_of_f4ShortRootWeight_smul_eq_zero {A : Type*} [AddCommGroup A]

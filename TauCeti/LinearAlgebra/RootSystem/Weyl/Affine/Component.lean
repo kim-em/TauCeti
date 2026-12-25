@@ -11,48 +11,52 @@ public import TauCeti.LinearAlgebra.RootSystem.Component.Base
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Coxeter
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Basic
 import TauCeti.GroupTheory.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine Weyl group of a root datum as a product over the irreducible components
 
-Let `P` be a finite root datum: a root pairing of finite free abelian groups `M` and `N`, with no
-assumption that the roots span. Every cocharacter takes integer values on the roots, so the
-coweight lattice is all of `N`, and the extended affine Weyl group
-`RootPairing.extendedAffineWeylGroup` of `P` is the semidirect product `N ⋊ W` of the cocharacter
-lattice and the Weyl group, acting on `N` by affine automorphisms
-(`RootPairing.cocharacterSemidirectMulEquiv`). For the root datum of a split reductive group it is
-the Iwahori–Weyl group. The affine Weyl group `RootPairing.affineWeylGroup` is its subgroup
-`Q∨ ⋊ W`.
+Let $`P` be a finite root datum: a root pairing of finite free abelian groups $`M` and $`N`, with no
+assumption that the roots span. Every cocharacter takes integer values on the roots, so the coweight
+lattice is all of $`N`, and the extended affine Weyl group
+{name}`RootPairing.extendedAffineWeylGroup` of $`P` is the semidirect product $`N \rtimes W` of the
+cocharacter lattice and the Weyl group, acting on $`N` by affine automorphisms
+({name}`RootPairing.cocharacterSemidirectMulEquiv`). For the root datum of a split reductive group
+it is the Iwahori–Weyl group. The affine Weyl group {name}`RootPairing.affineWeylGroup` is its
+subgroup $`Q\lor \rtimes W`.
 
-The root system of `P` is decomposed over `ℚ`, on the rational spans of the roots and coroots
-(`RootPairing.rationalRootSystem`, from `TauCeti.LinearAlgebra.RootSystem.BaseChange.Rational`). A
-cocharacter `x` has a projection `x_C` to the rational coroot space of each irreducible component
-`C`, the vector on which the roots of `C` take the same values as on `x`
-(`RootPairing.componentCoweight`). The action of `N ⋊ W` on `N` descends along this projection to
-an action by the extended affine Weyl group of `C`
-(`RootPairing.extendedAffineWeylGroupComponentHom`). The kernel of the product of these
-homomorphisms contains the translations by the cocharacters that vanish on the roots, but on the
-affine Weyl groups the product is an isomorphism `Q∨ ⋊ W ≃ ∏ C, Q∨_C ⋊ W_C`
-(`RootPairing.affineWeylGroupComponentEquiv`). Consequently the affine Weyl group of a reduced
-root datum is the product of the Coxeter systems of its irreducible components
-(`RootPairing.Base.componentAffineWeylCoxeterSystem`). It is the trivial group when there are no
-roots (`RootPairing.affineWeylGroup_eq_bot_of_isEmpty`).
+The root system of $`P` is decomposed over $`\mathbb{Q}`, on the rational spans of the roots and
+coroots ({name}`RootPairing.rationalRootSystem`, from
+{module}`TauCeti.LinearAlgebra.RootSystem.BaseChange.Rational`). A cocharacter $`x` has a projection
+$`x_C` to the rational coroot space of each irreducible component $`C`, the vector on which the
+roots of $`C` take the same values as on $`x` ({forward}`RootPairing.componentCoweight`). The action
+of $`N \rtimes W` on $`N` descends along this projection to an action by the extended affine Weyl
+group of $`C` ({forward}`RootPairing.extendedAffineWeylGroupComponentHom`). The kernel of the
+product of these homomorphisms contains the translations by the cocharacters that vanish on the
+roots, but on the affine Weyl groups the product is an isomorphism
+$`Q^\vee \rtimes W \simeq \prod_C Q^\vee_C \rtimes W_C`
+({forward}`RootPairing.affineWeylGroupComponentEquiv`). Consequently the affine Weyl group of a
+reduced root datum is the product of the Coxeter systems of its irreducible components
+({forward}`RootPairing.Base.componentAffineWeylCoxeterSystem`). It is the trivial group when there
+are no roots ({name}`RootPairing.affineWeylGroup_eq_bot_of_isEmpty`).
 
 ## Main definitions
 
-* `RootPairing.componentCoweight`: the projection of a cocharacter to the rational coroot space of
-  an irreducible component.
-* `RootPairing.extendedAffineWeylGroupComponentHom`: the homomorphism from the extended affine Weyl
-  group of a root datum to that of an irreducible component.
-* `RootPairing.affineWeylGroupComponentEquiv`: **the affine Weyl group of a root datum is the
-  product of the affine Weyl groups of its irreducible components.**
-* `RootPairing.Base.componentAffineWeylCoxeterSystem`: **the affine Weyl group of a reduced root
-  datum as a product of Coxeter systems.**
+* {forward}`RootPairing.componentCoweight`: the projection of a cocharacter to the rational coroot
+  space of an irreducible component.
+* {forward}`RootPairing.extendedAffineWeylGroupComponentHom`: the homomorphism from the extended
+  affine Weyl group of a root datum to that of an irreducible component.
+* {forward}`RootPairing.affineWeylGroupComponentEquiv`: *the affine Weyl group of a root datum is
+  the product of the affine Weyl groups of its irreducible components.*
+* {forward}`RootPairing.Base.componentAffineWeylCoxeterSystem`: *the affine Weyl group of a reduced
+  root datum as a product of Coxeter systems.*
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1.2 and §2.
-* G. Pappas and M. Rapoport, *Twisted loop groups and their affine flag varieties*, §8.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1.2 and §2.
+* G. Pappas and M. Rapoport, _Twisted loop groups and their affine flag varieties_, §8.
 -/
 
 public section
@@ -67,9 +71,9 @@ variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι 
 
 variable [Finite ι] [Free ℤ N] [Module.Finite ℤ N] (C : P.rationalRootSystem.Component)
 
-/-- The **projection of a cocharacter to an irreducible component** `C` of the rational root system:
-the vector of the coroot space of `C` on which the roots of `C` take the same values
-(`RootPairing.eq_componentCoweight_iff`). -/
+/-- The *projection of a cocharacter to an irreducible component* {lean}`C` of the rational root
+system: the vector of the coroot space of {lean}`C` on which the roots of {lean}`C` take the same
+values ({forward}`RootPairing.eq_componentCoweight_iff`). -/
 noncomputable def componentCoweight : N →ₗ[ℤ] P.rationalRootSystem.corootComponentSpace C :=
   ((P.rationalRootSystem.componentPairing C).flip.toPerfPair.symm.toLinearMap ∘ₗ
     LinearMap.lcomp ℚ ℚ (P.rationalRootSystem.componentSpace C).subtype ∘ₗ
@@ -78,7 +82,8 @@ noncomputable def componentCoweight : N →ₗ[ℤ] P.rationalRootSystem.corootC
 -- Not `@[simp]`: `root'` is an `abbrev`, so `simp` rewrites the left-hand side with
 -- `componentPairing_toLinearMap_apply` before this lemma could fire. The simp lemma is
 -- `toLinearMap_root_componentCoweight` below.
-/-- The roots of `C` take the same values on a cocharacter and on its projection to `C`. -/
+/-- The roots of {lean}`C` take the same values on a cocharacter and on its projection to {lean}`C`.
+-/
 theorem root'_componentCoweight (j : C.supp) (x : N) :
     (P.rationalRootSystem.componentPairing C).root' j (P.componentCoweight C x) =
       P.root' (j : ι) x := by
@@ -98,8 +103,8 @@ theorem toLinearMap_root_componentCoweight (j : C.supp) (x : N) :
   simpa only [root', componentPairing_toLinearMap_apply, coe_componentPairing_root] using
     P.root'_componentCoweight C j x
 
-/-- **The projection of a cocharacter to a component is determined by the values of the roots of
-the component.** -/
+/-- *The projection of a cocharacter to a component is determined by the values of the roots of
+the component.* -/
 theorem eq_componentCoweight_iff {y : P.rationalRootSystem.corootComponentSpace C} {x : N} :
     y = P.componentCoweight C x ↔
       ∀ j : C.supp, (P.rationalRootSystem.componentPairing C).root' j y = P.root' (j : ι) x := by
@@ -109,7 +114,7 @@ theorem eq_componentCoweight_iff {y : P.rationalRootSystem.corootComponentSpace 
   rw [map_sub, sub_eq_zero]
   exact (h j).trans (P.root'_componentCoweight C j x).symm
 
-/-- The projection of a coroot of `C` is that coroot of the component. -/
+/-- The projection of a coroot of {lean}`C` is that coroot of the component. -/
 @[simp]
 theorem componentCoweight_coroot (i : C.supp) :
     P.componentCoweight C (P.coroot i) = (P.rationalRootSystem.componentPairing C).coroot i :=
@@ -185,9 +190,10 @@ private theorem exists_mem_extendedAffineWeylGroup_componentCoweight {f : N ≃�
   · rw [AffineEquiv.coe_mul, comp_apply, hgx, AffineEquiv.constVAdd_apply, vadd_eq_add,
       AffineEquiv.apply_eq_linear_add f x, map_add, add_comm]
 
-/-- **The homomorphism from the extended affine Weyl group of a root datum to that of an
-irreducible component** `C`: the action on the rational coroot space of `C` induced along the
-projection of the cocharacters (`RootPairing.extendedAffineWeylGroupComponentHom_apply`). -/
+/-- *The homomorphism from the extended affine Weyl group of a root datum to that of an irreducible
+component* {lean}`C`: the action on the rational coroot space of {lean}`C` induced along the
+projection of the cocharacters ({forward}`RootPairing.extendedAffineWeylGroupComponentHom_apply`).
+-/
 noncomputable def extendedAffineWeylGroupComponentHom :
     P.extendedAffineWeylGroup →*
       (P.rationalRootSystem.componentPairing C).extendedAffineWeylGroup :=
@@ -229,8 +235,8 @@ theorem coe_extendedAffineWeylGroupComponentHom_constVAdd (x : N)
       (P.componentCoweight_mem_coweightLattice C x)⟩)).mpr fun y ↦ by simp
   rw [this]
 
-/-- The image of the affine reflection `s_{αᵢ,k}` of a root of `C` is the affine reflection
-`s_{αᵢ,k}` of the component. -/
+/-- The image of the affine reflection $`s_{\alpha_i,k}` of a root of {lean}`C` is the affine
+reflection $`s_{\alpha_i,k}` of the component. -/
 @[simp]
 theorem coe_extendedAffineWeylGroupComponentHom_affineCoreflection (i : C.supp) (k : ℤ)
     (h : P.affineCoreflection i k ∈ P.extendedAffineWeylGroup) :
@@ -251,9 +257,10 @@ theorem extendedAffineWeylGroupComponentHom_affineCoreflection_of_notMem {i : ι
     simp [affineCoreflection_apply_eq_sub, P.componentCoweight_coroot_of_notMem C hi]
 
 variable {P C} in
-/-- **The image of an element in the extended affine Weyl group of a component permutes the affine
-roots in the same way**: if `f` carries the root functional `αⱼ` of a root of `C` to `αⱼ' + m`, then
-`αⱼ'` is a root of `C`, and the image of `f` also carries `αⱼ` to `αⱼ' + m`. -/
+/-- *The image of an element in the extended affine Weyl group of a component permutes the affine
+roots in the same way*: if {lean}`f` carries the root functional $`\alpha_j` of a root of {lean}`C`
+to $`\alpha_j' + m`, then $`\alpha_j'` is a root of {lean}`C`, and the image of {lean}`f` also
+carries $`\alpha_j` to $`\alpha_j' + m`. -/
 theorem exists_root'_extendedAffineWeylGroupComponentHom_apply_eq {f : P.extendedAffineWeylGroup}
     {j : C.supp} {j' : ι} {m : ℤ} (hf : ∀ x, P.root' (j : ι) (f.val x) = P.root' j' x + m) :
     ∃ h : j' ∈ C.supp, ∀ y, (P.rationalRootSystem.componentPairing C).root' j
@@ -370,8 +377,8 @@ private theorem affineWeylGroupToPi_surjective : Surjective P.affineWeylGroupToP
   | one => simpa only [Pi.mulSingle_one] using (one_mem _)
   | mul f g ihf ihg => simpa only [Pi.mulSingle_mul] using mul_mem ihf ihg
 
-/-- **The affine Weyl group of a root datum is the product of the affine Weyl groups of its
-irreducible components.** -/
+/-- *The affine Weyl group of a root datum is the product of the affine Weyl groups of its
+irreducible components.* -/
 noncomputable def affineWeylGroupComponentEquiv : P.affineWeylGroup ≃*
     ∀ C : P.rationalRootSystem.Component,
       (P.rationalRootSystem.componentPairing C).affineWeylGroup :=
@@ -406,8 +413,8 @@ namespace Base
 variable {P} [P.IsReduced] (b : P.Base) [DecidableEq ι] [Fintype P.rationalRootSystem.Component]
   [DecidableEq P.rationalRootSystem.Component]
 
-/-- **The affine Weyl group of a reduced root datum is a Coxeter group**, the product of the Coxeter
-systems `RootPairing.Base.affineWeylCoxeterSystem` of its irreducible components. Its simple
+/-- *The affine Weyl group of a reduced root datum is a Coxeter group*, the product of the Coxeter
+systems {name}`RootPairing.Base.affineWeylCoxeterSystem` of its irreducible components. Its simple
 reflections are indexed by the nodes of the affine Dynkin diagrams of the components. -/
 noncomputable def componentAffineWeylCoxeterSystem :
     CoxeterSystem (CoxeterMatrix.sigma fun C : P.rationalRootSystem.Component ↦
@@ -417,8 +424,8 @@ noncomputable def componentAffineWeylCoxeterSystem :
   (CoxeterSystem.pi fun C ↦ (b.rationalBase.componentBase C).affineWeylCoxeterSystem).map
     P.affineWeylGroupComponentEquiv.symm
 
-/-- The simple reflection at the affine node of a component `C` is `s_{θ,1}`, with `θ` the highest
-root of `C`. -/
+/-- The simple reflection at the affine node of a component {lean}`C` is $`s_{\theta,1}`, with
+$`\theta` the highest root of {lean}`C`. -/
 @[simp]
 theorem coe_componentAffineWeylCoxeterSystem_simple_none (C : P.rationalRootSystem.Component) :
     (b.componentAffineWeylCoxeterSystem.simple ⟨C, none⟩ : N ≃ᵃ[ℤ] N) =
@@ -430,7 +437,8 @@ theorem coe_componentAffineWeylCoxeterSystem_simple_none (C : P.rationalRootSyst
         affineCoreflection_mem_affineWeylGroup _ _ 1⟩ := Subtype.ext (by simp)
   rw [h, affineWeylGroupComponentEquiv_symm_mulSingle_affineCoreflection]
 
-/-- The simple reflection at the node of a simple root `αᵢ` is the coreflection `s_{αᵢ}`. -/
+/-- The simple reflection at the node of a simple root $`\alpha_i` is the coreflection
+$`s_{\alpha_i}`. -/
 @[simp]
 theorem coe_componentAffineWeylCoxeterSystem_simple_some (C : P.rationalRootSystem.Component)
     (i : (b.rationalBase.componentBase C).support) :
@@ -443,7 +451,7 @@ theorem coe_componentAffineWeylCoxeterSystem_simple_some (C : P.rationalRootSyst
   rw [h, affineWeylGroupComponentEquiv_symm_mulSingle_affineCoreflection]
   simp
 
-/-- **The length in the affine Weyl group is the sum of the lengths over the components.** -/
+/-- *The length in the affine Weyl group is the sum of the lengths over the components.* -/
 theorem componentAffineWeylCoxeterSystem_length (w : P.affineWeylGroup) :
     b.componentAffineWeylCoxeterSystem.length w =
       ∑ C, (b.rationalBase.componentBase C).affineWeylCoxeterSystem.length
@@ -453,7 +461,7 @@ theorem componentAffineWeylCoxeterSystem_length (w : P.affineWeylGroup) :
     (b.rationalBase.componentBase C).affineWeylCoxeterSystem)
       P.affineWeylGroupComponentEquiv.symm (P.affineWeylGroupComponentEquiv w)
 
-/-- **The Bruhat order of the affine Weyl group is the componentwise order.** -/
+/-- *The Bruhat order of the affine Weyl group is the componentwise order.* -/
 theorem componentAffineWeylCoxeterSystem_bruhatLE_iff {u w : P.affineWeylGroup} :
     b.componentAffineWeylCoxeterSystem.BruhatLE u w ↔
       ∀ C, (b.rationalBase.componentBase C).affineWeylCoxeterSystem.BruhatLE

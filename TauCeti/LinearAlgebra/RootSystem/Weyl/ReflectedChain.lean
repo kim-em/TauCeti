@@ -9,73 +9,82 @@ public import TauCeti.GroupTheory.Coxeter.ChainProperty
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ChainBond
 
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reflecting saturated chains of `W / W_λ` in a simple root
+# Reflecting saturated chains of $`W / W_\lambda` in a simple root
 
-Let `λ` be a dominant weight for a base of a finite reduced root system, let `αᵢ` be a simple root
-and write `H(x) = ⟨x λ, αᵢ^∨⟩` for a minimal coset representative `x` of `W / W_λ`. Littelmann's
-root operators `f_αᵢ` and `e_αᵢ` change a Lakshmibai–Seshadri path of shape `λ` by reflecting one
-piece of it in `sᵢ`, so the directions `τ` of that piece become `sᵢ τ`. Whether the result is again
-a Lakshmibai–Seshadri path is a question about saturated chains of `W / W_λ`, their bonds and the
-simple reflection `sᵢ`. This file proves the statements about chains that this needs.
+Let $`\lambda` be a dominant weight for a base of a finite reduced root system, let $`\alpha_i` be a
+simple root and write $`H(x) = \langle x \lambda, \alpha_i^\vee \rangle` for a minimal coset
+representative $`x` of $`W / W_\lambda`. Littelmann's root operators $`f_{\alpha_i}` and
+$`e_{\alpha_i}` change a Lakshmibai–Seshadri path of shape $`\lambda` by reflecting one piece of it
+in $`s_i`, so the directions $`\tau` of that piece become $`s_i \tau`. Whether the result is again a
+Lakshmibai–Seshadri path is a question about saturated chains of $`W / W_\lambda`, their bonds and
+the simple reflection $`s_i`. This file proves the statements about chains that this needs.
 
-**Single cosets and covers.** These statements are proved upstream, in
-`TauCeti.LinearAlgebra.RootSystem.Weyl.ParabolicQuotient` and
-`TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond`. If `H(u) ≠ 0` then `sᵢ u` is again a minimal
-coset representative, and if `H(u) > 0` then `u ⋖ sᵢ u`, with bond `H(u)`. If `y ⋖ x` and `H(x)`,
-`H(y)` are both positive, or both negative, then `sᵢ y ⋖ sᵢ x` with the same bond: the positive
-root label `β` becomes `sᵢ β`, which is positive because `β ≠ αᵢ`. A cover crossing the wall from
-`H(x) ≤ 0` to `H(y) > 0` is `y ⋖ sᵢ y`, that is `x = sᵢ y`; the opposite crossing
-`H(x) < 0 ≤ H(y)` is `TauCeti.reflection_smul_eq_of_minimalCosetRepCovBy_of_coroot'_neg`.
+*Single cosets and covers.* These statements are proved upstream, in
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.ParabolicQuotient` and
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond`. If $`H(u) \ne 0` then $`s_i u` is again a
+minimal coset representative, and if $`H(u) > 0` then $`u \lessdot s_i u`, with bond $`H(u)`. If
+$`y \lessdot x` and $`H(x)`, $`H(y)` are both positive, or both negative, then
+$`s_i y \lessdot s_i x` with the same bond: the positive root label $`\beta` becomes $`s_i \beta`,
+which is positive because $`\beta \ne \alpha_i`. A cover crossing the wall from $`H(x) \le 0` to
+$`H(y) > 0` is $`y \lessdot s_i y`, that is $`x = s_i y`; the opposite crossing $`H(x) < 0 \le H(y)`
+is {name}`TauCeti.reflection_smul_eq_of_minimalCosetRepCovBy_of_coroot'_neg`.
 
-**Chains.** A saturated chain `x₀ ⋗ ⋯ ⋗ x_l` lying strictly on one side of the wall `H = 0` is
-carried by `sᵢ` to the saturated chain `sᵢ x₀ ⋗ ⋯ ⋗ sᵢ x_l`
-(`CoxeterSystem.MinimalCosetRepChain.simpleMul`), with the same bonds, so with the same bond gcd;
-it is an `a`-chain exactly when the original chain is. For an `a`-chain `C` from `x` down to `y`:
+*Chains.* A saturated chain $`x_0 \gtrdot \cdots \gtrdot x_l` lying strictly on one side of the wall
+$`H = 0` is carried by $`s_i` to the saturated chain $`s_i x_0 \gtrdot \cdots \gtrdot s_i x_l`
+({forward}`CoxeterSystem.MinimalCosetRepChain.simpleMul`), with the same bonds, so with the same
+bond gcd; it is an $`a`-chain exactly when the original chain is. For an $`a`-chain $`C` from $`x`
+down to $`y`:
 
-* if `H(x) ≤ 0 < H(y)`, then `a H(y)` is an integer, and there is an `a`-chain from `x` down to
-  `sᵢ y`: the last cover of `C` leaving the side `H ≤ 0` is `x_{k+1} ⋖ sᵢ x_{k+1}`, and the rest
-  of the chain is reflected;
-* if `H(x) < 0 ≤ H(y)`, there is an `a`-chain from `sᵢ x` down to `y`, symmetrically; the
-  integrality of `a H(x)` is `TauCeti.IsAChain.exists_mul_coroot'_eq_intCast`;
-* if `H(y) > 0` and `a H(y)` is not an integer, then all of `C` lies on the side `H > 0`; if
-  `H(x) < 0` and `a H(x)` is not an integer, all of `C` lies on the side `H < 0`. In both cases
-  `C` reflects to an `a`-chain from `sᵢ x` down to `sᵢ y`.
+* if $`H(x) \le 0 < H(y)`, then $`a H(y)` is an integer, and there is an $`a`-chain from $`x` down
+  to $`s_i y`: the last cover of $`C` leaving the side $`H \le 0` is
+  $`x_{k+1} \lessdot s_i x_{k+1}`, and the rest of the chain is reflected;
+* if $`H(x) < 0 \le H(y)`, there is an $`a`-chain from $`s_i x` down to $`y`, symmetrically; the
+  integrality of $`a H(x)` is {name}`TauCeti.IsAChain.exists_mul_coroot'_eq_intCast`;
+* if $`H(y) > 0` and $`a H(y)` is not an integer, then all of $`C` lies on the side $`H > 0`; if
+  $`H(x) < 0` and $`a H(x)` is not an integer, all of $`C` lies on the side $`H < 0`. In both cases
+  $`C` reflects to an $`a`-chain from $`s_i x` down to $`s_i y`.
 
-These are the chain conditions in Littelmann's proof that `f_αᵢ` and `e_αᵢ` preserve
-Lakshmibai–Seshadri paths. For `f_αᵢ`, the reflected piece runs from the last time `t₀` at which
-the height `⟨π(t), αᵢ^∨⟩` is minimal to the first later time `t₁` at which it has risen by one.
-The height increases on that piece, and it is nonintegral strictly inside, so at the internal
-breaks of the piece the last two items apply. At `t₀` the height has a local minimum: the
-directions there pass from `H ≤ 0` to `H > 0`, and the first item supplies the new chain. At `t₁`
-the direction `τ` splits into `sᵢ τ ⋗ τ`, a cover with bond `H(τ)`.
+These are the chain conditions in Littelmann's proof that $`f_{\alpha_i}` and $`e_{\alpha_i}`
+preserve Lakshmibai–Seshadri paths. For $`f_{\alpha_i}`, the reflected piece runs from the last time
+$`t_0` at which the height $`\langle \pi(t), \alpha_i^\vee \rangle` is minimal to the first later
+time $`t_1` at which it has risen by one. The height increases on that piece, and it is nonintegral
+strictly inside, so at the internal breaks of the piece the last two items apply. At $`t_0` the
+height has a local minimum: the directions there pass from $`H \le 0` to $`H > 0`, and the first
+item supplies the new chain. At $`t_1` the direction $`\tau` splits into $`s_i \tau \gtrdot \tau`, a
+cover with bond $`H(\tau)`.
 
 ## Main definitions
 
-* `CoxeterSystem.MinimalCosetRepChain.simpleMul`: the reflection `sᵢ x₀ ⋗ ⋯ ⋗ sᵢ x_l` of a
-  saturated chain of `W / W_λ` lying strictly on one side of the wall of `αᵢ`.
+* {forward}`CoxeterSystem.MinimalCosetRepChain.simpleMul`: the reflection
+  $`s_i x_0 \gtrdot \cdots \gtrdot s_i x_l` of a saturated chain of $`W / W_\lambda` lying strictly
+  on one side of the wall of $`\alpha_i`.
 
 ## Main results
 
-* `CoxeterSystem.MinimalCosetRepChain.bondGcd_simpleMul` and
-  `CoxeterSystem.MinimalCosetRepChain.isAChain_simpleMul_iff`: the reflected chain has the same
-  bond gcd and the same `a`-chain condition.
-* `TauCeti.IsAChain.exists_mul_coroot'_last_eq_intCast`: **along an `a`-chain from `H ≤ 0` to
-  `H > 0`, `a H` is an integer at the end**.
-* `TauCeti.IsAChain.coroot'_smul_pos` and `TauCeti.IsAChain.coroot'_smul_neg`: an `a`-chain
-  ending at a positive nonintegral `a H`, or starting at a negative one, stays on that side.
-* `TauCeti.IsAChain.exists_isAChain_simple_mul_last` and
-  `TauCeti.IsAChain.exists_isAChain_simple_mul_head`: **Littelmann's chains at the ends of a
-  reflected piece**.
-* `TauCeti.exists_isAChain_simple_mul_of_coroot'_pos`: the cover `u ⋖ sᵢ u` is an `a`-chain
-  exactly when `a H(u)` is an integer.
+* {forward}`CoxeterSystem.MinimalCosetRepChain.bondGcd_simpleMul` and
+  {forward}`CoxeterSystem.MinimalCosetRepChain.isAChain_simpleMul_iff`: the reflected chain has the
+  same bond gcd and the same $`a`-chain condition.
+* {forward}`TauCeti.IsAChain.exists_mul_coroot'_last_eq_intCast`: *along an $`a`-chain from
+  $`H \le 0` to $`H > 0`, $`a H` is an integer at the end*.
+* {forward}`TauCeti.IsAChain.coroot'_smul_pos` and {forward}`TauCeti.IsAChain.coroot'_smul_neg`: an
+  $`a`-chain ending at a positive nonintegral $`a H`, or starting at a negative one, stays on that
+  side.
+* {forward}`TauCeti.IsAChain.exists_isAChain_simple_mul_last` and
+  {forward}`TauCeti.IsAChain.exists_isAChain_simple_mul_head`: *Littelmann's chains at the ends of a
+  reflected piece*.
+* {forward}`TauCeti.exists_isAChain_simple_mul_of_coroot'_pos`: the cover $`u \lessdot s_i u` is an
+  $`a`-chain exactly when $`a H(u)` is an integer.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Section 4.
 * V. V. Deodhar, *Some characterizations of Bruhat ordering on a Coxeter group and determination
   of the relative Möbius function*, Invent. Math. 39 (1977), 187--198.
@@ -97,11 +106,12 @@ variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} {b : P.Base} [Finite ι]
   [P.IsCrystallographic] [P.IsReduced] {lam : M}
 
-/-- The **reflection** `sᵢ x₀ ⋗ sᵢ x₁ ⋗ ⋯ ⋗ sᵢ x_l` of a saturated chain `x₀ ⋗ ⋯ ⋗ x_l` of
-`W / W_λ` lying strictly on one side of the wall of the simple root `αᵢ`: either
-`⟨x_k λ, αᵢ^∨⟩ > 0` for all `k`, or `⟨x_k λ, αᵢ^∨⟩ < 0` for all `k`. It is again a saturated chain,
-by `TauCeti.minimalCosetRepCovBy_simple_mul_simple_mul_of_coroot'_pos` and
-`TauCeti.minimalCosetRepCovBy_simple_mul_simple_mul_of_coroot'_neg`. -/
+/-- The *reflection* $`s_i x_0 \gtrdot s_i x_1 \gtrdot \cdots \gtrdot s_i x_l` of a saturated chain
+$`x_0 \gtrdot \cdots \gtrdot x_l` of $`W / W_\lambda` lying strictly on one side of the wall of the
+simple root $`\alpha_i`: either $`\langle x_k \lambda, \alpha_i^\vee \rangle > 0` for all $`k`, or
+$`\langle x_k \lambda, \alpha_i^\vee \rangle < 0` for all $`k`. It is again a saturated chain, by
+{name}`TauCeti.minimalCosetRepCovBy_simple_mul_simple_mul_of_coroot'_pos` and
+{name}`TauCeti.minimalCosetRepCovBy_simple_mul_simple_mul_of_coroot'_neg`. -/
 noncomputable def simpleMul (hlam : lam ∈ dominantChamber P b)
     (C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)) (i : b.support)
     (hC : (∀ k, 0 < P.coroot' i ((C k).val • lam)) ∨ ∀ k, P.coroot' i ((C k).val • lam) < 0) :
@@ -142,7 +152,7 @@ theorem last_simpleMul :
 
 end CoxeterSystem.MinimalCosetRepChain
 
-/-! ### `a`-chains of a root datum -/
+/-! ### $`a`-chains of a root datum -/
 
 section RootDatum
 
@@ -155,7 +165,7 @@ variable {hlam : lam ∈ dominantChamber P b}
   {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)} {i : b.support}
   {hC : (∀ k, 0 < P.coroot' i ((C k).val • lam)) ∨ ∀ k, P.coroot' i ((C k).val • lam) < 0}
 
-/-- **Reflecting a saturated chain in a simple root keeps its bonds**, hence its bond gcd. -/
+/-- *Reflecting a saturated chain in a simple root keeps its bonds*, hence its bond gcd. -/
 @[simp]
 theorem bondGcd_simpleMul :
     TauCeti.bondGcd lam (simpleMul hlam C i hC) = TauCeti.bondGcd lam C := by
@@ -179,7 +189,7 @@ theorem bondGcd_simpleMul :
   · convert TauCeti.bondGcd_dvd (C := C) k using 2
     exact hbond k
 
-/-- **Reflecting a saturated chain in a simple root preserves the `a`-chain condition.** -/
+/-- *Reflecting a saturated chain in a simple root preserves the {lean}`a`-chain condition.* -/
 @[simp]
 theorem isAChain_simpleMul_iff :
     TauCeti.IsAChain a lam (simpleMul hlam C i hC) ↔ TauCeti.IsAChain a lam C := by
@@ -190,9 +200,10 @@ end CoxeterSystem.MinimalCosetRepChain
 
 namespace TauCeti
 
-/-- **The cover `u ⋖ sᵢ u` is an `a`-chain when `a ⟨u λ, αᵢ^∨⟩` is an integer.** For a minimal coset
-representative `u` of `W / W_λ` with `⟨u λ, αᵢ^∨⟩ > 0`, the saturated chain `sᵢ u ⋗ u` has the
-single bond `⟨u λ, αᵢ^∨⟩`. -/
+/-- *The cover $`u \lessdot s_i u` is an {lean}`a`-chain when
+$`a \langle u \lambda, \alpha_i^\vee \rangle` is an integer.* For a minimal coset representative
+{lean}`u` of $`W / W_\lambda` with $`\langle u \lambda, \alpha_i^\vee \rangle > 0`, the saturated
+chain $`s_i u \gtrdot u` has the single bond $`\langle u \lambda, \alpha_i^\vee \rangle`. -/
 theorem exists_isAChain_simple_mul_of_coroot'_pos (hlam : lam ∈ dominantChamber P b)
     {u : P.weylGroup}
     (hu : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) u) {i : b.support}
@@ -205,10 +216,12 @@ theorem exists_isAChain_simple_mul_of_coroot'_pos (hlam : lam ∈ dominantChambe
     by simp, by simp, (isAChain_snoc_iff h).mpr ⟨isAChain_singleton _, ?_⟩⟩
   rwa [RelSeries.last_singleton, reflectionBond_simple_mul_smul_smul]
 
-/-- **Integrality where an `a`-chain enters the positive side of a simple wall.** Let
-`C : x₀ ⋗ ⋯ ⋗ x_l` be an `a`-chain of `W / W_λ` and `αᵢ` a simple root with
-`⟨x₀ λ, αᵢ^∨⟩ ≤ 0 < ⟨x_l λ, αᵢ^∨⟩`. Then `a ⟨x_l λ, αᵢ^∨⟩` is an integer. This is the mirror
-image of `TauCeti.IsAChain.exists_mul_coroot'_eq_intCast`. -/
+/-- *Integrality where an {lean}`a`-chain enters the positive side of a simple wall.* Let
+$`C : x_0 \gtrdot \cdots \gtrdot x_l` be an {lean}`a`-chain of $`W / W_\lambda` and $`\alpha_i` a
+simple root with
+$`\langle x_0 \lambda, \alpha_i^\vee \rangle \le 0 < \langle x_l \lambda, \alpha_i^\vee \rangle`.
+Then $`a \langle x_l \lambda, \alpha_i^\vee \rangle` is an integer. This is the mirror image of
+{name}`TauCeti.IsAChain.exists_mul_coroot'_eq_intCast`. -/
 theorem IsAChain.exists_mul_coroot'_last_eq_intCast (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (i : b.support) (hhead : P.coroot' i (C.head.val • lam) ≤ 0)
@@ -225,10 +238,12 @@ theorem IsAChain.exists_mul_coroot'_last_eq_intCast (hlam : lam ∈ dominantCham
   push_cast at hz₁ hz₂ ⊢
   linear_combination hz₁ - hz₂
 
-/-- **An `a`-chain ending at a nonintegral positive pairing stays on the positive side.** If
-`C : x₀ ⋗ ⋯ ⋗ x_l` is an `a`-chain of `W / W_λ` with `⟨x_l λ, αᵢ^∨⟩ > 0` and `a ⟨x_l λ, αᵢ^∨⟩` not
-an integer, then `⟨x_k λ, αᵢ^∨⟩ > 0` for all `k`; so `C` reflects in `sᵢ`
-(`CoxeterSystem.MinimalCosetRepChain.simpleMul`). -/
+/-- *An {lean}`a`-chain ending at a nonintegral positive pairing stays on the positive side.* If
+$`C : x_0 \gtrdot \cdots \gtrdot x_l` is an {lean}`a`-chain of $`W / W_\lambda` with
+$`\langle x_l \lambda, \alpha_i^\vee \rangle > 0` and
+$`a \langle x_l \lambda, \alpha_i^\vee \rangle` not an integer, then
+$`\langle x_k \lambda, \alpha_i^\vee \rangle > 0` for all {lean}`k`; so {lean}`C` reflects in $`s_i`
+({name}`CoxeterSystem.MinimalCosetRepChain.simpleMul`). -/
 theorem IsAChain.coroot'_smul_pos (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (i : b.support) (hlast : 0 < P.coroot' i (C.last.val • lam))
@@ -238,10 +253,12 @@ theorem IsAChain.coroot'_smul_pos (hlam : lam ∈ dominantChamber P b)
   simpa using (hC.drop k).exists_mul_coroot'_last_eq_intCast hlam i (by simpa using hk)
     (by simpa using hlast)
 
-/-- **An `a`-chain starting at a nonintegral negative pairing stays on the negative side.** If
-`C : x₀ ⋗ ⋯ ⋗ x_l` is an `a`-chain of `W / W_λ` with `⟨x₀ λ, αᵢ^∨⟩ < 0` and `a ⟨x₀ λ, αᵢ^∨⟩` not
-an integer, then `⟨x_k λ, αᵢ^∨⟩ < 0` for all `k`; so `C` reflects in `sᵢ`
-(`CoxeterSystem.MinimalCosetRepChain.simpleMul`). -/
+/-- *An {lean}`a`-chain starting at a nonintegral negative pairing stays on the negative side.* If
+$`C : x_0 \gtrdot \cdots \gtrdot x_l` is an {lean}`a`-chain of $`W / W_\lambda` with
+$`\langle x_0 \lambda, \alpha_i^\vee \rangle < 0` and
+$`a \langle x_0 \lambda, \alpha_i^\vee \rangle` not an integer, then
+$`\langle x_k \lambda, \alpha_i^\vee \rangle < 0` for all {lean}`k`; so {lean}`C` reflects in $`s_i`
+({name}`CoxeterSystem.MinimalCosetRepChain.simpleMul`). -/
 theorem IsAChain.coroot'_smul_neg (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (i : b.support) (hhead : P.coroot' i (C.head.val • lam) < 0)
@@ -251,11 +268,13 @@ theorem IsAChain.coroot'_smul_neg (hlam : lam ∈ dominantChamber P b)
   simpa using (hC.take k).exists_mul_coroot'_eq_intCast hlam i (by simpa using hhead)
     (by simpa using hk)
 
-/-- **Littelmann's chain at the start of a reflected piece of `f_αᵢ`.** If `C` is an `a`-chain of
-`W / W_λ` from `x` down to `y` with `⟨x λ, αᵢ^∨⟩ ≤ 0 < ⟨y λ, αᵢ^∨⟩`, then there is an `a`-chain
-from `x` down to `sᵢ y`. If `x_{k+1} ⋖ x_k` is the last cover of `C` leaving the side `≤ 0`, then
-`x_k = sᵢ x_{k+1}`, and the chain is `x ⋗ ⋯ ⋗ x_k = sᵢ x_{k+1} ⋗ ⋯ ⋗ sᵢ y`, reflecting the end of
-`C` (all on the positive side) in `sᵢ`. -/
+/-- *Littelmann's chain at the start of a reflected piece of $`f_{\alpha_i}`.* If {lean}`C` is an
+{lean}`a`-chain of $`W / W_\lambda` from $`x` down to $`y` with
+$`\langle x \lambda, \alpha_i^\vee \rangle \le 0 < \langle y \lambda, \alpha_i^\vee \rangle`, then
+there is an {lean}`a`-chain from $`x` down to $`s_i y`. If $`x_{k+1} \lessdot x_k` is the last cover
+of {lean}`C` leaving the side $`\le 0`, then $`x_k = s_i x_{k+1}`, and the chain is
+$`x \gtrdot \cdots \gtrdot x_k = s_i x_{k+1} \gtrdot \cdots \gtrdot s_i y`, reflecting the end of
+{lean}`C` (all on the positive side) in $`s_i`. -/
 theorem IsAChain.exists_isAChain_simple_mul_last (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (i : b.support) (hhead : P.coroot' i (C.head.val • lam) ≤ 0)
@@ -303,11 +322,13 @@ theorem IsAChain.exists_isAChain_simple_mul_last (hlam : lam ∈ dominantChamber
     (isAChain_smash_iff hjoin).mpr ⟨hC.take _, ?_⟩⟩
   exact CoxeterSystem.MinimalCosetRepChain.isAChain_simpleMul_iff.mpr (hC.drop _)
 
-/-- **Littelmann's chain at the end of a reflected piece of `e_αᵢ`.** If `C` is an `a`-chain of
-`W / W_λ` from `x` down to `y` with `⟨x λ, αᵢ^∨⟩ < 0 ≤ ⟨y λ, αᵢ^∨⟩`, then there is an `a`-chain
-from `sᵢ x` down to `y`. If `x_{k+1} ⋖ x_k` is the first cover of `C` leaving the negative side,
-then `x_{k+1} = sᵢ x_k`, and the chain is `sᵢ x ⋗ ⋯ ⋗ sᵢ x_k = x_{k+1} ⋗ ⋯ ⋗ y`, reflecting the
-start of `C` (all on the negative side) in `sᵢ`. -/
+/-- *Littelmann's chain at the end of a reflected piece of $`e_{\alpha_i}`.* If {lean}`C` is an
+{lean}`a`-chain of $`W / W_\lambda` from $`x` down to $`y` with
+$`\langle x \lambda, \alpha_i^\vee \rangle < 0 \le \langle y \lambda, \alpha_i^\vee \rangle`, then
+there is an {lean}`a`-chain from $`s_i x` down to $`y`. If $`x_{k+1} \lessdot x_k` is the first
+cover of {lean}`C` leaving the negative side, then $`x_{k+1} = s_i x_k`, and the chain is
+$`s_i x \gtrdot \cdots \gtrdot s_i x_k = x_{k+1} \gtrdot \cdots \gtrdot y`, reflecting the start of
+{lean}`C` (all on the negative side) in $`s_i`. -/
 theorem IsAChain.exists_isAChain_simple_mul_head (hlam : lam ∈ dominantChamber P b)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hC : IsAChain a lam C) (i : b.support) (hhead : P.coroot' i (C.head.val • lam) < 0)

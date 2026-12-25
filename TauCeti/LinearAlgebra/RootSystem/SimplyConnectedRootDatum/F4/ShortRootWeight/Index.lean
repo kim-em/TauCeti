@@ -6,24 +6,27 @@ Authors: Codex
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexing the short-root representation of type F4
 
 The twenty-six coordinates of the short-root representation consist of the twenty-four short-root
 weight spaces and two zero-weight coordinates. This file identifies their index type with the sum
-of the short-root indices in the explicit type-`F₄` root table and `Fin 2`.
+of the short-root indices in the explicit type-$`F_4` root table and {lean}`Fin 2`.
 
 ## Main declaration
 
-* `TauCeti.DynkinType.f4ShortRootWeightIndexEquiv`: the equivalence between `Fin 26` and the
-  twenty-four short-root labels together with two zero-weight labels.
+* {forward}`TauCeti.DynkinType.f4ShortRootWeightIndexEquiv`: the equivalence between {lean}`Fin 26`
+  and the twenty-four short-root labels together with two zero-weight labels.
 -/
 
 public section
 namespace TauCeti.DynkinType
 
-/-- The indices of the short roots in the explicit type-`F₄` root table. -/
+/-- The indices of the short roots in the explicit type-$`F_4` root table. -/
 abbrev F4ShortRootIndex := {i : Fin 48 // f4Length i = 1}
 
 private theorem f4Root_ne_zero (i : Fin 48) : f4Root i ≠ 0 := by
@@ -78,9 +81,9 @@ private def zeroWeightEquiv :
   right_inv k := by
     fin_cases k <;> simp
 
-/-- **The twenty-six short-root-representation coordinates are the twenty-four short roots and
-two zero-weight coordinates.** The zero-weight coordinates `12` and `13` are sent to `0` and `1`
-in the `Fin 2` summand, respectively. -/
+/-- *The twenty-six short-root-representation coordinates are the twenty-four short roots and
+two zero-weight coordinates.* The zero-weight coordinates $`12` and $`13` are sent to $`0` and $`1`
+in the {lean}`Fin 2` summand, respectively. -/
 noncomputable def f4ShortRootWeightIndexEquiv :
     Fin 26 ≃ (F4ShortRootIndex ⊕ Fin 2) :=
   (Equiv.sumCompl (fun a : Fin 26 => f4ShortRootWeight a ≠ 0)).symm.trans
@@ -134,14 +137,14 @@ noncomputable def f4ShortRootWeightIndexEquiv :
     f4ShortRootWeightIndexEquiv.symm (Sum.inr 1) = 13 := by
   simp [f4ShortRootWeightIndexEquiv, nonzeroWeightEquiv, zeroWeightEquiv]
 
-/-- Both coordinates in the `Fin 2` summand carry the zero weight. -/
+/-- Both coordinates in the {lean}`Fin 2` summand carry the zero weight. -/
 @[simp] theorem f4ShortRootWeight_f4ShortRootWeightIndexEquiv_symm_inr (k : Fin 2) :
     f4ShortRootWeight (f4ShortRootWeightIndexEquiv.symm (Sum.inr k)) = 0 := by
   fin_cases k <;>
     simp [f4ShortRootWeightIndexEquiv, nonzeroWeightEquiv, zeroWeightEquiv,
       f4ShortRootWeight_eq_zero_iff]
 
-/-- The first zero-weight coordinate is the first `Fin 2` summand coordinate. -/
+/-- The first zero-weight coordinate is the first {lean}`Fin 2` summand coordinate. -/
 @[simp] theorem f4ShortRootWeightIndexEquiv_apply_eq_inr_zero_iff (a : Fin 26) :
     f4ShortRootWeightIndexEquiv a = Sum.inr 0 ↔ a = 12 := by
   constructor
@@ -151,7 +154,7 @@ noncomputable def f4ShortRootWeightIndexEquiv :
   · rintro rfl
     exact f4ShortRootWeightIndexEquiv_apply_twelve
 
-/-- The second zero-weight coordinate is the second `Fin 2` summand coordinate. -/
+/-- The second zero-weight coordinate is the second {lean}`Fin 2` summand coordinate. -/
 @[simp] theorem f4ShortRootWeightIndexEquiv_apply_eq_inr_one_iff (a : Fin 26) :
     f4ShortRootWeightIndexEquiv a = Sum.inr 1 ↔ a = 13 := by
   constructor

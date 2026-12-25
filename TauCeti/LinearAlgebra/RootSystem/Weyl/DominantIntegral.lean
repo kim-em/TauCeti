@@ -7,74 +7,82 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Numerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl orbit and the Weyl numerator of a dominant integral weight
 
-A weight `λ` of a root pairing is *dominant integral* for a base `b` when every simple coroot
-takes a natural value on it. This file proves, **without any order on the coefficient ring**, the
-two facts about such a weight that the Weyl character formula needs about the Weyl numerator
-`N(λ) = ∑_{w ∈ W} sgn(w) e^{w ⬝ λ}`: its dot orbit lies below `λ` in the positive root cone, and
-it is free, so that `N(λ)` has coefficient `1` at `λ` and coefficient `0` at every other dominant
-integral weight.
+A weight $`\lambda` of a root pairing is _dominant integral_ for a base $`b` when every simple
+coroot takes a natural value on it. This file proves, *without any order on the coefficient ring*,
+the two facts about such a weight that the Weyl character formula needs about the Weyl numerator
+$`N(\lambda) = \sum_{w \in W} \operatorname{sgn}(w) e^{w \cdot \lambda}`: its dot orbit lies below
+$`\lambda` in the positive root cone, and it is free, so that $`N(\lambda)` has coefficient $`1` at
+$`\lambda` and coefficient $`0` at every other dominant integral weight.
 
 Both facts are already available over a linearly ordered ring, where the dominant weights form a
-chamber: `TauCeti.eq_one_of_smul_eq_self_of_mem_openDominantChamber` is the freeness and
-`TauCeti.dotAction_eq_dotAction_iff_of_mem_dominantChamber` its dot form. The Weyl character
+chamber: {name}`TauCeti.eq_one_of_smul_eq_self_of_mem_openDominantChamber` is the freeness and
+{name}`TauCeti.dotAction_eq_dotAction_iff_of_mem_dominantChamber` its dot form. The Weyl character
 formula, however, is an identity about a Lie module over an algebraically closed field, which
-carries no linear order making it a strictly ordered ring, so the chamber statements do not apply
-to it. As in `TauCeti/LinearAlgebra/RootSystem/Weyl/IntegralDetermination.lean`, the fundamental
-domain is therefore described arithmetically: `λ` is dominant integral when `⟨λ, αᵢ^∨⟩ ∈ ℕ` for
-every simple root `αᵢ`.
+carries no linear order making it a strictly ordered ring, so the chamber statements do not apply to
+it. As in {module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.IntegralDetermination`, the
+fundamental domain is therefore described arithmetically: $`\lambda` is dominant integral when
+$`\langle \lambda, \alpha_i^\vee \rangle \in \mathbb{N}` for every simple root $`\alpha_i`.
 
 ## The arguments
 
-Both go through the inversion set `TauCeti.inversions` of a Weyl-group element, whose cardinality
-is its Coxeter length, rather than through chambers.
+Both go through the inversion set {name}`TauCeti.inversions` of a Weyl-group element, whose
+cardinality is its Coxeter length, rather than through chambers.
 
-* *Freeness.* A weight `x` with `⟨x, αᵢ^∨⟩ ∈ 1 + ℕ` at every simple root takes a value in `1 + ℕ`
-  at every positive coroot, because a positive coroot is a nonnegative integer combination of the
-  simple ones with at least one nonzero coefficient. If `w • x = x` and `w ≠ 1`, then `w` inverts
-  some simple root `αᵢ` (`TauCeti.exists_mem_support_mem_inversions_of_ne_one`), and
-  `⟨x, (w αᵢ)^∨⟩ = ⟨w x, (w αᵢ)^∨⟩ = ⟨x, αᵢ^∨⟩` exhibits the same element of `R` as a member of
-  `1 + ℕ` and as the negative of one, which characteristic zero forbids.
-* *The orbit lies below.* Induction on the number of inversions of `w`. If `w ≠ 1`, pick a simple
-  inversion `αᵢ` and set `v = w sᵢ`, which has fewer inversions, so that `x - v x` lies in the
-  cone by induction. Then `x - w x = (x - v x) + ⟨x, αᵢ^∨⟩ · v αᵢ`, and `v αᵢ` is a positive root
-  because `sᵢ` lengthens `v`.
+* _Freeness._ A weight $`x` with $`\langle x, \alpha_i^\vee \rangle \in 1 + \mathbb{N}` at every
+  simple root takes a value in $`1 + \mathbb{N}` at every positive coroot, because a positive coroot
+  is a nonnegative integer combination of the simple ones with at least one nonzero coefficient. If
+  $`w \cdot x = x` and $`w \ne 1`, then $`w` inverts some simple root $`\alpha_i`
+  ({name}`TauCeti.exists_mem_support_mem_inversions_of_ne_one`), and
+  $`\langle x, (w \alpha_i)^\vee \rangle = \langle w x, (w \alpha_i)^\vee \rangle = \langle x, \alpha_i^\vee \rangle`
+  exhibits the same element of $`R` as a member of $`1 + \mathbb{N}` and as the negative of one,
+  which characteristic zero forbids.
+* _The orbit lies below._ Induction on the number of inversions of $`w`. If $`w \ne 1`, pick a
+  simple inversion $`\alpha_i` and set $`v = w s_i`, which has fewer inversions, so that $`x - v x`
+  lies in the cone by induction. Then
+  $`x - w x = (x - v x) + \langle x, \alpha_i^\vee \rangle \cdot v \alpha_i`, and $`v \alpha_i` is a
+  positive root because $`s_i` lengthens $`v`.
 
-The dot-action versions follow by applying these to the `ρ`-shift `x = λ + ρ`, which satisfies
-`⟨x, αᵢ^∨⟩ = ⟨λ, αᵢ^∨⟩ + 1` by `TauCeti.coroot'_weylVector`.
+The dot-action versions follow by applying these to the $`\rho`-shift $`x = \lambda + \rho`, which
+satisfies $`\langle x, \alpha_i^\vee \rangle = \langle \lambda, \alpha_i^\vee \rangle + 1` by
+{name}`TauCeti.coroot'_weylVector`.
 
 ## Main results
 
-* `TauCeti.eq_one_of_smul_eq_self_of_forall_coroot'_eq_natCast_add_one` and
-  `TauCeti.eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one`:
-  **the Weyl group acts freely on the strictly dominant integral weights**, and no nontrivial
+* {forward}`TauCeti.eq_one_of_smul_eq_self_of_forall_coroot'_eq_natCast_add_one` and
+  {forward}`TauCeti.eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one`:
+  *the Weyl group acts freely on the strictly dominant integral weights*, and no nontrivial
   Weyl-group element carries a strictly dominant integral weight even to a weakly dominant integral
-  weight; `TauCeti.dotAction_injective_of_dominantIntegral` is the dot-action form at a dominant
-  integral weight.
-* `TauCeti.sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral` and
-  `TauCeti.weylGroup_smul_eq_self_of_dominantIntegral`: **the Weyl orbit of a dominant integral
-  weight lies below it in the positive root cone**, so a dominant integral weight is the unique
-  dominant integral weight in its Weyl orbit;
-  `TauCeti.sub_dotAction_mem_posRootCone_of_dominantIntegral` and
-  `TauCeti.dotAction_eq_self_of_dominantIntegral` are the dot-action forms.
-* `TauCeti.exists_coroot'_dotAction_add_weylVector_eq_of_dominantIntegral`: if `β` is a positive
-  root that `v⁻¹` makes negative, the coroot of `β` takes a natural value on `(s_β v) ⬝ λ + ρ`, the
-  natural number behind the Verma embeddings along the Bruhat order.
-* `TauCeti.coeff_weylNumerator_self_of_dominantIntegral`: **`N(λ)` has coefficient `1` at `λ`**,
-  and `TauCeti.coeff_weylNumerator_eq_zero_of_dominantIntegral_of_ne`: **coefficient `0` at every
-  other dominant integral weight**, with
-  `TauCeti.sub_mem_posRootCone_of_coeff_weylNumerator_ne_zero` placing the whole support below
-  `λ`.
+  weight; {forward}`TauCeti.dotAction_injective_of_dominantIntegral` is the dot-action form at a
+  dominant integral weight.
+* {forward}`TauCeti.sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral` and
+  {forward}`TauCeti.weylGroup_smul_eq_self_of_dominantIntegral`: *the Weyl orbit of a dominant
+  integral weight lies below it in the positive root cone*, so a dominant integral weight is the
+  unique dominant integral weight in its Weyl orbit;
+  {forward}`TauCeti.sub_dotAction_mem_posRootCone_of_dominantIntegral` and
+  {forward}`TauCeti.dotAction_eq_self_of_dominantIntegral` are the dot-action forms.
+* {forward}`TauCeti.exists_coroot'_dotAction_add_weylVector_eq_of_dominantIntegral`: if $`\beta` is
+  a positive root that $`v^{-1}` makes negative, the coroot of $`\beta` takes a natural value on
+  $`(s_\beta v) \cdot \lambda + \rho`, the natural number behind the Verma embeddings along the
+  Bruhat order.
+* {forward}`TauCeti.coeff_weylNumerator_self_of_dominantIntegral`: *$`N(\lambda)` has coefficient
+  $`1` at $`\lambda`*, and {forward}`TauCeti.coeff_weylNumerator_eq_zero_of_dominantIntegral_of_ne`:
+  *coefficient $`0` at every other dominant integral weight*, with
+  {forward}`TauCeti.sub_mem_posRootCone_of_coeff_weylNumerator_ne_zero` placing the whole support
+  below $`\lambda`.
 
 ## References
 
-These facts about the Weyl numerator match the corresponding facts about `ch M · Δ` and together
-yield the Weyl character formula.
+These facts about the Weyl numerator match the corresponding facts about $`ch M \cdot \Delta` and
+together yield the Weyl character formula.
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §10.3 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §10.3 and
   §13.2 for the two arguments, and Ch. VI, §24 for their use.
 -/
 
@@ -95,10 +103,11 @@ section Free
 
 variable [P.flip.IsReduced]
 
-/-- **Strict dominance extends from the simple coroots to all the positive ones.** A weight taking
-a value in `1 + ℕ` on every simple coroot takes a value in `1 + ℕ` on the coroot of every positive
-root, because such a coroot is a nonnegative integer combination of the simple coroots
-(`TauCeti.exists_coroot'_eq_sum_nat_of_mem_posRoots`) in which some coefficient is nonzero. -/
+/-- *Strict dominance extends from the simple coroots to all the positive ones.* A weight taking a
+value in $`1 + \mathbb{N}` on every simple coroot takes a value in $`1 + \mathbb{N}` on the coroot
+of every positive root, because such a coroot is a nonnegative integer combination of the simple
+coroots ({name}`TauCeti.exists_coroot'_eq_sum_nat_of_mem_posRoots`) in which some coefficient is
+nonzero. -/
 theorem exists_coroot'_eq_natCast_add_one_of_mem_posRoots
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = (n : R) + 1)
     {j : ι} (hj : j ∈ posRoots P b) : ∃ n : ℕ, P.coroot' j x = (n : R) + 1 := by
@@ -121,14 +130,14 @@ theorem exists_coroot'_eq_natCast_add_one_of_mem_posRoots
   push_cast
   ring
 
-/-- **The Weyl group acts freely on the strictly dominant integral weights.** If every simple
-coroot takes a value in `1 + ℕ` on `x`, then only the identity fixes `x`.
+/-- *The Weyl group acts freely on the strictly dominant integral weights.* If every simple
+coroot takes a value in $`1 + \mathbb{N}` on {lean}`x`, then only the identity fixes {lean}`x`.
 
-An element other than the identity inverts some simple root `αᵢ`
-(`TauCeti.exists_mem_support_mem_inversions_of_ne_one`), and a weight fixed by it would take the
-same value on `αᵢ^∨` and on the coroot of the negative root `w αᵢ`; the first value lies in
-`1 + ℕ` and the second is the negative of such a value, which is impossible in characteristic
-zero. -/
+An element other than the identity inverts some simple root $`\alpha_i`
+({name}`TauCeti.exists_mem_support_mem_inversions_of_ne_one`), and a weight fixed by it would take
+the same value on $`\alpha_i^\vee` and on the coroot of the negative root $`w \alpha_i`; the first
+value lies in $`1 + \mathbb{N}` and the second is the negative of such a value, which is impossible
+in characteristic zero. -/
 theorem eq_one_of_smul_eq_self_of_forall_coroot'_eq_natCast_add_one {w : P.weylGroup}
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = (n : R) + 1) (hw : w • x = x) : w = 1 := by
   by_contra hne
@@ -153,11 +162,11 @@ end Free
 
 /-! ### The Weyl orbit of a dominant integral weight -/
 
-/-- **The Weyl orbit of a dominant integral weight lies below it in the positive root cone.**
+/-- *The Weyl orbit of a dominant integral weight lies below it in the positive root cone.*
 
-The induction is along ascents (`RootPairing.weylGroup_induction_on_mul_ofIdx`): if the simple
-reflection `sᵢ` lengthens `v`, so that `v αᵢ` is a positive root, the reflection formula gives
-`x - v sᵢ x = (x - v x) + ⟨x, αᵢ^∨⟩ · v αᵢ`. -/
+The induction is along ascents ({name}`RootPairing.weylGroup_induction_on_mul_ofIdx`): if the simple
+reflection $`s_i` lengthens $`v`, so that $`v \alpha_i` is a positive root, the reflection formula
+gives $`x - v s_i x = (x - v x) + \langle x, \alpha_i^\vee \rangle \cdot v \alpha_i`. -/
 theorem sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = (n : R)) (w : P.weylGroup) :
     x - w • x ∈ posRootCone P b := by
@@ -170,9 +179,9 @@ theorem sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral
     exact add_mem ih
       (nsmul_mem (root_mem_posRootCone_of_mem_posRoots P b ((mem_posRoots P b _).mpr hvpos)) m)
 
-/-- **A dominant integral weight is the only dominant integral weight in its Weyl orbit**: if both
-`x` and `w • x` take natural values on every simple coroot, then `w • x = x`, because each lies
-below the other in the pointed positive root cone. -/
+/-- *A dominant integral weight is the only dominant integral weight in its Weyl orbit*: if both
+{lean}`x` and $`w \cdot x` take natural values on every simple coroot, then $`w \cdot x = x`,
+because each lies below the other in the pointed positive root cone. -/
 theorem weylGroup_smul_eq_self_of_dominantIntegral {w : P.weylGroup}
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = (n : R))
     (hwx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i (w • x) = (n : R)) :
@@ -184,14 +193,15 @@ theorem weylGroup_smul_eq_self_of_dominantIntegral {w : P.weylGroup}
       sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral hwx w⁻¹
   exact sub_eq_zero.mp (eq_zero_of_add_eq_zero_of_mem_posRootCone P b hup hdown (by abel))
 
-/-- **No nontrivial Weyl-group element carries a strictly dominant integral weight to a dominant
-integral weight**: if every simple coroot takes a value in `1 + ℕ` on `x` and a value in `ℕ` on
-`w • x`, then `w = 1`.
+/-- *No nontrivial Weyl-group element carries a strictly dominant integral weight to a dominant
+integral weight*: if every simple coroot takes a value in $`1 + \mathbb{N}` on {lean}`x` and a value
+in $`\mathbb{N}` on $`w \cdot x`, then $`w = 1`.
 
-Even a weak dominance condition on the image `w • x` suffices: `x` itself is dominant integral, so
-`TauCeti.weylGroup_smul_eq_self_of_dominantIntegral` forces `w • x = x`, and freeness on strictly
-dominant integral weights (`TauCeti.eq_one_of_smul_eq_self_of_forall_coroot'_eq_natCast_add_one`)
-then forces `w = 1`. -/
+Even a weak dominance condition on the image $`w \cdot x` suffices: {lean}`x` itself is dominant
+integral, so {name}`TauCeti.weylGroup_smul_eq_self_of_dominantIntegral` forces $`w \cdot x = x`, and
+freeness on strictly dominant integral weights
+({name}`TauCeti.eq_one_of_smul_eq_self_of_forall_coroot'_eq_natCast_add_one`) then forces $`w = 1`.
+-/
 theorem eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one
     {w : P.weylGroup}
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = (n : R) + 1)
@@ -210,16 +220,17 @@ section DotAction
 
 variable [Invertible (2 : R)]
 
-/-- The `ρ`-shift of a dominant integral weight is strictly dominant integral, since `ρ` pairs to
-`1` with every simple coroot (`TauCeti.coroot'_weylVector`). -/
+/-- The $`\rho`-shift of a dominant integral weight is strictly dominant integral, since $`\rho`
+pairs to $`1` with every simple coroot ({name}`TauCeti.coroot'_weylVector`). -/
 private theorem forall_coroot'_add_weylVector_eq_natCast_add_one
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R)) (i : ι) (hi : i ∈ b.support) :
     ∃ n : ℕ, P.coroot' i (lam + weylVector P b) = (n : R) + 1 := by
   obtain ⟨n, hn⟩ := hlam i hi
   exact ⟨n, by rw [coroot'_add_weylVector P b hi, hn]⟩
 
-/-- **The dot orbit of a dominant integral weight lies below it in the positive root cone**: the
-dot orbit of `λ` is the `ρ`-shift of the linear orbit of `λ + ρ`, which is dominant integral. -/
+/-- *The dot orbit of a dominant integral weight lies below it in the positive root cone*: the dot
+orbit of $`\lambda` is the $`\rho`-shift of the linear orbit of $`\lambda + \rho`, which is dominant
+integral. -/
 theorem sub_dotAction_mem_posRootCone_of_dominantIntegral
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R)) (w : P.weylGroup) :
     lam - dotAction P b w lam ∈ posRootCone P b := by
@@ -230,9 +241,10 @@ theorem sub_dotAction_mem_posRootCone_of_dominantIntegral
   have h := sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral hshift w
   rwa [← dotAction_add_weylVector P b w lam, add_sub_add_right_eq_sub] at h
 
-/-- **A dominant integral weight is the only dominant integral weight in its dot orbit**: if both
-`λ` and `w ⬝ λ` take natural values on every simple coroot, then `w ⬝ λ = λ`, because each lies
-below the other in the pointed positive root cone. -/
+/-- *A dominant integral weight is the only dominant integral weight in its dot orbit*: if both
+$`\lambda` and $`w \cdot \lambda` take natural values on every simple coroot, then
+$`w \cdot \lambda = \lambda`, because each lies below the other in the pointed positive root cone.
+-/
 theorem dotAction_eq_self_of_dominantIntegral {w : P.weylGroup}
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R))
     (hwlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i (dotAction P b w lam) = (n : R)) :
@@ -245,8 +257,9 @@ theorem dotAction_eq_self_of_dominantIntegral {w : P.weylGroup}
 
 variable [P.flip.IsReduced]
 
-/-- **The dot action is free at a dominant integral weight**: no two Weyl-group elements carry `λ`
-to the same place, because the `ρ`-shift `λ + ρ` is strictly dominant integral. -/
+/-- *The dot action is free at a dominant integral weight*: no two Weyl-group elements carry
+$`\lambda` to the same place, because the $`\rho`-shift $`\lambda + \rho` is strictly dominant
+integral. -/
 theorem dotAction_injective_of_dominantIntegral
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R)) :
     Function.Injective fun w : P.weylGroup ↦ dotAction P b w lam := by
@@ -263,10 +276,12 @@ theorem dotAction_injective_of_dominantIntegral
   rw [inv_mul_eq_one] at hone
   exact hone.symm
 
-/-- **The coroot of an inversion on a dot translate.** Let `λ` be dominant integral, and let `β`
-be a positive root that `v⁻¹` makes negative. Then the coroot of `β` takes a natural value on
-`(s_β v) ⬝ λ + ρ = s_β v (λ + ρ)`: that value is `-⟨λ + ρ, (v⁻¹ β)^∨⟩`, and the coroot of the
-positive root `-v⁻¹ β` takes a value in `1 + ℕ` on the strictly dominant weight `λ + ρ`. -/
+/-- *The coroot of an inversion on a dot translate.* Let $`\lambda` be dominant integral, and let
+{lean}`β` be a positive root that $`v^{-1}` makes negative. Then the coroot of {lean}`β` takes a
+natural value on $`(s_\beta v) \cdot \lambda + \rho = s_\beta v (\lambda + \rho)`: that value is
+$`-\langle \lambda + \rho, (v^{-1} \beta)^\vee \rangle`, and the coroot of the positive root
+$`-v^{-1} \beta` takes a value in $`1 + \mathbb{N}` on the strictly dominant weight
+$`\lambda + \rho`. -/
 theorem exists_coroot'_dotAction_add_weylVector_eq_of_dominantIntegral
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R)) {β : ι} {v : P.weylGroup}
     (hv : β ∈ inversions P b v⁻¹) :
@@ -301,8 +316,8 @@ section Numerator
 
 variable [Invertible (2 : R)] [Fintype P.weylGroup]
 
-/-- **The Weyl numerator of a dominant integral weight is supported in `λ - Q⁺`**: it is supported
-on the dot orbit of `λ`, which lies below `λ`. -/
+/-- *The Weyl numerator of a dominant integral weight is supported in $`\lambda - Q^+`*: it is
+supported on the dot orbit of $`\lambda`, which lies below $`\lambda`. -/
 theorem sub_mem_posRootCone_of_coeff_weylNumerator_ne_zero
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R))
     (hx : (weylNumerator P b lam).coeff x ≠ 0) : lam - x ∈ posRootCone P b := by
@@ -311,9 +326,10 @@ theorem sub_mem_posRootCone_of_coeff_weylNumerator_ne_zero
   rw [← h]
   exact sub_dotAction_mem_posRootCone_of_dominantIntegral hlam w
 
-/-- **The Weyl numerator of a dominant integral weight vanishes at every other dominant integral
-weight.** A weight of the dot orbit of `λ` lies below `λ`, and if it is itself dominant integral
-then `λ` lies below it too, so the two agree because the positive root cone is pointed. -/
+/-- *The Weyl numerator of a dominant integral weight vanishes at every other dominant integral
+weight.* A weight of the dot orbit of $`\lambda` lies below $`\lambda`, and if it is itself dominant
+integral then $`\lambda` lies below it too, so the two agree because the positive root cone is
+pointed. -/
 theorem coeff_weylNumerator_eq_zero_of_dominantIntegral_of_ne
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R))
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = (n : R)) (hne : x ≠ lam) :
@@ -324,8 +340,8 @@ theorem coeff_weylNumerator_eq_zero_of_dominantIntegral_of_ne
 
 variable [P.flip.IsReduced]
 
-/-- **The Weyl numerator of a dominant integral weight has coefficient `1` there**: the dot orbit
-is free, so the term of the identity sits alone at `λ`. -/
+/-- *The Weyl numerator of a dominant integral weight has coefficient $`1` there*: the dot orbit
+is free, so the term of the identity sits alone at $`\lambda`. -/
 theorem coeff_weylNumerator_self_of_dominantIntegral
     (hlam : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i lam = (n : R)) :
     (weylNumerator P b lam).coeff lam = 1 := by

@@ -13,35 +13,41 @@ import TauCeti.LinearAlgebra.RootSystem.Flip
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Basic
 import TauCeti.LinearAlgebra.RootSystem.IsValuedIn
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on simply laced root systems
 
 In a simply laced root pairing, the Cartan matrix of a base is symmetric, every root and its coroot
 share the same integer coordinates in the base, the Cartan pairing is symmetric on all roots, and
-two roots whose sum is a root have Cartan integer `-1`. When the roots span, sending each simple
-root `αᵢ` to `αᵢ^∨` defines a Weyl- and automorphism-invariant symmetric bilinear form
-`RootPairing.Base.simplyLacedForm` in which every root has squared length `2`; over a linearly
-ordered field this form is positive definite.
+two roots whose sum is a root have Cartan integer $`-1`. When the roots span, sending each simple
+root $`\alpha_i` to $`\alpha_i^\vee` defines a Weyl- and automorphism-invariant symmetric bilinear
+form {forward}`RootPairing.Base.simplyLacedForm` in which every root has squared length $`2`; over a
+linearly ordered field this form is positive definite.
 
 In a simply laced irreducible root system all roots have the same length for every invariant form.
 
 ## Main definitions and results
 
-* `RootPairing.Base.simplyLacedForm`: the norm-two invariant symmetric bilinear form on a simply
-  laced root system, with `simplyLacedForm_apply_root`, `simplyLacedForm_apply_root_self`,
-  `simplyLacedForm_weightMap`, and `posDef_simplyLacedForm`.
-* `RootPairing.InvariantForm.apply_root_root_eq_of_isSimplyLaced`: in a simply laced irreducible
-  root system all roots have the same length.
-* `RootPairing.Base.cartanMatrix_isSymm_of_isSimplyLaced`,
-  `RootPairing.Base.exists_root_and_coroot_eq_sum_int_of_isSimplyLaced`,
-  `RootPairing.Base.pairingIn_comm_of_isSimplyLaced`,
-  `RootPairing.Base.pairing_comm_of_isSimplyLaced`, and
-  `RootPairing.Base.pairingIn_eq_neg_one_of_isSimplyLaced`.
+* {forward}`RootPairing.Base.simplyLacedForm`: the norm-two invariant symmetric bilinear form on a
+  simply laced root system, with
+  {forward (full := RootPairing.Base.simplyLacedForm_apply_root)}`simplyLacedForm_apply_root`,
+  {forward (full := RootPairing.Base.simplyLacedForm_apply_root_self)}`simplyLacedForm_apply_root_self`,
+  {forward (full := RootPairing.Base.simplyLacedForm_weightMap)}`simplyLacedForm_weightMap`, and
+  {forward (full := RootPairing.Base.posDef_simplyLacedForm)}`posDef_simplyLacedForm`.
+* {forward}`RootPairing.InvariantForm.apply_root_root_eq_of_isSimplyLaced`: in a simply laced
+  irreducible root system all roots have the same length.
+* {forward}`RootPairing.Base.cartanMatrix_isSymm_of_isSimplyLaced`,
+  {forward}`RootPairing.Base.exists_root_and_coroot_eq_sum_int_of_isSimplyLaced`,
+  {forward}`RootPairing.Base.pairingIn_comm_of_isSimplyLaced`,
+  {forward}`RootPairing.Base.pairing_comm_of_isSimplyLaced`, and
+  {forward}`RootPairing.Base.pairingIn_eq_neg_one_of_isSimplyLaced`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1, no. 4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1, no. 4.
 -/
 
 public section
@@ -53,9 +59,9 @@ section CommRing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {P : RootPairing ι R M N}
 
-/-- **In a simply laced irreducible root system all roots have the same length** for every invariant
-form. Irreducibility is needed: a system of type `A₁ × A₁` has invariant forms giving its two
-components different lengths. -/
+/-- *In a simply laced irreducible root system all roots have the same length* for every invariant
+form. Irreducibility is needed: a system of type $`A_1 \times A_1` has invariant forms giving its
+two components different lengths. -/
 theorem InvariantForm.apply_root_root_eq_of_isSimplyLaced [CharZero R] [IsDomain R] [Finite ι]
     [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible] (B : P.InvariantForm) (b : P.Base)
     (hsl : b.cartanMatrix.IsSimplyLaced) (i j : ι) :
@@ -93,7 +99,7 @@ section Symmetry
 
 variable [CharZero R] [IsDomain R] [P.IsCrystallographic]
 
-/-- **A simply laced Cartan matrix of a root-pairing base is symmetric.** -/
+/-- *A simply laced Cartan matrix of a root-pairing base is symmetric.* -/
 theorem cartanMatrix_isSymm_of_isSimplyLaced (b : P.Base) (hsl : b.cartanMatrix.IsSimplyLaced) :
     b.cartanMatrix.IsSymm := by
   ext i j; simp only [Matrix.transpose_apply]
@@ -106,8 +112,8 @@ theorem cartanMatrix_isSymm_of_isSimplyLaced (b : P.Base) (hsl : b.cartanMatrix.
 
 variable [Finite ι] [P.IsReduced] (b : P.Base)
 
-/-- **In a simply laced root pairing, each root and its coroot expand with the same integer
-coefficients in the simple roots and simple coroots.** -/
+/-- *In a simply laced root pairing, each root and its coroot expand with the same integer
+coefficients in the simple roots and simple coroots.* -/
 theorem exists_root_and_coroot_eq_sum_int_of_isSimplyLaced
     (hsl : b.cartanMatrix.IsSimplyLaced) (i : ι) :
     ∃ f : ι → ℤ, P.root i = ∑ k ∈ b.support, f k • P.root k ∧
@@ -138,7 +144,7 @@ theorem exists_root_and_coroot_eq_sum_int_of_isSimplyLaced
       simp_rw [sub_smul, Finset.sum_sub_distrib, ite_smul, zero_smul, Finset.sum_ite_eq', hj,
         ite_true]
 
-/-- **The integer Cartan pairing of a simply laced root pairing is symmetric on all roots.** -/
+/-- *The integer Cartan pairing of a simply laced root pairing is symmetric on all roots.* -/
 theorem pairingIn_comm_of_isSimplyLaced (hsl : b.cartanMatrix.IsSimplyLaced) (i j : ι) :
     P.pairingIn ℤ i j = P.pairingIn ℤ j i := by
   have hexp (r s : ι) {u v : ι → ℤ} (hu : P.root r = ∑ k ∈ b.support, u k • P.root k)
@@ -158,13 +164,13 @@ theorem pairingIn_comm_of_isSimplyLaced (hsl : b.cartanMatrix.IsSimplyLaced) (i 
     simpa [cartanMatrix, cartanMatrixIn_def] using congr_fun₂ hsym.eq ⟨l, hl⟩ ⟨k, hk⟩
   rw [hkl]; ring
 
-/-- **The Cartan pairing of a simply laced root pairing is symmetric on all roots.** -/
+/-- *The Cartan pairing of a simply laced root pairing is symmetric on all roots.* -/
 theorem pairing_comm_of_isSimplyLaced (hsl : b.cartanMatrix.IsSimplyLaced) (i j : ι) :
     P.pairing i j = P.pairing j i := by
   rw [← P.algebraMap_pairingIn ℤ, ← P.algebraMap_pairingIn ℤ j i,
     b.pairingIn_comm_of_isSimplyLaced hsl]
 
-/-- **In a simply laced root pairing, two roots whose sum is a root have Cartan integer `-1`.** -/
+/-- *In a simply laced root pairing, two roots whose sum is a root have Cartan integer $`-1`.* -/
 theorem pairingIn_eq_neg_one_of_isSimplyLaced (hsl : b.cartanMatrix.IsSimplyLaced) {i k m : ι}
     (hm : P.root m = P.root i + P.root k) : P.pairingIn ℤ i k = -1 := by
   have happ (r : ι) : P.pairingIn ℤ m r = P.pairingIn ℤ i r + P.pairingIn ℤ k r :=
@@ -193,8 +199,10 @@ private theorem constr_coroot'_apply_root (hsl : b.cartanMatrix.IsSimplyLaced) (
   rw [map_zsmul, LinearMap.smul_apply, (b.toWeightBasis_apply ⟨k, hk⟩).symm,
     Module.Basis.constr_basis]
 
-/-- **The norm-two invariant form of a simply laced root system**, sending each simple root `αᵢ` of
-`b` to `αᵢ^∨` so that `B(x, αᵣ) = ⟨x, αᵣ^∨⟩` and `B(αᵣ, αᵣ) = 2`. -/
+/-- *The norm-two invariant form of a simply laced root system*, sending each simple root
+$`\alpha_i` of {lean}`b` to $`\alpha_i^\vee` so that
+$`B(x, \alpha_r) = \langle x, \alpha_r^\vee \rangle` and $`B(\alpha_r, \alpha_r) = 2`.
+-/
 noncomputable def simplyLacedForm (hsl : b.cartanMatrix.IsSimplyLaced) : P.InvariantForm :=
   let form : LinearMap.BilinForm R M := b.toWeightBasis.constr R fun k : b.support ↦ P.coroot' k
   have hleft (r : ι) (y : M) : form (P.root r) y = P.coroot' r y :=
@@ -222,7 +230,7 @@ theorem simplyLacedForm_apply_root_self (hsl : b.cartanMatrix.IsSimplyLaced) (r 
     (b.simplyLacedForm hsl).form (P.root r) (P.root r) = 2 := by
   rw [simplyLacedForm_apply_root, root_coroot'_eq_pairing, pairing_same]
 
-/-- Every automorphism of the root pairing preserves `simplyLacedForm`. -/
+/-- Every automorphism of the root pairing preserves {name}`simplyLacedForm`. -/
 @[simp] theorem simplyLacedForm_weightMap (hsl : b.cartanMatrix.IsSimplyLaced) (g : P.Aut)
     (x y : M) : (b.simplyLacedForm hsl).form (g.weightMap x) (g.weightMap y) =
       (b.simplyLacedForm hsl).form x y := by
@@ -244,7 +252,7 @@ variable {ι K M N : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   {P : RootPairing ι K M N} [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem]
 
-/-- **Over a linearly ordered field, `simplyLacedForm` is positive definite.** -/
+/-- *Over a linearly ordered field, {name}`simplyLacedForm` is positive definite.* -/
 theorem posDef_simplyLacedForm (b : P.Base) (hsl : b.cartanMatrix.IsSimplyLaced) :
     (b.simplyLacedForm hsl).form.toQuadraticMap.PosDef := by
   have := Fintype.ofFinite ι

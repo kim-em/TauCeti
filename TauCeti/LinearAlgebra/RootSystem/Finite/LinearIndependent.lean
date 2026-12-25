@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two linearly independent roots lie in an open half-space
 
-Let `αᵢ` and `αⱼ` be linearly independent roots of a finite root pairing over a linearly ordered
-commutative ring. Their Coxeter weight `⟨αᵢ, αⱼ^∨⟩ ⟨αⱼ, αᵢ^∨⟩` is at most four
-(`RootPairing.coxeterWeightIn_le_four`) and differs from four
-(`RootPairing.coxeterWeight_ne_four_of_linearIndependent`), so the linear functional
+Let $`\alpha_i` and $`\alpha_j` be linearly independent roots of a finite root pairing over a
+linearly ordered commutative ring. Their Coxeter weight
+$`\langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_i^\vee \rangle` is at most four
+({name}`RootPairing.coxeterWeightIn_le_four`) and differs from four
+({name}`RootPairing.coxeterWeight_ne_four_of_linearIndependent`), so the linear functional
 
-  `(2 - ⟨αᵢ, αⱼ^∨⟩) αᵢ^∨ + (2 - ⟨αⱼ, αᵢ^∨⟩) αⱼ^∨`,
+  $`(2 - \langle \alpha_i, \alpha_j^\vee \rangle) \alpha_i^\vee + (2 - \langle \alpha_j, \alpha_i^\vee \rangle) \alpha_j^\vee`,
 
-which takes the value `4 - ⟨αᵢ, αⱼ^∨⟩ ⟨αⱼ, αᵢ^∨⟩` on both roots, is positive on both. No base or
-positive system has to be chosen, and the pairing need be neither crystallographic nor reduced.
+which takes the value
+$`4 - \langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_i^\vee \rangle` on both
+roots, is positive on both. No base or positive system has to be chosen, and the pairing need be
+neither crystallographic nor reduced.
 
 Such a functional is a degree for which both roots are positive, as needed for the uniqueness of
 ordered products of root elements in a Chevalley group
-(`TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj_of_degree`).
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.OrderedProduct")}`TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj_of_degree`).
 
 ## Main results
 
-* `RootPairing.exists_dual_pos_of_linearIndependent`: some linear functional is positive on two
-  given linearly independent roots.
+* {forward}`RootPairing.exists_dual_pos_of_linearIndependent`: some linear functional is positive on
+  two given linearly independent roots.
 -/
 
 public section
@@ -37,11 +43,13 @@ namespace RootPairing
 variable {ι R M N : Type*} [Finite ι] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (P : RootPairing ι R M N) {i j : ι}
 
-/-- **Two linearly independent roots lie in an open half-space.** For linearly independent roots
-`αᵢ` and `αⱼ` of a finite root pairing over a linearly ordered commutative ring, the linear
-functional `(2 - ⟨αᵢ, αⱼ^∨⟩) αᵢ^∨ + (2 - ⟨αⱼ, αᵢ^∨⟩) αⱼ^∨` is positive on both: its value on each
-is `4 - ⟨αᵢ, αⱼ^∨⟩ ⟨αⱼ, αᵢ^∨⟩`, and the Coxeter weight of two linearly independent roots is less
-than four. -/
+/-- *Two linearly independent roots lie in an open half-space.* For linearly independent roots
+$`\alpha_i` and $`\alpha_j` of a finite root pairing over a linearly ordered commutative ring, the
+linear functional
+$`(2 - \langle \alpha_i, \alpha_j^\vee \rangle) \alpha_i^\vee + (2 - \langle \alpha_j, \alpha_i^\vee \rangle) \alpha_j^\vee`
+is positive on both: its value on each is
+$`4 - \langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_i^\vee \rangle`, and the
+Coxeter weight of two linearly independent roots is less than four. -/
 theorem exists_dual_pos_of_linearIndependent (h : LinearIndependent R ![P.root i, P.root j]) :
     ∃ f : Module.Dual R M, 0 < f (P.root i) ∧ 0 < f (P.root j) := by
   have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap

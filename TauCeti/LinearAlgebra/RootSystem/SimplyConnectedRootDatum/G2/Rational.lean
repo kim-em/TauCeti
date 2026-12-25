@@ -7,34 +7,39 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive roots of the rational G₂ system
 
-The positive roots of the rational `G₂` system have the same first-six-entry description as
+The positive roots of the rational $`G_2` system have the same first-six-entry description as
 those of the integral datum. This identifies positive-root indices for constructions using
 the rational system, without importing the Lie-algebra or root-subgroup development.
 
-The native integral positivity results remain in `G2.Positive`, independently of the uniform
-assembly and rational base change. In the same table order, the sums of two positive roots are
-recorded by `TauCeti.DynkinType.index_pair_of_root_add_mem_range_root_g2` and
-`TauCeti.DynkinType.two_nsmul_add_notMem_range_root_g2`; together with
-`TauCeti.DynkinType.root_castAdd_eq_add_g2` from
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly`, these drive the collection
-of positive root subgroups in type `G₂`. The negative roots are the entries `6 + l`, with
-`TauCeti.DynkinType.root_natAdd_g2` recording that entry `6 + l` is the negative of entry `l`. The
-sums of a negative simple root with a positive root are recorded by
-`TauCeti.DynkinType.index_pair_of_root_natAdd_add_mem_range_root_g2`,
-`TauCeti.DynkinType.root_castAdd_eq_natAdd_add_g2` and
-`TauCeti.DynkinType.two_nsmul_natAdd_add_notMem_range_root_g2`; these drive the normalization of
-the positive root subgroups other than a simple one by the negative simple root subgroup.
+The native integral positivity results remain in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Positive`, independently of
+the uniform assembly and rational base change. In the same table order, the sums of two positive
+roots are recorded by {forward}`TauCeti.DynkinType.index_pair_of_root_add_mem_range_root_g2` and
+{forward}`TauCeti.DynkinType.two_nsmul_add_notMem_range_root_g2`; together with
+{name}`TauCeti.DynkinType.root_castAdd_eq_add_g2` from
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly`, these drive the
+collection of positive root subgroups in type $`G_2`. The negative roots are the entries $`6 + l`,
+with {forward}`TauCeti.DynkinType.root_natAdd_g2` recording that entry $`6 + l` is the negative of
+entry $`l`. The sums of a negative simple root with a positive root are recorded by
+{forward}`TauCeti.DynkinType.index_pair_of_root_natAdd_add_mem_range_root_g2`,
+{forward}`TauCeti.DynkinType.root_castAdd_eq_natAdd_add_g2` and
+{forward}`TauCeti.DynkinType.two_nsmul_natAdd_add_notMem_range_root_g2`; these drive the
+normalization of the positive root subgroups other than a simple one by the negative simple root
+subgroup.
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- The positive roots of the rational `G₂` system are the first six entries of the native
+/-- The positive roots of the rational $`G_2` system are the first six entries of the native
 root table, just as for the integral datum. -/
 theorem mem_posRoots_rational_g2_iff (ht : G2.Valid) (k : Fin G2.numRoots) :
     k ∈ posRoots (G2.rationalRootSystem ht) (G2.rationalBase ht) ↔ (k : ℕ) < 6 := by
@@ -69,22 +74,23 @@ theorem castAdd_g2PositiveRootEquiv (ht : G2.Valid)
     Fin.castAdd 6 (g2PositiveRootEquiv ht γ) = γ.val :=
   Fin.ext (g2PositiveRootEquiv_apply_val ht γ)
 
-/-- The positive G₂ root at a table index `k` is the root at index `k` of the full root table. -/
+/-- The positive G₂ root at a table index {lean}`k` is the root at index {lean}`k` of the full root
+table. -/
 @[simp]
 theorem g2PositiveRootEquiv_symm_apply_val (ht : G2.Valid) (k : Fin 6) :
     ((g2PositiveRootEquiv ht).symm k).val = Fin.castAdd 6 k := by
   rw [← castAdd_g2PositiveRootEquiv, Equiv.apply_symm_apply]
 
-/-- **Negative roots of `G₂`.** The root at index `6 + l` of the native root table is the negative
-of the root at index `l`, by `TauCeti.DynkinType.g2Root_addNat`. -/
+/-- *Negative roots of $`G_2`.* The root at index $`6 + l` of the native root table is the negative
+of the root at index {lean}`l`, by {name}`TauCeti.DynkinType.g2Root_addNat`. -/
 theorem root_natAdd_g2 (ht : G2.Valid) (l : Fin 6) :
     (G2.simplyConnectedRootDatum ht).root (Fin.natAdd 6 l) =
       -(G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 l) := by
   rw [simplyConnectedRootDatum_G2, g2SimplyConnectedRootDatum_root, Fin.natAdd_eq_addNat]
   exact g2Root_addNat l
 
-/-- The root at index `6 + l` of the native `G₂` root table and the root at another index `k < 6`
-do not sum to zero. -/
+/-- The root at index $`6 + l` of the native $`G_2` root table and the root at another index
+$`k < 6` do not sum to zero. -/
 theorem root_natAdd_add_root_castAdd_ne_zero_g2 (ht : G2.Valid) {k l : Fin 6} (hkl : k ≠ l) :
     (G2.simplyConnectedRootDatum ht).root (Fin.natAdd 6 l) +
       (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 k) ≠ 0 := fun h =>
@@ -98,8 +104,9 @@ local macro "g2_table" : tactic => `(tactic|
    simp only [g2Root_apply]
    decide))
 
-/-- **Sums of positive roots of `G₂`.** Among the first six entries of the native root table, the
-pairs `i < j` whose roots sum to a root are `(0, 1)`, `(0, 2)`, `(0, 3)`, `(1, 4)` and `(2, 3)`. -/
+/-- *Sums of positive roots of $`G_2`.* Among the first six entries of the native root table, the
+pairs $`i < j` whose roots sum to a root are $`(0, 1)`, $`(0, 2)`, $`(0, 3)`, $`(1, 4)` and
+$`(2, 3)`. -/
 theorem index_pair_of_root_add_mem_range_root_g2 (ht : G2.Valid) : ∀ i j : Fin 6, i < j →
     (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 i) +
       (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 j) ∈
@@ -108,8 +115,8 @@ theorem index_pair_of_root_add_mem_range_root_g2 (ht : G2.Valid) : ∀ i j : Fin
       (i = 1 ∧ j = 4) ∨ (i = 2 ∧ j = 3) := by
   g2_table
 
-/-- **Root strings of length two in `G₂`.** For the pairs `(0, 3)`, `(1, 4)` and `(2, 3)` of the
-native root table, whose roots `a` and `b` sum to a root, neither `2a + b` nor `a + 2b` is a
+/-- *Root strings of length two in $`G_2`.* For the pairs $`(0, 3)`, $`(1, 4)` and $`(2, 3)` of the
+native root table, whose roots $`a` and $`b` sum to a root, neither $`2a + b` nor $`a + 2b` is a
 root. -/
 theorem two_nsmul_add_notMem_range_root_g2 (ht : G2.Valid) (i j : Fin 6)
     (hij : (i = 0 ∧ j = 3) ∨ (i = 1 ∧ j = 4) ∨ (i = 2 ∧ j = 3)) :
@@ -122,10 +129,10 @@ theorem two_nsmul_add_notMem_range_root_g2 (ht : G2.Valid) (i j : Fin 6)
   revert i j
   g2_table
 
-/-- **Sums with the negative simple roots of `G₂`.** For `l < 2`, so that the entry `6 + l` of the
-native root table is the negative of the simple root at index `l`, and `k < 6`, the pairs `(l, k)`
-whose roots at the indices `6 + l` and `k` sum to a root are `(0, 2)`, `(0, 3)`, `(0, 4)`, `(1, 2)`
-and `(1, 5)`. -/
+/-- *Sums with the negative simple roots of $`G_2`.* For $`l < 2`, so that the entry $`6 + l` of the
+native root table is the negative of the simple root at index {lean}`l`, and $`k < 6`, the pairs
+$`(l, k)` whose roots at the indices $`6 + l` and {lean}`k` sum to a root are $`(0, 2)`, $`(0, 3)`,
+$`(0, 4)`, $`(1, 2)` and $`(1, 5)`. -/
 theorem index_pair_of_root_natAdd_add_mem_range_root_g2 (ht : G2.Valid) : ∀ l k : Fin 6, l < 2 →
     (G2.simplyConnectedRootDatum ht).root (Fin.natAdd 6 l) +
       (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 k) ∈
@@ -133,9 +140,9 @@ theorem index_pair_of_root_natAdd_add_mem_range_root_g2 (ht : G2.Valid) : ∀ l 
     (l = 0 ∧ k = 2) ∨ (l = 0 ∧ k = 3) ∨ (l = 0 ∧ k = 4) ∨ (l = 1 ∧ k = 2) ∨ (l = 1 ∧ k = 5) := by
   g2_table
 
-/-- **Additive relations with the negative simple roots of `G₂`.** Writing `rₖ` for the root at
-index `k` of the native root table, so that `r₆ = -r₀` and `r₇ = -r₁`: `r₁ = r₆ + r₂`,
-`r₂ = r₆ + r₃`, `r₃ = r₆ + r₄`, `r₀ = r₇ + r₂` and `r₄ = r₇ + r₅`. -/
+/-- *Additive relations with the negative simple roots of $`G_2`.* Writing $`r_k` for the root at
+index $`k` of the native root table, so that $`r_6 = -r_0` and $`r_7 = -r_1`: $`r_1 = r_6 + r_2`,
+$`r_2 = r_6 + r_3`, $`r_3 = r_6 + r_4`, $`r_0 = r_7 + r_2` and $`r_4 = r_7 + r_5`. -/
 theorem root_castAdd_eq_natAdd_add_g2 (ht : G2.Valid) :
     (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 1) =
         (G2.simplyConnectedRootDatum ht).root (Fin.natAdd 6 (0 : Fin 6)) +
@@ -154,9 +161,9 @@ theorem root_castAdd_eq_natAdd_add_g2 (ht : G2.Valid) :
           (G2.simplyConnectedRootDatum ht).root (Fin.castAdd 6 5) := by
   g2_table
 
-/-- **Root strings of length two through the negative simple roots of `G₂`.** For the pairs
-`(0, 2)` and `(1, 5)`, whose roots `a` at index `6 + l` and `b` at index `k` sum to a root, neither
-`2a + b` nor `a + 2b` is a root. -/
+/-- *Root strings of length two through the negative simple roots of $`G_2`.* For the pairs
+$`(0, 2)` and $`(1, 5)`, whose roots $`a` at index $`6 + l` and $`b` at index {lean}`k` sum to a
+root, neither $`2a + b` nor $`a + 2b` is a root. -/
 theorem two_nsmul_natAdd_add_notMem_range_root_g2 (ht : G2.Valid) (l k : Fin 6)
     (hlk : (l = 0 ∧ k = 2) ∨ (l = 1 ∧ k = 5)) :
     2 • (G2.simplyConnectedRootDatum ht).root (Fin.natAdd 6 l) +

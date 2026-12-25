@@ -9,63 +9,77 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.LinearAlgebra.RootSystem.InvariantForm.RootString
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 import Mathlib.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure constants of the pinned Chevalley system
 
-`TauCeti.DynkinType.chevalleySystem` names a root vector `e_α` of the pinned rational Lie algebra
-`TauCeti.DynkinType.lieAlgebra` for every root number `α : Fin t.numRoots` of
-`TauCeti.DynkinType.simplyConnectedRootDatum`, and these root vectors form a Chevalley system for
-the signed Chevalley involution `ω`. This file records the integers `N_{α,β}` with
+{name}`TauCeti.DynkinType.chevalleySystem` names a root vector $`e_{\alpha}` of the pinned rational
+Lie algebra {name}`TauCeti.DynkinType.lieAlgebra` for every root number $`\alpha` of
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum`, and these root vectors form a Chevalley system
+for the signed Chevalley involution $`\omega`. This file records the integers $`N_{\alpha,\beta}`
+with
 
-```text
+```
 ⁅e_α, e_β⁆ = N_{α,β} e_{α+β}      whenever α + β is a root,
 ```
 
-as the integer-valued function `TauCeti.DynkinType.structureConstant` on pairs of root numbers,
-with the convention `N_{α,β} = 0` when `α + β` is not a root. Chevalley's theorem pins the value up
-to sign: `N_{α,β} = ±(r + 1)`, where `r` is the largest integer with `β - r α` a root, the
-descending root-string coefficient `chainBotCoeff α β` of the pinned datum. The constants are
-skew-symmetric, and compatibility of the root vectors with `ω` gives the Chevalley relation
-`N_{-α,-β} = -N_{α,β}`. Root sums and root strings are read in the integral datum throughout, so
-that the constants can be used in the root numbering without passing through the Lie weights.
+as the integer-valued function {forward}`TauCeti.DynkinType.structureConstant` on pairs of root
+numbers, with the convention $`N_{\alpha,\beta} = 0` when $`\alpha + \beta` is not a root.
+Chevalley's theorem pins the value up to sign: $`N_{\alpha,\beta} = \pm(r + 1)`, where $`r` is the
+largest integer with $`\beta - r \alpha` a root, the descending root-string coefficient
+$`\operatorname{chainBotCoeff}(\alpha, \beta)` of the pinned datum. The constants are
+skew-symmetric, and compatibility of the root vectors with $`\omega` gives the Chevalley relation
+$`N_{-\alpha,-\beta} = -N_{\alpha,\beta}`. Root sums and root strings are read in the integral datum
+throughout, so that the constants can be used in the root numbering without passing through the Lie
+weights.
 
-When `α + β` is neither a root nor zero the bracket `⁅e_α, e_β⁆` vanishes, so together with the
-normalization `⁅e_α, e_{-α}⁆ = h_α` of `TauCeti.DynkinType.lie_chevalleySystem_reflectionPerm_self`
-the structure constants describe every bracket of two root vectors. These integers are the input
-to the Chevalley commutator formula for the root subgroups `x_α(u) = Σₙ uⁿ ρ(e_α)⁽ⁿ⁾`.
+When $`\alpha + \beta` is neither a root nor zero the bracket $`[e_{\alpha}, e_{\beta}]` vanishes,
+so together with the normalization $`[e_{\alpha}, e_{-\alpha}] = h_{\alpha}` of
+{name}`TauCeti.DynkinType.lie_chevalleySystem_reflectionPerm_self` the structure constants describe
+every bracket of two root vectors. These integers are the input to the Chevalley commutator formula
+for the root subgroups $`x_{\alpha}(u) = \Sigma_n u^n \rho(e_{\alpha})^{(n)}`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.structureConstant`: the integer `N_{α,β}`.
+* {forward}`TauCeti.DynkinType.structureConstant`: the integer $`N_{\alpha,\beta}`.
 
 ## Main results
 
-* `TauCeti.DynkinType.lie_chevalleySystem_eq_structureConstant_zsmul` and
-  `TauCeti.DynkinType.eq_structureConstant_iff`: the defining bracket equation and its uniqueness.
-* `TauCeti.DynkinType.structureConstant_eq_natCast_or_eq_neg_natCast`: `N_{α,β} = ±(r + 1)`.
-* `TauCeti.DynkinType.natAbs_structureConstant`: the same statement as `|N_{α,β}| = r + 1`.
-* `TauCeti.DynkinType.chainBotCoeff_add_one_dvd_structureConstant`: `r + 1` divides `N_{α,β}`.
-* `TauCeti.DynkinType.structureConstant_eq_two_or_neg_two_of_pairingIn_eq_zero`:
-  `N_{α,β} = ±2` for orthogonal roots whose sum is a root.
-* `structureConstant_eq_two_or_neg_two_of_root_eq_add_of_root_eq_add_of_chainBotCoeff_eq_zero`:
-  `N_{α,α+β} = ±2` when `α + β` and `2α + β` are roots and the `α`-string starts at `β`.
-* `TauCeti.DynkinType.structureConstant_ne_zero` and `TauCeti.DynkinType.structureConstant_eq_zero`:
-  the constant vanishes exactly when `α + β` is not a root.
-* `TauCeti.DynkinType.structureConstant_skew`: `N_{β,α} = -N_{α,β}`.
-* `TauCeti.DynkinType.structureConstant_reflectionPerm_self_reflectionPerm_self`:
-  `N_{-α,-β} = -N_{α,β}`.
-* `TauCeti.DynkinType.two_dvd_structureConstant_mul_structureConstant`: `N_{α,β} N_{α,α+β}` is
-  even.
-* `TauCeti.DynkinType.lie_chevalleySystem_eq_zero`: `⁅e_α, e_β⁆ = 0` when `α + β` is neither a
-  root nor zero.
-* `TauCeti.DynkinType.lie_chevalleySystem_eq_zero_of_add_eq`: if `γ = α + β` is a root and
-  `α + γ` is not a root, then `⁅e_α, e_γ⁆ = 0`, with no separate nonzero hypothesis.
+* {forward}`TauCeti.DynkinType.lie_chevalleySystem_eq_structureConstant_zsmul` and
+  {forward}`TauCeti.DynkinType.eq_structureConstant_iff`: the defining bracket equation and its
+  uniqueness.
+* {forward}`TauCeti.DynkinType.structureConstant_eq_natCast_or_eq_neg_natCast`:
+  $`N_{\alpha,\beta} = \pm(r + 1)`.
+* {forward}`TauCeti.DynkinType.natAbs_structureConstant`: the same statement as
+  $`|N_{\alpha,\beta}| = r + 1`.
+* {forward}`TauCeti.DynkinType.chainBotCoeff_add_one_dvd_structureConstant`: $`r + 1` divides
+  $`N_{\alpha,\beta}`.
+* {forward}`TauCeti.DynkinType.structureConstant_eq_two_or_neg_two_of_pairingIn_eq_zero`:
+  $`N_{\alpha,\beta} = \pm2` for orthogonal roots whose sum is a root.
+* {forward (full := TauCeti.DynkinType.structureConstant_eq_two_or_neg_two_of_root_eq_add_of_root_eq_add_of_chainBotCoeff_eq_zero)}`structureConstant_eq_two_or_neg_two_of_root_eq_add_of_root_eq_add_of_chainBotCoeff_eq_zero`:
+  $`N_{\alpha,\alpha+\beta} = \pm2` when $`\alpha + \beta` and $`2\alpha + \beta` are roots and the
+  $`\alpha`-string starts at $`\beta`.
+* {forward}`TauCeti.DynkinType.structureConstant_ne_zero` and
+  {forward}`TauCeti.DynkinType.structureConstant_eq_zero`: the constant vanishes exactly when
+  $`\alpha + \beta` is not a root.
+* {forward}`TauCeti.DynkinType.structureConstant_skew`: $`N_{\beta,\alpha} = -N_{\alpha,\beta}`.
+* {forward}`TauCeti.DynkinType.structureConstant_reflectionPerm_self_reflectionPerm_self`:
+  $`N_{-\alpha,-\beta} = -N_{\alpha,\beta}`.
+* {forward}`TauCeti.DynkinType.two_dvd_structureConstant_mul_structureConstant`:
+  $`N_{\alpha,\beta} N_{\alpha,\alpha+\beta}` is even.
+* {forward}`TauCeti.DynkinType.lie_chevalleySystem_eq_zero`: $`[e_{\alpha}, e_{\beta}] = 0` when
+  $`\alpha + \beta` is neither a root nor zero.
+* {forward}`TauCeti.DynkinType.lie_chevalleySystem_eq_zero_of_add_eq`: if $`\gamma = \alpha + \beta`
+  is a root and $`\alpha + \gamma` is not a root, then $`[e_{\alpha}, e_{\gamma}] = 0`, with no
+  separate nonzero hypothesis.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 1, Theorem 1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 1, Theorem 1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
 -/
 
 public section
@@ -78,11 +92,13 @@ noncomputable section
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **The structure constants of the pinned Chevalley system.** For root numbers `α` and `β`, the
-integer `N_{α,β}` with `⁅e_α, e_β⁆ = N_{α,β} e_γ` when root `γ` of the pinned datum is the sum of
-roots `α` and `β`, and `0` when `α + β` is not a root. Here `e` is
-`TauCeti.DynkinType.chevalleySystem`. When `α + β` is a root, the value is `±(r + 1)` for
-`r = chainBotCoeff α β`, by `TauCeti.DynkinType.structureConstant_eq_natCast_or_eq_neg_natCast`. -/
+/-- *The structure constants of the pinned Chevalley system.* For root numbers {lean}`α` and
+{lean}`β`, the integer $`N_{\alpha,\beta}` with
+$`[e_{\alpha}, e_{\beta}] = N_{\alpha,\beta} e_{\gamma}` when root $`\gamma` of the pinned datum is
+the sum of roots {lean}`α` and {lean}`β`, and $`0` when $`\alpha + \beta` is not a root. Here $`e`
+is {name}`TauCeti.DynkinType.chevalleySystem`. When $`\alpha + \beta` is a root, the value is
+$`\pm(r + 1)` for $`r = \operatorname{chainBotCoeff}(\alpha, \beta)`, by
+{forward}`TauCeti.DynkinType.structureConstant_eq_natCast_or_eq_neg_natCast`. -/
 def structureConstant (α β : Fin t.numRoots) : ℤ :=
   if h : ∃ γ, (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β then
@@ -93,8 +109,8 @@ def structureConstant (α β : Fin t.numRoots) : ℤ :=
 
 variable {t ht}
 
-/-- At a genuine root sum `γ = α + β`, the structure constant is the integer structure constant
-of the weight-indexed Chevalley system at the three enumerated roots. -/
+/-- At a genuine root sum $`\gamma = \alpha + \beta`, the structure constant is the integer
+structure constant of the weight-indexed Chevalley system at the three enumerated roots. -/
 private theorem structureConstant_eq_intStructureConstant {α β γ : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β) :
@@ -120,8 +136,8 @@ private theorem structureConstant_eq_intStructureConstant {α β γ : Fin t.numR
     _ = _ := key _ hex.choose_spec
       ((t.simplyConnectedRootDatum ht).root.injective (hex.choose_spec.trans h.symm))
 
-/-- **The structure-constant equation.** If root `γ` of the pinned datum is the sum of roots `α`
-and `β`, then `⁅e_α, e_β⁆ = N_{α,β} e_γ`. -/
+/-- *The structure-constant equation.* If root {lean}`γ` of the pinned datum is the sum of roots
+{lean}`α` and {lean}`β`, then $`[e_{\alpha}, e_{\beta}] = N_{\alpha,\beta} e_{\gamma}`. -/
 theorem lie_chevalleySystem_eq_structureConstant_zsmul {α β γ : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β) :
@@ -132,9 +148,9 @@ theorem lie_chevalleySystem_eq_structureConstant_zsmul {α β γ : Fin t.numRoot
     (t.isChevalleySystem_chevalleySystem ht).lie_eq_intStructureConstant_zsmul _ _ _
       (LieSubalgebra.isNonZero_coe_root _) (coe_rootEquiv_eq_add_iff.2 h)
 
-/-- **The structure constant is determined by the bracket.** If root `γ` of the pinned datum is the
-sum of roots `α` and `β`, an integer is `N_{α,β}` exactly when it is the coefficient of `e_γ` in
-`⁅e_α, e_β⁆`. -/
+/-- *The structure constant is determined by the bracket.* If root {lean}`γ` of the pinned datum is
+the sum of roots {lean}`α` and {lean}`β`, an integer is $`N_{\alpha,\beta}` exactly when it is the
+coefficient of $`e_{\gamma}` in $`[e_{\alpha}, e_{\beta}]`. -/
 theorem eq_structureConstant_iff {α β γ : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β) (z : ℤ) :
@@ -145,9 +161,9 @@ theorem eq_structureConstant_iff {α β γ : Fin t.numRoots}
     (t.isChevalleySystem_chevalleySystem ht).eq_intStructureConstant_iff _ _ _
       (LieSubalgebra.isNonZero_coe_root _) (coe_rootEquiv_eq_add_iff.2 h) z
 
-/-- **Chevalley's theorem on structure constants.** If `α + β` is a root, then
-`N_{α,β} = ±(r + 1)`, where `r = chainBotCoeff α β` is the largest integer with `β - r α` a root
-of the pinned datum. -/
+/-- *Chevalley's theorem on structure constants.* If $`\alpha + \beta` is a root, then
+$`N_{\alpha,\beta} = \pm(r + 1)`, where $`r = \operatorname{chainBotCoeff}(\alpha, \beta)` is the
+largest integer with $`\beta - r \alpha` a root of the pinned datum. -/
 theorem structureConstant_eq_natCast_or_eq_neg_natCast {α β : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∈
       Set.range (t.simplyConnectedRootDatum ht).root) :
@@ -161,9 +177,11 @@ theorem structureConstant_eq_natCast_or_eq_neg_natCast {α β : Fin t.numRoots}
     _ _ _ (LieSubalgebra.isNonZero_coe_root _) (LieSubalgebra.isNonZero_coe_root _)
     (LieSubalgebra.isNonZero_coe_root _) (coe_rootEquiv_eq_add_iff.2 hγ)
 
-/-- Chevalley's theorem in absolute-value form: if `γ = α + β` is a root, then
-`|N_{α,β}| = r + 1`, where `r = chainBotCoeff α β`. This is the shape of the hypothesis on an
-integer table taken by the local G₂ results such as `RootPairing.natAbs_of_triple_chain`. -/
+/-- Chevalley's theorem in absolute-value form: if $`\gamma = \alpha + \beta` is a root, then
+$`|N_{\alpha,\beta}| = r + 1`, where $`r = \operatorname{chainBotCoeff}(\alpha, \beta)`. This is the
+shape of the hypothesis on an integer table taken by the local G₂ results such as
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Finite.G2.StructureConstants")}`RootPairing.natAbs_of_triple_chain`.
+-/
 theorem natAbs_structureConstant {α β γ : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β) :
@@ -171,8 +189,8 @@ theorem natAbs_structureConstant {α β γ : Fin t.numRoots}
       (t.simplyConnectedRootDatum ht).chainBotCoeff α β + 1 :=
   Int.natAbs_eq_iff.mpr (structureConstant_eq_natCast_or_eq_neg_natCast ⟨γ, h⟩)
 
-/-- If `α + β` and `2α + β` are roots and the `α`-string starts at `β`, then
-`N_{α,α+β} = ±2`. -/
+/-- If $`\alpha + \beta` and $`2\alpha + \beta` are roots and the {lean}`α`-string starts at
+{lean}`β`, then $`N_{\alpha,\alpha+\beta} = \pm2`. -/
 theorem structureConstant_eq_two_or_neg_two_of_root_eq_add_of_root_eq_add_of_chainBotCoeff_eq_zero
     {α β γ δ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -187,7 +205,7 @@ theorem structureConstant_eq_two_or_neg_two_of_root_eq_add_of_root_eq_add_of_cha
     (hγ.trans (add_comm _ _))
   simpa [hnext, hbot] using structureConstant_eq_natCast_or_eq_neg_natCast ⟨δ, hδ⟩
 
-/-- The structure constant vanishes when `α + β` is not a root. -/
+/-- The structure constant vanishes when $`\alpha + \beta` is not a root. -/
 theorem structureConstant_eq_zero {α β : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∉
       Set.range (t.simplyConnectedRootDatum ht).root) :
@@ -196,7 +214,7 @@ theorem structureConstant_eq_zero {α β : Fin t.numRoots}
   exact fun hex => (h hex).elim
 
 /-- The product of consecutive structure constants in a root string is even. Thus the
-coefficient of `e_{2α+β}` in `(ad e_α)² e_β / 2` is an integer. -/
+coefficient of $`e_{2\alpha+\beta}` in $`(ad e_{\alpha})^2 e_{\beta} / 2` is an integer. -/
 theorem two_dvd_structureConstant_mul_structureConstant {α β γ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β) :
@@ -237,7 +255,7 @@ theorem chainBotCoeff_add_one_dvd_structureConstant {α β : Fin t.numRoots} :
   · rw [structureConstant_eq_zero h]
     exact dvd_zero _
 
-/-- **Skew-symmetry of the structure constants**: `N_{β,α} = -N_{α,β}`. -/
+/-- *Skew-symmetry of the structure constants*: $`N_{\beta,\alpha} = -N_{\alpha,\beta}`. -/
 theorem structureConstant_skew (α β : Fin t.numRoots) :
     t.structureConstant ht β α = -t.structureConstant ht α β := by
   by_cases h : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∈
@@ -247,9 +265,9 @@ theorem structureConstant_skew (α β : Fin t.numRoots) :
     rw [← lie_skew, lie_chevalleySystem_eq_structureConstant_zsmul hγ, neg_smul]
   · rw [structureConstant_eq_zero h, structureConstant_eq_zero (by rwa [add_comm]), neg_zero]
 
-/-- **The Chevalley relation**: `N_{-α,-β} = -N_{α,β}`, where the negative of a root number `α` is
-its reflection `reflectionPerm α α` in itself. It holds because the Chevalley involution sends
-`e_α` to `-e_{-α}`. -/
+/-- *The Chevalley relation*: $`N_{-\alpha,-\beta} = -N_{\alpha,\beta}`, where the negative of a
+root number {lean}`α` is its reflection $`\operatorname{reflectionPerm}(\alpha, \alpha)` in itself.
+It holds because the Chevalley involution sends $`e_{\alpha}` to $`-e_{-\alpha}`. -/
 @[simp] theorem structureConstant_reflectionPerm_self_reflectionPerm_self (α β : Fin t.numRoots) :
     t.structureConstant ht ((t.simplyConnectedRootDatum ht).reflectionPerm α α)
         ((t.simplyConnectedRootDatum ht).reflectionPerm β β) =
@@ -289,8 +307,8 @@ theorem structureConstant_eq_two_or_neg_two_of_pairingIn_eq_zero {α β : Fin t.
     (t.simplyConnectedRootDatum ht) hsum horth).1
   simpa [hbot] using structureConstant_eq_natCast_or_eq_neg_natCast hsum
 
-/-- **Brackets at non-roots vanish.** If `α + β` is neither a root of the pinned datum nor zero,
-then `⁅e_α, e_β⁆ = 0`. -/
+/-- *Brackets at non-roots vanish.* If $`\alpha + \beta` is neither a root of the pinned datum nor
+zero, then $`[e_{\alpha}, e_{\beta}] = 0`. -/
 theorem lie_chevalleySystem_eq_zero {α β : Fin t.numRoots}
     (h : (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β ∉
       Set.range (t.simplyConnectedRootDatum ht).root)
@@ -310,8 +328,9 @@ theorem lie_chevalleySystem_eq_zero {α β : Fin t.numRoots}
     (t.isChevalleySystem_chevalleySystem ht).toIsSl2System.lie_eq_zero_of_rootSpace_add_eq_bot
       _ _ hbot
 
-/-- If `γ = α + β` is a root but `α + γ` is not, then `e_α` commutes with `e_γ`.
-Reducedness makes the summands linearly independent, so `α + γ` cannot be zero. -/
+/-- If $`\gamma = \alpha + \beta` is a root but $`\alpha + \gamma` is not, then $`e_{\alpha}`
+commutes with $`e_{\gamma}`. Reducedness makes the summands linearly independent, so
+$`\alpha + \gamma` cannot be zero. -/
 theorem lie_chevalleySystem_eq_zero_of_add_eq {α β γ : Fin t.numRoots}
     (hadd : (t.simplyConnectedRootDatum ht).root γ =
       (t.simplyConnectedRootDatum ht).root α + (t.simplyConnectedRootDatum ht).root β)

@@ -9,41 +9,46 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import TauCeti.LinearAlgebra.Reflection
 import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of Coxeter elements of a Weyl group
 
-Let `b` be a base of a root pairing. A word in the simple reflections of `b` that uses each simple
-reflection at most once spells an element whose fixed vectors are exactly the vectors killed by
-the simple coroots of its letters: if `s_{i₁} ⋯ s_{iₖ} x = x` with distinct `iⱼ`, then
-`⟨x, α_{iⱼ}^∨⟩ = 0` for every `j`. The reason is that `s_{i₁} ⋯ s_{iₖ} x - x` is a combination of
-the simple roots `α_{iⱼ}` in which the coefficient of `α_{i₁}` is `-⟨s_{i₂} ⋯ s_{iₖ} x, α_{i₁}^∨⟩`,
+Let $`b` be a base of a root pairing. A word in the simple reflections of $`b` that uses each simple
+reflection at most once spells an element whose fixed vectors are exactly the vectors killed by the
+simple coroots of its letters: if $`s_{i_1} \cdots s_{i_k} x = x` with distinct $`i_j`, then
+$`\langle x, \alpha_{i_j}^\vee \rangle = 0` for every $`j`. The reason is that
+$`s_{i_1} \cdots s_{i_k} x - x` is a combination of the simple roots $`\alpha_{i_j}` in which the
+coefficient of $`\alpha_{i_1}` is $`-\langle s_{i_2} \cdots s_{i_k} x, \alpha_{i_1}^\vee \rangle`,
 and the simple roots are linearly independent
-(`Module.list_prod_map_preReflection_apply_eq_self_iff`).
+({name}`Module.list_prod_map_preReflection_apply_eq_self_iff`).
 
-A *Coxeter element* is the product of all the simple reflections, each exactly once, in some
+A _Coxeter element_ is the product of all the simple reflections, each exactly once, in some
 order. Its fixed vectors are the vectors killed by every simple coroot, hence by every coroot, and
 these are exactly the vectors fixed by the whole Weyl group. For a root system the coroots separate
-the vectors, so a Coxeter element fixes no nonzero vector: `1` is not an eigenvalue of a Coxeter
+the vectors, so a Coxeter element fixes no nonzero vector: $`1` is not an eigenvalue of a Coxeter
 element on the reflection representation. This holds for every ordering of the simple
 reflections, with no finiteness, crystallographic or reducedness hypothesis. For a finite Weyl
-group, where a Coxeter element has finite order `h` and so its eigenvalues have the form
-`exp (2πi e / h)` with `0 ≤ e < h`, it excludes `e = 0`.
+group, where a Coxeter element has finite order $`h` and so its eigenvalues have the form
+$`\exp(2\pi i e / h)` with $`0 \le e < h`, it excludes $`e = 0`.
 
 ## Main results
 
-* `TauCeti.wordProd_smul_eq_self_iff`: a product of distinct simple reflections fixes `x` exactly
-  when the simple coroots of its letters vanish on `x`.
-* `TauCeti.wordProd_smul_eq_self_iff_forall_coroot'_eq_zero` and
-  `TauCeti.wordProd_smul_eq_self_iff_forall_smul_eq_self`: a Coxeter element fixes `x` exactly when
-  every coroot vanishes on `x`, that is, exactly when the whole Weyl group fixes `x`.
-* `TauCeti.wordProd_smul_eq_self_iff_eq_zero` and `TauCeti.not_hasEigenvalue_one_wordProd`: for a
-  root system, a Coxeter element fixes no nonzero vector, so `1` is not one of its eigenvalues.
+* {forward}`TauCeti.wordProd_smul_eq_self_iff`: a product of distinct simple reflections fixes $`x`
+  exactly when the simple coroots of its letters vanish on $`x`.
+* {forward}`TauCeti.wordProd_smul_eq_self_iff_forall_coroot'_eq_zero` and
+  {forward}`TauCeti.wordProd_smul_eq_self_iff_forall_smul_eq_self`: a Coxeter element fixes $`x`
+  exactly when every coroot vanishes on $`x`, that is, exactly when the whole Weyl group fixes $`x`.
+* {forward}`TauCeti.wordProd_smul_eq_self_iff_eq_zero` and
+  {forward}`TauCeti.not_hasEigenvalue_one_wordProd`: for a root system, a Coxeter element fixes no
+  nonzero vector, so $`1` is not one of its eigenvalues.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, no. 2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, no. 2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   § 3.16.
 -/
 
@@ -60,7 +65,7 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   {P : RootPairing ι R M N} (b : P.Base)
 
 /-- A word in the simple reflections acts on the weight space as the product of the corresponding
-reflections `y ↦ y - ⟨y, αᵢ^∨⟩ • αᵢ`, in the same order. -/
+reflections $`y \mapsto y - \langle y, \alpha_i^\vee \rangle \cdot \alpha_i`, in the same order. -/
 theorem wordProd_smul_eq_list_prod_map_preReflection (l : List b.support) (y : M) :
     wordProd P b l • y =
       (l.map fun i : b.support ↦ Module.preReflection (P.root i) (P.coroot' i)).prod y := by
@@ -71,16 +76,16 @@ theorem wordProd_smul_eq_list_prod_map_preReflection (l : List b.support) (y : M
       reflection_apply, List.map_cons, List.prod_cons, mul_apply_eq_comp,
       Module.preReflection_apply]
 
-/-- **Fixed vectors of a product of distinct simple reflections.** A word in the simple
-reflections of a base, with no letter repeated, spells an element fixing `y` exactly when the
-simple coroots of its letters all vanish on `y`. -/
+/-- *Fixed vectors of a product of distinct simple reflections.* A word in the simple
+reflections of a base, with no letter repeated, spells an element fixing {lean}`y` exactly when the
+simple coroots of its letters all vanish on {lean}`y`. -/
 theorem wordProd_smul_eq_self_iff {l : List b.support} (hl : l.Nodup) {y : M} :
     wordProd P b l • y = y ↔ ∀ i ∈ l, P.coroot' i y = 0 := by
   rw [wordProd_smul_eq_list_prod_map_preReflection]
   exact Module.list_prod_map_preReflection_apply_eq_self_iff b.linearIndepOn_root hl
 
-/-- **Fixed vectors of a Coxeter element.** A product of all the simple reflections of a base, each
-exactly once and in any order, fixes `y` exactly when every coroot vanishes on `y`. -/
+/-- *Fixed vectors of a Coxeter element.* A product of all the simple reflections of a base, each
+exactly once and in any order, fixes {lean}`y` exactly when every coroot vanishes on {lean}`y`. -/
 theorem wordProd_smul_eq_self_iff_forall_coroot'_eq_zero {l : List b.support} (hl : l.Nodup)
     (hl' : ∀ i, i ∈ l) {y : M} :
     wordProd P b l • y = y ↔ ∀ j, P.coroot' j y = 0 := by
@@ -88,25 +93,25 @@ theorem wordProd_smul_eq_self_iff_forall_coroot'_eq_zero {l : List b.support} (h
   exact ⟨fun h ↦ P.coroot'_eq_zero_of_forall_mem_support b fun i hi ↦ h ⟨i, hi⟩ (hl' _),
     fun h i _ ↦ h i⟩
 
-/-- **A Coxeter element has the same fixed vectors as the Weyl group.** A product of all the simple
-reflections of a base, each exactly once and in any order, fixes `y` exactly when every element of
-the Weyl group fixes `y`. -/
+/-- *A Coxeter element has the same fixed vectors as the Weyl group.* A product of all the simple
+reflections of a base, each exactly once and in any order, fixes {lean}`y` exactly when every
+element of the Weyl group fixes {lean}`y`. -/
 theorem wordProd_smul_eq_self_iff_forall_smul_eq_self {l : List b.support} (hl : l.Nodup)
     (hl' : ∀ i, i ∈ l) {y : M} :
     wordProd P b l • y = y ↔ ∀ w : P.weylGroup, w • y = y :=
   ⟨fun h ↦ smul_eq_self_of_forall_coroot'_eq_zero b fun i hi ↦
     (wordProd_smul_eq_self_iff b hl).mp h ⟨i, hi⟩ (hl' _), fun h ↦ h _⟩
 
-/-- **A Coxeter element of a root system fixes no nonzero vector.** For a root system, a product
-of all the simple reflections of a base, each exactly once and in any order, fixes only `0`. -/
+/-- *A Coxeter element of a root system fixes no nonzero vector.* For a root system, a product
+of all the simple reflections of a base, each exactly once and in any order, fixes only $`0`. -/
 theorem wordProd_smul_eq_self_iff_eq_zero [P.IsRootSystem] {l : List b.support} (hl : l.Nodup)
     (hl' : ∀ i, i ∈ l) {y : M} :
     wordProd P b l • y = y ↔ y = 0 := by
   rw [wordProd_smul_eq_self_iff_forall_coroot'_eq_zero b hl hl',
     P.eq_zero_iff_forall_coroot'_eq_zero]
 
-/-- **`1` is not an eigenvalue of a Coxeter element.** For a root system, a product of all the
-simple reflections of a base, each exactly once and in any order, does not have `1` as an
+/-- *$`1` is not an eigenvalue of a Coxeter element.* For a root system, a product of all the
+simple reflections of a base, each exactly once and in any order, does not have $`1` as an
 eigenvalue on the weight space. -/
 theorem not_hasEigenvalue_one_wordProd [P.IsRootSystem] {l : List b.support} (hl : l.Nodup)
     (hl' : ∀ i, i ∈ l) :

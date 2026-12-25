@@ -8,26 +8,27 @@ module
 public import TauCeti.LinearAlgebra.SelmerData.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.ZMod
 
+set_option doc.verso true
+
 /-!
 # Dual local conditions on Selmer data
 
-Given Selmer data `D`, localisation maps on supplied dual global and local modules, and
-local bilinear pairings, `D.dual` imposes the orthogonal complements of the conditions of `D`.
-The pairings may take values in any coefficient module, allowing both ring-valued finite
-pairings and pairings into a divisible torsion module. No global duality theorem is assumed
-or asserted by this construction.
+Given Selmer data $`D`, localisation maps on supplied dual global and local modules, and local
+bilinear pairings, {forward}`SelmerData.dual` of $`D` imposes the orthogonal complements of the
+conditions of $`D`. The pairings may take values in any coefficient module, allowing both
+ring-valued finite pairings and pairings into a divisible torsion module. No global duality theorem
+is assumed or asserted by this construction.
 
-Duality exchanges strict and relaxed conditions when the pairings separate the dual local
-modules. Double duality holds whenever each local condition equals its double orthogonal;
-triple duality holds without assumptions on the pairings. For perfect pairings of finite
-`ℤ/n`-modules, dualising again with the flipped pairings and the original localisation maps
-recovers `D`. Neither primality of `n` nor
-freeness of the local modules is required. These are the algebraic operations needed to
-equip paired cohomology diagrams with dual Selmer conditions.
+Duality exchanges strict and relaxed conditions when the pairings separate the dual local modules.
+Double duality holds whenever each local condition equals its double orthogonal; triple duality
+holds without assumptions on the pairings. For perfect pairings of finite $`\mathbb{Z}/n`-modules,
+dualising again with the flipped pairings and the original localisation maps recovers $`D`. Neither
+primality of $`n` nor freeness of the local modules is required. These are the algebraic operations
+needed to equip paired cohomology diagrams with dual Selmer conditions.
 
 ## References
 
-* B. Mazur and K. Rubin, *Kolyvagin systems*, Mem. Amer. Math. Soc. 168 (2004),
+* B. Mazur and K. Rubin, _Kolyvagin systems_, Mem. Amer. Math. Soc. 168 (2004),
   Definition 2.3.1 and Example 2.3.2.
 -/
 
@@ -48,7 +49,7 @@ variable {R : Type*} [CommSemiring R] {ι : Type*}
   (B : ∀ v, Hloc v →ₗ[R] Hloc' v →ₗ[R] P)
 
 /-- Selmer data on a supplied dual localisation diagram, with conditions the right
-orthogonal complements under the local pairings `B`. The dual global module and its
+orthogonal complements under the local pairings {lean}`B`. The dual global module and its
 localisations are inputs, not the linear dual of the global cohomology module. -/
 def dual : SelmerData R ι H' Hloc' where
   localization := res
@@ -158,7 +159,7 @@ variable {n : ℕ} [NeZero n] {ι : Type*}
   (B : ∀ v, Hloc v →ₗ[ZMod n] Hloc' v →ₗ[ZMod n] ZMod n)
   [∀ v, (B v).IsPerfPair]
 
-/-- Double duality of Selmer data with finite local modules over `ℤ/n`: use the flipped
+/-- Double duality of Selmer data with finite local modules over $`\mathbb{Z}/n`: use the flipped
 local pairings and the original global and localisation diagram on the second step. -/
 @[simp]
 theorem dual_dual_zmod :

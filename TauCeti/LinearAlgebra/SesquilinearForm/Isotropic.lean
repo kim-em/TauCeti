@@ -10,40 +10,48 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.LinearAlgebra.BilinearMap.IntLinear
 import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic submodules of alternating maps with values in a module
 
-A submodule `S` is isotropic for a sesquilinear map `B : M →ₛₗ[I₁] M →ₛₗ[I₂] P` when
-`S ≤ S.orthogonalBilin B`. For an alternating `B` every isotropic submodule lies in a submodule
-`L` equal to its own orthogonal complement: a maximal isotropic submodule containing `S` exists by
-Zorn's lemma, and a vector `v` orthogonal to it can be adjoined, since `B v v = 0` and an
-alternating map is reflexive. Neither finiteness nor nondegeneracy is needed, and the values may
-lie in any module, not only in the ring of scalars. The case of scalar-valued bilinear forms,
-`LinearMap.BilinForm.IsAlt.exists_le_eq_orthogonal`, is derived from it.
+A submodule $`S` is isotropic for a sesquilinear map
+$`B \colon M \to_{\sigma\ell}[I_1] M \to_{\sigma\ell}[I_2] P` when
+$`S \le \operatorname{orthogonalBilin}(S, B)`. For an alternating $`B` every isotropic submodule
+lies in a submodule $`L` equal to its own orthogonal complement: a maximal isotropic submodule
+containing $`S` exists by Zorn's lemma, and a vector $`v` orthogonal to it can be adjoined, since
+$`B(v, v) = 0` and an alternating map is reflexive. Neither finiteness nor nondegeneracy is needed,
+and the values may lie in any module, not only in the ring of scalars. The case of scalar-valued
+bilinear forms,
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Isotropic")}`LinearMap.BilinForm.IsAlt.exists_le_eq_orthogonal`,
+is derived from it.
 
-Read for `ℤ`-modules, this gives the statement for abelian groups: for a biadditive pairing
-`b : A →+ A →+ P` with `b x x = 0` for all `x`, for instance a pairing of a finite abelian group
-into `AddCircle (1 : ℚ)`, every set on which `b` vanishes lies in a subgroup that is its own
-annihilator. An antisymmetric pairing on a group of odd order vanishes on the diagonal, so this
-applies to it.
+Read for $`\mathbb{Z}`-modules, this gives the statement for abelian groups: for a biadditive
+pairing $`b`, an additive map from $`A` to additive maps from $`A` to $`P`, with $`b(x, x) = 0` for
+all $`x`, for instance a pairing of a finite abelian group into
+{name (scope := "Mathlib.Topology.Instances.AddCircle.Defs")}`AddCircle` with period $`1` over
+$`\mathbb{Q}`, that is $`\mathbb{Q}/\mathbb{Z}`, every set on which $`b` vanishes lies in a
+subgroup that is its own annihilator. An antisymmetric pairing on a group of odd order vanishes on
+the diagonal, so this applies to it.
 
 ## Main results
 
-* `LinearMap.IsRefl.sup_span_singleton_le_orthogonalBilin`: for a reflexive map, adjoining an
-  isotropic vector orthogonal to an isotropic submodule keeps it isotropic.
-* `LinearMap.IsAlt.exists_le_eq_orthogonalBilin`: every isotropic submodule of an alternating
-  sesquilinear map lies in a submodule equal to its orthogonal complement.
-* `AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero`: for a biadditive pairing
-  vanishing on the diagonal, every set on which the pairing vanishes lies in a subgroup that is
-  its own annihilator.
-* `AddMonoidHom.apply_self_eq_zero_of_odd_card`: an antisymmetric biadditive pairing on a group of
-  odd order vanishes on the diagonal.
+* {forward}`LinearMap.IsRefl.sup_span_singleton_le_orthogonalBilin`: for a reflexive map, adjoining
+  an isotropic vector orthogonal to an isotropic submodule keeps it isotropic.
+* {forward}`LinearMap.IsAlt.exists_le_eq_orthogonalBilin`: every isotropic submodule of an
+  alternating sesquilinear map lies in a submodule equal to its orthogonal complement.
+* {forward}`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero`: for a biadditive
+  pairing vanishing on the diagonal, every set on which the pairing vanishes lies in a subgroup that
+  is its own annihilator.
+* {forward}`AddMonoidHom.apply_self_eq_zero_of_odd_card`: an antisymmetric biadditive pairing on a
+  group of odd order vanishes on the diagonal.
 
 ## References
 
-* The existence of such subgroups is used, as `New.Variety.exists_lagrangian`, in the folder
-  `grh` of https://github.com/lsernau/grh-lean at commit
+* The existence of such subgroups is used, as the external project's lemma on Lagrangian subgroups,
+  in the folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -73,9 +81,11 @@ namespace LinearMap.IsAlt
 variable {R R₁ M P : Type*} [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M] [Module R₁ M]
   [AddCommMonoid P] [Module R P] {I₁ I₂ : R₁ →+* R} {B : M →ₛₗ[I₁] M →ₛₗ[I₂] P}
 
-/-- **Isotropic submodules lie in self-orthogonal ones.** For an alternating sesquilinear map `B`
-with values in any module, every submodule `S` with `S ≤ S.orthogonalBilin B` lies in a submodule
-`L` with `L = L.orthogonalBilin B`. No finiteness or nondegeneracy is needed. -/
+/-- *Isotropic submodules lie in self-orthogonal ones.* For an alternating sesquilinear map
+{lean}`B` with values in any module, every submodule {lean}`S` with {lean}`S ≤ S.orthogonalBilin B`
+lies in a submodule $`L` with $`L = \operatorname{orthogonalBilin}(L, B)`. No finiteness or
+nondegeneracy is needed.
+-/
 theorem exists_le_eq_orthogonalBilin (hB : B.IsAlt) {S : Submodule R₁ M}
     (hS : S ≤ S.orthogonalBilin B) : ∃ L, S ≤ L ∧ L = L.orthogonalBilin B := by
   -- The supremum of a nonempty chain of isotropic submodules is isotropic, since any two of its
@@ -103,11 +113,13 @@ namespace AddMonoidHom
 
 variable {A P : Type*} [AddCommGroup A] [AddCommGroup P]
 
-/-- **Isotropic sets lie in self-annihilating subgroups.** Let `b` be a biadditive pairing on an
-abelian group `A` with `b x x = 0` for every `x`, for instance a pairing of a finite abelian group
-into `AddCircle (1 : ℚ)`. Every set `s` on which `b` vanishes lies in a subgroup `H` equal to its
-own annihilator: `x ∈ H` exactly when `b y x = 0` for all `y ∈ H`. No finiteness or nondegeneracy
-is needed. -/
+/-- *Isotropic sets lie in self-annihilating subgroups.* Let {lean}`b` be a biadditive pairing on an
+abelian group {lean}`A` with $`b(x, x) = 0` for every $`x`, for instance a pairing of a finite
+abelian group into
+{name (scope := "Mathlib.Topology.Instances.AddCircle.Defs")}`AddCircle` with period $`1` over
+$`\mathbb{Q}`, that is $`\mathbb{Q}/\mathbb{Z}`. Every set {lean}`s` on which {lean}`b` vanishes
+lies in a subgroup $`H` equal to its own annihilator: $`x \in H` exactly when $`b(y, x) = 0` for
+all $`y \in H`. No finiteness or nondegeneracy is needed. -/
 theorem exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero (b : A →+ A →+ P)
     (hb : ∀ x, b x x = 0) {s : Set A} (hs : ∀ x ∈ s, ∀ y ∈ s, b x y = 0) :
     ∃ H : AddSubgroup A, s ⊆ H ∧ ∀ x, x ∈ H ↔ ∀ y ∈ H, b y x = 0 := by
@@ -123,10 +135,10 @@ theorem exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero (b : A →+ A →
   simp [toIntLinearMap₂_apply]
 
 /-- An antisymmetric biadditive pairing on a group of odd order vanishes on the diagonal: writing
-`x = 2 • y`, possible since `2` is prime to the order, the value `b x x = 2 • 2 • b y y` vanishes
-since `2 • b y y = 0`. Together with
-`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` this shows that for such a
-pairing every set on which it vanishes lies in a subgroup that is its own annihilator. -/
+$`x = 2 \cdot y`, possible since $`2` is prime to the order, the value
+$`b x x = 2 \cdot 2 \cdot b y y` vanishes since $`2 \cdot b y y = 0`. Together with
+{name}`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` this shows that for such
+a pairing every set on which it vanishes lies in a subgroup that is its own annihilator. -/
 theorem apply_self_eq_zero_of_odd_card (b : A →+ A →+ P) (hb : ∀ x y, b y x = -b x y)
     (hA : Odd (Nat.card A)) (x : A) : b x x = 0 := by
   obtain ⟨y, rfl⟩ :=

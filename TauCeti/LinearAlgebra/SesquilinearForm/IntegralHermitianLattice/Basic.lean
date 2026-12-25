@@ -9,18 +9,22 @@ public import Mathlib.Algebra.Module.Lattice.Full
 public import Mathlib.Algebra.Star.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import TauCeti.Algebra.Module.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Hermitian lattices
 
-`IntegralHermitianLattice` bundles a `Submodule.IsFullLattice` carrier over a star-stable
-subring on which a Hermitian sesquilinear form takes integral values. The first argument of
-the form is star-semilinear. `IntegralHermitianLattice.map` transports the carrier along an
-isometric linear equivalence. No nondegeneracy of the ambient form is required.
+{forward (full := TauCeti.IntegralHermitianLattice)}`IntegralHermitianLattice` bundles a
+{name}`Submodule.IsFullLattice` carrier over a star-stable subring on which a Hermitian sesquilinear
+form takes integral values. The first argument of the form is star-semilinear.
+{forward (full := TauCeti.IntegralHermitianLattice.map)}`IntegralHermitianLattice.map` transports
+the carrier along an isometric linear equivalence. No nondegeneracy of the ambient form is required.
 
 ## References
 
-* Chao Li and Wei Zhang, *Kudla–Rapoport cycles and derivatives of local densities*, §1.7.
+* Chao Li and Wei Zhang, _Kudla–Rapoport cycles and derivatives of local densities_, §1.7.
 -/
 
 public section
@@ -30,20 +34,21 @@ namespace TauCeti
 variable {K V W U : Type*} [CommRing K] [StarRing K]
   [AddCommGroup V] [Module K V]
 
-/-- A full lattice over a star-stable subring `R` on which the Hermitian form `H` is integral.
-For fixed `R` and `H`, `IntegralHermitianLattice.ext` identifies lattices with equal carriers. -/
+/-- A full lattice over a star-stable subring {lean}`R` on which the Hermitian form {lean}`H` is
+integral. For fixed {lean}`R` and {lean}`H`, {forward}`IntegralHermitianLattice.ext` identifies
+lattices with equal carriers. -/
 @[ext]
 structure IntegralHermitianLattice (R : Subring K) (H : V →ₛₗ[starRingEnd K] V →ₗ[K] K) where
   ofCarrier ::
-  /-- The underlying `R`-submodule of the ambient module. -/
+  /-- The underlying {lean}`R`-submodule of the ambient module. -/
   carrier : Submodule R V
   /-- The carrier is a full lattice for the ambient scalars. -/
   [isFullLattice : carrier.IsFullLattice K]
-  /-- The subring `R` is stable under the involution of `K`. -/
+  /-- The subring {lean}`R` is stable under the involution of {lean}`K`. -/
   star_mem : ∀ ⦃a : K⦄, a ∈ R → star a ∈ R
-  /-- The form `H` is Hermitian. -/
+  /-- The form {lean}`H` is Hermitian. -/
   isSymm : H.IsSymm
-  /-- The form takes values in `R` on pairs of lattice vectors. -/
+  /-- The form takes values in {lean}`R` on pairs of lattice vectors. -/
   integral : ∀ x ∈ carrier, ∀ y ∈ carrier, H x y ∈ R
 
 attribute [instance] IntegralHermitianLattice.isFullLattice
@@ -52,7 +57,7 @@ namespace IntegralHermitianLattice
 
 variable {R : Subring K} {H : V →ₛₗ[starRingEnd K] V →ₗ[K] K}
 
-/-- The lattice built on `M` has carrier `M`. -/
+/-- The lattice built on {lean}`M` has carrier {lean}`M`. -/
 @[simp]
 theorem carrier_ofCarrier {M : Submodule R V} [M.IsFullLattice K]
     (hR : ∀ ⦃a : K⦄, a ∈ R → star a ∈ R) (hH : H.IsSymm)
@@ -61,7 +66,7 @@ theorem carrier_ofCarrier {M : Submodule R V} [M.IsFullLattice K]
 
 variable [AddCommGroup W] [Module K W] {G : W →ₛₗ[starRingEnd K] W →ₗ[K] K}
 
-/-- Transport `L` along a linear equivalence `e` that preserves the ambient forms. -/
+/-- Transport {lean}`L` along a linear equivalence {lean}`e` that preserves the ambient forms. -/
 def map (L : IntegralHermitianLattice R H) (e : V ≃ₗ[K] W)
     (he : ∀ x y, G (e x) (e y) = H x y) : IntegralHermitianLattice R G :=
   haveI := Submodule.IsFullLattice.map L.carrier e
@@ -76,7 +81,7 @@ def map (L : IntegralHermitianLattice R H) (e : V ≃ₗ[K] W)
       have hxy : H x y ∈ R := L.integral x hx y hy
       simpa only [LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap, he] using hxy)
 
-/-- The carrier of the transported lattice is the image of the original carrier under `e`. -/
+/-- The carrier of the transported lattice is the image of the original carrier under {lean}`e`. -/
 @[simp]
 theorem carrier_map (L : IntegralHermitianLattice R H) (e : V ≃ₗ[K] W)
     (he : ∀ x y, G (e x) (e y) = H x y) :

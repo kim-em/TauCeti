@@ -8,21 +8,24 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Length
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
+set_option doc.verso true
+
 /-!
 # Bruhat order on extended affine Weyl groups
 
-The Bruhat order compares `wω` and `vτ` precisely when `ω = τ` and `w ≤ v` in the affine Coxeter
-system. Thus each component is a copy of the affine Bruhat order. Distinct elements of the
-fundamental alcove stabilizer are incomparable. The order for every intermediate lattice is the
-restriction of the extended affine order, compatibly with its own semidirect decomposition.
+The Bruhat order compares $`w\omega` and $`v\tau` precisely when $`\omega = \tau` and $`w \le v` in
+the affine Coxeter system. Thus each component is a copy of the affine Bruhat order. Distinct
+elements of the fundamental alcove stabilizer are incomparable. The order for every intermediate
+lattice is the restriction of the extended affine order, compatibly with its own semidirect
+decomposition.
 
-The partial orders are provided as data, as for `CoxeterSystem.bruhatPartialOrder`: the choice of
-base determines the order.
+The partial orders are provided as data, as for {name}`CoxeterSystem.bruhatPartialOrder`: the choice
+of base determines the order.
 
 ## References
 
-* G. Pappas and M. Rapoport, *Twisted loop groups and their affine flag varieties*, §8.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, §§2.1–2.2.
+* G. Pappas and M. Rapoport, _Twisted loop groups and their affine flag varieties_, §8.
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, §§2.1–2.2.
 -/
 
 public section
@@ -53,7 +56,7 @@ theorem extendedAffineBruhatLE_def (f g : P.extendedAffineWeylGroup) :
           ((P.extendedAffineWeylGroupMulEquiv b).symm g).left :=
   Iff.rfl
 
-/-- The defining comparison `wω ≤ vτ ↔ ω = τ ∧ w ≤ v`. -/
+/-- The defining comparison $`w\omega \le v\tau \iff \omega = \tau \land w \le v`. -/
 @[simp]
 theorem extendedAffineBruhatLE_mulEquiv_iff
     (x y : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
@@ -83,7 +86,8 @@ def extendedAffineBruhatPartialOrder : PartialOrder P.extendedAffineWeylGroup wh
   le_antisymm f g hfg hgf := (P.extendedAffineWeylGroupMulEquiv b).symm.injective
     (SemidirectProduct.ext (hfg.2.antisymm hgf.2) hfg.1)
 
-/-- The order relation of `extendedAffineBruhatPartialOrder` is `ExtendedAffineBruhatLE`. -/
+/-- The order relation of {name}`extendedAffineBruhatPartialOrder` is
+{name}`ExtendedAffineBruhatLE`. -/
 @[simp]
 theorem extendedAffineBruhatPartialOrder_le_iff (f g : P.extendedAffineWeylGroup) :
     @LE.le _ b.extendedAffineBruhatPartialOrder.toLE f g ↔ b.ExtendedAffineBruhatLE f g :=
@@ -156,7 +160,8 @@ theorem latticeAffineBruhatLE_inclusion_affineWeylGroup_iff (u w : P.affineWeylG
   rw [latticeAffineBruhatLE_iff_extendedAffineBruhatLE, inclusion_inclusion_affineWeylGroup,
     inclusion_inclusion_affineWeylGroup, extendedAffineBruhatLE_inclusion_affineWeylGroup_iff]
 
-/-- For every intermediate lattice, `wω ≤ vτ` exactly when `ω = τ` and `w ≤ v`. -/
+/-- For every intermediate lattice, $`w\omega \le v\tau` exactly when $`\omega = \tau` and
+$`w \le v`. -/
 @[simp]
 theorem latticeAffineBruhatLE_mulEquiv_iff
     (x y : P.affineWeylGroup ⋊[(P.affineWeylGroup.normalizerMonoidHom).comp
@@ -179,7 +184,8 @@ def latticeAffineBruhatPartialOrder : PartialOrder (P.latticeAffineWeylGroup Y h
     (Subgroup.inclusion (P.latticeAffineWeylGroup_le_extendedAffineWeylGroup hQ hP))
     (Subgroup.inclusion_injective _)
 
-/-- The order relation of `latticeAffineBruhatPartialOrder` is `LatticeAffineBruhatLE`. -/
+/-- The order relation of {name}`latticeAffineBruhatPartialOrder` is {name}`LatticeAffineBruhatLE`.
+-/
 @[simp]
 theorem latticeAffineBruhatPartialOrder_le_iff (f g : P.latticeAffineWeylGroup Y hQ hP) :
     @LE.le _ (b.latticeAffineBruhatPartialOrder Y hQ hP).toLE f g ↔

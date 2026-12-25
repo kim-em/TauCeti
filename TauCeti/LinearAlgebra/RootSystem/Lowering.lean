@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowering positive roots by simple reflections
@@ -16,17 +19,17 @@ and strictly decreasing its height relative to a root-pairing base.
 
 ## Main results
 
-* `RootPairing.Base.IsPos.exists_mem_support_height_reflectionPerm_lt` gives the positive-root
-  lowering step for a nonsimple positive root.
+* {forward}`RootPairing.Base.IsPos.exists_mem_support_height_reflectionPerm_lt` gives the
+  positive-root lowering step for a nonsimple positive root.
 
 ## References
 
-The argument follows Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6.
+The argument follows Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6.
 
 Mathlib already carries out this lowering step inside the proof of
-`RootPairing.Base.IsPos.induction_on_reflect`, where it is packaged as a strong induction
+{name}`RootPairing.Base.IsPos.induction_on_reflect`, where it is packaged as a strong induction
 principle rather than exposed. The theorem below states it in its own right, using the height
-computation `RootPairing.Base.height_reflectionPerm_lt_iff`.
+computation {name}`RootPairing.Base.height_reflectionPerm_lt_iff`.
 -/
 
 public section

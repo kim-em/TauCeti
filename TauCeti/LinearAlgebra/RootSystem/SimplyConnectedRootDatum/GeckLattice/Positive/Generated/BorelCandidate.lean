@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Generated.Solvable
 
+set_option doc.verso true
+
 /-!
 # A Borel candidate inside the generated Geck group
 
@@ -23,11 +25,11 @@ faithful on the simply connected form for these subgroup statements.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a.
 * The quotient transport follows
-  `TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.BorelCandidate`.
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.BorelCandidate`.
 -/
 
 public section

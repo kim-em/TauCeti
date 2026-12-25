@@ -8,104 +8,112 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Steinberg
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.GraphAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph-twisted Frobenius of the pinned Geck carrier
 
-For a valid Dynkin type `t` and a symmetry `σ` of its Bourbaki-numbered Dynkin diagram, the points
-of `TauCeti.DynkinType.geckGroupScheme` over a value ring of exponential characteristic `p` carry
-two commuting endomorphisms: the `q`-power Frobenius `TauCeti.DynkinType.geckFrobenius`, with
-`q = p ^ k`, and the graph automorphism `TauCeti.DynkinType.geckGraphAutPoints`. This file records
-that they commute and composes them.
+For a valid Dynkin type $`t` and a symmetry $`\sigma` of its Bourbaki-numbered Dynkin diagram, the
+points of {name}`TauCeti.DynkinType.geckGroupScheme` over a value ring of exponential characteristic
+$`p` carry two commuting endomorphisms: the $`q`-power Frobenius
+{name}`TauCeti.DynkinType.geckFrobenius`, with $`q = p^k`, and the graph automorphism
+{name}`TauCeti.DynkinType.geckGraphAutPoints`. This file records that they commute and composes
+them.
 
-The composite `TauCeti.DynkinType.geckTwistedFrobenius` acts on the pinned generating families by
+The composite {forward}`TauCeti.DynkinType.geckTwistedFrobenius` acts on the pinned generating
+families by
 
-```text
+```
 F (xᵢ(u)) = x_{σ i}(u ^ q),        F (t(s)) = t(s ^ q ∘ σ⁻¹),
 ```
 
-with `i` ranging over the numbered raising and lowering generators. The first equation is the
+with $`i` ranging over the numbered raising and lowering generators. The first equation is the
 defining relation of a graph-twisted Steinberg endomorphism on the simple root subgroups: the
-parameter is raised to the `q`-th power and the numbering is permuted by the diagram symmetry,
+parameter is raised to the $`q`-th power and the numbering is permuted by the diagram symmetry,
 with no sign or scaling attached, which is what a pinning normalizes away.
 
 Commutation is a special case of naturality: the Frobenius endomorphism is the map on points
 induced by the iterated Frobenius of the value ring, and the graph automorphism is natural in that
-ring because it is conjugation by a permutation matrix whose entries are `0` and `1`, and which is
+ring because it is conjugation by a permutation matrix whose entries are $`0` and $`1`, and which is
 therefore fixed entrywise by any ring map. So the commutation is
-`TauCeti.DynkinType.map_comp_geckGraphAutPoints`, read at the iterated Frobenius.
+{name}`TauCeti.DynkinType.map_comp_geckGraphAutPoints`, read at the iterated Frobenius.
 
-Because the two factors commute, the powers of the composite separate: the `m`-th power is
-`γ ^ m ∘ Frob_(q ^ m)`, so a symmetry of order dividing `m` makes it the plain `q ^ m`-power
-Frobenius, the Frobenius at exponent `k * m`. Reading that on fixed subgroups gives the containment
+Because the two factors commute, the powers of the composite separate: the $`m`-th power is
+$`\gamma^m \circ \operatorname{Frob}_{q^m}`, so a symmetry of order dividing $`m` makes it the plain
+$`q^m`-power Frobenius, the Frobenius at exponent $`k \cdot m`. Reading that on fixed subgroups
+gives the containment
 
-```text
+```
 G(A)^(γ ∘ Frob_q) ≤ G(A)^(Frob_(q ^ m)) = G(frobeniusFixedSubring A p (k * m)),
 ```
 
-over any value ring `A` of exponential characteristic `p` and any `m` annihilating the symmetry.
-At the permitted value `m = 0` the iterate is the identity and its fixed subring is all of `A`, so
-the containment is vacuous; for `p` prime, `0 < k`, `0 < m` and `A` an algebraic closure of
-`ZMod p`, the subring is the field of `q ^ m` elements, the right-hand side reads `G(𝔽_(q ^ m))`,
-and the containment is the carrier-level form of the classical statement that a graph-twisted group
-of Lie type sits inside the untwisted group over the degree-`m` extension of its field of
-definition, with `m = 2` for `²Aₙ`, `²Dₙ` and `²E₆` and `m = 3` for `³D₄`.
-The reverse containment is false: the twisted fixed points are not in general fixed by
-either factor, and only the easy half, that a point fixed by both factors is fixed by the
-composite, holds.
+over any value ring $`A` of exponential characteristic $`p` and any $`m` annihilating the symmetry.
+At the permitted value $`m = 0` the iterate is the identity and its fixed subring is all of $`A`, so
+the containment is vacuous; for $`p` prime, $`0 < k`, $`0 < m` and $`A` an algebraic closure of
+{forward_lean}`ZMod p`, the subring is the field of $`q^m` elements, the right-hand side reads
+$`G(\mathbb{F}_{q^m})`, and the containment is the carrier-level form of the classical statement
+that a graph-twisted group of Lie type sits inside the untwisted group over the degree-$`m`
+extension of its field of definition, with $`m = 2` for $`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6` and
+$`m = 3` for $`{}^3D_4`. The reverse containment is false: the twisted fixed points are not in
+general fixed by either factor, and only the easy half, that a point fixed by both factors is fixed
+by the composite, holds.
 
-Two limitations carry over from the two factors. This is the twisted Frobenius of the *carrier*, not
+Two limitations carry over from the two factors. This is the twisted Frobenius of the _carrier_, not
 of the elementary subgroup its root subgroups generate, and the Geck weights span the root lattice
 rather than, in general, the full character lattice, so this carrier is not in general the simply
 connected one a finite group of Lie type is built from. Nothing below asserts that any subgroup
 appearing here is finite, is simple, or is a named finite group.
 
 The composite is the specialization of
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralSteinberg` to the Geck lattice data. Its matrix,
-root, torus and power laws below are derived from that whole-point API. In contrast,
-`TauCeti.UniversalEnvelopingAlgebra.kostantElementarySteinberg` acts only on the subgroup generated
-by the Kostant root subgroups; transporting its results to all carrier points would need the
-missing generation theorem. The fixed-subgroup consequences reuse the group-level input
-`TauCeti.fixedSubgroup_le_fixedSubgroup_pow` and
-`TauCeti.fixedSubgroup_inf_fixedSubgroup_le_fixedSubgroup_comp`.
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralSteinberg` to the Geck lattice data. Its
+matrix, root, torus and power laws below are derived from that whole-point API. In contrast,
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Steinberg")}`TauCeti.UniversalEnvelopingAlgebra.kostantElementarySteinberg`
+acts only on the subgroup generated by the Kostant root subgroups; transporting its results to all
+carrier points would need the missing generation theorem. The fixed-subgroup consequences reuse the
+group-level input {name}`TauCeti.fixedSubgroup_le_fixedSubgroup_pow` and
+{name}`TauCeti.fixedSubgroup_inf_fixedSubgroup_le_fixedSubgroup_comp`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.geckTwistedFrobenius`: the graph-twisted `p ^ k`-power Frobenius on the
-  points of the pinned Geck carrier.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius`: the graph-twisted $`p^k`-power Frobenius on
+  the points of the pinned Geck carrier.
 
 ## Main results
 
-* `TauCeti.DynkinType.geckGraphAutPoints_comp_geckFrobenius`: the graph automorphism commutes with
-  the Frobenius.
-* `TauCeti.DynkinType.geckTwistedFrobenius_eq_kostantToralSteinberg`: the composite specializes
-  the generic whole-point toral-closure construction.
-* `TauCeti.DynkinType.geckTwistedFrobenius_eq_geckFrobenius_comp`: the twisted Frobenius is that
-  composite in either order.
-* `TauCeti.DynkinType.coe_geckTwistedFrobenius`: the twisted Frobenius conjugates the entrywise
-  Frobenius by the pinned symmetry matrix.
-* `TauCeti.DynkinType.geckTwistedFrobenius_geckRootSubgroupMatrix`: the defining equation on the
-  pinned numbered root subgroups.
-* `TauCeti.DynkinType.geckTwistedFrobenius_geckWeightTorusPoints` and
-  `TauCeti.DynkinType.geckTwistedFrobenius_geckTorusMatrix`: the equation on the pinned weight
-  torus, on the represented torus homomorphism and on the matrix that homomorphism produces.
-* `TauCeti.DynkinType.geckFrobenius_pow` and `TauCeti.DynkinType.geckTwistedFrobenius_pow`: the
-  powers of the two endomorphisms, the second separating into `γ ^ m ∘ Frob_(q ^ m)`.
-* `TauCeti.DynkinType.geckTwistedFrobenius_pow_eq_geckFrobenius`: a symmetry of order dividing `m`
-  makes the `m`-th power the plain Frobenius `Frob_(q ^ m)`, the order relation a graph-twisted
-  Steinberg map is required to satisfy, read at the group layer.
-* `TauCeti.DynkinType.geckTwistedFrobenius_eq_self_iff`: a point is fixed exactly when its
+* {forward}`TauCeti.DynkinType.geckGraphAutPoints_comp_geckFrobenius`: the graph automorphism
+  commutes with the Frobenius.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius_eq_kostantToralSteinberg`: the composite
+  specializes the generic whole-point toral-closure construction.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius_eq_geckFrobenius_comp`: the twisted Frobenius is
+  that composite in either order.
+* {forward}`TauCeti.DynkinType.coe_geckTwistedFrobenius`: the twisted Frobenius conjugates the
+  entrywise Frobenius by the pinned symmetry matrix.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius_geckRootSubgroupMatrix`: the defining equation
+  on the pinned numbered root subgroups.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius_geckWeightTorusPoints` and
+  {forward}`TauCeti.DynkinType.geckTwistedFrobenius_geckTorusMatrix`: the equation on the pinned
+  weight torus, on the represented torus homomorphism and on the matrix that homomorphism produces.
+* {name}`TauCeti.DynkinType.geckFrobenius_pow` and
+  {forward}`TauCeti.DynkinType.geckTwistedFrobenius_pow`: the powers of the two endomorphisms, the
+  second separating into $`\gamma^m \circ \operatorname{Frob}_{q^m}`.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius_pow_eq_geckFrobenius`: a symmetry of order
+  dividing $`m` makes the $`m`-th power the plain Frobenius $`\operatorname{Frob}_{q^m}`, the order
+  relation a graph-twisted Steinberg map is required to satisfy, read at the group layer.
+* {forward}`TauCeti.DynkinType.geckTwistedFrobenius_eq_self_iff`: a point is fixed exactly when its
   entrywise Frobenius image is its conjugate by the pinned symmetry matrix.
-* `TauCeti.DynkinType.map_subtype_fixedSubgroup_geckTwistedFrobenius_le`: the twisted fixed points
-  lie among the points of the same carrier over the Frobenius-fixed subring at exponent `k * m`.
+* {forward}`TauCeti.DynkinType.map_subtype_fixedSubgroup_geckTwistedFrobenius_le`: the twisted fixed
+  points lie among the points of the same carrier over the Frobenius-fixed subring at exponent
+  $`k \cdot m`.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs Amer. Math. Soc. **80** (1968),
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs Amer. Math. Soc. *80* (1968),
   §11.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §§1.15 and
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §§1.15 and
   1.17.
 -/
 
@@ -122,8 +130,8 @@ noncomputable section
 variable {t : DynkinType} (ht : t.Valid) {sigma : Equiv.Perm (Fin t.rank)}
 variable (hsigma : sigma ∈ t.diagramSymmetry) (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- **The graph automorphism of the points of the pinned Geck carrier commutes with its
-Frobenius endomorphism.** This is the relation the graph-twisted Steinberg maps of a finite group
+/-- *The graph automorphism of the points of the pinned Geck carrier commutes with its
+Frobenius endomorphism.* This is the relation the graph-twisted Steinberg maps of a finite group
 of Lie type are required to satisfy. -/
 theorem geckGraphAutPoints_comp_geckFrobenius :
     (t.geckGraphAutPoints ht hsigma A).toMonoidHom.comp (t.geckFrobenius ht p k A) =
@@ -137,15 +145,16 @@ theorem geckGraphAutPoints_comp_geckFrobenius :
   rw [hF]
   exact (t.map_comp_geckGraphAutPoints ht hsigma (iterateFrobenius A p k)).symm
 
-/-- **The graph-twisted `p ^ k`-power Frobenius on the points of the pinned Geck carrier**, the
+/-- *The graph-twisted $`p^k`-power Frobenius on the points of the pinned Geck carrier*, the
 graph automorphism attached to a diagram symmetry composed with the Frobenius endomorphism. The
 two factors commute, so composing them in the other order gives the same map.
 
 This is the composite on the carrier and nothing more: no finiteness is asserted of it or of the
-fixed subgroup computed below. Its intended application is the twisted branches of a finite group
-of Lie type, where `p` is prime, `0 < k`, `A` is an algebraic closure of `ZMod p` and `σ` is an
-involution or a triality of the diagram; reading it as the Steinberg endomorphism of such a group
-first requires identifying this carrier with the simply connected group, which is not done here. -/
+fixed subgroup computed below. Its intended application is the twisted branches of a finite group of
+Lie type, where {lean}`p` is prime, $`0 < k`, {name}`A` is an algebraic closure of {lean}`ZMod p`
+and $`\sigma` is an involution or a triality of the diagram; reading it as the Steinberg
+endomorphism of such a group first requires identifying this carrier with the simply connected
+group, which is not done here. -/
 def geckTwistedFrobenius : t.geckPoints ht A →* t.geckPoints ht A :=
   (t.geckGraphAutPoints ht hsigma A).toMonoidHom.comp (t.geckFrobenius ht p k A)
 
@@ -194,8 +203,8 @@ theorem coe_geckTwistedFrobenius (g : t.geckPoints ht A) :
   rw [geckTwistedFrobenius_eq_kostantToralSteinberg, coe_kostantToralSteinberg,
     geckGraphAutMatrix_eq_kostantNumberedSymmetryMatrix]
 
-/-- **The twisted Frobenius raises the parameter of a numbered Geck root subgroup to its
-`p ^ k`-th power and renumbers it by the diagram symmetry.** This is the defining equation of a
+/-- *The twisted Frobenius raises the parameter of a numbered Geck root subgroup to its
+$`p^k`-th power and renumbers it by the diagram symmetry.* This is the defining equation of a
 graph-twisted Steinberg map on the pinned simple root subgroups. -/
 @[simp]
 theorem geckTwistedFrobenius_geckRootSubgroupMatrix (i : Fin t.rank ⊕ Fin t.rank)
@@ -211,8 +220,8 @@ theorem geckTwistedFrobenius_geckRootSubgroupMatrix (i : Fin t.rank ⊕ Fin t.ra
   rw [geckTwistedFrobenius_eq_kostantToralSteinberg]
   exact kostantToralSteinberg_kostantRootSubgroupMatrix _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ i u
 
-/-- **The twisted Frobenius raises a point of the represented Geck weight torus to its `p ^ k`-th
-power and relabels its coordinates** by the inverse of the diagram symmetry. -/
+/-- *The twisted Frobenius raises a point of the represented Geck weight torus to its $`p^k`-th
+power and relabels its coordinates* by the inverse of the diagram symmetry. -/
 @[simp]
 theorem geckTwistedFrobenius_geckWeightTorusPoints (s : Fin t.rank → Aˣ) :
     t.geckTwistedFrobenius ht hsigma p k A (t.geckWeightTorusPoints ht A s) =
@@ -221,7 +230,7 @@ theorem geckTwistedFrobenius_geckWeightTorusPoints (s : Fin t.rank → Aˣ) :
     geckGraphAutPoints_geckWeightTorusPoints]
   exact congrArg _ (funext fun j => Pi.pow_apply s (p ^ k) _)
 
-/-- **The twisted Frobenius on the pinned Geck weight torus**, written on the matrix that the
+/-- *The twisted Frobenius on the pinned Geck weight torus*, written on the matrix that the
 represented torus produces. -/
 @[simp]
 theorem geckTwistedFrobenius_geckTorusMatrix (s : Fin t.rank → Aˣ) :
@@ -236,7 +245,7 @@ theorem geckTwistedFrobenius_geckTorusMatrix (s : Fin t.rank → Aˣ) :
 
 /-! ## The degenerate parameters
 
-At `k = 0` the Frobenius factor is the identity and the composite is the graph automorphism, and at
+At $`k = 0` the Frobenius factor is the identity and the composite is the graph automorphism, and at
 the identity symmetry the graph factor is the identity and the composite is the Frobenius. The nine
 untwisted families of the classification list are therefore the second of these cases of the same
 construction rather than a second construction. -/
@@ -265,8 +274,9 @@ private theorem toMonoidHom_pow {G : Type*} [Group G] (f : MulAut G) :
   | 0 => rfl
   | m + 1 => by rw [pow_succ, toMonoidHom_pow f m, pow_succ]; rfl
 
-/-- **The powers of the twisted Frobenius separate into a power of the graph automorphism and a
-Frobenius**: the `m`-th power of `γ ∘ Frob_q` is `γ ^ m ∘ Frob_(q ^ m)`.
+/-- *The powers of the twisted Frobenius separate into a power of the graph automorphism and a
+Frobenius*: the {lean}`m`-th power of $`\gamma \circ \operatorname{Frob}_q` is
+$`\gamma^m \circ \operatorname{Frob}_{q^m}`.
 
 The separation is exactly the commutation of the two factors; without it a power would only be an
 alternating word in them. -/
@@ -281,10 +291,10 @@ theorem geckTwistedFrobenius_pow (m : ℕ) :
   -- in `Monoid.End` is the composition on the right.
   rfl
 
-/-- **A diagram symmetry of order dividing `m` makes the `m`-th power of the twisted Frobenius the
-plain Frobenius `Frob_(q ^ m)`.** This is the order relation a graph-twisted Steinberg map is
-required to satisfy, read at the group layer: `m = 2` for `²Aₙ`, `²Dₙ` and `²E₆`, and `m = 3` for
-`³D₄`. -/
+/-- *A diagram symmetry of order dividing {lean}`m` makes the {lean}`m`-th power of the twisted
+Frobenius the plain Frobenius $`\operatorname{Frob}_{q^m}`.* This is the order relation a
+graph-twisted Steinberg map is required to satisfy, read at the group layer: $`m = 2` for
+$`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6`, and $`m = 3` for $`{}^3D_4`. -/
 -- As above, the `show` selects the composition monoid structure before the power is elaborated.
 theorem geckTwistedFrobenius_pow_eq_geckFrobenius {m : ℕ} (hm : sigma ^ m = 1) :
     (show Monoid.End _ from t.geckTwistedFrobenius ht hsigma p k A) ^ m =
@@ -298,11 +308,11 @@ theorem geckTwistedFrobenius_pow_eq_geckFrobenius {m : ℕ} (hm : sigma ^ m = 1)
 
 /-! ## Fixed points -/
 
-/-- **A point of the pinned Geck carrier is fixed by the twisted Frobenius exactly when its
-entrywise Frobenius image is its conjugate by the matrix of the pinned coordinate permutation.**
-This is the twisted form of the descent condition that
-`TauCeti.DynkinType.geckFrobenius_eq_self_iff` records in the untwisted case, where the matrix is
-the identity and the condition is that every entry lies in the Frobenius-fixed subring. -/
+/-- *A point of the pinned Geck carrier is fixed by the twisted Frobenius exactly when its entrywise
+Frobenius image is its conjugate by the matrix of the pinned coordinate permutation.* This is the
+twisted form of the descent condition that {name}`TauCeti.DynkinType.geckFrobenius_eq_self_iff`
+records in the untwisted case, where the matrix is the identity and the condition is that every
+entry lies in the Frobenius-fixed subring. -/
 @[simp]
 theorem geckTwistedFrobenius_eq_self_iff (g : t.geckPoints ht A) :
     t.geckTwistedFrobenius ht hsigma p k A g = g ↔
@@ -320,11 +330,11 @@ theorem geckTwistedFrobenius_eq_self_iff (g : t.geckPoints ht A) :
   · rw [h]
     group
 
-/-- **The points fixed by the twisted Frobenius are fixed by the Frobenius at exponent `k * m`**,
-for `m` any exponent annihilating the diagram symmetry. In the intended application, where `p` is
-prime, `0 < k`, `0 < m` and `A` is an algebraic closure of `ZMod p`, that is the Frobenius of the
-degree-`m` extension of the field of `q` elements; at the permitted value `m = 0` it is the
-identity and the statement is vacuous. -/
+/-- *The points fixed by the twisted Frobenius are fixed by the Frobenius at exponent $`k \cdot m`*,
+for {lean}`m` any exponent annihilating the diagram symmetry. In the intended application, where
+{lean}`p` is prime, $`0 < k`, $`0 < m` and {name}`A` is an algebraic closure of {lean}`ZMod p`, that
+is the Frobenius of the degree-{lean}`m` extension of the field of $`q` elements; at the permitted
+value $`m = 0` it is the identity and the statement is vacuous. -/
 theorem fixedSubgroup_geckTwistedFrobenius_le_fixedSubgroup_geckFrobenius {m : ℕ}
     (hm : sigma ^ m = 1) :
     fixedSubgroup (t.geckTwistedFrobenius ht hsigma p k A) ≤
@@ -333,13 +343,13 @@ theorem fixedSubgroup_geckTwistedFrobenius_le_fixedSubgroup_geckFrobenius {m : �
     (show Monoid.End _ from t.geckTwistedFrobenius ht hsigma p k A) m
   rwa [geckTwistedFrobenius_pow_eq_geckFrobenius ht hsigma p k A hm] at h
 
-/-- **The twisted fixed points, read inside `GLₙ(A)`, are points of the same carrier over the
-Frobenius-fixed subring at exponent `k * m`.** For `p` prime, `0 < k`, `0 < m`, `A` an algebraic
-closure of `ZMod p` and `q = p ^ k` that subring is the field of `q ^ m` elements, so this is the
-containment of a graph-twisted group of Lie type in the untwisted group over the degree-`m`
-extension of its field of definition; at the permitted value `m = 0` the subring is all of `A` and
-the containment is vacuous. The containment is strict in general, so no reverse inequality is
-stated. -/
+/-- *The twisted fixed points, read inside $`\operatorname{GL}_n(A)`, are points of the same carrier
+over the Frobenius-fixed subring at exponent $`k \cdot m`.* For {lean}`p` prime, $`0 < k`, $`0 < m`,
+{name}`A` an algebraic closure of {lean}`ZMod p` and $`q = p^k` that subring is the field of $`q^m`
+elements, so this is the containment of a graph-twisted group of Lie type in the untwisted group
+over the degree-{lean}`m` extension of its field of definition; at the permitted value $`m = 0` the
+subring is all of {name}`A` and the containment is vacuous. The containment is strict in general, so
+no reverse inequality is stated. -/
 theorem map_subtype_fixedSubgroup_geckTwistedFrobenius_le {m : ℕ} (hm : sigma ^ m = 1) :
     (fixedSubgroup (t.geckTwistedFrobenius ht hsigma p k A)).map (t.geckPoints ht A).subtype ≤
       (t.geckPoints ht ↥(frobeniusFixedSubring A p (k * m))).map
@@ -348,8 +358,8 @@ theorem map_subtype_fixedSubgroup_geckTwistedFrobenius_le {m : ℕ} (hm : sigma 
   exact Subgroup.map_mono
     (fixedSubgroup_geckTwistedFrobenius_le_fixedSubgroup_geckFrobenius ht hsigma p k A hm)
 
-/-- **A point fixed by both the Frobenius and the graph automorphism is fixed by the twisted
-Frobenius.** The converse fails: the fixed points of the composite are not in general fixed by
+/-- *A point fixed by both the Frobenius and the graph automorphism is fixed by the twisted
+Frobenius.* The converse fails: the fixed points of the composite are not in general fixed by
 either factor, which is what makes a graph-twisted group of Lie type larger than the untwisted
 group over its own field of definition. -/
 theorem fixedSubgroup_inf_fixedSubgroup_le_fixedSubgroup_geckTwistedFrobenius :

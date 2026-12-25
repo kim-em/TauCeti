@@ -9,36 +9,39 @@ public import Mathlib.GroupTheory.Perm.Sign
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectionPerm
 import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl groups of type A
 
-The roots of the pinned datum of type `Aₙ` are indexed by the ordered pairs `(a, b)` of distinct
-elements of `Fin (n + 1)`. A permutation of these `n + 1` coordinates therefore acts diagonally
-on the root indices. The explicit reflection formula for the pinned datum says that every root
-reflection is the diagonal action of a transposition. Conversely, transpositions generate the
+The roots of the pinned datum of type $`A_n` are indexed by the ordered pairs $`(a, b)` of distinct
+elements of {forward_lean}`Fin (n + 1)`. A permutation of these $`n + 1` coordinates therefore acts
+diagonally on the root indices. The explicit reflection formula for the pinned datum says that every
+root reflection is the diagonal action of a transposition. Conversely, transpositions generate the
 symmetric group. Faithfulness of the action on roots then identifies the Weyl group with the full
 symmetric group.
 
 The comparison only uses the reflection permutations and the faithfulness of the action on root
 indices, so it applies verbatim to the pinned integral datum and to the pinned rational root
 system, which share their reflection permutations. The identification for an arbitrary root
-pairing with a base of type `Aₙ`, marked by its simple reflections, is in
-`TauCeti/LinearAlgebra/RootSystem/Weyl/TypeA/Presentation.lean`.
+pairing with a base of type $`A_n`, marked by its simple reflections, is in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.Presentation`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.typeARootPermHom`: the diagonal action of permutations of `Fin (n + 1)` on
-  the pinned root indices of type `Aₙ`.
-* `TauCeti.DynkinType.typeAWeylGroupEquiv`: the explicit equivalence between the Weyl group of the
-  pinned integral datum and `Equiv.Perm (Fin (n + 1))`.
-* `TauCeti.DynkinType.typeARationalWeylGroupEquiv`: the corresponding equivalence for the pinned
-  rational root system.
+* {forward}`TauCeti.DynkinType.typeARootPermHom`: the diagonal action of permutations of
+  {forward_lean}`Fin (n + 1)` on the pinned root indices of type $`A_n`.
+* {forward}`TauCeti.DynkinType.typeAWeylGroupEquiv`: the explicit equivalence between the Weyl group
+  of the pinned integral datum and {forward_lean}`Equiv.Perm (Fin (n + 1))`.
+* {forward}`TauCeti.DynkinType.typeARationalWeylGroupEquiv`: the corresponding equivalence for the
+  pinned rational root system.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Section 2.10.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Section 2.10.
 -/
 
 public section
@@ -53,9 +56,10 @@ noncomputable section
 
 variable (n : ℕ)
 
-/-- The diagonal action of a permutation of the `n + 1` classical coordinates on the ordered
-pairs indexing the roots of type `Aₙ`, transported to the pinned root enumeration. This is
-`TauCeti.SplitTorus.coordinatePermRootIndexHom` read through `TauCeti.DynkinType.typeAIndexEquiv`.
+/-- The diagonal action of a permutation of the $`n + 1` classical coordinates on the ordered pairs
+indexing the roots of type $`A_n`, transported to the pinned root enumeration. This is
+{name}`TauCeti.SplitTorus.coordinatePermRootIndexHom` read through
+{name}`TauCeti.DynkinType.typeAIndexEquiv`.
 -/
 def typeARootPermHom : Equiv.Perm (Fin (n + 1)) →* Equiv.Perm (Fin (n * (n + 1))) :=
   (typeAIndexEquiv n).permCongrHom.toMonoidHom.comp SplitTorus.coordinatePermRootIndexHom
@@ -70,7 +74,7 @@ theorem typeAIndexEquiv_symm_typeARootPermHom_apply (σ : Equiv.Perm (Fin (n + 1
     Equiv.permCongr_apply, Equiv.symm_apply_apply, Equiv.symm_apply_apply,
     SplitTorus.coordinatePermRootIndexHom_apply, SplitTorus.coordinatePermRootIndex_coe]
 
-/-- The diagonal action on type-`Aₙ` root indices is faithful. -/
+/-- The diagonal action on type-$`A_n` root indices is faithful. -/
 theorem typeARootPermHom_injective : Function.Injective (typeARootPermHom n) :=
   (typeAIndexEquiv n).permCongrHom.injective.comp SplitTorus.coordinatePermRootIndexHom_injective
 
@@ -84,7 +88,7 @@ private theorem typeARootPermHom_swap (p : TypeAIndex n) :
   apply Subtype.ext
   rw [typeAIndexEquiv_symm_typeARootPermHom_apply, typeAIndexEquiv_symm_reflectionPerm]
 
-/-- The integral type-`Aₙ` datum permutes its roots by exactly the
+/-- The integral type-$`A_n` datum permutes its roots by exactly the
 diagonal actions of coordinate permutations: reflections are transpositions, and transpositions
 generate the symmetric group. -/
 private theorem range_weylGroupToPerm_eq_range_typeARootPermHom :
@@ -106,9 +110,9 @@ private theorem range_weylGroupToPerm_eq_range_typeARootPermHom :
         rw [typeARootPermHom_swap n ⟨(a, b), hab⟩]
         exact Subgroup.subset_closure ⟨_, rfl⟩
 
-/-- **The Weyl group of the pinned integral datum of type `Aₙ` is the symmetric group on
-`n + 1` letters.** Under this equivalence the reflection in `e_a - e_b` is the transposition
-of `a` and `b`; see `typeAWeylGroupEquiv_ofIdx_typeAIndexEquiv`. -/
+/-- *The Weyl group of the pinned integral datum of type $`A_n` is the symmetric group on
+$`n + 1` letters.* Under this equivalence the reflection in $`e_a - e_b` is the transposition
+of $`a` and $`b`; see {forward}`typeAWeylGroupEquiv_ofIdx_typeAIndexEquiv`. -/
 noncomputable def typeAWeylGroupEquiv :
     (typeASimplyConnectedRootDatum n).weylGroup ≃* Equiv.Perm (Fin (n + 1)) :=
   (MonoidHom.ofInjective (weylGroupToPerm_injective_of_corootSpan_eq_top _
@@ -117,7 +121,7 @@ noncomputable def typeAWeylGroupEquiv :
       (MonoidHom.ofInjective (typeARootPermHom_injective n)).symm
 
 /-- The coordinate permutation attached to a Weyl-group element induces its permutation of the
-type-`A` roots by the diagonal action. -/
+type-{name}`A` roots by the diagonal action. -/
 theorem typeARootPermHom_typeAWeylGroupEquiv
     (w : (typeASimplyConnectedRootDatum n).weylGroup) :
     typeARootPermHom n (typeAWeylGroupEquiv n w) =
@@ -125,7 +129,7 @@ theorem typeARootPermHom_typeAWeylGroupEquiv
   rw [typeAWeylGroupEquiv, MulEquiv.trans_apply, MulEquiv.trans_apply,
     MonoidHom.apply_ofInjective_symm, MulEquiv.subgroupCongr_apply, MonoidHom.ofInjective_apply]
 
-/-- Under the type-`A` Weyl-group equivalence, reflection in the root `e_a - e_b` is the
+/-- Under the type-{name}`A` Weyl-group equivalence, reflection in the root $`e_a - e_b` is the
 transposition of the two coordinate indices. -/
 @[simp]
 theorem typeAWeylGroupEquiv_ofIdx_typeAIndexEquiv (p : TypeAIndex n) :
@@ -136,7 +140,8 @@ theorem typeAWeylGroupEquiv_ofIdx_typeAIndexEquiv (p : TypeAIndex n) :
   rw [typeARootPermHom_typeAWeylGroupEquiv, typeARootPermHom_swap]
   exact Equiv.ext fun k ↦ weylGroupToPerm_ofIdx_apply _ (typeAIndexEquiv n p) k
 
-/-- The `i`-th simple reflection of type `Aₙ` is the adjacent transposition `(i, i + 1)`. -/
+/-- The {lean}`i`-th simple reflection of type $`A_n` is the adjacent transposition $`(i, i + 1)`.
+-/
 @[simp]
 theorem typeAWeylGroupEquiv_ofIdx_typeASimpleIndex (i : Fin n) :
     typeAWeylGroupEquiv n
@@ -146,7 +151,7 @@ theorem typeAWeylGroupEquiv_ofIdx_typeASimpleIndex (i : Fin n) :
     typeAWeylGroupEquiv_ofIdx_typeAIndexEquiv, typeAIndexEquiv_symm_typeASimpleIndex]
   rfl
 
-/-- The Weyl group of the pinned integral type-`Aₙ` datum has order `(n + 1)!`. -/
+/-- The Weyl group of the pinned integral type-$`A_n` datum has order $`(n + 1)!`. -/
 theorem card_weylGroup_typeASimplyConnectedRootDatum :
     Nat.card (typeASimplyConnectedRootDatum n).weylGroup = Nat.factorial (n + 1) := by
   rw [Nat.card_congr (typeAWeylGroupEquiv n).toEquiv, Nat.card_perm, Nat.card_fin]
@@ -161,7 +166,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGrou
 include hQ
 
 include hinj in
-/-- Compare a faithful realization with the integral type-`Aₙ` datum through their common
+/-- Compare a faithful realization with the integral type-$`A_n` datum through their common
 reflection permutations, then use its coordinate-permutation model. -/
 private noncomputable def typeAWeylGroupEquivOf : Q.weylGroup ≃* Equiv.Perm (Fin (n + 1)) :=
   (weylGroupEquivOfReflectionPermEq Q (typeASimplyConnectedRootDatum n) hQ hinj
@@ -198,8 +203,8 @@ private theorem reflectionPerm_rationalRootSystem_A (hn : 1 ≤ n) :
       (typeASimplyConnectedRootDatum n).reflectionPerm := by
   rw [reflectionPerm_rationalRootSystem, simplyConnectedRootDatum_A]
 
-/-- The pinned rational root system of type `Aₙ` has Weyl group the symmetric group on
-`n + 1` letters. It has the same reflection permutations as the integral datum, so the same
+/-- The pinned rational root system of type $`A_n` has Weyl group the symmetric group on
+$`n + 1` letters. It has the same reflection permutations as the integral datum, so the same
 comparison of permutation actions on root indices applies. -/
 noncomputable def typeARationalWeylGroupEquiv (hn : 1 ≤ n) :
     ((DynkinType.A n).rationalRootSystem (DynkinType.valid_A.mpr hn)).weylGroup ≃*
@@ -208,15 +213,15 @@ noncomputable def typeARationalWeylGroupEquiv (hn : 1 ≤ n) :
     (weylGroupToPerm_injective ((DynkinType.A n).rationalRootSystem (DynkinType.valid_A.mpr hn)))
 
 /-- The coordinate permutation attached to a rational Weyl-group element induces its permutation
-of the type-`A` roots by the diagonal action. -/
+of the type-{name}`A` roots by the diagonal action. -/
 theorem typeARootPermHom_typeARationalWeylGroupEquiv (hn : 1 ≤ n)
     (w : ((DynkinType.A n).rationalRootSystem (DynkinType.valid_A.mpr hn)).weylGroup) :
     typeARootPermHom n (typeARationalWeylGroupEquiv n hn w) =
       ((DynkinType.A n).rationalRootSystem (DynkinType.valid_A.mpr hn)).weylGroupToPerm w :=
   typeARootPermHom_typeAWeylGroupEquivOf n _ _ _ w
 
-/-- Under the rational type-`A` Weyl-group equivalence, reflection in the root `e_a - e_b` is the
-transposition of the two coordinate indices. -/
+/-- Under the rational type-{name}`A` Weyl-group equivalence, reflection in the root $`e_a - e_b` is
+the transposition of the two coordinate indices. -/
 @[simp]
 theorem typeARationalWeylGroupEquiv_ofIdx_typeAIndexEquiv (hn : 1 ≤ n) (p : TypeAIndex n) :
     typeARationalWeylGroupEquiv n hn
@@ -225,8 +230,8 @@ theorem typeARationalWeylGroupEquiv_ofIdx_typeAIndexEquiv (hn : 1 ≤ n) (p : Ty
       Equiv.swap p.val.1 p.val.2 :=
   typeAWeylGroupEquivOf_ofIdx_typeAIndexEquiv n _ _ _ p
 
-/-- The `i`-th simple reflection of the rational root system of type `Aₙ` is the adjacent
-transposition `(i, i + 1)`. -/
+/-- The {lean}`i`-th simple reflection of the rational root system of type $`A_n` is the adjacent
+transposition $`(i, i + 1)`. -/
 @[simp]
 theorem typeARationalWeylGroupEquiv_ofIdx_typeASimpleIndex (hn : 1 ≤ n) (i : Fin n) :
     typeARationalWeylGroupEquiv n hn

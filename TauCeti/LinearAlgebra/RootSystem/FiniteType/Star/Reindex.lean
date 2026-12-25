@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Classification
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Components
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.UniqueBranch
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.TypeA
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing a simply-laced branch diagram onto a star
@@ -16,32 +19,32 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.TypeA
 Deleting the unique branch vertex of a simply-laced diagram which is a tree of maximum degree
 three leaves three path components. This file roots each path at the neighbour of the deleted
 vertex and joins the three rooted paths back to their centre. The resulting simultaneous
-row-and-column relabelling identifies the original matrix with `TauCeti.starCartanMatrix`.
+row-and-column relabelling identifies the original matrix with {name}`TauCeti.starCartanMatrix`.
 
 Only the Cartan-matrix normalization, the symmetric vanishing pattern and the shape of the diagram
-are used, exactly as in the type `Aₙ` relabelling of
-`TauCeti.LinearAlgebra.RootSystem.FiniteType.TypeA`, so the relabelling also applies to diagrams
-not yet known to be of finite type. A connected simply-laced finite-type diagram with a branch
-vertex has that shape, and the model-star classification then applies to it, completing the `D`
-and `E` branch of the finite-type Cartan-matrix classification.
+are used, exactly as in the type $`A_n` relabelling of
+{module}`TauCeti.LinearAlgebra.RootSystem.FiniteType.TypeA`, so the relabelling also applies to
+diagrams not yet known to be of finite type. A connected simply-laced finite-type diagram with a
+branch vertex has that shape, and the model-star classification then applies to it, completing the
+$`D` and $`E` branch of the finite-type Cartan-matrix classification.
 
 ## Main results
 
-* `TauCeti.exists_equiv_forall_eq_starCartanMatrix_of_isTree_of_isSimplyLaced`: a simply-laced
-  matrix with diagonal entries `2` whose diagram is a tree of maximum degree three with a unique
-  vertex of degree three is a three-armed star.
-* `IsFiniteType.exists_equiv_forall_eq_starCartanMatrix_of_isSimplyLaced_of_degree_eq_three`:
+* {forward}`TauCeti.exists_equiv_forall_eq_starCartanMatrix_of_isTree_of_isSimplyLaced`: a
+  simply-laced matrix with diagonal entries $`2` whose diagram is a tree of maximum degree three
+  with a unique vertex of degree three is a three-armed star.
+* {forward (full := TauCeti.IsFiniteType.exists_equiv_forall_eq_starCartanMatrix_of_isSimplyLaced_of_degree_eq_three)}`IsFiniteType.exists_equiv_forall_eq_starCartanMatrix_of_isSimplyLaced_of_degree_eq_three`:
   a connected simply-laced finite-type matrix with a branch vertex is a three-armed star.
-* `TauCeti.IsFiniteType.existsUnique_dynkinType_of_isSimplyLaced_of_degree_eq_three`: such a
-  matrix carries a unique valid Dynkin type.
-* `TauCeti.existsUnique_dynkinType_of_isSimplyLaced_of_degree_eq_three`: the corresponding
+* {forward}`TauCeti.IsFiniteType.existsUnique_dynkinType_of_isSimplyLaced_of_degree_eq_three`: such
+  a matrix carries a unique valid Dynkin type.
+* {forward}`TauCeti.existsUnique_dynkinType_of_isSimplyLaced_of_degree_eq_three`: the corresponding
   classification statement for the base of an irreducible root system.
 
 ## References
 
 This is the reindexing step in the classification of finite-type Cartan matrices. See
 J. E. Humphreys,
-*Introduction to Lie Algebras and Representation Theory*, Section 11.4, and Bourbaki, *Lie Groups
+_Introduction to Lie Algebras and Representation Theory_, Section 11.4, and Bourbaki, *Lie Groups
 and Lie Algebras, Chapters 4--6*, Chapter VI, Section 4.
 -/
 
@@ -198,9 +201,9 @@ private theorem apply_eq_chainEntry_of_component_iso {B : Type*}
       fun ⟨hne, hA⟩ ↦ ⟨fun heq ↦ hne (Subtype.ext (Subtype.ext heq)), hA⟩⟩
   exact apply_eq_chainEntry_of_iso_pathGraph hdiag' hsl' hadj' f v w
 
-/-- Among the vertices of a path component `C` of the diagram with the centre `c` deleted, the
-neighbours of `c` are the vertices sent to an end `0` of the path, when the unique neighbour of `c`
-in `C` is `q` and `f` sends `q` to `0`. -/
+/-- Among the vertices of a path component {lean}`C` of the diagram with the centre {lean}`c`
+deleted, the neighbours of {lean}`c` are the vertices sent to an end $`0` of the path, when the
+unique neighbour of {lean}`c` in {lean}`C` is {lean}`q` and {lean}`f` sends {lean}`q` to $`0`. -/
 private theorem adj_center_iff_of_component_iso {B : Type*} {G : SimpleGraph B} {c : B}
     {C : (G.induce ({c}ᶜ : Set B)).ConnectedComponent}
     (f : C.toSimpleGraph ≃g pathGraph (Nat.card ↑C.supp)) (q : ↑C.supp) (hfq : (f q : ℕ) = 0)
@@ -239,10 +242,10 @@ section Star
 variable {B : Type*} [Fintype B] {A : Matrix B B ℤ}
 
 omit [Fintype B] in
-/-- A simply-laced matrix with diagonal entries `2` is the star Cartan matrix on the reindexing of
-its diagram by three path components of the diagram with the centre `c` deleted, provided the
-neighbours of `c` in each component are exactly the vertices sent to index `0` by `f`
-(`hcenter`). -/
+/-- A simply-laced matrix with diagonal entries $`2` is the star Cartan matrix on the reindexing of
+its diagram by three path components of the diagram with the centre {lean}`c` deleted, provided the
+neighbours of {lean}`c` in each component are exactly the vertices sent to index $`0` by {lean}`f`
+({lean}`hcenter`). -/
 private theorem apply_eq_starCartanMatrix_of_components (hdiag : ∀ i, A i i = 2)
     (hadj : ∀ i j, (diagramGraph A).Adj i j ↔ i ≠ j ∧ A i j ≠ 0) (hsl : A.IsSimplyLaced) (c : B)
     (eC : Fin 3 ≃ ((diagramGraph A).induce ({c}ᶜ : Set B)).ConnectedComponent)
@@ -288,8 +291,8 @@ private theorem apply_eq_starCartanMatrix_of_components (hdiag : ∀ i, A i i = 
     · rw [ite_eq_right hij]
       exact apply_eq_zero_of_component_ne hadj eC eC.injective hij ((f i).symm v) ((f j).symm w)
 
-/-- **A simply-laced matrix with diagonal entries `2` whose diagram is a tree of maximum degree
-three, with a unique vertex of degree three, is a three-armed star.**
+/-- *A simply-laced matrix with diagonal entries $`2` whose diagram is a tree of maximum degree
+three, with a unique vertex of degree three, is a three-armed star.*
 
 The arm lengths are the cardinalities of the three components left after deleting the branch
 vertex. They are nonzero, and the equivalence sends the branch vertex to the centre and roots each
@@ -359,7 +362,7 @@ namespace IsFiniteType
 variable {B : Type*} [Fintype B] {A : Matrix B B ℤ}
 
 open Classical in
-/-- **A connected simply-laced finite-type matrix with a branch vertex is a three-armed star.**
+/-- *A connected simply-laced finite-type matrix with a branch vertex is a three-armed star.*
 
 The arm lengths are the cardinalities of the three components left after deleting the branch
 vertex. They are nonzero, and the equivalence sends the branch vertex to the centre and roots each
@@ -374,10 +377,10 @@ theorem exists_equiv_forall_eq_starCartanMatrix_of_isSimplyLaced_of_degree_eq_th
     h.degree_le_three hc fun _ hi ↦ h.eq_of_degree_eq_three hsl hconn hi hc
 
 open Classical in
-/-- **The simply-laced branch case of the finite-type Cartan-matrix classification.** A connected
+/-- *The simply-laced branch case of the finite-type Cartan-matrix classification.* A connected
 simply-laced finite-type matrix with a vertex of degree three has exactly one valid Dynkin type.
-It is consequently one of `Dₙ`, `E₆`, `E₇`, or `E₈`, as determined by the three arm lengths
-in `TauCeti.IsFiniteType.existsUnique_dynkinType_of_star`. -/
+It is consequently one of $`D_n`, $`E_6`, $`E_7`, or $`E_8`, as determined by the three arm lengths
+in {name}`TauCeti.IsFiniteType.existsUnique_dynkinType_of_star`. -/
 theorem existsUnique_dynkinType_of_isSimplyLaced_of_degree_eq_three
     (h : IsFiniteType A) (hconn : (diagramGraph A).Connected) (hsl : A.IsSimplyLaced)
     {c : B} (hc : (diagramGraph A).degree c = 3) :
@@ -411,8 +414,8 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 attribute [local instance 2000] Classical.decEq
 
 open Classical in
-/-- **An irreducible simply-laced root system with a branch vertex has a unique valid Dynkin
-type.** The type is `Dₙ`, `E₆`, `E₇`, or `E₈`, with the three arms of the branch diagram
+/-- *An irreducible simply-laced root system with a branch vertex has a unique valid Dynkin
+type.* The type is $`D_n`, $`E_6`, $`E_7`, or $`E_8`, with the three arms of the branch diagram
 determining which one. -/
 theorem existsUnique_dynkinType_of_isSimplyLaced_of_degree_eq_three (b : P.Base)
     (hsl : b.cartanMatrix.IsSimplyLaced) {c : b.support}

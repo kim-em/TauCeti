@@ -9,35 +9,40 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NotG2
 import TauCeti.LinearAlgebra.RootSystem.Finite.DoubleChain
 
+set_option doc.verso true
+
 /-!
 # The doubly-laced Chevalley commutator formula
 
-For the pinned root vectors on a Kostant-stable lattice, this file proves the Chevalley
-commutator formula when the root string consists of `β`, `α + β`, `2α + β` and there is no
-root `α + 2β`. The coefficients are the native integer structure constants:
-`c₁₁ = N_{α,β}` and `c₂₁ = N_{α,β} N_{α,α+β} / 2`. The division is exact in the integers;
-no factorial is inverted in the value ring. The result therefore holds over every commutative
-ring, including characteristic two, and for any Kostant-stable lattice with nilpotent simple
-root operators.
+For the pinned root vectors on a Kostant-stable lattice, this file proves the Chevalley commutator
+formula when the root string consists of $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta` and there
+is no root $`\alpha + 2\beta`. The coefficients are the native integer structure constants:
+$`c_{11} = N_{\alpha,\beta}` and $`c_{21} = N_{\alpha,\beta} N_{\alpha,\alpha+\beta} / 2`. The
+division is exact in the integers; no factorial is inverted in the value ring. The result therefore
+holds over every commutative ring, including characteristic two, and for any Kostant-stable lattice
+with nilpotent simple root operators.
 
 The multiplication and commutator identities specialize the two-factor formulas in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Commutator.Basic`,
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Commutator.Basic`,
 discharging their non-root hypotheses from the integral root datum.
 
-Outside type `G₂`, the double chain implies that `3α + β` and `α + 2β` are not roots,
-so `commutatorElement_chevalleyRootSubgroup_of_root_eq_add_of_root_eq_add` applies. The non-root
-exclusions are proved in `TauCeti.LinearAlgebra.RootSystem.Finite.DoubleChain`, using Mathlib's
-root-string length bound outside `G₂` and the rational root system from
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NotG2`.
-Alternatively, the root-string conditions `chainBotCoeff α β = 0` and
-`chainTopCoeff α β = 2` supply the same non-root hypotheses, without excluding `G₂`.
+Outside type $`G_2`, the double chain implies that $`3\alpha + \beta` and $`\alpha + 2\beta` are not
+roots, so
+{name (full := TauCeti.DynkinType.commutatorElement_chevalleyRootSubgroup_of_root_eq_add_of_root_eq_add)}`commutatorElement_chevalleyRootSubgroup_of_root_eq_add_of_root_eq_add`
+applies. The non-root exclusions are proved in
+{module}`TauCeti.LinearAlgebra.RootSystem.Finite.DoubleChain`, using Mathlib's root-string length
+bound outside $`G_2` and the rational root system from
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NotG2`. Alternatively, the
+root-string conditions $`\operatorname{chainBotCoeff}(\alpha, \beta) = 0` and
+$`\operatorname{chainTopCoeff}(\alpha, \beta) = 2` supply the same non-root hypotheses, without
+excluding $`G_2`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15, with the convention
-  `⁅x, y⁆ = x y x⁻¹ y⁻¹`.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15, with the convention
+  $`[x, y] = x y x^{-1} y^{-1}`.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -61,8 +66,9 @@ variable (hnil : ∀ i, IsNilpotent
 
 attribute [local instance high] Algebra.toModule
 
-/-- Reorder two root-subgroup elements along a double string. The `α`-string through `β`
-starts at `β` and has top coefficient two. The correction coefficients are computed in `ℤ`. -/
+/-- Reorder two root-subgroup elements along a double string. The {lean}`α`-string through {lean}`β`
+starts at {lean}`β` and has top coefficient two. The correction coefficients are computed in
+$`\mathbb{Z}`. -/
 theorem chevalleyRootSubgroup_mul_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_two
     {α β γ δ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -87,8 +93,9 @@ theorem chevalleyRootSubgroup_mul_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_t
     (root_add_root_notMem_range_root_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_two
       (t.simplyConnectedRootDatum ht) hγ hbot htop) A u v
 
-/-- The Chevalley element-commutator formula when the `α`-string through `β` starts at `β`
-and has top coefficient two. No restriction on the characteristic of the value ring is needed. -/
+/-- The Chevalley element-commutator formula when the {lean}`α`-string through {lean}`β` starts at
+{lean}`β` and has top coefficient two. No restriction on the characteristic of the value ring is
+needed. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_two
     {α β γ δ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -112,9 +119,11 @@ theorem commutatorElement_chevalleyRootSubgroup_of_chainBotCoeff_eq_zero_of_chai
     (root_add_root_notMem_range_root_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_two
       (t.simplyConnectedRootDatum ht) hγ hbot htop) A u v
 
-/-- Outside `G₂`, reorder `x_α(u) x_β(v)` as `x_β(v) x_γ(N_{α,β} u v)` times
-`x_δ((N_{α,β} N_{α,γ} / 2) u² v) x_α(u)` along `γ = α + β`, `δ = α + γ`.
-The coefficients are integral and the value ring is any commutative ring. -/
+/-- Outside $`G_2`, reorder $`x_{\alpha}(u) x_{\beta}(v)` as
+$`x_{\beta}(v) x_{\gamma}(N_{\alpha,\beta} u v)` times
+$`x_{\delta}((N_{\alpha,\beta} N_{\alpha,\gamma} / 2) u^2 v) x_{\alpha}(u)` along
+$`\gamma = \alpha + \beta`, $`\delta = \alpha + \gamma`. The coefficients are integral and the value
+ring is any commutative ring. -/
 theorem chevalleyRootSubgroup_mul_of_ne_G2_of_root_eq_add_of_root_eq_add (h : t ≠ .G2)
     {α β γ δ : Fin t.numRoots}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -142,8 +151,9 @@ theorem chevalleyRootSubgroup_mul_of_ne_G2_of_root_eq_add_of_root_eq_add (h : t 
     ((t.simplyConnectedRootDatum ht).chainTopCoeff_eq_two_of_chainTopCoeff_le_two
       hγ hδ (by omega)) A u v
 
-/-- Outside `G₂`, the double chain `γ = α + β`, `δ = α + γ` has commutator formula
-`⁅x_α(u), x_β(v)⁆ = x_γ(N_{α,β} u v) x_δ((N_{α,β} N_{α,γ} / 2) u² v)`.
+/-- Outside $`G_2`, the double chain $`\gamma = \alpha + \beta`, $`\delta = \alpha + \gamma` has
+commutator formula
+$`[x_\alpha(u), x_\beta(v)] = x_\gamma(N_{\alpha,\beta} u v) \, x_\delta((N_{\alpha,\beta} N_{\alpha,\gamma} / 2) u^2 v)`.
 The coefficients are integral and the formula holds over every commutative value ring. -/
 theorem commutatorElement_chevalleyRootSubgroup_of_ne_G2_of_root_eq_add_of_root_eq_add (h : t ≠ .G2)
     {α β γ δ : Fin t.numRoots}

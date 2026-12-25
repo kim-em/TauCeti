@@ -11,53 +11,62 @@ import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.LinearAlgebra.Matrix.Cartan.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification and cycle orthogonality of simply-laced diagram symmetries
 
-`TauCeti.DynkinType.diagramSymmetry` is the group of permutations of the numbered simple roots
-(numbered as in `CartanMatrix.D` in type `D`) preserving the standard Cartan matrix of a
-`TauCeti.DynkinType`. The individual graph permutations `TauCeti.graphPermA`,
-`TauCeti.graphPermD`, `TauCeti.graphPermE6`, and `TauCeti.trialityPermD4` are defined in
-`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic`, together with triviality of the
-symmetry group for `E₈`, while triviality for the non-simply-laced types `Bₙ`, `Cₙ`, `F₄`, and `G₂`
-is proved in `TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.NonSimplyLaced`. This file
-completes the classification of `diagramSymmetry` across all simply-laced Dynkin types and derives
-the cycle-orthogonality dichotomy that governs diagram folding of irreducible root systems:
+{name}`TauCeti.DynkinType.diagramSymmetry` is the group of permutations of the numbered simple roots
+(numbered as in {name}`CartanMatrix.D` in type $`D`) preserving the standard Cartan matrix of a
+{name}`TauCeti.DynkinType`. The individual graph permutations {name}`TauCeti.graphPermA`,
+{name}`TauCeti.graphPermD`, {name}`TauCeti.graphPermE6`, and {name}`TauCeti.trialityPermD4` are
+defined in {module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic`, together with
+triviality of the symmetry group for $`E_8`, while triviality for the non-simply-laced types $`B_n`,
+$`C_n`, $`F_4`, and $`G_2` is proved in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.NonSimplyLaced`. This file
+completes the classification of {forward_lean (ns := TauCeti.DynkinType)}`diagramSymmetry` across
+all simply-laced Dynkin types and derives the cycle-orthogonality dichotomy that governs diagram
+folding of irreducible root systems:
 
-* **Type `E₇`**: `E₇` has trivial diagram symmetry group
-  (`TauCeti.DynkinType.diagramSymmetry_E7_eq_bot`).
-* **Type `Aₙ`**: a permutation preserves `CartanMatrix.A n` if and only if it is `1` or the chain
-  reversal `TauCeti.graphPermA n` (`TauCeti.DynkinType.mem_diagramSymmetry_A_iff`).
-* **Type `D₄`**: a permutation preserves `CartanMatrix.D 4` if and only if it fixes the central
-  node `2` (`TauCeti.DynkinType.mem_diagramSymmetry_D4_iff`), giving the full symmetric group `S₃`
-  on the three outer nodes `{0, 1, 3}`.
-  In particular the triality permutation preserves `CartanMatrix.D 4`
-  (`TauCeti.submatrix_cartanMatrix_D4_trialityPermD4`).
-* **Type `Dₙ` (`5 ≤ n`)**: a permutation preserves `CartanMatrix.D n` if and only if it is `1` or
-  the fork swap `TauCeti.graphPermD n` (`TauCeti.DynkinType.mem_diagramSymmetry_D_iff_of_five_le`).
-* **Type `E₆`**: a permutation preserves `CartanMatrix.E 6` if and only if it is `1` or
-  `TauCeti.graphPermE6` (`TauCeti.DynkinType.mem_diagramSymmetry_E6_iff`).
-* **Cycle orthogonality**: for any valid simply-laced type `t` and `σ ∈ t.diagramSymmetry`, either
-  distinct nodes in the same `σ`-cycle have zero Cartan pairing, or `t = A (2 * m)` (`1 ≤ m`) and
-  `σ = graphPermA (2 * m)`, in which case `{m - 1, m}` is the unique non-orthogonal `σ`-orbit
-  (`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even`,
-  `TauCeti.DynkinType.cartanMatrix_A_even_graphPermA_eq_zero_iff`).
+* *Type $`E_7`*: $`E_7` has trivial diagram symmetry group
+  ({forward}`TauCeti.DynkinType.diagramSymmetry_E7_eq_bot`).
+* *Type $`A_n`*: a permutation preserves {forward_lean}`CartanMatrix.A n` if and only if it is $`1`
+  or the chain reversal {forward_lean}`TauCeti.graphPermA n`
+  ({forward}`TauCeti.DynkinType.mem_diagramSymmetry_A_iff`).
+* *Type $`D_4`*: a permutation preserves {lean}`CartanMatrix.D 4` if and only if it fixes the
+  central node $`2` ({forward}`TauCeti.DynkinType.mem_diagramSymmetry_D4_iff`), giving the full
+  symmetric group $`S_3` on the three outer nodes $`\{0, 1, 3\}`. In particular the triality
+  permutation preserves {lean}`CartanMatrix.D 4`
+  ({forward}`TauCeti.submatrix_cartanMatrix_D4_trialityPermD4`).
+* *Type $`D_n` ($`5 \le n`)*: a permutation preserves {forward_lean}`CartanMatrix.D n` if and only
+  if it is $`1` or the fork swap {forward_lean}`TauCeti.graphPermD n`
+  ({forward}`TauCeti.DynkinType.mem_diagramSymmetry_D_iff_of_five_le`).
+* *Type $`E_6`*: a permutation preserves {lean}`CartanMatrix.E 6` if and only if it is $`1` or
+  {name}`TauCeti.graphPermE6` ({forward}`TauCeti.DynkinType.mem_diagramSymmetry_E6_iff`).
+* *Cycle orthogonality*: for any valid simply-laced type $`t` and
+  $`\sigma \in \operatorname{diagramSymmetry}(t)`, either distinct nodes in the same $`\sigma`-cycle
+  have zero Cartan pairing, or {forward_lean (ns := TauCeti.DynkinType)}`t = A (2 * m)` ($`1 \le m`)
+  and $`\sigma = \operatorname{graphPermA}(2 \cdot m)`, in which case $`\{m - 1, m\}` is the unique
+  non-orthogonal $`\sigma`-orbit
+  ({forward}`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even`,
+  {forward}`TauCeti.DynkinType.cartanMatrix_A_even_graphPermA_eq_zero_iff`).
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4, Plates I--IX.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §12.2, Table 1.
-* J. R. Stembridge, *Folding by automorphisms*, note of 20 August 2008, p. 1, condition (1).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4, Plates I--IX.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §12.2, Table 1.
+* J. R. Stembridge, _Folding by automorphisms_, note of 20 August 2008, p. 1, condition (1).
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-! ### Type `Aₙ` -/
+/-! ### Type $`A_n` -/
 
-/-- A diagram symmetry of `Aₙ` fixing node `0` fixes every node along the chain. -/
+/-- A diagram symmetry of $`A_n` fixing node $`0` fixes every node along the chain. -/
 private theorem eq_one_of_mem_diagramSymmetry_A_of_apply_zero {n : ℕ} {σ : Equiv.Perm (Fin n)}
     (hσ : σ ∈ (A n).diagramSymmetry) (h0 : ∀ h : 0 < n, (σ ⟨0, h⟩ : ℕ) = 0) : σ = 1 := by
   cases n with
@@ -88,8 +97,8 @@ private theorem eq_one_of_mem_diagramSymmetry_A_of_apply_zero {n : ℕ} {σ : Eq
     have hi := congrArg (fun ρ : Equiv.Perm (Fin (m + 1)) ↦ r (ρ (r i))) hτ1
     simpa [τ, r, Equiv.Perm.mul_apply] using hi
 
-/-- A diagram symmetry of `Aₙ` (`2 ≤ n`) sends node `0` to one of the two endpoints `0` or
-`n - 1`, since interior nodes have two neighbours of entry `-1` while node `0` has only one. -/
+/-- A diagram symmetry of $`A_n` ($`2 \le n`) sends node $`0` to one of the two endpoints $`0` or
+$`n - 1`, since interior nodes have two neighbours of entry $`-1` while node $`0` has only one. -/
 private theorem apply_zero_eq_zero_or_sub_one_of_mem_diagramSymmetry_A {n : ℕ} (hn : 2 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ (A n).diagramSymmetry) :
     (σ ⟨0, by omega⟩ : ℕ) = 0 ∨ (σ ⟨0, by omega⟩ : ℕ) = n - 1 := by
@@ -112,8 +121,9 @@ private theorem apply_zero_eq_zero_or_sub_one_of_mem_diagramSymmetry_A {n : ℕ}
   simp only [u, v] at this
   omega
 
-/-- **Classification of diagram symmetries of `Aₙ`**: a node permutation preserves the type-`Aₙ`
-Cartan matrix if and only if it is the identity or the chain reversal `TauCeti.graphPermA n`. -/
+/-- *Classification of diagram symmetries of $`A_n`*: a node permutation preserves the type-$`A_n`
+Cartan matrix if and only if it is the identity or the chain reversal {lean}`TauCeti.graphPermA n`.
+-/
 theorem mem_diagramSymmetry_A_iff {n : ℕ} {σ : Equiv.Perm (Fin n)} :
     σ ∈ (A n).diagramSymmetry ↔ σ = 1 ∨ σ = graphPermA n := by
   refine ⟨fun hσ ↦ ?_, ?_⟩
@@ -136,10 +146,10 @@ theorem mem_diagramSymmetry_A_iff {n : ℕ} {σ : Equiv.Perm (Fin n)} :
     · exact (A n).diagramSymmetry.one_mem
     · exact graphPermA_mem_diagramSymmetry n
 
-/-! ### Types `D₄` and `Dₙ` (`5 ≤ n`) -/
+/-! ### Types $`D_4` and $`D_n` ($`5 \le n`) -/
 
-/-- **Classification of diagram symmetries of `D₄`**: a permutation of `Fin 4` preserves the
-`D₄` Cartan matrix if and only if it fixes the central node `2`. -/
+/-- *Classification of diagram symmetries of $`D_4`*: a permutation of {lean}`Fin 4` preserves the
+$`D_4` Cartan matrix if and only if it fixes the central node $`2`. -/
 theorem mem_diagramSymmetry_D4_iff {σ : Equiv.Perm (Fin 4)} :
     σ ∈ (D 4).diagramSymmetry ↔ σ 2 = 2 := by
   have hD4 : ∀ i j : Fin 4,
@@ -170,16 +180,17 @@ theorem mem_diagramSymmetry_D4_iff {σ : Equiv.Perm (Fin 4)} :
       simp only [cartanMatrix_D, hD4, σ.injective.eq_iff, hi2, hj2]
     exact mem_diagramSymmetry_iff.mpr hrev
 
-/-- The triality permutation preserves `CartanMatrix.D 4`: the matrix form of
-`TauCeti.cartanMatrix_D4_trialityPermD4`, stated over `Fin 4` in the shape of hypothesis taken by
-`TauCeti.serreDiagramAut`. -/
+/-- The triality permutation preserves {lean}`CartanMatrix.D 4`: the matrix form of
+{name}`TauCeti.cartanMatrix_D4_trialityPermD4`, stated over {lean}`Fin 4` in the shape of hypothesis
+taken by
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Automorphism")}`TauCeti.serreDiagramAut`. -/
 theorem _root_.TauCeti.submatrix_cartanMatrix_D4_trialityPermD4 :
     (CartanMatrix.D 4).submatrix trialityPermD4 trialityPermD4 = CartanMatrix.D 4 := by
   ext i j
   simpa only [Matrix.submatrix_apply, cartanMatrix_D] using cartanMatrix_D4_trialityPermD4 i j
 
-/-- Every diagram symmetry of `Dₙ` (`4 ≤ n`) fixes the unique branch node `2`, which is the
-only node with three neighbours of entry `-1`. -/
+/-- Every diagram symmetry of $`D_n` ($`4 \le n`) fixes the unique branch node $`2`, which is the
+only node with three neighbours of entry $`-1`. -/
 private theorem apply_branch_eq_of_mem_diagramSymmetry_D {n : ℕ} (hn : 4 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ (D n).diagramSymmetry) :
     σ ⟨2, by omega⟩ = ⟨2, by omega⟩ := by
@@ -203,8 +214,8 @@ private theorem apply_branch_eq_of_mem_diagramSymmetry_D {n : ℕ} (hn : 4 ≤ n
     have := congrArg Fin.val (σ.injective (Fin.ext h)); simp only [u₂, u₃] at this; omega
   exact Fin.ext (by simp only; omega)
 
-/-- For `5 ≤ n`, every diagram symmetry of `Dₙ` fixes node `3`: it is adjacent to `4`, whereas the
-fork leaves `0` and `1` meet only the branch node `2`. -/
+/-- For $`5 \le n`, every diagram symmetry of $`D_n` fixes node $`3`: it is adjacent to $`4`,
+whereas the fork leaves $`0` and $`1` meet only the branch node $`2`. -/
 private theorem apply_three_eq_of_mem_diagramSymmetry_D {n : ℕ} (hn : 5 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ (D n).diagramSymmetry) :
     σ ⟨3, by omega⟩ = ⟨3, by omega⟩ := by
@@ -230,8 +241,8 @@ private theorem apply_three_eq_of_mem_diagramSymmetry_D {n : ℕ} (hn : 5 ≤ n)
     simp only at this
     omega
 
-/-- For `5 ≤ n`, every diagram symmetry of `Dₙ` fixes every stem node `2, …, n - 1` by upward
-two-step induction from `2` and `3`. -/
+/-- For $`5 \le n`, every diagram symmetry of $`D_n` fixes every stem node $`2, \ldots, n - 1` by
+upward two-step induction from $`2` and $`3`. -/
 private theorem apply_stem_eq_of_mem_diagramSymmetry_D {n : ℕ} (hn : 5 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ (D n).diagramSymmetry) :
     ∀ d (_ : d ≤ n - 3), σ ⟨2 + d, by omega⟩ = ⟨2 + d, by omega⟩ := by
@@ -260,7 +271,8 @@ private theorem apply_stem_eq_of_mem_diagramSymmetry_D {n : ℕ} (hn : 5 ≤ n)
       omega
     exact Fin.ext (by simp only; omega)
 
-/-- A permutation of `Fin n` (`2 ≤ n`) fixing `2, …, n - 1` and `0` also fixes `1`. -/
+/-- A permutation of {lean}`Fin n` ($`2 \le n`) fixing $`2, \ldots, n - 1` and $`0` also fixes $`1`.
+-/
 private theorem eq_one_of_apply_two_le_and_zero {n : ℕ} (hn : 2 ≤ n)
     {τ : Equiv.Perm (Fin n)} (hstem : ∀ i : Fin n, 2 ≤ (i : ℕ) → τ i = i)
     (h0 : τ ⟨0, by omega⟩ = ⟨0, by omega⟩) : τ = 1 :=
@@ -271,9 +283,9 @@ private theorem eq_one_of_apply_two_le_and_zero {n : ℕ} (hn : 2 ≤ n)
         Fin.ext (by have := Fin.val_ne_of_ne hi; simp only at this ⊢; omega)
       simpa only [hi_eq] using h0
 
-/-- **Classification of diagram symmetries of `Dₙ` for `5 ≤ n`**: a node permutation preserves the
-type-`Dₙ` Cartan matrix if and only if it is the identity or the fork swap
-`TauCeti.graphPermD n`. -/
+/-- *Classification of diagram symmetries of $`D_n` for $`5 \le n`*: a node permutation preserves
+the type-$`D_n` Cartan matrix if and only if it is the identity or the fork swap
+{lean}`TauCeti.graphPermD n`. -/
 theorem mem_diagramSymmetry_D_iff_of_five_le {n : ℕ} (hn : 5 ≤ n) {σ : Equiv.Perm (Fin n)} :
     σ ∈ (D n).diagramSymmetry ↔ σ = 1 ∨ σ = graphPermD n (by omega) := by
   refine ⟨fun hσ ↦ ?_, ?_⟩
@@ -306,11 +318,11 @@ theorem mem_diagramSymmetry_D_iff_of_five_le {n : ℕ} (hn : 5 ≤ n) {σ : Equi
     · exact (D n).diagramSymmetry.one_mem
     · exact graphPermD_mem_diagramSymmetry (by omega)
 
-/-! ### Exceptional types `E₆` and `E₇` -/
+/-! ### Exceptional types $`E_6` and $`E_7` -/
 
 open _root_.Matrix in
-/-- **The Dynkin diagram of `E₇` has no nontrivial symmetry.** Three multiplications of the
-all-ones vector by `CartanMatrix.E 7` produce `(4, 9, 1, -10, 6, -5, 5)`, whose entries are
+/-- *The Dynkin diagram of $`E_7` has no nontrivial symmetry.* Three multiplications of the
+all-ones vector by {lean}`CartanMatrix.E 7` produce $`(4, 9, 1, -10, 6, -5, 5)`, whose entries are
 pairwise distinct. -/
 @[simp]
 theorem diagramSymmetry_E7_eq_bot : E7.diagramSymmetry = ⊥ := by
@@ -325,7 +337,7 @@ theorem diagramSymmetry_E7_eq_bot : E7.diagramSymmetry = ⊥ := by
   exact congrArg Fin.val (hinj (congrFun hfix i))
 
 open _root_.Matrix in
-/-- A diagram symmetry of `E₆` fixing node `0` is the identity. -/
+/-- A diagram symmetry of $`E_6` fixing node $`0` is the identity. -/
 private theorem eq_one_of_mem_diagramSymmetry_E6_of_apply_zero {σ : Equiv.Perm (Fin 6)}
     (hσ : σ ∈ E6.diagramSymmetry) (h0 : σ 0 = 0) : σ = 1 := by
   have hsub : (CartanMatrix.E 6).submatrix σ σ = CartanMatrix.E 6 :=
@@ -360,8 +372,8 @@ private theorem eq_one_of_mem_diagramSymmetry_E6_of_apply_zero {σ : Equiv.Perm 
   exacts [h0, h1, h2, h3, h4, h5]
 
 open _root_.Matrix in
-/-- **Classification of diagram symmetries of `E₆`**: a node permutation preserves the `E₆` Cartan
-matrix if and only if it is the identity or `TauCeti.graphPermE6`. -/
+/-- *Classification of diagram symmetries of $`E_6`*: a node permutation preserves the $`E_6` Cartan
+matrix if and only if it is the identity or {name}`TauCeti.graphPermE6`. -/
 theorem mem_diagramSymmetry_E6_iff {σ : Equiv.Perm (Fin 6)} :
     σ ∈ E6.diagramSymmetry ↔ σ = 1 ∨ σ = graphPermE6 := by
   refine ⟨fun hσ ↦ ?_, ?_⟩
@@ -390,8 +402,9 @@ theorem mem_diagramSymmetry_E6_iff {σ : Equiv.Perm (Fin 6)} :
 
 /-! ### Cycle orthogonality of simply-laced diagram symmetries -/
 
-/-- For odd `n`, every diagram symmetry of `Aₙ` has pairwise orthogonal cycles: distinct reversed
-nodes `i` and `i.rev` have indices of the same parity, so they cannot be consecutive. -/
+/-- For odd {lean}`n`, every diagram symmetry of $`A_n` has pairwise orthogonal cycles: distinct
+reversed nodes {lean}`i` and {lean}`i.rev` have indices of the same parity, so they cannot be
+consecutive. -/
 theorem cartanMatrix_A_eq_zero_of_sameCycle_of_odd {n : ℕ} (hn : Odd n)
     {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ (A n).diagramSymmetry) {i j : Fin n}
     (hcycle : σ.SameCycle i j) (hne : i ≠ j) : (A n).cartanMatrix i j = 0 := by
@@ -409,8 +422,8 @@ theorem cartanMatrix_A_eq_zero_of_sameCycle_of_odd {n : ℕ} (hn : Odd n)
       have := j.isLt
       (split_ifs <;> simp_all); omega
 
-/-- Under chain reversal of `A₂ₙ` (`1 ≤ n`), the middle pair `(n - 1, n)` has Cartan pairing
-`-1`. -/
+/-- Under chain reversal of $`A_{2n}` ($`1 \le n`), the middle pair $`(n - 1, n)` has Cartan pairing
+$`-1`. -/
 theorem cartanMatrix_A_even_mid {n : ℕ} (hn : 1 ≤ n) :
     (A (2 * n)).cartanMatrix (⟨n - 1, by omega⟩ : Fin (2 * n))
       (⟨n, by omega⟩ : Fin (2 * n)) = -1 := by
@@ -419,8 +432,8 @@ theorem cartanMatrix_A_even_mid {n : ℕ} (hn : 1 ≤ n) :
     left; simp; omega
   simpa only [cartanMatrix_A] using h
 
-/-- Under chain reversal of `A₂ₙ`, two distinct nodes in the same orbit have zero Cartan pairing
-if and only if they do not form the adjacent middle orbit `{n - 1, n}`. -/
+/-- Under chain reversal of $`A_{2n}`, two distinct nodes in the same orbit have zero Cartan pairing
+if and only if they do not form the adjacent middle orbit $`\{n - 1, n\}`. -/
 theorem cartanMatrix_A_even_graphPermA_eq_zero_iff {n : ℕ} {i j : Fin (2 * n)}
     (hcycle : (graphPermA (2 * n)).SameCycle i j) (hne : i ≠ j) :
     (A (2 * n)).cartanMatrix i j = 0 ↔ (i : ℕ) ≠ n - 1 ∧ (j : ℕ) ≠ n - 1 := by
@@ -435,9 +448,9 @@ theorem cartanMatrix_A_even_graphPermA_eq_zero_iff {n : ℕ} {i j : Fin (2 * n)}
     have := j.isLt
     split_ifs <;> simp_all <;> omega
 
-/-- Every diagram symmetry of `Dₙ` (`4 ≤ n`) has pairwise orthogonal cycles: in `D₄` the central
-node `2` is fixed and the three outer nodes `{0, 1, 3}` are mutually orthogonal, while for `5 ≤ n`
-only the two orthogonal fork leaves `0` and `1` can be exchanged. -/
+/-- Every diagram symmetry of $`D_n` ($`4 \le n`) has pairwise orthogonal cycles: in $`D_4` the
+central node $`2` is fixed and the three outer nodes $`\{0, 1, 3\}` are mutually orthogonal, while
+for $`5 \le n` only the two orthogonal fork leaves $`0` and $`1` can be exchanged. -/
 theorem cartanMatrix_D_eq_zero_of_sameCycle {n : ℕ} (hn : 4 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ (D n).diagramSymmetry) {i j : Fin n}
     (hcycle : σ.SameCycle i j) (hne : i ≠ j) : (D n).cartanMatrix i j = 0 := by
@@ -465,8 +478,8 @@ theorem cartanMatrix_D_eq_zero_of_sameCycle {n : ℕ} (hn : 4 ≤ n)
         simp only [cartanMatrix_D, CartanMatrix.D, Matrix.of_apply, Fin.ext_iff]
         split_ifs <;> simp_all <;> omega
 
-/-- Every diagram symmetry of `E₆` has pairwise orthogonal cycles, since `0` is orthogonal to `5`
-and `2` is orthogonal to `4`. -/
+/-- Every diagram symmetry of $`E_6` has pairwise orthogonal cycles, since $`0` is orthogonal to
+$`5` and $`2` is orthogonal to $`4`. -/
 theorem cartanMatrix_E6_eq_zero_of_sameCycle {σ : Equiv.Perm (Fin 6)}
     (hσ : σ ∈ E6.diagramSymmetry) {i j : Fin 6}
     (hcycle : σ.SameCycle i j) (hne : i ≠ j) : E6.cartanMatrix i j = 0 := by
@@ -478,10 +491,10 @@ theorem cartanMatrix_E6_eq_zero_of_sameCycle {σ : Equiv.Perm (Fin 6)}
     · exact absurd rfl hne
     · fin_cases j <;> simp_all [cartanMatrix_E6, CartanMatrix.E]
 
-/-- **Cycle-orthogonality dichotomy for valid simply-laced Dynkin types.** For any valid
-simply-laced Dynkin type `t` and diagram symmetry `σ ∈ t.diagramSymmetry`, either distinct nodes in
-every `σ`-cycle have zero Cartan pairing, or `t = A (2 * n)` (`1 ≤ n`) and `σ` reverses the
-numbered nodes. -/
+/-- *Cycle-orthogonality dichotomy for valid simply-laced Dynkin types.* For any valid simply-laced
+Dynkin type {lean}`t` and diagram symmetry {lean}`σ ∈ t.diagramSymmetry`, either distinct nodes in
+every {lean}`σ`-cycle have zero Cartan pairing, or {forward_lean}`t = A (2 * n)` ($`1 \le n`) and
+{lean}`σ` reverses the numbered nodes. -/
 theorem cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even {t : DynkinType} (ht : t.Valid)
     (hsl : t.IsSimplyLaced) {σ : Equiv.Perm (Fin t.rank)} (hσ : σ ∈ t.diagramSymmetry) :
     (∀ i j : Fin t.rank, σ.SameCycle i j → i ≠ j → t.cartanMatrix i j = 0) ∨

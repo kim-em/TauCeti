@@ -6,46 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group acts simply transitively on the bases
 
-A root pairing has many bases, and the Weyl group moves them around: an automorphism carries a
-base to a base (`RootPairing.Base.map`). This file proves that for a finite reduced
-crystallographic root pairing the Weyl group acts **simply transitively** on its bases: for any two
-bases `b` and `b'` there is exactly one Weyl-group element `w` with `b.map w = b'`
-(`RootPairing.Base.existsUnique_map_eq`).
+A root pairing has many bases, and the Weyl group moves them around: an automorphism carries a base
+to a base ({name}`RootPairing.Base.map`). This file proves that for a finite reduced
+crystallographic root pairing the Weyl group acts *simply transitively* on its bases: for any two
+bases $`b` and $`b'` there is exactly one Weyl-group element $`w` with $`b` mapped by $`w`
+({name}`RootPairing.Base.map`) equals $`b'` ({forward}`RootPairing.Base.existsUnique_map_eq`).
 
-The argument is the classical one. Fix `b` and `b'`, and count the positive roots of `b` that a
-Weyl-group element `w` sends to negative roots of `b'`. If that count is not zero then some simple
-root `αₖ` of `b` is among them, because a positive root is built from simple roots by adding one
-simple root at a time while staying a root. Replacing `w` by `w sₖ` lowers the count by one: the
-simple reflection `sₖ` permutes the positive roots of `b` other than `αₖ` and negates `αₖ`. So some
-`w` sends every positive root of `b` to a positive root of `b'`. Such a `w` carries the simple
-roots of `b` onto those of `b'`, since the simple roots are the positive roots that are not sums of
-two positive roots (`TauCeti.mem_support_iff_isPos_and_forall_ne_add`) and `w` is additive.
-Uniqueness reduces to `TauCeti.eq_one_of_mapsTo_posRoots`: an element of the Weyl group keeping
-every positive root of one base positive is the identity. The propagation from simple roots to all
-positive roots is `TauCeti.mapsTo_posRoots_of_forall_mem_support`.
+The argument is the classical one. Fix $`b` and $`b'`, and count the positive roots of $`b` that a
+Weyl-group element $`w` sends to negative roots of $`b'`. If that count is not zero then some simple
+root $`\alpha_k` of $`b` is among them, because a positive root is built from simple roots by adding
+one simple root at a time while staying a root. Replacing $`w` by $`w s_k` lowers the count by one:
+the simple reflection $`s_k` permutes the positive roots of $`b` other than $`\alpha_k` and negates
+$`\alpha_k`. So some $`w` sends every positive root of $`b` to a positive root of $`b'`. Such a $`w`
+carries the simple roots of $`b` onto those of $`b'`, since the simple roots are the positive roots
+that are not sums of two positive roots ({name}`TauCeti.mem_support_iff_isPos_and_forall_ne_add`)
+and $`w` is additive. Uniqueness reduces to {name}`TauCeti.eq_one_of_mapsTo_posRoots`: an element of
+the Weyl group keeping every positive root of one base positive is the identity. The propagation
+from simple roots to all positive roots is {name}`TauCeti.mapsTo_posRoots_of_forall_mem_support`.
 
 ## Main results
 
-* `TauCeti.isPos_weylGroupToPerm_iff_of_mapsTo_posRoots` and
-  `TauCeti.weylGroupToPerm_mem_support_iff_of_mapsTo_posRoots`: a Weyl-group element sending the
-  positive roots of `b` to positive roots of `b'` identifies the positive roots, and the simple
-  roots, of the two bases.
-* `RootPairing.Base.exists_mapsTo_posRoots`: some Weyl-group element sends the positive roots of
-  `b` to positive roots of `b'`, and `TauCeti.eq_of_mapsTo_posRoots` says it is unique.
-* `TauCeti.map_eq_iff_mapsTo_posRoots`: `b.map w = b'` exactly when `w` sends the positive roots
-  of `b` to positive roots of `b'`.
-* `RootPairing.Base.existsUnique_map_eq`: **the Weyl group acts simply transitively on the
-  bases.**
+* {forward}`TauCeti.isPos_weylGroupToPerm_iff_of_mapsTo_posRoots` and
+  {forward}`TauCeti.weylGroupToPerm_mem_support_iff_of_mapsTo_posRoots`: a Weyl-group element
+  sending the positive roots of $`b` to positive roots of $`b'` identifies the positive roots, and
+  the simple roots, of the two bases.
+* {forward}`RootPairing.Base.exists_mapsTo_posRoots`: some Weyl-group element sends the positive
+  roots of $`b` to positive roots of $`b'`, and {forward}`TauCeti.eq_of_mapsTo_posRoots` says it is
+  unique.
+* {forward}`TauCeti.map_eq_iff_mapsTo_posRoots`: $`b` mapped by $`w` ({name}`RootPairing.Base.map`)
+  equals $`b'` exactly when $`w` sends the positive roots of $`b` to positive roots of $`b'`.
+* {forward}`RootPairing.Base.existsUnique_map_eq`: *the Weyl group acts simply transitively on the
+  bases.*
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. III,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. III,
   §10.3, Theorem (b) and (e).
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.5, Theorem 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.5, Theorem 2.
 -/
 
 public section
@@ -57,8 +61,9 @@ namespace TauCeti
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [CharZero R] {b b' : P.Base} {w : P.weylGroup}
 
-/-- An element sending the positive roots of `b` to positive roots of `b'` also sends the negative
-roots of `b` to negative roots of `b'`, so it identifies the two notions of positivity. -/
+/-- An element sending the positive roots of {lean}`b` to positive roots of {lean}`b'` also sends
+the negative roots of {lean}`b` to negative roots of {lean}`b'`, so it identifies the two notions of
+positivity. -/
 theorem isPos_weylGroupToPerm_iff_of_mapsTo_posRoots
     (h : MapsTo (P.weylGroupToPerm w) (posRoots P b) (posRoots P b')) (i : ι) :
     b'.IsPos (P.weylGroupToPerm w i) ↔ b.IsPos i := by
@@ -72,7 +77,7 @@ theorem isPos_weylGroupToPerm_iff_of_mapsTo_posRoots
 
 variable [Finite ι] [IsDomain R] [P.IsCrystallographic]
 
-/-- **An element matching the positive roots of two bases matches their simple roots.** The simple
+/-- *An element matching the positive roots of two bases matches their simple roots.* The simple
 roots are the positive roots that are not the sum of two positive roots, and a Weyl-group element
 preserves sums of roots. -/
 theorem weylGroupToPerm_mem_support_iff_of_mapsTo_posRoots
@@ -92,7 +97,8 @@ theorem weylGroupToPerm_mem_support_iff_of_mapsTo_posRoots
     rw [Ne, hadd]
     exact H _ _ ((hpos j).mp hj) ((hpos k).mp hk)
 
-/-- **A Weyl-group element carries `b` to `b'` exactly when it matches their positive roots.** -/
+/-- *A Weyl-group element carries {lean}`b` to {lean}`b'` exactly when it matches their positive
+roots.* -/
 theorem map_eq_iff_mapsTo_posRoots :
     b.map (w : P.Aut) = b' ↔ MapsTo (P.weylGroupToPerm w) (posRoots P b) (posRoots P b') := by
   classical
@@ -108,9 +114,9 @@ theorem map_eq_iff_mapsTo_posRoots :
 
 variable [P.IsReduced]
 
-/-- Right multiplication by the reflection in a simple root `αₖ` of `b` that `w` sends to a
-negative root of `b'` removes `αₖ` from the positive roots of `b` that `w` sends to negative roots
-of `b'`, and permutes the others by `sₖ`. -/
+/-- Right multiplication by the reflection in a simple root $`\alpha_k` of {lean}`b` that {lean}`w`
+sends to a negative root of {lean}`b'` removes $`\alpha_k` from the positive roots of {lean}`b` that
+{lean}`w` sends to negative roots of {lean}`b'`, and permutes the others by $`s_k`. -/
 private theorem setOf_isPos_not_isPos_mul_ofIdx {k : ι} (hk : k ∈ b.support)
     (hk' : ¬ b'.IsPos (P.weylGroupToPerm w k)) :
     {i | b.IsPos i ∧ ¬ b'.IsPos (P.weylGroupToPerm (w * RootPairing.weylGroup.ofIdx P k) i)} =
@@ -131,7 +137,7 @@ private theorem setOf_isPos_not_isPos_mul_ofIdx {k : ι} (hk : k ∈ b.support)
     exact hi' hk'
   exact ⟨⟨(hperm.mpr ⟨hi, hik⟩).1, hi'⟩, (hperm.mpr ⟨hi, hik⟩).2⟩
 
-/-- **Some Weyl-group element matches the positive roots of two bases.** -/
+/-- *Some Weyl-group element matches the positive roots of two bases.* -/
 theorem _root_.RootPairing.Base.exists_mapsTo_posRoots (b b' : P.Base) :
     ∃ w : P.weylGroup, MapsTo (P.weylGroupToPerm w) (posRoots P b) (posRoots P b') := by
   -- Induct on the number of positive roots of `b` that `w` sends to negative roots of `b'`.
@@ -155,7 +161,7 @@ theorem _root_.RootPairing.Base.exists_mapsTo_posRoots (b b' : P.Base) :
     (P.reflectionPerm k).injective (by simp), ← hw]
   exact ncard_sdiff_singleton_lt_of_mem ⟨RootPairing.Base.isPos_of_mem_support hk, hk'⟩
 
-/-- **At most one Weyl-group element matches the positive roots of two bases.** -/
+/-- *At most one Weyl-group element matches the positive roots of two bases.* -/
 theorem eq_of_mapsTo_posRoots {v : P.weylGroup}
     (hv : MapsTo (P.weylGroupToPerm v) (posRoots P b) (posRoots P b'))
     (hw : MapsTo (P.weylGroupToPerm w) (posRoots P b) (posRoots P b')) : v = w := by
@@ -165,8 +171,8 @@ theorem eq_of_mapsTo_posRoots {v : P.weylGroup}
   rw [mem_posRoots, ← isPos_weylGroupToPerm_iff_of_mapsTo_posRoots hv, hvw]
   exact (mem_posRoots P b' _).mp (hw hi)
 
-/-- **The Weyl group acts simply transitively on the bases.** Any base `b` is carried onto any
-other base `b'` by exactly one element of the Weyl group. -/
+/-- *The Weyl group acts simply transitively on the bases.* Any base {lean}`b` is carried onto any
+other base {lean}`b'` by exactly one element of the Weyl group. -/
 theorem _root_.RootPairing.Base.existsUnique_map_eq (b b' : P.Base) :
     ∃! w : P.weylGroup, b.map (w : P.Aut) = b' := by
   simp only [map_eq_iff_mapsTo_posRoots]

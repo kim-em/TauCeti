@@ -7,38 +7,45 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bond of two weights related by a positive reflection
 
-If two weights satisfy `y = s_β x` for a positive root `β` of a root pairing with a base, their
-**bond** is `⟨y, β^∨⟩ = -⟨x, β^∨⟩`. For `y ≠ x` in a reduced root pairing the positive root `β` is
-unique (`TauCeti.eq_of_isPos_of_reflection_eq`), so the bond depends only on the two weights. For a
-cover `y ⋖ x` of the parabolic quotient `W / W_λ`, the bond of `x λ` and `y λ` is the positive
-cover bond `b_λ(x, y)` of Chirivì–Fang–Littelmann, studied in
-`TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond`.
+If two weights satisfy $`y = s_{\beta} x` for a positive root $`\beta` of a root pairing with a
+base, their *bond* is $`\langle y, \beta^\vee \rangle = -\langle x, \beta^\vee \rangle`. For
+$`y \ne x` in a reduced root pairing the positive root $`\beta` is unique
+({name}`TauCeti.eq_of_isPos_of_reflection_eq`), so the bond depends only on the two weights. For a
+cover $`y \lessdot x` of the parabolic quotient $`W / W_{\lambda}`, the bond of $`x \lambda` and
+$`y \lambda` is the positive cover bond $`b_{\lambda}(x, y)` of Chirivì–Fang–Littelmann, studied in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.CoverBond`.
 
 ## Main definitions
 
-* `RootPairing.reflectionBond` is the bond `⟨y, β^∨⟩ = -⟨x, β^∨⟩` of two weights with
-  `y = s_β x` for a positive root `β`.
+* {forward}`RootPairing.reflectionBond` is the bond
+  $`\langle y, \beta^\vee \rangle = -\langle x, \beta^\vee \rangle` of two weights with
+  $`y = s_{\beta} x` for a positive root $`\beta`.
 
 ## Main results
 
-* `RootPairing.reflectionBond_eq_coroot'` and `RootPairing.reflectionBond_eq_neg_coroot'` compute
-  the bond in terms of any positive root label.
-* `RootPairing.reflectionBond_eq_zero_of_not_exists` says the bond of two weights not related by a
-  positive reflection is `0`, and `RootPairing.reflectionBond_self` says the bond of a weight with
-  itself is `0`.
-* `RootPairing.reflectionBond_reflection`: the bond of `x` and `s_β x` is `-⟨x, β^∨⟩`.
-* `RootPairing.reflectionBond_dvd_sub`: when `y = s_β x` for a positive root `β`, the bond of `x`
-  and `y` divides `f x - f y` for every linear form `f`.
-* `RootPairing.abs_reflectionBond_smul_smul`: the bond is invariant under the Weyl group, up to
-  sign.
+* {forward}`RootPairing.reflectionBond_eq_coroot'` and
+  {forward}`RootPairing.reflectionBond_eq_neg_coroot'` compute the bond in terms of any positive
+  root label.
+* {forward}`RootPairing.reflectionBond_eq_zero_of_not_exists` says the bond of two weights not
+  related by a positive reflection is $`0`, and {forward}`RootPairing.reflectionBond_self` says the
+  bond of a weight with itself is $`0`.
+* {forward}`RootPairing.reflectionBond_reflection`: the bond of $`x` and $`s_{\beta} x` is
+  $`-\langle x, \beta^\vee \rangle`.
+* {forward}`RootPairing.reflectionBond_dvd_sub`: when $`y = s_{\beta} x` for a positive root
+  $`\beta`, the bond of $`x` and $`y` divides $`f(x) - f(y)` for every linear form $`f`.
+* {forward}`RootPairing.abs_reflectionBond_smul_smul`: the bond is invariant under the Weyl group,
+  up to sign.
 
 ## References
 
-R. Chirivì, X. Fang, P. Littelmann, *LS algebras, valuations and Schubert varieties*,
+R. Chirivì, X. Fang, P. Littelmann, _LS algebras, valuations and Schubert varieties_,
 arXiv:2203.12992, Definition 2.1.
 -/
 
@@ -53,18 +60,21 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   (P : RootPairing ι R M N) (b : P.Base)
 
 open Classical in
-/-- The **bond** of two weights related by a reflection in a positive root: if `y = s_β x` for a
-positive root `β`, it is `⟨y, β^∨⟩ = -⟨x, β^∨⟩`. For `y ≠ x` and a reduced root pairing the
-positive root `β` is unique (`TauCeti.eq_of_isPos_of_reflection_eq`), so the bond is well defined
-(`RootPairing.reflectionBond_eq_coroot'`). If no reflection in a positive root sends `x` to `y`, the
-bond is `0`. For a cover `y ⋖ x` of the parabolic quotient `W / W_λ`, the bond of `x λ` and `y λ`
-is the positive cover bond `b_λ(x, y)`. -/
+/-- The *bond* of two weights related by a reflection in a positive root: if $`y = s_{\beta} x` for
+a positive root $`\beta`, it is $`\langle y, \beta^\vee \rangle = -\langle x, \beta^\vee \rangle`.
+For $`y \ne x` and a reduced root pairing the positive root $`\beta` is unique
+({name}`TauCeti.eq_of_isPos_of_reflection_eq`), so the bond is well defined
+({forward}`RootPairing.reflectionBond_eq_coroot'`). If no reflection in a positive root sends
+{lean}`x` to {lean}`y`, the bond is $`0`. For a cover $`y \lessdot x` of the parabolic quotient
+$`W / W_{\lambda}`, the bond of $`x \lambda` and $`y \lambda` is the positive cover bond
+$`b_{\lambda}(x, y)`. -/
 noncomputable def reflectionBond (x y : M) : R :=
   if h : ∃ β, b.IsPos β ∧ P.reflection β x = y then P.coroot' h.choose y else 0
 
 variable {P b}
 
-/-- The bond of two weights related by a reflection in a positive root `β` is `⟨y, β^∨⟩`. -/
+/-- The bond of two weights related by a reflection in a positive root {lean}`β` is
+$`\langle y, \beta^\vee \rangle`. -/
 theorem reflectionBond_eq_coroot' [P.IsReduced] {β : ι} (hβ : b.IsPos β) {x y : M}
     (h : P.reflection β x = y) (hne : y ≠ x) : P.reflectionBond b x y = P.coroot' β y := by
   have hex : ∃ β, b.IsPos β ∧ P.reflection β x = y := ⟨β, hβ, h⟩
@@ -72,18 +82,19 @@ theorem reflectionBond_eq_coroot' [P.IsReduced] {β : ι} (hβ : b.IsPos β) {x 
   rw [reflectionBond, dite_eq_left hex,
     TauCeti.eq_of_isPos_of_reflection_eq hpos hβ (hspec.trans h.symm) (by rwa [hspec])]
 
-/-- The bond of two weights related by a reflection in a positive root `β` is `-⟨x, β^∨⟩`. -/
+/-- The bond of two weights related by a reflection in a positive root {lean}`β` is
+$`-\langle x, \beta^\vee \rangle`. -/
 theorem reflectionBond_eq_neg_coroot' [P.IsReduced] {β : ι} (hβ : b.IsPos β) {x y : M}
     (h : P.reflection β x = y) (hne : y ≠ x) : P.reflectionBond b x y = -P.coroot' β x := by
   rw [reflectionBond_eq_coroot' hβ h hne, ← h, coroot'_reflection_self]
 
-/-- The bond of two weights not related by any reflection in a positive root is `0`. -/
+/-- The bond of two weights not related by any reflection in a positive root is $`0`. -/
 theorem reflectionBond_eq_zero_of_not_exists {x y : M}
     (h : ¬∃ β, b.IsPos β ∧ P.reflection β x = y) : P.reflectionBond b x y = 0 :=
   dite_eq_right h
 
-/-- The bond of a weight with itself is `0`: a reflection fixing `x` has a coroot vanishing on
-`x`. -/
+/-- The bond of a weight with itself is $`0`: a reflection fixing {lean}`x` has a coroot vanishing
+on {lean}`x`. -/
 @[simp]
 theorem reflectionBond_self [NoZeroDivisors R] (x : M) : P.reflectionBond b x x = 0 := by
   by_cases h : ∃ β, b.IsPos β ∧ P.reflection β x = x
@@ -93,8 +104,9 @@ theorem reflectionBond_self [NoZeroDivisors R] (x : M) : P.reflectionBond b x x 
     exact CharZero.eq_neg_self_iff.mp hc
   · exact reflectionBond_eq_zero_of_not_exists h
 
-/-- The bond of a weight `x` and its reflection `s_β x` in a positive root `β` is `-⟨x, β^∨⟩`. This
-holds also when `s_β x = x`, where both sides vanish. -/
+/-- The bond of a weight {lean}`x` and its reflection $`s_{\beta} x` in a positive root {lean}`β` is
+$`-\langle x, \beta^\vee \rangle`. This holds also when $`s_{\beta} x = x`, where both sides vanish.
+-/
 theorem reflectionBond_reflection [P.IsReduced] [NoZeroDivisors R] {β : ι} (hβ : b.IsPos β)
     (x : M) : P.reflectionBond b x (P.reflection β x) = -P.coroot' β x := by
   by_cases hne : P.reflection β x = x
@@ -103,9 +115,9 @@ theorem reflectionBond_reflection [P.IsReduced] [NoZeroDivisors R] {β : ι} (h�
     rw [hne, reflectionBond_self, CharZero.eq_neg_self_iff.mp hc, neg_zero]
   · exact reflectionBond_eq_neg_coroot' hβ rfl hne
 
-/-- **The bond divides the change of every linear form.** If `y = s_β x` for a positive root `β`,
-then `x - y = -⟨y, β^∨⟩ β`, so the bond of `x` and `y` divides `f x - f y` for every linear form
-`f`. -/
+/-- *The bond divides the change of every linear form.* If $`y = s_{\beta} x` for a positive root
+{lean}`β`, then $`x - y = -\langle y, \beta^\vee \rangle \beta`, so the bond of {lean}`x` and
+{lean}`y` divides {lean}`f x - f y` for every linear form {lean}`f`. -/
 theorem reflectionBond_dvd_sub [P.IsReduced] {β : ι} (hβ : b.IsPos β) {x y : M}
     (h : P.reflection β x = y) (f : Module.Dual R M) : P.reflectionBond b x y ∣ f x - f y := by
   rcases eq_or_ne y x with rfl | hne
@@ -115,9 +127,10 @@ theorem reflectionBond_dvd_sub [P.IsReduced] {β : ι} (hβ : b.IsPos β) {x y :
     map_smul, smul_eq_mul]
   exact ⟨-f (P.root β), by ring⟩
 
-/-- **The bond is invariant under the Weyl group, up to sign.** If `y = s_β x ≠ x` for a positive
-root `β`, then `|b(w x, w y)| = |b(x, y)|` for every element `w` of the Weyl group: `w y` is the
-reflection of `w x` in the root `w β`, of which either `w β` or `-w β` is positive. -/
+/-- *The bond is invariant under the Weyl group, up to sign.* If $`y = s_{\beta} x \ne x` for a
+positive root {lean}`β`, then $`|b(w x, w y)| = |b(x, y)|` for every element {lean}`w` of the Weyl
+group: $`w y` is the reflection of $`w x` in the root $`w \beta`, of which either $`w \beta` or
+$`-w \beta` is positive. -/
 theorem abs_reflectionBond_smul_smul [LinearOrder R] [P.IsReduced] {β : ι}
     (hβ : b.IsPos β) {x y : M} (h : P.reflection β x = y) (hne : y ≠ x) (w : P.weylGroup) :
     |P.reflectionBond b (w • x) (w • y)| = |P.reflectionBond b x y| := by
@@ -166,9 +179,10 @@ theorem reflectionBond_smul_nsmul [P.IsReduced] (n : ℕ) (lam : M) (x y : P.wey
 
 end IntegerScaling
 
-/-- **Translating by a weight on every wall leaves bonds unchanged.** If every coroot vanishes on
-`χ`, as for a central weight, every reflection fixes `χ`, so `s_β (x + χ) = y + χ` exactly when
-`s_β x = y`, with the same pairing `⟨y + χ, β^∨⟩ = ⟨y, β^∨⟩`. -/
+/-- *Translating by a weight on every wall leaves bonds unchanged.* If every coroot vanishes on
+{lean}`χ`, as for a central weight, every reflection fixes {lean}`χ`, so
+$`s_{\beta} (x + \chi) = y + \chi` exactly when $`s_{\beta} x = y`, with the same pairing
+$`\langle y + \chi, \beta^\vee \rangle = \langle y, \beta^\vee \rangle`. -/
 theorem reflectionBond_add_add [P.IsReduced] [NoZeroDivisors R] {χ : M}
     (hχ : ∀ i, P.coroot' i χ = 0) (x y : M) :
     P.reflectionBond b (x + χ) (y + χ) = P.reflectionBond b x y := by

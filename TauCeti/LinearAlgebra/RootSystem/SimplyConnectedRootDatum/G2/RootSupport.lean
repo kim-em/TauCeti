@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive combinations of two roots in G₂
 
-The factors in a Chevalley commutator are indexed by roots `mα + nβ` with both coefficients
-positive. For the pinned integral G₂ datum, this file determines that entire support for every
-independent pair, not only for a pair of simple roots. The support is empty, a singleton, a
-three-element set for two short roots with short sum, or one of two four-element sets for a
-short–long pair. In particular the mixed term has coefficients `(3, 2)` in the short–long
-orientation and `(2, 3)` in the reverse orientation.
+The factors in a Chevalley commutator are indexed by roots $`m\alpha + n\beta` with both
+coefficients positive. For the pinned integral G₂ datum, this file determines that entire support
+for every independent pair, not only for a pair of simple roots. The support is empty, a singleton,
+a three-element set for two short roots with short sum, or one of two four-element sets for a
+short–long pair. In particular the mixed term has coefficients $`(3, 2)` in the short–long
+orientation and $`(2, 3)` in the reverse orientation.
 
-`g2PositiveRootSupport` records these sets using the existing root, length and pairing tables.
-`mem_g2PositiveRootSupport_iff` identifies them with the actual positive combinations for
-arbitrary natural coefficients. Thus the finite sets can index a product without overlooking
-higher root terms. No group commutator identity is asserted here.
+{forward (full := TauCeti.DynkinType.g2PositiveRootSupport)}`g2PositiveRootSupport` records these
+sets using the existing root, length and pairing tables.
+{forward (full := TauCeti.DynkinType.mem_g2PositiveRootSupport_iff)}`mem_g2PositiveRootSupport_iff`
+identifies them with the actual positive combinations for arbitrary natural coefficients. Thus the
+finite sets can index a product without overlooking higher root terms. No group commutator identity
+is asserted here.
 
 The proof uses the two coordinate determinants to recover the coefficients of an independent
 pair and checks the resulting finite root-table calculations in the kernel.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate IX, for the coordinates.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate IX, for the coordinates.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 -/
 
 public section
@@ -42,7 +47,7 @@ open Set
 root datum. The first coordinate multiplies the first root. An absent root sum gives empty
 support; a short–long pair has four terms, two short roots with short sum have three, and the
 remaining root sums give one term. Correctness for independent roots is
-`mem_g2PositiveRootSupport_iff`. -/
+{forward}`mem_g2PositiveRootSupport_iff`. -/
 def g2PositiveRootSupport (i j : Fin 12) : Finset (ℕ × ℕ) :=
   if g2Root i + g2Root j ∈ range g2Root then
     if g2Length i = 1 ∧ g2Length j = 3 then {(1, 1), (2, 1), (3, 1), (3, 2)}

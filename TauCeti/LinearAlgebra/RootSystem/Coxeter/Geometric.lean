@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.Coxeter.Geometric.Gram
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.DynkinType
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric Gram matrix of a generalized Cartan matrix
@@ -17,10 +20,10 @@ weight, the rescaling identity holds if the nodes coincide or their Cartan
 product is less than four.
 
 When all off-diagonal products are below four, scaling each unit root by
-`√(d i)` for positive rational symmetrizing weights `d i` takes twice the geometric
+$`\sqrt{d i}` for positive rational symmetrizing weights $`d(i)` takes twice the geometric
 Gram matrix to the symmetrized Cartan matrix over the reals. Thus the two matrices
 are positive definite together
-(`Matrix.IsGeneralizedCartan.posDef_symmetrization_iff_posDef_geometricGram`).
+({forward}`Matrix.IsGeneralizedCartan.posDef_symmetrization_iff_posDef_geometricGram`).
 In particular every finite-type Cartan matrix gives a positive definite geometric
 Gram matrix. This gives the Dynkin cases of Davis, *The Geometry and Topology of
 Coxeter Groups*, Lemma C.2.1.

@@ -8,36 +8,40 @@ module
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.LinearAlgebra.RootSystem.LacingNumber
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared root lengths of an invariant form and the Dynkin type
 
-For a reduced irreducible crystallographic root system whose base has Cartan type `t`, this file
-computes the squared lengths of the roots for an arbitrary invariant form: up to one nonzero
-scale `s`, the simple root at node `i` has squared length `s * t.rootLength i`, and the set of all
-squared root lengths is `{s, r * s}` for `r` the lacing number of `t`. Both values occur. So the
-ratio of the two squared lengths of Mathlib's two-length theorem
-`RootPairing.InvariantForm.exists_apply_eq_or` is `1` for the types `A`, `D`, `E`, is `2` for `B`,
-`C`, `F₄` and is `3` for `G₂`.
+For a reduced irreducible crystallographic root system whose base has Cartan type $`t`, this file
+computes the squared lengths of the roots for an arbitrary invariant form: up to one nonzero scale
+$`s`, the simple root at node $`i` has squared length $`s \cdot \operatorname{rootLength}_t(i)`, and
+the set of all squared root lengths is $`\{s, r s\}` for $`r` the lacing number of $`t`. Both values
+occur. So the ratio of the two squared lengths of Mathlib's two-length theorem
+{name}`RootPairing.InvariantForm.exists_apply_eq_or` is $`1` for the types $`A`, $`D`, $`E`, is $`2`
+for $`B`, $`C`, $`F_4` and is $`3` for $`G_2`.
 
 The comparison goes through the identity
-`⟨αⱼ, αᵢ^∨⟩ ⟨αᵢ, αᵢ⟩ = ⟨αᵢ, αⱼ^∨⟩ ⟨αⱼ, αⱼ⟩`, which makes the squared lengths of the simple roots a
-right symmetriser of the Cartan matrix, as is the table `TauCeti.DynkinType.rootLength`. Since the
-Dynkin diagram is connected, two such symmetrisers are proportional. Every root has the squared
-length of a simple root, by `RootPairing.InvariantForm.exists_mem_support_apply_root_root_eq`.
+$`\langle \alpha_j, \alpha_i^\vee \rangle \langle \alpha_i, \alpha_i \rangle = \langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_j \rangle`,
+which makes the squared lengths of the simple roots a right symmetriser of the Cartan matrix, as is
+the table {name}`TauCeti.DynkinType.rootLength`. Since the Dynkin diagram is connected, two such
+symmetrisers are proportional. Every root has the squared length of a simple root, by
+{name}`RootPairing.InvariantForm.exists_mem_support_apply_root_root_eq`.
 
 ## Main results
 
-* `RootPairing.InvariantForm.exists_forall_apply_root_root_eq_mul_rootLength`: the squared lengths
-  of the simple roots are one scale times the length table of the type.
-* `RootPairing.InvariantForm.exists_range_apply_root_root_eq`: the set of all squared root lengths
-  is `{s, r * s}`, with `r` the lacing number.
-* `RootPairing.InvariantForm.exists_pos_range_apply_root_root_eq`: the same with `0 < s` for a
-  positive-definite form.
+* {forward}`RootPairing.InvariantForm.exists_forall_apply_root_root_eq_mul_rootLength`: the squared
+  lengths of the simple roots are one scale times the length table of the type.
+* {forward}`RootPairing.InvariantForm.exists_range_apply_root_root_eq`: the set of all squared root
+  lengths is $`\{s, r s\}`, with $`r` the lacing number.
+* {forward}`RootPairing.InvariantForm.exists_pos_range_apply_root_root_eq`: the same with $`0 < s`
+  for a positive-definite form.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press, 2017, Appendix C(g), table (180).
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press, 2017, Appendix C(g), table (180).
 -/
 
 public section
@@ -53,10 +57,10 @@ section CharZero
 
 variable [CharZero K]
 
-/-- **The simple roots of an irreducible root system have squared lengths proportional to the
-length table of its Dynkin type.** The matching `e` of the base with the nodes of `t` is taken as
-data so that the statement can name the node; any witness of `TauCeti.HasCartanType` supplies
-one. -/
+/-- *The simple roots of an irreducible root system have squared lengths proportional to the length
+table of its Dynkin type.* The matching {lean}`e` of the base with the nodes of {lean}`t` is taken
+as data so that the statement can name the node; any witness of {name}`TauCeti.HasCartanType`
+supplies one. -/
 theorem exists_forall_apply_root_root_eq_mul_rootLength [Nonempty ι] (B : P.InvariantForm)
     {b : P.Base} {t : DynkinType} {e : b.support ≃ Fin t.rank}
     (he : ∀ i j, b.cartanMatrix i j = t.cartanMatrix (e i) (e j)) :
@@ -89,9 +93,9 @@ theorem exists_forall_apply_root_root_eq_mul_rootLength [Nonempty ι] (B : P.Inv
     rw [← hB, hu]
     linear_combination (-(B.form (P.root i₀) (P.root i₀) / (t.rootLength (e i₀') : K))) * hA
 
-/-- **The squared root lengths of an irreducible root system.** For a base of valid Cartan type `t`,
-any invariant form has a nonzero scale `s` such that the squared lengths of the roots are exactly
-`s` and `r * s`, with `r` the lacing number of `t`. -/
+/-- *The squared root lengths of an irreducible root system.* For a base of valid Cartan type
+{lean}`t`, any invariant form has a nonzero scale $`s` such that the squared lengths of the roots
+are exactly $`s` and $`r \cdot s`, with $`r` the lacing number of {lean}`t`. -/
 theorem exists_range_apply_root_root_eq (B : P.InvariantForm) {b : P.Base} {t : DynkinType}
     (h : HasCartanType P b t) (ht : t.Valid) :
     ∃ s : K, s ≠ 0 ∧ Set.range (fun k ↦ B.form (P.root k) (P.root k)) =
@@ -116,9 +120,9 @@ theorem exists_range_apply_root_root_eq (B : P.InvariantForm) {b : P.Base} {t : 
 
 end CharZero
 
-/-- **The squared root lengths of a positive-definite invariant form.** For a base of valid Cartan
-type `t` there is a positive `s` such that the squared lengths of the roots are exactly `s` and
-`r * s`, with `r` the lacing number of `t`. -/
+/-- *The squared root lengths of a positive-definite invariant form.* For a base of valid Cartan
+type {lean}`t` there is a positive $`s` such that the squared lengths of the roots are exactly $`s`
+and $`r \cdot s`, with $`r` the lacing number of {lean}`t`. -/
 theorem exists_pos_range_apply_root_root_eq [LinearOrder K] [IsStrictOrderedRing K]
     (B : P.InvariantForm) (hB : B.form.toQuadraticMap.PosDef) {b : P.Base} {t : DynkinType}
     (h : HasCartanType P b t) (ht : t.Valid) :

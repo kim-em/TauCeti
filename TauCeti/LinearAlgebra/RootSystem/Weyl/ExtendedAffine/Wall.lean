@@ -6,64 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Alcove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `Ω` on the walls of the fundamental alcove
+# The action of $`\Omega` on the walls of the fundamental alcove
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root pairing `P`, with simple
-roots `αᵢ`, highest root `θ` and fundamental alcove `A` in the coweight space `N`. The walls of `A`
-are the zero sets of the **affine simple roots** (`RootPairing.Base.affineSimpleRoot`, defined
-with the fundamental alcove), indexed by the nodes of the affine Dynkin diagram, `Option b.support`:
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root pairing $`P`, with
+simple roots $`\alpha_i`, highest root $`\theta` and fundamental alcove $`A` in the coweight space
+$`N`. The walls of $`A` are the zero sets of the *affine simple roots*
+({name}`RootPairing.Base.affineSimpleRoot`, defined with the fundamental alcove), indexed by the
+nodes of the affine Dynkin diagram, $`\operatorname{Option}(b.\operatorname{support})`:
 
-`a₀ = 1 - θ` at the affine node `0`, and `aᵢ = αᵢ` at a node `i`,
+$`a_0 = 1 - \theta` at the affine node $`0`, and $`a_i = \alpha_i` at a node $`i`,
 
-so that `A = {x | aₖ(x) > 0 for every node k}`. Their linear parts are the affine simple roots
-`α₀ = -θ` and `αᵢ` of the affine Cartan matrix `RootPairing.Base.affineCartanMatrix`, and writing
-`θ = ∑ mᵢ αᵢ` and `m₀ = 1` they satisfy the null-root relation `∑ₖ mₖ aₖ = 1`.
+so that $`A = \{x \mid a_k(x) > 0 \text{ for every node } k\}`. Their linear parts are the affine
+simple roots $`\alpha_0 = -\theta` and $`\alpha_i` of the affine Cartan matrix
+{name}`RootPairing.Base.affineCartanMatrix`, and writing $`\theta = \sum m_i \alpha_i` and
+$`m_0 = 1` they satisfy the null-root relation $`\sum_k m_k a_k = 1`.
 
-This file proves that the stabilizer `Ω` of `A` in the extended affine Weyl group
-(`RootPairing.fundamentalAlcoveStabilizer`) permutes the walls of `A`: for every `ω ∈ Ω` there is
-a permutation `σ` of the nodes with `a_{σ k} ∘ ω = aₖ`, so that `ω` carries the wall `aₖ = 0` onto
-the wall `a_{σ k} = 0`. This defines a homomorphism `Ω → Perm (Option b.support)`
-(`RootPairing.fundamentalAlcoveStabilizerToPerm`), and its image consists of symmetries of the
-affine Cartan matrix: `σ` preserves every Cartan integer `⟨αₖ, αₗ^∨⟩`
-(`RootPairing.fundamentalAlcoveStabilizerToPerm_mem_matrixSymmetryGroup`). For a root system the
-action is faithful (`RootPairing.fundamentalAlcoveStabilizerToPerm_injective`): an element of `Ω`
-fixing every wall fixes the values of the simple roots, which determine a point of `N`.
+This file proves that the stabilizer $`\Omega` of $`A` in the extended affine Weyl group
+({name}`RootPairing.fundamentalAlcoveStabilizer`) permutes the walls of $`A`: for every
+$`\omega \in \Omega` there is a permutation $`\sigma` of the nodes with
+$`a_{\sigma k} \circ \omega = a_k`, so that $`\omega` carries the wall $`a_k = 0` onto the wall
+$`a_{\sigma k} = 0`. This defines a homomorphism
+$`\Omega \to \operatorname{Perm}(\operatorname{Option}(\operatorname{support}(b)))`
+({forward}`RootPairing.fundamentalAlcoveStabilizerToPerm`), and its image consists of symmetries of
+the affine Cartan matrix: $`\sigma` preserves every Cartan integer
+$`\langle \alpha_k, \alpha_l^\vee \rangle`
+({forward}`RootPairing.fundamentalAlcoveStabilizerToPerm_mem_matrixSymmetryGroup`). For a root
+system the action is faithful ({forward}`RootPairing.fundamentalAlcoveStabilizerToPerm_injective`):
+an element of $`\Omega` fixing every wall fixes the values of the simple roots, which determine a
+point of $`N`.
 
 ## The argument
 
-An element `ω ∈ Ω` permutes the affine roots `α + n`, so each `aₖ ∘ ω⁻¹` is an affine root, and it
-is positive on `A` because `ω⁻¹(A) = A`. Measure an affine root `α + n` by its height
-`ht(α) + n h`, where `h = ht(θ) + 1`; this is `h` times its value at the point `x₀ ∈ A` at which
-every simple root takes the value `1 / h`, so a positive affine root has height at least `1`, and
-the affine simple roots have height exactly `1`. The null-root relation, evaluated at `ω⁻¹ x₀`,
-gives `∑ₖ mₖ ht(aₖ ∘ ω⁻¹) = ∑ₖ mₖ`. Since every mark `mₖ` is positive, every `aₖ ∘ ω⁻¹` has height
-`1`. An affine root of height `1` is an affine simple root: either `n = 0` and `α` is a root of
-height `1`, hence simple (`RootPairing.Base.height_eq_one_iff`), or `n = 1` and `α` has height
-`-ht(θ)`, hence is `-θ`. The Cartan integers are preserved because the linear part of `ω` lies in
+An element $`\omega \in \Omega` permutes the affine roots $`\alpha + n`, so each
+$`a_k \circ \omega^{-1}` is an affine root, and it is positive on $`A` because
+$`\omega^{-1}(A) = A`. Measure an affine root $`\alpha + n` by its height $`ht(\alpha) + n h`, where
+$`h = ht(\theta) + 1`; this is $`h` times its value at the point $`x_0 \in A` at which every simple
+root takes the value $`1 / h`, so a positive affine root has height at least $`1`, and the affine
+simple roots have height exactly $`1`. The null-root relation, evaluated at $`\omega^{-1} x_0`,
+gives $`\sum_k m_k \operatorname{ht}(a_k \circ \omega^{-1}) = \sum_k m_k`. Since every mark $`m_k`
+is positive, every $`a_k \circ \omega^{-1}` has height $`1`. An affine root of height $`1` is an
+affine simple root: either $`n = 0` and $`\alpha` is a root of height $`1`, hence simple
+({name}`RootPairing.Base.height_eq_one_iff`), or $`n = 1` and $`\alpha` has height $`-ht(\theta)`,
+hence is $`-\theta`. The Cartan integers are preserved because the linear part of $`\omega` lies in
 the Weyl group, which preserves the pairing of roots and coroots
-(`RootPairing.pairing_eq_of_root'_apply_eq`).
+({name}`RootPairing.pairing_eq_of_root'_apply_eq`).
 
 ## Main definitions
 
-* `RootPairing.fundamentalAlcoveStabilizerToPerm`: the action of `Ω` on the nodes of the affine
-  Dynkin diagram, through its action on the walls of the fundamental alcove.
-* `RootPairing.fundamentalAlcoveStabilizerToMatrixSymmetryGroup`: the same action, as a
+* {forward}`RootPairing.fundamentalAlcoveStabilizerToPerm`: the action of $`\Omega` on the nodes of
+  the affine Dynkin diagram, through its action on the walls of the fundamental alcove.
+* {forward}`RootPairing.fundamentalAlcoveStabilizerToMatrixSymmetryGroup`: the same action, as a
   homomorphism to the symmetry group of the affine Cartan matrix.
 
 ## Main results
 
-* `RootPairing.affineSimpleRoot_fundamentalAlcoveStabilizerToPerm_apply`: `a_{σ k}(ω x) = aₖ(x)`.
-* `RootPairing.fundamentalAlcoveStabilizerToPerm_mem_matrixSymmetryGroup`: **the action of `Ω` on
-  the walls preserves the affine Cartan matrix.**
-* `RootPairing.fundamentalAlcoveStabilizerToPerm_injective`: for a root system the action is
-  faithful.
+* {forward}`RootPairing.affineSimpleRoot_fundamentalAlcoveStabilizerToPerm_apply`:
+  $`a_{\sigma k}(\omega x) = a_k(x)`.
+* {forward}`RootPairing.fundamentalAlcoveStabilizerToPerm_mem_matrixSymmetryGroup`: *the action of
+  $`\Omega` on the walls preserves the affine Cartan matrix.*
+* {forward}`RootPairing.fundamentalAlcoveStabilizerToPerm_injective`: for a root system the action
+  is faithful.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §2.3 (the group `Ω` and its
-  action on the extended Dynkin diagram).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §2.3 (the group $`\Omega` and
+  its action on the extended Dynkin diagram).
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §1.
 -/
@@ -76,7 +88,7 @@ namespace RootPairing
 
 variable {ι R M N : Type*}
 
-/-! ### `Ω` permutes the affine simple roots -/
+/-! ### $`\Omega` permutes the affine simple roots -/
 
 section Field
 
@@ -86,7 +98,7 @@ variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Mod
 
 omit [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible] in
 /-- An element of the extended affine Weyl group carries each affine simple root to an affine root
-`α + n`. -/
+$`\alpha + n`. -/
 private lemma exists_affineSimpleRoot_apply_eq_root'_add {f : N ≃ᵃ[R] N}
     (hf : f ∈ P.extendedAffineWeylGroup) (k : Option b.support) :
     ∃ (j : ι) (n : ℤ), ∀ x, b.affineSimpleRoot k (f x) = P.root' j x + n := by
@@ -98,8 +110,9 @@ private lemma exists_affineSimpleRoot_apply_eq_root'_add {f : N ≃ᵃ[R] N}
     · exact ⟨0, by simp⟩
   exact ⟨j, m + c, fun x ↦ by rw [b.affineSimpleRoot_eq_root'_add, hm, hc]; push_cast; ring⟩
 
-/-- **An element of `Ω` carries each affine simple root to an affine simple root**: for `f` in the
-stabilizer of the fundamental alcove, `aₖ ∘ f` is again an affine simple root. -/
+/-- *An element of $`\Omega` carries each affine simple root to an affine simple root*: for
+{lean}`f` in the stabilizer of the fundamental alcove, $`a_k \circ f` is again an affine simple
+root. -/
 private lemma exists_affineSimpleRoot_comp_eq {f : N ≃ᵃ[R] N}
     (hf : f ∈ P.fundamentalAlcoveStabilizer b) (k : Option b.support) :
     ∃ l, ∀ x, b.affineSimpleRoot k (f x) = b.affineSimpleRoot l x := by
@@ -143,7 +156,7 @@ private lemma exists_affineSimpleRoot_comp_eq {f : N ≃ᵃ[R] N}
   obtain ⟨l, hl⟩ := b.exists_affineSimpleRoot_eq_of_height_eq_one hH1
   exact ⟨l, fun x ↦ (hjn k x).trans (hl x).symm⟩
 
-/-- For `f` in `Ω`, the node `l` with `a_l ∘ f = aₖ`. -/
+/-- For {lean}`f` in $`\Omega`, the node $`l` with $`a_l \circ f = a_k`. -/
 private noncomputable def wallIndex {f : N ≃ᵃ[R] N} (hf : f ∈ P.fundamentalAlcoveStabilizer b)
     (k : Option b.support) : Option b.support :=
   (exists_affineSimpleRoot_comp_eq b (inv_mem hf) k).choose
@@ -163,11 +176,11 @@ private lemma wallIndex_eq_iff {f : N ≃ᵃ[R] N} (hf : f ∈ P.fundamentalAlco
   obtain ⟨x, rfl⟩ := f.surjective y
   rw [affineSimpleRoot_wallIndex_apply, h]
 
-/-- **The action of `Ω` on the walls of the fundamental alcove.** An element `ω` of the stabilizer
-`Ω` of the fundamental alcove in the extended affine Weyl group carries the wall `aₖ = 0` of the
-alcove onto the wall `a_{σ k} = 0`, where `σ` is the permutation of the nodes of the affine
-Dynkin diagram with `a_{σ k} ∘ ω = aₖ`
-(`RootPairing.affineSimpleRoot_fundamentalAlcoveStabilizerToPerm_apply`). -/
+/-- *The action of $`\Omega` on the walls of the fundamental alcove.* An element $`\omega` of the
+stabilizer $`\Omega` of the fundamental alcove in the extended affine Weyl group carries the wall
+$`a_k = 0` of the alcove onto the wall $`a_{\sigma k} = 0`, where $`\sigma` is the permutation of
+the nodes of the affine Dynkin diagram with $`a_{\sigma k} \circ \omega = a_k`
+({forward}`RootPairing.affineSimpleRoot_fundamentalAlcoveStabilizerToPerm_apply`). -/
 noncomputable def fundamentalAlcoveStabilizerToPerm :
     P.fundamentalAlcoveStabilizer b →* Equiv.Perm (Option b.support) where
   toFun ω :=
@@ -186,8 +199,9 @@ noncomputable def fundamentalAlcoveStabilizerToPerm :
         (ω₁ * ω₂).property).mpr
       fun x ↦ by simp [affineSimpleRoot_wallIndex_apply]
 
-/-- **`ω` carries the wall `aₖ = 0` onto the wall `a_{σ k} = 0`**: `a_{σ k}(ω x) = aₖ(x)`, where
-`σ = fundamentalAlcoveStabilizerToPerm b ω`. -/
+/-- *{lean}`ω` carries the wall $`a_k = 0` onto the wall $`a_{\sigma k} = 0`*:
+$`a_{\sigma k}(\omega x) = a_k(x)`, where
+$`\sigma = \operatorname{fundamentalAlcoveStabilizerToPerm}(b, \omega)`. -/
 @[simp]
 theorem affineSimpleRoot_fundamentalAlcoveStabilizerToPerm_apply
     (ω : P.fundamentalAlcoveStabilizer b) (k : Option b.support) (x : N) :
@@ -195,16 +209,18 @@ theorem affineSimpleRoot_fundamentalAlcoveStabilizerToPerm_apply
       b.affineSimpleRoot k x :=
   affineSimpleRoot_wallIndex_apply b ω.property k x
 
-/-- The permutation of the nodes induced by `ω ∈ Ω` is characterized by `a_{σ k} ∘ ω = aₖ`. -/
+/-- The permutation of the nodes induced by $`\omega \in \Omega` is characterized by
+$`a_{\sigma k} \circ \omega = a_k`. -/
 theorem fundamentalAlcoveStabilizerToPerm_apply_eq_iff (ω : P.fundamentalAlcoveStabilizer b)
     {k l : Option b.support} :
     fundamentalAlcoveStabilizerToPerm b ω k = l ↔
       ∀ x, b.affineSimpleRoot l (ω.val x) = b.affineSimpleRoot k x :=
   wallIndex_eq_iff b ω.property
 
-/-- **The action of `Ω` on the walls of the fundamental alcove preserves the affine Cartan
-matrix**: the permutation `σ` of the nodes induced by `ω ∈ Ω` satisfies
-`⟨α_{σ k}, α_{σ l}^∨⟩ = ⟨αₖ, αₗ^∨⟩`, so it is an automorphism of the affine Dynkin diagram. -/
+/-- *The action of $`\Omega` on the walls of the fundamental alcove preserves the affine Cartan
+matrix*: the permutation $`\sigma` of the nodes induced by $`\omega \in \Omega` satisfies
+$`\langle \alpha_{\sigma k}, \alpha_{\sigma l}^\vee \rangle = \langle \alpha_k, \alpha_l^\vee \rangle`,
+so it is an automorphism of the affine Dynkin diagram. -/
 theorem fundamentalAlcoveStabilizerToPerm_mem_matrixSymmetryGroup
     (ω : P.fundamentalAlcoveStabilizer b) :
     fundamentalAlcoveStabilizerToPerm b ω ∈ TauCeti.matrixSymmetryGroup b.affineCartanMatrix := by
@@ -243,9 +259,9 @@ lemma coe_fundamentalAlcoveStabilizerToMatrixSymmetryGroup_apply
       fundamentalAlcoveStabilizerToPerm b ω :=
   (rfl)
 
-/-- **For a root system, `Ω` acts faithfully on the affine Dynkin diagram**: an element fixing
+/-- *For a root system, $`\Omega` acts faithfully on the affine Dynkin diagram*: an element fixing
 every wall of the fundamental alcove is the identity, since the simple roots then take the same
-values at `x` and at `ω x`, and they determine a point of the coweight space. -/
+values at $`x` and at $`\omega x`, and they determine a point of the coweight space. -/
 theorem fundamentalAlcoveStabilizerToPerm_injective [P.IsRootSystem] :
     Function.Injective (fundamentalAlcoveStabilizerToPerm b) := by
   rw [← MonoidHom.ker_eq_bot_iff, eq_bot_iff]

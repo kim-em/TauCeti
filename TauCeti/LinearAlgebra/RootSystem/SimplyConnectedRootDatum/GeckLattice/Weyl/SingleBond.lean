@@ -9,29 +9,31 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLatt
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 import TauCeti.Algebra.Lie.Presentation.Serre.SingleBond
 
+set_option doc.verso true
+
 /-!
 # The parameter sign at a single bond of the Geck carrier
 
-For two simple roots joined by a single bond, the Weyl presentations `([i], j)` and
-`([j], i)` represent the same sum root. Their root-subgroup parameters have opposite signs.
+For two simple roots joined by a single bond, the Weyl presentations $`([i], j)` and
+$`([j], i)` represent the same sum root. Their root-subgroup parameters have opposite signs.
 The equality here holds over every commutative ring, including nonreduced rings and rings of
 characteristic two. It is a comparison of the actual transported subgroups, not merely of
 their root labels or torus characters.
 
-The sign is determined by the ordered bracket: the pinned Weyl element at `i` carries the
-raising operator at `j` to their bracket. Interchanging `i` and `j` negates that bracket.
+The sign is determined by the ordered bracket: the pinned Weyl element at $`i` carries the
+raising operator at $`j` to their bracket. Interchanging $`i` and $`j` negates that bracket.
 Integral divided-power exponentials then transport this identity to arbitrary value rings.
 No independence for longer Weyl presentations, reductivity, or identification with an
 independently pinned simply connected group scheme is asserted.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 
-The integral transport uses `TauCeti.baseChange_integralUnitRestrict_conj_baseChangeExp`,
+The integral transport uses {name}`TauCeti.baseChange_integralUnitRestrict_conj_baseChangeExp`,
 the same construction underlying the Kostant Weyl conjugation API.
 -/
 

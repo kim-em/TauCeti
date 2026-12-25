@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.RootPositive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit multiples of invariant forms
 
-An invariant form of a root pairing is determined by its underlying bilinear form, and rescaling
-the bilinear form by a unit of the coefficient ring gives again an invariant form. This file
-records both facts: the extensionality lemma, and the action of the units `Rˣ` on
-`P.InvariantForm` by rescaling, so that `(c • B).form = c • B.form`.
+An invariant form of a root pairing is determined by its underlying bilinear form, and rescaling the
+bilinear form by a unit of the coefficient ring gives again an invariant form. This file records
+both facts: the extensionality lemma, and the action of the units $`R^x` on
+{name}`RootPairing.InvariantForm` of $`P` by rescaling, so that
+{name}`RootPairing.InvariantForm.form` of $`c \cdot B` equals $`c` times
+{name}`RootPairing.InvariantForm.form` of $`B`.
 
 ## Main definitions
 
-* `RootPairing.InvariantForm.instMulActionUnits`: the units of the coefficient ring act on the
-  invariant forms by rescaling.
+* {forward}`RootPairing.InvariantForm.instMulActionUnits`: the units of the coefficient ring act on
+  the invariant forms by rescaling.
 
 ## Main results
 
-* `RootPairing.InvariantForm.ext`: an invariant form is determined by its bilinear form.
-* `RootPairing.InvariantForm.smul_form`: the bilinear form of `c • B` is `c • B.form`.
+* {forward}`RootPairing.InvariantForm.ext`: an invariant form is determined by its bilinear form.
+* {forward}`RootPairing.InvariantForm.smul_form`: the bilinear form of $`c \cdot B` is $`c` times
+  {name}`RootPairing.InvariantForm.form` of $`B`.
 -/
 
 public section

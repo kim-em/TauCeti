@@ -13,42 +13,48 @@ import all TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E8.Basic
 import TauCeti.LinearAlgebra.RootSystem.EquivComp
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The order of the automorphism group of the `E₈` root system
+# The order of the automorphism group of the $`E_8` root system
 
-The automorphism group of the pinned root datum of type `E₈` has order
-`240 · 126 · 23040 = 696729600`.
+The automorphism group of the pinned root datum of type $`E_8` has order
+$`240 \cdot 126 \cdot 23040 = 696729600`.
 
 The count runs along the chain of pointwise stabilizers of the Bourbaki simple roots
-`α₁, …, α₈`. Write `H k` for the subgroup fixing `α₁, …, α_k`, so that `H 0` is the whole group
-and `H 8` is trivial, an automorphism fixing a base being the identity. By orbit and stabilizer,
-`|H k| = |H k · α_{k+1}| · |H (k + 1)|`, and the orbit `H k · α_{k+1}` is the set of roots having
-the same pairings with `α₁, …, α_k` as `α_{k+1}`. The orbit sizes are
-`240, 126, 32, 6, 5, 4, 3, 2`. In particular the group is transitive on the 240 roots, the
-stabilizer of `α₁` is transitive on the 126 roots orthogonal to it, and the pointwise stabilizer of
-the orthogonal pair `α₁, α₂` has order `32 · 6 · 5 · 4 · 3 · 2 = 2⁵ · 6! = 23040`. These are the
-orders of the Weyl groups of types `E₇` and `D₆`, the classical identifications of the two
-stabilizers, which the count does not need.
+$`\alpha_1, \ldots, \alpha_8`. Write $`H k` for the subgroup fixing $`\alpha_1, \ldots, \alpha_k`,
+so that $`H 0` is the whole group and $`H 8` is trivial, an automorphism fixing a base being the
+identity. By orbit and stabilizer, $`|H k| = |H k \cdot \alpha_{k+1}| \cdot |H (k + 1)|`, and the
+orbit $`H k \cdot \alpha_{k+1}` is the set of roots having the same pairings with
+$`\alpha_1, \ldots, \alpha_k` as $`\alpha_{k+1}`. The orbit sizes are
+$`240, 126, 32, 6, 5, 4, 3, 2`. In particular the group is transitive on the 240 roots, the
+stabilizer of $`\alpha_1` is transitive on the 126 roots orthogonal to it, and the pointwise
+stabilizer of the orthogonal pair $`\alpha_1, \alpha_2` has order
+$`32 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 = 2^5 \cdot 6! = 23040`. These are the orders of the
+Weyl groups of types $`E_7` and $`D_6`, the classical identifications of the two stabilizers, which
+the count does not need.
 
-That every root `β` with the right pairings lies in the orbit is the content of the count. If two
-such roots `β` and `γ` pair to `1`, then `β - γ` is a root orthogonal to `α₁, …, α_k`, and the
-reflection in it fixes `α₁, …, α_k` and exchanges `β` and `γ`. A finite computation checks that
-every such `β` other than `α_{k+1}` pairs to `1` with such a root `γ` whose pairing with `α_{k+1}`
-is strictly larger, so induction on that pairing reaches `α_{k+1}`.
+That every root $`\beta` with the right pairings lies in the orbit is the content of the count. If
+two such roots $`\beta` and $`\gamma` pair to $`1`, then $`\beta - \gamma` is a root orthogonal to
+$`\alpha_1, \ldots, \alpha_k`, and the reflection in it fixes $`\alpha_1, \ldots, \alpha_k` and
+exchanges $`\beta` and $`\gamma`. A finite computation checks that every such $`\beta` other than
+$`\alpha_{k+1}` pairs to $`1` with such a root $`\gamma` whose pairing with $`\alpha_{k+1}` is
+strictly larger, so induction on that pairing reaches $`\alpha_{k+1}`.
 
 ## Main results
 
-* `TauCeti.DynkinType.card_aut_e8SimplyConnectedRootDatum`: **the automorphism group of the pinned
-  `E₈` datum has order `696729600`.**
-* `TauCeti.DynkinType.card_weylGroup_e8SimplyConnectedRootDatum`: so does its Weyl group.
-* `TauCeti.DynkinType.isPretransitive_aut_e8SimplyConnectedRootDatum`: it acts transitively on the
-  240 roots.
+* {forward}`TauCeti.DynkinType.card_aut_e8SimplyConnectedRootDatum`: *the automorphism group of the
+  pinned $`E_8` datum has order $`696729600`.*
+* {forward}`TauCeti.DynkinType.card_weylGroup_e8SimplyConnectedRootDatum`: so does its Weyl group.
+* {forward}`TauCeti.DynkinType.isPretransitive_aut_e8SimplyConnectedRootDatum`: it acts transitively
+  on the 240 roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §4.10 and Plate VII.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §4.10 and Plate VII.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.1.
 -/
 
 public section
@@ -67,7 +73,7 @@ private theorem e8Root_dotProduct_e8Coroot_e8SimpleIndex (j : Fin 240) (i : Fin 
     e8Root j ⬝ᵥ e8Coroot (e8SimpleIndex i) = e8Root j i := by
   rw [coroot_e8SimpleIndex, dotProduct_single, mul_one]
 
-/-- If two roots pair to `1`, the reflection in their difference, itself a root, carries the second
+/-- If two roots pair to $`1`, the reflection in their difference, itself a root, carries the second
 to the first and fixes every root pairing equally with both. -/
 private theorem exists_smul_eq_of_dotProduct_eq_one {i j : Fin 240}
     (h : e8Root i ⬝ᵥ e8Coroot j = 1) :
@@ -97,10 +103,10 @@ private theorem exists_smul_eq_of_dotProduct_eq_one {i j : Fin 240}
     exact e8SimplyConnectedRootDatum.reflectionPerm_eq_of_pairing_eq_zero
       (by rw [hpair, hm, sub_self])
 
-/-- **The certificate of transitivity.** For each `k`, every root `β` having the same pairings with
-`α₁, …, α_k` as `α_{k+1}`, other than `α_{k+1}` itself, pairs to `1` with another such root whose
-pairing with `α_{k+1}` is strictly larger. Pairing with the simple root `α_{i+1}` is the `i`-th
-coordinate in the fundamental-weight basis. -/
+/-- *The certificate of transitivity.* For each {lean}`k`, every root $`\beta` having the same
+pairings with $`\alpha_1, \ldots, \alpha_k` as $`\alpha_{k+1}`, other than $`\alpha_{k+1}` itself,
+pairs to $`1` with another such root whose pairing with $`\alpha_{k+1}` is strictly larger. Pairing
+with the simple root $`\alpha_{i+1}` is the $`i`-th coordinate in the fundamental-weight basis. -/
 private theorem eq_e8SimpleIndex_or_exists_dotProduct_eq_one (k : Fin 8) (j : Fin 240)
     (hj : ∀ i : Fin 8, i < k → e8Root j i = CartanMatrix.E 8 k i) :
     j = e8SimpleIndex k ∨ ∃ l : Fin 240, (∀ i : Fin 8, i < k → e8Root l i = CartanMatrix.E 8 k i) ∧
@@ -109,7 +115,8 @@ private theorem eq_e8SimpleIndex_or_exists_dotProduct_eq_one (k : Fin 8) (j : Fi
   revert k j
   decide +kernel
 
-/-- The number of roots having the same pairings with `α₁, …, α_k` as `α_{k+1}`. -/
+/-- The number of roots having the same pairings with $`\alpha_1, \ldots, \alpha_k` as
+$`\alpha_{k+1}`. -/
 private theorem card_filter_e8Root_eq_cartan (k : Fin 8) :
     (Finset.univ.filter fun j : Fin 240 ↦
       ∀ i : Fin 8, i < k → e8Root j i = CartanMatrix.E 8 k i).card =
@@ -120,13 +127,13 @@ private theorem card_filter_e8Root_eq_cartan (k : Fin 8) :
 
 /-! ## The chain of stabilizers -/
 
-/-- The automorphisms fixing the first `k` simple roots `α₁, …, α_k`, which are the root indices
-below `k`. -/
+/-- The automorphisms fixing the first {lean}`k` simple roots $`\alpha_1, \ldots, \alpha_k`, which
+are the root indices below {lean}`k`. -/
 private noncomputable abbrev e8FixingSubgroup (k : ℕ) : Subgroup e8SimplyConnectedRootDatum.Aut :=
   fixingSubgroup e8SimplyConnectedRootDatum.Aut {j : Fin 240 | (j : ℕ) < k}
 
-/-- **The orbit of `α_{k+1}` under the automorphisms fixing `α₁, …, α_k`** is the set of roots
-having the same pairings with `α₁, …, α_k` as `α_{k+1}`. -/
+/-- *The orbit of $`\alpha_{k+1}` under the automorphisms fixing $`\alpha_1, \ldots, \alpha_k`* is
+the set of roots having the same pairings with $`\alpha_1, \ldots, \alpha_k` as $`\alpha_{k+1}`. -/
 private theorem orbit_e8FixingSubgroup (k : Fin 8) :
     orbit (e8FixingSubgroup k) (e8SimpleIndex k) =
       {j | ∀ i : Fin 8, i < k → e8Root j i = CartanMatrix.E 8 k i} := by
@@ -160,8 +167,8 @@ private theorem orbit_e8FixingSubgroup (k : Fin 8) :
     have h := mem_orbit_of_mem_orbit (⟨g, hgk⟩ : e8FixingSubgroup k) (ih _ (hφ ▸ hlt) l hl rfl)
     rwa [Subgroup.mk_smul, hgl] at h
 
-/-- One step of the chain: the automorphisms fixing `α₁, …, α_k` are `|orbit|` times as many as
-those also fixing `α_{k+1}`. -/
+/-- One step of the chain: the automorphisms fixing $`\alpha_1, \ldots, \alpha_k` are
+$`|\text{orbit}|` times as many as those also fixing $`\alpha_{k+1}`. -/
 private theorem card_e8FixingSubgroup (k : ℕ) (hk : k < 8) :
     Nat.card (e8FixingSubgroup k) =
       ![240, 126, 32, 6, 5, 4, 3, 2] ⟨k, hk⟩ * Nat.card (e8FixingSubgroup (k + 1)) := by
@@ -187,22 +194,22 @@ private theorem e8FixingSubgroup_eight : e8FixingSubgroup 8 = ⊥ := by
 
 /-! ## The order -/
 
-/-- **The automorphism group of the pinned `E₈` root datum has order
-`240 · 126 · 23040 = 696729600`.** -/
+/-- *The automorphism group of the pinned $`E_8` root datum has order
+$`240 \cdot 126 \cdot 23040 = 696729600`.* -/
 theorem card_aut_e8SimplyConnectedRootDatum :
     Nat.card e8SimplyConnectedRootDatum.Aut = 696729600 := by
   have h0 : e8FixingSubgroup 0 = ⊤ := by simp [e8FixingSubgroup]
   rw [← Subgroup.card_top, ← h0]
   simp [card_e8FixingSubgroup, e8FixingSubgroup_eight]
 
-/-- **The Weyl group of the pinned `E₈` root datum has order `696729600`**: it is the whole
-automorphism group, the `E₈` diagram having no nontrivial symmetry. -/
+/-- *The Weyl group of the pinned $`E_8` root datum has order $`696729600`*: it is the whole
+automorphism group, the $`E_8` diagram having no nontrivial symmetry. -/
 theorem card_weylGroup_e8SimplyConnectedRootDatum :
     Nat.card e8SimplyConnectedRootDatum.weylGroup = 696729600 := by
   rw [weylGroup_eq_top_of_hasCartanType_E8 hasCartanType_e8SimplyConnectedRootDatum,
     Subgroup.card_top, card_aut_e8SimplyConnectedRootDatum]
 
-/-- **The automorphism group of the pinned `E₈` root datum acts transitively on the 240 roots.** -/
+/-- *The automorphism group of the pinned $`E_8` root datum acts transitively on the 240 roots.* -/
 instance isPretransitive_aut_e8SimplyConnectedRootDatum :
     IsPretransitive e8SimplyConnectedRootDatum.Aut (Fin 240) := by
   refine (isPretransitive_iff_base (e8SimpleIndex 0)).mpr fun j ↦ ?_

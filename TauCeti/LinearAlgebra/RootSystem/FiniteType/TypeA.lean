@@ -9,47 +9,53 @@ public import TauCeti.Combinatorics.SimpleGraph.PathGraph.Basic
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Chain
 public import TauCeti.LinearAlgebra.RootSystem.Classification
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A simply-laced finite-type diagram without a branch node is of type `Aₙ`
+# A simply-laced finite-type diagram without a branch node is of type $`A_n`
 
-The classification of finite-type Cartan matrices eliminates every shape outside the Dynkin list
-and is then left with the task of *naming* the shapes that survive: a diagram known to be a chain
-of single edges has to be reindexed onto the standard Cartan matrix `DynkinType.cartanMatrix (.A n)`
-before it can be said to have that Cartan type. This file performs that reindexing for the type
-`Aₙ` branch, where the surviving shape is a connected simply-laced diagram whose vertices all have
-at most two neighbours.
+The classification of finite-type Cartan matrices eliminates every shape outside the Dynkin list and
+is then left with the task of _naming_ the shapes that survive: a diagram known to be a chain of
+single edges has to be reindexed onto the standard Cartan matrix
+{forward_lean (ns := TauCeti.IsFiniteType)}`DynkinType.cartanMatrix (.A n)` before it can be said to
+have that Cartan type. This file performs that reindexing for the type $`A_n` branch, where the
+surviving shape is a connected simply-laced diagram whose vertices all have at most two neighbours.
 
 The reindexing is the identification of the diagram with a path graph: a connected finite-type
-diagram is a tree (`TauCeti.IsFiniteType.isTree_diagramGraph`), a finite tree of maximum degree two
-is a path graph (`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`), and a simply-laced
-matrix is determined by its diagram, its entries being `2` on the diagonal, `-1` along the edges,
-and `0` elsewhere. Those are exactly the entries of `CartanMatrix.A n` at consecutive and
-non-consecutive indices, which is what `TauCeti.chainEntry_eq_cartanMatrix_A` records.
+diagram is a tree ({name}`TauCeti.IsFiniteType.isTree_diagramGraph`), a finite tree of maximum
+degree two is a path graph ({name}`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`), and
+a simply-laced matrix is determined by its diagram, its entries being $`2` on the diagonal, $`-1`
+along the edges, and $`0` elsewhere. Those are exactly the entries of
+{forward_lean}`CartanMatrix.A n` at consecutive and non-consecutive indices, which is what
+{name}`TauCeti.chainEntry_eq_cartanMatrix_A` records.
 
-Both hypotheses do work. Without simple lacing the surviving shapes are `Bₙ`, `Cₙ`, `F₄` and `G₂`,
-whose diagrams are also paths, and without the degree bound they are `Dₙ` and `E₆`, `E₇`, `E₈`.
+Both hypotheses do work. Without simple lacing the surviving shapes are $`B_n`, $`C_n`, $`F_4` and
+$`G_2`, whose diagrams are also paths, and without the degree bound they are $`D_n` and $`E_6`,
+$`E_7`, $`E_8`.
 
 ## Main results
 
-* `TauCeti.apply_eq_chainEntry_of_iso_pathGraph`: a simply-laced normalized matrix equals
-  `chainEntry` along any diagram isomorphism to `pathGraph n`.
-* `TauCeti.exists_equiv_forall_eq_cartanMatrix_A_of_isTree_of_isSimplyLaced_of_degree_le_two`:
-  a simply-laced matrix with diagonal entries `2` and a tree diagram of maximum degree two is the
-  standard Cartan matrix of type `Aₙ` after a relabelling of its index type.
-* `TauCeti.IsFiniteType.exists_equiv_forall_eq_cartanMatrix_A`: a connected simply-laced finite-type
-  matrix whose diagram has maximum degree two is the standard Cartan matrix of type `Aₙ` after a
-  relabelling of its index type.
-* `TauCeti.hasCartanType_A_of_isSimplyLaced_of_degree_le_two`: the same statement for the base of an
-  irreducible root system, in the form `TauCeti.HasCartanType`.
-* `TauCeti.existsUnique_dynkinType_of_isSimplyLaced_of_degree_le_two`: such a base has exactly one
-  valid Dynkin type, which is the classification statement itself on these diagrams.
+* {forward}`TauCeti.apply_eq_chainEntry_of_iso_pathGraph`: a simply-laced normalized matrix equals
+  {forward_lean (ns := TauCeti.IsFiniteType)}`chainEntry` along any diagram isomorphism to
+  $`\operatorname{pathGraph}(n)`.
+* {forward}`TauCeti.exists_equiv_forall_eq_cartanMatrix_A_of_isTree_of_isSimplyLaced_of_degree_le_two`:
+  a simply-laced matrix with diagonal entries $`2` and a tree diagram of maximum degree two is the
+  standard Cartan matrix of type $`A_n` after a relabelling of its index type.
+* {forward}`TauCeti.IsFiniteType.exists_equiv_forall_eq_cartanMatrix_A`: a connected simply-laced
+  finite-type matrix whose diagram has maximum degree two is the standard Cartan matrix of type
+  $`A_n` after a relabelling of its index type.
+* {forward}`TauCeti.hasCartanType_A_of_isSimplyLaced_of_degree_le_two`: the same statement for the
+  base of an irreducible root system, in the form {name}`TauCeti.HasCartanType`.
+* {forward}`TauCeti.existsUnique_dynkinType_of_isSimplyLaced_of_degree_le_two`: such a base has
+  exactly one valid Dynkin type, which is the classification statement itself on these diagrams.
 
 ## References
 
-This is the type `Aₙ` case of the reindexing step of the classification of finite-type Cartan
-matrices. See J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §11.4, and
-Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §4.
+This is the type $`A_n` case of the reindexing step of the classification of finite-type Cartan
+matrices. See J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §11.4, and
+Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §4.
 -/
 
 public section
@@ -60,8 +66,8 @@ open SimpleGraph
 
 variable {B : Type*} [Fintype B] [DecidableEq B] {A : Matrix B B ℤ}
 
-/-- **A simply-laced normalized matrix equals `chainEntry` along any diagram isomorphism to
-`pathGraph n`.** -/
+/-- *A simply-laced normalized matrix equals {name}`chainEntry` along any diagram isomorphism to
+{lean}`pathGraph n`.* -/
 theorem apply_eq_chainEntry_of_iso_pathGraph {B : Type*}
     {A : Matrix B B ℤ} (hdiag : ∀ i, A i i = 2) (hsl : A.IsSimplyLaced)
     {G : SimpleGraph B} (hadj : ∀ i j, G.Adj i j ↔ i ≠ j ∧ A i j ≠ 0)
@@ -85,8 +91,8 @@ theorem apply_eq_chainEntry_of_iso_pathGraph {B : Type*}
     · rw [← hc, chainEntry_succ_right]
     · rw [← hc, chainEntry_succ_left]
 
-/-- **A simply-laced matrix with diagonal entries `2` whose diagram is a tree of maximum degree two
-is the standard Cartan matrix of type `Aₙ`**, after a relabelling of its index type by the vertices
+/-- *A simply-laced matrix with diagonal entries $`2` whose diagram is a tree of maximum degree two
+is the standard Cartan matrix of type $`A_n`*, after a relabelling of its index type by the vertices
 of a path.
 
 Only the Cartan-matrix normalization and symmetric vanishing pattern are needed here, rather than
@@ -105,12 +111,13 @@ theorem exists_equiv_forall_eq_cartanMatrix_A_of_isTree_of_isSimplyLaced_of_degr
   simp only [DynkinType.cartanMatrix_A, ← chainEntry_eq_cartanMatrix_A]
   exact apply_eq_chainEntry_of_iso_pathGraph hdiag hsl hadj iso i j
 
-/-- **A connected simply-laced finite-type matrix whose diagram has maximum degree two is the
-standard Cartan matrix of type `Aₙ`**, after a relabelling of its index type by the vertices of a
+/-- *A connected simply-laced finite-type matrix whose diagram has maximum degree two is the
+standard Cartan matrix of type $`A_n`*, after a relabelling of its index type by the vertices of a
 path.
 
-The relabelling is simultaneous on rows and columns, which is what `TauCeti.HasCartanType` asks
-for; the type `Aₙ` matrix being symmetric, the orientation it fixes carries no information here. -/
+The relabelling is simultaneous on rows and columns, which is what {name}`TauCeti.HasCartanType`
+asks for; the type $`A_n` matrix being symmetric, the orientation it fixes carries no information
+here. -/
 theorem IsFiniteType.exists_equiv_forall_eq_cartanMatrix_A (h : IsFiniteType A)
     (hconn : (diagramGraph A).Connected) (hsl : A.IsSimplyLaced)
     (hdeg : ∀ i, (diagramGraph A).degree i ≤ 2) :
@@ -126,10 +133,10 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
   {P : RootPairing ι R M N} [Finite ι] [CharZero R] [IsDomain R] [DecidableEq ι]
   [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible] [Nonempty ι]
 
-/-- **An irreducible root system whose Dynkin diagram is simply laced and has no branch node has
-Cartan type `Aₙ`**, for `n` the number of its simple roots. This is the type `Aₙ` half of the
-existence of a Dynkin type; `TauCeti.HasCartanType.eq_of_valid` supplies its uniqueness. Reducedness
-is used to deduce connectedness of the Dynkin diagram from irreducibility. -/
+/-- *An irreducible root system whose Dynkin diagram is simply laced and has no branch node has
+Cartan type $`A_n`*, for $`n` the number of its simple roots. This is the type $`A_n` half of the
+existence of a Dynkin type; {name}`TauCeti.HasCartanType.eq_of_valid` supplies its uniqueness.
+Reducedness is used to deduce connectedness of the Dynkin diagram from irreducibility. -/
 theorem hasCartanType_A_of_isSimplyLaced_of_degree_le_two (b : P.Base)
     (hsl : b.cartanMatrix.IsSimplyLaced)
     (hdeg : ∀ i, (diagramGraph b.cartanMatrix).degree i ≤ 2) :
@@ -139,10 +146,11 @@ theorem hasCartanType_A_of_isSimplyLaced_of_degree_le_two (b : P.Base)
   rw [← Fintype.card_coe b.support, hasCartanType_iff]
   exact ⟨e, he⟩
 
-/-- **An irreducible root system whose Dynkin diagram is simply laced and has no branch node has
-exactly one valid Dynkin type.** Existence is the identification with type `Aₙ` above and
-uniqueness is `TauCeti.HasCartanType.eq_of_valid`, so this is the classification theorem
-`TauCeti.existsUnique_dynkinType` on the diagrams this file names. -/
+/-- *An irreducible root system whose Dynkin diagram is simply laced and has no branch node has
+exactly one valid Dynkin type.* Existence is the identification with type $`A_n` above and
+uniqueness is {name}`TauCeti.HasCartanType.eq_of_valid`, so this is the classification theorem
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification")}`TauCeti.existsUnique_dynkinType`
+on the diagrams this file names. -/
 theorem existsUnique_dynkinType_of_isSimplyLaced_of_degree_le_two (b : P.Base)
     (hsl : b.cartanMatrix.IsSimplyLaced)
     (hdeg : ∀ i, (diagramGraph b.cartanMatrix).degree i ≤ 2) :
