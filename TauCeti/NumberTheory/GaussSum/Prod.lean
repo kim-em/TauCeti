@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.GaussSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorization of Gauss sums
 
-`MulChar.gaussSum_eq_mul_of_equiv` factors Mathlib's `gaussSum` through a bijection with a
-product whenever the two characters split along its coordinates. This gives the finite-sum step
-in the Chinese remainder formula for Gauss sums.
+{forward}`MulChar.gaussSum_eq_mul_of_equiv` factors Mathlib's {name}`gaussSum` through a bijection
+with a product whenever the two characters split along its coordinates. This gives the finite-sum
+step in the Chinese remainder formula for Gauss sums.
 -/
 
 public section

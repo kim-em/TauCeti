@@ -12,87 +12,103 @@ public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.ScalarMul
 -- `commRingHeckeRingGamma0` in `heckeTScalarCompositeGamma0_eq_heckeTScalarGamma0` and
 -- `heckeTCompositeGamma0_mul_eq_sum_divisors_gcd`.
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The composite diagonal element of the `Γ₀(N)` Hecke ring
+# The composite diagonal element of the $`\Gamma_0(N)` Hecke ring
 
-`Diagonal/PrimePower.lean` builds the generator `T_p` and the family `T_{p^r}` that the
-Diamond–Shurman recurrence produces, and closes by naming its own gap: "the composite element
-assembled over a prime factorisation is [not] proved here". This file assembles it.
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower` builds the generator $`T_p`
+and the family $`T_{p^r}` that the Diamond–Shurman recurrence produces, and closes by naming its own
+gap: "the composite element assembled over a prime factorisation is \[not\] proved here". This file
+assembles it.
 
-`heckeTCompositeGamma0 N n` multiplies the blocks `heckeTGeneratorRecGamma0 N p (v_p n)` over
-the primes of `n`, least prime first. The assembly is `TauCeti.Nat.primePowerProd` rather than
-`n.factorization.prod`: a `Finsupp.prod` needs a `CommMonoid` instance, and the Hecke ring
-`𝕋 (Δ₀(N)) (Γ₀(N)) ℤ` carries only a `Ring` one — its commutativity is a theorem about the
-Atkin–Lehner anti-involution, not a structure field. The ordered product asks only for `One`
-and `Mul` — its bracketing is fixed, so neither associativity nor a unit law enters — and so is
-available now.
+{forward}`HeckeRing.GL2.heckeTCompositeGamma0` applied to $`N` and $`n` multiplies the blocks
+$`\operatorname{heckeTGeneratorRecGamma0}(N, p, v_p(n))` over the primes of $`n`, least prime first.
+The assembly is {name}`TauCeti.Nat.primePowerProd` rather than {name}`Finsupp.prod` over
+{name}`Nat.factorization` of $`n`: a {name}`Finsupp.prod` needs a {name}`CommMonoid` instance, and
+the Hecke ring $`\mathbb{T} (\Delta_0(N)) (\Gamma_0(N)) \mathbb{Z}` carries only a {name}`Ring` one
+— its commutativity is a theorem about the Atkin–Lehner anti-involution, not a structure field. The
+ordered product asks only for {name}`One` and {name}`Mul` — its bracketing is fixed, so neither
+associativity nor a unit law enters — and so is available now.
 
-The block map is `heckeTGeneratorRecGamma0 N` applied directly, with no primality guard. That
-is exactly what `Diagonal/PrimePower.lean` bought by dropping `Nat.Prime p` from the recurrence:
-the family is total in `p`, so it *is* a block map, and the composite needs no `dite` over
-primality and no junk branch to reason around. The primality of `n.minFac` still does all the
-mathematical work — it is what `heckeTCompositeGamma0_prime_pow` runs on — but it enters as a
-hypothesis of the lemmas rather than as a guard inside the definition.
+The block map is $`\operatorname{heckeTGeneratorRecGamma0}(N)` applied directly, with no primality
+guard. That is exactly what {module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower`
+bought by dropping {forward_lean}`Nat.Prime p` from the recurrence: the family is total in $`p`, so
+it _is_ a block map, and the composite needs no {name}`dite` over primality and no junk branch to
+reason around. The primality of {name}`Nat.minFac` of $`n` still does all the mathematical work —
+it is what
+{forward (full := HeckeRing.GL2.heckeTCompositeGamma0_prime_pow)}`heckeTCompositeGamma0_prime_pow`
+runs on — but it enters as a hypothesis of the lemmas rather than as a guard inside the definition.
 
 ## What this file adds to the per-prime theory
 
-The *per-prime* product formula is `heckeTGeneratorRecGamma0_mul`, in `Diagonal/PrimePower.lean`,
-a statement about the recurrence family with no assembly in it. This file assembles it over a
-factorisation, in two forms: multiplicativity at coprime arguments, and the full divisor table at
-arbitrary nonzero ones. Both rest on the commutativity of the `Γ₀(N)` Hecke ring, which comes from
-the Atkin–Lehner anti-involution.
+The _per-prime_ product formula is
+{name (full := HeckeRing.GL2.heckeTGeneratorRecGamma0_mul)}`heckeTGeneratorRecGamma0_mul`, in
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower`, a statement about the
+recurrence family with no assembly in it. This file assembles it over a factorisation, in two forms:
+multiplicativity at coprime arguments, and the full divisor table at arbitrary nonzero ones. Both
+rest on the commutativity of the $`\Gamma_0(N)` Hecke ring, which comes from the Atkin–Lehner
+anti-involution.
 
 ## Main definitions
 
-* `HeckeRing.GL2.heckeTCompositeGamma0`: the composite element assembled over the prime
-  factorisation of `n`.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0`: the composite element assembled over the prime
+  factorisation of $`n`.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeTCompositeGamma0_prime_pow`: on a prime power the composite is the
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_prime_pow`: on a prime power the composite is the
   recurrence family, with no positivity hypothesis.
-* `HeckeRing.GL2.heckeTCompositeGamma0_of_one_lt`: the peeling step, as a rewriting rule.
-* `HeckeRing.GL2.heckeTCompositeGamma0_prime_pow_of_not_coprime`: at a prime sharing a factor
-  with the level the composite degenerates to a power of the generator.
-* `HeckeRing.GL2.heckeTCompositeGamma0_mul_of_coprime`: the composite is multiplicative on
-  coprime arguments, `T_{mn} = T_m · T_n`.
-* `HeckeRing.GL2.heckeTCompositeGamma0_mul_eq_sum_divisors_gcd`: **the global multiplication table**
-  `T_m · T_n = ∑_{d ∣ gcd m n} d • (S_d · T_{mn/d²})`, for nonzero `m` and `n`. Named after the
-  generic theorem it instantiates: `_mul` alone would read as multiplicativity in the index, which
-  is the neighbouring `heckeTCompositeGamma0_mul_of_coprime`. At coprime `m` and `n` the gcd is `1`
-  and the sum collapses to its `d = 1` term, recovering that lemma.
-* `HeckeRing.GL2.heckeTCompositeGamma0_mem_of_forall_prime_dvd`: a subring containing `T_p` and
-  the scalar coset `T(p, p)` at every prime `p ∣ n` contains `T_n`.
-* `HeckeRing.GL2.heckeTCompositeGamma0_mem_closure_coprimeDetCoset`: for `n` prime to `m`, `T_n`
-  lies in the subring generated by the double cosets of determinant prime to `m`.
-* `HeckeRing.GL2.commute_map_heckeTCompositeGamma0_of_forall_coprimeDetCoset`: consequently, an
-  element commuting with the image of every such coset under a ring homomorphism commutes with
-  the image of every `T_n` with `n` prime to `m`.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_of_one_lt`: the peeling step, as a rewriting rule.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_prime_pow_of_not_coprime`: at a prime sharing a
+  factor with the level the composite degenerates to a power of the generator.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_mul_of_coprime`: the composite is multiplicative on
+  coprime arguments, $`T_{mn} = T_m \cdot T_n`.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_mul_eq_sum_divisors_gcd`: *the global multiplication
+  table* $`T_m \cdot T_n = \sum_{d \mid \gcd m n} d \cdot (S_d \cdot T_{mn/d^2})`, for nonzero $`m`
+  and $`n`. Named after the generic theorem it instantiates: {lit}`_mul` alone would read as
+  multiplicativity in the index, which is the neighbouring
+  {forward (full := HeckeRing.GL2.heckeTCompositeGamma0_mul_of_coprime)}`heckeTCompositeGamma0_mul_of_coprime`.
+  At coprime $`m` and $`n` the gcd is $`1` and the sum collapses to its $`d = 1` term, recovering
+  that lemma.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_mem_of_forall_prime_dvd`: a subring containing
+  $`T_p` and the scalar coset $`T(p, p)` at every prime $`p \mid n` contains $`T_n`.
+* {forward}`HeckeRing.GL2.heckeTCompositeGamma0_mem_closure_coprimeDetCoset`: for $`n` prime to
+  $`m`, $`T_n` lies in the subring generated by the double cosets of determinant prime to $`m`.
+* {forward}`HeckeRing.GL2.commute_map_heckeTCompositeGamma0_of_forall_coprimeDetCoset`:
+  consequently, an element commuting with the image of every such coset under a ring homomorphism
+  commutes with the image of every $`T_n` with $`n` prime to $`m`.
 
 ## References
 
-* Diamond–Shurman, *A first course in modular forms*, §5.3 — the multiplicative assembly
-  `T_n = ∏_p T_{p^{v_p(n)}}` this file transcribes to the ring.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.3 — Theorem 3.24(3), the multiplication table that
-  `heckeTCompositeGamma0_mul_eq_sum_divisors_gcd` states at level `Γ₀(N)`.
+* Diamond–Shurman, _A first course in modular forms_, §5.3 — the multiplicative assembly
+  $`T_n = \prod_p T_{p^{v_p(n)}}` this file transcribes to the ring.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.3 — Theorem 3.24(3), the multiplication table that
+  {forward (full := HeckeRing.GL2.heckeTCompositeGamma0_mul_eq_sum_divisors_gcd)}`heckeTCompositeGamma0_mul_eq_sum_divisors_gcd`
+  states at level $`\Gamma_0(N)`.
 * Ported from [AINTLIB](https://github.com/CBirkbeck/AINTLIB) commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck,
-  `projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean`,
-  declarations `heckeRingDn`, `heckeRingDn_ppow`, `heckeRingDn_peel`,
-  `heckeRingDn_mul_coprime` and `heckeRingDn_mul` (lines 604-612, the divisor table).
-  The source guards its block map with
-  `if hp : Nat.Prime p then … else 1` because its prime-power family demands a primality
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck,
+  [projects/LeanModularForms/…/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean][Gamma0RingDn],
+  declarations the source's composite definition, its prime-power lemma, its peeling lemma, its
+  coprime multiplicativity lemma and its divisor-table lemma (lines 604-612, the divisor table).
+  The source guards its block map with a {name}`dite` on the primality of $`p`, returning $`1` in
+  the non-prime branch, because its prime-power family demands a primality
   proof; this file's does not, so the guard is dropped and
-  `heckeTCompositeGamma0_prime_pow` loses the source's `0 < v` hypothesis with it. The source's
-  peeling combinator `peelProd` is generalised out of the Hecke namespace into
-  `TauCeti.Nat.primePowerProd`, where it belongs — it is combinatorics about `Nat.minFac`, with
-  no Hecke content. For coprime multiplicativity the source installs a `CommRing` instance on
-  the Hecke ring and calls its `CommMonoid`-level peeling lemma; here
-  `TauCeti.Nat.primePowerProd_mul_of_coprime` asks instead for the commutations it actually
-  uses, so no instance is swapped in and the obligations are discharged from
-  `HeckeCosetModule.mul_comm_of_antiInvolution` directly.
+  {forward (full := HeckeRing.GL2.heckeTCompositeGamma0_prime_pow)}`heckeTCompositeGamma0_prime_pow`
+  loses the source's $`0 < v` hypothesis with it. The source's peeling combinator for ordered
+  prime-power products is generalised out of the Hecke namespace into
+  {name}`TauCeti.Nat.primePowerProd`, where it belongs — it is combinatorics about
+  {name}`Nat.minFac`, with no Hecke content. For coprime multiplicativity the source installs a
+  {name}`CommRing` instance on the Hecke ring and calls its {name}`CommMonoid`-level peeling lemma;
+  here {name}`TauCeti.Nat.primePowerProd_mul_of_coprime` asks instead for the commutations it
+  actually uses, so no instance is swapped in and the obligations are discharged from
+  {name}`HeckeCosetModule.mul_comm_of_antiInvolution` directly.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[Gamma0RingDn]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean
 -/
 
 public section
@@ -105,53 +121,53 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ) [NeZero N]
 
-/-- The composite element of the `Γ₀(N)` Hecke ring attached to `n`: the product of the
-prime-power blocks `heckeTGeneratorRecGamma0 N p (n.factorization p)` over the primes `p ∣ n`,
-taken least prime first. At a prime `p` this is the generator `T_p`, at a prime power `p ^ v`
-the `v`-th term of the Diamond–Shurman recurrence, and at `1` — as at the junk input `0` — the
-identity.
+/-- The composite element of the $`\Gamma_0(N)` Hecke ring attached to {lean}`n`: the product of the
+prime-power blocks {lean}`fun p => heckeTGeneratorRecGamma0 N p (n.factorization p)` over the primes
+$`p \mid n`, taken least prime first. At a prime $`p` this is the generator $`T_p`, at a prime power
+$`p^v` the $`v`-th term of the Diamond–Shurman recurrence, and at $`1` — as at the junk input $`0` —
+the identity.
 
 The ordering is an artefact of the weakened typeclass, not of the mathematics: once the Hecke
 ring is known to be commutative the factors commute and the product is
-`n.factorization.prod (heckeTGeneratorRecGamma0 N)` by
-`TauCeti.Nat.primePowerProd_eq_factorization_prod`. -/
+{name}`Finsupp.prod` of {lean}`n.factorization` with {lean}`heckeTGeneratorRecGamma0 N` by
+{name}`TauCeti.Nat.primePowerProd_eq_factorization_prod`. -/
 noncomputable def heckeTCompositeGamma0 (n : ℕ) : 𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ :=
   TauCeti.Nat.primePowerProd (heckeTGeneratorRecGamma0 N) n
 
-/-- **The defining equation of the composite**: it *is* the ordered product of the recurrence
+/-- *The defining equation of the composite*: it _is_ the ordered product of the recurrence
 family over the factorisation. The body is sealed, so without this the
-`TauCeti.Nat.primePowerProd` API — in particular the multiplicativity that arrives with
+{name}`TauCeti.Nat.primePowerProd` API — in particular the multiplicativity that arrives with
 commutativity — is unreachable for it. -/
 theorem heckeTCompositeGamma0_def (n : ℕ) :
     heckeTCompositeGamma0 N n = TauCeti.Nat.primePowerProd (heckeTGeneratorRecGamma0 N) n := (rfl)
 
-/-- The junk input: `0` has no factorisation, and the empty product is the identity. -/
+/-- The junk input: $`0` has no factorisation, and the empty product is the identity. -/
 @[simp]
 theorem heckeTCompositeGamma0_zero : heckeTCompositeGamma0 N 0 = 1 := by
   simpa only [heckeTCompositeGamma0_def] using
     TauCeti.Nat.primePowerProd_zero (heckeTGeneratorRecGamma0 N)
 
-/-- `T₁ = 1`: the empty product over the empty factorisation. -/
+/-- $`T_1 = 1`: the empty product over the empty factorisation. -/
 @[simp]
 theorem heckeTCompositeGamma0_one : heckeTCompositeGamma0 N 1 = 1 := by
   simpa only [heckeTCompositeGamma0_def] using
     TauCeti.Nat.primePowerProd_one (heckeTGeneratorRecGamma0 N)
 
-/-- **The peeling step**: for `1 < n` the composite splits off the block at the least prime
-factor of `n`, carrying its whole multiplicity. -/
+/-- *The peeling step*: for $`1 < n` the composite splits off the block at the least prime
+factor of {lean}`n`, carrying its whole multiplicity. -/
 theorem heckeTCompositeGamma0_of_one_lt {n : ℕ} (hn : 1 < n) : heckeTCompositeGamma0 N n =
     heckeTGeneratorRecGamma0 N n.minFac (n.factorization n.minFac) *
       heckeTCompositeGamma0 N (n / n.minFac ^ n.factorization n.minFac) := by
   simpa only [heckeTCompositeGamma0_def] using
     TauCeti.Nat.primePowerProd_of_one_lt (heckeTGeneratorRecGamma0 N) hn
 
-/-- **On a prime power the composite is the recurrence family**: `T_{p^v}` assembled is
-`T_{p^v}` generated.
+/-- *On a prime power the composite is the recurrence family*: $`T_{p^v}` assembled is
+$`T_{p^v}` generated.
 
-No positivity is asked of `v`, unlike the general `TauCeti.Nat.primePowerProd_prime_pow`: at
-`v = 0` both sides are the identity, the left by `heckeTCompositeGamma0_one` and the right by
-`heckeTGeneratorRecGamma0_zero`. That the two junk conventions agree is what lets every
-consumer below drop the hypothesis. -/
+No positivity is asked of {lean}`v`, unlike the general
+{name}`TauCeti.Nat.primePowerProd_prime_pow`: at $`v = 0` both sides are the identity, the left by
+{name}`heckeTCompositeGamma0_one` and the right by {name}`heckeTGeneratorRecGamma0_zero`. That the
+two junk conventions agree is what lets every consumer below drop the hypothesis. -/
 @[simp]
 theorem heckeTCompositeGamma0_prime_pow {p : ℕ} (hp : p.Prime) (v : ℕ) :
     heckeTCompositeGamma0 N (p ^ v) = heckeTGeneratorRecGamma0 N p v := by
@@ -160,34 +176,35 @@ theorem heckeTCompositeGamma0_prime_pow {p : ℕ} (hp : p.Prime) (v : ℕ) :
   · simpa only [heckeTCompositeGamma0_def] using
       TauCeti.Nat.primePowerProd_prime_pow (heckeTGeneratorRecGamma0 N) hp hv
 
-/-- At a prime the composite is the generator: `T_p` assembled is `T_p`. This is
-`TauCeti.Nat.primePowerProd_prime` read through the definition. Marked `@[simp]` alongside
-`heckeTCompositeGamma0_prime_pow`, which cannot fire here: a bare prime is not syntactically a
-power, so without this lemma a prime input does not reduce to the generator. -/
+/-- At a prime the composite is the generator: $`T_p` assembled is $`T_p`. This is
+{name}`TauCeti.Nat.primePowerProd_prime` read through the definition. Marked {attr}`@[simp]`
+alongside {name}`heckeTCompositeGamma0_prime_pow`, which cannot fire here: a bare prime is not
+syntactically a power, so without this lemma a prime input does not reduce to the generator. -/
 @[simp]
 theorem heckeTCompositeGamma0_prime {p : ℕ} (hp : p.Prime) :
     heckeTCompositeGamma0 N p = heckeTGeneratorGamma0 N p := by
   rw [heckeTCompositeGamma0_def, TauCeti.Nat.primePowerProd_prime _ hp,
     heckeTGeneratorRecGamma0_one]
 
-/-- When `p` shares a factor with the level the scalar term of the recurrence vanishes and the
-composite degenerates to a power of the generator: `T_{p^v} = T_p^v`. This is the bad-prime
-half of the classical statement, and it is unconditional in `v`. -/
+/-- When {lean}`p` shares a factor with the level the scalar term of the recurrence vanishes and the
+composite degenerates to a power of the generator: $`T_{p^v} = T_p^v`. This is the bad-prime
+half of the classical statement, and it is unconditional in {lean}`v`. -/
 theorem heckeTCompositeGamma0_prime_pow_of_not_coprime {p : ℕ} (hp : p.Prime)
     (hpN : ¬Nat.Coprime p N) (v : ℕ) :
     heckeTCompositeGamma0 N (p ^ v) = heckeTGeneratorGamma0 N p ^ v := by
   rw [heckeTCompositeGamma0_prime_pow N hp v,
     heckeTGeneratorRecGamma0_eq_generator_pow_of_not_coprime N hpN]
 
-/-- **Coprime multiplicativity**: `T_{mn} = T_m · T_n` when `m` and `n` share no prime factor.
+/-- *Coprime multiplicativity*: $`T_{mn} = T_m \cdot T_n` when {lean}`m` and {lean}`n` share no
+prime factor.
 
-The classical multiplicative relation among the `Γ₀(N)` Hecke operators, at the level of the
-Hecke ring. Together with `heckeTCompositeGamma0_prime_pow`, which identifies the composite on
-a prime power with the Diamond–Shurman recurrence family, it determines `T_n` for every
-*positive* `n` from the prime-power data: split `n` into its prime powers here, then evaluate
-each factor there. The junk input `0` has no factorisation to split and is fixed separately by
-`heckeTCompositeGamma0_zero`. No hypothesis relates `m` or `n` to the level — the bad primes
-are already absorbed into the blocks. -/
+The classical multiplicative relation among the $`\Gamma_0(N)` Hecke operators, at the level of the
+Hecke ring. Together with {name}`heckeTCompositeGamma0_prime_pow`, which identifies the composite on
+a prime power with the Diamond–Shurman recurrence family, it determines $`T_n` for every _positive_
+{lean}`n` from the prime-power data: split {lean}`n` into its prime powers here, then evaluate each
+factor there. The junk input $`0` has no factorisation to split and is fixed separately by
+{name}`heckeTCompositeGamma0_zero`. No hypothesis relates {lean}`m` or {lean}`n` to the level — the
+bad primes are already absorbed into the blocks. -/
 theorem heckeTCompositeGamma0_mul_of_coprime {m n : ℕ} (hmn : m.Coprime n) :
     heckeTCompositeGamma0 N (m * n) = heckeTCompositeGamma0 N m * heckeTCompositeGamma0 N n := by
   -- One application of `primePowerProd_mul_of_coprime`, not an induction: it already sorts the
@@ -205,34 +222,36 @@ theorem heckeTCompositeGamma0_mul_of_coprime {m n : ℕ} (hmn : m.Coprime n) :
 
 /-! ### The composite scalar, and the global multiplication table -/
 
-/-- The composite **scalar** attached to `n`: the blocks `S_p ^ vₚ(n)` multiplied over the primes
-of `n`, least prime first, by the same ordered product that assembles `heckeTCompositeGamma0`.
+/-- The composite *scalar* attached to {lean}`n`: the blocks $`S_p^{v_p(n)}` multiplied over the
+primes of {lean}`n`, least prime first, by the same ordered product that assembles
+{name}`heckeTCompositeGamma0`.
 
-This is the `S_d` that indexes the divisor sum in
-`heckeTCompositeGamma0_mul_eq_sum_divisors_gcd`. At a prime power
-it is a power of the scalar operator, at `1` — as at the junk input `0` — the identity. Where `p`
-shares a factor with the level `S_p = 0`, so `heckeTScalarCompositeGamma0 N n = 0` as soon as
-`n` has such a prime to a positive power. -/
+This is the $`S_d` that indexes the divisor sum in
+{forward}`heckeTCompositeGamma0_mul_eq_sum_divisors_gcd`. At a prime power
+it is a power of the scalar operator, at $`1` — as at the junk input $`0` — the identity. Where $`p`
+shares a factor with the level $`S_p = 0`, so {lean}`heckeTScalarCompositeGamma0 N n = 0` as soon as
+{lean}`n` has such a prime to a positive power. -/
 private noncomputable def heckeTScalarCompositeGamma0 (n : ℕ) :
     𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ :=
   TauCeti.Nat.primePowerProd (fun p v ↦ heckeTScalarGamma0 N p ^ v) n
 
-/-- The composite scalar expanded as the ordered product of the blocks `S_p ^ vₚ(n)` over the
-primes of `n`. -/
+/-- The composite scalar expanded as the ordered product of the blocks $`S_p^{v_p(n)}` over the
+primes of {lean}`n`. -/
 private theorem heckeTScalarCompositeGamma0_def (n : ℕ) :
     heckeTScalarCompositeGamma0 N n =
       TauCeti.Nat.primePowerProd (fun p v ↦ heckeTScalarGamma0 N p ^ v) n := (rfl)
 
-/-- `S₁ = 1`: the empty product over the empty factorisation. -/
+/-- $`S_1 = 1`: the empty product over the empty factorisation. -/
 @[simp]
 private theorem heckeTScalarCompositeGamma0_one : heckeTScalarCompositeGamma0 N 1 = 1 := by
   simpa only [heckeTScalarCompositeGamma0_def] using
     TauCeti.Nat.primePowerProd_one (fun p v ↦ heckeTScalarGamma0 N p ^ v)
 
-/-- **On a prime power the composite scalar is a power of the scalar operator.**
+/-- *On a prime power the composite scalar is a power of the scalar operator.*
 
-As with `heckeTCompositeGamma0_prime_pow` no positivity is asked of `v`: at `v = 0` both sides
-are the identity, the left by `heckeTScalarCompositeGamma0_one` and the right by `pow_zero`. -/
+As with {name}`heckeTCompositeGamma0_prime_pow` no positivity is asked of {lean}`v`: at $`v = 0`
+both sides are the identity, the left by {name}`heckeTScalarCompositeGamma0_one` and the right by
+{name}`pow_zero`. -/
 @[simp]
 private theorem heckeTScalarCompositeGamma0_prime_pow {p : ℕ} (hp : p.Prime) (v : ℕ) :
     heckeTScalarCompositeGamma0 N (p ^ v) = heckeTScalarGamma0 N p ^ v := by
@@ -241,10 +260,10 @@ private theorem heckeTScalarCompositeGamma0_prime_pow {p : ℕ} (hp : p.Prime) (
   · simpa only [heckeTScalarCompositeGamma0_def] using
       TauCeti.Nat.primePowerProd_prime_pow (fun p v ↦ heckeTScalarGamma0 N p ^ v) hp hv
 
-/-- The `Γ₀(N)` Hecke ring over `ℤ` as a *commutative* ring: the ambient `Ring` instance with
-`mul_comm` supplied by the Atkin–Lehner anti-involution.
+/-- The $`\Gamma_0(N)` Hecke ring over $`\mathbb{Z}` as a _commutative_ ring: the ambient
+{name}`Ring` instance with {name}`mul_comm` supplied by the Atkin–Lehner anti-involution.
 
-Private and local for the same reason `HeckeRing.GL2.commSemiringHeckeRingGamma0` is not an
+Private and local for the same reason {name}`HeckeRing.GL2.commSemiringHeckeRingGamma0` is not an
 instance — the anti-involution is data. -/
 @[instance_reducible]
 private noncomputable def commRingHeckeRingGamma0 :
@@ -257,13 +276,13 @@ private noncomputable def commRingHeckeRingGamma0 :
     mul_comm := HeckeCosetModule.mul_comm_of_antiInvolution ℤ (atkinLehnerAntiInvolution N)
       (atkinLehnerAntiInvolution_onHeckeCoset_eq_self N) }
 
-/-- **The assembled scalar is the canonical scalar operator.** At every nonzero index the ordered
-product of the blocks `S_p ^ vₚ(n)` is `S_n` itself, so the divisor table below is stated with the
-scalar family the rest of the level-`N` Hecke API uses, and the assembled one never reaches a
-consumer.
+/-- *The assembled scalar is the canonical scalar operator.* At every nonzero index the ordered
+product of the blocks $`S_p^{v_p(n)}` is $`S_n` itself, so the divisor table below is stated with
+the scalar family the rest of the level-{lean}`N` Hecke API uses, and the assembled one never
+reaches a consumer.
 
-`0` is excluded because the two disagree there: the empty product is the identity, while
-`S₀ = 0`. -/
+$`0` is excluded because the two disagree there: the empty product is the identity, while
+$`S_0 = 0`. -/
 private theorem heckeTScalarCompositeGamma0_eq_heckeTScalarGamma0 :
     ∀ {n : ℕ}, n ≠ 0 → heckeTScalarCompositeGamma0 N n = heckeTScalarGamma0 N n := by
   let := commRingHeckeRingGamma0 N
@@ -284,22 +303,23 @@ private theorem heckeTScalarCompositeGamma0_eq_heckeTScalarGamma0 :
         heckeTScalarCompositeGamma0_prime_pow N hp, ih _ hlt hne, heckeTScalarGamma0_pow,
         heckeTScalarGamma0_mul, Nat.ordProj_mul_ordCompl_eq_self]
 
-/-- **Shimura, Theorem 3.24(3)** at level `Γ₀(N)`, in full — the global multiplication table:
+/-- *Shimura, Theorem 3.24(3)* at level $`\Gamma_0(N)`, in full — the global multiplication table:
 
-`T_m · T_n = ∑_{d ∣ gcd m n} d • (S_d · T_{mn/d²})`.
+$`T_m \cdot T_n = \sum_{d \mid \gcd m n} d \cdot (S_d \cdot T_{mn/d^2})`.
 
-This is the composite counterpart of `heckeTGeneratorRecGamma0_mul`, which is the same identity
-one prime at a time. At coprime `m` and `n` it specialises to
-`heckeTCompositeGamma0_mul_of_coprime`: the gcd is `1`, the sum collapses to its `d = 1` term, and
-`S₁ = 1` leaves `T_m · T_n`.
+This is the composite counterpart of {name}`heckeTGeneratorRecGamma0_mul`, which is the same
+identity one prime at a time. At coprime {lean}`m` and {lean}`n` it specialises to
+{name}`heckeTCompositeGamma0_mul_of_coprime`: the gcd is $`1`, the sum collapses to its $`d = 1`
+term, and $`S_1 = 1` leaves $`T_m \cdot T_n`.
 
-Both arguments must be nonzero. `heckeTCompositeGamma0` sends `0` to the empty product `1` and
-`gcd 0 0 = 0` has no divisors, so at `m = n = 0` the left side is `1` and the right an empty sum.
+Both arguments must be nonzero. {name}`heckeTCompositeGamma0` sends $`0` to the empty product $`1`
+and {lean}`gcd 0 0 = 0` has no divisors, so at $`m = n = 0` the left side is $`1` and the right an
+empty sum.
 
-Together with `heckeTCompositeGamma0_prime_pow` this determines every product of two composite
+Together with {name}`heckeTCompositeGamma0_prime_pow` this determines every product of two composite
 elements from the prime-power data. Divisors sharing a factor with the level contribute nothing,
-by `heckeTScalarGamma0_of_not_coprime`, so the sum over *all* divisors of
-`gcd m n` is the right index even though only the good ones carry weight. -/
+by {name}`heckeTScalarGamma0_of_not_coprime`, so the sum over _all_ divisors of
+{lean}`gcd m n` is the right index even though only the good ones carry weight. -/
 theorem heckeTCompositeGamma0_mul_eq_sum_divisors_gcd {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     heckeTCompositeGamma0 N m * heckeTCompositeGamma0 N n =
       ∑ d ∈ (Nat.gcd m n).divisors, (d : ℤ) •
@@ -330,10 +350,10 @@ theorem heckeTCompositeGamma0_mul_eq_sum_divisors_gcd {m n : ℕ} (hm : m ≠ 0)
 
 /-! ### Subrings containing the prime generators -/
 
-/-- **A subring containing the prime data of `n` contains `T_n`.** If a subring `S` of the
-`Γ₀(N)` Hecke ring contains the generator `T_p` and the scalar coset `T(p, p)` at every prime
-`p ∣ n`, it contains `heckeTCompositeGamma0 N n`: each prime-power block is a polynomial in the
-two by the Diamond–Shurman recurrence, and `T_n` is the product of its blocks. -/
+/-- *A subring containing the prime data of {lean}`n` contains $`T_n`.* If a subring {lean}`S` of
+the $`\Gamma_0(N)` Hecke ring contains the generator $`T_p` and the scalar coset $`T(p, p)` at every
+prime $`p \mid n`, it contains {lean}`heckeTCompositeGamma0 N n`: each prime-power block is a
+polynomial in the two by the Diamond–Shurman recurrence, and $`T_n` is the product of its blocks. -/
 theorem heckeTCompositeGamma0_mem_of_forall_prime_dvd
     {S : Subring (𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ)} {n : ℕ}
     (hT : ∀ p : ℕ, p.Prime → p ∣ n → heckeTGeneratorGamma0 N p ∈ S)
@@ -362,17 +382,18 @@ theorem heckeTCompositeGamma0_mem_of_forall_prime_dvd
       (ha (fun p hp h ↦ hT p hp (h.mul_right b)) (fun p hp h ↦ hs p hp (h.mul_right b)))
       (hb (fun p hp h ↦ hT p hp (h.mul_left a)) (fun p hp h ↦ hs p hp (h.mul_left a)))
 
-/-! ### The elements away from `m` lie in the subring generated by the cosets of determinant
-prime to `m` -/
+/-! ### The elements away from $`m` lie in the subring generated by the cosets of determinant
+prime to $`m` -/
 
-/-- **The Hecke elements away from `m` lie in the subring generated by the double cosets of
-determinant prime to `m`.** For `n` coprime to `m`, `T_n` is a polynomial with integer
-coefficients in the classes of double cosets `Γ₀(N) α Γ₀(N)` with `det α` prime to `m`.
+/-- *The Hecke elements away from {lean}`m` lie in the subring generated by the double cosets of
+determinant prime to {lean}`m`.* For {lean}`n` coprime to {lean}`m`, $`T_n` is a polynomial with
+integer coefficients in the classes of double cosets $`\Gamma_0(N) \alpha \Gamma_0(N)` with
+$`\det \alpha` prime to {lean}`m`.
 
-An operator commuting with the action of every such class therefore commutes with every `T_n`
-with `n` prime to `m`; at `m = N` this is how the Fricke operator is shown to commute with the good
-Hecke operators, and at `m = Q` for an exact divisor `Q` of `N` how the Atkin–Lehner operator `W_Q`
-is shown to commute with the `T_n` for `n` prime to `Q`. -/
+An operator commuting with the action of every such class therefore commutes with every $`T_n` with
+{lean}`n` prime to {lean}`m`; at $`m = N` this is how the Fricke operator is shown to commute with
+the good Hecke operators, and at $`m = Q` for an exact divisor $`Q` of {lean}`N` how the
+Atkin–Lehner operator $`W_Q` is shown to commute with the $`T_n` for {lean}`n` prime to $`Q`. -/
 theorem heckeTCompositeGamma0_mem_closure_coprimeDetCoset {m n : ℕ} (hn : n.Coprime m) :
     heckeTCompositeGamma0 N n ∈ Subring.closure {x : 𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ |
       ∃ D, CoprimeDetCoset N m D ∧ x = HeckeCosetModule.single ℤ D 1} := by
@@ -398,11 +419,12 @@ theorem heckeTCompositeGamma0_mem_closure_coprimeDetCoset {m n : ℕ} (hn : n.Co
     · rw [heckeTScalarGamma0_of_not_coprime N hpN]
       exact S.zero_mem
 
-/-- **Commuting with the cosets of determinant prime to `m` is commuting with the `T_n` away from
-`m`.** Under a ring homomorphism `φ` out of the `Γ₀(N)` Hecke ring, an element commuting with the
-image of every double coset of determinant prime to `m` commutes with the image of `T_n` for every
-`n` prime to `m`. This is how the Fricke operator (`m = N`) and the Atkin–Lehner operators
-(`m = Q`) are shown to commute with the Hecke operators away from `m`. -/
+/-- *Commuting with the cosets of determinant prime to {lean}`m` is commuting with the $`T_n` away
+from {lean}`m`.* Under a ring homomorphism {lean}`φ` out of the $`\Gamma_0(N)` Hecke ring, an
+element commuting with the image of every double coset of determinant prime to {lean}`m` commutes
+with the image of $`T_n` for every {lean}`n` prime to {lean}`m`. This is how the Fricke operator
+($`m = N`) and the Atkin–Lehner operators ($`m = Q`) are shown to commute with the Hecke operators
+away from {lean}`m`. -/
 theorem commute_map_heckeTCompositeGamma0_of_forall_coprimeDetCoset {A : Type*} [Ring A]
     (φ : 𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ →+* A) {a : A} {m n : ℕ} (hn : n.Coprime m)
     (ha : ∀ D, CoprimeDetCoset N m D → Commute a (φ (HeckeCosetModule.single ℤ D 1))) :

@@ -16,45 +16,59 @@ import Mathlib.NumberTheory.ZetaValues
 import TauCeti.Analysis.PSeries
 import TauCeti.NumberTheory.AbelSummation
 import TauCeti.NumberTheory.ArithmeticFunction.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The summatory function of the Liouville function
 
-The Liouville summatory function `L_λ(x) = ∑_{n ≤ x} λ(n)` (`TauCeti.liouvilleSum`) is the sum of
-`ArithmeticFunction.liouville` over `Finset.Icc 1 ⌊x⌋₊`, so it vanishes for `x < 1`, like the
-Mertens function `M(x) = TauCeti.moebiusSum x`.
+The Liouville summatory function $`L_\lambda(x) = \sum_{n \le x} \lambda(n)`
+({forward}`TauCeti.liouvilleSum`) is the sum of {name}`ArithmeticFunction.liouville` over
+{forward_lean (ns := TauCeti)}`Finset.Icc 1 ⌊(x : ℝ)⌋₊`, so it vanishes for $`x < 1`, like the
+Mertens function $`M(x) =` {forward_lean (ns := TauCeti)}`TauCeti.moebiusSum x`.
 
-Summing the convolution identities `λ = μ * 1_□` and `μ = λ * μ_□` over `n ≤ x` and grouping the
-terms by the square divisor `w²` relates the two summatory functions over the naturals
-`1 ≤ w ≤ √x`:
-`L_λ(x) = ∑_{w ≤ √x} M(x / w²)` and `M(x) = ∑_{w ≤ √x} μ(w) L_λ(x / w²)`.
+Summing the convolution identities $`\lambda = \mu * 1_{\square}` and
+$`\mu = \lambda * \mu_{\square}` over $`n \le x` and grouping the terms by the square divisor $`w^2`
+relates the two summatory functions over the naturals $`1 \le w \le \sqrt{x}`:
+$`L_\lambda(x) = \sum_{w \le \sqrt{x}} M(x / w^2)` and
+$`M(x) = \sum_{w \le \sqrt{x}} \mu(w) L_\lambda(x / w^2)`.
 
-These identities transfer bounds between `M` and `L_λ`. If `|M(y)| ≤ ε y` for every `y ≥ Y`, then
-`|L_λ(x)| ≤ (π² / 6) ε x + 2 x^{3/4}` for every `x ≥ Y²`: the terms with `w ≤ x^{1/4}` have
-`x / w² ≥ √x ≥ Y` and contribute at most `ε x ∑_{w ≥ 1} w⁻² = (π² / 6) ε x`, and the others are
-bounded by the trivial `|M(y)| ≤ y` and the tail `∑_{w > x^{1/4}} w⁻² ≤ 2 x^{-1/4}`. The same
-holds with `M` and `L_λ` exchanged. Letting `ε → 0`, `L_λ(x) = o(x)` if and only if `M(x) = o(x)`.
+These identities transfer bounds between $`M` and $`L_\lambda`. If $`|M(y)| \le \varepsilon y` for
+every $`y \ge Y`, then $`|L_\lambda(x)| \le (\pi^2 / 6) \varepsilon x + 2 x^{3/4}` for every
+$`x \ge Y^2`: the terms with $`w \le x^{1/4}` have $`x / w^2 \ge \sqrt{x} \ge Y` and contribute at
+most $`\varepsilon x \sum_{w \ge 1} w^{-2} = (\pi^2 / 6) \varepsilon x`, and the others are bounded
+by the trivial $`|M(y)| \le y` and the tail $`\sum_{w > x^{1/4}} w^{-2} \le 2 x^{-1/4}`. The same
+holds with $`M` and $`L_\lambda` exchanged. Letting $`\varepsilon \to 0`, $`L_\lambda(x) = o(x)` if
+and only if $`M(x) = o(x)`.
 
-The summatory identity for `L_λ` and the deduction of `L_λ(x) = o(x)` from `M(x) = o(x)` are
-adapted from `PrimeNumberTheoremAnd/Consequences.lean` (`sum_lambda_eq_sum_mu_div_sq`,
-`sum_mu_div_sq_isLittleO`, `lambda_pnt`) in the PrimeNumberTheoremAnd project
-(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, revision `2e6b7fe`).
+The summatory identity for $`L_\lambda` and the deduction of $`L_\lambda(x) = o(x)` from
+$`M(x) = o(x)` are adapted from
+[PrimeNumberTheoremAnd/Consequences.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/2e6b7fe/PrimeNumberTheoremAnd/Consequences.lean)
+(its identity expressing the Liouville sum through Mertens sums, its little-o estimate for that sum,
+its Liouville form of the prime number theorem) in the PrimeNumberTheoremAnd project
+(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, revision
+[2e6b7fe](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/2e6b7fe)).
 
 ## Main declarations
 
-* `TauCeti.liouvilleSum`: the Liouville summatory function `L_λ`.
-* `TauCeti.liouvilleSum_natCast`, `TauCeti.liouvilleSum_natFloor`,
-  `TauCeti.liouvilleSum_natCast_add_one`: agreement with the sum over `Finset.Icc 1 N`, constancy
-  on `[N, N + 1)` and the jump `λ(N + 1)`.
-* `TauCeti.abs_liouvilleSum_le`: the trivial bound `|L_λ(x)| ≤ x` for `x ≥ 0`.
-* `TauCeti.liouvilleSum_eq_sum_moebiusSum`: `L_λ(x) = ∑_{w ≤ √x} M(x / w²)`.
-* `TauCeti.moebiusSum_eq_sum_liouvilleSum`: `M(x) = ∑_{w ≤ √x} μ(w) L_λ(x / w²)`.
-* `TauCeti.abs_liouvilleSum_le_sum`, `TauCeti.abs_moebiusSum_le_sum`: the bounds
-  `|L_λ(x)| ≤ ∑_{w ≤ √x} |M(x / w²)|` and `|M(x)| ≤ ∑_{w ≤ √x} μ(w)² |L_λ(x / w²)|`.
-* `TauCeti.sum_abs_apply_div_sq_le`: the transfer for a function `F` with `|F(y)| ≤ y`.
-* `TauCeti.abs_liouvilleSum_le_of_abs_moebiusSum_le`,
-  `TauCeti.abs_moebiusSum_le_of_abs_liouvilleSum_le`: the transfer of bounds.
-* `TauCeti.liouvilleSum_isLittleO_iff`: `L_λ(x) = o(x)` if and only if `M(x) = o(x)`.
+* {forward}`TauCeti.liouvilleSum`: the Liouville summatory function $`L_\lambda`.
+* {forward}`TauCeti.liouvilleSum_natCast`, {forward}`TauCeti.liouvilleSum_natFloor`,
+  {forward}`TauCeti.liouvilleSum_natCast_add_one`: agreement with the sum over
+  {forward_lean}`Finset.Icc 1 N`, constancy on $`[N, N + 1)` and the jump $`\lambda(N + 1)`.
+* {forward}`TauCeti.abs_liouvilleSum_le`: the trivial bound $`|L_\lambda(x)| \le x` for $`x \ge 0`.
+* {forward}`TauCeti.liouvilleSum_eq_sum_moebiusSum`:
+  $`L_\lambda(x) = \sum_{w \le \sqrt{x}} M(x / w^2)`.
+* {forward}`TauCeti.moebiusSum_eq_sum_liouvilleSum`:
+  $`M(x) = \sum_{w \le \sqrt{x}} \mu(w) L_\lambda(x / w^2)`.
+* {forward}`TauCeti.abs_liouvilleSum_le_sum`, {forward}`TauCeti.abs_moebiusSum_le_sum`: the bounds
+  $`|L_\lambda(x)| \le \sum_{w \le \sqrt{x}} |M(x / w^2)|` and
+  $`|M(x)| \le \sum_{w \le \sqrt{x}} \mu(w)^2 |L_\lambda(x / w^2)|`.
+* {forward}`TauCeti.sum_abs_apply_div_sq_le`: the transfer for a function $`F` with $`|F(y)| \le y`.
+* {forward}`TauCeti.abs_liouvilleSum_le_of_abs_moebiusSum_le`,
+  {forward}`TauCeti.abs_moebiusSum_le_of_abs_liouvilleSum_le`: the transfer of bounds.
+* {forward}`TauCeti.liouvilleSum_isLittleO_iff`: $`L_\lambda(x) = o(x)` if and only if
+  $`M(x) = o(x)`.
 -/
 
 public section
@@ -68,42 +82,44 @@ variable {x : ℝ}
 
 /-! ### The summatory function -/
 
-/-- The Liouville summatory function `L_λ(x) = ∑_{n ≤ x} λ(n)` at a real argument; the sum runs over
-`Finset.Icc 1 ⌊x⌋₊`, so `L_λ(x) = 0` for `x < 1`. -/
+/-- The Liouville summatory function $`L_\lambda(x) = \sum_{n \le x} \lambda(n)` at a real argument;
+the sum runs over {lean}`Finset.Icc 1 ⌊x⌋₊`, so $`L_\lambda(x) = 0` for $`x < 1`. -/
 noncomputable def liouvilleSum (x : ℝ) : ℝ :=
   ∑ n ∈ Icc 1 ⌊x⌋₊, (ArithmeticFunction.liouville n : ℝ)
 
-/-- The defining sum of `L_λ(x)`. -/
+/-- The defining sum of $`L_\lambda(x)`. -/
 theorem liouvilleSum_def (x : ℝ) :
     liouvilleSum x = ∑ n ∈ Icc 1 ⌊x⌋₊, (ArithmeticFunction.liouville n : ℝ) := (rfl)
 
-/-- `L_λ(x) = 0` for `x < 1`: the sum is empty. -/
+/-- $`L_\lambda(x) = 0` for $`x < 1`: the sum is empty. -/
 theorem liouvilleSum_of_lt_one (hx : x < 1) : liouvilleSum x = 0 :=
   sum_Icc_one_natFloor_eq_zero _ hx
 
-/-- At a natural number `N`, `L_λ(N)` is the sum of `λ` over `Finset.Icc 1 N`. -/
+/-- At a natural number {lean}`N`, $`L_\lambda(N)` is the sum of $`\lambda` over
+{lean}`Finset.Icc 1 N`. -/
 @[simp]
 theorem liouvilleSum_natCast (N : ℕ) :
     liouvilleSum N = ∑ n ∈ Icc 1 N, (ArithmeticFunction.liouville n : ℝ) := by
   simp [liouvilleSum]
 
-/-- `L_λ` is constant on each interval `[N, N + 1)`: `L_λ(x) = L_λ(⌊x⌋₊)`. -/
+/-- $`L_\lambda` is constant on each interval $`[N, N + 1)`:
+$`L_\lambda(x) = L_\lambda(\lfloor x \rfloor)`. -/
 @[simp high]
 theorem liouvilleSum_natFloor (x : ℝ) : liouvilleSum ⌊x⌋₊ = liouvilleSum x := by
   simp [liouvilleSum]
 
-/-- `L_λ` jumps by `λ(N + 1)` at `N + 1`. -/
+/-- $`L_\lambda` jumps by $`\lambda(N + 1)` at $`N + 1`. -/
 theorem liouvilleSum_natCast_add_one (N : ℕ) :
     liouvilleSum (N + 1) = liouvilleSum N + ArithmeticFunction.liouville (N + 1) := by
   rw [← Nat.cast_add_one, liouvilleSum_natCast, liouvilleSum_natCast,
     sum_Icc_succ_top (Nat.le_add_left 1 N)]
 
-/-- `L_λ(1) = λ(1) = 1`. -/
+/-- $`L_\lambda(1) = \lambda(1) = 1`. -/
 @[simp]
 theorem liouvilleSum_one : liouvilleSum 1 = 1 := by
   simpa [ArithmeticFunction.liouville_apply_one] using liouvilleSum_natCast 1
 
-/-- The trivial bound `|L_λ(x)| ≤ x` for `x ≥ 0`, as `|λ(n)| ≤ 1`. -/
+/-- The trivial bound $`|L_\lambda(x)| \le x` for $`x \ge 0`, as $`|\lambda(n)| \le 1`. -/
 theorem abs_liouvilleSum_le (hx : 0 ≤ x) : |liouvilleSum x| ≤ x := by
   rw [liouvilleSum_def]
   refine abs_sum_Icc_one_natFloor_le (fun n ↦ ?_) hx
@@ -113,7 +129,8 @@ theorem abs_liouvilleSum_le (hx : 0 ≤ x) : |liouvilleSum x| ≤ x := by
 
 /-! ### The summatory identities -/
 
-/-- `L_λ(x) = ∑_{w ≤ √x} M(x / w²)`, the sum running over the naturals `1 ≤ w ≤ √x`. -/
+/-- $`L_\lambda(x) = \sum_{w \le \sqrt{x}} M(x / w^2)`, the sum running over the naturals
+$`1 \le w \le \sqrt{x}`. -/
 theorem liouvilleSum_eq_sum_moebiusSum (x : ℝ) :
     liouvilleSum x = ∑ w ∈ Icc 1 (Nat.sqrt ⌊x⌋₊), moebiusSum (x / w ^ 2) := by
   have h := ArithmeticFunction.sum_Icc_natFloor_mul_dilateSq μ (ζ : ArithmeticFunction ℤ) x
@@ -124,7 +141,9 @@ theorem liouvilleSum_eq_sum_moebiusSum (x : ℝ) :
     (Nat.one_le_iff_ne_zero.1 (mem_Icc.1 hw).1),
     Nat.cast_one, Int.cast_one, one_mul, moebiusSum_def]
 
-/-- `M(x) = ∑_{w ≤ √x} μ(w) L_λ(x / w²)`, the sum running over the naturals `1 ≤ w ≤ √x`. -/
+/-- $`M(x) = \sum_{w \le \sqrt{x}} \mu(w) L_\lambda(x / w^2)`, the sum running over the naturals
+$`1 \le w \le \sqrt{x}`.
+-/
 theorem moebiusSum_eq_sum_liouvilleSum (x : ℝ) :
     moebiusSum x = ∑ w ∈ Icc 1 (Nat.sqrt ⌊x⌋₊), (μ w : ℝ) * liouvilleSum (x / w ^ 2) := by
   have h := ArithmeticFunction.sum_Icc_natFloor_mul_dilateSq ArithmeticFunction.liouville μ x
@@ -132,13 +151,13 @@ theorem moebiusSum_eq_sum_liouvilleSum (x : ℝ) :
   rw [moebiusSum_def, h]
   simp only [liouvilleSum_def]
 
-/-- `|L_λ(x)| ≤ ∑_{w ≤ √x} |M(x / w²)|`. -/
+/-- $`|L_\lambda(x)| \le \sum_{w \le \sqrt{x}} |M(x / w^2)|`. -/
 theorem abs_liouvilleSum_le_sum (x : ℝ) :
     |liouvilleSum x| ≤ ∑ w ∈ Icc 1 (Nat.sqrt ⌊x⌋₊), |moebiusSum (x / w ^ 2)| := by
   rw [liouvilleSum_eq_sum_moebiusSum]
   exact abs_sum_le_sum_abs _ _
 
-/-- `|M(x)| ≤ ∑_{w ≤ √x} μ(w)² |L_λ(x / w²)|`. -/
+/-- $`|M(x)| \le \sum_{w \le \sqrt{x}} \mu(w)^2 |L_\lambda(x / w^2)|`. -/
 theorem abs_moebiusSum_le_sum (x : ℝ) :
     |moebiusSum x| ≤ ∑ w ∈ Icc 1 (Nat.sqrt ⌊x⌋₊), (μ w : ℝ) ^ 2 * |liouvilleSum (x / w ^ 2)| := by
   rw [moebiusSum_eq_sum_liouvilleSum]
@@ -151,8 +170,8 @@ theorem abs_moebiusSum_le_sum (x : ℝ) :
 
 /-! ### The transfer of bounds -/
 
-/-- The terms `w ≤ x^{1/4}` of the transfer: there `x / w² ≥ Y`, and they contribute at most
-`(π² / 6) ε x`. -/
+/-- The terms $`w \le x^{1/4}` of the transfer: there $`x / w^2 \ge Y`, and they contribute at most
+$`(\pi^2 / 6) \varepsilon x`. -/
 private theorem sum_abs_div_sq_le_of_le_rpow {F : ℝ → ℝ} {ε Y : ℝ}
     (hε : ∀ y, Y ≤ y → |F y| ≤ ε * y) (hx : Y ^ 2 ≤ x) (s : Finset ℕ)
     (hs : ∀ w ∈ s, 1 ≤ w ∧ (w : ℝ) ≤ x ^ (1 / 4 : ℝ)) :
@@ -183,8 +202,8 @@ private theorem sum_abs_div_sq_le_of_le_rpow {F : ℝ → ℝ} {ε Y : ℝ}
           (mul_nonneg hε₀ hx₀)
     _ = π ^ 2 / 6 * ε * x := by ring
 
-/-- The terms `w > x^{1/4}` of the transfer: by the trivial bound they contribute at most
-`2 x^{3/4}`. -/
+/-- The terms $`w > x^{1/4}` of the transfer: by the trivial bound they contribute at most
+$`2 x^{3/4}`. -/
 private theorem sum_abs_div_sq_le_of_rpow_lt {F : ℝ → ℝ} (hF : ∀ y, 1 ≤ y → |F y| ≤ y)
     (hx : 0 ≤ x) (s : Finset ℕ)
     (hs : ∀ w ∈ s, ⌊x ^ (1 / 4 : ℝ)⌋₊ < w ∧ (w : ℝ) ^ 2 ≤ x) :
@@ -211,8 +230,9 @@ private theorem sum_abs_div_sq_le_of_rpow_lt {F : ℝ → ℝ} (hF : ∀ y, 1 �
         rw [show (3 / 4 : ℝ) = 1 - 1 / 4 by norm_num, rpow_sub hx, rpow_one]
         ring
 
-/-- **The transfer of bounds.** If `|F(y)| ≤ y` for `y ≥ 1` and `|F(y)| ≤ ε y` for `y ≥ Y`, then
-`∑_{w ≤ √x} |F(x / w²)| ≤ (π² / 6) ε x + 2 x^{3/4}` for every `x ≥ Y²`. -/
+/-- *The transfer of bounds.* If $`|F(y)| \le y` for $`y \ge 1` and $`|F(y)| \le \varepsilon y` for
+$`y \ge Y`, then $`\sum_{w \le \sqrt{x}} |F(x / w^2)| \le (\pi^2 / 6) \varepsilon x + 2 x^{3/4}` for
+every $`x \ge Y^2`. -/
 theorem sum_abs_apply_div_sq_le {F : ℝ → ℝ} {ε Y : ℝ} (hF : ∀ y, 1 ≤ y → |F y| ≤ y)
     (hε : ∀ y, Y ≤ y → |F y| ≤ ε * y) (hx : Y ^ 2 ≤ x) :
     ∑ w ∈ Icc 1 (Nat.sqrt ⌊x⌋₊), |F (x / w ^ 2)| ≤ π ^ 2 / 6 * ε * x + 2 * x ^ (3 / 4 : ℝ) := by
@@ -228,16 +248,16 @@ theorem sum_abs_apply_div_sq_le {F : ℝ → ℝ} {ε Y : ℝ} (hF : ∀ y, 1 �
   · obtain ⟨hw, hwk⟩ := mem_filter.1 hw
     exact ⟨not_le.1 hwk, hsq w hw⟩
 
-/-- **The transfer from `M` to `L_λ`.** If `|M(y)| ≤ ε y` for every `y ≥ Y`, then
-`|L_λ(x)| ≤ (π² / 6) ε x + 2 x^{3/4}` for every `x ≥ Y²`. -/
+/-- *The transfer from $`M` to $`L_\lambda`.* If $`|M(y)| \le \varepsilon y` for every $`y \ge Y`,
+then $`|L_\lambda(x)| \le (\pi^2 / 6) \varepsilon x + 2 x^{3/4}` for every $`x \ge Y^2`. -/
 theorem abs_liouvilleSum_le_of_abs_moebiusSum_le {ε Y : ℝ}
     (hM : ∀ y, Y ≤ y → |moebiusSum y| ≤ ε * y) (hx : Y ^ 2 ≤ x) :
     |liouvilleSum x| ≤ π ^ 2 / 6 * ε * x + 2 * x ^ (3 / 4 : ℝ) :=
   (abs_liouvilleSum_le_sum x).trans
     (sum_abs_apply_div_sq_le (fun _ hy ↦ abs_moebiusSum_le (zero_le_one.trans hy)) hM hx)
 
-/-- **The transfer from `L_λ` to `M`.** If `|L_λ(y)| ≤ ε y` for every `y ≥ Y`, then
-`|M(x)| ≤ (π² / 6) ε x + 2 x^{3/4}` for every `x ≥ Y²`. -/
+/-- *The transfer from $`L_\lambda` to $`M`.* If $`|L_\lambda(y)| \le \varepsilon y` for every
+$`y \ge Y`, then $`|M(x)| \le (\pi^2 / 6) \varepsilon x + 2 x^{3/4}` for every $`x \ge Y^2`. -/
 theorem abs_moebiusSum_le_of_abs_liouvilleSum_le {ε Y : ℝ}
     (hL : ∀ y, Y ≤ y → |liouvilleSum y| ≤ ε * y) (hx : Y ^ 2 ≤ x) :
     |moebiusSum x| ≤ π ^ 2 / 6 * ε * x + 2 * x ^ (3 / 4 : ℝ) := by
@@ -247,9 +267,10 @@ theorem abs_moebiusSum_le_of_abs_liouvilleSum_le {ε Y : ℝ}
   rw [sq_le_one_iff_abs_le_one]
   exact_mod_cast ArithmeticFunction.abs_moebius_le_one
 
-/-! ### `L_λ(x) = o(x)` if and only if `M(x) = o(x)` -/
+/-! ### $`L_\lambda(x) = o(x)` if and only if $`M(x) = o(x)` -/
 
-/-- A function that is `o(x)` is eventually at most `ε y` in absolute value, for every `ε > 0`. -/
+/-- A function that is $`o(x)` is eventually at most $`\varepsilon y` in absolute value, for every
+$`\varepsilon > 0`. -/
 private theorem exists_forall_abs_le_of_isLittleO {G : ℝ → ℝ}
     (hG : G =o[atTop] fun y ↦ y) {ε : ℝ} (hε : 0 < ε) :
     ∃ Y, ∀ y, Y ≤ y → |G y| ≤ ε * y := by
@@ -258,7 +279,7 @@ private theorem exists_forall_abs_le_of_isLittleO {G : ℝ → ℝ}
   have h := hY y (le_of_max_le_left hy)
   rwa [norm_eq_abs, norm_eq_abs, abs_of_nonneg (le_of_max_le_right hy)] at h
 
-/-- A function bounded by the right side of the transfer for every `ε > 0` is `o(x)`. -/
+/-- A function bounded by the right side of the transfer for every $`\varepsilon > 0` is $`o(x)`. -/
 private theorem isLittleO_of_forall_abs_le {F : ℝ → ℝ}
     (h : ∀ ε > 0, ∃ X, ∀ x, X ≤ x → |F x| ≤ π ^ 2 / 6 * ε * x + 2 * x ^ (3 / 4 : ℝ)) :
     F =o[atTop] fun x ↦ x := by
@@ -276,7 +297,7 @@ private theorem isLittleO_of_forall_abs_le {F : ℝ → ℝ}
     _ ≤ 2 * (c / 4) * x + 2 * (x * (c / 4)) := by gcongr
     _ = c * x := by ring
 
-/-- `L_λ(x) = o(x)` if and only if `M(x) = o(x)`. -/
+/-- $`L_\lambda(x) = o(x)` if and only if $`M(x) = o(x)`. -/
 theorem liouvilleSum_isLittleO_iff :
     (liouvilleSum =o[atTop] fun x ↦ x) ↔ moebiusSum =o[atTop] fun x ↦ x := by
   constructor

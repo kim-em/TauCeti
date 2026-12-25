@@ -10,15 +10,17 @@ public import TauCeti.NumberTheory.FrobeniusRiesz.Host.Basic
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Finrank
 
+set_option doc.verso true
+
 /-!
 # The full dyadic layer above a host
 
-Adjoining `i` to a dyadic host replaces its real cyclotomic factor by the full dyadic
+Adjoining $`i` to a dyadic host replaces its real cyclotomic factor by the full dyadic
 cyclotomic field. This realizes the compositum as a cyclotomic layer over the base field
-with `i` and the auxiliary square roots adjoined. Its degree over the host is at most two,
+with $`i` and the auxiliary square roots adjoined. Its degree over the host is at most two,
 which is the index needed when restricting from the full layer back to the host. This
 is the field comparison used in the wild-kernel window argument of Levent Alpöge's
-`UpperTheory.Top.VWin` in [`ExistsPageN.lean`][alpoege].
+top-level window theorem in [`ExistsPageN.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean
 -/

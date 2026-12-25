@@ -11,35 +11,39 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-derivative test for near-integer points
 
-For a real phase `f`, the near-integer count `R(f, a, N, δ)` (`TauCeti.nearIntegerCount`) counts
-the integers `n ∈ [a, a + N]` with `‖f(n)‖ < δ`. This file bounds it when `|f''|` is comparable to a
-constant `λ > 0`.
+For a real phase $`f`, the near-integer count $`R(f, a, N, \delta)`
+({name}`TauCeti.nearIntegerCount`) counts the integers $`n \in [a, a + N]` with
+$`\|f(n)\| < \delta`. This file bounds it when $`|f''|` is comparable to a constant $`\lambda > 0`.
 
-* `TauCeti.nearIntegerCount_le_div_add_sum_nearIntegerCount` is Huxley's reduction: for real
-  `A > 0` and `N ≥ -A`,
-  `R(f, a, N, δ) ≤ N / A + ∑_{1 ≤ h ≤ A} R(Δ_h f, a, N - h, 2δ) + 1`, where
-  `Δ_h f(x) = f(x + h) - f(x)`. Among the counted integers, those followed by another counted
-  integer at distance `h ≤ A` are counted by `R(Δ_h f, a, N - h, 2δ)`, and the others are more
-  than `A` apart.
-* `TauCeti.nearIntegerCount_le_of_hasDerivAt_of_hasDerivAt` and
-  `TauCeti.nearIntegerCount_le_of_contDiffOn_two` are the second-derivative test: if
-  `λ ≤ |f''| ≤ c λ` on `[a, a + N]` (on its interior `(a, a + N)` for the `HasDerivAt` form),
-  `N ≥ 0`, `λ > 0` and `c N λ ≥ 1`, then
-  `R(f, a, N, δ) ≤ 3 ((3c)^{1/3} N λ^{1/3} + (12c)^{1/2} N δ^{1/2}) + 1`. Each differenced phase
-  `Δ_h f` satisfies the first-derivative test (`TauCeti.nearIntegerCount_le_of_hasDerivAt`) with
-  `h λ ≤ |(Δ_h f)'| ≤ c h λ`, and `A` is the least of `(3cλ)^{-1/3}` and `(12cδ)^{-1/2}`.
-  The bound is below the bound `6 ((3c)^{1/3} N λ^{1/3} + (12c)^{1/2} N δ^{1/2} + 1)` of the
-  sources.
+* {forward}`TauCeti.nearIntegerCount_le_div_add_sum_nearIntegerCount` is Huxley's reduction: for
+  real $`A > 0` and $`N \ge -A`,
+  $`R(f, a, N, \delta) \le N / A + \sum_{1 \le h \le A} R(\Delta_h f, a, N - h, 2\delta) + 1`, where
+  $`\Delta_h f(x) = f(x + h) - f(x)`. Among the counted integers, those followed by another counted
+  integer at distance $`h \le A` are counted by $`R(\Delta_h f, a, N - h, 2\delta)`, and the others
+  are more than $`A` apart.
+* {forward}`TauCeti.nearIntegerCount_le_of_hasDerivAt_of_hasDerivAt` and
+  {forward}`TauCeti.nearIntegerCount_le_of_contDiffOn_two` are the second-derivative test: if
+  $`\lambda \le |f''| \le c \lambda` on $`[a, a + N]` (on its interior $`(a, a + N)` for the
+  {name}`HasDerivAt` form), $`N \ge 0`, $`\lambda > 0` and $`c N \lambda \ge 1`, then
+  $`R(f, a, N, \delta) \le 3 ((3c)^{1/3} N \lambda^{1/3} + (12c)^{1/2} N \delta^{1/2}) + 1`. Each
+  differenced phase $`\Delta_h f` satisfies the first-derivative test
+  ({name}`TauCeti.nearIntegerCount_le_of_hasDerivAt`) with
+  $`h \lambda \le |(\Delta_h f)'| \le c h \lambda`, and $`A` is the least of $`(3c\lambda)^{-1/3}`
+  and $`(12c\delta)^{-1/2}`. The bound is below the bound
+  $`6 ((3c)^{1/3} N \lambda^{1/3} + (12c)^{1/2} N \delta^{1/2} + 1)` of the sources.
 
 ## References
 
-* M. N. Huxley, *Area, Lattice Points, and Exponential Sums*, Oxford University Press, 1996.
-* O. Bordellès, *Arithmetic Tales*, Springer, 2012, Lemma 5.7 and Theorem 5.8.
-* Z. C. Zhao, *Integral Points Close to Smooth Plane Curves*, arXiv:2407.01778, Lemma 2.6 and
+* M. N. Huxley, _Area, Lattice Points, and Exponential Sums_, Oxford University Press, 1996.
+* O. Bordellès, _Arithmetic Tales_, Springer, 2012, Lemma 5.7 and Theorem 5.8.
+* Z. C. Zhao, _Integral Points Close to Smooth Plane Curves_, arXiv:2407.01778, Lemma 2.6 and
   Theorem 2.7.
 -/
 
@@ -49,8 +53,9 @@ open Finset
 
 namespace TauCeti
 
-/-- **Huxley's reduction.** For real `A > 0` and `N ≥ -A`, the near-integer count of `f` is at
-most `N / A + ∑_{1 ≤ h ≤ A} R(Δ_h f, a, N - h, 2δ) + 1`, where `Δ_h f(x) = f(x + h) - f(x)`. -/
+/-- *Huxley's reduction.* For real $`A > 0` and $`N \ge -A`, the near-integer count of {lean}`f` is
+at most $`N / A + \sum_{1 \le h \le A} R(\Delta_h f, a, N - h, 2\delta) + 1`, where
+$`\Delta_h f(x) = f(x + h) - f(x)`. -/
 theorem nearIntegerCount_le_div_add_sum_nearIntegerCount (f : ℝ → ℝ) (a δ : ℝ) {N A : ℝ}
     (hA : 0 < A) (hN : -A ≤ N) :
     (nearIntegerCount f a N δ : ℝ) ≤ N / A + ∑ h ∈ Icc 1 ⌊A⌋₊,
@@ -97,8 +102,8 @@ section SecondDerivative
 
 variable {f f' f'' : ℝ → ℝ} {a N δ L c : ℝ}
 
-/-- The near-integer count of a differenced phase `Δ_h f`, for `1 ≤ h ≤ N`, from the
-first-derivative test with `h λ ≤ |(Δ_h f)'| ≤ c h λ`. -/
+/-- The near-integer count of a differenced phase $`\Delta_h f`, for $`1 \le h \le N`, from the
+first-derivative test with $`h \lambda \le |(\Delta_h f)'| \le c h \lambda`. -/
 private theorem nearIntegerCount_sub_le {h : ℕ} (hh : 1 ≤ h) (hhN : (h : ℝ) ≤ N) (hδ : 0 ≤ δ)
     (hL : 0 < L) (hNL : 1 ≤ c * N * L) (hf : ContinuousOn f (Set.Icc a (a + N)))
     (hf' : ∀ x ∈ Set.Ioo a (a + N), HasDerivAt f (f' x) x)
@@ -139,8 +144,8 @@ private theorem nearIntegerCount_sub_le {h : ℕ} (hh : 1 ≤ h) (hhN : (h : ℝ
   nlinarith [mul_nonneg (mul_nonneg hc.le hδ) (by positivity : (0 : ℝ) ≤ h),
     mul_nonneg hcL (by positivity : (0 : ℝ) ≤ h * h)]
 
-/-- The second-derivative bound for a free parameter `1 ≤ A ≤ N`, from Huxley's reduction and the
-first-derivative test for each differenced phase. -/
+/-- The second-derivative bound for a free parameter $`1 \le A \le N`, from Huxley's reduction and
+the first-derivative test for each differenced phase. -/
 private theorem nearIntegerCount_le_of_le {A : ℝ} (hA : 1 ≤ A) (hAN : A ≤ N) (hδ : 0 ≤ δ)
     (hL : 0 < L) (hNL : 1 ≤ c * N * L) (hf : ContinuousOn f (Set.Icc a (a + N)))
     (hf' : ∀ x ∈ Set.Ioo a (a + N), HasDerivAt f (f' x) x)
@@ -167,8 +172,9 @@ private theorem nearIntegerCount_le_of_le {A : ℝ} (hA : 1 ≤ A) (hAN : A ≤ 
     (by linarith : -A ≤ N)
   linarith [hred, hsum]
 
-/-- The second-derivative bound `3 N max(α, β) + 1` when `α = (3cL)^{1/3}` and
-`β = (12cδ)^{1/2}` are both in `(0, 1)`, from the parameter `A = 1 / max(α, β)`. -/
+/-- The second-derivative bound $`3 N \max(\alpha, \beta) + 1` when $`\alpha = (3cL)^{1/3}` and
+$`\beta = (12c\delta)^{1/2}` are both in $`(0, 1)`, from the parameter
+$`A = 1 / \max(\alpha, \beta)`. -/
 private theorem nearIntegerCount_le_three_mul_max {α β : ℝ} (hα : 0 < α) (hα1 : α < 1)
     (hβ : 0 < β) (hβ1 : β < 1) (hα3 : α ^ 3 = 3 * c * L) (hβ2 : β ^ 2 = 12 * c * δ) (hN : 0 ≤ N)
     (hδ : 0 ≤ δ) (hL : 0 < L) (hNL : 1 ≤ c * N * L) (hf : ContinuousOn f (Set.Icc a (a + N)))
@@ -201,10 +207,10 @@ private theorem nearIntegerCount_le_three_mul_max {α β : ℝ} (hα : 0 < α) (
   rw [div_inv_eq_mul]
   linarith [mul_le_mul_of_nonneg_left h₁ hN, mul_le_mul_of_nonneg_left h₂ hN]
 
-/-- **Second-derivative test for near-integer points.** If `f` is continuous on `[a, a + N]`, has
-derivative `f'` and second derivative `f''` on the interior, and `L ≤ |f''| ≤ c L` there with
-`N ≥ 0`, `L > 0` and `c N L ≥ 1`, then
-`R(f, a, N, δ) ≤ 3 ((3c)^{1/3} N L^{1/3} + (12c)^{1/2} N δ^{1/2}) + 1`. -/
+/-- *Second-derivative test for near-integer points.* If {lean}`f` is continuous on $`[a, a + N]`,
+has derivative {lean}`f'` and second derivative {lean}`f''` on the interior, and
+$`L \le |f''| \le c L` there with $`N \ge 0`, $`L > 0` and $`c N L \ge 1`, then
+$`R(f, a, N, \delta) \le 3 ((3c)^{1/3} N L^{1/3} + (12c)^{1/2} N \delta^{1/2}) + 1`. -/
 theorem nearIntegerCount_le_of_hasDerivAt_of_hasDerivAt (hN : 0 ≤ N) (hL : 0 < L)
     (hNL : 1 ≤ c * N * L) (hf : ContinuousOn f (Set.Icc a (a + N)))
     (hf' : ∀ x ∈ Set.Ioo a (a + N), HasDerivAt f (f' x) x)
@@ -241,10 +247,10 @@ theorem nearIntegerCount_le_of_hasDerivAt_of_hasDerivAt (hN : 0 ≤ N) (hL : 0 <
     hf' hf'' hbound).trans ?_
   nlinarith [max_le_add_of_nonneg hα.le hβ]
 
-/-- **Second-derivative test for near-integer points, `C²` form.** If `f` is twice continuously
-differentiable on `[a, a + N]` and its second derivative within this interval satisfies
-`L ≤ |f''| ≤ c L` with `N ≥ 0`, `L > 0` and `c N L ≥ 1`, then
-`R(f, a, N, δ) ≤ 3 ((3c)^{1/3} N L^{1/3} + (12c)^{1/2} N δ^{1/2}) + 1`. -/
+/-- *Second-derivative test for near-integer points, $`C^2` form.* If {lean}`f` is twice
+continuously differentiable on $`[a, a + N]` and its second derivative within this interval
+satisfies $`L \le |f''| \le c L` with $`N \ge 0`, $`L > 0` and $`c N L \ge 1`, then
+$`R(f, a, N, \delta) \le 3 ((3c)^{1/3} N L^{1/3} + (12c)^{1/2} N \delta^{1/2}) + 1`. -/
 theorem nearIntegerCount_le_of_contDiffOn_two (hN : 0 ≤ N) (hL : 0 < L) (hNL : 1 ≤ c * N * L)
     (hf : ContDiffOn ℝ 2 f (Set.Icc a (a + N)))
     (hbound : ∀ x ∈ Set.Icc a (a + N), L ≤ |iteratedDerivWithin 2 f (Set.Icc a (a + N)) x| ∧

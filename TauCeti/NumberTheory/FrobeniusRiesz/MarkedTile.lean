@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Bernoulli.UniqueSuccess
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Data.Fin.Parity
 
+set_option doc.verso true
+
 /-!
 # Marked tiles of Bernoulli-selected tops
 
@@ -16,8 +18,8 @@ A tile has alternating empty and occupied cells, starting and ending with an emp
 Each occupied cell must have exactly one top, in an even one-based position. The probability
 of this pattern has a uniform lower bound even when the selection probabilities differ.
 
-This is the marked-tile event in Levent Alpöge's `Formalism.G0.TileConditionFailureProbBound`
-(<https://github.com/leanprover-community/riemann-hypothesis>), allowing a nonconstant
+This is the marked-tile event in Levent Alpöge's module Formalism.G0.TileConditionFailureProbBound
+({url}`https://github.com/leanprover-community/riemann-hypothesis`), allowing a nonconstant
 Bernoulli profile, as needed for sampling with prescribed coset weights.
 -/
 
@@ -27,7 +29,7 @@ open Finset MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.FrobeniusRiesz
 
-/-- The configurations marking a tile with `2 * k + 1` cells of width `u`. Indices are
+/-- The configurations marking a tile with $`2 \cdot k + 1` cells of width {lean}`u`. Indices are
 zero-based: an odd index denotes an even one-based cell or position. -/
 def markedTile (k u : ℕ) : Set (Fin (2 * k + 1) → Fin u → Bool) :=
   {x | (∀ j, Even j.val → ∀ i, x j i = false) ∧
@@ -40,8 +42,8 @@ at an even one-based position in each even one-based cell. -/
       (∀ j, Odd j.val → ∃ i, Odd i.val ∧ ∀ i', x j i' = true ↔ i' = i) := (Iff.rfl)
 
 /-- Under the independent cell laws, the probability of a marked tile is bounded below by
-one empty-cell factor for each of the `k + 1` empty cells and one unique-success factor for
-each of the `k` occupied cells. -/
+one empty-cell factor for each of the $`k + 1` empty cells and one unique-success factor for
+each of the {lean}`k` occupied cells. -/
 theorem le_measureReal_markedTile {k u : ℕ}
     (p : Fin (2 * k + 1) → Fin u → unitInterval) (δ q : unitInterval)
     (hp : ∀ j i, (p j i : ℝ) ≤ δ)

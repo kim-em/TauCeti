@@ -13,30 +13,39 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Algebra.Module.ZLattice.Basic
 
 import TauCeti.Combinatorics.Additive.ImageCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A measure-free lattice-point packing and doubling engine
 
 This engine gives measure-free cardinality estimates for an additive subgroup of
-`ι → ℂ` in products of closed discs. The regions are stated directly with Mathlib's
-`Set.pi Set.univ` and `Metric.closedBall`; there is no separate box or separation definition.
+$`\iota \to \mathbb{C}` in products of closed discs. The regions are stated directly with Mathlib's
+{lean}`Set.pi Set.univ` and {name}`Metric.closedBall`; there is no separate box or separation
+definition.
 
-* `finite_and_ncard_le_of_subset_pi_closedBall_of_separated` bounds the cardinality of an
-  `ε`-separated subset of the polydisc of radii `c * r i` by `(4*c/ε)^(2*#ι)`.
-* `addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated` applies packing when
-  every nonzero subgroup element escapes the polydisc of radii `ρ * r i`.
-* `ncard_inter_pi_closedBall_two_le_pow_mul` bounds the count at radii `2 * r i` by
-  `49^#ι` times the count at radii `r i`, assuming the first intersection is finite.
-* `ncard_inter_pi_closedBall_two_le_pow_mul_of_discreteTopology` supplies that finiteness
-  for a discrete `ℤ`-submodule, in particular for Mathlib's `IsZLattice ℝ` setting.
+* {forward (full := TauCeti.GeometryOfNumbers.finite_and_ncard_le_of_subset_pi_closedBall_of_separated)}`finite_and_ncard_le_of_subset_pi_closedBall_of_separated`
+  bounds the cardinality of an $`\varepsilon`-separated subset of the polydisc of radii
+  $`c \cdot r(i)` by $`(4c/\varepsilon)^{2\#\iota}`.
+* {forward (full := TauCeti.GeometryOfNumbers.addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated)}`addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated`
+  applies packing when every nonzero subgroup element escapes the polydisc of radii
+  $`\rho \cdot r(i)`.
+* {forward (full := TauCeti.GeometryOfNumbers.ncard_inter_pi_closedBall_two_le_pow_mul)}`ncard_inter_pi_closedBall_two_le_pow_mul`
+  bounds the count at radii $`2 \cdot r(i)` by $`49^{\#\iota}` times the count at radii $`r(i)`,
+  assuming the first intersection is finite.
+* {forward (full := TauCeti.GeometryOfNumbers.ncard_inter_pi_closedBall_two_le_pow_mul_of_discreteTopology)}`ncard_inter_pi_closedBall_two_le_pow_mul_of_discreteTopology`
+  supplies that finiteness for a discrete $`\mathbb{Z}`-submodule, in particular for Mathlib's
+  {name}`IsZLattice` setting over $`\mathbb{R}`.
 
 ## Reconciliation with Mathlib's lattices
 
-The core takes an arbitrary `AddSubgroup`, so no spanning or discreteness assumption is
-hidden in its carrier. A `Submodule ℤ` enters through its existing `toAddSubgroup` map.
-Compactness of the product of closed discs and closedness of a discrete subgroup supply
-the lattice specialization. No new lattice, separation, box, or covolume convention is
-introduced. The finite-grid maps below are private machinery for the cardinality proofs.
+The core takes an arbitrary {name}`AddSubgroup`, so no spanning or discreteness assumption is hidden
+in its carrier. A {lean}`Submodule ℤ` enters through its existing
+{name (full := Submodule.toAddSubgroup)}`toAddSubgroup` map. Compactness of the product of closed
+discs and closedness of a discrete subgroup supply the lattice specialization. No new lattice,
+separation, box, or covolume convention is introduced. The finite-grid maps below are private
+machinery for the cardinality proofs.
 
 The estimates count points without a measure; Mathlib's covolume and convex-body results
 remain the separate volumetric API. No count-to-covolume identity is assumed.
@@ -60,7 +69,7 @@ variable {ι : Type*}
 section Packing
 
 /-- Grid pigeonhole, axis bound: the cell index of a coordinate lying in the box is one of
-the `⌊2√2·c/ε⌋ + 1` admissible values. -/
+the $`\lfloor2\sqrt{2}\cdot c/\varepsilon\rfloor + 1` admissible values. -/
 private theorem cell_index_mem {c ε : ℝ} (hε : 0 < ε) {ri : ℝ} (hri : 0 < ri)
     {t : ℝ} (ht : |t| ≤ c * ri) :
     ⌊(t + c * ri) / (ε * ri / Real.sqrt 2)⌋ ∈
@@ -81,15 +90,16 @@ private theorem cell_index_mem {c ε : ℝ} (hε : 0 < ε) {ri : ℝ} (hri : 0 <
   push_cast
   linarith [(abs_le.mp ht).2]
 
-/-- A complex number whose real and imaginary parts are each `< d` in absolute value has
-norm `< d·√2`. -/
+/-- A complex number whose real and imaginary parts are each $`< d` in absolute value has
+norm $`< d\cdot\sqrt{2}`. -/
 private theorem norm_lt_of_re_im_bound {z : ℂ} {d : ℝ} (hd : 0 ≤ d)
     (hre : |z.re| < d) (him : |z.im| < d) : ‖z‖ < d * Real.sqrt 2 := by
   rw [Complex.norm_def, ← Real.sqrt_sq hd, ← Real.sqrt_mul (by positivity)]
   refine Real.sqrt_lt_sqrt (Complex.normSq_nonneg _) ?_
   nlinarith [abs_lt.mp hre, abs_lt.mp him, Complex.normSq_apply z]
 
-/-- The per-axis cell count `⌊2√2·c/ε⌋ + 1` is at most `4·c/ε` (using `ε ≤ c`). -/
+/-- The per-axis cell count $`\lfloor2\sqrt{2}\cdot c/\varepsilon\rfloor + 1` is at most
+$`4\cdot c/\varepsilon` (using $`\varepsilon \le c`). -/
 private theorem cellCount_le {c ε : ℝ} (hε : 0 < ε) (hεc : ε ≤ c) :
     ((⌊2 * Real.sqrt 2 * c / ε⌋₊ : ℕ) : ℝ) + 1 ≤ 4 * c / ε := by
   have hc : 0 < c := hε.trans_le hεc
@@ -107,16 +117,16 @@ private theorem cellCount_le {c ε : ℝ} (hε : 0 < ε) (hεc : ε ≤ c) :
   rw [le_div_iff₀ hε]
   nlinarith [hme, hεc, hc, hs]
 
-/-- The cell-index map of scale `ε` for the polydisc of radii `c * r i`: a point maps to its
-per-coordinate integer cell indices (of the real and imaginary parts), with cell side
-`ε·rᵢ/√2`. -/
+/-- The cell-index map of scale {lean}`ε` for the polydisc of radii $`c \cdot r(i)`: a point maps to
+its per-coordinate integer cell indices (of the real and imaginary parts), with cell side
+$`\varepsilon\cdot r_i/\sqrt{2}`. -/
 private noncomputable def cellIndexMap (r : ι → ℝ) (c ε : ℝ) : (ι → ℂ) → (ι → ℤ × ℤ) :=
   fun x i => (⌊((x i).re + c * r i) / (ε * r i / Real.sqrt 2)⌋,
     ⌊((x i).im + c * r i) / (ε * r i / Real.sqrt 2)⌋)
 
-/-- The cell-index map is injective on a set whose distinct points are `ε`-separated in some
+/-- The cell-index map is injective on a set whose distinct points are {lean}`ε`-separated in some
 coordinate: two points sharing every cell index would differ by less than the cell diameter
-`ε·rᵢ` in that coordinate, contradicting the separation. -/
+$`\varepsilon\cdot r_i` in that coordinate, contradicting the separation. -/
 private theorem injOn_cellIndexMap_of_separated (r : ι → ℝ) (hr : ∀ i, 0 < r i) {c ε : ℝ}
     (hε : 0 < ε) {S : Set (ι → ℂ)} (hsep : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ∃ i, ε * r i < ‖x i - y i‖) :
     Set.InjOn (cellIndexMap r c ε) S := by
@@ -139,8 +149,8 @@ private theorem injOn_cellIndexMap_of_separated (r : ι → ℝ) (hr : ∀ i, 0 
 
 variable [Fintype ι]
 
-/-- A subset of the polydisc of radii `c * r i` whose distinct points are `ε`-separated in
-some coordinate is finite, of cardinality at most `(4*c/ε) ^ (2*#ι)`. -/
+/-- A subset of the polydisc of radii $`c \cdot r(i)` whose distinct points are {lean}`ε`-separated
+in some coordinate is finite, of cardinality at most {lean}`(4 * c / ε) ^ (2 * Fintype.card ι)`. -/
 theorem finite_and_ncard_le_of_subset_pi_closedBall_of_separated (r : ι → ℝ) (hr : ∀ i, 0 < r i)
     {c ε : ℝ} (hε : 0 < ε) (hεc : ε ≤ c) {S : Set (ι → ℂ)} (hS : S ⊆ Set.pi Set.univ
         (fun i ↦ Metric.closedBall (0 : ℂ) (c * r i)))
@@ -188,8 +198,9 @@ theorem finite_and_ncard_le_of_subset_pi_closedBall_of_separated (r : ι → ℝ
   push_cast
   exact pow_le_pow_left₀ (by positivity) haxis _
 
-/-- If every nonzero element of `Λ` escapes the polydisc of radii `ρ * r i`, the subgroup
-meets the polydisc of radii `2 * r i` in at most `(8/ρ) ^ (2*#ι)` points. -/
+/-- If every nonzero element of {lean}`Λ` escapes the polydisc of radii $`\rho \cdot r(i)`, the
+subgroup meets the polydisc of radii $`2 \cdot r(i)` in at most
+{lean}`(8 / ρ) ^ (2 * Fintype.card ι)` points. -/
 theorem addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated
     (r : ι → ℝ) (hr : ∀ i, 0 < r i)
     (Λ : AddSubgroup (ι → ℂ)) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ ≤ 2)
@@ -213,8 +224,8 @@ end Packing
 
 section Doubling
 
-/-- If two complex numbers share their coarse cell (side `2·ri/3`) in both the real and the
-imaginary part, their distance is at most `ri`. -/
+/-- If two complex numbers share their coarse cell (side $`2\cdot ri/3`) in both the real and the
+imaginary part, their distance is at most {lean}`ri`. -/
 private theorem norm_sub_le_of_coarseCell_eq {ri : ℝ} (hri : 0 < ri) {z w : ℂ}
     (hre : ⌊z.re / (2 * ri / 3)⌋ = ⌊w.re / (2 * ri / 3)⌋)
     (him : ⌊z.im / (2 * ri / 3)⌋ = ⌊w.im / (2 * ri / 3)⌋) :
@@ -231,8 +242,8 @@ private theorem norm_sub_le_of_coarseCell_eq {ri : ℝ} (hri : 0 < ri) {z w : �
     nlinarith [abs_le.mp hre', abs_le.mp him']
   nlinarith [norm_nonneg (z - w), hnorm, hri]
 
-/-- A real of absolute value at most `2·ri` lands in one of the seven coarse cells
-`Icc (-3) 3` of side `2·ri/3`. -/
+/-- A real of absolute value at most $`2\cdot ri` lands in one of the seven coarse cells
+{lean}`Finset.Icc (-3 : ℤ) 3` of side $`2\cdot ri/3`. -/
 private theorem coarseCell_mem_Icc {ri : ℝ} (hri : 0 < ri) {t : ℝ} (ht : |t| ≤ 2 * ri) :
     ⌊t / (2 * ri / 3)⌋ ∈ Finset.Icc (-3 : ℤ) 3 := by
   have hpos : (0 : ℝ) < 2 * ri / 3 := by positivity
@@ -241,12 +252,12 @@ private theorem coarseCell_mem_Icc {ri : ℝ} (hri : 0 < ri) {t : ℝ} (ht : |t|
   · rw [le_div_iff₀ hpos]; push_cast; nlinarith [abs_le.mp ht]
   · rw [div_lt_iff₀ hpos]; push_cast; nlinarith [abs_le.mp ht]
 
-/-- The coarse cell index of `x` for the grid of side `2·r i/3`: per coordinate, the pair of
-floor indices of the real and imaginary parts. -/
+/-- The coarse cell index of {lean}`x` for the grid of side $`2\cdot r i/3`: per coordinate, the
+pair of floor indices of the real and imaginary parts. -/
 private noncomputable def coarseCellMap (r : ι → ℝ) (x : ι → ℂ) : ι → ℤ × ℤ :=
   fun i => (⌊(x i).re / (2 * r i / 3)⌋, ⌊(x i).im / (2 * r i / 3)⌋)
 
-/-- Two points sharing every coarse cell differ by at most `r i` in each coordinate. -/
+/-- Two points sharing every coarse cell differ by at most {lean}`r i` in each coordinate. -/
 private theorem sub_mem_pi_closedBall_one_of_coarseCellMap_eq {r : ι → ℝ}
     (hr : ∀ i, 0 < r i) {y x : ι → ℂ}
     (h : coarseCellMap r y = coarseCellMap r x) : y - x ∈ Set.pi Set.univ
@@ -259,9 +270,10 @@ private theorem sub_mem_pi_closedBall_one_of_coarseCellMap_eq {r : ι → ℝ}
 variable [Fintype ι]
 
 open scoped Classical in
-/-- If `s` is in the polydisc of radii `2 * r i`, its coarse-cell image has at most `49 ^ #ι`
-elements: each coordinate part lands in the seven cells `Icc (-3) 3`, so `49` cells per
-coordinate and `49 ^ #ι` overall. -/
+/-- If {lean}`s` is in the polydisc of radii $`2 \cdot r(i)`, its coarse-cell image has at most
+{lean}`49 ^ Fintype.card ι` elements: each coordinate part lands in the seven cells
+{lean}`Finset.Icc (-3 : ℤ) 3`, so $`49` cells per coordinate and {lean}`49 ^ Fintype.card ι`
+overall. -/
 private theorem card_image_coarseCellMap_le {r : ι → ℝ} (hr : ∀ i, 0 < r i)
     {s : Finset (ι → ℂ)} (hs : ∀ x ∈ s, x ∈ Set.pi Set.univ
         (fun i ↦ Metric.closedBall (0 : ℂ) (2 * r i))) :
@@ -284,8 +296,9 @@ private theorem card_image_coarseCellMap_le {r : ι → ℝ} (hr : ∀ i, 0 < r 
       Finset.card_product, hcard7]
   exact hTeq ▸ Finset.card_le_card himage
 
-/-- If the subgroup's intersection with the polydisc of radii `2 * r i` is finite, its
-cardinality is at most `49 ^ #ι` times the count in the polydisc of radii `r i`. -/
+/-- If the subgroup's intersection with the polydisc of radii $`2 \cdot r(i)` is finite, its
+cardinality is at most {lean}`49 ^ Fintype.card ι` times the count in the polydisc of radii $`r(i)`.
+-/
 theorem ncard_inter_pi_closedBall_two_le_pow_mul (r : ι → ℝ) (hr : ∀ i, 0 < r i)
     (Λ : AddSubgroup (ι → ℂ)) (hfin : ((Λ : Set (ι → ℂ)) ∩ Set.pi Set.univ
         (fun i ↦ Metric.closedBall (0 : ℂ) (2 * r i))).Finite) :
@@ -320,7 +333,7 @@ theorem ncard_inter_pi_closedBall_two_le_pow_mul (r : ι → ℝ) (hr : ∀ i, 0
 
 end Doubling
 
-/-- Doubling for a discrete integral submodule, in particular a full `ZLattice`.
+/-- Doubling for a discrete integral submodule, in particular a full $`\mathbb{Z}`-lattice.
 Compactness supplies the finiteness hypothesis of the measure-free subgroup estimate. -/
 theorem ncard_inter_pi_closedBall_two_le_pow_mul_of_discreteTopology [Fintype ι]
     (r : ι → ℝ) (hr : ∀ i, 0 < r i) (L : Submodule ℤ (ι → ℂ)) [DiscreteTopology L] :

@@ -10,19 +10,21 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 
+set_option doc.verso true
+
 /-!
 # The three bad-orbit probability bounds
 
 For a Bernoulli sample of tops on a Frobenius orbit, the failure budget has three terms:
 a short window with too many tops, a run of tiles without a mark, and a longer window with
-more tops than the binomial cutoff. The sum of these terms is at most a constant times `x⁻²`
+more tops than the binomial cutoff. The sum of these terms is at most a constant times $`x^{-2}`
 with the indicated density and window cutoffs, uniformly in the orbit length.
 
-The three-term decomposition and the logarithmic tile cutoff are from L. Alpöge's
-`Formalism.MainNotions.G.TopChoiceBounds.good_orbit_failure_prob_le`. The calibration of the
-three terms against `x⁻²` follows his `Formalism.MainNotions.G.TopChoiceBounds.tops_choice_holds`
-and its use in `Formalism.MainNotions.J.tops_exist_of`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The three-term decomposition and the logarithmic tile cutoff are from L. Alpöge's good-orbit
+failure-probability lemma (in Formalism.MainNotions.G.TopChoiceBounds). The calibration of the three
+terms against $`x^{-2}` follows his top-choice lemma (in Formalism.MainNotions.G.TopChoiceBounds)
+and its use in the tops-existence lemma of Formalism.MainNotions.J
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -33,10 +35,11 @@ open scoped Topology
 namespace TauCeti.FrobeniusRiesz
 
 /-- The explicit product
-`(1 - δ) ^ (u * (3 * r + 1)) * (⌊u / 2⌋ * ω * δ * (1 - δ) ^ (u - 1)) ^ (3 * r)`
-with cell width `u = ⌈δ⁻¹⌉₊`. It is intended as a lower bound for the mass of a marked tile with
-`3 * r` occupied cells and `3 * r + 1` empty cells when the selection rates lie in `[ω * δ, δ]`;
-that comparison with the actual tile probability is not proved here. -/
+$`(1 - \delta)^{u \cdot (3 \cdot r + 1)} \cdot (\lfloor u / 2\rfloor \cdot \omega \cdot \delta \cdot (1 - \delta)^{u - 1})^{3 \cdot r}`
+with cell width $`u = \lceil\delta^{-1}\rceil_+`. It is intended as a lower bound for the mass of a
+marked tile with $`3 \cdot r` occupied cells and $`3 \cdot r + 1` empty cells when the selection
+rates lie in $`[\omega \cdot \delta, \delta]`; that comparison with the actual tile probability is
+not proved here. -/
 noncomputable def markedTileMassBound (r : ℕ) (δ ω : ℝ) : ℝ :=
   let u := ⌈δ⁻¹⌉₊
   (1 - δ) ^ (u * (3 * r + 1)) * (((u / 2 : ℕ) : ℝ) * ω * δ * (1 - δ) ^ (u - 1)) ^ (3 * r)
@@ -96,7 +99,7 @@ private theorem markedTileCellBounds {δ ω : ℝ} (hδ : 0 < δ)
   · simpa only [one_mul] using
       mul_le_mul hcell₁ h₁ (pow_nonneg hb.le _) (zero_le_one (α := ℝ))
 
-/-- For small density and profile at least `3 / 4`, the marked-tile mass bound has a
+/-- For small density and profile at least $`3 / 4`, the marked-tile mass bound has a
 positive lower bound independent of the density. -/
 theorem markedTileMassBound_mem_Icc (r : ℕ) {δ ω : ℝ} (hδ : 0 < δ)
     (hsmall : δ ≤ 1 / 10) (hω : ω ∈ Icc (3 / 4) 1) :
@@ -122,14 +125,15 @@ theorem markedTileMassBound_mem_Icc (r : ℕ) {δ ω : ℝ} (hδ : 0 < δ)
       mul_le_mul (pow_le_one₀ he₀ he.2) (pow_le_one₀ ho₀ ho.2) (pow_nonneg ho₀ _)
         (zero_le_one (α := ℝ))
 
-/-- An exponential power `exp (-a) ^ k` is at most `x ^ (-c)` once `c * log x ≤ k * a`. -/
+/-- An exponential power {lean}`exp (-a) ^ k` is at most $`x^{-c}` once {lean}`c * log x ≤ k * a`.
+-/
 private theorem exp_neg_pow_le_rpow {a c x : ℝ} {k : ℕ} (hx : 0 < x)
     (h : c * log x ≤ k * a) : exp (-a) ^ k ≤ x ^ (-c) := by
   rw [← exp_natCast_mul, rpow_def_of_pos hx]
   exact exp_le_exp.mpr (by linarith)
 
-/-- A run of `M` tiles with a marking probability bounded below by `10⁻⁽⁶ʳ⁺¹⁾` has a
-no-mark probability bound of at most `x^(-c)` once `M ≥ 10^(6*r+1) * c * log x`. -/
+/-- A run of {lean}`M` tiles with a marking probability bounded below by $`10^{-(6r+1)}` has a
+no-mark probability bound of at most $`x^{-c}` once {lean}`M ≥ 10^(6*r+1) * c * log x`. -/
 private theorem markedTileGap_le_rpow {r M : ℕ} {q c x : ℝ}
     (hx : 0 < x) (hq : q ∈ Icc ((1 / 10 : ℝ) ^ (6 * r + 1)) 1)
     (hM : (10 : ℝ) ^ (6 * r + 1) * c * log x ≤ M) : (1 - q) ^ M ≤ x ^ (-c) := by
@@ -147,10 +151,12 @@ private theorem markedTileGap_le_rpow {r M : ℕ} {q c x : ℝ}
     _ ≤ exp (-q) ^ M := pow_le_pow_left₀ (sub_nonneg.mpr hq.2) (one_sub_le_exp_neg q) _
     _ ≤ x ^ (-c) := exp_neg_pow_le_rpow hx hMq
 
-/-- The three-term bad-orbit budget on an orbit of length `n` at selection density `δ`: the
-short-window term `n * L.choose (r - 1) * δ ^ (r - 1)` for windows of length `L` with `r` tops,
-the marked-tile gap term `n * (1 - markedTileMassBound r δ ω) ^ M` for a run of `M` tiles, and the
-long-window term `n * P(Bin(G, δ) ≥ k)` for binomial windows of size `G` and cutoff `k`. -/
+/-- The three-term bad-orbit budget on an orbit of length {lean}`n` at selection density {lean}`δ`:
+the short-window term {lean}`(n : ℝ) * (L.choose (r - 1) : ℝ) * (δ : ℝ) ^ (r - 1)` for windows of
+length {lean}`L` with {lean}`r` tops, the marked-tile gap term
+{lean}`n * (1 - markedTileMassBound r δ ω) ^ M` for a run of {lean}`M` tiles, and the long-window
+term $`n \cdot P(\operatorname{Bin}(G, \delta) \ge k)` for binomial windows of size {lean}`G` and
+cutoff {lean}`k`. -/
 noncomputable def badOrbitProbabilityBound (n L r M G k : ℕ) (δ : unitInterval) (ω : ℝ) : ℝ :=
   (n : ℝ) * (L.choose (r - 1) : ℝ) * (δ : ℝ) ^ (r - 1) +
     n * (1 - markedTileMassBound r δ ω) ^ M + n * (binomial G δ).real (Ici k)
@@ -161,11 +167,11 @@ theorem badOrbitProbabilityBound_def (n L r M G k : ℕ) (δ : unitInterval) (ω
       (n : ℝ) * (L.choose (r - 1) : ℝ) * (δ : ℝ) ^ (r - 1) +
         n * (1 - markedTileMassBound r δ ω) ^ M + n * (binomial G δ).real (Ici k) := (rfl)
 
-/-- The bad-orbit budget is at most `(2 * L ^ (r - 1) + 4) * x⁻²`. Here `n` is the orbit length,
-with `n ≤ 2 * x ^ h`, so `h` is the orbit-length exponent; the selection density satisfies
-`δ ≤ x ^ (-d)`; `r` is the number of tops in a short window of length `L` that counts as bad,
-large enough that `h + 2 ≤ d * (r - 1)`; `M` is the number of tiles tested; and `G, k` are the
-binomial window size and cutoff. -/
+/-- The bad-orbit budget is at most $`(2 \cdot L^{r - 1} + 4) \cdot x^{-2}`. Here {lean}`n` is the
+orbit length, with $`n \le 2 \cdot x^h`, so {lean}`h` is the orbit-length exponent; the selection
+density satisfies $`\delta \le x^{-d}`; {lean}`r` is the number of tops in a short window of length
+{lean}`L` that counts as bad, large enough that $`h + 2 \le d \cdot (r - 1)`; {lean}`M` is the
+number of tiles tested; and $`G, k` are the binomial window size and cutoff. -/
 theorem badOrbitProbabilityBound_le {x d h ω : ℝ} {n L r M G k : ℕ} (δ : unitInterval)
     (hx : 1 ≤ x) (hδ : 0 < (δ : ℝ)) (hsmall : (δ : ℝ) ≤ 1 / 10)
     (hd : (δ : ℝ) ≤ x ^ (-d)) (hω : ω ∈ Icc (3 / 4) 1)
@@ -208,8 +214,8 @@ theorem badOrbitProbabilityBound_le {x d h ω : ℝ} {n L r M G k : ℕ} (δ : u
       have := rpow_le_rpow_of_exponent_le hx (by norm_num : (-3 : ℝ) ≤ -2)
       linarith
 
-/-- Uniform bad-orbit budget at the small positive density `x^(-d)` for all short windows of
-length at most `L₀`. The threshold is independent of the orbit, tile and binomial window sizes. -/
+/-- Uniform bad-orbit budget at the small positive density $`x^{-d}` for all short windows of length
+at most {lean}`L₀`. The threshold is independent of the orbit, tile and binomial window sizes. -/
 theorem eventually_badOrbitProbabilityBound_le {d h : ℝ} {r : ℕ} (L₀ : ℕ)
     (hd : 0 < d) (hr : h + 2 ≤ d * (r - 1 : ℕ)) :
     ∀ᶠ x : ℝ in atTop, ∃ δ : unitInterval, (δ : ℝ) = x ^ (-d) ∧ (δ : ℝ) ∈ Ioc 0 (1 / 10) ∧

@@ -14,19 +14,22 @@ import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.FundamentalDiscriminant
 import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.Quadratic.Galois
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Field
 
+set_option doc.verso true
+
 /-!
 # Dyadic host fields
 
-A dyadic host adjoins a real dyadic cyclotomic layer and the quadratic fields of the signed
-prime discriminants of odd auxiliary primes to a base subfield: `ℚ(√-p)` for `p ≡ 3 mod 4` and
-`ℚ(√p)` for `p ≡ 1 mod 4`. The compositum description relates containment of fields
-to the Galois description by congruences on cyclotomic exponents. The ambient cyclotomic
-level can be any common multiple, so the same description applies after enlarging the level.
-For two auxiliary primes `q, d ≡ 3 mod 4` the auxiliary part is the compositum of two imaginary
-quadratic fields with discriminants of absolute values `q` and `d`.
+A dyadic host adjoins a real dyadic cyclotomic layer and the quadratic fields of the signed prime
+discriminants of odd auxiliary primes to a base subfield: $`\mathbb{Q}(\sqrt{-}p)` for
+$`p \equiv 3 \pmod 4` and $`\mathbb{Q}(\sqrt{p})` for $`p \equiv 1 \pmod 4`. The compositum
+description relates containment of fields to the Galois description by congruences on cyclotomic
+exponents. The ambient cyclotomic level can be any common multiple, so the same description applies
+after enlarging the level. For two auxiliary primes $`q, d \equiv 3 \pmod 4` the auxiliary part is
+the compositum of two imaginary quadratic fields with discriminants of absolute values $`q` and
+$`d`.
 
-The host construction follows the cyclic-host setup of Levent Alpöge's `UpperTheory.Top.KerChi`
-in [the published formalization][source]; here the base field `M` is an arbitrary intermediate
+The host construction follows the cyclic-host setup of Levent Alpöge's module UpperTheory.Top.KerChi
+in [the published formalization][source]; here the base field $`M` is an arbitrary intermediate
 field.
 
 [source]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
@@ -121,9 +124,9 @@ theorem exists_dyadicHost_eq_sup_iSup_adjoin (hp : ∀ p : Q, (p : ℕ).Prime)
   simpa only [Multiquadratic.oddPrimeDiscriminant_of_mod_four_eq_three (hp₄ p), Int.cast_neg,
     Int.cast_natCast] using hr p
 
-/-- For two auxiliary primes `q, d ≡ 3 mod 4`, the dyadic host is the compositum of the base, the
-real dyadic layer and two quadratic fields whose discriminants have absolute values `q` and
-`d`. -/
+/-- For two auxiliary primes $`q, d \equiv 3 \pmod 4`, the dyadic host is the compositum of the
+base, the real dyadic layer and two quadratic fields whose discriminants have absolute values
+{lean}`q` and {lean}`d`. -/
 theorem exists_dyadicHost_pair_eq_sup_quadratic {q d : ℕ}
     (hQ : ∀ p : ({q, d} : Finset ℕ), (p : ℕ) ∣ N)
     (hq : q.Prime) (hd : d.Prime) (hq₄ : q % 4 = 3) (hd₄ : d % 4 = 3) :

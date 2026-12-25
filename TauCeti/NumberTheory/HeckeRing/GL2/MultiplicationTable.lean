@@ -8,31 +8,38 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GL2.Degree
 -- `Matrix.invariant_factor_zero_dvd_entries`, used only inside a proof below, so private.
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `GL₂` multiplication table: telescoping identities
+# The $`\operatorname{GL}_2` multiplication table: telescoping identities
 
-The first multiplication identity of Shimura's Theorem 3.24 for the `GL₂` Hecke ring:
-`T(1, pᵏ) = T(pᵏ) − T(p,p) · T(p^(k−2))` for `k ≥ 2`, by telescoping the divisor-pair
-expansion of `T(pᵏ)` against the index shift `T(p,p) · T(pʲ, p^d) = T(p^(j+1), p^(d+1))`.
+The first multiplication identity of Shimura's Theorem 3.24 for the $`\operatorname{GL}_2` Hecke
+ring: $`T(1, p^k) = T(p^k) - T(p,p) \cdot T(p^{k-2})` for $`k \ge 2`, by telescoping the
+divisor-pair expansion of $`T(p^k)` against the index shift
+$`T(p,p) \cdot T(p^j, p^d) = T(p^{j+1}, p^{d+1})`.
 
-The file also proves `heckeT_prime_mul_heckeTDiag_one_prime_pow`, Shimura's Theorem 3.24(5):
-`T(p) · T(1, pᵏ) = T(1, p^(k+1)) + m · T(p, pᵏ)`, with multiplicity `m = p + 1` at
-`k = 1` and `m = p` otherwise. No positivity hypothesis on `k` is needed: at `k = 0` the
-identity reads `T(p) = T(1, p)`, since `T(1,1) = 1` and `T(p,1) = 0` for prime `p`.
+The file also proves
+{forward (full := HeckeRing.GL2.heckeT_prime_mul_heckeTDiag_one_prime_pow)}`heckeT_prime_mul_heckeTDiag_one_prime_pow`,
+Shimura's Theorem 3.24(5): $`T(p) \cdot T(1, p^k) = T(1, p^{k+1}) + m \cdot T(p, p^k)`, with
+multiplicity $`m = p + 1` at $`k = 1` and $`m = p` otherwise. No positivity hypothesis on $`k` is
+needed: at $`k = 0` the identity reads $`T(p) = T(1, p)`, since $`T(1,1) = 1` and $`T(p,1) = 0` for
+prime $`p`.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GL2/MultiplicationTable.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+([its file LeanModularForms/HeckeRIngs/GL2/MultiplicationTable.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck), first section.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeTDiag_one_prime_pow_eq`: `T(1, pᵏ) = T(pᵏ) − T(p,p) · T(p^(k−2))`.
+* {forward}`HeckeRing.GL2.heckeTDiag_one_prime_pow_eq`:
+  $`T(1, p^k) = T(p^k) - T(p,p) \cdot T(p^{k-2})`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Theorem 3.24.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Theorem 3.24.
 -/
 
 public section
@@ -43,8 +50,8 @@ namespace HeckeRing.GL2
 
 variable (p : ℕ) (hp : p.Prime)
 
-/-- Scaling a diagonal Hecke element in the good range: `T(c,c) · T(a,d) = T(c·a, c·d)` when
-`a ∣ d` and all three are positive. -/
+/-- Scaling a diagonal Hecke element in the good range:
+$`T(c,c) \cdot T(a,d) = T(c\cdot a, c\cdot d)` when $`a \mid d` and all three are positive. -/
 private lemma heckeTScalar_mul_heckeTDiag_of_pos {c a d : ℕ} (hc : 0 < c) (ha : 0 < a)
     (hd : 0 < d) (had : a ∣ d) :
     heckeTScalar c * heckeTDiag a d = heckeTDiag (c * a) (c * d) := by
@@ -56,12 +63,13 @@ private lemma heckeTScalar_mul_heckeTDiag_of_pos {c a d : ℕ} (hc : 0 < c) (ha 
     diagElem_mul_const 2 ![a, d] (fun i ↦ by fin_cases i <;> assumption) c hc]
   exact congrArg diagElem (funext fun i ↦ by fin_cases i <;> simp [Pi.mul_apply, Nat.mul_comm])
 
-/-- Scaling a diagonal Hecke element: `T(c,c) · T(a,d) = T(c·a, c·d)`, with **no hypotheses**.
+/-- Scaling a diagonal Hecke element: $`T(c,c) \cdot T(a,d) = T(c\cdot a, c\cdot d)`, with *no
+hypotheses*.
 
-`heckeTDiag` is zero-extended off the divisor-pair range, and that extension is compatible with
-scaling: outside the range both sides vanish, since `0 < c·a` forces `0 < a`, and for `0 < c` the
-divisibility `c·a ∣ c·d` is equivalent to `a ∣ d`. Primality plays no role, and neither does the
-shape of `a` and `d`. -/
+{name}`heckeTDiag` is zero-extended off the divisor-pair range, and that extension is compatible
+with scaling: outside the range both sides vanish, since $`0 < c\cdot a` forces $`0 < a`, and for
+$`0 < c` the divisibility $`c\cdot a \mid c\cdot d` is equivalent to $`a \mid d`. Primality plays no
+role, and neither does the shape of {lean}`a` and {lean}`d`. -/
 @[simp]
 lemma heckeTScalar_mul_heckeTDiag (c a d : ℕ) :
     heckeTScalar c * heckeTDiag a d = heckeTDiag (c * a) (c * d) := by
@@ -82,22 +90,23 @@ lemma heckeTScalar_mul_heckeTDiag (c a d : ℕ) :
       · exact (Nat.mul_dvd_mul_iff_left hc).mp h.2.2
     rw [hzero, hzero', mul_zero]
 
-/-- The index shift: `T(p,p) · T(pʲ, p^d) = T(p^(j+1), p^(d+1))`, for arbitrary `p`, `j`, `d`.
+/-- The index shift: $`T(p,p) \cdot T(p^j, p^d) = T(p^{j+1}, p^{d+1})`, for arbitrary {lean}`p`,
+{lean}`j`, {lean}`d`.
 
-The prime-power case of `heckeTScalar_mul_heckeTDiag`; like it, unconditional.
+The prime-power case of {name}`heckeTScalar_mul_heckeTDiag`; like it, unconditional.
 
-Deliberately *not* `@[simp]`: the general rule carries the attribute, and it already rewrites
-this left-hand side (to `T(p·pʲ, p·p^d)`), so annotating the specialisation too would leave its
-left-hand side outside simp normal form — `simpNF` rejects exactly that. Callers wanting the
-`p^(j+1)` form rewrite with this lemma by name. -/
+Deliberately _not_ {attr}`@[simp]`: the general rule carries the attribute, and it already rewrites
+this left-hand side (to $`T(p\cdot p^j, p\cdot p^d)`), so annotating the specialisation too would
+leave its left-hand side outside simp normal form — {name (full := Batteries.Linter.simpNF)}`simpNF`
+rejects exactly that. Callers wanting the $`p^{j+1}` form rewrite with this lemma by name. -/
 lemma heckeTScalar_mul_heckeTDiag_prime_pow (j d : ℕ) :
     heckeTScalar p * heckeTDiag (p ^ j) (p ^ d) =
       heckeTDiag (p ^ (j + 1)) (p ^ (d + 1)) := by
   rw [heckeTScalar_mul_heckeTDiag, ← pow_succ' p j, ← pow_succ' p d]
 
 include hp in
-/-- **Shimura, Theorem 3.24(2)**: `T(1, pᵏ) = T(pᵏ) − T(p,p) · T(p^(k−2))` for `k ≥ 2`:
-the divisor-pair expansion of `T(pᵏ)` telescopes against the index shift. -/
+/-- *Shimura, Theorem 3.24(2)*: $`T(1, p^k) = T(p^k) - T(p,p) \cdot T(p^{k-2})` for $`k \ge 2`:
+the divisor-pair expansion of $`T(p^k)` telescopes against the index shift. -/
 theorem heckeTDiag_one_prime_pow_eq (k : ℕ) (hk : 2 ≤ k) :
     heckeTDiag 1 (p ^ k) = heckeT (p ^ k) - heckeTScalar p * heckeT (p ^ (k - 2)) := by
   suffices h : heckeTDiag 1 (p ^ k) + heckeTScalar p * heckeT (p ^ (k - 2)) = heckeT (p ^ k) from
@@ -120,11 +129,11 @@ theorem heckeTDiag_one_prime_pow_eq (k : ℕ) (hk : 2 ≤ k) :
 
 section SupportAnalysis
 
-/-! ## Support analysis for `T(1,p) · T(1,pᵏ)`
+/-! ## Support analysis for $`T(1,p) \cdot T(1,p^k)`
 
-Every double coset in the support of the product `T(1,p) · T(1,pᵏ)` is `T(1, p^(k+1))` or
-`T(p, pᵏ)`: the determinant balances to `p^(k+1)`, and the first invariant factor divides
-`p` because the conjugated middle matrix stays integral. -/
+Every double coset in the support of the product $`T(1,p) \cdot T(1,p^k)` is $`T(1, p^{k+1})` or
+$`T(p, p^k)`: the determinant balances to $`p^{k+1}`, and the first invariant factor divides
+$`p` because the conjugated middle matrix stays integral. -/
 
 private lemma first_invariant_dvd_p_of_product (p : ℕ) (S : SpecialLinearGroup (Fin 2) ℤ)
     (a : Fin 2 → ℕ) (hdiv : IsDvdChain a) (L R : SpecialLinearGroup (Fin 2) ℤ) (k : ℕ)
@@ -152,8 +161,8 @@ private lemma first_invariant_dvd_p_of_product (p : ℕ) (S : SpecialLinearGroup
   have h_cop_a : IsCoprime (a 0 : ℤ) (S_ℤ 1 0) := h_cop.of_isCoprime_of_dvd_left h1
   exact_mod_cast h_cop_a.dvd_of_dvd_mul_right h2
 
-/-- Determinant balance: if a `T(1,p) · T(1,pᵏ)`-shaped product lies in the double coset
-of `diag a`, then `a 0 * a 1 = p ^ (k + 1)`. -/
+/-- Determinant balance: if a $`T(1,p) \cdot T(1,p^k)`-shaped product lies in the double coset
+of $`\operatorname{diag}(a)`, then {lean}`a 0 * a 1 = p ^ (k + 1)`. -/
 private lemma diag_entries_mul_eq_pow_succ (p : ℕ) (k : ℕ) (a : Fin 2 → ℕ) (ha_pos : ∀ i, 0 < a i)
     (g₁ g₂ g₃ g₄ : GL (Fin 2) ℚ) (h1 : g₁.val.det = 1) (h2 : g₂.val.det = (p : ℚ))
     (h3 : g₃.val.det = 1) (h4 : g₄.val.det = (p : ℚ) ^ k)
@@ -196,8 +205,8 @@ private lemma mulSupport_pp_dvd_p_aux (p : ℕ) (hp : p.Prime)
     exact_mod_cast h
   exact first_invariant_dvd_p_of_product p S_mid a hdiv L' R' k h_int
 
-/-- Divisibility constraint: if a `T(1,p) · T(1,pᵏ)`-shaped product lies in the double
-coset of `diag a`, the first invariant `a 0` divides `p`. -/
+/-- Divisibility constraint: if a $`T(1,p) \cdot T(1,p^k)`-shaped product lies in the double
+coset of $`\operatorname{diag}(a)`, the first invariant {lean}`a 0` divides {lean}`p`. -/
 private lemma mulSupport_pp_dvd_p (p : ℕ) (hp : p.Prime) (k : ℕ) (a : Fin 2 → ℕ)
     (ha_pos : ∀ i, 0 < a i) (hdiv : IsDvdChain a) (D1c D2c : GL (Fin 2) ℚ)
     (SL_L₁ SL_R₁ SL_L₂ SL_R₂ SL_La SL_Ra SL_i₀ SL_j₀ : SpecialLinearGroup (Fin 2) ℤ)
@@ -216,7 +225,7 @@ private lemma mulSupport_pp_dvd_p (p : ℕ) (hp : p.Prime) (k : ℕ) (a : Fin 2 
   group
 
 /-- The two-way case split: determinant balance and the invariant-divisibility force any
-support coset of `T(1,p) · T(1,pᵏ)` to be `T(1, p^(k+1))` or `T(p, pᵏ)`. -/
+support coset of $`T(1,p) \cdot T(1,p^k)` to be $`T(1, p^{k+1})` or $`T(p, p^k)`. -/
 private lemma mulSupport_pp_case_split (p : ℕ) (hp : p.Prime) (k : ℕ) (a : Fin 2 → ℕ)
     (h_det_prod : a 0 * a 1 = p ^ (k + 1)) (h_dvd_p : a 0 ∣ p) :
     diagCoset a = diagCoset (![1, p ^ (k + 1)]) ∨ diagCoset a = diagCoset (![p, p ^ k]) := by
@@ -297,10 +306,10 @@ end DegreeCount
 
 section SupportSubset
 
-/-- Unpacking a support coset of `T(1,p) · T(1,pᵏ)`. If `T(a)` occurs in the product then some
-pair of coset representatives multiplies into the double coset of `natDiagGL 2 a`; naming the
-`SL₂(ℤ)` lift of each of the four `SL₂` factors turns that membership into an explicit
-equation. -/
+/-- Unpacking a support coset of $`T(1,p) \cdot T(1,p^k)`. If $`T(a)` occurs in the product then
+some pair of coset representatives multiplies into the double coset of {lean}`natDiagGL 2 a`; naming
+the $`\operatorname{SL}_2(\mathbb{Z})` lift of each of the four $`\operatorname{SL}_2` factors turns
+that membership into an explicit equation. -/
 private lemma mulSupport_pp_exists_prod_eq (k : ℕ) (a : Fin 2 → ℕ)
     (hA : multiplicity (SLnZ 2) (SLnZ 2) (SLnZ 2)
       (((diagCoset ![1, p]).rep : GL (Fin 2) ℚ))
@@ -335,7 +344,7 @@ private lemma mulSupport_pp_exists_prod_eq (k : ℕ) (a : Fin 2 → ℕ)
   exact h_prod_eq
 
 include hp in
-/-- The support of `T(1,p) · T(1,pᵏ)` is contained in `{T(1,p^(k+1)), T(p,pᵏ)}`. -/
+/-- The support of $`T(1,p) \cdot T(1,p^k)` is contained in $`\{T(1,p^{k+1}), T(p,p^k)\}`. -/
 private lemma mulSupport_pp_subset (k : ℕ)
     (A : HeckeCoset (posDetInt 2) (SLnZ 2) (SLnZ 2))
     (hA : multiplicity (SLnZ 2) (SLnZ 2) (SLnZ 2)
@@ -378,8 +387,8 @@ private lemma mulSupport_pp_subset (k : ℕ)
   exact mulSupport_pp_case_split p hp k a h_det h_dvd
 
 include hp in
-/-- **A coset outside the two possible support cosets has multiplicity zero.** If `A` is
-neither `T(1, p^(k+1))` nor `T(p, pᵏ)`, its multiplicity in `T(1,p) · T(1,pᵏ)` vanishes. -/
+/-- *A coset outside the two possible support cosets has multiplicity zero.* If {lean}`A` is
+neither $`T(1, p^{k+1})` nor $`T(p, p^k)`, its multiplicity in $`T(1,p) \cdot T(1,p^k)` vanishes. -/
 private lemma multiplicity_eq_zero_of_ne_diagCoset (k : ℕ)
     (A : HeckeCoset (posDetInt 2) (SLnZ 2) (SLnZ 2))
     (h1 : A ≠ diagCoset ![1, p ^ (k + 1)]) (h2 : A ≠ diagCoset ![p, p ^ k]) :
@@ -407,7 +416,7 @@ private lemma diagCoset_one_prime_pow_succ_ne (k : ℕ) (hk : 0 < k) :
     heq
   exact hp.one_lt.ne' (by simpa using (congr_fun ha 0).symm)
 
-/-- Arithmetic core, `k ≥ 2`: the degree balance forces `m₁ = 1` and `m₂ = P`. -/
+/-- Arithmetic core, $`k \ge 2`: the degree balance forces $`m_1 = 1` and $`m_2 = P`. -/
 private lemma m1_eq_one_and_m2_eq_of_two_le (P m1 m2 : ℤ) (k : ℕ) (hk2 : 2 ≤ k)
     (hP : 2 ≤ P) (hm1 : 1 ≤ m1) (hm2 : 0 ≤ m2)
     (h_deg : m1 * (P ^ k * (P + 1)) + m2 * (P ^ (k - 2) * (P + 1)) =
@@ -431,7 +440,7 @@ private lemma m1_eq_one_and_m2_eq_of_two_le (P m1 m2 : ℤ) (k : ℕ) (hk2 : 2 �
     nlinarith [show P ^ 2 ≥ 4 by nlinarith]
   exact ⟨h_m1_eq, by rw [h_m1_eq] at h_eq; linarith⟩
 
-/-- Arithmetic core, `k = 1`: the degree balance forces `m₁ = 1` and `m₂ = P + 1`. -/
+/-- Arithmetic core, $`k = 1`: the degree balance forces $`m_1 = 1` and $`m_2 = P + 1`. -/
 private lemma m1_eq_one_and_m2_eq_of_eq_one (P m1 m2 : ℤ) (hP : 2 ≤ P)
     (hm1 : 1 ≤ m1) (hm2 : 0 ≤ m2)
     (h_deg : m1 * (P ^ 1 * (P + 1)) + m2 * 1 = (P + 1) * (P + 1)) :
@@ -440,7 +449,8 @@ private lemma m1_eq_one_and_m2_eq_of_eq_one (P m1 m2 : ℤ) (hP : 2 ≤ P)
   exact ⟨h_m1_eq, by rw [h_m1_eq] at h_deg; nlinarith⟩
 
 include hp in
-/-- The diagonal elements multiply as expected: `diag(1, p) · diag(1, pᵏ) = diag(1, p^(k+1))`. -/
+/-- The diagonal elements multiply as expected:
+$`\operatorname{diag}(1, p) \cdot \operatorname{diag}(1, p^k) = \operatorname{diag}(1, p^{k+1})`. -/
 private lemma natDiagGL_one_p_mul_one_prime_pow (k : ℕ) :
     natDiagGL 2 (![1, p]) * natDiagGL 2 (![1, p ^ k]) = natDiagGL 2 (![1, p ^ (k + 1)]) := by
   rw [natDiagGL_mul 2 _ _ (fun i ↦ by fin_cases i <;> simp [hp.pos])
@@ -449,8 +459,8 @@ private lemma natDiagGL_one_p_mul_one_prime_pow (k : ℕ) :
     fin_cases i <;> simp [Pi.mul_apply, pow_succ'])
 
 include hp in
-/-- `T(1, p^(k+1))` genuinely occurs in `T(1,p) · T(1,pᵏ)`: its representative is the product
-of the two representatives, up to `SL₂(ℤ)` factors on either side. -/
+/-- $`T(1, p^{k+1})` genuinely occurs in $`T(1,p) \cdot T(1,p^k)`: its representative is the product
+of the two representatives, up to $`\operatorname{SL}_2(\mathbb{Z})` factors on either side. -/
 private lemma multiplicity_one_prime_pow_succ_pos (k : ℕ) :
     0 < multiplicity (SLnZ 2) (SLnZ 2) (SLnZ 2)
       (((diagCoset ![1, p]).rep : GL (Fin 2) ℚ))
@@ -471,9 +481,9 @@ private lemma multiplicity_one_prime_pow_succ_pos (k : ℕ) :
   group
 
 include hp in
-/-- The degree balance for `T(1,p) · T(1,pᵏ)` over `ℤ`: the multiplicity-weighted degrees of the
-two output cosets `T(1, p^(k+1))` and `T(p, pᵏ)` sum to the product `(p + 1) · p^(k-1)(p + 1)` of
-the input degrees. -/
+/-- The degree balance for $`T(1,p) \cdot T(1,p^k)` over $`\mathbb{Z}`: the multiplicity-weighted
+degrees of the two output cosets $`T(1, p^{k+1})` and $`T(p, p^k)` sum to the product
+$`(p + 1) \cdot p^{k-1}(p + 1)` of the input degrees. -/
 private lemma multiplicity_degree_sum_prime_pow (k : ℕ) (hk : 0 < k) :
     (multiplicity (SLnZ 2) (SLnZ 2) (SLnZ 2)
         (((diagCoset ![1, p]).rep : GL (Fin 2) ℚ))
@@ -500,8 +510,8 @@ private lemma multiplicity_degree_sum_prime_pow (k : ℕ) (hk : 0 < k) :
   exact_mod_cast h_deg
 
 include hp in
-/-- The multiplicities in `T(1,p) · T(1,pᵏ)`: the coset `T(1, p^(k+1))` appears once, and
-`T(p, pᵏ)` appears `p + 1` times for `k = 1` and `p` times for `k ≥ 2`. -/
+/-- The multiplicities in $`T(1,p) \cdot T(1,p^k)`: the coset $`T(1, p^{k+1})` appears once, and
+$`T(p, p^k)` appears $`p + 1` times for $`k = 1` and {lean}`p` times for $`k \ge 2`. -/
 private lemma multiplicity_values (k : ℕ) (hk : 0 < k) :
     multiplicity (SLnZ 2) (SLnZ 2) (SLnZ 2)
       (((diagCoset ![1, p]).rep : GL (Fin 2) ℚ))
@@ -546,8 +556,8 @@ private lemma multiplicity_values (k : ℕ) (hk : 0 < k) :
     exact ⟨by exact_mod_cast h1, by exact_mod_cast h2⟩
 
 include hp in
-/-- **Shimura, Theorem 3.24(5)**: `T(p) · T(1, pᵏ) = T(1, p^(k+1)) + m · T(p, pᵏ)`, where
-the multiplicity `m` is `p + 1` for `k = 1` and `p` for `k ≥ 2`. -/
+/-- *Shimura, Theorem 3.24(5)*: $`T(p) \cdot T(1, p^k) = T(1, p^{k+1}) + m \cdot T(p, p^k)`, where
+the multiplicity $`m` is $`p + 1` for $`k = 1` and {lean}`p` for $`k \ge 2`. -/
 theorem heckeT_prime_mul_heckeTDiag_one_prime_pow (k : ℕ) :
     heckeT p * heckeTDiag 1 (p ^ k) =
       heckeTDiag 1 (p ^ (k + 1)) +
@@ -602,11 +612,11 @@ end SupportSubset
 
 include hp in
 /-- The characteristic product rule in simp normal form:
-`T(1, p) · T(1, pᵏ) = T(1, p^(k+1)) + m · T(p, pᵏ)`.
+$`T(1, p) \cdot T(1, p^k) = T(1, p^{k+1}) + m \cdot T(p, p^k)`.
 
-`heckeT_prime_mul_heckeTDiag_one_prime_pow` states the same identity with `T(p)` on the left,
-but `@[simp] heckeT_prime` rewrites that `T(p)` to `T(1, p)` first, so the rule can never fire
-during simplification. This restatement is the form simp actually meets, and carries the
+{name}`heckeT_prime_mul_heckeTDiag_one_prime_pow` states the same identity with $`T(p)` on the left,
+but {attr}`@[simp]` {name}`heckeT_prime` rewrites that $`T(p)` to $`T(1, p)` first, so the rule can
+never fire during simplification. This restatement is the form simp actually meets, and carries the
 attribute. -/
 @[simp]
 theorem heckeTDiag_one_prime_mul_heckeTDiag_one_prime_pow (k : ℕ) :

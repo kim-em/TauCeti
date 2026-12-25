@@ -14,29 +14,37 @@ import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Parahoric representatives for a minuscule double coset
 
-For a discrete valuation ring `R` embedded in a field `K`, let `U = GLₙ(R)` inside `GLₙ(K)`.
-The left cosets in `U ηⱼ U`, where `ηⱼ = diag(π 1ⱼ, 1)`, are indexed by the left cosets of the
-two-block parahoric in `GLₙ(R)`. A representative `g` of a parahoric coset contributes the
-actual matrix `g ηⱼ`. This direction of the cosets is the one used for Hecke operators on
+For a discrete valuation ring $`R` embedded in a field $`K`, let $`U = \mathrm{GL}_n(R)` inside
+$`\mathrm{GL}_n(K)`. The left cosets in $`U \eta_j U`, where
+$`\eta_j = \operatorname{diag}(\pi 1_j, 1)`, are indexed by the left cosets of the two-block
+parahoric in $`\mathrm{GL}_n(R)`. A representative $`g` of a parahoric coset contributes the
+actual matrix $`g \eta_j`. This direction of the cosets is the one used for Hecke operators on
 spherical vectors.
 
-The two conjugates of `GLₙ(R)` by `ηⱼ` meet `GLₙ(R)` in different subgroups. The intersection
-`GLₙ(R) ∩ ηⱼ GLₙ(R) ηⱼ⁻¹` is the parahoric subgroup
-(`HeckeRing.GLn.map_mem_conjAct_minusculeDiag_iff_mem_parahoricSubgroup`), and
-`GLₙ(R) ∩ ηⱼ⁻¹ GLₙ(R) ηⱼ` is its image under the inverse transpose
-(`HeckeRing.GLn.minusculeDiag_mul_map_mul_minusculeDiag_inv_mem_integralGL_iff`). By the first,
-`a, b ∈ GLₙ(R)` with `a⁻¹ b ∈ ηⱼ GLₙ(R) ηⱼ⁻¹` lie in the same parahoric coset
-(`HeckeRing.GLn.mk_eq_mk_of_map_mul_conj_mul_inv_eq_one`).
+The two conjugates of $`\mathrm{GL}_n(R)` by $`\eta_j` meet $`\mathrm{GL}_n(R)` in different
+subgroups. The intersection $`\mathrm{GL}_n(R) \cap \eta_j \mathrm{GL}_n(R) \eta_j^{-1}` is the
+parahoric subgroup
+({forward}`HeckeRing.GLn.map_mem_conjAct_minusculeDiag_iff_mem_parahoricSubgroup`), and
+$`\mathrm{GL}_n(R) \cap \eta_j^{-1} \mathrm{GL}_n(R) \eta_j` is its image under the inverse
+transpose
+({forward}`HeckeRing.GLn.minusculeDiag_mul_map_mul_minusculeDiag_inv_mem_integralGL_iff`). By
+the first, $`a, b \in \mathrm{GL}_n(R)` with $`a^{-1} b \in \eta_j \mathrm{GL}_n(R) \eta_j^{-1}`
+lie in the same parahoric coset
+({forward}`HeckeRing.GLn.mk_eq_mk_of_map_mul_conj_mul_inv_eq_one`).
 
-The edge indexing follows `New.Columns.HeckeEdges.heckeSplit_apply_rep` and the parahoric step of
-`New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric` in
-[lsernau/grh-lean, `New/UpperBound/Divisibility/HeckeEdges.lean`][short-proof]. The local
-conjugation calculation is `HeckeRing.GLn.map_mem_conjAct_minusculeDiag_iff`.
+The edge indexing follows [New.Columns.HeckeEdges.heckeSplit_apply_rep][HeckeEdges-459] and the
+parahoric step of [New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric][HeckeEdges-403] in
+[lsernau/grh-lean, {lit}`New/UpperBound/Divisibility/HeckeEdges.lean`][short-proof]. The local
+conjugation calculation is {name}`HeckeRing.GLn.map_mem_conjAct_minusculeDiag_iff`.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean
+[HeckeEdges-459]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean#L459
+[HeckeEdges-403]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean#L403
 -/
 
 public section
@@ -49,9 +57,10 @@ namespace HeckeRing.GLn
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] {ϖ : R} {π : Kˣ} {n : ℕ}
 
-/-- **The parahoric subgroup is `GLₙ(R) ∩ ηⱼ GLₙ(R) ηⱼ⁻¹`**, stated with
-`TauCeti.parahoricSubgroup` in place of the entry conditions of
-`HeckeRing.GLn.map_mem_conjAct_minusculeDiag_iff`. -/
+/-- *The parahoric subgroup is
+$`\operatorname{GL}_n(R) \cap \eta_j \operatorname{GL}_n(R) \eta_j^{-1}`*, stated with
+{name}`TauCeti.parahoricSubgroup` in place of the entry conditions of
+{name}`HeckeRing.GLn.map_mem_conjAct_minusculeDiag_iff`. -/
 theorem map_mem_conjAct_minusculeDiag_iff_mem_parahoricSubgroup (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (j : ℕ) (g : GL (Fin n) R) :
     GeneralLinearGroup.map (algebraMap R K) g ∈
@@ -60,8 +69,9 @@ theorem map_mem_conjAct_minusculeDiag_iff_mem_parahoricSubgroup (hϖ : Irreducib
   simpa only [mem_parahoricSubgroup, twoBlockLabel_lt_iff, and_imp] using
     map_mem_conjAct_minusculeDiag_iff hϖ hπ j g
 
-/-- **Conjugating by `ηⱼ` the other way round.** For `g ∈ GLₙ(R)` the conjugate `ηⱼ g ηⱼ⁻¹` is
-integral exactly when the inverse transpose `(g⁻¹)ᵀ` lies in the two-block parahoric subgroup. -/
+/-- *Conjugating by $`\eta_j` the other way round.* For $`g \in \operatorname{GL}_n(R)` the
+conjugate $`\eta_j g \eta_j^{-1}` is integral exactly when the inverse transpose $`(g^{-1})^T` lies
+in the two-block parahoric subgroup. -/
 theorem minusculeDiag_mul_map_mul_minusculeDiag_inv_mem_integralGL_iff (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (j : ℕ) (g : GL (Fin n) R) :
     minusculeDiag π n j * GeneralLinearGroup.map (algebraMap R K) g * (minusculeDiag π n j)⁻¹ ∈
@@ -81,9 +91,10 @@ theorem minusculeDiag_mul_map_mul_minusculeDiag_inv_mem_integralGL_iff (hϖ : Ir
   rw [h, inverseTranspose_mem_integralGL_iff, ← Subgroup.mem_conjAct_smul_iff,
     map_mem_conjAct_minusculeDiag_iff_mem_parahoricSubgroup hϖ hπ]
 
-/-- **Two integral matrices `a`, `b` with `a⁻¹ b ∈ ηⱼ GLₙ(R) ηⱼ⁻¹`** lie in the same coset of the
-two-block parahoric subgroup: if `a · (ηⱼ v ηⱼ⁻¹) · b⁻¹ = 1` with `a`, `b`, `v` in `GLₙ(R)`, then
-`a⁻¹ b = ηⱼ v ηⱼ⁻¹` is parahoric. -/
+/-- *Two integral matrices {lean}`a`, {lean}`b` with
+$`a^{-1} b \in \eta_j \operatorname{GL}_n(R) \eta_j^{-1}`* lie in the same coset of the two-block
+parahoric subgroup: if $`a \cdot (\eta_j v \eta_j^{-1}) \cdot b^{-1} = 1` with {lean}`a`, {lean}`b`,
+{lean}`v` in $`\operatorname{GL}_n(R)`, then $`a^{-1} b = \eta_j v \eta_j^{-1}` is parahoric. -/
 theorem mk_eq_mk_of_map_mul_conj_mul_inv_eq_one (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (j : ℕ) {a b v : GL (Fin n) R}
     (h : GeneralLinearGroup.map (algebraMap R K) a * (minusculeDiag π n j *
@@ -101,8 +112,9 @@ theorem mk_eq_mk_of_map_mul_conj_mul_inv_eq_one (hϖ : Irreducible ϖ)
   rw [hab, ← ConjAct.toConjAct_smul]
   exact Subgroup.smul_mem_pointwise_smul _ _ _ ⟨v, rfl⟩
 
-/-- The decomposition quotient of `GLₙ(R) ηⱼ GLₙ(R)` is the quotient of `GLₙ(R)` by the
-parahoric whose upper-right `j × (n - j)` block vanishes modulo the maximal ideal. -/
+/-- The decomposition quotient of $`\operatorname{GL}_n(R) \eta_j \operatorname{GL}_n(R)` is the
+quotient of $`\operatorname{GL}_n(R)` by the parahoric whose upper-right $`j \times (n - j)` block
+vanishes modulo the maximal ideal. -/
 noncomputable def minusculeDecompQuotientEquivParahoric
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (j : ℕ) :
     DecompQuotient (integralGL R K (Fin n)) (integralGL R K (Fin n)) (minusculeDiag π n j) ≃
@@ -118,7 +130,7 @@ noncomputable def minusculeDecompQuotientEquivParahoric
   rw [MulEquiv.symm_apply_apply, Subgroup.mem_subgroupOf, MonoidHom.ofInjective_apply hf]
   exact (map_mem_conjAct_minusculeDiag_iff_mem_parahoricSubgroup hϖ hπ j g).symm
 
-/-- A parahoric class represented by `g` is sent back to the decomposition class of its
+/-- A parahoric class represented by {lean}`g` is sent back to the decomposition class of its
 entrywise image in the ambient field. -/
 @[simp]
 theorem minusculeDecompQuotientEquivParahoric_symm_mk
@@ -129,7 +141,8 @@ theorem minusculeDecompQuotientEquivParahoric_symm_mk
     TauCeti.QuotientGroup.congrOfMapEq_mk]
   exact congrArg QuotientGroup.mk (Subtype.ext (MonoidHom.ofInjective_apply _))
 
-/-- The decomposition class of an integral matrix `g` maps to the parahoric class of `g`. -/
+/-- The decomposition class of an integral matrix {lean}`g` maps to the parahoric class of
+{lean}`g`. -/
 @[simp]
 theorem minusculeDecompQuotientEquivParahoric_mk
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (j : ℕ) (g : GL (Fin n) R) :
@@ -139,8 +152,9 @@ theorem minusculeDecompQuotientEquivParahoric_mk
   (Equiv.eq_symm_apply _).1
     (minusculeDecompQuotientEquivParahoric_symm_mk hϖ hπ j g).symm
 
-/-- Any choice of representatives of the two-block parahoric, multiplied on the right by `ηⱼ`,
-represents each left coset in `GLₙ(R) ηⱼ GLₙ(R)` exactly once. -/
+/-- Any choice of representatives of the two-block parahoric, multiplied on the right by $`\eta_j`,
+represents each left coset in $`\operatorname{GL}_n(R) \eta_j \operatorname{GL}_n(R)` exactly once.
+-/
 theorem isCosetSystem_minusculeDiag_of_parahoric
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) {j : ℕ}
     {reps : (GL (Fin n) R ⧸ parahoricSubgroup (twoBlockLabel j) (maximalIdeal R)) → GL (Fin n) R}

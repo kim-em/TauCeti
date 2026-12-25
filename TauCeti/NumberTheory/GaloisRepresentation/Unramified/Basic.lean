@@ -13,45 +13,64 @@ import TauCeti.RepresentationTheory.Quotient
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified and tamely ramified local Galois representations, and Frobenius polynomials
 
-Let `K` be a nonarchimedean local field with absolute Galois group `G_K`, inertia subgroup `I_K`
-(`TauCeti.inertiaSubgroup`) and wild inertia subgroup `P_K` (`TauCeti.wildInertiaSubgroup`).
-A continuous representation `ρ` of `G_K` is *unramified* if `ρ(I_K) = 1` and *tamely ramified*
-if `ρ(P_K) = 1`; since `P_K ≤ I_K`, unramified representations are tamely ramified.
+Let $`K` be a nonarchimedean local field with absolute Galois group $`G_K`, inertia subgroup $`I_K`
+({name}`TauCeti.inertiaSubgroup`) and wild inertia subgroup $`P_K`
+({name}`TauCeti.wildInertiaSubgroup`). A continuous representation $`\rho` of $`G_K` is _unramified_
+if $`\rho(I_K) = 1` and _tamely ramified_ if $`\rho(P_K) = 1`; since $`P_K \le I_K`, unramified
+representations are tamely ramified.
 
-All arithmetic Frobenius lifts `Φ` (`TauCeti.IsArithFrobeniusLift`) differ by elements of
-inertia, so on an unramified representation the operator `ρ(Φ)` does not depend on the lift. For
-`ρ` on a finite free module of rank `n`, the *Frobenius polynomial* is
-`frobCharpoly ρ = det(X - ρ(Φ))`, computed at the lift `TauCeti.arithFrobLift K` chosen once and
-for all; for unramified `ρ` it is the characteristic polynomial of `ρ(Φ)` at every arithmetic
-lift (`frobCharpoly_eq_charpoly`). Frobenius is arithmetic: the geometric variant
-`frobCharpolyGeom ρ = det(X - ρ(Φ⁻¹))` is the Frobenius polynomial of the contragredient
-(`frobCharpoly_dual`).
+All arithmetic Frobenius lifts $`\Phi` ({name}`TauCeti.IsArithFrobeniusLift`) differ by elements of
+inertia, so on an unramified representation the operator $`\rho(\Phi)` does not depend on the lift.
+For $`\rho` on a finite free module of rank $`n`, the _Frobenius polynomial_ is
+$`\operatorname{frobCharpoly}(\rho) = \det(X - \rho(\Phi))`, computed at the lift
+{name}`TauCeti.arithFrobLift` of $`K` chosen once and for all; for unramified $`\rho` it is the
+characteristic polynomial of $`\rho(\Phi)` at every arithmetic lift
+({forward (full := TauCeti.ContinuousRep.frobCharpoly_eq_charpoly)}`frobCharpoly_eq_charpoly`).
+Frobenius is arithmetic: the geometric variant
+$`\operatorname{frobCharpolyGeom}(\rho) = \det(X - \rho(\Phi^{-1}))` is the Frobenius polynomial of
+the contragredient ({forward (full := TauCeti.ContinuousRep.frobCharpoly_dual)}`frobCharpoly_dual`).
 
 ## Main declarations
 
-* `TauCeti.ContinuousRep.IsUnramified`, `TauCeti.ContinuousRep.IsTamelyRamified`: the
-  ramification predicates `I_K ≤ ker ρ` and `P_K ≤ ker ρ`, with `IsUnramified.isTamelyRamified`,
+* {forward}`TauCeti.ContinuousRep.IsUnramified`, {forward}`TauCeti.ContinuousRep.IsTamelyRamified`:
+  the ramification predicates $`I_K \le \ker \rho` and $`P_K \le \ker \rho`, with
+  {forward (full := TauCeti.ContinuousRep.IsUnramified.isTamelyRamified)}`IsUnramified.isTamelyRamified`,
   the trivial representation, characters, products, base change, contragredients and isomorphism
-  invariance, all from the corresponding facts about the kernel of `ρ`.
-* `TauCeti.ContinuousRep.IsUnramified.apply_eq_of_isArithFrobeniusLift`: an unramified
+  invariance, all from the corresponding facts about the kernel of $`\rho`.
+* {forward}`TauCeti.ContinuousRep.IsUnramified.apply_eq_of_isArithFrobeniusLift`: an unramified
   representation takes the same value at all arithmetic Frobenius lifts, and likewise at their
-  inverses (`IsUnramified.apply_inv_eq_of_isArithFrobeniusLift`).
-* `TauCeti.ContinuousRep.IsUnramified.apply_eq_pow_of_restrictMaximalUnramifiedHom_eq_pow`: an
-  unramified representation factors through `Gal(K^{ur}/K)`, so it takes the value `ρ(σ₀)^m` at
-  every `σ` acting on `K^{ur}` as the `m`-th power of `σ₀`.
-* `TauCeti.ContinuousRep.frobCharpoly`: the Frobenius polynomial, monic of degree the rank
-  (`frobCharpoly_monic`, `natDegree_frobCharpoly`), with `nextCoeff` minus the trace of Frobenius
-  (`nextCoeff_frobCharpoly`) and constant term `(-1)^n det ρ(Φ)` (`coeff_zero_frobCharpoly`);
-  its behaviour under products (`frobCharpoly_prod`), coefficient change
-  (`frobCharpoly_baseChange`) and isomorphism (`Iso.frobCharpoly_eq`); and its value on the trivial
-  representation and on characters.
-* `TauCeti.ContinuousRep.frobCharpolyGeom`: the geometric Frobenius polynomial, which is the
-  Frobenius polynomial of the contragredient (`frobCharpoly_dual`) and the signed reverse of the
-  arithmetic one (`frobCharpolyGeom_eq_reverse`), with the same structural API.
+  inverses
+  ({forward (full := TauCeti.ContinuousRep.IsUnramified.apply_inv_eq_of_isArithFrobeniusLift)}`IsUnramified.apply_inv_eq_of_isArithFrobeniusLift`).
+* {forward}`TauCeti.ContinuousRep.IsUnramified.apply_eq_pow_of_restrictMaximalUnramifiedHom_eq_pow`:
+  an unramified representation factors through $`\operatorname{Gal}(K^{ur}/K)`, so it takes the
+  value $`\rho(\sigma_0)^m` at every $`\sigma` acting on $`K^{ur}` as the $`m`-th power of
+  $`\sigma_0`.
+* {forward}`TauCeti.ContinuousRep.frobCharpoly`: the Frobenius polynomial, monic of degree the rank
+  ({forward (full := TauCeti.ContinuousRep.frobCharpoly_monic)}`frobCharpoly_monic`,
+  {forward (full := TauCeti.ContinuousRep.natDegree_frobCharpoly)}`natDegree_frobCharpoly`), with
+  {name}`Polynomial.nextCoeff` minus the trace of Frobenius
+  ({forward (full := TauCeti.ContinuousRep.nextCoeff_frobCharpoly)}`nextCoeff_frobCharpoly`) and
+  constant term $`(-1)^n \det \rho(\Phi)`
+  ({forward (full := TauCeti.ContinuousRep.coeff_zero_frobCharpoly)}`coeff_zero_frobCharpoly`); its
+  behaviour under products
+  ({forward (full := TauCeti.ContinuousRep.frobCharpoly_prod)}`frobCharpoly_prod`), coefficient
+  change
+  ({forward (full := TauCeti.ContinuousRep.frobCharpoly_baseChange)}`frobCharpoly_baseChange`) and
+  isomorphism ({forward (full := TauCeti.ContinuousRep.Iso.frobCharpoly_eq)}`Iso.frobCharpoly_eq`);
+  and its value on the trivial representation and on characters.
+* {forward}`TauCeti.ContinuousRep.frobCharpolyGeom`: the geometric Frobenius polynomial, which is
+  the Frobenius polynomial of the contragredient
+  ({forward (full := TauCeti.ContinuousRep.frobCharpoly_dual)}`frobCharpoly_dual`) and the signed
+  reverse of the arithmetic one
+  ({forward (full := TauCeti.ContinuousRep.frobCharpolyGeom_eq_reverse)}`frobCharpolyGeom_eq_reverse`),
+  with the same structural API.
 -/
 
 public section
@@ -75,12 +94,12 @@ variable {A M N : Type*} [Semiring A] [AddCommMonoid M] [Module A M] [Topologica
   [AddCommMonoid N] [Module A N] [TopologicalSpace N]
 
 /-- A continuous representation of the absolute Galois group of a nonarchimedean local field is
-**unramified** if the inertia subgroup acts trivially. -/
+*unramified* if the inertia subgroup acts trivially. -/
 def IsUnramified (ρ : ContinuousRep (Field.absoluteGaloisGroup K) A M) : Prop :=
   inertiaSubgroup K ≤ ρ.toRepresentation.ker
 
 /-- A continuous representation of the absolute Galois group of a nonarchimedean local field is
-**tamely ramified** if the wild inertia subgroup acts trivially. -/
+*tamely ramified* if the wild inertia subgroup acts trivially. -/
 def IsTamelyRamified (ρ : ContinuousRep (Field.absoluteGaloisGroup K) A M) : Prop :=
   wildInertiaSubgroup K ≤ ρ.toRepresentation.ker
 
@@ -94,13 +113,13 @@ omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
 theorem isTamelyRamified_iff : ρ.IsTamelyRamified ↔ ∀ σ ∈ wildInertiaSubgroup K, ρ σ = 1 :=
   Iff.rfl
 
-/-- Unramifiedness as a statement about the kernel: `I_K ≤ ker ρ`. -/
+/-- Unramifiedness as a statement about the kernel: $`I_K \le \ker \rho`. -/
 theorem isUnramified_iff_le_ker :
     ρ.IsUnramified ↔ inertiaSubgroup K ≤ ρ.toRepresentation.ker :=
   Iff.rfl
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
-/-- Tame ramification as a statement about the kernel: `P_K ≤ ker ρ`. -/
+/-- Tame ramification as a statement about the kernel: $`P_K \le \ker \rho`. -/
 theorem isTamelyRamified_iff_le_ker :
     ρ.IsTamelyRamified ↔ wildInertiaSubgroup K ≤ ρ.toRepresentation.ker :=
   Iff.rfl
@@ -144,7 +163,7 @@ theorem Iso.isTamelyRamified_iff (e : Iso ρ ρ') :
     ρ.IsTamelyRamified ↔ ρ'.IsTamelyRamified := by
   rw [IsTamelyRamified, IsTamelyRamified, e.toRepresentationEquiv.ker_eq]
 
-/-- **Independence of the Frobenius lift.** An unramified representation takes the same value
+/-- *Independence of the Frobenius lift.* An unramified representation takes the same value
 at any two arithmetic Frobenius lifts, since they differ by an element of inertia. -/
 theorem IsUnramified.apply_eq_of_isArithFrobeniusLift (h : ρ.IsUnramified)
     {Φ Φ' : Field.absoluteGaloisGroup K} (hΦ : IsArithFrobeniusLift K Φ)
@@ -152,9 +171,10 @@ theorem IsUnramified.apply_eq_of_isArithFrobeniusLift (h : ρ.IsUnramified)
   have hmem := (hΦ.isArithFrobeniusLift_iff_inv_mul_mem).1 hΦ'
   rw [← mul_inv_cancel_left Φ Φ', map_mul, isUnramified_iff.1 h _ hmem, mul_one]
 
-/-- **Unramified representations factor through `Gal(K^{ur}/K)`.** If `σ` acts on the maximal
-unramified extension as the `m`-th power of `σ₀`, then an unramified representation takes the
-value `ρ(σ₀)^m` at `σ`, since `σ₀^{-m} σ` lies in inertia. -/
+/-- *Unramified representations factor through $`\operatorname{Gal}(K^{ur}/K)`.* If {lean}`σ` acts
+on the maximal unramified extension as the {lean}`m`-th power of {lean}`σ₀`, then an unramified
+representation takes the value $`\rho(\sigma_0)^m` at {lean}`σ`, since $`\sigma_0^{-m} \sigma` lies
+in inertia. -/
 theorem IsUnramified.apply_eq_pow_of_restrictMaximalUnramifiedHom_eq_pow (h : ρ.IsUnramified)
     {σ σ₀ : Field.absoluteGaloisGroup K} {m : ℕ}
     (hσ : restrictMaximalUnramifiedHom K σ = restrictMaximalUnramifiedHom K σ₀ ^ m) :
@@ -164,23 +184,24 @@ theorem IsUnramified.apply_eq_pow_of_restrictMaximalUnramifiedHom_eq_pow (h : ρ
       inv_mul_cancel]
   rw [← mul_inv_cancel_left (σ₀ ^ m) σ, map_mul, isUnramified_iff.1 h _ hmem, mul_one, map_pow]
 
-/-- An unramified representation takes the value `ρ(Φ)` at every arithmetic Frobenius lift `Φ`
-also at the chosen lift `TauCeti.arithFrobLift K`. -/
+/-- An unramified representation takes the value $`\rho(\Phi)` at every arithmetic Frobenius lift
+{lean}`Φ` also at the chosen lift {lean}`TauCeti.arithFrobLift K`. -/
 theorem IsUnramified.apply_arithFrobLift (h : ρ.IsUnramified)
     {Φ : Field.absoluteGaloisGroup K} (hΦ : IsArithFrobeniusLift K Φ) :
     ρ (arithFrobLift K) = ρ Φ :=
   h.apply_eq_of_isArithFrobeniusLift (isArithFrobeniusLift_arithFrobLift K) hΦ
 
 /-- An unramified representation takes the same value at the inverses of any two arithmetic
-Frobenius lifts, since `ρ(Φ⁻¹)` is the inverse of `ρ(Φ) = ρ(Φ')`. -/
+Frobenius lifts, since $`\rho(\Phi^{-1})` is the inverse of $`\rho(\Phi) = \rho(\Phi')`. -/
 theorem IsUnramified.apply_inv_eq_of_isArithFrobeniusLift (h : ρ.IsUnramified)
     {Φ Φ' : Field.absoluteGaloisGroup K} (hΦ : IsArithFrobeniusLift K Φ)
     (hΦ' : IsArithFrobeniusLift K Φ') : ρ Φ⁻¹ = ρ Φ'⁻¹ :=
   left_inv_eq_right_inv (by rw [← map_mul, inv_mul_cancel, map_one])
     (by rw [h.apply_eq_of_isArithFrobeniusLift hΦ hΦ', ← map_mul, mul_inv_cancel, map_one])
 
-/-- An unramified representation takes the value `ρ(Φ⁻¹)` at the inverse of every arithmetic
-Frobenius lift `Φ` also at the inverse of the chosen lift `TauCeti.arithFrobLift K`. -/
+/-- An unramified representation takes the value $`\rho(\Phi^{-1})` at the inverse of every
+arithmetic Frobenius lift {lean}`Φ` also at the inverse of the chosen lift
+{lean}`TauCeti.arithFrobLift K`. -/
 theorem IsUnramified.apply_inv_arithFrobLift (h : ρ.IsUnramified)
     {Φ : Field.absoluteGaloisGroup K} (hΦ : IsArithFrobeniusLift K Φ) :
     ρ (arithFrobLift K)⁻¹ = ρ Φ⁻¹ :=
@@ -260,17 +281,18 @@ variable {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M] [Topological
   {ρ' : ContinuousRep (Field.absoluteGaloisGroup K) A N}
 
 variable (ρ) in
-/-- **The Frobenius polynomial** `det(X - ρ(Φ))` of a continuous representation of `G_K` on a
-finite free module, at the chosen arithmetic Frobenius lift `Φ = TauCeti.arithFrobLift K`. For
-unramified `ρ` it does not depend on the lift (`frobCharpoly_eq_charpoly`). Frobenius is
-arithmetic: for `ℤ_ℓ(1)` this is `X - q`, while the geometric `frobCharpolyGeom` is `X - q⁻¹`. -/
+/-- *The Frobenius polynomial* $`\det(X - \rho(\Phi))` of a continuous representation of $`G_K` on a
+finite free module, at the chosen arithmetic Frobenius lift $`\Phi` given by
+{lean}`TauCeti.arithFrobLift K`. For unramified {lean}`ρ` it does not depend on the lift
+({forward}`frobCharpoly_eq_charpoly`). Frobenius is arithmetic: for $`\mathbb{Z}_{\mathcal{l}}(1)`
+this is $`X - q`, while the geometric {forward}`frobCharpolyGeom` is $`X - q^{-1}`. -/
 def frobCharpoly : A[X] :=
   (ρ (arithFrobLift K)).charpoly
 
 variable (ρ) in
-/-- **The geometric Frobenius polynomial** `det(X - ρ(Φ⁻¹))`, at the inverse of the chosen
+/-- *The geometric Frobenius polynomial* $`\det(X - \rho(\Phi^{-1}))`, at the inverse of the chosen
 arithmetic Frobenius lift. It is the Frobenius polynomial of the contragredient
-(`frobCharpoly_dual`). -/
+({forward}`frobCharpoly_dual`). -/
 def frobCharpolyGeom : A[X] :=
   (ρ (arithFrobLift K)⁻¹).charpoly
 
@@ -283,13 +305,13 @@ theorem frobCharpolyGeom_def : ρ.frobCharpolyGeom = (ρ (arithFrobLift K)⁻¹)
   (rfl)
 
 /-- For an unramified representation the Frobenius polynomial is the characteristic polynomial of
-`ρ(Φ)` at any arithmetic Frobenius lift `Φ`. -/
+$`\rho(\Phi)` at any arithmetic Frobenius lift {lean}`Φ`. -/
 theorem frobCharpoly_eq_charpoly (h : ρ.IsUnramified) {Φ : Field.absoluteGaloisGroup K}
     (hΦ : IsArithFrobeniusLift K Φ) : ρ.frobCharpoly = (ρ Φ).charpoly := by
   rw [frobCharpoly_def, h.apply_arithFrobLift hΦ]
 
 /-- For an unramified representation the geometric Frobenius polynomial is the characteristic
-polynomial of `ρ(Φ⁻¹)` at any arithmetic Frobenius lift `Φ`. -/
+polynomial of $`\rho(\Phi^{-1})` at any arithmetic Frobenius lift {lean}`Φ`. -/
 theorem frobCharpolyGeom_eq_charpoly (h : ρ.IsUnramified) {Φ : Field.absoluteGaloisGroup K}
     (hΦ : IsArithFrobeniusLift K Φ) : ρ.frobCharpolyGeom = (ρ Φ⁻¹).charpoly := by
   rw [frobCharpolyGeom_def, h.apply_inv_arithFrobLift hΦ]
@@ -315,8 +337,8 @@ theorem nextCoeff_frobCharpoly :
   rw [frobCharpoly_def, ← LinearMap.charpoly_toMatrix _ b, LinearMap.trace_eq_matrix_trace A b,
     Matrix.trace_eq_neg_charpoly_nextCoeff, neg_neg]
 
-/-- The constant term of the Frobenius polynomial is `(-1)^n` times the determinant of
-Frobenius, for `n` the rank. -/
+/-- The constant term of the Frobenius polynomial is $`(-1)^n` times the determinant of
+Frobenius, for $`n` the rank. -/
 theorem coeff_zero_frobCharpoly :
     ρ.frobCharpoly.coeff 0 =
       (-1) ^ Module.finrank A M * LinearMap.det (ρ (arithFrobLift K)) := by
@@ -327,20 +349,20 @@ theorem coeff_zero_frobCharpoly :
   simp [Module.finrank_eq_card_chooseBasisIndex, ← mul_assoc, ← pow_add]
 
 /-- The geometric Frobenius polynomial is the signed reverse of the arithmetic one:
-`det(X - ρ(Φ⁻¹)) = (-1)^n det ρ(Φ⁻¹) · X^n det(X⁻¹ - ρ(Φ))`. -/
+$`\det(X - \rho(\Phi^{-1})) = (-1)^n \det \rho(\Phi^{-1}) \cdot X^n \det(X^{-1} - \rho(\Phi))`. -/
 theorem frobCharpolyGeom_eq_reverse :
     ρ.frobCharpolyGeom = (-1) ^ Module.finrank A M *
       C (LinearMap.det (ρ (arithFrobLift K)⁻¹)) * ρ.frobCharpoly.reverse :=
   Representation.charpoly_apply_inv ρ.toRepresentation _
 
-/-- The Frobenius polynomial of the trivial representation of rank `n` is `(X - 1)^n`. -/
+/-- The Frobenius polynomial of the trivial representation of rank $`n` is $`(X - 1)^n`. -/
 @[simp]
 theorem frobCharpoly_trivial :
     (trivial (Field.absoluteGaloisGroup K) A M).frobCharpoly = (X - 1) ^ Module.finrank A M :=
   charpoly_trivial_apply _ A M _
 
-/-- The geometric Frobenius polynomial of the trivial representation of rank `n` is
-`(X - 1)^n`. -/
+/-- The geometric Frobenius polynomial of the trivial representation of rank $`n` is
+$`(X - 1)^n`. -/
 @[simp]
 theorem frobCharpolyGeom_trivial :
     (trivial (Field.absoluteGaloisGroup K) A M).frobCharpolyGeom = (X - 1) ^ Module.finrank A M :=
@@ -366,15 +388,16 @@ theorem Iso.frobCharpoly_eq (e : Iso ρ ρ') : ρ.frobCharpoly = ρ'.frobCharpol
 theorem Iso.frobCharpolyGeom_eq (e : Iso ρ ρ') : ρ.frobCharpolyGeom = ρ'.frobCharpolyGeom :=
   e.charpoly_apply_eq _
 
-/-- The Frobenius polynomial of the line of a continuous character `χ` is `X - χ(Φ)`. -/
+/-- The Frobenius polynomial of the line of a continuous character {lean}`χ` is $`X - \chi(\Phi)`.
+-/
 @[simp]
 theorem frobCharpoly_ofCharacter [TopologicalSpace A] [ContinuousMul A]
     (χ : Field.absoluteGaloisGroup K →ₜ* Aˣ) :
     (ofCharacter χ).frobCharpoly = X - C (χ (arithFrobLift K) : A) :=
   charpoly_ofCharacter_apply χ _
 
-/-- The geometric Frobenius polynomial of the line of a continuous character `χ` is
-`X - χ(Φ)⁻¹`. -/
+/-- The geometric Frobenius polynomial of the line of a continuous character {lean}`χ` is
+$`X - \chi(\Phi)^{-1}`. -/
 @[simp]
 theorem frobCharpolyGeom_ofCharacter [TopologicalSpace A] [ContinuousMul A]
     (χ : Field.absoluteGaloisGroup K →ₜ* Aˣ) :
@@ -387,14 +410,14 @@ variable [TopologicalSpace A] [IsModuleTopology A M] (B : Type*) [CommRing B] [T
   [IsTopologicalSemiring B] [Algebra A B] [ContinuousSMul A B] [TopologicalSpace (B ⊗[A] M)]
   [IsModuleTopology B (B ⊗[A] M)]
 
-/-- **Coefficient change.** Extension of scalars along `A → B` maps the Frobenius polynomial to
-`B[X]`. -/
+/-- *Coefficient change.* Extension of scalars along $`A \to B` maps the Frobenius polynomial to
+$`B[X]`. -/
 theorem frobCharpoly_baseChange :
     (ρ.baseChange B).frobCharpoly = ρ.frobCharpoly.map (algebraMap A B) :=
   charpoly_baseChange_apply B ρ _
 
-/-- **Coefficient change.** Extension of scalars along `A → B` maps the geometric Frobenius
-polynomial to `B[X]`. -/
+/-- *Coefficient change.* Extension of scalars along $`A \to B` maps the geometric Frobenius
+polynomial to $`B[X]`. -/
 theorem frobCharpolyGeom_baseChange :
     (ρ.baseChange B).frobCharpolyGeom = ρ.frobCharpolyGeom.map (algebraMap A B) :=
   charpoly_baseChange_apply B ρ _

@@ -17,43 +17,55 @@ import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt.Selberg
 import TauCeti.NumberTheory.AbelSummation
 import TauCeti.NumberTheory.Chebyshev.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius form of the prime number theorem
 
-From the prime number theorem `ψ(x) ∼ x` (Mathlib's `Chebyshev.isEquivalent_psi_id`) this file
-derives, by elementary means, that the Mertens function `M(x) = ∑_{n ≤ x} μ(n)` is `o(x)`, that
-the Liouville summatory function `L_λ(x) = ∑_{n ≤ x} λ(n)` is `o(x)`, and that the logarithmic
-sum `m(x) = ∑_{n ≤ x} μ(n) / n` tends to `0`.
+From the prime number theorem $`\psi(x) \sim x` (Mathlib's
+{name (scope := "Mathlib.NumberTheory.LSeries.WeakPNT")}`Chebyshev.isEquivalent_psi_id`) this file
+derives, by elementary means, that the Mertens function $`M(x) = \sum_{n \le x} \mu(n)` is $`o(x)`,
+that the Liouville summatory function $`L_\lambda(x) = \sum_{n \le x} \lambda(n)` is $`o(x)`, and
+that the logarithmic sum $`m(x) = \sum_{n \le x} \mu(n) / n` tends to $`0`.
 
-For `M`, summing `μ · log = -(μ * Λ)` over `n ≤ x` gives
-`M(x) log x = ∑_{k ≤ x} μ(k) (log (x / k) - ψ(x / k))`. Writing `ψ(y) = y + (ψ(y) - y)`, the
-three resulting sums are `O(x)` (`Real.sum_log_div_le`), `O(x)` (Meissel's identity) and
-`o(x log x)` (the prime number theorem in the form `Chebyshev.exists_abs_psi_sub_le` and the
-harmonic bound), so `M(x) log x = o(x log x)`.
+For $`M`, summing $`\mu \cdot \log = -(\mu \cdot \Lambda)` over $`n \le x` gives
+$`M(x) \log x = \sum_{k \le x} \mu(k) (\log (x / k) - \psi(x / k))`. Writing
+$`\psi(y) = y + (\psi(y) - y)`, the three resulting sums are $`O(x)` ({name}`Real.sum_log_div_le`),
+$`O(x)` (Meissel's identity) and $`o(x \log x)` (the prime number theorem in the form
+{name}`Chebyshev.exists_abs_psi_sub_le` and the harmonic bound), so $`M(x) \log x = o(x \log x)`.
 
-For `m`, take naturals `N` and `K`. Split Meissel's identity at `K N` at `N`. In the terms with
-`N < n ≤ K N`, write the weight `⌊K N / n⌋` as the number of `1 ≤ j < K` with `n ≤ K N / j` and
-swap the sums (`Finset.sum_Ioc_div_smul_eq_sum_Ico_sum_Ioc`). This gives
-`K N |m(N)| ≤ 1 + N + ∑_{1 ≤ j < K} (|M(K N / j)| + |M(N)|)`. With `M(x) = o(x)` the right side
-is at most `1 + N + ε K² N` for large `N`, so `|m(N)| ≤ 2 / K + ε K`.
+For $`m`, take naturals $`N` and $`K`. Split Meissel's identity at $`K N` at $`N`. In the terms with
+$`N < n \le K N`, write the weight $`\lfloor K N / n\rfloor` as the number of $`1 \le j < K` with
+$`n \le K N / j` and swap the sums ({name}`Finset.sum_Ioc_div_smul_eq_sum_Ico_sum_Ioc`). This gives
+$`K N |m(N)| \le 1 + N + \sum_{1 \le j < K} (|M(K N / j)| + |M(N)|)`. With $`M(x) = o(x)` the right
+side is at most $`1 + N + \varepsilon K^2 N` for large $`N`, so $`|m(N)| \le 2 / K + \varepsilon K`.
 
-The argument is adapted from `PrimeNumberTheoremAnd/Consequences.lean` (`M_log_identity`,
-`M_isLittleO`, `mu_pnt`, `sum_mobius_floor_tail_isLittleO`, `mu_pnt_alt`) in the
-PrimeNumberTheoremAnd project (https://github.com/TauCetiProject/PrimeNumberTheoremAnd, revision
-`5a91b7a`).
+The argument is adapted from [PrimeNumberTheoremAnd/Consequences.lean][Consequences] (the source's
+logarithmic identity for M, its little-o bound for M, its prime number theorem for the Möbius
+function, its little-o bound for the Möbius floor tail sum, its alternative prime number theorem for
+the Möbius function) in the PrimeNumberTheoremAnd project
+(https://github.com/TauCetiProject/PrimeNumberTheoremAnd, revision
+[5a91b7a][PrimeNumberTheoremAnd-5a91b7a]).
 
 ## Main declarations
 
-* `TauCeti.sum_moebius_mul_log_eq_neg_sum_moebius_mul_psi`:
-  `∑_{n ≤ x} μ(n) log n = -∑_{k ≤ x} μ(k) ψ(x / k)`.
-* `TauCeti.moebiusSum_mul_log_eq`: `M(x) log x = ∑_{k ≤ x} μ(k) (log (x / k) - ψ(x / k))`.
-* `TauCeti.abs_moebiusSum_mul_log_le`: if `|ψ(y) - y| ≤ ε y + C` for `y ≥ 0`, then
-  `|M(x)| log x ≤ ε x log x + (2 + ε + C) x + 1` for `x ≥ 1`.
-* `TauCeti.moebiusSum_isLittleO`: `M(x) = o(x)`.
-* `TauCeti.liouvilleSum_isLittleO`: `L_λ(x) = o(x)`.
-* `TauCeti.mul_abs_moebiusDivSum_le`: `K N |m(N)| ≤ 1 + N + ∑_{1 ≤ j < K} (|M(K N / j)| + |M(N)|)`.
-* `TauCeti.tendsto_moebiusDivSum_atTop_zero`: `m(x) → 0`.
+* {forward}`TauCeti.sum_moebius_mul_log_eq_neg_sum_moebius_mul_psi`:
+  $`\sum_{n \le x} \mu(n) \log n = -\sum_{k \le x} \mu(k) \psi(x / k)`.
+* {forward}`TauCeti.moebiusSum_mul_log_eq`:
+  $`M(x) \log x = \sum_{k \le x} \mu(k) (\log (x / k) - \psi(x / k))`.
+* {forward}`TauCeti.abs_moebiusSum_mul_log_le`: if $`|\psi(y) - y| \le \varepsilon y + C` for
+  $`y \ge 0`, then $`|M(x)| \log x \le \varepsilon x \log x + (2 + \varepsilon + C) x + 1` for
+  $`x \ge 1`.
+* {forward}`TauCeti.moebiusSum_isLittleO`: $`M(x) = o(x)`.
+* {forward}`TauCeti.liouvilleSum_isLittleO`: $`L_\lambda(x) = o(x)`.
+* {forward}`TauCeti.mul_abs_moebiusDivSum_le`:
+  $`K N |m(N)| \le 1 + N + \sum_{1 \le j < K} (|M(K N / j)| + |M(N)|)`.
+* {forward}`TauCeti.tendsto_moebiusDivSum_atTop_zero`: $`m(x) \to 0`.
+
+[Consequences]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/5a91b7acd3a076f242c7b063a8edec7ec9194013/PrimeNumberTheoremAnd/Consequences.lean
+[PrimeNumberTheoremAnd-5a91b7a]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/tree/5a91b7acd3a076f242c7b063a8edec7ec9194013
 -/
 
 public section
@@ -68,15 +80,16 @@ variable {x : ℝ}
 
 /-! ### The Mertens function -/
 
-/-- `|μ(n) (x / n - ⌊x / n⌋)| ≤ 1` for `x ≥ 0`, as the fractional part lies in `[0, 1)`. -/
+/-- $`|\mu(n) (x / n - \lfloor x / n\rfloor)| \le 1` for $`x \ge 0`, as the fractional part lies in
+$`[0, 1)`. -/
 private theorem abs_moebius_mul_sub_natFloor_le (hx : 0 ≤ x) (n : ℕ) :
     |(μ n : ℝ) * (x / n - ⌊x / n⌋₊)| ≤ 1 := by
   refine (ArithmeticFunction.abs_moebius_mul_le n _).trans (abs_le.mpr ⟨?_, ?_⟩)
   · linarith [Nat.floor_le (div_nonneg hx n.cast_nonneg)]
   · linarith [Nat.lt_floor_add_one (x / n)]
 
-/-- `∑_{n ≤ x} μ(n) log n = -∑_{k ≤ x} μ(k) ψ(x / k)`, the sum over `n ≤ x` of
-`μ · log = -(μ * Λ)`. -/
+/-- $`\sum_{n \le x} \mu(n) \log n = -\sum_{k \le x} \mu(k) \psi(x / k)`, the sum over $`n \le x` of
+$`\mu \cdot \log = -(\mu \cdot \Lambda)`. -/
 theorem sum_moebius_mul_log_eq_neg_sum_moebius_mul_psi (x : ℝ) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * Real.log n = -∑ k ∈ Icc 1 ⌊x⌋₊, (μ k : ℝ) * ψ (x / k) := by
   have hsum := congrArg (fun f : ArithmeticFunction ℝ ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, f n)
@@ -89,7 +102,7 @@ theorem sum_moebius_mul_log_eq_neg_sum_moebius_mul_psi (x : ℝ) :
   refine congrArg _ (sum_congr rfl fun k _ ↦ ?_)
   rw [Chebyshev.psi, Nat.floor_div_natCast]
 
-/-- `M(x) log x = ∑_{k ≤ x} μ(k) (log (x / k) - ψ(x / k))`. -/
+/-- $`M(x) \log x = \sum_{k \le x} \mu(k) (\log (x / k) - \psi(x / k))`. -/
 theorem moebiusSum_mul_log_eq (x : ℝ) :
     moebiusSum x * Real.log x =
       ∑ k ∈ Icc 1 ⌊x⌋₊, (μ k : ℝ) * (Real.log (x / k) - ψ (x / k)) := by
@@ -104,7 +117,7 @@ theorem moebiusSum_mul_log_eq (x : ℝ) :
     sum_moebius_mul_log_eq_neg_sum_moebius_mul_psi, moebiusSum_def]
   ring
 
-/-- `|∑_{k ≤ x} μ(k) x / k| ≤ x + 1` for `x ≥ 1`, by Meissel's identity. -/
+/-- $`|\sum_{k \le x} \mu(k) x / k| \le x + 1` for $`x \ge 1`, by Meissel's identity. -/
 private theorem abs_sum_moebius_mul_div_le (hx1 : 1 ≤ x) :
     |∑ k ∈ Icc 1 ⌊x⌋₊, (μ k : ℝ) * (x / k)| ≤ x + 1 := by
   have hx0 : 0 ≤ x := zero_le_one.trans hx1
@@ -116,9 +129,9 @@ private theorem abs_sum_moebius_mul_div_le (hx1 : 1 ≤ x) :
   refine (abs_add_le _ _).trans ?_
   linarith [abs_sum_Icc_one_natFloor_le (abs_moebius_mul_sub_natFloor_le hx0) hx0]
 
-/-- If `|ψ(y) - y| ≤ ε y + C` for every `y ≥ 0`, then
-`|M(x)| log x ≤ ε x log x + (2 + ε + C) x + 1` for every `x ≥ 1`. For `ε > 0` such a `C` exists by
-`Chebyshev.exists_abs_psi_sub_le`. -/
+/-- If $`|\psi(y) - y| \le \varepsilon y + C` for every $`y \ge 0`, then
+$`|M(x)| \log x \le \varepsilon x \log x + (2 + \varepsilon + C) x + 1` for every $`x \ge 1`. For
+$`\varepsilon > 0` such a {lean}`C` exists by {name}`Chebyshev.exists_abs_psi_sub_le`. -/
 theorem abs_moebiusSum_mul_log_le {ε C : ℝ} (hC : ∀ y, 0 ≤ y → |ψ y - y| ≤ ε * y + C)
     (hx1 : 1 ≤ x) :
     |moebiusSum x| * Real.log x ≤ ε * x * Real.log x + (2 + ε + C) * x + 1 := by
@@ -167,8 +180,8 @@ theorem abs_moebiusSum_mul_log_le {ε C : ℝ} (hC : ∀ y, 0 ≤ y → |ψ y - 
   have := abs_sub (∑ k ∈ S, (μ k : ℝ) * Real.log (x / k)) (∑ k ∈ S, (μ k : ℝ) * (x / k))
   linarith
 
-/-- **The Möbius form of the prime number theorem**: the Mertens function satisfies
-`M(x) = o(x)`. -/
+/-- *The Möbius form of the prime number theorem*: the Mertens function satisfies
+$`M(x) = o(x)`. -/
 theorem moebiusSum_isLittleO : moebiusSum =o[atTop] fun x ↦ x := by
   refine isLittleO_iff.mpr fun c hc ↦ ?_
   set ε := c / 2 with hε_def
@@ -187,19 +200,19 @@ theorem moebiusSum_isLittleO : moebiusSum =o[atTop] fun x ↦ x := by
   have hc2 : c * x * Real.log x = 2 * (ε * x * Real.log x) := by rw [hε_def]; ring
   linarith [mul_le_mul_of_nonneg_right hD hx0]
 
-/-- The Liouville summatory function satisfies `L_λ(x) = o(x)`. -/
+/-- The Liouville summatory function satisfies $`L_\lambda(x) = o(x)`. -/
 theorem liouvilleSum_isLittleO : liouvilleSum =o[atTop] fun x ↦ x :=
   liouvilleSum_isLittleO_iff.mpr moebiusSum_isLittleO
 
 /-! ### The logarithmic sum -/
 
-/-- `N ≤ K N / j` for `1 ≤ j < K`. -/
+/-- $`N \le K N / j` for $`1 \le j < K`. -/
 private theorem le_mul_div_of_mem_Ico {N K j : ℕ} (hj : j ∈ Ico 1 K) : N ≤ K * N / j :=
   (Nat.le_div_iff_mul_le (mem_Ico.mp hj).1).mpr
     (by rw [mul_comm]; exact Nat.mul_le_mul_right N (mem_Ico.mp hj).2.le)
 
-/-- For naturals `N` and `K`,
-`K N |m(N)| ≤ 1 + N + ∑_{1 ≤ j < K} (|M(K N / j)| + |M(N)|)`. -/
+/-- For naturals {lean}`N` and {lean}`K`,
+$`K N |m(N)| \le 1 + N + \sum_{1 \le j < K} (|M(K N / j)| + |M(N)|)`. -/
 theorem mul_abs_moebiusDivSum_le (N K : ℕ) :
     K * N * |moebiusDivSum N| ≤
       1 + N + ∑ j ∈ Ico 1 K, (|moebiusSum ↑(K * N / j)| + |moebiusSum N|) := by
@@ -246,7 +259,8 @@ theorem mul_abs_moebiusDivSum_le (N K : ℕ) :
   linarith [abs_sub (1 : ℝ) (∑ j ∈ Ico 1 K, (moebiusSum ↑(K * N / j) - moebiusSum N)),
     abs_one (α := ℝ)]
 
-/-- **The logarithmic form of the prime number theorem**: `m(x) = ∑_{n ≤ x} μ(n) / n → 0`. -/
+/-- *The logarithmic form of the prime number theorem*: $`m(x) = \sum_{n \le x} \mu(n) / n \to 0`.
+-/
 theorem tendsto_moebiusDivSum_atTop_zero : Tendsto moebiusDivSum atTop (𝓝 0) := by
   have hnat : Tendsto (fun N : ℕ ↦ moebiusDivSum N) atTop (𝓝 0) := by
     rw [Metric.tendsto_atTop]

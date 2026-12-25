@@ -8,41 +8,49 @@ module
 public import Mathlib.Order.Interval.Finset.Floor
 public import TauCeti.NumberTheory.CircleMethod.AdditiveCharacter
 import TauCeti.Algebra.Order.Floor.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential sums over the integers of a real interval
 
-For a real phase `f : ℝ → ℝ` and real endpoints `a`, `b`, the *interval exponential sum*
+For a real phase $`f : \mathbb{R} \to \mathbb{R}` and real endpoints $`a`, $`b`, the _interval
+exponential sum_
 
-  `S_f[a, b] = ∑_{n ∈ ℤ, a ≤ n ≤ b} e(f(n))`,  `e(x) = exp(2πix)`,
+  $`S_f[a, b] = \sum_{n \in \mathbb{Z}, a \le n \le b} e(f(n))`,  $`e(x) = \exp(2\pi i x)`,
 
-is `TauCeti.intervalExpSum f a b`, the finite sum of `TauCeti.expTwoPiI (f n)` over
-`Finset.Icc ⌈a⌉ ⌊b⌋`. This is the sum that explicit van der Corput type inequalities bound,
-and through which integer points near a smooth curve are counted. The endpoints are real
-because those arguments shorten the interval by real amounts, and a half-open sum
-`∑_{X < n ≤ X + Y}` is the case `a = ⌊X⌋ + 1`, `b = X + Y`
-(`TauCeti.intervalExpSum_intCast_add_one`).
+is {forward_lean}`TauCeti.intervalExpSum f a b`, the finite sum of
+{forward_lean}`TauCeti.expTwoPiI ((f : ℝ → ℝ) (n : ℤ))` over
+{forward_lean}`Finset.Icc ⌈(a : ℝ)⌉ ⌊(b : ℝ)⌋`. This is the sum that explicit van der Corput type
+inequalities bound, and through which integer points near a smooth curve are counted. The endpoints
+are real because those arguments shorten the interval by real amounts, and a half-open sum
+$`\sum_{X < n \le X + Y}` is the case $`a = \lfloor X\rfloor + 1`, $`b = X + Y`
+({forward}`TauCeti.intervalExpSum_intCast_add_one`).
 
 ## Main results
 
-* `TauCeti.intervalExpSum_eq_zero`: the sum vanishes when `[a, b]` contains no integer, in
-  particular when `b < a` (`TauCeti.intervalExpSum_eq_zero_of_lt`).
-* `TauCeti.intervalExpSum_add_const`, `TauCeti.intervalExpSum_add_of_forall_intCast`,
-  `TauCeti.intervalExpSum_add_intCast_mul`, `TauCeti.intervalExpSum_neg`: adding a real constant
-  to the phase multiplies the sum by `e(c)`, adding a function that is integral at the integers
-  (such as `k x` with `k ∈ ℤ`) changes nothing, and negating the phase conjugates the sum.
-* `TauCeti.intervalExpSum_eq_sum_range`: reindexes `S_f[a, b]` onto `Finset.range` from `⌈a⌉`.
-* `TauCeti.intervalExpSum_add_adjacent`: `S_f[a, c] + S_f[c + 1, b] = S_f[a, b]` for an integer
-  `c` with `a ≤ c + 1` and `c ≤ b`.
-* `TauCeti.norm_intervalExpSum_le_toNat` and `TauCeti.norm_intervalExpSum_le`: the trivial
-  bounds `‖S_f[a, b]‖ ≤ (⌊b⌋ + 1 - ⌈a⌉).toNat` (the number of integers in `[a, b]`) and
-  `‖S_f[a, b]‖ ≤ b - a + 1` for `a ≤ b + 1`, from `TauCeti.card_Icc_ceil_floor_le`: `[a, b]`
-  contains at most `b - a + 1` integers.
+* {forward}`TauCeti.intervalExpSum_eq_zero`: the sum vanishes when $`[a, b]` contains no integer, in
+  particular when $`b < a` ({forward}`TauCeti.intervalExpSum_eq_zero_of_lt`).
+* {forward}`TauCeti.intervalExpSum_add_const`,
+  {forward}`TauCeti.intervalExpSum_add_of_forall_intCast`,
+  {forward}`TauCeti.intervalExpSum_add_intCast_mul`, {forward}`TauCeti.intervalExpSum_neg`: adding a
+  real constant to the phase multiplies the sum by $`e(c)`, adding a function that is integral at
+  the integers (such as $`k x` with $`k \in \mathbb{Z}`) changes nothing, and negating the phase
+  conjugates the sum.
+* {forward}`TauCeti.intervalExpSum_eq_sum_range`: reindexes $`S_f[a, b]` onto {name}`Finset.range`
+  from $`\lceil a\rceil`.
+* {forward}`TauCeti.intervalExpSum_add_adjacent`: $`S_f[a, c] + S_f[c + 1, b] = S_f[a, b]` for an
+  integer $`c` with $`a \le c + 1` and $`c \le b`.
+* {forward}`TauCeti.norm_intervalExpSum_le_toNat` and {forward}`TauCeti.norm_intervalExpSum_le`: the
+  trivial bounds $`\|S_f[a, b]\| \le` {forward_lean}`(⌊(b : ℝ)⌋ + 1 - ⌈(a : ℝ)⌉).toNat` (the number
+  of integers in $`[a, b]`) and $`\|S_f[a, b]\| \le b - a + 1` for $`a \le b + 1`, from
+  {name}`TauCeti.card_Icc_ceil_floor_le`: $`[a, b]` contains at most $`b - a + 1` integers.
 
 ## References
 
-* J. Arias de Reyna, *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094
-  (2024), Lemma 6 and Theorem 7, which estimate the sums `∑_{X < n ≤ X + Y} e(f(n))`.
+* J. Arias de Reyna, _Explicit van der Corput's d-th derivative estimate_, arXiv:2407.02094
+  (2024), Lemma 6 and Theorem 7, which estimate the sums $`\sum_{X < n \le X + Y} e(f(n))`.
 -/
 
 public section
@@ -53,9 +61,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The exponential sum `S_f[a, b] = ∑_{n ∈ ℤ, a ≤ n ≤ b} e(f(n))` of a real phase `f` over the
-integers of the real interval `[a, b]`, with `e(x) = exp(2πix)` (`TauCeti.expTwoPiI`). It is `0`
-when `[a, b]` contains no integer. -/
+/-- The exponential sum $`S_f[a, b] = \sum_{n \in \mathbb{Z}, a \le n \le b} e(f(n))` of a real
+phase {lean}`f` over the integers of the real interval $`[a, b]`, with $`e(x) = \exp(2\pi i x)`
+({name}`TauCeti.expTwoPiI`). It is $`0` when $`[a, b]` contains no integer. -/
 def intervalExpSum (f : ℝ → ℝ) (a b : ℝ) : ℂ :=
   ∑ n ∈ Icc ⌈a⌉ ⌊b⌋, expTwoPiI (f n)
 
@@ -64,36 +72,36 @@ variable {f g : ℝ → ℝ} {a b : ℝ}
 theorem intervalExpSum_def (f : ℝ → ℝ) (a b : ℝ) :
     intervalExpSum f a b = ∑ n ∈ Icc ⌈a⌉ ⌊b⌋, expTwoPiI (f n) := (rfl)
 
-/-- At integer endpoints the sum runs over `Finset.Icc m k`. -/
+/-- At integer endpoints the sum runs over {lean}`Finset.Icc m k`. -/
 @[simp]
 theorem intervalExpSum_intCast (f : ℝ → ℝ) (m k : ℤ) :
     intervalExpSum f m k = ∑ n ∈ Icc m k, expTwoPiI (f n) := by
   simp [intervalExpSum_def]
 
-/-- The sum only depends on the integer endpoints `⌈a⌉` and `⌊b⌋`. -/
+/-- The sum only depends on the integer endpoints $`\lceil a\rceil` and $`\lfloor b\rfloor`. -/
 theorem intervalExpSum_ceil_floor (f : ℝ → ℝ) (a b : ℝ) :
     intervalExpSum f ⌈a⌉ ⌊b⌋ = intervalExpSum f a b := by
   rw [intervalExpSum_intCast, intervalExpSum_def]
 
 /-! ### Empty intervals -/
 
-/-- If `[a, b]` contains no integer, the sum is `0`. -/
+/-- If $`[a, b]` contains no integer, the sum is $`0`. -/
 theorem intervalExpSum_eq_zero (h : ∀ n : ℤ, (n : ℝ) ∉ Set.Icc a b) :
     intervalExpSum f a b = 0 :=
   sum_eq_zero fun n hn ↦ (h n (Int.cast_mem_Icc_iff.2 hn)).elim
 
-/-- An exponential sum over a reversed interval is `0`. -/
+/-- An exponential sum over a reversed interval is $`0`. -/
 theorem intervalExpSum_eq_zero_of_lt (h : b < a) : intervalExpSum f a b = 0 :=
   intervalExpSum_eq_zero fun _ hn ↦ (h.trans_le hn.1).not_ge hn.2
 
 /-! ### Changing the phase -/
 
-/-- Two phases agreeing at the integers of `[a, b]` have the same exponential sum there. -/
+/-- Two phases agreeing at the integers of $`[a, b]` have the same exponential sum there. -/
 theorem intervalExpSum_congr (h : ∀ n : ℤ, (n : ℝ) ∈ Set.Icc a b → f n = g n) :
     intervalExpSum f a b = intervalExpSum g a b :=
   sum_congr rfl fun n hn ↦ by rw [h n (Int.cast_mem_Icc_iff.2 hn)]
 
-/-- Adding a real constant `c` to the phase multiplies the sum by the unit `e(c)`. -/
+/-- Adding a real constant {lean}`c` to the phase multiplies the sum by the unit $`e(c)`. -/
 theorem intervalExpSum_add_const (f : ℝ → ℝ) (c a b : ℝ) :
     intervalExpSum (fun x ↦ f x + c) a b = expTwoPiI c * intervalExpSum f a b := by
   simp_rw [intervalExpSum_def, expTwoPiI_add, mul_sum, mul_comm]
@@ -103,7 +111,7 @@ theorem norm_intervalExpSum_add_const (f : ℝ → ℝ) (c a b : ℝ) :
     ‖intervalExpSum (fun x ↦ f x + c) a b‖ = ‖intervalExpSum f a b‖ := by
   rw [intervalExpSum_add_const, norm_mul, norm_expTwoPiI, one_mul]
 
-/-- Adding to the phase a function `g` that takes integer values at the integers of `[a, b]`
+/-- Adding to the phase a function {lean}`g` that takes integer values at the integers of $`[a, b]`
 does not change the sum. -/
 theorem intervalExpSum_add_of_forall_intCast
     (hg : ∀ n : ℤ, (n : ℝ) ∈ Set.Icc a b → ∃ m : ℤ, g n = m) :
@@ -112,8 +120,8 @@ theorem intervalExpSum_add_of_forall_intCast
     obtain ⟨m, hm⟩ := hg n (Int.cast_mem_Icc_iff.2 hn)
     simp only [hm, expTwoPiI_add_intCast]
 
-/-- Adding an integer multiple `k x` of the identity to the phase does not change the sum: the
-exponential sum only sees the phase modulo `1` at the integers. -/
+/-- Adding an integer multiple $`k x` of the identity to the phase does not change the sum: the
+exponential sum only sees the phase modulo $`1` at the integers. -/
 @[simp]
 theorem intervalExpSum_add_intCast_mul (f : ℝ → ℝ) (k : ℤ) (a b : ℝ) :
     intervalExpSum (fun x ↦ f x + k * x) a b = intervalExpSum f a b :=
@@ -129,20 +137,21 @@ theorem norm_intervalExpSum_neg (f : ℝ → ℝ) (a b : ℝ) :
     ‖intervalExpSum (-f) a b‖ = ‖intervalExpSum f a b‖ := by
   rw [intervalExpSum_neg, Complex.norm_conj]
 
-/-- Composing the phase with a translation by an integer `m` translates the interval by `m`. -/
+/-- Composing the phase with a translation by an integer {lean}`m` translates the interval by
+{lean}`m`. -/
 theorem intervalExpSum_comp_add_intCast (f : ℝ → ℝ) (m : ℤ) (a b : ℝ) :
     intervalExpSum (fun x ↦ f (x + m)) a b = intervalExpSum f (a + m) (b + m) := by
   rw [intervalExpSum_def, intervalExpSum_def, Int.ceil_add_intCast, Int.floor_add_intCast,
     ← map_add_right_Icc, sum_map]
   simp
 
-/-- The sum of a constant phase `c` is `e(c)` times the number of integers in `[a, b]`. -/
+/-- The sum of a constant phase {lean}`c` is $`e(c)` times the number of integers in $`[a, b]`. -/
 theorem intervalExpSum_const (c a b : ℝ) :
     intervalExpSum (fun _ ↦ c) a b = (⌊b⌋ + 1 - ⌈a⌉).toNat * expTwoPiI c := by
   rw [intervalExpSum_def, sum_const, Int.card_Icc, nsmul_eq_mul]
 
-/-- Reindexing `S_f[a, b]` onto `Finset.range`: `intervalExpSum f a b` is the sum of
-`e(f(⌈a⌉ + r))` for `0 ≤ r < (⌊b⌋ + 1 - ⌈a⌉).toNat`. -/
+/-- Reindexing $`S_f[a, b]` onto {name}`Finset.range`: {lean}`intervalExpSum f a b` is the sum of
+$`e(f(\lceil a\rceil + r))` for $`0 \le r <` {lean}`(⌊b⌋ + 1 - ⌈a⌉).toNat`. -/
 theorem intervalExpSum_eq_sum_range (f : ℝ → ℝ) (a b : ℝ) :
     intervalExpSum f a b =
       ∑ r ∈ range (⌊b⌋ + 1 - ⌈a⌉).toNat, expTwoPiI (f (⌈a⌉ + r : ℤ)) := by
@@ -151,9 +160,9 @@ theorem intervalExpSum_eq_sum_range (f : ℝ → ℝ) (a b : ℝ) :
 
 /-! ### Splitting the interval -/
 
-/-- **Additivity in the interval.** For an integer `c` with `a ≤ c + 1` and `c ≤ b`,
-`S_f[a, c] + S_f[c + 1, b] = S_f[a, b]`. In particular this holds for every integer
-`a ≤ c < b`. -/
+/-- *Additivity in the interval.* For an integer {lean}`c` with $`a \le c + 1` and $`c \le b`,
+$`S_f[a, c] + S_f[c + 1, b] = S_f[a, b]`. In particular this holds for every integer
+$`a \le c < b`. -/
 theorem intervalExpSum_add_adjacent (f : ℝ → ℝ) {c : ℤ} (hac : a ≤ c + 1) (hcb : c ≤ b) :
     intervalExpSum f a c + intervalExpSum f (c + 1) b = intervalExpSum f a b := by
   have h₁ : ⌈a⌉ ≤ c + 1 := Int.ceil_le.2 (by exact_mod_cast hac)
@@ -164,24 +173,24 @@ theorem intervalExpSum_add_adjacent (f : ℝ → ℝ) {c : ℤ} (hac : a ≤ c +
     ← Ico_add_one_right_eq_Icc]
   rw [← sum_union (Ico_disjoint_Ico_consecutive _ _ _), Ico_union_Ico_eq_Ico h₁ h₂]
 
-/-- **Half-open intervals.** For an integer `m`, `S_f[m + 1, b]` is the sum of `e(f(n))` over
-the integers `m < n ≤ b`, which are the elements of `Finset.Ioc m ⌊b⌋`. With `m = ⌊X⌋` these
-are the integers `X < n ≤ b` (`Int.floor_lt`), so for `b = X + Y` this is
-`∑_{X < n ≤ X + Y} e(f(n))`. -/
+/-- *Half-open intervals.* For an integer {lean}`m`, $`S_f[m + 1, b]` is the sum of $`e(f(n))` over
+the integers $`m < n \le b`, which are the elements of {lean}`Finset.Ioc m ⌊b⌋`. With
+$`m = \lfloor X\rfloor` these are the integers $`X < n \le b` ({name}`Int.floor_lt`), so for
+$`b = X + Y` this is $`\sum_{X < n \le X + Y} e(f(n))`. -/
 theorem intervalExpSum_intCast_add_one (f : ℝ → ℝ) (m : ℤ) (b : ℝ) :
     intervalExpSum f (m + 1) b = ∑ n ∈ Ioc m ⌊b⌋, expTwoPiI (f n) := by
   rw [intervalExpSum_def, Int.ceil_add_one, Int.ceil_intCast, Icc_add_one_left_eq_Ioc]
 
 /-! ### Trivial bounds -/
 
-/-- The trivial bound: `‖S_f[a, b]‖` is at most the number `⌊b⌋ + 1 - ⌈a⌉` (or `0`) of integers
-in `[a, b]`. -/
+/-- The trivial bound: $`\|S_f[a, b]\|` is at most the number
+$`\lfloor b\rfloor + 1 - \lceil a\rceil` (or $`0`) of integers in $`[a, b]`. -/
 theorem norm_intervalExpSum_le_toNat (f : ℝ → ℝ) (a b : ℝ) :
     ‖intervalExpSum f a b‖ ≤ (⌊b⌋ + 1 - ⌈a⌉).toNat := by
   rw [intervalExpSum_def, ← Int.card_Icc]
   exact (norm_sum_le _ _).trans (by simp)
 
-/-- The trivial bound `‖S_f[a, b]‖ ≤ b - a + 1`, for `a ≤ b + 1`. -/
+/-- The trivial bound $`\|S_f[a, b]\| \le b - a + 1`, for $`a \le b + 1`. -/
 theorem norm_intervalExpSum_le (f : ℝ → ℝ) (hab : a ≤ b + 1) :
     ‖intervalExpSum f a b‖ ≤ b - a + 1 := by
   refine (norm_intervalExpSum_le_toNat f a b).trans ?_

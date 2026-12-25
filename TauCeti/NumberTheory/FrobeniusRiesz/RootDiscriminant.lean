@@ -13,24 +13,30 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.RootDiscr
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 import TauCeti.NumberTheory.NumberField.Discriminant.Compositum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root discriminant bound inside a cyclotomic-times-auxiliary compositum
 
-Let `F`, `Q`, `D` be intermediate fields of a number field `L / ℚ`, where `F` is the cyclotomic
-field of even level `N`, `Q` is Galois over `ℚ`, `|disc Q| = q`, `|disc D| = d`, `q` is coprime
-to `d` and `N` is coprime to `q * d`. Then every intermediate field `E ≤ F ⊔ (Q ⊔ D)` has root
-discriminant at most `(N / 2) * √(q * d)`.
+Let $`F`, $`Q`, $`D` be intermediate fields of a number field $`L / \mathbb{Q}`, where $`F` is the
+cyclotomic field of even level $`N`, $`Q` is Galois over $`\mathbb{Q}`,
+$`|\operatorname{disc} Q| = q`, $`|\operatorname{disc} D| = d`, $`q` is coprime to $`d` and $`N` is
+coprime to $`q \cdot d`. Then every intermediate field $`E \le F \sqcup (Q \sqcup D)` has root
+discriminant at most $`(N / 2) \cdot \sqrt{q \cdot d}`.
 
-The proof bounds `rd_E` by the root discriminant of `F ⊔ (Q ⊔ D)`, which is multiplicative over
-the two coprime pieces. The cyclotomic factor is at most `N / 2` because `N` is even, and the
-root discriminants of `Q` and `D` are at most `√q` and `√d`.
+The proof bounds $`rd_E` by the root discriminant of $`F \sqcup (Q \sqcup D)`, which is
+multiplicative over the two coprime pieces. The cyclotomic factor is at most $`N / 2` because $`N`
+is even, and the root discriminants of $`Q` and $`D` are at most $`\sqrt{q}` and $`\sqrt{d}`.
 
-The motivating use is the root discriminant condition in Levent Alpöge's `SizeQD` for the cyclic
-hosts of his formal proof of the Riemann hypothesis for Dirichlet L-functions, where `Q` and `D`
-are the two auxiliary quadratic fields of discriminants `-q` and `-d`. For the two-prime dyadic
-host over a base field of finite conductor `f`, if `q`, `d`, and `lcm(2^(n+2), f)` are pairwise
-coprime, this gives `rd_E ≤ lcm(2^(n+2), f) / 2 * √(q * d)` (`rootDiscr_dyadicHost_le`): the
+The motivating use is the root discriminant condition in Levent Alpöge's SizeQD for the cyclic hosts
+of his formal proof of the Riemann hypothesis for Dirichlet L-functions, where $`Q` and $`D` are the
+two auxiliary quadratic fields of discriminants $`-q` and $`-d`. For the two-prime dyadic host over
+a base field of finite conductor $`f`, if $`q`, $`d`, and $`\operatorname{lcm}(2^{n+2}, f)` are
+pairwise coprime, this gives
+$`\operatorname{rd}_E \le \operatorname{lcm}(2^{n+2}, f) / 2 \cdot \sqrt{q \cdot d}`
+({forward (full := TauCeti.FrobeniusRiesz.rootDiscr_dyadicHost_le)}`rootDiscr_dyadicHost_le`): the
 auxiliary primes enter only at their square roots, rather than with their full product as in an
 estimate using the ambient cyclotomic field.
 -/
@@ -41,9 +47,11 @@ open NumberField TauCeti.ClassFieldTheory
 
 namespace TauCeti.FrobeniusRiesz
 
-/-- Let `F` be the cyclotomic field of even level `N` and `Q`, `D` intermediate fields of `L / ℚ`
-with `Q` Galois, `|disc Q| = q`, `|disc D| = d`, `q` coprime to `d` and `N` coprime to `q * d`.
-Then every `E ≤ F ⊔ (Q ⊔ D)` has root discriminant at most `(N / 2) * √(q * d)`. -/
+/-- Let {lean}`F` be the cyclotomic field of even level {lean}`N` and {lean}`Q`, {lean}`D`
+intermediate fields of $`L / \mathbb{Q}` with {lean}`Q` Galois, $`|\operatorname{disc} Q| = q`,
+$`|\operatorname{disc} D| = d`, {lean}`q` coprime to {lean}`d` and {lean}`N` coprime to
+$`q \cdot d`. Then every $`E \le F \sqcup (Q \sqcup D)` has root discriminant at most
+$`(N / 2) \cdot \sqrt{q \cdot d}`. -/
 theorem rootDiscr_le_half_mul_sqrt_of_le_sup {L : Type*} [Field L] [NumberField L]
     {E F Q D : IntermediateField ℚ L} {N q d : ℕ} [NeZero N]
     [IsCyclotomicExtension {N} ℚ F] [IsGalois ℚ Q] (hN : Even N)
@@ -74,9 +82,9 @@ theorem rootDiscr_le_half_mul_sqrt_of_le_sup {L : Type*} [Field L] [NumberField 
     _ ≤ _ := mul_le_mul (IsCyclotomicExtension.Rat.rootDiscr_le_half_of_even N F hN)
       hupper (by positivity [NumberField.one_le_rootDiscr (↥(Q ⊔ D))]) (by positivity)
 
-/-- Let `f` be the finite conductor of the base field. If `q` and `d` are coprime and
-`lcm(2^(n+2), f)` is coprime to `q * d`, the root discriminant of the two-prime dyadic host is at
-most `lcm(2^(n+2), f) / 2 * √(q * d)`. -/
+/-- Let $`f` be the finite conductor of the base field. If {lean}`q` and {lean}`d` are coprime and
+$`\operatorname{lcm}(2^{n+2}, f)` is coprime to $`q \cdot d`, the root discriminant of the two-prime
+dyadic host is at most $`\operatorname{lcm}(2^{n+2}, f) / 2 \cdot \sqrt{q \cdot d}`. -/
 theorem rootDiscr_dyadicHost_le {N n q d : ℕ} [NeZero N] {L : Type} [Field L] [NumberField L]
     [IsCyclotomicExtension {N} ℚ L] (M : IntermediateField ℚ L)
     (h₂ : 2 ^ (n + 2) ∣ N) (hQ : ∀ p : ({q, d} : Finset ℕ), (p : ℕ) ∣ N)

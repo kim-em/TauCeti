@@ -8,55 +8,68 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FiniteLocal
 public import TauCeti.NumberTheory.GaloisRepresentation.FromU1
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characters that come from `U(1)` at a finite place
+# Characters that come from $`U(1)` at a finite place
 
-Let `E` be a CM field, `v` a finite place of `E` with completion `E_v`, and
-`ι_v : E_vˣ → 𝔸_{E,f}^×` the embedding of `E_vˣ` as the finite ideles concentrated at `v`. An
-embedding `τ` of separable closures `Eˢ → E_vˢ` gives a map `G_{E_v} → G_E`
-(`TauCeti.absoluteGaloisGroupMap τ`, read on Mathlib's absolute Galois groups through
-`TauCeti.absoluteGaloisGroupRestrictEquiv`). Its image is the decomposition group `D_A` of the
-place `A` of `E^alg` above `v` cut out by `τ`, and the image of the inertia subgroup of `G_{E_v}`
-is the inertia group `I_A`; these identifications are not formalized here (see the implementation
-notes), and the results below are stated for the images. The idele `ι_v(x) / star ι_v(x)` is
-supported at `v` and `conj v`, so a character `χ : G_E → C` that comes from `U(1)` for `S`, `I`
-(`TauCeti.GaloisRep.IsFromU1`) is trivial on the Artin symbol of `ι_v(x)` in two cases: when
-`v ∈ S ∪ conj S`, and when `x` is a unit and `v` lies outside `I ∪ conj I`. As the global Artin
-symbol of `ι_v(x)` is the image of the local one, this gives:
+Let $`E` be a CM field, $`v` a finite place of $`E` with completion $`E_v`, and
+$`\iota_v : E_v^\times \to \mathbb{A}_{E,f}^\times` the embedding of $`E_v^x` as the finite ideles
+concentrated at $`v`. An embedding $`\tau` of separable closures $`E^s \to E_v^s` gives a map
+$`G_{E_v} \to G_E` ({name}`TauCeti.absoluteGaloisGroupMap` applied to $`\tau`, read on Mathlib's
+absolute Galois groups through {name}`TauCeti.absoluteGaloisGroupRestrictEquiv`). Its image is
+the decomposition group $`D_A` of the place $`A` of $`E^{alg}` above $`v` cut out by $`\tau`, and
+the image of the inertia subgroup of $`G_{E_v}` is the inertia group $`I_A`; these identifications
+are not formalized here (see the implementation notes), and the results below are stated for the
+images. The idele
+$`\iota_v(x) / \operatorname{star}(\iota_v(x))` is supported at $`v` and $`\operatorname{conj}(v)`,
+so a character $`\chi : G_E \to C` that comes from $`U(1)` for $`S`, $`I`
+({name}`TauCeti.GaloisRep.IsFromU1`) is trivial on the Artin symbol of $`\iota_v(x)` in two cases:
+when $`v \in S \cup \operatorname{conj}(S)`, and when $`x` is a unit and $`v` lies outside
+$`I \cup \operatorname{conj}(I)`. As the global Artin symbol of $`\iota_v(x)` is the image of the
+local one, this gives:
 
-* `χ` is trivial on the image of `G_{E_v}` when `v ∈ S ∪ conj S`. Here `χ` is locally constant
-  and the local Artin symbols are dense in `G_{E_v}^ab`, so every fibre of `χ` on the image meets
-  them.
-* `χ` is trivial on the image of the inertia subgroup of `G_{E_v}` when `v ∉ I ∪ conj I`, since
-  the elements of inertia represent the Artin symbols of units.
+* $`\chi` is trivial on the image of $`G_{E_v}` when $`v \in S \cup \operatorname{conj}(S)`. Here
+  $`\chi` is locally constant and the local Artin symbols are dense in $`G_{E_v}^{ab}`, so every
+  fibre of $`\chi` on the image meets them.
+* $`\chi` is trivial on the image of the inertia subgroup of $`G_{E_v}` when
+  $`v \notin I \cup \operatorname{conj}(I)`, since the elements of inertia represent the Artin
+  symbols of units.
 
 ## Main results
 
-* `TauCeti.GaloisRep.IsFromU1.apply_absoluteGaloisGroupMap_eq_one`: for `v ∈ S ∪ conj S`, `χ` is
-  trivial on the image of `G_{E_v}` in `G_E`.
-* `TauCeti.GaloisRep.IsFromU1.apply_absoluteGaloisGroupMap_eq_one_of_mem_inertiaSubgroup`: for
-  `v ∉ I ∪ conj I`, `χ` is trivial on the image of the inertia subgroup of `G_{E_v}`.
+* {forward}`TauCeti.GaloisRep.IsFromU1.apply_absoluteGaloisGroupMap_eq_one`: for
+  $`v \in S \cup \operatorname{conj}(S)`, $`\chi` is trivial on the image of $`G_{E_v}` in $`G_E`.
+* {forward}`TauCeti.GaloisRep.IsFromU1.apply_absoluteGaloisGroupMap_eq_one_of_mem_inertiaSubgroup`:
+  for $`v \notin I \cup \operatorname{conj}(I)`, $`\chi` is trivial on the image of the inertia
+  subgroup of $`G_{E_v}`.
 
 ## Implementation notes
 
-The decomposition and inertia groups are stated as the images in `G_E` of `G_{E_v}` and of its
-inertia subgroup `TauCeti.inertiaSubgroup E_v`, for an arbitrary embedding `τ`: the different `τ`
-give the conjugate decomposition groups at the places above `v`. Identifying these images with
-the decomposition and inertia groups of the valuation subrings of `E^alg` above `v` (as in
-`TauCeti.GaloisRep.inertiaAbove`) is a separate comparison, not made here.
+The decomposition and inertia groups are stated as the images in $`G_E` of $`G_{E_v}` and of its
+inertia subgroup {name}`TauCeti.inertiaSubgroup` of $`E_v`, for an arbitrary embedding $`\tau`: the
+different $`\tau` give the conjugate decomposition groups at the places above $`v`. Identifying
+these images with the decomposition and inertia groups of the valuation subrings of $`E^{alg}` above
+$`v` (as in
+{name (scope := "TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Inertia.Above")}`TauCeti.GaloisRep.inertiaAbove`)
+is a separate comparison, not made here.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §5.
 
 ## Provenance
 
-The two statements follow `New.IsFromU1.eq_one_of_mem_decompGroup` and
-`New.IsFromU1.eq_one_of_mem_inertiaAbove` in `grh/src/Lib/ClassField/Global/CMSplittingCharacters`
-of grh-lean (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC). They are
-restated for Tau Ceti's `absoluteGaloisGroupMap` and local inertia subgroups; the proofs are new.
+The two statements follow the source's lemma on decomposition groups and the source's lemma on
+inertia groups in the source's file on CM splitting characters of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). They are restated for Tau Ceti's {name}`TauCeti.absoluteGaloisGroupMap` and local inertia
+subgroups; the proofs are new.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -73,9 +86,10 @@ open FiniteAdeleRing
 variable {C : Type*} [CommMonoid C] {S I : Set (HeightOneSpectrum (𝓞 E))}
   {χ : Field.absoluteGaloisGroup E →* C} {v : HeightOneSpectrum (𝓞 E)}
 
-/-- A character that comes from `U(1)` is trivial on the image in `G_E` of a representative
-`σ ∈ G_{E_v}` of the geometric local Artin symbol of `x ∈ E_vˣ`, when `ι_v(x) / star ι_v(x)` is a
-unit off `S ∪ conj S` and `≡ 1` at the places of `I` off `S ∪ conj S`. -/
+/-- A character that comes from $`U(1)` is trivial on the image in $`G_E` of a representative
+$`\sigma \in G_{E_v}` of the geometric local Artin symbol of $`x \in E_v^x`, when
+$`\iota_v(x) / \operatorname{star}(\iota_v(x))` is a unit off $`S \cup \operatorname{conj}(S)` and
+$`\equiv 1` at the places of {lean}`I` off $`S \cup \operatorname{conj}(S)`. -/
 theorem apply_absoluteGaloisGroupMap_eq_one_of_mk_eq_geometricArtinMap (h : IsFromU1 S I χ)
     (τ : SeparableClosure E →ₐ[E] SeparableClosure (v.adicCompletion E))
     {x : (v.adicCompletion E)ˣ}
@@ -93,9 +107,10 @@ theorem apply_absoluteGaloisGroupMap_eq_one_of_mk_eq_geometricArtinMap (h : IsFr
     (ClassFieldTheory.finiteIdeleArtinMap_unitsOfAdicCompletion_eq_of_mk_eq_geometricArtinMap
       v τ hσ).symm
 
-/-- **A character that comes from `U(1)` is trivial on the decomposition groups above `S`.** For
-`v ∈ S ∪ conj S` and an embedding `τ` of separable closures `Eˢ → E_vˢ`, a character `χ` that
-comes from `U(1)` for `S`, `I` is trivial on the image of `G_{E_v}` in `G_E`. -/
+/-- *A character that comes from $`U(1)` is trivial on the decomposition groups above {lean}`S`.*
+For $`v \in S \cup \operatorname{conj}(S)` and an embedding {lean}`τ` of separable closures
+$`E^s \to E_v^s`, a character {lean}`χ` that comes from $`U(1)` for {lean}`S`, {lean}`I` is trivial
+on the image of $`G_{E_v}` in $`G_E`. -/
 theorem apply_absoluteGaloisGroupMap_eq_one (h : IsFromU1 S I χ)
     (hv : v ∈ S ∪ HeightOneSpectrum.conjPlace ⁻¹' S)
     (τ : SeparableClosure E →ₐ[E] SeparableClosure (v.adicCompletion E))
@@ -125,10 +140,11 @@ theorem apply_absoluteGaloisGroupMap_eq_one (h : IsFromU1 S I χ)
   rw [unitsProj_unitsOfAdicCompletion_div_star_of_ne hw'.1 hw'.2]
   exact one_mem _
 
-/-- **A character that comes from `U(1)` is trivial on inertia outside `I ∪ conj I`.** For a place
-`v` outside `I ∪ conj I` and an embedding `τ` of separable closures `Eˢ → E_vˢ`, a character `χ`
-that comes from `U(1)` for `S`, `I` is trivial on the image in `G_E` of the inertia subgroup of
-`G_{E_v}`. -/
+/-- *A character that comes from $`U(1)` is trivial on inertia outside
+$`I \cup \operatorname{conj}(I)`.* For a place {lean}`v` outside $`I \cup \operatorname{conj}(I)`
+and an embedding {lean}`τ` of separable closures $`E^s \to E_v^s`, a character {lean}`χ` that comes
+from $`U(1)` for {lean}`S`, {lean}`I` is trivial on the image in $`G_E` of the inertia subgroup of
+$`G_{E_v}`. -/
 theorem apply_absoluteGaloisGroupMap_eq_one_of_mem_inertiaSubgroup (h : IsFromU1 S I χ)
     (hv : v ∉ I ∪ HeightOneSpectrum.conjPlace ⁻¹' I)
     (τ : SeparableClosure E →ₐ[E] SeparableClosure (v.adicCompletion E))

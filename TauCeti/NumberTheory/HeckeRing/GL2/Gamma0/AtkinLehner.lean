@@ -16,96 +16,110 @@ import TauCeti.NumberTheory.HeckeRing.GL2.AntiInvolution
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int
 import TauCeti.Data.ZMod.Units
 import Mathlib.Data.Nat.Prime.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Atkin-Lehner anti-involution of the `Γ₀(N)` Hecke pair
+# The Atkin-Lehner anti-involution of the $`\Gamma_0(N)` Hecke pair
 
-Conjugating the transpose by `w = diag(1, N)`,
+Conjugating the transpose by $`w = \operatorname{diag}(1, N)`,
 ```
 ι(g) = w · gᵀ · w⁻¹,
 ```
-is an anti-automorphism of `GL₂(ℚ)` preserving both the image of `Γ₀(N)` and the submonoid
-`Δ₀(N)`, so it restricts to a `HeckeAntiInvolution` of the `Γ₀(N)` Hecke datum.
+is an anti-automorphism of $`\operatorname{GL}_2(\mathbb{Q})` preserving both the image of
+$`\Gamma_0(N)` and the submonoid $`\Delta_0(N)`, so it restricts to a {name}`HeckeAntiInvolution` of
+the $`\Gamma_0(N)` Hecke datum.
 
 At level one the transpose alone already does this — that is
-`HeckeRing.GLn.transposeAntiInvolution`, and it is why the `GL_n` Hecke ring is commutative.
-It does **not** survive the congruence condition: transposition carries `Γ₀(N)` to `Γ⁰(N)`,
-swapping which off-diagonal entry is divisible by `N`. Conjugating by `w` swaps it back, which
-is exactly what the Atkin-Lehner twist buys.
+{name}`HeckeRing.GLn.transposeAntiInvolution`, and it is why the $`\operatorname{GL}_n` Hecke ring
+is commutative. It does *not* survive the congruence condition: transposition carries $`\Gamma_0(N)`
+to $`\Gamma^0(N)`, swapping which off-diagonal entry is divisible by $`N`. Conjugating by $`w` swaps
+it back, which is exactly what the Atkin-Lehner twist buys.
 
-On entries the map is `(a, b; N c, e) ↦ (a, c; N b, e)`: the lower-left entry stays divisible
-by `N`, the determinant is unchanged, and — the point of the construction — the upper-left
-entry is untouched, so the coprimality condition cutting out `Δ₀(N)` transfers with no work.
-Integrality of the new upper-right entry is precisely the hypothesis `N ∣ A 1 0`.
+On entries the map is $`(a, b; N c, e) \mapsto (a, c; N b, e)`: the lower-left entry stays divisible
+by $`N`, the determinant is unchanged, and — the point of the construction — the upper-left
+entry is untouched, so the coprimality condition cutting out $`\Delta_0(N)` transfers with no work.
+Integrality of the new upper-right entry is precisely the hypothesis $`N \mid A 1 0`.
 
-Beyond the anti-involution itself, this file proves that `ι` preserves determinants and fixes
-the double coset of any `x ∈ Δ₀(N)` whose determinant is coprime to the level. This is the
-good-prime case of the hypothesis `HeckeCosetModule.mul_comm_of_antiInvolution` takes for
-commutativity of `R(Γ₀(N), Δ₀(N))` (Shimura, Proposition 3.8).
+Beyond the anti-involution itself, this file proves that $`\iota` preserves determinants and fixes
+the double coset of any $`x \in \Delta_0(N)` whose determinant is coprime to the level. This is the
+good-prime case of the hypothesis {name}`HeckeCosetModule.mul_comm_of_antiInvolution` takes for
+commutativity of $`R(\Gamma_0(N), \Delta_0(N))` (Shimura, Proposition 3.8).
 
-An arbitrary determinant is then settled here, by a single argument that needs no case analysis:
-a primitive witness of determinant `m` and its entry swap, which is primitive of the same
-determinant, both lie in the double coset of `diag(1, m)`
-(`mem_doubleCoset_natDiagGL_of_primitive`).
-Passing from a primitive witness to a general one only costs a central scalar, which the bar
-fixes. Running those two steps on an arbitrary `x ∈ Δ₀(N)` — divide an integral witness by the
-gcd of its entries, then put the scalar back — leaves no double coset unfixed, so Shimura's
-Proposition 3.8 applies: for nonzero level `N`, `R(Γ₀(N), Δ₀(N))` is commutative over any
+An arbitrary determinant is then settled here, by a single argument that needs no case analysis: a
+primitive witness of determinant $`m` and its entry swap, which is primitive of the same
+determinant, both lie in the double coset of $`\operatorname{diag}(1, m)`
+({name (full := HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_primitive)}`mem_doubleCoset_natDiagGL_of_primitive`).
+Passing from a primitive witness to a general one only costs a central scalar, which the bar fixes.
+Running those two steps on an arbitrary $`x \in \Delta_0(N)` — divide an integral witness by the gcd
+of its entries, then put the scalar back — leaves no double coset unfixed, so Shimura's Proposition
+3.8 applies: for nonzero level $`N`, $`R(\Gamma_0(N), \Delta_0(N))` is commutative over any
 commutative semiring.
 
 ## Main definitions
 
-* `HeckeRing.GL2.atkinLehnerAntiInvolution`: the anti-involution of the `Γ₀(N)` Hecke pair.
-* `HeckeRing.GL2.atkinLehnerAutomorphism`: the automorphism `g ↦ ι(g⁻¹)` of the ambient group.
-* `HeckeRing.GL2.commSemiringHeckeRingGamma0`: for nonzero level `N`, the resulting
-  commutative-semiring structure on the Hecke ring `R(Γ₀(N), Δ₀(N))`.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution`: the anti-involution of the $`\Gamma_0(N)`
+  Hecke pair.
+* {forward}`HeckeRing.GL2.atkinLehnerAutomorphism`: the automorphism $`g \mapsto \iota(g^{-1})` of
+  the ambient group.
+* {forward}`HeckeRing.GL2.commSemiringHeckeRingGamma0`: for nonzero level $`N`, the resulting
+  commutative-semiring structure on the Hecke ring $`R(\Gamma_0(N), \Delta_0(N))`.
 
 ## Main results
 
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar`: how it acts, `g ↦ w · gᵀ · w⁻¹`. The bundle
-  itself is opaque, so this is the elimination rule a consumer works with.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_val`: its entrywise action on a `Δ₀(N)` witness.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_det`: it preserves the determinant.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_coprimeDet`: it fixes the
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar`: how it acts,
+  $`g \mapsto w \cdot g^T \cdot w^{-1}`. The bundle itself is opaque, so this is the elimination
+  rule a consumer works with.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_val`: its entrywise action on a
+  $`\Delta_0(N)` witness.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_det`: it preserves the determinant.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_coprimeDet`: it fixes the
   double coset when the determinant is coprime to the level.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_natDiagGL_const`: it fixes the scalars.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_smul`: the criterion survives
-  scaling, the scalar's positivity and coprimality to the level being automatic.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_primitive`: it fixes the
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_natDiagGL_const`: it fixes the scalars.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_smul`: the criterion
+  survives scaling, the scalar's positivity and coprimality to the level being automatic.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_primitive`: it fixes the
   double coset of a witness no prime divides entrywise, with no hypothesis on the determinant.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset`: for nonzero level `N`, it fixes
-  the double coset of every `x ∈ Δ₀(N)`, with no further hypothesis on `x`.
-* `HeckeRing.GL2.atkinLehnerAntiInvolution_onHeckeCoset_eq_self`: equivalently, for nonzero
-  level `N`, it acts as the identity on `Γ₀(N) \ Δ₀(N) / Γ₀(N)`.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_bar_mem_doubleCoset`: for nonzero level $`N`, it
+  fixes the double coset of every $`x \in \Delta_0(N)`, with no further hypothesis on $`x`.
+* {forward}`HeckeRing.GL2.atkinLehnerAntiInvolution_onHeckeCoset_eq_self`: equivalently, for nonzero
+  level $`N`, it acts as the identity on $`\Gamma_0(N) \backslash \Delta_0(N) / \Gamma_0(N)`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.8.
-* Ported from the AINTLIB `LeanModularForms` project (Chris Birkbeck),
-  [`HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean`](https://github.com/CBirkbeck/AINTLIB),
-  declarations `wN`, `Gamma0_AL_hom`, `Gamma0_AL_involutive`, `Gamma0_AL_map_H`,
-  `Gamma0_AL_map_Δ` and `Gamma0_antiInvolution`, and — for the results added here —
-  `Gamma0_AL_bar_det`, `bar_eq_SL2_conj`, `Gamma0_AL_in_DC_coprime`, `Gamma0_AL_in_DC_of_smul`,
-  `Gamma0_AL_in_DC_primitive`, `Gamma0_AL_in_doubleCoset`, `Gamma0_onHeckeCoset_eq` and
-  `instCommRing_Gamma0`, all Apache-2.0 at commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`. The source states its own transpose equivalence
-  and diagonal-matrix API; here those come from `GLn/TransposeAntiInvolution.lean` and
-  `GLn/Diagonal/Basic.lean` instead, and the four-field bundle is assembled by
-  `HeckeAntiInvolution.ofAmbient`. The source proves its own `Gamma0_AL_preserves_00` to see
-  that the bar fixes the upper-left entry; here that is already visible in
-  `atkinLehnerAntiInvolution_bar_val`, so the lemma is not reproduced. The source builds its
-  central scalar by hand and proves centrality entrywise; here it is `natDiagGL` at a constant
-  family, and centrality is read off `natDiagGL_const_comm`. The source's two reductions
-  `Gamma0_AL_scalar_reduce` and `bar_mem_DC_of_bar_conj_mem` are used in the general form
-  `HeckeRing.Commutativity` gives them, not re-proved for `Γ₀(N)`. The source builds the content
-  quotient of a witness inline; here that is `exists_primitive_content_quotient`. Its
-  `instCommRing_Gamma0` is a `CommRing` on the integral Hecke ring; the structure available
-  here is the `CommSemiring` of `HeckeCosetModule.commSemiringOfAntiInvolution` over an
-  arbitrary commutative semiring, exactly as at level one. The source's
-  `Gamma0_pair_HeckeAlgebra_mul_comm` restates that instance's `mul_comm`, which
-  `HeckeCosetModule.mul_comm_of_antiInvolution` already provides directly, so it is not
-  reproduced.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.8.
+* Ported from the AINTLIB LeanModularForms project (Chris Birkbeck),
+  [HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean](https://github.com/CBirkbeck/AINTLIB),
+  declarations the Atkin–Lehner matrix $`w_N`, the Atkin–Lehner homomorphism, its involutivity, its
+  action on the group $`H`, its action on the monoid $`\Delta` and the anti-involution bundle, and —
+  for the results added here — the determinant lemma for the bar, the identification of the bar with
+  an $`\mathrm{SL}_2` conjugation, the double-coset lemma for coprime determinant, its version under
+  scaling, its version for primitive witnesses, the general double-coset lemma, the triviality of
+  the action on Hecke cosets and commutative ring instance, all Apache-2.0 at commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]. The source states its own transpose
+  equivalence and diagonal-matrix API; here those come from the transpose anti-involution file and
+  {module}`TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic` instead, and the four-field bundle is
+  assembled by {name}`HeckeAntiInvolution.ofAmbient`. The source proves its own lemma on the
+  preserved upper-left entry to see that the bar fixes the upper-left entry; here that is already
+  visible in
+  {forward (full := HeckeRing.GL2.atkinLehnerAntiInvolution_bar_val)}`atkinLehnerAntiInvolution_bar_val`,
+  so the lemma is not reproduced. The source builds its central scalar by hand and proves centrality
+  entrywise; here it is {name}`HeckeRing.GLn.natDiagGL` at a constant family, and centrality is read
+  off {name (full := HeckeRing.GLn.natDiagGL_const_comm)}`natDiagGL_const_comm`. The source's two
+  reductions scalar reduction and the reduction to a conjugate of the bar are used in the general
+  form {module}`TauCeti.NumberTheory.HeckeRing.Commutativity` gives them, not re-proved for
+  $`\Gamma_0(N)`. The source builds the content quotient of a witness inline; here that is
+  {name (full := HeckeRing.GL2.exists_primitive_content_quotient)}`exists_primitive_content_quotient`.
+  Its commutative ring instance is a {name}`CommRing` on the integral Hecke ring; the structure
+  available here is the {name}`CommSemiring` of
+  {name}`HeckeCosetModule.commSemiringOfAntiInvolution` over an arbitrary commutative semiring,
+  exactly as at level one. The source's commutativity lemma for the Hecke algebra restates that
+  instance's {name}`mul_comm`, which {name}`HeckeCosetModule.mul_comm_of_antiInvolution` already
+  provides directly, so it is not reproduced.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -118,7 +132,7 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- `ι(g) = w · gᵀ · w⁻¹`, as a homomorphism to the opposite group. -/
+/-- $`\iota(g) = w \cdot g^T \cdot w^{-1}`, as a homomorphism to the opposite group. -/
 private noncomputable def atkinLehnerHom : GL (Fin 2) ℚ →* (GL (Fin 2) ℚ)ᵐᵒᵖ where
   toFun g := MulOpposite.op (natDiagGL 2 ![1, N] *
     (Matrix.GeneralLinearGroup.transposeMulEquiv (Fin 2) g).unop *
@@ -133,16 +147,16 @@ private noncomputable def atkinLehnerHom : GL (Fin 2) ℚ →* (GL (Fin 2) ℚ)�
       simp only [map_mul, MulOpposite.unop_mul]
     rw [h1]; group
 
-/-- **The value of `ι`**, stated once so the three consumers below and the public `bar`
-lemma do not each rely on unfolding the definition. -/
+/-- *The value of $`\iota`*, stated once so the three consumers below and the public
+{name}`HeckeAntiInvolution.bar` lemma do not each rely on unfolding the definition. -/
 @[simp] private lemma atkinLehnerHom_unop (g : GL (Fin 2) ℚ) :
     (atkinLehnerHom N g).unop =
       natDiagGL 2 ![1, N] *
         (Matrix.GeneralLinearGroup.transposeMulEquiv (Fin 2) g).unop *
           (natDiagGL 2 ![1, N])⁻¹ := (rfl)
 
-/-- `ι` is involutive: transposition is, and the two conjugations by `w` cancel because
-transposition fixes `w`. -/
+/-- $`\iota` is involutive: transposition is, and the two conjugations by $`w` cancel because
+transposition fixes $`w`. -/
 private lemma atkinLehnerHom_involutive (g : GL (Fin 2) ℚ) :
     (atkinLehnerHom N (atkinLehnerHom N g).unop).unop = g := by
   simp only [atkinLehnerHom_unop]
@@ -177,18 +191,19 @@ private noncomputable def atkinLehnerEquiv : GL (Fin 2) ℚ ≃* (GL (Fin 2) ℚ
     exact atkinLehnerHom_involutive N g.unop
   map_mul' := map_mul (atkinLehnerHom N)
 
-/-- The entries of `ι(g)`: `(a, b; N c, e) ↦ (a, c; N b, e)`, as an integral matrix. Gives the
-value lemma, the determinant lemma and the two membership proofs one spelling instead of four
-copies of the literal; the public `atkinLehnerAntiInvolution_bar_val` writes the matrix out
-rather than exposing this constructor. -/
+/-- The entries of $`\iota(g)`: $`(a, b; N c, e) \mapsto (a, c; N b, e)`, as an integral matrix.
+Gives the value lemma, the determinant lemma and the two membership proofs one spelling instead of
+four copies of the literal; the public {forward}`atkinLehnerAntiInvolution_bar_val` writes the
+matrix out rather than exposing this constructor. -/
 private def atkinLehnerEntries (A : Matrix (Fin 2) (Fin 2) ℤ) (c : ℤ) :
     Matrix (Fin 2) (Fin 2) ℤ :=
   !![A 0 0, c; (N : ℤ) * A 0 1, A 1 1]
 
-/-- The integral matrix of `ι(g)`. Conjugating the transpose by `w = diag(1, N)` divides the
-upper-right entry by `N` and multiplies the lower-left by `N`; the first is integral exactly
-because `N ∣ A 1 0`, which is the `Δ₀(N)` shape. The two diagonal entries are untouched — in
-particular the upper-left one, which is why every coprimality hypothesis about it survives.
+/-- The integral matrix of $`\iota(g)`. Conjugating the transpose by
+$`w = \operatorname{diag}(1, N)` divides the upper-right entry by {lean}`N` and multiplies the
+lower-left by {lean}`N`; the first is integral exactly because $`N \mid A 1 0`, which is the
+$`\Delta_0(N)` shape. The two diagonal entries are untouched — in particular the upper-left one,
+which is why every coprimality hypothesis about it survives.
 
 This is the one computation both membership proofs below need, so it is done once here. -/
 private lemma atkinLehnerHom_unop_val [NeZero N] (g : GL (Fin 2) ℚ)
@@ -222,15 +237,15 @@ private lemma atkinLehnerHom_unop_val [NeZero N] (g : GL (Fin 2) ℚ)
       Matrix.transpose_apply, hcast] <;>
     field_simp
 
-/-- Conjugating the transpose by `w` swaps which off-diagonal entry carries the factor `N`, so
-the determinant is unchanged. Both membership proofs need this, at different right-hand sides. -/
+/-- Conjugating the transpose by $`w` swaps which off-diagonal entry carries the factor {lean}`N`,
+so the determinant is unchanged. Both membership proofs need this, at different right-hand sides. -/
 private lemma atkinLehnerEntries_det (A : Matrix (Fin 2) (Fin 2) ℤ) (c : ℤ)
     (hc : A 1 0 = (N : ℤ) * c) : (atkinLehnerEntries N A c).det = A.det := by
   rw [atkinLehnerEntries, Matrix.det_fin_two_of, Matrix.det_fin_two, hc]
   ring
 
-/-- `ι` preserves the image of `Γ₀(N)`: the transported matrix again has determinant one and
-lower-left entry divisible by `N`. -/
+/-- $`\iota` preserves the image of $`\Gamma_0(N)`: the transported matrix again has determinant one
+and lower-left entry divisible by {lean}`N`. -/
 private lemma atkinLehnerHom_mem_Gamma0Image [NeZero N] (g : GL (Fin 2) ℚ)
     (hg : g ∈ Gamma0Image N) : (atkinLehnerHom N g).unop ∈ Gamma0Image N := by
   rw [mem_Gamma0Image_iff] at hg ⊢
@@ -245,8 +260,8 @@ private lemma atkinLehnerHom_mem_Gamma0Image [NeZero N] (g : GL (Fin 2) ℚ)
     exact dvd_mul_right _ _
   · rw [atkinLehnerHom_unop_val N _ A (coe_mapGL_int σ) c hc, coe_mapGL_int ⟨B, hB_det⟩]
 
-/-- `ι` preserves `Δ₀(N)`: the determinant and the upper-left entry are unchanged, and the new
-lower-left entry `N · A 0 1` is visibly divisible by `N`. -/
+/-- $`\iota` preserves $`\Delta_0(N)`: the determinant and the upper-left entry are unchanged, and
+the new lower-left entry $`N \cdot A 0 1` is visibly divisible by {lean}`N`. -/
 private lemma atkinLehnerHom_mem_Delta0 [NeZero N] (g : GL (Fin 2) ℚ) (hg : g ∈ Delta0 N) :
     (atkinLehnerHom N g).unop ∈ Delta0 N := by
   obtain ⟨A, hA, hdet, hAN, hAunit⟩ := (mem_Delta0_iff N).mp hg
@@ -259,19 +274,22 @@ private lemma atkinLehnerHom_mem_Delta0 [NeZero N] (g : GL (Fin 2) ℚ) (hg : g 
     exact hdet
   · simpa [hB, atkinLehnerEntries] using hAunit
 
-/-- **The Atkin-Lehner anti-involution** `g ↦ w · gᵀ · w⁻¹` of the `Γ₀(N)` Hecke pair, where
-`w = diag(1, N)`.
+/-- *The Atkin-Lehner anti-involution* $`g \mapsto w \cdot g^T \cdot w^{-1}` of the $`\Gamma_0(N)`
+Hecke pair, where $`w = \operatorname{diag}(1, N)`.
 
-`w` is the diagonal rescaling that repairs the transpose's failure to preserve `Γ₀(N)`. It is
-**not** the Atkin-Lehner matrix of the operator `𝒲_Q`, which is `!![0, -1; N, 0]`.
+$`w` is the diagonal rescaling that repairs the transpose's failure to preserve $`\Gamma_0(N)`. It
+is *not* the Atkin-Lehner matrix of the operator $`\mathcal{W}_Q`, which is
+{forward_lean}`!![0, -1; N, 0]`.
 
-Stated at the **unfolded** `(Gamma0 N).map (mapGL ℚ)`, which is where
-`Gamma0/Basic.lean` puts the `IsHeckeTriple` instance. That matters and is not cosmetic:
-`HeckeCosetModule.mul_comm_of_antiInvolution` asks for a `HeckeAntiInvolution Δ H` together
-with `[IsHeckeTriple Δ H H]` at the *same* `H`, and instance search does not see through the
-sealed `Gamma0Image` definition. Stated at `Gamma0Image N` the two do not compose at all —
-the Hecke ring `𝕋 (Delta0 N) (Gamma0Image N) ℤ` does not even have a multiplication, since
-that too comes from the instance. Measured both ways. -/
+Stated at the *unfolded* {lean}`(Gamma0 N).map (mapGL ℚ)`, which is where
+{Lean.Doc.module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Basic` puts the
+{name}`IsHeckeTriple` instance.
+That matters and is not cosmetic: {name}`HeckeCosetModule.mul_comm_of_antiInvolution` asks for a
+$`\operatorname{HeckeAntiInvolution}(\Delta, H)` together with an {name}`IsHeckeTriple` instance for
+$`\Delta`, $`H`, $`H` at the _same_ $`H`, and instance search does not see through the sealed
+{name}`Gamma0Image` definition. Stated at {lean}`Gamma0Image N` the two do not compose at all — the
+Hecke ring {lean}`𝕋 (Delta0 N) (Gamma0Image N) ℤ` does not even have a multiplication, since that
+too comes from the instance. Measured both ways. -/
 noncomputable def atkinLehnerAntiInvolution [NeZero N] :
     HeckeAntiInvolution (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) :=
   HeckeAntiInvolution.ofAmbient (atkinLehnerHom N) (atkinLehnerHom_involutive N)
@@ -280,7 +298,7 @@ noncomputable def atkinLehnerAntiInvolution [NeZero N] :
       exact atkinLehnerHom_mem_Gamma0Image N g hg)
     (atkinLehnerHom_mem_Delta0 N)
 
-/-- The automorphism of the ambient group sending `g` to the Atkin–Lehner bar of `g⁻¹`.
+/-- The automorphism of the ambient group sending $`g` to the Atkin–Lehner bar of $`g^{-1}`.
 
 Composing two order reversals makes this multiplicative. It is the form of the Atkin–Lehner
 operation used to transport left-coset multiplicities arising from right slash actions. -/
@@ -316,7 +334,7 @@ private lemma atkinLehnerAutomorphism_toMonoidHom_apply (x : GL (Fin 2) ℚ) :
   MulEquiv.ext fun x ↦ (atkinLehnerAutomorphism N).injective <| by
     rw [(atkinLehnerAutomorphism N).apply_symm_apply, atkinLehnerAutomorphism_involutive]
 
-/-- The ambient Atkin–Lehner automorphism preserves the image of `Γ₀(N)`. -/
+/-- The ambient Atkin–Lehner automorphism preserves the image of $`\Gamma_0(N)`. -/
 @[simp] theorem atkinLehnerAutomorphism_map_Gamma0 [NeZero N] :
     ((Gamma0 N).map (mapGL ℚ)).map (atkinLehnerAutomorphism N :
         GL (Fin 2) ℚ →* GL (Fin 2) ℚ) = (Gamma0 N).map (mapGL ℚ) := by
@@ -333,7 +351,7 @@ private lemma atkinLehnerAutomorphism_toMonoidHom_apply (x : GL (Fin 2) ℚ) :
     rw [← Gamma0Image_def] at hx ⊢
     exact atkinLehnerHom_mem_Gamma0Image N x⁻¹ (inv_mem hx)
 
-/-- The anti-involution acts by conjugating the transpose by `w`, unfolding the sealed
+/-- The anti-involution acts by conjugating the transpose by $`w`, unfolding the sealed
 definition. -/
 @[simp] lemma atkinLehnerAntiInvolution_bar [NeZero N] {x : GL (Fin 2) ℚ} (hx : x ∈ Delta0 N) :
     (atkinLehnerAntiInvolution N).bar x hx =
@@ -342,14 +360,15 @@ definition. -/
           (natDiagGL 2 ![1, N])⁻¹ :=
   HeckeAntiInvolution.ofAmbient_bar _ _ _ _ x hx
 
-/-- On an inverse from `Δ₀(N)`, the ambient automorphism is the restricted Atkin–Lehner bar. -/
+/-- On an inverse from $`\Delta_0(N)`, the ambient automorphism is the restricted Atkin–Lehner bar.
+-/
 lemma atkinLehnerAutomorphism_inv_apply [NeZero N] {x : GL (Fin 2) ℚ}
     (hx : x ∈ Delta0 N) :
     atkinLehnerAutomorphism N x⁻¹ = (atkinLehnerAntiInvolution N).bar x hx := by
   rw [atkinLehnerAutomorphism_apply, inv_inv, atkinLehnerAntiInvolution_bar]
 
-/-- **The entrywise action**, on the bundle: `(a, b; N c, e) ↦ (a, c; N b, e)`. This is the
-form a consumer of `Δ₀(N)` elements needs; without it the entries can only be recovered by
+/-- *The entrywise action*, on the bundle: $`(a, b; N c, e) \mapsto (a, c; N b, e)`. This is the
+form a consumer of $`\Delta_0(N)` elements needs; without it the entries can only be recovered by
 redoing the diagonal-conjugation computation. -/
 lemma atkinLehnerAntiInvolution_bar_val [NeZero N] {x : GL (Fin 2) ℚ} (hx : x ∈ Delta0 N)
     (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : (x : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -362,7 +381,8 @@ lemma atkinLehnerAntiInvolution_bar_val [NeZero N] {x : GL (Fin 2) ℚ} (hx : x 
   exact atkinLehnerHom_unop_val N x A hA c hc
 
 /-- The ambient map preserves determinants: conjugation cannot change one, and neither can
-transposition. Stated for every `x : GL (Fin 2) ℚ`, since nothing here needs `Δ₀(N)`. -/
+transposition. Stated for every {lean}`x : GL (Fin 2) ℚ`, since nothing here needs $`\Delta_0(N)`.
+-/
 private lemma atkinLehnerHom_unop_det (x : GL (Fin 2) ℚ) :
     (((atkinLehnerHom N x).unop : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ).det =
       (x : Matrix (Fin 2) (Fin 2) ℚ).det := by
@@ -370,8 +390,8 @@ private lemma atkinLehnerHom_unop_det (x : GL (Fin 2) ℚ) :
     Units.val_mul, Matrix.det_units_conj,
     Matrix.GeneralLinearGroup.coe_unop_transposeMulEquiv, Matrix.det_transpose]
 
-/-- **The bar preserves the determinant**, so a determinant hypothesis on `x` transfers to
-`bar x` unchanged. -/
+/-- *The bar preserves the determinant*, so a determinant hypothesis on {lean}`x` transfers to
+$`\operatorname{bar}(x)` unchanged. -/
 -- Deliberately not `@[simp]`: `atkinLehnerAntiInvolution_bar` is already `@[simp]` and its
 -- left-hand side `bar x hx` is a strict subterm of this one's, so `simp` unfolds the bar first
 -- and this lemma's left-hand side is never in normal form. Tagging it makes `lint-env` fail with
@@ -399,9 +419,9 @@ private lemma dvd_atkinLehnerEntries (A : Matrix (Fin 2) (Fin 2) ℤ) (e c : ℤ
   · simpa [atkinLehnerEntries] using dvd_mul_of_dvd_right (he 0 1) (N : ℤ)
   · simpa [atkinLehnerEntries] using he 1 1
 
-/-- The integral matrices of `x` and its Atkin–Lehner bar are equivalent under determinant-one
+/-- The integral matrices of $`x` and its Atkin–Lehner bar are equivalent under determinant-one
 row and column operations. Smith normal form reduces this to preservation of the determinant
-and of the content; the latter is where the `Δ₀(N)` upper-left coprimality is used. -/
+and of the content; the latter is where the $`\Delta_0(N)` upper-left coprimality is used. -/
 private lemma exists_sl2_mul_mul_eq_atkinLehnerEntries
     (A : Matrix (Fin 2) (Fin 2) ℤ) (hA_det_pos : 0 < A.det) (c : ℤ)
     (hc : A 1 0 = (N : ℤ) * c) (hAco : Int.gcd (A 0 0) N = 1) :
@@ -424,8 +444,9 @@ private lemma exists_sl2_mul_mul_eq_atkinLehnerEntries
     (hAco'.of_isCoprime_of_dvd_left (hB00 ▸ he 0 0)) i j
   rwa [hswap] at h
 
-/-- **The Atkin–Lehner involution fixes a coprime-determinant double coset.** If `x ∈ Δ₀(N)`
-has determinant coprime to `N`, then its bar lies in the `Γ₀(N)`-double coset of `x`. -/
+/-- *The Atkin–Lehner involution fixes a coprime-determinant double coset.* If $`x \in \Delta_0(N)`
+has determinant coprime to {lean}`N`, then its bar lies in the $`\Gamma_0(N)`-double coset of
+{lean}`x`. -/
 -- The Smith normal forms of an integral witness for `x` and its entry-swapped bar agree: their
 -- first invariant factors agree because the upper-left entry is coprime to `N`, and their second
 -- invariant factors then agree because the determinants do. Thus they define the same level-one
@@ -480,10 +501,10 @@ theorem atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_coprimeDet [NeZero N]
   rw [hdc]
   exact DoubleCoset.mem_doubleCoset_self _ _ _
 
-/-- **A scalar relating two `Δ₀(N)` elements is positive and coprime to the level.** These are
-exactly what `atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_smul` asks of its scalar `d`
-before it can form `diag(d, d)` in `Δ₀(N)`, and both come free from `x ∈ Δ₀(N)` — which is why
-that theorem assumes neither. -/
+/-- *A scalar relating two $`\Delta_0(N)` elements is positive and coprime to the level.* These are
+exactly what {forward}`atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_smul` asks of its scalar
+{lean}`d` before it can form $`\operatorname{diag}(d, d)` in $`\Delta_0(N)`, and both come free from
+$`x \in \Delta_0(N)` — which is why that theorem assumes neither. -/
 private lemma pos_and_coprime_of_coe_eq_smul (d : ℕ) (x x₀ : GL (Fin 2) ℚ)
     (hx : x ∈ Delta0 N) (hx₀ : x₀ ∈ Delta0 N)
     (hsmul : (x : Matrix (Fin 2) (Fin 2) ℚ) = (d : ℚ) • (x₀ : Matrix (Fin 2) (Fin 2) ℚ)) :
@@ -511,9 +532,9 @@ private lemma pos_and_coprime_of_coe_eq_smul (d : ℕ) (x x₀ : GL (Fin 2) ℚ)
     rw [hsplit] at hAunit
     exact isUnit_of_mul_isUnit_left hAunit
 
-/-- **The bar fixes the scalars**: for positive `d`, the scalar `diag(d, d)` is its own image.
-Its integral witness is diagonal, and the entry swap of `atkinLehnerAntiInvolution_bar_val`
-moves nothing on a diagonal matrix. -/
+/-- *The bar fixes the scalars*: for positive {lean}`d`, the scalar $`\operatorname{diag}(d, d)` is
+its own image. Its integral witness is diagonal, and the entry swap of
+{name}`atkinLehnerAntiInvolution_bar_val` moves nothing on a diagonal matrix. -/
 lemma atkinLehnerAntiInvolution_bar_natDiagGL_const [NeZero N] {d : ℕ} (hd : 0 < d)
     (hs : natDiagGL 2 (fun _ ↦ d) ∈ Delta0 N) :
     (atkinLehnerAntiInvolution N).bar _ hs = natDiagGL 2 (fun _ ↦ d) := by
@@ -523,10 +544,10 @@ lemma atkinLehnerAntiInvolution_bar_natDiagGL_const [NeZero N] {d : ℕ} (hd : 0
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
 
-/-- **The criterion survives scaling.** If `x` is the multiple `d • x₀` of an element of `Δ₀(N)`
-whose double coset the bar fixes, then the bar fixes the double coset of `x` as well. Neither
-positivity of `d` nor coprimality of `d` to `N` is assumed: both are consequences of `x` lying
-in `Δ₀(N)`. -/
+/-- *The criterion survives scaling.* If {lean}`x` is the multiple $`d \cdot x_0` of an element of
+$`\Delta_0(N)` whose double coset the bar fixes, then the bar fixes the double coset of {lean}`x` as
+well. Neither positivity of {lean}`d` nor coprimality of {lean}`d` to {lean}`N` is assumed: both are
+consequences of {lean}`x` lying in $`\Delta_0(N)`. -/
 -- The scalar `d` is central in `GL₂(ℚ)`, and the bar fixes it
 -- (`atkinLehnerAntiInvolution_bar_natDiagGL_const`). So this is
 -- `HeckeAntiInvolution.bar_mem_doubleCoset_self_mul_of_mem_centralizer` at that scalar, a
@@ -557,9 +578,10 @@ theorem atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_smul [NeZero N] (d : �
     (Subgroup.center_le_centralizer _ hs_central)
     (atkinLehnerAntiInvolution_bar_natDiagGL_const N hd hs) hfix
 
-/-- **The Atkin-Lehner involution fixes the double coset of a primitive witness.** If `x ∈ Δ₀(N)`
-has an integral witness `A` no prime divides entrywise, then `bar x` lies in the `Γ₀(N)`-double
-coset of `x`. No hypothesis is placed on the determinant. -/
+/-- *The Atkin-Lehner involution fixes the double coset of a primitive witness.* If
+$`x \in \Delta_0(N)` has an integral witness {lean}`A` no prime divides entrywise, then
+$`\operatorname{bar}(x)` lies in the $`\Gamma_0(N)`-double coset of {lean}`x`. No hypothesis is
+placed on the determinant. -/
 -- A primitive witness and its entry swap are both primitive of the same determinant `m`, so both
 -- lie in the double coset of `diag(1, m)` (`mem_doubleCoset_natDiagGL_of_primitive`). No case
 -- analysis on `m` is needed, and `..._of_coprimeDet` is not a dependency of this proof.
@@ -597,13 +619,14 @@ theorem atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_primitive [NeZero N]
   refine hprim p hp ⟨h00, ?_, hc ▸ dvd_mul_of_dvd_right h01 _, h11⟩
   exact ((Nat.prime_iff_prime_int.mp hp).dvd_or_dvd h10).resolve_left hpN
 
-/-- **The Atkin-Lehner bar fixes every `Γ₀(N)`-double coset in `Δ₀(N)`**, for nonzero level `N`
-and with no further hypothesis on `x`. This is exactly the hypothesis Shimura's commutativity
-criterion takes, in the pointwise form `HeckeAntiInvolution.bar_mem_doubleCoset_self` reads it.
+/-- *The Atkin-Lehner bar fixes every $`\Gamma_0(N)`-double coset in $`\Delta_0(N)`*, for nonzero
+level {lean}`N` and with no further hypothesis on {lean}`x`. This is exactly the hypothesis
+Shimura's commutativity criterion takes, in the pointwise form
+{name}`HeckeAntiInvolution.bar_mem_doubleCoset_self` reads it.
 
-The bar fixes the scalars (`atkinLehnerAntiInvolution_bar_natDiagGL_const`), so
-`bar_mem_doubleCoset_of_forall_primitive` reduces to a primitive witness, which
-`atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_primitive` settles with no hypothesis on the
+The bar fixes the scalars ({name}`atkinLehnerAntiInvolution_bar_natDiagGL_const`), so
+{name}`bar_mem_doubleCoset_of_forall_primitive` reduces to a primitive witness, which
+{name}`atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_primitive` settles with no hypothesis on the
 determinant. -/
 theorem atkinLehnerAntiInvolution_bar_mem_doubleCoset [NeZero N] (x : GL (Fin 2) ℚ)
     (hx : x ∈ Delta0 N) : (atkinLehnerAntiInvolution N).bar x hx ∈
@@ -612,9 +635,9 @@ theorem atkinLehnerAntiInvolution_bar_mem_doubleCoset [NeZero N] (x : GL (Fin 2)
     (fun _ hd hs ↦ atkinLehnerAntiInvolution_bar_natDiagGL_const N hd hs)
     (atkinLehnerAntiInvolution_bar_mem_doubleCoset_of_primitive N) x hx
 
-/-- **The Atkin-Lehner bar acts trivially on `Γ₀(N) \ Δ₀(N) / Γ₀(N)`**, for nonzero level `N`.
-Each double coset is fixed, by `atkinLehnerAntiInvolution_bar_mem_doubleCoset` at any
-representative. -/
+/-- *The Atkin-Lehner bar acts trivially on $`\Gamma_0(N) \backslash \Delta_0(N) / \Gamma_0(N)`*,
+for nonzero level {lean}`N`. Each double coset is fixed, by
+{name}`atkinLehnerAntiInvolution_bar_mem_doubleCoset` at any representative. -/
 @[simp] lemma atkinLehnerAntiInvolution_onHeckeCoset_eq_self [NeZero N]
     (D : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))) :
     (atkinLehnerAntiInvolution N).onHeckeCoset D = D := by
@@ -624,15 +647,15 @@ representative. -/
     exact HeckeCoset.mk_eq_mk_of_mem
       (atkinLehnerAntiInvolution_bar_mem_doubleCoset N (g : GL (Fin 2) ℚ) g.property)
 
-/-- **Shimura's Proposition 3.8 for `Γ₀(N)`**: for nonzero level `N`, the Hecke ring
-`R(Γ₀(N), Δ₀(N))` over any commutative semiring is commutative, the Atkin-Lehner bar being an
-anti-involution that fixes every double coset.
+/-- *Shimura's Proposition 3.8 for $`\Gamma_0(N)`*: for nonzero level {lean}`N`, the Hecke ring
+$`R(\Gamma_0(N), \Delta_0(N))` over any commutative semiring is commutative, the Atkin-Lehner bar
+being an anti-involution that fixes every double coset.
 
-This is the level-`N` counterpart of `HeckeRing.GLn.commSemiringHeckeRing`, where transposition
-alone does the same job. Not an instance, for the reason given there: the anti-involution is
-data. The `@[instance_reducible]` attribute is required by Lean's class-definition
-reducibility linter for any `def` of class type; it governs unfolding during instance search
-and registers nothing on its own. -/
+This is the level-{lean}`N` counterpart of {name}`HeckeRing.GLn.commSemiringHeckeRing`, where
+transposition alone does the same job. Not an instance, for the reason given there: the
+anti-involution is data. The {attr}`@[instance_reducible]` attribute is required by Lean's
+class-definition reducibility linter for any definition of class type; it governs unfolding during
+instance search and registers nothing on its own. -/
 @[instance_reducible]
 noncomputable def commSemiringHeckeRingGamma0 [NeZero N] (R : Type*) [CommSemiring R] :
     CommSemiring (𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) R) :=

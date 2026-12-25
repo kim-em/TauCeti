@@ -6,32 +6,39 @@ Authors: Chris Birkbeck, Claude
 module
 
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar multiplication in the `Γ₀(N)` Hecke ring
+# Scalar multiplication in the $`\Gamma_0(N)` Hecke ring
 
-The scalar row of the multiplication table at level `N`: `T(c, c) · T(b₁, b₂) = T(cb₁, cb₂)`,
-and its consequence for the scalar operator, `S_m · S_n = S_{mn}`.
+The scalar row of the multiplication table at level $`N`:
+$`T(c, c) \cdot T(b_1, b_2) = T(cb_1, cb_2)`, and its consequence for the scalar operator,
+$`S_m \cdot S_n = S_{mn}`.
 
-`diag(c, c)` is central, so its `Γ₀(N)`-double coset is a single right coset. Multiplying by it
-therefore permutes nothing and only rescales the diagonal entries, which is the level-`N`
-analogue of `HeckeRing.GLn.diagElem_const_mul`.
+$`\operatorname{diag}(c, c)` is central, so its $`\Gamma_0(N)`-double coset is a single right coset.
+Multiplying by it therefore permutes nothing and only rescales the diagonal entries, which is the
+level-$`N` analogue of
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul")}`HeckeRing.GLn.diagElem_const_mul`.
 
-`heckeTScalarGamma0_mul` is unconditional: where a factor shares a factor with the level its
-operator vanishes, and so does the operator of the product, so the degenerate branches agree
-without a coprimality hypothesis. That is what lets `Composite.lean` identify the assembled
-scalar family with this one at every nonzero index.
+{forward (full := HeckeRing.GL2.heckeTScalarGamma0_mul)}`heckeTScalarGamma0_mul` is unconditional:
+where a factor shares a factor with the level its operator vanishes, and so does the operator of the
+product, so the degenerate branches agree without a coprimality hypothesis. That is what lets
+{module -checked}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Composite` identify the
+assembled scalar family with this one at every nonzero index.
 
 ## Main results
 
-* `HeckeRing.GL2.diagElemGamma0_const_mul`: `T(c, c) · T(b) = T(c·b)` at level `N`.
-* `HeckeRing.GL2.heckeTScalarGamma0_mul`: `S_m · S_n = S_{mn}`, for all `m` and `n`.
-* `HeckeRing.GL2.heckeTScalarGamma0_pow`: `S_p ^ v = S_{p^v}`, its iterate.
+* {forward}`HeckeRing.GL2.diagElemGamma0_const_mul`: $`T(c, c) \cdot T(b) = T(c\cdot b)` at level
+  $`N`.
+* {forward}`HeckeRing.GL2.heckeTScalarGamma0_mul`: $`S_m \cdot S_n = S_{mn}`, for all $`m` and $`n`.
+* {forward}`HeckeRing.GL2.heckeTScalarGamma0_pow`: $`S_p^v = S_{p^v}`, its iterate.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.17.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.17.
 -/
 
 public section
@@ -43,8 +50,9 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ) [NeZero N]
 
-/-- Every pair in the coset decomposition of `T(c, c) · T(b)` multiplies into the single double
-coset of `diag(c·b)`. One of the two hypotheses of the structure-constant criterion. -/
+/-- Every pair in the coset decomposition of $`T(c, c) \cdot T(b)` multiplies into the single double
+coset of $`\operatorname{diag}(c\cdot b)`. One of the two hypotheses of the structure-constant
+criterion. -/
 private lemma mulMap_const_eq (c : ℕ) (hc : 0 < c) (hcN : Nat.Coprime c N) (b : Fin 2 → ℕ)
     (hb : ∀ i, 0 < b i) (hbN : Nat.Coprime (b 0) N)
     (hcb : Nat.Coprime (((fun _ : Fin 2 ↦ c) * b) 0) N)
@@ -99,10 +107,12 @@ private lemma multiplicity_const_le_one (c : ℕ) (hcN : Nat.Coprime c N) (b : F
     exact degree_diagCosetGamma0_const N c _
   exact multiplicity_le_one_of_subsingleton (Fintype.card_le_one_iff_subsingleton.mp hcard.le)
 
-/-- **Scalar multiplication at level `N`**: `T(c, c) · T(b) = T(c·b)`, the level-`N` analogue of
-`HeckeRing.GLn.diagElem_const_mul`. No hypothesis is needed: where a factor is degenerate — not
-everywhere positive, or with head entry sharing a factor with the level — it vanishes, and so
-does `T(c·b)`, whose entries and head inherit the defect. -/
+/-- *Scalar multiplication at level {lean}`N`*: $`T(c, c) \cdot T(b) = T(c\cdot b)`, the
+level-{lean}`N` analogue of
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul")}`HeckeRing.GLn.diagElem_const_mul`.
+No hypothesis is needed: where a factor is degenerate — not everywhere positive, or with head entry
+sharing a factor with the level — it vanishes, and so does $`T(c\cdot b)`, whose entries and head
+inherit the defect. -/
 theorem diagElemGamma0_const_mul (c : ℕ) (b : Fin 2 → ℕ) :
     diagElemGamma0 N (fun _ ↦ c) * diagElemGamma0 N b = diagElemGamma0 N ((fun _ ↦ c) * b) := by
   by_cases hc : 0 < c
@@ -134,9 +144,9 @@ theorem diagElemGamma0_const_mul (c : ℕ) (b : Fin 2 → ℕ) :
   exact HeckeCosetModule.mul_single_single_of_mulMap_eq ℤ _ _ _
     (mulMap_const_eq N c hc hcN b hb hbN hcb) (multiplicity_const_le_one N c hcN b hbN _)
 
-/-- **The scalar operator is multiplicative**: `S_m · S_n = S_{mn}`, with no hypothesis on `m`
-or `n`. Where either index is zero or shares a factor with the level its operator vanishes, and
-so does the operator of the product, so the degenerate branches agree too. -/
+/-- *The scalar operator is multiplicative*: $`S_m \cdot S_n = S_{mn}`, with no hypothesis on
+{lean}`m` or {lean}`n`. Where either index is zero or shares a factor with the level its operator
+vanishes, and so does the operator of the product, so the degenerate branches agree too. -/
 @[simp]
 theorem heckeTScalarGamma0_mul (m n : ℕ) :
     heckeTScalarGamma0 N m * heckeTScalarGamma0 N n = heckeTScalarGamma0 N (m * n) := by
@@ -158,8 +168,8 @@ theorem heckeTScalarGamma0_mul (m n : ℕ) :
     exact (heckeTScalarGamma0_of_not_coprime N fun h ↦
       hmN (Nat.Coprime.coprime_dvd_left (dvd_mul_right m n) h)).symm
 
-/-- **The scalar operator on a prime power**: `S_p ^ v = S_{p^v}`, the iterate of
-`heckeTScalarGamma0_mul`. At `v = 0` both sides are the identity. -/
+/-- *The scalar operator on a prime power*: $`S_p^v = S_{p^v}`, the iterate of
+{name}`heckeTScalarGamma0_mul`. At $`v = 0` both sides are the identity. -/
 @[simp]
 theorem heckeTScalarGamma0_pow (p v : ℕ) :
     heckeTScalarGamma0 N p ^ v = heckeTScalarGamma0 N (p ^ v) := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.SpecificLimits.OddGeometric
 public import TauCeti.Data.ZMod.ClosestPredecessor
 
+set_option doc.verso true
+
 /-!
 # Matching odd tops to terms of the Frobenius prime-power sum
 
@@ -16,7 +18,7 @@ odd forward distance from that top. The matched terms of the odd reciprocal-powe
 are distinct, even when several odd tops have the same predecessor. This bounds the
 main local depth cost by the minima removed by the caps at the even tops.
 
-See Levent Alpöge, `Formalism.MainNotions.AuxBlock8.Pf.St.kink`, in the
+See Levent Alpöge, the auxiliary lemma Formalism.MainNotions.AuxBlock8.Pf.St.kink, in the
 [published formalization][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005

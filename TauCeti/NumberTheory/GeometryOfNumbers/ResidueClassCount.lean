@@ -13,33 +13,39 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.Fintype.BigOperators
 import TauCeti.Data.Int.CardIntervalMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer points of a dilated bounded region in prescribed residue classes
 
-Let `B ⊆ ℝ^ι` be bounded, with `ι` finite of cardinality `n`. For `r ≥ q ≥ 1` the dilate `r • B`
-lies in a cube of side `O(r)`, which is covered by `O((r / q) ^ n)` cubes of side `q`, and each of
-these contains one integer point of every residue class modulo `q`. So the integer points
-`a ∈ r • B` whose reduction modulo `q` lies in a set `S ⊆ (ℤ/qℤ)^ι` number at most
-`C · #S · (r / q) ^ n`, with `C` depending only on `B`.
+Let $`B \subseteq \mathbb{R}^{\iota}` be bounded, with $`\iota` finite of cardinality $`n`. For
+$`r \ge q \ge 1` the dilate $`r \cdot B` lies in a cube of side $`O(r)`, which is covered by
+$`O((r / q)^n)` cubes of side $`q`, and each of these contains one integer point of every residue
+class modulo $`q`. So the integer points $`a \in r \cdot B` whose reduction modulo $`q` lies in a
+set $`S \subseteq (\mathbb{Z}/q\mathbb{Z})^{\iota}` number at most $`C \cdot \#S \cdot (r / q)^n`,
+with $`C` depending only on $`B`.
 
-This is the counting step of the small-prime half of the geometric sieve: with `q = p` prime and
-`S = Y(𝔽_p)` of size `O(p ^ (n - k))`, the prime `p` contributes `O(r ^ n / p ^ k)` points.
+This is the counting step of the small-prime half of the geometric sieve: with $`q = p` prime and
+$`S = Y(\mathbb{F}_p)` of size $`O(p^{n - k})`, the prime $`p` contributes $`O(r^n / p^k)` points.
 
 ## Main results
 
-* `TauCeti.mem_Ico_floor_of_intCast_mem_smul`: the integer points of `r • B` lie in the box
-  `[-⌊r R⌋, ⌊r R⌋]^ι` when the points of `B` have coordinates at most `R` in absolute value.
-* `TauCeti.card_Ico_floor_filter_modEq_le`, `TauCeti.card_Ico_floor_filter_modEq_le_of_lt`: a
-  residue class modulo `q` meets `[-⌊r R⌋, ⌊r R⌋]` in `O(r / q)` integers when `q ≤ r`, and in
-  `O(1)` integers when `q > r`.
-* `Matrix.mulVec_mem_smul_image`: an integral matrix `A` carries the integer points of `r • B` to
-  integer points of `r • A(B)`.
-* `Bornology.IsBounded.finite_setOf_intCast_mem`: a bounded subset of `ℝ^ι` contains only finitely
-  many integer points.
-* `Bornology.IsBounded.exists_ncard_reduction_mem_le`: the residue-class count above.
-* `Bornology.IsBounded.exists_ncard_intCast_mem_smul_le`: the unrestricted count is bounded by
-  `C * r ^ n` for `r ≥ 1`.
+* {forward}`TauCeti.mem_Ico_floor_of_intCast_mem_smul`: the integer points of $`r \cdot B` lie in
+  the box $`[-\lfloor r R\rfloor, \lfloor r R\rfloor]^{\iota}` when the points of $`B` have
+  coordinates at most $`R` in absolute value.
+* {forward}`TauCeti.card_Ico_floor_filter_modEq_le`,
+  {forward}`TauCeti.card_Ico_floor_filter_modEq_le_of_lt`: a residue class modulo $`q` meets
+  $`[-\lfloor r R\rfloor, \lfloor r R\rfloor]` in $`O(r / q)` integers when $`q \le r`, and in
+  $`O(1)` integers when $`q > r`.
+* {forward}`Matrix.mulVec_mem_smul_image`: an integral matrix $`A` carries the integer points of
+  $`r \cdot B` to integer points of $`r \cdot A(B)`.
+* {forward}`Bornology.IsBounded.finite_setOf_intCast_mem`: a bounded subset of $`\mathbb{R}^{\iota}`
+  contains only finitely many integer points.
+* {forward}`Bornology.IsBounded.exists_ncard_reduction_mem_le`: the residue-class count above.
+* {forward}`Bornology.IsBounded.exists_ncard_intCast_mem_smul_le`: the unrestricted count is bounded
+  by $`C \cdot r^n` for $`r \ge 1`.
 
 ## References
 
@@ -56,7 +62,8 @@ namespace TauCeti
 
 variable {ι : Type*} {B : Set (ι → ℝ)}
 
-/-- An integer of absolute value at most `R` lies in `[-⌊R⌋, ⌊R⌋]`. -/
+/-- An integer of absolute value at most {lean}`R` lies in $`[-\lfloor R\rfloor, \lfloor R\rfloor]`.
+-/
 private theorem mem_Ico_floor {R : ℝ} {a : ℤ} (ha : |(a : ℝ)| ≤ R) :
     a ∈ Ico (-⌊R⌋) (⌊R⌋ + 1) := by
   have h := abs_le.mp ha
@@ -64,23 +71,26 @@ private theorem mem_Ico_floor {R : ℝ} {a : ℤ} (ha : |(a : ℝ)| ≤ R) :
   push_cast
   exact ⟨by linarith, h.2⟩
 
-/-- If the points of `B` have coordinates at most `R` in absolute value, then for `r ≥ 0` the
-coordinates of an integer point of `r • B` are at most `r R` in absolute value. -/
+/-- If the points of {lean}`B` have coordinates at most {lean}`R` in absolute value, then for
+$`r \ge 0` the coordinates of an integer point of $`r \cdot B` are at most {lean}`r * R` in absolute
+value.
+-/
 theorem abs_intCast_le_of_mem_smul {R r : ℝ} (hR : ∀ x ∈ B, ∀ i, |x i| ≤ R) (hr : 0 ≤ r)
     {a : ι → ℤ} (ha : (fun i ↦ (a i : ℝ)) ∈ r • B) (i : ι) : |(a i : ℝ)| ≤ r * R := by
   obtain ⟨x, hx, hxa⟩ := Set.mem_smul_set.mp ha
   rw [← congrFun hxa i, Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_nonneg hr]
   exact mul_le_mul_of_nonneg_left (hR x hx i) hr
 
-/-- If the points of `B` have coordinates at most `R` in absolute value, then for `r ≥ 0` the
-integer points of `r • B` lie in the box `[-⌊r R⌋, ⌊r R⌋]^ι`. -/
+/-- If the points of {lean}`B` have coordinates at most {lean}`R` in absolute value, then for
+$`r \ge 0` the integer points of $`r \cdot B` lie in the box
+$`[-\lfloor r R\rfloor, \lfloor r R\rfloor]^{\iota}`. -/
 theorem mem_Ico_floor_of_intCast_mem_smul {R r : ℝ} (hR : ∀ x ∈ B, ∀ i, |x i| ≤ R) (hr : 0 ≤ r)
     {a : ι → ℤ} (ha : (fun i ↦ (a i : ℝ)) ∈ r • B) (i : ι) :
     a i ∈ Ico (-⌊r * R⌋) (⌊r * R⌋ + 1) :=
   mem_Ico_floor (abs_intCast_le_of_mem_smul hR hr ha i)
 
-/-- For `1 ≤ q ≤ r` and `R ≥ 0`, each residue class modulo `q` meets `[-⌊r R⌋, ⌊r R⌋]` in at most
-`(2 R + 2) · (r / q)` integers. -/
+/-- For $`1 \le q \le r` and $`R \ge 0`, each residue class modulo {lean}`q` meets
+$`[-\lfloor r R\rfloor, \lfloor r R\rfloor]` in at most $`(2 R + 2) \cdot (r / q)` integers. -/
 theorem card_Ico_floor_filter_modEq_le {R r : ℝ} (hR : 0 ≤ R) {q : ℕ} (hq : 0 < q)
     (hqr : (q : ℝ) ≤ r) (v : ℤ) :
     (#{x ∈ Ico (-⌊r * R⌋) (⌊r * R⌋ + 1) | x ≡ v [ZMOD q]} : ℝ) ≤ (2 * R + 2) * (r / q) := by
@@ -101,8 +111,8 @@ theorem card_Ico_floor_filter_modEq_le {R r : ℝ} (hR : 0 ≤ R) {q : ℕ} (hq 
     _ = 2 * R * (r / q) + 1 + r / q := by ring
     _ ≤ (2 * R + 2) * (r / q) := by nlinarith
 
-/-- For `q > r` and `R ≥ 0`, each residue class modulo `q` meets `[-⌊r R⌋, ⌊r R⌋]` in at most
-`⌊2 R⌋ + 2` integers. -/
+/-- For $`q > r` and $`R \ge 0`, each residue class modulo {lean}`q` meets
+$`[-\lfloor r R\rfloor, \lfloor r R\rfloor]` in at most $`\lfloor2 R\rfloor + 2` integers. -/
 theorem card_Ico_floor_filter_modEq_le_of_lt {R r : ℝ} (hR : 0 ≤ R) {q : ℕ} (hrq : r < q)
     (v : ℤ) : #{x ∈ Ico (-⌊r * R⌋) (⌊r * R⌋ + 1) | x ≡ v [ZMOD q]} ≤ ⌊2 * R⌋₊ + 2 := by
   rcases lt_or_ge ⌊r * R⌋ 0 with hL0 | hL0
@@ -130,8 +140,8 @@ theorem card_Ico_floor_filter_modEq_le_of_lt {R r : ℝ} (hR : 0 ≤ R) {q : ℕ
 
 end TauCeti
 
-/-- An integral matrix `A` carries an integer point of `r • B` to an integer point of
-`r • A(B)`. -/
+/-- An integral matrix {lean}`A` carries an integer point of $`r \cdot B` to an integer point of
+$`r \cdot A(B)`. -/
 theorem Matrix.mulVec_mem_smul_image {ι κ : Type*} [Fintype ι] (A : Matrix κ ι ℤ)
     {B : Set (ι → ℝ)} {r : ℝ} {a : ι → ℤ} (ha : (fun i ↦ (a i : ℝ)) ∈ r • B) :
     (fun k ↦ ((A *ᵥ a) k : ℝ)) ∈ r • ((A.map (Int.castRingHom ℝ)).mulVecLin '' B) := by
@@ -147,7 +157,7 @@ namespace Bornology.IsBounded
 
 variable {ι : Type*} {B : Set (ι → ℝ)}
 
-/-- A bounded subset of `ℝ^ι` lies in a cube `[-R, R]^ι`. -/
+/-- A bounded subset of $`\mathbb{R}^{\iota}` lies in a cube $`[-R, R]^{\iota}`. -/
 theorem exists_abs_le [Finite ι] (hB : IsBounded B) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ x ∈ B, ∀ i, |x i| ≤ R := by
   have := Fintype.ofFinite ι
@@ -155,7 +165,7 @@ theorem exists_abs_le [Finite ι] (hB : IsBounded B) :
   exact ⟨max C 0, le_max_right _ _, fun x hx i ↦
     (Real.norm_eq_abs (x i) ▸ norm_le_pi_norm x i).trans ((hC x hx).trans (le_max_left _ _))⟩
 
-/-- A bounded subset of `ℝ^ι` contains only finitely many integer points. -/
+/-- A bounded subset of $`\mathbb{R}^{\iota}` contains only finitely many integer points. -/
 theorem finite_setOf_intCast_mem [Finite ι] (hB : IsBounded B) :
     {a : ι → ℤ | (fun i ↦ (a i : ℝ)) ∈ B}.Finite := by
   classical
@@ -164,9 +174,10 @@ theorem finite_setOf_intCast_mem [Finite ι] (hB : IsBounded B) :
   exact (Fintype.piFinset fun _ : ι ↦ Ico (-⌊R⌋) (⌊R⌋ + 1)).finite_toSet.subset
     fun a ha ↦ Fintype.mem_piFinset.mpr fun i ↦ TauCeti.mem_Ico_floor (hRB _ ha i)
 
-/-- For a bounded `B ⊆ ℝ^ι` there is a constant `C` such that, whenever `1 ≤ q ≤ r`, the integer
-points of `r • B` whose reduction modulo `q` lies in `S ⊆ (ℤ/qℤ)^ι` number at most
-`C · #S · (r / q) ^ n`, where `n` is the cardinality of `ι`. -/
+/-- For a bounded $`B \subseteq \mathbb{R}^{\iota}` there is a constant $`C` such that, whenever
+$`1 \le q \le r`, the integer points of $`r \cdot B` whose reduction modulo $`q` lies in
+$`S \subseteq (\mathbb{Z}/q\mathbb{Z})^{\iota}` number at most $`C \cdot \#S \cdot (r / q)^n`, where
+$`n` is the cardinality of {lean}`ι`. -/
 theorem exists_ncard_reduction_mem_le [Fintype ι] (hB : IsBounded B) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (r : ℝ) (q : ℕ) (S : Set (ι → ZMod q)), 0 < q → (q : ℝ) ≤ r →
       ({a : ι → ℤ | (fun i ↦ (a i : ℝ)) ∈ r • B ∧ (fun i ↦ (a i : ZMod q)) ∈ S}.ncard : ℝ) ≤
@@ -206,8 +217,9 @@ theorem exists_ncard_reduction_mem_le [Fintype ι] (hB : IsBounded B) :
         rw [Finset.sum_const, nsmul_eq_mul, Set.ncard_eq_toFinset_card', mul_pow]
         ring
 
-/-- The integer points in a dilate `r • B` of a bounded region in `ℝ^ι` number at most
-`C * r ^ n` for `r ≥ 1`, where `n` is the cardinality of `ι` and `C` depends only on `B`. -/
+/-- The integer points in a dilate $`r \cdot B` of a bounded region in $`\mathbb{R}^{\iota}` number
+at most $`C \cdot r^n` for $`r \ge 1`, where $`n` is the cardinality of {lean}`ι` and $`C` depends
+only on {lean}`B`. -/
 theorem exists_ncard_intCast_mem_smul_le [Fintype ι] (hB : IsBounded B) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ r : ℝ, 1 ≤ r →
       ({a : ι → ℤ | (fun i ↦ (a i : ℝ)) ∈ r • B}.ncard : ℝ) ≤ C * r ^ Fintype.card ι := by

@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # The error bracket for Frobenius-restricted Riesz sums
 
-The averaged Frobenius inequality has a main coefficient `P * m * b * (T / N) / 2`,
-where `P` counts the tops, `T` counts the thick set, and `N` is the size of the ambient
-group. Dividing by this coefficient makes the first two costs involving the scale term `a`
-proportional to `a / (m * b)` and `a * m / (k * b)`. The term that already contains `T`
-does not incur a reciprocal thick-set density. With `m` near the square root of the scale `x`,
-the resulting upper bound is `x ^ (1/2)` times a small power of `x`.
+The averaged Frobenius inequality has a main coefficient $`P \cdot m \cdot b \cdot (T / N) / 2`,
+where $`P` counts the tops, $`T` counts the thick set, and $`N` is the size of the ambient group.
+Dividing by this coefficient makes the first two costs involving the scale term $`a` proportional to
+$`a / (m \cdot b)` and $`a \cdot m / (k \cdot b)`. The term that already contains $`T` does not
+incur a reciprocal thick-set density. With $`m` near the square root of the scale $`x`, the
+resulting upper bound is $`x^{1/2}` times a small power of $`x`.
 
 The bracket is from Levent Alpöge's formalization of the Riemann hypothesis for Dirichlet
-L-functions (`Formalism.LFunctionChainParameters.ThickSetMeanBounds.proposition_size_bound`
+L-functions
+([Formalism.LFunctionChainParameters.ThickSetMeanBounds.proposition_size_bound][alpoege-rh-507]
 in [`LipschitzWeightAndMinimum.lean`][alpoege-rh]).
 
 [alpoege-rh]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LipschitzWeightAndMinimum.lean
+[alpoege-rh-507]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LipschitzWeightAndMinimum.lean#L507
 -/
 
 public section
@@ -53,7 +57,8 @@ private theorem le_frobeniusErrorBracket_normalized {x C ε N P T m b a k Y : �
     _ = _ := by
       by_cases hk : k = 0 <;> (field_simp [hk, hN, hP, hT, hm, hb]; ring)
 
-/-- Bounds on the first three terms of the Frobenius bracket after dividing by `P * m * b`. -/
+/-- Bounds on the first three terms of the Frobenius bracket after dividing by $`P \cdot m \cdot b`.
+-/
 private theorem frobeniusErrorBracket_core_le {x ε N P m b a k : ℝ}
     (hx : 1 ≤ x) (hb : 0 ≤ b)
     (hmlo : x ^ (1 / 2 - ε) ≤ m) (hmhi : m ≤ x ^ (1 / 2 + ε / 2))
@@ -99,8 +104,8 @@ private theorem frobeniusErrorBracket_core_le {x ε N P m b a k : ℝ}
     have hone : 1 ≤ x ^ (1 / 2 + 13 * ε / 8) := one_le_rpow hx (by linarith)
     linarith
 
-/-- A lower bound `x ^ (-e) * N / c ≤ P` on a count is an upper bound `c * x ^ e` on the
-reciprocal density `N / P`. -/
+/-- A lower bound $`x^{-e} \cdot N / c \le P` on a count is an upper bound $`c \cdot x^e` on the
+reciprocal density $`N / P`. -/
 private theorem div_le_mul_rpow_of_rpow_neg_mul_div_le {x e c N P : ℝ}
     (hx : 0 < x) (hc : 0 < c) (hP : 0 < P) (h : x ^ (-e) * N / c ≤ P) :
     N / P ≤ c * x ^ e := by
@@ -138,19 +143,20 @@ private theorem frobeniusErrorBracket_absorb {x C ε Y D B F R : ℝ}
         (mul_le_mul_of_nonneg_right (by gcongr) (by positivity))
     _ ≤ _ := by linarith
 
-/-- If `Y` satisfies the error bracket `h` of the averaged Frobenius inequality, then
-`Y ≤ x ^ (1/2 + (C + 3) ε)`: a square-root bound in the scale `x`, up to a loss of
-`x ^ ((C + 3) ε)`.
+/-- If {lean}`Y` satisfies the error bracket {lean}`h` of the averaged Frobenius inequality, then
+$`Y \le x^{1/2 + (C + 3) \varepsilon}`: a square-root bound in the scale {lean}`x`, up to a loss of
+$`x^{(C + 3) \varepsilon}`.
 
-The bracket `h` bounds `Y - 4 x ^ (1/2 + ε)`, weighted by the main coefficient
-`P * m * b * (T / N) / 2`, by the costs on its right-hand side, with `x ^ (C * ε)` the power of
-the scale lost in those costs. Here `P` counts the tops, `T` counts the thick set and `N` is the
-ambient group size; `hP` and `hT` bound their densities from below. The chain length `m` lies
-near `x ^ (1/2)` (`hmlo`, `hmhi`), the auxiliary parameter `k` lies between `x * m` and
-`N ^ 2 * x ^ (1/2 - ε)` (`hklo`, `hkhi`), and the scale term `a` is at most `2 * x * b` for its
-positive normalizer `b` (`ha`). The largeness condition `hlarge` absorbs the numerical
-constants into `x ^ (3 ε / 8)`. The theorem only uses these sizes, so no group structure or
-integrality of the parameters is required. -/
+The bracket {lean}`h` bounds $`Y - 4 x^{1/2 + \varepsilon}`, weighted by the main coefficient
+$`P \cdot m \cdot b \cdot (T / N) / 2`, by the costs on its right-hand side, with
+$`x^{C \cdot \varepsilon}` the power of the scale lost in those costs. Here {lean}`P` counts the
+tops, {lean}`T` counts the thick set and {lean}`N` is the ambient group size; {lean}`hP` and
+{lean}`hT` bound their densities from below. The chain length {lean}`m` lies near $`x^{1/2}`
+({lean}`hmlo`, {lean}`hmhi`), the auxiliary parameter {lean}`k` lies between $`x \cdot m` and
+$`N^2 \cdot x^{1/2 - \varepsilon}` ({lean}`hklo`, {lean}`hkhi`), and the scale term {lean}`a` is at
+most $`2 \cdot x \cdot b` for its positive normalizer {lean}`b` ({lean}`ha`). The largeness
+condition {lean}`hlarge` absorbs the numerical constants into $`x^{3 \varepsilon / 8}`. The theorem
+only uses these sizes, so no group structure or integrality of the parameters is required. -/
 theorem le_rpow_of_frobenius_error_bracket {x C ε N P T m b a k Y : ℝ}
     (hx : 1 ≤ x) (hlarge : 26 ≤ x ^ (3 * ε / 8)) (hC : 0 ≤ C)
     (hN : 0 < N) (hb : 0 < b)

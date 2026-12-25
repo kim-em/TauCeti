@@ -20,27 +20,30 @@ import TauCeti.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.Data.Nat.Interval
 import TauCeti.NumberTheory.Chebyshev.PowerTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotics for bounded factorial factorizations and Erdős problem 392
 
 This file constructs the initial smooth approximate factorization
-`Nat.factorialFactorizationInitial n M L` of `n!`, consisting of `M` copies of each
-`(n / L)`-smooth integer in `[n - n / M, n)`, bounds its prime-exponent balances and
-waste-and-score penalty, and deduces the two asymptotics for `Nat.factorialFactorCount`:
-* `Nat.factorialFactorCount_self_sub_isLittleO`:
-  `factorialFactorCount n n = n - n / log n + o(n / log n)`;
-* `Nat.factorialFactorCount_sq_sub_isLittleO` (Erdős problem 392):
-  `factorialFactorCount (n ^ 2) n = n / 2 - n / (2 log n) + o(n / log n)`.
+{forward_lean}`Nat.factorialFactorizationInitial n M L` of $`n!`, consisting of $`M` copies of each
+$`(n / L)`-smooth integer in $`[n - n / M, n)`, bounds its prime-exponent balances and
+waste-and-score penalty, and deduces the two asymptotics for {name}`Nat.factorialFactorCount`:
+* {forward}`Nat.factorialFactorCount_self_sub_isLittleO`:
+  $`\operatorname{factorialFactorCount}(n, n) = n - n / \log n + o(n / \log n)`;
+* {forward}`Nat.factorialFactorCount_sq_sub_isLittleO` (Erdős problem 392):
+  $`\operatorname{factorialFactorCount}(n^2, n) = n / 2 - n / (2 \log n) + o(n / \log n)`.
 
 ## References
 
-* A. Kontorovich, T. Tao and contributors, *Prime Number Theorem And …*, blueprint, §8.1,
+* A. Kontorovich, T. Tao and contributors, _Prime Number Theorem And …_, blueprint, §8.1,
   Theorems 8.1.1–8.1.2 (initial smooth factorization and score estimates).
-* T. F. Bloom, *Erdős problem #392*, <https://www.erdosproblems.com/392>.
-* T. Tao and contributors, *IEANTN: Integrated Explicit Analytic Number Theory Network*, the
-  Erdős 392 blueprint, <https://github.com/teorth/IEANTN>.
-* B. Alexeev et al., *Decomposing a factorial into large factors*, arXiv:2503.20170v4, §1.
+* T. F. Bloom, _Erdős problem #392_, {url}`https://www.erdosproblems.com/392`.
+* T. Tao and contributors, _IEANTN: Integrated Explicit Analytic Number Theory Network_, the
+  Erdős 392 blueprint, {url}`https://github.com/teorth/IEANTN`.
+* B. Alexeev et al., _Decomposing a factorial into large factors_, arXiv:2503.20170v4, §1.
 -/
 
 public section
@@ -51,40 +54,40 @@ namespace Nat
 
 /-! ### Initial smooth factorization -/
 
-/-- The `(n / L)`-smooth integers in `[n - n / M, n)`. -/
+/-- The $`(n / L)`-smooth integers in $`[n - n / M, n)`. -/
 def factorialFactorizationInitialSmoothSet (n M L : ℕ) : Finset ℕ :=
   (Finset.Ico (n - n / M) n).filter (· ∈ Nat.smoothNumbers (n / L))
 
-/-- Defining formula for `Nat.factorialFactorizationInitialSmoothSet`. -/
+/-- Defining formula for {name}`Nat.factorialFactorizationInitialSmoothSet`. -/
 theorem factorialFactorizationInitialSmoothSet_def (n M L : ℕ) :
     factorialFactorizationInitialSmoothSet n M L =
       (Finset.Ico (n - n / M) n).filter (· ∈ Nat.smoothNumbers (n / L)) := (rfl)
 
-/-- Membership criterion for `Nat.factorialFactorizationInitialSmoothSet`. -/
+/-- Membership criterion for {name}`Nat.factorialFactorizationInitialSmoothSet`. -/
 @[simp]
 theorem mem_factorialFactorizationInitialSmoothSet {n M L a : ℕ} :
     a ∈ factorialFactorizationInitialSmoothSet n M L ↔
       n - n / M ≤ a ∧ a < n ∧ a ∈ Nat.smoothNumbers (n / L) := by
   simp [factorialFactorizationInitialSmoothSet_def, and_assoc]
 
-/-- The initial approximate factorization `A₀` of `n!`, consisting of `M` copies of each
-`(n / L)`-smooth integer in `[n - n / M, n)`. -/
+/-- The initial approximate factorization $`A_0` of $`n!`, consisting of {lean}`M` copies of each
+$`(n / L)`-smooth integer in $`[n - n / M, n)`. -/
 def factorialFactorizationInitial (n M L : ℕ) : Multiset ℕ :=
   M • (factorialFactorizationInitialSmoothSet n M L).val
 
-/-- Defining formula for `Nat.factorialFactorizationInitial`. -/
+/-- Defining formula for {name}`Nat.factorialFactorizationInitial`. -/
 theorem factorialFactorizationInitial_def (n M L : ℕ) :
     factorialFactorizationInitial n M L =
       M • (factorialFactorizationInitialSmoothSet n M L).val := (rfl)
 
-/-- Membership criterion for `Nat.factorialFactorizationInitial`. -/
+/-- Membership criterion for {name}`Nat.factorialFactorizationInitial`. -/
 @[simp]
 theorem mem_factorialFactorizationInitial {n M L a : ℕ} :
     a ∈ factorialFactorizationInitial n M L ↔
       M ≠ 0 ∧ a ∈ factorialFactorizationInitialSmoothSet n M L := by
   rw [factorialFactorizationInitial_def, Multiset.mem_nsmul, Finset.mem_val]
 
-/-- Multiplicity of `a` in `Nat.factorialFactorizationInitial n M L`. -/
+/-- Multiplicity of {lean}`a` in {lean}`Nat.factorialFactorizationInitial n M L`. -/
 @[simp]
 theorem count_factorialFactorizationInitial (n M L a : ℕ) :
     (factorialFactorizationInitial n M L).count a =
@@ -93,7 +96,7 @@ theorem count_factorialFactorizationInitial (n M L a : ℕ) :
     Multiset.count_eq_of_nodup (Finset.nodup _), mul_ite, mul_one, mul_zero]
   simp only [Finset.mem_val]
 
-/-- Every element of `Nat.factorialFactorizationInitial n M L` lies in `[1, n]`. -/
+/-- Every element of {lean}`Nat.factorialFactorizationInitial n M L` lies in $`[1, n]`. -/
 theorem mem_factorialFactorizationInitial_bounds (n M L : ℕ) :
     ∀ a ∈ factorialFactorizationInitial n M L, 1 ≤ a ∧ a ≤ n := by
   intro a ha
@@ -101,7 +104,7 @@ theorem mem_factorialFactorizationInitial_bounds (n M L : ℕ) :
     (mem_factorialFactorizationInitial.1 ha).2
   exact ⟨Nat.pos_of_ne_zero (Nat.ne_zero_of_mem_smoothNumbers ha'.2.2), ha'.2.1.le⟩
 
-/-- The cardinality of `Nat.factorialFactorizationInitial n M L` is at most `n`. -/
+/-- The cardinality of {lean}`Nat.factorialFactorizationInitial n M L` is at most {lean}`n`. -/
 theorem card_factorialFactorizationInitial_le (n M L : ℕ) :
     (factorialFactorizationInitial n M L).card ≤ n := by
   rw [factorialFactorizationInitial_def, Multiset.card_nsmul, Finset.card_val]
@@ -113,8 +116,8 @@ theorem card_factorialFactorizationInitial_le (n M L : ℕ) :
     _ = M * (n / M) := by rw [Nat.sub_sub_self (Nat.div_le_self n M)]
     _ ≤ n := Nat.mul_div_le n M
 
-/-- For `2 ≤ M`, the waste of `Nat.factorialFactorizationInitial n M L` is at most
-`n * log (1 / (1 - 1 / M))`. -/
+/-- For $`2 \le M`, the waste of {lean}`Nat.factorialFactorizationInitial n M L` is at most
+{lean}`n * log (1 / (1 - 1 / M))`. -/
 theorem factorialFactorizationWaste_factorialFactorizationInitial_le {n M L : ℕ} (hM : 2 ≤ M) :
     factorialFactorizationWaste n (factorialFactorizationInitial n M L) ≤
       n * Real.log (1 / (1 - 1 / (M : ℝ))) := by
@@ -261,8 +264,8 @@ private lemma initialSmoothSet_prod_factorization {n M L p : ℕ} :
     factorization_prod_apply fun _ hm ↦
       Nat.ne_zero_of_mem_smoothNumbers (mem_factorialFactorizationInitialSmoothSet.1 hm).2.2]
 
-/-- For `n < (n / L) ^ 2` and primes `p ≥ n / L`, `factorialFactorizationInitial n M L` has no
-factor divisible by `p`, so its balance at `p` is `-(n / p)`. -/
+/-- For $`n < (n / L)^2` and primes $`p \ge n / L`, {lean}`factorialFactorizationInitial n M L` has
+no factor divisible by {lean}`p`, so its balance at {lean}`p` is $`-(n / p)`. -/
 theorem factorialFactorizationBalance_factorialFactorizationInitial_of_div_le {n M L p : ℕ}
     (hn2 : n < (n / L) ^ 2) (hp : p.Prime) (hp_ge : n / L ≤ p) :
     factorialFactorizationBalance n (factorialFactorizationInitial n M L) p =
@@ -283,8 +286,8 @@ theorem factorialFactorizationBalance_factorialFactorizationInitial_of_div_le {n
   rw [factorialFactorizationBalance_eq_sub, initialSmoothSet_prod_factorization,
     hsum0, mul_zero, hfac_n, Int.natCast_zero, zero_sub]
 
-/-- For `2 ≤ M` and every prime `p`, the balance of `factorialFactorizationInitial n M L` at `p`
-is at most `M * Nat.log p n`. -/
+/-- For $`2 \le M` and every prime {lean}`p`, the balance of
+{lean}`factorialFactorizationInitial n M L` at {lean}`p` is at most {lean}`M * Nat.log p n`. -/
 theorem factorialFactorizationBalance_factorialFactorizationInitial_le_mul_log {n M L p : ℕ}
     (hM : 2 ≤ M) (hp : p.Prime) :
     factorialFactorizationBalance n (factorialFactorizationInitial n M L) p ≤
@@ -303,7 +306,7 @@ theorem factorialFactorizationBalance_factorialFactorizationInitial_le_mul_log {
   have := Nat.mul_le_mul_left M hsum_le
   omega
 
-/-- For `2 ≤ M` and every prime `p` with `n < p ^ 2`, `balance_p ≤ M`. -/
+/-- For $`2 \le M` and every prime {lean}`p` with $`n < p^2`, $`\operatorname{balance}_p \le M`. -/
 theorem factorialFactorizationBalance_factorialFactorizationInitial_le_of_lt_sq {n M L p : ℕ}
     (hM : 2 ≤ M) (hp : p.Prime) (hnp : n < p ^ 2) :
     factorialFactorizationBalance n (factorialFactorizationInitial n M L) p ≤ M := by
@@ -312,7 +315,7 @@ theorem factorialFactorizationBalance_factorialFactorizationInitial_le_of_lt_sq 
   have h2 : M * Nat.log p n ≤ M := mul_log_le_of_lt_sq hnp
   omega
 
-/-- For `2 ≤ M` and every prime `p`, `balance_p ≤ M * log n / log 2`. -/
+/-- For $`2 \le M` and every prime {lean}`p`, $`\operatorname{balance}_p \le M \log n / \log 2`. -/
 theorem factorialFactorizationBalance_factorialFactorizationInitial_le {n M L p : ℕ}
     (hM : 2 ≤ M) (hp : p.Prime) :
     (factorialFactorizationBalance n (factorialFactorizationInitial n M L) p : ℝ) ≤
@@ -352,8 +355,9 @@ private lemma neg_mul_log_le_factorialFactorizationBalance_initial_of {n M L p :
   rw [factorialFactorizationBalance_eq_sub, initialSmoothSet_prod_factorization, hsum_eq]
   omega
 
-/-- For `2 ≤ M` and primes `p` with `n < p ^ 2` and `p < n / L`, every multiple of `p` in
-`[n - n / M, n)` is `(n / L)`-smooth, so `-(M : ℤ) ≤ balance_p`. -/
+/-- For $`2 \le M` and primes {lean}`p` with $`n < p^2` and $`p < n / L`, every multiple of
+{lean}`p` in $`[n - n / M, n)` is $`(n / L)`-smooth, so $`-M \le \operatorname{balance}_p` (as
+integers). -/
 theorem neg_le_factorialFactorizationBalance_factorialFactorizationInitial_of_lt_sq {n M L p : ℕ}
     (hM : 2 ≤ M) (hp : p.Prime) (hnp : n < p ^ 2) (hp_lt : p < n / L) :
     -(M : ℤ) ≤ factorialFactorizationBalance n (factorialFactorizationInitial n M L) p := by
@@ -363,8 +367,8 @@ theorem neg_le_factorialFactorizationBalance_factorialFactorizationInitial_of_lt
   have h2 : M * Nat.log p n ≤ M := mul_log_le_of_lt_sq hnp
   omega
 
-/-- For `2 ≤ M`, `n < (n / L) ^ 2`, and primes `L < p < n / L`, every multiple of `p` in
-`[n - n / M, n)` is `(n / L)`-smooth, so `-(M * log n / log 2) ≤ balance_p`. -/
+/-- For $`2 \le M`, $`n < (n / L)^2`, and primes $`L < p < n / L`, every multiple of {lean}`p` in
+$`[n - n / M, n)` is $`(n / L)`-smooth, so $`-(M \log n / \log 2) \le \operatorname{balance}_p`. -/
 theorem neg_le_factorialFactorizationBalance_factorialFactorizationInitial_of_gt {n M L p : ℕ}
     (hM : 2 ≤ M) (hn2 : n < (n / L) ^ 2) (hp : p.Prime) (hpL : L < p) (hp_lt : p < n / L) :
     -(M * (Real.log n / Real.log 2)) ≤
@@ -451,8 +455,8 @@ private lemma sum_Ico_sdiff_initialSmoothSet_factorization_le {n M L p : ℕ}
         exact (Finset.card_le_card (Finset.filter_subset _ _)).trans_eq
           (Nat.primesLE_card_eq_primeCounting n)
 
-/-- For `2 ≤ M`, `n < (n / L) ^ 2`, and primes `p ≤ L`,
-`-(M * log n / log 2 + M * L * π(n)) ≤ balance_p`. -/
+/-- For $`2 \le M`, $`n < (n / L)^2`, and primes $`p \le L`,
+$`-(M \log n / \log 2 + M L \pi(n)) \le \operatorname{balance}_p`. -/
 theorem neg_le_factorialFactorizationBalance_factorialFactorizationInitial_of_le {n M L p : ℕ}
     (hM : 2 ≤ M) (hn2 : n < (n / L) ^ 2) (hp : p.Prime) (hpL : p ≤ L) :
     -(M * (Real.log n / Real.log 2) + M * L * (Nat.primeCounting n : ℝ)) ≤
@@ -480,7 +484,7 @@ theorem neg_le_factorialFactorizationBalance_factorialFactorizationInitial_of_le
     _ ≤ (factorialFactorizationBalance n (factorialFactorizationInitial n M L) p : ℝ) := by
         exact_mod_cast hbal_ge
 
-/-! ### Initial score bound and `o(n)` score existence -/
+/-! ### Initial score bound and $`o(n)` score existence -/
 
 private lemma sum_penalty_le_of_div_le {n M L : ℕ} (hn2 : n < (n / L) ^ 2) :
     ∑ p ∈ (Nat.primesLE n).filter (n / L ≤ ·),
@@ -694,8 +698,9 @@ private lemma sum_penalty_le_of_sq_le {n M L : ℕ} (hM : 2 ≤ M) (hn2 : n < (n
         exact _root_.add_le_add (_root_.mul_le_mul_of_nonneg_right hcard1R (by positivity))
           (_root_.mul_le_mul_of_nonneg_right hcard2R hC)
 
-/-- Explicit upper bound on `factorialFactorizationScore n L (factorialFactorizationInitial n M L)`
-for `2 ≤ M` and `n < (n / L) ^ 2`. -/
+/-- Explicit upper bound on
+{lean}`factorialFactorizationScore n L (factorialFactorizationInitial n M L)` for $`2 \le M` and
+$`n < (n / L)^2`. -/
 theorem factorialFactorizationScore_factorialFactorizationInitial_le {n M L : ℕ}
     (hM : 2 ≤ M) (hn2 : n < (n / L) ^ 2) :
     factorialFactorizationScore n L (factorialFactorizationInitial n M L) ≤
@@ -800,8 +805,9 @@ private lemma primeCounting_div_mul_log_le {n M L : ℕ} {C ε : ℝ} (hC : 0 �
     _ = (2 * C * M / L) * n := by ring
     _ ≤ ε * n := mul_le_mul_of_nonneg_right hmid (Nat.cast_nonneg n)
 
-/-- For every `ε > 0` and all sufficiently large `n`, there exist a cutoff `L` and an approximate
-factorization `A` of `n!` into `[1, n]` with `factorialFactorizationScore n L A ≤ ε * n`. -/
+/-- For every $`\varepsilon > 0` and all sufficiently large $`n`, there exist a cutoff $`L` and an
+approximate factorization $`A` of $`n!` into $`[1, n]` with
+{forward_lean}`factorialFactorizationScore n L A ≤ ε * n`. -/
 theorem exists_factorialFactorizationScore_le_mul {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∃ L : ℕ, ∃ A : Multiset ℕ, (∀ a ∈ A, 1 ≤ a ∧ a ≤ n) ∧
       factorialFactorizationScore n L A ≤ ε * n := by
@@ -854,8 +860,8 @@ theorem exists_factorialFactorizationScore_le_mul {ε : ℝ} (hε : 0 < ε) :
 
 /-! ### Main asymptotics -/
 
-/-- **Factors of `n!` at most `n`.** The least number of factors at most `n` whose product is `n!`
-is `n - n / log n + o(n / log n)`. -/
+/-- *Factors of $`n!` at most $`n`.* The least number of factors at most $`n` whose product is $`n!`
+is $`n - n / \log n + o(n / \log n)`. -/
 theorem factorialFactorCount_self_sub_isLittleO :
     (fun n : ℕ ↦ (factorialFactorCount n n : ℝ) - (n - n / Real.log n))
       =o[atTop] fun n : ℕ ↦ (n : ℝ) / Real.log n := by
@@ -897,8 +903,8 @@ theorem factorialFactorCount_self_sub_isLittleO :
   rw [Real.norm_of_nonneg hlo, Real.norm_of_nonneg (_root_.div_nonneg hn_pos.le hlog_pos.le)]
   exact hup
 
-/-- **Erdős problem 392.** The least number of factors at most `n ^ 2` whose product is `n!` is
-`n / 2 - n / (2 log n) + o(n / log n)`. -/
+/-- *Erdős problem 392.* The least number of factors at most $`n^2` whose product is $`n!` is
+$`n / 2 - n / (2 \log n) + o(n / \log n)`. -/
 theorem factorialFactorCount_sq_sub_isLittleO :
     (fun n : ℕ ↦ (factorialFactorCount (n ^ 2) n : ℝ) - (n / 2 - n / (2 * Real.log n)))
       =o[atTop] fun n : ℕ ↦ (n : ℝ) / Real.log n := by

@@ -11,50 +11,58 @@ import Mathlib.LinearAlgebra.Matrix.Integer
 import TauCeti.Data.Nat.GCD
 import TauCeti.GroupTheory.DoubleCoset.Identity
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Congruence.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coprime multiplication in the `GL_n` Hecke ring
+# Coprime multiplication in the $`\operatorname{GL}_n` Hecke ring
 
-One row of the multiplication table of the integral Hecke ring of the arithmetic Hecke
-triple (Shimura, Proposition 3.16): when the determinants `∏ aᵢ`, `∏ bᵢ` are coprime, the
+One row of the multiplication table of the integral Hecke ring of the arithmetic Hecke triple
+(Shimura, Proposition 3.16): when the determinants $`\prod a_i`, $`\prod b_i` are coprime, the
 product of the two diagonal double cosets is again a single diagonal coset,
-`T(a) · T(b) = T(a * b)`.
+$`T(a) \cdot T(b) = T(a \cdot b)`.
 
-The two levels differ in what they assume. The set-level statement `mul_mem_doubleCoset_of_coprime`
+The two levels differ in what they assume. The set-level statement
+{forward (full := HeckeRing.GLn.mul_mem_doubleCoset_of_coprime)}`mul_mem_doubleCoset_of_coprime`
 needs only coprimality: a zero entry in one tuple forces the other tuple to be all ones (a zero
-entry makes that determinant `0`, and `Nat.Coprime 0 m` holds only for `m = 1`), so both
-diagonal representatives are `1` (the junk value of `natDiagGL` on the tuple with a zero entry,
-and `natDiagGL` of the all-ones tuple), and the claim reduces to `mapGL ℚ τ ∈ SLnZ n`. Only its
-private supporting lemmas, which are about genuine diagonal representatives, still carry
-`∀ i, 0 < a i`. The **ring-level** theorem
-`diagElem_mul_of_coprime` likewise needs no positivity at all: on a tuple with a zero entry both
-sides degenerate, so the identity survives.
-Both levels hold for every rank `n`.
+entry makes that determinant $`0`, and {forward_lean}`Nat.Coprime 0 m` holds only for $`m = 1`), so
+both diagonal representatives are $`1` (the junk value of
+{forward_lean (ns := HeckeRing.GLn)}`natDiagGL` on the tuple with a zero entry, and
+{forward_lean (ns := HeckeRing.GLn)}`natDiagGL` of the all-ones tuple), and the claim reduces to
+$`\operatorname{mapGL}(\mathbb{Q}, \tau) \in \operatorname{SLnZ}(n)`. Only its private supporting
+lemmas, which are about genuine diagonal representatives, still carry $`\forall i,\ 0 < a(i)`. The
+*ring-level* theorem
+{forward (full := HeckeRing.GLn.diagElem_mul_of_coprime)}`diagElem_mul_of_coprime` likewise needs no
+positivity at all: on a tuple with a zero entry both sides degenerate, so the identity survives.
+Both levels hold for every rank $`n`.
 
-The scalar row (Shimura 3.17) lives in `GLn/ScalarMul.lean`.
+The scalar row (Shimura 3.17) lives in
+{module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul`.
 
-The coprime case runs on a Chinese-remainder factorization of `SL_n(ℤ)`: modulo coprime
-`p`, `q` an element splits as a product of one element congruent to the identity mod `p` and
-one congruent to the identity mod `q`
-(`Matrix.SpecialLinearGroup.exists_mul_modEq_one_of_isCoprime`), which is what makes the two
+The coprime case runs on a Chinese-remainder factorization of $`\operatorname{SL}_n(\mathbb{Z})`:
+modulo coprime $`p`, $`q` an element splits as a product of one element congruent to the identity
+mod $`p` and one congruent to the identity mod $`q`
+({name}`Matrix.SpecialLinearGroup.exists_mul_modEq_one_of_isCoprime`), which is what makes the two
 diagonal sandwiches commute past each other.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GLn/CoprimeMul.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GLn/CoprimeMul.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck).
 
 ## Main results
 
-* `HeckeRing.GLn.mul_mem_doubleCoset_of_coprime`: the set-level statement — for tuples with
+* {forward}`HeckeRing.GLn.mul_mem_doubleCoset_of_coprime`: the set-level statement — for tuples with
   coprime determinants, a product of representatives lies in the double coset of the product
   tuple.
-* `HeckeRing.GLn.diagElem_mul_of_coprime`: the ring-level statement — `T(a) · T(b) = T(a * b)`
-  from **coprimality alone**; the zero-entry case degenerates as described above.
+* {forward}`HeckeRing.GLn.diagElem_mul_of_coprime`: the ring-level statement —
+  $`T(a) \cdot T(b) = T(a \cdot b)` from *coprimality alone*; the zero-entry case degenerates as
+  described above.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.16.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.16.
 -/
 
 public section
@@ -70,8 +78,9 @@ section Conjugation
 
 /-! ## Conjugating congruent elements across the diagonal
 
-An element of `SL_n(ℤ)` congruent to `1` modulo the full diagonal product conjugates
-across `natDiagGL n a` — on either side — to an integral matrix of determinant one. -/
+An element of $`\operatorname{SL}_n(\mathbb{Z})` congruent to $`1` modulo the full diagonal product
+conjugates across {forward_lean}`natDiagGL n a` — on either side — to an integral matrix of
+determinant one. -/
 
 private lemma conjugate_congruent_mem_SLnZ (a : Fin n → ℕ) (ha : ∀ i, 0 < a i)
     (τ : SpecialLinearGroup (Fin n) ℤ) (hcong : ∀ i j, (∏ k, (a k : ℤ)) ∣
@@ -162,11 +171,11 @@ end Conjugation
 
 section CoprimeCosets
 
-/-- **The set-level coprime product** (Shimura, Proposition 3.16, key step): sandwiching any
-`τ ∈ SL_n(ℤ)` between the diagonals of `a` and `b` stays inside the double coset of the
-diagonal of `a * b`, when the determinants are coprime. If an entry is zero, the other tuple
-is `1`, so both diagonal representatives are `1` and the claim reduces to
-`mapGL ℚ τ ∈ SLnZ n`. -/
+/-- *The set-level coprime product* (Shimura, Proposition 3.16, key step): sandwiching any
+$`\tau \in \operatorname{SL}_n(\mathbb{Z})` between the diagonals of {lean}`a` and {lean}`b` stays
+inside the double coset of the diagonal of $`a \cdot b`, when the determinants are coprime. If an
+entry is zero, the other tuple is $`1`, so both diagonal representatives are $`1` and the claim
+reduces to {lean}`mapGL ℚ τ ∈ SLnZ n`. -/
 lemma mul_mem_doubleCoset_of_coprime (a b : Fin n → ℕ)
     (hcop : Nat.Coprime (∏ i, a i) (∏ i, b i)) (τ : SpecialLinearGroup (Fin n) ℤ) :
     natDiagGL n a * mapGL ℚ τ * natDiagGL n b ∈
@@ -236,8 +245,8 @@ end CoprimeCosets
 
 section CoprimeIntegrality
 
-/-- A determinant-one rational matrix whose entries clear coprime denominators `pa` and `pb`
-is integral, hence lies in `SL_n(ℤ)`. -/
+/-- A determinant-one rational matrix whose entries clear coprime denominators {lean}`pa` and
+{lean}`pb` is integral, hence lies in $`\operatorname{SL}_n(\mathbb{Z})`. -/
 lemma mem_SLnZ_of_coprime_scaling (C : GL (Fin n) ℚ)
     (pa pb : ℕ) (hcop : Nat.Coprime pa pb) (h_det : (↑C : Matrix (Fin n) (Fin n) ℚ).det = 1)
     (h_a : ∀ i j, ∃ z : ℤ, (pa : ℚ) * (↑C : Matrix (Fin n) (Fin n) ℚ) i j = z)
@@ -272,10 +281,11 @@ lemma mem_SLnZ_of_coprime_scaling (C : GL (Fin n) ℚ)
   apply Units.ext
   exact hN_cast.symm
 
-/-- The full diagonal product absorbs one inverted diagonal entry: because `b q` divides
-`∏ k, b k`, scaling `c / b q` by the whole product leaves an integer.  This is the arithmetic
-endgame shared by `diagConj_scaling` and `diagConj_scaling_inv_right`, which differ only in
-which factor plays the role of `c`. -/
+/-- The full diagonal product absorbs one inverted diagonal entry: because {lean}`b q` divides
+{lean}`∏ k, b k`, scaling {lean}`c / b q` by the whole product leaves an integer. This is the
+arithmetic endgame shared by {forward}`HeckeRing.GLn.diagConj_scaling` and
+{forward}`HeckeRing.GLn.diagConj_scaling_inv_right`, which differ only in which factor plays the
+role of {lean}`c`. -/
 private lemma prod_mul_inv_isInt (b : Fin n → ℕ) (q : Fin n) (hbq : 0 < b q) (c : ℤ) :
     ∃ z : ℤ, (∏ k, (b k : ℚ)) * ((c : ℚ) * (b q : ℚ)⁻¹) = z := by
   have h_dvd : (b q : ℤ) ∣ ∏ k, (b k : ℤ) := Finset.dvd_prod_of_mem _ (Finset.mem_univ q)
@@ -289,7 +299,7 @@ private lemma prod_mul_inv_isInt (b : Fin n → ℕ) (q : Fin n) (hbq : 0 < b q)
   ring
 
 /-- Conjugating an integral matrix by the inverse-side diagonal scales entries by at worst
-the full diagonal product.  Only integrality of `σ`, the matrix being conjugated, is used —
+the full diagonal product.  Only integrality of {lean}`σ`, the matrix being conjugated, is used —
 neither invertibility nor determinant one — so this is stated for an arbitrary integral matrix. -/
 private lemma diagConj_scaling (a : Fin n → ℕ) (ha : ∀ i, 0 < a i)
     (σ : Matrix (Fin n) (Fin n) ℤ) (i j : Fin n) : ∃ z : ℤ, (∏ k, (a k : ℚ)) *
@@ -313,7 +323,7 @@ private lemma diagConj_scaling (a : Fin n → ℕ) (ha : ∀ i, 0 < a i)
   rw [h_C_entry]
   exact prod_mul_inv_isInt n a i (ha i) (σ i j * (a j : ℤ))
 
-/-- Companion of `diagConj_scaling` with the inverse on the other side: conjugating an
+/-- Companion of {name}`diagConj_scaling` with the inverse on the other side: conjugating an
 integral matrix by the diagonal itself, rather than by its inverse, likewise scales entries by
 at worst the full diagonal product. -/
 private lemma diagConj_scaling_inv_right (b : Fin n → ℕ) (hb : ∀ i, 0 < b i)
@@ -420,7 +430,7 @@ private lemma coprime_coupling_mem_H (a b : Fin n → ℕ)
   exact mem_SLnZ_of_coprime_scaling n C (∏ i, a i) (∏ i, b i) hcop h_det h_scale_a h_scale_b
 
 /-- The conjugated quotient of two first-component representatives is integral: the key
-step of the multiplicity bound, coupling the two coset decompositions through `κ`. -/
+step of the multiplicity bound, coupling the two coset decompositions through {lean}`κ`. -/
 private lemma out_conj_diagA_mem_H (a b : Fin n → ℕ) (ha_pos : ∀ i, 0 < a i)
     (hb_pos : ∀ i, 0 < b i) (hcop : Nat.Coprime (∏ i, a i) (∏ i, b i))
     (δa δb p₁ p₂ q₁ q₂ h₁a h₂a h₁b h₂b κ : GL (Fin n) ℚ)
@@ -509,31 +519,35 @@ private lemma multiplicity_coprime_le_one (a b : Fin n → ℕ) (ha_pos : ∀ i,
   obtain rfl : j₁ = j₂ := DoubleCoset.snd_eq_of_fst_eq hp₁ hp₂
   rfl
 
-/-- Coprime product in the integral `GL_n` Hecke ring (Shimura, Proposition 3.16):
-`T(a) · T(b) = T(a * b)` for entrywise positive `a`, `b` whose determinants `∏ aᵢ`, `∏ bᵢ`
-are coprime. Positivity is required — without it `natDiagGL` takes its junk value.
+/-- Coprime product in the integral $`\operatorname{GL}_n` Hecke ring (Shimura, Proposition 3.16):
+$`T(a) \cdot T(b) = T(a \cdot b)` for entrywise positive {lean}`a`, {lean}`b` whose determinants
+$`\prod a_i`, $`\prod b_i` are coprime. Positivity is required — without it {name}`natDiagGL` takes
+its junk value.
 
-Deliberately **not** `@[simp]`, unlike the parallel scalar theorem `diagElem_const_mul`. The
-`simpNF` linter rejects the attribute here — "left-hand side does not simplify, when using the
-simp lemma on itself … this usually means that it will never apply" — because the side
-condition is coprimality of two products, which `simp` cannot discharge from the bare
-left-hand side. `diagElem_const_mul` differs materially: its side conditions are positivity,
-which `simp` can discharge. Cite this one explicitly instead.
+Deliberately *not* {attr}`@[simp]`, unlike the parallel scalar theorem
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul")}`HeckeRing.GLn.diagElem_const_mul`.
+The {name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects the attribute here — "left-hand
+side does not simplify, when using the simp lemma on itself … this usually means that it will never
+apply" — because the side condition is coprimality of two products, which {tactic}`simp` cannot
+discharge from the bare left-hand side.
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul")}`HeckeRing.GLn.diagElem_const_mul`
+differs materially: its side conditions are positivity, which {tactic}`simp` can discharge. Cite
+this one explicitly instead.
 
-This is the positive case; the public `diagElem_mul_of_coprime` below reduces to it. -/
+This is the positive case; the public {forward}`diagElem_mul_of_coprime` below reduces to it. -/
 private theorem diagElem_mul_of_coprime_of_pos (a b : Fin n → ℕ) (ha_pos : ∀ i, 0 < a i)
     (hb_pos : ∀ i, 0 < b i) (hcop : Nat.Coprime (∏ i, a i) (∏ i, b i)) :
     diagElem a * diagElem b = diagElem (a * b) :=
   diagElem_mul_of_mulMap_eq _ _ _ (mulMap_coprime_eq n a b hcop)
     (multiplicity_coprime_le_one n a b ha_pos hb_pos hcop _)
 
-/-- Coprime product in the integral `GL_n` Hecke ring (Shimura, Proposition 3.16):
-`T(a) · T(b) = T(a * b)` whenever the determinants `∏ aᵢ`, `∏ bᵢ` are coprime.
+/-- Coprime product in the integral $`\operatorname{GL}_n` Hecke ring (Shimura, Proposition 3.16):
+$`T(a) \cdot T(b) = T(a \cdot b)` whenever the determinants $`\prod a_i`, $`\prod b_i` are coprime.
 
-Coprimality is the only hypothesis. `natDiagGL` sends a tuple with a zero entry to its junk
-value `1`, and coprimality forces the *other* tuple to be all ones there: a zero entry makes
-that determinant `0`, and `Nat.Coprime 0 m` holds only for `m = 1`. Both sides then collapse to
-the same element. -/
+Coprimality is the only hypothesis. {name}`natDiagGL` sends a tuple with a zero entry to its junk
+value $`1`, and coprimality forces the _other_ tuple to be all ones there: a zero entry makes that
+determinant $`0`, and {forward_lean}`Nat.Coprime 0 m` holds only for $`m = 1`. Both sides then
+collapse to the same element. -/
 theorem diagElem_mul_of_coprime (a b : Fin n → ℕ)
     (hcop : Nat.Coprime (∏ i, a i) (∏ i, b i)) :
     diagElem a * diagElem b = diagElem (a * b) := by

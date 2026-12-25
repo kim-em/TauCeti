@@ -12,19 +12,22 @@ import Mathlib.Analysis.Normed.Ring.Finite
 import TauCeti.GroupTheory.FiniteAbelian.SubgroupAverage
 import TauCeti.NumberTheory.FrobeniusRiesz.CapReplacement
 
+set_option doc.verso true
+
 /-!
 # Averaging Frobenius character remainders over translates
 
-In the character expansion of a Frobenius-restricted Riesz sum, the indices contributing
-at a thick place are `d * u * s * t⁻¹`, with translate `u`, thick point `s` and top `t`.
-After replacing the thick caps by a common cap and dropping the thin terms, averaging over
-the translate subgroup keeps only the characters trivial on it. The original Frobenius
-normalization then gives the ratio of the thick count to the full index count. This reduces the
-estimate to weighted character sums over the tops.
+In the character expansion of a Frobenius-restricted Riesz sum, the indices contributing at a thick
+place are $`d \cdot u \cdot s \cdot t^{-1}`, with translate $`u`, thick point $`s` and top $`t`.
+After replacing the thick caps by a common cap and dropping the thin terms, averaging over the
+translate subgroup keeps only the characters trivial on it. The original Frobenius normalization
+then gives the ratio of the thick count to the full index count. This reduces the estimate to
+weighted character sums over the tops.
 
-The application and normalization come from L. Alpöge's
-`Deduction.CharacterBalanceMoves.core` and `Deduction.CharacterBalanceMoves.one_char`
-(`Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean`).
+The application and normalization come from L. Alpöge's the source's lemma
+Deduction.CharacterBalanceMoves.core and the source's lemma
+Deduction.CharacterBalanceMoves.one\_char (the source file
+Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean).
 -/
 
 public section
@@ -37,8 +40,9 @@ namespace Subgroup
 variable {G ι κ : Type*} [Group G]
 
 open scoped Classical in
-/-- Averaging frozen thick terms retains only the characters trivial on `H`. The factor
-`steps.card * b * T.card / J.card` uses the full index set `J`, not the thick translate. -/
+/-- Averaging frozen thick terms retains only the characters trivial on {lean}`H`. The factor
+{lean}`steps.card * b * T.card / J.card` uses the full index set {lean}`J`, not the thick translate.
+-/
 theorem expect_sum_sum_expect_ite_mem_image_eq_card_mul_sum_filter (H : Subgroup G) [Fintype H]
     (J tops : Finset G) (T : Finset H) (steps : Finset κ) (C : Finset ι) (χ : ι → G →* ℂ) (d : G)
     (b : ℝ) (F : ι → G → ℂ) (hunit : ∀ i ∈ C, ∀ t ∈ tops, ‖χ i t‖ = 1)

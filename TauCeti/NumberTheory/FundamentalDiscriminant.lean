@@ -12,50 +12,55 @@ import TauCeti.NumberTheory.SumTwoSquares
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.RingTheory.PrincipalIdealDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental discriminants: basic API
 
-Generic facts about Mathlib's `Int.IsFundamentalDiscr`, independent of any quadratic-field or
+Generic facts about Mathlib's {name}`Int.IsFundamentalDiscr`, independent of any quadratic-field or
 prime-discriminant theory.
 
 ## Main results
 
-* `Int.decidablePredIsFundamentalDiscr`: being a fundamental discriminant is decidable, through
-  congruences mod `4` and squarefreeness of natural numbers, so the kernel can check it.
-* `Int.isFundamentalDiscr_one`, `Int.IsFundamentalDiscr.natAbs_eq_one_iff`: `1` is the unique
-  fundamental discriminant of absolute value `1`.
-* `Int.IsFundamentalDiscr.not_sixteen_dvd`: a fundamental discriminant is not divisible by `16`.
-* `Int.IsFundamentalDiscr.mul`: coprime fundamental discriminants have fundamental product.
-* `Int.IsFundamentalDiscr.not_isSquare_rat`: a fundamental discriminant other than `1` is not a
-  rational square, so `ℚ(√D)` is a genuine quadratic field.
-* `Int.exists_isFundamentalDiscr_eq_sq_mul`: every discriminant `D ≡ 0, 1 (mod 4)` is
-  `f² D₀` for a fundamental discriminant `D₀`.
-* `Int.IsFundamentalDiscr.eq_neg_four_or_eq_neg_eight_or_exists_prime_of_card_primeFactors_eq_one`:
-  a negative fundamental discriminant with a single prime factor is `-4`, `-8` or `-p` for a prime
-  `p ≡ 3 (mod 4)`.
-* `Int.IsFundamentalDiscr.eq_sq_add_sq_iff`: a fundamental discriminant is a sum of two integer
-  squares exactly when it is positive and no prime `p ≡ 3 (mod 4)` divides it.
+* {forward}`Int.decidablePredIsFundamentalDiscr`: being a fundamental discriminant is decidable,
+  through congruences mod $`4` and squarefreeness of natural numbers, so the kernel can check it.
+* {forward}`Int.isFundamentalDiscr_one`, {forward}`Int.IsFundamentalDiscr.natAbs_eq_one_iff`: $`1`
+  is the unique fundamental discriminant of absolute value $`1`.
+* {forward}`Int.IsFundamentalDiscr.not_sixteen_dvd`: a fundamental discriminant is not divisible by
+  $`16`.
+* {forward}`Int.IsFundamentalDiscr.mul`: coprime fundamental discriminants have fundamental product.
+* {forward}`Int.IsFundamentalDiscr.not_isSquare_rat`: a fundamental discriminant other than $`1` is
+  not a rational square, so $`\mathbb{Q}(\sqrt{D})` is a genuine quadratic field.
+* {forward}`Int.exists_isFundamentalDiscr_eq_sq_mul`: every discriminant
+  $`D \equiv 0, 1 (\operatorname{mod}(4))` is $`f^2 D_0` for a fundamental discriminant $`D_0`.
+* {forward}`Int.IsFundamentalDiscr.eq_neg_four_or_eq_neg_eight_or_exists_prime_of_card_primeFactors_eq_one`:
+  a negative fundamental discriminant with a single prime factor is $`-4`, $`-8` or $`-p` for a
+  prime $`p \equiv 3 (\operatorname{mod}(4))`.
+* {forward}`Int.IsFundamentalDiscr.eq_sq_add_sq_iff`: a fundamental discriminant is a sum of two
+  integer squares exactly when it is positive and no prime $`p \equiv 3 (\operatorname{mod}(4))`
+  divides it.
 -/
 
 public section
 
 namespace Int
 
-/-- Being a fundamental discriminant is decidable: by `Int.isFundamentalDiscr_iff_squarefree` it
-comes down to congruences mod `4` and the squarefreeness of natural numbers. -/
+/-- Being a fundamental discriminant is decidable: by {name}`Int.isFundamentalDiscr_iff_squarefree`
+it comes down to congruences mod $`4` and the squarefreeness of natural numbers. -/
 instance decidablePredIsFundamentalDiscr : DecidablePred IsFundamentalDiscr := fun D =>
   decidable_of_iff ((D % 4 = 1 ∧ Squarefree D.natAbs) ∨
       (D % 4 = 0 ∧ Squarefree (D / 4).natAbs ∧ (D / 4 % 4 = 2 ∨ D / 4 % 4 = 3))) <| by
     rw [isFundamentalDiscr_iff_squarefree, squarefree_natAbs, squarefree_natAbs]
 
-/-- `1` is a fundamental discriminant, corresponding to the trivial quadratic extension. -/
+/-- $`1` is a fundamental discriminant, corresponding to the trivial quadratic extension. -/
 @[simp]
 theorem isFundamentalDiscr_one : IsFundamentalDiscr 1 :=
   isFundamentalDiscr_iff_squarefree.mpr (Or.inl ⟨rfl, squarefree_one⟩)
 
-/-- Among fundamental discriminants, `1` is the only one of absolute value `1`, since `-1 ≡ 3`
-modulo `4`. -/
+/-- Among fundamental discriminants, $`1` is the only one of absolute value $`1`, since
+$`-1 \equiv 3` modulo $`4`. -/
 theorem IsFundamentalDiscr.natAbs_eq_one_iff {D : ℤ} (hD : IsFundamentalDiscr D) :
     D.natAbs = 1 ↔ D = 1 := by
   refine ⟨fun h ↦ (Int.natAbs_eq_iff.mp h).resolve_right fun hneg ↦ ?_, fun h ↦ by simp [h]⟩
@@ -67,7 +72,8 @@ theorem IsFundamentalDiscr.neZero_natAbs {D : ℤ} (hD : IsFundamentalDiscr D) :
     NeZero D.natAbs :=
   ⟨Int.natAbs_ne_zero.mpr hD.ne_zero⟩
 
-/-- A fundamental discriminant is not divisible by `16`: it is odd, or `4 * x` with `4 ∤ x`. -/
+/-- A fundamental discriminant is not divisible by $`16`: it is odd, or $`4 \cdot x` with
+$`4 \nmid x`. -/
 theorem IsFundamentalDiscr.not_sixteen_dvd {D : ℤ} (hD : IsFundamentalDiscr D) :
     ¬ (16 : ℤ) ∣ D := by
   rintro ⟨k, hk⟩
@@ -99,8 +105,9 @@ theorem IsFundamentalDiscr.mul {D E : ℤ} (hD : IsFundamentalDiscr D)
       ⟨(hcop.of_isCoprime_of_dvd_right (dvd_mul_left e 4)).isRelPrime, hDsf, hEsf⟩, ?_⟩
     simpa only [Int.mul_emod, hDodd, one_mul, Int.emod_emod] using hEmod
 
-/-- A fundamental discriminant other than `1` is not a rational square. Consequently `ℚ(√D)` is a
-genuine quadratic field: this is what keeps the genus-field constructions non-degenerate. -/
+/-- A fundamental discriminant other than $`1` is not a rational square. Consequently
+$`\mathbb{Q}(\sqrt{D})` is a genuine quadratic field: this is what keeps the genus-field
+constructions non-degenerate. -/
 theorem IsFundamentalDiscr.not_isSquare_rat {D : ℤ} (hD : IsFundamentalDiscr D)
     (h1 : D ≠ 1) : ¬ IsSquare ((D : ℤ) : ℚ) := by
   rcases isFundamentalDiscr_iff_squarefree.mp hD with ⟨-, hsf⟩ | ⟨h0, hmsf, hm4⟩
@@ -113,10 +120,11 @@ theorem IsFundamentalDiscr.not_isSquare_rat {D : ℤ} (hD : IsFundamentalDiscr D
     exact fun h => hmsf.isSquare_intCast_rat_iff_eq_one.not.mpr hm1
       (by simpa using h.div (⟨2, by norm_num⟩ : IsSquare (4 : ℚ)))
 
-/-- **Every discriminant is a square times a fundamental discriminant.** If
-`D ≡ 0, 1 (mod 4)`, then `D = f² D₀` for a natural number `f` and a fundamental
-discriminant `D₀`. Write `D = b² a` with `a` squarefree: if `a ≡ 1 (mod 4)` take `D₀ = a`;
-otherwise `a ≡ 2, 3 (mod 4)` forces `b` to be even, and `D₀ = 4 a`. -/
+/-- *Every discriminant is a square times a fundamental discriminant.* If
+$`D \equiv 0, 1 (\operatorname{mod}(4))`, then $`D = f^2 D_0` for a natural number $`f` and a
+fundamental discriminant $`D_0`. Write $`D = b^2 a` with $`a` squarefree: if
+$`a \equiv 1 (\operatorname{mod}(4))` take $`D_0 = a`; otherwise
+$`a \equiv 2, 3 (\operatorname{mod}(4))` forces $`b` to be even, and $`D_0 = 4 a`. -/
 theorem exists_isFundamentalDiscr_eq_sq_mul {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1) :
     ∃ (f : ℕ) (D₀ : ℤ), IsFundamentalDiscr D₀ ∧ D = f ^ 2 * D₀ := by
   obtain ⟨b, a, rfl, ha⟩ := exists_sq_mul_squarefree D
@@ -133,11 +141,13 @@ theorem exists_isFundamentalDiscr_eq_sq_mul {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 
   exact ⟨c.natAbs, 4 * a, isFundamentalDiscr_four_mul.mpr ⟨ha, ha23⟩,
     by rw [Int.natAbs_sq]; ring⟩
 
-/-- **Negative fundamental discriminants with one prime factor.** A negative fundamental
-discriminant divisible by exactly one prime is `-4`, `-8`, or `-p` for a prime `p ≡ 3 (mod 4)`:
-in the odd case `D` is squarefree, so `|D|` is that prime, and `D ≡ 1 (mod 4)` forces
-`p ≡ 3 (mod 4)`; in the even case `D = 4m` with `m` squarefree and `2` the only prime dividing it,
-so `m ∈ {-1, -2}`. -/
+/-- *Negative fundamental discriminants with one prime factor.* A negative fundamental discriminant
+divisible by exactly one prime is $`-4`, $`-8`, or $`-p` for a prime
+$`p \equiv 3 (\operatorname{mod}(4))`: in the odd case {lean}`D` is squarefree, so $`|D|` is that
+prime, and $`D \equiv 1 (\operatorname{mod}(4))` forces $`p \equiv 3 (\operatorname{mod}(4))`; in
+the even case $`D = 4m` with $`m` squarefree and $`2` the only prime dividing it, so
+$`m \in \{-1, -2\}`.
+-/
 theorem IsFundamentalDiscr.eq_neg_four_or_eq_neg_eight_or_exists_prime_of_card_primeFactors_eq_one
     {D : ℤ} (hD : IsFundamentalDiscr D) (hneg : D < 0) (ht : D.natAbs.primeFactors.card = 1) :
     D = -4 ∨ D = -8 ∨ ∃ p : ℕ, p.Prime ∧ p % 4 = 3 ∧ D = -p := by
@@ -161,12 +171,13 @@ theorem IsFundamentalDiscr.eq_neg_four_or_eq_neg_eight_or_exists_prime_of_card_p
     rcases Finset.subset_singleton_iff.mp hsub with h | h <;>
       rw [h] at habs <;> simp only [Finset.prod_empty, Finset.prod_singleton] at habs <;> omega
 
-/-- **The two-square criterion for fundamental discriminants.** A fundamental discriminant `D` is
-a sum of two integer squares if and only if `D > 0` and no prime `p ≡ 3 (mod 4)` divides `D`. An
-odd prime divides a fundamental discriminant at most once, so the even-valuation condition of
-Fermat's criterion `Int.eq_sq_add_sq_iff` becomes the absence of such prime divisors. The
-squares need not be coprime or nonzero, as in `8 = 2² + 2²`. Fundamentality is needed: `9 = 0² + 3²`
-is divisible by `3`. -/
+/-- *The two-square criterion for fundamental discriminants.* A fundamental discriminant {lean}`D`
+is a sum of two integer squares if and only if $`D > 0` and no prime
+$`p \equiv 3 (\operatorname{mod}(4))` divides {lean}`D`. An odd prime divides a fundamental
+discriminant at most once, so the even-valuation condition of Fermat's criterion
+{name}`Int.eq_sq_add_sq_iff` becomes the absence of such prime divisors. The squares need not be
+coprime or nonzero, as in $`8 = 2^2 + 2^2`. Fundamentality is needed: $`9 = 0^2 + 3^2` is divisible
+by $`3`. -/
 theorem IsFundamentalDiscr.eq_sq_add_sq_iff {D : ℤ} (hD : IsFundamentalDiscr D) :
     (∃ x y : ℤ, D = x ^ 2 + y ^ 2) ↔ 0 < D ∧ ∀ p : ℕ, p.Prime → (p : ℤ) ∣ D → p % 4 ≠ 3 := by
   rw [Int.eq_sq_add_sq_iff, hD.ne_zero.symm.le_iff_lt]

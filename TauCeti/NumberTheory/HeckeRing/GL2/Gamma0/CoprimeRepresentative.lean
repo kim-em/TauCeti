@@ -9,43 +9,49 @@ public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Basic
 import Mathlib.Data.Nat.ChineseRemainder
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 public import Mathlib.RingTheory.Int.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coprime representatives under the two-sided `Γ₀(N)` action
+# Coprime representatives under the two-sided $`\Gamma_0(N)` action
 
-An element of `Δ₀(N)` whose integral matrix is **primitive** — no prime divides all four
-entries — can be moved by the two-sided `Γ₀(N)` action to a representative whose upper-left
-entry is coprime to a prescribed modulus `c`, provided `c` is coprime to `N`. The `Δ₀(N)`
+An element of $`\Delta_0(N)` whose integral matrix is *primitive* — no prime divides all four
+entries — can be moved by the two-sided $`\Gamma_0(N)` action to a representative whose upper-left
+entry is coprime to a prescribed modulus $`c`, provided $`c` is coprime to $`N`. The $`\Delta_0(N)`
 shape is preserved: the translate is still integral, its lower-left entry is still divisible
-by `N`, and its upper-left entry is still coprime to `N` — now coprime to `c` as well. (Coprime
-to `N`, not a unit in `ℤ`: nothing here proves the entry is `±1`.)
+by $`N`, and its upper-left entry is still coprime to $`N` — now coprime to $`c` as well. (Coprime
+to $`N`, not a unit in $`\mathbb{Z}`: nothing here proves the entry is $`\pm1`.)
 
-The mechanism is local-to-global. For a single prime `p ∤ N` not dividing all of `A`, one of
-the four choices `(l, t) ∈ {0,1}²` already makes `A₀₀ + l·A₁₀ + N·t·(A₀₁ + l·A₁₁)` prime to
-`p`; primitivity is exactly what guarantees such a choice exists. Those independent local
-choices are then glued by the Chinese remainder theorem over `c.primeFactors`, and the entry
-depends on `l` and `t` only modulo `p`, so the glued pair inherits every local choice at once.
-The resulting `l₀, t₀` are read off as the unipotent matrices `!![1, l₀; 0, 1]` and
-`!![1, 0; N·t₀, 1]`, both of determinant `1` and both in `Γ₀(N)`.
+The mechanism is local-to-global. For a single prime $`p \nmid N` not dividing all of $`A`, one of
+the four choices $`(l, t) \in \{0,1\}^2` already makes
+$`A_{00} + l\cdot A_{10} + N\cdot t\cdot(A_{01} + l\cdot A_{11})` prime to $`p`; primitivity is
+exactly what guarantees such a choice exists. Those independent local choices are then glued by the
+Chinese remainder theorem over {name}`Nat.primeFactors` of $`c`, and the entry depends on $`l` and
+$`t` only modulo $`p`, so the glued pair inherits every local choice at once. The resulting
+$`l_0, t_0` are read off as the unipotent matrices {forward_lean}`!![1, l₀; 0, 1]` and
+{forward_lean}`!![1, 0; N * t₀, 1]`, both of determinant $`1` and both in $`\Gamma_0(N)`.
 
-Together with `exists_primitive_content_quotient`, which divides out the content so that
-primitivity may be assumed, this is the reduction behind Shimura's Proposition 3.8 at level
-`Γ₀(N)`: it is what lets a statement about `Δ₀(N)` double cosets be proved for coprime
-representatives first.
+Together with
+{name (full := HeckeRing.GL2.exists_primitive_content_quotient)}`exists_primitive_content_quotient`,
+which divides out the content so that primitivity may be assumed, this is the reduction behind
+Shimura's Proposition 3.8 at level $`\Gamma_0(N)`: it is what lets a statement about $`\Delta_0(N)`
+double cosets be proved for coprime representatives first.
 
-Ported from the AINTLIB `LeanModularForms` project (Chris Birkbeck),
-[`HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean`](https://github.com/CBirkbeck/AINTLIB),
-declaration `Gamma0_two_sided_coprime_rep_prim`. Two hypotheses the source carries but never
-uses — membership of `g` in `Δ₀(N)`, and `c ∣ det A` — are dropped here.
+Ported from the AINTLIB LeanModularForms project (Chris Birkbeck),
+file [AtkinLehner.lean](https://github.com/CBirkbeck/AINTLIB) in its directory
+HeckeRIngs/GLn/CongruenceHecke, from the source's lemma giving a two-sided coprime representative
+of a primitive matrix. Two hypotheses the source carries but never uses — membership of $`g` in
+$`\Delta_0(N)`, and $`c \mid \det A` — are dropped here.
 
 ## Main results
 
-* `HeckeRing.GL2.exists_gamma0_mul_mul_coprime_upperLeft`: the two-sided clearing.
+* {forward}`HeckeRing.GL2.exists_gamma0_mul_mul_coprime_upperLeft`: the two-sided clearing.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.8.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.8.
 -/
 
 public section
@@ -60,8 +66,9 @@ variable (N : ℕ)
 
 /-! ### The arithmetic core -/
 
-/-- **Avoiding one prime.** If `p` divides neither the modulus `M` nor all four entries of `A`,
-some `l, t` make `A₀₀ + l·A₁₀ + M·t·(A₀₁ + l·A₁₁)` prime to `p`. -/
+/-- *Avoiding one prime.* If {lean}`p` divides neither the modulus {lean}`M` nor all four entries of
+{lean}`A`, some $`l, t` make $`A_{00} + l\cdot A_{10} + M\cdot t\cdot(A_{01} + l\cdot A_{11})` prime
+to {lean}`p`. -/
 private lemma entry_clear_prime (A : Matrix (Fin 2) (Fin 2) ℤ) (M : ℤ)
     (p : ℕ) (hp : p.Prime) (hpM : ¬((p : ℤ) ∣ M))
     (hprim : ¬((p : ℤ) ∣ A 0 0 ∧ (p : ℤ) ∣ A 0 1 ∧
@@ -92,15 +99,16 @@ private lemma entry_clear_prime (A : Matrix (Fin 2) (Fin 2) ℤ) (M : ℤ)
     have hgap : A 0 0 + 0 * A 1 0 + M * 0 * (A 0 1 + 0 * A 1 1) = A 0 0 := by ring
     exact ⟨0, 0, by rw [hgap]; exact ha⟩
 
-/-- **Congruence transport.** The entry expression depends on `l` and `t` only modulo `n`:
-it is built from them by addition and multiplication, and `Int.ModEq` is a ring congruence. -/
+/-- *Congruence transport.* The entry expression depends on {lean}`l` and {lean}`t` only modulo
+{lean}`n`: it is built from them by addition and multiplication, and {name}`Int.ModEq` is a ring
+congruence. -/
 private lemma entry_congr_mod (n l l' t t' a b c d M : ℤ)
     (hl : l ≡ l' [ZMOD n]) (ht : t ≡ t' [ZMOD n]) :
     (a + l * c + M * t * (b + l * d)) ≡ (a + l' * c + M * t' * (b + l' * d)) [ZMOD n] :=
   ((Int.ModEq.refl a).add (hl.mul_right c)).add
     (((Int.ModEq.refl M).mul ht).mul ((Int.ModEq.refl b).add (hl.mul_right d)))
 
-/-- **From `Nat.ModEq` at the reduced representative to `Int.ModEq`.** -/
+/-- *From {name}`Nat.ModEq` at the reduced representative to {name}`Int.ModEq`.* -/
 private lemma intCast_modEq_of_modEq_toNat (m p : ℕ) (x : ℤ) (hp : (p : ℤ) ≠ 0)
     (h : Nat.ModEq p m (x % (p : ℤ)).toNat) : x ≡ (m : ℤ) [ZMOD (p : ℤ)] := by
   refine Int.modEq_iff_dvd.mpr ?_
@@ -110,10 +118,10 @@ private lemma intCast_modEq_of_modEq_toNat (m p : ℕ) (x : ℤ) (hp : (p : ℤ)
     exact ⟨-(x / p), by rw [Int.emod_def]; ring⟩
   exact ⟨-a' + b', by linear_combination -ha' + hb'⟩
 
-/-- **Simultaneous solution across the prime factors.** Any prescription of residues at the
-primes dividing `c` is realised by a single natural number, because distinct primes are
+/-- *Simultaneous solution across the prime factors.* Any prescription of residues at the
+primes dividing {lean}`c` is realised by a single natural number, because distinct primes are
 coprime. This is the only place the Chinese remainder theorem enters, and the clearing
-argument below applies it twice — once for `l`, once for `t`. -/
+argument below applies it twice — once for $`l`, once for $`t`. -/
 private lemma exists_modEq_forall_primeFactors (a : ℕ → ℕ) (c : ℕ) :
     ∃ x : ℕ, ∀ p ∈ c.primeFactors, Nat.ModEq p x (a p) := by
   have hpw : (c.primeFactors : Set ℕ).Pairwise (Function.onFun Nat.Coprime id) := by
@@ -126,16 +134,17 @@ private lemma exists_modEq_forall_primeFactors (a : ℕ → ℕ) (c : ℕ) :
   obtain ⟨x, hx⟩ := Nat.chineseRemainderOfFinset a id c.primeFactors hpnz hpw
   exact ⟨x, fun p hp ↦ by simpa using hx p hp⟩
 
-/-- **Coprimality from prime-wise non-divisibility**, in the `ℤ`-against-`ℕ` spelling the
-clearing argument produces. The content is `Nat.coprime_of_dvd`; only the coercions are new. -/
+/-- *Coprimality from prime-wise non-divisibility*, in the $`\mathbb{Z}`-against-$`\mathbb{N}`
+spelling the clearing argument produces. The content is {name}`Nat.coprime_of_dvd`; only the
+coercions are new. -/
 private lemma gcd_eq_one_of_forall_prime_not_dvd (x : ℤ) (c : ℕ)
     (h : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ (c : ℤ) → ¬((p : ℤ) ∣ x)) : Int.gcd x c = 1 :=
   Nat.coprime_of_dvd fun p hp hpx hpc ↦
     h p hp (Int.natCast_dvd_natCast.mpr hpc) (Int.natCast_dvd.mpr hpx)
 
-/-- **Avoiding every prime of `c` at once.** The per-prime choices of `entry_clear_prime` are
-glued by the Chinese remainder theorem over `c.primeFactors`; `entry_congr_mod` is what makes
-the glued `l, t` inherit each local choice. -/
+/-- *Avoiding every prime of {lean}`c` at once.* The per-prime choices of {name}`entry_clear_prime`
+are glued by the Chinese remainder theorem over {lean}`c.primeFactors`; {name}`entry_congr_mod` is
+what makes the glued $`l, t` inherit each local choice. -/
 private lemma exists_coprime_entry (A : Matrix (Fin 2) (Fin 2) ℤ) (M : ℤ)
     (c : ℕ) (hc : 0 < c)
     (hprim : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ (c : ℤ) → ¬((p : ℤ) ∣ A 0 0 ∧ (p : ℤ) ∣ A 0 1 ∧
@@ -171,7 +180,7 @@ private lemma exists_coprime_entry (A : Matrix (Fin 2) (Fin 2) ℤ) (M : ℤ)
   obtain ⟨m, hm⟩ := hpe
   exact ⟨m - k, by linear_combination hm - hk⟩
 
-/-- A prime dividing `c` cannot divide `N` when `c` and `N` are coprime. -/
+/-- A prime dividing {lean}`c` cannot divide {lean}`N` when {lean}`c` and {lean}`N` are coprime. -/
 private lemma not_intCast_dvd_of_coprime (c p : ℕ) (hp : p.Prime)
     (hc : Nat.Coprime c N) (hpc : (p : ℤ) ∣ (c : ℤ)) : ¬((p : ℤ) ∣ (N : ℤ)) := by
   intro hpN
@@ -182,7 +191,7 @@ private lemma not_intCast_dvd_of_coprime (c p : ℕ) (hp : p.Prime)
 
 /-! ### The clearing lemma -/
 
-/-- The two entries of a two-sided unipotent translate that the `Δ₀(N)` conditions read: the
+/-- The two entries of a two-sided unipotent translate that the $`\Delta_0(N)` conditions read: the
 upper-left one, carrying the coprimality, and the lower-left one, carrying the divisibility. -/
 private lemma unipotent_translate_entries (A : Matrix (Fin 2) (Fin 2) ℤ) (l m : ℤ) :
     (Matrix.of ![![1, l], ![0, 1]] * A * Matrix.of ![![1, 0], ![m, 1]]) 0 0 =
@@ -194,14 +203,15 @@ private lemma unipotent_translate_entries (A : Matrix (Fin 2) (Fin 2) ℤ) (l m 
       Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
 
-/-- **Two-sided `Γ₀(N)` clearing.** Let `c` be positive and coprime to `N`, and let `A` be an
-integral representative of `g` with `N ∣ A₁₀` and `gcd(A₀₀, N) = 1` which no prime dividing `c`
-divides entrywise. Then there are `γL, γR ∈ Γ₀(N)` whose two-sided translate `γL · g · γR` has
-an integral representative `A'` with the same two properties — `N ∣ A'₁₀` and
-`gcd(A'₀₀, N) = 1` — and in addition `gcd(A'₀₀, c) = 1`.
+/-- *Two-sided $`\Gamma_0(N)` clearing.* Let {lean}`c` be positive and coprime to {lean}`N`, and let
+{lean}`A` be an integral representative of {lean}`g` with $`N \mid A_{10}` and
+$`\gcd(A_{00}, N) = 1` which no prime dividing {lean}`c` divides entrywise. Then there are
+$`\gamma_L, \gamma_R \in \Gamma_0(N)` whose two-sided translate $`\gamma_L \cdot g \cdot \gamma_R`
+has an integral representative $`A'` with the same two properties — $`N \mid A'_{10}` and
+$`\gcd(A'_{00}, N) = 1` — and in addition $`\gcd(A'_{00}, c) = 1`.
 
-Primitivity is only assumed at primes dividing `c`, which is all the local-to-global argument
-consumes; a globally primitive `A` satisfies it a fortiori. -/
+Primitivity is only assumed at primes dividing {lean}`c`, which is all the local-to-global argument
+consumes; a globally primitive {lean}`A` satisfies it a fortiori. -/
 theorem exists_gamma0_mul_mul_coprime_upperLeft
     (g : GL (Fin 2) ℚ) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hA : (g : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))

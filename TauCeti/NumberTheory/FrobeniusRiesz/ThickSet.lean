@@ -11,19 +11,22 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.GroupTheory.OrderOfElement.Basic
 
+set_option doc.verso true
+
 /-!
 # Dense thick sets in cyclic subgroups
 
-Exponent sets without short relations give thick sets by taking powers of a generator of a
-cyclic subgroup. The short interval of exponents preserves the cardinality under this map.
-If the ambient group size lies between fixed powers of a scale `x`, the subgroup index is
-bounded, and the forbidden relation length is at most `(log x)²`, the thick set can be chosen
-with relative density at least `x⁻ᵋ` for any fixed positive `ε`. The same threshold works for
-all such groups. This is the density needed when averaging Frobenius-restricted prime sums;
-the short interval and relation exclusion also control intersections with Frobenius orbits.
+Exponent sets without short relations give thick sets by taking powers of a generator of a cyclic
+subgroup. The short interval of exponents preserves the cardinality under this map. If the ambient
+group size lies between fixed powers of a scale $`x`, the subgroup index is bounded, and the
+forbidden relation length is at most $`(\log x)^2`, the thick set can be chosen with relative
+density at least $`x^{-\varepsilon}` for any fixed positive $`\varepsilon`. The same threshold works
+for all such groups. This is the density needed when averaging Frobenius-restricted prime sums; the
+short interval and relation exclusion also control intersections with Frobenius orbits.
 
-The construction uses the Behrend–Ruzsa bound `TauCeti.exists_noRelation`. The application to
-thick sets is from Levent Alpöge's formalization (`Formalism.FrobeniusOrbits.HostThickExists`).
+The construction uses the Behrend–Ruzsa bound {name}`TauCeti.exists_noRelation`. The application to
+thick sets is from Levent Alpöge's formalization (the source's theorem on the existence of host
+thick sets).
 -/
 
 public section
@@ -32,9 +35,10 @@ open Filter Real
 
 namespace TauCeti
 
-/-- The loss in the relation-free set bound is subpolynomial, uniformly for moduli bounded by
-a power of `x` and lengths bounded by `(log x)²`. Include a fixed extra factor `o` so the same
-estimate controls density in an ambient group of index at most `o` over the modulus group. -/
+/-- The loss in the relation-free set bound is subpolynomial, uniformly for moduli bounded by a
+power of $`x` and lengths bounded by $`(\log x)^2`. Include a fixed extra factor {lean}`o` so the
+same estimate controls density in an ambient group of index at most {lean}`o` over the modulus
+group. -/
 private theorem eventually_behrend_loss_le (C b : ℝ) (o : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x : ℝ in atTop, ∀ M L : ℕ, 0 < L → (M : ℝ) ≤ x ^ b →
       (L : ℝ) ≤ log x ^ 2 →
@@ -83,12 +87,13 @@ private theorem eventually_behrend_loss_le (C b : ℝ) (o : ℕ) {ε : ℝ} (hε
       exact hLδ.trans (rpow_le_rpow_of_exponent_le hx (min_le_left ..))
     _ = _ := by rw [← rpow_add hx₀, ← rpow_add hx₀]; ring_nf
 
-/-- In a cyclic subgroup `H` of bounded index in a finite group `G` of polynomial size, one can
-choose a thick set `(g ^ ·) '' T ⊆ G` of density at least `x ^ (-ε)`, for any relation length
-`2 ≤ L ≤ (log x)²`. Here `g ∈ G` generates `H`, so `orderOf g = |H|`. The threshold depends only
-on the size exponents, index bound, and `ε`, not on the group. The integer exponents are
-nonnegative and less than `orderOf g / (4L)`, so `s ↦ g ^ s` is injective on `T` and the thick
-set has `|T| ≤ orderOf g / (4L)` points. -/
+/-- In a cyclic subgroup $`H` of bounded index in a finite group $`G` of polynomial size, one can
+choose a thick set $`\{g^s : s \in T\} \subseteq G` of density at least $`x^{-\varepsilon}`, for any
+relation length $`2 \le L \le (\log x)^2`. Here $`g \in G` generates $`H`, so
+$`\operatorname{orderOf}(g) = |H|`. The threshold depends only on the size exponents, index bound,
+and {lean}`ε`, not on the group. The integer exponents are nonnegative and less than
+$`\operatorname{orderOf}(g) / (4L)`, so $`s \mapsto g^s` is injective on $`T` and the thick set has
+$`|T| \le \operatorname{orderOf}(g) / (4L)` points. -/
 theorem eventually_exists_thickSet_density {a b ε : ℝ} (ha : 0 < a) (hε : 0 < ε) (o : ℕ) :
     ∀ᶠ x : ℝ in atTop, ∀ {G : Type*} [Group G] (H : Subgroup G) [IsCyclic H],
       H.index ≤ o → x ^ a ≤ (Nat.card G : ℝ) → (Nat.card G : ℝ) ≤ x ^ b →

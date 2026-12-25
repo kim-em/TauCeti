@@ -7,42 +7,53 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.ResidueKernel
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The minuscule Hecke operators of `GL_n` as sums over subspaces of the residue space
+# The minuscule Hecke operators of $`\operatorname{GL}_n` as sums over subspaces of the residue
+space
 
-Let `R` be a discrete valuation ring with fraction field `K`, uniformizer `ϖ` with image `π` in
-`K`, residue field `k` and `K₀ = GL_n(R)`. For `0 ≤ j ≤ n` let
-`η_j = diag(π^{(j)}, 1^{(n - j)})` (`HeckeRing.GLn.minusculeDiag π n j`). For each subspace
-`U ⊆ kⁿ` of dimension `j` let `γ_U ∈ GL_n(K)` be the image of an integral matrix `A`, whose
-reduction has kernel `U`, with `A B = ϖ 1` for an integral `B`; such a `γ_U` exists
-(`HeckeRing.GLn.exists_mul_eq_smul_one_and_residueKer_eq`) and lies in `K₀ η_j K₀`. The cosets
-`K₀ γ_U` are the single cosets of `K₀ η_j K₀`
-(`HeckeRing.GLn.mul_inv_mem_integralGL_iff_residueKer_eq`), so, since transposition preserves
-`K₀ η_j K₀` and swaps left and right cosets
-(`HeckeRing.GLn.transpose_mem_doubleCoset_minusculeDiag_iff`,
-`HeckeRing.GLn.transpose_inv_mul_transpose_mem_integralGL_iff`), the cosets `γ_Uᵀ K₀` are the left
-cosets making up `K₀ η_j K₀`, each once
-(`HeckeRing.GLn.isCosetSystem_minusculeDiag_transpose_reps`).
-Hence, on the `K₀`-invariant vectors `v` of a
-representation `ρ` of `GL_n(K)`, the double coset operator `[K₀ η_j K₀]`
-(`Representation.doubleCosetOperator`) is `v ↦ ∑_U ρ(γ_Uᵀ) v`.
+Let $`R` be a discrete valuation ring with fraction field $`K`, uniformizer $`\varpi` with image
+$`\pi` in $`K`, residue field $`k` and $`K_0 = \operatorname{GL}_n(R)`. For $`0 \le j \le n` let
+$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` ({name}`HeckeRing.GLn.minusculeDiag` applied
+to π, $`n` and $`j`). For each subspace $`U \subseteq k^n` of dimension $`j` let
+$`\gamma_U \in \operatorname{GL}_n(K)` be the image of an integral matrix $`A`, whose reduction has
+kernel $`U`, with $`A B = \varpi 1` for an integral $`B`; such a $`\gamma_U` exists
+({name}`HeckeRing.GLn.exists_mul_eq_smul_one_and_residueKer_eq`) and lies in $`K_0 \eta_j K_0`. The
+cosets $`K_0 \gamma_U` are the single cosets of $`K_0 \eta_j K_0`
+({name}`HeckeRing.GLn.mul_inv_mem_integralGL_iff_residueKer_eq`), so, since transposition preserves
+$`K_0 \eta_j K_0` and swaps left and right cosets
+({name}`HeckeRing.GLn.transpose_mem_doubleCoset_minusculeDiag_iff`,
+{name}`HeckeRing.GLn.transpose_inv_mul_transpose_mem_integralGL_iff`), the cosets $`\gamma_U^T K_0`
+are the left cosets making up $`K_0 \eta_j K_0`, each once
+({name}`HeckeRing.GLn.isCosetSystem_minusculeDiag_transpose_reps`). Hence, on the $`K_0`-invariant
+vectors $`v` of a representation $`\rho` of $`\operatorname{GL}_n(K)`, the double coset operator
+$`[K_0 \eta_j K_0]` ({name}`Representation.doubleCosetOperator`) is
+$`v \mapsto \sum_U \rho(\gamma_U^T) v`.
 
 ## Main results
 
-* `HeckeRing.GLn.doubleCosetOperator_minusculeDiag_apply_eq_sum`: `[K₀ η_j K₀] v = ∑_U ρ(γ_Uᵀ) v`
-  on `K₀`-invariant vectors.
+* {forward}`HeckeRing.GLn.doubleCosetOperator_minusculeDiag_apply_eq_sum`:
+  $`[K_0 \eta_j K_0] v = \sum_U \rho(\gamma_U^T) v` on $`K_0`-invariant vectors.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.2, Proposition 3.16.
 
-The sum over subspaces is adapted from `New.heckeGL_eq_sum` in
-`src/Lib/Weil/Unramified/HeckeGL.lean` and its use in `New.Variety.asAlgebraHom_heckeSum` in
-`src/Lib/Shimura/HeckeTower/Model.lean` of the Riemann Hypothesis project of the Lean community
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit `bc0e48a9c6`),
-which descends from grh-lean (https://github.com/lsernau/grh-lean).
+The sum over subspaces is adapted from the source's lemma New.heckeGL_eq_sum in
+[src/Lib/Weil/Unramified/HeckeGL.lean][HeckeGL] and its use in the source's lemma
+New.Variety.asAlgebraHom_heckeSum in [src/Lib/Shimura/HeckeTower/Model.lean][Model] of the Riemann
+Hypothesis project of the Lean community
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean).
+
+[HeckeGL]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Unramified/HeckeGL.lean
+[Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -54,11 +65,13 @@ namespace HeckeRing.GLn
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K]
   [Algebra R K] {ϖ : R} {π : Kˣ} {n : ℕ}
 
-/-- **`[K₀ η_j K₀]` as a sum over subspaces.** Let `j ≤ n` and let `s` be the finite set of
-`j`-dimensional subspaces `U` of `kⁿ`, and for `U ∈ s` let `γ_U ∈ GL_n(K)` be the image of an
-integral matrix `A` with `A B = ϖ 1` for an integral `B` and with `ker Ā = U`. On a `K₀`-invariant
-vector `v` of a representation `ρ` of `GL_n(K)` over a coefficient semiring `S`, the double coset
-operator of `K₀ η_j K₀` is `v ↦ ∑_{U ∈ s} ρ(γ_Uᵀ) v`. -/
+/-- *$`[K_0 \eta_j K_0]` as a sum over subspaces.* Let $`j \le n` and let {lean}`s` be the finite
+set of {lean}`j`-dimensional subspaces $`U` of $`k^n`, and for $`U \in s` let
+$`\gamma_U \in \operatorname{GL}_n(K)` be the image of an integral matrix $`A` with
+$`A B = \varpi 1` for an integral $`B` and with $`\ker \bar{A} = U`. On a $`K_0`-invariant vector
+{lean}`v` of a representation {lean}`ρ` of $`\operatorname{GL}_n(K)` over a coefficient semiring
+{lean}`S`, the double coset operator of $`K_0 \eta_j K_0` is
+$`v \mapsto \sum_{U \in s} \rho(\gamma_U^T) v`. -/
 theorem doubleCosetOperator_minusculeDiag_apply_eq_sum {S V : Type*} [CommSemiring S]
     [AddCommMonoid V] [Module S V] (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) {j : ℕ}
     (hj : j ≤ n) (s : Finset (Submodule (ResidueField R) (Fin n → ResidueField R)))

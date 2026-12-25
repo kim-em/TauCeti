@@ -8,21 +8,24 @@ module
 public import TauCeti.GroupTheory.OrderOfElement.OrbitMarks
 import TauCeti.Data.ZMod.Two
 
+set_option doc.verso true
+
 /-!
 # Thick letters in Frobenius order
 
-In the coordinates `G = A × ⟨c⟩ × ⟨σ_d⟩` for a cyclic CM host, the infinite-place
-representatives have equal involution coordinates. Passing from a letter to its place
-changes only the `c` coordinate. Thus a letter is thick precisely when its `σ_d` coordinate
-is nonzero and its `A` coordinate belongs to the translate of the thick set.
+In the coordinates $`G = A \times \langle c\rangle \times \langle\sigma_d\rangle` for a cyclic CM
+host, the infinite-place representatives have equal involution coordinates. Passing from a letter to
+its place changes only the $`c` coordinate. Thus a letter is thick precisely when its $`\sigma_d`
+coordinate is nonzero and its $`A` coordinate belongs to the translate of the thick set.
 
-Along an orbit, the `σ_d` coordinate either stays fixed or alternates. This lets us transfer
-cluster bounds for the orbit in `A` to the word of thick letters. The only all-marked orbit
+Along an orbit, the $`\sigma_d` coordinate either stays fixed or alternates. This lets us transfer
+cluster bounds for the orbit in $`A` to the word of thick letters. The only all-marked orbit
 outside the subgroup of place representatives is the orbit of complex conjugation at a
 thick place.
 
-The thick-letter description and long-window bound correspond to Levent Alpöge's
-`Formalism.HC.Frame.placeOf` and `GlobalTheory.HTW.LongWindow.main`.
+The thick-letter description and long-window bound correspond to Levent Alpöge's the frame lemma
+Formalism.HC.Frame.placeOf of his development and the long-window theorem
+GlobalTheory.HTW.LongWindow.main.
 -/
 
 public section
@@ -34,9 +37,9 @@ namespace TauCeti.FrobeniusRiesz
 
 variable {A : Type*} [Group A]
 
-/-- Mark the `N`-periodic orbit of `y` under `φ` at the thick letters. The two involution
-coordinates, in order, correspond to complex conjugation and the distinguished ramified
-involution. The set `S` is the translate of the thick set in the first factor. -/
+/-- Mark the {lean}`N`-periodic orbit of {lean}`y` under {lean}`φ` at the thick letters. The two
+involution coordinates, in order, correspond to complex conjugation and the distinguished ramified
+involution. The set {lean}`S` is the translate of the thick set in the first factor. -/
 def thickLetterOrbitMarks (N : ℕ) (y φ : A × Multiplicative (ZMod 2 × ZMod 2)) (S : Set A) :
     Set (ZMod N) :=
   orbitMarks N y φ (S ×ˢ {b | b.toAdd.2 = 1})
@@ -44,7 +47,7 @@ def thickLetterOrbitMarks (N : ℕ) (y φ : A × Multiplicative (ZMod 2 × ZMod 
 variable {N : ℕ} {y φ : A × Multiplicative (ZMod 2 × ZMod 2)} {S : Set A}
 
 /-- Thick letters are the orbit marks of the product of the translated thick set with the
-involution coordinates whose second component is `1`. -/
+involution coordinates whose second component is $`1`. -/
 theorem thickLetterOrbitMarks_def :
     thickLetterOrbitMarks N y φ S = orbitMarks N y φ (S ×ˢ {b | b.toAdd.2 = 1}) := (rfl)
 
@@ -98,8 +101,8 @@ section ThickSet
 
 variable {a u : A} {T : Set ℤ} {L j : ℕ}
 
-/-- The thick-letter marks have clusters of depth `j` when either the `2 * j + 1` tested
-positions fit in a long-orbit window of length `L`, or `j` is below the order of a short
+/-- The thick-letter marks have clusters of depth {lean}`j` when either the $`2 \cdot j + 1` tested
+positions fit in a long-orbit window of length {lean}`L`, or {lean}`j` is below the order of a short
 projected orbit. -/
 theorem hasMarkClusters_thickLetterOrbit (hT : NoRelation L T)
     (hTM : ∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < orderOf a / (4 * L))

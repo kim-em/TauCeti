@@ -8,40 +8,49 @@ module
 public import TauCeti.NumberTheory.GaloisRepresentation.ConjugateSelfDual.Basic
 public import TauCeti.RepresentationTheory.Semisimple.SemiprimeSpan
 public import TauCeti.RepresentationTheory.Semisimple.TraceForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate self-duality as an isomorphism with the twisted contragredient
 
-Let `G` be a group with an automorphism `c`, `K` a field of characteristic zero, `χ : G →* K` a
-character and `R : G →* Matrix ι ι K` a matrix representation. The standard notion of conjugate
-self-duality with twist `t` asks that `R` be continuous and semisimple and that `g ↦ R(c g)` be
-isomorphic to the twisted contragredient `g ↦ χ(g)^(t - 1) • ᵀR(g⁻¹)`, that is
-`R(c g) P = P (χ(g)^(t - 1) • ᵀR(g⁻¹))` for some `P ∈ GL_ι(K)` and all `g`. This file proves that
-this is equivalent to `TauCeti.ConjSelfDual.IsConjSelfDual c χ t R`, the form of the notion on
-traces: continuity, nondegeneracy of the trace form on the span of `R(G)`, and
-`tr R(c g) = χ(g)^(t - 1) * tr R(g⁻¹)`.
+Let $`G` be a group with an automorphism $`c`, $`K` a field of characteristic zero, $`\chi`, a
+monoid homomorphism from $`G` to $`K`, a character and $`R`, a monoid homomorphism from $`G` to
+$`\operatorname{Matrix}(\iota, \iota, K)`, a matrix representation. The standard notion of conjugate
+self-duality with twist $`t` asks that $`R` be continuous and semisimple and that
+$`g \mapsto R(c g)` be isomorphic to the twisted contragredient
+$`g \mapsto \chi(g)^{t - 1} \cdot {}^{t}R(g^{-1})`, that is
+$`R(c(g)) P = P \left(\chi(g)^{t - 1} \cdot {}^{t}R(g^{-1})\right)` for some
+$`P \in \operatorname{GL}_{\iota}(K)` and all $`g`. This file proves that this is equivalent to
+{name}`TauCeti.ConjSelfDual.IsConjSelfDual` for $`c`, $`\chi`, $`t` and $`R`, the form of the
+notion on traces: continuity, nondegeneracy of the trace form on the span of $`R(G)`, and
+$`\operatorname{tr} R(c(g)) = \chi(g)^{t - 1} \operatorname{tr} R(g^{-1})`.
 
-The span of the twisted contragredient is the transpose of the span of `R`, on which the trace
-form is again nondegenerate, so that span is semiprime; `g ↦ R(c g)` has the same span as `R`, so
-it is semisimple; and a semisimple representation with the traces of a representation with
-semiprime span is conjugate to it
-(`MonoidHom.exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`).
+The span of the twisted contragredient is the transpose of the span of $`R`, on which the trace form
+is again nondegenerate, so that span is semiprime; $`g \mapsto R(c g)` has the same span as $`R`, so
+it is semisimple; and a semisimple representation with the traces of a representation with semiprime
+span is conjugate to it
+({name}`MonoidHom.exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`).
 
 ## Main results
 
-* `TauCeti.ConjSelfDual.IsConjSelfDual.isSemisimpleRepresentation`: over any field, a conjugate
-  self-dual representation is semisimple.
-* `TauCeti.ConjSelfDual.IsConjSelfDual.exists_mul_eq_mul`: in characteristic zero, `R ∘ c` is
-  conjugate to the twisted contragredient of a conjugate self-dual `R`.
-* `TauCeti.ConjSelfDual.IsConjSelfDual.of_mul_eq_mul`: in characteristic zero, a continuous
-  semisimple `R` with `R ∘ c` conjugate to its twisted contragredient is conjugate self-dual.
-* `TauCeti.ConjSelfDual.isConjSelfDual_iff`: the equivalence of the two forms of the notion in
-  characteristic zero.
+* {forward}`TauCeti.ConjSelfDual.IsConjSelfDual.isSemisimpleRepresentation`: over any field, a
+  conjugate self-dual representation is semisimple.
+* {forward}`TauCeti.ConjSelfDual.IsConjSelfDual.exists_mul_eq_mul`: in characteristic zero,
+  $`R \circ c` is conjugate to the twisted contragredient of a conjugate self-dual $`R`.
+* {forward}`TauCeti.ConjSelfDual.IsConjSelfDual.of_mul_eq_mul`: in characteristic zero, a continuous
+  semisimple $`R` with $`R \circ c` conjugate to its twisted contragredient is conjugate self-dual.
+* {forward}`TauCeti.ConjSelfDual.isConjSelfDual_iff`: the equivalence of the two forms of the notion
+  in characteristic zero.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207: `New.Selmer.IsConjSelfDual`, the form on traces.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207: [New.Selmer.IsConjSelfDual][SelmerHypotheses-292], the
+  form on traces.
+
+[SelmerHypotheses-292]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean#L292
 -/
 
 public section
@@ -61,9 +70,11 @@ theorem IsConjSelfDual.isSemisimpleRepresentation (h : IsConjSelfDual c χ t R) 
   isSemisimpleRepresentation_of_nondegenerate R
     ((traceBilinForm_restrict_span_range_nondegenerate_iff R).mp h.nondegenerate)
 
-/-- Over a field of characteristic zero, if `R` is conjugate self-dual with twist `t`, then
-`g ↦ R(c g)` is conjugate to the twisted contragredient `g ↦ χ(g)^(t - 1) • ᵀR(g⁻¹)`: some
-`P ∈ GL_ι(K)` has `R(c g) P = P (χ(g)^(t - 1) • ᵀR(g⁻¹))` for all `g`. -/
+/-- Over a field of characteristic zero, if {lean}`R` is conjugate self-dual with twist {lean}`t`,
+then $`g \mapsto R(c g)` is conjugate to the twisted contragredient
+$`g \mapsto \chi(g)^{t - 1} \cdot {}^{t}R(g^{-1})`: some $`P \in \operatorname{GL}_{\iota}(K)` has
+$`R(c(g)) P = P \left(\chi(g)^{t - 1} \cdot {}^{t}R(g^{-1})\right)` for all $`g`.
+-/
 theorem IsConjSelfDual.exists_mul_eq_mul [CharZero K] (h : IsConjSelfDual c χ t R) :
     ∃ P : GL ι K, ∀ g, R (c g) * P = P * (χ g ^ (t - 1) • (R g⁻¹)ᵀ) := by
   have hR := (traceBilinForm_restrict_span_range_nondegenerate_iff R).mp h.nondegenerate
@@ -88,9 +99,10 @@ theorem IsConjSelfDual.exists_mul_eq_mul [CharZero K] (h : IsConjSelfDual c χ t
     (fun _ hx ↦ eq_zero_of_mem_span_of_forall_mul_mul_eq_zero (v := ρ) hρ hx) (AlgHom.id K _)
     fun g ↦ by simp [ρ, h.trace_conj g]
 
-/-- Over a field of characteristic zero, a continuous semisimple representation `R` such that
-`g ↦ R(c g)` is conjugate by some `P ∈ GL_ι(K)` to the twisted contragredient
-`g ↦ χ(g)^(t - 1) • ᵀR(g⁻¹)` is conjugate self-dual with twist `t`. -/
+/-- Over a field of characteristic zero, a continuous semisimple representation {lean}`R` such that
+$`g \mapsto R(c g)` is conjugate by some $`P \in \operatorname{GL}_{\iota}(K)` to the twisted
+contragredient $`g \mapsto \chi(g)^{t - 1} \cdot {}^{t}R(g^{-1})` is conjugate self-dual with twist
+{lean}`t`. -/
 theorem IsConjSelfDual.of_mul_eq_mul [CharZero K] (hcont : Continuous R)
     [Representation.IsSemisimpleRepresentation
       ((toLinAlgEquiv' (R := K) (n := ι)).toMonoidHom.comp R)]
@@ -105,11 +117,12 @@ theorem IsConjSelfDual.of_mul_eq_mul [CharZero K] (hcont : Continuous R)
     rw [hconj, trace_units_conj]
     simp
 
-/-- **Conjugate self-duality on traces is the standard notion.** Over a field of characteristic
-zero, `R` is conjugate self-dual with twist `t` (continuous, with nondegenerate trace form on the
-span of its image and `tr R(c g) = χ(g)^(t - 1) * tr R(g⁻¹)`) exactly when it is continuous,
-semisimple, and `g ↦ R(c g)` is conjugate to the twisted contragredient
-`g ↦ χ(g)^(t - 1) • ᵀR(g⁻¹)`. -/
+/-- *Conjugate self-duality on traces is the standard notion.* Over a field of characteristic zero,
+{lean}`R` is conjugate self-dual with twist {lean}`t` (continuous, with nondegenerate trace form on
+the span of its image and
+$`\operatorname{tr} R(c(g)) = \chi(g)^{t - 1} \operatorname{tr} R(g^{-1})`) exactly when it is
+continuous, semisimple, and $`g \mapsto R(c g)` is conjugate to the twisted contragredient
+$`g \mapsto \chi(g)^{t - 1} \cdot {}^{t}R(g^{-1})`. -/
 theorem isConjSelfDual_iff [CharZero K] :
     IsConjSelfDual c χ t R ↔ Continuous R ∧
       Representation.IsSemisimpleRepresentation

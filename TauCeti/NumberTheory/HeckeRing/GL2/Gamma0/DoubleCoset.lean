@@ -10,44 +10,54 @@ public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Basic
 -- the coprime-level generation and `Γ(N) ≤ Γ₀(N)` are used only inside proofs here
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Congruence.Split
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Γ₀(N)` double coset of a coprime-determinant element
+# The $`\Gamma_0(N)` double coset of a coprime-determinant element
 
-**Shimura, Lemma 3.29(3).** For `α ∈ Δ₀(N)` whose determinant is coprime to `N`,
+*Shimura, Lemma 3.29(3).* For $`\alpha \in \Delta_0(N)` whose determinant is coprime to $`N`,
 
-`SL₂(ℤ) α SL₂(ℤ) ∩ Δ₀(N) = Γ₀(N) α Γ₀(N)`.
+$`\operatorname{SL}_2(\mathbb{Z}) \alpha \operatorname{SL}_2(\mathbb{Z}) \cap \Delta_0(N) = \Gamma_0(N) \alpha \Gamma_0(N)`.
 
-The right-hand side is always contained in the left, because `Γ₀(N) ≤ SL₂(ℤ)` and `Δ₀(N)` is a
-submonoid containing both `Γ₀(N)` and `α`. The content is the other inclusion: an element
-`σ₁ α σ₂` of the level-one double coset that happens to lie in `Δ₀(N)` can be rewritten with
-`σ₁, σ₂` taken from `Γ₀(N)`.
+The right-hand side is always contained in the left, because
+$`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})` and $`\Delta_0(N)` is a submonoid containing both
+$`\Gamma_0(N)` and $`\alpha`. The content is the other inclusion: an element
+$`\sigma_1 \alpha \sigma_2` of the level-one double coset that happens to lie in $`\Delta_0(N)` can
+be rewritten with $`\sigma_1, \sigma_2` taken from $`\Gamma_0(N)`.
 
 The mechanism is the Chinese-remainder decomposition
-`Matrix.SpecialLinearGroup.sup_ker_map_intCast_zmod_eq_top_of_coprime`: coprimality of
-`det α` with `N` makes `Γ(N) ⊔ Γ(det α) = ⊤`, so `σ₁` factors as `τ_N · τ_a` with
-`τ_N ∈ Γ(N) ≤ Γ₀(N)` and `τ_a ∈ Γ(det α)`. The second factor is absorbed on the other side:
-`HeckeRing.GLn`'s `inv_conjugate_mem_SLnZ_of_mem_ker` says `α⁻¹ τ_a α` is again integral, so
-`τ_a α = α · (α⁻¹ τ_a α)`, and the new right factor is forced into `Γ₀(N)` by reading off the
-lower-left entry of the product —
-which is where `gcd(det α, N) = 1` is used a second time, through the lower-right entry.
+{name}`Matrix.SpecialLinearGroup.sup_ker_map_intCast_zmod_eq_top_of_coprime`: coprimality of
+$`\det \alpha` with $`N` makes $`\Gamma(N) \sqcup \Gamma(\det \alpha) = \top`, so $`\sigma_1`
+factors as $`\tau_N \cdot \tau_a` with $`\tau_N \in \Gamma(N) \le \Gamma_0(N)` and
+$`\tau_a \in \Gamma(\det \alpha)`. The second factor is absorbed on the other side:
+HeckeRing.GLn's
+{name (full := HeckeRing.GLn.inv_conjugate_mem_SLnZ_of_mem_ker)}`inv_conjugate_mem_SLnZ_of_mem_ker`
+says $`\alpha^{-1} \tau_a \alpha` is again integral, so
+$`\tau_a \alpha = \alpha \cdot (\alpha^{-1} \tau_a \alpha)`, and the new right factor is forced into
+$`\Gamma_0(N)` by reading off the lower-left entry of the product — which is where
+$`\gcd(\det \alpha, N) = 1` is used a second time, through the lower-right entry.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Foundation.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>).
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Foundation.lean](https://github.com/CBirkbeck/AINTLIB/blob/main/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Foundation.lean),
+Chris Birkbeck, {url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`).
 
 ## Main results
 
-* `HeckeRing.GL2.Gamma0_map_le_SLnZ`: `Γ₀(N) ≤ SL₂(ℤ)` inside `GL₂(ℚ)`.
-* `HeckeRing.GL2.doubleCoset_Gamma0_map_le_doubleCoset_SLnZ`: `Γ₀(N) α Γ₀(N) ⊆ Γ α Γ`.
-* `HeckeRing.GL2.gcd_apply_one_one_eq_one`: for an integral matrix with `N ∣ c` and determinant
-  coprime to `N`, the lower-right entry is coprime to `N`.
-* `HeckeRing.GL2.doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map`: the equality above.
+* {forward}`HeckeRing.GL2.Gamma0_map_le_SLnZ`: $`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})`
+  inside $`\operatorname{GL}_2(\mathbb{Q})`.
+* {forward}`HeckeRing.GL2.doubleCoset_Gamma0_map_le_doubleCoset_SLnZ`:
+  $`\Gamma_0(N) \alpha \Gamma_0(N) \subseteq \Gamma \alpha \Gamma`.
+* {forward}`HeckeRing.GL2.gcd_apply_one_one_eq_one`: for an integral matrix with $`N \mid c` and
+  determinant coprime to $`N`, the lower-right entry is coprime to $`N`.
+* {forward}`HeckeRing.GL2.doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map`: the equality
+  above.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Lemma 3.29(3).
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Lemma 3.29(3).
 -/
 
 public section
@@ -60,19 +70,23 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- `Γ₀(N) ≤ SL₂(ℤ)` as subgroups of `GL₂(ℚ)`: the image of any integral matrix of determinant
-one lies in the range of `mapGL`.
+/-- $`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})` as subgroups of
+$`\operatorname{GL}_2(\mathbb{Q})`: the image of any integral matrix of determinant one lies in the
+range of {name}`mapGL`.
 
-Stated at the unfolded `(Gamma0 N).map (mapGL ℚ)` so the coset layer can use it directly: the
-`HeckeCoset` types of `CosetMap.lean` are spelled that way, and transporting a folded
-containment along `Gamma0Image_def` at each use site would hide the canonical form. -/
+Stated at the unfolded {lean}`(Gamma0 N).map (mapGL ℚ)` so the coset layer can use it directly: the
+{name}`HeckeCoset` types of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.CosetMap` are spelled that way,
+and transporting a folded containment along {name}`Gamma0Image_def` at each use site would hide
+the canonical form. -/
 lemma Gamma0_map_le_SLnZ : (Gamma0 N).map (mapGL ℚ) ≤ SLnZ 2 := by
   rw [← Gamma0Image_def N]
   intro g hg
   obtain ⟨σ, -, rfl⟩ := (mem_Gamma0Image_iff N).mp hg
   exact (mem_SLnZ_iff 2).mpr ⟨σ, rfl⟩
 
-/-- `Γ₀(N) α Γ₀(N) ⊆ Γ α Γ`: immediate from `Γ₀(N) ≤ SL₂(ℤ)`. -/
+/-- $`\Gamma_0(N) \alpha \Gamma_0(N) \subseteq \Gamma \alpha \Gamma`: immediate from
+$`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})`. -/
 lemma doubleCoset_Gamma0_map_le_doubleCoset_SLnZ (α : GL (Fin 2) ℚ) :
     DoubleCoset.doubleCoset α ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) ⊆
       DoubleCoset.doubleCoset α (SLnZ 2) (SLnZ 2) := fun _ hx ↦ by
@@ -80,8 +94,8 @@ lemma doubleCoset_Gamma0_map_le_doubleCoset_SLnZ (α : GL (Fin 2) ℚ) :
   obtain ⟨γ₁, hγ₁, γ₂, hγ₂, hx_eq⟩ := hx
   exact ⟨γ₁, Gamma0_map_le_SLnZ N hγ₁, γ₂, Gamma0_map_le_SLnZ N hγ₂, hx_eq⟩
 
-/-- If `N ∣ c` and `det` is coprime to `N`, then so is the lower-right entry: modulo `N` the
-determinant is `a * d`, so `d` divides a unit. -/
+/-- If $`N \mid c` and {name}`det` is coprime to {lean}`N`, then so is the lower-right entry: modulo
+{lean}`N` the determinant is $`a \cdot d`, so $`d` divides a unit. -/
 lemma gcd_apply_one_one_eq_one (A : Matrix (Fin 2) (Fin 2) ℤ) (hAN : (N : ℤ) ∣ A 1 0)
     (hdet : Int.gcd A.det N = 1) : Int.gcd (A 1 1) N = 1 := by
   rw [← Int.isCoprime_iff_gcd_eq_one] at hdet ⊢
@@ -90,8 +104,8 @@ lemma gcd_apply_one_one_eq_one (A : Matrix (Fin 2) (Fin 2) ℤ) (hAN : (N : ℤ)
     rw [Matrix.det_fin_two A, hk]; ring
   exact (IsCoprime.mul_left_iff.mp (hmul ▸ hdet.add_mul_right_left _)).2
 
-/-- Cancel a left factor from a lower-left divisibility: if `N ∣ (P * Q) 1 0` and `N ∣ P 1 0`
-with `P 1 1` coprime to `N`, then `N ∣ Q 1 0`. -/
+/-- Cancel a left factor from a lower-left divisibility: if $`N \mid (P \cdot Q)(1, 0)` and
+$`N \mid P 1 0` with {lean}`P 1 1` coprime to {lean}`N`, then $`N \mid Q 1 0`. -/
 private lemma dvd_apply_one_zero_of_dvd_mul (P Q : Matrix (Fin 2) (Fin 2) ℤ)
     (hPQ : (N : ℤ) ∣ (P * Q) 1 0) (hP10 : (N : ℤ) ∣ P 1 0)
     (hP11 : Int.gcd (P 1 1) N = 1) : (N : ℤ) ∣ Q 1 0 := by
@@ -104,8 +118,8 @@ private lemma dvd_apply_one_zero_of_dvd_mul (P Q : Matrix (Fin 2) (Fin 2) ℤ)
     exact h
   exact (Int.isCoprime_iff_gcd_eq_one.mpr hP11).symm.dvd_of_dvd_mul_right h2
 
-/-- Multiplying on the left by a `Γ(N)`-matrix preserves both "lower-left divisible by `N`" and
-"lower-right coprime to `N`". -/
+/-- Multiplying on the left by a $`\Gamma(N)`-matrix preserves both "lower-left divisible by
+{lean}`N`" and "lower-right coprime to {lean}`N`". -/
 private lemma dvd_and_gcd_of_Gamma_mul (τ A : Matrix (Fin 2) (Fin 2) ℤ)
     (hτ10 : (N : ℤ) ∣ τ 1 0) (hτ11 : (N : ℤ) ∣ (τ 1 1 - 1))
     (hAN : (N : ℤ) ∣ A 1 0) (hA11 : Int.gcd (A 1 1) N = 1) :
@@ -121,9 +135,10 @@ private lemma dvd_and_gcd_of_Gamma_mul (τ A : Matrix (Fin 2) (Fin 2) ℤ)
     have hshift : (τ * A) 1 1 = A 1 1 + k * (N : ℤ) := by linarith
     exact hshift ▸ (Int.isCoprime_iff_gcd_eq_one.mpr hA11).add_mul_right_left k
 
-/-- **The right factor lands in `Γ₀(N)`.** Let `α` be the integer matrix `A` over `ℚ`, with
-`N ∣ A 1 0` and `A 1 1` coprime to `N`, and let the lower row of `τ_N` be congruent to
-`(0, 1)` modulo `N`. If the product `τ_N * α * γ₂'` lies in `Δ₀(N)`, then `γ₂' ∈ Γ₀(N)`. -/
+/-- *The right factor lands in $`\Gamma_0(N)`.* Let {lean}`α` be the integer matrix {lean}`A` over
+$`\mathbb{Q}`, with $`N \mid A 1 0` and {lean}`A 1 1` coprime to {lean}`N`, and let the lower row of
+{lean}`τ_N` be congruent to $`(0, 1)` modulo {lean}`N`. If the product
+$`\tau_N \cdot \alpha \cdot \gamma_2'` lies in $`\Delta_0(N)`, then $`\gamma_2' \in \Gamma_0(N)`. -/
 private lemma mem_Gamma0_of_mul_mem_Delta0 (α : GL (Fin 2) ℚ) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hA : (↑α : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))
     (hAN : (N : ℤ) ∣ A 1 0) (hA11 : Int.gcd (A 1 1) N = 1)
@@ -142,8 +157,8 @@ private lemma mem_Gamma0_of_mul_mem_Delta0 (α : GL (Fin 2) ℚ) (A : Matrix (Fi
   exact dvd_apply_one_zero_of_dvd_mul N _ (γ₂' : Matrix (Fin 2) (Fin 2) ℤ)
     (hB_eq ▸ hBN) hCN hC11
 
-/-- The hard inclusion of Lemma 3.29(3): an element `σ₁ α σ₂` of the level-one double coset
-that lies in `Δ₀(N)` already lies in the `Γ₀(N)`-double coset. -/
+/-- The hard inclusion of Lemma 3.29(3): an element $`\sigma_1 \alpha \sigma_2` of the level-one
+double coset that lies in $`\Delta_0(N)` already lies in the $`\Gamma_0(N)`-double coset. -/
 private lemma mem_doubleCoset_Gamma0Image_of_mem_Delta0
     (α : GL (Fin 2) ℚ) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hA : (↑α : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -187,13 +202,14 @@ private lemma mem_doubleCoset_Gamma0Image_of_mem_Delta0
     ⟨mapGL ℚ τ_N, (mem_Gamma0Image_iff N).mpr ⟨τ_N, hτ_N_Gamma0, rfl⟩,
     mapGL ℚ γ₂', (mem_Gamma0Image_iff N).mpr ⟨γ₂', hγ₂'_mem, rfl⟩, hx_eq⟩
 
-/-- **Shimura, Lemma 3.29(3).** For `α ∈ Δ₀(N)` with `gcd(det α, N) = 1`, cutting the level-one
-double coset down to `Δ₀(N)` leaves exactly the `Γ₀(N)`-double coset:
-`SL₂(ℤ) α SL₂(ℤ) ∩ Δ₀(N) = Γ₀(N) α Γ₀(N)`.
+/-- *Shimura, Lemma 3.29(3).* For $`\alpha \in \Delta_0(N)` with $`\gcd(\det \alpha, N) = 1`,
+cutting the level-one double coset down to $`\Delta_0(N)` leaves exactly the $`\Gamma_0(N)`-double
+coset:
+$`\operatorname{SL}_2(\mathbb{Z}) \alpha \operatorname{SL}_2(\mathbb{Z}) \cap \Delta_0(N) = \Gamma_0(N) \alpha \Gamma_0(N)`.
 
-This is the prerequisite for comparing the level-one and `Γ₀(N)` Hecke operators at an index
-coprime to the level, and so for the later multiplicativity of `T_n` on `M_k(Γ₀(N))`; neither
-comparison nor multiplicativity is proved here — this identifies the two double cosets. -/
+This is the prerequisite for comparing the level-one and $`\Gamma_0(N)` Hecke operators at an index
+coprime to the level, and so for the later multiplicativity of $`T_n` on $`M_k(\Gamma_0(N))`;
+neither comparison nor multiplicativity is proved here — this identifies the two double cosets. -/
 theorem doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map
     (α : GL (Fin 2) ℚ) (hα : α ∈ Delta0 N) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hA : (↑α : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))

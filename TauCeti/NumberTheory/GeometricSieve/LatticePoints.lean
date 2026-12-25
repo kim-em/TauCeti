@@ -16,18 +16,22 @@ import TauCeti.Data.Set.Card
 import TauCeti.NumberTheory.GeometryOfNumbers.ResidueClassCount
 import TauCeti.RingTheory.Finite.FiberPoints
 import TauCeti.RingTheory.NoetherNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice points on affine varieties in dilated regions
 
-If the coordinate ring of an affine zero locus over `ℚ` has Krull dimension at most `d`,
-the number of integer points of the locus in a dilate `r • B` of a bounded region is at most
-`C * r ^ d` for `r ≥ 1`. The bound includes nonreduced coordinate rings and empty zero loci.
+If the coordinate ring of an affine zero locus over $`\mathbb{Q}` has Krull dimension at most $`d`,
+the number of integer points of the locus in a dilate $`r \cdot B` of a bounded region is at most
+$`C \cdot r^d` for $`r \ge 1`. The bound includes nonreduced coordinate rings and empty zero loci.
 It controls the points already on the rational zero locus in large-prime sieve estimates.
 
 ## Main results
 
-* `exists_ncard_intCast_mem_smul_zeroLocus_le`: the uniform lattice-point bound.
+* {forward (full := TauCeti.GeometricSieve.exists_ncard_intCast_mem_smul_zeroLocus_le)}`exists_ncard_intCast_mem_smul_zeroLocus_le`:
+  the uniform lattice-point bound.
 
 ## References
 
@@ -97,9 +101,9 @@ private theorem exists_ncard_zeroLocus_mulVec_eq_le
 
 end
 
-/-- If the coordinate ring of an affine zero locus over `ℚ` has Krull dimension
-at most `d`, the integer points of the locus in the dilate `r • B` of a bounded
-region satisfy a uniform bound `C * r ^ d` for `r ≥ 1`. -/
+/-- If the coordinate ring of an affine zero locus over $`\mathbb{Q}` has Krull dimension
+at most {lean}`d`, the integer points of the locus in the dilate $`r \cdot B` of a bounded
+region satisfy a uniform bound $`C \cdot r^d` for $`r \ge 1`. -/
 theorem exists_ncard_intCast_mem_smul_zeroLocus_le [Finite ι]
     (I : Ideal (MvPolynomial ι ℚ)) {B : Set (ι → ℝ)} (hB : Bornology.IsBounded B)
     {d : ℕ} (hd : ringKrullDim (MvPolynomial ι ℚ ⧸ I) ≤ d) :

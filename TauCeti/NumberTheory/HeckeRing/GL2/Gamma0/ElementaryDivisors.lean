@@ -9,36 +9,40 @@ public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.BadPrimeCoset
 
 import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.CoprimeRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Γ₀(N)` double cosets are determined by their elementary divisors
+# $`\Gamma_0(N)` double cosets are determined by their elementary divisors
 
-Two elements of `Δ₀(N)` whose integral matrices have the same determinant and the same common
-divisors of entries lie in the same `Γ₀(N)`-double coset. No hypothesis relating the
+Two elements of $`\Delta_0(N)` whose integral matrices have the same determinant and the same common
+divisors of entries lie in the same $`\Gamma_0(N)`-double coset. No hypothesis relating the
 determinant to the level is needed; this is the form of Shimura's Proposition 3.32 in which the
 double coset is read off the matrix, and it extends the coprime-determinant case
-`HeckeRing.GL2.doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map`.
+{name}`HeckeRing.GL2.doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map`.
 
-A **primitive** witness — one no prime divides entrywise — of determinant `m` lies in the double
-coset of `diag(1, m)`. Split `m = b * c` with `b = gcd (m, N ^ m)` collecting the primes shared
-with the level, so that `c` is coprime to `N`. The two-sided clearing
-`exists_gamma0_mul_mul_coprime_upperLeft` moves the witness inside its double coset until its
-upper-left entry is coprime to `c` as well as to `N`, hence to `m`, and then Shimura's 3.33
-(`mem_doubleCoset_natDiagGL_of_intWitness`) applies. In general, dividing out the gcd `d` of the
-entries leaves a primitive witness; `d` is coprime to the level and central, so it can be put
-back on both sides.
+A *primitive* witness — one no prime divides entrywise — of determinant $`m` lies in the double
+coset of $`\operatorname{diag}(1, m)`. Split $`m = b \cdot c` with $`b = \gcd (m, N^m)` collecting
+the primes shared with the level, so that $`c` is coprime to $`N`. The two-sided clearing
+{name (full := HeckeRing.GL2.exists_gamma0_mul_mul_coprime_upperLeft)}`exists_gamma0_mul_mul_coprime_upperLeft`
+moves the witness inside its double coset until its upper-left entry is coprime to $`c` as well as
+to $`N`, hence to $`m`, and then Shimura's 3.33
+({name (full := HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_intWitness)}`mem_doubleCoset_natDiagGL_of_intWitness`)
+applies. In general, dividing out the gcd $`d` of the entries leaves a primitive witness; $`d` is
+coprime to the level and central, so it can be put back on both sides.
 
 ## Main results
 
-* `HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_primitive`: a primitive witness of determinant `m`
-  lies in `Γ₀(N) diag(1, m) Γ₀(N)`.
-* `HeckeRing.GL2.mem_doubleCoset_of_det_eq_of_dvd_iff`: elements of `Δ₀(N)` with equal
-  determinants and equal common divisors of entries share a `Γ₀(N)`-double coset.
+* {forward}`HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_primitive`: a primitive witness of
+  determinant $`m` lies in $`\Gamma_0(N) \operatorname{diag}(1, m) \Gamma_0(N)`.
+* {forward}`HeckeRing.GL2.mem_doubleCoset_of_det_eq_of_dvd_iff`: elements of $`\Delta_0(N)` with
+  equal determinants and equal common divisors of entries share a $`\Gamma_0(N)`-double coset.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Propositions 3.32 and 3.33.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Propositions 3.32 and 3.33.
 -/
 
 public section
@@ -51,12 +55,13 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- **Dividing out the shared part leaves a cofactor coprime to the level.** For `m ≠ 0`, the
-quotient of `m` by `gcd (m, N ^ m)` is coprime to `N`.
+/-- *Dividing out the shared part leaves a cofactor coprime to the level.* For $`m \ne 0`, the
+quotient of {lean}`m` by $`\gcd (m, N^m)` is coprime to {lean}`N`.
 
-The exponent `m` is deliberately crude: it only has to dominate the exponent each prime carries
-in `m`, and `Nat.factorization_lt` says `m` itself does. A caller splitting a determinant has
-`m` to hand and nothing sharper, so a tighter exponent would only move the work. -/
+The exponent {lean}`m` is deliberately crude: it only has to dominate the exponent each prime
+carries in {lean}`m`, and {name}`Nat.factorization_lt` says {lean}`m` itself does. A caller
+splitting a determinant has {lean}`m` to hand and nothing sharper, so a tighter exponent would only
+move the work. -/
 private lemma coprime_div_gcd_pow {N m : ℕ} (hN : N ≠ 0) (hm : m ≠ 0) :
     Nat.Coprime (m / Nat.gcd m (N ^ m)) N := by
   have hbm : Nat.gcd m (N ^ m) ∣ m := Nat.gcd_dvd_left _ _
@@ -76,9 +81,10 @@ private lemma coprime_div_gcd_pow {N m : ℕ} (hN : N ≠ 0) (hm : m ≠ 0) :
       Nat.sub_self]
   exact absurd (hp.factorization_pos_of_dvd hc0 hpc) (by omega)
 
-/-- **Coprimality passes to a product along a split.** If `m = b * c` with `b` dividing a power
-of `N`, then anything coprime to both `N` and `c` is coprime to `m`. This is how a determinant
-is proved coprime to an upper-left entry after being split into its `N`-part and the rest. -/
+/-- *Coprimality passes to a product along a split.* If $`m = b \cdot c` with {lean}`b` dividing a
+power of {lean}`N`, then anything coprime to both {lean}`N` and {lean}`c` is coprime to {lean}`m`.
+This is how a determinant is proved coprime to an upper-left entry after being split into its
+{lean}`N`-part and the rest. -/
 private lemma gcd_eq_one_of_eq_mul_of_dvd_pow {x : ℤ} {N m b c : ℕ} (hbc : m = b * c)
     (hb : b ∣ N ^ m) (hxN : Int.gcd x N = 1) (hxc : Int.gcd x c = 1) : Int.gcd x m = 1 := by
   have hm : (m : ℤ) = (b : ℤ) * (c : ℤ) := by exact_mod_cast hbc
@@ -87,9 +93,10 @@ private lemma gcd_eq_one_of_eq_mul_of_dvd_pow {x : ℤ} {N m b c : ℕ} (hbc : m
     (((Int.isCoprime_iff_gcd_eq_one.mpr hxN).pow_right (n := m)).of_isCoprime_of_dvd_right
         (by exact_mod_cast hb) |>.mul_right (Int.isCoprime_iff_gcd_eq_one.mpr hxc))
 
-/-- **A primitive witness lies in the double coset of `diag(1, m)`.** Let `x ∈ GL₂(ℚ)` have an
-integral matrix `A` with `N ∣ A 1 0`, upper-left entry coprime to `N`, determinant `m`, and no
-prime dividing all four entries. Then `x ∈ Γ₀(N) diag(1, m) Γ₀(N)`. -/
+/-- *A primitive witness lies in the double coset of $`\operatorname{diag}(1, m)`.* Let
+$`x \in \operatorname{GL}_2(\mathbb{Q})` have an integral matrix {lean}`A` with $`N \mid A 1 0`,
+upper-left entry coprime to {lean}`N`, determinant {lean}`m`, and no prime dividing all four
+entries. Then $`x \in \Gamma_0(N) \operatorname{diag}(1, m) \Gamma_0(N)`. -/
 -- Splitting `m = b * c` with `b = gcd (m, N ^ m)` isolates the primes `m` shares with the level
 -- in `b` and leaves `c` coprime to `N`. The split is uniform in `m`: the degenerate values
 -- `b = 1` and `b = m` are closed by the same appeal to `gcd_eq_one_of_eq_mul_of_dvd_pow`.
@@ -124,10 +131,11 @@ theorem mem_doubleCoset_natDiagGL_of_primitive [NeZero N] (m : ℕ) (x : GL (Fin
   rw [← DoubleCoset.doubleCoset_eq_of_mem hy, DoubleCoset.doubleCoset_eq_of_mem hdc]
   exact DoubleCoset.mem_doubleCoset_self _ _ _
 
-/-- **Dividing two matrices with the same divisibility pattern by their common content.** If
-`A, B` have equal determinant, positive for `A`, the same entrywise divisors, and the `Δ₀(N)`
-shape (`N ∣ · 1 0`, upper-left entry coprime to `N`), then there are a content `d` and primitive
-matrices `A₀, B₀` of the same shape and equal determinant with `A = d • A₀` and `B = d • B₀`. -/
+/-- *Dividing two matrices with the same divisibility pattern by their common content.* If $`A, B`
+have equal determinant, positive for {lean}`A`, the same entrywise divisors, and the $`\Delta_0(N)`
+shape ($`N \mid \cdot 1 0`, upper-left entry coprime to {lean}`N`), then there are a content $`d`
+and primitive matrices $`A_0, B_0` of the same shape and equal determinant with $`A = d \cdot A_0`
+and $`B = d \cdot B_0`. -/
 private lemma exists_primitive_quotients_of_dvd_iff {A B : Matrix (Fin 2) (Fin 2) ℤ}
     (hdet : B.det = A.det) (hdvd : ∀ e : ℤ, (∀ i j, e ∣ A i j) ↔ ∀ i j, e ∣ B i j)
     (hA_det_pos : 0 < A.det) (hAN : (N : ℤ) ∣ A 1 0) (hAco : Int.gcd (A 0 0) N = 1)
@@ -184,9 +192,10 @@ private lemma exists_primitive_quotients_of_dvd_iff {A B : Matrix (Fin 2) (Fin 2
   exact ⟨d, A₀, Matrix.of B₀, hA₀_eq, hB₀_eq, hA₀_det_pos, hdet₀, hA₀N, hA₀co, hA₀_prim, hB₀N,
     hB₀co, hB₀_prim⟩
 
-/-- **Elements of `Δ₀(N)` with the same elementary divisors share a `Γ₀(N)`-double coset.** If
-`α, β ∈ Δ₀(N)` have integral matrices `A, B` of equal determinant, and an integer divides all
-entries of `A` exactly when it divides all entries of `B`, then `β ∈ Γ₀(N) α Γ₀(N)`. -/
+/-- *Elements of $`\Delta_0(N)` with the same elementary divisors share a $`\Gamma_0(N)`-double
+coset.* If $`\alpha, \beta \in \Delta_0(N)` have integral matrices $`A, B` of equal determinant, and
+an integer divides all entries of {lean}`A` exactly when it divides all entries of {lean}`B`, then
+$`\beta \in \Gamma_0(N) \alpha \Gamma_0(N)`. -/
 theorem mem_doubleCoset_of_det_eq_of_dvd_iff [NeZero N] {α β : GL (Fin 2) ℚ}
     (hα : α ∈ Delta0 N) (hβ : β ∈ Delta0 N) {A B : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : (α : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))

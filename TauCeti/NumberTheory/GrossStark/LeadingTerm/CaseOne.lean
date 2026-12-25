@@ -9,46 +9,55 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.NumberTheory.GrossStark.ArtinAlgebra.CaseOne
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Determinant.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The leading-term comparison in Case 1 of the Gross–Stark conjecture
 
-Let `W₁ = R[π, ε_i] / (π^(s+1), ε_i², π ε_i, ∏_i ε_i − (-1)^(s+1) a π^s)` be the Artin algebra of
-Case 1 (`TauCeti.GrossStark.CaseOneAlgebra`), with `r = #ι ≥ 1` and augmentation ideal `𝔪`.
-In the proof of the Gross–Stark conjecture by Dasgupta, Kakde and Ventullo, where `R` is a
-`p`-adic field `E`, the Galois representation attached to a Hida family produces matrices `L` and
-`O` over `E`, the logarithms and the valuations of a basis of the χ-component of the `p`-units,
-and a matrix `N` with entries
-in `𝔪²` such that the matrix with `(i, j)` entry `L i j • π + O i j • ε_i + N i j` has determinant
-zero in `W₁` (their §5.1, (81)–(86)). This file draws the algebraic consequences of that relation.
+Let
+$`W_1 = R[\pi, \varepsilon_i] / (\pi^{s+1}, \varepsilon_i^2, \pi \varepsilon_i, \prod_i \varepsilon_i - (-1)^{s+1} a \pi^s)`
+be the Artin algebra of Case 1 ({name}`TauCeti.GrossStark.CaseOneAlgebra`), with
+$`r = \#\iota \ge 1` and augmentation ideal $`\mathfrak{m}`. In the proof of the Gross–Stark
+conjecture by Dasgupta, Kakde and Ventullo, where $`R` is a $`p`-adic field $`E`, the Galois
+representation attached to a Hida family produces matrices $`L` and $`O` over $`E`, the logarithms
+and the valuations of a basis of the χ-component of the $`p`-units, and a matrix $`N` with entries
+in $`\mathfrak{m}^2` such that the matrix with $`(i, j)` entry
+$`L i j \cdot \pi + O i j \cdot \varepsilon_i + N i j` has determinant zero in $`W_1` (their §5.1,
+(81)–(86)). This file draws the algebraic consequences of that relation.
 
-Expanding the determinant, every term containing an entry of `N` lies in `𝔪^(r+1)`, and every term
-mixing a factor `π` with a factor `ε_i` vanishes since `π ε_i = 0`. So
-`det L • π^r + det O • ∏_i ε_i ∈ 𝔪^(r+1)`, which holds over any commutative ring `R`.
+Expanding the determinant, every term containing an entry of $`N` lies in $`\mathfrak{m}^{r+1}`, and
+every term mixing a factor $`\pi` with a factor $`\varepsilon_i` vanishes since
+$`\pi \varepsilon_i = 0`. So
+$`\det L \cdot \pi^r + \det O \cdot \prod_i \varepsilon_i \in \mathfrak{m}^{r+1}`, which holds over
+any commutative ring $`R`.
 
-When `r ≤ s`, a multiple `c • π^r` lies in `𝔪^(r+1)` only for `c = 0`
-(`TauCeti.GrossStark.CaseOneAlgebra.smul_pi_pow_mem_pow_succ_iff`), so the relation pins down
-`det L`, using the top relation `∏_i ε_i = (-1)^(s+1) a π^s`:
+When $`r \le s`, a multiple $`c \cdot \pi^r` lies in $`\mathfrak{m}^{r+1}` only for $`c = 0`
+({name}`TauCeti.GrossStark.CaseOneAlgebra.smul_pi_pow_mem_pow_succ_iff`), so the relation pins down
+$`\det L`, using the top relation $`\prod_i \varepsilon_i = (-1)^{s+1} a \pi^s`:
 
-* if `r = s`, then `det (-L) = a * det O`; so over a field, if `det O ≠ 0`, the leading
-  coefficient `a` is `det (-L) / det O`. For the logarithm and valuation matrices above, this
-  quotient is the coordinate expression of Gross's regulator `R_p(χ)`, which is how
+* if $`r = s`, then $`\det (-L) = a \cdot \det O`; so over a field, if $`\det O \ne 0`, the leading
+  coefficient $`a` is $`\det (-L) / \det O`. For the logarithm and valuation matrices above, this
+  quotient is the coordinate expression of Gross's regulator $`R_p(\chi)`, which is how
   Dasgupta–Kakde–Ventullo use it in (87); that identification is not formalized here;
-* if `r < s`, then `π^s ∈ 𝔪^(r+1)` and `det L = 0`: both sides of the leading-term identity
-  vanish.
+* if $`r < s`, then $`\pi^s \in \mathfrak{m}^{r+1}` and $`\det L = 0`: both sides of the
+  leading-term identity vanish.
 
 ## Main results
 
-* `TauCeti.GrossStark.CaseOneAlgebra.det_smul_pi_pow_add_det_smul_prod_eps_mem`: the relation
-  `det L • π^r + det O • ∏_i ε_i ∈ 𝔪^(r+1)`.
-* `TauCeti.GrossStark.CaseOneAlgebra.det_neg_eq_mul_det`: if `r = s`, then `det (-L) = a * det O`,
-  and `TauCeti.GrossStark.CaseOneAlgebra.eq_det_neg_div_det`: `a = det (-L) / det O` when
-  `det O ≠ 0`.
-* `TauCeti.GrossStark.CaseOneAlgebra.det_eq_zero_of_card_lt`: if `r < s`, then `det L = 0`.
+* {forward}`TauCeti.GrossStark.CaseOneAlgebra.det_smul_pi_pow_add_det_smul_prod_eps_mem`: the
+  relation $`\det L \cdot \pi^r + \det O \cdot \prod_i \varepsilon_i \in \mathfrak{m}^{r+1}`.
+* {forward}`TauCeti.GrossStark.CaseOneAlgebra.det_neg_eq_mul_det`: if $`r = s`, then
+  $`\det (-L) = a \cdot \det O`, and
+  {forward}`TauCeti.GrossStark.CaseOneAlgebra.eq_det_neg_div_det`: $`a = \det (-L) / \det O` when
+  $`\det O \ne 0`.
+* {forward}`TauCeti.GrossStark.CaseOneAlgebra.det_eq_zero_of_card_lt`: if $`r < s`, then
+  $`\det L = 0`.
 
 ## References
 
-* S. Dasgupta, M. Kakde and K. Ventullo, *On the Gross–Stark conjecture*, Annals of Mathematics
+* S. Dasgupta, M. Kakde and K. Ventullo, _On the Gross–Stark conjecture_, Annals of Mathematics
   188 (2018), §5.1, (85)–(87), pp. 866–867.
 -/
 
@@ -60,9 +69,11 @@ namespace TauCeti.GrossStark.CaseOneAlgebra
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] {s : ℕ} [NeZero s]
 
-/-- **The determinant relation in `𝔪^r / 𝔪^(r+1)`.** If the matrix with `(i, j)` entry
-`L i j • π + O i j • ε_i + N i j`, with every `N i j ∈ 𝔪²`, has determinant zero in `W₁`, then
-`det L • π^r + det O • ∏_i ε_i ∈ 𝔪^(r+1)`, where `r = #ι` and `𝔪` is the augmentation ideal. -/
+/-- *The determinant relation in $`\mathfrak{m}^r / \mathfrak{m}^{r+1}`.* If the matrix with
+$`(i, j)` entry $`L i j \cdot \pi + O i j \cdot \varepsilon_i + N i j`, with every
+$`N i j \in \mathfrak{m}^2`, has determinant zero in $`W_1`, then
+$`\det L \cdot \pi^r + \det O \cdot \prod_i \varepsilon_i \in \mathfrak{m}^{r+1}`, where
+$`r = \#\iota` and $`\mathfrak{m}` is the augmentation ideal. -/
 theorem det_smul_pi_pow_add_det_smul_prod_eps_mem {R : Type*} [CommRing R] {a : R}
     (L O : Matrix ι ι R) (N : Matrix ι ι (CaseOneAlgebra R ι s a))
     (hN : ∀ i j, N i j ∈ RingHom.ker (augmentation R ι s a : CaseOneAlgebra R ι s a →+* R) ^ 2)
@@ -87,9 +98,9 @@ theorem det_smul_pi_pow_add_det_smul_prod_eps_mem {R : Type*} [CommRing R] {a : 
 
 variable {R : Type*} [CommRing R] {a : R}
 
-/-- **The leading-term comparison in Case 1 when `r = s`.** If the matrix with `(i, j)` entry
-`L i j • π + O i j • ε_i + N i j`, with every `N i j ∈ 𝔪²`, has determinant zero in `W₁`, and
-`s = r`, then `det (-L) = a * det O`. -/
+/-- *The leading-term comparison in Case 1 when $`r = s`.* If the matrix with $`(i, j)` entry
+$`L i j \cdot \pi + O i j \cdot \varepsilon_i + N i j`, with every $`N i j \in \mathfrak{m}^2`, has
+determinant zero in $`W_1`, and $`s = r`, then {lean}`det (-L) = a * det O`. -/
 theorem det_neg_eq_mul_det (hs : Fintype.card ι = s) (L O : Matrix ι ι R)
     (N : Matrix ι ι (CaseOneAlgebra R ι s a))
     (hN : ∀ i j, N i j ∈ RingHom.ker (augmentation R ι s a : CaseOneAlgebra R ι s a →+* R) ^ 2)
@@ -104,11 +115,11 @@ theorem det_neg_eq_mul_det (hs : Fintype.card ι = s) (L O : Matrix ι ι R)
   rw [det_neg]
   linear_combination (-1 : R) ^ Fintype.card ι * h + O.det * a * h1
 
-/-- **The leading coefficient in Case 1 when `r = s`.** Under the hypotheses of
-`TauCeti.GrossStark.CaseOneAlgebra.det_neg_eq_mul_det` over a field, if moreover `det O ≠ 0`, then
-`b = det (-L) / det O`. (When `L` and `O` are the logarithm and valuation matrices of
-Dasgupta–Kakde–Ventullo §5.1, this quotient is the coordinate expression of Gross's regulator used
-in their (87); that identification is not formalized here.) -/
+/-- *The leading coefficient in Case 1 when $`r = s`.* Under the hypotheses of
+{name}`TauCeti.GrossStark.CaseOneAlgebra.det_neg_eq_mul_det` over a field, if moreover
+{lean}`det O ≠ 0`, then {lean}`b = det (-L) / det O`. (When {lean}`L` and {lean}`O` are the
+logarithm and valuation matrices of Dasgupta–Kakde–Ventullo §5.1, this quotient is the coordinate
+expression of Gross's regulator used in their (87); that identification is not formalized here.) -/
 theorem eq_det_neg_div_det {K : Type*} [Field K] {b : K} (hs : Fintype.card ι = s)
     (L O : Matrix ι ι K) (N : Matrix ι ι (CaseOneAlgebra K ι s b))
     (hN : ∀ i j, N i j ∈ RingHom.ker (augmentation K ι s b : CaseOneAlgebra K ι s b →+* K) ^ 2)
@@ -117,9 +128,9 @@ theorem eq_det_neg_div_det {K : Type*} [Field K] {b : K} (hs : Fintype.card ι =
     b = (-L).det / O.det := by
   rw [det_neg_eq_mul_det hs L O N hN hdet, mul_div_cancel_right₀ _ hO]
 
-/-- **The leading-term comparison in Case 1 when `r < s`.** If the matrix with `(i, j)` entry
-`L i j • π + O i j • ε_i + N i j`, with every `N i j ∈ 𝔪²`, has determinant zero in `W₁`, and
-`r < s`, then `det L = 0`. -/
+/-- *The leading-term comparison in Case 1 when $`r < s`.* If the matrix with $`(i, j)` entry
+$`L i j \cdot \pi + O i j \cdot \varepsilon_i + N i j`, with every $`N i j \in \mathfrak{m}^2`, has
+determinant zero in $`W_1`, and $`r < s`, then {lean}`det L = 0`. -/
 theorem det_eq_zero_of_card_lt (hs : Fintype.card ι < s) (L O : Matrix ι ι R)
     (N : Matrix ι ι (CaseOneAlgebra R ι s a))
     (hN : ∀ i j, N i j ∈ RingHom.ker (augmentation R ι s a : CaseOneAlgebra R ι s a →+* R) ^ 2)

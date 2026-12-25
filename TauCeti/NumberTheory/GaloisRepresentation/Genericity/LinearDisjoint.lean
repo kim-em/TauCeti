@@ -10,52 +10,59 @@ import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 import TauCeti.NumberTheory.Chebotarev.SplitsCompletely
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposed genericity over a linearly disjoint extension
 
-Let `r : Gal(L/F) →* GL n k` be a representation of the Galois group of a finite Galois extension
-`L / F` of number fields, with `k` of characteristic `ℓ > 0`, and let `N / ℚ` be a finite Galois
-extension containing `L` and the `ℓ`-th roots of unity. If `r` is decomposed generic and `K / ℚ`
-is a finite Galois extension with `N ∩ K = ℚ`, then `r` has infinitely many decomposed generic
-primes that moreover split completely in `K`. Consequently the restriction of `r` to the
-compositum `F K` (read on the Galois group over `F K` of a Galois extension containing `L` and
-`K`) is again decomposed generic. Decomposed genericity is invariant under inflation
-(`MonoidHom.isDecomposedGeneric_comp_restrictNormalHom_iff`), so for a representation of the
-absolute Galois group of `F` one may take `L` to be the field cut out by its kernel; then `N` can
-be the Galois closure over `ℚ` of `L(ζ_ℓ)`, which is the condition of ACC+ Lemma 7.1.7.
+Let $`r`, a monoid homomorphism from $`\operatorname{Gal}(L/F)` to $`\operatorname{GL}_n(k)`, be a
+representation of the Galois group of a finite Galois extension $`L / F` of number fields, with $`k`
+of characteristic $`\mathcal{l} > 0`, and let $`N / \mathbb{Q}` be a finite Galois extension
+containing $`L` and the $`\mathcal{l}`-th roots of unity. If $`r` is decomposed generic and
+$`K / \mathbb{Q}` is a finite Galois extension with $`N \cap K = \mathbb{Q}`, then $`r` has
+infinitely many decomposed generic primes that moreover split completely in $`K`. Consequently the
+restriction of $`r` to the compositum $`F K` (read on the Galois group over $`F K` of a Galois
+extension containing $`L` and $`K`) is again decomposed generic. Decomposed genericity is invariant
+under inflation ({name}`MonoidHom.isDecomposedGeneric_comp_restrictNormalHom_iff`), so for a
+representation of the absolute Galois group of $`F` one may take $`L` to be the field cut out by its
+kernel; then $`N` can be the Galois closure over $`\mathbb{Q}` of $`L(\zeta_{\mathcal{l}})`, which
+is the condition of ACC+ Lemma 7.1.7.
 
 The proof is the Chebotarev argument of ACC+ Lemma 7.1.7. All fields are placed in a finite Galois
-extension `Ω / ℚ`. Let `σ ∈ Gal(Ω/ℚ)` be a Frobenius element at a prime above a decomposed generic
-prime `p`. Since `N ∩ K = ℚ`, the subgroups of `Gal(Ω/ℚ)` fixing `N` and `K` generate it, and the
-first is normal, so `σ = a τ` with `a` fixing `N` and `τ` fixing `K`. By the Chebotarev density
-theorem infinitely many rational primes `p'` have Frobenius class that of `τ`. Restricted to `N`
-their Frobenius class is that of `σ`, so `p'` is again decomposed generic unless `p' = ℓ`
-(`MonoidHom.IsDecomposedGenericPrime.absNorm_of_mem_frobeniusPrimeSet`); restricted to `K` it is
-trivial, so `p'` splits completely in `K`. Such a prime splits completely in every subfield of
-`F K`, and the ascent of decomposed generic primes along a field in which they split completely
-(`MonoidHom.IsDecomposedGenericPrime.comp_restrictNormalHom_comp_restrictScalarsHom`) gives the
-genericity of the restriction.
+extension $`\Omega / \mathbb{Q}`. Let $`\sigma \in \operatorname{Gal}(\Omega/\mathbb{Q})` be a
+Frobenius element at a prime above a decomposed generic prime $`p`. Since $`N \cap K = \mathbb{Q}`,
+the subgroups of $`\operatorname{Gal}(\Omega/\mathbb{Q})` fixing $`N` and $`K` generate it, and the
+first is normal, so $`\sigma = a \tau` with $`a` fixing $`N` and $`\tau` fixing $`K`. By the
+Chebotarev density theorem infinitely many rational primes $`p'` have Frobenius class that of
+$`\tau`. Restricted to $`N` their Frobenius class is that of $`\sigma`, so $`p'` is again decomposed
+generic unless $`p' = \mathcal{l}`
+({name}`MonoidHom.IsDecomposedGenericPrime.absNorm_of_mem_frobeniusPrimeSet`); restricted to $`K` it
+is trivial, so $`p'` splits completely in $`K`. Such a prime splits completely in every subfield of
+$`F K`, and the ascent of decomposed generic primes along a field in which they split completely
+({name}`MonoidHom.IsDecomposedGenericPrime.comp_restrictNormalHom_comp_restrictScalarsHom`) gives
+the genericity of the restriction.
 
 The disjointness hypothesis cannot be dropped: for the trivial two-dimensional representation over
-`𝔽₃` of `Gal(ℚ/ℚ)` and `K = ℚ(ζ₃)`, the primes splitting completely in `K` are `≡ 1 mod 3`, so
-none of them is decomposed generic.
+$`\mathbb{F}_3` of $`\operatorname{Gal}(\mathbb{Q}/\mathbb{Q})` and $`K = \mathbb{Q}(\zeta_3)`, the
+primes splitting completely in $`K` are $`\equiv 1 \pmod 3`, so none of them is decomposed generic.
 
 ## Main results
 
-Both are in the `MonoidHom` namespace.
+Both are in the {name}`MonoidHom` namespace.
 
-* `IsDecomposedGeneric.infinite_setOf_isDecomposedGenericPrime_and_ncard_primesOver_eq_finrank`:
-  infinitely many decomposed generic primes split completely in a finite Galois extension of `ℚ`
-  meeting `N` only in `ℚ`.
-* `IsDecomposedGeneric.comp_restrictNormalHom_comp_restrictScalarsHom_of_inf_eq_bot`:
-  the restriction of a decomposed generic representation to a subfield of such a compositum
-  `F K` is decomposed generic.
+* {forward (full := MonoidHom.IsDecomposedGeneric.infinite_setOf_isDecomposedGenericPrime_and_ncard_primesOver_eq_finrank)}`IsDecomposedGeneric.infinite_setOf_isDecomposedGenericPrime_and_ncard_primesOver_eq_finrank`:
+  infinitely many decomposed generic primes split completely in a finite Galois extension of
+  $`\mathbb{Q}` meeting $`N` only in $`\mathbb{Q}`.
+* {forward (full := MonoidHom.IsDecomposedGeneric.comp_restrictNormalHom_comp_restrictScalarsHom_of_inf_eq_bot)}`IsDecomposedGeneric.comp_restrictNormalHom_comp_restrictScalarsHom_of_inf_eq_bot`:
+  the restriction of a decomposed generic representation to a subfield of such a compositum $`F K`
+  is decomposed generic.
 
 ## References
 
 * P. B. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. V. Le Hung, J. Newton, P. Scholze,
-  R. Taylor, J. A. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor, J. A. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   Definition 4.3.1 and Lemma 7.1.7.
 -/
 
@@ -69,12 +76,13 @@ variable {F L Ω k n : Type*} [Field F] [NumberField F] [Field L] [NumberField L
   [IsGalois F L] [Field Ω] [NumberField Ω] [IsGalois ℚ Ω] [Algebra L Ω] [Field k] [Fintype n]
   [DecidableEq n] {r : Gal(L/F) →* GL n k}
 
-/-- **Decomposed generic primes splitting completely in a disjoint extension** (the Chebotarev
-step of ACC+ Lemma 7.1.7). Let `r : Gal(L/F) →* GL n k` be decomposed generic, with `k` of
-positive characteristic `ℓ`, and let `L` lie in a finite Galois extension `Ω / ℚ`. Let `N ⊆ Ω` be
-a Galois extension of `ℚ` containing `L` and a primitive `ℓ`-th root of unity, and `K ⊆ Ω` a
-Galois extension of `ℚ` with `N ⊓ K = ⊥`. Then infinitely many rational primes are decomposed
-generic for `r` and split completely in `K`. -/
+/-- *Decomposed generic primes splitting completely in a disjoint extension* (the Chebotarev step of
+ACC+ Lemma 7.1.7). Let {lean}`r : Gal(L/F) →* GL n k` be decomposed generic, with {lean}`k` of
+positive characteristic $`\mathcal{l}`, and let {lean}`L` lie in a finite Galois extension
+$`\Omega / \mathbb{Q}`. Let $`N \subseteq \Omega` be a Galois extension of $`\mathbb{Q}` containing
+{lean}`L` and a primitive $`\mathcal{l}`-th root of unity, and $`K \subseteq \Omega` a Galois
+extension of $`\mathbb{Q}` with $`N \sqcap K = \bot`. Then infinitely many rational primes are
+decomposed generic for {lean}`r` and split completely in {lean}`K`. -/
 theorem IsDecomposedGeneric.infinite_setOf_isDecomposedGenericPrime_and_ncard_primesOver_eq_finrank
     (h : r.IsDecomposedGeneric) (hk : ringChar k ≠ 0) {N K : IntermediateField ℚ Ω}
     [IsGalois ℚ N] [IsGalois ℚ K] (hLN : (IsScalarTower.toAlgHom ℚ L Ω).fieldRange ≤ N) {ζ : Ω}
@@ -126,12 +134,14 @@ theorem IsDecomposedGeneric.infinite_setOf_isDecomposedGenericPrime_and_ncard_pr
   rw [Chebotarev.mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank] at hvK
   rwa [Rat.HeightOneSpectrum.primesOver_eq_primesOver_span_absNorm] at hvK
 
-/-- **Decomposed genericity over a disjoint compositum** (ACC+ Lemma 7.1.7, genericity part). Let
-`r : Gal(L/F) →* GL n k` be decomposed generic, with `k` of positive characteristic `ℓ`, and let
-`F ⊆ L` lie in a finite Galois extension `Ω / ℚ`. Let `N ⊆ Ω` be a Galois extension of `ℚ`
-containing `L` and a primitive `ℓ`-th root of unity, and `K ⊆ Ω` a Galois extension of `ℚ` with
-`N ⊓ K = ⊥`. Then for every extension `F' / F` inside `Ω` contained in the compositum `F K`, the
-restriction of `r` to `F'`, read on `Gal(Ω/F')`, is decomposed generic. -/
+/-- *Decomposed genericity over a disjoint compositum* (ACC+ Lemma 7.1.7, genericity part). Let
+{lean}`r : Gal(L/F) →* GL n k` be decomposed generic, with {lean}`k` of positive characteristic
+$`\mathcal{l}`, and let $`F \subseteq L` lie in a finite Galois extension $`\Omega / \mathbb{Q}`.
+Let $`N \subseteq \Omega` be a Galois extension of $`\mathbb{Q}` containing {lean}`L` and a
+primitive $`\mathcal{l}`-th root of unity, and $`K \subseteq \Omega` a Galois extension of
+$`\mathbb{Q}` with $`N \sqcap K = \bot`. Then for every extension $`F' / F` inside {lean}`Ω`
+contained in the compositum $`F K`, the restriction of {lean}`r` to {lean}`F'`, read on
+$`\operatorname{Gal}(\Omega/F')`, is decomposed generic. -/
 theorem IsDecomposedGeneric.comp_restrictNormalHom_comp_restrictScalarsHom_of_inf_eq_bot
     [Algebra F Ω] [IsScalarTower F L Ω] {F' : Type*} [Field F'] [NumberField F'] [Algebra F F']
     [Algebra F' Ω] [IsScalarTower F F' Ω] (h : r.IsDecomposedGeneric) (hk : ringChar k ≠ 0)

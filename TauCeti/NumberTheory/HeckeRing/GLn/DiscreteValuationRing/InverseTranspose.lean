@@ -11,38 +11,48 @@ public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 
 import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.NumberTheory.HeckeRing.GLn.InverseTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inverse-transpose duality for minuscule double cosets and Hecke operators of `GL_n`
+# Inverse-transpose duality for minuscule double cosets and Hecke operators of
+$`\operatorname{GL}_n`
 
-Let `R` be a commutative ring with an algebra map to a field `K`, let `K₀ = integralGL R K (Fin n)`,
-and let `η_j = diag(π^{(j)}, 1^{(n - j)})` (`HeckeRing.GLn.minusculeDiag`) for `π ∈ Kˣ` and `j : ℕ`.
-The inverse-transpose automorphism `θ(g) = (g⁻¹)ᵀ` (`Matrix.GeneralLinearGroup.inverseTranspose`)
-preserves `K₀` and inverts diagonal matrices, so `g ↦ η_n · θ(g)` swaps `K₀ η_j K₀` and
-`K₀ η_{n - j} K₀`; since the transpose is `g ↦ θ(g⁻¹)`, it preserves `K₀ η_j K₀`
-(`HeckeRing.GLn.transpose_mem_doubleCoset_minusculeDiag_iff`, in
-`TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Minuscule`).
+Let $`R` be a commutative ring with an algebra map to a field $`K`, let
+$`K_0 = \operatorname{integralGL}(R, K, \operatorname{Fin}(n))`, and let
+$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` ({name}`HeckeRing.GLn.minusculeDiag`) for
+$`\pi \in K^x` and $`j : \mathbb{N}`. The inverse-transpose automorphism $`\theta(g) = (g^{-1})^T`
+({name}`Matrix.GeneralLinearGroup.inverseTranspose`) preserves $`K_0` and inverts diagonal matrices,
+so $`g \mapsto \eta_n \cdot \theta(g)` swaps $`K_0 \eta_j K_0` and $`K_0 \eta_{n - j} K_0`; since
+the transpose is $`g \mapsto \theta(g^{-1})`, it preserves $`K_0 \eta_j K_0`
+({name}`HeckeRing.GLn.transpose_mem_doubleCoset_minusculeDiag_iff`, in
+{module}`TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Minuscule`).
 
 Combining this set-level bijection with the general indicator duality
-`Representation.heckeOperator_comp_inverseTranspose_indicator` shows that on any representation `ρ`
-of `GL_n(K)` and `K₀`-invariant vector `v`, the minuscule double coset operator `[K₀ η_j K₀]` for
-`ρ ∘ θ` equals `ρ(η_n⁻¹)` applied to `[K₀ η_{n - j} K₀]` for `ρ`.
+{name}`Representation.heckeOperator_comp_inverseTranspose_indicator` shows that on any
+representation $`\rho` of $`\operatorname{GL}_n(K)` and $`K_0`-invariant vector $`v`, the minuscule
+double coset operator $`[K_0 \eta_j K_0]` for $`\rho \circ \theta` equals $`\rho(\eta_n^{-1})`
+applied to $`[K_0 \eta_{n - j} K_0]` for $`\rho`.
 
 ## Main results
 
-* `HeckeRing.GLn.minusculeDiag_self_mul_inverseTranspose_mem_doubleCoset_iff`: action of
-  `g ↦ η_n · θ(g)` on minuscule double cosets.
-* `HeckeRing.GLn.doubleCosetOperator_comp_inverseTranspose_minusculeDiag`: representation-theoretic
-  duality of minuscule double coset operators under inverse transpose.
+* {forward}`HeckeRing.GLn.minusculeDiag_self_mul_inverseTranspose_mem_doubleCoset_iff`: action of
+  $`g \mapsto \eta_n \cdot \theta(g)` on minuscule double cosets.
+* {forward}`HeckeRing.GLn.doubleCosetOperator_comp_inverseTranspose_minusculeDiag`:
+  representation-theoretic duality of minuscule double coset operators under inverse transpose.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), Chapter 3.
-* Adapted from `grh-lean` (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026
-  Anthropic PBC): `New.mem_partialCosets_invTransposeGL_iff` and `New.partialHecke_dual` (`m = 0`)
-  in `src/Lib/LocalGL/Iwahori/HeckeDegrees.lean`, generalized to any commutative ring `R`, field
-  `K`, `π : Kˣ`, and representation over a commutative semiring `A`.
+* Adapted from grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
+  Anthropic PBC): the source's lemma on membership in partial cosets under the inverse transpose and
+  the source's partial Hecke duality lemma ($`m = 0`) in
+  [src/Lib/LocalGL/Iwahori/HeckeDegrees.lean][HeckeDegrees], generalized to any commutative ring
+  $`R`, field $`K`, $`\pi : K^x`, and representation over a commutative semiring $`A`.
+
+[HeckeDegrees]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean
 -/
 
 public section
@@ -57,8 +67,8 @@ section MatrixDuality
 variable {K : Type*} [Field K] {n : ℕ}
 variable {R : Type*} [CommRing R] [Algebra R K]
 
-/-- **Duality of minuscule double cosets.** `g ↦ η_n · θ(g)` carries `K₀ η_j K₀` bijectively onto
-`K₀ η_{n - j} K₀`. -/
+/-- *Duality of minuscule double cosets.* $`g \mapsto \eta_n \cdot \theta(g)` carries
+$`K_0 \eta_j K_0` bijectively onto $`K_0 \eta_{n - j} K_0`. -/
 theorem minusculeDiag_self_mul_inverseTranspose_mem_doubleCoset_iff (π : Kˣ) (j : ℕ)
     (g : GL (Fin n) K) :
     minusculeDiag π n n * GeneralLinearGroup.inverseTranspose g ∈
@@ -81,8 +91,9 @@ section RepresentationDuality
 variable {R K A W : Type*} [CommRing R] [Field K] [Algebra R K]
   [CommSemiring A] [AddCommMonoid W] [Module A W] {n : ℕ}
 
-/-- **Duality of minuscule Hecke operators on representations.** On any `GL_n(R)`-invariant vector
-`v`, `[K₀ η_j K₀]` for `ρ ∘ θ` equals `ρ(η_n⁻¹)` applied to `[K₀ η_{n - j} K₀]` for `ρ`. -/
+/-- *Duality of minuscule Hecke operators on representations.* On any
+$`\operatorname{GL}_n(R)`-invariant vector {lean}`v`, $`[K_0 \eta_j K_0]` for $`\rho \circ \theta`
+equals $`\rho(\eta_n^{-1})` applied to $`[K_0 \eta_{n - j} K_0]` for {lean}`ρ`. -/
 theorem doubleCosetOperator_comp_inverseTranspose_minusculeDiag
     (ρ : Representation A (GL (Fin n) K) W) (π : Kˣ) (j : ℕ) {v : W}
     (hv : v ∈ Representation.weightSpace (ρ.comp (integralGL R K (Fin n)).subtype) 1) :

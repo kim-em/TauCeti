@@ -10,15 +10,18 @@ import Mathlib.LinearAlgebra.Matrix.Gershgorin
 import TauCeti.Algebra.BigOperators.Finset.Erase
 import TauCeti.NumberTheory.DiophantineApproximation.Dirichlet
 import TauCeti.NumberTheory.GeometryOfNumbers.LinearForms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent integer vectors for a system of linear forms
 
-Let `r > 0`. Suppose every nonzero integer vector has image of sup norm greater than
-`max 1 (n - 1) * r` under a real square matrix `A` of size `n`.
+Let $`r > 0`. Suppose every nonzero integer vector has image of sup norm greater than
+{forward_lean}`max 1 (n - 1) * r` under a real square matrix $`A` of size $`n`.
 For each coordinate axis, Minkowski's linear forms theorem gives a nonzero
-integer vector whose image has all other coordinates bounded by `r`.
-The remaining coordinate is bounded by `|det A| / r ^ (n - 1)`.
+integer vector whose image has all other coordinates bounded by $`r`.
+The remaining coordinate is bounded by $`|\det A| / r^{n - 1}`.
 
 The images form a strictly diagonally dominant matrix. Thus the integer
 vectors are independent. This gives short spanning sets for the height
@@ -43,8 +46,8 @@ private theorem exists_int_near_axis (A : Matrix ι ι ℝ) (hA : A.det ≠ 0)
   · rw [Finset.prod_ite_eq_mul_prod_erase (Finset.mem_univ j)]
     simp [hr.ne']
 
-/-- An integer matrix of nonzero determinant whose columns have short images under `A`.
-Each image has at most one coordinate larger than `r`, at the index of its column. -/
+/-- An integer matrix of nonzero determinant whose columns have short images under {lean}`A`.
+Each image has at most one coordinate larger than {lean}`r`, at the index of its column. -/
 theorem exists_intMatrix_det_ne_zero_of_forall_lt_norm_mulVec (A : Matrix ι ι ℝ)
     {r : ℝ} (hr : 0 < r)
     (h : ∀ z : ι → ℤ, z ≠ 0 →

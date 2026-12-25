@@ -11,46 +11,49 @@ import Mathlib.Data.Int.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Log.AddMulLog
 import TauCeti.NumberTheory.Padics.PadicVal.Nat
 import TauCeti.NumberTheory.SmoothNumbers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gaps between powers and between `S`-integers
+# Gaps between powers and between $`S`-integers
 
 A lower bound for linear forms in logarithms, in its multiplicative form
-`|b ^ k * a ^ (-l) - 1| ≥ (exp 1 * max(1, |k|, |l|)) ^ (-C)` whenever the left-hand product is
-not `1`, controls how close two powers `a ^ m` and `b ^ n` can be:
+$`|b^k \cdot a^{-l} - 1| \ge (\exp 1 \cdot \max(1, |k|, |l|))^{-C}` whenever the left-hand product
+is not $`1`, controls how close two powers $`a^m` and $`b^n` can be:
 
-`|a ^ m - b ^ n| ≥ max(a ^ m, b ^ n) * (exp 1 * max(m, n)) ^ (-C)` whenever `a ^ m ≠ b ^ n`.
+$`|a^m - b^n| \ge \max(a^m, b^n) \cdot (\exp 1 \cdot \max(m, n))^{-C}` whenever $`a^m \ne b^n`.
 
-For `a, b ≥ 2` the left side is at least `2 ^ max(m, n)` times this factor, so the difference
-`a ^ m - b ^ n` bounds the exponents explicitly, and for each nonzero `k` the exponential
-equation `a ^ m - b ^ n = k` has only finitely many solutions.
+For $`a, b \ge 2` the left side is at least $`2^{\max(m, n)}` times this factor, so the difference
+$`a^m - b^n` bounds the exponents explicitly, and for each nonzero $`k` the exponential
+equation $`a^m - b^n = k` has only finitely many solutions.
 
-The same argument applied to a quotient `x / y` of two positive integers composed of primes from
-a finite set `S` gives the gap `y - x ≥ y * (exp 1 * (log y / log 2)) ^ (-C)` between distinct
-such integers `x < y`. Here `x / y = ∏ p ∈ S, p ^ (v_p(x) - v_p(y))` and every exponent is at
-most `log y / log 2` in absolute value.
+The same argument applied to a quotient $`x / y` of two positive integers composed of primes from a
+finite set $`S` gives the gap $`y - x \ge y \cdot (\exp 1 \cdot (\log y / \log 2))^{-C}` between
+distinct such integers $`x < y`. Here $`x / y = \prod_{p \in S} p^{v_p(x) - v_p(y)}` and every
+exponent is at most $`\log y / \log 2` in absolute value.
 
 The lower bounds for linear forms in logarithms are hypotheses. For positive algebraic bases
-`a` and `b`, Baker's theory, for instance Matveev's theorem, supplies such a constant `C`
-depending only on `a` and `b`; for a finite set `S` of primes it supplies one depending only
-on `S`. The power-gap results themselves are stated for real bases and assume no
+$`a` and $`b`, Baker's theory, for instance Matveev's theorem, supplies such a constant $`C`
+depending only on $`a` and $`b`; for a finite set $`S` of primes it supplies one depending only
+on $`S`. The power-gap results themselves are stated for real bases and assume no
 algebraicity.
 
 ## Main results
 
-* `TauCeti.max_pow_mul_rpow_neg_le_abs_pow_sub_pow`: the lower bound for `|a ^ m - b ^ n|`.
-* `TauCeti.max_le_of_pow_ne_pow`: for `a, b ≥ 2`, the explicit bound
-  `max(m, n) ≤ 2 (log |a ^ m - b ^ n| + C) / log 2 + 2 (C / log 2) (log (2 C / log 2) - 1)`.
-* `TauCeti.finite_setOf_pow_sub_pow_eq`: for `a, b ≥ 2` and `k ≠ 0`, the equation
-  `a ^ m - b ^ n = k` has finitely many solutions `(m, n)`.
-* `TauCeti.mul_rpow_neg_le_sub_of_mem_factoredNumbers`: the gap
-  `y - x ≥ y * (exp 1 * (log y / log 2)) ^ (-C)` between `S`-integers `x < y`, and
-  `TauCeti.div_mul_rpow_le_sub_of_mem_factoredNumbers`, the same gap in the form
-  `y - x ≥ y / (c₁ * (log y) ^ C)` with `c₁ = (exp 1 / log 2) ^ C`.
+* {forward}`TauCeti.max_pow_mul_rpow_neg_le_abs_pow_sub_pow`: the lower bound for $`|a^m - b^n|`.
+* {forward}`TauCeti.max_le_of_pow_ne_pow`: for $`a, b \ge 2`, the explicit bound
+  $`\max(m, n) \le 2 (\log |a^m - b^n| + C) / \log 2 + 2 (C / \log 2) (\log (2 C / \log 2) - 1)`.
+* {forward}`TauCeti.finite_setOf_pow_sub_pow_eq`: for $`a, b \ge 2` and $`k \ne 0`, the equation
+  $`a^m - b^n = k` has finitely many solutions $`(m, n)`.
+* {forward}`TauCeti.mul_rpow_neg_le_sub_of_mem_factoredNumbers`: the gap
+  $`y - x \ge y \cdot (\exp 1 \cdot (\log y / \log 2))^{-C}` between $`S`-integers $`x < y`, and
+  {forward}`TauCeti.div_mul_rpow_le_sub_of_mem_factoredNumbers`, the same gap in the form
+  $`y - x \ge y / (c_1 \cdot (\log y)^C)` with $`c_1 = (\exp 1 / \log 2)^C`.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Corollary 5.5 and Theorem 5.6, pp. 88–89.
 -/
 
@@ -62,11 +65,12 @@ namespace TauCeti
 
 variable {a b C : ℝ}
 
-/-- **Gap between powers.** Let `a, b > 0` and suppose that `C` is a constant for a lower bound
-of linear forms in the logarithms of `a` and `b`:
-`|b ^ k * a ^ (-l) - 1| ≥ (exp 1 * max(1, |k|, |l|)) ^ (-C)` for all integers `k, l` with
-`b ^ k * a ^ (-l) ≠ 1`. Then `|a ^ m - b ^ n| ≥ max(a ^ m, b ^ n) * (exp 1 * max(m, n)) ^ (-C)`
-for all natural numbers `m, n` with `a ^ m ≠ b ^ n`. -/
+/-- *Gap between powers.* Let $`a, b > 0` and suppose that {lean}`C` is a constant for a lower bound
+of linear forms in the logarithms of {lean}`a` and {lean}`b`:
+$`|b^k \cdot a^{-l} - 1| \ge (\exp 1 \cdot \max(1, |k|, |l|))^{-C}` for all integers $`k, l` with
+$`b^k \cdot a^{-l} \ne 1`. Then
+$`|a^m - b^n| \ge \max(a^m, b^n) \cdot (\exp 1 \cdot \max(m, n))^{-C}` for all natural numbers
+$`m, n` with $`a^m \ne b^n`. -/
 theorem max_pow_mul_rpow_neg_le_abs_pow_sub_pow (ha : 0 < a) (hb : 0 < b)
     (hLB : ∀ k l : ℤ, b ^ k * a ^ (-l) ≠ 1 →
       (exp 1 * max 1 (max |(k : ℝ)| |(l : ℝ)|)) ^ (-C) ≤ |b ^ k * a ^ (-l) - 1|)
@@ -97,10 +101,10 @@ theorem max_pow_mul_rpow_neg_le_abs_pow_sub_pow (ha : 0 < a) (hb : 0 < b)
     rw [hq, abs_div, abs_of_pos hbn, le_div_iff₀ hbn] at this
     simpa [hmn, mul_comm] using this
 
-/-- **Exponent bound for the exponential equation `a ^ m - b ^ n = k`.** Let `a, b ≥ 2` and let
-`C ≥ 0` be a constant for a lower bound of linear forms in the logarithms of `a` and `b` as in
-`TauCeti.max_pow_mul_rpow_neg_le_abs_pow_sub_pow`. If `a ^ m ≠ b ^ n`, then
-`max(m, n) ≤ 2 (log |a ^ m - b ^ n| + C) / log 2 + 2 (C / log 2) (log (2 C / log 2) - 1)`. -/
+/-- *Exponent bound for the exponential equation $`a^m - b^n = k`.* Let $`a, b \ge 2` and let
+$`C \ge 0` be a constant for a lower bound of linear forms in the logarithms of {lean}`a` and
+{lean}`b` as in {name}`TauCeti.max_pow_mul_rpow_neg_le_abs_pow_sub_pow`. If $`a^m \ne b^n`, then
+$`\max(m, n) \le 2 (\log |a^m - b^n| + C) / \log 2 + 2 (C / \log 2) (\log (2 C / \log 2) - 1)`. -/
 theorem max_le_of_pow_ne_pow (ha : 2 ≤ a) (hb : 2 ≤ b) (hC : 0 ≤ C)
     (hLB : ∀ k l : ℤ, b ^ k * a ^ (-l) ≠ 1 →
       (exp 1 * max 1 (max |(k : ℝ)| |(l : ℝ)|)) ^ (-C) ≤ |b ^ k * a ^ (-l) - 1|)
@@ -137,10 +141,10 @@ theorem max_le_of_pow_ne_pow (ha : 2 ≤ a) (hb : 2 ≤ b) (hC : 0 ≤ C)
   have := le_two_mul_add_of_le_add_mul_log (div_nonneg hC hlog2.le) (by positivity) key
   simpa only [mul_div_assoc] using this
 
-/-- **Finiteness for the exponential equation `a ^ m - b ^ n = k`.** Let `a, b ≥ 2` and let
-`C ≥ 0` be a constant for a lower bound of linear forms in the logarithms of `a` and `b` as in
-`TauCeti.max_pow_mul_rpow_neg_le_abs_pow_sub_pow`. For every `k ≠ 0`, only finitely many pairs of
-natural numbers `(m, n)` satisfy `a ^ m - b ^ n = k`. -/
+/-- *Finiteness for the exponential equation $`a^m - b^n = k`.* Let $`a, b \ge 2` and let $`C \ge 0`
+be a constant for a lower bound of linear forms in the logarithms of {lean}`a` and {lean}`b` as in
+{name}`TauCeti.max_pow_mul_rpow_neg_le_abs_pow_sub_pow`. For every $`k \ne 0`, only finitely many
+pairs of natural numbers $`(m, n)` satisfy $`a^m - b^n = k`. -/
 theorem finite_setOf_pow_sub_pow_eq (ha : 2 ≤ a) (hb : 2 ≤ b) (hC : 0 ≤ C)
     (hLB : ∀ k l : ℤ, b ^ k * a ^ (-l) ≠ 1 →
       (exp 1 * max 1 (max |(k : ℝ)| |(l : ℝ)|)) ^ (-C) ≤ |b ^ k * a ^ (-l) - 1|)
@@ -154,11 +158,13 @@ theorem finite_setOf_pow_sub_pow_eq (ha : 2 ≤ a) (hb : 2 ≤ b) (hC : 0 ≤ C)
   have hB : max mn.1 mn.2 ≤ B := Nat.le_floor (by exact_mod_cast hle)
   exact ⟨le_of_max_le_left hB, le_of_max_le_right hB⟩
 
-/-- **Gap between `S`-integers.** Let `S` be a finite set of primes and suppose that `C ≥ 0` is a
-constant for a lower bound of linear forms in the logarithms of the primes of `S`:
-`|∏ p ∈ S, p ^ e p - 1| ≥ (exp 1 * max(1, maxₚ |e p|)) ^ (-C)` for every integer exponent vector
-`e` with `∏ p ∈ S, p ^ e p ≠ 1`. Then any positive integers `x < y` composed of primes from `S`
-satisfy `y - x ≥ y * (exp 1 * (log y / log 2)) ^ (-C)`. -/
+/-- *Gap between {lean}`S`-integers.* Let {lean}`S` be a finite set of primes and suppose that
+$`C \ge 0` is a constant for a lower bound of linear forms in the logarithms of the primes of
+{lean}`S`:
+$`\left|\prod_{p \in S} p^{e(p)} - 1\right| \ge (\exp 1 \cdot \max(1, \max_p |e(p)|))^{-C}` for
+every integer exponent vector $`e` with $`\prod_{p \in S} p^{e(p)} \ne 1`. Then any positive
+integers $`x < y` composed of primes from {lean}`S` satisfy
+{lean}`y - x ≥ y * (exp 1 * (log y / log 2)) ^ (-C)`. -/
 theorem mul_rpow_neg_le_sub_of_mem_factoredNumbers {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime)
     (hC : 0 ≤ C)
     (hLB : ∀ e : S → ℤ, ∏ p : S, ((p : ℕ) : ℝ) ^ e p ≠ 1 →
@@ -205,11 +211,11 @@ theorem mul_rpow_neg_le_sub_of_mem_factoredNumbers {S : Finset ℕ} (hS : ∀ p 
         exact rpow_le_rpow_of_nonpos (by positivity) (by gcongr) (by linarith)
     _ ≤ y - x := by linarith
 
-/-- **Gap between `S`-integers**, in the form `y - x ≥ y / (c₁ * (log y) ^ C)` with
-`c₁ = (exp 1 / log 2) ^ C`, under the hypotheses of
-`TauCeti.mul_rpow_neg_le_sub_of_mem_factoredNumbers`. Applied to consecutive terms
-`a (n - 1) < a n` of the increasing enumeration of the `S`-integers, it gives
-`a n - a (n - 1) ≥ a n / (c₁ * (log (a n)) ^ C)`. -/
+/-- *Gap between {lean}`S`-integers*, in the form $`y - x \ge y / (c_1 \cdot (\log y)^C)` with
+$`c_1 = (\exp 1 / \log 2)^C`, under the hypotheses of
+{name}`TauCeti.mul_rpow_neg_le_sub_of_mem_factoredNumbers`. Applied to consecutive terms
+$`a(n - 1) < a(n)` of the increasing enumeration of the {lean}`S`-integers, it gives
+$`a(n) - a(n - 1) \ge a(n) / (c_1 \cdot (\log(a(n)))^C)`. -/
 theorem div_mul_rpow_le_sub_of_mem_factoredNumbers {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime)
     (hC : 0 ≤ C)
     (hLB : ∀ e : S → ℤ, ∏ p : S, ((p : ℕ) : ℝ) ^ e p ≠ 1 →

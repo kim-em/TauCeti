@@ -8,81 +8,93 @@ module
 public import TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Density
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermite invariant of a positive definite form, Minkowski's bound and Hermite's inequality
 
-The *Hermite invariant* of a positive definite real form `A` of rank `n` is
-`γ(A) = min A / (det A)^{1/n}`, the minimum normalized by the determinant. Scaling `A` by `c > 0`
-multiplies both `min A` and `(det A)^{1/n}` by `c`, and the action of `GL_n(ℤ)` changes neither,
-so `γ` is a similarity invariant. In rank zero `γ = 0`.
+The _Hermite invariant_ of a positive definite real form $`A` of rank $`n` is
+$`\gamma(A) = \min A / (\det A)^{1/n}`, the minimum normalized by the determinant. Scaling $`A` by
+$`c > 0` multiplies both $`\min A` and $`(\det A)^{1/n}` by $`c`, and the action of
+$`\operatorname{GL}_n(\mathbb{Z})` changes neither, so $`\gamma` is a similarity invariant. In rank
+zero $`\gamma = 0`.
 
-The center density is a power of the Hermite invariant, `δ(A) = (γ(A) / 4)^{n/2}`, and hence the
-density is `Δ(A) = ω_n (γ(A) / 4)^{n/2}`. Maximizing `γ`, `δ` or `Δ` over the forms of a fixed rank
-is therefore the same problem, the lattice sphere packing problem; the supremum of `γ` over forms
-of rank `n` is the Hermite constant `γₙ`.
+The center density is a power of the Hermite invariant, $`\delta(A) = (\gamma(A) / 4)^{n/2}`, and
+hence the density is $`\Delta(A) = \omega_n (\gamma(A) / 4)^{n/2}`. Maximizing $`\gamma`, $`\delta`
+or $`\Delta` over the forms of a fixed rank is therefore the same problem, the lattice sphere
+packing problem; the supremum of $`\gamma` over forms of rank $`n` is the Hermite constant
+$`\gamma_n`.
 
-The packing bound `Δ(A) ≤ 1` (`TauCeti.PosDefForm.density_le_one`) is, after writing
-`ω_n = √πⁿ / Γ(n/2 + 1)`, *Minkowski's bound* for real forms,
-`min A ≤ (4/π) Γ(n/2 + 1)^{2/n} (det A)^{1/n}`, equivalently
-`γ(A) ≤ (4/π) Γ(n/2 + 1)^{2/n}`. It gives the first upper bound on the Hermite constant.
+The packing bound $`\Delta(A) \le 1` ({name}`TauCeti.PosDefForm.density_le_one`) is, after writing
+$`\omega_n = \sqrt{\pi}^n / \Gamma(n/2 + 1)`, _Minkowski's bound_ for real forms,
+$`\min A \le (4/\pi) \Gamma(n/2 + 1)^{2/n} (\det A)^{1/n}`, equivalently
+$`\gamma(A) \le (4/\pi) \Gamma(n/2 + 1)^{2/n}`. It gives the first upper bound on the Hermite
+constant.
 
-*Hermite's inequality* bounds the minimum of `A` by its determinant differently,
+_Hermite's inequality_ bounds the minimum of $`A` by its determinant differently,
 
-```text
+```
 min A ≤ (4 / 3) ^ ((n - 1) / 2) · (det A) ^ (1 / n),
 ```
 
 proved here with the powers cleared, as
-`3 ^ (n choose 2) · (min A) ^ n ≤ 4 ^ (n choose 2) · det A`, for forms of every rank. It bounds the
-Hermite invariant of every form, so the Hermite constant is finite.
+$`3^{\binom{n}{2}} \cdot (\min A)^n \le 4^{\binom{n}{2}} \cdot \det A`, for forms of every rank. It
+bounds the Hermite invariant of every form, so the Hermite constant is finite.
 
 ## Main definitions
 
-* `TauCeti.PosDefForm.hermite`: the Hermite invariant `γ(A) = min A / (det A)^{1/n}`.
+* {forward}`TauCeti.PosDefForm.hermite`: the Hermite invariant
+  $`\gamma(A) = \min A / (\det A)^{1/n}`.
 
 ## Main results
 
-* `TauCeti.PosDefForm.hermite_actGL`, `TauCeti.PosDefForm.hermite_smulPos` and
-  `TauCeti.PosDefForm.Similar.hermite_eq`: the Hermite invariant is a similarity invariant.
-* `TauCeti.PosDefForm.centerDensity_eq_rpow` and `TauCeti.PosDefForm.density_eq_rpow`:
-  `δ(A) = (γ(A) / 4)^{n/2}` and `Δ(A) = ω_n (γ(A) / 4)^{n/2}`.
-* `TauCeti.PosDefForm.minimum_pow_mul_pi_pow_le`: `(min A)ⁿ πⁿ ≤ 4ⁿ Γ(n/2 + 1)² det A`.
-* `TauCeti.PosDefForm.minimum_le_mul_det_rpow`: Minkowski's bound
-  `min A ≤ (4/π) Γ(n/2 + 1)^{2/n} (det A)^{1/n}`, and
-  `TauCeti.PosDefForm.hermite_le_minkowski`: `γ(A) ≤ (4/π) Γ(n/2 + 1)^{2/n}`.
-* `TauCeti.PosDefForm.three_pow_mul_minimum_pow_le_four_pow_mul_det`: **Hermite's inequality**
-  `3 ^ (n choose 2) · (min A) ^ n ≤ 4 ^ (n choose 2) · det A`.
-* `TauCeti.PosDefForm.minimum_le_rpow_mul_det_rpow`: its root form
-  `min A ≤ (4 / 3) ^ ((n - 1) / 2) · (det A) ^ (1 / n)`.
-* `TauCeti.PosDefForm.hermite_one`, `TauCeti.PosDefForm.hermite_fin_one`: the form `xᵀx` of
-  positive rank and every form of rank one have Hermite invariant `1`.
+* {forward}`TauCeti.PosDefForm.hermite_actGL`, {forward}`TauCeti.PosDefForm.hermite_smulPos` and
+  {forward}`TauCeti.PosDefForm.Similar.hermite_eq`: the Hermite invariant is a similarity invariant.
+* {forward}`TauCeti.PosDefForm.centerDensity_eq_rpow` and
+  {forward}`TauCeti.PosDefForm.density_eq_rpow`: $`\delta(A) = (\gamma(A) / 4)^{n/2}` and
+  $`\Delta(A) = \omega_n (\gamma(A) / 4)^{n/2}`.
+* {forward}`TauCeti.PosDefForm.minimum_pow_mul_pi_pow_le`:
+  $`(\min A)^n \pi^n \le 4^n \Gamma(n/2 + 1)^2 \det A`.
+* {forward}`TauCeti.PosDefForm.minimum_le_mul_det_rpow`: Minkowski's bound
+  $`\min A \le (4/\pi) \Gamma(n/2 + 1)^{2/n} (\det A)^{1/n}`, and
+  {forward}`TauCeti.PosDefForm.hermite_le_minkowski`:
+  $`\gamma(A) \le (4/\pi) \Gamma(n/2 + 1)^{2/n}`.
+* {forward}`TauCeti.PosDefForm.three_pow_mul_minimum_pow_le_four_pow_mul_det`: *Hermite's
+  inequality* $`3^{\binom{n}{2}} \cdot (\min A)^n \le 4^{\binom{n}{2}} \cdot \det A`.
+* {forward}`TauCeti.PosDefForm.minimum_le_rpow_mul_det_rpow`: its root form
+  $`\min A \le (4 / 3)^{(n - 1) / 2} \cdot (\det A)^{1 / n}`.
+* {forward}`TauCeti.PosDefForm.hermite_one`, {forward}`TauCeti.PosDefForm.hermite_fin_one`: the form
+  $`x^Tx` of positive rank and every form of rank one have Hermite invariant $`1`.
 
 ## Implementation notes
 
-Minkowski's bound is derived from the packing bound `Δ(A) ≤ 1`, whose proof is Blichfeldt's
-argument for the disjoint packing balls in a fundamental domain of `ℤⁿ`; this is the same argument
-as Minkowski's convex body theorem applied to the ball of radius `√(min A)`. The final rearrangement
-is `TauCeti.le_mul_rpow_of_pow_mul_pi_pow_le`, shared with the integral case
-`TauCeti.IntegralLattice.IsPosDef.minimum_le_mul_determinant_rpow`.
+Minkowski's bound is derived from the packing bound $`\Delta(A) \le 1`, whose proof is Blichfeldt's
+argument for the disjoint packing balls in a fundamental domain of $`\mathbb{Z}^n`; this is the same
+argument as Minkowski's convex body theorem applied to the ball of radius $`\sqrt{\min A}`. The
+final rearrangement is {name}`TauCeti.le_mul_rpow_of_pow_mul_pi_pow_le`, shared with the integral
+case
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minkowski")}`TauCeti.IntegralLattice.IsPosDef.minimum_le_mul_determinant_rpow`.
 
-Hermite's inequality is proved by Hermite's induction on the rank. A minimal vector is primitive,
-so after a change of basis by `GL_n(ℤ)` it is the first basis vector and `a = A₀₀ = min A`. The
-Schur complement `S` of `A` along it (`TauCeti.PosDefForm.schurComplement`) has
-`det A = a · det S` and minimum at least `(3/4) min A`, and the inductive hypothesis applied to `S`
-gives the bound for `A`. This is the real-form version of Hermite's inequality for integral forms,
-`LinearMap.BilinForm.exists_ne_zero_three_pow_mul_pow_le_four_pow_mul_det`, which it follows with
-the integrality dropped; the minimum of a real form exists because integer vectors of bounded
-value are finite (`TauCeti.PosDefForm.finite_setOf_eval_le`).
+Hermite's inequality is proved by Hermite's induction on the rank. A minimal vector is primitive, so
+after a change of basis by $`\operatorname{GL}_n(\mathbb{Z})` it is the first basis vector and
+$`a = A_{00} = \min A`. The Schur complement $`S` of $`A` along it
+({name}`TauCeti.PosDefForm.schurComplement`) has $`\det A = a \cdot \det S` and minimum at least
+$`(3/4) \min A`, and the inductive hypothesis applied to $`S` gives the bound for $`A`. This is the
+real-form version of Hermite's inequality for integral forms,
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Hermite")}`LinearMap.BilinForm.exists_ne_zero_three_pow_mul_pow_le_four_pow_mul_det`,
+which it follows with the integrality dropped; the minimum of a real form exists because integer
+vectors of bounded value are finite ({name}`TauCeti.PosDefForm.finite_setOf_eval_le`).
 
 ## References
 
 * C. Hermite, *Extraits de lettres de M. Ch. Hermite à M. Jacobi sur différents objets de la
   théorie des nombres*, J. Reine Angew. Math. 40 (1850), 261–315.
 
-* J. Martinet, *Perfect Lattices in Euclidean Spaces*, Grundlehren 327, Springer, 2003, §1.1 and
+* J. Martinet, _Perfect Lattices in Euclidean Spaces_, Grundlehren 327, Springer, 2003, §1.1 and
   §2.2.
-* J. H. Conway, N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Springer, 1999,
+* J. H. Conway, N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Springer, 1999,
   Ch. 1 §1.5.
 -/
 
@@ -96,8 +108,8 @@ variable {n : ℕ} (A : PosDefForm n)
 
 /-! ### The Hermite invariant -/
 
-/-- The Hermite invariant `γ(A) = min A / (det A)^{1/n}` of a form of rank `n`, a similarity
-invariant (`TauCeti.PosDefForm.Similar.hermite_eq`). It is `0` in rank zero. -/
+/-- The Hermite invariant $`\gamma(A) = \min A / (\det A)^{1/n}` of a form of rank {lean}`n`, a
+similarity invariant ({forward}`TauCeti.PosDefForm.Similar.hermite_eq`). It is $`0` in rank zero. -/
 noncomputable def hermite : ℝ :=
   A.minimum / A.val.det ^ ((1 : ℝ) / n)
 
@@ -124,7 +136,7 @@ theorem hermite_eq_zero_iff : A.hermite = 0 ↔ n = 0 := by
 theorem hermite_fin_zero (A : PosDefForm 0) : A.hermite = 0 :=
   A.hermite_eq_zero_iff.2 rfl
 
-/-- The Hermite invariant is invariant under the action of `GL_n(ℤ)`. -/
+/-- The Hermite invariant is invariant under the action of $`\operatorname{GL}_n(\mathbb{Z})`. -/
 @[simp]
 theorem hermite_actGL (U : GL (Fin n) ℤ) : (actGL U A).hermite = A.hermite := by
   simp [hermite_def]
@@ -148,7 +160,7 @@ theorem Similar.hermite_eq {B : PosDefForm n} (h : Similar A B) : A.hermite = B.
 
 /-! ### The densities as powers of the Hermite invariant -/
 
-/-- The center density is a power of the Hermite invariant: `δ(A) = (γ(A) / 4)^{n/2}`. -/
+/-- The center density is a power of the Hermite invariant: $`\delta(A) = (\gamma(A) / 4)^{n/2}`. -/
 theorem centerDensity_eq_rpow : A.centerDensity = (A.hermite / 4) ^ ((n : ℝ) / 2) := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
@@ -168,15 +180,16 @@ theorem centerDensity_eq_rpow : A.centerDensity = (A.hermite / 4) ^ ((n : ℝ) /
     Real.div_rpow hm (Real.rpow_nonneg hd.le _), hdet, hfour, Real.pow_sqrt_eq_rpow hm]
   ring
 
-/-- The density is a power of the Hermite invariant: `Δ(A) = ω_n (γ(A) / 4)^{n/2}`. -/
+/-- The density is a power of the Hermite invariant: $`\Delta(A) = \omega_n (\gamma(A) / 4)^{n/2}`.
+-/
 theorem density_eq_rpow :
     A.density = (unitBallVolume n).toReal * (A.hermite / 4) ^ ((n : ℝ) / 2) := by
   rw [density_def, centerDensity_eq_rpow]
 
 /-! ### Minkowski's bound -/
 
-/-- **Minkowski's bound**, in the form `(min A)ⁿ πⁿ ≤ 4ⁿ Γ(n/2 + 1)² det A`: the packing bound
-`Δ(A) ≤ 1` with `ω_n = √πⁿ / Γ(n/2 + 1)`, squared. -/
+/-- *Minkowski's bound*, in the form $`(\min A)^n \pi^n \le 4^n \Gamma(n/2 + 1)^2 \det A`: the
+packing bound $`\Delta(A) \le 1` with $`\omega_n = \sqrt{\pi}^n / \Gamma(n/2 + 1)`, squared. -/
 theorem minimum_pow_mul_pi_pow_le :
     A.minimum ^ n * Real.pi ^ n ≤ 4 ^ n * Real.Gamma (n / 2 + 1) ^ 2 * A.val.det := by
   have hd := A.prop.det_pos
@@ -200,7 +213,8 @@ theorem minimum_pow_mul_pi_pow_le :
         simp only [mul_pow, Real.sq_sqrt hd.le, pow_right_comm (2 : ℝ) n 2]
         norm_num
 
-/-- **Minkowski's bound for real forms**: `min A ≤ (4/π) Γ(n/2 + 1)^{2/n} (det A)^{1/n}`. -/
+/-- *Minkowski's bound for real forms*: $`\min A \le (4/\pi) \Gamma(n/2 + 1)^{2/n} (\det A)^{1/n}`.
+-/
 theorem minimum_le_mul_det_rpow :
     A.minimum ≤ 4 / Real.pi * Real.Gamma (n / 2 + 1) ^ ((2 : ℝ) / n) *
       A.val.det ^ ((1 : ℝ) / n) := by
@@ -209,7 +223,8 @@ theorem minimum_le_mul_det_rpow :
     positivity
   exact le_mul_rpow_of_pow_mul_pi_pow_le hn A.prop.det_pos.le A.minimum_pow_mul_pi_pow_le
 
-/-- **Minkowski's bound for the Hermite invariant**: `γ(A) ≤ (4/π) Γ(n/2 + 1)^{2/n}`. -/
+/-- *Minkowski's bound for the Hermite invariant*: $`\gamma(A) \le (4/\pi) \Gamma(n/2 + 1)^{2/n}`.
+-/
 theorem hermite_le_minkowski :
     A.hermite ≤ 4 / Real.pi * Real.Gamma (n / 2 + 1) ^ ((2 : ℝ) / n) := by
   rw [hermite_def, div_le_iff₀ (Real.rpow_pos_of_pos A.prop.det_pos _)]
@@ -217,10 +232,10 @@ theorem hermite_le_minkowski :
 
 /-! ### Hermite's inequality -/
 
-/-- **Hermite's inequality** for positive definite real forms, with the powers cleared:
-`3 ^ (n choose 2) · (min A) ^ n ≤ 4 ^ (n choose 2) · det A`. Equivalently
-`min A ≤ (4 / 3) ^ ((n - 1) / 2) · (det A) ^ (1 / n)`
-(`TauCeti.PosDefForm.minimum_le_rpow_mul_det_rpow`). -/
+/-- *Hermite's inequality* for positive definite real forms, with the powers cleared:
+$`3^{\binom{n}{2}} \cdot (\min A)^n \le 4^{\binom{n}{2}} \cdot \det A`. Equivalently
+$`\min A \le (4 / 3)^{(n - 1) / 2} \cdot (\det A)^{1 / n}`
+({forward}`TauCeti.PosDefForm.minimum_le_rpow_mul_det_rpow`). -/
 theorem three_pow_mul_minimum_pow_le_four_pow_mul_det :
     3 ^ n.choose 2 * A.minimum ^ n ≤ 4 ^ n.choose 2 * A.val.det := by
   induction n with
@@ -252,11 +267,12 @@ theorem three_pow_mul_minimum_pow_le_four_pow_mul_det :
       _ ≤ 4 ^ n * (4 ^ n.choose 2 * S.val.det) * B.minimum := by have := ih S; gcongr
       _ = 4 ^ (n + n.choose 2) * (B.minimum * S.val.det) := by ring
 
-/-- **Hermite's inequality** for positive definite real forms:
-`min A ≤ (4 / 3) ^ ((n - 1) / 2) · (det A) ^ (1 / n)`. In rank zero the minimum is `0`, so the
+/-- *Hermite's inequality* for positive definite real forms:
+$`\min A \le (4 / 3)^{(n - 1) / 2} \cdot (\det A)^{1 / n}`. In rank zero the minimum is $`0`, so the
 bound holds trivially. The roots are taken by
-`Real.le_div_rpow_mul_rpow_of_pow_choose_two_mul_pow_le`, as in the integral version
-`TauCeti.IntegralLattice.IsPosDef.minimum_le_rpow_mul_determinant_rpow`. -/
+{name}`Real.le_div_rpow_mul_rpow_of_pow_choose_two_mul_pow_le`, as in the integral version
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Hermite")}`TauCeti.IntegralLattice.IsPosDef.minimum_le_rpow_mul_determinant_rpow`.
+-/
 theorem minimum_le_rpow_mul_det_rpow :
     A.minimum ≤ (4 / 3 : ℝ) ^ (((n : ℝ) - 1) / 2) * A.val.det ^ (1 / (n : ℝ)) := by
   have hdet : 0 ≤ A.val.det := A.prop.det_pos.le
@@ -268,11 +284,11 @@ theorem minimum_le_rpow_mul_det_rpow :
 
 /-! ### Examples -/
 
-/-- The form `xᵀx` of positive rank has Hermite invariant `1`. -/
+/-- The form $`x^Tx` of positive rank has Hermite invariant $`1`. -/
 theorem hermite_one [NeZero n] : hermite (⟨1, .one⟩ : PosDefForm n) = 1 := by
   simp [hermite_def, minimum_one]
 
-/-- Every form of rank one has Hermite invariant `1`, since it is similar to the form `x²`. -/
+/-- Every form of rank one has Hermite invariant $`1`, since it is similar to the form $`x^2`. -/
 @[simp]
 theorem hermite_fin_one (A : PosDefForm 1) : A.hermite = 1 := by
   rw [(similar_smulPos (A.val 0 0)⁻¹ (inv_pos.2 A.prop.diag_pos) A).hermite_eq,

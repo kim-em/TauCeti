@@ -20,35 +20,46 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Teichmuller
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.RingTheory.RootsOfUnity.PrimeOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Jacobi-type quotients in the cyclotomic field `ℚ(ζ_{p k})`
+# Jacobi-type quotients in the cyclotomic field $`\mathbb{Q}(\zeta_{p k})`
 
-Let `p` be a prime, `K = ℚ(ζ_{p k})` with `p - 1 ∣ k` and `p ∤ k`, and `ψ` a nontrivial additive
-character of `𝔽_p` with values in `K`. For a natural number `c` let
-`J_c(χ, ψ) = j_c(χ, ψ) / j_c(χ⁻¹, ψ)` with `j_c(χ, ψ) = g(χ, ψ) ^ c / g(χ ^ c, ψ)` be the
-Jacobi-type quotient of Gauss sums of `TauCeti.NumberTheory.GaussSum.JacobiTypeQuotient.Basic`.
+Let $`p` be a prime, $`K = \mathbb{Q}(\zeta_{p k})` with $`p - 1 \mid k` and $`p \nmid k`, and
+$`\psi` a nontrivial additive character of $`\mathbb{F}_p` with values in $`K`. For a natural number
+$`c` let $`J_c(\chi, \psi) = j_c(\chi, \psi) / j_c(\chi^{-1}, \psi)` with
+$`j_c(\chi, \psi) = g(\chi, \psi)^c / g(\chi^c, \psi)` be the Jacobi-type quotient of Gauss sums of
+{module}`TauCeti.NumberTheory.GaussSum.JacobiTypeQuotient.Basic`.
 
-At a prime `v` of `𝓞 K` above `p`, the Teichmüller character of `v`
-(`IsDedekindDomain.HeightOneSpectrum.exists_mulChar_mk_eq_of_isCyclotomicExtension`) generates the
-characters of `𝔽_p` with values in `K`, and `ψ 1 - 1` is a uniformizer at `v`. So Stickelberger's
-theorem (`TauCeti.valuation_jacobiTypeQuotient_inv_pow_eq_zpow`) gives the order of every
-`J_c(χ, ψ)` at `v` as `m_c(S χ)` times the order of `p`, where `S` is an injective homomorphism from
-the characters to `ℚ/ℤ` and `m_c(x) = ⌊c ⟨x⟩⌋ - ⌊c ⟨-x⟩⌋` (`AddCircle.floorDiff`). Away from `p`
-every `J_c(χ, ψ)` is a unit, as is `p`.
+At a prime $`v` of $`\mathcal{O} K` above $`p`, the Teichmüller character of $`v`
+({name}`IsDedekindDomain.HeightOneSpectrum.exists_mulChar_mk_eq_of_isCyclotomicExtension`) generates
+the characters of $`\mathbb{F}_p` with values in $`K`, and $`\psi 1 - 1` is a uniformizer at $`v`.
+So Stickelberger's theorem ({name}`TauCeti.valuation_jacobiTypeQuotient_inv_pow_eq_zpow`) gives the
+order of every $`J_c(\chi, \psi)` at $`v` as $`m_c(S \chi)` times the order of $`p`, where $`S` is
+an injective homomorphism from the characters to $`\mathbb{Q}/\mathbb{Z}` and
+$`m_c(x) = \lfloor c \langle x\rangle\rfloor - \lfloor c \langle-x\rangle\rfloor`
+({name}`AddCircle.floorDiff`). Away from $`p` every $`J_c(\chi, \psi)` is a unit, as is $`p`.
 
 ## Main results
 
-* `TauCeti.exists_addCircle_hom_valuation_jacobiTypeQuotient`: at a prime `v` of `ℚ(ζ_{p k})`,
-  some injective homomorphism `S` from the characters to `ℚ/ℤ` gives the valuation of every
-  `J_c(χ, ψ)` at `v` as that of `p` to the power `m_c(S χ)`.
+* {forward}`TauCeti.exists_addCircle_hom_valuation_jacobiTypeQuotient`: at a prime $`v` of
+  $`\mathbb{Q}(\zeta_{p k})`, some injective homomorphism $`S` from the characters to
+  $`\mathbb{Q}/\mathbb{Z}` gives the valuation of every $`J_c(\chi, \psi)` at $`v` as that of $`p`
+  to the power $`m_c(S \chi)`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., §6.2 (Stickelberger's theorem).
-* The order of `J_c` at the primes of `ℚ(ζ_{p k})` is part of `New.OddPart.exists_isJacobiFamily`
-  in `src/Lib/Cyclotomic/Stickelberger.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-  commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., §6.2 (Stickelberger's theorem).
+* The order of $`J_c` at the primes of $`\mathbb{Q}(\zeta_{p k})` is part of the source's existence
+  theorem for Jacobi families in [src/Lib/Cyclotomic/Stickelberger.lean][Stickelberger] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[Stickelberger]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Stickelberger.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,8 +71,8 @@ namespace TauCeti
 variable {p k : ℕ} [Fact p.Prime] {K : Type*} [Field K] [NumberField K]
   [IsCyclotomicExtension {p * k} ℚ K]
 
-/-- The case of `TauCeti.exists_addCircle_hom_valuation_jacobiTypeQuotient` for a prime `v` above
-`p`, where Stickelberger's theorem computes the orders. -/
+/-- The case of {forward}`TauCeti.exists_addCircle_hom_valuation_jacobiTypeQuotient` for a prime
+{lean}`v` above {lean}`p`, where Stickelberger's theorem computes the orders. -/
 private theorem exists_addCircle_hom_valuation_jacobiTypeQuotient_of_mem (hk : p - 1 ∣ k)
     (hpk : ¬ p ∣ k) (v : HeightOneSpectrum (𝓞 K)) (hv : (p : 𝓞 K) ∈ v.asIdeal)
     {ψ : AddChar (ZMod p) K} (hψ : ψ ≠ 1) :
@@ -100,12 +111,15 @@ private theorem exists_addCircle_hom_valuation_jacobiTypeQuotient_of_mem (hk : p
     valuation_jacobiTypeQuotient_inv_pow_eq_zpow hω (fun x ↦ AddChar.zmodChar_apply _ x) hval,
     jacobiTypeQuotientOrder_eq_floorDiff]
 
-/-- **The orders of `J_c` at the primes of `ℚ(ζ_{p k})`.** Let `K = ℚ(ζ_{p k})` with `p - 1 ∣ k`
-and `p ∤ k`, `ψ` a nontrivial additive character of `𝔽_p` with values in `K`, and `v` a prime of
-`𝓞 K`. There is an injective homomorphism `S` from the characters of `𝔽_p` with values in `K` to
-`ℚ/ℤ` such that for every `c` and every `χ`, `J_c(χ, ψ)` has valuation `v(p) ^ m_c(S χ)` at `v`,
-with `m_c = AddCircle.floorDiff c`. Above `p` this is Stickelberger's theorem: the order of
-`J_c(χ, ψ)` at `v`, normalised by `ord_v(p) = 1`, is `m_c(S χ)`. Away from `p` both sides are `1`.
+/-- *The orders of $`J_c` at the primes of $`\mathbb{Q}(\zeta_{p k})`.* Let
+$`K = \mathbb{Q}(\zeta_{p k})` with $`p - 1 \mid k` and $`p \nmid k`, {lean}`ψ` a nontrivial
+additive character of $`\mathbb{F}_p` with values in {lean}`K`, and {lean}`v` a prime of
+{lean}`𝓞 K`. There is an injective homomorphism $`S` from the characters of $`\mathbb{F}_p` with
+values in {lean}`K` to $`\mathbb{Q}/\mathbb{Z}` such that for every $`c` and every $`\chi`,
+$`J_c(\chi, \psi)` has valuation $`v(p)^m_c(S \chi)` at {lean}`v`, with $`m_c` equal to
+{name}`AddCircle.floorDiff` applied to $`c`. Above {lean}`p` this is Stickelberger's theorem: the
+order of $`J_c(\chi, \psi)` at {lean}`v`, normalised by $`\operatorname{ord}_v(p) = 1`, is
+$`m_c(S \chi)`. Away from {lean}`p` both sides are $`1`.
 -/
 theorem exists_addCircle_hom_valuation_jacobiTypeQuotient (hk : p - 1 ∣ k) (hpk : ¬ p ∣ k)
     (v : HeightOneSpectrum (𝓞 K)) {ψ : AddChar (ZMod p) K} (hψ : ψ ≠ 1) :

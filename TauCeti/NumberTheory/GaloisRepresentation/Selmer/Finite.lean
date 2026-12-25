@@ -8,30 +8,37 @@ module
 public import TauCeti.NumberTheory.GaloisRepresentation.Selmer.Group
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.ValuationSubring
 import TauCeti.NumberTheory.NumberField.RestrictedRamification.Unramified.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of Selmer groups of a number field
 
-Let `K` be a number field, `G_K = Gal(K^alg / K)` and `M` a finite discrete `G_K`-module. For a
-finite set `S` of finite places with local conditions `ℒ_v` at chosen places `A_v` above them, and
-a finite set `P` of finite places, the Selmer group `H¹_{𝓛^P}(K, M)` of
-`TauCeti.GaloisRep.selmerStructure` is finite
-(`TauCeti.GaloisRep.finite_selmerGroup_selmerStructure`). Its classes are unramified at every
-place above a finite place outside `S ∪ P`, and only finitely many classes are
-(`TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`). No hypothesis
-on `ℒ_v`, on the ramification of `M` or on complex conjugations is needed.
+Let $`K` be a number field, $`G_K = \operatorname{Gal}(K^{\mathrm{alg}} / K)` and $`M` a finite
+discrete $`G_K`-module. For a finite set $`S` of finite places with local conditions
+$`\mathcal{L}_v` at chosen places $`A_v` above them, and a finite set $`P` of finite places, the
+Selmer group $`H^1_{\mathcal{L}^P}(K, M)` of {name}`TauCeti.GaloisRep.selmerStructure` is finite
+({forward}`TauCeti.GaloisRep.finite_selmerGroup_selmerStructure`). Its classes are unramified at
+every place above a finite place outside $`S \cup P`, and only finitely many classes are
+({name}`TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`). No
+hypothesis on $`\mathcal{L}_v`, on the ramification of $`M` or on complex conjugations is needed.
 
 ## Main results
 
-* `TauCeti.GaloisRep.finite_selmerGroup_selmerStructure`: `H¹_{𝓛^P}(K, M)` is finite.
+* {forward}`TauCeti.GaloisRep.finite_selmerGroup_selmerStructure`: $`H^1_{\mathcal{L}^P}(K, M)` is
+  finite.
 
 ## Provenance
 
 Ported from leanprover-community/riemann-hypothesis at bc0e48a9c6,
-`src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean` (`New.finite_cocycles_unramified_outside`
-and its Selmer corollaries; Apache-2.0; descends from lsernau/grh-lean). Restated for Tau Ceti's
-Selmer structures on continuous `H¹`, whose unramified conditions are taken at valuation subrings
-of `K^alg`, and deduced from the finiteness statement at the primes of the algebraic integers.
+[src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean][SelmerLevels] (the source's lemma on the
+finiteness of cocycles unramified outside a finite set and its Selmer corollaries; Apache-2.0;
+descends from lsernau/grh-lean). Restated for Tau Ceti's Selmer structures on continuous
+$`H^1`, whose unramified conditions are taken at valuation subrings of $`K^{\mathrm{alg}}`, and
+deduced from the finiteness statement at the primes of the algebraic integers.
+
+[SelmerLevels]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean
 -/
 
 public section
@@ -48,10 +55,11 @@ variable {K : Type u} [Field K] [NumberField K] {S : Set (HeightOneSpectrum (�
   [ContinuousSMul (AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) M]
   {A : ∀ v : S, {B : ValuationSubring (AlgebraicClosure K) // B.LiesOver v.val}}
 
-/-- **Selmer groups of a number field are finite.** Let `K` be a number field, `M` a finite
-discrete `Gal(K^alg / K)`-module, `S` a finite set of finite places of `K` with local conditions
-`ℒ v` at places `A v` above them, and `P` a finite set of finite places. Then the Selmer group
-`H¹_{𝓛^P}(K, M)` is finite. -/
+/-- *Selmer groups of a number field are finite.* Let {lean}`K` be a number field, {lean}`M` a
+finite discrete $`\operatorname{Gal}(K^{\mathrm{alg}} / K)`-module, {lean}`S` a finite set of finite
+places of {lean}`K` with local conditions $`\mathcal{L} v` at places $`A(v)` above them, and
+{lean}`P` a finite set of finite places. Then the Selmer group $`H^1_{\mathcal{L}^P}(K, M)` is
+finite. -/
 theorem finite_selmerGroup_selmerStructure (hS : S.Finite)
     (ℒ : ∀ v : S, AddSubgroup (H1 ((A v).val.decompositionSubgroup K) M))
     {P : Set (HeightOneSpectrum (𝓞 K))} (hP : P.Finite) :

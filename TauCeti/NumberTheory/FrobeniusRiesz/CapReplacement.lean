@@ -8,18 +8,20 @@ module
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.RCLike.Basic
 
+set_option doc.verso true
+
 /-!
 # Replacing caps in Frobenius averages of Riesz remainders
 
-In the character expansion of a Frobenius-restricted Riesz sum, a cap `w` contributes a
-remainder at `a / w`, multiplied by `w` and by a character value. Where the cap is small,
+In the character expansion of a Frobenius-restricted Riesz sum, a cap $`w` contributes a
+remainder at $`a / w`, multiplied by $`w` and by a character value. Where the cap is small,
 a linear bound for the remainder at large arguments makes the contribution negligible.
-Where the cap is close to `b`, a Lipschitz bound allows replacement by `b`. The latter
+Where the cap is close to $`b`, a Lipschitz bound allows replacement by $`b`. The latter
 terms, unlike the original ones, can then be averaged by character orthogonality.
 
-This is the cap-replacement step of Levent Alpöge's `Deduction.CharacterBalanceMoves.core`
-in [`ChCore.lean`][ch-core]. The estimate uses the maximum of the two costs, since each
-summand is subject to only one of them.
+This is the cap-replacement step of Levent Alpöge's character-balance core lemma
+(Deduction.CharacterBalanceMoves.core) in [`ChCore.lean`][ch-core]. The estimate uses the maximum of
+the two costs, since each summand is subject to only one of them.
 
 [ch-core]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean
 -/
@@ -31,10 +33,10 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- In an average of scaled character remainders, discard the terms outside `T` and replace
-all caps in `T` by `b`. A thin argument above `X` costs at most `S * a`, and a thick cap within
-`D` of `b` costs at most `3 * (a / b) * D`, per character. Both averages use the original
-normalization, not the size of `T`. -/
+/-- In an average of scaled character remainders, discard the terms outside {lean}`T` and replace
+all caps in {lean}`T` by {lean}`b`. A thin argument above {lean}`X` costs at most $`S \cdot a`, and
+a thick cap within {lean}`D` of {lean}`b` costs at most $`3 \cdot (a / b) \cdot D`, per character.
+Both averages use the original normalization, not the size of {lean}`T`. -/
 theorem norm_expect_sum_scaledRemainder_sub_thick_le
     {ι χ : Type*} [DecidableEq ι] (J T : Finset ι) (C : Finset χ)
     (phase : ι → χ → ℂ) (R : χ → ℝ → ℂ) (w : ι → ℝ)
@@ -81,9 +83,9 @@ theorem norm_expect_sum_scaledRemainder_sub_thick_le
   refine (norm_sum_le _ _).trans ?_
   simpa only [sum_const, nsmul_eq_mul] using sum_le_sum fun i hi ↦ hterm g hg i hi
 
-/-- For each translate, drop the thin terms and freeze the thick caps at `b`, in the sum over
+/-- For each translate, drop the thin terms and freeze the thick caps at {lean}`b`, in the sum over
 all tops and steps. Under the two cost conditions the resulting error in the mean over
-translates is at most `#tops * #steps * b / x`. The argument allows the set of thick group
+translates is at most {lean}`#tops * #steps * b / x`. The argument allows the set of thick group
 indices to depend on both the translate and the top, as it does for the partner map. -/
 theorem norm_expect_sum_scaledRemainder_sub_thick_le_of_costs
     {ι χ υ τ κ : Type*} [DecidableEq ι]

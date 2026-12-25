@@ -8,37 +8,46 @@ module
 public import TauCeti.NumberTheory.HeckeRing.Commutativity
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Coset
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Anti-involutions of Hecke pairs over `Δ₀(N)`
+# Anti-involutions of Hecke pairs over $`\Delta_0(N)`
 
-Shimura's commutativity criterion (Proposition 3.8) asks an anti-involution of a Hecke pair to
-fix every double coset. For a pair `(Δ₀(N), H)`, with `H` any subgroup of `GL₂(ℚ)`, this file
-reduces that to the elements of `Δ₀(N)` with a primitive integral witness, one no prime divides
-entrywise, provided the anti-involution fixes the scalars `diag(d, d)`.
+Shimura's commutativity criterion (Proposition 3.8) asks an anti-involution of a Hecke pair to fix
+every double coset. For a pair $`(\Delta_0(N), H)`, with $`H` any subgroup of
+$`\operatorname{GL}_2(\mathbb{Q})`, this file reduces that to the elements of $`\Delta_0(N)` with a
+primitive integral witness, one no prime divides entrywise, provided the anti-involution fixes the
+scalars $`\operatorname{diag}(d, d)`.
 
-Dividing an integral witness by the gcd `d` of its four entries leaves a primitive one, and `d`
-is positive and coprime to the level, so `diag(d, d)` lies in `Δ₀(N)`. That scalar is central,
-and a central element fixed by the anti-involution splits off a double coset
-(`HeckeAntiInvolution.bar_mem_doubleCoset_self_mul_of_mem_centralizer`). The subgroup `H` plays
-no part, so the reduction serves the Atkin-Lehner anti-involutions at the levels `Γ₀(N)` and
-`Γ₁(N)` alike.
+Dividing an integral witness by the gcd $`d` of its four entries leaves a primitive one, and $`d` is
+positive and coprime to the level, so $`\operatorname{diag}(d, d)` lies in $`\Delta_0(N)`. That
+scalar is central, and a central element fixed by the anti-involution splits off a double coset
+({name}`HeckeAntiInvolution.bar_mem_doubleCoset_self_mul_of_mem_centralizer`). The subgroup $`H`
+plays no part, so the reduction serves the Atkin-Lehner anti-involutions at the levels
+$`\Gamma_0(N)` and $`\Gamma_1(N)` alike.
 
 ## Main results
 
-* `HeckeRing.GL2.bar_mem_doubleCoset_of_forall_primitive`: an anti-involution of a Hecke pair
-  `(Δ₀(N), H)` fixing the scalars fixes every double coset once it fixes those of primitive
-  witnesses.
+* {forward}`HeckeRing.GL2.bar_mem_doubleCoset_of_forall_primitive`: an anti-involution of a Hecke
+  pair $`(\Delta_0(N), H)` fixing the scalars fixes every double coset once it fixes those of
+  primitive witnesses.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.8.
-* The reduction generalises the scalar step of the AINTLIB `LeanModularForms` project
-  (Chris Birkbeck),
-  [`HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean`](https://github.com/CBirkbeck/AINTLIB),
-  declarations `Gamma0_AL_in_DC_of_smul` and `Gamma0_AL_in_doubleCoset`, Apache-2.0 at commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, from the level `Γ₀(N)` to an arbitrary subgroup.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.8.
+* The reduction generalises the scalar step of the AINTLIB LeanModularForms project (Chris
+  Birkbeck),
+  file [HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean][AINTLIB-AL],
+  declarations for the double coset of a scalar multiple of the Atkin–Lehner matrix and for
+  membership of the Atkin–Lehner matrix in the double coset, Apache-2.0 at commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], from the level $`\Gamma_0(N)` to an
+  arbitrary subgroup.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AINTLIB-AL]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean
 -/
 
 public section
@@ -49,15 +58,16 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- **The primitive case suffices.** An anti-involution `ι` of a Hecke pair `(Δ₀(N), H)` that
-fixes the scalars `diag(d, d)` fixes the `H`-double coset of every `x ∈ Δ₀(N)`, as soon as it
-fixes those of the elements of `Δ₀(N)` with an integral witness no prime divides entrywise.
+/-- *The primitive case suffices.* An anti-involution {lean}`ι` of a Hecke pair $`(\Delta_0(N), H)`
+that fixes the scalars $`\operatorname{diag}(d, d)` fixes the {lean}`H`-double coset of every
+$`x \in \Delta_0(N)`, as soon as it fixes those of the elements of $`\Delta_0(N)` with an integral
+witness no prime divides entrywise.
 
-Dividing an integral witness of `x` by the gcd `d` of its four entries leaves a primitive one
-(`exists_primitive_content_quotient`), and `d` is positive and coprime to the level. The scalar
-`diag(d, d)` is central, so it splits off by
-`HeckeAntiInvolution.bar_mem_doubleCoset_self_mul_of_mem_centralizer`. Nothing is asked of
-`H`, so the same reduction serves the levels `Γ₀(N)` and `Γ₁(N)`. -/
+Dividing an integral witness of {lean}`x` by the gcd $`d` of its four entries leaves a primitive one
+({name}`exists_primitive_content_quotient`), and $`d` is positive and coprime to the level. The
+scalar $`\operatorname{diag}(d, d)` is central, so it splits off by
+{name}`HeckeAntiInvolution.bar_mem_doubleCoset_self_mul_of_mem_centralizer`. Nothing is asked of
+{lean}`H`, so the same reduction serves the levels $`\Gamma_0(N)` and $`\Gamma_1(N)`. -/
 theorem bar_mem_doubleCoset_of_forall_primitive {H : Subgroup (GL (Fin 2) ℚ)}
     (ι : HeckeAntiInvolution (Delta0 N) H)
     (hscalar : ∀ d : ℕ, 0 < d → ∀ hs : natDiagGL 2 (fun _ ↦ d) ∈ Delta0 N,

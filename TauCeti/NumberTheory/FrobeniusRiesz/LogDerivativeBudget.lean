@@ -11,16 +11,18 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.ZeroFreeBox
 import TauCeti.NumberTheory.FrobeniusRiesz.AuxiliaryPrimeScales
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivative budgets in the two auxiliary prime searches
 
-The zero-free box estimate at `1` has coefficient arbitrarily close to `2 / δ` in front of
-`log log Q`. At the heights used in the two searches, `log log Q` is bounded above by
-`b * log Y` for every `b > ε / 5`. This gives the common budget `4 * log Y` for the pole
-compensations of the selected twists, without a threshold depending on the character.
+The zero-free box estimate at $`1` has coefficient arbitrarily close to $`2 / \delta` in front of
+$`\log \log Q`. At the heights used in the two searches, $`\log \log Q` is bounded above by
+$`b \cdot \log Y` for every $`b > \varepsilon / 5`. This gives the common budget $`4 \cdot \log Y`
+for the pole compensations of the selected twists, without a threshold depending on the character.
 
-The two search scales and the common budget are from Levent Alpöge's `UpperTheory.Top.GChi`
-in [`CharacterBoxes/Supply.lean`][supply].
+The two search scales and the common budget are from Levent Alpöge's construction
+UpperTheory.Top.GChi in [CharacterBoxes/Supply.lean][supply].
 
 [supply]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean
 -/
@@ -32,10 +34,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For sufficiently large `Y`, the bound `4 * log Y` at `1` holds uniformly for all nonprincipal
-Dirichlet characters admitting a zero-free box of width `δ` and a height between their level and
-the second search's upper height. This includes the first search's height
-`N * exp (Y ^ (ε / 5))`, which is smaller than the second. -/
+/-- For sufficiently large $`Y`, the bound $`4 \cdot \log Y` at $`1` holds uniformly for all
+nonprincipal Dirichlet characters admitting a zero-free box of width {lean}`δ` and a height between
+their level and the second search's upper height. This includes the first search's height
+$`N \cdot \exp (Y^{\varepsilon / 5})`, which is smaller than the second. -/
 theorem eventually_norm_logDeriv_one_le_four_log_of_zeroFree_box
     {ε δ : ℝ} (hε : 0 < ε) (hε₅ : ε < 5) (hδ : ε / 10 < δ) (N : ℕ) :
     ∀ᶠ Y : ℝ in atTop,

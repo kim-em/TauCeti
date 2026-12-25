@@ -7,39 +7,44 @@ module
 
 public import TauCeti.NumberTheory.GaloisRepresentation.GaugeChart.JacobianBound
 public import TauCeti.RingTheory.Henselian.Approximation.Newton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective approximation of solutions of the gauge chart equations
 
-Let `A` be an `O`-algebra which is `p`-adically complete and `p`-torsion free, and let
-`G₁, …, G₅` be the equations of one of the three polynomial gauge charts
-(`TauCeti.GaugeChart.equations`), with coefficients in `O`. If a point `b ∈ A⁸` solves the
-equations modulo `p ^ n` with `n > 6`, and the coordinate `invertedCoordinate w` is a unit at
-`b`, then there is an exact solution `b°` with `b° ≡ b` modulo `p ^ (n - 3)` (BHHMS23, proof of
-Proposition 4.2.1, pp. 31–32).
+Let $`A` be an $`O`-algebra which is $`p`-adically complete and $`p`-torsion free, and let
+$`G_1, \ldots, G_5` be the equations of one of the three polynomial gauge charts
+({name}`TauCeti.GaugeChart.equations`), with coefficients in $`O`. If a point $`b \in A^8` solves
+the equations modulo $`p^n` with $`n > 6`, and the coordinate
+$`\operatorname{invertedCoordinate}(w)` is a unit at $`b`, then there is an exact solution
+$`b^\circ` with $`b^\circ \equiv b` modulo $`p^{n - 3}` (BHHMS23, proof of Proposition 4.2.1, pp.
+31–32).
 
-This is Elkik's approximation lemma with `h = 3`. The effective Jacobian bound
-`p³ ∈ (G₁, …, G₅) + J₅`
-(`TauCeti.GaugeChart.apply_C_pow_three_mem_map_ideal_sup_jacobianMinorsIdeal`), evaluated at
-`b`, puts `p³` in Elkik's Jacobian ideal at `b` modulo `p ^ (n - 3)`; then damped Newton
-iteration (`TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete_span_singleton`)
+This is Elkik's approximation lemma with $`h = 3`. The effective Jacobian bound
+$`p^3 \in (G_1, \ldots, G_5) + J_5`
+({name}`TauCeti.GaugeChart.apply_C_pow_three_mem_map_ideal_sup_jacobianMinorsIdeal`), evaluated at
+$`b`, puts $`p^3` in Elkik's Jacobian ideal at $`b` modulo $`p^{n - 3}`; then damped Newton
+iteration
+({name}`TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete_span_singleton`)
 converges to an exact solution. The comparison of the polynomial model of a chart with the actual
-deformation-theoretic chart, modulo a power of `p` depending on the genericity of the type, uses
+deformation-theoretic chart, modulo a power of $`p` depending on the genericity of the type, uses
 this to produce a map from the model to the actual chart.
 
 ## Main results
 
-* `TauCeti.GaugeChart.pow_three_mem_map_elkikJacobianIdeal_sup_span`: the Jacobian bound at a point
-  where the inverted coordinate is a unit.
-* `TauCeti.GaugeChart.exists_aeval_equations_eq_zero`: effective approximation of approximate
-  solutions by exact ones.
+* {forward}`TauCeti.GaugeChart.pow_three_mem_map_elkikJacobianIdeal_sup_span`: the Jacobian bound at
+  a point where the inverted coordinate is a unit.
+* {forward}`TauCeti.GaugeChart.exists_aeval_equations_eq_zero`: effective approximation of
+  approximate solutions by exact ones.
 
 ## References
 
-* [BHHMS23] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and
-  mod `p` cohomology for `GL₂`*, Invent. Math. 234 (2023), 1–128; arXiv:2009.03127v7, proof of
-  Proposition 4.2.1 (pp. 31–32).
-* R. Elkik, *Solutions d'équations à coefficients dans un anneau hensélien*, Ann. Sci. École
+* \[BHHMS23\] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and mod
+  $`p` cohomology for $`\operatorname{GL}_2`*, Invent. Math. 234 (2023), 1–128; arXiv:2009.03127v7,
+  proof of Proposition 4.2.1 (pp. 31–32).
+* R. Elkik, _Solutions d'équations à coefficients dans un anneau hensélien_, Ann. Sci. École
   Norm. Sup. (4) 6 (1973), §0.2 and Lemme 1, pp. 555–557.
 -/
 
@@ -51,10 +56,10 @@ open MvPolynomial
 
 variable {O A : Type*} [CommRing O] [CommRing A] [Algebra O A]
 
-/-- **The Jacobian bound at a point.** When `2` is a unit of `O`, the chart equations hold at
-`b ∈ A⁸` modulo `p ^ m`, and the coordinate `invertedCoordinate w` is a unit at `b`, then `p³`
-lies in Elkik's Jacobian ideal of the equations (with coefficients moved to `A`) evaluated at
-`b`, modulo `p ^ m`. -/
+/-- *The Jacobian bound at a point.* When $`2` is a unit of {lean}`O`, the chart equations hold at
+$`b \in A^8` modulo $`p^m`, and the coordinate $`\operatorname{invertedCoordinate}(w)` is a unit at
+{lean}`b`, then $`p^3` lies in Elkik's Jacobian ideal of the equations (with coefficients moved to
+{lean}`A`) evaluated at {lean}`b`, modulo $`p^m`. -/
 theorem pow_three_mem_map_elkikJacobianIdeal_sup_span (w : Shape) (a : O) {p : O}
     (h2 : IsUnit (2 : O)) (b : Param → A)
     (hb : IsUnit (aeval b (invertedCoordinate w : MvPolynomial Param O))) {m : ℕ}
@@ -81,11 +86,12 @@ theorem pow_three_mem_map_elkikJacobianIdeal_sup_span (w : Shape) (a : O) {p : O
     exact Ideal.map_mono (jacobianMinorsIdeal_univ_le_elkikJacobianIdeal _)
   exact ((sup_le_sup hideal hminors).trans (sup_comm _ _).le) hbound
 
-/-- **Effective approximation in the gauge charts** (BHHMS23, proof of Proposition 4.2.1, after
-Elkik, Lemme 1, with `h = 3`). Let `A` be a `p`-adically complete `p`-torsion-free `O`-algebra,
-with `2` a unit of `O`. If `b ∈ A⁸` is a point at which the coordinate `invertedCoordinate w` is
-a unit and the chart equations vanish modulo `p ^ n` with `n > 6`, there is an exact solution
-`b'` of the chart equations with `b' ≡ b` modulo `p ^ (n - 3)`. -/
+/-- *Effective approximation in the gauge charts* (BHHMS23, proof of Proposition 4.2.1, after Elkik,
+Lemme 1, with $`h = 3`). Let {lean}`A` be a {lean}`p`-adically complete {lean}`p`-torsion-free
+{lean}`O`-algebra, with $`2` a unit of {lean}`O`. If $`b \in A^8` is a point at which the coordinate
+$`\operatorname{invertedCoordinate}(w)` is a unit and the chart equations vanish modulo $`p^n` with
+$`n > 6`, there is an exact solution $`b'` of the chart equations with $`b' \equiv b` modulo
+$`p^{n - 3}`. -/
 theorem exists_aeval_equations_eq_zero (w : Shape) (a : O) {p : O} (h2 : IsUnit (2 : O))
     [IsAdicComplete (Ideal.span {algebraMap O A p}) A] (hp : IsLeftRegular (algebraMap O A p))
     (b : Param → A) (hb : IsUnit (aeval b (invertedCoordinate w : MvPolynomial Param O)))

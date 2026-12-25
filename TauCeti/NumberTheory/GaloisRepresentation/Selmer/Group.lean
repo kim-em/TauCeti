@@ -14,74 +14,86 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStru
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Unramified
 
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.AffineAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selmer groups of a number field
 
-Let `K` be a field (a number field in the case of interest) inside a field `Ω`, `G_K = Gal(Ω/K)`
-with the Krull topology, and `M` a `G_K`-module with a compatible topology. A place of `Ω` is a
-valuation subring `A` of `Ω`, with decomposition group `D_A` and inertia group `I_A ≤ D_A`; a
-*complex conjugation* in `G_K` is an element acting as complex conjugation through some embedding
-`Ω →+* ℂ`.
+Let $`K` be a field (a number field in the case of interest) inside a field $`\Omega`,
+$`G_K = \operatorname{Gal}(\Omega/K)` with the Krull topology, and $`M` a $`G_K`-module with a
+compatible topology. A place of $`\Omega` is a valuation subring $`A` of $`\Omega`, with
+decomposition group $`D_A` and inertia group $`I_A \le D_A`; a _complex conjugation_ in $`G_K` is an
+element acting as complex conjugation through some embedding a ring homomorphism from $`\Omega` to
+$`\mathbb{C}`.
 
-Fix a set `S` of finite places of `K`, a place `A_v` of `Ω` above each `v ∈ S`, a subgroup
-`ℒ_v ≤ H¹(D_{A_v}, M)` for each `v ∈ S`, and a set `P` of finite places. The Selmer structure
-`𝓛^P` (`TauCeti.GaloisRep.selmerStructure`), the relaxation at the places above `P ∖ S` of
-`𝓛 = 𝓛^∅` (`TauCeti.GaloisRep.unramifiedSelmerStructure`), has the local conditions
+Fix a set $`S` of finite places of $`K`, a place $`A_v` of $`\Omega` above each $`v \in S`, a
+subgroup $`\mathcal{L}_v \le H^1(D_{A_v}, M)` for each $`v \in S`, and a set $`P` of finite places.
+The Selmer structure $`\mathcal{L}^P` ({forward}`TauCeti.GaloisRep.selmerStructure`), the relaxation
+at the places above $`P \setminus S` of $`\mathcal{L} = \mathcal{L}^\emptyset`
+({forward}`TauCeti.GaloisRep.unramifiedSelmerStructure`), has the local conditions
 
-* `ℒ_v` at `A_v`, for `v ∈ S`;
-* all of `H¹(D_A, M)` at the places `A` above `v ∈ P ∖ S`;
-* the unramified classes `ker(H¹(D_A, M) → H¹(I_A, M))` at the places `A` above the finite places
-  outside `S ∪ P`;
-* `0` in `H¹(⟨c⟩, M)` at each complex conjugation `c`,
+* $`\mathcal{L}_v` at $`A_v`, for $`v \in S`;
+* all of $`H^1(D_A, M)` at the places $`A` above $`v \in P \setminus S`;
+* the unramified classes $`\ker(H^1(D_A, M) \to H^1(I_A, M))` at the places $`A` above the finite
+  places outside $`S \cup P`;
+* $`0` in $`H^1(\langle c\rangle, M)` at each complex conjugation $`c`,
 
-and its Selmer group `H¹_{𝓛^P}(K, M)` is the group of the classes of `H¹(G_K, M)` whose
-restrictions satisfy them (`TauCeti.GaloisRep.mem_selmerGroup_selmerStructure_iff`).
+and its Selmer group $`H^1_{\mathcal{L}^P}(K, M)` is the group of the classes of $`H^1(G_K, M)`
+whose restrictions satisfy them ({forward}`TauCeti.GaloisRep.mem_selmerGroup_selmerStructure_iff`).
 
-The *Selmer cocycles* `Z(P)` (`TauCeti.GaloisRep.selmerCocycles`) are the cocycles of `G_K` that
-vanish on `I_A` for every place `A` above a finite place outside `S ∪ P`, whose restriction to
-`D_{A_v}` lies in a given group `L_v` of functions for `v ∈ S`, and that vanish at every complex
-conjugation. When the inertia groups above the finite places outside `S ∪ P` and the complex
-conjugations fix `M`, and `L_v` contains the coboundaries and has the classes `ℒ_v`, the Selmer
-cocycles are the cocycles whose class lies in `H¹_{𝓛^P}(K, M)`, and
-`#Z(P) · #H⁰(G_K, M) = #H¹_{𝓛^P}(K, M) · #M`. Here and below `#X` is `Nat.card X`, which is `0`
-for an infinite `X`, so the counting identities need no finiteness hypothesis. This file does not
-state the local count `#(L_v ⊓ Z¹) · #H⁰(D_{A_v}, M) = #ℒ_v · #M`: it is
-`TauCeti.ContCohomology.natCard_inf_Z1_mul_natCard_H0` at `G := D_{A_v}`, rewritten with
-`π(L_v ⊓ Z¹) = ℒ_v`.
+The _Selmer cocycles_ $`Z(P)` ({forward}`TauCeti.GaloisRep.selmerCocycles`) are the cocycles of
+$`G_K` that vanish on $`I_A` for every place $`A` above a finite place outside $`S \cup P`, whose
+restriction to $`D_{A_v}` lies in a given group $`L_v` of functions for $`v \in S`, and that vanish
+at every complex conjugation. When the inertia groups above the finite places outside $`S \cup P`
+and the complex conjugations fix $`M`, and $`L_v` contains the coboundaries and has the classes
+$`\mathcal{L}_v`, the Selmer cocycles are the cocycles whose class lies in
+$`H^1_{\mathcal{L}^P}(K, M)`, and
+$`\#Z(P) \cdot \#H^0(G_K, M) = \#H^1_{\mathcal{L}^P}(K, M) \cdot \#M`. Here and below $`\#X` is
+{forward_lean}`Nat.card X`, which is $`0` for an infinite $`X`, so the counting identities need no
+finiteness hypothesis. This file does not state the local count
+$`\#(L_v \sqcap Z^1) \cdot \#H^0(D_{A_v}, M) = \#\mathcal{L}_v \cdot \#M`: it is
+{name}`TauCeti.ContCohomology.natCard_inf_Z1_mul_natCard_H0` at $`G := D_{A_v}`, rewritten with
+$`\pi(L_v \sqcap Z^1) = \mathcal{L}_v`.
 
 ## Main definitions
 
-* `TauCeti.GaloisRep.SelmerPlace`: the places carrying a local condition.
-* `TauCeti.GaloisRep.SelmerPlace.localSubgroup`: the local group at such a place.
-* `TauCeti.GaloisRep.unramifiedSelmerStructure`: the Selmer structure `𝓛 = 𝓛^∅`.
-* `TauCeti.GaloisRep.selmerStructure`: the Selmer structure `𝓛^P`.
-* `TauCeti.GaloisRep.selmerCocycles`: the Selmer cocycles `Z(P)`.
+* {forward}`TauCeti.GaloisRep.SelmerPlace`: the places carrying a local condition.
+* {forward}`TauCeti.GaloisRep.SelmerPlace.localSubgroup`: the local group at such a place.
+* {forward}`TauCeti.GaloisRep.unramifiedSelmerStructure`: the Selmer structure
+  $`\mathcal{L} = \mathcal{L}^\emptyset`.
+* {forward}`TauCeti.GaloisRep.selmerStructure`: the Selmer structure $`\mathcal{L}^P`.
+* {forward}`TauCeti.GaloisRep.selmerCocycles`: the Selmer cocycles $`Z(P)`.
 
 ## Main results
 
-* `TauCeti.GaloisRep.mem_selmerGroup_selmerStructure_iff`: membership in `H¹_{𝓛^P}(K, M)`.
-* `TauCeti.GaloisRep.selmerStructure_empty`: `𝓛^∅ = 𝓛`.
-* `TauCeti.GaloisRep.selmerGroup_unramifiedSelmerStructure_le`: `H¹_𝓛(K, M) ≤ H¹_{𝓛^P}(K, M)`.
-* `TauCeti.GaloisRep.mem_selmerCocycles_iff_mem_selmerGroup`: the Selmer cocycles are the cocycles
-  of Selmer classes.
-* `TauCeti.GaloisRep.B1_le_selmerCocycles`: the Selmer cocycles contain the coboundaries.
-* `TauCeti.GaloisRep.natCard_selmerCocycles_mul_natCard_H0`:
-  `#Z(P) · #H⁰(G_K, M) = #H¹_{𝓛^P}(K, M) · #M`.
+* {forward}`TauCeti.GaloisRep.mem_selmerGroup_selmerStructure_iff`: membership in
+  $`H^1_{\mathcal{L}^P}(K, M)`.
+* {forward}`TauCeti.GaloisRep.selmerStructure_empty`: $`\mathcal{L}^\emptyset = \mathcal{L}`.
+* {forward}`TauCeti.GaloisRep.selmerGroup_unramifiedSelmerStructure_le`:
+  $`H^1_{\mathcal{L}}(K, M) \le H^1_{\mathcal{L}^P}(K, M)`.
+* {forward}`TauCeti.GaloisRep.mem_selmerCocycles_iff_mem_selmerGroup`: the Selmer cocycles are the
+  cocycles of Selmer classes.
+* {forward}`TauCeti.GaloisRep.B1_le_selmerCocycles`: the Selmer cocycles contain the coboundaries.
+* {forward}`TauCeti.GaloisRep.natCard_selmerCocycles_mul_natCard_H0`:
+  $`\#Z(P) \cdot \#H^0(G_K, M) = \#H^1_{\mathcal{L}^P}(K, M) \cdot \#M`.
 
 ## References
 
-* R. Greenberg, *Galois representations with open image*, Ann. Math. Québec 40 (2016), §2.
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press, 2000,
+* R. Greenberg, _Galois representations with open image_, Ann. Math. Québec 40 (2016), §2.
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press, 2000,
   I.5, for Selmer structures and unramified local conditions.
 
 ## Provenance
 
 Ported from leanprover-community/riemann-hypothesis at bc0e48a9c6,
-`src/Lib/ClassField/GreenbergWiles/SelmerClasses.lean` and
-`src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean` (Apache-2.0; descends from lsernau/grh-lean).
-Restated with Tau Ceti's Selmer structures on continuous `H¹`, Mathlib's decomposition and inertia
-subgroups of valuation subrings, and Tau Ceti's places of `Ω` above a prime.
+[src/Lib/ClassField/GreenbergWiles/SelmerClasses.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/ClassField/GreenbergWiles/SelmerClasses.lean)
+and
+[src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean)
+(Apache-2.0; descends from lsernau/grh-lean). Restated with Tau Ceti's Selmer structures on
+continuous $`H^1`, Mathlib's decomposition and inertia subgroups of valuation subrings, and Tau
+Ceti's places of $`\Omega` above a prime.
 -/
 
 public section
@@ -94,23 +106,23 @@ namespace TauCeti.GaloisRep
 
 variable (K Ω : Type*) [Field K] [Field Ω] [Algebra K Ω] (S : Set (HeightOneSpectrum (𝓞 K)))
 
-/-- **The places carrying a local condition** of a Selmer structure of `K` relative to a set `S`
-of finite places: one place for each `v ∈ S`, the places of `Ω` above each finite place outside
-`S`, and the complex conjugations in `Gal(Ω/K)`. -/
+/-- *The places carrying a local condition* of a Selmer structure of {lean}`K` relative to a set
+{lean}`S` of finite places: one place for each $`v \in S`, the places of {lean}`Ω` above each finite
+place outside {lean}`S`, and the complex conjugations in $`\operatorname{Gal}(\Omega/K)`. -/
 inductive SelmerPlace
-  /-- A finite place of `S`, where the local condition is prescribed. -/
+  /-- A finite place of {lean}`S`, where the local condition is prescribed. -/
   | ofMem (v : S)
-  /-- A place `A` of `Ω` above a finite place `v ∉ S`. -/
+  /-- A place {lean}`A` of {lean}`Ω` above a finite place $`v \notin S`. -/
   | ofLiesOver (v : HeightOneSpectrum (𝓞 K)) (hv : v ∉ S) (A : ValuationSubring Ω)
       (hA : A.LiesOver v)
-  /-- A complex conjugation `c` of `Gal(Ω/K)`. -/
+  /-- A complex conjugation {lean}`c` of $`\operatorname{Gal}(\Omega/K)`. -/
   | ofConj (c : Ω ≃ₐ[K] Ω) (hc : ∃ ι : Ω →+* ℂ, ComplexEmbedding.IsConj ι c)
 
 variable {K Ω S}
 
-/-- **The local group at a place carrying a local condition**: the decomposition group `D_{A_v}`
-at `v ∈ S`, the decomposition group `D_A` at a place `A` above a finite place outside `S`, and
-the group `⟨c⟩` at a complex conjugation `c`. -/
+/-- *The local group at a place carrying a local condition*: the decomposition group $`D_{A_v}` at
+$`v \in S`, the decomposition group $`D_A` at a place {lean}`A` above a finite place outside
+{lean}`S`, and the group $`\langle c\rangle` at a complex conjugation $`c`. -/
 @[expose]
 def SelmerPlace.localSubgroup (A : ∀ v : S, {B : ValuationSubring Ω // B.LiesOver v.val}) :
     SelmerPlace K Ω S → Subgroup (Ω ≃ₐ[K] Ω)
@@ -122,20 +134,21 @@ section localSubgroup
 
 variable (A : ∀ v : S, {B : ValuationSubring Ω // B.LiesOver v.val})
 
-/-- The local group at `v ∈ S` is the decomposition group `D_{A_v}`. -/
+/-- The local group at $`v \in S` is the decomposition group $`D_{A_v}`. -/
 @[simp]
 theorem SelmerPlace.localSubgroup_ofMem (v : S) :
     (ofMem v).localSubgroup A = (A v).val.decompositionSubgroup K :=
   rfl
 
-/-- The local group at a place `B` above a finite place outside `S` is its decomposition group. -/
+/-- The local group at a place {lean}`B` above a finite place outside {lean}`S` is its decomposition
+group. -/
 @[simp]
 theorem SelmerPlace.localSubgroup_ofLiesOver (v : HeightOneSpectrum (𝓞 K)) (hv : v ∉ S)
     (B : ValuationSubring Ω) (hB : B.LiesOver v) :
     (ofLiesOver v hv B hB).localSubgroup A = B.decompositionSubgroup K :=
   rfl
 
-/-- The local group at a complex conjugation `c` is `⟨c⟩`. -/
+/-- The local group at a complex conjugation {lean}`c` is $`\langle c\rangle`. -/
 @[simp]
 theorem SelmerPlace.localSubgroup_ofConj (c : Ω ≃ₐ[K] Ω)
     (hc : ∃ ι : Ω →+* ℂ, ComplexEmbedding.IsConj ι c) :
@@ -148,9 +161,10 @@ variable (M : Type*) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGrou
   [DistribMulAction (Ω ≃ₐ[K] Ω) M] [ContinuousSMul (Ω ≃ₐ[K] Ω) M]
   (A : ∀ v : S, {B : ValuationSubring Ω // B.LiesOver v.val})
 
-/-- **The Selmer structure `𝓛 = 𝓛^∅` of a number field.** Its local conditions are `ℒ v` at the
-place `A v` above `v ∈ S`, the unramified classes `ker(H¹(D_B, M) → H¹(I_B, M))` at the places `B`
-above the finite places outside `S`, and `0` at the complex conjugations. -/
+/-- *The Selmer structure $`\mathcal{L} = \mathcal{L}^\emptyset` of a number field.* Its local
+conditions are $`\mathcal{L} v` at the place $`A(v)` above $`v \in S`, the unramified classes
+$`\ker(H^1(D_B, M) \to H^1(I_B, M))` at the places $`B` above the finite places outside {lean}`S`,
+and $`0` at the complex conjugations. -/
 def unramifiedSelmerStructure
     (ℒ : ∀ v : S, AddSubgroup (H1 ((A v).val.decompositionSubgroup K) M)) :
     SelmerStructure (Ω ≃ₐ[K] Ω) M (fun i : SelmerPlace K Ω S ↦ i.localSubgroup A) fun _ ↦ M where
@@ -163,10 +177,11 @@ def unramifiedSelmerStructure
     | .ofLiesOver _ _ B _ => (explicitRes1 _ M (B.inertiaSubgroup K)).ker
     | .ofConj _ _ => ⊥
 
-/-- **The Selmer structure `𝓛^P` of a number field**: `𝓛` relaxed at the places `B` of `Ω` above
-the finite places of `P ∖ S`. Its local conditions are `ℒ v` at the place `A v` above `v ∈ S`,
-everything at the places above `v ∈ P ∖ S`, the unramified classes `ker(H¹(D_B, M) → H¹(I_B, M))`
-at the places `B` above the finite places outside `S ∪ P`, and `0` at the complex conjugations. -/
+/-- *The Selmer structure $`\mathcal{L}^P` of a number field*: $`\mathcal{L}` relaxed at the places
+$`B` of {lean}`Ω` above the finite places of $`P \setminus S`. Its local conditions are
+$`\mathcal{L} v` at the place $`A(v)` above $`v \in S`, everything at the places above
+$`v \in P \setminus S`, the unramified classes $`\ker(H^1(D_B, M) \to H^1(I_B, M))` at the places
+$`B` above the finite places outside $`S \cup P`, and $`0` at the complex conjugations. -/
 def selmerStructure (ℒ : ∀ v : S, AddSubgroup (H1 ((A v).val.decompositionSubgroup K) M))
     (P : Set (HeightOneSpectrum (𝓞 K))) :
     SelmerStructure (Ω ≃ₐ[K] Ω) M (fun i : SelmerPlace K Ω S ↦ i.localSubgroup A) fun _ ↦ M :=
@@ -176,27 +191,27 @@ def selmerStructure (ℒ : ∀ v : S, AddSubgroup (H1 ((A v).val.decompositionSu
 variable {M A} {ℒ : ∀ v : S, AddSubgroup (H1 ((A v).val.decompositionSubgroup K) M)}
   {P : Set (HeightOneSpectrum (𝓞 K))}
 
-/-- The group homomorphisms of `𝓛` are the inclusions of the local groups. -/
+/-- The group homomorphisms of $`\mathcal{L}` are the inclusions of the local groups. -/
 @[simp]
 theorem unramifiedSelmerStructure_groupHom (i : SelmerPlace K Ω S) :
     (unramifiedSelmerStructure M A ℒ).groupHom i =
       ContinuousMonoidHom.subgroupSubtype (i.localSubgroup A) :=
   (rfl)
 
-/-- The coefficient homomorphisms of `𝓛` are the identity of `M`. -/
+/-- The coefficient homomorphisms of $`\mathcal{L}` are the identity of {lean}`M`. -/
 @[simp]
 theorem unramifiedSelmerStructure_coeffHom (i : SelmerPlace K Ω S) :
     (unramifiedSelmerStructure M A ℒ).coeffHom i = AddMonoidHom.id M :=
   (rfl)
 
-/-- The local condition of `𝓛` at `v ∈ S` is `ℒ v`. -/
+/-- The local condition of $`\mathcal{L}` at $`v \in S` is {lean}`ℒ v`. -/
 @[simp]
 theorem unramifiedSelmerStructure_localCondition_ofMem (v : S) :
     (unramifiedSelmerStructure M A ℒ).localCondition (.ofMem v) = ℒ v :=
   (rfl)
 
-/-- The local condition of `𝓛` at a place `B` above a finite place outside `S` is the group of
-unramified classes. -/
+/-- The local condition of $`\mathcal{L}` at a place {lean}`B` above a finite place outside
+{lean}`S` is the group of unramified classes. -/
 @[simp]
 theorem unramifiedSelmerStructure_localCondition_ofLiesOver (v : HeightOneSpectrum (𝓞 K))
     (hv : v ∉ S) (B : ValuationSubring Ω) (hB : B.LiesOver v) :
@@ -204,14 +219,14 @@ theorem unramifiedSelmerStructure_localCondition_ofLiesOver (v : HeightOneSpectr
       (explicitRes1 _ M (B.inertiaSubgroup K)).ker :=
   (rfl)
 
-/-- The local condition of `𝓛` at a complex conjugation is `0`. -/
+/-- The local condition of $`\mathcal{L}` at a complex conjugation is $`0`. -/
 @[simp]
 theorem unramifiedSelmerStructure_localCondition_ofConj (c : Ω ≃ₐ[K] Ω)
     (hc : ∃ ι : Ω →+* ℂ, ComplexEmbedding.IsConj ι c) :
     (unramifiedSelmerStructure M A ℒ).localCondition (.ofConj c hc) = ⊥ :=
   (rfl)
 
-/-- The localisation maps of `𝓛` are the restrictions to the local groups. -/
+/-- The localisation maps of $`\mathcal{L}` are the restrictions to the local groups. -/
 @[simp]
 theorem unramifiedSelmerStructure_localization (i : SelmerPlace K Ω S) :
     (unramifiedSelmerStructure M A ℒ).localization i = explicitRes1 _ M (i.localSubgroup A) := by
@@ -220,14 +235,14 @@ theorem unramifiedSelmerStructure_localization (i : SelmerPlace K Ω S) :
   -- the data `explicitRes1` is built from, so the two sides agree by projecting these fields.
   rfl
 
-/-- The localisation maps of `𝓛^P` are the restrictions to the local groups. -/
+/-- The localisation maps of $`\mathcal{L}^P` are the restrictions to the local groups. -/
 @[simp]
 theorem selmerStructure_localization (i : SelmerPlace K Ω S) :
     (selmerStructure M A ℒ P).localization i = explicitRes1 _ M (i.localSubgroup A) := by
   rw [selmerStructure, SelmerStructure.relaxedAt_localization,
     unramifiedSelmerStructure_localization]
 
-/-- The local condition of `𝓛^P` at `v ∈ S` is `ℒ v`. -/
+/-- The local condition of $`\mathcal{L}^P` at $`v \in S` is {lean}`ℒ v`. -/
 @[simp]
 theorem selmerStructure_localCondition_ofMem (v : S) :
     (selmerStructure M A ℒ P).localCondition (.ofMem v) = ℒ v := by
@@ -235,8 +250,8 @@ theorem selmerStructure_localCondition_ofMem (v : S) :
       (by rintro ⟨_, _, _, _, h, -⟩; cases h),
     unramifiedSelmerStructure_localCondition_ofMem]
 
-/-- The local condition of `𝓛^P` at a place `B` above a finite place outside `S ∪ P` is the group
-of unramified classes. -/
+/-- The local condition of $`\mathcal{L}^P` at a place {lean}`B` above a finite place outside
+$`S \cup P` is the group of unramified classes. -/
 @[simp]
 theorem selmerStructure_localCondition_ofLiesOver_of_notMem {v : HeightOneSpectrum (𝓞 K)}
     (hv : v ∉ S) (hvP : v ∉ P) (B : ValuationSubring Ω) (hB : B.LiesOver v) :
@@ -246,7 +261,8 @@ theorem selmerStructure_localCondition_ofLiesOver_of_notMem {v : HeightOneSpectr
       (by rintro ⟨_, _, _, _, h, hw⟩; cases h; exact hvP hw),
     unramifiedSelmerStructure_localCondition_ofLiesOver]
 
-/-- The local condition of `𝓛^P` at a place above a finite place of `P ∖ S` is everything. -/
+/-- The local condition of $`\mathcal{L}^P` at a place above a finite place of $`P \setminus S` is
+everything. -/
 @[simp]
 theorem selmerStructure_localCondition_ofLiesOver_of_mem {v : HeightOneSpectrum (𝓞 K)}
     (hv : v ∉ S) (hvP : v ∈ P) (B : ValuationSubring Ω) (hB : B.LiesOver v) :
@@ -254,7 +270,7 @@ theorem selmerStructure_localCondition_ofLiesOver_of_mem {v : HeightOneSpectrum 
   rw [selmerStructure, SelmerStructure.relaxedAt_localCondition_of_mem]
   exact ⟨v, hv, B, hB, rfl, hvP⟩
 
-/-- The local condition of `𝓛^P` at a complex conjugation is `0`. -/
+/-- The local condition of $`\mathcal{L}^P` at a complex conjugation is $`0`. -/
 @[simp]
 theorem selmerStructure_localCondition_ofConj (c : Ω ≃ₐ[K] Ω)
     (hc : ∃ ι : Ω →+* ℂ, ComplexEmbedding.IsConj ι c) :
@@ -264,20 +280,22 @@ theorem selmerStructure_localCondition_ofConj (c : Ω ≃ₐ[K] Ω)
     unramifiedSelmerStructure_localCondition_ofConj]
 
 variable (M A ℒ) in
-/-- **`𝓛^∅ = 𝓛`**: relaxing at no place leaves `𝓛` unchanged. -/
+/-- *$`\mathcal{L}^\emptyset = \mathcal{L}`*: relaxing at no place leaves $`\mathcal{L}` unchanged.
+-/
 @[simp]
 theorem selmerStructure_empty : selmerStructure M A ℒ ∅ = unramifiedSelmerStructure M A ℒ := by
   simp [selmerStructure]
 
-/-- **`H¹_𝓛(K, M) ≤ H¹_{𝓛^P}(K, M)`**: the Selmer group of `𝓛` lies in that of `𝓛^P`. -/
+/-- *$`H^1_{\mathcal{L}}(K, M) \le H^1_{\mathcal{L}^P}(K, M)`*: the Selmer group of $`\mathcal{L}`
+lies in that of $`\mathcal{L}^P`. -/
 theorem selmerGroup_unramifiedSelmerStructure_le :
     (unramifiedSelmerStructure M A ℒ).selmerGroup ≤ (selmerStructure M A ℒ P).selmerGroup :=
   SelmerStructure.selmerGroup_le_selmerGroup_relaxedAt _ _
 
-/-- **Membership in the Selmer group `H¹_{𝓛^P}(K, M)`.** A class is Selmer exactly when its
-restriction to `D_{A_v}` lies in `ℒ v` for every `v ∈ S`, it is unramified at every place of `Ω`
-above a finite place outside `S ∪ P`, and for every complex conjugation `c` its restriction to `⟨c⟩`
-is `0`. -/
+/-- *Membership in the Selmer group $`H^1_{\mathcal{L}^P}(K, M)`.* A class is Selmer exactly when
+its restriction to $`D_{A_v}` lies in $`\mathcal{L} v` for every $`v \in S`, it is unramified at
+every place of {lean}`Ω` above a finite place outside $`S \cup P`, and for every complex conjugation
+$`c` its restriction to $`\langle c\rangle` is $`0`. -/
 theorem mem_selmerGroup_selmerStructure_iff {x : H1 (Ω ≃ₐ[K] Ω) M} :
     x ∈ (selmerStructure M A ℒ P).selmerGroup ↔
       (∀ v : S, explicitRes1 _ M ((A v).val.decompositionSubgroup K) x ∈ ℒ v) ∧
@@ -315,10 +333,10 @@ theorem mem_selmerGroup_selmerStructure_iff {x : H1 (Ω ≃ₐ[K] Ω) M} :
 /-! ### Selmer cocycles -/
 
 variable (M A) in
-/-- **The Selmer cocycles `Z(P)`.** For groups `L v` of functions `D_{A_v} → M`, the continuous
-cocycles `z : Gal(Ω/K) → M` whose restriction to `D_{A_v}` lies in `L v` for `v ∈ S`, that vanish
-on the inertia group of every place of `Ω` above a finite place outside `S ∪ P`, and that vanish
-at every complex conjugation. -/
+/-- *The Selmer cocycles $`Z(P)`.* For groups $`L(v)` of functions $`D_{A_v} \to M`, the continuous
+cocycles $`z : \operatorname{Gal}(\Omega/K) \to M` whose restriction to $`D_{A_v}` lies in $`L(v)`
+for $`v \in S`, that vanish on the inertia group of every place of {lean}`Ω` above a finite place
+outside $`S \cup P`, and that vanish at every complex conjugation. -/
 def selmerCocycles (L : ∀ v : S, AddSubgroup ((A v).val.decompositionSubgroup K → M))
     (P : Set (HeightOneSpectrum (𝓞 K))) : AddSubgroup ((Ω ≃ₐ[K] Ω) → M) :=
   Z1 _ M ⊓ (⨅ v : S, (L v).comap (LinearMap.funLeft ℤ M Subtype.val).toAddMonoidHom) ⊓
@@ -331,7 +349,7 @@ def selmerCocycles (L : ∀ v : S, AddSubgroup ((A v).val.decompositionSubgroup 
 variable {L : ∀ v : S, AddSubgroup ((A v).val.decompositionSubgroup K → M)}
 
 omit [ContinuousSMul (Ω ≃ₐ[K] Ω) M] in
-/-- Membership in the Selmer cocycles `Z(P)`. -/
+/-- Membership in the Selmer cocycles $`Z(P)`. -/
 theorem mem_selmerCocycles_iff {z : (Ω ≃ₐ[K] Ω) → M} :
     z ∈ selmerCocycles M A L P ↔ z ∈ Z1 _ M ∧
       (∀ v : S, (fun g : (A v).val.decompositionSubgroup K ↦ z g) ∈ L v) ∧
@@ -356,9 +374,10 @@ variable (hI : ∀ v ∉ S, v ∉ P → ∀ B : ValuationSubring Ω, B.LiesOver 
   (hℒ : ∀ v : S, ((L v).addSubgroupOf (Z1 _ M)).map (H1pi _ M) = ℒ v)
 
 include hI hc hL in
-/-- **The Selmer cocycles contain the coboundaries.** Let the inertia groups above the finite places
-outside `S ∪ P` and the complex conjugations act trivially on `M`, and for `v ∈ S` let `L v` contain
-the coboundaries of `D_{A_v}`. Then every coboundary of `Gal(Ω/K)` is a Selmer cocycle. -/
+/-- *The Selmer cocycles contain the coboundaries.* Let the inertia groups above the finite places
+outside $`S \cup P` and the complex conjugations act trivially on {lean}`M`, and for $`v \in S` let
+$`L(v)` contain the coboundaries of $`D_{A_v}`. Then every coboundary of
+$`\operatorname{Gal}(\Omega/K)` is a Selmer cocycle. -/
 theorem B1_le_selmerCocycles : B1 _ M ≤ selmerCocycles M A L P := by
   intro b hb
   obtain ⟨a, ha⟩ := mem_B1_iff.1 hb
@@ -368,10 +387,10 @@ theorem B1_le_selmerCocycles : B1 _ M ≤ selmerCocycles M A L P := by
   · rw [← ha, hc c hc' a, sub_self]
 
 include hI hc hL hℒ in
-/-- **Selmer cocycles are the cocycles of Selmer classes.** Let the inertia groups above the
-finite places outside `S ∪ P` and the complex conjugations act trivially on `M`, and for `v ∈ S` let
-`L v` contain the coboundaries of `D_{A_v}` and have the classes `ℒ v`. Then a cocycle lies in
-`Z(P)` exactly when its class lies in `H¹_{𝓛^P}(K, M)`. -/
+/-- *Selmer cocycles are the cocycles of Selmer classes.* Let the inertia groups above the finite
+places outside $`S \cup P` and the complex conjugations act trivially on {lean}`M`, and for
+$`v \in S` let $`L(v)` contain the coboundaries of $`D_{A_v}` and have the classes $`\mathcal{L} v`.
+Then a cocycle lies in $`Z(P)` exactly when its class lies in $`H^1_{\mathcal{L}^P}(K, M)`. -/
 theorem mem_selmerCocycles_iff_mem_selmerGroup (z : Z1 (Ω ≃ₐ[K] Ω) M) :
     (z : (Ω ≃ₐ[K] Ω) → M) ∈ selmerCocycles M A L P ↔
       (z : H1 (Ω ≃ₐ[K] Ω) M) ∈ (selmerStructure M A ℒ P).selmerGroup := by
@@ -395,11 +414,12 @@ theorem mem_selmerCocycles_iff_mem_selmerGroup (z : Z1 (Ω ≃ₐ[K] Ω) M) :
       fun h ↦ h c (Subgroup.mem_zpowers c)⟩
 
 include hI hc hL hℒ in
-/-- **Counting Selmer cocycles.** Let the inertia groups above the finite places outside `S ∪ P`
-and the complex conjugations act trivially on `M`, and for `v ∈ S` let `L v` contain the
-coboundaries of `D_{A_v}` and have the classes `ℒ v`. Then
-`#Z(P) · #H⁰(Gal(Ω/K), M) = #H¹_{𝓛^P}(K, M) · #M`, where `#X` is `Nat.card X` (`0` for an infinite
-`X`), so no finiteness hypothesis is needed. -/
+/-- *Counting Selmer cocycles.* Let the inertia groups above the finite places outside $`S \cup P`
+and the complex conjugations act trivially on {lean}`M`, and for $`v \in S` let $`L(v)` contain the
+coboundaries of $`D_{A_v}` and have the classes $`\mathcal{L} v`. Then
+$`\#Z(P) \cdot \#H^0(\operatorname{Gal}(\Omega/K), M) = \#H^1_{\mathcal{L}^P}(K, M) \cdot \#M`,
+where $`\#X` is {forward_lean}`Nat.card X` ($`0` for an infinite $`X`), so no finiteness hypothesis
+is needed. -/
 theorem natCard_selmerCocycles_mul_natCard_H0 :
     Nat.card (selmerCocycles M A L P) * Nat.card (H0 (Ω ≃ₐ[K] Ω) M) =
       Nat.card (selmerStructure M A ℒ P).selmerGroup * Nat.card M := by

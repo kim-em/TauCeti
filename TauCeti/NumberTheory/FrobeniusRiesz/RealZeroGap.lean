@@ -10,19 +10,23 @@ public import TauCeti.NumberTheory.DirichletCharacter.Quadratic.TwistDecompositi
 import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 
+set_option doc.verso true
+
 /-!
 # Real-zero gaps from auxiliary twists
 
 In the cyclotomic levels containing a dyadic host, a larger dyadic layer does not require
 checking more real characters at the base level. A common zero-free interval for the three
-nonempty auxiliary twists of the characters of conductor dividing `8 * m` controls the
+nonempty auxiliary twists of the characters of conductor dividing $`8 \cdot m` controls the
 exceptional-zero term for every real character of the host. The interval for untwisted
 characters comes from the fixed base level alone.
 
-This is the real-zero argument of Levent Alpöge's `UpperTheory.Top.RealBox` in
-`Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean` of the
-[published formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005),
-using the decomposition `DirichletCharacter.exists_primitive_legendreTwist_of_isQuadratic`.
+This is the real-zero argument of Levent Alpöge's UpperTheory.Top.RealBox theorem in
+[Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean][PairGood] of the [published
+formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005),
+using the decomposition {name}`DirichletCharacter.exists_primitive_legendreTwist_of_isQuadratic`.
+
+[PairGood]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean
 -/
 
 public section
@@ -32,12 +36,12 @@ open scoped ComplexOrder
 
 namespace TauCeti
 
-/-- Fix the base level `m`. There is a gap `δ > 0`, depending only on `m`, with the
-following property. If the three nonempty auxiliary twists of each primitive quadratic
-character of conductor dividing `8 * m` have no real zeros in `(1 - c, 1)`, then every
-primitive quadratic character of conductor dividing `2 ^ k * m * q * d` is zero-free
-on `(1 - min δ c, 1)`. In particular the untwisted gap does not shrink as `k` grows or
-the coprime auxiliary primes `q`, `d` vary. -/
+/-- Fix the base level {lean}`m`. There is a gap $`\delta > 0`, depending only on {lean}`m`, with
+the following property. If the three nonempty auxiliary twists of each primitive quadratic character
+of conductor dividing $`8 \cdot m` have no real zeros in $`(1 - c, 1)`, then every primitive
+quadratic character of conductor dividing $`2^k \cdot m \cdot q \cdot d` is zero-free on
+$`(1 - \min \delta c, 1)`. In particular the untwisted gap does not shrink as $`k` grows or the
+coprime auxiliary primes $`q`, $`d` vary. -/
 theorem exists_pos_real_zero_gap_of_legendreTwists (m : ℕ) :
     ∃ δ ∈ Ioc (0 : ℝ) (1 / 2),
       ∀ {k q d : ℕ} [Fact q.Prime] [Fact d.Prime],

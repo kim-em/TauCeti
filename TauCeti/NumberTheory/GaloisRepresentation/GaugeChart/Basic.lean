@@ -8,61 +8,78 @@ module
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial gauge charts of tame two-dimensional deformation rings
 
-Breuil, Herzig, Hu, Morra and Schraen describe the framed potentially crystalline deformation
-rings of tame type of a generic semisimple residual representation `G_K → GL₂(𝔽)`, with labelled
-Hodge–Tate weights `(3,0)` or `(2,1)` at every embedding, by explicit charts. At one embedding,
-the Frobenius matrix of a lift of the residual Kisin module in a gauge basis is, with
-`z = v + p`, one of
+Breuil, Herzig, Hu, Morra and Schraen describe the framed potentially crystalline deformation rings
+of tame type of a generic semisimple residual representation
+$`G_K \to \operatorname{GL}_2(\mathbb{F})`, with labelled Hodge–Tate weights $`(3,0)` or $`(2,1)` at
+every embedding, by explicit charts. At one embedding, the Frobenius matrix of a lift of the
+residual Kisin module in a gauge basis is, with $`z = v + p`, one of
 
-* shape `t^(2,1)`: `[[z² e₁₁* + z d₁₁ + c₁₁, c₁₂], [v (z d₂₁ + c₂₁), z d₂₂* + c₂₂]]`,
-* shape `w t^(2,1)`: `[[z d₁₁ + c₁₁, z d₁₂* + c₁₂], [v (z d₂₁* + c₂₁), z d₂₂ + c₂₂]]`,
-* shape `t^(1,2)`: `[[z d₁₁* + c₁₁, z d₁₂ + c₁₂], [v c₂₁, z² e₂₂* + z d₂₂ + c₂₂]]`,
+* shape $`t^{2,1}`:
+  $`[[z^2 e_{11}^* + z d_{11} + c_{11}, c_{12}], [v (z d_{21} + c_{21}), z d_{22}^* + c_{22}]]`,
+* shape $`w t^{2,1}`:
+  $`[[z d_{11} + c_{11}, z d_{12}^* + c_{12}], [v (z d_{21}^* + c_{21}), z d_{22} + c_{22}]]`,
+* shape $`t^{1,2}`:
+  $`[[z d_{11}^* + c_{11}, z d_{12} + c_{12}], [v c_{21}, z^2 e_{22}^* + z d_{22} + c_{22}]]`,
 
 where the starred coefficients lift nonzero residual values. The finite height and monodromy
-conditions on the eight coefficients are approximated, modulo a power of `p` depending on the
-genericity of the type, by five explicit equations `G₁, …, G₅`. These are polynomial in the
+conditions on the eight coefficients are approximated, modulo a power of $`p` depending on the
+genericity of the type, by five explicit equations $`G_1, \ldots, G_5`. These are polynomial in the
 parameters of a dense polynomial subring, in which two coefficients are replaced by their ratios
 with starred ones. This file writes down these five equations, the ideal they generate, the
 polynomial model of the chart, and its two component ideals.
 
-All three shapes use the same eight parameters `Param`: four coordinates `solved i`, which the
-first four equations express in terms of the others, two starred coordinates `u` and `d`, and two
-ratios `x` and `y`:
+All three shapes use the same eight parameters {forward (full := TauCeti.GaugeChart.Param)}`Param`:
+four coordinates {forward_lean (ns := TauCeti.GaugeChart.Param)}`solved i`, which the first four
+equations express in terms of the others, two starred coordinates
+{forward (full := TauCeti.GaugeChart.Param.u)}`u` and
+{forward (full := TauCeti.GaugeChart.Param.d)}`d`, and two ratios
+{forward (full := TauCeti.GaugeChart.Param.x)}`x` and
+{forward (full := TauCeti.GaugeChart.Param.y)}`y`:
 
-| shape        | `solved 0, 1, 2, 3`  | `u`    | `d`    | `x`         | `y`         |
+```table
+| shape        | $`\operatorname{solved}(0), 1, 2, 3`  | {forward (full := TauCeti.GaugeChart.Param.u)}`u`    | {forward (full := TauCeti.GaugeChart.Param.d)}`d`    | {forward (full := TauCeti.GaugeChart.Param.x)}`x`         | {forward (full := TauCeti.GaugeChart.Param.y)}`y`         |
 |--------------|----------------------|--------|--------|-------------|-------------|
-| `t^(2,1)`    | `d₁₁, c₂₂, c₂₁, c₁₁` | `e₁₁*` | `d₂₂*` | `c₁₂ / e₁₁*` | `d₂₁ / d₂₂*` |
-| `w t^(2,1)`  | `c₂₁, c₁₂, c₁₁, c₂₂` | `d₁₂*` | `d₂₁*` | `d₁₁ / d₁₂*` | `d₂₂ / d₂₁*` |
-| `t^(1,2)`    | `d₂₂, c₁₁, c₁₂, c₂₂` | `d₁₁*` | `e₂₂*` | `d₁₂ / d₁₁*` | `c₂₁ / e₂₂*` |
+| $`t^{2,1}`    | $`d_{11}, c_{22}, c_{21}, c_{11}` | $`e_{11}^*` | $`d_{22}^*` | $`c_{12} / e_{11}^*` | $`d_{21} / d_{22}^*` |
+| $`w t^{2,1}`  | $`c_{21}, c_{12}, c_{11}, c_{22}` | $`d_{12}^*` | $`d_{21}^*` | $`d_{11} / d_{12}^*` | $`d_{22} / d_{21}^*` |
+| $`t^{1,2}`    | $`d_{22}, c_{11}, c_{12}, c_{22}` | $`d_{11}^*` | $`e_{22}^*` | $`d_{12} / d_{11}^*` | $`c_{21} / e_{22}^*` |
+```
 
-The equations depend on an element `a` of the coefficient ring, the oriented exponent difference
-of the type divided by `e′`, and on `p`. Their denominators, the integers `a`, `a + 1`, `a - 1`
-and `a - 2` evaluated at the constant, are units under the genericity hypotheses of the source;
-here division is `Ring.inverse`, so that the equations are defined over every commutative ring.
+The equations depend on an element $`a` of the coefficient ring, the oriented exponent difference of
+the type divided by $`e'`, and on $`p`. Their denominators, the integers $`a`, $`a + 1`, $`a - 1`
+and $`a - 2` evaluated at the constant, are units under the genericity hypotheses of the source;
+here division is {name}`Ring.inverse`, so that the equations are defined over every commutative
+ring.
 
-The last equation `G₅` is a product of two factors, `factor21` and `factor30`. Adding one of them
-to the chart ideal gives the component of labelled Hodge–Tate weight `(2,1)`, respectively
-`(3,0)`, at this embedding: `componentIdeal21` and `componentIdeal30`. Their product lies in the
+The last equation $`G_5` is a product of two factors,
+{forward (full := TauCeti.GaugeChart.factor21)}`factor21` and
+{forward (full := TauCeti.GaugeChart.factor30)}`factor30`. Adding one of them to the chart ideal
+gives the component of labelled Hodge–Tate weight $`(2,1)`, respectively $`(3,0)`, at this
+embedding: {forward (full := TauCeti.GaugeChart.componentIdeal21)}`componentIdeal21` and
+{forward (full := TauCeti.GaugeChart.componentIdeal30)}`componentIdeal30`. Their product lies in the
 chart ideal, so the zero locus of the chart is the union of the two components.
 
 ## Main definitions
 
-* `TauCeti.GaugeChart.Param`: the eight parameters of a chart.
-* `TauCeti.GaugeChart.Shape`: the three admissible shapes `t^(2,1)`, `w t^(2,1)`, `t^(1,2)`.
-* `TauCeti.GaugeChart.equations`: the five chart equations `G₁, …, G₅`.
-* `TauCeti.GaugeChart.ideal`: the ideal they generate.
-* `TauCeti.GaugeChart.componentIdeal21`, `TauCeti.GaugeChart.componentIdeal30`: the chart ideal
-  plus one factor of `G₅`.
+* {forward}`TauCeti.GaugeChart.Param`: the eight parameters of a chart.
+* {forward}`TauCeti.GaugeChart.Shape`: the three admissible shapes $`t^{2,1}`, $`w t^{2,1}`,
+  $`t^{1,2}`.
+* {forward}`TauCeti.GaugeChart.equations`: the five chart equations $`G_1, \ldots, G_5`.
+* {forward}`TauCeti.GaugeChart.ideal`: the ideal they generate.
+* {forward}`TauCeti.GaugeChart.componentIdeal21`, {forward}`TauCeti.GaugeChart.componentIdeal30`:
+  the chart ideal plus one factor of $`G_5`.
 
 ## References
 
-* [BHHMS23] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and
-  mod `p` cohomology for `GL₂`*, Invent. Math. 234 (2023), 1–128; arXiv:2009.03127v7, §4.2
-  (proof of Proposition 4.2.1, pp. 28–31) and Tables 1–3 (pp. 41–43).
+* \[BHHMS23\] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and mod
+  $`p` cohomology for $`\operatorname{GL}_2`*, Invent. Math. 234 (2023), 1–128; arXiv:2009.03127v7,
+  §4.2 (proof of Proposition 4.2.1, pp. 28–31) and Tables 1–3 (pp. 41–43).
 -/
 
 public section
@@ -71,10 +88,14 @@ namespace TauCeti.GaugeChart
 
 open MvPolynomial
 
-/-- The eight parameters of a polynomial gauge chart: the coordinates `solved i`, eliminated by
-the first four equations, the starred coordinates `u` and `d`, and the ratios `x` and `y`. -/
+/-- The eight parameters of a polynomial gauge chart: the coordinates
+{forward_lean (ns := TauCeti.GaugeChart.Param)}`solved i`, eliminated by the first four equations,
+the starred coordinates {forward (full := TauCeti.GaugeChart.Param.u)}`u` and
+{forward (full := TauCeti.GaugeChart.Param.d)}`d`, and the ratios
+{forward (full := TauCeti.GaugeChart.Param.x)}`x` and
+{forward (full := TauCeti.GaugeChart.Param.y)}`y`. -/
 inductive Param
-  /-- The coordinate eliminated by the equation `G_{i+1}`. -/
+  /-- The coordinate eliminated by the equation $`G_{i+1}`. -/
   | solved (i : Fin 4)
   /-- The first starred coordinate. -/
   | u
@@ -87,42 +108,45 @@ inductive Param
   deriving DecidableEq
 
 /-- The three admissible shapes of a residual Kisin module at one embedding: the Iwahori double
-cosets of `diag(v², v)`, of `[[0, v], [v², 0]]` and of `diag(v, v²)`. -/
+cosets of $`\operatorname{diag}(v^2, v)`, of $`[[0, v], [v^2, 0]]` and of
+$`\operatorname{diag}(v, v^2)`. -/
 inductive Shape
-  /-- The shape `t^(2,1)`, of `diag(v², v)`. -/
+  /-- The shape $`t^{2,1}`, of $`\operatorname{diag}(v^2, v)`. -/
   | t21
-  /-- The shape `w t^(2,1)`, of `[[0, v], [v², 0]]`. -/
+  /-- The shape $`w t^{2,1}`, of $`[[0, v], [v^2, 0]]`. -/
   | wt21
-  /-- The shape `t^(1,2)`, of `diag(v, v²)`. -/
+  /-- The shape $`t^{1,2}`, of $`\operatorname{diag}(v, v^2)`. -/
   | t12
   deriving DecidableEq
 
 variable {O : Type*} [CommRing O]
 
-/-- The coefficient `a (a - 1) / ((a - 2) (a + 1))` of the second factor of `G₅` in the chart of
-shape `w t^(2,1)`, the inverse of the constant `κ` of the source. -/
+/-- The coefficient $`a (a - 1) / ((a - 2)(a + 1))` of the second factor of $`G_5` in the chart of
+shape $`w t^{2,1}`, the inverse of the constant $`\kappa` of the source. -/
 noncomputable def middleCoeff (a : O) : O :=
   a * (a - 1) * Ring.inverse ((a - 2) * (a + 1))
 
-/-- The factor of `G₅` cutting out the component of labelled Hodge–Tate weight `(2,1)`: the
-coefficient `c₁₂ = u x` for `t^(2,1)`, `x y + p` for `w t^(2,1)` and `c₂₁ = d y` for
-`t^(1,2)`. -/
+/-- The factor of $`G_5` cutting out the component of labelled Hodge–Tate weight $`(2,1)`: the
+coefficient $`c_{12} = u x` for $`t^{2,1}`, $`x y + p` for $`w t^{2,1}` and $`c_{21} = d y` for
+$`t^{1,2}`. -/
 noncomputable def factor21 : Shape → O → O → MvPolynomial Param O
   | .t21, _, _ => X .u * X .x
   | .wt21, _, p => X .x * X .y + C p
   | .t12, _, _ => X .d * X .y
 
-/-- The factor of `G₅` cutting out the component of labelled Hodge–Tate weight `(3,0)`:
-`(a - 1) (a - 2) x y - 2 p` for `t^(2,1)`, `x y / κ + p` for `w t^(2,1)` and
-`a (a + 1) x y - 2 p` for `t^(1,2)`. -/
+/-- The factor of $`G_5` cutting out the component of labelled Hodge–Tate weight $`(3,0)`:
+$`(a - 1)(a - 2) x y - 2 p` for $`t^{2,1}`, $`x y / \kappa + p` for $`w t^{2,1}` and
+$`a (a + 1) x y - 2 p` for $`t^{1,2}`. -/
 noncomputable def factor30 : Shape → O → O → MvPolynomial Param O
   | .t21, a, p => C ((a - 1) * (a - 2)) * (X .x * X .y) - C (2 * p)
   | .wt21, a, p => C (middleCoeff a) * (X .x * X .y) + C p
   | .t12, a, p => C (a * (a + 1)) * (X .x * X .y) - C (2 * p)
 
-/-- The five equations `G₁, …, G₅` of the polynomial gauge chart of shape `w` with constant `a`.
-The first four have the form `X (solved i)` plus a polynomial in `u`, `d`, `x`, `y`, and the
-last is `factor21 w a p * factor30 w a p`. -/
+/-- The five equations $`G_1, \ldots, G_5` of the polynomial gauge chart of shape $`w` with constant
+$`a`. The first four have the form $`X(\operatorname{solved}(i))` plus a polynomial in
+{name (full := TauCeti.GaugeChart.Param.u)}`u`, {name (full := TauCeti.GaugeChart.Param.d)}`d`,
+{name (full := TauCeti.GaugeChart.Param.x)}`x`, {name (full := TauCeti.GaugeChart.Param.y)}`y`, and
+the last is {lean}`fun (w : Shape) (a p : O) => factor21 w a p * factor30 w a p`. -/
 noncomputable def equations : Shape → O → O → Fin 5 → MvPolynomial Param O
   | .t21, a, p => ![X (.solved 0) + C (a - 2) * X .u * (X .x * X .y),
       X (.solved 1) - C (a - 1) * X .d * (X .x * X .y),
@@ -146,24 +170,26 @@ noncomputable def equations : Shape → O → O → Fin 5 → MvPolynomial Param
 noncomputable def ideal (w : Shape) (a p : O) : Ideal (MvPolynomial Param O) :=
   Ideal.span (Set.range (equations w a p))
 
-/-- The component of the chart of labelled Hodge–Tate weight `(2,1)` at this embedding. -/
+/-- The component of the chart of labelled Hodge–Tate weight $`(2,1)` at this embedding. -/
 noncomputable def componentIdeal21 (w : Shape) (a p : O) : Ideal (MvPolynomial Param O) :=
   ideal w a p ⊔ Ideal.span {factor21 w a p}
 
-/-- The component of the chart of labelled Hodge–Tate weight `(3,0)` at this embedding. -/
+/-- The component of the chart of labelled Hodge–Tate weight $`(3,0)` at this embedding. -/
 noncomputable def componentIdeal30 (w : Shape) (a p : O) : Ideal (MvPolynomial Param O) :=
   ideal w a p ⊔ Ideal.span {factor30 w a p}
 
 theorem middleCoeff_def (a : O) :
     middleCoeff a = a * (a - 1) * Ring.inverse ((a - 2) * (a + 1)) := (rfl)
 
-/-- When `(a - 2) (a + 1)` is a unit, `1 - middleCoeff a = -2 / ((a - 2) (a + 1))`. -/
+/-- When {lean}`(a - 2) * (a + 1)` is a unit,
+$`1 - \operatorname{middleCoeff}(a) = -2 / ((a - 2)(a + 1))`.
+-/
 theorem one_sub_middleCoeff {a : O} (ha : IsUnit ((a - 2) * (a + 1))) :
     1 - middleCoeff a = -2 * Ring.inverse ((a - 2) * (a + 1)) := by
   rw [middleCoeff_def]
   linear_combination (-1 : O) * Ring.mul_inverse_cancel _ ha
 
-/-- When `2` is a unit, so is `1 - middleCoeff a`. -/
+/-- When $`2` is a unit, so is {lean}`1 - middleCoeff a`. -/
 theorem isUnit_one_sub_middleCoeff (a : O) (h2 : IsUnit (2 : O)) :
     IsUnit (1 - middleCoeff a) := by
   by_cases ha : IsUnit ((a - 2) * (a + 1))
@@ -189,7 +215,7 @@ theorem isUnit_one_sub_middleCoeff (a : O) (h2 : IsUnit (2 : O)) :
 @[simp] theorem factor30_t12 (a p : O) :
     factor30 .t12 a p = C (a * (a + 1)) * (X .x * X .y) - C (2 * p) := (rfl)
 
-/-- The equations of the chart of shape `t^(2,1)`. -/
+/-- The equations of the chart of shape $`t^{2,1}`. -/
 theorem equations_t21 (a p : O) : equations .t21 a p =
     ![X (.solved 0) + C (a - 2) * X .u * (X .x * X .y),
       X (.solved 1) - C (a - 1) * X .d * (X .x * X .y),
@@ -198,7 +224,7 @@ theorem equations_t21 (a p : O) : equations .t21 a p =
         (C ((a - 1) ^ 2 * (a - 2) * Ring.inverse a) * (X .x * X .y) - C p),
       factor21 .t21 a p * factor30 .t21 a p] := (rfl)
 
-/-- The equations of the chart of shape `w t^(2,1)`. -/
+/-- The equations of the chart of shape $`w t^{2,1}`. -/
 theorem equations_wt21 (a p : O) : equations .wt21 a p =
     ![X (.solved 0) + C (a - 1) * X .d * (X .x * X .y + C p),
       X (.solved 1) - C a * X .u * (X .x * X .y + C p),
@@ -206,7 +232,7 @@ theorem equations_wt21 (a p : O) : equations .wt21 a p =
       X (.solved 3) - C (a * (a - 1) * Ring.inverse (a - 2)) * X .d * X .y * (X .x * X .y + C p),
       factor21 .wt21 a p * factor30 .wt21 a p] := (rfl)
 
-/-- The equations of the chart of shape `t^(1,2)`. -/
+/-- The equations of the chart of shape $`t^{1,2}`. -/
 theorem equations_t12 (a p : O) : equations .t12 a p =
     ![X (.solved 0) - C (a + 1) * X .d * (X .x * X .y),
       X (.solved 1) + C a * X .u * (X .x * X .y),
@@ -215,7 +241,7 @@ theorem equations_t12 (a p : O) : equations .t12 a p =
         (C (a ^ 2 * (a + 1) * Ring.inverse (a - 1)) * (X .x * X .y) - C p),
       factor21 .t12 a p * factor30 .t12 a p] := (rfl)
 
-/-- The last chart equation `G₅` is the product of the two component factors. -/
+/-- The last chart equation $`G_5` is the product of the two component factors. -/
 @[simp] theorem equations_four (w : Shape) (a p : O) :
     equations w a p 4 = factor21 w a p * factor30 w a p := by
   cases w <;> rfl

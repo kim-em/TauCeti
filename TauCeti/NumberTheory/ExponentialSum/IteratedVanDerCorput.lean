@@ -9,43 +9,47 @@ public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Basic
 public import TauCeti.NumberTheory.ExponentialSum.VanDerCorput
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Data.Fin.Tuple.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The iterated van der Corput inequality
 
-Let `X` be real, `f : ℝ → ℝ`, and let `H₀, …, H_{d-1} ≥ 1` be integers with
-`H₀ + ⋯ + H_{d-1} ≤ Y`. For a tuple of lags `a = (a₀, …, a_{d-1})` with `1 ≤ a_r < H_r` let
-`f_a = Δ_{a₀} ⋯ Δ_{a_{d-1}} f` be the iterated forward difference
-(`TauCeti.fwdDiffList`, so `f_a x = f (x + a₀) - f x` for `d = 1`), and let
+Let $`X` be real, $`f : \mathbb{R} \to \mathbb{R}`, and let $`H_0, \ldots, H_{d-1} \ge 1` be
+integers with $`H_0 + \cdots + H_{d-1} \le Y`. For a tuple of lags $`a = (a_0, \ldots, a_{d-1})`
+with $`1 \le a_r < H_r` let $`f_a = \Delta_{a_0} \cdots \Delta_{a_{d-1}} f` be the iterated forward
+difference ({name}`TauCeti.fwdDiffList`, so $`f_a x = f (x + a_0) - f x` for $`d = 1`), and let
 
-  `T = (Y H₀ ⋯ H_{d-1})⁻¹ ∑_a ‖∑_{X < n ≤ X + Y - (a₀ + ⋯ + a_{d-1})} e(f_a(n))‖`.
+  $`T = (Y H_0 \cdots H_{d-1})^{-1} \sum_a \left\| \sum_{X < n \le X + Y - (a_0 + \cdots + a_{d-1})} e(f_a(n)) \right\|`.
 
 Arias de Reyna's iterated van der Corput inequality bounds the normalised exponential sum,
-with no hypothesis on the derivatives of `f`:
+with no hypothesis on the derivatives of $`f`:
 
-  `‖∑_{X < n ≤ X + Y} e(f(n))‖ / Y ≤`
-    `B max(H₀^{-1/2}, H₁^{-1/4}, …, H_{d-1}^{-1/2^d}, B^{-1/2^d} T^{1/2^d})`
+  $`\|\sum_{X < n \le X + Y} e(f(n))\| / Y \le`
+    $`B \max(H_0^{-1/2}, H_1^{-1/4}, \ldots, H_{d-1}^{-1/2^d}, B^{-1/2^d} T^{1/2^d})`
 
-with `B = 2 + 2√2`. For `d = 0` the right side is `T`, which equals the left side.
+with $`B = 2 + 2\sqrt{2}`. For $`d = 0` the right side is $`T`, which equals the left side.
 
 ## Main results
 
-* `TauCeti.norm_intervalExpSum_div_le_fwdDiffList`: the iterated van der Corput inequality.
+* {forward}`TauCeti.norm_intervalExpSum_div_le_fwdDiffList`: the iterated van der Corput inequality.
 
 ## Implementation notes
 
-The induction on `d` applies the normalised van der Corput inequality
-(`TauCeti.norm_intervalExpSum_div_sq_le`) with the first lag range `H₀`, and then the
-inequality for `d` to each difference `Δ_{a₀} f` over the shorter interval of length `Y - a₀`.
-The maximum on the right does not average well over `a₀`, so the induction carries the
-nested bound `√(4 / H₀ + 4 √(4 / H₁ + ⋯ √(4 / H_{d-1} + 4 T)))` instead. It is concave and
-monotone in `T`, so Jensen's inequality moves the average over `a₀` inside it. Only at the end
-is it compared with the maximum, one layer at a time, through the inequality
-`4 u + 4 t ≤ max(B² u, B t)` for real `u` and `t`, which holds because `(B² - 4)(B - 4) = 16`.
+The induction on $`d` applies the normalised van der Corput inequality
+({name}`TauCeti.norm_intervalExpSum_div_sq_le`) with the first lag range $`H_0`, and then the
+inequality for $`d` to each difference $`\Delta_{a_0} f` over the shorter interval of length
+$`Y - a_0`. The maximum on the right does not average well over $`a_0`, so the induction carries the
+nested bound $`\sqrt{4 / H_0 + 4 \sqrt{4 / H_1 + \cdots \sqrt{4 / H_{d-1} + 4 T}}}` instead. It is
+concave and monotone in $`T`, so Jensen's inequality moves the average over $`a_0` inside it. Only
+at the end is it compared with the maximum, one layer at a time, through the inequality
+$`4 u + 4 t \le \max(B^2 u, B t)` for real $`u` and $`t`, which holds because
+$`(B^2 - 4)(B - 4) = 16`.
 
 ## References
 
-* J. Arias de Reyna, *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094
+* J. Arias de Reyna, _Explicit van der Corput's d-th derivative estimate_, arXiv:2407.02094
   (2024), Theorem 7.
 -/
 
@@ -55,8 +59,8 @@ open Finset
 
 namespace TauCeti
 
-/-- `4 u + 4 t ≤ max(B² u, B t)` with `B = 2 + 2√2`. If `4 u ≤ (B - 4) t` the right term
-dominates; otherwise the left one does, because `(B² - 4)(B - 4) = 16`. -/
+/-- $`4 u + 4 t \le \max(B^2 u, B t)` with $`B = 2 + 2\sqrt{2}`. If $`4 u \le (B - 4) t` the right
+term dominates; otherwise the left one does, because $`(B^2 - 4)(B - 4) = 16`. -/
 private theorem four_mul_add_four_mul_le_max (u t : ℝ) :
     4 * u + 4 * t ≤ max ((2 + 2 * √2) ^ 2 * u) ((2 + 2 * √2) * t) := by
   have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
@@ -72,13 +76,13 @@ private theorem four_mul_add_four_mul_le_max (u t : ℝ) :
     -- multiply `(2√2 - 2) t < 4 u` by `√2 + 1`, using `(2√2 - 2)(√2 + 1) = 2`
     nlinarith [mul_lt_mul_of_pos_right h (by linarith : (0 : ℝ) < √2 + 1)]
 
-/-- The nested bound `√(4 / H₀ + 4 √(4 / H₁ + ⋯ √(4 / H_{d-1} + 4 T)))` carried through the
-induction. -/
+/-- The nested bound $`\sqrt{4 / H_0 + 4 \sqrt{4 / H_1 + \cdots \sqrt{4 / H_{d-1} + 4 T}}}` carried
+through the induction. -/
 private noncomputable def nestBound : (d : ℕ) → (Fin d → ℕ) → ℝ → ℝ
   | 0, _, T => T
   | d + 1, H, T => √(4 / H 0 + 4 * nestBound d (Fin.tail H) T)
 
-/-- The nested bound is concave, monotone and nonnegative on `[0, ∞)`. -/
+/-- The nested bound is concave, monotone and nonnegative on $`[0, \infty)`. -/
 private theorem nestBound_props (d : ℕ) (H : Fin d → ℕ) :
     ConcaveOn ℝ (Set.Ici 0) (nestBound d H) ∧ MonotoneOn (nestBound d H) (Set.Ici 0) ∧
       ∀ T, 0 ≤ T → 0 ≤ nestBound d H T := by
@@ -106,7 +110,7 @@ private theorem nestBound_props (d : ℕ) (H : Fin d → ℕ) :
       gcongr
       exact hm hx hy hxy
 
-/-- Jensen's inequality for the nested bound, with weights of total mass at most `1`. -/
+/-- Jensen's inequality for the nested bound, with weights of total mass at most $`1`. -/
 private theorem sum_mul_nestBound_le (d : ℕ) (H : Fin d → ℕ) {s : Finset ℕ} {w x : ℕ → ℝ}
     (hw : ∀ i ∈ s, 0 ≤ w i) (hw1 : ∑ i ∈ s, w i ≤ 1) (hx : ∀ i ∈ s, 0 ≤ x i) :
     ∑ i ∈ s, w i * nestBound d H (x i) ≤ nestBound d H (∑ i ∈ s, w i * x i) := by
@@ -117,8 +121,8 @@ private theorem sum_mul_nestBound_le (d : ℕ) (H : Fin d → ℕ) {s : Finset �
   simp only [smul_eq_mul, mul_zero, zero_add] at h
   nlinarith [mul_nonneg (by linarith : 0 ≤ 1 - ∑ i ∈ s, w i) (hn 0 le_rfl)]
 
-/-- The normalised lag average `T = (Y H₀ ⋯ H_{d-1})⁻¹ ∑_a ‖S_{f_a}‖` of the iterated van der
-Corput inequality. -/
+/-- The normalised lag average $`T = (Y H_0 \cdots H_{d-1})^{-1} \sum_a \|S_{f_a}\|` of the iterated
+van der Corput inequality. -/
 private noncomputable def lagAverage (d : ℕ) (f : ℝ → ℝ) (X Y : ℝ) (H : Fin d → ℕ) : ℝ :=
   (Y * ∏ r, (H r : ℝ))⁻¹ * ∑ a ∈ Fintype.piFinset fun r ↦ Ico 1 (H r),
     ‖intervalExpSum (fwdDiffList (List.ofFn fun r ↦ (a r : ℝ)) f) (⌊X⌋ + 1)
@@ -129,8 +133,8 @@ private theorem lagAverage_nonneg (d : ℕ) (f : ℝ → ℝ) (X : ℝ) {Y : ℝ
   unfold lagAverage
   positivity
 
-/-- The lag average for `d + 1` lags is the weighted average over the first lag `h` of the lag
-averages for the remaining `d` lags of `Δ_h f`, over the interval of length `Y - h`. -/
+/-- The lag average for $`d + 1` lags is the weighted average over the first lag $`h` of the lag
+averages for the remaining {lean}`d` lags of $`\Delta_h f`, over the interval of length $`Y - h`. -/
 private theorem lagAverage_succ (d : ℕ) (f : ℝ → ℝ) (X Y : ℝ) (H : Fin (d + 1) → ℕ)
     (hH : ∀ r, 1 ≤ H r) (hHY : (H 0 : ℝ) ≤ Y) :
     lagAverage (d + 1) f X Y H = ∑ h ∈ Ico 1 (H 0),
@@ -152,8 +156,8 @@ private theorem lagAverage_succ (d : ℕ) (f : ℝ → ℝ) (X Y : ℝ) (H : Fin
   simp only [Fin.tail_def] at hP ⊢
   field_simp
 
-/-- The weights `(Y - h) / (H Y)` of the lags `1 ≤ h < H` have total mass at most `1`: each is at
-most `1 / H`, and there are `H - 1` of them. -/
+/-- The weights $`(Y - h) / (H Y)` of the lags $`1 \le h < H` have total mass at most $`1`: each is
+at most $`1 / H`, and there are $`H - 1` of them. -/
 private theorem sum_Ico_sub_div_mul_le_one {H : ℕ} {Y : ℝ} (hH : (0 : ℝ) < H) (hY : 0 < Y) :
     ∑ h ∈ Ico 1 H, (Y - h) / (H * Y) ≤ 1 := by
   refine (sum_le_sum fun (h : ℕ) _ ↦ (div_le_div_iff_of_pos_right (by positivity)).mpr
@@ -162,7 +166,7 @@ private theorem sum_Ico_sub_div_mul_le_one {H : ℕ} {Y : ℝ} (hH : (0 : ℝ) <
     div_le_one hH]
   exact_mod_cast Nat.sub_le _ _
 
-/-- **The induction.** The normalised exponential sum is at most the nested bound evaluated at
+/-- *The induction.* The normalised exponential sum is at most the nested bound evaluated at
 the lag average. -/
 private theorem norm_intervalExpSum_div_le_nestBound (d : ℕ) :
     ∀ (f : ℝ → ℝ) (X Y : ℝ) (H : Fin d → ℕ), (∀ r, 1 ≤ H r) → ∑ r, (H r : ℝ) ≤ Y → 0 < Y →
@@ -215,8 +219,8 @@ private theorem norm_intervalExpSum_div_le_nestBound (d : ℕ) :
     rw [nestBound]
     exact (le_abs_self _).trans (Real.abs_le_sqrt (by linarith))
 
-/-- The nested bound is at most `B max(α, B^{-1/2^d} T^{1/2^d})` whenever `α ≥ 0` dominates
-every `H_r^{-1/2^{r+1}}`. -/
+/-- The nested bound is at most $`B \max(\alpha, B^{-1/2^d} T^{1/2^d})` whenever $`\alpha \ge 0`
+dominates every $`H_r^{-1/2^{r+1}}`. -/
 private theorem nestBound_le (d : ℕ) (H : Fin d → ℕ) {T : ℝ} (hT : 0 ≤ T) :
     ∀ {α : ℝ}, 0 ≤ α → (∀ r, (H r : ℝ) ^ (-1 / 2 ^ (r.val + 1) : ℝ) ≤ α) →
       nestBound d H T ≤
@@ -267,16 +271,19 @@ private theorem nestBound_le (d : ℕ) (H : Fin d → ℕ) {T : ℝ} (hT : 0 ≤
     · calc B * nestBound d H' T ≤ B * (B * max (α ^ 2) _) := by gcongr
         _ = _ := by ring
 
-/-- **The iterated van der Corput inequality** (Arias de Reyna). Let `X` be real, `f : ℝ → ℝ`,
-and `H₀, …, H_{d-1} ≥ 1` integers with `H₀ + ⋯ + H_{d-1} ≤ Y`. For lags `a` with
-`1 ≤ a_r < H_r`, let `f_a = Δ_{a₀} ⋯ Δ_{a_{d-1}} f` be the iterated forward difference and
-`T = (Y H₀ ⋯ H_{d-1})⁻¹ ∑_a ‖∑_{X < n ≤ X + Y - ∑ a_r} e(f_a(n))‖`. With `B = 2 + 2√2`,
+/-- *The iterated van der Corput inequality* (Arias de Reyna). Let {lean}`X` be real,
+$`f : \mathbb{R} \to \mathbb{R}`, and $`H_0, \ldots, H_{d-1} \ge 1` integers with
+$`H_0 + \cdots + H_{d-1} \le Y`. For lags $`a` with $`1 \le a_r < H_r`, let
+$`f_a = \Delta_{a_0} \cdots \Delta_{a_{d-1}} f` be the iterated forward difference and
+$`T = (Y H_0 \cdots H_{d-1})^{-1} \sum_a \left\| \sum_{X < n \le X + Y - \sum a_r} e(f_a(n)) \right\|`.
+With $`B = 2 + 2\sqrt{2}`,
 
-  `‖∑_{X < n ≤ X + Y} e(f(n))‖ / Y ≤ B max(H₀^{-1/2}, …, H_{d-1}^{-1/2^d}, B^{-1/2^d} T^{1/2^d})`.
+  $`\|\sum_{X < n \le X + Y} e(f(n))\| / Y \le B \max(H_0^{-1/2}, \ldots, H_{d-1}^{-1/2^d}, B^{-1/2^d} T^{1/2^d})`.
 
-Here `H` is indexed by `Fin d`, so `H r` carries the exponent `-1/2^{r+1}`, and
-`TauCeti.fwdDiffList_ofFn_apply` expands `f_a x` as the inclusion–exclusion sum
-`∑_{J ⊆ {0, …, d-1}} (-1)^{d - |J|} f (x + ∑_{j ∈ J} a_j)`. -/
+Here {lean}`H` is indexed by {lean}`Fin d`, so {lean}`∀ r, H r = H r` carries the exponent
+$`-1/2^{r+1}`, and {name}`TauCeti.fwdDiffList_ofFn_apply` expands $`f_a x` as the
+inclusion–exclusion sum
+$`\sum_{J \subseteq \{0, \ldots, d-1\}} (-1)^{d - |J|} f(x + \sum_{j \in J} a_j)`. -/
 theorem norm_intervalExpSum_div_le_fwdDiffList (f : ℝ → ℝ) (X Y : ℝ) {d : ℕ} (H : Fin d → ℕ)
     (hH : ∀ r, 1 ≤ H r) (hHY : ∑ r, (H r : ℝ) ≤ Y) :
     ‖intervalExpSum f (⌊X⌋ + 1) (X + Y)‖ / Y ≤

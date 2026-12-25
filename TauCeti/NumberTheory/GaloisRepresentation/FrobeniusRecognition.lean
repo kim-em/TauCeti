@@ -8,42 +8,45 @@ module
 public import TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Chebotarev
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.DenseRecognition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognition of global Galois representations by Frobenius polynomials
 
-Let `F` be a number field, `G_F` its absolute Galois group and `O` the integral closure of `𝓞 F`
-in `F^alg`. If a continuous representation `ρ` of `G_F` on a finite free module is unramified at
-a finite place `v`, then all arithmetic Frobenius lifts at all maximal ideals of `O` above `v` have
-the same characteristic polynomial under `ρ`: two lifts at the same ideal differ by inertia, and
-the ideals above `v` are `G_F`-conjugate
-(`TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`). This is the Frobenius polynomial of
-`ρ` at `v`.
+Let $`F` be a number field, $`G_F` its absolute Galois group and $`O` the integral closure of
+$`\mathcal{O} F` in $`F^{\mathrm{alg}}`. If a continuous representation $`\rho` of $`G_F` on a
+finite free module is unramified at a finite place $`v`, then all arithmetic Frobenius lifts at all
+maximal ideals of $`O` above $`v` have the same characteristic polynomial under $`\rho`: two lifts
+at the same ideal differ by inertia, and the ideals above $`v` are $`G_F`-conjugate
+({name}`TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`). This is the Frobenius polynomial
+of $`\rho` at $`v`.
 
-Frobenius lifts above a set of places of Dirichlet density one are dense in `G_F`
-(`TauCeti.GaloisRep.dense_frobeniusSet`), so recognition on a dense subset
-(`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense`)
-gives recognition by Frobenius polynomials. Let `ρ₁`, `ρ₂` be finite-dimensional continuous
-representations of `G_F` over topological fields `E₁`, `E₂` with continuous embeddings into a
-common Hausdorff topological field `E`. If both are unramified at every place of a set `Pl` of
-density one and their Frobenius polynomials agree in `E[X]` there, then their scalar extensions
-to `E` have equivalent semisimplifications, and are equivalent when they are semisimple. No
-finiteness of the ramification sets is assumed.
+Frobenius lifts above a set of places of Dirichlet density one are dense in $`G_F`
+({name}`TauCeti.GaloisRep.dense_frobeniusSet`), so recognition on a dense subset
+({name}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense`)
+gives recognition by Frobenius polynomials. Let $`\rho_1`, $`\rho_2` be finite-dimensional
+continuous representations of $`G_F` over topological fields $`E_1`, $`E_2` with continuous
+embeddings into a common Hausdorff topological field $`E`. If both are unramified at every place of
+a set $`\mathrm{Pl}` of density one and their Frobenius polynomials agree in $`E[X]` there, then
+their scalar extensions to $`E` have equivalent semisimplifications, and are equivalent when they
+are semisimple. No finiteness of the ramification sets is assumed.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobeniusSet`,
-  `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobeniusSet`: agreement of the mapped
-  characteristic polynomials on the Frobenius set of a set of places of density one.
-* `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`,
-  `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq`: the same
-  conclusions from unramifiedness on `Pl` and agreement at one Frobenius lift above each place of
-  `Pl`.
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobeniusSet`,
+  {forward}`TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobeniusSet`: agreement of the
+  mapped characteristic polynomials on the Frobenius set of a set of places of density one.
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`,
+  {forward}`TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq`: the same
+  conclusions from unramifiedness on $`\mathrm{Pl}` and agreement at one Frobenius lift above each
+  place of $`\mathrm{Pl}`.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, Proposition 2.6 with (b).
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. ENS 7 (1974), Lemme 3.2.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, Proposition 2.6 with (b).
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. ENS 7 (1974), Lemme 3.2.
 * G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations of group algebras*, Example 2.31.
 -/
@@ -96,9 +99,9 @@ variable [NumberField F] {E₁ E₂ E V₁ V₂ : Type*}
   {ρ₂ : ContinuousRep (Field.absoluteGaloisGroup F) E₂ V₂}
   {Pl : Set (HeightOneSpectrum (𝓞 F))}
 
-/-- **Recognition on Frobenius elements.** If the mapped characteristic polynomials of `ρ₁` and
-`ρ₂` agree at every arithmetic Frobenius lift above a set of places of Dirichlet density one, then
-the semisimplifications of their scalar extensions to `E` are equivalent. -/
+/-- *Recognition on Frobenius elements.* If the mapped characteristic polynomials of {lean}`ρ₁` and
+{lean}`ρ₂` agree at every arithmetic Frobenius lift above a set of places of Dirichlet density one,
+then the semisimplifications of their scalar extensions to {lean}`E` are equivalent. -/
 theorem nonempty_equiv_semisimplification_baseChange_of_frobeniusSet
     (h₁ : Continuous (algebraMap E₁ E)) (h₂ : Continuous (algebraMap E₂ E))
     (hPl : NumberField.Set.HasDirichletDensity Pl 1)
@@ -109,9 +112,9 @@ theorem nonempty_equiv_semisimplification_baseChange_of_frobeniusSet
   (nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense h₁ h₂
     (GaloisRep.dense_frobeniusSet hPl)).2 h
 
-/-- **Recognition on Frobenius elements, semisimple case.** If the scalar extensions of `ρ₁` and
-`ρ₂` to `E` are semisimple and the mapped characteristic polynomials agree at every arithmetic
-Frobenius lift above a set of places of Dirichlet density one, the scalar extensions are
+/-- *Recognition on Frobenius elements, semisimple case.* If the scalar extensions of {lean}`ρ₁` and
+{lean}`ρ₂` to {lean}`E` are semisimple and the mapped characteristic polynomials agree at every
+arithmetic Frobenius lift above a set of places of Dirichlet density one, the scalar extensions are
 equivalent. -/
 theorem nonempty_equiv_baseChange_of_frobeniusSet
     [(ρ₁.toRepresentation.baseChange E).IsSemisimpleRepresentation]
@@ -124,10 +127,11 @@ theorem nonempty_equiv_baseChange_of_frobeniusSet
   (nonempty_equiv_baseChange_iff_charpoly_map_eq_of_dense h₁ h₂
     (GaloisRep.dense_frobeniusSet hPl)).2 h
 
-/-- **Recognition by Frobenius polynomials.** Let `ρ₁`, `ρ₂` be unramified at every place of a set
-`Pl` of Dirichlet density one, with Frobenius polynomials agreeing in `E[X]` at every place of
-`Pl`, tested at one Frobenius lift above each place. Then the semisimplifications of their scalar
-extensions to `E` are equivalent. No finiteness of the ramification sets is assumed. -/
+/-- *Recognition by Frobenius polynomials.* Let {lean}`ρ₁`, {lean}`ρ₂` be unramified at every place
+of a set {lean}`Pl` of Dirichlet density one, with Frobenius polynomials agreeing in $`E[X]` at
+every place of {lean}`Pl`, tested at one Frobenius lift above each place. Then the
+semisimplifications of their scalar extensions to {lean}`E` are equivalent. No finiteness of the
+ramification sets is assumed. -/
 theorem nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq
     (h₁ : Continuous (algebraMap E₁ E)) (h₂ : Continuous (algebraMap E₂ E))
     (hPl : NumberField.Set.HasDirichletDensity Pl 1)
@@ -140,8 +144,8 @@ theorem nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq
   nonempty_equiv_semisimplification_baseChange_of_frobeniusSet h₁ h₂ hPl
     fun _ hΦ ↦ charpoly_map_eq_of_mem_frobeniusSet hρ₁ hρ₂ h hΦ
 
-/-- **Recognition by Frobenius polynomials, semisimple case.** If moreover the scalar extensions
-of `ρ₁` and `ρ₂` to `E` are semisimple, they are equivalent. -/
+/-- *Recognition by Frobenius polynomials, semisimple case.* If moreover the scalar extensions
+of {lean}`ρ₁` and {lean}`ρ₂` to {lean}`E` are semisimple, they are equivalent. -/
 theorem nonempty_equiv_baseChange_of_frobenius_charpoly_eq
     [(ρ₁.toRepresentation.baseChange E).IsSemisimpleRepresentation]
     [(ρ₂.toRepresentation.baseChange E).IsSemisimpleRepresentation]

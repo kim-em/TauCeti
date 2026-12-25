@@ -9,41 +9,50 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.RingTheory.Polynomial.RationalRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of algebraic integers over orbits of order four
 
-Let `X` be a finite abelian group without `2`-torsion and `f : X → X` a map with `f (f x) = -x`.
-Then `f 0 = 0`, and off `0` the orbits `{x, f x, -x, -f x}` of `f` have four points. If
-`F : X → ℂ` is invariant under `f` and takes algebraic integer values, then `F` is constant on
-these orbits, so `∑_{x ≠ 0} F x` is `4` times a sum of algebraic integers: `(∑_{x ≠ 0} F x) / 4`
-is an algebraic integer.
+Let $`X` be a finite abelian group without $`2`-torsion and $`f : X \to X` a map with
+$`f(f(x)) = -x`. Then $`f(0) = 0`, and off $`0` the orbits $`\{x, f(x), -x, -f(x)\}` of $`f` have
+four points. If $`F : X \to \mathbb{C}` is invariant under $`f` and takes algebraic integer values,
+then $`F` is constant on these orbits, so $`\sum_{x \ne 0} F x` is $`4` times a sum of algebraic
+integers: $`(\sum_{x \ne 0} F x) / 4` is an algebraic integer.
 
-If moreover `F 0 = 1`, the full sum `∑ F` is `1 + 4 z` with `z` an algebraic integer. When that
-sum is real, this fixes a sign: an identity `c * r ^ a = (∑ F) * r ^ b` with `‖c‖ = 1` and
-`r ≡ 1 (mod 4)` forces `c = 1`. Indeed `c` is then real, so `c = ±1`, and `c = -1` would give
-`r ^ a + r ^ b = -4 r ^ b z`, which makes `r ^ b z` a rational algebraic integer, hence an integer,
-while `r ^ a + r ^ b ≡ 2 (mod 4)`.
+If moreover $`F(0) = 1`, the full sum $`\sum F` is $`1 + 4 z` with $`z` an algebraic integer. When
+that sum is real, this fixes a sign: an identity $`c \cdot r^a = (\sum F) \cdot r^b` with
+$`\|c\| = 1` and $`r \equiv 1 (\operatorname{mod}(4))` forces $`c = 1`. Indeed $`c` is then real, so
+$`c = \pm1`, and $`c = -1` would give $`r^a + r^b = -4 r^b z`, which makes $`r^b z` a rational
+algebraic integer, hence an integer, while $`r^a + r^b \equiv 2 (\operatorname{mod}(4))`.
 
-This is the sign argument behind the triviality of the finite cocycle of the Weil representation
-of a unitary group at a place `w` fixed by conjugation, where `X` is a finite module over the
-completed integers, `f` is multiplication by a square root of `-1`, and `r ≡ 3 (mod 4)` enters
-through `-r`.
+This is the sign argument behind the triviality of the finite cocycle of the Weil representation of
+a unitary group at a place $`w` fixed by conjugation, where $`X` is a finite module over the
+completed integers, $`f` is multiplication by a square root of $`-1`, and
+$`r \equiv 3 (\operatorname{mod}(4))` enters through $`-r`.
 
 ## Main results
 
-* `TauCeti.isIntegral_sum_erase_div_four`: `(∑_{x ≠ 0} F x) / 4` is an algebraic integer.
-* `TauCeti.eq_one_of_apply_apply_eq_neg`: if `∑ F` is real, `F 0 = 1`, `r ≡ 1 (mod 4)`,
-  `‖c‖ = 1` and `c * r ^ a = (∑ F) * r ^ b`, then `c = 1`.
+* {forward}`TauCeti.isIntegral_sum_erase_div_four`: $`(\sum_{x \ne 0} F x) / 4` is an algebraic
+  integer.
+* {forward}`TauCeti.eq_one_of_apply_apply_eq_neg`: if $`\sum F` is real, $`F(0) = 1`,
+  $`r \equiv 1 (\operatorname{mod}(4))`, $`\|c\| = 1` and $`c \cdot r^a = (\sum F) \cdot r^b`, then
+  $`c = 1`.
 
 ## Attribution
 
 Ported from leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0) at commit `bc0e48a9c6`,
-file `src/Lib/Weil/Construction/FiniteMultiplier.lean` (declarations
-`New.isIntegral_sum_erase_div_four` and `New.eq_one_of_apply_apply_eq_neg`); that repository
-descends from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC).
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0) at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], file
+[src/Lib/Weil/Construction/FiniteMultiplier.lean][FiniteMultiplier] (declarations the original of
+{forward}`TauCeti.isIntegral_sum_erase_div_four` and the original of
+{forward}`TauCeti.eq_one_of_apply_apply_eq_neg`); that repository descends from grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FiniteMultiplier]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/FiniteMultiplier.lean
 -/
 
 public section
@@ -54,9 +63,9 @@ namespace TauCeti
 
 variable {X : Type*} [AddCommGroup X] [Fintype X]
 
-/-- Let `X` be a finite abelian group without `2`-torsion and `f : X → X` with `f (f x) = -x`. If
-`F : X → ℂ` is invariant under `f` and takes algebraic integer values, then
-`(∑_{x ≠ 0} F x) / 4` is an algebraic integer. -/
+/-- Let {lean}`X` be a finite abelian group without $`2`-torsion and $`f : X \to X` with
+$`f(f(x)) = -x`. If $`F : X \to \mathbb{C}` is invariant under {lean}`f` and takes algebraic integer
+values, then $`(\sum_{x \ne 0} F x) / 4` is an algebraic integer. -/
 theorem isIntegral_sum_erase_div_four [DecidableEq X] (h_tors : ∀ x : X, -x = x → x = 0)
     {f : X → X} (h_sq : ∀ x : X, f (f x) = -x) {F : X → ℂ} (h_inv : ∀ x : X, F (f x) = F x)
     (h_int : ∀ x : X, IsIntegral ℤ (F x)) :
@@ -88,9 +97,10 @@ theorem isIntegral_sum_erase_div_four [DecidableEq X] (h_tors : ∀ x : X, -x = 
     simp [← sum_div, sum_congr rfl h_const, h_card]
   simpa only [fibre, fibre_sum] using h_int y
 
-/-- Let `X` be a finite abelian group without `2`-torsion and `f : X → X` with `f (f x) = -x`. Let
-`F : X → ℂ` be invariant under `f`, with algebraic integer values, `F 0 = 1` and real sum `∑ F`, and
-let `r ≡ 1 (mod 4)`. If `‖c‖ = 1` and `c * r ^ a = (∑ F) * r ^ b`, then `c = 1`. -/
+/-- Let {lean}`X` be a finite abelian group without $`2`-torsion and $`f : X \to X` with
+$`f(f(x)) = -x`. Let $`F : X \to \mathbb{C}` be invariant under {lean}`f`, with algebraic integer
+values, {lean}`F 0 = 1` and real sum $`\sum F`, and let $`r \equiv 1 (\operatorname{mod}(4))`. If
+$`\|c\| = 1` and $`c \cdot r^a = (\sum F) \cdot r^b`, then $`c = 1`. -/
 theorem eq_one_of_apply_apply_eq_neg (h_tors : ∀ x : X, -x = x → x = 0) {f : X → X}
     (h_sq : ∀ x : X, f (f x) = -x) {F : X → ℂ} (h_inv : ∀ x : X, F (f x) = F x)
     (h_int : ∀ x : X, IsIntegral ℤ (F x)) (h_zero : F 0 = 1)

@@ -18,50 +18,54 @@ import TauCeti.NumberTheory.LFunctions.Continued.Dirichlet
 import TauCeti.NumberTheory.LFunctions.Continued.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.FunctionalEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rademacher's convexity bound for `ζ` and Dirichlet `L`-functions
+# Rademacher's convexity bound for $`\zeta` and Dirichlet $`L`-functions
 
-For `0 < η ≤ 1/2` and `s = σ + it` in the strip `-η ≤ σ ≤ 1 + η`, Rademacher's explicit
-convexity bounds read
-$$|L(s, \chi)| \le \Bigl(\frac{q\,|1 + s|}{2\pi}\Bigr)^{(1 + \eta - \sigma)/2} \zeta(1 + \eta)$$
-for a primitive Dirichlet character `χ` of conductor `q > 1`, and
-$$|\zeta(s)| \le 3 \Bigl|\frac{1 + s}{1 - s}\Bigr|
-  \Bigl(\frac{|1 + s|}{2\pi}\Bigr)^{(1 + \eta - \sigma)/2} \zeta(1 + \eta)$$
-for `s ≠ 1`. Unlike the convexity bounds with an unspecified constant, every constant is
-explicit; these are the pointwise bounds for `ζ` and `L(s, χ)` inside the critical strip that the
-explicit zero counts and zero-free regions start from. The bound for `ζ` is attained at `η = 1/2`
-and `s = -1/2`, where both sides are `ζ(3/2)/(4π)`.
+For $`0 < \eta \le 1/2` and $`s = \sigma + it` in the strip $`-\eta \le \sigma \le 1 + \eta`,
+Rademacher's explicit convexity bounds read
+$$`|L(s, \chi)| \le \Bigl(\frac{q\,|1 + s|}{2\pi}\Bigr)^{(1 + \eta - \sigma)/2} \zeta(1 + \eta)`
+for a primitive Dirichlet character $`\chi` of conductor $`q > 1`, and
+$$`|\zeta(s)| \le 3 \Bigl|\frac{1 + s}{1 - s}\Bigr| \Bigl(\frac{|1 + s|}{2\pi}\Bigr)^{(1 + \eta - \sigma)/2} \zeta(1 + \eta)`
+for $`s \ne 1`. Unlike the convexity bounds with an unspecified constant, every constant is
+explicit; these are the pointwise bounds for $`\zeta` and $`L(s, \chi)` inside the critical strip
+that the explicit zero counts and zero-free regions start from. The bound for $`\zeta` is attained
+at $`\eta = 1/2` and $`s = -1/2`, where both sides are $`\zeta(3/2)/(4\pi)`.
 
-Both are proved in the same way. On the right edge `σ = 1 + η` the Dirichlet series is dominated
-termwise by that of `ζ` (`DirichletCharacter.norm_LFunction_le_riemannZeta_re`). On the left edge
-`σ = -η` the functional equation reflects `s` to `1 - s`, which lies on the right edge, and the
-gamma quotient it introduces is at most `(|1 + s|/(2π))^(1/2 + η)` by Rademacher's gamma
-quotient bound `TauCeti.norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le` (for `L(s, χ)`, in the form
-`DirichletCharacter.norm_gammaFactor_inv_one_sub_div_gammaFactor_le`). The explicit
+Both are proved in the same way. On the right edge $`\sigma = 1 + \eta` the Dirichlet series is
+dominated termwise by that of $`\zeta`
+({name}`DirichletCharacter.norm_LFunction_le_riemannZeta_re`). On the left edge $`\sigma = -\eta`
+the functional equation reflects $`s` to $`1 - s`, which lies on the right edge, and the gamma
+quotient it introduces is at most $`(|1 + s|/(2\pi))^{1/2 + \eta}` by Rademacher's gamma quotient
+bound {name}`TauCeti.norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le` (for $`L(s, \chi)`, in the form
+{name}`DirichletCharacter.norm_gammaFactor_inv_one_sub_div_gammaFactor_le`). The explicit
 Phragmén–Lindelöf principle with products of powers on the edges,
-`TauCeti.PhragmenLindelof.norm_le_prod_rpow_interp`, then interpolates the exponent linearly
-across the strip (`TauCeti.norm_le_rademacher_of_edges`, stated for a conductor `Q` and a degree
-`n`, the form in which an `L`-function of degree `n` and conductor `Q` meets it). For `ζ` the
-interpolation is applied to `((s - 1)/(s + 1)) ζ(s)`, which removes the pole at `1`; the factor
-`(s - 1)/(s + 1)` has modulus at most `1` on the right edge and at most `(1 + η)/(1 - η) ≤ 3` on
-the left edge, which is where the constant `3` comes from.
+{name}`TauCeti.PhragmenLindelof.norm_le_prod_rpow_interp`, then interpolates the exponent linearly
+across the strip ({forward}`TauCeti.norm_le_rademacher_of_edges`, stated for a conductor $`Q` and a
+degree $`n`, the form in which an $`L`-function of degree $`n` and conductor $`Q` meets it). For
+$`\zeta` the interpolation is applied to $`((s - 1)/(s + 1)) \zeta(s)`, which removes the pole at
+$`1`; the factor $`(s - 1)/(s + 1)` has modulus at most $`1` on the right edge and at most
+$`(1 + \eta)/(1 - \eta) \le 3` on the left edge, which is where the constant $`3` comes from.
 
 ## Main results
 
-* `TauCeti.norm_le_rademacher_of_edges`: the interpolation step, for a function of finite-order
-  growth on the strip with Rademacher's edge bounds.
-* `DirichletCharacter.IsPrimitive.norm_LFunction_le_rademacher`: Rademacher's bound for `L(s, χ)`.
-* `TauCeti.norm_riemannZeta_le_rademacher`: Rademacher's bound for `ζ(s)`.
+* {forward}`TauCeti.norm_le_rademacher_of_edges`: the interpolation step, for a function of
+  finite-order growth on the strip with Rademacher's edge bounds.
+* {forward}`DirichletCharacter.IsPrimitive.norm_LFunction_le_rademacher`: Rademacher's bound for
+  $`L(s, \chi)`.
+* {forward}`TauCeti.norm_riemannZeta_le_rademacher`: Rademacher's bound for $`\zeta(s)`.
 
 ## References
 
-* H. Rademacher, *On the Phragmén–Lindelöf theorem and some applications*, Math. Z. 72
+* H. Rademacher, _On the Phragmén–Lindelöf theorem and some applications_, Math. Z. 72
   (1959), 192–204, doi:10.1007/BF01162949, Theorems 3 and 4.
 * M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer, *Counting zeros of Dirichlet
   L-functions*, Math. Comp. 90 (2021), doi:10.1090/mcom/3599, arXiv:2005.02989, Lemma 5.6 (the
-  statement for `L(s, χ)`).
-* A. Fiori, *A Note on the Phragmen-Lindelof Theorem*, 2025, arXiv:2502.13282, Theorem 1 (the
+  statement for $`L(s, \chi)`).
+* A. Fiori, _A Note on the Phragmen-Lindelof Theorem_, 2025, arXiv:2502.13282, Theorem 1 (the
   interpolation principle).
 -/
 
@@ -72,14 +76,15 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The real part of `ζ(1 + η)` is at most its norm: the termwise comparison with `ζ` on the right
-edge bounds by `Re ζ(1 + η)`, and Rademacher's bounds are stated with `‖ζ(1 + η)‖`. -/
+/-- The real part of $`\zeta(1 + \eta)` is at most its norm: the termwise comparison with $`\zeta`
+on the right edge bounds by $`\operatorname{Re} \zeta(1 + \eta)`, and Rademacher's bounds are stated
+with $`\|\zeta(1 + \eta)\|`. -/
 private theorem riemannZeta_re_le_norm_one_add (η : ℝ) :
     (riemannZeta ((1 + η : ℝ) : ℂ)).re ≤ ‖riemannZeta (1 + η)‖ := by
   push_cast
   exact re_le_norm _
 
-/-- For `η > 0`, `ζ(1 + η) ≠ 0`. -/
+/-- For $`\eta > 0`, $`\zeta(1 + \eta) \ne 0`. -/
 private theorem norm_riemannZeta_one_add_pos {η : ℝ} (hη : 0 < η) : 0 < ‖riemannZeta (1 + η)‖ :=
   norm_pos_iff.2 (riemannZeta_ne_zero_of_one_lt_re (by
     rw [add_re, one_re, ofReal_re]
@@ -87,11 +92,12 @@ private theorem norm_riemannZeta_one_add_pos {η : ℝ} (hη : 0 < η) : 0 < ‖
 
 /-! ### The interpolation step -/
 
-/-- The factors of Rademacher's interpolation: the constants `B` and `Q`, and `(1 + z)/(2π)`. -/
+/-- The factors of Rademacher's interpolation: the constants {lean}`B` and {lean}`Q`, and
+$`(1 + z)/(2\pi)`. -/
 private noncomputable def rademacherFactor (B Q : ℝ) : Fin 3 → ℂ → ℂ :=
   ![fun _ ↦ (B : ℂ), fun _ ↦ (Q : ℂ), fun z ↦ (1 + z) / (2 * π)]
 
-/-- The exponents of Rademacher's factors: `1`, `e` and `n e`. -/
+/-- The exponents of Rademacher's factors: $`1`, {lean}`e` and {lean}`n * e`. -/
 private noncomputable def rademacherExponent (n : ℕ) (e : ℝ) : Fin 3 → ℝ :=
   ![1, e, n * e]
 
@@ -108,7 +114,7 @@ private theorem norm_rademacherFactor_two (B Q : ℝ) (z : ℂ) :
   simp only [rademacherFactor, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
   rw [norm_div, norm_mul, Complex.norm_two, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
 
-/-- The product of the factors raised to the exponents is `B (Q (‖1 + z‖/(2π)) ^ n) ^ e`. -/
+/-- The product of the factors raised to the exponents is $`B (Q (\|1 + z\|/(2\pi))^n)^e`. -/
 private theorem prod_norm_rademacherFactor_rpow {B Q : ℝ} (hB : 0 < B) (hQ : 0 < Q) (n : ℕ)
     (z : ℂ) (e : ℝ) : ∏ i, ‖rademacherFactor B Q i z‖ ^ rademacherExponent n e i =
       B * (Q * (‖1 + z‖ / (2 * π)) ^ n) ^ e := by
@@ -118,7 +124,7 @@ private theorem prod_norm_rademacherFactor_rpow {B Q : ℝ} (hB : 0 < B) (hQ : 0
     Matrix.head_cons, Matrix.tail_cons, Real.rpow_one]
   rw [Real.mul_rpow hQ.le (by positivity), ← Real.rpow_natCast_mul (by positivity), mul_assoc]
 
-/-- The exponents are nonnegative for `e ≥ 0`. -/
+/-- The exponents are nonnegative for $`e \ge 0`. -/
 private theorem rademacherExponent_nonneg (n : ℕ) {e : ℝ} (he : 0 ≤ e) (i : Fin 3) :
     0 ≤ rademacherExponent n e i := by
   fin_cases i
@@ -126,7 +132,7 @@ private theorem rademacherExponent_nonneg (n : ℕ) {e : ℝ} (he : 0 ≤ e) (i 
   · exact he
   · exact mul_nonneg (Nat.cast_nonneg n) he
 
-/-- The exponents increase with `e`. -/
+/-- The exponents increase with {lean}`e`. -/
 private theorem rademacherExponent_mono (n : ℕ) {e e' : ℝ} (he : e ≤ e') (i : Fin 3) :
     rademacherExponent n e i ≤ rademacherExponent n e' i := by
   fin_cases i
@@ -134,15 +140,15 @@ private theorem rademacherExponent_mono (n : ℕ) {e e' : ℝ} (he : e ≤ e') (
   · exact he
   · exact mul_le_mul_of_nonneg_left he (Nat.cast_nonneg n)
 
-/-- Interpolating the exponents for `1/2 + η` on the left edge `-η` and `0` on the right edge
-`1 + η` gives the exponents for `(1 + η - σ)/2` at `σ`. -/
+/-- Interpolating the exponents for $`1/2 + \eta` on the left edge $`-\eta` and $`0` on the right
+edge $`1 + \eta` gives the exponents for $`(1 + \eta - \sigma)/2` at {lean}`σ`. -/
 private theorem rademacherExponent_interp (n : ℕ) {η : ℝ} (hη : -1 / 2 < η) (σ : ℝ) (i : Fin 3) :
     (rademacherExponent n (1 / 2 + η) i * (1 + η - σ) + rademacherExponent n 0 i * (σ - -η)) /
       (1 + η - -η) = rademacherExponent n ((1 + η - σ) / 2) i := by
   rw [div_eq_iff (by linarith)]
   fin_cases i <;> simp [rademacherExponent] <;> ring
 
-/-- Each factor is nonzero on the closed strip `-η ≤ Re z`, `η < 1`. -/
+/-- Each factor is nonzero on the closed strip $`-\eta \le \operatorname{Re} z`, $`\eta < 1`. -/
 private theorem rademacherFactor_ne_zero {B Q η : ℝ} (hB : 0 < B) (hQ : 0 < Q) (hη : η < 1)
     (i : Fin 3) {z : ℂ} (hz : -η ≤ z.re) : rademacherFactor B Q i z ≠ 0 := by
   refine norm_ne_zero_iff.1 ?_
@@ -152,7 +158,8 @@ private theorem rademacherFactor_ne_zero {B Q η : ℝ} (hB : 0 < B) (hQ : 0 < Q
   · exact (norm_rademacherFactor_two B Q z).trans_ne
       (div_pos (by linarith [one_sub_le_norm_one_add hz]) (by positivity)).ne'
 
-/-- Each factor has a bounded reciprocal on the strip `-η < Re z < 1 + η`, `η < 1`. -/
+/-- Each factor has a bounded reciprocal on the strip $`-\eta < \operatorname{Re} z < 1 + \eta`,
+$`\eta < 1`. -/
 private theorem exists_norm_inv_rademacherFactor_le {B Q η : ℝ} (hB : 0 < B) (hQ : 0 < Q)
     (hη : η < 1) (i : Fin 3) :
     ∃ M : ℝ, ∀ z ∈ re ⁻¹' Ioo (-η) (1 + η), ‖(rademacherFactor B Q i z)⁻¹‖ ≤ M := by
@@ -165,7 +172,8 @@ private theorem exists_norm_inv_rademacherFactor_le {B Q η : ℝ} (hB : 0 < B) 
     exact div_le_div_of_nonneg_left (by positivity) (by linarith)
       (one_sub_le_norm_one_add hz.1.le)
 
-/-- On the strip `-η ≤ Re z ≤ 1 + η`, `η ≤ 1`, the norm of each factor increases with `Re z`. -/
+/-- On the strip $`-\eta \le \operatorname{Re} z \le 1 + \eta`, $`\eta \le 1`, the norm of each
+factor increases with $`\operatorname{Re} z`. -/
 private theorem monotoneOn_norm_rademacherFactor {B Q η : ℝ} (hη : η ≤ 1) (i : Fin 3) (t : ℝ) :
     MonotoneOn (fun σ : ℝ ↦ ‖rademacherFactor B Q i (σ + t * I)‖) (Icc (-η) (1 + η)) := by
   intro σ₁ hσ₁ σ₂ _ hσ
@@ -180,14 +188,14 @@ private theorem monotoneOn_norm_rademacherFactor {B Q η : ℝ} (hη : η ≤ 1)
     simp only [add_re, one_re, ofReal_re, mul_re, I_re, I_im, ofReal_im]
     exact abs_le_abs (by linarith) (by linarith [hσ₁.1])
 
-/-- **Rademacher's interpolation across the strip `-η ≤ Re s ≤ 1 + η`.** Let `f` be holomorphic
-on the open strip, continuous on its closure and `O(exp (D ‖z‖ ^ A))` at infinity in the strip
-(for instance, of finite order). If `‖f‖ ≤ B` on the right edge `Re z = 1 + η` and
-`‖f z‖ ≤ B (Q (‖1 + z‖/(2π)) ^ n) ^ (1/2 + η)` on the left edge `Re z = -η`, then in the whole
-strip
-`‖f s‖ ≤ B (Q (‖1 + s‖/(2π)) ^ n) ^ ((1 + η - Re s)/2)`.
-This is the shape of the edge bounds of an `L`-function of degree `n` and conductor `Q`, whose
-functional equation reflects the left edge onto the right one. -/
+/-- *Rademacher's interpolation across the strip $`-\eta \le \operatorname{Re} s \le 1 + \eta`.* Let
+{lean}`f` be holomorphic on the open strip, continuous on its closure and $`O(\exp (D \|z\|^A))` at
+infinity in the strip (for instance, of finite order). If $`\|f\| \le B` on the right edge
+$`\operatorname{Re} z = 1 + \eta` and $`\|f z\| \le B (Q (\|1 + z\|/(2\pi))^n)^{1/2 + \eta}` on the
+left edge $`\operatorname{Re} z = -\eta`, then in the whole strip
+$`\|f s\| \le B (Q (\|1 + s\|/(2\pi))^n)^{(1 + \eta - \operatorname{Re} s)/2}`. This is the shape of
+the edge bounds of an $`L`-function of degree {lean}`n` and conductor {lean}`Q`, whose functional
+equation reflects the left edge onto the right one. -/
 theorem norm_le_rademacher_of_edges {f : ℂ → ℂ} {η B Q : ℝ} {n : ℕ} (hη₀ : -1 / 2 < η)
     (hη₁ : η < 1) (hB : 0 < B) (hQ : 0 < Q) (hf : DiffContOnCl ℂ f (re ⁻¹' Ioo (-η) (1 + η)))
     (hg : ∃ A D : ℝ, f =O[cobounded ℂ ⊓ 𝓟 (re ⁻¹' Ioo (-η) (1 + η))]
@@ -233,9 +241,10 @@ open TauCeti
 
 variable {q : ℕ} [NeZero q]
 
-/-- On the left edge `Re s = -η`, `0 < η ≤ 1/2`, of Rademacher's strip, a primitive nonprincipal
-`L`-function satisfies `‖L(s, χ)‖ ≤ (q ‖1 + s‖/(2π)) ^ (1/2 + η) ζ(1 + η)`: the functional equation
-reflects `s` to `1 - s` on the right edge. -/
+/-- On the left edge $`\operatorname{Re} s = -\eta`, $`0 < \eta \le 1/2`, of Rademacher's strip, a
+primitive nonprincipal $`L`-function satisfies
+$`\|L(s, \chi)\| \le (q \|1 + s\|/(2\pi))^{1/2 + \eta} \zeta(1 + \eta)`: the functional equation
+reflects {lean}`s` to $`1 - s` on the right edge. -/
 private theorem norm_LFunction_le_of_re_eq_neg {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive)
     (hne : χ ≠ 1) {η : ℝ} (hη₀ : 0 < η) (hη₁ : η ≤ 1 / 2) {s : ℂ} (hs : s.re = -η) :
     ‖χ.LFunction s‖ ≤ ((q : ℝ) * ‖1 + s‖ / (2 * π)) ^ (1 / 2 + η) * ‖riemannZeta (1 + η)‖ := by
@@ -259,9 +268,10 @@ private theorem norm_LFunction_le_of_re_eq_neg {χ : DirichletCharacter ℂ q} (
         exact hL.trans (riemannZeta_re_le_norm_one_add η)
     _ = _ := by ring
 
-/-- **Rademacher's convexity bound for Dirichlet `L`-functions.** For a primitive Dirichlet
-character `χ` of conductor `q > 1`, `0 < η ≤ 1/2` and `-η ≤ Re s ≤ 1 + η`,
-`‖L(s, χ)‖ ≤ (q ‖1 + s‖/(2π)) ^ ((1 + η - Re s)/2) ζ(1 + η)`. -/
+/-- *Rademacher's convexity bound for Dirichlet $`L`-functions.* For a primitive Dirichlet character
+{lean}`χ` of conductor $`q > 1`, $`0 < \eta \le 1/2` and
+$`-\eta \le \operatorname{Re} s \le 1 + \eta`,
+$`\|L(s, \chi)\| \le (q \|1 + s\|/(2\pi))^{(1 + \eta - \operatorname{Re} s)/2} \zeta(1 + \eta)`. -/
 theorem IsPrimitive.norm_LFunction_le_rademacher {χ : DirichletCharacter ℂ q}
     (hχ : χ.IsPrimitive) (hq : 1 < q) {η : ℝ} (hη₀ : 0 < η) (hη₁ : η ≤ 1 / 2) {s : ℂ}
     (hσ₀ : -η ≤ s.re) (hσ₁ : s.re ≤ 1 + η) :
@@ -291,9 +301,9 @@ open LFunctions Polynomial
 
 /-! ### The Riemann zeta function -/
 
-/-- On the left edge `Re s = -η`, `0 < η ≤ 1/2`, of Rademacher's strip,
-`‖ζ(s)‖ ≤ (‖1 + s‖/(2π)) ^ (1/2 + η) ζ(1 + η)`: the functional equation reflects `s` to `1 - s`
-on the right edge. -/
+/-- On the left edge $`\operatorname{Re} s = -\eta`, $`0 < \eta \le 1/2`, of Rademacher's strip,
+$`\|\zeta(s)\| \le (\|1 + s\|/(2\pi))^{1/2 + \eta} \zeta(1 + \eta)`: the functional equation
+reflects {lean}`s` to $`1 - s` on the right edge. -/
 private theorem norm_riemannZeta_le_of_re_eq_neg {η : ℝ} (hη₀ : 0 < η) (hη₁ : η ≤ 1 / 2) {s : ℂ}
     (hs : s.re = -η) :
     ‖riemannZeta s‖ ≤ (‖1 + s‖ / (2 * π)) ^ (1 / 2 + η) * ‖riemannZeta (1 + η)‖ := by
@@ -309,8 +319,8 @@ private theorem norm_riemannZeta_le_of_re_eq_neg {η : ℝ} (hη₀ : 0 < η) (h
   gcongr
   exact hζ.trans (riemannZeta_re_le_norm_one_add η)
 
-/-- `((z - 1)/(z + 1)) ζ(z)`, continued across the pole of `ζ` at `1`: the function to which
-Rademacher's interpolation is applied for `ζ`. -/
+/-- $`((z - 1)/(z + 1)) \zeta(z)`, continued across the pole of $`\zeta` at $`1`: the function to
+which Rademacher's interpolation is applied for $`\zeta`. -/
 private noncomputable def zetaRatio (z : ℂ) : ℂ :=
   riemannZetaData.poleClearedContinuedL (X - C 1) z / (1 + z)
 
@@ -330,7 +340,8 @@ private theorem diffContOnCl_zetaRatio {η : ℝ} (hη : η < 1) :
       (norm_pos_iff.1 ((by linarith : (0 : ℝ) < 1 - η).trans_le
         (one_sub_le_norm_one_add hz')))).differentiableWithinAt
 
-/-- Dividing the entire function `(z - 1) ζ(z)` of order one by `1 + z` keeps the order finite. -/
+/-- Dividing the entire function $`(z - 1) \zeta(z)` of order one by $`1 + z` keeps the order
+finite. -/
 private theorem isFiniteOrder_zetaRatio : IsFiniteOrder zetaRatio :=
   riemannZetaData_orderLE_poleClearedContinuedL.isFiniteOrder.of_isBigO
     (Asymptotics.IsBigO.of_bound 1 (by
@@ -342,7 +353,8 @@ private theorem isFiniteOrder_zetaRatio : IsFiniteOrder zetaRatio :=
       rw [zetaRatio, norm_div, one_mul]
       exact div_le_self (norm_nonneg _) h1))
 
-/-- On the right edge `Re z = 1 + η`, `‖z - 1‖ ≤ ‖1 + z‖`, so `‖zetaRatio z‖ ≤ ζ(1 + η)`. -/
+/-- On the right edge $`\operatorname{Re} z = 1 + \eta`, $`\|z - 1\| \le \|1 + z\|`, so
+$`\|\operatorname{zetaRatio}(z)\| \le \zeta(1 + \eta)`. -/
 private theorem norm_zetaRatio_le_of_re_eq_one_add {η : ℝ} (hη : 0 < η) {z : ℂ}
     (hz : z.re = 1 + η) : ‖zetaRatio z‖ ≤ ‖riemannZeta (1 + η)‖ := by
   have hz1 : z ≠ 1 := fun h ↦ by rw [h, one_re] at hz; linarith
@@ -358,8 +370,10 @@ private theorem norm_zetaRatio_le_of_re_eq_one_add {η : ℝ} (hη : 0 < η) {z 
         rw [hz]
         exact riemannZeta_re_le_norm_one_add η
 
-/-- On the left edge `Re z = -η`, `0 < η ≤ 1/2`, `‖z - 1‖ ≤ 3 ‖1 + z‖`, so
-`‖zetaRatio z‖ ≤ 3 (‖1 + z‖/(2π)) ^ (1/2 + η) ζ(1 + η)`. -/
+/-- On the left edge $`\operatorname{Re} z = -\eta`, $`0 < \eta \le 1/2`,
+$`\|z - 1\| \le 3 \|1 + z\|`, so
+$`\|\operatorname{zetaRatio}(z)\| \le 3 \left(\|1 + z\|/(2\pi)\right)^{1/2 + \eta} \zeta(1 + \eta)`.
+-/
 private theorem norm_zetaRatio_le_of_re_eq_neg {η : ℝ} (hη₀ : 0 < η) (hη₁ : η ≤ 1 / 2) {z : ℂ}
     (hz : z.re = -η) :
     ‖zetaRatio z‖ ≤ 3 * (‖1 + z‖ / (2 * π)) ^ (1 / 2 + η) * ‖riemannZeta (1 + η)‖ := by
@@ -376,10 +390,10 @@ private theorem norm_zetaRatio_le_of_re_eq_neg {η : ℝ} (hη₀ : 0 < η) (hη
   · exact (div_le_iff₀ h1z).2 (by linarith)
   · exact norm_riemannZeta_le_of_re_eq_neg hη₀ hη₁ hz
 
-/-- **Rademacher's convexity bound for the Riemann zeta function.** For `0 < η ≤ 1/2` and
-`s ≠ 1` with `-η ≤ Re s ≤ 1 + η`,
-`‖ζ(s)‖ ≤ 3 ‖(1 + s)/(1 - s)‖ (‖1 + s‖/(2π)) ^ ((1 + η - Re s)/2) ζ(1 + η)`.
-At `η = 1/2` and `s = -1/2` both sides are `ζ(3/2)/(4π)`, so the constant `3` cannot be
+/-- *Rademacher's convexity bound for the Riemann zeta function.* For $`0 < \eta \le 1/2` and
+$`s \ne 1` with $`-\eta \le \operatorname{Re} s \le 1 + \eta`,
+$`\|\zeta(s)\| \le 3 \|(1 + s)/(1 - s)\| (\|1 + s\|/(2\pi))^{(1 + \eta - \operatorname{Re} s)/2} \zeta(1 + \eta)`.
+At $`\eta = 1/2` and $`s = -1/2` both sides are $`\zeta(3/2)/(4\pi)`, so the constant $`3` cannot be
 lowered. -/
 theorem norm_riemannZeta_le_rademacher {η : ℝ} (hη₀ : 0 < η) (hη₁ : η ≤ 1 / 2) {s : ℂ}
     (hσ₀ : -η ≤ s.re) (hσ₁ : s.re ≤ 1 + η) (hs : s ≠ 1) :

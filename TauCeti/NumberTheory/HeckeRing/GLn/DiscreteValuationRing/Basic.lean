@@ -10,26 +10,32 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.NumberTheory.HeckeRing.GLn.FractionRing
 
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal conjugates of integral points over a discrete valuation ring
 
-Let `R` be a discrete valuation ring with uniformizer `ϖ`, `K` an `R`-algebra in which `ϖ` maps to
-the unit `π`, and `ι` a finite index type. For a predicate `p` on `ι` let `d` be `π` at the indices
-satisfying `p` and `1` at the others. Conjugation `γ ↦ diag(d)⁻¹ γ diag(d)` divides the entries
-`γ_{ab}` with `p a` and `¬ p b` by `π`, multiplies those with `¬ p a` and `p b` by `π` and fixes the
-others. So it sends an element `γ` of `GL_ι(R)` back into `GL_ι(R)` when the entries of the first
-kind lie in the maximal ideal (`HeckeRing.GLn.diagGL_inv_mul_map_mul_mem_integralGL`). The
-minuscule double cosets (`TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Minuscule`) and
-the stabiliser of a line
-(`TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.LineParahoric.Basic`) use this
-integrality step.
+Let $`R` be a discrete valuation ring with uniformizer $`\varpi`, $`K` an $`R`-algebra in which
+$`\varpi` maps to the unit $`\pi`, and $`\iota` a finite index type. For a predicate $`p` on
+$`\iota` let $`d` be $`\pi` at the indices satisfying $`p` and $`1` at the others. Conjugation
+$`\gamma \mapsto \operatorname{diag}(d)^{-1} \gamma \operatorname{diag}(d)` divides the entries
+$`\gamma_{ab}` with $`p(a)` and $`\neg p b` by $`\pi`, multiplies those with $`\neg p a` and $`p(b)`
+by $`\pi` and fixes the others. So it sends an element $`\gamma` of $`\operatorname{GL}_{\iota}(R)`
+back into $`\operatorname{GL}_{\iota}(R)` when the entries of the first kind lie in the maximal
+ideal ({forward}`HeckeRing.GLn.diagGL_inv_mul_map_mul_mem_integralGL`). The minuscule double cosets
+({module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Minuscule`) and the
+stabiliser of a line
+({module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.LineParahoric.Basic`)
+use this integrality step.
 
 ## Main results
 
-* `HeckeRing.GLn.diagGL_inv_mul_map_mul_mem_integralGL`: for `d` equal to `π` on a set of indices
-  and to `1` off it, `diag(d)⁻¹ γ diag(d)` is integral when the entries `γ_{ab}` with `a` in the
-  set and `b` outside it lie in the maximal ideal.
+* {forward}`HeckeRing.GLn.diagGL_inv_mul_map_mul_mem_integralGL`: for $`d` equal to $`\pi` on a set
+  of indices and to $`1` off it, $`\operatorname{diag}(d)^{-1} \gamma \operatorname{diag}(d)` is
+  integral when the entries $`\gamma_{ab}` with $`a` in the set and $`b` outside it lie in the
+  maximal ideal.
 -/
 
 public section
@@ -41,10 +47,12 @@ namespace HeckeRing.GLn
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] {ϖ : R} {π : Kˣ}
 
-/-- **Integral conjugates by a diagonal matrix.** Let `d` be `π` at the indices satisfying `p` and
-`1` at the others. Conjugation `γ ↦ diag(d)⁻¹ γ diag(d)` divides the entries `γ_{ab}` with `p a`
-and `¬ p b` by `π`, multiplies those with `¬ p a` and `p b` by `π` and fixes the others, so for
-`γ ∈ GL_ι(R)` whose entries of the first kind lie in the maximal ideal it lands in `GL_ι(R)`. -/
+/-- *Integral conjugates by a diagonal matrix.* Let $`d` be {lean}`π` at the indices satisfying
+{lean}`p` and $`1` at the others. Conjugation
+$`\gamma \mapsto \operatorname{diag}(d)^{-1} \gamma \operatorname{diag}(d)` divides the entries
+$`\gamma_{ab}` with $`p(a)` and $`\neg p b` by {lean}`π`, multiplies those with $`\neg p a` and
+$`p(b)` by {lean}`π` and fixes the others, so for $`\gamma \in \operatorname{GL}_{\iota}(R)` whose
+entries of the first kind lie in the maximal ideal it lands in $`\operatorname{GL}_{\iota}(R)`. -/
 theorem diagGL_inv_mul_map_mul_mem_integralGL {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (p : ι → Prop) [DecidablePred p]
     {γ : GL ι R} (h : ∀ a b, p a → ¬ p b → (γ : Matrix ι ι R) a b ∈ maximalIdeal R) :

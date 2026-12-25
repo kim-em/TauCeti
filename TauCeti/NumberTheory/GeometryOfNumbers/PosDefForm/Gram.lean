@@ -8,19 +8,26 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Gram
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 public import TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram forms of positive definite integral lattices
 
-The Gram matrix of an integral basis gives a positive definite real form. These Gram forms
-are exactly the integral points of the positive cone. Changing the basis by a unimodular matrix
-`U` acts on the form by `A ↦ UᵀAU`, so the orbit of the form depends only on the lattice.
-Two lattices are isometric precisely when their Gram forms belong to the same orbit.
+The Gram matrix of an integral basis gives a positive definite real form. These Gram forms are
+exactly the integral points of the positive cone. Changing the basis by a unimodular matrix $`U`
+acts on the form by $`A \mapsto U^{\mathsf{T}} A U`, so the orbit of the form depends only on the
+lattice. Two lattices are isometric precisely when their Gram forms belong to the same orbit.
 
-`IntegralLattice.gramFormClass` records this orbit without choosing a basis in its interface.
-`PosDefForm.descend` evaluates an invariant of forms on a lattice of the corresponding rank.
-The comparison uses `IntegralLattice.isPosDef_iff_posDef_map_gramMatrix` to recognize the real
-positive cone and `IntegralLattice.Isometry.ofGramMatrixEq` to recover a lattice isometry.
+{forward (full := TauCeti.IntegralLattice.gramFormClass)}`IntegralLattice.gramFormClass` records
+this orbit without choosing a basis in its interface.
+{forward (full := TauCeti.PosDefForm.descend)}`PosDefForm.descend` evaluates an invariant of forms
+on a lattice of the corresponding rank. The comparison uses
+{name (full := TauCeti.IntegralLattice.isPosDef_iff_posDef_map_gramMatrix)}`IntegralLattice.isPosDef_iff_posDef_map_gramMatrix`
+to recognize the real positive cone and
+{name (full := TauCeti.IntegralLattice.Isometry.ofGramMatrixEq)}`IntegralLattice.Isometry.ofGramMatrixEq`
+to recover a lattice isometry.
 -/
 
 public section
@@ -34,7 +41,7 @@ variable {L : IntegralLattice V} {M : IntegralLattice W}
 
 namespace IntegralLattice
 
-/-- The positive definite real form of an integral lattice in the basis `b`. -/
+/-- The positive definite real form of an integral lattice in the basis {lean}`b`. -/
 noncomputable def gramForm (hL : L.IsPosDef) (b : Basis (Fin n) ℤ L) : PosDefForm n :=
   ⟨(L.gramMatrix b).map (Int.cast : ℤ → ℝ), (L.isPosDef_iff_posDef_map_gramMatrix b).mp hL⟩
 
@@ -48,7 +55,8 @@ noncomputable def gramForm (hL : L.IsPosDef) (b : Basis (Fin n) ℤ L) : PosDefF
     (gramForm hL b).IsIntegralForm :=
   PosDefForm.isIntegralForm_iff_exists_matrix.mpr ⟨_, (coe_gramForm hL b).symm⟩
 
-/-- Pairing the coordinates of two lattice vectors gives their integral pairing cast to `ℝ`. -/
+/-- Pairing the coordinates of two lattice vectors gives their integral pairing cast to
+$`\mathbb{R}`. -/
 @[simp] theorem pairing_gramForm_repr (hL : L.IsPosDef) (b : Basis (Fin n) ℤ L) (x y : L) :
     (gramForm hL b).pairing (fun i ↦ (b.repr x i : ℝ)) (fun i ↦ (b.repr y i : ℝ)) =
       (L.integralForm x y : ℝ) := by
@@ -73,8 +81,8 @@ theorem gramForm_map (hL : L.IsPosDef) (b : Basis (Fin n) ℤ L) (e : L ≃ₗ[�
     ← Int.coe_castRingHom, ← Matrix.transpose_map, ← Matrix.map_mul,
     LinearMap.BilinForm.toMatrix_mul_basis_toMatrix]
 
-/-- The Gram form in `b'` is obtained by congruence with the matrix whose columns are the
-coordinates of `b'` in `b`. -/
+/-- The Gram form in {lean}`b'` is obtained by congruence with the matrix whose columns are the
+coordinates of {lean}`b'` in {lean}`b`. -/
 theorem gramForm_eq_actGL (hL : L.IsPosDef) (b b' : Basis (Fin n) ℤ L) :
     gramForm hL b' =
       PosDefForm.actGL (b.toGL (b.equiv b' (Equiv.refl _))) (gramForm hL b) := by
@@ -105,7 +113,7 @@ theorem nonempty_isometry_iff_exists_gramForm_eq_actGL (hL : L.IsPosDef) (hM : M
       (Int.cast_injective (α := ℝ)) ?_)⟩
     simpa only [coe_gramForm] using congrArg Subtype.val hU.symm
 
-/-- The congruence class of the Gram form of a positive definite lattice of rank `n`. -/
+/-- The congruence class of the Gram form of a positive definite lattice of rank {lean}`n`. -/
 noncomputable def gramFormClass (hL : L.IsPosDef) (hn : finrank ℤ L = n) :
     MulAction.orbitRel.Quotient (GL (Fin n) ℤ)ᵐᵒᵖ (PosDefForm n) :=
   ⟦gramForm hL (finBasisOfFinrankEq ℤ L hn)⟧
@@ -132,8 +140,8 @@ namespace PosDefForm
 
 open IntegralLattice
 
-/-- In a rational space with an `n`-element basis, the lattice Gram forms are exactly the
-integral positive definite forms of rank `n`. -/
+/-- In a rational space with an {lean}`n`-element basis, the lattice Gram forms are exactly the
+integral positive definite forms of rank {lean}`n`. -/
 theorem isIntegralForm_iff_exists_gramForm (A : PosDefForm n) (bV : Basis (Fin n) ℚ V) :
     A.IsIntegralForm ↔ ∃ (L : IntegralLattice V) (hL : L.IsPosDef)
       (b : Basis (Fin n) ℤ L), gramForm hL b = A := by
@@ -154,7 +162,7 @@ theorem isIntegralForm_iff_exists_gramForm (A : PosDefForm n) (bV : Basis (Fin n
 variable {X : Sort*} (f : PosDefForm n → X)
 variable (hf : ∀ (U : GL (Fin n) ℤ) (A : PosDefForm n), f (actGL U A) = f A)
 
-/-- The value on a rank-`n` lattice of a function invariant under integral congruence. -/
+/-- The value on a rank-{lean}`n` lattice of a function invariant under integral congruence. -/
 noncomputable def descend (hL : L.IsPosDef) (hn : finrank ℤ L = n) : X :=
   (gramFormClass hL hn).liftOn f (by
     rintro A B ⟨U, hU⟩

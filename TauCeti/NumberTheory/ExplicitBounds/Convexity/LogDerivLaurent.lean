@@ -18,37 +18,44 @@ import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The alternating Laurent expansion of `-ζ′/ζ` at `1`
+# The alternating Laurent expansion of $`-\zeta'/\zeta` at $`1`
 
-The function `F(s) = -ζ′(s)/ζ(s) - 1/(s - 1)` is holomorphic on the disc `|s - 1| < 3`, whose
-boundary passes through the trivial zero `-2` of `ζ`. Kalmynin's lemma says that its Taylor
-coefficients at `1` alternate in sign: `F(s) = ∑ₙ (-1)ⁿ⁺¹ aₙ (s - 1)ⁿ` with every `aₙ > 0` and
-`a₀ = γ`. Explicit zero-free regions use this alternation to bound `-ζ′/ζ` on the real axis to the
-right of `1`.
+The function $`F(s) = -\zeta'(s)/\zeta(s) - 1/(s - 1)` is holomorphic on the disc $`|s - 1| < 3`,
+whose boundary passes through the trivial zero $`-2` of $`\zeta`. Kalmynin's lemma says that its
+Taylor coefficients at $`1` alternate in sign: $`F(s) = \sum_n (-1)^{n+1} a_n (s - 1)^n` with every
+$`a_n > 0` and $`a_0 = \gamma`. Explicit zero-free regions use this alternation to bound
+$`-\zeta'/\zeta` on the real axis to the right of $`1`.
 
-The proof rests on a numerical record, `TauCeti.KalmyninRecord`: the function
-`G(s) = -ζ′(s)/ζ(s) - 1/(s - 1) + 1/(s + 2)` satisfies `‖G‖ ≤ 1.396` on the boundary of the
-rectangle `[-3, 5] × [-4, 4]`, and the coefficients `aₙ` with `1 ≤ n ≤ 4` are positive. Given that
-`ζ` has no zero in the critical strip up to height `4`, `G` is holomorphic on the rectangle: the
-pole of `-ζ′/ζ` at `1` and the one at the simple zero `-2` are removed by the two rational terms.
-Concretely, `(s - 1) ζ(s) = (s + 2) W(s)` with `W(s) = ξ(s) Γℝ(s + 4)⁻¹ / (2π)²`, where `ξ` is
-`TauCeti.LFunctions.zetaEntireCompletion`, and `G = -W′/W` there. The maximum modulus principle
-bounds `G` on the disc `|s - 1| ≤ 4`, Cauchy's estimate bounds its Taylor coefficients by
-`1.396 · 4⁻ⁿ`, and the coefficients `(-1)ⁿ⁺¹ 3⁻ⁿ⁻¹` of `-1/(s + 2)` dominate them from `n = 5` on.
+The proof rests on a numerical record, {forward}`TauCeti.KalmyninRecord`: the function
+$`G(s) = -\zeta'(s)/\zeta(s) - 1/(s - 1) + 1/(s + 2)` satisfies $`\|G\| \le 1.396` on the boundary
+of the rectangle $`[-3, 5] \times [-4, 4]`, and the coefficients $`a_n` with $`1 \le n \le 4` are
+positive. Given that $`\zeta` has no zero in the critical strip up to height $`4`, $`G` is
+holomorphic on the rectangle: the pole of $`-\zeta'/\zeta` at $`1` and the one at the simple zero
+$`-2` are removed by the two rational terms. Concretely, $`(s - 1) \zeta(s) = (s + 2) W(s)` with
+$`W(s) = \xi(s) \Gamma_{\mathbb{R}}(s + 4)^{-1} / (2\pi)^2`, where $`\xi` is
+{name}`TauCeti.LFunctions.zetaEntireCompletion`, and $`G = -W'/W` there. The maximum modulus
+principle bounds $`G` on the disc $`|s - 1| \le 4`, Cauchy's estimate bounds its Taylor coefficients
+by $`1.396 \cdot 4^{-n}`, and the coefficients $`(-1)^{n+1} 3^{-n-1}` of $`-1/(s + 2)` dominate them
+from $`n = 5` on.
 
 ## Main results
 
-* `TauCeti.KalmyninRecord`: the numerical record behind Kalmynin's lemma, with its accessors
-  `TauCeti.KalmyninRecord.norm_le` and `TauCeti.KalmyninRecord.coeff_pos`;
-* `TauCeti.neg_logDeriv_riemannZeta_laurent`: given `ZetaZeroFreeUpTo 4` and the record, there
-  are reals `aₙ > 0` with `a₀ = γ` and `-ζ′(s)/ζ(s) - 1/(s - 1) = ∑ₙ (-1)ⁿ⁺¹ aₙ (s - 1)ⁿ` for
-  `0 < |s - 1| < 3`.
+* {forward}`TauCeti.KalmyninRecord`: the numerical record behind Kalmynin's lemma, with its
+  accessors {forward}`TauCeti.KalmyninRecord.norm_le` and
+  {forward}`TauCeti.KalmyninRecord.coeff_pos`;
+* {forward}`TauCeti.neg_logDeriv_riemannZeta_laurent`: given
+  {forward_lean (ns := TauCeti.KalmyninRecord)}`ZetaZeroFreeUpTo 4` and the record, there are reals
+  $`a_n > 0` with $`a_0 = \gamma` and
+  $`-\zeta'(s)/\zeta(s) - 1/(s - 1) = \sum_n (-1)^{n+1} a_n (s - 1)^n` for $`0 < |s - 1| < 3`.
 
 ## References
 
-* A. Chirre and H. A. Helfgott, *Optimal bounds for sums of non-negative arithmetic functions*,
+* A. Chirre and H. A. Helfgott, _Optimal bounds for sums of non-negative arithmetic functions_,
   arXiv:2512.15709, Lemma A.7 and its proof (the argument there attributed to A. Kalmynin).
 -/
 
@@ -59,11 +66,12 @@ open scoped ComplexConjugate Nat
 
 namespace TauCeti
 
-/-- **Kalmynin's record.** With `G(s) = -ζ′(s)/ζ(s) - 1/(s - 1) + 1/(s + 2)`, `‖G(s)‖ ≤ 1.396` on
-the boundary of the rectangle `[-3, 5] × [-4, 4]`; and every power series `∑ cₙ (s - 1)ⁿ`
-representing `-ζ′(s)/ζ(s) - 1/(s - 1)` on a punctured neighbourhood of `1` has
-`(-1)ⁿ⁺¹ Re cₙ > 0` for `1 ≤ n ≤ 4`. The first clause is an interval-arithmetic bisection, the
-second a computation of the first Taylor coefficients (Chirre and Helfgott, Lemma A.7). -/
+/-- *Kalmynin's record.* With $`G(s) = -\zeta'(s)/\zeta(s) - 1/(s - 1) + 1/(s + 2)`,
+$`\|G(s)\| \le 1.396` on the boundary of the rectangle $`[-3, 5] \times [-4, 4]`; and every power
+series $`\sum c_n (s - 1)^n` representing $`-\zeta'(s)/\zeta(s) - 1/(s - 1)` on a punctured
+neighbourhood of $`1` has $`(-1)^{n+1} \operatorname{Re} c_n > 0` for $`1 \le n \le 4`. The first
+clause is an interval-arithmetic bisection, the second a computation of the first Taylor
+coefficients (Chirre and Helfgott, Lemma A.7). -/
 def KalmyninRecord : Prop :=
   (∀ s : ℂ, -3 ≤ s.re → s.re ≤ 5 → |s.im| ≤ 4 → (s.re = -3 ∨ s.re = 5 ∨ |s.im| = 4) →
       ‖-(deriv riemannZeta s / riemannZeta s) - 1 / (s - 1) + 1 / (s + 2)‖ ≤ 1.396) ∧
@@ -82,25 +90,26 @@ theorem kalmyninRecord_def : KalmyninRecord =
       ∀ n ∈ Finset.Icc 1 4, 0 < (-1 : ℝ) ^ (n + 1) * (c n).re) :=
   (rfl)
 
-/-- Kalmynin's record bounds `-ζ′/ζ - 1/(s - 1) + 1/(s + 2)` on the boundary of the rectangle
-`[-3, 5] × [-4, 4]`. -/
+/-- Kalmynin's record bounds $`-\zeta'/\zeta - 1/(s - 1) + 1/(s + 2)` on the boundary of the
+rectangle $`[-3, 5] \times [-4, 4]`. -/
 theorem KalmyninRecord.norm_le (h : KalmyninRecord) {s : ℂ} (h₁ : -3 ≤ s.re) (h₂ : s.re ≤ 5)
     (h₃ : |s.im| ≤ 4) (hs : s.re = -3 ∨ s.re = 5 ∨ |s.im| = 4) :
     ‖-(deriv riemannZeta s / riemannZeta s) - 1 / (s - 1) + 1 / (s + 2)‖ ≤ 1.396 :=
   h.1 s h₁ h₂ h₃ hs
 
-/-- Kalmynin's record gives the signs of the coefficients of degree `1` to `4` of any power series
-representing `-ζ′/ζ - 1/(s - 1)` near `1`. -/
+/-- Kalmynin's record gives the signs of the coefficients of degree $`1` to $`4` of any power series
+representing $`-\zeta'/\zeta - 1/(s - 1)` near $`1`. -/
 theorem KalmyninRecord.coeff_pos (h : KalmyninRecord) {c : ℕ → ℂ}
     (hc : ∀ᶠ s in 𝓝[{1}ᶜ] (1 : ℂ), HasSum (fun n ↦ c n * (s - 1) ^ n)
       (-(deriv riemannZeta s / riemannZeta s) - 1 / (s - 1)))
     {n : ℕ} (hn₁ : 1 ≤ n) (hn₄ : n ≤ 4) : 0 < (-1 : ℝ) ^ (n + 1) * (c n).re :=
   h.2 c hc n (Finset.mem_Icc.2 ⟨hn₁, hn₄⟩)
 
-/-! ### Removing the pole at `1` and the trivial zero at `-2` -/
+/-! ### Removing the pole at $`1` and the trivial zero at $`-2` -/
 
-/-- The entire function `W(s) = ξ(s) Γℝ(s + 4)⁻¹ / (2π)²`, with `(s - 1) ζ(s) = (s + 2) W(s)`:
-the regularized zeta function with its trivial zero at `-2` divided out. -/
+/-- The entire function $`W(s) = \xi(s) \Gamma_{\mathbb{R}}(s + 4)^{-1} / (2\pi)^2`, with
+$`(s - 1) \zeta(s) = (s + 2) W(s)`: the regularized zeta function with its trivial zero at $`-2`
+divided out. -/
 private noncomputable def zetaQuotient (s : ℂ) : ℂ :=
   LFunctions.zetaEntireCompletion s * (Gammaℝ (s + 4))⁻¹ / (2 * Real.pi : ℂ) ^ 2
 
@@ -133,14 +142,14 @@ private theorem zetaQuotient_neg_two_ne_zero : zetaQuotient (-2) ≠ 0 := by
   have hπ : (2 * Real.pi : ℂ) ≠ 0 := mul_ne_zero two_ne_zero (ofReal_ne_zero.2 Real.pi_ne_zero)
   exact div_ne_zero (mul_ne_zero hξ (inv_ne_zero hΓ)) (pow_ne_zero 2 hπ)
 
-/-- `W(s)` is nonzero wherever `ζ(s)` is. -/
+/-- $`W(s)` is nonzero wherever $`\zeta(s)` is. -/
 private theorem zetaQuotient_ne_zero {s : ℂ} (hζ : riemannZeta s ≠ 0) :
     zetaQuotient s ≠ 0 := by
   have h := DirichletCharacter.LFunctionTrivChar₁_one_ne_zero hζ
   rw [LFunctionTrivChar₁_one_eq_mul_zetaQuotient] at h
   exact right_ne_zero_of_mul h
 
-/-- The logarithmic derivative of `(s - 1) ζ(s)` splits off the simple zero of `s + 2`. -/
+/-- The logarithmic derivative of $`(s - 1) \zeta(s)` splits off the simple zero of $`s + 2`. -/
 private theorem logDeriv_LFunctionTrivChar₁_one_eq {s : ℂ} (hs : s ≠ -2)
     (hW : zetaQuotient s ≠ 0) :
     logDeriv (DirichletCharacter.LFunctionTrivChar₁ 1) s =
@@ -151,7 +160,7 @@ private theorem logDeriv_LFunctionTrivChar₁_one_eq {s : ℂ} (hs : s ≠ -2)
   rw [hfun, logDeriv_mul s hs2 hW (by fun_prop) (differentiable_zetaQuotient s)]
   simp [logDeriv_apply]
 
-/-- Off `1`, `-2` and the zeros of `ζ`, Kalmynin's function `G` is `-W′/W`. -/
+/-- Off $`1`, $`-2` and the zeros of $`\zeta`, Kalmynin's function $`G` is $`-W'/W`. -/
 private theorem neg_logDeriv_zetaQuotient_eq {s : ℂ} (hs₁ : s ≠ 1) (hs₂ : s ≠ -2)
     (hζ : riemannZeta s ≠ 0) :
     -(deriv riemannZeta s / riemannZeta s) - 1 / (s - 1) + 1 / (s + 2) =
@@ -161,10 +170,10 @@ private theorem neg_logDeriv_zetaQuotient_eq {s : ℂ} (hs₁ : s ≠ 1) (hs₂ 
   rw [one_div, one_div]
   linear_combination -h
 
-/-! ### The zeros of `ζ` in the rectangle -/
+/-! ### The zeros of $`\zeta` in the rectangle -/
 
-/-- The only zero of `ζ` with `-3 ≤ Re s` and `|Im s| ≤ 4` is the trivial zero `-2`, given that
-the critical strip is zero-free up to height `4`. -/
+/-- The only zero of $`\zeta` with $`-3 \le \operatorname{Re} s` and $`|\operatorname{Im} s| \le 4`
+is the trivial zero $`-2`, given that the critical strip is zero-free up to height $`4`. -/
 private theorem riemannZeta_ne_zero_of_mem_rect (hZ : ZetaZeroFreeUpTo 4) {s : ℂ}
     (hre : -3 ≤ s.re) (him : |s.im| ≤ 4) (hs : s ≠ -2) : riemannZeta s ≠ 0 := by
   intro h0
@@ -177,7 +186,7 @@ private theorem riemannZeta_ne_zero_of_mem_rect (hZ : ZetaZeroFreeUpTo 4) {s : �
   · have hstrip := re_mem_Ioo_of_riemannZeta_eq_zero h0 htriv
     exact (hZ.lt_abs_im h0 hstrip.1 hstrip.2).not_ge him
 
-/-- The rectangle `[-3, 5] × [-4, 4]`. -/
+/-- The rectangle $`[-3, 5] \times [-4, 4]`. -/
 private abbrev kalmyninRect : Set ℂ := Icc (-3) 5 ×ℂ Icc (-4) 4
 
 private theorem zetaQuotient_ne_zero_of_mem_rect (hZ : ZetaZeroFreeUpTo 4) {s : ℂ}
@@ -188,7 +197,7 @@ private theorem zetaQuotient_ne_zero_of_mem_rect (hZ : ZetaZeroFreeUpTo 4) {s : 
   exact zetaQuotient_ne_zero
     (riemannZeta_ne_zero_of_mem_rect hZ hs.1.1 (abs_le.2 hs.2) hs₂)
 
-/-- Kalmynin's function `G = -W′/W`, holomorphic wherever `W` does not vanish. -/
+/-- Kalmynin's function $`G = -W'/W`, holomorphic wherever $`W` does not vanish. -/
 private noncomputable def kalmyninG (z : ℂ) : ℂ := -logDeriv zetaQuotient z
 
 private theorem differentiableAt_kalmyninG (hZ : ZetaZeroFreeUpTo 4) {s : ℂ}
@@ -206,7 +215,7 @@ private theorem closedBall_one_four_subset_rect : closedBall (1 : ℂ) 4 ⊆ kal
   exact ⟨⟨by linarith [(abs_le.1 hre).1], by linarith [(abs_le.1 hre).2]⟩, abs_le.1 him⟩
 
 /-- The maximum modulus principle on the rectangle transfers the record's bound from its
-boundary to the disc `|s - 1| ≤ 4`. -/
+boundary to the disc $`|s - 1| \le 4`. -/
 private theorem norm_kalmyninG_le (hZ : ZetaZeroFreeUpTo 4) (hK : KalmyninRecord)
     {z : ℂ} (hz : z ∈ closedBall (1 : ℂ) 4) : ‖kalmyninG z‖ ≤ 1.396 := by
   have hclosed : IsClosed kalmyninRect := isClosed_Icc.reProdIm isClosed_Icc
@@ -233,9 +242,9 @@ private theorem norm_kalmyninG_le (hZ : ZetaZeroFreeUpTo 4) (hK : KalmyninRecord
     (riemannZeta_ne_zero_of_mem_rect hZ hmem.1.1 (abs_le.2 hmem.2) hw₂)]
   exact hK.norm_le hmem.1.1 hmem.1.2 (abs_le.2 hmem.2) hedge.2
 
-/-! ### The Taylor coefficients of `-W′/W` at `1` -/
+/-! ### The Taylor coefficients of $`-W'/W` at $`1` -/
 
-/-- The Taylor coefficients of `-W′/W` at `1` are real, since `W` commutes with conjugation. -/
+/-- The Taylor coefficients of $`-W'/W` at $`1` are real, since $`W` commutes with conjugation. -/
 private theorem im_iteratedDeriv_kalmyninG (n : ℕ) :
     (iteratedDeriv n kalmyninG 1).im = 0 := by
   have hW : conj ∘ zetaQuotient ∘ conj = zetaQuotient := by
@@ -250,7 +259,7 @@ private theorem im_iteratedDeriv_kalmyninG (n : ℕ) :
   rw [hG, Function.comp_apply, Function.comp_apply, map_one] at h
   exact conj_eq_iff_im.1 h.symm
 
-/-- Cauchy's estimate on the circle `|s - 1| = 4`. -/
+/-- Cauchy's estimate on the circle $`|s - 1| = 4`. -/
 private theorem norm_iteratedDeriv_kalmyninG_le (hZ : ZetaZeroFreeUpTo 4)
     (hK : KalmyninRecord) (n : ℕ) :
     ‖iteratedDeriv n kalmyninG 1‖ ≤ n ! * 1.396 / 4 ^ n := by
@@ -261,7 +270,8 @@ private theorem norm_iteratedDeriv_kalmyninG_le (hZ : ZetaZeroFreeUpTo 4)
   exact (differentiableAt_kalmyninG hZ
     (closedBall_one_four_subset_rect hw)).differentiableWithinAt
 
-/-- At `1`, `-W′/W` is `1/3 - γ`: the logarithmic derivative of `(s - 1) ζ(s)` at `1` is `γ`. -/
+/-- At $`1`, $`-W'/W` is $`1/3 - \gamma`: the logarithmic derivative of $`(s - 1) \zeta(s)` at $`1`
+is $`\gamma`. -/
 private theorem kalmyninG_one (hZ : ZetaZeroFreeUpTo 4) :
     kalmyninG 1 = 1 / 3 - Real.eulerMascheroniConstant := by
   have hW := zetaQuotient_ne_zero_of_mem_rect hZ (s := 1)
@@ -271,13 +281,14 @@ private theorem kalmyninG_one (hZ : ZetaZeroFreeUpTo 4) :
   rw [kalmyninG]
   linear_combination h
 
-/-- The Taylor coefficients of `-ζ′/ζ - 1/(s - 1)` at `1`: those of `-W′/W` plus those of
-`-1/(s + 2)`. -/
+/-- The Taylor coefficients of $`-\zeta'/\zeta - 1/(s - 1)` at $`1`: those of $`-W'/W` plus those of
+$`-1/(s + 2)`. -/
 private noncomputable def laurentCoeff (n : ℕ) : ℝ :=
   (iteratedDeriv n kalmyninG 1).re / n ! +
     (-1) ^ (n + 1) / 3 ^ (n + 1)
 
-/-- The geometric expansion `-1/(s + 2) = ∑ₙ (-1)ⁿ⁺¹ 3⁻ⁿ⁻¹ (s - 1)ⁿ` on `|s - 1| < 3`. -/
+/-- The geometric expansion $`-1/(s + 2) = \sum_n (-1)^{n+1} 3^{-n-1} (s - 1)^n` on $`|s - 1| < 3`.
+-/
 private theorem hasSum_neg_inv_add_two {s : ℂ} (hs : ‖s - 1‖ < 3) :
     HasSum (fun n : ℕ ↦ ((-1 : ℂ) ^ (n + 1) / 3 ^ (n + 1)) * (s - 1) ^ n)
       (-1 / (s + 2)) := by
@@ -292,7 +303,8 @@ private theorem hasSum_neg_inv_add_two {s : ℂ} (hs : ‖s - 1‖ < 3) :
   rw [show -(s - 1) / 3 = (-1) * ((s - 1) / 3) by ring, mul_pow, div_pow]
   ring
 
-/-- The Taylor series of `-ζ′/ζ - 1/(s - 1)` at `1` converges to it on `0 < |s - 1| < 3`. -/
+/-- The Taylor series of $`-\zeta'/\zeta - 1/(s - 1)` at $`1` converges to it on $`0 < |s - 1| < 3`.
+-/
 private theorem hasSum_laurentCoeff (hZ : ZetaZeroFreeUpTo 4) {s : ℂ} (hs₁ : s ≠ 1)
     (hs : ‖s - 1‖ < 3) :
     HasSum (fun n : ℕ ↦ (laurentCoeff n : ℂ) * (s - 1) ^ n)
@@ -320,7 +332,7 @@ private theorem hasSum_laurentCoeff (hZ : ZetaZeroFreeUpTo 4) {s : ℂ} (hs₁ :
     ofReal_natCast, ofReal_ofNat, hre, smul_eq_mul]
   ring
 
-/-- `1.396 · 4⁻ⁿ < 3⁻ⁿ⁻¹` for `n ≥ 5`, since `(4/3)⁵ > 3 · 1.396`. -/
+/-- $`1.396 \cdot 4^{-n} < 3^{-n-1}` for $`n \ge 5`, since $`(4/3)^5 > 3 \cdot 1.396`. -/
 private theorem lt_inv_three_pow (n : ℕ) (hn : 5 ≤ n) :
     (1.396 : ℝ) / 4 ^ n < 1 / 3 ^ (n + 1) := by
   rw [div_lt_div_iff₀ (by positivity) (by positivity), one_mul]
@@ -330,7 +342,7 @@ private theorem lt_inv_three_pow (n : ℕ) (hn : 5 ≤ n) :
     rw [pow_succ 3, pow_succ 4]
     nlinarith [pow_pos (by norm_num : (0 : ℝ) < 4) n]
 
-/-- The alternating coefficients `aₙ = (-1)ⁿ⁺¹ cₙ` are positive from `n = 5` on, by Cauchy's
+/-- The alternating coefficients $`a_n = (-1)^{n+1} c_n` are positive from $`n = 5` on, by Cauchy's
 estimate. -/
 private theorem laurentCoeff_pos_of_five_le (hZ : ZetaZeroFreeUpTo 4) (hK : KalmyninRecord)
     {n : ℕ} (hn : 5 ≤ n) : 0 < (-1 : ℝ) ^ (n + 1) * laurentCoeff n := by
@@ -355,11 +367,12 @@ private theorem laurentCoeff_pos_of_five_le (hZ : ZetaZeroFreeUpTo 4) (hK : Kalm
 
 /-! ### Kalmynin's lemma -/
 
-/-- **Kalmynin's lemma: the alternating Laurent expansion of `-ζ′/ζ` at `1`.** If `ζ` has no zero
-in the critical strip up to height `4` (a consequence of the record `ZetaZeroFreeUpTo 14`), then
-Kalmynin's record gives reals `aₙ > 0` with `a₀ = γ` such that
-`-ζ′(s)/ζ(s) - 1/(s - 1) = ∑ₙ (-1)ⁿ⁺¹ aₙ (s - 1)ⁿ` for `0 < |s - 1| < 3`. The radius `3` is the
-distance from `1` to the trivial zero `-2` (Chirre and Helfgott, Lemma A.7). -/
+/-- *Kalmynin's lemma: the alternating Laurent expansion of $`-\zeta'/\zeta` at $`1`.* If $`\zeta`
+has no zero in the critical strip up to height $`4` (a consequence of the record
+{lean}`ZetaZeroFreeUpTo 14`), then Kalmynin's record gives reals $`a_n > 0` with $`a_0 = \gamma`
+such that $`-\zeta'(s)/\zeta(s) - 1/(s - 1) = \sum_n (-1)^{n+1} a_n (s - 1)^n` for
+$`0 < |s - 1| < 3`. The radius $`3` is the distance from $`1` to the trivial zero $`-2` (Chirre and
+Helfgott, Lemma A.7). -/
 theorem neg_logDeriv_riemannZeta_laurent (hZ : ZetaZeroFreeUpTo 4) (hK : KalmyninRecord) :
     ∃ a : ℕ → ℝ, (∀ n, 0 < a n) ∧ a 0 = Real.eulerMascheroniConstant ∧
       ∀ s : ℂ, s ≠ 1 → ‖s - 1‖ < 3 →

@@ -18,20 +18,24 @@ set_option doc.verso true
 /-!
 # The alternating dual lattice and the metric covolume
 
-Let `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` be the diagonal Hermitian form on $`\mathbb{C}^{\iota}` with real
-coefficients $`h`. Its imaginary part $`\langle z, w\rangle = \operatorname{Im} H(z, w)` is a real
-alternating form, nondegenerate exactly when every $`h_i` is nonzero. For a full lattice
-$`\Lambda \subseteq \mathbb{C}^{\iota}` this file develops the two pieces of data in which the
-functional equation of the Eisenstein–Kronecker series `K^ν(z, w, s; Λ)` is stated:
+Let $`H(z, w) = \sum_i h_i z_i \overline{w_i}` be the diagonal Hermitian form on
+$`\mathbb{C}^{\iota}` with real coefficients $`h`. Its imaginary part
+$`\langle z, w\rangle = \operatorname{Im} H(z, w)` is a real alternating form, nondegenerate exactly
+when every $`h_i` is nonzero. For a full lattice $`\Lambda \subseteq \mathbb{C}^{\iota}` this file
+develops the two pieces of data in which the functional equation of the Eisenstein–Kronecker series
+$`K^{\nu}(z, w, s; \Lambda)` is stated:
 
-* the _alternating dual_ `Λ* = {l | ⟨l, m⟩ ∈ ℤ for every m ∈ Λ}`, the lattice by whose vectors
-  translating $`w` leaves $`K^{\nu}` unchanged
+* the _alternating dual_
+  $`\Lambda^* = \{ l \mid \langle l, m\rangle \in \mathbb{Z} \text{ for every } m \in \Lambda \}`,
+  the lattice by whose vectors translating $`w` leaves $`K^{\nu}` unchanged
   ({name}`TauCeti.EisensteinKronecker.kroneckerSeries_add_right`), and which replaces $`\Lambda` on
   the other side of the functional equation;
-* the _metric covolume_ `vol_H Λ = (∏ᵢ hᵢ) covol(Λ)`, where `covol` is the covolume for Lebesgue
-  measure on $`\mathbb{C}^{\iota}`. For positive $`h` it is the covolume for the volume of the
-  Euclidean metric $`\operatorname{Re} H`, since $`z \mapsto (\sqrt{h}_i z_i)` has real determinant
-  `∏ᵢ hᵢ`; it is the denominator of the residue of $`K^0` at $`s = d`.
+* the _metric covolume_
+  $`\operatorname{vol}_H \Lambda = \left(\prod_i h_i\right) \operatorname{covol}(\Lambda)`, where
+  $`\operatorname{covol}` is the covolume for Lebesgue measure on $`\mathbb{C}^{\iota}`. For
+  positive $`h` it is the covolume for the volume of the Euclidean metric $`\operatorname{Re} H`,
+  since $`z \mapsto (\sqrt{h}_i z_i)` has real determinant $`\prod_i h_i`; it is the denominator of
+  the residue of $`K^0` at $`s = d`.
 
 For nonzero coefficients $`\Lambda^*` is again a full lattice, $`\Lambda\cdot\cdot = \Lambda`, and
 $`\operatorname{vol}_H \Lambda^* = (\operatorname{vol}_H \Lambda)^{-1}`. The last identity holds for
@@ -40,11 +44,12 @@ equation an involution.
 
 ## Main definitions
 
-* `TauCeti.EisensteinKronecker.alternatingForm h`: the real bilinear form $`\operatorname{Im} H`.
-* `TauCeti.EisensteinKronecker.alternatingDual h Λ`: the dual lattice $`\Lambda^*` of $`\Lambda` for
+* {forward}`TauCeti.EisensteinKronecker.alternatingForm` applied to $`h`: the real bilinear form
   $`\operatorname{Im} H`.
-* `TauCeti.EisensteinKronecker.metricCovolume h Λ`: the metric covolume
-  $`\operatorname{vol}_H \Lambda`.
+* {forward}`TauCeti.EisensteinKronecker.alternatingDual` applied to $`h` and $`\Lambda`: the dual
+  lattice $`\Lambda^*` of $`\Lambda` for $`\operatorname{Im} H`.
+* {forward}`TauCeti.EisensteinKronecker.metricCovolume` applied to $`h` and $`\Lambda`: the
+  metric covolume $`\operatorname{vol}_H \Lambda`.
 
 ## Main results
 
@@ -76,10 +81,12 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The metric covolume -/
 
-/-- The metric covolume `vol_H Λ = (∏ᵢ hᵢ) covol(Λ)` of a lattice
-$`\Lambda \subseteq \mathbb{C}^{\iota}` for the diagonal Hermitian form with coefficients {lean}`h`,
-where `covol` is the covolume for Lebesgue measure on $`\mathbb{C}^{\iota}`. For positive {lean}`h`
-it is the covolume for the volume of the metric $`\operatorname{Re} H`. -/
+/-- The metric covolume
+$`\operatorname{vol}_H \Lambda = \left(\prod_i h_i\right) \operatorname{covol}(\Lambda)` of a
+lattice $`\Lambda \subseteq \mathbb{C}^{\iota}` for the diagonal Hermitian form with coefficients
+{lean}`h`, where $`\operatorname{covol}` is the covolume for Lebesgue measure on
+$`\mathbb{C}^{\iota}`. For positive {lean}`h` it is the covolume for the volume of the metric
+$`\operatorname{Re} H`. -/
 def metricCovolume (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ)) : ℝ :=
   (∏ i, h i) * ZLattice.covolume Λ
 
@@ -143,7 +150,8 @@ theorem nondegenerate_alternatingForm (hh : ∀ i, h i ≠ 0) :
   simpa [← ofReal_pow] using this
 
 /-- The Gram matrix of $`\operatorname{Im} H` in the real basis $`(e_i, i e_i)` of
-$`\mathbb{C}^{\iota}` is block diagonal, with blocks `hᵢ (0, -1; 1, 0)`. -/
+$`\mathbb{C}^{\iota}` is block diagonal, with blocks
+$`h_i \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`. -/
 theorem toMatrix_pi_basisOneI_alternatingForm :
     LinearMap.BilinForm.toMatrix (Pi.basis fun _ : ι ↦ basisOneI) (alternatingForm h) =
       Matrix.blockDiagonal' fun i ↦ !![0, -h i; h i, 0] := by
@@ -159,9 +167,10 @@ theorem toMatrix_pi_basisOneI_alternatingForm :
 /-! ### The alternating dual lattice -/
 
 variable (h) in
-/-- The alternating dual `Λ* = {l | Im H(l, m) ∈ ℤ for every m ∈ Λ}` of
-$`\Lambda \subseteq \mathbb{C}^{\iota}`. It is Mathlib's {name}`LinearMap.BilinForm.dualSubmodule`
-of $`\operatorname{Im} H`. -/
+/-- The alternating dual
+$`\Lambda^* = \{ l \mid \operatorname{Im} H(l, m) \in \mathbb{Z} \text{ for every } m \in \Lambda \}`
+of $`\Lambda \subseteq \mathbb{C}^{\iota}`. It is Mathlib's
+{name}`LinearMap.BilinForm.dualSubmodule` of $`\operatorname{Im} H`. -/
 def alternatingDual (Λ : Submodule ℤ (ι → ℂ)) : Submodule ℤ (ι → ℂ) :=
   (alternatingForm h).dualSubmodule Λ
 

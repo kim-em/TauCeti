@@ -8,30 +8,38 @@ module
 public import TauCeti.NumberTheory.ExponentialSum.Interval
 import Mathlib.Data.Rat.Floor
 import TauCeti.Algebra.Order.Floor.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The near-integer count
 
-The distance from a real number `x` to the nearest integer, `‖x‖ = |x - round x|`, is
-`TauCeti.distInt x`, the norm of `x` in `UnitAddCircle` (`TauCeti.distInt_eq_norm`). For a real
-phase `f : ℝ → ℝ` and real `a`, `N` and `δ`, the *near-integer count*
+The distance from a real number $`x` to the nearest integer, {forward_lean}`‖x‖ = |x - round x|`, is
+{forward_lean}`TauCeti.distInt x`, the norm of $`x` in {name}`UnitAddCircle`
+({name}`TauCeti.distInt_eq_norm`). For a real phase $`f : \mathbb{R} \to \mathbb{R}` and real $`a`,
+$`N` and $`\delta`, the _near-integer count_
 
-  `R(f, a, N, δ) = #{n ∈ ℤ | a ≤ n ≤ a + N, ‖f(n)‖ < δ}`
+  $`R(f, a, N, \delta) = \#\{n \in \mathbb{Z} \mid a \le n \le a + N,\ \|f(n)\| < \delta\}`
 
-is `TauCeti.nearIntegerCount f a N δ`. It runs over the integers `Finset.Icc ⌈a⌉ ⌊a + N⌋` of the
-exponential sum `TauCeti.intervalExpSum f a (a + N)`. For `δ ≤ 1/2` it is the number of integer
-points `(n, m)` with `a ≤ n ≤ a + N` at vertical distance less than `δ` from the curve `y = f(x)`.
+is {forward_lean}`TauCeti.nearIntegerCount f a N δ`. It runs over the integers
+{forward_lean}`Finset.Icc ⌈(a : ℝ)⌉ ⌊(a + N : ℝ)⌋` of the exponential sum
+{forward_lean}`TauCeti.intervalExpSum f a (a + N)`. For $`\delta \le 1/2` it is the number of
+integer points $`(n, m)` with $`a \le n \le a + N` at vertical distance less than $`\delta` from the
+curve $`y = f(x)`.
 
 ## Main results
 
-* `TauCeti.nearIntegerCount_le`: `R(f, a, N, δ) ≤ N + 1` for `N ≥ -1`.
-* `TauCeti.nearIntegerCount_mono` and `TauCeti.nearIntegerCount_le_of_le_of_add_le`: `R` is
-  monotone in `δ` and in the interval.
-* `TauCeti.nearIntegerCount_add_of_forall_intCast`, `TauCeti.nearIntegerCount_add_intCast` and
-  `TauCeti.nearIntegerCount_neg`: `R` does not change when a function with integer values at the
-  integers of the interval (such as an integer `k`) is added to `f`, or when `f` is negated.
-* `TauCeti.nearIntegerCount_of_half_lt`: if `δ > 1/2`, then every integer of `[a, a + N]` is
-  counted, because `‖x‖ ≤ 1/2`.
+* {forward}`TauCeti.nearIntegerCount_le`: $`R(f, a, N, \delta) \le N + 1` for $`N \ge -1`.
+* {forward}`TauCeti.nearIntegerCount_mono` and
+  {forward}`TauCeti.nearIntegerCount_le_of_le_of_add_le`: $`R` is monotone in $`\delta` and in the
+  interval.
+* {forward}`TauCeti.nearIntegerCount_add_of_forall_intCast`,
+  {forward}`TauCeti.nearIntegerCount_add_intCast` and {forward}`TauCeti.nearIntegerCount_neg`: $`R`
+  does not change when a function with integer values at the integers of the interval (such as an
+  integer $`k`) is added to $`f`, or when $`f` is negated.
+* {forward}`TauCeti.nearIntegerCount_of_half_lt`: if $`\delta > 1/2`, then every integer of
+  $`[a, a + N]` is counted, because $`\|x\| \le 1/2`.
 -/
 
 public section
@@ -42,8 +50,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The near-integer count `R(f, a, N, δ)`: the number of integers `n` with `a ≤ n ≤ a + N` for
-which `f(n)` is nearer than `δ` to an integer, `‖f(n)‖ < δ` (`TauCeti.distInt`). -/
+/-- The near-integer count $`R(f, a, N, \delta)`: the number of integers $`n` with
+$`a \le n \le a + N` for which $`f(n)` is nearer than {lean}`δ` to an integer, $`\|f(n)\| < \delta`
+({name}`TauCeti.distInt`). -/
 def nearIntegerCount (f : ℝ → ℝ) (a N δ : ℝ) : ℕ :=
   #{n ∈ Icc ⌈a⌉ ⌊a + N⌋ | distInt (f (n : ℤ)) < δ}
 
@@ -52,8 +61,8 @@ variable {f g : ℝ → ℝ} {a N δ : ℝ}
 theorem nearIntegerCount_def (f : ℝ → ℝ) (a N δ : ℝ) :
     nearIntegerCount f a N δ = #{n ∈ Icc ⌈a⌉ ⌊a + N⌋ | distInt (f (n : ℤ)) < δ} := (rfl)
 
-/-- `R(f, a, N, δ) ≤ N + 1`, the bound by the number of integers in `[a, a + N]`, for
-`N ≥ -1`. -/
+/-- $`R(f, a, N, \delta) \le N + 1`, the bound by the number of integers in $`[a, a + N]`, for
+$`N \ge -1`. -/
 theorem nearIntegerCount_le (f : ℝ → ℝ) (a δ : ℝ) (hN : -1 ≤ N) :
     (nearIntegerCount f a N δ : ℝ) ≤ N + 1 :=
   calc (nearIntegerCount f a N δ : ℝ) ≤ #(Icc ⌈a⌉ ⌊a + N⌋) := by
@@ -62,7 +71,7 @@ theorem nearIntegerCount_le (f : ℝ → ℝ) (a δ : ℝ) (hN : -1 ≤ N) :
     _ ≤ a + N - a + 1 := card_Icc_ceil_floor_le (by linarith)
     _ = N + 1 := by ring
 
-/-- `R(f, a, N, δ)` is monotone in `δ`. -/
+/-- $`R(f, a, N, \delta)` is monotone in $`\delta`. -/
 theorem nearIntegerCount_mono (f : ℝ → ℝ) (a N : ℝ) : Monotone (nearIntegerCount f a N) := by
   intro δ δ' h
   simp only [nearIntegerCount_def]
@@ -70,14 +79,14 @@ theorem nearIntegerCount_mono (f : ℝ → ℝ) (a N : ℝ) : Monotone (nearInte
     rw [mem_filter] at hn ⊢
     exact ⟨hn.1, hn.2.trans_le h⟩
 
-/-- `R` is monotone in the interval: if `a ≤ a'` and `a' + N' ≤ a + N`, then
-`R(f, a', N', δ) ≤ R(f, a, N, δ)`. -/
+/-- $`R` is monotone in the interval: if $`a \le a'` and $`a' + N' \le a + N`, then
+$`R(f, a', N', \delta) \le R(f, a, N, \delta)`. -/
 theorem nearIntegerCount_le_of_le_of_add_le (f : ℝ → ℝ) {a' N' : ℝ} (δ : ℝ) (ha : a ≤ a')
     (hN : a' + N' ≤ a + N) : nearIntegerCount f a' N' δ ≤ nearIntegerCount f a N δ :=
   card_le_card (filter_subset_filter _ (Icc_subset_Icc (Int.ceil_mono ha) (Int.floor_mono hN)))
 
-/-- Adding to `f` a function `g` with integer values at the integers of `[a, a + N]` does not
-change `R(f, a, N, δ)`. -/
+/-- Adding to {lean}`f` a function {lean}`g` with integer values at the integers of $`[a, a + N]`
+does not change $`R(f, a, N, \delta)`. -/
 theorem nearIntegerCount_add_of_forall_intCast
     (hg : ∀ n : ℤ, (n : ℝ) ∈ Set.Icc a (a + N) → ∃ m : ℤ, g n = m) (δ : ℝ) :
     nearIntegerCount (fun x ↦ f x + g x) a N δ = nearIntegerCount f a N δ := by
@@ -86,19 +95,19 @@ theorem nearIntegerCount_add_of_forall_intCast
   obtain ⟨m, hm⟩ := hg n (Int.cast_mem_Icc_iff.2 hn)
   rw [hm, distInt_add_intCast]
 
-/-- `R(f + k, a, N, δ) = R(f, a, N, δ)` for an integer `k`. -/
+/-- $`R(f + k, a, N, \delta) = R(f, a, N, \delta)` for an integer {lean}`k`. -/
 @[simp]
 theorem nearIntegerCount_add_intCast (f : ℝ → ℝ) (k : ℤ) (a N δ : ℝ) :
     nearIntegerCount (fun x ↦ f x + k) a N δ = nearIntegerCount f a N δ :=
   nearIntegerCount_add_of_forall_intCast (fun _ _ ↦ ⟨k, rfl⟩) δ
 
-/-- `R(-f, a, N, δ) = R(f, a, N, δ)`, since `‖-x‖ = ‖x‖`. -/
+/-- $`R(-f, a, N, \delta) = R(f, a, N, \delta)`, since $`\|-x\| = \|x\|`. -/
 @[simp]
 theorem nearIntegerCount_neg (f : ℝ → ℝ) (a N δ : ℝ) :
     nearIntegerCount (fun x ↦ -f x) a N δ = nearIntegerCount f a N δ := by
   simp only [nearIntegerCount_def, distInt_neg]
 
-/-- If `δ > 1/2`, every integer of `[a, a + N]` is counted, since `‖x‖ ≤ 1/2`. -/
+/-- If $`\delta > 1/2`, every integer of $`[a, a + N]` is counted, since $`\|x\| \le 1/2`. -/
 theorem nearIntegerCount_of_half_lt (f : ℝ → ℝ) (a N : ℝ) (hδ : 1 / 2 < δ) :
     nearIntegerCount f a N δ = (⌊a + N⌋ + 1 - ⌈a⌉).toNat := by
   rw [nearIntegerCount_def, filter_true_of_mem fun n _ ↦ (distInt_le_half _).trans_lt hδ,

@@ -12,50 +12,57 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.GroupTheory.Solvable.Basic
 import TauCeti.RepresentationTheory.SolvableImage
 import TauCeti.RepresentationTheory.SolvableImage.Absolute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois representations with nonsolvable image under solvable base change
 
-Let `ρ` be a representation of a Galois group `Gal(L/F)` whose image is not solvable, and let
-`K` be an intermediate field, normal over `F`, with `Gal(K/F)` solvable. Restricting `ρ` to the
-subgroup `Gal(L/K)` of `Gal(L/F)` fixing `K` keeps its image nonsolvable: `Gal(L/K)` is the kernel
-of the restriction map to `Gal(K/F)`, so the quotient by it embeds in a solvable group. When `ρ`
-is two-dimensional, the restriction is therefore absolutely irreducible, over any coefficient
-field (`Representation.isAbsolutelyIrreducible_of_not_isSolvable_range_asGroupHom`). Cyclotomic
-extensions are abelian, and extensions of degree at most two are normal with cyclic Galois group,
-so this applies in particular to `K = F(ζ_n)` and to `K = F(√d)` for `d ∈ F`.
+Let $`\rho` be a representation of a Galois group $`\operatorname{Gal}(L/F)` whose image is not
+solvable, and let $`K` be an intermediate field, normal over $`F`, with $`\operatorname{Gal}(K/F)`
+solvable. Restricting $`\rho` to the subgroup $`\operatorname{Gal}(L/K)` of
+$`\operatorname{Gal}(L/F)` fixing $`K` keeps its image nonsolvable: $`\operatorname{Gal}(L/K)` is
+the kernel of the restriction map to $`\operatorname{Gal}(K/F)`, so the quotient by it embeds in a
+solvable group. When $`\rho` is two-dimensional, the restriction is therefore absolutely
+irreducible, over any coefficient field
+({name}`Representation.isAbsolutelyIrreducible_of_not_isSolvable_range_asGroupHom`). Cyclotomic
+extensions are abelian, and extensions of degree at most two are normal with cyclic Galois group, so
+this applies in particular to $`K = F(\zeta_n)` and to $`K = F(\sqrt{d})` for $`d \in F`.
 
-Take for `ρ` a residual representation of `G_ℚ`, so that `L` is an algebraic closure of `ℚ`, on a
-two-dimensional vector space over a finite field or an algebraic closure of `𝔽_p`, with nonsolvable
-image. Then the residual representation is absolutely irreducible, and stays absolutely
-irreducible, with nonsolvable image, on `G_K` for every solvable Galois extension `K/ℚ`, for
-instance on `G_{ℚ(ζ_{p^n})}`. For an odd prime `p` it is absolutely irreducible on `G_{ℚ(√p*)}`,
-where `p* = (-1)^((p-1)/2) p` (`TauCeti.Multiquadratic.oddPrimeDiscriminant`): take for `x` a
-square root of `p*` in `L`. Modularity lifting theorems for two-dimensional Galois
-representations that assume nonsolvable residual image use it in this form: it survives the
+Take for $`\rho` a residual representation of $`G_{\mathbb{Q}}`, so that $`L` is an algebraic
+closure of $`\mathbb{Q}`, on a two-dimensional vector space over a finite field or an algebraic
+closure of $`\mathbb{F}_p`, with nonsolvable image. Then the residual representation is absolutely
+irreducible, and stays absolutely irreducible, with nonsolvable image, on $`G_K` for every solvable
+Galois extension $`K/\mathbb{Q}`, for instance on $`G_{\mathbb{Q}(\zeta_{p^n})}`. For an odd prime
+$`p` it is absolutely irreducible on $`G_{\mathbb{Q}(\sqrt{p}^*)}`, where $`p^* = (-1)^{(p-1)/2} p`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic")}`TauCeti.Multiquadratic.oddPrimeDiscriminant`):
+take for $`x` a square root of $`p^*` in $`L`. Modularity lifting theorems for two-dimensional
+Galois representations that assume nonsolvable residual image use it in this form: it survives the
 solvable base changes of their proofs. Where a formulation instead assumes absolute irreducibility
-over `ℚ(√p*)` or over `ℚ(ζ_p)`, these results supply that condition.
+over $`\mathbb{Q}(\sqrt{p}^*)` or over $`\mathbb{Q}(\zeta_p)`, these results supply that condition.
 
-No continuity is involved: the statements hold for the abstract group `Gal(L/F)`, so they apply
-to continuous representations of profinite Galois groups as well.
+No continuity is involved: the statements hold for the abstract group $`\operatorname{Gal}(L/F)`, so
+they apply to continuous representations of profinite Galois groups as well.
 
 ## Main results
 
-* `Representation.not_isSolvable_range_asGroupHom_comp_fixingSubgroup`: restriction to
-  `Gal(L/K)` with `K/F` normal and `Gal(K/F)` solvable keeps the image nonsolvable.
-* `Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_of_not_isSolvable_range_asGroupHom`:
+* {forward}`Representation.not_isSolvable_range_asGroupHom_comp_fixingSubgroup`: restriction to
+  $`\operatorname{Gal}(L/K)` with $`K/F` normal and $`\operatorname{Gal}(K/F)` solvable keeps the
+  image nonsolvable.
+* {forward}`Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_of_not_isSolvable_range_asGroupHom`:
   a two-dimensional representation with nonsolvable image stays absolutely irreducible on such a
-  `Gal(L/K)`.
-* `Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_of_isCyclotomicExtension`: the same
-  for a cyclotomic intermediate field `K`.
-* `Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_of_finrank_le_two`: the same for an
-  intermediate field `K` of degree at most two over `F`.
-* `Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_adjoin_simple_of_sq_eq_algebraMap`:
-  the same for `F(x)` with `x² ∈ F`, such as `ℚ(√p*)`.
+  $`\operatorname{Gal}(L/K)`.
+* {forward}`Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_of_isCyclotomicExtension`:
+  the same for a cyclotomic intermediate field $`K`.
+* {forward}`Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_of_finrank_le_two`: the same
+  for an intermediate field $`K` of degree at most two over $`F`.
+* {forward}`Representation.isAbsolutelyIrreducible_comp_fixingSubgroup_adjoin_simple_of_sq_eq_algebraMap`:
+  the same for $`F(x)` with $`x^2 \in F`, such as $`\mathbb{Q}(\sqrt{p}^*)`.
 
 ## References
 
-* L. V. Dieulefait, A. M. Pacetti, *A simplified proof of Serre's conjecture*,
+* L. V. Dieulefait, A. M. Pacetti, _A simplified proof of Serre's conjecture_,
   arXiv:2108.07577v2, Theorem 1.5 and its proof, p. 4.
 -/
 
@@ -67,9 +74,9 @@ namespace Representation
 
 variable {k F L V : Type*} [Field F] [Field L] [Algebra F L] [AddCommGroup V]
 
-/-- Restricting a representation of `Gal(L/F)` with nonsolvable image to the subgroup fixing an
-intermediate field `K`, normal over `F` with solvable Galois group, keeps the image
-nonsolvable. -/
+/-- Restricting a representation of $`\operatorname{Gal}(L/F)` with nonsolvable image to the
+subgroup fixing an intermediate field {lean}`K`, normal over {lean}`F` with solvable Galois group,
+keeps the image nonsolvable. -/
 theorem not_isSolvable_range_asGroupHom_comp_fixingSubgroup [CommSemiring k] [Module k V]
     {ρ : Representation k (L ≃ₐ[F] L) V} (K : IntermediateField F L) [Normal F K]
     [Group.IsSolvable (K ≃ₐ[F] K)] (h : ¬ Group.IsSolvable ρ.asGroupHom.range) :
@@ -82,9 +89,9 @@ theorem not_isSolvable_range_asGroupHom_comp_fixingSubgroup [CommSemiring k] [Mo
     exact (QuotientGroup.quotientMulEquivOfEq hker).isSolvable_congr.mp this
   exact not_isSolvable_range_asGroupHom_comp_subtype K.fixingSubgroup h
 
-/-- A two-dimensional representation of `Gal(L/F)` with nonsolvable image stays absolutely
-irreducible on the subgroup fixing an intermediate field `K`, normal over `F` with solvable Galois
-group. -/
+/-- A two-dimensional representation of $`\operatorname{Gal}(L/F)` with nonsolvable image stays
+absolutely irreducible on the subgroup fixing an intermediate field {lean}`K`, normal over {lean}`F`
+with solvable Galois group. -/
 theorem isAbsolutelyIrreducible_comp_fixingSubgroup_of_not_isSolvable_range_asGroupHom [Field k]
     [Module k V] {ρ : Representation k (L ≃ₐ[F] L) V} (hV : finrank k V = 2)
     (K : IntermediateField F L) [Normal F K] [Group.IsSolvable (K ≃ₐ[F] K)]
@@ -93,8 +100,9 @@ theorem isAbsolutelyIrreducible_comp_fixingSubgroup_of_not_isSolvable_range_asGr
   isAbsolutelyIrreducible_of_not_isSolvable_range_asGroupHom hV
     (not_isSolvable_range_asGroupHom_comp_fixingSubgroup K h)
 
-/-- A two-dimensional representation of `Gal(L/F)` with nonsolvable image stays absolutely
-irreducible on the subgroup fixing a cyclotomic intermediate field `K`, such as `F(ζ_n)`. -/
+/-- A two-dimensional representation of $`\operatorname{Gal}(L/F)` with nonsolvable image stays
+absolutely irreducible on the subgroup fixing a cyclotomic intermediate field {lean}`K`, such as
+$`F(\zeta_n)`. -/
 theorem isAbsolutelyIrreducible_comp_fixingSubgroup_of_isCyclotomicExtension [Field k]
     [Module k V] {ρ : Representation k (L ≃ₐ[F] L) V} (hV : finrank k V = 2) (S : Set ℕ)
     (K : IntermediateField F L) [IsCyclotomicExtension S F K]
@@ -104,9 +112,9 @@ theorem isAbsolutelyIrreducible_comp_fixingSubgroup_of_isCyclotomicExtension [Fi
   have := IsCyclotomicExtension.isMulCommutative S F K
   isAbsolutelyIrreducible_comp_fixingSubgroup_of_not_isSolvable_range_asGroupHom hV K h
 
-/-- A two-dimensional representation of `Gal(L/F)` with nonsolvable image stays absolutely
-irreducible on the subgroup fixing a finite intermediate field `K` of degree at most two over
-`F`. -/
+/-- A two-dimensional representation of $`\operatorname{Gal}(L/F)` with nonsolvable image stays
+absolutely irreducible on the subgroup fixing a finite intermediate field {lean}`K` of degree at
+most two over {lean}`F`. -/
 theorem isAbsolutelyIrreducible_comp_fixingSubgroup_of_finrank_le_two [Field k] [Module k V]
     {ρ : Representation k (L ≃ₐ[F] L) V} (hV : finrank k V = 2) (K : IntermediateField F L)
     [FiniteDimensional F K] (hK : finrank F K ≤ 2) (h : ¬ Group.IsSolvable ρ.asGroupHom.range) :
@@ -121,11 +129,11 @@ theorem isAbsolutelyIrreducible_comp_fixingSubgroup_of_finrank_le_two [Field k] 
     have : Algebra.IsQuadraticExtension F K := ⟨hK⟩
     exact isAbsolutelyIrreducible_comp_fixingSubgroup_of_not_isSolvable_range_asGroupHom hV K h
 
-/-- A two-dimensional representation of `Gal(L/F)` with nonsolvable image stays absolutely
-irreducible on the subgroup fixing `F(x)`, for any square root `x` in `L` of an element of `F`.
-For `F = ℚ` and `x² = p*`, where `p* = (-1)^((p-1)/2) p` for an odd prime `p`, this is absolute
-irreducibility over `ℚ(√p*)`, a condition in modularity lifting theorems at `p` that are
-formulated with it. -/
+/-- A two-dimensional representation of $`\operatorname{Gal}(L/F)` with nonsolvable image stays
+absolutely irreducible on the subgroup fixing $`F(x)`, for any square root {lean}`x` in {lean}`L` of
+an element of {lean}`F`. For $`F = \mathbb{Q}` and $`x^2 = p^*`, where $`p^* = (-1)^{(p-1)/2} p` for
+an odd prime $`p`, this is absolute irreducibility over $`\mathbb{Q}(\sqrt{p}^*)`, a condition in
+modularity lifting theorems at $`p` that are formulated with it. -/
 theorem isAbsolutelyIrreducible_comp_fixingSubgroup_adjoin_simple_of_sq_eq_algebraMap [Field k]
     [Module k V] {ρ : Representation k (L ≃ₐ[F] L) V} (hV : finrank k V = 2) {d : F} {x : L}
     (hx : x ^ 2 = algebraMap F L d) (h : ¬ Group.IsSolvable ρ.asGroupHom.range) :

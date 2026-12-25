@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Algebra.Algebra.Defs
 public import TauCeti.NumberTheory.HeckeRing.Associativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings over a commutative ring of coefficients are algebras
 
-Over a commutative semiring `R` of coefficients the convolution product of Hecke coset modules is
-`R`-bilinear: scalars pass through the left factor (`HeckeCosetModule.smul_mul`) and, by
-commutativity of `R`, through the right one (`HeckeCosetModule.mul_smul_right`). So the Hecke ring
-`𝕋 Δ H R` is an `R`-algebra, whose structure map sends `a` to `a` times the identity double coset
-(`HeckeCosetModule.algebraMap_eq_single`). This is the structure in which Hecke rings are compared
-with other algebras over `R`, such as the endomorphism algebras of permutation modules.
+Over a commutative semiring $`R` of coefficients the convolution product of Hecke coset modules is
+$`R`-bilinear: scalars pass through the left factor ({name}`HeckeCosetModule.smul_mul`) and, by
+commutativity of $`R`, through the right one ({forward}`HeckeCosetModule.mul_smul_right`). So the
+Hecke ring $`\mathbb{T} \Delta H R` is an $`R`-algebra, whose structure map sends $`a` to $`a` times
+the identity double coset ({forward}`HeckeCosetModule.algebraMap_eq_single`). This is the structure
+in which Hecke rings are compared with other algebras over $`R`, such as the endomorphism algebras
+of permutation modules.
 
 ## Main results
 
-* `HeckeCosetModule.mul_smul_right`: the convolution product is homogeneous in its right factor.
-* `HeckeCosetModule.instAlgebraHeckeRing`: the `R`-algebra structure of `𝕋 Δ H R`.
-* `HeckeCosetModule.algebraMap_eq_single`: its structure map.
+* {forward}`HeckeCosetModule.mul_smul_right`: the convolution product is homogeneous in its right
+  factor.
+* {forward}`HeckeCosetModule.instAlgebraHeckeRing`: the $`R`-algebra structure of
+  $`\mathbb{T} \Delta H R`.
+* {forward}`HeckeCosetModule.algebraMap_eq_single`: its structure map.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.1.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.1.
 -/
 
 public section
@@ -49,7 +55,7 @@ lemma mul_smul_right [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃] (
   refine Eq.trans ?_ Finsupp.smul_sum.symm
   exact Finsupp.sum_congr fun D₂ _ ↦ by rw [mul_smul, smul_comm _ a]
 
-/-- The Hecke ring over a commutative semiring `R` is an `R`-algebra. -/
+/-- The Hecke ring over a commutative semiring {lean}`R` is an {lean}`R`-algebra. -/
 noncomputable instance instAlgebraHeckeRing {H : Subgroup G} [IsHeckeTriple Δ H H] :
     Algebra R (𝕋 Δ H R) :=
   Algebra.ofModule (fun a f g ↦ smul_mul R a f g) (fun a f g ↦ mul_smul_right a f g)

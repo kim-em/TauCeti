@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.FrobeniusRiesz.AdmissiblePair
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
 import TauCeti.NumberTheory.DirichletCharacter.Primitive
 
+set_option doc.verso true
+
 /-!
 # Split ramification on a cyclic host
 
@@ -19,9 +21,13 @@ a split prime of the quadratic subfield contributes no Frobenius elements off th
 kernel. This supplies the local hypotheses for the prime-power decomposition of the restricted
 Riesz sum.
 
-The split-inertia conditions are those in Levent Alpöge's `Deduction.CH.HostFactsS` in
-`Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean` of the
-[published formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+The split-inertia conditions are those in Levent Alpöge's host-facts structure
+Deduction.CH.HostFactsS in
+[Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean][SplitInertia] of the
+[published
+formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+
+[SplitInertia]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean
 -/
 
 public section
@@ -34,19 +40,19 @@ open Multiquadratic
 
 variable {B : ℝ} {a q d : ℕ}
 
-/-- The discriminant `-d` of the quadratic subfield specified by an admissible pair is
+/-- The discriminant $`-d` of the quadratic subfield specified by an admissible pair is
 fundamental. -/
 theorem isFundamentalDiscr_neg (h : IsAdmissibleAuxiliaryPair B a q d) :
     Int.IsFundamentalDiscr (-(d : ℤ)) :=
   isFundamentalDiscr_neg_of_prime_of_mod_four_eq_three h.d_prime
     (by have := h.d_mod_eight; omega)
 
-/-- The cyclotomic split-ramification conditions for an admissible pair. Away from `d`, every
-prime factor of the ambient level is `2`, the first auxiliary prime `q`, or a prime at most `B`.
-The pullback of `χ` is the quadratic character of discriminant `-d`. The kernel inclusion holds
-when the quotient is cut out by this character and characters of level prime to `d`. Then the
-inertia at `d` has exactly two elements, and at every other ramified prime both inertia and the
-first Frobenius coset lie in the quadratic kernel. -/
+/-- The cyclotomic split-ramification conditions for an admissible pair. Away from {lean}`d`, every
+prime factor of the ambient level is $`2`, the first auxiliary prime {lean}`q`, or a prime at most
+{lean}`B`. The pullback of {lean}`χ` is the quadratic character of discriminant $`-d`. The kernel
+inclusion holds when the quotient is cut out by this character and characters of level prime to
+{lean}`d`. Then the inertia at {lean}`d` has exactly two elements, and at every other ramified prime
+both inertia and the first Frobenius coset lie in the quadratic kernel. -/
 theorem cyclotomic_split_ramification (h : IsAdmissibleAuxiliaryPair B a q d)
     {N : ℕ} [NeZero N] {G : Type*} [Group G]
     (f : (ZMod N)ˣ →* G) (χ : G →* ℤˣ)

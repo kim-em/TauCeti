@@ -12,61 +12,66 @@ public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import TauCeti.Analysis.SpecialFunctions.Log.OneAddInv
 public import TauCeti.Topology.Algebra.Order.Group
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit bounds for the harmonic remainder
 
-For a real number `X`, the *harmonic remainder* is
-`R₁(X) = Σ_{1 ≤ n ≤ X} 1/n - log X - γ`, where `γ` is the Euler–Mascheroni constant. The sum
-runs over the natural numbers in `[1, ⌊X⌋]`, so it is empty for `X < 1`. This file proves the
-explicit bounds for `R₁` used throughout explicit multiplicative number theory, whenever a
-harmonic sum `Σ_{m ≤ t} 1/m` with a real cutoff `t` has to be replaced by `log t + γ` with an
-error stated numerically.
+For a real number $`X`, the _harmonic remainder_ is
+$`R_1(X) = \Sigma_{1 \le n \le X} 1/n - \log X - \gamma`, where $`\gamma` is the Euler–Mascheroni
+constant. The sum runs over the natural numbers in $`[1, \lfloor X\rfloor]`, so it is empty for
+$`X < 1`. This file proves the explicit bounds for $`R_1` used throughout explicit multiplicative
+number theory, whenever a harmonic sum $`\Sigma_{m \le t} 1/m` with a real cutoff $`t` has to be
+replaced by $`\log t + \gamma` with an error stated numerically.
 
-At the integers, `R₁(n) = harmonic n - log n - γ` lies between `1 / (2n + 2/5)` and `1 / (2n)`
-for every `n ≥ 1`. Both bounds come from telescoping: `R₁(n) - R₁(n + 1) = log (1 + 1/n) - 1/(n+1)`
-is compared with the corresponding differences of the two bounds by the series for
-`log (1 + 1/n)`, and `R₁(n) → 0`. On each interval `[N, N + 1)`, `R₁(X) = R₁(N) - log (X / N)`
-decreases from `R₁(N)` towards `R₁(N + 1) - 1/(N + 1)`, so the bounds at the integers control
-`X R₁(X)` for real `X ≥ 1`: it lies in `[-6/11, 1/2]`. The constant `6/11` is
-`1 - 2 · 1 / (2 · 2 + 2/5)`, where `1 / (2 · 2 + 2/5) = 5/22` is the lower integer bound at
-`N + 1 = 2`, so that `(N + 1) R₁(N + 1) ≥ 5/11`. For `0 < X < 1`
-the remainder is `-log X - γ` and is bounded by elementary inequalities for the logarithm.
+At the integers, $`R_1(n) = \operatorname{harmonic}(n) - \log n - \gamma` lies between
+$`1 / (2n + 2/5)` and $`1 / (2n)` for every $`n \ge 1`. Both bounds come from telescoping:
+$`R_1(n) - R_1(n + 1) = \log (1 + 1/n) - 1/(n+1)` is compared with the corresponding differences of
+the two bounds by the series for $`\log (1 + 1/n)`, and $`R_1(n) \to 0`. On each interval
+$`[N, N + 1)`, $`R_1(X) = R_1(N) - \log (X / N)` decreases from $`R_1(N)` towards
+$`R_1(N + 1) - 1/(N + 1)`, so the bounds at the integers control $`X R_1(X)` for real $`X \ge 1`: it
+lies in $`[-6/11, 1/2]`. The constant $`6/11` is $`1 - 2 \cdot 1 / (2 \cdot 2 + 2/5)`, where
+$`1 / (2 \cdot 2 + 2/5) = 5/22` is the lower integer bound at $`N + 1 = 2`, so that
+$`(N + 1) R_1(N + 1) \ge 5/11`. For $`0 < X < 1` the remainder is $`-\log X - \gamma` and is bounded
+by elementary inequalities for the logarithm.
 
 ## Main definitions
 
-* `TauCeti.harmonicRemainder X`: the harmonic remainder `R₁(X)`.
+* {forward_lean}`TauCeti.harmonicRemainder X`: the harmonic remainder $`R_1(X)`.
 
 ## Main results
 
-* `TauCeti.tendsto_harmonicRemainder_natCast`: `R₁(n) → 0` along the natural numbers.
-* `TauCeti.harmonic_sub_log_sub_eulerMascheroniConstant_le`: `R₁(n) ≤ 1 / (2n)`.
-* `TauCeti.harmonic_lt_log_add_eulerMascheroniConstant_add_inv`: the weaker but simpler
-  `Hₙ < log n + γ + 1 / n`.
-* `TauCeti.one_div_two_mul_add_le_harmonic_sub_log_sub_eulerMascheroniConstant`:
-  `1 / (2n + 2/5) ≤ R₁(n)` for `n ≥ 1`.
-* `TauCeti.harmonic_sub_eulerMascheroniConstant_le_log_div_two`:
-  `Hₙ - γ ≤ (1/2) log (n² + n + 1/2)`.
-* `TauCeti.eulerMascheroniConstant_gt_d5` and `TauCeti.eulerMascheroniConstant_lt_d5`:
-  `0.57721 < γ < 0.57722`.
-* `TauCeti.harmonicRemainder_le`: `R₁(X) ≤ 1 / (2X)` for every real `X > 0`.
-* `TauCeti.abs_harmonicRemainder_le`: `|R₁(X)| ≤ 6 / (11 X)` for every real `X ≥ 1`.
-* `TauCeti.abs_harmonicRemainder_le_eulerMascheroniConstant_div`: `|R₁(X)| ≤ γ / X` for every
-  real `X > 0`.
-* `TauCeti.abs_harmonicRemainder_le_rpow`: `|R₁(t)| ≤ 0.9105 t^{-1/3}` for every real `t > 0`.
-  The constant cannot be lowered below `3 e^{-1-γ/3} = 0.910471…`, the maximum of
-  `(-log t - γ) t^{1/3}` on `(0, 1)`.
+* {forward}`TauCeti.tendsto_harmonicRemainder_natCast`: $`R_1(n) \to 0` along the natural numbers.
+* {forward}`TauCeti.harmonic_sub_log_sub_eulerMascheroniConstant_le`: $`R_1(n) \le 1 / (2n)`.
+* {forward}`TauCeti.harmonic_lt_log_add_eulerMascheroniConstant_add_inv`: the weaker but simpler
+  $`H_n < \log n + \gamma + 1 / n`.
+* {forward}`TauCeti.one_div_two_mul_add_le_harmonic_sub_log_sub_eulerMascheroniConstant`:
+  $`1 / (2n + 2/5) \le R_1(n)` for $`n \ge 1`.
+* {forward}`TauCeti.harmonic_sub_eulerMascheroniConstant_le_log_div_two`:
+  $`H_n - \gamma \le (1/2) \log (n^2 + n + 1/2)`.
+* {forward}`TauCeti.eulerMascheroniConstant_gt_d5` and
+  {forward}`TauCeti.eulerMascheroniConstant_lt_d5`: $`0.57721 < \gamma < 0.57722`.
+* {forward}`TauCeti.harmonicRemainder_le`: $`R_1(X) \le 1 / (2X)` for every real $`X > 0`.
+* {forward}`TauCeti.abs_harmonicRemainder_le`: $`|R_1(X)| \le 6 / (11 X)` for every real $`X \ge 1`.
+* {forward}`TauCeti.abs_harmonicRemainder_le_eulerMascheroniConstant_div`:
+  $`|R_1(X)| \le \gamma / X` for every real $`X > 0`.
+* {forward}`TauCeti.abs_harmonicRemainder_le_rpow`: $`|R_1(t)| \le 0.9105 t^{-1/3}` for every real
+  $`t > 0`. The constant cannot be lowered below $`3 e^{-1-\gamma/3} = 0.910471\ldots`, the maximum
+  of $`(-\log t - \gamma) t^{1/3}` on $`(0, 1)`.
 
 ## References
 
 * P. Akhilesh, O. Ramaré, *Explicit averages of non-negative multiplicative functions: going
-  beyond the main term*, Colloq. Math. 147 (2017), Lemma 2.1 (the bounds `γ / X` and
-  `6 / (11 X)`).
-* O. Ramaré, *On Šnirel'man's constant*, Ann. Scuola Norm. Sup. Pisa 22 (1995), Lemma 3.3 (the
-  bound `0.9105 t^{-1/3}`).
-* C.-P. Chen, *Inequalities for the Euler–Mascheroni constant*, Appl. Math. Lett. 23 (2010)
-  (the sharp lower bound `1 / (2n + 1/(1-γ) - 2) ≤ harmonic n - log n - γ`; the lower bound
-  `1 / (2n + 2/5)` proved here is a weakening of it, since `1/(1-γ) - 2 < 2/5`).
+  beyond the main term*, Colloq. Math. 147 (2017), Lemma 2.1 (the bounds $`\gamma / X` and
+  $`6 / (11 X)`).
+* O. Ramaré, _On Šnirel'man's constant_, Ann. Scuola Norm. Sup. Pisa 22 (1995), Lemma 3.3 (the
+  bound $`0.9105 t^{-1/3}`).
+* C.-P. Chen, _Inequalities for the Euler–Mascheroni constant_, Appl. Math. Lett. 23 (2010) (the
+  sharp lower bound $`1 / (2n + 1/(1-\gamma) - 2) \le \operatorname{harmonic}(n) - \log n - \gamma`;
+  the lower bound $`1 / (2n + 2/5)` proved here is a weakening of it, since
+  $`1/(1-\gamma) - 2 < 2/5`).
 -/
 
 public section
@@ -76,16 +81,16 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The harmonic remainder `R₁(X) = Σ_{1 ≤ n ≤ X} 1/n - log X - γ` at a real number `X`. The
-harmonic sum is `harmonic ⌊X⌋₊`, which is empty for `X < 1`. -/
+/-- The harmonic remainder $`R_1(X) = \Sigma_{1 \le n \le X} 1/n - \log X - \gamma` at a real number
+{lean}`X`. The harmonic sum is {lean}`harmonic ⌊X⌋₊`, which is empty for $`X < 1`. -/
 noncomputable def harmonicRemainder (X : ℝ) : ℝ :=
   harmonic ⌊X⌋₊ - log X - eulerMascheroniConstant
 
-/-- Unfolding lemma for `harmonicRemainder`. -/
+/-- Unfolding lemma for {name}`harmonicRemainder`. -/
 theorem harmonicRemainder_def (X : ℝ) :
     harmonicRemainder X = harmonic ⌊X⌋₊ - log X - eulerMascheroniConstant := (rfl)
 
-/-- The harmonic remainder written with the sum over `Finset.Icc 1 ⌊X⌋₊`. -/
+/-- The harmonic remainder written with the sum over {lean}`Finset.Icc 1 ⌊X⌋₊`. -/
 theorem harmonicRemainder_eq_sum_Icc (X : ℝ) :
     harmonicRemainder X = ∑ n ∈ Icc 1 ⌊X⌋₊, (n : ℝ)⁻¹ - log X - eulerMascheroniConstant := by
   rw [harmonicRemainder_def]
@@ -96,7 +101,7 @@ theorem harmonicRemainder_natCast (n : ℕ) :
     harmonicRemainder n = harmonic n - log n - eulerMascheroniConstant := by
   rw [harmonicRemainder_def, Nat.floor_natCast]
 
-/-- Below `1` the harmonic sum is empty. -/
+/-- Below $`1` the harmonic sum is empty. -/
 theorem harmonicRemainder_of_lt_one {X : ℝ} (hX : X < 1) :
     harmonicRemainder X = -log X - eulerMascheroniConstant := by
   rw [harmonicRemainder_def, Nat.floor_eq_zero.mpr hX, harmonic_zero, Rat.cast_zero, zero_sub]
@@ -105,12 +110,12 @@ theorem harmonicRemainder_of_lt_one {X : ℝ} (hX : X < 1) :
 theorem harmonicRemainder_one : harmonicRemainder 1 = 1 - eulerMascheroniConstant := by
   simpa using harmonicRemainder_natCast 1
 
-/-- For `X ≥ 1`, the cast of `⌊X⌋₊` to `ℝ` is at least `1`. -/
+/-- For $`X \ge 1`, the cast of $`\lfloor X\rfloor_+` to $`\mathbb{R}` is at least $`1`. -/
 private theorem one_le_natCast_floor {X : ℝ} (hX : 1 ≤ X) : (1 : ℝ) ≤ ⌊X⌋₊ := by
   exact_mod_cast (Nat.one_le_floor_iff X).mpr hX
 
-/-- On `[N, N + 1)` with `N = ⌊X⌋₊ ≥ 1`, the harmonic remainder is its value at `N` minus
-`log (X / N)`. -/
+/-- On $`[N, N + 1)` with $`N = \lfloor X\rfloor_+ \ge 1`, the harmonic remainder is its value at
+$`N` minus $`\log (X / N)`. -/
 theorem harmonicRemainder_eq_harmonicRemainder_floor_sub_log {X : ℝ} (hX : 1 ≤ X) :
     harmonicRemainder X = harmonicRemainder ⌊X⌋₊ - log (X / ⌊X⌋₊) := by
   have hN : (0 : ℝ) < ⌊X⌋₊ := zero_lt_one.trans_le (one_le_natCast_floor hX)
@@ -136,7 +141,8 @@ private theorem harmonic_sub_log_sub_succ {n : ℕ} (hn : n ≠ 0) :
   ring
 
 /-- Upper bound for the harmonic remainder at the integers:
-`harmonic n - log n - γ ≤ 1 / (2n)`. At `n = 0` both sides read `-γ ≤ 0`. -/
+$`\operatorname{harmonic}(n) - \log n - \gamma \le 1 / (2n)`. At $`n = 0` both sides read
+$`-\gamma \le 0`. -/
 theorem harmonic_sub_log_sub_eulerMascheroniConstant_le (n : ℕ) :
     (harmonic n : ℝ) - log n - eulerMascheroniConstant ≤ 1 / (2 * n) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -156,8 +162,8 @@ theorem harmonic_sub_log_sub_eulerMascheroniConstant_le (n : ℕ) :
     rw [he]
     linarith
 
-/-- A simpler weakening of `harmonic n - log n - γ ≤ 1 / (2n)`:
-`harmonic n < log n + γ + 1 / n`. At `n = 0` it reads `0 < γ`. -/
+/-- A simpler weakening of $`\operatorname{harmonic}(n) - \log n - \gamma \le 1 / (2n)`:
+{forward_lean}`harmonic n < log n + γ + 1 / n`. At $`n = 0` it reads $`0 < \gamma`. -/
 theorem harmonic_lt_log_add_eulerMascheroniConstant_add_inv (n : ℕ) :
     (harmonic n : ℝ) < log n + eulerMascheroniConstant + (n : ℝ)⁻¹ := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -170,8 +176,8 @@ theorem harmonic_lt_log_add_eulerMascheroniConstant_add_inv (n : ℕ) :
   linarith
 
 /-- A logarithmic upper bound for the harmonic numbers:
-`Hₙ - γ ≤ (1/2) log (n² + n + 1/2)`. This form controls the maximum of the smooth remainder
-in the fractional-part version of Dirichlet's hyperbola identity. -/
+$`H_n - \gamma \le (1/2) \log (n^2 + n + 1/2)`. This form controls the maximum of the smooth
+remainder in the fractional-part version of Dirichlet's hyperbola identity. -/
 theorem harmonic_sub_eulerMascheroniConstant_le_log_div_two (n : ℕ) :
     (harmonic n : ℝ) - eulerMascheroniConstant ≤ log ((n : ℝ) ^ 2 + n + 1 / 2) / 2 := by
   let f (k : ℕ) := (harmonic k : ℝ) - log ((k : ℝ) ^ 2 + k + 1 / 2) / 2
@@ -211,7 +217,7 @@ theorem harmonic_sub_eulerMascheroniConstant_le_log_div_two (n : ℕ) :
       eulerMascheroniConstant := hmono.ge_of_tendsto hlim n
   linarith
 
-/-- The upper integer bound in the form `n R₁(n) ≤ 1/2`. -/
+/-- The upper integer bound in the form $`n R_1(n) \le 1/2`. -/
 private theorem natCast_mul_harmonicRemainder_natCast_le (n : ℕ) :
     (n : ℝ) * harmonicRemainder n ≤ 1 / 2 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -221,7 +227,7 @@ private theorem natCast_mul_harmonicRemainder_natCast_le (n : ℕ) :
   linarith
 
 /-- Lower bound for the harmonic remainder at the positive integers:
-`1 / (2n + 2/5) ≤ harmonic n - log n - γ`. -/
+$`1 / (2n + 2/5) \le \operatorname{harmonic}(n) - \log n - \gamma`. -/
 theorem one_div_two_mul_add_le_harmonic_sub_log_sub_eulerMascheroniConstant {n : ℕ} (hn : n ≠ 0) :
     1 / (2 * n + 2 / 5) ≤ (harmonic n : ℝ) - log n - eulerMascheroniConstant := by
   refine le_of_tendsto_of_sub_succ_le (f := fun n : ℕ ↦ 1 / (2 * (n : ℝ) + 2 / 5)) ?_
@@ -248,8 +254,8 @@ theorem one_div_two_mul_add_le_harmonic_sub_log_sub_eulerMascheroniConstant {n :
     rw [← he] at this
     linarith
 
-/-- A decimal lower bound for the Euler–Mascheroni constant: `0.57721 < γ`. It follows from
-`harmonic 128 - log 128 - γ ≤ 1 / 256`. -/
+/-- A decimal lower bound for the Euler–Mascheroni constant: $`0.57721 < \gamma`. It follows from
+{forward_lean}`harmonic 128 - log 128 - γ ≤ 1 / 256`. -/
 theorem eulerMascheroniConstant_gt_d5 : 0.57721 < eulerMascheroniConstant := by
   have h := harmonic_sub_log_sub_eulerMascheroniConstant_le 128
   have hlog : log ((128 : ℕ) : ℝ) = 7 * log 2 := by
@@ -266,8 +272,8 @@ theorem eulerMascheroniConstant_gt_d5 : 0.57721 < eulerMascheroniConstant := by
   norm_num at h
   linarith [log_two_lt_d9]
 
-/-- A decimal upper bound for the Euler–Mascheroni constant: `γ < 0.57722`. It follows from
-`1 / (2 · 128 + 2/5) ≤ harmonic 128 - log 128 - γ`. -/
+/-- A decimal upper bound for the Euler–Mascheroni constant: $`\gamma < 0.57722`. It follows from
+$`1 / (2 \cdot 128 + 2/5) \le \operatorname{harmonic}(128) - \log 128 - \gamma`. -/
 theorem eulerMascheroniConstant_lt_d5 : eulerMascheroniConstant < 0.57722 := by
   have h := one_div_two_mul_add_le_harmonic_sub_log_sub_eulerMascheroniConstant
     (n := 128) (by norm_num)
@@ -290,14 +296,15 @@ theorem eulerMascheroniConstant_lt_d5 : eulerMascheroniConstant < 0.57722 := by
 
 /-! ### Bounds at real arguments -/
 
-/-- For `X > 0`, `-log X ≤ 1 / (2X) + log 2 - 1`: the bound `log y ≤ y - 1` at `y = 1 / (2X)`. -/
+/-- For $`X > 0`, $`-\log X \le 1 / (2X) + \log 2 - 1`: the bound $`\log y \le y - 1` at
+$`y = 1 / (2X)`. -/
 private theorem neg_log_le {X : ℝ} (hX : 0 < X) : -log X ≤ 1 / (2 * X) + log 2 - 1 := by
   have h := log_le_sub_one_of_pos (show 0 < 1 / (2 * X) by positivity)
   rw [one_div, log_inv, log_mul two_ne_zero hX.ne'] at h
   rw [one_div]
   linarith
 
-/-- For `X ≥ 1` with `N = ⌊X⌋₊`, `X R₁(X) ≤ N R₁(N)`. -/
+/-- For $`X \ge 1` with $`N = \lfloor X\rfloor_+`, $`X R_1(X) \le N R_1(N)`. -/
 private theorem mul_harmonicRemainder_le_floor_mul {X : ℝ} (hX : 1 ≤ X) :
     X * harmonicRemainder X ≤ ⌊X⌋₊ * harmonicRemainder ⌊X⌋₊ := by
   set N := ⌊X⌋₊
@@ -319,8 +326,8 @@ private theorem mul_harmonicRemainder_le_floor_mul {X : ℝ} (hX : 1 ≤ X) :
     rwa [mul_sub, mul_one, mul_div_cancel₀ _ hX0.ne'] at this
   nlinarith
 
-/-- For `X ≥ 1` with `N = ⌊X⌋₊`, `-X R₁(X) ≤ 1 - (N + 1) R₁(N + 1)`: the infimum of `R₁` on
-`[N, N + 1)` is its left limit at `N + 1`. -/
+/-- For $`X \ge 1` with $`N = \lfloor X\rfloor_+`, $`-X R_1(X) \le 1 - (N + 1) R_1(N + 1)`: the
+infimum of $`R_1` on $`[N, N + 1)` is its left limit at $`N + 1`. -/
 private theorem neg_mul_harmonicRemainder_le {X : ℝ} (hX : 1 ≤ X) :
     -(X * harmonicRemainder X) ≤ 1 - (⌊X⌋₊ + 1) * harmonicRemainder (⌊X⌋₊ + 1 : ℕ) := by
   rw [harmonicRemainder_eq_harmonicRemainder_floor_sub_log hX]
@@ -345,8 +352,8 @@ private theorem neg_mul_harmonicRemainder_le {X : ℝ} (hX : 1 ≤ X) :
       log_le_log (by positivity) (div_le_div_of_nonneg_right hXN.le hN.le)
     exact mul_le_mul hXN.le (by linarith) h.le (by positivity)
 
-/-- The one-sided bound `R₁(X) ≤ 1 / (2X)` for every real `X > 0`. At `X = 0` both sides read
-`-γ ≤ 0`. -/
+/-- The one-sided bound $`R_1(X) \le 1 / (2X)` for every real $`X > 0`. At $`X = 0` both sides read
+$`-\gamma \le 0`. -/
 theorem harmonicRemainder_le {X : ℝ} (hX : 0 ≤ X) : harmonicRemainder X ≤ 1 / (2 * X) := by
   rcases hX.eq_or_lt with rfl | hX
   · simpa [harmonicRemainder_def] using one_half_lt_eulerMascheroniConstant.le.trans' (by norm_num)
@@ -358,7 +365,7 @@ theorem harmonicRemainder_le {X : ℝ} (hX : 0 ≤ X) : harmonicRemainder X ≤ 
     rw [le_div_iff₀ (by positivity)]
     linarith
 
-/-- The one-sided bound `-6 / (11 X) ≤ R₁(X)` for every real `X ≥ 1`. -/
+/-- The one-sided bound $`-6 / (11 X) \le R_1(X)` for every real $`X \ge 1`. -/
 theorem neg_six_div_le_harmonicRemainder {X : ℝ} (hX : 1 ≤ X) :
     -(6 / (11 * X)) ≤ harmonicRemainder X := by
   have h := neg_mul_harmonicRemainder_le hX
@@ -374,7 +381,7 @@ theorem neg_six_div_le_harmonicRemainder {X : ℝ} (hX : 1 ≤ X) :
   rw [neg_le, le_div_iff₀ (by positivity)]
   linarith
 
-/-- Akhilesh–Ramaré: `|R₁(X)| ≤ 6 / (11 X)` for every real `X ≥ 1`. -/
+/-- Akhilesh–Ramaré: $`|R_1(X)| \le 6 / (11 X)` for every real $`X \ge 1`. -/
 theorem abs_harmonicRemainder_le {X : ℝ} (hX : 1 ≤ X) :
     |harmonicRemainder X| ≤ 6 / (11 * X) := by
   have hX0 : 0 < X := by linarith
@@ -382,7 +389,7 @@ theorem abs_harmonicRemainder_le {X : ℝ} (hX : 1 ≤ X) :
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   linarith
 
-/-- Akhilesh–Ramaré: `|R₁(X)| ≤ γ / X` for every real `X > 0`. -/
+/-- Akhilesh–Ramaré: $`|R_1(X)| \le \gamma / X` for every real $`X > 0`. -/
 theorem abs_harmonicRemainder_le_eulerMascheroniConstant_div {X : ℝ} (hX : 0 < X) :
     |harmonicRemainder X| ≤ eulerMascheroniConstant / X := by
   have hγ := eulerMascheroniConstant_gt_d5
@@ -402,7 +409,8 @@ theorem abs_harmonicRemainder_le_eulerMascheroniConstant_div {X : ℝ} (hX : 0 <
     rw [div_le_div_iff₀ (by positivity) hX]
     nlinarith
 
-/-- `3 / 0.9105 ≤ exp (1 + γ / 3)`, the numerical inequality behind the constant `0.9105`. -/
+/-- $`3 / 0.9105 \le \exp (1 + \gamma / 3)`, the numerical inequality behind the constant $`0.9105`.
+-/
 private theorem three_div_le_exp : 3 / 0.9105 ≤ exp (1 + eulerMascheroniConstant / 3) := by
   have hγ := eulerMascheroniConstant_gt_d5
   set x := eulerMascheroniConstant / 3
@@ -424,8 +432,8 @@ private theorem three_div_le_exp : 3 / 0.9105 ≤ exp (1 + eulerMascheroniConsta
           (0.57721 / 3) ^ 4 / 24) := by norm_num
     _ ≤ exp 1 * exp x := mul_le_mul he.le hp (by norm_num) (exp_pos 1).le
 
-/-- Ramaré's cube-root form: `|R₁(t)| ≤ 0.9105 t^{-1/3}` for every real `t > 0`, that is,
-`Σ_{n ≤ t} 1/n = log t + γ + O*(0.9105 t^{-1/3})`. -/
+/-- Ramaré's cube-root form: $`|R_1(t)| \le 0.9105 t^{-1/3}` for every real $`t > 0`, that is,
+$`\sum_{n \le t} 1/n = \log t + \gamma + O^*(0.9105 t^{-1/3})`. -/
 theorem abs_harmonicRemainder_le_rpow {t : ℝ} (ht : 0 < t) :
     |harmonicRemainder t| ≤ 0.9105 * t ^ (-(1 / 3 : ℝ)) := by
   rcases lt_or_ge t 1 with ht1 | ht1

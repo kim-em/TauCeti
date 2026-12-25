@@ -17,25 +17,28 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Floor sums for coprime natural numbers
 
-For coprime `h` and `c`, multiplication by `h` permutes residues modulo `c`. Summing the
-remainders and their squares yields identities for the first two moments of `⌊h r / c⌋`.
-A weighted count of lattice points on either side of `c s = h r` relates the floor sums
-with `h` and `c` exchanged. These identities supply the elementary proof of Dedekind reciprocity.
+For coprime $`h` and $`c`, multiplication by $`h` permutes residues modulo $`c`. Summing the
+remainders and their squares yields identities for the first two moments of
+$`\lfloor h r / c\rfloor`. A weighted count of lattice points on either side of $`c s = h r` relates
+the floor sums with $`h` and $`c` exchanged. These identities supply the elementary proof of
+Dedekind reciprocity.
 
 ## References
 
-* H. Rademacher and E. Grosswald, *Dedekind Sums*, Chapter 2 (the lattice-point proof).
+* H. Rademacher and E. Grosswald, _Dedekind Sums_, Chapter 2 (the lattice-point proof).
 -/
 
 public section
 
 open Finset
 
-/-- For coprime `h` and `c`, the sum of `⌊h r / c⌋` over `r < c`, doubled,
-is `(h - 1) * (c - 1)` in `ℕ`. -/
+/-- For coprime {lean}`h` and {lean}`c`, the sum of $`\lfloor h r / c\rfloor` over $`r < c`,
+doubled, is $`(h - 1) \cdot (c - 1)` in $`\mathbb{N}`. -/
 theorem Nat.Coprime.sum_range_div_mul_two {h c : ℕ} (hhc : h.Coprime c) :
     (∑ r ∈ range c, h * r / c) * 2 = (h - 1) * (c - 1) := by
   rcases h.eq_zero_or_pos with rfl | hh
@@ -54,13 +57,14 @@ theorem Nat.Coprime.sum_range_div_mul_two {h c : ℕ} (hhc : h.Coprime c) :
     exact heq
   exact_mod_cast heq'
 
-/-- For coprime naturals `h` and `c`, `∑_{r < c} ⌊h r / c⌋ = (h - 1)(c - 1) / 2`. -/
+/-- For coprime naturals {lean}`h` and {lean}`c`,
+$`\sum_{r < c} \lfloor h r / c\rfloor = (h - 1)(c - 1) / 2`. -/
 theorem Nat.Coprime.sum_range_div {h c : ℕ} (hhc : h.Coprime c) :
     ∑ r ∈ range c, h * r / c = (h - 1) * (c - 1) / 2 := by
   rw [← hhc.sum_range_div_mul_two, Nat.mul_div_cancel _ (by decide)]
 
-/-- For coprime `h` and `c`, the floor sum is `(h - 1)(c - 1) / 2` in any
-division ring where `2 ≠ 0`. -/
+/-- For coprime {lean}`h` and {lean}`c`, the floor sum is $`(h - 1)(c - 1) / 2` in any
+division ring where $`2 \ne 0`. -/
 theorem Nat.Coprime.sum_range_natCast_div {K : Type*} [DivisionRing K] [NeZero (2 : K)]
     {h c : ℕ} (hhc : h.Coprime c) :
     ∑ r ∈ range c, ((h * r / c : ℕ) : K) = (h - 1) * (c - 1) / 2 := by
@@ -76,8 +80,10 @@ theorem Nat.Coprime.sum_range_natCast_div {K : Type*} [DivisionRing K] [NeZero (
   push_cast [Nat.cast_sub hh, Nat.cast_sub hc] at heq
   exact (eq_div_iff two_ne_zero).2 heq
 
-/-- For coprime `h` and `c`, the second moment of `⌊h r / c⌋` in `ℕ`:
-`6 c ∑_{r < c} ⌊h r / c⌋² + (h² - 1)(c - 1)(2c - 1) = 12 h ∑_{r < c} r ⌊h r / c⌋`. -/
+/-- For coprime {lean}`h` and {lean}`c`, the second moment of $`\lfloor h r / c\rfloor` in
+$`\mathbb{N}`:
+$`6 c \sum_{r < c} \lfloor h r / c\rfloor^2 + (h^2 - 1)(c - 1)(2c - 1) = 12 h \sum_{r < c} r \lfloor h r / c\rfloor`.
+-/
 theorem Nat.Coprime.mul_sum_range_div_sq_mul_six_add {h c : ℕ} (hhc : h.Coprime c) :
     c * (∑ r ∈ range c, (h * r / c) ^ 2) * 6 + (h ^ 2 - 1) * (c - 1) * (2 * c - 1) =
       12 * h * ∑ r ∈ range c, r * (h * r / c) := by
@@ -103,8 +109,9 @@ theorem Nat.Coprime.mul_sum_range_div_sq_mul_six_add {h c : ℕ} (hhc : h.Coprim
     linear_combination 6 * hperm - ((h : ℤ) ^ 2 - 1) * sum_range_natCast_sq_mul_six (R := ℤ) c
   exact_mod_cast heq
 
-/-- For coprime `h` and `c` in a division ring where `2 ≠ 0` and `3 ≠ 0`,
-`c ∑_{r < c} ⌊h r / c⌋² = 2h ∑_{r < c} r⌊h r / c⌋ + (1 - h²)(c - 1)(2c - 1)/6`. -/
+/-- For coprime {lean}`h` and {lean}`c` in a division ring where $`2 \ne 0` and $`3 \ne 0`,
+$`c \sum_{r < c} \lfloor h r / c\rfloor^2 = 2h \sum_{r < c} r\lfloor h r / c\rfloor + (1 - h^2)(c - 1)(2c - 1)/6`.
+-/
 theorem Nat.Coprime.mul_sum_range_natCast_div_sq {K : Type*} [DivisionRing K] [NeZero (2 : K)]
     [NeZero (3 : K)] {h c : ℕ} (hhc : h.Coprime c) :
     (c : K) * ∑ r ∈ range c, ((h * r / c : ℕ) : K) ^ 2 =
@@ -126,9 +133,9 @@ theorem Nat.Coprime.mul_sum_range_natCast_div_sq {K : Type*} [DivisionRing K] [N
   rw [sub_mul, eq_sub_of_add_eq heq]
   noncomm_ring
 
-/-- For coprime naturals `h` and `c`,
-`∑_{r < c} r (⌊h r / c⌋ + 1) + ∑_{s < h} ∑_{r ≤ ⌊c s / h⌋} r = h ∑_{r < c} r`.
-This counts the rectangle on either side of `c s = h r`, weighted by `r`. -/
+/-- For coprime naturals {lean}`h` and {lean}`c`,
+$`\sum_{r < c} r (\lfloor h r / c\rfloor + 1) + \sum_{s < h} \sum_{r \le \lfloor c s / h\rfloor} r = h \sum_{r < c} r`.
+This counts the rectangle on either side of $`c s = h r`, weighted by $`r`. -/
 theorem Nat.Coprime.sum_mul_div_add_sum_sum {h c : ℕ} (hhc : h.Coprime c) :
     ∑ r ∈ range c, r * (h * r / c + 1) + ∑ s ∈ range h, ∑ r ∈ range (c * s / h + 1), r =
       h * ∑ r ∈ range c, r := by

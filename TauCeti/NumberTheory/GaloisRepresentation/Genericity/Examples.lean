@@ -10,25 +10,31 @@ public import Mathlib.Algebra.Field.ZMod
 import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of generic Frobenius eigenvalues
 
-Concrete checks of `TauCeti.IsGenericEigenvalues`, `TauCeti.IsStronglyGenericEigenvalues` and
-their matrix and representation forms over small prime fields. They separate the two conditions
-from each other and from pairwise distinctness, and show that genericity depends on `q`.
+Concrete checks of {name}`TauCeti.IsGenericEigenvalues`,
+{name}`TauCeti.IsStronglyGenericEigenvalues` and their matrix and representation forms over small
+prime fields. They separate the two conditions from each other and from pairwise distinctness, and
+show that genericity depends on $`q`.
 
-* Over `𝔽₃` with `q = 2`, the repeated pair `(1, 1)` is generic but not strongly generic, so the
-  identity matrix and the trivial representation of rank two are generic but not strongly
-  generic.
-* Over `𝔽₃` with `q = 1`, the same pair is not generic: changing the residue cardinality changes
-  the answer.
-* Over `𝔽₅` with `q = 2`, the distinct pair `(2, 1)` is not generic, since `2 = 2 · 1`.
-* Over `𝔽₇` with `q = 2`, the pair `(1, 3)` is strongly generic: its two ratios are `5` and `3`.
-* A nontrivial element in the image of `I` makes both representation conditions fail, whatever
+* Over $`\mathbb{F}_3` with $`q = 2`, the repeated pair $`(1, 1)` is generic but not strongly
+  generic, so the identity matrix and the trivial representation of rank two are generic but not
+  strongly generic.
+* Over $`\mathbb{F}_3` with $`q = 1`, the same pair is not generic: changing the residue cardinality
+  changes the answer.
+* Over $`\mathbb{F}_5` with $`q = 2`, the distinct pair $`(2, 1)` is not generic, since
+  $`2 = 2 \cdot 1`.
+* Over $`\mathbb{F}_7` with $`q = 2`, the pair $`(1, 3)` is strongly generic: its two ratios are
+  $`5` and $`3`.
+* A nontrivial element in the image of $`I` makes both representation conditions fail, whatever
   the eigenvalues of the Frobenius element.
-* For `F = ℚ` and the trivial representation of rank two over `𝔽₃`, the prime `2` is decomposed
-  generic but `7` is not: `7 ≡ 1 (mod 3)`, so the repeated eigenvalue `1` has ratio `7` with
-  itself in `𝔽₃`. In particular this reducible representation is decomposed generic.
+* For $`F = \mathbb{Q}` and the trivial representation of rank two over $`\mathbb{F}_3`, the prime
+  $`2` is decomposed generic but $`7` is not: $`7 \equiv 1 (\operatorname{mod}(3))`, so the repeated
+  eigenvalue $`1` has ratio $`7` with itself in $`\mathbb{F}_3`. In particular this reducible
+  representation is decomposed generic.
 -/
 
 public section
@@ -40,62 +46,64 @@ open Matrix
 local instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 local instance : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
 
-/-- Over `𝔽₃` with `q = 2`, the repeated pair `(1, 1)` is generic. -/
+/-- Over $`\mathbb{F}_3` with $`q = 2`, the repeated pair $`(1, 1)` is generic. -/
 theorem isGenericEigenvalues_one_one : IsGenericEigenvalues (2 : ZMod 3) ![1, 1] := by
   rw [isGenericEigenvalues_iff]
   decide
 
-/-- Over `𝔽₃` with `q = 2`, the repeated pair `(1, 1)` is not strongly generic. -/
+/-- Over $`\mathbb{F}_3` with $`q = 2`, the repeated pair $`(1, 1)` is not strongly generic. -/
 theorem not_isStronglyGenericEigenvalues_one_one :
     ¬ IsStronglyGenericEigenvalues (2 : ZMod 3) ![1, 1] := by
   rw [isStronglyGenericEigenvalues_iff]
   decide
 
-/-- Over `𝔽₃` with `q = 1`, the repeated pair `(1, 1)` is not generic. -/
+/-- Over $`\mathbb{F}_3` with $`q = 1`, the repeated pair $`(1, 1)` is not generic. -/
 theorem not_isGenericEigenvalues_one_one_of_q_eq_one :
     ¬ IsGenericEigenvalues (1 : ZMod 3) ![1, 1] := by
   rw [isGenericEigenvalues_iff]
   decide
 
-/-- Over `𝔽₅` with `q = 2`, the distinct pair `(2, 1)` is not generic. -/
+/-- Over $`\mathbb{F}_5` with $`q = 2`, the distinct pair $`(2, 1)` is not generic. -/
 theorem not_isGenericEigenvalues_two_one : ¬ IsGenericEigenvalues (2 : ZMod 5) ![2, 1] := by
   rw [isGenericEigenvalues_iff]
   decide
 
-/-- Over `𝔽₇` with `q = 2`, the pair `(1, 3)` is strongly generic. -/
+/-- Over $`\mathbb{F}_7` with $`q = 2`, the pair $`(1, 3)` is strongly generic. -/
 theorem isStronglyGenericEigenvalues_one_three :
     IsStronglyGenericEigenvalues (2 : ZMod 7) ![1, 3] := by
   rw [isStronglyGenericEigenvalues_iff]
   decide
 
-/-- The constant pair `(1, 1)` written as a vector. -/
+/-- The constant pair $`(1, 1)` written as a vector. -/
 private theorem one_one_eq : (![1, 1] : Fin 2 → ZMod 3) = fun _ ↦ 1 := by
   ext i
   fin_cases i <;> rfl
 
-/-- Over `𝔽₃` with `q = 2`, the rank-two identity matrix is generic but not strongly generic. -/
+/-- Over $`\mathbb{F}_3` with $`q = 2`, the rank-two identity matrix is generic but not strongly
+generic. -/
 theorem isGenericAt_one_and_not_isStronglyGenericAt_one :
     (1 : Matrix (Fin 2) (Fin 2) (ZMod 3)).IsGenericAt 2 ∧
       ¬ (1 : Matrix (Fin 2) (Fin 2) (ZMod 3)).IsStronglyGenericAt 2 := by
   rw [← diagonal_one, ← one_one_eq, isGenericAt_diagonal_iff, isStronglyGenericAt_diagonal_iff]
   exact ⟨isGenericEigenvalues_one_one, not_isStronglyGenericEigenvalues_one_one⟩
 
-/-- Over `𝔽₅` with `q = 2`, the diagonal matrix `diag(2, 1)` is not generic, although its
-eigenvalues are distinct. -/
+/-- Over $`\mathbb{F}_5` with $`q = 2`, the diagonal matrix $`\operatorname{diag}(2, 1)` is not
+generic, although its eigenvalues are distinct. -/
 theorem not_isGenericAt_diagonal_two_one :
     ¬ (diagonal ![2, 1] : Matrix (Fin 2) (Fin 2) (ZMod 5)).IsGenericAt 2 := by
   rw [isGenericAt_diagonal_iff]
   exact not_isGenericEigenvalues_two_one
 
-/-- Over `𝔽₇` with `q = 2`, the diagonal matrix `diag(1, 3)` is strongly generic. -/
+/-- Over $`\mathbb{F}_7` with $`q = 2`, the diagonal matrix $`\operatorname{diag}(1, 3)` is strongly
+generic. -/
 theorem isStronglyGenericAt_diagonal_one_three :
     (diagonal ![1, 3] : Matrix (Fin 2) (Fin 2) (ZMod 7)).IsStronglyGenericAt 2 := by
   rw [isStronglyGenericAt_diagonal_iff]
   exact isStronglyGenericEigenvalues_one_three
 
-/-- The trivial representation of rank two over `𝔽₃` is generic at `q = 2` but not at `q = 1`,
-and is not strongly generic at `q = 2`, for every group `G`, subgroup `I` and element
-`frob`. -/
+/-- The trivial representation of rank two over $`\mathbb{F}_3` is generic at $`q = 2` but not at
+$`q = 1`, and is not strongly generic at $`q = 2`, for every group {lean}`G`, subgroup {lean}`I` and
+element {lean}`frob`. -/
 theorem isGenericAt_one_and_not_isGenericAt_one_one_and_not_isStronglyGenericAt_one {G : Type*}
     [Group G] (I : Subgroup G) (frob : G) :
     (1 : G →* GL (Fin 2) (ZMod 3)).IsGenericAt I frob 2 ∧
@@ -112,7 +120,7 @@ theorem isGenericAt_one_and_not_isGenericAt_one_one_and_not_isStronglyGenericAt_
     fun h ↦ not_isGenericEigenvalues_one_one_of_q_eq_one h.2,
     fun h ↦ not_isStronglyGenericEigenvalues_one_one h.2⟩
 
-/-- An element of `I` acting nontrivially makes both representation conditions fail. -/
+/-- An element of {lean}`I` acting nontrivially makes both representation conditions fail. -/
 theorem not_isGenericAt_of_mem_of_ne_one {G n K : Type*} [Group G] [Fintype n] [DecidableEq n]
     [Field K] {ρ : G →* GL n K} {I : Subgroup G} {g : G} (hg : g ∈ I) (hρg : ρ g ≠ 1)
     (frob : G) (q : K) :
@@ -124,8 +132,8 @@ section DecomposedGeneric
 open Ideal Module
 open scoped _root_.NumberField
 
-/-- For `F = ℚ`, the prime `2` is decomposed generic for the trivial representation of rank two
-over `𝔽₃`. -/
+/-- For $`F = \mathbb{Q}`, the prime $`2` is decomposed generic for the trivial representation of
+rank two over $`\mathbb{F}_3`. -/
 theorem isDecomposedGenericPrime_one_two :
     (1 : Gal(ℚ/ℚ) →* GL (Fin 2) (ZMod 3)).IsDecomposedGenericPrime 2 := by
   refine MonoidHom.isDecomposedGenericPrime_iff.mpr
@@ -135,8 +143,8 @@ theorem isDecomposedGenericPrime_one_two :
   exact_mod_cast (isGenericAt_one_and_not_isGenericAt_one_one_and_not_isStronglyGenericAt_one _
     σ).1
 
-/-- For `F = ℚ`, the prime `7` is not decomposed generic for the trivial representation of rank
-two over `𝔽₃`, although `2` is: `7 = 1` in `𝔽₃`. -/
+/-- For $`F = \mathbb{Q}`, the prime $`7` is not decomposed generic for the trivial representation
+of rank two over $`\mathbb{F}_3`, although $`2` is: $`7 = 1` in $`\mathbb{F}_3`. -/
 theorem not_isDecomposedGenericPrime_one_seven :
     ¬ (1 : Gal(ℚ/ℚ) →* GL (Fin 2) (ZMod 3)).IsDecomposedGenericPrime 7 := by
   intro h

@@ -21,73 +21,87 @@ import TauCeti.NumberTheory.GaussSum.Basic
 import TauCeti.NumberTheory.MulChar.Cyclic
 import TauCeti.RingTheory.Ideal.MaximalPow
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stickelberger's congruence for Gauss sums
 
-Let `F` be a finite field with `q = p ^ n` elements, `R` a domain and `P` a maximal ideal of `R`
-whose residue ring receives `F` through `f : F →+* R ⧸ P`. Let `ω : F → R` be a Teichmüller
-character, a multiplicative character lifting `f` (`ω x ≡ f x (mod P)`), and let
-`ψ(x) = ζ ^ Tr(x)` for an element `ζ` of `R`, `Tr` being the trace from `F` to `𝔽_p`; necessarily
-`ζ ^ p = 1`. For `0 ≤ a < q - 1` with base-`p` digits `aᵢ`, put `s = ∑ aᵢ` and `h = ∏ aᵢ!`.
-**Stickelberger's congruence** states that
+Let $`F` be a finite field with $`q = p^n` elements, $`R` a domain and $`P` a maximal ideal of $`R`
+whose residue ring receives $`F` through a ring homomorphism $`f` from $`F` to $`R / P`. Let
+$`\omega : F \to R` be a Teichmüller character, a multiplicative character lifting $`f`
+($`\omega(x) \equiv f(x, \operatorname{mod}(P))`), and let $`\psi(x) = \zeta^{\operatorname{Tr}(x)}`
+for an element $`\zeta` of $`R`, $`\operatorname{Tr}` being the trace from $`F` to $`\mathbb{F}_p`;
+necessarily $`\zeta^p = 1`. For $`0 \le a < q - 1` with base-$`p` digits $`a_i`, put $`s = \sum a_i`
+and $`h = \prod a_i!`. *Stickelberger's congruence* states that
 
-  `h · (-g(ω⁻ᵃ, ψ)) ≡ (ζ - 1) ^ s (mod P ^ (s + 1))`.
+  $`h \cdot (-g(\omega^{-a}, \psi)) \equiv (\zeta - 1)^s \pmod{P^{s + 1}}`.
 
-Since `h` is prime to `p`, the Gauss sum `g(ω⁻ᵃ, ψ)` lies in `P ^ s`, and when `ζ - 1` has
-valuation exactly `1` at `P` the Gauss sum has valuation exactly `s`. Then `ζ ≠ 1`, so `ζ` is a
-primitive `p`-th root of unity and `p` has valuation `p - 1`, so the valuation normalised by
-`v(p) = 1` gives the Gauss sum the value `s / (p - 1)`. The standard instance is the ring of
-integers of `ℚ(ζ_p, ζ_(q-1))`, a prime `P` above `p` and the Teichmüller character of its residue
-field; the statements here only use the congruence data above.
+Since $`h` is prime to $`p`, the Gauss sum $`g(\omega^{-a}, \psi)` lies in $`P^s`, and when
+$`\zeta - 1` has valuation exactly $`1` at $`P` the Gauss sum has valuation exactly $`s`. Then
+$`\zeta \ne 1`, so $`\zeta` is a primitive $`p`-th root of unity and $`p` has valuation $`p - 1`, so
+the valuation normalised by $`v(p) = 1` gives the Gauss sum the value $`s / (p - 1)`. The standard
+instance is the ring of integers of $`\mathbb{Q}(\zeta_p, \zeta_{q-1})`, a prime $`P` above $`p` and
+the Teichmüller character of its residue field; the statements here only use the congruence data
+above.
 
 The congruence determines the prime factorisation of Gauss sums, which is the input to
-Stickelberger's theorem on the annihilation of class groups and to the Gross–Koblitz formula.
-For `m ∣ q - 1` and the character `χ = ω^{-(q - 1) / m}` of order `m`, the digit sum of
-`(q - 1) / m * t` with `0 ≤ t < m` is `(p - 1) / m · ∑_{i < f} (p ^ i t mod m)`, where `q = p ^ f`
-(`Nat.sub_one_mul_sum_pow_mul_mod_eq_mul_sum_digits_div_mul`). So, normalised by `v(p) = 1`, the
-power `g(χ ^ t, ψ) ^ m` has valuation `∑_{i < f} (p ^ i t mod m)`: these are the exponents of
-Stickelberger's relation `(g(χ, ψ) ^ m) = P ^ (∑ t σ_t⁻¹)` in the `m`-th cyclotomic field.
+Stickelberger's theorem on the annihilation of class groups and to the Gross–Koblitz formula. For
+$`m \mid q - 1` and the character $`\chi = \omega^{-(q - 1) / m}` of order $`m`, the digit sum of
+$`(q - 1) / m \cdot t` with $`0 \le t < m` is $`(p - 1) / m \cdot \sum_{i < f} (p^i t \bmod m)`,
+where $`q = p^f` ({name}`Nat.sub_one_mul_sum_pow_mul_mod_eq_mul_sum_digits_div_mul`). So, normalised
+by $`v(p) = 1`, the power $`g(\chi^t, \psi)^m` has valuation $`\sum_{i < f} (p^i t \bmod m)`: these
+are the exponents of Stickelberger's relation $`(g(\chi, \psi)^m) = P^{\sum t \sigma_t^{-1}}` in the
+$`m`-th cyclotomic field.
 
-Write `s(n)` for the base-`p` digit sum of `n`. Let `R` be a Dedekind domain, `v` a height-one
-prime of `R` with ideal `P`, and `ζ ∈ R` with `ζ ^ p = 1` such that `ζ - 1` has additive valuation
-`1` at `v`. For `0 ≤ a, b < q - 1` with `q - 1 ∤ a + b`, put `c = (a + b) % (q - 1)`. Then
-`ω⁻ᵃ ω⁻ᵇ = ω⁻ᶜ` is nontrivial, and Mathlib's `jacobiSum_mul_nontrivial` gives
-`g(ω⁻ᶜ) J(ω⁻ᵃ, ω⁻ᵇ) = g(ω⁻ᵃ) g(ω⁻ᵇ)` with `ψ(x) = ζ ^ Tr(x)`. So the Jacobi sum has valuation
-`s(a) + s(b) - s(c)`, the digit-sum formula for Jacobi sums.
+Write $`s(n)` for the base-$`p` digit sum of $`n`. Let $`R` be a Dedekind domain, $`v` a height-one
+prime of $`R` with ideal $`P`, and $`\zeta \in R` with $`\zeta^p = 1` such that $`\zeta - 1` has
+additive valuation $`1` at $`v`. For $`0 \le a, b < q - 1` with $`q - 1 \nmid a + b`, put
+{forward_lean}`c = (a + b) % (q - 1)`. Then $`\omega^{-a} \omega^{-b} = \omega^{-c}` is nontrivial,
+and Mathlib's {name}`jacobiSum_mul_nontrivial` gives
+$`g(\omega^{-c}) J(\omega^{-a}, \omega^{-b}) = g(\omega^{-a}) g(\omega^{-b})` with
+$`\psi(x) = \zeta^{\operatorname{Tr}(x)}`. So the Jacobi sum has valuation $`s(a) + s(b) - s(c)`,
+the digit-sum formula for Jacobi sums.
 
 ## Main results
 
-* `TauCeti.stickelberger_congruence`: `h · (-g(ω⁻ᵃ, ψ)) ≡ (ζ - 1) ^ s (mod P ^ (s + 1))`.
-* `TauCeti.gaussSum_inv_pow_mem_pow`: `g(ω⁻ᵃ, ψ) ∈ P ^ s`.
-* `TauCeti.intValuation_gaussSum_inv_pow`: in a Dedekind domain, if `v(ζ - 1) = 1` then
-  `v(g(ω⁻ᵃ, ψ)) = s`.
-* `TauCeti.intValuation_gaussSum_inv_pow_pow_sub_one`: under the same hypotheses,
-  `(p - 1) v(g(ω⁻ᵃ, ψ)) = s v(p)`.
-* `TauCeti.intValuation_gaussSum_inv_pow_div_mul_pow`: under the same hypotheses, for `m ∣ q - 1`
-  and every `t`, `v(g(ω^{-(q - 1) / m · t}, ψ) ^ m) = (∑_{i < f} (p ^ i t mod m)) v(p)`.
-* `TauCeti.intValuation_jacobiSum_inv_pow`: in a Dedekind domain, if `ζ ^ p = 1` and
-  `v(ζ - 1) = 1`, then `v(J(ω⁻ᵃ, ω⁻ᵇ)) = s(a) + s(b) - s(c)` for `a, b < q - 1` with
-  `q - 1 ∤ a + b`.
-* `TauCeti.intValuation_jacobiSum_inv_pow_pow_sub_one`: under the same hypotheses, for
-  `a, b < q - 1` with `q - 1 ∤ a + b`, `(p - 1) v(J(ω⁻ᵃ, ω⁻ᵇ)) + s(c) v(p) = (s(a) + s(b)) v(p)`.
+* {forward}`TauCeti.stickelberger_congruence`:
+  $`h \cdot (-g(\omega^{-a}, \psi)) \equiv (\zeta - 1)^s \pmod{P^{s + 1}}`.
+* {forward}`TauCeti.gaussSum_inv_pow_mem_pow`: $`g(\omega^{-a}, \psi) \in P^s`.
+* {forward}`TauCeti.intValuation_gaussSum_inv_pow`: in a Dedekind domain, if $`v(\zeta - 1) = 1`
+  then $`v(g(\omega^{-a}, \psi)) = s`.
+* {forward}`TauCeti.intValuation_gaussSum_inv_pow_pow_sub_one`: under the same hypotheses,
+  $`(p - 1) v(g(\omega^{-a}, \psi)) = s v(p)`.
+* {forward}`TauCeti.intValuation_gaussSum_inv_pow_div_mul_pow`: under the same hypotheses, for
+  $`m \mid q - 1` and every $`t`,
+  $`v(g(\omega^{-(q - 1) / m \cdot t}, \psi)^m) = \left(\sum_{i < f} (p^i t \bmod m)\right) v(p)`.
+* {forward}`TauCeti.intValuation_jacobiSum_inv_pow`: in a Dedekind domain, if $`\zeta^p = 1` and
+  $`v(\zeta - 1) = 1`, then $`v(J(\omega^{-a}, \omega^{-b})) = s(a) + s(b) - s(c)` for
+  $`a, b < q - 1` with $`q - 1 \nmid a + b`.
+* {forward}`TauCeti.intValuation_jacobiSum_inv_pow_pow_sub_one`: under the same hypotheses, for
+  $`a, b < q - 1` with $`q - 1 \nmid a + b`,
+  $`(p - 1) v(J(\omega^{-a}, \omega^{-b})) + s(c) v(p) = (s(a) + s(b)) v(p)`.
 
 ## Implementation notes
 
-Write `T(a) = -g(ω⁻ᵃ, ψ)` and `π = ζ - 1`. The case `a = 0` is `T(0) = 1 - ∑ ψ ≡ 1`. For `a = 1`,
-expand `ψ(x) = (1 + π) ^ Tr(x) ≡ 1 + Tr(x) π (mod P ^ 2)`; since `ω⁻¹(x) ≡ x⁻¹ (mod P)` and
-`∑ x⁻¹ Tr(x) = ∑ᵢ ∑_{x ≠ 0} x ^ (pⁱ - 1) = -1` in `F`, this gives `T(1) ≡ π (mod P ^ 2)`.
-The relation `g(ω⁻¹) g(ω⁻ˣ) = J(ω⁻¹, ω⁻ˣ) g(ω⁻⁽ˣ⁺¹⁾)` together with
-`J(ω⁻¹, ω⁻ˣ) ≡ -(x + 1) (mod P)`, a power sum computation in `F`, raises the last digit by one;
-the invariance `g(χ ^ p, ψ) = g(χ, ψ)` under the Frobenius shifts the digits, giving
-`T(p y) = T(y)`. Induction on `a = a₀ + p y` assembles the digits. Only the leading term is
-tracked, so no multinomial congruence is needed.
+Write $`T(a) = -g(\omega^{-a}, \psi)` and $`\pi = \zeta - 1`. The case $`a = 0` is
+$`T(0) = 1 - \sum \psi \equiv 1`. For $`a = 1`, expand
+$`\psi(x) = (1 + \pi)^{\operatorname{Tr}(x)} \equiv 1 + \operatorname{Tr}(x) \pi \pmod{P^2}`; since
+$`\omega^{-1}(x) \equiv x^{-1}(\operatorname{mod}(P))` and
+$`\sum x^{-1} \operatorname{Tr}(x) = \sum_i \sum_{x \ne 0} x^{p^i - 1} = -1` in $`F`, this gives
+$`T(1) \equiv \pi(\operatorname{mod}(P)^2)`. The relation
+$`g(\omega^{-1}) g(\omega^{-x}) = J(\omega^{-1}, \omega^{-x}) g(\omega^{-(x+1)})` together with
+$`J(\omega^{-1}, \omega^{-x}) \equiv -(x + 1)(\operatorname{mod}(P))`, a power sum computation in
+$`F`, raises the last digit by one; the invariance $`g(\chi^p, \psi) = g(\chi, \psi)` under the
+Frobenius shifts the digits, giving $`T(p y) = T(y)`. Induction on $`a = a_0 + p y` assembles the
+digits. Only the leading term is tracked, so no multinomial congruence is needed.
 
 ## References
 
-* K. Conrad, *Jacobi sums and Stickelberger's congruence*, Theorem 1.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., §6.2.
-* S. A. Katre, *Gauss–Jacobi sums and Stickelberger's theorem*, §3.
+* K. Conrad, _Jacobi sums and Stickelberger's congruence_, Theorem 1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., §6.2.
+* S. A. Katre, _Gauss–Jacobi sums and Stickelberger's theorem_, §3.
 -/
 
 public section
@@ -101,7 +115,8 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {F : Type*} [Field F] [Fintype F] [Algebra (ZMod p) F]
   {R : Type*} [CommRing R] {P : Ideal R} {f : F →+* R ⧸ P} {ω : MulChar F R}
 
-/-- Modulo `P`, the character `ω⁻ᵃ` is `x ↦ x ^ (q - 1 - a)` for `a < q - 1`. -/
+/-- Modulo {lean}`P`, the character $`\omega^{-a}` is $`x \mapsto x^{q - 1 - a}` for $`a < q - 1`.
+-/
 private theorem mk_inv_pow_apply (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x) {a : ℕ}
     (ha : a < Fintype.card F - 1) (x : F) :
     Ideal.Quotient.mk P ((ω⁻¹ ^ a) x) = f (x ^ (Fintype.card F - 1 - a)) := by
@@ -114,13 +129,13 @@ private theorem mk_inv_pow_apply (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x)
   rw [← Units.val_mk0 hx, MulChar.pow_apply_coe, MulChar.inv_apply', map_pow, hω, ← map_pow]
   simp [← hxa]
 
-/-- Modulo `P`, the character `ω⁻¹` is `x ↦ x ^ (q - 2)` when `2 < q`. -/
+/-- Modulo {lean}`P`, the character $`\omega^{-1}` is $`x \mapsto x^{q - 2}` when $`2 < q`. -/
 private theorem mk_inv_apply (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x)
     (hq : 2 < Fintype.card F) (x : F) :
     Ideal.Quotient.mk P (ω⁻¹ x) = f (x ^ (Fintype.card F - 2)) := by
   rw [← pow_one ω⁻¹, mk_inv_pow_apply hω (by omega), Nat.sub_sub]
 
-/-- Modulo `P`, the trivial character is `x ↦ x ^ (q - 1)`. -/
+/-- Modulo {lean}`P`, the trivial character is $`x \mapsto x^{q - 1}`. -/
 private theorem mk_one_apply (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x) (x : F) :
     Ideal.Quotient.mk P ((1 : MulChar F R) x) = f (x ^ (Fintype.card F - 1)) := by
   rw [← pow_zero ω⁻¹, mk_inv_pow_apply hω (by have := Fintype.one_lt_card (α := F); omega),
@@ -130,8 +145,8 @@ variable [P.IsMaximal]
 
 omit [Fintype F] in
 include f in
-/-- The product of the factorials of the base-`p` digits of `n` does not lie in `P`, since `p` does
-not divide it. -/
+/-- The product of the factorials of the base-{lean}`p` digits of {lean}`n` does not lie in
+{lean}`P`, since {lean}`p` does not divide it. -/
 private theorem natCast_prod_factorial_digits_not_mem (n : ℕ) :
     (((Nat.digits p n).map Nat.factorial).prod : R) ∉ P := by
   have : CharP F p := charP_of_injective_algebraMap' (ZMod p) p
@@ -143,7 +158,7 @@ variable {ζ : R} {ψ : AddChar F R}
 
 omit [Fintype F] in
 include f in
-/-- `ζ - 1 ∈ P`, since `ζ ^ p = 1` and `R ⧸ P` has characteristic `p`. -/
+/-- $`\zeta - 1 \in P`, since $`\zeta^p = 1` and $`R / P` has characteristic {lean}`p`. -/
 private theorem sub_one_mem [Finite F]
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) : ζ - 1 ∈ P := by
   have : CharP F p := charP_of_injective_algebraMap' (ZMod p) p
@@ -154,7 +169,7 @@ private theorem sub_one_mem [Finite F]
 
 omit [Fintype F] in
 include f in
-/-- The values of `ψ` are congruent to `1` modulo `P`. -/
+/-- The values of {lean}`ψ` are congruent to $`1` modulo {lean}`P`. -/
 private theorem mk_apply [Finite F]
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) (x : F) :
     Ideal.Quotient.mk P (ψ x) = 1 := by
@@ -163,7 +178,7 @@ private theorem mk_apply [Finite F]
   rw [hψ, map_pow, h, one_pow]
 
 omit [P.IsMaximal] in
-/-- `J(ω⁻¹, ω⁻ˣ) ≡ -(x + 1)` modulo `P` for `x < q - 1`. -/
+/-- $`J(\omega^{-1}, \omega^{-x}) \equiv -(x + 1)` modulo {lean}`P` for $`x < q - 1`. -/
 private theorem mk_jacobiSum (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x) (hq : 2 < Fintype.card F)
     {x : ℕ} (hx : x < Fintype.card F - 1) :
     Ideal.Quotient.mk P (jacobiSum ω⁻¹ (ω⁻¹ ^ x)) = f (-(x + 1)) := by
@@ -176,7 +191,7 @@ private theorem mk_jacobiSum (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x) (hq
     ring
   rw [← map_sum, FiniteField.sum_pow_mul_one_sub_pow (by omega), hcast]
 
-/-- The case `a = 0`: `-g(1, ψ) ≡ 1` modulo `P`. -/
+/-- The case $`a = 0`: $`-g(1, \psi) \equiv 1` modulo {lean}`P`. -/
 private theorem neg_gaussSum_one_sub_mem (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x)
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) :
     -gaussSum 1 ψ - 1 ∈ P := by
@@ -186,7 +201,7 @@ private theorem neg_gaussSum_one_sub_mem (hω : ∀ x, Ideal.Quotient.mk P (ω x
   rw [← map_sum, FiniteField.sum_pow_of_ne_zero F _ (by omega), ite_eq_left dvd_rfl]
   simp
 
-/-- The case `a = 1`: `-g(ω⁻¹, ψ) ≡ ζ - 1` modulo `P ^ 2`. -/
+/-- The case $`a = 1`: $`-g(\omega^{-1}, \psi) \equiv \zeta - 1` modulo $`P^2`. -/
 private theorem neg_gaussSum_inv_sub_mem [IsDomain R] (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x)
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) (hq : 2 < Fintype.card F) :
     -gaussSum ω⁻¹ ψ - (ζ - 1) ∈ P ^ 2 := by
@@ -282,10 +297,11 @@ private theorem stickelberger_aux [IsDomain R] (hω : ∀ x, Ideal.Quotient.mk P
   have hh := Nat.prod_map_digits_add_mul Nat.factorial_zero (Nat.mod_lt a hp.out.pos) y
   simpa only [← hs, ← hh, hdiv] using hclimb (a % p) le_rfl
 
-/-- **Stickelberger's congruence.** Let `ω` be a multiplicative character of the finite field `F`
-lifting `f : F →+* R ⧸ P` for a maximal ideal `P` of the domain `R`, and let `ψ(x) = ζ ^ Tr(x)`.
-If `0 ≤ a < q - 1` has base-`p` digits `aᵢ`, then with `s = ∑ aᵢ` and `h = ∏ aᵢ!`,
-`h · (-g(ω⁻ᵃ, ψ)) ≡ (ζ - 1) ^ s` modulo `P ^ (s + 1)`. -/
+/-- *Stickelberger's congruence.* Let {lean}`ω` be a multiplicative character of the finite field
+{lean}`F` lifting {lean}`f : F →+* R ⧸ P` for a maximal ideal {lean}`P` of the domain {lean}`R`, and
+let $`\psi(x) = \zeta^{\operatorname{Tr}(x)}`. If $`0 \le a < q - 1` has base-{lean}`p` digits
+$`a_i`, then with $`s = \sum a_i` and $`h = \prod a_i!`,
+$`h \cdot (-g(\omega^{-a}, \psi)) \equiv (\zeta - 1)^s` modulo $`P^{s + 1}`. -/
 theorem stickelberger_congruence [IsDomain R] (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x)
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) {a : ℕ}
     (ha : a < Fintype.card F - 1) :
@@ -293,8 +309,8 @@ theorem stickelberger_congruence [IsDomain R] (hω : ∀ x, Ideal.Quotient.mk P 
       (ζ - 1) ^ (Nat.digits p a).sum [SMOD P ^ ((Nat.digits p a).sum + 1)] :=
   SModEq.sub_mem.2 (stickelberger_aux hω hψ a ha)
 
-/-- The Gauss sum `g(ω⁻ᵃ, ψ)` lies in `P ^ s`, where `s` is the base-`p` digit sum of
-`0 ≤ a < q - 1`. -/
+/-- The Gauss sum $`g(\omega^{-a}, \psi)` lies in $`P^s`, where $`s` is the base-{lean}`p` digit sum
+of $`0 \le a < q - 1`. -/
 theorem gaussSum_inv_pow_mem_pow [IsDomain R] (hω : ∀ x, Ideal.Quotient.mk P (ω x) = f x)
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) {a : ℕ}
     (ha : a < Fintype.card F - 1) :
@@ -309,9 +325,9 @@ theorem gaussSum_inv_pow_mem_pow [IsDomain R] (hω : ∀ x, Ideal.Quotient.mk P 
 end
 
 open IsDedekindDomain in
-/-- **The valuation of a Gauss sum.** In a Dedekind domain `R`, at a height-one prime `v` with
-`v(ζ - 1) = exp(-1)`, the Gauss sum `g(ω⁻ᵃ, ψ)` has valuation `exp(-s)`, where `s` is the base-`p`
-digit sum of `0 ≤ a < q - 1`. -/
+/-- *The valuation of a Gauss sum.* In a Dedekind domain {lean}`R`, at a height-one prime {lean}`v`
+with $`v(\zeta - 1) = \exp(-1)`, the Gauss sum $`g(\omega^{-a}, \psi)` has valuation $`\exp(-s)`,
+where $`s` is the base-{lean}`p` digit sum of $`0 \le a < q - 1`. -/
 theorem intValuation_gaussSum_inv_pow {p : ℕ} [Fact p.Prime] {F : Type*} [Field F] [Fintype F]
     [Algebra (ZMod p) F] {R : Type*} [CommRing R] [IsDedekindDomain R]
     {v : HeightOneSpectrum R} {f : F →+* R ⧸ v.asIdeal} {ω : MulChar F R} {ζ : R}
@@ -338,10 +354,10 @@ theorem intValuation_gaussSum_inv_pow {p : ℕ} [Fact p.Prime] {F : Type*} [Fiel
   rwa [add_sub_cancel, map_mul, hh, one_mul, Valuation.map_neg, hπs] at this
 
 open IsDedekindDomain in
-/-- **The Gauss sum valuation normalised at `p`.** Under the hypotheses of
-`intValuation_gaussSum_inv_pow`, `ζ` is a primitive `p`-th root of unity, and
-`v(g(ω⁻ᵃ, ψ)) ^ (p - 1) = v(p) ^ s`: for the valuation normalised by `v(p) = 1`, the Gauss sum
-has valuation `s / (p - 1)`. -/
+/-- *The Gauss sum valuation normalised at {lean}`p`.* Under the hypotheses of
+{name}`intValuation_gaussSum_inv_pow`, {lean}`ζ` is a primitive {lean}`p`-th root of unity, and
+$`v(g(\omega^{-a}, \psi))^{p - 1} = v(p)^s`: for the valuation normalised by $`v(p) = 1`, the Gauss
+sum has valuation $`s / (p - 1)`. -/
 theorem intValuation_gaussSum_inv_pow_pow_sub_one {p : ℕ} [Fact p.Prime] {F : Type*} [Field F]
     [Fintype F] [Algebra (ZMod p) F] {R : Type*} [CommRing R] [IsDedekindDomain R]
     {v : HeightOneSpectrum R} {f : F →+* R ⧸ v.asIdeal} {ω : MulChar F R} {ζ : R}
@@ -357,11 +373,12 @@ theorem intValuation_gaussSum_inv_pow_pow_sub_one {p : ℕ} [Fact p.Prime] {F : 
   simp only [← WithZero.exp_nsmul, smul_neg, nsmul_eq_mul, mul_comm]
 
 open IsDedekindDomain in
-/-- **The valuation of the `m`-th power of a Gauss sum of order dividing `m`.** Let `q = p ^ f` be
-the size of `F` and `m ∣ q - 1`, so that `χ = ω^{-(q - 1) / m}` is a character of order `m`. Under
-the hypotheses of `intValuation_gaussSum_inv_pow`, for every `t`,
-`v(g(χ ^ t, ψ) ^ m) = v(p) ^ (∑_{i < f} (p ^ i t % m))`: for the valuation normalised by
-`v(p) = 1`, the Gauss sum power `g(χ ^ t, ψ) ^ m` has valuation `∑_{i < f} (p ^ i t mod m)`. -/
+/-- *The valuation of the {lean}`m`-th power of a Gauss sum of order dividing {lean}`m`.* Let
+$`q = p^f` be the size of {lean}`F` and $`m \mid q - 1`, so that $`\chi = \omega^{-(q - 1) / m}` is
+a character of order {lean}`m`. Under the hypotheses of {name}`intValuation_gaussSum_inv_pow`, for
+every {lean}`t`, $`v(g(\chi^t, \psi)^m) = v(p)^{\sum_{i < f} (p^i t \bmod m)}`: for the valuation
+normalised by $`v(p) = 1`, the Gauss sum power $`g(\chi^t, \psi)^m` has valuation
+$`\sum_{i < f} (p^i t \bmod m)`. -/
 theorem intValuation_gaussSum_inv_pow_div_mul_pow {p : ℕ} [Fact p.Prime] {F : Type*} [Field F]
     [Fintype F] [Algebra (ZMod p) F] {R : Type*} [CommRing R] [IsDedekindDomain R]
     {v : HeightOneSpectrum R} {f : F →+* R ⧸ v.asIdeal} {ω : MulChar F R} {ζ : R}
@@ -399,13 +416,14 @@ theorem intValuation_gaussSum_inv_pow_div_mul_pow {p : ℕ} [Fact p.Prime] {F : 
   rw [← Nat.cast_mul, ← Nat.cast_mul, mul_comm _ (p - 1), key]
 
 open IsDedekindDomain in
-/-- **The valuation of a Jacobi sum.** Let `F` be a finite field with `q = #F` elements, `R` a
-Dedekind domain, `v` a height-one prime of `R`, and `ω` a multiplicative character that lifts
-`f : F →+* R ⧸ v.asIdeal`, that is `ω x ≡ f x (mod v)`. Let `ζ` be a `p`-th root of unity with
-`v(ζ - 1) = exp(-1)`; then `p` is the characteristic of `F`. Let `0 ≤ a, b < q - 1` with
-`q - 1 ∤ a + b`, and let `c = (a + b) % (q - 1)`. Then
-`v(J(ω⁻ᵃ, ω⁻ᵇ)) = exp(s(c) - s(a) - s(b))`, where `s` is the base-`p` digit sum:
-`J(ω⁻ᵃ, ω⁻ᵇ)` has valuation `s(a) + s(b) - s(c)`. -/
+/-- *The valuation of a Jacobi sum.* Let {lean}`F` be a finite field with {forward_lean}`q = #F`
+elements, {lean}`R` a Dedekind domain, {lean}`v` a height-one prime of {lean}`R`, and {lean}`ω` a
+multiplicative character that lifts {lean}`f : F →+* R ⧸ v.asIdeal`, that is
+$`\omega(x) \equiv f(x, \operatorname{mod}(v))`. Let {lean}`ζ` be a {lean}`p`-th root of unity with
+$`v(\zeta - 1) = \exp(-1)`; then {lean}`p` is the characteristic of {lean}`F`. Let
+$`0 \le a, b < q - 1` with $`q - 1 \nmid a + b`, and let {forward_lean}`c = (a + b) % (q - 1)`. Then
+$`v(J(\omega^{-a}, \omega^{-b})) = \exp(s(c) - s(a) - s(b))`, where $`s` is the base-{lean}`p` digit
+sum: $`J(\omega^{-a}, \omega^{-b})` has valuation $`s(a) + s(b) - s(c)`. -/
 theorem intValuation_jacobiSum_inv_pow {p : ℕ} [Fact p.Prime] {F : Type*} [Field F] [Fintype F]
     {R : Type*} [CommRing R] [IsDedekindDomain R] {v : HeightOneSpectrum R}
     {f : F →+* R ⧸ v.asIdeal} {ω : MulChar F R} {ζ : R}
@@ -458,12 +476,12 @@ theorem intValuation_jacobiSum_inv_pow {p : ℕ} [Fact p.Prime] {F : Type*} [Fie
   ring
 
 open IsDedekindDomain in
-/-- **The Jacobi sum valuation normalised at `p`.** Under the hypotheses of
-`intValuation_jacobiSum_inv_pow` (`ω` lifts `f : F →+* R ⧸ v.asIdeal`, `ζ ^ p = 1`,
-`v(ζ - 1) = exp(-1)`, `a, b < q - 1` and `q - 1 ∤ a + b`, with `q = #F`),
-`v(J(ω⁻ᵃ, ω⁻ᵇ)) ^ (p - 1) v(p) ^ s(c) = v(p) ^ (s(a) + s(b))`:
-for the valuation normalised by `v(p) = 1`, the Jacobi sum has valuation
-`(s(a) + s(b) - s(c)) / (p - 1)`. -/
+/-- *The Jacobi sum valuation normalised at {lean}`p`.* Under the hypotheses of
+{name}`intValuation_jacobiSum_inv_pow` ({lean}`ω` lifts {lean}`f : F →+* R ⧸ v.asIdeal`,
+$`\zeta^p = 1`, $`v(\zeta - 1) = \exp(-1)`, $`a, b < q - 1` and $`q - 1 \nmid a + b`, with
+{forward_lean}`q = #F`), $`v(J(\omega^{-a}, \omega^{-b}))^{p - 1} v(p)^s(c) = v(p)^{s(a) + s(b)}`:
+for the valuation normalised by $`v(p) = 1`, the Jacobi sum has valuation
+$`(s(a) + s(b) - s(c)) / (p - 1)`. -/
 theorem intValuation_jacobiSum_inv_pow_pow_sub_one {p : ℕ} [Fact p.Prime] {F : Type*} [Field F]
     [Fintype F] {R : Type*} [CommRing R] [IsDedekindDomain R] {v : HeightOneSpectrum R}
     {f : F →+* R ⧸ v.asIdeal} {ω : MulChar F R} {ζ : R}

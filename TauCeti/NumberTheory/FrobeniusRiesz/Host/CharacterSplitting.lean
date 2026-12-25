@@ -9,13 +9,15 @@ public import TauCeti.NumberTheory.FrobeniusRiesz.AdmissiblePair
 public import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Char
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.CMDyadicSplitting
 
+set_option doc.verso true
+
 /-!
 # Splitting above the second auxiliary prime
 
-For an admissible pair `(q, d)`, the Legendre character of `q` takes the value `-1` at `d`.
+For an admissible pair $`(q, d)`, the Legendre character of $`q` takes the value $`-1` at $`d`.
 At a sufficiently high dyadic layer, the real cyclotomic subfield then forces every prime
-above `d` in the maximal real host field to split in the CM host, even when `d` ramifies
-in the host over `ℚ`.
+above $`d` in the maximal real host field to split in the CM host, even when $`d` ramifies
+in the host over $`\mathbb{Q}`.
 -/
 
 public section
@@ -24,9 +26,9 @@ open NumberField Ideal IsCyclotomicExtension.Rat
 
 namespace TauCeti.IsAdmissibleAuxiliaryPair
 
-/-- If the host contains the real cyclotomic field at level `2^(n+2)` and the field cut out by
-the Legendre character modulo `q`, then the primes above `d` split over the maximal real subfield
-as soon as `n + 1 ≥ a`. -/
+/-- If the host contains the real cyclotomic field at level $`2^{n+2}` and the field cut out by the
+Legendre character modulo {lean}`q`, then the primes above {lean}`d` split over the maximal real
+subfield as soon as $`n + 1 \ge a`. -/
 theorem ncard_primesOver_under_eq_two {B : ℝ} {a q d : ℕ}
     (h : IsAdmissibleAuxiliaryPair B a q d) {N n : ℕ} [NeZero N]
     {L : Type*} [Field L] [NumberField L] [IsCyclotomicExtension {N} ℚ L]

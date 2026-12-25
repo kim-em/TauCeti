@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Module.ZLattice.Dual
 public import TauCeti.Algebra.Module.ZLattice.ShortestPair
 import Mathlib.Analysis.InnerProductSpace.Convex
 
+set_option doc.verso true
+
 /-!
 # Euclidean transference in rank two
 
-The product of two oppositely indexed successive minima of a planar lattice and its
-inner-product dual is at most `2 / √3`. A shortest pair is an integral basis in this dimension;
-its second vector has at least `√3 / 2` of its length perpendicular to the first. The dual basis
-vector pairing to one with the second vector has length equal to the inverse of that height.
+The product of two oppositely indexed successive minima of a planar lattice and its inner-product
+dual is at most $`2 / \sqrt{3}`. A shortest pair is an integral basis in this dimension; its second
+vector has at least $`\sqrt{3} / 2` of its length perpendicular to the first. The dual basis vector
+pairing to one with the second vector has length equal to the inverse of that height.
 
 This is the classical reduction of a planar lattice basis (Cassels, *An Introduction to the
 Geometry of Numbers*, Chapter II, §§1–2), used for the endpoint of Euclidean transference
-(Banaszczyk, *New bounds in some transference theorems in the geometry of numbers*, Theorem 2.1).
+(Banaszczyk, _New bounds in some transference theorems in the geometry of numbers_, Theorem 2.1).
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- For a shortest pair `v, w` in a planar lattice, the reciprocal vector pairing to zero with
-`v` and to one with `w` has norm at most `2 / (√3 * ‖w‖)`. -/
+/-- For a shortest pair $`v, w` in a planar lattice, the reciprocal vector pairing to zero with
+{lean}`v` and to one with {lean}`w` has norm at most $`2 / (\sqrt{3} \cdot \|w\|)`. -/
 theorem IsShortestPair.exists_mem_dual_norm_mul_le {L : Submodule ℤ E} {v w : E}
     (h : IsShortestPair L v w) (hE : finrank ℝ E = 2) :
     ∃ u ∈ dual L, ⟪u, v⟫ = 0 ∧ ⟪u, w⟫ = 1 ∧ ‖w‖ * ‖u‖ ≤ 2 / √(3 : ℝ) := by
@@ -66,7 +68,7 @@ theorem IsShortestPair.exists_mem_dual_norm_mul_le {L : Submodule ℤ E} {v w : 
     simpa only [mul_comm ‖w‖ (√(3 : ℝ))] using hheight
 
 /-- For a full planar lattice, the product of successive minima of the lattice and its
-inner-product dual at opposite indices is at most `2 / √3`. Both minima use the Euclidean
+inner-product dual at opposite indices is at most $`2 / \sqrt{3}`. Both minima use the Euclidean
 closed unit ball. -/
 theorem successiveMin_mul_successiveMin_dual_rev_le_of_finrank_eq_two
     [FiniteDimensional ℝ E] (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]

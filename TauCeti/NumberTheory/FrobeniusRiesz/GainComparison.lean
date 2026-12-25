@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.FrobeniusRiesz.SplitRamification
 
+set_option doc.verso true
+
 /-!
 # Comparing Frobenius Riesz sums with local gains
 
@@ -16,8 +18,8 @@ ramified in the quadratic subfield contributes its full Riesz term, with the sin
 logarithmic weight from the split-ramification formula.
 
 The capped prime-power contributions are those of L. Alpöge's
-`Formalism.LFunctionChainParameters.characterSumData.ASK`, used in
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in the
+the ASK component of characterSumData in Formalism.LFunctionChainParameters, used in
+the LoP component of Formalism.RankGapBounds.WeightedMeanData.Data in the
 [published formalization of the Riemann hypothesis][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
@@ -30,13 +32,13 @@ open Finset
 namespace MonoidHom
 
 open scoped Classical in
-/-- Under split ramification, the total doubled off-kernel Riesz sum minus the logarithmic
-net gain is the sum of deficits at unramified inert primes, plus the exceptional contribution
-at `d`. The finite index set `s` can be the product of the tops and the lift steps; `a i`
-and `w i` are their sizes and caps, with any partner translation included in `w i`.
-The common cutoff `M` includes all nonzero Riesz terms. The comparison subtracts the net
-local gains for primes up to `M`, with `gain p` denoting the gain after subtracting local
-colength and before multiplying by `2 * log p`. -/
+/-- Under split ramification, the total doubled off-kernel Riesz sum minus the logarithmic net gain
+is the sum of deficits at unramified inert primes, plus the exceptional contribution at {lean}`d`.
+The finite index set {lean}`s` can be the product of the tops and the lift steps; $`a(i)` and
+$`w(i)` are their sizes and caps, with any partner translation included in $`w(i)`. The common
+cutoff {lean}`M` includes all nonzero Riesz terms. The comparison subtracts the net local gains for
+primes up to {lean}`M`, with $`\operatorname{gain}(p)` denoting the gain after subtracting local
+colength and before multiplying by $`2 \cdot \log p`. -/
 theorem sum_frobeniusRieszSum_sub_netGain_eq
     {N : ℕ} [NeZero N] {G K ι : Type*} [Group G] [Fintype G] [CommRing K] [IsDomain K]
     (f : (ZMod N)ˣ →* G) (q : G →* Kˣ) (hq : q * q = 1) {M d : ℕ} (hd : d.Prime)

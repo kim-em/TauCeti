@@ -14,59 +14,68 @@ import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Data.Nat.Factorization.Defs
 import Mathlib.Data.Nat.Prime.Factorial
 import TauCeti.Data.Nat.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Factorizations of `n!` into bounded factors
+# Factorizations of $`n!` into bounded factors
 
-`Nat.factorialFactorCount B n` is the least number `t` of factors in a factorization
-`n! = a₁ ⋯ a_t` with natural numbers `a_i ≤ B`. The factors are automatically positive, since
-`n! ≠ 0`. Erdős problem 392 asks for the size of `factorialFactorCount (n ^ 2) n`; the answer is
-`n / 2 - n / (2 log n) + o(n / log n)`, and similarly
-`factorialFactorCount n n = n - n / log n + o(n / log n)`.
+{forward_lean}`Nat.factorialFactorCount B n` is the least number $`t` of factors in a factorization
+$`n! = a_1 \cdots a_t` with natural numbers $`a_i \le B`. The factors are automatically positive,
+since $`n! \ne 0`. Erdős problem 392 asks for the size of
+{forward_lean (ns := Nat)}`factorialFactorCount (n ^ 2) n`; the answer is
+$`n / 2 - n / (2 \log n) + o(n / \log n)`, and similarly
+$`\operatorname{factorialFactorCount}(n, n) = n - n / \log n + o(n / \log n)`.
 
 This file develops the elementary theory of the count. A factorization exists exactly when every
-prime `p ≤ n` satisfies `p ≤ B`, the prime factors of `n!` being the primes up to `n`; otherwise
-the count is the junk value `0`. When `n ≤ B` the factors `1, 2, …, n` show that the count is at
-most `n`. Every factorization gives `n! ≤ B ^ t`, so `log n! ≤ t log B`, and the elementary
-lower bound `n log n - n ≤ log n!` turns this into the lower halves of both asymptotics, with no
-error term: for `n ≥ 2`, `n - n / log n ≤ factorialFactorCount n n` and
-`n / 2 - n / (2 log n) ≤ factorialFactorCount (n ^ 2) n`. The count is antitone in the bound on
-`B ≥ n` (more generally, once a factorization exists), and when every prime `p ≤ n` satisfies
-`p ≤ B`, pairing the factors gives
-`factorialFactorCount (B ^ 2) n ≤ ⌈factorialFactorCount B n / 2⌉`, which reduces the upper bound
-for the bound `n ^ 2` to that for the bound `n`.
+prime $`p \le n` satisfies $`p \le B`, the prime factors of $`n!` being the primes up to $`n`;
+otherwise the count is the junk value $`0`. When $`n \le B` the factors $`1, 2, \ldots, n` show that
+the count is at most $`n`. Every factorization gives $`n! \le B^t`, so $`\log n! \le t \log B`, and
+the elementary lower bound $`n \log n - n \le \log n!` turns this into the lower halves of both
+asymptotics, with no error term: for $`n \ge 2`,
+{forward_lean (ns := Nat)}`n - n / log n ≤ factorialFactorCount n n` and
+$`n / 2 - n / (2 \log n) \le \operatorname{factorialFactorCount}(n^2, n)`. The count is antitone in
+the bound on $`B \ge n` (more generally, once a factorization exists), and when every prime
+$`p \le n` satisfies $`p \le B`, pairing the factors gives
+{forward_lean (ns := Nat)}`factorialFactorCount (B ^ 2) n ≤ ⌈(factorialFactorCount B n : ℚ) / 2⌉₊`,
+which reduces the upper bound for the bound $`n^2` to that for the bound $`n`.
 
 ## Main definitions
 
-* `Nat.factorialFactorCount B n`: the least number of factors at most `B` whose product is `n!`.
+* {forward_lean}`Nat.factorialFactorCount B n`: the least number of factors at most $`B` whose
+  product is $`n!`.
 
 ## Main results
 
-* `Nat.exists_multiset_prod_eq_factorial_iff`: a factorization of `n!` into factors at most `B`
-  exists if and only if every prime `p ≤ n` satisfies `p ≤ B`.
-* `Nat.factorialFactorCount_le_iff`: the count is at most `t` if and only if there is a
-  factorization into at most `t` factors.
-* `Nat.factorialFactorCount_eq_zero_iff`: the count vanishes exactly for `n ≤ 1` and for the
-  junk value.
-* `Nat.factorialFactorCount_le_self`: the count is at most `n` when `n ≤ B`.
-* `Nat.log_factorial_le_factorialFactorCount_mul_log`: `log n! ≤ factorialFactorCount B n * log B`
-  when every prime `p ≤ n` satisfies `p ≤ B`.
-* `Nat.sub_div_log_le_factorialFactorCount_self` and
-  `Nat.div_two_sub_div_log_le_factorialFactorCount_sq`: the lower bounds
-  `n - n / log n ≤ factorialFactorCount n n` and
-  `n / 2 - n / (2 log n) ≤ factorialFactorCount (n ^ 2) n`.
-* `Nat.antitoneOn_factorialFactorCount`: the count is antitone in the bound on `B ≥ n`.
-* `Nat.factorialFactorCount_sq_le`: pairing, `factorialFactorCount (B ^ 2) n ≤ (t + 1) / 2` for
-  `t = factorialFactorCount B n`, when every prime `p ≤ n` satisfies `p ≤ B`.
+* {forward}`Nat.exists_multiset_prod_eq_factorial_iff`: a factorization of $`n!` into factors at
+  most $`B` exists if and only if every prime $`p \le n` satisfies $`p \le B`.
+* {forward}`Nat.factorialFactorCount_le_iff`: the count is at most $`t` if and only if there is a
+  factorization into at most $`t` factors.
+* {forward}`Nat.factorialFactorCount_eq_zero_iff`: the count vanishes exactly for $`n \le 1` and for
+  the junk value.
+* {forward}`Nat.factorialFactorCount_le_self`: the count is at most $`n` when $`n \le B`.
+* {forward}`Nat.log_factorial_le_factorialFactorCount_mul_log`:
+  $`\log n! \le \operatorname{factorialFactorCount}(B, n) \cdot \log B` when every prime $`p \le n`
+  satisfies $`p \le B`.
+* {forward}`Nat.sub_div_log_le_factorialFactorCount_self` and
+  {forward}`Nat.div_two_sub_div_log_le_factorialFactorCount_sq`: the lower bounds
+  {forward_lean (ns := Nat)}`n - n / log n ≤ factorialFactorCount n n` and
+  $`n / 2 - n / (2 \log n) \le \operatorname{factorialFactorCount}(n^2, n)`.
+* {forward}`Nat.antitoneOn_factorialFactorCount`: the count is antitone in the bound on $`B \ge n`.
+* {forward}`Nat.factorialFactorCount_sq_le`: pairing,
+  {forward_lean (ns := Nat)}`factorialFactorCount (B ^ 2) n ≤ (t + 1) / 2` for
+  {forward_lean (ns := Nat)}`t = factorialFactorCount B n`, when every prime $`p \le n` satisfies
+  $`p \le B`.
 
 ## References
 
-* T. F. Bloom, *Erdős problem #392*, <https://www.erdosproblems.com/392>.
-* A. Kontorovich, T. Tao and contributors, *Prime Number Theorem And …*, blueprint, §8.1,
+* T. F. Bloom, _Erdős problem #392_, {url}`https://www.erdosproblems.com/392`.
+* A. Kontorovich, T. Tao and contributors, _Prime Number Theorem And …_, blueprint, §8.1,
   Theorems 8.1.1 and 8.1.2.
-* T. Tao and contributors, *IEANTN: Integrated Explicit Analytic Number Theory Network*, the
-  Erdős 392 blueprint, <https://github.com/teorth/IEANTN>; the lower bounds here follow its
-  argument `t log B ≥ log n!`.
+* T. Tao and contributors, _IEANTN: Integrated Explicit Analytic Number Theory Network_, the
+  Erdős 392 blueprint, {url}`https://github.com/teorth/IEANTN`; the lower bounds here follow its
+  argument $`t \log B \ge \log n!`.
 -/
 
 public section
@@ -75,19 +84,19 @@ open Multiset
 
 namespace Nat
 
-/-- The least number `t` of factors in a factorization `n! = a₁ ⋯ a_t` into natural numbers
-`a_i ≤ B`, the factors being counted with multiplicity. The factors are automatically positive,
-since `n! ≠ 0`. A factorization exists exactly when every prime `p ≤ n` satisfies `p ≤ B`
-(`Nat.exists_multiset_prod_eq_factorial_iff`), for instance when `n ≤ B`; otherwise the value is
-the junk `0`. -/
+/-- The least number $`t` of factors in a factorization $`n! = a_1 \cdots a_t` into natural numbers
+$`a_i \le B`, the factors being counted with multiplicity. The factors are automatically positive,
+since $`n! \ne 0`. A factorization exists exactly when every prime $`p \le n` satisfies $`p \le B`
+({forward}`Nat.exists_multiset_prod_eq_factorial_iff`), for instance when $`n \le B`; otherwise the
+value is the junk $`0`. -/
 noncomputable def factorialFactorCount (B n : ℕ) : ℕ :=
   sInf {t | ∃ s : Multiset ℕ, card s = t ∧ (∀ a ∈ s, a ≤ B) ∧ s.prod = n !}
 
 variable {B B' n t : ℕ}
 
-/-- A factorization of `n!` into factors at most `B` exists if and only if every prime `p ≤ n`
-satisfies `p ≤ B`: the prime factorization of `n!` is one, and a prime `p ≤ n` divides `n!`, hence
-one of the factors. -/
+/-- A factorization of $`n!` into factors at most {lean}`B` exists if and only if every prime
+$`p \le n` satisfies $`p \le B`: the prime factorization of $`n!` is one, and a prime $`p \le n`
+divides $`n!`, hence one of the factors. -/
 theorem exists_multiset_prod_eq_factorial_iff :
     (∃ s : Multiset ℕ, (∀ a ∈ s, a ≤ B) ∧ s.prod = n !) ↔ ∀ p, p.Prime → p ≤ n → p ≤ B := by
   constructor
@@ -100,13 +109,13 @@ theorem exists_multiset_prod_eq_factorial_iff :
     have hp' := prime_of_mem_primeFactorsList hp
     exact h p hp' ((hp'.dvd_factorial).1 (dvd_of_mem_primeFactorsList hp))
 
-/-- Every factorization of `n!` into factors at most `B` has at least
-`factorialFactorCount B n` factors. -/
+/-- Every factorization of $`n!` into factors at most {lean}`B` has at least
+{lean}`factorialFactorCount B n` factors. -/
 theorem factorialFactorCount_le_card {s : Multiset ℕ} (hs : ∀ a ∈ s, a ≤ B)
     (hprod : s.prod = n !) : factorialFactorCount B n ≤ card s :=
   Nat.sInf_le ⟨s, rfl, hs, hprod⟩
 
-/-- When every prime `p ≤ n` satisfies `p ≤ B`, the least number of factors is attained. -/
+/-- When every prime $`p \le n` satisfies $`p \le B`, the least number of factors is attained. -/
 theorem exists_multiset_card_eq_factorialFactorCount (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     ∃ s : Multiset ℕ, card s = factorialFactorCount B n ∧ (∀ a ∈ s, a ≤ B) ∧ s.prod = n ! := by
   obtain ⟨s, hs, hprod⟩ := exists_multiset_prod_eq_factorial_iff.2 hB
@@ -114,8 +123,8 @@ theorem exists_multiset_card_eq_factorialFactorCount (hB : ∀ p, p.Prime → p 
     ⟨card s, s, rfl, hs, hprod⟩
   exact Nat.sInf_mem hne
 
-/-- When every prime `p ≤ n` satisfies `p ≤ B`, the count is at most `t` if and only if `n!` is a
-product of at most `t` factors at most `B`. -/
+/-- When every prime $`p \le n` satisfies $`p \le B`, the count is at most {lean}`t` if and only if
+$`n!` is a product of at most {lean}`t` factors at most {lean}`B`. -/
 theorem factorialFactorCount_le_iff (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     factorialFactorCount B n ≤ t ↔
       ∃ s : Multiset ℕ, card s ≤ t ∧ (∀ a ∈ s, a ≤ B) ∧ s.prod = n ! := by
@@ -126,8 +135,8 @@ theorem factorialFactorCount_le_iff (hB : ∀ p, p.Prime → p ≤ n → p ≤ B
   · rintro ⟨s, hcard, hs, hprod⟩
     exact (factorialFactorCount_le_card hs hprod).trans hcard
 
-/-- The count vanishes exactly when `n! = 1`, that is `n ≤ 1`, or when no factorization exists,
-that is some prime `p ≤ n` exceeds `B`. -/
+/-- The count vanishes exactly when $`n! = 1`, that is $`n \le 1`, or when no factorization exists,
+that is some prime $`p \le n` exceeds {lean}`B`. -/
 theorem factorialFactorCount_eq_zero_iff :
     factorialFactorCount B n = 0 ↔ n ≤ 1 ∨ ∃ p, p.Prime ∧ p ≤ n ∧ B < p := by
   have h := (exists_multiset_prod_eq_factorial_iff (B := B) (n := n)).not
@@ -150,7 +159,7 @@ theorem factorialFactorCount_zero_right (B : ℕ) : factorialFactorCount B 0 = 0
 theorem factorialFactorCount_one_right (B : ℕ) : factorialFactorCount B 1 = 0 :=
   factorialFactorCount_eq_zero_iff.2 (.inl le_rfl)
 
-/-- For `n ≥ 2`, when a factorization exists, at least one factor is needed. -/
+/-- For $`n \ge 2`, when a factorization exists, at least one factor is needed. -/
 theorem factorialFactorCount_pos (hn : 2 ≤ n) (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     0 < factorialFactorCount B n := by
   refine pos_of_ne_zero fun h ↦ ?_
@@ -158,21 +167,23 @@ theorem factorialFactorCount_pos (hn : 2 ≤ n) (hB : ∀ p, p.Prime → p ≤ n
   · omega
   · exact (hB p hp hpn).not_gt hBp
 
-/-- When `n ≤ B`, the factorization `n! = 1 · 2 ⋯ n` shows that at most `n` factors are needed. -/
+/-- When $`n \le B`, the factorization $`n! = 1 \cdot 2 \cdots n` shows that at most {lean}`n`
+factors are needed. -/
 theorem factorialFactorCount_le_self (h : n ≤ B) : factorialFactorCount B n ≤ n := by
   have hle := factorialFactorCount_le_card (B := B) (n := n) (s := (Finset.range n).val.map (· + 1))
     (by simpa using fun i hi ↦ hi.trans_le h) (by
       rw [← Finset.prod_eq_multiset_prod, Finset.prod_range_add_one_eq_factorial])
   simpa using hle
 
-/-- When a factorization exists, `n! ≤ B ^ t` for `t = factorialFactorCount B n`. -/
+/-- When a factorization exists, $`n! \le B^t` for {forward_lean}`t = factorialFactorCount B n`. -/
 theorem factorial_le_pow_factorialFactorCount (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     n ! ≤ B ^ factorialFactorCount B n := by
   obtain ⟨s, hcard, hs, hprod⟩ := exists_multiset_card_eq_factorialFactorCount hB
   exact hprod ▸ hcard ▸ prod_le_pow_card s B hs
 
-/-- When a factorization exists, `log n! ≤ factorialFactorCount B n * log B`: each factor
-contributes at most `log B`. -/
+/-- When a factorization exists,
+$`\log n! \le \operatorname{factorialFactorCount}(B, n) \cdot \log B`: each factor contributes at
+most {lean}`log B`. -/
 theorem log_factorial_le_factorialFactorCount_mul_log (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     Real.log n ! ≤ factorialFactorCount B n * Real.log B := by
   have h : (n ! : ℝ) ≤ (B : ℝ) ^ factorialFactorCount B n := by
@@ -180,17 +191,18 @@ theorem log_factorial_le_factorialFactorCount_mul_log (hB : ∀ p, p.Prime → p
   rw [← Real.log_pow]
   exact Real.log_le_log (by positivity) h
 
-/-- The lower bound `n log n - n ≤ factorialFactorCount B n * log B`, when a factorization exists:
-combine `log n! ≤ factorialFactorCount B n * log B` with `n log n - n ≤ log n!`. -/
+/-- The lower bound {lean}`n * Real.log n - n ≤ factorialFactorCount B n * Real.log B`, when a
+factorization exists: combine $`\log n! \le \operatorname{factorialFactorCount}(B, n) \cdot \log B`
+with $`n \log n - n \le \log n!`. -/
 theorem mul_log_sub_le_factorialFactorCount_mul_log (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     n * Real.log n - n ≤ factorialFactorCount B n * Real.log B := by
   have h := Real.le_sum_log_nat (N := n)
   rw [Real.sum_log_eq_log_factorial] at h
   exact h.trans (log_factorial_le_factorialFactorCount_mul_log hB)
 
-/-- The lower bound `n - n / log n ≤ factorialFactorCount n n`, the lower half of
-`factorialFactorCount n n = n - n / log n + o(n / log n)`. It fails at `n = 1`, where the right
-side is `0` and the left side is `1` (the junk value `1 / log 1 = 0`). -/
+/-- The lower bound {lean}`n - n / log n ≤ factorialFactorCount n n`, the lower half of
+$`\operatorname{factorialFactorCount}(n, n) = n - n / \log n + o(n / \log n)`. It fails at $`n = 1`,
+where the right side is $`0` and the left side is $`1` (the junk value {lean}`1 / log 1 = 0`). -/
 theorem sub_div_log_le_factorialFactorCount_self (hn : n ≠ 1) :
     (n : ℝ) - n / Real.log n ≤ factorialFactorCount n n := by
   obtain rfl | hn2 : n = 0 ∨ 2 ≤ n := by omega
@@ -201,9 +213,10 @@ theorem sub_div_log_le_factorialFactorCount_self (hn : n ≠ 1) :
         rw [sub_div, mul_div_cancel_right₀ _ hlog.ne']
     _ ≤ factorialFactorCount n n := (div_le_iff₀ hlog).2 h
 
-/-- The lower bound `n / 2 - n / (2 log n) ≤ factorialFactorCount (n ^ 2) n`, the lower half of
-Erdős problem 392, `factorialFactorCount (n ^ 2) n = n / 2 - n / (2 log n) + o(n / log n)`. It
-fails at `n = 1`, where the right side is `0` and the left side is `1 / 2`. -/
+/-- The lower bound $`n / 2 - n / (2 \log n) \le \operatorname{factorialFactorCount}(n^2, n)`, the
+lower half of Erdős problem 392,
+$`\operatorname{factorialFactorCount}(n^2, n) = n / 2 - n / (2 \log n) + o(n / \log n)`. It fails at
+$`n = 1`, where the right side is $`0` and the left side is $`1 / 2`. -/
 theorem div_two_sub_div_log_le_factorialFactorCount_sq (hn : n ≠ 1) :
     (n : ℝ) / 2 - n / (2 * Real.log n) ≤ factorialFactorCount (n ^ 2) n := by
   obtain rfl | hn2 : n = 0 ∨ 2 ≤ n := by omega
@@ -223,14 +236,16 @@ theorem factorialFactorCount_le_factorialFactorCount (hB : ∀ p, p.Prime → p 
   obtain ⟨s, hcard, hs, hprod⟩ := exists_multiset_card_eq_factorialFactorCount hB
   exact hcard ▸ factorialFactorCount_le_card (fun a ha ↦ (hs a ha).trans h) hprod
 
-/-- The count is antitone in the bound `B` on `B ≥ n`. -/
+/-- The count is antitone in the bound $`B` on $`B \ge n`. -/
 theorem antitoneOn_factorialFactorCount :
     AntitoneOn (factorialFactorCount · n) (Set.Ici n) :=
   fun _ hB _ _ h ↦ factorialFactorCount_le_factorialFactorCount
     (fun _ _ hp ↦ hp.trans (Set.mem_Ici.1 hB)) h
 
-/-- Pairing the factors: `factorialFactorCount (B ^ 2) n ≤ ⌈t / 2⌉ = (t + 1) / 2` for
-`t = factorialFactorCount B n`, when a factorization with factors at most `B` exists. -/
+/-- Pairing the factors:
+$`\operatorname{factorialFactorCount}(B^2, n) \le \lceil t / 2 \rceil = (t + 1) / 2` for
+{forward_lean}`t = factorialFactorCount B n`, when a factorization with factors at most {lean}`B`
+exists. -/
 theorem factorialFactorCount_sq_le (hB : ∀ p, p.Prime → p ≤ n → p ≤ B) :
     factorialFactorCount (B ^ 2) n ≤ (factorialFactorCount B n + 1) / 2 := by
   -- Multiply the factors in pairs, keeping one unpaired factor if their number is odd.

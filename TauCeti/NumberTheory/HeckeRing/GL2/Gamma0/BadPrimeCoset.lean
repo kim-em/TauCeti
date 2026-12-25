@@ -11,62 +11,76 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.Data.ZMod.Units
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.DoubleCoset
 public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `N`-supported determinant case of `Δ₀(N)`
+# The $`N`-supported determinant case of $`\Delta_0(N)`
 
-`Gamma0/DoubleCoset.lean` settles the **coprime** case: when `gcd(det α, N) = 1`, the
-`SL₂(ℤ)`-double coset of `α` meets `Δ₀(N)` in exactly the `Γ₀(N)`-double coset. This file
-handles the opposite extreme, Shimura Proposition 3.33: an element of `Δ₀(N)` whose determinant
-`m` **divides a power of `N`** lies in the `Γ₀(N)`-double coset of `diag(1, m)`.
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.DoubleCoset` settles the *coprime* case: when
+$`\gcd(\det \alpha, N) = 1`, the $`\operatorname{SL}_2(\mathbb{Z})`-double coset of $`\alpha` meets
+$`\Delta_0(N)` in exactly the $`\Gamma_0(N)`-double coset. This file handles the opposite extreme,
+Shimura Proposition 3.33: an element of $`\Delta_0(N)` whose determinant $`m` *divides a power of
+$`N`* lies in the $`\Gamma_0(N)`-double coset of $`\operatorname{diag}(1, m)`.
 
-⚠ These two cases do **not** exhaust the determinants a `Δ₀(N)` element can have. A determinant
-may be neither coprime to `N` nor a divisor of a power of it: `natDiagGL 2 ![1, 6]` lies in
-`Δ₀(2)` with determinant `6`, and `gcd(6, 2) = 2 ≠ 1` while `6 ∤ 2 ^ k` for every `k`. The
-mixed case is not treated here or in `Gamma0/DoubleCoset.lean`.
+⚠ These two cases do *not* exhaust the determinants a $`\Delta_0(N)` element can have. A determinant
+may be neither coprime to $`N` nor a divisor of a power of it:
+{lean}`HeckeRing.GLn.natDiagGL 2 ![1, 6]` lies in $`\Delta_0(2)` with determinant $`6`, and
+$`\gcd(6, 2) = 2 \ne 1` while $`6 \nmid 2^k` for every $`k`. The mixed case is not treated here or
+in {module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.DoubleCoset`.
 
-The proof is a column reduction. Coprimality of the upper-left entry to the determinant lets
-one column operation clear the upper row modulo `m`; the determinant identity then forces the
-lower-right entry to clear as well, leaving `A` in the left `Γ₀(N)`-coset of `!![1, r; 0, m]`
-for a reduced `0 ≤ r < m`. Splitting that representative as `diag(1, m) · !![1, r; 0, 1]` moves
-the remaining parameter into a second `Γ₀(N)` factor, which is what makes the conclusion a
-*double* coset.
+The proof is a column reduction. Coprimality of the upper-left entry to the determinant lets one
+column operation clear the upper row modulo $`m`; the determinant identity then forces the
+lower-right entry to clear as well, leaving $`A` in the left $`\Gamma_0(N)`-coset of
+{forward_lean}`!![1, r; 0, m]` for a reduced $`0 \le r < m`. Splitting that representative as
+$`\operatorname{diag}(1, m) \cdot \begin{pmatrix} 1 & r \\ 0 & 1 \end{pmatrix}` moves the remaining
+parameter into a second $`\Gamma_0(N)` factor, which is what makes the conclusion a _double_ coset.
 
 ## Main results
 
-* `HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_dvd_pow`: Shimura 3.33 — an element of `Δ₀(N)`
-  whose determinant `m` divides a power of the level lies in the `Γ₀(N)`-double coset of
-  `diag(1, m)`.
-* `HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_intWitness`: the same conclusion drawn from an
-  integral witness directly, with no `Δ₀(N)` hypothesis.
-* `HeckeRing.GL2.exists_unimodular_mul_upperTriangular`: the column reduction, stated on its
-  own.
+* {forward}`HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_dvd_pow`: Shimura 3.33 — an element of
+  $`\Delta_0(N)` whose determinant $`m` divides a power of the level lies in the
+  $`\Gamma_0(N)`-double coset of $`\operatorname{diag}(1, m)`.
+* {forward}`HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_intWitness`: the same conclusion drawn from
+  an integral witness directly, with no $`\Delta_0(N)` hypothesis.
+* {forward}`HeckeRing.GL2.exists_unimodular_mul_upperTriangular`: the column reduction, stated on
+  its own.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.33.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.33.
 * Ported from [AINTLIB](https://github.com/CBirkbeck/AINTLIB) commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck,
-  `LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean`, declarations
-  `dvd_lowerRight_witness`, `shimura_prop_3_33_gen` and `shimura_prop_3_33`.
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck,
+  [LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean][Props], declarations
+  {forward}`HeckeRing.GL2.dvd_lowerRight_witness`, the general form of Proposition 3.33 and
+  Proposition 3.33 itself.
 
-  Five source declarations are deliberately **not** ported. `exists_mod_clearing` is the
-  Bézout step behind `Int.exists_nonneg_lt_and_dvd_mul_sub`
-  (`TauCeti/Data/Int/LinearCongruence.lean`), which repackages the congruence solver
-  `ZMod.exists_dvd_sub_val_mul`.
-  `diagMat_one_mem_Delta0` and `diagMat_mem_Delta0_of_gcd` are already on main as
-  `natDiagGL_one_mem_Delta0` and
-  `natDiagGL_mem_Delta0_of_coprime`. `fin2_col_scale` exists only to drive the source's
-  entrywise `fin_cases`/`linarith` verification of the final matrix identity, which is done
-  here by factoring `!![1, r; 0, m]` and reusing `HeckeRing.GLn.mapGL_mul_coe_eq_intMatrix`.
-  `coprime_of_gcd_one_dvd_pow` is `Nat.Coprime.pow_right` composed with
-  `Nat.Coprime.coprime_dvd_right` and is used inline instead.
+  Five source declarations are deliberately *not* ported. The source's modular clearing lemma is the
+  Bézout step behind {name}`Int.exists_nonneg_lt_and_dvd_mul_sub`
+  ({module}`TauCeti.Data.Int.LinearCongruence`), which repackages the congruence solver
+  {name (scope := "TauCeti.Data.ZMod.Divisibility")}`ZMod.exists_dvd_sub_val_mul`. The source's
+  membership lemma for $`\operatorname{diag}(1, p)` in $`\Delta_0(N)` and its membership lemma for
+  diagonal matrices with entries coprime to $`N` are already on main as
+  {name (scope := "TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.UpperTriCosets")}`HeckeRing.GL2.natDiagGL_one_mem_Delta0`
+  and
+  {name (scope := "TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Coset")}`HeckeRing.GL2.natDiagGL_mem_Delta0_of_coprime`.
+  The source's column-scaling lemma for $`2 \times 2` matrices exists only to drive the source's
+  entrywise {tactic}`fin_cases`/{tactic}`linarith` verification of the final matrix identity, which
+  is done here by factoring {forward_lean}`!![1, r; 0, m]` and reusing
+  {name}`HeckeRing.GLn.mapGL_mul_coe_eq_intMatrix`. The source's lemma deriving coprimality from a
+  gcd of $`1` and divisibility of a power is {name}`Nat.Coprime.pow_right` composed with
+  {name}`Nat.Coprime.coprime_dvd_right` and is used inline instead.
 
-  The source's `diagMat`/`Delta0_submonoid`/`(Gamma0_pair N).H` vocabulary is
-  `natDiagGL`/`Delta0`/`(Gamma0 N).map (mapGL ℚ)` here; the source's `[NeZero N]` instance,
-  its `β ∈ Δ₀(N)` hypothesis on the general form, and its `0 < m` hypothesis on both forms are
-  dropped as unused or derivable.
+  The source's diagonal-matrix, $`\Delta_0(N)`-submonoid and $`\Gamma_0(N)`-subgroup vocabulary
+  is {name}`HeckeRing.GLn.natDiagGL`, {forward_lean (ns := HeckeRing.GL2)}`Delta0` and
+  {forward_lean (ns := HeckeRing.GL2)}`(CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℚ)`
+  here; the source's {name}`NeZero` $`N` instance, its $`\beta \in \Delta_0(N)` hypothesis on the
+  general form, and its $`0 < m` hypothesis on both forms are dropped as unused or derivable.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[Props]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean
 -/
 
 public section
@@ -77,13 +91,14 @@ open scoped MatrixGroups
 
 namespace HeckeRing.GL2
 
-/-- **Clearing the upper row clears the lower-right entry too.** For an integral matrix whose
-lower-left entry is `N * c₀` and whose determinant is `m`, with the upper-left entry coprime to
-`m`: if `m` divides `A 0 0 * r - A 0 1` then it divides `A 1 1 - N * c₀ * r`.
+/-- *Clearing the upper row clears the lower-right entry too.* For an integral matrix whose
+lower-left entry is $`N \cdot c_0` and whose determinant is {lean}`m`, with the upper-left entry
+coprime to {lean}`m`: if {lean}`m` divides {lean}`A 0 0 * r - A 0 1` then it divides
+{lean}`A 1 1 - N * c₀ * r`.
 
-This is the bookkeeping that lets one column operation put a `Δ₀(N)` representative into the
-shape `diag(1, m)` sits in. The determinant identity does the work; coprimality of `A 0 0` with
-`m` is what lets it be cancelled. -/
+This is the bookkeeping that lets one column operation put a $`\Delta_0(N)` representative into the
+shape $`\operatorname{diag}(1, m)` sits in. The determinant identity does the work; coprimality of
+{lean}`A 0 0` with {lean}`m` is what lets it be cancelled. -/
 private lemma dvd_lowerRight_witness (A : Matrix (Fin 2) (Fin 2) ℤ) (N m : ℕ) (c₀ r : ℤ)
     (hc₀ : A 1 0 = (N : ℤ) * c₀) (hdet : A.det = m) (ham : Int.gcd (A 0 0) m = 1)
     (hm_ar_b : (m : ℤ) ∣ (A 0 0 * r - A 0 1)) :
@@ -99,11 +114,13 @@ private lemma dvd_lowerRight_witness (A : Matrix (Fin 2) (Fin 2) ℤ) (N m : ℕ
   exact ((Int.isCoprime_iff_gcd_eq_one.mpr ham).symm).dvd_of_dvd_mul_left
     (h_key ▸ dvd_add (dvd_refl _) (dvd_mul_of_dvd_left hm_ba _))
 
-/-- **The determinant of an integral witness.** If `A` represents `g ∈ GL₂(ℚ)` entrywise over
-`ℤ` and `g` has determinant `m`, then `A` has determinant `m` over `ℤ`.
+/-- *The determinant of an integral witness.* If {lean}`A` represents
+$`g \in \operatorname{GL}_2(\mathbb{Q})` entrywise over $`\mathbb{Z}` and {lean}`g` has determinant
+{lean}`m`, then {lean}`A` has determinant {lean}`m` over $`\mathbb{Z}`.
 
-The `Δ₀(N)` membership predicate states the determinant on the `ℚ`-side while the column
-reduction works on the `ℤ`-side, so this cast bridge is needed to move between them. -/
+The $`\Delta_0(N)` membership predicate states the determinant on the $`\mathbb{Q}`-side while the
+column reduction works on the $`\mathbb{Z}`-side, so this cast bridge is needed to move between
+them. -/
 lemma det_eq_of_coe_eq_map_intCast (g : GL (Fin 2) ℚ) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hA : (g : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ)) (m : ℕ)
     (hdet : (g : Matrix (Fin 2) (Fin 2) ℚ).det = (m : ℚ)) :
@@ -115,12 +132,12 @@ lemma det_eq_of_coe_eq_map_intCast (g : GL (Fin 2) ℚ) (A : Matrix (Fin 2) (Fin
     ring
   exact_mod_cast h
 
-/-- **The cofactor pair is unimodular.** Given the two divisibility witnesses `q₁, q₂` produced
-by the column reduction, the matrix `!![A 0 0, -q₁; N * c₀, q₂]` has determinant one.
+/-- *The cofactor pair is unimodular.* Given the two divisibility witnesses $`q_1, q_2` produced
+by the column reduction, the matrix {lean}`!![A 0 0, -q₁; N * c₀, q₂]` has determinant one.
 
-The identity holds after multiplying by `m` — that is just `det A = m` rearranged — and `m ≠ 0`
-cancels it. Split out of `exists_unimodular_mul_upperTriangular` to keep that proof under the
-decomposition threshold. -/
+The identity holds after multiplying by {lean}`m` — that is just {lean}`det A = m` rearranged — and
+$`m \ne 0` cancels it. Split out of {forward}`exists_unimodular_mul_upperTriangular` to keep that
+proof under the decomposition threshold. -/
 private lemma cofactor_pair_unimodular (A : Matrix (Fin 2) (Fin 2) ℤ) (N m : ℕ) (hm_pos : 0 < m)
     (c₀ r q₁ q₂ : ℤ) (hc₀ : A 1 0 = (N : ℤ) * c₀) (hdet : A.det = m)
     (hq₁ : A 0 0 * r - A 0 1 = (m : ℤ) * q₁)
@@ -138,15 +155,16 @@ private lemma cofactor_pair_unimodular (A : Matrix (Fin 2) (Fin 2) ℤ) (N m : �
   have hm_ne : (m : ℤ) ≠ 0 := by omega
   exact mul_right_cancel₀ hm_ne h1
 
-/-- **The upper-triangular normal form of the column reduction.** An integral matrix with
-lower-left entry divisible by `N`, determinant `m`, and upper-left entry coprime to `m`,
-factors as `L * !![1, r; 0, m]` with `L` again of that `Γ₀`-shape — determinant one and
-lower-left entry divisible by `N` — and `r` reduced into `[0, m)`.
+/-- *The upper-triangular normal form of the column reduction.* An integral matrix with lower-left
+entry divisible by {lean}`N`, determinant {lean}`m`, and upper-left entry coprime to {lean}`m`,
+factors as {forward_lean}`L * !![1, r; 0, m]` with $`L` again of that $`\Gamma_0`-shape —
+determinant one and lower-left entry divisible by {lean}`N` — and $`r` reduced into $`[0, m)`.
 
-This is the column reduction behind Shimura 3.33: it exhibits `A` in the left `Γ₀(N)`-coset of
-the upper-triangular representative `!![1, r; 0, m]`. No separate positivity hypothesis on
-`det A` is required beyond `hm_pos` and `hdet`, which already pin the determinant down; the
-source carries such a hypothesis as well and never uses it. -/
+This is the column reduction behind Shimura 3.33: it exhibits {lean}`A` in the left
+$`\Gamma_0(N)`-coset of the upper-triangular representative {forward_lean}`!![1, r; 0, m]`. No
+separate positivity hypothesis on {lean}`det A` is required beyond {lean}`hm_pos` and {lean}`hdet`,
+which already pin the determinant down; the source carries such a hypothesis as well and never uses
+it. -/
 lemma exists_unimodular_mul_upperTriangular (N : ℕ) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hAN : (N : ℤ) ∣ A 1 0) (m : ℕ) (hm_pos : 0 < m) (hdet : A.det = m)
     (ham : Int.gcd (A 0 0) m = 1) :
@@ -173,14 +191,15 @@ lemma exists_unimodular_mul_upperTriangular (N : ℕ) (A : Matrix (Fin 2) (Fin 2
         Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] <;>
       first | exact h00 | exact h01 | exact h10 | exact h11
 
-/-- **The reduced representative splits off its shear.** `!![1, r; 0, m]` is `diag(1, m)`
-followed by the unipotent `!![1, r; 0, 1]`.
+/-- *The reduced representative splits off its shear.* {lean}`!![1, r; 0, m]` is
+$`\operatorname{diag}(1, m)` followed by the unipotent {lean}`!![1, r; 0, 1]`.
 
-This one identity is what upgrades the column reduction from a *left*-coset statement to a
-double-coset one. `exists_unimodular_mul_upperTriangular` puts `A` in the left `Γ₀(N)`-coset of
-`!![1, r; 0, m]`, which still mentions `r`; splitting the shear off on the right moves `r` into
-a second `Γ₀(N)` factor, where it is harmless, a unipotent upper-triangular matrix having
-lower-left entry `0` and so lying in `Γ₀(N)` for every level. -/
+This one identity is what upgrades the column reduction from a _left_-coset statement to a
+double-coset one. {name}`exists_unimodular_mul_upperTriangular` puts $`A` in the left
+$`\Gamma_0(N)`-coset of {lean}`!![1, r; 0, m]`, which still mentions {lean}`r`; splitting the shear
+off on the right moves {lean}`r` into a second $`\Gamma_0(N)` factor, where it is harmless, a
+unipotent upper-triangular matrix having lower-left entry $`0` and so lying in $`\Gamma_0(N)` for
+every level. -/
 private lemma upperTriangular_eq_diagonal_mul_unipotent (m : ℕ) (r : ℤ) :
     (Matrix.of ![![(1 : ℤ), r], ![0, (m : ℤ)]]) =
       Matrix.diagonal (fun i ↦ ((![1, m] : Fin 2 → ℕ) i : ℤ)) *
@@ -188,10 +207,11 @@ private lemma upperTriangular_eq_diagonal_mul_unipotent (m : ℕ) (r : ℤ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal_apply]
 
-/-- A `GL₂(ℚ)` element whose determinant equals a natural number forces that number to be
-positive: an invertible matrix has nonzero determinant, and a nonzero natural is positive.
+/-- A $`\operatorname{GL}_2(\mathbb{Q})` element whose determinant equals a natural number forces
+that number to be positive: an invertible matrix has nonzero determinant, and a nonzero natural is
+positive.
 
-Kept separate so the two main results can drop `0 < m` from their hypotheses without carrying
+Kept separate so the two main results can drop $`0 < m` from their hypotheses without carrying
 the derivation inline. -/
 private lemma pos_of_det_eq_natCast (β : GL (Fin 2) ℚ) (m : ℕ)
     (hdet : (β : Matrix (Fin 2) (Fin 2) ℚ).det = (m : ℚ)) : 0 < m :=
@@ -200,13 +220,14 @@ private lemma pos_of_det_eq_natCast (β : GL (Fin 2) ℚ) (m : ℕ)
     rw [hdet] at hne
     exact_mod_cast hne)
 
-/-- **Shimura 3.33, from an integral witness.** An element of `GL₂(ℚ)` with an integral matrix
-`A` whose lower-left entry is divisible by `N`, whose determinant is `m`, and whose upper-left
-entry is coprime to `m`, lies in the `Γ₀(N)`-double coset of `diag(1, m)`.
+/-- *Shimura 3.33, from an integral witness.* An element of $`\operatorname{GL}_2(\mathbb{Q})` with
+an integral matrix {lean}`A` whose lower-left entry is divisible by {lean}`N`, whose determinant is
+{lean}`m`, and whose upper-left entry is coprime to {lean}`m`, lies in the $`\Gamma_0(N)`-double
+coset of $`\operatorname{diag}(1, m)`.
 
-Membership of `Δ₀(N)` is deliberately **not** assumed: the proof uses exactly the three facts
-about `A` that `mem_Delta0_iff` would hand over. Positivity of `m` is likewise not assumed —
-`β` is invertible, so its determinant is nonzero. -/
+Membership of $`\Delta_0(N)` is deliberately *not* assumed: the proof uses exactly the three facts
+about {lean}`A` that {name}`mem_Delta0_iff` would hand over. Positivity of {lean}`m` is likewise not
+assumed — {lean}`β` is invertible, so its determinant is nonzero. -/
 theorem mem_doubleCoset_natDiagGL_of_intWitness (N m : ℕ) (β : GL (Fin 2) ℚ)
     (A : Matrix (Fin 2) (Fin 2) ℤ)
     (hA : (β : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -232,12 +253,13 @@ theorem mem_doubleCoset_natDiagGL_of_intWitness (N m : ℕ) (β : GL (Fin 2) ℚ
       ModularGroup.coe_T_zpow, hA, hA_eq,
       upperTriangular_eq_diagonal_mul_unipotent, ← mul_assoc]
 
-/-- **Shimura, Proposition 3.33.** An element of `Δ₀(N)` whose determinant `m` divides a power
-of the level lies in the `Γ₀(N)`-double coset of `diag(1, m)`.
+/-- *Shimura, Proposition 3.33.* An element of $`\Delta_0(N)` whose determinant {lean}`m` divides a
+power of the level lies in the $`\Gamma_0(N)`-double coset of $`\operatorname{diag}(1, m)`.
 
-This is the `N`-supported determinant case. `Gamma0/DoubleCoset.lean` settles the coprime case
-`gcd(m, N) = 1`; a determinant of neither kind is treated by neither file, as the
-module docstring records. -/
+This is the {lean}`N`-supported determinant case.
+{Lean.Doc.module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.DoubleCoset` settles the coprime case
+$`\gcd(m, N) = 1`; a determinant of neither kind is treated by neither file, as the module docstring
+records. -/
 theorem mem_doubleCoset_natDiagGL_of_dvd_pow (N m : ℕ) (k : ℕ) (hm_dvd : m ∣ N ^ k)
     (β : GL (Fin 2) ℚ) (hβ : β ∈ Delta0 N)
     (hdet : (β : Matrix (Fin 2) (Fin 2) ℚ).det = (m : ℚ)) :

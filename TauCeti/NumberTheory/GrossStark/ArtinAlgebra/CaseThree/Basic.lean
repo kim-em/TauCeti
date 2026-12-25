@@ -15,69 +15,82 @@ import Mathlib.RingTheory.Noetherian.Nilpotent
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
 import TauCeti.RingTheory.MvPolynomial.Ideal
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin algebra of Case 3 in the Gross–Stark conjecture
 
-Let `R` be a commutative ring, `ι` a nonempty finite type with `r = #ι` elements, `1 ≤ t ≤ s`
-natural numbers and `a, c ∈ R`. This file defines the commutative `R`-algebra
+Let $`R` be a commutative ring, $`\iota` a nonempty finite type with $`r = \#\iota` elements,
+$`1 \le t \le s` natural numbers and $`a, c \in R`. This file defines the commutative $`R`-algebra
 
-`W₃ = R[π, y, ε_i (i ∈ ι)] / (π^(s+1), y^(t+1), y (π − y), y^t − c π^s,
-  ε_i², π ε_i, y ε_i, ∏_i ε_i − (-1)^(s+1) a π^s)`
+$`W_3 = R[\pi, y, \varepsilon_i \ (i \in \iota)] / (\pi^{s+1}, y^{t+1}, y (\pi - y), y^t - c \pi^s, \varepsilon_i^2, \pi \varepsilon_i, y \varepsilon_i, \prod_i \varepsilon_i - (-1)^{s+1} a \pi^s)`
 
 with its universal property and its augmentation; its normal form is in
-`TauCeti.NumberTheory.GrossStark.ArtinAlgebra.CaseThree.NormalForm`.
+{module -checked}`TauCeti.NumberTheory.GrossStark.ArtinAlgebra.CaseThree.NormalForm`.
 
-In the proof of the Gross–Stark conjecture by Dasgupta, Kakde and Ventullo, `R` is a finite
-extension `E` of `ℚ_p`, `ι` indexes the primes `𝔮_i` above `p` at which the character `χ` is
-trivial, `s` is the order of vanishing of the `p`-adic `L`-function of `χ` at `s = 0`, `t` the one
-of `χ⁻¹`, `a` the leading coefficient of the former, and `c` the weight-one value of a power
-series `W₀` with `W = π^(s-t) W₀`. When every prime above `p` is exceptional and `s > t ≥ r`
-(their Case 3), the image of the Hecke algebra acting on the Hecke orbit of the Gross–Stark cusp
-form modulo `π^(s+1)` is identified with `W₃`: `π` is the weight-one coordinate, `y` is the image
-of an auxiliary Hecke operator `Y` and `ε_i` is the image of `U_{𝔮_i} − 1`. The leading-term
-identity is then read off from determinants with entries in `W₃`, using its normal form, the
-leading line of `z = π − y` in the `𝔪`-adic filtration, where `𝔪` is the augmentation ideal, and
-the `y`-adic filtration `y^n W₃`.
+In the proof of the Gross–Stark conjecture by Dasgupta, Kakde and Ventullo, $`R` is a finite
+extension $`E` of $`\mathbb{Q}_p`, $`\iota` indexes the primes $`\mathfrak{q}_i` above $`p` at which
+the character $`\chi` is trivial, $`s` is the order of vanishing of the $`p`-adic $`L`-function of
+$`\chi` at $`s = 0`, $`t` the one of $`\chi^{-1}`, $`a` the leading coefficient of the former, and
+$`c` the weight-one value of a power series $`W_0` with $`W = \pi^{s-t} W_0`. When every prime above
+$`p` is exceptional and $`s > t \ge r` (their Case 3), the image of the Hecke algebra acting on the
+Hecke orbit of the Gross–Stark cusp form modulo $`\pi^{s+1}` is identified with $`W_3`: $`\pi` is
+the weight-one coordinate, {forward (full := TauCeti.GrossStark.CaseThreeAlgebra.y)}`y` is the image
+of an auxiliary Hecke operator $`Y` and $`\varepsilon_i` is the image of $`U_{\mathfrak{q}_i} - 1`.
+The leading-term identity is then read off from determinants with entries in $`W_3`, using its
+normal form, the leading line of $`z = \pi - y` in the $`\mathfrak{m}`-adic filtration, where
+$`\mathfrak{m}` is the augmentation ideal, and the
+{forward (full := TauCeti.GrossStark.CaseThreeAlgebra.y)}`y`-adic filtration $`y^n W_3`.
 
-Dasgupta, Kakde and Ventullo write the fourth relation as `π^t W − y^t`. Given `π^(s+1) = 0`, the
-product `π^t W = π^s W₀(π)` only sees the constant term `c` of `W₀`
-(`TauCeti.GrossStark.CaseThreeAlgebra.pi_pow_mul_aeval`), so modulo the other relations that
-relation is `y^t − c π^s`, which is the form used here; the relation with `W` holds in `W₃`
-(`TauCeti.GrossStark.CaseThreeAlgebra.pi_pow_mul_aeval_eq`).
+Dasgupta, Kakde and Ventullo write the fourth relation as $`\pi^t W - y^t`. Given $`\pi^{s+1} = 0`,
+the product $`\pi^t W = \pi^s W_0(\pi)` only sees the constant term $`c` of $`W_0`
+({forward}`TauCeti.GrossStark.CaseThreeAlgebra.pi_pow_mul_aeval`), so modulo the other relations
+that relation is $`y^t - c \pi^s`, which is the form used here; the relation with $`W` holds in
+$`W_3` ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.pi_pow_mul_aeval_eq`).
 
 ## Main definitions
 
-* `TauCeti.GrossStark.CaseThreeAlgebra R ι s t a c`: the algebra `W₃`, as a quotient of
-  `MvPolynomial (Option (Option ι)) R` (the variable `none` is `π`, the variable `some none` is
-  `y` and the variable `some (some i)` is `ε_i`).
-* `TauCeti.GrossStark.CaseThreeAlgebra.pi`, `TauCeti.GrossStark.CaseThreeAlgebra.y`,
-  `TauCeti.GrossStark.CaseThreeAlgebra.eps`: the generators.
-* `TauCeti.GrossStark.CaseThreeAlgebra.lift`: the universal property.
-* `TauCeti.GrossStark.CaseThreeAlgebra.augmentation`: the augmentation `W₃ → R`, killing every
-  generator.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra` (with parameters $`R, \iota, s, t, a, c`):
+  the algebra $`W_3`, as a quotient of
+  $`\operatorname{MvPolynomial}(\operatorname{Option}(\operatorname{Option}(\iota)), R)` (the
+  variable {name}`none` is $`\pi`, the variable {lean}`some none` is
+  {forward (full := TauCeti.GrossStark.CaseThreeAlgebra.y)}`y` and the variable
+  {forward_lean}`some (some i)` is $`\varepsilon_i`).
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.pi`,
+  {forward}`TauCeti.GrossStark.CaseThreeAlgebra.y`,
+  {forward}`TauCeti.GrossStark.CaseThreeAlgebra.eps`: the generators.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.lift`: the universal property.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.augmentation`: the augmentation $`W_3 \to R`,
+  killing every generator.
 
 ## Main statements
 
-* `TauCeti.GrossStark.CaseThreeAlgebra.y_pow_eq_smul_pi_pow`: `y^t = c π^s`.
-* `TauCeti.GrossStark.CaseThreeAlgebra.prod_eps`: `∏_i ε_i = (-1)^(s+1) a π^s`, and
-  `TauCeti.GrossStark.CaseThreeAlgebra.prod_eps_eq_smul_y_pow`: if `c b = (-1)^(s-t) a` then
-  `∏_i ε_i = (-1)^(t+1) b y^t`.
-* `TauCeti.GrossStark.CaseThreeAlgebra.sub_pow_eq`: with `z = π − y`, `z^n = π^n − y^n` for
-  `n ≠ 0`, and `TauCeti.GrossStark.CaseThreeAlgebra.y_mul_sub`: `y z = 0`.
-* `TauCeti.GrossStark.CaseThreeAlgebra.ker_augmentation`: the augmentation ideal is generated by
-  `π`, `y` and the `ε_i`, and `TauCeti.GrossStark.CaseThreeAlgebra.isNilpotent_ker_augmentation`:
-  it is nilpotent. Over a field `K`, `W₃` is therefore a local ring whose maximal ideal is the
-  augmentation ideal (`TauCeti.GrossStark.CaseThreeAlgebra.maximalIdeal_eq`), with residue field
-  `K` (`TauCeti.GrossStark.CaseThreeAlgebra.residueFieldEquiv`).
-* `TauCeti.GrossStark.CaseThreeAlgebra.ker_augmentation_mul_span_y`: `𝔪 · y W₃ = y² W₃`, so that
-  for `n ≠ 0` every element of `y^n W₃` is a multiple of `y^n` modulo `y^(n+1) W₃`
-  (`TauCeti.GrossStark.CaseThreeAlgebra.y_pow_mul_sub_smul_mem_span`). The `y`-adic filtration
-  differs from the `𝔪`-adic one: `y^t = c π^s` lies in `𝔪^s`.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.y_pow_eq_smul_pi_pow`: $`y^t = c \pi^s`.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.prod_eps`:
+  $`\prod_i \varepsilon_i = (-1)^{s+1} a \pi^s`, and
+  {forward}`TauCeti.GrossStark.CaseThreeAlgebra.prod_eps_eq_smul_y_pow`: if $`c b = (-1)^{s-t} a`
+  then $`\prod_i \varepsilon_i = (-1)^{t+1} b y^t`.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.sub_pow_eq`: with $`z = \pi - y`,
+  $`z^n = \pi^n - y^n` for $`n \ne 0`, and {forward}`TauCeti.GrossStark.CaseThreeAlgebra.y_mul_sub`:
+  $`y z = 0`.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.ker_augmentation`: the augmentation ideal is
+  generated by $`\pi`, {forward (full := TauCeti.GrossStark.CaseThreeAlgebra.y)}`y` and the
+  $`\varepsilon_i`, and {forward}`TauCeti.GrossStark.CaseThreeAlgebra.isNilpotent_ker_augmentation`:
+  it is nilpotent. Over a field $`K`, $`W_3` is therefore a local ring whose maximal ideal is the
+  augmentation ideal ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.maximalIdeal_eq`), with residue
+  field $`K` ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.residueFieldEquiv`).
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.ker_augmentation_mul_span_y`:
+  $`\mathfrak{m} \cdot y W_3 = y^2 W_3`, so that for $`n \ne 0` every element of $`y^n W_3` is a
+  multiple of $`y^n` modulo $`y^{n+1} W_3`
+  ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.y_pow_mul_sub_smul_mem_span`). The
+  {forward (full := TauCeti.GrossStark.CaseThreeAlgebra.y)}`y`-adic filtration differs from the
+  $`\mathfrak{m}`-adic one: $`y^t = c \pi^s` lies in $`\mathfrak{m}^s`.
 
 ## References
 
-* S. Dasgupta, M. Kakde and K. Ventullo, *On the Gross–Stark conjecture*, Annals of Mathematics
+* S. Dasgupta, M. Kakde and K. Ventullo, _On the Gross–Stark conjecture_, Annals of Mathematics
   188 (2018), §3.5, Theorem 3.8 and its proof, pp. 855–856, and §5.2, pp. 867–868.
 -/
 
@@ -91,9 +104,11 @@ namespace TauCeti.GrossStark
 
 variable (R : Type*) [CommRing R] (ι : Type*) [Fintype ι] (s t : ℕ) (a c : R)
 
-/-- The defining relations of the Case 3 Artin algebra, in the variables `X none = π`,
-`X (some none) = y` and `X (some (some i)) = ε_i`: `π^(s+1)`, `y^(t+1)`, `y (π − y)`,
-`y^t − c π^s`, `∏_i ε_i − (-1)^(s+1) a π^s`, `ε_i²`, `π ε_i` and `y ε_i`. -/
+/-- The defining relations of the Case 3 Artin algebra, in the variables
+$`X(\operatorname{none}) = \pi`, {lean}`(X (some none) : MvPolynomial (Option (Option ι)) R)` $`= y`
+and $`X(\operatorname{some}(\operatorname{some}(i))) = \varepsilon_i`: $`\pi^{s+1}`, $`y^{t+1}`,
+$`y (\pi - y)`, $`y^t - c \pi^s`, $`\prod_i \varepsilon_i - (-1)^{s+1} a \pi^s`, $`\varepsilon_i^2`,
+$`\pi \varepsilon_i` and $`y \varepsilon_i`. -/
 def CaseThreeAlgebra.relations : Set (MvPolynomial (Option (Option ι)) R) :=
   {X none ^ (s + 1), X (some none) ^ (t + 1), X (some none) * (X none - X (some none)),
     X (some none) ^ t - C c * X none ^ s,
@@ -103,9 +118,8 @@ def CaseThreeAlgebra.relations : Set (MvPolynomial (Option (Option ι)) R) :=
     Set.range (fun i => X (some none) * X (some (some i)))
 
 /-- The Artin algebra
-`W₃ = R[π, y, ε_i] / (π^(s+1), y^(t+1), y (π − y), y^t − c π^s, ε_i², π ε_i, y ε_i,
-∏_i ε_i − (-1)^(s+1) a π^s)` of Case 3 of the Gross–Stark conjecture
-(Dasgupta–Kakde–Ventullo, §3.5). -/
+$`W_3 = R[\pi, y, \varepsilon_i] / (\pi^{s+1}, y^{t+1}, y (\pi - y), y^t - c \pi^s, \varepsilon_i^2, \pi \varepsilon_i, y \varepsilon_i, \prod_i \varepsilon_i - (-1)^{s+1} a \pi^s)`
+of Case 3 of the Gross–Stark conjecture (Dasgupta–Kakde–Ventullo, §3.5). -/
 def CaseThreeAlgebra :=
   MvPolynomial (Option (Option ι)) R ⧸ Ideal.span (CaseThreeAlgebra.relations R ι s t a c)
 
@@ -149,15 +163,15 @@ lemma ker_mk :
       Ideal.span (relations R ι s t a c) :=
   Ideal.Quotient.mkₐ_ker R _
 
-/-- The generator `π` (in the application, the weight-one coordinate). -/
+/-- The generator $`\pi` (in the application, the weight-one coordinate). -/
 def pi : CaseThreeAlgebra R ι s t a c :=
   mk R ι s t a c (X none)
 
-/-- The generator `y` (in the application, the image of the auxiliary Hecke operator `Y`). -/
+/-- The generator {name}`y` (in the application, the image of the auxiliary Hecke operator $`Y`). -/
 def y : CaseThreeAlgebra R ι s t a c :=
   mk R ι s t a c (X (some none))
 
-/-- The generator `ε_i` (in the application, the image of `U_{𝔮_i} − 1`). -/
+/-- The generator $`\varepsilon_i` (in the application, the image of $`U_{\mathfrak{q}_i} - 1`). -/
 def eps (i : ι) : CaseThreeAlgebra R ι s t a c :=
   mk R ι s t a c (X (some (some i)))
 
@@ -196,7 +210,7 @@ lemma y_pow_succ_eq_zero : y R ι s t a c ^ (t + 1) = 0 := by
 lemma y_pow_eq_zero {n : ℕ} (hn : t < n) : y R ι s t a c ^ n = 0 :=
   pow_eq_zero_of_le hn (y_pow_succ_eq_zero R ι s t a c)
 
-/-- The relation `y (π − y) = 0`. -/
+/-- The relation $`y (\pi - y) = 0`. -/
 @[simp]
 lemma y_mul_sub : y R ι s t a c * (pi R ι s t a c - y R ι s t a c) = 0 := by
   have h := mk_eq_zero_of_mem R ι s t a c (p := X (some none) * (X none - X (some none)))
@@ -217,7 +231,8 @@ lemma pi_mul_y_pow {n : ℕ} (hn : n ≠ 0) :
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   rw [pow_succ, ← mul_assoc, mul_comm _ (y R ι s t a c ^ n), mul_assoc, pi_mul_y, ← pow_add]
 
-/-- Products of powers of `π` and of `y` are powers of `y`, as soon as `y` occurs. -/
+/-- Products of powers of $`\pi` and of {name}`y` are powers of {name}`y`, as soon as {name}`y`
+occurs. -/
 @[simp]
 lemma pi_pow_mul_y_pow (k : ℕ) {l : ℕ} (hl : l ≠ 0) :
     pi R ι s t a c ^ k * y R ι s t a c ^ l = y R ι s t a c ^ (k + l) := by
@@ -227,14 +242,15 @@ lemma pi_pow_mul_y_pow (k : ℕ) {l : ℕ} (hl : l ≠ 0) :
     rw [pow_succ', mul_assoc, ih, pi_mul_y_pow R ι s t a c (by omega)]
     ring_nf
 
-/-- The relation `y^t = c π^s`. -/
+/-- The relation $`y^t = c \pi^s`. -/
 @[simp]
 lemma y_pow_eq_smul_pi_pow : y R ι s t a c ^ t = c • pi R ι s t a c ^ s := by
   have h := mk_eq_zero_of_mem R ι s t a c (p := X (some none) ^ t - C c * X none ^ s)
     (by simp [relations])
   simpa [sub_eq_zero, Algebra.smul_def] using h
 
-/-- In the product `π^s W₀(π)`, the polynomial `W₀` only contributes its constant term. -/
+/-- In the product $`\pi^s W_0(\pi)`, the polynomial {lean}`W₀` only contributes its constant term.
+-/
 lemma pi_pow_mul_aeval (W₀ : Polynomial R) :
     pi R ι s t a c ^ s * Polynomial.aeval (pi R ι s t a c) W₀ =
       W₀.coeff 0 • pi R ι s t a c ^ s := by
@@ -244,8 +260,8 @@ lemma pi_pow_mul_aeval (W₀ : Polynomial R) :
   rw [h, mul_add, ← mul_assoc, ← pow_succ, pi_pow_succ_eq_zero, zero_mul, zero_add,
     Algebra.smul_def, mul_comm]
 
-/-- The relation `π^t W(π) = y^t` of Dasgupta–Kakde–Ventullo, for `W = X^(s-t) W₀` with `W₀` a
-polynomial with constant term `c`. -/
+/-- The relation $`\pi^t W(\pi) = y^t` of Dasgupta–Kakde–Ventullo, for $`W = X^{s-t} W_0` with
+{lean}`W₀` a polynomial with constant term {lean}`c`. -/
 lemma pi_pow_mul_aeval_eq (hts : t ≤ s) {W₀ : Polynomial R} (hW₀ : W₀.coeff 0 = c) :
     pi R ι s t a c ^ t * Polynomial.aeval (pi R ι s t a c) (Polynomial.X ^ (s - t) * W₀) =
       y R ι s t a c ^ t := by
@@ -303,16 +319,16 @@ lemma y_pow_mul_eps {k : ℕ} (hk : k ≠ 0) (i : ι) : y R ι s t a c ^ k * eps
 lemma eps_mul_y_pow {k : ℕ} (hk : k ≠ 0) (i : ι) : eps R ι s t a c i * y R ι s t a c ^ k = 0 := by
   rw [mul_comm, y_pow_mul_eps R ι s t a c hk]
 
-/-- The top relation: the product of all `ε_i` is `(-1)^(s+1) a π^s`. -/
+/-- The top relation: the product of all $`\varepsilon_i` is $`(-1)^{s+1} a \pi^s`. -/
 @[simp]
 lemma prod_eps : ∏ i, eps R ι s t a c i = ((-1) ^ (s + 1) * a) • pi R ι s t a c ^ s := by
   have h := mk_eq_zero_of_mem R ι s t a c
     (p := ∏ i, X (some (some i)) - C ((-1) ^ (s + 1) * a) * X none ^ s) (by simp [relations])
   simpa [sub_eq_zero, Algebra.smul_def] using h
 
-/-- The top relation in terms of `y`: if `c b = (-1)^(s-t) a`, then
-`∏_i ε_i = (-1)^(t+1) b y^t`. In the application `b` is the leading coefficient of the `p`-adic
-`L`-function of the inverse character. -/
+/-- The top relation in terms of {name}`y`: if $`c b = (-1)^{s-t} a`, then
+$`\prod_i \varepsilon_i = (-1)^{t+1} b y^t`. In the application {lean}`b` is the leading coefficient
+of the $`p`-adic $`L`-function of the inverse character. -/
 lemma prod_eps_eq_smul_y_pow (hts : t ≤ s) {b : R} (hb : c * b = (-1) ^ (s - t) * a) :
     ∏ i, eps R ι s t a c i = ((-1) ^ (t + 1) * b) • y R ι s t a c ^ t := by
   have hsign : (-1 : R) ^ (s + 1) = (-1) ^ (t + 1) * (-1) ^ (s - t) := by
@@ -323,7 +339,8 @@ lemma prod_eps_eq_smul_y_pow (hts : t ≤ s) {b : R} (hb : c * b = (-1) ^ (s - t
   congr 1
   ring
 
-/-- With `z = π − y`, the powers of `z` are the differences of the powers of `π` and of `y`. -/
+/-- With $`z = \pi - y`, the powers of $`z` are the differences of the powers of $`\pi` and of
+{name}`y`. -/
 lemma sub_pow_eq {n : ℕ} (hn : n ≠ 0) :
     (pi R ι s t a c - y R ι s t a c) ^ n = pi R ι s t a c ^ n - y R ι s t a c ^ n := by
   induction n with
@@ -364,10 +381,11 @@ private lemma aeval_eq_zero_of_mem :
   · simp [hxe]
   · simp [hue]
 
-/-- The universal property of the Case 3 Artin algebra: elements `x`, `u` and `e i` of a
-commutative `R`-algebra satisfying `x^(s+1) = 0`, `u^(t+1) = 0`, `u (x − u) = 0`,
-`u^t = c x^s`, `e i ^ 2 = 0`, `x * e i = 0`, `u * e i = 0` and `∏_i e i = (-1)^(s+1) a x^s`
-define an `R`-algebra map sending `π` to `x`, `y` to `u` and `ε_i` to `e i`. -/
+/-- The universal property of the Case 3 Artin algebra: elements {lean}`x`, {lean}`u` and $`e(i)` of
+a commutative {lean}`R`-algebra satisfying $`x^{s+1} = 0`, $`u^{t+1} = 0`, $`u (x - u) = 0`,
+$`u^t = c x^s`, $`e i^2 = 0`, $`x \cdot e(i) = 0`, $`u \cdot e(i) = 0` and
+$`\prod_i e i = (-1)^{s+1} a x^s` define an {lean}`R`-algebra map sending $`\pi` to {lean}`x`,
+{name}`y` to {lean}`u` and $`\varepsilon_i` to $`e(i)`. -/
 def lift : CaseThreeAlgebra R ι s t a c →ₐ[R] A :=
   Ideal.Quotient.liftₐ _
     (aeval (fun o : Option (Option ι) => o.elim x fun o' => o'.elim u e))
@@ -392,8 +410,8 @@ lemma lift_y : lift x u e hx hu hxu hc he hxe hue htop (y R ι s t a c) = u := b
 lemma lift_eps (i : ι) : lift x u e hx hu hxu hc he hxe hue htop (eps R ι s t a c i) = e i := by
   rw [← mk_X_some_some, lift_mk, aeval_X, Option.elim_some, Option.elim_some]
 
-/-- Algebra maps out of the Case 3 Artin algebra are determined by the images of `π`, of `y` and
-of the `ε_i`. -/
+/-- Algebra maps out of the Case 3 Artin algebra are determined by the images of $`\pi`, of
+{name}`y` and of the $`\varepsilon_i`. -/
 @[ext]
 lemma hom_ext {B : Type*} [Semiring B] [Algebra R B]
     {f g : CaseThreeAlgebra R ι s t a c →ₐ[R] B}
@@ -414,7 +432,7 @@ section augmentation
 
 variable [Nonempty ι] [NeZero s] [NeZero t]
 
-/-- The augmentation `W₃ → R`, sending `π`, `y` and every `ε_i` to `0`. -/
+/-- The augmentation $`W_3 \to R`, sending $`\pi`, {name}`y` and every $`\varepsilon_i` to $`0`. -/
 def augmentation : CaseThreeAlgebra R ι s t a c →ₐ[R] R :=
   lift 0 0 0 (by simp) (by simp) (by simp)
     (by simp [zero_pow (NeZero.ne t), zero_pow (NeZero.ne s)]) (by simp) (by simp) (by simp) (by
@@ -445,7 +463,8 @@ lemma augmentation_mk (p : MvPolynomial (Option (Option ι)) R) :
     rcases o with _ | _ | _ <;> rfl
   rw [augmentation, lift_mk, h, aeval_zero, Algebra.algebraMap_self, RingHom.id_apply]
 
-/-- The augmentation ideal `𝔪` is generated by `π`, `y` and the `ε_i`. -/
+/-- The augmentation ideal $`\mathfrak{m}` is generated by $`\pi`, {name}`y` and the
+$`\varepsilon_i`. -/
 lemma ker_augmentation :
     RingHom.ker (augmentation R ι s t a c : CaseThreeAlgebra R ι s t a c →+* R) =
       Ideal.span
@@ -483,42 +502,42 @@ lemma maximalIdeal_eq {K : Type*} [Field K] (b d : K) :
       RingHom.ker (augmentation K ι s t b d : CaseThreeAlgebra K ι s t b d →+* K) :=
   (IsLocalRing.eq_maximalIdeal (isMaximal_ker_augmentation ι s t b d)).symm
 
-/-- Over a field `K`, the residue field of the Case 3 Artin algebra is `K`, through the
+/-- Over a field {lean}`K`, the residue field of the Case 3 Artin algebra is {lean}`K`, through the
 augmentation. -/
 def residueFieldEquiv {K : Type*} [Field K] (b d : K) :
     IsLocalRing.ResidueField (CaseThreeAlgebra K ι s t b d) ≃ₐ[K] K :=
   residueFieldAlgEquivOfSurjective (augmentation_surjective K ι s t b d)
 
-/-- The residue field equivalence sends the residue of `x` to its augmentation. -/
+/-- The residue field equivalence sends the residue of {lean}`x` to its augmentation. -/
 @[simp]
 lemma residueFieldEquiv_residue {K : Type*} [Field K] (b d : K)
     (x : CaseThreeAlgebra K ι s t b d) :
     residueFieldEquiv ι s t b d (IsLocalRing.residue _ x) = augmentation K ι s t b d x :=
   residueFieldAlgEquivOfSurjective_residue _ x
 
-/-- Over a field, `π` lies in the maximal ideal, so its residue is zero. -/
+/-- Over a field, $`\pi` lies in the maximal ideal, so its residue is zero. -/
 @[simp]
 lemma residue_pi {K : Type*} [Field K] (b d : K) :
     IsLocalRing.residue _ (pi K ι s t b d) = 0 := by
   rw [IsLocalRing.residue_eq_zero_iff, maximalIdeal_eq, RingHom.mem_ker, RingHom.coe_coe,
     augmentation_pi]
 
-/-- Over a field, `y` lies in the maximal ideal, so its residue is zero. -/
+/-- Over a field, {name}`y` lies in the maximal ideal, so its residue is zero. -/
 @[simp]
 lemma residue_y {K : Type*} [Field K] (b d : K) :
     IsLocalRing.residue _ (y K ι s t b d) = 0 := by
   rw [IsLocalRing.residue_eq_zero_iff, maximalIdeal_eq, RingHom.mem_ker, RingHom.coe_coe,
     augmentation_y]
 
-/-- Over a field, each `ε_i` lies in the maximal ideal, so its residue is zero. -/
+/-- Over a field, each $`\varepsilon_i` lies in the maximal ideal, so its residue is zero. -/
 @[simp]
 lemma residue_eps {K : Type*} [Field K] (b d : K) (i : ι) :
     IsLocalRing.residue _ (eps K ι s t b d i) = 0 := by
   rw [IsLocalRing.residue_eq_zero_iff, maximalIdeal_eq, RingHom.mem_ker, RingHom.coe_coe,
     augmentation_eps]
 
-/-- The first step of the `y`-adic filtration: `𝔪 · y W₃ = y² W₃`, where `𝔪` is the augmentation
-ideal. -/
+/-- The first step of the {name}`y`-adic filtration: $`\mathfrak{m} \cdot y W_3 = y^2 W_3`, where
+$`\mathfrak{m}` is the augmentation ideal. -/
 lemma ker_augmentation_mul_span_y :
     RingHom.ker (augmentation R ι s t a c : CaseThreeAlgebra R ι s t a c →+* R) *
         Ideal.span {y R ι s t a c} =
@@ -538,8 +557,8 @@ lemma ker_augmentation_mul_span_y :
   · rw [Ideal.span_le, Set.singleton_subset_iff, sq]
     exact Ideal.subset_span ⟨_, Set.mem_insert_of_mem _ (Set.mem_insert _ _), _, rfl, rfl⟩
 
-/-- For `n ≠ 0`, every element of `y^n W₃` is a multiple of `y^n` modulo `y^(n+1) W₃`: precisely,
-`y^n x` is congruent to the augmentation of `x` times `y^n`. -/
+/-- For $`n \ne 0`, every element of $`y^n W_3` is a multiple of $`y^n` modulo $`y^{n+1} W_3`:
+precisely, $`y^n x` is congruent to the augmentation of {lean}`x` times $`y^n`. -/
 lemma y_pow_mul_sub_smul_mem_span {n : ℕ} (hn : n ≠ 0) (x : CaseThreeAlgebra R ι s t a c) :
     y R ι s t a c ^ n * x - augmentation R ι s t a c x • y R ι s t a c ^ n ∈
       Ideal.span {y R ι s t a c ^ (n + 1)} := by

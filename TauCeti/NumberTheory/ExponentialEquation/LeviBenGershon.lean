@@ -11,35 +11,38 @@ public import Mathlib.Data.Finset.Insert
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Levi ben Gershon's theorem: powers of `2` and `3` differing by `1`
+# Levi ben Gershon's theorem: powers of $`2` and $`3` differing by $`1`
 
-The only pairs of a power of `2` and a power of `3` that differ by `1` are `(2, 1)`, `(2, 3)`,
-`(4, 3)` and `(8, 9)`: the solutions `(a, b)` in natural numbers of `|2 ^ a - 3 ^ b| = 1` are
-`(1, 0)`, `(1, 1)`, `(2, 1)` and `(3, 2)`. This was proved by Levi ben Gershon in 1343; it is the
-case of the bases `2` and `3` of Catalan's equation.
+The only pairs of a power of $`2` and a power of $`3` that differ by $`1` are $`(2, 1)`, $`(2, 3)`,
+$`(4, 3)` and $`(8, 9)`: the solutions $`(a, b)` in natural numbers of $`|2^a - 3^b| = 1` are
+$`(1, 0)`, $`(1, 1)`, $`(2, 1)` and $`(3, 2)`. This was proved by Levi ben Gershon in 1343; it is
+the case of the bases $`2` and $`3` of Catalan's equation.
 
 ## Main results
 
-* `TauCeti.two_pow_add_one_eq_three_pow_iff`: `2 ^ a + 1 = 3 ^ b` exactly for
-  `(a, b) = (1, 1)` and `(3, 2)`.
-* `TauCeti.three_pow_add_one_eq_two_pow_iff`: `3 ^ b + 1 = 2 ^ a` exactly for
-  `(a, b) = (1, 0)` and `(2, 1)`.
-* `TauCeti.abs_two_pow_sub_three_pow_eq_one_iff`: `|2 ^ a - 3 ^ b| = 1` exactly for
-  `(a, b) ∈ {(1, 0), (1, 1), (2, 1), (3, 2)}`.
+* {forward}`TauCeti.two_pow_add_one_eq_three_pow_iff`: $`2^a + 1 = 3^b` exactly for
+  $`(a, b) = (1, 1)` and $`(3, 2)`.
+* {forward}`TauCeti.three_pow_add_one_eq_two_pow_iff`: $`3^b + 1 = 2^a` exactly for
+  $`(a, b) = (1, 0)` and $`(2, 1)`.
+* {forward}`TauCeti.abs_two_pow_sub_three_pow_eq_one_iff`: $`|2^a - 3^b| = 1` exactly for
+  $`(a, b) \in \{(1, 0), (1, 1), (2, 1), (3, 2)\}`.
 
 ## References
 
-* S. Simonson, *The Mathematics of Levi ben Gershon, the Ralbag*, pp. 3 and 6–7.
-* P. Leonetti, *On consecutive perfect powers with elementary methods*, §1.
+* S. Simonson, _The Mathematics of Levi ben Gershon, the Ralbag_, pp. 3 and 6–7.
+* P. Leonetti, _On consecutive perfect powers with elementary methods_, §1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Two powers of `2` that differ by `2` are `2` and `4`. -/
+/-- Two powers of $`2` that differ by $`2` are $`2` and $`4`. -/
 @[simp]
 theorem two_pow_add_two_eq_two_pow_iff {i j : ℕ} : 2 ^ i + 2 = 2 ^ j ↔ i = 1 ∧ j = 2 := by
   refine ⟨fun h ↦ ?_, by rintro ⟨rfl, rfl⟩; norm_num⟩
@@ -61,7 +64,7 @@ theorem two_pow_add_two_eq_two_pow_iff {i j : ℕ} : 2 ^ i + 2 = 2 ^ j ↔ i = 1
     · rw [pow_succ, pow_succ] at h
       omega
 
-/-- Two powers of `3` that differ by `2` are `1` and `3`. -/
+/-- Two powers of $`3` that differ by $`2` are $`1` and $`3`. -/
 @[simp]
 theorem three_pow_add_two_eq_three_pow_iff {i j : ℕ} : 3 ^ i + 2 = 3 ^ j ↔ i = 0 ∧ j = 1 := by
   refine ⟨fun h ↦ ?_, by rintro ⟨rfl, rfl⟩; norm_num⟩
@@ -75,8 +78,8 @@ theorem three_pow_add_two_eq_three_pow_iff {i j : ℕ} : 3 ^ i + 2 = 3 ^ j ↔ i
     · rw [pow_succ] at h
       omega
 
-/-- **Levi ben Gershon's theorem, first half.** `2 ^ a + 1 = 3 ^ b` holds exactly for
-`(a, b) = (1, 1)` and `(a, b) = (3, 2)`: `2 + 1 = 3` and `8 + 1 = 9`. -/
+/-- *Levi ben Gershon's theorem, first half.* $`2^a + 1 = 3^b` holds exactly for
+$`(a, b) = (1, 1)` and $`(a, b) = (3, 2)`: $`2 + 1 = 3` and $`8 + 1 = 9`. -/
 @[simp]
 theorem two_pow_add_one_eq_three_pow_iff {a b : ℕ} :
     2 ^ a + 1 = 3 ^ b ↔ a = 1 ∧ b = 1 ∨ a = 3 ∧ b = 2 := by
@@ -111,8 +114,8 @@ theorem two_pow_add_one_eq_three_pow_iff {a b : ℕ} :
         (Nat.pow_right_inj (by norm_num)).1 (by omega : 3 ^ (2 * c + 1) = 3 ^ 1)⟩
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
 
-/-- **Levi ben Gershon's theorem, second half.** `3 ^ b + 1 = 2 ^ a` holds exactly for
-`(a, b) = (1, 0)` and `(a, b) = (2, 1)`: `1 + 1 = 2` and `3 + 1 = 4`. -/
+/-- *Levi ben Gershon's theorem, second half.* $`3^b + 1 = 2^a` holds exactly for
+$`(a, b) = (1, 0)` and $`(a, b) = (2, 1)`: $`1 + 1 = 2` and $`3 + 1 = 4`. -/
 @[simp]
 theorem three_pow_add_one_eq_two_pow_iff {a b : ℕ} :
     3 ^ b + 1 = 2 ^ a ↔ a = 1 ∧ b = 0 ∨ a = 2 ∧ b = 1 := by
@@ -144,8 +147,8 @@ theorem three_pow_add_one_eq_two_pow_iff {a b : ℕ} :
       omega
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
 
-/-- **Levi ben Gershon's theorem.** A power of `2` and a power of `3` differ by `1` exactly in
-the four cases `2 - 1`, `3 - 2`, `4 - 3` and `9 - 8`. -/
+/-- *Levi ben Gershon's theorem.* A power of $`2` and a power of $`3` differ by $`1` exactly in
+the four cases $`2 - 1`, $`3 - 2`, $`4 - 3` and $`9 - 8`. -/
 @[simp]
 theorem abs_two_pow_sub_three_pow_eq_one_iff {a b : ℕ} :
     |(2 : ℤ) ^ a - 3 ^ b| = 1 ↔

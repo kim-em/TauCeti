@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.FrobeniusRiesz.GainComparison
 import TauCeti.NumberTheory.FrobeniusRiesz.LargePrimeTail
 import TauCeti.NumberTheory.FrobeniusRiesz.Unserved
 import TauCeti.RepresentationTheory.LinearCharacter.QuadraticCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From local gain bounds to the Frobenius Riesz inequality
@@ -20,7 +23,7 @@ by taking all its tops to be unserved. The tail and exceptional prime each cost 
 base weight per top and lift.
 
 The primewise decomposition follows Levent Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in
+the source's LoP data of its weighted-mean rank-gap bounds in
 [`MeanBoundSecondForm.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
@@ -33,8 +36,8 @@ open Finset Filter
 namespace Finset
 
 open scoped Classical in
-/-- Sum a local gain comparison for odd prime-power ramps. At each prime in `P`, the
-comparison charges the entire ramps on `missed p` in addition to the local loss.
+/-- Sum a local gain comparison for odd prime-power ramps. At each prime in {lean}`P`, the
+comparison charges the entire ramps on $`\operatorname{missed}(p)` in addition to the local loss.
 Only these charged ramps need the size and sign bounds. The weighted count of charged
 ramps and the weighted sum of the local losses give separate bounds for the two costs. -/
 theorem sum_log_mul_frobenius_deficits_le {ι κ : Type*} (P : Finset ℕ) (J : Finset ι) (T : Finset κ)
@@ -75,15 +78,16 @@ end Finset
 namespace TauCeti
 
 open scoped Classical in
-/-- Under split ramification, bound the doubled off-kernel Riesz sum minus the logarithmic
-net gain. The cutoff in the scale `x` is uniform in the cyclotomic quotient, lift and top sets,
-and all caps. The inert primes up to `X` have local deficits bounded by an error `loss p`
-plus the entire contribution from `missed p`, a subset of the tops `T`. The summed weighted
-error budget is `C` per top and lift in units of `b`; the weighted count of missed tops costs
-at most `B * #T / x`. On a dropped prime set `gain p = loss p = 0` and `missed p = T`.
-Gain is counted only at the inert primes up to `X` (the set `low`): it vanishes at every other
-prime up to `M`, including `d`, the split primes, the primes ramified into `q.ker`, and all primes
-beyond `X`. -/
+/-- Under split ramification, bound the doubled off-kernel Riesz sum minus the logarithmic net gain.
+The cutoff in the scale $`x` is uniform in the cyclotomic quotient, lift and top sets, and all caps.
+The inert primes up to $`X` have local deficits bounded by an error $`\operatorname{loss}(p)` plus
+the entire contribution from $`\operatorname{missed}(p)`, a subset of the tops $`T`. The summed
+weighted error budget is $`C` per top and lift in units of $`b`; the weighted count of missed tops
+costs at most {forward_lean}`B * #T / x`. On a dropped prime set
+$`\operatorname{gain}(p) = \operatorname{loss}(p) = 0` and $`\operatorname{missed}(p) = T`. Gain is
+counted only at the inert primes up to $`X` (the set $`\operatorname{low}`): it vanishes at every
+other prime up to $`M`, including $`d`, the split primes, the primes ramified into
+{name}`MonoidHom.ker` of $`q`, and all primes beyond $`X`. -/
 theorem eventually_sum_frobeniusRieszSum_sub_netGain_le (L : ℝ) {δ : ℝ} (hδ : δ < 1) :
     ∀ᶠ x : ℝ in atTop,
       ∀ {N : ℕ} [NeZero N] {G K ι κ : Type*} [Group G] [Fintype G] [CommRing K] [IsDomain K]

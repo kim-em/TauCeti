@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz
 public import TauCeti.NumberTheory.FrobeniusRiesz.TwistFamily
 import TauCeti.Algebra.Order.BigOperators.Sum.Union
 import TauCeti.NumberTheory.MulChar.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discarded characters in a cyclic Frobenius average
@@ -18,9 +21,9 @@ Bounds at the two prime searches apply to the discarded characters over the enti
 window. Summing a nonnegative cost over discarded characters costs at most the sum over the
 three twists of the cyclic family, regardless of the host degree.
 
-The analytic inputs to the comparison are those of Levent Alpöge's `UpperTheory.Top.GChi`,
-and the sum over discarded characters is the term in `UpperTheory.Comparison₂.sigA_le` in
-[`SigALe.lean`][alpoege].
+The analytic inputs to the comparison are those of Levent Alpöge's the source module
+UpperTheory.Top.GChi, and the sum over discarded characters is the term in the source's comparison
+lemma in [`SigALe.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/PrimitiveCosets/SigALe.lean
 -/
@@ -34,9 +37,10 @@ namespace MonoidHom
 
 variable {N q d : ℕ} [NeZero N] [Fact q.Prime] [Fact d.Prime] {G : Type*}
 
-/-- Transfer the estimates of the two auxiliary prime searches to a surviving character
-outside the kept cyclic family. The second search tests the original family and its first twists.
-The logarithmic-derivative bound at the search scale `Y` then also holds at `x` in the window. -/
+/-- Transfer the estimates of the two auxiliary prime searches to a surviving character outside the
+kept cyclic family. The second search tests the original family and its first twists. The
+logarithmic-derivative bound at the search scale {lean}`Y` then also holds at {lean}`x` in the
+window. -/
 theorem norm_rieszRemainder_and_logDeriv_le_of_legendreTwists
     [Group G] (f : (ZMod N)ˣ →* G) (ψ α β χ : G →* ℂˣ)
     (hqN : q ∣ N) (hdN : d ∣ N)
@@ -133,9 +137,10 @@ theorem sum_discarded_le_sum_legendreTwists
       simp only [S, F, Tq, Td, Tqd, sum_image hqinj.injOn, sum_image hdinj.injOn,
         sum_image (hdinj.comp hqinj).injOn, sum_add_distrib, Function.comp_apply, tq, td]
 
-/-- If each of the two prime searches gives the individual remainder bound `B` at `x`, then
-all discarded terms together cost at most `3 * #S * B`, where `S` is the kept cyclic family.
-Only the Riesz estimates are needed for this sum; no logarithmic-derivative bound is required. -/
+/-- If each of the two prime searches gives the individual remainder bound {lean}`B` at {lean}`x`,
+then all discarded terms together cost at most {forward_lean}`3 * #S * B`, where $`S` is the kept
+cyclic family. Only the Riesz estimates are needed for this sum; no logarithmic-derivative bound is
+required. -/
 theorem sum_norm_rieszRemainder_discarded_le
     [Group G] (f : (ZMod N)ˣ →* G) (hf : Function.Surjective f) (ψ α β : G →* ℂˣ)
     (hqN : q ∣ N) (hdN : d ∣ N)

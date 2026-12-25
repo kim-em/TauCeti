@@ -9,52 +9,61 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 public import TauCeti.NumberTheory.HeckeRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements of adelic Hecke rings
 
-Let `R` be a Dedekind domain with fraction field `K`, `𝔸_f` the finite adeles of `K` and `n` a
-finite index set, and let `(H, Δ)` be a Hecke pair in `GL_n(𝔸_f)`. For a CM field `E` with
-`R = 𝓞_E`, the intended instance is `H = TauCeti.similitudePrincipalLevel E n 𝔑` and
+Let $`R` be a Dedekind domain with fraction field $`K`, $`\mathbb{A}_f` the finite adeles of $`K`
+and $`n` a finite index set, and let $`(H, \Delta)` be a Hecke pair in
+$`\operatorname{GL}_n(\mathbb{A}_f)`. For a CM field $`E` with $`R = \mathcal{O}_E`, the intended
+instance is `H = TauCeti.similitudePrincipalLevel E n 𝔑` and
 `Δ = TauCeti.unitarySimilitudesPlus E n`, whose Hecke ring is meant to model the Hecke algebra
-`𝓗(𝔑)`; that identification is not made here.
+$`\mathcal{H}(\mathfrak{N})`; that identification is not made here.
 
-An element `f` of the Hecke ring, a finitely supported function on the double cosets `H g H`
-with `g ∈ Δ`, is **regular** (`HeckeRing.IsRegularHecke`) if every `y ∈ GL_n(K)` with
-`f(x⁻¹ y⁻¹ x) ≠ 0` for some `x ∈ GL_n(𝔸_f)` has separable characteristic polynomial; here
-`f(g) ≠ 0` means that `g` lies in a double coset on which `f` is nonzero.
+An element $`f` of the Hecke ring, a finitely supported function on the double cosets `H g H` with
+$`g \in \Delta`, is *regular* ({forward}`HeckeRing.IsRegularHecke`) if every
+$`y \in \operatorname{GL}_n(K)` with $`f(x^{-1} y^{-1} x) \ne 0` for some
+$`x \in \operatorname{GL}_n(\mathbb{A}_f)` has separable characteristic polynomial; here
+$`f(g) \ne 0` means that $`g` lies in a double coset on which $`f` is nonzero.
 
-Regularity only depends on the double cosets where `f` is nonzero, so the regular elements form
-a submodule (`HeckeRing.regularHeckeSubmodule`), and a single-coset element `b·[D]` with nonzero
-coefficient `b` (a multiple of the basis element `[D]`) is regular exactly when every rational
-element with a conjugate of its inverse in `D` has separable characteristic polynomial
-(`HeckeRing.isRegularHecke_single_iff`).
+Regularity only depends on the double cosets where $`f` is nonzero, so the regular elements form a
+submodule ({forward}`HeckeRing.regularHeckeSubmodule`), and a single-coset element $`b\cdot[D]` with
+nonzero coefficient $`b` (a multiple of the basis element $`[D]`) is regular exactly when every
+rational element with a conjugate of its inverse in $`D` has separable characteristic polynomial
+({forward}`HeckeRing.isRegularHecke_single_iff`).
 
 ## Main definitions
 
-* `HeckeRing.IsRegularHecke f`: the element `f` of the Hecke ring is regular.
+* `HeckeRing.IsRegularHecke f`: the element $`f` of the Hecke ring is regular.
 * `HeckeRing.regularHeckeSubmodule Δ H S`: the submodule of regular elements.
 
 ## Main results
 
-* `HeckeRing.IsRegularHecke.of_support_subset`: an element whose support is contained in that of a
-  regular element is regular.
-* `HeckeRing.isRegularHecke_single_iff`: regularity of a single-coset element with nonzero
+* {forward}`HeckeRing.IsRegularHecke.of_support_subset`: an element whose support is contained in
+  that of a regular element is regular.
+* {forward}`HeckeRing.isRegularHecke_single_iff`: regularity of a single-coset element with nonzero
   coefficient.
-* `HeckeRing.IsRegularHecke.apply_one_eq_zero`, `HeckeRing.not_isRegularHecke_single_one`: for
-  `n` with at least two elements, regular elements vanish on the identity coset `H·1·H`, so the
-  identity coset is not regular.
-* `HeckeRing.isRegularHecke_of_card_le_one`: for `n` with at most one element, every element is
-  regular.
+* {forward}`HeckeRing.IsRegularHecke.apply_one_eq_zero`,
+  {forward}`HeckeRing.not_isRegularHecke_single_one`: for $`n` with at least two elements, regular
+  elements vanish on the identity coset $`H\cdot1\cdot H`, so the identity coset is not regular.
+* {forward}`HeckeRing.isRegularHecke_of_card_le_one`: for $`n` with at most one element, every
+  element is regular.
 
 ## References
 
-* https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/Shimura/HeckeTower/HeckeData.lean` (`New.Variety.IsRegularHecke`); Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean. The source states regularity for the
-  coset function of an element of the group ring; here it is stated for an element of Tau Ceti's
-  Hecke ring of an arbitrary Hecke pair in `GL_n(𝔸_f)`, over the finite adeles of any Dedekind
-  domain.
+* https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] (`New.Variety.IsRegularHecke`); Apache 2.0,
+  descended from https://github.com/lsernau/grh-lean. The source states regularity for the coset
+  function of an element of the group ring; here it is stated for an element of Tau Ceti's Hecke
+  ring of an arbitrary Hecke pair in $`\operatorname{GL}_n(\mathbb{A}_f)`, over the finite adeles of
+  any Dedekind domain.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
 -/
 
 public section
@@ -68,15 +77,16 @@ variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   {Δ : Submonoid (GL n (FiniteAdeleRing R K))} {H : Subgroup (GL n (FiniteAdeleRing R K))}
   {S : Type*}
 
-/-- An element `f` of the Hecke ring of `(H, Δ)` in `GL_n(𝔸_f)` is **regular** if every
-`y ∈ GL_n(K)` such that `x⁻¹ y⁻¹ x` lies in a double coset where `f` is nonzero, for some
-`x ∈ GL_n(𝔸_f)`, has separable characteristic polynomial. -/
+/-- An element {lean}`f` of the Hecke ring of $`(H, \Delta)` in $`\operatorname{GL}_n(\mathbb{A}_f)`
+is *regular* if every $`y \in \operatorname{GL}_n(K)` such that $`x^{-1} y^{-1} x` lies in a double
+coset where {lean}`f` is nonzero, for some $`x \in \operatorname{GL}_n(\mathbb{A}_f)`, has separable
+characteristic polynomial. -/
 def IsRegularHecke [Zero S] (f : HeckeRing Δ H S) : Prop :=
   ∀ ⦃D : HeckeCoset Δ H H⦄ ⦃x : GL n (FiniteAdeleRing R K)⦄ ⦃y : GL n K⦄, f D ≠ 0 →
     x⁻¹ * (GeneralLinearGroup.map (algebraMap K (FiniteAdeleRing R K)) y)⁻¹ * x ∈ D.toSet →
       (y : Matrix n n K).charpoly.Separable
 
-/-- Unfolding `HeckeRing.IsRegularHecke`. -/
+/-- Unfolding {name}`HeckeRing.IsRegularHecke`. -/
 theorem isRegularHecke_iff [Zero S] {f : HeckeRing Δ H S} :
     IsRegularHecke f ↔ ∀ ⦃D : HeckeCoset Δ H H⦄ ⦃x : GL n (FiniteAdeleRing R K)⦄ ⦃y : GL n K⦄,
       f D ≠ 0 →
@@ -84,8 +94,8 @@ theorem isRegularHecke_iff [Zero S] {f : HeckeRing Δ H S} :
           (y : Matrix n n K).charpoly.Separable :=
   Iff.rfl
 
-/-- **Regularity only sees the support**: if the support of `g` is contained in that of the
-regular element `f`, then `g` is regular. -/
+/-- *Regularity only sees the support*: if the support of {lean}`g` is contained in that of the
+regular element {lean}`f`, then {lean}`g` is regular. -/
 theorem IsRegularHecke.of_support_subset [Zero S] {f g : HeckeRing Δ H S}
     (hf : IsRegularHecke f) (hg : g.support ⊆ f.support) : IsRegularHecke g :=
   fun _ _ _ hD hx ↦ hf (HeckeCosetModule.mem_support_iff.1
@@ -95,7 +105,7 @@ section AddCommMonoid
 
 variable [AddCommMonoid S]
 
-/-- `0` is regular. -/
+/-- $`0` is regular. -/
 @[simp]
 theorem isRegularHecke_zero : IsRegularHecke (0 : HeckeRing Δ H S) :=
   fun D _ _ hD ↦ absurd (HeckeCosetModule.zero_apply D) hD
@@ -123,14 +133,15 @@ theorem IsRegularHecke.smul {f : HeckeRing Δ H S} (hf : IsRegularHecke f) (c : 
     exact HeckeCosetModule.mem_support_iff.2 (right_ne_zero_of_mul hD)
 
 variable (Δ H S) in
-/-- The **regular elements** of the Hecke ring of `(H, Δ)` in `GL_n(𝔸_f)`, as a submodule. -/
+/-- The *regular elements* of the Hecke ring of $`(H, \Delta)` in
+$`\operatorname{GL}_n(\mathbb{A}_f)`, as a submodule. -/
 def regularHeckeSubmodule : Submodule S (HeckeRing Δ H S) where
   carrier := {f | IsRegularHecke f}
   add_mem' := IsRegularHecke.add
   zero_mem' := isRegularHecke_zero
   smul_mem' c _ hf := IsRegularHecke.smul hf c
 
-/-- Membership in `HeckeRing.regularHeckeSubmodule` is regularity. -/
+/-- Membership in {name}`HeckeRing.regularHeckeSubmodule` is regularity. -/
 @[simp]
 theorem mem_regularHeckeSubmodule {f : HeckeRing Δ H S} :
     f ∈ regularHeckeSubmodule Δ H S ↔ IsRegularHecke f :=
@@ -138,9 +149,10 @@ theorem mem_regularHeckeSubmodule {f : HeckeRing Δ H S} :
 
 end Semiring
 
-/-- **Regular single-coset elements**: for `b ≠ 0`, the single-coset element `b·[D]`, a multiple
-of the basis element `[D]`, is regular if and only if every `y ∈ GL_n(K)` such that
-`x⁻¹ y⁻¹ x ∈ D` for some `x ∈ GL_n(𝔸_f)` has separable characteristic polynomial. -/
+/-- *Regular single-coset elements*: for $`b \ne 0`, the single-coset element $`b\cdot[D]`, a
+multiple of the basis element $`[D]`, is regular if and only if every
+$`y \in \operatorname{GL}_n(K)` such that $`x^{-1} y^{-1} x \in D` for some
+$`x \in \operatorname{GL}_n(\mathbb{A}_f)` has separable characteristic polynomial. -/
 theorem isRegularHecke_single_iff [Zero S] {D : HeckeCoset Δ H H} {b : S} (hb : b ≠ 0) :
     IsRegularHecke (HeckeCosetModule.single S D b) ↔
       ∀ ⦃x : GL n (FiniteAdeleRing R K)⦄ ⦃y : GL n K⦄,
@@ -154,9 +166,9 @@ theorem isRegularHecke_single_iff [Zero S] {D : HeckeCoset Δ H H} {b : S} (hb :
     simp [hne] at hD'
   exact h hx
 
-/-- **Regular elements vanish on the identity coset**: if `n` has at least two elements, a
-regular element is zero on the double coset `H·1·H = H`, since `y = 1` lies in it and its
-characteristic polynomial `(X - 1)^n` is not separable. -/
+/-- *Regular elements vanish on the identity coset*: if {lean}`n` has at least two elements, a
+regular element is zero on the double coset $`H\cdot1\cdot H = H`, since $`y = 1` lies in it and its
+characteristic polynomial $`(X - 1)^n` is not separable. -/
 theorem IsRegularHecke.apply_one_eq_zero [Zero S] {f : HeckeRing Δ H S} (hf : IsRegularHecke f)
     (hn : 1 < Fintype.card n) : f 1 = 0 := by
   by_contra h
@@ -165,14 +177,14 @@ theorem IsRegularHecke.apply_one_eq_zero [Zero S] {f : HeckeRing Δ H S} (hf : I
   have := (hsep.of_pow (Polynomial.not_isUnit_X_sub_C 1) (by omega)).2
   omega
 
-/-- **The identity coset is not regular**: if `n` has at least two elements, the single-coset
-element `b·[H·1·H]` with `b ≠ 0` is not regular. -/
+/-- *The identity coset is not regular*: if {lean}`n` has at least two elements, the single-coset
+element $`b\cdot[H\cdot1\cdot H]` with $`b \ne 0` is not regular. -/
 theorem not_isRegularHecke_single_one [Zero S] {b : S} (hb : b ≠ 0) (hn : 1 < Fintype.card n) :
     ¬ IsRegularHecke (HeckeCosetModule.single S (1 : HeckeCoset Δ H H) b) := by
   classical
   exact fun h ↦ hb (by simpa using h.apply_one_eq_zero hn)
 
-/-- **Every element is regular in rank at most one**: if `n` has at most one element, every
+/-- *Every element is regular in rank at most one*: if {lean}`n` has at most one element, every
 characteristic polynomial is monic of degree at most one, hence separable. -/
 theorem isRegularHecke_of_card_le_one [Zero S] (hn : Fintype.card n ≤ 1) (f : HeckeRing Δ H S) :
     IsRegularHecke f := by

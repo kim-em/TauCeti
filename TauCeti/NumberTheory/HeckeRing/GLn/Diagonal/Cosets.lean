@@ -10,49 +10,65 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic
 public import TauCeti.NumberTheory.HeckeRing.One
 
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Diagonal coset representatives for the `GL_n` Hecke ring
+# Diagonal coset representatives for the $`\operatorname{GL}_n` Hecke ring
 
-The double cosets `T(a₁,...,aₙ) = SL_n(ℤ) · diag(a₁,...,aₙ) · SL_n(ℤ)` attached to diagonal
-matrices with positive integer entries, and the elementary divisor theorem for the arithmetic
-Hecke triple: the map from positive divisibility chains `a₁ ∣ a₂ ∣ ⋯ ∣ aₙ` to double cosets
-in `SL_n(ℤ) \ Δ / SL_n(ℤ)` is a bijection, so these classes span the Hecke ring freely.
-Following [Shimura][shimura1971], §3.2.
+The double cosets
+$`T(a_1,\ldots,a_n) = \operatorname{SL}_n(\mathbb{Z}) \cdot \operatorname{diag}(a_1,\ldots,a_n) \cdot \operatorname{SL}_n(\mathbb{Z})`
+attached to diagonal matrices with positive integer entries, and the elementary divisor theorem for
+the arithmetic Hecke triple: the map from positive divisibility chains
+$`a_1 \mid a_2 \mid \cdots \mid a_n` to double cosets in
+$`\operatorname{SL}_n(\mathbb{Z}) \backslash \Delta / \operatorname{SL}_n(\mathbb{Z})` is a
+bijection, so these classes span the Hecke ring freely. Following {cite "shimura1971"}[Shimura],
+§3.2.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GLn/DiagonalCosets.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+(file [LeanModularForms/HeckeRIngs/GLn/DiagonalCosets.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck), on top of the matrix-level Smith normal form
-`Matrix.exists_smith_normal_form_of_det_pos` and its uniqueness
-`Matrix.smith_normal_form_unique`.
+{name}`Matrix.exists_smith_normal_form_of_det_pos` and its uniqueness
+{name}`Matrix.smith_normal_form_unique`.
 
 ## Main definitions
 
-The diagonal element `natDiagGL` itself, `diag(a₁,...,aₙ)` in `GL_n(ℚ)`, is defined in
-`TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic`, together with its matrix-level API.
+The diagonal element {forward_lean (ns := HeckeRing.GLn)}`natDiagGL` itself,
+$`\operatorname{diag}(a_1,\ldots,a_n)` in $`\operatorname{GL}_n(\mathbb{Q})`, is defined in
+{module}`TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic`, together with its matrix-level API.
 
-* `IsDvdChain`: the divisibility condition `a i ∣ a j` for `i ≤ j`.
-* `diagCoset`: the double coset `SL_n(ℤ) · diag(a₁,...,aₙ) · SL_n(ℤ)`.
-* `diagElem`: the Hecke ring element `T(a₁,...,aₙ)`, the coset with coefficient `1`.
+* {forward (full := HeckeRing.GLn.IsDvdChain)}`IsDvdChain`: the divisibility condition
+  $`a i \mid a j` for $`i \le j`.
+* {forward (full := HeckeRing.GLn.diagCoset)}`diagCoset`: the double coset
+  $`\operatorname{SL}_n(\mathbb{Z}) \cdot \operatorname{diag}(a_1,\ldots,a_n) \cdot \operatorname{SL}_n(\mathbb{Z})`.
+* {forward (full := HeckeRing.GLn.diagElem)}`diagElem`: the Hecke ring element $`T(a_1,\ldots,a_n)`,
+  the coset with coefficient $`1`.
 
 ## Main results
 
-* `exists_diagonal_representative`: every double coset of the arithmetic Hecke triple is
-  `diagCoset a` for a positive divisibility chain `a` (Smith normal form).
-* `mem_doubleCoset_natDiagGL_of_mk_eq_diagCoset`: an element whose double coset is `diagCoset a`
-  lies in the double coset of `natDiagGL n a`.
-* `diagCoset_bijective`: positive divisibility chains biject with the double cosets.
-* `diagCosetEquiv`: that bijection as an equivalence, the canonical index of the double
-  cosets.
-* `span_diagElem_eq_top`: the elements `T(a₁,...,aₙ)` span the Hecke ring.
-* `diagElem_mul_of_mulMap_eq`: the product criterion `T(a) · T(b) = T(c)`, given that the
-  coset decomposition multiplies into `T(c)` alone and does so with multiplicity at most one.
-  The `GL_n` reading of `HeckeCosetModule.mul_single_single_of_mulMap_eq`, which carries the
-  argument at the level of arbitrary Hecke cosets and coefficients.
+* {forward (full := HeckeRing.GLn.exists_diagonal_representative)}`exists_diagonal_representative`:
+  every double coset of the arithmetic Hecke triple is
+  {forward_lean (ns := HeckeRing.GLn)}`diagCoset a` for a positive divisibility chain $`a` (Smith
+  normal form).
+* {forward (full := HeckeRing.GLn.mem_doubleCoset_natDiagGL_of_mk_eq_diagCoset)}`mem_doubleCoset_natDiagGL_of_mk_eq_diagCoset`:
+  an element whose double coset is {forward_lean (ns := HeckeRing.GLn)}`diagCoset a` lies in the
+  double coset of {forward_lean (ns := HeckeRing.GLn)}`natDiagGL n a`.
+* {forward (full := HeckeRing.GLn.diagCoset_bijective)}`diagCoset_bijective`: positive divisibility
+  chains biject with the double cosets.
+* {forward (full := HeckeRing.GLn.diagCosetEquiv)}`diagCosetEquiv`: that bijection as an
+  equivalence, the canonical index of the double cosets.
+* {forward (full := HeckeRing.GLn.span_diagElem_eq_top)}`span_diagElem_eq_top`: the elements
+  $`T(a_1,\ldots,a_n)` span the Hecke ring.
+* {forward (full := HeckeRing.GLn.diagElem_mul_of_mulMap_eq)}`diagElem_mul_of_mulMap_eq`: the
+  product criterion $`T(a) \cdot T(b) = T(c)`, given that the coset decomposition multiplies into
+  $`T(c)` alone and does so with multiplicity at most one. The $`\operatorname{GL}_n` reading of
+  {name}`HeckeCosetModule.mul_single_single_of_mulMap_eq`, which carries the argument at the level
+  of arbitrary Hecke cosets and coefficients.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971]
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic functions_]
 -/
 
 public section
@@ -71,18 +87,19 @@ lemma hasIntEntries_natDiagGL (a : Fin n → ℕ) : HasIntEntries n (natDiagGL n
   · rw [natDiagGL_of_not_pos n h]
     exact hasIntEntries_one n
 
-/-- Membership in Shimura's `Δ` is unconditional: the junk value is the identity. -/
+/-- Membership in Shimura's $`\Delta` is unconditional: the junk value is the identity. -/
 lemma natDiagGL_mem_posDetInt (a : Fin n → ℕ) : natDiagGL n a ∈ posDetInt n := by
   exact (mem_posDetInt_iff n).mpr ⟨hasIntEntries_natDiagGL n a, natDiagGL_det_pos n a⟩
 
 end Diagonal
 
 /-- The divisibility chain condition on natural-number sequences: entries divide all later entries.
-Equivalent to the successive condition `a₁ ∣ a₂ ∣ ⋯ ∣ aₙ` by transitivity of divisibility. -/
+Equivalent to the successive condition $`a_1 \mid a_2 \mid \cdots \mid a_n` by transitivity of
+divisibility. -/
 def IsDvdChain {n : ℕ} (a : Fin n → ℕ) : Prop :=
   ∀ ⦃i j : Fin n⦄, i ≤ j → a i ∣ a j
 
-/-- Elimination and introduction for the sealed definition `IsDvdChain`. -/
+/-- Elimination and introduction for the sealed definition {name}`IsDvdChain`. -/
 @[simp]
 lemma isDvdChain_iff {n : ℕ} {a : Fin n → ℕ} :
     IsDvdChain a ↔ ∀ ⦃i j : Fin n⦄, i ≤ j → a i ∣ a j :=
@@ -91,14 +108,15 @@ lemma isDvdChain_iff {n : ℕ} {a : Fin n → ℕ} :
 lemma isDvdChain_const (c : ℕ) : IsDvdChain (fun _ : Fin n ↦ c) :=
   fun _ _ _ ↦ dvd_refl _
 
-/-- The pointwise product of two divisibility chains is a divisibility chain. Scaling by a
-constant `c` is the case where `b` is the constant function, with `hb := isDvdChain_const n c`. -/
+/-- The pointwise product of two divisibility chains is a divisibility chain. Scaling by a constant
+$`c` is the case where {lean}`b` is the constant function, with {lean}`hb` given by
+{name}`isDvdChain_const` applied to $`n` and $`c`. -/
 lemma isDvdChain_mul {a b : Fin n → ℕ} (ha : IsDvdChain a) (hb : IsDvdChain b) :
     IsDvdChain (a * b) :=
   isDvdChain_iff.mpr fun _ _ hij ↦
     mul_dvd_mul (isDvdChain_iff.mp ha hij) (isDvdChain_iff.mp hb hij)
 
-/-- The positive divisibility chains of length `n`: the parameter space of the diagonal
+/-- The positive divisibility chains of length {lean}`n`: the parameter space of the diagonal
 double cosets. -/
 abbrev CanonicalDiagonal (n : ℕ) : Type :=
   {a : Fin n → ℕ // (∀ i, 0 < a i) ∧ IsDvdChain a}
@@ -107,29 +125,30 @@ section DiagCoset
 
 variable {n}
 
-/-- `T(a₁,...,aₙ) = Γ · diag(a₁,...,aₙ) · Γ` as a double coset of the arithmetic Hecke
-triple. The positivity hypothesis belongs in lemmas, not the definition; the value is junk
-when it fails. -/
+/-- $`T(a_1,\ldots,a_n) = \Gamma \cdot \operatorname{diag}(a_1,\ldots,a_n) \cdot \Gamma` as a double
+coset of the arithmetic Hecke triple. The positivity hypothesis belongs in lemmas, not the
+definition; the value is junk when it fails. -/
 noncomputable def diagCoset (a : Fin n → ℕ) : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n) :=
   HeckeCoset.mk _ _ ⟨natDiagGL n a, natDiagGL_mem_posDetInt n a⟩
 
-/-- `T(a₁,...,aₙ)` as a Hecke ring element with coefficient `1`. -/
+/-- $`T(a_1,\ldots,a_n)` as a Hecke ring element with coefficient $`1`. -/
 noncomputable def diagElem (a : Fin n → ℕ) : IntegralHeckeRing n :=
   HeckeCosetModule.single ℤ (diagCoset a) 1
 
-/-- The underlying set of `diagCoset a` is the double coset of `natDiagGL n a`. -/
+/-- The underlying set of {lean}`diagCoset a` is the double coset of {lean}`natDiagGL n a`. -/
 @[simp] lemma diagCoset_toSet (a : Fin n → ℕ) :
     (diagCoset a).toSet = doubleCoset (natDiagGL n a) (SLnZ n) (SLnZ n) :=
   HeckeCoset.toSet_mk _
 
-/-- Defining equation for the sealed `diagCoset`. -/
+/-- Defining equation for the sealed {name}`diagCoset`. -/
 lemma diagCoset_def (a : Fin n → ℕ) :
     diagCoset a =
       HeckeCoset.mk (SLnZ n) (SLnZ n) ⟨natDiagGL n a, natDiagGL_mem_posDetInt n a⟩ :=
   (rfl)
 
-/-- The chosen representative of a diagonal coset decomposes as `h₁ · diag(a) · h₂` with
-`h₁, h₂ ∈ SL_n(ℤ)`. -/
+/-- The chosen representative of a diagonal coset decomposes as
+$`h_1 \cdot \operatorname{diag}(a) \cdot h_2` with $`h_1, h_2 \in \operatorname{SL}_n(\mathbb{Z})`.
+-/
 lemma exists_rep_diagCoset_eq_mul_natDiagGL_mul (a : Fin n → ℕ) :
     ∃ h₁ ∈ SLnZ n, ∃ h₂ ∈ SLnZ n,
       ((diagCoset a).rep : GL (Fin n) ℚ) = h₁ * natDiagGL n a * h₂ := by
@@ -139,8 +158,9 @@ lemma exists_rep_diagCoset_eq_mul_natDiagGL_mul (a : Fin n → ℕ) :
     exact HeckeCoset.rep_mem _
   exact mem_doubleCoset.mp hmem
 
-/-- **The determinant of a diagonal coset's chosen representative is `∏ i, a i`**, the same as
-that of `natDiagGL n a` itself, since the two differ only by factors from `SLₙ(ℤ)`.
+/-- *The determinant of a diagonal coset's chosen representative is {lean}`∏ i, a i`*, the same as
+that of {lean}`natDiagGL n a` itself, since the two differ only by factors from
+$`\operatorname{SL}_n(\mathbb{Z})`.
 
 This is the form in which determinants of products written through chosen double-coset
 representatives are computed, where the representative and not the diagonal matrix is what
@@ -153,7 +173,7 @@ occurs. -/
     exact HeckeCoset.rep_mem _
   rw [det_eq_of_mem_doubleCoset_SLnZ n hmem, natDiagGL_det n a ha]
 
-/-- Defining equation for the sealed `diagElem`. -/
+/-- Defining equation for the sealed {name}`diagElem`. -/
 lemma diagElem_def (a : Fin n → ℕ) :
     diagElem a = HeckeCosetModule.single ℤ (diagCoset a) 1 :=
   (rfl)
@@ -161,13 +181,13 @@ lemma diagElem_def (a : Fin n → ℕ) :
 @[simp] lemma diagCoset_one : diagCoset (fun _ : Fin n ↦ 1) = 1 :=
   congrArg (HeckeCoset.mk _ _) (Subtype.ext (natDiagGL_one n))
 
-/-- The identity normal form: the diagonal Hecke element of the all-ones tuple is `1`. -/
+/-- The identity normal form: the diagonal Hecke element of the all-ones tuple is $`1`. -/
 @[simp] lemma diagElem_one : diagElem (fun _ : Fin n ↦ 1) = 1 := by
   rw [diagElem_def, diagCoset_one]
   exact (HeckeCosetModule.one_def ℤ).symm
 
 /-- The junk normal form: a tuple that is not everywhere positive gives the identity double
-coset, matching the junk value of `natDiagGL`. -/
+coset, matching the junk value of {name}`natDiagGL`. -/
 @[simp] lemma diagCoset_of_not_pos {a : Fin n → ℕ} (ha : ¬ ∀ i, 0 < a i) : diagCoset a = 1 :=
   congrArg (HeckeCoset.mk _ _) (Subtype.ext (natDiagGL_of_not_pos n ha))
 
@@ -176,8 +196,8 @@ coset, matching the junk value of `natDiagGL`. -/
   rw [diagElem_def, diagCoset_of_not_pos ha]
   exact (HeckeCosetModule.one_def ℤ).symm
 
-/-- Two diagonal double cosets are equal iff the underlying double cosets in `GL_n(ℚ)`
-coincide. -/
+/-- Two diagonal double cosets are equal iff the underlying double cosets in
+$`\operatorname{GL}_n(\mathbb{Q})` coincide. -/
 lemma diagCoset_eq_iff (a b : Fin n → ℕ) :
     diagCoset a = diagCoset b ↔
     doubleCoset (natDiagGL n a) (SLnZ n) (SLnZ n) =
@@ -190,8 +210,8 @@ section SmithNormalForm
 
 variable {n}
 
-/-- Smith normal form transports the double coset: if `L · A · R` is the diagonal of a
-positive natural tuple, the double coset of `α` is that of `natDiagGL n a`. -/
+/-- Smith normal form transports the double coset: if $`L \cdot A \cdot R` is the diagonal of a
+positive natural tuple, the double coset of {lean}`α` is that of {lean}`natDiagGL n a`. -/
 private lemma double_coset_eq_of_SLnZ_equiv (α : posDetInt n) (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑(↑α : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ))
     (a : Fin n → ℕ) (ha_pos : ∀ i, 0 < a i) (L R : SpecialLinearGroup (Fin n) ℤ)
@@ -246,25 +266,27 @@ private lemma mk_eq_diagCoset (α : posDetInt n) :
   rw [hLR]
   exact congrArg Matrix.diagonal (funext hd_eq)
 
-/-- **Existence of diagonal representatives** (Smith normal form): every double coset of the
-arithmetic Hecke triple is `diagCoset a` for a positive divisibility chain
-`a₁ ∣ a₂ ∣ ⋯ ∣ aₙ`. -/
+/-- *Existence of diagonal representatives* (Smith normal form): every double coset of the
+arithmetic Hecke triple is {forward_lean}`diagCoset a` for a positive divisibility chain
+$`a_1 \mid a_2 \mid \cdots \mid a_n`. -/
 theorem exists_diagonal_representative (D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)) :
     ∃ a : Fin n → ℕ, (∀ i, 0 < a i) ∧ IsDvdChain a ∧ D = diagCoset a := by
   obtain ⟨a, hpos, hchain, h⟩ := mk_eq_diagCoset (HeckeCoset.rep D)
   rw [HeckeCoset.mk_rep] at h
   exact ⟨a, hpos, hchain, h⟩
 
-/-- An element `γ` of `Δ` whose double coset is `diagCoset a` lies in the double coset
-`SL_n(ℤ) diag(a₁, …, aₙ) SL_n(ℤ)` of `natDiagGL n a`: the form in which a diagonal representative
-from `exists_diagonal_representative` is used. -/
+/-- An element {lean}`γ` of $`\Delta` whose double coset is {lean}`diagCoset a` lies in the double
+coset
+$`\operatorname{SL}_n(\mathbb{Z}) \operatorname{diag}(a_1, \ldots, a_n) \operatorname{SL}_n(\mathbb{Z})`
+of {lean}`natDiagGL n a`: the form in which a diagonal representative from
+{name}`exists_diagonal_representative` is used. -/
 lemma mem_doubleCoset_natDiagGL_of_mk_eq_diagCoset {γ : posDetInt n} {a : Fin n → ℕ}
     (hD : HeckeCoset.mk (SLnZ n) (SLnZ n) γ = diagCoset a) :
     (γ : GL (Fin n) ℚ) ∈ doubleCoset (natDiagGL n a) (SLnZ n) (SLnZ n) := by
   rw [← diagCoset_toSet, ← hD, HeckeCoset.toSet_mk]
   exact mem_doubleCoset_self _ _ _
 
-/-- **Uniqueness of elementary divisors**: the entries of a diagonal representative with a
+/-- *Uniqueness of elementary divisors*: the entries of a diagonal representative with a
 divisibility chain are uniquely determined by the double coset. -/
 theorem eq_of_diagCoset_eq {a b : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (hb : ∀ i, 0 < b i) (hda : IsDvdChain a) (hdb : IsDvdChain b)
@@ -296,7 +318,7 @@ theorem eq_of_diagCoset_eq {a b : Fin n → ℕ} (ha : ∀ i, 0 < a i)
   funext i
   exact_mod_cast congr_fun hcast i
 
-/-- **Classification of the double cosets** (Shimura §3.2): positive divisibility chains
+/-- *Classification of the double cosets* (Shimura §3.2): positive divisibility chains
 biject with the double cosets of the arithmetic Hecke triple. -/
 theorem diagCoset_bijective :
     Function.Bijective (fun a : CanonicalDiagonal n ↦ diagCoset a.val) := by
@@ -307,7 +329,7 @@ theorem diagCoset_bijective :
     obtain ⟨a, hpos, hchain, rfl⟩ := exists_diagonal_representative D
     exact ⟨⟨a, hpos, hchain⟩, rfl⟩
 
-/-- **The canonical index of the double cosets** (Shimura §3.2): the positive divisibility
+/-- *The canonical index of the double cosets* (Shimura §3.2): the positive divisibility
 chains index the double cosets of the arithmetic Hecke triple, so they may be used directly
 as the index type and the inverse gives each coset its canonical diagonal. -/
 noncomputable def diagCosetEquiv :
@@ -318,7 +340,7 @@ noncomputable def diagCosetEquiv :
     diagCosetEquiv a = diagCoset a.val := (rfl)
 
 /-- The Hecke ring of the arithmetic triple is spanned by the diagonal double coset elements
-`T(a₁,...,aₙ)` with positive entries and divisibility chain. -/
+$`T(a_1,\ldots,a_n)` with positive entries and divisibility chain. -/
 theorem span_diagElem_eq_top :
     Submodule.span ℤ (Set.range fun a : CanonicalDiagonal n ↦ diagElem a.val) = ⊤ := by
   have hmem : ∀ (D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)) (c : ℤ),
@@ -340,14 +362,16 @@ section ProductCriterion
 
 variable {n}
 
-/-- **The product criterion for diagonal Hecke elements.** If every pair in the coset
-decomposition of `T(a) · T(b)` multiplies into the single double coset `T(c)`, and `T(c)`
-occurs there with multiplicity at most one, then `T(a) · T(b) = T(c)`.
+/-- *The product criterion for diagonal Hecke elements.* If every pair in the coset
+decomposition of $`T(a) \cdot T(b)` multiplies into the single double coset $`T(c)`, and $`T(c)`
+occurs there with multiplicity at most one, then $`T(a) \cdot T(b) = T(c)`.
 
-This is the structure-constant computation shared by every "a product of diagonal elements
-is again diagonal" result: the two hypotheses are all that vary between them. Both the
-scalar product `diagElem_const_mul` (Shimura 3.17) and the coprime product
-`diagElem_mul_of_coprime` (Shimura 3.16) are this lemma applied to their own inputs. -/
+This is the structure-constant computation shared by every "a product of diagonal elements is again
+diagonal" result: the two hypotheses are all that vary between them. Both the scalar product
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul")}`HeckeRing.GLn.diagElem_const_mul`
+(Shimura 3.17) and the coprime product
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.CoprimeMul")}`HeckeRing.GLn.diagElem_mul_of_coprime`
+(Shimura 3.16) are this lemma applied to their own inputs. -/
 theorem diagElem_mul_of_mulMap_eq (a b c : Fin n → ℕ)
     (hmulMap : ∀ p, HeckeCoset.mulMap (SLnZ n) (SLnZ n) (SLnZ n)
       (diagCoset a).rep (diagCoset b).rep p = diagCoset c)

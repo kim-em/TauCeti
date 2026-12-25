@@ -11,6 +11,8 @@ import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.Fourier.Poisson.Lattice
 
+set_option doc.verso true
+
 /-!
 # Gaussian sums on lattice translates
 
@@ -19,8 +21,8 @@ Poisson summation expresses it through the dual lattice at reciprocal scale. Thi
 shows that centering maximizes the sum and controls its growth as the scale increases,
 the inputs to Gaussian tail estimates in lattice transference.
 
-The estimates follow Oded Regev, *Transference Theorems*, Lecture 11, equations (1)–(2)
-and Lemmas 5–7. We use `SchwartzMap.tsum_eq_tsum_dual_fourier` for Poisson summation.
+The estimates follow Oded Regev, _Transference Theorems_, Lecture 11, equations (1)–(2)
+and Lemmas 5–7. We use {name}`SchwartzMap.tsum_eq_tsum_dual_fourier` for Poisson summation.
 -/
 
 public noncomputable section
@@ -32,7 +34,8 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] (L : Submodule ℤ E)
 
-/-- The sum of the Gaussian `exp(-π ‖x‖²/s²)` over the translate `u + L`, at scale `s`. -/
+/-- The sum of the Gaussian $`\exp(-\pi \|x\|^2/s^2)` over the translate $`u + L`, at scale
+{lean}`s`. -/
 def gaussianSum (s : ℝ) (u : E) : ℝ :=
   ∑' x : L, Real.exp (-(Real.pi / s ^ 2) * ‖u + (x : E)‖ ^ 2)
 
@@ -89,7 +92,7 @@ theorem hasSum_gaussianSum [FiniteDimensional ℝ E] [DiscreteTopology L]
   rw [gaussianSum_def]
   exact (summable_exp_neg_mul_norm_add_sq L (div_pos Real.pi_pos (sq_pos_of_ne_zero hs)) u).hasSum
 
-/-- The unshifted Gaussian mass at nonzero scale is `1` plus the mass of the nonzero vectors. -/
+/-- The unshifted Gaussian mass at nonzero scale is $`1` plus the mass of the nonzero vectors. -/
 theorem gaussianSum_zero_eq_one_add_tsum_ne_zero [FiniteDimensional ℝ E] [DiscreteTopology L]
     {s : ℝ} (hs : s ≠ 0) :
     gaussianSum L s 0 = 1 + ∑' x : {x : L // x ≠ 0},
@@ -104,7 +107,7 @@ theorem gaussianSum_zero_eq_one_add_tsum_ne_zero [FiniteDimensional ℝ E] [Disc
     -- The subtype of nonzero vectors is the coercion of the set used in `tsum_subtype`.
     _ = _ := congrArg (1 + ·) (tsum_subtype {y : L | y ≠ 0} f).symm
 
-/-- The zero vector contributes `1` to the unshifted Gaussian mass of a discrete lattice. -/
+/-- The zero vector contributes $`1` to the unshifted Gaussian mass of a discrete lattice. -/
 theorem one_le_gaussianSum_zero [FiniteDimensional ℝ E] [DiscreteTopology L]
     {s : ℝ} (hs : s ≠ 0) : 1 ≤ gaussianSum L s 0 := by
   simpa [gaussianSum_def] using
@@ -160,7 +163,7 @@ theorem gaussianSum_eq_tsum_dual [MeasurableSpace E] [BorelSpace E] {s : ℝ}
   rw [tsum_mul_left]
 
 /-- The unshifted Gaussian sum is the dual sum at reciprocal scale, multiplied by
-`s^dim / covolume L`. -/
+$`s^{\dim} / \operatorname{covolume}(L)`. -/
 theorem gaussianSum_zero_eq [MeasurableSpace E] [BorelSpace E] {s : ℝ} (hs : 0 < s) :
     gaussianSum L s 0 = (covolume L)⁻¹ * s ^ finrank ℝ E *
       gaussianSum (dual L) s⁻¹ 0 := by
@@ -193,8 +196,9 @@ theorem gaussianSum_le_gaussianSum_zero {s : ℝ} (hs : 0 < s) (u : E) :
   simp_rw [hterm] at hsum
   simpa only [zero_add] using hsum
 
-/-- Increasing the scale from `t` to `s` increases the Gaussian mass of any translate by
-at most the volume scaling factor `(s/t)^dim`, relative to the unshifted lattice at `t`. -/
+/-- Increasing the scale from {lean}`t` to {lean}`s` increases the Gaussian mass of any translate by
+at most the volume scaling factor $`(s/t)^{\dim}`, relative to the unshifted lattice at {lean}`t`.
+-/
 theorem gaussianSum_le_div_pow_mul {s t : ℝ} (ht : 0 < t) (hts : t ≤ s) (u : E) :
     gaussianSum L s u ≤ (s / t) ^ finrank ℝ E * gaussianSum L t 0 := by
   borelize E
@@ -209,8 +213,10 @@ theorem gaussianSum_le_div_pow_mul {s t : ℝ} (ht : 0 < t) (hts : t ≤ s) (u :
         (mul_nonneg (inv_nonneg.mpr (covolume_nonneg L)) (pow_nonneg hs.le _))
     _ = _ := by rw [gaussianSum_zero_eq L ht, div_pow]; field_simp
 
-/-- Outside the open ball of radius `r`, the unit-scale Gaussian mass on a translate is bounded
-by the unshifted unit-scale mass times `σ^dim exp(-π(1 - 1/σ²)r²)` for any `σ ≥ 1`. -/
+/-- Outside the open ball of radius {lean}`r`, the unit-scale Gaussian mass on a translate is
+bounded by the unshifted unit-scale mass times $`\sigma^{\dim} \exp(-\pi(1 - 1/\sigma^2)r^2)` for
+any $`\sigma \ge 1`.
+-/
 theorem tsum_gaussian_outside_le {σ r : ℝ} (hσ : 1 ≤ σ) (hr : 0 ≤ r) (u : E) :
     (∑' x : {x : L // r ≤ ‖u + (x : E)‖}, Real.exp (-π * ‖u + (x.val : E)‖ ^ 2)) ≤
       Real.exp (-(π - π / σ ^ 2) * r ^ 2) * (σ ^ finrank ℝ E * gaussianSum L 1 0) := by
@@ -236,8 +242,8 @@ theorem tsum_gaussian_outside_le {σ r : ℝ} (hσ : 1 ≤ σ) (hr : 0 ≤ r) (u
     _ ≤ _ := mul_le_mul_of_nonneg_left (by
       simpa only [div_one] using gaussianSum_le_div_pow_mul L zero_lt_one hσ u) hc
 
-/-- The unit-scale Gaussian mass of the points outside the open ball of radius `√dim`, on any
-translate, is at most `(2 exp(-3π/4))^dim` times the total unshifted mass. -/
+/-- The unit-scale Gaussian mass of the points outside the open ball of radius $`\sqrt{d}im`, on any
+translate, is at most $`(2 \exp(-3\pi/4))^{\dim}` times the total unshifted mass. -/
 theorem tsum_gaussian_outside_sqrt_finrank_le (u : E) :
     (∑' x : {x : L // √(finrank ℝ E : ℝ) ≤ ‖u + (x : E)‖},
       Real.exp (-π * ‖u + (x.val : E)‖ ^ 2)) ≤

@@ -9,34 +9,38 @@ public import TauCeti.NumberTheory.HeckeRing.Degree
 public import TauCeti.NumberTheory.HeckeRing.GL2.Basic
 public import TauCeti.NumberTheory.HeckeRing.GL2.DiagonalCosetDegree
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Degrees of the `GL₂` Hecke operators
+# Degrees of the $`\operatorname{GL}_2` Hecke operators
 
-Shimura's Theorem 3.24, identities (6) and (7): the double coset of `diag(pⁱ, pⁱ⁺ᵏ)` has
-degree `pᵏ⁻¹(p + 1)` for `k > 0`, and the degrees of the summed operators `T(m)` assemble
-into the divisor-sum function, `deg T(m) = σ₁(m)`.
+Shimura's Theorem 3.24, identities (6) and (7): the double coset of
+$`\operatorname{diag}(p^i, p^{i+k})` has degree $`p^{k-1}(p + 1)` for $`k > 0`, and the degrees of
+the summed operators $`T(m)` assemble into the divisor-sum function, $`\deg T(m) = \sigma_1(m)`.
 
-The prime-power case is a two-step induction on `k`. Expanding `T(pᵏ)` into its diagonal
-terms `T(pⁱ, pᵏ⁻ⁱ)`, raising `k` by two shifts the indexing by one place and leaves every
-term's degree unchanged, so only the new leading term `T(1, pᵏ⁺²)` contributes and
-`deg T(pᵏ⁺²) = deg T(pᵏ) + pᵏ⁺¹(p + 1)`. Multiplicativity of `T` in coprime arguments then
-upgrades the prime-power formula to every `m`.
+The prime-power case is a two-step induction on $`k`. Expanding $`T(p^k)` into its diagonal terms
+$`T(p^i, p^{k-i})`, raising $`k` by two shifts the indexing by one place and leaves every term's
+degree unchanged, so only the new leading term $`T(1, p^{k+2})` contributes and
+$`\deg T(p^{k+2}) = \deg T(p^k) + p^{k+1}(p + 1)`. Multiplicativity of $`T` in coprime arguments
+then upgrades the prime-power formula to every $`m`.
 
 ## Main results
 
-* `HeckeRing.GL2.degree_diagCoset_prime_pow`: `deg T(pⁱ, pⁱ⁺ᵏ) = pᵏ⁻¹(p + 1)` for `k > 0`.
-* `HeckeRing.GL2.deg_heckeT_prime_pow`: `deg T(pᵏ) = 1 + p + ⋯ + pᵏ`.
-* `HeckeRing.GL2.deg_heckeT`: `deg T(m) = σ₁(m)`.
+* {forward}`HeckeRing.GL2.degree_diagCoset_prime_pow`: $`\deg T(p^i, p^{i+k}) = p^{k-1}(p + 1)` for
+  $`k > 0`.
+* {forward}`HeckeRing.GL2.deg_heckeT_prime_pow`: $`\deg T(p^k) = 1 + p + \cdots + p^k`.
+* {forward}`HeckeRing.GL2.deg_heckeT`: $`\deg T(m) = \sigma_1(m)`.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/Degree.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>).
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Degree.lean](https://github.com/CBirkbeck/AINTLIB/blob/main/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Degree.lean),
+Chris Birkbeck, {url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`).
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Theorem 3.24.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Theorem 3.24.
 -/
 
 public section
@@ -49,8 +53,8 @@ namespace HeckeRing.GL2
 
 variable (p : ℕ)
 
-/-- **The prime-power coset degree** (Shimura, Theorem 3.24(6)):
-`deg T(pⁱ, pⁱ⁺ᵏ) = pᵏ⁻¹(p + 1)` for `k > 0`. -/
+/-- *The prime-power coset degree* (Shimura, Theorem 3.24(6)):
+$`\deg T(p^i, p^{i+k}) = p^{k-1}(p + 1)` for $`k > 0`. -/
 theorem degree_diagCoset_prime_pow (hp : p.Prime) (i k : ℕ) (hk : 0 < k) :
     (diagCoset ![p ^ i, p ^ (i + k)]).degree = p ^ (k - 1) * (p + 1) :=
   degree_diagCoset_of_ratio_eq_prime_pow p hp _
@@ -64,8 +68,8 @@ private lemma deg_heckeTDiag_eq_diagCoset_degree {a d : ℕ} (hd : 0 < d) (hdvd 
     deg (posDetInt 2) (SLnZ 2) ℤ (heckeTDiag a d) = ((diagCoset ![a, d]).degree : ℤ) := by
   rw [heckeTDiag_eq_diagElem hd hdvd, diagElem_def, deg_single, nsmul_eq_mul, mul_one]
 
-/-- A term of the `T(pᵏ)` expansion strictly below the middle has degree
-`p^(k - 2i - 1)(p + 1)`. -/
+/-- A term of the $`T(p^k)` expansion strictly below the middle has degree
+$`p^{k - 2i - 1}(p + 1)`. -/
 private lemma deg_prime_pow_term_lt (hp : p.Prime) (i k : ℕ) (h2i : 2 * i < k) :
     deg (posDetInt 2) (SLnZ 2) ℤ (heckeTDiag (p ^ i) (p ^ (k - i))) =
       ((p ^ (k - 2 * i - 1) * (p + 1) : ℕ) : ℤ) := by
@@ -77,7 +81,7 @@ private lemma deg_prime_pow_term_lt (hp : p.Prime) (i k : ℕ) (h2i : 2 * i < k)
       (Nat.pow_dvd_pow p (Nat.le_add_right i _)),
     degree_diagCoset_prime_pow p hp i (k - 2 * i) (by omega)]
 
-/-- The middle term of the `T(pᵏ)` expansion, where the two exponents agree, has degree
+/-- The middle term of the $`T(p^k)` expansion, where the two exponents agree, has degree
 one. -/
 private lemma deg_prime_pow_term_eq (hp : p.Prime) (i k : ℕ) (h2i : 2 * i = k) :
     deg (posDetInt 2) (SLnZ 2) ℤ (heckeTDiag (p ^ i) (p ^ (k - i))) = 1 := by
@@ -89,7 +93,7 @@ private lemma deg_prime_pow_term_eq (hp : p.Prime) (i k : ℕ) (h2i : 2 * i = k)
     show ![p ^ i, p ^ i] = (fun _ : Fin 2 ↦ p ^ i) from funext fun j ↦ by fin_cases j <;> rfl,
     degree_diagCoset_const 2 _, Nat.cast_one]
 
-/-- Raising the exponent by two shifts the expansion of `T(pᵏ)` by one place without
+/-- Raising the exponent by two shifts the expansion of $`T(p^k)` by one place without
 changing any term's degree. -/
 private lemma deg_prime_pow_shift (hp : p.Prime) (i k : ℕ) (hi : i < k / 2 + 1) :
     deg (posDetInt 2) (SLnZ 2) ℤ (heckeTDiag (p ^ (i + 1)) (p ^ (k + 2 - (i + 1)))) =
@@ -102,7 +106,7 @@ private lemma deg_prime_pow_shift (hp : p.Prime) (i k : ℕ) (hi : i < k / 2 + 1
   · rw [deg_prime_pow_term_eq p hp (i + 1) (k + 2) (by omega),
       deg_prime_pow_term_eq p hp i k (by omega)]
 
-/-- The inductive step of `deg_heckeT_prime_pow`, from `k` to `k + 2`. -/
+/-- The inductive step of {forward}`deg_heckeT_prime_pow`, from {lean}`k` to $`k + 2`. -/
 private lemma deg_heckeT_prime_pow_step (hp : p.Prime) (k : ℕ)
     (ih : deg (posDetInt 2) (SLnZ 2) ℤ (heckeT (p ^ k)) =
       ∑ j ∈ Finset.range (k + 1), (p : ℤ) ^ j) :
@@ -126,8 +130,8 @@ private lemma deg_heckeT_prime_pow_step (hp : p.Prime) (k : ℕ)
   push_cast
   ring
 
-/-- **The prime-power degree** (Shimura, Theorem 3.24(7) at a prime power):
-`deg T(pᵏ) = 1 + p + ⋯ + pᵏ`. -/
+/-- *The prime-power degree* (Shimura, Theorem 3.24(7) at a prime power):
+$`\deg T(p^k) = 1 + p + \cdots + p^k`. -/
 theorem deg_heckeT_prime_pow (hp : p.Prime) (k : ℕ) :
     deg (posDetInt 2) (SLnZ 2) ℤ (heckeT (p ^ k)) =
       ∑ j ∈ Finset.range (k + 1), (p : ℤ) ^ j := by
@@ -138,7 +142,7 @@ theorem deg_heckeT_prime_pow (hp : p.Prime) (k : ℕ) :
     simpa using deg_prime_pow_term_lt p hp 0 1 (by omega)
   | more k ih _ => exact deg_heckeT_prime_pow_step p hp k ih
 
-/-- **The degree of `T(m)`** (Shimura, Theorem 3.24(7)): `deg T(m) = σ₁(m)`. -/
+/-- *The degree of $`T(m)`* (Shimura, Theorem 3.24(7)): $`\deg T(m) = \sigma_1(m)`. -/
 -- `@[simp]` on the unconditional formula only: `deg_heckeT_prime_pow` is the instance
 -- `m = p ^ k` of this one, so annotating both would leave the specialized form unreachable.
 @[simp]

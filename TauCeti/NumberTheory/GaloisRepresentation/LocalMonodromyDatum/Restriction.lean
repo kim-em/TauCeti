@@ -8,66 +8,77 @@ module
 public import TauCeti.NumberTheory.GaloisRepresentation.LocalMonodromyDatum
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of local monodromy data
 
-Let `D` be a local monodromy datum on a profinite group `H`, with inertia `I`, tame character
-`t`, Frobenius class `Fr ∈ H ⧸ I` and integer `q`. Weight–monodromy purity is read off on
-subgroups of `H` that are much smaller than open ones, such as the absolute Galois group of the
-`p`-power Kummer tower `k(ϖ^{1/p^∞})` inside that of a `p`-adic field `k`. Such a subgroup
-inherits a local monodromy datum as soon as it still sees an open part of `H ⧸ I ≅ ℤ̂` and the
-tame character does not vanish on its inertia.
+Let $`D` be a local monodromy datum on a profinite group $`H`, with inertia $`I`, tame character
+$`t`, Frobenius class $`\operatorname{Fr} \in H / I` and integer $`q`. Weight–monodromy purity is
+read off on subgroups of $`H` that are much smaller than open ones, such as the absolute Galois
+group of the $`p`-power Kummer tower $`k(\varpi^{1/p^{\infty}})` inside that of a $`p`-adic field
+$`k`. Such a subgroup inherits a local monodromy datum as soon as it still sees an open part of
+$`H / I \cong \hat{\mathbb{Z}}` and the tame character does not vanish on its inertia.
 
-Since such Galois groups are usually not literally subgroups of `G_k` but map to it, this file
-restricts along a continuous homomorphism `φ : K →ₜ* H` from a profinite group `K`; restricting to
-a closed subgroup is the case of its inclusion. Call `φ` *admissible* for `D`
-(`LocalMonodromyDatum.IsAdmissible`) when its *residue image* `φ(K) I / I ⊆ H ⧸ I`
-(`LocalMonodromyDatum.residueRange`) is open and `t ∘ φ` is not identically zero on
-`φ⁻¹(I)`. There is then a unique `f ≥ 1`, the *residue index*
-(`LocalMonodromyDatum.IsAdmissible.residueIndex`), such that `Fr ^ n` lies in the residue image
-exactly when `f ∣ n`. The restricted datum
-`D.comap φ h` on `K` has
+Since such Galois groups are usually not literally subgroups of $`G_k` but map to it, this file
+restricts along a continuous homomorphism $`\varphi \colon K \to H` from a profinite group $`K`;
+restricting to a closed subgroup is the case of its inclusion. Call $`\varphi` _admissible_ for $`D`
+({forward (full := TauCeti.LocalMonodromyDatum.IsAdmissible)}`LocalMonodromyDatum.IsAdmissible`)
+when its _residue image_ $`\varphi(K) I / I \subseteq H / I`
+({forward (full := TauCeti.LocalMonodromyDatum.residueRange)}`LocalMonodromyDatum.residueRange`) is
+open and $`t \circ \varphi` is not identically zero on $`\varphi^{-1}(I)`. There is then a unique
+$`f \ge 1`, the _residue index_
+({forward (full := TauCeti.LocalMonodromyDatum.IsAdmissible.residueIndex)}`LocalMonodromyDatum.IsAdmissible.residueIndex`),
+such that $`\operatorname{Fr}^n` lies in the residue image exactly when $`f \mid n`. The restricted
+datum $`\operatorname{comap}(D, \varphi, h)` on $`K` has
 
-* inertia `φ⁻¹(I)` and tame character `t ∘ φ`;
-* integer `q ^ f`;
-* Frobenius coset the elements `Φ` of `K` with `φ(Φ) ∈ Fr ^ f`.
+* inertia $`\varphi^{-1}(I)` and tame character $`t \circ \varphi`;
+* integer $`q^f`;
+* Frobenius coset the elements $`\Phi` of $`K` with $`\varphi(\Phi) \in \operatorname{Fr}^f`.
 
-The quotient `K ⧸ φ⁻¹(I)` embeds into `H ⧸ I ≅ ℤ̂` with image the open subgroup `f ℤ̂`, which is
-again isomorphic to `ℤ̂` because `ℤ̂` is torsion free; this is where the openness of the residue
-image is used. Restriction is transitive, with multiplicative residue indices; restricting along
-the identity changes nothing; and it commutes with rescaling the tame character and with
-isomorphisms of local monodromy data, with the same constant.
+The quotient $`K / \varphi^{-1}(I)` embeds into $`H / I \cong \hat{\mathbb{Z}}` with image the open
+subgroup $`f \hat{\mathbb{Z}}`, which is again isomorphic to $`\hat{\mathbb{Z}}` because
+$`\hat{\mathbb{Z}}` is torsion free; this is where the openness of the residue image is used.
+Restriction is transitive, with multiplicative residue indices; restricting along the identity
+changes nothing; and it commutes with rescaling the tame character and with isomorphisms of local
+monodromy data, with the same constant.
 
 ## Main definitions
 
-* `TauCeti.LocalMonodromyDatum.residueRange D φ`: the image of `K` in `H ⧸ I`.
-* `TauCeti.LocalMonodromyDatum.residueMap D φ`: the injective map `K ⧸ φ⁻¹(I) → H ⧸ I`.
-* `TauCeti.LocalMonodromyDatum.IsAdmissible D φ`: the residue image is open and the tame
-  character does not vanish on `φ⁻¹(I)`.
-* `TauCeti.LocalMonodromyDatum.IsAdmissible.residueIndex`: the residue index `f`.
-* `TauCeti.LocalMonodromyDatum.comap D φ h`: the restricted local monodromy datum on `K`.
+* $`\operatorname{residueRange}(D, \varphi)`: the image of $`K` in $`H / I`.
+* $`\operatorname{residueMap}(D, \varphi)`: the injective map $`K / \varphi^{-1}(I) \to H / I`.
+* $`\operatorname{IsAdmissible}(D, \varphi)`: the residue image is open and the tame
+  character does not vanish on $`\varphi^{-1}(I)`.
+* {forward}`TauCeti.LocalMonodromyDatum.IsAdmissible.residueIndex`: the residue index $`f`.
+* $`\operatorname{comap}(D, \varphi, h)`: the restricted local monodromy datum on $`K`.
 
 ## Main results
 
-* `TauCeti.LocalMonodromyDatum.isOpen_residueRange_iff`: the residue image is open exactly when
-  it contains a positive power of the Frobenius class.
-* `TauCeti.LocalMonodromyDatum.IsAdmissible.of_isOpen_range`: a homomorphism with open image, such
-  as the inclusion of an open subgroup, is admissible.
-* `TauCeti.LocalMonodromyDatum.IsAdmissible.frobClass_pow_mem_residueRange_iff`: `Fr ^ n` lies in
-  the residue image exactly when `f ∣ n`.
-* `TauCeti.LocalMonodromyDatum.comap_inertia`, `comap_tame_apply`, `comap_q`,
-  `mem_comap_frobenius`: the inertia, tame character, integer and Frobenius coset of the
-  restricted datum; `coe_eq_comap_frobClass_pow_iff`: the classes of the powers of its Frobenius.
-* `TauCeti.LocalMonodromyDatum.comap_comap`, `TauCeti.LocalMonodromyDatum.comap_id`: restriction
-  is transitive, and trivial along the identity.
-* `TauCeti.LocalMonodromyDatum.comap_smul`: restriction commutes with rescaling.
-* `TauCeti.LocalMonodromyDatum.IsIso.comap`: an isomorphism `D → D'` with constant `c` restricts
-  to an isomorphism of the restricted data with constant `c`.
+* {forward}`TauCeti.LocalMonodromyDatum.isOpen_residueRange_iff`: the residue image is open exactly
+  when it contains a positive power of the Frobenius class.
+* {forward}`TauCeti.LocalMonodromyDatum.IsAdmissible.of_isOpen_range`: a homomorphism with open
+  image, such as the inclusion of an open subgroup, is admissible.
+* {forward}`TauCeti.LocalMonodromyDatum.IsAdmissible.frobClass_pow_mem_residueRange_iff`:
+  $`\operatorname{Fr}^n` lies in the residue image exactly when $`f \mid n`.
+* {forward}`TauCeti.LocalMonodromyDatum.comap_inertia`,
+  {forward (full := TauCeti.LocalMonodromyDatum.comap_tame_apply)}`comap_tame_apply`,
+  {forward (full := TauCeti.LocalMonodromyDatum.comap_q)}`comap_q`,
+  {forward (full := TauCeti.LocalMonodromyDatum.mem_comap_frobenius)}`mem_comap_frobenius`: the
+  inertia, tame character, integer and Frobenius coset of the restricted datum;
+  {forward (full := TauCeti.LocalMonodromyDatum.coe_eq_comap_frobClass_pow_iff)}`coe_eq_comap_frobClass_pow_iff`:
+  the classes of the powers of its Frobenius.
+* {forward}`TauCeti.LocalMonodromyDatum.comap_comap`,
+  {forward}`TauCeti.LocalMonodromyDatum.comap_id`: restriction is transitive, and trivial along the
+  identity.
+* {forward}`TauCeti.LocalMonodromyDatum.comap_smul`: restriction commutes with rescaling.
+* {forward}`TauCeti.LocalMonodromyDatum.IsIso.comap`: an isomorphism $`D \to D'` with constant $`c`
+  restricts to an isomorphism of the restricted data with constant $`c`.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §9, proof of Theorem 9.6.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §9, proof of Theorem 9.6.
 -/
 
 public section
@@ -91,7 +102,7 @@ section ResidueRange
 
 variable (D : LocalMonodromyDatum ℓ H) (φ : K →ₜ* H)
 
-/-- The **residue image** of `φ : K →ₜ* H`: the image of `K` in `H ⧸ I`. -/
+/-- The *residue image* of {lean}`φ : K →ₜ* H`: the image of {lean}`K` in $`H / I`. -/
 def residueRange : Subgroup (H ⧸ D.inertia) :=
   ((QuotientGroup.mk' D.inertia).comp (φ : K →* H)).range
 
@@ -102,20 +113,21 @@ theorem mem_residueRange {x : H ⧸ D.inertia} :
     x ∈ D.residueRange φ ↔ ∃ k, (φ k : H ⧸ D.inertia) = x :=
   Iff.rfl
 
-/-- The residue image as a set: the image of `K` in `H ⧸ I`. -/
+/-- The residue image as a set: the image of {lean}`K` in $`H / I`. -/
 @[simp]
 theorem coe_residueRange :
     (D.residueRange φ : Set (H ⧸ D.inertia)) = Set.range fun k ↦ (φ k : H ⧸ D.inertia) :=
   Set.ext fun _ ↦ mem_residueRange
 
-/-- The **residue map** of `φ : K →ₜ* H`: the continuous homomorphism `K ⧸ φ⁻¹(I) → H ⧸ I`
-induced by `φ`. It is injective (`residueMap_injective`), with image the residue image. -/
+/-- The *residue map* of {lean}`φ : K →ₜ* H`: the continuous homomorphism
+$`K / \varphi^{-1}(I) \to H / I` induced by {lean}`φ`. It is injective
+({forward}`residueMap_injective`), with image the residue image. -/
 def residueMap : K ⧸ D.inertia.comap (φ : K →* H) →ₜ* H ⧸ D.inertia where
   toMonoidHom := QuotientGroup.map _ D.inertia (φ : K →* H) le_rfl
   continuous_toFun := (QuotientGroup.isQuotientMap_mk _).continuous_iff.2
     (QuotientGroup.continuous_mk.comp φ.continuous)
 
-/-- The residue map sends the class of `k` to the class of `φ(k)`. -/
+/-- The residue map sends the class of {lean}`k` to the class of $`\varphi(k)`. -/
 @[simp]
 theorem residueMap_mk (k : K) : D.residueMap φ k = (φ k : H ⧸ D.inertia) :=
   (rfl)
@@ -124,16 +136,17 @@ theorem residueMap_mk (k : K) : D.residueMap φ k = (φ k : H ⧸ D.inertia) :=
 theorem residueMap_injective : Function.Injective (D.residueMap φ) :=
   (QuotientGroup.map_injective_iff _ _ _ le_rfl).2 le_rfl
 
-/-- `φ : K →ₜ* H` is **admissible** for restricting the local monodromy datum `D`: the image of
-`K` in `H ⧸ I` is open, and the tame character does not vanish identically on `φ⁻¹(I)`. -/
+/-- {lean}`φ : K →ₜ* H` is *admissible* for restricting the local monodromy datum {lean}`D`: the
+image of {lean}`K` in $`H / I` is open, and the tame character does not vanish identically on
+$`\varphi^{-1}(I)`. -/
 structure IsAdmissible : Prop where
   isOpen_residueRange : IsOpen (D.residueRange φ : Set (H ⧸ D.inertia))
   exists_tame_ne_one : ∃ (σ : K) (hσ : φ σ ∈ D.inertia), D.tame ⟨φ σ, hσ⟩ ≠ 1
 
 variable {D φ}
 
-/-- **A homomorphism with open image is admissible**; for instance, the inclusion of an open
-subgroup. The tame character does not vanish on the open subgroup `φ(K) ∩ I` of inertia. -/
+/-- *A homomorphism with open image is admissible*; for instance, the inclusion of an open subgroup.
+The tame character does not vanish on the open subgroup $`\varphi(K) \cap I` of inertia. -/
 theorem IsAdmissible.of_isOpen_range (hφ : IsOpen (Set.range φ)) : D.IsAdmissible φ where
   isOpen_residueRange := by
     rw [coe_residueRange, Set.range_comp' (QuotientGroup.mk : H → H ⧸ D.inertia) φ]
@@ -188,9 +201,9 @@ theorem exists_frobClass_pow_mem : ∃ n, 0 < n ∧ D.frobClass ^ n ∈ D.residu
   ⟨n, Nat.pos_of_ne_zero hn, hFn⟩
 
 open Classical in
-/-- The **residue index** `f` of an admissible homomorphism: the least positive integer with
-`Fr ^ f` in the residue image. `Fr ^ n` lies in the residue image exactly when `f ∣ n`
-(`frobClass_pow_mem_residueRange_iff`). -/
+/-- The *residue index* $`f` of an admissible homomorphism: the least positive integer with
+$`\operatorname{Fr}^f` in the residue image. $`\operatorname{Fr}^n` lies in the residue image
+exactly when $`f \mid n` ({forward}`frobClass_pow_mem_residueRange_iff`). -/
 def residueIndex : ℕ :=
   Nat.find h.exists_frobClass_pow_mem
 
@@ -200,17 +213,17 @@ theorem residueIndex_pos : 0 < h.residueIndex :=
   (Nat.find_spec h.exists_frobClass_pow_mem).1
 
 open Classical in
-/-- The `f`-th power of the Frobenius class lies in the residue image. -/
+/-- The $`f`-th power of the Frobenius class lies in the residue image. -/
 theorem frobClass_pow_residueIndex_mem : D.frobClass ^ h.residueIndex ∈ D.residueRange φ :=
   (Nat.find_spec h.exists_frobClass_pow_mem).2
 
-/-- Some element of `K` maps into the class `Fr ^ f`. -/
+/-- Some element of {lean}`K` maps into the class $`\operatorname{Fr}^f`. -/
 theorem exists_coe_eq_frobClass_pow :
     ∃ k : K, (φ k : H ⧸ D.inertia) = D.frobClass ^ h.residueIndex :=
   h.frobClass_pow_residueIndex_mem
 
-/-- **The powers of Frobenius in the residue image** are the multiples of the residue index:
-`Fr ^ n` lies in the residue image exactly when `f ∣ n`. -/
+/-- *The powers of Frobenius in the residue image* are the multiples of the residue index:
+$`\operatorname{Fr}^n` lies in the residue image exactly when $`f \mid n`. -/
 theorem frobClass_pow_mem_residueRange_iff (n : ℕ) :
     D.frobClass ^ n ∈ D.residueRange φ ↔ h.residueIndex ∣ n := by
   refine ⟨fun hn ↦ ?_, fun ⟨m, hm⟩ ↦ hm ▸ pow_mul D.frobClass _ m ▸
@@ -224,7 +237,8 @@ theorem frobClass_pow_mem_residueRange_iff (n : ℕ) :
   classical
   exact Nat.find_min h.exists_frobClass_pow_mem (Nat.mod_lt n h.residueIndex_pos) ⟨hpos, hmod⟩
 
-/-- `Fr ^ n` lies in the residue image exactly when `f ∣ n`, for integer exponents. -/
+/-- $`\operatorname{Fr}^n` lies in the residue image exactly when $`f \mid n`, for integer
+exponents. -/
 theorem frobClass_zpow_mem_residueRange_iff (n : ℤ) :
     D.frobClass ^ n ∈ D.residueRange φ ↔ (h.residueIndex : ℤ) ∣ n := by
   rcases Int.natAbs_eq n with hn | hn <;> rw [hn]
@@ -239,7 +253,7 @@ theorem residueIndex_eq_iff {f : ℕ} :
     ((h.frobClass_pow_mem_residueRange_iff f).1 ((hf f).2 dvd_rfl))
     ((hf _).1 h.frobClass_pow_residueIndex_mem)⟩
 
-/-- The residue index is `1` exactly when the Frobenius class lies in the residue image. -/
+/-- The residue index is $`1` exactly when the Frobenius class lies in the residue image. -/
 theorem residueIndex_eq_one_iff : h.residueIndex = 1 ↔ D.frobClass ∈ D.residueRange φ := by
   rw [← pow_one D.frobClass, h.frobClass_pow_mem_residueRange_iff, Nat.dvd_one]
 
@@ -251,8 +265,9 @@ theorem residueIndex_smul {c : ℚ_[ℓ]ˣ} (h : (c • D).IsAdmissible φ) :
 
 variable [IsTopologicalGroup K] [TotallyDisconnectedSpace K]
 
-/-- **The residue quotient of `K` is `ℤ̂`.** If `φ(k₀)` lies in the class `Fr ^ f`, then
-`K ⧸ φ⁻¹(I)` is isomorphic to `ℤ̂` by an isomorphism sending the class of `k₀` to the generator. -/
+/-- *The residue quotient of {lean}`K` is $`\hat{\mathbb{Z}}`.* If $`\varphi(k_0)` lies in the class
+$`\operatorname{Fr}^f`, then $`K / \varphi^{-1}(I)` is isomorphic to $`\hat{\mathbb{Z}}` by an
+isomorphism sending the class of {lean}`k₀` to the generator. -/
 theorem exists_continuousMulEquiv_zHat {k₀ : K}
     (hk₀ : (φ k₀ : H ⧸ D.inertia) = D.frobClass ^ h.residueIndex) :
     ∃ e : K ⧸ D.inertia.comap (φ : K →* H) ≃ₜ* zHat.{v}, e k₀ = zHat.gen := by
@@ -298,7 +313,7 @@ theorem exists_continuousMulEquiv_zHat {k₀ : K}
 end IsAdmissible
 
 variable (D) in
-/-- The residue index of the identity is `1`. -/
+/-- The residue index of the identity is $`1`. -/
 @[simp]
 theorem residueIndex_isAdmissible_id : (isAdmissible_id D).residueIndex = 1 :=
   (isAdmissible_id D).residueIndex_eq_one_iff.2 (QuotientGroup.mk_surjective D.frobClass)
@@ -312,10 +327,11 @@ variable [CompactSpace K] [IsTopologicalGroup K] [T2Space K] [TotallyDisconnecte
 
 variable (D : LocalMonodromyDatum ℓ H) (φ : K →ₜ* H) (h : D.IsAdmissible φ)
 
-/-- **The restriction of a local monodromy datum along an admissible homomorphism** `φ : K →ₜ* H`:
-inertia `φ⁻¹(I)`, tame character `t ∘ φ`, integer `q ^ f` and Frobenius coset the elements of `K`
-mapping into the class `Fr ^ f`, where `f` is the residue index (`mem_comap_frobenius`). Along
-the inclusion of a closed subgroup `H'`, this is the restricted datum `D|_{H'}`. -/
+/-- *The restriction of a local monodromy datum along an admissible homomorphism*
+{lean}`φ : K →ₜ* H`: inertia $`\varphi^{-1}(I)`, tame character $`t \circ \varphi`, integer $`q^f`
+and Frobenius coset the elements of {lean}`K` mapping into the class $`\operatorname{Fr}^f`, where
+$`f` is the residue index ({forward}`mem_comap_frobenius`). Along the inclusion of a closed subgroup
+$`H'`, this is the restricted datum $`D|_{H'}`. -/
 def comap : LocalMonodromyDatum ℓ K where
   inertia := D.inertia.comap (φ : K →* H)
   isClosed_inertia := D.isClosed_inertia.preimage φ.continuous
@@ -350,19 +366,20 @@ def comap : LocalMonodromyDatum ℓ K where
 theorem comap_inertia : (D.comap φ h).inertia = D.inertia.comap (φ : K →* H) :=
   (rfl)
 
-/-- The tame character of the restricted datum is the composite `t ∘ φ`. -/
+/-- The tame character of the restricted datum is the composite $`t \circ \varphi`. -/
 @[simp]
 theorem comap_tame_apply (σ : K) (hσ : σ ∈ (D.comap φ h).inertia) :
     (D.comap φ h).tame ⟨σ, hσ⟩ = D.tame ⟨φ σ, (comap_inertia D φ h).le hσ⟩ :=
   congrArg D.tame <| Subtype.ext <| φ.subgroupComap_apply_coe D.inertia ⟨σ, hσ⟩
 
-/-- The integer of the restricted datum is `q ^ f`, for the residue index `f`. -/
+/-- The integer of the restricted datum is $`q^f`, for the residue index $`f`. -/
 @[simp]
 theorem comap_q : (D.comap φ h).q = D.q ^ h.residueIndex :=
   (rfl)
 
-/-- **The powers of Frobenius of the restricted datum.** An element `k` of `K` lies in the class
-`(Fr') ^ n` of the restricted datum exactly when `φ(k)` lies in the class `Fr ^ (f * n)`. -/
+/-- *The powers of Frobenius of the restricted datum.* An element {lean}`k` of {lean}`K` lies in the
+class $`(\operatorname{Fr}')^n` of the restricted datum exactly when $`\varphi(k)` lies in the class
+$`\operatorname{Fr}^{f n}`. -/
 theorem coe_eq_comap_frobClass_pow_iff (k : K) (n : ℕ) :
     (k : K ⧸ (D.comap φ h).inertia) = (D.comap φ h).frobClass ^ n ↔
       (φ k : H ⧸ D.inertia) = D.frobClass ^ (h.residueIndex * n) := by
@@ -374,24 +391,24 @@ theorem coe_eq_comap_frobClass_pow_iff (k : K) (n : ℕ) :
   change (k : K ⧸ D.inertia.comap (φ : K →* H)) = (k₀ : K ⧸ D.inertia.comap (φ : K →* H)) ^ n ↔ _
   rw [← (D.residueMap_injective φ).eq_iff, map_pow, residueMap_mk, residueMap_mk, hk₀.2, ← pow_mul]
 
-/-- **The Frobenius class of the restricted datum** consists of the elements `k` of `K` with
-`φ(k)` in the class `Fr ^ f`. -/
+/-- *The Frobenius class of the restricted datum* consists of the elements {lean}`k` of {lean}`K`
+with $`\varphi(k)` in the class $`\operatorname{Fr}^f`. -/
 @[simp]
 theorem coe_eq_comap_frobClass_iff (k : K) :
     (k : K ⧸ (D.comap φ h).inertia) = (D.comap φ h).frobClass ↔
       (φ k : H ⧸ D.inertia) = D.frobClass ^ h.residueIndex := by
   rw [← pow_one (D.comap φ h).frobClass, coe_eq_comap_frobClass_pow_iff, mul_one]
 
-/-- **The Frobenius coset of the restricted datum**: the elements `Φ` of `K` with `φ(Φ)` in the
-class `Fr ^ f`. -/
+/-- *The Frobenius coset of the restricted datum*: the elements {lean}`Φ` of {lean}`K` with
+$`\varphi(\Phi)` in the class $`\operatorname{Fr}^f`. -/
 theorem mem_comap_frobenius {Φ : K} :
     Φ ∈ (D.comap φ h).frobenius ↔ (φ Φ : H ⧸ D.inertia) = D.frobClass ^ h.residueIndex := by
   rw [mem_frobenius, coe_eq_comap_frobClass_iff]
 
 variable {D φ}
 
-/-- A homomorphism admissible for the restricted datum, composed with `φ`, is admissible for
-`D`. -/
+/-- A homomorphism admissible for the restricted datum, composed with {lean}`φ`, is admissible for
+{lean}`D`. -/
 theorem IsAdmissible.comp {ψ : L →ₜ* K} (h' : (D.comap φ h).IsAdmissible ψ) :
     D.IsAdmissible (φ.comp ψ) where
   isOpen_residueRange := isOpen_residueRange_iff.2
@@ -403,7 +420,7 @@ theorem IsAdmissible.comp {ψ : L →ₜ* K} (h' : (D.comap φ h).IsAdmissible �
     let ⟨σ, hσ, hne⟩ := h'.exists_tame_ne_one
     ⟨σ, hσ, fun h1 ↦ hne ((comap_tame_apply D φ h (ψ σ) hσ).trans h1)⟩
 
-/-- **Residue indices multiply** under composition. -/
+/-- *Residue indices multiply* under composition. -/
 theorem IsAdmissible.residueIndex_comp {ψ : L →ₜ* K} (h' : (D.comap φ h).IsAdmissible ψ) :
     (h.comp h').residueIndex = h.residueIndex * h'.residueIndex := by
   refine (h.comp h').residueIndex_eq_iff.2 fun n ↦ ⟨fun ⟨l, hl⟩ ↦ ?_, fun ⟨m, hm⟩ ↦ ?_⟩
@@ -416,8 +433,8 @@ theorem IsAdmissible.residueIndex_comp {ψ : L →ₜ* K} (h' : (D.comap φ h).I
       (by rw [map_pow, QuotientGroup.mk_pow, hl, pow_mul])
     rwa [← mul_assoc, ← hm] at hlm
 
-/-- **Restriction is transitive**: restricting `D` along `φ` and then along `ψ` is restricting it
-along `φ ∘ ψ`. -/
+/-- *Restriction is transitive*: restricting {lean}`D` along {lean}`φ` and then along {lean}`ψ` is
+restricting it along $`\varphi \circ \psi`. -/
 theorem comap_comap [IsTopologicalGroup L] [T2Space L] [TotallyDisconnectedSpace L]
     {ψ : L →ₜ* K} (h' : (D.comap φ h).IsAdmissible ψ) :
     (D.comap φ h).comap ψ h' = D.comap (φ.comp ψ) (h.comp h') := by
@@ -430,7 +447,7 @@ theorem comap_comap [IsTopologicalGroup L] [T2Space L] [TotallyDisconnectedSpace
   · rw [comap_q, comap_q, comap_q, h.residueIndex_comp h', pow_mul]
 
 variable (D) in
-/-- **Restriction along the identity** gives back the datum. -/
+/-- *Restriction along the identity* gives back the datum. -/
 theorem comap_id : D.comap (ContinuousMonoidHom.id H) (isAdmissible_id D) = D := by
   refine LocalMonodromyDatum.ext (Subgroup.comap_id _) (fun _ _ _ ↦ by simp)
     (Set.ext fun Φ ↦ ?_) ?_
@@ -438,7 +455,7 @@ theorem comap_id : D.comap (ContinuousMonoidHom.id H) (isAdmissible_id D) = D :=
       mem_frobenius]
   · rw [comap_q, residueIndex_isAdmissible_id, pow_one]
 
-/-- **Restriction commutes with rescaling** the tame character. -/
+/-- *Restriction commutes with rescaling* the tame character. -/
 theorem comap_smul (c : ℚ_[ℓ]ˣ) (h : (c • D).IsAdmissible φ) :
     (c • D).comap φ h = c • D.comap φ ((isAdmissible_smul_iff c).1 h) := by
   refine LocalMonodromyDatum.ext rfl (fun _ _ _ ↦ rfl) (Set.ext fun Φ ↦ ?_) ?_
@@ -482,10 +499,11 @@ theorem residueIndex_isAdmissible_comp (hα : IsIso D D' α c) (h : D.IsAdmissib
       fun hn ↦ let ⟨k, hk⟩ := (h.frobClass_pow_mem_residueRange_iff n).2 hn
         ⟨k, (hα.coe_apply_eq_frobClass_pow_iff (φ k) n).2 hk⟩⟩
 
-/-- **Isomorphisms restrict.** An isomorphism `α : D → D'` with constant `c` makes the identity of
-`K` an isomorphism from the restriction of `D` along `φ` to the restriction of `D'` along
-`α ∘ φ`, with the same constant `c`. For the inclusion `ι : H₁ → H` of a closed subgroup, the
-identity of `H₁` is an isomorphism from `D|_{H₁}` to the restriction of `D'` along `α ∘ ι`. -/
+/-- *Isomorphisms restrict.* An isomorphism $`\alpha : D \to D'` with constant {lean}`c` makes the
+identity of {lean}`K` an isomorphism from the restriction of {lean}`D` along {lean}`φ` to the
+restriction of {lean}`D'` along $`\alpha \circ \varphi`, with the same constant {lean}`c`. For the
+inclusion $`\iota : H_1 \to H` of a closed subgroup, the identity of $`H_1` is an isomorphism from
+$`D|_{H_1}` to the restriction of {lean}`D'` along $`\alpha \circ \iota`. -/
 theorem comap [IsTopologicalGroup K] [T2Space K] [TotallyDisconnectedSpace K]
     (hα : IsIso D D' α c) (h : D.IsAdmissible φ) :
     IsIso (D.comap φ h) (D'.comap ((ContinuousMonoidHom.ofClass α).comp φ) (hα.isAdmissible_comp h))

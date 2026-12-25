@@ -8,42 +8,51 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import TauCeti.NumberTheory.ExponentialSum.Quadratic
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Gauss family
 
-For a primitive `m`-th root of unity `ζ`, the product of the quadratic Gauss sum
-`∑_{k mod m} ζ^(k²)` and its conjugate `∑_{k mod m} ζ^(-k²)` is `m` times the integer
+For a primitive $`m`-th root of unity $`\zeta`, the product of the quadratic Gauss sum
+$`\sum_{k \bmod m} \zeta^{k^2}` and its conjugate $`\sum_{k \bmod m} \zeta^{-k^2}` is $`m` times the
+integer
 
-`a_m = 1` for `m` odd, `a_m = 0` for `m ≡ 2 (mod 4)`, `a_m = 2` for `4 ∣ m`.
+$`a_m = 1` for $`m` odd, $`a_m = 0` for $`m \equiv 2 (\operatorname{mod}(4))`, $`a_m = 2` for
+$`4 \mid m`.
 
-The numbers `a_m` do not depend on `ζ`, and `a_(pm) = a_m` for every odd `p`
-(`TauCeti.rationalGaussTaylor_odd_mul`). The second statement fails for `p = 2`, where `a_1 = 1` and
-`a_2 = 0`.
+The numbers $`a_m` do not depend on $`\zeta`, and $`a_{pm} = a_m` for every odd $`p`
+({forward}`TauCeti.rationalGaussTaylor_odd_mul`). The second statement fails for $`p = 2`, where
+$`a_1 = 1` and $`a_2 = 0`.
 
 The three values of the product are computed in
-`TauCeti/NumberTheory/ExponentialSum/Quadratic.lean`, for a primitive additive character of
-`ZMod m` with values in any domain. For `ζ = exp (2πi/m)` they also follow from Gauss's evaluation
-`TauCeti.sum_range_cexp_two_pi_I_sq_div` of the first sum.
+{module}`TauCeti.NumberTheory.ExponentialSum.Quadratic`, for a primitive additive character of
+{forward_lean}`ZMod m` with values in any domain. For $`\zeta = \exp(2\pi i/m)` they also follow
+from Gauss's evaluation
+{name (scope := "TauCeti.NumberTheory.ModularForms.JacobiTheta.GaussSum")}`TauCeti.sum_range_cexp_two_pi_I_sq_div`
+of the first sum.
 
 ## Main definitions
 
-* `TauCeti.rationalGaussTaylor m`: the number `a_m`. In the source it is the value of the family
-  at the primitive `m`-th roots of unity.
+* {forward_lean}`TauCeti.rationalGaussTaylor m`: the number $`a_m`. In the source it is the value of
+  the family at the primitive $`m`-th roots of unity.
 
 ## Main results
 
-* `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_eq_rationalGaussTaylor`: the product of the
-  two Gauss sums is `m a_m`, for a primitive additive character of `ZMod m` with values in a field.
-* `TauCeti.rationalGaussTaylor_eq_gaussSum`: the complex form, with `ζ = exp (2πi/m)`.
-* `TauCeti.rationalGaussTaylor_def`, `TauCeti.rationalGaussTaylor_of_odd`,
-  `TauCeti.rationalGaussTaylor_two_mul_of_odd`, `TauCeti.rationalGaussTaylor_of_four_dvd`: the
-  values of `a_m`.
-* `TauCeti.rationalGaussTaylor_odd_mul`: `a_(pm) = a_m` for odd `p`.
+* {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_eq_rationalGaussTaylor`: the product
+  of the two Gauss sums is $`m a_m`, for a primitive additive character of {forward_lean}`ZMod m`
+  with values in a field.
+* {forward}`TauCeti.rationalGaussTaylor_eq_gaussSum`: the complex form, with
+  $`\zeta = \exp(2\pi i/m)`.
+* {forward}`TauCeti.rationalGaussTaylor_def`, {forward}`TauCeti.rationalGaussTaylor_of_odd`,
+  {forward}`TauCeti.rationalGaussTaylor_two_mul_of_odd`,
+  {forward}`TauCeti.rationalGaussTaylor_of_four_dvd`: the values of $`a_m`.
+* {forward}`TauCeti.rationalGaussTaylor_odd_mul`: $`a_{pm} = a_m` for odd $`p`.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241, Example 4.4, equation (289).
 -/
 
@@ -53,22 +62,23 @@ open Finset
 
 namespace TauCeti
 
-/-- The *rational Gauss family*: `a_m = 2` if `4 ∣ m`, `a_m = 0` if `m ≡ 2 (mod 4)`, and `a_m = 1`
-if `m` is odd. For `m > 0` it is the product of the quadratic Gauss sum `∑_{k mod m} ζ^(k²)` and its
-conjugate, divided by `m` (`TauCeti.rationalGaussTaylor_eq_gaussSum`). -/
+/-- The _rational Gauss family_: $`a_m = 2` if $`4 \mid m`, $`a_m = 0` if
+$`m \equiv 2 (\operatorname{mod}(4))`, and $`a_m = 1` if {lean}`m` is odd. For $`m > 0` it is the
+product of the quadratic Gauss sum $`\sum_{k \bmod m} \zeta^{k^2}` and its conjugate, divided by
+{lean}`m` ({forward}`TauCeti.rationalGaussTaylor_eq_gaussSum`). -/
 def rationalGaussTaylor (m : ℕ) : ℚ :=
   if 4 ∣ m then 2 else if 2 ∣ m then 0 else 1
 
-/-- The defining formula of `a_m`. -/
+/-- The defining formula of $`a_m`. -/
 theorem rationalGaussTaylor_def (m : ℕ) :
     rationalGaussTaylor m = if 4 ∣ m then 2 else if 2 ∣ m then 0 else 1 :=
   (rfl)
 
-/-- The value is `a_m = 2` if `4 ∣ m`. -/
+/-- The value is $`a_m = 2` if $`4 \mid m`. -/
 theorem rationalGaussTaylor_of_four_dvd {m : ℕ} (h : 4 ∣ m) : rationalGaussTaylor m = 2 := by
   simp [rationalGaussTaylor_def, h]
 
-/-- The value is `a_(2n) = 0` for odd `n`. -/
+/-- The value is $`a_{2n} = 0` for odd {lean}`n`. -/
 theorem rationalGaussTaylor_two_mul_of_odd {n : ℕ} (h : Odd n) :
     rationalGaussTaylor (2 * n) = 0 := by
   have h4 : ¬4 ∣ 2 * n := by
@@ -76,13 +86,14 @@ theorem rationalGaussTaylor_two_mul_of_odd {n : ℕ} (h : Odd n) :
     omega
   simp [rationalGaussTaylor_def, h4]
 
-/-- The value is `a_m = 1` for odd `m`. -/
+/-- The value is $`a_m = 1` for odd {lean}`m`. -/
 theorem rationalGaussTaylor_of_odd {m : ℕ} (h : Odd m) : rationalGaussTaylor m = 1 := by
   have h2 : ¬2 ∣ m := h.not_two_dvd_nat
   have h4 : ¬4 ∣ m := fun h' ↦ h2 (dvd_trans (by decide) h')
   simp [rationalGaussTaylor_def, h2, h4]
 
-/-- **Odd multiples of the order.** `a_(pm) = a_m` for every odd `p`; this includes `m = 0`. -/
+/-- *Odd multiples of the order.* $`a_{pm} = a_m` for every odd {lean}`p`; this includes $`m = 0`.
+-/
 theorem rationalGaussTaylor_odd_mul {p : ℕ} (hp : Odd p) (m : ℕ) :
     rationalGaussTaylor (p * m) = rationalGaussTaylor m := by
   have h2 : Nat.Coprime 2 p := Nat.coprime_two_left.2 hp
@@ -91,8 +102,8 @@ theorem rationalGaussTaylor_odd_mul {p : ℕ} (hp : Odd p) (m : ℕ) :
 
 end TauCeti
 
-/-- The product of the Gauss sums `∑_k ψ(k²)` and `∑_k ψ(-k²)` is `m a_m`, for every primitive
-additive character `ψ` of `ZMod m` with values in a field. -/
+/-- The product of the Gauss sums $`\sum_k \psi(k^2)` and $`\sum_k \psi(-k^2)` is $`m a_m`, for
+every primitive additive character {lean}`ψ` of {lean}`ZMod m` with values in a field. -/
 theorem AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_eq_rationalGaussTaylor {m : ℕ}
     [NeZero m] {K : Type*} [Field K] {ψ : AddChar (ZMod m) K} (hψ : ψ.IsPrimitive) :
     TauCeti.quadraticExpSum ψ 1 * TauCeti.quadraticExpSum ψ (-1) =
@@ -111,8 +122,8 @@ theorem AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_eq_rationalGaussTayl
 
 namespace TauCeti
 
-/-- For `m > 0`, the number `a_m` is the product of
-the Gauss sum `∑_{k < m} exp (2πi k²/m)` and its conjugate, divided by `m`. -/
+/-- For $`m > 0`, the number $`a_m` is the product of
+the Gauss sum $`\sum_{k < m} \exp(2\pi i k^2/m)` and its conjugate, divided by {lean}`m`. -/
 theorem rationalGaussTaylor_eq_gaussSum {m : ℕ} (hm : 0 < m) :
     (rationalGaussTaylor m : ℂ) =
       (∑ k ∈ range m, Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) ^ 2 / m)) *

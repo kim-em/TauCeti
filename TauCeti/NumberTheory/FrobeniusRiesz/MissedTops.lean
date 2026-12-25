@@ -8,21 +8,25 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 import TauCeti.NumberTheory.PrimeCounting.PowerBand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted count of missed tops in a Frobenius Riesz sum
 
-At a dropped prime the entire Riesz contribution is charged; elsewhere only the unserved tops
-are charged. The logarithmically weighted count of these tops is an input to
-`TauCeti.eventually_sum_frobeniusRieszSum_sub_netGain_le`. The three reasons for dropping a
-prime (a large bad share, a short signed Frobenius orbit, or a prime power in the exclusion
-band) may overlap. The bound counts a dropped prime just once.
+At a dropped prime the entire Riesz contribution is charged; elsewhere only the unserved tops are
+charged. The logarithmically weighted count of these tops is an input to
+{name (scope := "TauCeti.NumberTheory.FrobeniusRiesz.NetGainBound")}`TauCeti.eventually_sum_frobeniusRieszSum_sub_netGain_le`.
+The three reasons for dropping a prime (a large bad share, a short signed Frobenius orbit, or a
+prime power in the exclusion band) may overlap. The bound counts a dropped prime just once.
 
 The division into these losses follows Levent Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in
+[Formalism.RankGapBounds.WeightedMeanData.Data.LoP][alpoege-105] in
 [`MeanBoundSecondForm.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
+[alpoege-105]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean#L105
 -/
 
 public section
@@ -76,21 +80,23 @@ private theorem sum_log_div_mul_card_missed_tops_le {τ : Type*} [DecidableEq τ
       · rw [ite_eq_right (mem_filter.mp hp).2]
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right hdrop (Nat.cast_nonneg T.card)) hserved
 
-/-- Given a short-orbit budget `∑_{p ∈ short} log p / p ≤ 1 / x`, a bad-share cost of at most
-`1 / x` over the candidates, and an unserved-top budget of `2 * #T / x` at the undropped primes,
-the weighted count of charged tops in `P` is at most `(9/2) * #T / x` for all sufficiently large
-`x`. The constant is `1/2 + 1 + 1 + 2`: the bad-share cost bounds the large-share candidates by
-`1 / (2x)`, the short-orbit and band primes cost `1 / x` each, and the unserved tops cost
-`2 * #T / x`.
+/-- Given a short-orbit budget $`\sum_{p \in \mathrm{short}} \log p / p \le 1 / x`, a bad-share cost
+of at most $`1 / x` over the candidates, and an unserved-top budget of {forward_lean}`2 * #T / x` at
+the undropped primes, the weighted count of charged tops in $`P` is at most
+{forward_lean}`(9/2) * #T / x` for all sufficiently large $`x`. The constant is $`1/2 + 1 + 1 + 2`:
+the bad-share cost bounds the large-share candidates by $`1 / (2x)`, the short-orbit and band primes
+cost $`1 / x` each, and the unserved tops cost {forward_lean}`2 * #T / x`.
 
-In the Frobenius Riesz estimate, `P` is the set of inert primes below the gain cutoff. Charge every
-top at a prime in `short` (the short-orbit exceptions), at a prime in `band` (a prime `p ≥ x ^ 2`
-with a power in the exclusion interval `[(1 - ρ) * X, (1 + ρ) * X]`, where `0 ≤ X` and
-`ρ ≤ x⁻²`), or at a candidate with bad share greater than `x ^ (-ε)`. Charge `T \ served p` at
-every other prime.
+In the Frobenius Riesz estimate, $`P` is the set of inert primes below the gain cutoff. Charge every
+top at a prime in $`\mathrm{short}` (the short-orbit exceptions), at a prime in $`\mathrm{band}` (a
+prime $`p \ge x^2` with a power in the exclusion interval
+$`[(1 - \rho) \cdot X, (1 + \rho) \cdot X]`, where $`0 \le X` and $`\rho \le x^{-2}`), or at a
+candidate with bad share greater than $`x^{-\varepsilon}`. Charge
+$`T \setminus \operatorname{served}(p)` at every other prime.
 
-The cutoff depends only on `L` and `δ` in the growth bound `log (2 * X) ≤ L * x ^ δ` for the
-centre of the exclusion band, not on the prime sets, the bad shares, or the served tops. -/
+The cutoff depends only on {lean}`L` and {lean}`δ` in the growth bound
+$`\log (2 \cdot X) \le L \cdot x^{\delta}` for the centre of the exclusion band, not on the prime
+sets, the bad shares, or the served tops. -/
 theorem eventually_sum_log_div_mul_card_missed_tops_le (L : ℝ) {δ : ℝ} (hδ : δ < 1 / 2) :
     ∀ᶠ x : ℝ in atTop,
       ∀ {τ : Type*} [DecidableEq τ] (P candidates short band : Finset ℕ) (T : Finset τ)

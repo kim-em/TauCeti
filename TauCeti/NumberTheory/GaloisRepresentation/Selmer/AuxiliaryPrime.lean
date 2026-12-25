@@ -8,73 +8,89 @@ module
 public import TauCeti.NumberTheory.GaloisRepresentation.FromU1
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.ValuationSubring
 public import TauCeti.RingTheory.Valuation.Ramification.TameGenerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary sets and auxiliary prime data
 
-Let `E` be a CM field, `G_E = Gal(E^alg/E)`, and write `conj v` for the conjugate of a finite place
-`v` of `E`. Selmer groups of anticyclotomic twists can be bounded by allowing ramification at
-auxiliary primes of prime norm, each carrying an anticyclotomic character that is ramified only at
-it and its conjugate. This file defines the two notions of this bookkeeping.
+Let $`E` be a CM field, $`G_E = \operatorname{Gal}(E^{\mathrm{alg}}/E)`, and write
+$`\operatorname{conj}(v)` for the conjugate of a finite place $`v` of $`E`. Selmer groups of
+anticyclotomic twists can be bounded by allowing ramification at auxiliary primes of prime norm,
+each carrying an anticyclotomic character that is ramified only at it and its conjugate. This file
+defines the two notions of this bookkeeping.
 
-* An *auxiliary set* for a set `S` of finite places is a finite set `I` of places of prime norm
-  with `v ∉ S`, `conj v ∉ S` and `conj v ∉ I` for `v ∈ I`
-  (`TauCeti.GaloisRep.IsAuxiliarySet S I`).
-* *Auxiliary prime data* at a prime `P`, for an integer `q` and a set `T` of places, are a place
-  `Q` of `E^alg` above `P`, a Frobenius element `φ` and a tame generator `γ` at `Q`, and a
-  character `χ : G_E → ℤ/q` (written multiplicatively). They satisfy `N P ≡ 1 (mod q)`, `P ∉ T`,
-  `conj P ≠ P`, `χ(γ) = 1`, and `χ` comes from `U(1)` for `T` and `{P}`
-  (`TauCeti.GaloisRep.IsAuxPrimeData T P q Q φ γ χ`).
+* An _auxiliary set_ for a set $`S` of finite places is a finite set $`I` of places of prime norm
+  with $`v \notin S`, $`\operatorname{conj}(v) \notin S` and $`\operatorname{conj}(v) \notin I` for
+  $`v \in I` ({forward}`TauCeti.GaloisRep.IsAuxiliarySet` applied to $`S` and $`I`).
+* _Auxiliary prime data_ at a prime $`P`, for an integer $`q` and a set $`T` of places, are a place
+  $`Q` of $`E^{\mathrm{alg}}` above $`P`, a Frobenius element $`\varphi` and a tame generator
+  $`\gamma` at $`Q`, and a character $`\chi : G_E \to \mathbb{Z}/q` (written multiplicatively). They
+  satisfy $`N(P) \equiv 1 (\operatorname{mod}(q))`, $`P \notin T`, $`\operatorname{conj}(P) \ne P`,
+  $`\chi(\gamma) = 1`, and $`\chi` comes from $`U(1)` for $`T` and $`\{P\}`
+  ({forward}`TauCeti.GaloisRep.IsAuxPrimeData` applied to $`T`, $`P`, $`q`, $`Q`, $`\varphi`,
+  $`\gamma` and $`\chi`).
 
-A place of `E^alg` above `P` is a prime ideal `Q` of the integral closure of `𝓞 E` in `E^alg`
-lying over `P`; its Frobenius elements and inertia group are
-`TauCeti.GaloisRep.IsArithFrobAtIntegralPrime` and `TauCeti.GaloisRep.inertiaGroup`. A tame
-generator at `Q` is `ValuationSubring.IsTameGeneratorAt` at the valuation subring
-`Q.valuationSubringAtPrime (AlgebraicClosure E)` above `P`.
+A place of $`E^{\mathrm{alg}}` above $`P` is a prime ideal $`Q` of the integral closure of
+$`\mathcal{O} E` in $`E^{\mathrm{alg}}` lying over $`P`; its Frobenius elements and inertia group
+are {name}`TauCeti.GaloisRep.IsArithFrobAtIntegralPrime` and {name}`TauCeti.GaloisRep.inertiaGroup`.
+A tame generator at $`Q` is {name}`ValuationSubring.IsTameGeneratorAt` at the valuation subring
+{name}`Ideal.valuationSubringAtPrime` of $`Q` in $`\operatorname{AlgebraicClosure}(E)` above $`P`.
 
 ## Main definitions
 
-* `TauCeti.GaloisRep.IsAuxiliarySet S I`: `I` is an auxiliary set for `S`;
-  `TauCeti.GaloisRep.isAuxiliarySet_iff` unfolds it.
-* `TauCeti.GaloisRep.IsAuxPrimeData T P q Q φ γ χ`: `(Q, φ, γ, χ)` are auxiliary prime data at `P`
-  for `q` relative to `T`.
+* {forward}`TauCeti.GaloisRep.IsAuxiliarySet` applied to $`S` and $`I`: $`I` is an auxiliary set for
+  $`S`; {forward}`TauCeti.GaloisRep.isAuxiliarySet_iff` unfolds it.
+* {forward}`TauCeti.GaloisRep.IsAuxPrimeData` applied to $`T`, $`P`, $`q`, $`Q`, $`\varphi`,
+  $`\gamma` and $`\chi`: $`(Q, \varphi, \gamma, \chi)` are auxiliary prime data at $`P` for $`q`
+  relative to $`T`.
 
 ## Main results
 
-* `TauCeti.GaloisRep.IsAuxiliarySet.subset`, `TauCeti.GaloisRep.IsAuxiliarySet.anti_left`: an
-  auxiliary set stays auxiliary when it shrinks or when `S` shrinks.
-* `TauCeti.GaloisRep.IsAuxiliarySet.insert`: adding a split place `v` of prime norm, with `v` and
-  `conj v` outside `S` and `conj v` outside the set, keeps a set auxiliary.
-* `TauCeti.GaloisRep.IsAuxiliarySet.conjPlace_ne`: the places of an auxiliary set are split.
-* `TauCeti.GaloisRep.IsAuxiliarySet.disjoint_image_conjPlace`: an auxiliary set is disjoint from
-  its conjugate.
-* `TauCeti.GaloisRep.IsAuxPrimeData.anti`: auxiliary prime data relative to `T` are auxiliary prime
-  data relative to every subset of `T`.
-* `TauCeti.GaloisRep.IsAuxPrimeData.mem_inertiaGroup`: the tame generator lies in the inertia
-  group at `Q`.
+* {forward}`TauCeti.GaloisRep.IsAuxiliarySet.subset`,
+  {forward}`TauCeti.GaloisRep.IsAuxiliarySet.anti_left`: an auxiliary set stays auxiliary when it
+  shrinks or when $`S` shrinks.
+* {forward}`TauCeti.GaloisRep.IsAuxiliarySet.insert`: adding a split place $`v` of prime norm, with
+  $`v` and $`\operatorname{conj}(v)` outside $`S` and $`\operatorname{conj}(v)` outside the set,
+  keeps a set auxiliary.
+* {forward}`TauCeti.GaloisRep.IsAuxiliarySet.conjPlace_ne`: the places of an auxiliary set are
+  split.
+* {forward}`TauCeti.GaloisRep.IsAuxiliarySet.disjoint_image_conjPlace`: an auxiliary set is disjoint
+  from its conjugate.
+* {forward}`TauCeti.GaloisRep.IsAuxPrimeData.anti`: auxiliary prime data relative to $`T` are
+  auxiliary prime data relative to every subset of $`T`.
+* {forward}`TauCeti.GaloisRep.IsAuxPrimeData.mem_inertiaGroup`: the tame generator lies in the
+  inertia group at $`Q`.
 
 ## Implementation notes
 
-`γ` is any tame generator at `Q`, not a chosen one, so the definitions do not depend on a choice.
-That `Q` is prime is an instance argument, as `Q.valuationSubringAtPrime` needs it; `Q` is then
-maximal, since it lies over the maximal ideal `P` in an integral extension.
+$`\gamma` is any tame generator at $`Q`, not a chosen one, so the definitions do not depend on a
+choice. That $`Q` is prime is an instance argument, as {name}`Ideal.valuationSubringAtPrime` of $`Q`
+needs it; $`Q` is then maximal, since it lies over the maximal ideal $`P` in an integral extension.
 
-The character takes values in `Multiplicative (ZMod q)`, the commutative monoid in which
-`TauCeti.GaloisRep.IsFromU1` is stated; `χ(γ) = 1 ∈ ℤ/q` reads `χ γ = Multiplicative.ofAdd 1`.
+The character takes values in {forward_lean}`Multiplicative (ZMod q)`, the commutative monoid in
+which {name}`TauCeti.GaloisRep.IsFromU1` is stated; $`\chi(\gamma) = 1 \in \mathbb{Z}/q` reads
+$`\chi(\gamma) =` {name}`Multiplicative.ofAdd` applied to $`1`.
 
-If `conj P ∈ T`, a character that comes from `U(1)` for `T` and `{P}` is unramified at `P`, so
-`χ(γ) = 0` and auxiliary prime data exist only for `q = 1`. They are meant for sets `T` with
-`P, conj P ∉ T`.
+If $`\operatorname{conj}(P) \in T`, a character that comes from $`U(1)` for $`T` and $`\{P\}` is
+unramified at $`P`, so $`\chi(\gamma) = 0` and auxiliary prime data exist only for $`q = 1`. They
+are meant for sets $`T` with $`P, \operatorname{conj}(P) \notin T`.
 
 ## Provenance
 
-The notions follow `New.IsAuxiliary`, `New.Selmer.AuxPrimeData` and `New.IsAuxPrimeDataAt` in
-`grh/src/New/Congruences/Selmer/AuxiliaryPrimes.lean`, of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). **Adapted, not copied**: places of `E^alg` are prime ideals of
-the integral closure of `𝓞 E`, the Frobenius condition is Tau Ceti's
-`IsArithFrobAtIntegralPrime`, and the chosen tame generator is replaced by the predicate
-`ValuationSubring.IsTameGeneratorAt`.
+The notions follow the source's auxiliary-set predicate, the source's auxiliary prime data structure
+and the source's predicate for auxiliary prime data at a prime in
+[grh/src/New/Congruences/Selmer/AuxiliaryPrimes.lean][AuxiliaryPrimes], of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). *Adapted, not copied*: places of $`E^{\mathrm{alg}}` are prime ideals of the integral closure
+of $`\mathcal{O} E`, the Frobenius condition is Tau Ceti's
+{name (full := TauCeti.GaloisRep.IsArithFrobAtIntegralPrime)}`IsArithFrobAtIntegralPrime`, and the
+chosen tame generator is replaced by the predicate {name}`ValuationSubring.IsTameGeneratorAt`.
+
+[AuxiliaryPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/AuxiliaryPrimes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -87,8 +103,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Auxiliary sets -/
 
-/-- **Auxiliary sets.** A finite set `I` of finite places of `E` is *auxiliary* for `S` if every
-`v ∈ I` has prime norm, `v ∉ S`, `conj v ∉ S` and `conj v ∉ I`. -/
+/-- *Auxiliary sets.* A finite set {lean}`I` of finite places of {lean}`E` is _auxiliary_ for
+{lean}`S` if every $`v \in I` has prime norm, $`v \notin S`, $`\operatorname{conj}(v) \notin S` and
+$`\operatorname{conj}(v) \notin I`. -/
 def IsAuxiliarySet (S : Set (HeightOneSpectrum (𝓞 E))) (I : Finset (HeightOneSpectrum (𝓞 E))) :
     Prop :=
   ∀ v ∈ I, v ∉ S ∧ (Nat.card (𝓞 E ⧸ v.asIdeal)).Prime ∧ v.conjPlace ∉ I ∧ v.conjPlace ∉ S
@@ -109,12 +126,12 @@ theorem subset (h : IsAuxiliarySet S I) (hI : I' ⊆ I) : IsAuxiliarySet S I' :=
   have ⟨h₁, h₂, h₃, h₄⟩ := h v (hI hv)
   ⟨h₁, h₂, fun h' ↦ h₃ (hI h'), h₄⟩
 
-/-- An auxiliary set for `S` is auxiliary for every subset of `S`. -/
+/-- An auxiliary set for {lean}`S` is auxiliary for every subset of {lean}`S`. -/
 theorem anti_left (h : IsAuxiliarySet S I) (hS : S' ⊆ S) : IsAuxiliarySet S' I := fun v hv ↦
   have ⟨h₁, h₂, h₃, h₄⟩ := h v hv
   ⟨fun h' ↦ h₁ (hS h'), h₂, h₃, fun h' ↦ h₄ (hS h')⟩
 
-/-- A place of an auxiliary set is not in `S`. -/
+/-- A place of an auxiliary set is not in {lean}`S`. -/
 theorem notMem_left (h : IsAuxiliarySet S I) (hv : v ∈ I) : v ∉ S :=
   (h v hv).1
 
@@ -127,7 +144,7 @@ theorem prime_card (h : IsAuxiliarySet S I) (hv : v ∈ I) :
 theorem conjPlace_notMem_self (h : IsAuxiliarySet S I) (hv : v ∈ I) : v.conjPlace ∉ I :=
   (h v hv).2.2.1
 
-/-- The conjugate of a place of an auxiliary set is not in `S`. -/
+/-- The conjugate of a place of an auxiliary set is not in {lean}`S`. -/
 theorem conjPlace_notMem_left (h : IsAuxiliarySet S I) (hv : v ∈ I) : v.conjPlace ∉ S :=
   (h v hv).2.2.2
 
@@ -143,8 +160,9 @@ theorem disjoint_image_conjPlace [DecidableEq (HeightOneSpectrum (𝓞 E))]
   obtain ⟨w, hw, rfl⟩ := Finset.mem_image.1 hv'
   exact h.conjPlace_notMem_self hw hv
 
-/-- **Adding a place to an auxiliary set.** `insert v I` is auxiliary for `S` if `I` is, `v` has
-prime norm, `v` and `conj v` are not in `S`, `v` is split, and `conj v ∉ I`. -/
+/-- *Adding a place to an auxiliary set.* $`\operatorname{insert}(v, I)` is auxiliary for {lean}`S`
+if {lean}`I` is, {lean}`v` has prime norm, {lean}`v` and $`\operatorname{conj}(v)` are not in
+{lean}`S`, {lean}`v` is split, and $`\operatorname{conj}(v) \notin I`. -/
 theorem insert [DecidableEq (HeightOneSpectrum (𝓞 E))] (h : IsAuxiliarySet S I) (hvS : v ∉ S)
     (hprime : (Nat.card (𝓞 E ⧸ v.asIdeal)).Prime) (hcS : v.conjPlace ∉ S)
     (hcv : v.conjPlace ≠ v) (hcI : v.conjPlace ∉ I) :
@@ -158,7 +176,7 @@ theorem insert [DecidableEq (HeightOneSpectrum (𝓞 E))] (h : IsAuxiliarySet S 
       exact hcI (by rwa [w.conjPlace_conjPlace])
     exact ⟨h₁, h₂, by simp [hwv, h₃], h₄⟩
 
-/-- The empty set is auxiliary for every `S`. -/
+/-- The empty set is auxiliary for every {lean}`S`. -/
 @[simp]
 theorem empty (S : Set (HeightOneSpectrum (𝓞 E))) : IsAuxiliarySet S ∅ := by
   simp [IsAuxiliarySet]
@@ -167,31 +185,33 @@ end IsAuxiliarySet
 
 /-! ### Auxiliary prime data -/
 
-/-- **Auxiliary prime data.** For a set `T` of finite places of `E`, a finite place `P` and
-`q : ℕ`, the place `Q` of `E^alg`, the elements `φ`, `γ ∈ G_E` and the character
-`χ : G_E → ℤ/q` are *auxiliary prime data at `P` for `q` relative to `T`* if `χ` comes from `U(1)`
-for `T` and `{P}`, `N P ≡ 1 (mod q)`, `Q` is a prime ideal over `P`, `φ` is an arithmetic
-Frobenius element at `Q`, `γ` is a tame generator at `Q` with `χ(γ) = 1 ∈ ℤ/q`, `P ∉ T`, and
-`conj P ≠ P`. -/
+/-- *Auxiliary prime data.* For a set {lean}`T` of finite places of {lean}`E`, a finite place
+{lean}`P` and $`q : \mathbb{N}`, the place {lean}`Q` of $`E^{\mathrm{alg}}`, the elements {lean}`φ`,
+$`\gamma \in G_E` and the character $`\chi : G_E \to \mathbb{Z}/q` are _auxiliary prime data at
+{lean}`P` for {lean}`q` relative to {lean}`T`_ if {lean}`χ` comes from $`U(1)` for {lean}`T` and
+$`\{P\}`, $`N(P) \equiv 1 (\operatorname{mod}(q))`, {lean}`Q` is a prime ideal over {lean}`P`,
+{lean}`φ` is an arithmetic Frobenius element at {lean}`Q`, {lean}`γ` is a tame generator at
+{lean}`Q` with $`\chi(\gamma) = 1 \in \mathbb{Z}/q`, $`P \notin T`, and
+$`\operatorname{conj}(P) \ne P`. -/
 structure IsAuxPrimeData (T : Set (HeightOneSpectrum (𝓞 E))) (P : HeightOneSpectrum (𝓞 E))
     (q : ℕ) (Q : Ideal (integralClosure (𝓞 E) (AlgebraicClosure E))) [Q.IsPrime]
     (φ γ : Field.absoluteGaloisGroup E)
     (χ : Field.absoluteGaloisGroup E →* Multiplicative (ZMod q)) : Prop
     extends IsFromU1 T {P} χ where
-  /-- The norm of `P` is `≡ 1 (mod q)`. -/
+  /-- The norm of {lean}`P` is $`\equiv 1 (\operatorname{mod}(q))`. -/
   card_modEq : Nat.card (𝓞 E ⧸ P.asIdeal) ≡ 1 [MOD q]
-  /-- `Q` lies over `P`. -/
+  /-- {lean}`Q` lies over {lean}`P`. -/
   liesOver : Q.LiesOver P.asIdeal
-  /-- `φ` is an arithmetic Frobenius element at `Q`. -/
+  /-- {lean}`φ` is an arithmetic Frobenius element at {lean}`Q`. -/
   isArithFrob : IsArithFrobAtIntegralPrime φ Q
-  /-- `γ` is a tame generator at `Q`. -/
+  /-- {lean}`γ` is a tame generator at {lean}`Q`. -/
   isTameGenerator :
     (Q.valuationSubringAtPrime (AlgebraicClosure E)).IsTameGeneratorAt P γ
-  /-- `χ(γ) = 1 ∈ ℤ/q`. -/
+  /-- $`\chi(\gamma) = 1 \in \mathbb{Z}/q`. -/
   apply_tameGenerator : χ γ = Multiplicative.ofAdd 1
-  /-- `P ∉ T`. -/
+  /-- $`P \notin T`. -/
   notMem : P ∉ T
-  /-- `P` is split: `conj P ≠ P`. -/
+  /-- {lean}`P` is split: $`\operatorname{conj}(P) \ne P`. -/
   conjPlace_ne : P.conjPlace ≠ P
 
 namespace IsAuxPrimeData
@@ -201,7 +221,8 @@ variable {T T' : Set (HeightOneSpectrum (𝓞 E))} {P : HeightOneSpectrum (𝓞 
   {φ γ : Field.absoluteGaloisGroup E}
   {χ : Field.absoluteGaloisGroup E →* Multiplicative (ZMod q)}
 
-/-- Auxiliary prime data relative to `T` are auxiliary prime data relative to every `T' ⊆ T`. -/
+/-- Auxiliary prime data relative to {lean}`T` are auxiliary prime data relative to every
+$`T' \subseteq T`. -/
 theorem anti (h : IsAuxPrimeData T P q Q φ γ χ) (hT : T' ⊆ T) :
     IsAuxPrimeData T' P q Q φ γ χ where
   toIsFromU1 := h.toIsFromU1.anti_left hT
@@ -213,7 +234,7 @@ theorem anti (h : IsAuxPrimeData T P q Q φ γ χ) (hT : T' ⊆ T) :
   notMem := fun h' ↦ h.notMem (hT h')
   conjPlace_ne := h.conjPlace_ne
 
-/-- The tame generator of auxiliary prime data lies in the inertia group at `Q`. -/
+/-- The tame generator of auxiliary prime data lies in the inertia group at {lean}`Q`. -/
 theorem mem_inertiaGroup (h : IsAuxPrimeData T P q Q φ γ χ) : γ ∈ inertiaGroup E Q :=
   (inertiaGroup_eq_map_inertiaSubgroup Q).symm ▸ h.isTameGenerator.mem_inertia
 

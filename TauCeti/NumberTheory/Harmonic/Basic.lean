@@ -21,34 +21,39 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the harmonic numbers
 
-Mathlib defines the harmonic number `harmonic n = ∑_{i < n} 1 / (i + 1)` as a rational number.
-This file records its cast to a characteristic-zero division ring as the corresponding sum
-(`TauCeti.cast_harmonic_eq_sum_range`), so that users need not unfold the definition, and as the
-sum `∑_{0 < a ≤ n} 1 / a` (`TauCeti.cast_harmonic_eq_sum_Ioc`). For `a ≤ b`, the difference
-`H_b - H_a` is the sum `∑_{a < k ≤ b} 1 / k` (`TauCeti.cast_harmonic_sub_harmonic_eq_sum_Ioc`).
+Mathlib defines the harmonic number $`\operatorname{harmonic}(n) = \sum_{i < n} 1 / (i + 1)` as a
+rational number. This file records its cast to a characteristic-zero division ring as the
+corresponding sum ({forward}`TauCeti.cast_harmonic_eq_sum_range`), so that users need not unfold the
+definition, and as the sum $`\sum_{0 < a \le n} 1 / a`
+({forward}`TauCeti.cast_harmonic_eq_sum_Ioc`). For $`a \le b`, the difference $`H_b - H_a` is the
+sum $`\sum_{a < k \le b} 1 / k` ({forward}`TauCeti.cast_harmonic_sub_harmonic_eq_sum_Ioc`).
 
-The harmonic numbers are nonnegative (`TauCeti.harmonic_nonneg`) and increase
-(`TauCeti.harmonic_monotone`), and
-`a - b ≤ a * (H_a - H_b)` for all natural `a` and `b`, that is, `H_a - H_b ≥ (a - b) / a` for
-`a > 0` (`TauCeti.natCast_sub_le_mul_harmonic_sub`).
+The harmonic numbers are nonnegative ({forward}`TauCeti.harmonic_nonneg`) and increase
+({forward}`TauCeti.harmonic_monotone`), and $`a - b \le a \cdot (H_a - H_b)` for all natural $`a`
+and $`b`, that is, $`H_a - H_b \ge (a - b) / a` for $`a > 0`
+({forward}`TauCeti.natCast_sub_le_mul_harmonic_sub`).
 
-The alternating binomial sum `∑_{1 ≤ j ≤ n} (−1)^{j−1} C(n, j) / j` equals `H_n`
-(`TauCeti.ratCast_harmonic_eq_sum_range_choose`); this identity is adapted from
-`GeneralizedExpIntegral.sum_choose_harmonic` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/IncompleteGamma/ExponentialIntegral/RepresentationsAndContinuation.lean`.
+The alternating binomial sum $`\sum_{1 \le j \le n} (-1)^{j-1} C(n, j) / j` equals $`H_n`
+({forward}`TauCeti.ratCast_harmonic_eq_sum_range_choose`); this identity is adapted from the
+source's lemma on this alternating binomial sum of B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/IncompleteGamma/ExponentialIntegral/RepresentationsAndContinuation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/IncompleteGamma/ExponentialIntegral/RepresentationsAndContinuation.lean).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The harmonic number `H_n` cast to a characteristic-zero division ring is the sum
-`∑_{i < n} 1 / (i + 1)` there. -/
+/-- The harmonic number $`H_n` cast to a characteristic-zero division ring is the sum
+$`\sum_{i < n} 1 / (i + 1)` there. -/
 theorem cast_harmonic_eq_sum_range {K : Type*} [DivisionRing K] [CharZero K] (n : ℕ) :
     (harmonic n : K) = ∑ i ∈ Finset.range n, ((i + 1 : ℕ) : K)⁻¹ := by
   induction n with
@@ -56,8 +61,8 @@ theorem cast_harmonic_eq_sum_range {K : Type*} [DivisionRing K] [CharZero K] (n 
   | succ n ih =>
     rw [harmonic_succ, Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, Finset.sum_range_succ, ih]
 
-/-- The harmonic number `H_n` cast to a characteristic-zero division ring is the sum
-`∑_{0 < a ≤ n} 1 / a` there. -/
+/-- The harmonic number $`H_n` cast to a characteristic-zero division ring is the sum
+$`\sum_{0 < a \le n} 1 / a` there. -/
 theorem cast_harmonic_eq_sum_Ioc {K : Type*} [DivisionRing K] [CharZero K] (n : ℕ) :
     (harmonic n : K) = ∑ a ∈ Finset.Ioc 0 n, (a : K)⁻¹ := by
   induction n with
@@ -66,8 +71,8 @@ theorem cast_harmonic_eq_sum_Ioc {K : Type*} [DivisionRing K] [CharZero K] (n : 
     rw [harmonic_succ, Rat.cast_add, Rat.cast_inv, Rat.cast_natCast,
       Finset.sum_Ioc_succ_top n.zero_le, ih]
 
-/-- For `a ≤ b`, the difference of harmonic numbers `H_b - H_a`, cast to a characteristic-zero
-division ring, is the sum `∑_{a < k ≤ b} 1 / k` there. -/
+/-- For $`a \le b`, the difference of harmonic numbers $`H_b - H_a`, cast to a characteristic-zero
+division ring, is the sum $`\sum_{a < k \le b} 1 / k` there. -/
 theorem cast_harmonic_sub_harmonic_eq_sum_Ioc {K : Type*} [DivisionRing K] [CharZero K] {a b : ℕ}
     (hab : a ≤ b) : (harmonic b : K) - harmonic a = ∑ k ∈ Finset.Ioc a b, (k : K)⁻¹ := by
   rw [cast_harmonic_eq_sum_Ioc, cast_harmonic_eq_sum_Ioc,
@@ -83,8 +88,8 @@ theorem harmonic_monotone : Monotone harmonic :=
 theorem harmonic_nonneg (n : ℕ) : 0 ≤ harmonic n := by
   simpa using harmonic_monotone n.zero_le
 
-/-- For natural numbers `a` and `b`, the difference `H_a - H_b` is at least `(a - b) / a`;
-this is stated without division, so that it also holds for `a = 0`. -/
+/-- For natural numbers {lean}`a` and {lean}`b`, the difference $`H_a - H_b` is at least
+$`(a - b) / a`; this is stated without division, so that it also holds for $`a = 0`. -/
 theorem natCast_sub_le_mul_harmonic_sub (a b : ℕ) :
     (a : ℚ) - b ≤ a * (harmonic a - harmonic b) := by
   rcases le_total b a with hba | hab
@@ -106,8 +111,8 @@ theorem natCast_sub_le_mul_harmonic_sub (a b : ℕ) :
       push_cast at h ⊢
       linarith
 
-/-- The harmonic number `H_n` is the alternating binomial sum
-`∑_{1 ≤ j ≤ n} (−1)^{j−1} C(n, j) / j`, here written with `j + 1` in place of `j`, in any
+/-- The harmonic number $`H_n` is the alternating binomial sum
+$`\sum_{1 \le j \le n} (-1)^{j-1} C(n, j) / j`, here written with $`j + 1` in place of $`j`, in any
 characteristic-zero division ring. -/
 theorem ratCast_harmonic_eq_sum_range_choose {K : Type*} [DivisionRing K] [CharZero K] (n : ℕ) :
     (harmonic n : K) = ∑ j ∈ Finset.range n, (-1) ^ j * (n.choose (j + 1) : K) / (j + 1) := by

@@ -12,64 +12,96 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DoubleCoset
 
 import Mathlib.Algebra.Ring.Int.Units
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The arithmetic Hecke triple for `GL_n`
+# The arithmetic Hecke triple for $`\operatorname{GL}_n`
 
-The canonical arithmetic Hecke triple in `GL_n(ℚ)`, following [Shimura][shimura1971] §3.2:
-`H = SL_n(ℤ)` (embedded via `mapGL ℚ`) and `Δ` the submonoid of integral matrices with
-positive determinant. The heart is **Shimura's Lemma 3.10**
-(`posDetInt_le_commensurator`): `Δ` lies in the commensurator of `SL_n(ℤ)`, because for an
-integral `α` with `det α = d ≠ 0` the congruence subgroup
-`Γ(d) = ker(SL_n(ℤ) → SL_n(ℤ/dℤ))` has finite index and has conjugates in both directions
-contained in `SL_n(ℤ)` — since `α⁻¹ = adj(α)/d` and `γ ≡ 1 mod d`.
-The file ends with the resulting `IsHeckeTriple` instance, on which the Hecke ring
-`𝕋 Δ SL_n(ℤ) ℤ` of `GL_n` is founded.
+The canonical arithmetic Hecke triple in $`\operatorname{GL}_n(\mathbb{Q})`, following
+{cite "shimura1971"}[Shimura] §3.2: $`H = \operatorname{SL}_n(\mathbb{Z})` (embedded via
+$`\operatorname{mapGL}(\mathbb{Q})`) and $`\Delta` the submonoid of integral matrices with positive
+determinant. The heart is *Shimura's Lemma 3.10*
+({forward (full := HeckeRing.GLn.posDetInt_le_commensurator)}`posDetInt_le_commensurator`):
+$`\Delta` lies in the commensurator of $`\operatorname{SL}_n(\mathbb{Z})`, because for an integral
+$`\alpha` with $`\det \alpha = d \ne 0` the congruence subgroup
+$`\Gamma(d) = \ker(\operatorname{SL}_n(\mathbb{Z}) \to \operatorname{SL}_n(\mathbb{Z}/d\mathbb{Z}))`
+has finite index and has conjugates in both directions contained in
+$`\operatorname{SL}_n(\mathbb{Z})` — since $`\alpha^{-1} = \operatorname{adj}(\alpha)/d` and
+$`\gamma \equiv 1 \bmod d`. The file ends with the resulting {name}`IsHeckeTriple` instance, on
+which the Hecke ring $`\mathbb{T} \Delta \operatorname{SL}_n(\mathbb{Z}) \mathbb{Z}` of
+$`\operatorname{GL}_n` is founded.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GLn/Basic.lean`, Chris Birkbeck); the AINTLIB `HeckePair` bundle
-is replaced by Mathlib's `IsHeckeTriple`.
+Ported from the AINTLIB LeanModularForms project
+(LeanModularForms/HeckeRIngs/GLn/Basic.lean, Chris Birkbeck); the AINTLIB HeckePair bundle
+is replaced by Mathlib's {name}`IsHeckeTriple`.
 
 ## Main definitions
 
-* `SLnZ`: `SL_n(ℤ)` as a subgroup of `GL_n(ℚ)`, via `mapGL ℚ`.
-* `GLnZ`: `GL_n(ℤ)` as a subgroup of `GL_n(ℚ)`, via
-  `Matrix.GeneralLinearGroup.map (Int.castRingHom ℚ)`.
-* `posDetInt`: integral matrices with positive determinant, Shimura's `Δ`.
-* `intMatrix`: the integral matrix underlying an element of `intEntries n`, as a monoid
-  homomorphism, characterised by `map_intMatrix` and `intMatrix_eq_iff`.
+* {forward (full := HeckeRing.GLn.SLnZ)}`SLnZ`: $`\operatorname{SL}_n(\mathbb{Z})` as a subgroup of
+  $`\operatorname{GL}_n(\mathbb{Q})`, via $`\operatorname{mapGL}(\mathbb{Q})`.
+* {forward (full := HeckeRing.GLn.GLnZ)}`GLnZ`: $`\operatorname{GL}_n(\mathbb{Z})` as a subgroup of
+  $`\operatorname{GL}_n(\mathbb{Q})`, via {name}`Matrix.GeneralLinearGroup.map` applied to
+  {lean}`Int.castRingHom ℚ`.
+* {forward (full := HeckeRing.GLn.posDetInt)}`posDetInt`: integral matrices with positive
+  determinant, Shimura's $`\Delta`.
+* {forward (full := HeckeRing.GLn.intMatrix)}`intMatrix`: the integral matrix underlying an element
+  of {forward_lean (ns := HeckeRing.GLn.HasIntEntries)}`intEntries n`, as a monoid homomorphism,
+  characterised by {forward (full := HeckeRing.GLn.map_intMatrix)}`map_intMatrix` and
+  {forward (full := HeckeRing.GLn.intMatrix_eq_iff)}`intMatrix_eq_iff`.
 
 ## Main results
 
-* `SLnZ_le_posDetInt`: `SL_n(ℤ) ≤ Δ`.
-* `SLnZ_eq_GLnZ_inf_glpos`, `commensurable_GLnZ_SLnZ`: `SL_n(ℤ) = GL_n(ℤ) ⊓ GL_n^+(ℚ)` has
-  finite index inside `GL_n(ℤ)`, together with the parity behavior of `-I_n`
-  (`neg_one_mem_SLnZ_iff`, `neg_mem_doubleCoset_SLnZ_iff`, `doubleCoset_neg_GLnZ`).
-* `mem_SLnZ_of_hasIntEntries`: an element of positive determinant which, with its inverse, has
-  integer entries lies in `SL_n(ℤ)`.
-* `mul_mul_inv_mem_SLnZ`, `mul_mul_inv_mem_posDetInt`: conjugation by `GL_n(ℤ)` preserves
-  `SL_n(ℤ)` and `Δ`.
-* `posDetInt_le_commensurator`: `Δ ≤ commensurator(SL_n(ℤ))` (Shimura's Lemma 3.10).
-* `commensurable_map_SLnZ`: the image of a finite-index subgroup of `SL_n(ℤ)` is commensurable
-  with `SL_n(ℤ)` — the step by which each congruence subgroup inherits Lemma 3.10 and so sits
-  in a Hecke triple of its own.
-* `mem_doubleCoset_of_intMatrix_eq_of_mem`: double-coset membership from an integral identity
-  `τ * A * δ = B` between the witnesses, for any two subgroups containing the images of `τ` and
-  `δ`. `mem_doubleCoset_SLnZ_of_intMatrix_eq` is its `SL_n(ℤ)` case, and
-  `det_eq_of_mem_doubleCoset_of_le_SLnZ` extracts the determinant invariant in the other
-  direction.
-* `mem_intEntries_of_mem_doubleCoset`: the double coset of an integral matrix between images of
-  subgroups of `SL_n(ℤ)` consists of integral matrices; `mem_intEntries_of_rightCoset_eq`,
-  `mem_intEntries_of_cover` and `mem_intEntries_of_mem_doubleCoset_mul_doubleCoset` read this off
-  a right coset, a family covering the double coset, and a product of two double cosets.
-* `posDetInt_le_commensurator_map` and the `IsHeckeTriple` instance for the images of any two
-  finite-index subgroups of `SL_n(ℤ)`;
-* the `IsHeckeTriple (posDetInt n) (SLnZ n) (SLnZ n)` instance, and the
-  Hecke ring `IntegralHeckeRing n` it founds.
+* {forward (full := HeckeRing.GLn.SLnZ_le_posDetInt)}`SLnZ_le_posDetInt`:
+  $`\operatorname{SL}_n(\mathbb{Z}) \le \Delta`.
+* {forward (full := HeckeRing.GLn.SLnZ_eq_GLnZ_inf_glpos)}`SLnZ_eq_GLnZ_inf_glpos`,
+  {forward (full := HeckeRing.GLn.commensurable_GLnZ_SLnZ)}`commensurable_GLnZ_SLnZ`:
+  $`\operatorname{SL}_n(\mathbb{Z}) = \operatorname{GL}_n(\mathbb{Z}) \sqcap \operatorname{GL}_n^+(\mathbb{Q})`
+  has finite index inside $`\operatorname{GL}_n(\mathbb{Z})`, together with the parity behavior of
+  $`-I_n` ({forward (full := HeckeRing.GLn.neg_one_mem_SLnZ_iff)}`neg_one_mem_SLnZ_iff`,
+  {forward (full := HeckeRing.GLn.neg_mem_doubleCoset_SLnZ_iff)}`neg_mem_doubleCoset_SLnZ_iff`,
+  {forward (full := HeckeRing.GLn.doubleCoset_neg_GLnZ)}`doubleCoset_neg_GLnZ`).
+* {forward (full := HeckeRing.GLn.mem_SLnZ_of_hasIntEntries)}`mem_SLnZ_of_hasIntEntries`: an element
+  of positive determinant which, with its inverse, has integer entries lies in
+  $`\operatorname{SL}_n(\mathbb{Z})`.
+* {forward (full := HeckeRing.GLn.mul_mul_inv_mem_SLnZ)}`mul_mul_inv_mem_SLnZ`,
+  {forward (full := HeckeRing.GLn.mul_mul_inv_mem_posDetInt)}`mul_mul_inv_mem_posDetInt`:
+  conjugation by $`\operatorname{GL}_n(\mathbb{Z})` preserves $`\operatorname{SL}_n(\mathbb{Z})` and
+  $`\Delta`.
+* {forward (full := HeckeRing.GLn.posDetInt_le_commensurator)}`posDetInt_le_commensurator`:
+  $`\Delta \le \operatorname{commensurator}(\operatorname{SL}_n(\mathbb{Z}))` (Shimura's Lemma
+  3.10).
+* {forward (full := HeckeRing.GLn.commensurable_map_SLnZ)}`commensurable_map_SLnZ`: the image of a
+  finite-index subgroup of $`\operatorname{SL}_n(\mathbb{Z})` is commensurable with
+  $`\operatorname{SL}_n(\mathbb{Z})` — the step by which each congruence subgroup inherits Lemma
+  3.10 and so sits in a Hecke triple of its own.
+* {forward (full := HeckeRing.GLn.mem_doubleCoset_of_intMatrix_eq_of_mem)}`mem_doubleCoset_of_intMatrix_eq_of_mem`:
+  double-coset membership from an integral identity $`\tau \cdot A \cdot \delta = B` between the
+  witnesses, for any two subgroups containing the images of $`\tau` and $`\delta`.
+  {forward (full := HeckeRing.GLn.mem_doubleCoset_SLnZ_of_intMatrix_eq)}`mem_doubleCoset_SLnZ_of_intMatrix_eq`
+  is its $`\operatorname{SL}_n(\mathbb{Z})` case, and
+  {forward (full := HeckeRing.GLn.det_eq_of_mem_doubleCoset_of_le_SLnZ)}`det_eq_of_mem_doubleCoset_of_le_SLnZ`
+  extracts the determinant invariant in the other direction.
+* {forward (full := HeckeRing.GLn.mem_intEntries_of_mem_doubleCoset)}`mem_intEntries_of_mem_doubleCoset`:
+  the double coset of an integral matrix between images of subgroups of
+  $`\operatorname{SL}_n(\mathbb{Z})` consists of integral matrices;
+  {forward (full := HeckeRing.GLn.mem_intEntries_of_rightCoset_eq)}`mem_intEntries_of_rightCoset_eq`,
+  {forward (full := HeckeRing.GLn.mem_intEntries_of_cover)}`mem_intEntries_of_cover` and
+  {forward (full := HeckeRing.GLn.mem_intEntries_of_mem_doubleCoset_mul_doubleCoset)}`mem_intEntries_of_mem_doubleCoset_mul_doubleCoset`
+  read this off a right coset, a family covering the double coset, and a product of two double
+  cosets.
+* {forward (full := HeckeRing.GLn.posDetInt_le_commensurator_map)}`posDetInt_le_commensurator_map`
+  and the {name}`IsHeckeTriple` instance for the images of any two finite-index subgroups of
+  $`\operatorname{SL}_n(\mathbb{Z})`;
+* the
+  {forward_lean (ns := HeckeRing.GLn.HasIntEntries)}`IsHeckeTriple (posDetInt n) (SLnZ n) (SLnZ n)`
+  instance, and the Hecke ring
+  {forward_lean (ns := HeckeRing.GLn.HasIntEntries)}`IntegralHeckeRing n` it founds.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971]
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic functions_]
 -/
 
 public section
@@ -82,45 +114,51 @@ variable (n : ℕ)
 
 section Embedding
 
-/-- `SL_n(ℤ)` as a subgroup of `GL_n(ℚ)`, via `mapGL ℚ : SL(n, ℤ) →* GL(n, ℚ)`.
-    Following mathlib's pattern for arithmetic subgroups. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` as a subgroup of $`\operatorname{GL}_n(\mathbb{Q})`, via
+{lean}`(mapGL ℚ : SpecialLinearGroup (Fin n) ℤ →* GL (Fin n) ℚ)`.
+Following mathlib's pattern for arithmetic subgroups. -/
 noncomputable def SLnZ : Subgroup (GL (Fin n) ℚ) :=
   (mapGL ℚ : SpecialLinearGroup (Fin n) ℤ →* GL (Fin n) ℚ).range
 
-/-- Coercion from `SL_n(ℤ)` to `GL_n(ℚ)` via `mapGL ℚ`. -/
+/-- Coercion from $`\operatorname{SL}_n(\mathbb{Z})` to $`\operatorname{GL}_n(\mathbb{Q})` via
+$`\operatorname{mapGL}(\mathbb{Q})`. -/
 noncomputable scoped instance coeMapGLRat :
     Coe (SpecialLinearGroup (Fin n) ℤ) (GL (Fin n) ℚ) :=
   ⟨mapGL ℚ⟩
 
-/-- The canonical membership: integral special-linear matrices land in `SL_n(ℤ)`. Not a
-`simp` lemma: `mem_SLnZ_iff` subsumes it as a normal form. -/
+/-- The canonical membership: integral special-linear matrices land in
+$`\operatorname{SL}_n(\mathbb{Z})`. Not a {tactic}`simp` lemma: {forward}`mem_SLnZ_iff` subsumes it
+as a normal form. -/
 lemma coe_mem_SLnZ (σ : SpecialLinearGroup (Fin n) ℤ) :
     (σ : GL (Fin n) ℚ) ∈ SLnZ n := ⟨σ, rfl⟩
 
-/-- Membership in `SL_n(ℤ)` characterised by an integral special-linear witness: the
-elimination principle paired with `coe_mem_SLnZ`. `SLnZ` is a sealed definition, so modules
-downstream cannot unfold it to `MonoidHom.range`; this lemma is how they extract the witness. -/
+/-- Membership in $`\operatorname{SL}_n(\mathbb{Z})` characterised by an integral special-linear
+witness: the elimination principle paired with {name}`coe_mem_SLnZ`. {name}`SLnZ` is a sealed
+definition, so modules downstream cannot unfold it to {name}`MonoidHom.range`; this lemma is how
+they extract the witness. -/
 @[simp] lemma mem_SLnZ_iff {g : GL (Fin n) ℚ} :
     g ∈ SLnZ n ↔ ∃ σ : SpecialLinearGroup (Fin n) ℤ, (σ : GL (Fin n) ℚ) = g := by
   rw [SLnZ, MonoidHom.mem_range]
 
-/-- An element of `SL_n(ℤ)` has matrix determinant one over `ℚ`.
+/-- An element of $`\operatorname{SL}_n(\mathbb{Z})` has matrix determinant one over $`\mathbb{Q}`.
 
-`SpecialLinearGroup.det_mapGL` is the same fact for `GeneralLinearGroup.det`, which is
-`ℚˣ`-valued; every consumer needs the `Matrix.det` of the coerced matrix, so this is the
-`Units.val` bridge rather than a second proof. -/
+{name}`SpecialLinearGroup.det_mapGL` is the same fact for {name}`GeneralLinearGroup.det`, which is
+$`\mathbb{Q}^x`-valued; every consumer needs the {name}`Matrix.det` of the coerced matrix, so this
+is the {name}`Units.val` bridge rather than a second proof. -/
 lemma det_eq_one_of_mem_SLnZ {g : GL (Fin n) ℚ} (hg : g ∈ SLnZ n) :
     (↑g : Matrix (Fin n) (Fin n) ℚ).det = 1 := by
   obtain ⟨σ, rfl⟩ := (mem_SLnZ_iff n).mp hg
   exact congrArg Units.val (SpecialLinearGroup.det_mapGL (S := ℚ) σ)
 
-/-- **Integral representatives survive two-sided integral translation.** If `A` represents
-`g ∈ GL_n(ℚ)` entrywise over `ℤ`, then `τ * A * δ` represents `mapGL τ * g * mapGL δ` for any
-`τ δ : SL_n(ℤ)`.
+/-- *Integral representatives survive two-sided integral translation.* If {lean}`A` represents
+$`g \in \operatorname{GL}_n(\mathbb{Q})` entrywise over $`\mathbb{Z}`, then
+$`\tau \cdot A \cdot \delta` represents
+$`\operatorname{mapGL}(\tau) \cdot g \cdot \operatorname{mapGL}(\delta)` for any
+$`\tau \delta : \operatorname{SL}_n(\mathbb{Z})`.
 
 Nothing here is specific to a level or a dimension: it is the statement that the entrywise
-`ℤ → ℚ` cast is multiplicative, packaged for the two-sided translations that every
-change-of-representative argument performs. -/
+$`\mathbb{Z} \to \mathbb{Q}` cast is multiplicative, packaged for the two-sided translations that
+every change-of-representative argument performs. -/
 lemma mapGL_mul_coe_eq_intMatrix (τ δ : SpecialLinearGroup (Fin n) ℤ)
     (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ)) :
@@ -141,14 +179,15 @@ lemma mapGL_mul_coe_eq_intMatrix (τ δ : SpecialLinearGroup (Fin n) ℤ)
 -- `gl_eq_of_intMat_eq`. The source states it privately at `Fin 2` and proves it entrywise; at
 -- general `n` it is a consequence of `mapGL_mul_coe_eq_intMatrix` above, and the double-coset
 -- form its callers want is added alongside.
-/-- **Lifting an integral equivalence to `GL_n(ℚ)`.** The converse reading of
-`mapGL_mul_coe_eq_intMatrix`: if the integral witnesses of `g` and `h` are related by
-`τ * A * δ = B` with `τ`, `δ` of determinant one, then `h` *is* the two-sided translate
-of `g`.
+/-- *Lifting an integral equivalence to $`\operatorname{GL}_n(\mathbb{Q})`.* The converse reading of
+{name}`mapGL_mul_coe_eq_intMatrix`: if the integral witnesses of {lean}`g` and {lean}`h` are related
+by $`\tau \cdot A \cdot \delta = B` with {lean}`τ`, {lean}`δ` of determinant one, then {lean}`h`
+_is_ the two-sided translate of {lean}`g`.
 
-`mapGL_mul_coe_eq_intMatrix` computes the matrix of a translate; this recovers the translate
-from its matrix, which is what a change-of-representative argument actually needs — such an
-argument produces an integral identity and must conclude an identity in `GL_n(ℚ)`. -/
+{name}`mapGL_mul_coe_eq_intMatrix` computes the matrix of a translate; this recovers the translate
+from its matrix, which is what a change-of-representative argument actually needs — such an argument
+produces an integral identity and must conclude an identity in $`\operatorname{GL}_n(\mathbb{Q})`.
+-/
 lemma eq_mapGL_mul_mul_mapGL_of_intMatrix_eq (τ δ : SpecialLinearGroup (Fin n) ℤ)
     (g h : GL (Fin n) ℚ) (A B : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -157,17 +196,16 @@ lemma eq_mapGL_mul_mul_mapGL_of_intMatrix_eq (τ δ : SpecialLinearGroup (Fin n)
     h = mapGL ℚ τ * g * mapGL ℚ δ :=
   Units.ext (by rw [hB, ← hτδ, ← mapGL_mul_coe_eq_intMatrix n τ δ g A hA])
 
-/-- **Double-coset membership from an integral equivalence.** Integral matrices of determinant
-one relating the witnesses of `g` and `h` put `h` in the `H₁`-`H₂`-double coset of `g`, for any
-two subgroups containing the images of those matrices.
+/-- *Double-coset membership from an integral equivalence.* Integral matrices of determinant one
+relating the witnesses of {lean}`g` and {lean}`h` put {lean}`h` in the {lean}`H₁`-{lean}`H₂`-double
+coset of {lean}`g`, for any two subgroups containing the images of those matrices.
 
-This is the shape every "same double coset" argument ends in: the work is done over `ℤ`, by
-exhibiting the two determinant-one factors, and this converts that into the membership
-statement. Nothing forces the subgroups to be `SL_n(ℤ)` — all that is used is that each factor
-lies in its own subgroup, which is a hypothesis here, so the lemma applies equally to images of
-congruence subgroups.
-`det_eq_of_mem_doubleCoset_of_le_SLnZ` is the companion in the other direction, extracting the
-determinant invariant from such a membership. -/
+This is the shape every "same double coset" argument ends in: the work is done over $`\mathbb{Z}`,
+by exhibiting the two determinant-one factors, and this converts that into the membership statement.
+Nothing forces the subgroups to be $`\operatorname{SL}_n(\mathbb{Z})` — all that is used is that
+each factor lies in its own subgroup, which is a hypothesis here, so the lemma applies equally to
+images of congruence subgroups. {forward}`det_eq_of_mem_doubleCoset_of_le_SLnZ` is the companion in
+the other direction, extracting the determinant invariant from such a membership. -/
 lemma mem_doubleCoset_of_intMatrix_eq_of_mem {H₁ H₂ : Subgroup (GL (Fin n) ℚ)}
     (τ δ : SpecialLinearGroup (Fin n) ℤ) (hτ : mapGL ℚ τ ∈ H₁) (hδ : mapGL ℚ δ ∈ H₂)
     (g h : GL (Fin n) ℚ) (A B : Matrix (Fin n) (Fin n) ℤ)
@@ -179,8 +217,8 @@ lemma mem_doubleCoset_of_intMatrix_eq_of_mem {H₁ H₂ : Subgroup (GL (Fin n) �
     ⟨mapGL ℚ τ, hτ, mapGL ℚ δ, hδ,
       eq_mapGL_mul_mul_mapGL_of_intMatrix_eq n τ δ g h A B hA hB hτδ⟩
 
-/-- The `SL_n(ℤ)` case of `mem_doubleCoset_of_intMatrix_eq_of_mem`, where the two factors lie in
-the subgroups for free. -/
+/-- The $`\operatorname{SL}_n(\mathbb{Z})` case of {name}`mem_doubleCoset_of_intMatrix_eq_of_mem`,
+where the two factors lie in the subgroups for free. -/
 lemma mem_doubleCoset_SLnZ_of_intMatrix_eq (τ δ : SpecialLinearGroup (Fin n) ℤ)
     (g h : GL (Fin n) ℚ) (A B : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ))
@@ -190,8 +228,8 @@ lemma mem_doubleCoset_SLnZ_of_intMatrix_eq (τ δ : SpecialLinearGroup (Fin n) �
   mem_doubleCoset_of_intMatrix_eq_of_mem n τ δ (coe_mem_SLnZ n τ) (coe_mem_SLnZ n δ)
     g h A B hA hB hτδ
 
-/-- The case of coefficient subgroups inside `SL_n(ℤ)`, which is how the congruence subgroups
-get it. -/
+/-- The case of coefficient subgroups inside $`\operatorname{SL}_n(\mathbb{Z})`, which is how the
+congruence subgroups get it. -/
 lemma det_eq_of_mem_doubleCoset_of_le_SLnZ {H₁ H₂ : Subgroup (GL (Fin n) ℚ)}
     (h₁ : H₁ ≤ SLnZ n) (h₂ : H₂ ≤ SLnZ n) {a b : GL (Fin n) ℚ}
     (hb : b ∈ DoubleCoset.doubleCoset a H₁ H₂) :
@@ -199,19 +237,20 @@ lemma det_eq_of_mem_doubleCoset_of_le_SLnZ {H₁ H₂ : Subgroup (GL (Fin n) ℚ
   DoubleCoset.det_eq_of_mem_doubleCoset_of_det_eq_one
     (fun _ hγ ↦ det_eq_one_of_mem_SLnZ n (h₁ hγ)) (fun _ hγ ↦ det_eq_one_of_mem_SLnZ n (h₂ hγ)) hb
 
-/-- The `SL_n(ℤ)` case of `det_eq_of_mem_doubleCoset_of_le_SLnZ`. -/
+/-- The $`\operatorname{SL}_n(\mathbb{Z})` case of {name}`det_eq_of_mem_doubleCoset_of_le_SLnZ`. -/
 lemma det_eq_of_mem_doubleCoset_SLnZ {a b : GL (Fin n) ℚ}
     (hb : b ∈ DoubleCoset.doubleCoset a (SLnZ n) (SLnZ n)) :
     (↑b : Matrix (Fin n) (Fin n) ℚ).det = (↑a : Matrix (Fin n) (Fin n) ℚ).det :=
   det_eq_of_mem_doubleCoset_of_le_SLnZ n le_rfl le_rfl hb
 
-/-- The image in `GL_n(ℚ)` of a finite-index subgroup of `SL_n(ℤ)` is commensurable with
-`SL_n(ℤ)`. Since `mapGL ℚ` is injective, both relative indices transport along it: one is the
-index of `H`, finite by hypothesis, and the other is `1`.
+/-- The image in $`\operatorname{GL}_n(\mathbb{Q})` of a finite-index subgroup of
+$`\operatorname{SL}_n(\mathbb{Z})` is commensurable with $`\operatorname{SL}_n(\mathbb{Z})`. Since
+$`\operatorname{mapGL}(\mathbb{Q})` is injective, both relative indices transport along it: one is
+the index of {lean}`H`, finite by hypothesis, and the other is $`1`.
 
 This is the commensurability every congruence subgroup needs in order to sit in a Hecke
 triple, so it is stated once here for an arbitrary finite-index subgroup rather than
-re-proved at each of `Γ₀(N)`, `Γ₁(N)`, `Γ(N)`. -/
+re-proved at each of $`\Gamma_0(N)`, $`\Gamma_1(N)`, $`\Gamma(N)`. -/
 lemma commensurable_map_SLnZ (H : Subgroup (SpecialLinearGroup (Fin n) ℤ)) [H.FiniteIndex] :
     Subgroup.Commensurable (H.map (mapGL ℚ)) (SLnZ n) := by
   constructor
@@ -226,13 +265,13 @@ end Embedding
 
 section PosDetInt
 
-/-- An element of `GL_n(ℚ)` has integer matrix entries if its underlying matrix
-    is the image of an integer matrix under `ℤ → ℚ`. -/
+/-- An element of $`\operatorname{GL}_n(\mathbb{Q})` has integer matrix entries if its underlying
+matrix is the image of an integer matrix under $`\mathbb{Z} \to \mathbb{Q}`. -/
 def HasIntEntries (g : GL (Fin n) ℚ) : Prop :=
   ∃ A : Matrix (Fin n) (Fin n) ℤ,
     (↑g : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ)
 
-/-- Characteristic lemma for `HasIntEntries`: introduction and elimination via the
+/-- Characteristic lemma for {name}`HasIntEntries`: introduction and elimination via the
 integer-matrix witness, without exposing the definition body. -/
 @[simp]
 lemma hasIntEntries_iff {g : GL (Fin n) ℚ} :
@@ -255,7 +294,7 @@ lemma HasIntEntries.mul {a b : GL (Fin n) ℚ} (ha : HasIntEntries n a) (hb : Ha
   let ⟨A, hA⟩ := ha; let ⟨B, hB⟩ := hb
   ⟨A * B, by ext i j; simp [hA, hB, Matrix.mul_apply, Matrix.map_apply]⟩
 
-/-- The submonoid of `GL_n(ℚ)` with integer matrix entries. -/
+/-- The submonoid of $`\operatorname{GL}_n(\mathbb{Q})` with integer matrix entries. -/
 noncomputable def intEntries : Submonoid (GL (Fin n) ℚ) where
   carrier := {g | HasIntEntries n g}
   one_mem' := hasIntEntries_one n
@@ -264,13 +303,13 @@ noncomputable def intEntries : Submonoid (GL (Fin n) ℚ) where
 @[simp]
 lemma mem_intEntries {g : GL (Fin n) ℚ} : g ∈ intEntries n ↔ HasIntEntries n g := (Iff.rfl)
 
-/-- The submonoid of `GL_n(ℚ)` consisting of invertible matrices with integer entries
-and positive determinant — Shimura's `Δ`, as the integral-entry part of Mathlib's
-positive-determinant subgroup `Matrix.GLPos`. -/
+/-- The submonoid of $`\operatorname{GL}_n(\mathbb{Q})` consisting of invertible matrices with
+integer entries and positive determinant — Shimura's $`\Delta`, as the integral-entry part of
+Mathlib's positive-determinant subgroup {name}`Matrix.GLPos`. -/
 noncomputable def posDetInt : Submonoid (GL (Fin n) ℚ) :=
   intEntries n ⊓ (Matrix.GLPos (Fin n) ℚ).toSubmonoid
 
-/-- Membership in `Δ`: integer entries and positive determinant. -/
+/-- Membership in $`\Delta`: integer entries and positive determinant. -/
 @[simp]
 lemma mem_posDetInt_iff {g : GL (Fin n) ℚ} :
     g ∈ posDetInt n ↔
@@ -278,28 +317,30 @@ lemma mem_posDetInt_iff {g : GL (Fin n) ℚ} :
   simp [posDetInt, Submonoid.mem_inf, Matrix.mem_glpos,
     Matrix.GeneralLinearGroup.val_det_apply]
 
-/-- `posDetInt n` is contained in the positive-determinant submonoid, forgetting integrality.
-`posDetInt n` is defined as a meet, so this is one projection of it — but the meet is not visible
-outside this file (`posDetInt` is not `@[expose]`), so consumers that need only positivity, and
-not integrality, must go through this lemma. -/
+/-- {lean}`posDetInt n` is contained in the positive-determinant submonoid, forgetting integrality.
+{lean}`posDetInt n` is defined as a meet, so this is one projection of it — but the meet is not
+visible outside this file ({name}`posDetInt` is not {attr}`@[expose]`), so consumers that need only
+positivity, and not integrality, must go through this lemma. -/
 lemma posDetInt_le_glpos : posDetInt n ≤ (Matrix.GLPos (Fin n) ℚ).toSubmonoid := inf_le_right
 
-/-- `posDetInt n` is contained in the integral-entry submonoid, forgetting positivity — the other
-projection of the meet, for consumers that need only integrality. -/
+/-- {lean}`posDetInt n` is contained in the integral-entry submonoid, forgetting positivity — the
+other projection of the meet, for consumers that need only integrality. -/
 lemma posDetInt_le_intEntries : posDetInt n ≤ intEntries n := inf_le_left
 
-/-- The image of `SL_n(ℤ)` has integer entries. -/
+/-- The image of $`\operatorname{SL}_n(\mathbb{Z})` has integer entries. -/
 lemma mapGL_mem_intEntries (σ : SpecialLinearGroup (Fin n) ℤ) : mapGL ℚ σ ∈ intEntries n :=
   hasIntEntries_of_mem_SLnZ n (coe_mem_SLnZ n σ)
 
-/-- The image in `GL_n(ℚ)` of a subgroup of `SL_n(ℤ)` has integer entries. -/
+/-- The image in $`\operatorname{GL}_n(\mathbb{Q})` of a subgroup of
+$`\operatorname{SL}_n(\mathbb{Z})` has integer entries. -/
 lemma map_mapGL_le_intEntries (Γ : Subgroup (SpecialLinearGroup (Fin n) ℤ)) :
     (Γ.map (mapGL ℚ)).toSubmonoid ≤ intEntries n := by
   rintro _ ⟨σ, -, rfl⟩
   exact mapGL_mem_intEntries n σ
 
-/-- The double coset `Γ₁' δ Γ₂'` of an integral matrix `δ` between the images
-`Γᵢ' = Γᵢ.map (mapGL ℚ)` of two subgroups of `SL_n(ℤ)` consists of integral matrices. -/
+/-- The double coset $`\Gamma_1' \delta \Gamma_2'` of an integral matrix {lean}`δ` between the
+images $`\Gamma_i'`, given by {lean}`Γ₁.map (mapGL ℚ)` and {lean}`Γ₂.map (mapGL ℚ)`, of two
+subgroups of $`\operatorname{SL}_n(\mathbb{Z})` consists of integral matrices. -/
 lemma mem_intEntries_of_mem_doubleCoset {Γ₁ Γ₂ : Subgroup (SpecialLinearGroup (Fin n) ℤ)}
     {δ x : GL (Fin n) ℚ} (hδ : δ ∈ intEntries n)
     (hx : x ∈ DoubleCoset.doubleCoset δ (Γ₁.map (mapGL ℚ)) (Γ₂.map (mapGL ℚ))) :
@@ -307,8 +348,9 @@ lemma mem_intEntries_of_mem_doubleCoset {Γ₁ Γ₂ : Subgroup (SpecialLinearGr
   obtain ⟨g₁, hg₁, g₂, hg₂, rfl⟩ := DoubleCoset.mem_doubleCoset.mp hx
   exact mul_mem (mul_mem (map_mapGL_le_intEntries n Γ₁ hg₁) hδ) (map_mapGL_le_intEntries n Γ₂ hg₂)
 
-/-- A matrix generating the same right coset of `Γ' = Γ.map (mapGL ℚ)` as an integral matrix is
-integral: `Γ' δ₁ = Γ' δ₂` puts `δ₂ = (δ₂ δ₁⁻¹) δ₁` with `δ₂ δ₁⁻¹ ∈ Γ'`. -/
+/-- A matrix generating the same right coset of $`\Gamma'` = {lean}`Γ.map (mapGL ℚ)` as an integral
+matrix is integral: $`\Gamma' \delta_1 = \Gamma' \delta_2` puts
+$`\delta_2 = (\delta_2 \delta_1^{-1}) \delta_1` with $`\delta_2 \delta_1^{-1} \in \Gamma'`. -/
 lemma mem_intEntries_of_rightCoset_eq {Γ : Subgroup (SpecialLinearGroup (Fin n) ℤ)}
     {δ₁ δ₂ : GL (Fin n) ℚ} (h₁ : δ₁ ∈ intEntries n)
     (h : MulOpposite.op δ₁ • (Γ.map (mapGL ℚ) : Set (GL (Fin n) ℚ)) =
@@ -318,10 +360,10 @@ lemma mem_intEntries_of_rightCoset_eq {Γ : Subgroup (SpecialLinearGroup (Fin n)
   have := mul_mem (map_mapGL_le_intEntries n Γ hγ) h₁
   rwa [inv_mul_cancel_right] at this
 
-/-- Every member of a family whose right cosets cover the double coset `Γ₁' δ Γ₂'` of an integral
-matrix `δ` is integral: it lies in its own right coset, hence in the double coset. Membership of
-the family in `intEntries n` is therefore not an extra hypothesis on statements that assume such
-a covering. -/
+/-- Every member of a family whose right cosets cover the double coset $`\Gamma_1' \delta \Gamma_2'`
+of an integral matrix {lean}`δ` is integral: it lies in its own right coset, hence in the double
+coset. Membership of the family in {lean}`intEntries n` is therefore not an extra hypothesis on
+statements that assume such a covering. -/
 lemma mem_intEntries_of_cover {Γ₁ Γ₂ : Subgroup (SpecialLinearGroup (Fin n) ℤ)}
     {δ : GL (Fin n) ℚ} {ι : Type*} {a : ι → GL (Fin n) ℚ} (hδ : δ ∈ intEntries n)
     (hcover : DoubleCoset.doubleCoset δ (Γ₁.map (mapGL ℚ)) (Γ₂.map (mapGL ℚ)) =
@@ -330,8 +372,8 @@ lemma mem_intEntries_of_cover {Γ₁ Γ₂ : Subgroup (SpecialLinearGroup (Fin n
   mem_intEntries_of_mem_doubleCoset n hδ
     (hcover ▸ Set.mem_iUnion_of_mem i (mem_own_rightCoset _ _))
 
-/-- The product `Γ₁' δ₁ Γ₂' · Γ₂' δ₂ Γ₃'` of the double cosets of two integral matrices consists
-of integral matrices. -/
+/-- The product $`\Gamma_1' \delta_1 \Gamma_2' \cdot \Gamma_2' \delta_2 \Gamma_3'` of the double
+cosets of two integral matrices consists of integral matrices. -/
 lemma mem_intEntries_of_mem_doubleCoset_mul_doubleCoset
     {Γ₁ Γ₂ Γ₃ : Subgroup (SpecialLinearGroup (Fin n) ℤ)} {δ₁ δ₂ x : GL (Fin n) ℚ}
     (hδ₁ : δ₁ ∈ intEntries n) (hδ₂ : δ₂ ∈ intEntries n)
@@ -342,16 +384,18 @@ lemma mem_intEntries_of_mem_doubleCoset_mul_doubleCoset
   exact mul_mem (mem_intEntries_of_mem_doubleCoset n hδ₁ hy)
     (mem_intEntries_of_mem_doubleCoset n hδ₂ hz)
 
-/-! ### The integral matrix underlying an element of `intEntries n`
+/-! ### The integral matrix underlying an element of {forward_lean}`intEntries n`
 
-Membership in `intEntries n` is an existential over integral matrices, so reading off *the*
-integral matrix of an element chooses a witness. The choice is harmless: the entrywise cast
-`ℤ → ℚ` is injective, so the witness is unique (`intMatrix_eq_iff`), and `intMatrix` is a monoid
-homomorphism. It is the interface through which integral structures — binary forms with integer
-coefficients, modular symbols — receive the action of a Hecke coset representative. -/
+Membership in {forward_lean}`intEntries n` is an existential over integral matrices, so reading off
+_the_ integral matrix of an element chooses a witness. The choice is harmless: the entrywise cast
+$`\mathbb{Z} \to \mathbb{Q}` is injective, so the witness is unique ({forward}`intMatrix_eq_iff`),
+and {forward}`intMatrix` is a monoid homomorphism. It is the interface through which integral
+structures — binary forms with integer coefficients, modular symbols — receive the action of a Hecke
+coset representative. -/
 
-/-- The integral matrix underlying an element of `intEntries n`: the chosen witness of its
-membership, unique because the cast `ℤ → ℚ` is injective (`intMatrix_eq_iff`). -/
+/-- The integral matrix underlying an element of {lean}`intEntries n`: the chosen witness of its
+membership, unique because the cast $`\mathbb{Z} \to \mathbb{Q}` is injective
+({forward}`intMatrix_eq_iff`). -/
 private noncomputable def intMatrixFun (g : intEntries n) : Matrix (Fin n) (Fin n) ℤ :=
   Classical.choose ((mem_intEntries n).mp g.property)
 
@@ -365,9 +409,9 @@ private lemma intMatrixFun_eq_iff {g : intEntries n} {A : Matrix (Fin n) (Fin n)
   ⟨fun h ↦ h ▸ (map_intMatrixFun n g).symm,
     fun h ↦ Matrix.map_injective Int.cast_injective ((map_intMatrixFun n g).trans h)⟩
 
-/-- **The integral matrix underlying an element of `intEntries n`**, as a monoid homomorphism
-`intEntries n →* Matrix (Fin n) (Fin n) ℤ`. It is characterised by `map_intMatrix` (its cast to
-`ℚ` is the matrix of `g`) and `intMatrix_eq_iff`. -/
+/-- *The integral matrix underlying an element of {lean}`intEntries n`*, as a monoid homomorphism
+{lean}`intEntries n →* Matrix (Fin n) (Fin n) ℤ`. It is characterised by {forward}`map_intMatrix`
+(its cast to $`\mathbb{Q}` is the matrix of $`g`) and {forward}`intMatrix_eq_iff`. -/
 noncomputable def intMatrix : intEntries n →* Matrix (Fin n) (Fin n) ℤ where
   toFun := intMatrixFun n
   map_one' := (intMatrixFun_eq_iff n).mpr <| by
@@ -377,20 +421,21 @@ noncomputable def intMatrix : intEntries n →* Matrix (Fin n) (Fin n) ℤ where
     ext i j
     simp [Matrix.mul_apply, Matrix.map_apply]
 
-/-- The cast to `ℚ` of the integral matrix of `g` is the matrix of `g`. -/
+/-- The cast to $`\mathbb{Q}` of the integral matrix of {lean}`g` is the matrix of {lean}`g`. -/
 @[simp] lemma map_intMatrix (g : intEntries n) :
     (intMatrix n g).map (Int.cast : ℤ → ℚ) = ((g : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ) :=
   map_intMatrixFun n g
 
-/-- **The integral matrix is characterised by its cast**: `intMatrix n g = A` exactly when the
-matrix of `g` is the cast of `A`. This is the introduction rule for computing `intMatrix` at an
-element given by an explicit integral matrix. -/
+/-- *The integral matrix is characterised by its cast*: {lean}`intMatrix n g = A` exactly when the
+matrix of {lean}`g` is the cast of {lean}`A`. This is the introduction rule for computing
+{name}`intMatrix` at an element given by an explicit integral matrix. -/
 lemma intMatrix_eq_iff {g : intEntries n} {A : Matrix (Fin n) (Fin n) ℤ} :
     intMatrix n g = A ↔
       ((g : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ) :=
   intMatrixFun_eq_iff n
 
-/-- The integral matrix of the image of `σ ∈ SL_n(ℤ)` is `σ` itself. -/
+/-- The integral matrix of the image of $`\sigma \in \operatorname{SL}_n(\mathbb{Z})` is {lean}`σ`
+itself. -/
 @[simp] lemma intMatrix_mapGL (σ : SpecialLinearGroup (Fin n) ℤ) :
     intMatrix n ⟨mapGL ℚ σ, mapGL_mem_intEntries n σ⟩ = σ :=
   (intMatrix_eq_iff n).mpr <| by simp [mapGL_coe_matrix, algebraMap_int_eq]
@@ -399,14 +444,16 @@ end PosDetInt
 
 section Pair
 
-/-- `SL_n(ℤ) ⊆ Δ`: elements of `SL_n(ℤ)` have integer entries and det = 1 > 0. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z}) \subseteq \Delta`: elements of
+$`\operatorname{SL}_n(\mathbb{Z})` have integer entries and det = 1 > 0. -/
 lemma SLnZ_le_posDetInt : (SLnZ n).toSubmonoid ≤ posDetInt n := by
   rintro g ⟨A, rfl⟩
   refine ⟨⟨A.val, by simp [mapGL_coe_matrix, algebraMap_int_eq]⟩, ?_⟩
   simp
 
-/-- `SL_n(ℤ)` has positive determinant, forgetting integrality — the composite of
-`SLnZ_le_posDetInt` with `posDetInt_le_glpos`, for consumers that need only the determinant. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` has positive determinant, forgetting integrality — the
+composite of {name}`SLnZ_le_posDetInt` with {name}`posDetInt_le_glpos`, for consumers that need only
+the determinant. -/
 lemma SLnZ_le_glpos : SLnZ n ≤ Matrix.GLPos (Fin n) ℚ := fun _ h ↦
   posDetInt_le_glpos n (SLnZ_le_posDetInt n h)
 
@@ -414,46 +461,49 @@ end Pair
 
 section GLnZ
 
-/-- `GL_n(ℤ)` as a subgroup of `GL_n(ℚ)`, embedded entrywise via
-`Matrix.GeneralLinearGroup.map (Int.castRingHom ℚ)`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z})` as a subgroup of $`\operatorname{GL}_n(\mathbb{Q})`, embedded
+entrywise via {name}`Matrix.GeneralLinearGroup.map` applied to {lean}`Int.castRingHom ℚ`. -/
 noncomputable def GLnZ : Subgroup (GL (Fin n) ℚ) :=
   (Matrix.GeneralLinearGroup.map (Int.castRingHom ℚ) : GL (Fin n) ℤ →* GL (Fin n) ℚ).range
 
-/-- Canonical membership of an integral invertible matrix in `GLnZ n`. -/
+/-- Canonical membership of an integral invertible matrix in {lean}`GLnZ n`. -/
 theorem map_intCast_mem_GLnZ (γ : GL (Fin n) ℤ) :
     Matrix.GeneralLinearGroup.map (Int.castRingHom ℚ) γ ∈ GLnZ n := ⟨γ, rfl⟩
 
-/-- Membership in `GLnZ n` characterised by an integral `GL_n(ℤ)` witness. -/
+/-- Membership in {lean}`GLnZ n` characterised by an integral $`\operatorname{GL}_n(\mathbb{Z})`
+witness. -/
 @[simp]
 theorem mem_GLnZ_iff {g : GL (Fin n) ℚ} :
     g ∈ GLnZ n ↔ ∃ γ : GL (Fin n) ℤ, Matrix.GeneralLinearGroup.map (Int.castRingHom ℚ) γ = g :=
   Iff.rfl
 
-/-- Every element of `GL_n(ℤ)` has integer matrix entries. -/
+/-- Every element of $`\operatorname{GL}_n(\mathbb{Z})` has integer matrix entries. -/
 theorem hasIntEntries_of_mem_GLnZ {g : GL (Fin n) ℚ} (hg : g ∈ GLnZ n) : HasIntEntries n g := by
   obtain ⟨γ, rfl⟩ := (mem_GLnZ_iff n).mp hg
   exact (hasIntEntries_iff n).mpr ⟨γ, by ext i j; simp [Matrix.GeneralLinearGroup.map_apply]⟩
 
-/-- `GL_n(ℤ)` lies in the integral-entry submonoid `intEntries n`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z})` lies in the integral-entry submonoid {lean}`intEntries n`. -/
 theorem GLnZ_le_intEntries : (GLnZ n).toSubmonoid ≤ intEntries n :=
   fun _ hg ↦ (mem_intEntries n).mpr (hasIntEntries_of_mem_GLnZ n hg)
 
-/-- Every element of `GL_n(ℤ)` has rational determinant `1` or `-1`. -/
+/-- Every element of $`\operatorname{GL}_n(\mathbb{Z})` has rational determinant $`1` or $`-1`. -/
 theorem det_eq_one_or_neg_one_of_mem_GLnZ {g : GL (Fin n) ℚ} (hg : g ∈ GLnZ n) :
     (↑g : Matrix (Fin n) (Fin n) ℚ).det = 1 ∨ (↑g : Matrix (Fin n) (Fin n) ℚ).det = -1 := by
   obtain ⟨γ, rfl⟩ := (mem_GLnZ_iff n).mp hg
   rw [← Matrix.GeneralLinearGroup.val_det_apply, Matrix.GeneralLinearGroup.map_det, Units.coe_map]
   rcases Int.units_eq_one_or (Matrix.GeneralLinearGroup.det γ) with h | h <;> simp [h]
 
-/-- Inverting an element of `GL_n(ℤ)` preserves its rational determinant (`±1`). -/
+/-- Inverting an element of $`\operatorname{GL}_n(\mathbb{Z})` preserves its rational determinant
+($`\pm1`). -/
 theorem det_inv_of_mem_GLnZ {g : GL (Fin n) ℚ} (hg : g ∈ GLnZ n) :
     (↑g⁻¹ : Matrix (Fin n) (Fin n) ℚ).det = (↑g : Matrix (Fin n) (Fin n) ℚ).det := by
   rw [← Matrix.GeneralLinearGroup.val_det_apply, map_inv, Units.val_inv_eq_inv_val,
     Matrix.GeneralLinearGroup.val_det_apply]
   rcases det_eq_one_or_neg_one_of_mem_GLnZ n hg with h | h <;> simp [h]
 
-/-- Entrywise and determinant characterization of `GL_n(ℤ)` inside `GL_n(ℚ)`: an invertible rational
-matrix belongs to `GL_n(ℤ)` if and only if it has integer entries and determinant `±1`. -/
+/-- Entrywise and determinant characterization of $`\operatorname{GL}_n(\mathbb{Z})` inside
+$`\operatorname{GL}_n(\mathbb{Q})`: an invertible rational matrix belongs to
+$`\operatorname{GL}_n(\mathbb{Z})` if and only if it has integer entries and determinant $`\pm1`. -/
 theorem mem_GLnZ_iff_hasIntEntries_and_det {g : GL (Fin n) ℚ} :
     g ∈ GLnZ n ↔ HasIntEntries n g ∧
       ((↑g : Matrix (Fin n) (Fin n) ℚ).det = 1 ∨ (↑g : Matrix (Fin n) (Fin n) ℚ).det = -1) := by
@@ -467,7 +517,10 @@ theorem mem_GLnZ_iff_hasIntEntries_and_det {g : GL (Fin n) ℚ} :
   ext i j; simpa [Matrix.GeneralLinearGroup.map_apply, Matrix.nonsingInvUnit] using
     (congrFun (congrFun hA i) j).symm
 
-/-- `SL_n(ℤ)` is the positive-determinant part of `GL_n(ℤ)`: `SL_n(ℤ) = GL_n(ℤ) ⊓ GL_n^+(ℚ)`. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` is the positive-determinant part of
+$`\operatorname{GL}_n(\mathbb{Z})`:
+$`\operatorname{SL}_n(\mathbb{Z}) = \operatorname{GL}_n(\mathbb{Z}) \sqcap \operatorname{GL}_n^+(\mathbb{Q})`.
+-/
 theorem SLnZ_eq_GLnZ_inf_glpos : SLnZ n = GLnZ n ⊓ Matrix.GLPos (Fin n) ℚ := by
   ext g; rw [Subgroup.mem_inf]
   refine ⟨fun hg ↦ ⟨?_, SLnZ_le_glpos n hg⟩, fun ⟨hgZ, hgPos⟩ ↦ ?_⟩
@@ -482,18 +535,19 @@ theorem SLnZ_eq_GLnZ_inf_glpos : SLnZ n = GLnZ n ⊓ Matrix.GLPos (Fin n) ℚ :=
     refine (mem_SLnZ_iff n).mpr ⟨σ, Units.ext ?_⟩
     rw [hA, mapGL_coe_matrix, algebraMap_int_eq, map_apply_coe]; rfl
 
-/-- An element of `GL_n(ℤ)` with determinant `1` belongs to `SL_n(ℤ)`. -/
+/-- An element of $`\operatorname{GL}_n(\mathbb{Z})` with determinant $`1` belongs to
+$`\operatorname{SL}_n(\mathbb{Z})`. -/
 theorem mem_SLnZ_of_mem_GLnZ_of_det_eq_one {g : GL (Fin n) ℚ} (hg : g ∈ GLnZ n)
     (hdet : (↑g : Matrix (Fin n) (Fin n) ℚ).det = 1) : g ∈ SLnZ n := by
   rw [SLnZ_eq_GLnZ_inf_glpos, Subgroup.mem_inf, Matrix.mem_glpos,
     Matrix.GeneralLinearGroup.val_det_apply, hdet]
   exact ⟨hg, one_pos⟩
 
-/-- `SL_n(ℤ)` is a subgroup of `GL_n(ℤ)`. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` is a subgroup of $`\operatorname{GL}_n(\mathbb{Z})`. -/
 theorem SLnZ_le_GLnZ : SLnZ n ≤ GLnZ n := SLnZ_eq_GLnZ_inf_glpos n ▸ inf_le_left
 
-/-- An element of `GL_n(ℚ)` of positive determinant which, with its inverse, has integer entries
-lies in `SL_n(ℤ)`. -/
+/-- An element of $`\operatorname{GL}_n(\mathbb{Q})` of positive determinant which, with its
+inverse, has integer entries lies in $`\operatorname{SL}_n(\mathbb{Z})`. -/
 theorem mem_SLnZ_of_hasIntEntries {g : GL (Fin n) ℚ}
     (hdet : 0 < (g : Matrix (Fin n) (Fin n) ℚ).det) (hg : HasIntEntries n g)
     (hg' : HasIntEntries n g⁻¹) : g ∈ SLnZ n := by
@@ -513,15 +567,15 @@ theorem mem_SLnZ_of_hasIntEntries {g : GL (Fin n) ℚ}
     ((mem_GLnZ_iff_hasIntEntries_and_det n).mpr ⟨hg, Or.inl ?_⟩) ?_ <;>
   rw [hA, ← Int.cast_det, hA1, Int.cast_one]
 
-/-- `GL_n(ℤ)` normalizes `SL_n(ℤ)`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z})` normalizes $`\operatorname{SL}_n(\mathbb{Z})`. -/
 theorem mul_mul_inv_mem_SLnZ {u : GL (Fin n) ℚ} (hu : u ∈ GLnZ n) {σ : GL (Fin n) ℚ}
     (hσ : σ ∈ SLnZ n) : u * σ * u⁻¹ ∈ SLnZ n := by
   refine mem_SLnZ_of_mem_GLnZ_of_det_eq_one n
     (mul_mem (mul_mem hu (SLnZ_le_GLnZ n hσ)) (inv_mem hu)) ?_
   rw [Units.val_mul, Units.val_mul, Matrix.det_units_conj, det_eq_one_of_mem_SLnZ n hσ]
 
-/-- Conjugation by `GL_n(ℤ)` preserves Shimura's `Δ`: the conjugate has integer entries and the
-same determinant. -/
+/-- Conjugation by $`\operatorname{GL}_n(\mathbb{Z})` preserves Shimura's $`\Delta`: the conjugate
+has integer entries and the same determinant. -/
 theorem mul_mul_inv_mem_posDetInt {u : GL (Fin n) ℚ} (hu : u ∈ GLnZ n) {γ : GL (Fin n) ℚ}
     (hγ : γ ∈ posDetInt n) : u * γ * u⁻¹ ∈ posDetInt n := by
   obtain ⟨hint, hdet⟩ := (mem_posDetInt_iff n).mp hγ
@@ -529,18 +583,19 @@ theorem mul_mul_inv_mem_posDetInt {u : GL (Fin n) ℚ} (hu : u ∈ GLnZ n) {γ :
     (hasIntEntries_of_mem_GLnZ n (inv_mem hu)), ?_⟩
   rwa [Units.val_mul, Units.val_mul, Matrix.det_units_conj]
 
-/-- `-I_n` belongs to `GL_n(ℤ)` in every rank `n`. -/
+/-- $`-I_n` belongs to $`\operatorname{GL}_n(\mathbb{Z})` in every rank {lean}`n`. -/
 theorem neg_one_mem_GLnZ : (-1 : GL (Fin n) ℚ) ∈ GLnZ n :=
   (mem_GLnZ_iff n).mpr ⟨-1, Units.ext (by
     ext i j; by_cases hij : i = j <;> simp [Matrix.GeneralLinearGroup.map_apply, hij])⟩
 
-/-- Negating a matrix leaves its `GL_n(ℤ)`-double coset unchanged (`Rhodes–Shemanske`, §2). -/
+/-- Negating a matrix leaves its $`\operatorname{GL}_n(\mathbb{Z})`-double coset unchanged
+(Rhodes–Shemanske, §2). -/
 @[simp]
 theorem doubleCoset_neg_GLnZ (g : GL (Fin n) ℚ) :
     DoubleCoset.doubleCoset (-g) (GLnZ n) (GLnZ n) = DoubleCoset.doubleCoset g (GLnZ n) (GLnZ n) :=
   DoubleCoset.doubleCoset_neg_of_neg_one_mem_left (neg_one_mem_GLnZ n) g
 
-/-- `-I_n` belongs to `SL_n(ℤ)` if and only if `n` is even. -/
+/-- $`-I_n` belongs to $`\operatorname{SL}_n(\mathbb{Z})` if and only if {lean}`n` is even. -/
 theorem neg_one_mem_SLnZ_iff : (-1 : GL (Fin n) ℚ) ∈ SLnZ n ↔ Even n := by
   refine ⟨fun h ↦ ?_, fun hn ↦ ?_⟩
   · have hdet := det_eq_one_of_mem_SLnZ n h
@@ -550,8 +605,9 @@ theorem neg_one_mem_SLnZ_iff : (-1 : GL (Fin n) ℚ) ∈ SLnZ n ↔ Even n := by
   · have : Fact (Even (Fintype.card (Fin n))) := ⟨by simpa using hn⟩
     exact (mem_SLnZ_iff n).mpr ⟨-1, mapGL_neg_one⟩
 
-/-- `-g` lies in the `SL_n(ℤ)`-double coset of `g ∈ GL_n(ℚ)` if and only if `n` is even
-(`Rhodes–Shemanske`, §2). -/
+/-- $`-g` lies in the $`\operatorname{SL}_n(\mathbb{Z})`-double coset of
+$`g \in \operatorname{GL}_n(\mathbb{Q})` if and only if {lean}`n` is even (Rhodes–Shemanske, §2).
+-/
 theorem neg_mem_doubleCoset_SLnZ_iff (g : GL (Fin n) ℚ) :
     -g ∈ DoubleCoset.doubleCoset g (SLnZ n) (SLnZ n) ↔ Even n := by
   refine ⟨fun hmem ↦ ?_, fun hn ↦ ?_⟩
@@ -562,12 +618,14 @@ theorem neg_mem_doubleCoset_SLnZ_iff (g : GL (Fin n) ℚ) :
   · rw [← DoubleCoset.doubleCoset_neg_of_neg_one_mem_left ((neg_one_mem_SLnZ_iff n).mpr hn) g]
     exact DoubleCoset.mem_doubleCoset_self _ _ _
 
-/-- In even rank `n`, negating a matrix leaves its `SL_n(ℤ)`-double coset unchanged. -/
+/-- In even rank {lean}`n`, negating a matrix leaves its $`\operatorname{SL}_n(\mathbb{Z})`-double
+coset unchanged. -/
 theorem doubleCoset_neg_SLnZ_of_even (hn : Even n) (g : GL (Fin n) ℚ) :
     DoubleCoset.doubleCoset (-g) (SLnZ n) (SLnZ n) = DoubleCoset.doubleCoset g (SLnZ n) (SLnZ n) :=
   DoubleCoset.doubleCoset_neg_of_neg_one_mem_left ((neg_one_mem_SLnZ_iff n).mpr hn) g
 
-/-- `SL_n(ℤ)` has finite index (at most `2`) inside `GL_n(ℤ)`. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` has finite index (at most $`2`) inside
+$`\operatorname{GL}_n(\mathbb{Z})`. -/
 instance finiteIndex_SLnZ_subgroupOf_GLnZ : ((SLnZ n).subgroupOf (GLnZ n)).FiniteIndex := by
   let φ := (Matrix.GeneralLinearGroup.det.comp (GLnZ n).subtype).rangeRestrict
   have : Finite (Matrix.GeneralLinearGroup.det.comp (GLnZ n).subtype).range :=
@@ -580,7 +638,8 @@ instance finiteIndex_SLnZ_subgroupOf_GLnZ : ((SLnZ n).subgroupOf (GLnZ n)).Finit
     exact ⟨det_eq_one_of_mem_SLnZ n, mem_SLnZ_of_mem_GLnZ_of_det_eq_one n g.property⟩
   exact hker ▸ Subgroup.finiteIndex_ker φ
 
-/-- `GL_n(ℤ)` and `SL_n(ℤ)` are commensurable in `GL_n(ℚ)`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z})` and $`\operatorname{SL}_n(\mathbb{Z})` are commensurable in
+$`\operatorname{GL}_n(\mathbb{Q})`. -/
 theorem commensurable_GLnZ_SLnZ : Subgroup.Commensurable (GLnZ n) (SLnZ n) :=
   ⟨Subgroup.isFiniteRelIndex_iff_relIndex_ne_zero.mpr
       (by rw [Subgroup.relIndex_eq_one.mpr (SLnZ_le_GLnZ n)]; exact one_ne_zero),
@@ -590,7 +649,7 @@ end GLnZ
 
 section Pair
 
-/-- When `d | (gamma - I)` entry-wise, decompose `gamma = I + d * M`. -/
+/-- When $`d \mid (\gamma - I)` entry-wise, decompose $`\gamma = I + d \cdot M`. -/
 private lemma gamma_decompose (d : ℤ) (gamma : Matrix (Fin n) (Fin n) ℤ)
     (hgamma : ∀ i j : Fin n, d ∣ (gamma i j - (1 : Matrix (Fin n) (Fin n) ℤ) i j)) :
     gamma = 1 + d • Matrix.of fun i j ↦ (gamma i j - (1 : Matrix _ _ ℤ) i j) / d := by
@@ -600,8 +659,10 @@ private lemma gamma_decompose (d : ℤ) (gamma : Matrix (Fin n) (Fin n) ℤ)
   nlinarith [mul_comm ((gamma i j - if i = j then 1 else 0) / d) d,
     Int.ediv_mul_cancel (hgamma i j)]
 
-/-- If `d | (γ - I)` entry-wise, then `d | (adj(A) * γ * A)` entry-wise.
-    Key: `adj(A) * (I + dM) * A = d·I + d·(adj(A)·M·A)`. -/
+/-- If $`d | (\gamma - I)` entry-wise, then $`d \mid (\operatorname{adj}(A) \cdot \gamma \cdot A)`
+entry-wise. Key:
+$`\operatorname{adj}(A) \cdot (I + dM) \cdot A = d \cdot I + d \cdot (\operatorname{adj}(A) \cdot M \cdot A)`.
+-/
 private lemma adjugate_conj_dvd (A gamma : Matrix (Fin n) (Fin n) ℤ)
     (hgamma : ∀ i j : Fin n, A.det ∣ (gamma i j - (1 : Matrix (Fin n) (Fin n) ℤ) i j))
     (i j : Fin n) :
@@ -615,8 +676,8 @@ private lemma adjugate_conj_dvd (A gamma : Matrix (Fin n) (Fin n) ℤ)
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   exact dvd_add (dvd_mul_right _ _) (dvd_mul_right _ _)
 
-/-- If `d | P i j` for all entries and `det(P) = d ^ n`, then
-    `det(P / d) = 1`, where the division is entry-wise integer division. -/
+/-- If $`d \mid P_{ij}` for all entries and $`\det(P) = d^n`, then
+    $`\det(P / d) = 1`, where the division is entry-wise integer division. -/
 private lemma det_entrywise_div_eq_one (d : ℤ) (P : Matrix (Fin n) (Fin n) ℤ)
     (hdvd : ∀ i j : Fin n, d ∣ P i j) (hd : d ≠ 0) (hdet : (P.det : ℚ) = (d : ℚ) ^ n) :
     (Matrix.of fun i j ↦ P i j / d).det = 1 := by
@@ -634,8 +695,8 @@ private lemma det_entrywise_div_eq_one (d : ℤ) (P : Matrix (Fin n) (Fin n) ℤ
   rw [← hdetc, h_mat_eq, det_smul, Fintype.card_fin, hdetc, hdet, inv_pow]
   exact inv_mul_cancel₀ (pow_ne_zero n hdQ)
 
-/-- The integer matrix `(adj(A) * γ * A) / det(A)` has determinant 1
-    when `det(γ) = 1`. -/
+/-- The integer matrix $`(\operatorname{adj}(A) \cdot \gamma \cdot A) / \det(A)` has determinant 1
+    when $`\det(\gamma) = 1`. -/
 private lemma conj_mat_det_one (A gamma : Matrix (Fin n) (Fin n) ℤ) (hgamma_det : gamma.det = 1)
     (hdvd : ∀ i j : Fin n, A.det ∣ (A.adjugate * gamma * A) i j) (hAdet : A.det ≠ 0) :
     (Matrix.of fun i j ↦ (A.adjugate * gamma * A) i j / A.det).det = 1 := by
@@ -646,8 +707,9 @@ private lemma conj_mat_det_one (A gamma : Matrix (Fin n) (Fin n) ℤ) (hgamma_de
   push_cast
   rw [mul_one, Fintype.card_fin, ← pow_succ, Nat.sub_one_add_one_eq_of_pos hn]
 
-/-- The entrywise quotient `δ = (adj(A) * γ * A) / det(A)` satisfies `A * δ = γ * A`,
-    given the entrywise divisibility and `det(A) ≠ 0`. -/
+/-- The entrywise quotient $`\delta = (\operatorname{adj}(A) \cdot \gamma \cdot A) / \det(A)`
+satisfies $`A \cdot \delta = \gamma \cdot A`, given the entrywise divisibility and $`\det(A) \ne 0`.
+-/
 private lemma int_mul_eq (A gamma : Matrix (Fin n) (Fin n) ℤ) (hAdet : A.det ≠ 0)
     (hdvd : ∀ i j : Fin n, A.det ∣ (A.adjugate * gamma * A) i j) :
     A * (Matrix.of fun i j ↦ (A.adjugate * gamma * A) i j / A.det) = gamma * A := by
@@ -663,14 +725,16 @@ private lemma int_mul_eq (A gamma : Matrix (Fin n) (Fin n) ℤ) (hAdet : A.det �
   rw [← mul_smul_comm, ha, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
     mul_adjugate, smul_mul_assoc, one_mul, smul_mul_assoc]
 
-/-- The integral matrix beneath an element of `GL_n(ℚ)` has nonzero determinant. -/
+/-- The integral matrix beneath an element of $`\operatorname{GL}_n(\mathbb{Q})` has nonzero
+determinant. -/
 private lemma det_ne_zero_of_val_eq (g : GL (Fin n) ℚ) {A : Matrix (Fin n) (Fin n) ℤ}
     (hA : (↑g : Matrix (Fin n) (Fin n) ℚ) = A.map (Int.cast : ℤ → ℚ)) : A.det ≠ 0 := by
   have h := g.det_ne_zero
   rwa [hA, ← Int.cast_det, Int.cast_ne_zero] at h
 
-/-- If `g` has integer matrix `A` and `γ ∈ SL_n(ℤ)` is congruent to the identity modulo
-`|det A|`, then `g⁻¹ γ g` is again in `SL_n(ℤ)`. -/
+/-- If {lean}`g` has integer matrix {lean}`A` and $`\gamma \in \operatorname{SL}_n(\mathbb{Z})` is
+congruent to the identity modulo {lean}`|det A|`, then $`g^{-1} \gamma g` is again in
+$`\operatorname{SL}_n(\mathbb{Z})`. -/
 lemma inv_conjugate_mem_SLnZ_of_mem_ker (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix _ _ ℚ) = A.map (Int.cast : ℤ → ℚ))
     (γ : SpecialLinearGroup (Fin n) ℤ)
@@ -703,9 +767,9 @@ lemma inv_conjugate_mem_SLnZ_of_mem_ker (g : GL (Fin n) ℚ) (A : Matrix (Fin n)
     rw [← h_unit_eq, inv_mul_cancel_left]
   rw [h_delta, mul_assoc]
 
-/-- Reverse direction of `inv_conjugate_mem_SLnZ_of_mem_ker`: if `g` has integer matrix `A`
-and `γ ∈ SL_n(ℤ)` is congruent to the identity modulo `|det A|`, then `g γ g⁻¹` is again in
-`SL_n(ℤ)`. -/
+/-- Reverse direction of {name}`inv_conjugate_mem_SLnZ_of_mem_ker`: if {lean}`g` has integer matrix
+{lean}`A` and $`\gamma \in \operatorname{SL}_n(\mathbb{Z})` is congruent to the identity modulo
+{lean}`|det A|`, then $`g \gamma g^{-1}` is again in $`\operatorname{SL}_n(\mathbb{Z})`. -/
 lemma conjugate_mem_SLnZ_of_mem_ker (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix _ _ ℚ) = A.map (Int.cast : ℤ → ℚ))
     (γ : SpecialLinearGroup (Fin n) ℤ)
@@ -724,8 +788,10 @@ lemma conjugate_mem_SLnZ_of_mem_ker (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fi
     Matrix.transpose_nonsing_inv, Matrix.transpose_mul, Matrix.mul_assoc,
     ← Matrix.transpose_map] using h
 
-/-- The image in `GL_n(ℚ)` of the congruence kernel `Γ(d) = ker(SL_n(ℤ) → SL_n(ℤ/dℤ))`
-    has nonzero relative index in `SL_n(ℤ)`: it is a finite-index congruence subgroup. -/
+/-- The image in $`\operatorname{GL}_n(\mathbb{Q})` of the congruence kernel
+$`\Gamma(d) = \ker(\operatorname{SL}_n(\mathbb{Z}) \to \operatorname{SL}_n(\mathbb{Z}/d\mathbb{Z}))`
+has nonzero relative index in $`\operatorname{SL}_n(\mathbb{Z})`: it is a finite-index congruence
+subgroup. -/
 private lemma congruence_ker_image_relIndex_ne_zero (d : ℕ) [NeZero d] :
     (Subgroup.map (mapGL ℚ) (SpecialLinearGroup.map (Int.castRingHom (ZMod d))).ker).relIndex
       (SLnZ n) ≠ 0 := by
@@ -738,8 +804,9 @@ private lemma congruence_ker_image_relIndex_ne_zero (d : ℕ) [NeZero d] :
     Subgroup.relIndex_top_right]
   exact (Subgroup.finiteIndex_ker phi).index_ne_zero
 
-/-- The image of the congruence kernel lies inside `g • SL_n(ℤ)`: conjugating a kernel
-    element by `g⁻¹` keeps it integral (`inv_conjugate_mem_SLnZ_of_mem_ker`). -/
+/-- The image of the congruence kernel lies inside $`g \cdot \operatorname{SL}_n(\mathbb{Z})`:
+conjugating a kernel element by $`g^{-1}` keeps it integral
+({name}`inv_conjugate_mem_SLnZ_of_mem_ker`). -/
 private lemma congruence_ker_image_le_conj (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix _ _ ℚ) = A.map (Int.cast : ℤ → ℚ)) :
     Subgroup.map (mapGL ℚ) (SpecialLinearGroup.map (Int.castRingHom (ZMod A.det.natAbs))).ker ≤
@@ -752,8 +819,9 @@ private lemma congruence_ker_image_le_conj (g : GL (Fin n) ℚ) (A : Matrix (Fin
   rw [ConjAct.smul_def, ConjAct.ofConjAct_inv, ConjAct.ofConjAct_toConjAct]
   exact inv_conjugate_mem_SLnZ_of_mem_ker n g A hA γ hγ_ker
 
-/-- The image of the congruence kernel lies inside `g⁻¹ • SL_n(ℤ)`: conjugating a kernel
-    element by `g` keeps it integral (`conjugate_mem_SLnZ_of_mem_ker`). -/
+/-- The image of the congruence kernel lies inside $`g^{-1} \cdot \operatorname{SL}_n(\mathbb{Z})`:
+conjugating a kernel element by {lean}`g` keeps it integral ({name}`conjugate_mem_SLnZ_of_mem_ker`).
+-/
 private lemma congruence_ker_image_le_conj_inv (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fin n) ℤ)
     (hA : (↑g : Matrix _ _ ℚ) = A.map (Int.cast : ℤ → ℚ)) :
     Subgroup.map (mapGL ℚ) (SpecialLinearGroup.map (Int.castRingHom (ZMod A.det.natAbs))).ker ≤
@@ -767,12 +835,16 @@ private lemma congruence_ker_image_le_conj_inv (g : GL (Fin n) ℚ) (A : Matrix 
   rw [ConjAct.smul_def, ConjAct.ofConjAct_toConjAct]
   exact conjugate_mem_SLnZ_of_mem_ker n g A hA γ hγ_ker
 
-/-- Every integral-entry element of `GL_n(ℚ)` lies in the commensurator of `SL_n(ℤ)`
-(Shimura Lemma 3.10): if `α` has integer entries with `|det(α)| = d` — nonzero, since
-invertibility already forces the determinant of an integral witness to be nonzero, so
-positivity is not needed — then the congruence subgroup `Γ(d) = ker(SL_n(ℤ) → SL_n(ℤ/dℤ))`
-has finite index in `SL_n(ℤ)` and is contained in both `SL_n(ℤ) ∩ α·SL_n(ℤ)·α⁻¹` and
-`SL_n(ℤ) ∩ α⁻¹·SL_n(ℤ)·α`, establishing commensurability. -/
+/-- Every integral-entry element of $`\operatorname{GL}_n(\mathbb{Q})` lies in the commensurator of
+$`\operatorname{SL}_n(\mathbb{Z})` (Shimura Lemma 3.10): if $`\alpha` has integer entries with
+$`|\det(\alpha)| = d` — nonzero, since invertibility already forces the determinant of an integral
+witness to be nonzero, so positivity is not needed — then the congruence subgroup
+$`\Gamma(d) = \ker(\operatorname{SL}_n(\mathbb{Z}) \to \operatorname{SL}_n(\mathbb{Z}/d\mathbb{Z}))`
+has finite index in $`\operatorname{SL}_n(\mathbb{Z})` and is contained in both
+$`\operatorname{SL}_n(\mathbb{Z}) \cap \alpha\cdot\operatorname{SL}_n(\mathbb{Z})\cdot\alpha^{-1}`
+and
+$`\operatorname{SL}_n(\mathbb{Z}) \cap \alpha^{-1}\cdot\operatorname{SL}_n(\mathbb{Z})\cdot\alpha`,
+establishing commensurability. -/
 lemma mem_commensurator_of_hasIntEntries {g : GL (Fin n) ℚ} (hg : HasIntEntries n g) :
     g ∈ commensurator (SLnZ n) := by
   obtain ⟨A, hA⟩ := hg
@@ -803,31 +875,36 @@ lemma mem_commensurator_of_hasIntEntries {g : GL (Fin n) ℚ} (hg : HasIntEntrie
   exact ⟨Subgroup.isFiniteRelIndex_iff_relIndex_ne_zero.mpr hgH_relIndex,
     Subgroup.isFiniteRelIndex_iff_relIndex_ne_zero.mpr hH_relIndex⟩
 
-/-- `Δ ⊆ commensurator(SL_n(ℤ))`, by projection: a positive-determinant integral matrix is
-in particular integral. -/
+/-- $`\Delta \subseteq \operatorname{commensurator}(\operatorname{SL}_n(\mathbb{Z}))`, by
+projection: a positive-determinant integral matrix is in particular integral. -/
 lemma posDetInt_le_commensurator :
     posDetInt n ≤ (commensurator (SLnZ n)).toSubmonoid := fun _ hg ↦
   (Subgroup.mem_toSubmonoid _ _).mpr
     (mem_commensurator_of_hasIntEntries n hg.1)
 
-/-- **The arithmetic Hecke triple for `GL_n`**: `SL_n(ℤ) ≤ Δ ≤ commensurator(SL_n(ℤ))` in
-`GL_n(ℚ)`, where `Δ` is the positive-determinant integral submonoid. This is the Hecke triple
-underlying the classical Hecke operators, following Shimura §3.2. -/
+/-- *The arithmetic Hecke triple for $`\operatorname{GL}_n`*:
+$`\operatorname{SL}_n(\mathbb{Z}) \le \Delta \le \operatorname{commensurator}(\operatorname{SL}_n(\mathbb{Z}))`
+in $`\operatorname{GL}_n(\mathbb{Q})`, where $`\Delta` is the positive-determinant integral
+submonoid. This is the Hecke triple underlying the classical Hecke operators, following Shimura
+§3.2. -/
 instance : IsHeckeTriple (posDetInt n) (SLnZ n) (SLnZ n) :=
   IsHeckeTriple.of_diagonal (SLnZ_le_posDetInt n) (posDetInt_le_commensurator n)
 
-/-- `Δ` lies in the commensurator of the image of any finite-index subgroup of `SL_n(ℤ)`: that
-image is commensurable with `SL_n(ℤ)` (`commensurable_map_SLnZ`), so the two commensurators
+/-- $`\Delta` lies in the commensurator of the image of any finite-index subgroup of
+$`\operatorname{SL}_n(\mathbb{Z})`: that image is commensurable with
+$`\operatorname{SL}_n(\mathbb{Z})` ({name}`commensurable_map_SLnZ`), so the two commensurators
 agree. -/
 lemma posDetInt_le_commensurator_map (Γ : Subgroup (SpecialLinearGroup (Fin n) ℤ))
     [Γ.FiniteIndex] : posDetInt n ≤ (commensurator (Γ.map (mapGL ℚ))).toSubmonoid := by
   rw [Subgroup.Commensurable.eq (commensurable_map_SLnZ n Γ)]
   exact posDetInt_le_commensurator n
 
-/-- **Any two finite-index subgroups of `SL_n(ℤ)` form a Hecke triple with `Δ`.** Their images
-in `GL_n(ℚ)` lie in `SL_n(ℤ) ≤ Δ`, are commensurable with `SL_n(ℤ)` and hence with each other,
-and `Δ` lies in their commensurator (`posDetInt_le_commensurator_map`). The two subgroups may
-differ, as for the degeneracy maps between two levels. -/
+/-- *Any two finite-index subgroups of $`\operatorname{SL}_n(\mathbb{Z})` form a Hecke triple with
+$`\Delta`.* Their images in $`\operatorname{GL}_n(\mathbb{Q})` lie in
+$`\operatorname{SL}_n(\mathbb{Z}) \le \Delta`, are commensurable with
+$`\operatorname{SL}_n(\mathbb{Z})` and hence with each other, and $`\Delta` lies in their
+commensurator ({name}`posDetInt_le_commensurator_map`). The two subgroups may differ, as for the
+degeneracy maps between two levels. -/
 instance (Γ₁ Γ₂ : Subgroup (SpecialLinearGroup (Fin n) ℤ)) [Γ₁.FiniteIndex] [Γ₂.FiniteIndex] :
     IsHeckeTriple (posDetInt n) (Γ₁.map (mapGL ℚ)) (Γ₂.map (mapGL ℚ)) where
   left_le _ hx := SLnZ_le_posDetInt n (Subgroup.map_le_range _ _ hx)
@@ -841,7 +918,8 @@ section API
 
 open scoped HeckeCosetModule
 
-/-- The Hecke ring of `GL_n` over `ℤ`: the Hecke ring of the arithmetic triple. -/
+/-- The Hecke ring of $`\operatorname{GL}_n` over $`\mathbb{Z}`: the Hecke ring of the arithmetic
+triple. -/
 abbrev IntegralHeckeRing := 𝕋 (posDetInt n) (SLnZ n) ℤ
 
 end API

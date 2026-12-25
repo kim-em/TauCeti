@@ -9,48 +9,58 @@ public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.NumberTheory.HeckeRing.GL2.Sigma0.Basic
 import TauCeti.GroupTheory.Coset.RightCosetFamily
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimeCosets
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vectors fixed by `Γ` under a right action of `Σ₀(N)`
+# Vectors fixed by $`\Gamma` under a right action of $`\Sigma_0(N)`
 
-Let the monoid `Σ₀(N)` (`HeckeRing.GL2.Sigma0 N`) act on the right on an `R`-module `M`, recorded
-as a representation `A` of `Σ₀(N)ᵐᵒᵖ`, and write `m ∣ δ` for `A (op δ) m`. Let `m` be fixed by a
-subgroup `Γ ≤ Γ₀(N)`, viewed in `Σ₀(N)`. Then `m ∣ δ` depends only on the right coset `Γ δ` in
-`GL(2, ℚ)`, so for a double coset `Γ g Γ = ⊔ᵢ Γ δᵢ` with `δᵢ ∈ Σ₀(N)` the sum `∑ᵢ m ∣ δᵢ` does not
-depend on the representatives, and it is again fixed by `Γ`: right multiplication by `γ ∈ Γ`
-permutes the right cosets. At level `Γ₀(N)` and a prime `p`, the right cosets of
-`Γ₀(N) diag(1, p) Γ₀(N)` are named by `!![1, b; 0, p]`, `b < p`, together with `!![p, 0; 0, 1]` when
-`p ∤ N`, so the sums of the Hecke operators `T_p` and `U_q` preserve the vectors fixed by `Γ₀(N)`.
-Likewise `ι γ = γ' ι` with `γ' = conjJ γ`, so the action of `ι` preserves the vectors fixed by a
-subgroup stable under `Matrix.SpecialLinearGroup.conjJ`.
+Let the monoid $`\Sigma_0(N)` ({forward_lean}`HeckeRing.GL2.Sigma0 N`) act on the right on an
+$`R`-module $`M`, recorded as a representation $`A` of $`\Sigma_0(N)^{mop}`, and write
+$`m \mid \delta` for $`A(\operatorname{op}(\delta))(m)`. Let $`m` be fixed by a subgroup
+$`\Gamma \le \Gamma_0(N)`, viewed in $`\Sigma_0(N)`. Then $`m \mid \delta` depends only on the right
+coset $`\Gamma \delta` in $`\operatorname{GL}(2, \mathbb{Q})`, so for a double coset
+$`\Gamma g \Gamma = \bigsqcup_i \Gamma \delta_i` with $`\delta_i \in \Sigma_0(N)` the sum
+$`\sum_i m \mid \delta_i` does not depend on the representatives, and it is again fixed by
+$`\Gamma`: right multiplication by $`\gamma \in \Gamma` permutes the right cosets. At level
+$`\Gamma_0(N)` and a prime $`p`, the right cosets of
+$`\Gamma_0(N) \operatorname{diag}(1, p) \Gamma_0(N)` are named by {forward_lean}`!![1, b; 0, p]`,
+$`b < p`, together with {forward_lean}`!![p, 0; 0, 1]` when $`p \nmid N`, so the sums of the Hecke
+operators $`T_p` and $`U_q` preserve the vectors fixed by $`\Gamma_0(N)`. Likewise
+$`\iota \gamma = \gamma' \iota` with $`\gamma' = \operatorname{conjJ}(\gamma)`, so the action of
+$`\iota` preserves the vectors fixed by a subgroup stable under
+{name}`Matrix.SpecialLinearGroup.conjJ`.
 
 These are the coset arguments behind the Hecke operators on modular symbols; the slash on additive
 maps on the degree-zero divisors and the slash on functions on the cusps are both instances.
 
 ## Main results
 
-* `HeckeRing.GL2.Sigma0.apply_eq_of_rightCoset_eq`: on a vector fixed by `Γ`, the action of `δ`
-  depends only on the right coset `Γ δ`.
-* `HeckeRing.GL2.Sigma0.sum_apply_eq_of_iUnion_eq`: a sum over right-coset representatives does not
-  depend on the representatives.
-* `HeckeRing.GL2.Sigma0.apply_sum_apply_eq`: the sum over the right cosets of a double coset
-  `Γ g Γ` of a vector fixed by `Γ` is again fixed by `Γ`.
-* `HeckeRing.GL2.Sigma0.doubleCoset_natDiagGL_Gamma0_eq_iUnion_upperTri`,
-  `HeckeRing.GL2.Sigma0.op_toGL_upperTri_smul_injective`: for a prime `q ∣ N`, the matrices
-  `!![1, b; 0, q]` in `Σ₀(N)` name the right cosets of `Γ₀(N) diag(1, q) Γ₀(N)`, without
-  repetition.
-* `HeckeRing.GL2.Sigma0.doubleCoset_natDiagGL_Gamma0_eq_iUnion_scale_upperTri`,
-  `HeckeRing.GL2.Sigma0.op_toGL_elim_scale_upperTri_smul_injective`: for a prime `p ∤ N`, so do
-  `!![p, 0; 0, 1]` and the `!![1, b; 0, p]` for `Γ₀(N) diag(1, p) Γ₀(N)`.
-* `HeckeRing.GL2.Sigma0.apply_iota_apply_eq`: for `Γ` stable under `conjJ`, the action of `ι`
-  preserves the vectors fixed by `Γ`.
+* {forward}`HeckeRing.GL2.Sigma0.apply_eq_of_rightCoset_eq`: on a vector fixed by $`\Gamma`, the
+  action of $`\delta` depends only on the right coset $`\Gamma \delta`.
+* {forward}`HeckeRing.GL2.Sigma0.sum_apply_eq_of_iUnion_eq`: a sum over right-coset representatives
+  does not depend on the representatives.
+* {forward}`HeckeRing.GL2.Sigma0.apply_sum_apply_eq`: the sum over the right cosets of a double
+  coset $`\Gamma g \Gamma` of a vector fixed by $`\Gamma` is again fixed by $`\Gamma`.
+* {forward}`HeckeRing.GL2.Sigma0.doubleCoset_natDiagGL_Gamma0_eq_iUnion_upperTri`,
+  {forward}`HeckeRing.GL2.Sigma0.op_toGL_upperTri_smul_injective`: for a prime $`q \mid N`, the
+  matrices {forward_lean}`!![1, b; 0, q]` in $`\Sigma_0(N)` name the right cosets of
+  $`\Gamma_0(N) \operatorname{diag}(1, q) \Gamma_0(N)`, without repetition.
+* {forward}`HeckeRing.GL2.Sigma0.doubleCoset_natDiagGL_Gamma0_eq_iUnion_scale_upperTri`,
+  {forward}`HeckeRing.GL2.Sigma0.op_toGL_elim_scale_upperTri_smul_injective`: for a prime
+  $`p \nmid N`, so do {forward_lean}`!![p, 0; 0, 1]` and the {forward_lean}`!![1, b; 0, p]` for
+  $`\Gamma_0(N) \operatorname{diag}(1, p) \Gamma_0(N)`.
+* {forward}`HeckeRing.GL2.Sigma0.apply_iota_apply_eq`: for $`\Gamma` stable under
+  {name}`Matrix.SpecialLinearGroup.conjJ`, the action of $`\iota` preserves the vectors fixed by
+  $`\Gamma`.
 
 ## References
 
-* R. Pollack and G. Stevens, *Overconvergent modular symbols and `p`-adic `L`-functions*,
-  Ann. Sci. Éc. Norm. Supér. (4) **44** (2011), 1–42, §2.1.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
+* R. Pollack and G. Stevens, _Overconvergent modular symbols and $`p`-adic $`L`-functions_,
+  Ann. Sci. Éc. Norm. Supér. (4) *44* (2011), 1–42, §2.1.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
 -/
 
 public section
@@ -64,8 +74,10 @@ variable {R : Type*} [CommSemiring R] {N : ℕ}
 variable {M : Type*} [AddCommMonoid M] [Module R M] {A : Representation R (Sigma0 N)ᵐᵒᵖ M}
   {Γ : Subgroup SL(2, ℤ)} {m : M}
 
-/-- **On a vector fixed by `Γ`, the action of `δ` depends only on the right coset `Γ δ`**: if
-`m ∣ γ = m` for every `γ ∈ Γ ≤ Γ₀(N)` and `Γ δ = Γ δ'` in `GL(2, ℚ)`, then `m ∣ δ = m ∣ δ'`. -/
+/-- *On a vector fixed by {lean}`Γ`, the action of {lean}`δ` depends only on the right coset
+$`\Gamma \delta`*: if $`m \mid \gamma = m` for every $`\gamma \in \Gamma \le \Gamma_0(N)` and
+$`\Gamma \delta = \Gamma \delta'` in $`\operatorname{GL}(2, \mathbb{Q})`, then
+$`m \mid \delta = m \mid \delta'`. -/
 theorem apply_eq_of_rightCoset_eq (hΓ : Γ ≤ Gamma0 N)
     (hm : ∀ γ : Gamma0 N, (γ : SL(2, ℤ)) ∈ Γ → A (op (gamma0ToSigma0 N γ)) m = m)
     {δ δ' : Sigma0 N}
@@ -78,9 +90,9 @@ theorem apply_eq_of_rightCoset_eq (hΓ : Γ ≤ Gamma0 N)
     rw [map_mul, Sigma0.toGL_gamma0ToSigma0, hγδ, inv_mul_cancel_right]
   rw [hδ', op_mul, map_mul, mul_apply_eq_comp, hm _ hγ]
 
-/-- **The sum over right-coset representatives does not depend on the representatives**: two
-families in `Σ₀(N)` whose right cosets are pairwise distinct and have the same union give the same
-sum `∑ᵢ m ∣ δᵢ` on every vector `m` fixed by `Γ`. -/
+/-- *The sum over right-coset representatives does not depend on the representatives*: two families
+in $`\Sigma_0(N)` whose right cosets are pairwise distinct and have the same union give the same sum
+$`\sum_i m \mid \delta_i` on every vector {lean}`m` fixed by {lean}`Γ`. -/
 theorem sum_apply_eq_of_iUnion_eq (hΓ : Γ ≤ Gamma0 N)
     (hm : ∀ γ : Gamma0 N, (γ : SL(2, ℤ)) ∈ Γ → A (op (gamma0ToSigma0 N γ)) m = m)
     {ι ι' : Type*} [Fintype ι] [Fintype ι'] {δ : ι → Sigma0 N} {δ' : ι' → Sigma0 N}
@@ -94,10 +106,11 @@ theorem sum_apply_eq_of_iUnion_eq (hΓ : Γ ≤ Gamma0 N)
   obtain ⟨e, he⟩ := Subgroup.exists_equiv_rightCoset_eq_of_iUnion_eq h hδ hδ'
   exact Fintype.sum_equiv e _ _ fun i ↦ apply_eq_of_rightCoset_eq hΓ hm (he i).symm
 
-/-- **The sum over the right cosets of a double coset is fixed by `Γ`.** If `δ` is a finite family
-in `Σ₀(N)` whose right cosets `Γ δᵢ` are pairwise distinct and cover the double coset `Γ g Γ` in
-`GL(2, ℚ)`, and `m` is fixed by `Γ`, then so is `∑ᵢ m ∣ δᵢ`: right multiplication by `γ ∈ Γ`
-permutes the right cosets. -/
+/-- *The sum over the right cosets of a double coset is fixed by {lean}`Γ`.* If {lean}`δ` is a
+finite family in $`\Sigma_0(N)` whose right cosets $`\Gamma \delta_i` are pairwise distinct and
+cover the double coset $`\Gamma g \Gamma` in $`\operatorname{GL}(2, \mathbb{Q})`, and {lean}`m` is
+fixed by {lean}`Γ`, then so is $`\sum_i m \mid \delta_i`: right multiplication by
+$`\gamma \in \Gamma` permutes the right cosets. -/
 theorem apply_sum_apply_eq (hΓ : Γ ≤ Gamma0 N)
     (hm : ∀ γ : Gamma0 N, (γ : SL(2, ℤ)) ∈ Γ → A (op (gamma0ToSigma0 N γ)) m = m)
     {ι : Type*} [Fintype ι] {δ : ι → Sigma0 N} {g : GL (Fin 2) ℚ}
@@ -126,10 +139,11 @@ theorem apply_sum_apply_eq (hΓ : Γ ≤ Gamma0 N)
       · simp_rw [hshift]
         exact (MulAction.injective (op (Sigma0.toGL N c))).comp hinj
 
-/-! ### The right cosets of `Γ₀(N) diag(1, p) Γ₀(N)` -/
+/-! ### The right cosets of $`\Gamma_0(N) \operatorname{diag}(1, p) \Gamma_0(N)` -/
 
-/-- **The `U_q` representatives cover `Γ₀(N) diag(1, q) Γ₀(N)`**, for a prime `q ∣ N`: the double
-coset is the union of the right cosets `Γ₀(N) !![1, b; 0, q]`, `b < q`. -/
+/-- *The $`U_q` representatives cover $`\Gamma_0(N) \operatorname{diag}(1, q) \Gamma_0(N)`*, for a
+prime $`q \mid N`: the double coset is the union of the right cosets
+$`\Gamma_0(N) \begin{pmatrix} 1 & b \\ 0 & q \end{pmatrix}`, $`b < q`. -/
 theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_upperTri {q : ℕ} (hq : q.Prime) (hqN : q ∣ N) :
     doubleCoset (natDiagGL 2 ![1, q]) ((Gamma0 N).map (mapGL ℚ) : Set (GL (Fin 2) ℚ))
         ((Gamma0 N).map (mapGL ℚ)) =
@@ -138,15 +152,15 @@ theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_upperTri {q : ℕ} (hq : q.Prime)
   rw [doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_dvd hq hqN]
   simp only [Sigma0.toGL_upperTri]
 
-/-- **The right cosets `Γ !![1, b; 0, q]`, `b < q`, are pairwise distinct**, for any subgroup
-`Γ ≤ SL(2, ℤ)`. -/
+/-- *The right cosets $`\Gamma \begin{pmatrix} 1 & b \\ 0 & q \end{pmatrix}`, $`b < q`, are pairwise
+distinct*, for any subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})`. -/
 theorem op_toGL_upperTri_smul_injective (q : ℕ) :
     Function.Injective fun b : Fin q ↦
       op (Sigma0.toGL N (Sigma0.upperTri N q b)) • (Γ.map (mapGL ℚ) : Set (GL (Fin 2) ℚ)) := by
   simpa only [Sigma0.toGL_upperTri] using op_upperTriRep_smul_injective (p := q) (G := Γ)
 
-/-- Modulo `Γ₀(N)`, the coset of the `T_p` representative `i` is the coset of
-`primeRep σ p i`, where `σ ∈ Γ₀(N)` has bottom row `(N, p)`. -/
+/-- Modulo $`\Gamma_0(N)`, the coset of the $`T_p` representative $`i` is the coset of
+{forward_lean}`primeRep σ p i`, where $`\sigma \in \Gamma_0(N)` has bottom row $`(N, p)`. -/
 private theorem op_toGL_elim_smul_eq_primeRep {p : ℕ} (hp : p.Prime) (hcop : p.Coprime N) :
     (fun i : Option (Fin p) ↦
       op (Sigma0.toGL N (i.elim (Sigma0.scale N p hp.pos hcop) (Sigma0.upperTri N p))) •
@@ -163,9 +177,10 @@ private theorem op_toGL_elim_smul_eq_primeRep {p : ℕ} (hp : p.Prime) (hcop : p
     rw [Option.elim_some, primeRep_some]
     exact congrArg (op · • _) (Sigma0.toGL_upperTri p b)
 
-/-- **The `T_p` representatives cover `Γ₀(N) diag(1, p) Γ₀(N)`**, for a prime `p ∤ N`: the double
-coset is the union of the right cosets of `!![p, 0; 0, 1]` (index `none`) and of
-`!![1, b; 0, p]`, `b < p` (index `some b`). -/
+/-- *The $`T_p` representatives cover $`\Gamma_0(N) \operatorname{diag}(1, p) \Gamma_0(N)`*, for a
+prime $`p \nmid N`: the double coset is the union of the right cosets of {lean}`!![p, 0; 0, 1]`
+(index {name}`none`) and of {forward_lean}`!![1, b; 0, p]`, $`b < p` (index {forward_lean}`some b`).
+-/
 theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_scale_upperTri {p : ℕ} (hp : p.Prime)
     (hcop : p.Coprime N) :
     doubleCoset (natDiagGL 2 ![1, p]) ((Gamma0 N).map (mapGL ℚ) : Set (GL (Fin 2) ℚ))
@@ -177,8 +192,8 @@ theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_scale_upperTri {p : ℕ} (hp : p.
     (gamma0Twist_apply_one_zero hcop) (gamma0Twist_apply_one_one hcop)]
   exact congrArg Set.iUnion (op_toGL_elim_smul_eq_primeRep hp hcop).symm
 
-/-- **The `p + 1` right cosets of the `T_p` representatives modulo `Γ₀(N)` are pairwise
-distinct**, for a prime `p ∤ N`. -/
+/-- *The $`p + 1` right cosets of the $`T_p` representatives modulo $`\Gamma_0(N)` are pairwise
+distinct*, for a prime $`p \nmid N`. -/
 theorem op_toGL_elim_scale_upperTri_smul_injective {p : ℕ} (hp : p.Prime) (hcop : p.Coprime N) :
     Function.Injective fun i : Option (Fin p) ↦
       op (Sigma0.toGL N (i.elim (Sigma0.scale N p hp.pos hcop) (Sigma0.upperTri N p))) •
@@ -186,11 +201,12 @@ theorem op_toGL_elim_scale_upperTri_smul_injective {p : ℕ} (hp : p.Prime) (hco
   rw [op_toGL_elim_smul_eq_primeRep hp hcop]
   exact op_primeRep_smul_injective hp.one_lt
 
-/-! ### The involution `ι` -/
+/-! ### The involution $`\iota` -/
 
-/-- **The action of `ι` preserves the vectors fixed by `Γ`**, for a right action `A` of `Σ₀(N)`
-and a subgroup `Γ ≤ Γ₀(N)` stable under conjugation by `ι` (`Matrix.SpecialLinearGroup.conjJ`):
-`ι γ = γ' ι` with `γ' = conjJ γ ∈ Γ`, and `γ'` fixes `m`. -/
+/-- *The action of $`\iota` preserves the vectors fixed by {lean}`Γ`*, for a right action {lean}`A`
+of $`\Sigma_0(N)` and a subgroup $`\Gamma \le \Gamma_0(N)` stable under conjugation by $`\iota`
+({name}`Matrix.SpecialLinearGroup.conjJ`): $`\iota \gamma = \gamma' \iota` with
+$`\gamma' = \operatorname{conjJ}(\gamma) \in \Gamma`, and $`\gamma'` fixes {lean}`m`. -/
 theorem apply_iota_apply_eq (hΓι : ∀ γ ∈ Γ, conjJ γ ∈ Γ)
     (hm : ∀ γ : Gamma0 N, (γ : SL(2, ℤ)) ∈ Γ → A (op (gamma0ToSigma0 N γ)) m = m)
     {γ : Gamma0 N} (hγ : (γ : SL(2, ℤ)) ∈ Γ) :

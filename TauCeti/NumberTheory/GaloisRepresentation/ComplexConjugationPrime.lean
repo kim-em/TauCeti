@@ -14,62 +14,71 @@ import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Cyclotomic
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Image
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RepresentationTheory.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes whose Frobenius is a complex conjugation
 
-Let `ρ` be a continuous representation of `G_ℚ`, `ℓ` a positive integer and `N` a level. A finite
-place `v` of `ℚ`, with norm the rational prime `r`, is a *complex-conjugation prime* for `ρ`,
-`ℓ` and `N` if `r ∤ N ℓ`, `ρ` is unramified at `r`, and every arithmetic Frobenius at `r` has the
-same image as some complex conjugation `c` under the joint representation `(ρ, χ_ℓ)`, where
-`χ_ℓ : G_ℚ → (ℤ/ℓ)ˣ` is the cyclotomic character mod `ℓ`. These are the auxiliary primes of
-Ribet's proof of level lowering: one raises the level at such a prime and compares the two
-resulting character groups.
+Let $`\rho` be a continuous representation of $`G_{\mathbb{Q}}`, $`\mathcal{l}` a positive integer
+and $`N` a level. A finite place $`v` of $`\mathbb{Q}`, with norm the rational prime $`r`, is a
+_complex-conjugation prime_ for $`\rho`, $`\mathcal{l}` and $`N` if $`r \nmid N \mathcal{l}`,
+$`\rho` is unramified at $`r`, and every arithmetic Frobenius at $`r` has the same image as some
+complex conjugation $`c` under the joint representation $`(\rho, \chi_{\mathcal{l}})`, where
+$`\chi_{\mathcal{l}} : G_{\mathbb{Q}} \to (\mathbb{Z}/\mathcal{l})^x` is the cyclotomic character
+mod $`\mathcal{l}`. These are the auxiliary primes of Ribet's proof of level lowering: one raises
+the level at such a prime and compares the two resulting character groups.
 
-Since `χ_ℓ(c) = -1` and `χ_ℓ(Frob_r) = r`, the cyclotomic coordinate says exactly that
-`r ≡ -1 (mod ℓ)` (`TauCeti.ContinuousRep.isComplexConjugationPrime_iff`). The two coordinates
-must be matched together: a prime whose Frobenius matches a complex conjugation under `ρ` alone
-need not be `-1` mod `ℓ`. When `ρ` is odd, `ρ(c)` has determinant `-1`, and in rank two it is
-traceless, so the same holds for `ρ(Frob_r)`.
+Since $`\chi_{\mathcal{l}}(c) = -1` and $`\chi_{\ell}(\operatorname{Frob}_r) = r`, the cyclotomic
+coordinate says exactly that $`r \equiv -1 (\operatorname{mod}(\mathcal{l}))`
+({forward}`TauCeti.ContinuousRep.isComplexConjugationPrime_iff`). The two coordinates must be
+matched together: a prime whose Frobenius matches a complex conjugation under $`\rho` alone need not
+be $`-1` mod $`\mathcal{l}`. When $`\rho` is odd, $`\rho(c)` has determinant $`-1`, and in rank two
+it is traceless, so the same holds for $`\rho(\operatorname{Frob}_r)`.
 
-The condition is stated for every Frobenius at every maximal ideal above `r` of the integral
-closure `O` of `𝓞 ℚ` in `ℚ^alg`, so it involves no choices, but one Frobenius suffices to test it
-(`TauCeti.ContinuousRep.isComplexConjugationPrime_iff_of_isArithFrobAtIntegralPrime`): at an
-unramified place the images of the Frobenius elements under `ρ` are conjugate, the complex
-conjugations form one conjugacy class, and `χ_ℓ` takes the value `r` on every Frobenius.
+The condition is stated for every Frobenius at every maximal ideal above $`r` of the integral
+closure $`O` of $`\mathcal{O} \mathbb{Q}` in $`\mathbb{Q}^{\mathrm{alg}}`, so it involves no
+choices, but one Frobenius suffices to test it
+({forward}`TauCeti.ContinuousRep.isComplexConjugationPrime_iff_of_isArithFrobAtIntegralPrime`): at
+an unramified place the images of the Frobenius elements under $`\rho` are conjugate, the complex
+conjugations form one conjugacy class, and $`\chi_{\mathcal{l}}` takes the value $`r` on every
+Frobenius.
 
-When `ρ` has open kernel (for instance, when `M` is discrete and finite over `A`) and `N ≠ 0`,
-the joint representation factors through a finite Galois extension of `ℚ`, and the Chebotarev
-density theorem gives infinitely many complex-conjugation primes
-(`TauCeti.ContinuousRep.infinite_setOf_isComplexConjugationPrime`).
+When $`\rho` has open kernel (for instance, when $`M` is discrete and finite over $`A`) and
+$`N \ne 0`, the joint representation factors through a finite Galois extension of $`\mathbb{Q}`, and
+the Chebotarev density theorem gives infinitely many complex-conjugation primes
+({forward}`TauCeti.ContinuousRep.infinite_setOf_isComplexConjugationPrime`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.IsComplexConjugationPrime ρ ℓ N v`: `v ∤ N ℓ`, `ρ` is unramified at `v`,
-  and each Frobenius at `v` has the image of a complex conjugation under `(ρ, χ_ℓ)`.
+* {forward}`TauCeti.ContinuousRep.IsComplexConjugationPrime` of $`ρ`, $`ℓ`, $`N` and $`v`:
+  $`v \nmid N \mathcal{l}`, $`\rho` is unramified at $`v`, and each Frobenius at $`v` has the image
+  of a complex conjugation under $`(\rho, \chi_{\mathcal{l}})`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.isComplexConjugationPrime_iff`: the cyclotomic coordinate of the
-  condition is the congruence `r ≡ -1 (mod ℓ)`.
-* `TauCeti.ContinuousRep.isComplexConjugationPrime_iff_of_isArithFrobAtIntegralPrime`: the
+* {forward}`TauCeti.ContinuousRep.isComplexConjugationPrime_iff`: the cyclotomic coordinate of the
+  condition is the congruence $`r \equiv -1 (\operatorname{mod}(\mathcal{l}))`.
+* {forward}`TauCeti.ContinuousRep.isComplexConjugationPrime_iff_of_isArithFrobAtIntegralPrime`: the
   condition can be tested on a single Frobenius.
-* `TauCeti.ContinuousRep.IsComplexConjugationPrime.natCast_absNorm_eq_neg_one`: `r ≡ -1 (mod ℓ)`.
-* `TauCeti.ContinuousRep.IsComplexConjugationPrime.det_eq_neg_one`,
-  `TauCeti.ContinuousRep.IsComplexConjugationPrime.trace_eq_zero`: for odd `ρ`, the Frobenius has
-  determinant `-1`, and in rank two trace `0`.
-* `TauCeti.ContinuousRep.isComplexConjugationPrime_iff_of_ker_eq`,
-  `TauCeti.ContinuousRep.Iso.isComplexConjugationPrime_iff`: the condition depends only on the
-  kernel of `ρ`, in particular only on its isomorphism class.
-* `TauCeti.ContinuousRep.IsComplexConjugationPrime.baseChange`,
-  `TauCeti.ContinuousRep.isComplexConjugationPrime_baseChange_iff`: extension of coefficients
-  preserves the condition, and a faithful extension of a flat module also reflects it.
-* `TauCeti.ContinuousRep.infinite_setOf_isComplexConjugationPrime`: for `ρ` with open kernel and
-  `N ≠ 0`, there are infinitely many complex-conjugation primes.
+* {forward}`TauCeti.ContinuousRep.IsComplexConjugationPrime.natCast_absNorm_eq_neg_one`:
+  $`r \equiv -1 (\operatorname{mod}(\mathcal{l}))`.
+* {forward}`TauCeti.ContinuousRep.IsComplexConjugationPrime.det_eq_neg_one`,
+  {forward}`TauCeti.ContinuousRep.IsComplexConjugationPrime.trace_eq_zero`: for odd $`\rho`, the
+  Frobenius has determinant $`-1`, and in rank two trace $`0`.
+* {forward}`TauCeti.ContinuousRep.isComplexConjugationPrime_iff_of_ker_eq`,
+  {forward}`TauCeti.ContinuousRep.Iso.isComplexConjugationPrime_iff`: the condition depends only on
+  the kernel of $`\rho`, in particular only on its isomorphism class.
+* {forward}`TauCeti.ContinuousRep.IsComplexConjugationPrime.baseChange`,
+  {forward}`TauCeti.ContinuousRep.isComplexConjugationPrime_baseChange_iff`: extension of
+  coefficients preserves the condition, and a faithful extension of a flat module also reflects it.
+* {forward}`TauCeti.ContinuousRep.infinite_setOf_isComplexConjugationPrime`: for $`\rho` with open
+  kernel and $`N \ne 0`, there are infinitely many complex-conjugation primes.
 
 ## References
 
-* K. A. Ribet, *Report on mod ℓ representations of Gal(Q-bar/Q)*, Motives (Seattle, 1991),
+* K. A. Ribet, _Report on mod ℓ representations of Gal(Q-bar/Q)_, Motives (Seattle, 1991),
   Proc. Sympos. Pure Math. 55, Part 2, 639–676, §7, the choice of the auxiliary prime before (7.1).
 -/
 
@@ -86,11 +95,12 @@ section Defs
 
 variable {A M : Type*} [Semiring A] [AddCommMonoid M] [Module A M] [TopologicalSpace M]
 
-/-- A finite place `v` of `ℚ` is a **complex-conjugation prime** for `ρ`, `ℓ` and `N` if its norm
-does not divide `N ℓ`, `ρ` is unramified at `v`, and every arithmetic Frobenius `σ` at every
-maximal ideal above `v` of the integral closure `O` of `𝓞 ℚ` in `ℚ^alg` has the same image as
-some complex conjugation `c` under both `ρ` and the cyclotomic character mod `ℓ`. These are the
-auxiliary primes in Ribet's proof of level lowering. -/
+/-- A finite place {lean}`v` of $`\mathbb{Q}` is a *complex-conjugation prime* for {lean}`ρ`,
+{lean}`ℓ` and {lean}`N` if its norm does not divide $`N \mathcal{l}`, {lean}`ρ` is unramified at
+{lean}`v`, and every arithmetic Frobenius $`\sigma` at every maximal ideal above {lean}`v` of the
+integral closure $`O` of {lean}`𝓞 ℚ` in $`\mathbb{Q}^{\mathrm{alg}}` has the same image as some
+complex conjugation $`c` under both {lean}`ρ` and the cyclotomic character mod {lean}`ℓ`. These are
+the auxiliary primes in Ribet's proof of level lowering. -/
 def IsComplexConjugationPrime (ρ : ContinuousRep (Field.absoluteGaloisGroup ℚ) A M) (ℓ N : ℕ)
     [NeZero ℓ] (v : HeightOneSpectrum (𝓞 ℚ)) : Prop :=
   ¬Ideal.absNorm v.asIdeal ∣ N * ℓ ∧ ρ.IsUnramifiedAt v ∧
@@ -102,7 +112,7 @@ def IsComplexConjugationPrime (ρ : ContinuousRep (Field.absoluteGaloisGroup ℚ
 variable {ρ : ContinuousRep (Field.absoluteGaloisGroup ℚ) A M} {ℓ N : ℕ} [NeZero ℓ]
   {v : HeightOneSpectrum (𝓞 ℚ)}
 
-/-- Unfolding lemma for `IsComplexConjugationPrime`. -/
+/-- Unfolding lemma for {name}`IsComplexConjugationPrime`. -/
 theorem isComplexConjugationPrime_def :
     ρ.IsComplexConjugationPrime ℓ N v ↔ ¬Ideal.absNorm v.asIdeal ∣ N * ℓ ∧ ρ.IsUnramifiedAt v ∧
       ∀ Q : Ideal (integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ)), Q.IsMaximal →
@@ -111,7 +121,7 @@ theorem isComplexConjugationPrime_def :
             localModularCyclotomicCharacter ℚ ℓ σ = localModularCyclotomicCharacter ℚ ℓ c :=
   Iff.rfl
 
-/-- The norm of a complex-conjugation prime does not divide `N ℓ`. -/
+/-- The norm of a complex-conjugation prime does not divide $`N \mathcal{l}`. -/
 theorem IsComplexConjugationPrime.not_dvd (h : ρ.IsComplexConjugationPrime ℓ N v) :
     ¬Ideal.absNorm v.asIdeal ∣ N * ℓ :=
   h.1
@@ -121,9 +131,10 @@ theorem IsComplexConjugationPrime.isUnramifiedAt (h : ρ.IsComplexConjugationPri
     ρ.IsUnramifiedAt v :=
   h.2.1
 
-/-- At a complex-conjugation prime, every arithmetic Frobenius `σ` at a maximal ideal above `v`
-of the integral closure `O` of `𝓞 ℚ` in `ℚ^alg` has the same image as some complex conjugation
-`c` under both `ρ` and the cyclotomic character mod `ℓ`. -/
+/-- At a complex-conjugation prime, every arithmetic Frobenius {lean}`σ` at a maximal ideal above
+{lean}`v` of the integral closure $`O` of {lean}`𝓞 ℚ` in $`\mathbb{Q}^{\mathrm{alg}}` has the same
+image as some complex conjugation $`c` under both {lean}`ρ` and the cyclotomic character mod
+{lean}`ℓ`. -/
 theorem IsComplexConjugationPrime.exists_isComplexConjugation
     (h : ρ.IsComplexConjugationPrime ℓ N v)
     {Q : Ideal (integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ))} (hQ : Q.IsMaximal)
@@ -133,10 +144,11 @@ theorem IsComplexConjugationPrime.exists_isComplexConjugation
       localModularCyclotomicCharacter ℚ ℓ σ = localModularCyclotomicCharacter ℚ ℓ c :=
   h.2.2 Q hQ hQv σ hσ
 
-/-- **The cyclotomic coordinate is the congruence `r ≡ -1 (mod ℓ)`.** A finite place `v` of `ℚ`
-of norm `r` is a complex-conjugation prime exactly when `r ∤ N ℓ`, `ρ` is unramified at `v`,
-`r ≡ -1 (mod ℓ)`, and every Frobenius at `v` has the image under `ρ` of a complex
-conjugation. -/
+/-- *The cyclotomic coordinate is the congruence $`r \equiv -1 (\operatorname{mod}(\mathcal{l}))`.*
+A finite place {lean}`v` of $`\mathbb{Q}` of norm $`r` is a complex-conjugation prime exactly when
+$`r \nmid N \mathcal{l}`, {lean}`ρ` is unramified at {lean}`v`,
+$`r \equiv -1 (\operatorname{mod}(\mathcal{l}))`, and every Frobenius at {lean}`v` has the image
+under {lean}`ρ` of a complex conjugation. -/
 theorem isComplexConjugationPrime_iff :
     ρ.IsComplexConjugationPrime ℓ N v ↔ ¬Ideal.absNorm v.asIdeal ∣ N * ℓ ∧
       ρ.IsUnramifiedAt v ∧ (Ideal.absNorm v.asIdeal : ZMod ℓ) = -1 ∧
@@ -165,15 +177,17 @@ theorem isComplexConjugationPrime_iff :
   · obtain ⟨c, hc, hρc⟩ := h Q hQ hQv σ hσ
     exact ⟨c, hc, hρc, (key hv hQv hσ hc).2 hr⟩
 
-/-- **The congruence of a complex-conjugation prime**: its norm `r` satisfies `r ≡ -1 (mod ℓ)`. -/
+/-- *The congruence of a complex-conjugation prime*: its norm $`r` satisfies
+$`r \equiv -1 (\operatorname{mod}(\mathcal{l}))`. -/
 theorem IsComplexConjugationPrime.natCast_absNorm_eq_neg_one
     (h : ρ.IsComplexConjugationPrime ℓ N v) : (Ideal.absNorm v.asIdeal : ZMod ℓ) = -1 :=
   (isComplexConjugationPrime_iff.1 h).2.2.1
 
-/-- **One Frobenius suffices.** Let `σ` be an arithmetic Frobenius at a maximal ideal `Q` above
-`v` of the integral closure `O` of `𝓞 ℚ` in `ℚ^alg`. Then `v` is a complex-conjugation prime
-exactly when `v ∤ N ℓ`, `ρ` is unramified at `v`, and `σ` has the image of a complex conjugation
-under `ρ` and the cyclotomic character mod `ℓ`. -/
+/-- *One Frobenius suffices.* Let {lean}`σ` be an arithmetic Frobenius at a maximal ideal {lean}`Q`
+above {lean}`v` of the integral closure $`O` of {lean}`𝓞 ℚ` in $`\mathbb{Q}^{\mathrm{alg}}`. Then
+{lean}`v` is a complex-conjugation prime exactly when $`v \nmid N \mathcal{l}`, {lean}`ρ` is
+unramified at {lean}`v`, and {lean}`σ` has the image of a complex conjugation under {lean}`ρ` and
+the cyclotomic character mod {lean}`ℓ`. -/
 theorem isComplexConjugationPrime_iff_of_isArithFrobAtIntegralPrime
     {Q : Ideal (integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ))} (hQ : Q.IsMaximal)
     (hQv : Q.under (𝓞 ℚ) = v.asIdeal) {σ : Field.absoluteGaloisGroup ℚ}
@@ -192,8 +206,8 @@ theorem isComplexConjugationPrime_iff_of_isArithFrobAtIntegralPrime
       GaloisRep.localModularCyclotomicCharacter_eq_absNorm_of_under_eq ℓ hQ'v hℓ hσ',
       GaloisRep.localModularCyclotomicCharacter_eq_absNorm_of_under_eq ℓ hQv hℓ hσ]
 
-/-- **Complex-conjugation primes depend only on the kernel.** If two representations of `G_ℚ`,
-possibly over different coefficients, have the same kernel, they have the same
+/-- *Complex-conjugation primes depend only on the kernel.* If two representations of
+$`G_{\mathbb{Q}}`, possibly over different coefficients, have the same kernel, they have the same
 complex-conjugation primes. -/
 theorem isComplexConjugationPrime_iff_of_ker_eq {B M' : Type*} [Semiring B] [AddCommMonoid M']
     [Module B M'] [TopologicalSpace M'] {ρ' : ContinuousRep (Field.absoluteGaloisGroup ℚ) B M'}
@@ -206,7 +220,7 @@ theorem isComplexConjugationPrime_iff_of_ker_eq {B M' : Type*} [Semiring B] [Add
     ⟨fun h ↦ h.of_ker_le hker.le, fun h ↦ h.of_ker_le hker.ge⟩
   simp only [isComplexConjugationPrime_def, hram, key]
 
-/-- **Complex-conjugation primes depend only on the isomorphism class.** -/
+/-- *Complex-conjugation primes depend only on the isomorphism class.* -/
 theorem Iso.isComplexConjugationPrime_iff {M' : Type*} [AddCommMonoid M'] [Module A M']
     [TopologicalSpace M'] {ρ' : ContinuousRep (Field.absoluteGaloisGroup ℚ) A M'}
     (e : Iso ρ ρ') : ρ.IsComplexConjugationPrime ℓ N v ↔ ρ'.IsComplexConjugationPrime ℓ N v :=
@@ -223,16 +237,16 @@ variable {A M : Type*} [CommSemiring A] [TopologicalSpace A] [AddCommMonoid M] [
   {ρ : ContinuousRep (Field.absoluteGaloisGroup ℚ) A M} {ℓ N : ℕ} [NeZero ℓ]
   {v : HeightOneSpectrum (𝓞 ℚ)}
 
-/-- **Extension of scalars preserves complex-conjugation primes.** -/
+/-- *Extension of scalars preserves complex-conjugation primes.* -/
 theorem IsComplexConjugationPrime.baseChange (h : ρ.IsComplexConjugationPrime ℓ N v) :
     (ρ.baseChange B).IsComplexConjugationPrime ℓ N v := by
   refine ⟨h.not_dvd, h.isUnramifiedAt.baseChange B, fun Q hQ hQv σ hσ ↦ ?_⟩
   obtain ⟨c, hc, hρc, hχc⟩ := h.exists_isComplexConjugation hQ hQv hσ
   exact ⟨c, hc, by rw [baseChange_apply, baseChange_apply, hρc], hχc⟩
 
-/-- **Faithful extension of scalars preserves and reflects complex-conjugation primes**: for a flat
-module `M` and a faithful algebra `B`, such as an extension of coefficient fields, `B ⊗ ρ` has the
-same kernel as `ρ`. -/
+/-- *Faithful extension of scalars preserves and reflects complex-conjugation primes*: for a flat
+module {lean}`M` and a faithful algebra {lean}`B`, such as an extension of coefficient fields,
+$`B \otimes \rho` has the same kernel as {lean}`ρ`. -/
 @[simp]
 theorem isComplexConjugationPrime_baseChange_iff [FaithfulSMul A B] [Module.Flat A M] :
     (ρ.baseChange B).IsComplexConjugationPrime ℓ N v ↔ ρ.IsComplexConjugationPrime ℓ N v :=
@@ -248,7 +262,7 @@ variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M] [TopologicalSp
   {ℓ N : ℕ} [NeZero ℓ] {v : HeightOneSpectrum (𝓞 ℚ)}
   {Q : Ideal (integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ))} {σ : Field.absoluteGaloisGroup ℚ}
 
-/-- **Frobenius at a complex-conjugation prime of an odd representation has determinant `-1`.** -/
+/-- *Frobenius at a complex-conjugation prime of an odd representation has determinant $`-1`.* -/
 theorem IsComplexConjugationPrime.det_eq_neg_one
     (h : ρ.IsComplexConjugationPrime ℓ N v) (hρ : ρ.IsOddAt Rat.infinitePlace) (hQ : Q.IsMaximal)
     (hQv : Q.under (𝓞 ℚ) = v.asIdeal) (hσ : IsArithFrobAtIntegralPrime σ Q) :
@@ -256,8 +270,8 @@ theorem IsComplexConjugationPrime.det_eq_neg_one
   obtain ⟨c, hc, hρc, -⟩ := h.exists_isComplexConjugation hQ hQv hσ
   rw [← Units.val_inj, coe_det_apply, hρc, ← coe_det_apply, (isOddAt_iff_det_eq_neg_one hc).1 hρ]
 
-/-- **Frobenius at a complex-conjugation prime of an odd representation on a free module has
-linear determinant `-1`.** -/
+/-- *Frobenius at a complex-conjugation prime of an odd representation on a free module has
+linear determinant $`-1`.* -/
 theorem IsComplexConjugationPrime.linearMap_det_eq_neg_one [Module.Free A M]
     (h : ρ.IsComplexConjugationPrime ℓ N v) (hρ : ρ.IsOddAt Rat.infinitePlace) (hQ : Q.IsMaximal)
     (hQv : Q.under (𝓞 ℚ) = v.asIdeal) (hσ : IsArithFrobAtIntegralPrime σ Q) :
@@ -265,8 +279,8 @@ theorem IsComplexConjugationPrime.linearMap_det_eq_neg_one [Module.Free A M]
   rw [← coe_det_apply_eq_linearMap_det, h.det_eq_neg_one hρ hQ hQv hσ, Units.val_neg,
     Units.val_one]
 
-/-- **Frobenius at a complex-conjugation prime of an odd representation of rank two is
-traceless.** -/
+/-- *Frobenius at a complex-conjugation prime of an odd representation of rank two is
+traceless.* -/
 theorem IsComplexConjugationPrime.trace_eq_zero [Nontrivial A] [Module.Free A M]
     (hdim : Module.finrank A M = 2)
     (h : ρ.IsComplexConjugationPrime ℓ N v) (hρ : ρ.IsOddAt Rat.infinitePlace) (hQ : Q.IsMaximal)
@@ -283,11 +297,13 @@ section Chebotarev
 variable {A M : Type*} [Semiring A] [AddCommMonoid M] [Module A M] [TopologicalSpace M]
   {ρ : ContinuousRep (Field.absoluteGaloisGroup ℚ) A M} (ℓ N : ℕ) [NeZero ℓ] [NeZero N]
 
-/-- **There are infinitely many complex-conjugation primes** for a representation `ρ` with open
-kernel, and for `N ≠ 0`. The joint representation `(ρ, χ_ℓ)` factors through a finite Galois
-extension of `ℚ`, and the Chebotarev density theorem gives infinitely many primes whose Frobenius
-has the image of a complex conjugation. A representation on a discrete module, finite over its
-coefficients, has open kernel by `Representation.isOpen_ker_of_finite`. -/
+/-- *There are infinitely many complex-conjugation primes* for a representation {lean}`ρ` with open
+kernel, and for $`N \ne 0`. The joint representation $`(\rho, \chi_{\mathcal{l}})` factors through a
+finite Galois extension of $`\mathbb{Q}`, and the Chebotarev density theorem gives infinitely many
+primes whose Frobenius has the image of a complex conjugation. A representation on a discrete
+module, finite over its coefficients, has open kernel by
+{name (scope := "TauCeti.RepresentationTheory.GaloisLattice.FiniteQuotient")}`Representation.isOpen_ker_of_finite`.
+-/
 theorem infinite_setOf_isComplexConjugationPrime
     (hker : IsOpen (ρ.toRepresentation.ker : Set (Field.absoluteGaloisGroup ℚ))) :
     {v : HeightOneSpectrum (𝓞 ℚ) | ρ.IsComplexConjugationPrime ℓ N v}.Infinite := by

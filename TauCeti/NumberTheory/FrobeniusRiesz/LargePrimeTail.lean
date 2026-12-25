@@ -11,6 +11,8 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt.ShortIntervalTail
 import TauCeti.NumberTheory.SumPrimePow
 
+set_option doc.verso true
+
 /-!
 # Large-prime tails of Frobenius Riesz sums
 
@@ -18,10 +20,10 @@ At primes exceeding the divisibility cutoff, the entire odd-power contribution m
 charged to the error. A lower bound on the caps makes this contribution vanish at the nominal
 scale; the excess at a perturbed scale is bounded by a short interval of prime powers.
 
-The application is the large-prime term in L. Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in
-`Formalism/RankGapBounds/MeanBoundSecondForm.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The application is the large-prime term in L. Alpöge's field LoP of the structure
+Formalism.RankGapBounds.WeightedMeanData.Data in
+[Formalism/RankGapBounds/MeanBoundSecondForm.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/Formalism/RankGapBounds/MeanBoundSecondForm.lean)
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -31,9 +33,9 @@ open scoped BigOperators
 
 namespace Finset
 
-/-- Bound the odd-power contribution of any selected primes beyond `X`, with caps at least `w`.
-The prime-power cutoff `M` is arbitrary. The factor `2` is the off-kernel weight at an
-unramified prime inert in the quadratic subfield. -/
+/-- Bound the odd-power contribution of any selected primes beyond {lean}`X`, with caps at least
+{lean}`w`. The prime-power cutoff {lean}`M` is arbitrary. The factor $`2` is the off-kernel weight
+at an unramified prime inert in the quadratic subfield. -/
 theorem sum_prime_power_max_div_sub_zero_tail_le (S : Finset ℕ) (M : ℕ) (cap : ℕ → ℕ → ℝ)
     {X w a θ : ℝ} (hw : 0 ≤ w) (hθ : 0 ≤ θ) (ha : a ≤ w * (X * (1 + θ)))
     (hc : ∀ p ∈ Nat.primesLE M, p ∈ S → X < (p : ℝ) →
@@ -90,9 +92,10 @@ end Finset
 namespace TauCeti
 
 open scoped Topology in
-/-- The large-prime contribution is `o(b)` uniformly in the selected primes, cutoff and caps.
-The nominal scale is `x * b`, the caps are at least `x * b / X`, and the relative excess of the
-actual scale is at most `1 / x`. The logarithmic budget allows the cutoff `X` to grow with `x`. -/
+/-- The large-prime contribution is $`o(b)` uniformly in the selected primes, cutoff and caps. The
+nominal scale is $`x \cdot b`, the caps are at least $`x \cdot b / X`, and the relative excess of
+the actual scale is at most $`1 / x`. The logarithmic budget allows the cutoff $`X` to grow with
+$`x`. -/
 theorem eventually_sum_prime_power_max_div_sub_zero_tail_le (C : ℝ) {δ η : ℝ} (hδ : δ < 1)
     (hη : 0 < η) :
     ∀ᶠ x : ℝ in atTop, ∀ (S : Finset ℕ) (M : ℕ) (cap : ℕ → ℕ → ℝ) {X b a : ℝ},

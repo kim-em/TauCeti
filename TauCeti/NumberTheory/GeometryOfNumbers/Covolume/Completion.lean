@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.LinearAlgebra.Basis.SumExtend
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Archimedean bounds for completed Gram determinants and basis completion
 
@@ -21,17 +23,21 @@ ordinary Gram determinant of the enlarged family. This lets a product-formula ar
 that determinant as a single complex number, without requiring field automorphisms to
 commute with complex conjugation.
 
-The completion estimate is the archimedean step of `New.TwistedLattice.covolume_add_index_nonneg`
-in `New/Reduction/Lattices/TwistedLattice.lean` of
+The completion estimate is the archimedean step of the source's lemma that the covolume plus the
+index is nonnegative in [New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
 
-An independent family can be completed to a basis using short vectors from a set
-that spans modulo that family. The added vectors cost at most their number times the common
-logarithmic bound on their squared lengths, uniformly under complex field automorphisms applied
-to the rational metric's coordinates. The added vectors stay in the prescribed set, which can
-also impose arithmetic conditions on them. This is the archimedean basis-completion step of
-`New.Data.integral_forms_long` in `grh/src/New/Determinant/Twist/LongForms.lean` of
-lsernau/grh-lean (`72fead1`).
+An independent family can be completed to a basis using short vectors from a set that spans modulo
+that family. The added vectors cost at most their number times the common logarithmic bound on their
+squared lengths, uniformly under complex field automorphisms applied to the rational metric's
+coordinates. The added vectors stay in the prescribed set, which can also impose arithmetic
+conditions on them. This is the archimedean basis-completion step of the source's lemma on long
+integral forms in [grh/src/New/Determinant/Twist/LongForms.lean][LongForms] of lsernau/grh-lean
+([72fead1][grhlean-72fead1]).
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,11 +46,12 @@ open scoped ComplexOrder InnerProductSpace
 
 namespace Matrix
 
-/-- Complete a family `y` by adjoining `z`. If the coordinates represent the inner product
-by a rational positive semidefinite matrix, every field conjugate of the completed Gram
-determinant is bounded by `exp (c + ∑ j, b j)`. Here `c` bounds the logarithmic squared covolume
-of the first family, and `exp (b j)` bounds the squared length of each additional coordinate
-vector after every field automorphism. No independence or spanning assumption is required. -/
+/-- Complete a family {lean}`y` by adjoining {lean}`z`. If the coordinates represent the inner
+product by a rational positive semidefinite matrix, every field conjugate of the completed Gram
+determinant is bounded by {lean}`Real.exp (c + ∑ j, b j)`. Here {lean}`c` bounds the logarithmic
+squared covolume of the first family, and $`\exp(b(j))` bounds the squared length of each additional
+coordinate vector after every field automorphism. No independence or spanning assumption is
+required. -/
 theorem norm_map_det_gram_sumElim_le {E m n p : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [Fintype m] [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p]
     {G : Matrix m m ℚ} (hG : (G.map (algebraMap ℚ ℂ)).PosSemidef) (coord : E → m → ℂ)
@@ -81,10 +88,10 @@ namespace LinearIndependent
 
 open Matrix Set Submodule
 
-/-- An independent family with logarithmic squared covolume at most `c` can be kept as the
+/-- An independent family with logarithmic squared covolume at most {lean}`c` can be kept as the
 first block of a basis. If the auxiliary set spans modulo this family and its vectors have
-conjugated squared lengths at most `exp h`, one can choose the remaining basis vectors from
-that set and pay at most `h` per added vector in the covolume bound. -/
+conjugated squared lengths at most $`\exp h`, one can choose the remaining basis vectors from
+that set and pay at most {lean}`h` per added vector in the covolume bound. -/
 theorem exists_basis_completion_of_covolumeLE {V m ι : Type*} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] [Fintype m] [Fintype ι] [DecidableEq ι]
     {y : ι → V} (hy : LinearIndependent ℂ y) {S : Set V} (hS : span ℂ (range y ∪ S) = ⊤)

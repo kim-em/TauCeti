@@ -13,53 +13,65 @@ import TauCeti.Data.ZMod.Units
 import TauCeti.GroupTheory.DoubleCoset.Identity
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeCosets
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coprime products of the double cosets `Γ₁(N) · diag(1, n) · Γ₁(N)`
+# Coprime products of the double cosets
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)`
 
-Write `Dₙ = Γ₁(N) · diag(1, n) · Γ₁(N)` for the double coset whose operator is the Hecke operator
-`Tₙ` at level `Γ₁(N)`. For coprime `m` and `n` this file proves
+Write $`D_n = \Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)` for the double coset
+whose operator is the Hecke operator $`T_n` at level $`\Gamma_1(N)`. For coprime $`m` and $`n` this
+file proves
 
-`Dₘ · Dₙ = Dₘₙ`,
+$`D_m \cdot D_n = D_{mn}`,
 
-and that the products `a b` of elements `a ∈ Dₘ`, `b ∈ Dₙ` have no right-coset collisions beyond
-those of the factors: the right coset `Γ₁(N) a b` determines `Γ₁(N) b`. Together these are the two
-hypotheses of the single-coset composition law for Hecke operators, so they give
-`T_{mn} = Tₘ Tₙ` for the Hecke operators on modular symbols
-(`TauCeti.ModularSymbols.heckeTSymbol_mul_of_coprime`). No condition relating `m` or `n` to the
-level is needed.
+and that the products $`a b` of elements $`a \in D_m`, $`b \in D_n` have no right-coset collisions
+beyond those of the factors: the right coset $`\Gamma_1(N) a b` determines $`\Gamma_1(N) b`.
+Together these are the two hypotheses of the single-coset composition law for Hecke operators, so
+they give $`T_{mn} = T_m T_n` for the Hecke operators on modular symbols
+({name (scope := "TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Composition")}`TauCeti.ModularSymbols.heckeTSymbol_mul_of_coprime`).
+No condition relating $`m` or $`n` to the level is needed.
 
-The first identity runs through the elementary divisors at level `Γ₀(N)`
-(`HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_primitive`): an element of `Dₘ Dₙ` is primitive
-because the determinants are coprime, so it lies in `Γ₀(N) · diag(1, mn) · Γ₀(N)`, and the
-congruence `a ≡ 1 (mod N)` on its upper-left entry brings it down to `Γ₁(N)`
-(`HeckeRing.GL2.mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0`). The descent moves a
-diamond label across `diag(1, n)` by a matrix of `Γ₀(N)` whose upper-right entry is divisible
-by `n`, which exists for every `n`, whether or not it is prime to the level.
+The first identity runs through the elementary divisors at level $`\Gamma_0(N)`
+({name}`HeckeRing.GL2.mem_doubleCoset_natDiagGL_of_primitive`): an element of $`D_m D_n` is
+primitive because the determinants are coprime, so it lies in
+$`\Gamma_0(N) \cdot \operatorname{diag}(1, mn) \cdot \Gamma_0(N)`, and the congruence
+$`a \equiv 1 (\operatorname{mod}(N))` on its upper-left entry brings it down to $`\Gamma_1(N)`
+({forward}`HeckeRing.GL2.mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0`). The descent moves a
+diamond label across $`\operatorname{diag}(1, n)` by a matrix of $`\Gamma_0(N)` whose upper-right
+entry is divisible by $`n`, which exists for every $`n`, whether or not it is prime to the level.
 
-The second is integrality: if `Γ₁(N) a b = Γ₁(N) a' b'`, then `b' b⁻¹` becomes integral after
-multiplication by `n` (as `b'` and `b` have determinant `n`) and after multiplication by `m` (as it
-is conjugate through `a`, `a'` to an element of `Γ₁(N)`), hence is integral, and the congruences
-satisfied by `b` and `b'` put it in `Γ₁(N)`.
+The second is integrality: if $`\Gamma_1(N) a b = \Gamma_1(N) a' b'`, then $`b' b^{-1}` becomes
+integral after multiplication by $`n` (as $`b'` and $`b` have determinant $`n`) and after
+multiplication by $`m` (as it is conjugate through $`a`, $`a'` to an element of $`\Gamma_1(N)`),
+hence is integral, and the congruences satisfied by $`b` and $`b'` put it in $`\Gamma_1(N)`.
 
 ## Main results
 
-* `HeckeRing.GL2.mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0`: an element of
-  `Γ₀(N) · diag(1, n) · Γ₀(N)` with upper-left entry `≡ 1 (mod N)` lies in `Dₙ`.
-* `HeckeRing.GL2.mem_doubleCoset_natDiagGL_Gamma1_of_primitive`: a primitive integral matrix of
-  determinant `n` which is `!![1, *; 0, *]` modulo `N` lies in `Dₙ`.
-* `HeckeRing.GL2.natDiagGL_mul_mapGL_mul_natDiagGL_mem_doubleCoset`: for coprime `m`, `n` and
-  `γ ∈ Γ₁(N)`, `diag(1, m) γ diag(1, n) ∈ Dₘₙ`.
-* `HeckeRing.GL2.doubleCoset_natDiagGL_mul_of_coprime`: `Dₘₙ = Dₘ · Dₙ` for coprime `m`, `n`.
-* `HeckeRing.GL2.op_smul_eq_of_op_mul_smul_eq`: for coprime `m`, `n`, `a, a' ∈ Dₘ` and
-  `b, b' ∈ Dₙ`, the equality `Γ₁(N) a b = Γ₁(N) a' b'` forces `Γ₁(N) b = Γ₁(N) b'`.
+* {forward}`HeckeRing.GL2.mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0`: an element of
+  $`\Gamma_0(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_0(N)` with upper-left entry
+  $`\equiv 1 (\operatorname{mod}(N))` lies in $`D_n`.
+* {forward}`HeckeRing.GL2.mem_doubleCoset_natDiagGL_Gamma1_of_primitive`: a primitive integral
+  matrix of determinant $`n` which is $`\begin{pmatrix} 1 & * \\ 0 & * \end{pmatrix}` modulo $`N`
+  lies in $`D_n`.
+* {forward}`HeckeRing.GL2.natDiagGL_mul_mapGL_mul_natDiagGL_mem_doubleCoset`: for coprime $`m`, $`n`
+  and $`\gamma \in \Gamma_1(N)`,
+  $`\operatorname{diag}(1, m) \, \gamma \, \operatorname{diag}(1, n) \in D_{mn}`.
+* {forward}`HeckeRing.GL2.doubleCoset_natDiagGL_mul_of_coprime`: $`D_{mn} = D_m \cdot D_n` for
+  coprime $`m`, $`n`.
+* {forward}`HeckeRing.GL2.op_smul_eq_of_op_mul_smul_eq`: for coprime $`m`, $`n`, $`a, a' \in D_m`
+  and $`b, b' \in D_n`, the equality $`\Gamma_1(N) a b = \Gamma_1(N) a' b'` forces
+  $`\Gamma_1(N) b = \Gamma_1(N) b'`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.3–3.4: Proposition 3.32 for the elementary divisors at level `Γ₀(N)`, and Proposition 3.16
-  for the level-one coprime product, `HeckeRing.GLn.mul_mem_doubleCoset_of_coprime`.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.3–3.4: Proposition 3.32 for the elementary divisors at level $`\Gamma_0(N)`, and
+  Proposition 3.16 for the level-one coprime product,
+  {name}`HeckeRing.GLn.mul_mem_doubleCoset_of_coprime`.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.2.4.
 -/
 
@@ -73,9 +85,10 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ}
 
-/-- **The elements of `Dₙ` are `!![1, *; 0, *]` modulo `N`.** Every element of
-`Γ₁(N) · diag(1, n) · Γ₁(N)` is represented by an integral matrix whose upper-left entry is `1`
-and whose lower-left entry is `0` modulo `N`. -/
+/-- *The elements of $`D_n` are $`\begin{pmatrix} 1 & * \\ 0 & * \end{pmatrix}` modulo {lean}`N`.*
+Every element of $`\Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)` is represented by
+an integral matrix whose upper-left entry is $`1` and whose lower-left entry is $`0` modulo
+{lean}`N`. -/
 theorem exists_intMatrix_of_mem_doubleCoset_natDiagGL {n : ℕ} {x : GL (Fin 2) ℚ}
     (hx : x ∈ doubleCoset (natDiagGL 2 ![1, n]) ((Gamma1 N).map (mapGL ℚ))
       ((Gamma1 N).map (mapGL ℚ))) :
@@ -98,14 +111,16 @@ theorem exists_intMatrix_of_mem_doubleCoset_natDiagGL {n : ℕ} {x : GL (Fin 2) 
     push_cast
     simp [h₁10, h₂00, h₂10]
 
-/-- **Descent from `Γ₀(N)` to `Γ₁(N)`.** An element of `Γ₀(N) · diag(1, n) · Γ₀(N)` whose
-integral matrix has upper-left entry `≡ 1 (mod N)` lies in `Γ₁(N) · diag(1, n) · Γ₁(N)`. No
-condition relating `n` to `N` is needed.
+/-- *Descent from $`\Gamma_0(N)` to $`\Gamma_1(N)`.* An element of
+$`\Gamma_0(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_0(N)` whose integral matrix has
+upper-left entry $`\equiv 1 (\operatorname{mod}(N))` lies in
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)`. No condition relating {lean}`n` to
+{lean}`N` is needed.
 
-Writing the element as `g₁ · diag(1, n) · g₂` with `gᵢ ∈ Γ₀(N)`, the congruence says that the
-diamond labels of `g₁` and `g₂` are inverse to each other, and a matrix `A ∈ Γ₀(N)` with
-upper-right entry divisible by `n` and the label of `g₁` moves across `diag(1, n)` to correct
-both factors at once. -/
+Writing the element as $`g_1 \cdot \operatorname{diag}(1, n) \cdot g_2` with $`g_i \in \Gamma_0(N)`,
+the congruence says that the diamond labels of $`g_1` and $`g_2` are inverse to each other, and a
+matrix $`A \in \Gamma_0(N)` with upper-right entry divisible by {lean}`n` and the label of $`g_1`
+moves across $`\operatorname{diag}(1, n)` to correct both factors at once. -/
 theorem mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0 {n : ℕ}
     {x : GL (Fin 2) ℚ} {X : Matrix (Fin 2) (Fin 2) ℤ}
     (hX : (↑x : Matrix (Fin 2) (Fin 2) ℚ) = X.map (Int.cast : ℤ → ℚ))
@@ -163,9 +178,10 @@ theorem mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0 {n : ℕ}
     conv_lhs => rw [← hδ]
     group
 
-/-- Left multiplication by an element `σ` of `Γ₀(N)` whose upper-left entry inverts the
-upper-left entry `a` of a matrix `B` modulo `N` carries the `Γ₀(N)` double coset of `diag(1, m)`
-into its `Γ₁(N)` double coset, for `B` with `N ∣ B₁₀` and `B₀₀ = a`. -/
+/-- Left multiplication by an element {lean}`σ` of $`\Gamma_0(N)` whose upper-left entry inverts the
+upper-left entry {lean}`a` of a matrix {lean}`B` modulo {lean}`N` carries the $`\Gamma_0(N)` double
+coset of $`\operatorname{diag}(1, m)` into its $`\Gamma_1(N)` double coset, for {lean}`B` with
+$`N \mid B_{10}` and $`B_{00} = a`. -/
 theorem mapGL_mul_mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0 {m : ℕ}
     {σ : SL(2, ℤ)} (hσ₀ : mapGL ℚ σ ∈ (Gamma0 N).map (mapGL ℚ)) {a : ℤ}
     (hσ00 : ((σ 0 0 : ℤ) : ZMod N) * (a : ZMod N) = 1)
@@ -186,10 +202,12 @@ theorem mapGL_mul_mem_doubleCoset_Gamma1_of_mem_doubleCoset_Gamma0 {m : ℕ}
     ring
   · exact (DoubleCoset.mul_mem_doubleCoset_iff hσ₀).mpr hy
 
-/-- **A primitive matrix that is `!![1, *; 0, *]` modulo `N` lies in `Dₙ`.** If `x ∈ GL₂(ℚ)` is
-represented by an integral matrix `X` of determinant `n` whose entries have no common prime
-factor, with `X₀₀ ≡ 1` and `X₁₀ ≡ 0` modulo `N`, then `x ∈ Γ₁(N) · diag(1, n) · Γ₁(N)`. This is
-the `Γ₁(N)` form of Shimura's description of a double coset by its elementary divisors. -/
+/-- *A primitive matrix that is $`\begin{pmatrix} 1 & * \\ 0 & * \end{pmatrix}` modulo {lean}`N`
+lies in $`D_n`.* If $`x \in \operatorname{GL}_2(\mathbb{Q})` is represented by an integral matrix
+{lean}`X` of determinant {lean}`n` whose entries have no common prime factor, with
+$`X_{00} \equiv 1` and $`X_{10} \equiv 0` modulo {lean}`N`, then
+$`x \in \Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)`. This is the $`\Gamma_1(N)`
+form of Shimura's description of a double coset by its elementary divisors. -/
 theorem mem_doubleCoset_natDiagGL_Gamma1_of_primitive [NeZero N] (n : ℕ) {x : GL (Fin 2) ℚ}
     {X : Matrix (Fin 2) (Fin 2) ℤ}
     (hX : (↑x : Matrix (Fin 2) (Fin 2) ℚ) = X.map (Int.cast : ℤ → ℚ))
@@ -204,8 +222,9 @@ theorem mem_doubleCoset_natDiagGL_Gamma1_of_primitive [NeZero N] (n : ℕ) {x : 
       ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hX10)
       (Int.isUnit_intCast_iff_gcd_eq_one.mp (hX00 ▸ isUnit_one)) hdet hprim
 
-/-- If coprime `m`, `n` have `m * n = 0`, then one of them is `0` and the other is `1`, so all of
-`diag(1, m)`, `diag(1, n)` and `diag(1, m n)` are the identity. -/
+/-- If coprime {lean}`m`, {lean}`n` have $`m \cdot n = 0`, then one of them is $`0` and the other is
+$`1`, so all of $`\operatorname{diag}(1, m)`, $`\operatorname{diag}(1, n)` and
+$`\operatorname{diag}(1, m(n))` are the identity. -/
 private lemma natDiagGL_one_eq_one_of_coprime_of_mul_eq_zero {m n : ℕ} (hmn : m.Coprime n)
     (h0 : m * n = 0) :
     natDiagGL 2 ![1, m] = 1 ∧ natDiagGL 2 ![1, n] = 1 ∧ natDiagGL 2 ![1, m * n] = 1 := by
@@ -215,10 +234,12 @@ private lemma natDiagGL_one_eq_one_of_coprime_of_mul_eq_zero {m n : ℕ} (hmn : 
   · obtain rfl : m = 1 := by simpa using hmn
     exact ⟨natDiagGL_one_one, natDiagGL_one_zero, by rw [Nat.mul_zero]; exact natDiagGL_one_zero⟩
 
-/-- **The coprime sandwich.** For coprime `m`, `n` and `γ ∈ Γ₁(N)`, the product
-`diag(1, m) · γ · diag(1, n)` lies in `Γ₁(N) · diag(1, m n) · Γ₁(N)`. Its integral matrix
-`!![a, b n; m c, m n d]` is primitive: a prime dividing `a` and `b n` but not `b` divides `n`,
-hence not `m`, hence divides `c`, and no prime divides both `a` and `c`. -/
+/-- *The coprime sandwich.* For coprime {lean}`m`, {lean}`n` and $`\gamma \in \Gamma_1(N)`, the
+product $`\operatorname{diag}(1, m) \cdot \gamma \cdot \operatorname{diag}(1, n)` lies in
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, m(n)) \cdot \Gamma_1(N)`. Its integral matrix
+$`\begin{pmatrix} a & b n \\ m c & m n d \end{pmatrix}` is primitive: a prime dividing $`a` and
+$`b n` but not $`b` divides {lean}`n`, hence not {lean}`m`, hence divides $`c`, and no prime divides
+both $`a` and $`c`. -/
 theorem natDiagGL_mul_mapGL_mul_natDiagGL_mem_doubleCoset [NeZero N] {m n : ℕ}
     (hmn : m.Coprime n) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) :
     natDiagGL 2 ![1, m] * mapGL ℚ γ * natDiagGL 2 ![1, n] ∈
@@ -261,8 +282,9 @@ theorem natDiagGL_mul_mapGL_mul_natDiagGL_mem_doubleCoset [NeZero N] {m n : ℕ}
         hmn ▸ Nat.dvd_gcd (Int.natCast_dvd_natCast.mp hpm) (Int.natCast_dvd_natCast.mp hb)
       exact hcol ⟨ha, (hp'.dvd_or_dvd hc).resolve_left hpm⟩
 
-/-- **`Dₘₙ = Dₘ · Dₙ` for coprime `m`, `n`.** The product set of the double cosets of `diag(1, m)`
-and `diag(1, n)` at level `Γ₁(N)` is the single double coset of `diag(1, m n)`. -/
+/-- *$`D_{mn} = D_m \cdot D_n` for coprime {lean}`m`, {lean}`n`.* The product set of the double
+cosets of $`\operatorname{diag}(1, m)` and $`\operatorname{diag}(1, n)` at level $`\Gamma_1(N)` is
+the single double coset of $`\operatorname{diag}(1, m(n))`. -/
 theorem doubleCoset_natDiagGL_mul_of_coprime [NeZero N] {m n : ℕ} (hmn : m.Coprime n) :
     doubleCoset (natDiagGL 2 ![1, m * n]) ((Gamma1 N).map (mapGL ℚ)) ((Gamma1 N).map (mapGL ℚ)) =
       doubleCoset (natDiagGL 2 ![1, m]) ((Gamma1 N).map (mapGL ℚ)) ((Gamma1 N).map (mapGL ℚ)) *
@@ -301,7 +323,8 @@ theorem doubleCoset_natDiagGL_mul_of_coprime [NeZero N] {m n : ℕ} (hmn : m.Cop
         = h₁ * (natDiagGL 2 ![1, m] * (h₂ * h₃) * natDiagGL 2 ![1, n]) * h₄ := by group
       _ = h₁ * k₁ * natDiagGL 2 ![1, m * n] * (k₂ * h₄) := by rw [← hγeq, hk]; group
 
-/-- The elements of `Γ₁(N) · diag(1, k) · Γ₁(N)` have determinant `k`. -/
+/-- The elements of $`\Gamma_1(N) \cdot \operatorname{diag}(1, k) \cdot \Gamma_1(N)` have
+determinant {lean}`k`. -/
 private lemma det_of_mem_doubleCoset_natDiagGL {k : ℕ} (hk : 0 < k) {y : GL (Fin 2) ℚ}
     (hy : y ∈ doubleCoset (natDiagGL 2 ![1, k]) ((Gamma1 N).map (mapGL ℚ))
       ((Gamma1 N).map (mapGL ℚ))) :
@@ -311,13 +334,14 @@ private lemma det_of_mem_doubleCoset_natDiagGL {k : ℕ} (hk : 0 < k) {y : GL (F
     natDiagGL_det 2 _ fun i ↦ by fin_cases i <;> simp [hk]]
   simp
 
-/-- **Products from coprime double cosets have no extra right-coset collisions.** For coprime
-`m`, `n`, elements `a, a' ∈ Dₘ` and `b, b' ∈ Dₙ` at level `Γ₁(N)`, if `Γ₁(N) a b = Γ₁(N) a' b'`
-then `Γ₁(N) b = Γ₁(N) b'`.
+/-- *Products from coprime double cosets have no extra right-coset collisions.* For coprime
+{lean}`m`, {lean}`n`, elements $`a, a' \in D_m` and $`b, b' \in D_n` at level $`\Gamma_1(N)`, if
+$`\Gamma_1(N) a b = \Gamma_1(N) a' b'` then $`\Gamma_1(N) b = \Gamma_1(N) b'`.
 
-The quotient `b' b⁻¹` is a determinant-one matrix which is integral after scaling by `n`, being
-`b' · adj(b) / n`, and after scaling by `m`, being conjugate through `a`, `a'` to an element of
-`Γ₁(N)`; so it is integral, and comparing `b' = (b' b⁻¹) b` modulo `N` puts it in `Γ₁(N)`. -/
+The quotient $`b' b^{-1}` is a determinant-one matrix which is integral after scaling by {lean}`n`,
+being $`b' \cdot \operatorname{adj}(b) / n`, and after scaling by {lean}`m`, being conjugate through
+{lean}`a`, {lean}`a'` to an element of $`\Gamma_1(N)`; so it is integral, and comparing
+$`b' = (b' b^{-1}) b` modulo {lean}`N` puts it in $`\Gamma_1(N)`. -/
 theorem op_smul_eq_of_op_mul_smul_eq {m n : ℕ}
     (hmn : m.Coprime n) {a a' b b' : GL (Fin 2) ℚ}
     (ha : a ∈ doubleCoset (natDiagGL 2 ![1, m]) ((Gamma1 N).map (mapGL ℚ))

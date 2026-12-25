@@ -8,22 +8,26 @@ module
 public import TauCeti.NumberTheory.ExponentialSum.NearIntegerCount
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-derivative test for near-integer points
 
 The near-integer count measures how often a real phase evaluated at integer inputs in an
-interval lies within `δ` of an integer.
+interval lies within $`\delta` of an integer.
 
-* `nearIntegerCount_le_of_abs_sub_bounds` bounds the count using lower and upper bounds on
-  absolute secant slopes between integer inputs.
-* `nearIntegerCount_le_of_hasDerivAt` gives the first-derivative bound for continuous phases
-  with pointwise bounds on the absolute derivative in the interior.
-* `nearIntegerCount_le_of_contDiffOn` gives the bound for continuously differentiable phases
-  with bounds on `derivWithin` on the closed interval. The test applies to differenced phases
-  in the second-derivative method.
+* {forward (full := TauCeti.nearIntegerCount_le_of_abs_sub_bounds)}`nearIntegerCount_le_of_abs_sub_bounds`
+  bounds the count using lower and upper bounds on absolute secant slopes between integer inputs.
+* {forward (full := TauCeti.nearIntegerCount_le_of_hasDerivAt)}`nearIntegerCount_le_of_hasDerivAt`
+  gives the first-derivative bound for continuous phases with pointwise bounds on the absolute
+  derivative in the interior.
+* {forward (full := TauCeti.nearIntegerCount_le_of_contDiffOn)}`nearIntegerCount_le_of_contDiffOn`
+  gives the bound for continuously differentiable phases with bounds on {name}`derivWithin` on the
+  closed interval. The test applies to differenced phases in the second-derivative method.
 
-See Z. C. Zhao, *Integral Points Close to Smooth Plane Curves*, arXiv:2407.01778, Theorem 2.5.
+See Z. C. Zhao, _Integral Points Close to Smooth Plane Curves_, arXiv:2407.01778, Theorem 2.5.
 -/
 
 public section
@@ -72,9 +76,9 @@ private theorem cast_card_image_round_le {s : Finset ℤ} {f : ℝ → ℝ} {δ 
   -- account for at most half of their separation.
   linarith [(abs_lt.mp hm').2, (abs_lt.mp hn').1]
 
-/-- **First-derivative test, secant form.** If the absolute slope between every pair of
-integer inputs in `[a, a + N]` lies between `L` and `U`, then the near-integer count is at most
-`(2 * U * N + 1) * (2 * δ / L + 1)`. -/
+/-- *First-derivative test, secant form.* If the absolute slope between every pair of integer inputs
+in $`[a, a + N]` lies between {lean}`L` and {lean}`U`, then the near-integer count is at most
+$`(2 \cdot U \cdot N + 1) \cdot (2 \cdot \delta / L + 1)`. -/
 theorem nearIntegerCount_le_of_abs_sub_bounds {f : ℝ → ℝ} {a N δ L U : ℝ}
     (hN : 0 ≤ N) (hδ : 0 ≤ δ) (hL : 0 < L) (hU : 0 ≤ U)
     (hslope : ∀ m n : ℤ, (m : ℝ) ∈ Set.Icc a (a + N) → (n : ℝ) ∈ Set.Icc a (a + N) →
@@ -125,9 +129,10 @@ theorem nearIntegerCount_le_of_abs_sub_bounds {f : ℝ → ℝ} {a N δ L U : �
     have hδL : 0 ≤ 2 * δ / L := by positivity
     nlinarith [mul_le_mul_of_nonneg_right hratio hN, mul_nonneg hU hN]
 
-/-- **First-derivative test for near-integer points.** If `f` is continuous on `[a, a + N]`
-and the absolute derivative is between `L` and `c * L` on its interior, then
-`R(f, a, N, δ) ≤ 2 * c * N * L + 4 * c * N * δ + 2 * δ / L + 1`. -/
+/-- *First-derivative test for near-integer points.* If {lean}`f` is continuous on $`[a, a + N]` and
+the absolute derivative is between {lean}`L` and $`c \cdot L` on its interior, then
+$`R(f, a, N, \delta) \le 2 \cdot c \cdot N \cdot L + 4 \cdot c \cdot N \cdot \delta + 2 \cdot \delta / L + 1`.
+-/
 theorem nearIntegerCount_le_of_hasDerivAt {f f' : ℝ → ℝ} {a N δ L c : ℝ}
     (hN : 0 ≤ N) (hδ : 0 ≤ δ) (hL : 0 < L) (hf : ContinuousOn f (Set.Icc a (a + N)))
     (hderiv : ∀ x ∈ Set.Ioo a (a + N), HasDerivAt f (f' x) x)
@@ -158,9 +163,10 @@ theorem nearIntegerCount_le_of_hasDerivAt {f f' : ℝ → ℝ} {a N δ L c : ℝ
   field_simp
   ring
 
-/-- **First-derivative test for continuously differentiable phases.** If `f` is `C¹` on
-`[a, a + N]` and its absolute derivative within this interval lies between `L` and `c * L`,
-then the near-integer count is at most `2 * c * N * L + 4 * c * N * δ + 2 * δ / L + 1`. -/
+/-- *First-derivative test for continuously differentiable phases.* If {lean}`f` is $`C^1` on
+$`[a, a + N]` and its absolute derivative within this interval lies between {lean}`L` and
+$`c \cdot L`, then the near-integer count is at most
+$`2 \cdot c \cdot N \cdot L + 4 \cdot c \cdot N \cdot \delta + 2 \cdot \delta / L + 1`. -/
 theorem nearIntegerCount_le_of_contDiffOn {f : ℝ → ℝ} {a N δ L c : ℝ}
     (hN : 0 ≤ N) (hδ : 0 ≤ δ) (hL : 0 < L) (hf : ContDiffOn ℝ 1 f (Set.Icc a (a + N)))
     (hbound : ∀ x ∈ Set.Icc a (a + N), L ≤ |derivWithin f (Set.Icc a (a + N)) x| ∧

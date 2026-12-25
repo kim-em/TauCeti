@@ -12,46 +12,54 @@ import TauCeti.Algebra.MvPolynomial.Monomial.Quadratic
 import TauCeti.RingTheory.MvPolynomial.Ideal
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal form of the Case 3 Artin algebra
 
-Let `W₃ = R[π, y, ε_i (i ∈ ι)] / (π^(s+1), y^(t+1), y (π − y), y^t − c π^s, ε_i², π ε_i, y ε_i,
-∏_i ε_i − (-1)^(s+1) a π^s)` be the Artin algebra of Case 3 of the proof of the Gross–Stark
-conjecture by Dasgupta, Kakde and Ventullo (`TauCeti.GrossStark.CaseThreeAlgebra`), with `ι` a
-nonempty finite type of size `r` and `1 ≤ t ≤ s`. This file computes its normal form and the two
-filtrations through which the leading-term identity is read off: the `𝔪`-adic one, `𝔪` the
-augmentation ideal, in which `z^r = (π − y)^r` survives, and the `y`-adic one, whose graded pieces
-are lines spanned by the powers of `y`.
+Let
+$`W_3 = R[\pi, y, \varepsilon_i \ (i \in \iota)] / (\pi^{s+1}, y^{t+1}, y(\pi - y), y^t - c \pi^s, \varepsilon_i^2, \pi \varepsilon_i, y \varepsilon_i, \prod_i \varepsilon_i - (-1)^{s+1} a \pi^s)`
+be the Artin algebra of Case 3 of the proof of the Gross–Stark conjecture by Dasgupta, Kakde and
+Ventullo ({name}`TauCeti.GrossStark.CaseThreeAlgebra`), with $`\iota` a nonempty finite type of size
+$`r` and $`1 \le t \le s`. This file computes its normal form and the two filtrations through which
+the leading-term identity is read off: the $`\mathfrak{m}`-adic one, $`\mathfrak{m}` the
+augmentation ideal, in which $`z^r = (\pi - y)^r` survives, and the $`y`-adic one, whose graded
+pieces are lines spanned by the powers of $`y`.
 
 ## Main definitions
 
-* `TauCeti.GrossStark.CaseThreeAlgebra.basis`: when `1 ≤ t ≤ s`, the basis `1, π, …, π^s`,
-  `y, …, y^(t-1)` together with `ε_J = ∏_{i ∈ J} ε_i` for the subsets `∅ ≠ J ≠ ι`.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.basis`: when $`1 \le t \le s`, the basis
+  $`1, \pi, \ldots, \pi^s`, $`y, \ldots, y^{t-1}` together with
+  $`\varepsilon_J = \prod_{i \in J} \varepsilon_i` for the subsets $`\emptyset \ne J \ne \iota`.
 
 ## Main statements
 
-* `TauCeti.GrossStark.CaseThreeAlgebra.finrank_eq`: when `1 ≤ t ≤ s`, `W₃` is free of rank
-  `2^r + s + t − 2`.
-* `TauCeti.GrossStark.CaseThreeAlgebra.sub_pow_card_notMem_pow_succ`: if `1 ≤ t ≤ s` and `r < s`
-  then `z^r ∉ 𝔪^(r+1)`, so `z^r` has nonzero class in `𝔪^r / 𝔪^(r+1)`. This is the case `n = r`
-  of `TauCeti.GrossStark.CaseThreeAlgebra.sub_pow_notMem_pow_succ`: `z^n ∉ 𝔪^(n+1)` for `n < s`.
-* The `y`-adic filtration: for `1 ≤ n < t` no nonzero multiple of `y^n` lies in `y^(n+1) W₃`
-  (`TauCeti.GrossStark.CaseThreeAlgebra.smul_y_pow_mem_span_iff`), and `r y^t = 0` exactly when
-  `r c = 0` (`TauCeti.GrossStark.CaseThreeAlgebra.smul_y_pow_eq_zero_iff`). Over a field, for
-  `1 ≤ n ≤ t` and with `c ≠ 0` when `n = t`, `y^n W₃ / y^(n+1) W₃` is therefore one-dimensional
-  (`TauCeti.GrossStark.CaseThreeAlgebra.finrank_span_y_pow_eq_finrank_span_y_pow_succ_add_one`).
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.finrank_eq`: when $`1 \le t \le s`, $`W_3` is free
+  of rank $`2^r + s + t - 2`.
+* {forward}`TauCeti.GrossStark.CaseThreeAlgebra.sub_pow_card_notMem_pow_succ`: if $`1 \le t \le s`
+  and $`r < s` then $`z^r \notin \mathfrak{m}^{r+1}`, so $`z^r` has nonzero class in
+  $`\mathfrak{m}^r / \mathfrak{m}^{r+1}`. This is the case $`n = r` of
+  {forward}`TauCeti.GrossStark.CaseThreeAlgebra.sub_pow_notMem_pow_succ`:
+  $`z^n \notin \mathfrak{m}^{n+1}` for $`n < s`.
+* The $`y`-adic filtration: for $`1 \le n < t` no nonzero multiple of $`y^n` lies in $`y^{n+1} W_3`
+  ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.smul_y_pow_mem_span_iff`), and $`r y^t = 0` exactly
+  when $`r c = 0` ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.smul_y_pow_eq_zero_iff`). Over a
+  field, for $`1 \le n \le t` and with $`c \ne 0` when $`n = t`, $`y^n W_3 / y^{n+1} W_3` is
+  therefore one-dimensional
+  ({forward}`TauCeti.GrossStark.CaseThreeAlgebra.finrank_span_y_pow_eq_finrank_span_y_pow_succ_add_one`).
 
-The normal form is proved by an explicit coordinate map: each monomial in `π`, `y` and the `ε_i`
-is sent to its coordinate vector in the proposed basis (`π^k y^l` with `l ≠ 0` is sent to the
-coordinates of `y^(k+l)`, `y^t` and `∏_i ε_i` are sent to their multiples of the coordinates of
-`π^s`, and a monomial killed by the relations is sent to zero). This linear map kills the relation
-ideal and inverts the map from coordinate vectors to `W₃`. The construction needs no hypothesis on
-`a` or `c`.
+The normal form is proved by an explicit coordinate map: each monomial in $`\pi`, $`y` and the
+$`\varepsilon_i` is sent to its coordinate vector in the proposed basis ($`\pi^k y^l` with
+$`l \ne 0` is sent to the coordinates of $`y^{k+l}`, $`y^t` and $`\prod_i \varepsilon_i` are sent to
+their multiples of the coordinates of $`\pi^s`, and a monomial killed by the relations is sent to
+zero). This linear map kills the relation ideal and inverts the map from coordinate vectors to
+$`W_3`. The construction needs no hypothesis on $`a` or $`c`.
 
 ## References
 
-* S. Dasgupta, M. Kakde and K. Ventullo, *On the Gross–Stark conjecture*, Annals of Mathematics
+* S. Dasgupta, M. Kakde and K. Ventullo, _On the Gross–Stark conjecture_, Annals of Mathematics
   188 (2018), Theorem 3.8 and its proof, p. 856, and §5.2, pp. 867–868.
 -/
 
@@ -72,7 +80,7 @@ section normalForm
 variable {ι s t}
 
 omit [Fintype ι] in
-/-- The exponent vector of `ε_J = ∏_{i ∈ J} ε_i`. -/
+/-- The exponent vector of $`\varepsilon_J = \prod_{i \in J} \varepsilon_i`. -/
 private def epsExp (J : Finset ι) : Option (Option ι) →₀ ℕ :=
   ∑ i ∈ J, Finsupp.single (some (some i)) 1
 
@@ -90,13 +98,13 @@ private lemma epsExp_some_some [DecidableEq ι] (J : Finset ι) (i : ι) :
   simp [epsExp, sum_apply, Finsupp.single_apply]
 
 omit [Fintype ι] in
-/-- A monomial without `ε`-factors is `π^k y^l`. -/
+/-- A monomial without $`\varepsilon`-factors is $`\pi^k y^l`. -/
 private lemma eq_single_add_single {m : Option (Option ι) →₀ ℕ}
     (h : ∀ i, m (some (some i)) = 0) :
     m = Finsupp.single none (m none) + Finsupp.single (some none) (m (some none)) := by
   ext (_ | _ | i) <;> simp [h]
 
-/-- A squarefree monomial in the `ε_i` alone is `ε_J`. -/
+/-- A squarefree monomial in the $`\varepsilon_i` alone is $`\varepsilon_J`. -/
 private lemma eq_epsExp {m : Option (Option ι) →₀ ℕ} (h₁ : m none = 0)
     (h₂ : m (some none) = 0) (h₃ : ∀ i, m (some (some i)) ≤ 1) :
     m = epsExp (Finset.univ.filter fun i => m (some (some i)) ≠ 0) := by
@@ -110,25 +118,26 @@ private lemma eq_epsExp {m : Option (Option ι) →₀ ℕ} (h₁ : m none = 0)
 
 variable (ι s t)
 
-/-- The coordinates of `π^n`: the basis vector `π^n` for `n ≤ s`, and zero otherwise. -/
+/-- The coordinates of $`\pi^n`: the basis vector $`\pi^n` for $`n \le s`, and zero otherwise. -/
 private def piCoord (n : ℕ) :
     Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ} →₀ R :=
   if h : n ≤ s then Finsupp.single (.inl ⟨n, Nat.lt_succ_of_le h⟩) 1 else 0
 
-/-- The coordinates of `y^n` for `n ≠ 0`: the basis vector `y^n` for `n < t`, the multiple
-`c π^s` for `n = t`, and zero for `n > t`. -/
+/-- The coordinates of $`y^n` for $`n \ne 0`: the basis vector $`y^n` for $`n < t`, the multiple
+$`c \pi^s` for $`n = t`, and zero for $`n > t`. -/
 private def yCoord (n : ℕ) :
     Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ} →₀ R :=
   if h : n ≠ 0 ∧ n < t then Finsupp.single (.inr (.inl ⟨n - 1, by omega⟩)) 1
   else if n = t then c • piCoord R ι s t s else 0
 
-/-- The coordinates of `π^k y^l`: those of `π^k` when `l = 0`, and those of `y^(k+l)` otherwise. -/
+/-- The coordinates of $`\pi^k y^l`: those of $`\pi^k` when $`l = 0`, and those of $`y^{k+l}`
+otherwise. -/
 private def powCoord (k l : ℕ) :
     Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ} →₀ R :=
   if l = 0 then piCoord R ι s t k else yCoord R ι s t c (k + l)
 
-/-- The coordinates of `ε_J` for nonempty `J`: the basis vector `ε_J` for `J ≠ ι`, and the multiple
-`(-1)^(s+1) a π^s` for `J = ι`. -/
+/-- The coordinates of $`\varepsilon_J` for nonempty {lean}`J`: the basis vector $`\varepsilon_J`
+for $`J \ne \iota`, and the multiple $`(-1)^{s+1} a \pi^s` for $`J = \iota`. -/
 private def epsCoord (J : Finset ι) :
     Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ} →₀ R := by
   classical exact
@@ -200,7 +209,8 @@ private lemma coordOf_epsExp {J : Finset ι} (hJ : J.Nonempty) :
   ext j
   simp [epsExp_some_some]
 
-/-- Monomials containing `y` whose total degree in `π` and `y` exceeds `t` have coordinates zero. -/
+/-- Monomials containing {name}`y` whose total degree in $`\pi` and {name}`y` exceeds {lean}`t` have
+coordinates zero. -/
 private lemma coordOf_eq_zero_of_ne_zero_of_lt {m : Option (Option ι) →₀ ℕ}
     (hl : m (some none) ≠ 0) (h : t < m none + m (some none)) : coordOf R s t a c m = 0 := by
   by_cases hp : ∀ i, m (some (some i)) = 0
@@ -209,8 +219,8 @@ private lemma coordOf_eq_zero_of_ne_zero_of_lt {m : Option (Option ι) →₀ �
     obtain ⟨i, hi⟩ := hp
     exact coordOf_of_ne_zero R a c hi (Or.inr hl)
 
-/-- When `t ≤ s`, monomials whose total degree in `π` and `y` exceeds `s` have coordinates
-zero. -/
+/-- When $`t \le s`, monomials whose total degree in $`\pi` and {name}`y` exceeds {lean}`s` have
+coordinates zero. -/
 private lemma coordOf_eq_zero_of_lt (hts : t ≤ s) {m : Option (Option ι) →₀ ℕ}
     (h : s < m none + m (some none)) : coordOf R s t a c m = 0 := by
   by_cases hl : m (some none) = 0
@@ -221,7 +231,7 @@ private lemma coordOf_eq_zero_of_lt (hts : t ≤ s) {m : Option (Option ι) →�
       exact coordOf_of_ne_zero R a c hi (Or.inl (by omega))
   · exact coordOf_eq_zero_of_ne_zero_of_lt R a c hl (by omega)
 
-/-- When `1 ≤ t ≤ s`, a nonconstant monomial times `π^s` has coordinates zero. -/
+/-- When $`1 \le t \le s`, a nonconstant monomial times $`\pi^s` has coordinates zero. -/
 private lemma coordOf_add_single_none_eq_zero (hs : s ≠ 0) (hts : t ≤ s)
     {m : Option (Option ι) →₀ ℕ} (hm : m ≠ 0) :
     coordOf R s t a c (m + Finsupp.single none s) = 0 := by
@@ -231,7 +241,7 @@ private lemma coordOf_add_single_none_eq_zero (hs : s ≠ 0) (hts : t ≤ s)
   · exact coordOf_eq_zero_of_lt R a c hts (by simp; omega)
   · exact coordOf_of_ne_zero R a c (i := i) (by simpa using ho') (Or.inl (by simp; omega))
 
-/-- A nonconstant monomial times `y^t`, with `t ≠ 0`, has coordinates zero. -/
+/-- A nonconstant monomial times $`y^t`, with $`t \ne 0`, has coordinates zero. -/
 private lemma coordOf_add_single_some_none_eq_zero (ht : t ≠ 0)
     {m : Option (Option ι) →₀ ℕ} (hm : m ≠ 0) :
     coordOf R s t a c (m + Finsupp.single (some none) t) = 0 := by
@@ -264,7 +274,7 @@ private lemma coordOf_y_mul_sub (m : Option (Option ι) →₀ ℕ) :
     rw [coordOf_of_ne_zero R a c (i := i) (by simpa using hi) (Or.inr (by simp)),
       coordOf_of_ne_zero R a c (i := i) (by simpa using hi) (Or.inr (by simp))]
 
-/-- The relation `y^t = c π^s`, multiplied by a monomial, holds on coordinates. -/
+/-- The relation $`y^t = c \pi^s`, multiplied by a monomial, holds on coordinates. -/
 private lemma coordOf_y_pow_relation (ht : t ≠ 0) (hts : t ≤ s) (m : Option (Option ι) →₀ ℕ) :
     coordOf R s t a c (m + Finsupp.single (some none) t) =
       c • coordOf R s t a c (m + Finsupp.single none s) := by
@@ -278,8 +288,8 @@ private lemma coordOf_y_pow_relation (ht : t ≠ 0) (hts : t ≤ s) (m : Option 
   · rw [coordOf_add_single_some_none_eq_zero R a c ht hm,
       coordOf_add_single_none_eq_zero R a c (by omega) hts hm, smul_zero]
 
-/-- The top relation `∏_i ε_i = (-1)^(s+1) a π^s`, multiplied by a monomial, holds on
-coordinates. -/
+/-- The top relation $`\prod_i \varepsilon_i = (-1)^{s+1} a \pi^s`, multiplied by a monomial, holds
+on coordinates. -/
 private lemma coordOf_top_relation [Nonempty ι] (hs : s ≠ 0) (hts : t ≤ s)
     (m : Option (Option ι) →₀ ℕ) :
     coordOf R s t a c (m + epsExp Finset.univ) =
@@ -361,8 +371,8 @@ private lemma coordMap_eq_zero_of_mem [Nonempty ι] (ht : t ≠ 0) (hts : t ≤ 
 /-! Every monomial reduces to the combination of basis vectors given by its coordinates. -/
 
 variable (ι s t) in
-/-- The proposed basis vectors: `π^j` for `j : Fin (s + 1)`, `y^(j+1)` for `j : Fin (t - 1)`, and
-`ε_J` for `∅ ≠ J ≠ ι`. -/
+/-- The proposed basis vectors: $`\pi^j` for $`j` in {lean}`Fin (s + 1)`, $`y^{j+1}` for $`j` in
+{lean}`Fin (t - 1)`, and $`\varepsilon_J` for $`\emptyset \ne J \ne \iota`. -/
 private def basisFun : Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ} →
     CaseThreeAlgebra R ι s t a c
   | .inl j => pi R ι s t a c ^ (j : ℕ)
@@ -414,7 +424,8 @@ private lemma mk_monomial_epsExp (J : Finset ι) :
     mk R ι s t a c (monomial (epsExp J) 1) = ∏ i ∈ J, eps R ι s t a c i := by
   simp [monomial_epsExp]
 
-/-- A monomial containing some `ε_i` together with `π` or `y` is killed by the relations. -/
+/-- A monomial containing some $`\varepsilon_i` together with $`\pi` or {name}`y` is killed by the
+relations. -/
 private lemma mk_monomial_eq_zero_of_ne_zero {m : Option (Option ι) →₀ ℕ} {i : ι}
     (hi : m (some (some i)) ≠ 0) (h : m none ≠ 0 ∨ m (some none) ≠ 0) :
     mk R ι s t a c (monomial m 1) = 0 := by
@@ -535,9 +546,10 @@ private lemma span_basisFun : ⊤ ≤ Submodule.span R (Set.range (basisFun R ι
 variable [Nonempty ι] [NeZero t]
 
 variable (ι s t) in
-/-- The normal-form basis of the Case 3 Artin algebra when `1 ≤ t ≤ s`: `π^j` for
-`j : Fin (s + 1)` (that is, `1, π, …, π^s`), `y^(j+1)` for `j : Fin (t - 1)` (that is,
-`y, …, y^(t-1)`), and `ε_J = ∏_{i ∈ J} ε_i` for every subset `J` with `∅ ≠ J ≠ ι`. -/
+/-- The normal-form basis of the Case 3 Artin algebra when $`1 \le t \le s`: $`\pi^j` for $`j` in
+{lean}`Fin (s + 1)` (that is, $`1, \pi, \ldots, \pi^s`), $`y^{j+1}` for $`j` in {lean}`Fin (t - 1)`
+(that is, $`y, \ldots, y^{t-1}`), and $`\varepsilon_J = \prod_{i \in J} \varepsilon_i` for every
+subset $`J` with $`\emptyset \ne J \ne \iota`. -/
 def basis (hts : t ≤ s) :
     Module.Basis (Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ}) R
       (CaseThreeAlgebra R ι s t a c) :=
@@ -559,18 +571,18 @@ lemma basis_inr_inr (hts : t ≤ s) (J : {J : Finset ι // J.Nonempty ∧ J ≠ 
   simp [basis, basisFun]
 
 variable (ι s t) in
-/-- When `1 ≤ t ≤ s`, the Case 3 Artin algebra is a free module. -/
+/-- When $`1 \le t \le s`, the Case 3 Artin algebra is a free module. -/
 theorem free_of_le (hts : t ≤ s) : Module.Free R (CaseThreeAlgebra R ι s t a c) :=
   .of_basis (basis R ι s t a c hts)
 
 variable (ι s t) in
-/-- When `1 ≤ t ≤ s`, the Case 3 Artin algebra is a finite module. -/
+/-- When $`1 \le t \le s`, the Case 3 Artin algebra is a finite module. -/
 theorem finite_of_le (hts : t ≤ s) : Module.Finite R (CaseThreeAlgebra R ι s t a c) :=
   .of_basis (basis R ι s t a c hts)
 
 variable (ι s t) in
-/-- Over a nontrivial ring and when `1 ≤ t ≤ s`, the Case 3 Artin algebra is free of rank
-`2^r + s + t − 2`, where `r` is the number of the `ε_i`. -/
+/-- Over a nontrivial ring and when $`1 \le t \le s`, the Case 3 Artin algebra is free of rank
+$`2^r + s + t - 2`, where $`r` is the number of the $`\varepsilon_i`. -/
 theorem finrank_eq [Nontrivial R] (hts : t ≤ s) :
     Module.finrank R (CaseThreeAlgebra R ι s t a c) = 2 ^ Fintype.card ι + s + t - 2 := by
   classical
@@ -600,9 +612,10 @@ private lemma basis_repr_mk (hts : t ≤ s) (p : MvPolynomial (Option (Option ι
 /-! ### The leading line -/
 
 omit [Nonempty ι] [NeZero t] in
-/-- A nonzero coordinate of a monomial `m` along `k` comes from the coordinates of `π^n`, where
-either `n = s` (a multiple of `π^s`) or `m` is `π^n` itself; from the basis vector `y^(j+1)` when
-`m` has total degree `j + 1` in `π` and `y`; or from a basis vector `ε_J`. -/
+/-- A nonzero coordinate of a monomial {lean}`m` along {lean}`k` comes from the coordinates of
+$`\pi^n`, where either $`n = s` (a multiple of $`\pi^s`) or {lean}`m` is $`\pi^n` itself; from the
+basis vector $`y^{j+1}` when {lean}`m` has total degree $`j + 1` in $`\pi` and {name}`y`; or from a
+basis vector $`\varepsilon_J`. -/
 private lemma coordOf_ne_zero {m : Option (Option ι) →₀ ℕ}
     {k : Fin (s + 1) ⊕ Fin (t - 1) ⊕ {J : Finset ι // J.Nonempty ∧ J ≠ Finset.univ}}
     (h : coordOf R s t a c m k ≠ 0) :
@@ -633,8 +646,8 @@ private lemma coordOf_ne_zero {m : Option (Option ι) →₀ ℕ}
     · exact absurd rfl h
 
 omit [Nonempty ι] [NeZero t] in
-/-- Only the monomial `π^j` has a nonzero coordinate along the basis vector `π^j`, unless
-`j = s`. -/
+/-- Only the monomial $`\pi^j` has a nonzero coordinate along the basis vector $`\pi^j`, unless
+$`j = s`. -/
 private lemma coordOf_inl_ne_zero {m : Option (Option ι) →₀ ℕ} {j : Fin (s + 1)}
     (h : coordOf R s t a c m (.inl j) ≠ 0) : m = Finsupp.single none (j : ℕ) ∨ (j : ℕ) = s := by
   obtain ⟨n, hn, hm⟩ | ⟨_, hk, _⟩ | ⟨_, hk⟩ := coordOf_ne_zero R a c h
@@ -643,7 +656,7 @@ private lemma coordOf_inl_ne_zero {m : Option (Option ι) →₀ ℕ} {j : Fin (
   · cases hk
   · cases hk
 
-/-- For `n < s`, the coordinate of `y^n` along the basis vector `π^n` is `0`. -/
+/-- For $`n < s`, the coordinate of $`y^n` along the basis vector $`\pi^n` is $`0`. -/
 private lemma basis_repr_y_pow_inl (hts : t ≤ s) {n : ℕ} (hn : n ≠ 0) (hns : n < s) :
     (basis R ι s t a c hts).repr (y R ι s t a c ^ n) (.inl ⟨n, by omega⟩) = 0 := by
   rw [← mk_X_some_none, ← map_pow, X_pow_eq_monomial, basis_repr_mk, coordMap_monomial, one_smul]
@@ -655,7 +668,7 @@ private lemma basis_repr_y_pow_inl (hts : t ≤ s) {n : ℕ} (hn : n ≠ 0) (hns
     exact hn this.symm
   · exact hns.ne h'
 
-/-- For `n < s`, the coordinate of `(π − y)^n` along the basis vector `π^n` is `1`. -/
+/-- For $`n < s`, the coordinate of $`(\pi - y)^n` along the basis vector $`\pi^n` is $`1`. -/
 private lemma basis_repr_sub_pow_inl (hts : t ≤ s) {n : ℕ} (hn : n < s) :
     (basis R ι s t a c hts).repr ((pi R ι s t a c - y R ι s t a c) ^ n)
       (.inl ⟨n, by omega⟩) = 1 := by
@@ -667,8 +680,8 @@ private lemma basis_repr_sub_pow_inl (hts : t ≤ s) {n : ℕ} (hn : n < s) :
     rw [sub_pow_eq R ι s t a c hpos.ne', map_sub, sub_apply, hπ, Module.Basis.repr_self,
       Finsupp.single_eq_same, basis_repr_y_pow_inl R a c hts hpos.ne' hn, sub_zero]
 
-/-- The leading line: with `z = π − y` and `𝔪` the augmentation ideal, when `1 ≤ t ≤ s` the power
-`z^n` does not lie in `𝔪^(n+1)` for `n < s`. -/
+/-- The leading line: with $`z = \pi - y` and $`\mathfrak{m}` the augmentation ideal, when
+$`1 \le t \le s` the power $`z^n` does not lie in $`\mathfrak{m}^{n+1}` for $`n < s`. -/
 theorem sub_pow_notMem_pow_succ [Nontrivial R] [NeZero s] (hts : t ≤ s) {n : ℕ} (hn : n < s) :
     (pi R ι s t a c - y R ι s t a c) ^ n ∉
       RingHom.ker (augmentation R ι s t a c : CaseThreeAlgebra R ι s t a c →+* R) ^ (n + 1) := by
@@ -695,9 +708,9 @@ theorem sub_pow_notMem_pow_succ [Nontrivial R] [NeZero s] (hts : t ≤ s) {n : �
   rw [← hpx, basis_repr_mk, h0] at h1
   exact zero_ne_one h1
 
-/-- If `1 ≤ t ≤ s` and `r < s`, then `z^r = (π − y)^r` has nonzero class in `𝔪^r / 𝔪^(r+1)`: it
-does not lie in `𝔪^(r+1)`, where `𝔪` is the augmentation ideal and `r` is the number of the
-`ε_i`. -/
+/-- If $`1 \le t \le s` and $`r < s`, then $`z^r = (\pi - y)^r` has nonzero class in
+$`\mathfrak{m}^r / \mathfrak{m}^{r+1}`: it does not lie in $`\mathfrak{m}^{r+1}`, where
+$`\mathfrak{m}` is the augmentation ideal and $`r` is the number of the $`\varepsilon_i`. -/
 theorem sub_pow_card_notMem_pow_succ [Nontrivial R] [NeZero s] (hts : t ≤ s)
     (h : Fintype.card ι < s) :
     (pi R ι s t a c - y R ι s t a c) ^ Fintype.card ι ∉
@@ -705,11 +718,11 @@ theorem sub_pow_card_notMem_pow_succ [Nontrivial R] [NeZero s] (hts : t ≤ s)
         (Fintype.card ι + 1) :=
   sub_pow_notMem_pow_succ R a c hts h
 
-/-! ### The `y`-adic filtration -/
+/-! ### The {name}`y`-adic filtration -/
 
 omit [Nonempty ι] [NeZero t] in
-/-- Only monomials of total degree `j + 1` in `π` and `y` have a nonzero coordinate along the
-basis vector `y^(j+1)`. -/
+/-- Only monomials of total degree $`j + 1` in $`\pi` and {name}`y` have a nonzero coordinate along
+the basis vector $`y^{j+1}`. -/
 private lemma coordOf_inr_inl_ne_zero {m : Option (Option ι) →₀ ℕ} {j : Fin (t - 1)}
     (h : coordOf R s t a c m (.inr (.inl j)) ≠ 0) : m none + m (some none) = (j : ℕ) + 1 := by
   obtain ⟨n, hn, -⟩ | ⟨_, hk, hm⟩ | ⟨_, hk⟩ := coordOf_ne_zero R a c h
@@ -718,7 +731,8 @@ private lemma coordOf_inr_inl_ne_zero {m : Option (Option ι) →₀ ℕ} {j : F
     exact hm
   · cases hk
 
-/-- Multiples of `y^n` have zero coordinate along the basis vectors `y^(j+1)` with `j + 1 < n`. -/
+/-- Multiples of $`y^n` have zero coordinate along the basis vectors $`y^{j+1}` with $`j + 1 < n`.
+-/
 private lemma basis_repr_mul_y_pow_inr_inl (hts : t ≤ s) (x : CaseThreeAlgebra R ι s t a c)
     {n : ℕ} {j : Fin (t - 1)} (hj : (j : ℕ) + 1 < n) :
     (basis R ι s t a c hts).repr (x * y R ι s t a c ^ n) (.inr (.inl j)) = 0 := by
@@ -734,7 +748,7 @@ private lemma basis_repr_mul_y_pow_inr_inl (hts : t ≤ s) (x : CaseThreeAlgebra
       not_false_eq_true, Finsupp.single_eq_of_ne, add_zero] at this
     omega
 
-/-- For `1 ≤ n < t`, no nonzero multiple of `y^n` lies in `y^(n+1) W₃`. -/
+/-- For $`1 \le n < t`, no nonzero multiple of $`y^n` lies in $`y^{n+1} W_3`. -/
 lemma smul_y_pow_mem_span_iff (hts : t ≤ s) {n : ℕ} (hn : n ≠ 0) (hnt : n < t) (r : R) :
     r • y R ι s t a c ^ n ∈ Ideal.span {y R ι s t a c ^ (n + 1)} ↔ r = 0 := by
   refine ⟨fun h => ?_, fun h => by rw [h, zero_smul]; exact zero_mem _⟩
@@ -747,7 +761,7 @@ lemma smul_y_pow_mem_span_iff (hts : t ≤ s) {n : ℕ} (hn : n ≠ 0) (hnt : n 
     mul_one] at h'
   exact h'.symm
 
-/-- The last step of the `y`-adic filtration: `r y^t = 0` if and only if `r c = 0`. -/
+/-- The last step of the {name}`y`-adic filtration: $`r y^t = 0` if and only if $`r c = 0`. -/
 lemma smul_y_pow_eq_zero_iff (hts : t ≤ s) (r : R) :
     r • y R ι s t a c ^ t = 0 ↔ r * c = 0 := by
   have hπ : pi R ι s t a c ^ s = basis R ι s t a c hts (.inl ⟨s, by omega⟩) := by simp
@@ -756,8 +770,8 @@ lemma smul_y_pow_eq_zero_iff (hts : t ≤ s) (r : R) :
   have h' := congrArg (fun v => (basis R ι s t a c hts).repr v (.inl ⟨s, by omega⟩)) h
   simpa [-basis_inl] using h'
 
-/-- Over a field and for `1 ≤ n ≤ t ≤ s`, the power `y^n` is nonzero, provided `d ≠ 0` when
-`n = t`: for `n < t` it is a basis vector, and `y^t = d π^s`. -/
+/-- Over a field and for $`1 \le n \le t \le s`, the power $`y^n` is nonzero, provided $`d \ne 0`
+when $`n = t`: for $`n < t` it is a basis vector, and $`y^t = d \pi^s`. -/
 private lemma y_pow_ne_zero_of_le {K : Type*} [Field K] (b d : K) (hts : t ≤ s)
     {n : ℕ} (hn : n ≠ 0) (hnt : n ≤ t) (hd : n = t → d ≠ 0) : y K ι s t b d ^ n ≠ 0 := by
   intro h0
@@ -768,9 +782,10 @@ private lemma y_pow_ne_zero_of_le {K : Type*} [Field K] (b d : K) (hts : t ≤ s
     rw [one_mul] at h
     exact hd rfl h
 
-/-- Over a field `K` and for `1 ≤ n ≤ t ≤ s`, the graded piece `y^n W₃ / y^(n+1) W₃` of the
-`y`-adic filtration is one-dimensional over `K` (it is spanned by `y^n`), provided `d ≠ 0` when
-`n = t`: the `K`-dimension of `y^n W₃` exceeds that of `y^(n+1) W₃` by one. -/
+/-- Over a field {lean}`K` and for $`1 \le n \le t \le s`, the graded piece $`y^n W_3 / y^{n+1} W_3`
+of the {name}`y`-adic filtration is one-dimensional over {lean}`K` (it is spanned by $`y^n`),
+provided $`d \ne 0` when $`n = t`: the {lean}`K`-dimension of $`y^n W_3` exceeds that of
+$`y^{n+1} W_3` by one. -/
 theorem finrank_span_y_pow_eq_finrank_span_y_pow_succ_add_one {K : Type*} [Field K]
     (b d : K) (hts : t ≤ s) {n : ℕ} (hn : n ≠ 0) (hnt : n ≤ t) (hd : n = t → d ≠ 0) :
     Module.finrank K ((Ideal.span {y K ι s t b d ^ n}).restrictScalars K) =

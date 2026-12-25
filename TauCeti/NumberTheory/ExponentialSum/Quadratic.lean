@@ -9,39 +9,43 @@ public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import Mathlib.Tactic.Ring
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic exponential sums
 
-For an additive character `ψ` of a finite semiring `F` with values in a semiring `R`, the quadratic
-exponential sum is `S(a) = ∑_x ψ(a x²)` (`TauCeti.quadraticExpSum`).
+For an additive character $`\psi` of a finite semiring $`F` with values in a semiring $`R`, the
+quadratic exponential sum is $`S(a) = \sum_x \psi(a x^2)` ({forward}`TauCeti.quadraticExpSum`).
 
-For a primitive character `ψ` of a finite commutative ring `F` with `q` elements and with values in
-a domain, the product `S(1) S(-1)` is `q ∑_{2c = 0} ψ(c²)`: in `∑_{k, l} ψ(k² - l²)` substitute
-`k = l + c`. The sum over `l` of `ψ(c² + 2cl)` vanishes unless `2c = 0`. For `F = ZMod m` the
-product is `m` for odd `m`, `0` for `m ≡ 2 (mod 4)`, and `2m` for `4 ∣ m`.
+For a primitive character $`\psi` of a finite commutative ring $`F` with $`q` elements and with
+values in a domain, the product $`S(1) S(-1)` is $`q \sum_{2c = 0} \psi(c^2)`: in
+$`\sum_{k, l} \psi(k^2 - l^2)` substitute $`k = l + c`. The sum over $`l` of $`\psi(c^2 + 2cl)`
+vanishes unless $`2c = 0`. For {forward_lean}`F = ZMod m` the product is $`m` for odd $`m`, $`0` for
+$`m \equiv 2 (\operatorname{mod}(4))`, and $`2m` for $`4 \mid m`.
 
 ## Main results
 
-* `TauCeti.quadraticExpSum`: the sum `S(a) = ∑_x ψ(a x²)`, with the defining formula
-  `TauCeti.quadraticExpSum_def`.
-* `TauCeti.quadraticExpSum_one`: `S(1) = ∑_x ψ(x²)`.
-* `TauCeti.quadraticExpSum_neg_one`: `S(-1) = ∑_x ψ(-x²)`.
-* `TauCeti.quadraticExpSum_zero`: `S(0) = q`, with `q` the number of elements of `F`.
-* `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one`: for a primitive character of a
-  finite commutative ring `F`, `S(1) S(-1)` is `q` times the sum of `ψ(c²)` over the elements `c`
-  with `2c = 0`.
-* `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_isUnit_two`: if `2` is a unit of `F`,
-  then `S(1) S(-1) = q`.
-* `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_odd`,
-  `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul`,
-  `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul_odd`,
-  `AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_four_dvd`: the values of this product for
-  `F = ZMod m`.
+* {forward}`TauCeti.quadraticExpSum`: the sum $`S(a) = \sum_x \psi(a x^2)`, with the defining
+  formula {forward}`TauCeti.quadraticExpSum_def`.
+* {forward}`TauCeti.quadraticExpSum_one`: $`S(1) = \sum_x \psi(x^2)`.
+* {forward}`TauCeti.quadraticExpSum_neg_one`: $`S(-1) = \sum_x \psi(-x^2)`.
+* {forward}`TauCeti.quadraticExpSum_zero`: $`S(0) = q`, with $`q` the number of elements of $`F`.
+* {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one`: for a primitive character of a
+  finite commutative ring $`F`, $`S(1) S(-1)` is $`q` times the sum of $`\psi(c^2)` over the
+  elements $`c` with $`2c = 0`.
+* {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_isUnit_two`: if $`2` is a unit of
+  $`F`, then $`S(1) S(-1) = q`.
+* {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_odd`,
+  {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul`,
+  {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul_odd`,
+  {forward}`AddChar.IsPrimitive.quadraticExpSum_one_mul_neg_one_of_four_dvd`: the values of this
+  product for {forward_lean}`F = ZMod m`.
 
 For a finite field of odd characteristic, the module
-`TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum` compares `S(a)` with the Gauss sum
-of the quadratic character.
+{module -checked}`TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum` compares $`S(a)` with
+the Gauss sum of the quadratic character.
 -/
 
 public section
@@ -52,26 +56,26 @@ namespace TauCeti
 
 variable {F R : Type*} [Semiring F] [Fintype F] [Semiring R]
 
-/-- The quadratic exponential sum `S(a) = ∑_x ψ(a x²)` of an additive character `ψ` of a finite
-semiring `F`. -/
+/-- The quadratic exponential sum $`S(a) = \sum_x \psi(a x^2)` of an additive character {lean}`ψ` of
+a finite semiring {lean}`F`. -/
 def quadraticExpSum (ψ : AddChar F R) (a : F) : R :=
   ∑ x, ψ (a * x ^ 2)
 
-/-- The defining formula of `TauCeti.quadraticExpSum`. -/
+/-- The defining formula of {name}`TauCeti.quadraticExpSum`. -/
 theorem quadraticExpSum_def (ψ : AddChar F R) (a : F) :
     quadraticExpSum ψ a = ∑ x, ψ (a * x ^ 2) :=
   (rfl)
 
-/-- `S(1) = ∑_x ψ(x²)`. -/
+/-- $`S(1) = \sum_x \psi(x^2)`. -/
 theorem quadraticExpSum_one (ψ : AddChar F R) : quadraticExpSum ψ 1 = ∑ x, ψ (x ^ 2) := by
   simp only [quadraticExpSum_def, one_mul]
 
-/-- `S(-1) = ∑_x ψ(-x²)`. -/
+/-- $`S(-1) = \sum_x \psi(-x^2)`. -/
 theorem quadraticExpSum_neg_one {F : Type*} [Ring F] [Fintype F] (ψ : AddChar F R) :
     quadraticExpSum ψ (-1) = ∑ x, ψ (-x ^ 2) := by
   simp only [quadraticExpSum_def, neg_one_mul]
 
-/-- `S(0) = q`, the number of elements of `F`. -/
+/-- $`S(0) = q`, the number of elements of {lean}`F`. -/
 @[simp]
 theorem quadraticExpSum_zero (ψ : AddChar F R) : quadraticExpSum ψ 0 = Fintype.card F := by
   simp [quadraticExpSum_def]
@@ -88,9 +92,9 @@ section CommRing
 
 variable {F : Type*} [CommRing F] [Fintype F] {ψ : AddChar F S}
 
-/-- For a primitive character `ψ` of a finite commutative ring `F`, the product `S(1) S(-1)` of
-quadratic exponential sums is the number of elements of `F` times the sum of `ψ(c²)` over the
-elements `c` with `2c = 0`. -/
+/-- For a primitive character {lean}`ψ` of a finite commutative ring {lean}`F`, the product
+$`S(1) S(-1)` of quadratic exponential sums is the number of elements of {lean}`F` times the sum of
+$`\psi(c^2)` over the elements $`c` with $`2c = 0`. -/
 theorem IsPrimitive.quadraticExpSum_one_mul_neg_one [DecidableEq F] (hψ : ψ.IsPrimitive) :
     quadraticExpSum ψ 1 * quadraticExpSum ψ (-1) =
       Fintype.card F * ∑ c : F, if 2 * c = 0 then ψ (c ^ 2) else 0 := by
@@ -115,8 +119,8 @@ theorem IsPrimitive.quadraticExpSum_one_mul_neg_one [DecidableEq F] (hψ : ψ.Is
         rw [AddChar.sum_mulShift (2 * c) hψ]
         split_ifs <;> simp [mul_comm]
 
-/-- For a primitive character `ψ` of a finite commutative ring `F` in which `2` is a unit, the
-product `S(1) S(-1)` is the number of elements of `F`. -/
+/-- For a primitive character {lean}`ψ` of a finite commutative ring {lean}`F` in which $`2` is a
+unit, the product $`S(1) S(-1)` is the number of elements of {lean}`F`. -/
 theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_isUnit_two (hψ : ψ.IsPrimitive)
     (h2 : IsUnit (2 : F)) :
     quadraticExpSum ψ 1 * quadraticExpSum ψ (-1) = Fintype.card F := by
@@ -129,14 +133,14 @@ end CommRing
 
 variable {m : ℕ} [NeZero m] {ψ : AddChar (ZMod m) S}
 
-/-- For odd `m`, the product `S(1) S(-1)` is `m`. -/
+/-- For odd {lean}`m`, the product $`S(1) S(-1)` is {lean}`m`. -/
 theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_odd (hψ : ψ.IsPrimitive) (hm : Odd m) :
     quadraticExpSum ψ 1 * quadraticExpSum ψ (-1) = m := by
   have hunit : IsUnit (2 : ZMod m) := by
     simpa using (ZMod.isUnit_iff_coprime 2 m).2 (Nat.coprime_two_left.2 hm)
   rw [hψ.quadraticExpSum_one_mul_neg_one_of_isUnit_two hunit, ZMod.card]
 
-/-- For `m = 2n`, the product `S(1) S(-1)` is `m (1 + ψ(n²))`. -/
+/-- For $`m = 2n`, the product $`S(1) S(-1)` is $`m (1 + \psi(n^2))`. -/
 theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul (hψ : ψ.IsPrimitive) {n : ℕ}
     (hn : m = 2 * n) :
     quadraticExpSum ψ 1 * quadraticExpSum ψ (-1) = m * (1 + ψ ((n : ZMod m) ^ 2)) := by
@@ -150,7 +154,7 @@ theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul (hψ : ψ.IsPr
   rw [hψ.quadraticExpSum_one_mul_neg_one, ZMod.card, ← sum_filter, hfilter, sum_pair hne]
   simp
 
-/-- For `m = 2n` with `n` odd, the product `S(1) S(-1)` is zero. -/
+/-- For $`m = 2n` with {lean}`n` odd, the product $`S(1) S(-1)` is zero. -/
 theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul_odd (hψ : ψ.IsPrimitive) {n : ℕ}
     (hn : m = 2 * n) (hodd : Odd n) :
     quadraticExpSum ψ 1 * quadraticExpSum ψ (-1) = 0 := by
@@ -169,7 +173,7 @@ theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_eq_two_mul_odd (hψ : ψ.
   rw [hψ.quadraticExpSum_one_mul_neg_one_of_eq_two_mul hn, hsq,
     (mul_self_eq_one_iff.1 hmul).resolve_left hψ1, add_neg_cancel, mul_zero]
 
-/-- If `4` divides `m`, the product `S(1) S(-1)` is `2m`. -/
+/-- If $`4` divides {lean}`m`, the product $`S(1) S(-1)` is $`2m`. -/
 theorem IsPrimitive.quadraticExpSum_one_mul_neg_one_of_four_dvd (hψ : ψ.IsPrimitive) (hm : 4 ∣ m) :
     quadraticExpSum ψ 1 * quadraticExpSum ψ (-1) = m * 2 := by
   obtain ⟨r, hr⟩ := hm

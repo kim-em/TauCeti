@@ -12,56 +12,65 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.NumberTheory.Bernoulli.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# MacLeod's identities and Balazard's identity for `m(x)`
+# MacLeod's identities and Balazard's identity for $`m(x)`
 
-MacLeod's functions `φₖ(x) = (Bₖ(x) - Bₖ({x})) / x^{k-1}`, built from the Bernoulli functions
-`Bₖ = bernoulliFun k`, are the smooth sums `φₖ(x) = ∑_{n ≤ x} k (1 - n / x)^{k-1}` for `x ≥ 0`
-(telescoping `Bₖ(y + 1) - Bₖ(y) = k y^{k-1}`). Möbius inversion over the hyperbola `nm ≤ x` turns
-this into **MacLeod's identity**: for every natural `k` and real `x ≥ 1`,
+MacLeod's functions $`\varphi_k(x) = (B_k(x) - B_k(\{x\})) / x^{k-1}`, built from the Bernoulli
+functions {forward_lean}`Bₖ = bernoulliFun k`, are the smooth sums
+$`\varphi_k(x) = \sum_{n \le x} k (1 - n / x)^{k-1}` for $`x \ge 0` (telescoping
+$`B_k(y + 1) - B_k(y) = k y^{k-1}`). Möbius inversion over the hyperbola $`nm \le x` turns this into
+*MacLeod's identity*: for every natural $`k` and real $`x \ge 1`,
 
-  `∑_{n ≤ x} μ(n) φₖ(x / n) = k (1 - 1/x)^{k-1}`.
+  $`\sum_{n \le x} \mu(n) \varphi_k(x / n) = k (1 - 1/x)^{k-1}`.
 
-At `k = 1`, where `φ₁(x) = ⌊x⌋`, this is Meissel's identity. The identities at `k = 3, 4` are the
-input of Balazard's identity for the logarithmic sum `m(x) = ∑_{n ≤ x} μ(n) / n`. The combination
-`(4/3) φ₃(t) - (1/3) φ₄(t)` approximates `t - 1`; its defect is Balazard's function
+At $`k = 1`, where $`\varphi_1(x) = \lfloor x\rfloor`, this is Meissel's identity. The identities at
+$`k = 3, 4` are the input of Balazard's identity for the logarithmic sum
+$`m(x) = \sum_{n \le x} \mu(n) / n`. The combination $`(4/3) \varphi_3(t) - (1/3) \varphi_4(t)`
+approximates $`t - 1`; its defect is Balazard's function
 
-  `ε₁(t) = 1/3 - 1/(3t) + (4/3) B₃({t}) / t² - (1/3) (B₄({t}) - B₄) / t³`,
+  $`\varepsilon_1(t) = 1/3 - 1/(3t) + (4/3) B_3(\{t\}) / t^2 - (1/3) (B_4(\{t\}) - B_4) / t^3`,
 
-which vanishes at `t = 1` and is continuously differentiable on `(0, ∞)` with derivative
-`ε₁'(t) = (((2{t} - 1) t + {t} - {t}²) / t²)² ∈ [0, 1/t²]` (Balazard's Proposition 6; at the
-integers both one-sided derivatives are `1/t²`). Summing `ε₁(x / n)` against `μ(n)`, and writing
-`ε₁(x / n) = ∫_1^{x/n} ε₁'` so that the sum becomes an integral against the Mertens function,
-gives **Balazard's identity**: for every real `x ≥ 1`,
+which vanishes at $`t = 1` and is continuously differentiable on $`(0, \infty)` with derivative
+$`\varepsilon_1'(t) = (((2\{t\} - 1) t + \{t\} - \{t\}^2) / t^2)^2 \in [0, 1/t^2]` (Balazard's
+Proposition 6; at the integers both one-sided derivatives are $`1/t^2`). Summing
+$`\varepsilon_1(x / n)` against $`\mu(n)`, and writing
+$`\varepsilon_1(x / n) = \int_1^{x/n} \varepsilon_1'` so that the sum becomes an integral against
+the Mertens function, gives *Balazard's identity*: for every real $`x \ge 1`,
 
-  `m(x) = M(x)/x + 4 (1 - 1/x)² / x - 4 (1 - 1/x)³ / (3x) + (1/x) ∫_1^x M(x / t) ε₁'(t) dt`.
+  $`m(x) = M(x)/x + 4 (1 - 1/x)^2 / x - 4 (1 - 1/x)^3 / (3x) + (1/x) \int_1^x M(x / t) \varepsilon_1'(t) dt`.
 
-Because `0 ≤ ε₁'(t) ≤ 1/t²`, this carries explicit bounds for `M` over to `m`.
+Because $`0 \le \varepsilon_1'(t) \le 1/t^2`, this carries explicit bounds for $`M` over to $`m`.
 
 ## Main declarations
 
-* `TauCeti.macLeodFun`: MacLeod's function `φₖ`, with `TauCeti.macLeodFun_eq_sum`,
-  `TauCeti.macLeodFun_one` (`φ₁(x) = ⌊x⌋`) and `TauCeti.macLeodFun_two`.
-* `TauCeti.sum_moebius_mul_macLeodFun_div`: MacLeod's identity.
-* `TauCeti.balazardEpsilon`: Balazard's function `ε₁`, with
-  `TauCeti.balazardEpsilon_eq_sub_macLeodFun`: `ε₁(t) = t - 1 - ((4/3) φ₃(t) - (1/3) φ₄(t))`.
-* `TauCeti.sum_moebius_mul_balazardEpsilon_div`:
-  `∑_{n ≤ x} μ(n) ε₁(x / n) = x m(x) - M(x) - 4 (1 - 1/x)² + (4/3) (1 - 1/x)³`.
-* `TauCeti.balazardEpsilonDeriv`, `TauCeti.hasDerivAt_balazardEpsilon`: the derivative `ε₁'`,
-  with `TauCeti.balazardEpsilonDeriv_nonneg` and `TauCeti.balazardEpsilonDeriv_le`.
-* `TauCeti.abs_two_mul_fract_sub_one_mul_add_le`: Balazard's Proposition 2,
-  `|(2{t} - 1) t + {t} - {t}²| ≤ |t|`, which gives `ε₁'(t) ≤ 1/t²`.
-* `TauCeti.moebiusDivSum_eq_add_integral_balazardEpsilonDeriv`: Balazard's identity.
+* {forward}`TauCeti.macLeodFun`: MacLeod's function $`\varphi_k`, with
+  {forward}`TauCeti.macLeodFun_eq_sum`, {forward}`TauCeti.macLeodFun_one`
+  ($`\varphi_1(x) = \lfloor x\rfloor`) and {forward}`TauCeti.macLeodFun_two`.
+* {forward}`TauCeti.sum_moebius_mul_macLeodFun_div`: MacLeod's identity.
+* {forward}`TauCeti.balazardEpsilon`: Balazard's function $`\varepsilon_1`, with
+  {forward}`TauCeti.balazardEpsilon_eq_sub_macLeodFun`:
+  $`\varepsilon_1(t) = t - 1 - ((4/3) \varphi_3(t) - (1/3) \varphi_4(t))`.
+* {forward}`TauCeti.sum_moebius_mul_balazardEpsilon_div`:
+  $`\sum_{n \le x} \mu(n) \varepsilon_1(x / n) = x m(x) - M(x) - 4 (1 - 1/x)^2 + (4/3) (1 - 1/x)^3`.
+* {forward}`TauCeti.balazardEpsilonDeriv`, {forward}`TauCeti.hasDerivAt_balazardEpsilon`: the
+  derivative $`\varepsilon_1'`, with {forward}`TauCeti.balazardEpsilonDeriv_nonneg` and
+  {forward}`TauCeti.balazardEpsilonDeriv_le`.
+* {forward}`TauCeti.abs_two_mul_fract_sub_one_mul_add_le`: Balazard's Proposition 2,
+  $`|(2\{t\} - 1) t + \{t\} - \{t\}^2| \le |t|`, which gives $`\varepsilon_1'(t) \le 1/t^2`.
+* {forward}`TauCeti.moebiusDivSum_eq_add_integral_balazardEpsilonDeriv`: Balazard's identity.
 
 ## References
 
-* R. A. MacLeod, *A new estimate for the sum `M(x) = Σ_{n ≤ x} μ(n)`*, Acta Arith. 13 (1967),
-  49–59.
-* M. Balazard, *Elementary remarks on Möbius' function*, Proc. Steklov Inst. Math. 276 (2012),
+* R. A. MacLeod, _A new estimate for the sum $`M(x) = \Sigma_{n \le x} \mu(n)`_, Acta Arith. 13
+  (1967), 49–59.
+* M. Balazard, _Elementary remarks on Möbius' function_, Proc. Steklov Inst. Math. 276 (2012),
   33–39: Proposition 1 (MacLeod's identity), equation (4) (MacLeod's functions), Proposition 6
-  and the identity for `m(x)` derived from it.
-* O. Ramaré, *Explicit estimates on several summatory functions involving the Moebius function*,
+  and the identity for $`m(x)` derived from it.
+* O. Ramaré, _Explicit estimates on several summatory functions involving the Moebius function_,
   Math. Comp. 84 (2015), 1359–1387, equations (2.1) and (2.3).
 -/
 
@@ -76,16 +85,18 @@ variable {x : ℝ}
 
 /-! ### MacLeod's functions -/
 
-/-- MacLeod's function `φₖ(x) = (Bₖ(x) - Bₖ({x})) / x^{k-1}`, where `Bₖ = bernoulliFun k` is the
-`k`th Bernoulli function and `{x} = Int.fract x`. For `x ≥ 0` it is the smooth sum
-`∑_{n ≤ x} k (1 - n / x)^{k-1}` (`TauCeti.macLeodFun_eq_sum`); in particular `φ₁(x) = ⌊x⌋`. -/
+/-- MacLeod's function $`\varphi_k(x) = (B_k(x) - B_k(\{x\})) / x^{k-1}`, where
+{forward_lean}`Bₖ = bernoulliFun k` is the {lean}`k`th Bernoulli function and $`\{x\}` =
+{lean}`Int.fract x`. For $`x \ge 0` it is the smooth sum $`\sum_{n \le x} k (1 - n / x)^{k-1}`
+({forward}`TauCeti.macLeodFun_eq_sum`); in particular $`\varphi_1(x) = \lfloor x\rfloor`. -/
 noncomputable def macLeodFun (k : ℕ) (x : ℝ) : ℝ :=
   (bernoulliFun k x - bernoulliFun k (Int.fract x)) / x ^ (k - 1)
 
 theorem macLeodFun_def (k : ℕ) (x : ℝ) :
     macLeodFun k x = (bernoulliFun k x - bernoulliFun k (Int.fract x)) / x ^ (k - 1) := (rfl)
 
-/-- For `x ≥ 0`, MacLeod's function is the smooth sum `φₖ(x) = ∑_{n ≤ x} k (1 - n / x)^{k-1}`. -/
+/-- For $`x \ge 0`, MacLeod's function is the smooth sum
+$`\varphi_k(x) = \sum_{n \le x} k (1 - n / x)^{k-1}`. -/
 theorem macLeodFun_eq_sum (k : ℕ) (hx : 0 ≤ x) :
     macLeodFun k x = ∑ n ∈ Icc 1 ⌊x⌋₊, (k : ℝ) * (1 - n / x) ^ (k - 1) := by
   rcases hx.eq_or_lt with rfl | hx
@@ -100,28 +111,29 @@ theorem macLeodFun_eq_sum (k : ℕ) (hx : 0 ≤ x) :
 theorem macLeodFun_zero (x : ℝ) : macLeodFun 0 x = 0 := by
   simp [macLeodFun, bernoulliFun_zero]
 
-/-- MacLeod's function of order one is the floor: `φ₁(x) = ⌊x⌋`. -/
+/-- MacLeod's function of order one is the floor: $`\varphi_1(x) = \lfloor x\rfloor`. -/
 @[simp]
 theorem macLeodFun_one (x : ℝ) : macLeodFun 1 x = ⌊x⌋ := by
   rw [macLeodFun, bernoulliFun_one, bernoulliFun_one, Int.fract]
   ring
 
-/-- MacLeod's function of order two is `φ₂(x) = x - 1 - ({x}² - {x}) / x` for `x ≠ 0`. -/
+/-- MacLeod's function of order two is $`\varphi_2(x) = x - 1 - (\{x\}^2 - \{x\}) / x` for
+$`x \ne 0`. -/
 theorem macLeodFun_two (hx : x ≠ 0) :
     macLeodFun 2 x = x - 1 - (Int.fract x ^ 2 - Int.fract x) / x := by
   rw [macLeodFun, bernoulliFun_two, bernoulliFun_two]
   field_simp
   ring
 
-/-- MacLeod's functions vanish on `[0, 1)`. -/
+/-- MacLeod's functions vanish on $`[0, 1)`. -/
 theorem macLeodFun_of_lt_one (k : ℕ) (hx₀ : 0 ≤ x) (hx₁ : x < 1) : macLeodFun k x = 0 := by
   simp [macLeodFun_eq_sum k hx₀, Nat.floor_eq_zero.mpr hx₁]
 
 /-! ### MacLeod's identity -/
 
-/-- **MacLeod's identity**: for every natural `k` and real `x ≥ 1`,
-`∑_{n ≤ x} μ(n) φₖ(x / n) = k (1 - 1 / x)^{k-1}`. At `k = 1` this is Meissel's identity
-`∑_{n ≤ x} μ(n) ⌊x / n⌋ = 1`. -/
+/-- *MacLeod's identity*: for every natural {lean}`k` and real $`x \ge 1`,
+$`\sum_{n \le x} \mu(n) \varphi_k(x / n) = k (1 - 1 / x)^{k-1}`. At $`k = 1` this is Meissel's
+identity $`\sum_{n \le x} \mu(n) \lfloor x / n\rfloor = 1`. -/
 theorem sum_moebius_mul_macLeodFun_div (k : ℕ) (hx : 1 ≤ x) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * macLeodFun k (x / n) = k * (1 - 1 / x) ^ (k - 1) := by
   have hx₀ : 0 < x := one_pos.trans_le hx
@@ -140,10 +152,12 @@ theorem sum_moebius_mul_macLeodFun_div (k : ℕ) (hx : 1 ≤ x) :
 /-! ### Balazard's function -/
 
 /-- Balazard's function
-`ε₁(t) = 1/3 - 1/(3t) + (4/3) B₃({t}) / t² - (1/3) (B₄({t}) - B₄) / t³`, where `Bₖ = bernoulliFun k`
-is the `k`th Bernoulli function, `B₄ = -1/30` the Bernoulli number and `{t} = Int.fract t`. For
-`t ≠ 0` it is `t - 1 - ((4/3) φ₃(t) - (1/3) φ₄(t))` (`TauCeti.balazardEpsilon_eq_sub_macLeodFun`),
-the defect of the combination of MacLeod's functions that approximates `t - 1`. -/
+$`\varepsilon_1(t) = 1/3 - 1/(3t) + (4/3) B_3(\{t\}) / t^2 - (1/3) (B_4(\{t\}) - B_4) / t^3`, where
+{forward_lean}`Bₖ = bernoulliFun k` is the $`k`th Bernoulli function, $`B_4 = -1/30` the Bernoulli
+number and $`\{t\}` = {lean}`Int.fract t`. For $`t \ne 0` it is
+$`t - 1 - ((4/3) \varphi_3(t) - (1/3) \varphi_4(t))`
+({forward}`TauCeti.balazardEpsilon_eq_sub_macLeodFun`), the defect of the combination of MacLeod's
+functions that approximates $`t - 1`. -/
 noncomputable def balazardEpsilon (t : ℝ) : ℝ :=
   1 / 3 - 1 / (3 * t) + 4 / 3 * bernoulliFun 3 (Int.fract t) / t ^ 2 -
     1 / 3 * (bernoulliFun 4 (Int.fract t) - bernoulli 4) / t ^ 3
@@ -153,7 +167,8 @@ theorem balazardEpsilon_def (t : ℝ) :
       1 / 3 * (bernoulliFun 4 (Int.fract t) - bernoulli 4) / t ^ 3 := (rfl)
 
 /-- Balazard's function in terms of the fractional part:
-`ε₁(t) = 1/3 - 1/(3t) + (4/3)({t}³ - (3/2){t}² + {t}/2) / t² - (1/3)({t}⁴ - 2{t}³ + {t}²) / t³`. -/
+$`\varepsilon_1(t) = 1/3 - 1/(3t) + (4/3)(\{t\}^3 - (3/2)\{t\}^2 + \{t\}/2) / t^2 - (1/3)(\{t\}^4 - 2\{t\}^3 + \{t\}^2) / t^3`.
+-/
 theorem balazardEpsilon_eq_fract (t : ℝ) :
     balazardEpsilon t = 1 / 3 - 1 / (3 * t) +
       4 / 3 * (Int.fract t ^ 3 - 3 / 2 * Int.fract t ^ 2 + 1 / 2 * Int.fract t) / t ^ 2 -
@@ -162,7 +177,7 @@ theorem balazardEpsilon_eq_fract (t : ℝ) :
   push_cast
   ring
 
-/-- At an integer `n`, Balazard's function is `ε₁(n) = 1/3 - 1/(3n)`. -/
+/-- At an integer {lean}`n`, Balazard's function is $`\varepsilon_1(n) = 1/3 - 1/(3n)`. -/
 @[simp]
 theorem balazardEpsilon_intCast (n : ℤ) : balazardEpsilon n = 1 / 3 - 1 / (3 * n) := by
   simp [balazardEpsilon_eq_fract]
@@ -171,8 +186,8 @@ theorem balazardEpsilon_intCast (n : ℤ) : balazardEpsilon n = 1 / 3 - 1 / (3 *
 theorem balazardEpsilon_natCast (n : ℕ) : balazardEpsilon n = 1 / 3 - 1 / (3 * n) := by
   simpa using balazardEpsilon_intCast n
 
-/-- At a numeric literal `n ≥ 2`, Balazard's function is `ε₁(n) = 1/3 - 1/(3n)`; for instance
-`ε₁(2) = 1/6`. -/
+/-- At a numeric literal $`n \ge 2`, Balazard's function is $`\varepsilon_1(n) = 1/3 - 1/(3n)`; for
+instance $`\varepsilon_1(2) = 1/6`. -/
 @[simp]
 theorem balazardEpsilon_ofNat (n : ℕ) [n.AtLeastTwo] :
     balazardEpsilon ofNat(n) = 1 / 3 - 1 / (3 * ofNat(n)) :=
@@ -182,8 +197,9 @@ theorem balazardEpsilon_ofNat (n : ℕ) [n.AtLeastTwo] :
 theorem balazardEpsilon_one : balazardEpsilon 1 = 0 := by
   simpa using balazardEpsilon_natCast 1
 
-/-- For `t ≠ 0`, Balazard's function is the defect `ε₁(t) = t - 1 - ((4/3) φ₃(t) - (1/3) φ₄(t))`
-of a combination of MacLeod's functions. -/
+/-- For $`t \ne 0`, Balazard's function is the defect
+$`\varepsilon_1(t) = t - 1 - ((4/3) \varphi_3(t) - (1/3) \varphi_4(t))` of a combination of
+MacLeod's functions. -/
 theorem balazardEpsilon_eq_sub_macLeodFun {t : ℝ} (ht : t ≠ 0) :
     balazardEpsilon t = t - 1 - (4 / 3 * macLeodFun 3 t - 1 / 3 * macLeodFun 4 t) := by
   rw [balazardEpsilon_eq_fract, macLeodFun, macLeodFun, bernoulliFun_three, bernoulliFun_three,
@@ -191,8 +207,9 @@ theorem balazardEpsilon_eq_sub_macLeodFun {t : ℝ} (ht : t ≠ 0) :
   field_simp
   ring
 
-/-- **Balazard's identity**, in summed form: for every real `x ≥ 1`,
-`∑_{n ≤ x} μ(n) ε₁(x / n) = x m(x) - M(x) - 4 (1 - 1/x)² + (4/3) (1 - 1/x)³`. -/
+/-- *Balazard's identity*, in summed form: for every real $`x \ge 1`,
+$`\sum_{n \le x} \mu(n) \varepsilon_1(x / n) = x m(x) - M(x) - 4 (1 - 1/x)^2 + (4/3) (1 - 1/x)^3`.
+-/
 theorem sum_moebius_mul_balazardEpsilon_div (hx : 1 ≤ x) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * balazardEpsilon (x / n) =
       x * moebiusDivSum x - moebiusSum x - 4 * (1 - 1 / x) ^ 2 + 4 / 3 * (1 - 1 / x) ^ 3 := by
@@ -216,18 +233,19 @@ theorem sum_moebius_mul_balazardEpsilon_div (hx : 1 ≤ x) :
 
 /-! ### The derivative of Balazard's function -/
 
-/-- The derivative of Balazard's function, `ε₁'(t) = (((2{t} - 1) t + {t} - {t}²) / t²)²` for
-`t ≠ 0` (`TauCeti.hasDerivAt_balazardEpsilon`). It is continuous at every `t ≠ 0`, and lies in
-`[0, min (1, 1/t²)]`. -/
+/-- The derivative of Balazard's function,
+$`\varepsilon_1'(t) = (((2\{t\} - 1) t + \{t\} - \{t\}^2) / t^2)^2` for $`t \ne 0`
+({forward}`TauCeti.hasDerivAt_balazardEpsilon`). It is continuous at every $`t \ne 0`, and lies in
+$`[0, \min (1, 1/t^2)]`. -/
 noncomputable def balazardEpsilonDeriv (t : ℝ) : ℝ :=
   (((2 * Int.fract t - 1) * t + Int.fract t - Int.fract t ^ 2) / t ^ 2) ^ 2
 
 theorem balazardEpsilonDeriv_def (t : ℝ) : balazardEpsilonDeriv t =
     (((2 * Int.fract t - 1) * t + Int.fract t - Int.fract t ^ 2) / t ^ 2) ^ 2 := (rfl)
 
-/-- On `[c, c + 1]`, for an integer `c`, Balazard's function is the rational function obtained by
-replacing `{y}` with `y - c`; at `y = c + 1` the two agree because `B₃(1) = B₃(0)` and
-`B₄(1) = B₄(0)`. -/
+/-- On $`[c, c + 1]`, for an integer {lean}`c`, Balazard's function is the rational function
+obtained by replacing $`\{y\}` with $`y - c`; at $`y = c + 1` the two agree because
+$`B_3(1) = B_3(0)` and $`B_4(1) = B_4(0)`. -/
 private theorem balazardEpsilon_eq_of_mem_Icc (c : ℤ) {y : ℝ} (hy : y ∈ Icc (c : ℝ) (c + 1)) :
     balazardEpsilon y = 1 / 3 - 1 / (3 * y) + 4 / 3 * bernoulliFun 3 (y - c) / y ^ 2 -
       1 / 3 * (bernoulliFun 4 (y - c) - bernoulli 4) / y ^ 3 := by
@@ -239,8 +257,8 @@ private theorem balazardEpsilon_eq_of_mem_Icc (c : ℤ) {y : ℝ} (hy : y ∈ Ic
       Int.cast_add, Int.cast_one, bernoulliFun_endpoints_eq_of_ne_one (by norm_num : 3 ≠ 1),
       bernoulliFun_endpoints_eq_of_ne_one (by norm_num : 4 ≠ 1)]
 
-/-- The rational function of `TauCeti.balazardEpsilon_eq_of_mem_Icc` has derivative
-`(((2f - 1) t + f - f²) / t²)²` at `t ≠ 0`, where `f = t - c`. -/
+/-- The rational function of {name}`TauCeti.balazardEpsilon_eq_of_mem_Icc` has derivative
+$`(((2f - 1) t + f - f^2) / t^2)^2` at $`t \ne 0`, where $`f = t - c`. -/
 private theorem hasDerivAt_balazardEpsilon_aux (c : ℝ) {t : ℝ} (ht : t ≠ 0) :
     HasDerivAt (fun y ↦ 1 / 3 - 1 / (3 * y) + 4 / 3 * bernoulliFun 3 (y - c) / y ^ 2 -
       1 / 3 * (bernoulliFun 4 (y - c) - bernoulli 4) / y ^ 3)
@@ -260,9 +278,9 @@ private theorem hasDerivAt_balazardEpsilon_aux (c : ℝ) {t : ℝ} (ht : t ≠ 0
   field_simp
   ring
 
-/-- **Balazard's Proposition 6**: at every `t ≠ 0`, Balazard's function has derivative
-`ε₁'(t) = (((2{t} - 1) t + {t} - {t}²) / t²)²`. At an integer `t` both one-sided derivatives are
-`1 / t²`. -/
+/-- *Balazard's Proposition 6*: at every $`t \ne 0`, Balazard's function has derivative
+$`\varepsilon_1'(t) = (((2\{t\} - 1) t + \{t\} - \{t\}^2) / t^2)^2`. At an integer {lean}`t` both
+one-sided derivatives are $`1 / t^2`. -/
 theorem hasDerivAt_balazardEpsilon {t : ℝ} (ht : t ≠ 0) :
     HasDerivAt balazardEpsilon (balazardEpsilonDeriv t) t := by
   -- On each `[c, c + 1]` containing `t`, `ε₁` agrees with a rational function differentiable at
@@ -294,9 +312,10 @@ theorem hasDerivAt_balazardEpsilon {t : ℝ} (ht : t ≠ 0) :
 
 theorem balazardEpsilonDeriv_nonneg (t : ℝ) : 0 ≤ balazardEpsilonDeriv t := sq_nonneg _
 
-/-- **Balazard's Proposition 2**: `|(2{t} - 1) t + {t} - {t}²| ≤ |t|` for every real `t`, where
-`{t} = Int.fract t`. The left side is `t²` times the square root of `ε₁'(t)`, so this gives
-`ε₁'(t) ≤ 1/t²` (`TauCeti.balazardEpsilonDeriv_le`). -/
+/-- *Balazard's Proposition 2*: $`|(2\{t\} - 1) t + \{t\} - \{t\}^2| \le |t|` for every real
+{lean}`t`, where $`\{t\}` = {lean}`Int.fract t`. The left side is $`t^2` times the square root of
+$`\varepsilon_1'(t)`, so this gives $`\varepsilon_1'(t) \le 1/t^2`
+({forward}`TauCeti.balazardEpsilonDeriv_le`). -/
 theorem abs_two_mul_fract_sub_one_mul_add_le (t : ℝ) :
     |(2 * Int.fract t - 1) * t + Int.fract t - Int.fract t ^ 2| ≤ |t| := by
   have hf₀ := Int.fract_nonneg t
@@ -318,7 +337,8 @@ theorem abs_two_mul_fract_sub_one_mul_add_le (t : ℝ) :
     rw [abs_of_neg ht]
     constructor <;> nlinarith
 
-/-- On `(-1, 1)`, `(2{t} - 1) t + {t} - {t}² = t²`: there `{t} = t` or `{t} = t + 1`. -/
+/-- On $`(-1, 1)`, $`(2\{t\} - 1) t + \{t\} - \{t\}^2 = t^2`: there $`\{t\} = t` or
+$`\{t\} = t + 1`. -/
 private theorem two_mul_fract_sub_one_mul_add_eq_sq {t : ℝ} (ht : |t| < 1) :
     (2 * Int.fract t - 1) * t + Int.fract t - Int.fract t ^ 2 = t ^ 2 := by
   rw [abs_lt] at ht
@@ -330,7 +350,7 @@ private theorem two_mul_fract_sub_one_mul_add_eq_sq {t : ℝ} (ht : |t| < 1) :
     rw [hfr]
     ring
 
-/-- `ε₁'(t) ≤ 1 / t²` for every real `t` (at `t = 0` both sides vanish). -/
+/-- $`\varepsilon_1'(t) \le 1 / t^2` for every real {lean}`t` (at $`t = 0` both sides vanish). -/
 theorem balazardEpsilonDeriv_le (t : ℝ) : balazardEpsilonDeriv t ≤ 1 / t ^ 2 := by
   rcases eq_or_ne t 0 with rfl | ht
   · simp [balazardEpsilonDeriv]
@@ -340,7 +360,8 @@ theorem balazardEpsilonDeriv_le (t : ℝ) : balazardEpsilonDeriv t ≤ 1 / t ^ 2
       ≤ t ^ 2 / t ^ (2 * 2) := by gcongr; rw [pow_mul]; positivity
     _ = 1 / t ^ 2 := by field_simp
 
-/-- `ε₁'(t) ≤ 1` for every real `t`; on `(0, 1)`, where `ε₁(t) = t - 1`, equality holds. -/
+/-- $`\varepsilon_1'(t) \le 1` for every real {lean}`t`; on $`(0, 1)`, where
+$`\varepsilon_1(t) = t - 1`, equality holds. -/
 theorem balazardEpsilonDeriv_le_one (t : ℝ) : balazardEpsilonDeriv t ≤ 1 := by
   rcases le_or_gt 1 |t| with ht | ht
   · have ht₂ : 0 < t ^ 2 := by
@@ -354,8 +375,8 @@ theorem balazardEpsilonDeriv_le_one (t : ℝ) : balazardEpsilonDeriv t ≤ 1 := 
     rw [balazardEpsilonDeriv, two_mul_fract_sub_one_mul_add_eq_sq ht, div_self (pow_ne_zero 2 ht₀),
       one_pow]
 
-/-- The derivative `ε₁'` of Balazard's function is continuous at every `t ≠ 0`; in particular `ε₁`
-is continuously differentiable on `(0, ∞)`. -/
+/-- The derivative $`\varepsilon_1'` of Balazard's function is continuous at every $`t \ne 0`; in
+particular $`\varepsilon_1` is continuously differentiable on $`(0, \infty)`. -/
 theorem continuousAt_balazardEpsilonDeriv {t : ℝ} (ht : t ≠ 0) :
     ContinuousAt balazardEpsilonDeriv t := by
   have hH : Continuous fun y : ℝ ↦
@@ -366,8 +387,8 @@ theorem continuousAt_balazardEpsilonDeriv {t : ℝ} (ht : t ≠ 0) :
     (.of_forall fun y ↦ ?_)
   rw [Pi.div_apply, balazardEpsilonDeriv, div_pow, ← pow_mul]
 
-/-- The derivative `ε₁'` of Balazard's function is interval integrable on every interval: it is
-measurable and bounded by `1`. -/
+/-- The derivative $`\varepsilon_1'` of Balazard's function is interval integrable on every
+interval: it is measurable and bounded by $`1`. -/
 theorem intervalIntegrable_balazardEpsilonDeriv (a b : ℝ) :
     IntervalIntegrable balazardEpsilonDeriv volume a b := by
   have hf : Measurable (Int.fract : ℝ → ℝ) := measurable_fract
@@ -381,7 +402,7 @@ theorem intervalIntegrable_balazardEpsilonDeriv (a b : ℝ) :
   exact balazardEpsilonDeriv_le_one t
 
 /-- The fundamental theorem of calculus for Balazard's function: on every interval not containing
-`0`, `∫_a^b ε₁'(t) dt = ε₁(b) - ε₁(a)`. -/
+$`0`, $`\int_a^b \varepsilon_1'(t) dt = \varepsilon_1(b) - \varepsilon_1(a)`. -/
 theorem integral_balazardEpsilonDeriv {a b : ℝ} (h : (0 : ℝ) ∉ uIcc a b) :
     ∫ t in a..b, balazardEpsilonDeriv t = balazardEpsilon b - balazardEpsilon a :=
   intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -390,9 +411,9 @@ theorem integral_balazardEpsilonDeriv {a b : ℝ} (h : (0 : ℝ) ∉ uIcc a b) :
 
 /-! ### Balazard's identity -/
 
-/-- **Balazard's identity**: for every real `x ≥ 1`,
-`m(x) = M(x)/x + 4 (1 - 1/x)² / x - 4 (1 - 1/x)³ / (3x) + (1/x) ∫_1^x M(x / t) ε₁'(t) dt`,
-where `0 ≤ ε₁'(t) ≤ 1 / t²`. -/
+/-- *Balazard's identity*: for every real $`x \ge 1`,
+$`m(x) = M(x)/x + 4 (1 - 1/x)^2 / x - 4 (1 - 1/x)^3 / (3x) + (1/x) \int_1^x M(x / t) \varepsilon_1'(t) dt`,
+where $`0 \le \varepsilon_1'(t) \le 1 / t^2`. -/
 theorem moebiusDivSum_eq_add_integral_balazardEpsilonDeriv (hx : 1 ≤ x) :
     moebiusDivSum x = moebiusSum x / x + 4 * (1 - 1 / x) ^ 2 / x - 4 * (1 - 1 / x) ^ 3 / (3 * x) +
       (∫ t in (1 : ℝ)..x, moebiusSum (x / t) * balazardEpsilonDeriv t) / x := by

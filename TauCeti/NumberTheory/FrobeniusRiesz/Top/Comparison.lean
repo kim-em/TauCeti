@@ -10,18 +10,21 @@ public import TauCeti.GroupTheory.FiniteAbelian.WeightedCharacterSums
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Top comparison for projected Frobenius Riesz sums
 
 After averaging over translates, the thick-place contribution is a sum over the surviving
-characters and the top places. Comparing the coset counts of the tops with the `4 : 3` profile
+characters and the top places. Comparing the coset counts of the tops with the $`4 : 3` profile
 replaces the kept coefficients by positive Fourier weights. The discarded characters cost
 only the norms of their remainders, and the variation and coset-count errors together fit
-in a `4 x^(1/2+ε)` power budget. The cutoff for this comparison is uniform in the host.
+in a $`4 x^{1/2+\varepsilon}` power budget. The cutoff for this comparison is uniform in the host.
 
-The normalization and bound follow Levent Alpöge's `Deduction.CharacterBalanceMoves.core`
-and `Deduction.CharacterBalanceMoves.one_char` in `ChCore.lean` of the
-[published formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+The normalization and bound follow Levent Alpöge's the core lemma of the source's
+Deduction.CharacterBalanceMoves namespace and its one-character lemma in the source file ChCore.lean
+of the [published
+formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
 -/
 
 public section
@@ -114,12 +117,12 @@ private theorem top_character_comparison {α ι Q : Type*} [Group Q] [Fintype Q]
 
 open scoped Classical in
 /-- The projected thick sum bounds from below the kept cyclic-family sum, scaled by the number of
-tops, after charging the norms at the common scale of indices in `I \ K` and an error of
-`4 x^(1/2+ε)`, where `ε` is the precision exponent. The kept sum is weighted by the Fourier
-coefficients `1` (trivial character) and `1 / (3 |Q| + 1)` (nontrivial character) of the `4 : 3`
-coset profile that the top counts approximate. The natural number `o` bounds the size of the
-quotient, and `p` assigns each top in `S` to its coset. The cutoff depends only on `o`, the
-logarithmic budget `C`, and the precision exponent. -/
+tops, after charging the norms at the common scale of indices in $`I \setminus K` and an error of
+$`4 x^{1/2+\varepsilon}`, where {lean}`ε` is the precision exponent. The kept sum is weighted by the
+Fourier coefficients $`1` (trivial character) and $`1 / (3 |Q| + 1)` (nontrivial character) of the
+$`4 : 3` coset profile that the top counts approximate. The natural number {lean}`o` bounds the size
+of the quotient, and $`p` assigns each top in $`S` to its coset. The cutoff depends only on
+{lean}`o`, the logarithmic budget {lean}`C`, and the precision exponent. -/
 theorem exists_forall_ge_card_mul_le_sum_re_weighted_characters (o : ℕ) (C : ℝ) {ε : ℝ}
     (hε : -(1 / 2) < ε) :
     ∃ x₀ : ℝ, 3 ≤ x₀ ∧ ∀ x ≥ x₀,

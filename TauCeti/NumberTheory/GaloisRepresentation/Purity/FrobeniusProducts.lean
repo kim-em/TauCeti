@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.GaloisRepresentation.Purity
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of products of rank-one Frobenius values
@@ -18,9 +21,9 @@ principal ideles.
 
 ## Main results
 
-* `Representation.IsIotaPureOutside.norm_prod_zpow_ofLinearCharacter` computes this norm
+* {forward}`Representation.IsIotaPureOutside.norm_prod_zpow_ofLinearCharacter` computes this norm
   for purity relative to a fixed complex embedding.
-For purity of an integer weight, apply `Representation.IsPureOutside.isIotaPureOutside` first.
+For purity of an integer weight, apply {name}`Representation.IsPureOutside.isIotaPureOutside` first.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace Representation
 variable {E G κ : Type*} [Field E] [Group G] {ι : E →+* ℂ}
   {I : κ → Subgroup G} {F : κ → G} {q : κ → ℕ} {T : Set κ} {χ : G →* Eˣ}
 
-/-- For a rank-one character pure of weight `r` relative to a complex embedding, the complex
+/-- For a rank-one character pure of weight {lean}`r` relative to a complex embedding, the complex
 absolute value of a product of signed powers of good Frobenius values is the corresponding product
-of signed powers of residue sizes, raised to half the weight `r`. -/
+of signed powers of residue sizes, raised to half the weight {lean}`r`. -/
 theorem IsIotaPureOutside.norm_prod_zpow_ofLinearCharacter {r : ℝ}
     (h : (ofLinearCharacter χ).IsIotaPureOutside ι I F q T r)
     (s : Finset κ) (hs : ∀ v ∈ s, v ∉ T) (e : κ → ℤ) :

@@ -17,94 +17,111 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Separable
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Quotient
 import TauCeti.RingTheory.Ideal.FiniteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor–Wiles data for a rank-two residual Galois representation
 
-Let `F` be a number field with absolute Galois group `G_F`, let `k` be a field, in practice finite
-of characteristic `p`, and let `ρbar : G_F →* GL (Fin 2) k` be a residual representation. Let `S`
-be a set of finite places of `F`, in practice containing the places above `p` and those at which
-`ρbar` is ramified. A *Taylor–Wiles datum of level `N`* is a finite set `Q` of finite places of
-`F`, disjoint from `S`, with an element `α_v` of `k` for each `v ∈ Q`, such that for every
-`v ∈ Q`
+Let $`F` be a number field with absolute Galois group $`G_F`, let $`k` be a field, in practice
+finite of characteristic $`p`, and let $`\bar\rho`, a monoid homomorphism from $`G_F` to
+$`\operatorname{GL}(\operatorname{Fin} 2, k)`, be a residual representation. Let $`S` be a set of
+finite places of $`F`, in practice containing the places above $`p` and those at which $`\bar\rho`
+is ramified. A _Taylor–Wiles datum of level $`N`_ is a finite set $`Q` of finite places of $`F`,
+disjoint from $`S`, with an element $`\alpha_v` of $`k` for each $`v \in Q`, such that for every
+$`v \in Q`
 
-* the residue ring of `v` has `Nat.card ≡ 1 (mod p ^ N)` (`Nat.card` is `0` for an infinite type, so
-  an infinite residue ring satisfies this only when `p ^ N = 1`; for a number field it is the
-  finite norm `Nv`);
-* `ρbar` is unramified at `v`: the inertia group at every prime of `F^alg` above `v` acts
-  trivially;
-* the image under `ρbar` of an arithmetic Frobenius at `v` has two distinct eigenvalues in `k`, one
-  of which is `α_v`.
+* the residue ring of $`v` has cardinality congruent to $`1 \pmod{p^N}` ({name}`Nat.card` is $`0`
+  for an infinite type, so an infinite residue ring satisfies this only when $`p^N = 1`; for a
+  number field it is the finite norm $`Nv`);
+* $`\bar\rho` is unramified at $`v`: the inertia group at every prime of $`F^{\mathrm{alg}}` above
+  $`v` acts trivially;
+* the image under $`\bar\rho` of an arithmetic Frobenius at $`v` has two distinct eigenvalues in
+  $`k`, one of which is $`\alpha_v`.
 
-The places of `Q` are the auxiliary primes of the Taylor–Wiles method, at which lifts of `ρbar`
-are allowed to ramify. In the positive-level setting of the method (residue characteristic `p`,
-`N ≠ 0`, so that `v ∤ p` and `Nv ≡ 1 (mod p)`), a continuous deformation of `ρbar` decomposes at
-`v ∈ Q` into two characters, lifting the two eigenvalues, and their restrictions to inertia factor
-through the maximal `p`-power quotient `Δ_v` of the residue field units `k(v)ˣ`, a cyclic group of
-order divisible by `p ^ N`. The eigenvalue `α_v` selects one of the two characters, and with it the
-action of `Δ_v` on the deformation ring; a congruence condition alone does not select it. The
-characters and the action are not formalised here.
+The places of $`Q` are the auxiliary primes of the Taylor–Wiles method, at which lifts of
+$`\bar\rho` are allowed to ramify. In the positive-level setting of the method (residue
+characteristic $`p`, $`N \ne 0`, so that $`v \nmid p` and $`Nv \equiv 1 \pmod{p}`), a continuous
+deformation of $`\bar\rho` decomposes at $`v \in Q` into two characters, lifting the two
+eigenvalues, and their restrictions to inertia factor through the maximal $`p`-power quotient
+$`\Delta_v` of the residue field units $`k(v)^x`, a cyclic group of order divisible by $`p^N`. The
+eigenvalue $`\alpha_v` selects one of the two characters, and with it the action of $`\Delta_v` on
+the deformation ring; a congruence condition alone does not select it. The characters and the action
+are not formalised here.
 
-The group `Δ_Q = ∏_{v ∈ Q} Δ_v` is formalised (`TaylorWilesDatum.delta`). Here `Δ_v` is the
-quotient of `k(v)ˣ` by its `ordProj[p] #k(v)ˣ`-th powers: for prime `p` it is the maximal
-`p`-quotient of `k(v)ˣ`, of order the `p`-part of `Nv - 1`. Since `p ^ N` divides that order, each
-`Δ_v` reduces modulo `p ^ N` to `ZMod (p ^ N)`, and `Δ_Q ⧸ Δ_Q^(p^N) ≃* (ZMod (p ^ N))^Q`.
+The group $`\Delta_Q = \prod_{v \in Q} \Delta_v` is formalised
+({forward (full := TauCeti.GaloisRep.TaylorWilesDatum.delta)}`TaylorWilesDatum.delta`). Here
+$`\Delta_v` is the quotient of $`k(v)^x` by its $`\operatorname{ordProj}_p(\#k(v)^\times)`-th
+powers: for prime $`p` it is the maximal $`p`-quotient of $`k(v)^x`, of order the $`p`-part of
+$`Nv - 1`. Since $`p^N` divides that order, each $`\Delta_v` reduces modulo $`p^N` to
+{forward_lean}`ZMod (p ^ N)`, and
+$`\Delta_Q / \Delta_Q^{p^N} \simeq_{*} (\operatorname{ZMod}(p^N))^Q`.
 
-For `N ≠ 0` the congruence forces `v ∤ p` (`TaylorWilesDatum.natCast_notMem`). For `N = 0` it is
-vacuous, and the remaining conditions say that `Q` consists of places outside `S`, unramified in
-`ρbar`, with a chosen one of two distinct Frobenius eigenvalues in `k`.
+For $`N \ne 0` the congruence forces $`v \nmid p`
+({forward (full := TauCeti.GaloisRep.TaylorWilesDatum.natCast_notMem)}`TaylorWilesDatum.natCast_notMem`).
+For $`N = 0` it is vacuous, and the remaining conditions say that $`Q` consists of places outside
+$`S`, unramified in $`\bar\rho`, with a chosen one of two distinct Frobenius eigenvalues in $`k`.
 
-The Frobenius condition is imposed at every arithmetic Frobenius lift at every prime above `v`,
-that is, at every element of `TauCeti.GaloisRep.frobeniusSet {v}`. The characteristic polynomial
-of `ρbar σ` is the same for all of them, since `ρbar` is unramified at `v`; that reduction to a
-single lift is not proved here.
+The Frobenius condition is imposed at every arithmetic Frobenius lift at every prime above $`v`,
+that is, at every element of {name}`TauCeti.GaloisRep.frobeniusSet` of the singleton $`\{v\}`. The
+characteristic polynomial of $`\bar\rho(\sigma)` is the same for all of them, since $`\bar\rho` is
+unramified at $`v`; that reduction to a single lift is not proved here.
 
 ## Main definitions
 
-* `TauCeti.GaloisRep.TaylorWilesDatum ρbar S p N`: Taylor–Wiles data of level `N` for `ρbar`, with
-  places outside `S`.
-* `TauCeti.GaloisRep.TaylorWilesDatum.empty`: the datum with no places, of every level.
-* `TauCeti.GaloisRep.TaylorWilesDatum.ofLE`: a datum of level `N` as a datum of a lower level.
-* `TauCeti.GaloisRep.TaylorWilesDatum.map`: extension of the coefficient field.
-* `TauCeti.GaloisRep.TaylorWilesDatum.delta`: the group `Δ_Q`, the product over `v ∈ Q` of the
-  maximal `p`-power quotients `Δ_v` of `k(v)ˣ`.
-* `TauCeti.GaloisRep.TaylorWilesDatum.deltaModPowMulEquiv`: for prime `p`, an isomorphism
-  `Δ_Q ⧸ Δ_Q^(p^N) ≃* (Q → ZMod (p ^ N))`.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum` applied to ρbar, $`S`, $`p` and $`N`: Taylor–Wiles
+  data of level $`N` for $`\bar\rho`, with places outside $`S`.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.empty`: the datum with no places, of every level.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.ofLE`: a datum of level $`N` as a datum of a lower
+  level.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.map`: extension of the coefficient field.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.delta`: the group $`\Delta_Q`, the product over
+  $`v \in Q` of the maximal $`p`-power quotients $`\Delta_v` of $`k(v)^x`.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.deltaModPowMulEquiv`: for prime $`p`, an isomorphism
+  $`\Delta_Q / \Delta_Q^{p^N} \simeq_{*} (Q \to \operatorname{ZMod}(p^N))`.
 
 ## Main results
 
-* `TauCeti.GaloisRep.TaylorWilesDatum.natCast_notMem`: for `N ≠ 0`, the places of a datum do not
-  lie above `p`.
-* `TauCeti.GaloisRep.TaylorWilesDatum.pow_dvd_natCard_units`: `p ^ N` divides `Nat.card k(v)ˣ`
-  at each place `v ∈ D.places` of a datum.
-* `TauCeti.GaloisRep.TaylorWilesDatum.charpoly_apply`: at a Frobenius lift `σ` at a place
-  `v ∈ D.places`, the characteristic polynomial of `ρbar σ` is
-  `(X - α_v) (X - (tr (ρbar σ) - α_v))`, and `tr (ρbar σ) - α_v ≠ α_v`
-  (`TaylorWilesDatum.trace_apply_sub_eigenvalue_ne`).
-* `TauCeti.GaloisRep.TaylorWilesDatum.separable_charpoly_apply`: for `v ∈ D.places`, that
-  characteristic polynomial is separable.
-* `TauCeti.GaloisRep.TaylorWilesDatum.apply_ne_scalar`: for `v ∈ D.places`, the image of a
-  Frobenius lift at `v` is not a scalar matrix.
-* `TauCeti.GaloisRep.TaylorWilesDatum.eigenvalue_ne_zero_of_finite` and
-  `TauCeti.GaloisRep.TaylorWilesDatum.mem_places_iff_of_finite`: at a place `v` with finite residue
-  ring, the selected eigenvalue is nonzero if `v ∈ D.places`, and `v` is a place of the datum
-  exactly when its eigenvalue at `v` is nonzero;
-  `TaylorWilesDatum.eigenvalue_ne_zero` and `TaylorWilesDatum.mem_places_iff` are the number-field
-  forms.
-* `TauCeti.GaloisRep.TaylorWilesDatum.pow_dvd_ordProj_natCard_units`: for prime `p`, `p ^ N`
-  divides the `p`-part of `#k(v)ˣ` at each place `v ∈ D.places` of a datum.
-* `TauCeti.GaloisRep.TaylorWilesDatum.natCard_delta` and
-  `TauCeti.GaloisRep.TaylorWilesDatum.isPGroup_delta`: `Δ_Q` has order
-  `∏_{v ∈ Q} ordProj[p] #k(v)ˣ`, so it is a `p`-group.
-* `TauCeti.GaloisRep.TaylorWilesDatum.natCard_delta_modPow`: for prime `p`, `Δ_Q ⧸ Δ_Q^(p^N)` has
-  order `p ^ (N * #Q)`.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.natCast_notMem`: for $`N \ne 0`, the places of a
+  datum do not lie above $`p`.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.pow_dvd_natCard_units`: $`p^N` divides
+  $`\#k(v)^\times` at each place $`v \in Q` of a datum.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.charpoly_apply`: at a Frobenius lift $`\sigma` at a
+  place $`v` in {forward}`TauCeti.GaloisRep.TaylorWilesDatum.places` of $`D`, the characteristic
+  polynomial of $`\bar\rho(\sigma)` is
+  $`(X - \alpha_v)(X - (\operatorname{tr}(\bar\rho(\sigma)) - \alpha_v))`, and
+  $`\operatorname{tr}(\bar\rho(\sigma)) - \alpha_v \ne \alpha_v`
+  ({forward (full := TauCeti.GaloisRep.TaylorWilesDatum.trace_apply_sub_eigenvalue_ne)}`TaylorWilesDatum.trace_apply_sub_eigenvalue_ne`).
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.separable_charpoly_apply`: for $`v` in
+  {forward}`TauCeti.GaloisRep.TaylorWilesDatum.places` of $`D`, that characteristic polynomial is
+  separable.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.apply_ne_scalar`: for $`v` in
+  {forward}`TauCeti.GaloisRep.TaylorWilesDatum.places` of $`D`, the image of a Frobenius lift at
+  $`v` is not a scalar matrix.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.eigenvalue_ne_zero_of_finite` and
+  {forward}`TauCeti.GaloisRep.TaylorWilesDatum.mem_places_iff_of_finite`: at a place $`v` with
+  finite residue ring, the selected eigenvalue is nonzero if $`v` in
+  {forward}`TauCeti.GaloisRep.TaylorWilesDatum.places` of $`D`, and $`v` is a place of the datum
+  exactly when its eigenvalue at $`v` is nonzero;
+  {forward (full := TauCeti.GaloisRep.TaylorWilesDatum.eigenvalue_ne_zero)}`TaylorWilesDatum.eigenvalue_ne_zero`
+  and
+  {forward (full := TauCeti.GaloisRep.TaylorWilesDatum.mem_places_iff)}`TaylorWilesDatum.mem_places_iff`
+  are the number-field forms.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.pow_dvd_ordProj_natCard_units`: for prime $`p`,
+  $`p^N` divides the $`p`-part of $`\#k(v)^\times` at each place $`v \in Q` of a datum.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.natCard_delta` and
+  {forward}`TauCeti.GaloisRep.TaylorWilesDatum.isPGroup_delta`: $`\Delta_Q` has order
+  $`\prod_{v \in Q} \operatorname{ordProj}_p(\#k(v)^\times)`, so it is a $`p`-group.
+* {forward}`TauCeti.GaloisRep.TaylorWilesDatum.natCard_delta_modPow`: for prime $`p`,
+  $`\Delta_Q / \Delta_Q^{p^N}` has order $`p^{N \cdot \#Q}`.
 
 ## References
 
-* R. Taylor and A. Wiles, *Ring-theoretic properties of certain Hecke algebras*, Ann. of Math.
+* R. Taylor and A. Wiles, _Ring-theoretic properties of certain Hecke algebras_, Ann. of Math.
   141 (1995), 553–572.
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §5.6.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*, Invent. Math. 178 (2009),
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §5.6.
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_, Invent. Math. 178 (2009),
   §5.
 -/
 
@@ -116,42 +133,49 @@ namespace TauCeti.GaloisRep
 
 variable {F : Type*} [Field F] {k : Type*} [Field k]
 
-/-- A *Taylor–Wiles datum of level `N`* for a rank-two residual representation
-`ρbar : G_F →* GL (Fin 2) k`, relative to a set `S` of finite places of `F` and a natural number
-`p` (in practice the residue characteristic): a finite set `places` of finite places of `F`
-outside `S`, and for each `v ∈ places` an element `eigenvalue v` of `k`, such that for every
-`v ∈ places`
+/-- A _Taylor–Wiles datum of level {lean}`N`_ for a rank-two residual representation $`\bar\rho`, a
+monoid homomorphism from $`G_F` to $`\operatorname{GL}(\operatorname{Fin} 2, k)`,, relative to a set
+{lean}`S` of finite places of {lean}`F` and a natural number {lean}`p` (in practice the residue
+characteristic): a finite set {forward (full := TauCeti.GaloisRep.TaylorWilesDatum.places)}`places`
+of finite places of {lean}`F` outside {lean}`S`, and for each $`v` in
+{forward}`TauCeti.GaloisRep.TaylorWilesDatum.places` an element $`\operatorname{eigenvalue}(v)` of
+{lean}`k`, such that for every $`v` in {forward}`TauCeti.GaloisRep.TaylorWilesDatum.places`
 
-* the residue ring of `v` has `Nat.card ≡ 1 (mod p ^ N)` (the norm `Nv` over a number field);
-* `ρbar` is unramified at `v`;
-* for every arithmetic Frobenius `σ ∈ G_F` at a prime above `v`, that is, every
-  `σ ∈ frobeniusSet {v}`, the matrix `ρbar σ` has two distinct eigenvalues in `k`, one of which is
-  `eigenvalue v`.
+* the residue ring of $`v` has cardinality congruent to $`1 \pmod{p^N}` (the norm $`Nv` over a
+  number field);
+* {lean}`ρbar` is unramified at $`v`;
+* for every arithmetic Frobenius $`\sigma \in G_F` at a prime above $`v`, that is, every $`\sigma`
+  in {name}`frobeniusSet` $`\{v\}`, the matrix $`\bar\rho(\sigma)` has two distinct eigenvalues in
+  {lean}`k`, one of which is $`\operatorname{eigenvalue}(v)`.
 
-The function `eigenvalue` is defined at every finite place and is `0` outside `places`, so that
-two data with the same places and the same selected eigenvalues are equal. -/
+The function {forward (full := TauCeti.GaloisRep.TaylorWilesDatum.eigenvalue)}`eigenvalue` is
+defined at every finite place and is $`0` outside
+{forward (full := TauCeti.GaloisRep.TaylorWilesDatum.places)}`places`, so that two data with the
+same places and the same selected eigenvalues are equal. -/
 @[ext]
 structure TaylorWilesDatum (ρbar : Field.absoluteGaloisGroup F →* GL (Fin 2) k)
     (S : Set (HeightOneSpectrum (𝓞 F))) (p N : ℕ) where
-  /-- The finite set `Q` of Taylor–Wiles places. -/
+  /-- The finite set $`Q` of Taylor–Wiles places. -/
   places : Finset (HeightOneSpectrum (𝓞 F))
-  /-- The selected eigenvalue `α_v` of `ρbar` at an arithmetic Frobenius at `v`; it is `0` when
-  `v` is not a Taylor–Wiles place. -/
+  /-- The selected eigenvalue $`\alpha_v` of {lean}`ρbar` at an arithmetic Frobenius at $`v`; it is
+  $`0` when $`v` is not a Taylor–Wiles place. -/
   eigenvalue : HeightOneSpectrum (𝓞 F) → k
-  /-- The selected eigenvalue is `0` outside the Taylor–Wiles places. -/
+  /-- The selected eigenvalue is $`0` outside the Taylor–Wiles places. -/
   eigenvalue_of_notMem {v : HeightOneSpectrum (𝓞 F)} (hv : v ∉ places) : eigenvalue v = 0
-  /-- The Taylor–Wiles places lie outside `S`. -/
+  /-- The Taylor–Wiles places lie outside {lean}`S`. -/
   notMem_of_mem {v : HeightOneSpectrum (𝓞 F)} (hv : v ∈ places) : v ∉ S
-  /-- The residue ring of a Taylor–Wiles place has `Nat.card ≡ 1 (mod p ^ N)`. -/
+  /-- The residue ring of a Taylor–Wiles place has cardinality congruent to $`1 \pmod{p^N}`. -/
   natCard_modEq {v : HeightOneSpectrum (𝓞 F)} (hv : v ∈ places) :
     Nat.card (𝓞 F ⧸ v.asIdeal) ≡ 1 [MOD p ^ N]
-  /-- `ρbar` is unramified at a Taylor–Wiles place `v`: the inertia group at each maximal ideal of
-  the integral closure of `𝓞 F` in `F^alg` above `v` acts trivially. -/
+  /-- {lean}`ρbar` is unramified at a Taylor–Wiles place {lean}`v`: the inertia group at each
+  maximal ideal of the integral closure of {lean}`𝓞 F` in $`F^{\mathrm{alg}}` above {lean}`v` acts
+  trivially. -/
   inertiaGroup_le_ker {v : HeightOneSpectrum (𝓞 F)}
     {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} (hv : v ∈ places)
     (hQ : Q.IsMaximal) (hQv : Q.under (𝓞 F) = v.asIdeal) : inertiaGroup F Q ≤ ρbar.ker
-  /-- At an arithmetic Frobenius `σ` at a prime above a Taylor–Wiles place `v`, the matrix
-  `ρbar σ` has two distinct eigenvalues in `k`, one of which is the selected one. -/
+  /-- At an arithmetic Frobenius {lean}`σ` at a prime above a Taylor–Wiles place {lean}`v`, the
+  matrix {lean}`ρbar σ` has two distinct eigenvalues in {lean}`k`, one of which is the selected one.
+-/
   exists_charpoly_apply_eq {v : HeightOneSpectrum (𝓞 F)} {σ : Field.absoluteGaloisGroup F}
     (hv : v ∈ places) (hσ : σ ∈ frobeniusSet {v}) :
     ∃ β, β ≠ eigenvalue v ∧
@@ -194,7 +218,7 @@ theorem places_eq_empty_iff {D : TaylorWilesDatum ρbar S p N} : D.places = ∅ 
   · rw [h, places_empty]
   · rw [eigenvalue_empty, D.eigenvalue_of_notMem (h ▸ Finset.notMem_empty v)]
 
-/-- A Taylor–Wiles datum of level `N` is a Taylor–Wiles datum of every level `M ≤ N`. -/
+/-- A Taylor–Wiles datum of level {lean}`N` is a Taylor–Wiles datum of every level $`M \le N`. -/
 def ofLE (D : TaylorWilesDatum ρbar S p N) {M : ℕ} (h : M ≤ N) : TaylorWilesDatum ρbar S p M where
   places := D.places
   eigenvalue := D.eigenvalue
@@ -230,30 +254,31 @@ theorem ofLE_empty {M : ℕ} (h : M ≤ N) :
 
 variable (D : TaylorWilesDatum ρbar S p N) {v : HeightOneSpectrum (𝓞 F)}
 
-/-- The Taylor–Wiles places are disjoint from `S`. -/
+/-- The Taylor–Wiles places are disjoint from {lean}`S`. -/
 theorem disjoint_places : Disjoint (D.places : Set (HeightOneSpectrum (𝓞 F))) S :=
   Set.disjoint_left.2 fun _ ↦ D.notMem_of_mem
 
 /-! ### The congruence condition -/
 
-/-- At a positive level, a Taylor–Wiles place does not lie above `p`. -/
+/-- At a positive level, a Taylor–Wiles place does not lie above {lean}`p`. -/
 theorem natCast_notMem (hN : N ≠ 0) (hv : v ∈ D.places) : (p : 𝓞 F) ∉ v.asIdeal := fun hp ↦
   v.isPrime.ne_top <|
     Ideal.eq_top_of_natCast_mem_of_natCard_modEq hp (dvd_pow_self p hN) (D.natCard_modEq hv)
 
-/-- `p ^ N` divides `Nat.card (𝓞 F ⧸ v.asIdeal) - 1` at a Taylor–Wiles place `v` of level `N`. -/
+/-- $`p^N` divides {lean}`Nat.card (𝓞 F ⧸ v.asIdeal) - 1` at a Taylor–Wiles place {lean}`v` of level
+{lean}`N`. -/
 theorem pow_dvd_natCard_sub_one (hv : v ∈ D.places) :
     p ^ N ∣ Nat.card (𝓞 F ⧸ v.asIdeal) - 1 :=
   (D.natCard_modEq hv).symm.dvd'
 
-/-- The norm of a Taylor–Wiles place of level `N` is `≡ 1 (mod p ^ N)`. -/
+/-- The norm of a Taylor–Wiles place of level {lean}`N` is $`\equiv 1 (\operatorname{mod}(p)^N)`. -/
 theorem absNorm_modEq [NumberField F] (hv : v ∈ D.places) :
     Ideal.absNorm v.asIdeal ≡ 1 [MOD p ^ N] := by
   rw [Ideal.absNorm_of_ne_bot v.ne_bot, Submodule.cardQuot_apply]
   exact D.natCard_modEq hv
 
-/-- `p ^ N` divides `Nat.card` of the unit group `k(v)ˣ` of the residue ring at a Taylor–Wiles
-place `v` of level `N`. -/
+/-- $`p^N` divides {name}`Nat.card` of the unit group $`k(v)^x` of the residue ring at a
+Taylor–Wiles place {lean}`v` of level {lean}`N`. -/
 theorem pow_dvd_natCard_units (hv : v ∈ D.places) : p ^ N ∣ Nat.card (𝓞 F ⧸ v.asIdeal)ˣ :=
   have := v.isPrime
   FiniteField.dvd_natCard_units_of_natCard_modEq (A := 𝓞 F ⧸ v.asIdeal) (D.natCard_modEq hv)
@@ -264,8 +289,8 @@ section Frobenius
 
 variable {D} {σ : Field.absoluteGaloisGroup F}
 
-/-- At an arithmetic Frobenius `σ` at a prime above a Taylor–Wiles place `v`, the second
-eigenvalue of `ρbar σ` is `tr (ρbar σ) - α_v`. -/
+/-- At an arithmetic Frobenius {lean}`σ` at a prime above a Taylor–Wiles place {lean}`v`, the second
+eigenvalue of {lean}`ρbar σ` is $`\operatorname{tr}(\bar\rho(\sigma)) - \alpha_v`. -/
 theorem charpoly_apply (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) :
     (ρbar σ : Matrix (Fin 2) (Fin 2) k).charpoly =
       (X - C (D.eigenvalue v)) *
@@ -273,22 +298,23 @@ theorem charpoly_apply (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) :
   obtain ⟨β, -, h⟩ := D.exists_charpoly_apply_eq hv hσ
   rw [h, trace_eq_add_of_charpoly_eq_mul h, add_sub_cancel_left]
 
-/-- At an arithmetic Frobenius `σ` at a prime above a Taylor–Wiles place `v`, the two eigenvalues
-`α_v` and `tr (ρbar σ) - α_v` of `ρbar σ` are distinct. -/
+/-- At an arithmetic Frobenius {lean}`σ` at a prime above a Taylor–Wiles place {lean}`v`, the two
+eigenvalues $`\alpha_v` and $`\operatorname{tr}(\bar\rho(\sigma)) - \alpha_v` of {lean}`ρbar σ` are
+distinct. -/
 theorem trace_apply_sub_eigenvalue_ne (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) :
     (ρbar σ : Matrix (Fin 2) (Fin 2) k).trace - D.eigenvalue v ≠ D.eigenvalue v := by
   obtain ⟨β, hβ, h⟩ := D.exists_charpoly_apply_eq hv hσ
   rwa [trace_eq_add_of_charpoly_eq_mul h, add_sub_cancel_left]
 
-/-- The selected eigenvalue at a Taylor–Wiles place `v` is a root of the characteristic polynomial
-of `ρbar σ` for every arithmetic Frobenius `σ` at a prime above `v`. -/
+/-- The selected eigenvalue at a Taylor–Wiles place {lean}`v` is a root of the characteristic
+polynomial of {lean}`ρbar σ` for every arithmetic Frobenius {lean}`σ` at a prime above {lean}`v`. -/
 theorem isRoot_charpoly_apply_eigenvalue (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) :
     (ρbar σ : Matrix (Fin 2) (Fin 2) k).charpoly.IsRoot (D.eigenvalue v) := by
   rw [charpoly_apply hv hσ]
   simp
 
-/-- The characteristic polynomial of `ρbar σ` is separable for every arithmetic Frobenius `σ` at a
-prime above a Taylor–Wiles place. -/
+/-- The characteristic polynomial of {lean}`ρbar σ` is separable for every arithmetic Frobenius
+{lean}`σ` at a prime above a Taylor–Wiles place. -/
 theorem separable_charpoly_apply (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) :
     (ρbar σ : Matrix (Fin 2) (Fin 2) k).charpoly.Separable :=
   let ⟨_, hβ, h⟩ := D.exists_charpoly_apply_eq hv hσ
@@ -301,9 +327,9 @@ theorem apply_ne_scalar (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) (c
     (ρbar σ : Matrix (Fin 2) (Fin 2) k) ≠ scalar (Fin 2) c :=
   ne_scalar_of_separable_charpoly (separable_charpoly_apply hv hσ) c
 
-/-- The selected eigenvalue at a Taylor–Wiles place `v` is nonzero, given an arithmetic Frobenius
-at a prime above `v`. Such a Frobenius exists when the residue ring of `v` is finite: see
-`eigenvalue_ne_zero_of_finite`. -/
+/-- The selected eigenvalue at a Taylor–Wiles place {lean}`v` is nonzero, given an arithmetic
+Frobenius at a prime above {lean}`v`. Such a Frobenius exists when the residue ring of {lean}`v` is
+finite: see {forward}`eigenvalue_ne_zero_of_finite`. -/
 theorem eigenvalue_ne_zero_of_mem_frobeniusSet (hv : v ∈ D.places) (hσ : σ ∈ frobeniusSet {v}) :
     D.eigenvalue v ≠ 0 := by
   intro h0
@@ -322,8 +348,8 @@ theorem eigenvalue_ne_zero [NumberField F] (hv : v ∈ D.places) : D.eigenvalue 
   have := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
   eigenvalue_ne_zero_of_finite hv
 
-/-- A place `v` with finite residue ring is a Taylor–Wiles place exactly when the selected
-eigenvalue at `v` is nonzero. -/
+/-- A place {lean}`v` with finite residue ring is a Taylor–Wiles place exactly when the selected
+eigenvalue at {lean}`v` is nonzero. -/
 theorem mem_places_iff_of_finite [Finite (𝓞 F ⧸ v.asIdeal)] :
     v ∈ D.places ↔ D.eigenvalue v ≠ 0 :=
   ⟨eigenvalue_ne_zero_of_finite, fun h ↦ by_contra fun hv ↦ h (D.eigenvalue_of_notMem hv)⟩
@@ -338,9 +364,9 @@ end Frobenius
 
 /-! ### Extension of the coefficient field -/
 
-/-- Extension of the coefficient field: a Taylor–Wiles datum for `ρbar` gives one for the
-composite of `ρbar` with `GL (Fin 2) k → GL (Fin 2) K`, with the same places and the images of the
-selected eigenvalues. -/
+/-- Extension of the coefficient field: a Taylor–Wiles datum for {lean}`ρbar` gives one for the
+composite of {lean}`ρbar` with {lean}`GL (Fin 2) k → GL (Fin 2) K`, with the same places and the
+images of the selected eigenvalues. -/
 def map (D : TaylorWilesDatum ρbar S p N) {K : Type*} [Field K] (f : k →+* K) :
     TaylorWilesDatum ((GeneralLinearGroup.map f).comp ρbar) S p N where
   places := D.places
@@ -375,10 +401,11 @@ theorem map_ofLE {K : Type*} [Field K] (f : k →+* K) {M : ℕ} (h : M ≤ N) :
     (D.ofLE h).map f = (D.map f).ofLE h :=
   (rfl)
 
-/-! ### The group `Δ_Q` -/
+/-! ### The group $`\Delta_Q` -/
 
-/-- At a Taylor–Wiles place `v` of level `N`, for prime `p`, `p ^ N` divides the `p`-part
-`ordProj[p] #k(v)ˣ` of the order of the unit group of the residue ring. -/
+/-- At a Taylor–Wiles place {lean}`v` of level {lean}`N`, for prime {lean}`p`, $`p^N` divides the
+{lean}`p`-part $`\operatorname{ordProj}_p(\#k(v)^\times)` of the order of the unit group of the
+residue ring. -/
 theorem pow_dvd_ordProj_natCard_units [hp : Fact p.Prime] (hv : v ∈ D.places) :
     p ^ N ∣ ordProj[p] (Nat.card (𝓞 F ⧸ v.asIdeal)ˣ) := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -391,32 +418,34 @@ theorem pow_dvd_ordProj_natCard_units [hp : Fact p.Prime] (hv : v ∈ D.places) 
   have := Nat.finite_of_card_ne_zero hcard
   exact (hp.out.pow_dvd_iff_dvd_ordProj Nat.card_pos.ne').1 (D.pow_dvd_natCard_units hv)
 
-/-- **The group `Δ_Q` of a Taylor–Wiles datum**: the product over the places `v ∈ Q` of the maximal
-`p`-quotients `Δ_v` of the residue units `k(v)ˣ`. For prime `p` and finite `k(v)`, `Δ_v` is cyclic
-of order the `p`-part of `Nv - 1`, and `p ^ N` divides that order. -/
+/-- *The group $`\Delta_Q` of a Taylor–Wiles datum*: the product over the places $`v \in Q` of the
+maximal {lean}`p`-quotients $`\Delta_v` of the residue units $`k(v)^x`. For prime {lean}`p` and
+finite $`k(v)`, $`\Delta_v` is cyclic of order the {lean}`p`-part of $`Nv - 1`, and $`p^N` divides
+that order. -/
 abbrev delta (D : TaylorWilesDatum ρbar S p N) : Type _ :=
   ∀ v : D.places, MaximalPQuotient (𝓞 F ⧸ v.val.asIdeal)ˣ p
 
-/-- The group `Δ_∅` of the empty datum is trivial. -/
+/-- The group $`\Delta_\emptyset` of the empty datum is trivial. -/
 instance : Unique (TaylorWilesDatum.empty : TaylorWilesDatum ρbar S p N).delta :=
   have := Finset.isEmpty_coe_sort.2 (places_empty (ρbar := ρbar) (S := S) (p := p) (N := N))
   Pi.uniqueOfIsEmpty _
 
-/-- `Δ_Q` has order `∏_{v ∈ Q} ordProj[p] #k(v)ˣ`, the product of the `p`-parts of the orders of
-the residue unit groups. -/
+/-- $`\Delta_Q` has order $`\prod_{v \in Q} \operatorname{ordProj}_p(\#k(v)^\times)`, the product of
+the {lean}`p`-parts of the orders of the residue unit groups. -/
 theorem natCard_delta :
     Nat.card D.delta = ∏ v ∈ D.places, ordProj[p] (Nat.card (𝓞 F ⧸ v.asIdeal)ˣ) := by
   rw [Nat.card_pi, ← D.places.prod_coe_sort]
   exact Finset.prod_congr rfl fun v _ ↦ MaximalPQuotient.natCard_eq _ p
 
-/-- `Δ_Q` is a `p`-group. -/
+/-- $`\Delta_Q` is a {lean}`p`-group. -/
 theorem isPGroup_delta : IsPGroup p D.delta :=
   .of_card <| D.natCard_delta.trans (Finset.prod_pow_eq_pow_sum _ _ _)
 
-/-- **`Δ_Q` modulo `p ^ N`.** For prime `p`, the quotient of `Δ_Q` by its `p ^ N`-th powers is
-isomorphic to `(ZMod (p ^ N))^Q`. Each `Δ_v` is cyclic of order divisible by `p ^ N`
-(`pow_dvd_ordProj_natCard_units`), so `Δ_v ⧸ Δ_v^(p^N) ≃* ZMod (p ^ N)`. The isomorphism depends on
-a choice of generator of each `Δ_v`. -/
+/-- *$`\Delta_Q` modulo $`p^N`.* For prime {lean}`p`, the quotient of $`\Delta_Q` by its $`p^N`-th
+powers is isomorphic to $`(\operatorname{ZMod}(p^N))^Q`. Each $`\Delta_v` is cyclic of order
+divisible by $`p^N` ({name}`pow_dvd_ordProj_natCard_units`), so
+$`\Delta_v / \Delta_v^{p^N} \simeq_{*} \operatorname{ZMod}(p^N)`. The isomorphism depends on a
+choice of generator of each $`\Delta_v`. -/
 noncomputable def deltaModPowMulEquiv [Fact p.Prime] :
     D.delta ⧸ (powMonoidHom (α := D.delta) (p ^ N)).range ≃*
       (D.places → Multiplicative (ZMod (p ^ N))) :=
@@ -427,7 +456,8 @@ noncomputable def deltaModPowMulEquiv [Fact p.Prime] :
         rw [MaximalPQuotient.natCard_eq]
         exact D.pow_dvd_ordProj_natCard_units v.property
 
-/-- For prime `p`, the quotient of `Δ_Q` by its `p ^ N`-th powers has order `p ^ (N * #Q)`. -/
+/-- For prime {lean}`p`, the quotient of $`\Delta_Q` by its $`p^N`-th powers has order
+$`p^{N \cdot \#Q}`. -/
 theorem natCard_delta_modPow [Fact p.Prime] :
     Nat.card (D.delta ⧸ (powMonoidHom (α := D.delta) (p ^ N)).range) =
       p ^ (N * D.places.card) := by

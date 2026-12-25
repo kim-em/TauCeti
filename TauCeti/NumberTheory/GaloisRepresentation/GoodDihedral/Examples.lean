@@ -14,31 +14,36 @@ public import TauCeti.RepresentationTheory.Dihedral
 import Mathlib.Tactic.NormNum.Prime
 import TauCeti.Data.ZMod.Pow
 import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of good-dihedral primes
 
-Concrete checks of `MonoidHom.IsGoodDihedralAt` and `MonoidHom.IsLocallyGoodDihedral`.
+Concrete checks of {name}`MonoidHom.IsGoodDihedralAt` and {name}`MonoidHom.IsLocallyGoodDihedral`.
 
-* For a unit `u` of order `7` in a commutative semiring `K`, the dihedral group `D₇` acts on
-  `K²` through `AddChar.dihedralRep` of the character `i ↦ uⁱ`, sending the rotation `r i` to
-  `diag(uⁱ, u⁻ⁱ)` and the reflection `sr i` to the swap composed with it. With inertia the
-  rotation subgroup `TauCeti.dihedralRotations 7`, characteristic `p = 2` and conductor
-  `N = 41²`, the prime `41` is good-dihedral, with `t = 7`: the character
-  `TauCeti.dihedralRotationChar` sending `r i` to `uⁱ` has exact order `7`, `u⁴¹ = u⁻¹`,
-  `7 ∣ 42`, `7 > max(Q(1), 5, 2)`, and `41 ≡ 1` modulo `8` and `2`. Over `𝔽₈ = GaloisField 2 3`
-  such a unit exists, so this representation is locally good-dihedral. This is an algebraic
-  example; it does not assert a Galois realization.
-* In this example the reflection `sr 0` plays the part of a Frobenius element at `41`: it acts on
-  the rotations through the `41`-st power, since `41 ≡ -1 (mod 7)`, so the irreducibility
-  theorem for good-dihedral primes applies to it. The image of `D₇` is solvable, so the theorem
-  on solvable images gives a quadratic character of `D₇`, trivial on the kernel of the
-  representation and nontrivial on `sr 0`: in the Galois picture `41` would be inert in the
-  quadratic field it cuts out.
-* `13` is never good-dihedral, since `13 ≢ 1 (mod 8)`.
-* For `p = 7`, `q = 241` and `N = 9 · 241²`, the congruences modulo `8`, `2`, `3` and `5` hold
-  but `241 ≢ 1 (mod 7)`, so `241` is not good-dihedral: the range of the congruence conditions
-  includes `s = p`.
+* For a unit $`u` of order $`7` in a commutative semiring $`K`, the dihedral group $`D_7` acts on
+  $`K^2` through {name}`AddChar.dihedralRep` of the character $`i \mapsto u^i`, sending the rotation
+  $`r(i)` to $`\operatorname{diag}(u^i, u^{-i})` and the reflection $`\operatorname{sr}(i)` to the
+  swap composed with it. With inertia the rotation subgroup {lean}`TauCeti.dihedralRotations 7`,
+  characteristic $`p = 2` and conductor $`N = 41^2`, the prime $`41` is good-dihedral, with
+  $`t = 7`: the character {name}`TauCeti.dihedralRotationChar` sending $`r(i)` to $`u^i` has exact
+  order $`7`, $`u^{41} = u^{-1}`, $`7 \mid 42`, $`7 > \max(Q(1), 5, 2)`, and $`41 \equiv 1` modulo
+  $`8` and $`2`. Over {forward_lean}`𝔽₈ = GaloisField 2 3` such a unit exists, so this
+  representation is locally good-dihedral. This is an algebraic example; it does not assert a Galois
+  realization.
+* In this example the reflection $`\operatorname{sr}(0)` plays the part of a Frobenius element at
+  $`41`: it acts on the rotations through the $`41`-st power, since
+  $`41 \equiv -1 (\operatorname{mod}(7))`, so the irreducibility theorem for good-dihedral primes
+  applies to it. The image of $`D_7` is solvable, so the theorem on solvable images gives a
+  quadratic character of $`D_7`, trivial on the kernel of the representation and nontrivial on
+  $`\operatorname{sr}(0)`: in the Galois picture $`41` would be inert in the quadratic field it cuts
+  out.
+* $`13` is never good-dihedral, since $`13 \not\equiv 1 \pmod{8}`.
+* For $`p = 7`, $`q = 241` and $`N = 9 \cdot 241^2`, the congruences modulo $`8`, $`2`, $`3` and
+  $`5` hold but $`241 \not\equiv 1 \pmod{7}`, so $`241` is not good-dihedral: the range of the
+  congruence conditions includes $`s = p`.
 * The trivial representation is good-dihedral at no prime, so it is not locally good-dihedral.
 -/
 
@@ -52,10 +57,11 @@ variable {K : Type*} [CommSemiring K]
 
 section Dihedral
 
-/-- For a unit `u` of order `7`, the prime `41` is good-dihedral for the dihedral
-representation `AddChar.dihedralRep` of the character `i ↦ uⁱ` (`AddChar.zmodChar`), with
-inertia the rotation subgroup, characteristic `2` and conductor `41²`; the witnesses are
-`t = 7`, `a = 1`, the character `TauCeti.dihedralRotationChar : r i ↦ uⁱ` and `B = 1`. -/
+/-- For a unit {lean}`u` of order $`7`, the prime $`41` is good-dihedral for the dihedral
+representation {name}`AddChar.dihedralRep` of the character $`i \mapsto u^i`
+({name}`AddChar.zmodChar`), with inertia the rotation subgroup, characteristic $`2` and conductor
+$`41^2`; the witnesses are $`t = 7`, $`a = 1`, the character
+{name}`TauCeti.dihedralRotationChar` sending $`r(i)` to $`u^i` and $`B = 1`. -/
 theorem isGoodDihedralAt_dihedralRep (u : Kˣ) (hu : orderOf u = 7) :
     ((Units.coeHom K).compAddChar
         (zmodChar 7 (hu ▸ pow_orderOf_eq_one u))).dihedralRep.IsGoodDihedralAt
@@ -80,8 +86,9 @@ theorem isGoodDihedralAt_dihedralRep (u : Kˣ) (hu : orderOf u = 7) :
     obtain rfl : s = 2 := le_antisymm hs2 hs.two_le
     norm_num
 
-/-- Over `𝔽₈ = GaloisField 2 3`, some representation of the dihedral group `D₇` is locally
-good-dihedral, with inertia the rotation subgroup, characteristic `2` and conductor `41²`. -/
+/-- Over {forward_lean}`𝔽₈ = GaloisField 2 3`, some representation of the dihedral group $`D_7` is
+locally good-dihedral, with inertia the rotation subgroup, characteristic $`2` and conductor
+$`41^2`. -/
 theorem exists_isLocallyGoodDihedral_galoisField :
     ∃ ρ : DihedralGroup 7 →* GL (Fin 2) (GaloisField 2 3),
       ρ.IsLocallyGoodDihedral (fun _ ↦ (dihedralRotations 7).subtype) 2 (41 ^ 2) := by
@@ -91,9 +98,10 @@ theorem exists_isLocallyGoodDihedral_galoisField :
     norm_num
   exact ⟨_, (isGoodDihedralAt_dihedralRep u hu).isLocallyGoodDihedral⟩
 
-/-- In `D₇` the reflection `sr 0` acts on the rotations through the `41`-st power, as a
-Frobenius element at `41` acts on tame inertia: `sr 0 * r i * (sr 0)⁻¹ = r (-i) = (r i) ^ 41`,
-since `41 ≡ -1 (mod 7)`. -/
+/-- In $`D_7` the reflection $`\operatorname{sr}(0)` acts on the rotations through the $`41`-st
+power, as a Frobenius element at $`41` acts on tame inertia:
+{lean}`∀ i : ZMod 7, sr 0 * r i * (sr 0)⁻¹ = r (-i) ∧ r (-i) = (r i) ^ 41`, since
+$`41 \equiv -1 (\operatorname{mod}(7))`. -/
 theorem sr_zero_mul_mul_inv_eq_pow (x : dihedralRotations 7) :
     sr 0 * (x : DihedralGroup 7) * (sr 0)⁻¹ = (x : DihedralGroup 7) ^ 41 := by
   obtain ⟨_, hx⟩ := x
@@ -137,12 +145,12 @@ end Dihedral
 variable {G : Type*} [Group G] {I : ℕ → Type*} [∀ q, Group (I q)] {ρ : G →* GL (Fin 2) K}
   {ι : ∀ q, I q →* G} {p N : ℕ}
 
-/-- `13` is never a good-dihedral prime, since `13 ≢ 1 (mod 8)`. -/
+/-- $`13` is never a good-dihedral prime, since $`13 \not\equiv 1 \pmod{8}`. -/
 theorem not_isGoodDihedralAt_thirteen : ¬ ρ.IsGoodDihedralAt ι p N 13 :=
   fun h ↦ absurd h.mod_eight_eq_one (by norm_num)
 
-/-- For `p = 7` and `N = 9 · 241²`, the prime `241` satisfies the congruences modulo `8`, `2`,
-`3` and `5` but is not good-dihedral, because `241 ≢ 1 (mod 7)`. -/
+/-- For $`p = 7` and $`N = 9 \cdot 241^2`, the prime $`241` satisfies the congruences modulo $`8`,
+$`2`, $`3` and $`5` but is not good-dihedral, because $`241 \not\equiv 1 \pmod{7}`. -/
 theorem not_isGoodDihedralAt_two_hundred_forty_one :
     ¬ ρ.IsGoodDihedralAt ι 7 (9 * 241 ^ 2) 241 :=
   fun h ↦ absurd (h.mod_eq_one (by norm_num)) (by norm_num)

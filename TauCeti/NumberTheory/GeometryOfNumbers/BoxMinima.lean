@@ -10,51 +10,58 @@ public import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
 import TauCeti.LinearAlgebra.Basis.Flag
 import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Box
 import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Crosspolytope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The successive minima of weighted boxes and cross-polytopes
 
-Let `b` be a basis of a finite-dimensional real normed space `E` of dimension `d`, let
-`L = span ℤ (range b)` be the lattice it generates, and let `a : Fin d → ℝ` be positive and
-nondecreasing weights. The weighted box and the weighted cross-polytope
+Let $`b` be a basis of a finite-dimensional real normed space $`E` of dimension $`d`, let
+$`L = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))` be the lattice it generates, and
+let $`a : \operatorname{Fin}(d) \to \mathbb{R}` be positive and nondecreasing weights. The weighted
+box and the weighted cross-polytope
 
-```text
+```
 {x | ∀ j, a j * |b.repr x j| ≤ 1},      {x | ∑ j, a j * |b.repr x j| ≤ 1}
 ```
 
-both have the weights as their successive minima with respect to `L`: `λ_i(L, K) = a i`. More
-generally, so does every convex body `K` lying between the two. The basis vectors `b 0, …, b i`
-lie in `a i • K`, because they lie in the dilated cross-polytope; conversely, a vector of `L` in a
-dilate `t • K` with `t < a i` lies in the dilated box, so its coordinates from the `i`-th on are
-integers of absolute value less than `1`, hence zero, and such vectors span at most `i` dimensions.
+both have the weights as their successive minima with respect to $`L`: $`\lambda_i(L, K) = a(i)`.
+More generally, so does every convex body $`K` lying between the two. The basis vectors
+$`b 0, \ldots, b i` lie in $`a i \cdot K`, because they lie in the dilated cross-polytope;
+conversely, a vector of $`L` in a dilate $`t \cdot K` with $`t < a(i)` lies in the dilated box, so
+its coordinates from the $`i`-th on are integers of absolute value less than $`1`, hence zero, and
+such vectors span at most $`i` dimensions.
 
-These are the equality cases of Minkowski's second theorem, for every additive Haar measure `μ`
-on `E`. The box has measure `2 ^ d / ∏ i, a i` times the covolume of `L`
-(`Module.Basis.addHaar_weighted_box`), so it attains the upper bound
-`(∏ i, λ_i) * μ K ≤ 2 ^ d * covolume L μ`
-(`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`). The cross-polytope has
-measure `2 ^ d / d! / ∏ i, a i` times the covolume of `L`
-(`Module.Basis.addHaar_weighted_crosspolytope`), so it attains the lower bound
-`2 ^ d / d! * covolume L μ ≤ (∏ i, λ_i) * μ K`
-(`ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal`). Neither
-constant `2 ^ d` nor `2 ^ d / d!` can therefore be improved.
+These are the equality cases of Minkowski's second theorem, for every additive Haar measure $`\mu`
+on $`E`. The box has measure $`2^d / \prod_i a(i)` times the covolume of $`L`
+({name}`Module.Basis.addHaar_weighted_box`), so it attains the upper bound
+$`(\prod_i \lambda_i) \cdot \mu(K) \le 2^d \cdot \operatorname{covolume}(L, \mu)`
+({name (scope := "TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond")}`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`).
+The cross-polytope has measure $`2^d / d! / \prod_i a(i)` times the covolume of $`L`
+({name}`Module.Basis.addHaar_weighted_crosspolytope`), so it attains the lower bound
+$`2^d / d! \cdot \operatorname{covolume}(L, \mu) \le (\prod_i \lambda_i) \cdot \mu(K)`
+({name (scope := "TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond")}`ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal`).
+Neither constant $`2^d` nor $`2^d / d!` can therefore be improved.
 
 ## Main results
 
-* `ZLattice.successiveMin_eq_of_crosspolytope_subset_of_subset_box`: a convex body between the
-  weighted cross-polytope and the weighted box has the weights as its successive minima.
-* `ZLattice.successiveMin_box`: the successive minima of the weighted box.
-* `ZLattice.successiveMin_crosspolytope`: the successive minima of the weighted cross-polytope.
-* `ZLattice.successiveMin_pi_box`, `ZLattice.successiveMin_pi_crosspolytope`: the same for the
-  standard lattice `ℤⁿ ⊆ ℝⁿ` in coordinates, without a choice of basis.
-* `ZLattice.prod_successiveMin_mul_measureReal_box`: the weighted box attains the upper bound of
-  Minkowski's second theorem.
-* `ZLattice.prod_successiveMin_mul_measureReal_crosspolytope`: the weighted cross-polytope attains
-  the lower bound of Minkowski's second theorem.
+* {forward}`ZLattice.successiveMin_eq_of_crosspolytope_subset_of_subset_box`: a convex body between
+  the weighted cross-polytope and the weighted box has the weights as its successive minima.
+* {forward}`ZLattice.successiveMin_box`: the successive minima of the weighted box.
+* {forward}`ZLattice.successiveMin_crosspolytope`: the successive minima of the weighted
+  cross-polytope.
+* {forward}`ZLattice.successiveMin_pi_box`, {forward}`ZLattice.successiveMin_pi_crosspolytope`: the
+  same for the standard lattice $`\mathbb{Z}^n \subseteq \mathbb{R}^n` in coordinates, without a
+  choice of basis.
+* {forward}`ZLattice.prod_successiveMin_mul_measureReal_box`: the weighted box attains the upper
+  bound of Minkowski's second theorem.
+* {forward}`ZLattice.prod_successiveMin_mul_measureReal_crosspolytope`: the weighted cross-polytope
+  attains the lower bound of Minkowski's second theorem.
 
 ## References
 
-* J.-H. Evertse, *Diophantine approximation, Chapter 2: Geometry of numbers*, lecture notes,
+* J.-H. Evertse, _Diophantine approximation, Chapter 2: Geometry of numbers_, lecture notes,
   Leiden University, 2023, §2.3, Examples 2 and 3 and Exercise 2.9.
 -/
 
@@ -68,11 +75,12 @@ namespace ZLattice
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {b : Basis (Fin (finrank ℝ E)) ℝ E}
   {a : Fin (finrank ℝ E) → ℝ} {K : ConvexBody E}
 
-/-- **The successive minima of a body between a weighted cross-polytope and a weighted box.** Let
-`b` be a basis of `E` and `a` positive nondecreasing weights. If the convex body `K` contains the
-weighted cross-polytope `{x | ∑ j, a j * |b.repr x j| ≤ 1}` and is contained in the weighted box
-`{x | ∀ j, a j * |b.repr x j| ≤ 1}`, then the successive minima of the lattice `span ℤ (range b)`
-with respect to `K` are the weights `a i`. -/
+/-- *The successive minima of a body between a weighted cross-polytope and a weighted box.* Let
+{lean}`b` be a basis of {lean}`E` and {lean}`a` positive nondecreasing weights. If the convex body
+{lean}`K` contains the weighted cross-polytope {lean}`{x | ∑ j, a j * |b.repr x j| ≤ 1}` and is
+contained in the weighted box {lean}`{x | ∀ j, a j * |b.repr x j| ≤ 1}`, then the successive minima
+of the lattice {lean}`span ℤ (Set.range b)` with respect to {lean}`K` are the weights {lean}`a i`.
+-/
 theorem successiveMin_eq_of_crosspolytope_subset_of_subset_box (ha : ∀ j, 0 < a j)
     (hmono : Monotone a) (hcross : {x | ∑ j, a j * |b.repr x j| ≤ 1} ⊆ (K : Set E))
     (hbox : (K : Set E) ⊆ {x | ∀ j, a j * |b.repr x j| ≤ 1}) (i : Fin (finrank ℝ E)) :
@@ -121,9 +129,10 @@ theorem successiveMin_eq_of_crosspolytope_subset_of_subset_box (ha : ∀ j, 0 < 
   rw [finrank_span_eq_card hv, Fintype.card_fin, Basis.finrank_flag, Fin.val_castSucc] at hle
   omega
 
-/-- **The successive minima of a weighted box.** Let `b` be a basis of `E` and `a` positive
-nondecreasing weights. The successive minima of the lattice `span ℤ (range b)` with respect to the
-weighted box `K = {x | ∀ j, a j * |b.repr x j| ≤ 1}` are the weights `a i`. -/
+/-- *The successive minima of a weighted box.* Let {lean}`b` be a basis of {lean}`E` and {lean}`a`
+positive nondecreasing weights. The successive minima of the lattice {lean}`span ℤ (Set.range b)`
+with respect to the weighted box {lean}`K = {x | ∀ j, a j * |b.repr x j| ≤ 1}` are the weights
+{lean}`a i`. -/
 theorem successiveMin_box (ha : ∀ j, 0 < a j) (hmono : Monotone a)
     (hK : (K : Set E) = {x | ∀ j, a j * |b.repr x j| ≤ 1}) (i : Fin (finrank ℝ E)) :
     successiveMin (span ℤ (Set.range b)) K i = a i :=
@@ -131,10 +140,10 @@ theorem successiveMin_box (ha : ∀ j, 0 < a j) (hmono : Monotone a)
     ((TauCeti.weighted_crosspolytope_subset_weighted_box (fun j ↦ (ha j).le) fun x ↦
       b.repr x).trans hK.ge) hK.le i
 
-/-- **The successive minima of a weighted cross-polytope.** Let `b` be a basis of `E` and `a`
-positive nondecreasing weights. The successive minima of the lattice `span ℤ (range b)` with
-respect to the weighted cross-polytope `K = {x | ∑ j, a j * |b.repr x j| ≤ 1}` are the weights
-`a i`. -/
+/-- *The successive minima of a weighted cross-polytope.* Let {lean}`b` be a basis of {lean}`E` and
+{lean}`a` positive nondecreasing weights. The successive minima of the lattice
+{lean}`span ℤ (Set.range b)` with respect to the weighted cross-polytope
+{lean}`K = {x | ∑ j, a j * |b.repr x j| ≤ 1}` are the weights {lean}`a i`. -/
 theorem successiveMin_crosspolytope (ha : ∀ j, 0 < a j) (hmono : Monotone a)
     (hK : (K : Set E) = {x | ∑ j, a j * |b.repr x j| ≤ 1}) (i : Fin (finrank ℝ E)) :
     successiveMin (span ℤ (Set.range b)) K i = a i :=
@@ -142,20 +151,23 @@ theorem successiveMin_crosspolytope (ha : ∀ j, 0 < a j) (hmono : Monotone a)
     (hK.le.trans (TauCeti.weighted_crosspolytope_subset_weighted_box (fun j ↦ (ha j).le) fun x ↦
       b.repr x)) i
 
-/-! ### The standard lattice `ℤⁿ ⊆ ℝⁿ`
+/-! ### The standard lattice $`\mathbb{Z}^n \subseteq \mathbb{R}^n`
 
-The statements above, in the coordinates of `Fin n → ℝ`. The successive minima are indexed by
-`Fin (finrank ℝ (Fin n → ℝ))`, which is `Fin n` only up to `Module.finrank_fin_fun`, so the weight
-attached to the `i`-th minimum is `w (i.cast (finrank_fin_fun ℝ))`. -/
+The statements above, in the coordinates of {forward_lean}`Fin n → ℝ`. The successive minima are
+indexed by {forward_lean}`Fin (finrank ℝ (Fin n → ℝ))`, which is {forward_lean}`Fin n` only up to
+{name}`Module.finrank_fin_fun`, so the weight attached to the $`i`-th minimum is
+$`w` evaluated at {name}`Fin.cast` of $`i` along {name}`Module.finrank_fin_fun`. -/
 
 section Pi
 
 variable {n : ℕ} {w : Fin n → ℝ} {C : ConvexBody (Fin n → ℝ)}
 
-/-- **The successive minima of `ℤⁿ` with respect to a body between a weighted cross-polytope and a
-weighted box.** If the convex body `C ⊆ ℝⁿ` contains `{x | ∑ j, w j * |x j| ≤ 1}` and is contained
-in `{x | ∀ j, w j * |x j| ≤ 1}` for positive nondecreasing weights `w`, then the successive
-minima of the standard lattice `ℤⁿ` with respect to `C` are the weights. -/
+/-- *The successive minima of $`\mathbb{Z}^n` with respect to a body between a weighted
+cross-polytope and a weighted box.* If the convex body $`C \subseteq \mathbb{R}^n` contains
+{lean}`{x : Fin n → ℝ | ∑ j, w j * |x j| ≤ 1}` and is contained in
+{lean}`{x : Fin n → ℝ | ∀ j, w j * |x j| ≤ 1}` for positive nondecreasing weights {lean}`w`, then
+the successive minima of the standard lattice $`\mathbb{Z}^n` with respect to {lean}`C` are the
+weights. -/
 theorem successiveMin_pi_eq_of_crosspolytope_subset_of_subset_box (hw : ∀ j, 0 < w j)
     (hmono : Monotone w) (hcross : {x | ∑ j, w j * |x j| ≤ 1} ⊆ (C : Set (Fin n → ℝ)))
     (hbox : (C : Set (Fin n → ℝ)) ⊆ {x | ∀ j, w j * |x j| ≤ 1})
@@ -173,9 +185,9 @@ theorem successiveMin_pi_eq_of_crosspolytope_subset_of_subset_box (hw : ∀ j, 0
   · simpa [hrepr, e.sum_comp fun j ↦ w j * |x j|] using hx
   · simpa [hrepr, e.forall_congr_left] using hbox hx
 
-/-- **The successive minima of `ℤⁿ` with respect to a weighted box.** For positive nondecreasing
-weights `w`, the successive minima of the standard lattice `ℤⁿ` with respect to the box
-`C = {x | ∀ j, w j * |x j| ≤ 1}` are the weights. -/
+/-- *The successive minima of $`\mathbb{Z}^n` with respect to a weighted box.* For positive
+nondecreasing weights {lean}`w`, the successive minima of the standard lattice $`\mathbb{Z}^n` with
+respect to the box {lean}`(C : Set (Fin n → ℝ)) = {x | ∀ j, w j * |x j| ≤ 1}` are the weights. -/
 theorem successiveMin_pi_box (hw : ∀ j, 0 < w j) (hmono : Monotone w)
     (hC : (C : Set (Fin n → ℝ)) = {x | ∀ j, w j * |x j| ≤ 1}) (i : Fin (finrank ℝ (Fin n → ℝ))) :
     successiveMin (span ℤ (Set.range (Pi.basisFun ℝ (Fin n)))) C i =
@@ -184,9 +196,11 @@ theorem successiveMin_pi_box (hw : ∀ j, 0 < w j) (hmono : Monotone w)
     ((TauCeti.weighted_crosspolytope_subset_weighted_box (fun j ↦ (hw j).le) id).trans hC.ge)
     hC.le i
 
-/-- **The successive minima of `ℤⁿ` with respect to a weighted cross-polytope.** For positive
-nondecreasing weights `w`, the successive minima of the standard lattice `ℤⁿ` with respect to the
-cross-polytope `C = {x | ∑ j, w j * |x j| ≤ 1}` are the weights. -/
+/-- *The successive minima of $`\mathbb{Z}^n` with respect to a weighted cross-polytope.* For
+positive nondecreasing weights {lean}`w`, the successive minima of the standard lattice
+$`\mathbb{Z}^n` with respect to the cross-polytope
+{lean}`(C : Set (Fin n → ℝ)) = {x | ∑ j, w j * |x j| ≤ 1}` are the weights.
+-/
 theorem successiveMin_pi_crosspolytope (hw : ∀ j, 0 < w j) (hmono : Monotone w)
     (hC : (C : Set (Fin n → ℝ)) = {x | ∑ j, w j * |x j| ≤ 1})
     (i : Fin (finrank ℝ (Fin n → ℝ))) :
@@ -202,11 +216,13 @@ section Measure
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **Equality in the upper bound of Minkowski's second theorem.** Let `b` be a basis of `E`, `a`
-positive nondecreasing weights and `μ` an additive Haar measure on `E`. The weighted box
-`K = {x | ∀ j, a j * |b.repr x j| ≤ 1}` satisfies `(∏ i, λ_i) * μ K = 2 ^ d * covolume L μ` for the
-lattice `L = span ℤ (range b)`, so the constant `2 ^ d` of
-`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume` is attained. -/
+/-- *Equality in the upper bound of Minkowski's second theorem.* Let {lean}`b` be a basis of
+{lean}`E`, {lean}`a` positive nondecreasing weights and {lean}`μ` an additive Haar measure on
+{lean}`E`. The weighted box {lean}`K = {x | ∀ j, a j * |b.repr x j| ≤ 1}` satisfies
+$`(\prod_i \lambda_i) \cdot \mu(K) = 2^d \cdot \operatorname{covolume}(L, \mu)` for the lattice
+$`L = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))`, so the constant $`2^d` of
+{name (scope := "TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond")}`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`
+is attained. -/
 theorem prod_successiveMin_mul_measureReal_box (ha : ∀ j, 0 < a j) (hmono : Monotone a)
     (hK : (K : Set E) = {x | ∀ j, a j * |b.repr x j| ≤ 1}) (μ : Measure E := by volume_tac)
     [μ.IsAddHaarMeasure] :
@@ -220,13 +236,13 @@ theorem prod_successiveMin_mul_measureReal_box (ha : ∀ j, 0 < a j) (hmono : Mo
     Fintype.card_fin, ← measureReal_def]
   field_simp
 
-/-- **Equality in the lower bound of Minkowski's second theorem.** Let `b` be a basis of `E`, `a`
-positive nondecreasing weights and `μ` an additive Haar measure on `E`. The weighted
-cross-polytope `K = {x | ∑ j, a j * |b.repr x j| ≤ 1}` satisfies
-`(∏ i, λ_i) * μ K = 2 ^ d / d! * covolume L μ` for the lattice `L = span ℤ (range b)`, so the
-constant `2 ^ d / d!` of
-`ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal` is
-attained. -/
+/-- *Equality in the lower bound of Minkowski's second theorem.* Let {lean}`b` be a basis of
+{lean}`E`, {lean}`a` positive nondecreasing weights and {lean}`μ` an additive Haar measure on
+{lean}`E`. The weighted cross-polytope {lean}`K = {x | ∑ j, a j * |b.repr x j| ≤ 1}` satisfies
+$`(\prod_i \lambda_i) \cdot \mu(K) = 2^d / d! \cdot \operatorname{covolume}(L, \mu)` for the lattice
+$`L = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))`, so the constant $`2^d / d!` of
+{name (scope := "TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond")}`ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal`
+is attained. -/
 theorem prod_successiveMin_mul_measureReal_crosspolytope (ha : ∀ j, 0 < a j)
     (hmono : Monotone a) (hK : (K : Set E) = {x | ∑ j, a j * |b.repr x j| ≤ 1})
     (μ : Measure E := by volume_tac) [μ.IsAddHaarMeasure] :

@@ -20,46 +20,55 @@ import TauCeti.Data.Set.Card
 import TauCeti.Data.ZMod.IntCast
 import TauCeti.NumberTheory.PrimeFactors.Bounds
 import TauCeti.RingTheory.KrullDimension.GenericFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The large-prime half of the geometric sieve
 
-Let `Y = Spec (ℤ[x₁, …, xₙ] ⧸ I)` be a closed subscheme of `𝔸ⁿ_ℤ` of codimension at least `n - d`,
-that is, of Krull dimension at most `d + 1`, and let `B ⊆ ℝⁿ` be bounded. Then for `r ≥ 1` the pairs
-`(a, p)` with `a ∈ r • B ∩ ℤⁿ` not on `Y(ℤ)`, `p > r` prime and `a mod p ∈ Y(𝔽_p)` number at most
-`C · r ^ (d + 1)`, with `C` depending only on `B` and `Y`. Together with the small-prime estimate
-of `TauCeti.NumberTheory.GeometricSieve.SmallPrimes` and the lattice-point bound for `Y(ℤ)` of
-`TauCeti.NumberTheory.GeometricSieve.LatticePoints`, this bounds the points of `r • B ∩ ℤⁿ`
-reducing into `Y` modulo some prime `p > M`.
+Let $`Y = \operatorname{Spec} (\mathbb{Z}[x_1, \ldots, x_n] / I)` be a closed subscheme of
+$`\mathbb{A}^n_{\mathbb{Z}}` of codimension at least $`n - d`, that is, of Krull dimension at most
+$`d + 1`, and let $`B \subseteq \mathbb{R}^n` be bounded. Then for $`r \ge 1` the pairs $`(a, p)`
+with $`a \in r \cdot B \cap \mathbb{Z}^n` not on $`Y(\mathbb{Z})`, $`p > r` prime and
+$`a \bmod p \in Y(\mathbb{F}_p)` number at most $`C \cdot r^{d + 1}`, with $`C` depending only on
+$`B` and $`Y`. Together with the small-prime estimate of
+{module -checked}`TauCeti.NumberTheory.GeometricSieve.SmallPrimes` and the lattice-point bound for
+$`Y(\mathbb{Z})` of {module -checked}`TauCeti.NumberTheory.GeometricSieve.LatticePoints`, this
+bounds the points of $`r \cdot B \cap \mathbb{Z}^n` reducing into $`Y` modulo some prime $`p > M`.
 
-The points of `Y(ℤ)` are excluded: each of them reduces into `Y(𝔽_p)` for every prime `p`. It is
-enough that the generic fibre `Y_ℚ` have dimension at most `d`.
+The points of $`Y(\mathbb{Z})` are excluded: each of them reduces into $`Y(\mathbb{F}_p)` for every
+prime $`p`. It is enough that the generic fibre $`Y_{\mathbb{Q}}` have dimension at most $`d`.
 
-The proof needs no decomposition of `Y`. Take the integral equations of a linear Noether
-normalization of `Y_ℚ` (`TauCeti.GeometricSieve.exists_leadingCoeff_eq_C_mul_eval₂_mem`): integral
-linear forms `L = (L₁, …, L_e)` with `e ≤ d`, and polynomials `Qⱼ(y; T)` with nonzero integer
-leading coefficients `cⱼ`, such that a nonzero integer multiple `nⱼ Gⱼ` of `Gⱼ = Qⱼ(L; xⱼ)` lies
-in `I`. Discard the finitely many primes dividing some `cⱼ` or `nⱼ`; they contribute `O(1)` pairs.
-For the others, `a mod p ∈ Y(𝔽_p)` gives `Gⱼ(a) ≡ 0 mod p` for every `j`.
+The proof needs no decomposition of $`Y`. Take the integral equations of a linear Noether
+normalization of $`Y_{\mathbb{Q}}`
+({name}`TauCeti.GeometricSieve.exists_leadingCoeff_eq_C_mul_eval₂_mem`): integral linear forms
+$`L = (L_1, \ldots, L_e)` with $`e \le d`, and polynomials $`Q_j(y; T)` with nonzero integer leading
+coefficients $`c_j`, such that a nonzero integer multiple $`n_j G_j` of $`G_j = Q_j(L; x_j)` lies in
+$`I`. Discard the finitely many primes dividing some $`c_j` or $`n_j`; they contribute $`O(1)`
+pairs. For the others, $`a \bmod p \in Y(\mathbb{F}_p)` gives $`G_j(a) \equiv 0 \pmod{p}` for every
+$`j`.
 
-* If `Gⱼ(a) = Qⱼ(L(a); aⱼ)` is nonzero for some `j`, then it is an integer of size `O(r ^ D)`, so
-  it has `O(1)` prime divisors `p > r`. The pair `(L(a), aⱼ)` takes `O(r ^ (e + 1))` values. Given
-  `L(a)` and `p`, each coordinate `aᵢ` lies in one of at most `deg Qᵢ` residue classes modulo `p`,
-  and since `p > r` each class meets the interval `[-O(r), O(r)]` in `O(1)` integers.
-* If every `Gⱼ(a)` vanishes, then each `aⱼ` is one of the at most `deg Qⱼ` integer roots of
-  `Qⱼ(L(a); T)`, and `L(a)` takes `O(r ^ e)` values. Since `a ∉ Y(ℤ)`, one of finitely many fixed
-  generators `g` of `I` has `g(a) ≠ 0`, and `p` is one of its `O(1)` prime divisors `p > r`.
+* If $`G_j(a) = Q_j(L(a); a_j)` is nonzero for some $`j`, then it is an integer of size $`O(r^D)`,
+  so it has $`O(1)` prime divisors $`p > r`. The pair $`(L(a), a_j)` takes $`O(r^{e + 1})` values.
+  Given $`L(a)` and $`p`, each coordinate $`a_i` lies in one of at most $`\deg Q_i` residue classes
+  modulo $`p`, and since $`p > r` each class meets the interval $`[-O(r), O(r)]` in $`O(1)`
+  integers.
+* If every $`G_j(a)` vanishes, then each $`a_j` is one of the at most $`\deg Q_j` integer roots of
+  $`Q_j(L(a); T)`, and $`L(a)` takes $`O(r^e)` values. Since $`a \notin Y(\mathbb{Z})`, one of
+  finitely many fixed generators $`g` of $`I` has $`g(a) \ne 0`, and $`p` is one of its $`O(1)`
+  prime divisors $`p > r`.
 
 ## Main results
 
-* `TauCeti.GeometricSieve.exists_card_primeFactors_eval_le`: the values of a fixed integral
-  polynomial at the integer points of `r • B` have `O(1)` prime divisors `p > r`.
-* `TauCeti.GeometricSieve.exists_finite_and_ncard_pairs_large_prime_le_of_ringKrullDim_map_le`: the
-  bound for pairs when the generic fibre has dimension at most `d`.
-* `TauCeti.GeometricSieve.exists_finite_and_ncard_pairs_large_prime_le`: the bound for pairs when
-  `Y` has dimension at most `d + 1`.
-* `TauCeti.GeometricSieve.exists_finite_and_ncard_exists_large_prime_le`: the same bound for the
-  points `a` reducing into `Y(𝔽_p)` for at least one prime `p > r`.
+* {forward}`TauCeti.GeometricSieve.exists_card_primeFactors_eval_le`: the values of a fixed integral
+  polynomial at the integer points of $`r \cdot B` have $`O(1)` prime divisors $`p > r`.
+* {forward}`TauCeti.GeometricSieve.exists_finite_and_ncard_pairs_large_prime_le_of_ringKrullDim_map_le`:
+  the bound for pairs when the generic fibre has dimension at most $`d`.
+* {forward}`TauCeti.GeometricSieve.exists_finite_and_ncard_pairs_large_prime_le`: the bound for
+  pairs when $`Y` has dimension at most $`d + 1`.
+* {forward}`TauCeti.GeometricSieve.exists_finite_and_ncard_exists_large_prime_le`: the same bound
+  for the points $`a` reducing into $`Y(\mathbb{F}_p)` for at least one prime $`p > r`.
 
 ## References
 
@@ -76,7 +85,8 @@ namespace TauCeti.GeometricSieve
 
 variable {ι : Type*}
 
-/-- `TauCeti.GeometricSieve.exists_card_primeFactors_eval_le` for finitely many variables. -/
+/-- {forward}`TauCeti.GeometricSieve.exists_card_primeFactors_eval_le` for finitely many variables.
+-/
 private theorem exists_card_primeFactors_eval_le_of_finite {σ : Type*} [Finite σ]
     (P : MvPolynomial σ ℤ) {B : Set (σ → ℝ)} (hB : Bornology.IsBounded B) :
     ∃ c : ℕ, ∀ r : ℝ, 1 ≤ r → ∀ w : σ → ℤ, (fun i ↦ (w i : ℝ)) ∈ r • B →
@@ -102,9 +112,9 @@ private theorem exists_card_primeFactors_eval_le_of_finite {σ : Type*} [Finite 
     _ = P.l1Norm * R' ^ P.totalDegree * r ^ P.totalDegree := by ring
     _ ≤ 2 ^ c * r ^ P.totalDegree := by gcongr
 
-/-- **Large prime divisors of polynomial values.** The values of a fixed integral polynomial `P` at
-the integer points of `r • B`, for bounded `B`, have boundedly many prime divisors `p > r`,
-uniformly in `r ≥ 1`: the values are nonzero integers of size `O(r ^ D)`, or zero. -/
+/-- *Large prime divisors of polynomial values.* The values of a fixed integral polynomial {lean}`P`
+at the integer points of $`r \cdot B`, for bounded {lean}`B`, have boundedly many prime divisors
+$`p > r`, uniformly in $`r \ge 1`: the values are nonzero integers of size $`O(r^D)`, or zero. -/
 theorem exists_card_primeFactors_eval_le {σ : Type*} (P : MvPolynomial σ ℤ)
     {B : Set (σ → ℝ)} (hB : Bornology.IsBounded B) :
     ∃ c : ℕ, ∀ r : ℝ, 1 ≤ r → ∀ w : σ → ℤ, (fun i ↦ (w i : ℝ)) ∈ r • B →
@@ -123,9 +133,9 @@ theorem exists_card_primeFactors_eval_le {σ : Type*} (P : MvPolynomial σ ℤ)
     funext i
     simpa [π] using congrFun hxw i⟩)
 
-/-- For `p > r` not dividing the leading coefficients `cᵢ`, the points of the box
-`[-⌊r R⌋, ⌊r R⌋] ^ ι` whose coordinates `aᵢ` are roots modulo `p` of `Qᵢ(b; T)` number at most
-`∏ᵢ deg Qᵢ · (⌊2 R⌋ + 2)`. -/
+/-- For $`p > r` not dividing the leading coefficients $`c_i`, the points of the box
+$`[-\lfloor r R\rfloor, \lfloor r R\rfloor]^{\iota}` whose coordinates $`a_i` are roots modulo
+{lean}`p` of $`Q_i(b; T)` number at most $`\prod_i \deg Q_i \cdot (\lfloor 2 R\rfloor + 2)`. -/
 private theorem card_piFinset_filter_eval_eq_zero_le [Fintype ι] [DecidableEq ι] {e : ℕ}
     (Q : ι → Polynomial (MvPolynomial (Fin e) ℤ)) (c : ι → ℤ)
     (hQ : ∀ j, (Q j).leadingCoeff = C (c j)) {p : ℕ} [Fact p.Prime]
@@ -155,8 +165,8 @@ private theorem card_piFinset_filter_eval_eq_zero_le [Fintype ι] [DecidableEq �
         Nat.mul_le_mul_right _ ((Multiset.toFinset_card_le _).trans
           ((Polynomial.card_roots' _).trans Polynomial.natDegree_map_le))
 
-/-- The pairs `(a, p)` with `a ∈ r • B` and `r < p ≤ M₀` are finite in number and bounded
-independently of `r ≥ 1`. -/
+/-- The pairs $`(a, p)` with $`a \in r \cdot B` and $`r < p \le M_0` are finite in number and
+bounded independently of $`r \ge 1`. -/
 private theorem exists_finite_ncard_pairs_le_of_le [Finite ι] {B : Set (ι → ℝ)}
     (hB : Bornology.IsBounded B) (M₀ : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ r : ℝ, 1 ≤ r →
@@ -190,8 +200,8 @@ private theorem exists_finite_ncard_pairs_le_of_le [Finite ι] {B : Set (ι → 
       _ ≤ K * r ^ Fintype.card ι * (M₀ + 1) := by gcongr; exact hcount r hr
       _ ≤ K * M₀ ^ Fintype.card ι * (M₀ + 1) := by gcongr
 
-/-- The pairs `(a, p)` with `a ∈ r • B` off `Y(ℤ)`, `p > r` prime and `a mod p ∈ Y(𝔽_p)` at which
-every `Gⱼ = Qⱼ(L; xⱼ)` vanishes number `O(r ^ e)`. -/
+/-- The pairs $`(a, p)` with $`a \in r \cdot B` off $`Y(\mathbb{Z})`, $`p > r` prime and
+$`a \bmod p \in Y(\mathbb{F}_p)` at which every $`G_j = Q_j(L; x_j)` vanishes number $`O(r^e)`. -/
 private theorem exists_finite_ncard_pairs_forall_eq_zero_le [Fintype ι]
     (I : Ideal (MvPolynomial ι ℤ)) {e : ℕ} (M : Matrix (Fin e) ι ℤ)
     (Q : ι → Polynomial (MvPolynomial (Fin e) ℤ)) (c : ι → ℤ) (hc : ∀ j, c j ≠ 0)
@@ -257,8 +267,8 @@ private theorem exists_finite_ncard_pairs_forall_eq_zero_le [Fintype ι]
       _ ≤ K * r ^ e * N := by gcongr
       _ = K * N * r ^ e := by ring
 
-/-- The polynomial `Q(y; T)` evaluated at `y = M a` and `T = aⱼ` is a polynomial `H` evaluated at
-the image `(aⱼ, M a)` of `a` under an integral matrix `M'`. -/
+/-- The polynomial $`Q(y; T)` evaluated at $`y = M a` and $`T = a_j` is a polynomial $`H` evaluated
+at the image $`(a_j, M a)` of $`a` under an integral matrix $`M'`. -/
 private theorem exists_eval_mulVec_eq [Fintype ι] {e : ℕ}
     (M : Matrix (Fin e) ι ℤ) (Q : Polynomial (MvPolynomial (Fin e) ℤ)) (j : ι) :
     ∃ (M' : Matrix (Option (Fin e)) ι ℤ) (H : MvPolynomial (Option (Fin e)) ℤ),
@@ -275,9 +285,10 @@ private theorem exists_eval_mulVec_eq [Fintype ι] {e : ℕ}
   rw [h]
   simp [M', Matrix.mulVec, dotProduct]
 
-/-- The pairs `(a, p)` with `a ∈ r • B`, `p > max(r, M₀)` prime and `Gᵢ(a) ≡ 0 mod p` for every
-`i`, at which a given `Gⱼ = Qⱼ(L; xⱼ)` does not vanish, number `O(r ^ (e + 1))`, provided that
-the primes `p > M₀` divide none of the leading coefficients `cᵢ`. -/
+/-- The pairs $`(a, p)` with $`a \in r \cdot B`, $`p > \max(r, M_0)` prime and
+$`G_i(a) \equiv 0 \pmod{p}` for every $`i`, at which a given $`G_j = Q_j(L; x_j)` does not vanish,
+number $`O(r^{e + 1})`, provided that the primes $`p > M_0` divide none of the leading coefficients
+$`c_i`. -/
 private theorem exists_finite_ncard_pairs_ne_zero_le [Fintype ι] {e : ℕ} (M : Matrix (Fin e) ι ℤ)
     (Q : ι → Polynomial (MvPolynomial (Fin e) ℤ)) (c : ι → ℤ)
     (hQ : ∀ j, (Q j).leadingCoeff = C (c j)) (G : ι → MvPolynomial ι ℤ)
@@ -345,9 +356,9 @@ private theorem exists_finite_ncard_pairs_ne_zero_le [Fintype ι] {e : ℕ} (M :
       _ ≤ K * r ^ (e + 1) * N := by gcongr
       _ = K * N * r ^ (e + 1) := by ring
 
-/-- A set covered by `T₁`, `T₂` and the `T₃ j`, of sizes at most `C₁`, `C₂ r ^ e` and
-`C₃ j r ^ (e + 1)`, is finite with at most `(C₁ + C₂ + ∑ⱼ C₃ j) r ^ (d + 1)` elements when `r ≥ 1`
-and `e ≤ d`. -/
+/-- A set covered by {lean}`T₁`, {lean}`T₂` and the $`T_3 j`, of sizes at most {lean}`C₁`,
+$`C_2 r^e` and $`C_3 j r^{e + 1}`, is finite with at most $`(C_1 + C_2 + \sum_j C_3 j) r^{d + 1}`
+elements when $`r \ge 1` and $`e \le d`. -/
 private theorem finite_and_ncard_le_of_subset_union [Fintype ι] {α : Type*} {S T₁ T₂ : Set α}
     {T₃ : ι → Set α} (hS : S ⊆ T₁ ∪ T₂ ∪ ⋃ j ∈ (univ : Finset ι), T₃ j) {C₁ C₂ r : ℝ}
     {C₃ : ι → ℝ} {e d : ℕ} (hed : e ≤ d) (hr : 1 ≤ r) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂)
@@ -375,11 +386,13 @@ private theorem finite_and_ncard_le_of_subset_union [Fintype ι] {α : Type*} {S
             mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hr (by omega)) (hC₃ j))
     _ = (C₁ + C₂ + ∑ j, C₃ j) * r ^ (d + 1) := by rw [add_mul, add_mul, sum_mul]
 
-/-- **The geometric sieve for large primes.** Let `I` be an ideal of `ℤ[ι]` such that the generic
-fibre `ℚ[ι] ⧸ I ℚ[ι]` of `Y = Spec (ℤ[ι] ⧸ I)` has Krull dimension at most `d`, and let
-`B ⊆ ℝ^ι` be bounded. There is a constant `C` such that for every `r ≥ 1` the pairs `(a, p)` with
-`a ∈ r • B ∩ ℤ^ι` not in `Y(ℤ)`, `p > r` prime and `a mod p ∈ Y(𝔽_p)` are finite in number, and
-number at most `C · r ^ (d + 1)`. -/
+/-- *The geometric sieve for large primes.* Let {lean}`I` be an ideal of $`\mathbb{Z}[\iota]` such
+that the generic fibre $`\mathbb{Q}[\iota] / I \mathbb{Q}[\iota]` of
+$`Y = \operatorname{Spec} (\mathbb{Z}[\iota] / I)` has Krull dimension at most {lean}`d`, and let
+$`B \subseteq \mathbb{R}^{\iota}` be bounded. There is a constant {name}`C` such that for every
+$`r \ge 1` the pairs $`(a, p)` with $`a \in r \cdot B \cap \mathbb{Z}^{\iota}` not in
+$`Y(\mathbb{Z})`, $`p > r` prime and $`a \bmod p \in Y(\mathbb{F}_p)` are finite in number, and
+number at most $`C \cdot r^{d + 1}`. -/
 theorem exists_finite_and_ncard_pairs_large_prime_le_of_ringKrullDim_map_le [Finite ι]
     (I : Ideal (MvPolynomial ι ℤ)) {d : ℕ}
     (hd : ringKrullDim (MvPolynomial ι ℚ ⧸ I.map (map (Int.castRingHom ℚ))) ≤ d)
@@ -425,11 +438,13 @@ theorem exists_finite_and_ncard_pairs_large_prime_le_of_ringKrullDim_map_le [Fin
   rw [map_mul, aeval_C, algebraMap_int_eq, eq_intCast] at h
   exact (mul_eq_zero.mp h).resolve_left (hM₀ p hpM (.inr i))
 
-/-- **The geometric sieve for large primes**, for `Y = Spec (ℤ[ι] ⧸ I)` of Krull dimension at most
-`d + 1`, that is, of codimension at least `n - d` in `𝔸ⁿ_ℤ` for `ι` of cardinality `n`. For
-bounded `B ⊆ ℝ^ι` there is a constant `C` such that for every `r ≥ 1` the pairs `(a, p)` with
-`a ∈ r • B ∩ ℤ^ι` not in `Y(ℤ)`, `p > r` prime and `a mod p ∈ Y(𝔽_p)` are finite in number, and
-number at most `C · r ^ (d + 1)`. -/
+/-- *The geometric sieve for large primes*, for $`Y = \operatorname{Spec} (\mathbb{Z}[\iota] / I)`
+of Krull dimension at most $`d + 1`, that is, of codimension at least $`n - d` in
+$`\mathbb{A}^n_{\mathbb{Z}}` for {lean}`ι` of cardinality $`n`. For bounded
+$`B \subseteq \mathbb{R}^{\iota}` there is a constant {name}`C` such that for every $`r \ge 1` the
+pairs $`(a, p)` with $`a \in r \cdot B \cap \mathbb{Z}^{\iota}` not in $`Y(\mathbb{Z})`, $`p > r`
+prime and $`a \bmod p \in Y(\mathbb{F}_p)` are finite in number, and number at most
+$`C \cdot r^{d + 1}`. -/
 theorem exists_finite_and_ncard_pairs_large_prime_le [Finite ι] (I : Ideal (MvPolynomial ι ℤ))
     {d : ℕ} (hd : ringKrullDim (MvPolynomial ι ℤ ⧸ I) ≤ d + 1)
     {B : Set (ι → ℝ)} (hB : Bornology.IsBounded B) :
@@ -443,10 +458,12 @@ theorem exists_finite_and_ncard_pairs_large_prime_le [Finite ι] (I : Ideal (MvP
   exists_finite_and_ncard_pairs_large_prime_le_of_ringKrullDim_map_le I
     (ringKrullDim_quotient_map_map_intCastRingHom_le I hd) hB
 
-/-- **The geometric sieve for large primes, counting points.** Let `Y = Spec (ℤ[ι] ⧸ I)` have Krull
-dimension at most `d + 1`, and let `B ⊆ ℝ^ι` be bounded. There is a constant `C` such that for
-every `r ≥ 1` the points `a ∈ r • B ∩ ℤ^ι` not in `Y(ℤ)` that reduce into `Y(𝔽_p)` for at least
-one prime `p > r` are finite in number, and number at most `C · r ^ (d + 1)`. -/
+/-- *The geometric sieve for large primes, counting points.* Let
+$`Y = \operatorname{Spec} (\mathbb{Z}[\iota] / I)` have Krull dimension at most $`d + 1`, and let
+$`B \subseteq \mathbb{R}^{\iota}` be bounded. There is a constant {name}`C` such that for every
+$`r \ge 1` the points $`a \in r \cdot B \cap \mathbb{Z}^{\iota}` not in $`Y(\mathbb{Z})` that reduce
+into $`Y(\mathbb{F}_p)` for at least one prime $`p > r` are finite in number, and number at most
+$`C \cdot r^{d + 1}`. -/
 theorem exists_finite_and_ncard_exists_large_prime_le [Finite ι] (I : Ideal (MvPolynomial ι ℤ))
     {d : ℕ} (hd : ringKrullDim (MvPolynomial ι ℤ ⧸ I) ≤ d + 1)
     {B : Set (ι → ℝ)} (hB : Bornology.IsBounded B) :

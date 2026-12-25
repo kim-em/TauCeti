@@ -9,32 +9,43 @@ public import TauCeti.NumberTheory.EllipticDivisibilitySequence.Recurrence
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An elliptic net from its two doubling recurrences
 
-For an odd sequence vanishing at zero, with `W 1` and `W 2` nonzerodivisors, the full elliptic
-net relation is equivalent to the odd doubling recurrence from `m = 2` and the even doubling
-recurrence from `m = 3`. The corresponding elliptic-sequence criterion follows as well.
+For an odd sequence vanishing at zero, with $`W(1)` and $`W(2)` nonzerodivisors, the full elliptic
+net relation is equivalent to the odd doubling recurrence from $`m = 2` and the even doubling
+recurrence from $`m = 3`. The corresponding elliptic-sequence criterion follows as well.
 
 ## Main results
 
-* `IsEllipticNet.of_rel`: the bounded doubling recurrences in relator form imply the net relation.
-* `isEllipticNet_iff`: the net relation is equivalent to the two bounded doubling recurrences.
-* `isEllipticSequence_iff`: the corresponding equivalence for the three-index sequence relation.
+* {forward}`IsEllipticNet.of_rel`: the bounded doubling recurrences in relator form imply the net
+  relation.
+* {forward}`isEllipticNet_iff`: the net relation is equivalent to the two bounded doubling
+  recurrences.
+* {forward}`isEllipticSequence_iff`: the corresponding equivalence for the three-index sequence
+  relation.
 
-Mathlib's `IsEllipticNet.of_even_odd` supplies the reverse implication once the recurrences
+Mathlib's {name}`IsEllipticNet.of_even_odd` supplies the reverse implication once the recurrences
 are extended to all integer indices. Oddness reduces negative indices to nonnegative ones,
-and the omitted small indices follow from `W 0 = 0` and oddness.
+and the omitted small indices follow from $`W(0) = 0` and oddness.
 
 ## Provenance
 
-The bounded recurrence criteria adapt D. K. Angdinata's
-`IsEllSequence.of_oddRec_evenRec` in `LutzNagell/EllipticDivisibilitySequence.lean`, AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0, `main` at `1c1c74664e40071c2c2165bc55ca2616a67ccd6b`).
-That file credits David Kurniadi Angdinata as its author. The descent is supplied by Mathlib's
-`IsEllipticNet.of_even_odd`; the sequence criterion follows by
-`IsEllipticNet.isEllipticSequence`.
+The bounded recurrence criteria adapt D. K. Angdinata's criterion for elliptic sequences from the
+odd and even recurrences in
+[LutzNagell/EllipticDivisibilitySequence.lean][EllipticDivisibilitySequence], AINTLIB
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0, main branch at
+[1c1c74664e40071c2c2165bc55ca2616a67ccd6b][AINTLIB-1c1c746]). That file credits David Kurniadi
+Angdinata as its author. The descent is supplied by Mathlib's {name}`IsEllipticNet.of_even_odd`; the
+sequence criterion follows by {name}`IsEllipticNet.isEllipticSequence`.
+
+[EllipticDivisibilitySequence]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/EllipticDivisibilitySequence.lean
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-1c1c746]: https://github.com/CBirkbeck/AINTLIB/tree/1c1c74664e40071c2c2165bc55ca2616a67ccd6b
 -/
 
 public section
@@ -45,9 +56,9 @@ open scoped nonZeroDivisors
 
 variable {R : Type*} [CommRing R] {W : ℤ → R}
 
-/-- **An elliptic net from the two doubling recurrences.** A sequence that is odd, vanishes at
-`0`, has `W 1` and `W 2` nonzerodivisors, and satisfies the odd recurrence from `m = 2` and the
-even one from `m = 3`, satisfies the full four-index relation at *every* quadruple. -/
+/-- *An elliptic net from the two doubling recurrences.* A sequence that is odd, vanishes at $`0`,
+has {lean}`W 1` and {lean}`W 2` nonzerodivisors, and satisfies the odd recurrence from $`m = 2` and
+the even one from $`m = 3`, satisfies the full four-index relation at _every_ quadruple. -/
 theorem of_rel (odd : W.Odd) (zero : W 0 = 0) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰)
     (oddRec : ∀ m : ℤ, 2 ≤ m → rel W (m + 1) m 1 0 = 0)
     (evenRec : ∀ m : ℤ, 3 ≤ m → rel W (m + 1) (m - 1) 1 0 = 0) :
@@ -75,16 +86,17 @@ theorem of_rel (odd : W.Odd) (zero : W 0 = 0) (one : W 1 ∈ R⁰) (two : W 2 �
 
 end IsEllipticNet
 
-/-- **Being an elliptic net is exactly satisfying the two doubling recurrences.** For a sequence
-that is odd, vanishes at `0` and has `W 1`, `W 2` nonzerodivisors, the **four**-index relation at
-every quadruple is equivalent to the odd recurrence from `m = 2` and the even one from `m = 3` —
-finitely many equations per index rather than a condition on quadruples.
+/-- *Being an elliptic net is exactly satisfying the two doubling recurrences.* For a sequence that
+is odd, vanishes at $`0` and has {lean}`W 1`, {lean}`W 2` nonzerodivisors, the *four*-index relation
+at every quadruple is equivalent to the odd recurrence from $`m = 2` and the even one from $`m = 3`
+— finitely many equations per index rather than a condition on quadruples.
 
-Under these hypotheses, therefore, being an elliptic net and being an elliptic sequence are the
-same condition. They are not the same condition in general: `normEDS b c d` at arbitrary
-parameters need not have `W 2 = b` a nonzerodivisor, and Mathlib's `IsEllipticNet.normEDS`
-obtains the net there without this equivalence. The reverse implication here uses Mathlib's
-`IsEllipticNet.of_even_odd`, via the bounded-index criterion `IsEllipticNet.of_rel`. -/
+Under these hypotheses, therefore, being an elliptic net and being an elliptic sequence are the same
+condition. They are not the same condition in general: $`\operatorname{normEDS}(b, c, d)` at
+arbitrary parameters need not have $`W(2) = b` a nonzerodivisor, and Mathlib's
+{name}`IsEllipticNet.normEDS` obtains the net there without this equivalence. The reverse
+implication here uses Mathlib's {name}`IsEllipticNet.of_even_odd`, via the bounded-index criterion
+{name}`IsEllipticNet.of_rel`. -/
 theorem isEllipticNet_iff {R : Type*} [CommRing R] {W : ℤ → R} (odd : W.Odd) (zero : W 0 = 0)
     (one : W 1 ∈ nonZeroDivisors R) (two : W 2 ∈ nonZeroDivisors R) :
     IsEllipticNet W ↔
@@ -99,13 +111,13 @@ theorem isEllipticNet_iff {R : Type*} [CommRing R] {W : ℤ → R} (odd : W.Odd)
   · rw [IsEllipticNet.rel_even]
     linear_combination heven m hm
 
-/-- **Being an elliptic sequence is exactly satisfying the two doubling recurrences.** For a
-sequence that is odd, vanishes at `0` and has `W 1`, `W 2` nonzerodivisors, the whole
-three-index relation is equivalent to the odd recurrence from `m = 2` and the even one from
-`m = 3` — finitely many equations per index rather than a condition on triples.
+/-- *Being an elliptic sequence is exactly satisfying the two doubling recurrences.* For a
+sequence that is odd, vanishes at $`0` and has {lean}`W 1`, {lean}`W 2` nonzerodivisors, the whole
+three-index relation is equivalent to the odd recurrence from $`m = 2` and the even one from
+$`m = 3` — finitely many equations per index rather than a condition on triples.
 
-This is the classical statement, about the predicate `IsEllipticSequence`; `isEllipticNet_iff`
-is its four-index strengthening. -/
+This is the classical statement, about the predicate {name}`IsEllipticSequence`;
+{name}`isEllipticNet_iff` is its four-index strengthening. -/
 theorem isEllipticSequence_iff {R : Type*} [CommRing R] {W : ℤ → R} (odd : W.Odd) (zero : W 0 = 0)
     (one : W 1 ∈ nonZeroDivisors R) (two : W 2 ∈ nonZeroDivisors R) :
     IsEllipticSequence W ↔

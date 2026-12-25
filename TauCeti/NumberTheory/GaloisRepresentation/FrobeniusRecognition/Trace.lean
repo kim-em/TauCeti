@@ -6,39 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognition of global Galois representations by Frobenius traces
 
-Let `F` be a number field and `ρ` a continuous representation of `G_F` over a commutative ring.
-If `ρ` is unramified at a finite place `v`, all arithmetic Frobenius lifts above `v` have the same
-trace under `ρ` (`TauCeti.ContinuousRep.IsUnramifiedAt.trace_apply_eq`). Equivalently, the character
-is constant on the Frobenius set of the singleton `{v}`
-(`IsUnramifiedAt.character_eq_of_mem_frobeniusSet`).
+Let $`F` be a number field and $`\rho` a continuous representation of $`G_F` over a commutative
+ring. If $`\rho` is unramified at a finite place $`v`, all arithmetic Frobenius lifts above $`v`
+have the same trace under $`\rho` ({name}`TauCeti.ContinuousRep.IsUnramifiedAt.trace_apply_eq`).
+Equivalently, the character is constant on the Frobenius set of the singleton $`\{v\}`
+({forward (full := TauCeti.ContinuousRep.IsUnramifiedAt.character_eq_of_mem_frobeniusSet)}`IsUnramifiedAt.character_eq_of_mem_frobeniusSet`).
 
-Frobenius lifts above a set `Pl` of places of Dirichlet density one are dense in `G_F`, so the trace
-form of recognition on a dense subset
-(`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dense`)
-gives recognition by Frobenius traces. Let `ρ₁`, `ρ₂` be continuous representations of `G_F` of the
-same dimension `n` over topological fields `E₁`, `E₂` with continuous embeddings into a common
-Hausdorff topological field `E` in which `n!` is nonzero. If both are unramified at every place of
-`Pl` and their Frobenius traces agree in `E` there, their scalar extensions to `E` have equivalent
-semisimplifications, and are equivalent when they are semisimple. No finiteness of the
-ramification sets is assumed.
+Frobenius lifts above a set $`Pl` of places of Dirichlet density one are dense in $`G_F`, so the
+trace form of recognition on a dense subset
+({name}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dense`)
+gives recognition by Frobenius traces. Let $`\rho_1`, $`\rho_2` be continuous representations of
+$`G_F` of the same dimension $`n` over topological fields $`E_1`, $`E_2` with continuous embeddings
+into a common Hausdorff topological field $`E` in which $`n!` is nonzero. If both are unramified at
+every place of $`Pl` and their Frobenius traces agree in $`E` there, their scalar extensions to $`E`
+have equivalent semisimplifications, and are equivalent when they are semisimple. No finiteness of
+the ramification sets is assumed.
 
 ## Main results
 
-* `ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_frobeniusSet`,
-  `ContinuousRep.nonempty_equiv_baseChange_of_character_map_eq_of_frobeniusSet`: agreement
-  of the mapped traces on the Frobenius set of a set of places of density one.
-* `ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_character_eq`,
-  `ContinuousRep.nonempty_equiv_baseChange_of_frobenius_character_eq`: the same
-  conclusions from unramifiedness on `Pl` and agreement at one Frobenius lift above each place of
-  `Pl`.
+* {forward (full := TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_frobeniusSet)}`ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_frobeniusSet`,
+  {forward (full := TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_character_map_eq_of_frobeniusSet)}`ContinuousRep.nonempty_equiv_baseChange_of_character_map_eq_of_frobeniusSet`:
+  agreement of the mapped traces on the Frobenius set of a set of places of density one.
+* {forward (full := TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_character_eq)}`ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_character_eq`,
+  {forward (full := TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_character_eq)}`ContinuousRep.nonempty_equiv_baseChange_of_frobenius_character_eq`:
+  the same conclusions from unramifiedness on $`Pl` and agreement at one Frobenius lift above each
+  place of $`Pl`.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, Proposition 2.6 with (b).
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, Proposition 2.6 with (b).
 * G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations of group algebras*, Example 2.31.
 -/
@@ -101,8 +104,8 @@ variable {E₁ E₂ E V₁ V₂ : Type*} [Field E₁] [Field E₂] [Field E]
   {ρ₂ : ContinuousRep (Field.absoluteGaloisGroup F) E₂ V₂}
   {Pl : Set (HeightOneSpectrum (𝓞 F))}
 
-/-- The character form of `trace_map_eq_of_mem_frobeniusSet`: unramifiedness spreads agreement of
-the mapped characters at one Frobenius lift above each place to the whole Frobenius set. -/
+/-- The character form of {name}`trace_map_eq_of_mem_frobeniusSet`: unramifiedness spreads agreement
+of the mapped characters at one Frobenius lift above each place to the whole Frobenius set. -/
 theorem character_map_eq_of_mem_frobeniusSet
     (hρ₁ : ∀ v ∈ Pl, ρ₁.IsUnramifiedAt v) (hρ₂ : ∀ v ∈ Pl, ρ₂.IsUnramifiedAt v)
     (h : ∀ v ∈ Pl, ∃ Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)), Q.IsMaximal ∧
@@ -129,10 +132,10 @@ variable [NumberField F] {E₁ E₂ E V₁ V₂ : Type*}
   {ρ₂ : ContinuousRep (Field.absoluteGaloisGroup F) E₂ V₂}
   {Pl : Set (HeightOneSpectrum (𝓞 F))}
 
-/-- **Recognition by traces on Frobenius elements.** Let `ρ₁` and `ρ₂` have the same dimension `n`
-with `n!` nonzero in `E`. If their mapped characters agree at every arithmetic Frobenius lift above
-a set of places of Dirichlet density one, the semisimplifications of their scalar extensions to `E`
-are equivalent. -/
+/-- *Recognition by traces on Frobenius elements.* Let {lean}`ρ₁` and {lean}`ρ₂` have the same
+dimension $`n` with $`n!` nonzero in {lean}`E`. If their mapped characters agree at every arithmetic
+Frobenius lift above a set of places of Dirichlet density one, the semisimplifications of their
+scalar extensions to {lean}`E` are equivalent. -/
 theorem nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_frobeniusSet
     (h₁ : Continuous (algebraMap E₁ E)) (h₂ : Continuous (algebraMap E₂ E))
     (hV : Module.finrank E₁ V₁ = Module.finrank E₂ V₂)
@@ -145,10 +148,10 @@ theorem nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_frob
   nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dense h₁ h₂ hV hd
     (GaloisRep.dense_frobeniusSet hPl) h
 
-/-- **Recognition by traces on Frobenius elements, semisimple case.** Let `ρ₁` and `ρ₂` have the
-same dimension `n` with `n!` nonzero in `E`, and semisimple scalar extensions to `E`. If their
-mapped characters agree at every arithmetic Frobenius lift above a set of places of Dirichlet
-density one, the scalar extensions are equivalent. -/
+/-- *Recognition by traces on Frobenius elements, semisimple case.* Let {lean}`ρ₁` and {lean}`ρ₂`
+have the same dimension $`n` with $`n!` nonzero in {lean}`E`, and semisimple scalar extensions to
+{lean}`E`. If their mapped characters agree at every arithmetic Frobenius lift above a set of places
+of Dirichlet density one, the scalar extensions are equivalent. -/
 theorem nonempty_equiv_baseChange_of_character_map_eq_of_frobeniusSet
     [(ρ₁.toRepresentation.baseChange E).IsSemisimpleRepresentation]
     [(ρ₂.toRepresentation.baseChange E).IsSemisimpleRepresentation]
@@ -162,11 +165,11 @@ theorem nonempty_equiv_baseChange_of_character_map_eq_of_frobeniusSet
   nonempty_equiv_baseChange_of_character_map_eq_of_dense h₁ h₂ hV hd
     (GaloisRep.dense_frobeniusSet hPl) h
 
-/-- **Recognition by Frobenius traces.** Let `ρ₁` and `ρ₂` have the same dimension `n` with `n!`
-nonzero in `E`, be unramified at every place of a set `Pl` of Dirichlet density one, and have
-Frobenius traces agreeing in `E` at every place of `Pl`, tested at one Frobenius lift above each
-place. Then the semisimplifications of their scalar extensions to `E` are equivalent. No finiteness
-of the ramification sets is assumed. -/
+/-- *Recognition by Frobenius traces.* Let {lean}`ρ₁` and {lean}`ρ₂` have the same dimension $`n`
+with $`n!` nonzero in {lean}`E`, be unramified at every place of a set {lean}`Pl` of Dirichlet
+density one, and have Frobenius traces agreeing in {lean}`E` at every place of {lean}`Pl`, tested at
+one Frobenius lift above each place. Then the semisimplifications of their scalar extensions to
+{lean}`E` are equivalent. No finiteness of the ramification sets is assumed. -/
 theorem nonempty_equiv_semisimplification_baseChange_of_frobenius_character_eq
     (h₁ : Continuous (algebraMap E₁ E)) (h₂ : Continuous (algebraMap E₂ E))
     (hV : Module.finrank E₁ V₁ = Module.finrank E₂ V₂)
@@ -182,8 +185,8 @@ theorem nonempty_equiv_semisimplification_baseChange_of_frobenius_character_eq
   nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_frobeniusSet h₁ h₂ hV hd
     hPl (character_map_eq_of_mem_frobeniusSet hρ₁ hρ₂ h)
 
-/-- **Recognition by Frobenius traces, semisimple case.** If moreover the scalar extensions of `ρ₁`
-and `ρ₂` to `E` are semisimple, they are equivalent. -/
+/-- *Recognition by Frobenius traces, semisimple case.* If moreover the scalar extensions of
+{lean}`ρ₁` and {lean}`ρ₂` to {lean}`E` are semisimple, they are equivalent. -/
 theorem nonempty_equiv_baseChange_of_frobenius_character_eq
     [(ρ₁.toRepresentation.baseChange E).IsSemisimpleRepresentation]
     [(ρ₂.toRepresentation.baseChange E).IsSemisimpleRepresentation]

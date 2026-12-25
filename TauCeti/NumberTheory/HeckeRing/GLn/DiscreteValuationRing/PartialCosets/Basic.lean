@@ -12,42 +12,48 @@ import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.GroupTheory.DoubleCoset.Identity
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Partial minuscule cosets for `GL_n` over a discrete valuation ring
+# Partial minuscule cosets for $`\operatorname{GL}_n` over a discrete valuation ring
 
-Let `R` be a discrete valuation ring with fraction field `K`, uniformizer `ϖ` with image `π ∈ Kˣ`,
-and `K₀ = GL_n(R)`. Inside the minuscule double coset `D_j = K₀ η_j K₀`
-(`HeckeRing.GLn.minusculeDiag π n j`), `HeckeRing.GLn.partialMinusculeCosets R π n m j` is the
-subset of those `g ∈ D_j` whose lattice `g Rⁿ` contains the first `m` standard basis vectors,
-equivalently whose inverse `g⁻¹` has integral entries in its first `m` columns.
+Let $`R` be a discrete valuation ring with fraction field $`K`, uniformizer $`\varpi` with image
+$`\pi \in K^x`, and $`K_0 = \operatorname{GL}_n(R)`. Inside the minuscule double coset
+$`D_j = K_0 \eta_j K_0` ({forward_lean}`HeckeRing.GLn.minusculeDiag π n j`),
+{forward_lean}`HeckeRing.GLn.partialMinusculeCosets R π n m j` is the subset of those $`g \in D_j` whose lattice
+$`g R^n` contains the first $`m` standard basis vectors, equivalently whose inverse $`g^{-1}` has
+integral entries in its first $`m` columns.
 
 ## Main definitions
 
-* `HeckeRing.GLn.partialMinusculeCosets R π n m j`: elements `g ∈ K₀ η_j K₀` whose inverse has
-  integral entries in columns `b < m`.
+* {forward_lean}`HeckeRing.GLn.partialMinusculeCosets R π n m j`: elements $`g \in K_0 \eta_j K_0` whose inverse
+  has integral entries in columns $`b < m`.
 
 ## Main results
 
-* `HeckeRing.GLn.partialMinusculeCosets_zero_left`,
-  `HeckeRing.GLn.partialMinusculeCosets_zero_right`,
-  `HeckeRing.GLn.partialMinusculeCosets_eq_empty_of_le`: boundary cases `m = 0`, `j = 0`, and
-  `0 < n ≤ m` with `0 < j`.
-* `HeckeRing.GLn.mul_mem_partialMinusculeCosets_iff_right`,
-  `HeckeRing.GLn.partialMinusculeCosets_indicator_mul_right`: right `GL_n(R)`-invariance of the
-  partial minuscule coset set and its indicator function.
-* `HeckeRing.GLn.mul_mem_partialMinusculeCosets_iff_left`: left invariance under the two-block
-  parahoric subgroup `TauCeti.parahoricSubgroup (fun i ↦ OrderDual.toDual (if (i : ℕ) < m then 0
-  else 1 : ℕ)) 𝔪`.
+* {forward}`HeckeRing.GLn.partialMinusculeCosets_zero_left`,
+  {forward}`HeckeRing.GLn.partialMinusculeCosets_zero_right`,
+  {forward}`HeckeRing.GLn.partialMinusculeCosets_eq_empty_of_le`: boundary cases $`m = 0`, $`j = 0`,
+  and $`0 < n \le m` with $`0 < j`.
+* {forward}`HeckeRing.GLn.mul_mem_partialMinusculeCosets_iff_right`,
+  {forward}`HeckeRing.GLn.partialMinusculeCosets_indicator_mul_right`: right
+  $`\operatorname{GL}_n(R)`-invariance of the partial minuscule coset set and its indicator
+  function.
+* {forward}`HeckeRing.GLn.mul_mem_partialMinusculeCosets_iff_left`: left invariance under the
+  two-block parahoric subgroup
+  {forward_lean}`TauCeti.parahoricSubgroup (n := Fin n)
+    (fun i ↦ OrderDual.toDual (if (i : ℕ) < m then 0 else 1 : ℕ)) 𝔪`.
 
 ## References
 
-* Adapted from `src/Lib/LocalGL/Iwahori/HeckeDegrees.lean` (`New.partialCosets`,
-  `New.mul_mem_partialCosets_iff`, `New.partialHecke_top_eq_zero`) in grh-lean
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic PBC), generalized to
-  any commutative ring (for the definition and right invariance) and any
-  discrete valuation ring and field extension (for emptiness and left two-block parahoric
-  invariance).
+* Adapted from the source file src/Lib/LocalGL/Iwahori/HeckeDegrees.lean (the source's partial coset
+  definition New.partialCosets, its membership invariance lemma New.mul_mem_partialCosets_iff, its
+  vanishing lemma New.partialHecke_top_eq_zero) in grh-lean
+  ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized to any commutative ring (for the definition and right invariance) and any discrete
+  valuation ring and field extension (for emptiness and left two-block parahoric invariance).
 -/
 
 public section
@@ -56,15 +62,15 @@ open Matrix IsLocalRing DoubleCoset TauCeti
 
 namespace HeckeRing.GLn
 
-/-- The subset of `GL_n(R) η_j GL_n(R)` consisting of those `g` whose lattice `g Rⁿ` contains the
-first `m` standard basis vectors, equivalently whose inverse `g⁻¹` has integral entries in its
-first `m` columns. -/
+/-- The subset of $`\operatorname{GL}_n(R) \eta_j \operatorname{GL}_n(R)` consisting of those $`g`
+whose lattice $`g R^n` contains the first {lean}`m` standard basis vectors, equivalently whose
+inverse $`g^{-1}` has integral entries in its first {lean}`m` columns. -/
 def partialMinusculeCosets (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K]
     (π : Kˣ) (n m j : ℕ) : Set (GL (Fin n) K) :=
   {g ∈ doubleCoset (minusculeDiag π n j) (integralGL R K (Fin n)) (integralGL R K (Fin n)) |
     ∀ a b : Fin n, (b : ℕ) < m → g⁻¹.val a b ∈ Set.range (algebraMap R K)}
 
-/-- Membership in `partialMinusculeCosets R π n m j`. -/
+/-- Membership in {lean}`partialMinusculeCosets R π n m j`. -/
 @[simp]
 theorem mem_partialMinusculeCosets {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra R K]
     {π : Kˣ} {n m j : ℕ} {g : GL (Fin n) K} :
@@ -73,7 +79,7 @@ theorem mem_partialMinusculeCosets {R : Type*} [CommRing R] {K : Type*} [Field K
         ∀ a b : Fin n, (b : ℕ) < m → g⁻¹.val a b ∈ Set.range (algebraMap R K) :=
   Iff.rfl
 
-/-- For `m = 0`, `partialMinusculeCosets R π n 0 j` is the full minuscule double coset. -/
+/-- For $`m = 0`, {lean}`partialMinusculeCosets R π n 0 j` is the full minuscule double coset. -/
 @[simp]
 theorem partialMinusculeCosets_zero_left (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] (π : Kˣ) (n j : ℕ) :
@@ -81,7 +87,8 @@ theorem partialMinusculeCosets_zero_left (R : Type*) [CommRing R] {K : Type*} [F
       doubleCoset (minusculeDiag π n j) (integralGL R K (Fin n)) (integralGL R K (Fin n)) := by
   ext g; simp
 
-/-- For `j = 0`, `η_0 = 1`, so `partialMinusculeCosets R π n m 0` is `GL_n(R)`. -/
+/-- For $`j = 0`, $`\eta_0 = 1`, so {lean}`partialMinusculeCosets R π n m 0` is
+$`\operatorname{GL}_n(R)`. -/
 @[simp]
 theorem partialMinusculeCosets_zero_right (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] (π : Kˣ) (n m : ℕ) :
@@ -93,7 +100,8 @@ theorem partialMinusculeCosets_zero_right (R : Type*) [CommRing R] {K : Type*} [
   obtain ⟨U, hU⟩ := inv_mem hg
   exact ⟨U.val a b, by rw [← hU, GeneralLinearGroup.map_apply]⟩
 
-/-- `partialMinusculeCosets R π n m j` is invariant under right multiplication by `GL_n(R)`. -/
+/-- {lean}`partialMinusculeCosets R π n m j` is invariant under right multiplication by
+$`\operatorname{GL}_n(R)`. -/
 theorem mul_mem_partialMinusculeCosets_iff_right {R : Type*} [CommRing R] {K : Type*} [Field K]
     [Algebra R K] {π : Kˣ} {n m j : ℕ} {g l : GL (Fin n) K} (hl : l ∈ integralGL R K (Fin n)) :
     g * l ∈ partialMinusculeCosets R π n m j ↔ g ∈ partialMinusculeCosets R π n m j := by
@@ -107,7 +115,8 @@ theorem mul_mem_partialMinusculeCosets_iff_right {R : Type*} [CommRing R] {K : T
           ⟨U⁻¹.val i k, by rw [← map_inv, GeneralLinearGroup.map_apply]⟩ (hxcols k c hc)⟩
   exact ⟨fun h ↦ by simpa using hstep (g * l) l⁻¹ (inv_mem hl) h, hstep g l hl⟩
 
-/-- The indicator of `partialMinusculeCosets` is right-invariant under `integralGL R K (Fin n)`. -/
+/-- The indicator of {name}`partialMinusculeCosets` is right-invariant under
+{lean}`integralGL R K (Fin n)`. -/
 theorem partialMinusculeCosets_indicator_mul_right (R : Type*) [CommRing R] {K A : Type*}
     [Field K] [Algebra R K] [Zero A] [One A] {n : ℕ} (π : Kˣ) (m j : ℕ) {g k : GL (Fin n) K}
     (hk : k ∈ integralGL R K (Fin n)) :
@@ -121,8 +130,9 @@ section DiscreteValuationRing
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] {ϖ : R} {π : Kˣ} {n m j : ℕ}
 
-/-- No lattice of positive colength in positive dimension `n` contains all `n` standard basis
-vectors, so `partialMinusculeCosets R π n m j` is empty whenever `0 < n ≤ m` and `0 < j`. -/
+/-- No lattice of positive colength in positive dimension {lean}`n` contains all {lean}`n` standard
+basis vectors, so {lean}`partialMinusculeCosets R π n m j` is empty whenever $`0 < n \le m` and
+$`0 < j`. -/
 theorem partialMinusculeCosets_eq_empty_of_le (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (hn : 0 < n) (hm : n ≤ m) (hj0 : 0 < j) :
     partialMinusculeCosets R π n m j = ∅ := by
@@ -143,8 +153,8 @@ theorem partialMinusculeCosets_eq_empty_of_le (hϖ : Irreducible ϖ) (hπ : alge
   have hmin : 0 < min j n := lt_min hj0 hn
   exact hϖ.not_isUnit (isUnit_of_dvd_unit ((dvd_pow_self ϖ hmin.ne').trans hdet.symm.dvd) hunit)
 
-/-- `partialMinusculeCosets R π n m j` is invariant under left multiplication by the two-block
-parahoric subgroup preserving the first `m` coordinates modulo the maximal ideal. -/
+/-- {lean}`partialMinusculeCosets R π n m j` is invariant under left multiplication by the two-block
+parahoric subgroup preserving the first {lean}`m` coordinates modulo the maximal ideal. -/
 theorem mul_mem_partialMinusculeCosets_iff_left (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     {g : GL (Fin n) K} {k : GL (Fin n) R}
     (hk : k ∈ parahoricSubgroup

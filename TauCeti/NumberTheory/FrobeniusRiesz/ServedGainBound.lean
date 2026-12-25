@@ -11,6 +11,9 @@ public import TauCeti.NumberTheory.NumberField.Ideal.RamifiedLogWeight
 import TauCeti.NumberTheory.FrobeniusRiesz.MissedTops
 import TauCeti.NumberTheory.FrobeniusRiesz.NetGainBound
 import TauCeti.NumberTheory.FrobeniusRiesz.ShortOrbitBudget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius Riesz loss of a served-prime ledger
@@ -19,13 +22,13 @@ A gain inequality at the served tops suffices to control the full Frobenius Ries
 Primes excluded by the large bad share, short orbit, or narrow power band rules carry no
 net gain. The short-orbit primes are those whose signed Frobenius has short or odd order; their
 reciprocal-prime budget is
-`TauCeti.eventually_sum_log_div_le_one_div_of_short_orbit_frobeniusCoset`. At the other primes
+{name}`TauCeti.eventually_sum_log_div_le_one_div_of_short_orbit_frobeniusCoset`. At the other primes
 below the gain cutoff, only the unserved tops and the local ledger loss need to be charged.
 The global gain is measured by the ramification-weighted logarithmic norms at the finite places
 of the coefficient field.
 
-This decomposition follows Levent Alpöge's `Formalism.RankGapBounds.WeightedMeanData.Data.LoP`
-in [`MeanBoundSecondForm.lean`][alpoege].
+This decomposition follows Levent Alpöge's the source's definition
+Formalism.RankGapBounds.WeightedMeanData.Data.LoP in [`MeanBoundSecondForm.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
 -/
@@ -38,20 +41,21 @@ open scoped NNReal
 namespace TauCeti
 
 open scoped Classical in
-/-- Bound the doubled Frobenius Riesz sum minus the net gain of the places of `F` above
-undropped inert primes up to `X`. The gain `gain p` is the summed divisibility gain less the
-served colength at `p`. The local comparison uses only the served tops, and the loss `loss p`
-is charged only at those undropped primes. The three exclusion sets may overlap.
+/-- Bound the doubled Frobenius Riesz sum minus the net gain of the places of $`F` above undropped
+inert primes up to $`X`. The gain $`\operatorname{gain}(p)` is the summed divisibility gain less the
+served colength at $`p`. The local comparison uses only the served tops, and the loss
+$`\operatorname{loss}(p)` is charged only at those undropped primes. The three exclusion sets may
+overlap.
 
-The short-orbit primes are the inert primes up to `X` whose signed Frobenius `f (-1) * g p` has
-order at most `x ^ α` or odd order, where `max α 0 + 2 * max δ 0 < 1`. The kernel of `f` reduces
-into the signs modulo `2 ^ (n + 2)` with `x ^ 2 ≤ 2 ^ n`. The narrow power band is centred at `Y`
-with relative half-width `ρ`, and the scale bound on `log (2 * Y)` is separate from the bound on
-`log (2 * X)` used for the tail. The bad shares have a reciprocal-prime budget `1 / x`; at
-undropped primes we allow an unserved-top budget `2 * #T / x`. Thus in addition to the local
-loss budget `C`, the missed tops cost at most `24` and the tail and ramified prime cost at most
-`2`, in units of `#J * #T * b`. The threshold is uniform in the host, coefficient field, and
-ledger. -/
+The short-orbit primes are the inert primes up to $`X` whose signed Frobenius $`f(-1) \cdot g(p)`
+has order at most $`x^{\alpha}` or odd order, where {lean}`max α 0 + 2 * max δ 0 < 1`. The kernel of
+$`f` reduces into the signs modulo $`2^{n + 2}` with $`x^2 \le 2^n`. The narrow power band is
+centred at $`Y` with relative half-width $`\rho`, and the scale bound on $`\log (2 \cdot Y)` is
+separate from the bound on $`\log (2 \cdot X)` used for the tail. The bad shares have a
+reciprocal-prime budget $`1 / x`; at undropped primes we allow an unserved-top budget
+{forward_lean}`2 * #T / x`. Thus in addition to the local loss budget $`C`, the missed tops cost at
+most $`24` and the tail and ramified prime cost at most $`2`, in units of
+{forward_lean}`#J * #T * b`. The threshold is uniform in the host, coefficient field, and ledger. -/
 theorem eventually_sum_frobeniusRieszSum_sub_netGain_le_of_served (L : ℝ) {α δ : ℝ}
     (hαδ : max α 0 + 2 * max δ 0 < 1) :
     ∀ᶠ x : ℝ in atTop,

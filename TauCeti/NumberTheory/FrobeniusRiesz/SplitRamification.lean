@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.PrimeCounting
 public import TauCeti.NumberTheory.FrobeniusRiesz.PrimeSide
 import TauCeti.NumberTheory.SumPrimePow
 
+set_option doc.verso true
+
 /-!
 # Frobenius Riesz sums with split ramification
 
@@ -19,9 +21,9 @@ Thus, when all other ramified primes split in the quadratic subfield, a sum off 
 can be compared prime by prime with local divisibility gains.
 
 The normalization at the exceptional ramified prime is that of L. Alpöge's
-`Formalism.LFunctionChainParameters.characterSumData.ASK` in
-`Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+the declaration Formalism.LFunctionChainParameters.characterSumData.ASK in
+the file Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -34,11 +36,11 @@ namespace MonoidHom
 variable {N : ℕ} [NeZero N] {G K : Type*} [Group G] [CommRing K] [IsDomain K]
 
 open scoped Classical in
-/-- The prime-by-prime form of the split-ramification identity. Twice the `Λ`-weighted means off
-the quadratic kernel over the Frobenius cosets at `p ^ k`, for `1 ≤ k ≤ L`, are the odd-power
-contribution of an unramified inert prime plus, at the exceptional prime `d`, the contribution of
-the unique element outside the kernel in each coset. Here `g` represents the first Frobenius
-coset at `p`, and `W k` is the weight at `p ^ k`. -/
+/-- The prime-by-prime form of the split-ramification identity. Twice the $`\Lambda`-weighted means
+off the quadratic kernel over the Frobenius cosets at $`p^k`, for $`1 \le k \le L`, are the
+odd-power contribution of an unramified inert prime plus, at the exceptional prime {lean}`d`, the
+contribution of the unique element outside the kernel in each coset. Here {lean}`g` represents the
+first Frobenius coset at {lean}`p`, and $`W(k)` is the weight at $`p^k`. -/
 theorem two_mul_sum_vonMangoldt_mul_expect_of_split_ramification
     (f : (ZMod N)ˣ →* G) (q : G →* Kˣ) (hq : q * q = 1) {p d : ℕ} (hp : p.Prime)
     {g : G} (hg : g ∈ f.frobeniusCoset hp 1)
@@ -82,11 +84,11 @@ theorem two_mul_sum_vonMangoldt_mul_expect_of_split_ramification
         f.coe_frobeniusCoset_subset_ker q hp hg hker hqg k (Finset.mem_coe.mpr ht)))
 
 open scoped Classical in
-/-- The doubled Frobenius Riesz sum off a quadratic kernel splits into the odd powers of
-unramified inert primes and the positive powers of the exceptional prime `d`. The caps `w`
-are read on the contributing Frobenius elements, so they can include a partner translation.
-At `d` the coefficient is `log d`, not `2 log d`. Here `g p` is a representative of the first
-Frobenius coset at each prime up to the common cutoff `M`; every other ramified prime has its
+/-- The doubled Frobenius Riesz sum off a quadratic kernel splits into the odd powers of unramified
+inert primes and the positive powers of the exceptional prime {lean}`d`. The caps {lean}`w` are read
+on the contributing Frobenius elements, so they can include a partner translation. At {lean}`d` the
+coefficient is {lean}`log d`, not {lean}`2 * log d`. Here $`g(p)` is a representative of the first
+Frobenius coset at each prime up to the common cutoff {lean}`M`; every other ramified prime has its
 inertia and Frobenius in the kernel. -/
 theorem two_mul_frobeniusRieszSum_eq_sum_of_split_ramification [Fintype G]
     (f : (ZMod N)ˣ →* G) (q : G →* Kˣ) (hq : q * q = 1) {M d : ℕ} (hd : d.Prime)

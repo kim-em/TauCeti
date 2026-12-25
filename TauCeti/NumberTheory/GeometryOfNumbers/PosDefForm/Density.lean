@@ -7,59 +7,69 @@ module
 
 public import TauCeti.Geometry.Euclidean.Volume.UnitBall
 public import TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Minimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The packing radius and the density of a positive definite form
 
-A positive definite form `A` of rank `n` is a lattice packing: in `FormSpace A`, where
-`‖x‖² = xᵀAx`, the open balls of radius `ρ(A) = √(min A) / 2` about the points of `ℤⁿ` are
-pairwise disjoint, and in positive rank `ρ(A)` is the largest radius with this property. The
-*density* `Δ(A) = ω_n ρ(A)ⁿ / √(det A)`, with `ω_n` the volume `TauCeti.unitBallVolume n` of the
-unit ball, is in positive rank the proportion of space covered by these balls, and the
-*center density* `δ(A) = ρ(A)ⁿ / √(det A) = Δ(A) / ω_n` removes the factor `ω_n`. Since the
-lattice `ℤⁿ` has covolume `√(det A)`, in positive rank the balls fill the fraction `Δ(A)` of every
-fundamental domain of `ℤⁿ`, so `Δ(A) ≤ 1`.
+A positive definite form $`A` of rank $`n` is a lattice packing: in
+{forward_lean (ns := TauCeti.PosDefForm.Similar)}`FormSpace A`, where $`\|x\|^2 = x^\top A x`, the
+open balls of radius $`\rho(A) = \sqrt{\min A} / 2` about the points of $`\mathbb{Z}^n` are pairwise
+disjoint, and in positive rank $`\rho(A)` is the largest radius with this property. The _density_
+$`\Delta(A) = \omega_n \rho(A)^n / \sqrt{\det A}`, with $`\omega_n` the volume
+{forward_lean}`TauCeti.unitBallVolume n` of the unit ball, is in positive rank the proportion of
+space covered by these balls, and the _center density_
+$`\delta(A) = \rho(A)^n / \sqrt{\det A} = \Delta(A) / \omega_n` removes the factor $`\omega_n`.
+Since the lattice $`\mathbb{Z}^n` has covolume $`\sqrt{\det A}`, in positive rank the balls fill the
+fraction $`\Delta(A)` of every fundamental domain of $`\mathbb{Z}^n`, so $`\Delta(A) \le 1`.
 
-The packing radius is multiplied by `√c` under the scaling `A ↦ c • A` and unchanged by the
-action of `GL_n(ℤ)`; both densities are similarity invariants. Maximizing the density over forms
-of a fixed rank is the lattice sphere packing problem.
+The packing radius is multiplied by $`\sqrt{c}` under the scaling $`A \mapsto c \cdot A` and
+unchanged by the action of $`\operatorname{GL}_n(\mathbb{Z})`; both densities are similarity
+invariants. Maximizing the density over forms of a fixed rank is the lattice sphere packing problem.
 
-The norm is never halved: `min A` is a squared length, so the packing radius carries an explicit
-square root. In rank zero there is no nonzero lattice vector, `ρ = 0`, and both densities are `1`.
+The norm is never halved: $`\min A` is a squared length, so the packing radius carries an explicit
+square root. In rank zero there is no nonzero lattice vector, $`\rho = 0`, and both densities are
+$`1`.
 
 ## Main definitions
 
-* `TauCeti.PosDefForm.packingRadius`: the packing radius `ρ(A) = √(min A) / 2`.
-* `TauCeti.PosDefForm.centerDensity`: the center density `δ(A) = ρ(A)ⁿ / √(det A)`.
-* `TauCeti.PosDefForm.density`: the density `Δ(A) = ω_n δ(A)`.
+* {forward}`TauCeti.PosDefForm.packingRadius`: the packing radius $`\rho(A) = \sqrt{\min A} / 2`.
+* {forward}`TauCeti.PosDefForm.centerDensity`: the center density
+  $`\delta(A) = \rho(A)^n / \sqrt{\det A}`.
+* {forward}`TauCeti.PosDefForm.density`: the density $`\Delta(A) = \omega_n \delta(A)`.
 
 ## Main results
 
-* `TauCeti.PosDefForm.pairwise_disjoint_ball_packingRadius`: the open balls of radius `ρ(A)`
-  about the points of `ℤⁿ` are pairwise disjoint, and
-  `TauCeti.PosDefForm.isGreatest_packingRadius`: in positive rank `ρ(A)` is the largest such
-  radius.
-* `TauCeti.PosDefForm.measureReal_iUnion_ball_packingRadius_inter_div`: in positive rank the
-  packing balls fill the fraction `Δ(A)` of every fundamental domain of `ℤⁿ`.
-* `TauCeti.PosDefForm.density_le_one`: `Δ(A) ≤ 1`.
-* `TauCeti.PosDefForm.Similar.centerDensity_eq`, `TauCeti.PosDefForm.Similar.density_eq`: the
-  densities are similarity invariants.
-* `TauCeti.PosDefForm.density_one`: the form `xᵀx` has density `ω_n / 2ⁿ`, and
-  `TauCeti.PosDefForm.density_fin_one`: every form of rank one has density `1`.
+* {forward}`TauCeti.PosDefForm.pairwise_disjoint_ball_packingRadius`: the open balls of radius
+  $`\rho(A)` about the points of $`\mathbb{Z}^n` are pairwise disjoint, and
+  {forward}`TauCeti.PosDefForm.isGreatest_packingRadius`: in positive rank $`\rho(A)` is the largest
+  such radius.
+* {forward}`TauCeti.PosDefForm.measureReal_iUnion_ball_packingRadius_inter_div`: in positive rank
+  the packing balls fill the fraction $`\Delta(A)` of every fundamental domain of $`\mathbb{Z}^n`.
+* {forward}`TauCeti.PosDefForm.density_le_one`: $`\Delta(A) \le 1`.
+* {forward}`TauCeti.PosDefForm.Similar.centerDensity_eq`,
+  {forward}`TauCeti.PosDefForm.Similar.density_eq`: the densities are similarity invariants.
+* {forward}`TauCeti.PosDefForm.density_one`: the form $`x^Tx` has density $`\omega_n / 2^n`, and
+  {forward}`TauCeti.PosDefForm.density_fin_one`: every form of rank one has density $`1`.
 
 ## Implementation notes
 
-The fundamental-domain identity `volume_iUnion_ball_packingRadius_inter` follows Mathlib's proof
-of Blichfeldt's principle `MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd`, through
-`MeasureTheory.IsAddFundamentalDomain.measure_eq_tsum` and `MeasureTheory.measure_iUnion₀`.
-As in that proof, `density_le_one` then only uses that the union of the pieces `ball v ρ ∩ F` is
-contained in the fundamental domain `F`.
+The fundamental-domain identity
+{forward (full := TauCeti.PosDefForm.volume_iUnion_ball_packingRadius_inter)}`volume_iUnion_ball_packingRadius_inter`
+follows Mathlib's proof of Blichfeldt's principle
+{name (scope := "Mathlib.MeasureTheory.Group.GeometryOfNumbers")}`MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd`,
+through {name}`MeasureTheory.IsAddFundamentalDomain.measure_eq_tsum` and
+{name}`MeasureTheory.measure_iUnion₀`. As in that proof,
+{forward (full := TauCeti.PosDefForm.density_le_one)}`density_le_one` then only uses that the union
+of the pieces $`\operatorname{ball}(v, \rho) \cap F` is contained in the fundamental domain $`F`.
 
 ## References
 
-* J. H. Conway, N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Springer, 1999,
+* J. H. Conway, N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Springer, 1999,
   Ch. 1 §1.
-* J. Martinet, *Perfect Lattices in Euclidean Spaces*, Grundlehren 327, Springer, 2003, §1.1.
+* J. Martinet, _Perfect Lattices in Euclidean Spaces_, Grundlehren 327, Springer, 2003, §1.1.
 -/
 
 public section
@@ -75,8 +85,8 @@ variable {n : ℕ} (A : PosDefForm n)
 
 /-! ### The packing radius -/
 
-/-- The packing radius `ρ(A) = √(min A) / 2`: half the least length of a nonzero vector of `ℤⁿ` in
-`FormSpace A`. It is `0` in rank zero. -/
+/-- The packing radius $`\rho(A) = \sqrt{\min A} / 2`: half the least length of a nonzero vector of
+$`\mathbb{Z}^n` in {lean}`FormSpace A`. It is $`0` in rank zero. -/
 noncomputable def packingRadius : ℝ :=
   √A.minimum / 2
 
@@ -100,19 +110,19 @@ theorem packingRadius_eq_zero_iff : A.packingRadius = 0 ↔ n = 0 := by
 theorem packingRadius_fin_zero (A : PosDefForm 0) : A.packingRadius = 0 :=
   A.packingRadius_eq_zero_iff.2 rfl
 
-/-- The packing radius is invariant under the action of `GL_n(ℤ)`. -/
+/-- The packing radius is invariant under the action of $`\operatorname{GL}_n(\mathbb{Z})`. -/
 @[simp]
 theorem packingRadius_actGL (U : GL (Fin n) ℤ) : (actGL U A).packingRadius = A.packingRadius := by
   simp [packingRadius_def]
 
-/-- Scaling a form by `c > 0` multiplies its packing radius by `√c`. -/
+/-- Scaling a form by $`c > 0` multiplies its packing radius by $`\sqrt{c}`. -/
 @[simp]
 theorem packingRadius_smulPos (c : ℝ) (hc : 0 < c) :
     (smulPos c hc A).packingRadius = √c * A.packingRadius := by
   rw [packingRadius_def, packingRadius_def, minimum_smulPos, Real.sqrt_mul hc.le, mul_div_assoc]
 
-/-- The open balls of radius `ρ(A)` about the points of `ℤⁿ ⊆ FormSpace A` are pairwise
-disjoint. -/
+/-- The open balls of radius $`\rho(A)` about the points of $`\mathbb{Z}^n \subseteq`
+{lean}`FormSpace A` are pairwise disjoint. -/
 theorem pairwise_disjoint_ball_packingRadius :
     Pairwise (Disjoint on fun v : stdLattice A ↦ ball (v : FormSpace A) A.packingRadius) := by
   intro v w hvw
@@ -121,9 +131,9 @@ theorem pairwise_disjoint_ball_packingRadius :
   exact A.sqrt_minimum_le_norm (sub_mem v.property w.property)
     (sub_ne_zero.2 (Subtype.coe_injective.ne hvw))
 
-/-- **The packing radius is the largest radius of a lattice packing.** In positive rank, `ρ(A)` is
-the greatest `r` for which the open balls of radius `r` about the points of `ℤⁿ ⊆ FormSpace A`
-are pairwise disjoint. -/
+/-- *The packing radius is the largest radius of a lattice packing.* In positive rank, $`\rho(A)` is
+the greatest $`r` for which the open balls of radius $`r` about the points of
+$`\mathbb{Z}^n \subseteq` {lean}`FormSpace A` are pairwise disjoint. -/
 theorem isGreatest_packingRadius [NeZero n] :
     IsGreatest {r : ℝ | Pairwise (Disjoint on fun v : stdLattice A ↦ ball (v : FormSpace A) r)}
       A.packingRadius := by
@@ -144,8 +154,8 @@ theorem isGreatest_packingRadius [NeZero n] :
 
 /-! ### Center density and density -/
 
-/-- The center density `δ(A) = ρ(A)ⁿ / √(det A)`, the density divided by the volume `ω_n` of the
-unit ball. It is `1` in rank zero. -/
+/-- The center density $`\delta(A) = \rho(A)^n / \sqrt{\det A}`, the density divided by the volume
+$`\omega_n` of the unit ball. It is $`1` in rank zero. -/
 noncomputable def centerDensity : ℝ :=
   A.packingRadius ^ n / √A.val.det
 
@@ -164,7 +174,7 @@ theorem centerDensity_pos : 0 < A.centerDensity := by
 theorem centerDensity_fin_zero (A : PosDefForm 0) : A.centerDensity = 1 := by
   simp [centerDensity_def]
 
-/-- The center density is invariant under the action of `GL_n(ℤ)`. -/
+/-- The center density is invariant under the action of $`\operatorname{GL}_n(\mathbb{Z})`. -/
 @[simp]
 theorem centerDensity_actGL (U : GL (Fin n) ℤ) : (actGL U A).centerDensity = A.centerDensity := by
   simp [centerDensity_def]
@@ -187,9 +197,10 @@ theorem Similar.centerDensity_eq {B : PosDefForm n} (h : Similar A B) :
   obtain ⟨c, hc, U, rfl⟩ := similar_def.1 h
   simp
 
-/-- The density `Δ(A) = ω_n δ(A)` of the lattice packing of `A`: in positive rank, the proportion
-of space covered by the packing balls (see `measureReal_iUnion_ball_packingRadius_inter_div`). It
-is `1` in rank zero by convention. -/
+/-- The density $`\Delta(A) = \omega_n \delta(A)` of the lattice packing of {lean}`A`: in positive
+rank, the proportion of space covered by the packing balls (see
+{forward}`measureReal_iUnion_ball_packingRadius_inter_div`). It is $`1` in rank zero by convention.
+-/
 noncomputable def density : ℝ :=
   (unitBallVolume n).toReal * A.centerDensity
 
@@ -204,7 +215,7 @@ theorem density_pos : 0 < A.density :=
 theorem density_fin_zero (A : PosDefForm 0) : A.density = 1 := by
   simp [density_def]
 
-/-- The density is invariant under the action of `GL_n(ℤ)`. -/
+/-- The density is invariant under the action of $`\operatorname{GL}_n(\mathbb{Z})`. -/
 @[simp]
 theorem density_actGL (U : GL (Fin n) ℤ) : (actGL U A).density = A.density := by
   simp [density_def]
@@ -221,8 +232,8 @@ theorem Similar.density_eq {B : PosDefForm n} (h : Similar A B) : A.density = B.
 
 /-! ### The packing balls in a fundamental domain -/
 
-/-- The packing balls meet a fundamental domain `F` of `ℤⁿ` in total volume that of one packing
-ball. -/
+/-- The packing balls meet a fundamental domain {lean}`F` of $`\mathbb{Z}^n` in total volume that of
+one packing ball. -/
 theorem volume_iUnion_ball_packingRadius_inter {F : Set (FormSpace A)}
     (hF : IsAddFundamentalDomain (stdLattice A) F) :
     volume (⋃ v : stdLattice A, ball (v : FormSpace A) A.packingRadius ∩ F) =
@@ -241,9 +252,10 @@ theorem volume_iUnion_ball_packingRadius_inter {F : Set (FormSpace A)}
       h.mono Set.inter_subset_left Set.inter_subset_left).aedisjoint
   · exact fun _ ↦ measurableSet_ball.nullMeasurableSet.inter hF.nullMeasurableSet
 
-/-- **The packing balls fill the fraction `Δ(A)` of a fundamental domain.** In positive rank, the
-open balls of radius `ρ(A)` about the points of `ℤⁿ ⊆ FormSpace A` cover the proportion
-`Δ(A)` of the volume of any fundamental domain `F` of `ℤⁿ`. -/
+/-- *The packing balls fill the fraction $`\Delta(A)` of a fundamental domain.* In positive rank,
+the open balls of radius $`\rho(A)` about the points of $`\mathbb{Z}^n \subseteq`
+{lean}`FormSpace A` cover the proportion $`\Delta(A)` of the volume of any fundamental domain
+{lean}`F` of $`\mathbb{Z}^n`. -/
 theorem measureReal_iUnion_ball_packingRadius_inter_div [NeZero n] {F : Set (FormSpace A)}
     (hF : IsAddFundamentalDomain (stdLattice A) F) :
     volume.real (⋃ v : stdLattice A, ball (v : FormSpace A) A.packingRadius ∩ F) /
@@ -257,7 +269,7 @@ theorem measureReal_iUnion_ball_packingRadius_inter_div [NeZero n] {F : Set (For
   rw [hballs, ← ZLattice.covolume_eq_measure_fundamentalDomain _ _ hF, covolume_stdLattice,
     density_def, centerDensity_def, mul_div_assoc]
 
-/-- **The density of a lattice packing is at most one.** -/
+/-- *The density of a lattice packing is at most one.* -/
 theorem density_le_one : A.density ≤ 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
@@ -271,16 +283,17 @@ theorem density_le_one : A.density ≤ 1 := by
 
 /-! ### The standard form -/
 
-/-- The form `xᵀx` of rank `n` has density `ω_n / 2ⁿ`: in positive rank its packing balls have
-radius `1 / 2` and its lattice `ℤⁿ` has covolume `1`, and in rank zero both sides are `1`. -/
+/-- The form $`x^Tx` of rank {lean}`n` has density $`\omega_n / 2^n`: in positive rank its packing
+balls have radius $`1 / 2` and its lattice $`\mathbb{Z}^n` has covolume $`1`, and in rank zero both
+sides are $`1`. -/
 theorem density_one : density (⟨1, .one⟩ : PosDefForm n) = (unitBallVolume n).toReal / 2 ^ n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
   have : NeZero n := ⟨hn.ne'⟩
   simp [density_def, centerDensity_def, packingRadius_def, minimum_one, div_eq_mul_inv]
 
-/-- Every form of rank one has density `1`, so `TauCeti.PosDefForm.density_le_one` is attained in
-rank one (as in rank zero, `TauCeti.PosDefForm.density_fin_zero`). -/
+/-- Every form of rank one has density $`1`, so {name}`TauCeti.PosDefForm.density_le_one` is
+attained in rank one (as in rank zero, {name}`TauCeti.PosDefForm.density_fin_zero`). -/
 theorem density_fin_one (A : PosDefForm 1) : A.density = 1 := by
   have ha : 0 < A.val 0 0 := A.prop.diag_pos
   have hA : A = smulPos (A.val 0 0) ha ⟨1, .one⟩ := Subtype.ext <| by

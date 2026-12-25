@@ -8,35 +8,42 @@ module
 public import TauCeti.NumberTheory.GaloisRepresentation.Unramified.Character.Basic
 public import TauCeti.NumberTheory.GaloisRepresentation.Unramified.WeilCharacter
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified Galois characters on the Weil group and on finite extensions
 
-Let `K` be a nonarchimedean local field and `λ(α) : G_K → M` the unramified character attached to
-`α`, defined when `n ↦ α ^ n` extends continuously to `ℤ̂`
-(`TauCeti.GaloisRep.unramifiedCharacter`). This file compares `λ(α)` with two related characters.
+Let $`K` be a nonarchimedean local field and $`\lambda(\alpha) : G_K \to M` the unramified character
+attached to $`\alpha`, defined when $`n \mapsto \alpha^n` extends continuously to
+$`\hat{\mathbb{Z}}` ({name}`TauCeti.GaloisRep.unramifiedCharacter`). This file compares
+$`\lambda(\alpha)` with two related characters.
 
-* **The Weil group.** Composed with `W_K → G_K`, the Galois character `λ(α)` is the unramified
-  Weil character `w ↦ α ^ deg w` (`TauCeti.GaloisRep.weilUnramifiedCharacter`), which is defined
-  for every `α`.
-* **Restriction.** For Hausdorff `M` and a finite extension `L/K` of residue degree
-  `f = f(L/K)`, with `L` in the same universe as `K` and embedded in a separable closure of `K`,
-  the restriction of `λ(α)` to `G_L` is the unramified character `λ(α ^ f)` of `L`: an arithmetic
-  Frobenius lift of `L` acts on `K^{ur}` as the `f`-th power of the arithmetic Frobenius of `K`.
+* *The Weil group.* Composed with $`W_K \to G_K`, the Galois character $`\lambda(\alpha)` is the
+  unramified Weil character $`w \mapsto \alpha^{\deg w}`
+  ({name}`TauCeti.GaloisRep.weilUnramifiedCharacter`), which is defined for every $`\alpha`.
+* *Restriction.* For Hausdorff $`M` and a finite extension $`L/K` of residue degree $`f = f(L/K)`,
+  with $`L` in the same universe as $`K` and embedded in a separable closure of $`K`, the
+  restriction of $`\lambda(\alpha)` to $`G_L` is the unramified character $`\lambda(\alpha^f)` of
+  $`L`: an arithmetic Frobenius lift of $`L` acts on $`K^{ur}` as the $`f`-th power of the
+  arithmetic Frobenius of $`K`.
 
 ## Main results
 
-* `TauCeti.GaloisRep.unramifiedCharacter_comp_weilToAbsolute`: `λ(α) ∘ (W_K → G_K)` is the
-  unramified Weil character of `α`.
-* `TauCeti.GaloisRep.unramifiedCharacter_apply_absoluteGaloisGroupExtend_of_isArithFrobeniusLift`:
-  `λ(α)` takes the value `α ^ f` at the image in `G_K` of an arithmetic Frobenius lift of `L`.
-* `TauCeti.GaloisRep.unramifiedCharacter_comp_continuousAbsoluteGaloisGroupExtend`: for
-  Hausdorff `M` and `L` in the same universe as `K`, the restriction of `λ(α)` to `G_L` is
-  `λ(α ^ f)`; `TauCeti.zHat.exists_hom_gen_pow` supplies the hypothesis for `α ^ f`.
+* {forward}`TauCeti.GaloisRep.unramifiedCharacter_comp_weilToAbsolute`:
+  $`\lambda(\alpha) \circ (W_K \to G_K)` is the unramified Weil character of $`\alpha`.
+* {forward}`TauCeti.GaloisRep.unramifiedCharacter_apply_absoluteGaloisGroupExtend_of_isArithFrobeniusLift`:
+  $`\lambda(\alpha)` takes the value $`\alpha^f` at the image in $`G_K` of an arithmetic Frobenius
+  lift of $`L`.
+* {forward}`TauCeti.GaloisRep.unramifiedCharacter_comp_continuousAbsoluteGaloisGroupExtend`: for
+  Hausdorff $`M` and $`L` in the same universe as $`K`, the restriction of $`\lambda(\alpha)` to
+  $`G_L` is $`\lambda(\alpha^f)`; {name}`TauCeti.zHat.exists_hom_gen_pow` supplies the hypothesis
+  for $`\alpha^f`.
 
 ## References
 
-* F. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), 297–433; arXiv:1207.4224v2, pp. 7–8.
 * F. Calegari and D. Geraghty, *Minimal modularity lifting for nonregular symplectic
   representations*, Duke Math. J. 169 (2020), §2, p. 807.
@@ -59,9 +66,9 @@ section Weil
 variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {G : Type v} [Group G] [TopologicalSpace G]
 
-/-- **The Galois and Weil unramified characters agree.** For `α` such that `n ↦ α ^ n` extends
-continuously to `ℤ̂`, the unramified Galois character `λ(α)` composed with `W_K → G_K` is the
-unramified Weil character `w ↦ α ^ deg w`. -/
+/-- *The Galois and Weil unramified characters agree.* For {lean}`α` such that $`n \mapsto \alpha^n`
+extends continuously to $`\hat{\mathbb{Z}}`, the unramified Galois character $`\lambda(\alpha)`
+composed with $`W_K \to G_K` is the unramified Weil character $`w \mapsto \alpha^{\deg w}`. -/
 @[simp]
 theorem unramifiedCharacter_comp_weilToAbsolute (α : G)
     (hα : ∃ ψ : zHat.{u} →ₜ* G, ψ zHat.gen = α) :
@@ -77,8 +84,8 @@ theorem unramifiedCharacter_comp_weilToAbsolute (α : G)
       ContinuousMonoidHom.comp_toFun, ContinuousMonoidHom.coe_mk]
     exact unramifiedCharacter_apply_of_isArithFrobeniusLift α hα hw₀
 
-/-- The value of the unramified Galois character `λ(α)` at the image of `w ∈ W_K` is
-`α ^ deg w`. -/
+/-- The value of the unramified Galois character $`\lambda(\alpha)` at the image of $`w \in W_K` is
+$`\alpha^{\deg w}`. -/
 @[simp]
 theorem unramifiedCharacter_apply_weilToAbsolute (α : G)
     (hα : ∃ ψ : zHat.{u} →ₜ* G, ψ zHat.gen = α) (w : WeilGroup K) :
@@ -100,9 +107,9 @@ variable {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [FiniteDimensional K L]
   (ι : L →ₐ[K] SeparableClosure K)
 
-/-- **Frobenius of `L` on an unramified character of `K`.** The unramified character `λ(α)` of
-`K` takes the value `α ^ f`, where `f = f(L/K)`, at the image in `G_K` of an arithmetic Frobenius
-lift of `L`. -/
+/-- *Frobenius of {lean}`L` on an unramified character of {lean}`K`.* The unramified character
+$`\lambda(\alpha)` of {lean}`K` takes the value $`\alpha^f`, where $`f = f(L/K)`, at the image in
+$`G_K` of an arithmetic Frobenius lift of {lean}`L`. -/
 theorem unramifiedCharacter_apply_absoluteGaloisGroupExtend_of_isArithFrobeniusLift
     (α : M) (hα : ∃ ψ : zHat.{u} →ₜ* M, ψ zHat.gen = α)
     {τ : Field.absoluteGaloisGroup L} (hτ : IsArithFrobeniusLift L τ) :
@@ -118,10 +125,10 @@ variable {L : Type u} [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [FiniteDimensional K L]
   (ι : L →ₐ[K] SeparableClosure K)
 
-/-- **Restriction of unramified characters.** For Hausdorff `M` and a finite extension `L/K` of
-residue degree `f = f(L/K)`, the restriction of the unramified character `λ(α)` of `K` to `G_L`
-is the unramified character `λ(α ^ f)` of `L`; `zHat.exists_hom_gen_pow` supplies the hypothesis
-for `α ^ f`. -/
+/-- *Restriction of unramified characters.* For Hausdorff {lean}`M` and a finite extension $`L/K` of
+residue degree $`f = f(L/K)`, the restriction of the unramified character $`\lambda(\alpha)` of
+{lean}`K` to $`G_L` is the unramified character $`\lambda(\alpha^f)` of {lean}`L`;
+{name}`zHat.exists_hom_gen_pow` supplies the hypothesis for $`\alpha^f`. -/
 theorem unramifiedCharacter_comp_continuousAbsoluteGaloisGroupExtend [T2Space M] (α : M)
     (hα : ∃ ψ : zHat.{u} →ₜ* M, ψ zHat.gen = α) :
     (unramifiedCharacter K α hα).comp (continuousAbsoluteGaloisGroupExtend K L ι) =

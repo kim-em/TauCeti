@@ -9,59 +9,62 @@ public import TauCeti.NumberTheory.Enclosure.Archimedean
 public import TauCeti.NumberTheory.Enclosure.RootIsolation
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.FieldTheory.Minpoly.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolated real roots and their refinements
 
-A real algebraic number used in a certified computation is pinned down by a *real root
-isolation*: a nonzero polynomial `g ∈ ℚ[X]` and a closed rational interval `[l, u]` in which `g`
-has exactly one real root. The interval is a rational enclosure of that root
-(`TauCeti.RealEnclosure`), and the proof that the interval contains no other real root of `g` is
-part of the datum.
+A real algebraic number used in a certified computation is pinned down by a *real root isolation*: a
+nonzero polynomial $`g \in \mathbb{Q}[X]` and a closed rational interval $`[l, u]` in which $`g` has
+exactly one real root. The interval is a rational enclosure of that root
+({name}`TauCeti.RealEnclosure`), and the proof that the interval contains no other real root of $`g`
+is part of the datum.
 
 An isolation can be refined to any precision without changing the root it selects: bisecting the
-interval and keeping the half that contains the root gives, at level `n`, a nested subinterval of
-width `2⁻ⁿ` times the original width (`TauCeti.RealRootIsolation.refine`), and the subinterval
-still isolates the same root because it lies in the original interval. A singleton interval
-`[q, q]` stays a singleton. The same bisection refines the rectangle of an exact algebraic datum
-of a complex value (`TauCeti.RootIsolation.refineBox`), and the real side of such a
+interval and keeping the half that contains the root gives, at level $`n`, a nested subinterval of
+width $`2^{-n}` times the original width ({forward}`TauCeti.RealRootIsolation.refine`), and the
+subinterval still isolates the same root because it lies in the original interval. A singleton
+interval $`[q, q]` stays a singleton. The same bisection refines the rectangle of an exact algebraic
+datum of a complex value ({name}`TauCeti.RootIsolation.refineBox`), and the real side of such a
 rectangle isolates the value as a real root when the value is real
-(`TauCeti.RootIsolation.toRealRootIsolationOfBox`).
+({forward}`TauCeti.RootIsolation.toRealRootIsolationOfBox`).
 
-Overlapping intervals do not identify roots: `[1, 2]` isolates `√2` as a root of `X² - 2` and
-`√3` as a root of `X² - 3`. The root selected by an isolation is fixed by the datum, and is never
-read off a numerical approximation.
+Overlapping intervals do not identify roots: $`[1, 2]` isolates $`\sqrt{2}` as a root of $`X^2 - 2`
+and $`\sqrt{3}` as a root of $`X^2 - 3`. The root selected by an isolation is fixed by the datum,
+and is never read off a numerical approximation.
 
 ## Main definitions
 
-* `TauCeti.RealRootIsolation r`: a real enclosure of `r` together with a nonzero polynomial
-  `g ∈ ℚ[X]` of which `r` is the only real root in the interval.
-* `TauCeti.RealRootIsolation.restrict`: the isolation obtained by shrinking the interval to a
-  smaller enclosure of the same root.
-* `TauCeti.RealRootIsolation.refine D n`: the refinement of `D` at level `n`, the same polynomial
-  with the interval bisected `n` times.
-* `TauCeti.RealRootIsolation.ofRat`: the isolation of a rational number `q` by `X - q` and
-  `[q, q]`.
-* `TauCeti.RootIsolation.toRealRootIsolation`,
-  `TauCeti.RootIsolation.toRealRootIsolationOfBox`: the real isolation of a real value read off an
-  exact algebraic datum.
+* {forward_lean}`TauCeti.RealRootIsolation r`: a real enclosure of $`r` together with a nonzero
+  polynomial $`g \in \mathbb{Q}[X]` of which $`r` is the only real root in the interval.
+* {forward}`TauCeti.RealRootIsolation.restrict`: the isolation obtained by shrinking the interval to
+  a smaller enclosure of the same root.
+* {forward_lean}`TauCeti.RealRootIsolation.refine D n`: the refinement of $`D` at level $`n`, the
+  same polynomial with the interval bisected $`n` times.
+* {forward}`TauCeti.RealRootIsolation.ofRat`: the isolation of a rational number $`q` by $`X - q`
+  and $`[q, q]`.
+* {forward}`TauCeti.RootIsolation.toRealRootIsolation`,
+  {forward}`TauCeti.RootIsolation.toRealRootIsolationOfBox`: the real isolation of a real value read
+  off an exact algebraic datum.
 
 ## Main results
 
-* `TauCeti.RealRootIsolation.existsUnique`: the interval contains exactly one real root of the
-  polynomial; `TauCeti.RealRootIsolation.eq_of_poly_eq_of_interval_eq`: the polynomial and the
-  interval determine the isolated root.
-* `TauCeti.RealRootIsolation.refine_toRealEnclosure`: the enclosure of the refinement at level
-  `n` is `TauCeti.RealEnclosure.refine`, so its interval lies in the original one
-  (`TauCeti.RealEnclosure.refine_interval_le`), the intervals are nested
-  (`TauCeti.RealEnclosure.refine_interval_antitone`) and the width is `2⁻ⁿ` times the original
-  width (`TauCeti.RealEnclosure.length_refine`).
-* `TauCeti.RealRootIsolation.nonempty_iff_isAlgebraic`: a real number has an isolation exactly
-  when it is algebraic over `ℚ`.
+* {forward}`TauCeti.RealRootIsolation.existsUnique`: the interval contains exactly one real root of
+  the polynomial; {forward}`TauCeti.RealRootIsolation.eq_of_poly_eq_of_interval_eq`: the polynomial
+  and the interval determine the isolated root.
+* {forward}`TauCeti.RealRootIsolation.refine_toRealEnclosure`: the enclosure of the refinement at
+  level $`n` is {name}`TauCeti.RealEnclosure.refine`, so its interval lies in the original one
+  ({name}`TauCeti.RealEnclosure.refine_interval_le`), the intervals are nested
+  ({name}`TauCeti.RealEnclosure.refine_interval_antitone`) and the width is $`2^{-n}` times the
+  original width ({name}`TauCeti.RealEnclosure.length_refine`).
+* {forward}`TauCeti.RealRootIsolation.nonempty_iff_isAlgebraic`: a real number has an isolation
+  exactly when it is algebraic over $`\mathbb{Q}`.
 
 ## References
 
-* B. M. M. de Weger, *Algorithms for Diophantine equations*, CWI Tract 65, 1989, §2.5, printed
+* B. M. M. de Weger, _Algorithms for Diophantine equations_, CWI Tract 65, 1989, §2.5, printed
   pp. 32–34 (numerical approximation of roots in Diophantine computations).
 -/
 
@@ -71,17 +74,18 @@ open Polynomial
 
 namespace TauCeti
 
-/-- A *real root isolation* of `r : ℝ`: a rational enclosure `[l, u]` of `r` together with a
-nonzero polynomial `g ∈ ℚ[X]` such that `r` is the only real root of `g` in `[l, u]`. -/
+/-- A _real root isolation_ of $`r : \mathbb{R}`: a rational enclosure $`[l, u]` of {lean}`r`
+together with a nonzero polynomial $`g \in \mathbb{Q}[X]` such that {lean}`r` is the only real root
+of $`g` in $`[l, u]`. -/
 @[ext]
 structure RealRootIsolation (r : ℝ) extends RealEnclosure r where
   /-- The isolating polynomial. -/
   poly : ℚ[X]
   /-- The isolating polynomial is nonzero. -/
   poly_ne_zero : poly ≠ 0
-  /-- The isolating polynomial vanishes at `r`. -/
+  /-- The isolating polynomial vanishes at {lean}`r`. -/
   aeval_poly : aeval r poly = 0
-  /-- Every real root of the isolating polynomial in the interval is `r`. -/
+  /-- Every real root of the isolating polynomial in the interval is {lean}`r`. -/
   eq_of_mem_Icc : ∀ u ∈ Set.Icc (interval.fst : ℝ) interval.snd, aeval u poly = 0 → u = r
 
 namespace RealRootIsolation
@@ -100,8 +104,8 @@ theorem eq_of_poly_eq_of_interval_eq (D : RealRootIsolation r) (D' : RealRootIso
     (hpoly : D.poly = D'.poly) (hinterval : D.interval = D'.interval) : r = r' :=
   (D.eq_of_mem_Icc r' (hinterval ▸ D'.mem_Icc) (hpoly ▸ D'.aeval_poly)).symm
 
-/-- The isolation of a rational number `q` by the polynomial `X - q` and the singleton interval
-`[q, q]`. -/
+/-- The isolation of a rational number {lean}`q` by the polynomial $`X - q` and the singleton
+interval $`[q, q]`. -/
 noncomputable def ofRat (q : ℚ) : RealRootIsolation q where
   toRealEnclosure := RealEnclosure.ofRat q
   poly := X - C q
@@ -138,9 +142,9 @@ theorem restrict_poly (D : RealRootIsolation r) (E : RealEnclosure r)
     (h : E.interval ≤ D.interval) : (D.restrict E h).poly = D.poly :=
   (rfl)
 
-/-- The refinement of an isolation at level `n`: the same polynomial, with the interval bisected
-`n` times, keeping each time the half containing the root. It isolates the same root; its
-interval lies in the original one and has width `2⁻ⁿ` times the original width. -/
+/-- The refinement of an isolation at level {lean}`n`: the same polynomial, with the interval
+bisected {lean}`n` times, keeping each time the half containing the root. It isolates the same root;
+its interval lies in the original one and has width $`2^{-n}` times the original width. -/
 noncomputable def refine (D : RealRootIsolation r) (n : ℕ) : RealRootIsolation r :=
   D.restrict (D.toRealEnclosure.refine n) (D.toRealEnclosure.refine_interval_le n)
 
@@ -163,8 +167,9 @@ namespace RootIsolation
 
 variable {K : Type*} [Field K] [Algebra ℚ K] {σ : K →+* ℂ} {z : K}
 
-/-- If `σ z` is real, every rational enclosure of `Re (σ z)` whose real points all lie in the
-region of an isolation of `z` isolates `Re (σ z)` as a real root of the same polynomial. -/
+/-- If {lean}`σ z` is real, every rational enclosure of $`\operatorname{Re}(\sigma(z))` whose real
+points all lie in the region of an isolation of {lean}`z` isolates $`\operatorname{Re}(\sigma(z))`
+as a real root of the same polynomial. -/
 def toRealRootIsolation (D : RootIsolation σ z) (hz : (σ z).im = 0)
     (E : RealEnclosure (σ z).re)
     (hE : ∀ t ∈ Set.Icc (E.interval.fst : ℝ) E.interval.snd, (t : ℂ) ∈ D.region.toSet) :
@@ -196,8 +201,8 @@ theorem toRealRootIsolation_poly (D : RootIsolation σ z) (hz : (σ z).im = 0)
     (D.toRealRootIsolation hz E hE).poly = D.poly :=
   (rfl)
 
-/-- If `σ z` is real, the real side `R` of the rectangle `R × J` of an isolation of `z` isolates
-`Re (σ z)` as a real root of the same polynomial. -/
+/-- If {lean}`σ z` is real, the real side {lean}`R` of the rectangle $`R \times J` of an isolation
+of {lean}`z` isolates $`\operatorname{Re}(\sigma(z))` as a real root of the same polynomial. -/
 def toRealRootIsolationOfBox (D : RootIsolation σ z) (hz : (σ z).im = 0)
     {R J : NonemptyInterval ℚ} (h : D.region = .box R J) : RealRootIsolation (σ z).re :=
   D.toRealRootIsolation hz (D.toComplexEnclosureOfBox h).re fun t ht => by
@@ -220,7 +225,7 @@ end RootIsolation
 
 namespace RealRootIsolation
 
-/-- A real number has a real root isolation exactly when it is algebraic over `ℚ`. -/
+/-- A real number has a real root isolation exactly when it is algebraic over $`\mathbb{Q}`. -/
 theorem nonempty_iff_isAlgebraic {r : ℝ} : Nonempty (RealRootIsolation r) ↔ IsAlgebraic ℚ r := by
   refine ⟨fun ⟨D⟩ => ⟨D.poly, D.poly_ne_zero, D.aeval_poly⟩, fun hr => ?_⟩
   -- An interval isolation of `r` as a root of its minimal polynomial, viewed in `ℂ`.
@@ -234,16 +239,18 @@ end RealRootIsolation
 
 /-! ### Examples
 
-The following checks illustrate the conventions. For `X² - 2` and `[1, 2]`, the interval
-`[11/8, 3/2]` meets the width bound `2⁻³ · 1` of a refinement at level `3`, while `[1, 3/2]` does
-not; `[-2, 2]` does not isolate `√2` as a root of `X² - 2`, since it also contains `-√2`. For
-`X - q` and `[q, q]` the refinement at every level is `[q, q]`. For `X - 1/2` and `[0, 1]` the
-singleton `[1/2, 1/2]` has every absolute precision while `[0, 1]` does not have precision `1`.
-The zero polynomial has exactly one real root in `[a, a]`, but it isolates nothing. -/
+The following checks illustrate the conventions. For $`X^2 - 2` and $`[1, 2]`, the interval
+$`[11/8, 3/2]` meets the width bound $`2^{-3} \cdot 1` of a refinement at level $`3`, while
+$`[1, 3/2]` does not; $`[-2, 2]` does not isolate $`\sqrt{2}` as a root of $`X^2 - 2`, since it also
+contains $`-\sqrt{2}`. For $`X - q` and $`[q, q]` the refinement at every level is $`[q, q]`. For
+$`X - 1/2` and $`[0, 1]` the singleton $`[1/2, 1/2]` has every absolute precision while $`[0, 1]`
+does not have precision $`1`. The zero polynomial has exactly one real root in $`[a, a]`, but it
+isolates nothing. -/
 
 namespace RealRootIsolation
 
-/-- The isolation of `√2` by `X² - 2` and the interval `[l, u]`, for `0 ≤ l ≤ √2 ≤ u`. -/
+/-- The isolation of $`\sqrt{2}` by $`X^2 - 2` and the interval $`[l, u]`, for
+$`0 \le l \le \sqrt{2} \le u`. -/
 private noncomputable def sqrtTwo (I : NonemptyInterval ℚ) (hl : 0 ≤ I.fst)
     (hl' : (I.fst : ℝ) ≤ √2) (hu : √2 ≤ (I.snd : ℝ)) : RealRootIsolation √2 where
   interval := I

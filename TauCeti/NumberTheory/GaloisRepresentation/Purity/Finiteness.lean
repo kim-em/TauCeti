@@ -11,16 +11,18 @@ import TauCeti.NumberTheory.MahlerMeasure
 import TauCeti.LinearAlgebra.Charpoly.Inverse
 import TauCeti.LinearAlgebra.Charpoly.Trace
 
+set_option doc.verso true
+
 /-!
 # Finiteness of pure integral Frobenius polynomials
 
 At finitely many places, bounded dimension and integrality together with purity for
 one complex embedding leave finitely many tuples of characteristic polynomials.
-The bound comes from `Polynomial.finite_monic_norm_aroots_le`.
+The bound comes from {name}`Polynomial.finite_monic_norm_aroots_le`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §2.3, Lemma 2.3.
 -/
 

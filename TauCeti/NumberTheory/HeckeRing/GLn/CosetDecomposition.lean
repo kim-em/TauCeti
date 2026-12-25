@@ -9,79 +9,102 @@ public import TauCeti.LinearAlgebra.Matrix.Triangular
 public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Cosets
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular representatives for a diagonal double coset
 
-For an arbitrary tuple `a` of naturals, this file exhibits a family of elements of the double
-coset `SL_n(ℤ) · diag(a) · SL_n(ℤ)`, indexed by the bounded entry assignments
-`B_{ij} ∈ {0, …, a_j / a_i - 1}` for `i < j`. The construction, its membership in the double
-coset, and its injectivity need no hypothesis on `a` at all.
+For an arbitrary tuple $`a` of naturals, this file exhibits a family of elements of the double coset
+$`\operatorname{SL}_n(\mathbb{Z}) \cdot \operatorname{diag}(a) \cdot \operatorname{SL}_n(\mathbb{Z})`,
+indexed by the bounded entry assignments $`B_{ij} \in \{0, \ldots, a_j / a_i - 1\}` for $`i < j`.
+The construction, its membership in the double coset, and its injectivity need no hypothesis on $`a`
+at all.
 
-*Distinctness of the cosets* needs no hypothesis on `a` either: distinct entry assignments give
-representatives in distinct left `SL_n(ℤ)`-cosets, because an entry assignment with two indices
-already forces `a` to be positive (`UpperTriEntries.pos`). Integrality of the connecting
-element gives divisibility of the comparison entries by `a_j / gcd(a_i, a_j)`, which is what the
-argument runs on; for a divisibility chain this is the exact quotient `a_j / a_i`. Positivity of
-`a` remains a hypothesis of `upperTriGL_coe` and `upperTriGL_apply_diag`, and, at the index `i`
-only, of `dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`.
+_Distinctness of the cosets_ needs no hypothesis on $`a` either: distinct entry assignments give
+representatives in distinct left $`\operatorname{SL}_n(\mathbb{Z})`-cosets, because an entry
+assignment with two indices already forces $`a` to be positive
+({forward (full := HeckeRing.GLn.UpperTriEntries.pos)}`UpperTriEntries.pos`). Integrality of the
+connecting element gives divisibility of the comparison entries by $`a_j / \gcd(a_i, a_j)`, which is
+what the argument runs on; for a divisibility chain this is the exact quotient $`a_j / a_i`.
+Positivity of $`a` remains a hypothesis of
+{forward (full := HeckeRing.GLn.upperTriGL_coe)}`upperTriGL_coe` and
+{forward (full := HeckeRing.GLn.upperTriGL_apply_diag)}`upperTriGL_apply_diag`, and, at the index
+$`i` only, of
+{forward (full := HeckeRing.GLn.dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL)}`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`.
 
 Counting the index type then bounds the number of left cosets in the double coset below by
-`∏_{i < j} (a_j / a_i)`. That count is a consequence of the distinctness proved here, not
+$`\prod_{i < j} (a_j / a_i)`. That count is a consequence of the distinctness proved here, not
 itself a declaration in this file.
 
-The representative attached to `B` is *defined* as `diag(a) · U(B)`, where `U(B)` is the
-unipotent upper-triangular integral matrix with off-diagonal entries `B`. Two things follow
-from that shape, and are the reason for choosing it over an entrywise definition: `U(B)` is
-upper triangular with ones on the diagonal, so `det U(B) = 1` and `U(B) ∈ SL_n(ℤ)`; and hence
-the representative lies in the double coset with no further argument.
-`upperTriGL_apply_lt`, `upperTriGL_apply_diag` and `upperTriGL_apply_eq_zero_of_lt` recover the
-entrywise description `M_{ij} = a_i · B_{ij}` for consumers that need it; injectivity itself
-does not, since `upperTriGL` is visibly a composition of injective maps.
+The representative attached to $`B` is _defined_ as $`\operatorname{diag}(a) \cdot U(B)`, where
+$`U(B)` is the unipotent upper-triangular integral matrix with off-diagonal entries $`B`. Two things
+follow from that shape, and are the reason for choosing it over an entrywise definition: $`U(B)` is
+upper triangular with ones on the diagonal, so $`\det U(B) = 1` and
+$`U(B) \in \operatorname{SL}_n(\mathbb{Z})`; and hence the representative lies in the double coset
+with no further argument.
+{forward (full := HeckeRing.GLn.upperTriGL_apply_lt)}`upperTriGL_apply_lt`,
+{forward (full := HeckeRing.GLn.upperTriGL_apply_diag)}`upperTriGL_apply_diag` and
+{forward (full := HeckeRing.GLn.upperTriGL_apply_eq_zero_of_lt)}`upperTriGL_apply_eq_zero_of_lt`
+recover the entrywise description $`M_{ij} = a_i \cdot B_{ij}` for consumers that need it;
+injectivity itself does not, since {forward (full := HeckeRing.GLn.upperTriGL)}`upperTriGL` is
+visibly a composition of injective maps.
 
 ## Main definitions
 
-* `UpperTriEntries` — the bounded entry assignments `B_{ij} ∈ Fin (a j / a i)` for `i < j`.
-* `unitriMat`, `unitriSL` — the unipotent upper-triangular matrix `U(B)`, and its packaging as
-  an element of `SL_n(ℤ)`.
-* `upperTriGL` — the representative `diag(a) · U(B)` in `GL_n(ℚ)`.
+* {forward (full := HeckeRing.GLn.UpperTriEntries)}`UpperTriEntries` — the bounded entry assignments
+  $`B_{ij} \in \operatorname{Fin}(a(j) / a(i))` for $`i < j`.
+* {forward (full := HeckeRing.GLn.unitriMat)}`unitriMat`,
+  {forward (full := HeckeRing.GLn.unitriSL)}`unitriSL` — the unipotent upper-triangular matrix
+  $`U(B)`, and its packaging as an element of $`\operatorname{SL}_n(\mathbb{Z})`.
+* {forward (full := HeckeRing.GLn.upperTriGL)}`upperTriGL` — the representative
+  $`\operatorname{diag}(a) \cdot U(B)` in $`\operatorname{GL}_n(\mathbb{Q})`.
 
 ## Main results
 
-* `upperTriGL_mem_doubleCoset` — every representative lies in `SL_n(ℤ) · diag(a) · SL_n(ℤ)`.
-* `unitriMat_injective`, `upperTriGL_injective` — distinct entry assignments give distinct
-  matrices, hence distinct representatives.
-* `eq_of_upperTriGL_eq_mapGL_mul_upperTriGL` and `eq_of_upperTriGL_mul_inv_mem_SLnZ` — the
-  representatives lie in *distinct* left `SL_n(ℤ)`-cosets: two of them are left-equivalent
-  only when their entry assignments already agree.
+* {forward (full := HeckeRing.GLn.upperTriGL_mem_doubleCoset)}`upperTriGL_mem_doubleCoset` — every
+  representative lies in
+  $`\operatorname{SL}_n(\mathbb{Z}) \cdot \operatorname{diag}(a) \cdot \operatorname{SL}_n(\mathbb{Z})`.
+* {forward (full := HeckeRing.GLn.unitriMat_injective)}`unitriMat_injective`,
+  {forward (full := HeckeRing.GLn.upperTriGL_injective)}`upperTriGL_injective` — distinct entry
+  assignments give distinct matrices, hence distinct representatives.
+* {forward (full := HeckeRing.GLn.eq_of_upperTriGL_eq_mapGL_mul_upperTriGL)}`eq_of_upperTriGL_eq_mapGL_mul_upperTriGL`
+  and
+  {forward (full := HeckeRing.GLn.eq_of_upperTriGL_mul_inv_mem_SLnZ)}`eq_of_upperTriGL_mul_inv_mem_SLnZ`
+  — the representatives lie in _distinct_ left $`\operatorname{SL}_n(\mathbb{Z})`-cosets: two of
+  them are left-equivalent only when their entry assignments already agree.
 
 The two steps behind that conclusion are also stated separately, since each is reusable:
-`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL` turns left equivalence into
-`(a_j / gcd(a_i, a_j)) ∣ C_{ij}` for the comparison matrix `C = U(B₁) · U(B₂)⁻¹`, by
-conjugating the connecting element back through `diag(a)`; and `eq_of_dvd_comparison` turns
-that divisibility into `C = 1`, because the entry bound `B_{ij} < a_j / a_i` leaves no room for
-a nonzero multiple, by induction on `j - i`.
+{forward (full := HeckeRing.GLn.dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL)}`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`
+turns left equivalence into $`(a_j / \gcd(a_i, a_j)) \mid C_{ij}` for the comparison matrix
+$`C = U(B_1) \cdot U(B_2)^{-1}`, by conjugating the connecting element back through
+$`\operatorname{diag}(a)`; and
+{forward (full := HeckeRing.GLn.eq_of_dvd_comparison)}`eq_of_dvd_comparison` turns that divisibility
+into $`C = 1`, because the entry bound $`B_{ij} < a_j / a_i` leaves no room for a nonzero multiple,
+by induction on $`j - i`.
 
 ## References
 
-The background for working with upper-triangular representatives at all is Shimura,
-*Introduction to the Arithmetic Theory of Automorphic Functions* (1971), Exercise 3.26(A),
-p. 65: for every `α ∈ Δ` one can choose representatives `α_j` of `ΓαΓ = ⋃_j Γα_j` with
-`L_ν α_j ⊆ L_ν` for the standard flag `L_ν = ∑_{i ≤ ν} ℤ e_i`, i.e. upper-triangular ones.
-Shimura leaves it as an exercise and works the `n = 2` case explicitly in Prop. 3.33 (p. 70)
-and Prop. 3.36 (p. 72).
+The background for working with upper-triangular representatives at all is Shimura, _Introduction to
+the Arithmetic Theory of Automorphic Functions_ (1971), Exercise 3.26(A), p. 65: for every
+$`\alpha \in \Delta` one can choose representatives $`\alpha_j` of
+$`\Gamma\alpha\Gamma = \bigcup_j \Gamma\alpha_j` with $`L_{\nu} \alpha_j \subseteq L_{\nu}` for the
+standard flag $`L_{\nu} = \sum_{i \le \nu} \mathbb{Z} e_i`, i.e. upper-triangular ones. Shimura
+leaves it as an exercise and works the $`n = 2` case explicitly in Prop. 3.33 (p. 70) and Prop. 3.36
+(p. 72).
 
-That exercise is motivation, not the statement proved here. It asserts only that
-flag-preserving representatives *exist*; it does not supply this bounded family
-`B_{ij} ∈ Fin (a_j / a_i)`, nor the distinctness of the left cosets they occupy. Those are
-proved below and are not read off from the exercise.
+That exercise is motivation, not the statement proved here. It asserts only that flag-preserving
+representatives _exist_; it does not supply this bounded family
+$`B_{ij} \in \operatorname{Fin}(a_j / a_i)`, nor the distinctness of the left cosets they occupy.
+Those are proved below and are not read off from the exercise.
 
-The definitions follow the AINTLIB [`LeanModularForms`](https://github.com/CBirkbeck/AINTLIB)
-file `LeanModularForms/HeckeRIngs/GLn/CosetDecomposition.lean` (Chris Birkbeck), whose module
-docstring cites "Shimura, Proposition 3.22" — that number is in fact Lemma 3.22, an Euler
-product identity, and is unrelated. The results here are new: the AINTLIB file states the
-definitions and the determinant, and advertises the coset results in its docstring without
-proving them.
+The definitions follow the AINTLIB [LeanModularForms](https://github.com/CBirkbeck/AINTLIB) file
+[LeanModularForms/HeckeRIngs/GLn/CosetDecomposition.lean](https://github.com/CBirkbeck/AINTLIB/blob/main/LeanModularForms/HeckeRIngs/GLn/CosetDecomposition.lean)
+(Chris Birkbeck), whose module docstring cites "Shimura, Proposition 3.22" — that number is in fact
+Lemma 3.22, an Euler product identity, and is unrelated. The results here are new: the AINTLIB file
+states the definitions and the determinant, and advertises the coset results in its docstring
+without proving them.
 -/
 
 public section
@@ -93,19 +116,19 @@ namespace HeckeRing.GLn
 variable (n : ℕ)
 
 /-- Bounded entry assignments for upper-triangular representatives: an integer
-`B_{ij} ∈ {0, …, a_j / a_i - 1}` for each pair `i < j`.
+$`B_{ij} \in \{0, \ldots, a_j / a_i - 1\}` for each pair $`i < j`.
 
-Stated for an arbitrary tuple `a`, with no chain or positivity hypothesis, which is needed only
-by `upperTriGL_coe`, `upperTriGL_apply_diag` and
-`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`, not to name the index type. The component
-`Fin (a j / a i)` is empty exactly when `a j / a i = 0`, which for positive `a i` means
-`a j < a i`. -/
+Stated for an arbitrary tuple {lean}`a`, with no chain or positivity hypothesis, which is needed
+only by {forward}`upperTriGL_coe`, {forward}`upperTriGL_apply_diag` and
+{forward}`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`, not to name the index type. The
+component $`\operatorname{Fin}(a(j) / a(i))` is empty exactly when $`a(j) / a(i) = 0`, which for
+positive $`a(i)` means $`a(j) < a(i)`. -/
 abbrev UpperTriEntries (a : Fin n → ℕ) : Type :=
   (p : {ij : Fin n × Fin n // ij.1 < ij.2}) → Fin (a p.val.2 / a p.val.1)
 
 variable {n}
 
-/-- The unipotent upper-triangular integral matrix `U(B)`: ones on the diagonal, `B_{ij}`
+/-- The unipotent upper-triangular integral matrix $`U(B)`: ones on the diagonal, $`B_{ij}`
 above it, zeros below. -/
 def unitriMat {a : Fin n → ℕ} (B : UpperTriEntries n a) : Matrix (Fin n) (Fin n) ℤ :=
   fun i j ↦ if h : i < j then (B ⟨(i, j), h⟩ : ℕ) else if i = j then 1 else 0
@@ -126,46 +149,48 @@ lemma isUpperTriangular_unitriMat {a : Fin n → ℕ} (B : UpperTriEntries n a) 
     Matrix.IsUpperTriangular (unitriMat B) :=
   fun _ _ h ↦ unitriMat_apply_eq_zero_of_lt B h
 
-/-- `U(B)` is upper triangular with ones on the diagonal, so its determinant is `1`. -/
+/-- $`U(B)` is upper triangular with ones on the diagonal, so its determinant is $`1`. -/
 @[simp] lemma det_unitriMat {a : Fin n → ℕ} (B : UpperTriEntries n a) : (unitriMat B).det = 1 := by
   rw [Matrix.det_of_isUpperTriangular (isUpperTriangular_unitriMat B)]
   simp
 
-/-- `U(B)` packaged as an element of `SL_n(ℤ)`. -/
+/-- $`U(B)` packaged as an element of $`\operatorname{SL}_n(\mathbb{Z})`. -/
 def unitriSL {a : Fin n → ℕ} (B : UpperTriEntries n a) : SpecialLinearGroup (Fin n) ℤ :=
   ⟨unitriMat B, det_unitriMat B⟩
 
 @[simp] lemma coe_unitriSL {a : Fin n → ℕ} (B : UpperTriEntries n a) :
     (unitriSL B : Matrix (Fin n) (Fin n) ℤ) = unitriMat B := (rfl)
 
-/-- The upper-triangular representative `diag(a) · U(B)` attached to a bounded entry
-assignment. -/
+/-- The upper-triangular representative $`\operatorname{diag}(a) \cdot U(B)` attached to a bounded
+entry assignment. -/
 noncomputable def upperTriGL {a : Fin n → ℕ} (B : UpperTriEntries n a) : GL (Fin n) ℚ :=
   natDiagGL n a * (mapGL ℚ (unitriSL B))
 
 /-- The defining factorisation of the representative, as a characteristic lemma: consumers can
-work from `diag(a) · U(B)` without unfolding `upperTriGL`. -/
+work from $`\operatorname{diag}(a) \cdot U(B)` without unfolding {name}`upperTriGL`. -/
 lemma upperTriGL_def {a : Fin n → ℕ} (B : UpperTriEntries n a) :
     upperTriGL B = natDiagGL n a * (mapGL ℚ (unitriSL B)) := (rfl)
 
-/-- **The matrix of the representative**: `diag(a) · U(B)` entrywise over `ℚ`. `upperTriGL` is
-built from `natDiagGL` and `mapGL`, so consumers that need the literal matrix — for instance to
-recognise the classical `T_p` representatives `!![1, b; 0, p]` at `n = 2`, `a = ![1, p]` — would
-otherwise unfold three definitions to get it. -/
+/-- *The matrix of the representative*: $`\operatorname{diag}(a) \cdot U(B)` entrywise over
+$`\mathbb{Q}`. {name}`upperTriGL` is built from {name}`natDiagGL` and {name}`mapGL`, so consumers
+that need the literal matrix — for instance to recognise the classical $`T_p` representatives
+{forward_lean}`!![1, b; 0, p]` at $`n = 2`, {forward_lean}`a = ![1, p]` — would otherwise unfold
+three definitions to get it. -/
 @[simp] lemma upperTriGL_coe {a : Fin n → ℕ} (ha : ∀ i, 0 < a i) (B : UpperTriEntries n a) :
     (↑(upperTriGL B) : Matrix (Fin n) (Fin n) ℚ) =
       Matrix.diagonal (fun i ↦ (a i : ℚ)) * (unitriMat B).map (Int.cast) := by
   rw [upperTriGL_def, Units.val_mul, natDiagGL_coe n a ha]
   simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix]
 
-/-- Each upper-triangular representative lies in the double coset of `diag(a)`. -/
+/-- Each upper-triangular representative lies in the double coset of $`\operatorname{diag}(a)`. -/
 lemma upperTriGL_mem_doubleCoset {a : Fin n → ℕ} (B : UpperTriEntries n a) :
     upperTriGL B ∈ doubleCoset (natDiagGL n a) (SLnZ n) (SLnZ n) :=
   mem_doubleCoset.mpr ⟨1, one_mem _, mapGL ℚ (unitriSL B), coe_mem_SLnZ n _,
     by rw [upperTriGL, one_mul]⟩
 
-/-- If entry assignments exist and `n` has two distinct indices, every entry of `a` is positive:
-the first entry `a₀` is positive as the divisor of `a₁ / a₀ ≠ 0`, and `a₀ ≤ aₖ` for all `k`. -/
+/-- If entry assignments exist and {lean}`n` has two distinct indices, every entry of {lean}`a` is
+positive: the first entry $`a_0` is positive as the divisor of $`a_1 / a_0 \ne 0`, and
+$`a_0 \le a_k` for all {lean}`k`. -/
 lemma UpperTriEntries.pos {a : Fin n → ℕ} (B : UpperTriEntries n a) {i j : Fin n}
     (h : i ≠ j) : ∀ k, 0 < a k := by
   obtain ⟨m, hm⟩ : ∃ m : Fin n, ∀ k, m ≤ k := ⟨⟨0, i.pos⟩, fun k ↦ Nat.zero_le _⟩
@@ -180,8 +205,9 @@ lemma UpperTriEntries.pos {a : Fin n → ℕ} (B : UpperTriEntries n a) {i j : F
   · exact hm0
   · exact lt_of_lt_of_le (hpos k hk).1 (hpos k hk).2
 
-/-- The entrywise description of the representative above the diagonal: `M_{ij} = a_i · B_{ij}`.
-No positivity hypothesis on `a` is needed: an entry assignment `B` with `i < j` forces it. -/
+/-- The entrywise description of the representative above the diagonal:
+$`M_{ij} = a_i \cdot B_{ij}`. No positivity hypothesis on {lean}`a` is needed: an entry assignment
+{lean}`B` with $`i < j` forces it. -/
 @[simp] lemma upperTriGL_apply_lt {a : Fin n → ℕ} (B : UpperTriEntries n a)
     {i j : Fin n} (h : i < j) :
     (upperTriGL B : Matrix (Fin n) (Fin n) ℚ) i j = (a i : ℚ) * (B ⟨(i, j), h⟩ : ℕ) := by
@@ -189,7 +215,7 @@ No positivity hypothesis on `a` is needed: an entry assignment `B` with `i < j` 
   rw [upperTriGL]
   simp [natDiagGL_coe n a ha, Matrix.diagonal_mul, unitriMat_apply_lt B h]
 
-/-- The entrywise description on the diagonal: `M_{ii} = a_i`. -/
+/-- The entrywise description on the diagonal: $`M_{ii} = a_i`. -/
 @[simp] lemma upperTriGL_apply_diag {a : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (B : UpperTriEntries n a) (i : Fin n) :
     (upperTriGL B : Matrix (Fin n) (Fin n) ℚ) i i = (a i : ℚ) := by
@@ -213,8 +239,8 @@ lemma unitriMat_injective {a : Fin n → ℕ} : Function.Injective (unitriMat (a
   rw [unitriMat_apply_lt B₁ hij, unitriMat_apply_lt B₂ hij] at hE
   exact Fin.ext (by exact_mod_cast hE)
 
-/-- Distinct entry assignments give distinct representatives. No positivity hypothesis on `a`
-is needed: this holds even at a tuple where `natDiagGL` takes its junk value `1`. -/
+/-- Distinct entry assignments give distinct representatives. No positivity hypothesis on {lean}`a`
+is needed: this holds even at a tuple where {name}`natDiagGL` takes its junk value $`1`. -/
 lemma upperTriGL_injective {a : Fin n → ℕ} : Function.Injective (upperTriGL (a := a)) := by
   intro B₁ B₂ h
   rw [upperTriGL, upperTriGL] at h
@@ -223,13 +249,13 @@ lemma upperTriGL_injective {a : Fin n → ℕ} : Function.Injective (upperTriGL 
 
 /-! ## Distinctness of the left cosets
 
-Two representatives lie in the same left `SL_n(ℤ)`-coset exactly when the conjugate
-`diag(a)⁻¹ · S · diag(a)` of the connecting element `S` is integral, which says
-`(a_j / gcd(a_i, a_j)) ∣ C_{ij}` for the comparison matrix `C = U(B₁) · U(B₂)⁻¹`. The entry
-bound `B_{ij} < a_j / a_i` then forces `C = 1`. -/
+Two representatives lie in the same left $`\operatorname{SL}_n(\mathbb{Z})`-coset exactly when the
+conjugate $`\operatorname{diag}(a)^{-1} \cdot S \cdot \operatorname{diag}(a)` of the connecting
+element $`S` is integral, which says $`(a_j / \gcd(a_i, a_j)) \mid C_{ij}` for the comparison matrix
+$`C = U(B_1) \cdot U(B_2)^{-1}`. The entry bound $`B_{ij} < a_j / a_i` then forces $`C = 1`. -/
 
-/-- A unipotent upper-triangular `C` with `C · U(B₂) = U(B₁)`, divisible above the diagonal by
-the entry bounds, vanishes above the diagonal. -/
+/-- A unipotent upper-triangular {lean}`C` with $`C \cdot U(B_2) = U(B_1)`, divisible above the
+diagonal by the entry bounds, vanishes above the diagonal. -/
 private lemma comparison_apply_eq_zero {a : Fin n → ℕ} {B₁ B₂ : UpperTriEntries n a}
     {C : Matrix (Fin n) (Fin n) ℤ} (hmul : C * unitriMat B₂ = unitriMat B₁)
     (hup : Matrix.IsUpperTriangular C) (hdiag : ∀ i, C i i = 1)
@@ -271,13 +297,13 @@ private lemma comparison_apply_eq_zero {a : Fin n → ℕ} {B₁ B₂ : UpperTri
     omega
 
 /-- The divisibility criterion for equality of entry assignments: if the comparison matrix
-`C = U(B₁) · U(B₂)⁻¹` satisfies `(a_j / gcd(a_i, a_j)) ∣ C_{ij}` above the diagonal, then
-`B₁ = B₂`.
+$`C = U(B_1) \cdot U(B_2)^{-1}` satisfies $`(a_j / \gcd(a_i, a_j)) \mid C_{ij}` above the diagonal,
+then $`B_1 = B_2`.
 
-This is arithmetic about a hypothesised divisibility; nothing here mentions cosets. What makes
-that divisibility hold for two representatives in the same left `SL_n(ℤ)`-coset is
-`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`, and
-`eq_of_upperTriGL_eq_mapGL_mul_upperTriGL` is the two combined. -/
+This is arithmetic about a hypothesised divisibility; nothing here mentions cosets. What makes that
+divisibility hold for two representatives in the same left $`\operatorname{SL}_n(\mathbb{Z})`-coset
+is {forward}`dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL`, and
+{forward}`eq_of_upperTriGL_eq_mapGL_mul_upperTriGL` is the two combined. -/
 lemma eq_of_dvd_comparison {a : Fin n → ℕ} {B₁ B₂ : UpperTriEntries n a}
     (hdvd : ∀ ⦃i j : Fin n⦄, i < j →
       ((a j / Nat.gcd (a i) (a j) : ℕ) : ℤ) ∣ (unitriMat B₁ * (unitriMat B₂)⁻¹) i j) :
@@ -308,23 +334,26 @@ lemma eq_of_dvd_comparison {a : Fin n → ℕ} {B₁ B₂ : UpperTriEntries n a}
     · rw [hup h, Matrix.one_apply_ne h.ne']
   exact unitriMat_injective (by rw [← hmul, hC1, Matrix.one_mul])
 
-/-- The inverse of `U(B)` in `SL_n(ℤ)` is its matrix inverse.
+/-- The inverse of $`U(B)` in $`\operatorname{SL}_n(\mathbb{Z})` is its matrix inverse.
 
-Deliberately not `@[simp]`: `simp` already rewrites the left-hand side past this, to
-`(unitriMat B).adjugate`, through `SpecialLinearGroup.coe_inv` and `coe_unitriSL`, so the
-marking is rejected by `simpNF` as not being in normal form. The lemma is kept as the named
-bridge to the `Matrix.inv` spelling, for `rw` and for `simp only` sets that want it. -/
+Deliberately not {attr}`@[simp]`: {tactic}`simp` already rewrites the left-hand side past this, to
+{lean}`(unitriMat B).adjugate`, through
+{name (scope := "Mathlib.LinearAlgebra.SpecialLinearGroup")}`SpecialLinearGroup.coe_inv` and
+{name}`coe_unitriSL`, so the marking is rejected by
+{name (full := Batteries.Linter.simpNF)}`simpNF` as not being in normal form. The lemma is kept as
+the named bridge to the {name}`Matrix.inv` spelling, for {tactic}`rw` and for {tactic}`simp only`
+sets that want it. -/
 private lemma coe_inv_unitriSL {a : Fin n → ℕ} (B : UpperTriEntries n a) :
     (((unitriSL B)⁻¹ : SpecialLinearGroup (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℤ)
       = (unitriMat B)⁻¹ := by
   rw [SpecialLinearGroup.coe_inv, Matrix.inv_def, coe_unitriSL, det_unitriMat, Ring.inverse_one,
     one_smul]
 
-/-- Two representatives in the same left `SL_n(ℤ)`-coset have comparison matrix divisible above
-the diagonal: `(a_j / gcd(a_i, a_j)) ∣ C_{ij}` for `C = U(B₁) · U(B₂)⁻¹`. This is the
-divisibility that `eq_of_dvd_comparison` takes as a hypothesis, so the two together make
-distinctness a theorem about the coset relation rather than a criterion. No divisibility chain
-is needed: for a chain the quotient is `a_j / a_i`. -/
+/-- Two representatives in the same left $`\operatorname{SL}_n(\mathbb{Z})`-coset have comparison
+matrix divisible above the diagonal: $`(a_j / \gcd(a_i, a_j)) \mid C_{ij}` for
+$`C = U(B_1) \cdot U(B_2)^{-1}`. This is the divisibility that {name}`eq_of_dvd_comparison` takes as
+a hypothesis, so the two together make distinctness a theorem about the coset relation rather than a
+criterion. No divisibility chain is needed: for a chain the quotient is $`a_j / a_i`. -/
 lemma dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL {a : Fin n → ℕ}
     {B₁ B₂ : UpperTriEntries n a} {S : SpecialLinearGroup (Fin n) ℤ} {i j : Fin n}
     (ha : 0 < a i) (hS : upperTriGL B₁ = mapGL ℚ S * upperTriGL B₂) :
@@ -373,9 +402,10 @@ lemma dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL {a : Fin n → ℕ}
     mul_left_cancel₀ hg0 (by linear_combination hZ)
   exact hcop.dvd_of_dvd_mul_left ⟨(S : Matrix (Fin n) (Fin n) ℤ) i j, by linear_combination hq⟩
 
-/-- The upper-triangular representatives lie in pairwise **distinct** left `SL_n(ℤ)`-cosets: if two
-of them differ by a left factor in `SL_n(ℤ)`, their entry assignments already agree. Equivalently,
-`B ↦ SL_n(ℤ) · upperTriGL B` is injective. -/
+/-- The upper-triangular representatives lie in pairwise *distinct* left
+$`\operatorname{SL}_n(\mathbb{Z})`-cosets: if two of them differ by a left factor in
+$`\operatorname{SL}_n(\mathbb{Z})`, their entry assignments already agree. Equivalently, the map
+sending $`B` to $`\operatorname{SL}_n(\mathbb{Z}) \cdot {}` {name}`upperTriGL` $`B` is injective. -/
 theorem eq_of_upperTriGL_eq_mapGL_mul_upperTriGL {a : Fin n → ℕ}
     {B₁ B₂ : UpperTriEntries n a}
     {S : SpecialLinearGroup (Fin n) ℤ} (hS : upperTriGL B₁ = mapGL ℚ S * upperTriGL B₂) :
@@ -383,8 +413,9 @@ theorem eq_of_upperTriGL_eq_mapGL_mul_upperTriGL {a : Fin n → ℕ}
   eq_of_dvd_comparison fun _ _ hij ↦
     dvd_comparison_of_upperTriGL_eq_mapGL_mul_upperTriGL (B₁.pos hij.ne _) hS
 
-/-- The same statement phrased with the subgroup `SLnZ n` of `GL_n(ℚ)`: distinct entry
-assignments give representatives in distinct left cosets of `SL_n(ℤ)`. -/
+/-- The same statement phrased with the subgroup {lean}`SLnZ n` of
+$`\operatorname{GL}_n(\mathbb{Q})`: distinct entry assignments give representatives in distinct left
+cosets of $`\operatorname{SL}_n(\mathbb{Z})`. -/
 theorem eq_of_upperTriGL_mul_inv_mem_SLnZ {a : Fin n → ℕ}
     {B₁ B₂ : UpperTriEntries n a}
     (h : upperTriGL B₁ * (upperTriGL B₂)⁻¹ ∈ SLnZ n) : B₁ = B₂ := by

@@ -15,15 +15,17 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Coset
 import TauCeti.NumberTheory.NumberField.Cyclotomic.MaximalRealSubfield
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 
+set_option doc.verso true
+
 /-!
 # Splitting above an auxiliary prime in cyclotomic CM fields
 
-Let `E` be a CM subfield of a cyclotomic field of level `N`. A prime `d` can split over the
-maximal real subfield of `E` even when `d` ramifies over `ℚ`. If `d` and `-1` are both
-nonresidues modulo an auxiliary prime `q` and the fixing group of `E` reduces to squares
-modulo `q`, complex conjugation could only belong to a Frobenius coset at `d` of odd exponent.
-If the fixing group reduces to signs modulo another divisor of the prime-to-`d` level, where
-`d` is an involution other than `±1`, this excludes every odd exponent as well.
+Let $`E` be a CM subfield of a cyclotomic field of level $`N`. A prime $`d` can split over the
+maximal real subfield of $`E` even when $`d` ramifies over $`\mathbb{Q}`. If $`d` and $`-1` are both
+nonresidues modulo an auxiliary prime $`q` and the fixing group of $`E` reduces to squares
+modulo $`q`, complex conjugation could only belong to a Frobenius coset at $`d` of odd exponent.
+If the fixing group reduces to signs modulo another divisor of the prime-to-$`d` level, where
+$`d` is an involution other than $`\pm1`, this excludes every odd exponent as well.
 
 For the cyclotomic description of Frobenius, see Washington, *Introduction to Cyclotomic
 Fields*, Chapter 2.
@@ -35,11 +37,11 @@ namespace MonoidHom
 
 variable {N q d m : ℕ} [NeZero N] {G : Type*} [Group G]
 
-/-- Suppose the kernel of a cyclotomic quotient is trivial under the odd quadratic character
-modulo `q` and reduces to signs modulo `m`. If `d` has quadratic character `-1` modulo `q`
-and is a nonsign involution modulo `m`, no Frobenius coset at `d` contains the image of complex
-conjugation. The auxiliary modulus `m` need not be a power of two, and the exponent includes
-zero (the inertia coset). -/
+/-- Suppose the kernel of a cyclotomic quotient is trivial under the odd quadratic character modulo
+{lean}`q` and reduces to signs modulo {lean}`m`. If {lean}`d` has quadratic character $`-1` modulo
+{lean}`q` and is a nonsign involution modulo {lean}`m`, no Frobenius coset at {lean}`d` contains the
+image of complex conjugation. The auxiliary modulus {lean}`m` need not be a power of two, and the
+exponent includes zero (the inertia coset). -/
 theorem map_neg_one_notMem_frobeniusCoset_of_quadraticChar [Fact q.Prime]
     (f : (ZMod N)ˣ →* G) (hd : d.Prime) (hq : q ∣ ordCompl[d] N) (hm : m ∣ ordCompl[d] N)
     (hqodd : quadraticChar (ZMod q) (-1) = -1) (hqd : quadraticChar (ZMod q) (d : ZMod q) = -1)
@@ -82,10 +84,11 @@ open scoped NumberField Pointwise
 
 namespace Ideal
 
-/-- A CM subfield of a cyclotomic field splits over its maximal real subfield at `d` if
-`d` is a nonsign involution modulo `m` and a quadratic nonresidue modulo `q ≡ 3 mod 4`,
-and the subfield's fixing group reduces to signs modulo `m` and to squares modulo `q`.
-Here `m` divides the prime-to-`d` part of the ambient level, which may be divisible by `d`. -/
+/-- A CM subfield of a cyclotomic field splits over its maximal real subfield at {lean}`d` if
+{lean}`d` is a nonsign involution modulo {lean}`m` and a quadratic nonresidue modulo
+$`q \equiv 3 \bmod 4`, and the subfield's fixing group reduces to signs modulo {lean}`m` and to
+squares modulo {lean}`q`. Here {lean}`m` divides the prime-to-{lean}`d` part of the ambient level,
+which may be divisible by {lean}`d`. -/
 theorem ncard_primesOver_eq_two_of_auxiliary_congruences {N q d m : ℕ} [NeZero N] [Fact q.Prime]
     {L : Type*} [Field L] [NumberField L] [IsCyclotomicExtension {N} ℚ L]
     {E : IntermediateField ℚ L} [IsCMField E]

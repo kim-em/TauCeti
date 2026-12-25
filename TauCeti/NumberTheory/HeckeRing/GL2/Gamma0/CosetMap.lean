@@ -7,54 +7,66 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.Basic
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparing the `Γ₀(N)` and level-one double cosets
+# Comparing the $`\Gamma_0(N)` and level-one double cosets
 
-**Shimura, Propositions 3.30 and 3.31.** Since `Γ₀(N) ≤ SL₂(ℤ)` and `Δ₀(N) ≤ Δ`, sending
-`Γ₀(N) α Γ₀(N)` to `SL₂(ℤ) α SL₂(ℤ)` is well defined on double cosets:
+*Shimura, Propositions 3.30 and 3.31.* Since $`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})` and
+$`\Delta_0(N) \le \Delta`, sending $`\Gamma_0(N) \alpha \Gamma_0(N)` to
+$`\operatorname{SL}_2(\mathbb{Z}) \alpha \operatorname{SL}_2(\mathbb{Z})` is well defined on double
+cosets:
 
 ```lean
-noncomputable def toLevelOneCoset :
+open Matrix.SpecialLinearGroup CongruenceSubgroup HeckeRing.GLn HeckeRing.GL2 in
+noncomputable def toLevelOneCoset (N : ℕ) :
     HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ))
       ((Gamma0 N).map (mapGL ℚ)) →
-      HeckeCoset (posDetInt 2) (SLnZ 2) (SLnZ 2)
+      HeckeCoset (posDetInt 2) (SLnZ 2) (SLnZ 2) :=
+  HeckeCoset.map (Delta0_le_posDetInt N) (Gamma0_map_le_SLnZ N) (Gamma0_map_le_SLnZ N)
 ```
 
-and it is **injective on the cosets whose determinant is coprime to the level**
-(`toLevelOneCoset_injOn`). Injectivity is the content: two `Γ₀(N)`-double cosets
-with the same level-one double coset are recovered from it by intersecting with `Δ₀(N)`, which
-is exactly `doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map`.
+and it is *injective on the cosets whose determinant is coprime to the level*
+({forward (full := HeckeRing.GL2.toLevelOneCoset_injOn)}`toLevelOneCoset_injOn`). Injectivity is the
+content: two $`\Gamma_0(N)`-double cosets with the same level-one double coset are recovered from it
+by intersecting with $`\Delta_0(N)`, which is exactly
+{name (full := HeckeRing.GL2.doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map)}`doubleCoset_SLnZ_inter_Delta0_eq_doubleCoset_Gamma0_map`.
 
-This is the injectivity step towards a later good-prime comparison of `R(Γ₀(N), Δ₀(N))` with
-the level-one Hecke ring. Neither surjectivity nor compatibility with the Hecke-ring operations
-is proved here: this file compares the two *coset types* only.
+This is the injectivity step towards a later good-prime comparison of $`R(\Gamma_0(N), \Delta_0(N))`
+with the level-one Hecke ring. Neither surjectivity nor compatibility with the Hecke-ring operations
+is proved here: this file compares the two _coset types_ only.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), the `cosetMap`
-and `shimura_prop_3_31` section. The bespoke `Delta0_inclusion` there is `Submonoid.inclusion`
-here, and AINTLIB's `HeckePair` bundle is Mathlib's `HeckeCoset`.
+Ported from the AINTLIB LeanModularForms project (file
+LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean, Chris Birkbeck,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), the
+{forward}`cosetMap` and Shimura Proposition 3.31 section. The bespoke inclusion of the submonoid
+$`\Delta_0` there is {name}`Submonoid.inclusion` here, and AINTLIB's HeckePair bundle is Mathlib's
+{name}`HeckeCoset`.
 
 ## Main definitions
 
-* `HeckeRing.GL2.CoprimeDetCoset`: coprimality of the determinant to a modulus, on a
-  `Γ₀(N)`-double coset — at the level `N` the same condition as `CoprimeDet` — well defined
-  because the coefficients have determinant one, so the determinant is constant on a coset.
-* `HeckeRing.GL2.toLevelOneCoset`: the map `Γ₀(N) α Γ₀(N) ↦ SL₂(ℤ) α SL₂(ℤ)`, the `Γ₀`
-  specialisation of `HeckeCoset.map`.
+* {forward}`HeckeRing.GL2.CoprimeDetCoset`: coprimality of the determinant to a modulus, on a
+  $`\Gamma_0(N)`-double coset — at the level $`N` the same condition as
+  {forward_lean (ns := HeckeRing.GL2)}`CoprimeDet` — well defined because the coefficients have
+  determinant one, so the determinant is constant on a coset.
+* {forward}`HeckeRing.GL2.toLevelOneCoset`: the map
+  $`\Gamma_0(N) \alpha \Gamma_0(N) \mapsto \operatorname{SL}_2(\mathbb{Z}) \alpha \operatorname{SL}_2(\mathbb{Z})`,
+  the $`\Gamma_0` specialisation of {name}`HeckeCoset.map`.
 
 ## Main results
 
-* `HeckeRing.GL2.toLevelOneCoset_mk`, `HeckeRing.GL2.coprimeDetCoset_mk`,
-  `HeckeRing.GL2.coprimeDetCoset_self_mk`: the computation rules on a representative.
-* `HeckeRing.GL2.toLevelOneCoset_injOn`: **Shimura, Proposition 3.31** — `toLevelOneCoset` is
-  injective on the set of coprime-determinant double cosets.
+* {forward}`HeckeRing.GL2.toLevelOneCoset_mk`, {forward}`HeckeRing.GL2.coprimeDetCoset_mk`,
+  {forward}`HeckeRing.GL2.coprimeDetCoset_self_mk`: the computation rules on a representative.
+* {forward}`HeckeRing.GL2.toLevelOneCoset_injOn`: *Shimura, Proposition 3.31* —
+  {forward (full := HeckeRing.GL2.toLevelOneCoset)}`toLevelOneCoset` is injective on the set of
+  coprime-determinant double cosets.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Propositions 3.30 and 3.31.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Propositions 3.30 and 3.31.
 -/
 
 public section
@@ -67,9 +79,9 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- **Shimura, Proposition 3.30.** Passing from a `Γ₀(N)`-double coset to the level-one double
-coset of the same element, as the `HeckeCoset.map` of the three inclusions `Δ₀(N) ≤ Δ`,
-`Γ₀(N) ≤ SL₂(ℤ)` (twice). -/
+/-- *Shimura, Proposition 3.30.* Passing from a $`\Gamma_0(N)`-double coset to the level-one double
+coset of the same element, as the {name}`HeckeCoset.map` of the three inclusions
+$`\Delta_0(N) \le \Delta`, $`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})` (twice). -/
 noncomputable def toLevelOneCoset :
     HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ))
       ((Gamma0 N).map (mapGL ℚ)) →
@@ -77,15 +89,16 @@ noncomputable def toLevelOneCoset :
   HeckeCoset.map (Delta0_le_posDetInt N) (Gamma0_map_le_SLnZ N)
     (Gamma0_map_le_SLnZ N)
 
-/-- The computation rule for `toLevelOneCoset`: it keeps the representative and forgets the
+/-- The computation rule for {name}`toLevelOneCoset`: it keeps the representative and forgets the
 level. -/
 @[simp] lemma toLevelOneCoset_mk (g : Delta0 N) :
     toLevelOneCoset N (HeckeCoset.mk ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) g) =
       HeckeCoset.mk (SLnZ 2) (SLnZ 2) (Submonoid.inclusion (Delta0_le_posDetInt N) g) :=
   HeckeCoset.map_mk _ _ _ g
 
-/-- The integral matrices of two elements of one `Γ₀(N)`-double coset have equal determinant:
-`Γ₀(N) ≤ SL₂(ℤ)`, and the determinant is constant on an `SL₂(ℤ)`-double coset. -/
+/-- The integral matrices of two elements of one $`\Gamma_0(N)`-double coset have equal determinant:
+$`\Gamma_0(N) \le \operatorname{SL}_2(\mathbb{Z})`, and the determinant is constant on an
+$`\operatorname{SL}_2(\mathbb{Z})`-double coset. -/
 private lemma intMatrix_det_eq_of_mem_doubleCoset {a b : GL (Fin 2) ℚ}
     (hb : b ∈ DoubleCoset.doubleCoset a ((Gamma0 N).map (mapGL ℚ))
       ((Gamma0 N).map (mapGL ℚ)))
@@ -98,7 +111,7 @@ private lemma intMatrix_det_eq_of_mem_doubleCoset {a b : GL (Fin 2) ℚ}
     rw [Int.cast_det B, Int.cast_det A, ← hB, ← hA]; exact hdet
   exact_mod_cast hcast
 
-/-- Coprimality of the determinant to a modulus `M` depends only on the double coset. -/
+/-- Coprimality of the determinant to a modulus {lean}`M` depends only on the double coset. -/
 private lemma gcd_det_eq_one_congr (M : ℕ) {a b : Delta0 N}
     (h : HeckeCoset.mk ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) a =
       HeckeCoset.mk ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) b) :
@@ -122,8 +135,8 @@ private lemma gcd_det_eq_one_congr (M : ℕ) {a b : Delta0 N}
       (Matrix.map_injective Int.cast_injective (hA.symm.trans hW)) ▸ h⟩
   rw [key hAa, key hAb, hba]
 
-/-- Coprimality of the determinant to a modulus `M`, as a predicate on `Γ₀(N)`-double cosets.
-At `M = N` it is `CoprimeDet` on a representative. -/
+/-- Coprimality of the determinant to a modulus {lean}`M`, as a predicate on $`\Gamma_0(N)`-double
+cosets. At $`M = N` it is {name}`CoprimeDet` on a representative. -/
 def CoprimeDetCoset (M : ℕ) : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ))
       ((Gamma0 N).map (mapGL ℚ)) → Prop :=
   Quotient.lift (fun g : Delta0 N ↦ ∀ A : Matrix (Fin 2) (Fin 2) ℤ,
@@ -131,7 +144,7 @@ def CoprimeDetCoset (M : ℕ) : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ
         Int.gcd A.det M = 1)
     (fun _ _ hab ↦ propext (gcd_det_eq_one_congr N M (Quotient.sound hab)))
 
-/-- `CoprimeDetCoset` reads the determinant of any integral witness of a representative. -/
+/-- {name}`CoprimeDetCoset` reads the determinant of any integral witness of a representative. -/
 @[simp] lemma coprimeDetCoset_mk (M : ℕ) (g : Delta0 N) :
     CoprimeDetCoset N M
         (HeckeCoset.mk ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) g) ↔
@@ -140,9 +153,9 @@ def CoprimeDetCoset (M : ℕ) : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ
           Int.gcd A.det M = 1 :=
   Iff.rfl
 
-/-- At the level itself, `CoprimeDetCoset` is `CoprimeDet` on any representative.
+/-- At the level itself, {name}`CoprimeDetCoset` is {name}`CoprimeDet` on any representative.
 
-This has high simp priority so it fires before the general `coprimeDetCoset_mk`. -/
+This has high simp priority so it fires before the general {name}`coprimeDetCoset_mk`. -/
 @[simp high] lemma coprimeDetCoset_self_mk (g : Delta0 N) :
     CoprimeDetCoset N N
         (HeckeCoset.mk ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) g) ↔
@@ -152,9 +165,9 @@ This has high simp priority so it fires before the general `coprimeDetCoset_mk`.
   exact ⟨fun h ↦ h A hA, fun h A' hA' ↦
     (Matrix.map_injective Int.cast_injective (hA'.symm.trans hA)) ▸ h⟩
 
-/-- **Shimura, Proposition 3.31.** `toLevelOneCoset` is injective on the double cosets whose
-determinant is coprime to `N`: the level-one double coset determines the `Γ₀(N)` one, because
-intersecting it with `Δ₀(N)` returns the latter. -/
+/-- *Shimura, Proposition 3.31.* {name}`toLevelOneCoset` is injective on the double cosets whose
+determinant is coprime to {lean}`N`: the level-one double coset determines the $`\Gamma_0(N)` one,
+because intersecting it with $`\Delta_0(N)` returns the latter. -/
 theorem toLevelOneCoset_injOn :
     Set.InjOn (toLevelOneCoset N) {D | CoprimeDetCoset N N D} := by
   rintro D₁ hD₁ D₂ hD₂ h

@@ -11,46 +11,62 @@ public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeCosets
 
 -- Only a proof needs the field structure on `ZMod p` (to read `p ∤ a` as invertibility).
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The double coset `Γ₀(N) · diag(1, p) · Γ₀(N)` at a prime
+# The double coset $`\Gamma_0(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_0(N)` at a prime
 
-The right-coset decomposition of the `Γ₀(N)` double coset of `diag(1, p)`, the `Γ₀(N)`
-counterpart of `Gamma1/CoprimeCosets.lean` and `Gamma1/UpperTriCosets.lean`. At `p ∤ N` the
-representatives are the same `p + 1` matrices as over `Γ₁(N)` — `!![1, j; 0, p]` for `j < p` and
-the twisted diagonal `σ · diag(p, 1)`, `primeRep σ p` — and at `p ∣ N` the `p` upper-triangular
-ones. Injectivity of the representatives and the membership of the twisted one come from the
-`Γ₁(N)` files, since `Γ₁(N) ≤ Γ₀(N)`; what is new is the covering step over `Γ₀(N)`, whose
-elements need not have `a ≡ 1 (mod N)`.
+The right-coset decomposition of the $`\Gamma_0(N)` double coset of $`\operatorname{diag}(1, p)`,
+the $`\Gamma_0(N)` counterpart of {module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeCosets`
+and {module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.UpperTriCosets`. At $`p \nmid N` the
+representatives are the same $`p + 1` matrices as over $`\Gamma_1(N)` —
+{forward_lean}`!![1, j; 0, p]` for $`j < p` and the twisted diagonal
+$`\sigma \cdot \operatorname{diag}(p, 1)`, {forward_lean (ns := HeckeRing.GL2)}`primeRep σ p` — and
+at $`p \mid N` the $`p` upper-triangular ones. Injectivity of the representatives and the membership
+of the twisted one come from the $`\Gamma_1(N)` files, since $`\Gamma_1(N) \le \Gamma_0(N)`; what is
+new is the covering step over $`\Gamma_0(N)`, whose elements need not have
+$`a \equiv 1 (\operatorname{mod}(N))`.
 
 ## The covering step
 
-For `γ = [a, b; c, d] ∈ Γ₀(N)`: if `p ∤ a`, the upper-triangular factorisation
-`exists_mem_Gamma0_upperTriRep_mul_of_isUnit` at offset `0` writes `diag(1, p) · γ` as an element
-of `Γ₀(N)` times `!![1, j; 0, p]`; if `p ∣ a`, then
-`diag(1, p) · γ = [a / p, b; c, p d] · diag(p, 1)` with the first factor in `Γ₀(N)`, which is the
-coset of `σ · diag(p, 1)` because `σ ∈ Γ₀(N)`.
+For $`\gamma = [a, b; c, d] \in \Gamma_0(N)`: if $`p \nmid a`, the upper-triangular factorisation
+{name (full := HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit)}`exists_mem_Gamma0_upperTriRep_mul_of_isUnit`
+at offset $`0` writes $`\operatorname{diag}(1, p) \cdot \gamma` as an element of $`\Gamma_0(N)`
+times {forward_lean}`!![1, j; 0, p]`; if $`p \mid a`, then
+$`\operatorname{diag}(1, p) \cdot \gamma = [a / p, b; c, p d] \cdot \operatorname{diag}(p, 1)` with
+the first factor in $`\Gamma_0(N)`, which is the coset of $`\sigma \cdot \operatorname{diag}(p, 1)`
+because $`\sigma \in \Gamma_0(N)`.
 
 ## Main results
 
-* `HeckeRing.GL2.doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_prime`: at a prime
-  `p ∤ N`, the union of the `p + 1` right cosets named by `primeRep σ p`.
-* `HeckeRing.GL2.doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_dvd`: at a prime
-  `p ∣ N`, the union of the `p` upper-triangular right cosets. Read at the chosen representative
-  of `diagCosetGamma0 N ![1, p]` through `HeckeCoset.toSet_eq_doubleCoset_rep` and
-  `diagCosetGamma0_toSet`, these are the shapes the twisted slash-sum machinery of
-  `HeckeSlash/Nebentypus/Independence.lean` consumes.
-* `HeckeRing.GL2.Delta0UpperUnit_upperTriRep`, `HeckeRing.GL2.Delta0UpperUnit_mapGL_mul_scaleRep`:
-  the upper-left unit of either kind of representative is `1`, so the twisting character of
-  `HeckeSlash/Nebentypus/*` is trivial on both.
+* {forward}`HeckeRing.GL2.doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_prime`: at a prime
+  $`p \nmid N`, the union of the $`p + 1` right cosets named by
+  {forward_lean (ns := HeckeRing.GL2)}`primeRep σ p`.
+* {forward}`HeckeRing.GL2.doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_dvd`: at a prime
+  $`p \mid N`, the union of the $`p` upper-triangular right cosets. Read at the chosen
+  representative of {forward_lean (ns := HeckeRing.GL2)}`diagCosetGamma0 N ![1, p]` through
+  {name}`HeckeCoset.toSet_eq_doubleCoset_rep` and
+  {name (full := HeckeRing.GL2.diagCosetGamma0_toSet)}`diagCosetGamma0_toSet`, these are the shapes
+  the twisted slash-sum machinery of HeckeSlash/Nebentypus/Independence.lean consumes.
+* {forward}`HeckeRing.GL2.Delta0UpperUnit_upperTriRep`,
+  {forward}`HeckeRing.GL2.Delta0UpperUnit_mapGL_mul_scaleRep`: the upper-left unit of either kind of
+  representative is $`1`, so the twisting character of the HeckeSlash/Nebentypus modules is trivial
+  on both.
 
 ## Provenance
 
-The coset bookkeeping behind `heckeRingHomCharSpace_D_p_eq_scalar_charRestrict` of the AINTLIB
-`LeanModularForms` project (`LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean`,
-Chris Birkbeck, commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), reorganised around
-this repository's `primeRep` and `doubleCoset_eq_iUnion_rightCosets_of_forall_exists`.
+The coset bookkeeping behind the source's lemma that $`D_p` acts on the character space as a scalar
+of the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean][NebentypusHeckeRingHom],
+Chris Birkbeck, commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), reorganised around
+this repository's {forward_lean (ns := HeckeRing.GL2)}`primeRep` and
+{name (full := DoubleCoset.doubleCoset_eq_iUnion_rightCosets_of_forall_exists)}`doubleCoset_eq_iUnion_rightCosets_of_forall_exists`.
+
+[NebentypusHeckeRingHom]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -63,9 +79,10 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ} {σ : SL(2, ℤ)}
 
-/-- When `p` divides the upper-left entry of `γ ∈ Γ₀(N)`, `diag(1, p) · γ` factors through the
-scaling representative: `diag(1, p) · !![a, b; c, d] = !![a / p, b; c, p d] · diag(p, 1)`, and the
-first factor lies in `Γ₀(N)`. -/
+/-- When {lean}`p` divides the upper-left entry of $`\gamma \in \Gamma_0(N)`,
+$`\operatorname{diag}(1, p) \cdot \gamma` factors through the scaling representative:
+$`\operatorname{diag}(1, p) \cdot \begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} a / p & b \\ c & p d \end{pmatrix} \cdot \operatorname{diag}(p, 1)`,
+and the first factor lies in $`\Gamma_0(N)`. -/
 lemma exists_mem_Gamma0_natDiagGL_mul_eq_mul_scaleRep_of_dvd (hp : 0 < p) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) (hpa : (p : ℤ) ∣ γ 0 0) :
     ∃ δ : SL(2, ℤ), δ ∈ Gamma0 N ∧ natDiagGL 2 ![1, p] * mapGL ℚ γ = mapGL ℚ δ * scaleRep p := by
@@ -85,10 +102,11 @@ lemma exists_mem_Gamma0_natDiagGL_mul_eq_mul_scaleRep_of_dvd (hp : 0 < p) {γ : 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha', mul_comm]
 
-/-- **Every `diag(1, p) · γ` with `γ ∈ Γ₀(N)` lies in a right coset named by `primeRep σ p`**: at
-`p ∤ a` the upper-triangular factorisation `exists_mem_Gamma0_upperTriRep_mul_of_isUnit` at offset
-`0` lands on `!![1, j; 0, p]`; at `p ∣ a` the scaling factorisation lands on `σ · diag(p, 1)`
-after absorbing `σ⁻¹ ∈ Γ₀(N)`. -/
+/-- *Every $`\operatorname{diag}(1, p) \cdot \gamma` with $`\gamma \in \Gamma_0(N)` lies in a right
+coset named by {lean}`primeRep σ p`*: at $`p \nmid a` the upper-triangular factorisation
+{name}`exists_mem_Gamma0_upperTriRep_mul_of_isUnit` at offset $`0` lands on
+{forward_lean}`!![1, j; 0, p]`; at $`p \mid a` the scaling factorisation lands on
+$`\sigma \cdot \operatorname{diag}(p, 1)` after absorbing $`\sigma^{-1} \in \Gamma_0(N)`. -/
 lemma exists_mem_Gamma0_natDiagGL_mul_primeRep (hp : p.Prime) (hσ10 : σ 1 0 = (N : ℤ))
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     ∃ (i : Option (Fin p)) (δ : SL(2, ℤ)), δ ∈ Gamma0 N ∧
@@ -118,9 +136,9 @@ lemma exists_mem_Gamma0_natDiagGL_mul_primeRep (hp : p.Prime) (hσ10 : σ 1 0 = 
     rw [primeRep_some, ← hmul, ← natDiagGL_mul_mapGL_T_zpow (⟨0, hp.pos⟩ : Fin _)]
     simp
 
-/-- **The `Γ₀(N)` double coset of `diag(1, p)` at a prime `p ∤ N` is the union of `p + 1` right
-cosets**, named by the same representatives `primeRep σ p` as over `Γ₁(N)`: `p ∤ N` is carried by
-the twist `σ` with bottom row `(N, p)`. -/
+/-- *The $`\Gamma_0(N)` double coset of $`\operatorname{diag}(1, p)` at a prime $`p \nmid N` is the
+union of $`p + 1` right cosets*, named by the same representatives {lean}`primeRep σ p` as over
+$`\Gamma_1(N)`: $`p \nmid N` is carried by the twist {lean}`σ` with bottom row $`(N, p)`. -/
 theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_prime (hp : p.Prime)
     (hσ10 : σ 1 0 = (N : ℤ)) (hσ11 : σ 1 1 = (p : ℤ)) :
     doubleCoset (natDiagGL 2 ![1, p]) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) =
@@ -144,9 +162,9 @@ theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_prime (hp : p.Prim
         Subgroup.mem_map_of_mem _ (Gamma1_le_Gamma0 N (T_zpow_mem_Gamma1 N _)), by
         rw [one_mul, primeRep_some, natDiagGL_mul_mapGL_T_zpow b]⟩
 
-/-- **At a prime dividing the level, the `Γ₀(N)` double coset of `diag(1, p)` is the union of the
-`p` upper-triangular right cosets**: the factorisation
-`exists_mem_Gamma0_upperTriRep_mul_of_mem_Gamma0` never leaves the family. -/
+/-- *At a prime dividing the level, the $`\Gamma_0(N)` double coset of $`\operatorname{diag}(1, p)`
+is the union of the {lean}`p` upper-triangular right cosets*: the factorisation
+{name}`exists_mem_Gamma0_upperTriRep_mul_of_mem_Gamma0` never leaves the family. -/
 theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_dvd (hp : p.Prime) (hpN : p ∣ N) :
     doubleCoset (natDiagGL 2 ![1, p]) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)) =
       ⋃ j : Fin p, MulOpposite.op (upperTriRep p j) •
@@ -168,7 +186,7 @@ theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_dvd (hp : p.Prime)
 
 /-! ### The upper-left units of the representatives -/
 
-/-- **The upper-left unit of an upper-triangular representative is `1`.** -/
+/-- *The upper-left unit of an upper-triangular representative is $`1`.* -/
 @[simp] theorem Delta0UpperUnit_upperTriRep (j : Fin p)
     (hmem : upperTriRep p j ∈ Delta0 N) : Delta0UpperUnit N ⟨upperTriRep p j, hmem⟩ = 1 := by
   have h : (Delta0UpperUnit N ⟨upperTriRep p j, hmem⟩ : ZMod N)
@@ -183,8 +201,9 @@ theorem doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_dvd (hp : p.Prime)
     fin_cases i <;> fin_cases l <;> simp
   exact Units.ext (by simpa using h)
 
-/-- **The upper-left unit of the twisted representative `σ · diag(p, 1)` is `1`**: its upper-left
-entry is `σ₀₀ p ≡ 1 (mod N)`, by the determinant of `σ`. -/
+/-- *The upper-left unit of the twisted representative $`\sigma \cdot \operatorname{diag}(p, 1)` is
+$`1`*: its upper-left entry is $`\sigma_{00}(p) \equiv 1 (\operatorname{mod}(N))`, by the
+determinant of {lean}`σ`. -/
 @[simp] theorem Delta0UpperUnit_mapGL_mul_scaleRep (hp : 0 < p) (hσ10 : σ 1 0 = (N : ℤ))
     (hσ11 : σ 1 1 = (p : ℤ)) (hmem : mapGL ℚ σ * scaleRep p ∈ Delta0 N) :
     Delta0UpperUnit N ⟨mapGL ℚ σ * scaleRep p, hmem⟩ = 1 := by

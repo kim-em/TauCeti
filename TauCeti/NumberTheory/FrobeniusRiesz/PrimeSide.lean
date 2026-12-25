@@ -14,6 +14,8 @@ import Mathlib.Algebra.Order.BigOperators.Expect
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Frobenius
 import TauCeti.NumberTheory.DirichletCharacter.FrobeniusCoset.ChangeLevel
 
+set_option doc.verso true
+
 /-!
 # The prime side of the Frobenius Riesz expansion
 
@@ -22,10 +24,9 @@ Frobenius coset, with a separate cap for each element of a selected subset of th
 The Fourier expansion uses the primitive characters of the pullbacks to the cyclotomic
 level. It therefore includes the contribution from powers of primes dividing the level.
 
-This is the prime-sum step of Levent Alpöge's `Deduction.ch_balance`, in
-`Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean`.
-For an index-two subgroup of places, one takes its complement as the selected subset
-and doubles the sum.
+This is the prime-sum step of Levent Alpöge's the source's lemma on the balance of character sums,
+in the source's development of Landau's theorems for Dedekind L-functions. For an
+index-two subgroup of places, one takes its complement as the selected subset and doubles the sum.
 -/
 
 public section
@@ -37,9 +38,9 @@ namespace MonoidHom
 
 variable {N : ℕ} [NeZero N] {G : Type*} [Group G]
 
-/-- The Riesz sum of von Mangoldt weights with caps `w g` for `g ∈ S`.
-At each prime power the ramp is averaged over the entire Frobenius coset, with value zero
-outside `S`. For positive caps on `S`, the largest integer part of `a / w g` is a common cutoff. -/
+/-- The Riesz sum of von Mangoldt weights with caps $`w(g)` for $`g \in S`. At each prime power the
+ramp is averaged over the entire Frobenius coset, with value zero outside {lean}`S`. For positive
+caps on {lean}`S`, the largest integer part of $`a / w(g)` is a common cutoff. -/
 noncomputable def frobeniusRieszSum (f : (ZMod N)ˣ →* G) (S : Finset G) (w : G → ℝ)
     (a : ℝ) : ℝ := by
   classical

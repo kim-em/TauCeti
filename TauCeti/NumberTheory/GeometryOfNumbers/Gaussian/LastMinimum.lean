@@ -13,21 +13,24 @@ import TauCeti.Algebra.Module.ZLattice.Scaling
 import TauCeti.Algebra.Module.ZLattice.ShortVectorSpan
 import TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.Deviation
 import TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.Mass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transference for the last Euclidean successive minimum
 
-In dimension at least three, the last minimum of a full lattice times the first minimum
-of its dual is at most the dimension. Gaussian tails at radius `√(dim / 2)` on both
-lattices give a covering bound of `dim / (2 * λ₁(Lᵛ))`. Testing coverage along a normal to the
-span of the short primal vectors then gives the endpoint bound. In the plane the bound of
-`PlanarTransference.lean` is stronger, so the endpoint bound holds in every dimension at least
-two.
-Hence a lower bound `ρ` on the nonzero vectors of the dual bounds every minimum of the lattice
-by `dim / ρ` (`ZLattice.successiveMin_le_finrank_div_of_le_norm_dual`).
+In dimension at least three, the last minimum of a full lattice times the first minimum of its dual
+is at most the dimension. Gaussian tails at radius $`\sqrt{\dim / 2}` on both lattices give a
+covering bound of $`\dim / (2 \lambda_1(L^\vee))`. Testing coverage along a normal to the span of
+the short primal vectors then gives the endpoint bound. In the plane the bound of
+{module}`TauCeti.NumberTheory.GeometryOfNumbers.PlanarTransference` is stronger, so the endpoint
+bound holds in every dimension at least two. Hence a lower bound $`\rho` on the nonzero vectors of
+the dual bounds every minimum of the lattice by $`\dim / \rho`
+({forward}`ZLattice.successiveMin_le_finrank_div_of_le_norm_dual`).
 
-The reciprocal-coset Gaussian comparison follows Oded Regev, *Transference Theorems*,
-Lecture 11, proof of Theorem 4, with scale `2` and a smaller radius in dimension at least three.
+The reciprocal-coset Gaussian comparison follows Oded Regev, _Transference Theorems_,
+Lecture 11, proof of Theorem 4, with scale $`2` and a smaller radius in dimension at least three.
 -/
 
 open Module Real Submodule MeasureTheory
@@ -37,7 +40,7 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The Gaussian tail at radius `√(dim / 2)` costs at most `8 / 27` of the centered mass. -/
+/-- The Gaussian tail at radius $`\sqrt{\dim / 2}` costs at most $`8 / 27` of the centered mass. -/
 private theorem tsum_gaussian_outside_sqrt_half_finrank_le (L : Submodule ℤ E)
     [DiscreteTopology L] [IsZLattice ℝ L]
     (hn : 3 ≤ finrank ℝ E) (u : E) :
@@ -122,8 +125,9 @@ public section
 
 variable [FiniteDimensional ℝ E]
 
-/-- In dimension at least three, every point lies within `dim / (2 * λ₁(Lᵛ))` of a
-vector of the full lattice `L`, where `λ₁(Lᵛ)` is the first Euclidean minimum of its dual. -/
+/-- In dimension at least three, every point lies within $`\dim / (2 \lambda_1(L^\vee))` of a vector
+of the full lattice {lean}`L`, where $`\lambda_1(L^\vee)` is the first Euclidean minimum of its
+dual. -/
 theorem _root_.Submodule.exists_mem_norm_sub_le_finrank_div_two_mul_successiveMin_dual
     (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
     (hn : 3 ≤ finrank ℝ E) (u : E) :
@@ -186,8 +190,8 @@ theorem successiveMin_last_mul_successiveMin_dual_zero_le_finrank (L : Submodule
     _ = _ := by field_simp [hd.ne']
 
 /-- If every nonzero vector of the inner-product dual of a full lattice has norm at least
-`ρ > 0`, every Euclidean successive minimum of the lattice is at most `dim / ρ`, in dimension
-at least two. -/
+$`\rho > 0`, every Euclidean successive minimum of the lattice is at most $`\dim / \rho`, in
+dimension at least two. -/
 theorem successiveMin_le_finrank_div_of_le_norm_dual (L : Submodule ℤ E)
     [DiscreteTopology L] [IsZLattice ℝ L] (hn : 2 ≤ finrank ℝ E) {ρ : ℝ} (hρ : 0 < ρ)
     (hdual : ∀ u ∈ dual L, u ≠ 0 → ρ ≤ ‖u‖) (i : Fin (finrank ℝ E)) :

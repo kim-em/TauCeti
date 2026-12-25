@@ -8,20 +8,22 @@ module
 public import TauCeti.GroupTheory.OrderOfElement.OrbitMarks
 import TauCeti.Data.ZMod.Two
 
+set_option doc.verso true
+
 /-!
 # Thick letters in split Frobenius orbits
 
-Write the split host group as `A × C₂ × C₂`, with the two binary coordinates the exponents
-of complex conjugation `c` and of the inertia generator `σ_d`. The two letters of a thick
-place differ by `c`: both have nonzero `σ_d` coordinate, and their `A` coordinate belongs to
-the translated thick set. Thus a Frobenius with nonzero `σ_d` coordinate can meet thick
-letters at only one parity. In the other case the thick marks are either exactly the projected
-marks on `A` or empty. This distinguishes the orbit of complex conjugation with two thick
-letters from the orbits that necessarily contain an unmarked letter.
+Write the split host group as $`A \times C_2 \times C_2`, with the two binary coordinates the
+exponents of complex conjugation $`c` and of the inertia generator $`\sigma_d`. The two letters of a
+thick place differ by $`c`: both have nonzero $`\sigma_d` coordinate, and their $`A` coordinate
+belongs to the translated thick set. Thus a Frobenius with nonzero $`\sigma_d` coordinate can meet
+thick letters at only one parity. In the other case the thick marks are either exactly the projected
+marks on $`A` or empty. This distinguishes the orbit of complex conjugation with two thick letters
+from the orbits that necessarily contain an unmarked letter.
 
 The orbit distinction is used in Levent Alpöge's formalization of the Riemann hypothesis for
-Dirichlet L-functions, in `Formalism.HC.Frame.hostThickOrbit` and
-`GlobalTheory.HTW.LongWindow.main`.
+Dirichlet L-functions, in the source's thick-orbit lemma for the host frame and
+the source's main long-window theorem.
 -/
 
 public section
@@ -36,11 +38,13 @@ local notation "ε₂" => Multiplicative.ofAdd (1 : ZMod 2)
 
 variable {A : Type*} {S : Set A} {y φ : A × C₂ × C₂}
 
-/-- In the split host coordinates `(a, c-bit, σ_d-bit)`, the letters of thick places have
-`a ∈ S` and a nontrivial `σ_d` coordinate. Here `S` includes the translation of the thick set. -/
+/-- In the split host coordinates $`(a, c\text{-bit}, \sigma_d\text{-bit})`, the letters of thick
+places have $`a \in S` and a nontrivial $`\sigma_d` coordinate. Here {lean}`S` includes the
+translation of the thick set.
+-/
 def thickLetters (S : Set A) : Set (A × C₂ × C₂) := {g | g.1 ∈ S ∧ g.2.2 ≠ 1}
 
-/-- A thick letter lies over a point of `S` and has nontrivial inertia coordinate. -/
+/-- A thick letter lies over a point of {lean}`S` and has nontrivial inertia coordinate. -/
 @[simp]
 theorem mem_thickLetters_iff {g : A × C₂ × C₂} :
     g ∈ thickLetters S ↔ g.1 ∈ S ∧ g.2.2 ≠ 1 := (Iff.rfl)
@@ -65,7 +69,7 @@ theorem intCast_mem_orbitMarks_thickLetters_iff (hN : orderOf φ ∣ N) (i : ℤ
   rw [intCast_mem_orbitMarks_iff hN, intCast_mem_orbitMarks_iff hproj, mem_thickLetters_iff]
   simp
 
-/-- Projecting to `A` can only add marks. -/
+/-- Projecting to {lean}`A` can only add marks. -/
 theorem orbitMarks_thickLetters_subset (hN : orderOf φ ∣ N) :
     orbitMarks N y φ (thickLetters S) ⊆ orbitMarks N y.1 φ.1 S := by
   intro i hi
@@ -115,7 +119,7 @@ theorem sub_one_notMem_orbitMarks_thickLetters (hN : orderOf φ ∣ N) (hφ : φ
 
 variable {T : Set ℤ} {a u : A} {L j : ℕ}
 
-/-- The cluster bound for thick letters follows from the window bound on `A` in the long
+/-- The cluster bound for thick letters follows from the window bound on {lean}`A` in the long
 case, and from separation by the projected order in the short case. -/
 theorem NoRelation.hasMarkClusters_orbitMarks_thickLetters (hT : NoRelation L T)
     (hN : orderOf φ ∣ N)

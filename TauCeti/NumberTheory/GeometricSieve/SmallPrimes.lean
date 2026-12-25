@@ -9,33 +9,40 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.Chebyshev.PowerTail
 public import TauCeti.NumberTheory.GeometryOfNumbers.ResidueClassCount
 import Mathlib.Data.Set.Card.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small-prime half of the geometric sieve
 
-Let `B ⊆ ℝ^ι` be bounded, `n` the cardinality of `ι`, and `k ≥ 2`. Suppose that for every prime
-`p` we are given a set `S p ⊆ (ℤ/pℤ)^ι` of residues, with `#S p ≤ C₀ · p ^ (n - k)` for all primes
-`p` beyond some `M₀`. Then there is a constant `C` such that for all `r ≥ 0` and `M > 1`, the pairs
-`(a, p)` with `a ∈ r • B ∩ ℤ^ι`, `p` prime, `M < p ≤ r` and `a mod p ∈ S p` number at most
-`C · r ^ n / (M ^ (k - 1) · log M)`.
+Let $`B \subseteq \mathbb{R}^{\iota}` be bounded, $`n` the cardinality of $`\iota`, and $`k \ge 2`.
+Suppose that for every prime $`p` we are given a set
+$`S(p) \subseteq (\mathbb{Z}/p\mathbb{Z})^{\iota}` of residues, with
+$`\#S(p) \le C_0 \cdot p^{n - k}` for all primes $`p` beyond some $`M_0`. Then there is a constant
+$`C` such that for all $`r \ge 0` and $`M > 1`, the pairs $`(a, p)` with
+$`a \in r \cdot B \cap \mathbb{Z}^{\iota}`, $`p` prime, $`M < p \le r` and $`a \bmod p \in S(p)`
+number at most $`C \cdot r^n / (M^{k - 1} \cdot \log M)`.
 
-In the geometric sieve, `S p = Y(𝔽_p)` for a closed subscheme `Y ⊆ 𝔸^n_ℤ` of codimension `k`, and
-the bound `#Y(𝔽_p) = O(p ^ (n - k))` for large `p` is the input. The finitely many small primes cost
-nothing: there `#S p ≤ p ^ n ≤ M₀ ^ k · p ^ (n - k)`, so the bound holds for every prime after
-enlarging `C₀`. For `p ≤ r` the residue-class count
-`Bornology.IsBounded.exists_ncard_reduction_mem_le` shows that `p` contributes
-`O(#S p · (r / p) ^ n) = O(r ^ n / p ^ k)` points, and the prime sum
-`∑_{M < p ≤ r} r ^ n / p ^ k = O(r ^ n / (M ^ (k - 1) log M))` of
-`TauCeti.sum_primesLE_filter_gt_div_pow_le` keeps Chebyshev's logarithmic saving.
+In the geometric sieve, $`S p = Y(\mathbb{F}_p)` for a closed subscheme
+$`Y \subseteq \mathbb{A}^n_{\mathbb{Z}}` of codimension $`k`, and the bound
+$`\#Y(\mathbb{F}_p) = O(p^{n - k})` for large $`p` is the input. The finitely many small primes cost
+nothing: there $`\#S(p) \le p^n \le M_0^k \cdot p^{n - k}`, so the bound holds for every prime after
+enlarging $`C_0`. For $`p \le r` the residue-class count
+{name}`Bornology.IsBounded.exists_ncard_reduction_mem_le` shows that $`p` contributes
+$`O(\#S(p) \cdot (r / p)^n) = O(r^n / p^k)` points, and the prime sum
+$`\sum_{M < p \le r} r^n / p^k = O(r^n / (M^{k - 1} \log M))` of
+{name}`TauCeti.sum_primesLE_filter_gt_div_pow_le` keeps Chebyshev's logarithmic saving.
 
-The primes `p > r` are not covered here: there the count of points in a residue class modulo `p`
-is no longer of order `(r / p) ^ n`, and a separate argument is needed.
+The primes $`p > r` are not covered here: there the count of points in a residue class modulo $`p`
+is no longer of order $`(r / p)^n`, and a separate argument is needed.
 
 ## Main results
 
-* `TauCeti.GeometricSieve.exists_ncard_pairs_reduction_mem_le`: the bound for pairs `(a, p)`.
-* `TauCeti.GeometricSieve.exists_ncard_exists_prime_reduction_mem_le`: the same bound for the
-  points `a` reducing into `S p` for at least one prime `M < p ≤ r`.
+* {forward}`TauCeti.GeometricSieve.exists_ncard_pairs_reduction_mem_le`: the bound for pairs
+  $`(a, p)`.
+* {forward}`TauCeti.GeometricSieve.exists_ncard_exists_prime_reduction_mem_le`: the same bound for
+  the points $`a` reducing into $`S(p)` for at least one prime $`M < p \le r`.
 
 ## References
 
@@ -52,8 +59,8 @@ namespace TauCeti.GeometricSieve
 
 variable {ι : Type*}
 
-/-- A bound `#S p ≤ C₀ · p ^ (n - k)` for the primes `p > M₀` extends to all primes after
-enlarging the constant, since `#S p ≤ p ^ n` always. -/
+/-- A bound $`\#S(p) \le C_0 \cdot p^{n - k}` for the primes $`p > M_0` extends to all primes after
+enlarging the constant, since $`\#S(p) \le p^n` always. -/
 private theorem exists_ncard_le_mul_pow_div_pow [Fintype ι] (S : ∀ p : ℕ, Set (ι → ZMod p)) {k : ℕ}
     {C₀ M₀ : ℝ} (hS : ∀ p : ℕ, p.Prime → M₀ < p →
       ((S p).ncard : ℝ) ≤ C₀ * (p : ℝ) ^ ((Fintype.card ι : ℝ) - k)) :
@@ -79,8 +86,8 @@ private theorem exists_ncard_le_mul_pow_div_pow [Fintype ι] (S : ∀ p : ℕ, S
       _ ≤ max C₀ (|M₀| ^ k) * ((p : ℝ) ^ Fintype.card ι / (p : ℝ) ^ k) :=
         mul_le_mul_of_nonneg_right (hpk.trans (le_max_right _ _)) hq
 
-/-- The pairs `(a, p)` with `M < p ≤ r` are counted prime by prime: for each such prime they are
-the integer points of `r • B` reducing into `S p`. -/
+/-- The pairs $`(a, p)` with $`M < p \le r` are counted prime by prime: for each such prime they are
+the integer points of $`r \cdot B` reducing into $`S(p)`. -/
 private theorem ncard_pairs_le_sum [Finite ι] (S : ∀ p : ℕ, Set (ι → ZMod p)) {B : Set (ι → ℝ)}
     (hB : Bornology.IsBounded B) (r M : ℝ) :
     {x : (ι → ℤ) × ℕ | (fun i ↦ (x.1 i : ℝ)) ∈ r • B ∧ x.2.Prime ∧ M < x.2 ∧
@@ -103,11 +110,12 @@ private theorem ncard_pairs_le_sum [Finite ι] (S : ∀ p : ℕ, Set (ι → ZMo
   refine (Set.ncard_le_ncard hsub hfin).trans ((P.set_ncard_biUnion_le _).trans_eq ?_)
   exact sum_congr rfl fun p _ ↦ Set.ncard_image_of_injective _ fun _ _ h ↦ congrArg Prod.fst h
 
-/-- **The geometric sieve for small primes.** Let `B ⊆ ℝ^ι` be bounded, `n` the cardinality of
-`ι`, `k ≥ 2`, and let `S p ⊆ (ℤ/pℤ)^ι` satisfy `#S p ≤ C₀ · p ^ (n - k)` for every prime
-`p > M₀`. There is a constant `C` such that for all `r ≥ 0` and `M > 1` the pairs `(a, p)` with
-`a ∈ r • B ∩ ℤ^ι`, `p` prime, `M < p ≤ r` and `a mod p ∈ S p` number at most
-`C · r ^ n / (M ^ (k - 1) · log M)`. -/
+/-- *The geometric sieve for small primes.* Let $`B \subseteq \mathbb{R}^{\iota}` be bounded, $`n`
+the cardinality of {lean}`ι`, $`k \ge 2`, and let $`S(p) \subseteq (\mathbb{Z}/p\mathbb{Z})^{\iota}`
+satisfy $`\#S(p) \le C_0 \cdot p^{n - k}` for every prime $`p > M_0`. There is a constant $`C` such
+that for all $`r \ge 0` and $`M > 1` the pairs $`(a, p)` with
+$`a \in r \cdot B \cap \mathbb{Z}^{\iota}`, $`p` prime, $`M < p \le r` and $`a \bmod p \in S(p)`
+number at most $`C \cdot r^n / (M^{k - 1} \cdot \log M)`. -/
 theorem exists_ncard_pairs_reduction_mem_le [Fintype ι] (S : ∀ p : ℕ, Set (ι → ZMod p)) {k : ℕ}
     (hk : 2 ≤ k) {C₀ M₀ : ℝ} (hS : ∀ p : ℕ, p.Prime → M₀ < p →
       ((S p).ncard : ℝ) ≤ C₀ * (p : ℝ) ^ ((Fintype.card ι : ℝ) - k))
@@ -148,9 +156,10 @@ theorem exists_ncard_pairs_reduction_mem_le [Fintype ι] (S : ∀ p : ℕ, Set (
         exact sum_primesLE_filter_gt_div_pow_le hM hr hk n
     _ = _ := by ring
 
-/-- **The geometric sieve for small primes, counting points.** Under the hypotheses of
-`exists_ncard_pairs_reduction_mem_le`, the points `a ∈ r • B ∩ ℤ^ι` reducing into `S p` for at
-least one prime `M < p ≤ r` number at most `C · r ^ n / (M ^ (k - 1) · log M)`. -/
+/-- *The geometric sieve for small primes, counting points.* Under the hypotheses of
+{name}`exists_ncard_pairs_reduction_mem_le`, the points $`a \in r \cdot B \cap \mathbb{Z}^{\iota}`
+reducing into $`S(p)` for at least one prime $`M < p \le r` number at most
+$`C \cdot r^n / (M^{k - 1} \cdot \log M)`. -/
 theorem exists_ncard_exists_prime_reduction_mem_le [Fintype ι]
     (S : ∀ p : ℕ, Set (ι → ZMod p)) {k : ℕ}
     (hk : 2 ≤ k) {C₀ M₀ : ℝ} (hS : ∀ p : ℕ, p.Prime → M₀ < p →

@@ -9,13 +9,16 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.NumberTheory.AbelSummation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sum of integers up to a real bound
 
-`TauCeti.abs_sum_Icc_one_natFloor_sub_sq_div_two_le_rpow_div_two` shows that for
-`0 ≤ x` and `1 ≤ c ≤ 2`, the sum of the positive integers up to `x` differs
-from `x ^ 2 / 2` by at most `x ^ c / 2`. This is the base estimate for explicit
+{forward}`TauCeti.abs_sum_Icc_one_natFloor_sub_sq_div_two_le_rpow_div_two` shows that for
+$`0 \le x` and $`1 \le c \le 2`, the sum of the positive integers up to $`x` differs
+from $`x^2 / 2` by at most $`x^c / 2`. This is the base estimate for explicit
 averages of multiplicative functions in Ramaré, *An explicit density estimate
 for Dirichlet L-series*, Lemma 4.3.
 -/
@@ -27,8 +30,8 @@ public section
 
 namespace TauCeti
 
-/-- For `0 ≤ x` and `1 ≤ c ≤ 2`, the sum of the positive integers up to `x`
-differs from `x ^ 2 / 2` by at most `x ^ c / 2` (Ramaré, *An explicit density estimate for
+/-- For $`0 \le x` and $`1 \le c \le 2`, the sum of the positive integers up to {lean}`x`
+differs from $`x^2 / 2` by at most $`x^c / 2` (Ramaré, *An explicit density estimate for
 Dirichlet L-series*, Lemma 4.3). -/
 theorem abs_sum_Icc_one_natFloor_sub_sq_div_two_le_rpow_div_two {x c : ℝ} (hx : 0 ≤ x)
     (hc : c ∈ Set.Icc (1 : ℝ) 2) :

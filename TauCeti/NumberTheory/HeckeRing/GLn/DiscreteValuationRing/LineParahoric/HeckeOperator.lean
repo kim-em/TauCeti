@@ -9,52 +9,61 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.LineParah
 public import TauCeti.RepresentationTheory.HeckeOperator.Adjoint
 public import TauCeti.RepresentationTheory.RelativeNorm
 import TauCeti.RepresentationTheory.HeckeOperator.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke relation for the stabiliser of a line
 
-Let `R` be a discrete valuation ring with uniformizer `ϖ` and residue field with `q` elements, `K`
-a field containing `R` in which `ϖ` maps to `π`, `ι` a finite index type with `n ≥ 2` elements,
-`i ∈ ι`, `J ⊆ GL_ι(R)` the stabiliser of the line `k eᵢ` modulo the maximal ideal
-(`HeckeRing.GLn.lineParahoric`) and `t = diag(1, …, π, …, 1)` with `π` in position `i`. For a
-representation `ρ` of `GL_ι(K)` on a module over a commutative semiring, the double coset operators
-`T⁺ = [J t J]` and `T⁻ = [J t⁻¹ J]` act on the `J`-invariant vectors. They satisfy the
-**quadratic relation**
+Let $`R` be a discrete valuation ring with uniformizer $`\varpi` and residue field with $`q`
+elements, $`K` a field containing $`R` in which $`\varpi` maps to $`\pi`, $`\iota` a finite index
+type with $`n \ge 2` elements, $`i \in \iota`, $`J \subseteq \operatorname{GL}_{\iota}(R)` the
+stabiliser of the line $`k e_i` modulo the maximal ideal ({name}`HeckeRing.GLn.lineParahoric`) and
+$`t = \operatorname{diag}(1, \ldots, \pi, \ldots, 1)` with $`\pi` in position $`i`. For a
+representation $`\rho` of $`\operatorname{GL}_{\iota}(K)` on a module over a commutative semiring,
+the double coset operators $`T^+ = [J t J]` and $`T^- = [J t^{-1} J]` act on the $`J`-invariant
+vectors. They satisfy the *quadratic relation*
 
-`T⁺ T⁻ y = q^{n-2} (y + (q - 1) ∑_{h ∈ GL_ι(R) / J} ρ(h) y)`
+$`T^+ T^- y = q^{n-2} (y + (q - 1) \sum_{h \in \operatorname{GL}_{\iota}(R) / J} \rho(h) y)`
 
-(`Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric`): composing
-Hecke operators is convolving their functions, and `1_{J t J} ⋆ 1_{J t⁻¹ J}` is
-`q^{n-2} (1_J + (q - 1) 1_{GL_ι(R)})` by the count of cosets
-`HeckeRing.GLn.sum_indicator_doubleCoset_inv_lineParahoric`. When the index `[GL_ι(R) : J]` is a
-unit `u` of the coefficient semiring, for instance over a field of characteristic zero, it reads
-`T⁺ T⁻ y = q^{n-2} (y + (qⁿ - 1) e y)` with `e = u⁻¹ ∑_{h ∈ GL_ι(R) / J} ρ(h)` the normalized
-relative norm `Representation.relNorm` of `J` in `GL_ι(R)`, which carries the `J`-invariant
-vectors onto the vectors fixed by `GL_ι(R)` and is the identity on the latter
-(`Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric_eq_mean`).
+({forward}`Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric`): composing
+Hecke operators is convolving their functions, and $`1_{J t J} \star 1_{J t^{-1} J}` is
+$`q^{n-2} (1_J + (q - 1) 1_{\operatorname{GL}_{\iota}(R)})` by the count of cosets
+{name}`HeckeRing.GLn.sum_indicator_doubleCoset_inv_lineParahoric`. When the index
+$`[\operatorname{GL}_{\iota}(R) : J]` is a unit $`u` of the coefficient semiring, for instance over
+a field of characteristic zero, it reads $`T^+ T^- y = q^{n-2} (y + (q^n - 1) e y)` with
+$`e = u^{-1} \sum_{h \in \operatorname{GL}_{\iota}(R) / J} \rho(h)` the normalized relative norm
+{name}`Representation.relNorm` of $`J` in $`\operatorname{GL}_{\iota}(R)`, which carries the
+$`J`-invariant vectors onto the vectors fixed by $`\operatorname{GL}_{\iota}(R)` and is the identity
+on the latter
+({forward}`Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric_eq_mean`).
 
-For a `ρ`-invariant sesquilinear form, in particular for the inner product of a unitary
-representation, `T⁺` and `T⁻` are adjoint on the `J`-invariant vectors, and so are `[J d J]` and
-`[J d⁻¹ J]` for every invertible diagonal matrix `d`
-(`Representation.sesqForm_doubleCosetOperator_lineParahoric_left_eq_right_inv`), since `J d J`
-and `J d⁻¹ J` consist of the same number of left cosets of `J`.
+For a $`\rho`-invariant sesquilinear form, in particular for the inner product of a unitary
+representation, $`T^+` and $`T^-` are adjoint on the $`J`-invariant vectors, and so are $`[J d J]`
+and $`[J d^{-1} J]` for every invertible diagonal matrix $`d`
+({forward}`Representation.sesqForm_doubleCosetOperator_lineParahoric_left_eq_right_inv`), since
+$`J d J` and $`J d^{-1} J` consist of the same number of left cosets of $`J`.
 
 ## Main results
 
-* `Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric`,
-  `Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric_eq_mean`: the
-  quadratic relation for `T⁺ T⁻`.
-* `Representation.sesqForm_doubleCosetOperator_lineParahoric_left_eq_right_inv`: `[J d J]` and
-  `[J d⁻¹ J]` are adjoint for every invertible diagonal `d`, in particular `T⁺` and `T⁻`.
+* {forward}`Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric`,
+  {forward}`Representation.doubleCosetOperator_doubleCosetOperator_inv_lineParahoric_eq_mean`: the
+  quadratic relation for $`T^+ T^-`.
+* {forward}`Representation.sesqForm_doubleCosetOperator_lineParahoric_left_eq_right_inv`: $`[J d J]`
+  and $`[J d^{-1} J]` are adjoint for every invertible diagonal $`d`, in particular $`T^+` and
+  $`T^-`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), ch. 3, for Hecke operators of double cosets.
 
-The statements follow grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026
-Anthropic PBC), `Lib/Adelic/TraceFormula/LineStabiliser.lean` (`New.lineRaise_lineLower`,
-`New.inner_lineRaise`).
+The statements follow grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright
+2026 Anthropic PBC),
+[Lib/Adelic/TraceFormula/LineStabiliser.lean](https://github.com/lsernau/grh-lean/blob/main/Lib/Adelic/TraceFormula/LineStabiliser.lean)
+(the source's lemma composing its line raising and lowering operators, the source's lemma on the
+adjoint of its line raising operator).
 -/
 
 public section
@@ -72,11 +81,11 @@ section CommSemiring
 variable {A W : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W]
   (ρ : Representation A (GL ι K) W)
 
-/-- **The quadratic relation for the stabiliser of a line.** Let `J` be the stabiliser of the line
-`k eᵢ` modulo the maximal ideal, `t = diag(1, …, π, …, 1)` with `π` in position `i`, `q` the size
-of the residue field and `n = |ι| ≥ 2`. On `J`-invariant vectors the double coset operators
-`T⁺ = [J t J]` and `T⁻ = [J t⁻¹ J]` satisfy
-`T⁺ T⁻ y = q^{n-2} (y + (q - 1) ∑_{h ∈ GL_ι(R) / J} ρ(h) y)`. -/
+/-- *The quadratic relation for the stabiliser of a line.* Let $`J` be the stabiliser of the line
+$`k e_i` modulo the maximal ideal, $`t = \operatorname{diag}(1, \ldots, \pi, \ldots, 1)` with
+{lean}`π` in position {lean}`i`, $`q` the size of the residue field and $`n = |\iota| \ge 2`. On
+$`J`-invariant vectors the double coset operators $`T^+ = [J t J]` and $`T^- = [J t^{-1} J]` satisfy
+$`T^+ T^- y = q^{n-2} (y + (q - 1) \sum_{h \in \operatorname{GL}_{\iota}(R) / J} \rho(h) y)`. -/
 theorem doubleCosetOperator_doubleCosetOperator_inv_lineParahoric [Finite (ResidueField R)]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (hn : 2 ≤ Fintype.card ι) {y : W}
     (hy : y ∈ weightSpace (ρ.comp (lineParahoric R K i).subtype) 1) :
@@ -123,11 +132,12 @@ theorem doubleCosetOperator_doubleCosetOperator_inv_lineParahoric [Finite (Resid
   rw [heckeOperator_indicator_self_apply hy, heckeOperator_indicator_apply hJK hy,
     Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, smul_add, mul_smul]
 
-/-- **Adjointness of the Hecke operators of the stabiliser of a line.** For an invertible diagonal
-matrix `d` and a `ρ`-invariant sesquilinear form `B`, in particular for the inner product of a
-unitary representation, the operators `[J d J]` and `[J d⁻¹ J]` are adjoint on the `J`-invariant
-vectors: `B ([J d J] x) y = B x ([J d⁻¹ J] y)`. For `d = t` these are `T⁺` and `T⁻`. The
-uniformizer `ϖ` mapping to `π` identifies the inverse transpose of `J` with `t J t⁻¹`. -/
+/-- *Adjointness of the Hecke operators of the stabiliser of a line.* For an invertible diagonal
+matrix {lean}`d` and a {lean}`ρ`-invariant sesquilinear form {lean}`B`, in particular for the inner
+product of a unitary representation, the operators $`[J d J]` and $`[J d^{-1} J]` are adjoint on the
+$`J`-invariant vectors: $`B([J d J] x, y) = B(x, [J d^{-1} J] y)`. For $`d = t` these are $`T^+` and
+$`T^-`. The uniformizer {lean}`ϖ` mapping to {lean}`π` identifies the inverse transpose of $`J` with
+$`t J t^{-1}`. -/
 theorem sesqForm_doubleCosetOperator_lineParahoric_left_eq_right_inv [StarRing A]
     {B : W →ₗ⋆[A] W →ₗ[A] A} (hB : ρ.IsInvariantSesqForm B) (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (d : ι → Kˣ) {x y : W}
@@ -138,14 +148,16 @@ theorem sesqForm_doubleCosetOperator_lineParahoric_left_eq_right_inv [StarRing A
   ρ.sesqForm_doubleCosetOperator_left_eq_right_inv hB
     (relIndex_conjAct_inv_lineParahoric_eq hϖ hπ d) hx hy
 
-/-- **The quadratic relation with the spherical mean.** Let `u` be a unit of the coefficient
-semiring `A` whose value is the index `[GL_ι(R) : J]`, which exists for instance over a field of
-characteristic zero, or over `ℤ[1/N]` for `N` a multiple of the index. On the `J`-invariant
-vectors let `e = u⁻¹ ∑_{h ∈ GL_ι(R) / J} ρ(h)` be the normalized relative norm
-`Representation.relNorm` of `J` in `GL_ι(R)`: it carries the `J`-invariant vectors to the vectors
-fixed by `GL_ι(R)` (`Representation.relNorm_apply_eq_self`) and is the identity on the latter
-(`Representation.relNorm_apply_of_forall_apply_eq`), so it is the projector onto them. Then
-`T⁺ T⁻ y = q^{n-2} (y + (qⁿ - 1) e y)`. -/
+/-- *The quadratic relation with the spherical mean.* Let {lean}`u` be a unit of the coefficient
+semiring {lean}`A` whose value is the index $`[\operatorname{GL}_{\iota}(R) : J]`, which exists for
+instance over a field of characteristic zero, or over $`\mathbb{Z}[1/N]` for $`N` a multiple of the
+index. On the $`J`-invariant vectors let
+$`e = u^{-1} \sum_{h \in \operatorname{GL}_{\iota}(R) / J} \rho(h)` be the normalized relative norm
+{name}`Representation.relNorm` of $`J` in $`\operatorname{GL}_{\iota}(R)`: it carries the
+$`J`-invariant vectors to the vectors fixed by $`\operatorname{GL}_{\iota}(R)`
+({name}`Representation.relNorm_apply_eq_self`) and is the identity on the latter
+({name}`Representation.relNorm_apply_of_forall_apply_eq`), so it is the projector onto them. Then
+$`T^+ T^- y = q^{n-2} (y + (q^n - 1) e y)`. -/
 theorem doubleCosetOperator_doubleCosetOperator_inv_lineParahoric_eq_mean [Finite (ResidueField R)]
     [Fintype (integralGL R K ι ⧸ (lineParahoric R K i).subgroupOf (integralGL R K ι))]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (hn : 2 ≤ Fintype.card ι) (u : Aˣ)

@@ -11,29 +11,34 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.NumberTheory.Harmonic.GammaDeriv
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Integrals.LogMulExpNeg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral representations of the Euler–Mascheroni constant
 
-This file complements `Mathlib.NumberTheory.Harmonic.GammaDeriv` (which proves
-`γ = -∫ t in Ioi 0, log t * exp (-t)`) by establishing the split exponential-integral formula
+This file complements {module}`Mathlib.NumberTheory.Harmonic.GammaDeriv` (which proves
+$`\gamma = -\int_0^\infty \log(t) \exp(-t) \, dt`) by establishing the split exponential-integral
+formula
 
-```text
-γ = ∫ t in 0..1, (1 - exp (-t)) / t - ∫ t in Ioi 1, exp (-t) / t
+```leanTerm
+Real.eulerMascheroniConstant =
+  (∫ t in (0 : ℝ)..1, (1 - Real.exp (-t)) / t) - ∫ t in Set.Ioi (1 : ℝ), Real.exp (-t) / t
 ```
 
 from the exponential-integral tail integrability in
-`TauCeti.Analysis.SpecialFunctions.ImproperIntegrals` and the `log t * exp (-t)` kernel identities
-in `TauCeti.Analysis.SpecialFunctions.Integrals.LogMulExpNeg`.
+{module}`TauCeti.Analysis.SpecialFunctions.ImproperIntegrals` and the $`\log t \cdot \exp (-t)`
+kernel identities in {module}`TauCeti.Analysis.SpecialFunctions.Integrals.LogMulExpNeg`.
 
 ## Main results
 
-* `TauCeti.eulerMascheroniConstant_eq_integral_sub_integral`:
-  `γ = ∫ t in 0..1, (1 - exp (-t)) / t - ∫ t in Ioi 1, exp (-t) / t`.
+* {forward}`TauCeti.eulerMascheroniConstant_eq_integral_sub_integral`:
+  $`\gamma = \int_0^1 \frac{1 - \exp(-t)}{t} \, dt - \int_1^\infty \frac{\exp(-t)}{t} \, dt`.
 
 ## References
 
-* F. W. J. Olver et al., *NIST Digital Library of Mathematical Functions*, §5.9 (Gamma Function:
+* F. W. J. Olver et al., _NIST Digital Library of Mathematical Functions_, §5.9 (Gamma Function:
   Integral Representations) and §6.2.
 -/
 
@@ -43,8 +48,8 @@ open Filter MeasureTheory Real Set
 
 namespace TauCeti
 
-/-- **Integral representation of the Euler–Mascheroni constant**:
-`γ = ∫ t in 0..1, (1 - exp (-t)) / t - ∫ t in Ioi 1, exp (-t) / t`. -/
+/-- *Integral representation of the Euler–Mascheroni constant*:
+{forward_lean}`γ = ∫ t in 0..1, (1 - exp (-t)) / t - ∫ t in Ioi 1, exp (-t) / t`. -/
 theorem eulerMascheroniConstant_eq_integral_sub_integral :
     eulerMascheroniConstant =
       (∫ t in (0 : ℝ)..1, (1 - exp (-t)) / t) - ∫ t in Ioi (1 : ℝ), exp (-t) / t := by

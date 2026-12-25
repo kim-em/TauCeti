@@ -10,20 +10,24 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.PartialCo
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Duality of lattices containing the first coordinate vectors
 
-Over a discrete valuation ring `R` with uniformizer `ϖ`, an integral lattice between `ϖ Rⁿ`
-and `Rⁿ` may be required to contain the first `r` coordinate vectors. For such a lattice,
-apply inverse transpose and then multiply the last `n - r` coordinates by `ϖ`. The resulting
-lattice has the same containment properties, with colength `i = n - r - j` if the original
-colength is `j`. The membership equivalence for `HeckeRing.GLn.partialMinusculeCosets`
-gives the change of representatives for dual partial Hecke sums.
+Over a discrete valuation ring $`R` with uniformizer $`\varpi`, an integral lattice between
+$`\varpi R^n` and $`R^n` may be required to contain the first $`r` coordinate vectors. For such a
+lattice, apply inverse transpose and then multiply the last $`n - r` coordinates by $`\varpi`. The
+resulting lattice has the same containment properties, with colength $`i = n - r - j` if the
+original colength is $`j`. The membership equivalence for
+{name}`HeckeRing.GLn.partialMinusculeCosets` gives the change of representatives for dual partial
+Hecke sums.
 
-See `New.partialHecke_dual` in
-[lsernau/grh-lean, `Lib/LocalGL/Iwahori/HeckeDegrees.lean`][short-proof].
+See [New.partialHecke\_dual][HeckeDegrees-626] in
+[lsernau/grh-lean, Lib/LocalGL/Iwahori/HeckeDegrees.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean
+[HeckeDegrees-626]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean#L626
 -/
 
 public section
@@ -110,13 +114,13 @@ private theorem exists_dual_lift (hπ : algebraMap R K ϖ = π) (hrij : r + i + 
   · intro a b hb
     simp [minusculeDiagLift_def, mul_diagonal, hb, dvd_mul_left]
 
-/-- Multiplying `g⁻ᵀ` on the left by `diag(1,…,1,π,…,π)` with `r` leading ones exchanges the
-two integral factorization conditions with determinant powers `j` and `i = n - r - j`.
-When `R` is a DVR with uniformizer `ϖ` and fraction field `K`, these conditions say that the
-lattice has the specified colength, lies between `ϖ Rⁿ` and `Rⁿ`, and contains the first `r`
-coordinate vectors.
-The last condition is expressed by divisibility of the first `r` columns of the integral
-complement `ϖ A⁻¹` of its representative `A`. -/
+/-- Multiplying $`g^{-T}` on the left by $`\operatorname{diag}(1,\ldots,1,\pi,\ldots,\pi)` with
+{lean}`r` leading ones exchanges the two integral factorization conditions with determinant powers
+{lean}`j` and $`i = n - r - j`. When {lean}`R` is a DVR with uniformizer {lean}`ϖ` and fraction
+field {lean}`K`, these conditions say that the lattice has the specified colength, lies between
+$`\varpi R^n` and $`R^n`, and contains the first {lean}`r` coordinate vectors. The last condition is
+expressed by divisibility of the first {lean}`r` columns of the integral complement $`\varpi A^{-1}`
+of its representative $`A`. -/
 theorem exists_integral_lift_diagGL_mul_inverseTranspose_iff
     (hπ : algebraMap R K ϖ = π) (hrij : r + i + j = n) (g : GL (Fin n) K) :
     (∃ C D : Matrix (Fin n) (Fin n) R,
@@ -145,8 +149,8 @@ end IntegralLifts
 
 variable [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K] {π : Kˣ}
 
-/-- Inverse transpose followed by scaling the last `n - r` rows by `π` exchanges the partial
-minuscule coset sets of colengths `j` and `i = n - r - j`. -/
+/-- Inverse transpose followed by scaling the last $`n - r` rows by {lean}`π` exchanges the partial
+minuscule coset sets of colengths {lean}`j` and $`i = n - r - j`. -/
 theorem diagGL_mul_inverseTranspose_mem_partialMinusculeCosets_iff
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (hrij : r + i + j = n)
     (g : GL (Fin n) K) :

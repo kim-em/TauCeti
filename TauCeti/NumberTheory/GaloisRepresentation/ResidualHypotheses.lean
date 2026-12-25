@@ -13,54 +13,64 @@ import Mathlib.LinearAlgebra.InvariantBasisNumber
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.LinearCharacter.WeightSpace
 import TauCeti.RepresentationTheory.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual and image hypotheses of the cyclotomic main conjectures
 
 The theorems of Skinner–Urban, Fouquet–Wan and Burungale–Castella–Skinner on the Iwasawa main
-conjecture of a modular form are proved under explicit hypotheses on its Galois representation.
-Some concern the residual representation `ρ₀ : G_ℚ → GL(W)` over a finite field, read on a
-decomposition group `D_ℓ` and its inertia subgroup `I_ℓ`; one, the image condition, concerns an
-integral lattice `T` lifting `ρ₀`. This file states these hypotheses for a representation of an
-abstract group `G`, with the decomposition and inertia groups given as subgroups, so that they
-apply to any model of the Galois groups.
+conjecture of a modular form are proved under explicit hypotheses on its Galois representation. Some
+concern the residual representation $`\rho_0 : G_{\mathbb{Q}} \to \operatorname{GL}(W)` over a
+finite field, read on a decomposition group $`D_{\mathcal{l}}` and its inertia subgroup
+$`I_{\mathcal{l}}`; one, the image condition, concerns an integral lattice $`T` lifting $`\rho_0`.
+This file states these hypotheses for a representation of an abstract group $`G`, with the
+decomposition and inertia groups given as subgroups, so that they apply to any model of the Galois
+groups.
 
-* `Representation.HasRankOneImage ρ H`, the image condition (Im): some `σ ∈ H` acts on `T` with
-  free rank-one coinvariants `T ⧸ (σ - 1) T ≃ O` (Burungale–Castella–Skinner, Theorem 1.1.2(b),
-  with `H` the absolute Galois group of `ℚ(μ_{p^∞})`). It fails on any subgroup acting trivially
-  on a module whose rank is not one (`Representation.not_hasRankOneImage_of_le_ker`), in
-  particular on the identity subgroup and for the trivial representation, and holds for the natural
-  representation of the full automorphism group of a free rank-two module, witnessed by a
-  unipotent (`Representation.hasRankOneImage_unitsCoeHom`).
-* `Representation.FWAuxiliaryCondition ρ D I`, the auxiliary local condition of Fouquet–Wan at a
-  prime `ℓ ≠ p` (in their cohomological normalisation): the `I`-invariants of `ρ₀` form a line
-  and the `D`-invariants vanish. It forces `I` to act nontrivially on a representation whose
-  dimension is not one (`Representation.FWAuxiliaryCondition.not_le_ker`), which is the
-  local part of the Skinner–Urban condition that `ρ₀` be ramified at an auxiliary prime. On the
-  sum of the lines of two characters it holds exactly when exactly one of the two characters is
-  trivial on `I` and neither is trivial on `D`
-  (`Representation.fwAuxiliaryCondition_prod_ofLinearCharacter_iff`), as for the two coordinate
-  characters of `kˣ × kˣ` with `I` the kernel of the first
-  (`Representation.fwAuxiliaryCondition_fst_snd`).
-* `MonoidHom.LocalExclusion χ₁ χ₂ ω`, the local exclusion condition at `p` for a reducible local
-  representation with Jordan–Hölder characters `χ₁, χ₂` and `ω` the mod `p` cyclotomic
-  character: the pair `{χ₁, χ₂}` is not of the form `{χ, χ ω}`
-  (`MonoidHom.localExclusion_iff_not_exists`). For `ω = 1` it is the distinctness `χ₁ ≠ χ₂` of
-  the two characters (`MonoidHom.localExclusion_one_iff`), the condition (dist) of Skinner–Urban;
-  distinct Jordan–Hölder characters imply that the local representation is not scalar, though a
-  non-split extension of a character by itself is not scalar either.
+* {forward_lean}`Representation.HasRankOneImage ρ H`, the image condition (Im): some
+  $`\sigma \in H` acts on $`T` with free rank-one coinvariants $`T / (\sigma - 1) T \simeq O`
+  (Burungale–Castella–Skinner, Theorem 1.1.2(b), with $`H` the absolute Galois group of
+  $`\mathbb{Q}(\mu_{p^{\infty}})`). It fails on any subgroup acting trivially on a module whose
+  rank is not one
+  ({forward}`Representation.not_hasRankOneImage_of_le_ker`), in particular on the identity subgroup
+  and for the trivial representation, and holds for the natural representation of the full
+  automorphism group of a free rank-two module, witnessed by a unipotent
+  ({forward}`Representation.hasRankOneImage_unitsCoeHom`).
+* {forward_lean}`Representation.FWAuxiliaryCondition ρ D I`, the auxiliary local condition of
+  Fouquet–Wan at a prime $`\mathcal{l} \ne p` (in their cohomological normalisation): the
+  $`I`-invariants of $`\rho_0` form a line and the $`D`-invariants vanish. It forces $`I` to act
+  nontrivially on a representation whose dimension is not one
+  ({forward}`Representation.FWAuxiliaryCondition.not_le_ker`), which is the local part of the
+  Skinner–Urban condition that $`\rho_0` be ramified at an auxiliary prime. On the sum of the lines
+  of two characters it holds exactly when exactly one of the two characters is trivial on $`I` and
+  neither is trivial on $`D`
+  ({forward}`Representation.fwAuxiliaryCondition_prod_ofLinearCharacter_iff`), as for the two
+  coordinate characters of $`k^x \times k^x` with $`I` the kernel of the first
+  ({forward}`Representation.fwAuxiliaryCondition_fst_snd`).
+* {forward_lean}`MonoidHom.LocalExclusion χ₁ χ₂ ω`, the local exclusion condition at $`p` for a
+  reducible local representation with Jordan–Hölder characters $`\chi_1, \chi_2` and
+  $`\omega` the mod $`p` cyclotomic character: the pair $`\{\chi_1, \chi_2\}` is not of the form
+  $`\{\chi, \chi \omega\}`
+  ({forward}`MonoidHom.localExclusion_iff_not_exists`). For $`\omega = 1` it is the distinctness
+  $`\chi_1 \ne \chi_2` of the two characters ({forward}`MonoidHom.localExclusion_one_iff`), the
+  condition (dist) of Skinner–Urban; distinct Jordan–Hölder characters imply that the local
+  representation is not scalar, though a non-split extension of a character by itself is not scalar
+  either.
 
-Irreducibility of `ρ₀` is Mathlib's `Representation.IsIrreducible`, and ramification of a global
-Galois representation at a finite place is the negation of
-`TauCeti.ContinuousRep.IsUnramifiedAt`; neither is restated here.
+Irreducibility of $`\rho_0` is Mathlib's {name}`Representation.IsIrreducible`, and ramification of a
+global Galois representation at a finite place is the negation of
+{name (scope := "TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification")}`TauCeti.ContinuousRep.IsUnramifiedAt`;
+neither is restated here.
 
 ## References
 
-* C. Skinner and E. Urban, *The Iwasawa main conjectures for GL₂*, Invent. Math. 195 (2014),
+* C. Skinner and E. Urban, _The Iwasawa main conjectures for GL₂_, Invent. Math. 195 (2014),
   Theorem 1 and Theorem 3.6.4.
-* O. Fouquet and X. Wan, *The Iwasawa main conjecture for universal families of modular motives*,
+* O. Fouquet and X. Wan, _The Iwasawa main conjecture for universal families of modular motives_,
   arXiv:2107.13726, Theorems 1.1, 1.6 and 1.7, Assumption 2.1 and Theorem 5.1.
-* A. Burungale, F. Castella and C. Skinner, *Base change and Iwasawa main conjectures for GL₂*,
+* A. Burungale, F. Castella and C. Skinner, _Base change and Iwasawa main conjectures for GL₂_,
   arXiv:2405.00270, Theorem 1.1.2.
 -/
 
@@ -78,10 +88,10 @@ section Ring
 
 variable [Ring O] [Module O T]
 
-/-- A representation `ρ` of `G` on an `O`-module `T` satisfies the **image condition** on a
-subgroup `H` if some `σ ∈ H` acts with free rank-one coinvariants, `T ⧸ (ρ σ - 1) T ≃ O`. This
-is an integral condition: a quotient that is free of rank one only after inverting a uniformiser
-is not a witness. -/
+/-- A representation {lean}`ρ` of {lean}`G` on an {lean}`O`-module {lean}`T` satisfies the *image
+condition* on a subgroup {lean}`H` if some $`\sigma \in H` acts with free rank-one coinvariants,
+$`T / (\rho \sigma - 1) T \simeq O`. This is an integral condition: a quotient that is free of rank
+one only after inverting a uniformiser is not a witness. -/
 def HasRankOneImage (ρ : Representation O G T) (H : Subgroup G) : Prop :=
   ∃ σ ∈ H, Module.End.HasRankOneCoinvariants (ρ σ)
 
@@ -120,10 +130,11 @@ end Ring
 
 variable [CommRing O] [Module O T]
 
-/-- **The full automorphism group satisfies the image condition.** On a free module `T` of rank
-two over a commutative ring, the natural representation of the unit group of `End O T` satisfies
-the image condition on the whole group: the unipotent automorphism `1 + n`, with `n` sending the
-second vector of a basis to the first and killing the first, has coinvariants `O`. -/
+/-- *The full automorphism group satisfies the image condition.* On a free module {lean}`T` of rank
+two over a commutative ring, the natural representation of the unit group of {lean}`End O T`
+satisfies the image condition on the whole group: the unipotent automorphism $`1 + n`, with $`n`
+sending the second vector of a basis to the first and killing the first, has coinvariants {lean}`O`.
+-/
 theorem hasRankOneImage_unitsCoeHom [Free O T] (hrank : finrank O T = 2) :
     HasRankOneImage (Units.coeHom (Module.End O T) : Representation O (Module.End O T)ˣ T) ⊤ := by
   -- `T` has positive rank, so `O` is nontrivial and has the strong rank condition.
@@ -153,14 +164,14 @@ section FWAuxiliary
 
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- The **auxiliary local condition of Fouquet–Wan** for a representation `ρ` of `G`, read on
-subgroups `D` and `I` (a decomposition group at a prime `ℓ ≠ p` and its inertia subgroup): the
-`I`-invariants of `ρ` form a line and there are no nonzero `D`-invariants. For the residual
-representation of a modular form of weight `k` it is to be applied in Fouquet–Wan's
-cohomological normalisation, whose determinant is the `(1 - k)`-th power of the mod `p`
-cyclotomic character; in the homological normalisation the inertia-invariant line carries a
-different character, and the condition singles out different forms. The vanishing is stated
-for the invariant submodule rather than for its dimension, so that it is not satisfied
+/-- The *auxiliary local condition of Fouquet–Wan* for a representation {lean}`ρ` of {lean}`G`, read
+on subgroups {lean}`D` and {lean}`I` (a decomposition group at a prime $`\mathcal{l} \ne p` and its
+inertia subgroup): the {lean}`I`-invariants of {lean}`ρ` form a line and there are no nonzero
+{lean}`D`-invariants. For the residual representation of a modular form of weight {lean}`k` it is to
+be applied in Fouquet–Wan's cohomological normalisation, whose determinant is the $`(1 - k)`-th
+power of the mod $`p` cyclotomic character; in the homological normalisation the inertia-invariant
+line carries a different character, and the condition singles out different forms. The vanishing is
+stated for the invariant submodule rather than for its dimension, so that it is not satisfied
 vacuously by infinite-dimensional invariants. -/
 def FWAuxiliaryCondition (ρ : Representation k G V) (D I : Subgroup G) : Prop :=
   finrank k (invariants (ρ.comp I.subtype)) = 1 ∧ invariants (ρ.comp D.subtype) = ⊥
@@ -170,9 +181,10 @@ theorem fwAuxiliaryCondition_iff {ρ : Representation k G V} {D I : Subgroup G} 
       finrank k (invariants (ρ.comp I.subtype)) = 1 ∧ invariants (ρ.comp D.subtype) = ⊥ :=
   Iff.rfl
 
-/-- **The auxiliary condition forces ramification.** If `ρ` satisfies the auxiliary condition of
-Fouquet–Wan on `D` and `I`, and `V` does not have rank one (for instance `V` is two-dimensional),
-then `I` acts nontrivially: the invariants of a trivially acting `I` would be all of `V`. -/
+/-- *The auxiliary condition forces ramification.* If {lean}`ρ` satisfies the auxiliary condition of
+Fouquet–Wan on {lean}`D` and {lean}`I`, and {lean}`V` does not have rank one (for instance {lean}`V`
+is two-dimensional), then {lean}`I` acts nontrivially: the invariants of a trivially acting
+{lean}`I` would be all of {lean}`V`. -/
 theorem FWAuxiliaryCondition.not_le_ker {ρ : Representation k G V} {D I : Subgroup G}
     (h : ρ.FWAuxiliaryCondition D I) (hrank : finrank k V ≠ 1) : ¬ I ≤ ρ.ker := by
   intro hI
@@ -187,10 +199,10 @@ theorem not_fwAuxiliaryCondition_bot (ρ : Representation k G V) (D : Subgroup G
     (hrank : finrank k V ≠ 1) : ¬ ρ.FWAuxiliaryCondition D ⊥ :=
   fun h ↦ h.not_le_ker hrank bot_le
 
-/-- **The auxiliary condition on a sum of two characters.** Over a domain, the direct sum of the
-lines of two linear characters `χ₁` and `χ₂` satisfies the auxiliary condition of Fouquet–Wan on
-`D` and `I` exactly when exactly one of the characters is trivial on `I` and neither is trivial
-on `D`. -/
+/-- *The auxiliary condition on a sum of two characters.* Over a domain, the direct sum of the lines
+of two linear characters {lean}`χ₁` and {lean}`χ₂` satisfies the auxiliary condition of Fouquet–Wan
+on {lean}`D` and {lean}`I` exactly when exactly one of the characters is trivial on {lean}`I` and
+neither is trivial on {lean}`D`. -/
 theorem fwAuxiliaryCondition_prod_ofLinearCharacter_iff [IsDomain k]
     (χ₁ χ₂ : G →* kˣ) (D I : Subgroup G) :
     ((ofLinearCharacter χ₁).prod (ofLinearCharacter χ₂)).FWAuxiliaryCondition D I ↔
@@ -217,10 +229,10 @@ theorem fwAuxiliaryCondition_prod_ofLinearCharacter_iff [IsDomain k]
     finrank_invariants_ofLinearCharacter_comp_subtype]
   by_cases h₁ : I ≤ χ₁.ker <;> by_cases h₂ : I ≤ χ₂.ker <;> simp [h₁, h₂, Xor]
 
-/-- **A witness for the auxiliary condition.** Let `kˣ × kˣ` act on `k²` through its two
-coordinate characters, and let `I` be the kernel of the first one. If `k` has a unit other than
-`1` (for instance `k = 𝔽₇`), the `I`-invariants are the first coordinate line and there are no
-nonzero invariants of the whole group. -/
+/-- *A witness for the auxiliary condition.* Let $`k^x \times k^x` act on $`k^2` through its two
+coordinate characters, and let $`I` be the kernel of the first one. If {lean}`k` has a unit other
+than $`1` (for instance $`k = \mathbb{F}_7`), the $`I`-invariants are the first coordinate line and
+there are no nonzero invariants of the whole group. -/
 theorem fwAuxiliaryCondition_fst_snd [IsDomain k] [Nontrivial kˣ] :
     ((ofLinearCharacter (MonoidHom.fst kˣ kˣ)).prod
       (ofLinearCharacter (MonoidHom.snd kˣ kˣ))).FWAuxiliaryCondition ⊤
@@ -247,10 +259,10 @@ section CommMonoid
 
 variable [CommMonoid M]
 
-/-- The **local exclusion** condition on two characters `χ₁, χ₂` of a group `D`,
-relative to a character `ω` (in the application, the Jordan–Hölder characters of the residual
-representation restricted to a decomposition group at `p`, and the mod `p` cyclotomic character):
-the unordered pair `{χ₁, χ₂}` is not of the form `{χ, χ ω}`. -/
+/-- The *local exclusion* condition on two characters $`\chi_1, \chi_2` of a group {lean}`D`,
+relative to a character {lean}`ω` (in the application, the Jordan–Hölder characters of the residual
+representation restricted to a decomposition group at $`p`, and the mod $`p` cyclotomic character):
+the unordered pair $`\{\chi_1, \chi_2\}` is not of the form $`\{\chi, \chi \omega\}`. -/
 def LocalExclusion (χ₁ χ₂ ω : D →* M) : Prop :=
   χ₂ ≠ χ₁ * ω ∧ χ₁ ≠ χ₂ * ω
 
@@ -258,7 +270,8 @@ theorem localExclusion_iff {χ₁ χ₂ ω : D →* M} :
     χ₁.LocalExclusion χ₂ ω ↔ χ₂ ≠ χ₁ * ω ∧ χ₁ ≠ χ₂ * ω :=
   Iff.rfl
 
-/-- Local exclusion says that no character `χ` makes `{χ₁, χ₂}` the pair `{χ, χ ω}`. -/
+/-- Local exclusion says that no character $`\chi` makes $`\{\chi_1, \chi_2\}` the pair
+$`\{\chi, \chi \omega\}`. -/
 theorem localExclusion_iff_not_exists {χ₁ χ₂ ω : D →* M} :
     χ₁.LocalExclusion χ₂ ω ↔ ¬ ∃ χ, (χ₁ = χ ∧ χ₂ = χ * ω) ∨ (χ₂ = χ ∧ χ₁ = χ * ω) := by
   simp only [LocalExclusion, ne_eq, not_exists, not_or, not_and]
@@ -270,20 +283,21 @@ theorem localExclusion_comm {χ₁ χ₂ ω : D →* M} :
     χ₁.LocalExclusion χ₂ ω ↔ χ₂.LocalExclusion χ₁ ω :=
   and_comm
 
-/-- For the trivial character `ω = 1`, local exclusion is the distinctness of the two
+/-- For the trivial character $`\omega = 1`, local exclusion is the distinctness of the two
 characters. -/
 @[simp]
 theorem localExclusion_one_iff {χ₁ χ₂ : D →* M} : χ₁.LocalExclusion χ₂ 1 ↔ χ₁ ≠ χ₂ := by
   rw [localExclusion_iff, mul_one, mul_one, ne_comm, and_self]
 
-/-- The pair `{χ, χ ω}` fails local exclusion. -/
+/-- The pair $`\{\chi, \chi \omega\}` fails local exclusion. -/
 theorem not_localExclusion_mul (χ ω : D →* M) : ¬ χ.LocalExclusion (χ * ω) ω :=
   fun h ↦ h.1 rfl
 
 end CommMonoid
 
-/-- The pair `{1, ω²}` satisfies local exclusion relative to `ω` exactly when `ω` has order
-neither one nor three; for instance for the tautological character of `𝔽₇ˣ`, of order six. -/
+/-- The pair $`\{1, \omega^2\}` satisfies local exclusion relative to {lean}`ω` exactly when
+{lean}`ω` has order neither one nor three; for instance for the tautological character of
+$`\mathbb{F}_7^x`, of order six. -/
 theorem localExclusion_one_pow_two_iff [CommGroup M] (ω : D →* M) :
     (1 : D →* M).LocalExclusion (ω ^ 2) ω ↔ ω ≠ 1 ∧ ω ^ 3 ≠ 1 := by
   -- `ω² = ω` exactly when `ω = 1`, and `ω² ω = ω³`.

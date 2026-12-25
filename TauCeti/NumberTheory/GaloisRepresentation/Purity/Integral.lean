@@ -10,20 +10,24 @@ import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import TauCeti.LinearAlgebra.Charpoly.Quotient
 import TauCeti.RepresentationTheory.Rep.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Frobenius polynomials on rational subquotients
 
 A subrepresentation or quotient of a representation with integer Frobenius polynomials has
 integer Frobenius polynomials provided its own Frobenius polynomials are rational. Rationality
-is essential: the two eigenlines of an operator with characteristic polynomial `X² - 2` have
-polynomials `X - √2` and `X + √2`.
+is essential: the two eigenlines of an operator with characteristic polynomial $`X^2 - 2` have
+polynomials $`X - \sqrt{2}` and $`X + \sqrt{2}`.
 
-The divisibility criterion `Representation.HasIntegralCharpolyOutside.of_charpoly_dvd` applies
-Mathlib's `IsIntegrallyClosed.eq_map_mul_C_of_dvd` over `ℤ ⊆ ℚ`, after descending the divisibility
-from the coefficient field to `ℚ`. Injective and surjective intertwiners then give the
-subquotient statements, including invariant submodules and their quotients. The coefficient
-field need not be algebraically closed, and no purity assumption is required.
+The divisibility criterion {forward}`Representation.HasIntegralCharpolyOutside.of_charpoly_dvd`
+applies Mathlib's {name}`IsIntegrallyClosed.eq_map_mul_C_of_dvd` over
+$`\mathbb{Z} \subseteq \mathbb{Q}`, after descending the divisibility from the coefficient field to
+$`\mathbb{Q}`. Injective and surjective intertwiners then give the subquotient statements, including
+invariant submodules and their quotients. The coefficient field need not be algebraically closed,
+and no purity assumption is required.
 -/
 
 public section

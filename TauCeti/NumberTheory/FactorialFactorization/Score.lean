@@ -15,38 +15,48 @@ import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 import TauCeti.Algebra.Order.BigOperators.Group.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Waste-and-score reduction for bounded factorial factorizations
 
-For an approximate factorization `A` of `n!` into positive factors at most `n`, the **waste**
-`Nat.factorialFactorizationWaste n A` is `∑ a ∈ A, log (n / a) ≥ 0`, and the **total imbalance**
-`Nat.factorialFactorizationImbalance n A` is `∑_{p ≤ n} |balance_p|`. When the total imbalance
-vanishes, `A.prod = n!` and `waste = A.card * log n - log (n!)`.
+For an approximate factorization $`A` of $`n!` into positive factors at most $`n`, the *waste*
+{forward_lean}`Nat.factorialFactorizationWaste n A` is
+{forward_lean (ns := Nat)}`∑ a ∈ A, log (n / a) ≥ 0`, and the *total imbalance*
+{forward_lean}`Nat.factorialFactorizationImbalance n A` is
+$`\sum_{p \le n} |\operatorname{balance}_p|`. When the total imbalance vanishes,
+$`\operatorname{prod}(A) = n!` and
+$`\operatorname{waste} = \operatorname{card}(A) \cdot \log n - \log(n!)`.
 
-Given a cutoff `L : ℕ`, the **score** `Nat.factorialFactorizationScore n L A` adds to the waste an
-imbalance indicator `log n` (when `imbalance ≠ 0`) and a prime penalty
-`Nat.factorialFactorizationPrimePenalty n L p (balance_p)` for each prime `p ≤ n`:
-- `balance_p * log p` for surplus primes (`balance_p ≥ 0`),
-- `|balance_p| * log L` for small deficit primes (`balance_p < 0`, `p ≤ L`),
-- `|balance_p| * log (n / p)` for large deficit primes (`balance_p < 0`, `p > L`).
+Given a cutoff $`L : \mathbb{N}`, the *score* {forward_lean}`Nat.factorialFactorizationScore n L A`
+adds to the waste an imbalance indicator $`\log n` (when $`\operatorname{imbalance} \ne 0`) and a
+prime penalty {forward}`Nat.factorialFactorizationPrimePenalty` applied to $`n`, $`L`, $`p` and
+$`balance_p` for each prime $`p \le n`:
+- $`\operatorname{balance}_p \cdot \log p` for surplus primes ($`\operatorname{balance}_p \ge 0`),
+- $`|\operatorname{balance}_p| \cdot \log L` for small deficit primes
+  ($`\operatorname{balance}_p < 0`, $`p \le L`),
+- $`|\operatorname{balance}_p| \cdot \log(n / p)` for large deficit primes
+  ($`\operatorname{balance}_p < 0`, $`p > L`).
 
 Whenever the total imbalance is nonzero, one elementary move strictly reduces the imbalance without
-increasing the score (`Nat.exists_factorialFactorizationScore_reduction`): divide out a surplus
-prime from a factor containing it, insert a large deficit prime as a new factor, or group small
-deficit primes into a single factor at most `n` (all of them if their product is at most `n`,
-otherwise a maximal group with product in `[n / L + 1, n]`). Strong induction on the imbalance then
-yields an exact factorization of `n!` with `factorialFactorCount n n * log n ≤ log (n!) + score`
-(`Nat.factorialFactorCount_mul_log_le_add_score`).
+increasing the score ({forward}`Nat.exists_factorialFactorizationScore_reduction`): divide out a
+surplus prime from a factor containing it, insert a large deficit prime as a new factor, or group
+small deficit primes into a single factor at most $`n` (all of them if their product is at most
+$`n`, otherwise a maximal group with product in $`[n / L + 1, n]`). Strong induction on the
+imbalance then yields an exact factorization of $`n!` with
+$`\operatorname{factorialFactorCount}(n, n) \cdot \log n \le \log(n!) + \operatorname{score}`
+({forward}`Nat.factorialFactorCount_mul_log_le_add_score`).
 
 ## References
 
-* A. Kontorovich, T. Tao and contributors, *Prime Number Theorem And …*, blueprint, §8.1,
+* A. Kontorovich, T. Tao and contributors, _Prime Number Theorem And …_, blueprint, §8.1,
   Theorems 8.1.1–8.1.2 (waste-and-score framework).
-* T. F. Bloom, *Erdős problem #392*, <https://www.erdosproblems.com/392>.
-* T. Tao and contributors, *IEANTN: Integrated Explicit Analytic Number Theory Network*, the
-  Erdős 392 blueprint, <https://github.com/teorth/IEANTN>.
-* B. Alexeev et al., *Decomposing a factorial into large factors*, arXiv:2503.20170v4, §1.
+* T. F. Bloom, _Erdős problem #392_, {url}`https://www.erdosproblems.com/392`.
+* T. Tao and contributors, _IEANTN: Integrated Explicit Analytic Number Theory Network_, the
+  Erdős 392 blueprint, {url}`https://github.com/teorth/IEANTN`.
+* B. Alexeev et al., _Decomposing a factorial into large factors_, arXiv:2503.20170v4, §1.
 -/
 
 public section
@@ -57,11 +67,12 @@ namespace Nat
 
 /-! ### Waste -/
 
-/-- The waste `∑ a ∈ A, log (n / a)` of an approximate factorization `A` of `n!`. -/
+/-- The waste {forward_lean}`∑ a ∈ A, log (n / a)` of an approximate factorization {lean}`A` of
+$`n!`. -/
 noncomputable def factorialFactorizationWaste (n : ℕ) (A : Multiset ℕ) : ℝ :=
   (A.map fun a : ℕ ↦ Real.log ((n : ℝ) / (a : ℝ))).sum
 
-/-- Defining formula for `Nat.factorialFactorizationWaste`. -/
+/-- Defining formula for {name}`Nat.factorialFactorizationWaste`. -/
 theorem factorialFactorizationWaste_def (n : ℕ) (A : Multiset ℕ) :
     factorialFactorizationWaste n A =
       (A.map fun a : ℕ ↦ Real.log ((n : ℝ) / (a : ℝ))).sum := (rfl)
@@ -94,8 +105,8 @@ theorem factorialFactorizationWaste_nsmul (n k : ℕ) (A : Multiset ℕ) :
   rw [factorialFactorizationWaste_def, Multiset.map_nsmul, Multiset.sum_nsmul, nsmul_eq_mul,
     factorialFactorizationWaste_def]
 
-/-- Every factor `a ≤ n` contributes nonnegative waste `log (n / a) ≥ 0`
-(at `a = 0`, `log 0 = 0`). -/
+/-- Every factor $`a \le n` contributes nonnegative waste $`\log (n / a) \ge 0`
+(at $`a = 0`, {lean}`log 0 = 0`). -/
 theorem factorialFactorizationWaste_nonneg {n : ℕ} {A : Multiset ℕ} (hA : ∀ a ∈ A, a ≤ n) :
     0 ≤ factorialFactorizationWaste n A := by
   refine Multiset.sum_nonneg fun x hx ↦ ?_
@@ -105,7 +116,9 @@ theorem factorialFactorizationWaste_nonneg {n : ℕ} {A : Multiset ℕ} (hA : �
   · have ha_pos : (0 : ℝ) < a := by positivity
     exact Real.log_nonneg ((one_le_div ha_pos).2 (by exact_mod_cast hA a ha))
 
-/-- For `n ≠ 0` and a nonzero product `A.prod ≠ 0`, `waste = A.card * log n - log A.prod`. -/
+/-- For $`n \ne 0` and a nonzero product {lean}`A.prod ≠ 0`,
+$`\operatorname{waste} = \operatorname{card}(A) \cdot \log n - \log(\operatorname{prod}(A))`.
+-/
 theorem factorialFactorizationWaste_eq_card_mul_log_sub_log_prod {n : ℕ} (hn : n ≠ 0)
     {A : Multiset ℕ} (hA : A.prod ≠ 0) :
     factorialFactorizationWaste n A = A.card * Real.log n - Real.log A.prod := by
@@ -119,7 +132,8 @@ theorem factorialFactorizationWaste_eq_card_mul_log_sub_log_prod {n : ℕ} (hn :
       Real.log_mul (by positivity) (by positivity)]
     ring
 
-/-- When `A` is an exact factorization of `n!`, `waste = A.card * log n - log (n!)`. -/
+/-- When {lean}`A` is an exact factorization of $`n!`,
+$`\operatorname{waste} = \operatorname{card}(A) \cdot \log n - \log(n!)`. -/
 theorem factorialFactorizationWaste_eq_of_prod_eq_factorial {n : ℕ} {A : Multiset ℕ}
     (hprod : A.prod = n !) :
     factorialFactorizationWaste n A = A.card * Real.log n - Real.log (n !) := by
@@ -135,16 +149,17 @@ theorem factorialFactorizationWaste_eq_of_prod_eq_factorial {n : ℕ} {A : Multi
 
 /-! ### Total imbalance -/
 
-/-- The total prime-exponent imbalance `∑_{p ≤ n} |balance_p|` of `A` relative to `n!`. -/
+/-- The total prime-exponent imbalance $`\sum_{p \le n} |\operatorname{balance}_p|` of {lean}`A`
+relative to $`n!`. -/
 def factorialFactorizationImbalance (n : ℕ) (A : Multiset ℕ) : ℕ :=
   ∑ p ∈ Nat.primesLE n, (factorialFactorizationBalance n A p).natAbs
 
-/-- Defining formula for `Nat.factorialFactorizationImbalance`. -/
+/-- Defining formula for {name}`Nat.factorialFactorizationImbalance`. -/
 theorem factorialFactorizationImbalance_def (n : ℕ) (A : Multiset ℕ) :
     factorialFactorizationImbalance n A =
       ∑ p ∈ Nat.primesLE n, (factorialFactorizationBalance n A p).natAbs := (rfl)
 
-/-- The total imbalance vanishes if and only if the balance vanishes at every prime `p ≤ n`. -/
+/-- The total imbalance vanishes if and only if the balance vanishes at every prime $`p \le n`. -/
 theorem factorialFactorizationImbalance_eq_zero_iff (n : ℕ) (A : Multiset ℕ) :
     factorialFactorizationImbalance n A = 0 ↔
       ∀ p, p.Prime → p ≤ n → factorialFactorizationBalance n A p = 0 := by
@@ -152,7 +167,9 @@ theorem factorialFactorizationImbalance_eq_zero_iff (n : ℕ) (A : Multiset ℕ)
   simp only [Nat.mem_primesLE, Int.natAbs_eq_zero, and_imp]
   exact ⟨fun h p hp hpn ↦ h p hpn hp, fun h p hpn hp ↦ h p hp hpn⟩
 
-/-- For factors at most `n` with nonzero product, `A.prod = n!` iff total imbalance is `0`. -/
+/-- For factors at most {lean}`n` with nonzero product, $`\operatorname{prod}(A) = n!` iff total
+imbalance is $`0`.
+-/
 theorem prod_eq_factorial_iff_factorialFactorizationImbalance_eq_zero {n : ℕ} {A : Multiset ℕ}
     (hprod : A.prod ≠ 0) (hbound : ∀ a ∈ A, a ≤ n) :
     A.prod = n ! ↔ factorialFactorizationImbalance n A = 0 :=
@@ -161,12 +178,13 @@ theorem prod_eq_factorial_iff_factorialFactorizationImbalance_eq_zero {n : ℕ} 
 
 /-! ### Prime penalty and score -/
 
-/-- The penalty contributed by a prime `p` with signed balance `b` at cutoff `L` for `n!`. -/
+/-- The penalty contributed by a prime {lean}`p` with signed balance {lean}`b` at cutoff {lean}`L`
+for $`n!`. -/
 noncomputable def factorialFactorizationPrimePenalty (n L p : ℕ) (b : ℤ) : ℝ :=
   if 0 ≤ b then (b : ℝ) * Real.log p
   else (-b : ℝ) * if p ≤ L then Real.log L else Real.log ((n : ℝ) / p)
 
-/-- Defining formula for `Nat.factorialFactorizationPrimePenalty`. -/
+/-- Defining formula for {name}`Nat.factorialFactorizationPrimePenalty`. -/
 theorem factorialFactorizationPrimePenalty_def (n L p : ℕ) (b : ℤ) :
     factorialFactorizationPrimePenalty n L p b =
       if 0 ≤ b then (b : ℝ) * Real.log p
@@ -182,19 +200,19 @@ theorem factorialFactorizationPrimePenalty_of_nonneg {n L p : ℕ} {b : ℤ} (hb
     factorialFactorizationPrimePenalty n L p b = (b : ℝ) * Real.log p := by
   simp [factorialFactorizationPrimePenalty_def, hb]
 
-/-- Prime penalty for negative balance when `p ≤ L`. -/
+/-- Prime penalty for negative balance when $`p \le L`. -/
 theorem factorialFactorizationPrimePenalty_of_neg_of_le {n L p : ℕ} {b : ℤ} (hb : b < 0)
     (hpL : p ≤ L) :
     factorialFactorizationPrimePenalty n L p b = (-b : ℝ) * Real.log L := by
   simp [factorialFactorizationPrimePenalty_def, hb.not_ge, hpL]
 
-/-- Prime penalty for negative balance when `L < p`. -/
+/-- Prime penalty for negative balance when $`L < p`. -/
 theorem factorialFactorizationPrimePenalty_of_neg_of_gt {n L p : ℕ} {b : ℤ} (hb : b < 0)
     (hpL : L < p) :
     factorialFactorizationPrimePenalty n L p b = (-b : ℝ) * Real.log ((n : ℝ) / p) := by
   simp [factorialFactorizationPrimePenalty_def, hb.not_ge, hpL.not_ge]
 
-/-- The prime penalty is nonnegative whenever `p ≤ n`. -/
+/-- The prime penalty is nonnegative whenever $`p \le n`. -/
 theorem factorialFactorizationPrimePenalty_nonneg {n L p : ℕ} (hpn : p ≤ n) (b : ℤ) :
     0 ≤ factorialFactorizationPrimePenalty n L p b := by
   rw [factorialFactorizationPrimePenalty_def]
@@ -207,14 +225,16 @@ theorem factorialFactorizationPrimePenalty_nonneg {n L p : ℕ} (hpn : p ≤ n) 
     · simp
     · exact Real.log_nonneg ((one_le_div (by exact_mod_cast hp1)).2 (by exact_mod_cast hpn))
 
-/-- The score `waste + (if imbalance ≠ 0 then log n else 0) + ∑_{p ≤ n} penalty_p` at cutoff `L`. -/
+/-- The score
+$`\operatorname{waste} + (\text{if } \operatorname{imbalance} \ne 0 \text{ then } \log n \text{ else } 0) + \sum_{p \le n} \operatorname{penalty}_p`
+at cutoff {lean}`L`. -/
 noncomputable def factorialFactorizationScore (n L : ℕ) (A : Multiset ℕ) : ℝ :=
   factorialFactorizationWaste n A +
     (if factorialFactorizationImbalance n A ≠ 0 then Real.log n else 0) +
     ∑ p ∈ Nat.primesLE n,
       factorialFactorizationPrimePenalty n L p (factorialFactorizationBalance n A p)
 
-/-- Defining formula for `Nat.factorialFactorizationScore`. -/
+/-- Defining formula for {name}`Nat.factorialFactorizationScore`. -/
 theorem factorialFactorizationScore_def (n L : ℕ) (A : Multiset ℕ) :
     factorialFactorizationScore n L A =
       factorialFactorizationWaste n A +
@@ -222,7 +242,7 @@ theorem factorialFactorizationScore_def (n L : ℕ) (A : Multiset ℕ) :
         ∑ p ∈ Nat.primesLE n,
           factorialFactorizationPrimePenalty n L p (factorialFactorizationBalance n A p) := (rfl)
 
-/-- When the total imbalance is `0`, the score equals the waste. -/
+/-- When the total imbalance is $`0`, the score equals the waste. -/
 theorem factorialFactorizationScore_of_factorialFactorizationImbalance_eq_zero
     {n L : ℕ} {A : Multiset ℕ} (himb : factorialFactorizationImbalance n A = 0) :
     factorialFactorizationScore n L A = factorialFactorizationWaste n A := by
@@ -572,9 +592,10 @@ private lemma exists_reduction_of_all_deficit_le {n L : ℕ} {A : Multiset ℕ}
     exact_mod_cast hqS_lt.trans_le (Nat.mul_le_mul_right S.prod hqL)
   exact exists_reduction_of_submultiset_prod_le hA hD_mem hD_count hdef hS_le hS_ne hS_prod hn_lt
 
-/-- **Waste-and-score reduction step.** If an approximate factorization `A` of `n!` into integers
-in `[1, n]` has nonzero total imbalance, there exists another approximate factorization `A'` into
-integers in `[1, n]` with strictly smaller total imbalance and no larger score at cutoff `L`. -/
+/-- *Waste-and-score reduction step.* If an approximate factorization {lean}`A` of $`n!` into
+integers in $`[1, n]` has nonzero total imbalance, there exists another approximate factorization
+$`A'` into integers in $`[1, n]` with strictly smaller total imbalance and no larger score at cutoff
+{lean}`L`. -/
 theorem exists_factorialFactorizationScore_reduction {n L : ℕ} {A : Multiset ℕ}
     (hA : ∀ a ∈ A, 1 ≤ a ∧ a ≤ n) (himb : factorialFactorizationImbalance n A ≠ 0) :
     ∃ A' : Multiset ℕ, (∀ a ∈ A', 1 ≤ a ∧ a ≤ n) ∧
@@ -590,9 +611,10 @@ theorem exists_factorialFactorizationScore_reduction {n L : ℕ} {A : Multiset �
   push Not at hgt
   exact exists_reduction_of_all_deficit_le hA himb hpos hgt
 
-/-- **Waste-and-score exactness.** Every approximate factorization `A` of `n!` into integers in
-`[1, n]` yields an exact factorization `B` of `n!` into factors in `[1, n]` with
-`B.card * log n ≤ log (n!) + factorialFactorizationScore n L A`. -/
+/-- *Waste-and-score exactness.* Every approximate factorization {lean}`A` of $`n!` into integers in
+$`[1, n]` yields an exact factorization $`B` of $`n!` into factors in $`[1, n]` with
+$`\operatorname{card}(B) \cdot \log n \le \log(n!) + \operatorname{factorialFactorizationScore}(n, L, A)`.
+-/
 theorem exists_exact_factorization_card_mul_log_le_add_score {n L : ℕ} {A : Multiset ℕ}
     (hA : ∀ a ∈ A, 1 ≤ a ∧ a ≤ n) :
     ∃ B : Multiset ℕ, (∀ b ∈ B, 1 ≤ b ∧ b ≤ n) ∧ B.prod = n ! ∧
@@ -619,8 +641,9 @@ theorem exists_exact_factorization_card_mul_log_le_add_score {n L : ℕ} {A : Mu
       obtain ⟨B, hB, hprod, hle⟩ := ih _ (hk ▸ himb_lt) A' rfl hA''
       exact ⟨B, hB, hprod, hle.trans (by linarith)⟩
 
-/-- For any approximate factorization `A` of `n!` into integers in `[1, n]`,
-`factorialFactorCount n n * log n ≤ log (n!) + factorialFactorizationScore n L A`. -/
+/-- For any approximate factorization {lean}`A` of $`n!` into integers in $`[1, n]`,
+$`\operatorname{factorialFactorCount}(n, n) \cdot \log n \le \log(n!) + \operatorname{factorialFactorizationScore}(n, L, A)`.
+-/
 theorem factorialFactorCount_mul_log_le_add_score {n L : ℕ} {A : Multiset ℕ}
     (hA : ∀ a ∈ A, 1 ≤ a ∧ a ≤ n) :
     (factorialFactorCount n n : ℝ) * Real.log n ≤

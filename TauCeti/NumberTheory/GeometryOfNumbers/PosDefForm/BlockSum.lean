@@ -11,38 +11,44 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Data.Matrix.ColumnRowPartitioned
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of positive definite forms
 
-The *orthogonal sum* `A ⊕ B` of forms `A` of rank `n` and `B` of rank `m` is the block diagonal
-form of rank `n + m` with diagonal blocks `A` and `B`, the coordinates of `A` coming first. On a
-concatenated vector it evaluates as `(A ⊕ B)[(x, y)] = A[x] + B[y]`, its determinant is
-`det A · det B`, and, when both ranks are positive, its minimum is `min (min A) (min B)`: a
-nonzero integer vector `(x, y)` has `x ≠ 0` or `y ≠ 0`, and the minimum of each block is
-attained at a vector `(x, 0)` or `(0, y)`. The minimal vectors of `A ⊕ B` are the vectors
-`(x, 0)` with `x` minimal for `A` and the vectors `(0, y)` with `y` minimal for `B` when
-`min A = min B`, and, when both ranks are positive and the minima differ, only those of the block
-with the smaller minimum.
+The _orthogonal sum_ $`A \oplus B` of forms $`A` of rank $`n` and $`B` of rank $`m` is the block
+diagonal form of rank $`n + m` with diagonal blocks $`A` and $`B`, the coordinates of $`A` coming
+first. On a concatenated vector it evaluates as $`(A \oplus B)[(x, y)] = A[x] + B[y]`, its
+determinant is $`\det A \cdot \det B`, and, when both ranks are positive, its minimum is
+$`\min(\min A, \min B)`: a nonzero integer vector $`(x, y)` has $`x \ne 0` or $`y \ne 0`, and the
+minimum of each block is attained at a vector $`(x, 0)` or $`(0, y)`. The minimal vectors of
+$`A \oplus B` are the vectors $`(x, 0)` with $`x` minimal for $`A` and the vectors $`(0, y)` with
+$`y` minimal for $`B` when $`\min A = \min B`, and, when both ranks are positive and the minima
+differ, only those of the block with the smaller minimum.
 
 ## Main definitions
 
-* `TauCeti.PosDefForm.blockSum A B`: the orthogonal sum `A ⊕ B`, the block diagonal matrix
-  `fromBlocks A 0 0 B` reindexed along `Fin n ⊕ Fin m ≃ Fin (n + m)`.
+* {forward_lean}`TauCeti.PosDefForm.blockSum A B`: the orthogonal sum $`A \oplus B`, the block
+  diagonal matrix $`\operatorname{fromBlocks}(A, 0, 0, B)` reindexed along
+  {forward_lean}`Fin n ⊕ Fin m ≃ Fin (n + m)`.
 
 ## Main statements
 
-* `TauCeti.PosDefForm.pairing_blockSum`, `TauCeti.PosDefForm.eval_blockSum`: the pairing and
-  the value of `A ⊕ B` at concatenated vectors are the sums of those of `A` and `B`.
-* `TauCeti.PosDefForm.det_blockSum`: `det (A ⊕ B) = det A · det B`.
-* `TauCeti.PosDefForm.dual_blockSum`: `(A ⊕ B)⁻¹ = A⁻¹ ⊕ B⁻¹`.
-* `TauCeti.PosDefForm.minimum_blockSum`: in positive ranks, `min (A ⊕ B) = min (min A) (min B)`.
-* `TauCeti.PosDefForm.append_mem_minimalVectors_blockSum_iff`: the minimal vectors of `A ⊕ B`
-  in positive ranks.
-* `TauCeti.PosDefForm.minimalVectors_blockSum_of_minimum_eq`,
-  `TauCeti.PosDefForm.minimalVectors_blockSum_of_minimum_lt`,
-  `TauCeti.PosDefForm.minimalVectors_blockSum_of_minimum_gt`: the minimal vectors of `A ⊕ B`
-  as images of those of `A` and `B`.
+* {forward}`TauCeti.PosDefForm.pairing_blockSum`, {forward}`TauCeti.PosDefForm.eval_blockSum`: the
+  pairing and the value of $`A \oplus B` at concatenated vectors are the sums of those of $`A` and
+  $`B`.
+* {forward}`TauCeti.PosDefForm.det_blockSum`: $`\det (A \oplus B) = \det A \cdot \det B`.
+* {forward}`TauCeti.PosDefForm.dual_blockSum`: $`(A \oplus B)^{-1} = A^{-1} \oplus B^{-1}`.
+* {forward}`TauCeti.PosDefForm.minimum_blockSum`: in positive ranks,
+  $`\min(A \oplus B) = \min(\min A, \min B)`.
+* {forward}`TauCeti.PosDefForm.append_mem_minimalVectors_blockSum_iff`: the minimal vectors of
+  $`A \oplus B` in positive ranks.
+* {forward}`TauCeti.PosDefForm.minimalVectors_blockSum_of_minimum_eq`,
+  {forward}`TauCeti.PosDefForm.minimalVectors_blockSum_of_minimum_lt`,
+  {forward}`TauCeti.PosDefForm.minimalVectors_blockSum_of_minimum_gt`: the minimal vectors of
+  $`A \oplus B` as images of those of $`A` and $`B`.
 -/
 
 public section
@@ -55,8 +61,9 @@ namespace PosDefForm
 
 variable {n m : ℕ}
 
-/-- The orthogonal sum `A ⊕ B` of a form `A` of rank `n` and a form `B` of rank `m`: the block
-diagonal form of rank `n + m` with blocks `A` and `B`, the coordinates of `A` coming first. -/
+/-- The orthogonal sum $`A \oplus B` of a form {lean}`A` of rank {lean}`n` and a form {lean}`B` of
+rank {lean}`m`: the block diagonal form of rank $`n + m` with blocks {lean}`A` and {lean}`B`, the
+coordinates of {lean}`A` coming first. -/
 def blockSum (A : PosDefForm n) (B : PosDefForm m) : PosDefForm (n + m) :=
   ⟨reindex finSumFinEquiv finSumFinEquiv (fromBlocks A.val 0 0 B.val),
     (posDef_fromBlocks_zero₁₂_zero₂₁_iff.2 ⟨A.prop, B.prop⟩).submatrix
@@ -68,13 +75,13 @@ theorem coe_blockSum (A : PosDefForm n) (B : PosDefForm m) :
       reindex finSumFinEquiv finSumFinEquiv (fromBlocks A.val 0 0 B.val) :=
   (rfl)
 
-/-- The matrix of `A ⊕ B` acts on a concatenated vector blockwise. -/
+/-- The matrix of $`A \oplus B` acts on a concatenated vector blockwise. -/
 theorem blockSum_mulVec_append (A : PosDefForm n) (B : PosDefForm m) (x : Fin n → ℝ)
     (y : Fin m → ℝ) :
     (blockSum A B).val *ᵥ Fin.append x y = Fin.append (A.val *ᵥ x) (B.val *ᵥ y) := by
   rw [coe_blockSum, reindex_fromBlocks_zero_zero_mulVec_append]
 
-/-- `(A ⊕ B)[(x, y), (x', y')] = A[x, x'] + B[y, y']`. -/
+/-- $`(A \oplus B)[(x, y), (x', y')] = A[x, x'] + B[y, y']`. -/
 @[simp]
 theorem pairing_blockSum (A : PosDefForm n) (B : PosDefForm m) (x x' : Fin n → ℝ)
     (y y' : Fin m → ℝ) :
@@ -83,7 +90,7 @@ theorem pairing_blockSum (A : PosDefForm n) (B : PosDefForm m) (x x' : Fin n →
   rw [pairing_apply, pairing_apply, pairing_apply, blockSum_mulVec_append]
   simp only [dotProduct, Fin.sum_univ_add, Fin.append_left, Fin.append_right]
 
-/-- `(A ⊕ B)[(x, y)] = A[x] + B[y]`. -/
+/-- $`(A \oplus B)[(x, y)] = A[x] + B[y]`. -/
 @[simp]
 theorem eval_blockSum (A : PosDefForm n) (B : PosDefForm m) (x : Fin n → ℝ) (y : Fin m → ℝ) :
     (blockSum A B).eval (Fin.append x y) = A.eval x + B.eval y := by
@@ -94,7 +101,8 @@ theorem det_blockSum (A : PosDefForm n) (B : PosDefForm m) :
     (blockSum A B).val.det = A.val.det * B.val.det := by
   rw [coe_blockSum, det_reindex_self, det_fromBlocks_zero₂₁]
 
-/-- The dual of an orthogonal sum is the orthogonal sum of the duals: `(A ⊕ B)⁻¹ = A⁻¹ ⊕ B⁻¹`. -/
+/-- The dual of an orthogonal sum is the orthogonal sum of the duals:
+$`(A \oplus B)^{-1} = A^{-1} \oplus B^{-1}`. -/
 @[simp]
 theorem dual_blockSum (A : PosDefForm n) (B : PosDefForm m) :
     dual (blockSum A B) = blockSum (dual A) (dual B) := by
@@ -103,7 +111,7 @@ theorem dual_blockSum (A : PosDefForm n) (B : PosDefForm m) :
     inv_fromBlocks_zero₂₁_of_isUnit_iff _ _ _ (iff_of_true A.prop.isUnit B.prop.isUnit)]
   simp
 
-/-- The value of `A ⊕ B` at the concatenation of two integer vectors. -/
+/-- The value of $`A \oplus B` at the concatenation of two integer vectors. -/
 theorem eval_blockSum_intCast_append (A : PosDefForm n) (B : PosDefForm m) (u : Fin n → ℤ)
     (v : Fin m → ℤ) :
     (blockSum A B).eval (intCast (Fin.append u v)) = A.eval (intCast u) + B.eval (intCast v) := by
@@ -132,9 +140,9 @@ theorem minimum_blockSum [NeZero n] [NeZero m] (A : PosDefForm n) (B : PosDefFor
   · exact (min_le_left _ _).trans <| (A.minimum_le_eval hu).trans
       (le_add_of_nonneg_right (B.eval_nonneg _))
 
-/-- In positive ranks, a concatenated integer vector `(u, v)` is a minimal vector of `A ⊕ B`
-exactly when either `u` is a minimal vector of `A`, `v = 0` and `min A ≤ min B`, or `u = 0`, `v`
-is a minimal vector of `B` and `min B ≤ min A`. -/
+/-- In positive ranks, a concatenated integer vector $`(u, v)` is a minimal vector of $`A \oplus B`
+exactly when either {lean}`u` is a minimal vector of {lean}`A`, $`v = 0` and $`\min A \le \min B`,
+or $`u = 0`, {lean}`v` is a minimal vector of {lean}`B` and $`\min B \le \min A`. -/
 theorem append_mem_minimalVectors_blockSum_iff [NeZero n] [NeZero m] (A : PosDefForm n)
     (B : PosDefForm m) {u : Fin n → ℤ} {v : Fin m → ℤ} :
     Fin.append u v ∈ (blockSum A B).minimalVectors ↔
@@ -157,8 +165,9 @@ theorem append_mem_minimalVectors_blockSum_iff [NeZero n] [NeZero m] (A : PosDef
     simp only [hu, hv]
     grind
 
-/-- If two forms have the same minimum, the minimal vectors of their orthogonal sum are the
-vectors `(x, 0)` with `x` minimal for `A` and the vectors `(0, y)` with `y` minimal for `B`. -/
+/-- If two forms have the same minimum, the minimal vectors of their orthogonal sum are the vectors
+$`(x, 0)` with $`x` minimal for {lean}`A` and the vectors $`(0, y)` with $`y` minimal for {lean}`B`.
+-/
 theorem minimalVectors_blockSum_of_minimum_eq (A : PosDefForm n) (B : PosDefForm m)
     (h : A.minimum = B.minimum) :
     (blockSum A B).minimalVectors =
@@ -175,8 +184,8 @@ theorem minimalVectors_blockSum_of_minimum_eq (A : PosDefForm n) (B : PosDefForm
   rw [← Fin.append_castAdd_natAdd (f := z), append_mem_minimalVectors_blockSum_iff]
   simp [h, eq_comm (b := (0 : Fin _ → ℤ)), and_comm]
 
-/-- If `A` has positive rank and `min A < min B`, the minimal vectors of `A ⊕ B` are the vectors
-`(x, 0)` with `x` minimal for `A`. -/
+/-- If {lean}`A` has positive rank and $`\min A < \min B`, the minimal vectors of $`A \oplus B` are
+the vectors $`(x, 0)` with $`x` minimal for {lean}`A`. -/
 theorem minimalVectors_blockSum_of_minimum_lt [NeZero n] (A : PosDefForm n) (B : PosDefForm m)
     (h : A.minimum < B.minimum) :
     (blockSum A B).minimalVectors = (fun x ↦ Fin.append x 0) '' A.minimalVectors := by
@@ -185,8 +194,8 @@ theorem minimalVectors_blockSum_of_minimum_lt [NeZero n] (A : PosDefForm n) (B :
   rw [← Fin.append_castAdd_natAdd (f := z), append_mem_minimalVectors_blockSum_iff]
   simp [h.le, h.not_ge, eq_comm (b := (0 : Fin _ → ℤ)), and_comm]
 
-/-- If `B` has positive rank and `min B < min A`, the minimal vectors of `A ⊕ B` are the vectors
-`(0, y)` with `y` minimal for `B`. -/
+/-- If {lean}`B` has positive rank and $`\min B < \min A`, the minimal vectors of $`A \oplus B` are
+the vectors $`(0, y)` with $`y` minimal for {lean}`B`. -/
 theorem minimalVectors_blockSum_of_minimum_gt [NeZero m] (A : PosDefForm n) (B : PosDefForm m)
     (h : B.minimum < A.minimum) :
     (blockSum A B).minimalVectors = Fin.append 0 '' B.minimalVectors := by

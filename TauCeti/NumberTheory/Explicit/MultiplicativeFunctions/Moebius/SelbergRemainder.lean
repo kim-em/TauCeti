@@ -18,69 +18,76 @@ import TauCeti.NumberTheory.Chebyshev.Basic
 import TauCeti.NumberTheory.Chebyshev.LogFactorial
 import TauCeti.NumberTheory.Chebyshev.Mertens.WeightedTail
 import TauCeti.NumberTheory.Chebyshev.PrimeNumberTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Selberg remainder: the hyperbola decomposition and the Chebyshev decomposition
 
-Selberg's identity `μ · log² = μ * (Λ * Λ - Λ · log)`
-(`ArithmeticFunction.coe_moebius_pmul_log_ppow_two`) reduces the weighted Mertens sum
-`∑_{d ≤ D} μ(d) log² d` to the summatory function of `Λ * Λ - Λ · log`. That summatory function
-is `-2γ ⌊D⌋ + R₂*(D)`, where the Selberg remainder
+Selberg's identity $`\mu \cdot \log^2 = \mu \cdot (\Lambda \cdot \Lambda - \Lambda \cdot \log)`
+({name}`ArithmeticFunction.coe_moebius_pmul_log_ppow_two`) reduces the weighted Mertens sum
+$`\sum_{d \le D} \mu(d) \log^2 d` to the summatory function of
+$`\Lambda \cdot \Lambda - \Lambda \cdot \log`. That summatory function is
+$`-2\gamma \lfloor D \rfloor + R_2^*(D)`, where the Selberg remainder
 
-`R₂*(D) = ∑_{d ≤ D} ((Λ * Λ)(d) - Λ(d) log d) + 2γ ⌊D⌋`
+$`R_2^*(D) = \sum_{d \le D} ((\Lambda \ast \Lambda)(d) - \Lambda(d) \log d) + 2\gamma \lfloor D \rfloor`
 
-(`TauCeti.selbergRemainder`) is the quantity that explicit estimates for the primes bound: by
-Selberg's asymptotic formula it is `o(D)`, and Ramaré bounds it explicitly through Chebyshev's
-functions. The sums run over `Finset.Icc 1 ⌊D⌋₊`, so `R₂*` vanishes below `1` and is constant on
-each `[N, N + 1)`.
+({forward}`TauCeti.selbergRemainder`) is the quantity that explicit estimates for the primes bound:
+by Selberg's asymptotic formula it is $`o(D)`, and Ramaré bounds it explicitly through Chebyshev's
+functions. The sums run over {forward_lean (ns := TauCeti)}`Finset.Icc 1 ⌊(D : ℝ)⌋₊`, so $`R_2^*`
+vanishes below $`1` and is constant on each $`[N, N + 1)`.
 
-Summing Selberg's identity over `n ≤ D` and using Meissel's identity gives, for `D ≥ 1`,
+Summing Selberg's identity over $`n \le D` and using Meissel's identity gives, for $`D \ge 1`,
 
-`∑_{d ≤ D} μ(d) log² d = ∑_{ℓ ≤ D} μ(ℓ) R₂*(D / ℓ) - 2γ`.
+$`\sum_{d \le D} \mu(d) \log^2 d = \sum_{\ell \le D} \mu(\ell) R_2^*(D / \ell) - 2\gamma`.
 
-For large `ℓ` the argument `D / ℓ` is small, and there `R₂*` is better written as its defining
-sum. Splitting at `ℓ = D / (K + 1)` and exchanging the sums over the small arguments gives the
-hyperbola decomposition, for every natural `K`,
+For large $`\mathcal{l}` the argument $`D / \mathcal{l}` is small, and there $`R_2^*` is better
+written as its defining sum. Splitting at $`\mathcal{l} = D / (K + 1)` and exchanging the sums over
+the small arguments gives the hyperbola decomposition, for every natural $`K`,
 
-`∑_{d ≤ D} μ(d) log² d = -2γ + ∑_{ℓ ≤ D / (K + 1)} μ(ℓ) R₂*(D / ℓ)
-  + ∑_{k ≤ K} (Λ * Λ - Λ · log + 2γ)(k) M(D / k) - R₂*(K) M(D / (K + 1))`,
+$`\sum_{d \le D} \mu(d) \log^2 d = -2\gamma + \sum_{\ell \le D / (K + 1)} \mu(\ell) R_2^*(D / \ell) + \sum_{k \le K} (\Lambda \ast \Lambda - \Lambda \cdot \log + 2\gamma)(k) M(D / k) - R_2^*(K) M(D / (K + 1))`,
 
-where `M` is the Mertens function. The first sum involves `R₂*` only at arguments at least
-`K + 1`, where explicit bounds for it are available, and the other terms involve `M` only at
-arguments at least `D / (K + 1)`, where a linear bound `|M(x)| ≤ x / A` applies. This is the
-identity from which Ramaré deduces explicit bounds for `∑_{d ≤ D} μ(d) log² d`, and then for
-`M(D)`.
+where $`M` is the Mertens function. The first sum involves $`R_2^*` only at arguments at least
+$`K + 1`, where explicit bounds for it are available, and the other terms involve $`M` only at
+arguments at least $`D / (K + 1)`, where a linear bound $`|M(x)| \le x / A` applies. This is the
+identity from which Ramaré deduces explicit bounds for $`\sum_{d \le D} \mu(d) \log^2 d`, and then
+for $`M(D)`.
 
-Explicit bounds for `R₂*` itself come from explicit bounds for the primes. Writing
-`∑_{d ≤ D} (Λ * Λ)(d)` by Dirichlet's hyperbola method and `∑_{d ≤ D} Λ(d) log d` by Abel
-summation expresses `R₂*(D)` exactly through `R(t) = ψ(t) - t`, `r(t) = ∑_{n ≤ t} Λ(n) / n -
-log t + γ` and `R₄(D) = ∑_{d ≤ √D} Λ(d) R(D / d)`: for `D > 0`,
+Explicit bounds for $`R_2^*` itself come from explicit bounds for the primes. Writing
+$`\sum_{d \le D} (\Lambda \cdot \Lambda)(d)` by Dirichlet's hyperbola method and
+$`\sum_{d \le D} \Lambda(d) \log d` by Abel summation expresses $`R_2\cdot(D)` exactly through
+$`R(t) = \psi(t) - t`, $`r(t) = \sum_{n \le t} \Lambda(n) / n - \log t + \gamma` and
+$`R_4(D) = \sum_{d \le \sqrt{D}} \Lambda(d) R(D / d)`: for $`D > 0`,
 
-`R₂*(D) = 2 √D (√D r(√D) - R(√D)) - R(√D)² - R(D) log D - 1 - 2γ {D} + 2 R₄(D)
-  + ∫_1^D R(t) dt / t`.
+$`R_2^*(D) = 2 \sqrt{D} (\sqrt{D} r(\sqrt{D}) - R(\sqrt{D})) - R(\sqrt{D})^2 - R(D) \log D - 1 - 2\gamma \{D\} + 2 R_4(D) + \int_1^D R(t) \, dt / t`.
 
-Its absolute value is bounded term by term, in two forms: Ramaré's, with `|r(√D)|` and `|R(√D)|`
-separately, and the sharper one of Ramaré and Zuniga Alterman, with `|√D r(√D) - R(√D)|`, which
-is small when `r(y)` is close to `R(y) / y`. Fed with the prime number theorem with error
-`O(x / log² x)`, the decomposition gives Selberg's asymptotic formula `R₂*(D) = o(D)`.
+Its absolute value is bounded term by term, in two forms: Ramaré's, with $`|r(\sqrt{D})|` and
+$`|R(\sqrt{D})|` separately, and the sharper one of Ramaré and Zuniga Alterman, with
+$`|\sqrt{D} r(\sqrt{D}) - R(\sqrt{D})|`, which is small when $`r(y)` is close to $`R(y) / y`. Fed
+with the prime number theorem with error $`O(x / \log^2 x)`, the decomposition gives Selberg's
+asymptotic formula $`R_2\cdot(D) = o(D)`.
 
 ## Main declarations
 
-* `TauCeti.selbergRemainder`: the Selberg remainder `R₂*(D)`.
-* `TauCeti.selbergRemainder_eq_sum`: `R₂*(D) = ∑_{d ≤ D} (Λ * Λ - Λ · log + 2γ)(d)`.
-* `TauCeti.selbergRemainder_of_lt_one`, `TauCeti.selbergRemainder_natFloor`,
-  `TauCeti.selbergRemainder_one`: `R₂*` vanishes below `1`, is constant on each `[N, N + 1)`, and
-  `R₂*(1) = 2γ`.
-* `TauCeti.selbergRemainder_natCast_add_one`: the recurrence
-  `R₂*(N + 1) = R₂*(N) + (Λ * Λ - Λ · log + 2γ)(N + 1)`.
-* `TauCeti.sum_moebius_mul_log_sq_eq_sum_selbergRemainder`:
-  `∑_{d ≤ D} μ(d) log² d = ∑_{ℓ ≤ D} μ(ℓ) R₂*(D / ℓ) - 2γ` for `D ≥ 1`.
-* `TauCeti.sum_moebius_mul_log_sq_eq_sum_selbergRemainder_add_sum_moebiusSum`: the hyperbola
-  decomposition.
-* `TauCeti.selbergRemainder_eq_chebyshev`: the Chebyshev decomposition of `R₂*(D)`.
-* `TauCeti.abs_selbergRemainder_le_chebyshev`, `TauCeti.abs_selbergRemainder_le_chebyshev_sub`:
-  Ramaré's bound for `|R₂*(D)|` and its sharper form.
-* `TauCeti.selbergRemainder_isLittleO`: Selberg's asymptotic formula `R₂*(D) = o(D)`.
+* {forward}`TauCeti.selbergRemainder`: the Selberg remainder $`R_2\cdot(D)`.
+* {forward}`TauCeti.selbergRemainder_eq_sum`:
+  $`R_2\cdot(D) = \sum_{d \le D} (\Lambda \cdot \Lambda - \Lambda \cdot \log + 2\gamma)(d)`.
+* {forward}`TauCeti.selbergRemainder_of_lt_one`, {forward}`TauCeti.selbergRemainder_natFloor`,
+  {forward}`TauCeti.selbergRemainder_one`: $`R_2^*` vanishes below $`1`, is constant on each
+  $`[N, N + 1)`, and $`R_2\cdot(1) = 2\gamma`.
+* {forward}`TauCeti.selbergRemainder_natCast_add_one`: the recurrence
+  $`R_2\cdot(N + 1) = R_2\cdot(N) + (\Lambda \cdot \Lambda - \Lambda \cdot \log + 2\gamma)(N + 1)`.
+* {forward}`TauCeti.sum_moebius_mul_log_sq_eq_sum_selbergRemainder`:
+  $`\sum_{d \le D} \mu(d) \log^2 d = \sum_{\ell \le D} \mu(\ell) R_2^*(D / \ell) - 2\gamma` for
+  $`D \ge 1`.
+* {forward}`TauCeti.sum_moebius_mul_log_sq_eq_sum_selbergRemainder_add_sum_moebiusSum`: the
+  hyperbola decomposition.
+* {forward}`TauCeti.selbergRemainder_eq_chebyshev`: the Chebyshev decomposition of $`R_2\cdot(D)`.
+* {forward}`TauCeti.abs_selbergRemainder_le_chebyshev`,
+  {forward}`TauCeti.abs_selbergRemainder_le_chebyshev_sub`: Ramaré's bound for $`|R_2\cdot(D)|` and
+  its sharper form.
+* {forward}`TauCeti.selbergRemainder_isLittleO`: Selberg's asymptotic formula $`R_2\cdot(D) = o(D)`.
 
 ## References
 
@@ -100,19 +107,21 @@ namespace TauCeti
 
 variable {D : ℝ}
 
-/-- The Selberg remainder `R₂*(D) = ∑_{d ≤ D} ((Λ * Λ)(d) - Λ(d) log d) + 2γ ⌊D⌋` at a real
-argument; the sum runs over `Finset.Icc 1 ⌊D⌋₊`, so `R₂*(D) = 0` for `D < 1`. -/
+/-- The Selberg remainder
+$`R_2^*(D) = \sum_{d \le D} ((\Lambda \ast \Lambda)(d) - \Lambda(d) \log d) + 2\gamma \lfloor D \rfloor`
+at a real argument; the sum runs over {lean}`Finset.Icc 1 ⌊D⌋₊`, so $`R_2\cdot(D) = 0` for $`D < 1`.
+-/
 noncomputable def selbergRemainder (D : ℝ) : ℝ :=
   ∑ d ∈ Icc 1 ⌊D⌋₊, ((Λ * Λ) d - Λ d * Real.log d) + 2 * Real.eulerMascheroniConstant * ⌊D⌋₊
 
-/-- The defining formula of `R₂*(D)`. -/
+/-- The defining formula of $`R_2\cdot(D)`. -/
 theorem selbergRemainder_def (D : ℝ) :
     selbergRemainder D =
       ∑ d ∈ Icc 1 ⌊D⌋₊, ((Λ * Λ) d - Λ d * Real.log d) +
         2 * Real.eulerMascheroniConstant * ⌊D⌋₊ := (rfl)
 
-/-- `R₂*(D) = ∑_{d ≤ D} (Λ * Λ - Λ · log + 2γ)(d)`: the term `2γ ⌊D⌋` distributes over the
-`⌊D⌋₊` summands. -/
+/-- $`R_2\cdot(D) = \sum_{d \le D} (\Lambda \cdot \Lambda - \Lambda \cdot \log + 2\gamma)(d)`: the
+term $`2\gamma \lfloor D\rfloor` distributes over the $`\lfloor D\rfloor_+` summands. -/
 theorem selbergRemainder_eq_sum (D : ℝ) :
     selbergRemainder D =
       ∑ d ∈ Icc 1 ⌊D⌋₊, ((Λ * Λ) d - Λ d * Real.log d + 2 * Real.eulerMascheroniConstant) := by
@@ -120,23 +129,23 @@ theorem selbergRemainder_eq_sum (D : ℝ) :
     nsmul_eq_mul]
   ring
 
-/-- `R₂*(D) = 0` for `D < 1`: the sum is empty and `⌊D⌋₊ = 0`. -/
+/-- $`R_2\cdot(D) = 0` for $`D < 1`: the sum is empty and $`\lfloor D\rfloor_+ = 0`. -/
 theorem selbergRemainder_of_lt_one (hD : D < 1) : selbergRemainder D = 0 := by
   simp [selbergRemainder, Nat.floor_eq_zero.mpr hD]
 
-/-- `R₂*` at a natural number `N` is the sum over `Finset.Icc 1 N`. -/
+/-- $`R_2^*` at a natural number {lean}`N` is the sum over {lean}`Finset.Icc 1 N`. -/
 theorem selbergRemainder_natCast (N : ℕ) :
     selbergRemainder N =
       ∑ d ∈ Icc 1 N, ((Λ * Λ) d - Λ d * Real.log d) + 2 * Real.eulerMascheroniConstant * N := by
   simp [selbergRemainder]
 
-/-- `R₂*` is constant on each `[N, N + 1)`: `R₂*(⌊D⌋₊) = R₂*(D)`. -/
+/-- $`R_2^*` is constant on each $`[N, N + 1)`: $`R_2\cdot(\lfloor D\rfloor_+) = R_2\cdot(D)`. -/
 @[simp]
 theorem selbergRemainder_natFloor (D : ℝ) : selbergRemainder ⌊D⌋₊ = selbergRemainder D := by
   simp [selbergRemainder]
 
-/-- The recurrence of the step function `R₂*`:
-`R₂*(N + 1) = R₂*(N) + (Λ * Λ - Λ · log + 2γ)(N + 1)`. -/
+/-- The recurrence of the step function $`R_2^*`:
+$`R_2\cdot(N + 1) = R_2\cdot(N) + (\Lambda \cdot \Lambda - \Lambda \cdot \log + 2\gamma)(N + 1)`. -/
 theorem selbergRemainder_natCast_add_one (N : ℕ) :
     selbergRemainder (N + 1) =
       selbergRemainder N +
@@ -144,20 +153,23 @@ theorem selbergRemainder_natCast_add_one (N : ℕ) :
   rw [← Nat.cast_add_one, selbergRemainder_eq_sum, selbergRemainder_eq_sum, Nat.floor_natCast,
     Nat.floor_natCast, sum_Icc_succ_top (by omega), Nat.cast_add_one]
 
-/-- `R₂*(1) = 2γ`: both `Λ * Λ` and `Λ · log` vanish at `1`. -/
+/-- $`R_2\cdot(1) = 2\gamma`: both $`\Lambda \cdot \Lambda` and $`\Lambda \cdot \log` vanish at
+$`1`. -/
 @[simp]
 theorem selbergRemainder_one : selbergRemainder 1 = 2 * Real.eulerMascheroniConstant := by
   simp [selbergRemainder]
 
-/-- The summatory function of `Λ * Λ - Λ · log` up to `N` is `R₂*(N) - 2γ N`. -/
+/-- The summatory function of $`\Lambda \cdot \Lambda - \Lambda \cdot \log` up to {lean}`N` is
+$`R_2^*(N) - 2\gamma N`. -/
 private theorem sum_Ioc_vonMangoldt_mul_sub_pmul_log (N : ℕ) :
     ∑ m ∈ Ioc 0 N, (Λ * Λ - ArithmeticFunction.pmul Λ ArithmeticFunction.log) m =
       selbergRemainder N - 2 * Real.eulerMascheroniConstant * N := by
   rw [selbergRemainder_natCast, ← Icc_add_one_left_eq_Ioc, zero_add]
   simp [ArithmeticFunction.log_apply]
 
-/-- For `D ≥ 1`, `∑_{d ≤ D} μ(d) log² d = ∑_{ℓ ≤ D} μ(ℓ) R₂*(D / ℓ) - 2γ`, the summed form of
-Selberg's identity. -/
+/-- For $`D \ge 1`,
+$`\sum_{d \le D} \mu(d) \log^2 d = \sum_{\ell \le D} \mu(\ell) R_2^*(D / \ell) - 2\gamma`, the
+summed form of Selberg's identity. -/
 theorem sum_moebius_mul_log_sq_eq_sum_selbergRemainder (hD : 1 ≤ D) :
     ∑ d ∈ Icc 1 ⌊D⌋₊, (μ d : ℝ) * Real.log d ^ 2 =
       ∑ ℓ ∈ Icc 1 ⌊D⌋₊, (μ ℓ : ℝ) * selbergRemainder (D / ℓ) -
@@ -174,13 +186,12 @@ theorem sum_moebius_mul_log_sq_eq_sum_selbergRemainder (hD : 1 ≤ D) :
   rw [← Nat.floor_div_natCast, sum_Ioc_vonMangoldt_mul_sub_pmul_log, selbergRemainder_natFloor]
   ring
 
-/-- **The hyperbola decomposition** of `∑_{d ≤ D} μ(d) log² d`: for `D ≥ 1` and every natural
-`K`,
-`∑_{d ≤ D} μ(d) log² d = -2γ + ∑_{ℓ ≤ D / (K + 1)} μ(ℓ) R₂*(D / ℓ)
-  + ∑_{k ≤ K} (Λ * Λ - Λ · log + 2γ)(k) M(D / k) - R₂*(K) M(D / (K + 1))`.
-The sum over `ℓ ≤ D / (K + 1)` uses the Selberg remainder only at arguments at least `K + 1`,
-and the boundary term uses its value `R₂*(K)`; the Mertens function only appears at arguments at
-least `D / (K + 1)`. -/
+/-- *The hyperbola decomposition* of $`\sum_{d \le D} \mu(d) \log^2 d`: for $`D \ge 1` and every
+natural {lean}`K`,
+$`\sum_{d \le D} \mu(d) \log^2 d = -2\gamma + \sum_{\ell \le D / (K + 1)} \mu(\ell) R_2^*(D / \ell) + \sum_{k \le K} (\Lambda \ast \Lambda - \Lambda \cdot \log + 2\gamma)(k) M(D / k) - R_2^*(K) M(D / (K + 1))`.
+The sum over $`\mathcal{l} \le D / (K + 1)` uses the Selberg remainder only at arguments at least
+$`K + 1`, and the boundary term uses its value $`R_2\cdot(K)`; the Mertens function only appears at
+arguments at least $`D / (K + 1)`. -/
 theorem sum_moebius_mul_log_sq_eq_sum_selbergRemainder_add_sum_moebiusSum (hD : 1 ≤ D) (K : ℕ) :
     ∑ d ∈ Icc 1 ⌊D⌋₊, (μ d : ℝ) * Real.log d ^ 2 =
       -(2 * Real.eulerMascheroniConstant) +
@@ -211,12 +222,12 @@ theorem sum_moebius_mul_log_sq_eq_sum_selbergRemainder_add_sum_moebiusSum (hD : 
 
 /-! ### The Chebyshev decomposition and Selberg's asymptotic formula -/
 
-/-- **The Chebyshev decomposition of the Selberg remainder** (Ramaré 2013, proof of Lemma 6.2):
-for every `D > 0`, with `R(t) = ψ(t) - t`, `r(t) = ∑_{n ≤ t} Λ(n) / n - log t + γ` and
-`R₄(D) = ∑_{d ≤ √D} Λ(d) R(D / d)`,
-`R₂*(D) = 2 √D (√D r(√D) - R(√D)) - R(√D)² - R(D) log D - 1 - 2γ {D} + 2 R₄(D)
-  + ∫_1^D R(t) dt / t`,
-where `{D} = D - ⌊D⌋` is the fractional part. -/
+/-- *The Chebyshev decomposition of the Selberg remainder* (Ramaré 2013, proof of Lemma 6.2): for
+every $`D > 0`, with $`R(t) = \psi(t) - t`,
+$`r(t) = \sum_{n \le t} \Lambda(n) / n - \log t + \gamma` and
+$`R_4(D) = \sum_{d \le \sqrt{D}} \Lambda(d) R(D / d)`,
+$`R_2^*(D) = 2 \sqrt{D} (\sqrt{D} r(\sqrt{D}) - R(\sqrt{D})) - R(\sqrt{D})^2 - R(D) \log D - 1 - 2\gamma \{D\} + 2 R_4(D) + \int_1^D R(t) \, dt / t`,
+where $`\{D\} = D - \lfloor D \rfloor` is the fractional part. -/
 theorem selbergRemainder_eq_chebyshev (hD : 0 < D) :
     selbergRemainder D =
       2 * √D * (√D * (∑ n ∈ Ioc 0 ⌊√D⌋₊, Λ n / n - Real.log √D + Real.eulerMascheroniConstant) -
@@ -250,13 +261,12 @@ theorem selbergRemainder_eq_chebyshev (hD : 0 < D) :
   linear_combination (-(2 * (∑ n ∈ Ioc 0 ⌊√D⌋₊, Λ n / n - Real.log D / 2 +
     Real.eulerMascheroniConstant) + 1)) * hsq
 
-/-- **The Chebyshev bound for the Selberg remainder**, in the form of Ramaré and Zuniga Alterman
-(2025, Lemma 6.1): for every real `D`, with `R`, `r` and `R₄` as in
-`TauCeti.selbergRemainder_eq_chebyshev`,
-`|R₂*(D)| ≤ 1 + 2γ + 2 √D |√D r(√D) - R(√D)| + R(√D)² + |R(D)| log D + |∫_1^D R(t) dt / t|
-  + 2 |R₄(D)|`.
-For `D < 1` the left side is `0`; the right side is nonnegative there, since `|R(D)| log D` is
-`|D| log D ≥ -1`. -/
+/-- *The Chebyshev bound for the Selberg remainder*, in the form of Ramaré and Zuniga Alterman
+(2025, Lemma 6.1): for every real {lean}`D`, with $`R`, $`r` and $`R_4` as in
+{name}`TauCeti.selbergRemainder_eq_chebyshev`,
+$`|R_2^*(D)| \le 1 + 2\gamma + 2 \sqrt{D} |\sqrt{D} r(\sqrt{D}) - R(\sqrt{D})| + R(\sqrt{D})^2 + |R(D)| \log D + \left|\int_1^D R(t) \, dt / t\right| + 2 |R_4(D)|`.
+For $`D < 1` the left side is $`0`; the right side is nonnegative there, since $`|R(D)| \log D` is
+$`|D| \log D \ge -1`. -/
 theorem abs_selbergRemainder_le_chebyshev_sub (D : ℝ) :
     |selbergRemainder D| ≤
       1 + 2 * Real.eulerMascheroniConstant +
@@ -297,12 +307,11 @@ theorem abs_selbergRemainder_le_chebyshev_sub (D : ℝ) :
     refine abs_le.2 ⟨?_, ?_⟩ <;>
       linarith [neg_abs_le W, le_abs_self W, neg_abs_le I, le_abs_self I, sq_nonneg (ψ √D - √D)]
 
-/-- **Ramaré's Chebyshev bound for the Selberg remainder** (Ramaré 2013, Lemma 6.2): for every
-`D ≥ 0`, with `R`, `r` and `R₄` as in `TauCeti.selbergRemainder_eq_chebyshev`,
-`|R₂*(D)| ≤ 2D |r(√D)| + 2 √D |R(√D)| + R(√D)² + |R(D)| log D + 1 + 2γ + 2 |R₄(D)|
-  + |∫_1^D R(t) dt / t|`.
-It follows from `TauCeti.abs_selbergRemainder_le_chebyshev_sub` by the triangle inequality, and
-separates the bounds needed for `r` and for `R`. -/
+/-- *Ramaré's Chebyshev bound for the Selberg remainder* (Ramaré 2013, Lemma 6.2): for every
+$`D \ge 0`, with $`R`, $`r` and $`R_4` as in {name}`TauCeti.selbergRemainder_eq_chebyshev`,
+$`|R_2^*(D)| \le 2D |r(\sqrt{D})| + 2 \sqrt{D} |R(\sqrt{D})| + R(\sqrt{D})^2 + |R(D)| \log D + 1 + 2\gamma + 2 |R_4(D)| + \left|\int_1^D R(t) \, dt / t\right|`.
+It follows from {name}`TauCeti.abs_selbergRemainder_le_chebyshev_sub` by the triangle inequality,
+and separates the bounds needed for $`r` and for $`R`. -/
 theorem abs_selbergRemainder_le_chebyshev (hD : 0 ≤ D) :
     |selbergRemainder D| ≤
       2 * D * |∑ n ∈ Ioc 0 ⌊√D⌋₊, Λ n / n - Real.log √D + Real.eulerMascheroniConstant| +
@@ -320,8 +329,9 @@ theorem abs_selbergRemainder_le_chebyshev (hD : 0 ≤ D) :
   rw [h3] at h2
   linarith
 
-/-- If `|ψ(x) - x| ≤ C x / log² x` for `x ≥ 3`, then for `D ≥ 9` the sum
-`∑_{d ≤ √D} Λ(d) (ψ(D / d) - D / d)` is at most `4 C D / log D` in absolute value. -/
+/-- If $`|\psi(x) - x| \le C x / \log^2 x` for $`x \ge 3`, then for $`D \ge 9` the sum
+$`\sum_{d \le \sqrt{D}} \Lambda(d) (\psi(D / d) - D / d)` is at most {lean}`4 * C * D / Real.log D`
+in absolute value. -/
 private theorem abs_sum_vonMangoldt_mul_psi_sub_le {C : ℝ}
     (hC : ∀ x : ℝ, 3 ≤ x → |ψ x - x| ≤ C * x / Real.log x ^ 2) (hD : 9 ≤ D) :
     |∑ d ∈ Ioc 0 ⌊√D⌋₊, Λ d * (ψ (D / d) - D / d)| ≤ 4 * C * D / Real.log D := by
@@ -367,8 +377,8 @@ private theorem abs_sum_vonMangoldt_mul_psi_sub_le {C : ℝ}
         rw [hlogs]
         field_simp
 
-/-- If `|ψ(x) - x| ≤ C x / log² x` for `x ≥ 3`, then for `D ≥ 9` the Chebyshev decomposition
-bounds `|R₂*(D)| / D` by a sum of terms that each tend to `0`. -/
+/-- If $`|\psi(x) - x| \le C x / \log^2 x` for $`x \ge 3`, then for $`D \ge 9` the Chebyshev
+decomposition bounds $`|R_2\cdot(D)| / D` by a sum of terms that each tend to $`0`. -/
 private theorem abs_selbergRemainder_div_le {C : ℝ}
     (hR : ∀ x : ℝ, 3 ≤ x → |ψ x - x| ≤ C * x / Real.log x ^ 2) (hD : 9 ≤ D) :
     |selbergRemainder D| / D ≤
@@ -405,8 +415,9 @@ private theorem abs_selbergRemainder_div_le {C : ℝ}
   linarith
 
 open Filter Topology in
-/-- **Selberg's asymptotic formula** in the form `R₂*(D) = o(D)`, that is
-`∑_{d ≤ D} (Λ * Λ)(d) - ∑_{d ≤ D} Λ(d) log d = -2γ D + o(D)`. -/
+/-- *Selberg's asymptotic formula* in the form $`R_2\cdot(D) = o(D)`, that is
+$`\sum_{d \le D} (\Lambda \ast \Lambda)(d) - \sum_{d \le D} \Lambda(d) \log d = -2\gamma D + o(D)`.
+-/
 theorem selbergRemainder_isLittleO : selbergRemainder =o[atTop] fun D ↦ D := by
   -- The prime number theorem with the error `O(x / log² x)`.
   obtain ⟨C, -, hC⟩ := Chebyshev.exists_abs_psiAP_sub_div_totient_le_div_log_pow 1 2

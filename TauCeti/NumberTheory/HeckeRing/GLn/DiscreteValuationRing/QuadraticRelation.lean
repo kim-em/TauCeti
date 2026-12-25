@@ -18,63 +18,74 @@ import TauCeti.NumberTheory.HeckeRing.Degree
 import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Parahoric
 import TauCeti.NumberTheory.HeckeRing.Multiplicity.Equiv
 import TauCeti.NumberTheory.HeckeRing.Multiplicity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic relation in the local Hecke ring of `GL_n`
+# The quadratic relation in the local Hecke ring of $`\operatorname{GL}_n`
 
-Let `R` be a discrete valuation ring with fraction field `K`, residue field `k` with `q` elements
-and uniformizer `ϖ` with image `π` in `K`, and let `K₀ = GL_n(R)` with `n ≥ 2`. Write
-`η_j = diag(π^{(j)}, 1^{(n - j)})` (`HeckeRing.GLn.minusculeDiag π n j`) and
-`T^{(j)} = [K₀ η_j K₀]` (`HeckeRing.GLn.minusculeCoset R π n j`) in the local Hecke ring of
-`(GL_n(K), K₀)`. This file proves the **quadratic relation**
+Let $`R` be a discrete valuation ring with fraction field $`K`, residue field $`k` with $`q`
+elements and uniformizer $`\varpi` with image $`\pi` in $`K`, and let
+$`K_0 = \operatorname{GL}_n(R)` with $`n \ge 2`. Write
+$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` (`HeckeRing.GLn.minusculeDiag π n j`) and
+$`T^{(j)} = [K_0 \eta_j K_0]` (`HeckeRing.GLn.minusculeCoset R π n j`) in the local Hecke ring of
+$`(\operatorname{GL}_n(K), K_0)`. This file proves the *quadratic relation*
 
-`(T^{(1)})² = [K₀ diag(π², 1, …, 1) K₀] + (q + 1) T^{(2)}`
+$`(T^{(1)})^2 = [K_0 \operatorname{diag}(\pi^2, 1, \ldots, 1) K_0] + (q + 1) T^{(2)}`
 
 over every coefficient semiring
-(`HeckeRing.GLn.single_minusculeCoset_one_mul_single_minusculeCoset_one`). For `n = 2` it is the
-relation `T² = T_{π²} + (q + 1) S` between the Hecke operators at a place of a modular or
-quaternionic tower; for general `n` it is the relation between the split-place operators
-`T_w^{(1)}`, `T_w^{(2)}` of a definite unitary group.
+({forward}`HeckeRing.GLn.single_minusculeCoset_one_mul_single_minusculeCoset_one`). For $`n = 2` it
+is the relation $`T^2 = T_{\pi^2} + (q + 1) S` between the Hecke operators at a place of a modular
+or quaternionic tower; for general $`n` it is the relation between the split-place operators
+$`T_w^{(1)}`, $`T_w^{(2)}` of a definite unitary group.
 
-The coefficients are Shimura's multiplicities. Writing `K₀ η₁ K₀ = ⊔ σ η₁ K₀`, the coefficient of
-a double coset `K₀ d K₀` counts the `σ` with `(σ η₁)⁻¹ d ∈ K₀ η₁ K₀`
-(`DoubleCoset.multiplicity_eq_card_filter`). Membership in `K₀ η_j K₀` is read off integrality:
-`g` lies there exactly when `g` and `π g⁻¹` are integral and `det g` is `π ^ j` times a unit
-(`HeckeRing.GLn.mem_doubleCoset_minusculeDiag_iff_forall_mem_range`).
+The coefficients are Shimura's multiplicities. Writing $`K_0 \eta_1 K_0 = \sqcup \sigma \eta_1 K_0`,
+the coefficient of a double coset $`K_0 d K_0` counts the $`\sigma` with
+$`(\sigma \eta_1)^{-1} d \in K_0 \eta_1 K_0` ({name}`DoubleCoset.multiplicity_eq_card_filter`).
+Membership in $`K_0 \eta_j K_0` is read off integrality: $`g` lies there exactly when $`g` and
+$`\pi g^{-1}` are integral and $`\det g` is $`\pi^j` times a unit
+({name}`HeckeRing.GLn.mem_doubleCoset_minusculeDiag_iff_forall_mem_range`).
 
-* **Support.** A product `η₁ γ η₁` with `γ ∈ K₀` lies in `K₀ η₂ K₀` when the corner entry of
-  `γ⁻¹` lies in the maximal ideal, and otherwise in `K₀ η₁² K₀`, where `η₁² = diag(π², 1, …, 1)`:
-  then `γ = α β` with `η₁ α η₁⁻¹` and `η₁⁻¹ β η₁` integral.
-* **The coefficient of `[K₀ η₁² K₀]` is one** (`HeckeRing.GLn.multiplicity_minusculeDiag_one_sq`):
-  only the trivial coset `σ ∈ η₁ K₀ η₁⁻¹` contributes.
-* **The coefficient of `T^{(2)}` is `q + 1`** (`HeckeRing.GLn.multiplicity_minusculeDiag_one_two`):
-  the cosets `σ η₁ K₀` correspond to the hyperplanes `(σ mod ϖ) S₁` of `kⁿ`, where `S₁` is the
-  hyperplane of vectors with vanishing first coordinate, and `σ` contributes exactly when
-  `(σ mod ϖ) S₁` contains the subspace `S₂` of vectors with vanishing first two coordinates.
-  These hyperplanes are the lines of the plane `kⁿ ⧸ S₂`, and there are `q + 1` of them
-  (`TauCeti.card_submodule_le_finrank_eq_gaussianBinomial`).
+* *Support.* A product $`\eta_1 \gamma \eta_1` with $`\gamma \in K_0` lies in $`K_0 \eta_2 K_0` when
+  the corner entry of $`\gamma^{-1}` lies in the maximal ideal, and otherwise in
+  $`K_0 \eta_1^2 K_0`, where $`\eta_1^2 = \operatorname{diag}(\pi^2, 1, \ldots, 1)`: then
+  $`\gamma = \alpha \beta` with $`\eta_1 \alpha \eta_1^{-1}` and $`\eta_1^{-1} \beta \eta_1`
+  integral.
+* *The coefficient of $`[K_0 \eta_1^2 K_0]` is one*
+  ({forward}`HeckeRing.GLn.multiplicity_minusculeDiag_one_sq`): only the trivial coset
+  $`\sigma \in \eta_1 K_0 \eta_1^{-1}` contributes.
+* *The coefficient of $`T^{(2)}` is $`q + 1`*
+  ({forward}`HeckeRing.GLn.multiplicity_minusculeDiag_one_two`): the cosets $`\sigma \eta_1 K_0`
+  correspond to the hyperplanes $`(\sigma \bmod \varpi) S_1` of $`k^n`, where $`S_1` is the
+  hyperplane of vectors with vanishing first coordinate, and $`\sigma` contributes exactly when
+  $`(\sigma \bmod \varpi) S_1` contains the subspace $`S_2` of vectors with vanishing first two
+  coordinates. These hyperplanes are the lines of the plane $`k^n / S_2`, and there are $`q + 1` of
+  them ({name}`TauCeti.card_submodule_le_finrank_eq_gaussianBinomial`).
 
 Applying the degree homomorphism to the relation and the identity
-`[n 1]_q² = q^(n-1) [n 1]_q + (q + 1) [n 2]_q` (`TauCeti.gaussianBinomial_one_sq`) shows that
-`K₀ diag(π², 1, …, 1) K₀` is the union of `q^(n-1) [n 1]_q` left cosets
-(`HeckeRing.GLn.degree_minusculeCoset_sq`).
+$`[n 1]_q^2 = q^{n-1} [n 1]_q + (q + 1) [n 2]_q` ({name}`TauCeti.gaussianBinomial_one_sq`) shows
+that $`K_0 \operatorname{diag}(\pi^2, 1, \ldots, 1) K_0` is the union of $`q^{n-1} [n 1]_q` left
+cosets ({forward}`HeckeRing.GLn.degree_minusculeCoset_sq`).
 
 ## Main results
 
-* `HeckeRing.GLn.multiplicity_minusculeDiag_one_sq` and
-  `HeckeRing.GLn.multiplicity_minusculeDiag_one_two`: the two nonzero structure constants of
-  `T^{(1)} T^{(1)}`.
-* `HeckeRing.GLn.single_minusculeCoset_one_mul_single_minusculeCoset_one`: the quadratic relation.
-* `HeckeRing.GLn.degree_minusculeCoset_sq`: `K₀ diag(π², 1, …, 1) K₀` is the union of
-  `q^(n-1) [n 1]_q` left cosets.
+* {forward}`HeckeRing.GLn.multiplicity_minusculeDiag_one_sq` and
+  {forward}`HeckeRing.GLn.multiplicity_minusculeDiag_one_two`: the two nonzero structure constants
+  of $`T^{(1)} T^{(1)}`.
+* {forward}`HeckeRing.GLn.single_minusculeCoset_one_mul_single_minusculeCoset_one`: the quadratic
+  relation.
+* {forward}`HeckeRing.GLn.degree_minusculeCoset_sq`:
+  $`K_0 \operatorname{diag}(\pi^2, 1, \ldots, 1) K_0` is the union of $`q^{n-1} [n 1]_q` left
+  cosets.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.1 (the multiplicities and the degree) and Theorem 3.24 (the case
-  `n = 2` over `ℤ`).
-* M. Emerton and T. Gee, *A geometric perspective on the Breuil–Mézard conjecture*, J. Inst.
-  Math. Jussieu 13 (2014), §5.3, for the operators `T_w^{(j)}`.
+  $`n = 2` over $`\mathbb{Z}`).
+* M. Emerton and T. Gee, _A geometric perspective on the Breuil–Mézard conjecture_, J. Inst.
+  Math. Jussieu 13 (2014), §5.3, for the operators $`T_w^{(j)}`.
 -/
 
 public section
@@ -90,13 +101,15 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 section Elements
 
-/-- An index `a : Fin n` with `a < 1` is `0`. -/
+/-- An index {lean}`a : Fin n` with $`a < 1` is $`0`. -/
 private theorem eq_mk_zero_of_val_lt_one {a : Fin n} (ha : (a : ℕ) < 1) : a = ⟨0, a.pos⟩ :=
   Fin.ext (Nat.lt_one_iff.mp ha)
 
 omit [IsDomain R] [IsDiscreteValuationRing R] in
-/-- The determinant of `η γ η'` for `η = diag(π₁^{(i)}, 1^{(n - i)})`,
-`η' = diag(π₂^{(j)}, 1^{(n - j)})` and `γ ∈ GL_n(R)` is `π₁ ^ i det γ π₂ ^ j`. -/
+/-- The determinant of $`\eta \gamma \eta'` for
+$`\eta = \operatorname{diag}(\pi_1^{(i)}, 1^{(n - i)})`,
+$`\eta' = \operatorname{diag}(\pi_2^{(j)}, 1^{(n - j)})` and $`\gamma \in \operatorname{GL}_n(R)` is
+$`\pi_1^i \det \gamma \pi_2^j`. -/
 private theorem det_minusculeDiag_mul_map_mul_minusculeDiag (π₁ π₂ : Kˣ) {i j : ℕ} (hi : i ≤ n)
     (hj : j ≤ n) (s : GL (Fin n) R) :
     ((minusculeDiag π₁ n i * GeneralLinearGroup.map (algebraMap R K) s * minusculeDiag π₂ n j :
@@ -109,12 +122,13 @@ variable (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
 include hϖ hπ
 
 omit [IsDomain R] [IsDiscreteValuationRing R] hϖ in
-/-- `π` is integral: it is the image of `ϖ`. -/
+/-- {lean}`π` is integral: it is the image of {lean}`ϖ`. -/
 private theorem coe_mem_range : (π : K) ∈ (algebraMap R K).range :=
   ⟨ϖ, hπ⟩
 
-/-- **The entries of `η_i⁻¹ γ η_j`.** An entry `x⁻¹ r y` with `x, y ∈ {1, π}` and `r ∈ R` is
-integral, unless `x = π` and `y = 1`, where it is integral when `r` lies in the maximal ideal. -/
+/-- *The entries of $`\eta_i^{-1} \gamma \eta_j`.* An entry $`x^{-1} r y` with
+$`x, y \in \{1, \pi\}` and $`r \in R` is integral, unless $`x = \pi` and $`y = 1`, where it is
+integral when {lean}`r` lies in the maximal ideal. -/
 private theorem inv_mul_algebraMap_mul_mem_range (p q : Prop) [Decidable p] [Decidable q] {r : R}
     (h : p → ¬ q → r ∈ maximalIdeal R) :
     ((if p then π else 1 : Kˣ)⁻¹ : K) * algebraMap R K r * ((if q then π else 1 : Kˣ) : K) ∈
@@ -130,9 +144,10 @@ private theorem inv_mul_algebraMap_mul_mem_range (p q : Prop) [Decidable p] [Dec
   · exact Subring.mul_mem _ (RingHom.mem_range_self _ _) hπR
   · exact RingHom.mem_range_self _ _
 
-/-- **The coefficient of `[K η₁² K]` in `T^{(1)} T^{(1)}`, pointwise.** For `γ ∈ GL_n(R)`,
-`(γ η₁)⁻¹ η₁² ∈ K η₁ K` exactly when `γ` lies in `η₁ K η₁⁻¹`, where `η₁ = diag(π, 1, …, 1)` and
-`η₁² = diag(π², 1, …, 1)`. -/
+/-- *The coefficient of $`[K \eta_1^2 K]` in $`T^{(1)} T^{(1)}`, pointwise.* For
+$`\gamma \in \operatorname{GL}_n(R)`, $`(\gamma \eta_1)^{-1} \eta_1^2 \in K \eta_1 K` exactly when
+$`\gamma` lies in $`\eta_1 K \eta_1^{-1}`, where $`\eta_1 = \operatorname{diag}(\pi, 1, \ldots, 1)`
+and $`\eta_1^2 = \operatorname{diag}(\pi^2, 1, \ldots, 1)`. -/
 private theorem inv_mul_minusculeDiag_sq_mem_doubleCoset_iff (s : GL (Fin n) R) :
     (GeneralLinearGroup.map (algebraMap R K) s * minusculeDiag π n 1)⁻¹ *
           minusculeDiag (π ^ 2) n 1 ∈
@@ -166,9 +181,10 @@ private theorem inv_mul_minusculeDiag_sq_mem_doubleCoset_iff (s : GL (Fin n) R) 
     exact mem_doubleCoset.mpr ⟨(η⁻¹ * σ * η)⁻¹, Subgroup.inv_mem _ h, 1, Subgroup.one_mem _,
       by rw [hξ]; group⟩
 
-/-- **The coefficient of `T^{(2)}` in `T^{(1)} T^{(1)}`, pointwise.** For `n ≥ 2` and
-`γ ∈ GL_n(R)`, `(γ η₁)⁻¹ η₂ ∈ K η₁ K` exactly when the entries of the first row of `γ⁻¹` outside
-the first two columns lie in the maximal ideal. -/
+/-- *The coefficient of $`T^{(2)}` in $`T^{(1)} T^{(1)}`, pointwise.* For $`n \ge 2` and
+$`\gamma \in \operatorname{GL}_n(R)`, $`(\gamma \eta_1)^{-1} \eta_2 \in K \eta_1 K` exactly when the
+entries of the first row of $`\gamma^{-1}` outside the first two columns lie in the maximal ideal.
+-/
 private theorem inv_mul_minusculeDiag_two_mem_doubleCoset_iff (hn : 2 ≤ n) (s : GL (Fin n) R) :
     (GeneralLinearGroup.map (algebraMap R K) s * minusculeDiag π n 1)⁻¹ * minusculeDiag π n 2 ∈
         doubleCoset (minusculeDiag π n 1) (integralGL R K (Fin n)) (integralGL R K (Fin n)) ↔
@@ -205,8 +221,9 @@ private theorem inv_mul_minusculeDiag_two_mem_doubleCoset_iff (hn : 2 ≤ n) (s 
         Units.val_inv_eq_inv_val]
       field_simp
 
-/-- If the corner entry of `γ⁻¹` lies in the maximal ideal, then `η₁ γ η₁ ∈ K η₂ K`: both
-`η₁ γ η₁` and `π (η₁ γ η₁)⁻¹ = π η₁⁻¹ γ⁻¹ η₁⁻¹` are integral. -/
+/-- If the corner entry of $`\gamma^{-1}` lies in the maximal ideal, then
+$`\eta_1 \gamma \eta_1 \in K \eta_2 K`: both $`\eta_1 \gamma \eta_1` and
+$`\pi (\eta_1 \gamma \eta_1)^{-1} = \pi \eta_1^{-1} \gamma^{-1} \eta_1^{-1}` are integral. -/
 private theorem minusculeDiag_mul_map_mul_minusculeDiag_mem_two (hn : 2 ≤ n) (s : GL (Fin n) R)
     (h0 : ((s⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R) ⟨0, by omega⟩ ⟨0, by omega⟩ ∈
       maximalIdeal R) :
@@ -241,8 +258,9 @@ private theorem minusculeDiag_mul_map_mul_minusculeDiag_mem_two (hn : 2 ≤ n) (
   · rw [det_minusculeDiag_mul_map_mul_minusculeDiag _ _ (by omega) (by omega)]
     ring
 
-/-- If the first column of `α ∈ GL_n(R)` vanishes off the diagonal, then `η₁ α η₁⁻¹ ∈ GL_n(R)`:
-conjugation divides the entries `α_{a0}`, `a ≠ 0`, by `π`. -/
+/-- If the first column of $`\alpha \in \operatorname{GL}_n(R)` vanishes off the diagonal, then
+$`\eta_1 \alpha \eta_1^{-1} \in \operatorname{GL}_n(R)`: conjugation divides the entries
+$`\alpha_{a_0}`, $`a \ne 0`, by {lean}`π`. -/
 private theorem minusculeDiag_mul_map_mul_inv_mem_integralGL (hn : 1 ≤ n) (α : GL (Fin n) R)
     (hα : ∀ a : Fin n, a ≠ ⟨0, by omega⟩ →
       (α : Matrix (Fin n) (Fin n) R) a ⟨0, by omega⟩ = 0) :
@@ -256,9 +274,11 @@ private theorem minusculeDiag_mul_map_mul_inv_mem_integralGL (hn : 1 ≤ n) (α 
     hα b fun h ↦ by rw [h] at hb; exact absurd hb (by simp)]
   exact Ideal.zero_mem _
 
-/-- If the corner entry of `γ⁻¹` is a unit, then `η₁ γ η₁ ∈ K η₁² K`: writing `γ = α β` with the
-first column of `α` and the first row of `β` vanishing off the diagonal,
-`η₁ γ η₁ = (η₁ α η₁⁻¹) η₁² (η₁⁻¹ β η₁)` with both outer factors in `GL_n(R)`. -/
+/-- If the corner entry of $`\gamma^{-1}` is a unit, then $`\eta_1 \gamma \eta_1 \in K \eta_1^2 K`:
+writing $`\gamma = \alpha \beta` with the first column of $`\alpha` and the first row of $`\beta`
+vanishing off the diagonal,
+$`\eta_1 \gamma \eta_1 = (\eta_1 \alpha \eta_1^{-1}) \eta_1^2 (\eta_1^{-1} \beta \eta_1)` with both
+outer factors in $`\operatorname{GL}_n(R)`. -/
 private theorem minusculeDiag_mul_map_mul_minusculeDiag_mem_sq (hn : 1 ≤ n) (s : GL (Fin n) R)
     (h0 : IsUnit (((s⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R) ⟨0, by omega⟩ ⟨0, by omega⟩)) :
     minusculeDiag π n 1 * GeneralLinearGroup.map (algebraMap R K) s * minusculeDiag π n 1 ∈
@@ -274,9 +294,10 @@ private theorem minusculeDiag_mul_map_mul_minusculeDiag_mem_sq (hn : 1 ≤ n) (s
   rw [pow_two, minusculeDiag_mul, map_mul]
   group
 
-/-- **The support of `T^{(1)} T^{(1)}`, pointwise.** For `n ≥ 2` and `γ ∈ GL_n(R)`, the element
-`η₁ γ η₁` lies in `K η₁² K` or in `K η₂ K`: in the second double coset when the corner entry of
-`γ⁻¹` lies in the maximal ideal, and in the first otherwise. -/
+/-- *The support of $`T^{(1)} T^{(1)}`, pointwise.* For $`n \ge 2` and
+$`\gamma \in \operatorname{GL}_n(R)`, the element $`\eta_1 \gamma \eta_1` lies in $`K \eta_1^2 K` or
+in $`K \eta_2 K`: in the second double coset when the corner entry of $`\gamma^{-1}` lies in the
+maximal ideal, and in the first otherwise. -/
 private theorem minusculeDiag_mul_map_mul_minusculeDiag_mem_or_mem (hn : 2 ≤ n)
     (s : GL (Fin n) R) :
     minusculeDiag π n 1 * GeneralLinearGroup.map (algebraMap R K) s * minusculeDiag π n 1 ∈
@@ -297,9 +318,9 @@ section Count
 variable (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
 include hϖ hπ
 
-/-- **`[K η₁² K]` occurs once in `T^{(1)} T^{(1)}`.** Shimura's multiplicity
-`m(η₁, η₁; η₁²)` is one: the only left coset `σ η₁ K ⊆ K η₁ K` with
-`(σ η₁)⁻¹ η₁² ∈ K η₁ K` is `η₁ K` itself. -/
+/-- *$`[K \eta_1^2 K]` occurs once in $`T^{(1)} T^{(1)}`.* Shimura's multiplicity
+$`m(\eta_1, \eta_1; \eta_1^2)` is one: the only left coset $`\sigma \eta_1 K \subseteq K \eta_1 K`
+with $`(\sigma \eta_1)^{-1} \eta_1^2 \in K \eta_1 K` is $`\eta_1 K` itself. -/
 theorem multiplicity_minusculeDiag_one_sq :
     multiplicity (integralGL R K (Fin n)) (integralGL R K (Fin n)) (integralGL R K (Fin n))
       (minusculeDiag π n 1) (minusculeDiag π n 1) (minusculeDiag (π ^ 2) n 1) = 1 := by
@@ -322,11 +343,12 @@ theorem multiplicity_minusculeDiag_one_sq :
   exact (hP i.val).mp ((hcond _).mp i.property)
 
 
-/-- **`T^{(2)}` occurs `q + 1` times in `T^{(1)} T^{(1)}`.** For `n ≥ 2` and a residue field with
-`q` elements, Shimura's multiplicity `m(η₁, η₁; η₂)` is `q + 1`. A left coset `σ η₁ K ⊆ K η₁ K`
-corresponds to the hyperplane `(σ mod ϖ) S₁` of `kⁿ`, where `S₁` is the hyperplane of vectors with
-vanishing first coordinate, and `(σ η₁)⁻¹ η₂ ∈ K η₁ K` exactly when that hyperplane contains the
-codimension-two subspace `S₂` of vectors with vanishing first two coordinates. There are `q + 1`
+/-- *$`T^{(2)}` occurs $`q + 1` times in $`T^{(1)} T^{(1)}`.* For $`n \ge 2` and a residue field
+with $`q` elements, Shimura's multiplicity $`m(\eta_1, \eta_1; \eta_2)` is $`q + 1`. A left coset
+$`\sigma \eta_1 K \subseteq K \eta_1 K` corresponds to the hyperplane $`(\sigma \bmod \varpi) S_1`
+of $`k^n`, where $`S_1` is the hyperplane of vectors with vanishing first coordinate, and
+$`(\sigma \eta_1)^{-1} \eta_2 \in K \eta_1 K` exactly when that hyperplane contains the
+codimension-two subspace $`S_2` of vectors with vanishing first two coordinates. There are $`q + 1`
 such hyperplanes. -/
 theorem multiplicity_minusculeDiag_one_two [Finite (ResidueField R)] (hn : 2 ≤ n) :
     multiplicity (integralGL R K (Fin n)) (integralGL R K (Fin n)) (integralGL R K (Fin n))
@@ -385,8 +407,9 @@ section HeckeRing
 
 open HeckeCosetModule
 
-/-- For `n ≥ 2` the double cosets of `η₁² = diag(π², 1, …, 1)` and `η₂ = diag(π, π, 1, …, 1)`
-differ: the first entry of `π η₁⁻²` is `π⁻¹`, which is not integral. -/
+/-- For $`n \ge 2` the double cosets of $`\eta_1^2 = \operatorname{diag}(\pi^2, 1, \ldots, 1)` and
+$`\eta_2 = \operatorname{diag}(\pi, \pi, 1, \ldots, 1)` differ: the first entry of
+$`\pi \eta_1^{-2}` is $`\pi^{-1}`, which is not integral. -/
 private theorem minusculeCoset_sq_ne (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (hn : 2 ≤ n) : minusculeCoset R (π ^ 2) n 1 ≠ minusculeCoset R π n 2 := by
   intro h
@@ -407,14 +430,15 @@ private theorem minusculeCoset_sq_ne (hϖ : Irreducible ϖ) (hπ : algebraMap R 
 
 variable [IsFractionRing R K] [Finite (ResidueField R)] (S : Type*) [Semiring S]
 
-/-- **The quadratic relation of the split-place Hecke operators.** In the local Hecke ring of
-`(GL_n(K), GL_n(R))` over any coefficient semiring, with `n ≥ 2`, uniformizer `ϖ` with image `π`
-in `K`, and residue field with `q` elements, the operator `T^{(1)} = [K diag(π, 1, …, 1) K]`
-satisfies
+/-- *The quadratic relation of the split-place Hecke operators.* In the local Hecke ring of
+$`(\operatorname{GL}_n(K), \operatorname{GL}_n(R))` over any coefficient semiring, with $`n \ge 2`,
+uniformizer {lean}`ϖ` with image {lean}`π` in {lean}`K`, and residue field with $`q` elements, the
+operator $`T^{(1)} = [K \operatorname{diag}(\pi, 1, \ldots, 1) K]` satisfies
 
-`(T^{(1)})² = [K diag(π², 1, …, 1) K] + (q + 1) T^{(2)}`,
+$`(T^{(1)})^2 = [K \operatorname{diag}(\pi^2, 1, \ldots, 1) K] + (q + 1) T^{(2)}`,
 
-where `T^{(2)} = [K diag(π, π, 1, …, 1) K]`. For `n = 2` this is `T² = T_{π²} + (q + 1) S`. -/
+where $`T^{(2)} = [K \operatorname{diag}(\pi, \pi, 1, \ldots, 1) K]`. For $`n = 2` this is
+$`T^2 = T_{\pi^2} + (q + 1) S`. -/
 theorem single_minusculeCoset_one_mul_single_minusculeCoset_one (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (hn : 2 ≤ n) :
     single S (minusculeCoset R π n 1) 1 * single S (minusculeCoset R π n 1) 1 =
@@ -469,9 +493,10 @@ theorem single_minusculeCoset_one_mul_single_minusculeCoset_one (hϖ : Irreducib
   rcases minusculeDiag_mul_map_mul_minusculeDiag_mem_or_mem hϖ hπ hn s with h | h
   exacts [h1 (key h), h2 (key h)]
 
-/-- **The number of left cosets in `K diag(π², 1, …, 1) K`.** For `n ≥ 2` and a residue field with
-`q` elements, the double coset of `diag(π², 1, …, 1)` under `K = GL_n(R)` is the union of
-`q^(n - 1) [n 1]_q` left cosets. For `n = 2` and `q = 3` this is `12`. -/
+/-- *The number of left cosets in $`K \operatorname{diag}(\pi^2, 1, \ldots, 1) K`.* For $`n \ge 2`
+and a residue field with $`q` elements, the double coset of
+$`\operatorname{diag}(\pi^2, 1, \ldots, 1)` under $`K = \operatorname{GL}_n(R)` is the union of
+$`q^{n - 1} [n 1]_q` left cosets. For $`n = 2` and $`q = 3` this is $`12`. -/
 theorem degree_minusculeCoset_sq (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (hn : 2 ≤ n) :
     (minusculeCoset R (π ^ 2) n 1).degree =
       Nat.card (ResidueField R) ^ (n - 1) * gaussianBinomial (Nat.card (ResidueField R)) n 1 := by

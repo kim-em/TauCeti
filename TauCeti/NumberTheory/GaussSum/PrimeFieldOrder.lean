@@ -18,31 +18,37 @@ import TauCeti.NumberTheory.MulChar.Cyclic
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
 import TauCeti.RingTheory.RootsOfUnity.PrimeOrder
 
+set_option doc.verso true
+
 /-!
 # The order character of prime-field Gauss sums
 
-Over a prime field the digit sum in Stickelberger's formula is just the exponent of the
-inverse Teichmüller character. After normalizing the additive valuation by `ord(p) = 1`,
-these orders lie in `[0, 1)` and are additive modulo the integers. This gives one injective
-order character on the whole group of multiplicative characters; a cyclic family can use its
-restriction without any choice of generator for the family. A cyclotomic field of level `p k`
-with `p - 1 ∣ k` and `p ∤ k` supplies the Teichmüller lift and the uniformizer. The normalized
+Over a prime field the digit sum in Stickelberger's formula is just the exponent of the inverse
+Teichmüller character. After normalizing the additive valuation by $`\operatorname{ord}(p) = 1`,
+these orders lie in $`[0, 1)` and are additive modulo the integers. This gives one injective order
+character on the whole group of multiplicative characters; a cyclic family can use its restriction
+without any choice of generator for the family. A cyclotomic field of level $`p k` with
+$`p - 1 \mid k` and $`p \nmid k` supplies the Teichmüller lift and the uniformizer. The normalized
 orders are unchanged when the coefficients are extended to a more ramified prime.
 
-This is the prime-field order calculation in Washington, *Introduction to Cyclotomic Fields*,
-§6.2, and the order map of `New.OddPart.stickelberger` in `Lib/Cyclotomic/Stickelberger.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+This is the prime-field order calculation in Washington, _Introduction to Cyclotomic Fields_, §6.2,
+and the order map of the source's odd-part Stickelberger theorem in
+[Lib/Cyclotomic/Stickelberger.lean][Stickelberger] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[Stickelberger]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Stickelberger.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The order of a prime-field Gauss sum, normalized by the order of `p`, is the representative
-in `[0, 1)` of an injective homomorphism from multiplicative characters to `ℚ/ℤ`.
-Here `ω` lifts the prime field through reduction at `v`, and `ψ(1) - 1` is a uniformizer at `v`.
-In particular none of the Gauss sums is zero at this prime, and the normalizing denominator is
-nonzero. -/
+/-- The order of a prime-field Gauss sum, normalized by the order of {lean}`p`, is the
+representative in $`[0, 1)` of an injective homomorphism from multiplicative characters to
+$`\mathbb{Q}/\mathbb{Z}`. Here {lean}`ω` lifts the prime field through reduction at {lean}`v`, and
+$`\psi(1) - 1` is a uniformizer at {lean}`v`. In particular none of the Gauss sums is zero at this
+prime, and the normalizing denominator is nonzero. -/
 theorem exists_addCircle_hom_intValuation_gaussSum {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
     [IsDedekindDomain R] (v : HeightOneSpectrum R) {f : ZMod p →+* R ⧸ v.asIdeal}
     {ω : MulChar (ZMod p) R} (hω : ∀ x, Ideal.Quotient.mk v.asIdeal (ω x) = f x)
@@ -87,10 +93,10 @@ theorem exists_addCircle_hom_intValuation_gaussSum {p : ℕ} [Fact p.Prime] {R :
   rw [hSpow, hcard, AddCircle.equivIco_coe_eq hI, hv, hvp]
   simp
 
-/-- The prime-field Gauss-sum order character also works at a prime lying over `v`. The additive
-character is extended along the coefficient map. Every multiplicative character upstairs
-descends uniquely, and the normalization by the order of `p` cancels the ramification index. No
-uniformizer condition at the upper prime is required. -/
+/-- The prime-field Gauss-sum order character also works at a prime lying over {lean}`v`. The
+additive character is extended along the coefficient map. Every multiplicative character upstairs
+descends uniquely, and the normalization by the order of {lean}`p` cancels the ramification index.
+No uniformizer condition at the upper prime is required. -/
 theorem exists_addCircle_hom_intValuation_gaussSum_of_liesOver {p : ℕ} [Fact p.Prime]
     {R B : Type*} [CommRing R] [IsDedekindDomain R] [CommRing B] [IsDedekindDomain B]
     [Algebra R B] [Module.IsTorsionFree R B] (v : HeightOneSpectrum R) (w : HeightOneSpectrum B)
@@ -140,10 +146,10 @@ theorem exists_addCircle_hom_intValuation_gaussSum_of_liesOver {p : ℕ} [Fact p
     (r : ℚ) ≠ 0)]
 
 open NumberField in
-/-- At every prime above `p` in a `p k`-th cyclotomic field with `p - 1 ∣ k` and `p ∤ k`, the
-normalized Gauss-sum order is an injective character with values in `ℚ/ℤ`. The cyclotomic
-hypothesis supplies the Teichmüller lift and the uniformizer for any nontrivial additive
-character. -/
+/-- At every prime above {lean}`p` in a $`p k`-th cyclotomic field with $`p - 1 \mid k` and
+$`p \nmid k`, the normalized Gauss-sum order is an injective character with values in
+$`\mathbb{Q}/\mathbb{Z}`. The cyclotomic hypothesis supplies the Teichmüller lift and the
+uniformizer for any nontrivial additive character. -/
 theorem exists_addCircle_hom_intValuation_gaussSum_of_isCyclotomicExtension
     {p k : ℕ} [Fact p.Prime] {K : Type*} [Field K] [NumberField K]
     [IsCyclotomicExtension {p * k} ℚ K] (hk : p - 1 ∣ k) (hpk : ¬ p ∣ k)

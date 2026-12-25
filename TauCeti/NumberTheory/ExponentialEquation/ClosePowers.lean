@@ -13,6 +13,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Relatively close positive powers
 
@@ -21,13 +23,13 @@ No multiplicative independence is needed: the powers are allowed to coincide. Th
 the approximation step in arguments about sequences automatic in two bases from the
 independence hypothesis that makes the resulting local period nonzero.
 
-The proof uses rational numbers only. Normalize powers of a base into the interval `[1, b)`
-by dividing by powers of `b`, and put two normalized values in the same small bin. First
-replace the first base by a power at least `b`, so that both exponent differences are positive.
+The proof uses rational numbers only. Normalize powers of a base into the interval $`[1, b)`
+by dividing by powers of $`b`, and put two normalized values in the same small bin. First
+replace the first base by a power at least $`b`, so that both exponent differences are positive.
 
 ## References
 
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem* (2018), Lemma 6.
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_ (2018), Lemma 6.
 -/
 
 namespace TauCeti

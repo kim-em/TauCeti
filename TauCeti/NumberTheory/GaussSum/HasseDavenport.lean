@@ -11,58 +11,69 @@ public import TauCeti.NumberTheory.MulChar.LiftNorm
 import Mathlib.RingTheory.Trace.Basic
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Finrank
 import TauCeti.RingTheory.Norm.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse–Davenport lifting relation for Gauss sums
 
-For a finite extension `E / F` of finite fields of degree `n = [E : F]`, a multiplicative
-character `χ` of `F` and an additive character `ψ` of `F` with values in an integral domain `R`,
-the Hasse–Davenport lifting relation states that
+For a finite extension $`E / F` of finite fields of degree $`n = [E : F]`, a multiplicative
+character $`\chi` of $`F` and an additive character $`\psi` of $`F` with values in an integral
+domain $`R`, the Hasse–Davenport lifting relation states that
 
-`-g(χ ∘ N_{E/F}, ψ ∘ Tr_{E/F}) = (-g(χ, ψ)) ^ n`,
+$`-g(\chi \circ N_{E/F}, \psi \circ \operatorname{Tr}_{E/F}) = (-g(\chi, \psi))^n`,
 
-provided `χ` and `ψ` are not both trivial (`TauCeti.hasseDavenport_lift`). Over `ℂ` with the
-canonical additive character `ψ_F` (`TauCeti.FiniteField.stdAddChar`), which is always nontrivial
-and lifts to `ψ_E`, this reads `-(χ.liftNorm E).gauss = (-χ.gauss) ^ [E : F]` for every
-multiplicative character `χ`, including the trivial one (`MulChar.gauss_liftNorm`).
+provided $`\chi` and $`\psi` are not both trivial ({forward}`TauCeti.hasseDavenport_lift`). Over
+$`\mathbb{C}` with the canonical additive character $`\psi_F`
+({name}`TauCeti.FiniteField.stdAddChar`), which is always nontrivial and lifts to $`\psi_E`, this
+reads
+$`-\operatorname{gauss}(\operatorname{liftNorm}_E(\chi)) = (-\operatorname{gauss}(\chi))^{[E : F]}`
+for every multiplicative character $`\chi`, including the trivial one
+({forward}`MulChar.gauss_liftNorm`).
 
-The monic-polynomial weight `g ↦ χ((-1) ^ deg g · g(0)) · ψ(-nextCoeff g)`
-(`MulChar.hasseDavenportWeight`) is multiplicative on monic polynomials
-(`MulChar.isMonicMultiplicative_hasseDavenportWeight`), and when `χ ≠ 1 ∨ ψ ≠ 1` over an integral
-domain its `L`-series reduces to the linear polynomial `1 + g(χ, ψ) T`
-(`TauCeti.lSeries_hasseDavenportWeight_eq`) while its extension sum equals
-`g(χ.liftNorm E, ψ.liftTrace E)` (`TauCeti.extensionSum_hasseDavenportWeight`). These lifting
-relations reduce Gauss sums over finite-field extensions to base fields—for instance determining
-quadratic Gauss sums over arbitrary finite fields from prime fields—and underpin the Hasse–Davenport
-lifting relation for Jacobi sums.
+The monic-polynomial weight
+$`g \mapsto \chi((-1)^{\deg g} \cdot g(0)) \cdot \psi(-\operatorname{nextCoeff}(g))`
+({forward}`MulChar.hasseDavenportWeight`) is multiplicative on monic polynomials
+({forward}`MulChar.isMonicMultiplicative_hasseDavenportWeight`), and when
+$`\chi \ne 1 \lor \psi \ne 1` over an integral domain its $`L`-series reduces to the linear
+polynomial $`1 + g(\chi, \psi) T` ({forward}`TauCeti.lSeries_hasseDavenportWeight_eq`) while its
+extension sum equals $`g(\operatorname{liftNorm}_E(\chi), \operatorname{liftTrace}_E(\psi))`
+({forward}`TauCeti.extensionSum_hasseDavenportWeight`). These lifting relations reduce Gauss sums
+over finite-field extensions to base fields—for instance determining quadratic Gauss sums over
+arbitrary finite fields from prime fields—and underpin the Hasse–Davenport lifting relation for
+Jacobi sums.
 
 ## Main definitions
 
-* `MulChar.hasseDavenportWeight`: the weight `g ↦ χ((-1) ^ deg g · g(0)) * ψ(-nextCoeff g)` on
-  `F[X]`.
+* {forward}`MulChar.hasseDavenportWeight`: the weight
+  $`g \mapsto \chi((-1)^{\deg g} \cdot g(0)) \cdot \psi(-\operatorname{nextCoeff}(g))` on $`F[X]`.
 
 ## Main results
 
-* `MulChar.hasseDavenportWeight_apply`, `MulChar.hasseDavenportWeight_one`,
-  `MulChar.hasseDavenportWeight_X_sub_C`: evaluation formulas for `MulChar.hasseDavenportWeight`.
-* `MulChar.isMonicMultiplicative_hasseDavenportWeight`: `MulChar.hasseDavenportWeight` is monic
-  multiplicative.
-* `MulChar.coeff_lSeries_hasseDavenportWeight_one`,
-  `MulChar.coeff_lSeries_hasseDavenportWeight_of_two_le`: coefficients of
-  `L(χ.hasseDavenportWeight ψ, T)`.
-* `TauCeti.lSeries_hasseDavenportWeight_eq`: `L(λ, T) = 1 + g(χ, ψ) T` when `χ ≠ 1 ∨ ψ ≠ 1` and
-  the values lie in an integral domain `R`.
-* `TauCeti.extensionSum_hasseDavenportWeight`:
-  `extensionSum E (χ.hasseDavenportWeight ψ) = gaussSum (χ.liftNorm E) (ψ.liftTrace E)`.
-* `TauCeti.hasseDavenport_lift`: `-g(χ.liftNorm E, ψ.liftTrace E) = (-g(χ, ψ)) ^ [E : F]` when
-  `χ ≠ 1 ∨ ψ ≠ 1` and the values lie in an integral domain `R`.
-* `MulChar.gauss_liftNorm`: `-(χ.liftNorm E).gauss = (-χ.gauss) ^ [E : F]`.
+* {forward}`MulChar.hasseDavenportWeight_apply`, {forward}`MulChar.hasseDavenportWeight_one`,
+  {forward}`MulChar.hasseDavenportWeight_X_sub_C`: evaluation formulas for
+  {forward}`MulChar.hasseDavenportWeight`.
+* {forward}`MulChar.isMonicMultiplicative_hasseDavenportWeight`:
+  {forward}`MulChar.hasseDavenportWeight` is monic multiplicative.
+* {forward}`MulChar.coeff_lSeries_hasseDavenportWeight_one`,
+  {forward}`MulChar.coeff_lSeries_hasseDavenportWeight_of_two_le`: coefficients of
+  $`L(\operatorname{hasseDavenportWeight}(\chi, \psi), T)`.
+* {forward}`TauCeti.lSeries_hasseDavenportWeight_eq`: $`L(\lambda, T) = 1 + g(\chi, \psi) T` when
+  $`\chi \ne 1 \lor \psi \ne 1` and the values lie in an integral domain $`R`.
+* {forward}`TauCeti.extensionSum_hasseDavenportWeight`:
+  $`\operatorname{extensionSum}_E(\operatorname{hasseDavenportWeight}(\chi, \psi)) = \operatorname{gaussSum}(\operatorname{liftNorm}_E(\chi), \operatorname{liftTrace}_E(\psi))`.
+* {forward}`TauCeti.hasseDavenport_lift`:
+  $`-g(\operatorname{liftNorm}_E(\chi), \operatorname{liftTrace}_E(\psi)) = (-g(\chi, \psi))^{[E : F]}`
+  when $`\chi \ne 1 \lor \psi \ne 1` and the values lie in an integral domain $`R`.
+* {forward}`MulChar.gauss_liftNorm`:
+  $`-\operatorname{gauss}(\operatorname{liftNorm}_E(\chi)) = (-\operatorname{gauss}(\chi))^{[E : F]}`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., Chapter 11,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed., Chapter 11,
   §4, Theorem 1.
-* R. Lidl and H. Niederreiter, *Finite Fields*, Chapter 5, §5.2.
+* R. Lidl and H. Niederreiter, _Finite Fields_, Chapter 5, §5.2.
 -/
 
 public section
@@ -73,27 +84,28 @@ namespace MulChar
 
 section Weight
 
-/-- The monic-polynomial weight `λ(g) = χ((-1) ^ deg g · g(0)) · ψ(-nextCoeff g)` used in the
-`L`-series proof of the Hasse–Davenport relation. For a monic polynomial `g`, `(-1) ^ deg g · g(0)`
-is the product of its roots and `-nextCoeff g` is their sum. -/
+/-- The monic-polynomial weight
+$`\lambda(g) = \chi((-1)^{\deg g} \cdot g(0)) \cdot \psi(-\operatorname{nextCoeff}(g))` used in the
+$`L`-series proof of the Hasse–Davenport relation. For a monic polynomial {lean}`g`,
+$`(-1)^{\deg g} \cdot g(0)` is the product of its roots and {lean}`-nextCoeff g` is their sum. -/
 noncomputable def hasseDavenportWeight {F R : Type*} [CommRing F] [CommMonoidWithZero R]
     (χ : MulChar F R) (ψ : AddChar F R) (g : F[X]) : R :=
   χ ((-1) ^ g.natDegree * g.coeff 0) * ψ (-g.nextCoeff)
 
-/-- Evaluation formula for `MulChar.hasseDavenportWeight`. -/
+/-- Evaluation formula for {name}`MulChar.hasseDavenportWeight`. -/
 theorem hasseDavenportWeight_apply {F R : Type*} [CommRing F] [CommMonoidWithZero R]
     (χ : MulChar F R) (ψ : AddChar F R) (g : F[X]) :
     χ.hasseDavenportWeight ψ g = χ ((-1) ^ g.natDegree * g.coeff 0) * ψ (-g.nextCoeff) :=
   (rfl)
 
-/-- `MulChar.hasseDavenportWeight` sends `1` to `1`. -/
+/-- {name}`MulChar.hasseDavenportWeight` sends $`1` to $`1`. -/
 @[simp]
 theorem hasseDavenportWeight_one {F R : Type*} [CommRing F] [CommMonoidWithZero R]
     (χ : MulChar F R) (ψ : AddChar F R) : χ.hasseDavenportWeight ψ 1 = 1 := by
   rw [hasseDavenportWeight_apply, ← C_1, nextCoeff_C_eq_zero]
   simp
 
-/-- On `X - C a`, `MulChar.hasseDavenportWeight` evaluates to `χ a * ψ a`. -/
+/-- On {lean}`X - C a`, {name}`MulChar.hasseDavenportWeight` evaluates to {lean}`χ a * ψ a`. -/
 @[simp]
 theorem hasseDavenportWeight_X_sub_C {F R : Type*} [CommRing F] [CommMonoidWithZero R]
     (χ : MulChar F R) (ψ : AddChar F R) (a : F) :
@@ -105,7 +117,7 @@ theorem hasseDavenportWeight_X_sub_C {F R : Type*} [CommRing F] [CommMonoidWithZ
       AddChar.map_zero_eq_one, mul_one]
   · simp [hasseDavenportWeight_apply, nextCoeff_X_sub_C]
 
-/-- `MulChar.hasseDavenportWeight` is multiplicative on monic polynomials over any commutative
+/-- {name}`MulChar.hasseDavenportWeight` is multiplicative on monic polynomials over any commutative
 ring. -/
 theorem isMonicMultiplicative_hasseDavenportWeight {F R : Type*} [CommRing F]
     [CommMonoidWithZero R] (χ : MulChar F R) (ψ : AddChar F R) :
@@ -122,7 +134,8 @@ theorem isMonicMultiplicative_hasseDavenportWeight {F R : Type*} [CommRing F]
     AddChar.map_add_eq_mul]
   exact mul_mul_mul_comm _ _ _ _
 
-/-- The degree-`1` coefficient of `L(χ.hasseDavenportWeight ψ, T)` is the Gauss sum `g(χ, ψ)`. -/
+/-- The degree-$`1` coefficient of $`L(\operatorname{hasseDavenportWeight}(\chi, \psi), T)` is the
+Gauss sum $`g(\chi, \psi)`. -/
 theorem coeff_lSeries_hasseDavenportWeight_one {F R : Type*} [CommRing F] [Fintype F]
     [CommRing R] (χ : MulChar F R) (ψ : AddChar F R) :
     PowerSeries.coeff 1 (TauCeti.Polynomial.lSeries (χ.hasseDavenportWeight ψ)) =
@@ -130,8 +143,9 @@ theorem coeff_lSeries_hasseDavenportWeight_one {F R : Type*} [CommRing F] [Finty
   rw [TauCeti.Polynomial.coeff_one_lSeries, gaussSum]
   simp [hasseDavenportWeight_X_sub_C]
 
-/-- For `d ≥ 2`, the degree-`d` coefficient of `L(χ.hasseDavenportWeight ψ, T)` factors as
-`(#F) ^ (d - 2) * (∑ a, χ a) * (∑ b, ψ b)`. -/
+/-- For $`d \ge 2`, the degree-{lean}`d` coefficient of
+$`L(\operatorname{hasseDavenportWeight}(\chi, \psi), T)` factors as
+$`(\#F)^{d - 2} \cdot \left(\sum_a \chi(a)\right) \cdot \left(\sum_b \psi(b)\right)`. -/
 theorem coeff_lSeries_hasseDavenportWeight_of_two_le {F R : Type*} [CommRing F] [Fintype F]
     [CommSemiring R] (χ : MulChar F R) (ψ : AddChar F R) {d : ℕ} (hd : 2 ≤ d) :
     PowerSeries.coeff d (TauCeti.Polynomial.lSeries (χ.hasseDavenportWeight ψ)) =
@@ -183,8 +197,9 @@ end MulChar
 
 namespace TauCeti
 
-/-- When at least one of `χ` and `ψ` is nontrivial over a domain `R`, the `L`-series of
-`MulChar.hasseDavenportWeight` is the linear polynomial `1 + g(χ, ψ) T`. -/
+/-- When at least one of {lean}`χ` and {lean}`ψ` is nontrivial over a domain {lean}`R`, the
+$`L`-series of {name}`MulChar.hasseDavenportWeight` is the linear polynomial $`1 + g(\chi, \psi) T`.
+-/
 theorem lSeries_hasseDavenportWeight_eq {F R : Type*} [CommRing F] [Fintype F] [CommRing R]
     [IsDomain R] {χ : MulChar F R} {ψ : AddChar F R} (h : χ ≠ 1 ∨ ψ ≠ 1) :
     Polynomial.lSeries (χ.hasseDavenportWeight ψ) =
@@ -201,8 +216,9 @@ theorem lSeries_hasseDavenportWeight_eq {F R : Type*} [CommRing F] [Fintype F] [
 
 section HasseDavenport
 
-/-- The lifted sum `TauCeti.Polynomial.extensionSum E (χ.hasseDavenportWeight ψ)` over a finite
-extension `E / F` equals the Gauss sum `g(χ.liftNorm E, ψ.liftTrace E)`. -/
+/-- The lifted sum {lean}`TauCeti.Polynomial.extensionSum E (χ.hasseDavenportWeight ψ)` over a
+finite extension $`E / F` equals the Gauss sum
+$`g(\operatorname{liftNorm}_E(\chi), \operatorname{liftTrace}_E(\psi))`. -/
 theorem extensionSum_hasseDavenportWeight {F : Type*} [Field F] (E : Type*) [Field E] [Fintype E]
     [Algebra F E] {R : Type*} [CommRing R] (χ : MulChar F R) (ψ : AddChar F R) :
     Polynomial.extensionSum E (χ.hasseDavenportWeight ψ) =
@@ -218,9 +234,10 @@ theorem extensionSum_hasseDavenportWeight {F : Type*} [Field F] (E : Type*) [Fie
     ← Algebra.norm_eq_coeff_zero_minpoly_pow, ← htrace, MulChar.liftNorm_apply,
     AddChar.liftTrace_apply]
 
-/-- **The Hasse–Davenport lifting relation.** For a finite extension `E / F` of finite fields and
-characters `χ` and `ψ` of `F` with values in an integral domain `R` that are not both trivial,
-`-g(χ ∘ N_{E/F}, ψ ∘ Tr_{E/F}) = (-g(χ, ψ)) ^ [E : F]`. -/
+/-- *The Hasse–Davenport lifting relation.* For a finite extension $`E / F` of finite fields and
+characters {lean}`χ` and {lean}`ψ` of {lean}`F` with values in an integral domain {lean}`R` that are
+not both trivial,
+$`-g(\chi \circ N_{E/F}, \psi \circ \operatorname{Tr}_{E/F}) = (-g(\chi, \psi))^{[E : F]}`. -/
 theorem hasseDavenport_lift {F : Type*} [Field F] [Fintype F] (E : Type*) [Field E] [Fintype E]
     [Algebra F E] {R : Type*} [CommRing R] [IsDomain R] (χ : MulChar F R) (ψ : AddChar F R)
     (h : χ ≠ 1 ∨ ψ ≠ 1) :
@@ -239,10 +256,11 @@ end TauCeti
 
 namespace MulChar
 
-/-- **The Hasse–Davenport lifting relation for canonical Gauss sums.** For a finite extension
-`E / F` of finite fields and every complex multiplicative character `χ` of `F`,
-`-(χ.liftNorm E).gauss = (-χ.gauss) ^ [E : F]`. No nontriviality hypothesis on `χ` is needed
-because the canonical additive character is nontrivial. -/
+/-- *The Hasse–Davenport lifting relation for canonical Gauss sums.* For a finite extension $`E / F`
+of finite fields and every complex multiplicative character {lean}`χ` of {lean}`F`,
+$`-\operatorname{gauss}(\operatorname{liftNorm}_E(\chi)) = (-\operatorname{gauss}(\chi))^{[E : F]}`.
+No nontriviality hypothesis on {lean}`χ` is needed because the canonical additive character is
+nontrivial. -/
 theorem gauss_liftNorm {F : Type*} [Field F] [Finite F] (E : Type*) [Field E] [Finite E]
     [Algebra F E] (χ : MulChar F ℂ) :
     -(χ.liftNorm E).gauss = (-χ.gauss) ^ Module.finrank F E := by

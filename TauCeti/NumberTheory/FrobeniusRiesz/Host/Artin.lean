@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.FrobeniusRiesz.Host.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Subfield
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic coordinates on the Galois group of a dyadic host
 
@@ -15,7 +17,7 @@ The Galois group of the host is the group of cyclotomic residue units modulo the
 subgroup fixing the host. This identifies the arithmetic Frobenii used in restricted
 prime sums with residue classes at all primes away from the ambient level.
 
-The host coordinates are those of Levent Alpöge's `UpperTheory.Top.KerChi` in the
+The host coordinates are those of Levent Alpöge's module UpperTheory.Top.KerChi in the
 [published formalization][source].
 
 [source]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
@@ -41,7 +43,7 @@ subgroup defining the host. -/
   simp
 
 /-- The Artin map induces an isomorphism from the quotient of residue units by the dyadic
-host subgroup onto the Galois group of the host over `ℚ`. -/
+host subgroup onto the Galois group of the host over $`\mathbb{Q}`. -/
 noncomputable def quotientDyadicHostSubgroupEquivGal :
     (ZMod N)ˣ ⧸ dyadicHostSubgroup M Q h₂ hQ ≃* Gal(dyadicHost M Q h₂ hQ/ℚ) :=
   QuotientGroup.liftEquiv _ (dyadicHost M Q h₂ hQ).cyclotomicArtin_surjective

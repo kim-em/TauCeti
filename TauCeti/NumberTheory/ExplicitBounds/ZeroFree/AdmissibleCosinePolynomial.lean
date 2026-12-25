@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LSeries.ThreeFourOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible cosine polynomials
 
-A cosine polynomial `P(θ) = Σ_{k ≤ n} a_k cos (k θ)` is *admissible* when its coefficients are
-nonnegative, `a₀ < a₁`, and `P(θ) ≥ 0` for every real `θ`. This is the degree-at-most-`n`
-variant of Mossinghoff and Trudgian's class `P_n` of nonnegative cosine polynomials of degree
-`n`: the index `n` bounds the degree, and `a n` may vanish. These polynomials are the input of
-the classical de la Vallée Poussin argument for zero-free regions; `3 + 4 cos θ + cos 2θ` is the
-basic example.
+A cosine polynomial $`P(\theta) = \sum_{k \le n} a_k \cos(k \theta)` is _admissible_ when its
+coefficients are nonnegative, $`a_0 < a_1`, and $`P(\theta) \ge 0` for every real $`\theta`. This is
+the degree-at-most-$`n` variant of Mossinghoff and Trudgian's class $`P_n` of nonnegative cosine
+polynomials of degree $`n`: the index $`n` bounds the degree, and $`a(n)` may vanish. These
+polynomials are the input of the classical de la Vallée Poussin argument for zero-free regions;
+$`3 + 4 \cos \theta + \cos 2\theta` is the basic example.
 
-The nonnegativity clause is stated through `TauCeti.IsNonnegativeTrigonometricCombination`, with
-frequencies `k` and weights `a k`, so the transfer lemmas proved there for the closed unit disk
-and for logarithms of Euler factors apply directly. The cosine-polynomial API itself lives next
-to that predicate, as `TauCeti.cosinePolynomial`.
+The nonnegativity clause is stated through {name}`TauCeti.IsNonnegativeTrigonometricCombination`,
+with frequencies $`k` and weights $`a(k)`, so the transfer lemmas proved there for the closed unit
+disk and for logarithms of Euler factors apply directly. The cosine-polynomial API itself lives next
+to that predicate, as {name}`TauCeti.cosinePolynomial`.
 
 ## Main declarations
 
-* `TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial n a`: the coefficient vector `a`, supported
-  on `k ≤ n`, defines an admissible cosine polynomial of degree at most `n`.
-* `isAdmissibleCosinePolynomial_iff`: admissibility in terms of real-angle nonnegativity.
-* `IsAdmissibleCosinePolynomial.cosinePolynomial_nonneg`: `P(θ) ≥ 0` for every real `θ`.
-* `IsAdmissibleCosinePolynomial.smul` and `.mono`: scaling by a positive constant and raising the
-  index bound preserve admissibility.
-* `IsAdmissibleCosinePolynomial.one_le`: the index bound of an admissible polynomial satisfies
-  `1 ≤ n`.
-* `isAdmissibleCosinePolynomial_threeFourOne`: the `3-4-1` coefficients
-  `TauCeti.LSeries.threeFourOneCoeff` are admissible.
+* {forward_lean}`TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial n a`: the coefficient vector
+  $`a`, supported on $`k \le n`, defines an admissible cosine polynomial of degree at most $`n`.
+* {forward (full := TauCeti.ExplicitBounds.isAdmissibleCosinePolynomial_iff)}`isAdmissibleCosinePolynomial_iff`:
+  admissibility in terms of real-angle nonnegativity.
+* {forward (full := TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial.cosinePolynomial_nonneg)}`IsAdmissibleCosinePolynomial.cosinePolynomial_nonneg`:
+  $`P(\theta) \ge 0` for every real $`\theta`.
+* {forward (full := TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial.smul)}`IsAdmissibleCosinePolynomial.smul`
+  and
+  {forward (full := TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial.mono)}`IsAdmissibleCosinePolynomial.mono`:
+  scaling by a positive constant and raising the index bound preserve admissibility.
+* {forward (full := TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial.one_le)}`IsAdmissibleCosinePolynomial.one_le`:
+  the index bound of an admissible polynomial satisfies $`1 \le n`.
+* {forward (full := TauCeti.ExplicitBounds.isAdmissibleCosinePolynomial_threeFourOne)}`isAdmissibleCosinePolynomial_threeFourOne`:
+  the $`3-4-1` coefficients {name}`TauCeti.LSeries.threeFourOneCoeff` are admissible.
 
-The bound `P(π) = Σ_{k ≤ n} (-1)^k a k ≥ 0`, positivity on the closed unit disk, and its
+The bound $`P(\pi) = \Sigma_{k \le n} (-1)^k a k \ge 0`, positivity on the closed unit disk, and its
 Euler-product form need only nonnegativity of the cosine polynomial: apply
-`TauCeti.alternating_sum_nonneg_of_cosinePolynomial_nonneg`,
-`TauCeti.re_sum_nonneg_of_cosinePolynomial_nonneg`, and
-`TauCeti.sum_re_neg_log_one_sub_nonneg_of_cosinePolynomial_nonneg` to
-`IsAdmissibleCosinePolynomial.cosinePolynomial_nonneg`.
+{name}`TauCeti.alternating_sum_nonneg_of_cosinePolynomial_nonneg`,
+{name}`TauCeti.re_sum_nonneg_of_cosinePolynomial_nonneg`, and
+{name}`TauCeti.sum_re_neg_log_one_sub_nonneg_of_cosinePolynomial_nonneg` to
+{forward (full := TauCeti.ExplicitBounds.IsAdmissibleCosinePolynomial.cosinePolynomial_nonneg)}`IsAdmissibleCosinePolynomial.cosinePolynomial_nonneg`.
 
 ## References
 
@@ -56,14 +63,15 @@ open Complex Finset
 
 noncomputable section
 
-/-- The coefficient vector `a`, supported on `k ≤ n`, defines an *admissible cosine polynomial*
-`P(θ) = Σ_{k ≤ n} a k * cos (k * θ)` of degree at most `n`: the coefficients are nonnegative,
-`a 0 < a 1`, and `P` is nonnegative, stated as nonnegativity of the trigonometric combination
-with frequencies `k` and weights `a k` on the unit circle. -/
+/-- The coefficient vector {lean}`a`, supported on $`k \le n`, defines an _admissible cosine
+polynomial_ $`P(\theta) = \Sigma_{k \le n}(a, k) \cdot \cos(k \cdot \theta)` of degree at most
+{lean}`n`: the coefficients are nonnegative, {lean}`a 0 < a 1`, and $`P` is nonnegative, stated as
+nonnegativity of the trigonometric combination with frequencies $`k` and weights $`a(k)` on the unit
+circle. -/
 structure IsAdmissibleCosinePolynomial (n : ℕ) (a : ℕ → ℝ) : Prop where
-  /-- The coefficients of index at most `n` are nonnegative. -/
+  /-- The coefficients of index at most {lean}`n` are nonnegative. -/
   nonneg : ∀ k ≤ n, 0 ≤ a k
-  /-- The coefficients of index greater than `n` vanish. -/
+  /-- The coefficients of index greater than {lean}`n` vanish. -/
   eq_zero : ∀ k, n < k → a k = 0
   /-- The constant coefficient is smaller than the first one. -/
   lt : a 0 < a 1
@@ -73,7 +81,7 @@ structure IsAdmissibleCosinePolynomial (n : ℕ) (a : ℕ → ℝ) : Prop where
     IsNonnegativeTrigonometricCombination (range (n + 1)) (fun k ↦ (a k : ℂ)) id
 
 /-- Admissibility in terms of the coefficient conditions and nonnegativity of the cosine
-polynomial at every real `θ`. -/
+polynomial at every real $`\theta`. -/
 theorem isAdmissibleCosinePolynomial_iff {n : ℕ} {a : ℕ → ℝ} :
     IsAdmissibleCosinePolynomial n a ↔
       (∀ k ≤ n, 0 ≤ a k) ∧ (∀ k, n < k → a k = 0) ∧ a 0 < a 1 ∧
@@ -86,13 +94,13 @@ namespace IsAdmissibleCosinePolynomial
 
 variable {n : ℕ} {a : ℕ → ℝ}
 
-/-- An admissible cosine polynomial is nonnegative at every real `θ`. -/
+/-- An admissible cosine polynomial is nonnegative at every real {lean}`θ`. -/
 theorem cosinePolynomial_nonneg (h : IsAdmissibleCosinePolynomial n a) (θ : ℝ) :
     0 ≤ cosinePolynomial n a θ :=
   isNonnegativeTrigonometricCombination_range_iff.1 h.isNonnegativeTrigonometricCombination θ
 
-/-- The index bound of an admissible cosine polynomial satisfies `1 ≤ n`: for `n = 0` the
-vanishing clause forces `a 1 = 0`, against `0 ≤ a 0 < a 1`. -/
+/-- The index bound of an admissible cosine polynomial satisfies $`1 \le n`: for $`n = 0` the
+vanishing clause forces {lean}`a 1 = 0`, against $`0 \le a 0 < a 1`. -/
 theorem one_le (h : IsAdmissibleCosinePolynomial n a) : 1 ≤ n := by
   by_contra! hn
   have h₀ := h.nonneg 0 (Nat.zero_le n)
@@ -124,7 +132,7 @@ end IsAdmissibleCosinePolynomial
 
 /-! ### Examples -/
 
-/-- `3 + 4 cos θ + cos 2θ = 2 (1 + cos θ)²` is admissible. -/
+/-- $`3 + 4 \cos \theta + \cos 2\theta = 2 (1 + \cos \theta)^2` is admissible. -/
 theorem isAdmissibleCosinePolynomial_threeFourOne :
     IsAdmissibleCosinePolynomial 2 LSeries.threeFourOneCoeff where
   nonneg k hk := by interval_cases k <;> norm_num
@@ -133,14 +141,14 @@ theorem isAdmissibleCosinePolynomial_threeFourOne :
   isNonnegativeTrigonometricCombination :=
     LSeries.isNonnegativeTrigonometricCombination_threeFourOne
 
-/-- The coefficients `(1, 2)` satisfy `a₀ < a₁` but give `1 + 2 cos θ`, negative at `π`: the
-coefficient conditions do not imply nonnegativity. -/
+/-- The coefficients $`(1, 2)` satisfy $`a_0 < a_1` but give $`1 + 2 \cos \theta`, negative at
+$`\pi`: the coefficient conditions do not imply nonnegativity. -/
 theorem not_isAdmissibleCosinePolynomial_one_two :
     ¬ IsAdmissibleCosinePolynomial 1 (fun k ↦ [1, 2].getD k 0) := fun h ↦ by
   have := alternating_sum_nonneg_of_cosinePolynomial_nonneg h.cosinePolynomial_nonneg
   norm_num [sum_range_succ] at this
 
-/-- The coefficients `(1, 1)` give the nonnegative `1 + cos θ` but fail `a₀ < a₁`. -/
+/-- The coefficients $`(1, 1)` give the nonnegative $`1 + \cos \theta` but fail $`a_0 < a_1`. -/
 theorem not_isAdmissibleCosinePolynomial_one_one :
     ¬ IsAdmissibleCosinePolynomial 1 (fun k ↦ [1, 1].getD k 0) := fun h ↦ by
   simpa using h.lt

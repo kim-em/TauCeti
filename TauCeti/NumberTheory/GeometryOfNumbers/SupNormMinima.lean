@@ -11,61 +11,66 @@ public import TauCeti.NumberTheory.Height.Arakelov.IntMatrix
 import TauCeti.MeasureTheory.Measure.Lebesgue.CubeSlice
 -- Proof-only: the cube slice as a convex body whose gauge is the sup norm.
 import TauCeti.NumberTheory.GeometryOfNumbers.CubeSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima in the sup norm are bounded by the covolume
 
-Let `W` be a subspace of dimension `k` of the Euclidean space `ℝ^ι` and let `L` be a full lattice
-in `W`. The central slice `W ∩ [-1, 1]^ι` of the cube is a symmetric convex body in `W` whose
-gauge is the sup norm, and by Vaaler's cube-slicing theorem its volume is at least `2 ^ k`.
-Minkowski's second theorem therefore bounds the product of the successive minima of `L` with
-respect to the cube slice by the covolume of `L`, with no constant:
+Let $`W` be a subspace of dimension $`k` of the Euclidean space $`\mathbb{R}^{\iota}` and let $`L`
+be a full lattice in $`W`. The central slice $`W \cap [-1, 1]^{\iota}` of the cube is a symmetric
+convex body in $`W` whose gauge is the sup norm, and by Vaaler's cube-slicing theorem its volume is
+at least $`2^k`. Minkowski's second theorem therefore bounds the product of the successive minima of
+$`L` with respect to the cube slice by the covolume of $`L`, with no constant:
 
-```text
+```
 λ₀ ⋯ λₖ₋₁ ≤ covolume L.
 ```
 
-For the lattice `V ∩ ℤ^ι` of integral points of a subspace `V` of `ℚ^ι` the covolume is the
-absolute Euclidean height of `V`. For the integral solutions of `A y = 0`, with `A` an integer
-matrix, the covolume times the greatest common divisor `minorGcd A` of the maximal minors of `A` is
-`√det (A Aᵀ)`; when the rows of `A` are linearly independent, `minorGcd A` is positive and the
-covolume is the quotient `√det (A Aᵀ) / minorGcd A`.
-These bounds are the geometric half of Bombieri and Vaaler's version of Siegel's lemma. Since the
-gauge of the cube slice is the sup norm, they bound the sup norms of independent integral solutions
-attaining the minima (`ZLattice.exists_linearIndependent_gauge_eq_successiveMin`), and of a lattice
-basis built from the minima, which loses at most a factor `k! / 2 ^ (k - 1)` against them
-(`ZLattice.exists_basis_mem_smul_successiveMin`). The vectors attaining the minima are moreover
-primitive in `L`, so `L` contains `k` linearly independent primitive vectors `a i` with
+For the lattice $`V \cap \mathbb{Z}^{\iota}` of integral points of a subspace $`V` of
+$`\mathbb{Q}^{\iota}` the covolume is the absolute Euclidean height of $`V`. For the integral
+solutions of $`A y = 0`, with $`A` an integer matrix, the covolume times the greatest common divisor
+$`\operatorname{minorGcd}(A)` of the maximal minors of $`A` is $`\sqrt{\det(A A^{T})}`; when the
+rows of $`A` are linearly independent, $`\operatorname{minorGcd}(A)` is positive and the covolume is
+the quotient $`\sqrt{\det(A A^{T})} / \operatorname{minorGcd}(A)`. These bounds are the geometric
+half of Bombieri and Vaaler's version of Siegel's lemma. Since the gauge of the cube slice is the
+sup norm, they bound the sup norms of independent integral solutions attaining the minima
+({name}`ZLattice.exists_linearIndependent_gauge_eq_successiveMin`), and of a lattice basis built
+from the minima, which loses at most a factor $`k! / 2^{k - 1}` against them
+({name}`ZLattice.exists_basis_mem_smul_successiveMin`). The vectors attaining the minima are
+moreover primitive in $`L`, so $`L` contains $`k` linearly independent primitive vectors $`a_i` with
 
-```text
+```
 ‖a 0‖_∞ ⋯ ‖a (k - 1)‖_∞ ≤ covolume L,
 ```
 
 which is the sup-norm form of Bombieri and Vaaler's Theorem 2. These vectors need not form a
-`ℤ`-basis of `L`.
+$`\mathbb{Z}`-basis of $`L`.
 
 The statements hold for every symmetric convex body containing the cube slice, since enlarging the
 body only lowers the minima; the cube slice itself is the case of interest.
 
 ## Main results
 
-* `ZLattice.prod_successiveMin_le_covolume_of_setOf_forall_abs_le_one_subset`: the bound for a full
-  lattice in a subspace of `ℝ^ι`.
-* `ZLattice.exists_linearIndependent_prod_norm_ofLp_le_covolume`: independent primitive lattice
-  vectors whose sup norms have product at most `covolume L`.
-* `Submodule.prod_successiveMin_intLattice_le_subspaceHeight`: for the integral points of a
-  subspace `V` of `ℚ^ι`, the product of the minima is at most the height of `V`.
-* `Matrix.minorGcd_mul_prod_successiveMin_le_sqrt_det`: for the integral solutions of `A y = 0`,
-  the product of the minima times `minorGcd A` is at most `√det (A Aᵀ)`.
+* {forward}`ZLattice.prod_successiveMin_le_covolume_of_setOf_forall_abs_le_one_subset`: the bound
+  for a full lattice in a subspace of $`\mathbb{R}^{\iota}`.
+* {forward}`ZLattice.exists_linearIndependent_prod_norm_ofLp_le_covolume`: independent primitive
+  lattice vectors whose sup norms have product at most $`\operatorname{covolume}(L)`.
+* {forward}`Submodule.prod_successiveMin_intLattice_le_subspaceHeight`: for the integral points of a
+  subspace $`V` of $`\mathbb{Q}^{\iota}`, the product of the minima is at most the height of $`V`.
+* {forward}`Matrix.minorGcd_mul_prod_successiveMin_le_sqrt_det`: for the integral solutions of
+  $`A y = 0`, the product of the minima times $`\operatorname{minorGcd}(A)` is at most
+  $`\sqrt{\det(A A^{T})}`.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32, §§2–3,
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32, §§2–3,
   Theorem 2.
-* J. D. Vaaler, *A geometric inequality with applications to linear forms*, Pacific J. Math. **83**
+* J. D. Vaaler, _A geometric inequality with applications to linear forms_, Pacific J. Math. *83*
   (1979), 543–553.
-* I. Aliev and M. Henk, *Minkowski's successive minima in convex and discrete geometry*,
-  Commun. Math. **31** (2023), no. 2, 35–59, §6.
+* I. Aliev and M. Henk, _Minkowski's successive minima in convex and discrete geometry_,
+  Commun. Math. *31* (2023), no. 2, 35–59, §6.
 -/
 
 public section
@@ -76,10 +81,11 @@ namespace ZLattice
 
 variable {ι : Type*} [Fintype ι] {W : Submodule ℝ (EuclideanSpace ℝ ι)}
 
-/-- **The geometric half of Bombieri–Vaaler.** Let `L` be a full lattice in a subspace `W` of the
-Euclidean space `ℝ^ι`, and let `K` be a symmetric convex body in `W` containing the central slice
-`W ∩ [-1, 1]^ι` of the cube, for instance that slice itself. Then the successive minima of `L` with
-respect to `K` satisfy `λ₀ ⋯ λₖ₋₁ ≤ covolume L`. -/
+/-- *The geometric half of Bombieri–Vaaler.* Let {lean}`L` be a full lattice in a subspace {lean}`W`
+of the Euclidean space $`\mathbb{R}^{\iota}`, and let {lean}`K` be a symmetric convex body in
+{lean}`W` containing the central slice $`W \cap [-1, 1]^{\iota}` of the cube, for instance that
+slice itself. Then the successive minima of {lean}`L` with respect to {lean}`K` satisfy
+$`\lambda_0 \cdots \lambda_{k-1} \le \operatorname{covolume}(L)`. -/
 theorem prod_successiveMin_le_covolume_of_setOf_forall_abs_le_one_subset (L : Submodule ℤ W)
     [DiscreteTopology L] [IsZLattice ℝ L] {K : ConvexBody W}
     (hK : {x : W | ∀ i, |(x : EuclideanSpace ℝ ι) i| ≤ 1} ⊆ K) (hKs : ∀ x ∈ K, -x ∈ K) :
@@ -87,10 +93,10 @@ theorem prod_successiveMin_le_covolume_of_setOf_forall_abs_le_one_subset (L : Su
   exact prod_successiveMin_le_covolume_of_two_pow_finrank_le L volume hKs
     ((W.two_pow_finrank_le_volume_setOf_forall_abs_le_one).trans (measure_mono hK))
 
-/-- **Independent lattice vectors of small sup norm** (Bombieri–Vaaler). A full lattice `L` in a
-subspace `W` of the Euclidean space `ℝ^ι` contains `finrank ℝ W` linearly independent vectors
-`a i`, each primitive in `L`, whose sup norms `‖a i‖_∞ = max_j |a i j|` have product at most the
-covolume of `L`. -/
+/-- *Independent lattice vectors of small sup norm* (Bombieri–Vaaler). A full lattice {lean}`L` in a
+subspace {lean}`W` of the Euclidean space $`\mathbb{R}^{\iota}` contains {lean}`finrank ℝ W`
+linearly independent vectors $`a_i`, each primitive in {lean}`L`, whose sup norms
+$`\|a i\|_{\infty} = \max_j |a i j|` have product at most the covolume of {lean}`L`. -/
 theorem exists_linearIndependent_prod_norm_ofLp_le_covolume (L : Submodule ℤ W)
     [DiscreteTopology L] [IsZLattice ℝ L] :
     ∃ a : Fin (finrank ℝ W) → W, LinearIndependent ℝ a ∧ (∀ i, a i ∈ L) ∧
@@ -136,10 +142,11 @@ namespace Submodule
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **The minima of the integral points of a rational subspace in the sup norm.** For a subspace
-`V` of `ℚ^ι`, the successive minima of the lattice `V ∩ ℤ^ι` in the real span of `V`, with respect
-to a symmetric convex body containing the central slice of the cube `[-1, 1]^ι`, have product at
-most the absolute Euclidean height of `V`. -/
+/-- *The minima of the integral points of a rational subspace in the sup norm.* For a subspace
+{lean}`V` of $`\mathbb{Q}^{\iota}`, the successive minima of the lattice
+$`V \cap \mathbb{Z}^{\iota}` in the real span of {lean}`V`, with respect to a symmetric convex body
+containing the central slice of the cube $`[-1, 1]^{\iota}`, have product at most the absolute
+Euclidean height of {lean}`V`. -/
 theorem prod_successiveMin_intLattice_le_subspaceHeight (V : Submodule ℚ (ι → ℚ))
     {K : ConvexBody V.realSpan}
     (hK : {x : V.realSpan | ∀ i, |(x : EuclideanSpace ℝ ι) i| ≤ 1} ⊆ K)
@@ -154,12 +161,13 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι] {p : ℕ}
 
-/-- **The minima of the integral solutions of `A y = 0` in the sup norm.** For an integer matrix
-`A`, the successive minima of the lattice of integral solutions of `A y = 0`, with respect to a
-symmetric convex body containing the central slice of the cube `[-1, 1]^ι`, satisfy
-`minorGcd A · λ₀ ⋯ λₖ₋₁ ≤ √det (A Aᵀ)`. When the rows of `A` are linearly independent,
-`minorGcd A` is positive and this bounds the product of the minima by `√det (A Aᵀ) / minorGcd A`;
-otherwise both sides vanish. -/
+/-- *The minima of the integral solutions of $`A y = 0` in the sup norm.* For an integer matrix
+{lean}`A`, the successive minima of the lattice of integral solutions of $`A y = 0`, with respect to
+a symmetric convex body containing the central slice of the cube $`[-1, 1]^{\iota}`, satisfy
+$`\operatorname{minorGcd}(A) \cdot \lambda_0 \cdots \lambda_{k-1} \le \sqrt{\det(A A^{T})}`. When
+the rows of {lean}`A` are linearly independent, {lean}`minorGcd A` is positive and this bounds the
+product of the minima by $`\sqrt{\det(A A^{T})} / \operatorname{minorGcd}(A)`; otherwise both sides
+vanish. -/
 theorem minorGcd_mul_prod_successiveMin_le_sqrt_det (A : Matrix (Fin p) ι ℤ)
     {K : ConvexBody (LinearMap.ker (A.map ((↑) : ℤ → ℚ)).mulVecLin).realSpan}
     (hK : {x : (LinearMap.ker (A.map ((↑) : ℤ → ℚ)).mulVecLin).realSpan |

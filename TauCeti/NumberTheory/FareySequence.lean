@@ -16,47 +16,53 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import TauCeti.Data.Rat.NumDenDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Farey sequences
 
-The *Farey sequence* `F_n` is the set of rational numbers `x` with `0 ≤ x ≤ 1` whose denominator
-in lowest terms is at most `n`, listed in increasing order. It is defined here as a finite set of
-rational numbers, `Nat.fareySeq n : Finset ℚ`; the order is the order of `ℚ`, and equal fractions
-such as `2 / 4` and `1 / 2` are one element. Both endpoints `0` and `1` belong to `F_n` for
-`n ≥ 1`, and `F_0 = ∅`.
+The _Farey sequence_ $`F_n` is the set of rational numbers $`x` with $`0 \le x \le 1` whose
+denominator in lowest terms is at most $`n`, listed in increasing order. It is defined here as a
+finite set of rational numbers, {forward_lean (ns := Nat)}`(Nat.fareySeq n : Finset ℚ)`; the order
+is the order of $`\mathbb{Q}`, and equal fractions such as $`2 / 4` and $`1 / 2` are one element.
+Both endpoints $`0` and $`1` belong to $`F_n` for $`n \ge 1`, and $`F_0 = \emptyset`.
 
-The elements of `F_n` with denominator exactly `k ≥ 2` are the `φ(k)` fractions `h / k` with
-`0 < h < k` prime to `k`, and those with denominator `1` are `0` and `1`. Hence
-`#F_n = 1 + ∑_{k = 1}^n φ(k)` for `n ≥ 1`.
+The elements of $`F_n` with denominator exactly $`k \ge 2` are the $`\varphi(k)` fractions $`h / k`
+with $`0 < h < k` prime to $`k`, and those with denominator $`1` are $`0` and $`1`. Hence
+$`\#F_n = 1 + \sum_{k = 1}^n \varphi(k)` for $`n \ge 1`.
 
-Two terms `a / b < c / d` of `F_n` are *consecutive* when no term of `F_n` lies strictly between
-them. By the neighbour property this happens exactly when `b c - a d = 1` and `b + d > n`. The
-forward direction compares `c / d` with the explicit successor `p / q` of `a / b`, the solution of
-`b p - a q = 1` with `n - b < q ≤ n`: any term strictly between `a / b` and `p / q` would have
-denominator at least `b + q > n`. The converse is the same denominator bound. Consequently the
+Two terms $`a / b < c / d` of $`F_n` are _consecutive_ when no term of $`F_n` lies strictly between
+them. By the neighbour property this happens exactly when $`b c - a d = 1` and $`b + d > n`. The
+forward direction compares $`c / d` with the explicit successor $`p / q` of $`a / b`, the solution
+of $`b p - a q = 1` with $`n - b < q \le n`: any term strictly between $`a / b` and $`p / q` would
+have denominator at least $`b + q > n`. The converse is the same denominator bound. Consequently the
 middle one of three consecutive terms is the mediant of its neighbours, reduced to lowest terms.
 
 ## Main definitions
 
-* `Nat.fareySeq n`: the Farey sequence `F_n`, as a `Finset ℚ`.
+* {forward_lean}`Nat.fareySeq n`: the Farey sequence $`F_n`, as a {lean}`Finset ℚ`.
 
 ## Main results
 
-* `Nat.mem_fareySeq`: `x ∈ F_n ↔ 0 ≤ x ∧ x ≤ 1 ∧ x.den ≤ n`.
-* `Nat.fareySeq_mono`: `F_m ⊆ F_n` for `m ≤ n`.
-* `Nat.one_sub_mem_fareySeq_iff`: `1 - x ∈ F_n ↔ x ∈ F_n`.
-* `Nat.card_fareySeq`: `#F_n = 1 + ∑ k ∈ Finset.Icc 1 n, φ k` for `n ≠ 0`.
-* `Nat.lt_and_forall_mem_fareySeq_notMem_Ioo_iff`: two terms `x < y` of `F_n` are consecutive
-  exactly when `y.num * x.den - x.num * y.den = 1` and `n < x.den + y.den`.
-* `Nat.num_mul_den_sub_num_mul_den_eq_one_of_mem_fareySeq`,
-  `Nat.lt_den_add_den_of_mem_fareySeq`: the neighbour property of Farey sequences.
-* `Nat.mediant_eq_of_mem_fareySeq`: the mediant property of Farey sequences.
+* {forward}`Nat.mem_fareySeq`:
+  $`x \in F_n \leftrightarrow 0 \le x \land x \le 1 \land \operatorname{den}(x) \le n`.
+* {forward}`Nat.fareySeq_mono`: $`F_m \subseteq F_n` for $`m \le n`.
+* {forward}`Nat.one_sub_mem_fareySeq_iff`: $`1 - x \in F_n \leftrightarrow x \in F_n`.
+* {forward}`Nat.card_fareySeq`: $`\#F_n = 1 + \sum_{k \in \operatorname{Icc}(1, n)} \varphi(k)` for
+  $`n \ne 0`.
+* {forward}`Nat.lt_and_forall_mem_fareySeq_notMem_Ioo_iff`: two terms $`x < y` of $`F_n` are
+  consecutive exactly when {forward_lean (ns := Nat)}`(y : ℚ).num * (x : ℚ).den - x.num * y.den = 1`
+  and {forward_lean (ns := Nat)}`n < (x : ℚ).den + (y : ℚ).den`.
+* {forward}`Nat.num_mul_den_sub_num_mul_den_eq_one_of_mem_fareySeq`,
+  {forward}`Nat.lt_den_add_den_of_mem_fareySeq`: the neighbour property of Farey sequences.
+* {forward}`Nat.mediant_eq_of_mem_fareySeq`: the mediant property of Farey sequences.
 
 ## References
 
-* A. Hatcher, *Topology of Numbers*, Section 1.1, Proposition 1.1, and Section 1.2.
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, Chapter III.
+* A. Hatcher, _Topology of Numbers_, Section 1.1, Proposition 1.1, and Section 1.2.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, Chapter III.
 -/
 
 public section
@@ -67,12 +73,13 @@ namespace Nat
 
 variable {m n : ℕ} {x y z : ℚ}
 
-/-- The Farey sequence `F_n`: the finite set of rational numbers in `[0, 1]` whose denominator in
-lowest terms is at most `n`. -/
+/-- The Farey sequence $`F_n`: the finite set of rational numbers in $`[0, 1]` whose denominator in
+lowest terms is at most {lean}`n`. -/
 def fareySeq (n : ℕ) : Finset ℚ :=
   (Icc 1 n).biUnion fun k : ℕ ↦ (range (k + 1)).image fun h : ℕ ↦ (h : ℚ) / k
 
-/-- A rational number `x` in `[0, 1]` is the fraction `|x.num| / x.den`, and `|x.num| ≤ x.den`. -/
+/-- A rational number {lean}`x` in $`[0, 1]` is the fraction {lean}`|x.num| / x.den`, and
+{lean}`|x.num| ≤ x.den`. -/
 private theorem natAbs_num_le_den_and_div_eq (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     x.num.natAbs ≤ x.den ∧ ((x.num.natAbs : ℕ) : ℚ) / x.den = x := by
   have hnum0 : 0 ≤ x.num := Rat.num_nonneg.2 h0
@@ -80,8 +87,8 @@ private theorem natAbs_num_le_den_and_div_eq (h0 : 0 ≤ x) (h1 : x ≤ 1) :
   refine ⟨by omega, ?_⟩
   rw [Nat.cast_natAbs, abs_of_nonneg hnum0, Rat.num_div_den]
 
-/-- A rational number belongs to `F_n` exactly when it lies in `[0, 1]` and its denominator is at
-most `n`. -/
+/-- A rational number belongs to $`F_n` exactly when it lies in $`[0, 1]` and its denominator is at
+most {lean}`n`. -/
 @[simp]
 theorem mem_fareySeq : x ∈ fareySeq n ↔ 0 ≤ x ∧ x ≤ 1 ∧ x.den ≤ n := by
   simp only [fareySeq, mem_biUnion, mem_Icc, mem_image, mem_range]
@@ -99,36 +106,36 @@ theorem mem_fareySeq : x ∈ fareySeq n ↔ 0 ≤ x ∧ x ≤ 1 ∧ x.den ≤ n 
     obtain ⟨hle, hdiv⟩ := natAbs_num_le_den_and_div_eq h0 h1
     exact ⟨x.den, ⟨Nat.succ_le_of_lt x.den_pos, hden⟩, x.num.natAbs, Nat.lt_succ_iff.2 hle, hdiv⟩
 
-/-- `F_0` is empty. -/
+/-- $`F_0` is empty. -/
 @[simp]
 theorem fareySeq_zero : fareySeq 0 = ∅ := by
   simp [fareySeq]
 
-/-- `0` belongs to `F_n` for `n ≠ 0`. -/
+/-- $`0` belongs to $`F_n` for $`n \ne 0`. -/
 theorem zero_mem_fareySeq (hn : n ≠ 0) : (0 : ℚ) ∈ fareySeq n := by
   simpa using Nat.one_le_iff_ne_zero.2 hn
 
-/-- `1` belongs to `F_n` for `n ≠ 0`. -/
+/-- $`1` belongs to $`F_n` for $`n \ne 0`. -/
 theorem one_mem_fareySeq (hn : n ≠ 0) : (1 : ℚ) ∈ fareySeq n := by
   simpa using Nat.one_le_iff_ne_zero.2 hn
 
-/-- The Farey sequences increase with `n`. -/
+/-- The Farey sequences increase with $`n`. -/
 theorem fareySeq_mono : Monotone fareySeq := by
   intro m n hmn
   rw [fareySeq, fareySeq]
   exact biUnion_subset_biUnion_of_subset_left _ (Icc_subset_Icc_right hmn)
 
-/-- The Farey sequence is symmetric under `x ↦ 1 - x`. -/
+/-- The Farey sequence is symmetric under $`x \mapsto 1 - x`. -/
 theorem one_sub_mem_fareySeq_iff : 1 - x ∈ fareySeq n ↔ x ∈ fareySeq n := by
   simp [sub_nonneg, and_left_comm]
 
-/-- `F_1 = {0, 1}`. -/
+/-- $`F_1 = \{0, 1\}`. -/
 @[simp]
 theorem fareySeq_one : fareySeq 1 = {0, 1} := by
   simp [fareySeq, range_add_one, pair_comm]
 
-/-- For `k ≥ 2`, the rational numbers in `[0, 1]` of denominator `k` are the fractions `h / k`
-with `0 ≤ h < k` prime to `k`. -/
+/-- For $`k \ge 2`, the rational numbers in $`[0, 1]` of denominator {lean}`k` are the fractions
+$`h / k` with $`0 \le h < k` prime to {lean}`k`. -/
 theorem exists_mem_filter_coprime_div_eq_iff {k : ℕ} (hk : 2 ≤ k) :
     (∃ h ∈ (range k).filter k.Coprime, (h : ℚ) / k = x) ↔ 0 ≤ x ∧ x ≤ 1 ∧ x.den = k := by
   have hk0 : (0 : ℚ) < k := by exact_mod_cast (by omega : 0 < k)
@@ -149,8 +156,8 @@ theorem exists_mem_filter_coprime_div_eq_iff {k : ℕ} (hk : 2 ≤ k) :
       omega
     exact ⟨x.num.natAbs, mem_filter.2 ⟨mem_range.2 (lt_of_le_of_ne hle hne), x.reduced.symm⟩, hdiv⟩
 
-/-- **The passage from `F_n` to `F_{n + 1}`.** For `n ≠ 0`, the terms of `F_{n + 1}` that are not
-in `F_n` are the fractions `h / (n + 1)` with `0 ≤ h < n + 1` prime to `n + 1`. -/
+/-- *The passage from $`F_n` to $`F_{n + 1}`.* For $`n \ne 0`, the terms of $`F_{n + 1}` that are
+not in $`F_n` are the fractions $`h / (n + 1)` with $`0 \le h < n + 1` prime to $`n + 1`. -/
 theorem fareySeq_succ (hn : n ≠ 0) :
     fareySeq (n + 1) = fareySeq n ∪
       ((range (n + 1)).filter (n + 1).Coprime).image fun h : ℕ ↦ (h : ℚ) / ((n + 1 : ℕ) : ℚ) := by
@@ -160,7 +167,7 @@ theorem fareySeq_succ (hn : n ≠ 0) :
   rw [Nat.le_iff_lt_or_eq, Nat.lt_succ_iff]
   tauto
 
-/-- The fractions `h / k` with `0 ≤ h < k` prime to `k` are `φ(k)` in number. -/
+/-- The fractions $`h / k` with $`0 \le h < k` prime to {lean}`k` are $`\varphi(k)` in number. -/
 theorem card_image_filter_coprime_div (k : ℕ) :
     #(((range k).filter k.Coprime).image fun h : ℕ ↦ (h : ℚ) / k) = φ k := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -169,7 +176,7 @@ theorem card_image_filter_coprime_div (k : ℕ) :
       Nat.cast_injective ((div_left_inj₀ (Nat.cast_ne_zero.2 hk)).1 hab)
     rw [Finset.card_image_of_injective _ hinj, ← totient_eq_card_coprime]
 
-/-- For `n ≠ 0`, `F_{n + 1}` has `φ(n + 1)` more terms than `F_n`. -/
+/-- For $`n \ne 0`, $`F_{n + 1}` has $`\varphi(n + 1)` more terms than $`F_n`. -/
 theorem card_fareySeq_succ (hn : n ≠ 0) : #(fareySeq (n + 1)) = #(fareySeq n) + φ (n + 1) := by
   have hdisj : Disjoint (fareySeq n)
       (((range (n + 1)).filter (n + 1).Coprime).image
@@ -180,7 +187,8 @@ theorem card_fareySeq_succ (hn : n ≠ 0) : #(fareySeq (n + 1)) = #(fareySeq n) 
     omega
   rw [fareySeq_succ hn, card_union_of_disjoint hdisj, card_image_filter_coprime_div]
 
-/-- **The number of terms of a Farey sequence.** For `n ≠ 0`, `#F_n = 1 + ∑_{k = 1}^n φ(k)`. -/
+/-- *The number of terms of a Farey sequence.* For $`n \ne 0`,
+$`\#F_n = 1 + \sum_{k = 1}^n \varphi(k)`. -/
 theorem card_fareySeq (hn : n ≠ 0) : #(fareySeq n) = 1 + ∑ k ∈ Icc 1 n, φ k := by
   induction n, Nat.one_le_iff_ne_zero.2 hn using Nat.le_induction with
   | base => simp
@@ -189,8 +197,9 @@ theorem card_fareySeq (hn : n ≠ 0) : #(fareySeq n) = 1 + ∑ k ∈ Icc 1 n, φ
 
 /-! ### Consecutive terms -/
 
-/-- For `x < 1` in `F_n`, written `a / b` in lowest terms, the solution `p / q` of `b p - a q = 1`
-with `n - b < q ≤ n` belongs to `F_n`. It is the successor of `x` in `F_n`. -/
+/-- For $`x < 1` in $`F_n`, written $`a / b` in lowest terms, the solution $`p / q` of
+$`b p - a q = 1` with $`n - b < q \le n` belongs to $`F_n`. It is the successor of {lean}`x` in
+$`F_n`. -/
 private theorem exists_mem_fareySeq_num_mul_den_sub_num_mul_den_eq_one (hx : x ∈ fareySeq n)
     (hx1 : x < 1) : ∃ z ∈ fareySeq n, z.num * x.den - x.num * z.den = 1 ∧ n < x.den + z.den := by
   obtain ⟨hx0, -, hxn⟩ := mem_fareySeq.1 hx
@@ -222,9 +231,9 @@ private theorem exists_mem_fareySeq_num_mul_den_sub_num_mul_den_eq_one (hx : x �
   rw [hnum, hden]
   linear_combination hdet
 
-/-- **Consecutive terms of a Farey sequence.** Two terms `x = a / b` and `y = c / d` of `F_n`, in
-lowest terms, satisfy `x < y` with no term of `F_n` strictly between them exactly when
-`b c - a d = 1` and `b + d > n`. -/
+/-- *Consecutive terms of a Farey sequence.* Two terms $`x = a / b` and $`y = c / d` of $`F_n`, in
+lowest terms, satisfy $`x < y` with no term of $`F_n` strictly between them exactly when
+$`b c - a d = 1` and $`b + d > n`. -/
 theorem lt_and_forall_mem_fareySeq_notMem_Ioo_iff (hx : x ∈ fareySeq n) (hy : y ∈ fareySeq n) :
     (x < y ∧ ∀ z ∈ fareySeq n, z ∉ Set.Ioo x y) ↔
       y.num * x.den - x.num * y.den = 1 ∧ n < x.den + y.den := by
@@ -245,22 +254,23 @@ theorem lt_and_forall_mem_fareySeq_notMem_Ioo_iff (hx : x ∈ fareySeq n) (hy : 
     have := (mem_fareySeq.1 hz).2.2
     omega
 
-/-- **The neighbour property of Farey sequences.** If `x = a / b < y = c / d` are consecutive
-terms of `F_n`, in lowest terms, then `b c - a d = 1`. -/
+/-- *The neighbour property of Farey sequences.* If $`x = a / b < y = c / d` are consecutive
+terms of $`F_n`, in lowest terms, then $`b c - a d = 1`. -/
 theorem num_mul_den_sub_num_mul_den_eq_one_of_mem_fareySeq (hx : x ∈ fareySeq n)
     (hy : y ∈ fareySeq n) (hxy : x < y) (hcons : ∀ z ∈ fareySeq n, z ∉ Set.Ioo x y) :
     y.num * x.den - x.num * y.den = 1 :=
   ((lt_and_forall_mem_fareySeq_notMem_Ioo_iff hx hy).1 ⟨hxy, hcons⟩).1
 
-/-- **The neighbour property of Farey sequences.** If `x = a / b < y = c / d` are consecutive
-terms of `F_n`, in lowest terms, then `b + d > n`. -/
+/-- *The neighbour property of Farey sequences.* If $`x = a / b < y = c / d` are consecutive
+terms of $`F_n`, in lowest terms, then $`b + d > n`. -/
 theorem lt_den_add_den_of_mem_fareySeq (hx : x ∈ fareySeq n) (hy : y ∈ fareySeq n) (hxy : x < y)
     (hcons : ∀ z ∈ fareySeq n, z ∉ Set.Ioo x y) : n < x.den + y.den :=
   ((lt_and_forall_mem_fareySeq_notMem_Ioo_iff hx hy).1 ⟨hxy, hcons⟩).2
 
-/-- **The mediant property of Farey sequences.** If `x < y < z` are three consecutive terms of
-`F_n`, then `y` is the mediant of `x` and `z`: writing `x = a / b` and `z = e / f` in lowest terms,
-`y = (a + e) / (b + f)`. The fraction `(a + e) / (b + f)` need not be in lowest terms. -/
+/-- *The mediant property of Farey sequences.* If $`x < y < z` are three consecutive terms of
+$`F_n`, then {lean}`y` is the mediant of {lean}`x` and {lean}`z`: writing $`x = a / b` and
+$`z = e / f` in lowest terms, $`y = (a + e) / (b + f)`. The fraction $`(a + e) / (b + f)` need not
+be in lowest terms. -/
 theorem mediant_eq_of_mem_fareySeq (hx : x ∈ fareySeq n) (hy : y ∈ fareySeq n)
     (hz : z ∈ fareySeq n) (hxy : x < y) (hyz : y < z)
     (hcons₁ : ∀ w ∈ fareySeq n, w ∉ Set.Ioo x y) (hcons₂ : ∀ w ∈ fareySeq n, w ∉ Set.Ioo y z) :

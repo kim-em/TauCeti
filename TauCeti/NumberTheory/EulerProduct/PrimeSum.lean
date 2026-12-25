@@ -17,63 +17,69 @@ import Mathlib.NumberTheory.LSeries.WeakPNT
 import TauCeti.Data.Nat.Factorization.PrimePow
 import TauCeti.NumberTheory.Chebyshev.PrimeSumTransfer
 import TauCeti.NumberTheory.LSeries.WienerIkehara.Smoothed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime sums of Satake parameters from the analytic behaviour of an Euler product
 
-Fix for every rational prime `p` finitely many complex numbers `α p j`, `j ∈ ι`, of modulus at
-most `1`; these are the (unitarily normalized) Satake parameters of a unitary representation `ρ`
-of a compact group at the Frobenius class `x_p`, and `∑ j, α p j` is the character value
-`χ_ρ(x_p)`. Their Euler product is
+Fix for every rational prime $`p` finitely many complex numbers $`\alpha p j`, $`j \in \iota`, of
+modulus at most $`1`; these are the (unitarily normalized) Satake parameters of a unitary
+representation $`\rho` of a compact group at the Frobenius class $`x_p`, and $`\sum_j \alpha p j` is
+the character value $`\chi_{\rho}(x_p)`. Their Euler product is
 
-`L(s) = ∏_p ∏_j (1 - α p j p ^ (-s))⁻¹`,
+$`L(s) = \prod_p \prod_j (1 - \alpha p j p^{-s})^{-1}`,
 
-which converges absolutely on `Re s > 1`. Suppose that `L(s) = (s - 1) ^ (-c) M(s)` there, with
-`c ∈ ℤ` and `M` holomorphic and nonvanishing at every point of the closed half-plane `Re s ≥ 1`:
-so `L` continues to a neighbourhood of `Re s ≥ 1` with no zeros or poles there except one of order
-`-c` at `s = 1`. Then
+which converges absolutely on $`\operatorname{Re} s > 1`. Suppose that $`L(s) = (s - 1)^{-c} M(s)`
+there, with $`c \in \mathbb{Z}` and $`M` holomorphic and nonvanishing at every point of the closed
+half-plane $`\operatorname{Re} s \ge 1`: so $`L` continues to a neighbourhood of
+$`\operatorname{Re} s \ge 1` with no zeros or poles there except one of order $`-c` at $`s = 1`.
+Then
 
-`∑_{p ≤ x} ∑ j, α p j = c x / log x + o(x / log x)`.
+$`\sum_{p \le x} \sum_j \alpha p j = c x / \log x + o(x / \log x)`.
 
 This is the analytic half of Serre's equidistribution criterion (Kedlaya, Theorem 24.2), for the
 sequence indexed by the rational primes: applied to every nontrivial irreducible representation of
-the compact group, with `c = 0`, it gives the vanishing of the averages of the nontrivial
-characters over the Frobenius classes. For the trivial character, `ζ(s)` has `c = 1`, and the
+the compact group, with $`c = 0`, it gives the vanishing of the averages of the nontrivial
+characters over the Frobenius classes. For the trivial character, $`\zeta(s)` has $`c = 1`, and the
 statement is the prime number theorem.
 
 ## Proof
 
 * The logarithm of the Euler product is the Dirichlet series with coefficient
-  `(∑ j, α p j ^ (k + 1)) / (k + 1)` at `p ^ (k + 1)`, bounded by `#ι`; so on `Re s > 1`,
-  `L(s)` is the exponential of that series and `-L'(s)/L(s)` is the Dirichlet series with
-  coefficient `log p · ∑ j, α p j ^ (k + 1)` at `p ^ (k + 1)`.
-* Writing `L = (s - 1) ^ (-c) M`, that series is `c / (s - 1) - M'(s) / M(s)`, and `M' / M` is
-  continuous on `Re s ≥ 1`. The coefficients are dominated by `#ι Λ(n)`, whose Dirichlet series
-  `-#ι ζ'/ζ` has the required boundary behaviour, so the Wiener–Ikehara theorem for complex
-  coefficients under a majorant, `TauCeti.LSeries.wienerIkehara_of_norm_le`, gives
-  `∑_{n ≤ x} log p · ∑ j, α p j ^ k = c x + o(x)`.
-* The proper prime powers contribute at most `#ι (ψ(x) - θ(x)) = o(x)`, so
-  `∑_{p ≤ x} log p · ∑ j, α p j = c x + o(x)`
-  (`TauCeti.tendsto_sum_primesLE_div_of_tendsto_sum_Icc_div`).
-* Finally `|∑_{p ≤ x} a_p (log x - log p)| ≤ #ι (π(x) log x - θ(x)) = o(x)` for `|a_p| ≤ #ι`,
-  which replaces `log p` by `log x`
-  (`TauCeti.tendsto_sum_primesLE_mul_log_div_of_tendsto_sum_primesLE_log_mul_div`).
+  $`\left(\sum_j \alpha p j^{k + 1}\right) / (k + 1)` at $`p^{k + 1}`, bounded by $`\#\iota`; so on
+  $`\operatorname{Re} s > 1`, $`L(s)` is the exponential of that series and $`-L'(s)/L(s)` is the
+  Dirichlet series with coefficient $`\log p \cdot \sum_j \alpha p j^{k + 1}` at $`p^{k + 1}`.
+* Writing $`L = (s - 1)^{-c} M`, that series is $`c / (s - 1) - M'(s) / M(s)`, and $`M' / M` is
+  continuous on $`\operatorname{Re} s \ge 1`. The coefficients are dominated by
+  $`\#\iota \Lambda(n)`, whose Dirichlet series $`-\#\iota \zeta'/\zeta` has the required boundary
+  behaviour, so the Wiener–Ikehara theorem for complex coefficients under a majorant,
+  {name}`TauCeti.LSeries.wienerIkehara_of_norm_le`, gives
+  $`\sum_{n \le x} \log p \cdot \sum_j \alpha p j^k = c x + o(x)`.
+* The proper prime powers contribute at most $`\#\iota (\psi(x) - \theta(x)) = o(x)`, so
+  $`\sum_{p \le x} \log p \cdot \sum_j \alpha p j = c x + o(x)`
+  ({name}`TauCeti.tendsto_sum_primesLE_div_of_tendsto_sum_Icc_div`).
+* Finally
+  $`\left|\sum_{p \le x} a_p (\log x - \log p)\right| \le \#\iota (\pi(x) \log x - \theta(x)) = o(x)`
+  for $`|a_p| \le \#\iota`, which replaces $`\log p` by $`\log x`
+  ({name}`TauCeti.tendsto_sum_primesLE_mul_log_div_of_tendsto_sum_primesLE_log_mul_div`).
 
 ## Main results
 
-* `TauCeti.tendsto_sum_primesLE_mul_log_div_of_hasProd_inv_prod_one_sub`: under the hypotheses
-  above, `(∑_{p ≤ x} ∑ j, α p j) · log x / x → c`.
+* {forward}`TauCeti.tendsto_sum_primesLE_mul_log_div_of_hasProd_inv_prod_one_sub`: under the
+  hypotheses above, $`\left(\sum_{p \le x} \sum_j \alpha p j\right) \cdot \log x / x \to c`.
 
 ## Implementation notes
 
-The identification of the Euler product with the exponential of a Dirichlet series follows
-Mathlib's `DirichletCharacter.eulerProduct_log_eq_LSeries`, with the `#ι` local roots of each
+The identification of the Euler product with the exponential of a Dirichlet series follows Mathlib's
+{name}`DirichletCharacter.eulerProduct_log_eq_LSeries`, with the $`\#\iota` local roots of each
 factor in place of a single character value.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, §24.2.
-* J.-P. Serre, *Abelian `l`-adic representations and elliptic curves*, Chapter I, Appendix.
+* K. S. Kedlaya, _Notes on analytic number theory_, §24.2.
+* J.-P. Serre, _Abelian $`l`-adic representations and elliptic curves_, Chapter I, Appendix.
 -/
 
 public section
@@ -85,8 +91,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {α : Nat.Primes → ι → ℂ}
 
-/-- The coefficients of the logarithm of the Euler product `∏_p ∏_j (1 - α p j p ^ (-s))⁻¹`:
-`(∑ j, α p j ^ (k + 1)) / (k + 1)` at `p ^ (k + 1)`, and `0` off the prime powers. -/
+/-- The coefficients of the logarithm of the Euler product
+$`\prod_p \prod_j (1 - \alpha p j p^{-s})^{-1}`: $`\left(\sum_j \alpha p j^{k + 1}\right) / (k + 1)`
+at $`p^{k + 1}`, and $`0` off the prime powers. -/
 private noncomputable def logCoeff (α : Nat.Primes → ι → ℂ) (n : ℕ) : ℂ :=
   if h : IsPrimePow n then
     let pk := Nat.Primes.prodNatEquiv.symm ⟨n, h⟩
@@ -162,7 +169,8 @@ private lemma abscissaOfAbsConv_logCoeff_lt (hα : ∀ p j, ‖α p j‖ ≤ 1) 
     ⟨Fintype.card ι, fun n _ ↦ by simpa using norm_logCoeff_le hα n⟩).trans_lt ?_
   exact_mod_cast (by linarith : (0 : ℝ) + 1 < s.re)
 
-/-- On `Re s > 1` the Euler product is the exponential of the Dirichlet series `logCoeff α`. -/
+/-- On $`\operatorname{Re} s > 1` the Euler product is the exponential of the Dirichlet series
+{lean}`logCoeff α`. -/
 private lemma hasProd_exp_LSeries_logCoeff (hα : ∀ p j, ‖α p j‖ ≤ 1) {s : ℂ} (hs : 1 < s.re) :
     HasProd (fun p : Nat.Primes ↦ (∏ j, (1 - α p j * (p : ℂ) ^ (-s)))⁻¹)
       (exp (LSeries (logCoeff α) s)) := by
@@ -203,8 +211,9 @@ private lemma hasProd_exp_LSeries_logCoeff (hα : ∀ p j, ‖α p j‖ ≤ 1) {
     exact lt_irrefl _ this
   rw [Complex.exp_neg, Complex.exp_log hne]
 
-/-- If the Euler product is `(s - 1) ^ (-c) M(s)` on `Re s > 1`, then the Dirichlet series of the
-coefficients `log p · ∑ j, α p j ^ k`, less the polar part `c / (s - 1)`, is `-M'(s) / M(s)`. -/
+/-- If the Euler product is $`(s - 1)^{-c} M(s)` on $`\operatorname{Re} s > 1`, then the Dirichlet
+series of the coefficients $`\log p \cdot \sum_j \alpha p j^k`, less the polar part $`c / (s - 1)`,
+is $`-M'(s) / M(s)`. -/
 private lemma LSeries_logMul_logCoeff_sub_eq (hα : ∀ p j, ‖α p j‖ ≤ 1) {M : ℂ → ℂ} {c : ℤ}
     (hM : ∀ s : ℂ, 1 ≤ s.re → AnalyticAt ℂ M s) (hM0 : ∀ s : ℂ, 1 ≤ s.re → M s ≠ 0)
     (hprod : ∀ s : ℂ, 1 < s.re →
@@ -235,8 +244,8 @@ private lemma LSeries_logMul_logCoeff_sub_eq (hα : ∀ p j, ‖α p j‖ ≤ 1)
   rw [eq_div_iff hM']
   linear_combination hd'
 
-/-- The Wiener–Ikehara step: the coefficients `log p · ∑ j, α p j ^ k` of `-L'/L` have partial sums
-`c x + o(x)`. -/
+/-- The Wiener–Ikehara step: the coefficients $`\log p \cdot \sum_j \alpha p j^k` of $`-L'/L` have
+partial sums $`c x + o(x)`. -/
 private lemma tendsto_sum_Icc_logMul_logCoeff_div (hα : ∀ p j, ‖α p j‖ ≤ 1) {M : ℂ → ℂ} {c : ℤ}
     (hM : ∀ s : ℂ, 1 ≤ s.re → AnalyticAt ℂ M s) (hM0 : ∀ s : ℂ, 1 ≤ s.re → M s ≠ 0)
     (hprod : ∀ s : ℂ, 1 < s.re →
@@ -271,12 +280,14 @@ private lemma tendsto_sum_Icc_logMul_logCoeff_div (hα : ∀ p j, ‖α p j‖ �
     exact (((hM s hs).deriv.continuousAt.neg).div (hM s hs).continuousAt
       (hM0 s hs)).continuousWithinAt
 
-/-- **Prime sums of Satake parameters from the Euler product** (Kedlaya, Theorem 24.2, for the
-sequence indexed by the rational primes). Let `α p j`, `j ∈ ι`, be complex numbers of modulus at
-most `1`, and suppose that the Euler product `∏_p ∏_j (1 - α p j p ^ (-s))⁻¹` equals
-`(s - 1) ^ (-c) M(s)` on `Re s > 1`, where `c ∈ ℤ` and `M` is holomorphic and nonvanishing at
-every point of the closed half-plane `Re s ≥ 1`. Then the sums `∑_{p ≤ x} ∑ j, α p j` over the
-primes `p ≤ x` are `c x / log x + o(x / log x)`. -/
+/-- *Prime sums of Satake parameters from the Euler product* (Kedlaya, Theorem 24.2, for the
+sequence indexed by the rational primes). Let $`\alpha p j`, $`j \in \iota`, be complex numbers of
+modulus at most $`1`, and suppose that the Euler product
+$`\prod_p \prod_j (1 - \alpha p j p^{-s})^{-1}` equals $`(s - 1)^{-c} M(s)` on
+$`\operatorname{Re} s > 1`, where $`c \in \mathbb{Z}` and {lean}`M` is holomorphic and nonvanishing
+at every point of the closed half-plane $`\operatorname{Re} s \ge 1`. Then the sums
+$`\sum_{p \le x} \sum_j \alpha p j` over the primes $`p \le x` are $`c x / \log x + o(x / \log x)`.
+-/
 theorem tendsto_sum_primesLE_mul_log_div_of_hasProd_inv_prod_one_sub (hα : ∀ p j, ‖α p j‖ ≤ 1)
     {M : ℂ → ℂ} {c : ℤ}
     (hM : ∀ s : ℂ, 1 ≤ s.re → AnalyticAt ℂ M s) (hM0 : ∀ s : ℂ, 1 ≤ s.re → M s ≠ 0)

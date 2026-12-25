@@ -13,23 +13,28 @@ import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.MulChar.Valuation
 import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations of Gauss sums
 
-The values of additive and multiplicative characters of finite rings are `0` or roots of unity,
-so a Gauss sum has valuation at most `1` for every valuation of the coefficients. Over a finite
+The values of additive and multiplicative characters of finite rings are $`0` or roots of unity,
+so a Gauss sum has valuation at most $`1` for every valuation of the coefficients. Over a finite
 field, with a primitive additive character, a Gauss sum is a unit at every place not above the
-characteristic, by `g(χ, ψ) g(χ⁻¹, ψ⁻¹) = #F`.
+characteristic, by $`g(\chi, \psi) g(\chi^{-1}, \psi^{-1}) = \#F`.
 
 ## Main results
 
-* `Valuation.map_gaussSum_le_one`, `Valuation.map_gaussSum_eq_one`: a Gauss sum has valuation at
-  most `1` for every valuation of the coefficients, and valuation `1`, that is, it is a unit, when
-  the valuation is trivial on the characteristic `p` of the finite field and `ψ` is primitive.
-* `Valuation.map_gaussSum_mul_div_sub_one_lt_one`: for `ψ` primitive, if `η` is congruent to
-  `1` at a valuation `v` on the units, then so is `g(χ η, ψ) / g(χ, ψ)`. Above `p` this is trivial,
-  since there the congruence forces `η = 1`.
+* {forward}`Valuation.map_gaussSum_le_one`, {forward}`Valuation.map_gaussSum_eq_one`: a Gauss sum
+  has valuation at most $`1` for every valuation of the coefficients, and valuation $`1`, that is,
+  it is a unit, when the valuation is trivial on the characteristic $`p` of the finite field and
+  $`\psi` is primitive.
+* {forward}`Valuation.map_gaussSum_mul_div_sub_one_lt_one`: for $`\psi` primitive, if $`\eta` is
+  congruent to $`1` at a valuation $`v` on the units, then so is
+  $`g(\chi \eta, \psi) / g(\chi, \psi)`. Above $`p` this is trivial, since there the congruence
+  forces $`\eta = 1`.
 -/
 
 public section
@@ -41,7 +46,7 @@ section Ring
 variable {R' Γ₀ : Type*} [CommRing R'] [LinearOrderedCommMonoidWithZero Γ₀]
   (v : Valuation R' Γ₀)
 
-/-- A Gauss sum over a finite ring has valuation at most `1` for every valuation of the
+/-- A Gauss sum over a finite ring has valuation at most $`1` for every valuation of the
 coefficients. -/
 theorem map_gaussSum_le_one {R : Type*} [CommRing R] [Fintype R] (χ : MulChar R R')
     (ψ : AddChar R R') : v (gaussSum χ ψ) ≤ 1 :=
@@ -51,10 +56,11 @@ theorem map_gaussSum_le_one {R : Type*} [CommRing R] [Fintype R] (χ : MulChar R
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- **Gauss sums are units away from the characteristic.** For a primitive additive character
-`ψ` of a finite field `F` and a valuation `v` with `v p = 1`, `p` the characteristic of `F`, every
-Gauss sum `g(χ, ψ)` has valuation `1`. For `χ ≠ 1`, both factors of
-`g(χ, ψ) g(χ⁻¹, ψ⁻¹) = #F` have valuation at most `1`; for `χ = 1`, `g(1, ψ) = -1`. -/
+/-- *Gauss sums are units away from the characteristic.* For a primitive additive character
+{lean}`ψ` of a finite field {lean}`F` and a valuation {lean}`v` with $`v(p) = 1`, $`p` the
+characteristic of {lean}`F`, every Gauss sum $`g(\chi, \psi)` has valuation $`1`. For $`\chi \ne 1`,
+both factors of $`g(\chi, \psi) g(\chi^{-1}, \psi^{-1}) = \#F` have valuation at most $`1`; for
+$`\chi = 1`, $`g(1, \psi) = -1`. -/
 theorem map_gaussSum_eq_one [IsDomain R'] (hv : v (ringChar F : R') = 1) (χ : MulChar F R')
     {ψ : AddChar F R'} (hψ : ψ.IsPrimitive) : v (gaussSum χ ψ) = 1 := by
   rcases eq_or_ne χ 1 with rfl | hχ
@@ -72,11 +78,12 @@ section Field
 variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)
   {F : Type*} [Field F] [Fintype F]
 
-/-- For a primitive additive character `ψ`, changing `χ` by a character `η` that is congruent to
-`1` at `v` on the units changes the Gauss sum by a factor congruent to `1` at `v`. When `v p = 1`
-for the characteristic `p`, the difference `g(χ η, ψ) - g(χ, ψ) = ∑ χ(a) (η(a) - 1) ψ(a)` is small
-and `g(χ, ψ)` is a unit. When `v p < 1`, the values of `η` on the units are `(q - 1)`-st roots
-of unity, and `q - 1` is prime to `p`, so the congruence forces `η = 1`. -/
+/-- For a primitive additive character {lean}`ψ`, changing {lean}`χ` by a character {lean}`η` that
+is congruent to $`1` at {lean}`v` on the units changes the Gauss sum by a factor congruent to $`1`
+at {lean}`v`. When $`v(p) = 1` for the characteristic $`p`, the difference
+$`g(\chi \eta, \psi) - g(\chi, \psi) = \sum \chi(a) (\eta(a) - 1) \psi(a)` is small and
+$`g(\chi, \psi)` is a unit. When $`v(p) < 1`, the values of {lean}`η` on the units are $`(q - 1)`-st
+roots of unity, and $`q - 1` is prime to $`p`, so the congruence forces $`\eta = 1`. -/
 theorem map_gaussSum_mul_div_sub_one_lt_one (χ : MulChar F K) {η : MulChar F K}
     (hη : ∀ a : Fˣ, v (η a - 1) < 1) {ψ : AddChar F K} (hψ : ψ.IsPrimitive) :
     v (gaussSum (χ * η) ψ / gaussSum χ ψ - 1) < 1 := by

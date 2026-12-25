@@ -8,50 +8,64 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.UpperUnit
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Coset
 public import Mathlib.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisting character of the `χ`-twisted `Γ₀(N)` Hecke ring
+# The twisting character of the $`\chi`-twisted $`\Gamma_0(N)` Hecke ring
 
-`Delta0UpperUnit` sends an element of `Δ₀(N)` to the unit its integral witness has in the
-upper-left corner mod `N`. Composing with a Dirichlet character `χ : (ZMod N)ˣ →* ℂˣ` gives
+{forward_lean (ns := HeckeRing.GL2)}`Delta0UpperUnit` sends an element of $`\Delta_0(N)` to the unit
+its integral witness has in the upper-left corner mod $`N`. Composing with a Dirichlet character
+{forward_lean (ns := HeckeRing.GL2)}`(χ : (ZMod N)ˣ →* ℂˣ)` gives
 
 ```
 delta0NebentypusChar χ : Δ₀(N) →* ℂˣ
 ```
 
-the coefficient the `χ`-twisted double-coset operator attaches to a monoid element.
+the coefficient the $`\chi`-twisted double-coset operator attaches to a monoid element.
 
-It is **not** an extension of the nebentypus along `Γ₀(N) → Δ₀(N)`, and the direction matters:
-`delta0NebentypusChar_mapGL` records that on `Γ₀(N)` it restricts to the *inverse* of
-`χ ∘ Gamma0Map`, the character `modFormCharSpace` is defined by. That is the convention rather
-than an accident — the twisted operator *divides* by the character, each representative
-contributing `χ(·)⁻¹ • (f ∣[k] ·)`, so the value attached to a monoid element is the reciprocal
-of the one attached to a group element acting on forms. It is inherited directly from
-`Delta0UpperUnit_mapGL`, where the inverse first appears.
+It is *not* an extension of the nebentypus along $`\Gamma_0(N) \to \Delta_0(N)`, and the direction
+matters: {forward (full := HeckeRing.GL2.delta0NebentypusChar_mapGL)}`delta0NebentypusChar_mapGL`
+records that on $`\Gamma_0(N)` it restricts to the _inverse_ of $`\chi \circ`
+{name (full := CongruenceSubgroup.Gamma0Map)}`Gamma0Map`, the character
+{name (scope := "TauCeti.NumberTheory.ModularForms.DiamondOperators")}`TauCeti.modFormCharSpace`
+is defined by. That is the convention rather than an accident — the twisted operator _divides_ by
+the character, each representative contributing $`\chi(\cdot)^{-1} \cdot (f \mid[k] \cdot)`, so the
+value attached to a monoid element is the reciprocal of the one attached to a group element acting
+on forms. It is inherited directly from
+{name (full := HeckeRing.GL2.Delta0UpperUnit_mapGL)}`Delta0UpperUnit_mapGL`, where the inverse first
+appears.
 
 ## Main definitions
 
-* `HeckeRing.GL2.delta0NebentypusChar`: the twisting character `Δ₀(N) →* ℂˣ`.
+* {forward}`HeckeRing.GL2.delta0NebentypusChar`: the twisting character a monoid homomorphism from
+  $`\Delta_0(N)` to $`\mathbb{C}^\times`.
 
 ## Main results
 
-* `HeckeRing.GL2.delta0NebentypusChar_apply`: the defining equation, `@[simp]`. It is the only
-  route to that equation from outside this file: the definition's body is not exposed, so
-  downstream neither `rfl`, `unfold`, `simp [delta0NebentypusChar]` nor `MonoidHom.comp_apply`
-  can recover it — but plain `simp` does, *through this lemma*.
-* `HeckeRing.GL2.delta0NebentypusChar_mapGL`: on `Γ₀(N)` it is inverse to `χ ∘ Gamma0Map`.
-* `HeckeRing.GL2.delta0NebentypusChar_natDiagGL`: its value on a positive natural diagonal.
+* {forward}`HeckeRing.GL2.delta0NebentypusChar_apply`: the defining equation, {attr}`@[simp]`. It is
+  the only route to that equation from outside this file: the definition's body is not exposed, so
+  downstream neither {name}`rfl`, {tactic}`unfold`, {tactic}`simp [delta0NebentypusChar]` nor
+  {name}`MonoidHom.comp_apply` can recover it — but plain {tactic}`simp` does, _through this lemma_.
+* {forward}`HeckeRing.GL2.delta0NebentypusChar_mapGL`: on $`\Gamma_0(N)` it is inverse to
+  $`\chi \circ` {name (full := CongruenceSubgroup.Gamma0Map)}`Gamma0Map`.
+* {forward}`HeckeRing.GL2.delta0NebentypusChar_natDiagGL`: its value on a positive natural diagonal.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5 (Hecke operators with nebentypus).
-* Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck),
-  [`HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean`](https://github.com/CBirkbeck/AINTLIB) at
-  commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, declaration
-  `delta0NebentypusDeltaChar`. The source builds the character as a bare `MonoidHom` with
-  `map_one'`/`map_mul'` discharged by hand from its `Classical.choose` witness API; here those
-  obligations are already carried by `Delta0UpperUnit`, so the character is a composition.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5 (Hecke operators with nebentypus).
+* Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck),
+  [HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean](https://github.com/CBirkbeck/AINTLIB) at commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], declaration
+  delta0NebentypusDeltaChar. The source builds the character as a bare {name}`MonoidHom` with
+  {name (full := OneHom.map_one')}`map_one'`/{name (full := MonoidHom.map_mul')}`map_mul'`
+  discharged by hand from its {name}`Classical.choose` witness API; here those obligations are
+  already carried by {forward_lean (ns := HeckeRing.GL2)}`Delta0UpperUnit`, so the character is a
+  composition.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -62,9 +76,9 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- **The twisting character of the `χ`-twisted `Γ₀(N)` Hecke ring**: `χ` of the upper-left
-unit of an integral witness. Multiplicativity is inherited from `Delta0UpperUnit`, which is
-already a `MonoidHom`, so no hypothesis is needed on `χ` beyond being one. -/
+/-- *The twisting character of the {lean}`χ`-twisted $`\Gamma_0(N)` Hecke ring*: {lean}`χ` of the
+upper-left unit of an integral witness. Multiplicativity is inherited from {name}`Delta0UpperUnit`,
+which is already a {name}`MonoidHom`, so no hypothesis is needed on {lean}`χ` beyond being one. -/
 noncomputable def delta0NebentypusChar (χ : (ZMod N)ˣ →* ℂˣ) : Delta0 N →* ℂˣ :=
   χ.comp (Delta0UpperUnit N)
 
@@ -76,7 +90,7 @@ noncomputable def delta0NebentypusChar (χ : (ZMod N)ˣ →* ℂˣ) : Delta0 N �
 -- to the equation from outside the file. Inside the defining module the body is visible, and the
 -- parenthesised `(rfl)` elaborates against it where a bare `rfl` would export the defeq and be
 -- refused.
-/-- **The defining equation**: the twisting character is `χ` of the upper-left unit. -/
+/-- *The defining equation*: the twisting character is {lean}`χ` of the upper-left unit. -/
 @[simp] lemma delta0NebentypusChar_apply (χ : (ZMod N)ˣ →* ℂˣ) (g : Delta0 N) :
     delta0NebentypusChar N χ g = χ (Delta0UpperUnit N g) := (rfl)
 
@@ -85,10 +99,10 @@ noncomputable def delta0NebentypusChar (χ : (ZMod N)ˣ →* ℂˣ) : Delta0 N �
 -- `Delta0UpperUnit_mapGL` and `map_inv`. Measured — tagging both makes `simpNF` report
 -- "simp can prove this" on this lemma. It is kept as the named specialization because that is
 -- the form the twisted Hecke ring cites.
-/-- **On `Γ₀(N)` the twisting character is inverse to the nebentypus.** `Delta0UpperUnit`
-restricts to the inverse of `Gamma0Map` there, because `ad ≡ 1`; applying `χ` carries the
-inverse across. Reading this character as an extension of the nebentypus and dropping the
-inverse would negate every twist downstream. -/
+/-- *On $`\Gamma_0(N)` the twisting character is inverse to the nebentypus.* {name}`Delta0UpperUnit`
+restricts to the inverse of {name}`Gamma0Map` there, because $`ad \equiv 1`; applying {lean}`χ`
+carries the inverse across. Reading this character as an extension of the nebentypus and dropping
+the inverse would negate every twist downstream. -/
 lemma delta0NebentypusChar_mapGL (χ : (ZMod N)ˣ →* ℂˣ) (γ : Gamma0 N) :
     delta0NebentypusChar N χ ⟨_, mapGL_mem_Delta0 N γ⟩ =
       (χ ((Gamma0Map N).toHomUnits γ))⁻¹ := by

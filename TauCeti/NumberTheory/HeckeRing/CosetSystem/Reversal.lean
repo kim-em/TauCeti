@@ -7,13 +7,16 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 import TauCeti.GroupTheory.DoubleCoset.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal of Hecke edges on double coset classes
 
-For a free action of `Γ` on the left cosets `G / K`, a class representative and a left coset in
-`K t K` specify an edge. The same edge, read from its other end, is specified by the new class
-and a left coset in `K t⁻¹ K`. This retains multiplicities when distinct edges have the same two
+For a free action of $`\Gamma` on the left cosets $`G / K`, a class representative and a left coset
+in $`K t K` specify an edge. The same edge, read from its other end, is specified by the new class
+and a left coset in $`K t^{-1} K`. This retains multiplicities when distinct edges have the same two
 endpoints; the bijection is on labelled edges, not on pairs of vertices.
 
 The two coset systems can be chosen independently and need not be finite. Class representatives
@@ -21,30 +24,36 @@ can be chosen to meet additional local requirements, such as integrality at the 
 
 ## Main definitions
 
-* `Subgroup.IsCosetSystem.IsReverseEdge rep a b x y`: the labelled edge `y` is the edge `x` read
-  from its other end.
-* `Subgroup.IsCosetSystem.reverseEdgeEquiv`: at a free level, reversal is a bijection from edges
-  labelled by a coset system of `K t K` to edges labelled by a coset system of `K t⁻¹ K`.
+* {forward}`Subgroup.IsCosetSystem.IsReverseEdge` applied to $`\operatorname{rep}`, $`a`, $`b`,
+  $`x`, $`y`: the labelled edge $`y` is the edge $`x` read from its other end.
+* {forward}`Subgroup.IsCosetSystem.reverseEdgeEquiv`: at a free level, reversal is a bijection from
+  edges labelled by a coset system of $`K t K` to edges labelled by a coset system of $`K t^{-1} K`.
 
 ## Main results
 
-* `Subgroup.IsCosetSystem.exists_isReverseEdge`: every labelled edge has a reverse labelled by any
-  family whose left cosets cover `K t⁻¹ K`, without any freeness assumption.
-* `Subgroup.IsCosetSystem.IsReverseEdge.eq_of_free`: at a free level the reverse is unique.
-* `Subgroup.IsCosetSystem.reverseEdgeEquiv_apply_eq_iff` and
-  `Subgroup.IsCosetSystem.reverseEdgeEquiv_symm_apply_eq_iff`: the equivalence and its inverse are
-  characterized by `IsReverseEdge`.
+* {forward}`Subgroup.IsCosetSystem.exists_isReverseEdge`: every labelled edge has a reverse labelled
+  by any family whose left cosets cover $`K t^{-1} K`, without any freeness assumption.
+* {forward}`Subgroup.IsCosetSystem.IsReverseEdge.eq_of_free`: at a free level the reverse is unique.
+* {forward}`Subgroup.IsCosetSystem.reverseEdgeEquiv_apply_eq_iff` and
+  {forward}`Subgroup.IsCosetSystem.reverseEdgeEquiv_symm_apply_eq_iff`: the equivalence and its
+  inverse are characterized by
+  {forward (full := Subgroup.IsCosetSystem.IsReverseEdge)}`IsReverseEdge`.
 
 ## Attribution
 
 Adapted from Tau Ceti PR #51025 by sqrt-of-2.
 
 The bijection isolates the change of edge indexing in the declaration
-`New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric` of the file
-`grh/src/New/UpperBound/Divisibility/HeckeEdges.lean` of [lsernau/grh-lean][short-proof]
-(revision `72fead1`, Copyright 2026 Anthropic, PBC, released under the Apache 2.0 license).
+[`New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric`][HeckeEdges-403] of the file
+[grh/src/New/UpperBound/Divisibility/HeckeEdges.lean][HeckeEdges] of [lsernau/grh-lean][short-proof]
+(revision [72fead1][grhlean-72fead1], Copyright 2026 Anthropic, PBC, released under the Apache 2.0
+license).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean
+
+[HeckeEdges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean
+[HeckeEdges-403]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean#L403
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,15 +67,15 @@ variable {ι κ : Type*} {a : ι → G} {b : κ → G}
 variable {rep : DoubleCoset.Quotient (Γ : Set G) K → G}
 
 /-- The two labelled edges represent opposite orientations of one edge if a single element of
-`Γ` translates the endpoints of the second edge to those of the first, in reverse order. -/
+{lean}`Γ` translates the endpoints of the second edge to those of the first, in reverse order. -/
 def IsReverseEdge (rep : DoubleCoset.Quotient (Γ : Set G) K → G) (a : ι → G) (b : κ → G)
     (x : DoubleCoset.Quotient (Γ : Set G) K × ι)
     (y : DoubleCoset.Quotient (Γ : Set G) K × κ) : Prop :=
   ∃ γ ∈ Γ, (QuotientGroup.mk (γ * rep y.1) : G ⧸ K) = QuotientGroup.mk (rep x.1 * a x.2) ∧
     (QuotientGroup.mk (γ * (rep y.1 * b y.2)) : G ⧸ K) = QuotientGroup.mk (rep x.1)
 
-/-- Unfolding `IsReverseEdge`: one `γ ∈ Γ` sends the endpoints of `y` to those of `x`, in reverse
-order. -/
+/-- Unfolding {name}`IsReverseEdge`: one $`\gamma \in \Gamma` sends the endpoints of {lean}`y` to
+those of {lean}`x`, in reverse order. -/
 theorem isReverseEdge_iff {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
     {y : DoubleCoset.Quotient (Γ : Set G) K × κ} :
     IsReverseEdge rep a b x y ↔
@@ -74,7 +83,8 @@ theorem isReverseEdge_iff {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
         (QuotientGroup.mk (γ * (rep y.1 * b y.2)) : G ⧸ K) = QuotientGroup.mk (rep x.1) :=
   Iff.rfl
 
-/-- Reversal is symmetric: the inverse element `γ⁻¹ ∈ Γ` witnesses the opposite relation. -/
+/-- Reversal is symmetric: the inverse element $`\gamma^{-1} \in \Gamma` witnesses the opposite
+relation. -/
 theorem IsReverseEdge.symm {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
     {y : DoubleCoset.Quotient (Γ : Set G) K × κ}
     (h : IsReverseEdge rep a b x y) : IsReverseEdge rep b a y x := by
@@ -92,8 +102,9 @@ theorem IsReverseEdge.fst_eq_mk_mul {x : DoubleCoset.Quotient (Γ : Set G) K × 
   exact hy.symm.trans <| mk_eq_of_doubleCoset_eq
     (doubleCoset_eq_of_mem (mem_doubleCoset_of_quotient_eq hγ h₁.symm)).symm
 
-/-- Given a factorization of the forward endpoint as `γ * rep y.1 * k`, the reverse label is the
-left coset of `k * (a x.2)⁻¹`. This formula allows the label to be read from local coordinates. -/
+/-- Given a factorization of the forward endpoint as {lean}`γ * rep y.1 * k`, the reverse label is
+the left coset of {lean}`k * (a x.2)⁻¹`. This formula allows the label to be read from local
+coordinates. -/
 theorem IsReverseEdge.of_mul_eq {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
     {y : DoubleCoset.Quotient (Γ : Set G) K × κ} {γ k : G} (hγ : γ ∈ Γ) (hk : k ∈ K)
     (hxy : rep x.1 * a x.2 = γ * rep y.1 * k)
@@ -104,8 +115,8 @@ theorem IsReverseEdge.of_mul_eq {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
   · rw [← mul_inv_cancel_right (rep x.1) (a x.2), hxy, mul_assoc (γ * rep y.1), ← mul_assoc,
       QuotientGroup.mk_mul_left_cancel_iff, hreverse]
 
-/-- Every labelled edge whose label lies in `KtK` has a reverse edge labelled by any family `b`
-whose left cosets cover `Kt⁻¹K`; no freeness is needed. -/
+/-- Every labelled edge whose label lies in $`KtK` has a reverse edge labelled by any family
+{lean}`b` whose left cosets cover $`Kt^{-1}K`; no freeness is needed. -/
 theorem exists_isReverseEdge (hcover : doubleCoset t⁻¹ K K ⊆ ⋃ j, b j • (K : Set G))
     (hrep : ∀ q, DoubleCoset.mk Γ K (rep q) = q) (x : DoubleCoset.Quotient (Γ : Set G) K × ι)
     (ha : a x.2 ∈ doubleCoset t K K) : ∃ y, IsReverseEdge rep a b x y := by
@@ -118,8 +129,8 @@ theorem exists_isReverseEdge (hcover : doubleCoset t⁻¹ K K ⊆ ⋃ j, b j •
   exact ⟨(y, j), IsReverseEdge.of_mul_eq hγ hk hxy
     (QuotientGroup.eq.mpr ((mem_leftCoset_iff _).mp hj)).symm⟩
 
-/-- If no nontrivial `γ ∈ Γ` fixes the coset `rep y.1 K` and the labels `b` give distinct cosets,
-the reverse edge is unique. -/
+/-- If no nontrivial $`\gamma \in \Gamma` fixes the coset {lean}`rep y.1 • (K : Set G)` and the
+labels {lean}`b` give distinct cosets, the reverse edge is unique. -/
 theorem IsReverseEdge.eq_of_free {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
     {y z : DoubleCoset.Quotient (Γ : Set G) K × κ}
     (hy : IsReverseEdge rep a b x y) (hz : IsReverseEdge rep a b x z)
@@ -139,8 +150,9 @@ theorem IsReverseEdge.eq_of_free {x : DoubleCoset.Quotient (Γ : Set G) K × ι}
   rw [QuotientGroup.mk_mul_left_cancel_iff, QuotientGroup.mk_mul_left_cancel_iff] at h
   exact Prod.ext hc (hb h)
 
-/-- Reversal gives a bijection from edges labelled by a coset system of `K t K` to edges labelled
-by a coset system of `K t⁻¹ K`. No finiteness of the class space or coset systems is required. -/
+/-- Reversal gives a bijection from edges labelled by a coset system of $`K t K` to edges labelled
+by a coset system of $`K t^{-1} K`. No finiteness of the class space or coset systems is required.
+-/
 noncomputable def reverseEdgeEquiv (ha : IsCosetSystem K K t a) (hb : IsCosetSystem K K t⁻¹ b)
     (hrep : ∀ q, DoubleCoset.mk Γ K (rep q) = q)
     (hfree : ∀ g γ : G, γ ∈ Γ → g⁻¹ * γ * g ∈ K → γ = 1) :
@@ -155,7 +167,7 @@ noncomputable def reverseEdgeEquiv (ha : IsCosetSystem K K t a) (hb : IsCosetSys
     right_inv := fun y ↦ (hf (hg y).choose).choose_spec.eq_of_free (hg y).choose_spec.symm
       (hrep _) (hrep _) hb.injective (hfree _) }
 
-/-- The forward map of `reverseEdgeEquiv` is the chosen reverse edge. -/
+/-- The forward map of {name}`reverseEdgeEquiv` is the chosen reverse edge. -/
 private theorem reverseEdgeEquiv_apply (ha : IsCosetSystem K K t a)
     (hb : IsCosetSystem K K t⁻¹ b) (hrep : ∀ q, DoubleCoset.mk Γ K (rep q) = q)
     (hfree : ∀ g γ : G, γ ∈ Γ → g⁻¹ * γ * g ∈ K → γ = 1)
@@ -164,8 +176,8 @@ private theorem reverseEdgeEquiv_apply (ha : IsCosetSystem K K t a)
       (exists_isReverseEdge hb.doubleCoset_subset_iUnion hrep x (ha.mem_doubleCoset x.2)).choose :=
   rfl
 
-/-- An output of the equivalence is the reverse edge exactly when one element of `Γ` translates
-both of its left-coset endpoints to those of the input, in reverse order. -/
+/-- An output of the equivalence is the reverse edge exactly when one element of {lean}`Γ`
+translates both of its left-coset endpoints to those of the input, in reverse order. -/
 theorem reverseEdgeEquiv_apply_eq_iff (ha : IsCosetSystem K K t a)
     (hb : IsCosetSystem K K t⁻¹ b) (hrep : ∀ q, DoubleCoset.mk Γ K (rep q) = q)
     (hfree : ∀ g γ : G, γ ∈ Γ → g⁻¹ * γ * g ∈ K → γ = 1)
@@ -185,7 +197,7 @@ theorem reverseEdgeEquiv_apply_eq_iff (ha : IsCosetSystem K K t a)
     (ha.reverseEdgeEquiv hb hrep hfree x).1 = DoubleCoset.mk Γ K (rep x.1 * a x.2) :=
   ((ha.reverseEdgeEquiv_apply_eq_iff hb hrep hfree x _).mp rfl).fst_eq_mk_mul (hrep _)
 
-/-- The inverse of `reverseEdgeEquiv` is characterized by the same relation. -/
+/-- The inverse of {name}`reverseEdgeEquiv` is characterized by the same relation. -/
 theorem reverseEdgeEquiv_symm_apply_eq_iff (ha : IsCosetSystem K K t a)
     (hb : IsCosetSystem K K t⁻¹ b) (hrep : ∀ q, DoubleCoset.mk Γ K (rep q) = q)
     (hfree : ∀ g γ : G, γ ∈ Γ → g⁻¹ * γ * g ∈ K → γ = 1)

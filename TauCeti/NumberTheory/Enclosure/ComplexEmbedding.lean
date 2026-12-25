@@ -12,86 +12,103 @@ import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.NumberTheory.Multiquadratic.Prime.Radicands
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex embeddings of a number field pinned by isolating boxes
 
-Let `K` be a field over `ℚ` with a power basis `pb`, generator `θ` and minimal polynomial
-`f = minpoly ℚ θ` of degree `d`. A ring homomorphism `σ : K →+* ℂ` is determined by the root
-`σ θ` of `f`, so an archimedean embedding of `K` is recorded exactly by a rational rectangle
-`R × I` of `ℂ` containing exactly one complex root `z` of `f`
-(`TauCeti.ComplexEmbeddingDatum pb`). Its embedding `σ_c` is `PowerBasis.lift pb z`, the unique
-embedding with `σ_c θ = z`; it is also the only embedding sending `θ` into the rectangle. No
-numerical root is ever asserted to be exact: the proof that the rectangle contains exactly one
-root is part of the datum.
+Let $`K` be a field over $`\mathbb{Q}` with a power basis $`\mathit{pb}`, generator $`\theta` and
+minimal polynomial $`f = \operatorname{minpoly}(\mathbb{Q}, \theta)` of degree $`d`. A ring
+homomorphism $`\sigma` from $`K` to $`\mathbb{C}` is determined by the root $`\sigma \theta` of
+$`f`, so an archimedean embedding of $`K` is recorded exactly by a rational rectangle $`R \times I`
+of $`\mathbb{C}` containing exactly one complex root $`z` of $`f`
+({forward}`TauCeti.ComplexEmbeddingDatum` for $`\mathit{pb}` (pb)). Its embedding $`\sigma_c` is
+{name}`PowerBasis.lift` applied to pb and $`z`, the unique embedding with $`\sigma_c \theta = z`; it
+is also the only embedding sending $`\theta` into the rectangle. No numerical root is ever asserted
+to be exact: the proof that the rectangle contains exactly one root is part of the datum.
 
-For `α ∈ K` with power-basis coordinates `(a_0, …, a_{d-1})`, `σ_c α = Σ_j a_j z^j`. If the
-rectangle lies in the square with rational center `w = w₁ + w₂ i` and half-width `r`, and
-`M = |w₁| + |w₂| + 2r`, then `|z - w| ≤ 2r` and `|z|, |w| ≤ M`, so
+For $`\alpha \in K` with power-basis coordinates $`(a_0, \ldots, a_{d-1})`,
+$`\sigma_c \alpha = \Sigma_j a_j z^j`. If the rectangle lies in the square with rational center
+$`w = w_1 + w_2 i` and half-width $`r`, and $`M = |w_1| + |w_2| + 2r`, then $`|z - w| \le 2r` and
+$`|z|, |w| \le M`, so
 
-`|σ_c α - Σ_j a_j w^j| ≤ 2r · Σ_j j·|a_j|·M^(j-1)`.
+$`|\sigma_c \alpha - \Sigma_j a_j w^j| \le 2r \cdot \Sigma_j j\cdot|a_j|\cdot M^{j-1}`.
 
-The approximation `Σ_j a_j w^j` lies in `ℚ(i)`, realised as `QuadraticAlgebra ℚ (-1) 0`, so this
-gives a rational box enclosing `σ_c α` (`TauCeti.ComplexEmbeddingDatum.enclosure`). Bisecting the
-rectangle (`TauCeti.ComplexEmbeddingDatum.refine`) keeps the root and the embedding and makes the
-enclosure of `σ_c α` as precise as desired. If the box of any `ComplexEnclosure` of `σ_c α`
-excludes zero, then `α ≠ 0` (`TauCeti.ComplexEmbeddingDatum.ne_zero_of_zero_notMem_box`).
+The approximation $`\Sigma_j a_j w^j` lies in $`\mathbb{Q}(i)`, realised as
+{lean}`QuadraticAlgebra ℚ (-1) 0`, so this gives a rational box enclosing $`\sigma_c \alpha`
+({forward}`TauCeti.ComplexEmbeddingDatum.enclosure`). Bisecting the rectangle
+({forward}`TauCeti.ComplexEmbeddingDatum.refine`) keeps the root and the embedding and makes the
+enclosure of $`\sigma_c \alpha` as precise as desired. If the box of any
+{forward_lean (ns := TauCeti.ComplexEmbeddingDatum)}`ComplexEnclosure` of $`\sigma_c \alpha`
+excludes zero, then $`\alpha \ne 0`
+({forward}`TauCeti.ComplexEmbeddingDatum.ne_zero_of_zero_notMem_box`).
 
-Every embedding `K →+* ℂ` has a datum, and a family of at least `[K : ℚ]` data with pairwise
-disjoint rectangles lists every embedding of `K`. A rectangle whose imaginary side is
-symmetric about `0` pins a real embedding, and two data define the same infinite place exactly
-when their roots are equal or complex conjugate.
+Every embedding from $`K` to $`\mathbb{C}` has a datum, and a family of at least $`[K : \mathbb{Q}]`
+data with pairwise disjoint rectangles lists every embedding of $`K`. A rectangle whose imaginary
+side is symmetric about $`0` pins a real embedding, and two data define the same infinite place
+exactly when their roots are equal or complex conjugate.
 
 ## Main definitions
 
-* `TauCeti.ComplexEmbeddingDatum pb`: rational intervals `R` and `I` such that exactly one
-  complex root of `minpoly ℚ pb.gen` lies in the rectangle `R × I`.
-* `TauCeti.ComplexEmbeddingDatum.root`, `TauCeti.ComplexEmbeddingDatum.embedding`: the root in
-  the rectangle and the embedding `PowerBasis.lift pb root : K →+* ℂ`.
-* `TauCeti.ComplexEmbeddingDatum.toRootIsolation`, `TauCeti.ComplexEmbeddingDatum.ofRootIsolation`:
-  a datum is a root isolation of `pb.gen` by its minimal polynomial and a rectangle, and every root
-  isolation of `pb.gen` by a rectangle is a datum.
-* `TauCeti.ComplexEmbeddingDatum.reEnclosure`, `TauCeti.ComplexEmbeddingDatum.imEnclosure`: the
-  sides of the rectangle as real enclosures of the real and imaginary parts of `σ_c pb.gen`.
-* `TauCeti.ComplexEmbeddingDatum.reEnclosureOfIsReal`: for a real embedding `σ_c`, the real side
-  of the rectangle as a real enclosure of `σ_c pb.gen` in `ℝ`.
-* `TauCeti.ComplexEmbeddingDatum.refine c k`: the datum whose rectangle is bisected `k` times.
-* `TauCeti.ComplexEmbeddingDatum.approx`, `TauCeti.ComplexEmbeddingDatum.errorBound`,
-  `TauCeti.ComplexEmbeddingDatum.enclosure`: the approximation `Σ_j a_j w^j ∈ ℚ(i)` of `σ_c α` at
-  the center `w` of the rectangle, its rational error bound `ρ`, and the complex enclosure of
-  `σ_c α` with center `Σ_j a_j w^j` and half-widths `ρ`.
+* {forward}`TauCeti.ComplexEmbeddingDatum` for $`\mathit{pb}` (pb): rational intervals $`R` and $`I`
+  such that exactly one complex root of $`\operatorname{minpoly}(\mathbb{Q}, \theta)` lies in the
+  rectangle $`R \times I`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.root`, {forward}`TauCeti.ComplexEmbeddingDatum.embedding`:
+  the root in the rectangle and the embedding {name}`PowerBasis.lift` applied to pb and the root, a
+  ring homomorphism from $`K` to $`\mathbb{C}`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.toRootIsolation`,
+  {forward}`TauCeti.ComplexEmbeddingDatum.ofRootIsolation`: a datum is a root isolation of $`\theta`
+  by its minimal polynomial and a rectangle, and every root isolation of $`\theta` by a rectangle is
+  a datum.
+* {forward}`TauCeti.ComplexEmbeddingDatum.reEnclosure`,
+  {forward}`TauCeti.ComplexEmbeddingDatum.imEnclosure`: the sides of the rectangle as real
+  enclosures of the real and imaginary parts of $`\sigma_c \theta`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.reEnclosureOfIsReal`: for a real embedding $`\sigma_c`,
+  the real side of the rectangle as a real enclosure of $`\sigma_c \theta` in $`\mathbb{R}`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.refine` applied to $`c` and $`k`: the datum whose
+  rectangle is bisected $`k` times.
+* {forward}`TauCeti.ComplexEmbeddingDatum.approx`,
+  {forward}`TauCeti.ComplexEmbeddingDatum.errorBound`,
+  {forward}`TauCeti.ComplexEmbeddingDatum.enclosure`: the approximation
+  $`\Sigma_j a_j w^j \in \mathbb{Q}(i)` of $`\sigma_c \alpha` at the center $`w` of the rectangle,
+  its rational error bound $`\rho`, and the complex enclosure of $`\sigma_c \alpha` with center
+  $`\Sigma_j a_j w^j` and half-widths $`\rho`.
 
 ## Main results
 
-* `TauCeti.ComplexEmbeddingDatum.eq_embedding_iff`: an embedding `σ : K →+* ℂ` is `σ_c` exactly
-  when `σ pb.gen` lies in the rectangle.
-* `TauCeti.ComplexEmbeddingDatum.exists_embedding_eq`: every embedding `K →+* ℂ` has a datum.
-* `TauCeti.ComplexEmbeddingDatum.exists_embedding_eq_of_pairwise_disjoint`: at least `[K : ℚ]`
-  data with pairwise disjoint rectangles list every embedding of `K`.
-* `TauCeti.ComplexEmbeddingDatum.isReal_embedding`: a rectangle `R × [-b, b]` pins a real
-  embedding.
-* `TauCeti.ComplexEmbeddingDatum.mk_embedding_eq_mk_embedding_iff`: two data define the same
-  infinite place exactly when their roots are equal or complex conjugate.
-* `TauCeti.ComplexEmbeddingDatum.embedding_apply`: `σ_c α = Σ_j a_j z^j`.
-* `TauCeti.ComplexEmbeddingDatum.exists_refine_length_le`: for every `n` a refinement pinning the
-  same embedding has both sides of width at most `2⁻ⁿ`.
-* `TauCeti.ComplexEmbeddingDatum.norm_embedding_sub_sum_le`: the error bound
-  `|σ_c α - Σ_j a_j w^j| ≤ 2r · Σ_j j·|a_j|·M^(j-1)` for every rational square containing the
-  rectangle.
-* `TauCeti.ComplexEmbeddingDatum.width_enclosure`,
-  `TauCeti.ComplexEmbeddingDatum.exists_hasPrecision_enclosure_refine`: the enclosure of `σ_c α`
-  has width `2ρ`, and the enclosure computed from a refined datum reaches every absolute
-  precision.
+* {forward}`TauCeti.ComplexEmbeddingDatum.eq_embedding_iff`: an embedding $`\sigma` from $`K` to
+  $`\mathbb{C}` is $`\sigma_c` exactly when $`\sigma` applied to the generator
+  {name}`PowerBasis.gen` of $`\mathit{pb}` lies in the rectangle.
+* {forward}`TauCeti.ComplexEmbeddingDatum.exists_embedding_eq`: every embedding from $`K` to
+  $`\mathbb{C}` has a datum.
+* {forward}`TauCeti.ComplexEmbeddingDatum.exists_embedding_eq_of_pairwise_disjoint`: at least
+  $`[K : \mathbb{Q}]` data with pairwise disjoint rectangles list every embedding of $`K`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.isReal_embedding`: a rectangle $`R \times [-b, b]` pins a
+  real embedding.
+* {forward}`TauCeti.ComplexEmbeddingDatum.mk_embedding_eq_mk_embedding_iff`: two data define the
+  same infinite place exactly when their roots are equal or complex conjugate.
+* {forward}`TauCeti.ComplexEmbeddingDatum.embedding_apply`: $`\sigma_c \alpha = \Sigma_j a_j z^j`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.exists_refine_length_le`: for every $`n` a refinement
+  pinning the same embedding has both sides of width at most $`2^{-n}`.
+* {forward}`TauCeti.ComplexEmbeddingDatum.norm_embedding_sub_sum_le`: the error bound
+  $`|\sigma_c \alpha - \Sigma_j a_j w^j| \le 2r \cdot \Sigma_j j\cdot|a_j|\cdot M^{j-1}` for every
+  rational square containing the rectangle.
+* {forward}`TauCeti.ComplexEmbeddingDatum.width_enclosure`,
+  {forward}`TauCeti.ComplexEmbeddingDatum.exists_hasPrecision_enclosure_refine`: the enclosure of
+  $`\sigma_c \alpha` has width $`2\rho`, and the enclosure computed from a refined datum reaches
+  every absolute precision.
 
-The examples at the end check the datum `[1, 2] × [0, 0]` of the real embedding of `ℚ(√2)` sending
-`θ` to `√2`.
+The examples at the end check the datum $`[1, 2] \times [0, 0]` of the real embedding of
+$`\mathbb{Q}(\sqrt{2})` sending $`\theta` to $`\sqrt{2}`.
 
 ## References
 
-* J. R. Doyle, D. Krumm, *Computing algebraic numbers of bounded height*, arXiv:1111.4963, §4.1.
-* B. M. M. de Weger, *Algorithms for Diophantine equations*, CWI Tract 65, 1989, §2.5, printed
+* J. R. Doyle, D. Krumm, _Computing algebraic numbers of bounded height_, arXiv:1111.4963, §4.1.
+* B. M. M. de Weger, _Algorithms for Diophantine equations_, CWI Tract 65, 1989, §2.5, printed
   pp. 32–33.
-* N. Tzanakis, B. M. M. de Weger, *On the practical solution of the Thue equation*, J. Number
+* N. Tzanakis, B. M. M. de Weger, _On the practical solution of the Thue equation_, J. Number
   Theory 31 (1989), §II.1, printed pp. 102–103.
 -/
 
@@ -103,17 +120,19 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [Algebra ℚ K]
 
-/-- An *archimedean embedding datum* for a power basis `pb` of `K` over `ℚ`: closed rational
-intervals `re` and `im` such that exactly one complex root of `minpoly ℚ pb.gen` lies in the
-rectangle `{w : Re w ∈ re, Im w ∈ im}`. It pins down the embedding of `K` into `ℂ` sending
-`pb.gen` to that root (`TauCeti.ComplexEmbeddingDatum.embedding`). -/
+/-- An _archimedean embedding datum_ for a power basis {lean}`pb` of {lean}`K` over $`\mathbb{Q}`:
+closed rational intervals {name}`re` and {name}`im` such that exactly one complex root of
+{lean}`minpoly ℚ pb.gen` lies in the rectangle
+$`\{w : \operatorname{Re} w \in \mathit{re}, \operatorname{Im} w \in \mathit{im}\}`. It pins down
+the embedding of {lean}`K` into $`\mathbb{C}` sending {lean}`pb.gen` to that root
+({forward}`TauCeti.ComplexEmbeddingDatum.embedding`). -/
 @[ext]
 structure ComplexEmbeddingDatum (pb : PowerBasis ℚ K) where
   /-- The interval containing the real part of the root. -/
   re : NonemptyInterval ℚ
   /-- The interval containing the imaginary part of the root. -/
   im : NonemptyInterval ℚ
-  /-- Exactly one complex root of the minimal polynomial of `pb.gen` lies in the rectangle. -/
+  /-- Exactly one complex root of the minimal polynomial of {lean}`pb.gen` lies in the rectangle. -/
   existsUnique_root : ∃! w : ℂ, w ∈ (RationalRegion.box re im).toSet ∧
     aeval w (minpoly ℚ pb.gen) = 0
 
@@ -121,45 +140,49 @@ namespace ComplexEmbeddingDatum
 
 variable {pb : PowerBasis ℚ K} (c c' : ComplexEmbeddingDatum pb)
 
-/-- The rectangle `{w : Re w ∈ re, Im w ∈ im}` of a datum, as the rational region
-`RationalRegion.box c.re c.im`; membership is `RationalRegion.mem_toSet_box`. -/
+/-- The rectangle
+$`\{w : \operatorname{Re} w \in \mathit{re}, \operatorname{Im} w \in \mathit{im}\}` of a datum, as
+the rational region {lean}`RationalRegion.box c.re c.im`; membership is
+{name}`RationalRegion.mem_toSet_box`. -/
 noncomputable def box : Set ℂ :=
   (RationalRegion.box c.re c.im).toSet
 
-/-- Combined with `RationalRegion.mem_toSet_box`, this characterizes membership in the rectangle
-by the endpoint bounds on the real and imaginary parts. -/
+/-- Combined with {name}`RationalRegion.mem_toSet_box`, this characterizes membership in the
+rectangle by the endpoint bounds on the real and imaginary parts. -/
 theorem box_def : c.box = (RationalRegion.box c.re c.im).toSet :=
   (rfl)
 
-/-- The unique complex root of `minpoly ℚ pb.gen` in the rectangle of the datum. -/
+/-- The unique complex root of {lean}`minpoly ℚ pb.gen` in the rectangle of the datum. -/
 noncomputable def root : ℂ :=
   c.existsUnique_root.exists.choose
 
-/-- The root of a datum lies in its rectangle `c.box`. -/
+/-- The root of a datum lies in its rectangle {lean}`c.box`. -/
 theorem root_mem_box : c.root ∈ c.box :=
   c.existsUnique_root.exists.choose_spec.1
 
-/-- The root of a datum is a root of the minimal polynomial `minpoly ℚ pb.gen`. -/
+/-- The root of a datum is a root of the minimal polynomial {lean}`minpoly ℚ pb.gen`. -/
 @[simp]
 theorem aeval_root : aeval c.root (minpoly ℚ pb.gen) = 0 :=
   c.existsUnique_root.exists.choose_spec.2
 
-/-- Every complex root of `minpoly ℚ pb.gen` in the rectangle is the root of the datum. -/
+/-- Every complex root of {lean}`minpoly ℚ pb.gen` in the rectangle is the root of the datum. -/
 theorem eq_root_of_mem_box {w : ℂ} (hw : w ∈ c.box) (h : aeval w (minpoly ℚ pb.gen) = 0) :
     w = c.root :=
   c.existsUnique_root.unique ⟨hw, h⟩ ⟨c.root_mem_box, c.aeval_root⟩
 
-/-- The embedding `σ_c = PowerBasis.lift pb root : K →+* ℂ` pinned by a datum: the unique ring
-homomorphism sending `pb.gen` to the root of the datum. -/
+/-- The embedding $`\sigma_c`, that is {name}`PowerBasis.lift` applied to {lean}`pb` and the root, a
+ring homomorphism from $`K` to $`\mathbb{C}`, pinned by a datum: the unique ring homomorphism
+sending {lean}`pb.gen` to the root of the datum. -/
 noncomputable def embedding : K →+* ℂ :=
   (pb.lift c.root c.aeval_root).toRingHom
 
-/-- The embedding of a datum sends the power-basis generator `pb.gen` to the root of the datum. -/
+/-- The embedding of a datum sends the power-basis generator {lean}`pb.gen` to the root of the
+datum. -/
 @[simp]
 theorem embedding_gen : c.embedding pb.gen = c.root :=
   pb.lift_gen _ _
 
-/-- The embedding of a datum is the only one sending `pb.gen` into its rectangle. -/
+/-- The embedding of a datum is the only one sending {lean}`pb.gen` into its rectangle. -/
 theorem eq_embedding_iff {σ : K →+* ℂ} : σ = c.embedding ↔ σ pb.gen ∈ c.box := by
   refine ⟨fun h => h ▸ c.embedding_gen ▸ c.root_mem_box,
     fun h => (RingHom.equivRatAlgHom K ℂ).injective (pb.algHom_ext ?_)⟩
@@ -170,15 +193,15 @@ theorem embedding_eq_embedding_iff : c.embedding = c'.embedding ↔ c.root = c'.
   ⟨fun h => by rw [← embedding_gen, h, embedding_gen],
     fun h => (RingHom.equivRatAlgHom K ℂ).injective (pb.algHom_ext (by simp [h]))⟩
 
-/-- The image of `α` under the embedding of a datum, in terms of the power-basis coordinates
-`a_j` of `α` and the root `z` of the datum: `σ_c α = Σ_j a_j z^j`. -/
+/-- The image of {lean}`α` under the embedding of a datum, in terms of the power-basis coordinates
+$`a_j` of {lean}`α` and the root $`z` of the datum: $`\sigma_c \alpha = \Sigma_j a_j z^j`. -/
 theorem embedding_apply (α : K) :
     c.embedding α = ∑ j : Fin pb.dim, (pb.basis.repr α j : ℂ) * c.root ^ (j : ℕ) := by
   conv_lhs => rw [← pb.basis.sum_repr α]
   simp [embedding, PowerBasis.coe_basis, Rat.smul_def]
 
-/-- A datum is a root isolation of `pb.gen`, with respect to its own embedding, by the minimal
-polynomial of `pb.gen` and the rectangle of the datum. -/
+/-- A datum is a root isolation of {lean}`pb.gen`, with respect to its own embedding, by the minimal
+polynomial of {lean}`pb.gen` and the rectangle of the datum. -/
 noncomputable def toRootIsolation : RootIsolation c.embedding pb.gen where
   poly := minpoly ℚ pb.gen
   squarefree_poly := (minpoly.irreducible pb.isIntegral_gen).squarefree
@@ -199,9 +222,10 @@ theorem toRootIsolation_poly : c.toRootIsolation.poly = minpoly ℚ pb.gen :=
 theorem toRootIsolation_region : c.toRootIsolation.region = .box c.re c.im :=
   (rfl)
 
-/-- The real enclosure of the real part of `σ_c pb.gen` by the real side `c.re` of the rectangle,
-the real part of `RootIsolation.toComplexEnclosureOfBox`. For a real datum
-(`TauCeti.ComplexEmbeddingDatum.isReal_embedding`) it encloses `σ_c pb.gen` itself. -/
+/-- The real enclosure of the real part of {lean}`c.embedding pb.gen` by the real side {lean}`c.re`
+of the rectangle, the real part of {name}`RootIsolation.toComplexEnclosureOfBox`. For a real datum
+({forward}`TauCeti.ComplexEmbeddingDatum.isReal_embedding`) it encloses $`\sigma_c` applied to the
+generator {name}`PowerBasis.gen` of $`\mathit{pb}` itself. -/
 noncomputable def reEnclosure : RealEnclosure (c.embedding pb.gen).re :=
   (c.toRootIsolation.toComplexEnclosureOfBox c.toRootIsolation_region).re
 
@@ -209,8 +233,9 @@ noncomputable def reEnclosure : RealEnclosure (c.embedding pb.gen).re :=
 theorem reEnclosure_interval : c.reEnclosure.interval = c.re :=
   c.toRootIsolation.toComplexEnclosureOfBox_re_interval _
 
-/-- The real enclosure of the imaginary part of `σ_c pb.gen` by the imaginary side `c.im` of the
-rectangle, the imaginary part of `RootIsolation.toComplexEnclosureOfBox`. -/
+/-- The real enclosure of the imaginary part of {lean}`c.embedding pb.gen` by the imaginary side
+{lean}`c.im` of the rectangle, the imaginary part of
+{name}`RootIsolation.toComplexEnclosureOfBox`. -/
 noncomputable def imEnclosure : RealEnclosure (c.embedding pb.gen).im :=
   (c.toRootIsolation.toComplexEnclosureOfBox c.toRootIsolation_region).im
 
@@ -218,9 +243,10 @@ noncomputable def imEnclosure : RealEnclosure (c.embedding pb.gen).im :=
 theorem imEnclosure_interval : c.imEnclosure.interval = c.im :=
   c.toRootIsolation.toComplexEnclosureOfBox_im_interval _
 
-/-- For a datum whose embedding `σ_c` is real (`TauCeti.ComplexEmbeddingDatum.isReal_embedding`),
-the real side `c.re` of the rectangle as a real enclosure of `σ pb.gen`, where `σ : K →+* ℝ` is
-the real embedding underlying `σ_c`. -/
+/-- For a datum whose embedding $`\sigma_c` is real
+({forward}`TauCeti.ComplexEmbeddingDatum.isReal_embedding`), the real side {lean}`c.re` of the
+rectangle as a real enclosure of $`\sigma` applied to {lean}`pb.gen`, where $`\sigma`, a ring
+homomorphism from $`K` to $`\mathbb{R}`, is the real embedding underlying $`\sigma_c`. -/
 def reEnclosureOfIsReal (h : ComplexEmbedding.IsReal c.embedding) :
     RealEnclosure (h.embedding pb.gen) where
   interval := c.re
@@ -236,9 +262,9 @@ theorem reEnclosureOfIsReal_interval (h : ComplexEmbedding.IsReal c.embedding) :
     (c.reEnclosureOfIsReal h).interval = c.re :=
   (rfl)
 
-/-- The datum given by a root isolation of `pb.gen` (by any squarefree polynomial) whose region is
-a rectangle `R × J`. Its embedding is the embedding of the isolation
-(`TauCeti.ComplexEmbeddingDatum.embedding_ofRootIsolation`). -/
+/-- The datum given by a root isolation of {lean}`pb.gen` (by any squarefree polynomial) whose
+region is a rectangle $`R \times J`. Its embedding is the embedding of the isolation
+({forward}`TauCeti.ComplexEmbeddingDatum.embedding_ofRootIsolation`). -/
 def ofRootIsolation {σ : K →+* ℂ} (D : RootIsolation σ pb.gen) {R J : NonemptyInterval ℚ}
     (h : D.region = .box R J) : ComplexEmbeddingDatum pb where
   re := R
@@ -274,14 +300,14 @@ theorem ofRootIsolation_toRootIsolation :
   (rfl)
 
 variable (pb) in
-/-- Every embedding of `K` into `ℂ` is pinned by a datum. -/
+/-- Every embedding of {lean}`K` into $`\mathbb{C}` is pinned by a datum. -/
 theorem exists_embedding_eq (σ : K →+* ℂ) : ∃ c : ComplexEmbeddingDatum pb, c.embedding = σ := by
   obtain ⟨R, J, D, -, hD, -⟩ := RootIsolation.exists_box (σ := σ)
     (minpoly.irreducible pb.isIntegral_gen).squarefree (minpoly.aeval ℚ pb.gen) Filter.univ_mem
   exact ⟨ofRootIsolation D hD, embedding_ofRootIsolation D hD⟩
 
-/-- **Completeness of a list of data.** A family of at least `[K : ℚ]` data with pairwise
-disjoint rectangles contains every embedding of `K` into `ℂ`. -/
+/-- *Completeness of a list of data.* A family of at least $`[K : \mathbb{Q}]` data with pairwise
+disjoint rectangles contains every embedding of {lean}`K` into $`\mathbb{C}`. -/
 theorem exists_embedding_eq_of_pairwise_disjoint {ι : Type*} [Fintype ι]
     (c : ι → ComplexEmbeddingDatum pb) (hcard : finrank ℚ K ≤ Fintype.card ι)
     (hc : Pairwise fun i j => Disjoint (c i).box (c j).box) (σ : K →+* ℂ) :
@@ -299,8 +325,8 @@ theorem exists_embedding_eq_of_pairwise_disjoint {ι : Type*} [Fintype ι]
       (RingHom.equivRatAlgHom K ℂ σ)
   exact ⟨i, (RingHom.equivRatAlgHom K ℂ).injective hi⟩
 
-/-- **Real embeddings.** If the imaginary side of the rectangle is symmetric about `0`, that is
-`im = [-b, b]`, then the embedding of the datum is real. -/
+/-- *Real embeddings.* If the imaginary side of the rectangle is symmetric about $`0`, that is
+$`\operatorname{im} = [-b, b]`, then the embedding of the datum is real. -/
 theorem isReal_embedding (h : c.im.fst = -c.im.snd) : ComplexEmbedding.IsReal c.embedding := by
   have hconj : conj c.root = c.root := by
     refine c.eq_root_of_mem_box ?_ ?_
@@ -322,9 +348,10 @@ theorem mk_embedding_eq_mk_embedding_iff :
     fun h => (RingHom.equivRatAlgHom K ℂ).injective (pb.algHom_ext (by simpa using h))⟩
   simpa using congr($h pb.gen)
 
-/-- **Error bound.** If the rectangle of the datum lies in the square with rational center
-`w = w₁ + w₂ i` and half-width `r`, then for `α ∈ K` with power-basis coordinates `a_j`,
-`|σ_c α - Σ_j a_j w^j| ≤ 2r · Σ_j j·|a_j|·M^(j-1)` with `M = |w₁| + |w₂| + 2r`. -/
+/-- *Error bound.* If the rectangle of the datum lies in the square with rational center
+$`w = w_1 + w_2 i` and half-width {lean}`r`, then for $`\alpha \in K` with power-basis coordinates
+$`a_j`, $`|\sigma_c \alpha - \Sigma_j a_j w^j| \le 2r \cdot \Sigma_j j\cdot|a_j|\cdot M^{j-1}` with
+$`M = |w_1| + |w_2| + 2r`. -/
 theorem norm_embedding_sub_sum_le (α : K) {w₁ w₂ r : ℚ} (h₁ : w₁ - r ≤ c.re.fst)
     (h₂ : c.re.snd ≤ w₁ + r) (h₃ : w₂ - r ≤ c.im.fst) (h₄ : c.im.snd ≤ w₂ + r) :
     ‖c.embedding α - ∑ j : Fin pb.dim, (pb.basis.repr α j : ℂ) * (w₁ + w₂ * I) ^ (j : ℕ)‖ ≤
@@ -369,10 +396,10 @@ theorem norm_embedding_sub_sum_le (α : K) {w₁ w₂ r : ℚ} (h₁ : w₁ - r 
 
 /-! ### Refinement -/
 
-/-- The datum whose rectangle is the rectangle of `c` with both sides bisected `k` times, keeping
-each time the half containing the root. It has the same root and embedding
-(`TauCeti.ComplexEmbeddingDatum.embedding_refine`), its rectangle lies in the rectangle of `c`, and
-its sides have `2⁻ᵏ` times the widths of the sides of `c`. -/
+/-- The datum whose rectangle is the rectangle of {lean}`c` with both sides bisected {lean}`k`
+times, keeping each time the half containing the root. It has the same root and embedding
+({forward}`TauCeti.ComplexEmbeddingDatum.embedding_refine`), its rectangle lies in the rectangle of
+{lean}`c`, and its sides have $`2^{-k}` times the widths of the sides of {lean}`c`. -/
 noncomputable def refine (k : ℕ) : ComplexEmbeddingDatum pb :=
   ofRootIsolation (c.toRootIsolation.refineBox c.toRootIsolation_region k)
     (RootIsolation.refineBox_region _ _ _)
@@ -409,8 +436,8 @@ theorem length_refine_re (k : ℕ) : (c.refine k).re.length = c.re.length / 2 ^ 
 theorem length_refine_im (k : ℕ) : (c.refine k).im.length = c.im.length / 2 ^ k := by
   simp [refine_im]
 
-/-- **Refinements of every precision.** For every `n` some refinement of the datum, which pins the
-same embedding, has both sides of width at most `2⁻ⁿ`. -/
+/-- *Refinements of every precision.* For every {lean}`n` some refinement of the datum, which pins
+the same embedding, has both sides of width at most $`2^{-n}`. -/
 theorem exists_refine_length_le (n : ℕ) :
     ∃ k, (c.refine k).embedding = c.embedding ∧ (c.refine k).re.length ≤ (2 ^ n)⁻¹ ∧
       (c.refine k).im.length ≤ (2 ^ n)⁻¹ := by
@@ -423,7 +450,7 @@ theorem exists_refine_length_le (n : ℕ) :
 
 /-! ### Enclosures of the embedded values -/
 
-/-- The center of the rectangle of a datum, as an element `w₁ + w₂ i` of `ℚ(i)`. -/
+/-- The center of the rectangle of a datum, as an element $`w_1 + w_2 i` of $`\mathbb{Q}(i)`. -/
 def center : QuadraticAlgebra ℚ (-1) 0 :=
   ⟨(c.re.fst + c.re.snd) / 2, (c.im.fst + c.im.snd) / 2⟩
 
@@ -436,7 +463,7 @@ theorem im_center : c.center.im = (c.im.fst + c.im.snd) / 2 :=
   (rfl)
 
 /-- Half the larger side of the rectangle of a datum: the rectangle lies in the square with
-center `c.center` and this half-width. -/
+center {lean}`c.center` and this half-width. -/
 def radius : ℚ :=
   max c.re.length c.im.length / 2
 
@@ -452,32 +479,34 @@ theorem radius_refine (k : ℕ) : (c.refine k).radius = c.radius / 2 ^ k := by
   rw [radius_def, radius_def, length_refine_re, length_refine_im, max_div_div_right (by positivity)]
   ring
 
-/-- The approximation `Σ_j a_j w^j ∈ ℚ(i)` of `σ_c α`, where `a_j` are the power-basis
-coordinates of `α` and `w` is the center of the rectangle. -/
+/-- The approximation $`\Sigma_j a_j w^j \in \mathbb{Q}(i)` of $`\sigma_c \alpha`, where $`a_j` are
+the power-basis coordinates of {lean}`α` and $`w` is the center of the rectangle. -/
 def approx (α : K) : QuadraticAlgebra ℚ (-1) 0 :=
   ∑ j : Fin pb.dim, pb.basis.repr α j • c.center ^ (j : ℕ)
 
-/-- The rational error bound `ρ = 2r · Σ_j j·|a_j|·M^(j-1)` of the approximation of `σ_c α`, where
-`r` is the radius of the datum, `w₁ + w₂ i` its center and `M = |w₁| + |w₂| + 2r`. -/
+/-- The rational error bound $`\rho = 2r \cdot \Sigma_j j\cdot|a_j|\cdot M^{j-1}` of the
+approximation of $`\sigma_c \alpha`, where $`r` is the radius of the datum, $`w_1 + w_2 i` its
+center and $`M = |w_1| + |w_2| + 2r`. -/
 def errorBound (α : K) : ℚ :=
   2 * c.radius * ∑ j : Fin pb.dim, (j : ℚ) * |pb.basis.repr α j| *
     (|c.center.re| + |c.center.im| + 2 * c.radius) ^ ((j : ℕ) - 1)
 
-/-- The approximation of `σ_c α` is `Σ_j a_j w^j`, computed in `ℚ(i)` from the power-basis
-coordinates `a_j` of `α` and the center `w` of the rectangle. -/
+/-- The approximation of $`\sigma_c \alpha` is $`\Sigma_j a_j w^j`, computed in $`\mathbb{Q}(i)`
+from the power-basis coordinates $`a_j` of {lean}`α` and the center $`w` of the rectangle. -/
 theorem approx_def (α : K) :
     c.approx α = ∑ j : Fin pb.dim, pb.basis.repr α j • c.center ^ (j : ℕ) :=
   (rfl)
 
-/-- The error bound is `2r · Σ_j j·|a_j|·M^(j-1)` with `r` the radius, `w₁ + w₂ i` the center and
-`M = |w₁| + |w₂| + 2r`; every term is a rational computed from the datum and `α`. -/
+/-- The error bound is $`2r \cdot \Sigma_j j\cdot|a_j|\cdot M^{j-1}` with $`r` the radius,
+$`w_1 + w_2 i` the center and $`M = |w_1| + |w_2| + 2r`; every term is a rational computed from the
+datum and {lean}`α`. -/
 theorem errorBound_def (α : K) :
     c.errorBound α = 2 * c.radius * ∑ j : Fin pb.dim, (j : ℚ) * |pb.basis.repr α j| *
       (|c.center.re| + |c.center.im| + 2 * c.radius) ^ ((j : ℕ) - 1) :=
   (rfl)
 
-/-- The approximation of `σ_c α`, viewed in `ℂ`, is `Σ_j a_j w^j` for the center `w` of the
-rectangle. -/
+/-- The approximation of $`\sigma_c \alpha`, viewed in $`\mathbb{C}`, is $`\Sigma_j a_j w^j` for the
+center $`w` of the rectangle. -/
 theorem approx_re_add_im (α : K) :
     ((c.approx α).re : ℂ) + (c.approx α).im * I =
       ∑ j : Fin pb.dim, (pb.basis.repr α j : ℂ) * (c.center.re + c.center.im * I) ^ (j : ℕ) := by
@@ -488,7 +517,7 @@ theorem approx_re_add_im (α : K) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_smul, map_pow, hι, Rat.smul_def]
 
-/-- The approximation of `σ_c α` is within the error bound of `σ_c α`. -/
+/-- The approximation of $`\sigma_c \alpha` is within the error bound of $`\sigma_c \alpha`. -/
 theorem norm_embedding_sub_approx_le (α : K) :
     ‖c.embedding α - ((c.approx α).re + (c.approx α).im * I)‖ ≤ c.errorBound α := by
   have hRr : c.re.length / 2 ≤ c.radius := by rw [radius_def]; gcongr; exact le_max_left _ _
@@ -499,15 +528,18 @@ theorem norm_embedding_sub_approx_le (α : K) :
     (by simp only [re_center]; linarith) (by simp only [im_center]; linarith)
     (by simp only [im_center]; linarith)
 
-/-- The complex enclosure of `σ_c α` with center the approximation `Σ_j a_j w^j` and half-widths
-the error bound `ρ`: its intervals are `[Re - ρ, Re + ρ]` and `[Im - ρ, Im + ρ]`. -/
+/-- The complex enclosure of $`\sigma_c \alpha` with center the approximation $`\Sigma_j a_j w^j`
+and half-widths the error bound $`\rho`: its intervals are
+$`[\operatorname{Re} - \rho, \operatorname{Re} + \rho]` and
+$`[\operatorname{Im} - \rho, \operatorname{Im} + \rho]`. -/
 noncomputable def enclosure (α : K) : ComplexEnclosure (c.embedding α) where
   re := .ofAbsSubLe <| by
     simpa using (abs_re_le_norm _).trans (c.norm_embedding_sub_approx_le α)
   im := .ofAbsSubLe <| by
     simpa using (abs_im_le_norm _).trans (c.norm_embedding_sub_approx_le α)
 
-/-- If the box of an enclosure `E` of `c.embedding α` excludes zero, then `α` is nonzero. -/
+/-- If the box of an enclosure {lean}`E` of {lean}`c.embedding α` excludes zero, then {lean}`α` is
+nonzero. -/
 theorem ne_zero_of_zero_notMem_box {α : K} (E : ComplexEnclosure (c.embedding α))
     (h : (0 : ℂ) ∉ E.box) : α ≠ 0 :=
   (map_ne_zero c.embedding).mp (E.ne_zero_of_zero_notMem_box h)
@@ -532,15 +564,15 @@ theorem snd_enclosure_im_interval (α : K) :
     (c.enclosure α).im.interval.snd = (c.approx α).im + c.errorBound α :=
   RealEnclosure.snd_ofAbsSubLe_interval _
 
-/-- The width of the enclosure of `σ_c α`, the larger of the widths of its two intervals, is twice
-the error bound. -/
+/-- The width of the enclosure of $`\sigma_c \alpha`, the larger of the widths of its two intervals,
+is twice the error bound. -/
 theorem width_enclosure (α : K) : (c.enclosure α).width = 2 * c.errorBound α := by
   simp [ComplexEnclosure.width_def, NonemptyInterval.length]
   ring
 
-/-- The error bound of a datum `c'` whose rectangle lies in the rectangle of `c` and whose radius
-is at most that of `c` is at most `2r' · Σ_j j·|a_j|·B^(j-1)`, where `r'` is the radius of `c'`
-and `B` depends only on `c`. -/
+/-- The error bound of a datum {lean}`c'` whose rectangle lies in the rectangle of {lean}`c` and
+whose radius is at most that of {lean}`c` is at most $`2r' \cdot \Sigma_j j\cdot|a_j|\cdot B^{j-1}`,
+where $`r'` is the radius of {lean}`c'` and $`B` depends only on {lean}`c`. -/
 private theorem errorBound_le_of_le (α : K) (hre : c'.re ≤ c.re) (him : c'.im ≤ c.im)
     (hr : c'.radius ≤ c.radius) :
     c'.errorBound α ≤ 2 * c'.radius * ∑ j : Fin pb.dim, (j : ℚ) * |pb.basis.repr α j| *
@@ -555,9 +587,9 @@ private theorem errorBound_le_of_le (α : K) (hre : c'.re ≤ c.re) (him : c'.im
   rw [errorBound_def]
   gcongr _ * ∑ j, _ * _ * ?_ ^ _
 
-/-- **Enclosures of every precision.** For every `α ∈ K` and every `n`, the enclosure of `σ_c α`
-computed from a sufficiently fine refinement of the datum (which pins the same embedding) has
-absolute precision `n`: both of its widths are at most `2⁻ⁿ`. -/
+/-- *Enclosures of every precision.* For every $`\alpha \in K` and every {lean}`n`, the enclosure of
+$`\sigma_c \alpha` computed from a sufficiently fine refinement of the datum (which pins the same
+embedding) has absolute precision {lean}`n`: both of its widths are at most $`2^{-n}`. -/
 theorem exists_hasPrecision_enclosure_refine (α : K) (n : ℕ) :
     ∃ k, ((c.refine k).enclosure α).HasPrecision n := by
   set S := ∑ j : Fin pb.dim, (j : ℚ) * |pb.basis.repr α j| *
@@ -575,23 +607,25 @@ theorem exists_hasPrecision_enclosure_refine (α : K) (n : ℕ) :
 
 /-! ### Examples
 
-In `ℚ(√2) = ℚ[X]/(X² - 2)`, with the power basis `1, θ` of `AdjoinRoot`, the rectangle
-`[1, 2] × [0, 0]` contains exactly one root of `X² - 2`, namely `√2`. It pins the real embedding
-with `σ_c θ = √2` and `σ_c (1 + θ) = 1 + √2`. -/
+In $`\mathbb{Q}(\sqrt{2}) = \mathbb{Q}[X]/(X^2 - 2)`, with the power basis $`1, \theta` of
+{name}`AdjoinRoot`, the rectangle $`[1, 2] \times [0, 0]` contains exactly one root of $`X^2 - 2`,
+namely $`\sqrt{2}`. It pins the real embedding with $`\sigma_c \theta = \sqrt{2}` and
+$`\sigma_c (1 + \theta) = 1 + \sqrt{2}`. -/
 
 section Examples
 
 private local instance : Fact (Irreducible (X ^ 2 - C 2 : ℚ[X])) :=
   ⟨by simpa using Multiquadratic.irreducible_X_sq_sub_C_natCast_of_prime Nat.prime_two⟩
 
-/-- The power basis `1, θ` of `ℚ(√2) = ℚ[X]/(X² - 2)`. -/
+/-- The power basis $`1, \theta` of $`\mathbb{Q}(\sqrt{2}) = \mathbb{Q}[X]/(X^2 - 2)`. -/
 private noncomputable def pbSqrtTwo : PowerBasis ℚ (AdjoinRoot (X ^ 2 - C 2 : ℚ[X])) :=
   AdjoinRoot.powerBasis (X_pow_sub_C_ne_zero two_pos 2)
 
 private theorem minpoly_pbSqrtTwo_gen : minpoly ℚ pbSqrtTwo.gen = X ^ 2 - C 2 :=
   AdjoinRoot.minpoly_powerBasis_gen_of_monic (monic_X_pow_sub_C 2 two_ne_zero)
 
-/-- The datum `[1, 2] × [0, 0]` of `√2` for the power basis of `ℚ(√2)`. -/
+/-- The datum $`[1, 2] \times [0, 0]` of $`\sqrt{2}` for the power basis of $`\mathbb{Q}(\sqrt{2})`.
+-/
 private noncomputable def sqrtTwoDatum : ComplexEmbeddingDatum pbSqrtTwo where
   re := ⟨(1, 2), by norm_num⟩
   im := NonemptyInterval.pure 0

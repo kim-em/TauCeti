@@ -6,35 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Character.DiagonalRep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate self-dual representations with a twist
 
-Let `G` be a group with a topology and an automorphism `c` (for example, conjugation by a lift of
-complex conjugation), `K` a commutative semiring with a topology, `χ : G →* K` a character, `ι` a
-finite index type, and `t ∈ ℕ`. A representation `R : G →* Matrix ι ι K` is **conjugate self-dual
-with twist `t`** if it is continuous, the trace form `(X, Y) ↦ tr (X Y)` (`TauCeti.traceBilinForm`)
-is nondegenerate on the `K`-span of `R(G)`, and `tr R(g^c) = χ(g)^(t - 1) * tr R(g⁻¹)` for all `g`,
-where `t - 1` is read as `0` when `t = 0` (natural subtraction).
+Let $`G` be a group with a topology and an automorphism $`c` (for example, conjugation by a lift of
+complex conjugation), $`K` a commutative semiring with a topology, a monoid homomorphism
+$`\chi \colon G \to K` a character, $`\iota` a finite index type, and $`t \in \mathbb{N}`. A
+representation a monoid homomorphism $`R \colon G \to \operatorname{Matrix}(\iota, \iota, K)` is
+*conjugate self-dual with twist $`t`* if it is continuous, the trace form
+$`(X, Y) \mapsto \operatorname{tr}(X Y)` ({name}`TauCeti.traceBilinForm`) is nondegenerate on the
+$`K`-span of $`R(G)`, and $`tr R(g^c) = \chi(g)^{t - 1} \cdot tr R(g^{-1})` for all $`g`, where
+$`t - 1` is read as $`0` when $`t = 0` (natural subtraction).
 
 ## Main definitions
 
-* `TauCeti.ConjSelfDual.IsConjSelfDual`: conjugate self-duality with twist `t`.
+* {forward}`TauCeti.ConjSelfDual.IsConjSelfDual`: conjugate self-duality with twist $`t`.
 
 ## Main results
 
-* `TauCeti.ConjSelfDual.isConjSelfDual_diagonalRep`: over a commutative ring with no zero divisors
-  and continuous multiplication, if `χ` is continuous, `χ(g^c) = χ(g)`, and the powers `χ ^ e`
-  for `e < t` are pairwise distinct, then `MonoidHom.diagonalRep χ t = ⊕_{e < t} χ ^ e` is
-  conjugate self-dual with twist `t`.
+* {forward}`TauCeti.ConjSelfDual.isConjSelfDual_diagonalRep`: over a commutative ring with no zero
+  divisors and continuous multiplication, if $`\chi` is continuous, $`\chi(g^c) = \chi(g)`, and the
+  powers $`\chi^e` for $`e < t` are pairwise distinct, then
+  $`\operatorname{diagonalRep}(\chi, t) = \bigoplus_{e < t} \chi^e` is conjugate self-dual with
+  twist $`t`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207:
-  `src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean`
-  (`New.Selmer.IsConjSelfDual`), generalized here to an arbitrary group, automorphism and
+  [src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean][SelmerHypotheses] (the source's
+  structure New.Selmer.IsConjSelfDual), generalized here to an arbitrary group, automorphism and
   character.
+
+[SelmerHypotheses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean
 -/
 
 public section
@@ -43,24 +51,26 @@ namespace TauCeti.ConjSelfDual
 
 variable {G K : Type*} {t : ℕ}
 
-/-- A representation `R : G →* Matrix ι ι K` is **conjugate self-dual with twist `t`** (relative to
-the automorphism `c` and the character `χ`) if it is continuous, the trace form
-`TauCeti.traceBilinForm` is nondegenerate on the span of its image, and
-`tr R(g^c) = χ(g)^(t - 1) * tr R(g⁻¹)`. -/
+/-- A representation {lean}`R : G →* Matrix ι ι K` is *conjugate self-dual with twist {lean}`t`*
+(relative to the automorphism {lean}`c` and the character {lean}`χ`) if it is continuous, the trace
+form {name}`TauCeti.traceBilinForm` is nondegenerate on the span of its image, and
+$`tr R(g^c) = \chi(g)^{t - 1} \cdot tr R(g^{-1})`. -/
 structure IsConjSelfDual {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Group G] [CommSemiring K] [TopologicalSpace G] [TopologicalSpace K]
     (c : G ≃* G) (χ : G →* K) (t : ℕ) (R : G →* Matrix ι ι K) : Prop where
-  /-- The matrix representation `R` is continuous. -/
+  /-- The matrix representation {lean}`R` is continuous. -/
   continuous : Continuous R
-  /-- The trace form `TauCeti.traceBilinForm` is nondegenerate on the `K`-span of `R(G)`. -/
+  /-- The trace form {name}`TauCeti.traceBilinForm` is nondegenerate on the {lean}`K`-span of
+  $`R(G)`. -/
   nondegenerate : ((TauCeti.traceBilinForm K ι).restrict
     (Submodule.span K (Set.range R))).Nondegenerate
-  /-- Twisted conjugate self-duality on traces: `tr R(g^c) = χ(g)^(t - 1) * tr R(g⁻¹)`. -/
+  /-- Twisted conjugate self-duality on traces: $`tr R(g^c) = \chi(g)^{t - 1} \cdot tr R(g^{-1})`.
+-/
   trace_conj : ∀ g, (R (c g)).trace = χ g ^ (t - 1) * (R g⁻¹).trace
 
 /-- Over a commutative ring with no zero divisors and continuous multiplication, the direct sum of
-the first `t` powers of a continuous, conjugation-invariant character is conjugate self-dual when
-those powers are distinct. -/
+the first {lean}`t` powers of a continuous, conjugation-invariant character is conjugate self-dual
+when those powers are distinct. -/
 theorem isConjSelfDual_diagonalRep [Group G] [CommRing K] [NoZeroDivisors K]
     [TopologicalSpace G] [TopologicalSpace K] [ContinuousMul K]
     (c : G ≃* G) (χ : G →* K)

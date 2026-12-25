@@ -10,23 +10,29 @@ public import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.ENNReal.Inv
 import TauCeti.NumberTheory.Harmonic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A harmonic bound from a recursion over finite sets
 
-Let `f` assign a value in `[0, ∞]` to each finite set, with `f ∅ = 0`. Suppose that each
-nonempty finite set `B` satisfies `#B * f B ≤ ∑ y ∈ B, f (B.erase y) + t`. Then
-`f B ≤ t * H_#B`, where `H_k = 1 + 1/2 + ... + 1/k` is the harmonic number `harmonic k`.
-The proof is an induction on `#B`: if each `f (B.erase y)` is at most `t * H_(k - 1)`, then
-`k * f B ≤ k * t * H_(k - 1) + t = k * t * H_k`.
+Let $`f` assign a value in $`[0, \infty]` to each finite set, with $`f \emptyset = 0`. Suppose that
+each nonempty finite set $`B` satisfies
+$`\#B \cdot f(B) \le \sum_{y \in B} f(B \setminus \{y\}) + t`. Then $`f(B) \le t \cdot H_{\#B}`,
+where $`H_k = 1 + 1/2 + \dots + 1/k` is the harmonic number {forward_lean}`harmonic k`. The proof is
+an induction on $`\#B`: if each $`f(B \setminus \{y\})` is at most $`t \cdot H_{k - 1}`, then
+$`k \cdot f(B) \le k \cdot t \cdot H_{k - 1} + t = k \cdot t \cdot H_k`.
 
 This recursion is the combinatorial step of Matthews' bound on the mean cover time of a Markov
-chain, where `f B` is the mean time to visit each state of `B`.
+chain, where $`f(B)` is the mean time to visit each state of $`B`.
 
 ## Main statements
 
-* `TauCeti.ofReal_harmonic_succ`: the recursion `H_(n + 1) = H_n + 1 / (n + 1)`, read in `ℝ≥0∞`.
-* `TauCeti.le_mul_harmonic_card_of_card_mul_le_sum_erase`: the bound `f B ≤ t * H_#B`.
+* {forward}`TauCeti.ofReal_harmonic_succ`: the recursion $`H_{n + 1} = H_n + 1 / (n + 1)`, read in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.le_mul_harmonic_card_of_card_mul_le_sum_erase`: the bound
+  $`f(B) \le t \cdot H_{\#B}`.
 -/
 
 public section
@@ -36,16 +42,16 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The harmonic number `H_(n + 1)`, read in `ℝ≥0∞`, is `H_n + 1 / (n + 1)`. -/
+/-- The harmonic number $`H_{n + 1}`, read in $`\mathbb{R}\ge0\infty`, is $`H_n + 1 / (n + 1)`. -/
 theorem ofReal_harmonic_succ (n : ℕ) :
     ENNReal.ofReal (harmonic (n + 1)) = ENNReal.ofReal (harmonic n) + ((n + 1 : ℕ) : ℝ≥0∞)⁻¹ := by
   rw [harmonic_succ, Rat.cast_add,
     ENNReal.ofReal_add (Rat.cast_nonneg.mpr (harmonic_nonneg n)) (by positivity), Rat.cast_inv,
     Rat.cast_natCast, ENNReal.ofReal_inv_of_pos (by positivity), ENNReal.ofReal_natCast]
 
-/-- **A harmonic bound from a recursion over finite sets.** If `f ∅ = 0` and every nonempty
-finite set `B` satisfies `#B * f B ≤ ∑ y ∈ B, f (B.erase y) + t`, then
-`f B ≤ t * H_#B` for every finite set `B`. -/
+/-- *A harmonic bound from a recursion over finite sets.* If $`f \emptyset = 0` and every nonempty
+finite set {lean}`B` satisfies {lean}`#B * f B ≤ ∑ y ∈ B, f (B.erase y) + t`, then
+$`f(B) \le t \cdot H_{\#B}` for every finite set {lean}`B`. -/
 theorem le_mul_harmonic_card_of_card_mul_le_sum_erase {α : Type*} [DecidableEq α]
     {f : Finset α → ℝ≥0∞} {t : ℝ≥0∞} (h0 : f ∅ = 0)
     (h : ∀ B : Finset α, B.Nonempty → (#B : ℝ≥0∞) * f B ≤ ∑ y ∈ B, f (B.erase y) + t)

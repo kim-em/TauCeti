@@ -8,27 +8,32 @@ module
 public import Mathlib.NumberTheory.EulerProduct.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.Order.Group.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summability of nonnegative multiplicative functions
 
-Let `g : ℕ → ℝ` be nonnegative and multiplicative on coprime arguments, with `g 1 = 1`, and
-suppose that each local series `∑' e, g (p ^ e)` converges, to `1 + a p` say. Then the sum of `g`
-over the `M`-smooth numbers is the finite Euler product `∏_{p < M} (1 + a p) ≤ exp (∑_{p < M} a p)`,
-which bounds every partial sum of `g` over `1 ≤ n < M`, so `g` is summable as soon as `a` is
-summable over the primes. When `g (p ^ k) = 0` for every prime `p` and `k ≥ 2`, `a p = g p`, and
-`g` is summable as soon as its values at the primes are.
+Let $`g : \mathbb{N} \to \mathbb{R}` be nonnegative and multiplicative on coprime arguments, with
+$`g(1) = 1`, and suppose that each local series $`\sum_{e=0}^{\infty} g(p^e)` converges, to
+$`1 + a(p)` say. Then the sum of $`g` over the $`M`-smooth numbers is the finite Euler product
+$`\prod_{p < M} (1 + a(p)) \le \exp\left(\sum_{p < M} a(p)\right)`, which bounds every partial sum
+of $`g` over $`1 \le n < M`, so $`g` is summable as soon as $`a` is summable over the primes. When
+$`g (p^k) = 0` for every prime $`p` and $`k \ge 2`, $`a(p) = g(p)`, and $`g` is summable as soon as
+its values at the primes are.
 
 This is the convergence criterion behind singular series such as
-`∑_q μ(q) c_q(N) / φ(q)³`, whose terms are bounded by such a function.
+$`\sum_q \mu(q) c_q(N) / \varphi(q)^3`, whose terms are bounded by such a function.
 
 ## Main results
 
-* `TauCeti.summable_of_summable_primes_tsum_pow_succ`: `g` is summable if the sums
-  `∑' e, g (p ^ (e + 1))` over the proper prime powers are summable over the primes.
-* `TauCeti.tsum_pow_eq_one_add_of_squarefree`: the local factor `∑' e, g (p ^ e)` is `1 + g p`.
-* `TauCeti.summable_of_summable_primes_of_squarefree`: if moreover `g` vanishes at the prime
-  powers `p ^ k` with `k ≥ 2`, `g` is summable if `g` restricted to the primes is.
+* {forward}`TauCeti.summable_of_summable_primes_tsum_pow_succ`: $`g` is summable if the sums
+  $`\sum_{e=0}^{\infty} g(p^{e+1})` over the proper prime powers are summable over the primes.
+* {forward}`TauCeti.tsum_pow_eq_one_add_of_squarefree`: the local factor
+  $`\sum_{e=0}^{\infty} g(p^e)` is $`1 + g(p)`.
+* {forward}`TauCeti.summable_of_summable_primes_of_squarefree`: if moreover $`g` vanishes at the
+  prime powers $`p^k` with $`k \ge 2`, $`g` is summable if $`g` restricted to the primes is.
 -/
 
 public section
@@ -37,17 +42,18 @@ open Finset
 
 namespace TauCeti
 
-/-- If `g 1 = 1` and `g` vanishes at the powers `p ^ k` with `k ≥ 2`, then the local factor
-`∑' e, g (p ^ e)` is `1 + g p`. -/
+/-- If {lean}`g 1 = 1` and {lean}`g` vanishes at the powers $`p^k` with $`k \ge 2`, then the local
+factor {lean}`∑' e, g (p ^ e)` is {lean}`1 + g p`. -/
 theorem tsum_pow_eq_one_add_of_squarefree {R : Type*} [AddCommMonoidWithOne R]
     [TopologicalSpace R] {g : ℕ → R} {p : ℕ} (hg₁ : g 1 = 1)
     (hpow : ∀ {k : ℕ}, 2 ≤ k → g (p ^ k) = 0) : ∑' e, g (p ^ e) = 1 + g p := by
   rw [tsum_eq_sum (s := range 2) fun e he ↦ hpow (by simp at he; omega)]
   simp [sum_range_succ, hg₁]
 
-/-- A nonnegative function on `ℕ`, multiplicative on coprime arguments, with `g 1 = 1`, is
-summable as soon as each local series `∑' e, g (p ^ e)` converges and the sums
-`∑' e, g (p ^ (e + 1))` of its values at the proper prime powers are summable over the primes. -/
+/-- A nonnegative function on $`\mathbb{N}`, multiplicative on coprime arguments, with
+{lean}`g 1 = 1`, is summable as soon as each local series $`\sum_{e=0}^{\infty} g(p^e)` converges
+and the sums $`\sum_{e=0}^{\infty} g(p^{e+1})` of its values at the proper prime powers are summable
+over the primes. -/
 theorem summable_of_summable_primes_tsum_pow_succ {g : ℕ → ℝ} (hg₀ : ∀ n, 0 ≤ g n)
     (hg₁ : g 1 = 1) (hmul : ∀ {m n}, m.Coprime n → g (m * n) = g m * g n)
     (hloc : ∀ {p : ℕ}, p.Prime → Summable fun e : ℕ ↦ g (p ^ e))
@@ -88,9 +94,9 @@ theorem summable_of_summable_primes_tsum_pow_succ {g : ℕ → ℝ} (hg₀ : ∀
   · rw [← erase_eq_of_notMem h0]
     linarith [hg₀ 0]
 
-/-- A nonnegative function on `ℕ`, multiplicative on coprime arguments, with `g 1 = 1` and
-vanishing at the prime powers `p ^ k` with `k ≥ 2`, is summable as soon as its values at the
-primes are summable. -/
+/-- A nonnegative function on $`\mathbb{N}`, multiplicative on coprime arguments, with
+{lean}`g 1 = 1` and vanishing at the prime powers $`p^k` with $`k \ge 2`, is summable as soon as its
+values at the primes are summable. -/
 theorem summable_of_summable_primes_of_squarefree {g : ℕ → ℝ} (hg₀ : ∀ n, 0 ≤ g n)
     (hg₁ : g 1 = 1) (hmul : ∀ {m n}, m.Coprime n → g (m * n) = g m * g n)
     (hpow : ∀ {p k : ℕ}, p.Prime → 2 ≤ k → g (p ^ k) = 0)

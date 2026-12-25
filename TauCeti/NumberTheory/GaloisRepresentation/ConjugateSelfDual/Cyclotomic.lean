@@ -9,38 +9,49 @@ public import TauCeti.NumberTheory.GaloisRepresentation.ConjugateSelfDual.Basic
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Inverse
 import TauCeti.Algebra.Group.Hom.Powers
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate self-duality of inverse cyclotomic powers
 
-For any field `F` and subgroup `H` of `Gal(AlgebraicClosure F/F)` (in particular, the fixing
-subgroup `E.fixingSubgroup` of an intermediate field `E`), the direct sum of the first `t` powers
-of the inverse `ℓ`-adic cyclotomic character on `H` is conjugate self-dual for the conjugation
-action of any element normalizing `H` (such as a lift of complex conjugation preserving `E`), over
-any topological commutative semiring receiving a continuous ring homomorphism from `ℚ_[ℓ]`.
-Whenever `H` has infinite image under `localCyclotomicCharacter ℓ F` (in particular, when
-`H = E.fixingSubgroup` for a finite-degree intermediate field `E / ℚ`), the `ℚ_[ℓ]`-valued inverse
-cyclotomic character has infinite image and therefore pairwise distinct powers, so the image of
-this diagonal representation spans all diagonal matrices over `K`.
+For any field $`F` and subgroup $`H` of $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(F)/F)`
+(in particular, the fixing subgroup
+{name (scope := "Mathlib.FieldTheory.Galois.Basic")}`IntermediateField.fixingSubgroup` of an
+intermediate field $`E`), the direct sum of the first $`t` powers of the inverse
+$`\mathcal{l}`-adic cyclotomic character on $`H` is conjugate
+self-dual for the conjugation action of any element normalizing $`H` (such as a lift of
+complex conjugation preserving $`E`), over any topological commutative semiring receiving a
+continuous ring homomorphism from $`\mathbb{Q}_{\ell}`. Whenever $`H` has infinite image under
+$`\operatorname{localCyclotomicCharacter}(\mathcal{l}, F)` (in particular, when $`H` equal to
+{name (scope := "Mathlib.FieldTheory.Galois.Basic")}`IntermediateField.fixingSubgroup` of $`E` for a
+finite-degree intermediate field $`E / \mathbb{Q}`), the $`\mathbb{Q}_{\ell}`-valued inverse
+cyclotomic character has infinite image and therefore pairwise distinct powers, so the image of this
+diagonal representation spans all diagonal matrices over $`K`.
 
 ## Main results
 
-* `TauCeti.ConjSelfDual.span_range_diagonalRep_inverseCyclotomicCharacter`: whenever `H` has
-  infinite image under `localCyclotomicCharacter ℓ F`, the image of `⊕_{e < t} χ ^ e` spans all
-  diagonal matrices over `K`.
-* `TauCeti.ConjSelfDual.span_range_diagonalRep_inverseCyclotomicCharacter_rat`: specialization to
-  the fixing subgroup of a finite-degree intermediate field `E / ℚ`.
-* `TauCeti.ConjSelfDual.isConjSelfDual_diagonalRep_inverseCyclotomicCharacter`: for any subgroup
-  `H ≤ Gal(AlgebraicClosure F/F)`, the direct sum of the first `t` powers of the inverse `ℓ`-adic
-  cyclotomic character on `H` is conjugate self-dual with twist `t`.
+* {forward}`TauCeti.ConjSelfDual.span_range_diagonalRep_inverseCyclotomicCharacter`: whenever $`H`
+  has infinite image under $`\operatorname{localCyclotomicCharacter}(\mathcal{l}, F)`, the image of
+  $`\bigoplus_{e < t} \chi^{e}` spans all diagonal matrices over $`K`.
+* {forward}`TauCeti.ConjSelfDual.span_range_diagonalRep_inverseCyclotomicCharacter_rat`:
+  specialization to the fixing subgroup of a finite-degree intermediate field $`E / \mathbb{Q}`.
+* {forward}`TauCeti.ConjSelfDual.isConjSelfDual_diagonalRep_inverseCyclotomicCharacter`: for any
+  subgroup $`H \le \operatorname{Gal}(\operatorname{AlgebraicClosure}(F)/F)`, the direct sum of the
+  first $`t` powers of the inverse $`\mathcal{l}`-adic cyclotomic character on $`H` is conjugate
+  self-dual with twist $`t`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207:
-  `src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean`
-  (`New.Selmer.IsConjSelfDual`), specialized here to powers of the inverse `ℓ`-adic cyclotomic
-  character.
+  [src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean][SelmerHypotheses] (the source's
+  structure IsConjSelfDual, ported as
+  {name (scope := "TauCeti.NumberTheory.GaloisRepresentation.ConjugateSelfDual.Basic")}`TauCeti.ConjSelfDual.IsConjSelfDual`),
+  specialized here to powers of the inverse $`\mathcal{l}`-adic cyclotomic character.
+
+[SelmerHypotheses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean
 -/
 
 public section
@@ -51,9 +62,10 @@ namespace TauCeti.ConjSelfDual
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {K : Type*}
 
-/-- Whenever `H` has infinite image under `localCyclotomicCharacter ℓ F`, the image of the direct
-sum of the first `t` powers of the inverse `ℓ`-adic cyclotomic character on `H` spans all diagonal
-matrices over any commutative semiring `K` receiving a ring homomorphism from `ℚ_[ℓ]`. -/
+/-- Whenever {lean}`H` has infinite image under {lean}`localCyclotomicCharacter ℓ F`, the image of
+the direct sum of the first {lean}`t` powers of the inverse {lean}`ℓ`-adic cyclotomic character on
+{lean}`H` spans all diagonal matrices over any commutative semiring {lean}`K` receiving a ring
+homomorphism from {lean}`ℚ_[ℓ]`. -/
 theorem span_range_diagonalRep_inverseCyclotomicCharacter {F : Type*} [Field F] [CommSemiring K]
     (H : Subgroup Gal(AlgebraicClosure F/F))
     [Infinite (H.map (localCyclotomicCharacter ℓ F))]
@@ -67,9 +79,10 @@ theorem span_range_diagonalRep_inverseCyclotomicCharacter {F : Type*} [Field F] 
   rw [inverseCyclotomicCharacter_eq_comp H ι]
   exact χ₀.span_range_diagonalRep_comp ι (χ₀.span_range_diagonalRep hχ₀)
 
-/-- For a finite-degree intermediate field `E / ℚ`, the image of the direct sum of the first `t`
-powers of the inverse `ℓ`-adic cyclotomic character on `E.fixingSubgroup` spans all diagonal
-matrices over any commutative semiring `K` receiving a ring homomorphism from `ℚ_[ℓ]`. -/
+/-- For a finite-degree intermediate field $`E / \mathbb{Q}`, the image of the direct sum of the
+first {lean}`t` powers of the inverse {lean}`ℓ`-adic cyclotomic character on
+{lean}`E.fixingSubgroup` spans all diagonal matrices over any commutative semiring {lean}`K`
+receiving a ring homomorphism from {lean}`ℚ_[ℓ]`. -/
 theorem span_range_diagonalRep_inverseCyclotomicCharacter_rat [CommSemiring K]
     (E : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ E]
     (ι : ℚ_[ℓ] →+* K) (t : ℕ) :
@@ -77,11 +90,12 @@ theorem span_range_diagonalRep_inverseCyclotomicCharacter_rat [CommSemiring K]
       LinearMap.range (Matrix.diagonalLinearMap (Fin t) K K) :=
   span_range_diagonalRep_inverseCyclotomicCharacter E.fixingSubgroup ι t
 
-/-- The direct sum of the first `t` powers of the inverse `ℓ`-adic cyclotomic character on a
-subgroup `H ≤ Gal(AlgebraicClosure F/F)` is conjugate self-dual with twist `t` over any topological
-commutative semiring receiving a continuous ring homomorphism from `ℚ_[ℓ]`. The element `c` acts by
-conjugation as an element of the normalizer of `H`, as does a lift of complex conjugation that
-preserves an intermediate field. -/
+/-- The direct sum of the first {lean}`t` powers of the inverse {lean}`ℓ`-adic cyclotomic character
+on a subgroup $`H \le \operatorname{Gal}(\operatorname{AlgebraicClosure}(F)/F)` is conjugate
+self-dual with twist {lean}`t` over any topological commutative semiring receiving a continuous ring
+homomorphism from {lean}`ℚ_[ℓ]`. The element {lean}`c` acts by conjugation as an element of the
+normalizer of {lean}`H`, as does a lift of complex conjugation that preserves an intermediate field.
+-/
 theorem isConjSelfDual_diagonalRep_inverseCyclotomicCharacter {F : Type*} [Field F]
     [CommSemiring K] (H : Subgroup Gal(AlgebraicClosure F/F))
     [TopologicalSpace K] (ι : ℚ_[ℓ] →+* K) (hι : Continuous ι)

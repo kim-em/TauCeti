@@ -8,34 +8,45 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Cosets
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugation by `GL_n(ℤ)` and the double cosets of `SL_n(ℤ)`
+# Conjugation by $`\operatorname{GL}_n(\mathbb{Z})` and the double cosets of
+$`\operatorname{SL}_n(\mathbb{Z})`
 
-The double coset `SL_n(ℤ) γ SL_n(ℤ)` of `γ ∈ Δ` does not change when `γ` is conjugated by an
-element `u` of `GL_n(ℤ)`, also when `det u = -1`, that is when `u ∉ SL_n(ℤ)`. In particular it is
-invariant under simultaneous sign changes: conjugating `γ` by a sign matrix `s = diag(±1)` changes
-the signs of the `i`-th row and of the `i`-th column of `γ` together, for each `i` with `sᵢ = -1`.
+The double coset $`\operatorname{SL}_n(\mathbb{Z}) \gamma \operatorname{SL}_n(\mathbb{Z})` of
+$`\gamma \in \Delta` does not change when $`\gamma` is conjugated by an element $`u` of
+$`\operatorname{GL}_n(\mathbb{Z})`, also when $`\det u = -1`, that is when
+$`u \notin \operatorname{SL}_n(\mathbb{Z})`. In particular it is invariant under simultaneous sign
+changes: conjugating $`\gamma` by a sign matrix $`s = \operatorname{diag}(\pm1)` changes the signs
+of the $`i`-th row and of the $`i`-th column of $`\gamma` together, for each $`i` with $`s_i = -1`.
 
-The proof uses the positive Smith representatives with respect to `SL_n(ℤ)` changes of basis
-(`HeckeRing.GLn.exists_diagonal_representative`): write `γ = σ₁ diag(a) σ₂` with
-`σ₁, σ₂ ∈ SL_n(ℤ)`, and `u = w s⁻¹` with `w ∈ SL_n(ℤ)` and `s` a diagonal matrix in `GL_n(ℤ)`
-(`TauCeti.exists_det_mul_diagGL_eq_one`), which commutes with `diag(a)`.
+The proof uses the positive Smith representatives with respect to $`\operatorname{SL}_n(\mathbb{Z})`
+changes of basis ({name}`HeckeRing.GLn.exists_diagonal_representative`): write
+$`\gamma = \sigma_1 \operatorname{diag}(a) \sigma_2` with
+$`\sigma_1, \sigma_2 \in \operatorname{SL}_n(\mathbb{Z})`, and $`u = w s^{-1}` with
+$`w \in \operatorname{SL}_n(\mathbb{Z})` and $`s` a diagonal matrix in
+$`\operatorname{GL}_n(\mathbb{Z})` ({name}`TauCeti.exists_det_mul_diagGL_eq_one`), which commutes
+with $`\operatorname{diag}(a)`.
 
-Permutation matrices lie in `GL_n(ℤ)` and conjugate `diag(a)` to the diagonal matrix with permuted
-entries, so `T(a₁, …, aₙ)` does not depend on the order of the `aᵢ`.
+Permutation matrices lie in $`\operatorname{GL}_n(\mathbb{Z})` and conjugate
+$`\operatorname{diag}(a)` to the diagonal matrix with permuted entries, so $`T(a_1, \ldots, a_n)`
+does not depend on the order of the $`a_i`.
 
 ## Main results
 
-* `HeckeRing.GLn.mk_mul_mul_inv_of_mem_GLnZ`: `SL_n(ℤ) u γ u⁻¹ SL_n(ℤ) = SL_n(ℤ) γ SL_n(ℤ)` for
-  `u ∈ GL_n(ℤ)` and `γ ∈ Δ`.
-* `HeckeRing.GLn.diagCoset_comp_perm`, `HeckeRing.GLn.diagElem_comp_perm`: `T(a ∘ σ) = T(a)` for
-  every permutation `σ` of the entries.
+* {forward}`HeckeRing.GLn.mk_mul_mul_inv_of_mem_GLnZ`:
+  $`\operatorname{SL}_n(\mathbb{Z}) u \gamma u^{-1} \operatorname{SL}_n(\mathbb{Z}) = \operatorname{SL}_n(\mathbb{Z}) \gamma \operatorname{SL}_n(\mathbb{Z})`
+  for $`u \in \operatorname{GL}_n(\mathbb{Z})` and $`\gamma \in \Delta`.
+* {forward}`HeckeRing.GLn.diagCoset_comp_perm`, {forward}`HeckeRing.GLn.diagElem_comp_perm`:
+  $`T(a \circ \sigma) = T(a)` for every permutation $`\sigma` of the entries.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2.
 -/
 
 public section
@@ -46,9 +57,11 @@ namespace HeckeRing.GLn
 
 variable {n : ℕ} {u : GL (Fin n) ℚ}
 
-/-- **Invariance under `GL_n(ℤ)`-conjugation**: conjugating `γ ∈ Δ` by `u ∈ GL_n(ℤ)` does not
-change its double coset `SL_n(ℤ) γ SL_n(ℤ)`, also when `det u = -1`. For a diagonal sign matrix
-`u = diag(±1)` this is the invariance under simultaneous sign changes of rows and columns. -/
+/-- *Invariance under $`\operatorname{GL}_n(\mathbb{Z})`-conjugation*: conjugating
+$`\gamma \in \Delta` by $`u \in \operatorname{GL}_n(\mathbb{Z})` does not change its double coset
+$`\operatorname{SL}_n(\mathbb{Z}) \gamma \operatorname{SL}_n(\mathbb{Z})`, also when $`\det u = -1`.
+For a diagonal sign matrix $`u = \operatorname{diag}(\pm1)` this is the invariance under
+simultaneous sign changes of rows and columns. -/
 theorem mk_mul_mul_inv_of_mem_GLnZ (hu : u ∈ GLnZ n) (γ : posDetInt n) :
     HeckeCoset.mk (SLnZ n) (SLnZ n) ⟨u * γ * u⁻¹, mul_mul_inv_mem_posDetInt n hu γ.property⟩ =
       HeckeCoset.mk (SLnZ n) (SLnZ n) γ := by
@@ -84,8 +97,9 @@ theorem mk_mul_mul_inv_of_mem_GLnZ (hu : u ∈ GLnZ n) (γ : posDetInt n) :
         group
     _ = _ := by group
 
-/-- **Permuting the diagonal entries does not change the double coset**: `T(a ∘ σ) = T(a)`, by
-conjugating `diag(a)` with the permutation matrix of `σ⁻¹`, which lies in `GL_n(ℤ)`. -/
+/-- *Permuting the diagonal entries does not change the double coset*: $`T(a \circ \sigma) = T(a)`,
+by conjugating $`\operatorname{diag}(a)` with the permutation matrix of $`\sigma^{-1}`, which lies
+in $`\operatorname{GL}_n(\mathbb{Z})`. -/
 theorem diagCoset_comp_perm (a : Fin n → ℕ) (σ : Equiv.Perm (Fin n)) :
     diagCoset (a ∘ σ) = diagCoset a := by
   by_cases ha : ∀ i, 0 < a i
@@ -106,7 +120,8 @@ theorem diagCoset_comp_perm (a : Fin n → ℕ) (σ : Equiv.Perm (Fin n)) :
     exact (HeckeCoset.mk_congr_val key).trans (mk_mul_mul_inv_of_mem_GLnZ hu _)
   · rw [diagCoset_of_not_pos ha, diagCoset_of_not_pos fun h ↦ ha fun i ↦ by simpa using h (σ⁻¹ i)]
 
-/-- **Permuting the diagonal entries does not change the Hecke operator**: `T(a ∘ σ) = T(a)`. -/
+/-- *Permuting the diagonal entries does not change the Hecke operator*:
+$`T(a \circ \sigma) = T(a)`. -/
 theorem diagElem_comp_perm (a : Fin n → ℕ) (σ : Equiv.Perm (Fin n)) :
     diagElem (a ∘ σ) = diagElem a := by
   rw [diagElem_def, diagElem_def, diagCoset_comp_perm]

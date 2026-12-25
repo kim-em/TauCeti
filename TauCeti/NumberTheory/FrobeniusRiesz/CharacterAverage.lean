@@ -9,20 +9,24 @@ public import TauCeti.NumberTheory.FrobeniusRiesz.PrimeSide
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.FrobeniusMainTerm
 import TauCeti.NumberTheory.MulChar.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character average of a Frobenius Riesz remainder
 
-For a quadratic character of a finite abelian quotient of `(ZMod N)ˣ`, restrict the
+For a quadratic character of a finite abelian quotient of {forward_lean}`(ZMod N)ˣ`, restrict the
 prime-power ramps to the complement of its kernel. Translate this complement into the kernel to
 read off the caps. The difference between twice this prime sum and its main term is the average
 of the first Riesz remainders of the primitive Dirichlet pullbacks. Only the principal and
 quadratic terms survive in the main term; the Frobenius averages include ramified prime powers.
 
-The identity and normalization are those of Levent Alpöge's `Deduction.ch_balance` in
-[`ChBalance.lean`][ch-balance].
+The identity and normalization are those of Levent Alpöge's
+[`Deduction.ch_balance`][ChBalance-200] in [`ChBalance.lean`][ch-balance].
 
 [ch-balance]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean
+[ChBalance-200]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean#L200
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace MonoidHom
 
 variable {N : ℕ} [NeZero N] {G : Type*} [Group G]
 
-/-- The main term for the Frobenius Riesz sum off the kernel of `q`, normalized with twice
+/-- The main term for the Frobenius Riesz sum off the kernel of {lean}`q`, normalized with twice
 the prime-power ramp. Its dependence on the caps is through their mean logarithm on the kernel. -/
 noncomputable def frobeniusRieszMainTerm [Fintype G] (f : (ZMod N)ˣ →* G) (q : G →* ℂˣ)
     (w : G → ℝ) (a : ℝ) : ℂ := by
@@ -69,9 +73,10 @@ theorem frobeniusRieszMainTerm_def [Fintype G] (f : (ZMod N)ˣ →* G) (q : G �
   simp only [frobeniusRieszMainTerm_def, map_mul, map_sub, map_add, Complex.conj_ofReal,
     map_one, expect_eq_sum_div_card, map_div₀, map_sum, map_natCast, ← hreal]
 
-/-- The character average for the Frobenius Riesz sum off the kernel of `q`. The argument `c`
-translates the complement into the kernel (when `q` is quadratic and `q c ≠ 1`). Each term
-uses the primitive Dirichlet pullback at the scale `a / w (c * g)`. -/
+/-- The character average for the Frobenius Riesz sum off the kernel of {lean}`q`. The argument
+{lean}`c` translates the complement into the kernel (when {lean}`q` is quadratic and
+{lean}`q c ≠ 1`). Each term uses the primitive Dirichlet pullback at the scale $`a / w(c \cdot g)`.
+-/
 noncomputable def frobeniusRieszCharAverage [Fintype G] (f : (ZMod N)ˣ →* G) (q : G →* ℂˣ)
     (c : G) (w : G → ℝ) (a : ℝ) : ℂ := by
   classical
@@ -140,8 +145,8 @@ private theorem mul_expect_rieszSum_sub_charAverage [Fintype G]
 
 open scoped Classical IsMulCommutative in
 /-- Twice the Frobenius Riesz sum on the nonidentity coset of a quadratic kernel, minus its
-main term, is the character average. Caps are read on the kernel via `g ↦ c * g`. On a CM
-host one may take `c` to be complex conjugation times the reference place. -/
+main term, is the character average. Caps are read on the kernel via $`g \mapsto c \cdot g`. On a CM
+host one may take {lean}`c` to be complex conjugation times the reference place. -/
 theorem two_mul_frobeniusRieszSum_sub_frobeniusRieszMainTerm [Fintype G]
     (f : (ZMod N)ˣ →* G) (hf : Surjective f) (q : G →* ℂˣ) (hq : q * q = 1)
     {c : G} (hc : q c ≠ 1) {w : G → ℝ} (hw : ∀ h ∈ q.ker, 0 < w h) (a : ℝ) :

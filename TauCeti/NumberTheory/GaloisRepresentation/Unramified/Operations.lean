@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.GaloisRepresentation.Unramified.Basic
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Smul
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified tensor products, twists and Hom representations
@@ -17,23 +20,25 @@ For continuous representations of the absolute Galois group of a nonarchimedean 
 
 * tensor products, twists by unramified (or tamely ramified) characters and Hom representations
   of unramified (or tamely ramified) representations are unramified (or tamely ramified);
-* **twist formula**: on a free module of rank `n`, the Frobenius polynomial of the twist by `χ`
-  is `P(ρ(χ), X) = χ(Φ)ⁿ P(ρ, χ(Φ)⁻¹ X)`, integrally `P(ρ(χ), χ(Φ) X) = χ(Φ)ⁿ P(ρ, X)`;
-* **multiplicativity on an invariant submodule and its quotient**: for an invariant submodule `W`
-  with `W` and `M ⧸ W` free of finite rank, the Frobenius polynomial of `ρ` is the product of
-  those of `ρ` on `W` and on `M ⧸ W`. No complement of `W` is needed, so the Frobenius polynomial
-  does not see the extension; this is the motivation for the invariance of the Frobenius
+* *twist formula*: on a free module of rank $`n`, the Frobenius polynomial of the twist by $`\chi`
+  is $`P(\rho(\chi), X) = \chi(\Phi)^n P(\rho, \chi(\Phi)^{-1} X)`, integrally
+  $`P(\rho(\chi), \chi(\Phi) X) = \chi(\Phi)^n P(\rho, X)`;
+* *multiplicativity on an invariant submodule and its quotient*: for an invariant submodule $`W`
+  with $`W` and $`M / W` free of finite rank, the Frobenius polynomial of $`\rho` is the product of
+  those of $`\rho` on $`W` and on $`M / W`. No complement of $`W` is needed, so the Frobenius
+  polynomial does not see the extension; this is the motivation for the invariance of the Frobenius
   polynomial under semisimplification, which is not formalized here.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.IsUnramified.tprod`, `TauCeti.ContinuousRep.IsUnramified.twist`,
-  `TauCeti.ContinuousRep.IsUnramified.linHom` and their tame analogues.
-* `TauCeti.ContinuousRep.frobCharpoly_twist_comp`, `TauCeti.ContinuousRep.frobCharpoly_twist`:
-  the twist formula.
-* `TauCeti.ContinuousRep.frobCharpoly_eq_subrepresentation_mul_quotient`,
-  `TauCeti.ContinuousRep.frobCharpolyGeom_eq_subrepresentation_mul_quotient`: multiplicativity on
-  an invariant submodule and its quotient.
+* {forward}`TauCeti.ContinuousRep.IsUnramified.tprod`,
+  {forward}`TauCeti.ContinuousRep.IsUnramified.twist`,
+  {forward}`TauCeti.ContinuousRep.IsUnramified.linHom` and their tame analogues.
+* {forward}`TauCeti.ContinuousRep.frobCharpoly_twist_comp`,
+  {forward}`TauCeti.ContinuousRep.frobCharpoly_twist`: the twist formula.
+* {forward}`TauCeti.ContinuousRep.frobCharpoly_eq_subrepresentation_mul_quotient`,
+  {forward}`TauCeti.ContinuousRep.frobCharpolyGeom_eq_subrepresentation_mul_quotient`:
+  multiplicativity on an invariant submodule and its quotient.
 -/
 
 public section
@@ -131,15 +136,16 @@ variable {A M : Type*} [CommRing A] [TopologicalSpace A] [AddCommGroup M]
   [Module A M] [TopologicalSpace M] [ContinuousSMul A M] [Module.Free A M] [Module.Finite A M]
   (ρ : ContinuousRep (Field.absoluteGaloisGroup K) A M) (χ : Field.absoluteGaloisGroup K →ₜ* Aˣ)
 
-/-- **The twist formula**, integrally: substituting `χ(Φ) X` for `X` in the Frobenius polynomial
-of `ρ(χ)` gives `χ(Φ)ⁿ P(ρ, X)`, for `n` the rank. -/
+/-- *The twist formula*, integrally: substituting $`\chi(\Phi) X` for {name}`X` in the Frobenius
+polynomial of $`\rho(\chi)` gives $`\chi(\Phi)^n P(\rho, X)`, for $`n` the rank. -/
 theorem frobCharpoly_twist_comp :
     (ρ.twist χ).frobCharpoly.comp (C (χ (arithFrobLift K) : A) * X) =
       C ((χ (arithFrobLift K) : A) ^ Module.finrank A M) * ρ.frobCharpoly := by
   rw [frobCharpoly_def, frobCharpoly_def, twist_apply_eq_smul,
     LinearMap.charpoly_smul_comp_C_mul_X]
 
-/-- **The twist formula** `P(ρ(χ), X) = χ(Φ)ⁿ P(ρ, χ(Φ)⁻¹ X)`, for `n` the rank. -/
+/-- *The twist formula* $`P(\rho(\chi), X) = \chi(\Phi)^n P(\rho, \chi(\Phi)^{-1} X)`, for $`n` the
+rank. -/
 theorem frobCharpoly_twist :
     (ρ.twist χ).frobCharpoly = C ((χ (arithFrobLift K) : A) ^ Module.finrank A M) *
       ρ.frobCharpoly.comp (C (((χ (arithFrobLift K))⁻¹ : Aˣ) : A) * X) := by
@@ -155,17 +161,17 @@ variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M] [TopologicalSp
   (hW : ∀ g, ∀ x ∈ W, ρ g x ∈ W) [Module.Free A W] [Module.Finite A W] [Module.Free A (M ⧸ W)]
   [Module.Finite A (M ⧸ W)]
 
-/-- **Multiplicativity on an invariant submodule and its quotient.** For an invariant submodule
-`W` such that `W` and `M ⧸ W` are free of finite rank, the Frobenius polynomial of `ρ` is the
-product of the Frobenius polynomials of `ρ` on `W` and on `M ⧸ W`. -/
+/-- *Multiplicativity on an invariant submodule and its quotient.* For an invariant submodule
+{lean}`W` such that {lean}`W` and $`M / W` are free of finite rank, the Frobenius polynomial of
+{lean}`ρ` is the product of the Frobenius polynomials of {lean}`ρ` on {lean}`W` and on $`M / W`. -/
 theorem frobCharpoly_eq_subrepresentation_mul_quotient :
     ρ.frobCharpoly =
       (ρ.subrepresentation W hW).frobCharpoly * (ρ.quotient W hW).frobCharpoly := by
   simp only [frobCharpoly_def, charpoly_apply_eq_subrepresentation_mul_quotient ρ W hW]
 
-/-- **Multiplicativity on an invariant submodule and its quotient**, for the geometric Frobenius
-polynomial: it is the product of the geometric Frobenius polynomials of `ρ` on an invariant
-submodule `W` and on `M ⧸ W`, when both are free of finite rank. -/
+/-- *Multiplicativity on an invariant submodule and its quotient*, for the geometric Frobenius
+polynomial: it is the product of the geometric Frobenius polynomials of {lean}`ρ` on an invariant
+submodule {lean}`W` and on $`M / W`, when both are free of finite rank. -/
 theorem frobCharpolyGeom_eq_subrepresentation_mul_quotient :
     ρ.frobCharpolyGeom =
       (ρ.subrepresentation W hW).frobCharpolyGeom * (ρ.quotient W hW).frobCharpolyGeom := by

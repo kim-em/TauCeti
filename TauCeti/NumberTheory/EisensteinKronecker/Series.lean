@@ -22,11 +22,11 @@ set_option doc.verso true
 /-!
 # Generalized Eisenstein–Kronecker series
 
-Let $`\Lambda \subseteq \mathbb{C}^{\iota}` be a full lattice, `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` a
-positive definite diagonal Hermitian form, and $`\nu : \iota \to \mathbb{N}` a multi-index. The
-generalized Eisenstein–Kronecker series is
-`K^ν(z, w, s) = ∑_{λ ∈ Λ, λ ≠ -z} conj(z + λ)^ν · exp(2πi Im H(λ, w)) / H(z + λ, z + λ)^s`. It
-converges absolutely for $`\operatorname{Re} s > d + |\nu| / 2`, where $`d` is the cardinality of
+Let $`\Lambda \subseteq \mathbb{C}^{\iota}` be a full lattice,
+$`H(z, w) = \sum_i h_i z_i \overline{w_i}` a positive definite diagonal Hermitian form, and
+$`\nu : \iota \to \mathbb{N}` a multi-index. The generalized Eisenstein–Kronecker series is
+$`K^{\nu}(z, w, s) = \sum_{\lambda \in \Lambda, \lambda \ne -z} \overline{(z + \lambda)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(\lambda, w)) / H(z + \lambda, z + \lambda)^s`.
+It converges absolutely for $`\operatorname{Re} s > d + |\nu| / 2`, where $`d` is the cardinality of
 $`\iota` and $`|\nu|` the total degree of $`\nu`. At torsion points $`z`, $`w` of a CM abelian
 variety $`\mathbb{C}^{\iota} / \Lambda` its values, after meromorphic continuation, express critical
 values of Hecke L-functions; the continuation and the functional equation exchanging $`\Lambda` with
@@ -34,13 +34,14 @@ its dual for $`\operatorname{Im} H` (and $`z` with $`w`) come from the theta tra
 and are not treated in this file. This file develops the series in its half-plane of absolute
 convergence.
 
-The real power `H(z + λ, z + λ)^s` is written `exp(s log H(z + λ, z + λ))` using the real
-logarithm, and the singular term `λ = -z` is omitted by an explicit branch.
+The real power $`H(z + \lambda, z + \lambda)^s` is written
+$`\exp(s \log H(z + \lambda, z + \lambda))` using the real logarithm, and the singular term
+$`\lambda = -z` is omitted by an explicit branch.
 
 ## Main definitions
 
-* `TauCeti.EisensteinKronecker.hermitianPairing h`: the diagonal Hermitian form
-  `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ`, linear in $`z` and conjugate-linear in $`w`.
+* {forward}`TauCeti.EisensteinKronecker.hermitianPairing` $`h`: the diagonal Hermitian form
+  $`H(z, w) = \sum_i h_i z_i \overline{w_i}`, linear in $`z` and conjugate-linear in $`w`.
 * {forward}`TauCeti.EisensteinKronecker.kroneckerTerm`: a single summand of the series.
 * {forward}`TauCeti.EisensteinKronecker.kroneckerSeries`: the sum of the summands over $`\Lambda`.
 
@@ -51,7 +52,7 @@ logarithm, and the singular term `λ = -z` is omitted by an explicit branch.
 * {forward}`TauCeti.EisensteinKronecker.differentiableOn_kroneckerSeries`: the series is holomorphic
   in $`s` on that half-plane.
 * {forward}`TauCeti.EisensteinKronecker.kroneckerSeries_add_left`: translating $`z` by a lattice
-  vector $`a` multiplies the series by `exp(-2πi Im H(a, w))`.
+  vector $`a` multiplies the series by $`\exp(-2\pi i \operatorname{Im} H(a, w))`.
 * {forward}`TauCeti.EisensteinKronecker.kroneckerSeries_add_right`: translating $`w` by a vector of
   the dual lattice of $`\Lambda` for $`\operatorname{Im} H` leaves the series unchanged.
 
@@ -78,18 +79,18 @@ section HermitianPairing
 
 variable [DecidableEq ι]
 
-/-- The diagonal Hermitian form `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` on $`\mathbb{C}^{\iota}` with real
-coefficients {lean}`h`. It is linear in its first argument and conjugate-linear in its second, so it
-is the flip of the sesquilinear form of the diagonal matrix with entries {lean}`h` in Mathlib's
-convention (conjugate-linear in the first argument). Its imaginary part is the alternating pairing
-whose dual lattice appears in the functional equation of the Eisenstein–Kronecker series. -/
+/-- The diagonal Hermitian form $`H(z, w) = \sum_i h_i z_i \overline{w_i}` on $`\mathbb{C}^{\iota}`
+with real coefficients {lean}`h`. It is linear in its first argument and conjugate-linear in its
+second, so it is the flip of the sesquilinear form of the diagonal matrix with entries {lean}`h` in
+Mathlib's convention (conjugate-linear in the first argument). Its imaginary part is the alternating
+pairing whose dual lattice appears in the functional equation of the Eisenstein–Kronecker series. -/
 def hermitianPairing (h : ι → ℝ) : (ι → ℂ) →ₗ[ℂ] (ι → ℂ) →ₗ⋆[ℂ] ℂ :=
   (Matrix.toLinearMapₛₗ₂' ℂ (starRingEnd ℂ) (RingHom.id ℂ)
     (Matrix.diagonal fun i ↦ (h i : ℂ))).flip
 
 variable (h : ι → ℝ)
 
-/-- The defining formula `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ`. -/
+/-- The defining formula $`H(z, w) = \sum_i h_i z_i \overline{w_i}`. -/
 @[simp]
 theorem hermitianPairing_apply (z w : ι → ℂ) :
     hermitianPairing h z w = ∑ i, (h i : ℂ) * z i * conj (w i) := by
@@ -115,12 +116,12 @@ theorem exp_mul_exp_im_hermitianPairing (z w : ι → ℂ) :
   rw [← exp_add, im_hermitianPairing_swap, ofReal_neg]
   simp
 
-/-- On the diagonal, the Hermitian form is the real number `∑ᵢ hᵢ ‖zᵢ‖²`. -/
+/-- On the diagonal, the Hermitian form is the real number $`\sum_i h_i \|z_i\|^2`. -/
 theorem hermitianPairing_self (z : ι → ℂ) :
     hermitianPairing h z z = ((∑ i, h i * ‖z i‖ ^ 2 : ℝ) : ℂ) := by
   simp [mul_assoc, mul_conj, normSq_eq_norm_sq]
 
-/-- The real part of $`H(z, z)` is `∑ᵢ hᵢ ‖zᵢ‖²`. -/
+/-- The real part of $`H(z, z)` is $`\sum_i h_i \|z_i\|^2`. -/
 theorem re_hermitianPairing_self (z : ι → ℂ) :
     (hermitianPairing h z z).re = ∑ i, h i * ‖z i‖ ^ 2 := by
   rw [hermitianPairing_self, ofReal_re]
@@ -186,8 +187,9 @@ section Term
 variable [DecidableEq ι]
 
 /-- The summand of the generalized Eisenstein–Kronecker series at {lean}`l`:
-`conj(z + l)^ν · exp(2πi Im H(l, w)) / exp(s log H(z + l, z + l))`, and $`0` at the singular
-point $`l = -z`. The power of the squared norm is taken through its real logarithm. -/
+$`\overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w)) / \exp(s \log H(z + l, z + l))`,
+and $`0` at the singular point $`l = -z`. The power of the squared norm is taken through its real
+logarithm. -/
 def kroneckerTerm (h : ι → ℝ) (ν : ι → ℕ) (z w : ι → ℂ) (s : ℂ) (l : ι → ℂ) : ℂ :=
   if l = -z then 0 else
     (∏ i, conj (z i + l i) ^ ν i) *
@@ -209,8 +211,8 @@ theorem kroneckerTerm_of_ne {l : ι → ℂ} (hl : l ≠ -z) :
   simp [kroneckerTerm, hl]
 
 /-- Away from the singular point, a summand of the series is
-`conj(z + l)^ν · exp(2πi Im H(l, w)) / H(z + l, z + l)^s` with the complex power, provided the
-Hermitian form is positive definite. -/
+$`\overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w)) / H(z + l, z + l)^s` with
+the complex power, provided the Hermitian form is positive definite. -/
 theorem kroneckerTerm_eq_cpow {h : ι → ℝ} (hh : ∀ i, 0 < h i) {l : ι → ℂ} (hl : l ≠ -z) :
     kroneckerTerm h ν z w s l =
       (∏ i, conj (z i + l i) ^ ν i) * exp (2 * Real.pi * I * (hermitianPairing h l w).im) /
@@ -223,8 +225,8 @@ theorem kroneckerTerm_eq_cpow {h : ι → ℝ} (hh : ∀ i, 0 < h i) {l : ι →
   rw [kroneckerTerm_of_ne _ _ _ _ _ hl, hreal, cpow_def_of_ne_zero (ofReal_ne_zero.2 hpos.ne'),
     ← ofReal_log hpos.le, mul_comm _ s, ofReal_re]
 
-/-- The numerator `conj(z + l)^ν · exp(2πi Im H(l, w))` of a summand has norm
-`∏ᵢ ‖zᵢ + lᵢ‖^νᵢ`. -/
+/-- The numerator $`\overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w))` of a
+summand has norm $`\prod_i \|z_i + l_i\|^{\nu_i}`. -/
 theorem norm_prod_conj_pow_mul_exp_im (l : ι → ℂ) :
     ‖(∏ i, conj (z i + l i) ^ ν i) * exp (2 * Real.pi * I * (hermitianPairing h l w).im)‖ =
       ∏ i, ‖z i + l i‖ ^ ν i := by
@@ -244,8 +246,9 @@ theorem norm_kroneckerTerm (l : ι → ℂ) :
     simp
 
 /-- For a positive definite form, a summand of the series is
-`conj(z + l)^ν · exp(2πi Im H(l, w)) / (Re H(z + l, z + l))^s` for every {lean}`l`, including the
-singular point $`l = -z`, where both sides vanish, provided $`s \ne 0`. -/
+$`\overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w)) / (\operatorname{Re} H(z + l, z + l))^s`
+for every {lean}`l`, including the singular point $`l = -z`, where both sides vanish, provided
+$`s \ne 0`. -/
 theorem kroneckerTerm_eq_div_cpow_re {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s : ℂ} (hs : s ≠ 0)
     (l : ι → ℂ) :
     kroneckerTerm h ν z w s l =
@@ -257,8 +260,8 @@ theorem kroneckerTerm_eq_div_cpow_re {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s :
   · rw [kroneckerTerm_eq_cpow _ _ _ _ hh hl, hermitianPairing_self, ofReal_re]
 
 /-- The norm of a summand of the series is
-`‖conj(z + l)^ν · exp(2πi Im H(l, w))‖ / (Re H(z + l, z + l))^(Re s)` when
-$`\operatorname{Re} s \ne 0`. -/
+$`\|\overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w))\| / (\operatorname{Re} H(z + l, z + l))^{\operatorname{Re} s}`
+when $`\operatorname{Re} s \ne 0`. -/
 theorem norm_kroneckerTerm_eq_div_rpow {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s : ℂ} (hs : s.re ≠ 0)
     (l : ι → ℂ) :
     ‖kroneckerTerm h ν z w s l‖ =
@@ -319,9 +322,9 @@ section Series
 variable [DecidableEq ι]
 
 /-- The generalized Eisenstein–Kronecker series
-`K^ν(z, w, s) = ∑_{l ∈ Λ, l ≠ -z} conj(z + l)^ν · exp(2πi Im H(l, w)) / H(z + l, z + l)^s` of the
-lattice {lean}`Λ`, for the diagonal Hermitian form with coefficients {lean}`h`. It is the sum of the
-summands {name}`kroneckerTerm` over {lean}`Λ`; it converges absolutely for
+$`K^{\nu}(z, w, s) = \sum_{l \in \Lambda, l \ne -z} \overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w)) / H(z + l, z + l)^s`
+of the lattice {lean}`Λ`, for the diagonal Hermitian form with coefficients {lean}`h`. It is the sum
+of the summands {name}`kroneckerTerm` over {lean}`Λ`; it converges absolutely for
 $`\operatorname{Re} s > d + |\nu| / 2` ({forward}`hasSum_kroneckerSeries`), and outside that
 half-plane this total sum is not the analytic continuation of the series. -/
 def kroneckerSeries (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ) (z w : ι → ℂ)
@@ -404,8 +407,8 @@ theorem differentiableOn_kroneckerSeries [DiscreteTopology Λ] [IsZLattice ℝ �
   exact (hdiff.differentiableAt (hU.mem_nhds hs₀U)).differentiableWithinAt
 
 /-- Translating {lean}`z` by a lattice vector {lean}`a` multiplies the generalized
-Eisenstein–Kronecker series by `exp(-2πi Im H(a, w))`. This holds for the total sum at every
-{lean}`s`. -/
+Eisenstein–Kronecker series by $`\exp(-2\pi i \operatorname{Im} H(a, w))`. This holds for the total
+sum at every {lean}`s`. -/
 theorem kroneckerSeries_add_left (s : ℂ) {a : ι → ℂ} (ha : a ∈ Λ) :
     kroneckerSeries h Λ ν (z + a) w s =
       exp (-(2 * Real.pi * I * (hermitianPairing h a w).im)) * kroneckerSeries h Λ ν z w s := by

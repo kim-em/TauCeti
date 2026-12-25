@@ -8,32 +8,36 @@ module
 public import TauCeti.Combinatorics.Enumerative.Zigzag
 public import TauCeti.NumberTheory.EulerPolynomials.Basic
 import TauCeti.NumberTheory.EulerPolynomials.Difference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed Euler numbers as values of the Euler polynomials
 
-The signed Euler numbers `𝐄ₙ` (`TauCeti.eulerNumber`) are the values of the Euler polynomials at
-`1/2`, scaled by `2ⁿ`: `𝐄ₙ = 2ⁿ Eₙ(1/2)`. Consequently the Euler polynomials expand at `1/2` as
-`Eₙ(x) = ∑_k (n choose k) (𝐄_k / 2^k) (x - 1/2)^{n-k}`.
+The signed Euler numbers $`\mathbf{E}_n` ({name}`TauCeti.eulerNumber`) are the values of the Euler
+polynomials at $`1/2`, scaled by $`2^n`: $`\mathbf{E}_n = 2^n E_n(1/2)`. Consequently the Euler
+polynomials expand at $`1/2` as
+$`E_n(x) = \sum_k \binom{n}{k} \frac{\mathbf{E}_k}{2^k} (x - 1/2)^{n-k}`.
 
-The generating function `(∑ Eₙ(t) Xⁿ/n!) (eˣ + 1) = 2 e^{tX}` of the Euler polynomials, at
-`t = 1/2` and with `X` replaced by `2X`, says that `∑ 2ⁿ Eₙ(1/2) Xⁿ/n!` times `e^{2X} + 1` is
-`2 eˣ`. The signed Euler numbers satisfy the same identity
-(`TauCeti.egf_eulerNumber_mul_rescale_two_exp_add_one`), and `e^{2X} + 1` is not a zero divisor in
-`ℚ⟦X⟧`, so the two series agree. The expansion is the translation formula
-`Polynomial.aeval_add_euler` at `x = 1/2`.
+The generating function $`\left(\sum E_n(t) \frac{X^n}{n!}\right) (e^X + 1) = 2 e^{tX}` of the Euler
+polynomials, at $`t = 1/2` and with $`X` replaced by $`2X`, says that
+$`\sum 2^n E_n(1/2) \frac{X^n}{n!}` times $`e^{2X} + 1` is $`2 e^x`. The signed Euler numbers
+satisfy the same identity ({name}`TauCeti.egf_eulerNumber_mul_rescale_two_exp_add_one`), and
+$`e^{2X} + 1` is not a zero divisor in $`\mathbb{Q}[[X]]`, so the two series agree. The expansion is
+the translation formula {name}`Polynomial.aeval_add_euler` at $`x = 1/2`.
 
 ## Main results
 
-* `TauCeti.eulerNumber_eq_two_pow_mul_euler_eval`: `𝐄ₙ = 2ⁿ Eₙ(1/2)`.
-* `TauCeti.euler_eq_sum_eulerNumber`: the expansion of `Eₙ` at `1/2`.
+* {forward}`TauCeti.eulerNumber_eq_two_pow_mul_euler_eval`: $`\mathbf{E}_n = 2^n E_n(1/2)`.
+* {forward}`TauCeti.euler_eq_sum_eulerNumber`: the expansion of $`E_n` at $`1/2`.
 
 ## References
 
-* [DLMF] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
+* \[DLMF\] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
   D. W. Lozier, R. F. Boisvert and C. W. Clark (eds.), *NIST Handbook of Mathematical
   Functions*, Cambridge University Press, 2010, 24.2.9 and 24.2.10, p. 588, and 24.4.28, p. 590.
-* S. Roman, *The Umbral Calculus*, Academic Press, 1984, §4.2.3, p. 102.
+* S. Roman, _The Umbral Calculus_, Academic Press, 1984, §4.2.3, p. 102.
 -/
 
 public section
@@ -43,7 +47,7 @@ namespace TauCeti
 open Finset Polynomial
 open scoped Nat
 
-/-- **Euler numbers at the midpoint** (DLMF 24.2.9): `𝐄ₙ = 2ⁿ Eₙ(1/2)`. -/
+/-- *Euler numbers at the midpoint* (DLMF 24.2.9): $`\mathbf{E}_n = 2^n E_n(1/2)`. -/
 theorem eulerNumber_eq_two_pow_mul_euler_eval (n : ℕ) :
     (eulerNumber n : ℚ) = 2 ^ n * (euler n).eval 2⁻¹ := by
   -- The generating function of the Euler polynomials at `t = 1/2`, with `X` replaced by `2X`.
@@ -66,8 +70,8 @@ theorem eulerNumber_eq_two_pow_mul_euler_eval (n : ℕ) :
     norm_num at h0
   exact (congrFun (egf_injective (mul_right_cancel₀ hne h)) n).symm
 
-/-- **Expansion of the Euler polynomials at `1/2`** (DLMF 24.2.10):
-`Eₙ = ∑_{k ≤ n} (n choose k) (𝐄_k / 2^k) (X - 1/2)^{n-k}`. -/
+/-- *Expansion of the Euler polynomials at $`1/2`* (DLMF 24.2.10):
+$`E_n = \sum_{k \le n} \binom{n}{k} \frac{\mathbf{E}_k}{2^k} (X - 1/2)^{n-k}`. -/
 theorem euler_eq_sum_eulerNumber (n : ℕ) :
     euler n = ∑ k ∈ range (n + 1),
       C ((n.choose k : ℚ) * eulerNumber k / 2 ^ k) * (X - C 2⁻¹) ^ (n - k) := by

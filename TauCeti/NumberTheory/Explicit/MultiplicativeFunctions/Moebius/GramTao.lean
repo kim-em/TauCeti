@@ -9,43 +9,55 @@ public import TauCeti.NumberTheory.Explicit.MultiplicativeFunctions.Moebius.Rest
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.ArithmeticFunction.FactoredIndicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gram–Tao bound `|m_S(x)| ≤ 1`
+# The Gram–Tao bound $`|m_S(x)| \le 1`
 
-For a set `S` of primes, write `⟨S⟩` for the integers `n ≥ 1` all of whose prime factors lie in `S`
-and `m_S(x) = ∑_{n ≤ x, n ∈ ⟨S⟩} μ(n) / n` (`TauCeti.moebiusDivSumIn`). Gram proved `|m(x)| ≤ 1` for
-the unrestricted sum, and Tao extended this to every semigroup restriction:
-`|m_S(x)| ≤ 1` for every set `S` and every real `x`.
+For a set $`S` of primes, write $`\langle S\rangle` for the integers $`n \ge 1` all of whose prime
+factors lie in $`S` and $`m_S(x) = \sum_{n \le x, n \in \langle S\rangle} \mu(n) / n`
+({name}`TauCeti.moebiusDivSumIn`). Gram proved $`|m(x)| \le 1` for the unrestricted sum, and Tao
+extended this to every semigroup restriction: $`|m_S(x)| \le 1` for every set $`S` and every real
+$`x`.
 
-The proof is the Möbius inversion of the indicator of the complementary semigroup `⟨Sᶜ⟩`: for
-`n ≥ 1`, `∑_{d ∣ n, d ∈ ⟨S⟩} μ(d)` is `1` if no prime factor of `n` lies in `S` and `0` otherwise.
-Summed over `n ≤ N` this counts the `n ≤ N` in `⟨Sᶜ⟩`, a number `U ≥ 1`, as
-`U = ∑_{d ≤ N, d ∈ ⟨S⟩} μ(d) ⌊N / d⌋`. Replacing `⌊N / d⌋` by `N / d` changes each term with
-`d > 1` by less than `1` and the term `d = 1` not at all, so `|N m_S(N) - U| ≤ T - 1`, where `T` is
-the number of `d ≤ N` in `⟨S⟩`. Since `⟨S⟩` and `⟨Sᶜ⟩` meet only in `1`, `U + T ≤ N + 1`; hence
-`2 - N ≤ N m_S(N) ≤ N`. This gives `|m_S(x)| ≤ 1`, and the sharper lower bound
-`-1 + 2 / N ≤ m_S(N)` at natural `N`.
+The proof is the Möbius inversion of the indicator of the complementary semigroup
+$`\langle S^c\rangle`: for $`n \ge 1`, $`\sum_{d \mid n, d \in \langle S\rangle} \mu(d)` is $`1` if
+no prime factor of $`n` lies in $`S` and $`0` otherwise. Summed over $`n \le N` this counts the
+$`n \le N` in $`\langle S^c\rangle`, a number $`U \ge 1`, as
+$`U = \sum_{d \le N, d \in \langle S\rangle} \mu(d) \lfloor N / d\rfloor`. Replacing
+$`\lfloor N / d\rfloor` by $`N / d` changes each term with $`d > 1` by less than $`1` and the term
+$`d = 1` not at all, so $`|N m_S(N) - U| \le T - 1`, where $`T` is the number of $`d \le N` in
+$`\langle S\rangle`. Since $`\langle S\rangle` and $`\langle S^c\rangle` meet only in $`1`,
+$`U + T \le N + 1`; hence $`2 - N \le N m_S(N) \le N`. This gives $`|m_S(x)| \le 1`, and the sharper
+lower bound $`-1 + 2 / N \le m_S(N)` at natural $`N`.
 
 ## Main declarations
 
-* `TauCeti.sum_divisors_filter_moebius`: `∑_{d ∣ n, d ∈ ⟨S⟩} μ(d) = 1_{⟨Sᶜ⟩}(n)` for `n ≠ 0`.
-* `TauCeti.card_filter_eq_sum_moebius_mul_natFloor_div`: the number of `n ≤ x` in `⟨Sᶜ⟩` is
-  `∑_{d ≤ x, d ∈ ⟨S⟩} μ(d) ⌊x / d⌋`; for `S` the set of all primes this is Meissel's identity.
-* `TauCeti.abs_moebiusDivSumIn_le_one`: Tao's bound `|m_S(x)| ≤ 1`.
-* `TauCeti.neg_one_add_two_div_le_moebiusDivSumIn`: `-1 + 2 / N ≤ m_S(N)` at natural `N`.
-* `TauCeti.abs_moebiusDivSum_le_one`, `TauCeti.neg_one_add_two_div_le_moebiusDivSum`: Gram's bounds
-  `|m(x)| ≤ 1` and `-1 + 2 / N ≤ m(N)`.
+* {forward}`TauCeti.sum_divisors_filter_moebius`:
+  $`\sum_{d \mid n, d \in \langle S\rangle} \mu(d) = 1_{\langle S^c\rangle}(n)` for $`n \ne 0`.
+* {forward}`TauCeti.card_filter_eq_sum_moebius_mul_natFloor_div`: the number of $`n \le x` in
+  $`\langle S^c\rangle` is $`\sum_{d \le x, d \in \langle S\rangle} \mu(d) \lfloor x / d\rfloor`;
+  for $`S` the set of all primes this is Meissel's identity.
+* {forward}`TauCeti.abs_moebiusDivSumIn_le_one`: Tao's bound $`|m_S(x)| \le 1`.
+* {forward}`TauCeti.neg_one_add_two_div_le_moebiusDivSumIn`: $`-1 + 2 / N \le m_S(N)` at natural
+  $`N`.
+* {forward}`TauCeti.abs_moebiusDivSum_le_one`,
+  {forward}`TauCeti.neg_one_add_two_div_le_moebiusDivSum`: Gram's bounds $`|m(x)| \le 1` and
+  $`-1 + 2 / N \le m(N)`.
 
 ## References
 
-* T. Tao, *A remark on partial sums involving the Möbius function*, Bull. Aust. Math. Soc. 81
+* T. Tao, _A remark on partial sums involving the Möbius function_, Bull. Aust. Math. Soc. 81
   (2010), 343–349, Theorem 1.1.
-* M. Balazard, *Elementary remarks on Möbius' function*, Proc. Steklov Inst. Math. 276 (2012),
+* M. Balazard, _Elementary remarks on Möbius' function_, Proc. Steklov Inst. Math. 276 (2012),
   33–39, equation (2).
-* The case of all primes is adapted from `sum_mobius_div_self_le` in the Prime Number Theorem And
-  project, https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, file
-  `PrimeNumberTheoremAnd/Consequences.lean`, revision `41b1a3c`.
+* The case of all primes is adapted from the source's lemma bounding
+  $`\left|\sum_{n \le x} \mu(n)/n\right|` in the Prime Number Theorem And project,
+  https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, file
+  [PrimeNumberTheoremAnd/Consequences.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/41b1a3c/PrimeNumberTheoremAnd/Consequences.lean),
+  revision [41b1a3c](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/41b1a3c).
 -/
 
 public section
@@ -56,10 +68,11 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 namespace TauCeti
 
 open Classical in
-/-- **Möbius inversion of a semigroup indicator.** For `n ≠ 0`, the sum of `μ(d)` over the
-divisors `d` of `n` all of whose prime factors lie in `S` is `1` if no prime factor of `n` lies in
-`S`, and `0` otherwise. This is `ArithmeticFunction.coe_moebius_pmul_factoredIndicator_mul_coe_zeta`
-evaluated at `n`. -/
+/-- *Möbius inversion of a semigroup indicator.* For $`n \ne 0`, the sum of $`\mu(d)` over the
+divisors $`d` of {lean}`n` all of whose prime factors lie in {lean}`S` is $`1` if no prime factor of
+{lean}`n` lies in {lean}`S`, and $`0` otherwise. This is
+{name}`ArithmeticFunction.coe_moebius_pmul_factoredIndicator_mul_coe_zeta` evaluated at {lean}`n`.
+-/
 theorem sum_divisors_filter_moebius (S : Set ℕ) {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors with ∀ p ∈ d.primeFactors, p ∈ S, μ d =
       if ∀ p ∈ n.primeFactors, p ∉ S then 1 else 0 := by
@@ -70,9 +83,10 @@ theorem sum_divisors_filter_moebius (S : Set ℕ) {n : ℕ} (hn : n ≠ 0) :
   simp [hn]
 
 open Classical in
-/-- **The count of `⟨Sᶜ⟩` up to `x`.** The number of `n ≤ x` none of whose prime factors lies in
-`S` is `∑_{d ≤ x, d ∈ ⟨S⟩} μ(d) ⌊x / d⌋`. For `S` the set of all primes the left side is `1` when
-`x ≥ 1`, which is Meissel's identity. -/
+/-- *The count of $`\langle S^c\rangle` up to {lean}`x`.* The number of $`n \le x` none of whose
+prime factors lies in {lean}`S` is
+$`\sum_{d \le x, d \in \langle S\rangle} \mu(d) \lfloor x / d\rfloor`. For {lean}`S` the set of all
+primes the left side is $`1` when $`x \ge 1`, which is Meissel's identity. -/
 theorem card_filter_eq_sum_moebius_mul_natFloor_div (S : Set ℕ) (x : ℝ) :
     (#{n ∈ Icc 1 ⌊x⌋₊ | ∀ p ∈ n.primeFactors, p ∉ S} : ℝ) =
       ∑ d ∈ Icc 1 ⌊x⌋₊ with ∀ p ∈ d.primeFactors, p ∈ S, (μ d : ℝ) * ⌊x / d⌋₊ := by
@@ -94,15 +108,17 @@ theorem card_filter_eq_sum_moebius_mul_natFloor_div (S : Set ℕ) (x : ℝ) :
 
 /-! ### Tao's bound -/
 
-/-- `1` has no prime factors, so it lies in every semigroup restriction of `[1, N]`, `N ≥ 1`. -/
+/-- $`1` has no prime factors, so it lies in every semigroup restriction of $`[1, N]`, $`N \ge 1`.
+-/
 private theorem one_mem_filter_primeFactors (P : ℕ → Prop) {N : ℕ} (hN : 1 ≤ N)
     [DecidablePred fun n : ℕ ↦ ∀ p ∈ n.primeFactors, P p] :
     1 ∈ (Icc 1 N).filter fun n ↦ ∀ p ∈ n.primeFactors, P p :=
   mem_filter.2 ⟨mem_Icc.2 ⟨le_rfl, hN⟩, fun p hp ↦ absurd hp (by simp)⟩
 
 open Classical in
-/-- Replacing `⌊N / d⌋` by `N / d` in `∑_{d ≤ N, d ∈ ⟨S⟩} μ(d) ⌊N / d⌋` changes each term with
-`d > 1` by less than `1` and the term `d = 1` not at all. -/
+/-- Replacing $`\lfloor N / d\rfloor` by $`N / d` in
+$`\sum_{d \le N, d \in \langle S\rangle} \mu(d) \lfloor N / d\rfloor` changes each term with
+$`d > 1` by less than $`1` and the term $`d = 1` not at all. -/
 private theorem abs_natCast_mul_moebiusDivSumIn_sub_card_le (S : Set ℕ) {N : ℕ} (hN : 1 ≤ N) :
     |N * moebiusDivSumIn S N - #{n ∈ Icc 1 N | ∀ p ∈ n.primeFactors, p ∉ S}| ≤
       #{n ∈ Icc 1 N | ∀ p ∈ n.primeFactors, p ∈ S} - 1 := by
@@ -129,8 +145,8 @@ private theorem abs_natCast_mul_moebiusDivSumIn_sub_card_le (S : Set ℕ) {N : �
   linarith
 
 open Classical in
-/-- `⟨S⟩` and `⟨Sᶜ⟩` meet only in `1`, so at most `N + 1` integers in `[1, N]` are counted by the
-two restrictions together. -/
+/-- $`\langle S\rangle` and $`\langle S^c\rangle` meet only in $`1`, so at most $`N + 1` integers in
+$`[1, N]` are counted by the two restrictions together. -/
 private theorem card_filter_mem_add_card_filter_notMem_le (S : Set ℕ) (N : ℕ) :
     #{n ∈ Icc 1 N | ∀ p ∈ n.primeFactors, p ∈ S} +
       #{n ∈ Icc 1 N | ∀ p ∈ n.primeFactors, p ∉ S} ≤ N + 1 := by
@@ -146,7 +162,8 @@ private theorem card_filter_mem_add_card_filter_notMem_le (S : Set ℕ) (N : ℕ
     rw [h a ha, h b hb]
 
 open Classical in
-/-- Gram's argument for `⟨S⟩`: `2 - N ≤ N m_S(N) ≤ N` for every natural `N ≥ 1`. -/
+/-- Gram's argument for $`\langle S\rangle`: $`2 - N \le N m_S(N) \le N` for every natural
+$`N \ge 1`. -/
 private theorem natCast_mul_moebiusDivSumIn_mem_Icc (S : Set ℕ) {N : ℕ} (hN : 1 ≤ N) :
     2 - N ≤ N * moebiusDivSumIn S N ∧ N * moebiusDivSumIn S N ≤ N := by
   have hE := abs_le.1 (abs_natCast_mul_moebiusDivSumIn_sub_card_le S hN)
@@ -157,7 +174,7 @@ private theorem natCast_mul_moebiusDivSumIn_mem_Icc (S : Set ℕ) {N : ℕ} (hN 
     exact_mod_cast card_pos.2 ⟨1, one_mem_filter_primeFactors (· ∉ S) hN⟩
   constructor <;> linarith [hE.1, hE.2]
 
-/-- `m_S(x) ≤ 1` for every set `S` and every real `x`. -/
+/-- $`m_S(x) \le 1` for every set {lean}`S` and every real {lean}`x`. -/
 theorem moebiusDivSumIn_le_one (S : Set ℕ) (x : ℝ) : moebiusDivSumIn S x ≤ 1 := by
   rw [← moebiusDivSumIn_natFloor]
   rcases Nat.eq_zero_or_pos ⌊x⌋₊ with h | h
@@ -165,8 +182,8 @@ theorem moebiusDivSumIn_le_one (S : Set ℕ) (x : ℝ) : moebiusDivSumIn S x ≤
   · have hN : (0 : ℝ) < ⌊x⌋₊ := by exact_mod_cast h
     exact le_of_mul_le_mul_left (by simpa using (natCast_mul_moebiusDivSumIn_mem_Icc S h).2) hN
 
-/-- **Gram's lower bound** for `⟨S⟩`: `-1 + 2 / N ≤ m_S(N)` for every natural `N`. At `N = 0` both
-sides are junk values, `-1 ≤ 0`. -/
+/-- *Gram's lower bound* for $`\langle S\rangle`: $`-1 + 2 / N \le m_S(N)` for every natural
+{lean}`N`. At $`N = 0` both sides are junk values, $`-1 \le 0`. -/
 theorem neg_one_add_two_div_le_moebiusDivSumIn (S : Set ℕ) (N : ℕ) :
     -1 + 2 / N ≤ moebiusDivSumIn S N := by
   rcases Nat.eq_zero_or_pos N with rfl | h
@@ -175,20 +192,20 @@ theorem neg_one_add_two_div_le_moebiusDivSumIn (S : Set ℕ) (N : ℕ) :
     rw [neg_add_eq_sub, ← div_self hN.ne', ← sub_div, div_le_iff₀ hN, mul_comm]
     exact (natCast_mul_moebiusDivSumIn_mem_Icc S h).1
 
-/-- **Tao's theorem**: `|m_S(x)| ≤ 1` for every set `S` and every real `x`, where
-`m_S(x) = ∑ μ(n) / n` over the `n ≤ x` all of whose prime factors lie in `S`. -/
+/-- *Tao's theorem*: $`|m_S(x)| \le 1` for every set {lean}`S` and every real {lean}`x`, where
+$`m_S(x) = \sum \mu(n) / n` over the $`n \le x` all of whose prime factors lie in {lean}`S`. -/
 theorem abs_moebiusDivSumIn_le_one (S : Set ℕ) (x : ℝ) : |moebiusDivSumIn S x| ≤ 1 := by
   refine abs_le.2 ⟨?_, moebiusDivSumIn_le_one S x⟩
   rw [← moebiusDivSumIn_natFloor]
   exact le_trans (le_add_of_nonneg_right (by positivity))
     (neg_one_add_two_div_le_moebiusDivSumIn S ⌊x⌋₊)
 
-/-- **Gram's bound** `|m(x)| ≤ 1` for every real `x`. -/
+/-- *Gram's bound* $`|m(x)| \le 1` for every real {lean}`x`. -/
 theorem abs_moebiusDivSum_le_one (x : ℝ) : |moebiusDivSum x| ≤ 1 := by
   simpa [moebiusDivSumIn_of_setOf_prime_subset le_rfl] using
     abs_moebiusDivSumIn_le_one {p | p.Prime} x
 
-/-- **Gram's lower bound** `-1 + 2 / N ≤ m(N)` for every natural `N`. -/
+/-- *Gram's lower bound* $`-1 + 2 / N \le m(N)` for every natural {lean}`N`. -/
 theorem neg_one_add_two_div_le_moebiusDivSum (N : ℕ) : -1 + 2 / N ≤ moebiusDivSum N := by
   simpa [moebiusDivSumIn_of_setOf_prime_subset le_rfl] using
     neg_one_add_two_div_le_moebiusDivSumIn {p | p.Prime} N

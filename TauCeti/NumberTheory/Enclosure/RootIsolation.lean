@@ -16,74 +16,81 @@ import Mathlib.FieldTheory.Separable
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import TauCeti.NumberTheory.Enclosure.Archimedean
 import TauCeti.Topology.Algebra.Polynomial.Root.Isolated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact algebraic values with isolating rational regions
 
 An algebraic number used in a certified computation is never identified with a numerical
-approximation. It is an element `z` of a field `K` over `ℚ` (for instance an algebraic closure of
-`ℚ` or a number field) together with a fixed embedding `σ : K →+* ℂ`, and it is pinned down by a
-*root isolation*: a nonzero squarefree polynomial `f ∈ ℚ[X]` with `f(z) = 0` and a rational
-region of the complex plane (a real interval, a closed disc with centre in `ℚ(i)`, or a rectangle
-with rational sides) that contains `σ z` and no other complex root of `f`. The proof that the
-region contains exactly one root is part of the datum; a numerical root is never asserted to be
-exact.
+approximation. It is an element $`z` of a field $`K` over $`\mathbb{Q}` (for instance an algebraic
+closure of $`\mathbb{Q}` or a number field) together with a fixed ring embedding
+$`\sigma : K \to \mathbb{C}`, and it is pinned down by a _root isolation_: a nonzero squarefree
+polynomial $`f \in \mathbb{Q}[X]` with $`f(z) = 0` and a rational region of the complex plane (a
+real interval, a closed disc with centre in $`\mathbb{Q}(i)`, or a rectangle with rational sides)
+that contains $`\sigma z` and no other complex root of $`f`. The proof that the region contains
+exactly one root is part of the datum; a numerical root is never asserted to be exact.
 
-Such data exist for every algebraic `z` and can be taken inside any prescribed neighbourhood of
-`σ z`, with `σ z` in the interior of the region when it is a disc or a rectangle and strictly
-between the endpoints when it is an interval, so no root of `f` lies on the boundary circle, the
-sides or the endpoints of the region; data of finitely many distinct values can be taken pairwise
-disjoint. Equality of two isolated values is decided exactly: `z = z'` if and only if the gcd of
-the two polynomials has a complex root in the intersection of the two regions. Overlapping regions
-alone prove nothing: `[1, 2]` isolates both `√2` (as a root of `X² - 2`) and `√3` (as a root of
-`X² - 3`).
+Such data exist for every algebraic $`z` and can be taken inside any prescribed neighbourhood of
+$`\sigma z`, with $`\sigma z` in the interior of the region when it is a disc or a rectangle and
+strictly between the endpoints when it is an interval, so no root of $`f` lies on the boundary
+circle, the sides or the endpoints of the region; data of finitely many distinct values can be taken
+pairwise disjoint. Equality of two isolated values is decided exactly: $`z = z'` if and only if the
+gcd of the two polynomials has a complex root in the intersection of the two regions. Overlapping
+regions alone prove nothing: $`[1, 2]` isolates both $`\sqrt{2}` (as a root of $`X^2 - 2`) and
+$`\sqrt{3}` (as a root of $`X^2 - 3`).
 
 ## Main definitions
 
-* `TauCeti.RationalRegion`: a real interval, a closed disc or a rectangle in `ℂ` described by
-  rational numbers, with `TauCeti.RationalRegion.toSet` the subset of `ℂ` it describes.
-* `TauCeti.RootIsolation σ z`: a nonzero squarefree rational polynomial vanishing at `z`, with a
-  rational region containing `σ z` and no other complex root of the polynomial.
-* `TauCeti.RootIsolation.ofRat`: the isolation of a rational number `q` by `X - q` and `[q, q]`.
-* `TauCeti.RootIsolation.ofSubset`: the isolation given by a squarefree annihilator and a region
-  containing `σ z` and no other root; `TauCeti.RootIsolation.restrict` shrinks the region of an
-  isolation.
-* `TauCeti.RootIsolation.toComplexEnclosureOfBox`: the complex enclosure of `σ z` given by the
-  rectangle of an isolation.
-* `TauCeti.RootIsolation.refineBox D h n`: the refinement of an isolation by a rectangle at level
-  `n`, the same polynomial with both sides of the rectangle bisected `n` times.
+* {forward}`TauCeti.RationalRegion`: a real interval, a closed disc or a rectangle in $`\mathbb{C}`
+  described by rational numbers, with {forward}`TauCeti.RationalRegion.toSet` the subset of
+  $`\mathbb{C}` it describes.
+* {forward}`TauCeti.RootIsolation` applied to $`\sigma` and $`z`: a nonzero squarefree rational
+  polynomial vanishing at $`z`, with a rational region containing $`\sigma z` and no other complex
+  root of the polynomial.
+* {forward}`TauCeti.RootIsolation.ofRat`: the isolation of a rational number $`q` by $`X - q` and
+  $`[q, q]`.
+* {forward}`TauCeti.RootIsolation.ofSubset`: the isolation given by a squarefree annihilator and a
+  region containing $`\sigma z` and no other root; {forward}`TauCeti.RootIsolation.restrict` shrinks
+  the region of an isolation.
+* {forward}`TauCeti.RootIsolation.toComplexEnclosureOfBox`: the complex enclosure of $`\sigma z`
+  given by the rectangle of an isolation.
+* {forward}`TauCeti.RootIsolation.refineBox` applied to $`D`, $`h` and $`n`: the refinement of an
+  isolation by a rectangle at level $`n`, the same polynomial with both sides of the rectangle
+  bisected $`n` times.
 
 ## Main results
 
-* `TauCeti.RationalRegion.isCompact_toSet`: every rational region is compact, hence bounded and
-  closed.
-* `TauCeti.RootIsolation.eq_of_aeval_eq_zero`: an element of `K` that is a root of the polynomial
-  and is sent by `σ` into the region equals `z`.
-* `TauCeti.RootIsolation.exists_disc`, `TauCeti.RootIsolation.exists_box`,
-  `TauCeti.RootIsolation.exists_interval`: for every squarefree annihilator `f` of `z` and every
-  neighbourhood `V` of `σ z`, there is an isolation by `f` whose region is a disc, a rectangle or
-  (when `σ z` is real) an interval contained in `V`, with `σ z` in the interior of the disc or
-  rectangle and strictly between the endpoints of the interval.
-* `TauCeti.RootIsolation.nonempty_iff_isAlgebraic`: an element of `K` has a root isolation
-  exactly when it is algebraic over `ℚ`.
-* `TauCeti.RootIsolation.exists_diam_lt`: every algebraic value has isolations of arbitrarily
-  small diameter.
-* `TauCeti.RootIsolation.exists_subset_of_isAlgebraic`: every algebraic value has an isolation
-  inside every prescribed neighbourhood. With `TauCeti.RootIsolation.isAlgebraic` and Mathlib's
-  `IsAlgebraic.add`, `IsAlgebraic.mul` and `IsAlgebraic.inv`, this isolates the sum, the product
-  and the inverse of isolated values.
-* `TauCeti.RootIsolation.exists_pairwise_disjoint`: finitely many algebraic values have isolations
-  with pairwise disjoint regions.
-* `TauCeti.RootIsolation.refineBox_region_antitone`: the rectangles of the refinements of an
-  isolation are nested; `TauCeti.RootIsolation.exists_refine_box`: for every `n`, the rectangle
-  has a sub-rectangle with `2⁻ⁿ` times its widths isolating the same value by the same
+* {forward}`TauCeti.RationalRegion.isCompact_toSet`: every rational region is compact, hence bounded
+  and closed.
+* {forward}`TauCeti.RootIsolation.eq_of_aeval_eq_zero`: an element of $`K` that is a root of the
+  polynomial and is sent by $`\sigma` into the region equals $`z`.
+* {forward}`TauCeti.RootIsolation.exists_disc`, {forward}`TauCeti.RootIsolation.exists_box`,
+  {forward}`TauCeti.RootIsolation.exists_interval`: for every squarefree annihilator $`f` of $`z`
+  and every neighbourhood $`V` of $`\sigma z`, there is an isolation by $`f` whose region is a disc,
+  a rectangle or (when $`\sigma z` is real) an interval contained in $`V`, with $`\sigma z` in the
+  interior of the disc or rectangle and strictly between the endpoints of the interval.
+* {forward}`TauCeti.RootIsolation.nonempty_iff_isAlgebraic`: an element of $`K` has a root isolation
+  exactly when it is algebraic over $`\mathbb{Q}`.
+* {forward}`TauCeti.RootIsolation.exists_diam_lt`: every algebraic value has isolations of
+  arbitrarily small diameter.
+* {forward}`TauCeti.RootIsolation.exists_subset_of_isAlgebraic`: every algebraic value has an
+  isolation inside every prescribed neighbourhood. With {forward}`TauCeti.RootIsolation.isAlgebraic`
+  and Mathlib's {name}`IsAlgebraic.add`, {name}`IsAlgebraic.mul` and {name}`IsAlgebraic.inv`, this
+  isolates the sum, the product and the inverse of isolated values.
+* {forward}`TauCeti.RootIsolation.exists_pairwise_disjoint`: finitely many algebraic values have
+  isolations with pairwise disjoint regions.
+* {forward}`TauCeti.RootIsolation.refineBox_region_antitone`: the rectangles of the refinements of
+  an isolation are nested; {forward}`TauCeti.RootIsolation.exists_refine_box`: for every $`n`, the
+  rectangle has a sub-rectangle with $`2^{-n}` times its widths isolating the same value by the same
   polynomial.
-* `TauCeti.RootIsolation.eq_iff_exists_aeval_gcd_eq_zero`: the exact equality test by the gcd of
-  the two polynomials.
+* {forward}`TauCeti.RootIsolation.eq_iff_exists_aeval_gcd_eq_zero`: the exact equality test by the
+  gcd of the two polynomials.
 
 ## References
 
-* B. M. M. de Weger, *Algorithms for Diophantine equations*, CWI Tract 65, 1989, §2.5, printed
+* B. M. M. de Weger, _Algorithms for Diophantine equations_, CWI Tract 65, 1989, §2.5, printed
   pp. 32–34 (numerical approximation of roots in Diophantine computations).
 -/
 
@@ -94,18 +101,18 @@ open Polynomial Complex Metric Topology Filter Function
 namespace TauCeti
 
 /-- A closed region of the complex plane described by rational numbers: a real interval, a closed
-disc with centre in `ℚ(i)`, or a rectangle with rational sides. -/
+disc with centre in $`\mathbb{Q}(i)`, or a rectangle with rational sides. -/
 inductive RationalRegion where
-  /-- The real interval `[l, u]`, as a subset of `ℂ`. -/
+  /-- The real interval $`[l, u]`, as a subset of $`\mathbb{C}`. -/
   | interval (J : NonemptyInterval ℚ)
-  /-- The closed disc `{w : |w - (a + b i)| ≤ r}`. -/
+  /-- The closed disc $`\{w : |w - (a + b i)| \le r\}`. -/
   | disc (a b r : ℚ)
-  /-- The rectangle `{w : Re w ∈ R, Im w ∈ J}`. -/
+  /-- The rectangle $`\{w : \operatorname{Re} w \in R, \operatorname{Im} w \in J\}`. -/
   | box (R J : NonemptyInterval ℚ)
 
 namespace RationalRegion
 
-/-- The subset of `ℂ` described by a rational region. -/
+/-- The subset of $`\mathbb{C}` described by a rational region. -/
 noncomputable def toSet : RationalRegion → Set ℂ
   | interval J => ((↑) : ℝ → ℂ) '' Set.Icc (J.fst : ℝ) J.snd
   | disc a b r => closedBall (a + b * I) r
@@ -143,27 +150,27 @@ theorem mem_toSet_box {R J : NonemptyInterval ℚ} {w : ℂ} :
       w.re ∈ Set.Icc (R.fst : ℝ) R.snd ∧ w.im ∈ Set.Icc (J.fst : ℝ) J.snd :=
   mem_reProdIm
 
-/-- The diameter of a real interval, viewed in `ℂ`, is its width. -/
+/-- The diameter of a real interval, viewed in $`\mathbb{C}`, is its width. -/
 theorem diam_toSet_interval (J : NonemptyInterval ℚ) : diam (interval J).toSet = J.length := by
   rw [toSet_interval, isometry_ofReal.diam_image,
     Real.diam_Icc (by exact_mod_cast J.fst_le_snd), NonemptyInterval.length, Rat.cast_sub]
 
-/-- The subset of `ℂ` described by a rational region is compact. -/
+/-- The subset of $`\mathbb{C}` described by a rational region is compact. -/
 theorem isCompact_toSet : ∀ R : RationalRegion, IsCompact R.toSet
   | interval _ => isCompact_Icc.image continuous_ofReal
   | disc _ _ _ => isCompact_closedBall _ _
   | box _ _ => isCompact_Icc.reProdIm isCompact_Icc
 
-/-- The subset of `ℂ` described by a rational region is bounded. -/
+/-- The subset of $`\mathbb{C}` described by a rational region is bounded. -/
 theorem isBounded_toSet (R : RationalRegion) : Bornology.IsBounded R.toSet :=
   R.isCompact_toSet.isBounded
 
-/-- The subset of `ℂ` described by a rational region is closed. -/
+/-- The subset of $`\mathbb{C}` described by a rational region is closed. -/
 theorem isClosed_toSet (R : RationalRegion) : IsClosed R.toSet :=
   R.isCompact_toSet.isClosed
 
-/-- Rational approximations of the real and imaginary parts of `x` to within `s`, with
-`4 s < ε`. -/
+/-- Rational approximations of the real and imaginary parts of {lean}`x` to within $`s`, with
+$`4 s < \varepsilon`. -/
 private theorem exists_rat_approx (x : ℂ) {ε : ℝ} (hε : 0 < ε) :
     ∃ a b s : ℚ, 0 < s ∧ 4 * (s : ℝ) < ε ∧ |x.re - a| < s ∧ |x.im - b| < s := by
   obtain ⟨s, hs0, hs⟩ := exists_rat_btwn (div_pos hε four_pos)
@@ -171,8 +178,8 @@ private theorem exists_rat_approx (x : ℂ) {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨b, hb⟩ := exists_rat_near x.im hs0
   exact ⟨a, b, s, by exact_mod_cast hs0, by linarith, ha, hb⟩
 
-/-- Every neighbourhood of `x` contains a closed disc with centre in `ℚ(i)` and rational radius
-containing `x` in its interior. -/
+/-- Every neighbourhood of {lean}`x` contains a closed disc with centre in $`\mathbb{Q}(i)` and
+rational radius containing {lean}`x` in its interior. -/
 theorem exists_disc_subset {x : ℂ} {V : Set ℂ} (hV : V ∈ 𝓝 x) :
     ∃ a b r : ℚ, dist x (a + b * I) < r ∧ (disc a b r).toSet ⊆ V := by
   obtain ⟨ε, hε, hεV⟩ := Metric.mem_nhds_iff.mp hV
@@ -190,8 +197,8 @@ theorem exists_disc_subset {x : ℂ} {V : Set ℂ} (hV : V ∈ 𝓝 x) :
   push_cast at hw
   linarith
 
-/-- Every neighbourhood of `x` contains a rectangle with rational sides containing `x` in its
-interior. -/
+/-- Every neighbourhood of {lean}`x` contains a rectangle with rational sides containing {lean}`x`
+in its interior. -/
 theorem exists_box_subset {x : ℂ} {V : Set ℂ} (hV : V ∈ 𝓝 x) :
     ∃ R J : NonemptyInterval ℚ, x.re ∈ Set.Ioo (R.fst : ℝ) R.snd ∧
       x.im ∈ Set.Ioo (J.fst : ℝ) J.snd ∧ (box R J).toSet ⊆ V := by
@@ -209,8 +216,8 @@ theorem exists_box_subset {x : ℂ} {V : Set ℂ} (hV : V ∈ 𝓝 x) :
   rw [abs_sub_comm (b : ℝ)] at h2
   linarith [hw.1, hw.2]
 
-/-- Every neighbourhood of a real number `x` of `ℂ` contains a real interval with rational
-endpoints, with `x.re` strictly between its endpoints. -/
+/-- Every neighbourhood of a real number {lean}`x` of $`\mathbb{C}` contains a real interval with
+rational endpoints, with {lean}`x.re` strictly between its endpoints. -/
 theorem exists_interval_subset {x : ℂ} (hx : x.im = 0) {V : Set ℂ} (hV : V ∈ 𝓝 x) :
     ∃ J : NonemptyInterval ℚ, x.re ∈ Set.Ioo (J.fst : ℝ) J.snd ∧ (interval J).toSet ⊆ V := by
   obtain ⟨R, J, hR, hJ, hsub⟩ := exists_box_subset hV
@@ -223,22 +230,23 @@ end RationalRegion
 
 variable {K : Type*} [Field K] [Algebra ℚ K]
 
-/-- A *root isolation* of an element `z` of a field `K` over `ℚ`, with respect to an embedding
-`σ : K →+* ℂ`: a squarefree (hence nonzero) polynomial `f ∈ ℚ[X]` with `f(z) = 0`, and a rational
-region of `ℂ` containing `σ z` in which `σ z` is the only complex root of `f`. -/
+/-- A _root isolation_ of an element {lean}`z` of a field {lean}`K` over $`\mathbb{Q}`, with respect
+to an embedding {lean}`σ : K →+* ℂ`: a squarefree (hence nonzero) polynomial $`f \in \mathbb{Q}[X]`
+with $`f(z) = 0`, and a rational region of $`\mathbb{C}` containing {lean}`σ z` in which {lean}`σ z`
+is the only complex root of $`f`. -/
 @[ext]
 structure RootIsolation (σ : K →+* ℂ) (z : K) where
   /-- The isolating polynomial. -/
   poly : ℚ[X]
   /-- The isolating polynomial is squarefree. -/
   squarefree_poly : Squarefree poly
-  /-- The isolating polynomial vanishes at `z`. -/
+  /-- The isolating polynomial vanishes at {lean}`z`. -/
   aeval_poly : aeval z poly = 0
   /-- The isolating rational region. -/
   region : RationalRegion
-  /-- The region contains `σ z`. -/
+  /-- The region contains {lean}`σ z`. -/
   mem_region : σ z ∈ region.toSet
-  /-- Every complex root of the polynomial in the region is `σ z`. -/
+  /-- Every complex root of the polynomial in the region is {lean}`σ z`. -/
   eq_of_mem_region : ∀ w ∈ region.toSet, aeval w poly = 0 → w = σ z
 
 namespace RootIsolation
@@ -251,23 +259,24 @@ variable {σ : K →+* ℂ} {z z' : K}
 theorem poly_ne_zero (D : RootIsolation σ z) : D.poly ≠ 0 :=
   D.squarefree_poly.ne_zero
 
-/-- The isolating polynomial vanishes at the embedded value `σ z`. -/
+/-- The isolating polynomial vanishes at the embedded value {lean}`σ z`. -/
 @[simp]
 theorem aeval_apply_poly (D : RootIsolation σ z) : aeval (σ z) D.poly = 0 := by
   simpa [D.aeval_poly] using aeval_algHom_apply σ.toRatAlgHom z D.poly
 
-/-- An isolated value is algebraic over `ℚ`. -/
+/-- An isolated value is algebraic over $`\mathbb{Q}`. -/
 theorem isAlgebraic (D : RootIsolation σ z) : IsAlgebraic ℚ z :=
   ⟨D.poly, D.poly_ne_zero, D.aeval_poly⟩
 
-/-- Every root `y ∈ K` of the isolating polynomial with `σ y` in the region is `z`. -/
+/-- Every root $`y \in K` of the isolating polynomial with {lean}`σ y` in the region is {lean}`z`.
+-/
 theorem eq_of_aeval_eq_zero (D : RootIsolation σ z) {y : K} (hy : σ y ∈ D.region.toSet)
     (h : aeval y D.poly = 0) : y = z :=
   σ.injective <| D.eq_of_mem_region _ hy <| by
     simpa [h] using aeval_algHom_apply σ.toRatAlgHom y D.poly
 
-/-- The isolation of a rational number `q` by the polynomial `X - q` and the singleton interval
-`[q, q]`. -/
+/-- The isolation of a rational number {lean}`q` by the polynomial $`X - q` and the singleton
+interval $`[q, q]`. -/
 noncomputable def ofRat (q : ℚ) : RootIsolation σ (q : K) where
   poly := X - C q
   squarefree_poly := (irreducible_X_sub_C q).squarefree
@@ -289,8 +298,8 @@ theorem ofRat_region (q : ℚ) :
     (ofRat (σ := σ) q).region = .interval (NonemptyInterval.pure q) :=
   (rfl)
 
-/-- The isolation of `z` by a squarefree annihilator `f` and a rational region containing `σ z`
-in which `σ z` is the only complex root of `f`. -/
+/-- The isolation of {lean}`z` by a squarefree annihilator {lean}`f` and a rational region
+containing {lean}`σ z` in which {lean}`σ z` is the only complex root of {lean}`f`. -/
 def ofSubset {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0) (R : RationalRegion)
     (hmem : σ z ∈ R.toSet) (hR : R.toSet ⊆ {w | aeval w f = 0 → w = σ z}) :
     RootIsolation σ z :=
@@ -308,8 +317,8 @@ theorem ofSubset_region {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0) (R
     (ofSubset hf hz R hmem hR).region = R :=
   (rfl)
 
-/-- Shrinking the region of an isolation to a rational region that still contains `σ z` gives an
-isolation by the same polynomial. -/
+/-- Shrinking the region of an isolation to a rational region that still contains {lean}`σ z` gives
+an isolation by the same polynomial. -/
 def restrict (D : RootIsolation σ z) (R : RationalRegion) (hmem : σ z ∈ R.toSet)
     (hR : R.toSet ⊆ D.region.toSet) : RootIsolation σ z :=
   ofSubset D.squarefree_poly D.aeval_poly R hmem fun w hw => D.eq_of_mem_region w (hR hw)
@@ -324,7 +333,8 @@ theorem restrict_region (D : RootIsolation σ z) (R : RationalRegion) (hmem : σ
     (hR : R.toSet ⊆ D.region.toSet) : (D.restrict R hmem hR).region = R :=
   (rfl)
 
-/-- The complex enclosure of `σ z` whose box is the rectangle `R × J` of an isolation. -/
+/-- The complex enclosure of {lean}`σ z` whose box is the rectangle $`R \times J` of an isolation.
+-/
 def toComplexEnclosureOfBox (D : RootIsolation σ z) {R J : NonemptyInterval ℚ}
     (h : D.region = .box R J) : ComplexEnclosure (σ z) :=
   have hmem := RationalRegion.mem_toSet_box.mp (h ▸ D.mem_region)
@@ -340,10 +350,11 @@ theorem toComplexEnclosureOfBox_im_interval (D : RootIsolation σ z) {R J : None
     (h : D.region = .box R J) : (D.toComplexEnclosureOfBox h).im.interval = J :=
   (rfl)
 
-/-- The refinement at level `n` of an isolation whose region is the rectangle `R × J`: the same
-polynomial, with both sides of the rectangle bisected `n` times, keeping each time the half
-containing `σ z`. The rectangles are nested (`TauCeti.RootIsolation.refineBox_region_antitone`)
-and have `2⁻ⁿ` times the original widths (`TauCeti.RealEnclosure.length_refine`). -/
+/-- The refinement at level {lean}`n` of an isolation whose region is the rectangle $`R \times J`:
+the same polynomial, with both sides of the rectangle bisected {lean}`n` times, keeping each time
+the half containing {lean}`σ z`. The rectangles are nested
+({forward}`TauCeti.RootIsolation.refineBox_region_antitone`) and have $`2^{-n}` times the original
+widths ({name}`TauCeti.RealEnclosure.length_refine`). -/
 noncomputable def refineBox (D : RootIsolation σ z) {R J : NonemptyInterval ℚ}
     (h : D.region = .box R J) (n : ℕ) : RootIsolation σ z :=
   D.restrict (.box ((D.toComplexEnclosureOfBox h).re.refine n).interval
@@ -369,8 +380,8 @@ theorem refineBox_region (D : RootIsolation σ z) {R J : NonemptyInterval ℚ}
       ((D.toComplexEnclosureOfBox h).im.refine n).interval :=
   (rfl)
 
-/-- The rectangle of the refinement at level `n` is the box of the refinement at level `n` of the
-complex enclosure given by the original rectangle. -/
+/-- The rectangle of the refinement at level {lean}`n` is the box of the refinement at level
+{lean}`n` of the complex enclosure given by the original rectangle. -/
 theorem refineBox_region_toSet (D : RootIsolation σ z) {R J : NonemptyInterval ℚ}
     (h : D.region = .box R J) (n : ℕ) :
     (D.refineBox h n).region.toSet = ((D.toComplexEnclosureOfBox h).refine n).box := by
@@ -383,9 +394,9 @@ theorem refineBox_region_antitone (D : RootIsolation σ z) {R J : NonemptyInterv
   simp only [refineBox_region_toSet]
   exact (D.toComplexEnclosureOfBox h).refine_box_antitone
 
-/-- The rectangle of an isolation can be refined arbitrarily: for every `n` there is an isolation
-by the same polynomial whose rectangle lies inside the original one, with both sides of width
-`2⁻ⁿ` times the original widths. -/
+/-- The rectangle of an isolation can be refined arbitrarily: for every {lean}`n` there is an
+isolation by the same polynomial whose rectangle lies inside the original one, with both sides of
+width $`2^{-n}` times the original widths. -/
 theorem exists_refine_box (D : RootIsolation σ z) {R J : NonemptyInterval ℚ}
     (h : D.region = .box R J) (n : ℕ) :
     ∃ (R' J' : NonemptyInterval ℚ) (D' : RootIsolation σ z), D'.poly = D.poly ∧
@@ -397,9 +408,9 @@ theorem exists_refine_box (D : RootIsolation σ z) {R J : NonemptyInterval ℚ}
     (D.toComplexEnclosureOfBox h).re.length_refine n,
     (D.toComplexEnclosureOfBox h).im.length_refine n⟩
 
-/-- For every squarefree annihilator `f` of `z` and every neighbourhood `V` of `σ z`, there is an
-isolation of `z` by `f` whose region is a closed disc `|w - (a + b i)| ≤ r` contained in `V`, with
-`σ z` in its interior. -/
+/-- For every squarefree annihilator {lean}`f` of {lean}`z` and every neighbourhood {lean}`V` of
+{lean}`σ z`, there is an isolation of {lean}`z` by {lean}`f` whose region is a closed disc
+$`|w - (a + b i)| \le r` contained in {lean}`V`, with {lean}`σ z` in its interior. -/
 theorem exists_disc {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0) {V : Set ℂ}
     (hV : V ∈ 𝓝 (σ z)) :
     ∃ (a b r : ℚ) (D : RootIsolation σ z), D.poly = f ∧ D.region = .disc a b r ∧
@@ -410,9 +421,9 @@ theorem exists_disc {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0) {V : S
   exact ⟨a, b, r, ofSubset hf hz _ (RationalRegion.mem_toSet_disc.mpr hr.le) hsub.2, rfl, rfl,
     hr, hsub.1⟩
 
-/-- For every squarefree annihilator `f` of `z` and every neighbourhood `V` of `σ z`, there is an
-isolation of `z` by `f` whose region is a rectangle `R × J` with rational sides contained in `V`,
-with `σ z` in its interior. -/
+/-- For every squarefree annihilator {lean}`f` of {lean}`z` and every neighbourhood {lean}`V` of
+{lean}`σ z`, there is an isolation of {lean}`z` by {lean}`f` whose region is a rectangle
+$`R \times J` with rational sides contained in {lean}`V`, with {lean}`σ z` in its interior. -/
 theorem exists_box {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0) {V : Set ℂ}
     (hV : V ∈ 𝓝 (σ z)) :
     ∃ (R J : NonemptyInterval ℚ) (D : RootIsolation σ z), D.poly = f ∧ D.region = .box R J ∧
@@ -424,9 +435,10 @@ theorem exists_box {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0) {V : Se
   exact ⟨R, J, ofSubset hf hz _ (RationalRegion.mem_toSet_box.mpr
     ⟨Set.Ioo_subset_Icc_self hR, Set.Ioo_subset_Icc_self hJ⟩) hsub.2, rfl, rfl, hR, hJ, hsub.1⟩
 
-/-- For every squarefree annihilator `f` of `z` such that `σ z` is real, and every neighbourhood
-`V` of `σ z`, there is an isolation of `z` by `f` whose region is a real interval with rational
-endpoints contained in `V`, with `(σ z).re` strictly between its endpoints. -/
+/-- For every squarefree annihilator {lean}`f` of {lean}`z` such that {lean}`σ z` is real, and every
+neighbourhood {lean}`V` of {lean}`σ z`, there is an isolation of {lean}`z` by {lean}`f` whose region
+is a real interval with rational endpoints contained in {lean}`V`, with {lean}`(σ z).re` strictly
+between its endpoints. -/
 theorem exists_interval {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0)
     (hreal : (σ z).im = 0) {V : Set ℂ} (hV : V ∈ 𝓝 (σ z)) :
     ∃ (J : NonemptyInterval ℚ) (D : RootIsolation σ z), D.poly = f ∧ D.region = .interval J ∧
@@ -439,7 +451,7 @@ theorem exists_interval {f : ℚ[X]} (hf : Squarefree f) (hz : aeval z f = 0)
 
 variable (σ) in
 /-- Every algebraic value has an isolation whose region lies in a prescribed neighbourhood of
-`σ z`. -/
+{lean}`σ z`. -/
 theorem exists_subset_of_isAlgebraic (hz : IsAlgebraic ℚ z) {V : Set ℂ} (hV : V ∈ 𝓝 (σ z)) :
     ∃ D : RootIsolation σ z, D.region.toSet ⊆ V := by
   have hint := hz.isIntegral
@@ -448,7 +460,7 @@ theorem exists_subset_of_isAlgebraic (hz : IsAlgebraic ℚ z) {V : Set ℂ} (hV 
   exact ⟨D, hD⟩
 
 variable (σ) in
-/-- An element of `K` has a root isolation exactly when it is algebraic over `ℚ`. -/
+/-- An element of {lean}`K` has a root isolation exactly when it is algebraic over $`\mathbb{Q}`. -/
 theorem nonempty_iff_isAlgebraic : Nonempty (RootIsolation σ z) ↔ IsAlgebraic ℚ z :=
   ⟨fun ⟨D⟩ => D.isAlgebraic, fun hz =>
     ⟨(exists_subset_of_isAlgebraic σ hz Filter.univ_mem).choose⟩⟩
@@ -493,16 +505,18 @@ end RootIsolation
 
 /-! ### Examples
 
-The following checks illustrate the conventions. The interval `[1, 3/2]` isolates `√2` as a root
-of `X² - 2` and excludes the other root `-√2`; the discs of radius `1/2` about `i` and `-i` isolate
-`i` and `-i` as roots of `X² + 1`; `X - 3` with `[3, 3]` isolates `3` with diameter `0`; the
-interval `[1, 2]` isolates both `√2` and `√3`, so overlapping regions do not prove equality; and
-`1/√2` is isolated as a root of `2X² - 1` by the positive interval `[1/2, 1]`. -/
+The following checks illustrate the conventions. The interval $`[1, 3/2]` isolates $`\sqrt{2}` as a
+root of $`X^2 - 2` and excludes the other root $`-\sqrt{2}`; the discs of radius $`1/2` about $`i`
+and $`-i` isolate $`i` and $`-i` as roots of $`X^2 + 1`; $`X - 3` with $`[3, 3]` isolates $`3` with
+diameter $`0`; the interval $`[1, 2]` isolates both $`\sqrt{2}` and $`\sqrt{3}`, so overlapping
+regions do not prove equality; and $`1/\sqrt{2}` is isolated as a root of $`2X^2 - 1` by the
+positive interval $`[1/2, 1]`. -/
 
 namespace RootIsolation
 
-/-- An isolation of a positive real `t` with `t² = a` by any polynomial whose complex roots are
-the square roots of `a`, and a rational interval of positive numbers containing `t`. -/
+/-- An isolation of a positive real {lean}`t` with $`t^2 = a` by any polynomial whose complex roots
+are the square roots of {lean}`a`, and a rational interval of positive numbers containing {lean}`t`.
+-/
 private noncomputable def ofSq (g : ℚ[X]) (hg : Squarefree g) (a : ℚ)
     (hroot : ∀ w : ℂ, aeval w g = 0 ↔ w ^ 2 = a) {t : ℝ} (ht : 0 < t) (hta : t ^ 2 = a)
     (J : NonemptyInterval ℚ) (hJ : 0 < J.fst) (hl : (J.fst : ℝ) ≤ t) (hu : t ≤ J.snd) :
@@ -529,7 +543,7 @@ private theorem aeval_X_sq_sub_C_eq_zero_iff (a : ℚ) (w : ℂ) :
 private theorem squarefree_X_sq_sub_C {a : ℚ} (ha : a ≠ 0) : Squarefree (X ^ 2 - C a) :=
   (separable_X_pow_sub_C a (by norm_num) ha).squarefree
 
-/-- `[1, 3/2]` isolates `√2` as a root of `X² - 2`. -/
+/-- $`[1, 3/2]` isolates $`\sqrt{2}` as a root of $`X^2 - 2`. -/
 private noncomputable def sqrtTwo : RootIsolation (RingHom.id ℂ) (√2 : ℝ) :=
   ofSq _ (squarefree_X_sq_sub_C two_ne_zero) 2 (aeval_X_sq_sub_C_eq_zero_iff 2)
     (by positivity) (by simp) ⟨(1, 3 / 2), by norm_num⟩ (by norm_num)
@@ -548,8 +562,8 @@ example : sqrtTwo.poly = X ^ 2 - C 2 ∧ aeval (-(√2 : ℝ) : ℂ) sqrtTwo.pol
     norm_num at h
     linarith
 
-/-- The disc of radius `1/2` about `b i` isolates `z = b i` as a root of `X² + 1`, for
-`b = ± 1`. -/
+/-- The disc of radius $`1/2` about $`b i` isolates $`z = b i` as a root of $`X^2 + 1`, for
+$`b = \pm 1`. -/
 private noncomputable def ofI (b : ℚ) (hb : b ^ 2 = 1) (z : ℂ) (hz : (b : ℂ) * I = z) :
     RootIsolation (RingHom.id ℂ) z :=
   have hb' : (b : ℂ) ^ 2 = 1 := by exact_mod_cast hb

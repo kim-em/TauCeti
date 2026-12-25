@@ -11,65 +11,76 @@ public import TauCeti.NumberTheory.GaloisRepresentation.LocalMonodromyDatum
 public import TauCeti.NumberTheory.WeilNumber.GradedPure
 public import TauCeti.RingTheory.Nilpotent.Log
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight–monodromy purity relative to a local monodromy datum
 
-Let `D` be a local monodromy datum on a profinite group `H`: an inertia subgroup `I`, a tame
-character `t : I → ℚ_ℓ`, an integer `q ≥ 2` and a Frobenius coset, with `t(Φ σ Φ⁻¹) = q⁻¹ t(σ)`
-for `Φ` Frobenius. Let `ρ` be a representation of `H` on a finite-dimensional vector space `V`
-over a field `E` over `ℚ_ℓ`.
+Let $`D` be a local monodromy datum on a profinite group $`H`: an inertia subgroup $`I`, a tame
+character $`t : I \to \mathbb{Q}_{\mathcal{l}}`, an integer $`q \ge 2` and a Frobenius coset, with
+$`t(\Phi \sigma \Phi^{-1}) = q^{-1} t(\sigma)` for $`\Phi` Frobenius. Let $`\rho` be a
+representation of $`H` on a finite-dimensional vector space $`V` over a field $`E` over
+$`\mathbb{Q}_{\mathcal{l}}`.
 
-A *monodromy operator* of `ρ` for `D` is a nilpotent endomorphism `N` of `V` such that some open
-subgroup of inertia acts through `σ ↦ exp(t(σ) N)`. By Grothendieck's monodromy theorem every
-continuous `ℓ`-adic representation of the Galois group of a local field has one for the standard
-datum. The representation `ρ` is *weight–monodromy pure of weight `w`* if it has a monodromy
-operator `N` such that, for every Frobenius element `Φ`, every eigenvalue of `ρ(Φ)` on the
-graded piece `gr_j` of the monodromy filtration of `N`, centred at `0`, is a Weil `q`-number of
-weight `w + j`. For the Galois group of a local field and its standard datum this is the
-conclusion of the weight–monodromy conjecture; relative to an arbitrary datum, the inertia and
-the tame character need not come from a discretely valued field.
+A _monodromy operator_ of $`\rho` for $`D` is a nilpotent endomorphism $`N` of $`V` such that some
+open subgroup of inertia acts through $`\sigma \mapsto \exp(t(\sigma) N)`. By Grothendieck's
+monodromy theorem every continuous $`\mathcal{l}`-adic representation of the Galois group of a local
+field has one for the standard datum. The representation $`\rho` is _weight–monodromy pure of weight
+$`w`_ if it has a monodromy operator $`N` such that, for every Frobenius element $`\Phi`, every
+eigenvalue of $`\rho(\Phi)` on the graded piece $`gr_j` of the monodromy filtration of $`N`, centred
+at $`0`, is a Weil $`q`-number of weight $`w + j`. For the Galois group of a local field and its
+standard datum this is the conclusion of the weight–monodromy conjecture; relative to an arbitrary
+datum, the inertia and the tame character need not come from a discretely valued field.
 
-The exponential `IsNilpotent.exp` of an endomorphism of `V` uses a `ℚ`-module structure on `V`,
-which is assumed as `[Module ℚ V]`; such a structure is unique when it exists.
+The exponential {name}`IsNilpotent.exp` of an endomorphism of $`V` uses a $`\mathbb{Q}`-module
+structure on $`V`, which is assumed as a {name}`Module` instance over {lean}`ℚ` on $`V`; such a
+structure is unique when it exists.
 
 The definition determines an actual operator and graded action: the monodromy operator is unique
-(`IsMonodromyOperator.unique`), because a value `a = t(σ) ≠ 0` on the common open subgroup
-recovers `N` as `a⁻¹ log ρ(σ)`, and the twist of the tame character forces
-`ρ(Φ) N ρ(Φ)⁻¹ = q⁻¹ N` (`IsMonodromyOperator.conj_frobenius`), so `ρ(Φ)` preserves the
-monodromy filtration. Rescaling the tame character by `c` replaces `N` by `c⁻¹ N`, which has the
-same monodromy filtration, so purity does not depend on the normalization of the tame character;
-this is the special case of transport along an isomorphism of data proved in
-`TauCeti.NumberTheory.GaloisRepresentation.LocalMonodromyDatum.Transport`.
+({forward (full := TauCeti.LocalMonodromyDatum.IsMonodromyOperator.unique)}`IsMonodromyOperator.unique`),
+because a value $`a = t(\sigma) \ne 0` on the common open subgroup recovers $`N` as
+$`a^{-1} \log \rho(\sigma)`, and the twist of the tame character forces
+$`\rho(\Phi) N \rho(\Phi)^{-1} = q^{-1} N`
+({forward (full := TauCeti.LocalMonodromyDatum.IsMonodromyOperator.conj_frobenius)}`IsMonodromyOperator.conj_frobenius`),
+so $`\rho(\Phi)` preserves the monodromy filtration. Rescaling the tame character by $`c` replaces
+$`N` by $`c^{-1} N`, which has the same monodromy filtration, so purity does not depend on the
+normalization of the tame character; this is the special case of transport along an isomorphism of
+data proved in
+{module -checked}`TauCeti.NumberTheory.GaloisRepresentation.LocalMonodromyDatum.Transport`.
 
 ## Main definitions
 
-* `TauCeti.LocalMonodromyDatum.IsMonodromyOperator D ρ N`: `N` is nilpotent and an open subgroup
-  of inertia acts through `exp(t(σ) N)`.
-* `TauCeti.LocalMonodromyDatum.IsWeightMonodromyPure D ρ w`: `ρ` has a monodromy operator `N`, and
-  every Frobenius element is pure of weight `w + j` on the `j`-th graded piece of the monodromy
-  filtration of `N`.
+* {forward}`TauCeti.LocalMonodromyDatum.IsMonodromyOperator` (for a datum $`D`, a representation
+  $`\rho` and an endomorphism $`N`): $`N` is nilpotent and an open subgroup
+  of inertia acts through $`\exp(t(\sigma) N)`.
+* {forward}`TauCeti.LocalMonodromyDatum.IsWeightMonodromyPure` (for a datum $`D`, a representation
+  $`\rho` and a weight $`w`): $`\rho` has a monodromy operator $`N`,
+  and every Frobenius element is pure of weight $`w + j` on the $`j`-th graded piece of the
+  monodromy filtration of $`N`.
 
 ## Main results
 
-* `TauCeti.LocalMonodromyDatum.IsMonodromyOperator.unique`: the monodromy operator is unique.
-* `TauCeti.LocalMonodromyDatum.IsMonodromyOperator.conj_frobenius`: `ρ(Φ) N ρ(Φ)⁻¹ = q⁻¹ N` for
-  every Frobenius element `Φ`.
-* `TauCeti.LocalMonodromyDatum.IsMonodromyOperator.monodromyFiltration_le_comap`: Frobenius elements
-  preserve the monodromy filtration.
-* `TauCeti.LocalMonodromyDatum.isWeightMonodromyPure_iff_of_isMonodromyOperator`: purity may be
-  tested on any monodromy operator.
-* `TauCeti.LocalMonodromyDatum.isWeightMonodromyPure_of_subsingleton`: the zero representation is
-  pure of every weight.
-* `TauCeti.LocalMonodromyDatum.isWeightMonodromyPure_iff_of_isMonodromyOperator_zero`: when an open
-  subgroup of inertia acts trivially, purity of weight `w` means that every Frobenius element is
-  pure of weight `w`.
+* {forward}`TauCeti.LocalMonodromyDatum.IsMonodromyOperator.unique`: the monodromy operator is
+  unique.
+* {forward}`TauCeti.LocalMonodromyDatum.IsMonodromyOperator.conj_frobenius`:
+  $`\rho(\Phi) N \rho(\Phi)^{-1} = q^{-1} N` for every Frobenius element $`\Phi`.
+* {forward}`TauCeti.LocalMonodromyDatum.IsMonodromyOperator.monodromyFiltration_le_comap`: Frobenius
+  elements preserve the monodromy filtration.
+* {forward}`TauCeti.LocalMonodromyDatum.isWeightMonodromyPure_iff_of_isMonodromyOperator`: purity
+  may be tested on any monodromy operator.
+* {forward}`TauCeti.LocalMonodromyDatum.isWeightMonodromyPure_of_subsingleton`: the zero
+  representation is pure of every weight.
+* {forward}`TauCeti.LocalMonodromyDatum.isWeightMonodromyPure_iff_of_isMonodromyOperator_zero`: when
+  an open subgroup of inertia acts trivially, purity of weight $`w` means that every Frobenius
+  element is pure of weight $`w`.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §9: Proposition 9.1,
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §9: Proposition 9.1,
   Definition/Proposition 9.2 and Conjecture 9.3.
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.6 and §1.7.
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.6 and §1.7.
 -/
 
 public section
@@ -90,9 +101,10 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
   {E V : Type*} [Field E] [Algebra ℚ_[ℓ] E] [AddCommGroup V] [Module E V] [Module ℚ V]
   (ρ : Representation E H V)
 
-/-- `N` is a **monodromy operator** of the representation `ρ` for the local monodromy datum `D`:
-`N` is nilpotent and some open subgroup of inertia acts through `σ ↦ exp(t(σ) N)`, where `t` is
-the tame character of `D`. It is unique when it exists (`IsMonodromyOperator.unique`). -/
+/-- {lean}`N` is a *monodromy operator* of the representation {lean}`ρ` for the local monodromy
+datum {lean}`D`: {lean}`N` is nilpotent and some open subgroup of inertia acts through
+$`\sigma \mapsto \exp(t(\sigma) N)`, where $`t` is the tame character of {lean}`D`. It is unique
+when it exists ({forward}`IsMonodromyOperator.unique`). -/
 structure IsMonodromyOperator (N : End E V) : Prop where
   isNilpotent : IsNilpotent N
   exists_isOpen : ∃ U : Subgroup D.inertia, IsOpen (U : Set D.inertia) ∧
@@ -100,8 +112,8 @@ structure IsMonodromyOperator (N : End E V) : Prop where
 
 variable {D ρ} {N N' : End E V}
 
-/-- On the open subgroup of inertia where `ρ(σ) = exp(t(σ) N)`, the logarithm of `ρ(σ)` is
-`t(σ) N`. -/
+/-- On the open subgroup of inertia where $`\rho(\sigma) = \exp(t(\sigma) N)`, the logarithm of
+$`\rho(\sigma)` is $`t(\sigma) N`. -/
 theorem IsMonodromyOperator.exists_isOpen_log (h : D.IsMonodromyOperator ρ N) :
     ∃ U : Subgroup D.inertia, IsOpen (U : Set D.inertia) ∧
       ∀ σ ∈ U, IsNilpotent.log (ρ σ) = algebraMap ℚ_[ℓ] E (D.tame σ).toAdd • N := by
@@ -109,7 +121,7 @@ theorem IsMonodromyOperator.exists_isOpen_log (h : D.IsMonodromyOperator ρ N) :
   obtain ⟨U, hU, hρ⟩ := h.exists_isOpen
   exact ⟨U, hU, fun σ hσ ↦ by rw [hρ σ hσ, IsNilpotent.log_exp (h.isNilpotent.smul _)]⟩
 
-/-- **The monodromy operator is unique**: two monodromy operators, possibly defined on different
+/-- *The monodromy operator is unique*: two monodromy operators, possibly defined on different
 open subgroups of inertia, agree. -/
 theorem IsMonodromyOperator.unique (h : D.IsMonodromyOperator ρ N)
     (h' : D.IsMonodromyOperator ρ N') : N = N' := by
@@ -121,8 +133,8 @@ theorem IsMonodromyOperator.unique (h : D.IsMonodromyOperator ρ N)
     (hU.inter hU')
   exact smul_right_injective _ ha ((hρ σ hσ.1).symm.trans (hρ' σ hσ.2))
 
-/-- **Frobenius twists the monodromy operator by `q⁻¹`**: `ρ(Φ) N ρ(Φ)⁻¹ = q⁻¹ N` for every
-Frobenius element `Φ`. -/
+/-- *Frobenius twists the monodromy operator by $`q^{-1}`*:
+$`\rho(\Phi) N \rho(\Phi)^{-1} = q^{-1} N` for every Frobenius element {lean}`Φ`. -/
 theorem IsMonodromyOperator.conj_frobenius (h : D.IsMonodromyOperator ρ N) {Φ : H}
     (hΦ : Φ ∈ D.frobenius) : ρ Φ * N * ρ Φ⁻¹ = (D.q : E)⁻¹ • N := by
   -- Take `σ` with `t(σ) ≠ 0` in `U` and with `Φ σ Φ⁻¹ ∈ U`. Then `log ρ(Φ σ Φ⁻¹)` is both
@@ -146,8 +158,8 @@ theorem IsMonodromyOperator.conj_frobenius (h : D.IsMonodromyOperator ρ N) {Φ 
     module
   exact smul_right_injective _ ha (hconj.symm.trans htwist)
 
-/-- The commutation relation `N ρ(Φ) = q ρ(Φ) N` of the monodromy operator with a Frobenius
-element `Φ`. -/
+/-- The commutation relation $`N \rho(\Phi) = q \rho(\Phi) N` of the monodromy operator with a
+Frobenius element {lean}`Φ`. -/
 theorem IsMonodromyOperator.mul_frobenius (h : D.IsMonodromyOperator ρ N) {Φ : H}
     (hΦ : Φ ∈ D.frobenius) : N * ρ Φ = (D.q : E) • (ρ Φ * N) := by
   have hq : (D.q : E) ≠ 0 := D.natCast_q_ne_zero
@@ -155,7 +167,7 @@ theorem IsMonodromyOperator.mul_frobenius (h : D.IsMonodromyOperator ρ N) {Φ :
   simp only [mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one, smul_mul_assoc] at h'
   rw [h', smul_smul, mul_inv_cancel₀ hq, one_smul]
 
-/-- **Frobenius elements preserve the monodromy filtration** of the monodromy operator. -/
+/-- *Frobenius elements preserve the monodromy filtration* of the monodromy operator. -/
 theorem IsMonodromyOperator.monodromyFiltration_le_comap (h : D.IsMonodromyOperator ρ N)
     {Φ : H} (hΦ : Φ ∈ D.frobenius) (a : ℤ) :
     N.monodromyFiltration a ≤ (N.monodromyFiltration a).comap (ρ Φ) := by
@@ -186,19 +198,21 @@ theorem isMonodromyOperator_of_subsingleton [Subsingleton V] : D.IsMonodromyOper
 
 variable (D ρ)
 
-/-- `ρ` is **weight–monodromy pure of weight `w`** relative to the local monodromy datum `D` if it
-has a monodromy operator `N` and, for every Frobenius element `Φ` and every `j`, every eigenvalue
-of `ρ(Φ)` on the graded piece `gr_j` of the monodromy filtration of `N` is a Weil `q`-number of
-weight `w + j`. The operator `N` is unique (`IsMonodromyOperator.unique`), so purity may be tested
-on any monodromy operator (`isWeightMonodromyPure_iff_of_isMonodromyOperator`). -/
+/-- {lean}`ρ` is *weight–monodromy pure of weight {lean}`w`* relative to the local monodromy datum
+{lean}`D` if it has a monodromy operator $`N` and, for every Frobenius element $`\Phi` and every
+$`j`, every eigenvalue of $`\rho(\Phi)` on the graded piece $`gr_j` of the monodromy filtration of
+$`N` is a Weil {name}`q`-number of weight $`w + j`. The operator $`N` is unique
+({name}`IsMonodromyOperator.unique`), so purity may be tested on any monodromy operator
+({forward}`isWeightMonodromyPure_iff_of_isMonodromyOperator`). -/
 def IsWeightMonodromyPure [CharZero E] [FiniteDimensional E V] (w : ℤ) : Prop :=
   ∃ N : End E V, D.IsMonodromyOperator ρ N ∧
     ∀ Φ ∈ D.frobenius, IsGradedPure (D.q : ℝ) w N.monodromyFiltration (ρ Φ)
 
 variable {D ρ} [CharZero E] [FiniteDimensional E V] {w : ℤ}
 
-/-- Unfolding weight–monodromy purity: `ρ` has a monodromy operator `N` such that every Frobenius
-element is pure of weight `w + j` on the `j`-th graded piece of the monodromy filtration of `N`. -/
+/-- Unfolding weight–monodromy purity: {lean}`ρ` has a monodromy operator $`N` such that every
+Frobenius element is pure of weight $`w + j` on the $`j`-th graded piece of the monodromy filtration
+of $`N`. -/
 theorem isWeightMonodromyPure_iff :
     D.IsWeightMonodromyPure ρ w ↔ ∃ N : End E V, D.IsMonodromyOperator ρ N ∧
       ∀ Φ ∈ D.frobenius, IsGradedPure (D.q : ℝ) w N.monodromyFiltration (ρ Φ) :=
@@ -216,8 +230,9 @@ theorem isWeightMonodromyPure_of_subsingleton [Subsingleton V] : D.IsWeightMonod
   ⟨0, isMonodromyOperator_of_subsingleton, fun _ _ ↦ isGradedPure_of_subsingleton⟩
 
 /-- If an open subgroup of inertia acts trivially, the monodromy operator is zero, its monodromy
-filtration is concentrated in degree `0`, and purity of weight `w` means that every Frobenius
-element is pure of weight `w`: all its eigenvalues are Weil `q`-numbers of weight `w`. -/
+filtration is concentrated in degree $`0`, and purity of weight {lean}`w` means that every Frobenius
+element is pure of weight {lean}`w`: all its eigenvalues are Weil {name}`q`-numbers of weight
+{lean}`w`. -/
 theorem isWeightMonodromyPure_iff_of_isMonodromyOperator_zero
     (h0 : D.IsMonodromyOperator ρ 0) :
     D.IsWeightMonodromyPure ρ w ↔ ∀ Φ ∈ D.frobenius, IsPure (D.q : ℝ) w (ρ Φ) := by

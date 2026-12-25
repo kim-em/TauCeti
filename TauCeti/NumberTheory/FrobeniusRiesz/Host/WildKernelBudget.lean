@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absorbing the conductor term in a dyadic host window
@@ -17,7 +20,7 @@ a fixed power of the conductor times the twist cutoff, and a stretched exponenti
 window starting beyond the auxiliary-prime search scale, the two log prime sizes are small
 enough to absorb the conductor term even as the dyadic layer varies across the window.
 
-The estimates follow the conductor comparison for Levent Alpöge's `UpperTheory.Top.VWin`
+The estimates follow the conductor comparison for Levent Alpöge's the source's window theorem
 in [`ExistsPageN.lean`][window]. They do not prove the cohomological window estimate.
 
 [window]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean
@@ -50,11 +53,12 @@ private theorem log_lcm_two_pow_mul_le {x α κ : ℝ} {f n q d t : ℕ}
     log_mul (by exact_mod_cast hL) (by exact_mod_cast hq)]
   linarith only [hn', ht', hlcm]
 
-/-- Eventually `(lcm (2 ^ (n + 2)) f * q * d * t) ^ C + exp (x ^ (ε / 2)) ≤ exp (x ^ ε)`. This is
-the arithmetic budget for the dyadic host of base conductor `f` at layer `n`, with
-auxiliary primes `q,d` and twist cutoff `t`. The cutoff in `x` depends only on the fixed
-base conductor and exponents, not on the layer, twist cutoff or auxiliary primes.
-The comparison needs only the indicated bounds on their sizes, not primality or coprimality. -/
+/-- Eventually
+{forward_lean}`(lcm (2 ^ (n + 2)) f * q * d * t) ^ C + exp (x ^ (ε / 2)) ≤ exp (x ^ ε)`. This is the
+arithmetic budget for the dyadic host of base conductor {lean}`f` at layer $`n`, with auxiliary
+primes $`q,d` and twist cutoff $`t`. The cutoff in $`x` depends only on the fixed base conductor and
+exponents, not on the layer, twist cutoff or auxiliary primes. The comparison needs only the
+indicated bounds on their sizes, not primality or coprimality. -/
 theorem eventually_lcm_mul_rpow_add_exp_le_exp_rpow {ε : ℝ} (hε : 0 < ε) (f : ℕ)
     (α κ C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ {n t q d : ℕ}, (2 : ℝ) ^ n ≤ x ^ α → (t : ℝ) ≤ x ^ κ →
@@ -102,11 +106,11 @@ theorem eventually_lcm_mul_rpow_add_exp_le_exp_rpow {ε : ℝ} (hε : 0 < ε) (f
 
 /-- Arithmetic inputs for tightening an estimate on a dyadic host window.
 
-The stronger log-size bound at the search scale `X ^ (1 / J)` implies the weaker bound at
-which the window estimate with exponent `ε / 2` is applied. On every scale above the search
-scale, the natural twist cutoff is at least two and the conductor term fits into the remaining
-exponential budget, simultaneously for every eligible layer. In particular these conclusions
-apply on the full selected window without moving its left endpoint. -/
+The stronger log-size bound at the search scale $`X^{1 / J}` implies the weaker bound at which the
+window estimate with exponent $`\varepsilon / 2` is applied. On every scale above the search scale,
+the natural twist cutoff is at least two and the conductor term fits into the remaining exponential
+budget, simultaneously for every eligible layer. In particular these conclusions apply on the full
+selected window without moving its left endpoint. -/
 theorem eventually_forall_ge_rpow_lcm_mul_floor_rpow_add_exp_le_exp_rpow {ε κ J : ℝ} (hε : 0 < ε)
     (hκ : 0 < κ) (hJ : 0 < J) (f : ℕ) (α C : ℝ) :
     ∀ᶠ X : ℝ in atTop, ∀ {q d : ℕ},

@@ -10,22 +10,28 @@ public import TauCeti.NumberTheory.ExponentialSum.Interval
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.HalfAngle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete Kusmin–Landau inequality
 
-Let `f : ℝ → ℝ`, `k : ℤ`, `0 < α`, `0 < β` and `α + β ≤ 1`. If the consecutive differences
-`f (n + 1) - f n` are monotone on the integers `n` with `⌈a⌉ ≤ n < ⌊b⌋` and satisfy
-`α ≤ f (n + 1) - f n - k ≤ 1 - β` there, then the exponential sum `TauCeti.intervalExpSum f a b`
-over the integers of `[a, b]` has norm at most `(cot (π α / 2) + cot (π β / 2)) / 2` (Landau).
+Let $`f : \mathbb{R} \to \mathbb{R}`, $`k : \mathbb{Z}`, $`0 < \alpha`, $`0 < \beta` and
+$`\alpha + \beta \le 1`. If the consecutive differences $`f(n + 1) - f(n)` are monotone on the
+integers $`n` with $`\lceil a\rceil \le n < \lfloor b\rfloor` and satisfy
+$`\alpha \le f (n + 1) - f n - k \le 1 - \beta` there, then the exponential sum
+{forward_lean}`TauCeti.intervalExpSum f a b` over the integers of $`[a, b]` has norm at most
+$`(\operatorname{cot}(\pi(\alpha) / 2) + \operatorname{cot}(\pi(\beta) / 2)) / 2` (Landau).
 
 ## Main results
 
-* `TauCeti.norm_intervalExpSum_le_cot_of_monotoneOn_fwdDiff`: the bound for monotone differences.
+* {forward}`TauCeti.norm_intervalExpSum_le_cot_of_monotoneOn_fwdDiff`: the bound for monotone
+  differences.
 
 ## References
 
-* E. Landau, *Über eine trigonometrische Ungleichung*, Math. Z. **37** (1933), 36.
+* E. Landau, _Über eine trigonometrische Ungleichung_, Math. Z. *37* (1933), 36.
 -/
 
 public section
@@ -36,9 +42,9 @@ open scoped Real
 namespace TauCeti
 
 -- proof-specific: summation by parts for the Kusmin–Landau inequality.
-/-- If `‖u r‖ = 1` for all `r`, the weights `c` are nonincreasing on `r ≤ M`, and
-`u (r + 1) + u r = -I · c r · (u (r + 1) - u r)` for `r < M + 1`, then
-`2 ‖∑_{r < M + 2} u r‖ ≤ ‖1 - I c M‖ + ‖1 + I c 0‖ + (c 0 - c M)`. -/
+/-- If $`\|u r\| = 1` for all $`r`, the weights {lean}`c` are nonincreasing on $`r \le M`, and
+$`u (r + 1) + u r = -I \cdot c r \cdot (u (r + 1) - u r)` for $`r < M + 1`, then
+$`2 \|\sum_{r < M + 2} u r\| \le \|1 - I c M\| + \|1 + I c 0\| + (c 0 - c M)`. -/
 private theorem two_mul_norm_sum_range_le {u : ℕ → ℂ} {c : ℕ → ℝ} {M : ℕ}
     (hu : ∀ r, ‖u r‖ = 1) (hc : ∀ r < M, c (r + 1) ≤ c r)
     (hpair : ∀ r < M + 1, u (r + 1) + u r = -I * (c r : ℂ) * (u (r + 1) - u r)) :
@@ -79,8 +85,8 @@ private theorem two_mul_norm_sum_range_le {u : ℕ → ℂ} {c : ℕ → ℝ} {M
     simp only [norm_mul, hu, mul_one, Complex.norm_I, one_mul, le_refl, hvar]
 
 -- proof-specific: range-indexed core of the discrete Kusmin–Landau inequality.
-/-- Kusmin–Landau bound on `Finset.range (M + 2)` for a phase `g` with nondecreasing differences
-in `[α, 1 - β]`, where `0 < α` and `0 < β`. -/
+/-- Kusmin–Landau bound on {lean}`Finset.range (M + 2)` for a phase {lean}`g` with nondecreasing
+differences in $`[\alpha, 1 - \beta]`, where $`0 < \alpha` and $`0 < \beta`. -/
 private theorem norm_sum_range_expTwoPiI_le_cot {g : ℕ → ℝ} {α β : ℝ} {M : ℕ}
     (hα : 0 < α) (hβ : 0 < β)
     (hmono : ∀ r < M, g (r + 1) - g r ≤ g (r + 2) - g (r + 1))
@@ -117,10 +123,11 @@ private theorem norm_sum_range_expTwoPiI_le_cot {g : ℕ → ℝ} {α β : ℝ} 
       ⟨by nlinarith [Real.pi_pos], by nlinarith [Real.pi_pos]⟩ (by nlinarith [Real.pi_pos])
   linarith
 
-/-- **Discrete Kusmin–Landau inequality (monotone differences).** For `0 < α`, `0 < β` with
-`α + β ≤ 1` and `k : ℤ`, if the consecutive differences `n ↦ f (n + 1) - f n` are monotone on
-`Set.Ico ⌈a⌉ ⌊b⌋` and satisfy `α ≤ f (n + 1) - f n - k ≤ 1 - β` there, then
-`‖intervalExpSum f a b‖ ≤ (cot (π α / 2) + cot (π β / 2)) / 2`. -/
+/-- *Discrete Kusmin–Landau inequality (monotone differences).* For $`0 < \alpha`, $`0 < \beta` with
+$`\alpha + \beta \le 1` and $`k : \mathbb{Z}`, if the consecutive differences
+$`n \mapsto f (n + 1) - f n` are monotone on {lean}`Set.Ico ⌈a⌉ ⌊b⌋` and satisfy
+$`\alpha \le f (n + 1) - f n - k \le 1 - \beta` there, then
+{lean}`‖intervalExpSum f a b‖ ≤ (Real.cot (π * α / 2) + Real.cot (π * β / 2)) / 2`. -/
 theorem norm_intervalExpSum_le_cot_of_monotoneOn_fwdDiff {f : ℝ → ℝ} {a b α β : ℝ} {k : ℤ}
     (hα : 0 < α) (hβ : 0 < β) (hαβ : α + β ≤ 1)
     (hmono : MonotoneOn (fun n : ℤ ↦ f (n + 1) - f n) (Ico ⌈a⌉ ⌊b⌋))

@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.Rat
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 
+set_option doc.verso true
+
 /-!
 # Splitting at the conductor of a dyadic host
 
@@ -23,11 +25,11 @@ dividing the conductor split in the relative CM extension, provided the other pr
 of the base conductor lie within the admissibility cutoff, and the real degree is a multiple of
 four. These conditions let one use the split local factors at the conductor when constructing
 unramified Hecke characters with prescribed infinity type. The companion divisibility of the
-conductor by `16 * q * d` is
-`TauCeti.FrobeniusRiesz.two_pow_mul_mul_dvd_absNorm_abelianConductor_finitePart_dyadicHost`.
+conductor by $`16 \cdot q \cdot d` is
+{name}`TauCeti.FrobeniusRiesz.two_pow_mul_mul_dvd_absNorm_abelianConductor_finitePart_dyadicHost`.
 
-The conditions are those used in Levent Alpöge's `UpperTheory.Top.IsChiField` in
-[`ExistsPageN.lean`][source].
+The conditions are those used in Levent Alpöge's the source's predicate UpperTheory.Top.IsChiField
+in [`ExistsPageN.lean`][source].
 
 [source]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean
 -/
@@ -74,11 +76,11 @@ namespace TauCeti.IsAdmissibleAuxiliaryPair
 
 open FrobeniusRiesz
 
-/-- For an admissible pair, the real degree is a multiple of four and every prime above the
-host conductor splits completely in the relative CM extension. The layer bound detects `d`
-as a nonsign residue modulo `2 ^ (v₂(d + 1) + 1)`. Apart from `2`, `q` and `d`, the prime
-factors of the base conductor lie within the admissibility cutoff. The ambient cyclotomic
-level need not be minimal. -/
+/-- For an admissible pair, the real degree is a multiple of four and every prime above the host
+conductor splits completely in the relative CM extension. The layer bound detects {lean}`d` as a
+nonsign residue modulo $`2^{v_2(d + 1) + 1}`. Apart from $`2`, {lean}`q` and {lean}`d`, the prime
+factors of the base conductor lie within the admissibility cutoff. The ambient cyclotomic level need
+not be minimal. -/
 theorem hostSplitting_dyadicHost {B : ℝ} {a q d N n : ℕ} [NeZero N] {L : Type} [Field L]
     [NumberField L] [IsCyclotomicExtension {N} ℚ L] (h : IsAdmissibleAuxiliaryPair B a q d)
     (M : IntermediateField ℚ L) (h₂ : 2 ^ (n + 2) ∣ N)

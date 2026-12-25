@@ -9,37 +9,42 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.CoprimeMul
 public import TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul
 
 import Mathlib.Data.Finset.NatDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `GL₂` Hecke operators `T(a, d)` and `T(m)`
+# The $`\operatorname{GL}_2` Hecke operators $`T(a, d)` and $`T(m)`
 
-The specialization of the `GL_n` Hecke ring to `n = 2`: the basis operators `T(a, d)` for
-divisor pairs `a ∣ d`, the scalar operators `T(c, c)`, and Shimura's summed operator
-`T(m) = ∑_{a ∣ m} T(a, m / a)`.
+The specialization of the $`\operatorname{GL}_n` Hecke ring to $`n = 2`: the basis operators
+$`T(a, d)` for divisor pairs $`a \mid d`, the scalar operators $`T(c, c)`, and Shimura's summed
+operator $`T(m) = \sum_{a \mid m} T(a, m / a)`.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GL2/Basic.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Basic.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck).
 
 ## Main definitions
 
-* `HeckeRing.GL2.heckeTDiag`: `T(a, d)`, zero unless `0 < a`, `0 < d`, `a ∣ d`.
-* `HeckeRing.GL2.heckeTScalar`: the scalar operator `T(c, c)`.
-* `HeckeRing.GL2.heckeT`: Shimura's `T(m) = ∑_{a ∣ m} T(a, m / a)`, zero at `m = 0`.
+* {forward}`HeckeRing.GL2.heckeTDiag`: $`T(a, d)`, zero unless $`0 < a`, $`0 < d`, $`a \mid d`.
+* {forward}`HeckeRing.GL2.heckeTScalar`: the scalar operator $`T(c, c)`.
+* {forward}`HeckeRing.GL2.heckeT`: Shimura's $`T(m) = \sum_{a \mid m} T(a, m / a)`, zero at
+  $`m = 0`.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeTDiag_one_one`: `T(1, 1) = 1`, with `heckeTScalar_one` its scalar form.
-* `HeckeRing.GL2.heckeT_one`: `T(1) = 1`.
-* `HeckeRing.GL2.heckeT_prime`: `T(p) = T(1, p)` for prime `p`.
-* `HeckeRing.GL2.heckeTDiag_mul_of_coprime`: `T(a,da) · T(b,db) = T(ab, da·db)` for
-  coprime determinants — coprimality alone, the zero-extension covering the rest.
-* `HeckeRing.GL2.heckeT_mul_of_coprime`: `T(m) · T(n) = T(mn)` for coprime `m`, `n`.
+* {forward}`HeckeRing.GL2.heckeTDiag_one_one`: $`T(1, 1) = 1`, with
+  {forward (full := HeckeRing.GL2.heckeTScalar_one)}`heckeTScalar_one` its scalar form.
+* {forward}`HeckeRing.GL2.heckeT_one`: $`T(1) = 1`.
+* {forward}`HeckeRing.GL2.heckeT_prime`: $`T(p) = T(1, p)` for prime $`p`.
+* {forward}`HeckeRing.GL2.heckeTDiag_mul_of_coprime`: $`T(a,da) \cdot T(b,db) = T(ab, da\cdot db)`
+  for coprime determinants — coprimality alone, the zero-extension covering the rest.
+* {forward}`HeckeRing.GL2.heckeT_mul_of_coprime`: $`T(m) \cdot T(n) = T(mn)` for coprime $`m`, $`n`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Theorem 3.24.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Theorem 3.24.
 -/
 
 public section
@@ -48,21 +53,22 @@ open Matrix HeckeRing DoubleCoset Finset HeckeRing.GLn
 
 namespace HeckeRing.GL2
 
-/-- `T(a, d)`: the diagonal Hecke basis element of the pair `(a, d)`, zero unless
-`0 < a`, `0 < d` and `a ∣ d`. -/
+/-- $`T(a, d)`: the diagonal Hecke basis element of the pair $`(a, d)`, zero unless
+$`0 < a`, $`0 < d` and $`a \mid d`. -/
 noncomputable def heckeTDiag (a d : ℕ) : IntegralHeckeRing 2 :=
   if 0 < a ∧ 0 < d ∧ a ∣ d then diagElem ![a, d] else 0
 
-/-- Defining equation for the sealed `heckeTDiag`. -/
+/-- Defining equation for the sealed {name}`heckeTDiag`. -/
 lemma heckeTDiag_def (a d : ℕ) :
     heckeTDiag a d = if 0 < a ∧ 0 < d ∧ a ∣ d then diagElem ![a, d] else 0 := (rfl)
 
-/-- `T(a, d)` is the diagonal Hecke element when the divisor-pair conditions hold.
+/-- $`T(a, d)` is the diagonal Hecke element when the divisor-pair conditions hold.
 
-Both hypotheses are needed. `0 < d` does not follow from `a ∣ d`: in `ℕ` every number divides
-`0`, so `a = 1, d = 0` satisfies divisibility while `0 < d` fails — and that is exactly the tuple
-on which `natDiagGL` takes its junk value, which the `0 < d` branch of `heckeTDiag` exists to
-exclude. Positivity of `a` follows from `0 < d` and `a ∣ d`. -/
+Both hypotheses are needed. $`0 < d` does not follow from $`a \mid d`: in $`\mathbb{N}` every number
+divides $`0`, so $`a = 1, d = 0` satisfies divisibility while $`0 < d` fails — and that is exactly
+the tuple on which {name}`natDiagGL` takes its junk value, which the $`0 < d` branch of
+{name}`heckeTDiag` exists to exclude. Positivity of {lean}`a` follows from $`0 < d` and $`a \mid d`.
+-/
 -- Deliberately not `@[simp]`: it rewrites *past* `heckeTDiag_one_one`. With this tagged,
 -- `heckeTDiag 1 1` normalises to `diagElem ![1, 1]` rather than to `1`, and it stops there —
 -- `diagElem_one` is stated for `fun _ ↦ 1`, which `![1, 1]` does not match syntactically. The
@@ -71,32 +77,32 @@ lemma heckeTDiag_eq_diagElem {a d : ℕ} (hd : 0 < d) (h : a ∣ d) :
     heckeTDiag a d = diagElem ![a, d] :=
   ite_eq_left ⟨Nat.pos_of_dvd_of_pos h hd, hd, h⟩
 
-/-- `T(a, d)` is zero when the divisor-pair conditions fail. -/
+/-- $`T(a, d)` is zero when the divisor-pair conditions fail. -/
 @[simp]
 lemma heckeTDiag_eq_zero {a d : ℕ} (h : ¬(0 < a ∧ 0 < d ∧ a ∣ d)) : heckeTDiag a d = 0 :=
   ite_eq_right h
 
-/-- `T(c, c)`: the scalar Hecke operator. -/
+/-- $`T(c, c)`: the scalar Hecke operator. -/
 noncomputable def heckeTScalar (c : ℕ) : IntegralHeckeRing 2 :=
   heckeTDiag c c
 
-/-- The defining equation of `heckeTScalar`. -/
+/-- The defining equation of {name}`heckeTScalar`. -/
 -- Deliberately not `@[simp]`: unfolding `heckeTScalar c` to `heckeTDiag c c` would leave the
 -- left-hand side of `heckeTScalar_of_pos` in non-normal form, which `simpNF` rejects. Only one
 -- of the two can carry the attribute, and `heckeTScalar_of_pos` is the one that reduces to a
 -- diagonal element.
 lemma heckeTScalar_def (c : ℕ) : heckeTScalar c = heckeTDiag c c := (rfl)
 
-/-- `T(0, 0) = 0`: the scalar operator of `0` is zero, since the divisor-pair conditions fail.
+/-- $`T(0, 0) = 0`: the scalar operator of $`0` is zero, since the divisor-pair conditions fail.
 
-Together with `heckeTScalar_of_pos` this covers the whole `ℕ`-valued interface, so consumers
-never need to unfold through `heckeTScalar_def`. -/
+Together with {forward}`heckeTScalar_of_pos` this covers the whole $`\mathbb{N}`-valued interface,
+so consumers never need to unfold through {name}`heckeTScalar_def`. -/
 @[simp]
 lemma heckeTScalar_zero : heckeTScalar 0 = 0 := by
   rw [heckeTScalar_def]
   exact heckeTDiag_eq_zero (by simp)
 
-/-- The scalar operator of a positive `c` is the constant diagonal element. -/
+/-- The scalar operator of a positive {lean}`c` is the constant diagonal element. -/
 -- Deliberately not `@[simp]`, although an earlier api-design round asked for it. Tagging this
 -- unfolds every `heckeTScalar p` to `diagElem (fun _ ↦ p)`, which leaves the left-hand side of
 -- `heckeTScalar_mul_heckeTDiag_prime_pow` non-normal — `simpNF` rejects that, and the index
@@ -107,40 +113,40 @@ lemma heckeTScalar_of_pos {c : ℕ} (hc : 0 < c) :
   rw [heckeTScalar, heckeTDiag_eq_diagElem hc dvd_rfl]
   exact congrArg diagElem (funext fun i ↦ by fin_cases i <;> rfl)
 
-/-- `T(1, 1)` is the identity. -/
+/-- $`T(1, 1)` is the identity. -/
 @[simp] lemma heckeTDiag_one_one : heckeTDiag 1 1 = 1 := by
   rw [heckeTDiag_eq_diagElem one_pos dvd_rfl,
     show ![1, 1] = (fun _ : Fin 2 ↦ 1) from funext fun i ↦ by fin_cases i <;> rfl]
   exact diagElem_one
 
-/-- `T(1, 1) = 1` in scalar form: the scalar operator of `1` is the identity. Together with
-`heckeTScalar_zero` and `heckeTScalar_of_pos` this closes the `ℕ`-valued interface at its
-canonical input. -/
+/-- $`T(1, 1) = 1` in scalar form: the scalar operator of $`1` is the identity. Together with
+{name}`heckeTScalar_zero` and {name}`heckeTScalar_of_pos` this closes the $`\mathbb{N}`-valued
+interface at its canonical input. -/
 @[simp] lemma heckeTScalar_one : heckeTScalar 1 = 1 := by
   rw [heckeTScalar_def]
   exact heckeTDiag_one_one
 
-/-- Shimura's summed Hecke operator: `T(m) = ∑_{a ∣ m} T(a, m / a)`.
+/-- Shimura's summed Hecke operator: $`T(m) = \sum_{a \mid m} T(a, m / a)`.
 
-Like `heckeTDiag` and `heckeTScalar` it is indexed by `ℕ` and zero-extended: `0` has no
-divisors, so `T(0)` is the empty sum `0` (`heckeT_zero`). -/
+Like {name}`heckeTDiag` and {name}`heckeTScalar` it is indexed by $`\mathbb{N}` and zero-extended:
+$`0` has no divisors, so $`T(0)` is the empty sum $`0` ({forward}`heckeT_zero`). -/
 noncomputable def heckeT (m : ℕ) : IntegralHeckeRing 2 :=
   ∑ a ∈ m.divisors, heckeTDiag a (m / a)
 
-/-- The defining equation of `heckeT`. -/
+/-- The defining equation of {name}`heckeT`. -/
 lemma heckeT_def (m : ℕ) : heckeT m = ∑ a ∈ m.divisors, heckeTDiag a (m / a) := (rfl)
 
-/-- `T(0) = 0`: the junk value, the empty divisor sum. -/
+/-- $`T(0) = 0`: the junk value, the empty divisor sum. -/
 @[simp] lemma heckeT_zero : heckeT 0 = 0 := by
   rw [heckeT_def, Nat.divisors_zero, Finset.sum_empty]
 
-/-- `T(1) = 1`: the only divisor pair of `1` is `(1,1)`. -/
+/-- $`T(1) = 1`: the only divisor pair of $`1` is $`(1,1)`. -/
 @[simp] lemma heckeT_one : heckeT 1 = 1 := by
   rw [heckeT_def]
   simp only [Nat.divisors_one, Finset.sum_singleton, Nat.div_self one_pos]
   exact heckeTDiag_one_one
 
-/-- For a prime `p`, the summed operator collapses: `T(p) = T(1, p)`. -/
+/-- For a prime {lean}`p`, the summed operator collapses: $`T(p) = T(1, p)`. -/
 @[simp]
 lemma heckeT_prime (p : ℕ) (hp : p.Prime) : heckeT p = heckeTDiag 1 p := by
   -- `heckeT` is sealed (`public section`, no `@[expose]`), so `rw`/`simp` cannot unfold it;
@@ -153,7 +159,7 @@ section Structural
 
 variable (p : ℕ)
 
-/-- Powers of the scalar operator: `T(p,p) ^ i = T(pⁱ,...,pⁱ)`. -/
+/-- Powers of the scalar operator: $`T(p,p)^i = T(p^i,\ldots,p^i)`. -/
 lemma heckeTScalar_pow (hp : 0 < p) (i : ℕ) :
     heckeTScalar p ^ i = diagElem (fun _ : Fin 2 ↦ p ^ i) := by
   induction i with
@@ -165,7 +171,7 @@ lemma heckeTScalar_pow (hp : 0 < p) (i : ℕ) :
       diagElem_const_mul 2 p hp (fun _ ↦ p ^ i) (fun _ ↦ pow_pos hp i)]
     exact congrArg diagElem (funext fun _ ↦ by simp [Pi.mul_apply, pow_succ, mul_comm])
 
-/-- Expansion of `T(pᵏ)`: only the divisor pairs `(pⁱ, p^(k-i))` with `i ≤ k - i`
+/-- Expansion of $`T(p^k)`: only the divisor pairs $`(p^i, p^{k-i})` with $`i \le k - i`
 contribute. -/
 lemma heckeT_prime_pow_expansion (hp : p.Prime) (k : ℕ) :
     heckeT (p ^ k) =
@@ -181,13 +187,14 @@ lemma heckeT_prime_pow_expansion (hp : p.Prime) (k : ℕ) :
   exact heckeTDiag_eq_zero fun ⟨_, _, hdvd⟩ ↦ absurd (Nat.le_of_dvd (pow_pos hp.pos _) hdvd)
     (not_le_of_gt (Nat.pow_lt_pow_right hp.one_lt (by omega)))
 
-/-- **Coprime multiplicativity** (Shimura, Proposition 3.16 in the `GL₂` notation):
-`T(a, da) · T(b, db) = T(ab, da·db)` when the determinants `a·da` and `b·db` are coprime.
+/-- *Coprime multiplicativity* (Shimura, Proposition 3.16 in the $`\operatorname{GL}_2` notation):
+$`T(a, da) \cdot T(b, db) = T(ab, da\cdot db)` when the determinants $`a\cdot da` and $`b\cdot db`
+are coprime.
 
-Coprimality is the *only* hypothesis. No positivity or divisor-pair condition is needed,
-because `heckeTDiag` is zero-extended and coprimality propagates that zero: if `T(a, da)`
-fails to be a basis element then so does `T(ab, da·db)`, since `a` is coprime to `db`, so
-`a ∣ ab ∣ da·db` would force `a ∣ da`. Both sides are then `0`. -/
+Coprimality is the _only_ hypothesis. No positivity or divisor-pair condition is needed, because
+{name}`heckeTDiag` is zero-extended and coprimality propagates that zero: if $`T(a, da)` fails to be
+a basis element then so does $`T(ab, da\cdot db)`, since {lean}`a` is coprime to {lean}`db`, so
+$`a \mid ab \mid da\cdot db` would force $`a \mid da`. Both sides are then $`0`. -/
 lemma heckeTDiag_mul_of_coprime (a b da db : ℕ)
     (hcop : Nat.Coprime (a * da) (b * db)) :
     heckeTDiag a da * heckeTDiag b db = heckeTDiag (a * b) (da * db) := by
@@ -221,8 +228,8 @@ lemma heckeTDiag_mul_of_coprime (a b da db : ℕ)
     (by simpa [Fin.prod_univ_two] using hcop)
 
 open scoped Pointwise in
-/-- **Shimura, Theorem 3.24(3a)** — coprime multiplicativity: `T(m) · T(n) = T(mn)` when
-`m` and `n` are coprime. -/
+/-- *Shimura, Theorem 3.24(3a)* — coprime multiplicativity: $`T(m) \cdot T(n) = T(mn)` when
+{lean}`m` and {lean}`n` are coprime. -/
 theorem heckeT_mul_of_coprime (m n : ℕ) (hcop : m.Coprime n) :
     heckeT m * heckeT n = heckeT (m * n) := by
   simp only [heckeT_def]

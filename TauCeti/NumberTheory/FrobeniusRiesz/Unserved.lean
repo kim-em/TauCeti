@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.SpecificLimits.CappedGeometric
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full contributions of unserved Frobenius Riesz terms
 
-When a divisibility bound does not cover a prime, or covers only some of its tops, charge the
-entire Riesz contribution from the other tops. The sum in
-`Finset.sum_unserved_frobenius_ramps_le` has one odd-power contribution per lift and selected top;
-its bound uses the logarithmically weighted count of those tops. At the exceptional ramified prime
-the coefficient is `log d` rather than `2 log d`, with all positive powers included. When
-`d ≥ x²` and `x ≥ 4`, a top weight at most `(x + 1) * b` costs at most `b` per lift and top, by
-the scalar estimate `TauCeti.add_one_mul_log_div_sub_one_le_one`.
-These are the two full-contribution estimates used in L. Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+When a divisibility bound does not cover a prime, or covers only some of its tops, charge the entire
+Riesz contribution from the other tops. The sum in {forward}`Finset.sum_unserved_frobenius_ramps_le`
+has one odd-power contribution per lift and selected top; its bound uses the logarithmically
+weighted count of those tops. At the exceptional ramified prime the coefficient is $`\log d` rather
+than $`2 \log d`, with all positive powers included. When $`d \ge x^2` and $`x \ge 4`, a top weight
+at most $`(x + 1) \cdot b` costs at most $`b` per lift and top, by the scalar estimate
+{forward}`TauCeti.add_one_mul_log_div_sub_one_le_one`. These are the two full-contribution estimates
+used in L. Alpöge's the source's lemma LoP (in Formalism.RankGapBounds.WeightedMeanData.Data)
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -30,8 +32,9 @@ open Finset
 
 namespace TauCeti
 
-/-- If `x ≥ 4` and `d ≥ x²`, then `(x + 1) * log d / (d - 1) ≤ 1`. At `y = √d ≥ 4`, the
-tangent bound for `log` at `4` gives `2 log y ≤ y - 1`, and `(x + 1) * (y - 1) ≤ y² - 1`. -/
+/-- If $`x \ge 4` and $`d \ge x^2`, then $`(x + 1) \cdot \log d / (d - 1) \le 1`. At
+$`y = \sqrt{d} \ge 4`, the tangent bound for $`\log` at $`4` gives $`2 \log y \le y - 1`, and
+$`(x + 1) \cdot (y - 1) \le y^2 - 1`. -/
 theorem add_one_mul_log_div_sub_one_le_one {x d : ℝ} (hx : 4 ≤ x) (hd : x ^ 2 ≤ d) :
     (x + 1) * (Real.log d / (d - 1)) ≤ 1 := by
   let y := √d
@@ -55,9 +58,9 @@ end TauCeti
 
 namespace Finset
 
-/-- Bound the entire odd-power contribution for any selection `T p` of tops at each base `p`.
+/-- Bound the entire odd-power contribution for any selection $`T(p)` of tops at each base $`p`.
 The bounds on the caps and top sizes concern only the terms being charged. In particular, using
-a constant `T` charges every top for each selected prime. -/
+a constant {lean}`T` charges every top for each selected prime. -/
 theorem sum_unserved_frobenius_ramps_le {ι τ : Type*} (P : Finset ℕ) (J : Finset ι)
     (T : ℕ → Finset τ) (L : ℕ → ℕ) (a : τ → ℝ) (w : ℕ → ι → τ → ℕ → ℝ) {A : ℝ}
     (hA : 0 ≤ A) (ha : ∀ p ∈ P, ∀ t ∈ T p, a t ≤ A)
@@ -92,7 +95,7 @@ theorem sum_unserved_frobenius_ramps_le {ι τ : Type*} (P : Finset ℕ) (J : Fi
         _ ≤ _ := by rw [mul_div_assoc]; exact mul_le_mul_of_nonneg_left hrat hA
     _ = _ := by simp only [sum_const, nsmul_eq_mul, div_eq_mul_inv]; ring
 
-/-- The exceptional ramified term in the split-ramification formula costs at most `b` per lift
+/-- The exceptional ramified term in the split-ramification formula costs at most {lean}`b` per lift
 and top. The estimate allows all positive exponents and arbitrary nonnegative caps, including
 ones obtained by evaluating the cap function on the exceptional Frobenius coset. -/
 theorem sum_exceptional_frobenius_ramps_le {ι τ : Type*} (J : Finset ι) (T : Finset τ) (L : ℕ)

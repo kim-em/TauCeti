@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.FrobeniusRiesz.TileGap
 import TauCeti.Algebra.BigOperators.Finset.Translation
 import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.OrbitWindows
 
+set_option doc.verso true
+
 /-!
 # Counting tops on a good Frobenius orbit
 
@@ -19,7 +21,7 @@ The upper bound is the average of the counts over all cyclic long windows, with 
 boundary loss. At the logarithmic cutoffs these give the top budget and the lower
 count required by the small-prime depth estimate.
 
-The cutoffs follow Levent Alpöge's `Formalism.MainNotions.G.TopChoiceBounds` in
+The cutoffs follow Levent Alpöge's Formalism.MainNotions.G.TopChoiceBounds in
 [`TopChoiceBounds.lean`][alpoege-rh]. Only the occupancy consequence of marking a
 tile is needed for the lower bound; the positions of the tops inside the tile are irrelevant.
 
@@ -33,11 +35,11 @@ open TauCeti (completeTileEmbedding)
 
 namespace TauCeti.FrobeniusRiesz
 
-/-- On an orbit with `n ≥ x ^ e`, cells of width `⌈x ^ d⌉` and a logarithmic search for a
+/-- On an orbit with $`n \ge x^e`, cells of width $`\lceil x^d\rceil` and a logarithmic search for a
 nonempty tile force enough tops for the small-prime depth estimate: the total is at least
-`N²`, where `N` is the rounded long-window cutoff. If every cyclic `G`-window respects that
-cutoff, the total is at most `40n x ^ (-d)`. The orbit-growth exponent must exceed the
-cell-growth exponent. The fit of both types of windows follows for all sufficiently large `x`. -/
+$`N^2`, where $`N` is the rounded long-window cutoff. If every cyclic $`G`-window respects that
+cutoff, the total is at most $`40n x^{-d}`. The orbit-growth exponent must exceed the
+cell-growth exponent. The fit of both types of windows follows for all sufficiently large $`x`. -/
 theorem eventually_goodOrbit_topCount_bounds (r : ℕ) (H : ℝ) {d e : ℝ}
     (hd : 0 ≤ d) (hde : d < e) :
     ∀ᶠ x : ℝ in atTop, ∀ (n : ℕ), x ^ e ≤ (n : ℝ) →

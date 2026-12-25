@@ -7,39 +7,45 @@ module
 
 public import TauCeti.NumberTheory.EulerPolynomials.Basic
 import TauCeti.Algebra.Polynomial.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference equation, derivative, translation and reflection of the Euler polynomials
 
-The Euler polynomials satisfy `Eₙ(x + 1) + Eₙ(x) = 2xⁿ`. Since the map `q ↦ q(x + 1) + q(x)` is
-injective on `ℚ[X]` (`Polynomial.comp_X_add_C_add_self_injective`), this equation determines `Eₙ`,
-and other identities for `Eₙ` follow by checking that both sides solve the same difference
-equation: the derivative `Eₙ′ = n Eₙ₋₁`, the translation formula and the reflection
-`Eₙ(1 - x) = (-1)ⁿ Eₙ(x)`.
+The Euler polynomials satisfy $`E_n(x + 1) + E_n(x) = 2x^n`. Since the map
+$`q \mapsto q(x + 1) + q(x)` is injective on $`\mathbb{Q}[X]`
+({name}`Polynomial.comp_X_add_C_add_self_injective`), this equation determines $`E_n`, and other
+identities for $`E_n` follow by checking that both sides solve the same difference equation: the
+derivative $`E_n' = n E_{n-1}`, the translation formula and the reflection
+$`E_n(1 - x) = (-1)^n E_n(x)`.
 
 ## Main statements
 
-* `Polynomial.euler_comp_X_add_one_add`: `Eₙ(X + 1) + Eₙ(X) = 2 Xⁿ` (DLMF 24.4.2).
-* `Polynomial.eq_euler_of_comp_X_add_one_add`: `Eₙ` is the only rational polynomial satisfying this
-  equation.
-* `Polynomial.derivative_euler`: `Eₙ′ = n Eₙ₋₁`, which reads `0 = 0` at `n = 0` (DLMF 24.4.35).
-* `Polynomial.aeval_add_euler`: `Eₙ(x + h) = ∑_{k ≤ n} (n choose k) Eₖ(x) h^(n-k)` in every
-  commutative `ℚ`-algebra (DLMF 24.4.13).
-* `Polynomial.euler_eq_sum_eval_zero`: the case `x = 0`,
-  `Eₙ = ∑_{k ≤ n} (n choose k) Eₖ(0) X^(n-k)`.
-* `Polynomial.euler_comp_one_sub_X`: `Eₙ(1 - X) = (-1)ⁿ Eₙ(X)` (DLMF 24.4.4).
-* `Polynomial.euler_comp_neg_X`: `Eₙ(-X) = (-1)ⁿ (2 Xⁿ - Eₙ(X))` (DLMF 24.4.6).
-* `Polynomial.euler_eval_one`: `Eₙ(1) = -Eₙ(0)` for `n ≠ 0` (DLMF 24.4.26).
+* {forward}`Polynomial.euler_comp_X_add_one_add`: $`E_n(X + 1) + E_n(X) = 2 X^n` (DLMF 24.4.2).
+* {forward}`Polynomial.eq_euler_of_comp_X_add_one_add`: $`E_n` is the only rational polynomial
+  satisfying this equation.
+* {forward}`Polynomial.derivative_euler`: $`E_n' = n E_{n-1}`, which reads $`0 = 0` at $`n = 0`
+  (DLMF 24.4.35).
+* {forward}`Polynomial.aeval_add_euler`: $`E_n(x + h) = \sum_{k \le n} \binom{n}{k} E_k(x) h^{n-k}`
+  in every commutative $`\mathbb{Q}`-algebra (DLMF 24.4.13).
+* {forward}`Polynomial.euler_eq_sum_eval_zero`: the case $`x = 0`,
+  $`E_n = \sum_{k \le n} \binom{n}{k} E_k(0) X^{n-k}`.
+* {forward}`Polynomial.euler_comp_one_sub_X`: $`E_n(1 - X) = (-1)^n E_n(X)` (DLMF 24.4.4).
+* {forward}`Polynomial.euler_comp_neg_X`: $`E_n(-X) = (-1)^n (2 X^n - E_n(X))` (DLMF 24.4.6).
+* {forward}`Polynomial.euler_eval_one`: $`E_n(1) = -E_n(0)` for $`n \ne 0` (DLMF 24.4.26).
 
 ## References
 
-* [DLMF] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
+* \[DLMF\] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
   D. W. Lozier, R. F. Boisvert and C. W. Clark (eds.), *NIST Handbook of Mathematical
   Functions*, Cambridge University Press, 2010, 24.4.2, 24.4.4, 24.4.6, p. 589, and 24.4.13,
   24.4.26, 24.4.35, p. 590.
-* S. Roman, *The Umbral Calculus*, Academic Press, 1984, §4.2.3, pp. 102–103.
-* B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), `COMB/Euler/Basic.lean` and
-  `COMB/Euler/Bernoulli.lean`: the statements, and the proof of uniqueness by reduction to the
+* S. Roman, _The Umbral Calculus_, Academic Press, 1984, §4.2.3, pp. 102–103.
+* B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB)
+  ({url}`https://github.com/bjbraams/lean-COMB`), COMB/Euler/Basic.lean and
+  COMB/Euler/Bernoulli.lean: the statements, and the proof of uniqueness by reduction to the
   homogeneous equation, are adapted from there.
 -/
 
@@ -49,7 +55,7 @@ open Finset
 
 namespace Polynomial
 
-/-- **Difference equation of the Euler polynomials**: `Eₙ(X + 1) + Eₙ(X) = 2 Xⁿ`
+/-- *Difference equation of the Euler polynomials*: $`E_n(X + 1) + E_n(X) = 2 X^n`
 (DLMF 24.4.2). -/
 theorem euler_comp_X_add_one_add (n : ℕ) : (euler n).comp (X + 1) + euler n = 2 * X ^ n := by
   induction n using Nat.strong_induction_on with
@@ -69,19 +75,19 @@ theorem euler_comp_X_add_one_add (n : ℕ) : (euler n).comp (X + 1) + euler n = 
     rw [euler_def, sub_comp, mul_comp, C_comp, pow_comp, X_comp]
     linear_combination -C (1 / 2) * hsum - ((X + 1) ^ n - X ^ n) * h2
 
-/-- The map `q ↦ q(X + 1) + q(X)` is injective on `ℚ[X]`. -/
+/-- The map $`q \mapsto q(X + 1) + q(X)` is injective on $`\mathbb{Q}[X]`. -/
 private theorem eq_of_comp_X_add_one_add_eq {p q : ℚ[X]}
     (h : p.comp (X + 1) + p = q.comp (X + 1) + q) : p = q :=
   comp_X_add_C_add_self_injective (.of_ne_zero two_ne_zero) 1 (by simpa only [C_1] using h)
 
-/-- **Uniqueness for the Euler difference equation**: a rational polynomial `p` with
-`p(X + 1) + p(X) = 2 Xⁿ` is the Euler polynomial `Eₙ`. -/
+/-- *Uniqueness for the Euler difference equation*: a rational polynomial {lean}`p` with
+$`p(X + 1) + p(X) = 2 X^n` is the Euler polynomial $`E_n`. -/
 theorem eq_euler_of_comp_X_add_one_add {p : ℚ[X]} {n : ℕ}
     (hp : p.comp (X + 1) + p = 2 * X ^ n) : p = euler n :=
   eq_of_comp_X_add_one_add_eq (by rw [hp, euler_comp_X_add_one_add])
 
-/-- **Derivative of the Euler polynomials**: `Eₙ′ = n Eₙ₋₁` (DLMF 24.4.35). At `n = 0` both sides
-are `0`. -/
+/-- *Derivative of the Euler polynomials*: $`E_n' = n E_{n-1}` (DLMF 24.4.35). At $`n = 0` both
+sides are $`0`. -/
 theorem derivative_euler (n : ℕ) : derivative (euler n) = (n : ℚ[X]) * euler (n - 1) := by
   refine eq_of_comp_X_add_one_add_eq ?_
   have h := congrArg derivative (euler_comp_X_add_one_add n)
@@ -90,14 +96,14 @@ theorem derivative_euler (n : ℕ) : derivative (euler n) = (n : ℚ[X]) * euler
   rw [mul_comp, natCast_comp]
   linear_combination h - n * euler_comp_X_add_one_add (n - 1)
 
-/-- The difference equation at `-X`. -/
+/-- The difference equation at $`-X`. -/
 private theorem euler_comp_one_sub_X_add_comp_neg_X (n : ℕ) :
     (euler n).comp (1 - X) + (euler n).comp (-X) = 2 * ((-1) ^ n * X ^ n) := by
   simpa only [add_comp, mul_comp, comp_assoc, X_comp, one_comp, pow_comp, ofNat_comp,
     Nat.cast_ofNat, neg_pow (X : ℚ[X]), neg_add_eq_sub] using
     congrArg (fun p : ℚ[X] => p.comp (-X)) (euler_comp_X_add_one_add n)
 
-/-- **Reflection of the Euler polynomials**: `Eₙ(1 - X) = (-1)ⁿ Eₙ(X)` (DLMF 24.4.4). -/
+/-- *Reflection of the Euler polynomials*: $`E_n(1 - X) = (-1)^n E_n(X)` (DLMF 24.4.4). -/
 theorem euler_comp_one_sub_X (n : ℕ) : (euler n).comp (1 - X) = (-1) ^ n * euler n := by
   refine eq_of_comp_X_add_one_add_eq ?_
   have hneg : (1 - X : ℚ[X]).comp (X + 1) = -X := by simp
@@ -106,22 +112,22 @@ theorem euler_comp_one_sub_X (n : ℕ) : (euler n).comp (1 - X) = (-1) ^ n * eul
   linear_combination euler_comp_one_sub_X_add_comp_neg_X n -
     (-1) ^ n * euler_comp_X_add_one_add n
 
-/-- **Euler polynomials at the negative argument**: `Eₙ(-X) = (-1)ⁿ (2 Xⁿ - Eₙ(X))`
+/-- *Euler polynomials at the negative argument*: $`E_n(-X) = (-1)^n (2 X^n - E_n(X))`
 (DLMF 24.4.6). -/
 theorem euler_comp_neg_X (n : ℕ) :
     (euler n).comp (-X) = (-1) ^ n * (2 * X ^ n - euler n) := by
   linear_combination euler_comp_one_sub_X_add_comp_neg_X n - euler_comp_one_sub_X n
 
-/-- `Eₙ(1) = -Eₙ(0)` for `n ≠ 0` (DLMF 24.4.26). At `n = 0` both values are `1`. -/
+/-- $`E_n(1) = -E_n(0)` for $`n \ne 0` (DLMF 24.4.26). At $`n = 0` both values are $`1`. -/
 theorem euler_eval_one {n : ℕ} (hn : n ≠ 0) : (euler n).eval 1 = -(euler n).eval 0 := by
   have h := congrArg (eval 0) (euler_comp_X_add_one_add n)
   simp only [eval_add, eval_comp, eval_X, eval_one, zero_add, eval_mul, eval_pow, zero_pow hn,
     mul_zero] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **Translation of the Euler polynomials**:
-`Eₙ(x + h) = ∑_{k ≤ n} (n choose k) Eₖ(x) h^(n-k)` in every commutative `ℚ`-algebra
-(DLMF 24.4.13). -/
+/-- *Translation of the Euler polynomials*:
+$`E_n(x + h) = \sum_{k \le n} \binom{n}{k} E_k(x) h^{n-k}` in every commutative
+$`\mathbb{Q}`-algebra (DLMF 24.4.13). -/
 theorem aeval_add_euler {A : Type*} [CommRing A] [Algebra ℚ A] (x h : A) (n : ℕ) :
     aeval (x + h) (euler n) =
       ∑ k ∈ range (n + 1), (n.choose k : A) * aeval x (euler k) * h ^ (n - k) := by
@@ -151,8 +157,8 @@ theorem aeval_add_euler {A : Type*} [CommRing A] [Algebra ℚ A] (x h : A) (n : 
     linear_combination -(n.choose k : A[X]) * C h ^ (n - k) * hE k
   simpa [eval_finsetSum, eval_comp, eval_map_algebraMap] using congrArg (eval x) key
 
-/-- **Expansion of the Euler polynomials at `0`**:
-`Eₙ = ∑_{k ≤ n} (n choose k) Eₖ(0) X^(n-k)`. -/
+/-- *Expansion of the Euler polynomials at $`0`*:
+$`E_n = \sum_{k \le n} \binom{n}{k} E_k(0) X^{n-k}`. -/
 theorem euler_eq_sum_eval_zero (n : ℕ) :
     euler n = ∑ k ∈ range (n + 1), C (n.choose k * (euler k).eval 0) * X ^ (n - k) := by
   have h := aeval_add_euler (0 : ℚ[X]) X n

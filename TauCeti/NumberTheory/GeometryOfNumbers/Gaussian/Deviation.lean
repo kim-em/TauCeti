@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.Poisson.Remainder
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 
+set_option doc.verso true
+
 /-!
 # Gaussian mass of a translated dual lattice
 
@@ -15,7 +17,7 @@ The Gaussian at unit scale on a translate of the dual lattice has mass close to 
 of the original lattice whenever the nonzero vectors of that lattice carry little Gaussian
 mass. The estimate is uniform in the translate, as needed for covering-radius bounds.
 
-This is Lemma 9 of Oded Regev, [*Transference Theorems*][regev], Lecture 11 of *Lattices in
+This is Lemma 9 of Oded Regev, [_Transference Theorems_][regev], Lecture 11 of *Lattices in
 Computer Science* (2004).
 
 [regev]: https://cims.nyu.edu/~regev/teaching/lattices_fall_2004/ln/transference.pdf

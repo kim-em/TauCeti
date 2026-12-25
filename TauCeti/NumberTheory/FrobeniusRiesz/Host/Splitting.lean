@@ -14,18 +14,20 @@ import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.Quadratic.Galois
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Field
 import TauCeti.NumberTheory.NumberField.CMField.Extension
 
+set_option doc.verso true
+
 /-!
 # Splitting in dyadic hosts over their maximal real subfields
 
-The second auxiliary prime `d` ramifies in the imaginary quadratic subfield of
+The second auxiliary prime $`d` ramifies in the imaginary quadratic subfield of
 an admissible host, so splitting over the maximal real subfield does not follow
 from that quadratic field. Instead it follows from the real dyadic layer once
-that layer detects the first nonzero binary digit of `d + 1`. At the other small
+that layer detects the first nonzero binary digit of $`d + 1`. At the other small
 primes one can use the quadratic subfield directly.
 
 The cyclic host splitting argument is that of Levent Alpöge's
-`UpperTheory.Top.IsChiField` in [`ExistsPageN.lean`][source], with the layer
-threshold expressed in terms of the two-adic valuation of `d + 1`.
+the source's chi-field construction in [`ExistsPageN.lean`][source], with the layer
+threshold expressed in terms of the two-adic valuation of $`d + 1`.
 
 [source]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean
 -/
@@ -39,8 +41,8 @@ namespace TauCeti.FrobeniusRiesz
 
 open Multiquadratic
 
-/-- An auxiliary prime `p ≡ 3 mod 4` supplies an imaginary quadratic subfield of
-discriminant `-p` in a dyadic host. -/
+/-- An auxiliary prime $`p \equiv 3 \pmod 4` supplies an imaginary quadratic subfield of
+discriminant $`-p` in a dyadic host. -/
 theorem exists_quadraticSubfield_dyadicHost {N n : ℕ} [NeZero N] {L : Type*} [Field L]
     [NumberField L] [IsCyclotomicExtension {N} ℚ L] (M : IntermediateField ℚ L) (Q : Finset ℕ)
     (h₂ : 2 ^ (n + 2) ∣ N) (hQ : ∀ p : Q, (p : ℕ) ∣ N)
@@ -143,9 +145,10 @@ private theorem ncard_primesOver_dyadicHost_at_d (h : IsAdmissibleAuxiliaryPair 
     · exact Or.inl (by simp [h₁])
     · exact Or.inr (by simp [h₂', ZMod.unitsMap_val, ZMod.cast_neg hm₂, ZMod.cast_one hm₂])
 
-/-- In the dyadic host of an admissible pair, every place of the maximal real subfield
-above `d`, `q`, `2`, or a prime at most `B` splits. The bound `v₂(d + 1) ≤ n + 1` applies
-only to the exceptional prime `d`. No exact formula for the ambient level is required. -/
+/-- In the dyadic host of an admissible pair, every place of the maximal real subfield above
+{lean}`d`, {lean}`q`, $`2`, or a prime at most {lean}`B` splits. The bound $`v_2(d + 1) \le n + 1`
+applies only to the exceptional prime {lean}`d`. No exact formula for the ambient level is required.
+-/
 theorem ncard_primesOver_dyadicHost_eq_two (h : IsAdmissibleAuxiliaryPair B a q d)
     {N n : ℕ} [NeZero N] {L : Type*} [Field L] [NumberField L]
     [IsCyclotomicExtension {N} ℚ L] (M : IntermediateField ℚ L) (h₂ : 2 ^ (n + 2) ∣ N)

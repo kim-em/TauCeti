@@ -10,22 +10,28 @@ public import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Matrix.GramFactorization
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covolume bounds for complex families in rational coordinates
 
-A rational metric on a coordinate space lets us form a Gram determinant after applying any
-field automorphism of `ℂ` to the columns. `Matrix.CovolumeLE` bounds the *squared* covolume
-uniformly under these coordinate twists. Pointwise bounds on the columns give an initial
-covolume bound and allow a family to be enlarged. For arithmetic applications, this bound
-also controls the conjugates of the original Gram determinant, even though the field
-automorphism need not commute with complex conjugation.
+A rational metric on a coordinate space lets us form a Gram determinant after applying any field
+automorphism of $`\mathbb{C}` to the columns. {forward}`Matrix.CovolumeLE` bounds the _squared_
+covolume uniformly under these coordinate twists. Pointwise bounds on the columns give an initial
+covolume bound and allow a family to be enlarged. For arithmetic applications, this bound also
+controls the conjugates of the original Gram determinant, even though the field automorphism need
+not commute with complex conjugation.
 
 ## References
 
-The normalization and the conjugated-pairing argument follow `New.TwistedLattice.CovolumeLe` and
-`New.TwistedLattice.CovolumeLe.norm_map_det_gram_le` in `New/Reduction/Lattices/TwistedLattice.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+The normalization and the conjugated-pairing argument follow the source's covolume predicate
+(CovolumeLe in the namespace New.TwistedLattice) and the source's Gram determinant bound for that
+predicate in [New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
 -/
 
 public section
@@ -37,8 +43,9 @@ namespace Matrix
 variable {m n p : Type*} [Fintype m] [Fintype n] [DecidableEq n]
   {G : Matrix m m ℚ} {A : Matrix m n ℂ} {c : ℝ}
 
-/-- `A.CovolumeLE G c` means that the Gram determinant of the columns of `A`, with rational
-metric `G`, has norm at most `exp c` after every field automorphism of the coordinates. -/
+/-- {lean}`A.CovolumeLE G c` means that the Gram determinant of the columns of {lean}`A`, with
+rational metric {lean}`G`, has norm at most $`\exp c` after every field automorphism of the
+coordinates. -/
 def CovolumeLE (A : Matrix m n ℂ) (G : Matrix m m ℚ) (c : ℝ) : Prop :=
   ∀ σ : ℂ ≃+* ℂ, ‖((A.map σ)ᴴ * G.map (algebraMap ℚ ℂ) * A.map σ).det‖ ≤ Real.exp c
 
@@ -51,7 +58,7 @@ theorem covolumeLE_iff : A.CovolumeLE G c ↔
 theorem CovolumeLE.mono (hA : A.CovolumeLE G c) {d : ℝ} (hcd : c ≤ d) : A.CovolumeLE G d :=
   covolumeLE_iff.mpr fun σ ↦ (covolumeLE_iff.mp hA σ).trans (Real.exp_le_exp.mpr hcd)
 
-/-- If each twisted column has squared length at most `exp (b i)`, then the logarithmic
+/-- If each twisted column has squared length at most $`\exp(b(i))`, then the logarithmic
 bound on the squared covolume is the sum of the individual budgets. -/
 theorem covolumeLE_sum_of_forall_norm_diag_le
     (hG : (G.map (algebraMap ℚ ℂ)).PosSemidef) {b : n → ℝ}
@@ -83,8 +90,9 @@ theorem CovolumeLE.fromCols [Fintype p] [DecidableEq p] {B : Matrix m p ℂ} {d 
     (mul_le_mul (covolumeLE_iff.mp hA σ) (covolumeLE_iff.mp hB σ)
       (norm_nonneg _) (Real.exp_nonneg _))
 
-/-- The covolume bound controls every field conjugate of the original Gram determinant.
-The two factors of the Gram pairing transform by `σ` and by `conj ∘ σ ∘ conj`, respectively. -/
+/-- The covolume bound controls every field conjugate of the original Gram determinant. The two
+factors of the Gram pairing transform by {lean}`σ` and by
+$`\operatorname{conj} \circ \sigma \circ \operatorname{conj}`, respectively. -/
 theorem CovolumeLE.norm_map_det_conjTranspose_mul_mul_le (hA : A.CovolumeLE G c)
     (hG : (G.map (algebraMap ℚ ℂ)).PosSemidef) (σ : ℂ ≃+* ℂ) :
     ‖σ (Aᴴ * G.map (algebraMap ℚ ℂ) * A).det‖ ≤ Real.exp c := by
@@ -117,8 +125,8 @@ theorem det_conjTranspose_map_mul_mul_ratCast (G : Matrix m m ℚ) (Y : Matrix m
     conjTranspose_eq_transpose_of_trivial, ← RingHom.mapMatrix_apply, ← RingHom.map_det,
     eq_ratCast]
 
-/-- Rational columns have covolume at most `c` exactly when their rational Gram determinant has
-absolute value at most `exp c`: field automorphisms of `ℂ` fix rational numbers. -/
+/-- Rational columns have covolume at most {lean}`c` exactly when their rational Gram determinant
+has absolute value at most $`\exp c`: field automorphisms of $`\mathbb{C}` fix rational numbers. -/
 theorem covolumeLE_map_algebraMap_iff (Y : Matrix m n ℚ) :
     (Y.map (algebraMap ℚ ℂ)).CovolumeLE G c ↔
       |((Yᵀ * G * Y).det : ℝ)| ≤ Real.exp c := by

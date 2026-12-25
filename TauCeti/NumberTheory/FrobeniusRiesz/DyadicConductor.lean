@@ -11,21 +11,25 @@ public import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 public import TauCeti.NumberTheory.FrobeniusRiesz.Host.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Conductors of dyadic hosts with two auxiliary primes
 
-The compositum of a real dyadic cyclotomic layer, the field cut out by the base character,
-and two Legendre character fields has conductor the least common multiple of their levels
-(using the primitive conductor for the base character). This gives the level needed for the
-Frobenius restrictions and the conductor input to uniform prime estimates on the host.
-Starting at layer one, the same formula holds for the dyadic host `dyadicHost M {q, d}`
-over an arbitrary base field `M`, with the finite conductor of `M` in place of the character
-conductor.
+The compositum of a real dyadic cyclotomic layer, the field cut out by the base character, and two
+Legendre character fields has conductor the least common multiple of their levels (using the
+primitive conductor for the base character). This gives the level needed for the Frobenius
+restrictions and the conductor input to uniform prime estimates on the host. Starting at layer one,
+the same formula holds for the dyadic host {name}`TauCeti.FrobeniusRiesz.dyadicHost` of $`M` and
+$`\{q, d\}` over an arbitrary base field $`M`, with the finite conductor of $`M` in place of the
+character conductor.
 
 The host and conductor formula are those used in Levent Alpöge's [formalization][alpoege],
-`UpperTheory.Top.IsChiField`; the computation here uses the character-subgroup correspondence.
+[`UpperTheory.Top.IsChiField`][IsChiField-19]; the computation here uses the character-subgroup
+correspondence.
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+[IsChiField-19]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean#L19
 -/
 
 public section
@@ -35,10 +39,10 @@ open TauCeti.IsCyclotomicExtension.Rat (realCyclotomicSubfield)
 
 namespace TauCeti.ClassFieldTheory
 
-/-- The finite conductor of the compositum of the real dyadic layer, the field of `χ`, and the
-fields of the Legendre characters at `q` and `d` is the least common multiple of their conductors.
-For a primitive base character and distinct odd auxiliary primes not dividing its level, this is
-`lcm(2 ^ (n + 3), M) * q * d`. -/
+/-- The finite conductor of the compositum of the real dyadic layer, the field of {lean}`χ`, and the
+fields of the Legendre characters at {lean}`q` and {lean}`d` is the least common multiple of their
+conductors. For a primitive base character and distinct odd auxiliary primes not dividing its level,
+this is {lean}`Nat.lcm (2 ^ (n + 3)) M * q * d`. -/
 theorem absNorm_abelianConductor_finitePart_realCyclotomicSubfield_sup_eq_lcm
     {N M n q d : ℕ} [NeZero N] [Fact q.Prime] [Fact d.Prime]
     {L : Type} [Field L] [NumberField L] [IsCyclotomicExtension {N} ℚ L] [IsAbelianGalois ℚ L]
@@ -99,9 +103,9 @@ theorem absNorm_abelianConductor_finitePart_dyadicHost {N n q d : ℕ} [NeZero N
     absNorm_abelianConductor_finitePart_realCyclotomicSubfield_two_pow (n := k) h₂,
     Nat.lcm_comm (Ideal.absNorm (abelianConductor ℚ M).finitePart)]
 
-/-- From layer one on, a dyadic host with distinct auxiliary primes `q, d ≡ 3 mod 4` has finite
-conductor divisible by `2 ^ (n + 2) * q * d`; from layer two on this contains `16 * q * d`. The
-base conductor may already contain one or both auxiliary primes. -/
+/-- From layer one on, a dyadic host with distinct auxiliary primes $`q, d \equiv 3 \pmod 4` has
+finite conductor divisible by $`2^{n + 2} \cdot q \cdot d`; from layer two on this contains
+$`16 \cdot q \cdot d`. The base conductor may already contain one or both auxiliary primes. -/
 theorem two_pow_mul_mul_dvd_absNorm_abelianConductor_finitePart_dyadicHost {N n q d : ℕ}
     [NeZero N] {L : Type} [Field L] [NumberField L] [IsCyclotomicExtension {N} ℚ L]
     (M : IntermediateField ℚ L) (hn : 1 ≤ n) (h₂ : 2 ^ (n + 2) ∣ N)

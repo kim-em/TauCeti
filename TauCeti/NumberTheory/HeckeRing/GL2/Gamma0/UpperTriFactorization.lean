@@ -8,44 +8,55 @@ module
 import TauCeti.Data.ZMod.FinEquiv
 public import TauCeti.NumberTheory.HeckeRing.GL2.CosetDecomposition
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The upper-triangular coset factorisation at `Γ₀`
+# The upper-triangular coset factorisation at $`\Gamma_0`
 
-Write `γ = !![a, b; c, d] ∈ SL(2, ℤ)`. Matching entries in
-`!![1, j; 0, p] · γ = γ' · !![1, j'; 0, p]` forces `γ' = !![a + jc, b'; pc, d - cj']` and
-`p b' = b + jd - (a + jc) j'`, so the offset `j'` must solve
+Write $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`.
+Matching entries in
+$`\begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix} \cdot \gamma = \gamma' \cdot \begin{pmatrix} 1 & j' \\ 0 & p \end{pmatrix}`
+forces $`\gamma' = \begin{pmatrix} a + jc & b' \\ pc & d - cj' \end{pmatrix}` and
+$`p b' = b + jd - (a + jc) j'`, so the offset $`j'` must solve
 
-`(a + jc) j' ≡ b + jd (mod p)`.
+$`(a + jc)(j') \equiv b + jd(\operatorname{mod}(p))`.
 
-That has a unique solution in `[0, p)` exactly when `a + jc` is invertible modulo `p`, and
-`upperTriShift p γ j` is it. On `Γ₀(p)` invertibility is automatic and uniform in `j`: `p ∣ c`
-collapses `a + jc` to `a`, and `ad - bc = 1` reduces to `ad ≡ 1 (mod p)`, exhibiting `d` as the
-inverse of `a`, so the solution takes the closed form `j' = d b + j d² mod p` and the map is a
-bijection of `Fin p`.
+That has a unique solution in $`[0, p)` exactly when $`a + jc` is invertible modulo $`p`, and
+{forward_lean (ns := HeckeRing.GL2)}`upperTriShift p γ j` is it. On $`\Gamma_0(p)` invertibility is
+automatic and uniform in $`j`: $`p \mid c` collapses $`a + jc` to $`a`, and $`ad - bc = 1` reduces
+to $`ad \equiv 1 (\operatorname{mod}(p))`, exhibiting $`d` as the inverse of $`a`, so the solution
+takes the closed form $`j' = d b + j d^2 \bmod p` and the map is a bijection of
+{forward_lean}`Fin p`.
 
 Everything here is a statement about matrices and congruence subgroups. Nothing in this file
 mentions the slash action; the equivariance of the upper-triangular sum, which consumes these
-results, lives in `ModularForms/HeckeSlash/UpperTri/Invariance.lean`.
+results, lives in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance`.
 
 ## Main definitions
 
-* `HeckeRing.GL2.upperTriShift`: the offset map, `j ↦ (a + jc)⁻¹ (b + jd) mod p`.
+* {forward}`HeckeRing.GL2.upperTriShift`: the offset map,
+  $`j \mapsto (a + jc)^{-1} (b + jd) \bmod p`.
 
 ## Main results
 
-* `HeckeRing.GL2.mul_upperTriShift_natCast`: it solves `(a + jc) j' ≡ b + jd (mod p)` whenever
-  `a + jc` is invertible.
-* `HeckeRing.GL2.upperTriShift_eq_iff`: and it is the only solution in `[0, p)`.
-* `HeckeRing.GL2.upperTriShift_natCast_of_mem_Gamma0`: on `Γ₀(p)` it is `j ↦ d b + j d² mod p`.
-* `HeckeRing.GL2.upperTriShift_bijective`: on `Γ₀(p)` it is a bijection of `Fin p`.
-* `HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit`: the factorisation
-  `!![1, j; 0, p] · γ = γ' · !![1, j'; 0, p]` with `γ' ∈ Γ₀(N)`, from `a + jc` invertible modulo
-  `p` and `N ∣ p c`.
-* `HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul`: the same at `γ ∈ Γ₀(p)`, where the first
-  hypothesis holds for every offset at once.
-* `HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_mem_Gamma0`: its specialisation to `p ∣ N`
-  and `γ ∈ Γ₀(N)`, whose conclusion is the modulo-`N` congruence of the lower-right entry.
+* {forward}`HeckeRing.GL2.mul_upperTriShift_natCast`: it solves
+  $`(a + jc)(j') \equiv b + jd(\operatorname{mod}(p))` whenever $`a + jc` is invertible.
+* {forward}`HeckeRing.GL2.upperTriShift_eq_iff`: and it is the only solution in $`[0, p)`.
+* {forward}`HeckeRing.GL2.upperTriShift_natCast_of_mem_Gamma0`: on $`\Gamma_0(p)` it is
+  $`j \mapsto d b + j d^2 \bmod p`.
+* {forward}`HeckeRing.GL2.upperTriShift_bijective`: on $`\Gamma_0(p)` it is a bijection of
+  {forward_lean}`Fin p`.
+* {forward}`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit`: the factorisation
+  $`\begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix} \cdot \gamma = \gamma' \cdot \begin{pmatrix} 1 & j' \\ 0 & p \end{pmatrix}`
+  with $`\gamma' \in \Gamma_0(N)`, from $`a + jc` invertible modulo $`p` and $`N \mid p c`.
+* {forward}`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul`: the same at $`\gamma \in \Gamma_0(p)`,
+  where the first hypothesis holds for every offset at once.
+* {forward}`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_mem_Gamma0`: its specialisation to
+  $`p \mid N` and $`\gamma \in \Gamma_0(N)`, whose conclusion is the modulo-$`N` congruence of the
+  lower-right entry.
 -/
 
 public section
@@ -58,30 +69,32 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ}
 
-/-- **The offset map**, `j ↦ (a + j c)⁻¹ (b + j d) mod p`, where `γ = !![a, b; c, d]`.
+/-- *The offset map*, $`j \mapsto (a + j c)^{-1} (b + j d) \bmod p`, where
+{forward_lean}`γ = !![a, b; c, d]`.
 
-`a + j c` and `b + j d` are the top-left and top-right entries of `!![1, j; 0, p] · γ`
-before dividing by `p`, so this is the unique solution in `[0, p)` of
-`(a + j c) j' ≡ b + j d (mod p)` — whenever `a + j c` is invertible modulo `p`. Outside that case
-the value is `ZMod`'s junk inverse and solves nothing, so every lemma that reads the value *as a
-solution of that congruence* carries the invertibility hypothesis. Lemmas that merely evaluate the
-map, such as `upperTriShift_natCast`, hold for every `γ` and `j`. -/
+$`a + j c` and $`b + j d` are the top-left and top-right entries of
+$`\begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix} \cdot \gamma` before dividing by {lean}`p`, so this
+is the unique solution in $`[0, p)` of $`(a + j(c))(j') \equiv b + j(d, \operatorname{mod}(p))` —
+whenever $`a + j c` is invertible modulo {lean}`p`. Outside that case the value is {name}`ZMod`'s
+junk inverse and solves nothing, so every lemma that reads the value *as a solution of that
+congruence* carries the invertibility hypothesis. Lemmas that merely evaluate the map, such as
+{forward}`upperTriShift_natCast`, hold for every {lean}`γ` and {lean}`j`. -/
 def upperTriShift (p : ℕ) [NeZero p] (γ : SL(2, ℤ)) (j : Fin p) : Fin p :=
   (ZMod.finEquiv p).symm (((γ 0 0 + (j : ℕ) * γ 1 0 : ℤ) : ZMod p)⁻¹
     * ((γ 0 1 + (j : ℕ) * γ 1 1 : ℤ) : ZMod p))
 
-/-- The value of `upperTriShift` in `ZMod p`. Deliberately not a `simp` lemma: the junk inverse on
-the right is not a normal form, and the two facts callers want are `mul_upperTriShift_natCast` and
-`upperTriShift_natCast_of_mem_Gamma0`. -/
+/-- The value of {name}`upperTriShift` in {lean}`ZMod p`. Deliberately not a {tactic}`simp` lemma:
+the junk inverse on the right is not a normal form, and the two facts callers want are
+{forward}`mul_upperTriShift_natCast` and {forward}`upperTriShift_natCast_of_mem_Gamma0`. -/
 lemma upperTriShift_natCast (p : ℕ) [NeZero p] (γ : SL(2, ℤ)) (j : Fin p) :
     ((upperTriShift p γ j : ℕ) : ZMod p)
       = ((γ 0 0 + (j : ℕ) * γ 1 0 : ℤ) : ZMod p)⁻¹ * ((γ 0 1 + (j : ℕ) * γ 1 1 : ℤ) : ZMod p) := by
   simp only [upperTriShift, ZMod.finEquiv_symm_apply_val]
   exact ZMod.natCast_rightInverse _
 
-/-- **The defining congruence.** For `a + j c` invertible modulo `p`, `upperTriShift p γ j` solves
-`(a + j c) j' ≡ b + j d (mod p)`. That it is the *only* solution in `[0, p)` is
-`upperTriShift_eq_iff`. -/
+/-- *The defining congruence.* For $`a + j c` invertible modulo {lean}`p`,
+{lean}`upperTriShift p γ j` solves $`(a + j(c))(j') \equiv b + j(d, \operatorname{mod}(p))`. That it
+is the _only_ solution in $`[0, p)` is {forward}`upperTriShift_eq_iff`. -/
 @[simp] lemma mul_upperTriShift_natCast [NeZero p] {γ : SL(2, ℤ)} {j : Fin p}
     (hA : IsUnit (((γ 0 0 : ℤ) : ZMod p) + ((j : ℕ) : ZMod p) * ((γ 1 0 : ℤ) : ZMod p))) :
     (((γ 0 0 : ℤ) : ZMod p) + ((j : ℕ) : ZMod p) * ((γ 1 0 : ℤ) : ZMod p))
@@ -94,10 +107,11 @@ lemma upperTriShift_natCast (p : ℕ) [NeZero p] (γ : SL(2, ℤ)) (j : Fin p) :
   push_cast at h
   exact h
 
-/-- **The offset map is the *only* solution.** Under invertibility of `a + j c`, an offset `j'`
-in `[0, p)` solves `(a + j c) j' ≡ b + j d (mod p)` exactly when it is `upperTriShift p γ j`.
-This is the elimination half of the characteristic API: `mul_upperTriShift_natCast` says the map
-solves the congruence, and this says nothing else does. -/
+/-- *The offset map is the _only_ solution.* Under invertibility of $`a + j c`, an offset {lean}`j'`
+in $`[0, p)` solves $`(a + j(c))(j') \equiv b + j(d, \operatorname{mod}(p))` exactly when it is
+{lean}`upperTriShift p γ j`. This is the elimination half of the characteristic API:
+{name}`mul_upperTriShift_natCast` says the map solves the congruence, and this says nothing else
+does. -/
 @[simp] lemma upperTriShift_eq_iff [NeZero p] {γ : SL(2, ℤ)} {j j' : Fin p}
     (hA : IsUnit (((γ 0 0 : ℤ) : ZMod p) + ((j : ℕ) : ZMod p) * ((γ 1 0 : ℤ) : ZMod p))) :
     upperTriShift p γ j = j' ↔
@@ -111,9 +125,12 @@ solves the congruence, and this says nothing else does. -/
     simpa [ZMod.val_natCast_of_lt (upperTriShift p γ j).isLt, ZMod.val_natCast_of_lt j'.isLt]
       using congrArg ZMod.val hcancel)
 
-/-- **On `Γ₀(p)` the offset map is `j ↦ d b + j d²`.** The closed form used by the equivariance
-results in `TauCeti/NumberTheory/ModularForms/HeckeSlash/UpperTri/Invariance.lean`, and the reason
-`upperTriShift_bijective` holds: `d` is the inverse of `a`, and `d²` is again a unit. -/
+/-- *On $`\Gamma_0(p)` the offset map is $`j \mapsto d b + j d^2`.* The closed form used by the
+equivariance results in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance`,
+and the reason {forward}`upperTriShift_bijective` holds: $`d` is the inverse of $`a`,
+and $`d^2` is again a unit.
+-/
 @[simp] lemma upperTriShift_natCast_of_mem_Gamma0 [NeZero p] {γ : SL(2, ℤ)} (hγp : γ ∈ Gamma0 p)
     (j : Fin p) : ((upperTriShift p γ j : ℕ) : ZMod p)
       = ((γ 1 1 * γ 0 1 + (j : ℕ) * (γ 1 1 * γ 1 1) : ℤ) : ZMod p) := by
@@ -126,9 +143,9 @@ results in `TauCeti/NumberTheory/ModularForms/HeckeSlash/UpperTri/Invariance.lea
   push_cast
   ring
 
-/-- **The offset map is a bijection.** For `γ ∈ Γ₀(p)` it is the affine permutation
-`x ↦ d² x + d b` of `ZMod p`, read through `ZMod.finEquiv`: `d` is the inverse of `a` modulo `p`,
-so `d²` is a unit and multiplication by it is a permutation. -/
+/-- *The offset map is a bijection.* For $`\gamma \in \Gamma_0(p)` it is the affine permutation
+$`x \mapsto d^2 x + d b` of {lean}`ZMod p`, read through {name}`ZMod.finEquiv`: $`d` is the inverse
+of $`a` modulo {lean}`p`, so $`d^2` is a unit and multiplication by it is a permutation. -/
 lemma upperTriShift_bijective [NeZero p] {γ : SL(2, ℤ)} (hγp : γ ∈ Gamma0 p) :
     Function.Bijective (upperTriShift p γ) := by
   have hud : IsUnit ((γ 1 1 : ℤ) : ZMod p) :=
@@ -176,22 +193,24 @@ private lemma upperTriRep_mul_mapGL_eq {p : ℕ} (j j' : Fin p) (γ γ' : SL(2, 
     [linear_combination -c00; linear_combination -c01 - ((j' : ℕ) : ℚ) * c00;
       linear_combination -c10; linear_combination -((j' : ℕ) : ℚ) * c10 - (p : ℚ) * c11]
 
-/-- **The coset factorisation.** The product `!![1, j; 0, p] · γ` factors as
-`γ' · !![1, j'; 0, p]` with `γ' ∈ Γ₀(N)` and `j'` the shifted offset, and the new lower-right
-entry is `d - c j'`.
+/-- *The coset factorisation.* The product
+$`\begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix} \cdot \gamma` factors as
+$`\gamma' \cdot \begin{pmatrix} 1 & j' \\ 0 & p \end{pmatrix}` with $`\gamma' \in \Gamma_0(N)` and
+$`j'` the shifted offset, and the new lower-right entry is $`d - c j'`.
 
-The two hypotheses are exactly what the factorisation consumes, and neither mentions how `p` and
-`N` are related. `a + j c` invertible modulo `p` — for the single offset `j` at hand, not
-uniformly — is what makes the offset `j'` exist; `N ∣ p c` is what puts the lower-left entry
-`p c` of `γ'` back in `Γ₀(N)`. Neither `p ∣ N` nor any membership at a level built from `N` is
-assumed, so `p ∤ N` is not excluded. The `Γ₀(p)` specialisation `exists_mem_Gamma0_upperTriRep_mul`,
-where invertibility holds for every offset at once and the map is a bijection, is the form callers
-usually want.
+The two hypotheses are exactly what the factorisation consumes, and neither mentions how {lean}`p`
+and {lean}`N` are related. $`a + j c` invertible modulo {lean}`p` — for the single offset {lean}`j`
+at hand, not uniformly — is what makes the offset $`j'` exist; $`N \mid p c` is what puts the
+lower-left entry $`p c` of $`\gamma'` back in $`\Gamma_0(N)`. Neither $`p \mid N` nor any membership
+at a level built from {lean}`N` is assumed, so $`p \nmid N` is not excluded. The $`\Gamma_0(p)`
+specialisation {forward}`exists_mem_Gamma0_upperTriRep_mul`, where invertibility holds for every
+offset at once and the map is a bijection, is the form callers usually want.
 
-The lower-right entry is given as an equation rather than as a congruence because the modulus
-at which it is useful varies with the caller; the equivariance results in
-`TauCeti/NumberTheory/ModularForms/HeckeSlash/UpperTri/Invariance.lean` read off the congruence
-modulo `N` they need from that equation and `Γ₀(N)`-membership. -/
+The lower-right entry is given as an equation rather than as a congruence because the modulus at
+which it is useful varies with the caller; the equivariance results in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance`
+read off the congruence modulo {lean}`N` they need from that equation and
+$`\Gamma_0(N)`-membership. -/
 theorem exists_mem_Gamma0_upperTriRep_mul_of_isUnit [NeZero p] {γ : SL(2, ℤ)} {j : Fin p}
     (hA : IsUnit (((γ 0 0 + (j : ℕ) * γ 1 0 : ℤ) : ZMod p)))
     (hpc : (((p : ℤ) * γ 1 0 : ℤ) : ZMod N) = 0) : ∃ γ' : SL(2, ℤ), γ' ∈ Gamma0 N ∧
@@ -226,9 +245,10 @@ theorem exists_mem_Gamma0_upperTriRep_mul_of_isUnit [NeZero p] {γ : SL(2, ℤ)}
   · rw [e10]; exact hpc
   · rw [e01]; exact hb'.symm
 
-/-- **The coset factorisation at `γ ∈ Γ₀(p)`.** The specialisation in which every offset is
-admissible at once: on `Γ₀(p)` the entry `a + j c` is `a`, a unit for every `j`, so the general
-statement applies uniformly and the offset map is the closed form `j ↦ d b + j d²`. -/
+/-- *The coset factorisation at $`\gamma \in \Gamma_0(p)`.* The specialisation in which every offset
+is admissible at once: on $`\Gamma_0(p)` the entry $`a + j c` is $`a`, a unit for every {lean}`j`,
+so the general statement applies uniformly and the offset map is the closed form
+$`j \mapsto d b + j d^2`. -/
 theorem exists_mem_Gamma0_upperTriRep_mul [NeZero p] {γ : SL(2, ℤ)} (hγp : γ ∈ Gamma0 p)
     (hpc : (((p : ℤ) * γ 1 0 : ℤ) : ZMod N) = 0) (j : Fin p) : ∃ γ' : SL(2, ℤ), γ' ∈ Gamma0 N ∧
       (γ' 1 1 : ℤ) = γ 1 1 - γ 1 0 * ((upperTriShift p γ j : ℕ) : ℤ) ∧
@@ -236,12 +256,13 @@ theorem exists_mem_Gamma0_upperTriRep_mul [NeZero p] {γ : SL(2, ℤ)} (hγp : �
   exists_mem_Gamma0_upperTriRep_mul_of_isUnit
     (isUnit_intCast_add_natCast_mul_of_mem_Gamma0 hγp j) hpc
 
-/-- **The coset factorisation at `γ ∈ Γ₀(N)`.** The specialisation of
-`exists_mem_Gamma0_upperTriRep_mul` that `p ∣ N` and `γ ∈ Γ₀(N)` afford: both hypotheses of the
-general statement follow, and the lower-right entry `d - c j'` becomes a congruence modulo `N`,
-so `γ'` has the same `Gamma0Map` value as `γ`. That congruence is what lets the equivariance
-results in `TauCeti/NumberTheory/ModularForms/HeckeSlash/UpperTri/Invariance.lean` carry a fixed
-character, and it is the form every `Γ₀(N)` caller wants. -/
+/-- *The coset factorisation at $`\gamma \in \Gamma_0(N)`.* The specialisation of
+{name}`exists_mem_Gamma0_upperTriRep_mul` that $`p \mid N` and $`\gamma \in \Gamma_0(N)` afford:
+both hypotheses of the general statement follow, and the lower-right entry $`d - c j'` becomes a
+congruence modulo {lean}`N`, so $`\gamma'` has the same {name}`Gamma0Map` value as {lean}`γ`. That
+congruence is what lets the equivariance results in
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance`
+carry a fixed character, and it is the form every $`\Gamma_0(N)` caller wants. -/
 theorem exists_mem_Gamma0_upperTriRep_mul_of_mem_Gamma0 [NeZero p] (hpN : p ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) (j : Fin p) :
     ∃ γ' : SL(2, ℤ), γ' ∈ Gamma0 N ∧ ((γ' 1 1 : ℤ) : ZMod N) = ((γ 1 1 : ℤ) : ZMod N) ∧
@@ -254,10 +275,12 @@ theorem exists_mem_Gamma0_upperTriRep_mul_of_mem_Gamma0 [NeZero p] (hpN : p ∣ 
   rw [Gamma0_mem.mp hγ]
   ring
 
-/-- **Conjugating an element of `Γ(N)` through `[1, 0; 0, p]` lands in `Γ₁(N)`**, for `p ∣ N`:
-`[1, 0; 0, p] · δ = ε · [1, 0; 0, p]` with `ε ∈ Γ₁(N)`. This is what lets a `Γ₁(N)`-invariant
-function absorb a change of the extra representative of the descent family
-(`Newforms/Descent/LevelCommute.lean`). -/
+/-- *Conjugating an element of $`\Gamma(N)` through $`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix}`
+lands in $`\Gamma_1(N)`*, for $`p \mid N`:
+$`\begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix} \cdot \delta = \varepsilon \cdot \begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix}`
+with $`\varepsilon \in \Gamma_1(N)`. This is what lets a $`\Gamma_1(N)`-invariant function absorb a
+change of the extra representative of the descent family
+({Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.LevelCommute`). -/
 theorem exists_mem_Gamma1_upperTriRep_mul_of_mem_Gamma [NeZero p] (hpN : p ∣ N) {δ : SL(2, ℤ)}
     (hδ : δ ∈ Gamma N) :
     ∃ ε ∈ Gamma1 N, upperTriRep p ⟨0, NeZero.pos p⟩ * mapGL ℚ δ =

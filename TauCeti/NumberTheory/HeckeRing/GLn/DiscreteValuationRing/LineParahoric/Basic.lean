@@ -21,86 +21,105 @@ import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabiliser of a line modulo the maximal ideal
 
-Let `R` be a local ring with maximal ideal `𝔪` and residue field `k`, `K` a nontrivial `R`-algebra,
-`ι` a finite index type with `n` elements and `i ∈ ι`. The **stabiliser of a line modulo `𝔪`**,
-the parahoric subgroup `J ⊆ GL_ι(R) ⊆ GL_ι(K)` (`HeckeRing.GLn.lineParahoric`), is the image of the
-parahoric subgroup `TauCeti.parahoricSubgroup τ 𝔪` of `GL_ι(R)` for the labelling `τ` that is `1`
-at `i` and `0` elsewhere. It consists of the `g ∈ GL_ι(R)` whose `i`th column is congruent to a
-multiple of `eᵢ`, that is whose reduction lies in the stabiliser `TauCeti.lineStabilizer k i` of
-the line `k eᵢ`. As reduction maps `GL_ι(R)` onto `GL_ι(k)`, the index `[GL_ι(R) : J]` is that of
-`TauCeti.lineStabilizer k i`, the number of lines in `kⁿ` when `k` is finite.
+Let $`R` be a local ring with maximal ideal $`\mathfrak{m}` and residue field $`k`, $`K` a
+nontrivial $`R`-algebra, $`\iota` a finite index type with $`n` elements and $`i \in \iota`. The
+*stabiliser of a line modulo $`\mathfrak{m}`*, the parahoric subgroup
+$`J \subseteq \operatorname{GL}_{\iota}(R) \subseteq \operatorname{GL}_{\iota}(K)`
+({forward}`HeckeRing.GLn.lineParahoric`), is the image of the parahoric subgroup
+{name}`TauCeti.parahoricSubgroup` τ 𝔪 of $`\operatorname{GL}_{\iota}(R)` for the labelling $`\tau`
+that is $`1` at $`i` and $`0` elsewhere. It consists of the $`g \in \operatorname{GL}_{\iota}(R)`
+whose $`i`th column is congruent to a multiple of $`e_i`, that is whose reduction lies in the
+stabiliser {name}`TauCeti.lineStabilizer` $`k` $`i` of the line $`k e_i`. As reduction maps
+$`\operatorname{GL}_{\iota}(R)` onto $`\operatorname{GL}_{\iota}(k)`, the index
+$`[\operatorname{GL}_{\iota}(R) : J]` is that of {name}`TauCeti.lineStabilizer` $`k` $`i`, the
+number of lines in $`k^n` when $`k` is finite.
 
-Now let `R` be a discrete valuation ring with uniformizer `ϖ`, `K` a field containing `R` in which
-`ϖ` maps to `π`, and `t = diag(1, …, π, …, 1)` with `π` in position `i`. This file describes the
-double cosets `J t J` and `J t⁻¹ J` and counts the cosets of `J t J` and of its inverse through a
-given coset, which is the product `1_{J t J} ⋆ 1_{J t⁻¹ J}` in the Hecke algebra of `J`.
+Now let $`R` be a discrete valuation ring with uniformizer $`\varpi`, $`K` a field containing $`R`
+in which $`\varpi` maps to $`\pi`, and $`t = \operatorname{diag}(1, \ldots, \pi, \ldots, 1)` with
+$`\pi` in position $`i`. This file describes the double cosets $`J t J` and $`J t^{-1} J` and counts
+the cosets of $`J t J` and of its inverse through a given coset, which is the product
+$`1_{J t J} \star 1_{J t^{-1} J}` in the Hecke algebra of $`J`.
 
-The conjugate `t J t⁻¹` is the preimage of the stabiliser `TauCeti.hyperplaneStabilizer k i` of the
-hyperplane `xᵢ = 0`, and inverse transpose exchanges it with `J`, as it exchanges the two
-stabilisers over `k` (`TauCeti.map_inverseTranspose_lineStabilizer`); hence
-`[J : J ∩ d J d⁻¹] = [J : J ∩ d⁻¹ J d]` for every invertible diagonal matrix `d`, and
-`[J : J ∩ t J t⁻¹] = [J : J ∩ t⁻¹ J t] = |k|^{n-1}`. The left cosets in `J t J` are the `u t J`
-for the matrices `u` that are the identity off the `i`th row, whose `i`th row is a vector `w` of
-residues with `wᵢ = 1`. A coset `t⁻¹ z` lies in `J t⁻¹ J` exactly when `z ∈ GL_ι(R)` and its
-`(i, i)` entry is a unit. So the coefficient of `x` in `1_{J t J} ⋆ 1_{J t⁻¹ J}` counts the `w`
-with `(u x)ᵢᵢ = ∑_b w_b x_{b i}` a unit. When `k` is finite with `q` elements, `J t J` and
-`J t⁻¹ J` are unions of `q^{n-1}` left cosets of `J`, and the count is all `q^{n-1}` of the `w` if
-`x ∈ J`, and `q^{n-1} - q^{n-2}` if `x ∈ GL_ι(R) ∖ J`, since then the residues of the `x_{b i}`,
-`b ≠ i`, do not all vanish (`TauCeti.natCard_apply_eq_dotProduct_ne_zero`).
+The conjugate $`t J t^{-1}` is the preimage of the stabiliser {name}`TauCeti.hyperplaneStabilizer`
+$`k` $`i` of the hyperplane $`x_i = 0`, and inverse transpose exchanges it with $`J`, as it
+exchanges the two stabilisers over $`k` ({name}`TauCeti.map_inverseTranspose_lineStabilizer`); hence
+$`[J : J \cap d J d^{-1}] = [J : J \cap d^{-1} J d]` for every invertible diagonal matrix $`d`, and
+$`[J : J \cap t J t^{-1}] = [J : J \cap t^{-1} J t] = |k|^{n-1}`. The left cosets in $`J t J` are
+the $`u t J` for the matrices $`u` that are the identity off the $`i`th row, whose $`i`th row is a
+vector $`w` of residues with $`w_i = 1`. A coset $`t^{-1} z` lies in $`J t^{-1} J` exactly when
+$`z \in \operatorname{GL}_{\iota}(R)` and its $`(i, i)` entry is a unit. So the coefficient of $`x`
+in $`1_{J t J} \star 1_{J t^{-1} J}` counts the $`w` with $`(u x)_{ii} = \sum_b w_b x_{b i}` a unit.
+When $`k` is finite with $`q` elements, $`J t J` and $`J t^{-1} J` are unions of $`q^{n-1}` left
+cosets of $`J`, and the count is all $`q^{n-1}` of the $`w` if $`x \in J`, and $`q^{n-1} - q^{n-2}`
+if $`x \in \operatorname{GL}_{\iota}(R) \setminus J`, since then the residues of the $`x_{b i}`,
+$`b \ne i`, do not all vanish ({name}`TauCeti.natCard_apply_eq_dotProduct_ne_zero`).
 
-The indices here are natural numbers, `Subgroup.relIndex` and `Nat.card`, which are `0` for an
-infinite quotient or set; so for an infinite residue field the formulas `|k|^{n-1}` and
-`[GL_ι(R) : J] (|k| - 1) = |k|ⁿ - 1` are identities between such zero values (for `n ≥ 2`), not
-counts.
+The indices here are natural numbers, {name}`Subgroup.relIndex` and {name}`Nat.card`, which are $`0`
+for an infinite quotient or set; so for an infinite residue field the formulas $`|k|^{n-1}` and
+$`[\operatorname{GL}_{\iota}(R) : J] (|k| - 1) = |k|^n - 1` are identities between such zero values
+(for $`n \ge 2`), not counts.
 
 ## Main definitions
 
-* `HeckeRing.GLn.lineParahoric R K i`: the stabiliser `J` of the line `k eᵢ` modulo the maximal
-  ideal, as a subgroup of `GL_ι(K)`.
+* {forward}`HeckeRing.GLn.lineParahoric` $`R` $`K` $`i`: the stabiliser $`J` of the line $`k e_i`
+  modulo the maximal ideal, as a subgroup of $`\operatorname{GL}_{\iota}(K)`.
 
 ## Main results
 
-* `HeckeRing.GLn.mem_lineParahoric_iff`, `HeckeRing.GLn.map_mem_lineParahoric_iff`: `J` is the set
-  of `g ∈ GL_ι(R)` with `g_{a i}` in the maximal ideal for `a ≠ i`.
-* `HeckeRing.GLn.map_residue_mem_lineStabilizer_iff`,
-  `HeckeRing.GLn.map_residue_mem_hyperplaneStabilizer_iff`: the reduction of `γ ∈ GL_ι(R)`
-  stabilises the line `k eᵢ`, or the hyperplane `xᵢ = 0`, exactly when the entries `γ_{a i}`, or
-  `γ_{i b}`, off the diagonal lie in the maximal ideal.
-* `HeckeRing.GLn.relIndex_lineParahoric`, `HeckeRing.GLn.relIndex_lineParahoric_mul`: the index of
-  `J` in `GL_ι(R)` is that of `TauCeti.lineStabilizer k i` in `GL_ι(k)`, and
-  `[GL_ι(R) : J] (|k| - 1) = |k|ⁿ - 1`; for `k` finite with `q` elements, `[GL_ι(R) : J]` is the
-  number `(qⁿ - 1) / (q - 1)` of lines in `kⁿ`.
-* `HeckeRing.GLn.conjAct_smul_lineParahoric`, `HeckeRing.GLn.mem_conjAct_lineParahoric_iff`,
-  `HeckeRing.GLn.map_mem_conjAct_lineParahoric_iff`: `t J t⁻¹` is the image of the parahoric
-  subgroup for the reverse labelling, the set of `g ∈ GL_ι(R)` with `g_{i b}` in the maximal ideal
-  for `b ≠ i`.
-* `HeckeRing.GLn.map_inverseTranspose_lineParahoric`: inverse transpose carries `J` to `t J t⁻¹`.
-* `HeckeRing.GLn.relIndex_conjAct_inv_lineParahoric_eq`: for every invertible diagonal matrix
-  `d`, `[J : J ∩ d⁻¹ J d] = [J : J ∩ d J d⁻¹]`.
-* `HeckeRing.GLn.relIndex_conjAct_lineParahoric`,
-  `HeckeRing.GLn.relIndex_conjAct_inv_lineParahoric`: `[J : J ∩ t J t⁻¹] = [J : J ∩ t⁻¹ J t]` is
-  `|k|^{n-1}`; for `k` finite with `q` elements, `J t J` and `J t⁻¹ J` are unions of `q^{n-1}` left
-  cosets of `J`.
-* `HeckeRing.GLn.inv_mul_mem_doubleCoset_inv_lineParahoric_iff`: `t⁻¹ z ∈ J t⁻¹ J` exactly when
-  `z ∈ GL_ι(R)` has a unit `(i, i)` entry.
-* `HeckeRing.GLn.sum_indicator_doubleCoset_inv_lineParahoric`: for `n ≥ 2` and representatives
-  `g` of the finitely many cosets in `J t J`, the residue field is finite, with `q` elements say,
-  and `∑_g 1_{J t⁻¹ J}(g⁻¹ x) = q^{n-2} (1_J(x) + (q - 1) 1_{GL_ι(R)}(x))`.
+* {forward}`HeckeRing.GLn.mem_lineParahoric_iff`,
+  {forward}`HeckeRing.GLn.map_mem_lineParahoric_iff`: $`J` is the set of
+  $`g \in \operatorname{GL}_{\iota}(R)` with $`g_{a i}` in the maximal ideal for $`a \ne i`.
+* {forward}`HeckeRing.GLn.map_residue_mem_lineStabilizer_iff`,
+  {forward}`HeckeRing.GLn.map_residue_mem_hyperplaneStabilizer_iff`: the reduction of
+  $`\gamma \in \operatorname{GL}_{\iota}(R)` stabilises the line $`k e_i`, or the hyperplane
+  $`x_i = 0`, exactly when the entries $`\gamma_{a i}`, or $`\gamma_{i b}`, off the diagonal lie in
+  the maximal ideal.
+* {forward}`HeckeRing.GLn.relIndex_lineParahoric`,
+  {forward}`HeckeRing.GLn.relIndex_lineParahoric_mul`: the index of $`J` in
+  $`\operatorname{GL}_{\iota}(R)` is that of {name}`TauCeti.lineStabilizer` $`k` $`i` in
+  $`\operatorname{GL}_{\iota}(k)`, and $`[\operatorname{GL}_{\iota}(R) : J] (|k| - 1) = |k|^n - 1`;
+  for $`k` finite with $`q` elements, $`[\operatorname{GL}_{\iota}(R) : J]` is the number
+  $`(q^n - 1) / (q - 1)` of lines in $`k^n`.
+* {forward}`HeckeRing.GLn.conjAct_smul_lineParahoric`,
+  {forward}`HeckeRing.GLn.mem_conjAct_lineParahoric_iff`,
+  {forward}`HeckeRing.GLn.map_mem_conjAct_lineParahoric_iff`: $`t J t^{-1}` is the image of the
+  parahoric subgroup for the reverse labelling, the set of $`g \in \operatorname{GL}_{\iota}(R)`
+  with $`g_{i b}` in the maximal ideal for $`b \ne i`.
+* {forward}`HeckeRing.GLn.map_inverseTranspose_lineParahoric`: inverse transpose carries $`J` to
+  $`t J t^{-1}`.
+* {forward}`HeckeRing.GLn.relIndex_conjAct_inv_lineParahoric_eq`: for every invertible diagonal
+  matrix $`d`, $`[J : J \cap d^{-1} J d] = [J : J \cap d J d^{-1}]`.
+* {forward}`HeckeRing.GLn.relIndex_conjAct_lineParahoric`,
+  {forward}`HeckeRing.GLn.relIndex_conjAct_inv_lineParahoric`:
+  $`[J : J \cap t J t^{-1}] = [J : J \cap t^{-1} J t]` is $`|k|^{n-1}`; for $`k` finite with $`q`
+  elements, $`J t J` and $`J t^{-1} J` are unions of $`q^{n-1}` left cosets of $`J`.
+* {forward}`HeckeRing.GLn.inv_mul_mem_doubleCoset_inv_lineParahoric_iff`: $`t^{-1} z \in J t^{-1} J`
+  exactly when $`z \in \operatorname{GL}_{\iota}(R)` has a unit $`(i, i)` entry.
+* {forward}`HeckeRing.GLn.sum_indicator_doubleCoset_inv_lineParahoric`: for $`n \ge 2` and
+  representatives $`g` of the finitely many cosets in $`J t J`, the residue field is finite, with
+  $`q` elements say, and
+  $`\sum_g 1_{J t^{-1} J}(g^{-1} x) = q^{n-2} (1_J(x) + (q - 1) 1_{\operatorname{GL}_{\iota}(R)}(x))`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), ch. 3, for double cosets and their decomposition into cosets.
 
-The method, counting the cosets of `J t J` and of its inverse through a given coset with the
-counts of linear forms over the residue field, follows grh-lean
-(<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic PBC),
-`Lib/Adelic/TraceFormula/LineStabiliser.lean` and `Lib/Adelic/TraceFormula/LineCount.lean`
-(`New.lineStabilizer`, `New.lineRaise_lineLower`, `New.card_forms_missing_line`).
+The method, counting the cosets of $`J t J` and of its inverse through a given coset with the counts
+of linear forms over the residue field, follows grh-lean
+({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic PBC),
+[Lib/Adelic/TraceFormula/LineStabiliser.lean](https://github.com/lsernau/grh-lean/blob/main/Lib/Adelic/TraceFormula/LineStabiliser.lean)
+and
+[Lib/Adelic/TraceFormula/LineCount.lean](https://github.com/lsernau/grh-lean/blob/main/Lib/Adelic/TraceFormula/LineCount.lean)
+(the source's line stabiliser, the source's lemma composing line raising with line lowering, the
+source's count of linear forms missing a line).
 -/
 
 public section
@@ -118,8 +137,9 @@ section Field
 
 variable {k : Type*} [Field k] {i : ι}
 
-/-- For `w` with `wᵢ = 1`, the matrix `1 - eᵢ (eᵢ - w)ᵀ` (`TauCeti.oneSubVecMulVecGL`), which
-agrees with the identity off the `i`th row and whose `i`th row is `w`. Its determinant is `1`. -/
+/-- For {lean}`w` with $`w_i = 1`, the matrix $`1 - e_i (e_i - w)^T`
+({name}`TauCeti.oneSubVecMulVecGL`), which agrees with the identity off the {lean}`i`th row and
+whose {lean}`i`th row is {lean}`w`. Its determinant is $`1`. -/
 private noncomputable def rowUnipotent (w : {w : ι → k // w i = 1}) : GL ι k :=
   oneSubVecMulVecGL (-1) (Pi.single i 1) (Pi.single i 1 - (w : ι → k)) (by simp [w.property])
 
@@ -135,19 +155,19 @@ private theorem rowUnipotent_apply (w : {w : ι → k // w i = 1}) (a b : ι) :
     · simp [one_apply_ne (Ne.symm hb), Pi.single_eq_of_ne hb]
   · simp [Pi.single_eq_of_ne ha]
 
-/-- The `i`th row of `rowUnipotent w` is `w`. -/
+/-- The {lean}`i`th row of {lean}`rowUnipotent w` is {lean}`w`. -/
 private theorem single_vecMul_rowUnipotent (w : {w : ι → k // w i = 1}) :
     Pi.single i 1 ᵥ* (rowUnipotent w : Matrix ι ι k) = w := by
   ext b
   rw [single_one_vecMul, row_apply, rowUnipotent_apply, ite_eq_left rfl]
 
-/-- `rowUnipotent w` fixes `eᵢ`. -/
+/-- {lean}`rowUnipotent w` fixes $`e_i`. -/
 private theorem rowUnipotent_mem_lineStabilizer (w : {w : ι → k // w i = 1}) :
     rowUnipotent w ∈ lineStabilizer k i :=
   mem_lineStabilizer_iff.mpr fun a ha ↦ by rw [rowUnipotent_apply, ite_eq_right ha, one_apply_ne ha]
 
-/-- **Distinct `w` give distinct cosets.** If `rowUnipotent w * (rowUnipotent w')⁻¹` stabilises the
-hyperplane `xᵢ = 0`, then `w = w'`. -/
+/-- *Distinct {lean}`w` give distinct cosets.* If {lean}`rowUnipotent w * (rowUnipotent w')⁻¹`
+stabilises the hyperplane $`x_i = 0`, then $`w = w'`. -/
 private theorem eq_of_rowUnipotent_mul_inv_mem {w w' : {w : ι → k // w i = 1}}
     (h : rowUnipotent w * (rowUnipotent w')⁻¹ ∈ hyperplaneStabilizer k i) : w = w' := by
   set M := rowUnipotent w * (rowUnipotent w')⁻¹
@@ -162,8 +182,8 @@ private theorem eq_of_rowUnipotent_mul_inv_mem {w w' : {w : ι → k // w i = 1}
   rw [hii, one_smul] at hrow
   exact Subtype.ext hrow
 
-/-- **Every coset is reached.** For `p` stabilising the line `k eᵢ`, some `rowUnipotent w * p`
-stabilises the hyperplane `xᵢ = 0`. -/
+/-- *Every coset is reached.* For {lean}`p` stabilising the line $`k e_i`, some {name}`rowUnipotent`
+$`w` times {lean}`p` stabilises the hyperplane $`x_i = 0`. -/
 private theorem exists_rowUnipotent_mul_mem {p : GL ι k} (hp : p ∈ lineStabilizer k i) :
     ∃ w : {w : ι → k // w i = 1}, rowUnipotent w * p ∈ hyperplaneStabilizer k i := by
   -- `w` is the `i`th row `φ` of `p⁻¹`, normalised to have `i`th entry `1`
@@ -182,7 +202,8 @@ private theorem exists_rowUnipotent_mul_mem {p : GL ι k} (hp : p ∈ lineStabil
   have := congrFun h b
   rwa [single_one_vecMul, row_apply, Pi.smul_apply, Pi.single_eq_of_ne hb, smul_zero] at this
 
-/-- The `(i, i)` entry of `rowUnipotent w * M` is `w ⬝ Mᵢ`, with `Mᵢ` the `i`th column. -/
+/-- The $`(i, i)` entry of {lean}`rowUnipotent w * M` is $`w \cdot M_i`, with $`M_i` the {lean}`i`th
+column. -/
 private theorem rowUnipotent_mul_apply_self (w : {w : ι → k // w i = 1}) (M : Matrix ι ι k) :
     ((rowUnipotent w : Matrix ι ι k) * M) i i = (w : ι → k) ⬝ᵥ fun a ↦ M a i := by
   simp [Matrix.mul_apply, dotProduct, rowUnipotent_apply]
@@ -195,19 +216,21 @@ section Defs
 
 variable (R K : Type*) [CommRing R] [IsLocalRing R] [CommRing K] [Algebra R K] (i : ι)
 
-/-- **The stabiliser `J` of the line `k eᵢ` modulo the maximal ideal**, as a subgroup of
-`GL_ι(K)`: the image of the parahoric subgroup `TauCeti.parahoricSubgroup τ 𝔪` of `GL_ι(R)` for
-the labelling `τ` that is `1` at `i` and `0` elsewhere. It consists of the `g ∈ GL_ι(R)` whose
-`i`th column is congruent to a multiple of `eᵢ` (`HeckeRing.GLn.mem_lineParahoric_iff`), that is
-whose reduction to the residue field `k` lies in the stabiliser `TauCeti.lineStabilizer k i` of the
-line through `eᵢ` (`HeckeRing.GLn.map_residue_mem_lineStabilizer_iff`). It is the parahoric
-subgroup of the lattice chain `Rⁿ ⊃ R eᵢ + 𝔪 Rⁿ`. -/
+/-- *The stabiliser $`J` of the line $`k e_i` modulo the maximal ideal*, as a subgroup of
+$`\operatorname{GL}_{\iota}(K)`: the image of the parahoric subgroup
+{name}`TauCeti.parahoricSubgroup` τ 𝔪 of $`\operatorname{GL}_{\iota}(R)` for the labelling $`\tau`
+that is $`1` at {lean}`i` and $`0` elsewhere. It consists of the
+$`g \in \operatorname{GL}_{\iota}(R)` whose {lean}`i`th column is congruent to a multiple of $`e_i`
+({forward}`HeckeRing.GLn.mem_lineParahoric_iff`), that is whose reduction to the residue field $`k`
+lies in the stabiliser {name}`TauCeti.lineStabilizer` $`k` $`i` of the line through $`e_i`
+({forward}`HeckeRing.GLn.map_residue_mem_lineStabilizer_iff`). It is the parahoric subgroup of the
+lattice chain $`R^n \supset R e_i + \mathfrak{m} R^n`. -/
 noncomputable def lineParahoric : Subgroup (GL ι K) :=
   (parahoricSubgroup (fun a ↦ if a = i then 1 else 0 : ι → ℕ) (maximalIdeal R)).map
     (GeneralLinearGroup.map (algebraMap R K))
 
-/-- The defining equation of `lineParahoric`, for modules that import it: the definition is not
-exposed. -/
+/-- The defining equation of {name}`lineParahoric`, for modules that import it: the definition is
+not exposed. -/
 theorem lineParahoric_def :
     lineParahoric R K i =
       (parahoricSubgroup (fun a ↦ if a = i then 1 else 0 : ι → ℕ) (maximalIdeal R)).map
@@ -216,8 +239,8 @@ theorem lineParahoric_def :
 
 variable {R K i}
 
-/-- Membership in the parahoric subgroup of the labelling that is `1` at `i` and `0` elsewhere:
-the entries `γ_{a i}`, `a ≠ i`, lie in the maximal ideal. -/
+/-- Membership in the parahoric subgroup of the labelling that is $`1` at {lean}`i` and $`0`
+elsewhere: the entries $`\gamma_{a i}`, $`a \ne i`, lie in the maximal ideal. -/
 private theorem mem_parahoricSubgroup_column {γ : GL ι R} :
     γ ∈ parahoricSubgroup (fun a ↦ if a = i then 1 else 0 : ι → ℕ) (maximalIdeal R) ↔
       ∀ a, a ≠ i → (γ : Matrix ι ι R) a i ∈ maximalIdeal R := by
@@ -228,8 +251,8 @@ private theorem mem_parahoricSubgroup_column {γ : GL ι R} :
     exact h a fun ha ↦ by simp [ha] at hab
   · simp [hb] at hab
 
-/-- Membership in the parahoric subgroup of the labelling that is `0` at `i` and `1` elsewhere:
-the entries `γ_{i b}`, `b ≠ i`, lie in the maximal ideal. -/
+/-- Membership in the parahoric subgroup of the labelling that is $`0` at {lean}`i` and $`1`
+elsewhere: the entries $`\gamma_{i b}`, $`b \ne i`, lie in the maximal ideal. -/
 private theorem mem_parahoricSubgroup_row {γ : GL ι R} :
     γ ∈ parahoricSubgroup (fun a ↦ if a = i then 0 else 1 : ι → ℕ) (maximalIdeal R) ↔
       ∀ b, b ≠ i → (γ : Matrix ι ι R) i b ∈ maximalIdeal R := by
@@ -241,30 +264,31 @@ private theorem mem_parahoricSubgroup_row {γ : GL ι R} :
   · simp only [ha, ↓reduceIte] at hab
     split_ifs at hab <;> omega
 
-/-- **Membership in `J`**: `g ∈ J` exactly when `g` is the image of some
-`γ ∈ GL_ι(R)` whose entries `γ_{a i}` with `a ≠ i` lie in the maximal ideal. -/
+/-- *Membership in $`J`*: $`g \in J` exactly when {lean}`g` is the image of some
+$`\gamma \in \operatorname{GL}_{\iota}(R)` whose entries $`\gamma_{a i}` with $`a \ne i` lie in the
+maximal ideal. -/
 theorem mem_lineParahoric_iff {g : GL ι K} :
     g ∈ lineParahoric R K i ↔ ∃ γ : GL ι R, GeneralLinearGroup.map (algebraMap R K) γ = g ∧
       ∀ a, a ≠ i → (γ : Matrix ι ι R) a i ∈ maximalIdeal R := by
   simp only [lineParahoric, Subgroup.mem_map, mem_parahoricSubgroup_column]
   exact ⟨fun ⟨γ, hγ, h⟩ ↦ ⟨γ, h, hγ⟩, fun ⟨γ, h, hγ⟩ ↦ ⟨γ, hγ, h⟩⟩
 
-/-- **Reduction stabilises the line `k eᵢ`** exactly when the entries `γ_{a i}`, `a ≠ i`, lie in
-the maximal ideal. -/
+/-- *Reduction stabilises the line $`k e_i`* exactly when the entries $`\gamma_{a i}`, $`a \ne i`,
+lie in the maximal ideal. -/
 theorem map_residue_mem_lineStabilizer_iff (γ : GL ι R) :
     GeneralLinearGroup.map (residue R) γ ∈ lineStabilizer (ResidueField R) i ↔
       ∀ a, a ≠ i → (γ : Matrix ι ι R) a i ∈ maximalIdeal R := by
   simp only [mem_lineStabilizer_iff, GeneralLinearGroup.map_apply, residue_eq_zero_iff]
 
-/-- **Reduction stabilises the hyperplane `xᵢ = 0`** exactly when the entries `γ_{i b}`, `b ≠ i`,
-lie in the maximal ideal. -/
+/-- *Reduction stabilises the hyperplane $`x_i = 0`* exactly when the entries $`\gamma_{i b}`,
+$`b \ne i`, lie in the maximal ideal. -/
 theorem map_residue_mem_hyperplaneStabilizer_iff (γ : GL ι R) :
     GeneralLinearGroup.map (residue R) γ ∈ hyperplaneStabilizer (ResidueField R) i ↔
       ∀ b, b ≠ i → (γ : Matrix ι ι R) i b ∈ maximalIdeal R := by
   simp only [mem_hyperplaneStabilizer_iff, GeneralLinearGroup.map_apply, residue_eq_zero_iff]
 
-/-- The parahoric subgroup underlying `J` is the preimage of `TauCeti.lineStabilizer k i` under
-reduction. -/
+/-- The parahoric subgroup underlying $`J` is the preimage of {name}`TauCeti.lineStabilizer` $`k`
+$`i` under reduction. -/
 private theorem parahoricSubgroup_eq_comap :
     parahoricSubgroup (fun a ↦ if a = i then 1 else 0 : ι → ℕ) (maximalIdeal R) =
       (lineStabilizer (ResidueField R) i).comap (GeneralLinearGroup.map (residue R)) := by
@@ -273,8 +297,9 @@ private theorem parahoricSubgroup_eq_comap :
 
 variable [Nontrivial K]
 
-/-- As `K` is nontrivial, the kernel of `R → K` is a proper ideal, so it lies in the maximal ideal;
-hence the kernel of `GL_ι(R) → GL_ι(K)` lies in the parahoric subgroup underlying `J`. -/
+/-- As {lean}`K` is nontrivial, the kernel of $`R \to K` is a proper ideal, so it lies in the
+maximal ideal; hence the kernel of $`\operatorname{GL}_{\iota}(R) \to \operatorname{GL}_{\iota}(K)`
+lies in the parahoric subgroup underlying $`J`. -/
 private theorem ker_map_le_parahoricSubgroup :
     (GeneralLinearGroup.map (n := ι) (algebraMap R K)).ker ≤
       parahoricSubgroup (fun a ↦ if a = i then 1 else 0 : ι → ℕ) (maximalIdeal R) := by
@@ -284,9 +309,10 @@ private theorem ker_map_le_parahoricSubgroup :
   simp only [GeneralLinearGroup.map_apply, Units.val_one, one_apply_ne ha] at h
   exact le_maximalIdeal (RingHom.ker_ne_top _) (RingHom.mem_ker.mpr h)
 
-/-- **Membership of an integral matrix in `J`**: the image of `γ ∈ GL_ι(R)` lies in `J` exactly
-when the entries `γ_{a i}` with `a ≠ i` lie in the maximal ideal. The map `R → K` need not be
-injective: its kernel lies in the maximal ideal. -/
+/-- *Membership of an integral matrix in $`J`*: the image of
+$`\gamma \in \operatorname{GL}_{\iota}(R)` lies in $`J` exactly when the entries $`\gamma_{a i}`
+with $`a \ne i` lie in the maximal ideal. The map $`R \to K` need not be injective: its kernel lies
+in the maximal ideal. -/
 @[simp]
 theorem map_mem_lineParahoric_iff (γ : GL ι R) :
     GeneralLinearGroup.map (algebraMap R K) γ ∈ lineParahoric R K i ↔
@@ -294,7 +320,8 @@ theorem map_mem_lineParahoric_iff (γ : GL ι R) :
   rw [← Subgroup.mem_comap, lineParahoric, Subgroup.comap_map_eq,
     sup_eq_left.mpr ker_map_le_parahoricSubgroup, mem_parahoricSubgroup_column]
 
-/-- The index of `J` in `GL_ι(R)` is the index of the stabiliser of the line `k eᵢ` in `GL_ι(k)`.
+/-- The index of $`J` in $`\operatorname{GL}_{\iota}(R)` is the index of the stabiliser of the line
+$`k e_i` in $`\operatorname{GL}_{\iota}(k)`.
 -/
 theorem relIndex_lineParahoric :
     (lineParahoric R K i).relIndex (integralGL R K ι) =
@@ -304,9 +331,10 @@ theorem relIndex_lineParahoric :
     parahoricSubgroup_eq_comap, Subgroup.index_comap_of_surjective _
       (GeneralLinearGroup.map_surjective (residue R) residue_surjective)]
 
-/-- **The index of `J`** in `GL_ι(R)`, stated without division:
-`[GL_ι(R) : J] (|k| - 1) = |k|ⁿ - 1`. For `k` finite with `q` elements, `[GL_ι(R) : J]` is the
-number `(qⁿ - 1) / (q - 1)` of lines in `kⁿ`; for `k` infinite both sides are `0`. -/
+/-- *The index of $`J`* in $`\operatorname{GL}_{\iota}(R)`, stated without division:
+$`[\operatorname{GL}_{\iota}(R) : J] (|k| - 1) = |k|^n - 1`. For $`k` finite with $`q` elements,
+$`[\operatorname{GL}_{\iota}(R) : J]` is the number $`(q^n - 1) / (q - 1)` of lines in $`k^n`; for
+$`k` infinite both sides are $`0`. -/
 theorem relIndex_lineParahoric_mul :
     (lineParahoric R K i).relIndex (integralGL R K ι) * (Nat.card (ResidueField R) - 1) =
       Nat.card (ResidueField R) ^ Fintype.card ι - 1 := by
@@ -314,7 +342,7 @@ theorem relIndex_lineParahoric_mul :
 
 omit [Nontrivial K] in
 variable (R K i) in
-/-- For a finite residue field, `J` has finite index in `GL_ι(R)`. -/
+/-- For a finite residue field, $`J` has finite index in $`\operatorname{GL}_{\iota}(R)`. -/
 theorem isFiniteRelIndex_lineParahoric [Finite (ResidueField R)] :
     (lineParahoric R K i).IsFiniteRelIndex (integralGL R K ι) := by
   cases subsingleton_or_nontrivial K
@@ -331,13 +359,14 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : 
   [Algebra R K] {ϖ : R} {π : Kˣ} {i : ι}
 
 omit [Fintype ι] in
-/-- `t = diag(1, …, π, …, 1)` is the diagonal matrix that is `π` at `i` and `1` elsewhere. -/
+/-- $`t = \operatorname{diag}(1, \ldots, \pi, \ldots, 1)` is the diagonal matrix that is {lean}`π`
+at {lean}`i` and $`1` elsewhere. -/
 private theorem mulSingle_eq_ite : (Pi.mulSingle i π : ι → Kˣ) = fun a ↦ if a = i then π else 1 :=
   funext fun a ↦ Pi.mulSingle_apply i π a
 
-/-- Conjugating `γ ∈ GL_ι(R)` by `t⁻¹` divides the entries `γ_{i b}` by `π` and multiplies the
-entries `γ_{a i}` by `π`; if the `γ_{i b}`, `b ≠ i`, lie in the maximal ideal, the result lies in
-`J`. -/
+/-- Conjugating $`\gamma \in \operatorname{GL}_{\iota}(R)` by $`t^{-1}` divides the entries
+$`\gamma_{i b}` by {lean}`π` and multiplies the entries $`\gamma_{a i}` by {lean}`π`; if the
+$`\gamma_{i b}`, $`b \ne i`, lie in the maximal ideal, the result lies in $`J`. -/
 private theorem inv_mul_map_mul_mem_lineParahoric (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) {γ : GL ι R}
     (hrow : ∀ b, b ≠ i → (γ : Matrix ι ι R) i b ∈ maximalIdeal R) :
@@ -361,10 +390,12 @@ private theorem inv_mul_map_mul_mem_lineParahoric (hϖ : Irreducible ϖ)
   rw [hinj h]
   exact Ideal.mul_mem_left _ _ (hϖ.maximalIdeal_eq ▸ Ideal.mem_span_singleton_self ϖ)
 
-/-- Conjugating `γ ∈ GL_ι(R)` by `t` multiplies the entries `γ_{i b}` by `π` and divides the
-entries `γ_{a i}` by `π`; if the `γ_{a i}`, `a ≠ i`, lie in the maximal ideal, the result lies in
-`GL_ι(R)` with its entries `(i, b)`, `b ≠ i`, in the maximal ideal. Up to the scalar `π`, `t⁻¹` is
-the diagonal matrix that is `1` at `i` and `π` elsewhere, and the scalar cancels. -/
+/-- Conjugating $`\gamma \in \operatorname{GL}_{\iota}(R)` by $`t` multiplies the entries
+$`\gamma_{i b}` by {lean}`π` and divides the entries $`\gamma_{a i}` by {lean}`π`; if the
+$`\gamma_{a i}`, $`a \ne i`, lie in the maximal ideal, the result lies in
+$`\operatorname{GL}_{\iota}(R)` with its entries $`(i, b)`, $`b \ne i`, in the maximal ideal. Up to
+the scalar {lean}`π`, $`t^{-1}` is the diagonal matrix that is $`1` at {lean}`i` and {lean}`π`
+elsewhere, and the scalar cancels. -/
 private theorem exists_map_eq_mul_map_mul_inv (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     {γ : GL ι R} (hcol : ∀ a, a ≠ i → (γ : Matrix ι ι R) a i ∈ maximalIdeal R) :
     ∃ γ' : GL ι R, GeneralLinearGroup.map (algebraMap R K) γ' =
@@ -404,10 +435,12 @@ private theorem exists_map_eq_mul_map_mul_inv (hϖ : Irreducible ϖ) (hπ : alge
   rw [hinj h]
   exact Ideal.mul_mem_right _ _ (hϖ.maximalIdeal_eq ▸ Ideal.mem_span_singleton_self ϖ)
 
-/-- **The conjugate `t J t⁻¹`**, for `t = diag(1, …, π, …, 1)` with `π` in position `i`, is the
-image of the parahoric subgroup `TauCeti.parahoricSubgroup τ 𝔪` of `GL_ι(R)` for the labelling `τ`
-that is `0` at `i` and `1` elsewhere: the set of `g ∈ GL_ι(R)` whose entries `g_{i b}`, `b ≠ i`,
-lie in the maximal ideal, the stabiliser of the hyperplane `xᵢ = 0` modulo the maximal ideal. -/
+/-- *The conjugate $`t J t^{-1}`*, for $`t = \operatorname{diag}(1, \ldots, \pi, \ldots, 1)` with
+{lean}`π` in position {lean}`i`, is the image of the parahoric subgroup
+{name}`TauCeti.parahoricSubgroup` τ 𝔪 of $`\operatorname{GL}_{\iota}(R)` for the labelling $`\tau`
+that is $`0` at {lean}`i` and $`1` elsewhere: the set of $`g \in \operatorname{GL}_{\iota}(R)` whose
+entries $`g_{i b}`, $`b \ne i`, lie in the maximal ideal, the stabiliser of the hyperplane
+$`x_i = 0` modulo the maximal ideal. -/
 theorem conjAct_smul_lineParahoric (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) :
     ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle i π)) • lineParahoric R K i =
       (parahoricSubgroup (fun a ↦ if a = i then 0 else 1 : ι → ℕ) (maximalIdeal R)).map
@@ -423,8 +456,9 @@ theorem conjAct_smul_lineParahoric (hϖ : Irreducible ϖ) (hπ : algebraMap R K 
   · rintro ⟨γ, hrow, rfl⟩
     exact inv_mul_map_mul_mem_lineParahoric hϖ hπ hrow
 
-/-- **Membership in `t J t⁻¹`**: `g ∈ t J t⁻¹` exactly when `g` is the image of some
-`γ ∈ GL_ι(R)` whose entries `γ_{i b}` with `b ≠ i` lie in the maximal ideal. -/
+/-- *Membership in $`t J t^{-1}`*: $`g \in t J t^{-1}` exactly when {lean}`g` is the image of some
+$`\gamma \in \operatorname{GL}_{\iota}(R)` whose entries $`\gamma_{i b}` with $`b \ne i` lie in the
+maximal ideal. -/
 theorem mem_conjAct_lineParahoric_iff (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     {g : GL ι K} :
     g ∈ ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle i π)) • lineParahoric R K i ↔
@@ -433,8 +467,9 @@ theorem mem_conjAct_lineParahoric_iff (hϖ : Irreducible ϖ) (hπ : algebraMap R
   simp only [conjAct_smul_lineParahoric hϖ hπ, Subgroup.mem_map, mem_parahoricSubgroup_row]
   exact ⟨fun ⟨γ, hγ, h⟩ ↦ ⟨γ, h, hγ⟩, fun ⟨γ, h, hγ⟩ ↦ ⟨γ, hγ, h⟩⟩
 
-/-- **Membership of an integral matrix in `t J t⁻¹`**: the image of `γ ∈ GL_ι(R)` lies in
-`t J t⁻¹` exactly when the entries `γ_{i b}` with `b ≠ i` lie in the maximal ideal. -/
+/-- *Membership of an integral matrix in $`t J t^{-1}`*: the image of
+$`\gamma \in \operatorname{GL}_{\iota}(R)` lies in $`t J t^{-1}` exactly when the entries
+$`\gamma_{i b}` with $`b \ne i` lie in the maximal ideal. -/
 theorem map_mem_conjAct_lineParahoric_iff (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (γ : GL ι R) :
     GeneralLinearGroup.map (algebraMap R K) γ ∈
@@ -443,8 +478,8 @@ theorem map_mem_conjAct_lineParahoric_iff (hϖ : Irreducible ϖ) (hπ : algebraM
   rw [conjAct_smul_lineParahoric hϖ hπ, Subgroup.mem_map_iff_mem (GeneralLinearGroup.map_injective
     (IsDiscreteValuationRing.injective_algebraMap_of_irreducible hϖ hπ)), mem_parahoricSubgroup_row]
 
-/-- Inverse transpose carries the stabiliser of the line `k eᵢ` modulo the maximal ideal onto its
-conjugate `t J t⁻¹`, the stabiliser of the hyperplane `xᵢ = 0`. -/
+/-- Inverse transpose carries the stabiliser of the line $`k e_i` modulo the maximal ideal onto its
+conjugate $`t J t^{-1}`, the stabiliser of the hyperplane $`x_i = 0`. -/
 theorem map_inverseTranspose_lineParahoric (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) :
     (lineParahoric R K i).map
         (GeneralLinearGroup.inverseTranspose : GL ι K ≃* GL ι K).toMonoidHom =
@@ -476,12 +511,13 @@ theorem map_inverseTranspose_lineParahoric (hϖ : Irreducible ϖ) (hπ : algebra
     rw [← hPQ, Subgroup.mem_map_equiv, GeneralLinearGroup.inverseTranspose_symm] at hQ
     rwa [hred]
 
-/-- **`J d J` and `J d⁻¹ J` have the same degree** for every invertible diagonal matrix `d`:
-`[J : J ∩ d⁻¹ J d] = [J : J ∩ d J d⁻¹]`. Inverse transpose sends `d` to `d⁻¹` and `J` to `t J t⁻¹`
-(`HeckeRing.GLn.map_inverseTranspose_lineParahoric`), so it carries `[J : J ∩ d J d⁻¹]` to
-`[t J t⁻¹ : t J t⁻¹ ∩ d⁻¹ t J t⁻¹ d]`, which is `[J : J ∩ d⁻¹ J d]` after conjugating by `t⁻¹`, as
-`t` commutes with `d`. The uniformizer enters only through `t`; for `d = t` this is the equality of
-the degrees of `J t J` and `J t⁻¹ J`. -/
+/-- *$`J d J` and $`J d^{-1} J` have the same degree* for every invertible diagonal matrix
+{lean}`d`: $`[J : J \cap d^{-1} J d] = [J : J \cap d J d^{-1}]`. Inverse transpose sends {lean}`d`
+to $`d^{-1}` and $`J` to $`t J t^{-1}` ({name}`HeckeRing.GLn.map_inverseTranspose_lineParahoric`),
+so it carries $`[J : J \cap d J d^{-1}]` to $`[t J t^{-1} : t J t^{-1} \cap d^{-1} t J t^{-1} d]`,
+which is $`[J : J \cap d^{-1} J d]` after conjugating by $`t^{-1}`, as $`t` commutes with {lean}`d`.
+The uniformizer enters only through $`t`; for $`d = t` this is the equality of the degrees of
+$`J t J` and $`J t^{-1} J`. -/
 theorem relIndex_conjAct_inv_lineParahoric_eq (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (d : ι → Kˣ) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal d)⁻¹ •
@@ -514,7 +550,7 @@ theorem relIndex_conjAct_inv_lineParahoric_eq (hϖ : Irreducible ϖ)
     Subgroup.relIndex_pointwise_smul]
 
 variable (R) in
-/-- A lift to `GL_ι(R)` of an element of `GL_ι(k)`. -/
+/-- A lift to $`\operatorname{GL}_{\iota}(R)` of an element of $`\operatorname{GL}_{\iota}(k)`. -/
 private noncomputable def liftGL : GL ι (ResidueField R) → GL ι R :=
   surjInv (GeneralLinearGroup.map_surjective (residue R) residue_surjective)
 
@@ -523,8 +559,8 @@ private theorem map_residue_liftGL (p : GL ι (ResidueField R)) :
   surjInv_eq _ p
 
 variable (R) in
-/-- The representatives `u t` of the left cosets of `J` in `J t J`, for `u` lifting the inverse
-of `rowUnipotent w`. -/
+/-- The representatives $`u t` of the left cosets of $`J` in $`J t J`, for $`u` lifting the inverse
+of {lean}`rowUnipotent w`. -/
 private noncomputable def cosetRep (π : Kˣ) (i : ι)
     (w : {w : ι → ResidueField R // w i = 1}) : GL ι K :=
   GeneralLinearGroup.map (algebraMap R K) (liftGL R (rowUnipotent w)⁻¹) *
@@ -537,8 +573,8 @@ private theorem map_liftGL_inv_rowUnipotent_mem (w : {w : ι → ResidueField R 
     rw [map_residue_liftGL]
     exact inv_mem (rowUnipotent_mem_lineStabilizer w))⟩
 
-/-- **The coset decomposition of `J t J`**: the `cosetRep w` are representatives of the distinct
-left cosets of `J` in `J t J`. -/
+/-- *The coset decomposition of $`J t J`*: the {name}`cosetRep` $`w` are representatives of the
+distinct left cosets of $`J` in $`J t J`. -/
 private theorem isCosetSystem_cosetRep (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) :
     Subgroup.IsCosetSystem (lineParahoric R K i) (lineParahoric R K i)
       (GeneralLinearGroup.diagonal (Pi.mulSingle i π)) (cosetRep R π i) := by
@@ -582,25 +618,26 @@ private theorem isCosetSystem_cosetRep (hϖ : Irreducible ϖ) (hπ : algebraMap 
     have := (map_residue_mem_hyperplaneStabilizer_iff _).mpr hconj
     rwa [map_mul, map_inv, map_residue_liftGL, map_residue_liftGL, inv_inv] at this
 
-/-- **`[J : J ∩ t J t⁻¹] = |k|^{n-1}`**, where `k` is the residue field and `n = |ι|`. For `k`
-finite with `q` elements, `J t J` is the union of `q^{n-1}` left cosets of `J`, one for each
-vector `w` of residues with `wᵢ = 1`; for `k` infinite and `n ≥ 2` both sides are `0`. -/
+/-- *$`[J : J \cap t J t^{-1}] = |k|^{n-1}`*, where $`k` is the residue field and $`n = |\iota|`.
+For $`k` finite with $`q` elements, $`J t J` is the union of $`q^{n-1}` left cosets of $`J`, one for
+each vector $`w` of residues with $`w_i = 1`; for $`k` infinite and $`n \ge 2` both sides are $`0`.
+-/
 theorem relIndex_conjAct_lineParahoric (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle i π)) •
         lineParahoric R K i).relIndex (lineParahoric R K i) =
       Nat.card (ResidueField R) ^ (Fintype.card ι - 1) := by
   rw [← (isCosetSystem_cosetRep hϖ hπ).natCard_eq_relIndex, natCard_apply_eq]
 
-/-- **`[J : J ∩ t⁻¹ J t] = |k|^{n-1}`**: for `k` finite with `q` elements, `J t⁻¹ J` is the union
-of `q^{n-1}` left cosets of `J`. -/
+/-- *$`[J : J \cap t^{-1} J t] = |k|^{n-1}`*: for $`k` finite with $`q` elements, $`J t^{-1} J` is
+the union of $`q^{n-1}` left cosets of $`J`. -/
 theorem relIndex_conjAct_inv_lineParahoric (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle i π))⁻¹ •
         lineParahoric R K i).relIndex (lineParahoric R K i) =
       Nat.card (ResidueField R) ^ (Fintype.card ι - 1) := by
   rw [relIndex_conjAct_inv_lineParahoric_eq hϖ hπ, relIndex_conjAct_lineParahoric hϖ hπ]
 
-/-- **The double coset `J t⁻¹ J`**: `t⁻¹ z ∈ J t⁻¹ J` exactly when `z ∈ GL_ι(R)` and its `(i, i)`
-entry is a unit. -/
+/-- *The double coset $`J t^{-1} J`*: $`t^{-1} z \in J t^{-1} J` exactly when
+$`z \in \operatorname{GL}_{\iota}(R)` and its $`(i, i)` entry is a unit. -/
 theorem inv_mul_mem_doubleCoset_inv_lineParahoric_iff (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) {z : GL ι K} :
     (GeneralLinearGroup.diagonal (Pi.mulSingle i π))⁻¹ * z ∈
@@ -642,8 +679,9 @@ theorem inv_mul_mem_doubleCoset_inv_lineParahoric_iff (hϖ : Irreducible ϖ)
     rw [map_mul, map_inv]
     group
 
-/-- **The coset criterion.** For `x ∈ GL_ι(R)` with `i`th column `v` of residues,
-`(u t)⁻¹ x ∈ J t⁻¹ J` for the representative `u t = cosetRep w` exactly when `w ⬝ v ≠ 0`. -/
+/-- *The coset criterion.* For $`x \in \operatorname{GL}_{\iota}(R)` with {lean}`i`th column $`v` of
+residues, $`(u t)^{-1} x \in J t^{-1} J` for the representative $`u(t) = \operatorname{cosetRep}(w)`
+exactly when $`w \cdot v \ne 0`. -/
 private theorem cosetRep_inv_mul_mem_iff (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (ξ₀ : GL ι R) (w : {w : ι → ResidueField R // w i = 1}) :
     (cosetRep R π i w)⁻¹ * GeneralLinearGroup.map (algebraMap R K) ξ₀ ∈
@@ -671,10 +709,11 @@ private theorem cosetRep_inv_mul_mem_iff (hϖ : Irreducible ϖ) (hπ : algebraMa
     simpa [GeneralLinearGroup.map_apply] using h
 
 open Classical in
-/-- **The count of cosets.** For a residue field with `q` elements, the number of representatives
-`u t` of the cosets in `J t J` with `(u t)⁻¹ x ∈ J t⁻¹ J` is `q^{n-1}` for `x ∈ J`,
-`q^{n-1} - q^{n-2}` for `x ∈ GL_ι(R) ∖ J` and `0` for `x ∉ GL_ι(R)`, with the `Nat.card`
-conventions if the residue field is infinite. -/
+/-- *The count of cosets.* For a residue field with $`q` elements, the number of representatives
+$`u t` of the cosets in $`J t J` with $`(u t)^{-1} x \in J t^{-1} J` is $`q^{n-1}` for $`x \in J`,
+$`q^{n-1} - q^{n-2}` for $`x \in \operatorname{GL}_{\iota}(R) \setminus J` and $`0` for
+$`x \notin \operatorname{GL}_{\iota}(R)`, with the {name}`Nat.card` conventions if the residue field
+is infinite. -/
 private theorem natCard_cosetRep_inv_mul_mem (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (x : GL ι K) :
     Nat.card {w // (cosetRep R π i w)⁻¹ * x ∈ DoubleCoset.doubleCoset
@@ -714,11 +753,12 @@ private theorem natCard_cosetRep_inv_mul_mem (hϖ : Irreducible ϖ)
     obtain ⟨ξ, hξ, -⟩ := hw
     exact ⟨liftGL R (rowUnipotent w)⁻¹ * ξ, by rw [map_mul, hξ, mul_inv_cancel_left]⟩
 
-/-- **The coset count in the Hecke algebra of `J`**:
-`1_{J t J} ⋆ 1_{J t⁻¹ J} = q^{n-2} (1_J + (q - 1) 1_{GL_ι(R)})`. For representatives `r c` of the
-finitely many left cosets of `J` in `J t J`, the residue field is finite, with `q` elements say,
-and the number of `c` with `(r c)⁻¹ x ∈ J t⁻¹ J` is `q^{n-1}` for `x ∈ J`, `q^{n-1} - q^{n-2}` for
-`x ∈ GL_ι(R) ∖ J` and `0` otherwise, where `n = |ι| ≥ 2`. -/
+/-- *The coset count in the Hecke algebra of $`J`*:
+$`1_{J t J} \star 1_{J t^{-1} J} = q^{n-2} (1_J + (q - 1) 1_{\operatorname{GL}_{\iota}(R)})`. For
+representatives $`r(c)` of the finitely many left cosets of $`J` in $`J t J`, the residue field is
+finite, with $`q` elements say, and the number of $`c` with $`(r c)^{-1} x \in J t^{-1} J` is
+$`q^{n-1}` for $`x \in J`, $`q^{n-1} - q^{n-2}` for
+$`x \in \operatorname{GL}_{\iota}(R) \setminus J` and $`0` otherwise, where $`n = |\iota| \ge 2`. -/
 theorem sum_indicator_doubleCoset_inv_lineParahoric {A : Type*} [Semiring A]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (hn : 2 ≤ Fintype.card ι) {κ : Type*} [Fintype κ] {r : κ → GL ι K}
@@ -763,14 +803,14 @@ theorem sum_indicator_doubleCoset_inv_lineParahoric {A : Type*} [Semiring A]
       rw [hn', pow_succ, Nat.mul_sub_one]
     · simp [hJ, hK]
 
-/-- `J ∩ t J t⁻¹` has finite index in `J`. -/
+/-- $`J \cap t J t^{-1}` has finite index in $`J`. -/
 theorem isFiniteRelIndex_conjAct_lineParahoric [Finite (ResidueField R)] (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle i π)) •
         lineParahoric R K i).IsFiniteRelIndex (lineParahoric R K i) :=
   ⟨by rw [relIndex_conjAct_lineParahoric hϖ hπ]; exact pow_ne_zero _ Nat.card_pos.ne'⟩
 
-/-- `J ∩ t⁻¹ J t` has finite index in `J`. -/
+/-- $`J \cap t^{-1} J t` has finite index in $`J`. -/
 theorem isFiniteRelIndex_conjAct_inv_lineParahoric [Finite (ResidueField R)]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle i π))⁻¹ •

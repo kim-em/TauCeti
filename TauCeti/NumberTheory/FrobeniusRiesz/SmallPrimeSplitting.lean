@@ -12,16 +12,18 @@ import TauCeti.NumberTheory.Multiquadratic.Quadratic.Character
 import TauCeti.NumberTheory.NumberField.CMField.SubfieldSplitting
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Splitting at the small primes of a cyclic CM host
 
-For an admissible pair `(q, d)`, the congruences split `2`, `q` and the primes up to the
-cutoff in the quadratic field of discriminant `−d`. In a CM host containing that field,
+For an admissible pair $`(q, d)`, the congruences split $`2`, $`q` and the primes up to the
+cutoff in the quadratic field of discriminant $`-d`. In a CM host containing that field,
 every place of the maximal real subfield over such a prime splits. This does not require
-the host to be unramified over `ℚ` at the prime.
+the host to be unramified over $`\mathbb{Q}` at the prime.
 
-The cyclic-host splitting condition is used in L. Alpöge's `UpperTheory.Top.IsChiField`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The cyclic-host splitting condition is used in L. Alpöge's definition UpperTheory.Top.IsChiField in
+the external project ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -30,10 +32,10 @@ open NumberField Module
 
 namespace TauCeti.IsAdmissibleAuxiliaryPair
 
-/-- In a CM extension `E` containing a quadratic field `K` of discriminant `−d`, every prime
-of the maximal real subfield of `E` above `2`, the first auxiliary prime, or a prime at most the
-cutoff splits in `E`. In particular this includes the odd primes dividing a base conductor
-whose odd prime factors are at most the cutoff. -/
+/-- In a CM extension {lean}`E` containing a quadratic field {lean}`K` of discriminant $`-d`, every
+prime of the maximal real subfield of {lean}`E` above $`2`, the first auxiliary prime, or a prime at
+most the cutoff splits in {lean}`E`. In particular this includes the odd primes dividing a base
+conductor whose odd prime factors are at most the cutoff. -/
 theorem ncard_primesOver_eq_two_of_small_prime {B : ℝ} {a q d : ℕ}
     (h : IsAdmissibleAuxiliaryPair B a q d)
     {K E : Type*} [Field K] [NumberField K] [Field E] [NumberField E] [IsCMField E] [Algebra K E]

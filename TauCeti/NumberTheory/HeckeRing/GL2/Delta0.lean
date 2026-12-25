@@ -8,58 +8,66 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.Basic
 -- `Matrix.map_mul_intCast`: the entrywise integer cast is multiplicative on matrices.
 public import Mathlib.LinearAlgebra.Matrix.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The semigroup `Δ₀(N)`
+# The semigroup $`\Delta_0(N)`
 
-The submonoid `Δ₀(N) ⊆ GL₂(ℚ)` of integral matrices with positive determinant that are
-upper-triangular modulo `N` with unit upper-left entry. It is the `Δ` of the Hecke triples of
-both `Γ₀(N)` and `Γ₁(N)`, and nothing about it refers to either group, so it lives here rather
-than inside one of the two triple modules.
+The submonoid $`\Delta_0(N) \subseteq \operatorname{GL}_2(\mathbb{Q})` of integral matrices with
+positive determinant that are upper-triangular modulo $`N` with unit upper-left entry. It is the
+$`\Delta` of the Hecke triples of both $`\Gamma_0(N)` and $`\Gamma_1(N)`, and nothing about it
+refers to either group, so it lives here rather than inside one of the two triple modules.
 
-`Δ₀(N)` is the classical semigroup of Miyake, *Modular Forms*, §4.5: integral, of positive
-determinant, with `c ≡ 0` and `a` coprime to `N`, the coprimality spelled here as
-`IsUnit (a : ZMod N)`. Asking the upper-left entry to be a *unit* rather than `≡ 1` is what
-makes `Γ₀(N) ≤ Δ₀(N)`, so that the Hecke ring of `Γ₁(N)` carries the diamond operators
-alongside the `T_p`. The smaller classical semigroup `Δ₁(N)`, cut out by `a ≡ 1`, is the
-sub-semigroup carrying the `T_p` alone.
+$`\Delta_0(N)` is the classical semigroup of Miyake, _Modular Forms_, §4.5: integral, of positive
+determinant, with $`c \equiv 0` and $`a` coprime to $`N`, the coprimality spelled here as
+{forward_lean}`IsUnit (a : ZMod N)`. Asking the upper-left entry to be a _unit_ rather than
+$`\equiv 1` is what makes $`\Gamma_0(N) \le \Delta_0(N)`, so that the Hecke ring of $`\Gamma_1(N)`
+carries the diamond operators alongside the $`T_p`. The smaller classical semigroup $`\Delta_1(N)`,
+cut out by $`a \equiv 1`, is the sub-semigroup carrying the $`T_p` alone.
 
-Determinants divisible by `N` are deliberately admitted: `diag(1, p)` lies in `Δ₀(N)` even
-when `p ∣ N`, where it gives the bad-prime operator `U_p`. Because of this, the whole
-determinant-`n` part of `Δ₀(N)` is the full diamond orbit of the classical `T_n`, not `T_n`
-itself; an operator defined downstream must be cut out of the `a ≡ 1` part rather than taken
-as that entire fibre.
+Determinants divisible by $`N` are deliberately admitted: $`\operatorname{diag}(1, p)` lies in
+$`\Delta_0(N)` even when $`p \mid N`, where it gives the bad-prime operator $`U_p`. Because of this,
+the whole determinant-$`n` part of $`\Delta_0(N)` is the full diamond orbit of the classical $`T_n`,
+not $`T_n` itself; an operator defined downstream must be cut out of the $`a \equiv 1` part rather
+than taken as that entire fibre.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GL2/Gamma1Pair.lean`](https://github.com/CBirkbeck/AINTLIB),
-Chris Birkbeck), with `CoprimeDet` and `coprimeDet_iff` from the `CoprimeDet` section of
-`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean`, and
-`exists_primitive_content_quotient` from `Gamma0_content_quotient` of
-`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean` (all Chris Birkbeck).
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Gamma1Pair.lean](https://github.com/CBirkbeck/AINTLIB), Chris
+Birkbeck), with {forward (full := HeckeRing.GL2.CoprimeDet)}`CoprimeDet` and
+{forward (full := HeckeRing.GL2.coprimeDet_iff)}`coprimeDet_iff` from the
+{forward (full := HeckeRing.GL2.CoprimeDet)}`CoprimeDet` section of
+LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Props.lean, and
+{forward (full := HeckeRing.GL2.exists_primitive_content_quotient)}`exists_primitive_content_quotient`
+from Gamma0\_content\_quotient of LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean
+(all Chris Birkbeck).
 
 ## Main definitions
 
-* `HeckeRing.GL2.Delta0`: the submonoid `Δ₀(N)`.
+* {forward}`HeckeRing.GL2.Delta0`: the submonoid $`\Delta_0(N)`.
 
 ## Main results
 
-* `HeckeRing.GL2.mem_Delta0_iff`: membership, unfolded.
-* `HeckeRing.GL2.dvd_mul_apply_one_zero`, `HeckeRing.GL2.intCast_mul_apply_zero_zero`: the
-  congruence conditions `N ∣ c` and `a` a unit modulo `N` are preserved by products.
-* `HeckeRing.GL2.CoprimeDet`, `HeckeRing.GL2.coprimeDet_iff`: the elements whose integral
-  representative has determinant coprime to `N`, and the fact that one witness decides it.
-* `HeckeRing.GL2.Delta0_le_posDetInt`: `Δ₀(N)` consists of integral matrices of positive
-  determinant, which is what puts it in the commensurator of `SL₂(ℤ)`.
-* `HeckeRing.GL2.Delta0_le_commensurator_map`: and therefore in the commensurator of the image
-  of **any** finite-index subgroup of `SL₂(ℤ)` — the half of a Hecke triple that does not depend
-  on which congruence subgroup is being used.
-* `HeckeRing.GL2.exists_primitive_content_quotient`: dividing a matrix of the `Δ₀(N)` shape by
-  the gcd of its entries leaves a primitive matrix of the same shape.
+* {forward}`HeckeRing.GL2.mem_Delta0_iff`: membership, unfolded.
+* {forward}`HeckeRing.GL2.dvd_mul_apply_one_zero`,
+  {forward}`HeckeRing.GL2.intCast_mul_apply_zero_zero`: the congruence conditions $`N \mid c` and
+  $`a` a unit modulo $`N` are preserved by products.
+* {forward}`HeckeRing.GL2.CoprimeDet`, {forward}`HeckeRing.GL2.coprimeDet_iff`: the elements whose
+  integral representative has determinant coprime to $`N`, and the fact that one witness decides it.
+* {forward}`HeckeRing.GL2.Delta0_le_posDetInt`: $`\Delta_0(N)` consists of integral matrices of
+  positive determinant, which is what puts it in the commensurator of
+  $`\operatorname{SL}_2(\mathbb{Z})`.
+* {forward}`HeckeRing.GL2.Delta0_le_commensurator_map`: and therefore in the commensurator of the
+  image of *any* finite-index subgroup of $`\operatorname{SL}_2(\mathbb{Z})` — the half of a Hecke
+  triple that does not depend on which congruence subgroup is being used.
+* {forward}`HeckeRing.GL2.exists_primitive_content_quotient`: dividing a matrix of the
+  $`\Delta_0(N)` shape by the gcd of its entries leaves a primitive matrix of the same shape.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Chapter 3.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Chapter 3.
 -/
 
 public section
@@ -70,15 +78,15 @@ open scoped Pointwise MatrixGroups
 
 namespace HeckeRing.GL2
 
-/-- If the lower-left entries of two integral matrices are divisible by `N`, so is the
+/-- If the lower-left entries of two integral matrices are divisible by {lean}`N`, so is the
 lower-left entry of their product. -/
 theorem dvd_mul_apply_one_zero {N : ℕ} {A B : Matrix (Fin 2) (Fin 2) ℤ} (hA : (N : ℤ) ∣ A 1 0)
     (hB : (N : ℤ) ∣ B 1 0) : (N : ℤ) ∣ (A * B) 1 0 := by
   simp only [Matrix.mul_apply, Fin.sum_univ_two]
   exact dvd_add (dvd_mul_of_dvd_left hA _) (dvd_mul_of_dvd_right hB _)
 
-/-- If the lower-left entry of `B` is divisible by `N`, the upper-left entry of `A * B` is
-`A 0 0 * B 0 0` modulo `N`. -/
+/-- If the lower-left entry of {lean}`B` is divisible by {lean}`N`, the upper-left entry of
+$`A \cdot B` is {lean}`A 0 0 * B 0 0` modulo {lean}`N`. -/
 theorem intCast_mul_apply_zero_zero {N : ℕ} {A B : Matrix (Fin 2) (Fin 2) ℤ}
     (hB : (N : ℤ) ∣ B 1 0) :
     ((A * B) 0 0 : ZMod N) = (A 0 0 : ZMod N) * (B 0 0 : ZMod N) := by
@@ -86,9 +94,10 @@ theorem intCast_mul_apply_zero_zero {N : ℕ} {A B : Matrix (Fin 2) (Fin 2) ℤ}
 
 variable (N : ℕ)
 
-/-- `Δ₀(N)`: integral matrices of positive determinant that are upper-triangular modulo `N`
-with unit upper-left entry, i.e. `c ≡ 0 (mod N)` and `a` a unit in `ZMod N`. The unit
-condition (rather than `a ≡ 1`) is what makes `Γ₀(N) ≤ Δ₀(N)`. -/
+/-- $`\Delta_0(N)`: integral matrices of positive determinant that are upper-triangular modulo
+{lean}`N` with unit upper-left entry, i.e. $`c \equiv 0 (\operatorname{mod}(N))` and $`a` a unit in
+{lean}`ZMod N`. The unit condition (rather than $`a \equiv 1`) is what makes
+$`\Gamma_0(N) \le \Delta_0(N)`. -/
 noncomputable def Delta0 : Submonoid (GL (Fin 2) ℚ) where
   carrier := {g | ∃ A : Matrix (Fin 2) (Fin 2) ℤ,
     (↑g : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ) ∧
@@ -104,7 +113,7 @@ noncomputable def Delta0 : Submonoid (GL (Fin 2) ℚ) where
     · rw [intCast_mul_apply_zero_zero hBN]
       exact hAunit.mul hBunit
 
-/-- Membership in `Δ₀(N)`, unfolded. -/
+/-- Membership in $`\Delta_0(N)`, unfolded. -/
 @[simp] lemma mem_Delta0_iff {g : GL (Fin 2) ℚ} :
     g ∈ Delta0 N ↔ ∃ A : Matrix (Fin 2) (Fin 2) ℤ,
       (↑g : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ) ∧
@@ -112,19 +121,19 @@ noncomputable def Delta0 : Submonoid (GL (Fin 2) ℚ) where
           IsUnit (A 0 0 : ZMod N) :=
   Iff.rfl
 
-/-- An element of `Δ₀(N)` has **coprime determinant** when every integral matrix representing
-it has determinant coprime to `N`.
+/-- An element of $`\Delta_0(N)` has *coprime determinant* when every integral matrix representing
+it has determinant coprime to {lean}`N`.
 
 Quantifying over all representatives rather than choosing one keeps the predicate free of a
-choice; the representative is unique anyway, since `ℤ → ℚ` is injective. -/
+choice; the representative is unique anyway, since $`\mathbb{Z} \to \mathbb{Q}` is injective. -/
 def CoprimeDet (g : Delta0 N) : Prop :=
   ∀ A : Matrix (Fin 2) (Fin 2) ℤ,
     (↑(g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ) →
       Int.gcd A.det N = 1
 
-/-- `CoprimeDet` is decided by any single integral witness: the witness is unique, because the
-entrywise cast `ℤ → ℚ` is injective. This is the introduction rule for the definition, whose
-universal quantifier only eliminates. -/
+/-- {name}`CoprimeDet` is decided by any single integral witness: the witness is unique, because the
+entrywise cast $`\mathbb{Z} \to \mathbb{Q}` is injective. This is the introduction rule for the
+definition, whose universal quantifier only eliminates. -/
 lemma coprimeDet_iff {g : Delta0 N} {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : (↑(g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ)) :
     CoprimeDet N g ↔ Int.gcd A.det N = 1 := by
@@ -134,12 +143,12 @@ lemma coprimeDet_iff {g : Delta0 N} {A : Matrix (Fin 2) (Fin 2) ℤ}
 
 /-! ### The upper-left unit character -/
 
-/-- The chosen integral witness of an element of `Δ₀(N)`.
+/-- The chosen integral witness of an element of $`\Delta_0(N)`.
 
-`Δ₀(N)`-membership is an existential over integral matrices, so a value-level map out of it
-must choose. The choice is harmless: `delta0Witness_eq` shows the witness is unique, and
-`Delta0UpperUnit_apply_val` states the resulting API against an arbitrary witness, so this
-definition never escapes into a consumer's proof obligation. -/
+$`\Delta_0(N)`-membership is an existential over integral matrices, so a value-level map out of it
+must choose. The choice is harmless: {forward}`HeckeRing.GL2.delta0Witness_eq` shows the witness is
+unique, and {forward}`Delta0UpperUnit_apply_val` states the resulting API against an arbitrary
+witness, so this definition never escapes into a consumer's proof obligation. -/
 private noncomputable def delta0Witness (g : Delta0 N) : Matrix (Fin 2) (Fin 2) ℤ :=
   Classical.choose ((mem_Delta0_iff N).mp g.property)
 
@@ -155,17 +164,17 @@ private lemma isUnit_delta0Witness_upperLeft (g : Delta0 N) :
     IsUnit ((delta0Witness N g 0 0 : ℤ) : ZMod N) :=
   (Classical.choose_spec ((mem_Delta0_iff N).mp g.property)).2.2.2
 
-/-- The integral witness of an element of `Δ₀(N)` is unique: the entrywise cast `ℤ → ℚ` is
-injective, so two witnesses for the same matrix agree. This is the same observation that lets
-`CoprimeDet` be decided by a single witness. -/
+/-- The integral witness of an element of $`\Delta_0(N)` is unique: the entrywise cast
+$`\mathbb{Z} \to \mathbb{Q}` is injective, so two witnesses for the same matrix agree. This is the
+same observation that lets {name}`CoprimeDet` be decided by a single witness. -/
 private lemma delta0Witness_eq {g : Delta0 N} {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : ((g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ)) :
     delta0Witness N g = A :=
   Matrix.map_injective Int.cast_injective ((delta0Witness_spec N g).symm.trans hA)
 
-/-- **The upper-left unit character of `Δ₀(N)`**, reducing the upper-left entry of an integral
-witness modulo `N`. It is multiplicative because the lower-left entry of a `Δ₀(N)` matrix
-vanishes mod `N`, killing the cross term in the product. -/
+/-- *The upper-left unit character of $`\Delta_0(N)`*, reducing the upper-left entry of an integral
+witness modulo {lean}`N`. It is multiplicative because the lower-left entry of a $`\Delta_0(N)`
+matrix vanishes mod {lean}`N`, killing the cross term in the product. -/
 noncomputable def Delta0UpperUnit : Delta0 N →* (ZMod N)ˣ where
   toFun g := (isUnit_delta0Witness_upperLeft N g).unit
   map_one' := by
@@ -183,33 +192,37 @@ noncomputable def Delta0UpperUnit : Delta0 N →* (ZMod N)ˣ where
       exact Dvd.dvd.mul_left (delta0Witness_lowerLeft N h) _
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Int.cast_add, Int.cast_mul, hzero, add_zero]
 
-/-- **The eliminator.** Any integral witness computes the upper-left unit, so a consumer never
+/-- *The eliminator.* Any integral witness computes the upper-left unit, so a consumer never
 has to reach for the chosen one.
 
-Not `@[simp]`: `A` occurs only in the hypothesis and the right-hand side, so `simp` cannot
-infer it — the same reason `diamondOp_apply_of_mem_modFormCharSpace` is not a simp lemma. -/
+Not {attr}`@[simp]`: {lean}`A` occurs only in the hypothesis and the right-hand side, so
+{tactic}`simp` cannot infer it — the same reason
+{name (scope := "TauCeti.NumberTheory.ModularForms.DiamondOperators")}`diamondOp_apply_of_mem_modFormCharSpace`
+is not a simp lemma. -/
 lemma Delta0UpperUnit_apply_val {g : Delta0 N} {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : ((g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.cast : ℤ → ℚ)) :
     (Delta0UpperUnit N g : ZMod N) = (A 0 0 : ZMod N) := by
   rw [Delta0UpperUnit, MonoidHom.coe_mk, OneHom.coe_mk, IsUnit.unit_spec,
     delta0Witness_eq N hA]
 
-/-- `Δ₀(N)` consists of integral matrices with positive determinant. -/
+/-- $`\Delta_0(N)` consists of integral matrices with positive determinant. -/
 lemma Delta0_le_posDetInt : Delta0 N ≤ posDetInt 2 := by
   intro g hg
   obtain ⟨A, hA, hdet, -, -⟩ := (mem_Delta0_iff N).mp hg
   exact (mem_posDetInt_iff 2).mpr ⟨(hasIntEntries_iff 2).mpr ⟨A, hA⟩, hdet⟩
 
-/-- `Δ₀(N)` consists of matrices with integer entries: `Delta0_le_posDetInt` with the positivity
-forgotten. -/
+/-- $`\Delta_0(N)` consists of matrices with integer entries: {name}`Delta0_le_posDetInt` with the
+positivity forgotten. -/
 lemma Delta0_le_intEntries : Delta0 N ≤ intEntries 2 :=
   (Delta0_le_posDetInt N).trans (posDetInt_le_intEntries 2)
 
-/-- **`Δ₀(N)` lies in the commensurator of the image of any finite-index subgroup of `SL₂(ℤ)`.**
+/-- *$`\Delta_0(N)` lies in the commensurator of the image of any finite-index subgroup of
+$`\operatorname{SL}_2(\mathbb{Z})`.*
 
-This is the right-hand half of the Hecke triple `Γ ≤ Δ₀(N) ≤ commensurator(Γ.map (mapGL ℚ))`,
-and it holds for every finite-index `Γ ≤ SL₂(ℤ)`: nothing about the subgroup enters beyond its
-index. Shimura's Lemma 3.10. -/
+This is the right-hand half of the Hecke triple
+$`\Gamma \le \Delta_0(N) \le \operatorname{commensurator}(\operatorname{map}(\operatorname{mapGL}(\mathbb{Q}), \Gamma))`,
+and it holds for every finite-index $`\Gamma \le \operatorname{SL}_2(\mathbb{Z})`: nothing about the
+subgroup enters beyond its index. Shimura's Lemma 3.10. -/
 lemma Delta0_le_commensurator_map (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] :
     Delta0 N ≤ (Subgroup.Commensurable.commensurator (Γ.map (mapGL ℚ))).toSubmonoid :=
   (Delta0_le_posDetInt N).trans (posDetInt_le_commensurator_map 2 Γ)
@@ -237,8 +250,9 @@ private lemma entryGCD_pos {A : Matrix (Fin 2) (Fin 2) ℤ} (hA_det_pos : 0 < A.
   rw [Matrix.det_fin_two, h.1.1, h.1.2, h.2.1, h.2.2]
   ring
 
-/-- If `d` is the gcd of the entries of `A` and `A = d • A₀`, no prime divides every entry of
-`A₀`: such a prime `q` would make `q * d` a common divisor of `A`'s entries, exceeding `d`. -/
+/-- If {lean}`d` is the gcd of the entries of {lean}`A` and $`A = d \cdot A_0`, no prime divides
+every entry of {lean}`A₀`: such a prime {lean}`q` would make $`q \cdot d` a common divisor of
+{lean}`A`'s entries, exceeding {lean}`d`. -/
 private lemma not_prime_dvd_entries_of_isGCD {A A₀ : Matrix (Fin 2) (Fin 2) ℤ} {d : ℕ}
     (hd_pos : 0 < d) (hA_eq : ∀ i j, A i j = (d : ℤ) * A₀ i j)
     (hd_is_gcd : d = Nat.gcd (Nat.gcd (A 0 0).natAbs (A 0 1).natAbs)
@@ -257,17 +271,17 @@ private lemma not_prime_dvd_entries_of_isGCD {A A₀ : Matrix (Fin 2) (Fin 2) �
     Nat.le_of_mul_le_mul_right (by linarith [Nat.le_of_dvd hd_pos hqd_dvd_d]) hd_pos
   exact absurd hq.two_le (by omega)
 
-/-- **Content factorisation for the `Δ₀(N)` shape.** Dividing an integral matrix by the gcd `d`
-of its entries leaves a *primitive* matrix — one no prime divides entrywise — that still has
-positive determinant, `N ∣ c`, and upper-left entry coprime to `N`.
+/-- *Content factorisation for the $`\Delta_0(N)` shape.* Dividing an integral matrix by the gcd
+{lean}`d` of its entries leaves a _primitive_ matrix — one no prime divides entrywise — that still
+has positive determinant, $`N \mid c`, and upper-left entry coprime to {lean}`N`.
 
-The `Δ₀(N)` conditions survive the division because `d` is coprime to `N`: it divides `A 0 0`,
-which is coprime to `N` by hypothesis. This is the reduction step that lets a statement about
-`Δ₀(N)` double cosets be proved for primitive representatives first.
+The $`\Delta_0(N)` conditions survive the division because {lean}`d` is coprime to {lean}`N`: it
+divides {lean}`A 0 0`, which is coprime to {lean}`N` by hypothesis. This is the reduction step that
+lets a statement about $`\Delta_0(N)` double cosets be proved for primitive representatives first.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB>), where it is `Gamma0_content_quotient`. -/
+Ported from the AINTLIB LeanModularForms project
+(LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/AtkinLehner.lean, Chris Birkbeck,
+{url}`https://github.com/CBirkbeck/AINTLIB`), where it is Gamma0\_content\_quotient. -/
 lemma exists_primitive_content_quotient (A : Matrix (Fin 2) (Fin 2) ℤ) (hA_det_pos : 0 < A.det)
     (hAN : (N : ℤ) ∣ A 1 0) (hAco : Int.gcd (A 0 0) N = 1) (d : ℕ)
     (hd_is_gcd : d = Nat.gcd (Nat.gcd (A 0 0).natAbs (A 0 1).natAbs)

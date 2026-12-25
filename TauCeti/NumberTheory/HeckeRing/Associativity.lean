@@ -9,34 +9,38 @@ public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import TauCeti.NumberTheory.HeckeRing.One
 
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: associativity
 
 Associativity of the convolution product of Hecke coset modules, in the mixed-level generality
-`HeckeCosetModule Δ H₁ H₂ R × HeckeCosetModule Δ H₂ H₃ R × HeckeCosetModule Δ H₃ H₄ R`, following
-Proposition 3.2 of [Shimura][shimura1971]. The combinatorial input is the invariance of Shimura's
-multiplicity
-`m(g, h; d)` in `d` under the double coset of `d`: both associations of a triple product then
-count the triples of representatives `(σᵢ, τⱼ, υₖ)` with `σᵢ g₁ τⱼ g₂ υₖ g₃ Γ₄ = d Γ₄`, and the
-two bookkeepings are matched through the one-sided description of the multiplicity
-(`multiplicity_eq_card_filter`).
+$`\operatorname{HeckeCosetModule}(\Delta, H_1, H_2, R) \times \operatorname{HeckeCosetModule}(\Delta, H_2, H_3, R) \times \operatorname{HeckeCosetModule}(\Delta, H_3, H_4, R)`,
+following Proposition 3.2 of {cite "shimura1971"}[Shimura]. The combinatorial input is the
+invariance of Shimura's multiplicity $`m(g, h; d)` in $`d` under the double coset of $`d`: both
+associations of a triple product then count the triples of representatives
+$`(\sigma_i, \tau_j, \upsilon_k)` with
+$`\sigma_i g_1 \tau_j g_2 \upsilon_k g_3 \Gamma_4 = d \Gamma_4`, and the two bookkeepings are
+matched through the one-sided description of the multiplicity
+({forward (full := DoubleCoset.multiplicity_eq_card_filter)}`multiplicity_eq_card_filter`).
 
 Vendored from mathlib4 PR
 [#41328](https://github.com/leanprover-community/mathlib4/pull/41328) (Chris Birkbeck).
 
 ## Main results
 
-* `DoubleCoset.multiplicity_eq_card_filter`: `m(g, h; d)` counts the `σᵢ` with
-  `(σᵢg)⁻¹d ∈ Γ₂hΓ₃`.
-* `DoubleCoset.multiplicity_doubleCoset_congr`: `m(g, h; d)` depends on `d` only through the
-  double coset `Γ₁dΓ₃`. This and the two translation invariances it is built from need no
-  finiteness: they match the fibres by an explicit bijection rather than by counting.
-* `HeckeCoset.sum_indicator_mul`: the convolution of two indicators has coefficients
+* {forward}`DoubleCoset.multiplicity_eq_card_filter`: $`m(g, h; d)` counts the $`\sigma_i` with
+  $`(\sigma_i g)^{-1} d \in \Gamma_2 h \Gamma_3`.
+* {forward}`DoubleCoset.multiplicity_doubleCoset_congr`: $`m(g, h; d)` depends on $`d` only through
+  the double coset $`\Gamma_1 d \Gamma_3`. This and the two translation invariances it is built from
+  need no finiteness: they match the fibres by an explicit bijection rather than by counting.
+* {forward}`HeckeCoset.sum_indicator_mul`: the convolution of two indicators has coefficients
   given by the mixed-level product of the corresponding basis double cosets.
-* `HeckeCosetModule.mul_assoc`: associativity of the convolution product at mixed levels.
-* the `Semiring (𝕋 Δ H R)` instance, and the `Ring (𝕋 Δ H R)` instance over a ring of
-  coefficients.
+* {forward}`HeckeCosetModule.mul_assoc`: associativity of the convolution product at mixed levels.
+* the $`\operatorname{Semiring}(\mathbb{T}(\Delta, H, R))` instance, and the
+  $`\operatorname{Ring}(\mathbb{T}(\Delta, H, R))` instance over a ring of coefficients.
 -/
 
 public section
@@ -63,7 +67,8 @@ private lemma nat_card_setOf_eq_sum {A : Type*} [Fintype A] (P : A → Prop) :
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.card_filter]
   simp [Set.mem_ofPred_eq]
 
-/-- Cancelling the left factor `w` in the defining condition of the fibre of the multiplicity. -/
+/-- Cancelling the left factor {lean}`w` in the defining condition of the fibre of the multiplicity.
+-/
 private lemma mk_mul_out_mul_eq_iff (Γ₂ Γ₃ : Subgroup G) (h w d : G)
     (j : DecompQuotient Γ₂ Γ₃ h) :
     ((w * ((j.out : G) * h) : G) : G ⧸ Γ₃) = (d : G ⧸ Γ₃) ↔
@@ -78,7 +83,7 @@ private lemma subsingleton_fiber (Γ₂ Γ₃ : Subgroup G) (h w d : G) :
       ((mk_mul_out_mul_eq_iff Γ₂ Γ₃ h w d _).mp j₂.property).symm))⟩
 
 /-- The fibre of the multiplicity over a fixed first representative is nonempty exactly when
-`w⁻¹d ∈ Γ₂hΓ₃`. -/
+$`w^{-1} d \in \Gamma_2 h \Gamma_3`. -/
 private lemma exists_mk_mul_out_mul_eq_iff (Γ₂ Γ₃ : Subgroup G) (h w d : G) :
     (∃ j : DecompQuotient Γ₂ Γ₃ h, (w * ((j.out : G) * h) : G ⧸ Γ₃) = (d : G ⧸ Γ₃)) ↔
       w⁻¹ * d ∈ doubleCoset h Γ₂ Γ₃ := by
@@ -93,9 +98,9 @@ private lemma exists_mk_mul_out_mul_eq_iff (Γ₂ Γ₃ : Subgroup G) (h w d : G
     exact ⟨j, (mk_mul_out_mul_eq_iff Γ₂ Γ₃ h w d j).mpr (QuotientGroup.eq.mpr hj)⟩
 
 open Classical in
-/-- The fibre of the multiplicity over a fixed first representative: for fixed `w`, there is
-exactly one representative `τⱼ` with `w τⱼ h Γ₃ = d Γ₃` if `w⁻¹d ∈ Γ₂hΓ₃`, and none
-otherwise. -/
+/-- The fibre of the multiplicity over a fixed first representative: for fixed {lean}`w`, there is
+exactly one representative $`\tau_j` with $`w \tau_j h \Gamma_3 = d \Gamma_3` if
+$`w^{-1} d \in \Gamma_2 h \Gamma_3`, and none otherwise. -/
 lemma nat_card_fiber (Γ₂ Γ₃ : Subgroup G) (h w d : G) :
     Nat.card {j : DecompQuotient Γ₂ Γ₃ h | (w * ((j.out : G) * h) : G ⧸ Γ₃) = (d : G ⧸ Γ₃)} =
       if w⁻¹ * d ∈ doubleCoset h Γ₂ Γ₃ then 1 else 0 := by
@@ -111,8 +116,8 @@ lemma nat_card_fiber (Γ₂ Γ₃ : Subgroup G) (h w d : G) :
     rw [Nat.card_of_isEmpty]
 
 /-- Shimura's multiplicity as a one-sided count: the second component of a pair in the fibre
-is determined by the first, so `m(g, h; d)` counts the representatives `σᵢ` with
-`(σᵢg)⁻¹d ∈ Γ₂hΓ₃`. -/
+is determined by the first, so $`m(g, h; d)` counts the representatives $`\sigma_i` with
+$`(\sigma_i g)^{-1} d \in \Gamma_2 h \Gamma_3`. -/
 theorem multiplicity_eq_card_filter (g h d : G) :
     multiplicity Γ₁ Γ₂ Γ₃ g h d =
       Nat.card {i : DecompQuotient Γ₁ Γ₂ g | ((i.out : G) * g)⁻¹ * d ∈ doubleCoset h Γ₂ Γ₃} := by
@@ -135,25 +140,26 @@ theorem multiplicity_eq_card_filter (g h d : G) :
     obtain ⟨j, hj⟩ := (key i).mpr hi
     exact ⟨⟨(i, j), hj⟩, rfl⟩
 
-/-- Acting on a decomposition quotient moves the chosen representative by an element of `H₁`
-that conjugates into `H₂`: `(u • i).out = u * i.out * c` with `k⁻¹ c k ∈ H₂`.
+/-- Acting on a decomposition quotient moves the chosen representative by an element of {lean}`H₁`
+that conjugates into {lean}`H₂`:
+{lean}`∃ c : H₁, ((u • i).out : G) = (u : G) * (i.out : G) * (c : G)` with $`k^{-1} c k \in H_2`.
 
-This is the one fact about `DecompQuotient` that the translation invariances below need, and
-isolating it is what lets them avoid any finiteness assumption: the correction `c` is produced
-for each `i` separately rather than summed over a finite index. -/
+This is the one fact about {name}`DecompQuotient` that the translation invariances below need, and
+isolating it is what lets them avoid any finiteness assumption: the correction $`c` is produced
+for each {lean}`i` separately rather than summed over a finite index. -/
 private lemma exists_out_smul_eq {H₁ H₂ : Subgroup G} (k : G) (u : H₁)
     (i : DecompQuotient H₁ H₂ k) :
     ∃ c : H₁, ((u • i).out : G) = (u : G) * (i.out : G) * (c : G) ∧ k⁻¹ * (c : G) * k ∈ H₂ := by
   refine ⟨(u * i.out)⁻¹ * (u • i).out, ?_, conj_mem_of_mk_eq k (QuotientGroup.mk_out_smul u i).symm⟩
   rw [← Subgroup.coe_mul, ← Subgroup.coe_mul, mul_inv_cancel_left]
 
-/-- Shimura's multiplicity is invariant under left translation of the target by `Γ₁`.
+/-- Shimura's multiplicity is invariant under left translation of the target by {lean}`Γ₁`.
 
-No finiteness is assumed: the fibres over `γ * d` and over `d` are matched by an explicit
-bijection of pairs, not by a count. Translating the first component by `γ⁻¹` displaces it by a
-`Γ₂`-element (`exists_out_smul_eq`), and that displacement is absorbed by translating the second
-component — a shear rather than a product map, which is why the second factor cannot be left
-alone. -/
+No finiteness is assumed: the fibres over $`\gamma \cdot d` and over {lean}`d` are matched by an
+explicit bijection of pairs, not by a count. Translating the first component by $`\gamma^{-1}`
+displaces it by a {lean}`Γ₂`-element ({name}`exists_out_smul_eq`), and that displacement is absorbed
+by translating the second component — a shear rather than a product map, which is why the second
+factor cannot be left alone. -/
 theorem multiplicity_mul_left {γ : G} (hγ : γ ∈ Γ₁) (g h d : G) :
     multiplicity Γ₁ Γ₂ Γ₃ g h (γ * d) = multiplicity Γ₁ Γ₂ Γ₃ g h d := by
   rw [multiplicity_def, multiplicity_def]
@@ -177,7 +183,7 @@ theorem multiplicity_mul_left {γ : G} (hγ : γ ∈ Γ₁) (g h d : G) :
   simp only [mul_inv_rev, inv_inv, mul_assoc]
 
 
-/-- Shimura's multiplicity is invariant under right translation of the target by `Γ₃`. -/
+/-- Shimura's multiplicity is invariant under right translation of the target by {lean}`Γ₃`. -/
 theorem multiplicity_mul_right {γ : G} (hγ : γ ∈ Γ₃) (g h d : G) :
     multiplicity Γ₁ Γ₂ Γ₃ g h (d * γ) = multiplicity Γ₁ Γ₂ Γ₃ g h d := by
   simp only [multiplicity_def, QuotientGroup.mk_mul_of_mem d hγ]
@@ -198,7 +204,7 @@ open DoubleCoset
 variable {G : Type*} [Group G] {Δ : Submonoid G} {H₁ H₂ H₃ H₄ : Subgroup G}
 
 open Classical in
-/-- Summing `multiplicity` over the double cosets in the image of `mulMap` against the
+/-- Summing {name}`multiplicity` over the double cosets in the image of {name}`mulMap` against the
 indicator of containing a fixed element recovers the multiplicity of that element: the double
 cosets in the support are pairwise disjoint, each contributing its (constant) multiplicity, and
 elements outside every double coset of the support have multiplicity zero. -/
@@ -234,8 +240,8 @@ private lemma sum_ite_mem_multiplicity [IsHeckeTriple Δ H₂ H₃] [IsHeckeTrip
 
 variable {S : Type*} [Semiring S] in
 open Classical in
-/-- Convolving the indicators of `D₁` and `D₂` gives the sum of the output indicators
-weighted by the coefficients of `HeckeCosetModule.mul`. -/
+/-- Convolving the indicators of {lean}`D₁` and {lean}`D₂` gives the sum of the output indicators
+weighted by the coefficients of {name}`HeckeCosetModule.mul`. -/
 theorem sum_indicator_mul {Γ₁ Γ₂ Γ₃ : Subgroup G}
     [IsHeckeTriple Δ Γ₁ Γ₂] [IsHeckeTriple Δ Γ₂ Γ₃]
     (D₁ : HeckeCoset Δ Γ₁ Γ₂) (D₂ : HeckeCoset Δ Γ₂ Γ₃) (x : G) :
@@ -268,9 +274,9 @@ theorem sum_indicator_mul {Γ₁ Γ₂ Γ₃ : Subgroup G}
     rw [HeckeCosetModule.notMem_support_iff.mp hE, zero_mul]
 
 open Classical in
-/-- The right-handed Fubini step: summing the structure constants against a further
-multiplicity over the double cosets of the product `H₂g₂H₃g₃H₄` counts, for each representative
-`σᵢ` of `H₁g₁H₂`, the multiplicity of `(σᵢg₁)⁻¹d`. -/
+/-- The right-handed Fubini step: summing the structure constants against a further multiplicity
+over the double cosets of the product $`H_2g_2H_3g_3H_4` counts, for each representative $`\sigma_i`
+of $`H_1g_1H_2`, the multiplicity of $`(\sigma_ig_1)^{-1}d`. -/
 private lemma sum_image_mulMap_multiplicity_right [IsHeckeTriple Δ H₁ H₂]
     [IsHeckeTriple Δ H₂ H₃] [IsHeckeTriple Δ H₃ H₄] (g₁ g₂ g₃ d : Δ) :
     ∑ F ∈ Finset.univ.image (mulMap H₂ H₃ H₄ g₂ g₃),
@@ -293,7 +299,7 @@ private lemma sum_image_mulMap_multiplicity_right [IsHeckeTriple Δ H₁ H₂]
   exact Finset.sum_congr rfl fun i _ ↦ sum_ite_mem_multiplicity g₂ g₃ _
 
 /-- Joining the right-handed Fubini step with the one-sided count: the right association counts
-pairs of representatives whose product moves `d` into `H₃g₃H₄`. -/
+pairs of representatives whose product moves {lean}`d` into $`H_3g_3H_4`. -/
 private lemma sum_multiplicity_eq_card [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (g₁ g₂ g₃ d : Δ) :
     ∑ i : DecompQuotient H₁ H₂ (g₁ : G),
@@ -314,8 +320,8 @@ private lemma sum_multiplicity_eq_card [IsHeckeTriple Δ H₁ H₂] [IsHeckeTrip
     simp only [Set.mem_ofPred_eq, mul_inv_rev, mul_assoc]))
 
 open Classical in
-/-- **The product of two multiplicities as a doubly-indexed indicator sum**, over the left
-cosets `l` of `H₁ E H₃` and the pairs `p`, of the indicator of the two conditions holding
+/-- *The product of two multiplicities as a doubly-indexed indicator sum*, over the left
+cosets $`l` of $`H_1 E H_3` and the pairs $`p`, of the indicator of the two conditions holding
 together. -/
 private lemma multiplicity_mul_multiplicity_eq_sum_indicator [IsHeckeTriple Δ H₁ H₂]
     [IsHeckeTriple Δ H₂ H₃] (g₁ g₂ g₃ d : Δ)
@@ -347,9 +353,10 @@ private lemma multiplicity_mul_multiplicity_eq_sum_indicator [IsHeckeTriple Δ H
   · exact (Finset.sum_eq_zero fun p _ ↦ ite_eq_right fun hh ↦ hcond hh.1).symm
 
 open Classical in
-/-- **Only the double coset of the product contributes.** If `E` is not the `H₁`-`H₃` double
-coset of `w`, then no left-coset representative of `E` is congruent to `w` modulo `H₃`. An
-indicator sum over those representatives therefore vanishes whatever else `P` asks of them. -/
+/-- *Only the double coset of the product contributes.* If {lean}`E` is not the
+{lean}`H₁`-{lean}`H₃` double coset of {lean}`w`, then no left-coset representative of {lean}`E` is
+congruent to {lean}`w` modulo {lean}`H₃`. An indicator sum over those representatives therefore
+vanishes whatever else {lean}`P` asks of them. -/
 private lemma sum_ite_eq_zero_of_ne_mk (w : Δ) (E : HeckeCoset Δ H₁ H₃)
     [Fintype (DecompQuotient H₁ H₃ (E.rep : G))]
     (P : DecompQuotient H₁ H₃ (E.rep : G) → Prop) (hne : E ≠ HeckeCoset.mk H₁ H₃ w) :
@@ -364,7 +371,7 @@ private lemma sum_ite_eq_zero_of_ne_mk (w : Δ) (E : HeckeCoset Δ H₁ H₃)
 
 open Classical in
 /-- The left-handed Fubini step: the left association also counts pairs of representatives
-whose product moves `d` into `H₃g₃H₄`, using the invariance of the multiplicity across the
+whose product moves {lean}`d` into $`H_3g_3H_4`, using the invariance of the multiplicity across the
 left cosets of a double coset. -/
 private lemma sum_image_mulMap_multiplicity_left [IsHeckeTriple Δ H₁ H₂]
     [IsHeckeTriple Δ H₂ H₃] (g₁ g₂ g₃ d : Δ) :
@@ -414,7 +421,7 @@ private lemma sum_image_mulMap_multiplicity_left [IsHeckeTriple Δ H₁ H₂]
 
 open Classical in
 /-- Associativity of the structure constants of the Hecke product (Proposition 3.2 of
-[Shimura][shimura1971]): both associations of a triple product of double cosets have the same
+{cite "shimura1971"}[Shimura]): both associations of a triple product of double cosets have the same
 structure constants. -/
 theorem sum_multiplicity_assoc [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     [IsHeckeTriple Δ H₃ H₄] (g₁ g₂ g₃ d : Δ) :
@@ -437,7 +444,7 @@ variable {G : Type*} [Group G] {Δ : Submonoid G} {H₁ H₂ H₃ H₄ : Subgrou
   (R : Type*) [Semiring R]
 
 /-- The convolution product commutes with scalar multiplication on the left factor. (Note
-that the corresponding statement for the right factor fails over a noncommutative `R`.) -/
+that the corresponding statement for the right factor fails over a noncommutative {lean}`R`.) -/
 lemma smul_mul [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃] (a : R)
     (f : HeckeCosetModule Δ H₁ H₂ R) (g : HeckeCosetModule Δ H₂ H₃ R) :
     mul R (a • f) g = a • mul R f g := by
@@ -463,7 +470,7 @@ lemma mul_single [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
   rw [mul_eq_sum]
   exact Finsupp.sum_congr fun D₁ _ ↦ sum_single_index R (by simp)
 
-/-- **Associativity of the convolution product on basis elements.** -/
+/-- *Associativity of the convolution product on basis elements.* -/
 private lemma mul_assoc_single [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     [IsHeckeTriple Δ H₃ H₄] [IsHeckeTriple Δ H₁ H₃] [IsHeckeTriple Δ H₂ H₄]
     (D₁ : HeckeCoset Δ H₁ H₂) (D₂ : HeckeCoset Δ H₂ H₃) (D₃ : HeckeCoset Δ H₃ H₄)
@@ -508,7 +515,7 @@ private lemma mul_assoc_single [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H�
     (HeckeCoset.sum_multiplicity_assoc D₁.rep D₂.rep D₃.rep D.rep)
 
 /-- Associativity of the convolution product of Hecke coset modules, at mixed levels
-(Proposition 3.2 of [Shimura][shimura1971]). -/
+(Proposition 3.2 of {cite "shimura1971"}[Shimura]). -/
 theorem mul_assoc [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     [IsHeckeTriple Δ H₃ H₄] [IsHeckeTriple Δ H₁ H₃] [IsHeckeTriple Δ H₂ H₄]
     (f : HeckeCosetModule Δ H₁ H₂ R) (g : HeckeCosetModule Δ H₂ H₃ R)

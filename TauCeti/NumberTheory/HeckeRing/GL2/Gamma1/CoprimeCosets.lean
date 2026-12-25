@@ -11,90 +11,108 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
 import Mathlib.Algebra.CharP.Invertible
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The double coset `Γ₁(N) · diag(1, p) · Γ₁(N)` at a prime `p ∤ N`
+# The double coset $`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)` at a prime
+$`p \nmid N`
 
-`Gamma1/UpperTriCosets.lean` decomposes this double coset at `p ∣ N`, where the `p`
-representatives `!![1, b; 0, p]` exhaust it. At a prime `p ∤ N` they do not: there is exactly one
-further right coset, and this file produces it, giving Diamond–Shurman's Proposition 5.2.1 in its
-remaining case,
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.UpperTriCosets` decomposes this double coset at
+$`p \mid N`, where the $`p` representatives {forward_lean}`!![1, b; 0, p]` exhaust it. At a prime
+$`p \nmid N` they do not: there is exactly one further right coset, and this file produces it,
+giving Diamond–Shurman's Proposition 5.2.1 in its remaining case,
 
-`Γ₁(N) · diag(1, p) · Γ₁(N) = (⋃_{b < p} Γ₁(N) · !![1, b; 0, p])  ∪  Γ₁(N) · σ · diag(p, 1)`,
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N) = \left(\bigcup_{b < p} \Gamma_1(N) \cdot \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}\right) \cup \Gamma_1(N) \cdot \sigma \cdot \operatorname{diag}(p, 1)`,
 
-a disjoint union of `p + 1` **right** cosets. Here `σ = !![m, n; N, p]` is any integral matrix
-with `m p − n N = 1`: an element of `Γ₀(N)` whose lower-right entry is `p`, so that it lies in
-`Γ₁(N)` only when `p ≡ 1 (mod N)`, and it is that twist which later supplies the factor `χ(p)`
-in the Hecke recurrence at a good prime.
+a disjoint union of $`p + 1` *right* cosets. Here {forward_lean}`σ = !![m, n; N, p]` is any integral
+matrix with $`m p - n N = 1`: an element of $`\Gamma_0(N)` whose lower-right entry is $`p`, so that
+it lies in $`\Gamma_1(N)` only when $`p \equiv 1 (\operatorname{mod}(N))`, and it is that twist
+which later supplies the factor $`\chi(p)` in the Hecke recurrence at a good prime.
 
 ## Where the hypotheses enter
 
-The whole statement is carried by the bottom row of `σ`. Its two entries `N` and `p` together
-with `det σ = 1` say exactly `m p − n N = 1`
-(`mul_sub_mul_eq_one_of_lowerRow`), so such a `σ` exists precisely when `p` and `N` are coprime,
-as also follows from `Matrix.SpecialLinearGroup.isCoprime_row`. Everything below is stated for
-an arbitrary such `σ`, which
-keeps the coprimality implicit in the data rather than as a side hypothesis, and lets the caller
-supply whichever Bézout witness it already has.
+The whole statement is carried by the bottom row of $`\sigma`. Its two entries $`N` and $`p`
+together with $`\det \sigma = 1` say exactly $`m p - n N = 1`
+({name (full := Matrix.SpecialLinearGroup.mul_sub_mul_eq_one_of_lowerRow)}`mul_sub_mul_eq_one_of_lowerRow`),
+so such a $`\sigma` exists precisely when $`p` and $`N` are coprime, as also follows from
+{name}`Matrix.SpecialLinearGroup.isCoprime_row`. Everything below is stated for an arbitrary such
+$`\sigma`, which keeps the coprimality implicit in the data rather than as a side hypothesis, and
+lets the caller supply whichever Bézout witness it already has.
 
 The field property supplied by primality is used only in the forward inclusion: writing
-`γ = !![a, b; c, d]` for an element of `Γ₁(N)`, the product `diag(1, p) · γ` lands in an
-upper-triangular coset as soon as the congruence `a j ≡ b (mod p)` is solvable, which for `p ∤ a`
-needs `a` invertible modulo `p`. The complementary case `p ∣ a` is where the twisted coset is
-used, and it needs no primality:
+{forward_lean}`γ = !![a, b; c, d]` for an element of $`\Gamma_1(N)`, the product
+$`\operatorname{diag}(1, p) \cdot \gamma` lands in an upper-triangular coset as soon as the
+congruence $`a(j) \equiv b(\operatorname{mod}(p))` is solvable, which for $`p \nmid a` needs $`a`
+invertible modulo $`p`. The complementary case $`p \mid a` is where the twisted coset is used, and
+it needs no primality:
 
-`diag(1, p) · γ = !![a − b N, b m − a′ n; p(c − d N), p d m − c n] · σ · diag(p, 1)`,  `a = p a′`,
+$`\operatorname{diag}(1, p) \cdot \gamma = \begin{pmatrix} a - b N & b m - a' n \\ p(c - d N) & p d m - c n \end{pmatrix} \cdot \sigma \cdot \operatorname{diag}(p, 1)`,
+$`a = p a'`,
 
-whose left factor has determinant `(a d − b c)(m p − n N) = 1` and lies in `Γ₁(N)` because
-`N ∣ c` and `m p ≡ 1 (mod N)`. (For composite `p ∤ N` neither branch covers a `γ` with
-`1 < gcd(a, p) < p`, and indeed the coset count is then not `p + 1`.)
+whose left factor has determinant $`(a d - b c)(m p - n N) = 1` and lies in $`\Gamma_1(N)` because
+$`N \mid c` and $`m(p) \equiv 1 (\operatorname{mod}(N))`. (For composite $`p \nmid N` neither branch
+covers a $`\gamma` with $`1 < \gcd(a, p) < p`, and indeed the coset count is then not $`p + 1`.)
 
-Disjointness of the last coset from the others uses only `1 < p` and integrality: comparing
-`σ · diag(p, 1)` with `!![1, b; 0, p]` forces `p ∣ n`, which `m p − n N = 1` forbids.
+Disjointness of the last coset from the others uses only $`1 < p` and integrality: comparing
+$`\sigma \cdot \operatorname{diag}(p, 1)` with {forward_lean}`!![1, b; 0, p]` forces $`p \mid n`,
+which $`m p - n N = 1` forbids.
 
 ## Main definitions
 
-* `HeckeRing.GL2.primeRep`: the `p + 1` right-coset representatives, indexed by `Option (Fin p)`
-  — `some b` the upper-triangular `!![1, b; 0, p]`, `none` the twisted `σ · diag(p, 1)`.
+* {forward}`HeckeRing.GL2.primeRep`: the $`p + 1` right-coset representatives, indexed by
+  {forward_lean}`Option (Fin p)` — {forward_lean}`some b` the upper-triangular
+  {forward_lean}`!![1, b; 0, p]`, {name}`none` the twisted
+  $`\sigma \cdot \operatorname{diag}(p, 1)`.
 
 ## Main results
 
-* `HeckeRing.GL2.exists_mem_Gamma1_natDiagGL_mul_primeRep_none_of_dvd`: the factorisation of
-  `diag(1, p) · γ` through the twisted representative, for `p ∣ a`.
-* `HeckeRing.GL2.exists_mem_Gamma1_natDiagGL_mul_eq_primeRep_none`:
-  `diag(1, p) · !![m p, n; N, 1] = σ · diag(p, 1)` with `!![m p, n; N, 1] ∈ Γ₁(N)` — the reverse
-  inclusion for the twisted coset.
-* `HeckeRing.GL2.exists_adjugate_natDiagGL_eq`: for an index coprime to the level, the
-  adjugate of `diag(1, n)` factors on either side through `diag(1, n)`, a `Γ₁(N)` element,
-  and a `Γ₀(N)` element whose diamond label is `n⁻¹`.
-* `HeckeRing.GL2.exists_natDiagGL_mul_mapGL_eq_of_isCoprime`: for `t` coprime to `n N`, matrices
-  `A, A' ∈ SL₂(ℤ)` with lower rows `(N, t)` and `(n N, t)` and
-  `diag(1, n) · A = A' · diag(1, n)`.
-* `HeckeRing.GL2.exists_natDiagGL_mul_mapGL_eq`: at every nonzero index, every diamond label is
-  carried by `Γ₀(N)` elements `A, A'` with `diag(1, n) · A = A' · diag(1, n)`.
-* `HeckeRing.GL2.exists_mem_Gamma1_natDiagGL_mul_primeRep`: for prime `p`, every
-  `diag(1, p) · γ` with `γ ∈ Γ₁(N)` lies in one of the `p + 1` right cosets.
-* `HeckeRing.GL2.op_primeRep_smul_injective`: the `p + 1` right cosets are pairwise distinct.
-* `HeckeRing.GL2.doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime`: **the decomposition**,
-  and `HeckeRing.GL2.doubleCoset_out_diagCosetGamma1_eq_iUnion_rightCosets_of_prime` the same
-  statement read at the chosen representative of `diagCosetGamma1 N p`, which is the shape the
-  slash sum of `ModularForms/HeckeSlash/Independence.lean` consumes.
+* {forward}`HeckeRing.GL2.exists_mem_Gamma1_natDiagGL_mul_primeRep_none_of_dvd`: the factorisation
+  of $`\operatorname{diag}(1, p) \cdot \gamma` through the twisted representative, for $`p \mid a`.
+* {forward}`HeckeRing.GL2.exists_mem_Gamma1_natDiagGL_mul_eq_primeRep_none`:
+  $`\operatorname{diag}(1, p) \cdot \begin{pmatrix} m p & n \\ N & 1 \end{pmatrix} = \sigma \cdot \operatorname{diag}(p, 1)`
+  with $`\begin{pmatrix} m p & n \\ N & 1 \end{pmatrix} \in \Gamma_1(N)` — the reverse inclusion for
+  the twisted coset.
+* {forward}`HeckeRing.GL2.exists_adjugate_natDiagGL_eq`: for an index coprime to the level, the
+  adjugate of $`\operatorname{diag}(1, n)` factors on either side through
+  $`\operatorname{diag}(1, n)`, a $`\Gamma_1(N)` element, and a $`\Gamma_0(N)` element whose diamond
+  label is $`n^{-1}`.
+* {forward}`HeckeRing.GL2.exists_natDiagGL_mul_mapGL_eq_of_isCoprime`: for $`t` coprime to $`n N`,
+  matrices $`A, A' \in \operatorname{SL}_2(\mathbb{Z})` with lower rows $`(N, t)` and $`(n N, t)`
+  and $`\operatorname{diag}(1, n) \cdot A = A' \cdot \operatorname{diag}(1, n)`.
+* {forward}`HeckeRing.GL2.exists_natDiagGL_mul_mapGL_eq`: at every nonzero index, every diamond
+  label is carried by $`\Gamma_0(N)` elements $`A, A'` with
+  $`\operatorname{diag}(1, n) \cdot A = A' \cdot \operatorname{diag}(1, n)`.
+* {forward}`HeckeRing.GL2.exists_mem_Gamma1_natDiagGL_mul_primeRep`: for prime $`p`, every
+  $`\operatorname{diag}(1, p) \cdot \gamma` with $`\gamma \in \Gamma_1(N)` lies in one of the
+  $`p + 1` right cosets.
+* {forward}`HeckeRing.GL2.op_primeRep_smul_injective`: the $`p + 1` right cosets are pairwise
+  distinct.
+* {forward}`HeckeRing.GL2.doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime`: *the
+  decomposition*, and
+  {forward}`HeckeRing.GL2.doubleCoset_out_diagCosetGamma1_eq_iUnion_rightCosets_of_prime` the same
+  statement read at the chosen representative of
+  {forward_lean (ns := HeckeRing.GL2)}`diagCosetGamma1 N p`, which is the shape the slash sum of
+  {Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence` consumes.
 
 ## Provenance
 
-No code is transcribed. The statement is Diamond–Shurman Proposition 5.2.1 in the case `p ∤ N`,
-proved here for this repository's own representative families `natDiagGL`, `upperTriRep` and
-`scaleRep`. The AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0) organises the same
-case as the `heckeT_p_coprime` branch of `heckeT_p_all`
-(`LeanModularForms/HeckeRIngs/GL2/HeckeT_n.lean`), on the operator rather than the coset side;
-the coset statement below is what identifies the two, and is proved from the group law here.
+No code is transcribed. The statement is Diamond–Shurman Proposition 5.2.1 in the case $`p \nmid N`,
+proved here for this repository's own representative families
+{name (full := HeckeRing.GLn.natDiagGL)}`natDiagGL`,
+{forward_lean (ns := HeckeRing.GL2)}`upperTriRep` and
+{forward_lean (ns := HeckeRing.GL2)}`scaleRep`. The AINTLIB LeanModularForms project (Chris
+Birkbeck, Apache-2.0) organises the same case as the coprime-case branch of its Hecke operator
+$`T_p` at all levels (in its file on the operators $`T_n`), on the operator rather than the coset
+side; the coset statement below is what identifies the two, and is proved from the group law here.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.2.1 and §5.5.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4–3.5.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4–3.5.
 -/
 
 public section
@@ -131,10 +149,12 @@ private lemma adjugate_natDiagGL_eq_of_coe_mapGL {n : ℕ} [NeZero n] {u v : ℤ
     · ring
     · linear_combination -hR
 
-/-- **The adjugate of `diag(1, n)` is an inverse-diamond translate of its double coset, on
-either side.** For `n` coprime to `N` there are `A ∈ Γ₀(N)` with diamond label `⟨n⟩⁻¹` (its
-lower-right entry is `n⁻¹ mod N`) and `B ∈ Γ₁(N)` with
-`adj(diag(1, n)) = A · diag(1, n) · B = B · diag(1, n) · A` in `GL₂(ℝ)`. -/
+/-- *The adjugate of $`\operatorname{diag}(1, n)` is an inverse-diamond translate of its double
+coset, on either side.* For {lean}`n` coprime to {lean}`N` there are $`A \in \Gamma_0(N)` with
+diamond label $`\langle n\rangle^{-1}` (its lower-right entry is $`n^{-1} \bmod N`) and
+$`B \in \Gamma_1(N)` with
+$`\operatorname{adj}(\operatorname{diag}(1, n)) = A \cdot \operatorname{diag}(1, n) \cdot B = B \cdot \operatorname{diag}(1, n) \cdot A`
+in $`\operatorname{GL}_2(\mathbb{R})`. -/
 lemma exists_adjugate_natDiagGL_eq {n : ℕ} [NeZero n] (hn : n.Coprime N) :
     ∃ A : SL(2, ℤ), ∃ hA : A ∈ Gamma0 N,
       (Gamma0Map N).toHomUnits ⟨A, hA⟩ = (ZMod.unitOfCoprime n hn)⁻¹ ∧ ∃ B ∈ Gamma1 N,
@@ -154,10 +174,13 @@ lemma exists_adjugate_natDiagGL_eq {n : ℕ} [NeZero n] (hn : n.Coprime N) :
   -- the diamond label of `A` is its lower-right entry `u`, and `u n ≡ 1 (mod N)`
   simpa [A, Gamma0Map_apply] using congrArg (Int.cast : ℤ → ZMod N) huv
 
-/-- **A lower-right entry coprime to `n N` moves across `diag(1, n)`.** For `n > 0` and every
-integer `t` coprime to `n N` there are `A, A' ∈ SL₂(ℤ)` with lower rows `(N, t)` and `(n N, t)`
-and `diag(1, n) · A = A' · diag(1, n)`: take `A = !![α, -β n; N, t]` and `A' = !![α, -β; n N, t]`
-for a Bézout relation `α t + β n N = 1`. -/
+/-- *A lower-right entry coprime to $`n N` moves across $`\operatorname{diag}(1, n)`.* For $`n > 0`
+and every integer {lean}`t` coprime to $`n N` there are $`A, A' \in \operatorname{SL}_2(\mathbb{Z})`
+with lower rows $`(N, t)` and $`(n N, t)` and
+$`\operatorname{diag}(1, n) \cdot A = A' \cdot \operatorname{diag}(1, n)`: take
+$`A = \begin{pmatrix} \alpha & -\beta n \\ N & t \end{pmatrix}` and
+$`A' = \begin{pmatrix} \alpha & -\beta \\ n N & t \end{pmatrix}` for a Bézout relation
+$`\alpha t + \beta n N = 1`. -/
 lemma exists_natDiagGL_mul_mapGL_eq_of_isCoprime {n : ℕ} (hn : 0 < n) {t : ℤ}
     (ht : IsCoprime t ((n * N : ℕ) : ℤ)) :
     ∃ A A' : SL(2, ℤ), A 1 0 = N ∧ A 1 1 = t ∧ A' 1 0 = n * N ∧ A' 1 1 = t ∧
@@ -175,12 +198,13 @@ lemma exists_natDiagGL_mul_mapGL_eq_of_isCoprime {n : ℕ} (hn : 0 < n) {t : ℤ
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   congrm !![?_, ?_; ?_, ?_] <;> push_cast <;> ring
 
-/-- **A diamond label can be carried across `diag(1, n)`.** For every `n ≠ 0` and every
-`d ∈ (ZMod N)ˣ` there are `A, A' ∈ Γ₀(N)`, both with diamond label `d`, such that
-`diag(1, n) · A = A' · diag(1, n)` in `GL₂(ℝ)`; no condition relating `n` to `N` is needed. The
-common lower-right entry is a lift of `d` coprime to `n N`
-(`ZMod.exists_isCoprime_mul_intCast_eq`), and the matrices are those of
-`exists_natDiagGL_mul_mapGL_eq_of_isCoprime`. -/
+/-- *A diamond label can be carried across $`\operatorname{diag}(1, n)`.* For every $`n \ne 0` and
+every $`d \in (\mathbb{Z}/N\mathbb{Z})^\times` there are $`A, A' \in \Gamma_0(N)`, both with diamond
+label {lean}`d`, such that $`\operatorname{diag}(1, n) \cdot A = A' \cdot \operatorname{diag}(1, n)`
+in $`\operatorname{GL}_2(\mathbb{R})`; no condition relating {lean}`n` to {lean}`N` is needed. The
+common lower-right entry is a lift of {lean}`d` coprime to $`n N`
+({name}`ZMod.exists_isCoprime_mul_intCast_eq`), and the matrices are those of
+{name}`exists_natDiagGL_mul_mapGL_eq_of_isCoprime`. -/
 lemma exists_natDiagGL_mul_mapGL_eq {n : ℕ} [NeZero n] (d : (ZMod N)ˣ) :
     ∃ A : SL(2, ℤ), ∃ hA : A ∈ Gamma0 N, (Gamma0Map N).toHomUnits ⟨A, hA⟩ = d ∧
       ∃ A' : SL(2, ℤ), ∃ hA' : A' ∈ Gamma0 N, (Gamma0Map N).toHomUnits ⟨A', hA'⟩ = d ∧
@@ -194,28 +218,33 @@ lemma exists_natDiagGL_mul_mapGL_eq {n : ℕ} [NeZero n] (d : (ZMod N)ˣ) :
   · simpa [Gamma0Map_apply, hA'11] using htd
   · simpa only [map_mul, Matrix.SpecialLinearGroup.map_mapGL] using congrArg φ hcomm
 
-/-- **The family of `p + 1` matrices out of which the good-prime `Tₚ` is built.** The `p`
-upper-triangular matrices `!![1, b; 0, p]`, indexed by `some b`, together with the twisted
-diagonal `σ · diag(p, 1)`, indexed by `none`; the definition makes no assumption on `p` or `σ`.
-They are the right-coset representatives of `Γ₁(N) · diag(1, p) · Γ₁(N)` exactly under the
-hypotheses of `doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime`, namely for `p` prime and
-`σ` with bottom row `(N, p)`. The index type `Option (Fin p)` is what the slash-sum machinery of
-`HeckeSlash/Independence.lean` sums over. -/
+/-- *The family of $`p + 1` matrices out of which the good-prime $`T_p` is built.* The {lean}`p`
+upper-triangular matrices {forward_lean}`!![1, b; 0, p]`, indexed by {forward_lean}`some b`,
+together with the twisted diagonal $`\sigma \cdot \operatorname{diag}(p, 1)`, indexed by
+{name}`none`; the definition makes no assumption on {lean}`p` or {lean}`σ`. They are the right-coset
+representatives of $`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)` exactly under
+the hypotheses of {forward}`doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime`, namely for
+{lean}`p` prime and {lean}`σ` with bottom row $`(N, p)`. The index type {lean}`Option (Fin p)` is
+what the slash-sum machinery of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence` sums over. -/
 noncomputable def primeRep (σ : SL(2, ℤ)) (p : ℕ) : Option (Fin p) → GL (Fin 2) ℚ
   | some b => upperTriRep p b
   | none => mapGL ℚ σ * scaleRep p
 
-/-- The representative indexed by `some b` is the `b`-th upper-triangular matrix. -/
+/-- The representative indexed by {lean}`some b` is the {lean}`b`-th upper-triangular matrix. -/
 @[simp] lemma primeRep_some (σ : SL(2, ℤ)) (p : ℕ) (b : Fin p) :
     primeRep σ p (some b) = upperTriRep p b := (rfl)
 
-/-- The representative indexed by `none` is the twisted diagonal `σ · diag(p, 1)`. -/
+/-- The representative indexed by {name}`none` is the twisted diagonal
+$`\sigma \cdot \operatorname{diag}(p, 1)`. -/
 @[simp] lemma primeRep_none (σ : SL(2, ℤ)) (p : ℕ) :
     primeRep σ p none = mapGL ℚ σ * scaleRep p := (rfl)
 
-/-- The matrix of the twisted representative: multiplying by `diag(p, 1)` on the right scales the
-first column of `σ` by `p`, so `!![a, b; c, d] · diag(p, 1) = !![a p, b; c p, d]`. At the bottom
-row `(N, p)` the decomposition uses, this reads `σ · diag(p, 1) = !![m p, n; N p, p]`. -/
+/-- The matrix of the twisted representative: multiplying by $`\operatorname{diag}(p, 1)` on the
+right scales the first column of {lean}`σ` by {lean}`p`, so
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \cdot \operatorname{diag}(p, 1) = \begin{pmatrix} a p & b \\ c p & d \end{pmatrix}`.
+At the bottom row $`(N, p)` the decomposition uses, this reads
+$`\sigma \cdot \operatorname{diag}(p, 1) = \begin{pmatrix} m p & n \\ N p & p \end{pmatrix}`. -/
 lemma coe_primeRep_none (hp : 0 < p) :
     (↑(primeRep σ p none) : Matrix (Fin 2) (Fin 2) ℚ) =
       !![((σ 0 0 : ℤ) : ℚ) * (p : ℚ), ((σ 0 1 : ℤ) : ℚ);
@@ -253,11 +282,15 @@ private lemma natDiagGL_mul_mapGL_eq_mapGL_mul_primeRep_none_of_entries (hp : 0 
   · linear_combination (-(p : ℚ) * ((γ 1 0 : ℤ) : ℚ)) * hσdetQ
   · linear_combination (-(p : ℚ) * ((γ 1 1 : ℤ) : ℚ)) * hσdetQ
 
-/-- **The forward factorisation through the twisted coset.** The product `diag(1, p) · γ` lies in
-the right coset `Γ₁(N) · σ · diag(p, 1)` for every `γ = !![a, b; c, d] ∈ Γ₁(N)` with `p ∣ a`,
-where `σ = !![m, n; N, p]`, so that `m p − n N = 1`; `p` need not be prime. With `a = p a′`,
+/-- *The forward factorisation through the twisted coset.* The product
+$`\operatorname{diag}(1, p) \cdot \gamma` lies in the right coset
+$`\Gamma_1(N) \cdot \sigma \cdot \operatorname{diag}(p, 1)` for every
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_1(N)` with $`p \mid a`, where
+{forward_lean}`σ = !![m, n; N, p]`, so that $`m p - n N = 1`; {lean}`p` need not be prime. With
+$`a = p a'`,
 
-`diag(1, p) · γ = !![a − b N, b m − a′ n; p(c − d N), p d m − c n] · σ · diag(p, 1)`. -/
+$`\operatorname{diag}(1, p) \cdot \gamma = \begin{pmatrix} a - b N & b m - a' n \\ p(c - d N) & p d m - c n \end{pmatrix} \cdot \sigma \cdot \operatorname{diag}(p, 1)`.
+-/
 lemma exists_mem_Gamma1_natDiagGL_mul_primeRep_none_of_dvd (hp : 0 < p) (hσ10 : σ 1 0 = (N : ℤ))
     (hσ11 : σ 1 1 = (p : ℤ)) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) (hpa : (p : ℤ) ∣ γ 0 0) :
     ∃ δ ∈ Gamma1 N, natDiagGL 2 ![1, p] * mapGL ℚ γ = mapGL ℚ δ * primeRep σ p none := by
@@ -284,9 +317,10 @@ lemma exists_mem_Gamma1_natDiagGL_mul_primeRep_none_of_dvd (hp : 0 < p) (hσ10 :
   rw [e10, h11]
   exact ⟨(hc.sub (dvd_mul_left _ _)).mul_left _, hd.sub ((hc.sub (dvd_mul_left _ _)).mul_right _)⟩
 
-/-- **The witness for the reverse inclusion.** For `0 < p` and `σ = !![m, n; N, p]`, the matrix
-`γ = !![m p, n; N, 1]` lies in `Γ₁(N)` and satisfies `diag(1, p) · γ = σ · diag(p, 1)`, the twisted
-representative. -/
+/-- *The witness for the reverse inclusion.* For $`0 < p` and {forward_lean}`σ = !![m, n; N, p]`,
+the matrix $`\gamma = \begin{pmatrix} m p & n \\ N & 1 \end{pmatrix}` lies in $`\Gamma_1(N)` and
+satisfies $`\operatorname{diag}(1, p) \cdot \gamma = \sigma \cdot \operatorname{diag}(p, 1)`, the
+twisted representative. -/
 lemma exists_mem_Gamma1_natDiagGL_mul_eq_primeRep_none (hp : 0 < p) (hσ10 : σ 1 0 = (N : ℤ))
     (hσ11 : σ 1 1 = (p : ℤ)) :
     ∃ γ ∈ Gamma1 N, natDiagGL 2 ![1, p] * mapGL ℚ γ = primeRep σ p none := by
@@ -298,8 +332,9 @@ lemma exists_mem_Gamma1_natDiagGL_mul_eq_primeRep_none (hp : 0 < p) (hσ10 : σ 
     Matrix.mul_fin_two]
   simp [γ, hσ10, hσ11, mul_comm (p : ℚ)]
 
-/-- **The forward inclusion.** The product `diag(1, p) · γ` lies in one of the `p + 1` right cosets
-`Γ₁(N) · primeRep σ p i` for every `γ ∈ Γ₁(N)`, if `p` is prime and `σ` has bottom row `(N, p)`. -/
+/-- *The forward inclusion.* The product $`\operatorname{diag}(1, p) \cdot \gamma` lies in one of
+the $`p + 1` right cosets $`\Gamma_1(N) \cdot \operatorname{primeRep}(\sigma, p, i)` for every
+$`\gamma \in \Gamma_1(N)`, if {lean}`p` is prime and {lean}`σ` has bottom row $`(N, p)`. -/
 lemma exists_mem_Gamma1_natDiagGL_mul_primeRep (hp : p.Prime) (hσ10 : σ 1 0 = (N : ℤ))
     (hσ11 : σ 1 1 = (p : ℤ)) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) :
     ∃ i, ∃ δ ∈ Gamma1 N, natDiagGL 2 ![1, p] * mapGL ℚ γ = mapGL ℚ δ * primeRep σ p i := by
@@ -313,9 +348,10 @@ lemma exists_mem_Gamma1_natDiagGL_mul_primeRep (hp : p.Prime) (hσ10 : σ 1 0 = 
     exact ⟨some ⟨j.val, j.val_lt⟩,
       exists_mem_Gamma1_natDiagGL_mul_of_dvd hγ j.val_lt (mul_comm _ (γ 0 0) ▸ hj)⟩
 
-/-- **The twisted representative lies in none of the upper-triangular cosets.** For `1 < p`,
-the right coset of `σ · diag(p, 1)` modulo any subgroup `G ≤ SL(2, ℤ)` differs from that of every
-`!![1, b; 0, p]`. -/
+/-- *The twisted representative lies in none of the upper-triangular cosets.* For $`1 < p`, the
+right coset of $`\sigma \cdot \operatorname{diag}(p, 1)` modulo any subgroup
+$`G \le \operatorname{SL}(2, \mathbb{Z})` differs from that of every {forward_lean}`!![1, b; 0, p]`.
+-/
 private lemma op_primeRep_smul_some_ne_none {G : Subgroup SL(2, ℤ)} (hp : 1 < p) (b : Fin p) :
     MulOpposite.op (primeRep σ p (some b)) • ((G.map (mapGL ℚ)) : Set (GL (Fin 2) ℚ)) ≠
       MulOpposite.op (primeRep σ p none) • ((G.map (mapGL ℚ)) : Set (GL (Fin 2) ℚ)) := by
@@ -354,8 +390,8 @@ private lemma op_primeRep_smul_some_ne_none {G : Subgroup SL(2, ℤ)} (hp : 1 < 
   have hle := Int.le_of_dvd one_pos hdvd
   omega
 
-/-- **The `p + 1` right cosets are pairwise distinct**, modulo any subgroup `G ≤ SL(2, ℤ)`,
-whenever `1 < p`. -/
+/-- *The $`p + 1` right cosets are pairwise distinct*, modulo any subgroup
+$`G \le \operatorname{SL}(2, \mathbb{Z})`, whenever $`1 < p`. -/
 theorem op_primeRep_smul_injective {G : Subgroup SL(2, ℤ)} (hp : 1 < p) :
     Function.Injective fun i : Option (Fin p) ↦
       MulOpposite.op (primeRep σ p i) • ((G.map (mapGL ℚ)) : Set (GL (Fin 2) ℚ)) := by
@@ -365,16 +401,16 @@ theorem op_primeRep_smul_injective {G : Subgroup SL(2, ℤ)} (hp : 1 < p) :
   · exact absurd h (op_primeRep_smul_some_ne_none hp b₁)
   · simpa using op_upperTriRep_smul_injective (G := G) (by simpa using h)
 
-/-- **The `Tₚ` double coset at a prime `p ∤ N` is the union of `p + 1` right cosets.**
-`Γ₁(N) · diag(1, p) · Γ₁(N) = ⋃_{j < p} Γ₁(N) · !![1, j; 0, p]  ∪  Γ₁(N) · σ · diag(p, 1)`,
-Diamond–Shurman's Proposition 5.2.1 in the case `p ∤ N` — the coprimality being carried by the
-existence of the twist `σ` rather than stated separately (equivalently, by
-`Matrix.SpecialLinearGroup.isCoprime_row`, the bottom-row entries are coprime).
+/-- *The $`T_p` double coset at a prime $`p \nmid N` is the union of $`p + 1` right cosets.*
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N) = \bigcup_{j < p} \Gamma_1(N) \cdot \begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix} \cup \Gamma_1(N) \cdot \sigma \cdot \operatorname{diag}(p, 1)`,
+Diamond–Shurman's Proposition 5.2.1 in the case $`p \nmid N` — the coprimality being carried by the
+existence of the twist {lean}`σ` rather than stated separately (equivalently, by
+{name}`Matrix.SpecialLinearGroup.isCoprime_row`, the bottom-row entries are coprime).
 
-The inclusion `⊆` is `exists_mem_Gamma1_natDiagGL_mul_primeRep` and is where primality enters;
-`⊇` is `natDiagGL_mul_mapGL_T_zpow` on the upper-triangular cosets and
-`exists_mem_Gamma1_natDiagGL_mul_eq_primeRep_none` on the twisted one. That the union is disjoint
-is `op_primeRep_smul_injective`, which only needs `1 < p`. -/
+The inclusion $`\subseteq` is {name}`exists_mem_Gamma1_natDiagGL_mul_primeRep` and is where
+primality enters; $`\supseteq` is {name}`natDiagGL_mul_mapGL_T_zpow` on the upper-triangular cosets
+and {name}`exists_mem_Gamma1_natDiagGL_mul_eq_primeRep_none` on the twisted one. That the union is
+disjoint is {name}`op_primeRep_smul_injective`, which only needs $`1 < p`. -/
 theorem doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime (hp : p.Prime)
     (hσ10 : σ 1 0 = (N : ℤ)) (hσ11 : σ 1 1 = (p : ℤ)) :
     doubleCoset (natDiagGL 2 ![1, p]) ((Gamma1 N).map (mapGL ℚ)) ((Gamma1 N).map (mapGL ℚ)) =
@@ -400,9 +436,10 @@ theorem doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime (hp : p.Prime)
         Subgroup.mem_map_of_mem _ (T_zpow_mem_Gamma1 N _), by
         rw [one_mul, primeRep_some, natDiagGL_mul_mapGL_T_zpow b]⟩
 
-/-- The decomposition of `doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime`, read at the
-chosen representative `D.out` of `diagCosetGamma1 N p` — the shape the slash-sum machinery of
-`HeckeSlash/Independence.lean` consumes. -/
+/-- The decomposition of {name}`doubleCoset_natDiagGL_eq_iUnion_rightCosets_of_prime`, read at the
+chosen representative {lean}`(diagCosetGamma1 N p).out` of {lean}`diagCosetGamma1 N p` — the shape
+the slash-sum machinery of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence` consumes. -/
 theorem doubleCoset_out_diagCosetGamma1_eq_iUnion_rightCosets_of_prime (hp : p.Prime)
     (hσ10 : σ 1 0 = (N : ℤ)) (hσ11 : σ 1 1 = (p : ℤ)) :
     doubleCoset ((diagCosetGamma1 N p).out : GL (Fin 2) ℚ)

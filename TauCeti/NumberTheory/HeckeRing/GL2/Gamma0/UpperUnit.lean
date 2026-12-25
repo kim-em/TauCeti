@@ -10,67 +10,82 @@ public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Basic
 -- matrix are mutually inverse mod `N`.
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The upper-left unit character of `Δ₀(N)`
+# The upper-left unit character of $`\Delta_0(N)`
 
-An element of `Δ₀(N)` is an integral matrix, upper-triangular modulo `N`, whose upper-left
-entry is a unit mod `N`. Reducing that entry gives a map
+An element of $`\Delta_0(N)` is an integral matrix, upper-triangular modulo $`N`, whose upper-left
+entry is a unit mod $`N`. Reducing that entry gives a map
 
 ```
 Δ₀(N) → (ZMod N)ˣ
 ```
 
-which is multiplicative, because the lower-left entry vanishes mod `N` and so the cross term
-in the product drops out. This is the `Δ₀(N)` counterpart of Mathlib's `Gamma0Map`, which
-takes the *lower-right* entry of an element of `Γ₀(N)`; on `Γ₀(N)` the two are inverse to one
-another, since `ad ≡ 1` there.
+which is multiplicative, because the lower-left entry vanishes mod $`N` and so the cross term in the
+product drops out. This is the $`\Delta_0(N)` counterpart of Mathlib's
+{name (full := CongruenceSubgroup.Gamma0Map)}`Gamma0Map`, which takes the _lower-right_ entry of an
+element of $`\Gamma_0(N)`; on $`\Gamma_0(N)` the two are inverse to one another, since
+$`ad \equiv 1` there.
 
-Composing with `χ : (ZMod N)ˣ →* ℂˣ` gives the twisting character of the `χ`-twisted Hecke
-ring. It is **not** an extension of the nebentypus: `Delta0UpperUnit_mapGL` says that on
-`Γ₀(N)` the composite `χ ∘ Delta0UpperUnit` restricts to the *inverse* of
-`χ ∘ (Gamma0Map N).toHomUnits`, which is the character `modFormCharSpace` is defined by.
+Composing with {forward_lean}`(χ : (ZMod N)ˣ →* ℂˣ)` gives the twisting character of the
+$`\chi`-twisted Hecke ring. It is *not* an extension of the nebentypus:
+{forward (full := HeckeRing.GL2.Delta0UpperUnit_mapGL)}`Delta0UpperUnit_mapGL` says that on
+$`\Gamma_0(N)` the composite $`\chi \circ \operatorname{Delta0UpperUnit}` restricts to the _inverse_
+of
+{forward_lean}`(χ : (ZMod N)ˣ →* ℂˣ) ∘ (CongruenceSubgroup.Gamma0Map N).toHomUnits`, which is the
+character
+{name (scope := "TauCeti.NumberTheory.ModularForms.DiamondOperators")}`TauCeti.modFormCharSpace` is
+defined by.
 
-The inverse is the convention, not an accident. The twisted double-coset operator *divides*
-by the character — each representative contributes `χ(·)⁻¹ • (f ∣[k] ·)` — so the value that
-has to be attached to a monoid element is the reciprocal of the one attached to a group
-element acting on forms. Reading `Delta0UpperUnit` as an extension of the nebentypus and
-dropping the inverse would negate every twist downstream.
+The inverse is the convention, not an accident. The twisted double-coset operator _divides_ by the
+character — each representative contributes $`\chi(\cdot)^{-1} \cdot (f \mid[k] \cdot)` — so the
+value that has to be attached to a monoid element is the reciprocal of the one attached to a group
+element acting on forms. Reading {forward_lean (ns := HeckeRing.GL2)}`Delta0UpperUnit` as an
+extension of the nebentypus and dropping the inverse would negate every twist downstream.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Delta0UpperUnit`: the monoid homomorphism `Δ₀(N) →* (ZMod N)ˣ`.
+* {name}`HeckeRing.GL2.Delta0UpperUnit`: the monoid homomorphism from $`\Delta_0(N)` to
+  $`(\mathbb{Z}/N\mathbb{Z})^\times`.
 
 ## Main results
 
-* `HeckeRing.GL2.Delta0UpperUnit_apply_val`: *any* integral witness computes it. The
+* {name}`HeckeRing.GL2.Delta0UpperUnit_apply_val`: _any_ integral witness computes it. The
   definition has to choose a witness, but the witness is unique, so no consumer needs the
   chosen one.
-* `HeckeRing.GL2.mapGL_mem_Delta0`: `Γ₀(N)` lands in `Δ₀(N)`, so the comparison below needs
-  no membership hypothesis.
-* `HeckeRing.GL2.Delta0UpperUnit_mapGL`: on `Γ₀(N)` it is inverse to `Gamma0Map`.
-* `HeckeRing.GL2.adjugate_mapGL_mem_Delta0`: the adjugate of a `Γ₀(N)` matrix
-  is again in `Δ₀(N)`, being the image of another `Γ₀(N)` element.
-* `HeckeRing.GL2.Delta0UpperUnit_adjugate_mapGL`: on the adjugate the upper-left unit is
-  `Gamma0Map` itself rather than its inverse — the second, non-inverted face of the
-  character.
+* {name}`HeckeRing.GL2.mapGL_mem_Delta0`: $`\Gamma_0(N)` lands in $`\Delta_0(N)`, so the comparison
+  below needs no membership hypothesis.
+* {forward}`HeckeRing.GL2.Delta0UpperUnit_mapGL`: on $`\Gamma_0(N)` it is inverse to
+  {name (full := CongruenceSubgroup.Gamma0Map)}`Gamma0Map`.
+* {forward}`HeckeRing.GL2.adjugate_mapGL_mem_Delta0`: the adjugate of a $`\Gamma_0(N)` matrix
+  is again in $`\Delta_0(N)`, being the image of another $`\Gamma_0(N)` element.
+* {forward}`HeckeRing.GL2.Delta0UpperUnit_adjugate_mapGL`: on the adjugate the upper-left unit is
+  {name (full := CongruenceSubgroup.Gamma0Map)}`Gamma0Map` itself rather than its inverse — the
+  second, non-inverted face of the character.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5 (Hecke operators with nebentypus).
-* Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck),
-  [`HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean`](https://github.com/CBirkbeck/AINTLIB) at
-  commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, declarations `delta0IntegralMatrix`,
-  `delta0UpperUnit` and `delta0NebentypusDeltaChar`. Twelve source declarations are bundled
-  here into one `MonoidHom` with a witness-free eliminator; the source states its API against
-  a chosen `Classical.choose` witness instead.
-* The adjugate comparison `Delta0UpperUnit_adjugate_mapGL` follows `char_bridge` in the same
-  project's
-  [`HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean`](https://github.com/CBirkbeck/AINTLIB)
-  at the same commit. The source works with an explicit integral adjugate; here
-  `Matrix.GeneralLinearGroup.adjugate_eq_inv_iff` reduces it to the already-proved
-  `Delta0UpperUnit_mapGL` at `γ⁻¹`.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5 (Hecke operators with nebentypus).
+* Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck),
+  [HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean](https://github.com/CBirkbeck/AINTLIB) at commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], declarations delta0IntegralMatrix,
+  delta0UpperUnit and delta0NebentypusDeltaChar. Twelve source declarations are bundled here
+  into one {name}`MonoidHom` with a witness-free eliminator; the source states its API against a
+  chosen {name}`Classical.choose` witness instead.
+* The adjugate comparison
+  {forward (full := HeckeRing.GL2.Delta0UpperUnit_adjugate_mapGL)}`Delta0UpperUnit_adjugate_mapGL`
+  follows the source lemma [char\_bridge][AINTLIB-63] in the same project's
+  [HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean](https://github.com/CBirkbeck/AINTLIB) at
+  the same commit. The source works with an explicit integral adjugate; here
+  {name}`Matrix.GeneralLinearGroup.adjugate_eq_inv_iff` reduces it to the already-proved
+  {forward (full := HeckeRing.GL2.Delta0UpperUnit_mapGL)}`Delta0UpperUnit_mapGL` at $`\gamma^{-1}`.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AINTLIB-63]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean#L63
 -/
 
 public section
@@ -83,12 +98,12 @@ namespace HeckeRing.GL2
 
 variable (N : ℕ)
 
-/-- **On `Γ₀(N)` the upper-left unit inverts `Gamma0Map`.** The determinant is one and the
-lower-left entry vanishes mod `N`, so `ad ≡ 1`: the upper-left unit of `γ` viewed in `Δ₀(N)`
-is the inverse of the lower-right unit Mathlib's `Gamma0Map` records.
+/-- *On $`\Gamma_0(N)` the upper-left unit inverts {name}`Gamma0Map`.* The determinant is one and
+the lower-left entry vanishes mod {lean}`N`, so $`ad \equiv 1`: the upper-left unit of {lean}`γ`
+viewed in $`\Delta_0(N)` is the inverse of the lower-right unit Mathlib's {name}`Gamma0Map` records.
 
-So `Delta0UpperUnit` does **not** extend the nebentypus along `Gamma0Map`; it restricts to the
-inverse of it. That is the convention the twisted Hecke ring wants, because the twisted
+So {name}`Delta0UpperUnit` does *not* extend the nebentypus along {name}`Gamma0Map`; it restricts to
+the inverse of it. That is the convention the twisted Hecke ring wants, because the twisted
 double-coset operator divides by the character rather than multiplying by it. -/
 @[simp] lemma Delta0UpperUnit_mapGL (γ : Gamma0 N) :
     Delta0UpperUnit N ⟨_, mapGL_mem_Delta0 N γ⟩ = ((Gamma0Map N).toHomUnits γ)⁻¹ := by
@@ -101,16 +116,16 @@ double-coset operator divides by the character rather than multiplying by it. -/
   simpa only [MonoidHom.coe_mk, OneHom.coe_mk] using
     intCast_apply_zero_zero_mul_apply_one_one_of_mem_Gamma0 (M := N) γ.property
 
-/-- The adjugate of a `Γ₀(N)` matrix again lies in `Δ₀(N)`: it is the image of `γ⁻¹`, which is
-in `Γ₀(N)` because that is a subgroup. -/
+/-- The adjugate of a $`\Gamma_0(N)` matrix again lies in $`\Delta_0(N)`: it is the image of
+$`\gamma^{-1}`, which is in $`\Gamma_0(N)` because that is a subgroup. -/
 lemma adjugate_mapGL_mem_Delta0 (γ : Gamma0 N) :
     ((mapGL ℚ (γ : SL(2, ℤ))).adjugate : GL (Fin 2) ℚ) ∈ Delta0 N := by
   rw [adjugate_mapGL]
   exact mapGL_mem_Delta0 N γ⁻¹
 
-/-- **The adjugate half of the comparison.** On `Γ₀(N)` the upper-left unit of the *adjugate*
-is `Gamma0Map` itself, not its inverse: the adjugate is the image of `γ⁻¹`, and
-`Delta0UpperUnit_mapGL` inverts once more. Together the two pin down both faces of the
+/-- *The adjugate half of the comparison.* On $`\Gamma_0(N)` the upper-left unit of the _adjugate_
+is {name}`Gamma0Map` itself, not its inverse: the adjugate is the image of $`\gamma^{-1}`, and
+{name}`Delta0UpperUnit_mapGL` inverts once more. Together the two pin down both faces of the
 character. -/
 -- This is the `@[simp]` half of the pair and `Matrix.SpecialLinearGroup.adjugate_mapGL` is not:
 -- that lemma's left-hand side occurs inside this one's, so tagging both would leave this

@@ -10,36 +10,39 @@ public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.RankTwo
 import TauCeti.LinearAlgebra.Charpoly.FinrankTwo
 import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-two Galois representations: recognition by Frobenius traces and determinants
 
-Let `F` be a number field and `G_F` its absolute Galois group. For continuous representations of
-`G_F` on free modules of rank two over a Hausdorff topological commutative ring `A`, the
-characteristic polynomial at `g` is `X ^ 2 - tr X + det`, so equality of traces and determinants
-at `g` is equality of characteristic polynomials there
-(`LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two`). Frobenius lifts above a set `Pl` of
-places of Dirichlet density one are dense in `G_F` (`TauCeti.GaloisRep.dense_frobeniusSet`), and at
-a place where both representations are unramified all Frobenius lifts have the same
-characteristic polynomial (`TauCeti.ContinuousRep.charpoly_map_eq_of_mem_frobeniusSet`). Hence two
-such representations, unramified on `Pl`, with equal Frobenius traces and determinants on `Pl`
+Let $`F` be a number field and $`G_F` its absolute Galois group. For continuous representations of
+$`G_F` on free modules of rank two over a Hausdorff topological commutative ring $`A`, the
+characteristic polynomial at $`g` is $`X^2 - tr X + \det`, so equality of traces and determinants at
+$`g` is equality of characteristic polynomials there
+({name}`LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two`). Frobenius lifts above a set $`Pl` of
+places of Dirichlet density one are dense in $`G_F` ({name}`TauCeti.GaloisRep.dense_frobeniusSet`),
+and at a place where both representations are unramified all Frobenius lifts have the same
+characteristic polynomial ({name}`TauCeti.ContinuousRep.charpoly_map_eq_of_mem_frobeniusSet`). Hence
+two such representations, unramified on $`Pl`, with equal Frobenius traces and determinants on $`Pl`
 have equal characteristic polynomials everywhere, and over a Hausdorff topological field their
-semisimplifications are equivalent. No invertibility of `2` is needed, unlike the trace-only test,
+semisimplifications are equivalent. No invertibility of $`2` is needed, unlike the trace-only test,
 and no finiteness of the ramification sets is assumed.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.charpoly_eq_of_trace_eq_of_det_eq_of_frobeniusSet`,
-  `TauCeti.ContinuousRep.charpoly_eq_of_frobenius_trace_eq_of_det_eq`: equality of the
+* {forward}`TauCeti.ContinuousRep.charpoly_eq_of_trace_eq_of_det_eq_of_frobeniusSet`,
+  {forward}`TauCeti.ContinuousRep.charpoly_eq_of_frobenius_trace_eq_of_det_eq`: equality of the
   characteristic polynomials everywhere, from agreement on the Frobenius set, resp. from
-  unramifiedness on `Pl` and agreement at one Frobenius lift above each place of `Pl`.
-* `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_frobeniusSet`,
-  `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_frobenius_trace_eq_of_det_eq`:
+  unramifiedness on $`Pl` and agreement at one Frobenius lift above each place of $`Pl`.
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_frobeniusSet`,
+  {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_frobenius_trace_eq_of_det_eq`:
   over a Hausdorff topological field, the semisimplifications are equivalent.
 
 ## References
 
-* L. V. Dieulefait and A. M. Pacetti, *A simplified proof of Serre's conjecture*,
+* L. V. Dieulefait and A. M. Pacetti, _A simplified proof of Serre's conjecture_,
   arXiv:2108.07577v2, Remark 4, p. 7.
 -/
 
@@ -62,10 +65,10 @@ variable {A M₁ M₂ : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalR
   {ρ₁ : ContinuousRep (Field.absoluteGaloisGroup F) A M₁}
   {ρ₂ : ContinuousRep (Field.absoluteGaloisGroup F) A M₂}
 
-/-- **Rank-two recognition on Frobenius elements, characteristic polynomials.** Two continuous
-representations of `G_F` on free modules of rank two over a Hausdorff topological commutative ring,
+/-- *Rank-two recognition on Frobenius elements, characteristic polynomials.* Two continuous
+representations of $`G_F` on free modules of rank two over a Hausdorff topological commutative ring,
 with the same traces and determinants at every arithmetic Frobenius lift above a set of places of
-Dirichlet density one, have the same characteristic polynomial at every `g`. -/
+Dirichlet density one, have the same characteristic polynomial at every {lean}`g`. -/
 theorem charpoly_eq_of_trace_eq_of_det_eq_of_frobeniusSet (h₁ : finrank A M₁ = 2)
     (h₂ : finrank A M₂ = 2) (hPl : NumberField.Set.HasDirichletDensity Pl 1)
     (htr : ∀ Φ ∈ GaloisRep.frobeniusSet Pl,
@@ -76,11 +79,11 @@ theorem charpoly_eq_of_trace_eq_of_det_eq_of_frobeniusSet (h₁ : finrank A M₁
     (ρ₁ g).charpoly = (ρ₂ g).charpoly :=
   charpoly_eq_of_trace_eq_of_det_eq_of_dense h₁ h₂ (GaloisRep.dense_frobeniusSet hPl) htr hdet g
 
-/-- **Rank-two recognition by Frobenius traces and determinants, characteristic polynomials.** Let
-two continuous representations of `G_F` on free modules of rank two over a Hausdorff topological
-commutative ring be unramified at every place of a set `Pl` of Dirichlet density one, with the same
-trace and determinant at one Frobenius lift above each place of `Pl`. Then they have the same
-characteristic polynomial at every `g`. -/
+/-- *Rank-two recognition by Frobenius traces and determinants, characteristic polynomials.* Let two
+continuous representations of $`G_F` on free modules of rank two over a Hausdorff topological
+commutative ring be unramified at every place of a set {lean}`Pl` of Dirichlet density one, with the
+same trace and determinant at one Frobenius lift above each place of {lean}`Pl`. Then they have the
+same characteristic polynomial at every {lean}`g`. -/
 theorem charpoly_eq_of_frobenius_trace_eq_of_det_eq (h₁ : finrank A M₁ = 2)
     (h₂ : finrank A M₂ = 2) (hPl : NumberField.Set.HasDirichletDensity Pl 1)
     (hρ₁ : ∀ v ∈ Pl, ρ₁.IsUnramifiedAt v) (hρ₂ : ∀ v ∈ Pl, ρ₂.IsUnramifiedAt v)
@@ -111,8 +114,8 @@ variable {k V₁ V₂ : Type*} [Field k] [TopologicalSpace k] [IsTopologicalRing
   {σ₁ : ContinuousRep (Field.absoluteGaloisGroup F) k V₁}
   {σ₂ : ContinuousRep (Field.absoluteGaloisGroup F) k V₂}
 
-/-- **Rank-two recognition on Frobenius elements.** Over a Hausdorff topological field, two
-continuous two-dimensional representations of `G_F` with the same traces and determinants at
+/-- *Rank-two recognition on Frobenius elements.* Over a Hausdorff topological field, two
+continuous two-dimensional representations of $`G_F` with the same traces and determinants at
 every arithmetic Frobenius lift above a set of places of Dirichlet density one have equivalent
 semisimplifications. -/
 theorem nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_frobeniusSet
@@ -127,10 +130,10 @@ theorem nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_frobeniusSet
   nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_dense h₁ h₂
     (GaloisRep.dense_frobeniusSet hPl) htr hdet
 
-/-- **Rank-two recognition by Frobenius traces and determinants.** Over a Hausdorff topological
-field, let two continuous two-dimensional representations of `G_F` be unramified at every place of
-a set `Pl` of Dirichlet density one, with the same trace and determinant at one Frobenius lift
-above each place of `Pl`. Then their semisimplifications are equivalent. -/
+/-- *Rank-two recognition by Frobenius traces and determinants.* Over a Hausdorff topological
+field, let two continuous two-dimensional representations of $`G_F` be unramified at every place of
+a set {lean}`Pl` of Dirichlet density one, with the same trace and determinant at one Frobenius lift
+above each place of {lean}`Pl`. Then their semisimplifications are equivalent. -/
 theorem nonempty_equiv_semisimplification_of_frobenius_trace_eq_of_det_eq
     (h₁ : finrank k V₁ = 2) (h₂ : finrank k V₂ = 2)
     (hPl : NumberField.Set.HasDirichletDensity Pl 1)

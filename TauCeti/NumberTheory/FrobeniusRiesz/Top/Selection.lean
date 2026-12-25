@@ -12,6 +12,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 
+set_option doc.verso true
+
 /-!
 # Selecting tops for cyclic Frobenius averages
 
@@ -20,7 +22,7 @@ other cosets. This profile gives nontrivial cyclic characters positive weight in
 Frobenius average. At the dyadic host scales, the same selection gives the required
 precision in the coset counts and a small logarithmically weighted count of bad positions.
 
-The weighted bad-orbit count follows Levent Alpöge's `Formalism.MainNotions.J.tops_exist_of`
+The weighted bad-orbit count follows Levent Alpöge's lemma on the existence of tops
 in [`GandSa.lean`][alpoege-rh], where the sampling profile is uniform.
 
 [alpoege-rh]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/AdmissibleParameterJoins/GandSa.lean
@@ -35,8 +37,8 @@ namespace Subgroup
 variable {A : Type*} [Group A]
 
 open Classical in
-/-- The independent selection measure on subsets of `A` (represented by Boolean functions),
-with inclusion probability `δ` on `H` and `3δ/4` off `H`. -/
+/-- The independent selection measure on subsets of {lean}`A` (represented by Boolean functions),
+with inclusion probability {lean}`δ` on {lean}`H` and $`3\delta/4` off {lean}`H`. -/
 noncomputable def cyclicTopSelectionMeasure [Fintype A] (H : Subgroup A) (δ : unitInterval) :
     Measure (A → Bool) :=
   Measure.pi fun a ↦ bernoulliMeasure true false
@@ -90,8 +92,8 @@ private theorem cyclicTopSelectionMeasure_eq_pi [Fintype A] (H : Subgroup A) [H.
   · simp only [cyclicTopProfile, ite_eq_right h, ite_eq_right (ha.not.mpr h)]
 
 open Classical in
-/-- The expected size for the two-level profile is between `3D/4` and `D`, where
-`D = δ * |A|`. Express its normalizing sum in terms of the index. -/
+/-- The expected size for the two-level profile is between $`3D/4` and $`D`, where
+$`D = \delta \cdot |A|`. Express its normalizing sum in terms of the index. -/
 private theorem cyclicTopProfile_sum_and_mean_bounds [Fintype A] (H : Subgroup A) [H.Normal]
     [Fintype (A ⧸ H)] (δ : unitInterval) :
     let s := ∑ q : A ⧸ H, (cyclicTopProfile q : ℝ)
@@ -126,11 +128,12 @@ private theorem cyclicTopProfile_sum_and_mean_bounds [Fintype A] (H : Subgroup A
   · nlinarith only [mul_nonneg hδm (sub_nonneg.mpr ho)]
 
 open Classical in
-/-- If the total sampling scale `δ * |A|` is at least `64 * [A : H]²`, with probability
-at least `1/2` the sample has size between `δ * |A| / 2` and `3 * δ * |A| / 2`. Its coset
-counts approximate the shares in ratio `4 : 3`, and its weighted bad count is at most
-`8 * p * |S|` times the total weight. The probability of being selected and bad at an index
-must be at most `p` times the selection probability. Bad events may depend on the entire sample. -/
+/-- If the total sampling scale $`\delta \cdot |A|` is at least $`64 \cdot [A : H]^2`, with
+probability at least $`1/2` the sample has size between $`\delta \cdot |A| / 2` and
+$`3 \cdot \delta \cdot |A| / 2`. Its coset counts approximate the shares in ratio $`4 : 3`, and its
+weighted bad count is at most $`8 \cdot p \cdot |S|` times the total weight. The probability of
+being selected and bad at an index must be at most {lean}`p` times the selection probability. Bad
+events may depend on the entire sample. -/
 theorem half_le_measureReal_cyclicTopSelection [Fintype A] (H : Subgroup A) [H.Normal]
     (δ : unitInterval) (hsize : 64 * (H.index : ℝ) ^ 2 ≤ (δ : ℝ) * Fintype.card A)
     {ι : Type*} (I : Finset ι) {w : ι → ℝ} (hw : ∀ i ∈ I, 0 ≤ w i)
@@ -197,11 +200,12 @@ end Subgroup
 namespace TauCeti
 
 open Classical in
-/-- At the dyadic host scales, the `4 : 3` selection simultaneously attains the top density,
-coset precision and weighted bad-top bound. Here `I` is any set of primes up to the thin
-cutoff `exp (x ^ (ε / 3))`; the joint probability that a position is selected and bad at
-`p ∈ I` is at most `C / x²` times its probability of selection. The threshold depends
-only on `ε`, the index `o` and this constant `C`, not on the group, the primes or the events. -/
+/-- At the dyadic host scales, the $`4 : 3` selection simultaneously attains the top density, coset
+precision and weighted bad-top bound. Here $`I` is any set of primes up to the thin cutoff
+$`\exp (x^{\varepsilon / 3})`; the joint probability that a position is selected and bad at
+$`p \in I` is at most $`C / x^2` times its probability of selection. The threshold depends only on
+{lean}`ε`, the index {lean}`o` and this constant {lean}`C`, not on the group, the primes or the
+events. -/
 theorem eventually_half_le_measureReal_cyclicTopSelection (o : ℕ) (C : NNReal) {ε : ℝ}
     (hε : 0 < ε) : ∀ᶠ x : ℝ in atTop, ∃ δ : unitInterval, (δ : ℝ) = x ^ (-ε / 8) ∧
       ∀ {A : Type*} [Group A] [Fintype A] (H : Subgroup A) [H.Normal],

@@ -14,48 +14,52 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.NumberTheory.GeometricSieve.PointsModPrime
 import TauCeti.NumberTheory.MvPolynomial.ZModZeroCount
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local density of values divisible by `p²`
+# Local density of values divisible by $`p^2`
 
-Let `f ∈ ℤ[x₁, …, xₙ]` be coprime over `ℚ` to its partial derivative `∂f/∂xᵢ` in one variable.
-Then there is a constant `C`, depending only on `f`, such that for every prime `p` the residues
-`v ∈ (ℤ ⧸ p²)ⁿ` with `f(v) ≡ 0 (mod p²)` number at most `C · p ^ (2n - 2)`, a proportion at most
-`C / p²` of all residues; in terms of the Haar probability measure on `ℤ_pⁿ`, the set where
-`p² ∣ f` has measure `O(p⁻²)`, uniformly in `p`. This is the uniformity
-estimate that makes the Euler products `∏_p (1 - μ_p(p² ∣ f))` of squarefree sieves converge. It
+Let $`f \in \mathbb{Z}[x_1, \ldots, x_n]` be coprime over $`\mathbb{Q}` to its partial derivative
+$`\partial f/\partial x_i` in one variable. Then there is a constant $`C`, depending only on $`f`,
+such that for every prime $`p` the residues $`v \in (\mathbb{Z} / p^2)^n` with
+$`f(v) \equiv 0 (\operatorname{mod}(p^2))` number at most $`C \cdot p^{2n - 2}`, a proportion at
+most $`C / p^2` of all residues; in terms of the Haar probability measure on $`\mathbb{Z}_p^n`, the
+set where $`p^2 \mid f` has measure $`O(p^{-2})`, uniformly in $`p`. This is the uniformity estimate
+that makes the Euler products $`\prod_p (1 - \mu_p(p^2 \mid f))` of squarefree sieves converge. It
 is applied to the discriminants of binary quartic and binary cubic forms in
-`TauCeti.NumberTheory.BinaryQuartic.DiscriminantDensity` and
-`TauCeti.NumberTheory.ArithmeticStatistics.Cubic.DiscriminantDensity`.
+{module -checked}`TauCeti.NumberTheory.BinaryQuartic.DiscriminantDensity` and
+{module -checked}`TauCeti.NumberTheory.ArithmeticStatistics.Cubic.DiscriminantDensity`.
 
-Sort the zeros of `f` modulo `p²` by their reductions `a` modulo `p`: those above `a` are the zero
-lifts `MvPolynomial.zeroLifts f p 1 a`, and there are none unless `f(a) ≡ 0 (mod p)`. The zeros
-`a` modulo `p` split into two kinds:
+Sort the zeros of $`f` modulo $`p^2` by their reductions $`a` modulo $`p`: those above $`a` are the
+zero lifts {forward_lean}`MvPolynomial.zeroLifts f p 1 a`, and there are none unless
+$`f(a) \equiv 0 (\operatorname{mod}(p))`. The zeros $`a` modulo $`p` split into two kinds:
 
-* `a` is singular, so in particular a common zero of `f` and `∂ᵢf` modulo `p`. Over `ℚ`, the
-  coprime `f` and `∂ᵢf` cut out a locus of dimension at most `n - 2`
-  (`Ideal.ringKrullDim_quotient_span_pair_add_two_le_of_isRelPrime`), so by the uniform bound for
-  points modulo large primes there are `O(p ^ (n - 2))` such `a`, each with at most `pⁿ` zero
-  lifts (`MvPolynomial.natCard_zeroLifts_of_isSingularMod`).
-* `a` is smooth. There are `O(p ^ (n - 1))` zeros of `f` modulo `p`, and each smooth one has
-  exactly `pⁿ⁻¹` zero lifts (`MvPolynomial.natCard_zeroLifts_of_not_isSingularMod`): this is
-  Hensel's lemma modulo `p²`.
+* $`a` is singular, so in particular a common zero of $`f` and $`\partial_i f` modulo $`p`. Over
+  $`\mathbb{Q}`, the coprime $`f` and $`\partial_i f` cut out a locus of dimension at most $`n - 2`
+  ({name}`Ideal.ringKrullDim_quotient_span_pair_add_two_le_of_isRelPrime`), so by the uniform bound
+  for points modulo large primes there are $`O(p^{n - 2})` such $`a`, each with at most $`p^n` zero
+  lifts ({name}`MvPolynomial.natCard_zeroLifts_of_isSingularMod`).
+* $`a` is smooth. There are $`O(p^{n - 1})` zeros of $`f` modulo $`p`, and each smooth one has
+  exactly $`p^{n-1}` zero lifts ({name}`MvPolynomial.natCard_zeroLifts_of_not_isSingularMod`): this
+  is Hensel's lemma modulo $`p^2`.
 
 The finitely many primes below the thresholds of the point counts contribute at most
-`p ^ (2n)` residues each and are absorbed into `C`. Primitivity of `f` is not needed for this
-reason: a prime dividing every coefficient of `f` is one of those finitely many primes.
+$`p^{2n}` residues each and are absorbed into $`C`. Primitivity of $`f` is not needed for this
+reason: a prime dividing every coefficient of $`f` is one of those finitely many primes.
 
 ## Main results
 
-* `TauCeti.GeometricSieve.exists_sq_mul_ncard_zmod_sq_points_le`: the bound
-  `p² · #{v ∈ (ℤ ⧸ p²)ⁿ : f(v) = 0} ≤ C · p ^ (2n)` for every prime `p`.
+* {forward}`TauCeti.GeometricSieve.exists_sq_mul_ncard_zmod_sq_points_le`: the bound
+  $`p^2 \cdot \#\{v \in (\mathbb{Z} / p^2)^n : f(v) = 0\} \le C \cdot p^{2n}` for every prime $`p`.
 
 ## References
 
 * M. Bhargava and A. Shankar, *Binary quartic forms having bounded invariants, and the
   boundedness of the average rank of elliptic curves*, Ann. of Math. 181 (2015), 191–242, proof of
   Theorem 2.21, display (43).
-* B. Poonen, *Squarefree values of multivariable polynomials*, Duke Math. J. 118 (2003), 353–373.
+* B. Poonen, _Squarefree values of multivariable polynomials_, Duke Math. J. 118 (2003), 353–373.
 * M. Bhargava, *The geometric sieve and the density of squarefree values of invariant
   polynomials*, arXiv:1402.0031, Lemma 3.6.
 -/
@@ -69,9 +73,10 @@ namespace TauCeti.GeometricSieve
 
 variable {σ : Type*}
 
-/-- The point counts modulo `p` behind the local density: if `f` is coprime over `ℚ` to `∂ᵢf`,
-the common zeros of `f` and `∂ᵢf` in `(ℤ ⧸ p)ⁿ` number `O(p ^ (n - 2))` and the zeros of `f`
-number `O(p ^ (n - 1))`, for all large primes `p`. -/
+/-- The point counts modulo $`p` behind the local density: if {lean}`f` is coprime over
+$`\mathbb{Q}` to $`\partial_i f`, the common zeros of {lean}`f` and $`\partial_i f` in
+$`(\mathbb{Z} / p)^n` number $`O(p^{n - 2})` and the zeros of {lean}`f` number $`O(p^{n - 1})`, for
+all large primes $`p`. -/
 private theorem exists_ncard_zmod_points_mul_le [Finite σ] {f : MvPolynomial σ ℤ} {i : σ}
     (hf : IsRelPrime (map (Int.castRingHom ℚ) f) (pderiv i (map (Int.castRingHom ℚ) f))) :
     ∃ K M₀ : ℕ, ∀ p : ℕ, p.Prime → M₀ < p →
@@ -99,10 +104,12 @@ private theorem exists_ncard_zmod_points_mul_le [Finite σ] {f : MvPolynomial σ
     (hK₁ p hp ((le_max_left _ _).trans_lt hpM)).trans
       (Nat.mul_le_mul_right _ (le_max_left _ _))⟩⟩
 
-/-- **Local density of values divisible by `p²`.** Let `f ∈ ℤ[σ]`, with `σ` finite of cardinality
-`n`, be coprime over `ℚ` to its partial derivative `∂ᵢf` in some variable `i`. Then there is a
-constant `C` such that for every prime `p`, the residues `v ∈ (ℤ ⧸ p²)ⁿ` with `f(v) = 0` satisfy
-`p² · #{v} ≤ C · p ^ (2n)`: they make up a proportion at most `C / p²` of all residues. -/
+/-- *Local density of values divisible by $`p^2`.* Let $`f \in \mathbb{Z}[\sigma]`, with {lean}`σ`
+finite of cardinality $`n`, be coprime over $`\mathbb{Q}` to its partial derivative $`\partial_i f`
+in some variable {lean}`i`. Then there is a constant {name}`C` such that for every prime $`p`, the
+residues $`v \in (\mathbb{Z} / p^2)^n` with $`f(v) = 0` satisfy
+$`p^2 \cdot \#\{v\} \le C \cdot p^{2n}`: they make up a proportion at most $`C / p^2` of all
+residues. -/
 theorem exists_sq_mul_ncard_zmod_sq_points_le [Finite σ] (f : MvPolynomial σ ℤ) (i : σ)
     (hf : IsRelPrime (map (Int.castRingHom ℚ) f) (pderiv i (map (Int.castRingHom ℚ) f))) :
     ∃ C : ℕ, ∀ p : ℕ, p.Prime →

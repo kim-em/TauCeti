@@ -15,18 +15,23 @@ import TauCeti.NumberTheory.FrobeniusRiesz.Top.Comparison
 import TauCeti.NumberTheory.FrobeniusRiesz.Translate.Average
 import TauCeti.NumberTheory.MulChar.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The error bracket from Frobenius Riesz sums on translates
 
 Replace the thick caps by a common cap and average over the translate subgroup. The remaining
-characters descend to the quotient of the top subgroup. Its `4 : 3` coset profile gives the
+characters descend to the quotient of the top subgroup. Its $`4 : 3` coset profile gives the
 positive weights of the cyclic family, after charging the norms of the other survivors.
 
-This is the translate comparison of Levent Alpöge's `Deduction.CharacterBalanceMoves.core`
-and `Deduction.CharacterBalanceMoves.one_char` in `ChCore.lean` of the
+This is the translate comparison of Levent Alpöge's
+[Deduction.CharacterBalanceMoves.core][ChCore-283] and
+[Deduction.CharacterBalanceMoves.one\_char][ChCore-202] in the source file ChCore.lean of the
 [published formalization][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+[ChCore-283]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L283
+[ChCore-202]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L202
 -/
 
 public section
@@ -40,7 +45,7 @@ variable {N : ℕ} [NeZero N] {G κ : Type*} [CommGroup G]
 
 open scoped Classical in
 /-- The compensated Frobenius Riesz sums at the translates are the real parts of the character
-averages, so the bound `Err` at every translate bounds their average. -/
+averages, so the bound {lean}`Err` at every translate bounds their average. -/
 private theorem re_expect_sum_frobeniusRieszCharAverage_le {ι : Type*} [Fintype ι] [Nonempty ι]
     [Fintype G] (f : (ZMod N)ˣ →* G) (hf : Function.Surjective f) (q : G →* ℂˣ) (hq : q * q = 1)
     {c : G} (hc : q c ≠ 1) (S : Finset G) (steps : Finset κ) (a : G → ℝ)
@@ -279,13 +284,13 @@ end MonoidHom
 namespace TauCeti.PrimitiveDirichletCharacter
 
 open scoped Classical in
-/-- An upper bound `Err` for the compensated Frobenius Riesz sum at every translate gives a
-lower bound on `Err` in terms of the weighted cyclic-family remainder, less the norms of the
-discarded remainders and a power error. Here `S` is the set of tops, `T` the thick set, `b` the
-common thick cap, `D` the cap width, and `X / 3` the starting point for the thin-cap saving `E`.
-The threshold is uniform in the finite cyclotomic quotient, the cap functions and the chain
-length. The normalization divides by the full nonidentity coset of the quadratic kernel,
-not just the thick points of the translate. -/
+/-- An upper bound $`\mathrm{Err}` for the compensated Frobenius Riesz sum at every translate gives
+a lower bound on $`\mathrm{Err}` in terms of the weighted cyclic-family remainder, less the norms of
+the discarded remainders and a power error. Here $`S` is the set of tops, $`T` the thick set, $`b`
+the common thick cap, $`D` the cap width, and $`X / 3` the starting point for the thin-cap saving
+$`E`. The threshold is uniform in the finite cyclotomic quotient, the cap functions and the chain
+length. The normalization divides by the full nonidentity coset of the quadratic kernel, not just
+the thick points of the translate. -/
 theorem exists_forall_ge_frobeniusRiesz_translate_error_bracket
     (ψ₀ : PrimitiveDirichletCharacter) (C : ℝ) {ε : ℝ} (hε : -(1 / 2) < ε) :
     ∃ x₀ : ℝ, 3 ≤ x₀ ∧ ∀ x ≥ x₀,

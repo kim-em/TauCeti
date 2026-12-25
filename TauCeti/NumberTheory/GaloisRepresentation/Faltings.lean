@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition.Fin
 public import TauCeti.NumberTheory.GaloisRepresentation.Purity.Finiteness
 import TauCeti.NumberTheory.Padics.Cardinality
 
+set_option doc.verso true
+
 /-!
 # Faltings finiteness for semisimple p-adic representations
 
@@ -23,7 +25,7 @@ of tuples of geometric polynomials at the test places.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §2.3, Lemma 2.3
   (Faltings).
 -/
@@ -43,8 +45,8 @@ local notation "Γ" => Field.absoluteGaloisGroup K
 local notation "Places" => HeightOneSpectrum (𝓞 K)
 
 /-- Finiteness up to isomorphism with a dimension bound and purity at one embedding.
-Here `F` chooses arithmetic Frobenius lifts outside `T`. The two polynomial conditions
-use their inverses. The residue size function `q` can be any common choice of sizes. -/
+Here {lean}`F` chooses arithmetic Frobenius lifts outside {lean}`T`. The two polynomial conditions
+use their inverses. The residue size function {lean}`q` can be any common choice of sizes. -/
 theorem exists_finite_equiv_of_isIotaPureOutside {V : U → Type*}
     [∀ t, AddCommGroup (V t)] [∀ t, Module ℚ_[p] (V t)] [∀ t, FiniteDimensional ℚ_[p] (V t)]
     [∀ t, TopologicalSpace (V t)] [∀ t, IsModuleTopology ℚ_[p] (V t)]
@@ -71,10 +73,10 @@ theorem exists_finite_equiv_of_isIotaPureOutside {V : U → Type*}
   have hf := hF v (hs hv)
   exact ⟨F v, hf, F v, hf, by simpa only [inv_inv] using heq v hv⟩
 
-/-- **Faltings finiteness.** A semisimple family unramified outside `T`, of bounded
+/-- *Faltings finiteness.* A semisimple family unramified outside {lean}`T`, of bounded
 dimension, pure of fixed integral weight and with integral geometric Frobenius
-polynomials outside `T`, has finitely many representatives up to isomorphism.
-The set `T` can include the places above `p`. -/
+polynomials outside {lean}`T`, has finitely many representatives up to isomorphism.
+The set {lean}`T` can include the places above {lean}`p`. -/
 theorem exists_finite_equiv_of_isPureOutside {V : U → Type*}
     [∀ t, AddCommGroup (V t)] [∀ t, Module ℚ_[p] (V t)] [∀ t, FiniteDimensional ℚ_[p] (V t)]
     [∀ t, TopologicalSpace (V t)] [∀ t, IsModuleTopology ℚ_[p] (V t)]

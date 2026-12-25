@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.Chebyshev
 public import TauCeti.NumberTheory.FrobeniusRiesz.AdmissiblePair
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Search scales for auxiliary prime pairs
@@ -19,7 +22,7 @@ small-prime factor condition for the second search. The conductor bound in the s
 can be fixed before the first prime is chosen.
 
 The two windows are those used in Levent Alpöge's proof of the Riemann hypothesis for Dirichlet
-L-functions; see `UpperTheory.Top.GChi` in the auxiliary-pair supply argument.
+L-functions; see {forward}`UpperTheory.Top.GChi` in the auxiliary-pair supply argument.
 -/
 
 public section
@@ -30,7 +33,7 @@ open scoped Chebyshev Topology
 namespace TauCeti
 
 /-- The logarithm of the second progression modulus is bounded by the logarithmic costs
-of the dyadic modulus, the chosen prime and all the primes up to `B`. -/
+of the dyadic modulus, the chosen prime and all the primes up to {lean}`B`. -/
 theorem log_admissiblePairModulus_le (B : ℝ) (q : ℕ) :
     log (admissiblePairModulus B q) ≤ log 16 + log q + θ B := by
   rcases eq_or_ne q 0 with rfl | hq
@@ -56,8 +59,8 @@ theorem log_admissiblePairModulus_le (B : ℝ) (q : ℕ) :
       push_cast
       ring
 
-/-- The first auxiliary window with upper endpoint `exp (Y^(ε/5))` satisfies the two
-logarithmic scale bounds for modulus `8` and accepts the fixed conductor bound `N`. -/
+/-- The first auxiliary window with upper endpoint $`\exp (Y^{\varepsilon/5})` satisfies the two
+logarithmic scale bounds for modulus $`8` and accepts the fixed conductor bound {lean}`N`. -/
 theorem eventually_first_twist_selection_scales {ε : ℝ} (hε : 0 < ε) (N : ℕ) :
     ∀ᶠ Y : ℝ in atTop,
       let U := exp (Y ^ (ε / 5))
@@ -84,9 +87,9 @@ theorem eventually_first_twist_selection_scales {ε : ℝ} (hε : 0 < ε) (N : �
   have hpos : 0 < (N : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero h
   exact (log_le_iff_le_exp hpos).mp (by linarith only [hN])
 
-/-- At the second auxiliary window the common conductor bound `N * exp (Y^(ε/5))`
+/-- At the second auxiliary window the common conductor bound $`N \cdot \exp (Y^{\varepsilon/5})`
 is at most the square root of the upper endpoint. The logarithm of the product of the
-conductor bound and the endpoint is at most `Y^b` for every `b > ε/5`. -/
+conductor bound and the endpoint is at most $`Y^b` for every $`b > \varepsilon/5`. -/
 theorem eventually_second_twist_selection_height {ε b : ℝ} (hε : 0 < ε) (hb : ε / 5 < b)
     {N : ℕ} (hN : 0 < N) :
     ∀ᶠ Y : ℝ in atTop,
@@ -116,10 +119,10 @@ theorem eventually_second_twist_selection_height {ε b : ℝ} (hε : 0 < ε) (hb
       _ ≤ Y ^ (ε / 5) * Y ^ (b - ε / 5) := mul_le_mul_of_nonneg_left hs hB
       _ = Y ^ b := by rw [← rpow_add (zero_lt_one.trans_le hY), add_sub_cancel]
 
-/-- Uniformly in the first prime `q` selected in `(√(exp B), exp B]`, the second search
-uses a reduced class encoding exactly sharp admissibility. Its modulus satisfies the fixed-width
-logarithmic size condition, and each prime factor is at most `B = Y^(ε/5)` or exceeds `Y^L`.
-The second endpoint is `exp (B * log Y ^ 2)`. -/
+/-- Uniformly in the first prime $`q` selected in $`(\sqrt{\exp B}, \exp B]`, the second search uses
+a reduced class encoding exactly sharp admissibility. Its modulus satisfies the fixed-width
+logarithmic size condition, and each prime factor is at most $`B = Y^{\varepsilon/5}` or exceeds
+$`Y^L`. The second endpoint is {forward_lean}`exp (B * log Y ^ 2)`. -/
 theorem eventually_second_twist_selection_scales {ε : ℝ} (hε : 0 < ε) (L : ℝ) :
     ∀ᶠ Y : ℝ in atTop,
       let B := Y ^ (ε / 5)

@@ -8,17 +8,20 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import TauCeti.RepresentationTheory.Irreducible.Absolute.Restriction
 
+set_option doc.verso true
+
 /-!
 # Descent of absolute irreducibility after adjoining elements
 
-Let `K ⊆ F ⊆ M` be fields and `S ⊆ M`. Absolute irreducibility of a representation of
-`Gal(M/K)` on the subgroup fixing `F(S)` implies absolute irreducibility on the subgroup
-fixing `K(S)`. With `M` an algebraic closure and `S = {ζ}` for a primitive root of unity,
-this descends the cyclotomic absolute-irreducibility condition used in modularity lifting.
+Let $`K \subseteq F \subseteq M` be fields and $`S \subseteq M`. Absolute irreducibility of a
+representation of $`\operatorname{Gal}(M/K)` on the subgroup fixing $`F(S)` implies absolute
+irreducibility on the subgroup fixing $`K(S)`. With $`M` an algebraic closure and $`S = \{\zeta\}`
+for a primitive root of unity, this descends the cyclotomic absolute-irreducibility condition used
+in modularity lifting.
 
 ## References
 
-* B. V. Le Hung, *A geometric prime switch for elliptic curves over totally real and CM fields*,
+* B. V. Le Hung, _A geometric prime switch for elliptic curves over totally real and CM fields_,
   Hexagon preprint 2610.00156v1 (2026), §4.4.
 -/
 
@@ -28,8 +31,8 @@ open IntermediateField
 
 namespace Representation
 
-/-- Absolute irreducibility on the subgroup fixing `F(S)` descends to the subgroup fixing
-`K(S)` for an intermediate field `F` of `M/K` and a set `S` of elements of `M`. -/
+/-- Absolute irreducibility on the subgroup fixing $`F(S)` descends to the subgroup fixing $`K(S)`
+for an intermediate field {lean}`F` of $`M/K` and a set {lean}`S` of elements of {lean}`M`. -/
 theorem IsAbsolutelyIrreducible.of_comp_fixingSubgroup_restrictScalars_adjoin
     {K M k V : Type*} [Field K] [Field M] [Algebra K M]
     [Field k] [AddCommGroup V] [Module k V]

@@ -13,68 +13,75 @@ import TauCeti.NumberTheory.NumberField.Frobenius.Tower
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
 import TauCeti.NumberTheory.RamificationInertia.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposed genericity under inflation and restriction
 
-A representation `ρ` of the absolute Galois group of a number field `K` on a finite-dimensional
-vector space over a finite field factors through `Gal(L/K)` for a finite Galois extension `L / K`,
-and decomposed genericity (`MonoidHom.IsDecomposedGenericPrime`) is stated for the representation
-of `Gal(L/K)`. This file shows that the notion is attached to `ρ` itself and compares it along a
-finite extension `F / K`:
+A representation $`\rho` of the absolute Galois group of a number field $`K` on a finite-dimensional
+vector space over a finite field factors through $`\operatorname{Gal}(L/K)` for a finite Galois
+extension $`L / K`, and decomposed genericity ({name}`MonoidHom.IsDecomposedGenericPrime`) is stated
+for the representation of $`\operatorname{Gal}(L/K)`. This file shows that the notion is attached to
+$`\rho` itself and compares it along a finite extension $`F / K`:
 
-* **Inflation.** If `M / K` is a larger finite Galois extension, a rational prime is decomposed
-  generic for `r` exactly when it is decomposed generic for its inflation
-  `r ∘ (Gal(M/K) → Gal(L/K))`. Frobenius elements above `Q` restrict to Frobenius elements
-  below, and the inertia group of a prime of `M` restricts onto that of the prime of `L` below
-  it (`NumberField.map_inertia_restrictNormalHom`); so the inertia and eigenvalue conditions
-  match.
-* **Descent.** If `K ⊆ F ⊆ L` and `p` is decomposed generic for the restriction of `r` to
-  `Gal(L/F)`, then `p` is decomposed generic for `r`. The prime `p` splits completely in `F`,
-  hence in `K` (`Ideal.ncard_primesOver_eq_finrank_tower_bot`), and every prime of `K` above `p`
-  splits completely in `F` (`Ideal.ncard_primesOver_eq_finrank_tower_top`). So the decomposition
-  groups in `Gal(L/K)` above `p` lie in `Gal(L/F)`
-  (`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_range_restrictScalarsHom`): a
-  Frobenius element of `L / K` at a prime above `p` is a Frobenius element of `L / F`, the
-  residue fields of `K` and `F` above `p` both having `p` elements, and the inertia groups of
-  `L / K` and `L / F` coincide.
-* **Ascent.** Conversely, if `K ⊆ F ⊆ L` and `p` is decomposed generic for `r` and splits
-  completely in `F`, then `p` is decomposed generic for the restriction of `r` to `Gal(L/F)`. The
-  residue fields of `K` and `F` above `p` both have `p` elements, so a Frobenius element of
-  `L / F` is one of `L / K`, and the inertia groups of `L / F` lie in those of `L / K`.
+* *Inflation.* If $`M / K` is a larger finite Galois extension, a rational prime is decomposed
+  generic for $`r` exactly when it is decomposed generic for its inflation
+  $`r \circ (\operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K))`. Frobenius elements above $`Q`
+  restrict to Frobenius elements below, and the inertia group of a prime of $`M` restricts onto that
+  of the prime of $`L` below it ({name}`NumberField.map_inertia_restrictNormalHom`); so the inertia
+  and eigenvalue conditions match.
+* *Descent.* If $`K \subseteq F \subseteq L` and $`p` is decomposed generic for the restriction of
+  $`r` to $`\operatorname{Gal}(L/F)`, then $`p` is decomposed generic for $`r`. The prime $`p`
+  splits completely in $`F`, hence in $`K` ({name}`Ideal.ncard_primesOver_eq_finrank_tower_bot`),
+  and every prime of $`K` above $`p` splits completely in $`F`
+  ({name}`Ideal.ncard_primesOver_eq_finrank_tower_top`). So the decomposition groups in
+  $`\operatorname{Gal}(L/K)` above $`p` lie in $`\operatorname{Gal}(L/F)`
+  ({name}`Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_range_restrictScalarsHom`): a
+  Frobenius element of $`L / K` at a prime above $`p` is a Frobenius element of $`L / F`, the
+  residue fields of $`K` and $`F` above $`p` both having $`p` elements, and the inertia groups of
+  $`L / K` and $`L / F` coincide.
+* *Ascent.* Conversely, if $`K \subseteq F \subseteq L` and $`p` is decomposed generic for $`r` and
+  splits completely in $`F`, then $`p` is decomposed generic for the restriction of $`r` to
+  $`\operatorname{Gal}(L/F)`. The residue fields of $`K` and $`F` above $`p` both have $`p`
+  elements, so a Frobenius element of $`L / F` is one of $`L / K`, and the inertia groups of
+  $`L / F` lie in those of $`L / K`.
 
-Combining these, if `F / K` is any finite extension and `M / K` a finite Galois extension
-containing `L` and `F`, a decomposed generic prime for `ρ|G_F`, read on `Gal(M/F)`, is decomposed
-generic for `ρ`, and a decomposed generic prime for `ρ` that splits completely in `F` is
-decomposed generic for `ρ|G_F`. Without the splitting hypothesis the converse fails: the trivial
-two-dimensional representation over `𝔽₃` is decomposed generic over `ℚ` with witness `2`, but
-over `ℚ(ζ₃)` the completely split primes are `≡ 1 mod 3`, so the eigenvalue ratio `1` equals the
-prime in `𝔽₃`.
+Combining these, if $`F / K` is any finite extension and $`M / K` a finite Galois extension
+containing $`L` and $`F`, a decomposed generic prime for $`\rho|G_F`, read on
+$`\operatorname{Gal}(M/F)`, is decomposed generic for $`\rho`, and a decomposed generic prime for
+$`\rho` that splits completely in $`F` is decomposed generic for $`\rho|G_F`. Without the splitting
+hypothesis the converse fails: the trivial two-dimensional representation over $`\mathbb{F}_3` is
+decomposed generic over $`\mathbb{Q}` with witness $`2`, but over $`\mathbb{Q}(\zeta_3)` the
+completely split primes are $`\equiv 1 \pmod 3`, so the eigenvalue ratio $`1` equals the prime in
+$`\mathbb{F}_3`.
 
 ## Main results
 
-* `MonoidHom.isDecomposedGenericPrime_comp_restrictNormalHom_iff`,
-  `MonoidHom.isDecomposedGeneric_comp_restrictNormalHom_iff`: invariance under inflation.
-* `MonoidHom.IsDecomposedGenericPrime.of_comp_restrictScalarsHom`,
-  `MonoidHom.IsDecomposedGeneric.of_comp_restrictScalarsHom`: descent from `Gal(L/F)` to
-  `Gal(L/K)`.
-* `MonoidHom.IsDecomposedGenericPrime.of_comp_restrictNormalHom_comp_restrictScalarsHom`,
-  `MonoidHom.IsDecomposedGeneric.of_comp_restrictNormalHom_comp_restrictScalarsHom`: descent along
-  an arbitrary finite extension `F / K`.
-* `MonoidHom.IsDecomposedGenericPrime.comp_restrictScalarsHom`,
-  `MonoidHom.IsDecomposedGenericPrime.comp_restrictNormalHom_comp_restrictScalarsHom`: ascent of a
-  decomposed generic prime to an intermediate field, respectively a finite extension, in which it
-  splits completely.
-* `MonoidHom.isDecomposedGenericPrime_comp_restrictScalarsHom_iff`,
-  `MonoidHom.isDecomposedGenericPrime_comp_restrictNormalHom_comp_restrictScalarsHom_iff`: for
-  primes splitting completely in `F`, decomposed genericity for `ρ` and for `ρ|G_F` agree.
+* {forward}`MonoidHom.isDecomposedGenericPrime_comp_restrictNormalHom_iff`,
+  {forward}`MonoidHom.isDecomposedGeneric_comp_restrictNormalHom_iff`: invariance under inflation.
+* {forward}`MonoidHom.IsDecomposedGenericPrime.of_comp_restrictScalarsHom`,
+  {forward}`MonoidHom.IsDecomposedGeneric.of_comp_restrictScalarsHom`: descent from
+  $`\operatorname{Gal}(L/F)` to $`\operatorname{Gal}(L/K)`.
+* {forward}`MonoidHom.IsDecomposedGenericPrime.of_comp_restrictNormalHom_comp_restrictScalarsHom`,
+  {forward}`MonoidHom.IsDecomposedGeneric.of_comp_restrictNormalHom_comp_restrictScalarsHom`:
+  descent along an arbitrary finite extension $`F / K`.
+* {forward}`MonoidHom.IsDecomposedGenericPrime.comp_restrictScalarsHom`,
+  {forward}`MonoidHom.IsDecomposedGenericPrime.comp_restrictNormalHom_comp_restrictScalarsHom`:
+  ascent of a decomposed generic prime to an intermediate field, respectively a finite extension, in
+  which it splits completely.
+* {forward}`MonoidHom.isDecomposedGenericPrime_comp_restrictScalarsHom_iff`,
+  {forward}`MonoidHom.isDecomposedGenericPrime_comp_restrictNormalHom_comp_restrictScalarsHom_iff`:
+  for primes splitting completely in $`F`, decomposed genericity for $`\rho` and for $`\rho|G_F`
+  agree.
 
 ## References
 
 * P. B. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. V. Le Hung, J. Newton, P. Scholze,
-  R. Taylor, J. A. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor, J. A. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   Definition 4.3.1.
-* B. V. Le Hung, *A geometric prime switch for elliptic curves over totally real and CM fields*,
+* B. V. Le Hung, _A geometric prime switch for elliptic curves over totally real and CM fields_,
   discussion draft, Hexagon preprint 2610.00156v1 (2026), §4.4.
 -/
 
@@ -92,9 +99,10 @@ variable {K L M : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Fi
   [NumberField M] [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M] [Normal K L]
   [IsGalois K M] {r : Gal(L/K) →* GL n k} {p : ℕ}
 
-/-- **Decomposed genericity is invariant under inflation.** For finite Galois extensions
-`K ⊆ L ⊆ M` of number fields, a rational prime is decomposed generic for `r : Gal(L/K) →* GL n k`
-exactly when it is decomposed generic for the inflation of `r` to `Gal(M/K)`. -/
+/-- *Decomposed genericity is invariant under inflation.* For finite Galois extensions
+$`K \subseteq L \subseteq M` of number fields, a rational prime is decomposed generic for
+{lean}`r : Gal(L/K) →* GL n k` exactly when it is decomposed generic for the inflation of {lean}`r`
+to $`\operatorname{Gal}(M/K)`. -/
 @[simp]
 theorem isDecomposedGenericPrime_comp_restrictNormalHom_iff :
     (r.comp (AlgEquiv.restrictNormalHom L : Gal(M/K) →* Gal(L/K))).IsDecomposedGenericPrime p ↔
@@ -126,7 +134,7 @@ theorem isDecomposedGenericPrime_comp_restrictNormalHom_iff :
     obtain ⟨hI, hgen⟩ := isGenericAt_iff.1 (h (Q'.under (𝓞 L)) _ hσ'.restrictNormal)
     exact isGenericAt_iff.2 ⟨(hker Q').2 hI, hgen⟩
 
-/-- **Decomposed genericity of a representation is invariant under inflation.** -/
+/-- *Decomposed genericity of a representation is invariant under inflation.* -/
 @[simp]
 theorem isDecomposedGeneric_comp_restrictNormalHom_iff :
     (r.comp (AlgEquiv.restrictNormalHom L : Gal(M/K) →* Gal(L/K))).IsDecomposedGeneric ↔
@@ -141,9 +149,10 @@ variable {K F L : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Fi
   [NumberField L] [Algebra K F] [Algebra K L] [Algebra F L] [IsScalarTower K F L] [IsGalois K L]
   {r : Gal(L/K) →* GL n k} {p : ℕ}
 
-/-- **Descent of decomposed generic primes.** For finite extensions `K ⊆ F ⊆ L` of number fields
-with `L / K` Galois, a rational prime that is decomposed generic for the restriction of
-`r : Gal(L/K) →* GL n k` to `Gal(L/F)` is decomposed generic for `r`. -/
+/-- *Descent of decomposed generic primes.* For finite extensions $`K \subseteq F \subseteq L` of
+number fields with $`L / K` Galois, a rational prime that is decomposed generic for the restriction
+of {lean}`r : Gal(L/K) →* GL n k` to $`\operatorname{Gal}(L/F)` is decomposed generic for {lean}`r`.
+-/
 theorem IsDecomposedGenericPrime.of_comp_restrictScalarsHom
     (h : (r.comp (AlgEquiv.restrictScalarsHom K : Gal(L/F) →* Gal(L/K))).IsDecomposedGenericPrime
       p) :
@@ -176,9 +185,9 @@ theorem IsDecomposedGenericPrime.of_comp_restrictScalarsHom
   simpa only [mem_inertia, AlgEquiv.restrictScalarsHom_apply,
     AlgEquiv.restrictScalars_smul_ringOfIntegers] using hg
 
-/-- **Descent of decomposed genericity.** For finite extensions `K ⊆ F ⊆ L` of number fields with
-`L / K` Galois, if the restriction of `r : Gal(L/K) →* GL n k` to `Gal(L/F)` is decomposed generic,
-then so is `r`. -/
+/-- *Descent of decomposed genericity.* For finite extensions $`K \subseteq F \subseteq L` of number
+fields with $`L / K` Galois, if the restriction of {lean}`r : Gal(L/K) →* GL n k` to
+$`\operatorname{Gal}(L/F)` is decomposed generic, then so is {lean}`r`. -/
 theorem IsDecomposedGeneric.of_comp_restrictScalarsHom
     (h : (r.comp (AlgEquiv.restrictScalarsHom K : Gal(L/F) →* Gal(L/K))).IsDecomposedGeneric) :
     r.IsDecomposedGeneric :=
@@ -193,9 +202,10 @@ variable {K F L : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Fi
   [NumberField L] [Algebra K F] [Algebra K L] [Algebra F L] [IsScalarTower K F L]
   {r : Gal(L/K) →* GL n k} {p : ℕ}
 
-/-- **Ascent of decomposed generic primes.** For finite extensions `K ⊆ F ⊆ L` of number fields,
-a decomposed generic prime for `r : Gal(L/K) →* GL n k` that splits completely in `F` is
-decomposed generic for the restriction of `r` to `Gal(L/F)`. -/
+/-- *Ascent of decomposed generic primes.* For finite extensions $`K \subseteq F \subseteq L` of
+number fields, a decomposed generic prime for {lean}`r : Gal(L/K) →* GL n k` that splits completely
+in {lean}`F` is decomposed generic for the restriction of {lean}`r` to $`\operatorname{Gal}(L/F)`.
+-/
 theorem IsDecomposedGenericPrime.comp_restrictScalarsHom (h : r.IsDecomposedGenericPrime p)
     (hsplit : ((span {(p : ℤ)}).primesOver (𝓞 F)).ncard = finrank ℚ F) :
     (r.comp (AlgEquiv.restrictScalarsHom K : Gal(L/F) →* Gal(L/K))).IsDecomposedGenericPrime
@@ -213,11 +223,11 @@ theorem IsDecomposedGenericPrime.comp_restrictScalarsHom (h : r.IsDecomposedGene
   simpa only [mem_inertia, AlgEquiv.restrictScalarsHom_apply,
     AlgEquiv.restrictScalars_smul_ringOfIntegers] using hg
 
-/-- **Decomposed generic primes splitting completely in an intermediate field.** For finite
-extensions `K ⊆ F ⊆ L` of number fields with `L / K` Galois, a rational prime that splits
-completely in `F` is decomposed generic for `r : Gal(L/K) →* GL n k` exactly when it is decomposed
-generic for the restriction of `r` to `Gal(L/F)`. Without the splitting hypothesis only the
-descent direction holds. -/
+/-- *Decomposed generic primes splitting completely in an intermediate field.* For finite extensions
+$`K \subseteq F \subseteq L` of number fields with $`L / K` Galois, a rational prime that splits
+completely in {lean}`F` is decomposed generic for {lean}`r : Gal(L/K) →* GL n k` exactly when it is
+decomposed generic for the restriction of {lean}`r` to $`\operatorname{Gal}(L/F)`. Without the
+splitting hypothesis only the descent direction holds. -/
 theorem isDecomposedGenericPrime_comp_restrictScalarsHom_iff [IsGalois K L]
     (hsplit : ((span {(p : ℤ)}).primesOver (𝓞 F)).ncard = finrank ℚ F) :
     (r.comp (AlgEquiv.restrictScalarsHom K : Gal(L/F) →* Gal(L/K))).IsDecomposedGenericPrime p ↔
@@ -233,31 +243,32 @@ variable {K F L M : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [
   [Algebra F M] [Algebra L M] [IsScalarTower K F M] [IsScalarTower K L M] [Normal K L]
   [IsGalois K M] {r : Gal(L/K) →* GL n k} {p : ℕ}
 
-/-- **Descent of decomposed generic primes along a finite extension.** Let `r : Gal(L/K) →* GL n k`
-with `L / K` finite Galois, let `F / K` be a finite extension, and let `M / K` be a finite Galois
-extension containing `L` and `F`. A rational prime that is decomposed generic for the restriction
-of `r` to `F`, read on `Gal(M/F)`, is decomposed generic for `r`. -/
+/-- *Descent of decomposed generic primes along a finite extension.* Let
+{lean}`r : Gal(L/K) →* GL n k` with $`L / K` finite Galois, let $`F / K` be a finite extension, and
+let $`M / K` be a finite Galois extension containing {lean}`L` and {lean}`F`. A rational prime that
+is decomposed generic for the restriction of {lean}`r` to {lean}`F`, read on
+$`\operatorname{Gal}(M/F)`, is decomposed generic for {lean}`r`. -/
 theorem IsDecomposedGenericPrime.of_comp_restrictNormalHom_comp_restrictScalarsHom
     (h : ((r.comp (AlgEquiv.restrictNormalHom L)).comp
       (AlgEquiv.restrictScalarsHom K : Gal(M/F) →* Gal(M/K))).IsDecomposedGenericPrime p) :
     r.IsDecomposedGenericPrime p :=
   isDecomposedGenericPrime_comp_restrictNormalHom_iff.1 h.of_comp_restrictScalarsHom
 
-/-- **Descent of decomposed genericity along a finite extension.** Let `r : Gal(L/K) →* GL n k`
-with `L / K` finite Galois, let `F / K` be a finite extension, and let `M / K` be a finite Galois
-extension containing `L` and `F`. If the restriction of `r` to `F`, read on `Gal(M/F)`, is
-decomposed generic, then so is `r`. -/
+/-- *Descent of decomposed genericity along a finite extension.* Let {lean}`r : Gal(L/K) →* GL n k`
+with $`L / K` finite Galois, let $`F / K` be a finite extension, and let $`M / K` be a finite Galois
+extension containing {lean}`L` and {lean}`F`. If the restriction of {lean}`r` to {lean}`F`, read on
+$`\operatorname{Gal}(M/F)`, is decomposed generic, then so is {lean}`r`. -/
 theorem IsDecomposedGeneric.of_comp_restrictNormalHom_comp_restrictScalarsHom
     (h : ((r.comp (AlgEquiv.restrictNormalHom L)).comp
       (AlgEquiv.restrictScalarsHom K : Gal(M/F) →* Gal(M/K))).IsDecomposedGeneric) :
     r.IsDecomposedGeneric :=
   isDecomposedGeneric_comp_restrictNormalHom_iff.1 h.of_comp_restrictScalarsHom
 
-/-- **Ascent of decomposed generic primes along a finite extension.** Let
-`r : Gal(L/K) →* GL n k` with `L / K` finite Galois, let `F / K` be a finite extension, and let
-`M / K` be a finite Galois extension containing `L` and `F`. A decomposed generic prime for `r`
-that splits completely in `F` is decomposed generic for the restriction of `r` to `F`, read on
-`Gal(M/F)`. -/
+/-- *Ascent of decomposed generic primes along a finite extension.* Let
+{lean}`r : Gal(L/K) →* GL n k` with $`L / K` finite Galois, let $`F / K` be a finite extension, and
+let $`M / K` be a finite Galois extension containing {lean}`L` and {lean}`F`. A decomposed generic
+prime for {lean}`r` that splits completely in {lean}`F` is decomposed generic for the restriction of
+{lean}`r` to {lean}`F`, read on $`\operatorname{Gal}(M/F)`. -/
 theorem IsDecomposedGenericPrime.comp_restrictNormalHom_comp_restrictScalarsHom
     (h : r.IsDecomposedGenericPrime p)
     (hsplit : ((span {(p : ℤ)}).primesOver (𝓞 F)).ncard = finrank ℚ F) :
@@ -265,11 +276,11 @@ theorem IsDecomposedGenericPrime.comp_restrictNormalHom_comp_restrictScalarsHom
       (AlgEquiv.restrictScalarsHom K : Gal(M/F) →* Gal(M/K))).IsDecomposedGenericPrime p :=
   (isDecomposedGenericPrime_comp_restrictNormalHom_iff.2 h).comp_restrictScalarsHom hsplit
 
-/-- **Decomposed generic primes splitting completely in a finite extension.** Let
-`r : Gal(L/K) →* GL n k` with `L / K` finite Galois, let `F / K` be a finite extension, and let
-`M / K` be a finite Galois extension containing `L` and `F`. A rational prime that splits
-completely in `F` is decomposed generic for `r` exactly when it is decomposed generic for the
-restriction of `r` to `F`, read on `Gal(M/F)`. -/
+/-- *Decomposed generic primes splitting completely in a finite extension.* Let
+{lean}`r : Gal(L/K) →* GL n k` with $`L / K` finite Galois, let $`F / K` be a finite extension, and
+let $`M / K` be a finite Galois extension containing {lean}`L` and {lean}`F`. A rational prime that
+splits completely in {lean}`F` is decomposed generic for {lean}`r` exactly when it is decomposed
+generic for the restriction of {lean}`r` to {lean}`F`, read on $`\operatorname{Gal}(M/F)`. -/
 theorem isDecomposedGenericPrime_comp_restrictNormalHom_comp_restrictScalarsHom_iff
     (hsplit : ((span {(p : ℤ)}).primesOver (𝓞 F)).ncard = finrank ℚ F) :
     ((r.comp (AlgEquiv.restrictNormalHom L)).comp

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.FrobeniusRiesz.ErrorBracket
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Restoring discarded characters in the Frobenius Riesz bound
 
@@ -16,12 +18,16 @@ minus the absolute remainders of the discarded characters. If those characters e
 a square-root bound with a small exponent loss, restoring them costs one further exponent
 loss, at a cutoff independent of the host and its sizes.
 
-This is the last estimation step of Levent Alpöge's `Deduction.ch_core` in
-`Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean` and
-`UpperTheory.Comparison₂.sigA_le` in `Development/AutomorphicArithmetic/PrimitiveCosets/SigALe.lean`
-in the [published formalization][alpoege].
+This is the last estimation step of Levent Alpöge's the source's core deduction theorem in
+[Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean][ChCore] and
+the source's comparison lemma bounding $`\sigma_A` in
+[Development/AutomorphicArithmetic/PrimitiveCosets/SigALe.lean][SigALe] in the [published
+formalization][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+
+[ChCore]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean
+[SigALe]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/PrimitiveCosets/SigALe.lean
 -/
 
 public section
@@ -30,12 +36,13 @@ open Filter Real
 
 namespace TauCeti
 
-/-- A Frobenius error bracket for the weighted family sum `Y` minus the discarded costs `R i`
-gives `Y ≤ x ^ (1/2 + (C + 4) * ε)`. Each cost (in the application, the norm of a discarded
-character's remainder) is at most `x ^ (1/2 + ε)`, and there are at most `D` costs.
-The cutoff depends only on `D` and `ε`, not on the chain sizes or its loss exponent `C`.
-Here `N`, `P`, and `T` count the ambient group, the tops, and the thick set, and `m` is the length
-of the chain. The scale normalizer is `b`, the order bound is `a`, and the auxiliary rank is `k`. -/
+/-- A Frobenius error bracket for the weighted family sum $`Y` minus the discarded costs $`R(i)`
+gives $`Y \le x^{1/2 + (C + 4) \cdot \varepsilon}`. Each cost (in the application, the norm of a
+discarded character's remainder) is at most $`x^{1/2 + \varepsilon}`, and there are at most
+{lean}`D` costs. The cutoff depends only on {lean}`D` and {lean}`ε`, not on the chain sizes or its
+loss exponent $`C`. Here $`N`, $`P`, and $`T` count the ambient group, the tops, and the thick set,
+and $`m` is the length of the chain. The scale normalizer is $`b`, the order bound is $`a`, and the
+auxiliary rank is $`k`. -/
 theorem exists_forall_ge_le_rpow_of_frobenius_error_bracket (D : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ x₀ : ℝ, 3 ≤ x₀ ∧ ∀ x ≥ x₀,
       ∀ {ι : Type*} (s : Finset ι) (R : ι → ℝ) (_ : s.card ≤ D)

@@ -18,56 +18,75 @@ import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
 import TauCeti.RepresentationTheory.Quotient
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification of global Galois representations
 
-Let `F` be a field (a number field in the case of interest), `G_F` its absolute Galois group and
-`O` the integral closure of `𝓞 F` in `F^alg`. For a finite place `v` of `F`, a height-one prime of
-`𝓞 F`, a continuous representation `ρ` of `G_F` is **unramified at `v`** if the inertia group `I_Q`
-(`TauCeti.GaloisRep.inertiaGroup`) acts trivially for every maximal ideal `Q` of `O` above `v`.
-The **ramification set** of `ρ` is the set of finite places at which `ρ` is ramified.
+Let $`F` be a field (a number field in the case of interest), $`G_F` its absolute Galois group and
+$`O` the integral closure of $`\mathcal{O} F` in $`F^{\mathrm{alg}}`. For a finite place $`v` of
+$`F`, a height-one prime of $`\mathcal{O} F`, a continuous representation $`\rho` of $`G_F` is
+*unramified at $`v`* if the inertia group $`I_Q` ({name}`TauCeti.GaloisRep.inertiaGroup`) acts
+trivially for every maximal ideal $`Q` of $`O` above $`v`. The *ramification set* of $`\rho` is the
+set of finite places at which $`\rho` is ramified.
 
 The ramification set of a product is the union of the ramification sets, and those of a tensor
 product, of a contragredient, of an equivariant quotient and of a scalar extension (in particular
 of a raw reduction) are contained in the expected sets. The trivial representation is unramified
 everywhere, and isomorphic representations have the same ramification set.
 
-The definition quantifies over all maximal ideals above `v`. Over a perfect field `G_F` permutes
-them transitively and `I_{σQ} = σ I_Q σ⁻¹`, so one of them suffices
-(`isUnramifiedAt_iff_of_isMaximal`, `isUnramifiedAt_iff_exists`). A representation is
-**unramified outside** a set `S` of finite places if its ramification set is contained in `S`. The
-finiteness of the ramification set for a representation with open kernel is not proved here.
+The definition quantifies over all maximal ideals above $`v`. Over a perfect field $`G_F` permutes
+them transitively and $`I_{\sigma Q} = \sigma I_Q \sigma^{-1}`, so one of them suffices
+({forward (full := TauCeti.ContinuousRep.isUnramifiedAt_iff_of_isMaximal)}`isUnramifiedAt_iff_of_isMaximal`,
+{forward (full := TauCeti.ContinuousRep.isUnramifiedAt_iff_exists)}`isUnramifiedAt_iff_exists`). A
+representation is *unramified outside* a set $`S` of finite places if its ramification set is
+contained in $`S`. The finiteness of the ramification set for a representation with open kernel is
+not proved here.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.IsUnramifiedAt ρ v`: `ρ(I_Q) = 1` for every maximal `Q` of `O` above `v`.
-* `TauCeti.ContinuousRep.ramificationSet ρ`: the finite places at which `ρ` is ramified.
-* `TauCeti.ContinuousRep.IsUnramifiedOutside ρ S`: `ρ` is unramified at every finite place outside
-  `S`.
+* {forward}`TauCeti.ContinuousRep.IsUnramifiedAt` $`\rho` $`v`: $`\rho(I_Q) = 1` for every maximal
+  $`Q` of $`O` above $`v`.
+* {forward}`TauCeti.ContinuousRep.ramificationSet` $`\rho`: the finite places at which $`\rho` is
+  ramified.
+* {forward}`TauCeti.ContinuousRep.IsUnramifiedOutside` $`\rho` $`S`: $`\rho` is unramified at every
+  finite place outside $`S`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.isUnramifiedAt_iff_of_isMaximal`, `isUnramifiedAt_iff_exists`: over a
-  perfect field, respectively a number field, one maximal ideal above `v` suffices.
-* `TauCeti.ContinuousRep.IsUnramifiedAt.exists_apply_eq_conj`: at an unramified place, the images
-  of arithmetic Frobenius lifts above it are conjugate.
-* `TauCeti.ContinuousRep.IsUnramifiedAt.trace_apply_eq`: arithmetic Frobenius lifts at an
+* {forward}`TauCeti.ContinuousRep.isUnramifiedAt_iff_of_isMaximal`,
+  {forward (full := TauCeti.ContinuousRep.isUnramifiedAt_iff_exists)}`isUnramifiedAt_iff_exists`:
+  over a perfect field, respectively a number field, one maximal ideal above $`v` suffices.
+* {forward}`TauCeti.ContinuousRep.IsUnramifiedAt.exists_apply_eq_conj`: at an unramified place, the
+  images of arithmetic Frobenius lifts above it are conjugate.
+* {forward}`TauCeti.ContinuousRep.IsUnramifiedAt.trace_apply_eq`: arithmetic Frobenius lifts at an
   unramified place have the same trace on any module over a commutative ring.
-* `TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`: on a finite free module they also
-  have the same characteristic polynomial and determinant (`IsUnramifiedAt.det_apply_eq`).
-* `TauCeti.ContinuousRep.ramificationSet_trivial`: the trivial representation is unramified
+* {forward}`TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`: on a finite free module they
+  also have the same characteristic polynomial and determinant
+  ({forward (full := TauCeti.ContinuousRep.IsUnramifiedAt.det_apply_eq)}`IsUnramifiedAt.det_apply_eq`).
+* {forward}`TauCeti.ContinuousRep.ramificationSet_trivial`: the trivial representation is unramified
   everywhere.
-* `TauCeti.ContinuousRep.ramificationSet_prod`: `Ram(ρ × ρ') = Ram ρ ∪ Ram ρ'`.
-* `TauCeti.ContinuousRep.ramificationSet_tprod_subset`: `Ram(ρ ⊗ ρ') ⊆ Ram ρ ∪ Ram ρ'`.
-* `TauCeti.ContinuousRep.ramificationSet_dual_subset`: `Ram(ρ^∨) ⊆ Ram ρ`.
-* `TauCeti.ContinuousRep.ramificationSet_subset_of_surjective`: an equivariant quotient is
+* {forward}`TauCeti.ContinuousRep.ramificationSet_prod`:
+  $`\operatorname{Ram}(\rho \times \rho') = \operatorname{Ram}(\rho) \cup \operatorname{Ram}(\rho')`.
+* {forward}`TauCeti.ContinuousRep.ramificationSet_tprod_subset`:
+  $`\operatorname{Ram}(\rho \otimes \rho') \subseteq \operatorname{Ram}(\rho) \cup \operatorname{Ram}(\rho')`.
+* {forward}`TauCeti.ContinuousRep.ramificationSet_dual_subset`:
+  $`\operatorname{Ram}(\rho^\vee) \subseteq \operatorname{Ram}(\rho)`.
+* {forward}`TauCeti.ContinuousRep.ramificationSet_subset_of_surjective`: an equivariant quotient is
   unramified wherever the representation is.
-* `TauCeti.ContinuousRep.ramificationSet_baseChange_subset`: `Ram(B ⊗ ρ) ⊆ Ram ρ`.
+* {forward}`TauCeti.ContinuousRep.ramificationSet_baseChange_subset`:
+  $`\operatorname{Ram}(B \otimes \rho) \subseteq \operatorname{Ram}(\rho)`.
 
-Each bound comes with its form at a single place: `isUnramifiedAt_trivial`,
-`isUnramifiedAt_prod_iff`, `IsUnramifiedAt.tprod`, `IsUnramifiedAt.dual`,
-`IsUnramifiedAt.of_surjective`, `IsUnramifiedAt.baseChange` and `Iso.isUnramifiedAt_iff`.
+Each bound comes with its form at a single place:
+{forward (full := TauCeti.ContinuousRep.isUnramifiedAt_trivial)}`isUnramifiedAt_trivial`,
+{forward (full := TauCeti.ContinuousRep.isUnramifiedAt_prod_iff)}`isUnramifiedAt_prod_iff`,
+{forward (full := TauCeti.ContinuousRep.IsUnramifiedAt.tprod)}`IsUnramifiedAt.tprod`,
+{forward (full := TauCeti.ContinuousRep.IsUnramifiedAt.dual)}`IsUnramifiedAt.dual`,
+{forward (full := TauCeti.ContinuousRep.IsUnramifiedAt.of_surjective)}`IsUnramifiedAt.of_surjective`,
+{forward (full := TauCeti.ContinuousRep.IsUnramifiedAt.baseChange)}`IsUnramifiedAt.baseChange` and
+{forward (full := TauCeti.ContinuousRep.Iso.isUnramifiedAt_iff)}`Iso.isUnramifiedAt_iff`.
 
 -/
 
@@ -87,15 +106,15 @@ section Predicates
 variable {A M N : Type*} [Semiring A] [AddCommMonoid M] [Module A M] [TopologicalSpace M]
   [AddCommMonoid N] [Module A N] [TopologicalSpace N]
 
-/-- A continuous representation of `G_F` is **unramified at the finite place `v`** if the inertia
-group `I_Q` acts trivially for every maximal ideal `Q` of the integral closure of `𝓞 F` in `F^alg`
-lying over `v`. -/
+/-- A continuous representation of $`G_F` is *unramified at the finite place {lean}`v`* if the
+inertia group $`I_Q` acts trivially for every maximal ideal $`Q` of the integral closure of
+{lean}`𝓞 F` in $`F^{\mathrm{alg}}` lying over {lean}`v`. -/
 def IsUnramifiedAt (ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M)
     (v : HeightOneSpectrum (𝓞 F)) : Prop :=
   ∀ Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)), Q.IsMaximal →
     Q.under (𝓞 F) = v.asIdeal → GaloisRep.inertiaGroup F Q ≤ ρ.toRepresentation.ker
 
-/-- The **ramification set** of a continuous representation of `G_F`: the finite places at which
+/-- The *ramification set* of a continuous representation of $`G_F`: the finite places at which
 it is ramified. -/
 def ramificationSet (ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M) :
     Set (HeightOneSpectrum (𝓞 F)) :=
@@ -113,20 +132,21 @@ theorem isUnramifiedAt_iff :
 theorem mem_ramificationSet_iff : v ∈ ρ.ramificationSet ↔ ¬ρ.IsUnramifiedAt v :=
   Iff.rfl
 
-/-- A representation is unramified at `v` exactly when `v` is outside its ramification set. -/
+/-- A representation is unramified at {lean}`v` exactly when {lean}`v` is outside its ramification
+set. -/
 theorem notMem_ramificationSet_iff : v ∉ ρ.ramificationSet ↔ ρ.IsUnramifiedAt v :=
   not_not
 
-/-- If every element acting trivially in `ρ` acts trivially in `τ`, possibly over other
-coefficients, then `τ` is unramified wherever `ρ` is. -/
+/-- If every element acting trivially in {lean}`ρ` acts trivially in {lean}`τ`, possibly over other
+coefficients, then {lean}`τ` is unramified wherever {lean}`ρ` is. -/
 theorem IsUnramifiedAt.of_ker_le {B P : Type*} [Semiring B] [AddCommMonoid P] [Module B P]
     [TopologicalSpace P] {τ : ContinuousRep (Field.absoluteGaloisGroup F) B P}
     (h : ρ.IsUnramifiedAt v) (hker : ρ.toRepresentation.ker ≤ τ.toRepresentation.ker) :
     τ.IsUnramifiedAt v :=
   fun Q hQ hv ↦ (h Q hQ hv).trans hker
 
-/-- If every element acting trivially in `ρ` acts trivially in `τ`, possibly over other
-coefficients, then `Ram τ ⊆ Ram ρ`. -/
+/-- If every element acting trivially in {lean}`ρ` acts trivially in {lean}`τ`, possibly over other
+coefficients, then $`\operatorname{Ram}(\tau) \subseteq \operatorname{Ram}(\rho)`. -/
 theorem ramificationSet_subset_of_ker_le {B P : Type*} [Semiring B] [AddCommMonoid P]
     [Module B P] [TopologicalSpace P] {τ : ContinuousRep (Field.absoluteGaloisGroup F) B P}
     (hker : ρ.toRepresentation.ker ≤ τ.toRepresentation.ker) :
@@ -147,7 +167,7 @@ variable (F A M) in
 theorem ramificationSet_trivial : (trivial (Field.absoluteGaloisGroup F) A M).ramificationSet = ∅ :=
   Set.eq_empty_of_forall_notMem fun v hv ↦ hv (isUnramifiedAt_trivial F A M v)
 
-/-- A product is unramified at `v` exactly when both factors are. -/
+/-- A product is unramified at {lean}`v` exactly when both factors are. -/
 @[simp]
 theorem isUnramifiedAt_prod_iff :
     (ρ.prod ρ').IsUnramifiedAt v ↔ ρ.IsUnramifiedAt v ∧ ρ'.IsUnramifiedAt v := by
@@ -155,7 +175,7 @@ theorem isUnramifiedAt_prod_iff :
   exact ⟨fun h ↦ ⟨fun Q hQ hv ↦ (h Q hQ hv).1, fun Q hQ hv ↦ (h Q hQ hv).2⟩,
     fun h Q hQ hv ↦ ⟨h.1 Q hQ hv, h.2 Q hQ hv⟩⟩
 
-/-- **The ramification set of a product** is the union of the ramification sets. -/
+/-- *The ramification set of a product* is the union of the ramification sets. -/
 @[simp]
 theorem ramificationSet_prod :
     (ρ.prod ρ').ramificationSet = ρ.ramificationSet ∪ ρ'.ramificationSet := by
@@ -171,7 +191,8 @@ theorem Iso.isUnramifiedAt_iff (e : Iso ρ ρ') : ρ.IsUnramifiedAt v ↔ ρ'.Is
 theorem Iso.ramificationSet_eq (e : Iso ρ ρ') : ρ.ramificationSet = ρ'.ramificationSet :=
   Set.ext fun _ ↦ e.isUnramifiedAt_iff.not
 
-/-- An equivariant quotient of a representation unramified at `v` is unramified at `v`. -/
+/-- An equivariant quotient of a representation unramified at {lean}`v` is unramified at {lean}`v`.
+-/
 theorem IsUnramifiedAt.of_surjective (h : ρ.IsUnramifiedAt v) (f : Hom ρ ρ')
     (hf : Function.Surjective f) : ρ'.IsUnramifiedAt v :=
   h.of_ker_le (f.toIntertwiningMap.ker_le_ker_of_surjective hf)
@@ -181,10 +202,12 @@ theorem ramificationSet_subset_of_surjective (f : Hom ρ ρ') (hf : Function.Sur
     ρ'.ramificationSet ⊆ ρ.ramificationSet :=
   fun _ hv h ↦ hv (h.of_surjective f hf)
 
-/-! ### One prime above `v` suffices -/
+/-! ### One prime above $`v` suffices -/
 
-/-- Over a perfect field (for instance a number field), unramifiedness at `v` can be tested at a
-single maximal ideal `Q` of the integral closure of `𝓞 F` in `F^alg` above `v`. -/
+/-- Over a perfect field (for instance a number field), unramifiedness at {lean}`v` can be tested at
+a single maximal ideal {lean}`Q` of the integral closure of {lean}`𝓞 F` in $`F^{\mathrm{alg}}` above
+{lean}`v`.
+-/
 theorem isUnramifiedAt_iff_of_isMaximal [PerfectField F]
     {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} (hQ : Q.IsMaximal)
     (hQv : Q.under (𝓞 F) = v.asIdeal) :
@@ -195,9 +218,9 @@ theorem isUnramifiedAt_iff_of_isMaximal [PerfectField F]
   have := hQ'.isPrime
   exact GaloisRep.inertiaGroup_le_of_under_eq (hQv.trans hQ'v.symm) h
 
-/-- **`isUnramifiedAt_iff_exists`**: over a number field, `ρ` is unramified at `v` exactly when the
-inertia group at some maximal ideal of the integral closure of `𝓞 F` in `F^alg` above `v` acts
-trivially. -/
+/-- *{name}`isUnramifiedAt_iff_exists`*: over a number field, {lean}`ρ` is unramified at {lean}`v`
+exactly when the inertia group at some maximal ideal of the integral closure of {lean}`𝓞 F` in
+$`F^{\mathrm{alg}}` above {lean}`v` acts trivially. -/
 theorem isUnramifiedAt_iff_exists [NumberField F] :
     ρ.IsUnramifiedAt v ↔ ∃ Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)),
       Q.IsMaximal ∧ Q.under (𝓞 F) = v.asIdeal ∧
@@ -210,19 +233,21 @@ theorem isUnramifiedAt_iff_exists [NumberField F] :
 
 /-! ### Unramified outside a set of places -/
 
-/-- A continuous representation of `G_F` is **unramified outside** a set `S` of finite places if
-it is unramified at every finite place not in `S`, that is, if its ramification set is contained
-in `S`. Typically `S` is finite. -/
+/-- A continuous representation of $`G_F` is *unramified outside* a set {lean}`S` of finite places
+if it is unramified at every finite place not in {lean}`S`, that is, if its ramification set is
+contained in {lean}`S`. Typically {lean}`S` is finite. -/
 def IsUnramifiedOutside (ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M)
     (S : Set (HeightOneSpectrum (𝓞 F))) : Prop :=
   ρ.ramificationSet ⊆ S
 
-/-- `ρ` is unramified outside `S` exactly when its ramification set is contained in `S`. -/
+/-- {lean}`ρ` is unramified outside {lean}`S` exactly when its ramification set is contained in
+{lean}`S`. -/
 theorem isUnramifiedOutside_iff_ramificationSet_subset {S : Set (HeightOneSpectrum (𝓞 F))} :
     ρ.IsUnramifiedOutside S ↔ ρ.ramificationSet ⊆ S :=
   Iff.rfl
 
-/-- `ρ` is unramified outside `S` exactly when it is unramified at every finite place not in `S`. -/
+/-- {lean}`ρ` is unramified outside {lean}`S` exactly when it is unramified at every finite place
+not in {lean}`S`. -/
 theorem isUnramifiedOutside_iff {S : Set (HeightOneSpectrum (𝓞 F))} :
     ρ.IsUnramifiedOutside S ↔ ∀ v ∉ S, ρ.IsUnramifiedAt v := by
   rw [isUnramifiedOutside_iff_ramificationSet_subset]
@@ -233,14 +258,14 @@ theorem isUnramifiedOutside_iff {S : Set (HeightOneSpectrum (𝓞 F))} :
 theorem isUnramifiedOutside_ramificationSet : ρ.IsUnramifiedOutside ρ.ramificationSet :=
   isUnramifiedOutside_iff_ramificationSet_subset.2 subset_rfl
 
-/-- Being unramified outside `S` is inherited by larger sets of places. -/
+/-- Being unramified outside {lean}`S` is inherited by larger sets of places. -/
 theorem IsUnramifiedOutside.mono {S T : Set (HeightOneSpectrum (𝓞 F))}
     (h : ρ.IsUnramifiedOutside S) (hST : S ⊆ T) : ρ.IsUnramifiedOutside T := by
   rw [isUnramifiedOutside_iff_ramificationSet_subset] at h ⊢
   exact h.trans hST
 
-/-- If every element acting trivially in `ρ` acts trivially in `τ`, then `τ` is unramified
-outside every set outside which `ρ` is. -/
+/-- If every element acting trivially in {lean}`ρ` acts trivially in {lean}`τ`, then {lean}`τ` is
+unramified outside every set outside which {lean}`ρ` is. -/
 theorem IsUnramifiedOutside.of_ker_le {B P : Type*} [Semiring B] [AddCommMonoid P] [Module B P]
     [TopologicalSpace P] {τ : ContinuousRep (Field.absoluteGaloisGroup F) B P}
     {S : Set (HeightOneSpectrum (𝓞 F))} (h : ρ.IsUnramifiedOutside S)
@@ -248,7 +273,7 @@ theorem IsUnramifiedOutside.of_ker_le {B P : Type*} [Semiring B] [AddCommMonoid 
   rw [isUnramifiedOutside_iff_ramificationSet_subset] at h ⊢
   exact (ramificationSet_subset_of_ker_le hker).trans h
 
-/-- A product is unramified outside `S` exactly when both factors are. -/
+/-- A product is unramified outside {lean}`S` exactly when both factors are. -/
 @[simp]
 theorem isUnramifiedOutside_prod_iff {S : Set (HeightOneSpectrum (𝓞 F))} :
     (ρ.prod ρ').IsUnramifiedOutside S ↔ ρ.IsUnramifiedOutside S ∧ ρ'.IsUnramifiedOutside S := by
@@ -266,7 +291,8 @@ theorem isUnramifiedOutside_trivial (S : Set (HeightOneSpectrum (𝓞 F))) :
     (trivial (Field.absoluteGaloisGroup F) A M).IsUnramifiedOutside S := by
   simp [isUnramifiedOutside_iff_ramificationSet_subset]
 
-/-- An equivariant quotient of a representation unramified outside `S` is unramified outside `S`. -/
+/-- An equivariant quotient of a representation unramified outside {lean}`S` is unramified outside
+{lean}`S`. -/
 theorem IsUnramifiedOutside.of_surjective {S : Set (HeightOneSpectrum (𝓞 F))}
     (h : ρ.IsUnramifiedOutside S) (f : Hom ρ ρ') (hf : Function.Surjective f) :
     ρ'.IsUnramifiedOutside S := by
@@ -274,8 +300,9 @@ theorem IsUnramifiedOutside.of_surjective {S : Set (HeightOneSpectrum (𝓞 F))}
   exact (ramificationSet_subset_of_surjective f hf).trans h
 
 open Pointwise in
-/-- At a place `v` where `ρ` is unramified, the images of arithmetic Frobenius lifts `Φ`, `Φ'` at
-maximal ideals `Q`, `Q'` of `O` above `v` are conjugate: `ρ Φ' = ρ (τ Φ τ⁻¹)` for some `τ`. -/
+/-- At a place {lean}`v` where {lean}`ρ` is unramified, the images of arithmetic Frobenius lifts
+{lean}`Φ`, {lean}`Φ'` at maximal ideals {lean}`Q`, {lean}`Q'` of $`O` above {lean}`v` are conjugate:
+$`\rho(\Phi') = \rho(\tau \Phi \tau^{-1})` for some $`\tau`. -/
 theorem IsUnramifiedAt.exists_apply_eq_conj (h : ρ.IsUnramifiedAt v)
     {Q Q' : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} (hQ : Q.IsMaximal)
     (hQ' : Q'.IsMaximal) (hQv : Q.under (𝓞 F) = v.asIdeal) (hQ'v : Q'.under (𝓞 F) = v.asIdeal)
@@ -301,9 +328,9 @@ variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M] [TopologicalSp
   [Module.Free A M] [Module.Finite A M] {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
   {v : HeightOneSpectrum (𝓞 F)}
 
-/-- **The Frobenius polynomial at an unramified place is well defined.** If `ρ` is unramified at
-`v`, then arithmetic Frobenius lifts `Φ`, `Φ'` at maximal ideals `Q`, `Q'` of `O` above `v` have
-the same characteristic polynomial under `ρ`. -/
+/-- *The Frobenius polynomial at an unramified place is well defined.* If {lean}`ρ` is unramified at
+{lean}`v`, then arithmetic Frobenius lifts {lean}`Φ`, {lean}`Φ'` at maximal ideals {lean}`Q`,
+{lean}`Q'` of $`O` above {lean}`v` have the same characteristic polynomial under {lean}`ρ`. -/
 theorem IsUnramifiedAt.charpoly_apply_eq (h : ρ.IsUnramifiedAt v)
     {Q Q' : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} (hQ : Q.IsMaximal)
     (hQ' : Q'.IsMaximal) (hQv : Q.under (𝓞 F) = v.asIdeal) (hQ'v : Q'.under (𝓞 F) = v.asIdeal)
@@ -314,9 +341,9 @@ theorem IsUnramifiedAt.charpoly_apply_eq (h : ρ.IsUnramifiedAt v)
   rw [hτ, charpoly_apply_conj]
 
 omit [Module.Free A M] [Module.Finite A M] in
-/-- **The Frobenius trace at an unramified place is well defined.** If `ρ` is unramified at `v`,
-then arithmetic Frobenius lifts `Φ`, `Φ'` at maximal ideals `Q`, `Q'` of `O` above `v` have the same
-trace under `ρ`. -/
+/-- *The Frobenius trace at an unramified place is well defined.* If {lean}`ρ` is unramified at
+{lean}`v`, then arithmetic Frobenius lifts {lean}`Φ`, {lean}`Φ'` at maximal ideals {lean}`Q`,
+{lean}`Q'` of $`O` above {lean}`v` have the same trace under {lean}`ρ`. -/
 theorem IsUnramifiedAt.trace_apply_eq (h : ρ.IsUnramifiedAt v)
     {Q Q' : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} (hQ : Q.IsMaximal)
     (hQ' : Q'.IsMaximal) (hQv : Q.under (𝓞 F) = v.asIdeal) (hQ'v : Q'.under (𝓞 F) = v.asIdeal)
@@ -326,9 +353,9 @@ theorem IsUnramifiedAt.trace_apply_eq (h : ρ.IsUnramifiedAt v)
   obtain ⟨τ, hτ⟩ := h.exists_apply_eq_conj hQ hQ' hQv hQ'v hΦ hΦ'
   exact (congrArg (LinearMap.trace A M) hτ).trans (ρ.toRepresentation.char_conj Φ τ)
 
-/-- **The Frobenius determinant at an unramified place is well defined.** If `ρ` is unramified at
-`v`, then arithmetic Frobenius lifts `Φ`, `Φ'` at maximal ideals `Q`, `Q'` of `O` above `v` have
-the same determinant under `ρ`. -/
+/-- *The Frobenius determinant at an unramified place is well defined.* If {lean}`ρ` is unramified
+at {lean}`v`, then arithmetic Frobenius lifts {lean}`Φ`, {lean}`Φ'` at maximal ideals {lean}`Q`,
+{lean}`Q'` of $`O` above {lean}`v` have the same determinant under {lean}`ρ`. -/
 theorem IsUnramifiedAt.det_apply_eq (h : ρ.IsUnramifiedAt v)
     {Q Q' : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} (hQ : Q.IsMaximal)
     (hQ' : Q'.IsMaximal) (hQv : Q.under (𝓞 F) = v.asIdeal) (hQ'v : Q'.under (𝓞 F) = v.asIdeal)
@@ -346,7 +373,7 @@ variable {A M N : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [Module A N] [TopologicalSpace N] [IsModuleTopology A N] [Module.Finite A N]
   [TopologicalSpace (M ⊗[A] N)] [IsModuleTopology A (M ⊗[A] N)]
 
-/-- A tensor product of representations unramified at `v` is unramified at `v`. -/
+/-- A tensor product of representations unramified at {lean}`v` is unramified at {lean}`v`. -/
 theorem IsUnramifiedAt.tprod {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
     {ρ' : ContinuousRep (Field.absoluteGaloisGroup F) A N} {v : HeightOneSpectrum (𝓞 F)}
     (h : ρ.IsUnramifiedAt v) (h' : ρ'.IsUnramifiedAt v) : (ρ.tprod ρ').IsUnramifiedAt v :=
@@ -354,7 +381,7 @@ theorem IsUnramifiedAt.tprod {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A
     rw [toRepresentation_tprod]
     exact (le_inf (h Q hQ hQv) (h' Q hQ hQv)).trans (Representation.ker_inf_ker_le_ker_tprod _ _)
 
-/-- **The ramification set of a tensor product** is contained in the union of the ramification
+/-- *The ramification set of a tensor product* is contained in the union of the ramification
 sets. -/
 theorem ramificationSet_tprod_subset (ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M)
     (ρ' : ContinuousRep (Field.absoluteGaloisGroup F) A N) :
@@ -363,7 +390,8 @@ theorem ramificationSet_tprod_subset (ρ : ContinuousRep (Field.absoluteGaloisGr
   rw [Set.mem_union, mem_ramificationSet_iff, mem_ramificationSet_iff, ← not_and_or]
   exact fun h ↦ hv (h.1.tprod h.2)
 
-/-- A tensor product of representations unramified outside `S` is unramified outside `S`. -/
+/-- A tensor product of representations unramified outside {lean}`S` is unramified outside
+{lean}`S`. -/
 theorem IsUnramifiedOutside.tprod {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
     {ρ' : ContinuousRep (Field.absoluteGaloisGroup F) A N} {S : Set (HeightOneSpectrum (𝓞 F))}
     (h : ρ.IsUnramifiedOutside S) (h' : ρ'.IsUnramifiedOutside S) :
@@ -380,19 +408,20 @@ variable {A M : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   [Module.Projective A M] [TopologicalSpace (Module.Dual A M)]
   [IsModuleTopology A (Module.Dual A M)]
 
-/-- The contragredient of a representation unramified at `v` is unramified at `v`. -/
+/-- The contragredient of a representation unramified at {lean}`v` is unramified at {lean}`v`. -/
 theorem IsUnramifiedAt.dual {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
     {v : HeightOneSpectrum (𝓞 F)} (h : ρ.IsUnramifiedAt v) : ρ.dual.IsUnramifiedAt v :=
   h.of_ker_le (by
     rw [toRepresentation_dual]
     exact ρ.toRepresentation.ker_le_ker_dual)
 
-/-- **The ramification set of the contragredient** is contained in that of the representation. -/
+/-- *The ramification set of the contragredient* is contained in that of the representation. -/
 theorem ramificationSet_dual_subset (ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M) :
     ρ.dual.ramificationSet ⊆ ρ.ramificationSet :=
   fun _ hv h ↦ hv h.dual
 
-/-- The contragredient of a representation unramified outside `S` is unramified outside `S`. -/
+/-- The contragredient of a representation unramified outside {lean}`S` is unramified outside
+{lean}`S`. -/
 theorem IsUnramifiedOutside.dual {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
     {S : Set (HeightOneSpectrum (𝓞 F))} (h : ρ.IsUnramifiedOutside S) :
     ρ.dual.IsUnramifiedOutside S := by
@@ -408,22 +437,24 @@ variable {A M : Type*} [CommSemiring A] [TopologicalSpace A] [AddCommMonoid M] [
   [TopologicalSpace B] [IsTopologicalSemiring B] [Algebra A B] [ContinuousSMul A B]
   [TopologicalSpace (B ⊗[A] M)] [IsModuleTopology B (B ⊗[A] M)]
 
-/-- The scalar extension `B ⊗ ρ` of a representation unramified at `v` is unramified at `v`. -/
+/-- The scalar extension $`B \otimes \rho` of a representation unramified at {lean}`v` is unramified
+at {lean}`v`. -/
 theorem IsUnramifiedAt.baseChange {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
     {v : HeightOneSpectrum (𝓞 F)} (h : ρ.IsUnramifiedAt v) : (ρ.baseChange B).IsUnramifiedAt v :=
   h.of_ker_le (by
     rw [toRepresentation_baseChange]
     exact ρ.toRepresentation.ker_le_ker_baseChange B)
 
-/-- **Extension of scalars does not create ramification**: `Ram(B ⊗ ρ) ⊆ Ram ρ`. For `B` the
-residue field this says that a raw reduction is unramified wherever the representation is; the
-converse fails. -/
+/-- *Extension of scalars does not create ramification*:
+$`\operatorname{Ram}(B \otimes \rho) \subseteq \operatorname{Ram}(\rho)`. For {lean}`B` the residue
+field this says that a raw reduction is unramified wherever the representation is; the converse
+fails. -/
 theorem ramificationSet_baseChange_subset (ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M) :
     (ρ.baseChange B).ramificationSet ⊆ ρ.ramificationSet :=
   fun _ hv h ↦ hv (h.baseChange B)
 
-/-- The scalar extension `B ⊗ ρ` of a representation unramified outside `S` is unramified
-outside `S`. -/
+/-- The scalar extension $`B \otimes \rho` of a representation unramified outside {lean}`S` is
+unramified outside {lean}`S`. -/
 theorem IsUnramifiedOutside.baseChange {ρ : ContinuousRep (Field.absoluteGaloisGroup F) A M}
     {S : Set (HeightOneSpectrum (𝓞 F))} (h : ρ.IsUnramifiedOutside S) :
     (ρ.baseChange B).IsUnramifiedOutside S := by

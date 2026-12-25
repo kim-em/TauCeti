@@ -13,58 +13,67 @@ import TauCeti.GroupTheory.Solvable.Basic
 import TauCeti.GroupTheory.SpecificGroups.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.RepresentationTheory.Irreducible.Absolute.OfGL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvable image at a good-dihedral prime
 
-Let `q` be a good-dihedral prime for `ρ : G →* GL₂(K)`, and let `φ` act on the inertia group at
-`q` through the `q`-th power, as a Frobenius element at `q` does on tame inertia. Khare and
-Wintenberger prove that a locally good-dihedral residual Galois representation has non-solvable
-image. Their argument has a group-theoretic part and an arithmetic part, and this file proves the
-group-theoretic part: if the image of `ρ` is solvable, there is a quadratic character
-`ε : G →* ℤˣ` with `ker ρ ≤ ker ε` and `ε φ ≠ 1`, and over an algebraically closed field `ρ` is
-diagonal on the kernel of `ε` after a change of basis. Informally, `ρ` is then induced from that
-index-two subgroup; no statement here proves this. For a residual representation of `G_ℚ` the
-kernel of `ε` corresponds to a quadratic field cut out by `ρ`, in which `q` is inert. The
-arithmetic part, which this file does not prove, shows that the congruence conditions on `q` make
-it split in every such field.
+Let $`q` be a good-dihedral prime for $`\rho`, a group homomorphism from $`G` to
+$`\operatorname{GL}_2(K)`, and let $`\varphi` act on the inertia group at $`q` through the $`q`-th
+power, as a Frobenius element at $`q` does on tame inertia. Khare and Wintenberger prove that a
+locally good-dihedral residual Galois representation has non-solvable image. Their argument has a
+group-theoretic part and an arithmetic part, and this file proves the group-theoretic part: if the
+image of $`\rho` is solvable, there is a quadratic character $`\varepsilon`, a group homomorphism
+from $`G` to $`\mathbb{Z}^\times` with $`\ker \rho \le \ker \varepsilon` and
+$`\varepsilon \varphi \ne 1`, and over an algebraically closed field $`\rho` is diagonal on the
+kernel of $`\varepsilon` after a change of basis. Informally, $`\rho` is then induced from that
+index-two subgroup; no statement here proves this. For a residual representation of
+$`G_{\mathbb{Q}}` the kernel of $`\varepsilon` corresponds to a quadratic field cut out by $`\rho`,
+in which $`q` is inert. The arithmetic part, which this file does not prove, shows that the
+congruence conditions on $`q` make it split in every such field.
 
 The argument runs as follows.
 
 * Over an algebraically closed field, Dickson's classification
-  (`MonoidHom.exists_conj_mem_normalizer_diagonalTorus_of_prime_dvd_orderOf`) applies: the
-  projective image is solvable, `ρ` has no invariant line, and some element of inertia has
-  projective order divisible by the prime `t > 5` of the definition, so after a change of basis
-  `ρ` takes values in the normalizer of the diagonal torus. The coordinate permutation of
-  `ρ g`, read as a sign, is the quadratic character `ε`, and `ρ` is diagonal on its kernel.
-* Every quadratic character `ε` with `ker ρ ≤ ker ε` is trivial on the inertia at `q`, since the
-  values of `ρ` there have order dividing the odd number `t ^ a`. In the Galois setting: `q` does
-  not ramify in a quadratic field cut out by `ρ`.
-* If moreover `ε φ = 1`, the kernel of `ε` contains inertia and `φ`, so the restriction of `ρ`
-  to it is irreducible (`MonoidHom.IsGoodDihedralAt.isIrreducible_ofGL_map_comp_subtype`); but
-  `ρ` is diagonal there. Hence `ε φ ≠ 1`.
+  ({name}`MonoidHom.exists_conj_mem_normalizer_diagonalTorus_of_prime_dvd_orderOf`) applies: the
+  projective image is solvable, $`\rho` has no invariant line, and some element of inertia has
+  projective order divisible by the prime $`t > 5` of the definition, so after a change of basis
+  $`\rho` takes values in the normalizer of the diagonal torus. The coordinate permutation of
+  $`\rho g`, read as a sign, is the quadratic character $`\varepsilon`, and $`\rho` is diagonal on
+  its kernel.
+* Every quadratic character $`\varepsilon` with $`\ker \rho \le \ker \varepsilon` is trivial on the
+  inertia at $`q`, since the values of $`\rho` there have order dividing the odd number $`t^a`. In
+  the Galois setting: $`q` does not ramify in a quadratic field cut out by $`\rho`.
+* If moreover $`\varepsilon \varphi = 1`, the kernel of $`\varepsilon` contains inertia and
+  $`\varphi`, so the restriction of $`\rho` to it is irreducible
+  ({name}`MonoidHom.IsGoodDihedralAt.isIrreducible_ofGL_map_comp_subtype`); but $`\rho` is diagonal
+  there. Hence $`\varepsilon \varphi \ne 1`.
 
 Over an arbitrary field one passes to an algebraic closure, which changes neither the kernel nor
-the image of `ρ` up to isomorphism.
+the image of $`\rho` up to isomorphism.
 
 ## Main statements
 
-* `MonoidHom.IsGoodDihedralAt.not_hasInvariantLine`: a representation with a good-dihedral prime
-  and an element acting on inertia through the `q`-th power has no invariant line.
-* `MonoidHom.IsGoodDihedralAt.apply_eq_one_of_ker_le`: every quadratic character `ε` with
-  `ker ρ ≤ ker ε` is trivial on the inertia at a good-dihedral prime.
-* `MonoidHom.IsGoodDihedralAt.exists_ker_le_ker_of_isSolvable_projectiveImage`: over an
-  algebraically closed field, a solvable projective image gives a quadratic character `ε` with
-  `ker ρ ≤ ker ε` and `ε φ ≠ 1`, on whose kernel `ρ` is diagonal after a change of basis.
-* `MonoidHom.IsGoodDihedralAt.exists_ker_le_ker_of_isSolvable_range`: over any field, a solvable
-  image gives such a quadratic character.
-* `MonoidHom.IsGoodDihedralAt.not_isSolvable_range`: if every quadratic character `ε` with
-  `ker ρ ≤ ker ε` that is trivial on the inertia at `q` is trivial on `φ`, the image of `ρ` is
-  not solvable.
+* {forward}`MonoidHom.IsGoodDihedralAt.not_hasInvariantLine`: a representation with a good-dihedral
+  prime and an element acting on inertia through the $`q`-th power has no invariant line.
+* {forward}`MonoidHom.IsGoodDihedralAt.apply_eq_one_of_ker_le`: every quadratic character
+  $`\varepsilon` with $`\ker \rho \le \ker \varepsilon` is trivial on the inertia at a good-dihedral
+  prime.
+* {forward}`MonoidHom.IsGoodDihedralAt.exists_ker_le_ker_of_isSolvable_projectiveImage`: over an
+  algebraically closed field, a solvable projective image gives a quadratic character $`\varepsilon`
+  with $`\ker \rho \le \ker \varepsilon` and $`\varepsilon \varphi \ne 1`, on whose kernel $`\rho`
+  is diagonal after a change of basis.
+* {forward}`MonoidHom.IsGoodDihedralAt.exists_ker_le_ker_of_isSolvable_range`: over any field, a
+  solvable image gives such a quadratic character.
+* {forward}`MonoidHom.IsGoodDihedralAt.not_isSolvable_range`: if every quadratic character
+  $`\varepsilon` with $`\ker \rho \le \ker \varepsilon` that is trivial on the inertia at $`q` is
+  trivial on $`\varphi`, the image of $`\rho` is not solvable.
 
 ## References
 
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178
   (2009), Lemma 6.3(i) and its proof.
 -/
 
@@ -77,9 +86,10 @@ namespace MonoidHom.IsGoodDihedralAt
 variable {G K : Type*} [Group G] {I : ℕ → Type*} [∀ q, Group (I q)] {ι : ∀ q, I q →* G}
   {p N q : ℕ} {φ : G}
 
-/-- **Quadratic characters are unramified at a good-dihedral prime.** If `q` is good-dihedral for
-`ρ`, every homomorphism `ε : G →* ℤˣ` whose kernel contains that of `ρ` is trivial on the inertia
-at `q`: the values of `ρ` on inertia have order dividing the odd number `t ^ a`. -/
+/-- *Quadratic characters are unramified at a good-dihedral prime.* If {lean}`q` is good-dihedral
+for {lean}`ρ`, every homomorphism {lean}`ε : G →* ℤˣ` whose kernel contains that of {lean}`ρ` is
+trivial on the inertia at {lean}`q`: the values of {lean}`ρ` on inertia have order dividing the odd
+number $`t^a`. -/
 theorem apply_eq_one_of_ker_le [CommSemiring K] {ρ : G →* GL (Fin 2) K}
     (h : ρ.IsGoodDihedralAt ι p N q) {ε : G →* ℤˣ} (hε : ρ.ker ≤ ε.ker) (x : I q) :
     ε (ι q x) = 1 := by
@@ -103,20 +113,24 @@ theorem apply_eq_one_of_ker_le [CommSemiring K] {ρ : G →* GL (Fin 2) K}
 
 variable [Field K] {ρ : G →* GL (Fin 2) K}
 
-/-- **No invariant line at a good-dihedral prime.** If `q` is good-dihedral for `ρ` and some `φ`
-acts on the inertia group at `q` through the `q`-th power, `ρ(φ x φ⁻¹) = ρ(x)^q`, then `ρ` has
-no invariant line. -/
+/-- *No invariant line at a good-dihedral prime.* If {lean}`q` is good-dihedral for {lean}`ρ` and
+some {lean}`φ` acts on the inertia group at {lean}`q` through the {lean}`q`-th power,
+$`\rho(\varphi x \varphi^{-1}) = \rho(x)^q`, then {lean}`ρ` has no invariant line. -/
 theorem not_hasInvariantLine (h : ρ.IsGoodDihedralAt ι p N q)
     (hφ : ∀ x, ρ (φ * ι q x * φ⁻¹) = ρ (ι q x) ^ q) : ¬ ρ.HasInvariantLine := fun hρ ↦
   (hρ.map (RingHom.id K)).not_isIrreducible_ofGL (by simp) (h.isIrreducible_ofGL_map hφ _)
 
-/-- **A solvable image at a good-dihedral prime is diagonal on a quadratic kernel.** Let `K`
-be algebraically closed, let `q` be good-dihedral for `ρ` and let `φ` act on the inertia group at
-`q` through the `q`-th power, `ρ(φ x φ⁻¹) = ρ(x)^q`. If the projective image of `ρ` is solvable,
-there is a quadratic character `ε : G →* ℤˣ` with `ker ρ ≤ ker ε` and `ε φ ≠ 1`, and a basis
-change `B` making `ρ` diagonal on the kernel of `ε`. For a Galois representation with `φ` a
-Frobenius element at `q`, the kernel of `ε` is cut out by a quadratic field in which `q` is inert,
-since `ε` is trivial on inertia by `MonoidHom.IsGoodDihedralAt.apply_eq_one_of_ker_le`. -/
+/-- *A solvable image at a good-dihedral prime is diagonal on a quadratic kernel.* Let {lean}`K` be
+algebraically closed, let {lean}`q` be good-dihedral for {lean}`ρ` and let {lean}`φ` act on the
+inertia group at {lean}`q` through the {lean}`q`-th power,
+$`\rho(\varphi x \varphi^{-1}) = \rho(x)^q`. If the projective image of {lean}`ρ` is solvable, there
+is a quadratic character $`\varepsilon`, a group homomorphism from $`G` to $`\mathbb{Z}^\times` with
+$`\ker \rho \le \ker \varepsilon` and $`\varepsilon \varphi \ne 1`, and a basis change $`B` making
+{lean}`ρ` diagonal on the kernel of $`\varepsilon`. For a Galois representation with {lean}`φ` a
+Frobenius element at {lean}`q`, the kernel of $`\varepsilon` is cut out by a quadratic field in
+which {lean}`q` is inert, since $`\varepsilon` is trivial on inertia by
+{name}`MonoidHom.IsGoodDihedralAt.apply_eq_one_of_ker_le`.
+-/
 theorem exists_ker_le_ker_of_isSolvable_projectiveImage [IsAlgClosed K]
     (h : ρ.IsGoodDihedralAt ι p N q) (hφ : ∀ x, ρ (φ * ι q x * φ⁻¹) = ρ (ι q x) ^ q)
     [Group.IsSolvable ρ.projectiveImage] :
@@ -149,10 +163,12 @@ theorem exists_ker_le_ker_of_isSolvable_projectiveImage [IsAlgClosed K]
     ((h.conj B⁻¹).isIrreducible_ofGL_map_comp_subtype hφ'
       (fun x ↦ h.apply_eq_one_of_ker_le hker x) hφε _)
 
-/-- **A solvable image at a good-dihedral prime gives a quadratic character.** Let `q` be
-good-dihedral for `ρ : G →* GL₂(K)` and let `φ` act on the inertia group at `q` through the
-`q`-th power, `ρ(φ x φ⁻¹) = ρ(x)^q`. If the image of `ρ` is solvable, there is a quadratic
-character `ε : G →* ℤˣ` with `ker ρ ≤ ker ε` and `ε φ ≠ 1`. -/
+/-- *A solvable image at a good-dihedral prime gives a quadratic character.* Let {lean}`q` be
+good-dihedral for $`\rho`, a group homomorphism from $`G` to $`\operatorname{GL}_2(K)` and let
+{lean}`φ` act on the inertia group at {lean}`q` through the {lean}`q`-th power,
+$`\rho(\varphi x \varphi^{-1}) = \rho(x)^q`. If the image of {lean}`ρ` is solvable, there is a
+quadratic character $`\varepsilon`, a group homomorphism from $`G` to $`\mathbb{Z}^\times` with
+$`\ker \rho \le \ker \varepsilon` and $`\varepsilon \varphi \ne 1`. -/
 theorem exists_ker_le_ker_of_isSolvable_range (h : ρ.IsGoodDihedralAt ι p N q)
     (hφ : ∀ x, ρ (φ * ι q x * φ⁻¹) = ρ (ι q x) ^ q) [Group.IsSolvable ρ.range] :
     ∃ ε : G →* ℤˣ, ρ.ker ≤ ε.ker ∧ ε φ ≠ 1 := by
@@ -171,12 +187,14 @@ theorem exists_ker_le_ker_of_isSolvable_range (h : ρ.IsGoodDihedralAt ι p N q)
     (φ := φ) fun x ↦ by simp only [MonoidHom.comp_apply, hφ, map_pow]
   exact ⟨ε, hker ▸ hε, hφε⟩
 
-/-- **Non-solvable image at a good-dihedral prime.** Let `q` be good-dihedral for
-`ρ : G →* GL₂(K)` and let `φ` act on the inertia group at `q` through the `q`-th power,
-`ρ(φ x φ⁻¹) = ρ(x)^q`. If every quadratic character `ε : G →* ℤˣ` with `ker ρ ≤ ker ε` that is
-trivial on the inertia at `q` is trivial on `φ`, then the image of `ρ` is not solvable. For a
-Galois representation with `φ` a Frobenius element at `q`, the hypothesis says that `q` splits in
-every quadratic field cut out by `ρ` in which it does not ramify. -/
+/-- *Non-solvable image at a good-dihedral prime.* Let {lean}`q` be good-dihedral for $`\rho`, a
+group homomorphism from $`G` to $`\operatorname{GL}_2(K)` and let {lean}`φ` act on the inertia group
+at {lean}`q` through the {lean}`q`-th power, $`\rho(\varphi x \varphi^{-1}) = \rho(x)^q`. If every
+quadratic character $`\varepsilon`, a group homomorphism from $`G` to $`\mathbb{Z}^\times` with
+$`\ker \rho \le \ker \varepsilon` that is trivial on the inertia at {lean}`q` is trivial on
+{lean}`φ`, then the image of {lean}`ρ` is not solvable. For a Galois representation with {lean}`φ` a
+Frobenius element at {lean}`q`, the hypothesis says that {lean}`q` splits in every quadratic field
+cut out by {lean}`ρ` in which it does not ramify. -/
 theorem not_isSolvable_range (h : ρ.IsGoodDihedralAt ι p N q)
     (hφ : ∀ x, ρ (φ * ι q x * φ⁻¹) = ρ (ι q x) ^ q)
     (hε : ∀ ε : G →* ℤˣ, ρ.ker ≤ ε.ker → (∀ x, ε (ι q x) = 1) → ε φ = 1) :

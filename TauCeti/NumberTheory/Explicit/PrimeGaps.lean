@@ -7,12 +7,16 @@ module
 
 public import TauCeti.NumberTheory.PrimeCounting
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First occurrences of prime gaps
 
-Using Mathlib's `Nat.nth` enumeration of the primes, we define `firstPrimeBeforeGap`
-and determine its values for gaps `1`, `2`, `4`, and odd gaps greater than `1`.
+Using Mathlib's {name}`Nat.nth` enumeration of the primes, we define
+{forward (full := TauCeti.firstPrimeBeforeGap)}`firstPrimeBeforeGap` and determine its values for
+gaps $`1`, $`2`, $`4`, and odd gaps greater than $`1`.
 -/
 
 public section
@@ -21,16 +25,16 @@ namespace TauCeti
 
 open Nat
 
-/-- The starting primes of consecutive prime pairs that differ by `g`. -/
+/-- The starting primes of consecutive prime pairs that differ by {lean}`g`. -/
 def primesBeforeGap (g : ℕ) : Set ℕ :=
   {p | ∃ n, nth Nat.Prime n = p ∧ nth Nat.Prime (n + 1) = p + g}
 
-/-- A number belongs to `primesBeforeGap g` exactly when it starts a gap of size `g`. -/
+/-- A number belongs to {lean}`primesBeforeGap g` exactly when it starts a gap of size {lean}`g`. -/
 @[simp] theorem mem_primesBeforeGap_iff {g p : ℕ} :
     p ∈ primesBeforeGap g ↔ ∃ n, nth Nat.Prime n = p ∧ nth Nat.Prime (n + 1) = p + g :=
   Iff.rfl
 
-/-- The set of starts of gaps of size `g` is nonempty exactly when that gap occurs. -/
+/-- The set of starts of gaps of size {lean}`g` is nonempty exactly when that gap occurs. -/
 @[simp] theorem primesBeforeGap_nonempty_iff {g : ℕ} :
     (primesBeforeGap g).Nonempty ↔ ∃ n, nth Nat.Prime (n + 1) = nth Nat.Prime n + g := by
   constructor
@@ -40,22 +44,23 @@ def primesBeforeGap (g : ℕ) : Set ℕ :=
   · rintro ⟨n, hn⟩
     exact ⟨_, mem_primesBeforeGap_iff.mpr ⟨n, rfl, hn⟩⟩
 
-/-- The least prime whose successor prime is larger by `g`, or `0` if no such prime exists. -/
+/-- The least prime whose successor prime is larger by {lean}`g`, or $`0` if no such prime exists.
+-/
 noncomputable def firstPrimeBeforeGap (g : ℕ) : ℕ :=
   sInf (primesBeforeGap g)
 
-/-- When the gap occurs, `firstPrimeBeforeGap g` is the least prime starting it. -/
+/-- When the gap occurs, {lean}`firstPrimeBeforeGap g` is the least prime starting it. -/
 theorem isLeast_firstPrimeBeforeGap {g : ℕ}
     (hgap : ∃ n, nth Nat.Prime (n + 1) = nth Nat.Prime n + g) :
     IsLeast (primesBeforeGap g) (firstPrimeBeforeGap g) :=
   isLeast_csInf (primesBeforeGap_nonempty_iff.mpr hgap)
 
-/-- The first start of a gap of size `g` is no larger than any given start. -/
+/-- The first start of a gap of size {lean}`g` is no larger than any given start. -/
 theorem firstPrimeBeforeGap_le {g n : ℕ} (hgap : nth Nat.Prime (n + 1) = nth Nat.Prime n + g) :
     firstPrimeBeforeGap g ≤ nth Nat.Prime n :=
   (isLeast_firstPrimeBeforeGap ⟨n, hgap⟩).2 (mem_primesBeforeGap_iff.mpr ⟨n, rfl, hgap⟩)
 
-/-- When the gap occurs, `firstPrimeBeforeGap g` is prime. -/
+/-- When the gap occurs, {lean}`firstPrimeBeforeGap g` is prime. -/
 theorem prime_firstPrimeBeforeGap {g : ℕ}
     (hgap : ∃ n, nth Nat.Prime (n + 1) = nth Nat.Prime n + g) :
     Nat.Prime (firstPrimeBeforeGap g) := by
@@ -63,27 +68,28 @@ theorem prime_firstPrimeBeforeGap {g : ℕ}
   exact hn ▸ prime_nth_prime n
 
 -- Not a simp lemma: the zero criterion below already simplifies the negated equality.
-/-- `firstPrimeBeforeGap g` is nonzero exactly when two consecutive primes differ by `g`. -/
+/-- {lean}`firstPrimeBeforeGap g` is nonzero exactly when two consecutive primes differ by
+{lean}`g`. -/
 theorem firstPrimeBeforeGap_ne_zero_iff {g : ℕ} :
     firstPrimeBeforeGap g ≠ 0 ↔ ∃ n, nth Nat.Prime (n + 1) = nth Nat.Prime n + g := by
   refine ⟨fun hne ↦ ?_, fun hgap ↦ (prime_firstPrimeBeforeGap hgap).ne_zero⟩
   apply primesBeforeGap_nonempty_iff.mp
   exact Nat.nonempty_of_pos_sInf (Nat.pos_of_ne_zero hne)
 
-/-- A nonzero `firstPrimeBeforeGap g` and its successor prime differ by `g`. -/
+/-- A nonzero {lean}`firstPrimeBeforeGap g` and its successor prime differ by {lean}`g`. -/
 theorem exists_nth_eq_firstPrimeBeforeGap {g : ℕ} (hne : firstPrimeBeforeGap g ≠ 0) :
     ∃ n, nth Nat.Prime n = firstPrimeBeforeGap g ∧
       nth Nat.Prime (n + 1) = firstPrimeBeforeGap g + g :=
   mem_primesBeforeGap_iff.mp
     (isLeast_firstPrimeBeforeGap (firstPrimeBeforeGap_ne_zero_iff.mp hne)).1
 
-/-- `firstPrimeBeforeGap g` is zero exactly when no consecutive primes differ by `g`. -/
+/-- {lean}`firstPrimeBeforeGap g` is zero exactly when no consecutive primes differ by {lean}`g`. -/
 @[simp] theorem firstPrimeBeforeGap_eq_zero_iff {g : ℕ} :
     firstPrimeBeforeGap g = 0 ↔ ∀ n, nth Nat.Prime (n + 1) ≠ nth Nat.Prime n + g := by
   simpa only [not_not, not_exists] using not_congr (@firstPrimeBeforeGap_ne_zero_iff g)
 
-/-- If the gap `g` occurs at index `n` but at no earlier index, its first occurrence
-starts at the `n`th prime. -/
+/-- If the gap {lean}`g` occurs at index {lean}`n` but at no earlier index, its first occurrence
+starts at the {lean}`n`th prime. -/
 theorem firstPrimeBeforeGap_eq_nth {g n : ℕ}
     (hgap : nth Nat.Prime (n + 1) = nth Nat.Prime n + g)
     (hearlier : ∀ m < n, nth Nat.Prime (m + 1) ≠ nth Nat.Prime m + g) :
@@ -95,14 +101,14 @@ theorem firstPrimeBeforeGap_eq_nth {g n : ℕ}
   exact nth_monotone infinite_setOfPred_prime (le_of_not_gt fun h ↦ hearlier m h hnext)
 
 
-/-- The first gap of size `1` starts at `2`. -/
+/-- The first gap of size $`1` starts at $`2`. -/
 @[simp] theorem firstPrimeBeforeGap_one : firstPrimeBeforeGap 1 = 2 := by
   calc
     firstPrimeBeforeGap 1 = nth Nat.Prime 0 :=
       firstPrimeBeforeGap_eq_nth (by simp) (fun m hm ↦ (Nat.not_lt_zero m hm).elim)
     _ = 2 := nth_prime_zero_eq_two
 
-/-- The first gap of size `2` starts at `3`. -/
+/-- The first gap of size $`2` starts at $`3`. -/
 @[simp] theorem firstPrimeBeforeGap_two : firstPrimeBeforeGap 2 = 3 := by
   have hearlier (m : ℕ) (hm : m < 1) :
       nth Nat.Prime (m + 1) ≠ nth Nat.Prime m + 2 := by
@@ -112,7 +118,7 @@ theorem firstPrimeBeforeGap_eq_nth {g n : ℕ}
     firstPrimeBeforeGap 2 = nth Nat.Prime 1 := firstPrimeBeforeGap_eq_nth (by simp) hearlier
     _ = 3 := nth_prime_one_eq_three
 
-/-- The first gap of size `4` starts at `7`. -/
+/-- The first gap of size $`4` starts at $`7`. -/
 @[simp] theorem firstPrimeBeforeGap_four : firstPrimeBeforeGap 4 = 7 := by
   have hearlier (m : ℕ) (hm : m < 3) :
       nth Nat.Prime (m + 1) ≠ nth Nat.Prime m + 4 := by
@@ -121,7 +127,7 @@ theorem firstPrimeBeforeGap_eq_nth {g n : ℕ}
     firstPrimeBeforeGap 4 = nth Nat.Prime 3 := firstPrimeBeforeGap_eq_nth (by simp) hearlier
     _ = 7 := nth_prime_three_eq_seven
 
-/-- No two consecutive primes have an odd gap larger than `1`. -/
+/-- No two consecutive primes have an odd gap larger than $`1`. -/
 theorem firstPrimeBeforeGap_eq_zero_of_odd {g : ℕ} (hg : Odd g) (hlarge : 3 ≤ g) :
     firstPrimeBeforeGap g = 0 := by
   rw [firstPrimeBeforeGap_eq_zero_iff]

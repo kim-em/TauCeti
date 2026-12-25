@@ -8,49 +8,53 @@ module
 public import TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Minimum
 import Mathlib.Algebra.Order.Round
 import TauCeti.LinearAlgebra.Matrix.Condensation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur complement of a form
 
-Write a positive definite real form `A` of rank `n + 1` in blocks along the first basis vector,
-with corner entry `a = A₀₀ > 0`, first row `bᵀ` and lower right block `D`. Its *Schur complement*
-is the form `S = D - b bᵀ / a` of rank `n`: it is the form induced by `A` on the projection of
-`ℝⁿ⁺¹` that is orthogonal with respect to `A` (not the standard inner product) to the first basis
-vector, that is, `S[y]` is the minimum of `A[(t, y)]` over real `t`. Completing the square gives
+Write a positive definite real form $`A` of rank $`n + 1` in blocks along the first basis vector,
+with corner entry $`a = A_{00} > 0`, first row $`b^T` and lower right block $`D`. Its _Schur
+complement_ is the form $`S = D - b b^T / a` of rank $`n`: it is the form induced by $`A` on the
+projection of $`\mathbb{R}^{n+1}` that is orthogonal with respect to $`A` (not the standard inner
+product) to the first basis vector, that is, $`S[y]` is the minimum of $`A[(t, y)]` over real $`t`.
+Completing the square gives
 
-```text
+```
 A[(t, y)] = a · (t + bᵀy / a)² + S[y],
 ```
 
-so `S` is again positive definite, and `det A = a · det S` (Chiò's condensation).
+so $`S` is again positive definite, and $`\det A = a \cdot \det S` (Chiò's condensation).
 
 These are the steps of Hermite's induction on the rank, which proves Hermite's inequality
-`TauCeti.PosDefForm.three_pow_mul_minimum_pow_le_four_pow_mul_det` (in
-`TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Hermite`). A minimal vector is primitive, so
-after a change of basis by `GL_n(ℤ)` it is the first basis vector and `a = min A`. For a nonzero
-integer vector `y`, choosing the integer `t` nearest to `-bᵀy / a` gives
-`min A ≤ A[(t, y)] ≤ a / 4 + S[y]`, so the minimum of the Schur complement is at least
-`min A - a / 4`.
+{name (scope := "TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Hermite")}`TauCeti.PosDefForm.three_pow_mul_minimum_pow_le_four_pow_mul_det`
+(in {module -checked}`TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Hermite`). A minimal vector
+is primitive, so after a change of basis by $`\operatorname{GL}_n(\mathbb{Z})` it is the first basis
+vector and $`a = \min A`. For a nonzero integer vector $`y`, choosing the integer $`t` nearest to
+$`-b^Ty / a` gives $`\min A \le A[(t, y)] \le a / 4 + S[y]`, so the minimum of the Schur complement
+is at least $`\min A - a / 4`.
 
 ## Main definitions
 
-* `TauCeti.PosDefForm.schurComplement`: the Schur complement `D - b bᵀ / a` of a form of rank
-  `n + 1` along the first basis vector.
+* {forward}`TauCeti.PosDefForm.schurComplement`: the Schur complement $`D - b b^T / a` of a form of
+  rank $`n + 1` along the first basis vector.
 
 ## Main results
 
-* `TauCeti.PosDefForm.eval_cons`: `A[(t, y)] = a (t + bᵀy / a)² + S[y]`.
-* `TauCeti.PosDefForm.schurComplement_val_apply`: `S i j = D i j - b i b j / a`.
-* `TauCeti.PosDefForm.det_eq_mul_det_schurComplement`: `det A = a · det S`.
-* `TauCeti.PosDefForm.minimum_sub_div_four_le_minimum_schurComplement`:
-  `min A - a / 4 ≤ min S`.
+* {forward}`TauCeti.PosDefForm.eval_cons`: $`A[(t, y)] = a (t + b^Ty / a)^2 + S[y]`.
+* {forward}`TauCeti.PosDefForm.schurComplement_val_apply`: $`S_{ij} = D_{ij} - b_i b_j / a`.
+* {forward}`TauCeti.PosDefForm.det_eq_mul_det_schurComplement`: $`\det A = a \cdot \det S`.
+* {forward}`TauCeti.PosDefForm.minimum_sub_div_four_le_minimum_schurComplement`:
+  $`\min A - a / 4 \le \min S`.
 
 ## References
 
 * C. Hermite, *Extraits de lettres de M. Ch. Hermite à M. Jacobi sur différents objets de la
   théorie des nombres*, J. Reine Angew. Math. 40 (1850), 261–315.
-* J. Martinet, *Perfect Lattices in Euclidean Spaces*, Grundlehren 327, Springer, 2003, §2.2.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Springer,
+* J. Martinet, _Perfect Lattices in Euclidean Spaces_, Grundlehren 327, Springer, 2003, §2.2.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Springer,
   1999, Ch. 1 §1.5.
 -/
 
@@ -88,11 +92,12 @@ private theorem eval_cons_eq_add_dotProduct (A : PosDefForm (n + 1)) (t : ℝ) (
   field_simp
   ring
 
-/-- The Schur complement `S = D - b bᵀ / a` of a form `A` of rank `n + 1` along the first basis
-vector, where `a = A₀₀`, `b` is the rest of the first column and `D` the lower right block. It is
-the form induced by `A` on the projection that is orthogonal with respect to `A` to the first basis
-vector, so `S[y]` is the minimum of `A[(t, y)]` over real `t`. It is positive definite because
-`A[(t, y)] = a (t + bᵀy / a)² + S[y]` (`TauCeti.PosDefForm.eval_cons`). -/
+/-- The Schur complement $`S = D - b b^T / a` of a form {lean}`A` of rank $`n + 1` along the first
+basis vector, where $`a = A_{00}`, $`b` is the rest of the first column and $`D` the lower right
+block. It is the form induced by {lean}`A` on the projection that is orthogonal with respect to
+{lean}`A` to the first basis vector, so $`S[y]` is the minimum of $`A[(t, y)]` over real $`t`. It is
+positive definite because $`A[(t, y)] = a (t + b^Ty / a)^2 + S[y]`
+({forward}`TauCeti.PosDefForm.eval_cons`). -/
 noncomputable def schurComplement (A : PosDefForm (n + 1)) : PosDefForm n :=
   ⟨of fun i j ↦ A.val i.succ j.succ - A.val i.succ 0 * A.val 0 j.succ / A.val 0 0, by
     refine posDef_iff_dotProduct_mulVec.2 ⟨IsHermitian.ext fun i j ↦ ?_, fun y hy ↦ ?_⟩
@@ -109,23 +114,23 @@ theorem coe_schurComplement (A : PosDefForm (n + 1)) :
       of fun i j ↦ A.val i.succ j.succ - A.val i.succ 0 * A.val 0 j.succ / A.val 0 0 :=
   (rfl)
 
-/-- The entries of the Schur complement: `S i j = D i j - b i b j / a`. -/
+/-- The entries of the Schur complement: $`S_{ij} = D_{ij} - b_i b_j / a`. -/
 @[simp]
 theorem schurComplement_val_apply (A : PosDefForm (n + 1)) (i j : Fin n) :
     A.schurComplement.val i j =
       A.val i.succ j.succ - A.val i.succ 0 * A.val 0 j.succ / A.val 0 0 :=
   (rfl)
 
-/-- **Completing the square.** `A[(t, y)] = a (t + bᵀy / a)² + S[y]`, where `a = A₀₀`, `bᵀ` is the
-rest of the first row and `S` is the Schur complement. -/
+/-- *Completing the square.* $`A[(t, y)] = a (t + b^Ty / a)^2 + S[y]`, where $`a = A_{00}`, $`b^T`
+is the rest of the first row and $`S` is the Schur complement. -/
 theorem eval_cons (A : PosDefForm (n + 1)) (t : ℝ) (y : Fin n → ℝ) :
     A.eval (Fin.cons t y) = A.val 0 0 * (t + (∑ j, A.val 0 j.succ * y j) / A.val 0 0) ^ 2 +
       A.schurComplement.eval y := by
   rw [A.eval_cons_eq_add_dotProduct, eval_apply, coe_schurComplement]
 
 /-- The determinant of a form is its first diagonal entry times the determinant of its Schur
-complement. This is Chiò's condensation `Matrix.mul_det_condensation_eq_pow_mul_det` divided by
-the corner entry. -/
+complement. This is Chiò's condensation {name}`Matrix.mul_det_condensation_eq_pow_mul_det` divided
+by the corner entry. -/
 theorem det_eq_mul_det_schurComplement (A : PosDefForm (n + 1)) :
     A.val.det = A.val 0 0 * A.schurComplement.val.det := by
   have ha : A.val 0 0 ≠ 0 := A.prop.diag_pos.ne'
@@ -138,8 +143,8 @@ theorem det_eq_mul_det_schurComplement (A : PosDefForm (n + 1)) :
   rw [← mul_det_condensation_eq_pow_mul_det, hS, det_smul, Fintype.card_fin, inv_pow]
   field_simp
 
-/-- At every nonzero integer vector the Schur complement takes a value at least `min A - a / 4`,
-where `a = A₀₀`. -/
+/-- At every nonzero integer vector the Schur complement takes a value at least $`\min A - a / 4`,
+where $`a = A_{00}`. -/
 theorem minimum_sub_div_four_le_eval_schurComplement (A : PosDefForm (n + 1)) {y : Fin n → ℤ}
     (hy : y ≠ 0) : A.minimum - A.val 0 0 / 4 ≤ A.schurComplement.eval (intCast y) := by
   have ha := A.prop.diag_pos (i := 0)
@@ -155,9 +160,10 @@ theorem minimum_sub_div_four_le_eval_schurComplement (A : PosDefForm (n + 1)) {y
   rw [intCast_cons, eval_cons] at hle
   nlinarith
 
-/-- If the Schur complement has positive rank, its minimum is at least `min A - a / 4`. When
-`a = min A`, as after moving a minimal vector to the first basis vector, this is `(3 / 4) min A`.
-In rank zero the minimum of the Schur complement is `0` and the bound can fail. -/
+/-- If the Schur complement has positive rank, its minimum is at least $`\min A - a / 4`. When
+$`a = \min A`, as after moving a minimal vector to the first basis vector, this is
+$`(3 / 4) \min A`. In rank zero the minimum of the Schur complement is $`0` and the bound can fail.
+-/
 theorem minimum_sub_div_four_le_minimum_schurComplement [NeZero n] (A : PosDefForm (n + 1)) :
     A.minimum - A.val 0 0 / 4 ≤ A.schurComplement.minimum :=
   A.schurComplement.le_minimum_iff.2 fun _ ↦ A.minimum_sub_div_four_le_eval_schurComplement

@@ -10,46 +10,52 @@ public import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 import TauCeti.Algebra.Polynomial.OfFn
 import TauCeti.NumberTheory.GeometryOfNumbers.LinearForms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vandermonde–Minkowski construction of integer polynomials with small values
 
-Let `β₀, …, βₙ` be `n + 1` pairwise distinct real numbers, so that the Vandermonde matrix
-`V = Matrix.vandermonde β` with entries `Vᵢₖ = βᵢ ^ k` has nonzero determinant. Given nonnegative
-bounds `a₀, …, aₙ` whose product is at least `|det V|`, Minkowski's linear forms theorem
-(`Matrix.exists_ne_zero_int_abs_sum_mul_le`) produces a nonzero integer vector `z` satisfying
-`|∑ₖ βᵢ ^ k zₖ| ≤ aᵢ` for every `i`. Assembling `z` as the coefficients of
-`P = ofFn (n + 1) z ∈ ℤ[X]` gives a nonzero integer polynomial of degree at most `n` with
-`|P(βᵢ)| ≤ aᵢ`, while inverting `V` as a continuous linear equivalence on `ℝ ^ (n + 1)` bounds the
-coefficient sup norm `P.supNorm` by `c * ‖a‖` for a constant `c ≥ 1` depending only on `β`.
+Let $`\beta_0, \ldots, \beta_n` be $`n + 1` pairwise distinct real numbers, so that the Vandermonde
+matrix $`V` = {name}`Matrix.vandermonde` $`\beta` with entries $`V_{ik} = \beta_i^k` has nonzero
+determinant. Given nonnegative bounds $`a_0, \ldots, a_n` whose product is at least $`|\det V|`,
+Minkowski's linear forms theorem ({name}`Matrix.exists_ne_zero_int_abs_sum_mul_le`) produces a
+nonzero integer vector $`z` satisfying $`|\sum_k \beta_i^k z_k| \le a_i` for every $`i`. Assembling
+$`z` as the coefficients of $`P = \operatorname{ofFn}(n + 1, z) \in \mathbb{Z}[X]` gives a nonzero
+integer polynomial of degree at most $`n` with $`|P(\beta_i)| \le a_i`, while inverting $`V` as a
+continuous linear equivalence on $`\mathbb{R}^{n + 1}` bounds the coefficient sup norm
+{name}`Polynomial.supNorm` of $`P` by $`c \cdot \|a\|` for a constant $`c \ge 1` depending only on
+$`\beta`.
 
 This auxiliary-polynomial supply underlies Wirsing's construction of real algebraic approximations
-to a real number `ξ` via separated auxiliary evaluation points.
+to a real number $`\xi` via separated auxiliary evaluation points.
 
 ## Main results
 
-* `Polynomial.exists_one_le_forall_exists_ne_zero_abs_aeval_le_supNorm_le`: uniform
-  Vandermonde–Minkowski construction of a nonzero integer polynomial of degree at most `n` with
-  prescribed value bounds at `n + 1` distinct real points and controlled coefficient sup norm.
+* {forward}`Polynomial.exists_one_le_forall_exists_ne_zero_abs_aeval_le_supNorm_le`: uniform
+  Vandermonde–Minkowski construction of a nonzero integer polynomial of degree at most $`n` with
+  prescribed value bounds at $`n + 1` distinct real points and controlled coefficient sup norm.
 
 ## References
 
-* E. Wirsing, *Approximation mit algebraischen Zahlen beschränkten Grades*, J. reine angew. Math.
-  **206** (1961), 67–77, §2.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), §3.4,
+* E. Wirsing, _Approximation mit algebraischen Zahlen beschränkten Grades_, J. reine angew. Math.
+  *206* (1961), 67–77, §2.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), §3.4,
   Theorem 3.4.
-* J.-H. Evertse, *Diophantine approximation, Chapter 2: Geometry of numbers*, §2.2, Corollary 2.6.
+* J.-H. Evertse, _Diophantine approximation, Chapter 2: Geometry of numbers_, §2.2, Corollary 2.6.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- **Vandermonde–Minkowski integer-polynomial construction.** For `n + 1` distinct real points
-`β : Fin (n + 1) → ℝ`, there is a constant `c ≥ 1` depending only on `β` such that any nonnegative
-bounds `a : Fin (n + 1) → ℝ` with `|(Matrix.vandermonde β).det| ≤ ∏ i, a i` admit a nonzero
-integer polynomial `P` of degree at most `n` satisfying `|P(β i)| ≤ a i` for every `i` and
-`P.supNorm ≤ c * ‖a‖`. -/
+/-- *Vandermonde–Minkowski integer-polynomial construction.* For $`n + 1` distinct real points
+{lean}`β : Fin (n + 1) → ℝ`, there is a constant $`c \ge 1` depending only on {lean}`β` such that
+any nonnegative bounds $`a \colon \operatorname{Fin}(n + 1) \to \mathbb{R}` with
+{lean}`∀ a : Fin (n + 1) → ℝ, |(Matrix.vandermonde β).det| ≤ ∏ i, a i` admit a nonzero integer
+polynomial $`P` of degree at most {lean}`n` satisfying $`|P(\beta i)| \le a i` for every $`i` and
+{name}`Polynomial.supNorm` $`(P) \le c \cdot \|a\|`. -/
 theorem exists_one_le_forall_exists_ne_zero_abs_aeval_le_supNorm_le {n : ℕ}
     {β : Fin (n + 1) → ℝ} (hβ : Function.Injective β) :
     ∃ c ≥ 1, ∀ a : Fin (n + 1) → ℝ, 0 ≤ a → |(Matrix.vandermonde β).det| ≤ ∏ i, a i →

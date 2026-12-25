@@ -9,34 +9,44 @@ public import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeMul
 
 import TauCeti.Algebra.Module.Primitive.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The double coset `SL(2, ℤ) · diag(1, n) · SL(2, ℤ)`
+# The double coset
+$`\operatorname{SL}(2, \mathbb{Z}) \cdot \operatorname{diag}(1, n) \cdot \operatorname{SL}(2, \mathbb{Z})`
 
-At level one the double coset `SL(2, ℤ) diag(1, n) SL(2, ℤ)` in `GL(2, ℚ)` consists of the
-primitive integral matrices of determinant `n`. Its right cosets `SL(2, ℤ) A` are therefore
-represented by the primitive upper-triangular matrices `FixedDetMatrices.primitiveReps n`, each
-exactly once. Every `diag(1, n) γ` with `γ ∈ SL(2, ℤ)` is primitive of determinant `n`, so
-`SL(2, ℤ)` on the left moves it into `primitiveReps n`
-(`FixedDetMatrices.exists_smul_mem_primitiveReps`). Conversely every primitive matrix of
-determinant `n` lies in the double coset
-(`HeckeRing.GL2.mem_doubleCoset_natDiagGL_Gamma1_of_primitive` at level one). Two representatives
-in one right coset are equal (`FixedDetMatrices.eq_of_smul_eq_of_mem_reps`).
+At level one the double coset
+$`\operatorname{SL}(2, \mathbb{Z}) \operatorname{diag}(1, n) \operatorname{SL}(2, \mathbb{Z})` in
+$`\operatorname{GL}(2, \mathbb{Q})` consists of the primitive integral matrices of determinant $`n`.
+Its right cosets $`\operatorname{SL}(2, \mathbb{Z}) A` are therefore represented by the primitive
+upper-triangular matrices {forward_lean}`FixedDetMatrices.primitiveReps n`, each exactly once. Every
+$`\operatorname{diag}(1, n) \gamma` with $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` is primitive
+of determinant $`n`, so $`\operatorname{SL}(2, \mathbb{Z})` on the left moves it into
+{forward_lean (ns := FixedDetMatrices)}`primitiveReps n`
+({name}`FixedDetMatrices.exists_smul_mem_primitiveReps`). Conversely every primitive matrix of
+determinant $`n` lies in the double coset
+({name}`HeckeRing.GL2.mem_doubleCoset_natDiagGL_Gamma1_of_primitive` at level one). Two
+representatives in one right coset are equal ({name}`FixedDetMatrices.eq_of_smul_eq_of_mem_reps`).
 
 ## Main results
 
-* `HeckeRing.GL2.doubleCoset_natDiagGL_Gamma1_one_eq_iUnion`: `SL(2, ℤ) diag(1, n) SL(2, ℤ)` is
-  the union of the right cosets `SL(2, ℤ) A` over `A ∈ primitiveReps n`.
-* `HeckeRing.GL2.op_toGL_smul_Gamma1_one_injective`: these right cosets are distinct.
-* `FixedDetMatrices.toGL_scalarRep`: the scalar representative `p` of determinant `p²` is
-  `diag(p, p)` in `GL(2, ℚ)`.
+* {forward}`HeckeRing.GL2.doubleCoset_natDiagGL_Gamma1_one_eq_iUnion`:
+  $`\operatorname{SL}(2, \mathbb{Z}) \operatorname{diag}(1, n) \operatorname{SL}(2, \mathbb{Z})` is
+  the union of the right cosets $`\operatorname{SL}(2, \mathbb{Z}) A` over
+  {forward_lean (ns := FixedDetMatrices)}`A ∈ primitiveReps n`.
+* {forward}`HeckeRing.GL2.op_toGL_smul_Gamma1_one_injective`: these right cosets are distinct.
+* {forward}`FixedDetMatrices.toGL_scalarRep`: the scalar representative $`p` of determinant $`p^2`
+  is $`\operatorname{diag}(p, p)` in $`\operatorname{GL}(2, \mathbb{Q})`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.3: Proposition 3.32, the description of a double coset by its elementary divisors, which at
-  level one makes `SL(2, ℤ) diag(1, n) SL(2, ℤ)` the set of primitive integral matrices of
-  determinant `n`.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.3: Proposition 3.32, the description of a double coset by its elementary divisors,
+  which at level one makes
+  $`\operatorname{SL}(2, \mathbb{Z}) \operatorname{diag}(1, n) \operatorname{SL}(2, \mathbb{Z})` the
+  set of primitive integral matrices of determinant $`n`.
 -/
 
 public section
@@ -49,8 +59,9 @@ namespace HeckeRing.GL2
 
 variable (n : ℕ) [NeZero n]
 
-/-- For `γ ∈ SL(2, ℤ)`, the integral matrix `diag(1, n) γ` is primitive of determinant `n`, so it
-lies in the right coset `SL(2, ℤ) A` of a primitive representative `A`. -/
+/-- For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, the integral matrix
+$`\operatorname{diag}(1, n) \gamma` is primitive of determinant {lean}`n`, so it lies in the right
+coset $`\operatorname{SL}(2, \mathbb{Z}) A` of a primitive representative $`A`. -/
 private theorem exists_natDiagGL_mul_eq_mapGL_mul_toGL (γ : SL(2, ℤ)) :
     ∃ (A : primitiveReps (n : ℤ)) (σ : SL(2, ℤ)), natDiagGL 2 ![1, n] * mapGL ℚ γ =
       mapGL ℚ σ * toGL (Int.natCast_ne_zero.2 (NeZero.ne n)) A.val := by
@@ -72,11 +83,12 @@ private theorem exists_natDiagGL_mul_eq_mapGL_mul_toGL (γ : SL(2, ℤ)) :
   rw [hdiag, FixedDetMatrices.toGL_smul, ← mul_assoc, ← map_mul, inv_mul_cancel, map_one,
     one_mul]
 
-/-- **`SL(2, ℤ) diag(1, n) SL(2, ℤ)` is the union of the right cosets `SL(2, ℤ) A` of the
-primitive representatives `A ∈ primitiveReps n`.** Every `diag(1, n) γ` is moved into
-`primitiveReps n` by `SL(2, ℤ)` on the left, and conversely every primitive integral matrix of
-determinant `n` lies in the double coset (`mem_doubleCoset_natDiagGL_Gamma1_of_primitive` at
-level one). -/
+/-- *$`\operatorname{SL}(2, \mathbb{Z}) \operatorname{diag}(1, n) \operatorname{SL}(2, \mathbb{Z})`
+is the union of the right cosets $`\operatorname{SL}(2, \mathbb{Z}) A` of the primitive
+representatives {forward_lean}`A ∈ primitiveReps n`.* Every $`\operatorname{diag}(1, n) \gamma` is
+moved into {lean}`primitiveReps n` by $`\operatorname{SL}(2, \mathbb{Z})` on the left, and
+conversely every primitive integral matrix of determinant {lean}`n` lies in the double coset
+({name}`mem_doubleCoset_natDiagGL_Gamma1_of_primitive` at level one). -/
 theorem doubleCoset_natDiagGL_Gamma1_one_eq_iUnion :
     doubleCoset (natDiagGL 2 ![1, n]) ((Gamma1 1).map (mapGL ℚ)) ((Gamma1 1).map (mapGL ℚ)) =
       ⋃ A : primitiveReps (n : ℤ),
@@ -96,8 +108,9 @@ theorem doubleCoset_natDiagGL_Gamma1_one_eq_iUnion :
     fin_cases i <;> fin_cases j
     exacts [h00, h01, h10, h11]
 
-/-- **The right cosets `SL(2, ℤ) A` of distinct primitive representatives are distinct**: two
-matrices of `reps n` in one `SL(2, ℤ)`-orbit are equal (`eq_of_smul_eq_of_mem_reps`). -/
+/-- *The right cosets $`\operatorname{SL}(2, \mathbb{Z}) A` of distinct primitive representatives
+are distinct*: two matrices of {lean}`reps n` in one $`\operatorname{SL}(2, \mathbb{Z})`-orbit are
+equal ({name}`eq_of_smul_eq_of_mem_reps`). -/
 theorem op_toGL_smul_Gamma1_one_injective :
     Function.Injective fun A : primitiveReps (n : ℤ) ↦
       MulOpposite.op (toGL (Int.natCast_ne_zero.2 (NeZero.ne n)) A.val) •
@@ -113,7 +126,8 @@ end HeckeRing.GL2
 
 namespace FixedDetMatrices
 
-/-- The scalar representative `p` of determinant `p²` is `diag(p, p)` in `GL(2, ℚ)`. -/
+/-- The scalar representative {lean}`p` of determinant $`p^2` is $`\operatorname{diag}(p, p)` in
+$`\operatorname{GL}(2, \mathbb{Q})`. -/
 theorem toGL_scalarRep (p : ℕ) [NeZero p] :
     toGL (Int.natCast_ne_zero.2 (NeZero.ne (p ^ 2))) (scalarRep p) = natDiagGL 2 ![p, p] := by
   ext i j

@@ -11,13 +11,18 @@ public import TauCeti.Algebra.Order.Floor.Div
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.Data.Nat.Interval
 import TauCeti.Data.Nat.RoundUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index arithmetic for finite-chain-ring exponents
 
-The floor/ceiling indicator `epsilon` is the exponent indicator from Antieau–Krause–Nikolaus
-(arXiv:2405.04329v1). Its formula is `epsilon_apply`. The theorem `sum_epsilon_eq_mul_sub_one`
-sums it over `1 ≤ j < i * n`, giving the total contribution `i * (n - 1)` to the
+The floor/ceiling indicator {forward (full := TauCeti.FiniteChainRing.epsilon)}`epsilon` is the
+exponent indicator from Antieau–Krause–Nikolaus (arXiv:2405.04329v1). Its formula is
+{forward (full := TauCeti.FiniteChainRing.epsilon_apply)}`epsilon_apply`. The theorem
+{forward (full := TauCeti.FiniteChainRing.sum_epsilon_eq_mul_sub_one)}`sum_epsilon_eq_mul_sub_one`
+sums it over $`1 \le j < i \cdot n`, giving the total contribution $`i \cdot (n - 1)` to the
 finite-chain-ring exponent.
 -/
 
@@ -27,7 +32,7 @@ open Finset
 
 namespace TauCeti.FiniteChainRing
 
-/-- The exponent indicator: `1` when `j / n < j ⌈/⌉ n ≤ i`, and `0` otherwise. -/
+/-- The exponent indicator: $`1` when $`j / n < j \lceil/\rceil n \le i`, and $`0` otherwise. -/
 def epsilon (n i j : ℕ) : ℕ :=
   if j / n < j ⌈/⌉ n ∧ j ⌈/⌉ n ≤ i then 1 else 0
 
@@ -37,7 +42,8 @@ The low simp priority lets the bounded equations take precedence. -/
     epsilon n i j = if j / n < j ⌈/⌉ n ∧ j ⌈/⌉ n ≤ i then 1 else 0 := by
   rw [epsilon]
 
-/-- Up to `i * n`, the exponent indicator is `0` on multiples of `n` and `1` elsewhere. -/
+/-- Up to $`i \cdot n`, the exponent indicator is $`0` on multiples of {lean}`n` and $`1` elsewhere.
+-/
 @[simp] theorem epsilon_eq_ite_of_le_mul {n i j : ℕ} (hj : j ≤ i * n) :
     epsilon n i j = if n ∣ j then 0 else 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -47,7 +53,7 @@ The low simp priority lets the bounded equations take precedence. -/
     (ceilDiv_le_iff_le_mul hn).2 (by simpa only [Nat.mul_comm n i] using hj)
   simp only [epsilon_apply, hceil, and_true, Nat.div_lt_ceilDiv_iff, hn, true_and, ite_not]
 
-/-- The exponent indicator vanishes above `i * n`. -/
+/-- The exponent indicator vanishes above $`i \cdot n`. -/
 @[simp] theorem epsilon_eq_zero_of_mul_lt {n i j : ℕ} (hj : i * n < j) : epsilon n i j = 0 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [epsilon_apply]
@@ -56,7 +62,7 @@ The low simp priority lets the bounded equations take precedence. -/
     exact Nat.not_le.mpr hj
   simp only [epsilon_apply, hceil, and_false, ite_false]
 
-/-- The sum of the exponent indicator over `1 ≤ j < i * n` is `i * (n - 1)`. -/
+/-- The sum of the exponent indicator over $`1 \le j < i \cdot n` is $`i \cdot (n - 1)`. -/
 theorem sum_epsilon_eq_mul_sub_one (n i : ℕ) :
     ∑ j ∈ Ioc 0 (i * n - 1), epsilon n i j = i * (n - 1) := by
   rcases Nat.eq_zero_or_pos i with rfl | hi

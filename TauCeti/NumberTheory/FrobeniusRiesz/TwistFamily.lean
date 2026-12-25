@@ -12,6 +12,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.LegendreTwist
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
+set_option doc.verso true
+
 /-!
 # Recognizing untwisted characters by their primitive conductors
 
@@ -19,15 +21,16 @@ For a cyclotomic quotient with two independent quadratic inertia factors, the ch
 trivial on the common kernel give the four twists of a cyclic family. The primitive pullback
 belongs to the untwisted family exactly when neither auxiliary prime divides its conductor.
 This is the distinction between the kept and discarded terms in Frobenius Riesz averages,
-as in Levent Alpöge's `Formalism.HC.HostRaw.Kept`.
+as in Levent Alpöge's the source's formalism of kept terms.
 
 The discarded terms are Legendre twists. Suppose the two auxiliary characters pull back to the
-Legendre characters of primes `q` and `d` lifted to the ambient level. If the primitive source
-of the pullback of a surviving character lies outside the cyclic family, it is the primitive
-twist of a family member by `q`, by `d`, or by both. This identifies the primitive characters
-to which quadratic-twist estimates must be applied; the individual powers of the base
-character need not be primitive at the ambient level. The identification is the one used in
-Alpöge's `UpperTheory.Top.GChi` in `Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`.
+Legendre characters of primes $`q` and $`d` lifted to the ambient level. If the primitive source of
+the pullback of a surviving character lies outside the cyclic family, it is the primitive twist of a
+family member by $`q`, by $`d`, or by both. This identifies the primitive characters to which
+quadratic-twist estimates must be applied; the individual powers of the base character need not be
+primitive at the ambient level. The identification is the one used in Alpöge's the source's
+character-box construction in the character-box supply file of the source's automorphic arithmetic
+development.
 -/
 
 public section
@@ -63,11 +66,12 @@ theorem of_ofUnitHom_comp_mem_cyclicFamily_iff_not_dvd_level [CommGroup G]
 
 
 open DirichletCharacter (changeLevel) in
-/-- Suppose the two auxiliary characters pull back to the lifted Legendre characters of `q` and
-`d`, and the pullback of `χ` is trivial on the common kernel of the pullbacks. If the primitive
-source of the pullback of `χ` lies outside the cyclic family of the primitive source of the
-pullback of `ψ`, then it is the primitive twist of a member of that family by `q`, by `d`, or by
-both. No primitivity of the base character or its powers at the common level is required. -/
+/-- Suppose the two auxiliary characters pull back to the lifted Legendre characters of {lean}`q`
+and {lean}`d`, and the pullback of {lean}`χ` is trivial on the common kernel of the pullbacks. If
+the primitive source of the pullback of {lean}`χ` lies outside the cyclic family of the primitive
+source of the pullback of {lean}`ψ`, then it is the primitive twist of a member of that family by
+{lean}`q`, by {lean}`d`, or by both. No primitivity of the base character or its powers at the
+common level is required. -/
 theorem exists_mem_cyclicFamily_of_ofUnitHom_comp_eq_legendreTwist
     {q d : ℕ} [Fact q.Prime] [Fact d.Prime] [Monoid G]
     (f : (ZMod N)ˣ →* G) (ψ α β χ : G →* ℂˣ) (hq : q ∣ N) (hd : d ∣ N)

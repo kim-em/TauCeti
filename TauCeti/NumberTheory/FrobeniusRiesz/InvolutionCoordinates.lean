@@ -12,21 +12,26 @@ import TauCeti.Algebra.Group.Subgroup.SplitKernel
 import TauCeti.Data.ZMod.MonoidHomEquiv
 import TauCeti.Data.ZMod.Two
 
+set_option doc.verso true
+
 /-!
 # Involution coordinates for cyclic CM hosts
 
-Let `χq` and `χd` be the quadratic characters cutting out the two auxiliary quadratic
-fields, written with values in the multiplicative copy of `ZMod 2`. Complex conjugation
-`c` is nontrivial on both fields; the ramified involution `σ` at the second auxiliary
-prime is trivial on the first field and nontrivial on the second. The joint kernel `A`
+Let $`\chi_q` and $`\chi_d` be the quadratic characters cutting out the two auxiliary quadratic
+fields, written with values in the multiplicative copy of {lean}`ZMod 2`. Complex conjugation
+$`c` is nontrivial on both fields; the ramified involution $`\sigma` at the second auxiliary
+prime is trivial on the first field and nontrivial on the second. The joint kernel $`A`
 and the two involutions then give product coordinates for the host Galois group.
 
-The coordinates are ordered as in Levent Alpöge's `Formalism.HC.Frame.iod` and
-`Formalism.HC.Frame.placeOf` (https://github.com/leanprover-community/riemann-hypothesis,
-revision `40e56ba`). The subgroup fixing the second quadratic field consists exactly of
-points with equal involution coordinates. Thus passage to its representatives by
-complex conjugation changes only the first coordinate; the second coordinate tests
-whether the Frobenius orbit can meet thick places.
+The coordinates are ordered as in Levent Alpöge's the source's frame definition
+Formalism.HC.Frame.iod and the source's frame definition Formalism.HC.Frame.placeOf
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[40e56ba][riemannhypothesis-40e56ba]). The subgroup fixing the second quadratic field consists
+exactly of points with equal involution coordinates. Thus passage to its representatives by complex
+conjugation changes only the first coordinate; the second coordinate tests whether the Frobenius
+orbit can meet thick places.
+
+[riemannhypothesis-40e56ba]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
 
 public section
@@ -115,7 +120,7 @@ section ThickLetters
 open Set
 
 /-- The two translates of a subset of the joint kernel giving the thick letters are precisely
-those whose kernel coordinate lies in the subset and whose ramified coordinate is `1`. -/
+those whose kernel coordinate lies in the subset and whose ramified coordinate is $`1`. -/
 theorem mem_involution_translates_iff {S : Set ↥(χq.ker ⊓ χd.ker)} {g : G} :
     g ∈ (fun a : ↥(χq.ker ⊓ χd.ker) ↦ (a : G) * σ) '' S ∪
         (fun a : ↥(χq.ker ⊓ χd.ker) ↦ (a : G) * (c * σ)) '' S ↔

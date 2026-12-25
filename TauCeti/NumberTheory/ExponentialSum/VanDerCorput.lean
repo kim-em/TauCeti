@@ -9,60 +9,67 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.NumberTheory.ExponentialSum.Interval
 import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite van der Corput inequality
 
-For complex (more generally `RCLike`) numbers `b n` on the integers `M < n ≤ M + N` and an integer
-`H ≥ 1`, van der Corput's inequality (Weyl differencing, the *A-process*) bounds the sum `∑ b n`
-by the correlations
+For complex (more generally {name}`RCLike`) numbers $`b(n)` on the integers $`M < n \le M + N` and
+an integer $`H \ge 1`, van der Corput's inequality (Weyl differencing, the _A-process_) bounds the
+sum $`\sum b(n)` by the correlations
 
-  `C(h) = ∑_{M < n ≤ M + N - h} b (n + h) * conj (b n)`
+  $`C(h) = \sum_{M < n \le M + N - h} b(n + h) \overline{b(n)}`
 
-of `b` with its shifts:
+of $`b` with its shifts:
 
-  `H² ‖∑ b n‖² ≤ (N + H - 1) (H ∑ ‖b n‖² + 2 Re ∑_{h=1}^{H-1} (H - h) C(h))`.
+  $`H^2 \|\sum b(n)\|^2 \le (N + H - 1) (H \sum \|b(n)\|^2 + 2 \operatorname{Re} \sum_{h=1}^{H-1} (H - h) C(h))`.
 
-The second factor on the right is the sum of the squared window sums `‖∑_{m - H < n ≤ m} b n‖²`
-over the `N + H - 1` window positions `M < m ≤ M + N + H - 1`, so it is nonnegative. For
-`b n = e(f(n))` the correlation `C(h)` is the exponential sum of the difference `f(x + h) - f(x)`,
-which is how the inequality bounds exponential sums.
+The second factor on the right is the sum of the squared window sums
+$`\|\sum_{m - H < n \le m} b(n)\|^2` over the $`N + H - 1` window positions
+$`M < m \le M + N + H - 1`, so it is nonnegative. For $`b(n) = e(f(n))` the correlation $`C(h)` is
+the exponential sum of the difference $`f(x + h) - f(x)`, which is how the inequality bounds
+exponential sums.
 
 ## Main results
 
-* `TauCeti.sum_norm_sq_sum_Ioc_inter_Ioc_eq`: the sum of the squared window sums equals
-  `H ∑ ‖b n‖² + 2 Re ∑_{h=1}^{H-1} (H - h) C(h)`, which is therefore nonnegative
-  (`TauCeti.mul_sum_norm_sq_add_two_mul_re_sum_nonneg`).
-* `TauCeti.sq_mul_norm_sum_Ioc_sq_le`: the finite van der Corput inequality, and
-  `TauCeti.sq_mul_norm_sum_Ioc_sq_le_sum_norm`, its form with `‖C(h)‖` in place of the real part.
-* `TauCeti.norm_sum_Ioc_floor_div_sq_le`: Arias de Reyna's normalised form over the integers of a
-  real interval `(X, X + Y]`, for `‖b n‖ ≤ 1` and an integer `1 ≤ H ≤ Y`,
-  `(‖∑ b n‖ / Y)² ≤ 4 / H + 4 / (H Y) Re (H⁻¹ ∑_{h=1}^{H-1} (H - h) C(h))`, and
-  `TauCeti.norm_sum_Ioc_floor_div_sq_le_sum_norm`, its consequence
-  `(‖∑ b n‖ / Y)² ≤ 4 / H + 4 / (H Y) ∑_{h=1}^{H-1} ‖C(h)‖`.
-* `TauCeti.sum_Ioc_expTwoPiI_mul_conj_eq_intervalExpSum`: for `b n = e(f(n))` the correlation
-  `C(r)` is the exponential sum of the difference `f(x + r) - f(x)`.
-* `TauCeti.norm_intervalExpSum_div_sq_le`: the normalised form for the exponential sum
-  `S = ∑_{X < n ≤ X + Y} e(f(n))`, `(‖S‖ / Y)² ≤ 4 / H + 4 / (H Y) ∑_{h=1}^{H-1} ‖S_h‖` with `S_h`
-  the exponential sum of `f(x + h) - f(x)` over `X < n ≤ X + Y - h`.
-* `TauCeti.norm_intervalExpSum_sq_le`: the A-process for the exponential sum
-  `S = ∑_{a < n ≤ a + N} e(f(n))`,
-  `‖S‖² ≤ (N - 1 + q) (N / q + (2 / q) ∑_{r=1}^{q-1} (1 - r / q) ‖S_r‖)` with `S_r` the
-  exponential sum of `f(x + r) - f(x)` over `a < n ≤ a + N - r`.
+* {forward}`TauCeti.sum_norm_sq_sum_Ioc_inter_Ioc_eq`: the sum of the squared window sums equals
+  $`H \sum \|b(n)\|^2 + 2 \operatorname{Re} \sum_{h=1}^{H-1} (H - h) C(h)`, which is therefore
+  nonnegative ({forward}`TauCeti.mul_sum_norm_sq_add_two_mul_re_sum_nonneg`).
+* {forward}`TauCeti.sq_mul_norm_sum_Ioc_sq_le`: the finite van der Corput inequality, and
+  {forward}`TauCeti.sq_mul_norm_sum_Ioc_sq_le_sum_norm`, its form with $`\|C(h)\|` in place of the
+  real part.
+* {forward}`TauCeti.norm_sum_Ioc_floor_div_sq_le`: Arias de Reyna's normalised form over the
+  integers of a real interval $`(X, X + Y]`, for $`\|b n\| \le 1` and an integer $`1 \le H \le Y`,
+  $`(\|\sum b(n)\| / Y)^2 \le 4 / H + 4 / (H Y) \operatorname{Re} (H^{-1} \sum_{h=1}^{H-1} (H - h) C(h))`,
+  and {forward}`TauCeti.norm_sum_Ioc_floor_div_sq_le_sum_norm`, its consequence
+  $`(\|\sum b(n)\| / Y)^2 \le 4 / H + 4 / (H Y) \sum_{h=1}^{H-1} \|C(h)\|`.
+* {forward}`TauCeti.sum_Ioc_expTwoPiI_mul_conj_eq_intervalExpSum`: for $`b(n) = e(f(n))` the
+  correlation $`C(r)` is the exponential sum of the difference $`f(x + r) - f(x)`.
+* {forward}`TauCeti.norm_intervalExpSum_div_sq_le`: the normalised form for the exponential sum
+  $`S = \sum_{X < n \le X + Y} e(f(n))`,
+  $`(\|S\| / Y)^2 \le 4 / H + 4 / (H Y) \sum_{h=1}^{H-1} \|S_h\|` with $`S_h` the exponential sum of
+  $`f(x + h) - f(x)` over $`X < n \le X + Y - h`.
+* {forward}`TauCeti.norm_intervalExpSum_sq_le`: the A-process for the exponential sum
+  $`S = \sum_{a < n \le a + N} e(f(n))`,
+  $`\|S\|^2 \le (N - 1 + q) (N / q + (2 / q) \sum_{r=1}^{q-1} (1 - r / q) \|S_r\|)` with $`S_r` the
+  exponential sum of $`f(x + r) - f(x)` over $`a < n \le a + N - r`.
 
 ## Implementation notes
 
-Extending `b` by zero, `H ∑ b n` is the sum of the window sums, and Cauchy–Schwarz over the window
-positions reduces the inequality to the window identity. Expanding the squared window sums, the
-diagonal gives `H ∑ ‖b n‖²`, and the lag `h ≥ 1` occurs `H - h` times together with its conjugate.
+Extending $`b` by zero, $`H \sum b(n)` is the sum of the window sums, and Cauchy–Schwarz over the
+window positions reduces the inequality to the window identity. Expanding the squared window sums,
+the diagonal gives $`H \sum \|b(n)\|^2`, and the lag $`h \ge 1` occurs $`H - h` times together with
+its conjugate.
 
 ## References
 
-* S. W. Graham and G. Kolesnik, *Van der Corput's method of exponential sums*, London Mathematical
+* S. W. Graham and G. Kolesnik, _Van der Corput's method of exponential sums_, London Mathematical
   Society Lecture Note Series 126, Cambridge University Press (1991), Chapter 2.
-* J. Arias de Reyna, *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094
+* J. Arias de Reyna, _Explicit van der Corput's d-th derivative estimate_, arXiv:2407.02094
   (2024), Lemma 6.
-* A. Yang, *Explicit bounds on ζ(s) in the critical strip and a zero-free region*, J. Math. Anal.
+* A. Yang, _Explicit bounds on ζ(s) in the critical strip and a zero-free region_, J. Math. Anal.
   Appl. (2024), Lemma 2.3.
 -/
 
@@ -75,15 +82,15 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- For `n` in the interval `M < n ≤ M + N` and `j < H`, the integer `n + j` lies in the interval
-`M < m ≤ M + N + H - 1` of window positions. -/
+/-- For {lean}`n` in the interval $`M < n \le M + N` and $`j < H`, the integer $`n + j` lies in the
+interval $`M < m \le M + N + H - 1` of window positions. -/
 private theorem add_mem_Ioc_of_mem_Ioc {M n : ℤ} {N H j : ℕ} (hn : n ∈ Ioc M (M + N))
     (hj : j < H) : n + j ∈ Ioc M (M + N + H - 1) := by
   simp only [mem_Ioc] at hn ⊢
   omega
 
 /-- Summing a product of two shifted zero extensions over the window positions picks out the pairs
-`(n, n')` with `n - n' = k - j`. -/
+$`(n, n')` with $`n - n' = k - j`. -/
 private theorem sum_ite_mul_conj_ite_eq (b : ℤ → 𝕜) (M : ℤ) (N : ℕ) {H j : ℕ} (hj : j < H)
     (k : ℕ) :
     ∑ m ∈ Ioc M (M + N + H - 1), (if m - j ∈ Ioc M (M + N) then b (m - j) else 0) *
@@ -103,8 +110,8 @@ private theorem sum_ite_mul_conj_ite_eq (b : ℤ → 𝕜) (M : ℤ) (N : ℕ) {
         split_ifs <;> first | rfl | (exfalso; omega) | simp
     _ = _ := by simp [sum_ite_eq', hmem]
 
-/-- Each shift by `j < H` of the zero extension of `b` off `M < n ≤ M + N` has the same sum over
-the window positions as `b`. -/
+/-- Each shift by $`j < H` of the zero extension of {lean}`b` off $`M < n \le M + N` has the same
+sum over the window positions as {lean}`b`. -/
 private theorem sum_ite_sub_mem_Ioc_eq (b : ℤ → 𝕜) (M : ℤ) (N : ℕ) {H j : ℕ} (hj : j < H) :
     ∑ m ∈ Ioc M (M + N + H - 1), (if m - j ∈ Ioc M (M + N) then b (m - j) else 0) =
       ∑ n ∈ Ioc M (M + N), b n := by
@@ -115,10 +122,10 @@ private theorem sum_ite_sub_mem_Ioc_eq (b : ℤ → 𝕜) (M : ℤ) (N : ℕ) {H
         sum_congr rfl fun m _ ↦ by split_ifs <;> first | rfl | (exfalso; omega)
     _ = b n := by simp [sum_ite_eq', add_mem_Ioc_of_mem_Ioc hn hj]
 
-/-- **The window identity.** Extending `b` by zero off `M < n ≤ M + N`, the squared window sums
-`‖∑_{m - H < n ≤ m} b n‖²` over the window positions `M < m ≤ M + N + H - 1` add up to
-`H ∑ ‖b n‖² + 2 Re ∑_{h=1}^{H-1} (H - h) C(h)`, where
-`C(h) = ∑_{M < n ≤ M + N - h} b (n + h) * conj (b n)`. -/
+/-- *The window identity.* Extending {lean}`b` by zero off $`M < n \le M + N`, the squared window
+sums $`\|\sum_{m - H < n \le m} b(n)\|^2` over the window positions $`M < m \le M + N + H - 1` add
+up to $`H \sum \|b(n)\|^2 + 2 \operatorname{Re} \sum_{h=1}^{H-1} (H - h) C(h)`, where
+$`C(h) = \sum_{M < n \le M + N - h} b(n + h) \overline{b(n)}`. -/
 theorem sum_norm_sq_sum_Ioc_inter_Ioc_eq (b : ℤ → 𝕜) (M : ℤ) (N H : ℕ) :
     ∑ m ∈ Ioc M (M + N + H - 1), ‖∑ n ∈ Ioc M (M + N) ∩ Ioc (m - H) m, b n‖ ^ 2 =
       H * ∑ n ∈ Ioc M (M + N), ‖b n‖ ^ 2 +
@@ -173,7 +180,7 @@ theorem sum_norm_sq_sum_Ioc_inter_Ioc_eq (b : ℤ → 𝕜) (M : ℤ) (N H : ℕ
   rw [nsmul_eq_mul]
 
 /-- The second factor of the finite van der Corput inequality is nonnegative: it is the sum of the
-squared window sums (`TauCeti.sum_norm_sq_sum_Ioc_inter_Ioc_eq`). -/
+squared window sums ({name}`TauCeti.sum_norm_sq_sum_Ioc_inter_Ioc_eq`). -/
 theorem mul_sum_norm_sq_add_two_mul_re_sum_nonneg (b : ℤ → 𝕜) (M : ℤ) (N H : ℕ) :
     0 ≤ H * ∑ n ∈ Ioc M (M + N), ‖b n‖ ^ 2 +
         2 * re (∑ h ∈ Ico 1 H, ((H : 𝕜) - h) *
@@ -181,9 +188,10 @@ theorem mul_sum_norm_sq_add_two_mul_re_sum_nonneg (b : ℤ → 𝕜) (M : ℤ) (
   rw [← sum_norm_sq_sum_Ioc_inter_Ioc_eq]
   positivity
 
-/-- **The finite van der Corput inequality.** For `b n` on the integers `M < n ≤ M + N` and
-`C(h) = ∑_{M < n ≤ M + N - h} b (n + h) * conj (b n)`,
-`H² ‖∑ b n‖² ≤ (N + H - 1) (H ∑ ‖b n‖² + 2 Re ∑_{h=1}^{H-1} (H - h) C(h))`. -/
+/-- *The finite van der Corput inequality.* For $`b(n)` on the integers $`M < n \le M + N` and
+$`C(h) = \sum_{M < n \le M + N - h} b(n + h) \overline{b(n)}`,
+$`H^2 \|\sum b(n)\|^2 \le (N + H - 1) (H \sum \|b(n)\|^2 + 2 \operatorname{Re} \sum_{h=1}^{H-1} (H - h) C(h))`.
+-/
 theorem sq_mul_norm_sum_Ioc_sq_le (b : ℤ → 𝕜) (M : ℤ) (N H : ℕ) :
     (H : ℝ) ^ 2 * ‖∑ n ∈ Ioc M (M + N), b n‖ ^ 2 ≤
       (N + H - 1 : ℝ) * (H * ∑ n ∈ Ioc M (M + N), ‖b n‖ ^ 2 +
@@ -229,9 +237,9 @@ private theorem re_sum_Ico_mul_le (H : ℕ) (z : ℕ → 𝕜) :
   rw [norm_mul, show (H : 𝕜) - h = ((H - h : ℝ) : 𝕜) by push_cast; ring, norm_ofReal,
     abs_of_nonneg (sub_nonneg.mpr hhH)]
 
-/-- **The finite van der Corput inequality with absolute values.** For `b n` on the integers
-`M < n ≤ M + N` and `C(h) = ∑_{M < n ≤ M + N - h} b (n + h) * conj (b n)`,
-`H² ‖∑ b n‖² ≤ (N + H - 1) (H ∑ ‖b n‖² + 2 ∑_{h=1}^{H-1} (H - h) ‖C(h)‖)`. -/
+/-- *The finite van der Corput inequality with absolute values.* For $`b(n)` on the integers
+$`M < n \le M + N` and $`C(h) = \sum_{M < n \le M + N - h} b(n + h) \overline{b(n)}`,
+$`H^2 \|\sum b(n)\|^2 \le (N + H - 1) (H \sum \|b(n)\|^2 + 2 \sum_{h=1}^{H-1} (H - h) \|C(h)\|)`. -/
 theorem sq_mul_norm_sum_Ioc_sq_le_sum_norm (b : ℤ → 𝕜) (M : ℤ) (N H : ℕ) :
     (H : ℝ) ^ 2 * ‖∑ n ∈ Ioc M (M + N), b n‖ ^ 2 ≤
       (N + H - 1 : ℝ) * (H * ∑ n ∈ Ioc M (M + N), ‖b n‖ ^ 2 +
@@ -247,10 +255,10 @@ theorem sq_mul_norm_sum_Ioc_sq_le_sum_norm (b : ℤ → 𝕜) (M : ℤ) (N H : �
     gcongr
     exact re_sum_Ico_mul_le H _
 
-/-- **Arias de Reyna's normalised van der Corput inequality.** Let `X` be real, `1 ≤ H ≤ Y` with
-`H` an integer, and `‖b n‖ ≤ 1` on the integers `X < n ≤ X + Y`. With
-`C(h) = ∑_{X < n, n + h ≤ X + Y} b (n + h) * conj (b n)`,
-`(‖∑_{X < n ≤ X + Y} b n‖ / Y)² ≤ 4 / H + 4 / (H Y) Re (H⁻¹ ∑_{h=1}^{H-1} (H - h) C(h))`.
+/-- *Arias de Reyna's normalised van der Corput inequality.* Let {lean}`X` be real, $`1 \le H \le Y`
+with {lean}`H` an integer, and $`\|b n\| \le 1` on the integers $`X < n \le X + Y`. With
+$`C(h) = \sum_{X < n,\ n + h \le X + Y} b(n + h) \overline{b(n)}`,
+$`(\|\sum_{X < n \le X + Y} b n\| / Y)^2 \le 4 / H + 4 / (H Y) \operatorname{Re} (H^{-1} \sum_{h=1}^{H-1} (H - h) C(h))`.
 The real part of the weighted lag sum may be negative, and is kept with its sign. -/
 theorem norm_sum_Ioc_floor_div_sq_le (b : ℤ → 𝕜) (X Y : ℝ) {H : ℕ} (hH : 0 < H)
     (hHY : (H : ℝ) ≤ Y) (hb : ∀ n ∈ Ioc ⌊X⌋ ⌊X + Y⌋, ‖b n‖ ≤ 1) :
@@ -294,10 +302,10 @@ theorem norm_sum_Ioc_floor_div_sq_le (b : ℤ → 𝕜) (X Y : ℝ) {H : ℕ} (h
   rw [hrhs, le_div_iff₀ (by positivity)]
   linarith
 
-/-- **The normalised van der Corput inequality.** Let `X` be real, `1 ≤ H ≤ Y` with `H` an
-integer, and `‖b n‖ ≤ 1` on the integers `X < n ≤ X + Y`. Then
-`(‖∑_{X < n ≤ X + Y} b n‖ / Y)² ≤ 4 / H + 4 / (H Y) ∑_{h=1}^{H-1} ‖C(h)‖`, where
-`C(h) = ∑_{X < n, n + h ≤ X + Y} b (n + h) * conj (b n)`. -/
+/-- *The normalised van der Corput inequality.* Let {lean}`X` be real, $`1 \le H \le Y` with
+{lean}`H` an integer, and $`\|b n\| \le 1` on the integers $`X < n \le X + Y`. Then
+$`(\|\sum_{X < n \le X + Y} b n\| / Y)^2 \le 4 / H + 4 / (H Y) \sum_{h=1}^{H-1} \|C(h)\|`, where
+$`C(h) = \sum_{X < n,\ n + h \le X + Y} b(n + h) \overline{b(n)}`. -/
 theorem norm_sum_Ioc_floor_div_sq_le_sum_norm (b : ℤ → 𝕜) (X Y : ℝ) {H : ℕ} (hH : 0 < H)
     (hHY : (H : ℝ) ≤ Y) (hb : ∀ n ∈ Ioc ⌊X⌋ ⌊X + Y⌋, ‖b n‖ ≤ 1) :
     (‖∑ n ∈ Ioc ⌊X⌋ ⌊X + Y⌋, b n‖ / Y) ^ 2 ≤
@@ -313,8 +321,9 @@ theorem norm_sum_Ioc_floor_div_sq_le_sum_norm (b : ℤ → 𝕜) (X Y : ℝ) {H 
   gcongr
   linarith [(h.cast_nonneg : (0 : ℝ) ≤ h)]
 
-/-- The correlation `∑_{a < n ≤ K - r} e(f(n + r)) conj (e(f(n)))` of `e(f(n))` with its shift by
-`r` is the exponential sum of the difference `f(x + r) - f(x)` over `a < n ≤ K - r`. -/
+/-- The correlation $`\sum_{a < n \le K - r} e(f(n + r)) \overline{e(f(n))}` of $`e(f(n))` with its
+shift by {lean}`r` is the exponential sum of the difference $`f(x + r) - f(x)` over
+$`a < n \le K - r`. -/
 theorem sum_Ioc_expTwoPiI_mul_conj_eq_intervalExpSum (f : ℝ → ℝ) (a K : ℤ) (r : ℕ) :
     ∑ n ∈ Ioc a (K - r), expTwoPiI (f ((n + r : ℤ) : ℝ)) * conj (expTwoPiI (f n)) =
       intervalExpSum (fun x ↦ f (x + r) - f x) (a + 1) (K - r) := by
@@ -324,11 +333,11 @@ theorem sum_Ioc_expTwoPiI_mul_conj_eq_intervalExpSum (f : ℝ → ℝ) (a K : �
   refine sum_congr rfl fun n _ ↦ ?_
   rw [conj_expTwoPiI, ← expTwoPiI_add, ← sub_eq_add_neg, Int.cast_add, Int.cast_natCast]
 
-/-- **The normalised van der Corput inequality for an exponential sum.** For a real phase `f`,
-real `X` and an integer `1 ≤ H ≤ Y`, the sum `S = ∑_{X < n ≤ X + Y} e(f(n))` satisfies
-`(‖S‖ / Y)² ≤ 4 / H + 4 / (H Y) ∑_{h=1}^{H-1} ‖S_h‖`, where
-`S_h = ∑_{X < n ≤ X + Y - h} e(f(n + h) - f(n))` is the exponential sum of the difference
-`f(x + h) - f(x)`. -/
+/-- *The normalised van der Corput inequality for an exponential sum.* For a real phase {lean}`f`,
+real {lean}`X` and an integer $`1 \le H \le Y`, the sum $`S = \sum_{X < n \le X + Y} e(f(n))`
+satisfies $`(\|S\| / Y)^2 \le 4 / H + 4 / (H Y) \sum_{h=1}^{H-1} \|S_h\|`, where
+$`S_h = \sum_{X < n \le X + Y - h} e(f(n + h) - f(n))` is the exponential sum of the difference
+$`f(x + h) - f(x)`. -/
 theorem norm_intervalExpSum_div_sq_le (f : ℝ → ℝ) (X Y : ℝ) {H : ℕ} (hH : 0 < H)
     (hHY : (H : ℝ) ≤ Y) :
     (‖intervalExpSum f (⌊X⌋ + 1) (X + Y)‖ / Y) ^ 2 ≤
@@ -344,11 +353,11 @@ theorem norm_intervalExpSum_div_sq_le (f : ℝ → ℝ) (X Y : ℝ) {H : ℕ} (h
   simp only [sum_Ioc_expTwoPiI_mul_conj_eq_intervalExpSum] at hvdc
   simpa only [intervalExpSum_intCast_add_one, hend] using hvdc
 
-/-- **The A-process.** For a real phase `f`, an integer `a` and an integer `q ≥ 1`, the exponential
-sum `S = ∑_{a < n ≤ a + N} e(f(n))` satisfies
-`‖S‖² ≤ (N - 1 + q) (N / q + (2 / q) ∑_{r=1}^{q-1} (1 - r / q) ‖S_r‖)`, where
-`S_r = ∑_{a < n ≤ a + N - r} e(f(n + r) - f(n))` is the exponential sum of the difference
-`f(x + r) - f(x)`. -/
+/-- *The A-process.* For a real phase {lean}`f`, an integer {lean}`a` and an integer $`q \ge 1`, the
+exponential sum $`S = \sum_{a < n \le a + N} e(f(n))` satisfies
+$`\|S\|^2 \le (N - 1 + q) (N / q + (2 / q) \sum_{r=1}^{q-1} (1 - r / q) \|S_r\|)`, where
+$`S_r = \sum_{a < n \le a + N - r} e(f(n + r) - f(n))` is the exponential sum of the difference
+$`f(x + r) - f(x)`. -/
 theorem norm_intervalExpSum_sq_le (f : ℝ → ℝ) (a : ℤ) (N : ℕ) {q : ℕ} (hq : 0 < q) :
     ‖intervalExpSum f (a + 1) (a + N)‖ ^ 2 ≤
       (N - 1 + q : ℝ) * (N / q + 2 / q * ∑ r ∈ Ico 1 q, (1 - r / q : ℝ) *

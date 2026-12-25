@@ -8,45 +8,54 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Cosets
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a rank-two diagonal double coset
 
-The degree of a double coset is the relative index of the conjugated copy of `SL₂(ℤ)`. For a
-diagonal representative `a = (a₀, a₁)` with `a₀ ∣ a₁` whose ratio `N = a₁ / a₀` is positive,
-conjugating `SL₂(ℤ)` by `natDiagGL 2 a` carves out exactly `Γ₀(N)`, so
+The degree of a double coset is the relative index of the conjugated copy of
+$`\operatorname{SL}_2(\mathbb{Z})`. For a diagonal representative $`a = (a_0, a_1)` with
+$`a_0 \mid a_1` whose ratio $`N = a_1 / a_0` is positive, conjugating
+$`\operatorname{SL}_2(\mathbb{Z})` by $`\operatorname{natDiagGL}(2, a)` carves out exactly
+$`\Gamma_0(N)`, so
 
-`deg T(a₀, a₁) = [SL₂(ℤ) : Γ₀(N)]`,
+$`\deg T(a_0, a_1) = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)]`,
 
-and specializing to `N = pᵏ` with the index computed in
-`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic` gives Shimura's `pᵏ⁻¹(p + 1)`.
+and specializing to $`N = p^k` with the index computed in
+{module}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic` gives Shimura's
+$`p^{k-1}(p + 1)`.
 
-Positivity of the ratio is needed: it forces both entries positive, and so rules out the
-tuples on which `natDiagGL` takes its junk value `1` (for `a = (0, 0)` the ratio is `0`).
+Positivity of the ratio is needed: it forces both entries positive, and so rules out the tuples on
+which {name}`HeckeRing.GLn.natDiagGL` takes its junk value $`1` (for $`a = (0, 0)` the ratio is
+$`0`).
 
-Note that the degree is not the number of diagonal representatives: for `a = (1, p)` that
-count is `p`, while the true degree is `p + 1` — the double coset also contains
+Note that the degree is not the number of diagonal representatives: for $`a = (1, p)` that
+count is $`p`, while the true degree is $`p + 1` — the double coset also contains
 representatives with permuted diagonals.
 
 ## Main results
 
-* `degree_diagCoset_eq_Gamma0_index`: `deg T(a₀, a₁) = [SL₂(ℤ) : Γ₀(N)]` for a divisibility
-  chain `a` whose ratio `N = a₁ / a₀` is positive.
-* `degree_diagCoset_of_ratio_eq_prime_pow`: `deg T(a₀, a₁) = pᵏ⁻¹(p + 1)` for a divisibility
-  chain `a` whose ratio is `pᵏ`, with `p` prime and `k ≥ 1`.
+* {forward (full := HeckeRing.GL2.degree_diagCoset_eq_Gamma0_index)}`degree_diagCoset_eq_Gamma0_index`:
+  $`\deg T(a_0, a_1) = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)]` for a divisibility chain
+  $`a` whose ratio $`N = a_1 / a_0` is positive.
+* {forward (full := HeckeRing.GL2.degree_diagCoset_of_ratio_eq_prime_pow)}`degree_diagCoset_of_ratio_eq_prime_pow`:
+  $`\deg T(a_0, a_1) = p^{k-1}(p + 1)` for a divisibility chain $`a` whose ratio is $`p^k`, with
+  $`p` prime and $`k \ge 1`.
 
-The rank-general constant case `deg T(c, ..., c) = 1` is in
-`TauCeti/NumberTheory/HeckeRing/GLn/Degree.lean`.
+The rank-general constant case $`\deg T(c, \ldots, c) = 1` is in
+{module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.Degree`.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GLn/Degree.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+([file LeanModularForms/HeckeRIngs/GLn/Degree.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck), split out of the rank-general material of that file, since
 the Γ₀-index computation is specific to rank two.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Propositions 3.14, 3.18 and Theorem 3.24.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Propositions 3.14, 3.18 and Theorem 3.24.
 -/
 
 public section
@@ -152,10 +161,11 @@ private lemma natDiagGL_conj_relIndex_eq_Gamma0_index (N : ℕ) (a : Fin 2 → �
         Subgroup.relIndex_map_map_of_injective _ _ h_inj
     _ = (Gamma0 N).index := (Gamma0 N).relIndex_top_right
 
-/-- **The degree of a rank-two diagonal double coset is an index of `Γ₀`**: if `a` is a
-divisibility chain whose entries are in ratio `N > 0`, then
-`deg T(a₀, a₁) = [SL₂(ℤ) : Γ₀(N)]`. Conjugating `SL₂(ℤ)` by the diagonal matrix `a` carves out
-exactly `Γ₀(N)`, so the relative index computing the degree is the index of `Γ₀(N)`. -/
+/-- *The degree of a rank-two diagonal double coset is an index of $`\Gamma_0`*: if {lean}`a` is a
+divisibility chain whose entries are in ratio $`N > 0`, then
+$`\deg T(a_0, a_1) = [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)]`. Conjugating
+$`\operatorname{SL}_2(\mathbb{Z})` by the diagonal matrix {lean}`a` carves out exactly
+$`\Gamma_0(N)`, so the relative index computing the degree is the index of $`\Gamma_0(N)`. -/
 theorem degree_diagCoset_eq_Gamma0_index (N : ℕ) (hN : 0 < N) (a : Fin 2 → ℕ)
     (hdiv : IsDvdChain a) (h_ratio : a 1 / a 0 = N) :
     (diagCoset a).degree = (Gamma0 N).index := by
@@ -177,9 +187,9 @@ theorem degree_diagCoset_eq_Gamma0_index (N : ℕ) (hN : 0 < N) (a : Fin 2 → �
   rw [diagCoset_def, HeckeCoset.degree_mk,
     natDiagGL_conj_relIndex_eq_Gamma0_index N a ha h_ratio (isDvdChain_iff.mp hdiv (Fin.zero_le 1))]
 
-/-- **The prime-power degree** (Shimura, Theorem 3.24, degree count): for prime `p` and
-`k ≥ 1`, a divisibility chain `a` of ratio `a₁ / a₀ = pᵏ` has `deg T(a₀, a₁) = pᵏ⁻¹ (p + 1)`.
-The archetype is `a = (pⁱ, pⁱ⁺ᵏ)`. -/
+/-- *The prime-power degree* (Shimura, Theorem 3.24, degree count): for prime {lean}`p` and
+$`k \ge 1`, a divisibility chain {lean}`a` of ratio $`a_1 / a_0 = p^k` has
+$`\deg T(a_0, a_1) = p^{k-1} (p + 1)`. The archetype is $`a = (p^i, p^{i+k})`. -/
 theorem degree_diagCoset_of_ratio_eq_prime_pow (p : ℕ) (hp : Nat.Prime p) (a : Fin 2 → ℕ)
     (hdiv : IsDvdChain a) (k : ℕ) (hk : 0 < k) (h_ratio : a 1 / a 0 = p ^ k) :
     (diagCoset a).degree = p ^ (k - 1) * (p + 1) := by

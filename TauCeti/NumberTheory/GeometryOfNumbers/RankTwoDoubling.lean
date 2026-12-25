@@ -6,37 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.GeometryOfNumbers.Doubling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A concrete rank-two lattice exercising the geometry-of-numbers engine
 
-The packing and doubling bounds in `TauCeti/NumberTheory/GeometryOfNumbers/Doubling.lean`
-apply to an *arbitrary* additive subgroup `Λ ≤ (ι → ℂ)`. This file computes the bounds on a rank-two
-lattice in the plane `ℂ ≅ ℝ²` (indexed by `ι = Fin 1`, so `Fin 1 → ℂ` is one copy of `ℂ`)
-on which both bounds become explicit numbers.
+The packing and doubling bounds in {module}`TauCeti.NumberTheory.GeometryOfNumbers.Doubling` apply
+to an _arbitrary_ additive subgroup $`\Lambda \le (\iota \to \mathbb{C})`. This file computes the
+bounds on a rank-two lattice in the plane $`\mathbb{C} \cong \mathbb{R}^2` (indexed by
+{forward_lean}`ι = Fin 1`, so {lean}`Fin 1 → ℂ` is one copy of $`\mathbb{C}`) on which both bounds
+become explicit numbers.
 
-The lattice is the Gaussian lattice `ℤ + ℤ·i`, packaged as
-`gaussianLattice : AddSubgroup (Fin 1 → ℂ)`. Its only nontrivial
-input to the engine is the separation hypothesis: a *nonzero* Gaussian integer has norm at
-least `1` (`one_le_norm_of_mem_gaussianLattice_of_ne_zero`), so the packing lemma applies
-with separation scale `ρ = 1/2` and produces a finite intersection with the box.
+The lattice is the Gaussian lattice $`\mathbb{Z} + \mathbb{Z}\cdot i`, packaged as
+{forward_lean (ns := TauCeti.GeometryOfNumbers)}`(gaussianLattice : AddSubgroup (Fin 1 → ℂ))`. Its
+only nontrivial input to the engine is the separation hypothesis: a _nonzero_ Gaussian integer has
+norm at least $`1`
+({forward (full := TauCeti.GeometryOfNumbers.one_le_norm_of_mem_gaussianLattice_of_ne_zero)}`one_le_norm_of_mem_gaussianLattice_of_ne_zero`),
+so the packing lemma applies with separation scale $`\rho = 1/2` and produces a finite intersection
+with the box.
 
 ## Main results
 
-* `one_le_norm_of_mem_gaussianLattice_of_ne_zero`: a nonzero
-  point of the Gaussian lattice has norm at least `1` (the lattice's minimal distance).
-* `gaussianLattice_inter_pi_closedBall_two_finite`: the lattice points in
-  the radius-two box form a finite set (the packing lemma discharges discreteness).
-* `gaussianLattice_inter_pi_closedBall_two_ncard_le`: at most `256` of
-  them, the explicit packing count `(8/ρ)^(2·#ι)` at `ρ = 1/2`, `#ι = 1`.
-* `gaussianLattice_ncard_inter_pi_closedBall_two_le`:
-  the radius-two count is at most `49` times the radius-one count, the engine's proved factor
-  `49^{#ι} = 49` at `#ι = 1`.
+* {forward (full := TauCeti.GeometryOfNumbers.one_le_norm_of_mem_gaussianLattice_of_ne_zero)}`one_le_norm_of_mem_gaussianLattice_of_ne_zero`:
+  a nonzero point of the Gaussian lattice has norm at least $`1` (the lattice's minimal distance).
+* {forward (full := TauCeti.GeometryOfNumbers.gaussianLattice_inter_pi_closedBall_two_finite)}`gaussianLattice_inter_pi_closedBall_two_finite`:
+  the lattice points in the radius-two box form a finite set (the packing lemma discharges
+  discreteness).
+* {forward (full := TauCeti.GeometryOfNumbers.gaussianLattice_inter_pi_closedBall_two_ncard_le)}`gaussianLattice_inter_pi_closedBall_two_ncard_le`:
+  at most $`256` of them, the explicit packing count $`(8/\rho)^{2\cdot\#\iota}` at $`\rho = 1/2`,
+  $`\#\iota = 1`.
+* {forward (full := TauCeti.GeometryOfNumbers.gaussianLattice_ncard_inter_pi_closedBall_two_le)}`gaussianLattice_ncard_inter_pi_closedBall_two_le`:
+  the radius-two count is at most $`49` times the radius-one count, the engine's proved factor
+  $`49^{\#\iota} = 49` at $`\#\iota = 1`.
 
 These exercise both halves of the engine —
-`addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated`
-and `ncard_inter_pi_closedBall_two_le_pow_mul` — on a genuine rank-two lattice,
-with no new analytic input beyond the elementary minimal-distance bound.
+{name (full := TauCeti.GeometryOfNumbers.addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated)}`addSubgroup_inter_pi_closedBall_finite_and_ncard_le_of_separated`
+and
+{name (full := TauCeti.GeometryOfNumbers.ncard_inter_pi_closedBall_two_le_pow_mul)}`ncard_inter_pi_closedBall_two_le_pow_mul`
+— on a genuine rank-two lattice, with no new analytic input beyond the elementary minimal-distance
+bound.
 -/
 
 public section
@@ -45,9 +55,9 @@ namespace TauCeti.GeometryOfNumbers
 
 open scoped Complex
 
-/-- The Gaussian lattice `ℤ + ℤ·i`, realised as a rank-two additive subgroup of the plane
-`Fin 1 → ℂ` (one copy of `ℂ ≅ ℝ²`): the points whose single coordinate is a Gaussian
-integer. -/
+/-- The Gaussian lattice $`\mathbb{Z} + \mathbb{Z}\cdot i`, realised as a rank-two additive subgroup
+of the plane {lean}`Fin 1 → ℂ` (one copy of $`\mathbb{C} \cong \mathbb{R}^2`): the points whose
+single coordinate is a Gaussian integer. -/
 def gaussianLattice : AddSubgroup (Fin 1 → ℂ) where
   carrier := {x | ∃ m n : ℤ, x 0 = (m : ℂ) + (n : ℂ) * Complex.I}
   add_mem' := by
@@ -64,8 +74,8 @@ integer. -/
 theorem mem_gaussianLattice {x : Fin 1 → ℂ} :
     x ∈ gaussianLattice ↔ ∃ m n : ℤ, x 0 = (m : ℂ) + (n : ℂ) * Complex.I := Iff.rfl
 
-/-- **Minimal distance of the Gaussian lattice.** A nonzero Gaussian integer has norm at
-least `1`, since its squared norm `m² + n²` is a positive integer. This is the separation
+/-- *Minimal distance of the Gaussian lattice.* A nonzero Gaussian integer has norm at
+least $`1`, since its squared norm $`m^2 + n^2` is a positive integer. This is the separation
 input the packing lemma needs. -/
 theorem one_le_norm_of_mem_gaussianLattice_of_ne_zero {x : Fin 1 → ℂ}
     (hx : x ∈ gaussianLattice) (hne : x ≠ 0) : 1 ≤ ‖x 0‖ := by
@@ -99,7 +109,7 @@ theorem one_le_norm_of_mem_gaussianLattice_of_ne_zero {x : Fin 1 → ℂ}
   nlinarith [hsq, hlt, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - ‖x 0‖) (norm_nonneg (x 0))]
 
 /-- The separation hypothesis the packing lemma consumes: every nonzero lattice point
-escapes the box of scale `1/2`. -/
+escapes the box of scale $`1/2`. -/
 private theorem gaussianLattice_separated :
     ∀ x ∈ gaussianLattice, x ≠ 0 →
       ∃ i, (1 / 2 : ℝ) * (fun _ : Fin 1 => (1 : ℝ)) i < ‖x i‖ :=
@@ -108,7 +118,7 @@ private theorem gaussianLattice_separated :
     rw [show (fun _ : Fin 1 => (1 : ℝ)) 0 = 1 by rfl]
     linarith⟩
 
-/-- **Discreteness via packing.** The Gaussian lattice meets the radius-two box in a finite
+/-- *Discreteness via packing.* The Gaussian lattice meets the radius-two box in a finite
 set: the engine's packing lemma discharges the finiteness hypothesis directly from the
 minimal-distance bound. -/
 theorem gaussianLattice_inter_pi_closedBall_two_finite :
@@ -119,8 +129,9 @@ theorem gaussianLattice_inter_pi_closedBall_two_finite :
       (fun _ => 1) (fun _ => one_pos) gaussianLattice (ρ := 1 / 2)
       (by norm_num) (by norm_num) gaussianLattice_separated).1
 
-/-- **Explicit packing count.** At most `256` Gaussian-lattice points lie in the radius-two
-box, the engine's bound `(8/ρ)^(2·#ι)` evaluated at `ρ = 1/2` and `#ι = 1` (so `16² = 256`). -/
+/-- *Explicit packing count.* At most $`256` Gaussian-lattice points lie in the radius-two box, the
+engine's bound $`(8/\rho)^{2\cdot\#\iota}` evaluated at $`\rho = 1/2` and $`\#\iota = 1` (so
+$`16^2 = 256`). -/
 theorem gaussianLattice_inter_pi_closedBall_two_ncard_le :
     (((gaussianLattice : Set (Fin 1 → ℂ)) ∩ Set.pi Set.univ
         (fun _ ↦ Metric.closedBall (0 : ℂ) 2)).ncard : ℝ) ≤ 256 := by
@@ -130,9 +141,9 @@ theorem gaussianLattice_inter_pi_closedBall_two_ncard_le :
   norm_num at h ⊢
   exact h
 
-/-- **A concrete doubling instance.** Passing from the unit box to the double box multiplies the
-Gaussian-lattice point count by at most the engine's proved factor `49^{#ι} = 49` at `#ι = 1`:
-the radius-two count is at most `49` times the radius-one count. -/
+/-- *A concrete doubling instance.* Passing from the unit box to the double box multiplies the
+Gaussian-lattice point count by at most the engine's proved factor $`49^{\#\iota} = 49` at
+$`\#\iota = 1`: the radius-two count is at most $`49` times the radius-one count. -/
 theorem gaussianLattice_ncard_inter_pi_closedBall_two_le :
     (((gaussianLattice : Set (Fin 1 → ℂ)) ∩ Set.pi Set.univ
         (fun _ ↦ Metric.closedBall (0 : ℂ) 2)).ncard : ℝ) ≤

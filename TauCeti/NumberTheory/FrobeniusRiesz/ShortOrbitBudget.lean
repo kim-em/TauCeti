@@ -12,31 +12,33 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.ShortOrbit
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.Harmonic.Progressions
 import Mathlib.Data.Nat.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform transfer for the short Frobenius orbit budget
 
-Choose the dyadic order cutoff from `x ^ α`. A finite logarithmic reciprocal sum bound
-at that cutoff gives a `1 / x` budget uniformly in the host, prime cutoff and discarded
+Choose the dyadic order cutoff from $`x^{\alpha}`. A finite logarithmic reciprocal sum bound
+at that cutoff gives a $`1 / x` budget uniformly in the host, prime cutoff and discarded
 set. This is the scale comparison in the short-orbit part of Levent Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in [`MeanBoundSecondForm.lean`][alpoege].
+the source's weighted mean bound declaration in [`MeanBoundSecondForm.lean`][alpoege].
 
-For signed Artin orders on a host containing the real cyclotomic subfield of level
-`2 ^ (n + 2)`, the finite bound holds by
-`TauCeti.IsCyclotomicExtension.Rat.sum_log_div_le_of_not_two_pow_dvd_orderOf_cyclotomicArtin`,
-so the `1 / x` budget needs no further input
-(`eventually_sum_log_div_le_one_div_of_short_orbit_cyclotomicArtin`).
+For signed Artin orders on a host containing the real cyclotomic subfield of level $`2^{n + 2}`, the
+finite bound holds by
+{name}`TauCeti.IsCyclotomicExtension.Rat.sum_log_div_le_of_not_two_pow_dvd_orderOf_cyclotomicArtin`,
+so the $`1 / x` budget needs no further input
+({forward (full := TauCeti.eventually_sum_log_div_le_one_div_of_short_orbit_cyclotomicArtin)}`eventually_sum_log_div_le_one_div_of_short_orbit_cyclotomicArtin`).
 
-The same holds for the signed Frobenius `f (-1) * g p` of a homomorphism `f` from the units
-modulo `N` whose kernel reduces into the signs modulo `2 ^ (n + 2)`, with `g p` in the Frobenius
-coset of an unramified prime `p`: once `x ≥ 2`, the condition `x ^ 2 ≤ 2 ^ n` forces `n ≠ 0`, so
-`2` is ramified and such a `p` is odd. Then `f (-1) * g p` is the image under `f` of a lift of
-`-p`, which plays the role of the signed Artin class of `p`
-(`eventually_sum_log_div_le_one_div_of_short_orbit_frobeniusCoset`). The identification of the
-signed Frobenius with the class of `-p` is in
-`TauCeti.NumberTheory.DirichletCharacter.FrobeniusCoset`, following
-`New.Parameters.q_eq_pow_lcm_of_inert` in
-[`src/New/Derivatives/Field/PrimeDecomposition.lean`][community].
+The same holds for the signed Frobenius $`f(-1) \cdot g(p)` of a homomorphism $`f` from the units
+modulo $`N` whose kernel reduces into the signs modulo $`2^{n + 2}`, with $`g(p)` in the Frobenius
+coset of an unramified prime $`p`: once $`x \ge 2`, the condition $`x^2 \le 2^n` forces $`n \ne 0`,
+so $`2` is ramified and such a $`p` is odd. Then $`f(-1) \cdot g(p)` is the image under $`f` of a
+lift of $`-p`, which plays the role of the signed Artin class of $`p`
+({forward (full := TauCeti.eventually_sum_log_div_le_one_div_of_short_orbit_frobeniusCoset)}`eventually_sum_log_div_le_one_div_of_short_orbit_frobeniusCoset`).
+The identification of the signed Frobenius with the class of $`-p` is in
+{module}`TauCeti.NumberTheory.DirichletCharacter.FrobeniusCoset`, following the source's lemma on
+inert primes in its [prime decomposition file][community].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
 [community]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Derivatives/Field/PrimeDecomposition.lean
@@ -62,11 +64,11 @@ private theorem not_dvd_of_short_or_odd {r : ℕ} {x α : ℝ} (hx : 1 ≤ x)
   · exact Nat.not_odd_iff_even.mpr (even_iff_two_dvd.mpr
       ((pow_dvd_pow 2 (Nat.le_add_left 1 _)).trans hd)) hodd
 
-/-- A finite `log X * (1 + log X) / 2 ^ (n - j)` weight bound for orders not divisible by
-`2 ^ (j + 1)` gives a uniform `1 / x` budget for short or odd orders. The function `r`
-gives the orbit lengths (for instance, signed Artin orders). Each index `p ≥ 2` is at most
-`X` and has `r p` either positive and at most `x ^ α`, or odd. The threshold is independent
-of the layer, cutoff, order function, and discarded set. Indices `0` and `1` are unrestricted. -/
+/-- A finite $`\log X \cdot (1 + \log X) / 2^{n - j}` weight bound for orders not divisible by
+$`2^{j + 1}` gives a uniform $`1 / x` budget for short or odd orders. The function $`r`
+gives the orbit lengths (for instance, signed Artin orders). Each index $`p \ge 2` is at most
+$`X` and has $`r(p)` either positive and at most $`x^{\alpha}`, or odd. The threshold is independent
+of the layer, cutoff, order function, and discarded set. Indices $`0` and $`1` are unrestricted. -/
 theorem eventually_sum_log_div_le_one_div_of_short_orbit_bound (A α δ : ℝ)
     (hsmall : max α 0 + 2 * max δ 0 < 1) :
     ∀ᶠ x : ℝ in atTop,
@@ -126,12 +128,12 @@ theorem eventually_sum_log_div_le_one_div_of_short_orbit_bound (A α δ : ℝ)
     _ ≤ x ^ (1 : ℝ) / x ^ 2 := div_le_div_of_nonneg_right hbudget (sq_nonneg _)
     _ = 1 / x := by rw [rpow_one]; field_simp
 
-/-- The discarded short or odd signed Artin orbits have total `log p / p` weight at most `1 / x`.
-Let the exponents satisfy `max α 0 + 2 * max δ 0 < 1`. For all large `x`, take a layer `n` with
-`x ^ 2 ≤ 2 ^ n` and a cutoff `X` with `log (2 * X) ≤ A * x ^ δ`. Let the host `E` contain the real
-cyclotomic subfield of level `2 ^ (n + 2)`, and let each index `p ≥ 2` be at most `X`, coprime to
-`N`, and have signed Artin order on `E` either at most `x ^ α`, or odd. The threshold is
-independent of the layer, cutoff, host, and discarded set. -/
+/-- The discarded short or odd signed Artin orbits have total $`\log p / p` weight at most $`1 / x`.
+Let the exponents satisfy {lean}`max α 0 + 2 * max δ 0 < 1`. For all large $`x`, take a layer $`n`
+with $`x^2 \le 2^n` and a cutoff $`X` with $`\log (2 \cdot X) \le A \cdot x^{\delta}`. Let the host
+$`E` contain the real cyclotomic subfield of level $`2^{n + 2}`, and let each index $`p \ge 2` be at
+most $`X`, coprime to $`N`, and have signed Artin order on $`E` either at most $`x^{\alpha}`, or
+odd. The threshold is independent of the layer, cutoff, host, and discarded set. -/
 theorem eventually_sum_log_div_le_one_div_of_short_orbit_cyclotomicArtin (A α δ : ℝ)
     (hsmall : max α 0 + 2 * max δ 0 < 1) :
     ∀ᶠ x : ℝ in atTop,
@@ -166,13 +168,14 @@ theorem eventually_sum_log_div_le_one_div_of_short_orbit_cyclotomicArtin (A α �
     rw [hr p hcop] at hd
     exact ⟨hpX, hcop, hd⟩
 
-/-- The discarded short or odd signed Frobenius orbits have total `log p / p` weight at most
-`1 / x`. Let `max α 0 + 2 * max δ 0 < 1`. For all large `x`, take a layer `n` with
-`x ^ 2 ≤ 2 ^ n`, a cutoff `X` with `log (2 * X) ≤ A * x ^ δ`, and a homomorphism `f` from the units
-modulo `N` whose kernel reduces into the signs modulo `2 ^ (n + 2)`. Let each `p ∈ P` be a prime
-at most `X` with trivial inertia for `f`, and let `g p` lie in its Frobenius coset, with the order
-of the signed Frobenius `f (-1) * g p` either at most `x ^ α`, or odd. The threshold is
-independent of the layer, cutoff, level, homomorphism, Frobenius choice and discarded set. -/
+/-- The discarded short or odd signed Frobenius orbits have total $`\log p / p` weight at most
+$`1 / x`. Let {lean}`max α 0 + 2 * max δ 0 < 1`. For all large $`x`, take a layer $`n` with
+$`x^2 \le 2^n`, a cutoff $`X` with $`\log (2 \cdot X) \le A \cdot x^{\delta}`, and a homomorphism
+$`f` from the units modulo $`N` whose kernel reduces into the signs modulo $`2^{n + 2}`. Let each
+$`p \in P` be a prime at most $`X` with trivial inertia for $`f`, and let $`g(p)` lie in its
+Frobenius coset, with the order of the signed Frobenius $`f(-1) \cdot g(p)` either at most
+$`x^{\alpha}`, or odd. The threshold is independent of the layer, cutoff, level, homomorphism,
+Frobenius choice and discarded set. -/
 theorem eventually_sum_log_div_le_one_div_of_short_orbit_frobeniusCoset (A α δ : ℝ)
     (hsmall : max α 0 + 2 * max δ 0 < 1) :
     ∀ᶠ x : ℝ in atTop,

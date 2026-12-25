@@ -8,38 +8,46 @@ module
 public import Mathlib.NumberTheory.BernoulliPolynomials
 public import TauCeti.NumberTheory.EulerPolynomials.Difference
 import TauCeti.NumberTheory.Bernoulli.Polynomials
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler polynomials through Bernoulli polynomials
 
-For even `m ≠ 0` the Euler polynomials are alternating sums of Bernoulli polynomials,
-`Eₙ(mx) = -2mⁿ/(n+1) ∑_{k<m} (-1)^k B_{n+1}(x + k/m)`. Both sides solve the Euler difference
-equation `p(x + 1) + p(x) = 2xⁿ` after the substitution `x ↦ x/m`: the alternating sum telescopes,
-and the Bernoulli difference equation `B_{n+1}(1 + y) - B_{n+1}(y) = (n+1) yⁿ` evaluates what is
-left. The equation determines `Eₙ` (`Polynomial.eq_euler_of_comp_X_add_one_add`). The case `m = 2`
-gives `Eₙ(x) = 2^{n+1}/(n+1) (B_{n+1}((x+1)/2) - B_{n+1}(x/2))`, and its value at `0`, with the
-midpoint value of the Bernoulli polynomials, gives `Eₙ(0)` through the Bernoulli number
-`B_{n+1}` (with `B₁ = -1/2`). All three identities hold for every `n ≥ 0`.
+For even $`m \ne 0` the Euler polynomials are alternating sums of Bernoulli polynomials,
+$`E_n(mx) = -2m^n/(n+1) \sum_{k<m} (-1)^k B_{n+1}(x + k/m)`. Both sides solve the Euler difference
+equation $`p(x + 1) + p(x) = 2x^n` after the substitution $`x \mapsto x/m`: the alternating sum
+telescopes, and the Bernoulli difference equation $`B_{n+1}(1 + y) - B_{n+1}(y) = (n+1) y^n`
+evaluates what is left. The equation determines $`E_n`
+({name}`Polynomial.eq_euler_of_comp_X_add_one_add`). The case $`m = 2` gives
+$`E_n(x) = 2^{n+1}/(n+1) (B_{n+1}((x+1)/2) - B_{n+1}(x/2))`, and its value at $`0`, with the
+midpoint value of the Bernoulli polynomials, gives $`E_n(0)` through the Bernoulli number $`B_{n+1}`
+(with $`B_1 = -1/2`). All three identities hold for every $`n \ge 0`.
 
 ## Main statements
 
-* `Polynomial.euler_comp_mul_of_even`: for even `m ≠ 0`,
-  `Eₙ(mX) = -2mⁿ/(n+1) ∑_{k<m} (-1)^k B_{n+1}(X + k/m)` (DLMF 24.4.19).
-* `Polynomial.euler_eq_bernoulli`:
-  `Eₙ = 2^{n+1}/(n+1) (B_{n+1}((X+1)/2) - B_{n+1}(X/2))` (DLMF 24.4.23, with `n + 1` in place
-  of `n`).
-* `Polynomial.euler_eval_zero`: `Eₙ(0) = -2 (2^{n+1} - 1) B_{n+1}/(n+1)` (DLMF 24.4.26).
+* {forward}`Polynomial.euler_comp_mul_of_even`: for even $`m \ne 0`,
+  $`E_n(mX) = -2m^n/(n+1) \sum_{k<m} (-1)^k B_{n+1}(X + k/m)` (DLMF 24.4.19).
+* {forward}`Polynomial.euler_eq_bernoulli`:
+  $`E_n = 2^{n+1}/(n+1) (B_{n+1}((X+1)/2) - B_{n+1}(X/2))` (DLMF 24.4.23, with $`n + 1` in place
+  of $`n`).
+* {forward}`Polynomial.euler_eval_zero`: $`E_n(0) = -2 (2^{n+1} - 1) B_{n+1}/(n+1)` (DLMF 24.4.26).
 
 ## References
 
-* [DLMF] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
+* \[DLMF\] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
   D. W. Lozier, R. F. Boisvert and C. W. Clark (eds.), *NIST Handbook of Mathematical
   Functions*, Cambridge University Press, 2010, 24.4.19, 24.4.23 and 24.4.26, p. 590.
-* S. Roman, *The Umbral Calculus*, Academic Press, 1984, §4.2.3, p. 105.
-* B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), `COMB/Euler/Bernoulli.lean`:
-  the statements of `euler_eq_bernoulli` and `euler_eval_zero` and the proof of the latter are
-  adapted from there. Here `euler_eq_bernoulli` is derived from `euler_comp_mul_of_even` at
-  `m = 2`.
+* S. Roman, _The Umbral Calculus_, Academic Press, 1984, §4.2.3, p. 105.
+* B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB)
+  ({url}`https://github.com/bjbraams/lean-COMB`),
+  [COMB/Euler/Bernoulli.lean](https://github.com/bjbraams/lean-COMB/blob/HEAD/COMB/Euler/Bernoulli.lean):
+  the statements of {forward (full := Polynomial.euler_eq_bernoulli)}`euler_eq_bernoulli` and
+  {forward (full := Polynomial.euler_eval_zero)}`euler_eval_zero` and the proof of the latter are
+  adapted from there. Here {forward (full := Polynomial.euler_eq_bernoulli)}`euler_eq_bernoulli` is
+  derived from {forward (full := Polynomial.euler_comp_mul_of_even)}`euler_comp_mul_of_even` at
+  $`m = 2`.
 -/
 
 public section
@@ -48,8 +56,8 @@ open Finset
 
 namespace Polynomial
 
-/-- **Multiplication theorem for an even factor**: for even `m ≠ 0`,
-`Eₙ(mX) = -2mⁿ/(n+1) ∑_{k<m} (-1)^k B_{n+1}(X + k/m)` (DLMF 24.4.19). -/
+/-- *Multiplication theorem for an even factor*: for even $`m \ne 0`,
+$`E_n(mX) = -2m^n/(n+1) \sum_{k<m} (-1)^k B_{n+1}(X + k/m)` (DLMF 24.4.19). -/
 theorem euler_comp_mul_of_even (n : ℕ) {m : ℕ} (hm : Even m) (hm0 : m ≠ 0) :
     (euler n).comp (C (m : ℚ) * X) =
       -C (2 * (m : ℚ) ^ n / (n + 1)) *
@@ -90,9 +98,9 @@ theorem euler_comp_mul_of_even (n : ℕ) {m : ℕ} (hm : Even m) (hm0 : m ≠ 0)
   rw [htel, nsmul_eq_mul, hY, mul_pow, ← C_pow]
   linear_combination X ^ n * hc
 
-/-- **Euler polynomials through Bernoulli polynomials**:
-`Eₙ = 2^{n+1}/(n+1) (B_{n+1}((X+1)/2) - B_{n+1}(X/2))` (DLMF 24.4.23, with `n + 1` in place of
-`n`). -/
+/-- *Euler polynomials through Bernoulli polynomials*:
+$`E_n = 2^{n+1}/(n+1) (B_{n+1}((X+1)/2) - B_{n+1}(X/2))` (DLMF 24.4.23, with $`n + 1` in place of
+{lean}`n`). -/
 theorem euler_eq_bernoulli (n : ℕ) :
     euler n = C ((2 : ℚ) ^ (n + 1) / (n + 1)) *
       ((bernoulli (n + 1)).comp (C 2⁻¹ * (X + 1)) - (bernoulli (n + 1)).comp (C 2⁻¹ * X)) := by
@@ -105,8 +113,8 @@ theorem euler_eq_bernoulli (n : ℕ) :
     zero_div, C_0, add_zero, Nat.cast_one, mul_add, mul_one, one_div, pow_zero, pow_succ']
   ring
 
-/-- **Values of the Euler polynomials at `0`**: `Eₙ(0) = -2 (2^{n+1} - 1) B_{n+1}/(n+1)`, with
-Mathlib's convention `B₁ = -1/2` (DLMF 24.4.26). -/
+/-- *Values of the Euler polynomials at $`0`*: $`E_n(0) = -2 (2^{n+1} - 1) B_{n+1}/(n+1)`, with
+Mathlib's convention $`B_1 = -1/2` (DLMF 24.4.26). -/
 theorem euler_eval_zero (n : ℕ) :
     (euler n).eval 0 = -2 * (2 ^ (n + 1) - 1) / (n + 1) * _root_.bernoulli (n + 1) := by
   rw [euler_eq_bernoulli]

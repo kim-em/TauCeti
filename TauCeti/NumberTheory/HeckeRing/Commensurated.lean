@@ -10,31 +10,38 @@ public import TauCeti.Algebra.GroupAction.DiagonalOrbits
 public import TauCeti.NumberTheory.HeckeRing.Basic
 import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups commensurated by the whole group
 
-A subgroup `U` of a group `G` commensurated by every element of `G` is the same as a Hecke triple
-`IsHeckeTriple (⊤ : Submonoid G) U U`. The basic source of such subgroups is a compact open
-subgroup of a topological group (`IsHeckeTriple.top_of_isCompact_of_isOpen`). For such `U` the
-point stabilizers of `G ⧸ U` have finite orbits (`TauCeti.FiniteStabilizerOrbits.of_isHeckeTriple`),
-so the Hecke algebra of level `U` (`TauCeti.HeckeAlgebraLevel`) is an algebra.
+A subgroup $`U` of a group $`G` commensurated by every element of $`G` is the same as a Hecke triple
+({name}`IsHeckeTriple`) $`(U, G, U)`, where $`G` stands for its top submonoid. The basic source
+of such subgroups is a compact open subgroup of a topological group
+({forward}`IsHeckeTriple.top_of_isCompact_of_isOpen`). For such $`U` the
+point stabilizers of $`G / U` have finite orbits
+({forward}`TauCeti.FiniteStabilizerOrbits.of_isHeckeTriple`), so the Hecke algebra of level $`U`
+({name (scope := "TauCeti.RepresentationTheory.OfMulAction.Hecke.Level")}`TauCeti.HeckeAlgebraLevel`)
+is an algebra.
 
 ## Main results
 
-* `IsHeckeTriple.top_of_isCompact_of_isOpen`: a compact open subgroup of a topological group is
-  commensurated by the whole group.
-* `IsHeckeTriple.finite_decompQuotient_top`: for `U` commensurated by `G`, the decomposition
-  quotient `DecompQuotient U U g` is finite at every `g : G`.
-* `TauCeti.FiniteStabilizerOrbits.of_isHeckeTriple`: for `U` commensurated by `G`, the point
-  stabilizers of `G ⧸ U` have finite orbits.
+* {forward}`IsHeckeTriple.top_of_isCompact_of_isOpen`: a compact open subgroup of a topological
+  group is commensurated by the whole group.
+* {forward}`IsHeckeTriple.finite_decompQuotient_top`: for $`U` commensurated by $`G`, the
+  decomposition quotient ({name (full := DoubleCoset.DecompQuotient)}`DecompQuotient`) of $`U`,
+  $`U` and $`g` is finite at every $`g : G`.
+* {forward}`TauCeti.FiniteStabilizerOrbits.of_isHeckeTriple`: for $`U` commensurated by $`G`, the
+  point stabilizers of $`G / U` have finite orbits.
 -/
 
 public section
 
 open MulAction DoubleCoset
 
-/-- **A compact open subgroup and the whole group form a Hecke pair**: every element of the group
+/-- *A compact open subgroup and the whole group form a Hecke pair*: every element of the group
 commensurates a compact open subgroup. -/
 theorem IsHeckeTriple.top_of_isCompact_of_isOpen {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {U : Subgroup G} (hc : IsCompact (U : Set G))
@@ -43,10 +50,11 @@ theorem IsHeckeTriple.top_of_isCompact_of_isOpen {G : Type*} [Group G] [Topologi
     rw [Subgroup.Commensurable.commensurator_eq_top_of_isCompact_of_isOpen hc ho,
       Subgroup.top_toSubmonoid])
 
-/-- For `U` commensurated by `G`, the decomposition quotient `DecompQuotient U U g` is finite at
-every `g : G`. This restates the `IsHeckeTriple` instance, which is stated at `(x : G)` for
-`x : ⊤`, at a plain `g : G`; instance search does not find it at an explicit
-`⟨g, Submonoid.mem_top g⟩`, so it is taken at a variable and then applied. -/
+/-- For {lean}`U` commensurated by {lean}`G`, the decomposition quotient
+{lean}`DecompQuotient U U g` is finite at every $`g : G`. This restates the {name}`IsHeckeTriple`
+instance, which is stated at $`(x : G)` for $`x : \top`, at a plain $`g : G`; instance search does
+not find it at an explicit {lean}`(⟨g, Submonoid.mem_top g⟩ : (⊤ : Submonoid G))`, so it is taken at
+a variable and then applied. -/
 instance IsHeckeTriple.finite_decompQuotient_top {G : Type*} [Group G] {U : Subgroup G}
     [IsHeckeTriple (⊤ : Submonoid G) U U] (g : G) : Finite (DecompQuotient U U g) :=
   have (x : (⊤ : Submonoid G)) : Finite (DecompQuotient U U x) := inferInstance
@@ -56,9 +64,10 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {U : Subgroup G}
 
-/-- For a subgroup `U` commensurated by `G`, every orbit of a point stabilizer on `G ⧸ U` is
-finite. The stabilizer of `aU` is `aUa⁻¹`, and its orbit through `bU` is the translate by `a` of
-the set of left cosets of `U` in `U a⁻¹b U`, which is finite by commensurability. -/
+/-- For a subgroup {lean}`U` commensurated by {lean}`G`, every orbit of a point stabilizer on
+$`G / U` is finite. The stabilizer of $`aU` is $`aUa^{-1}`, and its orbit through $`bU` is the
+translate by $`a` of the set of left cosets of {lean}`U` in $`U a^{-1}b U`, which is finite by
+commensurability. -/
 instance FiniteStabilizerOrbits.of_isHeckeTriple [IsHeckeTriple (⊤ : Submonoid G) U U] :
     FiniteStabilizerOrbits G (G ⧸ U) where
   finite_orbit x y := by

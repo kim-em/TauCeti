@@ -17,6 +17,8 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligibl
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
 import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 
+set_option doc.verso true
+
 /-!
 # A uniform finite test for p-adic characters
 
@@ -26,18 +28,18 @@ even when the dimensions differ. For semisimple representations the same test de
 isomorphism. The two traces at a place may use different arithmetic Frobenius lifts.
 
 The bounded-index finiteness theorem
-`TauCeti.RestrictedRamification.finite_setOf_isOpen_index_le` applies to the restricted
-Galois group. The open subgroup detecting a difference of characters descends to
-that group by `isUnramifiedOutside_iff_fixingSubgroup_le_ker`. The subgroup itself
-need not be normal.
+{name}`TauCeti.RestrictedRamification.finite_setOf_isOpen_index_le` applies to the restricted Galois
+group. The open subgroup detecting a difference of characters descends to that group by
+{name (full := TauCeti.ContinuousRep.isUnramifiedOutside_iff_fixingSubgroup_le_ker)}`isUnramifiedOutside_iff_fixingSubgroup_le_ker`.
+The subgroup itself need not be normal.
 
 ## References
 
-* G. Faltings, *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*,
+* G. Faltings, _Endlichkeitssätze für abelsche Varietäten über Zahlkörpern_,
   Invent. Math. 73 (1983), 349–366, proof of Satz 5.
-* P. Deligne, *Preuve des conjectures de Tate et de Shafarevitch*,
+* P. Deligne, _Preuve des conjectures de Tate et de Shafarevitch_,
   Séminaire Bourbaki 1983/84, exposé 616, Théorème 3.1 and proof, p. 40.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §2.3, Lemma 2.3.
 -/
 
@@ -59,9 +61,9 @@ local notation "Places" => HeightOneSpectrum (𝓞 K)
 
 variable [NumberField K]
 
-/-- A finite set of unramified places detects equality of characters for all
-continuous p-adic representations unramified outside `T` with `finrank` at most `d`.
-On infinite-dimensional spaces both the character and `finrank` vanish by convention. -/
+/-- A finite set of unramified places detects equality of characters for all continuous p-adic
+representations unramified outside {lean}`T` with {name}`finrank` at most {lean}`d`. On
+infinite-dimensional spaces both the character and {name}`finrank` vanish by convention. -/
 theorem exists_finset_character_eq_iff (hT : T.Finite) (p : ℕ) [Fact p.Prime] (d : ℕ) :
     ∃ s : Finset Places, ↑s ⊆ Tᶜ ∧
       ∀ {V : Type u} {W : Type v} [AddCommGroup V] [Module ℚ_[p] V]

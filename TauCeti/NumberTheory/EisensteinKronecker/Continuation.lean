@@ -22,10 +22,11 @@ set_option doc.verso true
 /-!
 # Meromorphic continuation and functional equation of the Kronecker series for $`\nu = 0`
 
-Let $`\Lambda \subseteq \mathbb{C}^{\iota}` be a full lattice, $`H(z, w) = \sum_i h_i z_i \overline{w_i}` a
-positive definite diagonal Hermitian form, $`\Lambda^*` the dual of $`\Lambda` for the alternating
-pairing $`\langle z, w\rangle = \operatorname{Im} H(z, w)`, $`\operatorname{vol}_H \Lambda` the
-metric covolume, $`d` the cardinality of $`\iota` and $`e(x) = \exp(2\pi i x)`. The generalized
+Let $`\Lambda \subseteq \mathbb{C}^{\iota}` be a full lattice,
+$`H(z, w) = \sum_i h_i z_i \overline{w_i}` a positive definite diagonal Hermitian form, $`\Lambda^*`
+the dual of $`\Lambda` for the alternating pairing
+$`\langle z, w\rangle = \operatorname{Im} H(z, w)`, $`\operatorname{vol}_H \Lambda` the metric
+covolume, $`d` the cardinality of $`\iota` and $`e(x) = \exp(2\pi i x)`. The generalized
 Eisenstein–Kronecker series $`K^{\nu}(z, w, s)` and its completion
 $`M^{\nu} = \pi^{-s} \Gamma(s) K^{\nu}` converge for $`\operatorname{Re} s > d + |\nu| / 2`. This
 file defines their canonical meromorphic continuations to $`\mathbb{C}`,
@@ -34,7 +35,8 @@ file defines their canonical meromorphic continuations to $`\mathbb{C}`,
 (meromorphic normal forms, so their value at a pole is $`0`), and proves for $`\nu = 0` that they
 are genuine continuations, together with:
 
-* $`M^0(\Lambda; z, w; d - s) = e(\langle w, z\rangle) / \operatorname{vol}_H \Lambda \cdot M^0(\Lambda^*; w, z; s)` for every $`s`;
+* $`M^0(\Lambda; z, w; d - s) = e(\langle w, z\rangle) / \operatorname{vol}_H \Lambda \cdot M^0(\Lambda^*; w, z; s)`
+  for every $`s`;
 * the only possible poles of $`M^0` are simple ones at $`s = 0` (when $`z \in \Lambda`, with residue
   $`-e(\langle w, z\rangle)`) and at $`s = d` (when $`w \in \Lambda^*`, with residue
   $`1 / \operatorname{vol}_H \Lambda`);
@@ -189,8 +191,9 @@ include hh
 
 open scoped Classical in
 /-- The weak functional-equation pair of the Eisenstein–Kronecker theta function for $`\nu = 0`:
-$`f(t) = \Theta(z, w, t; \Lambda) + \delta_{z \in \Lambda} e(\langle w, z\rangle)` and $`g(t) = \Theta(w, z, t; \Lambda^*) + \delta_{w \in \Lambda^*} e(\langle z, w\rangle)`, the
-theta functions with their omitted terms restored, of weight $`d` and root number
+$`f(t) = \Theta(z, w, t; \Lambda) + \delta_{z \in \Lambda} e(\langle w, z\rangle)` and
+$`g(t) = \Theta(w, z, t; \Lambda^*) + \delta_{w \in \Lambda^*} e(\langle z, w\rangle)`, the theta
+functions with their omitted terms restored, of weight $`d` and root number
 $`e(\langle w, z\rangle) / \operatorname{vol}_H \Lambda`. The constant terms are the two $`\delta`
 terms, and the functional equation is the theta transformation formula
 {name}`kroneckerTheta_zero_functional_equation`. -/
@@ -275,8 +278,8 @@ theorem kroneckerFEPair_Λ_eq_completedKroneckerSeries {s : ℂ}
   simp
 
 /-- In the half-plane $`\operatorname{Re} s > d`, the completed function of the symmetric pair of
-{name}`kroneckerFEPair` is the completed Eisenstein–Kronecker series $`M^0(\Lambda^*; w, z; s)` of the
-alternating dual. -/
+{name}`kroneckerFEPair` is the completed Eisenstein–Kronecker series $`M^0(\Lambda^*; w, z; s)` of
+the alternating dual. -/
 theorem kroneckerFEPair_symm_Λ_eq_completedKroneckerSeries {s : ℂ}
     (hs : (Fintype.card ι : ℝ) < s.re) :
     (kroneckerFEPair hh Λ z w).symm.Λ s =

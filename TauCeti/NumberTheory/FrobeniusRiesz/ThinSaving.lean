@@ -8,16 +8,19 @@ module
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Transferring Riesz savings to the thin cutoff
 
 The thin places in a Frobenius-restricted average use arguments at least
-`exp (x ^ (ε / 3)) / 3`. A uniform logarithmic Riesz estimate at those arguments gives
-an `exp (-D * x ^ (ε / 8))` saving, despite a conductor whose logarithm grows like
-`x ^ (ε / 5) * (log x)^2`. With `D = 1`, this saving pays for the polynomial number
+$`\exp (x^{\varepsilon / 3}) / 3`. A uniform logarithmic Riesz estimate at those arguments gives
+an $`\exp (-D \cdot x^{\varepsilon / 8})` saving, despite a conductor whose logarithm grows like
+$`x^{\varepsilon / 5} \cdot (\log x)^2`. With $`D = 1`, this saving pays for the polynomial number
 of thin-place terms in the average.
 
-The scales are those of Levent Alpöge's `Formalism.MainNotions.ShortIntervalPrimes.Conclusion6`.
+The scales are those of Levent Alpöge's Formalism project, in the sixth conclusion of its main
+notions on short-interval primes (Formalism.MainNotions.ShortIntervalPrimes.Conclusion6).
 -/
 
 public section
@@ -81,8 +84,8 @@ private theorem eventually_mul_rpow_le_mul_log_rpow_of_thin_cutoff_le {ε c : �
       (rpow_le_rpow (by positivity) (hlog y hy) (by norm_num)) hc.le
 
 /-- Transfer a conductor-uniform logarithmic first Riesz bound to the thin cutoff.
-The class `S` may include the trivial character. The resulting threshold is chosen before the
-level `N`, the character at that level, and its Riesz argument `y`. -/
+The class {lean}`S` may include the trivial character. The resulting threshold is chosen before the
+level $`N`, the character at that level, and its Riesz argument $`y`. -/
 theorem eventually_norm_rieszRemainder_le_of_thin_cutoff_le {ε c : ℝ} (hε : 0 < ε) (hc : 0 < c)
     (A D : ℝ) {S : Set PrimitiveDirichletCharacter}
     (hprofile : ∀ᶠ y : ℝ in atTop, ∀ χ ∈ S, log χ.level ≤ log y ^ (31 / 50 : ℝ) →
@@ -107,8 +110,8 @@ theorem eventually_norm_rieszRemainder_le_of_thin_cutoff_le {ε c : ℝ} (hε : 
   exact hbound.trans (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith [hrate y hy]))
     ((by positivity : 0 ≤ exp (x ^ (ε / 3)) / 3).trans hy))
 
-/-- The unit-coefficient thin-cutoff saving pays for the factor `2 * f * (x + 1)` in the
-Frobenius average when the host degree `f` is polynomially bounded in `x`. -/
+/-- The unit-coefficient thin-cutoff saving pays for the factor $`2 \cdot f \cdot (x + 1)` in the
+Frobenius average when the host degree $`f` is polynomially bounded in $`x`. -/
 theorem eventually_mul_exp_neg_rpow_le_one_div_of_le_rpow {ε : ℝ} (hε : 0 < ε) (B M : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ f ≤ B * x ^ M, 2 * f * (x + 1) * exp (-(x ^ (ε / 8))) ≤ 1 / x := by
   have hp : 0 < ε / 8 := by positivity

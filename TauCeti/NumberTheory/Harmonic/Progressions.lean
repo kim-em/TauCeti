@@ -9,19 +9,21 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.NumberTheory.Harmonic.Basic
 
+set_option doc.verso true
+
 /-!
 # Harmonic bounds over residue classes
 
-Weighting the reciprocals in the progression `p + δ ≡ 0 (mod m)` by `m` still costs at
-most twice the harmonic sum at the original cutoff when `|δ| ≤ 1`. This is useful when a
-loss charged at each prime is amplified by the modulus on just a few residue classes.
+Weighting the reciprocals in the progression $`p + \delta \equiv 0 (\operatorname{mod}(m))` by $`m`
+still costs at most twice the harmonic sum at the original cutoff when $`|\delta| \le 1`. This is
+useful when a loss charged at each prime is amplified by the modulus on just a few residue classes.
 
 ## Sign classes
 
-Above `1`, a finite set in the residue classes `±1` has at most two terms per
-block of length the modulus, when the blocks are indexed by the quotient of `p + 1`.
-This bounds the sum of `log p / p` without any prime-counting estimate; at the modulus
-`2 ^ (n + 2)` the bound is `log X * (1 + log X) / 2 ^ n`.
+Above $`1`, a finite set in the residue classes $`\pm1` has at most two terms per
+block of length the modulus, when the blocks are indexed by the quotient of $`p + 1`.
+This bounds the sum of $`\log p / p` without any prime-counting estimate; at the modulus
+$`2^{n + 2}` the bound is $`\log X \cdot (1 + \log X) / 2^n`.
 -/
 
 public section
@@ -30,8 +32,8 @@ open Finset
 
 namespace TauCeti
 
-/-- The sum of `m / p` over a finite subset of `2 ≤ p < B` with `m ∣ p + δ`,
-for `-1 ≤ δ ≤ 1`, is at most twice the `B`-th harmonic number. -/
+/-- The sum of $`m / p` over a finite subset of $`2 \le p < B` with $`m \mid p + \delta`,
+for $`-1 \le \delta \le 1`, is at most twice the {lean}`B`-th harmonic number. -/
 theorem sum_natCast_div_le_two_mul_harmonic_of_dvd_add {S : Finset ℕ} {m B : ℕ} {δ : ℤ}
     (hδ : δ ∈ Set.Icc (-1) 1) (hS : ∀ p ∈ S, 2 ≤ p ∧ p < B ∧ (m : ℤ) ∣ (p : ℤ) + δ) :
     ∑ p ∈ S, (m : ℝ) / p ≤ 2 * (harmonic B : ℝ) := by
@@ -69,9 +71,10 @@ theorem sum_natCast_div_le_two_mul_harmonic_of_dvd_add {S : Finset ℕ} {m B : �
     rw [← div_eq_mul_inv, div_le_div_iff₀ hp' hc']
     exact_mod_cast h
 
-/-- Each block indexed by `(p + 1) / q` contains at most two integers in the sign classes
-modulo `q`. For `p ≥ 2` the block index is positive, so a nonnegative block weight `g`
-majorizing the individual weights `f` bounds their sum by twice the sum of the block weights. -/
+/-- Each block indexed by $`(p + 1) / q` contains at most two integers in the sign classes modulo
+{lean}`q`. For $`p \ge 2` the block index is positive, so a nonnegative block weight {lean}`g`
+majorizing the individual weights {lean}`f` bounds their sum by twice the sum of the block weights.
+-/
 theorem sum_le_two_nsmul_sum_Ioc_of_natCast_eq_one_or_neg_one
     {α : Type*} [AddCommMonoid α] [Preorder α] [AddLeftMono α]
     {s : Finset ℕ} {q X : ℕ} {f g : ℕ → α}
@@ -113,7 +116,7 @@ theorem sum_le_two_nsmul_sum_Ioc_of_natCast_eq_one_or_neg_one
       simp only [sum_product, sum_const, card_insert_of_notMem (by decide : 0 ∉ {2}),
         card_singleton, Nat.reduceAdd, ← smul_sum]
 
-/-- A harmonic subsum above `1` in the two sign classes modulo `q` gains a factor `4/q`
+/-- A harmonic subsum above $`1` in the two sign classes modulo {lean}`q` gains a factor $`4/q`
 compared to the full harmonic sum up to the cutoff. -/
 theorem sum_inv_natCast_le_div_mul_harmonic_of_natCast_eq_one_or_neg_one {s : Finset ℕ} {q X : ℕ}
     (hs : ∀ p ∈ s, 2 ≤ p ∧ p ≤ X ∧ ((p : ZMod q) = 1 ∨ (p : ZMod q) = -1)) :
@@ -149,9 +152,9 @@ theorem sum_inv_natCast_le_div_mul_harmonic_of_natCast_eq_one_or_neg_one {s : Fi
         simpa [mul_comm] using hmul'
     _ = _ := by rw [← mul_sum, nsmul_eq_mul, ← mul_assoc]; ring
 
-/-- The sum of `log p / p` over a finite set whose elements `p ≥ 2` are at most `X` and in the
-sign classes modulo `q` is at most `4 / q` times `log X` times the harmonic number of `⌊X⌋₊`,
-without any primality assumption. -/
+/-- The sum of $`\log p / p` over a finite set whose elements $`p \ge 2` are at most {lean}`X` and
+in the sign classes modulo {lean}`q` is at most $`4 / q` times $`\log X` times the harmonic number
+of $`\lfloor X\rfloor_+`, without any primality assumption. -/
 theorem sum_log_div_le_mul_harmonic_of_natCast_eq_one_or_neg_one {s : Finset ℕ} {q : ℕ} {X : ℝ}
     (hs : ∀ p ∈ s, 2 ≤ p → (p : ℝ) ≤ X ∧ ((p : ZMod q) = 1 ∨ (p : ZMod q) = -1)) :
     ∑ p ∈ s, Real.log p / (p : ℝ) ≤ Real.log X * ((4 / q) * (harmonic ⌊X⌋₊ : ℝ)) := by
@@ -181,8 +184,8 @@ theorem sum_log_div_le_mul_harmonic_of_natCast_eq_one_or_neg_one {s : Finset ℕ
       obtain ⟨hp, hp₂⟩ := mem_filter.mp hp
       exact ⟨hp₂, Nat.le_floor (hs p hp hp₂).1, (hs p hp hp₂).2⟩
 
-/-- The `log p / p` sum over a finite set whose elements `p ≥ 2` are at most `X` and congruent to
-`±1` modulo `2 ^ (n + 2)` is at most `log X * (1 + log X) / 2 ^ n`. -/
+/-- The $`\log p / p` sum over a finite set whose elements $`p \ge 2` are at most {lean}`X` and
+congruent to $`\pm1` modulo $`2^{n + 2}` is at most $`\log X \cdot (1 + \log X) / 2^n`. -/
 theorem sum_log_div_le_of_natCast_eq_one_or_neg_one_two_pow {n : ℕ} {s : Finset ℕ} {X : ℝ}
     (hX : 1 ≤ X) (hs : ∀ p ∈ s, 2 ≤ p → (p : ℝ) ≤ X ∧
       ((p : ZMod (2 ^ (n + 2))) = 1 ∨ (p : ZMod (2 ^ (n + 2))) = -1)) :

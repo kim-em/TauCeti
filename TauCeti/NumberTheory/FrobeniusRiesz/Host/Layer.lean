@@ -11,6 +11,8 @@ import TauCeti.Algebra.GroupWithZero.Divisibility
 import TauCeti.NumberTheory.NumberField.Cyclotomic.DyadicCompositum
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Choosing the dyadic layer of a cyclic host
 
@@ -20,9 +22,9 @@ independently of the primes. Thus a single layer puts the real degrees of all
 these hosts in the same factor-two window. The lower bound on the layer degree and upper
 bound on its level are used for Frobenius estimates and conductor bounds, respectively.
 
-The host and the choice of its layer are those of Levent Alpöge's `UpperTheory.Top.IsChiField`
-in `Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean` and
-`UpperTheory.Top.GChi` in `Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`
+The host and the choice of its layer are those of Levent Alpöge's UpperTheory.Top.IsChiField
+in the file Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean and
+UpperTheory.Top.GChi in the file Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean
 of his [published formalization](https://github.com/leanprover-community/riemann-hypothesis).
 -/
 
@@ -33,10 +35,10 @@ open TauCeti.Cyclotomic
 
 namespace TauCeti.FrobeniusRiesz
 
-/-- For every sufficiently large target `X`, there is a dyadic layer `n` above the prescribed
-cutoff with `2^n ≤ 2X` and host real degree in `[2X, 4X]`. The layer depends on the base field
+/-- For every sufficiently large target $`X`, there is a dyadic layer $`n` above the prescribed
+cutoff with $`2^n \le 2X` and host real degree in $`[2X, 4X]`. The layer depends on the base field
 but not on its cyclotomic presentation. The window holds for all pairs of distinct primes
-`q, d ≡ 3 mod 4` not dividing the chosen base level and for every common ambient level. -/
+$`q, d \equiv 3 \pmod 4` not dividing the chosen base level and for every common ambient level. -/
 theorem exists_finrank_maximalRealSubfield_dyadicHost_mem_Icc (M : IntermediateField ℚ ℂ)
     (nmin : ℕ) :
     ∃ X₀ : ℝ, ∀ X ≥ X₀, ∃ n ≥ nmin, (2 : ℝ) ^ n ≤ 2 * X ∧
@@ -64,10 +66,11 @@ theorem exists_finrank_maximalRealSubfield_dyadicHost_mem_Icc (M : IntermediateF
       exact (hfin (FiniteDimensional.of_injective (inclusion hM).toLinearMap
         (inclusion hM).injective)).elim
 
-/-- Fix a cyclotomic base subfield `M ⊆ ℚ(ζ_f)` and exponents `A > 0`, `B < A`. For every
-sufficiently large `x`, one can select a layer `n` above any prescribed cutoff with `x^B ≤ 2^n`
-and `2^(n+2) ≤ x^(A+1)`. For every pair of distinct primes `q,d ≡ 3 mod 4` not dividing `f`, the
-dyadic host has real degree in `[2x^A, 4x^A]`, in any common ambient cyclotomic field. -/
+/-- Fix a cyclotomic base subfield $`M \subseteq \mathbb{Q}(\zeta_f)` and exponents $`A > 0`,
+$`B < A`. For every sufficiently large $`x`, one can select a layer $`n` above any prescribed cutoff
+with $`x^B \le 2^n` and $`2^{n+2} \le x^{A+1}`. For every pair of distinct primes
+$`q,d \equiv 3 \pmod 4` not dividing {lean}`f`, the dyadic host has real degree in $`[2x^A, 4x^A]`,
+in any common ambient cyclotomic field. -/
 theorem eventually_exists_dyadicHost_layer_at_scale {f : ℕ} {M : IntermediateField ℚ ℂ}
     [NeZero f] (hM : M ≤ complexField f) (nmin : ℕ) {A B : ℝ} (hA : 0 < A) (hBA : B < A) :
     ∀ᶠ x : ℝ in atTop, ∃ n ≥ nmin, x ^ B ≤ (2 : ℝ) ^ n ∧

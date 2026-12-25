@@ -16,6 +16,9 @@ import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 import TauCeti.NumberTheory.NumberField.ResidueDegree
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly generic primes of residue degree one
@@ -48,13 +51,12 @@ namespace MonoidHom
 variable {F L k n : Type*} [Field F] [NumberField F] [Field L] [Algebra F L]
   [Field k] [Fintype n] [DecidableEq n]
 
-/-- At a prime `v` away from the coefficient characteristic, a finite Galois representation is
-strongly generic if every inertia group above `v` acts trivially and the chosen arithmetic
-Frobenius at each prime above `v` satisfies the strong eigenvalue condition at the residue
-cardinality of `v`. By `isStronglyGenericPrime_iff`, the condition holds for every choice of
-lift.
-The predicate forces positive coefficient characteristic (see
-`IsStronglyGenericPrime.ringChar_ne_zero`). -/
+/-- At a prime {lean}`v` away from the coefficient characteristic, a finite Galois representation is
+strongly generic if every inertia group above {lean}`v` acts trivially and the chosen arithmetic
+Frobenius at each prime above {lean}`v` satisfies the strong eigenvalue condition at the residue
+cardinality of {lean}`v`. By {forward}`isStronglyGenericPrime_iff`, the condition holds for every
+choice of lift. The predicate forces positive coefficient characteristic (see
+{forward}`IsStronglyGenericPrime.ringChar_ne_zero`). -/
 def IsStronglyGenericPrime [NumberField L] [IsGalois F L]
     (r : Gal(L/F) →* GL n k) (v : HeightOneSpectrum (𝓞 F)) : Prop :=
   (ringChar k : 𝓞 F) ∉ v.asIdeal ∧

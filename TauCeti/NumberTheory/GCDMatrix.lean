@@ -8,26 +8,29 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Data.Nat.Totient
 import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive definiteness of gcd matrices
 
-The matrix indexed by the positive divisors of `N`, with entry `gcd(i,j)`, is positive
-definite (`Matrix.posDef_gcd_divisors`). Euler's identity `∑ d ∣ n, φ(d) = n` factors it as
-`Bᴴ diag(φ) B`, where `B i j = 1` when `i ∣ j` and zero otherwise. The divisibility matrix is
-triangular with diagonal entries one.
+The matrix indexed by the positive divisors of $`N`, with entry $`\gcd(i,j)`, is positive definite
+({forward}`Matrix.posDef_gcd_divisors`). Euler's identity $`\sum_{d \mid n} \varphi(d) = n` factors
+it as $`B^H \operatorname{diag}(\varphi) B`, where $`B_{ij} = 1` when $`i \mid j` and zero
+otherwise. The divisibility matrix is triangular with diagonal entries one.
 
-The gcd matrix of any finite family of distinct positive integers is a principal submatrix of
-such a divisor matrix, hence positive definite as well (`Matrix.posDef_gcd`). The Schur product
+The gcd matrix of any finite family of distinct positive integers is a principal submatrix of such a
+divisor matrix, hence positive definite as well ({forward}`Matrix.posDef_gcd`). The Schur product
 theorem then gives positive definiteness of every positive integral entrywise power
-(`Matrix.posDef_gcd_pow`), including the squared-gcd matrix used to distinguish cusp constant
-terms of corrected weight-two Eisenstein series.
+({forward}`Matrix.posDef_gcd_pow`), including the squared-gcd matrix used to distinguish cusp
+constant terms of corrected weight-two Eisenstein series.
 
 ## References
 
-* H. J. S. Smith, *On the value of a certain arithmetical determinant*, Proceedings of the
+* H. J. S. Smith, _On the value of a certain arithmetical determinant_, Proceedings of the
   London Mathematical Society, s1-7 (1875), 208–213.
-* S. Beslin and S. Ligh, *Greatest common divisor matrices*, Linear Algebra and its
+* S. Beslin and S. Ligh, _Greatest common divisor matrices_, Linear Algebra and its
   Applications 118 (1989), 69–76.
 -/
 
@@ -42,8 +45,8 @@ section StarOrderedRing
 
 variable {R : Type*} [CommRing R] [IsDomain R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
 
-/-- The gcd matrix on the positive divisors of `N` is positive definite, over the real or
-complex numbers and more generally over any star-ordered commutative domain. For `N = 0` the
+/-- The gcd matrix on the positive divisors of {lean}`N` is positive definite, over the real or
+complex numbers and more generally over any star-ordered commutative domain. For $`N = 0` the
 indexing finset is empty. -/
 theorem posDef_gcd_divisors (N : ℕ) :
     PosDef (of fun i j : N.divisors ↦ (Nat.gcd i.val j.val : R)) := by
@@ -72,7 +75,7 @@ theorem posDef_gcd_divisors (N : ℕ) :
   exact hdiag.conjTranspose_mul_mul_same
     (mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det B).mpr (hdet ▸ isUnit_one)))
 
-/-- The gcd matrix of finitely many distinct positive integers `f i` is positive definite, over
+/-- The gcd matrix of finitely many distinct positive integers $`f(i)` is positive definite, over
 the real or complex numbers and more generally over any star-ordered commutative domain. -/
 theorem posDef_gcd {ι : Type*} [Finite ι] {f : ι → ℕ} (hf : Function.Injective f)
     (hf₀ : ∀ i, f i ≠ 0) : PosDef (of fun i j ↦ (Nat.gcd (f i) (f j) : R)) := by

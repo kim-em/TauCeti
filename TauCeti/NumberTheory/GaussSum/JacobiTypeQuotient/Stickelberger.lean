@@ -14,46 +14,65 @@ import TauCeti.NumberTheory.GaussSum.Basic
 import TauCeti.NumberTheory.GaussSum.Stickelberger
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The valuation of Jacobi-type quotients above `p`
+# The valuation of Jacobi-type quotients above $`p`
 
-Let `p` be a prime and `ψ(x) = ζ ^ x` an additive character of `𝔽_p`. For a prime `P` above `p`
-such that `ζ - 1` is a uniformizer at `P`, that is `ord_P(ζ - 1) = 1`, let `ω` be the Teichmüller
-character of `𝔽_p` for `P`, so that `ω(x)` reduces to `x` modulo `P`. Write `⟨x⟩ = x - ⌊x⌋` for the
-fractional part and `m_c(x) = ⌊c ⟨x⟩⌋ - ⌊c ⟨-x⟩⌋` (`TauCeti.jacobiTypeQuotientOrder`, in
-`TauCeti.NumberTheory.GaussSum.JacobiTypeQuotient.Order`), a function of `x` modulo `ℤ`.
-Write `ord_P` for the integer-valued discrete order at `P`, so that `ord_P(ζ - 1) = 1` and
-`ord_P(p) = p - 1`; Lean's valuation at `P` takes values in `ℤᵐ⁰` and is `v x = exp (-ord_P(x))`.
-The order normalised by `p` is `ord_P(x) / ord_P(p)`. Stickelberger's theorem gives the order of
-the Jacobi-type quotient `J_c(ω⁻ᵃ, ψ)` of `TauCeti.NumberTheory.GaussSum.JacobiTypeQuotient.Basic`
-at `P`: with `x = a / (p - 1)`, `ord_P(J_c(ω⁻ᵃ, ψ)) = (p - 1) · m_c(x)`, so its order normalised by
-`p` is `m_c(x)`. In Lean's multiplicative notation the second statement reads
-`v (J_c(ω⁻ᵃ, ψ)) = v (p) ^ m_c(x)`, and it holds as well at every place `w` lying over `P` of a
-Dedekind domain containing the values, where `ord_w(J_c(ω⁻ᵃ, ψ)) / ord_w(p)` is again `m_c(x)`.
-The formula depends on `P` through `ω`: at another prime `P'` above `p`, with `ζ - 1` a
-uniformizer at `P'`, it holds for the Teichmüller character of `P'`, and it transports from there
-to the places lying over `P'`.
+Let $`p` be a prime and $`\psi(x) = \zeta^x` an additive character of $`\mathbb{F}_p`. For a prime
+$`P` above $`p` such that $`\zeta - 1` is a uniformizer at $`P`, that is
+$`\operatorname{ord}_P(\zeta - 1) = 1`, let $`\omega` be the Teichmüller character of
+$`\mathbb{F}_p` for $`P`, so that $`\omega(x)` reduces to $`x` modulo $`P`. Write
+$`\langle x\rangle = x - \lfloor x\rfloor` for the fractional part and
+$`m_c(x) = \lfloor c \langle x\rangle\rfloor - \lfloor c \langle-x\rangle\rfloor`
+({name}`TauCeti.jacobiTypeQuotientOrder`, in
+{module}`TauCeti.NumberTheory.GaussSum.JacobiTypeQuotient.Order`), a function of $`x` modulo
+$`\mathbb{Z}`. Write $`\operatorname{ord}_P` for the integer-valued discrete order at $`P`, so that
+$`\operatorname{ord}_P(\zeta - 1) = 1` and $`\operatorname{ord}_P(p) = p - 1`; Lean's valuation at
+$`P` takes values in $`\mathbb{Z}^{m0}` and is $`v x = \exp (-\operatorname{ord}_P(x))`. The order
+normalised by $`p` is $`\operatorname{ord}_P(x) / \operatorname{ord}_P(p)`. Stickelberger's theorem
+gives the order of the Jacobi-type quotient $`J_c(\omega^{-a}, \psi)` of
+{module}`TauCeti.NumberTheory.GaussSum.JacobiTypeQuotient.Basic` at $`P`: with $`x = a / (p - 1)`,
+$`\operatorname{ord}_P(J_c(\omega^{-a}, \psi)) = (p - 1) \cdot m_c(x)`, so its order normalised by
+$`p` is $`m_c(x)`. In Lean's multiplicative notation the second statement reads
+$`v (J_c(\omega^{-a}, \psi)) = v (p)^m_c(x)`, and it holds as well at every place $`w` lying over
+$`P` of a Dedekind domain containing the values, where
+$`\operatorname{ord}_w(J_c(\omega^{-a}, \psi)) / \operatorname{ord}_w(p)` is again $`m_c(x)`. The
+formula depends on $`P` through $`\omega`: at another prime $`P'` above $`p`, with $`\zeta - 1` a
+uniformizer at $`P'`, it holds for the Teichmüller character of $`P'`, and it transports from there
+to the places lying over $`P'`.
 
 ## Main results
 
-* `TauCeti.valuation_gaussSumPowDiv_inv_pow`: Stickelberger's valuation of `j_c(ω⁻ᵃ, ψ)` above
-  `p`, over any finite field of characteristic `p`, through base-`p` digit sums.
-* `TauCeti.valuation_jacobiTypeQuotient_inv_pow`: over `𝔽_p`, the order of `J_c(ω⁻ᵃ, ψ)` at `P`
-  is `(p - 1) · m_c(a / (p - 1))` in the normalisation `ord_P(ζ - 1) = 1`.
-* `TauCeti.valuation_jacobiTypeQuotient_inv_pow_eq_zpow`,
-  `TauCeti.valuation_jacobiTypeQuotient_inv_pow_eq_zpow_of_liesOver`: the order of `J_c(ω⁻ᵃ, ψ)`
-  is `m_c(a / (p - 1))` in the normalisation `ord_P(p) = 1`, at `P` and at every place lying over
-  `P` of a Dedekind extension of the coefficients, ramified or not.
+* {forward}`TauCeti.valuation_gaussSumPowDiv_inv_pow`: Stickelberger's valuation of
+  $`j_c(\omega^{-a}, \psi)` above $`p`, over any finite field of characteristic $`p`, through
+  base-$`p` digit sums.
+* {forward}`TauCeti.valuation_jacobiTypeQuotient_inv_pow`: over $`\mathbb{F}_p`, the order of
+  $`J_c(\omega^{-a}, \psi)` at $`P` is $`(p - 1) \cdot m_c(a / (p - 1))` in the normalisation
+  $`\operatorname{ord}_P(\zeta - 1) = 1`.
+* {forward}`TauCeti.valuation_jacobiTypeQuotient_inv_pow_eq_zpow`,
+  {forward}`TauCeti.valuation_jacobiTypeQuotient_inv_pow_eq_zpow_of_liesOver`: the order of
+  $`J_c(\omega^{-a}, \psi)` is $`m_c(a / (p - 1))` in the normalisation
+  $`\operatorname{ord}_P(p) = 1`, at $`P` and at every place lying over $`P` of a Dedekind extension
+  of the coefficients, ramified or not.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., §6.2 (Stickelberger's theorem)
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., §6.2 (Stickelberger's theorem)
   and Chapter 15 (the Euler system of Gauss sums).
-* K. Rubin, *The main conjecture*, appendix to S. Lang, *Cyclotomic Fields I and II* (1990).
-* The order of `J_c` corresponds to part of `New.OddPart.exists_isJacobiFamily` in
-  `src/Lib/Cyclotomic/Stickelberger.lean` of grh-lean (https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* K. Rubin, _The main conjecture_, appendix to S. Lang, _Cyclotomic Fields I and II_ (1990).
+* The order of $`J_c` corresponds to part of the source's lemma
+  [`New.OddPart.exists_isJacobiFamily`][Stickelberger-336] in
+  [src/Lib/Cyclotomic/Stickelberger.lean][Stickelberger] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[Stickelberger]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Stickelberger.lean
+[Stickelberger-336]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Stickelberger.lean#L336
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -68,7 +87,8 @@ variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] [IsDedekindDomain R] 
   [Field K] [Algebra R K] [IsFractionRing R K] {v : HeightOneSpectrum R}
 
 omit [IsDedekindDomain R] [IsFractionRing R K] in
-/-- Reading `j_c(χ, ψ)` for characters with values in `R` through the fraction field. -/
+/-- Reading $`j_c(\chi, \psi)` for characters with values in {lean}`R` through the fraction field.
+-/
 private theorem gaussSumPowDiv_ringHomComp {F : Type*} [Field F] [Fintype F] (c : ℕ)
     (χ : MulChar F R) (ψ : AddChar F R) :
     gaussSumPowDiv c (χ.ringHomComp (algebraMap R K))
@@ -77,11 +97,14 @@ private theorem gaussSumPowDiv_ringHomComp {F : Type*} [Field F] [Fintype F] (c 
   rw [gaussSumPowDiv_def, MulChar.ringHomComp_pow, MulChar.gaussSum_ringHomComp,
     MulChar.gaussSum_ringHomComp]
 
-/-- **Stickelberger's valuation of `j_c`.** Let `F` be a finite field with `q` elements and
-characteristic `p`, `ω` a Teichmüller character with values in a Dedekind domain `R`, reducing to
-`f` modulo the prime `v`, and `ψ(x) = ζ ^ Tr(x)` with `ord_v(ζ - 1) = 1`. For `0 ≤ a < q - 1`, the
-quotient `j_c(ω⁻ᵃ, ψ) = g(ω⁻ᵃ, ψ) ^ c / g(ω⁻ᶜᵃ, ψ)`, read in the fraction field, has order
-`c s(a) - s(c a mod (q - 1))` at `v`, where `s` is the base-`p` digit sum. -/
+/-- *Stickelberger's valuation of $`j_c`.* Let {lean}`F` be a finite field with $`q` elements and
+characteristic {lean}`p`, {lean}`ω` a Teichmüller character with values in a Dedekind domain
+{lean}`R`, reducing to {lean}`f` modulo the prime {lean}`v`, and
+$`\psi(x) = \zeta^{\operatorname{Tr}(x)}` with $`\operatorname{ord}_v(\zeta - 1) = 1`. For
+$`0 \le a < q - 1`, the quotient
+$`j_c(\omega^{-a}, \psi) = g(\omega^{-a}, \psi)^c / g(\omega^{-ca}, \psi)`, read in the fraction
+field, has order $`c\, s(a) - s(c a \bmod (q - 1))` at {lean}`v`, where $`s` is the base-{lean}`p`
+digit sum. -/
 theorem valuation_gaussSumPowDiv_inv_pow {F : Type*} [Field F] [Fintype F] [Algebra (ZMod p) F]
     {f : F →+* R ⧸ v.asIdeal} {ω : MulChar F R} {ζ : R} {ψ : AddChar F R}
     (hω : ∀ x, Ideal.Quotient.mk v.asIdeal (ω x) = f x)
@@ -106,9 +129,9 @@ theorem valuation_gaussSumPowDiv_inv_pow {F : Type*} [Field F] [Fintype F] [Alge
   push_cast
   ring
 
-/-- Over `𝔽_p`, the exponents below `p - 1` are their own digit sums, so for `a < p - 1` the order
-of `j_c(ω⁻ᵃ, ψ)` at `v` in `valuation_gaussSumPowDiv_inv_pow` is
-`c a - (c a mod (p - 1)) = (p - 1) ⌊c a / (p - 1)⌋`. -/
+/-- Over $`\mathbb{F}_p`, the exponents below $`p - 1` are their own digit sums, so for $`a < p - 1`
+the order of $`j_c(\omega^{-a}, \psi)` at {lean}`v` in {name}`valuation_gaussSumPowDiv_inv_pow` is
+$`c a - (c a \bmod (p - 1)) = (p - 1) \lfloor c a / (p - 1) \rfloor`. -/
 private theorem valuation_gaussSumPowDiv_inv_pow_of_lt {f : ZMod p →+* R ⧸ v.asIdeal}
     {ω : MulChar (ZMod p) R} {ζ : R} {ψ : AddChar (ZMod p) R}
     (hω : ∀ x, Ideal.Quotient.mk v.asIdeal (ω x) = f x)
@@ -130,7 +153,7 @@ private theorem valuation_gaussSumPowDiv_inv_pow_of_lt {f : ZMod p →+* R ⧸ v
   congr 1
   linear_combination h
 
-/-- The order of `J_c(ω⁻ᵃ, ψ)` at `v` over `𝔽_p`, for `a < p - 1`. -/
+/-- The order of $`J_c(\omega^{-a}, \psi)` at {lean}`v` over $`\mathbb{F}_p`, for $`a < p - 1`. -/
 private theorem valuation_jacobiTypeQuotient_inv_pow_of_lt {f : ZMod p →+* R ⧸ v.asIdeal}
     {ω : MulChar (ZMod p) R} {ζ : R} {ψ : AddChar (ZMod p) R}
     (hω : ∀ x, Ideal.Quotient.mk v.asIdeal (ω x) = f x)
@@ -159,10 +182,12 @@ private theorem valuation_jacobiTypeQuotient_inv_pow_of_lt {f : ZMod p →+* R �
   congr 1
   ring
 
-/-- **The order of `J_c` above `p`, normalised by `ord_v(ζ - 1) = 1`.** Let `ω` be a Teichmüller
-character of `𝔽_p` with values in a Dedekind domain `R`, reducing to `f` modulo the prime `v`, and
-`ψ(x) = ζ ^ x` with `ord_v(ζ - 1) = 1`. For every natural number `a`, the quotient
-`J_c(ω⁻ᵃ, ψ)`, read in the fraction field, has order `(p - 1) · m_c(a / (p - 1))` at `v`. -/
+/-- *The order of $`J_c` above {lean}`p`, normalised by $`\operatorname{ord}_v(\zeta - 1) = 1`.* Let
+{lean}`ω` be a Teichmüller character of $`\mathbb{F}_p` with values in a Dedekind domain {lean}`R`,
+reducing to {lean}`f` modulo the prime {lean}`v`, and $`\psi(x) = \zeta^x` with
+$`\operatorname{ord}_v(\zeta - 1) = 1`. For every natural number {lean}`a`, the quotient
+$`J_c(\omega^{-a}, \psi)`, read in the fraction field, has order $`(p - 1) \cdot m_c(a / (p - 1))`
+at {lean}`v`. -/
 theorem valuation_jacobiTypeQuotient_inv_pow {f : ZMod p →+* R ⧸ v.asIdeal}
     {ω : MulChar (ZMod p) R} {ζ : R} {ψ : AddChar (ZMod p) R}
     (hω : ∀ x, Ideal.Quotient.mk v.asIdeal (ω x) = f x)
@@ -182,9 +207,10 @@ theorem valuation_jacobiTypeQuotient_inv_pow {f : ZMod p →+* R ⧸ v.asIdeal}
   rw [pow_eq_pow_mod a hord, hm]
   exact valuation_jacobiTypeQuotient_inv_pow_of_lt hω hψ hζ c (Nat.mod_lt _ hn0)
 
-/-- **The order of `J_c` above `p`, normalised by `ord_v(p) = 1`.** Under the hypotheses of
-`valuation_jacobiTypeQuotient_inv_pow`, `v(J_c(ω⁻ᵃ, ψ)) = v(p) ^ m_c(a / (p - 1))`: the quotient
-`J_c(ω⁻ᵃ, ψ)` has order `m_c(a / (p - 1))` at `v` in the normalisation `ord_v(p) = 1`. -/
+/-- *The order of $`J_c` above {lean}`p`, normalised by $`\operatorname{ord}_v(p) = 1`.* Under the
+hypotheses of {name}`valuation_jacobiTypeQuotient_inv_pow`,
+$`v(J_c(\omega^{-a}, \psi)) = v(p)^m_c(a / (p - 1))`: the quotient $`J_c(\omega^{-a}, \psi)` has
+order $`m_c(a / (p - 1))` at {lean}`v` in the normalisation $`\operatorname{ord}_v(p) = 1`. -/
 theorem valuation_jacobiTypeQuotient_inv_pow_eq_zpow {f : ZMod p →+* R ⧸ v.asIdeal}
     {ω : MulChar (ZMod p) R} {ζ : R} {ψ : AddChar (ZMod p) R}
     (hω : ∀ x, Ideal.Quotient.mk v.asIdeal (ω x) = f x)
@@ -203,14 +229,16 @@ theorem valuation_jacobiTypeQuotient_inv_pow_eq_zpow {f : ZMod p →+* R ⧸ v.a
   congr 1
   ring
 
-/-- **The order of `J_c` above `p` after an extension of the coefficients.** Let `B` be a
-Dedekind domain over `R`, with fraction field `L`, and `w` a prime of `B` lying over `v`. Under
-the hypotheses of `valuation_jacobiTypeQuotient_inv_pow` at `v`, which ask that `ω` reduce to
-`f` modulo `v` and that `ζ - 1` be a uniformizer at `v`, the quotient `J_c(ω⁻ᵃ, ψ)`, read in `L`,
-satisfies `w(J_c(ω⁻ᵃ, ψ)) = w(p) ^ m_c(a / (p - 1))`, however `w` ramifies over `v`: it has order
-`m_c(a / (p - 1))` at `w` in the normalisation `ord_w(p) = 1`. A place of `L` over another prime
-`v'` of `R` above `p` is covered by applying this to `v'`, with the Teichmüller character of `v'`
-in place of `ω`, provided `ζ - 1` is also a uniformizer at `v'`. -/
+/-- *The order of $`J_c` above {lean}`p` after an extension of the coefficients.* Let {lean}`B` be a
+Dedekind domain over {lean}`R`, with fraction field {lean}`L`, and {lean}`w` a prime of {lean}`B`
+lying over {lean}`v`. Under the hypotheses of {name}`valuation_jacobiTypeQuotient_inv_pow` at
+{lean}`v`, which ask that {lean}`ω` reduce to {lean}`f` modulo {lean}`v` and that $`\zeta - 1` be a
+uniformizer at {lean}`v`, the quotient $`J_c(\omega^{-a}, \psi)`, read in {lean}`L`, satisfies
+$`w(J_c(\omega^{-a}, \psi)) = w(p)^m_c(a / (p - 1))`, however {lean}`w` ramifies over {lean}`v`: it
+has order $`m_c(a / (p - 1))` at {lean}`w` in the normalisation $`\operatorname{ord}_w(p) = 1`. A
+place of {lean}`L` over another prime $`v'` of {lean}`R` above {lean}`p` is covered by applying this
+to $`v'`, with the Teichmüller character of $`v'` in place of {lean}`ω`, provided $`\zeta - 1` is
+also a uniformizer at $`v'`. -/
 theorem valuation_jacobiTypeQuotient_inv_pow_eq_zpow_of_liesOver {B L : Type*} [CommRing B]
     [IsDedekindDomain B] [Algebra R B] [Module.IsTorsionFree R B] [Field L] [Algebra R L]
     [Algebra B L] [IsFractionRing B L] [IsScalarTower R B L] (w : HeightOneSpectrum B)

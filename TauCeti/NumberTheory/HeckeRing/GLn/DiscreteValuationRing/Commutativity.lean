@@ -12,35 +12,43 @@ public import TauCeti.RingTheory.DiscreteValuationRing.Basic
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationRing
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutativity of the local Hecke ring of `GL_n`
+# Commutativity of the local Hecke ring of $`\operatorname{GL}_n`
 
-Let `R` be a discrete valuation ring with fraction field `K` and finite residue field. The Hecke
-ring of `(GL_n(K), GL_n(R))` is commutative over every commutative coefficient semiring. This is
-Gelfand's argument, in the form of Shimura's Proposition 3.8: transposition `g ↦ gᵀ` is an
-anti-automorphism of `GL_n(K)` preserving `GL_n(R)`, so it induces an anti-involution of the Hecke
-datum. By the Cartan decomposition (`TauCeti.exists_monotone_mem_doubleCoset_diagGL_zpow`) every
-double coset has a diagonal representative `diag(π^{a₀}, …, π^{a_{n-1}})`, which transposition
-fixes, so the induced involution of `GL_n(R) \ GL_n(K) / GL_n(R)` is the identity.
+Let $`R` be a discrete valuation ring with fraction field $`K` and finite residue field. The Hecke
+ring of $`(\operatorname{GL}_n(K), \operatorname{GL}_n(R))` is commutative over every commutative
+coefficient semiring. This is Gelfand's argument, in the form of Shimura's Proposition 3.8:
+transposition $`g \mapsto g^T` is an anti-automorphism of $`\operatorname{GL}_n(K)` preserving
+$`\operatorname{GL}_n(R)`, so it induces an anti-involution of the Hecke datum. By the Cartan
+decomposition ({name}`TauCeti.exists_monotone_mem_doubleCoset_diagGL_zpow`) every double coset has a
+diagonal representative $`\operatorname{diag}(\pi^{a_0}, \ldots, \pi^{a_{n-1}})`, which
+transposition fixes, so the induced involution of
+$`\operatorname{GL}_n(R) \backslash \operatorname{GL}_n(K) / \operatorname{GL}_n(R)` is the
+identity.
 
 ## Main definitions
 
-* `HeckeRing.GLn.transposeAntiInvolutionIntegralGL R K n`: transposition as an anti-involution of
-  the Hecke datum `(GL_n(K), GL_n(R))`.
-* `HeckeRing.GLn.commSemiringIntegralGLHeckeRing`: the local Hecke ring as a commutative semiring.
+* {forward}`HeckeRing.GLn.transposeAntiInvolutionIntegralGL` applied to $`R`, $`K` and $`n`:
+  transposition as an anti-involution of the Hecke datum
+  $`(\operatorname{GL}_n(K), \operatorname{GL}_n(R))`.
+* {forward}`HeckeRing.GLn.commSemiringIntegralGLHeckeRing`: the local Hecke ring as a commutative
+  semiring.
 
 ## Main results
 
-* `HeckeRing.GLn.transposeAntiInvolutionIntegralGL_onHeckeCoset_eq_self`: transposition fixes
-  every double coset.
-* `HeckeRing.GLn.mul_comm_integralGLHeckeRing`: the local Hecke ring is commutative.
+* {forward}`HeckeRing.GLn.transposeAntiInvolutionIntegralGL_onHeckeCoset_eq_self`: transposition
+  fixes every double coset.
+* {forward}`HeckeRing.GLn.mul_comm_integralGLHeckeRing`: the local Hecke ring is commutative.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), Proposition 3.8.
-* I. G. Macdonald, *Spherical Functions on a Group of p-adic Type*, Ramanujan Institute (1971),
+* I. G. Macdonald, _Spherical Functions on a Group of p-adic Type_, Ramanujan Institute (1971),
   Chapter V, §1.
 -/
 
@@ -52,7 +60,8 @@ namespace HeckeRing.GLn
 
 variable (R K : Type*) [CommRing R] [Field K] [Algebra R K] (n : ℕ)
 
-/-- Transposition as an anti-involution of the Hecke datum `(GL_n(K), GL_n(R))`. -/
+/-- Transposition as an anti-involution of the Hecke datum
+$`(\operatorname{GL}_n(K), \operatorname{GL}_n(R))`. -/
 noncomputable def transposeAntiInvolutionIntegralGL :
     HeckeAntiInvolution (⊤ : Submonoid (GL (Fin n) K)) (integralGL R K (Fin n)) :=
   HeckeAntiInvolution.ofAmbient (GeneralLinearGroup.transposeMulEquiv (R := K) (Fin n)).toMonoidHom
@@ -69,9 +78,9 @@ theorem transposeAntiInvolutionIntegralGL_bar {x : GL (Fin n) K} (hx : x ∈ (�
 variable [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
   [IsFractionRing R K]
 
-/-- **Transposition fixes every double coset** of `GL_n(R)` in `GL_n(K)`: by the Cartan
-decomposition each double coset has a diagonal representative, and transposition fixes diagonal
-matrices. -/
+/-- *Transposition fixes every double coset* of $`\operatorname{GL}_n(R)` in
+$`\operatorname{GL}_n(K)`: by the Cartan decomposition each double coset has a diagonal
+representative, and transposition fixes diagonal matrices. -/
 theorem transposeAntiInvolutionIntegralGL_onHeckeCoset_eq_self
     (D : HeckeCoset (⊤ : Submonoid (GL (Fin n) K)) (integralGL R K (Fin n))
       (integralGL R K (Fin n))) :
@@ -92,14 +101,15 @@ theorem transposeAntiInvolutionIntegralGL_onHeckeCoset_eq_self
     exact (transposeAntiInvolutionIntegralGL_bar R K n _).trans
       (Units.ext (by simp [d, GeneralLinearGroup.coe_diagonal_apply]))
 
-/-- **The local Hecke ring of `GL_n` is commutative** over every commutative coefficient
-semiring. -/
+/-- *The local Hecke ring of $`\operatorname{GL}_n` is commutative* over every commutative
+coefficient semiring. -/
 theorem mul_comm_integralGLHeckeRing (S : Type*) [CommSemiring S]
     (f g : 𝕋 (⊤ : Submonoid (GL (Fin n) K)) (integralGL R K (Fin n)) S) : f * g = g * f :=
   mul_comm_of_antiInvolution S (transposeAntiInvolutionIntegralGL R K n)
     (transposeAntiInvolutionIntegralGL_onHeckeCoset_eq_self R K n) f g
 
-/-- The local Hecke ring of `GL_n` over a commutative semiring, as a commutative semiring. -/
+/-- The local Hecke ring of $`\operatorname{GL}_n` over a commutative semiring, as a commutative
+semiring. -/
 @[instance_reducible]
 noncomputable def commSemiringIntegralGLHeckeRing (S : Type*) [CommSemiring S] :
     CommSemiring (𝕋 (⊤ : Submonoid (GL (Fin n) K)) (integralGL R K (Fin n)) S) :=

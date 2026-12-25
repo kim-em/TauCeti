@@ -7,37 +7,43 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.LeftCosetModule.Action
 public import Mathlib.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: the degree homomorphism
 
-The degree of a double coset `HgH = ⊔ᵢ σᵢgH` is the number of left cosets in its
-decomposition, `deg(HgH) = [H : H ∩ gHg⁻¹]`. Extended linearly it gives the degree
-homomorphism `deg : 𝕋 Δ H R →+* R` of the Hecke ring (Proposition 3.3 of
-[Shimura][shimura1971]). Multiplicativity is proved through the module of left cosets:
-`deg f` is the coefficient sum of `f • [H]`, and the action satisfies the compatibility law
-`op (f * g) • m = op g • (op f • m)` — `mul_smul` of the opposite ring
+The degree of a double coset $`HgH = \bigsqcup_i \sigma_i g H` is the number of left cosets in its
+decomposition, $`\deg(HgH) = [H : H \cap gHg^{-1}]`. Extended linearly it gives the degree
+homomorphism $`\deg \colon \mathbb{T}(\Delta, H, R) \to_{+*} R` of the Hecke ring (Proposition 3.3
+of {cite "shimura1971"}[Shimura]). Multiplicativity is proved through the module of left cosets:
+$`\deg f` is the coefficient sum of $`f \cdot [H]`, and the action satisfies the compatibility law
+$`op (f \cdot g) \cdot m = op g \cdot (op f \cdot m)` — {name}`mul_smul` of the opposite ring
 (Proposition 3.4) — so the coefficient sum multiplies.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`HeckeRIngs/AbstractHeckeRing/Degree.lean` and the compatibility law of
-`HeckeRIngs/AbstractHeckeRing/Associativity.lean`,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>). The
-compatibility law is exposed through the `Module (𝕋 Δ H R)ᵐᵒᵖ` instance, rather than through
-AINTLIB's reversed scalar action.
+Ported from the AINTLIB LeanModularForms project
+([HeckeRIngs/AbstractHeckeRing/Degree.lean](https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms/HeckeRIngs/AbstractHeckeRing/Degree.lean)
+and the compatibility law of
+[HeckeRIngs/AbstractHeckeRing/Associativity.lean](https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms/HeckeRIngs/AbstractHeckeRing/Associativity.lean),
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`). The compatibility
+law is exposed through the $`\operatorname{Module}(\mathbb{T}(\Delta, H, R)^{\mathrm{op}})`
+instance, rather than through AINTLIB's reversed scalar action.
 
 ## Main definitions
 
-* `LeftCosetModule.deg`: the degree homomorphism `𝕋 Δ H R →+* R` over any semiring of
-  coefficients, built on Mathlib's
-  coefficient sum `Finsupp.degree` of the left-coset module.
+* {forward}`LeftCosetModule.deg`: the degree homomorphism
+  $`\mathbb{T}(\Delta, H, R) \to_{+*} R` over any semiring of coefficients, built on Mathlib's
+  coefficient sum {name}`Finsupp.degree` of the left-coset module.
 
 ## Main results
 
-* `LeftCosetModule.degree_single_smul_single`: the coefficient sum of a basis element acting
-  on a basis element is the degree of the double coset times the product of coefficients.
-* `LeftCosetModule.degree_smul`: acting by `t` multiplies the coefficient sum by `deg t`.
-* `LeftCosetModule.deg_single`, `RingHom` laws of `deg`: Proposition 3.3.
+* {forward}`LeftCosetModule.degree_single_smul_single`: the coefficient sum of a basis element
+  acting on a basis element is the degree of the double coset times the product of coefficients.
+* {forward}`LeftCosetModule.degree_smul`: acting by $`t` multiplies the coefficient sum by
+  $`\deg t`.
+* {forward}`LeftCosetModule.deg_single`, {name}`RingHom` laws of
+  {forward (full := LeftCosetModule.deg)}`deg`: Proposition 3.3.
 -/
 
 public section
@@ -60,7 +66,7 @@ variable [NonUnitalNonAssocSemiring R]
 
 /-- The coefficient sum of the action of a ring basis element on a module basis element:
 the degree of the double coset appears as the orbit size. Only the additive structure and
-the single product `b * a` are involved, so no unit or associativity is needed. -/
+the single product $`b \cdot a` are involved, so no unit or associativity is needed. -/
 -- not `@[simp]`: the left-hand side is itself reduced by `single_smul_single`, `map_sum`,
 -- `Finsupp.degree_single` and `Finset.sum_const`, so the env linter rejects it as a
 -- non-normal form
@@ -78,7 +84,7 @@ variable [Semiring R]
 
 /-- The coefficient sum is multiplicative against the action: the orbit-sum coefficient is
 independent of the acted-on coset, so the action factors through its value on the identity
-coset. Stated before `deg` exists; `degree_smul` is the public form. -/
+coset. Stated before {forward}`deg` exists; {forward}`degree_smul` is the public form. -/
 private lemma degree_smul_eq_degree_mul (t : 𝕋 Δ H R) (m : LeftCosetModule Δ H R) :
     Finsupp.degree (MulOpposite.op t • m) =
       Finsupp.degree m *
@@ -96,11 +102,11 @@ private lemma degree_smul_eq_degree_mul (t : 𝕋 Δ H R) (m : LeftCosetModule �
         one_mul, mul_smul_comm]
 
 variable (Δ H R) in
-/-- **The degree homomorphism** (Shimura, Proposition 3.3): the coefficient sum of the
-action on the identity coset, as a ring homomorphism `𝕋 Δ H R →+* R`. On a basis element
+/-- *The degree homomorphism* (Shimura, Proposition 3.3): the coefficient sum of the
+action on the identity coset, as a ring homomorphism {lean}`𝕋 Δ H R →+* R`. On a basis element
 it is the degree of the double coset — the number of left cosets in its decomposition —
-scaled by the coefficient; multiplicativity is the compatibility law `mul_smul` of the
-`Module (𝕋 Δ H R)ᵐᵒᵖ` instance. -/
+scaled by the coefficient; multiplicativity is the compatibility law {name}`mul_smul` of the
+{lean}`Module (𝕋 Δ H R)ᵐᵒᵖ` instance. -/
 noncomputable def deg : 𝕋 Δ H R →+* R where
   toFun t := Finsupp.degree (MulOpposite.op t •
     (Finsupp.single 1 1 : LeftCosetModule Δ H R))
@@ -113,14 +119,14 @@ noncomputable def deg : 𝕋 Δ H R →+* R where
     rw [MulOpposite.op_zero, zero_smul, map_zero]
   map_add' f g := by rw [MulOpposite.op_add, add_smul, map_add]
 
-/-- The defining equation of `deg`. -/
+/-- The defining equation of {name}`deg`. -/
 lemma deg_apply (t : 𝕋 Δ H R) :
     deg Δ H R t =
       Finsupp.degree (MulOpposite.op t •
         (Finsupp.single 1 1 : LeftCosetModule Δ H R)) := (rfl)
 
-/-- The coefficient sum is multiplicative against the action: acting by `t` multiplies the
-coefficient sum by `deg t`. -/
+/-- The coefficient sum is multiplicative against the action: acting by {lean}`t` multiplies the
+coefficient sum by $`\deg t`. -/
 lemma degree_smul (t : 𝕋 Δ H R) (m : LeftCosetModule Δ H R) :
     Finsupp.degree (MulOpposite.op t • m) = Finsupp.degree m * deg Δ H R t :=
   degree_smul_eq_degree_mul t m

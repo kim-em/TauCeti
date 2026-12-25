@@ -17,71 +17,84 @@ import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.Multiquadratic.Prime.Radicands
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `p`-adic embeddings of a number field pinned by Hensel data
+# $`p`-adic embeddings of a number field pinned by Hensel data
 
-Let `K` be a field over `ℚ` with a power basis `pb` whose generator `θ` is integral over `ℤ`, so
-that its minimal polynomial `f = minpoly ℤ θ` is a monic integer polynomial, and let `p` be prime.
-A ring homomorphism `σ : K →+* ℚ_[p]` is determined by the root `σ θ` of `f`. A *`p`-adic embedding
-datum* (`TauCeti.PadicEmbeddingDatum pb p`) records such a root exactly by an integer `a` passing
-the Hensel check
+Let $`K` be a field over $`\mathbb{Q}` with a power basis $`pb` whose generator $`\theta` is
+integral over $`\mathbb{Z}`, so that its minimal polynomial
+$`f = \operatorname{minpoly}(\mathbb{Z}, \theta)` is a monic integer polynomial, and let $`p` be
+prime. A ring homomorphism $`\sigma \colon K \to \mathbb{Q}_p` is determined by the root
+$`\sigma \theta` of $`f`. A *$`p`-adic embedding datum* ({forward}`TauCeti.PadicEmbeddingDatum` of
+$`pb` and $`p`) records such a root exactly by an integer $`a` passing the Hensel check
 
-`f′(a) ≠ 0` and (`f(a) = 0` or `2 · v_p(f′(a)) < v_p(f(a))`),
+$`f'(a) \ne 0` and ($`f(a) = 0` or $`2 \cdot v_p(f'(a)) < v_p(f(a))`),
 
-a finite test on two integers. Here `v_p` is Mathlib's `padicValInt`, whose value at `0` is `0`;
-an exact zero residual is handled by the explicit disjunction. The check says
-`‖f(a)‖ < ‖f′(a)‖²` in `ℤ_[p]`, so Hensel's lemma gives a unique root `z ∈ ℤ_[p]` of `f` with
-`‖z - a‖ < ‖f′(a)‖` (`TauCeti.PadicEmbeddingDatum.root`). The embedding `σ_a` of the datum is
-`PowerBasis.lift pb z`, the unique embedding with `σ_a θ = z`; it is also the only embedding
-sending `θ` into the open disc of radius `‖f′(a)‖` about `a`. Every embedding `K →+* ℚ_[p]` is
-pinned by a datum.
+a finite test on two integers. Here $`v_p` is Mathlib's {name}`padicValInt`, whose value at $`0` is
+$`0`; an exact zero residual is handled by the explicit disjunction. The check says
+$`\|f(a)\| < \|f'(a)\|^2` in $`\mathbb{Z}_p`, so Hensel's lemma gives a unique root
+$`z \in \mathbb{Z}_p` of $`f` with $`\|z - a\| < \|f'(a)\|`
+({forward}`TauCeti.PadicEmbeddingDatum.root`). The embedding $`\sigma_a` of the datum is
+{name}`PowerBasis.lift` applied to $`pb` and $`z`, the unique embedding with $`\sigma_a \theta = z`;
+it is also the only embedding sending $`\theta` into the open disc of radius $`\|f'(a)\|` about
+$`a`. Every embedding of $`K` into $`\mathbb{Q}_p` is pinned by a datum.
 
-The root is approximated by integers with certified precision: if an integer `b` lies in the
-Hensel disc and `f(b) = 0` or `N + v_p(f′(a)) ≤ v_p(f(b))`, then `‖z - b‖ ≤ p ^ (-N)`, and such a
-`b` exists for every `N`. For `α ∈ K` with power-basis coordinates `(a_0, …, a_{d-1})` and an
-integer `e` with `-e ≤ v_p(a_j)` for every nonzero `a_j`, the pair `(Σ_j a_j b^j, N - e)` is then a
-`TauCeti.PadicEnclosure` of `σ_a α`. Hence `σ_a α` has enclosures of every absolute precision whose
-centres are computed from the coordinates of `α` and one integer `b`.
+The root is approximated by integers with certified precision: if an integer $`b` lies in the Hensel
+disc and $`f(b) = 0` or $`N + v_p(f'(a)) \le v_p(f(b))`, then $`\|z - b\| \le p^{-N}`, and such a
+$`b` exists for every $`N`. For $`\alpha \in K` with power-basis coordinates
+$`(a_0, \ldots, a_{d-1})` and an integer $`e` with $`-e \le v_p(a_j)` for every nonzero $`a_j`, the
+pair $`(\Sigma_j a_j b^j, N - e)` is then a {name}`TauCeti.PadicEnclosure` of $`\sigma_a \alpha`.
+Hence $`\sigma_a \alpha` has enclosures of every absolute precision whose centres are computed from
+the coordinates of $`\alpha` and one integer $`b`.
 
 ## Main definitions
 
-* `TauCeti.PadicEmbeddingDatum pb p`: an integer `a` passing the Hensel check for the integral
-  minimal polynomial of `pb.gen`.
-* `TauCeti.PadicEmbeddingDatum.ofNormAevalLtSq`, `TauCeti.PadicEmbeddingDatum.ofDvd`: an integer
-  `a` with `‖f(a)‖ < ‖f′(a)‖²`, and a simple root of `f` modulo `p`, are data.
-* `TauCeti.PadicEmbeddingDatum.root`, `TauCeti.PadicEmbeddingDatum.embedding`: the Hensel root
-  `z ∈ ℤ_[p]` of a datum and the embedding `PowerBasis.lift pb z : K →+* ℚ_[p]`.
-* `TauCeti.PadicEmbeddingDatum.enclosure`: the enclosure `(Σ_j a_j b^j, N - e)` of `σ_a α`.
+* {forward}`TauCeti.PadicEmbeddingDatum` of $`pb` and $`p`: an integer $`a` passing the Hensel check
+  for the integral minimal polynomial of the generator {name}`PowerBasis.gen` of $`pb`.
+* {forward}`TauCeti.PadicEmbeddingDatum.ofNormAevalLtSq`,
+  {forward}`TauCeti.PadicEmbeddingDatum.ofDvd`: an integer $`a` with $`\|f(a)\| < \|f'(a)\|^2`, and
+  a simple root of $`f` modulo $`p`, are data.
+* {forward}`TauCeti.PadicEmbeddingDatum.root`, {forward}`TauCeti.PadicEmbeddingDatum.embedding`: the
+  Hensel root $`z \in \mathbb{Z}_p` of a datum and the embedding {name}`PowerBasis.lift` of $`pb`
+  and $`z`, a ring homomorphism $`K \to \mathbb{Q}_p`.
+* {forward}`TauCeti.PadicEmbeddingDatum.enclosure`: the enclosure $`(\Sigma_j a_j b^j, N - e)` of
+  $`\sigma_a \alpha`.
 
 ## Main results
 
-* `TauCeti.PadicEmbeddingDatum.norm_aeval_lt_sq`: the point of a datum satisfies
-  `‖f(a)‖ < ‖f′(a)‖²`, by `Polynomial.norm_aeval_intCast_lt_sq_iff`.
-* `TauCeti.PadicEmbeddingDatum.eq_embedding_iff`: an embedding `σ : K →+* ℚ_[p]` is `σ_a` exactly
-  when `‖σ θ - a‖ < ‖f′(a)‖`.
-* `TauCeti.PadicEmbeddingDatum.exists_embedding_eq`: every embedding `K →+* ℚ_[p]` is pinned by a
-  datum.
-* `TauCeti.PadicEmbeddingDatum.embedding_ne_embedding`: data `a`, `a'` with
-  `max (‖f′(a)‖, ‖f′(a')‖) ≤ ‖a - a'‖` pin different embeddings.
-* `TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le_iff`: an integer `b` in the Hensel disc
-  satisfies `‖z - b‖ ≤ p ^ (-N)` exactly when `f(b) = 0` or `N + v_p(f′(a)) ≤ v_p(f(b))`;
-  `TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le` is the converse direction.
-* `TauCeti.PadicEmbeddingDatum.exists_intCast_approx`: such an integer exists for every `N`.
-* `TauCeti.PadicEmbeddingDatum.norm_embedding_sub_sum_le`: the error bound
-  `‖σ_a α - Σ_j a_j b^j‖ ≤ p ^ (-(N - e))`.
-* `TauCeti.PadicEmbeddingDatum.exists_enclosure_prec_eq`: `σ_a α` has enclosures of every
-  absolute precision with centres `Σ_j a_j b^j` for integers `b`.
+* {forward}`TauCeti.PadicEmbeddingDatum.norm_aeval_lt_sq`: the point of a datum satisfies
+  $`\|f(a)\| < \|f'(a)\|^2`, by {name}`Polynomial.norm_aeval_intCast_lt_sq_iff`.
+* {forward}`TauCeti.PadicEmbeddingDatum.eq_embedding_iff`: an embedding
+  $`\sigma \colon K \to \mathbb{Q}_p` is $`\sigma_a` exactly when
+  $`\|\sigma \theta - a\| < \|f'(a)\|`.
+* {forward}`TauCeti.PadicEmbeddingDatum.exists_embedding_eq`: every embedding of $`K` into
+  $`\mathbb{Q}_p` is pinned by a datum.
+* {forward}`TauCeti.PadicEmbeddingDatum.embedding_ne_embedding`: data $`a`, $`a'` with
+  $`\max (\|f'(a)\|, \|f'(a')\|) \le \|a - a'\|` pin different embeddings.
+* {forward}`TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le_iff`: an integer $`b` in the Hensel
+  disc satisfies $`\|z - b\| \le p^{-N}` exactly when $`f(b) = 0` or
+  $`N + v_p(f'(a)) \le v_p(f(b))`; {forward}`TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le`
+  is the converse direction.
+* {forward}`TauCeti.PadicEmbeddingDatum.exists_intCast_approx`: such an integer exists for every
+  $`N`.
+* {forward}`TauCeti.PadicEmbeddingDatum.norm_embedding_sub_sum_le`: the error bound
+  $`\|\sigma_a \alpha - \Sigma_j a_j b^j\| \le p^{-(N - e)}`.
+* {forward}`TauCeti.PadicEmbeddingDatum.exists_enclosure_prec_eq`: $`\sigma_a \alpha` has enclosures
+  of every absolute precision with centres $`\Sigma_j a_j b^j` for integers $`b`.
 
-The examples at the end check the data `a = 3` and `a = 4` of the two embeddings of `ℚ(√2)` into
-`ℚ_[7]`, the congruences `σ_3 θ ≡ 10 (mod 49)` and `σ_3 θ ≡ 108 (mod 343)`, and that no datum
-exists at `p = 5`.
+The examples at the end check the data $`a = 3` and $`a = 4` of the two embeddings of
+$`\mathbb{Q}(\sqrt{2})` into $`\mathbb{Q}_7`, the congruences
+$`\sigma_3(\theta) \equiv 10 (\operatorname{mod}(49))` and
+$`\sigma_3(\theta) \equiv 108 (\operatorname{mod}(343))`, and that no datum exists at $`p = 5`.
 
 ## References
 
-* N. Tzanakis, B. M. M. de Weger, *How to explicitly solve a Thue–Mahler equation*, Compositio
+* N. Tzanakis, B. M. M. de Weger, _How to explicitly solve a Thue–Mahler equation_, Compositio
   Math. 84 (1992), §3, printed p. 226.
-* B. M. M. de Weger, *Algorithms for Diophantine equations*, CWI Tract 65, 1989, §3.13, printed
+* B. M. M. de Weger, _Algorithms for Diophantine equations_, CWI Tract 65, 1989, §3.13, printed
   p. 66.
 -/
 
@@ -93,12 +106,14 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [Algebra ℚ K]
 
-/-- A *`p`-adic embedding datum* for a power basis `pb` of `K` over `ℚ`: an integer `point`
-passing the Hensel check for the integral minimal polynomial `f = minpoly ℤ pb.gen`, namely
-`f′(point) ≠ 0` and either `f(point) = 0` or `2 · v_p(f′(point)) < v_p(f(point))`. It pins down
-the embedding of `K` into `ℚ_[p]` sending `pb.gen` to the root of `f` given by Hensel's lemma
-(`TauCeti.PadicEmbeddingDatum.embedding`). A datum exists only when `pb.gen` is integral over `ℤ`
-(`TauCeti.PadicEmbeddingDatum.isIntegral_gen`). -/
+/-- A _{lean}`p`-adic embedding datum_ for a power basis {lean}`pb` of {lean}`K` over $`\mathbb{Q}`:
+an integer {forward (full := TauCeti.PadicEmbeddingDatum.point)}`point` passing the Hensel check for
+the integral minimal polynomial $`f` = {lean}`minpoly ℤ pb.gen`, namely $`f'(\mathrm{point}) \ne 0`
+and either $`f(\mathrm{point}) = 0` or $`2 \cdot v_p(f'(\mathrm{point})) < v_p(f(\mathrm{point}))`.
+It pins down the embedding of {lean}`K` into $`\mathbb{Q}_p` sending {lean}`pb.gen` to the root of
+$`f` given by Hensel's lemma ({forward}`TauCeti.PadicEmbeddingDatum.embedding`). A datum exists only
+when {lean}`pb.gen` is integral over $`\mathbb{Z}`
+({forward}`TauCeti.PadicEmbeddingDatum.isIntegral_gen`). -/
 @[ext]
 structure PadicEmbeddingDatum (pb : PowerBasis ℚ K) (p : ℕ) [Fact p.Prime] where
   /-- The integer approximating the root. -/
@@ -114,16 +129,17 @@ namespace PadicEmbeddingDatum
 
 variable {pb : PowerBasis ℚ K} {p : ℕ} [hp : Fact p.Prime] (c c' : PadicEmbeddingDatum pb p)
 
-/-! ### Integer checks and `p`-adic norms -/
+/-! ### Integer checks and $`p`-adic norms -/
 
-/-- The Hensel check of a datum is the hypothesis `‖f(a)‖ < ‖f′(a)‖²` of Hensel's lemma in
-`ℤ_[p]`. -/
+/-- The Hensel check of a datum is the hypothesis $`\|f(a)\| < \|f'(a)\|^2` of Hensel's lemma in
+$`\mathbb{Z}_p`. -/
 theorem norm_aeval_lt_sq :
     ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen)‖ <
       ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ ^ 2 :=
   (norm_aeval_intCast_lt_sq_iff _ c.point).mpr ⟨c.eval_derivative_ne_zero, c.eval_eq_zero_or_lt⟩
 
-/-- The datum given by an integer `a` satisfying the Hensel hypothesis `‖f(a)‖ < ‖f′(a)‖²`. -/
+/-- The datum given by an integer {lean}`a` satisfying the Hensel hypothesis
+$`\|f(a)\| < \|f'(a)\|^2`. -/
 def ofNormAevalLtSq (a : ℤ)
     (h : ‖aeval (a : ℤ_[p]) (minpoly ℤ pb.gen)‖ <
       ‖aeval (a : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ ^ 2) :
@@ -139,8 +155,8 @@ theorem ofNormAevalLtSq_point (a : ℤ)
     (ofNormAevalLtSq a h).point = a :=
   (rfl)
 
-/-- A simple root of the integral minimal polynomial `f` modulo `p` is a datum: if `p ∣ f(a)` and
-`p ∤ f′(a)`, then `a` passes the Hensel check. -/
+/-- A simple root of the integral minimal polynomial $`f` modulo {lean}`p` is a datum: if
+$`p \mid f(a)` and $`p \nmid f'(a)`, then {lean}`a` passes the Hensel check. -/
 def ofDvd (a : ℤ) (h : (p : ℤ) ∣ (minpoly ℤ pb.gen).eval a)
     (h' : ¬(p : ℤ) ∣ (minpoly ℤ pb.gen).derivative.eval a) : PadicEmbeddingDatum pb p where
   point := a
@@ -158,8 +174,8 @@ theorem ofDvd_point (a : ℤ) (h : (p : ℤ) ∣ (minpoly ℤ pb.gen).eval a)
   (rfl)
 
 include c in
-/-- The generator of a power basis carrying a datum is integral over `ℤ`: otherwise its integral
-minimal polynomial is `0` and so is its derivative. -/
+/-- The generator of a power basis carrying a datum is integral over $`\mathbb{Z}`: otherwise its
+integral minimal polynomial is $`0` and so is its derivative. -/
 theorem isIntegral_gen : IsIntegral ℤ pb.gen := by
   by_contra h
   exact c.eval_derivative_ne_zero (by simp [minpoly.eq_zero h])
@@ -178,37 +194,37 @@ private theorem exists_root :
             ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ :=
   hensels_lemma_with_dist (minpoly ℤ pb.gen) c.norm_aeval_lt_sq
 
-/-- The Hensel root `z ∈ ℤ_[p]` of a datum: the unique root of `minpoly ℤ pb.gen` with
-`‖z - a‖ < ‖f′(a)‖`. -/
+/-- The Hensel root $`z \in \mathbb{Z}_p` of a datum: the unique root of {lean}`minpoly ℤ pb.gen`
+with $`\|z - a\| < \|f'(a)\|`. -/
 noncomputable def root : ℤ_[p] :=
   c.exists_root.choose
 
-/-- The root of a datum is a root of the integral minimal polynomial `minpoly ℤ pb.gen`. -/
+/-- The root of a datum is a root of the integral minimal polynomial {lean}`minpoly ℤ pb.gen`. -/
 @[simp]
 theorem aeval_root : aeval c.root (minpoly ℤ pb.gen) = 0 :=
   c.exists_root.choose_spec.1
 
-/-- The root of a datum lies in the open Hensel disc of radius `‖f′(a)‖` about the point. -/
+/-- The root of a datum lies in the open Hensel disc of radius $`\|f'(a)\|` about the point. -/
 theorem norm_root_sub_lt :
     ‖c.root - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ :=
   c.exists_root.choose_spec.2.1
 
-/-- Every root of `minpoly ℤ pb.gen` in `ℤ_[p]` lying in the open Hensel disc is the root of the
-datum. -/
+/-- Every root of {lean}`minpoly ℤ pb.gen` in $`\mathbb{Z}_p` lying in the open Hensel disc is the
+root of the datum. -/
 theorem eq_root_of_norm_sub_lt {z : ℤ_[p]} (hz : aeval z (minpoly ℤ pb.gen) = 0)
     (h : ‖z - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖) :
     z = c.root :=
   c.exists_root.choose_spec.2.2.1 z hz h
 
-/-- **The distance to the root.** For every `b` in the open Hensel disc, the distance from `b` to
-the root is `‖f(b)‖ / ‖f′(a)‖`. -/
+/-- *The distance to the root.* For every {lean}`b` in the open Hensel disc, the distance from
+{lean}`b` to the root is $`\|f(b)\| / \|f'(a)\|`. -/
 theorem norm_root_sub_eq {b : ℤ_[p]}
     (hb : ‖b - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖) :
     ‖c.root - b‖ = ‖aeval b (minpoly ℤ pb.gen)‖ /
       ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ :=
   (c.exists_root.choose_spec.2.2.2 b hb).2
 
-/-- The radius `‖f′(a)‖` of the Hensel disc is `p ^ (-v_p(f′(a)))`. -/
+/-- The radius $`\|f'(a)\|` of the Hensel disc is $`p^{-v_p(f'(a))}`. -/
 private theorem norm_aeval_derivative_point :
     ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ =
       (p : ℝ) ^ (-(padicValInt p ((minpoly ℤ pb.gen).derivative.eval c.point) : ℤ)) := by
@@ -216,8 +232,8 @@ private theorem norm_aeval_derivative_point :
     Padic.norm_eq_zpow_neg_valuation (Int.cast_ne_zero.mpr c.eval_derivative_ne_zero),
     Padic.valuation_intCast]
 
-/-- **Certified integer approximations, characterised.** For an integer `b` in the open Hensel
-disc, `‖z - b‖ ≤ p ^ (-N)` holds exactly when `f(b) = 0` or `N + v_p(f′(a)) ≤ v_p(f(b))`. -/
+/-- *Certified integer approximations, characterised.* For an integer {lean}`b` in the open Hensel
+disc, $`\|z - b\| \le p^{-N}` holds exactly when $`f(b) = 0` or $`N + v_p(f'(a)) \le v_p(f(b))`. -/
 theorem norm_root_sub_intCast_le_iff {b N : ℤ}
     (hb : ‖(b : ℤ_[p]) - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖) :
     ‖c.root - b‖ ≤ (p : ℝ) ^ (-N) ↔ ((minpoly ℤ pb.gen).eval b = 0 ∨
@@ -229,9 +245,9 @@ theorem norm_root_sub_intCast_le_iff {b N : ℤ}
     ← zpow_add₀ (Nat.cast_ne_zero.mpr hp.out.ne_zero), ← neg_add, aeval_intCast_eq_intCast_eval,
     PadicInt.norm_intCast_le_zpow_neg_iff]
 
-/-- **Certified integer approximations.** If an integer `b` lies in the open Hensel disc and
-either `f(b) = 0` or `N + v_p(f′(a)) ≤ v_p(f(b))`, then `‖z - b‖ ≤ p ^ (-N)`, that is,
-`z ≡ b (mod p ^ N)` when `N ≥ 0`. -/
+/-- *Certified integer approximations.* If an integer {lean}`b` lies in the open Hensel disc and
+either $`f(b) = 0` or $`N + v_p(f'(a)) \le v_p(f(b))`, then $`\|z - b\| \le p^{-N}`, that is,
+$`z \equiv b(\operatorname{mod}(p)^N)` when $`N \ge 0`. -/
 theorem norm_root_sub_intCast_le {b N : ℤ}
     (hb : ‖(b : ℤ_[p]) - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖)
     (hN : (minpoly ℤ pb.gen).eval b = 0 ∨
@@ -240,9 +256,9 @@ theorem norm_root_sub_intCast_le {b N : ℤ}
     ‖c.root - b‖ ≤ (p : ℝ) ^ (-N) :=
   (c.norm_root_sub_intCast_le_iff hb).mpr hN
 
-/-- **Integer approximations of every precision.** For every `N` some integer `b` in the open
-Hensel disc satisfies `f(b) = 0` or `N + v_p(f′(a)) ≤ v_p(f(b))`, so that
-`‖z - b‖ ≤ p ^ (-N)` (`TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le`). -/
+/-- *Integer approximations of every precision.* For every {lean}`N` some integer $`b` in the open
+Hensel disc satisfies $`f(b) = 0` or $`N + v_p(f'(a)) \le v_p(f(b))`, so that
+$`\|z - b\| \le p^{-N}` ({name}`TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le`). -/
 theorem exists_intCast_approx (N : ℤ) :
     ∃ b : ℤ, ‖(b : ℤ_[p]) - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ ∧
       ((minpoly ℤ pb.gen).eval b = 0 ∨
@@ -262,8 +278,9 @@ theorem exists_intCast_approx (N : ℤ) :
 
 /-! ### The embedding -/
 
-/-- For `pb.gen` integral over `ℤ` and `σ : K →+* ℚ_[p]` with `‖σ pb.gen‖ ≤ 1`, the element
-`σ pb.gen` of `ℤ_[p]` is a root of `minpoly ℤ pb.gen`. -/
+/-- For {lean}`pb.gen` integral over $`\mathbb{Z}` and {lean}`σ : K →+* ℚ_[p]` with
+{lean}`‖σ pb.gen‖ ≤ 1`, the element {lean}`σ pb.gen` of $`\mathbb{Z}_p` is a root of
+{lean}`minpoly ℤ pb.gen`. -/
 private theorem aeval_mk_gen (hθ : IsIntegral ℤ pb.gen) (σ : K →+* ℚ_[p]) (h : ‖σ pb.gen‖ ≤ 1) :
     aeval (⟨σ pb.gen, h⟩ : ℤ_[p]) (minpoly ℤ pb.gen) = 0 :=
   -- `ℤ_[p]` is the subtype of `ℚ_[p]` cut out by `‖x‖ ≤ 1`, so the element coerces back to
@@ -271,27 +288,29 @@ private theorem aeval_mk_gen (hθ : IsIntegral ℤ pb.gen) (σ : K →+* ℚ_[p]
   (PadicInt.aeval_coe_minpoly_eq_zero_iff hθ _).mp
     (minpoly.aeval_algHom (f := σ.toRatAlgHom) (x := pb.gen))
 
-/-- The embedding `σ_a = PowerBasis.lift pb root : K →+* ℚ_[p]` pinned by a datum: the unique ring
-homomorphism sending `pb.gen` to the Hensel root of the datum. -/
+/-- The embedding $`\sigma_a` = {lean}`PowerBasis.lift pb (c.root : ℚ_[p])`, a ring homomorphism
+from {lean}`K` to $`\mathbb{Q}_p` pinned by a datum: the unique ring homomorphism sending
+{lean}`pb.gen` to the Hensel root of the datum. -/
 noncomputable def embedding : K →+* ℚ_[p] :=
   (pb.lift (c.root : ℚ_[p])
     ((PadicInt.aeval_coe_minpoly_eq_zero_iff c.isIntegral_gen c.root).mpr
       c.aeval_root)).toRingHom
 
-/-- The embedding of a datum sends the power-basis generator `pb.gen` to the root of the datum. -/
+/-- The embedding of a datum sends the power-basis generator {lean}`pb.gen` to the root of the
+datum. -/
 @[simp]
 theorem embedding_gen : c.embedding pb.gen = c.root :=
   pb.lift_gen _ _
 
-/-- The image of `α` under the embedding of a datum, in terms of the power-basis coordinates
-`a_j` of `α` and the root `z` of the datum: `σ_a α = Σ_j a_j z^j`. -/
+/-- The image of {lean}`α` under the embedding of a datum, in terms of the power-basis coordinates
+$`a_j` of {lean}`α` and the root $`z` of the datum: $`\sigma_a \alpha = \Sigma_j a_j z^j`. -/
 theorem embedding_apply (α : K) :
     c.embedding α = ∑ j : Fin pb.dim, (pb.basis.repr α j : ℚ_[p]) * (c.root : ℚ_[p]) ^ (j : ℕ) := by
   conv_lhs => rw [← pb.basis.sum_repr α]
   simp [embedding, PowerBasis.coe_basis, Rat.smul_def]
 
-/-- The embedding of a datum is the only one sending `pb.gen` into the open disc of radius
-`‖f′(a)‖` about the point `a` of the datum. -/
+/-- The embedding of a datum is the only one sending {lean}`pb.gen` into the open disc of radius
+$`\|f'(a)\|` about the point $`a` of the datum. -/
 theorem eq_embedding_iff {σ : K →+* ℚ_[p]} :
     σ = c.embedding ↔
       ‖σ pb.gen - c.point‖ < ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ := by
@@ -316,8 +335,8 @@ theorem embedding_eq_embedding_iff : c.embedding = c'.embedding ↔ c.root = c'.
   ⟨fun h => PadicInt.ext (by rw [← embedding_gen, h, embedding_gen]),
     fun h => (RingHom.equivRatAlgHom K ℚ_[p]).injective (pb.algHom_ext (by simp [h]))⟩
 
-/-- **Distinct data.** Two data whose points `a`, `a'` satisfy
-`max (‖f′(a)‖, ‖f′(a')‖) ≤ ‖a - a'‖` pin different embeddings. -/
+/-- *Distinct data.* Two data whose points $`a`, $`a'` satisfy
+$`\max (\|f'(a)\|, \|f'(a')\|) \le \|a - a'\|` pin different embeddings. -/
 theorem embedding_ne_embedding
     (h : max ‖aeval (c.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖
       ‖aeval (c'.point : ℤ_[p]) (minpoly ℤ pb.gen).derivative‖ ≤
@@ -332,8 +351,9 @@ theorem embedding_ne_embedding
     _ < _ := max_lt_max (by rw [norm_sub_rev]; exact c.norm_root_sub_lt) c'.norm_root_sub_lt
 
 variable (pb p) in
-/-- Every embedding of `K` into `ℚ_[p]` is pinned by a datum, when `pb.gen` is integral over
-`ℤ`: an integer close enough to the root `σ pb.gen ∈ ℤ_[p]` passes the Hensel check. -/
+/-- Every embedding of {lean}`K` into $`\mathbb{Q}_p` is pinned by a datum, when {lean}`pb.gen` is
+integral over $`\mathbb{Z}`: an integer close enough to the root $`\sigma`({lean}`pb.gen`), which
+lies in $`\mathbb{Z}_p`, passes the Hensel check. -/
 theorem exists_embedding_eq (hθ : IsIntegral ℤ pb.gen) (σ : K →+* ℚ_[p]) :
     ∃ c : PadicEmbeddingDatum pb p, c.embedding = σ := by
   -- `σ pb.gen` is integral over `ℤ`, so it lies in `ℤ_[p]`.
@@ -371,9 +391,9 @@ theorem exists_embedding_eq (hθ : IsIntegral ℤ pb.gen) (σ : K →+* ℚ_[p])
 
 /-! ### Enclosures of the embedded values -/
 
-/-- **Error bound.** Let `b` be an integer with `‖z - b‖ ≤ p ^ (-N)`, and `e` an integer with
-`-e ≤ v_p(a_j)` for every nonzero power-basis coordinate `a_j` of `α`. Then
-`‖σ_a α - Σ_j a_j b^j‖ ≤ p ^ (-(N - e))`. -/
+/-- *Error bound.* Let {lean}`b` be an integer with $`\|z - b\| \le p^{-N}`, and {lean}`e` an
+integer with $`-e \le v_p(a_j)` for every nonzero power-basis coordinate $`a_j` of {lean}`α`. Then
+$`\|\sigma_a \alpha - \Sigma_j a_j b^j\| \le p^{-(N - e)}`. -/
 theorem norm_embedding_sub_sum_le (α : K) {b N e : ℤ} (hb : ‖c.root - b‖ ≤ (p : ℝ) ^ (-N))
     (he : ∀ j, pb.basis.repr α j = 0 ∨ -e ≤ padicValRat p (pb.basis.repr α j)) :
     ‖c.embedding α - ((∑ j : Fin pb.dim, pb.basis.repr α j * (b : ℚ) ^ (j : ℕ) : ℚ) : ℚ_[p])‖ ≤
@@ -390,9 +410,10 @@ theorem norm_embedding_sub_sum_le (α : K) {b N e : ℤ} (hb : ‖c.root - b‖ 
       (Padic.norm_int_le_one b) _).trans ?_
     rwa [PadicInt.norm_coe_sub_intCast]
 
-/-- The enclosure `(Σ_j a_j b^j, N - e)` of `σ_a α`, for an integer `b` with `‖z - b‖ ≤ p ^ (-N)`
-(certified by `TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le`) and an integer `e` with
-`-e ≤ v_p(a_j)` for every nonzero power-basis coordinate `a_j` of `α`. -/
+/-- The enclosure $`(\Sigma_j a_j b^j, N - e)` of $`\sigma_a \alpha`, for an integer {lean}`b` with
+$`\|z - b\| \le p^{-N}` (certified by {name}`TauCeti.PadicEmbeddingDatum.norm_root_sub_intCast_le`)
+and an integer {lean}`e` with $`-e \le v_p(a_j)` for every nonzero power-basis coordinate $`a_j` of
+{lean}`α`. -/
 noncomputable def enclosure (α : K) {b N e : ℤ} (hb : ‖c.root - b‖ ≤ (p : ℝ) ^ (-N))
     (he : ∀ j, pb.basis.repr α j = 0 ∨ -e ≤ padicValRat p (pb.basis.repr α j)) :
     PadicEnclosure p (c.embedding α) where
@@ -412,8 +433,9 @@ theorem enclosure_prec (α : K) {b N e : ℤ} (hb : ‖c.root - b‖ ≤ (p : �
     (c.enclosure α hb he).prec = N - e :=
   (rfl)
 
-/-- **Enclosures of every precision.** For every `α ∈ K` and every integer `n`, some integer `b`
-gives an enclosure of `σ_a α` of absolute precision `n` with centre `Σ_j a_j b^j`. -/
+/-- *Enclosures of every precision.* For every $`\alpha \in K` and every integer {lean}`n`, some
+integer $`b` gives an enclosure of $`\sigma_a \alpha` of absolute precision {lean}`n` with centre
+$`\Sigma_j a_j b^j`. -/
 theorem exists_enclosure_prec_eq (α : K) (n : ℤ) :
     ∃ (b : ℤ) (E : PadicEnclosure p (c.embedding α)),
       E.center = ∑ j : Fin pb.dim, pb.basis.repr α j * (b : ℚ) ^ (j : ℕ) ∧ E.prec = n := by
@@ -429,11 +451,13 @@ theorem exists_enclosure_prec_eq (α : K) (n : ℤ) :
 
 /-! ### Examples
 
-In `ℚ(√2) = ℚ[X]/(X² - 2)`, with the power basis `1, θ` of `AdjoinRoot`, the integral minimal
-polynomial of `θ` is `f = X² - 2`. At `p = 7` the integers `3` and `4` are simple roots of `f`
-modulo `7`, so they are data; they pin the two embeddings of `ℚ(√2)` into `ℚ_[7]`. Since
-`10 ≡ 3 (mod 7)` and `f(10) = 98 = 2 · 7²`, the root pinned by `3` is `≡ 10 (mod 49)`, and likewise
-`≡ 108 (mod 343)`. At `p = 5` no integer is a datum, since `2` is not a square modulo `5`. -/
+In $`\mathbb{Q}(\sqrt{2}) = \mathbb{Q}[X]/(X^2 - 2)`, with the power basis $`1, \theta` of
+{name}`AdjoinRoot`, the integral minimal polynomial of $`\theta` is $`f = X^2 - 2`. At $`p = 7` the
+integers $`3` and $`4` are simple roots of $`f` modulo $`7`, so they are data; they pin the two
+embeddings of $`\mathbb{Q}(\sqrt{2})` into $`\mathbb{Q}_7`. Since
+$`10 \equiv 3 (\operatorname{mod}(7))` and $`f(10) = 98 = 2 \cdot 7^2`, the root pinned by $`3` is
+$`\equiv 10 (\operatorname{mod}(49))`, and likewise $`\equiv 108 (\operatorname{mod}(343))`. At
+$`p = 5` no integer is a datum, since $`2` is not a square modulo $`5`. -/
 
 section Examples
 
@@ -444,13 +468,14 @@ private local instance : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
 
 private local instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 
-/-- The power basis `1, θ` of `ℚ(√2) = ℚ[X]/(X² - 2)`. -/
+/-- The power basis $`1, \theta` of $`\mathbb{Q}(\sqrt{2}) = \mathbb{Q}[X]/(X^2 - 2)`. -/
 private noncomputable def pbSqrtTwo : PowerBasis ℚ (AdjoinRoot (X ^ 2 - C 2 : ℚ[X])) :=
   AdjoinRoot.powerBasis (X_pow_sub_C_ne_zero two_pos 2)
 
-/-- The integral minimal polynomial of `θ` is `X² - 2`. It is stated for the `ℤ`-algebra structure
-`Ring.toIntAlgebra` that `TauCeti.PadicEmbeddingDatum` uses; `AdjoinRoot` carries its own
-`ℤ`-algebra structure, equal to it because `ℤ`-algebra structures are unique. -/
+/-- The integral minimal polynomial of $`\theta` is $`X^2 - 2`. It is stated for the
+$`\mathbb{Z}`-algebra structure {name}`Ring.toIntAlgebra` that {name}`TauCeti.PadicEmbeddingDatum`
+uses; {name}`AdjoinRoot` carries its own $`\mathbb{Z}`-algebra structure, equal to it because
+$`\mathbb{Z}`-algebra structures are unique. -/
 private theorem minpoly_int_pbSqrtTwo_gen :
     @minpoly ℤ _ _ _ (Ring.toIntAlgebra _) pbSqrtTwo.gen = X ^ 2 - C 2 := by
   rw [Subsingleton.elim (Ring.toIntAlgebra _) (AdjoinRoot.instAlgebra (X ^ 2 - C 2 : ℚ[X]))]
@@ -464,12 +489,12 @@ private theorem minpoly_int_pbSqrtTwo_gen :
   rw [← minpoly.isIntegrallyClosed_eq_field_fractions' ℚ hint, hmin]
   simp [C_ofNat]
 
-/-- The datum `a = 3` of `ℚ(√2)` at `p = 7`: `f(3) = 7` and `f′(3) = 6`. -/
+/-- The datum $`a = 3` of $`\mathbb{Q}(\sqrt{2})` at $`p = 7`: $`f(3) = 7` and $`f'(3) = 6`. -/
 private noncomputable def datumThree : PadicEmbeddingDatum pbSqrtTwo 7 :=
   ofDvd 3 (by rw [minpoly_int_pbSqrtTwo_gen]; norm_num)
     (by rw [minpoly_int_pbSqrtTwo_gen]; norm_num)
 
-/-- The datum `a = 4` of `ℚ(√2)` at `p = 7`: `f(4) = 14` and `f′(4) = 8`. -/
+/-- The datum $`a = 4` of $`\mathbb{Q}(\sqrt{2})` at $`p = 7`: $`f(4) = 14` and $`f'(4) = 8`. -/
 private noncomputable def datumFour : PadicEmbeddingDatum pbSqrtTwo 7 :=
   ofDvd 4 (by rw [minpoly_int_pbSqrtTwo_gen]; norm_num)
     (by rw [minpoly_int_pbSqrtTwo_gen]; norm_num)
@@ -481,8 +506,8 @@ example : datumThree.embedding ≠ datumFour.embedding := by
   simp only [datumThree, datumFour, ofDvd_point, Int.cast_ofNat]
   rw [show (3 : ℤ_[7]) - 4 = -1 by ring, norm_neg, norm_one]
 
-/-- The root pinned by `3` is `≡ b (mod 7 ^ N)` for every integer `b` with `7 ∣ b - 3` and
-`7 ^ N ∣ b² - 2`, since `f′(3) = 6` is prime to `7`. -/
+/-- The root pinned by $`3` is $`\equiv b(\operatorname{mod}(7)^N)` for every integer {lean}`b` with
+$`7 \mid b - 3` and $`7^N \mid b^2 - 2`, since $`f'(3) = 6` is prime to $`7`. -/
 private theorem norm_datumThree_embedding_gen_sub_le {b : ℤ} {N : ℕ} (h7 : (7 : ℤ) ∣ b - 3)
     (hN : (7 : ℤ) ^ N ∣ b ^ 2 - 2) :
     ‖datumThree.embedding pbSqrtTwo.gen - b‖ ≤ (7 : ℝ) ^ (-(N : ℤ)) := by

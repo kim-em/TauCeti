@@ -10,41 +10,46 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Interval
 import TauCeti.Analysis.SumIntegralComparisons
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Stieltjes constant
 
 The first Stieltjes constant is
-`γ₁ = lim_{N → ∞} (∑_{n ≤ N} (log n) / n - (log N)² / 2) = -0.0728158…`. It is the coefficient
-in the Laurent expansion `ζ(1 + s) = 1/s + γ - γ₁ s + O(s²)` of the Riemann zeta function at `1`
-(that expansion is not proved here), and it enters explicit estimates for divisor sums through
-the constant term `γ² - 2γ₁` of `∑_{n ≤ t} τ(n) / n`.
+$`\gamma_1 = \lim_{N \to \infty} (\sum_{n \le N} (\log n) / n - (\log N)^2 / 2) = -0.0728158\ldots`.
+It is the coefficient in the Laurent expansion $`\zeta(1 + s) = 1/s + \gamma - \gamma_1 s + O(s^2)`
+of the Riemann zeta function at $`1` (that expansion is not proved here), and it enters explicit
+estimates for divisor sums through the constant term $`\gamma^2 - 2\gamma_1` of
+$`\sum_{n \le t} \tau(n) / n`.
 
-We define `γ₁` as the limit, in the same way as Mathlib defines Euler's constant
-`Real.eulerMascheroniConstant`, prove that the limit exists, and give the explicit remainder
-`∑_{n ≤ x} (log n) / n = (log x)² / 2 + γ₁ + O*((log x) / x)` for every real `x ≥ 3`, where the
-sum runs over the natural numbers `1 ≤ n ≤ x` and `O*(h)` denotes a quantity of absolute value at
-most `h`. Since `t ↦ (log t) / t` decreases on `[3, ∞)`, existence follows from
-`AntitoneOn.exists_tendsto_sum_Ioc_sub_integral` and the remainder from
-`AntitoneOn.abs_sum_Ioc_natFloor_sub_integral_sub_le`.
+We define $`\gamma_1` as the limit, in the same way as Mathlib defines Euler's constant
+{name (scope := "Mathlib.NumberTheory.Harmonic.EulerMascheroni")}`Real.eulerMascheroniConstant`,
+prove that the limit exists, and give the explicit remainder
+$`\sum_{n \le x} (\log n) / n = (\log x)^2 / 2 + \gamma_1 + O\cdot((\log x) / x)` for every real
+$`x \ge 3`, where the sum runs over the natural numbers $`1 \le n \le x` and $`O\cdot(h)` denotes a
+quantity of absolute value at most $`h`. Since $`t \mapsto (\log t) / t` decreases on
+$`[3, \infty)`, existence follows from {name}`AntitoneOn.exists_tendsto_sum_Ioc_sub_integral` and
+the remainder from {name}`AntitoneOn.abs_sum_Ioc_natFloor_sub_integral_sub_le`.
 
 ## Main results
 
-* `TauCeti.stieltjesGammaOne`: the first Stieltjes constant `γ₁`.
-* `TauCeti.tendsto_sum_log_div_sub_log_sq_div_two`: the partial sums
-  `∑_{n ≤ N} (log n) / n - (log N)² / 2` tend to `γ₁`.
-* `TauCeti.abs_sum_log_div_sub_log_sq_div_two_sub_stieltjesGammaOne_le`: for every real `x ≥ 3`,
-  `|∑_{n ≤ x} (log n) / n - (log x)² / 2 - γ₁| ≤ (log x) / x`.
-* `TauCeti.stieltjesGammaOne_le_sum_log_div_sub_log_sq_div_two`: for every natural `N ≥ 3`,
-  the partial sum `∑_{n ≤ N} (log n) / n - (log N)² / 2` is at least `γ₁`.
+* {forward}`TauCeti.stieltjesGammaOne`: the first Stieltjes constant $`\gamma_1`.
+* {forward}`TauCeti.tendsto_sum_log_div_sub_log_sq_div_two`: the partial sums
+  $`\sum_{n \le N} (\log n) / n - (\log N)^2 / 2` tend to $`\gamma_1`.
+* {forward}`TauCeti.abs_sum_log_div_sub_log_sq_div_two_sub_stieltjesGammaOne_le`: for every real
+  $`x \ge 3`, $`|\sum_{n \le x} (\log n) / n - (\log x)^2 / 2 - \gamma_1| \le (\log x) / x`.
+* {forward}`TauCeti.stieltjesGammaOne_le_sum_log_div_sub_log_sq_div_two`: for every natural
+  $`N \ge 3`, the partial sum $`\sum_{n \le N} (\log n) / n - (\log N)^2 / 2` is at least
+  $`\gamma_1`.
 
 ## References
 
-* T. J. Stieltjes, letter to C. Hermite of 1885, in *Correspondance d'Hermite et de Stieltjes*,
-  vol. I, Gauthier-Villars, 1905: the constants `γₖ` as limits of this kind.
-* K. Berkane, O. Bordellès, O. Ramaré, *Explicit upper bounds for the remainder term in the
-  divisor problem*, Math. Comp. 81 (2012), equation (2.2): the use of `γ₁` in explicit divisor
-  sums.
+* T. J. Stieltjes, letter to C. Hermite of 1885, in _Correspondance d'Hermite et de Stieltjes_,
+  vol. I, Gauthier-Villars, 1905: the constants $`\gamma_k` as limits of this kind.
+* K. Berkane, O. Bordellès, O. Ramaré, *Explicit upper bounds for the remainder term in the divisor
+  problem*, Math. Comp. 81 (2012), equation (2.2): the use of $`\gamma_1` in explicit divisor sums.
 -/
 
 public section
@@ -55,9 +60,9 @@ open scoped Topology
 namespace TauCeti
 
 /-- The first Stieltjes constant
-`γ₁ = lim_{N → ∞} (∑_{n ≤ N} (log n) / n - (log N)² / 2)`, the sum running over
-`Finset.Icc 1 N`. Its value is `-0.0728158…`; the limit exists by
-`TauCeti.tendsto_sum_log_div_sub_log_sq_div_two`. -/
+$`\gamma_1 = \lim_{N \to \infty} (\sum_{n \le N} (\log n) / n - (\log N)^2 / 2)`, the sum running
+over {forward_lean}`Finset.Icc 1 N`. Its value is $`-0.0728158\ldots`; the limit exists by
+{forward}`TauCeti.tendsto_sum_log_div_sub_log_sq_div_two`. -/
 noncomputable def stieltjesGammaOne : ℝ :=
   limUnder atTop fun N : ℕ => ∑ n ∈ Icc 1 N, Real.log n / n - Real.log N ^ 2 / 2
 
@@ -71,8 +76,8 @@ private lemma log_div_self_nonneg : ∀ x ∈ Set.Ici ((3 : ℕ) : ℝ), 0 ≤ R
     have h3 : (3 : ℝ) ≤ x := by simpa using hx
     exact div_nonneg (Real.log_nonneg (by linarith)) (by linarith)
 
-/-- Above `3`, the partial sum minus `(log x)² / 2` is the integral-test difference from `3` on,
-shifted by the terms `n ≤ 3`. -/
+/-- Above $`3`, the partial sum minus $`(\log x)^2 / 2` is the integral-test difference from $`3`
+on, shifted by the terms $`n \le 3`. -/
 private lemma sum_log_div_sub_eq {x : ℝ} (hx : 3 ≤ x) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, Real.log n / n - Real.log x ^ 2 / 2 =
       (∑ n ∈ Ioc 3 ⌊x⌋₊, Real.log n / n - ∫ t in ((3 : ℕ) : ℝ)..x, Real.log t / t) +
@@ -107,7 +112,7 @@ private lemma exists_tendsto_and_eq :
   filter_upwards [eventually_ge_atTop 3] with N hN
   exact (sum_log_div_sub_eq_natCast hN).symm
 
-/-- The partial sums `∑_{n ≤ N} (log n) / n - (log N)² / 2` tend to the first Stieltjes
+/-- The partial sums $`\sum_{n \le N} (\log n) / n - (\log N)^2 / 2` tend to the first Stieltjes
 constant. -/
 theorem tendsto_sum_log_div_sub_log_sq_div_two :
     Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, Real.log n / n - Real.log N ^ 2 / 2) atTop
@@ -115,9 +120,9 @@ theorem tendsto_sum_log_div_sub_log_sq_div_two :
   obtain ⟨C, -, h⟩ := exists_tendsto_and_eq
   rwa [stieltjesGammaOne, h.limUnder_eq]
 
-/-- The first Stieltjes constant with an explicit remainder: for every real `x ≥ 3`,
-`∑_{n ≤ x} (log n) / n = (log x)² / 2 + γ₁ + O*((log x) / x)`, the sum running over the natural
-numbers `1 ≤ n ≤ x`. -/
+/-- The first Stieltjes constant with an explicit remainder: for every real $`x \ge 3`,
+$`\sum_{n \le x} (\log n) / n = (\log x)^2 / 2 + \gamma_1 + O\cdot((\log x) / x)`, the sum running
+over the natural numbers $`1 \le n \le x`. -/
 theorem abs_sum_log_div_sub_log_sq_div_two_sub_stieltjesGammaOne_le {x : ℝ} (hx : 3 ≤ x) :
     |∑ n ∈ Icc 1 ⌊x⌋₊, Real.log n / n - Real.log x ^ 2 / 2 - stieltjesGammaOne| ≤
       Real.log x / x := by
@@ -127,8 +132,8 @@ theorem abs_sum_log_div_sub_log_sq_div_two_sub_stieltjesGammaOne_le {x : ℝ} (h
   exact antitoneOn_log_div_self.abs_sum_Ioc_natFloor_sub_integral_sub_le log_div_self_nonneg hC
     (by exact_mod_cast hx)
 
-/-- For every natural `N ≥ 3`, the partial sum `∑_{n ≤ N} (log n) / n - (log N)² / 2` is at least
-the first Stieltjes constant, which it approaches from above. -/
+/-- For every natural $`N \ge 3`, the partial sum $`\sum_{n \le N} (\log n) / n - (\log N)^2 / 2` is
+at least the first Stieltjes constant, which it approaches from above. -/
 theorem stieltjesGammaOne_le_sum_log_div_sub_log_sq_div_two {N : ℕ} (hN : 3 ≤ N) :
     stieltjesGammaOne ≤ ∑ n ∈ Icc 1 N, Real.log n / n - Real.log N ^ 2 / 2 := by
   obtain ⟨C, hC, h⟩ := exists_tendsto_and_eq

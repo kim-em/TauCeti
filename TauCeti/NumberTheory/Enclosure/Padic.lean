@@ -9,64 +9,70 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rational-centred enclosures of `p`-adic numbers
+# Rational-centred enclosures of $`p`-adic numbers
 
-A certified `p`-adic computation records a `p`-adic number `x` by a rational centre `c` and an
-integer absolute precision `N` with `‖x - c‖ ≤ p ^ (-N)`, that is, by a rational-centred closed
-ball of radius `p ^ (-N)` containing `x`. Every check on the data `(c, N)` of an enclosure, such as
-computing its normalized record, is a comparison of rational numbers or of `p`-adic valuations of
-rational numbers; proving that the ball contains `x` in the first place is a statement about `x`
+A certified $`p`-adic computation records a $`p`-adic number $`x` by a rational centre $`c` and an
+integer absolute precision $`N` with $`\|x - c\| \le p^{-N}`, that is, by a rational-centred closed
+ball of radius $`p^{-N}` containing $`x`. Every check on the data $`(c, N)` of an enclosure, such as
+computing its normalized record, is a comparison of rational numbers or of $`p`-adic valuations of
+rational numbers; proving that the ball contains $`x` in the first place is a statement about $`x`
 itself.
 
-Many centres describe the same ball. This file attaches to an enclosure `(c, N)` its *canonical
-normalized record* `(N, v, s)`:
+Many centres describe the same ball. This file attaches to an enclosure $`(c, N)` its *canonical
+normalized record* $`(N, v, s)`:
 
-* if `c = 0`, then `(v, s) = (N, 0)`;
-* otherwise `v = min (v_p(c), N)`; if `v = N` then `s = 0`, and if `v < N` then `s` is the residue
-  of `c · p ^ (-v)` in `[1, p ^ (N - v))`, which is prime to `p`.
+* if $`c = 0`, then $`(v, s) = (N, 0)`;
+* otherwise $`v = \min (v_p(c), N)`; if $`v = N` then $`s = 0`, and if $`v < N` then $`s` is the
+  residue of $`c \cdot p^{-v}` in $`[1, p^{N - v})`, which is prime to $`p`.
 
-The zero test comes first: Mathlib's totalized `padicValRat p 0 = 0` is never read as the
-valuation of `0`. The record denotes the same ball, with centre `p ^ v * s`
-(`TauCeti.PadicEnclosure.closedBall_normalizedCenter`), and it is canonical: two enclosures of the
-same precision have the same record exactly when they denote the same ball
-(`TauCeti.PadicEnclosure.normalizedVal_eq_and_normalizedResidue_eq_iff`).
+The zero test comes first: Mathlib's totalized {forward_lean}`padicValRat p 0 = 0` is never read as
+the valuation of $`0`. The record denotes the same ball, with centre $`p^v \cdot s`
+({forward}`TauCeti.PadicEnclosure.closedBall_normalizedCenter`), and it is canonical: two enclosures
+of the same precision have the same record exactly when they denote the same ball
+({forward}`TauCeti.PadicEnclosure.normalizedVal_eq_and_normalizedResidue_eq_iff`).
 
-A zero-centred enclosure does not certify vanishing: at `p = 3`, the enclosure `(0, 2)` encloses
-`9`.
+A zero-centred enclosure does not certify vanishing: at $`p = 3`, the enclosure $`(0, 2)` encloses
+$`9`.
 
 ## Main definitions
 
-* `TauCeti.PadicEnclosure p x`: a rational centre and an integer precision whose closed ball
-  contains `x`.
-* `TauCeti.PadicEnclosure.normalizedVal`, `TauCeti.PadicEnclosure.normalizedResidue`: the
-  components `v` and `s` of the canonical normalized record.
-* `TauCeti.PadicEnclosure.normalizedCenter`: the centre `p ^ v * s` of the normalized record.
-* `TauCeti.PadicEnclosure.normalize`: the enclosure of `x` given by the normalized record.
+* {forward}`TauCeti.PadicEnclosure` of $`p` and $`x`: a rational centre and an integer precision
+  whose closed ball contains $`x`.
+* {forward}`TauCeti.PadicEnclosure.normalizedVal`,
+  {forward}`TauCeti.PadicEnclosure.normalizedResidue`: the components $`v` and $`s` of the canonical
+  normalized record.
+* {forward}`TauCeti.PadicEnclosure.normalizedCenter`: the centre $`p^v \cdot s` of the normalized
+  record.
+* {forward}`TauCeti.PadicEnclosure.normalize`: the enclosure of $`x` given by the normalized record.
 
 ## Main results
 
-* `TauCeti.PadicEnclosure.ratCast_mem_closedBall_iff`: a rational `q` lies in the ball exactly
-  when `q = c` or `N ≤ v_p(q - c)`.
-* `TauCeti.PadicEnclosure.zero_notMem_closedBall_iff`: `0` lies outside the ball exactly when
-  `v < N`.
-* `TauCeti.PadicEnclosure.zpow_neg_normalizedVal`: `p ^ (-v) = max (‖c‖, p ^ (-N))`.
-* `TauCeti.PadicEnclosure.normalizedResidue_lt`, `TauCeti.PadicEnclosure.coprime_normalizedResidue`:
-  the residue lies in `[0, p ^ (N - v))` and is prime to `p` when `v < N`.
-* `TauCeti.PadicEnclosure.normalizedResidue_eq_of_norm_sub_le`: the residue is the unique
-  `s < p ^ (N - v)` with `‖c - p ^ v * s‖ ≤ p ^ (-N)`.
-* `TauCeti.PadicEnclosure.closedBall_normalizedCenter`: the normalized record denotes the ball of
-  the enclosure.
-* `TauCeti.PadicEnclosure.normalizedVal_eq_and_normalizedResidue_eq_iff`: canonicity of the
+* {forward}`TauCeti.PadicEnclosure.ratCast_mem_closedBall_iff`: a rational $`q` lies in the ball
+  exactly when $`q = c` or $`N \le v_p(q - c)`.
+* {forward}`TauCeti.PadicEnclosure.zero_notMem_closedBall_iff`: $`0` lies outside the ball exactly
+  when $`v < N`.
+* {forward}`TauCeti.PadicEnclosure.zpow_neg_normalizedVal`: $`p^{-v} = \max (\|c\|, p^{-N})`.
+* {forward}`TauCeti.PadicEnclosure.normalizedResidue_lt`,
+  {forward}`TauCeti.PadicEnclosure.coprime_normalizedResidue`: the residue lies in $`[0, p^{N - v})`
+  and is prime to $`p` when $`v < N`.
+* {forward}`TauCeti.PadicEnclosure.normalizedResidue_eq_of_norm_sub_le`: the residue is the unique
+  $`s < p^{N - v}` with $`\|c - p^v \cdot s\| \le p^{-N}`.
+* {forward}`TauCeti.PadicEnclosure.closedBall_normalizedCenter`: the normalized record denotes the
+  ball of the enclosure.
+* {forward}`TauCeti.PadicEnclosure.normalizedVal_eq_and_normalizedResidue_eq_iff`: canonicity of the
   record.
-* `TauCeti.PadicEnclosure.normalize_normalize`: normalization is idempotent.
+* {forward}`TauCeti.PadicEnclosure.normalize_normalize`: normalization is idempotent.
 
 ## References
 
-* B. M. M. de Weger, *Algorithms for Diophantine equations*, CWI Tract 65, 1989, §2.5, printed
+* B. M. M. de Weger, _Algorithms for Diophantine equations_, CWI Tract 65, 1989, §2.5, printed
   pp. 33–34.
-* J. R. Doyle, D. Krumm, *Computing algebraic numbers of bounded height*, arXiv:1111.4963, §4
+* J. R. Doyle, D. Krumm, _Computing algebraic numbers of bounded height_, arXiv:1111.4963, §4
   (before §4.1).
 -/
 
@@ -74,36 +80,37 @@ public section
 
 namespace TauCeti
 
-/-- A *`p`-adic enclosure* of `x : ℚ_[p]`: a rational centre `c` and an integer absolute precision
-`N` with `‖x - c‖ ≤ p ^ (-N)`. -/
+/-- A _{lean}`p`-adic enclosure_ of $`x : \mathbb{Q}_p`: a rational centre $`c` and an integer
+absolute precision $`N` with $`\|x - c\| \le p^{-N}`. -/
 @[ext]
 structure PadicEnclosure (p : ℕ) [Fact p.Prime] (x : ℚ_[p]) where
   /-- The rational centre of the ball. -/
   center : ℚ
-  /-- The absolute precision: the ball has radius `p ^ (-prec)`. -/
+  /-- The absolute precision: the ball has radius $`p^{-\operatorname{prec}}`. -/
   prec : ℤ
-  /-- The enclosed number lies in the closed ball of radius `p ^ (-prec)` about the centre. -/
+  /-- The enclosed number lies in the closed ball of radius $`p^{-\operatorname{prec}}` about the
+  centre. -/
   norm_sub_le : ‖x - center‖ ≤ (p : ℝ) ^ (-prec)
 
 namespace PadicEnclosure
 
 variable {p : ℕ} [hp : Fact p.Prime] {x : ℚ_[p]}
 
-/-- The enclosed number lies in the closed ball of radius `p ^ (-N)` about the centre. -/
+/-- The enclosed number lies in the closed ball of radius $`p^{-N}` about the centre. -/
 theorem mem_closedBall (E : PadicEnclosure p x) :
     x ∈ Metric.closedBall (E.center : ℚ_[p]) ((p : ℝ) ^ (-E.prec)) := by
   rw [Metric.mem_closedBall, dist_eq_norm]
   exact E.norm_sub_le
 
-/-- A rational number `q` lies in the ball of an enclosure exactly when `q` is the centre or the
-`p`-adic valuation of `q - c` is at least the precision. -/
+/-- A rational number {lean}`q` lies in the ball of an enclosure exactly when {lean}`q` is the
+centre or the {lean}`p`-adic valuation of $`q - c` is at least the precision. -/
 theorem ratCast_mem_closedBall_iff (E : PadicEnclosure p x) (q : ℚ) :
     (q : ℚ_[p]) ∈ Metric.closedBall (E.center : ℚ_[p]) ((p : ℝ) ^ (-E.prec)) ↔
       q = E.center ∨ E.prec ≤ padicValRat p (q - E.center) := by
   rw [Metric.mem_closedBall, dist_eq_norm, ← Rat.cast_sub, Padic.norm_ratCast_le_zpow_neg_iff,
     sub_eq_zero]
 
-/-- The exact enclosure `(q, N)` of a rational number `q`, at any precision `N`. -/
+/-- The exact enclosure $`(q, N)` of a rational number {lean}`q`, at any precision {lean}`N`. -/
 def ofRat (q : ℚ) (N : ℤ) : PadicEnclosure p q where
   center := q
   prec := N
@@ -160,8 +167,8 @@ theorem ofNormSubLe_prec (E : PadicEnclosure p x) (c : ℚ)
 
 /-! ### The canonical normalized record -/
 
-/-- The valuation component `v` of the canonical normalized record of `(c, N)`: it is `N` when
-`c = 0` and `min (v_p(c), N)` otherwise. -/
+/-- The valuation component $`v` of the canonical normalized record of $`(c, N)`: it is $`N` when
+$`c = 0` and $`\min (v_p(c), N)` otherwise. -/
 noncomputable def normalizedVal (E : PadicEnclosure p x) : ℤ :=
   if E.center = 0 then E.prec else min (padicValRat p E.center) E.prec
 
@@ -188,7 +195,7 @@ theorem normalizedVal_lt_prec_iff (E : PadicEnclosure p x) :
   · simp [h]
   · simp [E.normalizedVal_of_center_ne_zero h, h]
 
-/-- The point `0` lies outside the ball of an enclosure exactly when the valuation component of
+/-- The point $`0` lies outside the ball of an enclosure exactly when the valuation component of
 its record is smaller than the precision. -/
 theorem zero_notMem_closedBall_iff (E : PadicEnclosure p x) :
     (0 : ℚ_[p]) ∉ Metric.closedBall (E.center : ℚ_[p]) ((p : ℝ) ^ (-E.prec)) ↔
@@ -203,7 +210,7 @@ theorem normalizedVal_eq_padicValRat (E : PadicEnclosure p x)
   rw [E.normalizedVal_of_center_ne_zero hc, min_eq_left hv.le]
 
 /-- The valuation component of the record is read off from the norm of the centre and the
-radius: `p ^ (-v) = max (‖c‖, p ^ (-N))`. -/
+radius: $`p^{-v} = \max (\|c\|, p^{-N})`. -/
 theorem zpow_neg_normalizedVal (E : PadicEnclosure p x) :
     (p : ℝ) ^ (-E.normalizedVal) = max ‖(E.center : ℚ_[p])‖ ((p : ℝ) ^ (-E.prec)) := by
   by_cases h : E.center = 0
@@ -213,9 +220,9 @@ theorem zpow_neg_normalizedVal (E : PadicEnclosure p x) :
       Padic.norm_eq_zpow_neg_valuation (Rat.cast_ne_zero.mpr h), Padic.valuation_ratCast,
       ← max_neg_neg, (zpow_right_mono₀ (Nat.one_lt_cast.mpr hp.out.one_lt).le).map_max]
 
-/-- The residue component `s` of the canonical normalized record of `(c, N)`: the residue of
-`c · p ^ (-v)` in `[0, p ^ (N - v))`, computed from the unit part `Padic.unitPart c`. It is `0`
-when `v = N` and lies in `[1, p ^ (N - v))`, prime to `p`, when `v < N`. -/
+/-- The residue component $`s` of the canonical normalized record of $`(c, N)`: the residue of
+$`c \cdot p^{-v}` in $`[0, p^{N - v})`, computed from the unit part {name}`Padic.unitPart` of $`c`.
+It is $`0` when $`v = N` and lies in $`[1, p^{N - v})`, prime to {lean}`p`, when $`v < N`. -/
 noncomputable def normalizedResidue (E : PadicEnclosure p x) : ℕ :=
   (Padic.unitPart (E.center : ℚ_[p])).appr (E.prec - E.normalizedVal).toNat
 
@@ -234,7 +241,7 @@ theorem normalizedResidue_of_center_eq_zero (E : PadicEnclosure p x) (h : E.cent
     E.normalizedResidue = 0 :=
   E.normalizedResidue_eq_zero_of_eq (E.normalizedVal_of_center_eq_zero h)
 
-/-- The centre `p ^ v * s` of the canonical normalized record. -/
+/-- The centre $`p^v \cdot s` of the canonical normalized record. -/
 noncomputable def normalizedCenter (E : PadicEnclosure p x) : ℚ :=
   (p : ℚ) ^ E.normalizedVal * E.normalizedResidue
 
@@ -242,13 +249,13 @@ theorem normalizedCenter_def (E : PadicEnclosure p x) :
     E.normalizedCenter = (p : ℚ) ^ E.normalizedVal * E.normalizedResidue :=
   (rfl)
 
-/-- In `ℚ_[p]`, the normalized centre is `p ^ v * s`. -/
+/-- In $`\mathbb{Q}_p`, the normalized centre is $`p^v \cdot s`. -/
 @[simp]
 theorem ratCast_normalizedCenter (E : PadicEnclosure p x) :
     (E.normalizedCenter : ℚ_[p]) = (p : ℚ_[p]) ^ E.normalizedVal * E.normalizedResidue := by
   simp [normalizedCenter_def]
 
-/-- Below the precision, `c - p ^ v * s = p ^ v * (u - s)` for the unit part `u` of `c`. -/
+/-- Below the precision, $`c - p^v \cdot s = p^v \cdot (u - s)` for the unit part $`u` of $`c`. -/
 private theorem norm_center_sub_zpow_mul (E : PadicEnclosure p x) (h : E.normalizedVal < E.prec)
     (s : ℕ) : ‖(E.center : ℚ_[p]) - (p : ℚ_[p]) ^ E.normalizedVal * s‖ =
       (p : ℝ) ^ (-E.normalizedVal) * ‖Padic.unitPart (E.center : ℚ_[p]) - s‖ := by
@@ -290,7 +297,7 @@ theorem closedBall_normalizedCenter (E : PadicEnclosure p x) :
     (by rw [Metric.mem_closedBall, dist_eq_norm]
         exact E.norm_center_sub_normalizedCenter_le)
 
-/-- The enclosure of `x` given by the canonical normalized record: centre `p ^ v * s`, same
+/-- The enclosure of {lean}`x` given by the canonical normalized record: centre $`p^v \cdot s`, same
 precision. -/
 noncomputable def normalize (E : PadicEnclosure p x) : PadicEnclosure p x :=
   E.ofNormSubLe E.normalizedCenter E.norm_center_sub_normalizedCenter_le
@@ -304,7 +311,7 @@ theorem normalize_prec (E : PadicEnclosure p x) : E.normalize.prec = E.prec :=
   (rfl)
 
 /-- The residue component is characterized by its defining congruence: it is the unique
-`s < p ^ (N - v)` with `‖c - p ^ v * s‖ ≤ p ^ (-N)`. -/
+$`s < p^{N - v}` with $`\|c - p^v \cdot s\| \le p^{-N}`. -/
 theorem normalizedResidue_eq_of_norm_sub_le (E : PadicEnclosure p x) {s : ℕ}
     (hs : s < p ^ (E.prec - E.normalizedVal).toNat)
     (h : ‖(E.center : ℚ_[p]) - (p : ℚ_[p]) ^ E.normalizedVal * s‖ ≤ (p : ℝ) ^ (-E.prec)) :
@@ -324,7 +331,8 @@ theorem normalizedResidue_eq_of_norm_sub_le (E : PadicEnclosure p x) {s : ℕ}
     rw [E.normalizedResidue_eq_zero_of_eq heq]
     omega
 
-/-- In the case `v < N`, the residue component is prime to `p`, and in particular positive. -/
+/-- In the case $`v < N`, the residue component is prime to {lean}`p`, and in particular positive.
+-/
 theorem coprime_normalizedResidue (E : PadicEnclosure p x) (h : E.normalizedVal < E.prec) :
     E.normalizedResidue.Coprime p := by
   have hc := (E.normalizedVal_lt_prec_iff.mp h).1
@@ -347,9 +355,9 @@ theorem normalizedResidue_pos (E : PadicEnclosure p x) (h : E.normalizedVal < E.
   rw [Nat.eq_zero_of_not_pos h0, Nat.coprime_zero_left] at this
   exact hp.out.one_lt.ne' this
 
-/-- **Canonicity of the normalized record.** Two enclosures of the same precision, possibly of
+/-- *Canonicity of the normalized record.* Two enclosures of the same precision, possibly of
 different numbers, have the same normalized record exactly when they denote the same ball, that
-is, when their centres are at distance at most `p ^ (-N)`. -/
+is, when their centres are at distance at most $`p^{-N}`. -/
 theorem normalizedVal_eq_and_normalizedResidue_eq_iff {y : ℚ_[p]} (E : PadicEnclosure p x)
     (F : PadicEnclosure p y) (hN : E.prec = F.prec) :
     E.normalizedVal = F.normalizedVal ∧ E.normalizedResidue = F.normalizedResidue ↔
@@ -403,9 +411,9 @@ end PadicEnclosure
 
 /-! ### Examples
 
-At `p = 3`: the zero-centred enclosure `(0, 2)` encloses `9 ≠ 0`, and its normalized record is
-`(2, 2, 0)` although `padicValRat 3 0 = 0`; the enclosure `(5, 1)` has normalized record
-`(1, 0, 2)`, since the balls of radius `1/3` about `5` and about `2` coincide. -/
+At $`p = 3`: the zero-centred enclosure $`(0, 2)` encloses $`9 \ne 0`, and its normalized record is
+$`(2, 2, 0)` although {lean}`padicValRat 3 0 = 0`; the enclosure $`(5, 1)` has normalized record
+$`(1, 0, 2)`, since the balls of radius $`1/3` about $`5` and about $`2` coincide. -/
 
 -- The zero-centred enclosure `(0, 2)` of `9` at `p = 3`.
 noncomputable example : PadicEnclosure 3 (9 : ℚ_[3]) where

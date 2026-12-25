@@ -11,18 +11,20 @@ import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.ThetaLift.GainLoss.Basic
 
+set_option doc.verso true
+
 /-!
 # Summing the local losses in the Frobenius gain comparison
 
-The gain comparison charges three local errors: an extra cost from primes below the
-intermediate cutoff, a rounded logarithm per top, and a floor cost per lift that is
-not multiplied by the number of tops. The all-prime costs fit within `b = exp (x ^ ε)`:
-the cutoff is at most a polynomial times `exp (x ^ (ε / 3))`, and the remaining factors
-in the costs are polynomially bounded. Thus a budget `B * b` for the extra cost bounds the
-weighted total local loss above by `2 * (B + 9 * C) * m * P * b`, for `P` tops and `m` lifts.
+The gain comparison charges three local errors: an extra cost from primes below the intermediate
+cutoff, a rounded logarithm per top, and a floor cost per lift that is not multiplied by the number
+of tops. The all-prime costs fit within $`b = \exp (x^{\varepsilon})`: the cutoff is at most a
+polynomial times $`\exp (x^{\varepsilon / 3})`, and the remaining factors in the costs are
+polynomially bounded. Thus a budget $`B \cdot b` for the extra cost bounds the weighted total local
+loss above by $`2 \cdot (B + 9 \cdot C) \cdot m \cdot P \cdot b`, for $`P` tops and $`m` lifts.
 
 The loss decomposition is that of Levent Alpöge's
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in
+the source's declaration Formalism.RankGapBounds.WeightedMeanData.Data.LoP in
 [`MeanBoundSecondForm.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
@@ -34,7 +36,7 @@ open Asymptotics Filter Finset Real
 
 namespace TauCeti
 
-/-- The two costs extending to the full prime cutoff share a single budget of `b`. -/
+/-- The two costs extending to the full prime cutoff share a single budget of $`b`. -/
 private theorem eventually_thetaChain_rounding_add_floor_budget_le {ε : ℝ} (hε : 0 < ε) (D : ℝ) :
     ∀ᶠ x : ℝ in atTop,
       let b := exp (x ^ ε)
@@ -78,12 +80,12 @@ private theorem eventually_thetaChain_rounding_add_floor_budget_le {ε : ℝ} (h
         exact pow_le_pow_right₀ hu (by decide : 2 + 2 ≤ 5)
       linarith only [hu₃, hu₄]
 
-/-- Uniform local-loss budget for the Frobenius Riesz comparison. Here `P` is the positive
-number of tops, `m` the number of lifts, `f` the number of places, `N` the final ambient rank,
-and `L` the coefficient of the common rounded-log cost before multiplication by `C`.
-The extra cost `short` has budget `B * b`. A local loss dominated by these three costs
-satisfies the weighted budget with constant `2 * (B + 9 * C)`, for any subset of primes up to
-`X`. The large-scale threshold is uniform in the prime set, counts, ranks and cost functions. -/
+/-- Uniform local-loss budget for the Frobenius Riesz comparison. Here $`P` is the positive number
+of tops, $`m` the number of lifts, $`f` the number of places, $`N` the final ambient rank, and $`L`
+the coefficient of the common rounded-log cost before multiplication by $`C`. The extra cost
+$`\operatorname{short}` has budget $`B \cdot b`. A local loss dominated by these three costs
+satisfies the weighted budget with constant $`2 \cdot (B + 9 \cdot C)`, for any subset of primes up
+to $`X`. The large-scale threshold is uniform in the prime set, counts, ranks and cost functions. -/
 theorem eventually_sum_two_log_mul_frobenius_local_loss_le {ε : ℝ} (hε : 0 < ε) (D : ℝ) :
     ∀ᶠ x : ℝ in atTop,
       let b := exp (x ^ ε)

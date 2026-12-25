@@ -19,66 +19,73 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.AbelSummation
 import TauCeti.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The summatory functions of the Möbius function at a real argument
 
 Explicit bounds for the Möbius function are stated for three summatory functions of a real
-variable `x`:
+variable $`x`:
 
-* the Mertens function `M(x) = ∑_{n ≤ x} μ(n)` (`TauCeti.moebiusSum`);
-* the logarithmic sum `m(x) = ∑_{n ≤ x} μ(n) / n` (`TauCeti.moebiusDivSum`);
-* the logarithmically weighted sum `ℓ(x) = ∑_{n ≤ x} μ(n) log (x / n) / n`
-  (`TauCeti.moebiusLogSum`), which Ramaré writes as `m` with a caron.
+* the Mertens function $`M(x) = \sum_{n \le x} \mu(n)` ({forward}`TauCeti.moebiusSum`);
+* the logarithmic sum $`m(x) = \sum_{n \le x} \mu(n) / n` ({forward}`TauCeti.moebiusDivSum`);
+* the logarithmically weighted sum $`\mathcal{l}(x) = \sum_{n \le x} \mu(n) \log (x / n) / n`
+  ({forward}`TauCeti.moebiusLogSum`), which Ramaré writes as $`m` with a caron.
 
-Each sum runs over the natural numbers in `Finset.Icc 1 ⌊x⌋₊`, so all three vanish for `x < 1`,
-and `M` and `m` are step functions, constant on each `[N, N + 1)`. The weighted
-sum `ℓ` is not a step function: it is the primitive `ℓ(x) = ∫_1^x m(t) / t dt`, hence
-continuous on all of `ℝ` and differentiable off the natural numbers with derivative `m(x) / x`.
+Each sum runs over the natural numbers in {forward_lean}`Finset.Icc 1 ⌊(x : ℝ)⌋₊`, so all three
+vanish for $`x < 1`, and $`M` and $`m` are step functions, constant on each $`[N, N + 1)`. The
+weighted sum $`\mathcal{l}` is not a step function: it is the primitive
+$`\mathcal{l}(x) = \int_1^x m(t) / t dt`, hence continuous on all of $`\mathbb{R}` and
+differentiable off the natural numbers with derivative $`m(x) / x`.
 
-This file records how the three are related. Abel summation against `1 / t` writes `m` through
-`M`, and Abel summation against `log (x / t) / t` writes `ℓ` through `M`:
-`m(x) = M(x) / x + ∫_1^x M(t) / t² dt` and
-`ℓ(x) = ∫_1^x M(t) log (x / t) / t² dt + ∫_1^x M(t) / t² dt`.
-These are the identities through which explicit bounds for `M` are carried over to `m` and `ℓ`
-(Balazard's and Ramaré's conversion inequalities). Finally, `μ * ζ = 1` summed against an
-arbitrary weight `w` gives `∑_{n ≤ x} μ(n) ∑_{m ≤ x / n} w(nm) = w(1)` for `x ≥ 1`. Its case
-`w = 1` is Meissel's identity `∑_{n ≤ x} μ(n) ⌊x / n⌋ = 1`, the starting point of the elementary
-bounds for `M` and `m`; smooth weights give MacLeod's identities.
+This file records how the three are related. Abel summation against $`1 / t` writes $`m` through
+$`M`, and Abel summation against $`\log (x / t) / t` writes $`\mathcal{l}` through $`M`:
+$`m(x) = M(x) / x + \int_1^x M(t) / t^2 dt` and
+$`\mathcal{l}(x) = \int_1^x M(t) \log (x / t) / t^2 dt + \int_1^x M(t) / t^2 dt`. These are the
+identities through which explicit bounds for $`M` are carried over to $`m` and $`\mathcal{l}`
+(Balazard's and Ramaré's conversion inequalities). Finally, $`\mu \cdot \zeta = 1` summed against an
+arbitrary weight $`w` gives $`\sum_{n \le x} \mu(n) \sum_{m \le x / n} w(nm) = w(1)` for $`x \ge 1`.
+Its case $`w = 1` is Meissel's identity $`\sum_{n \le x} \mu(n) \lfloor x / n\rfloor = 1`, the
+starting point of the elementary bounds for $`M` and $`m`; smooth weights give MacLeod's identities.
 
-The integral identities hold for every real `x`: below `1` both sides vanish, as every sum is
-empty and every integrand vanishes on `[x, 1)`.
+The integral identities hold for every real $`x`: below $`1` both sides vanish, as every sum is
+empty and every integrand vanishes on $`[x, 1)`.
 
 Exchanging a Möbius sum with an integral,
-`∑_{n ≤ x} μ(n) ∫_1^{x / n} g = ∫_1^x M(x / t) g(t) dt` for `x ≥ 0`, writes a sum
-`∑_{n ≤ x} μ(n) G(x / n)` with `G(1) = 0` as an integral of `M(x / t)` against `G'`.
+$`\sum_{n \le x} \mu(n) \int_1^{x / n} g = \int_1^x M(x / t) g(t) dt` for $`x \ge 0`, writes a sum
+$`\sum_{n \le x} \mu(n) G(x / n)` with $`G(1) = 0` as an integral of $`M(x / t)` against $`G'`.
 
 ## Main declarations
 
-* `TauCeti.moebiusSum`, `TauCeti.moebiusDivSum`, `TauCeti.moebiusLogSum`: `M`, `m` and `ℓ`.
-* `TauCeti.moebiusSum_natCast`, `TauCeti.moebiusSum_natFloor`, `TauCeti.moebiusSum_natCast_add_one`
-  and their analogues for `m`: agreement with the sums over `Finset.Icc 1 N`, constancy on
-  `[N, N + 1)` and the jump `μ(N + 1)`.
-* `TauCeti.abs_moebiusSum_le`: the trivial bound `|M(x)| ≤ x` for `x ≥ 0`.
-* `TauCeti.moebiusLogSum_eq_moebiusDivSum_mul_log_sub`:
-  `ℓ(x) = m(x) log x - ∑_{n ≤ x} μ(n) log n / n`.
-* `TauCeti.moebiusDivSum_eq_div_add_integral`: `m(x) = M(x) / x + ∫_1^x M(t) / t² dt`.
-* `TauCeti.moebiusLogSum_eq_integral`: `ℓ(x) = ∫_1^x m(t) / t dt`.
-* `TauCeti.moebiusLogSum_eq_integral_moebiusSum`: `ℓ` through `M`.
-* `TauCeti.intervalIntegrable_moebiusSum_mul`: `M(t) f(t)` is interval integrable between any two
-  reals for `f` locally integrable on `[1, ∞)`.
-* `TauCeti.continuous_moebiusLogSum`, `TauCeti.hasDerivAt_moebiusLogSum`: `ℓ` is continuous, with
-  derivative `m(x) / x` off the natural numbers.
-* `TauCeti.sum_moebius_mul_sum_Icc_natFloor_div`: `∑_{n ≤ x} μ(n) ∑_{m ≤ x / n} w(nm) = w(1)`.
-* `TauCeti.sum_moebius_mul_natFloor_div`: Meissel's identity `∑_{n ≤ x} μ(n) ⌊x / n⌋ = 1`.
-* `TauCeti.sum_moebius_mul_integral_div_eq_integral`:
-  `∑_{n ≤ x} μ(n) ∫_1^{x / n} g = ∫_1^x M(x / t) g(t) dt` for `x ≥ 0`.
+* {forward}`TauCeti.moebiusSum`, {forward}`TauCeti.moebiusDivSum`, {forward}`TauCeti.moebiusLogSum`:
+  $`M`, $`m` and $`\mathcal{l}`.
+* {forward}`TauCeti.moebiusSum_natCast`, {forward}`TauCeti.moebiusSum_natFloor`,
+  {forward}`TauCeti.moebiusSum_natCast_add_one` and their analogues for $`m`: agreement with the
+  sums over {forward_lean}`Finset.Icc 1 N`, constancy on $`[N, N + 1)` and the jump $`\mu(N + 1)`.
+* {forward}`TauCeti.abs_moebiusSum_le`: the trivial bound $`|M(x)| \le x` for $`x \ge 0`.
+* {forward}`TauCeti.moebiusLogSum_eq_moebiusDivSum_mul_log_sub`:
+  $`\mathcal{l}(x) = m(x) \log x - \sum_{n \le x} \mu(n) \log n / n`.
+* {forward}`TauCeti.moebiusDivSum_eq_div_add_integral`: $`m(x) = M(x) / x + \int_1^x M(t) / t^2 dt`.
+* {forward}`TauCeti.moebiusLogSum_eq_integral`: $`\mathcal{l}(x) = \int_1^x m(t) / t dt`.
+* {forward}`TauCeti.moebiusLogSum_eq_integral_moebiusSum`: $`\mathcal{l}` through $`M`.
+* {forward}`TauCeti.intervalIntegrable_moebiusSum_mul`: $`M(t) f(t)` is interval integrable between
+  any two reals for $`f` locally integrable on $`[1, \infty)`.
+* {forward}`TauCeti.continuous_moebiusLogSum`, {forward}`TauCeti.hasDerivAt_moebiusLogSum`:
+  $`\mathcal{l}` is continuous, with derivative $`m(x) / x` off the natural numbers.
+* {forward}`TauCeti.sum_moebius_mul_sum_Icc_natFloor_div`:
+  $`\sum_{n \le x} \mu(n) \sum_{m \le x / n} w(nm) = w(1)`.
+* {forward}`TauCeti.sum_moebius_mul_natFloor_div`: Meissel's identity
+  $`\sum_{n \le x} \mu(n) \lfloor x / n\rfloor = 1`.
+* {forward}`TauCeti.sum_moebius_mul_integral_div_eq_integral`:
+  $`\sum_{n \le x} \mu(n) \int_1^{x / n} g = \int_1^x M(x / t) g(t) dt` for $`x \ge 0`.
 
 ## References
 
-* M. Balazard, *Elementary remarks on Möbius' function*, Proc. Steklov Inst. Math. 276 (2012),
+* M. Balazard, _Elementary remarks on Möbius' function_, Proc. Steklov Inst. Math. 276 (2012),
   33–39, equation (1) (Meissel's identity).
-* O. Ramaré, *Explicit estimates on several summatory functions involving the Moebius function*,
+* O. Ramaré, _Explicit estimates on several summatory functions involving the Moebius function_,
   Math. Comp. 84 (2015), 1359–1387.
 -/
 
@@ -94,100 +101,102 @@ variable {x : ℝ}
 
 /-! ### The three summatory functions -/
 
-/-- The Mertens function `M(x) = ∑_{n ≤ x} μ(n)` at a real argument; the sum runs over
-`Finset.Icc 1 ⌊x⌋₊`, so `M(x) = 0` for `x < 1`. -/
+/-- The Mertens function $`M(x) = \sum_{n \le x} \mu(n)` at a real argument; the sum runs over
+{lean}`Finset.Icc 1 ⌊x⌋₊`, so $`M(x) = 0` for $`x < 1`. -/
 noncomputable def moebiusSum (x : ℝ) : ℝ :=
   ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ)
 
-/-- The logarithmic Möbius sum `m(x) = ∑_{n ≤ x} μ(n) / n` at a real argument; the sum runs over
-`Finset.Icc 1 ⌊x⌋₊`, so `m(x) = 0` for `x < 1`. -/
+/-- The logarithmic Möbius sum $`m(x) = \sum_{n \le x} \mu(n) / n` at a real argument; the sum runs
+over {lean}`Finset.Icc 1 ⌊x⌋₊`, so $`m(x) = 0` for $`x < 1`. -/
 noncomputable def moebiusDivSum (x : ℝ) : ℝ :=
   ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) / n
 
-/-- The logarithmically weighted Möbius sum `ℓ(x) = ∑_{n ≤ x} μ(n) log (x / n) / n` at a real
-argument; the sum runs over `Finset.Icc 1 ⌊x⌋₊`, so `ℓ(x) = 0` for `x < 1`. -/
+/-- The logarithmically weighted Möbius sum
+$`\mathcal{l}(x) = \sum_{n \le x} \mu(n) \log (x / n) / n` at a real argument; the sum runs over
+{lean}`Finset.Icc 1 ⌊x⌋₊`, so $`\mathcal{l}(x) = 0` for $`x < 1`. -/
 noncomputable def moebiusLogSum (x : ℝ) : ℝ :=
   ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * Real.log (x / n) / n
 
-/-- The defining sum of `M(x)`. -/
+/-- The defining sum of $`M(x)`. -/
 theorem moebiusSum_def (x : ℝ) : moebiusSum x = ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) := (rfl)
 
-/-- The defining sum of `m(x)`. -/
+/-- The defining sum of $`m(x)`. -/
 theorem moebiusDivSum_def (x : ℝ) : moebiusDivSum x = ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) / n := (rfl)
 
-/-- The defining sum of `ℓ(x)`. -/
+/-- The defining sum of $`\mathcal{l}(x)`. -/
 theorem moebiusLogSum_def (x : ℝ) :
     moebiusLogSum x = ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * Real.log (x / n) / n := (rfl)
 
-/-! ### Values below `1` and at the natural numbers -/
+/-! ### Values below $`1` and at the natural numbers -/
 
-/-- `M(x) = 0` for `x < 1`: the sum is empty. -/
+/-- $`M(x) = 0` for $`x < 1`: the sum is empty. -/
 theorem moebiusSum_of_lt_one (hx : x < 1) : moebiusSum x = 0 :=
   sum_Icc_one_natFloor_eq_zero _ hx
 
-/-- `m(x) = 0` for `x < 1`: the sum is empty. -/
+/-- $`m(x) = 0` for $`x < 1`: the sum is empty. -/
 theorem moebiusDivSum_of_lt_one (hx : x < 1) : moebiusDivSum x = 0 :=
   sum_Icc_one_natFloor_eq_zero _ hx
 
-/-- `ℓ(x) = 0` for `x < 1`: the sum is empty. -/
+/-- $`\mathcal{l}(x) = 0` for $`x < 1`: the sum is empty. -/
 theorem moebiusLogSum_of_lt_one (hx : x < 1) : moebiusLogSum x = 0 :=
   sum_Icc_one_natFloor_eq_zero _ hx
 
-/-- At a natural number `N`, `M(N)` is the sum of `μ` over `Finset.Icc 1 N`. -/
+/-- At a natural number {lean}`N`, $`M(N)` is the sum of $`\mu` over {lean}`Finset.Icc 1 N`. -/
 @[simp]
 theorem moebiusSum_natCast (N : ℕ) : moebiusSum N = ∑ n ∈ Icc 1 N, (μ n : ℝ) := by
   simp [moebiusSum]
 
-/-- At a natural number `N`, `m(N)` is the sum of `μ(n) / n` over `Finset.Icc 1 N`. -/
+/-- At a natural number {lean}`N`, $`m(N)` is the sum of $`\mu(n) / n` over {lean}`Finset.Icc 1 N`.
+-/
 @[simp]
 theorem moebiusDivSum_natCast (N : ℕ) : moebiusDivSum N = ∑ n ∈ Icc 1 N, (μ n : ℝ) / n := by
   simp [moebiusDivSum]
 
-/-- `M` is constant on each interval `[N, N + 1)`: `M(x) = M(⌊x⌋₊)`. -/
+/-- $`M` is constant on each interval $`[N, N + 1)`: $`M(x) = M(\lfloor x\rfloor_+)`. -/
 @[simp high]
 theorem moebiusSum_natFloor (x : ℝ) : moebiusSum ⌊x⌋₊ = moebiusSum x := by
   simp [moebiusSum]
 
-/-- `m` is constant on each interval `[N, N + 1)`: `m(x) = m(⌊x⌋₊)`. -/
+/-- $`m` is constant on each interval $`[N, N + 1)`: $`m(x) = m(\lfloor x\rfloor_+)`. -/
 @[simp high]
 theorem moebiusDivSum_natFloor (x : ℝ) : moebiusDivSum ⌊x⌋₊ = moebiusDivSum x := by
   simp [moebiusDivSum]
 
-/-- `M` jumps by `μ(N + 1)` at `N + 1`. -/
+/-- $`M` jumps by $`\mu(N + 1)` at $`N + 1`. -/
 theorem moebiusSum_natCast_add_one (N : ℕ) :
     moebiusSum (N + 1) = moebiusSum N + μ (N + 1) := by
   rw [← Nat.cast_add_one, moebiusSum_natCast, moebiusSum_natCast,
     Finset.sum_Icc_succ_top (Nat.le_add_left 1 N)]
 
-/-- `m` jumps by `μ(N + 1) / (N + 1)` at `N + 1`. -/
+/-- $`m` jumps by $`\mu(N + 1) / (N + 1)` at $`N + 1`. -/
 theorem moebiusDivSum_natCast_add_one (N : ℕ) :
     moebiusDivSum (N + 1) = moebiusDivSum N + μ (N + 1) / (N + 1) := by
   rw [← Nat.cast_add_one, moebiusDivSum_natCast, moebiusDivSum_natCast,
     Finset.sum_Icc_succ_top (Nat.le_add_left 1 N)]
 
-/-- `M(1) = μ(1) = 1`. -/
+/-- $`M(1) = \mu(1) = 1`. -/
 @[simp]
 theorem moebiusSum_one : moebiusSum 1 = 1 := by
   simpa using moebiusSum_natCast 1
 
-/-- The trivial bound `|M(x)| ≤ x` for `x ≥ 0`, as `|μ(n)| ≤ 1`. -/
+/-- The trivial bound $`|M(x)| \le x` for $`x \ge 0`, as $`|\mu(n)| \le 1`. -/
 theorem abs_moebiusSum_le (hx : 0 ≤ x) : |moebiusSum x| ≤ x := by
   rw [moebiusSum_def]
   exact abs_sum_Icc_one_natFloor_le (fun _ ↦ mod_cast ArithmeticFunction.abs_moebius_le_one) hx
 
-/-- `m(1) = μ(1) = 1`. -/
+/-- $`m(1) = \mu(1) = 1`. -/
 @[simp]
 theorem moebiusDivSum_one : moebiusDivSum 1 = 1 := by
   simpa using moebiusDivSum_natCast 1
 
-/-- `ℓ(1) = μ(1) log 1 = 0`. -/
+/-- $`\mathcal{l}(1) = \mu(1) \log 1 = 0`. -/
 @[simp]
 theorem moebiusLogSum_one : moebiusLogSum 1 = 0 := by
   simp [moebiusLogSum]
 
-/-! ### `ℓ` through `m` and `M`, and `m` through `M` -/
+/-! ### $`\mathcal{l}` through $`m` and $`M`, and $`m` through $`M` -/
 
-/-- `ℓ(x) = m(x) log x - ∑_{n ≤ x} μ(n) log n / n`. -/
+/-- $`\mathcal{l}(x) = m(x) \log x - \sum_{n \le x} \mu(n) \log n / n`. -/
 theorem moebiusLogSum_eq_moebiusDivSum_mul_log_sub (x : ℝ) :
     moebiusLogSum x =
       moebiusDivSum x * Real.log x - ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * Real.log n / n := by
@@ -199,7 +208,8 @@ theorem moebiusLogSum_eq_moebiusDivSum_mul_log_sub (x : ℝ) :
   rw [Real.log_div (by positivity) hn0]
   ring
 
-/-- Abel summation against `1 / t`: `m(x) = M(x) / x + ∫_1^x M(t) / t² dt` for every real `x`. -/
+/-- Abel summation against $`1 / t`: $`m(x) = M(x) / x + \int_1^x M(t) / t^2 dt` for every real
+{lean}`x`. -/
 theorem moebiusDivSum_eq_div_add_integral (x : ℝ) :
     moebiusDivSum x = moebiusSum x / x + ∫ t in (1 : ℝ)..x, moebiusSum t / t ^ 2 := by
   have h := sum_Icc_rpow_mul_eq (fun n ↦ (μ n : ℝ)) (-1) x
@@ -209,8 +219,8 @@ theorem moebiusDivSum_eq_div_add_integral (x : ℝ) :
   simp only [Real.rpow_neg_one, hpow, neg_one_mul, sub_neg_eq_add, ← div_eq_inv_mul] at h
   simpa only [moebiusDivSum, moebiusSum] using h
 
-/-- `ℓ(x) = ∫_1^x m(t) / t dt` for every real `x`: `ℓ` is the primitive of `m(t) / t`
-vanishing at `1`. -/
+/-- $`\mathcal{l}(x) = \int_1^x m(t) / t dt` for every real {lean}`x`: $`\mathcal{l}` is the
+primitive of $`m(t) / t` vanishing at $`1`. -/
 theorem moebiusLogSum_eq_integral (x : ℝ) :
     moebiusLogSum x = ∫ t in (1 : ℝ)..x, moebiusDivSum t / t := by
   rcases lt_or_ge x 1 with hx | hx
@@ -232,16 +242,17 @@ theorem moebiusLogSum_eq_integral (x : ℝ) :
   rw [hsum, habel, mul_comm, sub_sub_cancel]
   exact setIntegral_congr_fun measurableSet_Ioc fun t _ ↦ by rw [moebiusDivSum, div_eq_inv_mul]
 
-/-- `M(t)`, weighted by a function locally integrable on `[1, ∞)`, is interval integrable between
-any two reals. -/
+/-- $`M(t)`, weighted by a function locally integrable on $`[1, \infty)`, is interval integrable
+between any two reals. -/
 theorem intervalIntegrable_moebiusSum_mul {f : ℝ → ℝ}
     (hf : LocallyIntegrableOn f (Set.Ici 1))
     (a b : ℝ) : IntervalIntegrable (fun t ↦ moebiusSum t * f t) volume a b := by
   simpa only [moebiusSum, mul_comm] using
     intervalIntegrable_mul_sum_Icc (fun n ↦ (μ n : ℝ)) hf a b
 
-/-- Abel summation against `log (x / t) / t`:
-`ℓ(x) = ∫_1^x M(t) log (x / t) / t² dt + ∫_1^x M(t) / t² dt` for every real `x`. -/
+/-- Abel summation against $`\log (x / t) / t`:
+$`\mathcal{l}(x) = \int_1^x M(t) \log (x / t) / t^2 dt + \int_1^x M(t) / t^2 dt` for every real
+{lean}`x`. -/
 theorem moebiusLogSum_eq_integral_moebiusSum (x : ℝ) :
     moebiusLogSum x = (∫ t in (1 : ℝ)..x, moebiusSum t * Real.log (x / t) / t ^ 2) +
       ∫ t in (1 : ℝ)..x, moebiusSum t / t ^ 2 := by
@@ -295,9 +306,10 @@ theorem moebiusLogSum_eq_integral_moebiusSum (x : ℝ) :
   rw [(hderiv t (by linarith [ht.1])).deriv, moebiusSum]
   ring
 
-/-! ### Regularity of `ℓ` -/
+/-! ### Regularity of $`\mathcal{l}` -/
 
-/-- `ℓ` is continuous on all of `ℝ`: it is the primitive of the locally integrable `m(t) / t`. -/
+/-- $`\mathcal{l}` is continuous on all of $`\mathbb{R}`: it is the primitive of the locally
+integrable $`m(t) / t`. -/
 theorem continuous_moebiusLogSum : Continuous moebiusLogSum := by
   have hc : ContinuousOn (fun t : ℝ ↦ t⁻¹) (Set.Ici 1) :=
     continuousOn_inv₀.mono fun t ht ↦ ne_of_gt (zero_lt_one.trans_le ht)
@@ -309,7 +321,7 @@ theorem continuous_moebiusLogSum : Continuous moebiusLogSum := by
     (intervalIntegrable_mul_sum_Icc (fun n ↦ (μ n : ℝ) / n)
       (hc.locallyIntegrableOn measurableSet_Ici)) 1
 
-/-- Off the natural numbers, `ℓ` is differentiable with derivative `m(x) / x`. -/
+/-- Off the natural numbers, $`\mathcal{l}` is differentiable with derivative $`m(x) / x`. -/
 theorem hasDerivAt_moebiusLogSum (hx : ∀ n : ℕ, x ≠ n) :
     HasDerivAt moebiusLogSum (moebiusDivSum x / x) x := by
   have hx0 : x ≠ 0 := by simpa using hx 0
@@ -323,9 +335,10 @@ theorem hasDerivAt_moebiusLogSum (hx : ∀ n : ℕ, x ≠ n) :
 
 /-! ### Meissel's identity -/
 
-/-- Möbius inversion over the hyperbola `nm ≤ x`: for every weight `w : ℕ → ℝ` and every real
-`x ≥ 1`, `∑_{n ≤ x} μ(n) ∑_{m ≤ x / n} w(nm) = w(1)`. This is `μ * ζ = 1` summed against `w`; the
-weight need not be multiplicative. -/
+/-- Möbius inversion over the hyperbola $`nm \le x`: for every weight
+$`w : \mathbb{N} \to \mathbb{R}` and every real $`x \ge 1`,
+$`\sum_{n \le x} \mu(n) \sum_{m \le x / n} w(nm) = w(1)`. This is $`\mu \cdot \zeta = 1` summed
+against {lean}`w`; the weight need not be multiplicative. -/
 theorem sum_moebius_mul_sum_Icc_natFloor_div (w : ℕ → ℝ) (hx : 1 ≤ x) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * ∑ m ∈ Icc 1 ⌊x / n⌋₊, w (n * m) = w 1 := by
   have h := ArithmeticFunction.sum_Ioc_mul_smul_eq_sum_sum (μ : ArithmeticFunction ℝ)
@@ -344,18 +357,19 @@ theorem sum_moebius_mul_sum_Icc_natFloor_div (w : ℕ → ℝ) (hx : 1 ≤ x) :
   have hm0 : m ≠ 0 := by have := (mem_Icc.mp hm).1; omega
   simp [ArithmeticFunction.natCoe_apply, hm0]
 
-/-- Meissel's identity `∑_{n ≤ x} μ(n) ⌊x / n⌋ = 1` for every real `x ≥ 1`, the summed form of
-`μ * ζ = 1`. -/
+/-- Meissel's identity $`\sum_{n \le x} \mu(n) \lfloor x / n\rfloor = 1` for every real $`x \ge 1`,
+the summed form of $`\mu \cdot \zeta = 1`. -/
 theorem sum_moebius_mul_natFloor_div (hx : 1 ≤ x) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * ⌊x / n⌋₊ = 1 := by
   simpa using sum_moebius_mul_sum_Icc_natFloor_div (fun _ ↦ 1) hx
 
-/-! ### Integrals against `M(x / t)` -/
+/-! ### Integrals against $`M(x / t)` -/
 
-/-- Exchanging a Möbius sum with an integral: for every real `x ≥ 0` and every `g` interval
-integrable on `[1, x]`, `∑_{n ≤ x} μ(n) ∫_1^{x / n} g(t) dt = ∫_1^x M(x / t) g(t) dt`. With `g` the
-derivative of a function `G` vanishing at `1`, the left side is `∑_{n ≤ x} μ(n) G(x / n)`. For
-`0 ≤ x < 1` both sides vanish. -/
+/-- Exchanging a Möbius sum with an integral: for every real $`x \ge 0` and every {lean}`g` interval
+integrable on $`[1, x]`,
+$`\sum_{n \le x} \mu(n) \int_1^{x / n} g(t) dt = \int_1^x M(x / t) g(t) dt`. With {lean}`g` the
+derivative of a function $`G` vanishing at $`1`, the left side is $`\sum_{n \le x} \mu(n) G(x / n)`.
+For $`0 \le x < 1` both sides vanish. -/
 theorem sum_moebius_mul_integral_div_eq_integral {g : ℝ → ℝ} (hx₀ : 0 ≤ x)
     (hg : IntervalIntegrable g volume 1 x) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, (μ n : ℝ) * ∫ t in (1 : ℝ)..x / n, g t =

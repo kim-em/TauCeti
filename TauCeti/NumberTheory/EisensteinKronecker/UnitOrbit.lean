@@ -23,29 +23,32 @@ Let $`K` be a number field, $`\Lambda \subseteq K` an $`\mathcal{O} K`-submodule
 lattice, in the convergence results), $`t \in K` and $`\Gamma \le (\mathcal{O} K)^x` a group of
 units of $`\mathcal{O} K`. Units preserve $`\Lambda`, so $`\Gamma` acts on the nonzero elements of
 the set $`\Lambda + \Gamma t`. For an algebraic infinity type $`\mu` of $`K`, with monomial
-`λ ↦ λ ^ μ = ∏_σ σ(λ) ^ μ(σ)`, the *Eisenstein series over unit orbits* is
+$`\lambda \mapsto \lambda^{\mu} = \prod_{\sigma} \sigma(\lambda)^{\mu(\sigma)}`, the *Eisenstein
+series over unit orbits* is
 
-`E^μ(t, s; Λ, Γ) = ∑'_{λ ∈ Γ \ (Λ + Γ t), λ ≠ 0} λ ^ μ / |N(λ)| ^ s`,
+$`E^{\mu}(t, s; \Lambda, \Gamma) = \sum'_{\lambda \in \Gamma \backslash (\Lambda + \Gamma t),\ \lambda \ne 0} \lambda^{\mu} / |N(\lambda)|^{s}`,
 
 a sum over one representative of each $`\Gamma`-orbit. When $`\mu` is trivial on $`\Gamma` the
 summand is constant on $`\Gamma`-orbits, because units have norm $`\pm 1`, so the series does not
 depend on the representatives. When $`K` is totally imaginary of degree $`2d` and
 $`\mu = \beta - \alpha` is critical for a CM type $`\Sigma`, with $`\alpha \ge 1` on $`\Sigma` and
-$`\beta \ge 0` on its complement, the monomial is `λ ^ μ = conj(λ) ^ β / λ ^ α`
-(`TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCriticalFor.coe_embeddingCharacter_apply`) and
-`|N(λ)| = ∏_{σ ∈ Σ} |σ(λ)| ^ 2`, so this is Kings and Sprang's series
-`E^{(β, α)}(t, s; Λ, Γ) = ∑' conj(λ) ^ β / (λ ^ α N(λ) ^ s)`. Kings and Sprang write the partial
-Hecke $`L`-functions of critical algebraic Hecke characters as such series, with $`t = 1` and
-$`\Gamma` the units congruent to $`1` modulo the conductor (Lemma 4.2); that identification is not
-made here.
+$`\beta \ge 0` on its complement, the monomial is
+$`\lambda^{\mu} = \operatorname{conj}(\lambda)^{\beta} / \lambda^{\alpha}`
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.InfinityType.Critical")}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCriticalFor.coe_embeddingCharacter_apply`)
+and $`|N(\lambda)| = \prod_{\sigma \in \Sigma} |\sigma(\lambda)|^{2}`, so this is Kings and Sprang's
+series
+$`E^{(\beta, \alpha)}(t, s; \Lambda, \Gamma) = \sum' \operatorname{conj}(\lambda)^{\beta} / (\lambda^{\alpha} N(\lambda)^{s})`.
+Kings and Sprang write the partial Hecke $`L`-functions of critical algebraic Hecke characters as
+such series, with $`t = 1` and $`\Gamma` the units congruent to $`1` modulo the conductor (Lemma
+4.2); that identification is not made here.
 
 ## Main definitions
 
-* `TauCeti.EisensteinKronecker.unitOrbitTerm μ s λ`: the summand `λ ^ μ |N(λ)| ^ (-s)` at a
-  nonzero `λ`.
-* `TauCeti.EisensteinKronecker.unitOrbitSupport Γ Λ t`: the nonzero elements of
+* {forward}`TauCeti.EisensteinKronecker.unitOrbitTerm` μ s λ: the summand
+  $`\lambda^{\mu} |N(\lambda)|^{-s}` at a nonzero $`\lambda`.
+* {forward}`TauCeti.EisensteinKronecker.unitOrbitSupport` Γ Λ t: the nonzero elements of
   $`\Lambda + \Gamma t`.
-* `TauCeti.EisensteinKronecker.unitOrbitSeries μ Γ Λ t s`: the sum of the summand over one
+* {forward}`TauCeti.EisensteinKronecker.unitOrbitSeries` μ Γ Λ t s: the sum of the summand over one
   representative of each $`\Gamma`-orbit of nonzero elements of $`\Lambda + \Gamma t`.
 
 ## Main results
@@ -61,12 +64,13 @@ made here.
   {forward}`TauCeti.EisensteinKronecker.unitOrbitSeries_smul_of_mem`: the series depends only on the
   $`\Gamma`-orbit of $`t` modulo $`\Lambda`.
 * {forward}`TauCeti.EisensteinKronecker.unitOrbitSeries_map_mulLeft`: homothety,
-  `E^μ(c t, s; c Λ, Γ) = c ^ μ |N(c)| ^ (-s) E^μ(t, s; Λ, Γ)`.
+  $`E^{\mu}(c t, s; c \Lambda, \Gamma) = c^{\mu} |N(c)|^{-s} E^{\mu}(t, s; \Lambda, \Gamma)`.
 * {forward}`TauCeti.EisensteinKronecker.sum_unitOrbitSeries_of_le`: change of unit group. If the
   $`t'_i` represent the $`\Gamma'`-orbits of $`\Gamma t` modulo $`\Lambda`, then
-  `∑_i E^μ(t'_i, s; Λ, Γ') = [Γ : Γ'] E^μ(t, s; Λ, Γ)`.
+  $`\sum_i E^{\mu}(t'_i, s; \Lambda, \Gamma') = [\Gamma : \Gamma'] E^{\mu}(t, s; \Lambda, \Gamma)`.
 * {forward}`TauCeti.EisensteinKronecker.unitOrbitSeries_of_le`: if $`\Gamma` fixes $`t` modulo
-  $`\Lambda`, then `E^μ(t, s; Λ, Γ') = [Γ : Γ'] E^μ(t, s; Λ, Γ)`.
+  $`\Lambda`, then
+  $`E^{\mu}(t, s; \Lambda, \Gamma') = [\Gamma : \Gamma'] E^{\mu}(t, s; \Lambda, \Gamma)`.
 
 ## Implementation notes
 
@@ -75,7 +79,7 @@ multiplication; every unit group $`\Gamma` acts through this action, and the ser
 indicator of $`\Lambda + \Gamma t` over the $`\Gamma`-orbits of $`K^x`. Absolute convergence reduces
 to the convergence of $`\sum_I N(I)^{-\sigma}` over the nonzero ideals for $`\sigma > 1`
 ({name}`TauCeti.summable_absNorm_rpow_ideal_iff`): after clearing a denominator $`d`, the orbit of
-the full unit group through `λ` is determined by the ideal `(d λ)`
+the full unit group through $`\lambda` is determined by the ideal $`(d \lambda)`
 ({name}`TauCeti.summable_indicator_isInteger_abs_norm_rpow_of_one_lt`), and each orbit of the full
 unit group is the union of $`[\mathcal{O}^x : \Gamma]` orbits of $`\Gamma`
 ({name}`TauCeti.MulAction.hasSum_orbitRelQuotient_of_le`).
@@ -148,8 +152,9 @@ variable [NumberField K]
 
 /-! ### The summand -/
 
-/-- The summand `λ ^ μ |N(λ)| ^ (-s)` of the Eisenstein series over unit orbits at a nonzero
-`λ ∈ K`, where `λ ^ μ = ∏_σ σ(λ) ^ μ(σ)` is the monomial of the algebraic infinity type {lean}`μ`.
+/-- The summand $`\lambda^{\mu} |N(\lambda)|^{-s}` of the Eisenstein series over unit orbits at a
+nonzero $`\lambda \in K`, where $`\lambda^{\mu} = \prod_{\sigma} \sigma(\lambda)^{\mu(\sigma)}` is
+the monomial of the algebraic infinity type {lean}`μ`.
 -/
 def unitOrbitTerm (μ : AlgebraicInfinityType K) (s : ℂ) (x : Kˣ) : ℂ :=
   μ.embeddingCharacter x * ((|(Algebra.norm ℚ (x : K) : ℝ)| : ℝ) : ℂ) ^ (-s)
@@ -159,7 +164,7 @@ theorem unitOrbitTerm_def (μ : AlgebraicInfinityType K) (s : ℂ) (x : Kˣ) :
       μ.embeddingCharacter x * ((|(Algebra.norm ℚ (x : K) : ℝ)| : ℝ) : ℂ) ^ (-s) :=
   (rfl)
 
-/-- *The summand under units.* Multiplying `λ` by a unit {lean}`u` multiplies the summand by
+/-- *The summand under units.* Multiplying $`\lambda` by a unit {lean}`u` multiplies the summand by
 $`u^{\mu}`, since $`|N(u)| = 1`. -/
 theorem unitOrbitTerm_smul (μ : AlgebraicInfinityType K) (s : ℂ) (u : (𝓞 K)ˣ) (x : Kˣ) :
     unitOrbitTerm μ s (u • x) =
@@ -180,7 +185,7 @@ theorem unitOrbitTerm_smul_of_le_ker {μ : AlgebraicInfinityType K} {Γ : Subgro
   rw [unitOrbitTerm_smul, h1, Units.val_one, one_mul]
 
 /-- *The absolute value of the summand.* If {lean}`μ` has constant conjugate sum {lean}`w`, the
-summand at `λ` has absolute value `|N(λ)| ^ (w / 2 - Re s)`. -/
+summand at $`\lambda` has absolute value $`|N(\lambda)|^{w / 2 - \operatorname{Re} s}`. -/
 theorem norm_unitOrbitTerm {μ : AlgebraicInfinityType K} {w : ℤ}
     (hw : ∀ σ : K →+* ℂ, μ σ + μ (conjugate σ) = w) (s : ℂ) (x : Kˣ) :
     ‖unitOrbitTerm μ s x‖ = |(Algebra.norm ℚ (x : K) : ℝ)| ^ ((w : ℝ) / 2 - s.re) := by
@@ -202,10 +207,10 @@ theorem indicator_unitOrbitTerm_smul {μ : AlgebraicInfinityType K}
 
 /-! ### The series -/
 
-/-- The *Eisenstein series over unit orbits* `E^μ(t, s; Λ, Γ)`: the sum of `λ ^ μ |N(λ)| ^ (-s)`
-over one representative `λ` of each {lean}`Γ`-orbit of nonzero elements of $`\Lambda + \Gamma t`.
-The representatives are the chosen {name}`Quotient.out`; when {lean}`μ` is trivial on {lean}`Γ` the
-value does not depend on that choice
+/-- The *Eisenstein series over unit orbits* $`E^{\mu}(t, s; \Lambda, \Gamma)`: the sum of
+$`\lambda^{\mu} |N(\lambda)|^{-s}` over one representative $`\lambda` of each {lean}`Γ`-orbit of
+nonzero elements of $`\Lambda + \Gamma t`. The representatives are the chosen {name}`Quotient.out`;
+when {lean}`μ` is trivial on {lean}`Γ` the value does not depend on that choice
 ({forward}`TauCeti.EisensteinKronecker.unitOrbitSeries_eq_tsum`). As a {name}`tsum`, it is the
 series' value only where the series converges
 ({forward}`TauCeti.EisensteinKronecker.summable_norm_indicator_unitOrbitTerm`). -/
@@ -230,7 +235,8 @@ theorem indicator_unitOrbitTerm_out_eq {μ : AlgebraicInfinityType K}
   exact (indicator_unitOrbitTerm_smul hμ s γ.property _).symm
 
 /-- *Independence of the representatives.* If {lean}`μ` is trivial on {lean}`Γ`, the series is the
-sum of `λ ^ μ |N(λ)| ^ (-s)` over any choice of representatives of the {lean}`Γ`-orbits. -/
+sum of $`\lambda^{\mu} |N(\lambda)|^{-s}` over any choice of representatives of the
+{lean}`Γ`-orbits. -/
 theorem unitOrbitSeries_eq_tsum {μ : AlgebraicInfinityType K}
     (hμ : Γ ≤ (μ.embeddingCharacter.comp (Units.map (algebraMap (𝓞 K) K).toMonoidHom)).ker)
     (s : ℂ) (r : MulAction.orbitRel.Quotient Γ Kˣ → Kˣ) (hr : ∀ q, Quotient.mk'' (r q) = q) :
@@ -251,7 +257,7 @@ theorem unitOrbitSeries_smul_of_mem (μ : AlgebraicInfinityType K) (s : ℂ) {γ
 /-! ### Absolute convergence -/
 
 /-- A common denominator for $`\Lambda + \Gamma t`: for fractional {lean}`Λ` there is a nonzero
-$`d \in \mathcal{O} K` with `d λ` integral for every `λ ∈ Λ + Γ t`. -/
+$`d \in \mathcal{O} K` with $`d \lambda` integral for every $`\lambda \in \Lambda + \Gamma t`. -/
 private theorem exists_isInteger_mul_of_mem_unitOrbitSupport (hΛ : IsFractional (𝓞 K)⁰ Λ) :
     ∃ d : 𝓞 K, d ≠ 0 ∧
       ∀ x ∈ unitOrbitSupport Γ Λ t, IsLocalization.IsInteger (𝓞 K) ((d : K) * x) := by
@@ -266,8 +272,9 @@ private theorem exists_isInteger_mul_of_mem_unitOrbitSupport (hΛ : IsFractional
   ring
 
 /-- *Absolute convergence.* Let {lean}`Γ` have finite index in the units, {lean}`Λ` be fractional
-and {lean}`μ` have constant conjugate sum `μ(σ) + μ(conj ∘ σ) = w`. Then the Eisenstein series over
-unit orbits converges absolutely for $`\operatorname{Re} s > 1 + w / 2`. -/
+and {lean}`μ` have constant conjugate sum
+$`\mu(\sigma) + \mu(\operatorname{conj} \circ \sigma) = w`. Then the Eisenstein series over unit
+orbits converges absolutely for $`\operatorname{Re} s > 1 + w / 2`. -/
 theorem summable_norm_indicator_unitOrbitTerm [Γ.FiniteIndex] (hΛ : IsFractional (𝓞 K)⁰ Λ)
     {μ : AlgebraicInfinityType K} {w : ℤ} (hw : ∀ σ : K →+* ℂ, μ σ + μ (conjugate σ) = w)
     {s : ℂ} (hs : 1 + (w : ℝ) / 2 < s.re) :
@@ -307,7 +314,7 @@ theorem summable_norm_indicator_unitOrbitTerm [Γ.FiniteIndex] (hΛ : IsFraction
 /-! ### Homothety -/
 
 /-- *Homothety.* For $`c \in K^x` and {lean}`μ` trivial on {lean}`Γ`,
-`E^μ(c t, s; c Λ, Γ) = c ^ μ |N(c)| ^ (-s) E^μ(t, s; Λ, Γ)`. -/
+$`E^{\mu}(c t, s; c \Lambda, \Gamma) = c^{\mu} |N(c)|^{-s} E^{\mu}(t, s; \Lambda, \Gamma)`. -/
 theorem unitOrbitSeries_map_mulLeft {μ : AlgebraicInfinityType K}
     (hμ : Γ ≤ (μ.embeddingCharacter.comp (Units.map (algebraMap (𝓞 K) K).toMonoidHom)).ker)
     (s : ℂ) (c : Kˣ) :
@@ -352,7 +359,8 @@ $`[\Gamma : \Gamma']` finite, and let $`t'_i` represent the {lean}`Γ'`-orbits o
 {lean}`Λ`: each $`t'_i` lies in $`\Gamma t + \Lambda`, every point of $`\Gamma t` is congruent
 modulo {lean}`Λ` to a point of some $`\Gamma' t'_i`, and distinct $`t'_i` lie in distinct
 {lean}`Γ'`-orbits modulo {lean}`Λ`. If {lean}`μ` is trivial on {lean}`Γ`, then in the half-plane of
-absolute convergence `∑_i E^μ(t'_i, s; Λ, Γ') = [Γ : Γ'] E^μ(t, s; Λ, Γ)`. -/
+absolute convergence
+$`\sum_i E^{\mu}(t'_i, s; \Lambda, \Gamma') = [\Gamma : \Gamma'] E^{\mu}(t, s; \Lambda, \Gamma)`. -/
 theorem sum_unitOrbitSeries_of_le {Γ' : Subgroup (𝓞 K)ˣ} (hΓ' : Γ' ≤ Γ) [Γ.FiniteIndex]
     [Γ'.IsFiniteRelIndex Γ] {μ : AlgebraicInfinityType K}
     (hμ : Γ ≤ (μ.embeddingCharacter.comp (Units.map (algebraMap (𝓞 K) K).toMonoidHom)).ker)
@@ -403,7 +411,7 @@ theorem sum_unitOrbitSeries_of_le {Γ' : Subgroup (𝓞 K)ˣ} (hΓ' : Γ' ≤ Γ
 /-- *Change of unit group when {lean}`Γ` fixes {lean}`t` modulo {lean}`Λ`.* If $`\gamma t \equiv t`
 modulo {lean}`Λ` for every $`\gamma \in \Gamma`, then for $`\Gamma' \le \Gamma` of finite index and
 {lean}`μ` trivial on {lean}`Γ`, in the half-plane of absolute convergence
-`E^μ(t, s; Λ, Γ') = [Γ : Γ'] E^μ(t, s; Λ, Γ)`. -/
+$`E^{\mu}(t, s; \Lambda, \Gamma') = [\Gamma : \Gamma'] E^{\mu}(t, s; \Lambda, \Gamma)`. -/
 theorem unitOrbitSeries_of_le {Γ' : Subgroup (𝓞 K)ˣ} (hΓ' : Γ' ≤ Γ) [Γ.FiniteIndex]
     [Γ'.IsFiniteRelIndex Γ] {μ : AlgebraicInfinityType K}
     (hμ : Γ ≤ (μ.embeddingCharacter.comp (Units.map (algebraMap (𝓞 K) K).toMonoidHom)).ker)

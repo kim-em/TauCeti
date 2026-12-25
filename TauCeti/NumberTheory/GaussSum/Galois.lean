@@ -14,43 +14,53 @@ import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.NumberTheory.GaussSum.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.RingTheory.RootsOfUnity.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The field of definition of a Gauss sum and the Galois action on it
 
-Let `χ` be a multiplicative and `ψ` an additive character of a finite commutative ring `R`, with
-values in a domain `R'`, such that `χ ^ m = 1` and `ψ ^ n = 1`, and let `μ` and `ζ` be primitive
-`m`-th and `n`-th roots of unity in `R'`. Every value of `χ` is `0` or a power of `μ`, and every
-value of `ψ` is a power of `ζ`, so the Gauss sum `g(χ, ψ)` lies in `ℤ[μ, ζ]`. Over a finite field
-`F` of characteristic `p`, with `ψ` primitive and `m` the order of `χ`, this is `ℤ[ζ_m, ζ_p]`, the
-ring of integers of `ℚ(ζ_{mp})` when `R' = ℂ`.
+Let $`\chi` be a multiplicative and $`\psi` an additive character of a finite commutative ring $`R`,
+with values in a domain $`R'`, such that $`\chi^m = 1` and $`\psi^n = 1`, and let $`\mu` and
+$`\zeta` be primitive $`m`-th and $`n`-th roots of unity in $`R'`. Every value of $`\chi` is $`0` or
+a power of $`\mu`, and every value of $`\psi` is a power of $`\zeta`, so the Gauss sum
+$`g(\chi, \psi)` lies in $`\mathbb{Z}[\mu, \zeta]`. Over a finite field $`F` of characteristic $`p`,
+with $`\psi` primitive and $`m` the order of $`\chi`, this is $`\mathbb{Z}[\zeta_m, \zeta_p]`, the
+ring of integers of $`\mathbb{Q}(\zeta_{mp})` when $`R' = \mathbb{C}`.
 
-A ring endomorphism `σ` of `R'` with `σ μ = μ ^ t` and `σ ζ = ζ ^ c` acts on the values by
-`σ ∘ χ = χ ^ t` and `σ ∘ ψ = ψ ^ c` (`MulChar.ringHomComp_eq_pow`,
-`MonoidHom.compAddChar_eq_pow`), and `ψ ^ c` is the shift `x ↦ ψ (c x)`. So if `c` is a unit of
-`R`, then `σ (g(χ, ψ)) = (χ ^ t)⁻¹ (c) g(χ ^ t, ψ)`; this needs only the action on the two
-characters, for values in any commutative ring (`TauCeti.map_gaussSum_of_compAddChar_eq_pow` in
-`TauCeti.NumberTheory.GaussSum.Basic`). The two special cases are an endomorphism `σ_c` that fixes
-`μ`, which multiplies `g(χ, ψ)` by `χ⁻¹ (c)`, and an endomorphism `τ_t` that fixes `ζ`, which
-sends `g(χ, ψ)` to `g(χ ^ t, ψ)`.
+A ring endomorphism $`\sigma` of $`R'` with $`\sigma \mu = \mu^t` and $`\sigma \zeta = \zeta^c` acts
+on the values by $`\sigma \circ \chi = \chi^t` and $`\sigma \circ \psi = \psi^c`
+({name}`MulChar.ringHomComp_eq_pow`, {name}`MonoidHom.compAddChar_eq_pow`), and $`\psi^c` is the
+shift $`x \mapsto \psi(c x)`. So if $`c` is a unit of $`R`, then
+$`\sigma (g(\chi, \psi)) = (\chi^t)^{-1} (c) g(\chi^t, \psi)`; this needs only the action on the two
+characters, for values in any commutative ring ({name}`TauCeti.map_gaussSum_of_compAddChar_eq_pow`
+in {module}`TauCeti.NumberTheory.GaussSum.Basic`). The two special cases are an endomorphism
+$`\sigma_c` that fixes $`\mu`, which multiplies $`g(\chi, \psi)` by $`\chi^{-1} (c)`, and an
+endomorphism $`\tau_t` that fixes $`\zeta`, which sends $`g(\chi, \psi)` to $`g(\chi^t, \psi)`.
 
-Over a finite field, Mathlib's `gaussSum_pow_eq_prod_jacobiSum` writes `g(χ, ψ) ^ m` for a
-primitive `ψ` and `m = orderOf χ ≥ 2` as `χ (-1) #F` times a product of Jacobi sums, all of which
-lie in `ℤ[μ]`. So `g(χ, ψ) ^ m ∈ ℤ[μ]` whenever `χ ^ m = 1`, and in particular every `σ_c`
-fixes `g(χ, ψ) ^ m`.
+Over a finite field, Mathlib's {name}`gaussSum_pow_eq_prod_jacobiSum` writes $`g(\chi, \psi)^m` for
+a primitive $`\psi` and $`m = \operatorname{orderOf}(\chi) \ge 2` as $`\chi(-1) \cdot \#F` times a
+product of Jacobi sums, all of which lie in $`\mathbb{Z}[\mu]`. So
+$`g(\chi, \psi)^m \in \mathbb{Z}[\mu]` whenever $`\chi^m = 1`, and in particular every $`\sigma_c`
+fixes $`g(\chi, \psi)^m`.
 
 ## Main results
 
-* `TauCeti.gaussSum_mem_algebraAdjoin`: `g(χ, ψ) ∈ ℤ[μ, ζ]`.
-* `TauCeti.map_gaussSum_of_apply_eq_pow`: `σ (g(χ, ψ)) = (χ ^ t)⁻¹ (c) g(χ ^ t, ψ)` if
-  `σ μ = μ ^ t`, `σ ζ = ζ ^ c` and `c` is a unit of `R`.
-* `TauCeti.map_gaussSum_eq_inv_apply_mul`: `σ_c (g(χ, ψ)) = χ⁻¹ (c) g(χ, ψ)` if `σ` fixes `μ`.
-* `TauCeti.map_gaussSum_eq_gaussSum_pow_left`: `τ_t (g(χ, ψ)) = g(χ ^ t, ψ)` if `σ` fixes `ζ`.
-* `AddChar.gaussSum_pow_mem_algebraAdjoin`: over a finite field, `g(χ, ψ) ^ m ∈ ℤ[μ]`.
+* {forward}`TauCeti.gaussSum_mem_algebraAdjoin`: $`g(\chi, \psi) \in \mathbb{Z}[\mu, \zeta]`.
+* {forward}`TauCeti.map_gaussSum_of_apply_eq_pow`:
+  $`\sigma (g(\chi, \psi)) = (\chi^t)^{-1} (c) g(\chi^t, \psi)` if $`\sigma \mu = \mu^t`,
+  $`\sigma \zeta = \zeta^c` and $`c` is a unit of $`R`.
+* {forward}`TauCeti.map_gaussSum_eq_inv_apply_mul`:
+  $`\sigma_c (g(\chi, \psi)) = \chi^{-1} (c) g(\chi, \psi)` if $`\sigma` fixes $`\mu`.
+* {forward}`TauCeti.map_gaussSum_eq_gaussSum_pow_left`: $`\tau_t (g(\chi, \psi)) = g(\chi^t, \psi)`
+  if $`\sigma` fixes $`\zeta`.
+* {forward}`AddChar.gaussSum_pow_mem_algebraAdjoin`: over a finite field,
+  $`g(\chi, \psi)^m \in \mathbb{Z}[\mu]`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed.,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed.,
   Chapters 8 and 14.
 -/
 
@@ -62,8 +72,9 @@ section FiniteRing
 
 variable {R R' : Type*} [CommRing R] [Fintype R] [CommRing R'] [IsDomain R']
 
-/-- **The field of definition of a Gauss sum.** If `χ ^ m = 1` and `ψ ^ n = 1`, and `μ` and `ζ`
-are primitive `m`-th and `n`-th roots of unity, then `g(χ, ψ) ∈ ℤ[μ, ζ]`. -/
+/-- *The field of definition of a Gauss sum.* If $`\chi^m = 1` and $`\psi^n = 1`, and {lean}`μ` and
+{lean}`ζ` are primitive {lean}`m`-th and {lean}`n`-th roots of unity, then
+$`g(\chi, \psi) \in \mathbb{Z}[\mu, \zeta]`. -/
 theorem gaussSum_mem_algebraAdjoin {χ : MulChar R R'} {ψ : AddChar R R'} {m n : ℕ} [NeZero m]
     [NeZero n] (hχ : χ ^ m = 1) (hψ : ψ ^ n = 1) {μ ζ : R'} (hμ : IsPrimitiveRoot μ m)
     (hζ : IsPrimitiveRoot ζ n) : gaussSum χ ψ ∈ Algebra.adjoin ℤ {μ, ζ} := by
@@ -78,10 +89,10 @@ theorem gaussSum_mem_algebraAdjoin {χ : MulChar R R'} {ψ : AddChar R R'} {m n 
     refine hζ.mem_algebraAdjoin_of_pow_eq_one ?_
     rw [← pow_apply, hψ, one_apply]
 
-/-- **The Galois action on a Gauss sum, read on roots of unity.** Let `χ ^ m = 1` and
-`ψ ^ n = 1`, and let `μ` and `ζ` be primitive `m`-th and `n`-th roots of unity. If a ring
-endomorphism `σ` sends `μ` to `μ ^ t` and `ζ` to `ζ ^ c`, and `c` is a unit, then
-`σ (g(χ, ψ)) = (χ ^ t)⁻¹ (c) g(χ ^ t, ψ)`. -/
+/-- *The Galois action on a Gauss sum, read on roots of unity.* Let $`\chi^m = 1` and $`\psi^n = 1`,
+and let {lean}`μ` and {lean}`ζ` be primitive {lean}`m`-th and {lean}`n`-th roots of unity. If a ring
+endomorphism {lean}`σ` sends {lean}`μ` to $`\mu^t` and {lean}`ζ` to $`\zeta^c`, and {lean}`c` is a
+unit, then $`\sigma (g(\chi, \psi)) = (\chi^t)^{-1} (c) g(\chi^t, \psi)`. -/
 theorem map_gaussSum_of_apply_eq_pow {χ : MulChar R R'} {ψ : AddChar R R'} {m n : ℕ} [NeZero m]
     [NeZero n] (hχ : χ ^ m = 1) (hψ : ψ ^ n = 1) {μ ζ : R'} (hμ : IsPrimitiveRoot μ m)
     (hζ : IsPrimitiveRoot ζ n) {σ : R' →+* R'} {t c : ℕ} (hσμ : σ μ = μ ^ t)
@@ -90,16 +101,18 @@ theorem map_gaussSum_of_apply_eq_pow {χ : MulChar R R'} {ψ : AddChar R R'} {m 
   map_gaussSum_of_compAddChar_eq_pow (MulChar.ringHomComp_eq_pow hχ hμ hσμ)
     (MonoidHom.compAddChar_eq_pow hψ hζ (σ := σ.toMonoidHom) hσζ) hc
 
-/-- **The endomorphism `σ_c`.** If `σ` fixes the primitive `m`-th root of unity `μ`, with
-`χ ^ m = 1`, and sends `ζ` to `ζ ^ c` for a unit `c`, then `σ (g(χ, ψ)) = χ⁻¹ (c) g(χ, ψ)`. -/
+/-- *The endomorphism $`\sigma_c`.* If {lean}`σ` fixes the primitive {lean}`m`-th root of unity
+{lean}`μ`, with $`\chi^m = 1`, and sends {lean}`ζ` to $`\zeta^c` for a unit {lean}`c`, then
+$`\sigma (g(\chi, \psi)) = \chi^{-1} (c) g(\chi, \psi)`. -/
 theorem map_gaussSum_eq_inv_apply_mul {χ : MulChar R R'} {ψ : AddChar R R'} {m n : ℕ} [NeZero m]
     [NeZero n] (hχ : χ ^ m = 1) (hψ : ψ ^ n = 1) {μ ζ : R'} (hμ : IsPrimitiveRoot μ m)
     (hζ : IsPrimitiveRoot ζ n) {σ : R' →+* R'} {c : ℕ} (hσμ : σ μ = μ) (hσζ : σ ζ = ζ ^ c)
     (hc : IsUnit (c : R)) : σ (gaussSum χ ψ) = χ⁻¹ c * gaussSum χ ψ := by
   simpa using map_gaussSum_of_apply_eq_pow hχ hψ hμ hζ (t := 1) (by rw [hσμ, pow_one]) hσζ hc
 
-/-- **The endomorphism `τ_t`.** If `σ` sends the primitive `m`-th root of unity `μ` to `μ ^ t`,
-with `χ ^ m = 1`, and fixes `ζ`, then `σ (g(χ, ψ)) = g(χ ^ t, ψ)`. -/
+/-- *The endomorphism $`\tau_t`.* If {lean}`σ` sends the primitive {lean}`m`-th root of unity
+{lean}`μ` to $`\mu^t`, with $`\chi^m = 1`, and fixes {lean}`ζ`, then
+$`\sigma (g(\chi, \psi)) = g(\chi^t, \psi)`. -/
 theorem map_gaussSum_eq_gaussSum_pow_left {χ : MulChar R R'} {ψ : AddChar R R'} {m n : ℕ}
     [NeZero m] [NeZero n] (hχ : χ ^ m = 1) (hψ : ψ ^ n = 1) {μ ζ : R'} (hμ : IsPrimitiveRoot μ m)
     (hζ : IsPrimitiveRoot ζ n) {σ : R' →+* R'} {t : ℕ} (hσμ : σ μ = μ ^ t) (hσζ : σ ζ = ζ) :
@@ -109,8 +122,8 @@ theorem map_gaussSum_eq_gaussSum_pow_left {χ : MulChar R R'} {ψ : AddChar R R'
 
 end FiniteRing
 
-/-- **The `m`-th power of a Gauss sum.** Over a finite field, if `χ ^ m = 1` and `μ` is a
-primitive `m`-th root of unity, then `g(χ, ψ) ^ m ∈ ℤ[μ]`. -/
+/-- *The {lean}`m`-th power of a Gauss sum.* Over a finite field, if $`\chi^m = 1` and {lean}`μ` is
+a primitive {lean}`m`-th root of unity, then $`g(\chi, \psi)^m \in \mathbb{Z}[\mu]`. -/
 theorem _root_.AddChar.gaussSum_pow_mem_algebraAdjoin {F R : Type*} [Field F] [Fintype F]
     [CommRing R] [IsDomain R] {χ : MulChar F R} (ψ : AddChar F R) {m : ℕ}
     (hχ : χ ^ m = 1) {μ : R} (hμ : IsPrimitiveRoot μ m) :
